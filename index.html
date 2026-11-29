@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1795926286291">
+<meta name="ipo-build" content="1795939897053">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -20,6 +20,8 @@ h1{font-size:18px;margin:0 0 6px}#stat{border:1px solid var(--bd);padding:6px;ma
 <fieldset id="l_sexf" style="margin-top:10px;border:1px solid var(--bd);border-radius:6px"><legend>เพศของตัวละคร (เลือกตอนสร้างบัญชีใหม่ เลือกแล้วเปลี่ยนไม่ได้)</legend><label><input type="radio" name="l_sex" value="m" style="width:auto;margin-right:8px"> ชาย</label><label><input type="radio" name="l_sex" value="f" style="width:auto;margin-right:8px"> หญิง</label></fieldset>
 <label class="sm"><input type="checkbox" id="l_rem" checked> จำการเข้าสู่ระบบในเครื่องนี้ (ไม่ต้องใส่รหัสผ่านใหม่ทุกครั้ง)</label>
 <div class="lb"><button id="l_in" type="button">เข้าสู่ระบบ</button><button id="l_new" type="button">สร้างบัญชีใหม่</button></div>
+<div class="lb"><button id="l_fgt" type="button">ลืมรหัสผ่าน ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล</button></div>
+<p class="sm" id="l_fgth">ลืมรหัสผ่าน: ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน เกมจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลนั้น ฟรี</p>
 <p class="sm">บัญชีเก็บในเบราว์เซอร์เครื่องนี้ ไม่ใช้รหัสผ่านเดียวกับที่อื่น</p></section>
 <main hidden role="application" aria-label="เกมมรรคาเซียนออนไลน์" tabindex="0" id="app">
 <h1>มรรคาเซียนออนไลน์</h1>
@@ -677,8 +679,8 @@ function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'
  const nb=npcBlk(nx,ny,z);if(nb){walk=false;moveBlocked=true;sfx('pbump');sfx('npc_'+nb.npc,panOf(nb),1.01);blockSay('ชน '+nb.n+' ตรงนี้ กด Enter คุยได้');return}{const sb=solidAt(nx,ny);if(sb&&!solidAt(S.x,S.y)){walk=false;moveBlocked=true;wbHit(sb.id,'solid',z.id);blockSay('ชนผนัง'+sb.n+' เดินอ้อมไปตามผนัง ประตูอยู่ทาง'+solidDoorHint(sb));return}}/* อาคารตัน: ออกจากในผนังได้เสมอ (กันติดถาวรกรณีโหลดเซฟเก่าที่ยืนอยู่ในรอยเท้า) */const oz=zoneAt(S.x,S.y);if(z!==oz&&!PASS&&!(z.open&&oz.open)){PEND={f};walk=false;moveBlocked=true;sfx('open');blockSay('ถึงทางเข้า '+z.n+(z.min>S.step?(z.safe?' (ขั้นยังไม่ถึง เข้าไม่ได้)':' (อันตราย เกินระดับของเจ้า)'):'')+' กด Enter เพื่อเข้า');return}if(z!==oz&&z.min>S.step&&!godOn()){moveBlocked=true;walk=false;wbHit(z.id,'gate',oz&&oz.id);blockSay('ยังเข้า '+z.n+' ไม่ได้ ต้องถึง'+realmName(z.min)+'ก่อน (ตอนนี้ '+realmName(S.step)+')');return}S.x=nx;S.y=ny;posNote();sfx('step');climbNote(nx-DX[f],ny-DY[f]);const nd0=ND.find(a=>!a.dead&&a.x===nx&&a.y===ny);if(nd0){nd0.dead=Date.now();add(nd0.id,1);say('เก็บ '+I[nd0.id].n+' เข้ากระเป๋า');sfx('pick')}
  if(z!==oz){say('เข้าสู่ '+z.n+(z.safe?' เขตเมือง ไม่มีอสูร สู้กันได้ยกเว้นรอบจุดเกิด':''));if(z.min>S.step&&!godOn())die('แรงกดดันปราณในหุบเขาทำให้เจ้าล้มลงทันที')}}
 let askO=null;/* ตัวเลือกช่องพิมพ์ {num: แป้นตัวเลข, ok: ชื่อปุ่มยืนยันบนโทรศัพท์} */
-function ask(p,cb,o){prevMode=mode;mode='input';cbk=cb;askO=o||null;const i=$('in');i.hidden=false;i.value='';i.setAttribute('aria-label',p);i.inputMode=askO&&askO.num?'numeric':'text';i.focus();say(p)}
-function endAsk(){const i=$('in');i.hidden=true;i.inputMode='text';askO=null;mode=prevMode;$('app').focus()}
+function ask(p,cb,o){prevMode=mode;mode='input';cbk=cb;askO=o||null;const i=$('in');i.hidden=false;i.value='';if(askO&&askO.pw){i.type='password';i.setAttribute('autocomplete',askO.pw==='new'?'new-password':askO.pw==='cur'?'current-password':'off')}else if(i.type!=='text'){i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: ถามรหัสผ่าน (pw: cur รหัสตอนนี้ new รหัสใหม่ gm รหัสผู้พัฒนา) ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจัน */i.setAttribute('aria-label',p);i.inputMode=askO&&askO.num?'numeric':'text';i.focus();say(p)}
+function endAsk(){const i=$('in');i.hidden=true;i.inputMode='text';if(i.type!=='text'){i.value='';i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: คืนช่องรหัสผ่านเป็นช่องข้อความ ล้างรหัสที่พิมพ์ทิ้งทันที */askO=null;mode=prevMode;$('app').focus()}
 function menu(t,items,o){if(!(mode==='menu'&&mn&&mn.t===t))sfx(t==='กระเป๋า'?'bagopen':'open');/*PATCH14*/if(!items.length){say(t+' ว่างเปล่า');return}/* รอบที่ 62: กันรายการเมนูว่าง เป็นตัวเลขล้วน หรือมีคำว่า undefined (เคยเกิด: คีย์ t ซ้ำทำให้ชื่อรายการกลายเป็นเลข, ขั้นพลังไม่มีชื่อ) ซ่อมชื่อให้อ่านได้และบันทึกบั๊ก */try{const BADW=/undefined|NaN|\[object/g;items.forEach((x,i)=>{if(!x)return;if(typeof x.t!=='string'||!x.t.trim()||/^[\d\s.,]+$/.test(x.t)){const f=(x.id&&I[x.id]&&I[x.id].n)||(typeof x.n==='string'&&x.n)||'';try{bugLog('เมนูว่าง',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+JSON.stringify(x.t))}catch(e){}if(f)x.t=f;else if(typeof x.t!=='string')x.t=String(x.t==null?'':x.t)}else if(BADW.test(x.t)){BADW.lastIndex=0;try{bugLog('เมนูข้อความเสีย',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+x.t.slice(0,80))}catch(e){}x.t=x.t.replace(BADW,'').replace(/\s+/g,' ').trim()}BADW.lastIndex=0});if(typeof t==='string'&&/undefined|NaN/.test(t)){try{bugLog('เมนูหัวข้อเสีย',t.slice(0,80))}catch(e){}t=t.replace(/undefined|NaN/g,'').replace(/\s+/g,' ')}}catch(e){}mode='menu';mn=Object.assign({t,items,i:0},o||{});say(t+' '+items.length+' รายการ '+items[0].t)}
 function conf(t,cb){prevMode=mode;mode='confirm';cbk=cb;say(t+' กด Enter ยืนยัน หรือปุ่มอื่นยกเลิก')}
 /* ===== inventory ===== */
@@ -1049,7 +1051,7 @@ talk(){const z=zoneAt(S.x,S.y),n=W.find(w=>w.npc&&w.z===z.id&&dist(S,w)<=2.5);if
 
 party(){const z=zoneAt(S.x,S.y);let b=null,bd=1e9;MS.forEach(o=>{if(!o.dead&&(BOSSREQ[o.k]||(MD[o.k]&&MD[o.k].pwboss))&&z&&o.z===z.id){const d=dist(o,{x:S.x,y:S.y});if(d<bd){bd=d;b=o}}});if(!b||bd>80)return say('ไม่มีบอสในระยะ 80 ก้าว เดินเข้าใกล้บอสแล้วกด T เลือก ดูความพร้อมสู้บอสใกล้ตัว อีกครั้ง บอสไม่สะกดพลังผู้ฝึกตนแล้ว สู้คนเดียวได้ถ้าแกร่งพอ รวมทีมล้มได้เร็วกว่า');/* รอบ 153: เดิมบอกว่าระบบจัดตี้ยังไม่เปิดและบอสสะกดพลัง ขัดกับรอบ 125 */const p=partyInfo(b),nm=(MD[b.k]&&MD[b.k].n)||'บอส';const lo=p?p.lo:0,n=p?(Number(p.n)||0):1;say(nm+' อยู่ห่าง '+Math.round(bd)+' ก้าว ใกล้บอสตอนนี้มีผู้ฝึกตนตั้งแต่ '+realmName(lo)+' ขึ้นไป '+n+' คน '+(p&&p.over?'เจ้าอยู่เหนือขั้นใหญ่ของบอส สู้คนเดียวได้สบาย':'บอสป้องกันหนาและตีแรง สู้คนเดียวได้ถ้าแกร่งพอ ยิ่งคนช่วยมากยิ่งล้มเร็ว')+(BSH.on?' เลือดบอสใช้ร่วมกับทุกคนที่ตี':''))},
 equip(){menu('อุปกรณ์',[{t:'อาวุธ: '+(S.wpn?I[S.wpn].n:'ไม่มี')}],{ent:()=>{if(S.wpn){const o9=S.wpn;add(S.wpn,1);S.wpn=null;try{window.__WKEQ&&window.__WKEQ(o9,'uq')}catch(e){}say('ถอดอาวุธแล้ว');mode='play'}}})},
-help(){const L=['ลูกศรเดิน Q E หัน W รีเซ็ตทิศ','M เมนูแผนที่ N เช็กระยะ A เช็ครอบตัวตามหมวด (Shift S เปลี่ยนหมวด ผู้คนและร้านค้า สัตว์อสูรของผู้เล่นอื่น สัตว์อสูรของเจ้า) P เช็คคนออนไลน์ใกล้ตัว K เช็กจำนวนคนออนไลน์ Shift F1 รายชื่อคนออนไลน์','I กระเป๋า Enter เก็บหรือใช้ของ Delete ทิ้ง (ผู้เล่นอื่นเก็บของที่ทิ้งได้) Shift Enter ส่งของให้ผู้เล่นที่ยืนอยู่ภายใน 5 ก้าว ในกระเป๋ากดตัวอักษรไทยตัวแรกของชื่อของเพื่อเลื่อนไปหา กดซ้ำไปชิ้นถัดไป','S จัดทักษะ เลข 1 ถึง 0 ใช้ทักษะ Space ออโต้','H เลือดปราณ L ข้อมูลตัวละคร Z สมาธิ B ทะลวง Enter คุยหรือซื้อของ F เช็กเลือดอสูร Tab เลือกอสูรตัวถัดไป Shift Tab เลือกอสูรตัวก่อนหน้า V เมนูกินยาฟื้นเลือดและปราณ เลือกแล้วกด Enter หรือกดเลข 1 ถึง 9 ; ข้อความเสียง อัดส่งแชทโลก แชทแผนที่ ข้อความส่วนตัว และฟัง Shift ; เสียงคุยสด พูดให้คนในระยะ 39 ก้าวได้ยิน กดอีกครั้งหยุดพูด','C อุปกรณ์ G เควสต์ X ขี่กระบี่','ข้ามเขตแผนที่ ต้องกด Enter ที่ทางเข้าเพื่อยืนยัน','ซื้อของและสร้างของที่ร้าน กด Enter คุยกับเจ้าของร้าน X ขี่กระบี่เหาะ (ไม่ต้องติดตั้งทักษะ ตั้งแต่ขั้นแก่นทองคำขึ้นไปบินได้เองไม่ต้องใช้กระบี่)','A เช็ครอบตัวตามหมวด (Shift S เปลี่ยนหมวด ผู้คนและร้านค้า สัตว์อสูรของผู้เล่นอื่น สัตว์อสูรของเจ้า) ไกล 39 ก้าว O เช็คสมุนไพร ไกล 29 ก้าว Shift O เช็คอสูร บอสมาก่อน Shift M เมนูสมุนไพรและของที่เก็บได้ เดินไปเก็บให้เอง U คู่มือเกม F4 ประกาศล่าสุดและข้อความประจำวัน F5 บันทึกการอัพเดท F10 ออกจากระบบ เดินชนคนได้ และแต่ละคนมีเสียงประจำตัว','แชท: ทับ \\ โลก / แผนที่ จุด คอมมา เปลี่ยนหมวด วงเล็บเหลี่ยม อ่านข้อความ','F2 เปิดปิดเสียงพูดของเกม','Shift F2 เปิดปิดการแจ้งผู้เล่นเข้า ออก Shift F4 อ่านประวัติผู้เล่นเข้า ออกล่าสุด 5 รายการ พร้อมเวลา กดซ้ำอ่านรายการที่เก่ากว่า หรือกดจุดไปหมวด ออนไลน์ ออฟไลน์ แล้วใช้วงเล็บเหลี่ยมอ่านทีละรายการ','F3 เปิดปิดเสียงบรรยากาศ Shift N เดินอัตโนมัติไปเป้าหมายที่ล็อกไว้ใน M ถึงสมุนไพรกด Enter เก็บ','Page Up ปีนขึ้นภูเขาหรือหน้าผาทีละชั้น Page Down ปีนลง ปีนอยู่สูงกว่าพื้นแล้วอสูรบนพื้นโจมตีไม่ถึง แต่ต้องปีนลงก่อนจึงจะสู้ได้','Shift ค้างไว้แล้วกด Page Up เพิ่มเสียงดนตรี Shift ค้างไว้แล้วกด Page Down ลดเสียงดนตรี ระดับ 0 ถึง 10 ระดับ 0 คือปิดดนตรี','Shift ค้างไว้แล้วกด Home เพิ่มเสียงรอบข้าง คือเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ และของใช้ Shift ค้างไว้แล้วกด End ลดเสียงรอบข้าง ระดับ 0 ถึง 10 ระดับ 5 คือมาตรฐาน เสียงเท้ากับดนตรีไม่เปลี่ยนตาม','Shift A ติดตามอสูรที่ใกล้ที่สุดในระยะ 20 ก้าว เดินอัตโนมัติไปถึงตัวแล้วล็อกเป้าให้','R บอกพิกัด ทิศที่หัน และชั้นที่ปีนอยู่','M เมนูแผนที่ ล็อกเป้าได้เฉพาะสถานที่ที่ไปได้ จุดสังเกตอย่างต้นไม้หรือหุ่นไล่กา เกมบอกเองตอนเดินผ่าน','F10 ออกจากระบบ เกมถามยืนยันก่อน','เลข 1 ถึง 0 ใช้ทักษะได้ตลอดเวลาแม้ไม่มีอสูร (ฟันลม) ทุกท่าใช้ลมปราณ ลมปราณหมดกด Z นั่งสมาธิ ขั้น 2 ขึ้นไปฟื้นเร็วขึ้น 20%','ระยะโจมตีตามขั้น ขั้น 1 ประชิด 1.5 ก้าว ขั้น 2 3 ก้าว ขั้น 3 5 ก้าว ขั้น 4 8 ก้าว ขั้น 5 ขึ้นไป 12 ถึง 15 ก้าว ขั้นแก่นทองคำ 24 ก้าว วิญญาณแรกเริ่ม 33 ก้าว เทพแปลงกาย 45 ก้าว กด S ฟังระยะของแต่ละวิชา กด L ฟังระยะพื้นฐาน','ทัณฑ์สายฟ้า ทะลวงขั้นแก่นทองคำและวิญญาณแรกเริ่มด้วย B ต้องออกไปที่โล่งนอกเขตปลอดภัย มีเวลาเตรียมตัว 5 นาทีและประกาศทั่วเกม ระหว่างเตรียมตัวขยับไม่ได้ กด B ยกเลิกได้ ระหว่างสายฟ้ารวมพลังใช้เลข 1 ถึง 0 ปล่อยวิชาโจมตีสู้สายฟ้า ลดความแรงได้','วิชารวมพลัง เช่น ฝ่ามืออัสนี เดินและโจมตีด้วยวิชาอื่นได้ระหว่างรวมพลัง นั่งสมาธิ = ยกเลิก ไม่เสียลมปราณ ถูกโจมตีไม่ตัดการรวมพลัง เป้าเดินออกนอกระยะระหว่างรวมพลัง = เป้าหลบได้','บอสคำราม = หวาดกลัว 3 วินาที ใช้วิชาโจมตีไม่ได้ ได้ยินบอสตั้งท่า ให้เดินหลบออกไป 3 ก้าว กด H ฟังเลือด ลมปราณ หวาดกลัว และพิษ','กระเป๋า I: Enter ใช้หรือกิน ของกินหรือหินวิญญาณที่มีหลายชิ้นจะถามจำนวน กดตัวเลข 0 ถึง 9 ใส่จำนวนได้เลย หรือเลือก 1 จนเลือดเต็ม ครึ่งหนึ่ง ทั้งหมด พิมพ์เอง แล้วกด Enter Esc กลับเข้ากระเป๋า','กระเป๋า I: Delete ทิ้งของ เลือกจำนวน แล้วกด Enter ยืนยัน ของวางไว้ตรงที่ยืน กด Enter ตรงนั้นเก็บคืนได้'];menu('คู่มือปุ่ม',L.map(t=>({t})))},
+help(){const L=['ลูกศรเดิน Q E หัน W รีเซ็ตทิศ','M เมนูแผนที่ N เช็กระยะ A เช็ครอบตัวตามหมวด (Shift S เปลี่ยนหมวด ผู้คนและร้านค้า สัตว์อสูรของผู้เล่นอื่น สัตว์อสูรของเจ้า) P เช็คคนออนไลน์ใกล้ตัว K เช็กจำนวนคนออนไลน์ Shift F1 รายชื่อคนออนไลน์','I กระเป๋า Enter เก็บหรือใช้ของ Delete ทิ้ง (ผู้เล่นอื่นเก็บของที่ทิ้งได้) Shift Enter ส่งของให้ผู้เล่นที่ยืนอยู่ภายใน 5 ก้าว ในกระเป๋ากดตัวอักษรไทยตัวแรกของชื่อของเพื่อเลื่อนไปหา กดซ้ำไปชิ้นถัดไป','S จัดทักษะ เลข 1 ถึง 0 ใช้ทักษะ Space ออโต้','H เลือดปราณ L ข้อมูลตัวละคร Z สมาธิ B ทะลวง Enter คุยหรือซื้อของ F เช็กเลือดอสูร Tab เลือกอสูรตัวถัดไป Shift Tab เลือกอสูรตัวก่อนหน้า V เมนูกินยาฟื้นเลือดและปราณ เลือกแล้วกด Enter หรือกดเลข 1 ถึง 9 ; ข้อความเสียง อัดส่งแชทโลก แชทแผนที่ ข้อความส่วนตัว และฟัง Shift ; เสียงคุยสด พูดให้คนในระยะ 39 ก้าวได้ยิน กดอีกครั้งหยุดพูด','C อุปกรณ์ G เควสต์ X ขี่กระบี่','ข้ามเขตแผนที่ ต้องกด Enter ที่ทางเข้าเพื่อยืนยัน','ซื้อของและสร้างของที่ร้าน กด Enter คุยกับเจ้าของร้าน X ขี่กระบี่เหาะ (ไม่ต้องติดตั้งทักษะ ตั้งแต่ขั้นแก่นทองคำขึ้นไปบินได้เองไม่ต้องใช้กระบี่)','A เช็ครอบตัวตามหมวด (Shift S เปลี่ยนหมวด ผู้คนและร้านค้า สัตว์อสูรของผู้เล่นอื่น สัตว์อสูรของเจ้า) ไกล 39 ก้าว O เช็คสมุนไพร ไกล 29 ก้าว Shift O เช็คอสูร บอสมาก่อน Shift M เมนูสมุนไพรและของที่เก็บได้ เดินไปเก็บให้เอง U คู่มือเกม F4 ประกาศล่าสุดและข้อความประจำวัน F5 บันทึกการอัพเดท F10 ออกจากระบบ เดินชนคนได้ และแต่ละคนมีเสียงประจำตัว','แชท: ทับ \\ โลก / แผนที่ จุด คอมมา เปลี่ยนหมวด วงเล็บเหลี่ยม อ่านข้อความ','F2 เปิดปิดเสียงพูดของเกม','Shift F2 เปิดปิดการแจ้งผู้เล่นเข้า ออก Shift F4 อ่านประวัติผู้เล่นเข้า ออกล่าสุด 5 รายการ พร้อมเวลา กดซ้ำอ่านรายการที่เก่ากว่า หรือกดจุดไปหมวด ออนไลน์ ออฟไลน์ แล้วใช้วงเล็บเหลี่ยมอ่านทีละรายการ','F3 เปิดปิดเสียงบรรยากาศ Shift N เดินอัตโนมัติไปเป้าหมายที่ล็อกไว้ใน M ถึงสมุนไพรกด Enter เก็บ','Page Up ปีนขึ้นภูเขาหรือหน้าผาทีละชั้น Page Down ปีนลง ปีนอยู่สูงกว่าพื้นแล้วอสูรบนพื้นโจมตีไม่ถึง แต่ต้องปีนลงก่อนจึงจะสู้ได้','Shift ค้างไว้แล้วกด Page Up เพิ่มเสียงดนตรี Shift ค้างไว้แล้วกด Page Down ลดเสียงดนตรี ระดับ 0 ถึง 10 ระดับ 0 คือปิดดนตรี','Shift ค้างไว้แล้วกด Home เพิ่มเสียงรอบข้าง คือเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ และของใช้ Shift ค้างไว้แล้วกด End ลดเสียงรอบข้าง ระดับ 0 ถึง 10 ระดับ 5 คือมาตรฐาน เสียงเท้ากับดนตรีไม่เปลี่ยนตาม','Shift A ติดตามอสูรที่ใกล้ที่สุดในระยะ 20 ก้าว เดินอัตโนมัติไปถึงตัวแล้วล็อกเป้าให้','R บอกพิกัด ทิศที่หัน และชั้นที่ปีนอยู่','M เมนูแผนที่ ล็อกเป้าได้เฉพาะสถานที่ที่ไปได้ จุดสังเกตอย่างต้นไม้หรือหุ่นไล่กา เกมบอกเองตอนเดินผ่าน','F10 ออกจากระบบ เกมถามยืนยันก่อน','Shift ขีดกลาง บัญชีและรหัสผ่าน เปลี่ยนรหัสผ่านฟรี หรือส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล ลืมรหัสจนเข้าเกมไม่ได้ ใช้ปุ่ม ลืมรหัสผ่าน ที่หน้าเข้าสู่ระบบ','เลข 1 ถึง 0 ใช้ทักษะได้ตลอดเวลาแม้ไม่มีอสูร (ฟันลม) ทุกท่าใช้ลมปราณ ลมปราณหมดกด Z นั่งสมาธิ ขั้น 2 ขึ้นไปฟื้นเร็วขึ้น 20%','ระยะโจมตีตามขั้น ขั้น 1 ประชิด 1.5 ก้าว ขั้น 2 3 ก้าว ขั้น 3 5 ก้าว ขั้น 4 8 ก้าว ขั้น 5 ขึ้นไป 12 ถึง 15 ก้าว ขั้นแก่นทองคำ 24 ก้าว วิญญาณแรกเริ่ม 33 ก้าว เทพแปลงกาย 45 ก้าว กด S ฟังระยะของแต่ละวิชา กด L ฟังระยะพื้นฐาน','ทัณฑ์สายฟ้า ทะลวงขั้นแก่นทองคำและวิญญาณแรกเริ่มด้วย B ต้องออกไปที่โล่งนอกเขตปลอดภัย มีเวลาเตรียมตัว 5 นาทีและประกาศทั่วเกม ระหว่างเตรียมตัวขยับไม่ได้ กด B ยกเลิกได้ ระหว่างสายฟ้ารวมพลังใช้เลข 1 ถึง 0 ปล่อยวิชาโจมตีสู้สายฟ้า ลดความแรงได้','วิชารวมพลัง เช่น ฝ่ามืออัสนี เดินและโจมตีด้วยวิชาอื่นได้ระหว่างรวมพลัง นั่งสมาธิ = ยกเลิก ไม่เสียลมปราณ ถูกโจมตีไม่ตัดการรวมพลัง เป้าเดินออกนอกระยะระหว่างรวมพลัง = เป้าหลบได้','บอสคำราม = หวาดกลัว 3 วินาที ใช้วิชาโจมตีไม่ได้ ได้ยินบอสตั้งท่า ให้เดินหลบออกไป 3 ก้าว กด H ฟังเลือด ลมปราณ หวาดกลัว และพิษ','กระเป๋า I: Enter ใช้หรือกิน ของกินหรือหินวิญญาณที่มีหลายชิ้นจะถามจำนวน กดตัวเลข 0 ถึง 9 ใส่จำนวนได้เลย หรือเลือก 1 จนเลือดเต็ม ครึ่งหนึ่ง ทั้งหมด พิมพ์เอง แล้วกด Enter Esc กลับเข้ากระเป๋า','กระเป๋า I: Delete ทิ้งของ เลือกจำนวน แล้วกด Enter ยืนยัน ของวางไว้ตรงที่ยืน กด Enter ตรงนั้นเก็บคืนได้'];menu('คู่มือปุ่ม',L.map(t=>({t})))},
 go(){if(goal&&goal.mon&&(goal.mon.dead||!MS.includes(goal.mon)))goal=null;if(!goal)return say('ยังไม่ได้เลือกเป้าหมาย กด M');walk=true;say('เริ่มเดินอัตโนมัติไป '+goal.n+' กดปุ่มใดก็ได้เพื่อหยุด')},ambT(){ambOn=!ambOn;say('เสียงบรรยากาศ '+(ambOn?'เปิด':'ปิด'))},tts(){tts=!tts;say('เสียงพูดของเกม '+(tts?'เปิด':'ปิด'))},spd(){if(!isGM())return;spd=spd===1?60:1;say('ตัวคูณแต้มสมาธิทดสอบ '+spd+' เท่า')},esc(){},
 chatW(){ask('พิมพ์แชทโลก',v=>{endAsk();if(v)msg(1,'[โลก] คุณ: '+v)})},chatM(){ask('พิมพ์แชทแผนที่',v=>{endAsk();if(v)msg(2,'[แผนที่] คุณ: '+v)})},
 catN(){cat(1)},catP(){cat(-1)},catF(){ci=0;cat(0)},catL(){ci=CATV[CATV.length-1];cat(0)},
@@ -1075,7 +1077,7 @@ function handle(e){lastInputT=Date.now();if(!AC)beep(1,.01,.001);const k=keyName
  if(dg!=null){const i=dg==='0'?9:+dg-1;try{if(window.__SLOTKEY&&window.__SLOTKEY(i))return}catch(e){}lastSlot=i;warned=0;useSlot(i);rl=null;return}
  if(act){if(!['left','right','radar'].includes(act))rl=null;A[act]();render()}}
 document.addEventListener('keydown',e=>{if(mode==='input')return;if(e.ctrlKey||e.metaKey||e.altKey)return;const k=keyName(e);if(KEYS[k]||/^\d$/.test(k)){e.preventDefault();if(e.repeat&&!['fwd','back','left','right'].includes(KEYS[k]))return;if(e.repeat&&moveBlocked&&['fwd','back','left','right'].includes(KEYS[k]))return;handle(e)}});
-$('in').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const v=$('in').value.trim(),cb=cbk;endAsk();cb(v)}else if(e.key==='Escape'){endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}});
+$('in').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const v=askO&&askO.raw?$('in').value:$('in').value.trim(),cb=cbk;endAsk();cb(v)}/* รอบ 193: askO.raw ส่งค่าตามที่พิมพ์ ไม่ตัดช่องว่าง (รหัสผ่าน) */else if(e.key==='Escape'){endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}});
 /* touch pad */
 [['↑','ArrowUp'],['↓','ArrowDown'],['←','ArrowLeft'],['→','ArrowRight'],['Q','KeyQ'],['W','KeyW'],['E','KeyE'],['M','KeyM'],['N','KeyN'],['A','KeyA'],['P','KeyP'],['I','KeyI'],['Enter','Enter'],['Del','Delete'],['Space','Space'],['S','KeyS'],['H','KeyH'],['L','KeyL'],['Z','KeyZ'],['B','KeyB'],['F','KeyF'],['X','KeyX'],['C','KeyC'],['G','KeyG'],['R','KeyR'],['Esc','Escape'],['F1','F1'],['F2','F2'],['แชทโลก','Backslash'],['แชทแผนที่','Slash'],['หมวด+','Period'],['หมวด-','Comma'],['อ่านใหม่','BracketRight'],['อ่านเก่า','BracketLeft'],['1','Digit1'],['2','Digit2'],['3','Digit3'],['4','Digit4'],['5','Digit5'],['6','Digit6'],['7','Digit7'],['8','Digit8'],['9','Digit9'],['0','Digit0'],['PgUp','PageUp','ปีนขึ้นเขา Page Up'],['PgDn','PageDown','ปีนลงเขา Page Down'],['ดนตรี+','S+PageUp','เพิ่มเสียงดนตรี Shift Page Up'],['ดนตรี-','S+PageDown','ลดเสียงดนตรี Shift Page Down'],['เสียงรอบ+','S+Home','เพิ่มเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ Shift Home'],['เสียงรอบ-','S+End','ลดเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ Shift End'],['ติดตาม','S+KeyA','ติดตามอสูรที่ใกล้ที่สุด Shift A'],['F3','F3','ดนตรีและเสียงบรรยากาศ เปิดปิด F3'],['อสูร','S+KeyO','เช็คอสูร บอสก่อน Shift O'],['หาของ','S+KeyM','เมนูสมุนไพรและของที่เก็บได้ Shift M']].forEach(([l,c,al])=>{const b=document.createElement('button'),sh=c.startsWith('S+'),cc=sh?c.slice(2):c;b.tabIndex=-1;b.onmousedown=e=>e.preventDefault();b.textContent=l;b.dataset.code=c;b.setAttribute('aria-label','ปุ่ม '+(al||l));b.onclick=()=>{if(mode==='input')return;handle({code:cc,shiftKey:sh});render()};$('pad').appendChild(b)});/* ปุ่มที่ขึ้นต้น S+ = กด Shift ค้าง */
 /* ===== ticks ===== */
@@ -1150,7 +1152,7 @@ const MOBG=[['sk','ทักษะที่ติดตั้ง',null],
  ['me','ตัวละคร กระเป๋า และฝึกตน',['KeyI','KeyS','KeyC','KeyH','KeyL','KeyZ','KeyB','KeyG','Space','KeyX','KeyD','S+KeyR','S+KeyF','S+KeyD']],
  ['map','แผนที่ เดินทาง และโต้ตอบ',['KeyM','KeyN','S+KeyN','S+KeyA','KeyA','KeyO','S+KeyO','S+KeyM','KeyR','KeyW','PageUp','PageDown','Enter','KeyF','Tab','S+Tab','S+KeyP']],
  ['chat','แชทและผู้เล่นออนไลน์',['Backslash','Slash','Period','BracketLeft','BracketRight','KeyP','KeyK','S+F1','S+F2','Quote']],
- ['set','เสียง คู่มือ และระบบ',['S+PageUp','S+PageDown','S+Home','S+End','F3','F2','KeyV','F6','F1','KeyU','F4','F5','F8','S+F8','F9','S+F9','F10','S+F6','S+KeyZ']],
+ ['set','เสียง คู่มือ และระบบ',['S+PageUp','S+PageDown','S+Home','S+End','F3','F2','KeyV','F6','F1','KeyU','F4','F5','F8','S+F8','F9','S+F9','F10','S+Minus','S+F6','S+KeyZ']],
  ['etc','กิจกรรมรายวันและอื่นๆ',null]];
 const mobItems=gid=>{if(gid==='sk')return S.slots.map((id,i)=>id&&SK[id]?['ทักษะ '+((i+1)%10)+': '+SK[id].n+(effRng(SK[id])?' ไกล '+effRng(SK[id])+' ก้าว':''),'Digit'+((i+1)%10)]:null).filter(Boolean);
  const g=MOBG.find(x=>x[0]===gid);if(!g)return[];if(g[2])return MAIN.filter(m=>g[2].includes(m[1]));
@@ -1215,7 +1217,7 @@ function renderMob(){if(!isMob)return;mobMode=mode;mobMn=mn;const m=$('mob');$('
   else mn.items.forEach((x,i)=>L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x))))mobSel=i;else if(mn.ent)H('Enter');else say(x.t)}]))}
  else if(mode==='slot'){L.push(['เลือกปุ่มหมายเลขที่จะติดตั้ง '+SK[mn.pick].n]);for(let d=1;d<=10;d++)L.push([String(d%10),()=>H('Digit'+(d%10))]);L.push(['ยกเลิก',()=>H('Escape')])}
  else if(mode==='confirm'){L.push(['ยืนยัน',()=>H('Enter')]);L.push(['ยกเลิก',()=>H('Escape')])}
- else if(mode==='input'){L.push([askO&&askO.ok?askO.ok:'ส่งข้อความ',()=>{const v=$('in').value.trim(),cb=cbk;endAsk();cb(v)}]);L.push(['ยกเลิก',()=>{endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}])}
+ else if(mode==='input'){L.push([askO&&askO.ok?askO.ok:'ส่งข้อความ',()=>{const v=askO&&askO.raw?$('in').value:$('in').value.trim(),cb=cbk;endAsk();cb(v)}]);L.push(['ยกเลิก',()=>{endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}])}
  else{const g=mobGrp?MOBG.find(x=>x[0]===mobGrp):null,its=g?mobItems(g[0]):[];
   if(g&&its.length){const back=()=>{mobFocus='g:'+g[0];mobGrp=null};L.push(['หมวด '+g[1]+' '+its.length+' ปุ่ม',null,'hdr']);L.push(['◀ กลับหน้าหลัก',back]);its.forEach(([t,c])=>L.push([t,()=>mobDo(c)]));L.push(['◀ กลับหน้าหลัก',back])}
   else{if(g)mobGrp=null;MOBMOVE.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([x[0],()=>H(c)])});MOBG.forEach(x=>{const n=mobItems(x[0]).length;if(n)L.push(['หมวด '+x[1]+' ('+n+' ปุ่ม)',()=>{mobGrp=x[0];mobFocus='hdr'},'g:'+x[0]])})}}
@@ -4677,9 +4679,8 @@ function gmPrompt(){if(!GMV.acct()){const w=GMV.why&&GMV.why();if(w)say(w,1);ret
  if(Date.now()<gmLock)return say('ใส่รหัสผิดหลายครั้ง รอสักครู่แล้วลองใหม่');
  ask('ใส่รหัสผ่านผู้พัฒนา',async v=>{if(!v)return say('ยกเลิก');let ok=false;try{if(!(await GMV.refresh()))return say('บัญชีนี้ยังไม่ได้รับสิทธิ์ผู้พัฒนาบน Firebase');ok=!!GMV.hs&&!!GMV.ok()&&(await gmHash(v))===GM_HASH&&!!GMV.ok()}catch(e){}
   if(ok){gmFail=0;gmGrant();say('ปลดล็อกสิทธิ์ผู้พัฒนาแล้ว กด F8 เปิดเมนู พิมพ์ /gmoff ในแชทเพื่อล็อกกลับ',1)}
-  else{if(++gmFail>=5){gmFail=0;gmLock=Date.now()+60000}say('รหัสไม่ถูกต้อง')}});
- const i=$('in');i.type='password';i.setAttribute('autocomplete','off')}
-{const _ea=endAsk;endAsk=function(){const i=$('in');if(i.type!=='text')i.type='text';_ea()}}
+  else{if(++gmFail>=5){gmFail=0;gmLock=Date.now()+60000}say('รหัสไม่ถูกต้อง')}},{pw:'gm'})}/* รอบ 193: ช่องรหัสผ่านตั้งใน ask ตัวเลือก pw (เดิมตั้งหลัง ask แล้วห่อ endAsk ซ้อนอีกชั้น) */
+/* รอบ 193: ตัวห่อ endAsk ที่คืนช่องรหัสผ่านเป็นช่องข้อความ ยุบรวมเข้า endAsk ต้นฉบับแล้ว (ต้นฉบับล้างรหัสที่พิมพ์ทิ้งด้วย) */
 [['chatW',1,'โลก','พิมพ์แชทโลก'],['chatM',2,'แผนที่','พิมพ์แชทแผนที่']].forEach(([k,c,l,p])=>{A[k]=function(){ask(p,v=>{endAsk();if(v==='/gm')return gmPrompt();if(v==='/gmoff'&&gmOn)return gmRevoke();if(v)msg(c,'['+l+'] คุณ: '+v)})}});
 try{localStorage.removeItem(GMK)}catch(e){}/*ไม่จำการปลดล็อกข้ามรอบ ต้องกรอกรหัสลับทุกครั้ง*/
 /* บาลานซ์: บอสสู้คนเดียวได้เมื่อมีขั้น ศาสตรา เกราะ และโอสถพร้อม (ระบบปาร์ตี้ยังไม่เปิด) */
@@ -16832,8 +16833,7 @@ try{(()=>{
  const gate=go=>{if(P.pass)return go();if(Date.now()<P.lock)return say('ใส่รหัสผิดหลายครั้ง รอสักครู่แล้วลองใหม่');if(P.busy)return say('กำลังตรวจรหัส');
   ask('ใส่รหัสผู้พัฒนา',async v=>{if(!v){mode='play';return say('ยกเลิก')}P.busy=1;let ok=false;try{ok=(await ph(String(v)))===PH}catch(e){P.err++}P.busy=0;
    if(!ok){P.bad++;if(++P.fail>=5){P.fail=0;P.lock=Date.now()+60000}mode='play';return say('รหัสไม่ถูกต้อง')}
-   P.fail=0;P.ok++;P.pass=1;try{go()}catch(e){P.err++;try{bugLog('รหัสผู้พัฒนา',(e&&e.message)||String(e))}catch(x){}}finally{P.pass=0}},{num:1});
-  try{const i=$('in');i.type='password';i.setAttribute('autocomplete','off')}catch(e){}};
+   P.fail=0;P.ok++;P.pass=1;try{go()}catch(e){P.err++;try{bugLog('รหัสผู้พัฒนา',(e&&e.message)||String(e))}catch(x){}}finally{P.pass=0}},{num:1,pw:'gm'})};/* รอบ 193: ช่องรหัสผ่านตั้งใน ask ตัวเลือก pw */
  P.gate=gate;
  const _h=handle;handle=function(e){try{if(e&&!e.__pin&&mode!=='input'){const k=keyName(e);if(GK[k]&&acct()){const ev={code:e.code,key:e.key,shiftKey:!!e.shiftKey,__pin:1};return gate(()=>{_h(ev);try{render()}catch(x){}})}}}catch(x){P.err++}return _h(e)};
  const _gp=gmPrompt;gmPrompt=function(){if(acct()&&!P.pass)return gate(()=>_gp());return _gp()};
@@ -18402,6 +18402,115 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
   try{const src=String(move);if(!/wbHit\(/.test(src)||!/wbCliff\(/.test(src))is.push('เสียงชนผนัง: การเดิน (move) ไม่ได้เรียกเสียงชนผนังประจำสถานที่');if(!/sfx\('pbump'\)/.test(src))is.push('เสียงชนผนัง: ชนคนยังใช้เสียงชนผนัง')}catch(e){is.push('รอบ 192 ตัวตรวจลึกพัง '+e.message)}});
  window.__WB192={hit,cliff,pb,cn,PL,CL,EX,CD,CC,ST,REG,reg,roleFix,prep,chk,once,ROLEFIX,playL};
 })()}catch(e){console.error('R192',e);try{bugLog('รอบ 192','เสียงชนผนังไม่สำเร็จ: '+e)}catch(x){}}
+/* ===== รอบ 193 (29 พ.ย. 2569 ผู้บงการสั่ง "ทำให้มันเปลี่ยนรหัสได้ เพราะว่าตอนนี้มีแต่คนรหัสตัวเองลืม" และ "ทำให้ซื้อเหมือนบัตรเปลี่ยนชื่อก็ได้"): เปลี่ยนรหัสผ่าน และลืมรหัสผ่าน
+   เลือกแบบฟรี ไม่ทำเป็นของที่ต้องซื้อ: 1) คนที่ลืมรหัสเข้าเกมไม่ได้ จึงซื้อของในเกมไม่ได้ ต้องกู้จากหน้าเข้าสู่ระบบ 2) คนที่ยังเข้าเกมได้ ถ้าต้องซื้อ ก็ออกจากระบบแล้วกดลืมรหัสผ่านได้ฟรีอยู่ดี 3) บัญชีที่มีคนอื่นรู้รหัสต้องเปลี่ยนได้ทันที
+   หน้าเข้าสู่ระบบ: ปุ่ม ลืมรหัสผ่าน (l_fgt ในตัวเข้าระบบ) ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลในช่องอีเมล
+   ในเกม: ปุ่ม Shift ขีดกลาง (KEYS S+Minus) เมนูบัญชีและรหัสผ่าน A.acct193 = เปลี่ยนรหัส 3 ขั้น (รหัสตอนนี้ รหัสใหม่ รหัสใหม่อีกครั้ง) / ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลของบัญชี / วิธีกู้บัญชี
+   ช่องพิมพ์ #in เป็นช่องรหัสผ่านเฉพาะตอนถามรหัส: ask ตัวเลือก pw ('cur' หรือ 'new') ตั้ง type=password / raw ส่งค่าตามที่พิมพ์ไม่ตัดช่องว่าง / endAsk คืนเป็นช่องข้อความและล้างค่าทุกครั้ง (แก้ที่ต้นฉบับ ask endAsk ตัวรับปุ่มช่องพิมพ์ ปุ่มยืนยันบนโทรศัพท์)
+   ไม่พูดรหัส ไม่เก็บรหัสในเซฟหรือบันทึก เรื่องบัญชีเป็นเรื่องส่วนตัว คนรอบตัวไม่ได้ยิน (แบบเดียวกับเสียงออกจากระบบ) เสียง: เปลี่ยนรหัสสำเร็จ = กลอนโลหะลงช่อง (slotset) ส่งอีเมลสำเร็จ = ม้วนคัมภีร์ (scroll)
+   ไม่มีตัวแปรใหม่ใน S เซฟเก่าใช้ได้ตามเดิม ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ===== */
+try{(()=>{
+ const PG=window.__PWG193={busy:0,bt:0,n:0,ok:0,fail:0,mail:0,late:0,err:0,last:''};
+ const CODE='S+Minus',ACT='acct193';
+ const api=()=>{const a=window.__PW193;return a&&typeof a.chg==='function'&&typeof a.mail==='function'?a:null};
+ const who=()=>{try{const a=window.__PW193,m=a&&typeof a.who==='function'?a.who():'';return String(m||window.__EMAIL||'').trim()}catch(e){return String(window.__EMAIL||'').trim()}};
+ const L=['เปลี่ยนรหัสผ่านได้แล้ว ฟรี ไม่ต้องซื้ออะไร ในเกมกด Shift ขีดกลาง เปิดเมนูบัญชีและรหัสผ่าน บนโทรศัพท์อยู่ในหมวด เสียง คู่มือ และระบบ หรือกดปุ่ม รหัสผ่าน ในแผงปุ่มสัมผัส',
+  'เปลี่ยนรหัสผ่าน: พิมพ์รหัสที่ใช้อยู่ตอนนี้ แล้วตั้งรหัสใหม่อย่างน้อย 6 ตัว แล้วพิมพ์รหัสใหม่อีกครั้งให้ตรงกัน กด Enter ทีละขั้น กด Escape ยกเลิกได้ทุกขั้น',
+  'ตอนถามรหัส ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจันหรือจุด เกมไม่พูดรหัสออกเสียง ไม่เก็บรหัสไว้ในเซฟ และคนรอบตัวไม่ได้ยินอะไรเลย',
+  'จำรหัสตอนนี้ไม่ได้ แต่ยังอยู่ในเกม: เลือก ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล ตั้งรหัสใหม่จากลิงก์ในอีเมล แล้วกด F10 ออกจากระบบ และเข้าสู่ระบบด้วยรหัสใหม่',
+  'ลืมรหัสผ่านจนเข้าเกมไม่ได้: ที่หน้าเข้าสู่ระบบ ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล',
+  'อีเมลตั้งรหัสใหม่มาจาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ กดลิงก์ในอีเมล ตั้งรหัสใหม่อย่างน้อย 6 ตัว แล้วเข้าสู่ระบบด้วยชื่อตัวละคร อีเมล และรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',
+  'ส่งอีเมลซ้ำได้หลังรอ 60 วินาที เครื่องเดียวส่งได้ไม่เกิน 5 ครั้งใน 10 นาที กันคนแกล้งส่งอีเมลรบกวนผู้อื่น',
+  'เปลี่ยนรหัสแล้ว ตัวละครและของทุกอย่างอยู่ครบ เครื่องที่เปลี่ยนรหัสเล่นต่อได้เลย ส่วนเครื่องอื่นที่เคยจำการเข้าสู่ระบบไว้ต้องเข้าสู่ระบบใหม่ด้วยรหัสใหม่',
+  'ลิงก์ตั้งรหัสใหม่ส่งไปที่อีเมลที่ใช้สมัครเท่านั้น ถ้าจำไม่ได้ว่าสมัครด้วยอีเมลไหน แจ้งผู้พัฒนาพร้อมชื่อตัวละคร'];
+ const nwErr=(nw,cur)=>{if(nw.length<6)return 'รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว';if(nw.length>100)return 'รหัสผ่านใหม่ยาวเกินไป ไม่เกิน 100 ตัว';if(nw!==nw.trim())return 'รหัสผ่านใหม่ขึ้นต้นหรือลงท้ายด้วยช่องว่าง ตอนเข้าสู่ระบบจะพิมพ์ให้ตรงยาก';if(nw===cur)return 'รหัสใหม่เหมือนรหัสเดิม';return ''};
+ const free=()=>{PG.busy=0;PG.bt=0};
+ const run=async(cur,nw)=>{const a=api();if(!a)return say('ระบบเปลี่ยนรหัสผ่านยังไม่พร้อม ลองใหม่อีกครั้ง หรือรีเฟรชหน้า',1);
+  if(PG.busy)return say('กำลังทำรายการบัญชีอยู่ รอสักครู่',1);
+  PG.busy=1;PG.bt=Date.now();PG.n++;say('กำลังเปลี่ยนรหัสผ่าน รอสักครู่',1);
+  let er='';try{er=await a.chg(cur,nw,late=>{try{if(late===''){PG.ok++;try{sfx('slotset')}catch(x){}say('เปลี่ยนรหัสผ่านสำเร็จแล้ว เซิร์ฟเวอร์ตอบช้าไปหน่อย ครั้งหน้าเข้าสู่ระบบด้วยรหัสใหม่',1)}else{PG.fail++;say(String(late||'เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง'),1)}}catch(x){PG.err++}})}catch(e){er='เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง'}
+  free();
+  if(typeof er!=='string')er='เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง';
+  if(er){if(/^เซิร์ฟเวอร์ตอบช้า ยังไม่รู้/.test(er))PG.late++;else PG.fail++;PG.last=er.slice(0,60);return say(er,1)}
+  PG.ok++;try{sfx('slotset')}catch(e){}
+  say('เปลี่ยนรหัสผ่านสำเร็จ ครั้งหน้าเข้าสู่ระบบด้วยรหัสใหม่ ตัวละครและของอยู่ครบ เครื่องอื่นที่เคยจำการเข้าสู่ระบบไว้ต้องเข้าสู่ระบบใหม่ด้วยรหัสใหม่',1)};
+ const chgFlow=()=>{if(!api())return say('ระบบเปลี่ยนรหัสผ่านยังไม่พร้อม ลองใหม่อีกครั้ง หรือรีเฟรชหน้า',1);
+  if(PG.busy)return say('กำลังทำรายการบัญชีอยู่ รอสักครู่',1);
+  ask('เปลี่ยนรหัสผ่าน ขั้นที่ 1 จาก 3 พิมพ์รหัสผ่านที่ใช้อยู่ตอนนี้ แล้วกด Enter กด Escape ยกเลิก ถ้าจำไม่ได้ ให้ยกเลิกแล้วเลือก ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล',cur=>{
+   if(typeof cur!=='string'||!cur)return say('ยกเลิก ไม่ได้เปลี่ยนรหัสผ่าน',1);
+   const step2=pre=>ask((pre?pre+' ':'')+'ขั้นที่ 2 จาก 3 ตั้งรหัสผ่านใหม่ อย่างน้อย 6 ตัว แล้วกด Enter',nw=>{
+    if(typeof nw!=='string'||!nw)return say('ยกเลิก ไม่ได้เปลี่ยนรหัสผ่าน',1);
+    const er=nwErr(nw,cur);if(er)return step2(er+' ตั้งใหม่อีกครั้ง');
+    ask('ขั้นที่ 3 จาก 3 พิมพ์รหัสผ่านใหม่อีกครั้งให้ตรงกัน แล้วกด Enter',nw2=>{
+     if(typeof nw2!=='string'||!nw2)return say('ยกเลิก ไม่ได้เปลี่ยนรหัสผ่าน',1);
+     if(nw2!==nw)return step2('รหัสใหม่สองครั้งไม่ตรงกัน');
+     run(cur,nw)},{pw:'new',raw:1,ok:'ยืนยันรหัสใหม่'})},{pw:'new',raw:1,ok:'ถัดไป'});
+   step2('')},{pw:'cur',raw:1,ok:'ถัดไป'})};
+ const mailFlow=()=>{const a=api();if(!a)return say('ระบบส่งอีเมลตั้งรหัสใหม่ยังไม่พร้อม ลองใหม่อีกครั้ง หรือรีเฟรชหน้า',1);
+  const em=who();if(!em)return say('ไม่รู้อีเมลของบัญชีนี้ กด F10 ออกจากระบบ แล้วใช้ปุ่ม ลืมรหัสผ่าน ที่หน้าเข้าสู่ระบบ',1);
+  if(PG.busy)return say('กำลังทำรายการบัญชีอยู่ รอสักครู่',1);
+  conf('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมล '+em+' ใช่ไหม',async()=>{
+   if(PG.busy)return say('กำลังทำรายการบัญชีอยู่ รอสักครู่',1);
+   PG.busy=1;PG.bt=Date.now();say('กำลังส่งคำขอ รอสักครู่',1);
+   let r=null;try{r=await a.mail('')}catch(e){r=null}
+   free();
+   if(!r||typeof r.msg!=='string'){PG.err++;return say('ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง',1)}
+   if(!r.ok){PG.last=r.msg.slice(0,60);return say(r.msg,1)}
+   PG.mail++;try{sfx('scroll')}catch(e){}
+   say('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ '+(r.em||em)+' แล้ว อีเมลมาจาก noreply@wongtragoon-6123.firebaseapp.com ภายในไม่กี่นาที ถ้าไม่เจอให้ดูในจดหมายขยะ ตั้งรหัสใหม่จากลิงก์ในอีเมลแล้ว กด F10 ออกจากระบบ แล้วเข้าสู่ระบบด้วยรหัสใหม่',1)})};
+ const howMenu=()=>menu('วิธีกู้บัญชีเมื่อลืมรหัสผ่าน และข้อควรรู้',L.map(t=>({t})).concat([{t:'กลับเมนูบัญชีและรหัสผ่าน',back:1}]),{ent:x=>{if(x&&x.back){mode='play';mn=null;return A.acct193()}if(x)say(x.t,1)}});
+ A.acct193=function(){try{if(mode==='input'||mode==='confirm')return;
+   const em=who();
+   menu('บัญชีและรหัสผ่าน อีเมลของบัญชีนี้ '+(em||'ไม่ทราบ'),[
+    {t:'เปลี่ยนรหัสผ่าน ใส่รหัสที่ใช้อยู่ตอนนี้ แล้วตั้งรหัสใหม่ ฟรี',k:'chg'},
+    {t:'จำรหัสตอนนี้ไม่ได้ ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล '+(em||'ของบัญชี'),k:'mail'},
+    {t:'วิธีกู้บัญชีเมื่อลืมรหัสผ่าน และข้อควรรู้',k:'how'}],
+    {ent:x=>{mode='play';mn=null;if(!x)return;if(x.k==='chg')return chgFlow();if(x.k==='mail')return mailFlow();return howMenu()}})
+  }catch(e){PG.err++;try{bugLog('รอบ 193','เปิดเมนูบัญชีไม่สำเร็จ '+(e&&e.message))}catch(x){}try{mode='play';mn=null}catch(x){}say('เปิดเมนูบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง',1)}};
+ /* ผูกปุ่ม: คีย์บอร์ด เมนูโทรศัพท์ (หมวด เสียง คู่มือ และระบบ ใส่ไว้ที่ต้นฉบับ MOBG แล้ว) แผงปุ่มสัมผัส */
+ if(KEYS[CODE]&&KEYS[CODE]!==ACT)bugLog('รอบ 193','ปุ่ม Shift ขีดกลาง ชนกับ '+KEYS[CODE]);else KEYS[CODE]=ACT;
+ const MI=['บัญชีและเปลี่ยนรหัสผ่าน ลืมรหัสส่งลิงก์ทางอีเมล (Shift ขีดกลาง)',CODE];
+ if(!MAIN.some(m=>m&&m[1]===CODE))MAIN.push(MI);
+ const addPad=()=>{const P=$('pad');if(!P||P.querySelector('[data-code="'+CODE+'"]'))return 0;const b=document.createElement('button');b.tabIndex=-1;b.dataset.code=CODE;b.onmousedown=e=>e.preventDefault();b.textContent='รหัสผ่าน';b.setAttribute('aria-label','ปุ่ม บัญชีและเปลี่ยนรหัสผ่าน ลืมรหัสส่งลิงก์ทางอีเมล Shift ขีดกลาง');b.onclick=()=>{if(mode==='input')return;handle({code:'Minus',shiftKey:true});render()};P.appendChild(b);return 1};
+ addPad();try{renderMob()}catch(e){}
+ /* ข่าว คู่มือ */
+ const GL=()=>L.map(t=>({t}));
+ try{GUIDE.r193=GL}catch(e){}
+ try{(window.__GOPEN=window.__GOPEN||{}).r193=()=>{try{menu('คู่มือรอบ 193 เปลี่ยนรหัสผ่าน และลืมรหัสผ่าน',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}}}catch(e){}
+ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-29',c:[C_SYS],gd:'r193',h:'เปลี่ยนรหัสผ่านได้แล้ว และลืมรหัสผ่านกู้ได้ทางอีเมล ฟรี รอบ 193',b:L.slice()})}catch(e){}
+ const TT='เปลี่ยนรหัสผ่าน และลืมรหัสผ่าน รอบ 193';
+ const put=()=>{try{const G=window.__GDX;if(!Array.isArray(G)||G.some(x=>x&&x[0]===TT))return 0;G.unshift([TT,L.slice()]);return 1}catch(e){return 0}};put();setTimeout(put,4000);
+ /* ตัวตรวจ */
+ const chk=()=>{const o=[];try{
+   if(KEYS[CODE]!==ACT)o.push('บัญชี: ปุ่ม Shift ขีดกลาง ไม่ได้ผูกกับเมนูบัญชีและรหัสผ่าน');
+   if(typeof A[ACT]!=='function')o.push('บัญชี: ไม่มีคำสั่งเมนูบัญชีและรหัสผ่าน');
+   if(!MAIN.some(m=>m&&m[1]===CODE))o.push('บัญชี: เมนูโทรศัพท์ไม่มีปุ่มบัญชีและรหัสผ่าน');
+   else{const g=MOBG.find(x=>x&&x[0]==='set');if(!g||!Array.isArray(g[2])||!g[2].includes(CODE))o.push('บัญชี: ปุ่มบัญชีและรหัสผ่านไม่อยู่ในหมวด เสียง คู่มือ และระบบ ของเมนูโทรศัพท์')}
+   const P=$('pad');if(P&&!P.querySelector('[data-code="'+CODE+'"]'))o.push('บัญชี: แผงปุ่มสัมผัสไม่มีปุ่มรหัสผ่าน');
+   if(!document.getElementById('l_fgt'))o.push('บัญชี: หน้าเข้าสู่ระบบไม่มีปุ่มลืมรหัสผ่าน');
+   const a=window.__PW193;if(!a||typeof a.chg!=='function'||typeof a.mail!=='function'||typeof a.who!=='function'||typeof a.st!=='function')o.push('บัญชี: ตัวเข้าระบบไม่มีระบบเปลี่ยนรหัสผ่าน');
+   else{const s=a.st()||{},n=Date.now();if(s.busy&&!(n-s.bt<60000))o.push('บัญชี: ตัวเข้าระบบค้างสถานะกำลังเปลี่ยนรหัสผ่าน');if(s.mailBusy&&!(n-s.mbt<60000))o.push('บัญชี: ตัวเข้าระบบค้างสถานะกำลังส่งอีเมล')}
+   const i=$('in');if(i){if(mode!=='input'&&i.type!=='text')o.push('บัญชี: ช่องพิมพ์ค้างเป็นช่องรหัสผ่านทั้งที่ไม่ได้ถามรหัส');else if(mode==='input'&&i.type==='password'&&!(askO&&askO.pw))o.push('บัญชี: ช่องพิมพ์เป็นช่องรหัสผ่านทั้งที่ไม่ได้ถามรหัส')}
+   if(PG.busy&&!(Date.now()-PG.bt<60000))o.push('บัญชี: เมนูบัญชีค้างสถานะกำลังทำรายการ');
+   if(PG.err>10)o.push('บัญชี: เมนูบัญชีผิดพลาดหลายครั้ง '+PG.err);
+   const n=NEWS.find(x=>x&&x.gd==='r193'),p=NEWS.find(x=>x&&x.gd==='r192');if(!n)o.push('รอบ 193: ไม่มีข่าว');else if(p&&n.id<=p.id)o.push('รอบ 193: ข่าวรอบ 193 ไม่ได้อยู่หลังข่าวรอบ 192');
+   if(!window.__GOPEN||typeof window.__GOPEN.r193!=='function')o.push('รอบ 193: ไม่มีคู่มือละเอียด')}catch(e){o.push('รอบ 193 ตัวตรวจพัง '+e.message)}return o};
+ CHK.push(()=>{try{return chk()}catch(e){return['รอบ 193 ตัวตรวจพัง '+e.message]}});
+ /* ตัวซ่อม: ผูกปุ่มคืน ใส่ปุ่มในเมนูโทรศัพท์และแผงปุ่มคืน คืนช่องพิมพ์เป็นช่องข้อความและล้างค่าที่ค้าง ปลดสถานะค้าง ใส่คู่มือคืน */
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{
+   if(!KEYS[CODE]){KEYS[CODE]=ACT;fx.push(['acct193k','ผูกปุ่ม Shift ขีดกลาง กับเมนูบัญชีและรหัสผ่านคืน'])}
+   if(!MAIN.some(m=>m&&m[1]===CODE)){MAIN.push(MI);try{renderMob()}catch(e){}fx.push(['acct193m','ใส่ปุ่มบัญชีและรหัสผ่านในเมนูโทรศัพท์คืน'])}
+   {const g=MOBG.find(x=>x&&x[0]==='set');if(g&&Array.isArray(g[2])&&!g[2].includes(CODE)){g[2].push(CODE);try{renderMob()}catch(e){}fx.push(['acct193g','จัดปุ่มบัญชีและรหัสผ่านเข้าหมวด เสียง คู่มือ และระบบ คืน'])}}
+   if(addPad())fx.push(['acct193p','ใส่ปุ่มรหัสผ่านในแผงปุ่มสัมผัสคืน']);
+   const i=$('in');if(i&&mode!=='input'&&i.type!=='text'){i.value='';i.type='text';i.removeAttribute('autocomplete');fx.push(['acct193i','คืนช่องพิมพ์เป็นช่องข้อความและล้างค่าที่ค้าง'])}
+   if(PG.busy&&!(Date.now()-PG.bt<60000)){free();fx.push(['acct193b','ปลดสถานะกำลังทำรายการบัญชีที่ค้าง'])}
+   const a=window.__PW193;if(a&&typeof a.unstick==='function'&&a.unstick())fx.push(['acct193u','ปลดสถานะค้างของตัวเปลี่ยนรหัสผ่าน']);
+   if(PG.err>10)PG.err=0;
+   if(put())fx.push(['gd193','ใส่เรื่องรอบ 193 ในคู่มือละเอียดคืน'])}catch(e){}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{chk().forEach(m=>is.push(m));
+  try{if(!/askO\.pw/.test(String(ask)))is.push('บัญชี: ask ไม่รู้จักช่องรหัสผ่าน');if(!/type/.test(String(endAsk)))is.push('บัญชี: endAsk ไม่คืนช่องพิมพ์เป็นช่องข้อความ')}catch(e){is.push('รอบ 193 ตัวตรวจลึกพัง '+e.message)}});
+ window.__ACCT193={PG,chk,L,CODE};
+})()}catch(e){console.error('R193',e);try{bugLog('รอบ 193','ระบบบัญชีและรหัสผ่านไม่สำเร็จ: '+e)}catch(x){}}
 
 </script>
 <!-- ชุดเสียงจริง 541 เสียง แบบ MP3 base64: Kenney (kenney.nl ใบอนุญาต CC0) 94 เสียง + เสียงบันทึกจริง 447 เสียง ใบอนุญาต CC0 และสาธารณสมบัติ (ชื่อขึ้นต้น r_ เช่น เสียงเท้าตามพื้น น้ำ ลม อสูร วิชา ของใช้ ผู้บันทึกเสียงครบในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม) เกมอ่านจากแท็กนี้ ห้ามย้ายไปไว้หลังสคริปต์ตัวโหลด -->
@@ -18737,6 +18846,86 @@ window.__RENAME=async nm=>{try{nm=String(nm||'').trim();if(nm.length<2)return '�
  else{const a=accs(),k=curMail;if(!a[k])return 'ไม่พบบัญชีในเครื่องนี้';a[k].name=nm;if(!put(a))return 'บันทึกไม่ได้ เบราว์เซอร์ปิดการเก็บข้อมูล'}
  window.__NAME=nm;window.__NAMESRC='srv';try{['ipo_rem','ipo_pre'].forEach(k=>{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.m){o.n=nm;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}
  return ''}catch(e){return 'เปลี่ยนชื่อไม่สำเร็จ '+((e&&e.code)||(e&&e.message)||'')}}; /* รอบ 17: บัตรเปลี่ยนชื่อ เรียกจากตัวเกม คืนข้อความผิดพลาด หรือว่างถ้าสำเร็จ */
+/* ===== รอบ 193 (29 พ.ย. 2569): เปลี่ยนรหัสผ่าน และลืมรหัสผ่าน ฟรี ไม่ต้องซื้อ =====
+   หน้าเข้าสู่ระบบ: ปุ่ม l_fgt ส่งลิงก์ตั้งรหัสผ่านใหม่ (Firebase sendPasswordResetEmail ภาษาไทย) ไปที่อีเมลในช่องอีเมล
+   ในเกม (ปุ่ม Shift ขีดกลาง เรียกผ่าน window.__PW193):
+     chg(รหัสตอนนี้, รหัสใหม่, เรียกกลับเมื่อผลมาช้า) = ยืนยันตัวตนใหม่ด้วยรหัสตอนนี้ (reauthenticateWithCredential) แล้ว updatePassword คืนข้อความว่างเมื่อสำเร็จ
+     mail(อีเมล) ไม่ใส่อีเมล = อีเมลของบัญชีที่เข้าอยู่ คืน {ok, msg} / who() อีเมลของบัญชี / st() สถานะ (ไม่มีรหัสผ่าน) / unstick() ปลดสถานะค้างเกิน 60 วินาที
+   กันกดซ้ำ: อีเมลเดียวกันห่างกัน 60 วินาที เครื่องเดียวกันไม่เกิน 5 ครั้งใน 10 นาที (ที่เก็บในเครื่อง ipo_pwr193) ไม่เก็บรหัสผ่านไว้ที่ไหน ไม่จดลงบันทึก
+   เปลี่ยนรหัสในเกมแล้ว เครื่องนี้เล่นต่อได้ (เซิร์ฟเวอร์ให้บัตรผ่านชุดใหม่) เครื่องอื่นที่จำการเข้าสู่ระบบไว้ต้องเข้าใหม่ด้วยรหัสใหม่ (Firebase ยกเลิกบัตรผ่านเดิม)
+   ลิงก์กลับเข้าเกมหลังตั้งรหัส (continue URL) ใช้เมื่อโดเมนเกมอยู่ในรายชื่อที่ Firebase อนุญาต ไม่อยู่ ส่งแบบไม่มีลิงก์กลับแทนเอง */
+try{
+ const PW9={busy:0,bt:0,mailBusy:0,mbt:0,ok:0,fail:0,mailOk:0,mailFail:0,late:0,lateOk:0,noCu:0,err:'',t:0,fix:0};
+ const RK9='ipo_pwr193',MRE9=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+ const code9=e=>String((e&&(e.code||e.message))||e||'');
+ const rl9=()=>{try{const o=JSON.parse(localStorage.getItem(RK9)||'null');if(o&&typeof o==='object'&&o.m&&typeof o.m==='object'&&Array.isArray(o.a))return o}catch(e){}return{m:{},a:[]}};
+ const rlPut9=o=>{try{const n=Date.now();o.a=o.a.filter(t=>Number.isFinite(t)&&n-t<600000&&n>=t).slice(-20);Object.keys(o.m).forEach(k=>{const t=+o.m[k]||0;if(!(n-t<86400000&&n>=t))delete o.m[k]});localStorage.setItem(RK9,JSON.stringify(o))}catch(e){}};
+ const err9=(e,w)=>{const c=code9(e),M=w==='mail';
+  if(c==='timeout')return M?'เซิร์ฟเวอร์ตอบช้า อีเมลอาจส่งไปแล้ว รอดูในกล่องจดหมายและจดหมายขยะสักครู่ก่อนกดส่งใหม่':'เซิร์ฟเวอร์ตอบช้า ยังไม่ได้เปลี่ยนรหัสผ่าน ลองใหม่อีกครั้ง';
+  if(/user-mismatch/.test(c))return 'บัญชีที่ยืนยันไม่ตรงกับบัญชีที่เข้าอยู่ กด F10 ออกจากระบบ แล้วเข้าใหม่';
+  if(/wrong-password|invalid-credential|invalid-login-credentials/.test(c))return 'รหัสผ่านที่ใช้อยู่ตอนนี้ไม่ถูกต้อง ถ้าจำไม่ได้ ให้เลือก ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล';
+  if(/user-not-found/.test(c))return M?'ไม่พบบัญชีที่ใช้อีเมลนี้ ตรวจตัวสะกดอีเมลอีกครั้ง ต้องเป็นอีเมลเดียวกับตอนสร้างบัญชี':'ไม่พบบัญชีนี้บนเซิร์ฟเวอร์ กด F10 ออกจากระบบ แล้วเข้าใหม่';
+  if(/user-disabled/.test(c))return 'บัญชีนี้ถูกระงับ แจ้งผู้พัฒนาเกม';
+  if(/too-many-requests/.test(c))return M?'ขอบ่อยเกินไป เซิร์ฟเวอร์พักไว้ชั่วคราว รอสักครู่แล้วลองใหม่':'ใส่รหัสผ่านผิดหลายครั้งเกินไป เซิร์ฟเวอร์พักไว้ชั่วคราว รอสักครู่แล้วลองใหม่';
+  if(/quota-exceeded/.test(c))return 'วันนี้เซิร์ฟเวอร์ส่งอีเมลตั้งรหัสใหม่ครบจำนวนแล้ว ลองใหม่พรุ่งนี้';
+  if(/invalid-email|missing-email/.test(c))return 'อีเมลไม่ถูกต้อง ตรวจตัวสะกดอีกครั้ง';
+  if(/weak-password/.test(c))return 'รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว';
+  if(/password-does-not-meet-requirements/.test(c))return 'รหัสผ่านใหม่ยังไม่ผ่านกฎของเซิร์ฟเวอร์ ลองตั้งให้ยาวขึ้น และผสมตัวอักษรกับตัวเลข';
+  if(/requires-recent-login|user-token-expired|invalid-user-token|token-expired/.test(c))return 'การเข้าสู่ระบบในเครื่องนี้หมดอายุ กด F10 ออกจากระบบ แล้วเข้าใหม่ จึงจะเปลี่ยนรหัสได้';
+  if(/network-request-failed|offline/.test(c))return 'ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
+  if(/operation-not-allowed/.test(c))return 'เซิร์ฟเวอร์ยังไม่เปิดการเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน แจ้งผู้พัฒนาเกม';
+  return (M?'ส่งอีเมลไม่สำเร็จ':'เปลี่ยนรหัสผ่านไม่สำเร็จ')+' รหัสข้อผิดพลาด '+(c.replace(/^auth\//,'').slice(0,40)||'ไม่ทราบ')};
+ const who9=()=>{try{if(CLOUD){const u=FB&&FB.auth&&FB.auth.currentUser;return u&&u.email?String(u.email).toLowerCase():''}}catch(e){return ''}return String(curMail||'')};
+ const mail9=async em=>{let R=null;try{em=String(em==null?'':em).trim().toLowerCase();if(!em)em=who9();
+   if(!em)return{ok:0,msg:'ใส่อีเมลที่ใช้สมัครเกมในช่องอีเมลก่อน แล้วกดปุ่ม ลืมรหัสผ่าน อีกครั้ง'};
+   if(!MRE9.test(em)||em.length>120)return{ok:0,msg:'อีเมลไม่ถูกต้อง ตรวจตัวสะกดอีกครั้ง'};
+   if(!CLOUD)return{ok:0,msg:'โหมดเก็บในเครื่อง ส่งอีเมลตั้งรหัสใหม่ไม่ได้'};
+   if(!FB)return{ok:0,msg:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า'};
+   if(PW9.mailBusy)return{ok:0,msg:'กำลังส่งคำขออยู่ รอสักครู่'};
+   R=rl9();const n=Date.now(),l=+R.m[em]||0;
+   if(l&&n>=l&&n-l<60000)return{ok:0,msg:'เพิ่งส่งไปที่อีเมลนี้เมื่อ '+Math.max(1,Math.round((n-l)/1000))+' วินาทีก่อน รออีก '+Math.max(1,Math.ceil((60000-(n-l))/1000))+' วินาทีค่อยส่งใหม่ ระหว่างนี้ดูในกล่องจดหมายและจดหมายขยะ'};
+   if(R.a.filter(t=>n>=t&&n-t<600000).length>=5)return{ok:0,msg:'เครื่องนี้ขอส่งอีเมลครบ 5 ครั้งใน 10 นาทีแล้ว รอสักครู่แล้วลองใหม่'};
+   PW9.mailBusy=1;PW9.mbt=n;
+   try{try{FB.auth.languageCode='th'}catch(e){}
+    let sent=0;
+    if(!PW9.noCu){try{await TO(FB.au.sendPasswordResetEmail(FB.auth,em,{url:String(location.href).split('#')[0].split('?')[0]}),20000);sent=1}catch(e){if(!/continue-uri|unauthorized-domain/.test(code9(e)))throw e;PW9.noCu=1}}/* โดเมนเกมยังไม่อยู่ในรายชื่อที่อนุญาต ส่งแบบไม่มีลิงก์กลับเข้าเกม */
+    if(!sent)await TO(FB.au.sendPasswordResetEmail(FB.auth,em),20000);
+    R.m[em]=Date.now();R.a.push(Date.now());rlPut9(R);PW9.mailOk++;PW9.t=Date.now();
+    return{ok:1,msg:'ส่งคำขอแล้ว ถ้า '+em+' เป็นอีเมลที่ใช้สมัครเกม จะได้รับอีเมลตั้งรหัสผ่านใหม่ภายในไม่กี่นาที จาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ เปิดลิงก์ในอีเมล ตั้งรหัสผ่านใหม่อย่างน้อย 6 ตัว แล้วกลับมาเข้าสู่ระบบด้วยชื่อตัวละคร อีเมล และรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',em}}
+   catch(e){PW9.mailFail++;PW9.err=code9(e).slice(0,40);if(code9(e)==='timeout'){R.m[em]=Date.now();R.a.push(Date.now());rlPut9(R)}return{ok:0,msg:err9(e,'mail')}}
+   finally{PW9.mailBusy=0}}catch(e){PW9.mailBusy=0;PW9.mailFail++;return{ok:0,msg:'ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง'}}};
+ const chg9=async(cur,nw,onLate)=>{try{cur=typeof cur==='string'?cur:'';nw=typeof nw==='string'?nw:'';
+   if(!cur)return 'ยังไม่ได้ใส่รหัสผ่านที่ใช้อยู่ตอนนี้';
+   if(nw.length<6)return 'รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว';
+   if(nw.length>100)return 'รหัสผ่านใหม่ยาวเกินไป ไม่เกิน 100 ตัว';
+   if(nw!==nw.trim())return 'รหัสผ่านใหม่ห้ามขึ้นต้นหรือลงท้ายด้วยช่องว่าง';
+   if(nw===cur)return 'รหัสใหม่ต้องไม่เหมือนรหัสเดิม';
+   if(PW9.busy)return 'กำลังเปลี่ยนรหัสผ่านอยู่ รอสักครู่';
+   PW9.busy=1;PW9.bt=Date.now();
+   try{
+    if(!CLOUD){const k=curMail,a=accs();if(!a[k])return 'ไม่พบบัญชีในเครื่องนี้';if(!(await pwOk(a[k],k,cur)))return 'รหัสผ่านที่ใช้อยู่ตอนนี้ไม่ถูกต้อง';const b=accs();if(!b[k])return 'ไม่พบบัญชีในเครื่องนี้';b[k].hash=await hs(nw,b[k].salt);if(!put(b))return 'บันทึกรหัสใหม่ไม่ได้ เบราว์เซอร์ปิดการเก็บข้อมูล';PW9.ok++;PW9.t=Date.now();return ''}/* โหมดเก็บในเครื่อง (ไม่ได้ใช้ตอนออนไลน์) */
+    if(!FB)return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง';
+    const u=FB.auth.currentUser;if(!u||!u.email)return 'ยังไม่ได้เข้าสู่ระบบบนเซิร์ฟเวอร์ กด F10 ออกจากระบบ แล้วเข้าใหม่';
+    await TO(FB.au.reauthenticateWithCredential(u,FB.au.EmailAuthProvider.credential(u.email,cur)),20000);
+    let late=0;const p=FB.au.updatePassword(u,nw);
+    p.then(()=>{if(!late)return;PW9.lateOk++;PW9.ok++;PW9.t=Date.now();try{if(typeof onLate==='function')onLate('')}catch(e){}},e=>{if(!late)return;PW9.fail++;PW9.err=code9(e).slice(0,40);try{if(typeof onLate==='function')onLate(err9(e,'chg'))}catch(x){}});/* ผลมาหลังหมดเวลารอ บอกผู้เล่นทีหลัง ไม่ปล่อยให้เข้าใจผิดว่ารหัสเดิมยังใช้ได้ */
+    try{await TO(p,25000)}catch(e){if(code9(e)!=='timeout')throw e;late=1;PW9.late++;return 'เซิร์ฟเวอร์ตอบช้า ยังไม่รู้ว่าเปลี่ยนรหัสสำเร็จไหม ถ้าสำเร็จเกมจะบอกเอง ถ้าไม่มีเสียงบอก ครั้งหน้าลองเข้าสู่ระบบด้วยรหัสใหม่ก่อน ถ้าไม่ได้ให้ใช้รหัสเดิม'}
+    PW9.ok++;PW9.t=Date.now();return ''}
+   catch(e){PW9.fail++;PW9.err=code9(e).slice(0,40);return err9(e,'chg')}
+   finally{PW9.busy=0;PW9.bt=0}}catch(e){PW9.busy=0;PW9.bt=0;PW9.fail++;return 'เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง'}};
+ const st9=()=>({busy:PW9.busy,bt:PW9.bt,mailBusy:PW9.mailBusy,mbt:PW9.mbt,ok:PW9.ok,fail:PW9.fail,mailOk:PW9.mailOk,mailFail:PW9.mailFail,late:PW9.late,lateOk:PW9.lateOk,noCu:PW9.noCu,err:PW9.err,t:PW9.t,fix:PW9.fix,cloud:CLOUD?1:0,fb:FB?1:0});
+ const unstick9=()=>{let n=0;const t=Date.now();if(PW9.busy&&!(t-PW9.bt<60000)){PW9.busy=0;PW9.bt=0;n++}if(PW9.mailBusy&&!(t-PW9.mbt<60000)){PW9.mailBusy=0;n++}PW9.fix+=n;return n};
+ window.__PW193=Object.freeze({chg:chg9,mail:mail9,who:who9,st:st9,unstick:unstick9});
+ const fg9=E('l_fgt');
+ if(fg9)fg9.onclick=async()=>{if(fg9.getAttribute('aria-busy')==='true')return;fg9.setAttribute('aria-busy','true');
+  try{const em=String(E('l_mail').value||'').trim().toLowerCase();
+   if(!em){msg('ใส่อีเมลที่ใช้สมัครเกมในช่องอีเมลก่อน แล้วกดปุ่ม ลืมรหัสผ่าน อีกครั้ง');try{E('l_mail').focus()}catch(e){}return}
+   if(!MRE9.test(em)){msg('อีเมลไม่ถูกต้อง ตรวจตัวสะกดอีกครั้ง');try{E('l_mail').focus()}catch(e){}return}
+   msg('กำลังส่งคำขอตั้งรหัสผ่านใหม่ไปที่ '+em+' รอสักครู่');
+   const r=await mail9(em);msg(r&&typeof r.msg==='string'?r.msg:'ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง');
+   if(r&&r.ok){try{let p=null;try{p=JSON.parse(localStorage.getItem('ipo_pre')||'null')}catch(e){}if(!p||typeof p!=='object')p={};p.m=em;const nm=String(E('l_name').value||'').trim();if(nm)p.n=nm;localStorage.setItem('ipo_pre',JSON.stringify(p))}catch(e){}}/* จำอีเมลไว้ กลับมาหลังตั้งรหัสใหม่ ช่องอีเมลกรอกให้แล้ว */
+  }catch(e){msg('ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง')}finally{fg9.removeAttribute('aria-busy')}};
+}catch(e){try{console.error('R193 รหัสผ่าน',e)}catch(x){}}
  E('l_pass').addEventListener('keydown',e=>{if(e.key==='Enter')E('l_in').onclick()});
 E('l_out').onclick=async()=>{try{localStorage.removeItem('ipo_rem');localStorage.removeItem('ipo_tok');sessionStorage.removeItem('ipo_sess')}catch(e){}try{if(typeof window.__CLOUD_FLUSH==='function')await Promise.race([window.__CLOUD_FLUSH(),new Promise(r=>setTimeout(r,4000))])}catch(e){}/* ส่งเซฟล่าสุดขึ้นเซิร์ฟเวอร์ก่อนออกจากบัญชี (เดิมออกก่อนแล้วค่อยส่ง ทำให้ส่งไม่ผ่านเพราะไม่มีสิทธิ์แล้ว ความคืบหน้าล่าสุดหาย) รอไม่เกิน 4 วินาที */try{if(typeof FB!=='undefined'&&FB)await Promise.race([FB.au.signOut(FB.auth),new Promise(r=>setTimeout(r,4000))])}catch(e){}location.reload()};
 try{const s=sessionStorage.getItem('ipo_sess')||remM();
