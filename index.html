@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1795939897053">
+<meta name="ipo-build" content="1796015877488">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -12,7 +12,7 @@ h1{font-size:18px;margin:0 0 6px}#stat{border:1px solid var(--bd);padding:6px;ma
 #log{height:30vh;overflow:auto;border:1px solid var(--bd);padding:6px;margin-bottom:6px}
 #in{width:100%;box-sizing:border-box;font-size:16px;padding:6px;margin-bottom:6px}
 #pad,#mob{display:flex;flex-wrap:wrap;gap:4px}#pad[hidden],#mob[hidden]{display:none}#mob button{flex:1 1 45%;text-align:left;padding:10px}#mob div{flex:1 1 100%;padding:6px 2px}#pad button,#mob button{min-width:44px;min-height:44px;font-size:15px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
-#login{max-width:420px;margin:0 auto;padding:8px}#login label{display:block;margin-top:10px}#login input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin-top:4px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}.lb{display:flex;gap:8px;margin-top:14px}.lb button{flex:1;min-height:44px;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}#login[hidden]{display:none}.sm{font-size:13px}</style></head><body>
+#login,#pwrs{max-width:420px;margin:0 auto;padding:8px}#login label,#pwrs label{display:block;margin-top:10px}#login input,#pwrs input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin-top:4px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}.lb{display:flex;gap:8px;margin-top:14px}.lb button{flex:1;min-height:44px;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}#login[hidden],#pwrs[hidden],#pr_form[hidden]{display:none}#pwrs input[type=checkbox]{width:auto;margin-right:8px}.sm{font-size:13px}</style></head><body>
 <section id="login" aria-label="เข้าสู่ระบบ"><h1>เข้าสู่ระบบ มรรคาเซียนออนไลน์</h1><p id="lmsg" role="alert"></p>
 <label for="l_name">ชื่อตัวละคร</label><input id="l_name" autocomplete="nickname" maxlength="20">
 <label for="l_mail">อีเมล</label><input id="l_mail" type="email" autocomplete="email">
@@ -21,8 +21,16 @@ h1{font-size:18px;margin:0 0 6px}#stat{border:1px solid var(--bd);padding:6px;ma
 <label class="sm"><input type="checkbox" id="l_rem" checked> จำการเข้าสู่ระบบในเครื่องนี้ (ไม่ต้องใส่รหัสผ่านใหม่ทุกครั้ง)</label>
 <div class="lb"><button id="l_in" type="button">เข้าสู่ระบบ</button><button id="l_new" type="button">สร้างบัญชีใหม่</button></div>
 <div class="lb"><button id="l_fgt" type="button">ลืมรหัสผ่าน ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล</button></div>
-<p class="sm" id="l_fgth">ลืมรหัสผ่าน: ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน เกมจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลนั้น ฟรี</p>
+<p class="sm" id="l_fgth">ลืมรหัสผ่าน: ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน เกมจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลนั้น ฟรี ลิงก์ใช้ได้ 1 ชั่วโมง ถ้าขอหลายครั้งให้ใช้ลิงก์ในอีเมลฉบับล่าสุด</p>
 <p class="sm">บัญชีเก็บในเบราว์เซอร์เครื่องนี้ ไม่ใช้รหัสผ่านเดียวกับที่อื่น</p></section>
+<section id="pwrs" hidden aria-labelledby="pr_h"><h1 id="pr_h" tabindex="-1">ตั้งรหัสผ่านใหม่ มรรคาเซียนออนไลน์</h1><p id="pr_msg" role="alert"></p>
+<div id="pr_form" hidden><label for="pr_mail">อีเมลของบัญชีที่จะตั้งรหัสผ่านใหม่</label><input id="pr_mail" type="email" autocomplete="username" readonly>
+<label for="pr_p1">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input id="pr_p1" type="password" autocomplete="new-password" aria-describedby="pr_desc"><p id="pr_desc" class="sm"></p>
+<label for="pr_p2">พิมพ์รหัสผ่านใหม่อีกครั้งให้ตรงกัน</label><input id="pr_p2" type="password" autocomplete="new-password" aria-describedby="pr_desc2"><p id="pr_desc2" class="sm">พิมพ์เสร็จแล้วกด Enter หรือกดปุ่ม บันทึกรหัสผ่านใหม่ แล้วเข้าเกม</p>
+<label class="sm"><input type="checkbox" id="pr_show"> แสดงรหัสผ่านที่พิมพ์เป็นตัวอักษร (ให้ตัวอ่านหน้าจออ่านทวนได้)</label>
+<div class="lb"><button id="pr_ok" type="button">บันทึกรหัสผ่านใหม่ แล้วเข้าเกม</button></div></div>
+<div class="lb"><button id="pr_retry" type="button" hidden>ลองอีกครั้ง</button><button id="pr_new" type="button" hidden>ขอลิงก์ตั้งรหัสผ่านใหม่อีกครั้ง</button><button id="pr_back" type="button">กลับไปหน้าเข้าสู่ระบบ</button></div></section>
+<script>/* รอบ 194: เปิดจากลิงก์ในอีเมล สลับไปหน้าตั้งรหัสผ่านใหม่ทันที ไม่ต้องรอไฟล์เกมโหลดเสร็จ (ตัวเข้าระบบท้ายไฟล์ตรวจลิงก์จริงอีกครั้ง ถ้าลิงก์ใช้ไม่ได้จะคืนหน้าเข้าสู่ระบบเอง) */try{if(/(^|[?&#])oobCode=/.test(location.search+'&'+location.hash.replace(/^#/,''))&&/(^|[?&#])mode=/.test(location.search+'&'+location.hash.replace(/^#/,''))){document.getElementById('login').hidden=true;document.getElementById('pwrs').hidden=false;document.getElementById('pr_msg').textContent='กำลังเปิดหน้าตั้งรหัสผ่านใหม่ รอสักครู่'}}catch(e){}</script>
 <main hidden role="application" aria-label="เกมมรรคาเซียนออนไลน์" tabindex="0" id="app">
 <h1>มรรคาเซียนออนไลน์</h1>
 <div id="stat"></div>
@@ -3932,7 +3940,8 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   w:['r_lp_windhigh_1',.12,0],rd:['r_lp_windopen_1',.11,0],m:['r_lp_windhigh_1',.15,0],c:['r_lp_citychina_1',.11,0],k1:['r_lp_windhigh_1',.07,0],k2:['r_lp_riverbirds_1',.08,0],k3:['r_lp_breeze_1',.07,0],in:['r_lp_market_1',.03,1200]};/* รอบที่ 5: เลิกตัดเสียงแหลมจนอับ เหลือเฉพาะเสียงผู้คนในตลาดที่ไกล (2200) และเสียงข้างนอกผ่านผนังอาคาร (1200) */
  const CBED={cm:['r_lp_cityxian_1',.14,0],cl:['r_lp_windopen_1',.05,0],ci:['r_lp_market_1',.1,1500],cq:['r_lp_crowd_1',.09,0],cg:['r_lp_forestbirds_1',.07,0],cs:['r_lp_windopen_1',.09,0]};ZBED.fb=['r_lp_forestbirds_1',.13,0];Object.assign(ZBED,{cm:['r_lp_market_1',.12,2000],e1:['r_lp_windopen_1',.1,0],tf:['r_lp_breeze_1',.09,0],tw:['r_lp_waterflow_1',.07,0],dk:['r_lp_market_1',.09,1700],k4:['r_lp_deephum_1',.1,0],ew1:['r_lp_horror_1',.12,0],ew2:['r_lp_graveyard_1',.14,0]});/* รอบ 15: บรรยากาศสถานที่ใหม่ทางตะวันออก */ZBED.fs=['r_lp_riverbirds_1',.12,0];Object.assign(ZBED,{wb:ZBED.w,ma:ZBED.m,mp:ZBED.m,g1:['r_lp_storm_1',.12,0],g2:ZBED.m,g3:ZBED.w,g4:['r_lp_forestbirds_1',.14,0],g5:['r_lp_riverbirds_1',.13,0],g6:['r_lp_campfire_1',.2,0],n1:['r_lp_storm_1',.12,0],n2:ZBED.w,n3:['r_lp_campfire_1',.2,0],d1:['r_lp_windblow_1',.14,0],d2:ZBED.b,d3:['r_lp_storm_1',.13,0]});/* รอบ 95: บรรยากาศใหม่ ป่ามีนก ลำธารมีนก พายุฝนฟ้าคะนอง ไฟปะทุ ลมหิมะ ลมสุสาน *//* PATCH 34 เสียงพื้นหลังเฉพาะย่านและป่าใหม่ */
   const zbedOf=()=>{const z=zoneAt(S.x,S.y),h=!!z&&/^bd_h[mr]/.test(z.id);if(h&&!zbedOf.h)window.__HMIN99=Date.now();zbedOf.h=h;return bedOfZ(z)};/* จำเวลาเข้าบ้าน ให้ตัวตรวจเว้น 3 วินาทีระหว่างเสียงเมืองค่อยๆ จางออก */
-  const bedOfZ=z=>{if(!z)return null;{const q9=window.__Q9BED&&window.__Q9BED(z);if(q9)return q9}/* รอบ 189: ลูปบรรยากาศประจำสถานที่ ไม่ซ้ำกันทุกแห่ง */if(window.__PWBED){const b9=window.__PWBED(z.id,S.x,S.y);if(b9!==undefined)return b9}/* รอบ 135 โลกใบเล็ก */if(/^bd_h[mr]/.test(z.id))return null;/* รอบ 99: บ้านและถ้ำพำนักของผู้เล่น (bd_hm ห้องหลัก bd_hr ห้องปิด) ไม่ได้อยู่ในเมือง เดิมนับเป็นอาคารทั่วไปจึงได้ยินเสียงตลาดผ่านผนัง ตอนนี้ในบ้านเงียบสงบ */if(/^bd_sh/.test(z.id))return ['r_lp_windhigh_1',.05,650];/* รอบที่ 21: ในเรือเหาะเงียบ ได้ยินลมข้างนอกแผ่วๆ ผ่านลำเรือ ตอนเรือบินลมดังขึ้น */if(z.id==='c'&&window.__CAPD){const k=window.__CAPD(S.x,S.y);if(k&&CBED[k])return CBED[k]}return ZBED[(/^bd_/.test(z.id)||z.id==='ps_in')?'in':z.id]||null};
+  const bedOfZ=z=>{if(!z)return null;{const e9=ZBED[z.id];if(e9&&/^r_engt[1-4]_1$/.test(String(e9[0])))return e9}/* รอบ 194: ห้องโดยสารเรือเหาะของสมาคมเรือ (sgcab0 ถึง sgcab3) เสียงเครื่องเรือจริงตามชั้นเรือต้องชนะลูปประจำสถานที่ของรอบ 189 เดิมลูปรอบ 189 (เสียงฝนบนเต็นท์ เสียงสนาม) ทับ เสียงเครื่องเรือจึงหาย */{const q9=window.__Q9BED&&window.__Q9BED(z);if(q9)return q9}/* รอบ 189: ลูปบรรยากาศประจำสถานที่ ไม่ซ้ำกันทุกแห่ง */if(window.__PWBED){const b9=window.__PWBED(z.id,S.x,S.y);if(b9!==undefined)return b9}/* รอบ 135 โลกใบเล็ก */if(/^bd_h[mr]/.test(z.id))return null;/* รอบ 99: บ้านและถ้ำพำนักของผู้เล่น (bd_hm ห้องหลัก bd_hr ห้องปิด) ไม่ได้อยู่ในเมือง เดิมนับเป็นอาคารทั่วไปจึงได้ยินเสียงตลาดผ่านผนัง ตอนนี้ในบ้านเงียบสงบ */if(/^bd_sh/.test(z.id))return ['r_lp_windhigh_1',.05,650];/* รอบที่ 21: ในเรือเหาะเงียบ ได้ยินลมข้างนอกแผ่วๆ ผ่านลำเรือ ตอนเรือบินลมดังขึ้น */if(z.id==='c'&&window.__CAPD){const k=window.__CAPD(S.x,S.y);if(k&&CBED[k])return CBED[k]}return ZBED[(/^bd_/.test(z.id)||z.id==='ps_in')?'in':z.id]||null};
+  HOOK.bedOfZ=bedOfZ;/* รอบ 194: ให้ตัวตรวจถามได้ว่าแต่ละเขตเล่นลูปอะไรจริง */
   (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{Z.forEach(z=>{if(/^bd_h[mr]/.test(z.id)&&!(window.__PWBED&&window.__PWBED(z.id,0,0))&&bedOfZ(z)&&!(window.__Q9BED&&window.__Q9BED(z)))is.push('บ้าน: ในบ้าน '+z.id+' ยังมีเสียงบรรยากาศเมือง')})}catch(e){is.push('บ้าน: ตรวจเสียงในบ้านไม่ได้ '+e.message)}});
   CHK.push(()=>{const o=[];try{const z=zoneAt(S.x,S.y);const L9=BED.L.zone;if(z&&/^bd_h[mr]/.test(z.id)&&!(window.__PWBED&&window.__PWBED(z.id,0,0))&&L9&&L9.name&&!/^r_q9b/.test(L9.name)&&Date.now()-(window.__HMIN99||0)>3000)o.push('บ้าน: มีเสียงบรรยากาศเมืองดังในบ้าน')}catch(e){}return o});
  setInterval(()=>{try{const on=typeof buff!=='undefined'&&buff>0&&Date.now()<buff&&!document.hidden;bedSet('shield',on?'r_lp_shield_1':null,on?.16:0,0,20000,1,.35)}catch(e){BED.err++}},300);/* รอบ 96: กางเกราะปราณ มีเสียงพลังครางต่อเนื่องจนกว่าเกราะจะหมดเวลา */
@@ -15907,7 +15916,7 @@ try{(()=>{
  {const kk=['S+q','S+w','S+z','S+g'].find(k=>!KEYS[k]);if(kk){KEYS[kk]='sgstat';const L=kk.slice(2).toUpperCase(),code='S+Key'+L;if(!MAIN.some(m=>m[1]===code))MAIN.push(['สมาคมเรือเหาะ ตั๋วและการเดินทาง (Shift+'+L+')',code]);
    try{const pd=document.getElementById('pad');if(pd&&!pd.querySelector('[data-code="'+code+'"]')){const e=document.createElement('button');e.tabIndex=-1;e.onmousedown=ev=>ev.preventDefault();e.textContent='เรือโดยสาร';e.setAttribute('aria-label','ปุ่ม สมาคมเรือเหาะ ฟังตั๋ว เวลาเรือออก และเวลาถึง');e.setAttribute('data-code',code);e.onclick=()=>{if(mode==='input')return;handle({code:'Key'+L,shiftKey:true});render()};pd.appendChild(e)}}catch(e){}}
   window.__SG108K=kk||''}
- CHK.push(()=>{const o=[];try{if(sgBad())o.push('สมาคมเรือ: ค่าในเซฟผิด');try{const AU=window.__AUDIO;if(AU&&AU.ZBED)SGT.forEach((t,i)=>{const b=AU.ZBED['sgcab'+i];if(!b||!/^r_engt/.test(b[0]))o.push('สมาคมเรือ: ห้องโดยสาร'+t[0]+'ไม่มีเสียงเครื่องเรือ')})}catch(e){}sgMiss().forEach(t=>o.push('สมาคมเรือ: '+t));if(!window.__SG108K||KEYS[window.__SG108K]!=='sgstat')o.push('สมาคมเรือ: ปุ่มลัดไม่พร้อม');if(typeof window.__SPOT8!=='function')o.push('สมาคมเรือ: ไม่พบตัวเล่นเสียงตามตำแหน่ง');
+ CHK.push(()=>{const o=[];try{if(sgBad())o.push('สมาคมเรือ: ค่าในเซฟผิด');try{const AU=window.__AUDIO,BZ=HOOK.bedOfZ;if(AU&&AU.ZBED)SGT.forEach((t,i)=>{const id='sgcab'+i,b=AU.ZBED[id];if(!b||!/^r_engt/.test(b[0]))o.push('สมาคมเรือ: ห้องโดยสาร'+t[0]+'ไม่มีเสียงเครื่องเรือ');else{const z=Z.find(q=>q.id===id),p=z&&typeof BZ==='function'?BZ(z):null;if(z&&(!p||p[0]!=='r_engt'+(i+1)+'_1'))o.push('สมาคมเรือ: ห้องโดยสาร'+t[0]+'เล่นเสียงอื่นแทนเสียงเครื่องเรือ ('+((p&&p[0])||'ไม่มีเสียง')+')')}});if(typeof BZ!=='function')o.push('สมาคมเรือ: ตรวจเสียงที่เล่นจริงในห้องโดยสารไม่ได้')}catch(e){}/* รอบ 194: เดิมตรวจแค่ตาราง ZBED ลูปรอบ 189 ทับเสียงจริงแล้วตัวตรวจไม่รู้ */sgMiss().forEach(t=>o.push('สมาคมเรือ: '+t));if(!window.__SG108K||KEYS[window.__SG108K]!=='sgstat')o.push('สมาคมเรือ: ปุ่มลัดไม่พร้อม');if(typeof window.__SPOT8!=='function')o.push('สมาคมเรือ: ไม่พบตัวเล่นเสียงตามตำแหน่ง');
    const tk=S.sg108&&S.sg108.tk;if(tk&&Date.now()>tk.arr+120000)o.push('สมาคมเรือ: ตั๋วค้างเกินเวลาถึง');const AU=window.__AUDIO;if(AU&&AU.SCN)['nlc_cloud','nlc_pill','nlc_flame','nlc_beast','nlc_blood','nlc_palace','nlc_holy'].forEach(z=>{const L=AU.SCN[z];if(!L||L.some(e=>e[0]==='talk'&&e[1]>=.35))o.push('เสียงสำนัก: '+z+' ยังใช้เสียงตลาดเมือง')})}catch(e){o.push('สมาคมเรือ: ตรวจไม่สำเร็จ '+e)}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(sgBad()){const o=S.sg108;if(!o||typeof o!=='object'||Array.isArray(o))S.sg108={};SGN8();fx.push(['sg108','ซ่อมข้อมูลสมาคมเรือในเซฟ'])}if(sgMiss().length){const n=buildSG();if(n)fx.push(['sg108b','คืนท่าเรือและห้องโดยสาร '+n+' จุด'])}
    const tk=S.sg108&&S.sg108.tk;if(tk&&Date.now()>tk.arr+120000){S.sg108.tk=null;land8(tk.to,'ระบบพาเจ้าลงเรือที่ค้าง');fx.push(['sg108c','พาลงจากเรือที่ค้าง'])}}catch(e){}});
@@ -18419,7 +18428,7 @@ try{(()=>{
   'ตอนถามรหัส ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจันหรือจุด เกมไม่พูดรหัสออกเสียง ไม่เก็บรหัสไว้ในเซฟ และคนรอบตัวไม่ได้ยินอะไรเลย',
   'จำรหัสตอนนี้ไม่ได้ แต่ยังอยู่ในเกม: เลือก ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล ตั้งรหัสใหม่จากลิงก์ในอีเมล แล้วกด F10 ออกจากระบบ และเข้าสู่ระบบด้วยรหัสใหม่',
   'ลืมรหัสผ่านจนเข้าเกมไม่ได้: ที่หน้าเข้าสู่ระบบ ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล',
-  'อีเมลตั้งรหัสใหม่มาจาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ กดลิงก์ในอีเมล ตั้งรหัสใหม่อย่างน้อย 6 ตัว แล้วเข้าสู่ระบบด้วยชื่อตัวละคร อีเมล และรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',
+  'อีเมลตั้งรหัสใหม่มาจาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ กดลิงก์ในอีเมลฉบับล่าสุด (ใช้ได้ 1 ชั่วโมง ใช้ได้ครั้งเดียว) ตั้งรหัสใหม่อย่างน้อย 6 ตัว แล้วเข้าเกมด้วยรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',
   'ส่งอีเมลซ้ำได้หลังรอ 60 วินาที เครื่องเดียวส่งได้ไม่เกิน 5 ครั้งใน 10 นาที กันคนแกล้งส่งอีเมลรบกวนผู้อื่น',
   'เปลี่ยนรหัสแล้ว ตัวละครและของทุกอย่างอยู่ครบ เครื่องที่เปลี่ยนรหัสเล่นต่อได้เลย ส่วนเครื่องอื่นที่เคยจำการเข้าสู่ระบบไว้ต้องเข้าสู่ระบบใหม่ด้วยรหัสใหม่',
   'ลิงก์ตั้งรหัสใหม่ส่งไปที่อีเมลที่ใช้สมัครเท่านั้น ถ้าจำไม่ได้ว่าสมัครด้วยอีเมลไหน แจ้งผู้พัฒนาพร้อมชื่อตัวละคร'];
@@ -18457,7 +18466,7 @@ try{(()=>{
    if(!r||typeof r.msg!=='string'){PG.err++;return say('ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง',1)}
    if(!r.ok){PG.last=r.msg.slice(0,60);return say(r.msg,1)}
    PG.mail++;try{sfx('scroll')}catch(e){}
-   say('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ '+(r.em||em)+' แล้ว อีเมลมาจาก noreply@wongtragoon-6123.firebaseapp.com ภายในไม่กี่นาที ถ้าไม่เจอให้ดูในจดหมายขยะ ตั้งรหัสใหม่จากลิงก์ในอีเมลแล้ว กด F10 ออกจากระบบ แล้วเข้าสู่ระบบด้วยรหัสใหม่',1)})};
+   say('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ '+(r.em||em)+' แล้ว อีเมลมาจาก noreply@wongtragoon-6123.firebaseapp.com ภายในไม่กี่นาที ถ้าไม่เจอให้ดูในจดหมายขยะ ตั้งรหัสใหม่จากลิงก์ในอีเมลฉบับล่าสุดภายใน 1 ชั่วโมงแล้ว กด F10 ออกจากระบบ แล้วเข้าสู่ระบบด้วยรหัสใหม่',1)})};
  const howMenu=()=>menu('วิธีกู้บัญชีเมื่อลืมรหัสผ่าน และข้อควรรู้',L.map(t=>({t})).concat([{t:'กลับเมนูบัญชีและรหัสผ่าน',back:1}]),{ent:x=>{if(x&&x.back){mode='play';mn=null;return A.acct193()}if(x)say(x.t,1)}});
  A.acct193=function(){try{if(mode==='input'||mode==='confirm')return;
    const em=who();
@@ -18511,6 +18520,53 @@ try{(()=>{
   try{if(!/askO\.pw/.test(String(ask)))is.push('บัญชี: ask ไม่รู้จักช่องรหัสผ่าน');if(!/type/.test(String(endAsk)))is.push('บัญชี: endAsk ไม่คืนช่องพิมพ์เป็นช่องข้อความ')}catch(e){is.push('รอบ 193 ตัวตรวจลึกพัง '+e.message)}});
  window.__ACCT193={PG,chk,L,CODE};
 })()}catch(e){console.error('R193',e);try{bugLog('รอบ 193','ระบบบัญชีและรหัสผ่านไม่สำเร็จ: '+e)}catch(x){}}
+/* ===== รอบ 194 (30 พ.ย. 2569 ผู้บงการแจ้ง "ทำรีเซ็ตรหัสผ่านไม่ได้ เพราะเว็บที่ส่งไปไม่ได้เชื่อมกับเซิร์ฟเวอร์ และเสียงเครื่องเรือก็หาย ห้ามมีบั๊ก")
+   1) ลิงก์ตั้งรหัสผ่านใหม่ในอีเมล: หน้าเกมรับลิงก์เอง (ตัวเข้าระบบ window.__PRS194 หน้า #pwrs) ตั้งรหัสเสร็จเข้าเกมให้ทันที ไม่ต้องไปหน้าของ Firebase
+   2) เสียงเครื่องเรือในห้องโดยสารของสมาคมเรือ (sgcab0 ถึง sgcab3) กลับมา: ลูปบรรยากาศประจำสถานที่ของรอบ 189 ทับเสียงเครื่องเรือ แก้ที่ต้นฉบับ bedOfZ ให้เสียงเครื่องเรือชนะ และแก้ตัวตรวจสมาคมเรือให้ตรวจเสียงที่เล่นจริง
+   บล็อกนี้: ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ข่าว F5 คู่มือ U ไม่มีตัวแปรใหม่ใน S เซฟเก่าใช้ได้ตามเดิม ไม่มีปุ่มใหม่ในเกม ===== */
+try{(()=>{
+  const R=window.__R194={cabZ:'',cabT:0,cabBad:0,want:0};
+  const ENG=i=>'r_engt'+(i+1)+'_1';
+  const L=['ลืมรหัสผ่าน: กดปุ่ม ลืมรหัสผ่าน ที่หน้าเข้าสู่ระบบ แล้วเปิดลิงก์ในอีเมลฉบับล่าสุด ลิงก์ใช้ได้ 1 ชั่วโมงหลังส่ง และใช้ได้ครั้งเดียว',
+   'หน้าเกมรับลิงก์ในอีเมลเองได้แล้ว เปิดลิงก์แล้วเจอหัวข้อ ตั้งรหัสผ่านใหม่ มรรคาเซียนออนไลน์ ช่องแรกพิมพ์รหัสผ่านใหม่อย่างน้อย 6 ตัว กด Enter ช่องที่สองพิมพ์ซ้ำให้ตรงกัน กด Enter ตั้งเสร็จแล้วเกมเข้าสู่ระบบด้วยรหัสใหม่และพาเข้าเกมให้ทันที',
+   'ถ้าลิงก์ในอีเมลพาไปหน้าของ Firebase ที่ขึ้นหัวข้อ รีเซ็ตรหัสผ่าน ก็ใช้ได้เหมือนกัน พิมพ์รหัสใหม่ในช่อง รหัสผ่านใหม่ แล้วกดปุ่ม บันทึก จากนั้นกลับมาเข้าสู่ระบบด้วยรหัสใหม่',
+   'หน้าตั้งรหัสผ่านใหม่มีช่องติ๊ก แสดงรหัสผ่านที่พิมพ์เป็นตัวอักษร ให้ตัวอ่านหน้าจออ่านทวนได้ ทุกผลบอกด้วยข้อความแจ้งเตือนที่ตัวอ่านหน้าจออ่านเอง',
+   'ลิงก์หมดอายุหรือถูกใช้ไปแล้ว หน้าตั้งรหัสจะบอก และมีปุ่ม ขอลิงก์ตั้งรหัสผ่านใหม่อีกครั้ง เน็ตหลุดระหว่างทางมีปุ่ม ลองอีกครั้ง รีเฟรชหน้าแล้วยังทำต่อได้ภายใน 1 ชั่วโมง',
+   'แก้บั๊ก: ในห้องโดยสารเรือเหาะของสมาคมเรือ เสียงเครื่องเรือหายไป ได้ยินเสียงฝนหรือเสียงอื่นแทน ตอนนี้กลับมาเป็นเสียงเครื่องเรือจริงตามชั้นเรือทั้ง 4 ชั้น ตอนจอดเครื่องเดินเบา ตอนแล่นเครื่องดังเต็มที่ ใกล้ถึงลดเครื่อง'];
+  const IDS=['pwrs','pr_h','pr_msg','pr_form','pr_mail','pr_p1','pr_desc','pr_p2','pr_desc2','pr_show','pr_ok','pr_retry','pr_new','pr_back'];
+  const chk=()=>{const o=[];try{
+    const P=window.__PRS194;
+    if(!P||typeof P.active!=='function'||typeof P.st!=='function'||typeof P.parse!=='function'||typeof P.unstick!=='function')o.push('ลิงก์ตั้งรหัส: ตัวเข้าระบบไม่มีหน้าตั้งรหัสผ่านใหม่จากลิงก์ในอีเมล');
+    else{const s=P.st()||{},n=Date.now();if(window.__GAME_OK&&s.on)o.push('ลิงก์ตั้งรหัส: หน้าตั้งรหัสผ่านใหม่ยังทำงานค้างทั้งที่อยู่ในเกมแล้ว');if(s.busy&&!(n-(+s.bt||0)<90000))o.push('ลิงก์ตั้งรหัส: ค้างสถานะกำลังทำรายการเกิน 90 วินาที');
+     const a=P.parse('?mode=resetPassword&oobCode=AbC-1_2x&apiKey=k&lang=th'),b=P.parse('?mode=resetPassword'),c=P.parse(''),d=P.parse('?oobCode=x1');if(!a||a.mode!=='resetPassword'||a.code!=='AbC-1_2x'||b||c||d)o.push('ลิงก์ตั้งรหัส: ตัวอ่านลิงก์ในอีเมลอ่านผิด')}
+    IDS.forEach(k=>{if(!document.getElementById(k))o.push('ลิงก์ตั้งรหัส: หน้าตั้งรหัสผ่านใหม่ไม่มี '+k)});
+    if(window.__GAME_OK){const w=document.getElementById('pwrs');if(w&&!w.hidden)o.push('ลิงก์ตั้งรหัส: หน้าตั้งรหัสผ่านใหม่ยังแสดงทับเกม');if(['pr_p1','pr_p2'].some(k=>{const i=document.getElementById(k);return i&&i.value}))o.push('ลิงก์ตั้งรหัส: ช่องรหัสผ่านในหน้าตั้งรหัสใหม่มีค่าค้าง');try{if(sessionStorage.getItem('ipo_oob194'))o.push('ลิงก์ตั้งรหัส: รหัสในลิงก์อีเมลค้างอยู่ในที่เก็บของแท็บ')}catch(e){}}
+    /* เสียงเครื่องเรือที่เล่นจริงตอนอยู่ในห้องโดยสาร (ตารางและลำดับความสำคัญตรวจในตัวตรวจสมาคมเรือ) */
+    const z=zoneAt(S.x,S.y),m=z&&/^sgcab([0-3])$/.exec(z.id);
+    if(m){const n=Date.now();if(R.cabZ!==z.id){R.cabZ=z.id;R.cabT=n;R.cabBad=0}else if(n-R.cabT>12000&&ambOn&&!document.hidden&&!S.fl){const AU=window.__AUDIO,LZ=AU&&AU.BED&&AU.BED.L&&AU.BED.L.zone;if(!LZ||LZ.name!==ENG(+m[1])){R.cabBad++;o.push('เสียงเครื่องเรือ: อยู่ในห้องโดยสารแล้วยังไม่ได้ยินเสียงเครื่องเรือ ('+((LZ&&LZ.name)||'เงียบ')+')')}else R.cabBad=0}}
+    else{R.cabZ='';R.cabT=0;R.cabBad=0}
+    const n2=NEWS.find(x=>x&&x.gd==='r194'),p2=NEWS.find(x=>x&&x.gd==='r193');if(!n2)o.push('รอบ 194: ไม่มีข่าว');else if(p2&&n2.id<=p2.id)o.push('รอบ 194: ข่าวรอบ 194 ไม่ได้อยู่หลังข่าวรอบ 193');
+    if(!window.__GOPEN||typeof window.__GOPEN.r194!=='function')o.push('รอบ 194: ไม่มีคู่มือละเอียด')}catch(e){o.push('รอบ 194 ตัวตรวจพัง '+e.message)}return o};
+  CHK.push(()=>{try{return chk()}catch(e){return['รอบ 194 ตัวตรวจพัง '+e.message]}});
+  /* ข่าว คู่มือ */
+  const GL=()=>L.map(t=>({t}));
+  try{GUIDE.r194=GL}catch(e){}
+  try{(window.__GOPEN=window.__GOPEN||{}).r194=()=>{try{menu('คู่มือรอบ 194 ลิงก์ตั้งรหัสผ่านในอีเมล และเสียงเครื่องเรือ',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}}}catch(e){}
+  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-30',c:[C_SYS],gd:'r194',h:'ลิงก์ตั้งรหัสผ่านในอีเมลเปิดหน้าเกมเอง และเสียงเครื่องเรือในห้องโดยสารกลับมา รอบ 194',b:L.slice()})}catch(e){}
+  const TT='ลิงก์ตั้งรหัสผ่านในอีเมล และเสียงเครื่องเรือ รอบ 194';
+  const put=()=>{try{const G=window.__GDX;if(!Array.isArray(G)||G.some(x=>x&&x[0]===TT))return 0;G.unshift([TT,L.slice()]);return 1}catch(e){return 0}};put();setTimeout(put,4000);
+  /* ตัวซ่อม: ปิดหน้าตั้งรหัสที่ค้างทับเกม ล้างช่องรหัสและรหัสในลิงก์ คืนเสียงเครื่องเรือให้ห้องโดยสาร ขอถอดรหัสเสียงเครื่องเรือด่วนเมื่ออยู่ในห้องแล้วยังเงียบ ใส่คู่มือคืน */
+  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{
+    const P=window.__PRS194;if(P&&typeof P.unstick==='function'){const n=P.unstick();if(n)fx.push(['prs194','ปิดหน้าตั้งรหัสผ่านใหม่ที่ค้าง ล้างช่องรหัสและรหัสในลิงก์ '+n+' อย่าง'])}
+    const AU=window.__AUDIO;if(AU&&AU.ZBED)for(let i=0;i<4;i++){const id='sgcab'+i,b=AU.ZBED[id];if(Z.some(q=>q.id===id)&&(!b||!/^r_engt[1-4]_1$/.test(String(b[0])))){AU.ZBED[id]=[ENG(i),.24,3200];fx.push(['eng194'+i,'คืนเสียงเครื่องเรือให้ห้องโดยสาร '+id])}}
+    if(R.cabBad&&R.cabZ&&AU&&typeof AU.knWant==='function'){const i=+R.cabZ.slice(5);AU.knWant(ENG(i),1);R.want++;fx.push(['eng194w','ขอถอดรหัสเสียงเครื่องเรือห้องโดยสารด่วน'])}
+    if(put())fx.push(['gd194','ใส่เรื่องรอบ 194 ในคู่มือละเอียดคืน'])}catch(e){}});
+  (window.__R5DGH=window.__R5DGH||[]).push(is=>{chk().forEach(m=>is.push(m));
+   try{const BZ=HOOK.bedOfZ,KN=window.__AUDIO&&window.__AUDIO.KN;if(typeof BZ!=='function')is.push('เสียงเครื่องเรือ: ไม่มี bedOfZ');
+    else for(let i=0;i<4;i++){const z=Z.find(q=>q.id==='sgcab'+i);if(!z){is.push('เสียงเครื่องเรือ: ไม่พบห้องโดยสาร sgcab'+i);continue}const p=BZ(z);if(!p||p[0]!==ENG(i))is.push('เสียงเครื่องเรือ: ห้องโดยสาร sgcab'+i+' เล่น '+((p&&p[0])||'ไม่มีเสียง')+' แทนเสียงเครื่องเรือ')}
+    if(KN)for(let i=0;i<4;i++)if(!KN.url[ENG(i)])is.push('เสียงเครื่องเรือ: ไม่พบไฟล์เสียง '+ENG(i))}catch(e){is.push('รอบ 194 ตัวตรวจลึกพัง '+e.message)}});
+  window.__ACCT194={chk,L,R};
+})()}catch(e){console.error('R194',e);try{bugLog('รอบ 194','ลิงก์ในอีเมลและเสียงเครื่องเรือไม่สำเร็จ: '+e)}catch(x){}}
 
 </script>
 <!-- ชุดเสียงจริง 541 เสียง แบบ MP3 base64: Kenney (kenney.nl ใบอนุญาต CC0) 94 เสียง + เสียงบันทึกจริง 447 เสียง ใบอนุญาต CC0 และสาธารณสมบัติ (ชื่อขึ้นต้น r_ เช่น เสียงเท้าตามพื้น น้ำ ลม อสูร วิชา ของใช้ ผู้บันทึกเสียงครบในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม) เกมอ่านจากแท็กนี้ ห้ามย้ายไปไว้หลังสคริปต์ตัวโหลด -->
@@ -18891,7 +18947,7 @@ try{
     if(!PW9.noCu){try{await TO(FB.au.sendPasswordResetEmail(FB.auth,em,{url:String(location.href).split('#')[0].split('?')[0]}),20000);sent=1}catch(e){if(!/continue-uri|unauthorized-domain/.test(code9(e)))throw e;PW9.noCu=1}}/* โดเมนเกมยังไม่อยู่ในรายชื่อที่อนุญาต ส่งแบบไม่มีลิงก์กลับเข้าเกม */
     if(!sent)await TO(FB.au.sendPasswordResetEmail(FB.auth,em),20000);
     R.m[em]=Date.now();R.a.push(Date.now());rlPut9(R);PW9.mailOk++;PW9.t=Date.now();
-    return{ok:1,msg:'ส่งคำขอแล้ว ถ้า '+em+' เป็นอีเมลที่ใช้สมัครเกม จะได้รับอีเมลตั้งรหัสผ่านใหม่ภายในไม่กี่นาที จาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ เปิดลิงก์ในอีเมล ตั้งรหัสผ่านใหม่อย่างน้อย 6 ตัว แล้วกลับมาเข้าสู่ระบบด้วยชื่อตัวละคร อีเมล และรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',em}}
+    return{ok:1,msg:'ส่งคำขอแล้ว ถ้า '+em+' เป็นอีเมลที่ใช้สมัครเกม จะได้รับอีเมลตั้งรหัสผ่านใหม่ภายในไม่กี่นาที จาก noreply@wongtragoon-6123.firebaseapp.com ถ้าไม่เจอให้ดูในจดหมายขยะ เปิดลิงก์ในอีเมลฉบับล่าสุด (ลิงก์ใช้ได้ 1 ชั่วโมง ใช้ได้ครั้งเดียว) ตั้งรหัสผ่านใหม่อย่างน้อย 6 ตัว แล้วเข้าเกมด้วยรหัสใหม่ ห้ามส่งลิงก์นั้นให้ใคร',em}}
    catch(e){PW9.mailFail++;PW9.err=code9(e).slice(0,40);if(code9(e)==='timeout'){R.m[em]=Date.now();R.a.push(Date.now());rlPut9(R)}return{ok:0,msg:err9(e,'mail')}}
    finally{PW9.mailBusy=0}}catch(e){PW9.mailBusy=0;PW9.mailFail++;return{ok:0,msg:'ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง'}}};
  const chg9=async(cur,nw,onLate)=>{try{cur=typeof cur==='string'?cur:'';nw=typeof nw==='string'?nw:'';
@@ -18926,9 +18982,107 @@ try{
    if(r&&r.ok){try{let p=null;try{p=JSON.parse(localStorage.getItem('ipo_pre')||'null')}catch(e){}if(!p||typeof p!=='object')p={};p.m=em;const nm=String(E('l_name').value||'').trim();if(nm)p.n=nm;localStorage.setItem('ipo_pre',JSON.stringify(p))}catch(e){}}/* จำอีเมลไว้ กลับมาหลังตั้งรหัสใหม่ ช่องอีเมลกรอกให้แล้ว */
   }catch(e){msg('ส่งอีเมลไม่สำเร็จ ลองใหม่อีกครั้ง')}finally{fg9.removeAttribute('aria-busy')}};
 }catch(e){try{console.error('R193 รหัสผ่าน',e)}catch(x){}}
+/* ===== รอบ 194 (30 พ.ย. 2569): หน้าเกมรับลิงก์ในอีเมลเอง (ตั้งรหัสผ่านใหม่ ยืนยันอีเมล คืนอีเมลเดิม) =====
+   ผู้บงการแจ้ง: ทำรีเซ็ตรหัสผ่านไม่ได้ เพราะเว็บที่ส่งไปไม่ได้เชื่อมกับเซิร์ฟเวอร์
+   ต้นเหตุ: ลิงก์ในอีเมลรอบ 193 พาไปหน้าตั้งรหัสของ Firebase (wongtragoon-6123.firebaseapp.com) ซึ่งเป็นคนละหน้ากับเกม ผู้บงการใช้ตั้งรหัสไม่ได้ (ทดสอบหน้านั้นด้วยลิงก์ปลอมแล้ว โหลดได้และตอบจากเซิร์ฟเวอร์ แต่ทดสอบด้วยตัวอ่านหน้าจอจริงจากที่นี่ไม่ได้ จึงให้หน้าเกมรับลิงก์เองแทน)
+   ทางแก้: หน้าเกมอ่าน ?mode=...&oobCode=... เอง ตั้งรหัสผ่านใหม่ผ่านการเชื่อมต่อ Firebase ชุดเดียวกับเกม (verifyPasswordResetCode แล้ว confirmPasswordReset) แล้วเข้าเกมให้ทันที
+   ต้องตั้ง Firebase Console > Authentication > Templates > แก้แม่แบบ > customize action URL = https://wongtragoon11.github.io/wongtragoon/ ลิงก์ในอีเมลทุกฉบับจึงเปิดหน้าเกมนี้ (ยังไม่ตั้ง ลิงก์ยังไปหน้าของ Firebase ซึ่งใช้ได้ตามเดิม)
+   รหัสในลิงก์ (oobCode) เก็บในที่เก็บของแท็บนี้ ipo_oob194 ไม่เกิน 1 ชั่วโมง กันรีเฟรชแล้วหาย ลบทันทีที่ใช้เสร็จ ยกเลิก หรือลิงก์ใช้ไม่ได้ และล้างที่อยู่หน้าเว็บไม่ให้รหัสค้าง
+   ไม่เก็บรหัสผ่านไว้ที่ไหน ไม่จดลงบันทึก ช่องรหัสผ่านถูกล้างทันทีที่จบหรือยกเลิก ระหว่างหน้านี้ทำงาน ไม่เข้าเกมอัตโนมัติจากการจำการเข้าสู่ระบบ
+   ตัวอ่านหน้าจอ: ย้ายโฟกัสก่อน แล้วค่อยใส่ข้อความแจ้งเตือน (role alert) ข้อความจึงต่อท้ายชื่อช่อง ไม่ถูกตัดกลางประโยค */
+try{
+ const PR9={on:0,mode:'',code:'',em:'',busy:0,bt:0,st:'',ok:0,fail:0,verN:0,setN:0,late:0,err:'',t:0,fix:0,src:''};
+ const SK9='ipo_oob194',MODES9=['resetPassword','verifyEmail','recoverEmail','verifyAndChangeEmail','signIn','revertSecondFactorAddition'];
+ const cd9=e=>String((e&&(e.code||e.message))||e||'');
+ const parse9=q=>{try{const p=new URLSearchParams(String(q==null?'':q).replace(/^[?#]/,''));const m=String(p.get('mode')||''),c=String(p.get('oobCode')||'');if(!m||!c||c.length>2000||!/^\S+$/.test(c))return null;return{mode:MODES9.includes(m)?m:'other',code:c}}catch(e){return null}};
+ const pm9=t=>{try{const el=E('pr_msg');el.textContent='';setTimeout(()=>{try{el.textContent=String(t||'')}catch(x){}},60)}catch(e){}};
+ const btn9=(id,on)=>{try{const b=E(id);if(b)b.hidden=!on}catch(e){}};
+ const ui9=st=>{PR9.st=st;try{E('pr_form').hidden=!(st==='form'||st==='set')}catch(e){}btn9('pr_retry',st==='neterr');btn9('pr_new',st==='bad');try{E('pr_ok').setAttribute('aria-busy',st==='set'?'true':'false')}catch(e){}};
+ const wipe9=()=>{try{['pr_p1','pr_p2'].forEach(k=>{const i=E(k);if(i){i.value='';i.type='password';i.removeAttribute('aria-invalid')}});const s=E('pr_show');if(s)s.checked=false}catch(e){}};
+ const drop9=()=>{PR9.code='';try{sessionStorage.removeItem(SK9)}catch(e){}};
+ const show9=on=>{try{E('pwrs').hidden=!on;if(on)E('login').hidden=true}catch(e){}};
+ const preN9=em=>{try{em=String(em||'').toLowerCase();if(!em)return '';for(const k of ['ipo_pre','ipo_rem']){const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&typeof o==='object'&&String(o.m||'').toLowerCase()===em&&typeof o.n==='string'&&o.n.trim().length>=2)return o.n.trim()}}catch(e){}return ''};
+ const preM9=()=>{try{const o=JSON.parse(localStorage.getItem('ipo_pre')||'null');return o&&typeof o.m==='string'?o.m:''}catch(e){return ''}};
+ /* กลับไปหน้าเข้าสู่ระบบ: ล้างช่องรหัสผ่าน ลบรหัสในลิงก์ กรอกอีเมลและชื่อที่รู้ให้ ย้ายโฟกัสไปช่องที่ต้องทำต่อ แล้วค่อยแจ้งเตือน */
+ const toLogin9=(t,f,pw)=>{wipe9();drop9();PR9.on=0;PR9.busy=0;PR9.bt=0;ui9('');show9(false);try{E('login').hidden=false}catch(e){}
+  try{const em=PR9.em||preM9();if(em&&!E('l_mail').value)E('l_mail').value=em;const nm=preN9(em);if(nm&&!E('l_name').value)E('l_name').value=nm;if(typeof pw==='string'&&pw)E('l_pass').value=pw}catch(e){}
+  try{E(f||'l_mail').focus()}catch(e){}if(t)msg(t)};
+ const oobErr9=(e,w)=>{const c=cd9(e),S9=w==='set',again=S9?'กดปุ่ม บันทึกรหัสผ่านใหม่ อีกครั้ง':'กดปุ่ม ลองอีกครั้ง';
+  if(c==='timeout')return S9?'เซิร์ฟเวอร์ตอบช้า ยังไม่ได้ตั้งรหัสผ่านใหม่ '+again:'เซิร์ฟเวอร์ตอบช้า ตรวจลิงก์ไม่ทัน '+again;
+  if(/expired-action-code/.test(c))return 'ลิงก์นี้หมดอายุแล้ว ลิงก์ตั้งรหัสผ่านใช้ได้ 1 ชั่วโมงหลังส่ง กดปุ่ม ขอลิงก์ตั้งรหัสผ่านใหม่อีกครั้ง แล้วใช้ลิงก์ในอีเมลฉบับใหม่';
+  if(/invalid-action-code/.test(c))return 'ลิงก์นี้ใช้ไม่ได้แล้ว อาจใช้ตั้งรหัสไปแล้ว มีอีเมลฉบับใหม่กว่า หรือลิงก์ไม่ครบ ให้เปิดลิงก์ในอีเมลฉบับล่าสุด หรือกดปุ่ม ขอลิงก์ตั้งรหัสผ่านใหม่อีกครั้ง';
+  if(/user-disabled/.test(c))return 'บัญชีนี้ถูกระงับ แจ้งผู้พัฒนาเกม';
+  if(/user-not-found/.test(c))return 'ไม่พบบัญชีของลิงก์นี้ แจ้งผู้พัฒนาเกมพร้อมชื่อตัวละคร';
+  if(/weak-password/.test(c))return 'รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว พิมพ์ใหม่ทั้งสองช่อง';
+  if(/password-does-not-meet-requirements/.test(c))return 'รหัสผ่านใหม่ยังไม่ผ่านกฎของเซิร์ฟเวอร์ ตั้งให้ยาวขึ้น และผสมตัวอักษรกับตัวเลข แล้วพิมพ์ใหม่ทั้งสองช่อง';
+  if(/too-many-requests/.test(c))return 'ลองบ่อยเกินไป เซิร์ฟเวอร์พักไว้ชั่วคราว รอสักครู่แล้ว'+again;
+  if(/network-request-failed|offline/.test(c))return 'ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ต แล้ว'+again;
+  if(/operation-not-allowed/.test(c))return 'เซิร์ฟเวอร์ยังไม่เปิดการเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน แจ้งผู้พัฒนาเกม';
+  return (S9?'ตั้งรหัสผ่านใหม่ไม่สำเร็จ':'ตรวจลิงก์ไม่สำเร็จ')+' รหัสข้อผิดพลาด '+(c.replace(/^auth\//,'').slice(0,40)||'ไม่ทราบ')+' '+again};
+ const DEAD9=/expired-action-code|invalid-action-code|user-not-found|user-disabled/;
+ /* ขั้น 1 ตรวจลิงก์ */
+ const verify9=async()=>{if(PR9.busy||!PR9.on)return;
+  if(!CLOUD||!FB){ui9('neterr');try{E('pr_retry').focus()}catch(e){}return pm9('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ต แล้วกดปุ่ม ลองอีกครั้ง ถ้ายังไม่ได้ให้รีเฟรชหน้า')}
+  PR9.busy=1;PR9.bt=Date.now();PR9.verN++;ui9('chk');pm9(PR9.mode==='resetPassword'?'กำลังตรวจลิงก์ตั้งรหัสผ่านใหม่ รอสักครู่':'กำลังตรวจลิงก์จากอีเมล รอสักครู่');
+  try{try{FB.auth.languageCode='th'}catch(e){}
+   if(PR9.mode==='resetPassword'){const em=String(await TO(FB.au.verifyPasswordResetCode(FB.auth,PR9.code),20000)||'').trim().toLowerCase();if(!PR9.on)return;
+    PR9.em=em;E('pr_mail').value=em;E('pr_desc').textContent='บัญชี '+(em||'ของลิงก์นี้')+' พิมพ์รหัสผ่านใหม่อย่างน้อย 6 ตัว แล้วกด Enter จากนั้นพิมพ์ซ้ำอีกครั้งในช่องถัดไปให้ตรงกัน แล้วกด Enter';
+    ui9('form');pm9('');try{E('pr_p1').focus()}catch(e){}return}
+   if(PR9.mode==='verifyEmail'||PR9.mode==='verifyAndChangeEmail'||PR9.mode==='recoverEmail'){const info=await TO(FB.au.checkActionCode(FB.auth,PR9.code),20000);if(!PR9.on)return;
+    const em=String((info&&info.data&&info.data.email)||'').trim().toLowerCase();await TO(FB.au.applyActionCode(FB.auth,PR9.code),20000);if(!PR9.on)return;
+    PR9.ok++;PR9.t=Date.now();PR9.em=em;const md=PR9.mode;
+    return toLogin9(md==='verifyEmail'?'ยืนยันอีเมล '+(em||'ของบัญชี')+' สำเร็จแล้ว เข้าสู่ระบบเล่นเกมได้ตามปกติ':md==='verifyAndChangeEmail'?'เปลี่ยนอีเมลของบัญชีเป็น '+(em||'อีเมลใหม่')+' สำเร็จแล้ว ครั้งหน้าเข้าสู่ระบบด้วยอีเมลนี้':'คืนอีเมลของบัญชีเป็น '+(em||'อีเมลเดิม')+' แล้ว ถ้าไม่ได้เป็นคนเปลี่ยนอีเมลเอง ให้กดปุ่ม ลืมรหัสผ่าน เพื่อตั้งรหัสผ่านใหม่ทันที',em?(preN9(em)?'l_pass':'l_name'):'l_mail')}
+   return toLogin9('ลิงก์นี้ไม่ใช่ลิงก์ที่เกมนี้ใช้ เข้าสู่ระบบด้วยชื่อตัวละคร อีเมล และรหัสผ่านตามปกติ','l_name')}
+  catch(e){if(!PR9.on)return;PR9.fail++;PR9.err=cd9(e).slice(0,40);const c=cd9(e),dead=DEAD9.test(c);if(dead){drop9();ui9('bad')}else ui9('neterr');
+   try{E(dead?(/user-/.test(c)?'pr_back':'pr_new'):'pr_retry').focus()}catch(x){}pm9(oobErr9(e,'chk'))}
+  finally{PR9.busy=0;PR9.bt=0}};
+ /* ขั้น 2 ตั้งรหัสผ่านใหม่ */
+ const pwErr9=(a,b)=>{if(!a)return['pr_p1','ยังไม่ได้พิมพ์รหัสผ่านใหม่ พิมพ์รหัสผ่านใหม่อย่างน้อย 6 ตัว'];if(a.length<6)return['pr_p1','รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว พิมพ์ใหม่ทั้งสองช่อง'];if(a.length>100)return['pr_p1','รหัสผ่านใหม่ยาวเกินไป ไม่เกิน 100 ตัว พิมพ์ใหม่ทั้งสองช่อง'];
+  if(a!==a.trim())return['pr_p1','รหัสผ่านใหม่ห้ามขึ้นต้นหรือลงท้ายด้วยช่องว่าง ตอนเข้าสู่ระบบจะพิมพ์ให้ตรงยาก พิมพ์ใหม่ทั้งสองช่อง'];if(!b)return['pr_p2','ยังไม่ได้พิมพ์รหัสผ่านใหม่อีกครั้ง พิมพ์ซ้ำให้ตรงกับช่องแรก แล้วกด Enter'];if(a!==b)return['pr_p1','รหัสผ่านใหม่สองช่องไม่ตรงกัน ล้างทั้งสองช่องแล้ว พิมพ์รหัสผ่านใหม่อีกครั้ง'];return null};
+ const done9=async pw=>{PR9.ok++;PR9.t=Date.now();drop9();ui9('login');wipe9();const em=PR9.em;try{E('pr_h').focus()}catch(e){}pm9('ตั้งรหัสผ่านใหม่สำเร็จแล้ว กำลังเข้าเกมด้วยรหัสใหม่ รอสักครู่');
+  let cr=null,nm=null;try{cr=await TO(FB.au.signInWithEmailAndPassword(FB.auth,em,pw),15000)}catch(e){PR9.err=cd9(e).slice(0,40);return toLogin9('ตั้งรหัสผ่านใหม่สำเร็จแล้ว แต่เข้าเกมให้เองไม่ได้ '+errTh(e)+' ตรวจชื่อตัวละคร แล้วกดปุ่ม เข้าสู่ระบบ',preN9(em)?'l_in':'l_name',pw)}
+  try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',cr.user.uid)),6000);nm=sn.exists()?sn.data().name:null}catch(e){}
+  nm=typeof nm==='string'&&nm.trim()?nm.trim():null;const loc=preN9(em),name=nm||loc;
+  if(!name)return toLogin9('ตั้งรหัสผ่านใหม่สำเร็จแล้ว ใส่ชื่อตัวละครในช่อง ชื่อตัวละคร แล้วกดปุ่ม เข้าสู่ระบบ','l_name',pw);
+  PR9.on=0;PR9.busy=0;PR9.bt=0;show9(false);try{E('login').hidden=false;E('l_name').value=name;E('l_mail').value=em}catch(e){}
+  msg('กำลังเข้าเกม รอสักครู่');pwAuthed=true;window.__NAMESRC0=nm?'srv':'typed';start(em,name)};
+ const fail9=e=>{PR9.fail++;PR9.busy=0;PR9.bt=0;const c=cd9(e);PR9.err=c.slice(0,40);
+  if(DEAD9.test(c)){drop9();wipe9();ui9('bad');try{E(/user-/.test(c)?'pr_back':'pr_new').focus()}catch(x){}return pm9(oobErr9(e,'set'))}
+  ui9('form');if(/weak-password|password-does-not-meet/.test(c)){try{E('pr_p1').value='';E('pr_p2').value='';E('pr_p1').setAttribute('aria-invalid','true');E('pr_p1').focus()}catch(x){}}else{try{E('pr_ok').focus()}catch(x){}}
+  pm9(oobErr9(e,'set'))};
+ const submit9=async()=>{if(!PR9.on)return;if(PR9.busy){if(PR9.st==='set')pm9('กำลังบันทึกรหัสผ่านใหม่อยู่ รอสักครู่');return}if(PR9.st!=='form')return;
+  const a=String(E('pr_p1').value||''),b=String(E('pr_p2').value||''),er=pwErr9(a,b);
+  if(er){try{if(er[0]==='pr_p1'){E('pr_p1').value='';E('pr_p2').value=''}const f=E(er[0]);f.setAttribute('aria-invalid','true');f.focus()}catch(e){}return pm9(er[1])}
+  ['pr_p1','pr_p2'].forEach(k=>{try{E(k).removeAttribute('aria-invalid')}catch(e){}});
+  if(!CLOUD||!FB){try{E('pr_ok').focus()}catch(e){}return pm9('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ต แล้วกดปุ่ม บันทึกรหัสผ่านใหม่ อีกครั้ง ถ้ายังไม่ได้ให้รีเฟรชหน้า')}
+  PR9.busy=1;PR9.bt=Date.now();PR9.setN++;ui9('set');pm9('กำลังบันทึกรหัสผ่านใหม่ รอสักครู่');
+  let late=0,fin=0,p=null;try{p=Promise.resolve(FB.au.confirmPasswordReset(FB.auth,PR9.code,a))}catch(e){p=Promise.reject(e)}
+  p.then(()=>{if(!late||fin||!PR9.on)return;fin=1;PR9.late++;done9(a)},e=>{if(!late||fin||!PR9.on)return;fin=1;fail9(e)});/* ผลมาหลังหมดเวลารอ บอกผลทีหลัง ไม่ปล่อยให้เข้าใจผิด */
+  try{await TO(p,30000)}catch(e){if(cd9(e)==='timeout'&&!fin){late=1;pm9('เซิร์ฟเวอร์ตอบช้า ยังไม่รู้ว่าตั้งรหัสผ่านใหม่สำเร็จไหม รอสักครู่ หน้านี้จะบอกผลเอง');
+    setTimeout(()=>{if(fin||!PR9.on)return;fin=1;toLogin9('เซิร์ฟเวอร์ยังไม่ตอบ ลองเข้าสู่ระบบด้วยรหัสผ่านใหม่ที่เพิ่งตั้ง ถ้าเข้าไม่ได้ ให้ใช้รหัสเดิม หรือกดปุ่ม ลืมรหัสผ่าน เพื่อขอลิงก์ใหม่','l_pass')},60000);return}
+   if(fin)return;fin=1;return fail9(e)}
+  if(fin)return;fin=1;return done9(a)};
+ E('pr_ok').onclick=()=>{submit9()};
+ E('pr_retry').onclick=()=>{if(PR9.busy)return;if(!PR9.code)return toLogin9('ลิงก์นี้ใช้ไม่ได้แล้ว ใส่อีเมลที่ใช้สมัครในช่องอีเมล แล้วกดปุ่ม ลืมรหัสผ่าน เพื่อขอลิงก์ใหม่','l_mail');verify9()};
+ E('pr_new').onclick=()=>{toLogin9('ตรวจอีเมลในช่อง อีเมล ให้เป็นอีเมลที่ใช้สมัคร แล้วกดปุ่ม ลืมรหัสผ่าน ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล','l_mail')};
+ E('pr_back').onclick=()=>{if(PR9.busy&&PR9.st==='set')return pm9('กำลังบันทึกรหัสผ่านใหม่อยู่ รอสักครู่');toLogin9('กลับมาหน้าเข้าสู่ระบบแล้ว ยังไม่ได้ตั้งรหัสผ่านใหม่ ถ้าต้องการตั้งรหัสใหม่ ให้เปิดลิงก์ในอีเมลอีกครั้ง หรือกดปุ่ม ลืมรหัสผ่าน','l_mail')};
+ E('pr_p1').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();try{E('pr_p2').focus()}catch(x){}}});
+ E('pr_p2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit9()}});
+ E('pr_show').onchange=()=>{const t=E('pr_show').checked?'text':'password';['pr_p1','pr_p2'].forEach(k=>{try{E(k).type=t}catch(e){}})};
+ const st9=()=>({on:PR9.on,mode:PR9.mode,st:PR9.st,busy:PR9.busy,bt:PR9.bt,ok:PR9.ok,fail:PR9.fail,verN:PR9.verN,setN:PR9.setN,late:PR9.late,err:PR9.err,t:PR9.t,fix:PR9.fix,src:PR9.src,em:PR9.em?1:0,code:PR9.code?1:0});
+ const unstick9=()=>{let n=0;const t=Date.now();if(PR9.busy&&!(t-PR9.bt<90000)){PR9.busy=0;PR9.bt=0;n++}
+  if(window.__GAME_OK){if(PR9.on){PR9.on=0;n++}const w=E('pwrs');if(w&&!w.hidden){w.hidden=true;n++}if(['pr_p1','pr_p2'].some(k=>E(k)&&E(k).value)){wipe9();n++}try{if(sessionStorage.getItem(SK9)){drop9();n++}}catch(e){}}PR9.fix+=n;return n};
+ window.__PRS194=Object.freeze({active:()=>!!PR9.on,st:st9,parse:parse9,unstick:unstick9});
+ const init9=()=>{let q=null,u=0;try{q=parse9(location.search)||parse9(location.hash);u=q?1:0}catch(e){}
+  if(!q){try{const o=JSON.parse(sessionStorage.getItem(SK9)||'null'),n=Date.now();if(o&&typeof o==='object'&&typeof o.c==='string'&&typeof o.m==='string'&&n>=(+o.t||0)&&n-(+o.t||0)<3600000){q=parse9('?mode='+encodeURIComponent(o.m)+'&oobCode='+encodeURIComponent(o.c));if(q)PR9.src='tab'}else if(o)sessionStorage.removeItem(SK9)}catch(e){}}
+  else PR9.src='url';
+  if(u){try{sessionStorage.setItem(SK9,JSON.stringify({m:q.mode,c:q.code,t:Date.now()}))}catch(e){}try{history.replaceState(history.state,'',location.pathname)}catch(e){}}/* ล้างรหัสออกจากที่อยู่หน้าเว็บ */
+  if(!q)return false;PR9.on=1;PR9.mode=q.mode;PR9.code=q.code;show9(true);ui9('chk');try{E('pr_h').focus()}catch(e){}verify9();return true};
+ if(!init9()){try{const w=E('pwrs');if(w&&!w.hidden){w.hidden=true;E('login').hidden=false}}catch(e){}}/* สคริปต์สั้นด้านบนสลับหน้าไว้ แต่ลิงก์อ่านไม่ได้ คืนหน้าเข้าสู่ระบบ */
+}catch(e){try{console.error('R194 ลิงก์ในอีเมล',e)}catch(x){}try{const w=document.getElementById('pwrs');if(w&&!w.hidden){w.hidden=true;document.getElementById('login').hidden=false}}catch(x){}}
  E('l_pass').addEventListener('keydown',e=>{if(e.key==='Enter')E('l_in').onclick()});
 E('l_out').onclick=async()=>{try{localStorage.removeItem('ipo_rem');localStorage.removeItem('ipo_tok');sessionStorage.removeItem('ipo_sess')}catch(e){}try{if(typeof window.__CLOUD_FLUSH==='function')await Promise.race([window.__CLOUD_FLUSH(),new Promise(r=>setTimeout(r,4000))])}catch(e){}/* ส่งเซฟล่าสุดขึ้นเซิร์ฟเวอร์ก่อนออกจากบัญชี (เดิมออกก่อนแล้วค่อยส่ง ทำให้ส่งไม่ผ่านเพราะไม่มีสิทธิ์แล้ว ความคืบหน้าล่าสุดหาย) รอไม่เกิน 4 วินาที */try{if(typeof FB!=='undefined'&&FB)await Promise.race([FB.au.signOut(FB.auth),new Promise(r=>setTimeout(r,4000))])}catch(e){}location.reload()};
-try{const s=sessionStorage.getItem('ipo_sess')||remM();
- if(CLOUD){if(FB){await TO(FB.auth.authStateReady(),8000).catch(()=>{});const u=FB.auth.currentUser;if(s&&u&&u.email&&u.email.toLowerCase()===s){let nm=null;try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',u.uid)),6000);nm=sn.exists()?sn.data().name:null}catch(e){}window.__NAMESRC0=nm?'srv':'none';start(s,nm||'ผู้ฝึกตน')}else E('l_name').focus()}else{msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า')}}
- else{const a=accs();if(s&&a[s]){window.__NAMESRC0='local';start(s,a[s].name)}else E('l_name').focus()}}catch(e){}})();
+try{if(!(window.__PRS194&&window.__PRS194.active())){/* รอบ 194: เปิดจากลิงก์ในอีเมล หน้าตั้งรหัสผ่านใหม่ทำงานอยู่ ไม่เข้าเกมอัตโนมัติ ไม่แย่งโฟกัส */const s=sessionStorage.getItem('ipo_sess')||remM();
+ if(CLOUD){if(FB){await TO(FB.auth.authStateReady(),8000).catch(()=>{});const u=FB.auth.currentUser;if(window.__PRS194&&window.__PRS194.active())return;if(s&&u&&u.email&&u.email.toLowerCase()===s){let nm=null;try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',u.uid)),6000);nm=sn.exists()?sn.data().name:null}catch(e){}window.__NAMESRC0=nm?'srv':'none';start(s,nm||'ผู้ฝึกตน')}else E('l_name').focus()}else{msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า')}}
+ else{const a=accs();if(s&&a[s]){window.__NAMESRC0='local';start(s,a[s].name)}else E('l_name').focus()}}}catch(e){}})();
 </script></body></html>
