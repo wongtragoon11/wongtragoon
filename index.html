@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1796415460037">
+<meta name="ipo-build" content="1796425805477">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -19485,6 +19485,11 @@ try{(()=>{
   }catch(e){is.push('ชุดแก้รอบ 199 ตัวตรวจตอนเริ่มพัง '+e.message)}});
  window.__R199FC={chk,L,TT,inSw};
 })()}catch(e){console.error('R199F',e);try{bugLog('ชุดแก้รอบ 199','ชุดแก้ครั้งที่สองไม่สำเร็จ: '+e)}catch(x){}}
+/* ===== รอบ 201 (5 ธ.ค. 2569 ผู้บงการสั่ง "เปิดให้ผู้เล่นเข้าได้ ให้เหมือนชีวิตจริง มีการก่อตั้งธุรกิจ ผู้เล่นคนอื่นเข้าไปซื้อของหรือใช้บริการของร้านเขาได้ สร้างตัวป้องกันบั๊กและตัวแก้ไขจำนวนมากที่ใช้ได้จริง บั๊กที่เคยเกิดห้ามเกิดซ้ำ")
+   แก้ที่ต้นฉบับของบล็อกรอบ 200 (บล็อกเดียวกัน ไม่ห่อทับ): เปิดดาวเหรินเจียนให้ทุกคน (OPEN=true เมนูเลือกโลกของผู้เล่นใหม่ทำงาน) อาชีพเพิ่ม 7 อย่าง (ปลูกดอกโบตั๋น เลี้ยงไหม เก็บสมุนไพร จัดดอกไม้ ทอผ้าตัดเย็บ ปรุงยา ค้าขาย) ของใหม่ 8 อย่าง
+   ของกินเพิ่มแรงกาย (มีความอิ่มกันกินวน) ชุดผ้าไหมและช่อดอกไม้เพิ่มทิปแผงชา สมุดสะสม กิจการของผู้เล่น (จดทะเบียน วางของ ตั้งราคา ผู้เล่นอื่นซื้อได้แม้เจ้าของออฟไลน์ บริการอาบน้ำสมุนไพร)
+   กิจการใช้ช่องฐานข้อมูลเดิม mapchat/rjbiz และ bossdmg/rj... ตามกฎรอบ 175 ไม่ต้องวางกฎใหม่ (รายละเอียดอยู่ที่หัวข้อกิจการของผู้เล่นในบล็อก)
+   ทะเบียนตัวกันรอบ 201: กฎย่อยทีละข้อพร้อมตัวซ่อม ตัวกวาดข้อมูลทั้งเกม และข้อทดสอบตัวเองตอนเริ่มเกม (ท้ายบล็อก) ===== */
 /* ===== รอบ 200 (5 ธ.ค. 2569 ผู้บงการสั่ง "โลกใหม่เอาแบบนี้ (เกมร้านกาแฟแนวเสียง) ต้องเดินไปไหนมาไหนได้ ต้องมีอะไรทำเยอะๆ ต้องมีหลายอาชีพ ผู้เล่นใหม่เลือกโลกได้ เริ่มทำได้เลยแล้วเอาลงเลย แต่อย่าเพิ่งเปิด ผู้พัฒนาเข้าได้คนเดียวก่อน")
    ดาวเหรินเจียน โลกของคนธรรมดา ชุดแรก เปิดเฉพาะบัญชีผู้พัฒนา (window.__RJ200.OPEN=false) ผู้เล่นทั่วไปเห็นแค่แท่นค่ายกลโบราณที่ยังหลับใหลในหมู่บ้านลำธารใส
    เขตใหม่ 2 เขต: rj1 เมืองหลินเจียง (601 x 601 ช่อง พิกัด 8000,40000) และ zrj_tea ภายในโรงน้ำชาสมาคม (ห้องจริง) ทั้งดาวเป็นเขตปลอดภัย เหาะไม่ได้ ใช้วิชาไม่ได้ (แก้ที่ต้นฉบับ canFly A.fly useSlot safeAt9)
@@ -19493,7 +19498,7 @@ try{(()=>{
    ระบบ: ค่ายกลข้ามโลก ศาลาทะเบียนราษฎร์ ร้านชำ แผงรับซื้อ โรงน้ำชา (ซื้อของ เปิดแผง รับคำสั่ง ชงทีละขั้น เสิร์ฟ) เก็บใบชา ตัดไผ่ ตักน้ำ ตกปลา กุลีท่าเรือ คนส่งของ สมุดอาชีพ (ปุ่มขีดกลาง) เมนูเลือกโลกของผู้เล่นใหม่ (ยังปิด มีตัวอย่างให้ผู้พัฒนาดู)
    ไม่มีช่องใหม่ในฐานข้อมูล ไม่ต้องวางกฎใหม่ ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ข่าว F5 คู่มือ U อยู่ท้ายบล็อก ===== */
 try{(()=>{
- const Q=window.__RJ200={v:200,OPEN:false,err:0,fix:0,kick:0,last:'',at:()=>false,ok:()=>false};
+ const Q=window.__RJ200={v:201,OPEN:true,err:0,fix:0,kick:0,last:'',at:()=>false,ok:()=>false};
  const er=(w,e)=>{Q.err++;Q.last=w+' '+((e&&e.message)||e);try{bugLog('รอบ 200',Q.last)}catch(x){}};
  const X0=8000,Y0=40000,CW=600,TX0=8000,TY0=41500,TW=40,TH2=24,ZC='rj1',ZT='zrj_tea',CN='เมืองหลินเจียง',PN='ดาวเหรินเจียน',CUR='อีแปะ';
  const VG=[306,305];/* แท่นค่ายกลในหมู่บ้านลำธารใส */
@@ -19510,10 +19515,10 @@ try{(()=>{
  const rnd=(a,b)=>a+Math.random()*(b-a),pickR=L=>L[Math.floor(Math.random()*L.length)];
 
  /* ---------- ข้อมูลในเซฟ ---------- */
- const XK=['tea','leaf','wood','fish','water','clay','peach','cook','pot','weave','port','mail'],GK=['leaf','wood','fish','water','clay','peach','grill','candy','cup','basket'],STK=['lj','jh','zao','ol','honey','mo','snack','coal','water'];
- const XN={tea:'ปรุงชา',leaf:'เก็บใบชา',wood:'ตัดไผ่',fish:'ตกปลา',water:'ตักน้ำ',clay:'ขุดดินเหนียว',peach:'เก็บลูกท้อ',cook:'ทำอาหาร',pot:'ปั้นถ้วยชา',weave:'สานไผ่',port:'กุลีท่าเรือ',mail:'คนส่งของ'};
- const GN={leaf:['ใบชาสด','ใบ',2],wood:['ไผ่ฟืน','ท่อน',2],fish:['ปลาแม่น้ำ','ตัว',9],water:['น้ำพุหวาน','ถัง',1],clay:['ดินเหนียว','ก้อน',2],peach:['ลูกท้อ','ลูก',3],grill:['ปลาย่างไม้ไผ่','ไม้',16],candy:['ท้อเชื่อม','ถ้วย',11],cup:['ถ้วยชาดินเผา','ใบ',15],basket:['ตะกร้าไผ่สาน','ใบ',12]};/* ชื่อ ลักษณนาม ราคารับซื้อ */
- const MK={grill:{x:'cook',use:{fish:1,wood:1},sn:'fire',st:2},candy:{x:'cook',use:{peach:2,water:1},sn:'boil',st:2},cup:{x:'pot',use:{clay:3,wood:2},sn:'grind',st:3},basket:{x:'weave',use:{wood:4},sn:'leaf',st:2}};/* ของที่ทำจากวัตถุดิบ: อาชีพ วัตถุดิบ เสียง แรงกาย */
+ const XK=['tea','leaf','wood','fish','water','clay','peach','cook','pot','weave','port','mail','bloom','cocoon','herb','florist','tailor','med','trade'],GK=['leaf','wood','fish','water','clay','peach','grill','candy','cup','basket','bloom','cocoon','herb','bouquet','fbasket','cloth','robe','balm'],STK=['lj','jh','zao','ol','honey','mo','snack','coal','water'];
+ const XN={tea:'ปรุงชา',leaf:'เก็บใบชา',wood:'ตัดไผ่',fish:'ตกปลา',water:'ตักน้ำ',clay:'ขุดดินเหนียว',peach:'เก็บลูกท้อ',cook:'ทำอาหาร',pot:'ปั้นถ้วยชา',weave:'สานไผ่',port:'กุลีท่าเรือ',mail:'คนส่งของ',bloom:'ปลูกดอกโบตั๋น',cocoon:'เลี้ยงไหม',herb:'เก็บสมุนไพร',florist:'จัดดอกไม้',tailor:'ทอผ้าตัดเย็บ',med:'ปรุงยา',trade:'ค้าขาย'};
+ const GN={leaf:['ใบชาสด','ใบ',2],wood:['ไผ่ฟืน','ท่อน',2],fish:['ปลาแม่น้ำ','ตัว',9],water:['น้ำพุหวาน','ถัง',1],clay:['ดินเหนียว','ก้อน',2],peach:['ลูกท้อ','ลูก',3],grill:['ปลาย่างไม้ไผ่','ไม้',16],candy:['ท้อเชื่อม','ถ้วย',11],cup:['ถ้วยชาดินเผา','ใบ',15],basket:['ตะกร้าไผ่สาน','ใบ',12],bloom:['ดอกโบตั๋น','ดอก',3],cocoon:['รังไหม','รัง',4],herb:['สมุนไพรสด','กำ',3],bouquet:['ช่อดอกโบตั๋น','ช่อ',18],fbasket:['กระเช้าดอกไม้','กระเช้า',42],cloth:['ผ้าไหม','พับ',30],robe:['ชุดผ้าไหมปักลาย','ชุด',95],balm:['ยาหอมบำรุงกำลัง','ขวด',22]};/* ชื่อ ลักษณนาม ราคารับซื้อ */
+ const MK={grill:{x:'cook',use:{fish:1,wood:1},sn:'fire',st:2},candy:{x:'cook',use:{peach:2,water:1},sn:'boil',st:2},cup:{x:'pot',use:{clay:3,wood:2},sn:'grind',st:3},basket:{x:'weave',use:{wood:4},sn:'leaf',st:2},bouquet:{x:'florist',use:{bloom:4},sn:'leaf',st:2},fbasket:{x:'florist',use:{bloom:5,basket:1},sn:'leaf',st:3},cloth:{x:'tailor',use:{cocoon:5},sn:'leaf',st:3},robe:{x:'tailor',use:{cloth:2,bloom:3},sn:'snip',st:4},balm:{x:'med',use:{herb:3,water:2},sn:'grind',st:2}};/* ของที่ทำจากวัตถุดิบ: อาชีพ วัตถุดิบ เสียง แรงกาย */
  const SN={lj:'ใบชาหลงจิ่ง',jh:'ดอกเก๊กฮวยแห้ง',zao:'พุทราจีนแห้ง',ol:'ใบชาอูหลง',honey:'น้ำผึ้งป่า',mo:'ชาผงบดละเอียด',snack:'ขนมถั่วกวน',coal:'ถ่านไม้',water:'น้ำพุหวาน'};
  const PACK={lj:[10,30],jh:[10,34],zao:[10,38],ol:[10,60],honey:[10,30],mo:[5,50],snack:[10,40],coal:[10,12],water:[10,8]};/* จำนวนต่อห่อ ราคาต่อห่อ */
  const RKT=[0,30,100,250,600,1500,4000],RKN=['ฝึกหัด','มือใหม่','ชำนาญ','เชี่ยวชาญ','ช่างฝีมือ','ปรมาจารย์','ปรมาจารย์เลื่องชื่อ'];
@@ -19526,24 +19531,48 @@ try{(()=>{
   set:{n:'ชาหลงจิ่งกับขนมถั่วกวน',p:17,s:[1,2,3,4,5,6,8],use:{lj:1,snack:1},rk:3,c:200},
   mo:{n:'ชาผงตีฟอง',p:21,s:[1,2,3,4,9],use:{mo:1},rk:4,c:400},
   moset:{n:'ชาผงตีฟองกับขนมถั่วกวน',p:28,s:[1,2,3,4,9,8],use:{mo:1,snack:1},rk:5,c:600}};
- const DEF=()=>({v:1,cash:0,reg:0,st:100,stT:Date.now(),rep:0,days:0,served:0,w:0,xp:Object.fromEntries(XK.map(k=>[k,0])),g:Object.fromEntries(GK.map(k=>[k,0])),stock:Object.fromEntries(STK.map(k=>[k,0])),rec:['lj','jh'],job:null});
+ const DEF=()=>({v:1,cash:0,reg:0,st:100,stT:Date.now(),rep:0,days:0,served:0,w:0,xp:Object.fromEntries(XK.map(k=>[k,0])),g:Object.fromEntries(GK.map(k=>[k,0])),stock:Object.fromEntries(STK.map(k=>[k,0])),rec:['lj','jh'],job:null,full:0,fullT:Date.now(),robe:0,deco:0,col:0,bathT:0,spent:0,seen:{},lotn:{},biz:null,pend:null});
  const jobOk=j=>!!j&&typeof j==='object'&&((j.k==='port'&&Number.isFinite(j.pay)&&j.pay>=0&&j.pay<=200)||(j.k==='mail'&&Number.isInteger(j.to)&&j.to>=0&&j.to<4&&Number.isFinite(j.pay)&&j.pay>=0&&j.pay<=200));
- /* ตรวจและซ่อมค่าในเซฟ fixIt=false แค่นับ ไม่แก้ */
- const audit=fixIt=>{const o=S.rj200;if(o===undefined)return 0;if(!o||typeof o!=='object'||Array.isArray(o)){if(fixIt)S.rj200=DEF();return 1}let f=0;
-  const num=(t,k,d,mx)=>{const v=t[k];let nv=v;if(typeof v!=='number'||!Number.isFinite(v)||v<0)nv=d;else if(v>mx)nv=mx;else if(v!==Math.floor(v))nv=Math.floor(v);if(nv!==v){f++;if(fixIt)t[k]=nv}};
-  num(o,'cash',0,1e9);num(o,'reg',0,1);num(o,'st',100,100);num(o,'rep',0,100);num(o,'days',0,1e7);num(o,'served',0,1e9);num(o,'w',0,2);
-  if(typeof o.stT!=='number'||!Number.isFinite(o.stT)||o.stT>Date.now()+60000){f++;if(fixIt)o.stT=Date.now()}
-  [['xp',XK,1e7],['g',GK,999],['stock',STK,9999]].forEach(([k,L,mx])=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])){f++;if(fixIt){o[k]={};L.forEach(q=>{o[k][q]=0})}return}L.forEach(q=>num(o[k],q,0,mx))});
-  if(!Array.isArray(o.rec)){f++;if(fixIt)o.rec=['lj','jh']}else{const r=o.rec.filter((k,i)=>typeof k==='string'&&REC[k]&&o.rec.indexOf(k)===i);['lj','jh'].forEach(k=>{if(!r.includes(k))r.push(k)});if(r.length!==o.rec.length||r.some((k,i)=>k!==o.rec[i])){f++;if(fixIt)o.rec=r}}
-  if(o.job!=null&&!jobOk(o.job)){f++;if(fixIt)o.job=null}
+ /* ตรวจและซ่อมค่าในเซฟ fixIt=false แค่นับ ไม่แก้ (รอบ 201: ตารางค่าชุดเดียวใช้ทั้งตัวตรวจรวมและกฎย่อยรายค่าในทะเบียนตัวกัน) */
+ const FNUM=[['cash',0,1e9],['reg',0,1],['st',100,100],['rep',0,100],['days',0,1e7],['served',0,1e9],['w',0,2],['full',0,100],['robe',0,1],['deco',0,99],['col',0,3],['spent',0,1e9]];/* ชื่อ ค่าเริ่มต้น ค่าสูงสุด */
+ const FSUB=[['xp',XK,1e7],['g',GK,999],['stock',STK,9999]],PARTS=['rec','job','seen','lotn','biz','pend'];
+ const numOk=(v,mx)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=mx&&v===Math.floor(v);
+ const numFix=(v,d,mx)=>typeof v!=='number'||!Number.isFinite(v)||v<0?d:v>mx?mx:Math.floor(v);
+ const lotOk=(ty,L)=>!!L&&typeof L==='object'&&!Array.isArray(L)&&!!BT[ty]&&BT[ty].L.includes(L.k)&&Number.isInteger(L.lot)&&L.lot>=1&&L.lot<=LOTMAX&&numOk(L.put,9999)&&Number.isInteger(L.p)&&L.p>=pMin(L.k)&&L.p<=pMax(L.k)&&numOk(L.seen,L.put)&&numOk(L.sold,L.put);
+ const lotFix=(ty,L)=>{if(!L||typeof L!=='object'||Array.isArray(L)||!BT[ty]||!BT[ty].L.includes(L.k)||!Number.isInteger(L.lot)||L.lot<1||L.lot>LOTMAX)return null;const put=numFix(L.put,0,9999);return{k:L.k,lot:L.lot,put,p:Math.max(pMin(L.k),Math.min(pMax(L.k),numFix(L.p,pDef(L.k),9999))),seen:Math.min(put,numFix(L.seen,0,9999)),sold:Math.min(put,numFix(L.sold,0,9999))}};
+ const partOk=(o,k)=>{const v=o[k],ob=!!v&&typeof v==='object'&&!Array.isArray(v);
+  if(k==='rec')return Array.isArray(v)&&v.every((q,i)=>typeof q==='string'&&!!REC[q]&&v.indexOf(q)===i)&&v.includes('lj')&&v.includes('jh');
+  if(k==='job')return v==null||jobOk(v);
+  if(k==='seen')return ob&&Object.keys(v).every(q=>COLK.includes(q)&&v[q]===1);
+  if(k==='lotn')return ob&&Object.keys(v).every(q=>!!KC[q]&&Number.isInteger(v[q])&&v[q]>=0&&v[q]<=LOTMAX);
+  if(k==='biz')return v===null||(ob&&!!BT[v.ty]&&typeof v.n==='string'&&cleanN(v.n)===v.n&&v.n.length>=2&&numOk(v.inc,1e9)&&numOk(v.cnt,1e9)&&Array.isArray(v.lots)&&v.lots.length<=MAXL&&v.lots.every((L,i)=>lotOk(v.ty,L)&&v.lots.findIndex(x=>!!x&&x.k===L.k)===i));
+  if(k==='pend')return v===null||(ob&&typeof v.key==='string'&&/^rj[A-Za-z0-9_-]{3,38}$/.test(v.key)&&uOk(v.su)&&!!KC[v.k]&&Number.isInteger(v.p)&&v.p>=1&&v.p<=9999&&Number.isInteger(v.d)&&v.d>=1&&v.d<=1e6&&typeof v.t==='number'&&Number.isFinite(v.t));
+  return true};
+ const partFix=(o,k)=>{const v=o[k],ob=!!v&&typeof v==='object'&&!Array.isArray(v);
+  if(k==='rec'){const r=Array.isArray(v)?v.filter((q,i)=>typeof q==='string'&&REC[q]&&v.indexOf(q)===i):[];['lj','jh'].forEach(q=>{if(!r.includes(q))r.push(q)});o.rec=r}
+  else if(k==='seen'){const t={};if(ob)COLK.forEach(q=>{if(v[q])t[q]=1});o.seen=t}
+  else if(k==='lotn'){const t={};if(ob)Object.keys(KC).forEach(q=>{if(typeof v[q]==='number'&&Number.isFinite(v[q])&&v[q]>0)t[q]=Math.min(LOTMAX,Math.floor(v[q]))});o.lotn=t}
+  else if(k==='biz'){if(!ob||!BT[v.ty]||!Array.isArray(v.lots)){o.biz=null;return}const nm=cleanN(v.n),lots=[];v.lots.forEach(L=>{const g=lotFix(v.ty,L);if(g&&lots.length<MAXL&&!lots.some(x=>x.k===g.k))lots.push(g)});o.biz={n:nm.length>=2?nm:'กิจการไร้ชื่อ',ty:v.ty,lots,inc:numFix(v.inc,0,1e9),cnt:numFix(v.cnt,0,1e9)}}
+  else o[k]=null};
+ const auditO=(o,fixIt)=>{let f=0;
+  FNUM.forEach(([k,d,mx])=>{if(!numOk(o[k],mx)){f++;if(fixIt)o[k]=numFix(o[k],d,mx)}});
+  ['stT','fullT'].forEach(k=>{if(typeof o[k]!=='number'||!Number.isFinite(o[k])||o[k]>Date.now()+60000){f++;if(fixIt)o[k]=Date.now()}});
+  if(typeof o.bathT!=='number'||!Number.isFinite(o.bathT)||o.bathT<0||o.bathT>Date.now()+60000){f++;if(fixIt)o.bathT=0}
+  FSUB.forEach(([k,L,mx])=>{const t=o[k];if(!t||typeof t!=='object'||Array.isArray(t)){f++;if(fixIt){o[k]={};L.forEach(q=>{o[k][q]=0})}return}L.forEach(q=>{if(!numOk(t[q],mx)){f++;if(fixIt)t[q]=numFix(t[q],0,mx)}})});
+  PARTS.forEach(k=>{if(!partOk(o,k)){f++;if(fixIt)partFix(o,k)}});
   return f};
+ /* เซฟจากรอบ 200 ยังไม่มีช่องของรอบ 201: เติมค่าเริ่มต้นให้ช่องที่ยังไม่มี (ไม่นับเป็นค่าเสีย) */
+ const mig=o=>{let f=0;const put=(t,k,v)=>{if(t[k]===undefined){t[k]=v;f++}};
+  put(o,'full',0);put(o,'fullT',Date.now());put(o,'robe',0);put(o,'deco',0);put(o,'col',0);put(o,'bathT',0);put(o,'spent',0);put(o,'seen',{});put(o,'lotn',{});put(o,'biz',null);put(o,'pend',null);
+  FSUB.forEach(([k,L])=>{const t=o[k];if(t&&typeof t==='object'&&!Array.isArray(t))L.forEach(q=>put(t,q,0))});return f};
+ const audit=fixIt=>{const o=S.rj200;if(o===undefined)return 0;if(!o||typeof o!=='object'||Array.isArray(o)){if(fixIt)S.rj200=DEF();return 1}mig(o);return auditO(o,fixIt)};
  const D=()=>{let o=S.rj200;if(!o||typeof o!=='object'||Array.isArray(o))o=S.rj200=DEF();else audit(true);return o};
  const stUp=o=>{const now=Date.now(),n=Math.floor((now-o.stT)/6000);if(n>0){o.st=Math.min(100,o.st+n);o.stT+=n*6000}if(o.stT>now)o.stT=now;return o.st};
  const earn=(o,n)=>{o.cash=Math.min(1e9,o.cash+Math.max(0,Math.floor(n)))};
  const xpAdd=(o,k,n)=>{const r0=rank(o.xp[k]);o.xp[k]=Math.min(1e7,o.xp[k]+n);const r1=rank(o.xp[k]);if(r1>r0){fxs('bellnote0');say('ฝีมือ'+XN[k]+'ของเจ้าเลื่อนเป็นขั้น '+r1+' '+RKN[r1-1])}};
 
  /* ---------- เสียง: เล่นเองด้วยหมวดเสียงจริง และส่งรหัสให้คนรอบตัว ---------- */
- const SND={fire:[['crackle',.55,0]],boil:[['boil',.6,0]],pour:[['pourw',.6,0]],lid:[['clink',.4,0]],cup:[['clink',.55,0]],leaf:[['rustle',.5,0]],drop:[['plop',.45,0]],plate:[['cutlery',.5,0]],grind:[['grind',.55,0]],bell:[['tbell',.6,0]],chop:[['hit_hack',.55,0]],splash:[['splash',.55,0]],cast:[['swish',.45,0]],bite:[['plop',.65,0]],flop:[['fishflop',.6,0]],carry:[['thud_s',.55,0]],paper:[['pageturn',.5,0]],coin:[['coins',.5,0]],bellnote0:[['bellnote',.5,0]]};
+ const SND={fire:[['crackle',.55,0]],boil:[['boil',.6,0]],pour:[['pourw',.6,0]],lid:[['clink',.4,0]],cup:[['clink',.55,0]],leaf:[['rustle',.5,0]],drop:[['plop',.45,0]],plate:[['cutlery',.5,0]],grind:[['grind',.55,0]],bell:[['tbell',.6,0]],chop:[['hit_hack',.55,0]],splash:[['splash',.55,0]],cast:[['swish',.45,0]],bite:[['plop',.65,0]],flop:[['fishflop',.6,0]],carry:[['thud_s',.55,0]],paper:[['pageturn',.5,0]],coin:[['coins',.5,0]],bellnote0:[['bellnote',.5,0]],eat:[['eat',.55,0]],drink:[['drink',.55,0]],snip:[['scissors',.5,0]]};
  const CODE={};Object.keys(SND).forEach(k=>{CODE[k]=k==='coin'?'coin':('rj'+k).slice(0,10)});
  try{const AU=window.__AUDIO||{},REG=AU.ACTREG,PA=AU.PLA;if(Array.isArray(REG)&&PA)Object.keys(SND).forEach(k=>{const c=CODE[k];if(c==='coin')return;if(!REG.includes(c))REG.push(c);PA[c]=SND[k].map(e=>[e[0],e[1],e[2]])})}catch(e){er('ทะเบียนเสียง',e)}
  const fxs=k=>{try{const L=SND[k];if(!L)return;L.forEach(e=>{try{snd18(e[0],e[1],e[2])}catch(x){}});try{mpAct(CODE[k])}catch(x){}}catch(e){er('เสียง',e)}};
@@ -19564,7 +19593,7 @@ try{(()=>{
  const gateC=()=>{try{open('ค่ายกลข้ามโลก กลับหมู่บ้านลำธารใส',[{t:'ก้าวเข้าค่ายกล กลับหมู่บ้านลำธารใส',a:'go'},{t:'ยังไม่กลับ ปิดเมนู',a:'x'}],{rj:'gate',ent:x=>{if(!x)return;shut();if(x.a==='go')cross(VG[0],VG[1]+1,'แสงค่ายกลกลืนร่างเจ้า เจ้ากลับมายืนข้างแท่นค่ายกลในหมู่บ้านลำธารใส ปราณกลับมาไหลเวียนตามเดิม');else say('ปิดเมนู')}})}catch(e){er('ค่ายกลเมือง',e)}};
 
  /* ---------- ศาลาทะเบียนราษฎร์ ร้านชำ แผงรับซื้อ ---------- */
- const WHAT='ที่'+CN+'เจ้าหากินได้หลายทาง เช่าแผงชงชาขายในโรงน้ำชาสมาคม เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ทางเหนือ ตักน้ำที่บ่อน้ำพุหวาน ตกปลาที่ท่าน้ำริมแม่น้ำ ขุดดินเหนียวที่บ่อดินริมแม่น้ำ เก็บลูกท้อที่สวนท้อทางตะวันตก เอาวัตถุดิบไปย่างปลาหรือเชื่อมท้อที่ครัวริมท่า ปั้นถ้วยชาที่โรงเผาถ้วย สานตะกร้าที่โรงสานไผ่ รับจ้างแบกลังที่ท่าเรือสินค้า หรือรับห่อของไปส่งจากโรงส่งสาร ของที่หาได้และของที่ทำขึ้นขายที่แผงรับซื้อในตลาด หรือเอาไปใช้ที่แผงชาของเจ้า กด Mเลือกสถานที่แล้วเดินไปได้เลย';
+ const WHAT='ที่'+CN+'เจ้าหากินได้หลายทาง เช่าแผงชงชาขายในโรงน้ำชาสมาคม เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ทางเหนือ ตักน้ำที่บ่อน้ำพุหวาน ตกปลาที่ท่าน้ำริมแม่น้ำ ขุดดินเหนียวที่บ่อดินริมแม่น้ำ เก็บลูกท้อที่สวนท้อทางตะวันตก เอาวัตถุดิบไปย่างปลาหรือเชื่อมท้อที่ครัวริมท่า ปั้นถ้วยชาที่โรงเผาถ้วย สานตะกร้าที่โรงสานไผ่ รับจ้างแบกลังที่ท่าเรือสินค้า หรือรับห่อของไปส่งจากโรงส่งสาร ตัดดอกโบตั๋นที่สวนข้างวัดเมฆขาวแล้วจัดช่อที่เรือนจัดดอกไม้ เก็บรังไหมที่เรือนเลี้ยงไหมแล้วทอผ้าตัดชุดที่โรงทอผ้า เก็บสมุนไพรที่เนินชายเมืองตะวันตกแล้วปรุงยาหอมที่เตาปรุงยาหลังร้านยา ของที่หาได้และของที่ทำขึ้นขายที่แผงรับซื้อในตลาด เอาไปใช้ที่แผงชาของเจ้า หรือเปิดกิจการของตัวเองที่สมาคมการค้า วางของขายให้ผู้เล่นคนอื่น และซื้อของจากกิจการของคนอื่นได้ที่ลานกิจการชาวเมือง กด Mเลือกสถานที่แล้วเดินไปได้เลย';
  const reg=n=>{try{const o=D();const it=[];if(!o.reg)it.push({t:'ขึ้นทะเบียนราษฎร์ รับทุนตั้งตัว 300 '+CUR,a:'reg'});else it.push({t:'เจ้าขึ้นทะเบียนราษฎร์แล้ว มีเงิน '+NF(o.cash)+' '+CUR,a:'cash'});
    it.push({t:'ถามว่าเมืองนี้ทำอะไรได้บ้าง',a:'what'},{t:'ถามเรื่องเงิน'+CUR,a:'money'},{t:'ถามเรื่องขั้นฝีมืออาชีพ',a:'rank'});
    open(n.n,it,{rj:'reg',ent:x=>{if(!x)return;if(x.a==='reg'){const p=D();if(p.reg){shut();return say('เจ้าขึ้นทะเบียนไปแล้ว')}p.reg=1;earn(p,300);fxs('paper');fxs('coin');shut();try{save()}catch(e){}return say('ขุนนางทะเบียนจดชื่อเจ้าลงสมุดราษฎร์ แล้วนับเงินทุนตั้งตัวให้ 300 '+CUR+' ตอนนี้เจ้ามี '+NF(p.cash)+' '+CUR+' ลองไปเช่าแผงที่โรงน้ำชาสมาคม หรือหางานในเมืองดู')}
@@ -19579,7 +19608,7 @@ try{(()=>{
    open(n.n,it,{rj:'buy',ent:x=>{if(!x)return;const p=D(),L=x.k==='all'?GK:[x.k];let g=0,c=0;L.forEach(k=>{g+=p.g[k]*GN[k][2];c+=p.g[k];p.g[k]=0});if(!c)return say('ไม่มีของให้ขาย',1);earn(p,g);fxs('coin');shut();try{save()}catch(e){}say('ขายของได้ '+NF(g)+' '+CUR+' ตอนนี้มี '+NF(p.cash)+' '+CUR)}})}catch(e){er('รับซื้อ',e)}};
 
  /* ---------- งานเก็บเกี่ยว: เก็บใบชา ตัดไผ่ ตักน้ำ ---------- */
- const WK={leaf:{st:2,cd:1300,sn:'leaf',ok:'เด็ดใบชาสดได้',sp:'เจอยอดชาอ่อนทั้งกิ่ง'},wood:{st:3,cd:1500,sn:'chop',ok:'ฟันไผ่ได้',sp:'เจอกอไผ่แก่ลำตรง'},water:{st:2,cd:1500,sn:'splash',ok:'สาวถังขึ้นจากบ่อ ได้น้ำพุหวาน',sp:'น้ำใสเย็นเป็นพิเศษ ตักได้เต็มทุกถัง'},clay:{st:3,cd:1500,sn:'carry',ok:'ขุดดินเหนียวได้',sp:'เจอชั้นดินเหนียวเนื้อละเอียด'},peach:{st:2,cd:1300,sn:'leaf',ok:'เก็บลูกท้อได้',sp:'เจอกิ่งที่ลูกท้อสุกทั้งกิ่ง'}};
+ const WK={leaf:{st:2,cd:1300,sn:'leaf',ok:'เด็ดใบชาสดได้',sp:'เจอยอดชาอ่อนทั้งกิ่ง'},wood:{st:3,cd:1500,sn:'chop',ok:'ฟันไผ่ได้',sp:'เจอกอไผ่แก่ลำตรง'},water:{st:2,cd:1500,sn:'splash',ok:'สาวถังขึ้นจากบ่อ ได้น้ำพุหวาน',sp:'น้ำใสเย็นเป็นพิเศษ ตักได้เต็มทุกถัง'},clay:{st:3,cd:1500,sn:'carry',ok:'ขุดดินเหนียวได้',sp:'เจอชั้นดินเหนียวเนื้อละเอียด'},peach:{st:2,cd:1300,sn:'leaf',ok:'เก็บลูกท้อได้',sp:'เจอกิ่งที่ลูกท้อสุกทั้งกิ่ง'},bloom:{st:2,cd:1300,sn:'snip',ok:'ตัดดอกโบตั๋นได้',sp:'เจอพุ่มโบตั๋นบานสะพรั่งทั้งพุ่ม'},cocoon:{st:2,cd:1400,sn:'leaf',ok:'เก็บรังไหมจากกระด้งได้',sp:'เจอกระด้งที่หนอนไหมชักใยครบทุกตัว'},herb:{st:2,cd:1300,sn:'leaf',ok:'เก็บสมุนไพรสดได้',sp:'เจอดงสมุนไพรงามทั้งดง'}};
  const WT={};
  const work=k=>{try{const o=D(),w=WK[k],now=Date.now();if(now<(WT[k]||0))return;stUp(o);if(o.st<w.st)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100 พักสักครู่ แรงกายฟื้นเองทีละน้อย',1);if(o.g[k]>=999)return say('ตะกร้าใส่'+GN[k][0]+'เต็มแล้ว เอาไปขายหรือใช้ที่แผงก่อน',1);
    o.st-=w.st;WT[k]=now+w.cd;const rk=rank(o.xp[k]);let n=1+(Math.random()<.1*rk?1:0);const sp=Math.random()<.06;if(sp)n+=3;o.g[k]=Math.min(999,o.g[k]+n);fxs(w.sn);say((sp?w.sp+' ':'')+w.ok+' '+n+' '+GN[k][1]+' รวม '+o.g[k]+' '+GN[k][1]+' แรงกาย '+o.st,1);xpAdd(o,k,1)}catch(e){er('งานเก็บเกี่ยว',e)}};
@@ -19633,14 +19662,16 @@ try{(()=>{
  const prep=idx=>{try{const o=D();const it=[{t:'เปิดแผง ค่าเช่ารอบนี้ '+rentOf(o)+' '+CUR+' เงินที่มี '+NF(o.cash),a:'open'},{t:'สั่งของตามที่แนะนำให้พอขายรอบนี้',a:'need'},{t:'เอาของในตะกร้ามาใช้ที่แผง ใบชาสด '+o.g.leaf+' ใบ ไผ่ฟืน '+o.g.wood+' ท่อน น้ำพุหวาน '+o.g.water+' ถัง',a:'conv'},{t:stockTxt(o),a:'say'},{t:'สมุดสูตรชา '+o.rec.length+' สูตร',a:'rec'},{t:'เรียนสูตรชาใหม่',a:'learn'},{t:'ชื่อเสียงแผง '+o.rep+' จาก 100 เปิดแผงมาแล้ว '+NF(o.days)+' รอบ เสิร์ฟแล้ว '+NF(o.served)+' ถ้วย ฝีมือปรุงชาขั้น '+rank(o.xp.tea)+' '+RKN[rank(o.xp.tea)-1],a:'say'},{t:'วิธีเล่น',a:'how'}];
    open('เคาน์เตอร์แผงชาของเจ้า',it,{rj:'thprep',ent:x=>{if(!x)return;const p=D();
      if(x.a==='open'){if(!p.reg){shut();return say('เจ้ายังไม่ได้ขึ้นทะเบียนราษฎร์ ไปที่ศาลาทะเบียนราษฎร์กลางเมืองก่อน')}const r=rentOf(p);if(p.cash<r)return say('เงินไม่พอค่าเช่าแผง ต้องใช้ '+r+' '+CUR+' เจ้ามี '+NF(p.cash)+' ลองหางานในเมืองก่อน',1);if(p.rec.every(k=>lack(p,k).length))return say('ของในแผงไม่พอชงชาสักสูตร สั่งของก่อน',1);
-      p.cash-=r;p.days=Math.min(1e7,p.days+1);SES={id:Date.now(),last:Date.now(),act:0,away:0,cust:[],next:2500,served:0,inc:0,tip:0,rent:r,extra:0,streak:0,walk:0,five:0,endSaid:0};fxs('coin');try{save()}catch(e){}say('เปิดแผงแล้ว รอบนี้นานห้านาที จ่ายค่าเช่า '+r+' '+CUR);return front(0)}
+      p.cash-=r;p.days=Math.min(1e7,p.days+1);SES={id:Date.now(),last:Date.now(),act:0,away:0,cust:[],next:2500,served:0,inc:0,tip:0,rent:r,extra:0,streak:0,walk:0,five:0,endSaid:0,deco:p.deco>0?1:0};if(p.deco>0)p.deco--;fxs('coin');try{save()}catch(e){}say('เปิดแผงแล้ว รอบนี้นานห้านาที จ่ายค่าเช่า '+r+' '+CUR);return front(0)}
      if(x.a==='need')return buyNeed(()=>prep(1));
      if(x.a==='conv')return conv();
      if(x.a==='rec')return info('สมุดสูตรชา',recLines(p),()=>prep(4));
      if(x.a==='how')return info('วิธีเล่นแผงชา',HOW,()=>prep(7));
      if(x.a==='learn')return learn();
      say(x.t,1)}},idx|0)}catch(e){er('เคาน์เตอร์',e)}};
- const conv=()=>{const o=D();open('เอาของในตะกร้ามาใช้ที่แผง',[{t:'คั่วใบชาสด '+o.g.leaf+' ใบ เป็นใบชาหลงจิ่ง ใบชาสด 2 ใบได้ 1 ที่',a:'leaf'},{t:'เทน้ำพุหวาน '+o.g.water+' ถัง ใส่โอ่งของแผง',a:'water'},{t:'เอาไผ่ฟืน '+o.g.wood+' ท่อน มาเป็นเชื้อไฟของแผง',a:'wood'},{t:'กลับ',a:'b'}],{rj:'thinfo',back:()=>prep(2),backT:'↩ กลับ',ent:x=>{if(!x||x.a==='b')return prep(2);const p=D();
+ const decoT=o=>'ประดับแผงด้วยช่อดอกโบตั๋น มี '+o.g.bouquet+' ช่อ หนึ่งช่อประดับได้ 3 รอบ ตอนนี้ประดับได้อีก '+o.deco+' รอบ ลูกค้าให้ทิปเพิ่ม 1 ใน 10';
+ const conv=()=>{const o=D();open('เอาของในตะกร้ามาใช้ที่แผง',[{t:'คั่วใบชาสด '+o.g.leaf+' ใบ เป็นใบชาหลงจิ่ง ใบชาสด 2 ใบได้ 1 ที่',a:'leaf'},{t:'เทน้ำพุหวาน '+o.g.water+' ถัง ใส่โอ่งของแผง',a:'water'},{t:'เอาไผ่ฟืน '+o.g.wood+' ท่อน มาเป็นเชื้อไฟของแผง',a:'wood'},{t:decoT(o),a:'deco'},{t:'กลับ',a:'b'}],{rj:'thinfo',back:()=>prep(2),backT:'↩ กลับ',ent:x=>{if(!x||x.a==='b')return prep(2);const p=D();
+   if(x.a==='deco'){if(p.g.bouquet<1)return say('ไม่มีช่อดอกโบตั๋นในตะกร้า จัดเองที่เรือนจัดดอกไม้ หรือซื้อจากกิจการของชาวเมือง',1);if(p.deco>96)return say('ดอกไม้ประดับแผงมีพอแล้ว',1);p.g.bouquet--;p.deco+=3;fxs('leaf');upd(3,decoT(p));return say('ปักช่อดอกโบตั๋นประดับแผงแล้ว ประดับได้อีก '+p.deco+' รอบ ลูกค้าให้ทิปเพิ่ม 1 ใน 10',1)}
    if(x.a==='leaf'){const a=Math.min(Math.floor(p.g.leaf/2),9999-p.stock.lj);if(a<=0)return say(p.g.leaf<2?'ใบชาสดไม่พอ ต้องมีอย่างน้อย 2 ใบ':'ใบชาหลงจิ่งเต็มแผงแล้ว',1);p.g.leaf-=a*2;p.stock.lj+=a;fxs('leaf');upd(0,'คั่วใบชาสด '+p.g.leaf+' ใบ เป็นใบชาหลงจิ่ง ใบชาสด 2 ใบได้ 1 ที่');return say('คั่วใบชาสดได้ใบชาหลงจิ่ง '+a+' ที่ ตอนนี้มี '+NF(p.stock.lj)+' ที่',1)}
    if(x.a==='water'){const a=Math.min(p.g.water,9999-p.stock.water);if(a<=0)return say(p.g.water<1?'ไม่มีน้ำพุหวานในตะกร้า':'น้ำเต็มโอ่งแล้ว',1);p.g.water-=a;p.stock.water+=a;fxs('pour');upd(1,'เทน้ำพุหวาน '+p.g.water+' ถัง ใส่โอ่งของแผง');return say('เติมน้ำพุหวาน '+a+' ที่ ตอนนี้มี '+NF(p.stock.water)+' ที่',1)}
    if(x.a==='wood'){const a=Math.min(p.g.wood,9999-p.stock.coal);if(a<=0)return say(p.g.wood<1?'ไม่มีไผ่ฟืนในตะกร้า':'เชื้อไฟเต็มแผงแล้ว',1);p.g.wood-=a;p.stock.coal+=a;fxs('carry');upd(2,'เอาไผ่ฟืน '+p.g.wood+' ท่อน มาเป็นเชื้อไฟของแผง');return say('เติมเชื้อไฟ '+a+' ที่ ตอนนี้มี '+NF(p.stock.coal)+' ที่',1)}}})};
@@ -19676,6 +19707,7 @@ try{(()=>{
  const brewNext=c=>{if(!c.rem.length){c.st='ready';fxs('cup');say('ชง'+REC[c.rec].n+'เสร็จ พร้อมเสิร์ฟ',1);return front(2)}brew(c)};
  const serve=c=>{try{const o=D(),r=REC[c.rec];let stars=5-c.pen-c.mist-(c.w>c.pat*.6?1:0);stars=Math.max(1,Math.min(5,stars));const pay=stars>=3?r.p:Math.ceil(r.p/2);let tip=stars===5?Math.ceil(r.p*.3):stars===4?Math.ceil(r.p*.15):0;
    if(stars===5){SES.streak++;SES.five++;tip+=Math.min(5,SES.streak-1)*Math.ceil(r.p*.1);o.rep=Math.min(100,o.rep+1)}else{SES.streak=0;if(stars<=2)o.rep=Math.max(0,o.rep-1)}
+   if(tip>0)tip=Math.ceil(tip*(1+(o.robe?.2:0)+(SES.deco?.1:0)));/* รอบ 201: ชุดผ้าไหมและช่อดอกไม้ประดับแผงเพิ่มทิป */
    SES.cust.splice(SES.cust.indexOf(c),1);earn(o,pay+tip);SES.served++;SES.inc+=pay;SES.tip+=tip;o.served=Math.min(1e9,o.served+1);fxs('cup');fxs('coin');
    say('เสิร์ฟ'+r.n+'ให้'+PER[c.per]+' ได้ '+stars+' ดาว รับ '+pay+' '+CUR+(tip?' ทิป '+tip:'')+(SES.streak>=2?' 5 ดาวติดกัน '+SES.streak+' ถ้วย':''),1);xpAdd(o,'tea',stars===5?3:2);front(cnt('wait')?0:cnt('ord')+cnt('brew')?1:cnt('ready')?2:0)}catch(e){er('เสิร์ฟ',e)}};
  const sesEnd=why=>{try{if(!SES)return;const s=SES;SES=null;if(mine('th')||mine('yn'))shut();const o=D(),profit=s.inc+s.tip-s.rent-s.extra;try{save()}catch(e){}
@@ -19697,9 +19729,180 @@ try{(()=>{
    if(over&&(!SES.cust.length||SES.act>DUR+90000))return sesEnd('หมดเวลาเปิดแผง');
    frontSync()}catch(e){er('ตัวเดินเวลา',e)}},500);
 
+ /* ---------- รอบ 201: ของกิน ของใช้ และสมุดสะสม ---------- */
+ const EAT={grill:{st:22,f:35,sn:'eat',v:'กิน'},candy:{st:14,f:25,sn:'eat',v:'กิน'},balm:{st:30,f:30,sn:'drink',v:'ดื่ม'}},EK=Object.keys(EAT);
+ const fullUp=o=>{const now=Date.now(),n=Math.floor((now-o.fullT)/6000);if(n>0){o.full=Math.max(0,o.full-n);o.fullT+=n*6000}if(o.fullT>now)o.fullT=now;return o.full};
+ const eatT=(o,k)=>EAT[k].v+GN[k][0]+' มี '+o.g[k]+' '+GN[k][1]+' แรงกายเพิ่ม '+EAT[k].st+' ความอิ่มเพิ่ม '+EAT[k].f;
+ const bodyT=o=>'แรงกาย '+o.st+' จาก 100 ความอิ่ม '+o.full+' จาก 100';
+ const robeT=o=>o.robe?'เจ้าสวมชุดผ้าไหมปักลายอยู่ ลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10':'สวมชุดผ้าไหมปักลาย มี '+o.g.robe+' ชุด สวมแล้วลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10';
+ const eat=k=>{const o=D(),e=EAT[k];stUp(o);fullUp(o);if(o.g[k]<1){say('ไม่มี'+GN[k][0]+'ในตะกร้า ทำเองที่'+(k==='balm'?'เตาปรุงยาหลังร้านยา':'ครัวริมท่า')+' หรือซื้อจากกิจการของชาวเมือง',1);return 0}
+   if(o.st>=100){say('แรงกายเต็ม 100 อยู่แล้ว เก็บไว้'+e.v+'ตอนเหนื่อยดีกว่า',1);return 0}
+   if(o.full+e.f>100){say('ยังอิ่มอยู่ ความอิ่ม '+o.full+' จาก 100 '+e.v+'เพิ่มไม่ไหว ความอิ่มลดเองหกวินาทีต่อหนึ่งแต้ม',1);return 0}
+   o.g[k]--;o.full+=e.f;o.st=Math.min(100,o.st+e.st);fxs(e.sn);say(e.v+GN[k][0]+'แล้ว '+bodyT(o)+' เหลือ '+o.g[k]+' '+GN[k][1],1);return 1};
+ const useMenu=()=>{try{const o=D();stUp(o);fullUp(o);const it=EK.map(k=>({t:eatT(o,k),k}));it.push({t:robeT(o),k:'robe'},{t:bodyT(o),k:''},{t:'กลับสมุดอาชีพ',k:'b'});
+   open('กินและใช้ของในตะกร้า',it,{rj:'use',back:()=>book(),backT:'↩ กลับสมุดอาชีพ',ent:x=>{if(!x)return;if(x.k==='b')return book();const p=D();stUp(p);fullUp(p);if(!x.k)return say(bodyT(p),1);
+     if(x.k==='robe'){if(p.robe)return say(robeT(p),1);if(p.g.robe<1)return say('ไม่มีชุดผ้าไหมปักลายในตะกร้า ตัดเย็บเองที่โรงทอผ้าและตัดเย็บ หรือซื้อจากกิจการของชาวเมือง',1);p.g.robe--;p.robe=1;fxs('snip');upd(EK.length,robeT(p));try{save()}catch(e){}return say('เจ้าสวมชุดผ้าไหมปักลายแล้ว ต่อไปลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10',1)}
+     if(eat(x.k)){EK.forEach((k,i)=>upd(i,eatT(p,k)));upd(EK.length+1,bodyT(p))}}})}catch(e){er('ใช้ของ',e)}};
+ const COLK=GK.concat(['bath']),COLM=[[6,40],[12,120],[COLK.length,300]];
+ const colN=o=>COLK.filter(k=>o.seen[k]===1).length;
+ const colChk=o=>{const n=colN(o);while(o.col<COLM.length&&n>=COLM[o.col][0]){const m=COLM[o.col];o.col++;earn(o,m[1]);fxs('bellnote0');say('สมุดสะสมของเจ้ามีของครบ '+m[0]+' ชนิด สมาคมการค้ามอบรางวัล '+m[1]+' '+CUR)}};
+ const colTick=o=>{let ch=0;GK.forEach(k=>{if(o.g[k]>0&&o.seen[k]!==1){o.seen[k]=1;ch=1}});if(ch)colChk(o);return ch};
+ const colT=o=>{const miss=COLK.filter(k=>o.seen[k]!==1);return 'สมุดสะสม เคยมีของแล้ว '+colN(o)+' จาก '+COLK.length+' ชนิด'+(miss.length?' ยังขาด '+miss.map(k=>itN(k)).join(' '):' ครบทุกชนิดแล้ว')};
+
+ /* ---------- รอบ 201: กิจการของผู้เล่น ----------
+    ผู้เล่นจดทะเบียนกิจการที่สมาคมการค้า วางของที่หาได้หรือทำขึ้นบนแผง ตั้งราคาเอง ผู้เล่นคนอื่นมาซื้อได้ที่ลานกิจการชาวเมือง แม้เจ้าของไม่ได้ออนไลน์
+    ไม่มีช่องใหม่ในฐานข้อมูล ใช้ช่องเดิมสองช่องที่กฎฐานข้อมูลรอบ 175 อนุญาตอยู่แล้ว
+      ป้ายร้าน   mapchat/rjbiz/{uid เจ้าของ} = {n ชื่อเจ้าของ, tt ชื่อกิจการ, m รายการแผง, t เวลาเซิร์ฟเวอร์}   (rjbiz ไม่ใช่รหัสเขต ตัวฟังแชทแผนที่ฟังเฉพาะรหัสเขตจริง จึงไม่มีใครได้ยินเป็นแชท)
+      ยอดซื้อ   bossdmg/rj{uid เจ้าของ}{รหัสของ 1 ตัว}{เลขแผงฐาน 36}/{uid ผู้ซื้อ} = {d จำนวนที่ผู้ซื้อคนนี้ซื้อสะสมจากแผงนี้, t เวลาเซิร์ฟเวอร์}   (ตัวฟังเลือดบอสฟังเฉพาะรหัสบอสจริง รหัสขึ้นต้น rj ไม่ชนรหัสบอสโลกที่ขึ้นต้น wb)
+    ทุกคนเขียนได้เฉพาะช่องของตัวเอง จึงไม่มีใครแก้ของคนอื่น ของเหลือบนแผง = จำนวนที่วาง ลบ ผลรวมยอดซื้อของทุกคน
+    ผู้ซื้อ: จดรายการค้างลงเซฟ เขียนยอดซื้อ แล้วอ่านป้ายร้านกับยอดรวมซ้ำ ถ้าแผงถูกถอด ราคาเปลี่ยน หรือยอดเกินของที่วาง ให้ถอยยอดคืน เงินถูกหักเมื่อได้ของเท่านั้น
+    เจ้าของ: จะลดของบนแผงหรือเปลี่ยนราคา ต้องถอดแผงออกจากป้ายก่อน แล้วค่อยนับยอดขายสุดท้าย เลขแผงไม่ใช้ซ้ำ รายได้คิดจากยอดสูงสุดที่เคยนับได้ หักค่าธรรมเนียมตลาด 5 ใน 100 */
+ const KC={leaf:'a',wood:'b',fish:'c',water:'d',clay:'e',peach:'f',grill:'g',candy:'h',cup:'i',basket:'j',bloom:'k',cocoon:'l',herb:'m',bouquet:'n',fbasket:'o',cloth:'p',robe:'q',balm:'r',bath:'s'},KCI={};Object.keys(KC).forEach(k=>{KCI[KC[k]]=k});
+ const SVC={bath:{n:'รอบอาบน้ำสมุนไพร',u:'รอบ',base:25,use:{water:3,wood:2,herb:1},st:3,gain:50,cd:600000}};
+ const BT={f:{n:'ร้านอาหารและของกิน',L:['grill','candy','fish','peach']},c:{n:'ร้านของฝีมือ',L:['cup','basket','bouquet','fbasket','cloth','robe']},r:{n:'แผงของสดและของป่า',L:['leaf','wood','water','clay','bloom','cocoon','herb']},m:{n:'ร้านยาและโรงอาบน้ำสมุนไพร',L:['balm','herb','bath']}},BTK=Object.keys(BT);
+ const FEE=150,MAXL=8,DAY30=2592e6,LOTMAX=1295;
+ const itN=k=>k==='bath'?SVC.bath.n:GN[k][0],itU=k=>k==='bath'?SVC.bath.u:GN[k][1],itB=k=>k==='bath'?SVC.bath.base:GN[k][2];
+ const pMin=k=>k==='bath'?10:itB(k),pMax=k=>itB(k)*10,pDef=k=>Math.ceil(itB(k)*1.5);
+ const useT=u=>Object.keys(u).map(q=>GN[q][0]+' '+u[q]+' '+GN[q][1]).join(' ');
+ const cleanN=(s,mx)=>String(s==null?'':s).replace(/[^฀-๿a-zA-Z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0,mx||16).trim();
+ const nameBad=s=>typeof s!=='string'||s.length<2||s.length>16||BAD.test(s);
+ const hintT=k=>EAT[k]?' '+EAT[k].v+'แล้วแรงกายเพิ่ม '+EAT[k].st:k==='bath'?' อาบแล้วแรงกายเพิ่ม '+SVC.bath.gain:k==='robe'?' สวมแล้วลูกค้าแผงชาให้ทิปเพิ่ม':k==='bouquet'?' ใช้ประดับแผงชาได้':'';
+ const BZ={busy:0,busyT:0,seq:0,pollT:0,pubT:0,pubNeed:0,pubFail:0,tok:0,mk:null,mkT:0,fail:0,ok:0,perm:0,permT:0,lastErr:'',boot:0,recT:0,orph:0,verT:Date.now()};Q.BZ=BZ;
+ const MPx=()=>{try{if(window.__MP_OFF||window.__HALTED)return null;const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser?M:null}catch(e){return null}};
+ const myU=()=>{const M=MPx();return M?String(M.auth.currentUser.uid||''):''};
+ const uOk=u=>typeof u==='string'&&/^[A-Za-z0-9_-]{1,34}$/.test(u);
+ const sNow=()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}};
+ const slp=ms=>new Promise(r=>setTimeout(r,ms));
+ const TOx=(p,ms)=>new Promise((res,rej)=>{let d=0;const t=setTimeout(()=>{if(!d){d=1;rej(new Error('หมดเวลารอเซิร์ฟเวอร์'))}},ms);Promise.resolve(p).then(v=>{if(!d){d=1;clearTimeout(t);res(v)}},e=>{if(!d){d=1;clearTimeout(t);rej(e)}})});
+ const dbGet=async p=>{const M=MPx();if(!M)throw new Error('ออฟไลน์');const s=await TOx(M.rt.get(M.rt.ref(M.rdb,p)),8000);return s&&typeof s.val==='function'?s.val():null};
+ const dbSet=async(p,v)=>{const M=MPx();if(!M)throw new Error('ออฟไลน์');if(v===null)return TOx(M.rt.remove(M.rt.ref(M.rdb,p)),8000);return TOx(M.rt.set(M.rt.ref(M.rdb,p),v),8000)};
+ const TSV=()=>{const M=MPx();if(!M)throw new Error('ออฟไลน์');return M.rt.serverTimestamp()};
+ const lotKey=(u,k,lot)=>'rj'+u+KC[k]+lot.toString(36);
+ const sumOf=(node,me)=>{let sum=0,mine=0;if(node&&typeof node==='object'&&!Array.isArray(node))Object.keys(node).forEach(u=>{const v=node[u],d=v&&typeof v==='object'&&typeof v.d==='number'&&Number.isFinite(v.d)&&v.d>0&&v.d<=1e6?Math.floor(v.d):0;sum+=d;if(u===me)mine=d});return{sum,mine}};
+ /* ซื้อชนกันพร้อมกันจนยอดเกินของที่วาง: คนที่เขียนยอดทีหลังสุดตามเวลาเซิร์ฟเวอร์ (เกินมากี่ชิ้นก็ถอยเท่านั้นคน) ต้องถอย ทุกเครื่องคิดได้ผลตรงกัน จึงมีผู้ได้ของพอดีจำนวน */
+ const winOf=(node,me,put)=>{const L=[];let sum=0;if(node&&typeof node==='object'&&!Array.isArray(node))Object.keys(node).forEach(u=>{const v=node[u],d=v&&typeof v==='object'&&typeof v.d==='number'&&Number.isFinite(v.d)&&v.d>0&&v.d<=1e6?Math.floor(v.d):0;if(d<1)return;sum+=d;L.push([typeof v.t==='number'&&Number.isFinite(v.t)?v.t:0,u])});
+   if(sum<=put)return true;L.sort((x,y)=>y[0]-x[0]||(x[1]<y[1]?1:x[1]>y[1]?-1:0));return !L.slice(0,sum-put).some(e=>e[1]===me)};
+ const enc=b=>'1;'+b.ty+';'+b.lots.map(L=>KC[L.k]+'.'+L.lot.toString(36)+'.'+L.put+'.'+L.p).join(',');
+ const dec=(u,v)=>{try{if(!v||typeof v!=='object'||typeof v.m!=='string'||v.m.length>130)return null;const a=v.m.split(';');if(a.length!==3||a[0]!=='1'||!BT[a[1]])return null;const nm=cleanN(v.tt);if(nameBad(nm))return null;const lots=[];
+   (a[2]?a[2].split(','):[]).slice(0,MAXL).forEach(s=>{const q=s.split('.');if(q.length!==4||!/^[0-9a-z]{1,2}$/.test(q[1])||!/^[0-9]{1,4}$/.test(q[2])||!/^[0-9]{1,4}$/.test(q[3]))return;const k=KCI[q[0]],lot=parseInt(q[1],36),put=+q[2],p=+q[3];
+    if(!k||!BT[a[1]].L.includes(k)||!(lot>=1&&lot<=LOTMAX)||!(p>=pMin(k)&&p<=pMax(k))||lots.some(x=>x.k===k))return;lots.push({k,lot,put,p,rem:0})});
+   return{u,o:(typeof v.n==='string'&&cleanN(v.n,24))||'ชาวเมือง',n:nm,ty:a[1],lots,t:typeof v.t==='number'&&Number.isFinite(v.t)?v.t:0}}catch(e){return null}};
+ const nerr=(w,e)=>{BZ.fail++;const m=String((e&&e.message)||e);BZ.lastErr=w+' '+m;if(/permission/i.test(m)){BZ.perm++;BZ.permT=Date.now()}};
+ /* ทำรายการกับเซิร์ฟเวอร์ทีละรายการ quiet = งานเบื้องหลัง ไม่พูดเมื่อไม่ว่างหรือผิดพลาด คืน 1 เมื่อสำเร็จ */
+ const run=async(w,fn,quiet)=>{if(BZ.busy){if(!quiet)say('กำลังทำรายการก่อนหน้าอยู่ รอสักครู่แล้วกดใหม่',1);return 0}if(!MPx()||!uOk(myU())){if(!quiet)say('ตอนนี้ติดต่อสมาคมการค้าไม่ได้ ต้องต่ออินเทอร์เน็ตก่อน',1);return 0}
+   const tk=BZ.seq=(BZ.seq|0)%1e9+1;BZ.busy=tk;BZ.busyT=Date.now();try{await fn();BZ.ok++;return 1}catch(e){nerr(w,e);if(!quiet)say('ทำรายการไม่สำเร็จ ติดต่อสมาคมการค้าไม่ได้ เงินและของของเจ้าไม่เปลี่ยน ลองใหม่อีกครั้ง',1);return 0}finally{if(BZ.busy===tk)BZ.busy=0/* ปลดเฉพาะล็อกของรายการนี้ ถ้าตัวซ่อมปลดไปแล้วและมีรายการใหม่ถือล็อกอยู่ ห้ามปลดของรายการใหม่ */}};
+ const pubNow=async()=>{const o=D(),b=o.biz,u=myU();const w=1150-(Date.now()-BZ.pubT);if(w>0)await slp(w);BZ.pubT=Date.now();
+   if(!b)await dbSet('mapchat/rjbiz/'+u,null);else await dbSet('mapchat/rjbiz/'+u,{n:cleanN(S.pname,24)||'ชาวเมือง',tt:b.n,m:enc(b),t:TSV()});BZ.pubT=Date.now();BZ.pubNeed=0;BZ.pubFail=0;BZ.mk=null};
+ /* รับเงินจากยอดขาย: นับจากยอดสูงสุดที่เคยเห็น (seen) ผู้ซื้อที่ถอยยอดคืนทีหลังไม่ทำให้เจ้าของเสียเงิน และไม่ได้เงินซ้ำ */
+ const credit=(o,L,sum)=>{const s=Math.min(L.put,Math.max(0,Math.floor(+sum||0)));L.sold=s;const d=s-L.seen;if(d<=0)return null;L.seen=s;const inc=d*L.p,net=inc-Math.floor(inc*5/100),b=o.biz;earn(o,net);if(b){b.inc=Math.min(1e9,b.inc+net);b.cnt=Math.min(1e9,b.cnt+d)}xpAdd(o,'trade',d);return{d,net}};
+ const soldSay=(o,b,L)=>{if(!L.length)return;let net=0;L.forEach(e=>{net+=e[1].net});fxs('bell');fxs('coin');say('กิจการ '+b.n+' ของเจ้าขาย'+L.map(e=>itN(e[0])+' '+e[1].d+' '+itU(e[0])).join(' ')+' รับเงิน '+net+' '+CUR+' หลังหักค่าธรรมเนียมตลาด 5 ใน 100 ตอนนี้มี '+NF(o.cash)+' '+CUR)};
+ const pollAll=async()=>{const o=D(),b=o.biz,u=myU();if(!b)return;const got=[];for(const L of b.lots.slice()){const node=await dbGet('bossdmg/'+lotKey(u,L.k,L.lot));if(S.rj200!==o||o.biz!==b||!b.lots.includes(L))continue;const c=credit(o,L,sumOf(node,'').sum);if(c)got.push([L.k,c])}BZ.pollT=Date.now();if(got.length){soldSay(o,b,got);try{save()}catch(e){}}};
+ const newLot=async(o,k,p)=>{const u=myU();let n=Math.max(0,Math.floor(+o.lotn[k]||0));for(let i=0;i<8;i++){n++;if(n>LOTMAX)throw new Error('เลขแผงเต็ม');o.lotn[k]=n;const node=await dbGet('bossdmg/'+lotKey(u,k,n));if(sumOf(node,'').sum===0)return{k,lot:n,put:0,p,seen:0,sold:0}}throw new Error('หาเลขแผงว่างไม่ได้')};
+ const canPut=(o,k)=>k==='bath'?Math.min(...Object.keys(SVC.bath.use).map(q=>Math.floor(o.g[q]/SVC.bath.use[q])),Math.floor(o.st/SVC.bath.st)):o.g[k];
+ const takeFor=(o,k,n)=>{const m=Math.min(n,canPut(o,k));if(m<1)return 0;if(k==='bath'){Object.keys(SVC.bath.use).forEach(q=>{o.g[q]-=SVC.bath.use[q]*m});o.st-=SVC.bath.st*m}else o.g[k]-=m;return m};
+ const opAdd=(k,n,after)=>run('วางของ',async()=>{const o=D(),b=o.biz;if(!b||!BT[b.ty].L.includes(k))return;stUp(o);let L=b.lots.find(x=>x.k===k);
+   if(canPut(o,k)<1){say(k==='bath'?'ของไม่พอเตรียม'+itN(k)+' ต้องมี '+useT(SVC.bath.use)+' และแรงกาย '+SVC.bath.st:'ไม่มี'+itN(k)+'ในตะกร้า',1);return}
+   if(!L){if(b.lots.length>=MAXL){say('แผงวางของได้ไม่เกิน '+MAXL+' อย่าง เก็บของอย่างอื่นกลับก่อน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('ป้ายแผงของ'+itN(k)+'ถูกเปลี่ยนครบจำนวนครั้งที่สมาคมการค้าออกให้แล้ว วางขายของชนิดนี้ไม่ได้อีก',1);return}L=await newLot(o,k,pDef(k));if(S.rj200!==o||o.biz!==b||b.lots.some(x=>x.k===k))return;b.lots.push(L)}
+   const m=takeFor(o,k,Math.min(n,9999-L.put));if(m<1){say('แผงนี้วาง'+itN(k)+'สะสมเต็มแล้ว เก็บกลับแล้ววางใหม่',1);return}
+   L.put+=m;fxs(k==='bath'?'splash':'carry');try{save()}catch(e){}BZ.pubNeed=1;
+   say((k==='bath'?'เตรียม':'วาง')+itN(k)+' '+m+' '+itU(k)+(k==='bath'?'ไว้ให้บริการ':'ขึ้นแผง')+' ราคา'+itU(k)+'ละ '+L.p+' '+CUR+' บนแผงเหลือ '+(L.put-L.sold)+' '+itU(k),1)}).then(r=>{if(after)after(r)});
+ /* ถอนแผงของหนึ่งชนิด: ถอดจากป้ายร้านก่อน รอครู่หนึ่ง แล้วนับยอดขายสุดท้าย คืนจำนวนที่เหลือ ถ้าพลาดกลางทาง แผงกลับไปอยู่บนป้ายตามเดิม */
+ const pull=async(o,b,L)=>{const u=myU(),keep=b.lots;b.lots=keep.filter(x=>x!==L);try{await pubNow();await slp(700);const node=await dbGet('bossdmg/'+lotKey(u,L.k,L.lot));const c=credit(o,L,sumOf(node,'').sum);if(c)soldSay(o,b,[[L.k,c]]);return L.put-L.sold}catch(e){if(o.biz===b){b.lots=keep;BZ.pubNeed=1}throw e}};
+ const opTake=(k,after)=>run('เก็บของกลับ',async()=>{const o=D(),b=o.biz,L=b&&b.lots.find(x=>x.k===k);if(!L){say('ไม่มี'+itN(k)+'บนแผง',1);return}
+   if(k!=='bath'&&o.g[k]+(L.put-L.sold)>999){say('ตะกร้าใส่'+itN(k)+'ไม่พอ เอาของในตะกร้าไปขายหรือใช้ก่อน',1);return}
+   say('กำลังเก็บของลงจากแผง รอสักครู่');const rem=await pull(o,b,L);if(k!=='bath')o.g[k]=Math.min(999,o.g[k]+rem);try{save()}catch(e){}fxs('carry');
+   say(k==='bath'?'เลิกให้บริการอาบน้ำแล้ว น้ำร้อนที่เตรียมไว้ '+rem+' รอบเททิ้ง':'เก็บ'+itN(k)+' '+rem+' '+itU(k)+'กลับเข้าตะกร้าแล้ว',1)}).then(r=>{if(after)after(r)});
+ const opPrice=(k,p,after)=>run('ตั้งราคา',async()=>{const o=D(),b=o.biz,L=b&&b.lots.find(x=>x.k===k);if(!L)return;if(p===L.p){say('ราคาเท่าเดิม ไม่ได้เปลี่ยน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('ป้ายแผงของ'+itN(k)+'ถูกเปลี่ยนครบจำนวนครั้งที่สมาคมการค้าออกให้แล้ว เปลี่ยนราคาไม่ได้อีก',1);return}
+   say('กำลังเปลี่ยนป้ายราคา รอสักครู่');const rem=await pull(o,b,L);let N=null;
+   /* เปิดแผงเลขใหม่ไม่ได้ (เน็ตสะดุดหรือเลขแผงเต็ม): วางแผงเดิมกลับที่เดิม ราคาเดิม จำนวนเดิม ของและรอบอาบน้ำที่เตรียมไว้ต้องไม่หาย แผงเดิมราคาและจำนวนไม่เปลี่ยน ผู้ซื้อจึงซื้อต่อได้ตามปกติ */
+   try{N=await newLot(o,k,p)}catch(e){if(S.rj200===o&&o.biz===b&&!b.lots.some(x=>x.k===k))b.lots.push(L);try{save()}catch(x){}BZ.pubNeed=1;nerr('ตั้งราคา',e);say('เปลี่ยนป้ายราคาไม่สำเร็จ '+itN(k)+'ยังอยู่บนแผงในราคาเดิม ลองใหม่อีกครั้ง',1);return}
+   N.put=rem;if(S.rj200===o&&o.biz===b&&!b.lots.some(x=>x.k===k))b.lots.push(N);try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');
+   say('ตั้งราคา'+itN(k)+'ใหม่เป็น'+itU(k)+'ละ '+p+' '+CUR+' บนแผงมี '+rem+' '+itU(k),1)}).then(r=>{if(after)after(r)});
+ const opClose=()=>run('ปิดกิจการ',async()=>{const o=D(),b=o.biz;if(!b)return;const over=b.lots.find(L=>L.k!=='bath'&&o.g[L.k]+(L.put-L.sold)>999);
+   if(over){say('ตะกร้าใส่'+itN(over.k)+'ไม่พอ ปิดกิจการไม่ได้ เอาของในตะกร้าไปขายก่อน',1);return}
+   say('กำลังเก็บร้าน รอสักครู่');const u=myU(),lots=b.lots.slice(),w=1150-(Date.now()-BZ.pubT);if(w>0)await slp(w);BZ.pubT=Date.now();
+   try{await dbSet('mapchat/rjbiz/'+u,null);BZ.pubT=Date.now();BZ.mk=null;await slp(700);const nodes=[];for(const L of lots)nodes.push(await dbGet('bossdmg/'+lotKey(u,L.k,L.lot)));
+     const got=[];lots.forEach((L,i)=>{const c=credit(o,L,sumOf(nodes[i],'').sum);if(c)got.push([L.k,c]);if(L.k!=='bath')o.g[L.k]=Math.min(999,o.g[L.k]+(L.put-L.sold))});soldSay(o,b,got)}catch(e){BZ.pubNeed=1;throw e}
+   o.biz=null;try{save()}catch(e){}fxs('paper');say('ปิดกิจการ '+b.n+' แล้ว ของที่เหลือบนแผงกลับเข้าตะกร้า รายได้รวมตลอดมา '+NF(b.inc)+' '+CUR)});
+ /* ---- ฝั่งผู้ซื้อ ---- */
+ const deliver=(o,k)=>{if(k==='bath'){stUp(o);o.st=Math.min(100,o.st+SVC.bath.gain);o.bathT=Date.now();if(o.seen.bath!==1){o.seen.bath=1;colChk(o)}}else{o.g[k]=Math.min(999,o.g[k]+1);colTick(o)}};
+ const finalize=o=>{const q=o.pend;if(!q)return 0;const pay=Math.min(o.cash,q.p);o.cash-=pay;o.spent=Math.min(1e9,o.spent+pay);deliver(o,q.k);o.pend=null;try{save()}catch(e){}return pay};
+ const cantBuy=(o,k,p)=>{if(o.cash<p)return 'เงินไม่พอ ต้องใช้ '+p+' '+CUR+' เจ้ามี '+NF(o.cash);if(k==='bath'){const left=o.bathT+SVC.bath.cd-Date.now();if(left>0)return 'เจ้าเพิ่งอาบน้ำสมุนไพรไป ผิวยังอุ่นอยู่ รออีก '+Math.ceil(left/60000)+' นาทีจึงอาบได้อีก';if(o.st>=100)return 'แรงกายเต็ม 100 อยู่แล้ว ยังไม่ต้องอาบ'}else if(o.g[k]>=999)return 'ตะกร้าใส่'+itN(k)+'เต็มแล้ว';return ''};
+ const buy=(shop,L,after)=>run('ซื้อของ',async()=>{const o=D(),me=myU();if(o.pend){say('มีรายการซื้อก่อนหน้าที่ยังตรวจสอบไม่เสร็จ รอสักครู่',1);return}
+   stUp(o);const why=cantBuy(o,L.k,L.p);if(why){say(why,1);return}
+   const path='bossdmg/'+lotKey(shop.u,L.k,L.lot),a=sumOf(await dbGet(path),me);if(L.put-a.sum<1){L.rem=0;say(itN(L.k)+'ของกิจการนี้หมดแล้ว',1);return}
+   o.pend={key:lotKey(shop.u,L.k,L.lot),su:shop.u,k:L.k,p:L.p,d:a.mine+1,t:Date.now()};try{save()}catch(e){}
+   try{await dbSet(path+'/'+me,{d:a.mine+1,t:TSV()});
+     const rr=await Promise.all([dbGet('mapchat/rjbiz/'+shop.u),dbGet(path)]),s2=dec(shop.u,rr[0]),L2=s2&&s2.lots.find(x=>x.k===L.k&&x.lot===L.lot),b2=sumOf(rr[1],me);
+     if(!L2||L2.p!==L.p||!winOf(rr[1],me,L2.put)){await dbSet(path+'/'+me,a.mine>0?{d:a.mine,t:TSV()}:null);o.pend=null;try{save()}catch(e){}L.rem=L2&&L2.p===L.p?Math.max(0,L2.put-(b2.sum-1)):0;
+       say(!L2?'กิจการนี้เพิ่งเก็บ'+itN(L.k)+'ลงจากแผง ซื้อไม่ทัน เงินไม่ถูกหัก':L2.p!==L.p?'กิจการนี้เพิ่งเปลี่ยนราคา'+itN(L.k)+' ซื้อไม่ทัน เงินไม่ถูกหัก เปิดดูกิจการนี้ใหม่เพื่อฟังราคาล่าสุด':'มีคนซื้อ'+itN(L.k)+'ชิ้นสุดท้ายตัดหน้าไป เงินไม่ถูกหัก',1);return}
+     L.rem=Math.max(0,L2.put-b2.sum)}
+   catch(e){nerr('ซื้อของ',e);say('การเชื่อมต่อสะดุดระหว่างซื้อ เกมจะตรวจกับสมาคมการค้าให้เองว่าซื้อสำเร็จหรือไม่ เงินจะถูกหักเมื่อได้ของเท่านั้น',1);return}
+   const pay=finalize(o);fxs('coin');if(L.k==='bath'){fxs('splash');fxs('pour')}
+   say(L.k==='bath'?'จ่าย '+pay+' '+CUR+' ให้กิจการ '+shop.n+' แล้วลงแช่น้ำสมุนไพรอุ่น หายเมื่อยทั้งตัว แรงกายตอนนี้ '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash)+' '+CUR:'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จากกิจการ '+shop.n+' จ่าย '+pay+' '+CUR+' ในตะกร้ามี '+o.g[L.k]+' '+itU(L.k)+' เงินเหลือ '+NF(o.cash)+' '+CUR,1)}).then(r=>{if(after)after(r)});
+ /* รายการซื้อที่ค้าง (เน็ตสะดุดหรือปิดเกมกลางทาง): ถามยอดของตัวเองบนเซิร์ฟเวอร์ ถ้ายอดขึ้นแล้วถือว่าซื้อสำเร็จ จึงส่งของและหักเงิน ถ้าไม่ขึ้นถือว่าไม่ได้ซื้อ */
+ const recover=()=>run('ตรวจรายการค้าง',async()=>{const o=D(),q=o.pend,me=myU();if(!q)return;const v=await dbGet('bossdmg/'+q.key+'/'+me),d=v&&typeof v==='object'&&typeof v.d==='number'&&Number.isFinite(v.d)?Math.floor(v.d):0;if(S.rj200!==o||o.pend!==q)return;
+   if(d>=q.d){const pay=finalize(o);fxs('coin');say('รายการซื้อ'+itN(q.k)+'ที่ค้างอยู่สำเร็จแล้ว จ่าย '+pay+' '+CUR+(q.k==='bath'?' แรงกายตอนนี้ '+o.st+' จาก 100':' ของเข้าตะกร้าแล้ว'))}else{/* เขียนยอดเดิมทับอีกครั้ง กันคำสั่งเขียนที่ค้างในคิวตอนเน็ตหลุดไปถึงเซิร์ฟเวอร์ทีหลัง */await dbSet('bossdmg/'+q.key+'/'+me,q.d-1>0?{d:q.d-1,t:TSV()}:null);if(S.rj200!==o||o.pend!==q)return;o.pend=null;try{save()}catch(e){}say('รายการซื้อ'+itN(q.k)+'ที่ค้างอยู่ไม่สำเร็จ เงินไม่ถูกหัก')}},1);
+ /* ร้านของชาวเมือง (ไม่ใช่ผู้เล่น): มีขายตลอด ราคาสูงกว่าที่ผู้เล่นควรตั้ง จึงเป็นเพดานราคาของตลาด และทำให้ผู้มาใหม่หาของกินกับที่อาบน้ำได้ตั้งแต่วันแรก ซื้อได้โดยไม่ผ่านเซิร์ฟเวอร์ เงินที่จ่ายออกจากระบบ */
+ const NPCS=[{u:'@inn',npc:1,o:'เถ้าแก่โจว ชาวเมือง',n:'โรงเตี๊ยมริมท่า',ty:'f',t:0,lots:[{k:'grill',lot:1,put:0,p:40,rem:1,inf:1},{k:'candy',lot:1,put:0,p:28,rem:1,inf:1}]},{u:'@med',npc:1,o:'หมอเฉินอี้ ชาวเมือง',n:'ร้านยาหมอเฉิน',ty:'m',t:0,lots:[{k:'balm',lot:1,put:0,p:55,rem:1,inf:1},{k:'bath',lot:1,put:0,p:60,rem:1,inf:1}]}];
+ const buyNpc=(s,L)=>{const o=D();stUp(o);const why=cantBuy(o,L.k,L.p);if(why){say(why,1);return 0}o.cash-=L.p;o.spent=Math.min(1e9,o.spent+L.p);deliver(o,L.k);try{save()}catch(e){}fxs('coin');if(L.k==='bath'){fxs('splash');fxs('pour')}
+   say(L.k==='bath'?'จ่าย '+L.p+' '+CUR+' ให้'+s.n+' แล้วลงแช่น้ำสมุนไพรอุ่น หายเมื่อยทั้งตัว แรงกายตอนนี้ '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash)+' '+CUR:'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จาก'+s.n+' จ่าย '+L.p+' '+CUR+' ในตะกร้ามี '+o.g[L.k]+' '+itU(L.k)+' เงินเหลือ '+NF(o.cash)+' '+CUR,1);return 1};
+ const HOWB=['กิจการคือแผงของเจ้าเองในลานกิจการชาวเมือง ผู้เล่นคนอื่นมาซื้อของหรือใช้บริการได้ทุกเวลา แม้เจ้าไม่ได้อยู่ในเกม','จดทะเบียนที่สมาคมการค้า ค่าธรรมเนียม '+FEE+' '+CUR+' เลือกประเภทกิจการแล้วตั้งชื่อ คนหนึ่งมีได้หนึ่งกิจการ','ประเภทกิจการมี '+BTK.map(t=>BT[t].n).join(' ')+' แต่ละประเภทวางของได้ตามชนิดของร้าน','กด Enter ที่สมาคมการค้าเพื่อจัดการกิจการ เลือกของ แล้ววางขึ้นแผงจากตะกร้า ตั้งราคาเองได้ตั้งแต่ราคาที่แผงรับซื้อให้ จนถึงสิบเท่า','เมื่อมีคนซื้อ เงินเข้ากระเป๋าเจ้าเองหลังหักค่าธรรมเนียมตลาด 5 ใน 100 ถ้าเจ้าอยู่ในเกมจะได้ยินเสียงกระดิ่งและคำบอกยอดขาย ถ้าไม่อยู่ เงินจะเข้าตอนเข้าเกมครั้งถัดไป','ร้านยาและโรงอาบน้ำสมุนไพรเตรียมรอบอาบน้ำได้ ใช้ '+useT(SVC.bath.use)+' ต่อรอบ ลูกค้าที่มาอาบได้แรงกายคืน '+SVC.bath.gain+' อาบได้สิบนาทีต่อครั้ง','ของกินอย่างปลาย่าง ท้อเชื่อม และยาหอม กินแล้วแรงกายเพิ่ม คนที่ทำงานหนักจึงต้องการ ตั้งราคาให้คนซื้อไหว ของจะขายออก','ซื้อของจากกิจการของคนอื่นได้ที่ลานกิจการชาวเมือง หรือเลือกเดินดูกิจการของชาวเมืองจากเมนูสมาคมการค้า','เปลี่ยนราคาหรือเก็บของกลับได้ทุกเมื่อ ปิดกิจการแล้วของกลับเข้าตะกร้า ค่าธรรมเนียมไม่ได้คืน'];
+ const infoB=back=>open('วิธีทำกิจการ',HOWB.map(t=>({t})).concat([{t:'กลับ',b:1}]),{rj:'bzi',back,backT:'↩ กลับ',ent:x=>{if(x&&x.b)return back();say(x?x.t:'',1)}});
+ const meT=o=>'เงินของเจ้า '+NF(o.cash)+' '+CUR+' แรงกาย '+stUp(o)+' จาก 100';
+ const lotT=L=>itN(L.k)+' ราคา'+itU(L.k)+'ละ '+L.p+' '+CUR+(L.inf?' มีขายตลอด':L.rem>0?' เหลือ '+L.rem+' '+itU(L.k):' หมดแล้ว')+hintT(L.k);
+ const shopLine=s=>'กิจการ '+s.n+' ของ '+s.o+' '+BT[s.ty].n+(s.lots.length?' มีของ '+s.lots.length+' อย่าง':' ยังไม่มีของบนแผง')+(s.u===myU()?' กิจการของเจ้าเอง':'');
+ const mkShow=L=>{L=L.concat(NPCS);
+   open('ลานกิจการชาวเมือง '+L.length+' กิจการ',L.map(s=>({t:shopLine(s),s})).concat([{t:'ถามวิธีซื้อของ',a:'how'}]),{rj:'bzk',ent:x=>{if(!x)return;if(x.s)return shopView(x.s);say('เลือกกิจการแล้วกด Enter เพื่อฟังของบนแผง กด Enter ที่ของชิ้นไหนคือซื้อหนึ่งชิ้น เงินถูกหักเมื่อได้ของเท่านั้น ของกินเปิดกินได้จากสมุดอาชีพ ปุ่มขีดกลาง',1)}})};
+ const market=()=>{try{const o=D();if(!o.reg)return say('ผู้ดูแลลานบอกว่า ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงจะซื้อขายในลานกิจการได้');if(BZ.mk&&Date.now()-BZ.mkT<15000)return mkShow(BZ.mk);if(!MPx()||!uOk(myU())){say('ตอนนี้ติดต่อป้ายกิจการของผู้เล่นไม่ได้ เห็นเฉพาะร้านของชาวเมือง');return mkShow([])}
+   const tok=++BZ.tok;run('ดูกิจการ',async()=>{say('กำลังเดินดูป้ายกิจการของชาวเมือง รอสักครู่');const raw=await dbGet('mapchat/rjbiz'),now=sNow(),L=[];
+     if(raw&&typeof raw==='object'&&!Array.isArray(raw))Object.keys(raw).slice(0,400).forEach(u=>{if(!uOk(u))return;const s=dec(u,raw[u]);if(s&&now-s.t<DAY30)L.push(s)});
+     L.sort((a,b)=>(b.lots.length?1:0)-(a.lots.length?1:0)||b.t-a.t);BZ.mk=L.slice(0,60);BZ.mkT=Date.now();if(tok===BZ.tok&&mode==='play')mkShow(BZ.mk)})}catch(e){er('ลานกิจการ',e)}};
+ const shopMenu=(s,idx)=>{const o=D(),own=s.u===myU(),it=s.lots.map(L=>({t:lotT(L),L}));it.push({t:meT(o),a:'me'},{t:'กลับไปรายชื่อกิจการ',a:'b'});
+   open((own?'กิจการของเจ้าเอง ':'กิจการ ')+s.n+' ของ '+s.o,it,{rj:'bzv',back:()=>{shut();market()},backT:'↩ กลับไปรายชื่อกิจการ',ent:x=>{if(!x)return;if(x.a==='b'){shut();return market()}if(x.a==='me')return say(meT(D()),1);
+     if(own)return say('นี่คือกิจการของเจ้าเอง ซื้อของตัวเองไม่ได้ จัดการแผงได้ที่สมาคมการค้า',1);if(s.npc){if(buyNpc(s,x.L))upd(s.lots.length,meT(D()));return}if(x.L.rem<1)return say(itN(x.L.k)+'หมดแล้ว',1);
+     const i=s.lots.indexOf(x.L),m0=mn;buy(s,x.L,()=>{if(mine('bzv')&&mn.items===m0.items){upd(i,lotT(x.L));upd(s.lots.length,meT(D()))}})}},idx|0)};
+ const shopView=s=>{if(s.npc)return shopMenu(s,0);if(!s.lots.length)return say('กิจการ '+s.n+' ยังไม่มีของบนแผง',1);const tok=++BZ.tok,me=myU();
+   run('ดูร้าน',async()=>{const nodes=await Promise.all(s.lots.map(L=>dbGet('bossdmg/'+lotKey(s.u,L.k,L.lot))));s.lots.forEach((L,i)=>{L.rem=Math.max(0,L.put-sumOf(nodes[i],me).sum)});if(tok===BZ.tok&&(mode==='play'||mine('bzk')))shopMenu(s,0)})};
+ /* ---- ฝั่งเจ้าของ ---- */
+ const shelfT=(o,b,k)=>{const L=b.lots.find(x=>x.k===k);return itN(k)+(L?' บนแผงเหลือ '+(L.put-L.sold)+' '+itU(k)+' ราคา'+itU(k)+'ละ '+L.p+' '+CUR+' ขายไปแล้ว '+L.seen+' '+itU(k):' ยังไม่ได้วางขึ้นแผง')+(k==='bath'?'':' ในตะกร้ามี '+o.g[k]+' '+itU(k))};
+ const boxT=b=>'กล่องเงินของกิจการ '+b.n+' ขายไปแล้ว '+NF(b.cnt)+' ชิ้น รายได้รวม '+NF(b.inc)+' '+CUR+' กด Enter เพื่อนับยอดขายล่าสุด';
+ const manage=idx=>{const o=D(),b=o.biz;if(!b)return guild();const KL=BT[b.ty].L;
+   const it=[{t:boxT(b),a:'box'}].concat(KL.map(k=>({t:shelfT(o,b,k),k})),[{t:'เปลี่ยนชื่อกิจการ',a:'name'},{t:'ปิดกิจการ เก็บของกลับเข้าตะกร้า',a:'close'},{t:'เดินดูกิจการของชาวเมือง',a:'mk'},{t:'ถามวิธีทำกิจการ',a:'how'}]);
+   open('กิจการ '+b.n+' '+BT[b.ty].n,it,{rj:'bzo',ent:x=>{if(!x)return;if(x.k)return shelf(x.k,0);
+     if(x.a==='box'){const m0=mn;return run('นับยอด',async()=>{await pollAll();const p=D();if(p.biz&&mine('bzo')&&mn.items===m0.items){upd(0,boxT(p.biz));BT[p.biz.ty].L.forEach((k,i)=>upd(i+1,shelfT(p,p.biz,k)));say(boxT(p.biz),1)}})}
+     if(x.a==='mk'){shut();return market()}if(x.a==='how')return infoB(()=>manage(KL.length+4));
+     if(x.a==='name')return ask('ตั้งชื่อกิจการใหม่ 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v),p=D();if(nameBad(nm)||!p.biz)return say('ชื่อใช้ไม่ได้ ต้องยาว 2 ถึง 16 ตัวอักษร ชื่อกิจการยังเป็นชื่อเดิม');p.biz.n=nm;try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');say('เปลี่ยนชื่อกิจการเป็น '+nm+' แล้ว')});
+     if(x.a==='close')return yn('ปิดกิจการ '+b.n+' ใช่ไหม ของบนแผงจะกลับเข้าตะกร้า ค่าธรรมเนียมจดทะเบียนไม่ได้คืน',()=>{shut();opClose()},()=>manage(KL.length+2))}},idx|0)};
+ const shelf=(k,idx)=>{const o=D(),b=o.biz;if(!b||!BT[b.ty].L.includes(k))return guild();const L=b.lots.find(x=>x.k===k),svc=k==='bath',back=()=>manage(1+BT[b.ty].L.indexOf(k));
+   const it=[{t:(svc?'เตรียม'+itN(k)+' 1 รอบ ใช้ '+useT(SVC.bath.use)+' แรงกาย '+SVC.bath.st:'วาง'+itN(k)+'ขึ้นแผง 1 '+itU(k))+(L?'':' ราคาเริ่มต้น'+itU(k)+'ละ '+pDef(k)+' '+CUR),a:'one'},{t:svc?'ของที่ใช้เตรียม '+Object.keys(SVC.bath.use).map(q=>GN[q][0]+' มี '+o.g[q]).join(' ')+' แรงกาย '+stUp(o):'วาง'+itN(k)+'ทั้งหมดในตะกร้า '+o.g[k]+' '+itU(k),a:svc?'st':'all'},
+     {t:L?'ตั้งราคาใหม่ ตอนนี้'+itU(k)+'ละ '+L.p+' '+CUR+' ตั้งได้ตั้งแต่ '+pMin(k)+' ถึง '+pMax(k):'ตั้งราคาได้หลังวางของขึ้นแผงแล้ว',a:'p'},{t:svc?'เลิกให้บริการ น้ำร้อนที่เตรียมไว้เททิ้ง':'เก็บ'+itN(k)+'บนแผงกลับเข้าตะกร้า',a:'take'},{t:shelfT(o,b,k),a:'st'},{t:'กลับหน้ากิจการ',a:'b'}];
+   const re=i=>()=>{if(mine('bzs')&&mn.items===it&&D().biz)shelf(k,i)};
+   open(itN(k)+' ในกิจการ '+b.n,it,{rj:'bzs',back,backT:'↩ กลับหน้ากิจการ',ent:x=>{if(!x)return;if(x.a==='b')return back();if(x.a==='st')return say(x.t,1);
+     if(x.a==='one')return opAdd(k,1,re(0));if(x.a==='all')return opAdd(k,9999,re(1));
+     if(x.a==='take'){if(!L)return say('ไม่มี'+itN(k)+'บนแผง',1);if(svc)return yn('เลิกให้บริการอาบน้ำใช่ไหม น้ำร้อนที่เตรียมไว้ '+(L.put-L.sold)+' รอบจะเททิ้ง ไม่ได้ของคืน',()=>{shut();opTake(k)},()=>shelf(k,3));return opTake(k,re(3))}
+     if(x.a==='p'){if(!L)return say('วางของขึ้นแผงก่อน จึงตั้งราคาได้',1);return ask('ตั้งราคา'+itN(k)+'ต่อ'+itU(k)+' พิมพ์ตัวเลขตั้งแต่ '+pMin(k)+' ถึง '+pMax(k)+' แล้วกด Enter',v=>{const p=parseInt(String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,6),10);if(!Number.isInteger(p)||p<pMin(k)||p>pMax(k))return say('ราคาต้องเป็นตัวเลขตั้งแต่ '+pMin(k)+' ถึง '+pMax(k)+' ราคายังเป็นราคาเดิม',1);opPrice(k,p,re(2))},{num:1})}}},idx|0)};
+ const regType=()=>{const o=D();if(o.cash<FEE)return say('เงินไม่พอค่าธรรมเนียม ต้องใช้ '+FEE+' '+CUR+' เจ้ามี '+NF(o.cash)+' ลองหางานในเมืองก่อน',1);
+   open('เลือกประเภทกิจการ',BTK.map(t=>({t:BT[t].n+' วางขายได้ '+BT[t].L.map(itN).join(' '),ty:t})).concat([{t:'ยังไม่เปิด กลับ',ty:''}]),{rj:'bzg',back:()=>guild(),backT:'↩ กลับ',ent:x=>{if(!x)return;if(!x.ty)return guild();const ty=x.ty;
+     ask('ตั้งชื่อกิจการของเจ้า 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v);if(nameBad(nm))return say('ชื่อกิจการใช้ไม่ได้ ต้องยาว 2 ถึง 16 ตัวอักษร ยังไม่ได้เปิดกิจการ เงินไม่ถูกหัก');
+       run('จดทะเบียน',async()=>{const p=D();if(p.biz)return say('เจ้ามีกิจการอยู่แล้ว');if(p.cash<FEE)return say('เงินไม่พอค่าธรรมเนียม');p.cash-=FEE;p.biz={n:nm,ty,lots:[],inc:0,cnt:0};try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');fxs('coin');
+         say('นายทะเบียนกิจการประทับตราให้ กิจการ '+nm+' '+BT[ty].n+' เปิดแล้ว จ่ายค่าธรรมเนียม '+FEE+' '+CUR+' เหลือ '+NF(p.cash)+' กด Enter ที่สมาคมการค้าอีกครั้งเพื่อวางของขึ้นแผง')})})}})};
+ const guild=n=>{try{const o=D();if(!o.reg)return say('นายทะเบียนกิจการบอกว่า ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงจะเปิดกิจการได้');if(o.biz)return manage(0);
+   open('สมาคมการค้า'+CN,[{t:'จดทะเบียนเปิดกิจการของเจ้า ค่าธรรมเนียม '+FEE+' '+CUR+' เงินที่มี '+NF(o.cash),a:'reg'},{t:'เดินดูกิจการของชาวเมือง',a:'mk'},{t:'ถามวิธีทำกิจการ',a:'how'}],{rj:'bzg',ent:x=>{if(!x)return;if(x.a==='mk'){shut();return market()}if(x.a==='how')return infoB(()=>guild());if(x.a==='reg')return regType()}})}catch(e){er('สมาคมการค้า',e)}};
+ /* ตัวเดินงานเบื้องหลังของกิจการ ทุก 2 วินาที: สมุดสะสม รายการซื้อค้าง ป้ายร้าน ยอดขาย และร้านกำพร้า (มีป้ายบนเซิร์ฟเวอร์แต่เซฟไม่มีกิจการ) */
+ const bzTick=()=>{try{const o=S.rj200;if(!o||typeof o!=='object'||Array.isArray(o)||window.__HALTED)return;mig(o);if(audit(false))return;colTick(o);const now=Date.now();if(BZ.busy||!MPx()||!uOk(myU()))return;
+   if(o.pend){if(now-BZ.recT>4000){BZ.recT=now;recover()}return}
+   if(!BZ.boot){BZ.boot=1;if(o.biz)BZ.pubNeed=1}
+   if(o.biz){if(BZ.pubNeed&&now-BZ.pubT>Math.min(60000,1600*Math.pow(2,Math.min(6,BZ.pubFail)))){run('ประกาศร้าน',pubNow,1).then(r=>{if(!r){BZ.pubFail++;BZ.pubT=Date.now()}});return}
+     if(o.biz.lots.length&&now-BZ.pollT>30000){BZ.pollT=now;run('นับยอด',pollAll,1);return}
+     if(now-BZ.verT>600000){BZ.verT=now;run('ตรวจป้ายร้าน',async()=>{const b=o.biz,v=await dbGet('mapchat/rjbiz/'+myU());if(S.rj200===o&&o.biz===b&&(!v||typeof v!=='object'||v.m!==enc(b)||v.tt!==b.n))BZ.pubNeed=1},1)}}
+   else if(!BZ.orph){BZ.orph=1;run('ตรวจร้านกำพร้า',async()=>{const u=myU(),v=await dbGet('mapchat/rjbiz/'+u);if(v&&S.rj200&&!S.rj200.biz){const w=1150-(Date.now()-BZ.pubT);if(w>0)await slp(w);await dbSet('mapchat/rjbiz/'+u,null);BZ.pubT=Date.now();BZ.orph=2}},1)}
+  }catch(e){er('ตัวเดินกิจการ',e)}};
+ setInterval(bzTick,2000);
+
  /* ---------- จุดในโลก ---------- */
- const PT=[];
- const pt=(z,n,x,y,ty,fn,doT,ex)=>{try{NPC7[ty]=fn;NPCDO[ty]=doT;VD['npc_'+ty]=.4;const w=Object.assign({z,n,x,y,npc:ty,rj200:1},ex||{});W.push(w);PT.push(w);return w}catch(e){er('จุด '+ty,e);return null}};
+ const PT=[],PTF={},PTD={};
+ const pt=(z,n,x,y,ty,fn,doT,ex)=>{try{NPC7[ty]=fn;NPCDO[ty]=doT;PTF[ty]=fn;PTD[ty]=doT;VD['npc_'+ty]=.4;const w=Object.assign({z,n,x,y,npc:ty,rj200:1},ex||{});W.push(w);PT.push(w);return w}catch(e){er('จุด '+ty,e);return null}};
  pt('v','แท่นค่ายกลข้ามโลกโบราณ',VG[0],VG[1],'rjgv',gateV,'ค่ายกลโบราณ ยังหลับใหล');
  pt(ZC,'ค่ายกลข้ามโลก กลับหมู่บ้านลำธารใส',X0+300,Y0+298,'rjgc',gateC,'เดินทางกลับโลกผู้ฝึกตน');
  pt(ZC,'ป้ายบอกทาง'+CN,X0+304,Y0+300,'zb_rj1',n=>say(CN+' เมืองการค้าริมแม่น้ำบน'+PN+' ไม่มีอสูร ทั้งดาวเป็นเขตปลอดภัย '+WHAT),'อ่านว่าเมืองนี้มีอะไร',{zb7:1});
@@ -19719,6 +19922,15 @@ try{(()=>{
  pt(ZC,'ท่าเรือสินค้า หัวหน้ากุลีเหล่าเฉิน',X0+DOCK[0],Y0+DOCK[1],'rjdock',dock,'รับงานแบกลังไปโกดังเหนือ');
  pt(ZC,'โกดังสินค้าเหนือ ผู้ดูแลโกดังหม่า',X0+WARE[0],Y0+WARE[1],'rjware',ware,'ส่งลังสินค้า รับค่าแรง');
  RCP.forEach((r,i)=>pt(ZC,r[0],X0+RPOS[i][0],Y0+RPOS[i][1],'rjr'+i,rcp(i),'รับห่อของจากโรงส่งสาร'));
+ /* รอบ 201: ที่ทำกินและกิจการเพิ่ม */
+ pt(ZC,'สมาคมการค้า'+CN+' นายทะเบียนกิจการเหวินจู (กด Enter เปิดหรือจัดการกิจการ)',X0+250,Y0+318,'rjguild',guild,'จดทะเบียนกิจการ วางของขึ้นแผง ตั้งราคา');
+ pt(ZC,'ลานกิจการชาวเมือง ป้ายรวมกิจการของผู้เล่น (กด Enter เดินดูและซื้อของ)',X0+252,Y0+342,'rjmkt',()=>market(),'ซื้อของและใช้บริการจากกิจการของผู้เล่นคนอื่น');
+ pt(ZC,'สวนโบตั๋นข้างวัดเมฆขาว (กด Enter ตัดดอกโบตั๋น)',X0+545,Y0+400,'rjbloom',()=>work('bloom'),'ตัดดอกโบตั๋นไว้จัดช่อหรือขาย');
+ pt(ZC,'เรือนเลี้ยงไหมสวนหม่อน (กด Enter เก็บรังไหม)',X0+60,Y0+360,'rjcocoon',()=>work('cocoon'),'เก็บรังไหมไว้ทอผ้า');
+ pt(ZC,'เนินสมุนไพรชายเมืองตะวันตก (กด Enter เก็บสมุนไพร)',X0+40,Y0+262,'rjherb',()=>work('herb'),'เก็บสมุนไพรสดไว้ปรุงยาหรือขาย');
+ pt(ZC,'เรือนจัดดอกไม้ แม่นางฮวา',X0+530,Y0+382,'rjflor',n=>craft(n,['bouquet','fbasket']),'เอาดอกโบตั๋นมาจัดช่อและกระเช้า');
+ pt(ZC,'โรงทอผ้าและตัดเย็บ ช่างซิ่ว',X0+82,Y0+380,'rjtail',n=>craft(n,['cloth','robe']),'เอารังไหมมาทอผ้าและตัดชุด');
+ pt(ZC,'เตาปรุงยาหลังร้านยา ลูกมือหมอเฉิน',X0+104,Y0+288,'rjmed',n=>craft(n,['balm']),'เอาสมุนไพรมาปรุงยาหอมบำรุงกำลัง');
  /* โรงน้ำชาสมาคม: อาคารทึบในเมือง ประตูทางเข้า ห้องข้างใน ประตูทางออก */
  const DR=[X0+340,Y0+340],CX=TX0+(TW>>1);
  try{const dw={z:ZC,n:'ประตูทางเข้าโรงน้ำชาสมาคม'+CN+' (ถึงแล้วกด Enter เพื่อเข้า)',x:DR[0],y:DR[1],go:{x:CX,y:TY0+TH2-1},rj200:1};W.push(dw);PT.push(dw);SOLID.push(mkSolid('โรงน้ำชาสมาคม'+CN,dw,TW,TH2,'S',ZT));
@@ -19728,7 +19940,7 @@ try{(()=>{
  /* โต๊ะแลกเงินตราของโลกผู้ฝึกตน (กฎรอบ 100: ทุกเมืองต้องมีที่แลกเงิน) ใช้เมนูแลกเงินเดิม ไม่เกี่ยวกับอีแปะ */
  try{const xw={z:ZC,n:'โต๊ะแลกเงินตราโลกผู้ฝึกตน เฒ่าเฉียนแห่งสมาคมการค้าข้ามโลก',x:X0+296,y:Y0+306,npc:'exch',rj200:1};W.push(xw);PT.push(xw)}catch(e){er('โต๊ะแลกเงิน',e)}
  /* เสียงของเมือง: ลูปสำรอง (ลูปจริงประจำเมืองอยู่ในรายการ sfx189) เสียงชีวิตในเมือง และเสียงประจำจุดที่ยืมจากหน้าที่เสียงจริงเดิม */
- const RAL={rjgv:'warp',rjgc:'warp',rjfish:'fisher',rjwell:'tank',rjreg:'guide',rjpost:'guide',rjr0:'guide',rjshop:'exch',rjbuy:'exch',rjwood:'herb',rjr1:'healer',rjr3:'smith',rjcook:'herb'};
+ const RAL={rjgv:'warp',rjgc:'warp',rjfish:'fisher',rjwell:'tank',rjreg:'guide',rjpost:'guide',rjr0:'guide',rjshop:'exch',rjbuy:'exch',rjwood:'herb',rjr1:'healer',rjr3:'smith',rjcook:'herb',rjguild:'guide',rjmkt:'exch',rjbloom:'herb',rjcocoon:'herb',rjherb:'herb',rjflor:'herb',rjtail:'guide',rjmed:'healer'};
  const sndPut=()=>{let f=0;try{const AU=window.__AUDIO;if(!AU)return 0;
    if(AU.ZBED&&!AU.ZBED[ZC]){AU.ZBED[ZC]=['r_lp_market_1',.1,1800];f++}
    if(AU.SCN&&!AU.SCN[ZC]){AU.SCN[ZC]=[['talk',.4],['coins',.2],['horse',.15],['door',.1],['whistle',.08],['dogbark',.08],['splash',.1],['creak',.1],['bell',.08]];f++}
@@ -19742,12 +19954,13 @@ try{(()=>{
  setInterval(gateTick,2000);Q.gateTick=gateTick;
 
  /* ---------- สมุดอาชีพ (ปุ่มขีดกลาง) ---------- */
+ const bizT=o=>o.biz?'กิจการของเจ้า '+o.biz.n+' '+BT[o.biz.ty].n+' มีของบนแผง '+o.biz.lots.length+' อย่าง ขายไปแล้ว '+NF(o.biz.cnt)+' ชิ้น รายได้รวม '+NF(o.biz.inc)+' '+CUR+' จัดการได้ที่สมาคมการค้าในตลาด':'เจ้ายังไม่มีกิจการ เปิดได้ที่สมาคมการค้าในตลาด ค่าธรรมเนียม '+FEE+' '+CUR;
  const book=()=>{try{if(!ok())return say('สมุดอาชีพยังว่างเปล่า อาชีพของปุถุชนอยู่บน'+PN+' ซึ่งค่ายกลข้ามโลกในหมู่บ้านลำธารใสยังหลับใหล');
    if(S.rj200===undefined)return say('สมุดอาชีพยังว่างเปล่า เจ้ายังไม่เคยไป'+PN+' ไปที่แท่นค่ายกลข้ามโลกโบราณในหมู่บ้านลำธารใสแล้วกด Enter เพื่อเดินทาง');
    const o=D();stUp(o);const j=o.job;const it=[{t:'เงิน '+NF(o.cash)+' '+CUR+' แรงกาย '+o.st+' จาก 100'},{t:j?(j.k==='port'?'งานที่รับอยู่ แบกลังสินค้าไปโกดังเหนือ':'งานที่รับอยู่ ส่งห่อของถึง'+RCP[j.to][0]):'ตอนนี้ไม่มีงานที่รับอยู่'},{t:'แผงชา ชื่อเสียง '+o.rep+' จาก 100 เปิดแผงแล้ว '+NF(o.days)+' รอบ เสิร์ฟแล้ว '+NF(o.served)+' ถ้วย รู้สูตรชา '+o.rec.length+' สูตร'}];
    XK.forEach(k=>{const r=rank(o.xp[k]);it.push({t:'ฝีมือ'+XN[k]+' ขั้น '+r+' '+RKN[r-1]+(r<7?' อีก '+(RKT[r]-o.xp[k])+' แต้มถึงขั้นถัดไป':' ขั้นสูงสุด')})});
-   it.push({t:bagT(o)},{t:stockTxt(o)},{t:'อาชีพและที่ทำกินใน'+CN,a:'what'},{t:'คู่มือ'+PN,a:'guide'},{t:'ดูตัวอย่างเมนูเลือกโลกของผู้เล่นใหม่ ยังไม่เปิดใช้',a:'demo'});
-   open('สมุดอาชีพและกิจการ '+PN,it,{rj:'book',ent:x=>{if(!x)return;if(x.a==='what')return say(WHAT,1);if(x.a==='guide')return gOpen();if(x.a==='demo')return pickWorld(1);say(x.t,1)}})}catch(e){er('สมุดอาชีพ',e)}};
+   fullUp(o);it.push({t:bagT(o)},{t:stockTxt(o)},{t:'กินและใช้ของในตะกร้า '+bodyT(o),a:'use'},{t:bizT(o),a:'biz'},{t:colT(o),a:'col'},{t:'อาชีพและที่ทำกินใน'+CN,a:'what'},{t:'คู่มือ'+PN,a:'guide'});
+   open('สมุดอาชีพและกิจการ '+PN,it,{rj:'book',ent:x=>{if(!x)return;if(x.a==='what')return say(WHAT,1);if(x.a==='guide')return gOpen();if(x.a==='use')return useMenu();say(x.t,1)}})}catch(e){er('สมุดอาชีพ',e)}};
  A.rj200=book;
  const bind=()=>{let f=0;if(KEYS['Minus']!=='rj200'){if(KEYS['Minus'])try{bugLog('รอบ 200','ปุ่มขีดกลางชนกับ '+KEYS['Minus'])}catch(e){}KEYS['Minus']='rj200';f++}
   if(!MAIN.some(m=>m[1]==='Minus')){MAIN.push(['สมุดอาชีพและกิจการ ดาวเหรินเจียน (ขีดกลาง)','Minus']);f++}
@@ -19756,26 +19969,28 @@ try{(()=>{
   return f};
  bind();try{renderMob()}catch(e){}
 
- /* ---------- เมนูเลือกโลกของผู้เล่นใหม่ (ยังปิด เปิดพร้อม OPEN) ---------- */
- const WM='โลกคนธรรมดา '+PN+' เริ่มที่'+CN+' ไม่ต้องต่อสู้ หากินด้วยอาชีพ เช่าแผงชงชาขาย เก็บใบชา ตกปลา รับจ้างส่งของ เก็บเงิน'+CUR+' ไปโลกผู้ฝึกตนทีหลังได้ทางค่ายกลข้ามโลก';
+ /* ---------- เมนูเลือกโลกของผู้เล่นใหม่ (รอบ 201 เปิดแล้ว ถามครั้งเดียวในครั้งแรกที่บัญชีใหม่เข้าเกม กด Esc ปิดได้ แล้วไปอีกโลกทีหลังทางค่ายกลข้ามโลก) ---------- */
+ const WM='โลกคนธรรมดา '+PN+' เริ่มที่'+CN+' ไม่ต้องต่อสู้ หากินด้วยอาชีพ เช่าแผงชงชาขาย เก็บใบชา ตกปลา ปลูกดอกไม้ ทอผ้า ปรุงยา รับจ้างส่งของ เปิดกิจการของตัวเองให้ผู้เล่นคนอื่นมาซื้อ เก็บเงิน'+CUR+' ไปโลกผู้ฝึกตนทีหลังได้ทางค่ายกลข้ามโลก';
  const WC='โลกผู้ฝึกตน เริ่มที่หมู่บ้านลำธารใส นั่งสมาธิสะสมปราณ ล่าอสูร ทะลวงขั้นพลัง เข้าสำนัก ไป'+PN+'ทีหลังได้ทางค่ายกลข้ามโลก';
  const pickWorld=demo=>{try{open(demo?'ตัวอย่างเมนูเลือกโลกของผู้เล่นใหม่':'เลือกโลกที่จะเริ่มต้น เลือกแล้วไปอีกโลกได้ทีหลังทางค่ายกลข้ามโลก',[{t:'ฟังคำอธิบายโลกคนธรรมดา',a:'im'},{t:'ฟังคำอธิบายโลกผู้ฝึกตน',a:'ic'},{t:'เริ่มที่โลกคนธรรมดา '+PN,a:'m'},{t:'เริ่มที่โลกผู้ฝึกตน หมู่บ้านลำธารใส',a:'c'}],{rj:'world',ent:x=>{if(!x)return;if(x.a==='im')return say(WM,1);if(x.a==='ic')return say(WC,1);shut();
     if(demo)return say(x.a==='m'?'ตัวอย่าง ผู้เล่นใหม่ที่เลือกข้อนี้จะเริ่มที่ลานค่ายกลของ'+CN+' และถูกพาไปขึ้นทะเบียนราษฎร์':'ตัวอย่าง ผู้เล่นใหม่ที่เลือกข้อนี้จะเริ่มที่หมู่บ้านลำธารใสเหมือนเดิม');
     const o=D();if(o.w)return say('เจ้าเลือกโลกเริ่มต้นไปแล้ว');o.w=x.a==='m'?1:2;try{save()}catch(e){}
     if(x.a==='m')cross(ARR[0],ARR[1],'เจ้าเริ่มต้นชีวิตที่'+CN+' '+PN+' ไปที่ศาลาทะเบียนราษฎร์ทางเหนือของลานนี้เพื่อขึ้นทะเบียนและรับทุนตั้งตัว กด Mเลือกสถานที่แล้วเดินไปได้');else say('เจ้าเริ่มต้นที่หมู่บ้านลำธารใส โลกผู้ฝึกตน')}})}catch(e){er('เลือกโลก',e)}};
  Q.pickWorld=pickWorld;
- {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!window.__NEWACC||!Q.OPEN||(S.rj200&&S.rj200.w)){if(asked||!window.__NEWACC||Date.now()-T0>600000)clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at())return;if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
+ {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!window.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||window.__HALTED)return;if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
 
  /* ---------- คู่มือ ข่าว ---------- */
- const TT='ค่ายกลโบราณและดาวเหรินเจียน รอบ 200';
+ const TT='ดาวเหรินเจียน โลกของคนธรรมดา รอบ 200 ถึง 201';
  const LT=['ทางตะวันออกเฉียงใต้ของลานเกิดในหมู่บ้านลำธารใส มีแท่นค่ายกลข้ามโลกโบราณปรากฏขึ้น เดินไปกด Enter ฟังเรื่องราวได้ กด Mแล้วเลือกแท่นค่ายกลข้ามโลกโบราณเพื่อเดินไป','ค่ายกลยังหลับใหล ยังใช้เดินทางไม่ได้ ผู้เฒ่าเล่าว่าอีกฟากของมันคือดาวเหรินเจียน ดาวของปุถุชนที่อยู่ด้วยฝีมือและการค้า','ปุ่มขีดกลาง เปิดสมุดอาชีพ ตอนนี้ยังว่างจนกว่าค่ายกลจะตื่น'];
- const LF=['ดาวเหรินเจียนคือโลกของคนธรรมดา ไปได้ทางแท่นค่ายกลข้ามโลกในหมู่บ้านลำธารใส และกลับทางลานค่ายกลกลาง'+CN,'บนดาวนี้ปราณเบาบาง เหาะไม่ได้ ใช้วิชาไม่ได้ นั่งสมาธิได้แค่อัตราพื้นฐานเหมือนหมู่บ้าน ไม่มีอสูร ทั้งดาวเป็นเขตปลอดภัย ใช้เงิน'+CUR+' ซึ่งแยกจากเหรียญทองและหินวิญญาณ ยังแลกข้ามโลกไม่ได้','เริ่มที่ศาลาทะเบียนราษฎร์ทางเหนือของลานค่ายกล ขึ้นทะเบียนรับทุนตั้งตัว 300 '+CUR+' ครั้งเดียว','กด Mเลือกสถานที่ในเมืองแล้วเดินไปได้ ปุ่มขีดกลางเปิดสมุดอาชีพ ดูเงิน แรงกาย ขั้นฝีมือ ของในตะกร้า และงานที่รับอยู่','แรงกายเต็ม 100 ใช้ตอนทำงาน ฟื้นเองหกวินาทีต่อหนึ่งแต้ม','เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ชายเมืองเหนือ ตักน้ำที่บ่อน้ำพุหวาน กด Enter หนึ่งครั้งลงมือหนึ่งครั้ง','ตกปลาที่ท่าน้ำริมแม่น้ำ กด Enter เหวี่ยงเบ็ด รอฟังเสียงปลาฮุบเหยื่อ แล้วกด Enter ทันที เร็วไปหรือช้าไปปลาหนี','รับงานแบกลังที่ท่าเรือสินค้าแล้วเดินไปส่งโกดังเหนือ หรือรับห่อของที่โรงส่งสารแล้วเดินไปส่งผู้รับ ได้ค่าแรงตามขั้นฝีมือ','ขุดดินเหนียวที่บ่อดินริมแม่น้ำ เก็บลูกท้อที่สวนท้อชายเมืองตะวันตก วิธีเดียวกัน กด Enter หนึ่งครั้งลงมือหนึ่งครั้ง','เอาวัตถุดิบไปทำของขายได้ราคาดีกว่า ครัวริมท่าย่างปลาและเชื่อมท้อ โรงเผาถ้วยชาปั้นถ้วยจากดินเหนียวและไผ่ฟืน โรงสานไผ่สานตะกร้า กด Enter ที่โรงแล้วเลือกของที่จะทำ','ของที่หาได้และของที่ทำขึ้นขายที่แผงรับซื้อป้าเหมยในตลาดเช้า ใบชาสด น้ำพุหวาน และไผ่ฟืน เอาไปใช้ที่แผงชาของเจ้าได้','ข้างลานค่ายกลมีโต๊ะแลกเงินตราของโลกผู้ฝึกตน แลกเหรียญและหินวิญญาณกันเองได้เหมือนเมืองอื่น แต่ไม่รับแลกเป็น'+CUR].concat(HOW);
+ const LF=['ดาวเหรินเจียนคือโลกของคนธรรมดา ไปได้ทางแท่นค่ายกลข้ามโลกในหมู่บ้านลำธารใส และกลับทางลานค่ายกลกลาง'+CN,'บนดาวนี้ปราณเบาบาง เหาะไม่ได้ ใช้วิชาไม่ได้ นั่งสมาธิได้แค่อัตราพื้นฐานเหมือนหมู่บ้าน ไม่มีอสูร ทั้งดาวเป็นเขตปลอดภัย ใช้เงิน'+CUR+' ซึ่งแยกจากเหรียญทองและหินวิญญาณ ยังแลกข้ามโลกไม่ได้','เริ่มที่ศาลาทะเบียนราษฎร์ทางเหนือของลานค่ายกล ขึ้นทะเบียนรับทุนตั้งตัว 300 '+CUR+' ครั้งเดียว','กด Mเลือกสถานที่ในเมืองแล้วเดินไปได้ ปุ่มขีดกลางเปิดสมุดอาชีพ ดูเงิน แรงกาย ขั้นฝีมือ ของในตะกร้า และงานที่รับอยู่','แรงกายเต็ม 100 ใช้ตอนทำงาน ฟื้นเองหกวินาทีต่อหนึ่งแต้ม','เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ชายเมืองเหนือ ตักน้ำที่บ่อน้ำพุหวาน กด Enter หนึ่งครั้งลงมือหนึ่งครั้ง','ตกปลาที่ท่าน้ำริมแม่น้ำ กด Enter เหวี่ยงเบ็ด รอฟังเสียงปลาฮุบเหยื่อ แล้วกด Enter ทันที เร็วไปหรือช้าไปปลาหนี','รับงานแบกลังที่ท่าเรือสินค้าแล้วเดินไปส่งโกดังเหนือ หรือรับห่อของที่โรงส่งสารแล้วเดินไปส่งผู้รับ ได้ค่าแรงตามขั้นฝีมือ','ขุดดินเหนียวที่บ่อดินริมแม่น้ำ เก็บลูกท้อที่สวนท้อชายเมืองตะวันตก วิธีเดียวกัน กด Enter หนึ่งครั้งลงมือหนึ่งครั้ง','เอาวัตถุดิบไปทำของขายได้ราคาดีกว่า ครัวริมท่าย่างปลาและเชื่อมท้อ โรงเผาถ้วยชาปั้นถ้วยจากดินเหนียวและไผ่ฟืน โรงสานไผ่สานตะกร้า กด Enter ที่โรงแล้วเลือกของที่จะทำ','ของที่หาได้และของที่ทำขึ้นขายที่แผงรับซื้อป้าเหมยในตลาดเช้า ใบชาสด น้ำพุหวาน และไผ่ฟืน เอาไปใช้ที่แผงชาของเจ้าได้','ข้างลานค่ายกลมีโต๊ะแลกเงินตราของโลกผู้ฝึกตน แลกเหรียญและหินวิญญาณกันเองได้เหมือนเมืองอื่น แต่ไม่รับแลกเป็น'+CUR,'งานเก็บเกี่ยวเพิ่มในรอบ 201 ตัดดอกโบตั๋นที่สวนข้างวัดเมฆขาว เก็บรังไหมที่เรือนเลี้ยงไหมสวนหม่อน เก็บสมุนไพรที่เนินสมุนไพรชายเมืองตะวันตก','งานฝีมือเพิ่ม จัดช่อดอกโบตั๋นและกระเช้าดอกไม้ที่เรือนจัดดอกไม้ ทอผ้าไหมและตัดชุดผ้าไหมปักลายที่โรงทอผ้าและตัดเย็บ ปรุงยาหอมบำรุงกำลังที่เตาปรุงยาหลังร้านยา','ของกิน ปลาย่าง ท้อเชื่อม และยาหอม กินแล้วแรงกายเพิ่มทันที เปิดสมุดอาชีพด้วยปุ่มขีดกลาง เลือกกินและใช้ของในตะกร้า กินแล้วความอิ่มเพิ่ม อิ่มเต็มร้อยกินต่อไม่ได้ ความอิ่มลดเองหกวินาทีต่อหนึ่งแต้ม','ชุดผ้าไหมปักลาย สวมจากเมนูกินและใช้ของ สวมแล้วลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10 ตลอดไป ช่อดอกโบตั๋นใช้ประดับแผงชาที่เคาน์เตอร์ ในเมนูเอาของในตะกร้ามาใช้ที่แผง หนึ่งช่อประดับได้ 3 รอบ ทิปเพิ่ม 1 ใน 10','กิจการของผู้เล่น จดทะเบียนที่สมาคมการค้าในตลาด ค่าธรรมเนียม '+FEE+' '+CUR+' เลือกประเภทกิจการ ตั้งชื่อ แล้ววางของจากตะกร้าขึ้นแผง ตั้งราคาเอง ผู้เล่นคนอื่นซื้อได้ทุกเวลาแม้เจ้าไม่อยู่ในเกม เงินเข้าหลังหักค่าธรรมเนียมตลาด 5 ใน 100','ซื้อของและใช้บริการจากกิจการของผู้เล่นคนอื่นที่ลานกิจการชาวเมืองในตลาด กด Enter เลือกกิจการ แล้วกด Enter ที่ของเพื่อซื้อทีละชิ้น ร้านยาและโรงอาบน้ำสมุนไพรมีรอบอาบน้ำ อาบแล้วแรงกายคืน '+SVC.bath.gain+' อาบได้สิบนาทีต่อครั้ง','ในลานกิจการมีร้านของชาวเมืองด้วย โรงเตี๊ยมริมท่าขายปลาย่างและท้อเชื่อม ร้านยาหมอเฉินขายยาหอมและมีรอบอาบน้ำ มีขายตลอดแต่ราคาสูง กิจการของผู้เล่นที่ตั้งราคาต่ำกว่าจึงขายได้','สมุดสะสม อยู่ในสมุดอาชีพ นับของทุกชนิดที่เจ้าเคยมี ครบ 6 ชนิด 12 ชนิด และครบทุกชนิด สมาคมการค้ามอบรางวัลเป็นเงิน'+CUR,'ฝีมือค้าขายขึ้นทุกครั้งที่กิจการของเจ้าขายของได้ ดูขั้นฝีมือทุกอาชีพได้ในสมุดอาชีพ'].concat(HOW);
  const GL=()=>(ok()?LF:LT).map(t=>({t}));
  const gOpen=()=>{try{open('คู่มือ '+TT,GL().concat([{t:'กลับคู่มือเกม',back:1}]),{rj:'guide',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){er('คู่มือ',e)}};
- const gPut=()=>{let f=0;try{if(GUIDE.r200!==GL){GUIDE.r200=GL;f++}}catch(e){}try{const G=window.__GOPEN=window.__GOPEN||{};if(G.r200!==gOpen){G.r200=gOpen;f++}}catch(e){}try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,LT.slice()]);f++}}catch(e){}return f};
+ const gPut=()=>{let f=0;try{if(GUIDE.r200!==GL){GUIDE.r200=GL;f++}}catch(e){}try{const G=window.__GOPEN=window.__GOPEN||{};if(G.r200!==gOpen){G.r200=gOpen;f++}if(G.r201!==gOpen){G.r201=gOpen;f++}}catch(e){}try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,(ok()?LF:LT).slice()]);f++}}catch(e){}return f};
  gPut();setTimeout(gPut,4000);
  const NB=['หมู่บ้านลำธารใสมีแท่นค่ายกลข้ามโลกโบราณปรากฏขึ้น อยู่ทางตะวันออกเฉียงใต้ของลานเกิด กด Mแล้วเลือกแท่นค่ายกลข้ามโลกโบราณเพื่อเดินไป','ค่ายกลยังหลับใหล ยังใช้เดินทางไม่ได้ กด Enter ที่แท่นฟังเรื่องราวได้','ปุ่มใหม่ ขีดกลาง เปิดสมุดอาชีพ ตอนนี้ยังว่างจนกว่าค่ายกลจะตื่น ในเมนูโทรศัพท์อยู่หมวดตัวละคร กระเป๋า และฝึกตน','ระบบเดิมทั้งหมดเหมือนเดิม'];
  try{if(!NEWS.some(n=>n&&n.gd==='r200'))NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-05',c:[C_MAP,C_SYS],gd:'r200',h:'แท่นค่ายกลข้ามโลกโบราณปรากฏที่หมู่บ้านลำธารใส รอบ 200',b:NB.slice()})}catch(e){er('ข่าว',e)}
+ const NB2=['ค่ายกลข้ามโลกโบราณในหมู่บ้านลำธารใสตื่นแล้ว ทุกคนเดินทางไป'+CN+' '+PN+' โลกของคนธรรมดาได้ กด Mเลือกแท่นค่ายกลข้ามโลกโบราณ เดินไปแล้วกด Enter','ผู้เล่นใหม่เลือกได้ตอนเริ่มว่าจะเริ่มที่โลกคนธรรมดาหรือโลกผู้ฝึกตน เลือกแล้วไปอีกโลกได้ทุกเมื่อทางค่ายกล','บนดาวนี้ไม่มีการต่อสู้ ทั้งดาวปลอดภัย เหาะไม่ได้ ใช้วิชาไม่ได้ หากินด้วยอาชีพ ใช้เงิน'+CUR+' ซึ่งแยกจากเงินของโลกผู้ฝึกตน เริ่มที่ศาลาทะเบียนราษฎร์ รับทุนตั้งตัว 300 '+CUR,'อาชีพ 19 อย่าง ชงชาขายในโรงน้ำชา เก็บใบชา ตัดไผ่ ตักน้ำ ตกปลา ขุดดินเหนียว เก็บลูกท้อ ทำอาหาร ปั้นถ้วยชา สานไผ่ กุลีท่าเรือ คนส่งของ ปลูกดอกโบตั๋น เลี้ยงไหม เก็บสมุนไพร จัดดอกไม้ ทอผ้าตัดเย็บ ปรุงยา และค้าขาย','เปิดกิจการของตัวเองได้ที่สมาคมการค้าในตลาด วางของที่หาได้หรือทำขึ้น ตั้งราคาเอง ผู้เล่นคนอื่นมาซื้อได้ที่ลานกิจการชาวเมือง แม้เจ้าไม่ได้อยู่ในเกม','ของกินเพิ่มแรงกาย ร้านยามีบริการอาบน้ำสมุนไพร ชุดผ้าไหมและช่อดอกไม้ช่วยให้แผงชาได้ทิปมากขึ้น และมีสมุดสะสมของทุกชนิด','ปุ่มขีดกลาง เปิดสมุดอาชีพ ดูเงิน แรงกาย ขั้นฝีมือ กิจการ สมุดสะสม และกินของในตะกร้า ในเมนูโทรศัพท์อยู่หมวดตัวละคร กระเป๋า และฝึกตน คู่มือละเอียดอยู่ในปุ่ม U','เกมมีตัวตรวจและตัวซ่อมเบื้องหลังเพิ่มอีกชุดใหญ่ คอยตรวจข้อมูลทั้งเกมตลอดเวลา ระบบเดิมของโลกผู้ฝึกตนเหมือนเดิมทุกอย่าง'];
+ try{if(!NEWS.some(n=>n&&n.gd==='r201'))NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-05',c:[C_MAP,C_SYS],gd:'r201',h:'ดาวเหรินเจียนเปิดแล้ว โลกของคนธรรมดา อาชีพ 19 อย่าง และกิจการของผู้เล่น รอบ 201',b:NB2.slice()})}catch(e){er('ข่าว 201',e)}
 
  /* ---------- ตัวตรวจ ตัวซ่อม ตัวตรวจตอนเริ่ม ---------- */
  const BAD=/undefined|NaN|\[object|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|กฎฐานข้อมูล/;
@@ -19801,7 +20016,7 @@ try{(()=>{
    if(bind()){Q.fix++;fx.push(['r200a','ผูกปุ่มสมุดอาชีพคืน']);try{renderMob()}catch(e){}}
    if(audit(false)){audit(true);Q.fix++;fx.push(['r200b','ซ่อมค่าของดาวเหรินเจียนในเซฟ'])}
    const g=gateTick();if(g===1){Q.fix++;fx.push(['r200c','ส่งผู้ที่ยังไม่ได้รับอนุญาตกลับหมู่บ้าน'])}else if(g===2){Q.fix++;fx.push(['r200d','พาลงพื้นบนดาวเหรินเจียน'])}
-   if(SES){const z=zNow();let bad=!z||z.id!==ZT||SES.cust.length>MAXC||!Number.isFinite(SES.act)||SES.cust.some(c=>!REC[c.rec]||!Number.isFinite(c.w));if(bad){SES.cust=SES.cust.filter(c=>REC[c.rec]&&Number.isFinite(c.w)).slice(0,MAXC);if(!Number.isFinite(SES.act))SES.act=DUR;if(!z||z.id!==ZT)sesEnd('แผงปิดเอง');Q.fix++;fx.push(['r200e','เก็บกวาดแผงชาที่ค้าง'])}}
+   if(SES){/* รอบ 201: เดินออกจากโรงน้ำชาเป็นเรื่องปกติ ตัวเดินเวลาของแผง (ทุกครึ่งวินาที) ปิดแผงและบอกเหตุผลให้ผู้เล่นเอง ตัวซ่อมปิดแทนเฉพาะเมื่อตัวเดินเวลาเงียบไปเกิน 2.5 วินาที เดิมตัวซ่อมปิดทันที ถ้าจังหวะมาก่อนตัวเดินเวลา ผู้เล่นได้ยินคำบอกสั้นกว่าปกติและถูกนับเป็นการซ่อมทั้งที่ไม่มีอะไรเสีย */const z=zNow(),out=(!z||z.id!==ZT)&&!(Date.now()-SES.last<2500);let bad=out||SES.cust.length>MAXC||!Number.isFinite(SES.act)||SES.cust.some(c=>!REC[c.rec]||!Number.isFinite(c.w));if(bad){SES.cust=SES.cust.filter(c=>REC[c.rec]&&Number.isFinite(c.w)).slice(0,MAXC);if(!Number.isFinite(SES.act))SES.act=DUR;if(out)sesEnd('แผงปิดเอง');Q.fix++;fx.push(['r200e','เก็บกวาดแผงชาที่ค้าง'])}}
    else if(sesMenu()){shut();Q.fix++;fx.push(['r200f','ปิดเมนูหน้าแผงที่ค้าง'])}
    if(FI&&(!Number.isFinite(FI.bite)||Date.now()-FI.bite>60000)){FI=null;Q.fix++;fx.push(['r200g','เก็บเบ็ดที่ค้าง'])}
    if(gPut()){Q.fix++;fx.push(['r200h','ใส่คู่มือดาวเหรินเจียนคืน'])}
@@ -19817,17 +20032,144 @@ try{(()=>{
    [VG,[VG[0],VG[1]+1],ARR,[DR[0],DR[1]+1],[CX,TY0+TH2-1]].forEach(p=>{const z=zoneAt(p[0],p[1]);if(!z)is.push('ดาวเหรินเจียน: จุดยืนอยู่นอกแผนที่ '+p.join(','));else if(typeof solidAt==='function'&&solidAt(p[0],p[1]))is.push('ดาวเหรินเจียน: จุดยืนอยู่ในตัวอาคาร '+p.join(','))});
    PT.forEach(w=>{if(w.z===ZC&&typeof solidAt==='function'&&solidAt(w.x,w.y)&&!w.go)is.push('ดาวเหรินเจียน: จุดอยู่ในตัวอาคาร '+w.n);if(typeof w.n!=='string'||!w.n||BAD.test(w.n))is.push('ดาวเหรินเจียน: ชื่อจุดเสีย');PT.forEach(v=>{if(v!==w&&v.z===w.z&&v.npc&&w.npc&&Math.hypot(v.x-w.x,v.y-w.y)<3.2)is.push('ดาวเหรินเจียน: จุดชิดกันเกินไป '+w.n)})});
    {const w=PT[0];if(w)W.forEach(v=>{if(v!==w&&v.z==='v'&&v.npc&&Math.hypot(v.x-w.x,v.y-w.y)<3.2)is.push('ดาวเหรินเจียน: แท่นค่ายกลชิดจุดอื่นในหมู่บ้าน '+v.n)})}
-   [TT].concat(LT,LF,NB,HOW,PER,[WHAT,LORE,WM,WC]).forEach(x=>{if(typeof x!=='string'||!x||BAD.test(x))is.push('ดาวเหรินเจียน: ข้อความเสีย '+String(x).slice(0,40))});
+   [TT].concat(LT,LF,NB,NB2,HOW,HOWB,PER,[WHAT,LORE,WM,WC]).forEach(x=>{if(typeof x!=='string'||!x||BAD.test(x))is.push('ดาวเหรินเจียน: ข้อความเสีย '+String(x).slice(0,40))});
    PER.forEach((p,i)=>LINE.forEach(f=>{const t=f(REC.lj.n);if(typeof t!=='string'||BAD.test(t))is.push('แผงชา: คำพูดลูกค้าเสีย')}));
    try{const M=window.__SFXX189&&window.__SFXX189.man;if(M&&M.beds&&(!M.beds[ZC]||!M.beds[ZT]))is.push('ดาวเหรินเจียน: รายการเสียงไม่มีลูปบรรยากาศของเขตใหม่');if(M&&Array.isArray(M.packs)&&!M.packs.some(p=>p&&p.f==='sfx200a.bin'))is.push('ดาวเหรินเจียน: รายการเสียงไม่มีชุด sfx200a.bin')}catch(e){}
-   if(Q.OPEN!==false)is.push('ดาวเหรินเจียน: ด่านเปิดอยู่ (รอบ 200 ต้องปิดไว้)');
+   if(Q.OPEN!==true)is.push('ดาวเหรินเจียน: ด่านปิดอยู่ (รอบ 201 ผู้บงการสั่งเปิดให้ทุกคน)');
    if(!canFly.toString().includes('__RJ200')||!safeAt9.toString().includes('.rj'))is.push('ดาวเหรินเจียน: ตัวกันเหาะ หรือเขตปลอดภัยทั้งดาว ไม่ได้อยู่ในฟังก์ชันต้นฉบับ');
    try{const DRS=window.__DR186;if(DRS&&DRS.PL&&(!DRS.PL[ZT]||DRS.PL[ZT].bad))is.push('ดาวเหรินเจียน: โรงน้ำชาไม่มีเสียงประตูประจำสถานที่ (เขตต้องประกาศก่อนตัวจัดเสียงประตู)')}catch(e){}
    Object.keys(MK).forEach(k=>{const m=MK[k];if(!GN[k]||!XN[m.x]||!SND[m.sn]||!(m.st>0))is.push('โรงทำของ: ข้อมูลของ '+k+' ผิด');const raw=Object.keys(m.use).reduce((a,q)=>a+(GN[q]?GN[q][2]*m.use[q]:1e9),0);if(!(GN[k]&&GN[k][2]>raw))is.push('โรงทำของ: ราคาขายของ '+k+' ไม่คุ้มวัตถุดิบ')});
    XK.forEach(k=>{if(!XN[k])is.push('ดาวเหรินเจียน: อาชีพ '+k+' ไม่มีชื่อ')});GK.forEach(k=>{if(!GN[k]||!(GN[k][2]>0))is.push('ดาวเหรินเจียน: ของ '+k+' ไม่มีชื่อหรือราคา')});Object.keys(WK).forEach(k=>{if(!GN[k]||!XN[k]||!SND[WK[k].sn])is.push('ดาวเหรินเจียน: งาน '+k+' ข้อมูลผิด')});
   }catch(e){is.push('รอบ 200 ตัวตรวจตอนเริ่มพัง '+e.message)}});
- Q.T={D,audit,REC,STEP,rank,work,fish,counter,front,frontDo,brewDo,sesEnd,SND,CODE,cross,book,gateV,gateC,needList,VG,ARR,DR,ZC,ZT,st:()=>({SES,FI})};
-})()}catch(e){console.error('R200',e);try{bugLog('รอบ 200','ตั้งดาวเหรินเจียนไม่สำเร็จ: '+e)}catch(x){}}
+ /* ---------- รอบ 201: ทะเบียนตัวกัน ----------
+    กฎย่อยทีละข้อ (GR) แต่ละข้อมีรหัส คำอธิบาย ตัวตรวจ และตัวซ่อม (เฉพาะข้อที่ซ่อมได้โดยไม่เสี่ยง) ตัวตรวจเบื้องหลังเรียกทุก 4 วินาที ตัวซ่อมเรียกทุก 3 วินาที กฎข้อมูลคงที่ (s) ตรวจตอนเริ่มและทุกราว 1 นาที
+    ตัวกวาดข้อมูลทั้งเกม (SW) เดินตรวจตารางหลักของเกมทีละส่วน เทียบกับสภาพตอนเริ่มเกม รายงานเมื่อข้อมูลเสียระหว่างเล่น ไม่แก้ข้อมูลของระบบเดิมเอง
+    ข้อทดสอบตัวเอง (selfT) ป้อนค่าเสียให้ฟังก์ชันหลักของดาวเหรินเจียนตอนเริ่มเกมและตอนกด Shift F8 ถ้าผลไม่ตรงจะฟ้อง */
+ const GR=[];const rule=(id,w,ok,fix,s)=>{GR.push({id,w,ok,fix:fix||null,s:s?1:0})};
+ const hasO=()=>{const o=S.rj200;return !!o&&typeof o==='object'&&!Array.isArray(o)};
+ const strOk=t=>typeof t==='string'&&t.trim().length>0&&!BAD.test(t);
+ /* เซฟ: หนึ่งค่า หนึ่งกฎ หนึ่งตัวซ่อม */
+ FNUM.forEach(([k,d,mx])=>rule('sv_'+k,'ค่า '+k+' ในเซฟของดาวเหรินเจียน',()=>!hasO()||numOk(S.rj200[k],mx),()=>{S.rj200[k]=numFix(S.rj200[k],d,mx)}));
+ FSUB.forEach(([k,L,mx])=>L.forEach(q=>rule('sv_'+k+'_'+q,'ค่า '+k+' '+q+' ในเซฟของดาวเหรินเจียน',()=>{if(!hasO())return true;const t=S.rj200[k];return !t||typeof t!=='object'||Array.isArray(t)||numOk(t[q],mx)},()=>{const t=S.rj200[k];if(t&&typeof t==='object')t[q]=numFix(t[q],0,mx)})));
+ ['stT','fullT'].forEach(k=>rule('sv_'+k,'เวลา '+k+' ในเซฟของดาวเหรินเจียน',()=>!hasO()||(typeof S.rj200[k]==='number'&&Number.isFinite(S.rj200[k])&&S.rj200[k]<=Date.now()+60000),()=>{S.rj200[k]=Date.now()}));
+ rule('sv_bathT','เวลาอาบน้ำในเซฟของดาวเหรินเจียน',()=>!hasO()||(typeof S.rj200.bathT==='number'&&Number.isFinite(S.rj200.bathT)&&S.rj200.bathT>=0&&S.rj200.bathT<=Date.now()+60000),()=>{S.rj200.bathT=0});
+ ['rec','job','seen','lotn','biz','pend'].forEach(k=>rule('sv_'+k,'โครงสร้าง '+k+' ในเซฟของดาวเหรินเจียน',()=>!hasO()||partOk(S.rj200,k),()=>{audit(true)}));
+ for(let i=0;i<MAXL;i++)rule('sv_lot'+i,'แผงของกิจการช่องที่ '+(i+1),()=>{if(!hasO())return true;const b=S.rj200.biz;return !b||typeof b!=='object'||!Array.isArray(b.lots)||!b.lots[i]||!BT[b.ty]||lotOk(b.ty,b.lots[i])},()=>{audit(true)});
+ /* สถานะระหว่างเล่น */
+ rule('rt_fly','อยู่บนฟ้าบนดาวที่เหาะไม่ได้',()=>!(at()&&S.fl),()=>{S.fl=false;try{flyFx(false)}catch(e){}});
+ /* รายการที่ช้าที่สุดโดยไม่ผิดปกติ (เปลี่ยนราคาตอนเน็ตช้ามาก อ่านเซิร์ฟเวอร์ได้ครั้งละเกือบ 8 วินาที) ใช้ราว 82 วินาที จึงถือว่าค้างเมื่อเกิน 2 นาที ไม่ปลดล็อกรายการที่ยังทำงานอยู่ */
+ rule('rt_busy','รายการกิจการค้างเกินสองนาที',()=>!(BZ.busy&&Date.now()-BZ.busyT>120000),()=>{BZ.busy=0});
+ rule('rt_fish','เบ็ดตกปลาค้าง',()=>!(FI&&(!Number.isFinite(FI.bite)||Date.now()-FI.bite>60000)),()=>{FI=null});
+ rule('rt_ses','เมนูหน้าแผงชาค้างทั้งที่แผงปิด',()=>!!SES||!sesMenu(),()=>{shut()});
+ rule('rt_bzmenu','เมนูจัดการกิจการค้างทั้งที่ไม่มีกิจการ',()=>!((mine('bzo')||mine('bzs'))&&hasO()&&!S.rj200.biz),()=>{shut()});
+ rule('rt_key','ปุ่มขีดกลางผูกกับสมุดอาชีพ',()=>KEYS['Minus']==='rj200',()=>{bind()});
+ rule('rt_main','เมนูโทรศัพท์มีสมุดอาชีพ',()=>MAIN.some(m=>m[1]==='Minus'),()=>{bind();try{renderMob()}catch(e){}});
+ rule('rt_pad','แผงปุ่มสัมผัสมีปุ่มสมุดอาชีพ',()=>{const P=$('pad');return !P||!!P.querySelector('[data-code="Minus"]')},()=>{bind()});
+ rule('rt_cmd','คำสั่งสมุดอาชีพ',()=>A.rj200===book,()=>{A.rj200=book});
+ rule('rt_guide','คู่มือละเอียดของดาวเหรินเจียน',()=>!!window.__GOPEN&&window.__GOPEN.r200===gOpen&&window.__GOPEN.r201===gOpen&&GUIDE.r200===GL,()=>{gPut()});
+ rule('rt_open','ดาวเหรินเจียนเปิดให้ทุกคน',()=>Q.OPEN===true&&ok()===true,()=>{Q.OPEN=true});
+ rule('rt_perm','เซิร์ฟเวอร์ไม่รับการเขียนของกิจการ (กฎฐานข้อมูลบนเซิร์ฟเวอร์ไม่ตรงกับที่เกมใช้)',()=>!(BZ.permT>0&&Date.now()-BZ.permT<60000),null);
+ rule('rt_pub','ป้ายกิจการขึ้นเซิร์ฟเวอร์ไม่สำเร็จหลายครั้งติดกัน',()=>BZ.pubFail<5,null);
+ [ZC,ZT].forEach(id=>rule('rt_zone_'+id,'เขต '+id+' ของดาวเหรินเจียน',()=>{const z=Z.find(q=>q.id===id);return !!z&&z.rj===1&&z.safe===1&&z.b===0&&z.min===0&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)},()=>{const z=Z.find(q=>q.id===id);if(z){z.rj=1;z.safe=1;z.b=0;z.min=0}}));
+ PT.forEach((w,i)=>{rule('pt_w'+i,'จุด '+w.n+' อยู่ในโลก',()=>W.includes(w),()=>{W.push(w)});
+  rule('pt_z'+i,'จุด '+w.n+' อยู่ในเขตของตัวเอง',()=>{const z=zoneAt(w.x,w.y);return !!z&&z.id===w.z},null);
+  if(w.npc&&PTF[w.npc])rule('pt_f'+i,'บทพูดของจุด '+w.n,()=>NPC7[w.npc]===PTF[w.npc]&&typeof NPCDO[w.npc]==='string',()=>{NPC7[w.npc]=PTF[w.npc];if(typeof NPCDO[w.npc]!=='string')NPCDO[w.npc]=PTD[w.npc]});
+  rule('pt_n'+i,'ชื่อจุด '+i,()=>strOk(w.n),null,1)});
+ Object.keys(SND).forEach(k=>{const c=CODE[k];if(c==='coin')return;rule('snd_'+k,'รหัสเสียงให้คนรอบตัว '+c,()=>{const AU=window.__AUDIO;return !AU||!Array.isArray(AU.ACTREG)||!AU.PLA||(AU.ACTREG.includes(c)&&!!AU.PLA[c])},()=>{const AU=window.__AUDIO;if(!AU.ACTREG.includes(c))AU.ACTREG.push(c);if(!AU.PLA[c])AU.PLA[c]=SND[k].map(e=>[e[0],e[1],e[2]])});
+  rule('snd_c_'+k,'รูปแบบรหัสเสียง '+k,()=>/^[a-z0-9]{1,10}$/.test(c)&&Object.keys(CODE).filter(q=>CODE[q]===c).length===1,null,1)});
+ /* ข้อมูลคงที่ของดาวเหรินเจียน (ตรวจอย่างเดียว) */
+ const FROZEN='leaf:a,wood:b,fish:c,water:d,clay:e,peach:f,grill:g,candy:h,cup:i,basket:j,bloom:k,cocoon:l,herb:m,bouquet:n,fbasket:o,cloth:p,robe:q,balm:r,bath:s';
+ rule('d_kc','รหัสของบนป้ายกิจการห้ามเปลี่ยน (ผู้เล่นที่ใช้เกมรุ่นเก่าและยอดซื้อบนเซิร์ฟเวอร์อ้างรหัสนี้)',()=>Object.keys(KC).map(k=>k+':'+KC[k]).join(',')===FROZEN&&Object.keys(KCI).length===Object.keys(KC).length,null,1);
+ GK.forEach(k=>{rule('d_g_'+k,'ของ '+k+' มีชื่อ ลักษณนาม และราคา',()=>Array.isArray(GN[k])&&strOk(GN[k][0])&&strOk(GN[k][1])&&Number.isInteger(GN[k][2])&&GN[k][2]>0,null,1);
+  rule('d_gk_'+k,'ของ '+k+' มีรหัสบนป้ายกิจการ',()=>typeof KC[k]==='string'&&KC[k].length===1&&KCI[KC[k]]===k,null,1);
+  rule('d_gs_'+k,'ของ '+k+' มีที่มา (งานเก็บเกี่ยว ตกปลา หรือโรงทำของ)',()=>!!WK[k]||!!MK[k]||k==='fish',null,1)});
+ Object.keys(KC).forEach(k=>rule('d_p_'+k,'ช่วงราคาของ '+k,()=>pMin(k)>=1&&pMin(k)<=pDef(k)&&pDef(k)<=pMax(k)&&pMax(k)<=9999&&BTK.some(t=>BT[t].L.includes(k)),null,1));
+ XK.forEach(k=>rule('d_x_'+k,'อาชีพ '+k+' มีชื่อ',()=>strOk(XN[k]),null,1));
+ Object.keys(WK).forEach(k=>rule('d_w_'+k,'งานเก็บเกี่ยว '+k,()=>GK.includes(k)&&XK.includes(k)&&!!SND[WK[k].sn]&&WK[k].st>=1&&WK[k].st<=20&&WK[k].cd>=1000&&strOk(WK[k].ok)&&strOk(WK[k].sp)&&PT.some(w=>w.npc==='rj'+k||(k==='water'&&w.npc==='rjwell')),null,1));
+ Object.keys(MK).forEach(k=>{const m=MK[k];rule('d_m_'+k,'ของทำมือ '+k,()=>GK.includes(k)&&XK.includes(m.x)&&!!SND[m.sn]&&m.st>=1&&m.st<=20&&Object.keys(m.use).length>=1&&Object.keys(m.use).every(q=>GK.includes(q)&&q!==k&&Number.isInteger(m.use[q])&&m.use[q]>=1),null,1);
+  rule('d_mp_'+k,'ของทำมือ '+k+' ขายได้แพงกว่าวัตถุดิบ',()=>GN[k][2]>Object.keys(m.use).reduce((a,q)=>a+GN[q][2]*m.use[q],0),null,1)});
+ STK.forEach(k=>rule('d_s_'+k,'ของในแผงชา '+k,()=>strOk(SN[k])&&Array.isArray(PACK[k])&&PACK[k][0]>0&&PACK[k][1]>0,null,1));
+ Object.keys(REC).forEach(k=>{const r=REC[k];rule('d_r_'+k,'สูตรชา '+k,()=>strOk(r.n)&&Array.isArray(r.s)&&r.s[0]===1&&new Set(r.s).size===r.s.length&&r.s.every(s=>!!STEP[s])&&Object.keys(r.use).every(q=>!!SN[q]&&!!PACK[q])&&r.rk>=1&&r.rk<=7&&r.c>=0,null,1);
+  rule('d_rp_'+k,'สูตรชา '+k+' ขายคุ้มทุน',()=>r.p>1.2*Object.keys(Object.assign({water:1,coal:1},r.use)).reduce((a,q)=>a+PACK[q][1]/PACK[q][0]*(r.use[q]||1),0),null,1)});
+ Object.keys(STEP).forEach(s=>rule('d_st_'+s,'ขั้นตอนชงชา '+s,()=>strOk(STEP[s].n)&&!!SND[STEP[s].sn]&&(+s===1||strOk(STEP[s].ok)),null,1));
+ EK.forEach(k=>rule('d_e_'+k,'ของกิน '+k+' (แรงกายที่ได้ต้องไม่เกินความอิ่ม กันกินวนจนแรงกายไม่มีวันหมด)',()=>GK.includes(k)&&!!SND[EAT[k].sn]&&EAT[k].st>=1&&EAT[k].st<=EAT[k].f&&EAT[k].f<=100&&strOk(EAT[k].v),null,1));
+ BTK.forEach(t=>rule('d_b_'+t,'ประเภทกิจการ '+t,()=>/^[a-z]$/.test(t)&&strOk(BT[t].n)&&BT[t].L.length>=1&&BT[t].L.every(k=>!!KC[k])&&new Set(BT[t].L).size===BT[t].L.length,null,1));
+ rule('d_svc','บริการอาบน้ำสมุนไพร',()=>{const s=SVC.bath;return strOk(s.n)&&strOk(s.u)&&s.base>=1&&s.gain>=1&&s.gain<=100&&s.cd>=60000&&s.st>=1&&Object.keys(s.use).every(q=>GK.includes(q)&&s.use[q]>=1)},null,1);
+ NPCS.forEach((s9,i)=>rule('d_npc'+i,'ร้านของชาวเมืองร้านที่ '+(i+1),()=>s9.npc===1&&/^@[a-z]+$/.test(s9.u)&&!uOk(s9.u)&&strOk(s9.n)&&strOk(s9.o)&&!!BT[s9.ty]&&s9.lots.length>=1&&s9.lots.every(L=>BT[s9.ty].L.includes(L.k)&&L.inf===1&&L.rem===1&&Number.isInteger(L.p)&&L.p>itB(L.k)*2&&L.p<=pMax(L.k)),null,1));
+ rule('d_len','ป้ายกิจการเต็ม 8 แผงยาวไม่เกิน 130 ตัวอักษร',()=>BTK.every(t=>enc({ty:t,lots:BT[t].L.slice(0,MAXL).map(k=>({k,lot:LOTMAX,put:9999,p:pMax(k)}))}).length<=130)&&('1;f;'+Array(MAXL).fill('s.zz.9999.9999').join(',')).length<=130,null,1);
+ rule('d_src','ตัวกันเหาะและเขตปลอดภัยทั้งดาว อยู่ในฟังก์ชันต้นฉบับ',()=>canFly.toString().includes('__RJ200')&&safeAt9.toString().includes('.rj'),null,1);
+ rule('d_news','ข่าวรอบ 200 และรอบ 201 อยู่ในบันทึกการอัพเดท',()=>NEWS.some(n=>n&&n.gd==='r200')&&NEWS.some(n=>n&&n.gd==='r201'),null,1);
+ rule('d_door','ชื่อประตูเข้าและประตูออกโรงน้ำชาเป็นคู่กัน',()=>{const a=PT.find(w=>w.go&&w.z===ZC),b=PT.find(w=>w.go&&w.z===ZT);return !!a&&!!b&&a.n.includes('โรงน้ำชาสมาคม'+CN)&&b.n.includes('โรงน้ำชาสมาคม'+CN)},null,1);
+ rule('d_sesm','เมนูที่นับเป็นเมนูหน้าแผงชามีแค่สามเมนู (ตัวซ่อมห้ามปิดเมนูเตรียมของและเมนูอื่น)',()=>['thprep','thinfo','yn','use','bzg','bzo','bzs','bzk','bzv','bzi','book','reg','shop','buy','craft','dock','post','gate','world','guide'].every(r=>{const m0=mode,n0=mn;try{mode='menu';mn={rj:r,items:[{t:'x'}],i:0};return !sesMenu()}finally{mode=m0;mn=n0}}),null,1);
+ [TT,WHAT,LORE,WM,WC].concat(LT,LF,NB,NB2,HOW,HOWB,PER,NPCS.map(x=>x.n),NPCS.map(x=>x.o)).forEach((x,i)=>rule('d_t'+i,'ข้อความที่ผู้เล่นได้ยิน ข้อที่ '+(i+1),()=>strOk(x),null,1));
+ const grRun=(fixIt,all)=>{const bad=[];for(const r of GR){if(r.s&&!all)continue;let good=false;try{good=!!r.ok()}catch(e){good=false}if(good)continue;if(fixIt){if(!r.fix)continue;try{r.fix();Q.fix++;bad.push(r)}catch(e){er('ตัวซ่อม '+r.id,e)}}else bad.push(r)}return bad};
+ /* ตัวกวาดข้อมูลทั้งเกม: จำสภาพตอนเริ่ม แล้วเดินตรวจทีละ 500 รายการต่อรอบ */
+ const nameOk2=n=>typeof n==='string'&&n.trim().length>0&&!/undefined|NaN|\[object/.test(n);
+ const numsOk=o=>{for(const k in o){const v=o[k];if(typeof v==='number'&&!Number.isFinite(v))return false}return true};
+ const SW={cats:[],ci:0,i:0,base:{},bad:{},n:0,pass:0,per:0,ready:0};
+ const swInit=()=>{try{const Z0=Z.slice(),ZI={};Z0.forEach(z=>{ZI[z.id]=z});const IK=Object.keys(I),SKK=Object.keys(SK),MDK=Object.keys(MD),KK=Object.keys(KEYS),N0=NEWS.slice(),M0=MAIN.slice(),R0=R.slice();
+   const DYN=/^(sh|shplan|shr|shdoor|shst|rmd|ai|hm|pw)/;const W0=W.filter(w=>w&&!Object.keys(w).some(k=>DYN.test(k)));
+   SW.cats=[
+    {n:'เขต',c:3,len:Z0.length,id:i=>Z0[i].id,ok:i=>{const z=Z0[i];return typeof z.id==='string'&&z.id.length>0&&z.id.length<=40&&nameOk2(z.n)&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)&&z.r[2]>z.r[0]&&z.r[3]>z.r[1]&&Z.includes(z)}},
+    {n:'ไอเทม',c:2,len:IK.length,id:i=>IK[i],ok:i=>{const x=I[IK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
+    {n:'วิชา',c:2,len:SKK.length,id:i=>SKK[i],ok:i=>{const x=SK[SKK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
+    {n:'อสูร',c:2,len:MDK.length,id:i=>MDK[i],ok:i=>{const x=MD[MDK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
+    {n:'จุดในโลก',c:3,len:W0.length,id:i=>String(W0[i].n).slice(0,30),ok:i=>{const w=W0[i],z=ZI[w.z];return Number.isFinite(w.x)&&Number.isFinite(w.y)&&w.x>=0&&w.y>=0&&nameOk2(w.n)&&!!z&&w.x>=z.r[0]&&w.x<=z.r[2]&&w.y>=z.r[1]&&w.y<=z.r[3]}},
+    {n:'ปุ่มลัด',c:1,len:KK.length,id:i=>KK[i],ok:i=>typeof A[KEYS[KK[i]]]==='function'},
+    {n:'ตารางขั้นพลัง',c:1,len:R0.length,id:i=>'ขั้น '+i,ok:i=>R[i]===R0[i]&&Array.isArray(R0[i])&&R0[i].length>=4&&R0[i].every(v=>Number.isFinite(v)&&v>=0)},
+    {n:'ข่าว',c:2,len:N0.length,id:i=>'ข่าว '+N0[i].id,ok:i=>{const x=N0[i];return !!x&&Number.isFinite(x.id)&&typeof x.h==='string'&&x.h.length>0&&NEWS.includes(x)}},
+    {n:'เมนูโทรศัพท์',c:1,len:M0.length,id:i=>String(M0[i]&&M0[i][1]),ok:i=>{const m=M0[i];return Array.isArray(m)&&typeof m[0]==='string'&&m[0].length>0&&typeof m[1]==='string'&&m[1].length>0}}];
+   SW.n=0;SW.per=0;SW.cats.forEach(c=>{SW.n+=c.len*c.c;SW.per+=c.len;c.b=new Set();for(let i=0;i<c.len;i++){let g=false;try{g=!!c.ok(i)}catch(e){}if(!g)c.b.add(i)}SW.base[c.n]=c.b.size});
+   SW.ready=1}catch(e){er('ตัวกวาดข้อมูล',e)}};
+ const swStep=n=>{if(!SW.ready)return;for(let k=0;k<n;k++){const c=SW.cats[SW.ci];if(!c){SW.ci=0;SW.i=0;return}if(SW.i>=c.len){SW.ci++;SW.i=0;if(SW.ci>=SW.cats.length){SW.ci=0;SW.pass++}continue}const i=SW.i++;if(c.b.has(i))continue;let g=false;try{g=!!c.ok(i)}catch(e){}
+   if(!g){let id='';try{id=String(c.id(i))}catch(e){}const key=c.n+' '+id;if(!SW.bad[key]){SW.bad[key]=Date.now();try{bugLog('รอบ 201','ข้อมูลเกมเสียระหว่างเล่น: '+key)}catch(e){}}}}};
+ /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
+ const selfT=()=>{const F=[];let n=0;const T=(c,w)=>{n++;if(!c)F.push(w)};try{
+   const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
+   const clean=()=>{const c=DEF();return auditO(c,false)===0?c:null};T(!!clean(),'ค่าเริ่มต้นของเซฟไม่ผ่านตัวตรวจ');
+   FNUM.forEach(([k,d,mx])=>BADV.forEach((v,j)=>{const c=DEF();c[k]=v;const f=auditO(c,false);auditO(c,true);T(f>=1&&numOk(c[k],mx)&&auditO(c,false)===0,'ตัวซ่อมค่า '+k+' กับค่าเสียแบบที่ '+j)}));
+   FSUB.forEach(([k,L,mx])=>{L.forEach(q=>BADV.forEach((v,j)=>{const c=DEF();c[k][q]=v;const f=auditO(c,false);auditO(c,true);T(f>=1&&numOk(c[k][q],mx)&&auditO(c,false)===0,'ตัวซ่อมค่า '+k+' '+q+' กับค่าเสียแบบที่ '+j)}));
+    [null,5,'x',[1,2],undefined].forEach((v,j)=>{const c=DEF();c[k]=v;auditO(c,true);T(auditO(c,false)===0&&L.every(q=>c[k][q]===0),'ตัวซ่อมก้อน '+k+' แบบที่ '+j)})});
+   [['stT',[NaN,'x',null,Date.now()+9e9]],['fullT',[NaN,'x',null,Date.now()+9e9]],['bathT',[NaN,'x',null,-5,Date.now()+9e9]]].forEach(([k,L])=>L.forEach((v,j)=>{const c=DEF();c[k]=v;const f=auditO(c,false);auditO(c,true);T(f>=1&&auditO(c,false)===0,'ตัวซ่อมเวลา '+k+' แบบที่ '+j)}));
+   const lot=(k,x)=>Object.assign({k,lot:1,put:5,p:pDef(k),seen:0,sold:0},x||{}),biz=(ty,lots)=>({n:'ร้านทดสอบ',ty,lots,inc:0,cnt:0});
+   const ST=[['rec','bad'],['rec',[1,2]],['rec',['zz']],['rec',['lj','lj','jh']],['rec',null],['job',{k:'zz'}],['job',5],['job',{k:'mail',to:9,pay:1e9}],['job',{k:'port',pay:-1}],['seen',[]],['seen',{zz:1}],['seen',{leaf:2}],['seen',5],['seen',null],['lotn',{leaf:-1}],['lotn',{zz:3}],['lotn',5],['lotn',{grill:1.5}],['lotn',null],
+    ['biz',5],['biz','x'],['biz',[]],['biz',{n:'x',ty:'f',lots:[],inc:0,cnt:0}],['biz',biz('zz',[])],['biz',{n:'ร้านทดสอบ',ty:'f',lots:5,inc:0,cnt:0}],['biz',biz('f',[lot('cup')])],['biz',biz('f',[lot('grill',{seen:9})])],['biz',biz('f',[lot('grill'),lot('grill',{lot:2})])],['biz',biz('f',[lot('grill',{p:1})])],['biz',biz('f',[lot('grill',{p:99999})])],['biz',biz('f',[lot('grill',{lot:0})])],['biz',biz('f',[lot('grill',{put:-1})])],['biz',biz('f',[lot('grill',{sold:NaN})])],['biz',biz('f',[null,5,'x'])],
+    ['biz',biz('r',BT.r.L.concat(BT.r.L).map((k,i)=>lot(k,{lot:i+1})))],['biz',Object.assign(biz('f',[]),{inc:-5})],['biz',Object.assign(biz('f',[]),{cnt:'x'})],['biz',{n:'ร้าน<b>ทดสอบ',ty:'f',lots:[],inc:0,cnt:0}],
+    ['pend',5],['pend','x'],['pend',{key:'bad'}],['pend',{key:'rjabcg1',su:'abc',k:'zz',p:5,d:1,t:1}],['pend',{key:'rjabcg1',su:'abc',k:'grill',p:0,d:1,t:1}],['pend',{key:'rjabcg1',su:'abc',k:'grill',p:5,d:0,t:1}],['pend',{key:'rjabcg1',su:5,k:'grill',p:5,d:1,t:1}],['pend',{key:'rjabcg1',su:'abc',k:'grill',p:5,d:1,t:NaN}]];
+   ST.forEach(([k,v],j)=>{const c=DEF();c[k]=v;const f=auditO(c,false);auditO(c,true);T(f>=1&&auditO(c,false)===0&&partOk(c,k),'ตัวซ่อมโครงสร้าง '+k+' แบบที่ '+j)});
+   {const c=DEF();c.biz=biz('f',[lot('grill',{put:5,seen:3,sold:2}),lot('candy',{lot:7})]);c.pend={key:'rjabcg1',su:'abc',k:'grill',p:16,d:1,t:5};c.seen={leaf:1,bath:1};c.lotn={grill:3};T(auditO(c,false)===0,'ข้อมูลกิจการที่ถูกต้องถูกฟ้องผิด')}
+   {const c=DEF();['full','fullT','robe','deco','col','bathT','spent','seen','lotn','biz','pend'].forEach(k=>{delete c[k]});delete c.g.bloom;delete c.xp.trade;const m=mig(c);T(m>0&&auditO(c,false)===0&&mig(c)===0,'เซฟรอบ 200 ที่ยังไม่มีช่องของรอบ 201 ย้ายมาไม่ครบ')}
+   /* ป้ายกิจการ */
+   BTK.forEach(t=>{const b=biz(t,BT[t].L.slice(0,MAXL).map((k,i)=>lot(k,{lot:i+1,put:10+i}))),m=enc(b),d=dec('uTest',{n:'เจ้าของทดสอบ',tt:b.n,m,t:5});T(m.length<=130&&!!d&&d.ty===t&&d.n===b.n&&d.o==='เจ้าของทดสอบ'&&d.t===5&&d.lots.length===b.lots.length&&d.lots.every((L,i)=>L.k===b.lots[i].k&&L.lot===b.lots[i].lot&&L.put===b.lots[i].put&&L.p===b.lots[i].p),'ป้ายกิจการประเภท '+t+' เข้ารหัสแล้วอ่านกลับไม่ตรง')});
+   const dl=m=>{const d=dec('u',{n:'ก',tt:'ร้านทดสอบ',m,t:1});return d?d.lots.length:-1};
+   [[null,-1],[5,-1],['',-1],['2;f;',-1],['1;z;',-1],['1;f',-1],['1;f;;',-1],['1;f;',0],['1;f;g.1.5.16',1],['1;f;g.1.5',0],['1;f;g.1.5.x',0],['1;f;zz.1.5.16',0],['1;f;g.0.5.16',0],['1;f;g.1.5.99999',0],['1;f;i.1.5.20',0],['1;f;g.1.5.1',0],['1;f;g.1.5.16,g.2.5.16',1],['1;f;g.1.5.16,h.1.3.11',2],['1;f;g.-1.5.16',0],['1;f;g.1.-5.16',0],['1;f;g.1.5.16.7',0],['1;f;g.1.1e3.16',0],['1;f;g.zzz.5.16',0],['1;m;s.1.4.25',1],['1;m;s.1.4.5',0]].forEach(([m,want],j)=>T(dl(m)===want,'ป้ายกิจการเสียแบบที่ '+j+' อ่านได้ผลผิด'));
+   T(dec('u',{n:'ก',tt:'x',m:'1;f;',t:1})===null&&dec('u',{n:'ก',tt:'<b>',m:'1;f;',t:1})===null&&dec('u',null)===null&&dec('u',{m:'1;f;'})===null&&dec('u',{n:'ก',tt:'ร้านทดสอบ',m:'1;f;'+Array(40).join('g.1.5.16,'),t:1})===null,'ป้ายกิจการชื่อเสียหรือยาวเกินต้องอ่านไม่ได้');
+   {const d=dec('u',{n:5,tt:'ร้าน  ชา (b)',m:'1;f;',t:'x'});T(!!d&&d.o==='ชาวเมือง'&&d.n==='ร้าน ชา b'&&d.t===0,'ป้ายกิจการไม่กรองชื่อ')}
+   /* ยอดซื้อ */
+   [[null,0,0],[5,0,0],[[1,2],0,0],[{},0,0],[{a:{d:2},b:{d:3}},5,3],[{a:{d:NaN},b:{d:-1},c:{d:'4'},e:{d:1e9},f:null,g:{d:2.9}},2,0],[{b:{d:1,t:5}},1,1]].forEach(([v,s,m],j)=>{const r=sumOf(v,'b');T(r.sum===s&&r.mine===m,'นับยอดซื้อแบบที่ '+j+' ผิด')});
+   [[null,1,true],[{a:{d:1,t:5}},1,true],[{a:{d:1,t:5},b:{d:1,t:9}},1,false],[{a:{d:1,t:9},b:{d:1,t:5}},1,true],[{a:{d:1,t:5},b:{d:1,t:5}},1,false],[{a:{d:1,t:5},b:{d:1,t:5},c:{d:1,t:5}},2,true],[{a:{d:3,t:1},b:{d:2,t:9}},5,true],[{a:{d:3,t:1},b:{d:2,t:9},c:{d:1,t:4}},5,false],[{a:{d:1,t:9},b:{d:1,t:'x'}},1,true]].forEach(([v,put,w],j)=>T(winOf(v,'b',put)===w,'ตัดสินผู้ได้ของตอนซื้อชนกัน แบบที่ '+j));
+   {const o=DEF();o.biz=biz('f',[]);const L=lot('grill',{put:10,p:20});const c1=credit(o,L,3);T(!!c1&&c1.d===3&&c1.net===57&&o.cash===57&&L.seen===3&&L.sold===3&&o.biz.inc===57&&o.biz.cnt===3,'รับเงินยอดขายครั้งแรกผิด');
+    T(credit(o,L,2)===null&&L.sold===2&&L.seen===3&&o.cash===57,'ผู้ซื้อถอยยอดคืนแล้วเจ้าของต้องไม่เสียเงิน');T(credit(o,L,3)===null&&o.cash===57,'ยอดกลับมาเท่าเดิมต้องไม่ได้เงินซ้ำ');
+    const c2=credit(o,L,50);T(!!c2&&c2.d===7&&c2.net===133&&o.cash===190&&L.seen===10&&L.sold===10,'ยอดซื้อเกินของที่วางต้องจ่ายแค่ของที่วาง');T(credit(o,L,NaN)===null&&credit(o,L,-5)===null&&o.cash===190&&L.seen===10,'ยอดซื้อเสียต้องไม่เปลี่ยนเงิน')}
+   {const o=DEF();o.g.water=7;o.g.wood=5;o.g.herb=2;T(canPut(o,'bath')===2&&takeFor(o,'bath',5)===2&&o.g.water===1&&o.g.wood===1&&o.g.herb===0&&o.st===94&&takeFor(o,'bath',1)===0,'เตรียมรอบอาบน้ำหักของผิด');o.g.grill=3;T(takeFor(o,'grill',9)===3&&o.g.grill===0&&takeFor(o,'grill',1)===0,'วางของขึ้นแผงหักของผิด')}
+   {const o=DEF();o.cash=10;T(cantBuy(o,'grill',11)!==''&&cantBuy(o,'grill',10)===''&&cantBuy(o,'bath',10)!=='','ตัวตรวจก่อนซื้อผิด (เงินหรือแรงกายเต็ม)');o.st=10;T(cantBuy(o,'bath',10)==='','ตัวตรวจก่อนอาบน้ำผิด');o.bathT=Date.now();T(cantBuy(o,'bath',10)!=='','อาบน้ำซ้ำก่อนครบเวลาต้องไม่ได้');o.g.grill=999;T(cantBuy(o,'grill',1)!=='','ตะกร้าเต็มต้องซื้อไม่ได้')}
+   {const o=DEF();o.full=50;o.fullT=Date.now()-60500;T(fullUp(o)===40,'ความอิ่มลดตามเวลาผิด');o.fullT=Date.now()+99999;fullUp(o);T(o.fullT<=Date.now(),'เวลาความอิ่มในอนาคตต้องถูกดึงกลับ');o.st=50;o.stT=Date.now()-60500;T(stUp(o)===60,'แรงกายฟื้นตามเวลาผิด')}
+   T(cleanN('  ร้าน   ชา<>ดี!! ')==='ร้าน ชาดี'&&cleanN(null)===''&&cleanN('abcdefghijklmnopqrstuvwxyz').length===16&&cleanN('ก'.repeat(40),24).length===24,'ตัวกรองชื่อผิด');
+   T(nameBad('ก')&&nameBad('')&&nameBad(5)&&!nameBad('ร้านชา')&&nameBad('ร้านนิยาย'),'ตัวตรวจชื่อกิจการผิด');
+   {const u='S8JVZuZeDTMN9pjXIbksw93gT5h1',k=lotKey(u,'bath',LOTMAX);T(k.length<=40&&/^rj[A-Za-z0-9_-]+[a-s][0-9a-z]{1,2}$/.test(k)&&!/^wb/.test(k)&&uOk(u)&&!uOk('')&&!uOk('a/b')&&!uOk('x'.repeat(35)),'รูปแบบรหัสแผงบนเซิร์ฟเวอร์ผิด')}
+   T([0,29,30,99,100,249,250,599,600,1499,1500,3999,4000,1e7].map(rank).join()==='1,1,2,2,3,3,4,4,5,5,6,6,7,7','ขั้นฝีมืออาชีพคำนวณผิด');
+   T(COLK.length===GK.length+1&&new Set(COLK).size===COLK.length&&COLM.every((m,i)=>m[0]<=COLK.length&&m[1]>0&&(i===0||m[0]>COLM[i-1][0])),'ตารางสมุดสะสมผิด');
+   {const o=DEF();o.seen={leaf:1,wood:1,bath:1};T(colN(o)===3&&strOk(colT(o)),'สมุดสะสมนับผิด')}
+  }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}Q.selfN=n;Q.selfF=F.length;return F};
+ let chkN=0;
+ CHK.push(()=>{const o=[];try{chkN++;const b=grRun(false,chkN%15===1);if(b.length)o.push('ตัวกันรอบ 201: ผิด '+b.length+' ข้อ เช่น '+b.slice(0,3).map(r=>r.w).join(' / '));swStep(500);const sb=Object.keys(SW.bad);if(sb.length)o.push('ข้อมูลเกมเสียระหว่างเล่น '+sb.length+' รายการ เช่น '+sb.slice(0,3).join(' / '))}catch(e){o.push('รอบ 201 ตัวตรวจพัง '+e.message)}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const b=grRun(true,false);if(b.length)fx.push(['r201a','ตัวกันรอบ 201 ซ่อม '+b.length+' ข้อ: '+b.slice(0,3).map(r=>r.w).join(' / ')])}catch(e){er('ตัวซ่อมรอบ 201',e)}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{grRun(false,true).forEach(r=>is.push('ตัวกันรอบ 201: '+r.w));selfT().forEach(t=>is.push('ข้อทดสอบตัวเองรอบ 201: '+t));if(!SW.ready)swInit();Object.keys(SW.base).forEach(k=>{if(SW.base[k])is.push('ข้อมูลเกมผิดตั้งแต่เริ่ม: '+k+' '+SW.base[k]+' รายการ')});Object.keys(SW.bad).forEach(k=>is.push('ข้อมูลเกมเสียระหว่างเล่น: '+k));
+   const ids=GR.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('ตัวกันรอบ 201: รหัสกฎซ้ำกัน')}catch(e){is.push('รอบ 201 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+ setTimeout(()=>{try{if(!SW.ready)swInit()}catch(e){}},9000);
+ Q.G={GR,grRun,SW,swInit,swStep,selfT,n:()=>({rules:GR.length,fix:GR.filter(r=>r.fix).length,stat:GR.filter(r=>r.s).length,sweep:SW.n,self:Q.selfN||0})};
+ Q.T={D,audit,REC,STEP,rank,work,fish,counter,front,frontDo,brewDo,sesEnd,SND,CODE,cross,book,gateV,gateC,needList,VG,ARR,DR,ZC,ZT,st:()=>({SES,FI}),auditO,mig,DEF,GK,XK,GN,MK,WK,EAT,BT,KC,SVC,PT,enc,dec,sumOf,winOf,lotKey,credit,pollAll,pubNow,recover,market,guild,manage,shelf,buy,buyNpc,NPCS,eat,useMenu,opAdd,opTake,opPrice,opClose,bzTick,colTick,itN,pMin,pMax,pDef,FEE};
+})()}catch(e){console.error('R201',e);try{bugLog('รอบ 201','ตั้งดาวเหรินเจียนไม่สำเร็จ: '+e)}catch(x){}}
 
 </script>
 <!-- ชุดเสียงจริง 541 เสียง แบบ MP3 base64: Kenney (kenney.nl ใบอนุญาต CC0) 94 เสียง + เสียงบันทึกจริง 447 เสียง ใบอนุญาต CC0 และสาธารณสมบัติ (ชื่อขึ้นต้น r_ เช่น เสียงเท้าตามพื้น น้ำ ลม อสูร วิชา ของใช้ ผู้บันทึกเสียงครบในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม) เกมอ่านจากแท็กนี้ ห้ามย้ายไปไว้หลังสคริปต์ตัวโหลด -->
