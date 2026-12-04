@@ -1,0 +1,75 @@
+// test harness: launches game clients sharing one fake Firebase hub (test-only). จาก reports/test-harness-r194.md + ตัวเลือก extra และ dir2 ของรอบ 199 ถึง 200
+'use strict';
+const fs = require('fs'), path = require('path');
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const { Hub } = require('./hub');
+const CLIENT = fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8');
+const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
+function buildModule(page, key) { return page.evaluate(k => Object.keys(window.__FFB[k]), key).then(ks => `const M=window.__FFB.${key};\nexport const {${ks.join(',')}}=M;\nexport default M;`); }
+const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n';
+function gameHtml(file, extra) { let s = fs.readFileSync(file, 'utf8'); const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a); return s.slice(0, b) + TESTHOOK + (extra || '') + s.slice(b); }
+class Harness {
+  constructor(o) { this.o = Object.assign({ file: '/home/claude/wongtragoon/index.html', snd: '/home/claude/wongtragoon/sounds', dir: '/home/claude/wongtragoon' }, o || {}); this.hub = new Hub(); this.clients = []; }
+  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); }
+  async mkCtx(o) {
+    const ctx = await this.browser.newContext(Object.assign({ viewport: { width: 1000, height: 800 } }, o || {}));
+    const hub = this.hub;
+    await ctx.exposeBinding('__ffb', (src, op, a) => hub.handle(src.page, op, a));
+    await ctx.addInitScript(CLIENT);
+    const modCache = {};
+    await ctx.route('**/*', async route => {
+      const u = route.request().url();
+      if (u.startsWith('https://game.test/')) {
+        const p = u.slice('https://game.test/'.length).split('?')[0].split('#')[0];
+        if (p === '' || p === 'index.html') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
+        if (p.startsWith('sounds/')) { const f = path.join(this.o.snd, decodeURIComponent(p.slice(7))); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'audio/mpeg' }); return route.fulfill({ status: 404, body: '' }); }
+        if (/^sfx[0-9a-z]+\.bin$/.test(p)) { for (const d of [this.o.dir2, this.o.dir]) { if (!d) continue; const f = path.join(d, p); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'application/octet-stream' }); } }
+        return route.fulfill({ status: 404, body: '' });
+      }
+      const m = /gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)/.exec(u);
+      if (m && MODS[m[1]]) { const k = MODS[m[1]]; if (!modCache[k]) { const pg = route.request().frame().page(); modCache[k] = await buildModule(pg, k); } return route.fulfill({ status: 200, contentType: 'application/javascript', body: modCache[k], headers: { 'Access-Control-Allow-Origin': '*' } }); }
+      if (process.env.DEBUG_ABORT) console.log('ABORTED', u.slice(0, 160));
+      return route.abort();
+    });
+    return ctx;
+  }
+  async raw(url, ctx) {
+    ctx = ctx || await this.mkCtx();
+    const page = await ctx.newPage();
+    const R = { ctx, page, errors: [], cons: [] };
+    page.on('pageerror', e => R.errors.push(String(e && e.stack || e).slice(0, 600)));
+    page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/404/.test(t)) R.errors.push('console: ' + t.slice(0, 400)); R.cons.push(t.slice(0, 300)); });
+    page.on('close', () => this.hub.disconnect(page));
+    await page.goto(url || 'https://game.test/index.html');
+    return R;
+  }
+  // ctx: reuse a context (same browser = same localStorage) or create one (another device)
+  async client(name, email, opt) {
+    opt = opt || {};
+    const ctx = opt.ctx || await this.mkCtx();
+    const page = await ctx.newPage();
+    const C = { name, email, ctx, page, errors: [], cons: [], warns: [] };
+    const hook = pg => { pg.on('pageerror', e => C.errors.push(String(e && e.stack || e).slice(0, 600))); pg.on('console', m => { const t = m.text(); if (m.type() === 'error') C.errors.push('console: ' + t.slice(0, 400)); if (m.type() === 'warning') C.warns.push(t.slice(0, 300)); C.cons.push(t.slice(0, 300)); if (C.cons.length > 3000) C.cons.splice(0, 1000); }); pg.on('close', () => this.hub.disconnect(pg)); };
+    hook(page);
+    await page.goto(opt.url || 'https://game.test/index.html');
+    C.ev = code => C.page.evaluate(c => { try { const r = window.__T.ev(c); return r === undefined ? null : JSON.parse(JSON.stringify(r, (k, v) => typeof v === 'function' ? '[fn]' : v)) } catch (e) { return { __err: String(e && e.message || e) } } }, code);
+    C.reload = async () => { await C.page.reload(); await this.login(C, opt); };
+    this.clients.push(C);
+    if (opt.login !== false) await this.login(C, opt);
+    return C;
+  }
+  async login(C, opt) {
+    const p = C.page; opt = opt || {};
+    const auto = await p.waitForFunction(() => (window.__GAME_OK && window.__T) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, null, { timeout: 60000 }).then(h => h.jsonValue());
+    if (auto === 'form') {
+      await p.fill('#l_name', C.name); await p.fill('#l_mail', C.email); await p.fill('#l_pass', opt.pw || 'pass1234');
+      const sx = await p.$('input[name="l_sex"][value="' + (opt.sex || 'm') + '"]'); if (sx) await sx.check();
+      const exists = !!this.hub.users[C.email.toLowerCase()];
+      await p.click(exists ? '#l_in' : '#l_new');
+    }
+    await p.waitForFunction(() => window.__GAME_OK && window.__T, null, { timeout: 120000 });
+    await p.waitForTimeout(opt.settle || 3000);
+  }
+  async close() { try { await this.browser.close() } catch (e) {} }
+}
+module.exports = { Harness, gameHtml };

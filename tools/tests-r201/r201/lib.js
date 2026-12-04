@@ -1,0 +1,26 @@
+// ตัวช่วยทดสอบรอบ 201 (ทดสอบเท่านั้น)
+const { Harness } = require('../ffb/harness');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const CODE = k => /^[a-z]$/.test(k) ? 'Key' + k.toUpperCase() : /^\d$/.test(k) ? 'Digit' + k : ({ '-': 'Minus', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', enter: 'Enter', esc: 'Escape' })[k] || k;
+async function mk(file, o) { const H = new Harness(Object.assign({ file }, o || {})); await H.start(); return H }
+function wrap(A) {
+  A.press = async (k, gap) => { await A.page.keyboard.press(CODE(k)); await sleep(gap == null ? 120 : gap) };
+  A.st = () => A.ev("(()=>{const z=zoneAt(S.x,S.y);return {mode,t:mn?mn.t:null,i:mn?mn.i:null,rj:mn?mn.rj||null:null,items:mn&&mn.items?mn.items.map(x=>x&&x.t):null,x:S.x,y:S.y,z:z?z.id:null,fl:!!S.fl}})()");
+  A.mark = () => A.ev('Date.now()');
+  A.says = t0 => A.ev(`window.__SAYS.filter(x=>x[0]>=${t0}).map(x=>x[1])`);
+  A.tp = (x, y) => A.ev(`(tele(${x},${y},'ทดสอบย้ายตำแหน่ง'),mode='play',mn=null,1)`);
+  A.rj = () => A.ev("(()=>{const o=S.rj200;return o===undefined?null:JSON.parse(JSON.stringify(o))})()");
+  A.chk = () => A.ev('CHK.map(f=>{try{return f()}catch(e){return ["ERR "+e.message]}}).flat()');
+  A.dgh = () => A.ev('(()=>{const is=[];(window.__R5DGH||[]).forEach(f=>{try{f(is)}catch(e){is.push("ERR "+e.message)}});return is})()');
+  A.focus = () => A.ev("(()=>{try{document.getElementById('app').focus()}catch(e){}return 1})()");
+  A.play = () => A.ev("(()=>{try{if(typeof endAsk==='function'&&$('in')&&!$('in').hidden)endAsk()}catch(e){}mode='play';mn=null;return 1})()");
+  A.type = async (txt) => { await A.page.fill('#in', txt); await A.page.keyboard.press('Enter'); await sleep(250) };
+  A.idle = async (ms) => { const end = Date.now() + (ms || 15000); while (Date.now() < end) { if (!(await A.ev('window.__RJ200.BZ.busy'))) return true; await sleep(100) } return false };
+  A.errs = (re) => A.errors.filter(e => !/404|อสูรเดินเตร่/.test(e) && !(re && re.test(e)));
+  return A;
+}
+const R = { ok: 0, bad: [] };
+function T(name, cond, info) { if (cond) R.ok++; else { R.bad.push(name + (info !== undefined ? ' :: ' + JSON.stringify(info).slice(0, 600) : '')); console.log('  FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 600) : '') } }
+function done(tag) { console.log('== ' + tag + ' ผ่าน ' + R.ok + ' ไม่ผ่าน ' + R.bad.length); R.bad.forEach(b => console.log('   - ' + b)); return R.bad.length }
+const X0 = 8000, Y0 = 40000, CX = 8020, TY0 = 41500;
+module.exports = { mk, wrap, sleep, T, done, R, CODE, X0, Y0, CX, TY0 };
