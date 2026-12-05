@@ -113,7 +113,7 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
   await B2.ev(`(window.__RJ200.T.D(),tele(${X0 + 302},${Y0 + 303},'t'),1)`); await A.ev(`(tele(${X0 + 300},${Y0 + 303},'t'),1)`); await sleep(4000);
   const seeEach = await B2.ev("(()=>{try{return Object.keys(window.__AUDIO.SPA.others||{}).length}catch(e){return -1}})()");
   const RX = "(()=>{const P=window.__AUDIO.SPA;return JSON.stringify([(P.lw||[]).length,P.cue|0,P.susp|0,P.act|0])})()"; const rx0 = await B2.ev(RX);
-  await A.ev("(['eat','drink','snip','pour','coin','bell','splash','carry','paper','leaf','grind'].forEach((k,i)=>setTimeout(()=>{try{mpAct(window.__RJ200.T.CODE[k])}catch(e){}},i*250)),1)"); await sleep(4500); const rx1 = await B2.ev(RX);
+  await A.ev("(['eat','drink','snip','pour','coin','bell','splash','carry','paper','leaf','grind'].forEach((k,i)=>setTimeout(()=>{try{HOOK.mpAct(window.__RJ200.T.CODE[k])}catch(e){}},i*250)),1)"); await sleep(4500); const rx1 = await B2.ev(RX);
   T('สองเครื่อง: เห็นกันในเมือง', seeEach >= 1, seeEach); T('สองเครื่อง: เครื่องที่สองรับสัญญาณการกระทำรวมเสียงใหม่', rx0 !== rx1, [rx0.slice(0, 120), rx1.slice(0, 120)]);
   c = await B2.ev("window.__AUDIO.chkActRegistry?window.__AUDIO.chkActRegistry():[]"); T('ทะเบียนรหัสเสียงครบสองทาง', !c || c.length === 0, c);
   // ---------- โทรศัพท์ ----------
