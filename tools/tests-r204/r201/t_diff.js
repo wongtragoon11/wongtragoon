@@ -1,11 +1,11 @@
-// รอบ 201 ถึง 202: เทียบพฤติกรรมในโลกเดิมระหว่างไฟล์รุ่นก่อนกับไฟล์รุ่นใหม่ (ข่าวของรอบ 201 202 และ 203 ไม่นับ) (เขตปลอดภัย การเหาะ การใช้วิชา จำนวนข้อมูล และตัวตรวจ) (ทดสอบเท่านั้น)
+// รอบ 201 ถึง 202: เทียบพฤติกรรมในโลกเดิมระหว่างไฟล์รุ่นก่อนกับไฟล์รุ่นใหม่ (ข่าวของรอบ 201 202 203 และ 204 ไม่นับ) (เขตปลอดภัย การเหาะ การใช้วิชา จำนวนข้อมูล และตัวตรวจ) (ทดสอบเท่านั้น)
 const { Harness } = require('../ffb/harness');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PROBE = `(()=>{const out={};
  const pts=[];Z.forEach(z=>{if(z.rj)return;const r=z.r;[[.5,.5],[.1,.1],[.9,.9],[.02,.5],[.5,.98]].forEach(f=>pts.push([Math.floor(r[0]+(r[2]-r[0])*f[0]),Math.floor(r[1]+(r[3]-r[1])*f[1])]))});
  out.safe=pts.map(p=>safeAt9(p[0],p[1])?1:0).join('');out.n=pts.length;
  const s0=S.step,k0=S.known,b0=S.boat,f0=S.fl;const fly=[];[0,5,9,10,15,19,20,30].forEach(st=>{S.step=st;S.known=['fly'];fly.push(canFly()?1:0);S.known=[];fly.push(canFly()?1:0)});S.step=s0;S.known=k0;S.boat=b0;S.fl=f0;out.fly=fly.join('');
- out.cnt=[Z.filter(z=>!z.rj).length,Object.keys(I).length,Object.keys(SK).length,Object.keys(MD).length,W.filter(w=>!w.rj200).length,Object.keys(KEYS).length,MAIN.length,NEWS.filter(n=>n.gd!=='r201'&&n.gd!=='r202'&&n.gd!=='r203').length,R.length];
+ out.cnt=[Z.filter(z=>!z.rj).length,Object.keys(I).length,Object.keys(SK).length,Object.keys(MD).length,W.filter(w=>!w.rj200).length,Object.keys(KEYS).length,MAIN.length,NEWS.filter(n=>n.gd!=='r201'&&n.gd!=='r202'&&n.gd!=='r203'&&n.gd!=='r204').length,R.length];
  out.keys=Object.keys(KEYS).map(k=>k+'='+KEYS[k]).join(',');out.sav=Object.keys(S).filter(k=>k!=='rj200').sort().join(',');
  return out})()`;
 const ACT = `(()=>{const o={};S.step=25;S.qi=mqi();S.hp=mhp();o.z=(zoneAt(S.x,S.y)||{}).id;A.fly();o.up=!!S.fl;A.fly();o.down=!S.fl;
@@ -18,6 +18,8 @@ const ACT = `(()=>{const o={};S.step=25;S.qi=mqi();S.hp=mhp();o.z=(zoneAt(S.x,S.
     const p = await A.ev(PROBE), a = await A.ev(ACT); await sleep(5000);
     const t = await A.ev("(()=>{const t0=performance.now();for(let i=0;i<5;i++)CHK.forEach(g=>{try{g()}catch(e){}});return Math.round((performance.now()-t0)/5)})()");
     const chk = await A.ev('CHK.map(f=>{try{return f()}catch(e){return ["ERR "+e.message]}}).flat()');
+    // รอบ 204: ช่องในเซฟบางช่อง (arena bq cq7 shpm fo100) ถูกสร้างตอนตัวตรวจเบื้องหลังรอบแรกทำงาน (ทุก 4 วินาที) เดิมเก็บรายชื่อช่องที่ 1.5 วินาทีหลังเข้าเกม ผลจึงขึ้นกับว่ารอบแรกทำงานแล้วหรือยัง ตอนนี้เก็บหลังรอ 5 วินาทีและหลังรันตัวตรวจครบทุกตัวแล้ว
+    p.sav = await A.ev("Object.keys(S).filter(k=>k!=='rj200').sort().join(',')");
     out.push({ p, a, t, chk, errs: A.errors.filter(e => !/404/.test(e)).length, warns: A.warns.length }); await H.close();
   }
   const same = out[0].p.safe === out[1].p.safe && out[0].p.fly === out[1].p.fly && JSON.stringify(out[0].a) === JSON.stringify(out[1].a) && JSON.stringify(out[0].p.cnt) === JSON.stringify(out[1].p.cnt) && out[0].p.keys === out[1].p.keys && out[0].p.sav === out[1].p.sav;
