@@ -38,7 +38,7 @@ const J = JSON.stringify;
   const gi = L.findIndex(x => /^ประตูมิติสู่โลกปัจจุบัน/.test(x[1]));
   t0 = await P.mark(); if (gi >= 0) await pg.evaluate(i => document.querySelectorAll('#mobmain > *')[i].click(), gi);
   let fin = await waitWalk(40000); sy = await P.says(t0); let p = await P.ev('[S.x,S.y]');
-  T('4 แตะ M แล้วแตะ ประตูมิติสู่โลกปัจจุบัน เกมเดินไปถึงเอง (ห่างไม่เกิน 2 ก้าว)', gi >= 0 && fin && Math.hypot(p[0] - 311, p[1] - 305) <= 2 && sy.some(t => /^ถึงตัว ประตูมิติสู่โลกปัจจุบัน/.test(t)), [gi, fin, p, sy.slice(-3)]);
+  T('4 แตะ M แล้วแตะ ประตูมิติสู่โลกปัจจุบัน เกมเดินไปถึงเอง (ห่างไม่เกิน 2 ก้าว)', gi >= 0 && fin && Math.hypot(p[0] - 311, p[1] - 305) <= 2 && sy.some(t => /^ถึง ประตูมิติสู่โลกปัจจุบัน \(กด Enter\) แล้ว อยู่ห่างประมาณ \d+ ก้าว$/.test(t)), [gi, fin, p, sy.slice(-3)]);
   await home(); t0 = await P.mark(); await tapF('q:Enter'); await waitKind('menu'); L = await mmL();
   T('5 แตะโต้ตอบที่ประตูมิติ เปิดเมนู หัวข้อเป็นรายการแรก ตามด้วยปิดเมนูนี้ และ 3 ทางเลือก', L[0][1] === 'ประตูมิติสู่โลกปัจจุบัน' && L[1][1] === 'ปิดเมนูนี้' && /^ก้าวผ่านประตูมิติ/.test(L[2][1]) && L.length === 5, L.map(x => x[1]));
   t0 = await P.mark(); await tap(/^ก้าวผ่านประตูมิติ ไปหมู่บ้านรื่นรมย์/); await sleep(1500); sy = await P.says(t0); sp = await spk(t0); p = await P.ev('[S.x,S.y,(zoneAt(S.x,S.y)||{}).id,mobKind]');

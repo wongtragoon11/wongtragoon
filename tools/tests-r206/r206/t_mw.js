@@ -74,7 +74,17 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   await G.tp(SP[0], SP[1]); await sleep(300);
   {
     const w = await walkTo(G, 'ประตูมิติสู่โลกปัจจุบัน', 30000);
-    T('ข1 กด M เลือก ประตูมิติสู่โลกปัจจุบัน เดินอัตโนมัติไปถึง (ห่างไม่เกิน 2 ก้าว) เกมบอกว่าถึงแล้ว', !w.err && w.fin && Math.hypot(w.p[0] - VP[0], w.p[1] - VP[1]) <= 2 && w.sy.some(t => /ถึงตัว ประตูมิติสู่โลกปัจจุบัน/.test(t)), [SP, w]);
+    T('ข1 กด M เลือก ประตูมิติสู่โลกปัจจุบัน เดินอัตโนมัติไปถึง (ห่างไม่เกิน 2 ก้าว) เกมบอกว่าถึงแล้ว', !w.err && w.fin && Math.hypot(w.p[0] - VP[0], w.p[1] - VP[1]) <= 2 && w.sy.some(t => /^ถึง ประตูมิติสู่โลกปัจจุบัน \(กด Enter\) แล้ว อยู่ห่างประมาณ \d+ ก้าว$/.test(t)), [SP, w]);
+    // ประโยคชน: สิ่งของ (ประตูมิติในหมู่บ้าน แท่นค่ายกลข้ามโลกโบราณ) ได้ประโยคของสิ่งของ คนยังได้ประโยคของคน (ผู้บงการสั่ง 6 ธ.ค. 2569 ให้เปลี่ยนประโยคเวลาชน)
+    {
+      const nb = await Q(`(()=>{const D=[[0,1,0],[0,-1,4],[1,0,6],[-1,0,2]],out=[];const free=(x,y,z)=>{const q=zoneAt(x,y);return !!q&&q.id===z&&!(SOLID.length&&solidAt(x,y))&&!W.some(o=>o.npc&&o.z===z&&o.x===x&&o.y===y)&&!(heightAt(x,y)>0)};
+        const pick=w=>{for(const d of D){const x=w.x+d[0],y=w.y+d[1];if(free(x,y,w.z))return [w.npc,w.n,x,y,d[2]]}return null};
+        const a=W.find(w=>w.npc==='mwgv'),b=W.find(w=>w.npc==='rjgv'&&w.z==='v'),c=W.find(w=>w.z==='v'&&w.npc&&!w.fk&&!w.fo&&/^ร้าน/.test(w.n)&&!window.__OBJPT.objPt(w)&&pick(w));return [a&&pick(a),b&&pick(b),c&&pick(c)]})()`);
+      const got = [];
+      for (const q of nb) { if (!q) { got.push(null); continue } await G.ev(`(tele(${q[2]},${q[3]},'ทดสอบย้ายตำแหน่ง'),S.f=${q[4]},mode='play',mn=null,walk=false,1)`); await sleep(250); const t1 = await G.mark(); await key(G, 'ArrowUp', 400); got.push((await says(G, t1)).filter(t => /^ชน /.test(t))) }
+      T('ข1.2 เดินชนสิ่งของได้ประโยคของสิ่งของ (ประตูมิติในหมู่บ้าน: ชน ชื่อ ตรงนี้ / แท่นค่ายกลข้ามโลกโบราณ: กด Enter เพื่อดูหรือใช้งาน) เดินชนคนในร้านยังได้ กด Enter คุยได้', !!nb[0] && !!nb[1] && !!nb[2] && J(got[0]) === J(['ชน ประตูมิติสู่โลกปัจจุบัน (กด Enter) ตรงนี้']) && J(got[1]) === J(['ชน ' + nb[1][1] + ' ตรงนี้ กด Enter เพื่อดูหรือใช้งาน']) && J(got[2]) === J(['ชน ' + nb[2][1] + ' ตรงนี้ กด Enter คุยได้']), [nb, got]);
+      await G.tp(SP[0], SP[1]); await sleep(300); await walkTo(G, 'ประตูมิติสู่โลกปัจจุบัน', 30000);
+    }
     // เสียงประจำจุดของหมู่บ้าน (ตัวเดิมของเกม ทุก 1.5 วินาที สุ่ม ไม่ถี่กว่า 8 วินาที) เรียกเสียงของประตูมิติเมื่อยืนใกล้ / เล่นแบบบังคับ (ข้ามด่านกันเสียงซ้อน) ต้องได้ไฟล์ใหม่
     await Q("(()=>{if(!window.__SFX206){const o=sfx;window.__SFX206=o;window.__SFXLOG=[];sfx=function(k){try{if(k==='npc_mwgv')window.__SFXLOG.push(Date.now())}catch(e){}return o.apply(this,arguments)}}return 1})()");
     let nl = 0; for (let i = 0; i < 90 && !nl; i++) { await sleep(500); nl = await Q('window.__SFXLOG.length') }

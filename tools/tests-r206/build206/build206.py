@@ -66,6 +66,16 @@ rep(" if(SOLID.length)ch=swNext(goal);", " if(window.__MW&&window.__MW.here())ch
 # บั๊ก B206-08: ประตูมิติกลับ ป้าย และโต๊ะแลกเงินบนลานประตูมิติเป็นจุดที่เดินผ่านได้ ตัวตรวจเดิมฟ้องเมื่อผู้เล่นเดินผ่านหรือยืนบนจุดนั้น
 rep("if(z&&W.some(w=>w.npc&&w.z===z.id&&w.x===S.x&&w.y===S.y))o.push('ผู้เล่นยืนทับ ผู้คน '+S.x+','+S.y);",
     "if(z&&W.some(w=>w.npc&&!w.fo&&!w.fk&&w.z===z.id&&w.x===S.x&&w.y===S.y))o.push('ผู้เล่นยืนทับ ผู้คน '+S.x+','+S.y);/* รอบ 206: ยืนบนคนหรือสิ่งที่เดินผ่านได้ (fo fk ตามกฎการชน npcBlk) ไม่ใช่ความผิด เช่น ประตูมิติกลับ ป้าย และโต๊ะแลกเงินบนลานประตูมิติของโลกปัจจุบัน */")
+# ประโยคชนและประโยคเดินอัตโนมัติถึง สำหรับสิ่งของและสถานที่ (ผู้บงการสั่ง 6 ธ.ค. 2569 04:31 "ให้เปลี่ยนประโยคเวลาชน")
+# เดิมทุกจุดที่มี npc ได้ประโยคของคน "ชน X ตรงนี้ กด Enter คุยได้" และ "ถึงตัว X แล้ว ... กด Enter คุยได้" ทั้งที่เป็นประตูมิติ ป้าย กระดาน บ่อน้ำ
+# objPt = สิ่งของหรือสถานที่ (ป้ายบอกเขต จุดชมเมือง กระดานภารกิจ ประตูดินแดนลับ ค่ายกลข้ามโลก จุดเก็บของในเมืองหลินเจียง ศิลาผนึก แท่นบูชา ฯลฯ และจุดที่ตั้ง obj:1 เช่น ของในโลกปัจจุบัน)
+# ร้านค้าและจุดที่มีชื่อคนดูแลยังเป็นคน
+rep("const npcBlk=(x,y,z)=>W.find(w=>w.npc&&!w.fo&&!w.fk&&w.z===z.id&&w.x===x&&w.y===y);",
+    "const npcBlk=(x,y,z)=>W.find(w=>w.npc&&!w.fo&&!w.fk&&w.z===z.id&&w.x===x&&w.y===y); const OBJRX=/^(poi_|zb_|csseal)|^(nlquest|sr82|cstask|csshop|csmed|cslib|paltreas|paltrib|hlaltar|sgdoor|rjgv|rjgc|rjwell|rjleaf|rjwood|rjfish|rjclay|rjpeach|rjbloom|rjcocoon|rjherb|rjmkt|rjtea)$/; const objPt=w=>!!w&&(w.obj===1||OBJRX.test(String(w.npc||''))); const objHint=w=>/\\(กด Enter/.test(String(w.n||''))?'':' กด Enter เพื่อดูหรือใช้งาน'; window.__OBJPT={objPt,objHint,OBJRX};/* รอบ 206: สิ่งของหรือสถานที่ ได้ประโยคชนและประโยคเดินถึงของสิ่งของ ไม่ใช่ของคน (ผู้บงการสั่ง) */")
+rep("blockSay('ชน '+nb.n+' ตรงนี้ กด Enter คุยได้');",
+    "blockSay('ชน '+nb.n+' ตรงนี้'+(objPt(nb)?objHint(nb):' กด Enter คุยได้'));")
+rep("say('ถึงตัว '+goal.n+' แล้ว อยู่ห่างประมาณ '+Math.max(1,Math.round(dd))+' ก้าว กด Enter คุยได้');",
+    "say((objPt(goal)?'ถึง ':'ถึงตัว ')+goal.n+' แล้ว อยู่ห่างประมาณ '+Math.max(1,Math.round(dd))+' ก้าว'+(objPt(goal)?objHint(goal):' กด Enter คุยได้'));")
 
 # ---------- 4) พื้น ที่อยู่ เสียงประจำจุด ----------
 rep("const surfAt=(x,y)=>{const ws=waterSurf(x,y);if(ws)return ws;const z=zoneAt(x,y),id=z?z.id:'';",
