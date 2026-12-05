@@ -195,7 +195,7 @@ const SWIPE = () => { const out = []; const vis = e => { for (let n = e; n && n.
     const r = await P.ev(`(()=>{${code};const c1=window.__MOB203.bad(false);const fx=[];(window.__R5FXH||[]).forEach(f=>{try{f(fx)}catch(e){}});const c2=window.__MOB203.bad(false);return [c1,fx.map(x=>x[0]),c2]})()`);
     T('ฉีดความผิดพลาด: ' + nm + ' ตัวตรวจจับได้ ตัวซ่อมซ่อมได้', Array.isArray(r) && r[0].some(x => re.test(x)) && r[2].length === 0 && r[1].some(x => /^m203/.test(x)), r);
   }
-  o = await P.ev("MOBG.map(g=>[g[0],g[1],g[2]&&g[2].length])"); T('หลังซ่อม หมวดครบ 8 หมวด ชื่อและจำนวนปุ่มถูกต้อง', o.length === 8 && o.find(g => g[0] === 'msg')[2] === 9 && o.find(g => g[0] === 'chat')[1] === 'พูดคุยและผู้เล่น' && o.find(g => g[0] === 'map')[2] === 13 && o.find(g => g[0] === 'etc')[2] === null, o);
+  o = await P.ev("MOBG.map(g=>[g[0],g[1],g[2]&&g[2].length])"); T('หลังซ่อม หมวดครบ 8 หมวด ชื่อและจำนวนปุ่มถูกต้อง', o.length === 8 && o.find(g => g[0] === 'msg')[2] === 9 && o.find(g => g[0] === 'chat')[1] === 'พูดคุยและผู้เล่น' && o.find(g => g[0] === 'map')[2] === 14 /* รอบ 206: หมวดแผนที่และเดินทางเพิ่มปุ่มนาฬิกา (Shift เท่ากับ) */ && o.find(g => g[0] === 'etc')[2] === null, o);
   const inj = code => P.ev(`(()=>{${code};const c1=window.__MOB203.bad(false);const fx=[];(window.__R5FXH||[]).forEach(f=>{try{f(fx)}catch(e){}});const c2=window.__MOB203.bad(false);return [c1,fx.map(x=>x[0]),c2]})()`);
   let r = await inj("mobLog=true;mode='menu';mn={t:'ทดสอบ',items:[{t:'ก'}],i:0};mobMode='menu'");
   T('ฉีดความผิดพลาด: หน้าข้อความย้อนหลังค้างตอนเปิดเมนู จับได้ ซ่อมได้', r[0].some(x => /หน้าข้อความย้อนหลังค้างตอนเปิดเมนู/.test(x)) && r[1].includes('m203b') && (await P.ev('mobLog')) === false && r[2].length === 0, r);

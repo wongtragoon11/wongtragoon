@@ -28,14 +28,15 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const M = await A.ev(MEAS), FT = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FT).forEach(k=>{R[k]=U.FT[k].slice()});return R})()');
   const F204 = await A.ev('window.__AUDIO.FT204||null');
   const FS = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FSURF).forEach(k=>{R[k]={set:U.FSURF[k].set,g:U.FSURF[k].g}});return R})()');
-  const HARD = { street77: 1, carpet77: 1 }, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
+  const HARD = { street77: 1, carpet77: 1, mwconc: 1 }, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
   console.log('ชุดหลักที่ถอดรหัสไว้ล่วงหน้า', eagerSec0, 'วินาที / เสียงเท้าที่พร้อมก่อนขอ', JSON.stringify(ready0));
 
   // ---------- ก. ตารางชุดเสียงเท้า ----------
   T('ก1 มีตารางชุดก้าวเต็ม FT204 ครบ 8 ชุด จำนวนไฟล์ตรง', !!F204 && Object.keys(WANT).every(k => Array.isArray(F204[k]) && F204[k].length === WANT[k]) && Object.keys(F204).length === 8, F204 && Object.keys(F204).map(k => k + ':' + (F204[k] || []).length));
   T('ก2 ชุดที่ใช้จริงของ 8 พื้นตรงกับชุดก้าวเต็มทุกไฟล์ ไม่ถูกตัวเลือกชุดของรอบ 189 ทับ', !!F204 && Object.keys(WANT).every(k => JSON.stringify(FT[k]) === JSON.stringify(F204[k])), Object.keys(WANT).filter(k => !F204 || JSON.stringify(FT[k]) !== JSON.stringify(F204[k])).map(k => k + ':' + (FT[k] || []).slice(0, 2)));
   T('ก3 ชุดของพื้นที่ไม่ได้แก้ (กรวด หิน ไม้ โคลน ทราย หิมะ พงหญ้าสูง และพื้นในนคร) เหมือนเดิมทุกไฟล์', Object.keys(KEEP).every(k => JSON.stringify(FT[k]) === JSON.stringify(KEEP[k])), Object.keys(KEEP).filter(k => JSON.stringify(FT[k]) !== JSON.stringify(KEEP[k])).map(k => k + ':' + JSON.stringify(FT[k])));
-  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 19 ชุด ไม่มีชุดว่าง', Object.keys(FT).length === 19 && Object.keys(FT).every(k => FT[k].length >= 4), Object.keys(FT).map(k => k + ':' + FT[k].length));
+  // รอบ 206: โลกปัจจุบันเพิ่มชุดเสียงเท้า 3 ชุด (mwconc mwgrass mwgravel) และพื้น 7 แบบ จำนวนในข้อ ก4 ข2 ข10 ข11 จึงเพิ่มตาม ชุดคอนกรีตเป็นเสียงกระทบสั้นแบบพื้นปูน (HARD เหมือนในตัวเกม)
+  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 22 ชุด (รอบ 206 เพิ่ม 3 ชุดของโลกปัจจุบัน) ไม่มีชุดว่าง', Object.keys(FT).length === 22 && Object.keys(FT).every(k => FT[k].length >= 4), Object.keys(FT).map(k => k + ':' + FT[k].length));
   const allN = [].concat(...Object.keys(WANT).map(k => (F204 || {})[k] || []));
   T('ก5 ไม่มีไฟล์ไหนอยู่สองชุด', new Set(allN).size === allN.length && allN.length === 56, allN.length);
   const info = await A.ev(`(()=>{const U=window.__AUDIO,L=${JSON.stringify(allN)};return L.map(n=>({n,url:!!U.KN.url[n],emb:!!U.KN.bytes[n],by:U.KNBY[n]||'',d:U.KN.dur[n],eager:U.KQ.eagerSet.has(n),buf:!!U.KN.buf[n]}))})()`);
@@ -52,7 +53,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const flat = [].concat(...walkSets.map(k => (M[k] || []).map(m => m ? Object.assign({ k }, m) : { k, n: '?', dur: 0, loud: -99, f170: 0 })));
   T('ข1 ถอดรหัสเสียงเท้าได้ครบทุกไฟล์ของทุกชุด', Object.keys(FT).every(k => (M[k] || []).length === FT[k].length && M[k].every(m => m)), Object.keys(FT).filter(k => !(M[k] || []).every(m => m)));
   const short = flat.filter(m => usedWalk.includes(m.k) && !HARD[m.k] && !(m.dur >= 0.2));
-  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูนและพรม ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 15, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
+  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูนและพรม ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 18, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
   const new6 = flat.filter(m => NEW6.includes(m.k));
   T('ข3 ไฟล์ของ 6 พื้นที่แก้ ยาว 0.25 ถึง 0.7 วินาทีทุกไฟล์ จำนวน 45 ไฟล์', new6.length === 45 && new6.every(m => m.dur >= 0.25 && m.dur <= 0.7), new6.filter(m => !(m.dur >= 0.25 && m.dur <= 0.7)).map(m => m.n + ' ' + m.dur).slice(0, 12));
   const ld = new6.filter(m => !(m.loud >= -24.5 && m.loud <= -20.5));
@@ -73,9 +74,10 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   T('ข9 พื้นในนคร 8 แบบใช้ชุดเสียงเท้าและความดังตามตารางรอบ 204 ไม่มีพื้นไหนใช้เสียงเท้าสั้นและดังเกินของชุดเดิม', Object.keys(CITY).every(k => FS[k] && FS[k].set === CITY[k][0] && FS[k].g === CITY[k][1]) && !Object.keys(FS).some(k => FS[k].set === 'pier77' || FS[k].set === 'hall77'), Object.keys(FS).filter(k => /77$/.test(FS[k].set)).map(k => k + ':' + FS[k].set + ':' + FS[k].g));
   const eff = {}; Object.keys(FS).forEach(k => { if (meds[FS[k].set] > -90 && FS[k].g > 0) eff[k] = Math.round((meds[FS[k].set] + 20 * Math.log10(FS[k].g)) * 10) / 10 });
   const ea = Object.values(eff).sort((x, y) => x - y), ec = ea[Math.floor(ea.length / 2)], eout = Object.keys(eff).filter(k => Math.abs(eff[k] - ec) > 3.5);
-  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 56 พื้น', eout.length === 0 && Object.keys(eff).length === 56, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
+  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 63 พื้น (รอบ 206 เพิ่มพื้นของโลกปัจจุบัน 7 แบบ)', eout.length === 0 && Object.keys(eff).length === 63, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
+  for (let r = 0; r < 12; r++) { await A.ev(WANTALL); await sleep(400); if (await A.ev(`Object.keys(window.__AUDIO.FT).every(k=>window.__AUDIO.FT[k].every(n=>window.__AUDIO.KN.buf[n]))`)) break }/* รอบ 206: ไฟล์ที่ไม่ใช่ชุดถอดรหัสล่วงหน้า (เช่นเสียงเท้าโลกปัจจุบัน) ถูกคืนหน่วยความจำได้ระหว่างทาง ขอถอดซ้ำก่อนวัด */
   const lv = await A.ev('(()=>{const Q=window.__FT204;if(!Q||!Q.lvScan)return null;const n=Q.lvScan(999);return{n,meas:Object.keys(Q.lv).length,bad:Q.lvBad(),eff:Object.keys(Q.lvEff()).length}})()');
-  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 56, lv);
+  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 63, lv);
 
   // ---------- ค. เดินจริงบนทุกพื้น ----------
   const SP = await A.ev(SPOTS);
@@ -130,7 +132,8 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
 
   // ---------- จ. ข่าว คู่มือ และภาพรวม ----------
   const nw = await A.ev("(()=>{const n=NEWS.find(x=>x&&x.gd==='r204'),p=NEWS.find(x=>x&&x.gd==='r203');return n?{id:n.id,pid:p?p.id:0,h:n.h,b:n.b,max:Math.max(...NEWS.map(x=>x.id))}:null})()");
-  T('จ1 ข่าว F5 ของรอบ 204 มี 7 บรรทัด อยู่หลังข่าวรอบ 203 และเป็นข่าวล่าสุด', !!nw && (nw.b || []).length === 7 && nw.id > nw.pid && nw.id === nw.max && /รอบ 204/.test(nw.h) && nw.b.every(t => t && !/undefined|NaN|นิยาย/.test(t)), nw);
+  // รอบ 206: ข่าวของรอบ 205 และ 206 ต้องได้เลขมากกว่าข่าวรอบ 204 (กฎข่าวรอบใหม่ได้เลขมากที่สุด) ข้อนี้จึงไม่ตรวจว่าข่าวรอบ 204 เป็นข่าวล่าสุดแล้ว (ไฟล์รอบ 205 ที่ลงเว็บก็ตกข้อนี้ด้วยเหตุเดียวกัน)
+  T('จ1 ข่าว F5 ของรอบ 204 มี 7 บรรทัด อยู่หลังข่าวรอบ 203 และข่าวล่าสุดเป็นของรอบหลังจากนั้น', !!nw && (nw.b || []).length === 7 && nw.id > nw.pid && nw.id < nw.max && /รอบ 204/.test(nw.h) && nw.b.every(t => t && !/undefined|NaN|นิยาย/.test(t)), nw);
   const t0 = await A.mark(); await A.ev("(window.__GOPEN&&window.__GOPEN.r204?window.__GOPEN.r204():0,1)"); await sleep(200); const st = await A.st();
   T('จ2 คู่มือ U เปิดได้ มี 6 บรรทัดและปุ่มกลับคู่มือเกม', st.mode === 'menu' && /รอบ 204/.test(st.t || '') && (st.items || []).length === 7 && st.items[6] === 'กลับคู่มือเกม', st);
   await A.press('esc'); await A.play();

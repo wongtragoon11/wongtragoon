@@ -12,7 +12,7 @@ const FILE = process.argv[2] || '/home/claude/wongtragoon/index.html';
 const MODE = process.argv[3] || 'real';
 const LOGIN = process.argv[4] === 'login';
 const W1 = +(process.argv[5] || 20) * 1000, W2 = +(process.argv[6] || 30) * 1000;
-const ASSET = '/home/claude/wongtragoon';
+const ASSET = process.env.IPO_DIR || '/home/claude/wongtragoon';/* รอบ 206: อ่านโฟลเดอร์เกมจากตัวแปร IPO_DIR ได้ เหมือน ffb/harness.js */
 const OUTDIR = process.env.P197_OUT || '/home/claude/out', TAG = process.env.P197_TAG ? '_' + process.env.P197_TAG : '';
 const HOST = 'https://wongtragoon11.github.io/';
 const BASE = HOST + 'wongtragoon/';
