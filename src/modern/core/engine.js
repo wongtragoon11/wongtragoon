@@ -1,0 +1,59 @@
+/* ===== รอบ 206 โลกปัจจุบัน เฟส 1 ไฟล์ src/modern/core/engine.js แกนกลาง (กฎหมวด 31 ข้อ 31.4.2 และ 31.7)
+   ทะเบียนระบบ 10 ไฟล์ ลูปเกมทุก 250 มิลลิวินาที ตัวเก็บกวาดตอนเข้าออกโลกปัจจุบัน และทะเบียนตัวกัน (หนึ่งค่า หนึ่งกฎ หนึ่งตัวซ่อม)
+   ตัวตรวจรวมอยู่ใน CHK (ทุก 4 วินาที) ตัวซ่อมรวมอยู่ใน __R5FXH (ทุก 3 วินาที) ตัวตรวจตอนเริ่มรวมอยู่ใน __R5DGH (ตอนเริ่มเกมและ Shift F8)
+   ระบบลงทะเบียนด้วย MW.reg(ชื่อ,ช่อง) ช่องที่มีได้: init() ตอนลงทะเบียน / start() หลังทุกระบบลงทะเบียนครบ / tick(เวลา) ทุกรอบลูป
+     enter() leave() ตอนเข้าและออกจากโลกปัจจุบัน (ตัวเก็บกวาดของระบบ) / dgh(is) ตัวตรวจตอนเริ่มของระบบ
+   ระบบคุยกันผ่าน MW.sys.ชื่อระบบ เท่านั้น ระบบไหนพัง ฟ้องพร้อมชื่อระบบ ระบบอื่นทำงานต่อ ไม่ล้มทั้งเกม และไม่ปิดตัวเองเงียบๆ
+   กฎของทะเบียนตัวกัน MW.rule(รหัส,คำอธิบาย,ตัวตรวจ,ตัวซ่อม,{s:ข้อมูลคงที่ ตรวจเฉพาะตอนเริ่ม,g:ช่วงรอก่อนฟ้องและก่อนซ่อม หน่วยมิลลิวินาที,sys:ระบบเจ้าของ})
+     ตัวซ่อมทำงานเมื่อผิดต่อเนื่องนานเกินช่วงรอ (ให้ระบบปกติแก้เองก่อน ไม่แย่งงาน) กฎที่ซ่อมแล้วอาจทำของผู้เล่นหาย ไม่มีตัวซ่อม ฟ้องอย่างเดียว ===== */
+try{(()=>{
+ const NEED=['engine','state','world','time','char','house','econ','act','audio','db'];
+ const TH={engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก'};
+ const MW=window.__MW={v:206,ph:1,OPEN:false,sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
+ const LT={};
+ /* ฟ้องข้อผิดพลาดพร้อมชื่อระบบ บันทึกบั๊กไม่ถี่กว่าเรื่องละ 30 วินาที */
+ MW.er=(s,w,e)=>{try{const k=String(s)+'|'+String(w),m=String((e&&e.message)||e||'');MW.err++;MW.E[s]=(MW.E[s]||0)+1;MW.last=(TH[s]||s)+': '+w+' '+m;const n=Date.now();if(n-(LT[k]||0)>30000){LT[k]=n;try{bugLog('รอบ 206','โลกปัจจุบัน ระบบ'+(TH[s]||s)+' '+w+' '+m)}catch(x){}}}catch(x){}};
+ MW.note=t=>{try{MW.log.push([Date.now(),String(t)]);if(MW.log.length>60)MW.log.splice(0,MW.log.length-60)}catch(e){}};
+ MW.zone=(x,y)=>{try{const z=zoneAt(x,y);return z&&z.mw?z:null}catch(e){return null}};
+ MW.here=()=>!!MW.zone(S.x,S.y);
+ MW.ok=()=>{try{return !!(MW.OPEN||devAcct())}catch(e){return false}};
+ /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
+ MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.where=()=>'';MW.preSave=()=>0;
+ MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
+   if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};
+ const each=(f,a,b)=>{for(const n of NEED){const s=MW.sys[n];if(!s||typeof s[f]!=='function')continue;try{s[f](a,b)}catch(e){MW.er(n,f,e)}}};
+ /* ทะเบียนตัวกัน */
+ MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',bad:0,nf:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
+ const good=r=>{try{return !!r.ok()}catch(e){return false}};
+ MW.run=m=>{const now=Date.now(),out=[];for(const r of MW.G){if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
+   if(m==='all'){out.push(r);continue}if(now-r.bad<r.g)continue;
+   if(m==='fix'){if(!r.fix)continue;try{r.fix();r.nf++;MW.fix++;MW.note('ซ่อม '+r.w);out.push(r)}catch(e){MW.er(r.sys,'ตัวซ่อม '+r.id,e)}}else out.push(r)}return out};
+ /* ลูปเกม: ตรวจการเข้าออกโลกปัจจุบัน แล้วเรียก tick ของทุกระบบ */
+ const tick=()=>{if(MW.busy)return;MW.busy=1;try{const now=Date.now();MW.ticks++;MW.tickT=now;let z=null;try{z=MW.zone(S.x,S.y)}catch(e){}const h=!!z,id=z?z.id:'';
+   if(h!==MW.inMw){MW.inMw=h;MW.zid=id;each(h?'enter':'leave',id);MW.note(h?'เข้าโลกปัจจุบัน '+id:'ออกจากโลกปัจจุบัน')}
+   else if(h&&id!==MW.zid){const o=MW.zid;MW.zid=id;each('zchg',o,id)}
+   each('tick',now)}catch(e){MW.er('engine','ลูปเกม',e)}finally{MW.busy=0}};
+ MW.tick=tick;
+ const loop=()=>{try{if(MW.iv)clearInterval(MW.iv)}catch(e){}MW.busy=0;MW.iv=setInterval(tick,250);tick()};/* เริ่มหรือเริ่มใหม่แล้วทำงานหนึ่งรอบทันที เวลารอบล่าสุดจึงสดตั้งแต่ตอนซ่อม (บทเรียนรอบ 206: เดิมตัวตรวจเบื้องหลังเห็นเวลาเก่าค้างได้อีก 0.25 วินาทีหลังซ่อม) */
+ MW.start=()=>{try{if(MW.started)return;MW.started=Date.now();each('start');loop();const b=MW.run('all');if(b.length)MW.note('ตัวกันไม่ผ่านตอนเริ่ม '+b.map(r=>r.id).join(' '))}catch(e){MW.er('engine','เริ่มระบบ',e)}};
+ const chk=()=>{const o=[];try{
+   NEED.forEach(n=>{const s=MW.sys[n];if(!s)o.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน');else if(s.fail)o.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ตั้งไม่สำเร็จ')});
+   if(MW.started&&!document.hidden&&Date.now()-MW.tickT>5000)o.push('โลกปัจจุบัน: ลูปเกมหยุดทำงาน');
+   if(window.__MW!==MW)o.push('โลกปัจจุบัน: แกนกลางถูกแทนที่');
+   NEED.forEach(n=>{if((MW.E[n]||0)>10)o.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ผิดพลาดสะสม '+MW.E[n]+' ครั้ง ล่าสุด '+MW.last)});
+   MW.run('chk').forEach(r=>o.push('โลกปัจจุบัน: '+r.w))}catch(e){o.push('รอบ 206 ตัวตรวจพัง '+e.message)}return o};
+ MW.chk=chk;CHK.push(chk);
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{
+   if(MW.started&&!document.hidden&&Date.now()-MW.tickT>5000){loop();MW.fix++;fx.push(['mw206l','เริ่มลูปเกมของโลกปัจจุบันใหม่'])}
+   if(window.__MW!==MW){window.__MW=MW;MW.fix++;fx.push(['mw206w','คืนแกนกลางของโลกปัจจุบัน'])}
+   MW.run('fix').forEach(r=>fx.push(['mw206_'+r.id,'โลกปัจจุบัน: '+r.w]))}catch(e){MW.er('engine','ตัวซ่อม',e)}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{
+   NEED.forEach(n=>{if(!MW.sys[n])is.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน')});
+   const ids=MW.G.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('โลกปัจจุบัน: รหัสกฎในทะเบียนตัวกันซ้ำกัน');
+   MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')});
+   MW.run('all').forEach(r=>is.push('โลกปัจจุบัน: '+r.w));
+   each('dgh',is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+ MW.reg('engine',{});
+ MW.rule('e_loop','ลูปเกมของโลกปัจจุบันทำงาน',()=>!MW.started||!!MW.iv,()=>loop(),{sys:'engine'});
+ setTimeout(MW.start,0);/* เริ่มหลังตัวเกมทั้งไฟล์ทำงานจบ ทุกระบบลงทะเบียนครบแล้ว */
+})()}catch(e){console.error('R206 engine',e);try{bugLog('รอบ 206','แกนกลางโลกปัจจุบันตั้งไม่สำเร็จ '+e)}catch(x){}}
