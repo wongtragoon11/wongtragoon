@@ -41,12 +41,15 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
   await A.ev("(delete KEYS['Minus'],1)"); await sleep(9000); T('ตัวซ่อมผูกปุ่มขีดกลางคืน', (await A.ev("KEYS['Minus']")) === 'rj200');
   // ---------- ทะเบียนตัวกัน: ฉีดความผิดพลาดทีละข้อ ----------
   const gn = await A.ev('window.__RJ200.G.n()'); console.log('  ตัวกันรอบ 201', JSON.stringify(gn));
-  T('จำนวนตัวกันตามที่รายงาน', gn.rules >= 500 && gn.fix >= 170 && gn.sweep > 14000 && gn.self >= 800, gn);
+  T('จำนวนตัวกันตามที่รายงาน (รอบ 202)', gn.rules >= 750 && gn.fix >= 290 && gn.sweep > 14900 && gn.self >= 2000, gn);
   await A.ev("(window.__RJ200.T.D(),S.rj200.biz={n:'ร้านทดสอบ',ty:'f',lots:[{k:'grill',lot:1,put:5,p:20,seen:1,sold:1}],inc:0,cnt:0},1)");
   const inj = await A.ev(`(()=>{const G=window.__RJ200.G,Q=window.__RJ200,out={n:0,bad:[],skip:[]};const o=()=>S.rj200;
     for(const r of G.GR){if(!r.fix)continue;const id=r.id;let undo=null;try{
-      if(/^sv_(xp|g|stock)_/.test(id)){const m=/^sv_(xp|g|stock)_(.+)$/.exec(id);o()[m[1]][m[2]]=NaN}
-      else if(/^sv_(stT|fullT)$/.test(id))o()[id.slice(3)]=Date.now()+9e9;
+      if(/^sv_(xp|g|stock|pv)_/.test(id)){const m=/^sv_(xp|g|stock|pv)_(.+)$/.exec(id);o()[m[1]][m[2]]=NaN}
+      else if(/^sv_(stT|fullT|tfT)$/.test(id))o()[id.slice(3)]=Date.now()+9e9;
+      else if(id==='sv_seenT')o().seenT='x';else if(/^tf_[a-z]+_[a-z]+$/.test(id)){const m=/^tf_([a-z]+)_([a-z]+)$/.exec(id);o().tf[m[1]][m[2]]=NaN}
+      else if(id==='rt_tfq')Q.TFS.q={id:'lin',KL:[],t:Date.now()-999999,food:0};else if(id==='rt_tfshop')Q.TFS.shop=5;
+      else if(id==='rt_tfmenu'){mode='menu';mn={t:'x',rj:'tf',items:[{t:'x'}],i:0}}
       else if(id==='sv_bathT')o().bathT=-5;
       else if(id==='sv_rec')o().rec='bad';else if(id==='sv_job')o().job={k:'zz'};else if(id==='sv_seen')o().seen={zz:1};else if(id==='sv_lotn')o().lotn={zz:1};
       else if(id==='sv_biz'){o().biz.n='ก'}else if(id==='sv_pend')o().pend=5;
@@ -70,7 +73,7 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
      }catch(e){out.bad.push(id+' ฉีดไม่ได้ '+e.message)}finally{try{if(undo)undo()}catch(e){}}}
     mode='play';mn=null;return out})()`);
   console.log('  ฉีดความผิดพลาดรายข้อ', inj.n, 'ข้อ ข้าม', JSON.stringify(inj.skip));
-  T('ตัวกันที่ซ่อมได้ทุกข้อ: จับความผิดพลาดได้และซ่อมได้จริง', inj.n >= 165 && inj.bad.length === 0 && inj.skip.length <= 9, [inj.n, inj.bad.slice(0, 8), inj.skip]);
+  T('ตัวกันที่ซ่อมได้ทุกข้อ: จับความผิดพลาดได้และซ่อมได้จริง (ข้อที่ข้ามต้องเป็นรายการที่รู้เท่านั้น: แผงกิจการช่อง 2 ถึง 8 เบ็ดตกปลา และสองข้อของแผงชาที่เปิดอยู่ ซึ่งชุด r202/t_town.js ฉีดเอง)', inj.n >= 285 && inj.bad.length === 0 && inj.skip.join() === 'sv_lot1,sv_lot2,sv_lot3,sv_lot4,sv_lot5,sv_lot6,sv_lot7,rt_fish,rt_cap,rt_ev', [inj.n, inj.bad.slice(0, 8), inj.skip]);
   try { await A.ev('renderMob()') } catch (e) { }
   const stat = await A.ev(`(()=>{const out=[];const G=window.__RJ200.G,T9=window.__RJ200.T;const run=(id,f,u)=>{const r=G.GR.find(x=>x.id===id);if(!r){out.push(id+' ไม่มีกฎ');return}f();let a=true;try{a=!!r.ok()}catch(e){a=false}u();let b=false;try{b=!!r.ok()}catch(e){}if(a||!b)out.push(id+' '+a+' '+b)};
     let v;v=T9.GN.grill[0];run('d_g_grill',()=>{T9.GN.grill[0]=''},()=>{T9.GN.grill[0]=v});v=T9.GN.robe[2];run('d_g_robe',()=>{T9.GN.robe[2]=NaN},()=>{T9.GN.robe[2]=v});

@@ -60,7 +60,7 @@ const { mk, wrap, sleep, T, done, X0, Y0 } = require('./lib');
   await A.press('enter', 300); o = await A.rj(); T('ปรุงยาหอม', o.g.balm >= 1 && o.g.herb === 0 && o.g.water === 3 && o.xp.med === 2, o.g); await A.press('esc', 200);
   // กินและสวมชุด
   await A.ev('(S.rj200.st=20,S.rj200.stT=Date.now(),S.rj200.full=0,S.rj200.fullT=Date.now(),S.rj200.g.balm=1,S.rj200.g.robe=1,1)'); await A.press('-', 300); s = await A.st(); const iu = (s.items || []).findIndex(x => /^กินและใช้ของในตะกร้า/.test(x));
-  T('สมุดอาชีพ: 29 รายการ ข้อความไม่เสีย', s.mode === 'menu' && /สมุดอาชีพและกิจการ/.test(s.t) && s.items.length === 3 + 19 + 7 && s.items.every(x => typeof x === 'string' && x && !/undefined|NaN|\[object/.test(x)) && iu > 0, [s.items && s.items.length, s.items]);
+  T('สมุดอาชีพ: 31 รายการ (รอบ 202 เพิ่มชาวเมืองและงานฝากตัว) ข้อความไม่เสีย', s.mode === 'menu' && /สมุดอาชีพและกิจการ/.test(s.t) && s.items.length === 3 + 19 + 9 && s.items.every(x => typeof x === 'string' && x && !/undefined|NaN|\[object/.test(x)) && iu > 0, [s.items && s.items.length, s.items]);
   await A.ev(`(mn.i=${iu},1)`); await A.press('enter', 300); await A.ev('(mn.i=2,1)'); t0 = await A.mark(); await A.press('enter', 250); o = await A.rj(); sy = await A.says(t0);
   T('ดื่มยาหอม: แรงกายเพิ่ม 30', o.st === 50 && o.full === 30 && o.g.balm === 0 && sy.some(x => /ดื่มยาหอมบำรุงกำลังแล้ว แรงกาย 50 จาก 100 ความอิ่ม 30 จาก 100/.test(x)), [o.st, o.full, sy]);
   t0 = await A.mark(); await A.press('enter', 250); sy = await A.says(t0); T('ไม่มียาหอมแล้ว บอกที่หา', sy.some(x => /ไม่มียาหอมบำรุงกำลังในตะกร้า ทำเองที่เตาปรุงยาหลังร้านยา/.test(x)), sy);

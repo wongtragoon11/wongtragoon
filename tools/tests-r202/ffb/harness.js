@@ -26,6 +26,16 @@ class Harness {
         if (/^sfx[0-9a-z]+\.bin$/.test(p)) { for (const d of [this.o.dir2, this.o.dir]) { if (!d) continue; const f = path.join(d, p); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'application/octet-stream' }); } }
         return route.fulfill({ status: 404, body: '' });
       }
+      // รอบ 202: จำลองทางสำรอง REST ของ Realtime Database (เกมใช้ตอนปิดหน้าและตอนช่องสดหลุด) เดิมตัวจำลองตัดทิ้ง Chrome รุ่นใหม่จึงขึ้น error ในคอนโซลตอนโหลดหน้าใหม่
+      const mr = /^https:\/\/[a-z0-9-]+\.firebaseio\.com\/(.*)\.json(\?.*)?$/.exec(u);
+      if (mr) {
+        const p = decodeURIComponent(mr[1]), rq = route.request(), mt = rq.method(), J = (st, v) => route.fulfill({ status: st, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(v === undefined ? null : v) });
+        if (mt === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE', 'Access-Control-Allow-Headers': 'Content-Type' }, body: '' });
+        if (mt === 'GET') return J(200, hub.getAt(p));
+        if (hub.isDenied(p)) { hub.denied++; return J(401, { error: 'Permission denied' }); }
+        if (mt === 'PUT' || mt === 'DELETE') { let v = null; if (mt === 'PUT') { try { v = JSON.parse(rq.postData() || 'null') } catch (e) { return J(400, { error: 'bad json' }) } } hub.write([[p, v]], null); return J(200, hub.getAt(p)); }
+        return J(405, { error: 'method' });
+      }
       const m = /gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)/.exec(u);
       if (m && MODS[m[1]]) { const k = MODS[m[1]]; if (!modCache[k]) { const pg = route.request().frame().page(); modCache[k] = await buildModule(pg, k); } return route.fulfill({ status: 200, contentType: 'application/javascript', body: modCache[k], headers: { 'Access-Control-Allow-Origin': '*' } }); }
       if (process.env.DEBUG_ABORT) console.log('ABORTED', u.slice(0, 160));

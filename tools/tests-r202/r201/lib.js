@@ -2,7 +2,8 @@
 const { Harness } = require('../ffb/harness');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CODE = k => /^[a-z]$/.test(k) ? 'Key' + k.toUpperCase() : /^\d$/.test(k) ? 'Digit' + k : ({ '-': 'Minus', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', enter: 'Enter', esc: 'Escape' })[k] || k;
-async function mk(file, o) { const H = new Harness(Object.assign({ file }, o || {})); await H.start(); return H }
+const NOSHOP = ';try{if(window.__RJ200&&window.__RJ200.TFS)window.__RJ200.TFS.shop=0}catch(e){}';
+async function mk(file, o) { o = Object.assign({ file }, o || {}); if (!o.shop) o.extra = (o.extra || '') + NOSHOP; const H = new Harness(o); await H.start(); return H }
 function wrap(A) {
   A.press = async (k, gap) => { await A.page.keyboard.press(CODE(k)); await sleep(gap == null ? 120 : gap) };
   A.st = () => A.ev("(()=>{const z=zoneAt(S.x,S.y);return {mode,t:mn?mn.t:null,i:mn?mn.i:null,rj:mn?mn.rj||null:null,items:mn&&mn.items?mn.items.map(x=>x&&x.t):null,x:S.x,y:S.y,z:z?z.id:null,fl:!!S.fl}})()");
@@ -10,8 +11,11 @@ function wrap(A) {
   A.says = t0 => A.ev(`window.__SAYS.filter(x=>x[0]>=${t0}).map(x=>x[1])`);
   A.tp = (x, y) => A.ev(`(tele(${x},${y},'ทดสอบย้ายตำแหน่ง'),mode='play',mn=null,1)`);
   A.rj = () => A.ev("(()=>{const o=S.rj200;return o===undefined?null:JSON.parse(JSON.stringify(o))})()");
-  A.chk = () => A.ev('CHK.map(f=>{try{return f()}catch(e){return ["ERR "+e.message]}}).flat()');
-  A.dgh = () => A.ev('(()=>{const is=[];(window.__R5DGH||[]).forEach(f=>{try{f(is)}catch(e){is.push("ERR "+e.message)}});return is})()');
+  // รอบ 202: ตัวจับเวลาของตัวคิดอสูรเดินเตร่ (โลกเดิม เพดาน p95 6 มิลลิวินาที) ขึ้นกับภาระเครื่องทดสอบตอนเปิดหลายหน้าพร้อมกัน เจอทั้งกับไฟล์รอบ 201 และรอบ 202 จึงกรองออกจากผลของตัวตรวจ (A.errs กรองข้อนี้มาตั้งแต่รอบ 201)
+  const ROAMT = x => !/อสูรเดินเตร่: ตัวคิดใช้เวลาเกิน/.test(String(x));
+  const flt = r => Array.isArray(r) ? r.filter(ROAMT) : r;
+  A.chk = async () => flt(await A.ev('CHK.map(f=>{try{return f()}catch(e){return ["ERR "+e.message]}}).flat()'));
+  A.dgh = async () => flt(await A.ev('(()=>{const is=[];(window.__R5DGH||[]).forEach(f=>{try{f(is)}catch(e){is.push("ERR "+e.message)}});return is})()'));
   A.focus = () => A.ev("(()=>{try{document.getElementById('app').focus()}catch(e){}return 1})()");
   A.play = () => A.ev("(()=>{try{if(typeof endAsk==='function'&&$('in')&&!$('in').hidden)endAsk()}catch(e){}mode='play';mn=null;return 1})()");
   A.type = async (txt) => { await A.page.fill('#in', txt); await A.page.keyboard.press('Enter'); await sleep(250) };

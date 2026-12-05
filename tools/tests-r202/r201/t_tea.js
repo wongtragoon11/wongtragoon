@@ -3,13 +3,15 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
 (async () => {
   const H = await mk(process.argv[2]);
   const A = wrap(await H.client('ทดสอบแผงชา', 'tea@test.x')); await A.focus();
+  // รอบ 202: ชุดนี้ตรวจทิปและจังหวะลูกค้าแบบตายตัว จึงเลื่อนเหตุการณ์ในร้าน (สุ่ม รอบละครั้ง) ออกไปทุกวินาที เหตุการณ์ในร้านทดสอบโดยตรงในชุด r202/t_town.js
+  const noEv = setInterval(() => { A.ev('(window.__RJ200.ses()&&window.__RJ200.ses().ev&&(window.__RJ200.ses().ev.at=1e12),1)').catch(() => {}) }, 1000); noEv.unref();
   const Q = c => A.ev(c);
   await Q('(window.__RJ200.T.D(),S.rj200.reg=1,S.rj200.cash=300,1)');
   await A.tp(X0 + 340, Y0 + 341); const dn0 = await Q('window.__DR186.ST.n'); await A.press('enter', 700); let s = await A.st();
   T('เข้าประตูโรงน้ำชา', s.z === 'zrj_tea' && s.x === CX && s.y === TY0 + 23, s); T('ประตูมีเสียงประจำสถานที่', (await Q('window.__DR186.ST.n')) === dn0 + 1 && (await Q('!!window.__DR186.PL.zrj_tea&&!window.__DR186.PL.zrj_tea.bad')) === true, await Q('window.__DR186.ST'));
   T('ในโรงน้ำชาใช้ลูปของตัวเอง', (await Q("(()=>{const b=HOOK.bedOfZ(zoneAt(S.x,S.y));return b&&b[0]})()")) === 'r_q9bzrjtea_1', await Q("HOOK.bedOfZ(zoneAt(S.x,S.y))"));
   await A.tp(CX - 9, TY0 + 15); let t0 = await A.mark(); await A.press('enter', 300); let sy = await A.says(t0); T('เถ้าแก่เนี้ยพูด', sy.some(x => /แผงว่างมีให้เช่าเป็นรอบ/.test(x)), sy);
-  await A.tp(CX, TY0 + 11); await A.press('enter', 300); s = await A.st(); T('เคาน์เตอร์: เมนูเตรียมของ 8 รายการ', s.mode === 'menu' && s.t === 'เคาน์เตอร์แผงชาของเจ้า' && s.items.length === 8, s);
+  await A.tp(CX, TY0 + 11); await A.press('enter', 300); s = await A.st(); T('เคาน์เตอร์: เมนูเตรียมของ 10 รายการ (รอบ 202 เพิ่มขยายแผงและลูกค้าประจำต่อท้าย ลำดับเดิมไม่เลื่อน)', s.mode === 'menu' && s.t === 'เคาน์เตอร์แผงชาของเจ้า' && s.items.length === 10 && /^เปิดแผง/.test(s.items[0]) && /^วิธีเล่น/.test(s.items[7]), s);
   t0 = await A.mark(); await A.press('enter', 300); sy = await A.says(t0); T('เปิดแผงไม่ได้ถ้าของไม่พอ', sy.some(x => /ของในแผงไม่พอชงชาสักสูตร/.test(x)) && (await Q('window.__RJ200.ses()')) === null, sy);
   await sleep(4500); s = await A.st(); T('เมนูเตรียมของไม่ถูกตัวซ่อมปิดเอง (บั๊กรอบ 200 ข้อ 1)', s.mode === 'menu' && s.t === 'เคาน์เตอร์แผงชาของเจ้า', s);
   await A.press('down'); await A.press('enter', 300); s = await A.st(); T('ยืนยันสั่งของ: ข้อแรกคือ ไม่', s.mode === 'menu' && s.rj === 'yn' && s.items[0] === 'ไม่' && s.i === 0, s);
