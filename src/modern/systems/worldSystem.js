@@ -128,7 +128,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- เขต และจุดในโลก ---------- */
  const ZO={id:ZID,n:ZN,r:[X0,Y0,X0+N-1,Y0+N-1],b:0,safe:1,min:0,mw:1};
  const zPut=()=>{const z=Z.find(q=>q.id===ZID);if(!z){Z.push(ZO);return 1}let f=0;if(z.mw!==1){z.mw=1;f++}if(z.safe!==1){z.safe=1;f++}if(z.b!==0){z.b=0;f++}if(z.min!==0){z.min=0;f++}return f};
- const PT=[];const pt=(n,l,t,ty)=>{const w={z:ZID,n,x:X0+l,y:Y0+t,mw:1};if(ty){w.npc=ty;w.fk=1}PT.push(w);return w};/* fk = เดินผ่านได้ (เป็นสิ่งของบนลาน ไม่ใช่คนยืนขวาง) */
+ const PT=[];const pt=(n,l,t,ty)=>{const w={z:ZID,n,x:X0+l,y:Y0+t,mw:1};if(ty){w.npc=ty;w.fk=1;w.obj=1}PT.push(w);return w};/* fk = เดินผ่านได้ (เป็นสิ่งของบนลาน ไม่ใช่คนยืนขวาง) obj = สิ่งของ ได้ประโยคชนและประโยคเดินถึงของสิ่งของ */
  pt('ประตูมิติกลับหมู่บ้านลำธารใส (กด Enter)',PORTAL[0],PORTAL[1],'mwgc');
  pt('ป้ายแผนที่ย่านรื่นรมย์ (กด Enter ฟังว่าย่านนี้มีอะไร)',306,327,'mwsign');
  pt('ป้ายประกาศขายที่ดินว่าง (กด Enter อ่าน)',449,314,'mwlot');

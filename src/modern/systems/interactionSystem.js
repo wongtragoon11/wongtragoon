@@ -58,7 +58,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   ck].filter(Boolean)};
  function sign(){try{menu('ป้ายแผนที่ย่านรื่นรมย์',SIGN().map(t=>({t})),{mw:'sign',ent:x=>say(x?x.t:'',1)})}catch(e){MW.er('act','ป้ายแผนที่ย่าน',e)}}
  function lot(){try{say(MW.sys.econ.lotSign(),1)}catch(e){MW.er('act','ป้ายขายที่ดิน',e)}}
- const VW={z:'v',n:'ประตูมิติสู่โลกปัจจุบัน (กด Enter)',x:VP[0],y:VP[1],npc:'mwgv',mw:1};
+ const VW={z:'v',n:'ประตูมิติสู่โลกปัจจุบัน (กด Enter)',x:VP[0],y:VP[1],npc:'mwgv',mw:1,obj:1};/* obj = สิ่งของ ได้ประโยคชนและประโยคเดินถึงของสิ่งของ */
  const HND={mwgv:gateV,mwgc:gateC,mwsign:sign,mwlot:lot};
  const DO={mwgv:'ประตูมิติสู่โลกปัจจุบัน',mwgc:'ประตูมิติกลับหมู่บ้านลำธารใส',mwsign:'ฟังว่าย่านรื่นรมย์มีอะไร',mwlot:'อ่านป้ายประกาศขายที่ดิน'};
  const put=()=>{let f=0;if(!W.includes(VW)){W.push(VW);f++}if(VW.x!==VP[0]||VW.y!==VP[1]||VW.z!=='v'){VW.x=VP[0];VW.y=VP[1];VW.z='v';f++}
@@ -113,6 +113,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   tick:now=>{gateTick(now);if(now-gpT>=2000){gpT=now;gPut()}},/* คู่มือ U ตามสิทธิ์ล่าสุด (บัญชีที่ได้รับอนุญาตเห็นคู่มือละเอียด) ตรวจทุก 2 วินาที เขียนเฉพาะตอนเนื้อหาไม่ตรง */
   dgh:is=>{try{ALLT().forEach(t=>{if(!strOk(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความเสีย '+String(t).slice(0,40));else if(SAYRX.test(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความไปตรงรูปแบบที่เล่นเสียงประกอบเดิม '+t.slice(0,40))})}catch(e){is.push('โลกปัจจุบัน การโต้ตอบ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('a_vw','ประตูมิติในหมู่บ้านลำธารใสอยู่ในโลกและอยู่ที่เดิม',()=>W.includes(VW)&&VW.x===VP[0]&&VW.y===VP[1]&&VW.z==='v',()=>{put()},{sys:'act'});
+ /* สิ่งของได้ประโยคของสิ่งของ (ผู้บงการสั่ง 6 ธ.ค. 2569) ตัวแยกคนกับสิ่งของอยู่ในตัวเกม (objPt) ประตูมิติทั้งสองฝั่ง ป้าย และโต๊ะแลกเงินของโลกปัจจุบันต้องเป็นสิ่งของ ร้านค้าและคนต้องไม่ใช่ */
+ MW.rule('a_obj','ประตูมิติ ป้าย และโต๊ะแลกเงินของโลกปัจจุบันได้ประโยคชนและประโยคเดินถึงของสิ่งของ คนยังได้ประโยคของคน',()=>{const O=window.__OBJPT;if(!O||typeof O.objPt!=='function')return false;const P=(MW.sys.world&&MW.sys.world.PT)||[];return O.objPt(VW)&&P.filter(w=>w.npc).every(w=>O.objPt(w))&&!O.objPt({npc:'gen',n:'ร้านของชำ'})&&!O.objPt({npc:'exch',n:'ผู้แลกเงิน'})},null,{sys:'act',s:1});
  MW.rule('a_npc','บทพูดของประตูมิติและป้ายในโลกปัจจุบัน',()=>Object.keys(HND).every(t=>NPC7[t]===HND[t]&&NPCDO[t]===DO[t]),()=>{put()},{sys:'act'});
  MW.rule('a_key','ปุ่ม Shift เท่ากับ ผูกกับนาฬิกา',()=>KEYS[KEY]===ACT&&A[ACT]===clock,()=>{bind()},{sys:'act'});
  MW.rule('a_main','เมนูโทรศัพท์มีปุ่มนาฬิกาในหมวดแผนที่และเดินทาง',()=>MAIN.some(m=>m&&m[1]===KEY)&&MOBG.some(g=>g&&g[0]==='map'&&Array.isArray(g[2])&&g[2].includes(KEY)),()=>{bind();try{renderMob()}catch(e){}},{sys:'act'});
