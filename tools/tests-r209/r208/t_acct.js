@@ -44,9 +44,9 @@ const J = JSON.stringify;
   // ---------- ก. ตารางคำสั่ง ข่าว คู่มือ ตัวตรวจ ----------
   {
     const b = await Q(`(()=>{const B=window.__MW.sys.body;return {ck:B.KC.checkin,pm:B.KC.prem126,wh:B.KC.wheel,pt:B.KC.party,lb:[!!B.LB.checkin,!!B.LB.prem126,!!B.LB.wheel,!!B.LB.party],unk:B.unk(),nolab:Object.keys(B.KC).filter(a=>B.KC[a]==='x'&&!B.LB[a]),keys:[KEYS.j,KEYS.F7,KEYS.y],v:window.__MW.v,wp:B.WP}})()`);
-    T('ก1 ตารางคำสั่งของโลกมนุษย์: เช็กอินรายวันและร้านหยกเซียนเป็นชนิดใช้ได้ทุกโลก วงล้อโชคชะตาและทีมของผู้ฝึกตนยังปิด คำสั่งที่ปิดทุกตัวมีชื่อพูด ไม่มีคำสั่งที่ยังไม่จัดชนิด', b.ck === 'ok' && b.pm === 'ok' && b.wh === 'x' && b.pt === 'x' && J(b.lb) === J([false, false, true, true]) && b.unk.length === 0 && b.nolab.length === 0 && J(b.keys) === J(['checkin', 'prem126', 'wheel']) && b.v === 208, b);
+    T('ก1 ตารางคำสั่งของโลกมนุษย์: เช็กอินรายวันและร้านหยกเซียนเป็นชนิดใช้ได้ทุกโลก วงล้อโชคชะตาและทีมของผู้ฝึกตนยังปิด คำสั่งที่ปิดทุกตัวมีชื่อพูด ไม่มีคำสั่งที่ยังไม่จัดชนิด', b.ck === 'ok' && b.pm === 'ok' && b.wh === 'x' && b.pt === 'x' && J(b.lb) === J([false, false, true, true]) && b.unk.length === 0 && b.nolab.length === 0 && J(b.keys) === J(['checkin', 'prem126', 'wheel']) && b.v >= 208, b);
     const nw = await Q(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r208'),o=NEWS.find(x=>x&&x.gd==='r207');const mx=Math.max(...NEWS.map(x=>x.id));const A9=window.__MW.sys.act;const all=(n?[n.h].concat(n.b):[]).concat(A9.G7);return {id:n?n.id:0,mx,o:o?o.id:0,b:n?n.b.length:0,g:typeof (window.__GOPEN&&window.__GOPEN.r208),g7:A9.G7.filter(t=>/เช็กอินรายวัน กด J และร้านหยกเซียน กด F7 เป็นของบัญชี ใช้ได้ทุกโลก/.test(t)).length,bad:all.some(t=>/undefined|NaN|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/.test(t)),rule:!!window.__MW.G.find(r=>r.id==='a_news8')}})()`);
-    T('ก2 ข่าว F5 ของรอบ 208 เป็นข่าวล่าสุดของทั้งเกม (เลขมากที่สุด) อยู่หลังข่าวรอบ 207 ทันที มีคู่มือ U ให้เปิด คู่มือร่างคนธรรมดามีบรรทัดของบัญชี ไม่มีคำต้องห้าม มีกฎตรวจข่าว', nw.id === nw.mx && nw.o === nw.id - 1 && nw.b === 5 && nw.g === 'function' && nw.g7 === 1 && !nw.bad && nw.rule, nw);
+    T('ก2 ข่าว F5 ของรอบ 208 ยังอยู่ (รอบ 209: ข่าวรอบ 209 มาต่อท้าย ข่าวรอบ 208 จึงไม่ใช่ข่าวล่าสุดแล้ว) อยู่หลังข่าวรอบ 207 ทันที มีคู่มือ U ให้เปิด คู่มือร่างคนธรรมดามีบรรทัดของบัญชี ไม่มีคำต้องห้าม มีกฎตรวจข่าว', nw.id > 0 && nw.id <= nw.mx && nw.o === nw.id - 1 && nw.b === 5 && nw.g === 'function' && nw.g7 === 1 && !nw.bad && nw.rule, nw);
     T('ก3 ตัวตรวจเบื้องหลัง (CHK) ว่าง', (await chk(G)).length === 0, await chk(G));
     T('ก4 ตัวตรวจตอนเริ่มของทั้งเกมว่าง', (await dgh(G)).length === 0, await dgh(G));
   }
@@ -82,8 +82,8 @@ const J = JSON.stringify;
     T('ข10 ปิดเมนูแผนที่แล้วกด F7 ร้านหยกเซียนเปิด กด Esc ปิดร้าน กลับมาเดินได้', shopOpen && m.mode === 'play', [shopOpen, m.mode]);
     // ปุ่มของโลกผู้ฝึกตนที่ยังปิด
     const cl = [];
-    for (const [k, nm] of [['KeyY', 'วงล้อโชคชะตา'], ['KeyS', 'วิชาและทักษะ'], ['KeyZ', 'การนั่งสมาธิ'], ['KeyX', 'การขี่กระบี่เหาะ']]) { await G.play(); const t1 = await G.mark(); await key(G, k, 160); const s1 = await st(G), y1 = await says(G, t1); cl.push([k, s1.mode === 'play' && y1.length === 1 && y1[0].indexOf(nm) === 0 && /ใช้ในโลกปัจจุบันไม่ได้$|เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาในโลกปัจจุบันไม่มีสิ่งนี้/.test(y1[0]), y1]) }
-    T('ข11 วงล้อโชคชะตา ทักษะ นั่งสมาธิ และการเหาะ ยังใช้ในโลกปัจจุบันไม่ได้ตามเดิม เกมบอกชื่อสิ่งที่กดและบอกว่าใช้ในโลกนี้ไม่ได้', cl.every(x => x[1]), cl);
+    for (const [k, nm] of [['KeyY', 'วงล้อโชคชะตา'], ['KeyS', 'วิชาและทักษะ'], ['KeyZ', 'การนั่งสมาธิ'], ['KeyX', 'การขี่กระบี่เหาะ']]) { await G.play(); const t1 = await G.mark(); await key(G, k, 160); const s1 = await st(G), y1 = await says(G, t1); cl.push([k, k === 'KeyS' ? (s1.mode === 'menu' && s1.t === 'ทักษะชีวิตและสมรรถภาพ') : (s1.mode === 'play' && y1.length === 0), y1, s1.mode, nm]) }
+    T('ข11 วงล้อโชคชะตา นั่งสมาธิ และการเหาะ ยังใช้ในโลกปัจจุบันไม่ได้ตามเดิม (รอบ 209 ผู้บงการสั่ง: กดแล้วเงียบ ไม่มีเสียงพูด ไม่เปิดเมนู) ปุ่ม S ในโลกปัจจุบันเปิดเมนู ทักษะชีวิตและสมรรถภาพ แทนวิชาของผู้ฝึกตน', cl.every(x => x[1]), cl);
     // กระเป๋าของร่าง: ของที่เช็กอินได้ไม่อยู่ในกระเป๋าใบนี้ และเกมพูดจำนวนรายการครั้งเดียว
     await G.play(); t0 = await G.mark(); await key(G, 'i', 400); sy = await says(G, t0); m = await st(G);
     T('ข12 กด I: กระเป๋าของร่างคนธรรมดามีของของโลกนี้ 3 รายการเท่าเดิม เกมพูดจำนวนรายการครั้งเดียว (บั๊ก B208-01 เดิมพูดซ้ำสองครั้ง)', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน' && J(m.items) === J(['เงินสด 1,000 บาท', 'โทรศัพท์มือถือ 1 เครื่อง', 'กระเป๋าสตางค์ 1 ใบ']) && sy.length === 1 && sy[0] === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน 3 รายการ เงินสด 1,000 บาท', [m.t, m.items, sy]);
@@ -123,9 +123,9 @@ const J = JSON.stringify;
     t0 = await G2.mark(); await key(G2, 'F7', 600); let m = await st(G2);
     T('ง4 กด F7 บนดาวเหรินเจียน: ร้านหยกเซียนเปิดได้', m.mode === 'menu' && /^ร้านหยกเซียน /.test(m.t || ''), [m.mode, m.t]);
     await G2.play(); t0 = await G2.mark(); await key(G2, 'y', 300); sy = await says(G2, t0); m = await st(G2);
-    T('ง5 วงล้อโชคชะตายังใช้บนดาวเหรินเจียนไม่ได้ เกมพูดว่า บนดาวเหรินเจียน (ไม่ใช่ ในดาว)', m.mode === 'play' && sy.length === 1 && /^วงล้อโชคชะตา เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาบนดาวเหรินเจียนไม่มีสิ่งนี้/.test(sy[0]) && !/ในดาวเหรินเจียน/.test(sy[0]), sy);
-    t0 = await G2.mark(); await key(G2, 'y', 300); sy = await says(G2, t0);
-    T('ง6 กดวงล้อซ้ำภายใน 1 นาที เกมพูดสั้นว่า วงล้อโชคชะตา ใช้บนดาวเหรินเจียนไม่ได้', sy.length === 1 && sy[0] === 'วงล้อโชคชะตา ใช้บนดาวเหรินเจียนไม่ได้', sy);
+    T('ง5 วงล้อโชคชะตายังใช้บนดาวเหรินเจียนไม่ได้ (รอบ 209 ผู้บงการสั่ง: กดแล้วเงียบ ไม่มีเสียงพูด ไม่เปิดเมนู)', m.mode === 'play' && sy.length === 0, [m.mode, sy]);
+    t0 = await G2.mark(); await key(G2, 'y', 300); sy = await says(G2, t0); m = await st(G2);
+    T('ง6 กดวงล้อซ้ำ ยังเงียบและไม่เปิดเมนูเหมือนเดิม', m.mode === 'play' && sy.length === 0, [m.mode, sy]);
     await G2.play(); t0 = await G2.mark(); await key(G2, 'i', 400); sy = await says(G2, t0); m = await st(G2);
     T('ง7 กด I บนดาวเหรินเจียน: กระเป๋าของร่างมีเฉพาะของของดาว เกมพูดจำนวนรายการครั้งเดียว', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน' && Array.isArray(m.items) && m.items[0] === 'เงิน 345 อีแปะ' && sy.some(t => t.indexOf('กระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน ' + m.items.length + ' รายการ เงิน 345 อีแปะ') === 0 && (t.match(/ รายการ /g) || []).length === 1), [m.t, m.items, sy]);
     await G2.play();

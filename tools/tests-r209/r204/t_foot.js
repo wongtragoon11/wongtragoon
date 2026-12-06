@@ -75,10 +75,10 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   T('ข9 พื้นในนคร 8 แบบใช้ชุดเสียงเท้าและความดังตามตารางรอบ 204 ไม่มีพื้นไหนใช้เสียงเท้าสั้นและดังเกินของชุดเดิม', Object.keys(CITY).every(k => FS[k] && FS[k].set === CITY[k][0] && FS[k].g === CITY[k][1]) && !Object.keys(FS).some(k => FS[k].set === 'pier77' || FS[k].set === 'hall77'), Object.keys(FS).filter(k => /77$/.test(FS[k].set)).map(k => k + ':' + FS[k].set + ':' + FS[k].g));
   const eff = {}; Object.keys(FS).forEach(k => { if (meds[FS[k].set] > -90 && FS[k].g > 0) eff[k] = Math.round((meds[FS[k].set] + 20 * Math.log10(FS[k].g)) * 10) / 10 });
   const ea = Object.values(eff).sort((x, y) => x - y), ec = ea[Math.floor(ea.length / 2)], eout = Object.keys(eff).filter(k => Math.abs(eff[k] - ec) > 3.5);
-  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 63 พื้น (รอบ 206 เพิ่มพื้นของโลกปัจจุบัน 7 แบบ)', eout.length === 0 && Object.keys(eff).length === 63, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
+  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 64 พื้น (รอบ 206 เพิ่มพื้นของโลกปัจจุบัน 7 แบบ รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ 1 แบบ)', eout.length === 0 && Object.keys(eff).length === 64, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
   for (let r = 0; r < 12; r++) { await A.ev(WANTALL); await sleep(400); if (await A.ev(`Object.keys(window.__AUDIO.FT).every(k=>window.__AUDIO.FT[k].every(n=>window.__AUDIO.KN.buf[n]))`)) break }/* รอบ 206: ไฟล์ที่ไม่ใช่ชุดถอดรหัสล่วงหน้า (เช่นเสียงเท้าโลกปัจจุบัน) ถูกคืนหน่วยความจำได้ระหว่างทาง ขอถอดซ้ำก่อนวัด */
   const lv = await A.ev('(()=>{const Q=window.__FT204;if(!Q||!Q.lvScan)return null;const n=Q.lvScan(999);return{n,meas:Object.keys(Q.lv).length,bad:Q.lvBad(),eff:Object.keys(Q.lvEff()).length}})()');
-  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 63, lv);
+  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 64, lv);/* รอบ 209: 64 พื้น */
 
   // ---------- ค. เดินจริงบนทุกพื้น ----------
   const SP = await A.ev(SPOTS);

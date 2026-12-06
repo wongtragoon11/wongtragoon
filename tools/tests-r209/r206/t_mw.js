@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const SRC = process.env.MW_SRC || path.join(__dirname, '..', '..', '..', 'src', 'modern');
-const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js'];
+const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js'];/* รอบ 209: เพิ่ม 3 ระบบของชีวิตในเมือง */
 const DEVX = ";try{if(localStorage.getItem('__t_dev')==='1'){GMV.acct=()=>true;DA.t=0}}catch(e){}";
 const X0 = 12000, Y0 = 40000, ARR = [X0 + 300, Y0 + 326], VP = [311, 305], VB = [311, 306];
 const J = JSON.stringify;
@@ -45,9 +45,9 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     const srcs = ORDER.map(f => fs.readFileSync(path.join(SRC, f), 'utf8'));
     let at = 0, okSrc = true; srcs.forEach(t => { const k = html.indexOf(t, at); if (k < 0) okSrc = false; else at = k + t.length });
-    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 11 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ', okSrc && srcs.length === 11, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
+    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 14 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ', okSrc && srcs.length === 14, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
     const r = await Q(`(()=>{const M=window.__MW;return {sys:Object.keys(M.sys).sort(),need:M.NEED.slice().sort(),err:M.err,E:M.E,started:!!M.started,ticks:M.ticks,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),rules:M.G.length,OPEN:M.OPEN}})()`);
-    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 11 ระบบ ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 11 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
+    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 14 ระบบ ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 14 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
     T('ก3 (รอบ 208) โลกปัจจุบันเปิดให้ผู้เล่นทุกคน และมีกฎในทะเบียนตัวกันไม่น้อยกว่า 40 ข้อ', r.OPEN === true && r.rules >= 40, [r.OPEN, r.rules]);
     const z = await Q("(()=>{const z=Z.find(q=>q.id==='mw1');return z?{r:z.r,safe:z.safe,mw:z.mw,n:z.n,cnt:Z.filter(q=>q.id==='mw1').length}:null})()");
     T('ก4 เขตหมู่บ้านรื่นรมย์ 601 x 601 ช่อง พิกัดบวก เขตปลอดภัย มีเขตเดียว', !!z && z.r[2] - z.r[0] === 600 && z.r[3] - z.r[1] === 600 && z.r.every(v => v >= 0) && z.safe === 1 && z.mw === 1 && z.cnt === 1, z);
@@ -66,7 +66,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     T('ก11 ตัวตรวจเบื้องหลัง (CHK) ว่าง', (await G.chk()).length === 0, await G.chk());
     T('ก12 ตัวตรวจตอนเริ่มของทั้งเกมว่าง', (await G.dgh()).length === 0, await G.dgh());
     const fsu = await Q(`(()=>{const U=window.__AUDIO,N=window.__SURF.SURFN,A=window.__MW.sys.audio;return Object.keys(A.FS).map(k=>[k,U.FSURF[k]&&U.FSURF[k].set,N[k],(U.FT[A.FS[k]]||[]).length])})()`);
-    T('ก13 พื้น 7 แบบมีชุดเสียงเท้า (ชุดแผ่นหิน 3 ไฟล์ ชุดอื่น 8 ไฟล์) และมีชื่อที่เกมบอกตอนเปลี่ยนพื้น', fsu.length === 7 && fsu.every(x => /^mw(conc|grass|gravel|stone|tile)$/.test(x[1]) && typeof x[2] === 'string' && x[2].length > 2 && x[3] === (x[1] === 'mwstone' ? 3 : 8)), fsu);
+    T('ก13 พื้น 8 แบบ (รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ) มีชุดเสียงเท้า (ชุดแผ่นหิน 3 ไฟล์ ชุดอื่น 8 ไฟล์) และมีชื่อที่เกมบอกตอนเปลี่ยนพื้น', fsu.length === 8 && fsu.every(x => /^mw(conc|grass|gravel|stone|tile)$/.test(x[1]) && typeof x[2] === 'string' && x[2].length > 2 && x[3] === (x[1] === 'mwstone' ? 3 : 8)), fsu);
   }
 
   // ---------- ข. ประตูมิติในหมู่บ้าน (บัญชีที่ได้รับอนุญาต) ----------
@@ -173,7 +173,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const ov = await Q(`(()=>{const f=CHK.find(g=>/ผู้เล่นยืนทับ/.test(String(g)));if(!f)return 'ไม่พบตัวตรวจยืนทับ';const x0=S.x,y0=S.y,out=[];
       try{W.filter(w=>w.z==='mw1'&&w.npc).forEach(w=>{S.x=w.x;S.y=w.y;out.push([w.npc,f().filter(s=>/ยืนทับ/.test(s)).length])});
         const g=W.find(w=>w.z==='v'&&w.npc==='mwgv');S.x=g.x;S.y=g.y;out.push(['mwgv',f().filter(s=>/ยืนทับ/.test(s)).length])}finally{S.x=x0;S.y=y0}return out})()`);
-    T('ค20 ยืนบนจุดที่เดินผ่านได้ (ประตูมิติกลับ ป้ายแผนที่ย่าน ป้ายขายที่ดิน) ตัวตรวจเบื้องหลังไม่ฟ้องว่ายืนทับ ส่วนยืนทับประตูมิติในหมู่บ้านซึ่งขวางทางยังฟ้องเหมือนเดิม', J(ov) === J([['mwgc', 0], ['mwsign', 0], ['mwlot', 0], ['mwgv', 1]]), ov);
+    T('ค20 ยืนบนจุดที่เดินผ่านได้ (ประตูมิติกลับ ป้ายแผนที่ย่าน ป้ายขายที่ดิน) ตัวตรวจเบื้องหลังไม่ฟ้องว่ายืนทับ ส่วนยืนทับประตูมิติในหมู่บ้านซึ่งขวางทางยังฟ้องเหมือนเดิม', ov.length >= 4 && ov.slice(0, 3).map(x => x[0]).join() === 'mwgc,mwsign,mwlot' && ov.slice(0, -1).every(x => x[1] === 0) && J(ov[ov.length - 1]) === J(['mwgv', 1]), ov);/* รอบ 209: จุดของร้าน งาน และการออกกำลังกายเป็นจุดที่เดินผ่านได้เหมือนกัน ทุกจุดต้องไม่ถูกฟ้อง */
     // ยืนบนทางม้าลายแล้วก้าวข้างไปชนเกาะกลางถนน (บทเรียนรอบ 206: เดิมบอกให้ไปหาทางม้าลายที่ใกล้ที่สุด ทั้งที่ยืนบนทางม้าลายอยู่แล้ว)
     await tpL(G, 297, 297, 6); await sleep(250); { const t2 = await G.mark(); await key(G, 'ArrowUp', 400); const s2 = (await says(G, t2)).filter(s => /^ชน/.test(s)); const p2 = await pos(G);
       T('ค21 ยืนบนทางม้าลายแล้วก้าวไปชนเกาะกลางถนน เกมบอกว่ายืนบนทางม้าลายอยู่แล้ว ให้เดินตรงตามทางม้าลาย ไม่ขยับ', J(s2) === J(['ชนขอบเกาะกลางถนน เจ้ายืนอยู่บนทางม้าลายแล้ว เดินตรงขึ้นเหนือหรือลงใต้ตามทางม้าลายเพื่อข้ามถนน']) && p2[0] === X0 + 297 && p2[1] === Y0 + 297, [s2, p2]) }
@@ -192,18 +192,18 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
       T('ง เดินอัตโนมัติไป ' + nm + ' ถึงจริง ไม่ชนอะไร ไม่หยุดกลางทาง', !w.err && w.fin && d >= 0 && (npc ? d <= 2 : d < 1) && w.bump === 0 && !w.sy.some(t => /^หยุด|^ชน|ทางแคบ/.test(t)) && w.sy.some(t => /^ถึง/.test(t)), [nm, w.err, w.fin, d, w.bump, (w.sy || []).filter(t => /หยุด|ชน|ถึง/.test(t)).slice(0, 4)]);
       if (chk === 'sign') {
         const t0 = await G.mark(); await key(G, 'Enter', 400); const s = await st(G); await key(G, 'ArrowDown', 200); await key(G, 'ArrowDown', 200); const t1 = await G.mark(); await key(G, 'Enter', 400); const sy = await says(G, t1); await G.play();
-        T('ง1 กด Enter ที่ป้ายแผนที่ย่าน เปิดรายการ 7 บรรทัด เลือกบรรทัดที่ 3 ได้ยินจำนวนบ้าน (บ้านเดี่ยว 168 หลัง ทาวน์เฮาส์ 92 ห้อง)', s.mode === 'menu' && s.t === 'ป้ายแผนที่ย่านรื่นรมย์' && s.items.length === 7 && sy.some(t => /บ้านเดี่ยว 168 หลัง ทาวน์เฮาส์ 92 ห้อง/.test(t)) && /^ตอนนี้เวลา/.test(s.items[6]), [s, sy]);
+        T('ง1 กด Enter ที่ป้ายแผนที่ย่าน เปิดรายการ 8 บรรทัด (รอบ 209 เพิ่มบรรทัดร้านสะดวกซื้อและงาน) เลือกบรรทัดที่ 3 ได้ยินจำนวนบ้าน (บ้านเดี่ยว 168 หลัง ทาวน์เฮาส์ 92 ห้อง)', s.mode === 'menu' && s.t === 'ป้ายแผนที่ย่านรื่นรมย์' && s.items.length === 8 && /ร้านสะดวกซื้อขายน้ำ/.test(s.items[4]) && sy.some(t => /บ้านเดี่ยว 168 หลัง ทาวน์เฮาส์ 92 ห้อง/.test(t)) && /^ตอนนี้เวลา/.test(s.items[7]), [s, sy]);
       } else if (chk === 'lot') {
         const t0 = await G.mark(); await key(G, 'Enter', 400); const sy = await says(G, t0); await G.play();
-        T('ง3 กด Enter ที่ป้ายประกาศขายที่ดิน ได้ยินเนื้อที่ 51 ไร่ 48 ตารางวา', sy.some(t => /^ป้ายประกาศขายที่ดินว่าง เนื้อที่ประมาณ 51 ไร่ 48 ตารางวา ติดถนนเลียบเมือง/.test(t)), sy);
+        T('ง3 กด Enter ที่ป้ายประกาศขายที่ดิน ได้ยินเนื้อที่ 50 ไร่ 16 ตารางวา (รอบ 209: ร้านสะดวกซื้อใช้ที่ดินไปส่วนหนึ่ง)', sy.some(t => /^ป้ายประกาศขายที่ดินว่าง เนื้อที่ประมาณ 50 ไร่ 16 ตารางวา ติดถนนเลียบเมือง/.test(t)), sy);
       }
     }
     const vw = await Q(`(()=>{const W0=window.__MW.sys.world,out=[];W0.PT.forEach(w=>{const g=W0.loc(w.x,w.y),P=W0.path(W0.ARR[0],W0.ARR[1],g[0],g[1]);if(!P){out.push(w.n+' ไม่มีทาง');return}let x=W0.X0+W0.ARR[0],y=W0.Y0+W0.ARR[1];for(const d of P){const b=W0.blk(x+DX[d],y+DY[d],x,y);if(b){out.push(w.n+' ชน '+b);return}x+=DX[d];y+=DY[d]}if(x!==w.x||y!==w.y)out.push(w.n+' ไม่ถึง')});return {n:W0.PT.length,out}})()`);
-    T('ง4 ทุกที่หมาย (' + vw.n + ' จุด) มีเส้นทางจากจุดมาถึง เดินตามเส้นทางทีละก้าวผ่านตัวตรวจการชนได้ทุกก้าว ถึงปลายทางพอดี', vw.n === 16 && vw.out.length === 0, vw);
+    T('ง4 ทุกที่หมาย (' + vw.n + ' จุด) มีเส้นทางจากจุดมาถึง เดินตามเส้นทางทีละก้าวผ่านตัวตรวจการชนได้ทุกก้าว ถึงปลายทางพอดี', vw.n === 32 && vw.out.length === 0, vw);/* รอบ 209: ที่หมาย 32 จุด (เพิ่มร้านสะดวกซื้อ งาน และการออกกำลังกาย 16 จุด) */
     // เส้นทางเดินอัตโนมัติไม่เหยียบช่องทางรถของถนนเลียบเมือง (บทเรียนรอบ 206: เดิมตัดมุมลงช่องทางรถข้างทางม้าลาย ผู้เล่นได้ยิน เหยียบถนนคอนกรีต กลางทางข้าม)
     const lv = await Q(`(()=>{const W0=window.__MW.sys.world,N=W0.N,out=[];let n=0;const ST=[[W0.ARR[0],W0.ARR[1],'จุดมาถึง'],[300,282,'ประตูหมู่บ้าน'],[150,455,'กลางสวน'],[455,420,'ที่ดินว่าง'],[60,104,'ซอย 2']];
       ST.forEach(([l,t,nm])=>W0.PT.forEach(w=>{const g=W0.loc(w.x,w.y),P=W0.path(l,t,g[0],g[1]);n++;if(!P){out.push(nm+' ไป '+w.n+' ไม่มีทาง');return}let x=l,y=t,k=0;for(const d of P){x+=DX[d];y+=DY[d];if(W0.lane(y*N+x))k++}if(k)out.push(nm+' ไป '+w.n+' เหยียบช่องทางรถ '+k+' ก้าว')}));return {n,out}})()`);
-    T('ง5 เส้นทางเดินอัตโนมัติจากจุดมาถึง ประตูหมู่บ้าน กลางสวน ที่ดินว่าง และในซอย ไปทุกที่หมาย ไม่เหยียบช่องทางรถของถนนเลียบเมือง ข้ามถนนบนทางม้าลายเท่านั้น', lv.n === 80 && lv.out.length === 0, lv);
+    T('ง5 เส้นทางเดินอัตโนมัติจากจุดมาถึง ประตูหมู่บ้าน กลางสวน ที่ดินว่าง และในซอย ไปทุกที่หมาย ไม่เหยียบช่องทางรถของถนนเลียบเมือง ข้ามถนนบนทางม้าลายเท่านั้น', lv.n === 160 && lv.out.length === 0, lv);/* รอบ 209: 5 จุดเริ่ม คูณ 32 ที่หมาย */
   }
 
   // ---------- จ. นาฬิกา ----------
@@ -226,12 +226,12 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     await tpL(G, 300, 326, 0); await G.ev("(()=>{S.slots[0]=S.slots[0]||S.known.find(k=>SK[k]&&!SK[k].passive)||null;return 1})()");
     let t0 = await G.mark(); await key(G, 'x', 400); let sy = await says(G, t0), fl = await Q('!!S.fl');
-    T('ฉ1 กด X ขี่กระบี่ ได้ยินว่าการขี่กระบี่เหาะเป็นของโลกผู้ฝึกตน ร่างคนธรรมดาไม่มี ยังอยู่บนพื้น', sy.some(t => /^การขี่กระบี่เหาะ เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาในโลกปัจจุบันไม่มีสิ่งนี้/.test(t)) && fl === false, [sy, fl]);
+    T('ฉ1 กด X ขี่กระบี่ ร่างคนธรรมดาไม่มี ยังอยู่บนพื้น (รอบ 209 ผู้บงการสั่ง: ปุ่มที่ปิดกดแล้วเงียบ ไม่มีเสียงพูด)', sy.length === 0 && fl === false, [sy, fl]);
     { const d = await Q("(()=>{const n0=window.__SAYS.length;A.fly();return [window.__SAYS.slice(n0).map(x=>x[1]),!!S.fl]})()"); T('ฉ1.1 เรียกคำสั่งเหาะตรงๆ (ไม่ผ่านปุ่ม) ฟังก์ชันต้นฉบับก็กั้น', d[0].some(t => t === 'ร่างคนธรรมดาในโลกปัจจุบันเหาะไม่ได้ ขี่กระบี่ไม่ได้ ต้องเดินเท้า') && d[1] === false, d) }
     t0 = await G.mark(); await key(G, 'z', 400); sy = await says(G, t0);
-    T('ฉ2 กด Z นั่งสมาธิ ได้ยินว่าใช้ในโลกนี้ไม่ได้ ไม่ได้นั่ง', sy.some(t => /^การนั่งสมาธิ (เป็นของโลกผู้ฝึกตน|ใช้ในโลกปัจจุบันไม่ได้)/.test(t)) && (await Q('S.med')) === false, sy);
+    T('ฉ2 กด Z นั่งสมาธิ ไม่ได้นั่ง (รอบ 209: กดแล้วเงียบ)', sy.length === 0 && (await Q('S.med')) === false, sy);
     t0 = await G.mark(); await key(G, '1', 400); sy = await says(G, t0);
-    T('ฉ3 กดเลข 1 ใช้วิชา ได้ยินว่าวิชาเป็นของโลกผู้ฝึกตน', sy.some(t => /^วิชา (เป็นของโลกผู้ฝึกตน|ใช้ในโลกปัจจุบันไม่ได้)/.test(t)), sy);
+    T('ฉ3 กดเลข 1 ใช้วิชา ไม่มีอะไรเกิดขึ้น (รอบ 209: กดแล้วเงียบ)', sy.length === 0 && (await Q("mode")) === 'play', sy);
     { const d = await Q("(()=>{const n0=window.__SAYS.length;const r=useSlot(0);return [window.__SAYS.slice(n0).map(x=>x[1]),r]})()"); T('ฉ3.1 เรียกใช้วิชาตรงๆ (ไม่ผ่านปุ่ม) ฟังก์ชันต้นฉบับก็กั้น', d[0].some(t => t === 'ร่างคนธรรมดาในโลกปัจจุบันไม่มีวิชา') && !d[1], d) }
     const sf = await Q('[safeAt9(S.x,S.y),canFly(),window.__MW.sys.char.C.st]');
     T('ฉ4 ทั้งโลกเป็นเขตปลอดภัย ตัวคิดเหาะบอกว่าเหาะไม่ได้', sf[0] === true && sf[1] === false, sf);
@@ -260,7 +260,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     await tpL(G, 150, 108, 2); await sleep(600); await G.ev('(save(),1)'); await sleep(1500); const mw0 = await MWS(G); await G.reload(); wrap(G); await setup(G); await sleep(3000);
     const p = await pos(G), mw1 = await MWS(G), sy = await G.ev("window.__SAYS.map(x=>x[1]).filter(t=>/กลับมาที่เดิม/.test(t))");
-    T('ซ1 โหลดหน้าใหม่ กลับมาที่เดิมในโลกปัจจุบัน ข้อมูลโลกปัจจุบันในเซฟอยู่ครบ', p[0] === X0 + 150 && p[1] === Y0 + 108 && p[2] === 'mw1' && J(mw1) === J(mw0) && sy.some(t => /หมู่บ้านรื่นรมย์ โลกปัจจุบัน/.test(t)), [p, mw0, mw1, sy]);
+    T('ซ1 โหลดหน้าใหม่ กลับมาที่เดิมในโลกปัจจุบัน ข้อมูลโลกปัจจุบันในเซฟอยู่ครบ (รอบ 209: ค่าของร่างกายและเวลาคิดค่าล่าสุดเปลี่ยนเองตามเวลาจริง เทียบแบบมีช่วง ช่องอื่นเท่ากันพอดี)', p[0] === X0 + 150 && p[1] === Y0 + 108 && p[2] === 'mw1' && !!mw1 && Object.keys(mw0).length === Object.keys(mw1).length && Object.keys(mw0).every(k => ['hun', 'thi', 'ene', 'nt'].includes(k) ? (Number.isFinite(mw1[k]) && (k === 'nt' ? mw1[k] >= mw0[k] && mw1[k] - mw0[k] < 600000 : Math.abs(mw1[k] - mw0[k]) <= 5)) : J(mw1[k]) === J(mw0[k])) && sy.some(t => /หมู่บ้านรื่นรมย์ โลกปัจจุบัน/.test(t)), [p, mw0, mw1, sy]);
     T('ซ2 หลังโหลดใหม่ ตัวตรวจเบื้องหลังว่าง ไม่มีข้อผิดพลาดของโลกปัจจุบัน', (await G.chk()).length === 0 && (await Q('window.__MW.err')) === 0, [await G.chk(), await Q('window.__MW.E')]);
     // รีเฟรชทันทีหลังก้าวผ่านประตูมิติ (ไม่รอเกมบันทึกรอบถัดไป): การมาถึงเป็นธุรกรรมใหญ่ บันทึกทันที
     await G.ev(`(tele(${VB[0]},${VB[1]},'t'),S.f=0,mode='play',mn=null,1)`); await sleep(400); const v0 = (await MWS(G)).visits;
@@ -339,8 +339,9 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     // กฎที่มีช่วงรอ (เช่น ข่าว 2 วินาที คู่มือ 5 วินาที) ตรวจครั้งแรกจำเวลาที่เริ่มผิด จึงเลื่อนเวลานั้นไปอดีตก่อนตรวจครั้งที่สอง (เท่ากับรอครบช่วงแล้ว)
     const RUN = (inj, re) => Q(`(()=>{const M=window.__MW;M.G.forEach(r=>{r.bad=0});${inj};M.chk();M.G.forEach(r=>{if(r.bad)r.bad=1});const a=M.chk().filter(x=>${re}.test(x));const fx=[];(window.__R5FXH||[]).forEach(f=>{try{f(fx)}catch(e){}});const b=M.chk().filter(x=>${re}.test(x));return {a,b,fx:fx.filter(x=>/^mw206/.test(x[0])).map(x=>x[0])}})()`);
     const cases = [
-      ['พื้นของโลกปัจจุบันหาย', "delete window.__AUDIO.FSURF.mwr", '/พื้น 7 แบบ/'],
-      ['ความดังของพื้นถูกแก้', "window.__AUDIO.FSURF.mwg.g=1.6", '/พื้น 7 แบบ/'],
+      ['พื้นของโลกปัจจุบันหาย', "delete window.__AUDIO.FSURF.mwr", '/พื้น 8 แบบ/'],
+      ['ความดังของพื้นถูกแก้', "window.__AUDIO.FSURF.mwg.g=1.6", '/พื้น 8 แบบ/'],
+      ['พื้นในร้านสะดวกซื้อหาย (รอบ 209)', "delete window.__AUDIO.FSURF.mwf", '/พื้น 8 แบบ/'],
       ['ชุดเสียงเท้าคอนกรีตถูกแทนด้วยเสียงเท้าชุดเดิมของเกม', "const U=window.__AUDIO,k=Object.keys(U.FT).find(k=>!/^mw/.test(k)&&U.FT[k].length);U.FT.mwconc=U.FT[k].slice()", '/ชุดเสียงเท้าของโลกปัจจุบัน/'],
       ['ปุ่ม Shift เท่ากับ หลุด', "delete KEYS['S+Equal']", '/ปุ่ม Shift เท่ากับ/'],
       ['ปุ่มนาฬิกาบนแผงปุ่มสัมผัสหาย', "document.querySelector('#pad [data-code=\"S+Equal\"]').remove()", '/แผงปุ่มสัมผัสมีปุ่มนาฬิกา/'],
