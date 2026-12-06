@@ -7,16 +7,26 @@
    กฎของทะเบียนตัวกัน MW.rule(รหัส,คำอธิบาย,ตัวตรวจ,ตัวซ่อม,{s:ข้อมูลคงที่ ตรวจเฉพาะตอนเริ่ม,g:ช่วงรอก่อนฟ้องและก่อนซ่อม หน่วยมิลลิวินาที,sys:ระบบเจ้าของ})
      ตัวซ่อมทำงานเมื่อผิดต่อเนื่องนานเกินช่วงรอ (ให้ระบบปกติแก้เองก่อน ไม่แย่งงาน) กฎที่ซ่อมแล้วอาจทำของผู้เล่นหาย ไม่มีตัวซ่อม ฟ้องอย่างเดียว
    รอบ 207: ระบบที่ 11 ร่างคนธรรมดาในโลกมนุษย์ (body ไฟล์ systems/bodySystem.js) ดูแลโลกมนุษย์ทั้ง 2 ใบ (โลกปัจจุบัน และดาวเหรินเจียน)
-   รอบ 208: เลขรุ่นของบล็อก (MW.v) เป็น 208 และเปิดโลกปัจจุบันให้ผู้เล่นทุกคน (MW.OPEN จริง) ===== */
+   รอบ 208: เลขรุ่นของบล็อก (MW.v) เป็น 208 และเปิดโลกปัจจุบันให้ผู้เล่นทุกคน (MW.OPEN จริง)
+   รอบ 209: ชีวิตในเมือง ระบบที่ 12 ถึง 14 (life ชีวิตประจำวันและร่างกาย shop ร้านสะดวกซื้อ job งานในเมือง) เลขรุ่นของบล็อกเป็น 209 ===== */
 try{(()=>{
- const NEED=['engine','state','world','time','char','house','econ','act','audio','db','body'];
- const TH={engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์'};
- const MW=window.__MW={v:208,ph:1,OPEN:true,/* รอบ 208: ผู้บงการสั่ง 6 ธ.ค. 2569 เปิดโลกปัจจุบันให้ผู้เล่นทุกคนเข้าได้ */sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
+ const NEED=['engine','state','world','time','char','house','econ','act','audio','db','body','life','shop','job'];
+ const TH={engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์',life:'ชีวิตประจำวันและร่างกาย',shop:'ร้านสะดวกซื้อ',job:'งานในเมือง'};
+ const MW=window.__MW={v:209,ph:2,OPEN:true,/* รอบ 208: ผู้บงการสั่ง 6 ธ.ค. 2569 เปิดโลกปัจจุบันให้ผู้เล่นทุกคนเข้าได้ */sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
  const LT={};
  /* ฟ้องข้อผิดพลาดพร้อมชื่อระบบ บันทึกบั๊กไม่ถี่กว่าเรื่องละ 30 วินาที */
  MW.er=(s,w,e)=>{try{const k=String(s)+'|'+String(w),m=String((e&&e.message)||e||'');MW.err++;MW.E[s]=(MW.E[s]||0)+1;MW.last=(TH[s]||s)+': '+w+' '+m;const n=Date.now();if(n-(LT[k]||0)>30000){LT[k]=n;try{bugLog('รอบ 206','โลกปัจจุบัน ระบบ'+(TH[s]||s)+' '+w+' '+m)}catch(x){}}}catch(x){}};
  MW.note=t=>{try{MW.log.push([Date.now(),String(t)]);if(MW.log.length>60)MW.log.splice(0,MW.log.length-60)}catch(e){}};
  MW.zone=(x,y)=>{try{const z=zoneAt(x,y);return z&&z.mw?z:null}catch(e){return null}};
+ /* รอบ 209: ตัวพูดข้อความของชีวิตในเมือง กันสองเรื่อง (1) ข้อความที่มีค่าเสียไม่ถูกพูดออกไป และฟ้อง (2) ข้อความที่ขึ้นต้นตรงรูปแบบที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบของโลกผู้ฝึกตน (เช่น ขึ้นต้นด้วย กิน ดื่ม) เติมคำว่า เจ้า นำหน้า */
+ const TBAD=/undefined|NaN|\[object|\bnull\b/;MW.tellN=0;MW.tellBad=0;
+ MW.tell=(t,sys)=>{try{t=String(t==null?'':t).trim();if(!t)return false;if(TBAD.test(t)){MW.tellBad++;MW.er('engine','ข้อความเสีย '+t.slice(0,40));return false}const A9=MW.sys.act;if(A9&&A9.SAYRX&&A9.SAYRX.test(t))t='เจ้า'+t;MW.tellN++;say(t,sys);return true}catch(e){MW.er('engine','พูดข้อความ',e);return false}};
+ /* ลงทะเบียนจุดที่กด Enter ได้ของระบบชีวิตในเมือง: ตัวรับ ข้อความบอกว่า Enter ทำอะไร คืนจำนวนที่ต้องซ่อม (ตัวซ่อมเรียกซ้ำได้) */
+ MW.npcPut=(H,D)=>{let f=0;try{Object.keys(H).forEach(t=>{if(NPC7[t]!==H[t]){NPC7[t]=H[t];f++}if(NPCDO[t]!==D[t]){NPCDO[t]=D[t];f++}if(VD['npc_'+t]!==.4){VD['npc_'+t]=.4;f++}})}catch(e){MW.er('engine','ลงทะเบียนจุดโต้ตอบ',e)}return f};
+ /* ข้อความที่เมนูของเกมพูดเอง (หัวเมนูและรายการ ไม่ผ่าน MW.tell) ต้องไม่มีค่าเสีย คำต้องห้าม และไม่ขึ้นต้นตรงรูปแบบที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบ */
+ const XBAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
+ MW.txtBad=t=>{try{if(typeof t!=='string'||!t.trim()||XBAD.test(t))return true;const A9=MW.sys.act;return !!(A9&&A9.SAYRX&&A9.SAYRX.test(t))}catch(e){return true}};
+ MW.npcOk=(H,D)=>{try{return Object.keys(H).every(t=>NPC7[t]===H[t]&&NPCDO[t]===D[t])}catch(e){return false}};
  MW.here=()=>!!MW.zone(S.x,S.y);
  MW.ok=()=>{try{return !!(MW.OPEN||devAcct())}catch(e){return false}};
  /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
@@ -57,5 +67,6 @@ try{(()=>{
    each('dgh',is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
  MW.reg('engine',{});
  MW.rule('e_loop','ลูปเกมของโลกปัจจุบันทำงาน',()=>!MW.started||!!MW.iv,()=>loop(),{sys:'engine'});
+ MW.rule('e_tell','ข้อความของชีวิตในเมืองไม่มีค่าเสีย',()=>MW.tellBad===0,null,{sys:'engine'});
  setTimeout(MW.start,0);/* เริ่มหลังตัวเกมทั้งไฟล์ทำงานจบ ทุกระบบลงทะเบียนครบแล้ว */
 })()}catch(e){console.error('R206 engine',e);try{bugLog('รอบ 206','แกนกลางโลกปัจจุบันตั้งไม่สำเร็จ '+e)}catch(x){}}

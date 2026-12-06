@@ -1,4 +1,4 @@
-/* ===== รอบ 206 โลกปัจจุบัน ไฟล์ src/modern/systems/audioSystem.js เสียง (กฎหมวด 31 ข้อ 31.6 และกฎเหล็กหมวด 2)
+/* ===== รอบ 206 ถึง 209 โลกปัจจุบัน ไฟล์ src/modern/systems/audioSystem.js เสียง (กฎหมวด 31 ข้อ 31.6 และกฎเหล็กหมวด 2)
    เสียงของโลกปัจจุบันเป็นไฟล์ใหม่ทั้งหมด 42 ไฟล์ (ชุด r_mw ฝังในชุดเสียงหลัก) และลูปประจำเขต r_q9bmw1_1 (ชุดเสียง sfx206a.bin) ไม่ยืมเสียงของโลกบำเพ็ญเพียรหรือดาวเหรินเจียน
    ใช้ระบบเสียงเดิมของเกมที่มีครบแล้ว (เล่นพร้อมกันไม่เกิน 48 เสียง ซ้ายขวาตามตำแหน่ง ปลดล็อกเสียงเมื่อกดครั้งแรก) ตารางเสียงอยู่ในต้นฉบับ:
      FT (ชุดเสียงเท้า mwconc mwgrass mwgravel) FSURF และ SURFN (พื้น 7 แบบ) SCNX และ SCN.mw1 (เสียงชีวิตในย่าน) ZBED.mw1 (ลูปสำรอง) ROLE และ KNB n_mwgv (เสียงประตูมิติในหมู่บ้าน)
@@ -28,8 +28,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const LAB={};FILES.forEach(n=>{const k=/^r_(.+)_\d+$/.exec(n)[1];LAB[n]='โลกปัจจุบัน: '+GRP[k][1]});LAB[BEDN]='โลกปัจจุบัน: บรรยากาศย่านที่อยู่อาศัยชานเมือง ลูปประจำหมู่บ้านรื่นรมย์';
  const FSETS=['mwconc','mwgrass','mwgravel','mwstone','mwtile'];/* ชุดเสียงเท้าของโลกปัจจุบัน (รอบ 207 เพิ่ม mwstone mwtile) */
  const FOOT=FILES.filter(n=>/^r_mw(conc|grass|gravel|stone|tile)_/.test(n));
- const FS={mwr:'mwconc',mws:'mwstone',mwx:'mwconc',mwp:'mwconc',mwq:'mwtile',mwg:'mwgrass',mwv:'mwgravel'};/* พื้น -> ชุดเสียงเท้า (ตรงกับ FSURF ในต้นฉบับ) รอบ 207: ทางเท้าและลานมีชุดของตัวเอง */
- const SURFT={mwr:'ถนนคอนกรีต',mws:'ทางเท้าปูแผ่นหิน',mwx:'ทางม้าลาย',mwp:'ทางเดินคอนกรีตในสวน',mwq:'ลานปูกระเบื้อง',mwg:'สนามหญ้า',mwv:'ลานกรวด'};/* ตรงกับ SURFN ในต้นฉบับ */
+ const FS={mwr:'mwconc',mws:'mwstone',mwx:'mwconc',mwp:'mwconc',mwq:'mwtile',mwg:'mwgrass',mwv:'mwgravel',mwf:'mwtile'};/* รอบ 209: mwf พื้นกระเบื้องในร้านสะดวกซื้อ ใช้ชุดเสียงเท้ากระเบื้องชุดเดียวกับลาน (วัสดุเดียวกัน เสียงเดียวกัน) *//* พื้น -> ชุดเสียงเท้า (ตรงกับ FSURF ในต้นฉบับ) รอบ 207: ทางเท้าและลานมีชุดของตัวเอง */
+ const SURFT={mwr:'ถนนคอนกรีต',mws:'ทางเท้าปูแผ่นหิน',mwx:'ทางม้าลาย',mwp:'ทางเดินคอนกรีตในสวน',mwq:'ลานปูกระเบื้อง',mwg:'สนามหญ้า',mwv:'ลานกรวด',mwf:'พื้นกระเบื้องในร้านสะดวกซื้อ'};/* ตรงกับ SURFN ในต้นฉบับ (mwf เพิ่มจากไฟล์นี้ รอบ 209) */
+ const FSNEW={mwf:{set:'mwtile',r:1,g:.58}};/* รอบ 209: พื้นที่ต้นฉบับยังไม่มี ไฟล์นี้เพิ่มเข้าตารางพื้นของเกมตอนตั้งระบบ ค่าเท่ากับลานปูกระเบื้อง */
+ const fsNew=()=>{let f=0;try{const U=AU();if(U&&U.FSURF)Object.keys(FSNEW).forEach(k=>{const q=FSNEW[k],P=U.FSURF[k];if(!P||P.set!==q.set||P.r!==q.r||P.g!==q.g){U.FSURF[k]={set:q.set,r:q.r,g:q.g};f++}});const N=window.__SURF&&window.__SURF.SURFN;if(N)Object.keys(FSNEW).forEach(k=>{if(N[k]!==SURFT[k]){N[k]=SURFT[k];f++}})}catch(e){}return f};
  const SCX={mwcar:['mwcar',.3,60],mwmoto:['mwmoto',.26,90],mwcdoor:['mwcdoor',.3,35],mwlock:['mwlock',.26,35],mwscro:['mwscro',.25,30],mwscrc:['mwscrc',.25,30]};/* ตรงกับ SCNX ในต้นฉบับ (รอบ 207: รถสองแบบแรกเล่นผ่านตัวจัดตารางรถ ไม่ผ่านตัวเล่นเสียงชีวิตแล้ว) */
  const SCB={mwcdoor:.15,mwlock:.1,mwscro:.14,mwscrc:.14};/* น้ำหนักตั้งต้นของ SCN.mw1 รอบ 207 เหลือเสียงบ้าน 4 แบบ (รถย้ายไปตัวจัดตารางรถ) */
  const ZB=['r_mwamb_1',.3,0];/* รอบ 207: ดังขึ้น 10 เดซิเบล (เดิม 0.1) */
@@ -44,6 +46,21 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TR={nm:0,nv:0,n:0,moto:0,miss:0,far:0,last:'',lane:'',pos:null,bad:0,err:0};
  const HUM={g:0,pan:0,lp:20000,d:-1,on:0,upd:0,err:0,T:0};
  const PLAX={mwtp:[[['r_mwgate_1'],.7,0]],mwtpin:[[['r_mwgate_2'],.7,0]]};/* คนรอบตัวได้ยิน: ออกจากที่เดิม และมาถึงที่ใหม่ */
+ /* ---------- รอบ 209: เสียงของชีวิตในเมือง 40 ไฟล์ใหม่ (ชุด FilmCow Recorded เสียงบันทึกจริงทั้งหมด ไม่เคยใช้ในเกม) ----------
+    GRP9 ชุดเสียง: [จำนวนไฟล์ หน้าที่ ความดังตอนเจ้าทำเอง] เล่นด้วย fx(ชุด) สุ่มหนึ่งไฟล์ในชุด / fxAt เล่นที่ตำแหน่งในโลก (ขยะในสวน)
+    PLA9 รหัสที่คนรอบตัวได้ยิน (ทุกการกระทำของผู้เล่นต้องมีเสียงให้คนอื่นได้ยิน) ส่งด้วย HOOK.mpAct */
+ const GRP9={mwsdoor:[2,'ประตูกระจกอัตโนมัติของร้านสะดวกซื้อเลื่อนเปิด',.7],mwchime:[1,'กระดิ่งต้อนรับตอนมีคนเดินผ่านประตูร้านสะดวกซื้อ',.5],mwpickp:[3,'หยิบของห่อพลาสติกจากชั้นวางสินค้า',.75],mwpickb:[3,'หยิบขวดเครื่องดื่มจากชั้นในตู้แช่',.8],
+  mwput:[2,'วางของบนเคาน์เตอร์คิดเงิน',.7],mwbeep:[2,'เครื่องอ่านบาร์โค้ดที่เคาน์เตอร์ร้านสะดวกซื้อ',.5],mwrcpt:[1,'รับใบเสร็จและธนบัตรที่เคาน์เตอร์',.7],mwbag:[2,'ถุงพลาสติกใส่ของ',.7],mwmicro:[1,'เตาอุ่นอาหารของร้านดังกริ่งเมื่ออุ่นเสร็จ',.55],
+  mwpour:[1,'เทน้ำร้อนใส่บะหมี่ถ้วยที่มุมน้ำร้อน',.7],mwac:[1,'ลูปเสียงเครื่องปรับอากาศในร้านสะดวกซื้อ',.25],mwdrink:[2,'ดื่มน้ำหรือเครื่องดื่มจากขวด',.8],mwgulp:[1,'กลืนอาหารคำสุดท้าย',.7],mwsip:[2,'ดูดเครื่องดื่มจากกล่องหรือกระป๋อง',.75],
+  mwwrap:[2,'แกะห่อขนมปังหรือของกิน',.7],mwchips:[2,'ล้วงถุงมันฝรั่งทอดกรอบ',.7],mwbox:[1,'เปิดฝากล่องข้าวหรือถ้วยอาหาร',.75],mwknock:[2,'เคาะประตูรั้วบ้านลูกค้าตอนไปส่งของ',.8],mwrustle:[3,'เก็บขยะใส่ถุงในสวนสาธารณะ',.75],
+  mwlitter:[2,'ขยะกระดาษและถุงขยับตามลม บอกตำแหน่งขยะที่ต้องเก็บ',.6],mwcloth:[3,'เสื้อผ้าเสียดสีตอนขยับตัว ออกกำลังกาย หรือนั่งลง',.8],mwgetup:[1,'ลุกขึ้นยืนหลังออกกำลังกายหรือนั่งพัก',.75]};
+ const FILES9=[];Object.keys(GRP9).forEach(k=>{for(let i=1;i<=GRP9[k][0];i++)FILES9.push('r_'+k+'_'+i)});
+ FILES9.forEach(n=>{const k=/^r_(.+)_\d+$/.exec(n)[1];LAB[n]='โลกปัจจุบัน: '+GRP9[k][1]});
+ const g9=k=>{const o=[];for(let i=1;i<=GRP9[k][0];i++)o.push('r_'+k+'_'+i);return o};
+ const PLA9={mwsdoor:[[g9('mwsdoor'),.6,0],[g9('mwchime'),.4,.55]],mwpick:[[g9('mwpickp'),.55,0]],mwpay:[[g9('mwbeep'),.4,0],[g9('mwrcpt'),.5,.45],[g9('mwbag'),.5,1.1]],mweat:[[g9('mwwrap').concat(g9('mwbox')),.5,0]],mwdrink:[[g9('mwdrink'),.55,0]],
+  mwknock:[[g9('mwknock'),.75,0]],mwfit:[[g9('mwcloth'),.55,0]],mwlitp:[[g9('mwrustle'),.6,0]],mwsit:[[g9('mwcloth'),.5,0]],mwup:[[g9('mwgetup'),.5,0]],mwhot:[[g9('mwpour'),.55,0]]};
+ const PLR9={mwsdoor:35,mwknock:40},PLRD=25;/* ระยะที่คนรอบตัวได้ยิน (ก้าว) ประตูร้านและเสียงเคาะประตูดังไกลกว่าเสียงหยิบของ */
+ const F9={n:0,at:0,err:0,amb:0,ambN:0,last:'',want:0,keep:0,ctx:''};
  const AS={xing:0,beacon:0,miss:0,late:0,reg:0,want:0,scn:'',scnN:0,lab:0,fsg:null,ft:null,inT:0};
  const near=()=>{try{const z=zoneAt(S.x,S.y);if(z&&z.mw)return true;const V=MW.sys.act&&MW.sys.act.VP;return !!(z&&z.id==='v'&&V&&Math.hypot(S.x-V[0],S.y-V[1])<=25)}catch(e){return false}};
  /* ลำดับเตรียมเสียง (รอบ 207 แก้บั๊ก: ก้าวแรกหลังข้ามประตูมิติเงียบ เพราะไฟล์รถและลูปจราจรที่ยาวถูกถอดรหัสก่อนเสียงเท้า)
@@ -53,13 +70,34 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const setOf=n=>{const m=/^r_(mw[a-z]+)_/.exec(n);return m?m[1]:''};
  const curSet=()=>{try{const z=zoneAt(S.x,S.y);if(!z||!z.mw)return '';return FS[MW.surf(S.x,S.y)]||''}catch(e){return ''}};
  const wantL=()=>{const c=curSet(),ord=(c?[c]:[]).concat(FORD.filter(x=>x!==c)),P1=['r_mwgate_1','r_mwgate_2'];ord.forEach(st=>FOOT.forEach(n=>{if(setOf(n)===st)P1.push(n)}));P1.push('r_mwwall_1','r_mwfence_1');
-  return [P1,['r_mwamb_1','r_mwroad_1','r_mwmoto_1'].concat(FILES.filter(n=>/^r_mwcar_/.test(n)))]};
+  return [P1,['r_mwamb_1','r_mwroad_1','r_mwmoto_1'].concat(FILES.filter(n=>/^r_mwcar_/.test(n)))]};/* รอบ 209: เสียงชีวิตในเมือง 40 ไฟล์ไม่อยู่ในรายการนี้ ถอดรหัสตามที่อยู่และสิ่งที่ทำ (want9 ด้านล่าง บั๊ก B209-07) */
  const want=urg=>{try{const U=AU();if(!U||!U.knWant||!U.KN)return 0;const nd=n=>U.KN.url[n]&&!U.KN.buf[n],W2=wantL(),P1=W2[0].filter(nd),P2=W2[1].filter(nd);
    /* ตัวคิวของเกมแทรกเสียงด่วนทีละไฟล์ที่หน้าคิว (ไฟล์ท้ายรายการไปอยู่หน้าสุด) จึงส่งแบบกลับลำดับ ไฟล์ที่จำเป็นที่สุดถูกถอดรหัสก่อน */
    if(P1.length)U.knWant(urg?P1.slice().reverse():P1,urg?1:0);if(P2.length)U.knWant(P2,0);if(P1.length||P2.length)AS.want++;return P1.length+P2.length}catch(e){MW.er('audio','เตรียมเสียง',e);return 0}};
  const ftRdy=()=>{try{const U=AU(),c=curSet();if(!U||!U.KN||!c)return true;return FOOT.some(n=>setOf(n)===c&&!!U.KN.buf[n])}catch(e){return false}};
  /* เล่นเสียงของเจ้าเอง ยังถอดรหัสไม่เสร็จลองใหม่ทุก 0.25 วินาที ไม่เกิน 3 ครั้ง */
  const play=(n,o,tr)=>{try{const r=HOOK.envK(n,o);if(r){AS.xing++;return true}if((tr|0)<3){AS.late++;setTimeout(()=>play(n,o,(tr|0)+1),250)}else AS.miss++;return false}catch(e){MW.er('audio','เล่นเสียง '+n,e);return false}};
+ /* รอบ 209: เล่นเสียงชีวิตในเมืองของเจ้าเอง (สุ่มหนึ่งไฟล์ในชุด) dl = หน่วงกี่วินาที gain = ความดัง (ไม่ใส่ใช้ค่าของชุด) */
+ const pick9=g=>{const q=GRP9[g];return q?'r_'+g+'_'+(1+Math.floor(Math.random()*q[0])):''};
+ const fx=(g,dl,gain)=>{try{const n=pick9(g);if(!n)return false;F9.n++;F9.last=n;const o={g:Math.min(1,gain>0?gain:GRP9[g][2]),bus:'sfx',att:.005,rel:.08};if(dl>0)o.at=dl;return !!play(n,o)}catch(e){F9.err++;MW.er('audio','เสียงชีวิตในเมือง '+g,e);return false}};
+ const fxAt=(g,x,y,R,gain)=>{try{const n=pick9(g);if(!n)return false;F9.at++;F9.last=n;return !!HOOK.sndAt(n,x,y,R||30,gain==null?.5:gain)}catch(e){F9.err++;MW.er('audio','เสียงที่ตำแหน่ง '+g,e);return false}};
+ /* รอบ 209 (บั๊ก B209-07): ตัวคิวเสียงของเกมเก็บเสียงที่ถอดรหัสแล้วนอกชุดหลักได้รวม 240 วินาที เกินแล้วทิ้งไฟล์ที่ไม่ได้ใช้นานที่สุดก่อน และทิ้งทุกไฟล์ที่ไม่ได้ใช้เกิน 6 นาที
+    ไฟล์ที่ถูกขอไว้ตอนเข้าโลกแต่ยังไม่เคยเล่น (ชุดเสียงเท้าของพื้นที่ยังไม่ได้เหยียบ) จึงถูกทิ้งก่อน ก้าวแรกบนพื้นนั้นเงียบ รุ่นแรกของรอบนี้ขอถอดรหัสเสียงชีวิตในเมืองทั้ง 40 ไฟล์ (60 วินาที) ตอนเข้าโลก ทำให้ชนเพดานทันที
+    แก้สองทาง: 1) เสียงชีวิตในเมืองถอดรหัสเป็นกลุ่มตามที่อยู่และสิ่งที่ทำ (CTX9) ไม่ถอดทั้งหมดตอนเข้าโลก 2) ระหว่างอยู่ในโลกปัจจุบัน แตะเวลาใช้ล่าสุดของชุดเสียงเท้า เสียงประตูมิติ และกลุ่มที่กำลังใช้ ทุก 2 วินาที ตัวทิ้งเสียงจึงไม่เลือกไฟล์พวกนี้ (ยืนนิ่งทำงานแคชเชียร์หรืองีบบนม้านั่งนานเกิน 6 นาทีแล้วก้าวแรกยังมีเสียง) */
+ const CTX9={store:['mwsdoor','mwchime','mwpickp','mwpickb','mwput','mwbeep','mwrcpt','mwbag','mwmicro','mwpour'],instore:['mwac'],eat:['mwdrink','mwgulp','mwsip','mwwrap','mwchips','mwbox'],del:['mwknock','mwbag'],park:['mwrustle','mwlitter'],fit:['mwcloth','mwgetup']};
+ const ctx9=()=>{const out=[];try{if(!MW.inMw)return out;const W0=MW.sys.world,JB=MW.sys.job,LF=MW.sys.life;if(!W0||!W0.STO)return out;const lx=S.x-W0.X0,ly=S.y-W0.Y0,nr=(r,m)=>lx>=r[0]-m&&lx<=r[2]+m&&ly>=r[1]-m&&ly<=r[3]+m,np=(t,m)=>W0.PT.some(p=>p.npc===t&&Math.abs(p.x-S.x)<=m&&Math.abs(p.y-S.y)<=m);
+   if(nr(W0.STO.plot,30))out.push('store');if(nr(W0.STO.b,8))out.push('instore');
+   if(LF&&LF.edible&&LF.edible().length)out.push('eat');
+   if(JB&&JB.J&&JB.J.k==='del')out.push('del');
+   if((JB&&JB.J&&(JB.J.k==='park'||JB.J.lit.length>0))||np('mwpark',12))out.push('park');
+   if((LF&&LF.L&&(LF.L.ex||LF.L.sit))||np('mwfit',30)||np('mwbench',30))out.push('fit')}catch(e){F9.err++;MW.er('audio','กลุ่มเสียงตามที่อยู่',e)}return out};
+ const ctxFiles=()=>{const o=[];ctx9().forEach(c=>(CTX9[c]||[]).forEach(g=>g9(g).forEach(n=>{if(!o.includes(n))o.push(n)})));return o};
+ const want9=()=>{try{const U=AU();if(!U||!U.knWant||!U.KN||!MW.inMw)return 0;const now=Date.now(),C=ctx9(),L=ctxFiles(),nd=L.filter(n=>U.KN.url[n]&&!U.KN.buf[n]);F9.ctx=C.join(' ');if(nd.length){U.knWant(nd,0);F9.want++}
+   if(U.KN.use){wantL()[0].concat(L).forEach(n=>{if(U.KN.buf[n])U.KN.use[n]=now});F9.keep++}return nd.length}catch(e){F9.err++;MW.er('audio','เตรียมเสียงชีวิตในเมือง',e);return 0}};
+ const setsRdy=()=>{try{const U=AU();if(!U||!U.KN)return true;return FORD.every(st=>FOOT.some(n=>setOf(n)===st&&!!U.KN.buf[n]))}catch(e){return false}};
+ /* ลูปเสียงเครื่องปรับอากาศ ดังเฉพาะตอนอยู่ในร้านสะดวกซื้อ (ชั้นเสียง mwst) เริ่มเมื่อไฟล์ถอดรหัสเสร็จแล้วเท่านั้น (ยังไม่เสร็จขอถอดด่วนแล้วลองใหม่รอบถัดไป 0.3 วินาที) */
+ const stAmb=now=>{try{if(now-(F9.T||0)<300)return;F9.T=now;if(typeof HOOK.bedSet!=='function')return;const SH=MW.sys.shop,inS=!!(MW.inMw&&SH&&SH.inStore&&SH.inStore()&&ambOn&&!document.hidden);
+   if(inS){const U=AU();if(!U||!U.KN||!U.KN.buf.r_mwac_1){if(U&&U.knWant&&!F9.amb)U.knWant('r_mwac_1',1);if(!F9.amb)return}HOOK.bedSet('mwst','r_mwac_1',GRP9.mwac[2]*(U&&U.med?U.med():1),0,20000,1,.5);if(!F9.amb){F9.amb=1;F9.ambN++}}else if(F9.amb){HOOK.bedSet('mwst',null,0);F9.amb=0}}catch(e){F9.err++;MW.er('audio','ลูปเสียงในร้าน',e)}};
  const xing=ph=>{if(ph===0){want(1);play('r_mwgate_1',{g:.8,bus:'sfx',att:.005,rel:.08})}else play('r_mwgate_2',{g:.75,bus:'sfx',att:.005,rel:.06,at:.9})};
  /* เสียงประตูมิติกลับหมู่บ้านดังเป็นระยะ จากตำแหน่งของประตู ได้ยินในระยะ 45 ก้าว */
  let bT=0;
@@ -72,7 +110,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const scnSet=()=>{try{const U=AU();if(!U||!U.SCN)return 0;const w=scnW();if(!w)return 0;const L=Object.keys(SCB).map(k=>[k,w[k]]),key=JSON.stringify(L);if(key===AS.scn&&Array.isArray(U.SCN[ZID])&&JSON.stringify(U.SCN[ZID])===key)return 0;U.SCN[ZID]=L;AS.scn=key;AS.scnN++;return 1}catch(e){MW.er('audio','น้ำหนักเสียงชีวิต',e);return 0}};
  /* รหัสเสียงให้คนรอบตัว */
  const reg=()=>{let f=0;try{const U=AU();if(!U||!Array.isArray(U.ACTREG)||!U.PLA)return 0;if(!U.ACTREG.includes('mwtp')){U.ACTREG.push('mwtp');f++}
-   Object.keys(PLAX).forEach(c=>{const s=JSON.stringify(PLAX[c]);if(JSON.stringify(U.PLA[c])!==s){U.PLA[c]=JSON.parse(s);f++}if(U.PLR&&U.PLR[c]!==40){U.PLR[c]=40;f++}if(U.PLW&&U.PLW[c]!==.6){U.PLW[c]=.6;f++}})}catch(e){MW.er('audio','ลงทะเบียนรหัสเสียงคนรอบตัว',e)}AS.reg+=f;return f};
+   Object.keys(PLAX).forEach(c=>{const s=JSON.stringify(PLAX[c]);if(JSON.stringify(U.PLA[c])!==s){U.PLA[c]=JSON.parse(s);f++}if(U.PLR&&U.PLR[c]!==40){U.PLR[c]=40;f++}if(U.PLW&&U.PLW[c]!==.6){U.PLW[c]=.6;f++}});
+   Object.keys(PLA9).forEach(c=>{if(!U.ACTREG.includes(c)){U.ACTREG.push(c);f++}const s=JSON.stringify(PLA9[c]);if(JSON.stringify(U.PLA[c])!==s){U.PLA[c]=JSON.parse(s);f++}const r=PLR9[c]||PLRD;if(U.PLR&&U.PLR[c]!==r){U.PLR[c]=r;f++}if(U.PLW&&U.PLW[c]!==.6){U.PLW[c]=.6;f++}})}catch(e){MW.er('audio','ลงทะเบียนรหัสเสียงคนรอบตัว',e)}AS.reg+=f;return f};
  const labels=()=>{let f=0;try{const U=window.__KNUSE=window.__KNUSE||[];Object.keys(LAB).forEach(n=>{if(!U.some(a=>a&&a[0]===n&&a[1]===LAB[n])){U.push([n,LAB[n]]);f++}})}catch(e){}AS.lab+=f;return f};
  /* ระยะจากผู้ฟังถึงเส้นช่องทาง (พิกัดในเขต) s = ระยะตามเส้นของจุดที่ใกล้ที่สุด d = ระยะตั้งฉาก */
  const proj=(L,x,y)=>{const a=L[1],b=L[2],vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy),ux=vx/len,uy=vy/len;let s=(x-a[0])*ux+(y-a[1])*uy;s=Math.max(0,Math.min(len,s));const qx=a[0]+ux*s,qy=a[1]+uy*s;return{s,len,ux,uy,d:Math.hypot(x-qx,y-qy),qx,qy}};
@@ -117,11 +156,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const packI=()=>{const M=man();return M&&Array.isArray(M.packs)?M.packs.findIndex(p=>p&&p.f===PACK):-1};
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  /* ไฟล์ใหม่มีเจ้าของเดียว และตารางของโลกปัจจุบันใช้แต่ไฟล์ใหม่ */
- const own=()=>{const o=[];try{const U=AU(),M=man(),mine=new Set(FILES.concat([BEDN]));
+ const own=()=>{const o=[];try{const U=AU(),M=man(),mine=new Set(FILES.concat([BEDN],FILES9));
    Object.keys(U.KNB||{}).forEach(r=>{(U.KNB[r]||[]).forEach(x=>{if(mine.has(x)&&r!=='n_mwgv')o.push('หน้าที่เสียง '+r+' ใช้ไฟล์ '+x)})});
    Object.keys(U.FT||{}).forEach(k=>{if(/^mw/.test(k))return;(U.FT[k]||[]).forEach(x=>{if(mine.has(x))o.push('ชุดเสียงเท้า '+k+' ใช้ไฟล์ '+x)})});
    Object.keys(U.SEQ||{}).forEach(k=>(U.SEQ[k]||[]).forEach(a=>{if(a&&mine.has(a[0]))o.push('เสียงต่อกัน '+k)}));
-   Object.keys(U.PLA||{}).forEach(c=>{if(PLAX[c]||/^wb/.test(c))return;(U.PLA[c]||[]).forEach(a=>{(Array.isArray(a[0])?a[0]:[a[0]]).forEach(x=>{if(mine.has(x))o.push('รหัสคนรอบตัว '+c)})})});
+   Object.keys(U.PLA||{}).forEach(c=>{if(PLAX[c]||PLA9[c]||/^wb/.test(c))return;(U.PLA[c]||[]).forEach(a=>{(Array.isArray(a[0])?a[0]:[a[0]]).forEach(x=>{if(mine.has(x))o.push('รหัสคนรอบตัว '+c)})})});
    if(M&&M.al)Object.keys(M.al).forEach(a=>{if(mine.has(M.al[a]))o.push('ชื่อแฝง '+a)});
    const rs=U.rs;FSETS.forEach(k=>{if(!same((U.FT[k]||[]).slice().sort(),ftWant(k).sort()))o.push('ชุดเสียงเท้า '+k+' มีไฟล์อื่นปน')});
    Object.keys(SCX).forEach(k=>{const L=rs?rs(SCX[k][0]):[];if(!L.length||L.some(x=>!mine.has(x)))o.push('เสียงชีวิต '+k+' ไม่ได้ใช้ไฟล์ใหม่')});
@@ -133,20 +172,24 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const used=()=>{const U=AU(),M=man(),u=new Set(['r_mwroad_1']);/* r_mwroad_1 = ลูปเสียงจราจร (ชั้นเสียง mwrd) */try{FSETS.forEach(k=>{const sf=Object.keys(FS).some(q=>FS[q]===k&&U.FSURF[q]&&U.FSURF[q].set===k);if(sf)(U.FT[k]||[]).forEach(x=>u.add(x))});Object.keys(SCX).forEach(k=>(U.rs(SCX[k][0])||[]).forEach(x=>u.add(x)));
    if(U.ZBED&&U.ZBED[ZID])u.add(U.ZBED[ZID][0]);Object.keys(PLAX).forEach(c=>PLAX[c].forEach(a=>a[0].forEach(x=>u.add(x))));(U.KNB&&U.KNB.n_mwgv||[]).forEach(x=>u.add(x));
    if(M&&M.wb192&&M.wb192.p&&M.wb192.p[ZID])M.wb192.p[ZID].forEach(e=>u.add(e[0]))}catch(e){}return FILES.filter(n=>!u.has(n))};
+ /* รอบ 209: ทุกไฟล์ของชีวิตในเมืองมีที่ใช้ (ทุกชุดมีผู้เล่นเสียง: ระบบร้าน งาน หรือชีวิตประจำวัน เรียก fx หรือ fxAt ด้วยชื่อชุด) */
+ const FXU={mwsdoor:'shop',mwchime:'shop',mwpickp:'shop',mwpickb:'shop',mwput:'shop',mwbeep:'shop',mwrcpt:'shop',mwbag:'shop',mwmicro:'shop',mwpour:'shop',mwac:'audio',mwdrink:'life',mwgulp:'life',mwsip:'life',mwwrap:'life',mwchips:'life',mwbox:'life',mwknock:'job',mwrustle:'job',mwlitter:'job',mwcloth:'life',mwgetup:'life'};
+ const used9=()=>Object.keys(GRP9).filter(k=>!FXU[k]||!MW.sys[FXU[k]]);
  const fsurfOk=()=>{const U=AU();return !!U&&!!U.FSURF&&!!AS.fsg&&Object.keys(FS).every(k=>{const P=U.FSURF[k],q=AS.fsg[k];return !!P&&!!q&&P.set===FS[k]&&P.set===q.set&&P.r===q.r&&P.g===q.g&&P.r===1&&P.g>0&&P.g<=1})};
  MW.reg('audio',{FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
+  GRP9,FILES9,PLA9,PLR9,F9,FXU,fx,fxAt,stAmb,used9,fsNew,FSNEW,CTX9,ctx9,ctxFiles,want9,setsRdy,
   LNP,GAP,CPK,NCAR,TR,HUM,HS,HR,HG,proj,todOf,carPath,carOne,traffic,houseAt,scnPlay,humOf,hum,
-  init:()=>{snap();reg();labels();MW.scnPlay=scnPlay},
-  start:()=>{snap();reg();labels();setTimeout(()=>{reg();labels()},3000)},
-  enter:()=>{bT=0;AS.inT=Date.now();want(1);scnSet();TR.nm=Date.now()+1500;TR.nv=Date.now()+8000},
-  leave:()=>{bT=0;AS.scn='';try{if(typeof HOOK.bedSet==='function')HOOK.bedSet('mwrd',null,0)}catch(e){}HUM.on=0;HUM.g=0},
-  tick:now=>{beacon(now);traffic(now);hum(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw)scnSet()}},
+  init:()=>{fsNew();snap();reg();labels();MW.scnPlay=scnPlay},
+  start:()=>{fsNew();snap();reg();labels();setTimeout(()=>{reg();labels()},3000)},
+  enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;want(1);scnSet();TR.nm=Date.now()+1500;TR.nv=Date.now()+8000},
+  leave:()=>{bT=0;AS.scn='';try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwrd',null,0);HOOK.bedSet('mwst',null,0)}}catch(e){}HUM.on=0;HUM.g=0;F9.amb=0},
+  tick:now=>{beacon(now);traffic(now);hum(now);stAmb(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw){scnSet();want9()}}},
   dgh:is=>{try{own().forEach(w=>is.push('โลกปัจจุบัน เสียง: '+w));const nu=used();if(nu.length)is.push('โลกปัจจุบัน เสียง: ไฟล์ที่ไม่มีที่ใช้ '+nu.join(' '))}catch(e){is.push('โลกปัจจุบัน เสียง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'audio'},o||{}));
  R('au_files','ไฟล์เสียงของโลกปัจจุบันทุกไฟล์ ฝังในชุดเสียงหลัก มีที่มาและป้ายรอบ 206 หรือรอบ 207 ครบ',()=>{const U=AU();return !!U&&FILES.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 20[67]$/.test(String(U.KNBY[n]||'')))},null,{s:1});
  R('au_ft','ชุดเสียงเท้าของโลกปัจจุบันครบ 5 ชุด จำนวนไฟล์ตามที่ประกาศ',()=>{const U=AU();return !!U&&!!U.FT&&FSETS.every(k=>same(U.FT[k],AS.ft&&AS.ft[k])&&U.FT[k].length===GRP[k][0])},()=>{const U=AU();snap();FSETS.forEach(k=>{if(AS.ft&&AS.ft[k])U.FT[k]=AS.ft[k].slice()})});
  R('au_fdif','พื้นต่างวัสดุของโลกปัจจุบันใช้ชุดเสียงเท้าต่างกัน (ถนนคอนกรีต ทางเท้าแผ่นหิน ลานกระเบื้อง สนามหญ้า ลานกรวด)',()=>new Set(['mwr','mws','mwq','mwg','mwv'].map(k=>FS[k])).size===5&&FS.mwx===FS.mwr&&FS.mwp===FS.mwr,null,{s:1});
- R('au_fsurf','พื้น 7 แบบของโลกปัจจุบันชี้ไปชุดเสียงเท้าที่ถูกต้อง ความดังตามที่ประกาศ',fsurfOk,()=>{const U=AU();snap();Object.keys(FS).forEach(k=>{const q=AS.fsg&&AS.fsg[k];if(q)U.FSURF[k]={set:q.set,r:q.r,g:q.g}})});
+ R('au_fsurf','พื้น 8 แบบของโลกปัจจุบันชี้ไปชุดเสียงเท้าที่ถูกต้อง ความดังตามที่ประกาศ',fsurfOk,()=>{const U=AU();fsNew();snap();Object.keys(FS).forEach(k=>{const q=AS.fsg&&AS.fsg[k];if(q)U.FSURF[k]={set:q.set,r:q.r,g:q.g}})});
  R('au_surfn','ชื่อพื้นที่เกมบอกตอนเปลี่ยนพื้นในโลกปัจจุบัน',()=>{const N=window.__SURF&&window.__SURF.SURFN;return !!N&&Object.keys(SURFT).every(k=>N[k]===SURFT[k])},()=>{const N=window.__SURF&&window.__SURF.SURFN;if(N)Object.keys(SURFT).forEach(k=>{N[k]=SURFT[k]})});
  R('au_scnx','เสียงชีวิตในย่านทั้ง 6 แบบอยู่ในตาราง (รถสองแบบใช้ค่าระยะและความดังจากตารางนี้ร่วมกับตัวจัดตารางรถ)',()=>{const U=AU();return !!U&&!!U.SCNX&&Object.keys(SCX).every(k=>same(U.SCNX[k],SCX[k]))},()=>{const U=AU();if(U&&U.SCNX)Object.keys(SCX).forEach(k=>{U.SCNX[k]=SCX[k].slice()})});
  R('au_scn','เขตหมู่บ้านรื่นรมย์มีรายการเสียงชีวิตของบ้านครบ 4 แบบ (เสียงรถอยู่ตัวจัดตารางรถ)',()=>{const U=AU();const L=U&&U.SCN&&U.SCN[ZID];return Array.isArray(L)&&L.length===4&&L.every(e=>Array.isArray(e)&&!!SCB[e[0]]&&e[1]>0)},()=>{const U=AU();AS.scn='';if(!scnSet()&&U&&U.SCN)U.SCN[ZID]=Object.keys(SCB).map(k=>[k,SCB[k]])});
@@ -157,6 +200,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_mus','ทำนองดนตรีของหมู่บ้านรื่นรมย์ (เครื่องดนตรีจีนโบราณ ทำนองของตัวเอง)',()=>{const U=AU();const m=U&&U.MSTY&&U.MSTY.mwres;return !!m&&m.bpm>0&&!['village','city','rjcity','rjtea'].some(k=>same(U.MSTY[k],m))},null,{s:1});
  R('au_man','รายการชุดเสียงมีลูปประจำเขต (ความดังรอบ 207) และเสียงชนผนังของหมู่บ้านรื่นรมย์ ในชุด '+PACK,()=>{const M=man();if(!M)return true;const i=packI(),b=M.beds&&M.beds[ZID];return i>=0&&!!b&&b[0]===BEDN&&b[1]===i&&b[6]===BEDG&&!!(M.wb192&&M.wb192.p&&Array.isArray(M.wb192.p[ZID]))&&!!(M.by&&M.by[BEDN])},null,{s:1});
  R('au_bed','ลูปประจำเขตพร้อมใช้หลังชุดเสียง '+PACK+' โหลดเสร็จ',()=>{const X=window.__SFXX189,i=packI(),U=AU();return i<0||!X||!X.blob||!X.blob[i]||!!(U&&U.KN.url[BEDN])},null,{g:5000});
+ /* รอบ 209: เสียงของชีวิตในเมือง */
+ R('au_files9','ไฟล์เสียงของชีวิตในเมืองครบ 40 ไฟล์ ฝังในชุดเสียงหลัก มีที่มาและป้ายรอบ 209',()=>{const U=AU();return !!U&&FILES9.length===40&&FILES9.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 209$/.test(String(U.KNBY[n]||'')))},null,{s:1});
+ R('au_pla9','รหัสเสียงของชีวิตในเมืองให้คนรอบตัวลงทะเบียนครบ (ประตูร้าน หยิบของ จ่ายเงิน กิน ดื่ม เคาะประตู ออกกำลังกาย เก็บขยะ นั่ง ลุก เทน้ำร้อน)',()=>{const U=AU();return !!U&&Object.keys(PLA9).every(c=>/^[a-z0-9]{1,10}$/.test(c)&&U.ACTREG.includes(c)&&same(U.PLA[c],PLA9[c])&&U.PLR[c]===(PLR9[c]||PLRD))},()=>{reg()});
+ R('au_used9','ไฟล์เสียงของชีวิตในเมืองทุกชุดมีที่ใช้ในเกม',()=>used9().length===0&&Object.keys(PLA9).every(c=>PLA9[c].every(a=>a[0].length>0&&a[0].every(x=>FILES9.includes(x)))),null,{s:1});
+ R('au_fx9','ตัวเล่นเสียงของชีวิตในเมืองไม่ผิดพลาด',()=>F9.err===0,null);
+ R('au_ctx9','เสียงชีวิตในเมืองทุกชุดอยู่ในกลุ่มถอดรหัสตามที่อยู่ ไม่อยู่ในรายการถอดรหัสตอนเข้าโลก ความยาวรวมไม่เกิน 70 วินาที (กันชนเพดานเสียงที่ถอดรหัสแล้วของเกม)',()=>{const U=AU(),A=[].concat(...Object.keys(CTX9).map(c=>CTX9[c]));return !!U&&Object.keys(GRP9).every(g=>A.includes(g))&&A.every(g=>!!GRP9[g])&&!wantL()[1].some(n=>FILES9.includes(n))&&!wantL()[0].some(n=>FILES9.includes(n))&&FILES9.reduce((a,n)=>a+(+U.KN.dur[n]||0),0)<=70},null,{s:1});
+ R('au_keep9','อยู่ในโลกปัจจุบันเกิน 20 วินาทีแล้ว ชุดเสียงเท้าทุกพื้นยังถอดรหัสพร้อมเล่น (ไม่ถูกตัวทิ้งเสียงของเกมทิ้ง)',()=>!MW.inMw||document.hidden||Date.now()-(AS.inT||0)<20000||setsRdy(),()=>{want(1)},{g:15000});
+ R('au_stamb','ลูปเสียงเครื่องปรับอากาศดังเฉพาะตอนอยู่ในร้านสะดวกซื้อ',()=>{const SH=MW.sys.shop;return !F9.amb||!!(MW.inMw&&SH&&SH.inStore&&SH.inStore())},()=>{try{HOOK.bedSet('mwst',null,0)}catch(e){}F9.amb=0},{g:3000});
  R('au_own','ไฟล์เสียงใหม่มีเจ้าของเดียว และตารางของโลกปัจจุบันใช้แต่ไฟล์ใหม่',()=>own().length===0,null,{s:1});
  R('au_used','ไฟล์เสียงใหม่ทุกไฟล์มีที่ใช้ในเกม',()=>used().length===0,null,{s:1});
  /* รอบ 207: รถบนช่องจราจร ลูปเสียงจราจร และเสียงบ้าน */

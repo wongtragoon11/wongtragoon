@@ -12,8 +12,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fmt=v=>(+v<0?'ลบ ':'')+fmtN(v)+' '+CUR;
  /* ที่ดิน: 1 ไร่ = 1,600 ตารางเมตร 1 งาน = 400 ตารางเมตร 1 ตารางวา = 4 ตารางเมตร (1 ช่องในเกม = 1 ตารางเมตร) */
  const land=m2=>{m2=Math.max(0,Math.floor(+m2||0));const r=Math.floor(m2/1600),g=Math.floor((m2%1600)/400),w=Math.floor((m2%400)/4);return [r?r+' ไร่':'',g?g+' งาน':'',w?w+' ตารางวา':''].filter(Boolean).join(' ')||'ไม่ถึงหนึ่งตารางวา'};
- const lotArea=()=>{try{const L=MW.sys.world.LOTA.in;return(L[2]-L[0]+1)*(L[3]-L[1]+1)}catch(e){return 0}};
- const lotSign=()=>'ป้ายประกาศขายที่ดินว่าง เนื้อที่ประมาณ '+land(lotArea())+' ติดถนนเลียบเมือง ขายยกแปลง ราคาตามตกลง ผู้สนใจติดต่อสำนักงานขายที่ดิน ซึ่งยังไม่เปิดทำการ';
+ /* รอบ 209: มุมตะวันตกเฉียงเหนือของที่ดินว่างเป็นแปลงของร้านสะดวกซื้อแล้ว เนื้อที่ที่ประกาศขายจึงไม่รวมแปลงของร้าน (ส่วนที่ซ้อนกับที่ดินว่าง) */
+ const lotArea=()=>{try{const Wd=MW.sys.world,L=Wd.LOTA.in,P=Wd.STO?Wd.STO.plot:null;let a=(L[2]-L[0]+1)*(L[3]-L[1]+1);if(P){const w=Math.min(L[2],P[2])-Math.max(L[0],P[0])+1,h=Math.min(L[3],P[3])-Math.max(L[1],P[1])+1;if(w>0&&h>0)a-=w*h}return a}catch(e){return 0}};
+ const lotSign=()=>'ป้ายประกาศขายที่ดินว่าง เนื้อที่ประมาณ '+land(lotArea())+' ติดถนนเลียบเมือง อยู่ถัดจากร้านสะดวกซื้อรื่นรมย์ ขายยกแปลง ราคาตามตกลง ผู้สนใจติดต่อสำนักงานขายที่ดิน ซึ่งยังไม่เปิดทำการ';
  /* เงินสดของร่างในโลกปัจจุบัน (ยังไม่เคยมาโลกปัจจุบัน = ยังไม่มีร่าง คืน null) */
  const cash=()=>{try{const ST=MW.sys.state&&MW.sys.state.ST;if(!ST||!ST.has())return null;const v=ST.get('cash');return Number.isInteger(v)&&v>=0?v:null}catch(e){return null}};
  const cashTxt=()=>{const v=cash();return v===null?'':'เงินสด '+fmt(v)};
