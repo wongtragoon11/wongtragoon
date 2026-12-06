@@ -1,3 +1,4 @@
+// รอบ 208 แก้ข้อคาดหวังตามคำสั่งผู้บงการ (เช็กอินรายวันและร้านหยกเซียนใช้ได้ทุกโลก คำว่า บนดาวเหรินเจียน หัวข้อกระเป๋าไม่ใส่จำนวนซ้ำ ข่าวรอบ 208 เป็นข่าวล่าสุด)
 // รอบ 207: ร่างคนธรรมดาในโลกมนุษย์ เสียงรถบนถนน เสียงเท้าแยกพื้น เสียงกรวดก้าวเดี่ยว บรรยากาศ เอาโต๊ะแลกเงินออก (ทดสอบเท่านั้น) ใช้: node r207/t_hw.js ไฟล์เกม
 // ทดสอบแบบผู้เล่นจริง (กฎแม่บทหมวด 32): กดปุ่มจริง ฟังข้อความที่ตัวอ่านหน้าจอได้ยิน เดินจริง ข้ามประตูมิติและค่ายกลจริง โหลดหน้าใหม่ ฉีดความผิดพลาดให้ตัวตรวจจับและตัวซ่อมซ่อม
 const fs = require('fs'), path = require('path');
@@ -54,7 +55,7 @@ const J = JSON.stringify;
     T('ก1 โค้ดของโลกปัจจุบันและโลกมนุษย์ใน index.html ตรงกับไฟล์แยกส่วน 11 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ', okSrc && srcs.length === 11);
     T('ก1.1 บล็อกรอบ 206 เดิมถูกแทนทั้งก้อน (ไม่มีโค้ดสองชุดซ้อนกัน)', html.split('window.__MW={v:').length === 2 && html.indexOf('จบรอบ 206 โลกปัจจุบัน') < 0 && html.split("MW.reg('audio'").length === 2);
     const r = await Q(`(()=>{const M=window.__MW;return {v:M.v,sys:Object.keys(M.sys).sort(),need:M.NEED.slice().sort(),err:M.err,E:M.E,started:!!M.started,ticks:M.ticks,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),rules:M.G.length,bad:M.run('all').map(r=>r.id),brules:M.G.filter(r=>r.sys==='body').length}})()`);
-    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 11 ระบบ (เพิ่มร่างคนธรรมดา) ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด กฎในทะเบียนตัวกันไม่น้อยกว่า 85 ข้อ ผ่านทุกข้อ', r.v === 207 && J(r.sys) === J(r.need) && r.sys.length === 11 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0 && r.rules >= 85 && r.bad.length === 0 && r.brules >= 9, r);
+    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 11 ระบบ (เพิ่มร่างคนธรรมดา) ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด กฎในทะเบียนตัวกันไม่น้อยกว่า 85 ข้อ ผ่านทุกข้อ', r.v >= 207 && J(r.sys) === J(r.need) && r.sys.length === 11 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0 && r.rules >= 85 && r.bad.length === 0 && r.brules >= 9, r);
     T('ก3 ตัวตรวจเบื้องหลัง (CHK) ว่าง', (await G.chk()).length === 0, await G.chk());
     T('ก4 ตัวตรวจตอนเริ่มของทั้งเกมว่าง', (await G.dgh()).length === 0, await G.dgh());
     const b = await Q(`(()=>{const B=window.__MW.sys.body;const acts=Array.from(new Set(Object.values(KEYS)));return {unk:B.unk(),src:B.srcOk(),n:acts.length,nolab:Object.keys(B.KC).filter(a=>B.KC[a]==='x'&&!B.LB[a]),noA:acts.filter(a=>typeof A[a]!=='function'),cnt:{ok:acts.filter(a=>B.KC[a]==='ok').length,x:acts.filter(a=>B.KC[a]==='x').length,rt:acts.filter(a=>['bag','body','who','navi'].includes(B.KC[a])).length}}})()`);
@@ -64,7 +65,7 @@ const J = JSON.stringify;
     { const dt = await Q("(()=>{const E=window.__MW.sys.econ,G=window.__GDX||[];const rj=G.filter(g=>g&&Array.isArray(g[1])&&g[1].some(t=>/บนดาวนี้ไม่มีที่แลกเงินตราของโลกผู้ฝึกตน/.test(t))).length;return [E.deskTxt(),rj,G.length,!!window.__MW.G.find(x=>x.id==='m_deskt')]})()");
       T('ก6.1 คู่มือ U ทุกเรื่องไม่บอกว่ามีโต๊ะหรือตู้แลกเงิน (คู่มือดาวเหรินเจียนเคยบอกว่ามีโต๊ะแลกเงินข้างลานค่ายกล ตอนนี้บอกว่าบนดาวนี้ไม่มีที่แลกเงินตราของโลกผู้ฝึกตน) มีกฎตรวจ', dt[0].length === 0 && dt[1] === 1 && dt[2] > 20 && dt[3], dt) }
     const nw = await Q(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r207'),o=NEWS.find(x=>x&&x.gd==='r206');const mx=Math.max(...NEWS.map(x=>x.id));const all=(n?[n.h].concat(n.b):[]).concat(window.__MW.sys.act.G7);return {id:n?n.id:0,mx,o:o?o.id:0,b:n?n.b.length:0,g:typeof (window.__GOPEN&&window.__GOPEN.r207),gdx:(window.__GDX||[]).findIndex(x=>x&&/ร่างคนธรรมดา รอบ 207/.test(x[0])),bad:all.some(t=>/undefined|NaN|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/.test(t))}})()`);
-    T('ก7 ข่าว F5 ของรอบ 207 เป็นข่าวล่าสุด (เลขมากที่สุด) 6 บรรทัด ข่าวรอบ 206 ยังอยู่ มีคู่มือ U ไม่มีคำต้องห้าม', nw.id === nw.mx && nw.o === nw.id - 1 && nw.b === 6 && nw.g === 'function' && nw.gdx >= 0 && !nw.bad, nw);
+    T('ก7 ข่าว F5 ของรอบ 207 อยู่หลังข่าวรอบ 206 ทันที 6 บรรทัด มีคู่มือ U ไม่มีคำต้องห้าม (ข่าวล่าสุดของทั้งเกมเป็นของรอบถัดมา)', nw.id > 0 && nw.id <= nw.mx && nw.o === nw.id - 1 && nw.b === 6 && nw.g === 'function' && nw.gdx >= 0 && !nw.bad, nw);
     const au = await Q(`(()=>{const U=window.__AUDIO,A=window.__MW.sys.audio;return {n:A.FILES.length,url:A.FILES.filter(n=>U.KN.url[n]&&U.KN.bytes[n]).length,c6:A.FILES.filter(n=>/รอบ 206$/.test(U.KNBY[n]||'')).length,c7:A.FILES.filter(n=>/รอบ 207$/.test(U.KNBY[n]||'')).length,prob:U.diag().problems,own:A.own(),used:A.used(),lp:U.KN.lp['r_mwroad_1'],grav:A.FILES.filter(n=>/gravel/.test(n)).map(n=>U.KNBY[n]).filter(t=>/Ali_6868/.test(t)&&!/walk-on-gravel/.test(t)).length}})()`);
     T('ก8 ไฟล์เสียงของโลกปัจจุบัน 58 ไฟล์ฝังในชุดเสียงหลัก ที่มารอบ 206 เหลือ 31 ไฟล์ รอบ 207 เป็น 27 ไฟล์ ทุกไฟล์มีที่ใช้ ไฟล์มีเจ้าของเดียว เสียงกรวด 8 ไฟล์มาจากก้าวเดี่ยวชุดใหม่ ลูปเสียงจราจรมีจุดวน', au.n === 58 && au.url === 58 && au.c6 === 31 && au.c7 === 27 && au.prob.length === 0 && au.own.length === 0 && au.used.length === 0 && J(au.lp) === J([0.1, 16.1]) && au.grav === 8, au);
     // วัดเสียงที่เกมถอดรหัสจริง: กรวดทุกไฟล์เป็นก้าวเดียว (ช่วงเสียงดังเกิน 30% ของยอด มีช่วงเดียว) รถยนต์ทุกไฟล์ยอดเสียงอยู่ราววินาทีที่ 3
@@ -111,9 +112,9 @@ const J = JSON.stringify;
     const mwS = await Q('JSON.parse(JSON.stringify(S.mw))');
     T('ข4 ร่างในโลกปัจจุบันมีเงินสด 1,000 บาท โทรศัพท์ 1 เครื่อง กระเป๋าสตางค์ 1 ใบ ไม่มีบัตรใดๆ', mwS.cash === 1000 && J(mwS.bag) === J({ phone: 1, wallet: 1 }), mwS);
     // กระเป๋า I
-    let t0 = await G.mark(); await key(G, 'i', 350); let m = await st(G);
+    let t0 = await G.mark(); await key(G, 'i', 350); let m = await st(G); const bagSay = await says(G, t0);
     const invNames = await Q("S.inv.map(a=>I[a.id]&&I[a.id].n).filter(Boolean)");
-    T('ข5 กด I เปิดกระเป๋าของร่างคนธรรมดา 3 รายการ เงินสด โทรศัพท์ กระเป๋าสตางค์ ไม่มีของของโลกผู้ฝึกตนสักชิ้น', m.mode === 'menu' && /^กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน 3 รายการ$/.test(m.t) && J(m.items) === J(['เงินสด 1,000 บาท', 'โทรศัพท์มือถือ 1 เครื่อง', 'กระเป๋าสตางค์ 1 ใบ']) && !m.items.some(t => invNames.some(n => t.indexOf(n) >= 0)), [m, invNames.slice(0, 5)]);
+    T('ข5 กด I เปิดกระเป๋าของร่างคนธรรมดา 3 รายการ เงินสด โทรศัพท์ กระเป๋าสตางค์ ไม่มีของของโลกผู้ฝึกตนสักชิ้น', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน' && bagSay.length === 1 && bagSay[0] === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน 3 รายการ เงินสด 1,000 บาท' && J(m.items) === J(['เงินสด 1,000 บาท', 'โทรศัพท์มือถือ 1 เครื่อง', 'กระเป๋าสตางค์ 1 ใบ']) && !m.items.some(t => invNames.some(n => t.indexOf(n) >= 0)), [m, bagSay, invNames.slice(0, 5)]);
     t0 = await G.mark(); await key(G, 'ArrowDown', 120); await key(G, 'Enter', 300); let sy2 = await says(G, t0);
     T('ข6 กด Enter ที่โทรศัพท์ในกระเป๋า ได้ยินเวลาประเทศไทย', sy2.some(t => /^ตอนนี้เวลา \d{1,2}[:.]\d{2}/.test(t) || /^ตอนนี้เวลา /.test(t)), sy2);
     await key(G, 'i', 300); m = await st(G);
@@ -123,10 +124,10 @@ const J = JSON.stringify;
     t0 = await G.mark(); await key(G, 'l', 300); sy2 = await says(G, t0); m = await st(G);
     T('ข9 กด L ได้ยินว่าอยู่ในร่างคนธรรมดา ชื่อ เงินสด ไม่บอกขั้นพลัง และไม่เปิดเมนูข้อมูลผู้ฝึกตน', m.mode === 'play' && sy2.length === 1 && /^เจ้าอยู่ในร่างคนธรรมดาของโลกปัจจุบัน ชื่อ ทดสอบร่างคนธรรมดา เงินสด 1,000 บาท/.test(sy2[0]) && !/หลอมรวม|สร้างรากฐาน|แก่นทอง|ขั้น \d/.test(sy2[0]), [m.mode, sy2]);
     // ปุ่มของโลกผู้ฝึกตนทุกปุ่ม ต้องถูกปิด ไม่เปิดเมนู ไม่เปลี่ยนเซฟ
-    const BLK = ['Digit1', 'Digit5', 'Digit0', 'KeyS', 'KeyC', 'KeyV', 'KeyG', 'KeyZ', 'KeyB', 'KeyX', 'KeyT', 'KeyF', 'KeyJ', 'KeyY', 'KeyD', 'KeyO', 'Tab', 'Shift+Tab', 'Backquote', 'Space', 'Shift+Enter', 'Shift+KeyB', 'Shift+KeyC', 'Shift+KeyE', 'Shift+KeyU', 'Shift+KeyH', 'Shift+KeyX', 'Shift+KeyT', 'Shift+KeyR', 'Shift+KeyG', 'Shift+KeyF', 'Shift+KeyD', 'Shift+KeyY', 'Shift+KeyI', 'Shift+KeyQ', 'Shift+KeyW', 'Shift+KeyV', 'Shift+KeyM', 'Shift+KeyO', 'Shift+Backslash', 'Shift+F3', 'F7'];
+    const BLK = ['Digit1', 'Digit5', 'Digit0', 'KeyS', 'KeyC', 'KeyV', 'KeyG', 'KeyZ', 'KeyB', 'KeyX', 'KeyT', 'KeyF', 'KeyY', 'KeyD', 'KeyO', 'Tab', 'Shift+Tab', 'Backquote', 'Space', 'Shift+Enter', 'Shift+KeyB', 'Shift+KeyC', 'Shift+KeyE', 'Shift+KeyU', 'Shift+KeyH', 'Shift+KeyX', 'Shift+KeyT', 'Shift+KeyR', 'Shift+KeyG', 'Shift+KeyF', 'Shift+KeyD', 'Shift+KeyY', 'Shift+KeyI', 'Shift+KeyQ', 'Shift+KeyW', 'Shift+KeyV', 'Shift+KeyM', 'Shift+KeyO', 'Shift+Backslash', 'Shift+F3'];
     const badK = [];
     for (const k of BLK) { await G.play(); const t1 = await G.mark(); await key(G, k, 140); const s1 = await st(G), y1 = await says(G, t1); const flags = await Q("[!!S.med,!!S.fl,!!auto,!!target]"); if (s1.mode !== 'play' || !y1.some(t => /ใช้ในโลกปัจจุบันไม่ได้$|เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาในโลกปัจจุบันไม่มีสิ่งนี้/.test(t)) || flags.some(Boolean)) badK.push([k, s1.mode, s1.t, y1, flags]) }
-    T('ข10 ปุ่มของโลกผู้ฝึกตน ' + BLK.length + ' ปุ่ม (วิชา ทักษะ อุปกรณ์ โอสถ เควสต์ สมาธิ ทะลวงขั้น เหาะ ทีม สัตว์อสูร สำนัก ร้านหยก และอื่นๆ) กดแล้วเกมบอกว่าใช้ในโลกนี้ไม่ได้ ไม่เปิดเมนู ไม่เข้าสมาธิ ไม่ขึ้นฟ้า', badK.length === 0, badK.slice(0, 6));
+    T('ข10 ปุ่มของโลกผู้ฝึกตน ' + BLK.length + ' ปุ่ม (วิชา ทักษะ อุปกรณ์ โอสถ เควสต์ สมาธิ ทะลวงขั้น เหาะ ทีม วงล้อ สัตว์อสูร สำนัก และอื่นๆ) กดแล้วเกมบอกว่าใช้ในโลกนี้ไม่ได้ ไม่เปิดเมนู ไม่เข้าสมาธิ ไม่ขึ้นฟ้า', badK.length === 0, badK.slice(0, 6));
     { const sx = await snap(G); T('ข11 กดปุ่มที่ถูกปิดครบทุกปุ่มแล้ว ของของโลกผู้ฝึกตนในเซฟยังเท่าเดิมทุกค่า', sx === S0, sdiff(S0, sx)) }
     const bs = await Q('JSON.parse(JSON.stringify(window.__MW.sys.body.BS))');
     T('ข12 ข้อความปิดปุ่ม: ครั้งแรกของแต่ละปุ่มพูดเต็ม (บอกว่าของรออยู่ครบ) กดซ้ำภายใน 1 นาทีพูดสั้น ไม่มีคำสั่งที่ไม่รู้จัก ตัวกั้นไม่ผิดพลาด', bs.full >= 30 && bs.short >= 2 && bs.unk === 0 && bs.err === 0, bs);
@@ -135,7 +136,7 @@ const J = JSON.stringify;
     for (const [k, re, md] of [['m', /แผนที่/, 'menu'], ['r', /^พิกัด x \d+ y \d+ อยู่ที่ลานประตูมิติ/, 'play'], ['Shift+Equal', /^ตอนนี้เวลา /, 'play'], ['F5', /./, 'menu'], ['u', /./, 'menu'], ['Shift+KeyK', /^ในโลกปัจจุบัน กด M เลือกที่หมาย/, 'play'], ['a', /./, 'play'], ['F1', /./, 'menu']]) { await G.play(); const t1 = await G.mark(); await key(G, k, 300); const s1 = await st(G), y1 = await says(G, t1); okL.push([k, s1.mode === md, y1.some(t => re.test(t)) || (md === 'menu' && re.test(String(s1.t || ''))), s1.t]) }
     T('ข13 ปุ่มที่ใช้ได้ทุกโลกยังทำงานในโลกปัจจุบัน: M แผนที่ R พิกัด นาฬิกา F5 ข่าว U คู่มือ ผู้ชี้ทาง (บอกวิธีใช้โลกนี้) A รอบตัว F1 คู่มือปุ่ม', okL.every(x => x[1] && x[2]), okL);
     await G.play(); await key(G, 'F5', 350); await key(G, 'Enter', 350); const nm = await st(G);
-    T('ข14 กด F5 เลือกหมวดทั้งหมด (รายการเรียงจากเก่าไปใหม่) ข่าวล่างสุดคือข่าวรอบ 207 ก่อนหน้าคือข่าวรอบ 206', nm.mode === 'menu' && Array.isArray(nm.items) && /รอบ 207/.test(nm.items[nm.items.length - 1] || '') && /รอบ 206/.test(nm.items[nm.items.length - 2] || ''), nm.items && nm.items.slice(-3));
+    T('ข14 กด F5 เลือกหมวดทั้งหมด (รายการเรียงจากเก่าไปใหม่) ข่าวล่างสุดคือข่าวรอบ 208 ก่อนหน้าคือข่าวรอบ 207 และรอบ 206', nm.mode === 'menu' && Array.isArray(nm.items) && /รอบ 208/.test(nm.items[nm.items.length - 1] || '') && /รอบ 207/.test(nm.items[nm.items.length - 2] || '') && /รอบ 206/.test(nm.items[nm.items.length - 3] || ''), nm.items && nm.items.slice(-3));
     // เปิดเมนูค้างแล้วกดปุ่มของโลกผู้ฝึกตน (ทางเข้าคำสั่งอีกทางของตัวรับปุ่ม)
     await G.play(); await key(G, 'm', 300); let t1 = await G.mark(); await key(G, 's', 300); let s1 = await st(G), y1 = await says(G, t1);
     T('ข15 เปิดเมนูแผนที่ค้างไว้แล้วกด S (ทักษะ) เมนูปิด เกมบอกว่าใช้ในโลกนี้ไม่ได้ ไม่เปิดเมนูทักษะ', s1.mode === 'play' && y1.some(t => /วิชาและทักษะ/.test(t) && /ไม่ได้|ไม่มีสิ่งนี้/.test(t)), [s1.mode, s1.t, y1]);
@@ -283,14 +284,14 @@ const J = JSON.stringify;
     const p1 = await Q("(()=>{const o=window.__PET.o;return {hid:o?o.hid:null,out:S.petOut,vis:PETAPI9.vis()}})()");
     T('จ2 สัตว์อสูรไม่ตามมาดาวเหรินเจียน (ซ่อนตัว ไม่ถูกเก็บเข้าแหวน)', p1.hid === 1 && p1.vis === false && p1.out === prep.got[0], p1);
     await Q("(window.__RJ200.T.D(),S.rj200.reg=1,S.rj200.cash=345,S.rj200.g.leaf=7,S.rj200.stock.lj=4,1)");
-    await key(G, 'i', 350); let m = await st(G);
-    T('จ3 กด I เปิดกระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน: เงินอีแปะ ของที่หาได้จากอาชีพ และวัตถุดิบแผงชา ไม่มีของของโลกผู้ฝึกตน', m.mode === 'menu' && /^กระเป๋าของร่างคนธรรมดาในดาวเหรินเจียน 3 รายการ$/.test(m.t || '') && J(m.items) === J(['เงิน 345 อีแปะ', 'ใบชาสด 7 ใบ', 'ใบชาหลงจิ่ง เหลือ 4']), m);
+    t0 = await G.mark(); await key(G, 'i', 350); let m = await st(G); const bagSay2 = await says(G, t0);
+    T('จ3 กด I เปิดกระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน: เงินอีแปะ ของที่หาได้จากอาชีพ และวัตถุดิบแผงชา ไม่มีของของโลกผู้ฝึกตน', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน' && bagSay2.some(t => t === 'กระเป๋าของร่างคนธรรมดาบนดาวเหรินเจียน 3 รายการ เงิน 345 อีแปะ') && J(m.items) === J(['เงิน 345 อีแปะ', 'ใบชาสด 7 ใบ', 'ใบชาหลงจิ่ง เหลือ 4']), [m, bagSay2]);
     await G.play(); t0 = await G.mark(); await key(G, 'h', 300); sy = await says(G, t0);
-    const hOk = sy.length === 1 && /^ร่างคนธรรมดาในดาวเหรินเจียน แรงกาย \d+ จาก 100/.test(sy[0]);
+    const hOk = sy.length === 1 && /^ร่างคนธรรมดาบนดาวเหรินเจียน แรงกาย \d+ จาก 100/.test(sy[0]);
     t0 = await G.mark(); await key(G, 'l', 300); sy = await says(G, t0);
     T('จ4 กด H ได้ยินแรงกายของร่างนี้ กด L ได้ยินว่าอยู่ในร่างคนธรรมดาของดาวเหรินเจียนและเงินอีแปะ', hOk && sy.length === 1 && /^เจ้าอยู่ในร่างคนธรรมดาของดาวเหรินเจียน ชื่อ ทดสอบร่างคนธรรมดา เงิน 345 อีแปะ/.test(sy[0]), [hOk, sy]);
     const badK = [];
-    for (const k of ['Digit1', 'KeyS', 'KeyC', 'KeyV', 'KeyZ', 'KeyB', 'KeyX', 'KeyG', 'Shift+KeyB', 'Shift+KeyU', 'Space']) { await G.play(); const t1 = await G.mark(); await key(G, k, 140); const s1 = await st(G), y1 = await says(G, t1); const fl = await Q("[!!S.med,!!S.fl,!!auto]"); if (s1.mode !== 'play' || !y1.some(t => /ใช้ในดาวเหรินเจียนไม่ได้$|เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาในดาวเหรินเจียนไม่มีสิ่งนี้/.test(t)) || fl.some(Boolean)) badK.push([k, s1.mode, y1, fl]) }
+    for (const k of ['Digit1', 'KeyS', 'KeyC', 'KeyV', 'KeyZ', 'KeyB', 'KeyX', 'KeyG', 'Shift+KeyB', 'Shift+KeyU', 'Space']) { await G.play(); const t1 = await G.mark(); await key(G, k, 140); const s1 = await st(G), y1 = await says(G, t1); const fl = await Q("[!!S.med,!!S.fl,!!auto]"); if (s1.mode !== 'play' || !y1.some(t => /ใช้บนดาวเหรินเจียนไม่ได้$|เป็นของโลกผู้ฝึกตน ร่างคนธรรมดาบนดาวเหรินเจียนไม่มีสิ่งนี้/.test(t)) || fl.some(Boolean)) badK.push([k, s1.mode, y1, fl]) }
     T('จ5 บนดาวเหรินเจียน ปุ่มของโลกผู้ฝึกตน 11 ปุ่มถูกปิดเหมือนกัน นั่งสมาธิไม่ได้แล้ว (เดิมนั่งได้อัตราพื้นฐาน)', badK.length === 0, badK.slice(0, 4));
     await G.play(); await key(G, 'Minus', 400); m = await st(G);
     T('จ6 ปุ่มขีดกลาง สมุดอาชีพของดาวเหรินเจียน ยังเปิดได้', m.mode === 'menu' && /สมุดอาชีพ/.test(m.t || ''), [m.mode, m.t]);

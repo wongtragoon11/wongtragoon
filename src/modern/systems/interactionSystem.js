@@ -107,9 +107,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ปุ่มของโลกผู้ฝึกตน เช่น ปุ่มเลขใช้วิชา S ทักษะ C อุปกรณ์ V โอสถ G เควสต์ Z นั่งสมาธิ B ทะลวงขั้น X เหาะ และปุ่มสำนัก ใช้ในโลกมนุษย์ไม่ได้ กดแล้วเกมบอกว่าใช้ในโลกนี้ไม่ได้',
   'ปุ่มเดิน M แผนที่ Enter คุย แชท สหาย คู่มือ ข่าว และการตั้งค่า ใช้ได้เหมือนเดิมทุกโลก',
   'กลับโลกผู้ฝึกตนทางค่ายกลกลางเมืองหลินเจียง หรือทางประตูมิติบนลานประตูมิติ กลับแล้ววิญญาณเข้าร่างผู้ฝึกตน ขั้นพลัง วิชา ของ และสัตว์อสูรกลับมาเหมือนเดิมทุกอย่าง สัตว์อสูรที่ออกมาอยู่ก่อนไปจะออกมาอยู่ข้างตัวเอง',
-  'โลกมนุษย์ไม่มีที่แลกเงินตราของโลกผู้ฝึกตน เงินของแต่ละโลกใช้ได้ในโลกนั้นเท่านั้น'];
+  'โลกมนุษย์ไม่มีที่แลกเงินตราของโลกผู้ฝึกตน เงินของแต่ละโลกใช้ได้ในโลกนั้นเท่านั้น',
+  'เช็กอินรายวัน กด J และร้านหยกเซียน กด F7 เป็นของบัญชี ใช้ได้ทุกโลกรวมถึงโลกมนุษย์ ของที่ได้เก็บไว้ในกระเป๋าของโลกผู้ฝึกตน ไม่ได้อยู่ในกระเป๋าของร่างคนธรรมดา กลับไปแล้วใช้ได้'];/* รอบ 208 */
  const gOpen7=()=>{try{menu('คู่มือ '+TT7,G7.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide7',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 207',e)}};
- const gPut7=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r207!==gOpen7){O.r207=gOpen7;f++}}catch(e){}
+ const gPut7=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r207!==gOpen7){O.r207=gOpen7;f++}if(O.r208!==gOpen7){O.r208=gOpen7;f++}/* รอบ 208: ข่าวรอบ 208 เปิดคู่มือร่างคนธรรมดาเล่มเดียวกัน (มีบรรทัดเช็กอินและร้านหยกเซียนแล้ว) */}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT7);if(!e){G.unshift([TT7,G7.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G7.length||e[1].some((t,i)=>t!==G7[i])){e[1]=G7.slice();f++}}}catch(e){}return f};
  const gPut=()=>{let f=gPut7();try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r206!==gOpen){O.r206=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT),want=GL();if(!e){G.unshift([TT,want.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==want.length||e[1].some((t,i)=>t!==want[i])){e[1]=want.slice();f++}}}catch(e){}return f};
@@ -123,17 +124,26 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'เอาโต๊ะแลกเงินตราของโลกผู้ฝึกตนออกจากโลกมนุษย์ทั้งสองใบแล้ว โลกมนุษย์ไม่มีของที่เกี่ยวกับโลกผู้ฝึกตน',
   'โลกปัจจุบันยังปิดอยู่ ระหว่างนี้ปรับเสียงไว้รอ รถวิ่งอยู่บนถนนจริง เสียงเท้าต่างกันตามพื้น ถนนคอนกรีต ทางเท้าแผ่นหิน ลานกระเบื้อง สนามหญ้า และกรวด เสียงเท้าบนกรวดเป็นก้าวเดียวต่อหนึ่งก้าว เสียงบรรยากาศดังขึ้น',
   CRED7];
- let NO=null,NO7=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
+ /* รอบ 208: ข่าวของการเปิดเช็กอินรายวันและร้านหยกเซียนในโลกมนุษย์ (ผู้บงการสั่ง 6 ธ.ค. 2569) */
+ const HEAD8='เช็กอินรายวันและร้านหยกเซียนใช้ได้ทุกโลกเหมือนเดิม รอบ 208';
+ const NB8=['เช็กอินรายวัน กด J และร้านหยกเซียน กด F7 กลับมาใช้ได้บนดาวเหรินเจียนและในโลกปัจจุบันแล้ว ไม่ต้องกลับโลกผู้ฝึกตนก่อน',
+  'ของที่ได้จากเช็กอินและร้านหยกเซียนเก็บไว้ในกระเป๋าของโลกผู้ฝึกตน ตอนอยู่ในร่างคนธรรมดา กด I จะเห็นเฉพาะของของโลกนั้น กลับโลกผู้ฝึกตนแล้วของที่ได้อยู่ในกระเป๋า ใช้ได้ทันที',
+  'วงล้อโชคชะตา ทีมของผู้ฝึกตน และปุ่มอื่นของโลกผู้ฝึกตน ยังใช้ในโลกมนุษย์ไม่ได้ตามเดิม',
+  'แก้เสียงอ่านตอนเปิดกระเป๋าของร่างคนธรรมดา เดิมพูดจำนวนรายการซ้ำสองครั้ง ตอนนี้พูดครั้งเดียว'];
+ let NO=null,NO7=null,NO8=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
  const nPut=()=>{try{if(NEWS.some(n=>n&&n.gd==='r206'))return 0;if(NO){NEWS.push(NO);return 1}NO={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r206',h:HEAD,b:NB.slice()};NEWS.push(NO);return 1}catch(e){MW.er('act','ข่าว',e)}return 0};
  const newsOk=()=>{const n=NEWS.find(x=>x&&x.gd==='r206');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-5]/.test(String(x.gd||''))&&x.id>=n.id)};
  /* รอบ 207: ข่าวรอบ 207 ใส่หลังข่าวรอบ 206 เสมอ เลขข่าวจึงมากกว่า (เป็นข่าวล่าสุดของรอบ 200 ถึง 207) */
  const nPut7=()=>{try{if(NEWS.some(n=>n&&n.gd==='r207'))return 0;if(!NEWS.some(n=>n&&n.gd==='r206'))nPut();if(NO7){NEWS.push(NO7);return 1}NO7={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r207',h:HEAD7,b:NB7.slice()};NEWS.push(NO7);return 1}catch(e){MW.er('act','ข่าวรอบ 207',e)}return 0};
  const newsOk7=()=>{const n=NEWS.find(x=>x&&x.gd==='r207');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-6]/.test(String(x.gd||''))&&x.id>=n.id)};
+ /* รอบ 208: ข่าวรอบ 208 ใส่หลังข่าวรอบ 207 เสมอ เลขข่าวจึงมากที่สุด */
+ const nPut8=()=>{try{if(NEWS.some(n=>n&&n.gd==='r208'))return 0;if(!NEWS.some(n=>n&&n.gd==='r207'))nPut7();if(NO8){NEWS.push(NO8);return 1}NO8={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_SYS],gd:'r208',h:HEAD8,b:NB8.slice()};NEWS.push(NO8);return 1}catch(e){MW.er('act','ข่าวรอบ 208',e)}return 0};
+ const newsOk8=()=>{const n=NEWS.find(x=>x&&x.gd==='r208');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-7]/.test(String(x.gd||''))&&x.id>=n.id)};
  const strOk=t=>typeof t==='string'&&t.trim().length>0&&!BAD.test(t);
- const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,G7,[TT7],LT,LF,SIGN(),Object.values(DO),[VW.n]);
- MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
+ const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,HEAD8,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,NB8,G7,[TT7],LT,LF,SIGN(),Object.values(DO),[VW.n]);
+ MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,nPut8,newsOk8,NB8,HEAD8,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
   init:()=>{put();bind();gPut();try{renderMob()}catch(e){}},
-  start:()=>{nPut();nPut7();gPut();setTimeout(gPut,4000)},
+  start:()=>{nPut();nPut7();nPut8();gPut();setTimeout(gPut,4000)},
   tick:now=>{gateTick(now);if(now-gpT>=2000){gpT=now;gPut()}},/* คู่มือ U ตามสิทธิ์ล่าสุด (บัญชีที่ได้รับอนุญาตเห็นคู่มือละเอียด) ตรวจทุก 2 วินาที เขียนเฉพาะตอนเนื้อหาไม่ตรง */
   dgh:is=>{try{ALLT().forEach(t=>{if(!strOk(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความเสีย '+String(t).slice(0,40));else if(SAYRX.test(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความไปตรงรูปแบบที่เล่นเสียงประกอบเดิม '+t.slice(0,40))})}catch(e){is.push('โลกปัจจุบัน การโต้ตอบ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('a_vw','ประตูมิติในหมู่บ้านลำธารใสอยู่ในโลกและอยู่ที่เดิม',()=>W.includes(VW)&&VW.x===VP[0]&&VW.y===VP[1]&&VW.z==='v',()=>{put()},{sys:'act'});
@@ -147,6 +157,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
 /* รอบ 207: กฎ a_fly a_med a_pet ย้ายไปเป็น b_fly b_med b_pet ของระบบร่างคนธรรมดา (ครอบคลุมดาวเหรินเจียนด้วย) */
  MW.rule('a_news','ข่าว F5 ของรอบ 206 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 206',()=>!MW.started||newsOk(),()=>{nPut()},{sys:'act',g:2000});
  MW.rule('a_news7','ข่าว F5 ของรอบ 207 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 207',()=>!MW.started||newsOk7(),()=>{nPut7()},{sys:'act',g:2000});
+ MW.rule('a_news8','ข่าว F5 ของรอบ 208 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 208',()=>!MW.started||newsOk8(),()=>{nPut8()},{sys:'act',g:2000});
  MW.rule('a_guide','คู่มือละเอียดของโลกปัจจุบัน',()=>!!window.__GOPEN&&window.__GOPEN.r206===gOpen&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT&&Array.isArray(x[1])&&x[1].length===GL().length),()=>{gPut()},{sys:'act',g:5000});
  MW.rule('a_guide7','คู่มือละเอียดของร่างคนธรรมดาในโลกมนุษย์',()=>!!window.__GOPEN&&window.__GOPEN.r207===gOpen7&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT7&&Array.isArray(x[1])&&x[1].length===G7.length),()=>{gPut7()},{sys:'act',g:5000});
  MW.rule('a_open','เฟส 1 เปิดเฉพาะบัญชีที่ได้รับอนุญาต (เปิดให้ทุกคนเมื่อผู้บงการสั่งเท่านั้น)',()=>MW.OPEN===false,null,{sys:'act',s:1});

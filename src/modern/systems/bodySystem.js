@@ -10,48 +10,55 @@
      คำสั่งใหม่ที่ยังไม่มีในตาราง ปิดในโลกมนุษย์ไว้ก่อน และกฎ b_kc ฟ้องให้รอบถัดไปจัดชนิด (กันลืม: เพิ่มปุ่มใหม่แล้วลืมดูแลโลกมนุษย์)
    ฟังก์ชันต้นฉบับที่ถามไฟล์นี้ (MW.hw): ความเร็วเดิน (ร่างคนธรรมดาไม่มีลมปราณหนุนเท้า) เสียงเกราะโลหะตอนเดิน สัตว์อสูรที่ออกมาอยู่ (รอในโลกผู้ฝึกตน ไม่ตามมา)
      ผู้ติดตามจากสำนัก การเรียกสัตว์อสูร การนั่งสมาธิ ตัวเพิ่มแต้มจากสมาธิ (medAdd183 ไม่เพิ่มแต้มในโลกมนุษย์) เรดาร์ผู้เล่น (ไม่บอกฉายาของคนที่อยู่ในโลกมนุษย์)
-   ตัวเก็บกวาดตอนเข้าโลกมนุษย์ และตัวซ่อมทุก 3 วินาที: ลงจากฟ้า เลิกสมาธิ ปิดออโต้ ปล่อยเป้า ลงจากหลังสัตว์อสูร ซ่อนสัตว์อสูร ===== */
+   ตัวเก็บกวาดตอนเข้าโลกมนุษย์ และตัวซ่อมทุก 3 วินาที: ลงจากฟ้า เลิกสมาธิ ปิดออโต้ ปล่อยเป้า ลงจากหลังสัตว์อสูร ซ่อนสัตว์อสูร
+   รอบ 208 (ผู้บงการสั่ง 6 ธ.ค. 2569 "เช็คอินหยกเซียนได้เหมือนเดิม"): เช็กอินรายวัน (checkin) และร้านหยกเซียน (prem126) เป็นของบัญชี ใช้ได้ทุกโลก ชนิด ok
+     ของที่ได้จากสองอย่างนี้เข้ากระเป๋าของโลกผู้ฝึกตนตามเดิม (ไม่เข้ากระเป๋าของร่างคนธรรมดา) ปุ่ม L คู่มือ U และข่าว F5 บอกว่าของพวกนั้นรออยู่ที่ไหน
+     รายการในกระเป๋าของร่างมีเฉพาะของจริงของร่างนั้น ไม่แทรกบรรทัดคำอธิบาย จำนวนรายการที่ได้ยินจึงตรงกับของที่มี
+     วงล้อโชคชะตาและทีมของผู้ฝึกตนยังปิดในโลกมนุษย์ (ผู้บงการยังไม่ได้สั่งเปิด) / คำบุพบทตามโลก: ในโลกปัจจุบัน บนดาวเหรินเจียน
+     แก้บั๊ก B208-01: หัวข้อกระเป๋าของร่างเคยใส่จำนวนรายการเอง แล้วเมนูพูดจำนวนซ้ำอีกครั้ง (ได้ยิน "3 รายการ 3 รายการ") ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const WN={mw:'โลกปัจจุบัน',rj:'ดาวเหรินเจียน'};
+ const WP={mw:'ในโลกปัจจุบัน',rj:'บนดาวเหรินเจียน'};/* รอบ 208: ชื่อโลกพร้อมคำบุพบทที่คนพูดจริง (อยู่ในโลก อยู่บนดาว) */
  /* โลกมนุษย์ที่ตำแหน่ง x y ('mw' 'rj' หรือ '' = ไม่ใช่โลกมนุษย์) จำผลของตำแหน่งล่าสุดไว้ ฟังก์ชันต้นฉบับถามทุกก้าวจึงไม่ต้องไล่ตารางเขตซ้ำ */
  const at=(x,y)=>{try{const z=zoneAt(x,y);return z?(z.mw?'mw':(z.rj?'rj':'')):''}catch(e){return ''}};
  const HC={x:NaN,y:NaN,w:'',n:0};
  const hw=()=>{try{if(S.x===HC.x&&S.y===HC.y)return HC.w;HC.x=S.x;HC.y=S.y;HC.w=at(S.x,S.y);HC.n++;return HC.w}catch(e){return ''}};
  /* ---------- ตารางคำสั่ง ---------- */
  const KC={};const kput=(k,L)=>L.split(' ').forEach(a=>{KC[a]=k});
- kput('ok','fwd back left right tl tr snap map nav go radar pradar pos enter del esc help guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14');
+ kput('ok','fwd back left right tl tr snap map nav go radar pradar pos enter del esc help guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14 checkin prem126');/* รอบ 208: เช็กอินรายวันและร้านหยกเซียนเป็นของบัญชี ใช้ได้ทุกโลก */
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
- kput('x','slot give auto skills med brk hpchk fly quest party equip insight checkin wheel secrets rumors forbid divine fate sect15 eatMenu pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat prem126 soul mradar mradarB herbMenu tgtN tgtP tgtCat pvp shipSit');
+ kput('x','slot give auto skills med brk hpchk fly quest party equip insight wheel secrets rumors forbid divine fate sect15 eatMenu pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtN tgtP tgtCat pvp shipSit');
  /* ชื่อสิ่งที่ปิด (พูดให้ผู้เล่นรู้ว่ากดอะไรไป) */
  const LB={slot:'วิชา',give:'การมอบของให้ผู้เล่นอื่น',auto:'การใช้วิชาอัตโนมัติ',skills:'วิชาและทักษะ',med:'การนั่งสมาธิ',brk:'การทะลวงขั้น',hpchk:'การเช็กเลือดเป้าหมาย',fly:'การขี่กระบี่เหาะ',
-  quest:'เควสต์',party:'ทีมของผู้ฝึกตน',equip:'อุปกรณ์',insight:'ใจยุทธ์',checkin:'เช็กอินรายวัน',wheel:'วงล้อโชคชะตา',secrets:'ตำราลับ',rumors:'ข่าวลือยุทธภพ',forbid:'ศาสตร์ต้องห้าม',
+  quest:'เควสต์',party:'ทีมของผู้ฝึกตน',equip:'อุปกรณ์',insight:'ใจยุทธ์',wheel:'วงล้อโชคชะตา',secrets:'ตำราลับ',rumors:'ข่าวลือยุทธภพ',forbid:'ศาสตร์ต้องห้าม',
   divine:'พยากรณ์ฟ้าลิขิต',fate:'วาสนาระหว่างเดินทาง',sect15:'สำนัก',eatMenu:'โอสถ',pet:'สัตว์อสูรเลี้ยง',pcap:'การจับอสูร',pride:'การขี่สัตว์อสูร',home75:'การกลับหน้าประตูสำนัก',
-  nljour:'บันทึกการสำรวจดินแดนใจกลาง',xp84:'แต้มฝึกฝน',vt85:'การฉีกมิติ',tgstat:'สมาคมพ่อค้าสี่ธาตุ',sgstat:'สมาคมเรือเหาะ',prstat:'ขบวนผู้ยิ่งใหญ่',prem126:'ร้านหยกเซียน',
+  nljour:'บันทึกการสำรวจดินแดนใจกลาง',xp84:'แต้มฝึกฝน',vt85:'การฉีกมิติ',tgstat:'สมาคมพ่อค้าสี่ธาตุ',sgstat:'สมาคมเรือเหาะ',prstat:'ขบวนผู้ยิ่งใหญ่',
   soul:'วิญญาณอุปกรณ์',mradar:'เรดาร์สมุนไพร',mradarB:'การเช็กอสูร',herbMenu:'สมุนไพรและของที่เก็บได้',tgtN:'การเลือกเป้า',tgtP:'การเลือกเป้า',tgtCat:'การเลือกเป้า',pvp:'การสู้ผู้เล่น',shipSit:'เรือเหาะ'};
  const TX={
   keep:'ของ เงิน วิชา ขั้นพลัง และสัตว์อสูรของโลกผู้ฝึกตนรออยู่ครบ กลับไปแล้วใช้ได้เหมือนเดิม',
-  body:w=>'ร่างคนธรรมดาใน'+WN[w],
+  body:w=>'ร่างคนธรรมดา'+WP[w],
   pet:'สัตว์อสูรรอเจ้าอยู่ในโลกผู้ฝึกตน กลับไปแล้วจะออกมาอยู่ข้างตัวเหมือนเดิม',
-  med:w=>'ร่างคนธรรมดาใน'+WN[w]+'ไม่มีลมปราณ นั่งสมาธิไม่ได้',
-  sum:w=>'ร่างคนธรรมดาใน'+WN[w]+'เรียกสัตว์อสูรไม่ได้ '+'สัตว์อสูรรออยู่ในโลกผู้ฝึกตน',
-  emptyBag:'กระเป๋าของร่างนี้ว่างเปล่า'};
+  med:w=>'ร่างคนธรรมดา'+WP[w]+'ไม่มีลมปราณ นั่งสมาธิไม่ได้',
+  sum:w=>'ร่างคนธรรมดา'+WP[w]+'เรียกสัตว์อสูรไม่ได้ '+'สัตว์อสูรรออยู่ในโลกผู้ฝึกตน',
+  emptyBag:'กระเป๋าของร่างนี้ว่างเปล่า',
+  acct:'ของจากเช็กอินรายวันและร้านหยกเซียนเก็บไว้ในกระเป๋าของโลกผู้ฝึกตน'};/* รอบ 208: ต่อท้ายคำตอบของปุ่ม L */
  const BS={n:0,full:0,short:0,route:0,unk:0,err:0,last:'',lt:{},cl:0,clN:0,trans:0,w:'',enterT:0};
  const msg=(a,w)=>{const nm=LB[a]||'คำสั่งนี้',now=Date.now(),t=BS.lt[a]||0;BS.lt[a]=now;
-  if(now-t<60000){BS.short++;return nm+' ใช้ใน'+WN[w]+'ไม่ได้'}BS.full++;return nm+' เป็นของโลกผู้ฝึกตน '+TX.body(w)+'ไม่มีสิ่งนี้ '+TX.keep};
+  if(now-t<60000){BS.short++;return nm+' ใช้'+WP[w]+'ไม่ได้'}BS.full++;return nm+' เป็นของโลกผู้ฝึกตน '+TX.body(w)+'ไม่มีสิ่งนี้ '+TX.keep};
  /* ---------- คำสั่งของร่างคนธรรมดา ---------- */
  const RJ=()=>window.__RJ200;
  const ST=()=>MW.sys.state&&MW.sys.state.ST;
  const bagMw=()=>{const T=ST(),E=MW.sys.econ;if(!T||!T.has())return say(TX.emptyBag);const it=[];const c=E&&E.cashTxt();if(c)it.push({t:c,a:'cash'});
   T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น'),k})});
   if(!it.length)return say(TX.emptyBag);
-  menu('กระเป๋าของ'+TX.body('mw')+' '+it.length+' รายการ',it,{mw:'bag',ent:x=>{if(!x)return;if(x.a==='cash')return say(x.t+' อยู่ในกระเป๋าสตางค์',1);
+  menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',ent:x=>{if(!x)return;if(x.a==='cash')return say(x.t+' อยู่ในกระเป๋าสตางค์',1);
    if(x.k==='phone'){try{MW.sys.act.clock()}catch(e){say(x.t,1)}return}if(x.k==='wallet')return say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1);say(x.t,1)}})};
  const bagRj=()=>{const R0=RJ();let L=null;try{L=R0&&typeof R0.bag==='function'?R0.bag():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e)}
-  if(!Array.isArray(L)||!L.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('rj')+' '+L.length+' รายการ',L.map(t=>({t})),{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
+  if(!Array.isArray(L)||!L.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('rj'),L.map(t=>({t})),{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
  const bodyTxt=w=>{let t=TX.body(w);if(w==='rj'){try{const R0=RJ(),b=R0&&typeof R0.body==='function'?R0.body():'';if(b)t+=' '+b}catch(e){MW.er('body','อ่านแรงกาย',e)}}
   else t+=' สุขภาพปกติ';return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
-  return 'เจ้าอยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep};
+  return 'เจ้าอยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep+' '+TX.acct};
  const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
   :'บนดาวเหรินเจียน กดขีดกลาง เปิดสมุดอาชีพ กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด U อ่านคู่มือ กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง';
  const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>say(naviTxt(w),1)};
@@ -67,17 +74,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(f){BS.cl++;BS.clN+=f;MW.note('เก็บกวาดร่างในโลกมนุษย์ '+why+' '+f)}}catch(e){MW.er('body','เก็บกวาด',e)}return f};
  /* ลูปเกม: จับการข้ามเข้าออกโลกมนุษย์ทั้งสองใบ (ลูปของแกนกลางจับเฉพาะโลกปัจจุบัน) */
  const tick=now=>{const w=hw();if(w!==BS.w){const o=BS.w;BS.w=w;BS.trans++;if(w){BS.enterT=now;const p=(()=>{try{return !!(PETAPI9&&PETAPI9.out())}catch(e){return false}})();clean('เข้า'+WN[w]);
-    if(p&&!o)setTimeout(()=>{try{if(hw())say(TX.pet)}catch(e){}},1600)}MW.note(w?'เข้าร่างคนธรรมดาใน'+WN[w]:'กลับร่างผู้ฝึกตน')}
+    if(p&&!o)setTimeout(()=>{try{if(hw())say(TX.pet)}catch(e){}},1600)}MW.note(w?'เข้าร่างคนธรรมดา'+WP[w]:'กลับร่างผู้ฝึกตน')}
   else if(w&&now-(BS.ck||0)>=1000){BS.ck=now;if(leak().length)clean('ตัวเฝ้า')}};
  /* ทุกคำสั่งใน KEYS มีชนิด (คำสั่งที่ตารางรู้จักแต่ไม่มีใน KEYS ตอนนี้ไม่เป็นไร เช่น shipSit มีเฉพาะตอนอยู่บนเรือ) */
  const unk=()=>{try{return Array.from(new Set(Object.values(KEYS))).filter(a=>!KC[a])}catch(e){return ['อ่าน KEYS ไม่ได้']}};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[TX.keep,TX.pet,TX.emptyBag,TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),naviTxt('mw'),naviTxt('rj')].concat(Object.values(LB));
+ const ALLT=()=>[TX.keep,TX.pet,TX.emptyBag,TX.acct,TX.body('mw'),TX.body('rj'),TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),naviTxt('mw'),naviTxt('rj')].concat(Object.values(LB));
  const srcOk=()=>{const o=[];try{const h=typeof HOOK.handle0==='function'?HOOK.handle0.toString():'';/* handle ถูกห่อด้วยตัวถามรหัสของรอบ 193 อ่านตัวต้นฉบับที่เก็บไว้ */if((h.match(/__MW\.hwKey/g)||[]).length<8)o.push('ตัวรับปุ่ม');if(!spdMul.toString().includes('__MW'))o.push('ความเร็วเดิน');
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};
  MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
- MW.reg('body',{WN,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagRj,bodyTxt,whoTxt,naviTxt,ALLT,tick,
+ MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagRj,bodyTxt,whoTxt,naviTxt,ALLT,tick,
   init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))is.push('ร่างคนธรรมดา: ข้อความเสีย '+String(t).slice(0,40))});unk().forEach(a=>is.push('ร่างคนธรรมดา: คำสั่ง '+a+' ยังไม่ได้จัดชนิดในโลกมนุษย์'));
    srcOk().forEach(w=>is.push('ร่างคนธรรมดา: ฟังก์ชันต้นฉบับไม่ได้ถามโลกมนุษย์ '+w));Object.keys(KC).forEach(a=>{if(KC[a]==='x'&&!LB[a])is.push('ร่างคนธรรมดา: คำสั่งที่ปิด '+a+' ไม่มีชื่อ')})}
