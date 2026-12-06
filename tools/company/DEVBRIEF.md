@@ -285,7 +285,7 @@ Note: the tick figure comes from 200 ticks called back to back, when almost ever
 2. Bind three ways (5.3) in `init`, with rules whose repair re-binds; kind in `KC`; `MWR`, `MWL`, `LB` for mwx; a contextual phone button when the command depends on a situation.
 3. Menu: title without a count, never an empty list, every string in `ALLT`, a `mw:'tag'`, `ent` wrapped in try/catch, "ปิดเมนู" spoken when your code closes it, `mode==='play'` checked before opening from a timer.
 4. First feedback of a key must be immediate speech through `MW.tell`; repeated presses must be harmless (test rapid presses and a press while another menu is open).
-5. Tests: t_keysweep.js modern-world variant; r203/t_phone.js group counts when MOBG changes; the key lists of r207/t_hw.js; rule b_kc; manual lines naming the key (IS:65 `naviTxt` in BS, guide lines).
+5. Tests: t_keysweep.js modern-world variant; r203/t_phone.js group counts when MOBG changes; the key lists of r207/t_hw.js; rule b_kc; manual lines naming the key (`naviTxt` at BS:65, guide lines in IS).
 11.4 Adding a zone or district:
 1. Decide first: more zone ids, or one zone. More ids → doorway stop at every border unless both are `open` (4.6), five companion tables per id (4.5), `zchg` handling, and per-zone grids; mw1 itself must keep id, place, layout and house numbers.
 2. Zone record (4.4) declared by a build-script patch beside the mw1 pre-declaration; rectangle ≥ 400-500 cells per side, no overlap, all coordinates ≥ 0; rules like w_zone, w_fz, w_size for each id.
