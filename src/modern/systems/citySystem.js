@@ -47,10 +47,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const GATE={drv:[296,286,303,289],conf:[[296,286,303,289],[297,290,302,296]],out:{ln:'vS',s1:sAt(lane.vS,301.5,285.0),s2:lane.vS.len-0.2,to:'mE0',sIn:sAt(lane.mE0,308,291)},in:{ln:'mE0',sTurn:sAt(lane.mE0,294,291),to:'vN',sIn:0.5}};
  /* ปากซอย: รถออกจากซอยฝั่งตะวันตกเลี้ยวขวาตัดขาขึ้นเหนือไปเข้าขาลงใต้ ฝั่งตะวันออกเลี้ยวซ้ายเข้าขาลงใต้ / รถกลับบ้านจากขาขึ้นเหนือ เลี้ยวซ้ายเข้าฝั่งตะวันตก เลี้ยวขวาตัดขาลงใต้เข้าฝั่งตะวันออก */
  const SOIJ=SOIT.map((t,i)=>{const k=i+1;return{k,t,
-  wo:{ln:'s'+k+'wo',to:'vS',sIn:sAt(lane.vS,301.5,t+6),cross:[{ln:'vN',s:sAt(lane.vN,297.5,t+4.5)}],merge:{ln:'vS',s:sAt(lane.vS,301.5,t+6)}},
-  eo:{ln:'s'+k+'eo',to:'vS',sIn:sAt(lane.vS,301.5,t+7),cross:[],merge:{ln:'vS',s:sAt(lane.vS,301.5,t+7)}},
-  wi:{from:'vN',sTurn:sAt(lane.vN,297.5,t+7),to:'s'+k+'wi',sIn:0.5,cross:[]},
-  ei:{from:'vN',sTurn:sAt(lane.vN,297.5,t+5),to:'s'+k+'ei',sIn:0.5,cross:[{ln:'vS',s:sAt(lane.vS,301.5,t+4.5)}]}}});
+  wo:{ln:'s'+k+'wo',to:'vS',sIn:sAt(lane.vS,301.5,t+6),cross:[{ln:'vN',s:sAt(lane.vN,297.5,t+4.5)}],merge:{ln:'vS',s:sAt(lane.vS,301.5,t+6)},gw:['s'+k+'eo'],yw:['s'+k+'eo']},
+  eo:{ln:'s'+k+'eo',to:'vS',sIn:sAt(lane.vS,301.5,t+7),cross:[],merge:{ln:'vS',s:sAt(lane.vS,301.5,t+7)},gw:['s'+k+'wo'],yw:[]},
+  wi:{from:'vN',sTurn:sAt(lane.vN,297.5,t+7),to:'s'+k+'wi',sIn:0.5,cross:[],gw:[]},
+  ei:{from:'vN',sTurn:sAt(lane.vN,297.5,t+5),to:'s'+k+'ei',sIn:0.5,cross:[{ln:'vS',s:sAt(lane.vS,301.5,t+4.5)}],gw:['s'+k+'wo']}}});
+ /* gw = ช่องทางที่ถ้ามีรถตัดสินใจออกไปแล้ว (go) ยังไม่พ้นปากซอย ต้องรอ (เส้นทางตัดกันหรือเข้าช่องเดียวกัน) / yw = ช่องทางที่ถ้ามีรถรออยู่ที่เส้น ต้องให้ไปก่อน (ออกจากซอยเลี้ยวขวาตัดหน้า ให้คันที่เลี้ยวซ้ายจากฝั่งตรงข้ามไปก่อน) */
  const inB=(b,l,t)=>l>=b[0]&&l<=b[2]&&t>=b[1]&&t<=b[3];
  const loc=(x,y)=>{const W0=Wd();return W0?[x-W0.X0,y-W0.Y0]:[NaN,NaN]};
  const lanesAtL=(l,t)=>{const o=[];for(const id of order){if(inB(lane[id].band,l,t))o.push(id)}return o};
@@ -66,15 +67,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      const ok=k===T.ROAD||k===T.CROSS||(k===T.BARR&&a.cls==='main')||(k===T.SIDE&&inB(GATE.drv,l,t)&&(id==='vN'||id==='vS'));if(!ok){o.push(id+' หลุดผิวถนนที่ '+l+','+t);break}}});
    ['vN','vS'].forEach(id=>{const a=lane[id];if(a.ay<0||a.by<0)o.push(id+' พิกัดติดลบ')});
    const xs=Object.keys(xw).map(k=>xw[k]);xs.forEach(z=>{for(let c=z.c0;c<=z.c1;c++){if(W0.tileL(c,291)!==T.CROSS||W0.tileL(c,304)!==T.CROSS)o.push('ทางม้าลาย '+z.id+' ไม่ตรงกริด')}});
-   SOIJ.forEach(j=>{if(!lane[j.wo.ln]||!lane[j.eo.ln]||!lane[j.wi.to]||!lane[j.ei.to])o.push('ปากซอย '+j.k+' ชี้ช่องทางที่ไม่มี')});
+   SOIJ.forEach(j=>{if(!lane[j.wo.ln]||!lane[j.eo.ln]||!lane[j.wi.to]||!lane[j.ei.to]||[j.wo,j.eo,j.wi,j.ei].some(m=>!Array.isArray(m.gw)||m.gw.concat(m.yw||[]).some(l=>!lane[l])))o.push('ปากซอย '+j.k+' ชี้ช่องทางที่ไม่มี')});
    if(!lane[GATE.out.to]||!lane[GATE.in.to])o.push('ประตูหมู่บ้านชี้ช่องทางที่ไม่มี')}catch(e){o.push('ตัวตรวจกราฟถนนพัง '+e.message)}return o};
  /* ข้อทดสอบตัวเอง: ค่าแฮชที่จดไว้ (ทุกเครื่อง ทุกเบราว์เซอร์ต้องได้ค่านี้) */
  const selfT=()=>{const F=[];try{if(h32(1,2,3)!==h32(1,2,3))F.push('แฮชไม่คงที่');const v=[h32(0),h32('mE0',1796551938),h32(GEN,'E',1800000000)];if(v.some(x=>!Number.isInteger(x)||x<0||x>4294967295))F.push('แฮชเกินช่วง');
    const r=rng(7),a=[r(),r(),r()];if(a.some(x=>!(x>=0&&x<1)))F.push('ตัวสุ่มเกินช่วง');const r2=rng(7);if(r2()!==a[0])F.push('ตัวสุ่มจากเมล็ดเดียวกันไม่ตรงกัน');
-   if(SELF.h!==null&&SELF.h!==v.join(','))F.push('ค่าแฮชไม่ตรงค่าที่จดไว้')}catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
- const SELF={h:null};
+   if(v.join(',')!==SELF.h)F.push('ค่าแฮชไม่ตรงค่าที่จดไว้');if(a[0]!==SELF.r7)F.push('ตัวสุ่มไม่ตรงค่าที่จดไว้');if(h32('ไทย',3)!==SELF.th)F.push('แฮชข้อความภาษาไทยไม่ตรงค่าที่จดไว้')}catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
+ /* ค่าที่จดไว้ คำนวณนอกเกมครั้งเดียวด้วย Node 22 (7 ธ.ค. 2569) ทุกเครื่อง ทุกเบราว์เซอร์ต้องได้ค่านี้ ถ้าแก้สูตร h32 rng หรือ GEN ต้องคำนวณใหม่และแก้ที่นี่พร้อมชุดทดสอบ (ข้อตรวจ V210-2 ข้อ 11) */
+ const SELF={h:'2488251732,2068425900,2346057013',r7:0.011704753153026104,th:574949459};
  MW.reg('city',{GEN,h32,rng,RG,rgBad,selfT,SELF,
-  init:()=>{try{SELF.h=[h32(0),h32('mE0',1796551938),h32(GEN,'E',1800000000)].join(',')}catch(e){}},
+  init:()=>{},
   dgh:is=>{try{rgBad().forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w));selfT().forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w))}catch(e){is.push('โลกปัจจุบัน ผังเมือง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('cy_rg','กราฟถนนของเขตครบ 22 ช่องทาง ทุกช่องทางอยู่บนผิวถนน ทางม้าลายตรงกริด ปากซอยและประตูหมู่บ้านชี้ช่องทางที่มีจริง',()=>rgBad().length===0,null,{sys:'city',s:1});
  MW.rule('cy_api','ระบบผังเมืองให้กราฟถนน แฮช และตัวสุ่มครบ',()=>{const C=MW.sys.city;return !!C&&C.RG===RG&&typeof C.h32==='function'&&typeof C.rng==='function'&&RG.lane===lane},null,{sys:'city'});

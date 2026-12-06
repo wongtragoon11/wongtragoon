@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const SRC = process.env.MW_SRC || path.join(__dirname, '..', '..', '..', 'src', 'modern');
-const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js'];/* รอบ 209: เพิ่ม 3 ระบบของชีวิตในเมือง */
+const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/citySystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js', 'systems/trafficSystem.js', 'systems/citizenSystem.js'];/* รอบ 209: เพิ่ม 3 ระบบของชีวิตในเมือง / รอบ 210: เพิ่มผังเมืองหลังโลก จราจรและชาวเมืองท้ายสุด ตาม build210/bundle210.py */
 const DEVX = ";try{if(localStorage.getItem('__t_dev')==='1'){GMV.acct=()=>true;DA.t=0}}catch(e){}";
 const X0 = 12000, Y0 = 40000, ARR = [X0 + 300, Y0 + 326], VP = [311, 305], VB = [311, 306];
 const J = JSON.stringify;
@@ -45,9 +45,9 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     const srcs = ORDER.map(f => fs.readFileSync(path.join(SRC, f), 'utf8'));
     let at = 0, okSrc = true; srcs.forEach(t => { const k = html.indexOf(t, at); if (k < 0) okSrc = false; else at = k + t.length });
-    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 14 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ', okSrc && srcs.length === 14, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
+    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 17 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ (รอบ 210 เพิ่ม citySystem trafficSystem citizenSystem)', okSrc && srcs.length === 17, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
     const r = await Q(`(()=>{const M=window.__MW;return {sys:Object.keys(M.sys).sort(),need:M.NEED.slice().sort(),err:M.err,E:M.E,started:!!M.started,ticks:M.ticks,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),rules:M.G.length,OPEN:M.OPEN}})()`);
-    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 14 ระบบ ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 14 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
+    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 17 ระบบ (รอบ 210 เพิ่มผังเมือง จราจร ชาวเมือง) ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 17 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
     T('ก3 (รอบ 208) โลกปัจจุบันเปิดให้ผู้เล่นทุกคน และมีกฎในทะเบียนตัวกันไม่น้อยกว่า 40 ข้อ', r.OPEN === true && r.rules >= 40, [r.OPEN, r.rules]);
     const z = await Q("(()=>{const z=Z.find(q=>q.id==='mw1');return z?{r:z.r,safe:z.safe,mw:z.mw,n:z.n,cnt:Z.filter(q=>q.id==='mw1').length}:null})()");
     T('ก4 เขตหมู่บ้านรื่นรมย์ 601 x 601 ช่อง พิกัดบวก เขตปลอดภัย มีเขตเดียว', !!z && z.r[2] - z.r[0] === 600 && z.r[3] - z.r[1] === 600 && z.r.every(v => v >= 0) && z.safe === 1 && z.mw === 1 && z.cnt === 1, z);
@@ -140,7 +140,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     T('ค8 เดินชนประตูรั้ว เกมบอกว่าประตูรั้วบ้านเลขที่นั้นปิดล็อกอยู่', sy.some(t => t === 'ประตูรั้ว' + lab[1] + ' ปิดล็อกอยู่ ยังเข้าไม่ได้'), [sy, lab]);
     // แผงกั้นถนน กำแพงสุดเขต
     await tpL(G, 2, 293, 6); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 400); sy = await says(G, t0);
-    T('ค9 สุดถนนเลียบเมืองฝั่งตะวันตก เดินชนแผงกั้นถนน', sy.some(t => t === 'ชนแผงกั้นถนน ถนนเลียบเมืองช่วงต่อจากนี้ยังไม่เปิด'), sy);
+    T('ค9 สุดถนนเลียบเมืองฝั่งตะวันตก เดินชนแผงกั้นถนน (รอบ 210 ข้อความใหม่ รถยังวิ่งผ่านได้)', sy.some(t => t === 'ชนแผงกั้นถนน ถนนเลียบเมืองช่วงต่อจากนี้ปิดไม่ให้คนเดิน รถยังวิ่งผ่านได้'), sy);
     await tpL(G, 598, 450, 2); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 400); sy = await says(G, t0); p = await pos(G);
     T('ค10 สุดที่ดินว่างทางตะวันออก เดินชนกำแพงสุดเขต ไม่หลุดออกนอกแผนที่', sy.some(t => t === 'ชนกำแพงสุดเขตย่านรื่นรมย์ ไปต่อไม่ได้') && p[0] === X0 + 598, [sy, p]);
     // เดินเฉียงผ่านมุมรั้ว

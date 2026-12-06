@@ -52,7 +52,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const VG={pass:1.6,moto:1.8,mop:.5,idle:.3,mid:.25,go:.8,horn:.7,brk:.7,door:.5};
  const VF={idle:'r_mwtidle_1',mid:'r_mwtmid_1',mop:'r_mwtmop_1'};/* ไฟล์ลูปเดินเบา (ฝ่ายเสียงรอบ 210) ไม่มีไฟล์ = เงียบ ไม่ใช้เสียงแทน */
  let MPK=4.8;/* r_mwmoto_1 ดังสุดช่วง 4.5 ถึง 5.5 วินาที (รายงาน S210-3 ข้อ 2) */
- const VV={on:0,max:VMAX,pass:0,idle:0,moto:0,mop:0,mid:0,go:0,ev:0,evMiss:0,stop:0,err:0,miss:0,last:'',T:0};
+ const VV={on:0,max:VMAX,pass:0,idle:0,moto:0,mop:0,mid:0,go:0,ev:0,evMiss:0,evFar:0,stop:0,err:0,miss:0,pre:0,pin:0,last:'',T:0};
  const VO=new Map();/* รหัสรถ -> เสียงที่กำลังดัง */
  const HUM={g:0,pan:0,lp:20000,d:-1,on:0,upd:0,err:0,T:0};
  const PLAX={mwtp:[[['r_mwgate_1'],.7,0]],mwtpin:[[['r_mwgate_2'],.7,0]]};/* คนรอบตัวได้ยิน: ออกจากที่เดิม และมาถึงที่ใหม่ */
@@ -111,8 +111,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if((LF&&LF.L&&(LF.L.ex||LF.L.sit))||np('mwfit',30)||np('mwbench',30))out.push('fit')}catch(e){F9.err++;MW.er('audio','กลุ่มเสียงตามที่อยู่',e)}return out};
  const ctxFiles=()=>{const o=[];ctx9().forEach(c=>(CTX9[c]||[]).forEach(g=>g9(g).forEach(n=>{if(!o.includes(n))o.push(n)})));return o};
  const want9=()=>{try{const U=AU();if(!U||!U.knWant||!U.KN||!MW.inMw)return 0;const now=Date.now(),C=ctx9(),L=ctxFiles(),nd=L.filter(n=>U.KN.url[n]&&!U.KN.buf[n]);F9.ctx=C.join(' ');if(nd.length){U.knWant(nd,0);F9.want++}
-   const vk=(()=>{try{const T=MW.sys.traffic;return VO.size>0||!!(T&&T.near&&T.near(S.x,S.y,ROFF+10).length)}catch(e){return false}})();/* ไฟล์รถแตะเวลาใช้เฉพาะตอนมีรถในระยะได้ยิน (ข้อตรวจ V210-1 ข้อ 15) */
-   if(U.KN.use){wantL()[0].concat(L,vk?VEHF():[]).forEach(n=>{if(U.KN.buf[n])U.KN.use[n]=now});F9.keep++}return nd.length}catch(e){F9.err++;MW.er('audio','เตรียมเสียงชีวิตในเมือง',e);return 0}};
+   const vk=vNeed();VV.pin=vk.length;/* ไฟล์รถแตะเวลาใช้เฉพาะชนิดเสียงที่ใช้ได้จริงตรงนั้น (ข้อตรวจ V210-1 ข้อ 15 และ V210-2 ข้อ 22) */
+   if(U.KN.use){wantL()[0].concat(L,vk).forEach(n=>{if(U.KN.buf[n])U.KN.use[n]=now});F9.keep++}return nd.length}catch(e){F9.err++;MW.er('audio','เตรียมเสียงชีวิตในเมือง',e);return 0}};
+ const vNeed=()=>{const o=[];try{VO.forEach(vo=>o.push(vo.name));if(HUM.on)o.push('r_mwroad_1');const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return o;const L=T.near(S.x,S.y,ROFF+10);if(!L.length)return o;
+   let mc=0,mm=0,sc=0,sm=0;L.forEach(q=>{const mv=q.v>=2.5;if(q.snd==='car'){if(mv)mc=1;else if(q.d<=RIDLE+10)sc=1}else{if(mv)mm=1;else if(q.d<=RMID+10)sm=1}});
+   if(mc)for(let i=1;i<=NCAR;i++)o.push('r_mwcar_'+i);if(mm)o.push('r_mwmoto_1',VF.mop);if(sc)o.push(VF.idle);if(sm)o.push(VF.mid,'r_mwmoto_1');
+   Object.keys(EVF).forEach(k=>{const g=EVF[k][0];if(G10[g])for(let i=1;i<=G10[g][0];i++)o.push('r_'+g+'_'+i)})}catch(e){}return o};
  const setsRdy=()=>{try{const U=AU();if(!U||!U.KN)return true;return FORD.every(st=>FOOT.some(n=>setOf(n)===st&&!!U.KN.buf[n]))}catch(e){return false}};
  /* ลูปเสียงเครื่องปรับอากาศ ดังเฉพาะตอนอยู่ในร้านสะดวกซื้อ (ชั้นเสียง mwst) เริ่มเมื่อไฟล์ถอดรหัสเสร็จแล้วเท่านั้น (ยังไม่เสร็จขอถอดด่วนแล้วลองใหม่รอบถัดไป 0.3 วินาที) */
  const stAmb=now=>{try{if(now-(F9.T||0)<300)return;F9.T=now;if(typeof HOOK.bedSet!=='function')return;const SH=MW.sys.shop,inS=!!(MW.inMw&&SH&&SH.inStore&&SH.inStore()&&ambOn&&!document.hidden);
@@ -153,23 +157,46 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const kindOf=(q,vo)=>{const tc=((S.x-q.x)*q.hx+(S.y-q.y)*q.hy)/Math.max(.1,q.v);
   /* ไฟล์ขับผ่านคือรถวิ่งผ่านด้วยความเร็วคงที่ (ข้อตรวจ V210-1 ข้อ 5): เริ่มเฉพาะรถที่วิ่งปกติ (ไม่เบรก) เร็วอย่างน้อย 6 ม./วินาที ถ้าเบรกก่อนถึงจังหวะผ่านหน้า ตัดเสียงขับผ่านทิ้ง จอดแล้วเป็นเสียงเดินเบา */
   const brk=q.st==='brake'||q.st==='stopped';
-  if(q.snd==='car'){if(q.v<3)return q.d<=RIDLE&&fileOk(VF.idle)?['idle',0]:['',0];if(vo&&vo.k==='pass')return brk&&tc>.5?['',0]:['pass',0];if(!brk&&q.v>=6&&tc>0&&tc<=CPK&&q.d<=RON)return['pass',CPK-tc];return['',0]}
-  if(q.snd==='moto'){if(vo&&vo.k==='mop')return brk&&tc>.5?['',0]:['mop',0];if(vo&&vo.k==='moto')return['moto',0];if(q.v<1)return q.d<=RMID&&fileOk(VF.mid)?['mid',0]:['',0];
-   if(q.a>.5&&q.v<6&&q.d<=60)return['moto',0];/* ออกตัวจากที่จอด = ไฟล์เร่งออกตัวตั้งแต่ต้น */
+  if(q.snd==='car'){/* เดินเบา: เปิดที่ต่ำกว่า 2.5 ม./วินาทีในระยะ 50 ก้าว ถือไว้จนรถเร็วถึง 6 ม./วินาทีหรือห่างเกิน 55 ก้าว (ยังไม่มีไฟล์รถยนต์ออกตัว แถวรถที่คืบไม่ดับๆ ติดๆ ข้อตรวจ V210-2 ข้อ 5) */
+   if(vo&&vo.k==='idle')return q.v<6&&q.d<=RIDLE+5?['idle',0]:['',0];
+   if(q.v<2.5)return q.d<=RIDLE&&fileOk(VF.idle)?['idle',0]:['',0];
+   if(vo&&vo.k==='pass')return brk&&tc>.5?['',0]:['pass',0];if(!brk&&q.v>=6&&tc>0&&tc<=CPK&&q.d<=RON)return['pass',CPK-tc];return['',0]}
+  if(q.snd==='moto'){if(vo&&vo.k==='mop')return brk&&tc>.5?['',0]:['mop',0];
+   const go=q.a>.5&&q.v<6&&q.d<=60&&q.ls>=2000&&q.gp>10&&q.mv<2500;/* ออกตัวจริง: จอดมาแล้วอย่างน้อย 2 วินาที ข้างหน้าว่างเกิน 10 เมตร เพิ่งออกตัวไม่เกิน 2.5 วินาที (ไม่ใช่คืบในแถวรถติด ข้อตรวจ V210-2 ข้อ 4) */
+   if(vo&&vo.k==='moto')return q.v<1&&brk?(q.d<=RMID&&fileOk(VF.mid)?['mid',0]:['',0]):['moto',0];/* เบรกจนเกือบจอด = หยุดเสียงเร่งออกตัว เป็นเดินเบา */
+   if(vo&&vo.k==='mid'&&!go)return q.v<3&&q.d<=RMID+5?['mid',0]:['',0];
+   if(go)return['moto',0];
+   if(q.v<1)return q.d<=RMID&&fileOk(VF.mid)?['mid',0]:['',0];
    if(!brk&&q.v>=5&&tc>0&&tc<=CPK&&q.d<=RON)return fileOk(VF.mop)?['mop',CPK-tc]:(tc<=MPK?['moto',MPK-tc]:['',0]);return['',0]}return['',0]};
  const KF={pass:n=>'r_mwcar_'+(1+n%NCAR),moto:()=>'r_mwmoto_1',mop:()=>VF.mop,idle:()=>VF.idle,mid:()=>VF.mid};
- const evPlay=e=>{try{let set='',R=120,g=1;if(e.kind==='horn'){set=G10.mwthorn?'mwthorn':'';g=VG.horn}else if(e.kind==='skid'){set=G10.mwtbrk?'mwtbrk':'';R=90;g=VG.brk}else if(e.kind==='door'||e.kind==='start'){set='mwcdoor';R=35;g=VG.door}
-   if(!set){if(e.kind!=='pull')VV.evMiss++;return false}/* pull (รถออกจากหมู่บ้านเข้าถนนใหญ่) ไม่มีเสียงของตัวเอง เสียงเครื่องยนต์มาจากเสียงรถตามสถานะ */const ok=!!HOOK.sndAt(set,e.x,e.y,R,g);if(ok)VV.ev++;return ok}catch(err){VV.err++;MW.er('audio','เหตุการณ์ของรถ',err);return false}};
+ /* เหตุการณ์ของรถ → ชุดเสียง ชื่อความดังใน VG ระยะได้ยิน (ตารางเดียวที่ตัวเล่นใช้ และตัวตรวจ au_used10 อ่าน ข้อตรวจ V210-2 ข้อ 12) pull (รถออกจากหมู่บ้านเข้าถนนใหญ่) ไม่มีเสียงของตัวเอง เสียงเครื่องยนต์มาจากเสียงรถตามสถานะ */
+ const EVF={horn:['mwthorn','horn',120],skid:['mwtbrk','brk',90],door:['mwcdoor','door',35],start:['mwcdoor','door',35]};
+ const evPlay=e=>{try{const f=EVF[e.kind];if(!f||(f[0]!=='mwcdoor'&&!G10[f[0]])){if(e.kind!=='pull')VV.evMiss++;return false}
+   if(!Number.isFinite(e.x)||!Number.isFinite(e.y)){VV.evMiss++;return false}const ok=!!HOOK.sndAt(f[0],e.x,e.y,f[2],VG[f[1]]);if(ok)VV.ev++;else VV.evFar++;return ok}catch(err){VV.err++;MW.er('audio','เหตุการณ์ของรถ',err);return false}};
  const vehTick=now=>{try{if(now-VV.T<240)return;VV.T=now;
    const T=MW.sys.traffic;if(!MW.inMw||!ambOn||document.hidden||!HOOK.eng2||!T||typeof T.near!=='function'){if(VO.size)vehStopAll(.3);if(T&&T.take)T.take();return}
    T.take().forEach(evPlay);
    const L=T.near(S.x,S.y,ROFF+5),byId=new Map();L.forEach(q=>byId.set(q.id,q));
    VO.forEach((vo,id)=>{const q=byId.get(id);let ended=false;try{ended=vo.end!==Infinity&&vo.g.context.currentTime>vo.end+.05}catch(e){ended=true}if(vo.dead||!q||q.d>ROFF||ended){vStop(vo,.4);VO.delete(id)}});
+   const C=[];
    for(const q of L){let vo=VO.get(q.id);if(!vo&&q.d>RON)continue;const w=kindOf(q,vo);
     if(vo&&vo.k!==w[0]){vStop(vo,vo.k==='idle'||vo.k==='mid'?.8:.6);VO.delete(q.id);vo=null}
-    if(!vo&&w[0]&&VO.size<VMAX){const nm=KF[w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0);if(nm&&fileOk(nm)){vo=vStart(nm,{k:w[0],id:q.id,off:w[1],loop:w[0]==='idle'||w[0]==='mid'});if(vo)VO.set(q.id,vo)}}
-    if(vo){const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g,p.pan,p.lp)}}
+    if(vo){const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g,p.pan,p.lp);continue}
+    if(w[0])C.push({q,w,lp:w[0]==='idle'||w[0]==='mid'?1:0})}
+   /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุด (ถือช่องมาแล้วอย่างน้อย 1 วินาที)
+      เสียงเดินเบาแย่งกันเองเมื่อคันใหม่ใกล้กว่าเกิน 10 ก้าว (ถือช่องมาแล้วอย่างน้อย 2 วินาที) เสียงของรถที่กำลังวิ่งไม่ถูกแย่ง */
+   C.sort((a,b)=>a.lp-b.lp||a.q.d-b.q.d);
+   for(const c of C){const q=c.q;
+    if(VO.size>=VMAX){let vic=null,vd=-1;VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
+     if(!vic)break;const age=Date.now()-vic[1].t;if(c.lp?(vd<=q.d+10||age<2000):age<1000)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
+    const nm=KF[c.w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0);if(!nm||!fileOk(nm))continue;
+    const vo=vStart(nm,{k:c.w[0],id:q.id,off:c.w[1],loop:c.w[0]==='idle'||c.w[0]==='mid'});if(!vo)continue;VO.set(q.id,vo);
+    const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g,p.pan,p.lp)}
    VV.on=VO.size}catch(e){VV.err++;MW.er('audio','เสียงรถ',e)}};
+ /* ตัวตรวจลำดับช่องเสียง: ช่องเต็ม มีรถวิ่งที่ต้องการเสียงในระยะ 30 ก้าวแต่ไม่ได้ช่อง ขณะเสียงเดินเบาที่ไกลกว่าถือช่องเกิน 1.5 วินาที = ผิด */
+ const vPri=()=>{try{if(!MW.inMw||!ambOn||VO.size<VMAX)return true;const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return true;const L=T.near(S.x,S.y,ROFF+5),m=new Map(L.map(q=>[q.id,q]));let fi=-1;
+   VO.forEach((vo,id)=>{if((vo.k==='idle'||vo.k==='mid')&&Date.now()-vo.t>1500){const q=m.get(id);fi=Math.max(fi,q?q.d:1e9)}});if(fi<0)return true;
+   return !L.some(q=>q.d<=30&&q.d<fi&&!VO.has(q.id)&&(k=>!!k&&k!=='idle'&&k!=='mid')(kindOf(q,null)[0]))}catch(e){return true}};
  const vehList=()=>{const o=[];VO.forEach((vo,id)=>o.push({id,f:vo.name,k:vo.k,g:vo.gv||0}));return o};
  /* เสียงบ้าน: ประตูรถและล็อกรถที่ประตูรั้ว ประตูมุ้งลวดที่หน้าตัวบ้าน ของบ้านที่อยู่ห่าง 10 ถึง 40 ก้าว */
  const houseAt=(ev)=>{const W0=MW.sys.world;if(!W0)return null;const lx=S.x-W0.X0,ly=S.y-W0.Y0,L=[];
@@ -218,12 +245,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const FXU={mwsdoor:'shop',mwchime:'shop',mwpickp:'shop',mwpickb:'shop',mwput:'shop',mwbeep:'shop',mwrcpt:'shop',mwbag:'shop',mwmicro:'shop',mwpour:'shop',mwac:'audio',mwdrink:'life',mwgulp:'life',mwsip:'life',mwwrap:'life',mwchips:'life',mwbox:'life',mwknock:'job',mwrustle:'job',mwlitter:'job',mwcloth:'life',mwgetup:'life'};
  const used9=()=>Object.keys(GRP9).filter(k=>!FXU[k]||!MW.sys[FXU[k]]);
  /* รอบ 210: ไฟล์เสียงรถชุดใหม่ทุกไฟล์มีที่ใช้ (ลูปเดินเบาของรถยนต์และจักรยานยนต์ แตร เบรก) */
- const used10=()=>FILES10.filter(n=>!(n===VF.idle||n===VF.mid||n===VF.mop||/^r_mwthorn_/.test(n)||/^r_mwtbrk_/.test(n)));
+ const used10=()=>{const play=new Set(['idle','mid','mop'].map(k=>KF[k]()));Object.keys(EVF).forEach(k=>{const g=EVF[k][0];if(G10[g])for(let i=1;i<=G10[g][0];i++)play.add('r_'+g+'_'+i)});return FILES10.filter(n=>!play.has(n))};/* รายการไฟล์ที่ถูกเล่นจริงจากตารางที่ตัวเล่นใช้ (KF และ EVF) */
  const fsurfOk=()=>{const U=AU();return !!U&&!!U.FSURF&&!!AS.fsg&&Object.keys(FS).every(k=>{const P=U.FSURF[k],q=AS.fsg[k];return !!P&&!!q&&P.set===FS[k]&&P.set===q.set&&P.r===q.r&&P.g===q.g&&P.r===1&&P.g>0&&P.g<=1})};
  MW.reg('audio',{FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
   GRP9,FILES9,PLA9,PLR9,F9,FXU,fx,fxAt,stAmb,used9,fsNew,FSNEW,CTX9,ctx9,ctxFiles,want9,setsRdy,
-  CPK,NCAR,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
-  VMAX,RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
+  NCAR,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
+  VMAX,RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
   init:()=>{fsNew();snap();reg();labels();MW.scnPlay=scnPlay},
   start:()=>{fsNew();snap();reg();labels();setTimeout(()=>{reg();labels()},3000)},
   enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;want(1);scnSet();VV.T=0},
@@ -259,9 +286,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_scp','ตัวเล่นเสียงชีวิตของเกมถามระบบเสียงของโลกปัจจุบัน (เสียงบ้านเกิดที่บ้านจริง)',()=>MW.scnPlay===scnPlay,()=>{MW.scnPlay=scnPlay});
  R('au_mv','ตัวเล่นเสียงของเกมที่เสียงรถใช้ (HOOK.eng2 HOOK.bedSet HOOK.sndAt HOOK.spAt) พร้อมใช้',()=>!!HOOK.eng2&&typeof HOOK.eng2.c==='function'&&typeof HOOK.bedSet==='function'&&typeof HOOK.sndAt==='function'&&typeof HOOK.spAt==='function',null,{s:1});
  R('au_trerr','เสียงรถ ลูปเสียงจราจร และเสียงบ้านไม่ผิดพลาด',()=>VV.err===0&&HUM.err===0&&HS.err===0,null);
- R('au_hum','ลูปเสียงจราจรดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศ',()=>MW.inMw||!HUM.on,()=>{try{HOOK.bedSet('mwrd',null,0)}catch(e){}HUM.on=0;HUM.g=0},{g:3000});
+ R('au_hum','ลูปเสียงจราจรดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศ',()=>(MW.inMw&&ambOn&&!document.hidden)||!HUM.on,()=>{try{HOOK.bedSet('mwrd',null,0)}catch(e){}HUM.on=0;HUM.g=0},{g:3000});
  R('au_veh','เสียงรถพร้อมกันไม่เกิน '+VMAX+' คัน ดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศและหน้าเกมเปิดอยู่ ทุกเสียงผูกกับรถที่ยังอยู่',()=>{if(VO.size>VMAX)return false;if(!VO.size)return true;if(!MW.inMw||!ambOn||document.hidden)return false;const T=MW.sys.traffic;if(!T||!T.V)return false;const ids=new Set(T.V.map(u=>u.id));let ok=true;VO.forEach((vo,id)=>{if(!ids.has(id)&&!vo.dead)ok=false});return ok},()=>{vehStopAll(.2)},{g:1500});
  R('au_files10','ไฟล์เสียงรถชุดใหม่ของรอบ 210 ฝังครบ มีที่มาและป้ายรอบ 210',()=>{const U=AU();return !!U&&FILES10.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 210$/.test(String(U.KNBY[n]||'')))},null,{s:1});
  R('au_used10','ไฟล์เสียงรถชุดใหม่ทุกไฟล์มีที่ใช้ในเกม',()=>used10().length===0,null,{s:1});
+ R('au_vpri','ช่องเสียงรถเต็มแล้ว รถที่กำลังวิ่งเข้าหาในระยะ 30 ก้าวได้ช่องเสียงก่อนรถจอดเดินเบาที่ไกลกว่า',vPri,()=>{let vic=null,vd=-1;const T=MW.sys.traffic,m=new Map(((T&&T.near)?T.near(S.x,S.y,ROFF+5):[]).map(q=>[q.id,q]));VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const q=m.get(id),d=q?q.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});if(vic){vStop(vic[1],.3);VO.delete(vic[0])}VV.T=0},{g:2000});
  R('au_ftrdy','อยู่ในโลกปัจจุบันเกิน 5 วินาทีแล้ว ชุดเสียงเท้าของพื้นที่ยืนอยู่ถอดรหัสพร้อมเล่น (ไม่มีก้าวเงียบ)',()=>!MW.inMw||Date.now()-(AS.inT||0)<5000||ftRdy(),()=>{want(1)},{g:5000});
 })()}catch(e){console.error('R206 audio',e);try{bugLog('รอบ 206','เสียงโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('audio','ตั้งไฟล์',e)}catch(x){}}
