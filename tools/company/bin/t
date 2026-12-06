@@ -1,0 +1,11 @@
+#!/bin/bash
+# ตัวล็อกเครื่องทดสอบ (กฎ 36.4.6 และ 36.10.7): เครื่องมี 2 แกน ชุดทดสอบที่เปิดเบราว์เซอร์ต้องรันทีละชุดทั้งเครื่อง
+# ใช้: /home/claude/company/bin/t <ชื่อฝ่ายหรือใบงาน> <คำสั่ง...>   เช่น  /home/claude/company/bin/t traffic node r210/t_traffic.js /path/index.html
+who="$1"; shift
+exec 9>/tmp/ipo-test.lock
+echo "$(date +%T) $who รอคิว: $*" >> /tmp/ipo-test.log
+flock 9
+echo "$(date +%T) $who เริ่ม: $*" >> /tmp/ipo-test.log
+"$@"; rc=$?
+echo "$(date +%T) $who จบ rc=$rc: $*" >> /tmp/ipo-test.log
+exit $rc
