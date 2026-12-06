@@ -14,7 +14,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const SF=['','mwr','mws','mwx','mwg','mwv','mwp','mwq'];/* ชื่อพื้นในตาราง FSURF ของชนิดช่องที่เดินได้ (ตามลำดับรหัสชนิด) */
  const TN=['แนวพุ่มไม้','ถนน','ทางเท้า','ทางม้าลาย','สนามหญ้า','ลานกรวด','ทางเดินในสวน','ลานคอนกรีต','กำแพง','รั้ว','ประตูรั้ว','ผนังอาคาร','เกาะกลางถนน','ที่ดินในรั้วบ้าน','ต้นไม้ใหญ่','แผงกั้นถนน','ประตูกระจก'];
  /* ---------- ผัง (พิกัดในเขต นับจาก 0 ถึง 600) ---------- */
- const RD={sn0:286,sn1:289,w0:290,w1:296,m0:297,m1:298,e0:299,e1:305,ss0:306,ss1:309};/* ทางเท้าเหนือ ช่องทางขาไปตะวันตก เกาะกลาง ช่องทางขาไปตะวันออก ทางเท้าใต้ */
+ const RD={sn0:286,sn1:289,w0:290,w1:296,m0:297,m1:298,e0:299,e1:305,ss0:306,ss1:309};/* ทางเท้าเหนือ ผิวถนนฝั่งเหนือ (w0 ถึง w1) เกาะกลาง ผิวถนนฝั่งใต้ (e0 ถึง e1) ทางเท้าใต้
+   รอบ 207: ประเทศไทยขับรถชิดซ้าย ฝั่งเหนือจึงเป็นช่องทางขาไปตะวันออก ฝั่งใต้เป็นขาไปตะวันตก (รอบ 206 บอกสลับกัน) ชื่อช่อง w e คงไว้เป็นชื่อตำแหน่งเท่านั้น */
  const XW=[[147,152,'ฝั่งตะวันตก'],[297,302,'กลาง'],[447,452,'ฝั่งตะวันออก']];/* ทางม้าลาย */
  const SOI=[30,100,170,240],SX0=10,SX1=590;/* แถวบนสุดของซอย 1 ถึง 4 ซอยละ 10 แถว (ทางเท้า 2 ถนน 6 ทางเท้า 2) จากคอลัมน์ 10 ถึง 590 */
  const CWX=[292,295],CRX=[296,303],CEX=[304,307],CY0=30,EWY=[284,285],GX=[292,307];/* ถนนรื่นรมย์ ทางเท้าตะวันตก ถนน ทางเท้าตะวันออก / กำแพงหมู่บ้านด้านใต้ / ช่องประตูหมู่บ้าน */
@@ -34,6 +35,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TREES=[[60,330],[230,330],[15,330],[15,450],[15,580],[50,370],[80,410],[115,380],[190,375],[225,410],[50,500],[85,530],[120,555],[195,500],[230,535],[275,360],[275,480],[275,580],[100,585],[200,585]];
  const LOTA={in:[314,312,598,598],gW:[312,320,313,327],gN:[446,310,453,311],n:'ที่ดินว่างรอขาย'};
  const PORTAL=[300,323],ARR=[300,326];/* ประตูมิติกลับหมู่บ้าน และจุดมาถึง (หน้าประตูมิติทางใต้ 3 ก้าว) */
+ /* รอบ 207: ช่องจราจรสำหรับเสียงรถวิ่ง (ผู้บงการ: เสียงรถต้องวิ่งอยู่บนถนน) [รหัส จุดเริ่ม จุดจบตามทิศที่รถวิ่ง ชนิด] พิกัดในเขต เส้นกลางของช่องทาง ขับชิดซ้าย
+    main ถนนเลียบเมือง (รถมาก เร็ว) / soi ซอยรื่นรมย์ 1 ถึง 4 / vil ถนนรื่นรมย์ ถนนกลางหมู่บ้านแนวเหนือใต้ (ขึ้นเหนือวิ่งฝั่งตะวันตก ลงใต้วิ่งฝั่งตะวันออก) */
+ const LANES=[['mainE',[2,RD.w0+3],[598,RD.w0+3],'main'],['mainW',[598,RD.e0+3],[2,RD.e0+3],'main']]
+  .concat(...SOI.map((t,i)=>[['soi'+(i+1)+'E',[SX0,t+3],[SX1,t+3],'soi'],['soi'+(i+1)+'W',[SX1,t+6],[SX0,t+6],'soi']]))
+  .concat([['vilN',[CRX[0]+1.5,EWY[1]],[CRX[0]+1.5,CY0],'vil'],['vilS',[CRX[1]-1.5,CY0],[CRX[1]-1.5,EWY[1]],'vil']]);
  /* ---------- สร้างกริด ---------- */
  const build=()=>{const G=new Uint8Array(N*N);const R=(x0,y0,x1,y1,t,only)=>{x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(N-1,x1);y1=Math.min(N-1,y1);for(let y=y0;y<=y1;y++){const b=y*N;for(let x=x0;x<=x1;x++){if(only!==undefined&&G[b+x]!==only)continue;G[b+x]=t}}};
   R(2,RD.sn0,598,RD.sn1,T.SIDE);R(2,RD.ss0,598,RD.ss1,T.SIDE);R(2,RD.w0,598,RD.w1,T.ROAD);R(2,RD.e0,598,RD.e1,T.ROAD);R(2,RD.m0,598,RD.m1,T.MEDIAN);
@@ -113,7 +119,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(t>=RD.sn0&&t<=RD.ss1){if(k===T.CROSS){const c=XW.find(q=>l>=q[0]&&l<=q[1]);d='บนทางม้าลาย'+(c?c[2]:'')+' ข้ามถนนเลียบเมือง'}
     else if(t<=RD.sn1)d='ทางเท้าฝั่งเหนือของถนนเลียบเมือง'+(l>=GX[0]&&l<=GX[1]?' หน้าประตูหมู่บ้านรื่นรมย์':' ริมกำแพงหมู่บ้านรื่นรมย์');
     else if(t>=RD.ss0)d='ทางเท้าฝั่งใต้ของถนนเลียบเมือง'+(l<=287?' ริมรั้วสวนสาธารณะ':l<=311?' หน้าลานประตูมิติ':' ริมรั้วที่ดินว่าง');
-    else d='กลางถนนเลียบเมือง ช่องทางขาไป'+(t<=RD.w1?'ทางตะวันตก':'ทางตะวันออก')+' ระวังรถ'}
+    else d='กลางถนนเลียบเมือง ช่องทางขาไป'+(t<=RD.w1?'ทางตะวันออก':'ทางตะวันตก')+' ระวังรถ'}/* รอบ 207: ชิดซ้ายแบบประเทศไทย */
    else if(t>=EWY[0]&&t<=EWY[1])d='ประตูหมู่บ้านรื่นรมย์';
    else if(t<EWY[0]){const s=soiOf(t),cen=l>=CWX[0]&&l<=CEX[1];
     if(inR(l,t,CONDO.p))d='ลานหน้าล็อบบี้'+CONDO.n;
@@ -132,7 +138,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt('ประตูมิติกลับหมู่บ้านลำธารใส (กด Enter)',PORTAL[0],PORTAL[1],'mwgc');
  pt('ป้ายแผนที่ย่านรื่นรมย์ (กด Enter ฟังว่าย่านนี้มีอะไร)',306,327,'mwsign');
  pt('ป้ายประกาศขายที่ดินว่าง (กด Enter อ่าน)',449,314,'mwlot');
- {const w=pt('โต๊ะแลกเงินตราโลกผู้ฝึกตน ข้างประตูมิติ (กด Enter)',294,326,'exch');w.fk=1}/* กฎรอบ 100: ทุกเมืองต้องมีที่แลกเงิน (แลกเหรียญทองกับหินวิญญาณ เงินบาทแลกไม่ได้) */
+ /* รอบ 207: เอาโต๊ะแลกเงินตราโลกผู้ฝึกตนออก (ผู้บงการสั่ง 6 ธ.ค. 2569 โลกมนุษย์ไม่มีของที่เกี่ยวกับเทพเซียน ไม่มีตู้หรือโต๊ะแลกเงิน) ตัวตรวจรอบ 100 ไม่นับเขตของโลกมนุษย์แล้ว */
  pt('ทางม้าลายฝั่งตะวันตก ข้ามถนนเลียบเมืองไปสวนสาธารณะ',149,288);
  pt('ทางม้าลายกลาง หน้าประตูหมู่บ้านรื่นรมย์',299,288);
  pt('ทางม้าลายฝั่งตะวันออก ข้ามถนนเลียบเมืองไปที่ดินว่าง',449,288);
@@ -153,8 +159,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const unstick=()=>{const sp=loc(S.x,S.y);if(!sp)return false;const si=sp[1]*N+sp[0];if(WK[G[si]])return false;let best=-1,bd=1e9;for(let r=1;r<=12&&best<0;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const l=sp[0]+dx,t=sp[1]+dy;if(l<0||t<0||l>=N||t>=N||!WK[G[t*N+l]])continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=t*N+l}}}
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
+ /* รอบ 207: ทุกจุดตลอดช่องจราจร (ทีละ 1 ช่อง) ต้องเป็นผิวถนนหรือทางม้าลาย คืนรายชื่อช่องจราจรที่มีจุดหลุดถนน */
+ const laneOk=()=>LANES.filter(L=>{const a=L[1],b=L[2],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let i=0;i<=n;i++){const l=Math.round(a[0]+(b[0]-a[0])*i/n),t=Math.round(a[1]+(b[1]-a[1])*i/n),k=tileL(l,t);if(k!==T.ROAD&&k!==T.CROSS)return true}return false}).map(L=>L[0]);
  let sumT=0;
- MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,LANES,laneOk,CONDO,GUARD,PZ,PARK,LOTA,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
@@ -170,7 +178,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('w_dest','ที่หมายทุกจุดอยู่บนช่องที่เดินได้ ไม่อยู่ในตัวอาคาร ชื่อถูกต้อง',()=>PT.every(w=>{const p=loc(w.x,w.y);return !!p&&!!WK[G[p[1]*N+p[0]]]&&typeof w.n==='string'&&w.n.trim().length>0&&!BAD.test(w.n)}),null,{sys:'world',s:1});
  MW.rule('w_npcgap','จุดที่คุยได้ไม่ชิดกันเกินไป',()=>PT.filter(w=>w.npc).every((a,i,L)=>L.every((b,j)=>i===j||Math.hypot(a.x-b.x,a.y-b.y)>=3.2)),null,{sys:'world',s:1});
  MW.rule('w_walk','จุดมาถึงและประตูมิติอยู่บนช่องที่เดินได้',()=>!!WK[tileL(ARR[0],ARR[1])]&&!!WK[tileL(PORTAL[0],PORTAL[1])],null,{sys:'world',s:1});
+ MW.rule('w_lane','ช่องจราจรของเสียงรถทุกเส้นอยู่บนผิวถนนตลอดเส้น (รถไม่วิ่งในบ้าน สวน หรือที่ดินว่าง)',()=>laneOk().length===0&&LANES.length===12,null,{sys:'world',s:1});
  MW.rule('w_surf','ช่องที่เดินได้ทุกชนิดมีชื่อพื้น',()=>[T.ROAD,T.SIDE,T.CROSS,T.GRASS,T.GRAVEL,T.PATH,T.PLAZA].every(k=>!!SF[k])&&TN.length===NT,null,{sys:'world',s:1});
- /* ประตูมิติกลับ ป้าย และโต๊ะแลกเงินบนลานเป็นจุดที่เดินผ่านได้ (fk) ตัวตรวจยืนทับของเกมต้องไม่นับ (บั๊ก B206-08 แก้ที่ตัวตรวจต้นฉบับ) */
- MW.rule('w_ovl','ตัวตรวจยืนทับของเกมไม่นับจุดที่เดินผ่านได้ ประตูมิติกลับ ป้าย และโต๊ะแลกเงิน',()=>{const f=CHK.find(g=>/ผู้เล่นยืนทับ/.test(String(g)));return !!f&&String(f).indexOf('!w.fk')>=0},null,{sys:'world',s:1});
+ /* ประตูมิติกลับและป้ายบนลานเป็นจุดที่เดินผ่านได้ (fk) ตัวตรวจยืนทับของเกมต้องไม่นับ (บั๊ก B206-08 แก้ที่ตัวตรวจต้นฉบับ) */
+ MW.rule('w_ovl','ตัวตรวจยืนทับของเกมไม่นับจุดที่เดินผ่านได้ ประตูมิติกลับ และป้าย',()=>{const f=CHK.find(g=>/ผู้เล่นยืนทับ/.test(String(g)));return !!f&&String(f).indexOf('!w.fk')>=0},null,{sys:'world',s:1});
 })()}catch(e){console.error('R206 world',e);try{bugLog('รอบ 206','แผนที่โลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('world','ตั้งไฟล์',e)}catch(x){}}

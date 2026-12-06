@@ -3,26 +3,40 @@
    ST.set(ช่อง,ค่า) ตั้งค่าทีละช่อง ค่าเสียถูกปฏิเสธและฟ้อง / ST.tx(ฟังก์ชัน,ธุรกรรมใหญ่) ทำบนสำเนา ผ่านตัวตรวจครบทุกช่องจึงแทนของจริง ไม่ผ่านยกเลิกทั้งชุด ธุรกรรมใหญ่สั่งบันทึกทันที
    ทุกช่องมีสคีมา (ชนิด ช่วง ค่าเริ่มต้น) ช่องที่ไม่รู้จัก (มาจากเกมรุ่นใหม่กว่า) ไม่ลบทิ้ง และไม่ตรวจ
    เซฟเก่าที่ไม่มี S.mw = ยังไม่เคยมาโลกปัจจุบัน สร้างให้ตอนมาถึงครั้งแรกเท่านั้น (ST.ensure) ไม่สร้างให้คนที่ไม่เคยมา
-   เวลาที่เก็บเป็นเวลาเซิร์ฟเวอร์ (ไม่ขึ้นกับนาฬิกาเครื่อง) ห้ามใช้ |0 กับตัวเลขที่อาจเกินสองพันล้าน ===== */
+   เวลาที่เก็บเป็นเวลาเซิร์ฟเวอร์ (ไม่ขึ้นกับนาฬิกาเครื่อง) ห้ามใช้ |0 กับตัวเลขที่อาจเกินสองพันล้าน
+   รอบ 207 (กฎหมวด 34 ร่างคนธรรมดาในโลกมนุษย์): ร่างในโลกปัจจุบันมีเงินสด (cash หน่วยบาท) และของในกระเป๋า (bag) ของตัวเอง แยกจากของโลกผู้ฝึกตนทั้งหมด
+     คนที่เกิดในโลกนี้มีของติดตัวอยู่แล้ว ร่างที่เจ้าเข้ามาอยู่จึงมีของตั้งต้นตั้งแต่มาถึงครั้งแรก เซฟรอบ 206 ที่ยังไม่มีสองช่องนี้ได้ของตั้งต้นจากตัวซ่อม (ไม่ใช่ค่าเสีย)
+     ของในกระเป๋าที่รหัสยังไม่รู้จัก (มาจากเกมรุ่นใหม่กว่า) ไม่ลบทิ้ง กันของหายตอนเปิดเกมรุ่นเก่าที่ค้างในแคช ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const sNow=()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}};
  const DAY=86400000,T0=1e12;/* เวลาที่ถูกต้องต้องหลังปี 2544 และไม่เกินเวลาเซิร์ฟเวอร์บวกหนึ่งวัน */
+ /* ของที่มีได้ในกระเป๋าของร่างในโลกปัจจุบัน: รหัส ชื่อ ลักษณนาม จำนวนสูงสุดต่อชนิด / CASH0 เงินสดในกระเป๋าสตางค์ของร่างตอนมาถึงครั้งแรก (บาท) */
+ /* กฎของผู้บงการ (16 พ.ย. 2569): ห้ามมีระบบบัตรใดๆ ในเกม ร่างนี้จึงไม่มีบัตรใดๆ ในกระเป๋า */
+ const MWI={phone:{n:'โทรศัพท์มือถือ',u:'เครื่อง',mx:3},wallet:{n:'กระเป๋าสตางค์',u:'ใบ',mx:3}};
+ const BAG0=()=>({phone:1,wallet:1}),CASH0=1000,IDRX=/^[a-z][a-z0-9_]{0,23}$/,BQ=9999,BN=64;
+ const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+ const bagOk=v=>isObj(v)&&Object.keys(v).length<=BN&&Object.keys(v).every(k=>IDRX.test(k)&&Number.isInteger(v[k])&&v[k]>=0&&v[k]<=(MWI[k]?MWI[k].mx:BQ));
+ /* ซ่อมกระเป๋า: ไม่ใช่ก้อนข้อมูลเลย ใช้ของตั้งต้น / ก้อนข้อมูลที่ถูกบางส่วน เก็บทุกชนิดที่จำนวนเป็นตัวเลข ปัดให้อยู่ในช่วง ทิ้งเฉพาะรหัสเสียและจำนวนที่ไม่ใช่ตัวเลข (ไม่เติมของตั้งต้นให้กระเป๋าที่ผู้เล่นใช้ของหมดเอง) */
+ const bagFix=v=>{if(!isObj(v))return BAG0();const o={};Object.keys(v).filter(k=>IDRX.test(k)).slice(0,BN).forEach(k=>{const q=v[k];if(typeof q!=='number'||!Number.isFinite(q))return;o[k]=Math.max(0,Math.min(MWI[k]?MWI[k].mx:BQ,Math.round(q)))});return o};
  const SCH={
   v:{t:'int',min:1,max:9,d:()=>1,n:'รุ่นของข้อมูล',fd:1},/* fd = ค่าเสียใช้ค่าเริ่มต้นเสมอ (ไม่ปัดรุ่นขึ้นเป็นรุ่นที่ยังไม่มี) */
   first:{t:'time',d:()=>sNow(),n:'เวลาที่มาถึงครั้งแรก'},
   last:{t:'time',d:()=>sNow(),n:'เวลาที่มาถึงครั้งล่าสุด'},
   visits:{t:'int',min:0,max:1e6,d:()=>0,n:'จำนวนครั้งที่มา'},
-  steps:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนก้าวที่เดินในโลกปัจจุบัน'}};
+  steps:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนก้าวที่เดินในโลกปัจจุบัน'},
+  cash:{t:'int',min:0,max:1e12,d:()=>CASH0,n:'เงินสดของร่างในโลกปัจจุบัน (บาท)'},/* รอบ 207 */
+  bag:{t:'bag',d:BAG0,n:'ของในกระเป๋าของร่างในโลกปัจจุบัน'}};/* รอบ 207 */
  const KS=Object.keys(SCH);
- const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(typeof v!=='number'||!Number.isFinite(v))return false;
+ const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};
- const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
  /* ค่าเสียของช่องตัวเลข: ติดลบหรือเกินเพดาน ใช้ขอบที่ใกล้ที่สุด ไม่ใช่ตัวเลขใช้ค่าเริ่มต้น / เวลาเสียใช้เวลาตอนนี้ */
- const fixv=(k,v)=>{const s=SCH[k];if(s.t==='int'&&!s.fd&&typeof v==='number'&&Number.isFinite(v))return Math.max(s.min,Math.min(s.max,Math.round(v)));return s.d()};
+ const fixv=(k,v)=>{const s=SCH[k];if(s.t==='bag')return bagFix(v);if(s.t==='int'&&!s.fd&&typeof v==='number'&&Number.isFinite(v))return Math.max(s.min,Math.min(s.max,Math.round(v)));return s.d()};
  const auditO=(o,fix)=>{if(!isObj(o))return KS.length;let b=0;KS.forEach(k=>{if(!okv(k,o[k])){b++;if(fix)o[k]=fixv(k,o[k])}});if(fix&&o.first>o.last)o.first=o.last;return b+(o.first>o.last?1:0)};
  const ST={SCH,KS,okv,n:0,rej:0,rb:0};
  ST.has=()=>isObj(S.mw);
  ST.get=k=>ST.has()?S.mw[k]:undefined;
+ ST.MWI=MWI;ST.CASH0=CASH0;ST.BAG0=BAG0;
+ ST.bagList=()=>{const b=ST.has()?S.mw.bag:null;return bagOk(b)?Object.keys(b).filter(k=>b[k]>0).map(k=>[k,b[k]]):[]};/* อ่านอย่างเดียว แก้ของในกระเป๋าต้องผ่าน ST.tx */
  ST.set=(k,v)=>{if(!SCH[k]){ST.rej++;MW.er('state','ตั้งค่าช่องที่ไม่มีในสคีมา '+k);return false}if(!ST.has()){ST.rej++;return false}
   if(!okv(k,v)){ST.rej++;MW.er('state','ปฏิเสธค่าเสีย '+k+' '+String(v).slice(0,24));return false}S.mw[k]=v;return true};
  ST.tx=(fn,big)=>{if(!ST.has())return false;let d;try{d=JSON.parse(JSON.stringify(S.mw))}catch(e){MW.er('state','คัดลอกสถานะก่อนทำธุรกรรม',e);return false}
@@ -30,20 +44,29 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(!isObj(d)||auditO(d,false)){ST.rb++;MW.er('state','ธุรกรรมถูกยกเลิกทั้งชุด มีค่าเสีย');return false}
   S.mw=d;ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
  /* มาถึงครั้งแรก: สร้างข้อมูลตามค่าเริ่มต้น / ข้อมูลเสียทั้งก้อน (ไม่ใช่วัตถุ) ซ่อมเป็นค่าเริ่มต้น ไม่มีของผู้เล่นที่ถูกต้องอยู่ในก้อนที่เสียแบบนั้น */
- ST.ensure=()=>{if(S.mw===undefined){const o={};KS.forEach(k=>{o[k]=SCH[k].d()});S.mw=o;return 1}if(!ST.has()){MW.er('state','ข้อมูลโลกปัจจุบันเสียทั้งก้อน ซ่อมเป็นค่าเริ่มต้น');const o={};KS.forEach(k=>{o[k]=SCH[k].d()});S.mw=o;return 2}return 0};
- ST.audit=fix=>{if(S.mw===undefined)return 0;if(!ST.has()){if(fix)ST.ensure();return KS.length}return auditO(S.mw,fix)};
+ /* รอบ 207: เซฟที่สร้างก่อนมีช่องใหม่ (ช่องยังไม่มีเลย ไม่ใช่ค่าเสีย) เติมค่าเริ่มต้นให้ช่องนั้น คืนจำนวนช่องที่เติม */
+ ST.mig=()=>{if(!ST.has())return 0;let f=0;KS.forEach(k=>{if(S.mw[k]===undefined){S.mw[k]=SCH[k].d();f++}});if(f){ST.migN=(ST.migN||0)+f;MW.note('เติมช่องใหม่ของข้อมูลโลกปัจจุบันให้เซฟเดิม '+f+' ช่อง')}return f};
+ ST.ensure=()=>{if(S.mw===undefined){const o={};KS.forEach(k=>{o[k]=SCH[k].d()});S.mw=o;return 1}if(!ST.has()){MW.er('state','ข้อมูลโลกปัจจุบันเสียทั้งก้อน ซ่อมเป็นค่าเริ่มต้น');const o={};KS.forEach(k=>{o[k]=SCH[k].d()});S.mw=o;return 2}ST.mig();return 0};
+ ST.audit=fix=>{if(S.mw===undefined)return 0;if(!ST.has()){if(fix)ST.ensure();return KS.length}ST.mig();return auditO(S.mw,fix)};
  /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
  ST.selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
   const def=()=>{const o={};KS.forEach(k=>{o[k]=SCH[k].d()});return o};T(auditO(def(),false)===0,'ค่าเริ่มต้นไม่ผ่านตัวตรวจ');
-  KS.forEach(k=>BADV.forEach((v,j)=>{const o=def();o[k]=v;const f=auditO(o,false);auditO(o,true);T(f>=1&&okv(k,o[k])&&auditO(o,false)===0,'ตัวซ่อม '+k+' กับค่าเสียแบบที่ '+j)}));
+  KS.forEach(k=>BADV.forEach((v,j)=>{if(okv(k,v))return;/* รอบ 207: ค่าที่ถูกสำหรับช่องนั้น (กระเป๋าว่าง {}) ไม่นับเป็นค่าเสีย */const o=def();o[k]=v;const f=auditO(o,false);auditO(o,true);T(f>=1&&okv(k,o[k])&&auditO(o,false)===0,'ตัวซ่อม '+k+' กับค่าเสียแบบที่ '+j)}));
   {const o=def();o.zz={a:1};o.extra=5;auditO(o,true);T(o.extra===5&&o.zz&&o.zz.a===1,'ตัวซ่อมลบช่องที่ไม่รู้จัก')}
   {const o=def();o.first=o.last+5000;T(auditO(o,false)===1,'เวลามาครั้งแรกหลังเวลาล่าสุดไม่ถูกฟ้อง');auditO(o,true);T(o.first<=o.last,'ตัวซ่อมเวลามาครั้งแรกไม่ทำงาน')}
   T(okv('steps',0)&&!okv('steps',-1)&&!okv('steps',2.5)&&!okv('visits',1e7)&&!okv('nope',1),'ตัวตรวจค่าทีละช่องผิด');
+  /* รอบ 207: กระเป๋าและเงินสดของร่างในโลกปัจจุบัน */
+  T(okv('bag',BAG0())&&okv('bag',{})&&okv('bag',{newthing:5})&&!okv('bag',{phone:-1})&&!okv('bag',{phone:1.5})&&!okv('bag',{phone:4})&&!okv('bag',{'Bad Key':1})&&!okv('bag',[])&&!okv('bag',null),'ตัวตรวจกระเป๋าผิด');
+  {const f=bagFix({phone:2.6,wallet:9,'Bad Key':1,junk:'x',newthing:7});T(JSON.stringify(f)===JSON.stringify({phone:3,wallet:3,newthing:7})&&bagOk(f),'ตัวซ่อมกระเป๋าผิด (ต้องเก็บของที่รหัสยังไม่รู้จัก ทิ้งเฉพาะรหัสเสีย)')}
+  T(!Object.keys(MWI).some(k=>/card|บัตร/.test(k+MWI[k].n)),'มีบัตรในรายการของ (ผู้บงการห้ามมีระบบบัตรใดๆ)');
+  T(JSON.stringify(bagFix({}))==='{}'&&JSON.stringify(bagFix(7))===JSON.stringify(BAG0()),'ตัวซ่อมกระเป๋าเติมของให้กระเป๋าที่ว่างเอง หรือไม่คืนของตั้งต้นให้ก้อนที่เสียทั้งก้อน');
+  T(okv('cash',0)&&okv('cash',CASH0)&&okv('cash',3e9)&&!okv('cash',-1)&&!okv('cash',0.5),'ตัวตรวจเงินสดผิด (ตัวเลขเกินสองพันล้านต้องผ่าน)');
+  {const o=def();delete o.cash;delete o.bag;T(auditO(o,false)===2,'เซฟรอบ 206 ที่ไม่มีเงินสดและกระเป๋าไม่ถูกนับ');auditO(o,true);T(o.cash===CASH0&&JSON.stringify(o.bag)===JSON.stringify(BAG0()),'เซฟรอบ 206 ไม่ได้ของตั้งต้น')}
   return F};
- MW.reg('state',{ST,sNow,
+ MW.reg('state',{ST,sNow,tick:()=>{ST.mig()},
   dgh:is=>{try{ST.selfT().forEach(w=>is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: '+w));if(KS.some(k=>!SCH[k].n||typeof SCH[k].d!=='function'||!okv(k,SCH[k].d())))is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: สคีมาไม่ครบ')}catch(e){is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('sv_obj','ข้อมูลโลกปัจจุบันในเซฟเป็นก้อนข้อมูลที่ถูกต้อง',()=>S.mw===undefined||ST.has(),()=>{ST.ensure()},{sys:'state'});
- KS.forEach(k=>MW.rule('sv_'+k,'ค่า '+SCH[k].n+' ในเซฟของโลกปัจจุบัน',()=>!ST.has()||okv(k,S.mw[k]),()=>{if(ST.has())S.mw[k]=fixv(k,S.mw[k])},{sys:'state'}));
+ KS.forEach(k=>MW.rule('sv_'+k,'ค่า '+SCH[k].n+' ในเซฟของโลกปัจจุบัน',()=>{if(!ST.has())return true;if(S.mw[k]===undefined)ST.mig();/* รอบ 207: ช่องที่ยังไม่มีในเซฟเดิม เติมค่าเริ่มต้น ไม่นับเป็นค่าเสีย */return okv(k,S.mw[k])},()=>{if(ST.has())S.mw[k]=fixv(k,S.mw[k])},{sys:'state'}));
  MW.rule('sv_order','เวลาที่มาครั้งแรกต้องไม่หลังเวลาที่มาครั้งล่าสุด',()=>!ST.has()||!(S.mw.first>S.mw.last),()=>{if(ST.has())S.mw.first=S.mw.last},{sys:'state'});
  MW.rule('sv_self','ข้อทดสอบตัวเองของศูนย์กลางสถานะ',()=>ST.selfT().length===0,null,{sys:'state',s:1});
 })()}catch(e){console.error('R206 state',e);try{bugLog('รอบ 206','ศูนย์กลางสถานะโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('state','ตั้งไฟล์',e)}catch(x){}}
