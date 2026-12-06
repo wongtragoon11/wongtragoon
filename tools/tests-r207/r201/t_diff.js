@@ -1,11 +1,11 @@
-// รอบ 201 ถึง 202: เทียบพฤติกรรมในโลกเดิมระหว่างไฟล์รุ่นก่อนกับไฟล์รุ่นใหม่ (ข่าวของรอบ 201 202 203 204 205 และ 206 ไม่นับ รอบ 206: เขต จุด ปุ่ม และเมนูโทรศัพท์ของโลกปัจจุบันไม่นับ) (เขตปลอดภัย การเหาะ การใช้วิชา จำนวนข้อมูล และตัวตรวจ) (ทดสอบเท่านั้น)
+// รอบ 201 ถึง 202: เทียบพฤติกรรมในโลกเดิมระหว่างไฟล์รุ่นก่อนกับไฟล์รุ่นใหม่ (ข่าวของรอบ 201 202 203 204 205 206 และ 207 ไม่นับ รอบ 206: เขต จุด ปุ่ม และเมนูโทรศัพท์ของโลกปัจจุบันไม่นับ) (เขตปลอดภัย การเหาะ การใช้วิชา จำนวนข้อมูล และตัวตรวจ) (ทดสอบเท่านั้น)
 const { Harness } = require('../ffb/harness');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PROBE = `(()=>{const out={};
  const pts=[];Z.forEach(z=>{if(z.rj||z.mw)return;const r=z.r;[[.5,.5],[.1,.1],[.9,.9],[.02,.5],[.5,.98]].forEach(f=>pts.push([Math.floor(r[0]+(r[2]-r[0])*f[0]),Math.floor(r[1]+(r[3]-r[1])*f[1])]))});
  out.safe=pts.map(p=>safeAt9(p[0],p[1])?1:0).join('');out.n=pts.length;
  const s0=S.step,k0=S.known,b0=S.boat,f0=S.fl;const fly=[];[0,5,9,10,15,19,20,30].forEach(st=>{S.step=st;S.known=['fly'];fly.push(canFly()?1:0);S.known=[];fly.push(canFly()?1:0)});S.step=s0;S.known=k0;S.boat=b0;S.fl=f0;out.fly=fly.join('');
- out.cnt=[Z.filter(z=>!z.rj&&!z.mw).length,Object.keys(I).length,Object.keys(SK).length,Object.keys(MD).length,W.filter(w=>!w.rj200&&!w.mw).length,Object.keys(KEYS).filter(k=>k!=='S+Equal').length,MAIN.filter(m=>m[1]!=='S+Equal').length,NEWS.filter(n=>n.gd!=='r201'&&n.gd!=='r202'&&n.gd!=='r203'&&n.gd!=='r204'&&n.gd!=='r205'&&n.gd!=='r206').length,R.length];
+ out.cnt=[Z.filter(z=>!z.rj&&!z.mw).length,Object.keys(I).length,Object.keys(SK).length,Object.keys(MD).length,W.filter(w=>!w.rj200&&!w.mw).length,Object.keys(KEYS).filter(k=>k!=='S+Equal').length,MAIN.filter(m=>m[1]!=='S+Equal').length,NEWS.filter(n=>n.gd!=='r201'&&n.gd!=='r202'&&n.gd!=='r203'&&n.gd!=='r204'&&n.gd!=='r205'&&n.gd!=='r206'&&n.gd!=='r207').length,R.length];
  out.keys=Object.keys(KEYS).filter(k=>k!=='S+Equal').map(k=>k+'='+KEYS[k]).join(',');out.sav=Object.keys(S).filter(k=>k!=='rj200').sort().join(',');
  return out})()`;
 const ACT = `(()=>{const o={};S.step=25;S.qi=mqi();S.hp=mhp();o.z=(zoneAt(S.x,S.y)||{}).id;A.fly();o.up=!!S.fl;A.fly();o.down=!S.fl;

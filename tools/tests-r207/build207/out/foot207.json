@@ -1,0 +1,28 @@
+{
+ "sets": {
+  "mwstone": 3,
+  "mwtile": 8
+ },
+ "surf": {
+  "mws": [
+   "mwstone",
+   0.58,
+   0
+  ],
+  "mwq": [
+   "mwtile",
+   0.58,
+   0
+  ]
+ },
+ "name": {
+  "mws": "ทางเท้าปูแผ่นหิน",
+  "mwp": "ทางเดินคอนกรีตในสวน",
+  "mwq": "ลานปูกระเบื้อง"
+ },
+ "hard": [
+  "mwtile",
+  "mwgravel",
+  "mwstone"
+ ]
+}

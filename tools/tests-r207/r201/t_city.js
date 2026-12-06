@@ -16,7 +16,8 @@ const { mk, wrap, sleep, T, done, X0, Y0 } = require('./lib');
   await A.ev("(S.step=25,S.qi=mqi(),1)"); t0 = await A.mark(); await A.ev('(A.fly(),1)'); s = await A.st(); sy = await A.says(t0);
   T('เหาะไม่ได้บนดาว', !s.fl && sy.some(x => /เหาะไม่ได้/.test(x)), [s.fl, sy]);
   t0 = await A.mark(); const us = await A.ev("(S.slots[0]=S.slots[0]||(S.known&&S.known[0])||'qpalm',useSlot(0))"); sy = await A.says(t0);
-  T('ใช้วิชาไม่ได้บนดาว', us === 0 && sy.some(x => /ใช้วิชาไม่ได้/.test(x)), [us, sy]);
+  // รอบ 207: ข้อความเปลี่ยนตามกฎร่างคนธรรมดาในโลกมนุษย์ (กฎหมวด 34)
+  T('ใช้วิชาไม่ได้บนดาว (ร่างคนธรรมดาไม่มีวิชา)', us === 0 && sy.some(x => x === 'ร่างคนธรรมดาบนดาวเหรินเจียนไม่มีวิชา'), [us, sy]);
   T('ทั้งดาวเป็นเขตปลอดภัย', (await A.ev(`[safeAt9(${X0 + 50},${Y0 + 50}),safeAt9(8010,41510),canFly()]`)).join() === 'true,true,false');
   await A.ev('(S.fl=true,1)'); await sleep(900); T('ถูกพาลงพื้นถ้าลอยอยู่ (จำลองค่าเสีย)', (await A.ev('S.fl')) === false);
   await sleep(5000); s = await A.st(); T('ผู้เล่นทั่วไปไม่ถูกส่งกลับ', s.z === 'rj1', s);
@@ -98,7 +99,8 @@ const { mk, wrap, sleep, T, done, X0, Y0 } = require('./lib');
   await A.press('up'); await A.press('enter', 300); o = await A.rj(); T('แผงรับซื้อ: ขายหมด ได้เงินตรง', o.cash === 100 + tot && Object.values(o.g).every(v => v === 0), [o.cash, tot, o.g]);
   await A.press('enter', 300); await A.press('up'); t0 = await A.mark(); await A.press('enter', 300); sy = await A.says(t0); T('แผงรับซื้อ: ไม่มีของ', sy.some(x => /ไม่มีของให้ขาย/.test(x)), sy); await A.press('esc', 200);
   // โต๊ะแลกเงิน ป้าย
-  await A.tp(X0 + 296, Y0 + 307); await A.press('enter', 300); s = await A.st(); T('โต๊ะแลกเงิน: เปิดเมนูแลกเงินเดิม', s.mode === 'menu' && s.items && s.items.length > 2, s); await A.play();
+  // รอบ 207: ผู้บงการสั่งเอาโต๊ะแลกเงินของโลกผู้ฝึกตนออกจากโลกมนุษย์ทุกใบ ตรงที่เดิมต้องไม่มีอะไรให้เปิด และทั้งดาวไม่มีผู้แลกเงิน
+  await A.tp(X0 + 296, Y0 + 307); await A.press('enter', 300); s = await A.st(); const xd = await A.ev("W.filter(w=>(w.npc==='exch'||w.npc==='trade')&&(()=>{const z=zoneAt(w.x,w.y);return !!(z&&(z.rj||z.mw))})()).length"); T('โต๊ะแลกเงินถูกเอาออกแล้ว: กด Enter ที่เดิมไม่เปิดเมนูแลกเงิน ทั้งโลกมนุษย์ไม่มีผู้แลกเงิน', s.mode !== 'menu' && xd === 0, [s.mode, s.t, xd]); await A.play();
   await A.tp(X0 + 304, Y0 + 301); t0 = await A.mark(); await A.press('enter', 300); sy = await A.says(t0); T('ป้ายบอกทาง บอกอาชีพใหม่และกิจการ', sy.some(x => /เมืองการค้าริมแม่น้ำ/.test(x) && /สมาคมการค้า/.test(x) && /ลานกิจการชาวเมือง/.test(x)), sy);
   // สมุดสะสม: ครบ 12 ชนิด
   await A.ev("(['grill','candy','cup','basket','bouquet','fbasket','cloth','robe','balm','fish'].forEach(k=>{S.rj200.g[k]=1}),1)"); const cc = (await A.rj()).cash; await sleep(2600); o = await A.rj();

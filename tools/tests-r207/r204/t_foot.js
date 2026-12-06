@@ -28,7 +28,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const M = await A.ev(MEAS), FT = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FT).forEach(k=>{R[k]=U.FT[k].slice()});return R})()');
   const F204 = await A.ev('window.__AUDIO.FT204||null');
   const FS = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FSURF).forEach(k=>{R[k]={set:U.FSURF[k].set,g:U.FSURF[k].g}});return R})()');
-  const HARD = { street77: 1, carpet77: 1, mwconc: 1 }, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
+  const HARD = { street77: 1, carpet77: 1, mwconc: 1, mwtile: 1, mwgravel: 1, mwstone: 1 }, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
   console.log('ชุดหลักที่ถอดรหัสไว้ล่วงหน้า', eagerSec0, 'วินาที / เสียงเท้าที่พร้อมก่อนขอ', JSON.stringify(ready0));
 
   // ---------- ก. ตารางชุดเสียงเท้า ----------
@@ -36,7 +36,8 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   T('ก2 ชุดที่ใช้จริงของ 8 พื้นตรงกับชุดก้าวเต็มทุกไฟล์ ไม่ถูกตัวเลือกชุดของรอบ 189 ทับ', !!F204 && Object.keys(WANT).every(k => JSON.stringify(FT[k]) === JSON.stringify(F204[k])), Object.keys(WANT).filter(k => !F204 || JSON.stringify(FT[k]) !== JSON.stringify(F204[k])).map(k => k + ':' + (FT[k] || []).slice(0, 2)));
   T('ก3 ชุดของพื้นที่ไม่ได้แก้ (กรวด หิน ไม้ โคลน ทราย หิมะ พงหญ้าสูง และพื้นในนคร) เหมือนเดิมทุกไฟล์', Object.keys(KEEP).every(k => JSON.stringify(FT[k]) === JSON.stringify(KEEP[k])), Object.keys(KEEP).filter(k => JSON.stringify(FT[k]) !== JSON.stringify(KEEP[k])).map(k => k + ':' + JSON.stringify(FT[k])));
   // รอบ 206: โลกปัจจุบันเพิ่มชุดเสียงเท้า 3 ชุด (mwconc mwgrass mwgravel) และพื้น 7 แบบ จำนวนในข้อ ก4 ข2 ข10 ข11 จึงเพิ่มตาม ชุดคอนกรีตเป็นเสียงกระทบสั้นแบบพื้นปูน (HARD เหมือนในตัวเกม)
-  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 22 ชุด (รอบ 206 เพิ่ม 3 ชุดของโลกปัจจุบัน) ไม่มีชุดว่าง', Object.keys(FT).length === 22 && Object.keys(FT).every(k => FT[k].length >= 4), Object.keys(FT).map(k => k + ':' + FT[k].length));
+  // รอบ 207: โลกปัจจุบันเพิ่มอีก 2 ชุด (mwstone ทางเท้าปูแผ่นหิน 3 ไฟล์ mwtile ลานปูกระเบื้อง 8 ไฟล์) ชุดกรวดเปลี่ยนเป็นก้าวเดี่ยวก้าวละไฟล์ (ผู้บงการสั่งตัดเสียงก้าวที่ติดท้าย) ทั้งสามชุดเป็นก้าวเดี่ยวที่บันทึกมาเป็นก้าวละไฟล์ สั้นตามธรรมชาติ (HARD เหมือนในตัวเกม)
+  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 24 ชุด (รอบ 206 เพิ่ม 3 ชุด รอบ 207 เพิ่ม 2 ชุดของโลกปัจจุบัน) ไม่มีชุดว่าง ชุดแผ่นหินมี 3 ไฟล์ ชุดอื่นอย่างน้อย 4 ไฟล์', Object.keys(FT).length === 24 && Object.keys(FT).every(k => FT[k].length >= (k === 'mwstone' ? 3 : 4)), Object.keys(FT).map(k => k + ':' + FT[k].length));
   const allN = [].concat(...Object.keys(WANT).map(k => (F204 || {})[k] || []));
   T('ก5 ไม่มีไฟล์ไหนอยู่สองชุด', new Set(allN).size === allN.length && allN.length === 56, allN.length);
   const info = await A.ev(`(()=>{const U=window.__AUDIO,L=${JSON.stringify(allN)};return L.map(n=>({n,url:!!U.KN.url[n],emb:!!U.KN.bytes[n],by:U.KNBY[n]||'',d:U.KN.dur[n],eager:U.KQ.eagerSet.has(n),buf:!!U.KN.buf[n]}))})()`);
@@ -53,7 +54,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const flat = [].concat(...walkSets.map(k => (M[k] || []).map(m => m ? Object.assign({ k }, m) : { k, n: '?', dur: 0, loud: -99, f170: 0 })));
   T('ข1 ถอดรหัสเสียงเท้าได้ครบทุกไฟล์ของทุกชุด', Object.keys(FT).every(k => (M[k] || []).length === FT[k].length && M[k].every(m => m)), Object.keys(FT).filter(k => !(M[k] || []).every(m => m)));
   const short = flat.filter(m => usedWalk.includes(m.k) && !HARD[m.k] && !(m.dur >= 0.2));
-  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูนและพรม ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 18, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
+  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูน พรม และก้าวเดี่ยวของโลกปัจจุบัน ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 20, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
   const new6 = flat.filter(m => NEW6.includes(m.k));
   T('ข3 ไฟล์ของ 6 พื้นที่แก้ ยาว 0.25 ถึง 0.7 วินาทีทุกไฟล์ จำนวน 45 ไฟล์', new6.length === 45 && new6.every(m => m.dur >= 0.25 && m.dur <= 0.7), new6.filter(m => !(m.dur >= 0.25 && m.dur <= 0.7)).map(m => m.n + ' ' + m.dur).slice(0, 12));
   const ld = new6.filter(m => !(m.loud >= -24.5 && m.loud <= -20.5));
