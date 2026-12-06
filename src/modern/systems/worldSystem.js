@@ -1,4 +1,4 @@
-/* ===== รอบ 206 ถึง 209 โลกปัจจุบัน ไฟล์ src/modern/systems/worldSystem.js แผนที่ กริด การชน ตัวหาเส้นทาง พื้น ที่อยู่ และที่หมาย (กฎหมวด 31 ข้อ 31.4.4 และ 31.4.5)
+/* ===== รอบ 206 ถึง 210 โลกปัจจุบัน ไฟล์ src/modern/systems/worldSystem.js แผนที่ กริด การชน ตัวหาเส้นทาง พื้น ที่อยู่ และที่หมาย (กฎหมวด 31 ข้อ 31.4.4 และ 31.4.5)
    เขต mw1 หมู่บ้านรื่นรมย์ กว้างยาว 601 ช่อง (1 ช่อง = 1 เมตร = 1 ก้าว) มุมตะวันตกเฉียงเหนืออยู่ที่พิกัดโลก 12000,40000 พิกัดบวกทุกจุด
    กริดของเขต (G) เก็บชนิดของทุกช่อง ช่องที่เดินได้: ถนน ทางเท้า ทางม้าลาย สนามหญ้า ลานกรวด ทางเดินในสวน ลานคอนกรีต ที่เหลือเป็นสิ่งกีดขวาง
    ผัง: ถนนเลียบเมือง 4 ช่องทางวิ่งตะวันตกไปตะวันออกกลางเขต (แถว 286 ถึง 309 นับจาก 0) มีเกาะกลางถนน ข้ามได้ที่ทางม้าลาย 3 แห่ง
@@ -41,11 +41,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 209: ทางเดินรอบสวน 4 มุม (นับรอบเดินออกกำลังกาย เรียงตามเข็มนาฬิกา) ม้านั่ง และลานออกกำลังกาย */
  const LOOP=[[31,347],[259,347],[259,569],[31,569]];
  const PORTAL=[300,323],ARR=[300,326];/* ประตูมิติกลับหมู่บ้าน และจุดมาถึง (หน้าประตูมิติทางใต้ 3 ก้าว) */
- /* รอบ 207: ช่องจราจรสำหรับเสียงรถวิ่ง (ผู้บงการ: เสียงรถต้องวิ่งอยู่บนถนน) [รหัส จุดเริ่ม จุดจบตามทิศที่รถวิ่ง ชนิด] พิกัดในเขต เส้นกลางของช่องทาง ขับชิดซ้าย
-    main ถนนเลียบเมือง (รถมาก เร็ว) / soi ซอยรื่นรมย์ 1 ถึง 4 / vil ถนนรื่นรมย์ ถนนกลางหมู่บ้านแนวเหนือใต้ (ขึ้นเหนือวิ่งฝั่งตะวันตก ลงใต้วิ่งฝั่งตะวันออก) */
- const LANES=[['mainE',[2,RD.w0+3],[598,RD.w0+3],'main'],['mainW',[598,RD.e0+3],[2,RD.e0+3],'main']]
-  .concat(...SOI.map((t,i)=>[['soi'+(i+1)+'E',[SX0,t+3],[SX1,t+3],'soi'],['soi'+(i+1)+'W',[SX1,t+6],[SX0,t+6],'soi']]))
-  .concat([['vilN',[CRX[0]+1.5,EWY[1]],[CRX[0]+1.5,CY0],'vil'],['vilS',[CRX[1]-1.5,CY0],[CRX[1]-1.5,EWY[1]],'vil']]);
+ /* รอบ 210: ตาราง LANES ของเสียงรถ (รอบ 207) ย้ายไปเป็นกราฟถนน RG ของระบบผังเมือง (citySystem.js) ตัวตรวจ cy_rg แทน w_lane */
  /* ---------- สร้างกริด ---------- */
  const build=()=>{const G=new Uint8Array(N*N);const R=(x0,y0,x1,y1,t,only)=>{x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(N-1,x1);y1=Math.min(N-1,y1);for(let y=y0;y<=y1;y++){const b=y*N;for(let x=x0;x<=x1;x++){if(only!==undefined&&G[b+x]!==only)continue;G[b+x]=t}}};
   R(2,RD.sn0,598,RD.sn1,T.SIDE);R(2,RD.ss0,598,RD.ss1,T.SIDE);R(2,RD.w0,598,RD.w1,T.ROAD);R(2,RD.e0,598,RD.e1,T.ROAD);R(2,RD.m0,598,RD.m1,T.MEDIAN);
@@ -82,7 +78,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const inR=(l,t,a)=>l>=a[0]&&l<=a[2]&&t>=a[1]&&t<=a[3];
  /* ---------- ชื่อสิ่งที่ชน ---------- */
  const bumpTxt=(l,t,k,fl,ft)=>{try{const fo=Number.isFinite(fl)&&Number.isFinite(ft);/* fl ft = ช่องที่ยืน ไม่ส่งมาก็ได้ */
-   if(k===T.BARR)return 'ชนแผงกั้นถนน ถนนเลียบเมืองช่วงต่อจากนี้ยังไม่เปิด';
+   if(k===T.BARR)return 'ชนแผงกั้นถนน ถนนเลียบเมืองช่วงต่อจากนี้ปิดไม่ให้คนเดิน รถยังวิ่งผ่านได้';/* รอบ 210: รถวิ่งเข้าออกผ่านแผงกั้น (ข้อตรวจ V210-1 ข้อ 7) */
    if(k===T.WALL){if(l<=1||l>=599||t<=1||t>=599)return 'ชนกำแพงสุดเขตย่านรื่นรมย์ ไปต่อไม่ได้';return 'ชนกำแพงหมู่บ้านรื่นรมย์ ประตูหมู่บ้านอยู่'+nearOf(l,t,[[299.5,284.5]])}
    if(k===T.MEDIAN){if(fo&&G[ft*N+fl]===T.CROSS)return 'ชนขอบเกาะกลางถนน เจ้ายืนอยู่บนทางม้าลายแล้ว เดินตรงขึ้นเหนือหรือลงใต้ตามทางม้าลายเพื่อข้ามถนน';/* บทเรียนรอบ 206: ยืนบนทางม้าลายแล้วก้าวข้างไปชนเกาะกลาง เดิมบอกให้ไปหาทางม้าลายที่อยู่ใต้เท้า */
     return 'ชนขอบเกาะกลางถนน ข้ามถนนได้ที่ทางม้าลาย ทางม้าลายที่ใกล้ที่สุดอยู่'+nearOf(l,t,XW.map(c=>[(c[0]+c[1])/2,t]))}
@@ -108,6 +104,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const f=loc(fx,fy);if(f&&!WK[G[f[1]*N+f[0]]])return '';/* ยืนอยู่ในสิ่งกีดขวาง (เซฟเก่าหรือพิกัดผิด) ออกได้เสมอ กันติดถาวร */
    if(!WK[k])return bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN);
    if(f&&l!==f[0]&&t!==f[1]){const a=G[f[1]*N+l],b=G[t*N+f[0]];if(!WK[a]||!WK[b])return 'ทางแคบ เดินเฉียงผ่านมุม'+TN[!WK[a]?a:b]+'ไม่ได้ เดินตรงก่อน'}
+   /* รอบ 210: ช่องที่มีตัวรถอยู่ (รถจอดหรือรถกำลังวิ่งผ่าน) ก้าวเข้าไปไม่ได้ ถามระบบจราจร */
+   const TF9=MW.sys.traffic;if(TF9&&typeof TF9.occ==='function'){const u=TF9.occ(nx,ny);if(u)return TF9.bumpTxt(u)}
    return ''}catch(e){MW.er('world','ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างบนกริดทั้งเขต) ---------- */
  const DIR=new Uint8Array(N*N);let QQ=null;
@@ -189,10 +187,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const unstick=()=>{const sp=loc(S.x,S.y);if(!sp)return false;const si=sp[1]*N+sp[0];if(WK[G[si]])return false;let best=-1,bd=1e9;for(let r=1;r<=12&&best<0;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const l=sp[0]+dx,t=sp[1]+dy;if(l<0||t<0||l>=N||t>=N||!WK[G[t*N+l]])continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=t*N+l}}}
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
- /* รอบ 207: ทุกจุดตลอดช่องจราจร (ทีละ 1 ช่อง) ต้องเป็นผิวถนนหรือทางม้าลาย คืนรายชื่อช่องจราจรที่มีจุดหลุดถนน */
- const laneOk=()=>LANES.filter(L=>{const a=L[1],b=L[2],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let i=0;i<=n;i++){const l=Math.round(a[0]+(b[0]-a[0])*i/n),t=Math.round(a[1]+(b[1]-a[1])*i/n),k=tileL(l,t);if(k!==T.ROAD&&k!==T.CROSS)return true}return false}).map(L=>L[0]);
  let sumT=0;
- MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,LANES,laneOk,CONDO,GUARD,PZ,PARK,LOTA,STO,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
@@ -208,7 +204,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('w_dest','ที่หมายทุกจุดอยู่บนช่องที่เดินได้ ไม่อยู่ในตัวอาคาร ชื่อถูกต้อง',()=>PT.every(w=>{const p=loc(w.x,w.y);return !!p&&!!WK[G[p[1]*N+p[0]]]&&typeof w.n==='string'&&w.n.trim().length>0&&!BAD.test(w.n)}),null,{sys:'world',s:1});
  MW.rule('w_npcgap','จุดที่คุยได้ไม่ชิดกันเกินไป',()=>PT.filter(w=>w.npc).every((a,i,L)=>L.every((b,j)=>i===j||Math.hypot(a.x-b.x,a.y-b.y)>=3.2)),null,{sys:'world',s:1});
  MW.rule('w_walk','จุดมาถึงและประตูมิติอยู่บนช่องที่เดินได้',()=>!!WK[tileL(ARR[0],ARR[1])]&&!!WK[tileL(PORTAL[0],PORTAL[1])],null,{sys:'world',s:1});
- MW.rule('w_lane','ช่องจราจรของเสียงรถทุกเส้นอยู่บนผิวถนนตลอดเส้น (รถไม่วิ่งในบ้าน สวน หรือที่ดินว่าง)',()=>laneOk().length===0&&LANES.length===12,null,{sys:'world',s:1});
  MW.rule('w_surf','ช่องที่เดินได้ทุกชนิดมีชื่อพื้น',()=>[T.ROAD,T.SIDE,T.CROSS,T.GRASS,T.GRAVEL,T.PATH,T.PLAZA,T.FLOOR,T.SDOOR].every(k=>!!SF[k])&&TN.length===NT&&TN.every(x=>typeof x==='string'&&!!x),null,{sys:'world',s:1});
  /* รอบ 209: ร้านสะดวกซื้อเป็นห้องจริง เข้าได้ทางประตูอัตโนมัติทางเดียว ผนังรอบด้านปิดสนิท พื้นในร้านเดินถึงกันหมด (ตัวค้นตอนเริ่มตรวจช่องที่ถูกตัดขาดอยู่แล้ว) */
  MW.rule('w_store','ร้านสะดวกซื้อมีผนังรอบด้าน เข้าได้ทางประตูอัตโนมัติด้านเหนือทางเดียว',()=>{const b=STO.b;let door=0;for(let x=b[0];x<=b[2];x++){const a=tileL(x,b[1]),c=tileL(x,b[3]);if(a===T.SDOOR)door++;else if(a!==T.BLDG)return false;if(c!==T.BLDG)return false}for(let y=b[1];y<=b[3];y++){if(tileL(b[0],y)!==T.BLDG||tileL(b[2],y)!==T.BLDG)return false}return door===STO.door[2]-STO.door[0]+1&&tileL(STO.door[0],b[1]-1)===T.PLAZA&&tileL(STO.door[0],b[1]+1)===T.FLOOR},null,{sys:'world',s:1});

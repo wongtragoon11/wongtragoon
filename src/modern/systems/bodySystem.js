@@ -1,4 +1,4 @@
-/* ===== รอบ 207 ถึง 209 ไฟล์ src/modern/systems/bodySystem.js ร่างคนธรรมดาในโลกมนุษย์ (กฎหมวด 34 เอกสารโปรเจกต์ rules/human-worlds.md)
+/* ===== รอบ 207 ถึง 210 ไฟล์ src/modern/systems/bodySystem.js ร่างคนธรรมดาในโลกมนุษย์ (กฎหมวด 34 เอกสารโปรเจกต์ rules/human-worlds.md)
    ผู้บงการสั่ง 6 ธ.ค. 2569: "โลกมนุษย์ ของที่เกี่ยวกับเทพเซียนไม่มี ... ใครที่มาจากโลกเซียน เวลาลงมาจะไม่มีอะไรที่เกี่ยวกับโลกเซียนติดตัว
      ร่างกาย ทักษะ จะไม่มีเลย จะไปเป็นร่างกายของคนในโลกใบนั้น เขียนไว้ในกฎ แต่เวลากลับไปโลกเซียน สิ่งของอะไรก็กลับมาเหมือนเดิมทุกอย่าง"
    โลกมนุษย์มี 2 ใบ: โลกปัจจุบัน (เขตที่มีป้าย mw) และดาวเหรินเจียน (เขตที่มีป้าย rj) ข้ามมาแล้ววิญญาณเข้าร่างคนธรรมดาของโลกนั้น
@@ -27,10 +27,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const KC={};const kput=(k,L)=>L.split(' ').forEach(a=>{KC[a]=k});
  kput('ok','fwd back left right tl tr snap map nav go radar pradar pos enter del esc help guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14 checkin prem126');/* รอบ 208: เช็กอินรายวันและร้านหยกเซียนเป็นของบัญชี ใช้ได้ทุกโลก */
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
- kput('x','slot give auto med brk hpchk fly party equip insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtN tgtP tgtCat pvp shipSit');
+ kput('x','slot give auto med brk hpchk fly equip insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtN tgtP tgtCat pvp shipSit');
  /* รอบ 209 (ผู้บงการสั่ง 6 ธ.ค. 2569 "ปุ่มของโลกเซียน กดในโลกมนุษย์แล้วไม่มีเสียง เพราะปุ่มพวกนั้นจะเอาไว้ใส่อะไรต่างๆ ในโลกมนุษย์"):
     ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (V กินและดื่ม G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
  kput('mwx','eatMenu quest skills');
+ /* รอบ 210 ส่วนที่ 1 (ใบออกแบบ J210-1 ข้อ 7): ปุ่ม T ในโลกปัจจุบัน = ฟังรถและทางข้าม (คำสั่ง party ของโลกผู้ฝึกตน ทีมของผู้ฝึกตน ใช้ต่อในโลกผู้ฝึกตนเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
+ kput('mwx','party');
  /* ชื่อสิ่งที่ปิด (พูดให้ผู้เล่นรู้ว่ากดอะไรไป) */
  const LB={slot:'วิชา',give:'การมอบของให้ผู้เล่นอื่น',auto:'การใช้วิชาอัตโนมัติ',skills:'วิชาและทักษะ',med:'การนั่งสมาธิ',brk:'การทะลวงขั้น',hpchk:'การเช็กเลือดเป้าหมาย',fly:'การขี่กระบี่เหาะ',
   quest:'เควสต์',party:'ทีมของผู้ฝึกตน',equip:'อุปกรณ์',insight:'ใจยุทธ์',wheel:'วงล้อโชคชะตา',secrets:'ตำราลับ',rumors:'ข่าวลือยุทธภพ',forbid:'ศาสตร์ต้องห้าม',
@@ -62,12 +64,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=' '+(b||'สุขภาพปกติ')}return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
   return 'เจ้าอยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep+' '+TX.acct};
- const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด V กินและดื่ม กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
+ const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด V กินและดื่ม กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
   :'บนดาวเหรินเจียน กดขีดกลาง เปิดสมุดอาชีพ กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด U อ่านคู่มือ กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง';
  const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>say(naviTxt(w),1)};
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ */
  /* รอบ 209: คำสั่งของชีวิตในเมือง (ชนิด mwx) ในโลกปัจจุบัน */
- const MWR={eatMenu:()=>{const L9=MW.sys.life;if(L9)L9.eatMenu()},quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()}};
+ const MWR={eatMenu:()=>{const L9=MW.sys.life;if(L9)L9.eatMenu()},quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
+  party:()=>{const T9=MW.sys.traffic;if(T9)T9.listen()}};/* รอบ 210: T ฟังรถและทางข้าม */
  const CLOSERS=['inv','map','help','skills','equip','whoOn','npcrank','msgset','prstat','fr196'];/* คำสั่งที่ตัวรับปุ่มของเกมปิดเมนูที่เปิดอยู่ให้ก่อนทำคำสั่ง */
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ
     รอบ 209: คำสั่งของโลกผู้ฝึกตนที่ปิด ไม่พูดอะไรเลย (ผู้บงการสั่ง) เว้นกรณีเดียว: ปุ่มนั้นเพิ่งปิดเมนูที่เปิดค้างอยู่ ต้องบอกว่า ปิดเมนู ไม่อย่างนั้นคนที่ใช้ตัวอ่านหน้าจอจะไม่รู้ว่าเมนูปิดไปแล้ว */
@@ -87,13 +90,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
   if(j&&j.k)add('ดูงานที่ทำอยู่',()=>J9.jobMenu(),'mwjob');
   if(L9&&L9.L.sit)add('ลุกจากม้านั่ง',()=>L9.sitEnd(1),'mwsit');
-  if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1)};
+  if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);
+  /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
+  const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};
  const hwCtx=L=>{try{const w=hw();if(!w||!Array.isArray(L))return null;const o=L.filter(a=>a&&CTXOK[a[2]]).map(a=>a[2]==='npc'?[String(a[0]).replace(/^คุยกับ /,'ตรงนี้ ').replace(/\s*\(กด Enter[^)]*\)/,''),a[1],a[2],a[3]]:a);if(w==='mw')mwCtx(o);BS.ctx=(BS.ctx||0)+1;return o}catch(e){BS.err++;MW.er('body','ปุ่มตามสถานการณ์',e);return null}};
  /* รอบ 209: ป้ายของปุ่ม V G S ในเมนูโทรศัพท์และแผงปุ่มสัมผัส เปลี่ยนตามโลก (อยู่ในโลกปัจจุบันเป็นชื่อคำสั่งของชีวิตในเมือง ออกแล้วคืนป้ายเดิมของโลกผู้ฝึกตน) */
- const MWL={KeyV:['กินและดื่ม (V)','กินและดื่ม'],KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต']};
+ const MWL={KeyV:['กินและดื่ม (V)','กินและดื่ม'],KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต'],KeyT:['ฟังรถและทางข้าม (T)','']};/* รอบ 210: ปุ่ม T บนแผงปุ่มสัมผัสเป็นของระบบจราจร (มีเฉพาะในโลกปัจจุบัน) ป้ายว่าง = ไม่แตะแผงปุ่ม */
  const RL={on:0,n:0,main:new Map(),pad:{}};
  const relabel=on=>{let f=0;try{Object.keys(MWL).forEach(c=>{MAIN.forEach(m=>{if(!m||m[1]!==c)return;if(on&&!RL.main.has(m))RL.main.set(m,m[0]);if(!RL.main.has(m))return;const want=on?MWL[c][0]:RL.main.get(m);if(m[0]!==want){m[0]=want;f++}});
-    const P=$('pad'),b=P&&P.querySelector('[data-code="'+c+'"]');if(b){if(on&&!RL.pad[c])RL.pad[c]=[b.textContent,b.getAttribute('aria-label')];if(RL.pad[c]){const t=on?MWL[c][1]:RL.pad[c][0],al=on?'ปุ่ม '+MWL[c][1]:RL.pad[c][1];if(b.textContent!==t){b.textContent=t;f++}if(b.getAttribute('aria-label')!==al){b.setAttribute('aria-label',al);f++}}}});
+    const P=$('pad'),b=MWL[c][1]&&P&&P.querySelector('[data-code="'+c+'"]');if(b){if(on&&!RL.pad[c])RL.pad[c]=[b.textContent,b.getAttribute('aria-label')];if(RL.pad[c]){const t=on?MWL[c][1]:RL.pad[c][0],al=on?'ปุ่ม '+MWL[c][1]:RL.pad[c][1];if(b.textContent!==t){b.textContent=t;f++}if(b.getAttribute('aria-label')!==al){b.setAttribute('aria-label',al);f++}}}});
    RL.on=on?1:0;if(f){RL.n++;try{renderMob()}catch(e){}}}catch(e){BS.err++;MW.er('body','เปลี่ยนป้ายปุ่ม',e)}return f};
  const labOk=()=>{try{const on=hw()==='mw';return Object.keys(MWL).every(c=>MAIN.every(m=>{if(!m||m[1]!==c)return true;return on?m[0]===MWL[c][0]:(!RL.main.has(m)||m[0]===RL.main.get(m))}))}catch(e){return false}};
  /* ---------- ตัวเก็บกวาด: สถานะของผู้ฝึกตนที่ต้องไม่ติดมาในร่างคนธรรมดา ---------- */
@@ -122,7 +127,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'body'},o||{}));
  R('b_api','ช่องถามโลกมนุษย์ (MW.hw MW.hwKey MW.hwCtx) ชี้มาที่ระบบร่างคนธรรมดา',()=>MW.hw===hw&&MW.hwKey===hwKey&&MW.hwAt===at&&MW.hwCtx===hwCtx,()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx});
  R('b_lab','ป้ายปุ่ม V G S ในเมนูโทรศัพท์ตรงกับโลกที่อยู่ (โลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง โลกอื่นเป็นป้ายเดิม)',labOk,()=>{relabel(hw()==='mw')},{g:1500});
- R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job,null,{s:1,g:3000});
+ R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job&&!!MW.sys.traffic,null,{s:1,g:3000});
  R('b_ctx','เมนูโทรศัพท์ถามระบบร่างคนธรรมดาก่อนแสดงปุ่มตามสถานการณ์ (ฟังก์ชันต้นฉบับ mobCtxList)',()=>{try{return typeof mobCtxList==='function'&&mobCtxList.toString().includes('__MW.hwCtx')}catch(e){return false}},null,{s:1});
  R('b_kc','ทุกคำสั่งในตารางปุ่มมีชนิดสำหรับโลกมนุษย์ (คำสั่งใหม่ต้องจัดชนิดก่อนลงเว็บ)',()=>unk().length===0,null,{g:8000});
  R('b_src','ฟังก์ชันต้นฉบับถามโลกมนุษย์ครบ (ตัวรับปุ่ม ความเร็วเดิน เสียงเกราะ นั่งสมาธิ แต้มจากสมาธิ สัตว์อสูร)',()=>srcOk().length===0,null,{s:1});

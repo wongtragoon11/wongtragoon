@@ -1,4 +1,4 @@
-/* ===== รอบ 206 ถึง 209 โลกปัจจุบัน ไฟล์ src/modern/systems/interactionSystem.js การโต้ตอบ: ประตูมิติ ป้าย ด่าน ปุ่มนาฬิกา ข่าว F5 คู่มือ U (กฎหมวด 31 ข้อ 31.4.1 31.4.10 31.4.12)
+/* ===== รอบ 206 ถึง 210 โลกปัจจุบัน ไฟล์ src/modern/systems/interactionSystem.js การโต้ตอบ: ประตูมิติ ป้าย ด่าน ปุ่มนาฬิกา ข่าว F5 คู่มือ U (กฎหมวด 31 ข้อ 31.4.1 31.4.10 31.4.12)
    ประตูมิติในหมู่บ้านลำธารใส (311,305 ห่างแท่นค่ายกลข้ามโลกไปทางตะวันออก 5 ก้าว) ไปลานประตูมิติของหมู่บ้านรื่นรมย์ และประตูมิติกลับ อยู่บนลานเดียวกัน
    เฟส 1 เปิดเฉพาะบัญชีที่ได้รับอนุญาต (MW.OPEN=false) ผู้เล่นอื่นได้ยินว่าประตูยังปิด ผู้ที่ไม่ได้รับอนุญาตแต่อยู่ในโลกปัจจุบัน (ตรวจสองครั้งติดกันห่าง 2 วินาที) ถูกส่งกลับหมู่บ้าน
      10 วินาทีแรกหลังเข้าเกมยังไม่ส่งกลับ (รอบัญชีโหลดเสร็จ บัญชีที่ได้รับอนุญาตโหลดหน้าใหม่ในโลกปัจจุบันต้องไม่ถูกส่งกลับเพราะตรวจสิทธิ์เร็วเกินไป)
@@ -113,7 +113,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen7=()=>{try{menu('คู่มือ '+TT7,G7.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide7',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 207',e)}};
  const gPut7=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r207!==gOpen7){O.r207=gOpen7;f++}if(O.r208!==gOpen7){O.r208=gOpen7;f++}/* รอบ 208: ข่าวรอบ 208 เปิดคู่มือร่างคนธรรมดาเล่มเดียวกัน (มีบรรทัดเช็กอินและร้านหยกเซียนแล้ว) */}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT7);if(!e){G.unshift([TT7,G7.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G7.length||e[1].some((t,i)=>t!==G7[i])){e[1]=G7.slice();f++}}}catch(e){}return f};
- const gPut=()=>{let f=gPut7()+gPut9();try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r206!==gOpen){O.r206=gOpen;f++}}catch(e){}
+ const gPut=()=>{let f=gPut7()+gPut9()+gPut10();try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r206!==gOpen){O.r206=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT),want=GL();if(!e){G.unshift([TT,want.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==want.length||e[1].some((t,i)=>t!==want[i])){e[1]=want.slice();f++}}}catch(e){}return f};
  const HEAD='ประตูมิติสู่โลกปัจจุบันปรากฏที่หมู่บ้านลำธารใส และปุ่มนาฬิกา รอบ 206';
  /* รอบ 207: ข่าวของกฎร่างคนธรรมดาในโลกมนุษย์ และเสียงของโลกปัจจุบัน */
@@ -161,7 +161,32 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen9=()=>{try{menu('คู่มือ '+TT9,G9.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide9',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 209',e)}};
  const gPut9=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r209!==gOpen9){O.r209=gOpen9;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT9);if(!e){G.unshift([TT9,G9.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G9.length||e[1].some((t,i)=>t!==G9[i])){e[1]=G9.slice();f++}}}catch(e){}return f};
- let NO=null,NO7=null,NO8=null,NO9=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
+ /* ---------- รอบ 210 ส่วนที่ 1: จราจรจริงบนถนนเดิม (ใบออกแบบ J210-1) ข่าว F5 และคู่มือ U ---------- */
+ const HEAD10='จราจรจริงในกรุงเทพมหานคร รถวิ่งสวน แซง ชะลอ จอดให้คนข้าม และค่อยๆ ออกจากซอย กด T ฟังรถและทางข้าม รอบ 210';
+ const NB10=['โลกปัจจุบันกำลังเปลี่ยนเป็นเมืองใหญ่แบบกรุงเทพมหานคร ส่วนแรกที่เปิดคือจราจรจริงบนถนนเดิมของย่านรื่นรมย์',
+  'รถทุกคันมีตัวตนจริงและวิ่งตามช่องทาง ขับชิดซ้าย รถช้าอยู่ช่องซ้าย แซงทางช่องขวา รถมาเป็นกลุ่มตามจังหวะไฟแดงของแยกนอกย่าน ช่วงเร่งด่วนรถติดเป็นแถว',
+  'ตอนนี้มีรถเก๋ง แท็กซี่ จักรยานยนต์ วินมอเตอร์ไซค์ และไรเดอร์ส่งอาหาร รถชนิดอื่นจะเพิ่มเมื่อมีเสียงบันทึกจริงของรถชนิดนั้น',
+  'ยืนรอที่ปากทางม้าลาย บางคันจะชะลอจอดให้ข้ามเหมือนถนนจริงในกรุงเทพฯ เมื่อก้าวลงทางม้าลายแล้ว รถทุกคันที่หยุดทันจะหยุดให้',
+  'เดินลงถนนนอกทางม้าลายอันตราย รถจะเบรกกะทันหันและบีบแตร แต่ไม่มีใครบาดเจ็บ ไม่เสียเงิน และไม่เสียของ',
+  'รถในหมู่บ้านรื่นรมย์ค่อยๆ ออกจากซอยและประตูหมู่บ้าน หยุดรอคนบนทางเท้า รอช่องว่าง แล้วเลี้ยวซ้ายเข้าถนนเลียบเมือง รถที่กลับบ้านไปจอดหน้าบ้านในซอย',
+  'กด T ฟังรถและทางข้าม บอกรถที่กำลังมา ทิศ ระยะ และบอกว่าข้ามได้หรือรอก่อน บนโทรศัพท์ยืนริมถนนแล้วจะมีปุ่ม ฟังรถก่อนข้ามถนน ขึ้นเอง เสียงรถดังขึ้นกว่าเดิม'];
+ const TT10='จราจรในกรุงเทพมหานคร โลกปัจจุบัน รอบ 210';
+ const G10=['กด T ฟังรถและทางข้าม ใช้ได้ในโลกปัจจุบัน บอกชื่อถนน รถที่กำลังมาทั้งสองฝั่ง ชนิดรถ มาจากทิศไหน ห่างกี่ก้าว และคำแนะนำว่า ข้ามได้ หรือ รอก่อน',
+  'บนโทรศัพท์ เมื่อยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่ม ฟังรถก่อนข้ามถนน จะขึ้นในปุ่มตามสถานการณ์ และในเมนูหลักมีปุ่ม ฟังรถและทางข้าม (T) แผงปุ่มสัมผัสมีปุ่ม ฟังรถ',
+  'ถนนเลียบเมืองมี 4 ช่องทาง ฝั่งเหนือเป็นขาไปทิศตะวันออก ฝั่งใต้เป็นขาไปทิศตะวันตก มีเกาะกลางถนนตลอดสาย ข้ามได้ที่ทางม้าลาย 3 แห่ง ฝั่งตะวันตก กลาง และฝั่งตะวันออก',
+  'วิธีข้ามถนน กด M เลือกทางม้าลายแล้วเดินไปเอง ยืนรอที่ปากทางม้าลาย กด T ฟังว่าข้ามได้หรือไม่ ได้ยินว่าข้ามได้จึงเดินตรงไปตามทางม้าลาย',
+  'บางคันจะชะลอจอดให้ตอนยืนรอ เกมบอกว่ารถคันไหนจอดให้ และได้ยินเสียงเครื่องยนต์ของรถที่จอดรอ',
+  'ก้าวลงทางม้าลายแล้ว รถที่หยุดทันจะหยุดที่เส้นหยุดทุกคัน ยืนพักที่เกาะกลางถนนบนทางม้าลายได้ แล้วกด T ฟังฝั่งที่เหลือก่อนข้ามต่อ',
+  'เดินลงผิวถนนนอกทางม้าลาย เกมเตือนว่า อันตราย รถจะเบรกกะทันหันและบีบแตร ไม่มีใครบาดเจ็บ ไม่เสียเงิน ไม่เสียของ แต่ไม่ปลอดภัย ข้ามที่ทางม้าลายดีที่สุด',
+  'เสียงรถวิ่งผ่านดังขึ้นตอนเข้าใกล้ ดังที่สุดตอนผ่านหน้า แล้วเบาลง ซ้ายขวาตามทิศจริง ได้ยินพร้อมกันไม่เกิน 6 คันที่ใกล้ที่สุด คันที่ไกลกว่ารวมเป็นเสียงจราจรต่อเนื่อง',
+  'กด F3 ปิดเสียงบรรยากาศ เสียงรถจะปิดไปด้วย',
+  'ช่วงเร่งด่วนเช้า 6 ถึง 9 นาฬิกา และเย็น 16 ถึง 20 นาฬิกา รถหนาแน่น มีรถติดเป็นแถวจากไฟแดงของแยกนอกย่าน กลางดึกรถน้อยและวิ่งเร็ว',
+  'รถจากในหมู่บ้านออกทางประตูหมู่บ้าน ข้ามทางเท้าฝั่งเหนือหน้าประตูก่อนเลี้ยวซ้ายเข้าถนนเลียบเมือง ยืนบนทางเท้าตรงนั้น รถจะหยุดรอ',
+  'ตัวเลขจากข้อมูลจริงของกรุงเทพฯ ผลสำรวจปี 2565 รถยนต์ 14 จาก 100 คันจอดให้คนข้ามทางม้าลาย จักรยานยนต์ 8 จาก 100 คัน เกมจึงบอกช่องว่างให้ก่อนข้ามทุกครั้ง'];
+ const gOpen10=()=>{try{menu('คู่มือ '+TT10,G10.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide10',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 210',e)}};
+ const gPut10=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r210!==gOpen10){O.r210=gOpen10;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT10);if(!e){G.unshift([TT10,G10.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G10.length||e[1].some((t,i)=>t!==G10[i])){e[1]=G10.slice();f++}}}catch(e){}return f};
+ let NO=null,NO7=null,NO8=null,NO9=null,NO10=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
  const nPut=()=>{try{if(NEWS.some(n=>n&&n.gd==='r206'))return 0;if(NO){NEWS.push(NO);return 1}NO={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r206',h:HEAD,b:NB.slice()};NEWS.push(NO);return 1}catch(e){MW.er('act','ข่าว',e)}return 0};
  const newsOk=()=>{const n=NEWS.find(x=>x&&x.gd==='r206');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-5]/.test(String(x.gd||''))&&x.id>=n.id)};
  /* รอบ 207: ข่าวรอบ 207 ใส่หลังข่าวรอบ 206 เสมอ เลขข่าวจึงมากกว่า (เป็นข่าวล่าสุดของรอบ 200 ถึง 207) */
@@ -173,11 +198,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 209: ข่าวรอบ 209 ใส่หลังข่าวรอบ 208 เสมอ เลขข่าวจึงมากที่สุด */
  const nPut9=()=>{try{if(NEWS.some(n=>n&&n.gd==='r209'))return 0;if(!NEWS.some(n=>n&&n.gd==='r208'))nPut8();if(NO9){NEWS.push(NO9);return 1}NO9={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r209',h:HEAD9,b:NB9.slice()};NEWS.push(NO9);return 1}catch(e){MW.er('act','ข่าวรอบ 209',e)}return 0};
  const newsOk9=()=>{const n=NEWS.find(x=>x&&x.gd==='r209');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-8]/.test(String(x.gd||''))&&x.id>=n.id)};
+ /* รอบ 210: ข่าวรอบ 210 ใส่หลังข่าวรอบ 209 เสมอ เลขข่าวจึงมากที่สุด */
+ const nPut10=()=>{try{if(NEWS.some(n=>n&&n.gd==='r210'))return 0;if(!NEWS.some(n=>n&&n.gd==='r209'))nPut9();if(NO10){NEWS.push(NO10);return 1}NO10={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-07',c:[C_MAP,C_SYS],gd:'r210',h:HEAD10,b:NB10.slice()};NEWS.push(NO10);return 1}catch(e){MW.er('act','ข่าวรอบ 210',e)}return 0};
+ const newsOk10=()=>{const n=NEWS.find(x=>x&&x.gd==='r210');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20\d/.test(String(x.gd||''))&&x.id>=n.id)};
  const strOk=t=>typeof t==='string'&&t.trim().length>0&&!BAD.test(t);
- const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,HEAD8,HEAD9,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,NB8,NB9,G7,G9,[TT7,TT9],LT,LF,SIGN(),Object.values(DO),[VW.n]);
- MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,nPut8,newsOk8,NB8,HEAD8,nPut9,newsOk9,NB9,HEAD9,TT9,G9,gOpen9,gPut9,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
+ const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,HEAD8,HEAD9,HEAD10,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,NB8,NB9,NB10,G7,G9,G10,[TT7,TT9,TT10],LT,LF,SIGN(),Object.values(DO),[VW.n]);
+ MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,nPut8,newsOk8,NB8,HEAD8,nPut9,newsOk9,NB9,HEAD9,TT9,G9,gOpen9,gPut9,nPut10,newsOk10,NB10,HEAD10,TT10,G10,gOpen10,gPut10,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
   init:()=>{put();bind();gPut();try{renderMob()}catch(e){}},
-  start:()=>{nPut();nPut7();nPut8();nPut9();gPut();setTimeout(gPut,4000)},
+  start:()=>{nPut();nPut7();nPut8();nPut9();nPut10();gPut();setTimeout(gPut,4000)},
   tick:now=>{gateTick(now);if(now-gpT>=2000){gpT=now;gPut()}},/* คู่มือ U ตามสิทธิ์ล่าสุด (บัญชีที่ได้รับอนุญาตเห็นคู่มือละเอียด) ตรวจทุก 2 วินาที เขียนเฉพาะตอนเนื้อหาไม่ตรง */
   dgh:is=>{try{ALLT().forEach(t=>{if(!strOk(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความเสีย '+String(t).slice(0,40));else if(SAYRX.test(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความไปตรงรูปแบบที่เล่นเสียงประกอบเดิม '+t.slice(0,40))})}catch(e){is.push('โลกปัจจุบัน การโต้ตอบ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('a_vw','ประตูมิติในหมู่บ้านลำธารใสอยู่ในโลกและอยู่ที่เดิม',()=>W.includes(VW)&&VW.x===VP[0]&&VW.y===VP[1]&&VW.z==='v',()=>{put()},{sys:'act'});
@@ -193,6 +221,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('a_news7','ข่าว F5 ของรอบ 207 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 207',()=>!MW.started||newsOk7(),()=>{nPut7()},{sys:'act',g:2000});
  MW.rule('a_news8','ข่าว F5 ของรอบ 208 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 208',()=>!MW.started||newsOk8(),()=>{nPut8()},{sys:'act',g:2000});
  MW.rule('a_news9','ข่าว F5 ของรอบ 209 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 209',()=>!MW.started||newsOk9(),()=>{nPut9()},{sys:'act',g:2000});
+ MW.rule('a_news10','ข่าว F5 ของรอบ 210 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 210',()=>!MW.started||newsOk10(),()=>{nPut10()},{sys:'act',g:2000});
+ MW.rule('a_guide10','คู่มือละเอียดของจราจรในกรุงเทพมหานคร',()=>!!window.__GOPEN&&window.__GOPEN.r210===gOpen10&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT10&&Array.isArray(x[1])&&x[1].length===G10.length),()=>{gPut10()},{sys:'act',g:5000});
  MW.rule('a_guide9','คู่มือละเอียดของชีวิตในเมือง',()=>!!window.__GOPEN&&window.__GOPEN.r209===gOpen9&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT9&&Array.isArray(x[1])&&x[1].length===G9.length),()=>{gPut9()},{sys:'act',g:5000});
  MW.rule('a_guide','คู่มือละเอียดของโลกปัจจุบัน',()=>!!window.__GOPEN&&window.__GOPEN.r206===gOpen&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT&&Array.isArray(x[1])&&x[1].length===GL().length),()=>{gPut()},{sys:'act',g:5000});
  MW.rule('a_guide7','คู่มือละเอียดของร่างคนธรรมดาในโลกมนุษย์',()=>!!window.__GOPEN&&window.__GOPEN.r207===gOpen7&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT7&&Array.isArray(x[1])&&x[1].length===G7.length),()=>{gPut7()},{sys:'act',g:5000});
