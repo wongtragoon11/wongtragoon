@@ -48,7 +48,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 11 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ', okSrc && srcs.length === 11, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
     const r = await Q(`(()=>{const M=window.__MW;return {sys:Object.keys(M.sys).sort(),need:M.NEED.slice().sort(),err:M.err,E:M.E,started:!!M.started,ticks:M.ticks,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),rules:M.G.length,OPEN:M.OPEN}})()`);
     T('ก2 แกนกลางมีระบบลงทะเบียนครบ 11 ระบบ ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 11 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
-    T('ก3 เฟส 1 เปิดเฉพาะบัญชีที่ได้รับอนุญาต และมีกฎในทะเบียนตัวกันไม่น้อยกว่า 40 ข้อ', r.OPEN === false && r.rules >= 40, [r.OPEN, r.rules]);
+    T('ก3 (รอบ 208) โลกปัจจุบันเปิดให้ผู้เล่นทุกคน และมีกฎในทะเบียนตัวกันไม่น้อยกว่า 40 ข้อ', r.OPEN === true && r.rules >= 40, [r.OPEN, r.rules]);
     const z = await Q("(()=>{const z=Z.find(q=>q.id==='mw1');return z?{r:z.r,safe:z.safe,mw:z.mw,n:z.n,cnt:Z.filter(q=>q.id==='mw1').length}:null})()");
     T('ก4 เขตหมู่บ้านรื่นรมย์ 601 x 601 ช่อง พิกัดบวก เขตปลอดภัย มีเขตเดียว', !!z && z.r[2] - z.r[0] === 600 && z.r[3] - z.r[1] === 600 && z.r.every(v => v >= 0) && z.safe === 1 && z.mw === 1 && z.cnt === 1, z);
     const rc = await Q('window.__MW.sys.world.reach()');
@@ -58,7 +58,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const ky = await Q(`(()=>{const P=document.getElementById('pad'),b=P&&P.querySelector('[data-code="S+Equal"]');const g=MOBG.find(x=>x[0]==='map');return {k:KEYS['S+Equal'],a:typeof A.mwclock,m:MAIN.filter(m=>m[1]==='S+Equal').map(m=>[m[0],mobLab(m[0],m[1])]),g:!!g&&g[2].includes('S+Equal'),pad:b?[b.textContent,b.getAttribute('aria-label')]:null,dup:Object.keys(KEYS).filter(k=>KEYS[k]==='mwclock')}})()`);
     T('ก7 ปุ่มนาฬิกา Shift เท่ากับ ผูกครบ คีย์บอร์ด เมนูโทรศัพท์หมวดแผนที่ (ป้ายไม่มีชื่อปุ่มคีย์บอร์ด) และแผงปุ่มสัมผัส (มีป้ายให้ตัวอ่านหน้าจอ)', ky.k === 'mwclock' && ky.a === 'function' && ky.m.length === 1 && ky.m[0][1] === 'นาฬิกา บอกเวลา วันที่ และช่วงของวัน' && ky.g && !!ky.pad && ky.pad[0] === 'นาฬิกา' && /Shift เท่ากับ/.test(ky.pad[1]) && ky.dup.length === 1, ky);
     const nw = await Q(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r206');const mx=Math.max(...NEWS.map(x=>x.id));return {id:n?n.id:0,mx,h:n?n.h:'',b:n?n.b.length:0,g:!!(window.__GOPEN&&window.__GOPEN.r206),gdx:(window.__GDX||[]).findIndex(x=>x&&x[0]==='โลกปัจจุบัน ประตูมิติ และนาฬิกา รอบ 206'),bad:/undefined|NaN|นิยาย|ผู้พัฒนา/.test(JSON.stringify(n))}})()`);
-    T('ก8 ข่าว F5 ของรอบ 206 ยังอยู่ (รองจากข่าวรอบ 207 ซึ่งเป็นข่าวล่าสุด) 5 บรรทัด มีคู่มือ U ไม่มีคำต้องห้าม', nw.id === nw.mx - 1 && nw.b === 5 && nw.g && nw.gdx >= 0 && !nw.bad, nw);
+    T('ก8 ข่าว F5 ของรอบ 206 ยังอยู่ (ก่อนข่าวของรอบถัดมา) 5 บรรทัด มีคู่มือ U ไม่มีคำต้องห้าม', nw.id > 0 && nw.id < nw.mx && nw.b === 5 && nw.g && nw.gdx >= 0 && !nw.bad, nw);
     const au = await Q(`(()=>{const U=window.__AUDIO,A=window.__MW.sys.audio;return {url:A.FILES.filter(n=>U.KN.url[n]&&U.KN.bytes[n]).length,cred:A.FILES.filter(n=>/รอบ 206$/.test(U.KNBY[n]||'')).length,prob:U.diag().problems,own:A.own(),used:A.used(),total:U.KN.n}})()`);
     T('ก9 ไฟล์เสียงของโลกปัจจุบัน 58 ไฟล์ฝังในชุดเสียงหลัก (ที่มารอบ 206 เหลือ 31 ไฟล์ ที่เหลือเป็นของรอบ 207) ทุกไฟล์มีที่ใช้ ไฟล์มีเจ้าของเดียว ตัวตรวจระบบเสียงทั้งเกมไม่มีปัญหา', au.url === 58 && au.cred === 31 && au.prob.length === 0 && au.own.length === 0 && au.used.length === 0, au);
     let bed = null; for (let i = 0; i < 120; i++) { bed = await Q("(()=>{const X=window.__SFXX189,M=X.man,i=M.packs.findIndex(p=>p.f==='sfx206a.bin');return {i,blob:!!(X.blob&&X.blob[i]),url:!!window.__AUDIO.KN.url['r_q9bmw1_1'],lp:window.__AUDIO.KN.lp['r_q9bmw1_1'],bed:M.beds.mw1,wb:M.wb192.p.mw1}})()"); if (bed.url) break; await sleep(500) }
@@ -274,15 +274,18 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     const N = wrap(await H.client('ผู้เล่นทั่วไป', 'mw206n@test.x')); await setup(N); await sleep(1000);
     await N.tp(VP[0], VP[1] + 1); await sleep(300); await N.play(); let t0 = await N.mark(); await key(N, 'Enter', 400); let sy = await N.says(t0), s = await N.st();
-    T('ฌ1 ผู้เล่นทั่วไปกด Enter ที่ประตูมิติ ได้ยินว่าประตูยังปิดสนิท ไม่มีเมนูให้ไป', sy.some(t => /^ประตูมิติสู่โลกปัจจุบัน กรอบประตูเป็นโลหะ.*ปิดสนิท/.test(t)) && s.mode === 'play', [sy, s]);
-    t0 = await N.mark(); await N.ev('(window.__MW.sys.act.go(),window.__MW.sys.act.gateV(),1)'); sy = await N.says(t0); s = await N.st();
-    T('ฌ1.1 ผู้เล่นทั่วไปเรียกฟังก์ชันข้ามประตูมิติจากคอนโซล ได้ยินว่าประตูปิด ไม่ได้ข้าม', sy.filter(t => /ปิดสนิท/.test(t)).length === 2 && s.z === 'v' && s.mode === 'play', [sy, s]);
+    T('ฌ1 (รอบ 208 โลกปัจจุบันเปิดให้ทุกคน) ผู้เล่นทั่วไปกด Enter ที่ประตูมิติ เมนูประตูมิติเปิด มีรายการก้าวผ่านประตูมิติ ไม่มีคำว่าปิดสนิท', s.mode === 'menu' && s.t === 'ประตูมิติสู่โลกปัจจุบัน' && Array.isArray(s.items) && s.items.length === 3 && /^ก้าวผ่านประตูมิติ/.test(s.items[0]) && !sy.some(t => /ปิดสนิท/.test(t)), [sy, s]);
+    await key(N, 'Escape', 300);
+    const V = wrap(await H.client('ผู้มาเยือน', 'mw208v@test.x')); await setup(V); await sleep(1000);
+    await V.tp(VP[0], VP[1] + 1); await sleep(300); await V.play(); t0 = await V.mark(); await key(V, 'Enter', 400); await key(V, 'Enter', 1200); sy = await V.says(t0); s = await V.st();
+    const vm = await V.ev("(()=>{const o=S.mw;return [window.__MW.hw(),o?o.cash:null,o?JSON.stringify(o.bag):null,o?o.visits:null,devAcct()]})()");
+    T('ฌ1.1 ผู้เล่นทั่วไป (ไม่ใช่บัญชีที่ได้รับอนุญาตพิเศษ) เลือก ก้าวผ่านประตูมิติ: มาถึงลานประตูมิติของโลกปัจจุบันในร่างคนธรรมดา ได้ยินคำบอกของการมาครั้งแรก มีเงินสด 1,000 บาท โทรศัพท์ และกระเป๋าสตางค์', s.z === 'mw1' && s.mode === 'play' && sy.some(t => /^เจ้าก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ/.test(t)) && vm[0] === 'mw' && vm[1] === 1000 && vm[2] === JSON.stringify({ phone: 1, wallet: 1 }) && vm[3] === 1 && vm[4] === false, [sy, s, vm]);
     const g = await N.ev("(()=>{const e=window.__GDX.find(x=>x&&x[0]==='โลกปัจจุบัน ประตูมิติ และนาฬิกา รอบ 206');return e?e[1]:null})()");
-    T('ฌ2 คู่มือ U ของผู้เล่นทั่วไปเป็นเรื่องประตูมิติที่ยังปิด และปุ่มนาฬิกา ไม่มีวิธีเดินในโลกปัจจุบัน', Array.isArray(g) && g.length === 4 && g.some(t => /ยังปิดสนิท/.test(t)) && !g.some(t => /ทางม้าลาย|เดินอัตโนมัติไปให้/.test(t)), g);
-    await N.ev(`(tele(${ARR[0]},${ARR[1]},'ทดสอบ'),mode='play',1)`); t0 = await N.mark();
-    let p = null; for (let i = 0; i < 40; i++) { await sleep(500); p = await N.ev('[S.x,S.y,(zoneAt(S.x,S.y)||{}).id,Date.now(),window.__MW.started]'); if (p[2] === 'v') break }
-    sy = await N.says(t0); const mwn = await N.ev('S.mw===undefined');
-    T('ฌ3 ผู้เล่นทั่วไปที่ถูกย้ายเข้าโลกปัจจุบัน ถูกส่งกลับหมู่บ้าน (หลังพ้น 10 วินาทีแรกของการเข้าเกม ภายใน 5 วินาทีหลังจากนั้น) พร้อมคำบอก ไม่สร้างข้อมูลโลกปัจจุบันในเซฟ', p[0] === VB[0] && p[1] === VB[1] && p[2] === 'v' && p[3] - p[4] >= 10000 && p[3] - Math.max(t0, p[4] + 10000) <= 5500 && sy.some(t => /^โลกปัจจุบันยังไม่เปิดรับผู้มาเยือน/.test(t)) && mwn === true, [p, t0, sy, mwn]);
+    T('ฌ2 คู่มือ U ของผู้เล่นทั่วไปเป็นฉบับละเอียด บอกวิธีไปและวิธีเดินในโลกปัจจุบัน ไม่บอกว่าประตูยังปิด', Array.isArray(g) && g.length > 4 && /^ไปโลกปัจจุบัน กด M/.test(g[0]) && g.some(t => /เดินอัตโนมัติไปให้/.test(t)) && !g.some(t => /ยังปิดสนิท|ยังปิดอยู่|ยังไม่เปิดรับ/.test(t)), g);
+    let p = null; for (let i = 0; i < 60; i++) { await sleep(500); p = await V.ev('[S.x,S.y,(zoneAt(S.x,S.y)||{}).id,Date.now(),window.__MW.started,window.__MW.sys.act.XS.kick]'); if (p[2] !== 'mw1' || p[3] - p[4] >= 17000) break }
+    sy = await V.says(t0); const mwn = await N.ev('S.mw===undefined'); const vc = (await V.chk()).filter(t => !/^อสูรเดินเตร่/.test(String(t)));
+    T('ฌ3 ผู้เล่นทั่วไปอยู่ในโลกปัจจุบันต่อได้ ไม่ถูกส่งกลับ (อยู่เกิน 17 วินาทีหลังเข้าเกม ด่านที่ตรวจทุก 2 วินาทีไม่ส่งกลับ) ตัวตรวจไม่ฟ้อง ส่วนผู้เล่นที่ยังไม่เคยไปยังไม่มีข้อมูลโลกปัจจุบันในเซฟ', p[2] === 'mw1' && p[5] === 0 && p[3] - p[4] >= 17000 && !sy.some(t => /ยังไม่เปิดรับผู้มาเยือน/.test(t)) && vc.length === 0 && mwn === true, [p, sy, vc, mwn]);
+    await V.page.close();
     // ผู้เล่นที่ไม่เคยมาโลกปัจจุบันเล่นต่อนานกว่า 40 วินาที (บทเรียนรอบ 206: ตัวตรวจก่อนบันทึกต้องจดเวลาทุกครั้งที่เกมบันทึก แม้ไม่มีข้อมูลโลกปัจจุบัน)
     for (let i = 0; i < 80; i++) { const a = await N.ev('Date.now()-window.__MW.started'); if (a >= 42000) break; await sleep(1000) }
     const dd = await N.ev('[Date.now()-window.__MW.sys.db.D.last,window.__MW.sys.db.D.n,S.mw===undefined]');
