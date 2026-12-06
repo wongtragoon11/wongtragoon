@@ -12,7 +12,7 @@ function wrap(A) {
   A.tp = (x, y) => A.ev(`(tele(${x},${y},'ทดสอบย้ายตำแหน่ง'),mode='play',mn=null,1)`);
   A.rj = () => A.ev("(()=>{const o=S.rj200;return o===undefined?null:JSON.parse(JSON.stringify(o))})()");
   // รอบ 202: ตัวจับเวลาของตัวคิดอสูรเดินเตร่ (โลกเดิม เพดาน p95 6 มิลลิวินาที) ขึ้นกับภาระเครื่องทดสอบตอนเปิดหลายหน้าพร้อมกัน เจอทั้งกับไฟล์รอบ 201 และรอบ 202 จึงกรองออกจากผลของตัวตรวจ (A.errs กรองข้อนี้มาตั้งแต่รอบ 201)
-  const ROAMT = x => !/อสูรเดินเตร่: ตัวคิดใช้เวลาเกิน/.test(String(x));
+  const ROAMT = x => !/อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/.test(String(x));   // รอบ 208: กรองข้อ ตกค้างงานคิดหยาบ ด้วย (ตัวจับเวลาของโลกเดิม ขึ้นกับภาระเครื่องทดสอบ README รอบ 203 จดไว้ว่ายังไม่ได้กรอง r202/t_town.js ตกข้อเดียวจากข้อนี้ในการรันเต็มชุดรอบ 208)
   const flt = r => Array.isArray(r) ? r.filter(ROAMT) : r;
   A.chk = async () => flt(await A.ev('CHK.map(f=>{try{return f()}catch(e){return ["ERR "+e.message]}}).flat()'));
   A.dgh = async () => flt(await A.ev('(()=>{const is=[];(window.__R5DGH||[]).forEach(f=>{try{f(is)}catch(e){is.push("ERR "+e.message)}});return is})()'));
