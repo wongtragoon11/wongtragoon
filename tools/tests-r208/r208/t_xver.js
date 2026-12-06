@@ -7,7 +7,7 @@ const DEVX = ";try{if(localStorage.getItem('__t_dev')==='1'){GMV.acct=()=>true;D
 const J = JSON.stringify;
 const MWS = "(()=>{const o=S.mw;return o===undefined?null:JSON.parse(JSON.stringify(o))})()";
 const POS = '[S.x,S.y,(zoneAt(S.x,S.y)||{}).id]';
-const CUL = "JSON.stringify([S.gold,S.exp,S.coin,S.step,(S.inv||[]).length,S.ck||null])";
+const CUL = "JSON.stringify([S.gold,S.exp,S.coin,S.step,(S.inv||[]).length,S.ckin||null])";
 const ROAM = /^อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;   // ตัวจับเวลาของโลกเดิม ขึ้นกับภาระเครื่องทดสอบ (README ข้อควรรู้ รอบ 202 และ 203)
 (async () => {
   const OLD = process.argv[2], NEW = process.argv[3]; if (!OLD || !NEW) { console.error('ใช้: node r208/t_xver.js ไฟล์รุ่นที่ลงเว็บอยู่ ไฟล์รุ่นใหม่'); process.exit(2) }

@@ -98,5 +98,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('b_auto','ไม่ได้เปิดใช้วิชาอัตโนมัติหรือล็อกเป้าในโลกมนุษย์',()=>{try{return !(hw()&&(auto||target))}catch(e){return true}},()=>{clean('ออโต้')},{g:1500});
  R('b_pet','สัตว์อสูรไม่โผล่และไม่ถูกขี่ในโลกมนุษย์ (รออยู่ในโลกผู้ฝึกตน)',()=>{try{return !(hw()&&PETAPI9&&((PETAPI9.vis&&PETAPI9.vis())||(PETAPI9.riding&&PETAPI9.riding())))}catch(e){return true}},()=>{clean('สัตว์อสูร')},{g:1500});
  R('b_err','ตัวกั้นคำสั่งของโลกมนุษย์ไม่ผิดพลาด',()=>BS.err===0,null);
+ /* รอบ 208 (บั๊ก B208-03): สถานะเช็กอินรายวันย้ายจากช่อง ck ของเซฟ (ชนกับช่องรหัสตรวจเซฟ ถูกลบทุกครั้งที่บันทึก เช็กอินซ้ำได้ไม่จำกัดหลังเปิดเกมใหม่) มาอยู่ที่ S.ckin เซฟเก่าไม่มีช่องนี้ = ยังไม่เคยเช็กอิน */
+ R('b_ckin','ข้อมูลเช็กอินรายวันในเซฟถูกรูปแบบ',()=>S.ckin===undefined||(!!S.ckin&&typeof S.ckin==='object'&&!Array.isArray(S.ckin)&&typeof S.ckin.d==='string'&&Number.isInteger(S.ckin.s)&&S.ckin.s>=0),()=>{S.ckin={d:'',s:0}});
  R('b_txt','ข้อความของร่างคนธรรมดาไม่มีคำต้องห้ามหรือค่าเสีย',()=>ALLT().every(t=>typeof t==='string'&&!!t.trim()&&!BAD.test(t)),null,{s:1});
 })()}catch(e){console.error('R207 body',e);try{bugLog('รอบ 207','ร่างคนธรรมดาในโลกมนุษย์ตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('body','ตั้งไฟล์',e)}catch(x){}}

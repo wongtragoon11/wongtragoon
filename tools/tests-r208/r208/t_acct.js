@@ -54,7 +54,7 @@ const J = JSON.stringify;
   // ---------- ข. โลกปัจจุบัน: ข้ามประตูมิติจริง แล้วเช็กอินและเปิดร้านหยกเซียนในร่างคนธรรมดา ----------
   await Q("(S.step=5,S.gold=50000,S.exp=0,1)"); await sleep(600);
   let S0 = await snap(G); { let same = 0; for (let i = 0; i < 20 && same < 3; i++) { await sleep(1200); const sx = await snap(G); if (sx === S0) same++; else { same = 0; S0 = sx } } }
-  const ck0 = await Q("JSON.stringify(S.ck||null)");
+  const ck0 = await Q("JSON.stringify(S.ckin||null)");
   {
     const g = await goMw(G); await sleep(2300);
     const z = await st(G);
@@ -65,7 +65,7 @@ const J = JSON.stringify;
     T('ข2 กด J ในโลกปัจจุบัน: เช็กอินได้ ได้ยินผลเช็กอินประโยคเดียว ไม่มีข้อความว่าใช้ในโลกนี้ไม่ได้ ไม่เปิดเมนู', m.mode === 'play' && sy.length === 1 && reTxt.test(sy[0]) && !sy.some(t => /ใช้ในโลกปัจจุบันไม่ได้|เป็นของโลกผู้ฝึกตน/.test(t)), [m.mode, sy]);
     T('ข3 ของที่เช็กอินให้เข้าบัญชีของโลกผู้ฝึกตนตามสูตรเดิม (หินวิญญาณและแต้มฝึกฝนเพิ่มตามขั้นพลัง)', g1[0] - g0[0] === ex.gold && g1[1] - g0[1] === ex.exp, [g0, g1, ex]);
     { const sx = await snap(G), d = sdiff(S0, sx); T('ข4 ของของโลกผู้ฝึกตนในเซฟเปลี่ยนเฉพาะสองช่องที่เช็กอินให้ (หินวิญญาณ แต้มฝึกฝน) ช่องอื่นเท่าเดิมทุกค่า', d.length === 2 && d[0][0] === 'gold' && d[1][0] === 'exp', d); S0 = sx }
-    const ck1 = await Q("JSON.stringify(S.ck||null)"), today = await Q('dayKey()');
+    const ck1 = await Q("JSON.stringify(S.ckin||null)"), today = await Q('dayKey()');
     T('ข5 เกมจดว่าวันนี้เช็กอินแล้ว (วันที่ตรงกับวันนี้ นับต่อเนื่อง 1 วัน)', ck0 !== ck1 && J(JSON.parse(ck1)) === J({ d: today, s: 1 }), [ck0, ck1, today]);
     t0 = await G.mark(); await key(G, 'j', 400); sy = await says(G, t0);
     { const sx = await snap(G); T('ข6 กด J ซ้ำในวันเดียวกัน: เกมบอกว่าวันนี้เช็กอินแล้ว ไม่ได้ของซ้ำ', sy.length === 1 && /^วันนี้เช็กอินแล้ว ต่อเนื่อง 1 วัน/.test(sy[0]) && sx === S0, [sy, sdiff(S0, sx)]) }

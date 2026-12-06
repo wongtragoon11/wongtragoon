@@ -277,7 +277,9 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     T('ฌ1 (รอบ 208 โลกปัจจุบันเปิดให้ทุกคน) ผู้เล่นทั่วไปกด Enter ที่ประตูมิติ เมนูประตูมิติเปิด มีรายการก้าวผ่านประตูมิติ ไม่มีคำว่าปิดสนิท', s.mode === 'menu' && s.t === 'ประตูมิติสู่โลกปัจจุบัน' && Array.isArray(s.items) && s.items.length === 3 && /^ก้าวผ่านประตูมิติ/.test(s.items[0]) && !sy.some(t => /ปิดสนิท/.test(t)), [sy, s]);
     await key(N, 'Escape', 300);
     const V = wrap(await H.client('ผู้มาเยือน', 'mw208v@test.x')); await setup(V); await sleep(1000);
-    await V.tp(VP[0], VP[1] + 1); await sleep(300); await V.play(); t0 = await V.mark(); await key(V, 'Enter', 400); await key(V, 'Enter', 1200); sy = await V.says(t0); s = await V.st();
+    await V.tp(VP[0], VP[1] + 1); await sleep(300); await V.play(); t0 = await V.mark(); await key(V, 'Enter', 400);
+    { const vs = await V.st(); if (vs.mode === 'menu' && /^ตรงนี้มีหลายอย่าง/.test(String(vs.t))) { const i = vs.items.findIndex(t => /ประตูมิติ/.test(t || '')); for (let k = 0; k < i; k++)await key(V, 'ArrowDown', 80); await key(V, 'Enter', 400) } }   // ผู้เล่นทั่วไปอีกคนยืนอยู่ช่องเดียวกัน เกมถามก่อนว่าจะคุยกับประตูมิติหรือกับผู้เล่น เลือกประตูมิติแบบผู้เล่นจริง
+    await key(V, 'Enter', 1200); sy = await V.says(t0); s = await V.st();
     const vm = await V.ev("(()=>{const o=S.mw;return [window.__MW.hw(),o?o.cash:null,o?JSON.stringify(o.bag):null,o?o.visits:null,devAcct()]})()");
     T('ฌ1.1 ผู้เล่นทั่วไป (ไม่ใช่บัญชีที่ได้รับอนุญาตพิเศษ) เลือก ก้าวผ่านประตูมิติ: มาถึงลานประตูมิติของโลกปัจจุบันในร่างคนธรรมดา ได้ยินคำบอกของการมาครั้งแรก มีเงินสด 1,000 บาท โทรศัพท์ และกระเป๋าสตางค์', s.z === 'mw1' && s.mode === 'play' && sy.some(t => /^เจ้าก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ/.test(t)) && vm[0] === 'mw' && vm[1] === 1000 && vm[2] === JSON.stringify({ phone: 1, wallet: 1 }) && vm[3] === 1 && vm[4] === false, [sy, s, vm]);
     const g = await N.ev("(()=>{const e=window.__GDX.find(x=>x&&x[0]==='โลกปัจจุบัน ประตูมิติ และนาฬิกา รอบ 206');return e?e[1]:null})()");
