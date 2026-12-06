@@ -44,7 +44,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ประตูหมู่บ้าน (ทางรถเข้าออกข้ามทางเท้าฝั่งเหนือ แถว 286 ถึง 289 คอลัมน์ 296 ถึง 303) อยู่แนวเดียวกับทางม้าลายกลางพอดี (ข้อตรวจ V210-1 ข้อ 1)
     พื้นที่ขัดแย้ง conf = ทางเท้าหน้าประตู + ครึ่งเหนือของทางม้าลายกลาง (ขาไปตะวันออก) รถออกและรถเข้ารอจนพื้นที่นี้ไม่มีคน
     รถออกเข้าช่องซ้ายขาไปตะวันออกโดยหน้ารถอยู่ที่ x 308 (ท้ายรถยาว 5 เมตรพ้นขอบทางม้าลายที่ 302.5) */
- const GATE={drv:[296,286,303,289],conf:[[296,286,303,289],[297,290,302,296]],out:{ln:'vS',s1:sAt(lane.vS,301.5,285.0),s2:lane.vS.len-0.2,to:'mE0',sIn:sAt(lane.mE0,308,291)},in:{ln:'mE0',sTurn:sAt(lane.mE0,294,291),to:'vN',sIn:0.5}};
+ const GATE={drv:[296,286,303,289],conf:[[296,286,303,289],[297,290,302,296]],out:{ln:'vS',s1:sAt(lane.vS,301.5,285.0),s2:lane.vS.len-0.2,to:'mE0',sIn:sAt(lane.mE0,308,291)},in:{ln:'mE0',sTurn:sAt(lane.mE0,294,291),to:'vN',sIn:0.5,box:[293,288,298,292]}};/* box = ทางที่ตัวรถกวาดตอนเลี้ยวซ้ายจาก mE0 เข้า vN (ข้อตรวจ V210-2 ข้อ 7) มีคนอยู่ รถเลี้ยวเข้ารอ */
  /* ปากซอย: รถออกจากซอยฝั่งตะวันตกเลี้ยวขวาตัดขาขึ้นเหนือไปเข้าขาลงใต้ ฝั่งตะวันออกเลี้ยวซ้ายเข้าขาลงใต้ / รถกลับบ้านจากขาขึ้นเหนือ เลี้ยวซ้ายเข้าฝั่งตะวันตก เลี้ยวขวาตัดขาลงใต้เข้าฝั่งตะวันออก */
  const SOIJ=SOIT.map((t,i)=>{const k=i+1;return{k,t,
   wo:{ln:'s'+k+'wo',to:'vS',sIn:sAt(lane.vS,301.5,t+6),cross:[{ln:'vN',s:sAt(lane.vN,297.5,t+4.5)}],merge:{ln:'vS',s:sAt(lane.vS,301.5,t+6)},gw:['s'+k+'eo'],yw:['s'+k+'eo']},
@@ -68,7 +68,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    ['vN','vS'].forEach(id=>{const a=lane[id];if(a.ay<0||a.by<0)o.push(id+' พิกัดติดลบ')});
    const xs=Object.keys(xw).map(k=>xw[k]);xs.forEach(z=>{for(let c=z.c0;c<=z.c1;c++){if(W0.tileL(c,291)!==T.CROSS||W0.tileL(c,304)!==T.CROSS)o.push('ทางม้าลาย '+z.id+' ไม่ตรงกริด')}});
    SOIJ.forEach(j=>{if(!lane[j.wo.ln]||!lane[j.eo.ln]||!lane[j.wi.to]||!lane[j.ei.to]||[j.wo,j.eo,j.wi,j.ei].some(m=>!Array.isArray(m.gw)||m.gw.concat(m.yw||[]).some(l=>!lane[l])))o.push('ปากซอย '+j.k+' ชี้ช่องทางที่ไม่มี')});
-   if(!lane[GATE.out.to]||!lane[GATE.in.to])o.push('ประตูหมู่บ้านชี้ช่องทางที่ไม่มี')}catch(e){o.push('ตัวตรวจกราฟถนนพัง '+e.message)}return o};
+   if(!lane[GATE.out.to]||!lane[GATE.in.to]||!Array.isArray(GATE.in.box)||GATE.in.box.length!==4)o.push('ประตูหมู่บ้านชี้ช่องทางที่ไม่มี')}catch(e){o.push('ตัวตรวจกราฟถนนพัง '+e.message)}return o};
  /* ข้อทดสอบตัวเอง: ค่าแฮชที่จดไว้ (ทุกเครื่อง ทุกเบราว์เซอร์ต้องได้ค่านี้) */
  const selfT=()=>{const F=[];try{if(h32(1,2,3)!==h32(1,2,3))F.push('แฮชไม่คงที่');const v=[h32(0),h32('mE0',1796551938),h32(GEN,'E',1800000000)];if(v.some(x=>!Number.isInteger(x)||x<0||x>4294967295))F.push('แฮชเกินช่วง');
    const r=rng(7),a=[r(),r(),r()];if(a.some(x=>!(x>=0&&x<1)))F.push('ตัวสุ่มเกินช่วง');const r2=rng(7);if(r2()!==a[0])F.push('ตัวสุ่มจากเมล็ดเดียวกันไม่ตรงกัน');
