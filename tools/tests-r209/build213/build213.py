@@ -61,5 +61,14 @@ if all(('"%s":' % x) not in out for x in NEWN):
     Q1 = json.loads(body)
     if len(Q1) != len(P0) + len(NEWN) or any(Q1[x]['b'] != ENT[x]['b'] for x in NEWN) or any(Q1[x] != P0[x] for x in P0): raise SystemExit('หยุด: ชุดเสียงหลักหลังแก้ไม่ตรง')
     out = out[:i2] + body + out[j2:]
+# รอบ 213 ส่วนที่ 7 (ผู้บงการสั่ง 14:38): เสียงได้ของ เงิน กระเป๋า ใส่ของ ประตู ประตูมิติ ประตูสำนัก แดนลับ พิธี และเสียงหายใจ เรียก จับ เรียกออกของสัตว์อสูร ได้ยินคนเดียว ไม่ส่งและไม่เล่นเสียงนี้ของคนอื่น
+PV = "const ACT_PRIV213=['pick','bag','bagc','coin','rare','eq','scroll','lvl','door','tp','tpo','tpin','sect','join','capdone','capinn','captea','caplib','capshop','cappoi','caparena','capwin','caplose','mwtp','mwtpin','psum','pret'];window.__ACTPRIV=c=>typeof c==='string'&&(ACT_PRIV213.indexOf(c)>=0||/^(dz|pb|pc)/.test(c));/* รอบ 213 (ผู้บงการสั่ง 7 ธ.ค. 2569 14:38): เสียงได้ของ เงิน กระเป๋า ใส่ของ เลื่อนขั้น ประตู ประตูมิติ ประตูสำนัก แดนลับ พิธี และเสียงหายใจ เรียก จับ เรียกออกของสัตว์อสูร (pb pc psum pret) ได้ยินคนเดียว ไม่ส่งให้คนข้างๆ */"
+for old_, new_ in [("const ACTRX=['tpin','mwtpin'];", "const ACTRX=['tpin','mwtpin'];" + PV),
+                   ("mpAct=code=>{if(typeof code!=='string'||!/^[a-z0-9]{1,10}$/.test(code))return;", "mpAct=code=>{if(typeof code!=='string'||!/^[a-z0-9]{1,10}$/.test(code))return;if(window.__ACTPRIV&&window.__ACTPRIV(code))return;"),
+                   ("const plAct=(code,x,y,o,dl,tr)=>{if(HOOK.drRx){", "const plAct=(code,x,y,o,dl,tr)=>{if(window.__ACTPRIV&&window.__ACTPRIV(code))return true;if(HOOK.drRx){")]:
+    if out.count(new_) == 1: continue
+    if out.count(old_) != 1: raise SystemExit('หยุด: จุดแก้เสียงส่วนตัวไม่พบหนึ่งที่ ' + old_[:50])
+    out = out.replace(old_, new_)
+if out.count('window.__ACTPRIV') != 5: raise SystemExit('หยุด: ตัวกรองเสียงส่วนตัวไม่ครบ')
 if out.count('window.__MW={v:213,') != 1 or out.count('(รอบ 213) ===== */') != 1 or 'CASH0=15000' not in out or "MW.reg('bike'" not in out or out.count(P1) != 1: raise SystemExit('หยุด: บล็อกใหม่ไม่ถูกต้อง')
 open(dst, 'w', encoding='utf8').write(out); print('เลขรุ่น', m[0], '->', build, 'ขนาด', len(out.encode('utf8')))

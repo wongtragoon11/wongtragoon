@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1796629119063">
+<meta name="ipo-build" content="1796629391430">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -3994,7 +3994,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* รอบที่ 13: น้ำหนักความสำคัญของเสียงแต่ละรหัส ใช้ตอนช่องเสียงเต็ม (คนแน่น) เสียงที่สำคัญและดังกว่าแย่งช่องจากเสียงผู้เล่นอื่นที่เบากว่าได้ ภัยร้ายและการต่อสู้สำคัญกว่าการกระทำทั่วไป */
  const PLW={trstrike:2,trcharge:1.6,trcloud:1.4,die:2.2,hurt:1.4,fdie:2.2,fhurt:1.4,kfire:1.4,kearth:1.4,kair:1.4,kwater:1.4,ksword:1.4,kfist:1.6,kqi:1.4,kheal:1.2,kbuff:1.2,bosskill:1.6,tp:1.2,tpo:1.2,tpin:1.2,caparena:1.2,mkill:.8,pick:.8,coin:.8,bump:.6};
  const plN=k=>Array.isArray(k)?[].concat(...k.map(knExp)):knExp(k);/* รอบที่ 21: ชื่อเสียงแบบเดียวกับฝั่งผู้เล่นเอง (ไฟล์เดี่ยว ชุดเสียง หรือรายการ) */
- const plAct=(code,x,y,o,dl,tr)=>{if(HOOK.drRx){const q9=HOOK.drRx(code,x,y,o,dl,tr);if(q9!==undefined)return q9}/* รอบ 186: รหัสเสียงประตูประจำสถานที่ (dz) เล่นช่วงเสียงจริงชุดเดียวกับเจ้าของ */const L=PLA[code];if(!L)return false;/* รอบที่ 46: เสียงต่อสู้ของผู้ขั้นสูงดังไกลและดังขึ้นตามขั้นใหญ่ (ทุกขั้นใหญ่ไกลขึ้น 35%) */const lm=(o&&/^k|^f?hurt$|^mkill$|^bosskill$/.test(code)&&Number.isFinite(o.lv)&&o.lv>0)?Math.min(4,1+.35*Math.floor(o.lv/10)):1,lb=Math.min(1.6,.85+.15*lm);const p=spOf(x,y,(o&&o.farR>0)?o.farR:(PLR[code]||PL_R)*lm);if(p&&o&&o.farR>0)p.g=Math.max(p.g,(o.farG||.25)*Math.max(0,Math.min(1,(o.farR-p.d)/Math.max(10,o.farR*.15))));/* รอบ 99: เสียงดังไกลจากช่อง boom ได้ยินไกลถึง farR ก้าว ความดังไม่ต่ำกว่า farG แล้วค่อยๆ จางที่ขอบ */if(!p||p.g*medCur<.03)return false;
+ const plAct=(code,x,y,o,dl,tr)=>{if(window.__ACTPRIV&&window.__ACTPRIV(code))return true;if(HOOK.drRx){const q9=HOOK.drRx(code,x,y,o,dl,tr);if(q9!==undefined)return q9}/* รอบ 186: รหัสเสียงประตูประจำสถานที่ (dz) เล่นช่วงเสียงจริงชุดเดียวกับเจ้าของ */const L=PLA[code];if(!L)return false;/* รอบที่ 46: เสียงต่อสู้ของผู้ขั้นสูงดังไกลและดังขึ้นตามขั้นใหญ่ (ทุกขั้นใหญ่ไกลขึ้น 35%) */const lm=(o&&/^k|^f?hurt$|^mkill$|^bosskill$/.test(code)&&Number.isFinite(o.lv)&&o.lv>0)?Math.min(4,1+.35*Math.floor(o.lv/10)):1,lb=Math.min(1.6,.85+.15*lm);const p=spOf(x,y,(o&&o.farR>0)?o.farR:(PLR[code]||PL_R)*lm);if(p&&o&&o.farR>0)p.g=Math.max(p.g,(o.farG||.25)*Math.max(0,Math.min(1,(o.farR-p.d)/Math.max(10,o.farR*.15))));/* รอบ 99: เสียงดังไกลจากช่อง boom ได้ยินไกลถึง farR ก้าว ความดังไม่ต่ำกว่า farG แล้วค่อยๆ จางที่ขอบ */if(!p||p.g*medCur<.03)return false;
   const rd=L.filter(a=>plN(a[0]).some(n=>KN.buf[n]));
   if(rd.length<L.length){if((tr||0)<4){L.forEach(a=>knWant(plN(a[0]),1));SPA.wait++;setTimeout(()=>{try{plAct(code,x,y,o,dl,(tr||0)+1)}catch(e){SPA.err++}},350);return false}/* เสียงยังถอดรหัสไม่เสร็จ รอแล้วเล่นตามหลัง ไม่เกิน 1.4 วินาที เสียงการกระทำของเขาจึงไม่หาย */
    SPA.nobuf++}
@@ -4555,7 +4555,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     เพิ่มหน้าที่เสียงใหม่เมื่อไร ต้องจัดเข้า ACTMAP หรือ ACT_EXEMPT ตัวตรวจ actRegistry จะแจ้งถ้าลืม */
  const ACTREG=['kfire','kearth','kair','kwater','ksword','kfist','kqi','kheal','kbuff','fly','land','med','up','pick','bag','drink','lvl','die','rev','climb','door','hurt','fhurt','fdie','tp','tpo','craft','fish','eq','coin','scroll',
   'trcloud','trcharge','trstrike','capdone','capinn','captea','caplib','capshop','cappoi','caparena','capwin','caplose','bump','summit','brkfail','shdown','join','heal','rare','bosskill','mkill','sect','bagc'];
- const ACTRX=['tpin','mwtpin'];/* รอบ 206: mwtpin = ผู้เล่นมาถึงทางประตูมิติ ฝั่งรับสร้างเองจาก mwtp */
+ const ACTRX=['tpin','mwtpin'];const ACT_PRIV213=['pick','bag','bagc','coin','rare','eq','scroll','lvl','door','tp','tpo','tpin','sect','join','capdone','capinn','captea','caplib','capshop','cappoi','caparena','capwin','caplose','mwtp','mwtpin','psum','pret'];window.__ACTPRIV=c=>typeof c==='string'&&(ACT_PRIV213.indexOf(c)>=0||/^(dz|pb|pc)/.test(c));/* รอบ 213 (ผู้บงการสั่ง 7 ธ.ค. 2569 14:38): เสียงได้ของ เงิน กระเป๋า ใส่ของ เลื่อนขั้น ประตู ประตูมิติ ประตูสำนัก แดนลับ พิธี และเสียงหายใจ เรียก จับ เรียกออกของสัตว์อสูร (pb pc psum pret) ได้ยินคนเดียว ไม่ส่งให้คนข้างๆ *//* รอบ 206: mwtpin = ผู้เล่นมาถึงทางประตูมิติ ฝั่งรับสร้างเองจาก mwtp */
  const ACTMAP=Object.assign({},SAYM,{pick:'pick',buy:'coin',levelup:'lvl',die:'die',climbup:'climb',climbdn:'climb',summit:'summit',medstart:'med',bagopen:'bag',hurt:'hurt',bump:'bump',fly:'fly',land:'land',mdie:'mkill',arena:'caparena'});
  /* รอบที่ 21: เสียงที่ผู้เล่นอื่นได้ยินต้องเป็นเสียงเดียวกับที่เจ้าของการกระทำได้ยิน (เดิมเปลี่ยนเสียงฝั่งตัวเองแล้ว แต่คนข้างๆ ยังได้ยินเสียงชุดเก่า เช่น เปิดกระเป๋า)
     รหัสที่มาจากการกระทำเดียว ใช้ลำดับเสียง (SEQ) หรือเสียงหลัก (KNB) ของการกระทำนั้นเลย รหัสพิธีการ (cap...) ใช้ SEQ ชื่อเดียวกัน วิชาและทัณฑ์ใช้ชุดเดิม */
@@ -5971,7 +5971,7 @@ say((GMV.online?'สถานะ ออนไลน์ เซฟขึ้น Fir
  const actState=()=>S.fl?'F':S.med?'M':(S.alt>0?'C':'G');
  const actCodes=fw=>{let q=ACT.q.slice(-ACT_MAX);if(fw)q=q.map(c=>c==='tp'?'tpo':c);let s=q.join('.');while(s.length>ACT_LEN&&q.length>1){q.shift();s=q.join('.')}return s};
  const actStr=fw=>actState()+actCodes(fw)+':'+ACT.seq.toString(36);
- HOOK.mpAct=code=>{if(typeof code!=='string'||!/^[a-z0-9]{1,10}$/.test(code))return;const now=Date.now(),gap=code.charAt(0)==='k'?120:((code==='bump'||code==='pbump'||code==='climbno'||/^w[bc][a-z0-9]{6}$/.test(code))?700:ACT_THR);if(now-(ACT.ct[code]||0)<gap)return;ACT.ct[code]=now;MP.lastActT=now;/* ตัวละครทำการกระทำ (ออโต้ ใช้วิชา) นับว่ายังเล่นอยู่ แม้ยืนที่เดิม */
+ HOOK.mpAct=code=>{if(typeof code!=='string'||!/^[a-z0-9]{1,10}$/.test(code))return;if(window.__ACTPRIV&&window.__ACTPRIV(code))return;const now=Date.now(),gap=code.charAt(0)==='k'?120:((code==='bump'||code==='pbump'||code==='climbno'||/^w[bc][a-z0-9]{6}$/.test(code))?700:ACT_THR);if(now-(ACT.ct[code]||0)<gap)return;ACT.ct[code]=now;MP.lastActT=now;/* ตัวละครทำการกระทำ (ออโต้ ใช้วิชา) นับว่ายังเล่นอยู่ แม้ยืนที่เดิม */
   ACT.code=code;ACT.q.push(code);if(ACT.q.length>ACT_MAX)ACT.q.shift();ACT.seq=(ACT.seq+1)%1679616;ACT.t=srvNow();ACT.dirty=true;try{if(HOOK.boom)HOOK.boom(code)}catch(e){}};/* รอบ 99: เสียงดังไกล (หมัด ทัณฑ์) ส่งเข้าช่อง boom แยกด้วย */
  /* ตัวตรวจ actSender (รอบที่ 13): คิวรหัสการกระทำที่จะส่งต้องถูกรูป ไม่เกิน 6 อย่าง ทุกรหัสเป็น a-z 0-9 ยาว 1 ถึง 10 เลขลำดับเป็นจำนวนเต็มในรอบ เวลา q เป็นตัวเลข และข้อความที่ส่งยาวไม่เกิน 46 ตัวอักษร */
  const chkActSender=()=>{const o=[];
