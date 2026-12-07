@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-# รอบ 210: สคริปต์แก้ index.html ของรอบ 209 เป็นรอบ 210 (เมืองใหญ่ กรุงเทพมหานคร)
-# ใช้: python3 build210.py ไฟล์รอบ209 ไฟล์ออก เลขรุ่น bundle210.js
-# ทุกจุดต้องพบตามจำนวนพอดี ไม่พบหรือพบเกิน หยุดทันที ไม่เขียนไฟล์ ส่วนอื่นของไฟล์เท่ารอบ 209 ทุกไบต์:
+# รอบ 210 ส่วนที่ 1 ก: สคริปต์แก้ index.html ของรอบ 209 เป็นรอบ 210 (เมืองใหญ่ กรุงเทพมหานคร เปลี่ยนชื่อ และเสียงรถดังขึ้น)
+# ใช้: python3 build210.py ไฟล์รอบ209 ไฟล์ออก เลขรุ่น out/bundle210.js
+# แก้ 3 จุด ทุกจุดต้องพบตามจำนวนพอดี ไม่พบหรือพบเกิน หยุดทันที ไม่เขียนไฟล์ ส่วนอื่นของไฟล์เท่ารอบ 209 ทุกไบต์:
 #  1) เลขรุ่น  2) บล็อกโลกปัจจุบันและโลกมนุษย์ (แทนบล็อกรอบ 209 ทั้งก้อน)
 # จุดแก้นอกบล็อกของรอบ 210 ส่วนที่ 1 (จราจรบนถนนเดิม): 3) ที่มาของไฟล์เสียง KNBY  4) จำนวนไฟล์เสียง KN_TOTAL  5) ชุดเสียงหลัก sfxpack เพิ่มเสียงรถ 5 ไฟล์
 #   ไฟล์เสียงอ่านจาก out/entries210.json และ out/credit210.json ของฝ่ายเสียง (ใบสั่งงาน S210-3) ใช้เฉพาะรายการ USE (ไฟล์ที่ยังไม่ใช้อยู่ใน out รอผู้บงการฟัง)
+
+#  3) ชื่อเขต mw1 ในตารางเขตของตัวเกม (จุดที่ build206 ใส่ไว้): หมู่บ้านรื่นรมย์ โลกปัจจุบัน เป็น ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน
+#     ตรงกับ ZN ใน src/modern/systems/worldSystem.js (ผู้บงการสั่ง 6 ธ.ค. 2569: ที่นี่ไม่ใช่หมู่บ้านแล้ว เป็นเมืองใหญ่ กรุงเทพมหานคร)
+#  ชื่อทำนองดนตรีของย่าน (MSTY mwres) คงชื่อเดิม เป็นชื่อทำนอง ไม่ใช่ชื่อสถานที่
 import sys, re, json, os
 src, dst, build, bundf = sys.argv[1:5]
 s = open(src, encoding='utf8').read()
@@ -30,14 +34,11 @@ if not (gi < bi < bj <= gj):
     raise SystemExit('หยุด: บล็อกไม่อยู่ในตัวเกม')
 head, tail = s[:bi], s[bj:]
 n_edit = 0
-def rep(old_, new_, where='head'):
-    global head, tail, n_edit
-    t = head if where == 'head' else tail
-    if t.count(old_) != 1:
-        raise SystemExit('หยุด: พบ %d ที่ (ต้อง 1): %r' % (t.count(old_), old_[:90]))
-    t = t.replace(old_, new_)
-    if where == 'head': head = t
-    else: tail = t
+def rep(old_, new_):
+    global head, n_edit
+    if head.count(old_) != 1:
+        raise SystemExit('หยุด: พบ %d ที่ (ต้อง 1): %r' % (head.count(old_), old_[:90]))
+    head = head.replace(old_, new_)
     n_edit += 1
 # ---------- จุดแก้นอกบล็อกของรอบ 210 ----------
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,11 +79,14 @@ if len(P1) != len(P0) + len(NEWN) or any(P1[x]['b'] != ENT[x]['b'] for x in NEWN
     raise SystemExit('หยุด: ชุดเสียงหลักหลังแก้ไม่ตรง')
 tail = tail[:i] + body + tail[j:]
 n_edit += 1
-NEED_EDIT = 3
+
+# ---------- 3) ชื่อเขต mw1 ----------
+rep("Z.push({id:'mw1',n:'หมู่บ้านรื่นรมย์ โลกปัจจุบัน',", "Z.push({id:'mw1',n:'ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน',")
+NEED_EDIT = 4
 out = head + BUND + tail
 if out.count('window.__MW={v:') != 1 or 'จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 209)' in out or out.count('จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 210)') != 1:
     raise SystemExit('หยุด: บล็อกซ้อนกันหรือบล็อกเก่ายังอยู่')
-if n_edit != NEED_EDIT:
+if n_edit != NEED_EDIT or "window.__MW={v:210," not in out or out.count("n:'ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน'") != 1:
     raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
 open(dst, 'w', encoding='utf8').write(out)
 print('เลขรุ่น %s -> %s แก้ %d จุดนอกบล็อก บล็อกเดิม %d ตัวอักษร บล็อกใหม่ %d ตัวอักษร เสียงใหม่ %d ไฟล์ จำนวนไฟล์เสียง %d -> %d เขียน %s ขนาด %d ไบต์' % (m[0], build, n_edit, bj - bi, len(BUND), len(NEWN), tot0, tot0 + len(NEWN), dst, len(out.encode('utf8'))))

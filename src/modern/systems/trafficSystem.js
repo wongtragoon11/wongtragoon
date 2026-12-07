@@ -154,6 +154,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const res=new Map();
   for(const ln of Object.keys(st.by)){const A=st.by[ln],L=RG.lane[ln];for(let i=0;i<A.length;i++){const u=A[i];if(!L){u.gone=1;continue}u.gp=i>0?A[i-1].s-A[i-1].P.len-u.s:999;juncCheck(st,u,L,peds);res.set(u,accel(st,u,L,i>0?A[i-1]:null,peds))}}
   for(const u of st.V){const r=res.get(u);if(!r)continue;const L=RG.lane[u.ln];if(!L){u.gone=1;continue}
+   if(r.hold&&u.sq&&r.em&&r.em.me&&u.v<.3){u.v=0;u.a=0;u.st='stopped';u.why='ped';u.pm=1;if(!u.stopT)u.stopT=st.simT;continue}/* ผู้เล่นเดินแทรกผ่านข้างรถที่จอดรอตัวเอง: รถจอดนิ่งรอจนผู้เล่นพ้น ไม่ถอย (กันเดินอัตโนมัติติดค้างหน้ารถที่รอผู้เล่น) */
+   if(!r.hold)u.sq=0;
    if(r.hold){if(u.v>2){TF.emergN++;if(r.em&&r.em.me)emerg(st,u,u.v,r.em)}pedOut(st,u,r.em);continue}/* ตัวรถทับคน (ย้ายตำแหน่ง อุ่นถนน ผู้เล่นออนไลน์คนอื่น) = ถอยรถไปหลังคน ถอยไม่ได้ลบคันนั้น ไม่จอดค้างทับตัว (ข้อตรวจ V210-2 ข้อ 2) */
    let a=r.a,v=u.v,nv=v+a*dt,ds;if(nv<0){ds=a<0?v*v/(-2*a):0;nv=0}else ds=v*dt+.5*a*dt*dt;if(ds<0)ds=0;
    /* กันชนคน: ห้ามผ่านจุดหยุดหน้าคน (เบรกปกติไม่ทัน = หยุดฉุกเฉิน) */
@@ -271,7 +273,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
  /* ช่องนี้มีตัวรถอยู่หรือไม่ (ตัวชนของระบบแผนที่ถามทุกก้าว ข้อตรวจ V210-1 ข้อ 2): ผู้เล่นก้าวเข้าตัวรถไม่ได้ ทั้งรถจอดและรถกำลังวิ่งผ่าน
     ถือว่ารถกินทั้งแถบช่องทางตามขวาง และตามยาวตั้งแต่ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร */
- const occ=(x,y)=>{try{if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp))return u}}
+ const occ=(x,y)=>{try{if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp)){if(u.v<.3&&u.pm&&u.why==='ped'){u.sq=1;continue}/* รถที่จอดรอผู้เล่นเองไม่ขวางทาง ผู้เล่นเดินแทรกผ่านข้างรถได้ */return u}}}
    for(const u of LS.V){if(u.tl&&tailHit(u,p[0],p[1]))return u}return null}catch(e){TF.err++;MW.er('traffic','ตรวจตัวรถในช่อง',e);return null}};
  /* รถจอดรอผู้เล่นอยู่ (ต่างฝ่ายต่างรอ) บอกให้ก้าวออกด้านข้างให้พ้นช่องทาง (ข้อตรวจ V210-2 ข้อ 8) */
  const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้เจ้าหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};
@@ -298,7 +300,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const laneBad=u=>{const L=laneOf(u.ln);return !L||u.s<-1||u.s>L.len+1};
  const overlapList=()=>{const o=[];index(LS);Object.keys(LS.by).forEach(k=>{const A=LS.by[k];for(let j=1;j<A.length;j++){if(A[j-1].s-A[j-1].P.len-A[j].s<-.5)o.push(A[j])}});return o};
  /* รถทุกคันที่ตัวรถทับช่องที่ผู้เล่นยืน ทั้งรถวิ่งและรถจอด รวมส่วนท้ายหลังเลี้ยว (ข้อตรวจ V210-2 ข้อ 2 และ 7) */
- const pedHit=()=>{const o=[];try{const RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return o;RG.lanesAtL(me.l,me.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,me.l,me.t);(LS.by[ln]||[]).forEach(u=>{if(onBody(u,sp))o.push(u)})});LS.V.forEach(u=>{if(u.tl&&!o.includes(u)&&tailHit(u,me.l,me.t))o.push(u)})}catch(e){}return o};
+ const pedHit=()=>{const o=[];try{const RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return o;RG.lanesAtL(me.l,me.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,me.l,me.t);(LS.by[ln]||[]).forEach(u=>{if(onBody(u,sp)&&!(u.sq&&u.v<.3))o.push(u)})});LS.V.forEach(u=>{if(u.tl&&!o.includes(u)&&tailHit(u,me.l,me.t))o.push(u)})}catch(e){}return o};
  /* จอดนิ่งเกิน 150 วินาทีโดยไม่มีเหตุ: ไม่นับไฟแดง แถวรถ รอคน ที่จอดหน้าบ้าน และรถที่ยังรอช่องว่างอยู่จริงที่ปากซอย ประตู หรือจุดเลี้ยว (ข้อตรวจ V210-2 ข้อ 3) */
  const stuck=()=>LS.V.filter(u=>u.stopT&&LS.simT-u.stopT>150000&&u.why!=='red'&&u.why!=='queue'&&u.why!=='ped'&&u.why!=='park'&&!(LS.simT-(u.jbT||-1e15)<3000));
  MW.reg('traffic',{VT,TK,HR,TF,TX,DT,CAP,

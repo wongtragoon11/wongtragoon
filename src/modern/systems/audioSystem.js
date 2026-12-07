@@ -174,8 +174,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const EVF={horn:['mwthorn','horn',120],skid:['mwtbrk','brk',90],door:['mwcdoor','door',35],start:['mwcdoor','door',35]};
  const evPlay=e=>{try{const f=EVF[e.kind];if(!f||(f[0]!=='mwcdoor'&&!G10[f[0]])){if(e.kind!=='pull')VV.evMiss++;return false}
    if(!Number.isFinite(e.x)||!Number.isFinite(e.y)){VV.evMiss++;return false}const ok=!!HOOK.sndAt(f[0],e.x,e.y,f[2],VG[f[1]]);if(ok)VV.ev++;else VV.evFar++;return ok}catch(err){VV.err++;MW.er('audio','เหตุการณ์ของรถ',err);return false}};
+ const inSto=()=>{try{const P=MW.sys.shop;return !!(P&&P.inStore&&P.inStore())}catch(e){return false}};/* รอบ 210 ส่วนที่ 1 ก: ผู้บงการสั่ง เข้าร้านสะดวกซื้อแล้วเสียงรถข้างนอกต้องเงียบ เหลือลูปจราจรเบามาก */
  const vehTick=now=>{try{if(now-VV.T<240)return;VV.T=now;
-   const T=MW.sys.traffic;if(!MW.inMw||!ambOn||document.hidden||!HOOK.eng2||!T||typeof T.near!=='function'){if(VO.size)vehStopAll(.3);if(T&&T.take)T.take();return}
+   const T=MW.sys.traffic;if(!MW.inMw||!ambOn||document.hidden||inSto()||!HOOK.eng2||!T||typeof T.near!=='function'){/* ในร้านสะดวกซื้อไม่ได้ยินรถทีละคัน (ส่วนที่ 1 ก) */if(VO.size)vehStopAll(.3);if(T&&T.take)T.take();return}
    T.take().forEach(evPlay);
    const L=T.near(S.x,S.y,ROFF+5),byId=new Map();L.forEach(q=>byId.set(q.id,q));
    VO.forEach((vo,id)=>{const q=byId.get(id);let ended=false;try{ended=vo.end!==Infinity&&vo.g.context.currentTime>vo.end+.05}catch(e){ended=true}if(vo.dead||!q||q.d>ROFF||ended){vStop(vo,.4);VO.delete(id)}});
@@ -215,7 +216,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const humOf=()=>{const W0=MW.sys.world,lx=S.x-W0.X0,ly=S.y-W0.Y0,y0=W0.RD.w0,y1=W0.RD.e1,qy=Math.max(y0,Math.min(y1,ly)),qx=Math.max(2,Math.min(598,lx)),d=Math.max(0,Math.abs(ly-qy)+Math.max(0,Math.abs(lx-qx)));
    if(d>=HR)return{g:0,pan:0,lp:20000,d};const tf=densF(),wall=ly<W0.RD.sn0-1?.6:1;
    const p=HOOK.spAt?HOOK.spAt(W0.X0+qx,W0.Y0+qy,HR+5):null;const lp=d<20?20000:Math.max(1600,14000*(1-(d-20)/(HR-20))+1600)*(wall<1?.5:1);
-   return{g:HG*Math.pow(1-d/HR,1.5)*tf*wall,pan:d<2?0:(p?p.pan:0),lp,d}};
+   return{g:Math.min(HG*1.25,HG*Math.pow(1-d/HR,1.5)*tf*wall)*(inSto()?.12:1),/* เพดานตามใบออกแบบส่วนที่ 1 ก: ไม่เกิน 0.42 คูณ 1.25 */pan:d<2?0:(p?p.pan:0),lp,d}};
  const hum=now=>{try{if(now-HUM.T<250)return;HUM.T=now;if(typeof HOOK.bedSet!=='function')return;
    if(!MW.inMw||!ambOn||document.hidden){if(HUM.on){HOOK.bedSet('mwrd',null,0);HUM.on=0;HUM.g=0}return}
    const h=humOf(),U=AU();HUM.d=h.d;HUM.pan=h.pan;HUM.lp=h.lp;const g=h.g*(U&&U.med?U.med():1);HUM.g=g;

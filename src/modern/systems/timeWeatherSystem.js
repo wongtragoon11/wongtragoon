@@ -24,7 +24,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TS={lt:null,rush:null,n:0,lastT:0};
  const tick=now=>{if(!MW.inMw){TS.lt=null;TS.rush=null;return}if(now-TS.lastT<1000)return;TS.lastT=now;const p=parts(),l=lightsOn(p),r=rushOf(p);
   if(TS.lt===null){TS.lt=l;TS.rush=r;return}
-  if(l!==TS.lt){TS.lt=l;TS.n++;try{say(l?'ฟ้าเริ่มมืด ไฟถนนในหมู่บ้านรื่นรมย์สว่างขึ้นแล้ว':'ฟ้าสางแล้ว ไฟถนนในหมู่บ้านรื่นรมย์ดับลง')}catch(e){}}
+  if(l!==TS.lt){TS.lt=l;TS.n++;try{say(l?'ฟ้าเริ่มมืด ไฟถนนในย่านรื่นรมย์สว่างขึ้นแล้ว':'ฟ้าสางแล้ว ไฟถนนในย่านรื่นรมย์ดับลง')}catch(e){}}
   if(r!==TS.rush){const was=TS.rush;TS.rush=r;TS.n++;try{say(r?'เข้าช่วงเวลาเร่งด่วนตอน'+r+' รถบนถนนเลียบเมืองเริ่มหนาแน่น':was?'พ้นช่วงเวลาเร่งด่วนแล้ว ถนนเลียบเมืองโล่งขึ้น':'')}catch(e){}}};
  /* ข้อทดสอบตัวเอง: เวลาที่รู้คำตอบแน่นอน */
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};const at=(y,mo,d,h,mi)=>Date.UTC(y,mo-1,d,h,mi)-TZ;
