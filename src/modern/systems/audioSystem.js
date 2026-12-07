@@ -39,10 +39,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- รอบ 207: รถวิ่งบนช่องจราจร ----------
     ชนิดช่องทาง: w น้ำหนักตอนสุ่มช่องทาง v ความเร็ว (ก้าวต่อวินาที 1 ก้าว = 1 เมตร) R ระยะได้ยิน g ความดัง
     ถนนเลียบเมือง 36 ถึง 50 กม./ชม. ซอยและถนนกลางหมู่บ้าน 22 ถึง 30 กม./ชม. (เขตชุมชนต้องขับช้า) */
- const LNP={main:{w:1,v:[10,14],R:95,g:.76},soi:{w:.5,v:[6,8.5],R:60,g:.63},vil:{w:.6,v:[6,8.5],R:60,g:.63}};/* รอบ 208: เสียงรถดังขึ้น 2 เดซิเบล (ผู้บงการ: เสียงรถดังขึ้นอีกหน่อย) เดิม .6 .5 .5 */
+ const LNP={main:{w:1,v:[10,14],R:140,g:1.52},soi:{w:.5,v:[6,8.5],R:60,g:1},vil:{w:.6,v:[6,8.5],R:60,g:1}};/* รอบ 210: ผู้บงการสั่ง เสียงรถต้องดังขึ้นอีก ถนนเลียบเมืองดังขึ้น 6 เดซิเบล ได้ยินไกลขึ้นจาก 95 เป็น 140 ก้าว ซอยและถนนกลางหมู่บ้านดังขึ้น 4 เดซิเบล (ระยะเดิม) ตัวเล่นเสียงของเกมจำกัดความดังแต่ละจุดไม่เกิน 1.2 และมีตัวจำกัดเสียงแตกที่ปลายทาง *//* รอบ 208: เสียงรถดังขึ้น 2 เดซิเบล (ผู้บงการ: เสียงรถดังขึ้นอีกหน่อย) เดิม .6 .5 .5 */
  const CPK=3.0,NCAR=7;/* ทุกไฟล์รถยนต์ตัดให้ยอดเสียงอยู่ที่วินาทีที่ 3 */
  /* ช่วงห่างระหว่างรถ (วินาที) ตามช่วงเวลา: ถนนเลียบเมือง และถนนในหมู่บ้าน */
- const GAP={main:{rush:[3,6],day:[5,10],eve:[6,11],night:[14,26],late:[25,50]},vil:{rush:[20,35],day:[28,55],eve:[30,60],night:[70,140],late:[120,240]}};
+ const GAP={main:{rush:[2,4],day:[3,6],eve:[4,7],night:[10,18],late:[18,35]},vil:{rush:[12,22],day:[18,35],eve:[20,40],night:[50,100],late:[90,180]}};/* รอบ 210: ผู้บงการสั่ง รถต้องวิ่งเยอะขึ้น รถผ่านถี่ขึ้นทุกช่วงเวลา (เพดานเสียงของเกมยังกันเสียงทับกันเหมือนเดิม) */
  const TR={nm:0,nv:0,n:0,moto:0,miss:0,far:0,last:'',lane:'',pos:null,bad:0,err:0};
  const HUM={g:0,pan:0,lp:20000,d:-1,on:0,upd:0,err:0,T:0};
  const PLAX={mwtp:[[['r_mwgate_1'],.7,0]],mwtpin:[[['r_mwgate_2'],.7,0]]};/* คนรอบตัวได้ยิน: ออกจากที่เดิม และมาถึงที่ใหม่ */
@@ -128,7 +128,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const pos=carPath(c.L,c.q,v,moto,W0);const tt=HOOK.mvEmit(name,pos,{g:P.g*(moto?.85:1),R:P.R,bus:'amb'});
    if(tt>0){TR.n++;if(moto)TR.moto++;TR.last=name;TR.lane=c.L[0];TR.pos=pos;return tt}TR.miss++;want(0);return 0}catch(e){TR.err++;MW.er('audio','รถวิ่งบนช่องจราจร',e);return 0}};
  /* ตัวจัดตารางรถ: ถนนเลียบเมืองกับถนนในหมู่บ้านแยกตารางกัน */
- const traffic=now=>{if(!MW.inMw||!ambOn||document.hidden)return;let t;try{t=todOf()}catch(e){t='day'}
+ const inSto=()=>{try{const P=MW.sys.shop;return !!(P&&P.inStore&&P.inStore())}catch(e){return false}};/* รอบ 210: ผู้บงการสั่ง เข้าร้านสะดวกซื้อแล้วเสียงข้างนอกต้องเงียบ ในร้านไม่มีรถวิ่งผ่านให้ได้ยิน ลูปจราจรเหลือเบามากแบบเสียงลอดกระจก */
+ const traffic=now=>{if(!MW.inMw||!ambOn||document.hidden||inSto())return;let t;try{t=todOf()}catch(e){t='day'}
    if(now>=TR.nm){const g=GAP.main[t]||GAP.main.day,ok=carOne('main',now);TR.nm=now+(ok?rnd(g[0],g[1])*1000:4000)}
    if(now>=TR.nv){const g=GAP.vil[t]||GAP.vil.day,ok=carOne('vil',now);TR.nv=now+(ok?rnd(g[0],g[1])*1000:6000)}};
  /* เสียงบ้าน: ประตูรถและล็อกรถที่ประตูรั้ว ประตูมุ้งลวดที่หน้าตัวบ้าน ของบ้านที่อยู่ห่าง 10 ถึง 40 ก้าว */
@@ -140,11 +141,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const scnPlay=ev=>{try{if(!MW.inMw)return false;if(ev==='mwcar'||ev==='mwmoto')return false;const sc=SCX[ev];if(!sc)return false;const p=houseAt(ev);if(!p){HS.none++;return false}
    const ok=!!HOOK.sndAt(sc[0],p[0],p[1],sc[2],sc[1]);if(ok){HS.n++;HS.last=[ev,p[0],p[1]]}return ok}catch(e){HS.err++;MW.er('audio','เสียงบ้าน',e);return false}};
  /* ลูปเสียงจราจรจากถนนเลียบเมือง: ระยะถึงแถบถนน ความดังลดตามระยะยกกำลัง 1.5 ทิศจากจุดบนถนนที่ใกล้ที่สุด ไกลกว่า 20 ก้าวเริ่มทึบ หลังกำแพงหมู่บ้านลดลงอีก */
- const HR=150,HG=.3;
+ const HR=150,HG=.42;/* รอบ 210: ลูปเสียงจราจรดังขึ้น 3 เดซิเบล (เดิม .3) */
  const humOf=()=>{const W0=MW.sys.world,lx=S.x-W0.X0,ly=S.y-W0.Y0,y0=W0.RD.w0,y1=W0.RD.e1,qy=Math.max(y0,Math.min(y1,ly)),qx=Math.max(2,Math.min(598,lx)),d=Math.max(0,Math.abs(ly-qy)+Math.max(0,Math.abs(lx-qx)));
    if(d>=HR)return{g:0,pan:0,lp:20000,d};const t=todOf(),tf=t==='rush'?1.25:t==='day'?1:t==='eve'?.9:t==='night'?.55:.35,wall=ly<W0.RD.sn0-1?.6:1;
    const p=HOOK.spAt?HOOK.spAt(W0.X0+qx,W0.Y0+qy,HR+5):null;const lp=d<20?20000:Math.max(1600,14000*(1-(d-20)/(HR-20))+1600)*(wall<1?.5:1);
-   return{g:HG*Math.pow(1-d/HR,1.5)*tf*wall,pan:d<2?0:(p?p.pan:0),lp,d}};
+   return{g:HG*Math.pow(1-d/HR,1.5)*tf*wall*(inSto()?.12:1),pan:d<2?0:(p?p.pan:0),lp,d}};
  const hum=now=>{try{if(now-HUM.T<250)return;HUM.T=now;if(typeof HOOK.bedSet!=='function')return;
    if(!MW.inMw||!ambOn||document.hidden){if(HUM.on){HOOK.bedSet('mwrd',null,0);HUM.on=0;HUM.g=0}return}
    const h=humOf(),U=AU();HUM.d=h.d;HUM.pan=h.pan;HUM.lp=h.lp;const g=h.g*(U&&U.med?U.med():1);HUM.g=g;

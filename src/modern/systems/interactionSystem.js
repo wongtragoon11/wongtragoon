@@ -14,11 +14,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const KEY='S+Equal',ACT='mwclock',MAINL='นาฬิกา บอกเวลา วันที่ และช่วงของวัน (Shift ปุ่มเท่ากับ)',PADL='นาฬิกา',PADA='ปุ่ม นาฬิกา บอกเวลาและวันที่ Shift เท่ากับ';
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|กฎฐานข้อมูล/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  const SAYRX=/^(เคลื่อนย้ายสู่ |กิน|ดื่ม|ดูดซับ|เรียนรู้ |สวม|ถอด|ทิ้งแล้ว|ลุกขึ้นจากการนั่งสมาธิ|เสียงบรรยากาศ|เสียงพูดของเกม|ได้รับ: |เข้าสู่ (สำนัก|หุบเขาโอสถ|อาราม)|สังหาร )|เกิดใหม่แล้ว$|ฟื้นที่ลานเกิด|แก้ไขอัตโนมัติแล้ว|ยินดีต้อนรับสู่มรรคาเซียนออนไลน์/;/* ข้อความที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบ (SAYR) ข้อความของโลกปัจจุบันห้ามตรงรูปแบบเหล่านี้ */
- const LORE='โลกปัจจุบันคือโลกที่ปราณเหือดแห้งไปนานแล้ว ไม่มีใครฝึกตนได้ ผู้คนจึงคิดค้นเครื่องจักร ไฟฟ้า รถยนต์ และโทรศัพท์ใช้แทนวิชา ใครก้าวผ่านประตูมิติไป วิญญาณจะเข้าไปอยู่ในร่างคนธรรมดาของโลกนั้น ไม่มีวิชา ไม่มีลมปราณ เหาะไม่ได้ นั่งสมาธิไม่ได้ ของ เงิน และสัตว์อสูรของโลกผู้ฝึกตนติดตัวไปไม่ได้ กลับมาแล้วทุกอย่างคืนครบเหมือนเดิม ไม่มีอสูร ทั้งโลกปลอดภัย ประตูมิติบานนี้พาไปลานประตูมิติของหมู่บ้านรื่นรมย์';
+ const LORE='โลกปัจจุบันคือโลกที่ปราณเหือดแห้งไปนานแล้ว ไม่มีใครฝึกตนได้ ผู้คนจึงคิดค้นเครื่องจักร ไฟฟ้า รถยนต์ และโทรศัพท์ใช้แทนวิชา ใครก้าวผ่านประตูมิติไป วิญญาณจะเข้าไปอยู่ในร่างคนธรรมดาของโลกนั้น ไม่มีวิชา ไม่มีลมปราณ เหาะไม่ได้ นั่งสมาธิไม่ได้ ของ เงิน และสัตว์อสูรของโลกผู้ฝึกตนติดตัวไปไม่ได้ กลับมาแล้วทุกอย่างคืนครบเหมือนเดิม ไม่มีอสูร ทั้งโลกปลอดภัย ประตูมิติบานนี้พาไปลานประตูมิติของย่านรื่นรมย์ กรุงเทพมหานคร';
  const TXT={
   closed:'ประตูมิติสู่โลกปัจจุบัน กรอบประตูเป็นโลหะเรียบเย็นเฉียบ ไม่มีลวดลายแบบค่ายกล ตอนนี้ปิดสนิท ยังใช้เดินทางไม่ได้ ผู้เฒ่าในหมู่บ้านเล่าว่าอีกฟากคือโลกที่ปราณเหือดแห้ง ผู้คนใช้เครื่องจักรแทนวิชา',
-  first:'เจ้าก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ หมู่บ้านรื่นรมย์ โลกปัจจุบัน วิญญาณของเจ้าอยู่ในร่างคนธรรมดาของโลกนี้ ไม่มีวิชา ไม่มีลมปราณ ของของโลกผู้ฝึกตนรออยู่ครบ ร่างนี้มีโทรศัพท์ กระเป๋าสตางค์ และเงินสดติดตัว กด I ดูของในกระเป๋า ข้างหน้าทางเหนือคือประตูมิติ เลยไปคือถนนเลียบเมือง ข้ามทางม้าลายกลางไปถึงประตูหมู่บ้านรื่นรมย์ ป้ายแผนที่ย่านอยู่ทางตะวันออก ห่าง 6 ก้าว ร้านสะดวกซื้อรื่นรมย์อยู่ถัดไปทางตะวันออก ซื้อของกินและหางานทำได้ที่นั่น กด M เลือกที่หมายแล้วเดินไปได้ กด G ดูงาน กด V กินและดื่ม กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา',
-  arrive:'เจ้าก้าวผ่านประตูมิติ มายืนที่ลานประตูมิติ หมู่บ้านรื่นรมย์ โลกปัจจุบัน ในร่างคนธรรมดา',
+  first:'เจ้าก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน วิญญาณของเจ้าอยู่ในร่างคนธรรมดาของโลกนี้ ไม่มีวิชา ไม่มีลมปราณ ของของโลกผู้ฝึกตนรออยู่ครบ ร่างนี้มีโทรศัพท์ กระเป๋าสตางค์ และเงินสดติดตัว กด I ดูของในกระเป๋า ข้างหน้าทางเหนือคือประตูมิติ เลยไปคือถนนเลียบเมือง ข้ามทางม้าลายกลางไปถึงประตูหมู่บ้านรื่นรมย์ ป้ายแผนที่ย่านอยู่ทางตะวันออก ห่าง 6 ก้าว ร้านสะดวกซื้อรื่นรมย์อยู่ถัดไปทางตะวันออก ซื้อของกินและหางานทำได้ที่นั่น กด M เลือกที่หมายแล้วเดินไปได้ กด G ดูงาน กด V กินและดื่ม กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา',
+  arrive:'เจ้าก้าวผ่านประตูมิติ มายืนที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ในร่างคนธรรมดา',
   back:'เจ้าก้าวผ่านประตูมิติ กลับมายืนข้างประตูมิติในหมู่บ้านลำธารใส วิญญาณกลับเข้าร่างผู้ฝึกตน ปราณ วิชา และของทุกอย่างกลับมาครบเหมือนเดิม',
   kick:'โลกปัจจุบันยังไม่เปิดรับผู้มาเยือน ประตูมิติส่งเจ้ากลับหมู่บ้านลำธารใส',
   broken:'ประตูมิติยังใช้ไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',
@@ -46,7 +46,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const back=msg=>{if(cross(VB,'กลับหมู่บ้าน'))say(msg+tail())};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function gateV(){try{if(!MW.ok())return say(TXT.closed);
-   menu('ประตูมิติสู่โลกปัจจุบัน',[{t:'ก้าวผ่านประตูมิติ ไปหมู่บ้านรื่นรมย์ โลกปัจจุบัน',a:'go'},{t:'ฟังเรื่องของโลกปัจจุบัน',a:'info'},{t:'ยังไม่ไป ปิดเมนู',a:'x'}],{mw:'gate',ent:x=>{if(!x)return;if(x.a==='info')return say(LORE,1);mode='play';mn=null;if(x.a==='go')go();else say('ปิดเมนู')}})}catch(e){MW.er('act','ประตูมิติในหมู่บ้าน',e)}}
+   menu('ประตูมิติสู่โลกปัจจุบัน',[{t:'ก้าวผ่านประตูมิติ ไปกรุงเทพมหานคร โลกปัจจุบัน',a:'go'},{t:'ฟังเรื่องของโลกปัจจุบัน',a:'info'},{t:'ยังไม่ไป ปิดเมนู',a:'x'}],{mw:'gate',ent:x=>{if(!x)return;if(x.a==='info')return say(LORE,1);mode='play';mn=null;if(x.a==='go')go();else say('ปิดเมนู')}})}catch(e){MW.er('act','ประตูมิติในหมู่บ้าน',e)}}
  function gateC(){try{menu('ประตูมิติกลับหมู่บ้านลำธารใส',[{t:'ก้าวผ่านประตูมิติ กลับหมู่บ้านลำธารใส',a:'go'},{t:'ยังไม่กลับ ปิดเมนู',a:'x'}],{mw:'gate',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='go')back(TXT.back);else say('ปิดเมนู')}})}catch(e){MW.er('act','ประตูมิติกลับ',e)}}
  const SIGN=()=>{const H=MW.sys.house&&MW.sys.house.H;let ck='';try{ck=TW().clockTxt(undefined,true)}catch(e){}return[
   'ย่านรื่นรมย์ กว้างยาวด้านละ 601 ก้าว ถนนเลียบเมือง 4 ช่องทางวิ่งผ่านกลางย่านจากตะวันตกไปตะวันออก มีเกาะกลางถนน ข้ามได้ที่ทางม้าลาย 3 แห่ง',
@@ -113,7 +113,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen7=()=>{try{menu('คู่มือ '+TT7,G7.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide7',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 207',e)}};
  const gPut7=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r207!==gOpen7){O.r207=gOpen7;f++}if(O.r208!==gOpen7){O.r208=gOpen7;f++}/* รอบ 208: ข่าวรอบ 208 เปิดคู่มือร่างคนธรรมดาเล่มเดียวกัน (มีบรรทัดเช็กอินและร้านหยกเซียนแล้ว) */}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT7);if(!e){G.unshift([TT7,G7.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G7.length||e[1].some((t,i)=>t!==G7[i])){e[1]=G7.slice();f++}}}catch(e){}return f};
- const gPut=()=>{let f=gPut7()+gPut9();try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r206!==gOpen){O.r206=gOpen;f++}}catch(e){}
+ const gPut=()=>{let f=gPut7()+gPut9()+gPut10();try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r206!==gOpen){O.r206=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT),want=GL();if(!e){G.unshift([TT,want.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==want.length||e[1].some((t,i)=>t!==want[i])){e[1]=want.slice();f++}}}catch(e){}return f};
  const HEAD='ประตูมิติสู่โลกปัจจุบันปรากฏที่หมู่บ้านลำธารใส และปุ่มนาฬิกา รอบ 206';
  /* รอบ 207: ข่าวของกฎร่างคนธรรมดาในโลกมนุษย์ และเสียงของโลกปัจจุบัน */
@@ -158,10 +158,23 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'กด H ฟังร่างกาย กด S ฟังทักษะชีวิตและสมรรถภาพ กด I ดูกระเป๋าและเงินสด กด R ฟังว่ายืนอยู่ตรงไหนในร้านหรือในสวน ในเมนูโทรศัพท์ ปุ่มของงานที่ทำอยู่ขึ้นเองในหมวดปุ่มตามสถานการณ์',
   'คนรอบตัวได้ยินเสียงของเจ้าทุกอย่าง ประตูร้าน หยิบของ จ่ายเงิน กิน ดื่ม เคาะประตูส่งของ ออกกำลังกาย และเก็บขยะ',
   CRED9];
+ /* ---------- รอบ 210 ส่วนที่ 1 ก: ข่าว F5 และคู่มือ U ของเมืองใหญ่ กรุงเทพมหานคร (ผู้บงการสั่ง 6 ธ.ค. 2569 18:39 เปลี่ยนชื่อ ที่นี่ไม่ใช่หมู่บ้านแล้ว และเสียงรถดังขึ้นอีก) ---------- */
+ const HEAD10='โลกปัจจุบันเป็นเมืองใหญ่ กรุงเทพมหานคร และเสียงรถดังขึ้น รอบ 210';
+ const NB10=['โลกปัจจุบันไม่ใช่หมู่บ้านแล้ว เป็นเมืองใหญ่ กรุงเทพมหานคร ลานประตูมิติ ถนนเลียบเมือง สวนสาธารณะ และร้านสะดวกซื้อ อยู่ในย่านรื่นรมย์ หมู่บ้านรื่นรมย์เป็นหมู่บ้านจัดสรรแห่งหนึ่งในย่านนี้ บ้านทุกหลังอยู่ที่เดิม เลขที่บ้านเดิม',
+  'เสียงรถบนถนนเลียบเมืองดังขึ้นอีก และได้ยินจากไกลขึ้น จาก 95 ก้าวเป็น 140 ก้าว เสียงรถในซอยและถนนกลางหมู่บ้านดังขึ้นด้วย ลูปเสียงจราจรต่อเนื่องดังขึ้นเล็กน้อย',
+  'กำลังสร้างต่อ ยังไม่เปิดในรอบนี้: รถหลายชนิดที่ค่อยๆ ออกจากซอย ค่อยๆ จอด และหยุดให้คนข้ามทางม้าลาย ย่านใหม่ทั้งสองฝั่งของถนนเลียบเมือง ทางแยก ไฟแดง และชาวเมืองจำนวนมาก'];
+ const TT10='กรุงเทพมหานคร โลกปัจจุบัน รอบ 210';
+ const G10=['โลกปัจจุบันคือกรุงเทพมหานคร เมืองใหญ่ เข้าทางประตูมิติในหมู่บ้านลำธารใส มาถึงที่ลานประตูมิติของย่านรื่นรมย์',
+  'ย่านรื่นรมย์มีถนนเลียบเมือง 4 ช่องทางวิ่ง มีเกาะกลางถนน ข้ามถนนได้ที่ทางม้าลาย 3 แห่ง ฝั่งเหนือคือหมู่บ้านรื่นรมย์ ฝั่งใต้คือสวนสาธารณะ ลานประตูมิติ และร้านสะดวกซื้อ',
+  'กด R ฟังว่าอยู่ที่ไหน เกมบอกชื่อที่ ชื่อย่าน และพื้นที่ยืน กด M เลือกที่หมาย แล้วเกมพาเดินไปเอง และข้ามถนนที่ทางม้าลาย',
+  'เสียงรถดังขึ้นในรอบนี้ รถบนถนนเลียบเมืองได้ยินไกล 140 ก้าว ฟังทิศของเสียงรถทุกครั้งก่อนข้ามถนน'];
  const gOpen9=()=>{try{menu('คู่มือ '+TT9,G9.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide9',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 209',e)}};
  const gPut9=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r209!==gOpen9){O.r209=gOpen9;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT9);if(!e){G.unshift([TT9,G9.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G9.length||e[1].some((t,i)=>t!==G9[i])){e[1]=G9.slice();f++}}}catch(e){}return f};
- let NO=null,NO7=null,NO8=null,NO9=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
+ const gOpen10=()=>{try{menu('คู่มือ '+TT10,G10.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide10',ent:x=>{if(x&&x.back)return A.guide();say(x?x.t:'',1)}})}catch(e){MW.er('act','คู่มือรอบ 210',e)}};
+ const gPut10=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r210!==gOpen10){O.r210=gOpen10;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT10);if(!e){G.unshift([TT10,G10.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G10.length||e[1].some((t,i)=>t!==G10[i])){e[1]=G10.slice();f++}}}catch(e){}return f};
+ let NO=null,NO7=null,NO8=null,NO9=null,NO10=null;/* ข่าวที่ใส่ตอนเริ่ม ตัวซ่อมคืนข่าวชิ้นเดิม ไม่สร้างชิ้นใหม่ (ตัวกวาดข้อมูลรอบ 201 จำข่าวทุกชิ้นตอนเริ่มเกม ชิ้นใหม่ที่หน้าตาเหมือนกันถือว่าข่าวเดิมหาย) */
  const nPut=()=>{try{if(NEWS.some(n=>n&&n.gd==='r206'))return 0;if(NO){NEWS.push(NO);return 1}NO={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r206',h:HEAD,b:NB.slice()};NEWS.push(NO);return 1}catch(e){MW.er('act','ข่าว',e)}return 0};
  const newsOk=()=>{const n=NEWS.find(x=>x&&x.gd==='r206');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-5]/.test(String(x.gd||''))&&x.id>=n.id)};
  /* รอบ 207: ข่าวรอบ 207 ใส่หลังข่าวรอบ 206 เสมอ เลขข่าวจึงมากกว่า (เป็นข่าวล่าสุดของรอบ 200 ถึง 207) */
@@ -173,11 +186,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 209: ข่าวรอบ 209 ใส่หลังข่าวรอบ 208 เสมอ เลขข่าวจึงมากที่สุด */
  const nPut9=()=>{try{if(NEWS.some(n=>n&&n.gd==='r209'))return 0;if(!NEWS.some(n=>n&&n.gd==='r208'))nPut8();if(NO9){NEWS.push(NO9);return 1}NO9={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-06',c:[C_MAP,C_SYS],gd:'r209',h:HEAD9,b:NB9.slice()};NEWS.push(NO9);return 1}catch(e){MW.er('act','ข่าวรอบ 209',e)}return 0};
  const newsOk9=()=>{const n=NEWS.find(x=>x&&x.gd==='r209');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20[0-8]/.test(String(x.gd||''))&&x.id>=n.id)};
+ const nPut10=()=>{try{if(NEWS.some(n=>n&&n.gd==='r210'))return 0;if(!NEWS.some(n=>n&&n.gd==='r209'))nPut9();if(NO10){NEWS.push(NO10);return 1}NO10={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-07',c:[C_MAP,C_SYS],gd:'r210',h:HEAD10,b:NB10.slice()};NEWS.push(NO10);return 1}catch(e){MW.er('act','ข่าวรอบ 210',e)}return 0};
+ const newsOk10=()=>{const n=NEWS.find(x=>x&&x.gd==='r210');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r20\d$/.test(String(x.gd||''))&&x.id>=n.id)};
  const strOk=t=>typeof t==='string'&&t.trim().length>0&&!BAD.test(t);
- const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,HEAD8,HEAD9,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,NB8,NB9,G7,G9,[TT7,TT9],LT,LF,SIGN(),Object.values(DO),[VW.n]);
- MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,nPut8,newsOk8,NB8,HEAD8,nPut9,newsOk9,NB9,HEAD9,TT9,G9,gOpen9,gPut9,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
+ const ALLT=()=>[LORE,TT,CRED,HEAD,HEAD7,HEAD8,HEAD9,HEAD10,MAINL,PADL,PADA].concat(Object.values(TXT),NB,NB7,NB8,NB9,NB10,G7,G9,G10,[TT7,TT9,TT10],LT,LF,SIGN(),Object.values(DO),[VW.n]);
+ MW.reg('act',{XS,TXT,LORE,VP,VB,VW,KEY,ACT,cross,go,back,gateV,gateC,sign,lot,clock,bind,gateTick,put,gOpen,gPut,nPut,newsOk,nPut7,newsOk7,nPut8,newsOk8,NB8,HEAD8,nPut9,newsOk9,NB9,HEAD9,TT9,G9,gOpen9,gPut9,nPut10,newsOk10,NB10,HEAD10,TT10,G10,gOpen10,gPut10,NB7,HEAD7,TT7,G7,gOpen7,gPut7,folN,NB,LT,LF,TT,SIGN,ALLT,SAYRX,
   init:()=>{put();bind();gPut();try{renderMob()}catch(e){}},
-  start:()=>{nPut();nPut7();nPut8();nPut9();gPut();setTimeout(gPut,4000)},
+  start:()=>{nPut();nPut7();nPut8();nPut9();nPut10();gPut();setTimeout(gPut,4000)},
   tick:now=>{gateTick(now);if(now-gpT>=2000){gpT=now;gPut()}},/* คู่มือ U ตามสิทธิ์ล่าสุด (บัญชีที่ได้รับอนุญาตเห็นคู่มือละเอียด) ตรวจทุก 2 วินาที เขียนเฉพาะตอนเนื้อหาไม่ตรง */
   dgh:is=>{try{ALLT().forEach(t=>{if(!strOk(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความเสีย '+String(t).slice(0,40));else if(SAYRX.test(t))is.push('โลกปัจจุบัน การโต้ตอบ: ข้อความไปตรงรูปแบบที่เล่นเสียงประกอบเดิม '+t.slice(0,40))})}catch(e){is.push('โลกปัจจุบัน การโต้ตอบ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('a_vw','ประตูมิติในหมู่บ้านลำธารใสอยู่ในโลกและอยู่ที่เดิม',()=>W.includes(VW)&&VW.x===VP[0]&&VW.y===VP[1]&&VW.z==='v',()=>{put()},{sys:'act'});
@@ -194,6 +209,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('a_news8','ข่าว F5 ของรอบ 208 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 208',()=>!MW.started||newsOk8(),()=>{nPut8()},{sys:'act',g:2000});
  MW.rule('a_news9','ข่าว F5 ของรอบ 209 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 209',()=>!MW.started||newsOk9(),()=>{nPut9()},{sys:'act',g:2000});
  MW.rule('a_guide9','คู่มือละเอียดของชีวิตในเมือง',()=>!!window.__GOPEN&&window.__GOPEN.r209===gOpen9&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT9&&Array.isArray(x[1])&&x[1].length===G9.length),()=>{gPut9()},{sys:'act',g:5000});
+ MW.rule('a_news10','ข่าว F5 ของรอบ 210 อยู่และเป็นข่าวล่าสุดของรอบ 200 ถึง 210',()=>!MW.started||newsOk10(),()=>{nPut10()},{sys:'act',g:2000});
+ MW.rule('a_guide10','คู่มือละเอียดของเมืองใหญ่ กรุงเทพมหานคร',()=>!!window.__GOPEN&&window.__GOPEN.r210===gOpen10&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT10&&Array.isArray(x[1])&&x[1].length===G10.length),()=>{gPut10()},{sys:'act',g:5000});
  MW.rule('a_guide','คู่มือละเอียดของโลกปัจจุบัน',()=>!!window.__GOPEN&&window.__GOPEN.r206===gOpen&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT&&Array.isArray(x[1])&&x[1].length===GL().length),()=>{gPut()},{sys:'act',g:5000});
  MW.rule('a_guide7','คู่มือละเอียดของร่างคนธรรมดาในโลกมนุษย์',()=>!!window.__GOPEN&&window.__GOPEN.r207===gOpen7&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT7&&Array.isArray(x[1])&&x[1].length===G7.length),()=>{gPut7()},{sys:'act',g:5000});
  MW.rule('a_open','โลกปัจจุบันเปิดให้ผู้เล่นทุกคน (ผู้บงการสั่งเปิด 6 ธ.ค. 2569 รอบ 208 จะปิดได้เมื่อผู้บงการสั่งเท่านั้น)',()=>MW.OPEN===true,()=>{MW.OPEN=true},{sys:'act'});
