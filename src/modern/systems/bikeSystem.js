@@ -31,9 +31,11 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if(j&&j.k)return false;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};
  const dist=()=>Math.max(Math.abs(S.x-B.x),Math.abs(S.y-B.y));
  const dirTxt=()=>{try{const w=W0(),d=dist();return d<1?'ตรงนี้':((w&&w.dirTo?w.dirTo(B.x-S.x,B.y-S.y):'')+' ห่าง '+d+' ก้าว')}catch(e){return ''}};
- const ptNear=()=>{try{return typeof W!=='undefined'&&Array.isArray(W)&&W.some(o=>o&&o.mw&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&Math.max(Math.abs(o.x-S.x),Math.abs(o.y-S.y))<=1)}catch(e){return false}};/* ยืนใกล้ประตูหรือจุดส่งของ: Enter ใช้กับจุดนั้น ขึ้นรถจากเมนูรถแทน */
- const give=()=>{if(B.has)return;B.has=1;B.on=0;B.eng=0;B.g=0;B.mv=0;B.auto=0;B.goal=null;B.x=S.x;B.y=S.y;B.lastDel=Date.now();B.lend++;knw();
-  say('บริษัทให้ยืมรถมอเตอร์ไซค์ส่งอาหารฟรีระหว่างทำงาน มีให้เลือก 3 คัน ตอนนี้เป็น'+TY().n+' จอดอยู่ข้างตัวเจ้า กด Enter ขึ้นรถ หรือกดปุ่มคุยเปิดเมนูรถเพื่อเปลี่ยนรถ เลิกงานแล้วต้องคืนรถ')};
+ const isPt=(x,y)=>{try{return typeof W!=='undefined'&&Array.isArray(W)&&W.some(o=>o&&o.mw&&o.x===x&&o.y===y)}catch(e){return false}};
+ const ptNear=()=>isPt(S.x,S.y);/* ยืนบนจุดประตู ป้าย หรือจุดส่งของ: Enter ใช้กับจุดนั้น ก้าวไปที่รถแล้วกด Enter ขึ้นรถ */
+ const spot=()=>{for(const f of [2,6,4,0]){const x=S.x+DXF[f],y=S.y+DYF[f];let mb='x';try{mb=MW.blk?MW.blk(x,y,S.x,S.y):''}catch(e){}if(!mb&&!isPt(x,y))return [x,y,f]}return [S.x,S.y,-1]};/* รอบ 213 (ผู้บงการถาม 13:54 รถอยู่ไหน): จอดรถช่องว่างติดตัวที่ไม่ใช่จุดป้ายหรือประตู */
+ const give=()=>{if(B.has)return;B.has=1;B.on=0;B.eng=0;B.g=0;B.mv=0;B.auto=0;B.goal=null;const sp=spot();B.x=sp[0];B.y=sp[1];B.lastDel=Date.now();B.lend++;knw();
+  say('บริษัทให้ยืมรถมอเตอร์ไซค์ส่งอาหารฟรีระหว่างทำงาน มีให้เลือก 3 คัน ตอนนี้เป็น'+TY().n+' จอดอยู่'+(sp[2]<0?'ตรงที่เจ้ายืน':'ทางทิศ'+DIRN[sp[2]]+'ของเจ้า ห่าง 1 ก้าว ก้าวไปที่รถ')+' แล้วกด Enter ขึ้นรถ หรือกดปุ่มคุยเปิดเมนูรถเพื่อเปลี่ยนรถ เลิกงานแล้วต้องคืนรถ')};
  const off=q=>{const was=B.on;B.mv=0;B.auto=0;B.goal=null;B.w0=0;B.eng=0;bedOff();if(was){B.on=0;B.x=S.x;B.y=S.y;if(!q)say('ดับเครื่อง กางขาตั้ง ลงจากรถแล้ว รถจอดอยู่ตรงนี้')}};
  const ret=why=>{if(!B.has)return;off(1);B.has=0;B.g=0;B.dir=0;B.back++;say(why||'คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว')};
  const mount=()=>{if(!B.has){say('ยังไม่มีรถ ต้องรับงานส่งของก่อน บริษัทจึงให้ยืมรถ');return}if(B.on)return;if(indoor()){say('อยู่ในอาคาร ขี่รถไม่ได้');return}if(dist()>1){say('รถอยู่ทาง'+dirTxt()+' ต้องเดินไปที่รถก่อน');return}
