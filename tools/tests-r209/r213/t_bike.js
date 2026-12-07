@@ -1,5 +1,5 @@
 // รอบ 213: รถมอเตอร์ไซค์ไรเดอร์ (ปุ่ม 1 2 3 4 Enter ลูกศร ขับอัตโนมัติ ไม่มีเสียงเท้าตอนขี่) และวันในเกม (ทดสอบเท่านั้น ไม่ได้ถูกโหลดโดยตัวเกม)
-// ใช้: node r213/t_bike.js ไฟล์เกม   ต้องได้ 8 ข้อ ใช้เวลาราว 2 นาที
+// ใช้: node r213/t_bike.js ไฟล์เกม   ต้องได้ 9 ข้อ ใช้เวลาราว 2 นาที
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const L = require('../r210/lib210');
 const J = JSON.stringify;
@@ -15,7 +15,7 @@ const J = JSON.stringify;
   const BK = 'window.__MW.sys.bike';
   const r0 = await A.ev(`(()=>{const M=window.__MW;return {v:M.v,n:Object.keys(M.sys).length,has:!!M.sys.bike,bad:M.run('all').map(r=>r.id),day:M.sys.life.dayNo(),gd:Math.floor((M.sys.time.gOf(Date.now())+25200000)/86400000),cash:S.mw.cash,news:NEWS.some(n=>n&&n.gd==='r213'),ride:window.__MWRIDE()}})()`);
   T('1 ระบบรถลงทะเบียน (19 ระบบ) ไม่มีกฎเสีย วันของร่างกายเป็นวันในเกม เงินสดอย่างน้อย 15,000 ข่าวรอบ 213 อยู่ ยังไม่ได้ขี่', r0.has && r0.n >= 19 && r0.bad.length === 0 && r0.day === r0.gd && r0.cash >= 15000 && r0.news && r0.ride === 0, r0);
-  await A.ev("(()=>{window.__SL=[];window.__ST=0;const A9=window.__MW.sys.audio,f=A9.fx;A9.fx=function(q,d,n){window.__SL.push(q);return f(q,d,n)};const s0=sfx;sfx=function(n){if(n==='step')window.__ST++;return s0.apply(this,arguments)};return 1})()");
+  await A.ev("(()=>{window.__SL=[];window.__ST=0;const A9=window.__MW.sys.audio,f=A9.fx;A9.fx=function(q,d,n){window.__SL.push(q);return f(q,d,n)};const s0=sfx;sfx=function(n){if(n==='step')window.__ST++;return s0.apply(this,arguments)};const p0=A9.play;A9.play=function(n,o,t){window.__SL.push(String(n));return p0.apply(this,arguments)};const b0=HOOK.bedSet;HOOK.bedSet=function(id,n){if(id==='mwbike')window.__SL.push('bed:'+n);return b0.apply(this,arguments)};return 1})()");
   const g1 = await A.ev(`(()=>{const b=${BK};b.give();b.mount();b.act(3);b.act(1);return {has:b.B.has,on:b.B.on,eng:b.B.eng,g:b.B.g,ride:window.__MWRIDE()}})()`);
   await sleep(1200);
   const p0 = await A.ev('[S.x,S.y]'); let moved = false; const tries = [];
@@ -29,7 +29,11 @@ const J = JSON.stringify;
   const g2 = await A.ev(`(()=>{const b=${BK};const s=[];b.act(2);s.push(b.B.g);b.act(2);s.push(b.B.g);b.act(2);s.push(b.B.g);b.act(1);s.push(b.B.g);for(let i=0;i<6;i++)b.act(1);s.push(b.B.g);return s})()`);
   T('3 ปุ่ม 2 เกียร์ลงจาก 1 เป็นเกียร์ว่างแล้วถอยหลัง ปุ่ม 1 เกียร์ขึ้นถึง 4 ไม่เกิน', J(g2) === J([0, -1, -1, 0, 4]), g2);
   const h = await A.ev(`(()=>{const b=${BK};window.__SL.length=0;b.act(4);b.B.g=0;b.key('fwd');return {sl:window.__SL.slice(),mv:b.B.mv,rev:b.B.rev,horn:b.B.horn}})()`);
-  T('4 ปุ่ม 4 บีบแตร เกียร์ว่างกดลูกศรขึ้นเป็นเร่งเครื่อง (เสียงจริง แตรและเร่งเครื่อง) รถไม่วิ่ง', h.sl.includes('mwthorn') && h.sl.includes('mwmoto') && h.mv === 0 && h.rev >= 1 && h.horn >= 1, h);
+  T('4 ปุ่ม 4 บีบแตร เกียร์ว่างกดลูกศรขึ้นเป็นเร่งเครื่อง (เสียงจริง แตรเล็กและเร่งเครื่อง) รถไม่วิ่ง', h.sl.includes('r_mwbkhorn_1') && h.sl.includes('r_mwmoto_1') && h.mv === 0 && h.rev >= 1 && h.horn >= 1, h);
+  await A.ev(`(()=>{const b=${BK};window.__SL.length=0;b.B.t=1;b.act(3);b.act(3);return 1})()`); await sleep(1300);
+  await A.ev(`(()=>{const b=${BK};b.B.g=0;b.key('fwd');b.act(4);b.B.t=2;b.act(3);b.act(3);return 1})()`); await sleep(600);
+  const v3 = await A.ev(`(()=>{const b=${BK};b.act(4);const s=window.__SL.slice();b.B.t=0;return {s,bad:window.__MW.run('all').map(r=>r.id).filter(i=>/^bk_/.test(i))}})()`);
+  T('4ข รถให้เลือก 3 คัน เสียงต่างกัน: สองจังหวะ สตาร์ท เดินเบา รอบสูง แตรเล็ก บิ๊กไบค์เดินเบา แตรรถใหญ่ ไฟล์มีที่มาครบ', ['r_mwtwost_1', 'bed:r_mwtwoid_1', 'bed:r_mwtworv_1', 'r_mwbkhorn_2', 'bed:r_mwbigid_1', 'r_mwthorn_1'].every(x => v3.s.includes(x)) && v3.bad.length === 0, v3);
   const a1 = await A.ev(`(()=>{const M=window.__MW;for(const r of [12,18,25])for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const g={x:S.x+d[0]*r,y:S.y+d[1]*r,n:'จุดทดสอบ'};if(M.blk(g.x,g.y,g.x,g.y))continue;const q=M.next({x:g.x,y:g.y});if(q){goal=g;walk=true;return {g:[g.x-S.x,g.y-S.y]}}}return null})()`);
   await sleep(800);
   const a2 = await A.ev(`({auto:${BK}.B.auto,walk,eng:${BK}.B.eng})`);

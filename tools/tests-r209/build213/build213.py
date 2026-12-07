@@ -15,5 +15,30 @@ P0 = "S.x=nx;S.y=ny;posNote();sfx('step');climbNote("; P1 = "S.x=nx;S.y=ny;posNo
 if out.count(P1) == 0:
     if out.count(P0) != 1: raise SystemExit('หยุด: ไม่พบจุดเสียงเท้าใน move')
     out = out.replace(P0, P1)
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENT = json.load(open(os.path.join(HERE, 'out', 'entries213.json'), encoding='utf8')); CRED = json.load(open(os.path.join(HERE, 'out', 'credit213.json'), encoding='utf8'))
+NEWN = sorted(ENT)
+if len(NEWN) != 7: raise SystemExit('หยุด: เสียงรถต้องมี 7 ไฟล์')
+for x in NEWN:
+    if x not in CRED or not re.fullmatch(r'r_mw[a-z]+_[1-9]', x) or not CRED[x].endswith(' รอบ 213') or re.search(r'undefined|NaN|null|บัตร', CRED[x]): raise SystemExit('หยุด: ชื่อหรือที่มาของเสียงผิด ' + x)
+if all(('"%s":' % x) not in out for x in NEWN):
+    if out.count('const KNBY={') != 1: raise SystemExit('หยุด: ไม่พบ KNBY หนึ่งที่')
+    out = out.replace('const KNBY={', 'const KNBY={' + ''.join(json.dumps(x, ensure_ascii=False) + ':' + json.dumps(CRED[x], ensure_ascii=False) + ',' for x in NEWN), 1)
+    mt = re.findall(r'const KN_TOTAL=(\d+),', out)
+    if len(mt) != 1: raise SystemExit('หยุด: ไม่พบ KN_TOTAL หนึ่งที่')
+    out = out.replace('const KN_TOTAL=%s,' % mt[0], 'const KN_TOTAL=%d,/* รอบ 213: เสียงรถมอเตอร์ไซค์ไรเดอร์ %d ไฟล์ */' % (int(mt[0]) + len(NEWN), len(NEWN)), 1)
+    tag = '<script type="application/json" id="sfxpack">'
+    if out.count(tag) != 1: raise SystemExit('หยุด: ไม่พบชุดเสียงหลัก')
+    i2 = out.index(tag) + len(tag); j2 = out.index('</script>', i2); body = out[i2:j2]; P0 = json.loads(body)
+    if any(x in P0 for x in NEWN): raise SystemExit('หยุด: ชื่อเสียงซ้ำของเดิม')
+    def ent(x):
+        e = {'b': ENT[x]['b'], 'd': float(ENT[x]['d'])}
+        if 'l' in ENT[x]: e['l'] = ENT[x]['l']
+        return e
+    k2 = body.rstrip().rfind('}'); body = body[:k2] + ''.join(', ' + json.dumps(x) + ': ' + json.dumps(ent(x)) for x in NEWN) + body[k2:]
+    Q1 = json.loads(body)
+    if len(Q1) != len(P0) + len(NEWN) or any(Q1[x]['b'] != ENT[x]['b'] for x in NEWN) or any(Q1[x] != P0[x] for x in P0): raise SystemExit('หยุด: ชุดเสียงหลักหลังแก้ไม่ตรง')
+    out = out[:i2] + body + out[j2:]
 if out.count('window.__MW={v:213,') != 1 or out.count('(รอบ 213) ===== */') != 1 or 'CASH0=15000' not in out or "MW.reg('bike'" not in out or out.count(P1) != 1: raise SystemExit('หยุด: บล็อกใหม่ไม่ถูกต้อง')
 open(dst, 'w', encoding='utf8').write(out); print('เลขรุ่น', m[0], '->', build, 'ขนาด', len(out.encode('utf8')))
