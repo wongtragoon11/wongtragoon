@@ -152,7 +152,7 @@ const J = JSON.stringify;
   T('ซ1 เซฟเก่าที่ยังไม่มีช่องคอนโด ได้ค่าเริ่มต้น (ยังไม่ได้เช่า ตู้เย็นว่าง) ไม่มีค่าเสีย', old.n === 5 && old.t === 0 && J(old.fr) === '{}' && old.a === 0, old);
   const fz = await A.ev(`(()=>{const ST=${SM};S.mw.fr=7;S.mw.hmT=1;S.mw.hmN=805;S.mw.hmD=0;const b=ST.audit(true);const r1=window.__MW.run('fix').map(r=>r.id);return {b,fr:S.mw.fr,n:S.mw.hmN,d:S.mw.hmD,ok:${HM}.unOk(S.mw.hmN,1),r1}})()`);
   T('ซ2 ฉีดค่าเสีย: ตู้เย็นเสียทั้งก้อนซ่อมเป็นตู้ว่าง เลขห้องนอกช่วงและวันหมดสัญญาเป็นศูนย์ ตัวซ่อม hm_lease แก้ได้', J(fz.fr) === '{}' && fz.ok && fz.d > 0 && fz.r1.includes('hm_lease'), fz);
-  const fi = await A.ev(`(()=>{const h=${HM};h.H.in=1;h.H.sp='lobby';h.H.at=0;h.H.x=S.x+3;h.H.y=S.y;h.H.lx='mwshwr';const a=window.__MW.run('all').map(r=>r.id);window.__MW.run('fix');return {a,in:h.H.in,lx:h.H.lx,b:window.__MW.run('all').map(r=>r.id)}})()`);
+  const fi = await A.ev(`(()=>{const h=${HM};h.H.in=1;h.H.sp='lobby';h.H.at=0;h.H.x=S.x+3;h.H.y=S.y;h.H.lx='mwshwr';const a=window.__MW.run('all').map(r=>r.id);return {a}})()`); await sleep(3400); Object.assign(fi, await A.ev(`(()=>{const h=${HM};window.__MW.run('fix');return {in:h.H.in,lx:h.H.lx,b:window.__MW.run('all').map(r=>r.id)}})()`)); /* รอบ 213: hm_pos มีช่วงผ่อน 3 วินาที */
   T('ซ3 ฉีดสถานะค้าง: อยู่ในคอนโดแต่ร่างไม่ได้ยืนหน้าประตู และเสียงฝักบัวค้าง ตัวตรวจจับได้ ตัวซ่อมคืนสถานะ', fi.a.includes('hm_pos') && fi.in === 0 && fi.lx === '' && !fi.b.filter(i => /^hm_/.test(i)).length, fi);
   await A.ev(`(${SM}.tx(d=>{d.hmT=0;d.hmN=0;d.hmD=0}),1)`);
 
