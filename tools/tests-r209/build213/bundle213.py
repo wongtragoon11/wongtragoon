@@ -6,7 +6,7 @@ import sys, os
 src, dst = sys.argv[1:3]
 ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/citySystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js',
          'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js',
-         'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js', 'systems/trafficSystem.js', 'systems/citizenSystem.js', 'systems/homeSystem.js']
+         'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js', 'systems/trafficSystem.js', 'systems/citizenSystem.js', 'systems/homeSystem.js', 'systems/bikeSystem.js']
 HEAD = ('/* ===== รอบ 206 ถึง 213 (5 ถึง 7 ธ.ค. 2569) บล็อกโลกปัจจุบันและโลกมนุษย์ โค้ดต้นฉบับอยู่ในคลัง GitHub ที่ src/modern/ (แก้ที่นั่นแล้วรวมด้วย tools/tests-r209/build210/bundle210.py)\n'
         '   รอบ 206: โลกปัจจุบัน เฟส 1 (กฎหมวด 31 เอกสารโปรเจกต์ rules/modern-world.md) โครงสร้างไฟล์แยกส่วน ลูปเกม เวลาไทยจริง ย่านที่อยู่อาศัย ประตูมิติ ทะเบียนตัวกัน\n'
         '   รอบ 207: ร่างคนธรรมดาในโลกมนุษย์ทั้งสองใบ (กฎหมวด 34 เอกสารโปรเจกต์ rules/human-worlds.md ไฟล์ systems/bodySystem.js) เสียงรถบนช่องจราจร เสียงเท้าแยกตามพื้น เงินสดและกระเป๋าของร่าง\n'

@@ -24,7 +24,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const L={live:0,T:0,acc:{hun:0,thi:0,ene:0},rem:{},n:0,err:0,away:0,eat:0,sit:null,ex:null,exDone:0,noodT:0,lap:{seq:[],dir:0,t0:0,s0:0,last:-1,n:0,rej:0}};
  const get=k=>{try{const ST=STM(),v=ST&&ST.has()?ST.get(k):undefined;return Number.isInteger(v)?v:null}catch(e){return null}};
  const pct=k=>{const v=get(k);return v===null?0:Math.round(v/10)};
- const dayNo=t=>Math.floor(((Number.isFinite(t)?t:sNow())+TZ)/DAYMS);
+ const dayNo=t=>{if(Number.isFinite(t))return Math.floor((t+TZ)/DAYMS);let n=sNow();try{const T9=MW.sys.time;if(T9&&typeof T9.gOf==='function')n=T9.gOf(n)}catch(e){}return Math.floor((n+TZ)/DAYMS)};/* รอบ 213 (ผู้บงการสั่ง 13:15): วันของร่างกาย (สมรรถภาพ กาแฟ) และวันของสัญญาเช่าคอนโดนับวันในเกม เวลาที่ส่งมาตรงๆ ใช้ตามที่ส่ง */
  /* ---------- สมรรถภาพ ---------- */
  const fitNow=()=>{const f=get('fit');if(f===null)return FIT0;const d=get('fitD')||0;if(!d)return f;const idle=dayNo()-d-3;return idle>0?Math.max(Math.min(f,FITMIN),f-idle*5):f};
  const fitF=()=>Math.max(.8,Math.min(1.2,1.15-fitNow()/1000*.3));/* ตัวคูณความเหนื่อยและความกระหาย: สมรรถภาพ 35 = 1.045 สมรรถภาพ 100 = 0.85 */
