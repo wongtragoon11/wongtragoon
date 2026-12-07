@@ -55,6 +55,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const effTxt=f=>[f.hun>0?'อิ่มขึ้น '+f.hun/10:'',f.thi>0?'ดับกระหาย '+f.thi/10:(f.thi<0?'ทำให้คอแห้งเล็กน้อย':''),f.ene>0?'สดชื่นขึ้น '+f.ene/10:''].filter(Boolean).join(' ');
  const itemN=id=>{const ST=STM(),d=ST&&ST.MWI[id];return d?d.n:id},itemU=id=>{const ST=STM(),d=ST&&ST.MWI[id];return d?d.u:'ชิ้น'};
  const edible=()=>{const ST=STM();return ST?ST.bagList().filter(a=>FOOD[a[0]]||a[0]==='noodle'):[]};
+ /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "เสียงกินเสียงเคี้ยว ให้มันเคี้ยวเยอะๆหน่อย ข้าวกล่องแล้วก็ตักหลายๆครั้งหน่อย กาแฟกระป๋องก็มีเสียงเปิดเป็นเสียงฟู่"):
+    ข้าวกล่อง ข้าวผัด บะหมี่ถ้วย: เปิดฝา แล้วตักด้วยช้อนทีละคำ คำละเคี้ยว 2 ครั้ง (ข้าว 5 คำ บะหมี่ 4 คำ) แล้วกลืน / ขนมปัง: แกะห่อ กัดเคี้ยว 4 คำ / มันฝรั่งทอด ฝรั่ง: เคี้ยวกรอบ 5 และ 4 คำ
+    กาแฟกระป๋อง: ดึงฝากระป๋อง เสียงฟู่ แล้วดูด 2 ครั้ง / เครื่องดื่มอื่น: ดื่ม 2 ครั้ง ทุกเสียงเรียงต่อกันไม่ทับกัน
+    เสียงเคี้ยวเป็นเสียงบันทึกจริงที่มีในเกมแล้ว (r_eat_1 r_eat_2 เคี้ยวนุ่ม r_eat_3 ถึง r_eat_6 เคี้ยวกรอบ) เสียงช้อน ฝากระป๋อง และเสียงฟู่ เป็นไฟล์บันทึกจริงใหม่ */
+ const CHS=['r_eat_1','r_eat_2'],CHC=['r_eat_3','r_eat_4','r_eat_5','r_eat_6'];
+ const EATQ={rice:{n:5,sp:1,c:CHS},friedrice:{n:5,sp:1,c:CHS},noodleh:{n:4,sp:1,c:CHS},bread:{n:4,sp:0,c:CHS},chips:{n:5,sp:0,c:CHC,rs:'mwchips'},fruit:{n:4,sp:0,c:CHC}};
+ const eatSnd=(A9,id,f)=>{try{const o=(n,t)=>A9.play(n,{g:.65,bus:'sfx',att:.005,rel:.08,at:t});
+   if(f.d){if(id==='coffee'){A9.fx('mwcan');A9.fx('mwfizz',.35);A9.fx(f.s,1.2);A9.fx(f.s,2.6)}else{A9.fx(f.s);A9.fx(f.s,1.6)}return 1}
+   A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let t=.8;
+   for(let i=0;i<q.n;i++){if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(q.c[Math.floor(Math.random()*q.c.length)],t);t+=.6}t+=.2}
+   A9.fx('mwgulp',t);return q.n}catch(e){L.err++;return 0}};
  const eat=id=>{try{const ST=STM();if(!ST||!ST.has())return false;const f=FOOD[id],q=(ST.get('bag')||{})[id]|0;
    if(q<=0){MW.tell('ในกระเป๋าไม่มี'+itemN(id)+'แล้ว');return false}
    if(id==='noodle'){MW.tell('บะหมี่ถ้วยนี้ยังไม่ได้เติมน้ำร้อน ไปเติมที่มุมน้ำร้อนในร้านสะดวกซื้อก่อน');return false}
@@ -66,7 +77,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const day=dayNo();if(f.caf&&(ST.get('cafD')===day?ST.get('cafN'):0)>=CAFMAX){MW.tell('ฉลากข้างขวดเตือนว่าห้ามดื่มเกินวันละ '+CAFMAX+' ขวด วันนี้เจ้าดื่มครบแล้ว เก็บขวดนี้ไว้ก่อน');return false}
    const ok=ST.tx(d=>{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
-   L.eat++;const A9=AUS();try{if(A9){A9.fx(f.s);if(!f.d)A9.fx('mwgulp',1.5)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
+   L.eat++;const A9=AUS();try{if(A9)eatSnd(A9,id,f)}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
    const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
    MW.tell('เจ้า'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
@@ -141,7 +152,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return F};
  function GRPOK(g){try{const A9=AUS();return !A9||!A9.GRP9||!!A9.GRP9[g]}catch(e){return false}}
  const put=()=>MW.npcPut(HND,DO);
- MW.reg('life',{L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,selfT,ALLT,HND,DO,put,
+ MW.reg('life',{eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,selfT,ALLT,HND,DO,put,
   init:()=>{put()},
   tick:now=>{if(!MW.inMw){if(L.ex)L.ex=null;if(L.sit)L.sit=null;L.live=0;return}try{needTick(now)}catch(e){L.err++;MW.er('life','ค่าของร่างกาย',e)}try{lapTick(now);exTick(now);sitTick(now)}catch(e){L.err++;MW.er('life','ออกกำลังกาย',e)}},
   enter:()=>{L.live=0;L.T=0;L.lap.seq=[];L.lap.last=-1},

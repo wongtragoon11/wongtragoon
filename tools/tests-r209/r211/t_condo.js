@@ -31,7 +31,7 @@ const J = JSON.stringify;
   await L.goMw(A); await sleep(1500);
   const r = await A.ev(`(()=>{const M=window.__MW,h=M.sys.home,G9=M.sys.audio.GRP9,U=window.__AUDIO;let nf=0,miss=[];h.MINE.forEach(k=>{for(let i=1;i<=G9[k][0];i++){nf++;const n='r_'+k+'_'+i;if(!(U.KN.url[n]||U.KN.buf[n]))miss.push(n)}});
     return {v:M.v,n:Object.keys(M.sys).length,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),bad:M.run('all').map(r=>r.id),self:h.selfT(),groups:h.MINE.length,nf,miss,used:M.sys.audio.used9(),pt:h.ptOk(),wood:(U.FT&&U.FT.wood||[]).length}})()`);
-  T('ก1 แกนกลางรุ่น 211 มีระบบ 18 ระบบ (เพิ่มคอนโด) ไม่มีระบบพัง กฎในทะเบียนตัวกันผ่านทุกข้อ ข้อทดสอบตัวเองของคอนโดผ่าน', r.v === 211 && r.n === 18 && !r.fail.length && !r.bad.length && !r.self.length, r);
+  T('ก1 แกนกลางรุ่น 211 มีระบบ 18 ระบบ (เพิ่มคอนโด) ไม่มีระบบพัง กฎในทะเบียนตัวกันผ่านทุกข้อ ข้อทดสอบตัวเองของคอนโดผ่าน', r.v >= 211 && r.n >= 18 && !r.fail.length && !r.bad.length && !r.self.length, r);
   T('ก2 เสียงคอนโด 30 ชุด 38 ไฟล์อยู่ในชุดเสียงของเกมครบ ทุกชุดมีระบบที่เล่น และมีชุดเสียงเท้าพื้นไม้', r.groups === 30 && r.nf === 38 && !r.miss.length && !r.used.length && r.wood > 0, r);
   T('ก3 ประตูล็อบบี้คอนโดอยู่ในโลกที่หน้าประตูกระจก (กด Enter ได้)', r.pt === true, r);
   await A.ev("(walk=false,tele(12489,40089,'t'),mode='play',mn=null,1)"); await sleep(800);

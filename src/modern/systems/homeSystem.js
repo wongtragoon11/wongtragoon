@@ -10,7 +10,7 @@
    ห้ามมีระบบบัตร (คำสั่งผู้บงการ 16 พ.ย. 2569): ล็อบบี้เข้าด้วยลายนิ้วมือ ห้องเข้าด้วยรหัสกลอนประตูดิจิทัล คนนอกได้สายรัดข้อมือ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,TM=()=>MW.sys.time,AU=()=>window.__AUDIO;
- const CN='คอนโดรื่นรมย์ เรสซิเดนซ์',DOORL=[489,89],STEPMS=470,DAYMS=86400000,TZ=25200000,FRMAX=30,PASS=100,NOOD=180000;
+ const CN='คอนโดรื่นรมย์ เรสซิเดนซ์',DOORL=[489,89],DOORT=[489,88],/* รอบ 212: อยู่ในคอนโด ร่างยืนบนช่องประตูล็อบบี้ (ในตัวอาคาร) คนข้างนอกจึงไม่เห็นไม่ได้ยิน ออกแล้วกลับมายืนหน้าประตู */STEPMS=470,DAYMS=86400000,TZ=25200000,FRMAX=30,PASS=100,NOOD=180000;
  const RT={1:'ห้องสตูดิโอ 24 ตารางเมตร',2:'ห้องหนึ่งห้องนอน 35 ตารางเมตร'};
  const PLAN=[{id:'w1',t:1,d:7,p:1500,n:'ห้องสตูดิโอ 24 ตารางเมตร สัญญารายสัปดาห์ 7 วัน'},{id:'m1',t:1,d:30,p:4500,n:'ห้องสตูดิโอ 24 ตารางเมตร สัญญารายเดือน 30 วัน'},{id:'m2',t:2,d:30,p:7500,n:'ห้องหนึ่งห้องนอน 35 ตารางเมตร สัญญารายเดือน 30 วัน'}];
  const SWIM=[{id:'s4',n:'ว่ายน้ำ 4 รอบสระ',lap:4,g:2,c:{hun:-10,thi:-25,ene:-30}},{id:'s10',n:'ว่ายน้ำ 10 รอบสระ',lap:10,g:4,c:{hun:-25,thi:-60,ene:-70}}],LAPMS=22000;
@@ -22,6 +22,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const OUTK={balc:1,pool:1,pshw:1};
  const H={in:0,sp:'',at:0,fl:1,x:0,y:0,busy:'',tok:0,tm:0,bt:0,lx:'',tv:0,lift:1,n:0,err:0,ent:0,ext:0,rent:0,swim:0,shw:0,fx:0,lastShw:0,lastFace:0,seq:0};
  const bad=(w,e)=>{H.err++;MW.er('home',w,e)};
+ const mvTo=p=>{try{const W0=MW.sys.world;posAllow();S.x=W0.X0+p[0];S.y=W0.Y0+p[1];posNote()}catch(e){bad('ย้ายตำแหน่งในคอนโด',e)}};
+ const atT=()=>{try{const W0=MW.sys.world;return !!W0&&S.x===W0.X0+DOORT[0]&&S.y===W0.Y0+DOORT[1]}catch(e){return false}};
  const ST0=()=>{const ST=STM();return ST&&ST.has()?ST:null};
  const g=k=>{const ST=ST0(),v=ST?ST.get(k):undefined;return Number.isInteger(v)?v:0};
  const today=()=>{try{const L9=LF();return L9&&L9.dayNo?L9.dayNo():0}catch(e){return 0}};
@@ -75,9 +77,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    st.push([650,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[STEPMS,()=>foot('tile')],[700,()=>foot('tile')],[300,()=>one('r_mwdcls_2')]);
    run('เดินเข้าคอนโด',st,()=>{MW.tell('เจ้าเข้ามาในล็อบบี้'+CN+' พื้นกระเบื้อง แอร์เย็น เสียงรถข้างนอกเบาลง ตอนนี้ยืนตรงประตูกระจก กด Enter หรือลูกศรเปิดเมนู เดินไปเคาน์เตอร์นิติบุคคล ตู้จดหมาย หรือลิฟต์ได้'+(active()&&left()<=2?' '+leaseTxt():''))});return true}catch(e){bad('เข้าคอนโด',e);return false}};
  const reset=()=>{stop(0);loopOff();const L9=LF();try{if(L9&&L9.L&&L9.L.sit&&L9.L.sit.home)L9.L.sit=null}catch(e){}H.in=0;H.sp='';H.at=0;H.tv=0};
- const exit=()=>{if(!H.in)return;stop(0);standUp(0);run('เดินออกจากคอนโด',[[650,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[STEPMS,()=>foot('tile')],[700,()=>foot('tile')],[400,()=>one('r_mwdcls_2')]],()=>{reset();H.ext++;MW.tell('เจ้าเดินออกจาก'+CN+' มายืนที่ลานหน้าล็อบบี้ กลับเข้าได้ที่ประตูกระจก กด Enter')})};
+ const exit=()=>{if(!H.in)return;stop(0);standUp(0);run('เดินออกจากคอนโด',[[650,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[STEPMS,()=>foot('tile')],[700,()=>foot('tile')],[400,()=>one('r_mwdcls_2')]],()=>{reset();mvTo(DOORL);H.ext++;MW.tell('เจ้าเดินออกจาก'+CN+' มายืนที่ลานหน้าล็อบบี้ กลับเข้าได้ที่ประตูกระจก กด Enter')})};
  /* ร่างในโลกขยับ (กด M เดินอัตโนมัติ หรือถูกย้ายตำแหน่ง) หรือออกจากโลกปัจจุบัน = ออกจากอาคารทันที */
- const watch=()=>{if(!H.in)return;if(!MW.inMw){reset();return}if(S.x!==H.x||S.y!==H.y){reset();H.ext++;MW.tell('เจ้าเดินออกจาก'+CN+'แล้ว')}};
+ /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:46 "คอนโดผมมันเด้งตลอดเวลา"): ร่างขยับเล็กน้อยโดยไม่ได้เดินเอง (ไม่เกิน 2 ช่อง) ยังอยู่ในคอนโด ไม่เด้งออก ออกเฉพาะตอนกด M เดินอัตโนมัติหรือถูกย้ายไกล */
+ const watch=()=>{if(!H.in)return;if(!MW.inMw){reset();return}if(S.x!==H.x||S.y!==H.y){const d=Math.max(Math.abs(S.x-H.x),Math.abs(S.y-H.y));if(!(typeof walk!=='undefined'&&walk)&&d<=2){H.x=S.x;H.y=S.y;H.nudge=(H.nudge|0)+1;return}reset();H.ext++;MW.tell('เจ้าเดินออกจาก'+CN+'แล้ว')}};
  /* ---------- ลุกจากเตียงหรือโซฟา ---------- */
  const sitting=()=>{const L9=LF();return L9&&L9.L&&L9.L.sit&&L9.L.sit.home?L9.L.sit:null};
  const standUp=sayIt=>{const s=sitting();if(!s)return false;try{LF().sitEnd(sayIt?1:0)}catch(e){bad('ลุกขึ้น',e)}return true};
@@ -195,8 +198,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    it.push({t:'อ่านป้ายหน้าตึก: '+CN+' เปิดให้เช่าห้องแล้ว '+PLAN.map(p=>p.n+' '+p.p+' บาท').join(' / ')+' ไม่เก็บเงินประกัน มีสระว่ายน้ำกลางแจ้งและห้องฟิตเนสชั้น 8',a:'i'},{t:'ปิดเมนู',a:'x'});
    menu('ประตูกระจกล็อบบี้ '+CN,it,{mw:'condo',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;if(x.a==='in')enter(0);else if(x.a==='vis')enter(1);else MW.tell('ปิดเมนู')}})}catch(e){bad('เมนูหน้าคอนโด',e)}}
  /* ปุ่มระหว่างอยู่ในอาคาร (ระบบร่างคนธรรมดาถามก่อนทำทุกคำสั่ง): ลูกศรและ Enter เปิดเมนู ปุ่มบอกตำแหน่งบอกที่ในอาคาร ปุ่มอื่นทำงานตามปกติ */
- const KEYM={fwd:1,back:1,left:1,right:1,enter:1};
- const key=a=>{try{if(!H.in)return false;if(KEYM[a]){bMenu();return true}if(a==='pos'){MW.tell(whereTxt(),1);return true}}catch(e){bad('ปุ่มในคอนโด',e)}return false};
+ const KEYM={fwd:1,back:1,left:1,right:1,enter:1,talk:1};
+ /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:46 "เข้าไปคือไม่เกี่ยวกับโลกภายนอก ... หาแต่สิ่งที่อยู่ในนั้น ไม่ใช่หาสิ่งภายนอกได้"): ในคอนโด ปุ่ม A รอบตัว บอกเฉพาะจุดในที่ที่อยู่ ปุ่มที่ใช้กับโลกข้างนอก (M แผนที่ N นำทาง W หันหาเป้า Shift N ไปเป้าหมาย Shift A ติดตามใกล้สุด) ไม่ทำงาน บอกให้ออกจากคอนโดก่อน */
+ const KOUT={map:1,nav:1,snap:1,go:1,trackNear:1,ptrack:1};
+ const radarIn=()=>{const L=spots(),c=cur();if(H.sp==='cab')return 'รอบตัวในลิฟต์ ตอนนี้ชั้น '+H.fl+' กด Enter เลือกชั้น';return 'รอบตัวใน'+spName()+': '+L.map((s,i)=>s[1]+(i===H.at?' เจ้าอยู่ตรงนี้':' ห่าง '+Math.max(2,Math.abs(s[2]-(c?c[2]:0)))+' ก้าว')).join(' / ')};
+ const key=a=>{try{if(!H.in)return false;if(KEYM[a]){bMenu();return true}if(a==='pos'){MW.tell(whereTxt(),1);return true}if(a==='radar'){MW.tell(radarIn(),1);return true}if(KOUT[a]){MW.tell('เจ้าอยู่ใน'+CN+' ปุ่มนี้ใช้กับข้างนอก ข้างในกดลูกศรหรือ Enter เปิดเมนู ออกจากคอนโดได้ที่ประตูกระจกล็อบบี้',1);return true}}catch(e){bad('ปุ่มในคอนโด',e)}return false};
  /* ---------- ข่าว F5 และคู่มือ U ของรอบ 211 ---------- */
  const HEAD11='คอนโดรื่นรมย์ เรสซิเดนซ์ เปิดให้เช่าห้องแล้ว มีห้องของตัวเอง สระว่ายน้ำ และห้องฟิตเนส ทุกอย่างมีเสียงจริง รอบ 211';
  const NB11=['คอนโดรื่นรมย์ เรสซิเดนซ์ในหมู่บ้านรื่นรมย์ เปิดแล้ว กด M เลือก ประตูล็อบบี้คอนโดรื่นรมย์ เรสซิเดนซ์ เดินไปแล้วกด Enter',
@@ -241,16 +247,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sndOk=()=>{const G9=GL();return !!G9&&MINE.every(k=>G9[k]&&G9[k][0]>0&&typeof G9[k][1]==='string')};
  const ptOk=()=>{try{const W0=MW.sys.world;return !!W0&&W0.PT.some(p=>p.npc==='mwcondo'&&p.x===W0.X0+DOORL[0]&&p.y===W0.Y0+DOORL[1])}catch(e){return false}};
  let tT=0;
- MW.reg('home',{H,CN,RT,PLAN,SWIM,SPC,R1,R2,MINE,KEYM,HEAD11,NB11,TT11,G11,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,spots,cur,spotK,spName,inB,indoor,amb,whereTxt,enter,exit,reset,watch,goTo,call,ride,liftMenu,
+ MW.reg('home',{H,CN,RT,PLAN,SWIM,SPC,R1,R2,MINE,KEYM,HEAD11,NB11,TT11,G11,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,spots,cur,radarIn,KOUT,watch,spotK,spName,inB,indoor,amb,whereTxt,enter,exit,reset,goTo,call,ride,liftMenu,
   inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,selfT,ALLT,HND,DO,put,sndOk,ptOk,
   init:()=>{put();gPut11()},start:()=>{nPut11();gPut11();setTimeout(gPut11,4000)},
-  enter:()=>{put()},leave:()=>{if(H.in)reset()},
+  enter:()=>{put();if(!H.in&&atT())mvTo(DOORL)},leave:()=>{if(H.in)reset()},/* รอบ 212: โหลดเกมมาแล้วร่างยังยืนบนช่องประตูล็อบบี้ (ปิดเกมตอนอยู่ในคอนโด) กลับมายืนหน้าประตู */
   tick:now=>{watch();if(H.lx==='mwfrdg'&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ตู้เย็น/.test(String(mn.t||''))))loopOff();if(H.busy&&now-H.bt>420000){stop(0);MW.note('ลำดับเหตุการณ์ในคอนโดค้างเกิน 7 นาที หยุดให้')}if(now-tT>=2000){tT=now;gPut11()}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน คอนโด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'home'},o||{}));
  R('hm_pt','ประตูล็อบบี้คอนโดอยู่ในโลกและกด Enter ได้',()=>!MW.inMw||(ptOk()&&NPC7.mwcondo===HND.mwcondo),()=>{put()},{g:2000});
- R('hm_pos','อยู่ในคอนโดได้เฉพาะตอนร่างยืนที่หน้าประตูล็อบบี้ในโลกปัจจุบัน',()=>!H.in||(MW.inMw&&S.x===H.x&&S.y===H.y),()=>{reset()});
+ R('hm_pos','อยู่ในคอนโดได้เฉพาะตอนร่างยืนบนช่องประตูล็อบบี้ในโลกปัจจุบัน และคนที่ไม่ได้อยู่ในคอนโดไม่ยืนค้างบนช่องประตู',()=>(!H.in||(MW.inMw&&S.x===H.x&&S.y===H.y))&&(H.in||!MW.inMw||!atT()),()=>{if(H.in)reset();else mvTo(DOORL)});
  R('hm_sp','ที่และจุดในคอนโดถูกต้อง',()=>!H.in||(['lobby','hall','room','fac','cab'].indexOf(H.sp)>=0&&(H.sp==='cab'||(H.at>=0&&H.at<spots().length))),()=>{H.sp='lobby';H.at=0;H.fl=1});
  R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||(H.in&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
  R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&H.sp==='room')},()=>{try{LF().L.sit=null}catch(e){}});
