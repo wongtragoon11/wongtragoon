@@ -96,7 +96,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     let t0 = await G.mark(); await key(G, 'Enter', 400); let s = await st(G);
     T('ข2 กด Enter ที่ประตูมิติ เปิดเมนู 3 ข้อ ไป ฟังเรื่อง ปิด', s.mode === 'menu' && s.t === 'ประตูมิติสู่โลกปัจจุบัน' && s.items.length === 3 && /^ก้าวผ่านประตูมิติ/.test(s.items[0]), s);
     await key(G, 'ArrowDown', 150); t0 = await G.mark(); await key(G, 'Enter', 300);
-    T('ข3 เลือก ฟังเรื่องของโลกปัจจุบัน ได้ยินเรื่องราว เมนูยังเปิดอยู่', (await says(G, t0)).some(t => /ปราณเหือดแห้ง/.test(t) && /หมู่บ้านรื่นรมย์/.test(t)) && (await st(G)).mode === 'menu');
+    T('ข3 เลือก ฟังเรื่องของโลกปัจจุบัน ได้ยินเรื่องราว เมนูยังเปิดอยู่', (await says(G, t0)).some(t => /ปราณเหือดแห้ง/.test(t) && /ย่านรื่นรมย์ กรุงเทพมหานคร/.test(t)) && (await st(G)).mode === 'menu');
     await key(G, 'ArrowUp', 150); const c0 = await Q('window.__MW.sys.audio.AS.xing'); t0 = await G.mark(); await key(G, 'Enter', 1500);
     const p = await pos(G), sy = await says(G, t0), mw = await MWS(G), mp = await Q(`window.__MPLOG.filter(x=>x[0]>=${t0}).map(x=>x[1])`), c1 = await Q('window.__MW.sys.audio.AS.xing');
     T('ข4 ก้าวผ่านประตูมิติ ไปยืนที่จุดมาถึง หันหน้าทางเหนือ ได้ยินคำบอกครั้งแรก (ทางไปประตูหมู่บ้าน ป้าย ปุ่ม M และนาฬิกา)', p[0] === ARR[0] && p[1] === ARR[1] && p[2] === 'mw1' && p[3] === 0 && sy.some(t => /^เจ้าก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ/.test(t) && /Shift เท่ากับ/.test(t)), [p, sy]);
@@ -108,7 +108,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const env = await Q("(()=>{const U=window.__AUDIO,L=U.BED.L.zone;return {mus:U.MUS.want,bed:L?L.name:null,zbed:HOOK.bedOfZ(zoneAt(S.x,S.y)),inMw:window.__MW.inMw,scn:U.SCN.mw1&&U.SCN.mw1.map(e=>e[0]).join(',')}})()");
     T('ข7 ในโลกปัจจุบัน ดนตรีเป็นทำนองของหมู่บ้านรื่นรมย์ ลูปบรรยากาศเป็นลูปใหม่ของเขต เสียงชีวิตเป็นเสียงบ้าน 4 แบบ (เสียงรถย้ายไปตัวจัดตารางรถ)', env.mus === 'mwres' && /^r_(q9bmw1|mwamb)_1$/.test(String(env.bed)) && /^r_(q9bmw1|mwamb)_1$/.test(String(env.zbed && env.zbed[0])) && env.inMw === true && env.scn === 'mwcdoor,mwlock,mwscro,mwscrc', env);
     t0 = await G.mark(); await key(G, 'r', 400); const sr = await says(G, t0);
-    T('ข8 กด R ได้ยินพิกัดในเขต ที่อยู่ ลานประตูมิติ และพื้นที่ยืน', sr.some(t => /^พิกัด x 301 y 327 อยู่ที่ลานประตูมิติ ริมถนนเลียบเมืองฝั่งใต้ หมู่บ้านรื่นรมย์ โลกปัจจุบัน ยืนบน ลานปูกระเบื้อง/.test(t)), sr);
+    T('ข8 กด R ได้ยินพิกัดในเขต ที่อยู่ ลานประตูมิติ และพื้นที่ยืน', sr.some(t => /^พิกัด x 301 y 327 อยู่ที่ลานประตูมิติ ริมถนนเลียบเมืองฝั่งใต้ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ลานปูกระเบื้อง/.test(t)), sr);
   }
 
   // ---------- ค. เดินจริงด้วยลูกศร ข้ามถนนทางม้าลาย เสียงเท้า และชื่อพื้น ----------
@@ -159,7 +159,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     T('ค15 ในที่ดินว่างเหยียบลานกรวด เสียงเท้าเป็นชุดกรวดใหม่', J(sv) === J(['mwv', 'mwgravel']), sv);
     await tpL(G, 150, 108, 0); await sleep(250); t0 = await G.mark(); await key(G, 'r', 400); sy = await says(G, t0);
     const fl = await Q("(()=>{const W0=window.__MW.sys.world,f=W0.frontOf(150,108);return window.__MW.sys.house.label(f.u.k)})()");
-    T('ค16 กด R ในซอย ได้ยินว่าอยู่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้าบ้านเลขที่ ยืนบนทางเท้า', sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้า' + fl + ' หมู่บ้านรื่นรมย์ โลกปัจจุบัน ยืนบน ทางเท้าปูแผ่นหิน') >= 0), [sy, fl]);
+    T('ค16 กด R ในซอย ได้ยินว่าอยู่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้าบ้านเลขที่ ยืนบนทางเท้า', sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้า' + fl + ' ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ทางเท้าปูแผ่นหิน') >= 0), [sy, fl]);
     await tpL(G, 60, 100, 0); await sleep(250); t0 = await G.mark(); await key(G, 'r', 400); sy = await says(G, t0);
     const gl = await Q("(window.__MW.sys.act.LF.find(t=>/^กด R/.test(t))||'')");
     T('ค17 ตัวอย่างในคู่มือ U ตรงกับเกมจริง ยืนหน้าบ้านเลขที่ 88/45 กด R ได้ยิน ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45', gl.indexOf('ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45') >= 0 && sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45 ') >= 0), [gl, sy]);
@@ -216,7 +216,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const fx = await Q(`(()=>{const o=HOOK.vc,T0=Date.UTC(2026,11,7,18,0)-25200000;HOOK.vc=()=>({srvNow:()=>T0});let a='';try{A.mwclock();a=window.__SAYS[window.__SAYS.length-1][1]}finally{HOOK.vc=o}return a})()`);
     T('จ2 เวลาตายตัว วันจันทร์ 7 ธันวาคม 2569 หกโมงเย็น นาฬิกาบอกช่วงเย็น ไฟถนนเปิด ช่วงเวลาเร่งด่วนตอนเย็น', fx === 'ตอนนี้เวลา 18 นาฬิกาตรง วันจันทร์ที่ 7 ธันวาคม พ.ศ. 2569 ช่วงเย็น เวลาประเทศไทย ไฟถนนเปิดอยู่ ช่วงเวลาเร่งด่วนตอนเย็น รถบนถนนเลียบเมืองหนาแน่น', fx);
     const tr = await Q(`(()=>{const o=HOOK.vc,TS=window.__MW.sys.time.TS,T1=Date.UTC(2026,11,5,17,59,30)-25200000,T2=T1+60000;const n0=window.__SAYS.length;try{TS.lt=null;TS.rush=null;TS.lastT=0;HOOK.vc=()=>({srvNow:()=>T1});window.__MW.sys.time.tick(Date.now());TS.lastT=0;HOOK.vc=()=>({srvNow:()=>T2});window.__MW.sys.time.tick(Date.now())}finally{HOOK.vc=o;TS.lastT=0;TS.lt=null;TS.rush=null}return window.__SAYS.slice(n0).map(x=>x[1])})()`);
-    T('จ3 อยู่ในโลกปัจจุบันตอนหกโมงเย็น เกมบอกว่าไฟถนนสว่างขึ้น (วันเสาร์ไม่มีช่วงเวลาเร่งด่วน)', J(tr) === J(['ฟ้าเริ่มมืด ไฟถนนในหมู่บ้านรื่นรมย์สว่างขึ้นแล้ว']), tr);
+    T('จ3 อยู่ในโลกปัจจุบันตอนหกโมงเย็น เกมบอกว่าไฟถนนสว่างขึ้น (วันเสาร์ไม่มีช่วงเวลาเร่งด่วน)', J(tr) === J(['ฟ้าเริ่มมืด ไฟถนนในย่านรื่นรมย์สว่างขึ้นแล้ว']), tr);
     t0 = await G.mark(); await G.ev("(()=>{document.querySelector('#pad [data-code=\"S+Equal\"]').click();return 1})()"); await sleep(300); sy = await says(G, t0);
     T('จ4 แตะปุ่มนาฬิกาบนแผงปุ่มสัมผัส ได้ยินเวลาเหมือนกดคีย์บอร์ด', sy.some(t => /^ตอนนี้เวลา .* ไฟถนน(เปิด|ปิด)อยู่/.test(t)), sy);
   }
@@ -252,7 +252,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     t0 = await G.mark(); await key(G, 'Shift+Equal', 400); sy = await says(G, t0);
     T('ช4 กด Shift เท่ากับ ในหมู่บ้าน ได้ยินเวลาไทย ไม่มีเรื่องไฟถนน', sy.some(t => /^ตอนนี้เวลา .* เวลาประเทศไทย$/.test(t)), sy);
     await G.play(); t0 = await G.mark(); for (let i = 0; i < 4; i++)await key(G, 'Enter', 80); await sleep(1500); p = await pos(G); sy = await says(G, t0); const mw = await MWS(G);
-    T('ช5 กด Enter รัว 4 ครั้งที่ประตูมิติ ข้ามไปครั้งเดียว ไม่ข้ามกลับ มาครั้งที่สอง ได้ยินคำบอกสั้นพร้อมเวลา นับครั้งที่มาเป็น 2', p[2] === 'mw1' && sy.some(t => /^เจ้าก้าวผ่านประตูมิติ มายืนที่ลานประตูมิติ หมู่บ้านรื่นรมย์ โลกปัจจุบัน ในร่างคนธรรมดา ตอนนี้ \d+ นาฬิกา/.test(t)) && !!mw && mw.visits === 2 && p[0] === ARR[0] && p[1] === ARR[1] && G.errs().length === 0, [p, sy, mw]);
+    T('ช5 กด Enter รัว 4 ครั้งที่ประตูมิติ ข้ามไปครั้งเดียว ไม่ข้ามกลับ มาครั้งที่สอง ได้ยินคำบอกสั้นพร้อมเวลา นับครั้งที่มาเป็น 2', p[2] === 'mw1' && sy.some(t => /^เจ้าก้าวผ่านประตูมิติ มายืนที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ในร่างคนธรรมดา ตอนนี้ \d+ นาฬิกา/.test(t)) && !!mw && mw.visits === 2 && p[0] === ARR[0] && p[1] === ARR[1] && G.errs().length === 0, [p, sy, mw]);
   }
 
   // ---------- ซ. โหลดหน้าใหม่ในโลกปัจจุบัน ----------
@@ -260,7 +260,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     await tpL(G, 150, 108, 2); await sleep(600); await G.ev('(save(),1)'); await sleep(1500); const mw0 = await MWS(G); await G.reload(); wrap(G); await setup(G); await sleep(3000);
     const p = await pos(G), mw1 = await MWS(G), sy = await G.ev("window.__SAYS.map(x=>x[1]).filter(t=>/กลับมาที่เดิม/.test(t))");
-    T('ซ1 โหลดหน้าใหม่ กลับมาที่เดิมในโลกปัจจุบัน ข้อมูลโลกปัจจุบันในเซฟอยู่ครบ (รอบ 209: ค่าของร่างกายและเวลาคิดค่าล่าสุดเปลี่ยนเองตามเวลาจริง เทียบแบบมีช่วง ช่องอื่นเท่ากันพอดี)', p[0] === X0 + 150 && p[1] === Y0 + 108 && p[2] === 'mw1' && !!mw1 && Object.keys(mw0).length === Object.keys(mw1).length && Object.keys(mw0).every(k => ['hun', 'thi', 'ene', 'nt'].includes(k) ? (Number.isFinite(mw1[k]) && (k === 'nt' ? mw1[k] >= mw0[k] && mw1[k] - mw0[k] < 600000 : Math.abs(mw1[k] - mw0[k]) <= 5)) : J(mw1[k]) === J(mw0[k])) && sy.some(t => /หมู่บ้านรื่นรมย์ โลกปัจจุบัน/.test(t)), [p, mw0, mw1, sy]);
+    T('ซ1 โหลดหน้าใหม่ กลับมาที่เดิมในโลกปัจจุบัน ข้อมูลโลกปัจจุบันในเซฟอยู่ครบ (รอบ 209: ค่าของร่างกายและเวลาคิดค่าล่าสุดเปลี่ยนเองตามเวลาจริง เทียบแบบมีช่วง ช่องอื่นเท่ากันพอดี)', p[0] === X0 + 150 && p[1] === Y0 + 108 && p[2] === 'mw1' && !!mw1 && Object.keys(mw0).length === Object.keys(mw1).length && Object.keys(mw0).every(k => ['hun', 'thi', 'ene', 'nt'].includes(k) ? (Number.isFinite(mw1[k]) && (k === 'nt' ? mw1[k] >= mw0[k] && mw1[k] - mw0[k] < 600000 : Math.abs(mw1[k] - mw0[k]) <= 5)) : J(mw1[k]) === J(mw0[k])) && sy.some(t => /ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน/.test(t)), [p, mw0, mw1, sy]);
     T('ซ2 หลังโหลดใหม่ ตัวตรวจเบื้องหลังว่าง ไม่มีข้อผิดพลาดของโลกปัจจุบัน', (await G.chk()).length === 0 && (await Q('window.__MW.err')) === 0, [await G.chk(), await Q('window.__MW.E')]);
     // รีเฟรชทันทีหลังก้าวผ่านประตูมิติ (ไม่รอเกมบันทึกรอบถัดไป): การมาถึงเป็นธุรกรรมใหญ่ บันทึกทันที
     await G.ev(`(tele(${VB[0]},${VB[1]},'t'),S.f=0,mode='play',mn=null,1)`); await sleep(400); const v0 = (await MWS(G)).visits;
