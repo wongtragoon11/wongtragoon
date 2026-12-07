@@ -10,10 +10,11 @@
    ปุ่ม: V กินและดื่ม / S ทักษะชีวิตและสมรรถภาพ / H ฟังร่างกาย (ระบบร่างคนธรรมดาเรียก bodyLine) ผูกผ่านตัวกั้นคำสั่งของระบบร่างคนธรรมดา ใช้ทางเดียวกันทั้งคีย์บอร์ด แผงปุ่มสัมผัส และเมนูโทรศัพท์ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio;
+ const mpA=a=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return;if(HOOK.mpAct)HOOK.mpAct(a)}catch(e){}};/* รอบ 211: อยู่ในคอนโด (ห้องส่วนตัว) ไม่ส่งเสียงให้คนข้างนอกได้ยิน */
  const sNow=()=>{try{return MW.sys.state.sNow()}catch(e){return Date.now()}};
  const HRMS=3600000,DAYMS=86400000,TZ=25200000;
  const NK=['hun','thi','ene'],NN={hun:'ความอิ่ม',thi:'น้ำในร่างกาย',ene:'ความสดชื่น'};
- const RATE={awake:{hun:-80,thi:-60,ene:-55},away:{hun:-40,thi:-30,ene:125},nap:{hun:-40,thi:-30,ene:125},sit:{hun:-80,thi:-60,ene:20}};
+ const RATE={awake:{hun:-80,thi:-60,ene:-55},away:{hun:-40,thi:-30,ene:125},nap:{hun:-40,thi:-30,ene:125},sit:{hun:-80,thi:-60,ene:20},bed:{hun:-40,thi:-30,ene:200}};/* รอบ 211: นอนหลับบนเตียงในห้องคอนโด ฟื้นความสดชื่นเร็วกว่างีบบนม้านั่ง (ข้อเสนอของหัวหน้าวิศวกร) */
  const AWAYMIN=300000,AFLOOR=300,CRIT=150,REMIND=1800000,FCAP=15,FIT0=350,FITMIN=200;
  const lvl=v=>v<=0?4:v<=150?3:v<=300?2:v<=500?1:0;
  const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
@@ -42,7 +43,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const needTick=now=>{if(now-L.T<1000)return;L.T=now;const ST=STM();if(!MW.inMw||!ST||!ST.has()){L.live=0;return}
   const t=sNow(),nt=ST.get('nt');let dt=Number.isFinite(nt)?t-nt:0;if(!(dt>0))dt=0;const b4=NK.map(k=>lvl(get(k)));let back=0;
   if(!L.live||dt>AWAYMIN){if(dt>60000){step(Math.min(dt,30*DAYMS),'away');L.away++;if(dt>=1800000)back=1}L.live=1;NK.forEach(k=>{L.acc[k]=0})}
-  else step(dt,L.sit?(L.sit.nap?'nap':'sit'):'awake');
+  else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):'awake');
   ST.set('nt',t);L.n++;
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
   if(back)setTimeout(()=>{try{if(MW.inMw)MW.tell('ระหว่างที่เจ้าไม่อยู่ ร่างนี้ได้พักผ่อน ตอนนี้ '+bodyLine())}catch(e){}},3500);
@@ -65,7 +66,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const day=dayNo();if(f.caf&&(ST.get('cafD')===day?ST.get('cafN'):0)>=CAFMAX){MW.tell('ฉลากข้างขวดเตือนว่าห้ามดื่มเกินวันละ '+CAFMAX+' ขวด วันนี้เจ้าดื่มครบแล้ว เก็บขวดนี้ไว้ก่อน');return false}
    const ok=ST.tx(d=>{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
-   L.eat++;const A9=AUS();try{if(A9){A9.fx(f.s);if(!f.d)A9.fx('mwgulp',1.5)}}catch(e){}try{if(HOOK.mpAct)HOOK.mpAct(f.d?'mwdrink':'mweat')}catch(e){}
+   L.eat++;const A9=AUS();try{if(A9){A9.fx(f.s);if(!f.d)A9.fx('mwgulp',1.5)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
    const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
    MW.tell('เจ้า'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
@@ -104,25 +105,26 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {id:'situp',n:'ซิทอัพ 15 ครั้ง',sec:30,rep:15,g:2,c:{hun:-5,thi:-20,ene:-20},snd:'mwcloth',done:'ซิทอัพครบ 15 ครั้ง'},
   {id:'squat',n:'สควอต 20 ครั้ง',sec:40,rep:20,g:2,c:{hun:-5,thi:-25,ene:-25},snd:'mwcloth',done:'สควอตครบ 20 ครั้ง'},
   {id:'jack',n:'กระโดดตบ 30 ครั้ง',sec:30,rep:30,g:2,c:{hun:-5,thi:-30,ene:-25},snd:'step',done:'กระโดดตบครบ 30 ครั้ง'}];
- const busy=()=>L.ex?'กำลังออกกำลังกายอยู่':(L.sit?(L.sit.nap?'กำลังงีบอยู่บนม้านั่ง':'กำลังนั่งพักอยู่บนม้านั่ง'):'');
+ const busy=()=>L.ex?'กำลังออกกำลังกายอยู่':(L.sit?(L.sit.home?(L.sit.nap?'กำลังนอนหลับอยู่บน':'กำลังนั่งพักอยู่บน')+L.sit.w:(L.sit.nap?'กำลังงีบอยู่บนม้านั่ง':'กำลังนั่งพักอยู่บนม้านั่ง')):'');
  const exStart=id=>{try{const x=EX.find(q=>q.id===id);if(!x)return false;if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เจ้ากำลังทำงานอยู่ เลิกงานก่อนค่อยมาออกกำลังกาย กด G ดูงาน');return false}
    const why=canDo();if(why){MW.tell(why);return false}if(L.sit)sitEnd(0);const now=Date.now();L.ex={id,x:S.x,y:S.y,t0:now,end:now+x.sec*1000,gap:x.sec*1000/x.rep,next:now+400,i:0};
-   try{if(HOOK.mpAct)HOOK.mpAct('mwfit')}catch(e){}MW.tell('เริ่ม'+x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที อยู่กับที่จนครบ ถ้าเดินออกไปเท่ากับหยุดกลางคัน');return true}catch(e){L.err++;MW.er('life','เริ่มออกกำลังกาย',e);return false}};
+   try{mpA('mwfit')}catch(e){}MW.tell('เริ่ม'+x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที อยู่กับที่จนครบ ถ้าเดินออกไปเท่ากับหยุดกลางคัน');return true}catch(e){L.err++;MW.er('life','เริ่มออกกำลังกาย',e);return false}};
  const exTick=now=>{const e=L.ex;if(!e)return;const x=EX.find(q=>q.id===e.id);if(!x||!MW.inMw){L.ex=null;return}
   if(S.x!==e.x||S.y!==e.y){L.ex=null;MW.tell('เจ้าเดินออกมากลางคัน '+x.n+' ชุดนี้ไม่นับ');return}
   if(e.i<x.rep&&now>=e.next){e.i++;e.next+=e.gap;try{const A9=AUS();if(A9){if(x.snd==='step')A9.play('r_mwtile_'+(1+Math.floor(Math.random()*8)),{g:.6,bus:'sfx',att:.004,rel:.05});else if(e.i%2===1)A9.fx(x.snd,0,.6)}}catch(er){}
-   if(e.i%6===0){try{if(HOOK.mpAct)HOOK.mpAct('mwfit')}catch(er){}}}
-  if(now<e.end)return;L.ex=null;L.exDone++;let g=0;try{const ST=STM();ST.set('exn',Math.min(1e6,(get('exn')||0)+1));g=gain(x.g);add(x.c);const A9=AUS();if(A9)A9.fx('mwgetup');if(HOOK.mpAct)HOOK.mpAct('mwup')}catch(er){L.err++;MW.er('life','จบชุดออกกำลังกาย',er)}
+   if(e.i%6===0){try{mpA('mwfit')}catch(er){}}}
+  if(now<e.end)return;L.ex=null;L.exDone++;let g=0;try{const ST=STM();ST.set('exn',Math.min(1e6,(get('exn')||0)+1));g=gain(x.g);add(x.c);const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(er){L.err++;MW.er('life','จบชุดออกกำลังกาย',er)}
   MW.tell(x.done+' '+gainTxt(g)+' '+statusLine())};
  function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที',k:x.id})).concat([{t:fitTxt(),a:'fit'},{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;if(x.a==='fit')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
  /* ---------- ม้านั่ง ---------- */
  const NAPMAX=1800000;
- const sitStart=nap=>{try{if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เจ้ากำลังทำงานอยู่ เลิกงานก่อนค่อยมานั่งพัก กด G ดูงาน');return false}
-   if(nap&&get('ene')>=950){MW.tell('ตอนนี้เจ้ายังสดชื่นอยู่ งีบไม่หลับ ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์');return false}
-   const was=!!L.sit;L.sit={x:S.x,y:S.y,nap:!!nap,t0:Date.now()};if(!was){try{const A9=AUS();if(A9)A9.fx('mwcloth');if(HOOK.mpAct)HOOK.mpAct('mwsit')}catch(e){}}
+ const sitStart=(nap,o)=>{try{o=o||{};if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เจ้ากำลังทำงานอยู่ เลิกงานก่อนค่อยมา'+(o.w?(nap?'นอนบน':'นั่งบน')+o.w:'นั่งพัก')+' กด G ดูงาน');return false}
+   if(nap&&get('ene')>=950){MW.tell('ตอนนี้เจ้ายังสดชื่นอยู่ '+(o.bed?'นอนไม่หลับ':'งีบไม่หลับ')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์');return false}
+   const was=!!L.sit;L.sit={x:S.x,y:S.y,nap:!!nap,t0:Date.now()};if(o.w){L.sit.w=o.w;L.sit.home=1;L.sit.bed=o.bed?1:0;return true}/* รอบ 211: เตียงและโซฟาในห้องคอนโด ระบบคอนโดเล่นเสียงและพูดเอง */if(!was){try{const A9=AUS();if(A9)A9.fx('mwcloth');mpA('mwsit')}catch(e){}}
    MW.tell(nap?'เจ้าเอนหลังพิงม้านั่ง หลับตางีบ ร่างกายได้พักจริง ความสดชื่นเพิ่มชั่วโมงละ 12.5 คะแนนตามเวลาจริง เดินออกเมื่อไรก็ตื่น ตอนนี้ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์':'เจ้านั่งลงบนม้านั่งในสวน นั่งพักแล้วไม่เหนื่อยเพิ่ม เดินออกเมื่อไรก็ลุกได้เลย ตอนนี้ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์');return true}catch(e){L.err++;MW.er('life','นั่งม้านั่ง',e);return false}};
- const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;try{const A9=AUS();if(A9)A9.fx('mwgetup');if(HOOK.mpAct)HOOK.mpAct('mwup')}catch(e){}if(sayIt)MW.tell((s.nap?'เจ้าตื่นและลุกจากม้านั่ง':'เจ้าลุกจากม้านั่ง')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')};
+ const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.home){try{const HM=MW.sys.home;if(HM&&HM.rose)HM.rose(s)}catch(e){}if(sayIt)MW.tell('เจ้าลุกจาก'+s.w+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์');return}try{const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(e){}if(sayIt)MW.tell((s.nap?'เจ้าตื่นและลุกจากม้านั่ง':'เจ้าลุกจากม้านั่ง')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')};
  const sitTick=now=>{const s=L.sit;if(!s)return;if(!MW.inMw){L.sit=null;return}if(S.x!==s.x||S.y!==s.y)return sitEnd(1);
+  if(s.home){if(s.nap&&s.bed&&get('ene')>=1000){s.nap=false;MW.tell('เจ้าหลับเต็มอิ่มแล้ว ตื่นขึ้นมา ยังนอนอยู่บนเตียง ความสดชื่น 100 เปอร์เซ็นต์ เลือก ลุกจากเตียง ในเมนูห้อง')}return}
   if(s.nap&&(get('ene')>=950||now-s.t0>NAPMAX)){s.nap=false;MW.tell('เจ้าตื่นจากการงีบ ยังนั่งอยู่บนม้านั่ง ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')}};
  function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ฟังร่างกาย '+statusLine(),a:'st'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
  function lapPt(){lapInfo()}

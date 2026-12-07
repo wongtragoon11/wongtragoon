@@ -46,12 +46,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   jd:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนงานส่งของที่ทำสำเร็จ'},
   jc:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนลูกค้าที่คิดเงินให้'},
   jl:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนขยะที่เก็บ'},
-  earn:{t:'int',min:0,max:1e12,d:()=>0,n:'เงินที่หาได้จากการทำงานทั้งหมด (บาท)'}};
+  earn:{t:'int',min:0,max:1e12,d:()=>0,n:'เงินที่หาได้จากการทำงานทั้งหมด (บาท)'},
+  /* รอบ 211 คอนโดรื่นรมย์ เรสซิเดนซ์ (homeSystem.js): เซฟเดิมได้ค่าเริ่มต้น 0 = ยังไม่ได้เช่า ตู้เย็นว่าง */
+  hmT:{t:'int',min:0,max:2,d:()=>0,n:'ชนิดห้องเช่าในคอนโด (0 ไม่ได้เช่า 1 สตูดิโอ 2 หนึ่งห้องนอน)'},
+  hmN:{t:'int',min:0,max:9999,d:()=>0,n:'เลขห้องคอนโด'},
+  hmD:{t:'int',min:0,max:99999,d:()=>0,n:'วันสุดท้ายของสัญญาเช่า (นับวันตามเวลาไทย)'},
+  hmP:{t:'int',min:0,max:99999,d:()=>0,n:'วันที่ซื้อสิทธิ์ใช้สระว่ายน้ำและห้องฟิตเนส'},
+  fr:{t:'bag',e:1,d:()=>({}),n:'ของในตู้เย็นห้องคอนโด'}};
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};
  /* ค่าเสียของช่องตัวเลข: ติดลบหรือเกินเพดาน ใช้ขอบที่ใกล้ที่สุด ไม่ใช่ตัวเลขใช้ค่าเริ่มต้น / เวลาเสียใช้เวลาตอนนี้ */
- const fixv=(k,v)=>{const s=SCH[k];if(s.t==='bag')return bagFix(v);if(s.t==='int'&&!s.fd&&typeof v==='number'&&Number.isFinite(v))return Math.max(s.min,Math.min(s.max,Math.round(v)));return s.d()};
+ const fixv=(k,v)=>{const s=SCH[k];if(s.t==='bag')return s.e&&!isObj(v)?{}:bagFix(v);/* รอบ 211: ตู้เย็นที่เสียทั้งก้อนเป็นตู้ว่าง ไม่ใส่โทรศัพท์และกระเป๋าสตางค์ */if(s.t==='int'&&!s.fd&&typeof v==='number'&&Number.isFinite(v))return Math.max(s.min,Math.min(s.max,Math.round(v)));return s.d()};
  const auditO=(o,fix)=>{if(!isObj(o))return KS.length;let b=0;KS.forEach(k=>{if(!okv(k,o[k])){b++;if(fix)o[k]=fixv(k,o[k])}});if(fix&&o.first>o.last)o.first=o.last;return b+(o.first>o.last?1:0)};
  const ST={SCH,KS,okv,n:0,rej:0,rb:0};
  ST.has=()=>isObj(S.mw);
@@ -83,6 +89,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(JSON.stringify(bagFix({}))==='{}'&&JSON.stringify(bagFix(7))===JSON.stringify(BAG0()),'ตัวซ่อมกระเป๋าเติมของให้กระเป๋าที่ว่างเอง หรือไม่คืนของตั้งต้นให้ก้อนที่เสียทั้งก้อน');
   T(okv('cash',0)&&okv('cash',CASH0)&&okv('cash',3e9)&&!okv('cash',-1)&&!okv('cash',0.5),'ตัวตรวจเงินสดผิด (ตัวเลขเกินสองพันล้านต้องผ่าน)');
   {const o=def();delete o.cash;delete o.bag;T(auditO(o,false)===2,'เซฟรอบ 206 ที่ไม่มีเงินสดและกระเป๋าไม่ถูกนับ');auditO(o,true);T(o.cash===CASH0&&JSON.stringify(o.bag)===JSON.stringify(BAG0()),'เซฟรอบ 206 ไม่ได้ของตั้งต้น')}
+  {const o=def();o.fr=7;auditO(o,true);const q=def();delete q.hmT;delete q.fr;T(JSON.stringify(o.fr)==='{}'&&auditO(q,false)===2&&okv('fr',{water:2})&&!okv('hmT',3),'ตัวซ่อมช่องคอนโดของรอบ 211 ผิด')}
   return F};
  MW.reg('state',{ST,sNow,tick:()=>{ST.mig()},
   dgh:is=>{try{ST.selfT().forEach(w=>is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: '+w));if(KS.some(k=>!SCH[k].n||typeof SCH[k].d!=='function'||!okv(k,SCH[k].d())))is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: สคีมาไม่ครบ')}catch(e){is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});

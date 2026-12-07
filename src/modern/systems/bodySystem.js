@@ -74,7 +74,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CLOSERS=['inv','map','help','skills','equip','whoOn','npcrank','msgset','prstat','fr196'];/* คำสั่งที่ตัวรับปุ่มของเกมปิดเมนูที่เปิดอยู่ให้ก่อนทำคำสั่ง */
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ
     รอบ 209: คำสั่งของโลกผู้ฝึกตนที่ปิด ไม่พูดอะไรเลย (ผู้บงการสั่ง) เว้นกรณีเดียว: ปุ่มนั้นเพิ่งปิดเมนูที่เปิดค้างอยู่ ต้องบอกว่า ปิดเมนู ไม่อย่างนั้นคนที่ใช้ตัวอ่านหน้าจอจะไม่รู้ว่าเมนูปิดไปแล้ว */
- const hwKey=a=>{let w='';try{w=hw();if(!w)return false;const k=KC[a];if(k==='ok')return false;BS.n++;BS.last=a;
+ const hwKey=a=>{let w='';try{w=hw();if(!w)return false;{const HM=MW.sys.home;if(w==='mw'&&HM&&HM.key&&HM.key(a))return true}/* รอบ 211: อยู่ในคอนโด ลูกศรและ Enter เปิดเมนูในอาคาร */const k=KC[a];if(k==='ok')return false;BS.n++;BS.last=a;
    if(k&&RT[k]){BS.route++;RT[k](w);return true}
    if(k==='mwx'&&w==='mw'&&MWR[a]){BS.route++;MWR[a]();return true}
    if(!k)BS.unk++;BS.mute++;
@@ -89,7 +89,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
   if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
   if(j&&j.k)add('ดูงานที่ทำอยู่',()=>J9.jobMenu(),'mwjob');
-  if(L9&&L9.L.sit)add('ลุกจากม้านั่ง',()=>L9.sitEnd(1),'mwsit');
+  if(L9&&L9.L.sit)add(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง',()=>L9.sitEnd(1),'mwsit');
+  {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())add('เมนูใน'+HM.CN,()=>HM.bMenu(),'mwcondo',1)}/* รอบ 211 */
   if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);
   /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
   const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};

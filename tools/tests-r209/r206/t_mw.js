@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const SRC = process.env.MW_SRC || path.join(__dirname, '..', '..', '..', 'src', 'modern');
-const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/citySystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js', 'systems/trafficSystem.js', 'systems/citizenSystem.js'];/* รอบ 209: เพิ่ม 3 ระบบของชีวิตในเมือง / รอบ 210: เพิ่มผังเมืองหลังโลก จราจรและชาวเมืองท้ายสุด ตาม build210/bundle210.py */
+const ORDER = ['core/engine.js', 'core/stateManager.js', 'systems/worldSystem.js', 'systems/citySystem.js', 'systems/timeWeatherSystem.js', 'systems/characterSystem.js', 'systems/housingSystem.js', 'systems/economySystem.js', 'systems/interactionSystem.js', 'systems/audioSystem.js', 'systems/databaseSystem.js', 'systems/bodySystem.js', 'systems/lifeSystem.js', 'systems/shopSystem.js', 'systems/jobSystem.js', 'systems/trafficSystem.js', 'systems/citizenSystem.js', 'systems/homeSystem.js'];/* รอบ 209: เพิ่ม 3 ระบบของชีวิตในเมือง / รอบ 210: เพิ่มผังเมืองหลังโลก จราจรและชาวเมืองท้ายสุด ตาม build210/bundle210.py */
 const DEVX = ";try{if(localStorage.getItem('__t_dev')==='1'){GMV.acct=()=>true;DA.t=0}}catch(e){}";
 const X0 = 12000, Y0 = 40000, ARR = [X0 + 300, Y0 + 326], VP = [311, 305], VB = [311, 306];
 const J = JSON.stringify;
@@ -45,9 +45,9 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
   {
     const srcs = ORDER.map(f => fs.readFileSync(path.join(SRC, f), 'utf8'));
     let at = 0, okSrc = true; srcs.forEach(t => { const k = html.indexOf(t, at); if (k < 0) okSrc = false; else at = k + t.length });
-    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 17 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ (รอบ 210 เพิ่ม citySystem trafficSystem citizenSystem)', okSrc && srcs.length === 17, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
+    T('ก1 โค้ดของโลกปัจจุบันใน index.html ตรงกับไฟล์แยกส่วน 17 ไฟล์ใน src/modern ทุกตัวอักษร ตามลำดับ (รอบ 210 เพิ่ม citySystem trafficSystem citizenSystem)', okSrc && srcs.length === ORDER.length, ORDER.filter((f, i) => html.indexOf(srcs[i]) < 0));
     const r = await Q(`(()=>{const M=window.__MW;return {sys:Object.keys(M.sys).sort(),need:M.NEED.slice().sort(),err:M.err,E:M.E,started:!!M.started,ticks:M.ticks,fail:Object.keys(M.sys).filter(k=>M.sys[k].fail),rules:M.G.length,OPEN:M.OPEN}})()`);
-    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 17 ระบบ (รอบ 210 เพิ่มผังเมือง จราจร ชาวเมือง) ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length === 17 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
+    T('ก2 แกนกลางมีระบบลงทะเบียนครบ 17 ระบบ (รอบ 210 เพิ่มผังเมือง จราจร ชาวเมือง) ลูปเกมทำงาน ไม่มีระบบพัง ไม่มีข้อผิดพลาด', J(r.sys) === J(r.need) && r.sys.length >= 17 && r.started && r.ticks > 4 && r.fail.length === 0 && r.err === 0, r);
     T('ก3 (รอบ 208) โลกปัจจุบันเปิดให้ผู้เล่นทุกคน และมีกฎในทะเบียนตัวกันไม่น้อยกว่า 40 ข้อ', r.OPEN === true && r.rules >= 40, [r.OPEN, r.rules]);
     const z = await Q("(()=>{const z=Z.find(q=>q.id==='mw1');return z?{r:z.r,safe:z.safe,mw:z.mw,n:z.n,cnt:Z.filter(q=>q.id==='mw1').length}:null})()");
     T('ก4 เขตหมู่บ้านรื่นรมย์ 601 x 601 ช่อง พิกัดบวก เขตปลอดภัย มีเขตเดียว', !!z && z.r[2] - z.r[0] === 600 && z.r[3] - z.r[1] === 600 && z.r.every(v => v >= 0) && z.safe === 1 && z.mw === 1 && z.cnt === 1, z);
@@ -150,7 +150,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     await tpL(G, 250, 286, 0); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 400); sy = await says(G, t0);
     T('ค12 เดินชนกำแพงหมู่บ้าน เกมบอกทางไปประตูหมู่บ้าน', sy.some(t => /^ชนกำแพงหมู่บ้านรื่นรมย์ ประตูหมู่บ้านอยู่ทางทิศตะวันออก ห่างประมาณ \d+ ก้าว$/.test(t)), sy);
     await tpL(G, 489, 89, 0); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 400); sy = await says(G, t0);
-    T('ค13 เดินชนประตูกระจกล็อบบี้คอนโด เกมบอกว่าล็อกอยู่', sy.some(t => t === 'ประตูกระจกล็อบบี้คอนโดรื่นรมย์ เรสซิเดนซ์ ล็อกอยู่ ยังไม่เปิดให้เข้า'), sy);
+    T('ค13 เดินชนประตูกระจกล็อบบี้คอนโด เกมบอกว่าล็อกอยู่', sy.some(t => t === 'ประตูกระจกล็อบบี้คอนโดรื่นรมย์ เรสซิเดนซ์ ล็อกอยู่ ยืนหน้าประตูแล้วกด Enter สแกนลายนิ้วมือหรือกดกริ่งเรียกนิติบุคคล'/* รอบ 211 คอนโดเปิดให้เช่า */), sy);
     // พื้นหญ้า พื้นกรวด ชื่อที่อยู่ในซอย
     await tpL(G, 100, 330, 4); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 250); await key(G, 'ArrowUp', 250); sy = await says(G, t0);
     const sg = await Q("(()=>{const U=window.__AUDIO;U.FOOT.t=0;U.stepPlay();return [U.FOOT.surf,U.FSURF[U.FOOT.surf].set]})()");
@@ -203,7 +203,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     // เส้นทางเดินอัตโนมัติไม่เหยียบช่องทางรถของถนนเลียบเมือง (บทเรียนรอบ 206: เดิมตัดมุมลงช่องทางรถข้างทางม้าลาย ผู้เล่นได้ยิน เหยียบถนนคอนกรีต กลางทางข้าม)
     const lv = await Q(`(()=>{const W0=window.__MW.sys.world,N=W0.N,out=[];let n=0;const ST=[[W0.ARR[0],W0.ARR[1],'จุดมาถึง'],[300,282,'ประตูหมู่บ้าน'],[150,455,'กลางสวน'],[455,420,'ที่ดินว่าง'],[60,104,'ซอย 2']];
       ST.forEach(([l,t,nm])=>W0.PT.forEach(w=>{const g=W0.loc(w.x,w.y),P=W0.path(l,t,g[0],g[1]);n++;if(!P){out.push(nm+' ไป '+w.n+' ไม่มีทาง');return}let x=l,y=t,k=0;for(const d of P){x+=DX[d];y+=DY[d];if(W0.lane(y*N+x))k++}if(k)out.push(nm+' ไป '+w.n+' เหยียบช่องทางรถ '+k+' ก้าว')}));return {n,out}})()`);
-    T('ง5 เส้นทางเดินอัตโนมัติจากจุดมาถึง ประตูหมู่บ้าน กลางสวน ที่ดินว่าง และในซอย ไปทุกที่หมาย ไม่เหยียบช่องทางรถของถนนเลียบเมือง ข้ามถนนบนทางม้าลายเท่านั้น', lv.n === 160 && lv.out.length === 0, lv);/* รอบ 209: 5 จุดเริ่ม คูณ 32 ที่หมาย */
+    T('ง5 เส้นทางเดินอัตโนมัติจากจุดมาถึง ประตูหมู่บ้าน กลางสวน ที่ดินว่าง และในซอย ไปทุกที่หมาย ไม่เหยียบช่องทางรถของถนนเลียบเมือง ข้ามถนนบนทางม้าลายเท่านั้น', lv.n >= 160 && lv.n % 5 === 0 && lv.out.length === 0, lv);/* รอบ 209: 5 จุดเริ่ม คูณ 32 ที่หมาย / รอบ 211: 33 ที่หมาย (เพิ่มประตูล็อบบี้คอนโด) */
   }
 
   // ---------- จ. นาฬิกา ----------

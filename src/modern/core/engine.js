@@ -11,9 +11,9 @@
    รอบ 209: ชีวิตในเมือง ระบบที่ 12 ถึง 14 (life ชีวิตประจำวันและร่างกาย shop ร้านสะดวกซื้อ job งานในเมือง) เลขรุ่นของบล็อกเป็น 209
    รอบ 210 ส่วนที่ 1 ก: โลกปัจจุบันเป็นเมืองใหญ่ กรุงเทพมหานคร (เปลี่ยนชื่อ) เสียงรถดังขึ้น ข่าวและคู่มือของรอบ เลขรุ่นของบล็อกเป็น 210 ===== */
 try{(()=>{
- const NEED=['engine','state','world','city','time','char','house','econ','act','audio','db','body','life','shop','job','traffic','citizen'];
- const TH={engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',city:'ผังเมือง',traffic:'จราจร',citizen:'ชาวเมือง',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์',life:'ชีวิตประจำวันและร่างกาย',shop:'ร้านสะดวกซื้อ',job:'งานในเมือง'};
- const MW=window.__MW={v:210,ph:2,OPEN:true,/* รอบ 208: ผู้บงการสั่ง 6 ธ.ค. 2569 เปิดโลกปัจจุบันให้ผู้เล่นทุกคนเข้าได้ */sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
+ const NEED=['engine','state','world','city','time','char','house','econ','act','audio','db','body','life','shop','job','traffic','citizen','home'];/* รอบ 211: ระบบคอนโดและห้องของเจ้า (homeSystem.js) ต่อท้าย */
+ const TH={engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',city:'ผังเมือง',traffic:'จราจร',citizen:'ชาวเมือง',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์',life:'ชีวิตประจำวันและร่างกาย',shop:'ร้านสะดวกซื้อ',job:'งานในเมือง',home:'คอนโดและห้องของเจ้า'};
+ const MW=window.__MW={v:211,ph:2,OPEN:true,/* รอบ 208: ผู้บงการสั่ง 6 ธ.ค. 2569 เปิดโลกปัจจุบันให้ผู้เล่นทุกคนเข้าได้ */sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
  const LT={};
  /* ฟ้องข้อผิดพลาดพร้อมชื่อระบบ บันทึกบั๊กไม่ถี่กว่าเรื่องละ 30 วินาที */
  MW.er=(s,w,e)=>{try{const k=String(s)+'|'+String(w),m=String((e&&e.message)||e||'');MW.err++;MW.E[s]=(MW.E[s]||0)+1;MW.last=(TH[s]||s)+': '+w+' '+m;const n=Date.now();if(n-(LT[k]||0)>30000){LT[k]=n;try{bugLog('รอบ 206','โลกปัจจุบัน ระบบ'+(TH[s]||s)+' '+w+' '+m)}catch(x){}}}catch(x){}};
