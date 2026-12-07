@@ -121,6 +121,26 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ลูปเสียงเครื่องปรับอากาศ ดังเฉพาะตอนอยู่ในร้านสะดวกซื้อ (ชั้นเสียง mwst) เริ่มเมื่อไฟล์ถอดรหัสเสร็จแล้วเท่านั้น (ยังไม่เสร็จขอถอดด่วนแล้วลองใหม่รอบถัดไป 0.3 วินาที) */
  const stAmb=now=>{try{if(now-(F9.T||0)<300)return;F9.T=now;if(typeof HOOK.bedSet!=='function')return;const SH=MW.sys.shop,inS=!!(MW.inMw&&SH&&SH.inStore&&SH.inStore()&&ambOn&&!document.hidden);
    if(inS){const U=AU();if(!U||!U.KN||!U.KN.buf.r_mwac_1){if(U&&U.knWant&&!F9.amb)U.knWant('r_mwac_1',1);if(!F9.amb)return}HOOK.bedSet('mwst','r_mwac_1',GRP9.mwac[2]*(U&&U.med?U.med():1),0,20000,1,.5);if(!F9.amb){F9.amb=1;F9.ambN++}}else if(F9.amb){HOOK.bedSet('mwst',null,0);F9.amb=0}}catch(e){F9.err++;MW.er('audio','ลูปเสียงในร้าน',e)}};
+ /* ---------- รอบ 210: เสียงชีวิตในร้านสะดวกซื้อ (ผู้บงการสั่ง 7 ธ.ค. 2569 08:48 เข้าร้านแล้วต้องเหมือนร้านจริง) ลูกค้าคนอื่นจ่ายเงินที่เคาน์เตอร์ เดินเข้าออกร้าน หยิบของจากชั้นและตู้แช่ ใช้เตาอุ่น
+    ใช้เฉพาะเสียงบันทึกจริงชุดร้านของรอบ 209 ไม่สังเคราะห์ ดังตามตำแหน่งจริงในร้าน เบากว่าเสียงที่ผู้เล่นทำเอง (คูณ 0.6) ผู้เล่นยืนใกล้เคาน์เตอร์ (กำลังซื้อหรือทำงานแคชเชียร์) ไม่มีลูกค้าคนอื่นจ่ายเงินแทรก ---------- */
+ const SL={n:0,ev:0,miss:0,skip:0,next:0,q:[],last:'',err:0};
+ const SLG=['mwput','mwbeep','mwrcpt','mwbag','mwsdoor','mwchime','mwpickp','mwpickb','mwmicro'];
+ const SLW=[['pay',4],['door',2],['pick',3],['micro',1]];
+ const slRnd=(a,b)=>a+Math.random()*(b-a);
+ const slPlay=e=>{try{const W0=MW.sys.world;const ok=!!HOOK.sndAt(e.k,W0.X0+e.x,W0.Y0+e.y,60,GRP9[e.k][2]*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
+ const slIn=()=>{try{const SH=MW.sys.shop,W0=MW.sys.world;return !!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO)}catch(e){return false}};
+ const stLife=now=>{try{if(!slIn()){SL.q.length=0;SL.next=0;return}
+   while(SL.q.length&&SL.q[0].t<=now)slPlay(SL.q.shift());
+   if(!SL.next){SL.next=now+slRnd(3000,7000);return}
+   if(now<SL.next||SL.q.length)return;SL.next=now+slRnd(6000,15000);
+   const W0=MW.sys.world,O=W0.STO,C=O.cnt,lx=S.x-W0.X0,ly=S.y-W0.Y0;let r=Math.random()*SLW.reduce((a,w)=>a+w[1],0),kind='pay';for(const w of SLW){if((r-=w[1])<0){kind=w[0];break}}
+   if(kind==='pay'&&lx>=C[0]-4&&lx<=C[2]+4&&ly>=C[1]-4&&ly<=C[3]+4){SL.skip++;return}
+   const Q=[],at=(dt,k,x,y)=>Q.push({t:now+dt,k,x,y});SL.n++;
+   if(kind==='pay'){const x=slRnd(C[0]+1,C[2]-1),y=C[1];let t=0;at(t,'mwput',x,y);const nb=2+Math.floor(Math.random()*3);for(let i=0;i<nb;i++){t+=slRnd(700,1200);at(t,'mwbeep',x,y)}t+=slRnd(1500,2500);at(t,'mwrcpt',x,y);t+=slRnd(800,1400);at(t,'mwbag',x,y)}
+   else if(kind==='door'){const x=slRnd(O.door[0],O.door[2]),y=O.door[1];at(0,'mwsdoor',x,y);at(250,'mwchime',x,y+1)}
+   else if(kind==='pick'){if(Math.random()<.4){at(0,'mwpickb',O.cool[0],slRnd(O.cool[1],O.cool[3]))}else{const h=O.sh[Math.floor(Math.random()*O.sh.length)];at(0,'mwpickp',slRnd(h[0],h[2]),h[1])}}
+   else{at(0,'mwmicro',O.hot[0],slRnd(O.hot[1],O.hot[3]))}
+   Q.sort((a,b)=>a.t-b.t);SL.q.push(...Q)}catch(e){SL.err++;SL.q.length=0;MW.er('audio','เสียงชีวิตในร้าน',e)}};
  const xing=ph=>{if(ph===0){want(1);play('r_mwgate_1',{g:.8,bus:'sfx',att:.005,rel:.08})}else play('r_mwgate_2',{g:.75,bus:'sfx',att:.005,rel:.06,at:.9})};
  /* เสียงประตูมิติกลับหมู่บ้านดังเป็นระยะ จากตำแหน่งของประตู ได้ยินในระยะ 45 ก้าว */
  let bT=0;
@@ -252,13 +272,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fsurfOk=()=>{const U=AU();return !!U&&!!U.FSURF&&!!AS.fsg&&Object.keys(FS).every(k=>{const P=U.FSURF[k],q=AS.fsg[k];return !!P&&!!q&&P.set===FS[k]&&P.set===q.set&&P.r===q.r&&P.g===q.g&&P.r===1&&P.g>0&&P.g<=1})};
  MW.reg('audio',{FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
   GRP9,FILES9,PLA9,PLR9,F9,FXU,fx,fxAt,stAmb,used9,fsNew,FSNEW,CTX9,ctx9,ctxFiles,want9,setsRdy,
-  NCAR,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
+  NCAR,SL,SLG,stLife,slIn,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
   VMAX,RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
   init:()=>{fsNew();snap();reg();labels();MW.scnPlay=scnPlay},
   start:()=>{fsNew();snap();reg();labels();setTimeout(()=>{reg();labels()},3000)},
   enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;want(1);scnSet();VV.T=0},
   leave:()=>{bT=0;AS.scn='';try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwrd',null,0);HOOK.bedSet('mwst',null,0)}}catch(e){}HUM.on=0;HUM.g=0;F9.amb=0;vehStopAll(.3)},
-  tick:now=>{beacon(now);vehTick(now);hum(now);stAmb(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw){scnSet();want9()}}},
+  tick:now=>{beacon(now);vehTick(now);hum(now);stAmb(now);stLife(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw){scnSet();want9()}}},
   dgh:is=>{try{own().forEach(w=>is.push('โลกปัจจุบัน เสียง: '+w));const nu=used();if(nu.length)is.push('โลกปัจจุบัน เสียง: ไฟล์ที่ไม่มีที่ใช้ '+nu.join(' '))}catch(e){is.push('โลกปัจจุบัน เสียง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'audio'},o||{}));
  R('au_files','ไฟล์เสียงของโลกปัจจุบันทุกไฟล์ ฝังในชุดเสียงหลัก มีที่มาและป้ายรอบ 206 หรือรอบ 207 ครบ',()=>{const U=AU();return !!U&&FILES.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 20[67]$/.test(String(U.KNBY[n]||'')))},null,{s:1});
@@ -292,6 +312,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_hum','ลูปเสียงจราจรดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศ',()=>(MW.inMw&&ambOn&&!document.hidden)||!HUM.on,()=>{try{HOOK.bedSet('mwrd',null,0)}catch(e){}HUM.on=0;HUM.g=0},{g:3000});
  R('au_veh','เสียงรถพร้อมกันไม่เกิน '+VMAX+' คัน ดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศและหน้าเกมเปิดอยู่ ทุกเสียงผูกกับรถที่ยังอยู่',()=>{if(VO.size>VMAX)return false;if(!VO.size)return true;if(!MW.inMw||!ambOn||document.hidden)return false;const T=MW.sys.traffic;if(!T||!T.V)return false;const ids=new Set(T.V.map(u=>u.id));let ok=true;VO.forEach((vo,id)=>{if(!ids.has(id)&&!vo.dead)ok=false});return ok},()=>{vehStopAll(.2)},{g:1500});
  R('au_files10','ไฟล์เสียงรถชุดใหม่ของรอบ 210 ฝังครบ มีที่มาและป้ายรอบ 210',()=>{const U=AU();return !!U&&FILES10.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 210$/.test(String(U.KNBY[n]||'')))},null,{s:1});
+ R('au_slife','เสียงชีวิตในร้านสะดวกซื้อดังเฉพาะตอนอยู่ในร้าน คิวเสียงไม่ค้างนอกร้าน',()=>slIn()||SL.q.length===0,()=>{SL.q.length=0;SL.next=0},{g:1500});
+ R('au_slg','ชุดเสียงชีวิตในร้านมีครบในตารางเสียงร้าน',()=>SLG.every(k=>Array.isArray(GRP9[k])&&GRP9[k][0]>0&&GRP9[k][2]>0),null,{s:1});
  R('au_used10','ไฟล์เสียงรถชุดใหม่ทุกไฟล์มีที่ใช้ในเกม',()=>used10().length===0,null,{s:1});
  R('au_vpri','ช่องเสียงรถเต็มแล้ว รถที่กำลังวิ่งเข้าหาในระยะ 30 ก้าวได้ช่องเสียงก่อนรถจอดเดินเบาที่ไกลกว่า',vPri,()=>{let vic=null,vd=-1;const T=MW.sys.traffic,m=new Map(((T&&T.near)?T.near(S.x,S.y,ROFF+5):[]).map(q=>[q.id,q]));VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const q=m.get(id),d=q?q.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});if(vic){vStop(vic[1],.3);VO.delete(vic[0])}VV.T=0},{g:2000});
  R('au_ftrdy','อยู่ในโลกปัจจุบันเกิน 5 วินาทีแล้ว ชุดเสียงเท้าของพื้นที่ยืนอยู่ถอดรหัสพร้อมเล่น (ไม่มีก้าวเงียบ)',()=>!MW.inMw||Date.now()-(AS.inT||0)<5000||ftRdy(),()=>{want(1)},{g:5000});
