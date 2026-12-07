@@ -30,10 +30,9 @@ const J = JSON.stringify;
   T('3 ปุ่ม 2 เกียร์ลงจาก 1 เป็นเกียร์ว่างแล้วถอยหลัง ปุ่ม 1 เกียร์ขึ้นถึง 4 ไม่เกิน', J(g2) === J([0, -1, -1, 0, 4]), g2);
   const h = await A.ev(`(()=>{const b=${BK};window.__SL.length=0;b.act(4);b.B.g=0;b.key('fwd');return {sl:window.__SL.slice(),mv:b.B.mv,rev:b.B.rev,horn:b.B.horn}})()`);
   T('4 ปุ่ม 4 บีบแตร เกียร์ว่างกดลูกศรขึ้นเป็นเร่งเครื่อง (แตรเล็ก ไม่มีเสียงรถวิ่งผ่าน) รถไม่วิ่ง', h.sl.includes('r_mwbkhorn_1') && !h.sl.includes('r_mwmoto_1') && h.mv === 0 && h.rev >= 1 && h.horn >= 1, h);
-  await A.ev(`(()=>{const b=${BK};window.__SL.length=0;b.B.t=1;b.act(3);b.act(3);return 1})()`); await sleep(1300);
-  await A.ev(`(()=>{const b=${BK};b.B.g=0;b.key('fwd');b.act(4);b.B.t=2;b.act(3);b.act(3);return 1})()`); await sleep(600);
-  const v3 = await A.ev(`(()=>{const b=${BK};b.act(4);const s=window.__SL.slice();b.B.t=0;return {s,bad:window.__MW.run('all').map(r=>r.id).filter(i=>/^bk_/.test(i))}})()`);
-  T('4ข รถให้เลือก 3 คัน เสียงต่างกัน: สองจังหวะ สตาร์ท เดินเบา รอบสูง แตรเล็ก บิ๊กไบค์เดินเบา แตรรถใหญ่ ไฟล์มีที่มาครบ', ['r_mwtwost_1', 'bed:r_mwtwoid_1', 'bed:r_mwtwomv_1', 'bed:r_mwtworv_1', 'r_mwbkhorn_2', 'bed:r_mwbigid_1', 'r_mwthorn_1'].every(x => v3.s.includes(x)) && v3.bad.length === 0, v3);
+  const v3 = []; for (const i of [1, 2]) { await A.ev(`(()=>{const b=${BK};window.__SL.length=0;if(b.B.eng)b.act(3);b.B.t=${i};b.act(3);b.B.g=0;b.key('fwd');b.act(4);return 1})()`); await sleep(i === 1 ? 4000 : 900); v3.push(await A.ev(`(()=>{const b=${BK};return {s:window.__SL.slice(),n:b.EV.v&&b.EV.v.n,bad:window.__MW.run('all').map(r=>r.id).filter(i=>/^bk_/.test(i))}})()`)) }
+  await A.ev(`(${BK}.B.t=0,1)`);
+  T('4ข รถให้เลือก 3 คัน เสียงต่างกัน: สองจังหวะ สตาร์ท เสียงเครื่องของคันนั้น แตรเล็ก บิ๊กไบค์ เสียงเครื่องของคันนั้น แตรรถใหญ่ ไฟล์มีที่มาครบ (รอบ 214: เสียงเครื่องตัวเดียวต่อคัน แทนชั้นเสียงเดินเบา วิ่ง รอบสูง)', v3[0].s.includes('r_mwtwost_1') && v3[0].s.includes('r_mwbkhorn_2') && v3[0].n === 'r_mwtwoid_1' && v3[1].s.includes('r_mwthorn_1') && v3[1].n === 'r_mwbigid_1' && v3.every(x => x.bad.length === 0), v3);
   const a1 = await A.ev(`(()=>{const M=window.__MW;for(const r of [12,18,25])for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const g={x:S.x+d[0]*r,y:S.y+d[1]*r,n:'จุดทดสอบ'};if(M.blk(g.x,g.y,g.x,g.y))continue;const q=M.next({x:g.x,y:g.y});if(q){goal=g;walk=true;return {g:[g.x-S.x,g.y-S.y]}}}return null})()`);
   await sleep(800);
   const a2 = await A.ev(`({auto:${BK}.B.auto,walk,eng:${BK}.B.eng})`);
