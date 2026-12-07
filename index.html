@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1796628697032">
+<meta name="ipo-build" content="1796629119063">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -23255,7 +23255,8 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   B.auto=0;B.goal=null;if(g===0||(g<0)!==(B.g<0))B.mv=0;B.g=g;if(B.eng)bedOn();say(GN(g))};
  const horn=()=>{if(!B.has)return;pl(TY().hn,.85);mp('mwthorn');B.horn++};
  const rev=()=>{const T=TY(),now=Date.now(),d=T.R?900:700;B.rev++;B.rvU=now+d;bedOn();clearTimeout(B.rvT);B.rvT=setTimeout(()=>{try{bedOn()}catch(e){}},d+40);if(now-(B.rvS||0)>2500){B.rvS=now;say('บิดคันเร่ง เครื่องคำราม')}};
- const pick=()=>{if(!B.has||B.on){say(B.on?'ลงจากรถก่อนจึงเปลี่ยนรถได้':'ยังไม่มีรถ');return}try{menu('เลือกรถมอเตอร์ไซค์ของบริษัท',BT.map((b,i)=>({t:b.n+(i===B.t?' คันที่ใช้อยู่':''),i})),{mw:'bike',ent:x=>{if(!x||!Number.isInteger(x.i)||!BT[x.i])return;B.t=x.i;knw();mode='play';mn=null;say('เปลี่ยนเป็น'+BT[x.i].n+' จอดอยู่ข้างตัวเจ้า')}})}catch(e){bad('เมนูเลือกรถ',e)}};
+ const pick=()=>{if(!B.has){say('ยังไม่มีรถ ต้องรับงานส่งของที่ป้ายรับสมัครงานก่อน');return}if(B.on){say('ลงจากรถก่อนจึงเรียกหรือเปลี่ยนรถได้');return}if(indoor()){say('ออกไปข้างนอกก่อน รถเข้ามาในอาคารไม่ได้');return}
+  try{menu('เรียกรถมอเตอร์ไซค์ของบริษัท เลือกคัน',BT.map((b,i)=>({t:b.n+(i===B.t?' คันที่ใช้อยู่':''),i})),{mw:'bike',ent:x=>{if(!x||!Number.isInteger(x.i)||!BT[x.i])return;mode='play';mn=null;if(B.on||!B.has||indoor())return;B.t=x.i;knw();const sp=spot();B.x=sp[0];B.y=sp[1];B.call=(B.call|0)+1;say('บริษัทส่ง'+BT[x.i].n+'มาจอด'+(sp[2]<0?'ตรงที่เจ้ายืน':'ทางทิศ'+DIRN[sp[2]]+'ของเจ้า ห่าง 1 ก้าว ก้าวไปที่รถ')+' แล้วกด Enter ขึ้นรถ')}})}catch(e){bad('เมนูเรียกรถ',e)}};/* รอบ 213 ส่วนที่ 6 (14:32): เรียกรถมาจอดข้างตัวและเลือกคันได้ทุกที่นอกอาคาร ตอนเป็นไรเดอร์ เลิกงานแล้วปุ่มหายเอง */
  const thr=()=>{if(!B.on)return;if(!B.eng){say('เครื่องยังไม่ติด กด 3 สตาร์ทก่อน');return}if(B.g===0){rev();return}if(B.mv)return;B.mv=1;B.T=0;bedOn();say((B.g<0?'ถอยรถไปทางทิศ'+DIRN[(B.dir+4)%8]:'ออกรถไปทางทิศ'+DIRN[B.dir])+' '+GN(B.g))};
  const brake=q=>{const was=B.mv||B.auto;B.mv=0;B.auto=0;B.goal=null;B.w0=0;if(B.eng)bedOn();if(!q)say(was?'เบรก จอดรถแล้ว':'รถจอดอยู่')};
  const turn=d=>{B.dir=(B.dir+(d>0?2:6))%8;say('เลี้ยว'+(d>0?'ขวา':'ซ้าย')+' หันไปทางทิศ'+DIRN[B.dir])};
@@ -23267,7 +23268,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   if(a==='fwd'||a==='back'||a==='left'||a==='right'){if(B.auto){brake(1);say('ยกเลิกขับอัตโนมัติ จอดรถแล้ว');return true}if(a==='fwd')thr();else if(a==='back')brake();else turn(a==='right'?1:-1);return true}
   return false}catch(e){bad('ปุ่มบนรถ',e);return false}};
  const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4};
- const kd=e=>{try{if(!B.on||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;const n=DK[e.code];if(!n)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;e.preventDefault();e.stopImmediatePropagation();act(n)}catch(x){bad('ปุ่มตัวเลขบนรถ',x)}};
+ const kd=e=>{try{if(!B.has||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;const n=DK[e.code];if(!n)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(!B.on){if(indoor())return;e.preventDefault();e.stopImmediatePropagation();pick();return}e.preventDefault();e.stopImmediatePropagation();act(n)}catch(x){bad('ปุ่มตัวเลขบนรถ',x)}};
  /* ---------- วิ่งหนึ่งช่อง: ตรวจกริดของเขตก่อน แล้วใช้ move ของเกม (ชนคน ชนผนัง ประตูเขต) ห้ามขี่เข้าอาคาร ---------- */
  const step=f=>{const px=S.x,py=S.y,nx=px+DXF[f],ny=py+DYF[f];let mb='';try{mb=MW.blk?MW.blk(nx,ny,px,py):''}catch(e){mb=''}
   if(mb)return (typeof mb==='string'&&mb.length>1)?mb:'blk';
@@ -23305,8 +23306,8 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwmoto',0);add('เกียร์ขึ้น ตอนนี้'+GN(B.g)+' (ปุ่ม 1)',()=>gear(1),'mwmoto',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwmoto',0);
    add(B.mv||B.auto?'เบรก จอดรถ (ลูกศรลง)':B.g===0?'บิดเร่งเครื่อง (ลูกศรขึ้น)':'ออกรถ (ลูกศรขึ้น)',()=>{if(B.mv||B.auto)brake();else thr()},'mwmoto',0);
    add('เลี้ยวซ้าย (ลูกศรซ้าย)',()=>turn(-1),'mwmoto',0);add('เลี้ยวขวา (ลูกศรขวา)',()=>turn(1),'mwmoto',0);add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwthorn',0);add('ลงจากรถ (Enter)',()=>off(),'mwmoto',0);return}
-  if(dist()<=1){add('ขึ้นขี่'+TY().n,()=>mount(),'mwmoto',0);add('เปลี่ยนรถ ตอนนี้'+TY().n,()=>pick(),'mwmoto',0)}
-  else add('เดินไปที่รถมอเตอร์ไซค์ของบริษัท อยู่ทาง'+dirTxt(),()=>{goal={x:B.x,y:B.y,n:'รถมอเตอร์ไซค์ของบริษัท'};walk=true;say('เดินอัตโนมัติไปที่รถ กดปุ่มใดก็ได้เพื่อหยุด')},'mwmoto',0);
+  if(dist()<=1)add('ขึ้นขี่'+TY().n+' (Enter)',()=>mount(),'mwmoto',0);
+  add('เรียกรถมาจอดข้างตัว เลือกคัน ตอนนี้'+TY().n+' (เลข 1 ถึง 4)',()=>pick(),'mwmoto',0);
   add('คืนรถให้บริษัท',()=>{B.quit=1;ret()},'mwmoto',0)}catch(e){bad('เมนูรถ',e)}};
  /* ---------- ข่าวรอบ 213 (F5) ---------- */
  const H13='รอบ 213: เงินตั้งต้น 15,000 บาท เวลาในเกม 1 ชั่วโมงเท่ากับ 1 วัน และรถมอเตอร์ไซค์ไรเดอร์';
@@ -23316,7 +23317,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   'ไรเดอร์ส่งอาหารได้ยืมรถมอเตอร์ไซค์ของบริษัทฟรีระหว่างทำงาน มีให้เลือก 3 คัน รถสี่จังหวะ รถสองจังหวะ และบิ๊กไบค์ เสียงจริงต่างกันทุกคัน เลิกงานต้องคืนรถ',
   'ปุ่มขี่รถ: Enter ขึ้นรถยกขาตั้ง กดอีกครั้งลงจากรถ 3 สตาร์ทหรือดับเครื่อง 1 เกียร์ขึ้น 2 เกียร์ลงถึงเกียร์ว่างแล้วถอยหลัง 4 บีบแตร ลูกศรขึ้นออกรถ เกียร์ว่างคือบิดเร่งเครื่องเสียงดัง ลูกศรลงเบรก ซ้ายขวาเลี้ยว',
   'ขับอัตโนมัติ: ขี่อยู่แล้วกด N เลือกที่หมาย รถเข้าเกียร์เอง เร่งเอง รอรถผ่าน ข้ามถนนตามทาง แล้วจอดหน้าที่หมายเอง',
-  'กดปุ่มคุยเปิดเมนูรถ เปลี่ยนรถได้จากเมนูนี้ บนมือถือใช้เมนูนี้แทนปุ่มตัวเลข ถ้ารถจอดใกล้ประตูหรือจุดส่งของ ขึ้นรถจากเมนูรถ',
+  'เรียกรถ: ตอนเป็นไรเดอร์และยังไม่ได้ขี่ กดเลข 1 ถึง 4 หรือปุ่มเรียกรถในปุ่มตามสถานการณ์บนมือถือ เลือกคันแล้วรถมาจอดข้างตัว เลิกงานแล้วปุ่มเรียกรถหายเอง',
   'ประกาศโดย รักษ์ขนม'];
  const nPut13=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r211'))return 0;/* รอข่าวรอบ 206 ถึง 211 ลงครบตามลำดับก่อน ไม่เร่งลงข่าวรอบเก่า (ลำดับข่าวจะสลับ) */
   const mx=Math.max(0,...NEWS.map(n=>n&&Number.isFinite(n.id)?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r213');if(o){if(o.id<mx||NEWS.some(n=>n&&n!==o&&n.id===o.id)){o.id=mx+1;return 1}return 0}

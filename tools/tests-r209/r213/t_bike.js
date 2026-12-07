@@ -1,5 +1,5 @@
 // รอบ 213: รถมอเตอร์ไซค์ไรเดอร์ (ปุ่ม 1 2 3 4 Enter ลูกศร ขับอัตโนมัติ ไม่มีเสียงเท้าตอนขี่) และวันในเกม (ทดสอบเท่านั้น ไม่ได้ถูกโหลดโดยตัวเกม)
-// ใช้: node r213/t_bike.js ไฟล์เกม   ต้องได้ 9 ข้อ ใช้เวลาราว 2 นาที
+// ใช้: node r213/t_bike.js ไฟล์เกม   ต้องได้ 10 ข้อ ใช้เวลาราว 2 นาที
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const L = require('../r210/lib210');
 const J = JSON.stringify;
@@ -43,6 +43,8 @@ const J = JSON.stringify;
   T('6 เมนูรถในปุ่มคุย (มือถือ) มีสตาร์ท เกียร์ขึ้นลง แตร ลงจากรถ', ctx.length >= 8 && ctx.some(t => /เกียร์ขึ้น/.test(t)) && ctx.some(t => /บีบแตร/.test(t)) && ctx.some(t => /ลงจากรถ/.test(t)), ctx);
   const o1 = await A.ev(`(()=>{const b=${BK};b.key('enter');const r={on:b.B.on,eng:b.B.eng,bed:b.B.bed,ride:window.__MWRIDE()};b.ret();r.has=b.B.has;return r})()`);
   T('7 Enter ลงจากรถ ดับเครื่อง เสียงเครื่องหยุด เลิกงานคืนรถแล้วไม่มีรถ', o1.on === 0 && o1.eng === 0 && o1.bed === 0 && o1.ride === 0 && o1.has === 0, o1);
+  const c2 = await A.ev(`(()=>{const b=${BK};b.give();window.dispatchEvent(new KeyboardEvent('keydown',{code:'Digit1',bubbles:true}));const m1=mode==='menu'&&mn&&mn.mw==='bike'?mn.items.length:0;if(m1)mn.ent(mn.items[1]);const o=[];b.ctx((t)=>o.push(t));const r={m1,t:b.B.t,d:Math.max(Math.abs(S.x-b.B.x),Math.abs(S.y-b.B.y)),mode,call:b.B.call,ctx:o.some(t=>/^เรียกรถ/.test(t))};b.ret();r.has=b.B.has;r.ctx2=(()=>{const q=[];b.ctx(t=>q.push(t));return q.length})();return r})()`);
+  T('7ข ยังไม่ได้ขี่ กดเลข 1 เปิดเมนูเรียกรถ เลือกรถสองจังหวะแล้วรถมาจอดติดตัว มีปุ่มเรียกรถ เลิกงานแล้วปุ่มหาย', c2.m1 === 3 && c2.t === 1 && c2.d <= 1 && c2.mode === 'play' && c2.call >= 1 && c2.ctx && c2.has === 0 && c2.ctx2 === 0, c2);
   await sleep(4500);
   const fin = await A.ev(`({bad:window.__MW.run('all').map(r=>r.id),err:${BK}.B.err})`);
   const all = await L.heard(A, m0), bs = L.badSpeech(all.say), c = await chk(), er = A.errs();
