@@ -71,11 +71,11 @@ def loop(name, code, p, a, lo, hi, cf=0.6):
     x = load(code, p); y, n, rho = loop_xf(x, a, lo, hi, cf)
     put(name, padded(y), code, p, 'ลูปจากวินาที %.2f ยาว %.3f วินาที เฟดไขว้ %.2f วินาทีภายในไฟล์เดียวกัน' % (a, n / SR, cf), loop_n=n)
 Y = 'YT'
-# รถสองจังหวะ: ต้นฉบับ Freesound 732881 Snowmobile with swans โดย SoundsLikeYukon (เครื่องยนต์ 2 จังหวะ 2 สูบ) และ 560872 Snowmobiles 2.wav โดย craig5595 (สตาร์ท)
-shot('r_mwtwost_1', Y, 'apps/client/public/sfx/cars/start-two-b1.mp3', maxd=3.6, fo=300)
-loop('r_mwtwoid_1', Y, 'apps/client/public/sfx/cars/engines/two-b-off-ex-2.mp3', 0.0, 0.75, 0.95, 0.15)
-loop('r_mwtwomv_1', Y, 'apps/client/public/sfx/cars/engines/two-b-on-ex-3.mp3', 0.0, 0.55, 0.7, 0.1)
-loop('r_mwtworv_1', Y, 'apps/client/public/sfx/cars/engines/two-b-on-ex-5.mp3', 0.0, 0.38, 0.48, 0.08)
+# รถสองจังหวะ (แก้ 14:27 ผู้บงการบอกเสียงเหมือนรถวิ่งผ่าน: ชุดเดิมตัดจากสโนว์โมบิลที่วิ่งผ่าน เปลี่ยนเป็นเครื่องที่ติดอยู่กับที่): เดินเบาและวิ่ง Freesound 726286 Skidoo Skandik engine โดย SoundsLikeYukon / รอบสูง 554894 Snomobile Brapp 1 โดย IMikey18 (เร่งอยู่กับที่) / สตาร์ท 560871 Snowmobiles 3.wav โดย craig5595 (สตาร์ทแล้วเครื่องติด)
+shot('r_mwtwost_1', Y, 'apps/client/public/sfx/cars/start-two-a1.mp3', maxd=3.6, fo=300)
+loop('r_mwtwoid_1', Y, 'apps/client/public/sfx/cars/engines/two-a-off-ex-3.mp3', 0.0, 0.75, 0.95, 0.15)
+loop('r_mwtwomv_1', Y, 'apps/client/public/sfx/cars/engines/two-a-on-ex-3.mp3', 0.0, 0.38, 0.48, 0.08)
+loop('r_mwtworv_1', Y, 'apps/client/public/sfx/cars/engines/two-c-on-ex-4.mp3', 0.0, 0.38, 0.48, 0.08)
 # บิ๊กไบค์: ต้นฉบับ Freesound 166101 Harley idle revs (ฮาร์เลย์เดวิดสันเดินเบาและเร่ง)
 loop('r_mwbigid_1', 'SP', 'assets/audio/motorcycle_idle.ogg', 0.3, 6.0, 9.0, 0.6)
 # แตรเล็ก: ต้นฉบับ Freesound 94868 small horn.wav โดย tm1000

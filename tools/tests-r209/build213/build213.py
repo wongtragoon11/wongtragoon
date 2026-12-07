@@ -22,6 +22,27 @@ NEWN = sorted(ENT)
 if len(NEWN) != 7: raise SystemExit('หยุด: เสียงรถต้องมี 7 ไฟล์')
 for x in NEWN:
     if x not in CRED or not re.fullmatch(r'r_mw[a-z]+_[1-9]', x) or not CRED[x].endswith(' รอบ 213') or re.search(r'undefined|NaN|null|บัตร', CRED[x]): raise SystemExit('หยุด: ชื่อหรือที่มาของเสียงผิด ' + x)
+PRE = [x for x in NEWN if ('"%s":' % x) in out]
+if PRE and len(PRE) != len(NEWN): raise SystemExit('หยุด: เสียงรถมีอยู่แล้วบางไฟล์')
+if PRE:  # รอบ 213 ส่วนที่ 5: ไฟล์ชื่อเดิมอยู่ในเกมแล้ว เปลี่ยนเนื้อเสียงและที่มา จำนวนไฟล์เท่าเดิม
+    for x in NEWN:
+        pat = re.compile(re.escape(json.dumps(x, ensure_ascii=False)) + r':"(?:[^"\\]|\\.)*"')
+        if len(pat.findall(out)) != 1: raise SystemExit('หยุด: ที่มาของเสียงเดิมไม่พบหนึ่งที่ ' + x)
+        out = pat.sub(lambda m, x=x: json.dumps(x, ensure_ascii=False) + ':' + json.dumps(CRED[x], ensure_ascii=False), out, count=1)
+    tag = '<script type="application/json" id="sfxpack">'
+    if out.count(tag) != 1: raise SystemExit('หยุด: ไม่พบชุดเสียงหลัก')
+    i2 = out.index(tag) + len(tag); j2 = out.index('</script>', i2); body = out[i2:j2]; P0 = json.loads(body)
+    def ent2(x):
+        e = {'b': ENT[x]['b'], 'd': float(ENT[x]['d'])}
+        if 'l' in ENT[x]: e['l'] = ENT[x]['l']
+        return e
+    for x in NEWN:
+        k = '"%s": {' % x
+        if body.count(k) != 1: raise SystemExit('หยุด: ชุดเสียงเดิมไม่พบหนึ่งที่ ' + x)
+        a3 = body.index(k) + len(k) - 1; b3 = body.index('}', a3) + 1; body = body[:a3] + json.dumps(ent2(x)) + body[b3:]
+    Q1 = json.loads(body)
+    if len(Q1) != len(P0) or any(Q1[x]['b'] != ENT[x]['b'] for x in NEWN) or any(Q1[x] != P0[x] for x in P0 if x not in NEWN): raise SystemExit('หยุด: ชุดเสียงหลักหลังเปลี่ยนไม่ตรง')
+    out = out[:i2] + body + out[j2:]
 if all(('"%s":' % x) not in out for x in NEWN):
     if out.count('const KNBY={') != 1: raise SystemExit('หยุด: ไม่พบ KNBY หนึ่งที่')
     out = out.replace('const KNBY={', 'const KNBY={' + ''.join(json.dumps(x, ensure_ascii=False) + ':' + json.dumps(CRED[x], ensure_ascii=False) + ',' for x in NEWN), 1)
