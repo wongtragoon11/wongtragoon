@@ -139,6 +139,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const todOf=()=>{try{const T0=MW.sys.time,p=T0.parts(),h=p.h;if(T0.rushOf(p))return 'rush';if(h>=0&&h<5)return 'late';if(h>=22||h<6)return 'night';if(h>=17)return 'eve';return 'day'}catch(e){return 'day'}};
  /* ---------- เสียงของรถหนึ่งคัน: ต้นเสียง ตัวกรองความทึบ ความดัง ซ้ายขวา ต่อเข้าชั้นเสียงบรรยากาศของเกม (ปิดด้วย F3 ได้ ไม่หรี่ตอนเปิดเมนู) ---------- */
  const fileOk=n=>{try{const U=AU();return !!(U&&U.KN&&U.KN.url&&U.KN.url[n])}catch(e){return false}};
+ const bufOk=n=>{try{const E=HOOK.eng2;return !!(E&&typeof E.buf==='function'&&E.buf(n))}catch(e){return false}};
  const vStart=(name,o)=>{try{const E=HOOK.eng2;if(!E||typeof E.c!=='function')return null;const c=E.c();if(!c)return null;const b=E.buf(name);if(!b){E.want(name);VV.miss++;return null}
    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),p=c.createStereoPanner?c.createStereoPanner():null;s.buffer=b;
    if(o.loop){s.loop=true;const lr=E.lp(name);if(lr&&lr[1]>lr[0]&&lr[1]<=b.duration){s.loopStart=lr[0];s.loopEnd=lr[1]}}
@@ -186,17 +187,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุด (ถือช่องมาแล้วอย่างน้อย 1 วินาที)
       เสียงเดินเบาแย่งกันเองเมื่อคันใหม่ใกล้กว่าเกิน 10 ก้าว (ถือช่องมาแล้วอย่างน้อย 2 วินาที) เสียงของรถที่กำลังวิ่งไม่ถูกแย่ง */
    C.sort((a,b)=>a.lp-b.lp||a.q.d-b.q.d);
-   for(const c of C){const q=c.q;
+   for(const c of C){const q=c.q;const nm=KF[c.w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0);if(!nm||!fileOk(nm))continue;
+    if(!bufOk(nm)){try{HOOK.eng2.want(nm)}catch(e){}VV.miss++;continue}/* ไฟล์ยังถอดรหัสไม่เสร็จ: ขอถอดแล้วข้าม ไม่แย่งช่องของใคร (ข้อตรวจ V210-3) */
     if(VO.size>=VMAX){let vic=null,vd=-1;VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
-     if(!vic)break;const age=Date.now()-vic[1].t;if(c.lp?(vd<=q.d+10||age<2000):age<1000)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
-    const nm=KF[c.w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0);if(!nm||!fileOk(nm))continue;
+     if(!vic||vd<=q.d)continue;/* แย่งได้เฉพาะเสียงเดินเบาของรถที่ไกลกว่าคันใหม่ รถที่จอดรอใกล้ตัวไม่ถูกแย่ง (ข้อตรวจ V210-3) */
+     const age=Date.now()-vic[1].t;if(c.lp?(vd<=q.d+10||age<2000):age<1000)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
     const vo=vStart(nm,{k:c.w[0],id:q.id,off:c.w[1],loop:c.w[0]==='idle'||c.w[0]==='mid'});if(!vo)continue;VO.set(q.id,vo);
     const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g,p.pan,p.lp)}
    VV.on=VO.size}catch(e){VV.err++;MW.er('audio','เสียงรถ',e)}};
  /* ตัวตรวจลำดับช่องเสียง: ช่องเต็ม มีรถวิ่งที่ต้องการเสียงในระยะ 30 ก้าวแต่ไม่ได้ช่อง ขณะเสียงเดินเบาที่ไกลกว่าถือช่องเกิน 1.5 วินาที = ผิด */
  const vPri=()=>{try{if(!MW.inMw||!ambOn||VO.size<VMAX)return true;const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return true;const L=T.near(S.x,S.y,ROFF+5),m=new Map(L.map(q=>[q.id,q]));let fi=-1;
    VO.forEach((vo,id)=>{if((vo.k==='idle'||vo.k==='mid')&&Date.now()-vo.t>1500){const q=m.get(id);fi=Math.max(fi,q?q.d:1e9)}});if(fi<0)return true;
-   return !L.some(q=>q.d<=30&&q.d<fi&&!VO.has(q.id)&&(k=>!!k&&k!=='idle'&&k!=='mid')(kindOf(q,null)[0]))}catch(e){return true}};
+   return !L.some(q=>{if(!(q.d<=30&&q.d<fi)||VO.has(q.id))return false;const k=kindOf(q,null)[0];if(!k||k==='idle'||k==='mid')return false;const nm=KF[k](Number(String(q.id).replace(/\D/g,'').slice(-6))||0);return !!nm&&fileOk(nm)&&bufOk(nm)})}catch(e){return true}};
  const vehList=()=>{const o=[];VO.forEach((vo,id)=>o.push({id,f:vo.name,k:vo.k,g:vo.gv||0}));return o};
  /* เสียงบ้าน: ประตูรถและล็อกรถที่ประตูรั้ว ประตูมุ้งลวดที่หน้าตัวบ้าน ของบ้านที่อยู่ห่าง 10 ถึง 40 ก้าว */
  const houseAt=(ev)=>{const W0=MW.sys.world;if(!W0)return null;const lx=S.x-W0.X0,ly=S.y-W0.Y0,L=[];

@@ -52,7 +52,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pickT=(cls,u)=>{let tw=0;TK.forEach(k=>{tw+=VT[k].w[cls]});let r=u*tw;for(const k of TK){r-=VT[k].w[cls];if(r<0)return k}return 'car'};
  /* แผนการเดินทาง: ทางผ่าน / กลับบ้าน (เลี้ยวซ้ายเข้าประตูหมู่บ้าน ขึ้นเหนือ เลี้ยวเข้าซอย จอดหน้าบ้าน) / ออกจากบ้าน (ออกปากซอย ลงใต้ ออกประตูหมู่บ้าน เลี้ยวซ้ายเข้าถนนเลียบเมือง) */
  const planThru=ln=>[{ln,at:'exit'}];
- const planHome=h=>{const RG=CY().RG,j=RG.SOIJ[h.soi-1],t=h.side==='w'?j.wi:j.ei;return[{ln:'mE0',at:'turn',s:RG.GATE.in.sTurn,to:'vN',sIn:RG.GATE.in.sIn,conf:RG.GATE.conf.concat([RG.GATE.in.box])},{ln:'vN',at:'turn',s:t.sTurn,to:t.to,sIn:t.sIn,cross:t.cross,gw:t.gw},{ln:t.to,at:'park',s:h.s}]};
+ const planHome=h=>{const RG=CY().RG,j=RG.SOIJ[h.soi-1],t=h.side==='w'?j.wi:j.ei;return[{ln:'mE0',at:'turn',s:RG.GATE.in.sTurn,to:'vN',sIn:RG.GATE.in.sIn,conf:RG.GATE.conf.concat([RG.GATE.in.box])},{ln:'vN',at:'turn',s:t.sTurn,to:t.to,sIn:t.sIn,cross:t.cross,gw:t.gw,box:t.box},{ln:t.to,at:'park',s:h.s}]};
  const planOut=h=>{const RG=CY().RG,j=RG.SOIJ[h.soi-1],o=h.side==='w'?j.wo:j.eo;return[{ln:o.ln,at:'junc',j:o},{ln:'vS',at:'gate'},{ln:'mE0',at:'exit'}]};
  const vNew=(st,t,ln,s,v,mode,plan,id)=>{const P=VT[t];const C=CY();const iid=id||('x'+(++st.idn));return{id:iid,idn:(Number(String(iid).replace(/\D/g,'').slice(-9))||0),t,P,ln,s,v:v||0,a:0,st:'cruise',why:'',v0f:.9+.2*(C.h32(C.GEN,'vf',id||st.idn)/U32),mode,plan,pi:0,j:'',jT:0,stopT:0,born:st.simT,yd:{},hornN:0,hornT:-1e9,warnT:-1e9,lcT:-1e9,ox:0,oy:0,oT:0,x:0,y:0,hx:0,hy:0,gone:0,parkT:0,saidY:{}}};
  /* ---------- ตำแหน่งคนบนถนน (ผู้เล่น และผู้เล่นออนไลน์ในเขต) พิกัดในเขต ---------- */
@@ -73,7 +73,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const laneOf=id=>CY().RG.lane[id];
  const v0Of=(u,L,simT)=>{let b=L.cls==='main'?vMain(simT):L.cls==='sec'?VSEC:VSOI;if(u.P.snd==='moto')b=Math.min(b*1.08,60/3.6);return b*u.v0f};
  const etaTo=(st,ln,sCp,win)=>{let best=Infinity;const A=st.by[ln]||[];for(const w of A){if(w.s>sCp+.5){if(w.s-w.P.len-1<sCp)return 0;continue}/* ตัวรถยังคร่อมจุดตัดอยู่ = ทางยังไม่ว่าง */if(w.s>sCp-(win||120)){const d=sCp-w.s;const t=w.v>.3?d/w.v:(d<6?1.5:Infinity);if(t<best)best=t}}return best};
- const goIn=(st,ln,u)=>(st.by[ln]||[]).some(w=>w!==u&&w.j==='go'),waitIn=(st,ln,u)=>(st.by[ln]||[]).some(w=>w!==u&&w.j==='w2');
+ /* ตัวรถทับจุด sp ของช่องทาง: ช่วงเดียวกันทุกที่ (ตัวชน occ ตัวจำลอง ตัวตรวจ tf_ped ตัวถอยรถ) ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร คนที่อยู่หลังท้ายรถไม่นับว่าทับ (ข้อตรวจ V210-3) */
+ const onBody=(u,sp)=>sp>u.s-u.P.len-.4&&sp<u.s+.4;
+ const goIn=(st,ln,u)=>(st.by[ln]||[]).some(w=>w!==u&&w.j==='go'),waitIn=(st,ln,u)=>(st.by[ln]||[]).some(w=>w!==u&&w.j==='w2'&&w.jw!=='ped');/* ให้ฝั่งตรงข้ามไปก่อนเฉพาะเมื่อคันนั้นรอช่องว่างของรถ ไม่ใช่รอคน (ข้อตรวจ V210-3 ข้อ 10) */
  const spaceOk=(st,ln,s,P)=>{const A=st.by[ln]||[];for(const w of A){if(w.s>s-P.len-2.5&&w.s-w.P.len<s+P.s0+1)return false}return true};
  const pedS=(L,p)=>CY().RG.sAt(L,p.l,p.t);
  const ev=(st,kind,u)=>{if(!st.live)return;placeOne(u);st.ev.push({t:Date.now(),kind,id:u.id,type:u.t,x:u.x,y:u.y});if(st.ev.length>40)st.ev.splice(0,st.ev.length-40)};
@@ -89,7 +91,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!ok||keep.some(x=>x.ln===q.ln)){keep.push(q);return}const u=vNew(st,q.t,q.ln,0,0,q.mode,q.plan,q.id);if(q.home!==undefined)u.home=q.home;u.v=Math.min(v0Of(u,L,st.simT),lv?Math.max(0,lv.v):99);st.V.push(u);TF.born++;if(q.mode==='home')TF.inN++;(st.by[q.ln]=st.by[q.ln]||[]).push(u)});st.pend=keep.slice(-12)};
  const index=st=>{const by={};for(const u of st.V){(by[u.ln]=by[u.ln]||[]).push(u)}Object.keys(by).forEach(k=>by[k].sort((a,b)=>b.s-a.s));st.by=by};
  /* ---------- ค่าเร่งของหนึ่งคัน (ค่าต่ำสุดของทุกข้อจำกัด) ---------- */
- const accel=(st,u,L,lead,peds)=>{const P=u.P,v=u.v;let v0=v0Of(u,L,st.simT),why='',a,hold=0,em=null;const step=u.plan[u.pi]||{};
+ const accel=(st,u,L,lead,peds)=>{const P=u.P,v=u.v;let v0=v0Of(u,L,st.simT),why='',a,hold=0,em=null,hp=null;const step=u.plan[u.pi]||{};
   /* ใกล้จุดเลี้ยว ชะลอเป็นความเร็วเลี้ยว */
   if((step.at==='turn')&&step.s-u.s<25&&step.s-u.s>-1)v0=Math.min(v0,VTURN+Math.max(0,step.s-u.s)/25*(v0-VTURN));
   if(step.at==='junc'||step.at==='gate'){if(u.j==='creep')v0=Math.min(v0,VCREEP)}
@@ -98,7 +100,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const lim=(gap,w)=>{const b=idm(P,v,v0,gap,v);if(b<a){a=b;why=w}};
   /* คนบนถนนในแถบของช่องทางนี้ (กันชนต้องห่างตัวคนอย่างน้อย 0.5 เมตร) */
   for(const p of peds){if(!CY().RG.inB(L.band,p.l,p.t))continue;const sp=pedS(L,p);
-   if(sp>=u.s-P.len-.6&&sp<=u.s+.8){hold=1;why='ped';em=em||p;continue}
+   if(onBody(u,sp)){hold=1;why='ped';hp=hp||p;continue}/* คนที่ตัวรถทับ (ใช้ถอยรถ) แยกจากคนข้างหน้า (ข้อตรวจ V210-3 ข้อ 8) */
    if(sp>u.s&&sp-u.s<90){const gap=sp-.8-u.s;const b=idm(P,v,v0,gap,v);if(b<a){a=b;why='ped';em=p}}}
   /* ทางม้าลาย (ถนนเลียบเมือง): คนอยู่บนผิวถนนฝั่งนี้ = หยุดถ้าหยุดทัน / คนยืนรอ = บางคันจอดให้ (ตัดสินครั้งเดียวต่อคันต่อการรอ) */
   if(L.cls==='main'){for(const x of L.xw){const d=x.s-u.s;if(d<-.5||d>70)continue;const z=st.z[x.id+L.carr];if(!z)continue;let stop=0;
@@ -114,22 +116,28 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(step.at==='gate'){const G=CY().RG.GATE.out,sL=u.j==='creep'||u.j==='w2'||u.j==='go'?G.s2:G.s1,d=sL-u.s;if(u.j!=='go'&&d<60)lim(Math.max(.1,d)+P.s0-.1,jwhy)}
   if(step.at==='turn'&&u.j==='w1'){const d=step.s-u.s;if(d>-1)lim(Math.max(.1,d)+P.s0-.1,jwhy)}
   if(step.at==='park'){const d=step.s-u.s;lim(Math.max(.1,d)+P.s0-.1,'park')}
-  if(a<-P.bmax)a=-P.bmax;return{a,why,hold,em}};
+  if(a<-P.bmax)a=-P.bmax;return{a,why,hold,em:hold?hp:em}};
  /* ---------- ปากซอยและประตูหมู่บ้าน: ตัดสินใจไปเมื่อปลอดภัย (ล็อกการตัดสินใจ) ---------- */
+ /* คนที่ขวางทางของรถคันนี้: 0 = ไม่มี / 1 = มี / 2 = มีผู้เล่นคนนี้อยู่ด้วย (รถจอดรอผู้เล่นเอง ข้อตรวจ V210-3) */
+ const pedBlk=(peds,f)=>{let r=0;for(const p of peds){if(f(p)){if(p.me)return 2;r=1}}return r};
  const juncCheck=(st,u,L,peds)=>{const step=u.plan[u.pi];if(!step)return;const RG=CY().RG,P=u.P,now=st.simT;
   const thr=()=>now-u.jT>25000?2.5:4;
+  const nearIn=(ln,s0,back)=>{const Lt=laneOf(ln);return p=>{if(!Lt||!RG.inB(Lt.band,p.l,p.t))return false;const q=RG.sAt(Lt,p.l,p.t);return q<s0+8&&q>s0-back}};
+  const blk=(b,me)=>{u.jbT=now;u.jw=b;u.jwMe=me?1:0};
   if(step.at==='junc'){const J=step.j,sL=L.len-.3;if(u.j==='go')return;if(u.s>=sL-1.2&&u.v<.4){if(!u.j){u.j='w2';u.jT=now}}
-   if(u.j==='w2'&&now-u.jT>=500){const t=thr();const pb=peds.some(p=>RG.inB(laneOf(J.to).band,p.l,p.t)&&Math.abs(RG.sAt(laneOf(J.to),p.l,p.t)-J.sIn)<8);let ok=!pb&&!(J.gw||[]).some(l=>goIn(st,l,u))&&!(J.yw||[]).some(l=>waitIn(st,l,u))&&J.cross.every(c=>etaTo(st,c.ln,c.s)>=t)&&etaTo(st,J.merge.ln,J.merge.s)>=t&&spaceOk(st,J.to,J.sIn,P);
-    if(ok){u.j='go';u.jw=''}else{u.jbT=now;u.jw=pb?'ped':'veh'}}}
-  else if(step.at==='gate'){const G=RG.GATE.out;if(u.j==='go')return;const onDrv=peds.some(p=>RG.GATE.conf.some(b=>RG.inB(b,p.l,p.t)));
+   if(u.j==='w2'&&now-u.jT>=500){const t=thr(),fi=nearIn(J.to,J.sIn,8);const pb=pedBlk(peds,p=>fi(p)||(!!J.box&&RG.inB(J.box,p.l,p.t)));
+    const ok=!pb&&!(J.gw||[]).some(l=>goIn(st,l,u))&&!(J.yw||[]).some(l=>waitIn(st,l,u))&&J.cross.every(c=>etaTo(st,c.ln,c.s)>=t)&&etaTo(st,J.merge.ln,J.merge.s)>=t&&spaceOk(st,J.to,J.sIn,P);
+    if(ok){u.j='go';u.jw='';u.jwMe=0}else blk(pb?'ped':'veh',pb===2)}}
+  else if(step.at==='gate'){const G=RG.GATE.out;if(u.j==='go')return;const fi=nearIn(G.to,G.sIn,8);const pd=pedBlk(peds,p=>RG.GATE.conf.some(b=>RG.inB(b,p.l,p.t))||RG.inB(G.box,p.l,p.t)||fi(p));/* ทางเท้าหน้าประตู ทางม้าลายกลาง ทางที่ตัวรถกวาดเข้า mE0 และคนบน mE0 ที่จุดเข้า */
    if(!u.j&&u.s>=G.s1-1.2&&u.v<.4){u.j='w1';u.jT=now}
-   if(u.j==='w1'){if(onDrv){u.jbT=now;u.jw='ped'}else if(now-u.jT>=500){u.j='creep';u.jw=''}}
+   if(u.j==='w1'){if(pd)blk('ped',pd===2);else if(now-u.jT>=500){u.j='creep';u.jw='';u.jwMe=0}}
    if(u.j==='creep'&&u.s>=G.s2-1.2&&u.v<.4){u.j='w2';u.jT2=now}
-   if(u.j==='w2'){if(onDrv){u.jbT=now;u.jw='ped'}else if(now-(u.jT2||now)>=500){const t=thr(),fol=followerAt(st,G.to,G.sIn);const ok=etaTo(st,G.to,G.sIn)>=t&&spaceOk(st,G.to,G.sIn,P)&&(!fol||idm(fol.P,fol.v,v0Of(fol,laneOf(G.to),now),G.sIn-P.len-fol.s,fol.v-2)>=-4);if(ok){u.j='go';u.jw=''}else{u.jbT=now;u.jw='veh'}}}}
-  else if(step.at==='turn'){/* จุดเลี้ยวเข้า: พื้นที่ขัดแย้งหน้าประตูหมู่บ้านมีคน หรือเลี้ยวขวาตัดหน้ารถสวน ต้องรอ */const blockDrv=!!step.conf&&peds.some(p=>step.conf.some(b=>RG.inB(b,p.l,p.t))),blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<thr())||(step.gw||[]).some(l=>goIn(st,l,u));
-   const Lt=laneOf(step.to),blockP=blockDrv||(!!Lt&&peds.some(p=>{if(!RG.inB(Lt.band,p.l,p.t))return false;const q=RG.sAt(Lt,p.l,p.t);return q<step.sIn+8&&q>step.sIn-P.len-2}));/* มีคนที่ต้นช่องทางที่จะเลี้ยวเข้า ต้องรอ ไม่เลี้ยวทับคน */
-   const blockIn=!spaceOk(st,step.to,step.sIn,P);if(u.j==='w1'){if(!blockP&&!blockX&&!blockIn&&now-u.jT>=500){u.j='';u.jw=''}}else if(step.s-u.s<12&&(blockP||blockX||blockIn)){u.j='w1';u.jT=now}
-   if(u.j==='w1'&&(blockP||blockX||blockIn)){u.jbT=now;u.jw=blockP?'ped':'veh'}}};
+   if(u.j==='w2'){if(pd)blk('ped',pd===2);else if(now-(u.jT2||now)>=500){const t=thr(),fol=followerAt(st,G.to,G.sIn);const ok=etaTo(st,G.to,G.sIn)>=t&&spaceOk(st,G.to,G.sIn,P)&&(!fol||idm(fol.P,fol.v,v0Of(fol,laneOf(G.to),now),G.sIn-P.len-fol.s,fol.v-2)>=-4);if(ok){u.j='go';u.jw='';u.jwMe=0}else blk('veh',0)}}}
+  else if(step.at==='turn'){/* จุดเลี้ยวเข้า: คนในพื้นที่ขัดแย้งหน้าประตู ในทางที่ตัวรถกวาด หรือที่ต้นช่องทางที่จะเข้า / เลี้ยวขวาตัดหน้ารถสวน / ช่องทางที่จะเข้าไม่ว่าง ต้องรอ */
+   const pd=pedBlk(peds,p=>(!!step.conf&&step.conf.some(b=>RG.inB(b,p.l,p.t)))||(!!step.box&&RG.inB(step.box,p.l,p.t))||nearIn(step.to,step.sIn,P.len+2)(p));
+   const blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<thr())||(step.gw||[]).some(l=>goIn(st,l,u)),blockIn=!spaceOk(st,step.to,step.sIn,P);
+   if(u.j==='w1'){if(!pd&&!blockX&&!blockIn&&now-u.jT>=500){u.j='';u.jw='';u.jwMe=0}}else if(step.s-u.s<12&&(pd||blockX||blockIn)){u.j='w1';u.jT=now}
+   if(u.j==='w1'&&(pd||blockX||blockIn))blk(pd?'ped':'veh',pd===2)}};
  const followerAt=(st,ln,s)=>{let f=null;for(const w of st.by[ln]||[]){if(w.s<=s&&(!f||w.s>f.s))f=w}return f};
  /* ---------- เปลี่ยนช่อง (MOBIL ถนนเลียบเมือง) ---------- */
  const tryLC=(st,u,L)=>{if(L.cls!=='main'||!L.pair||u.mode!=='thru'||u.v<1||st.simT-u.lcT<4000)return;if(L.xw.some(x=>x.s-u.s>-6&&x.s-u.s<25&&(st.z[x.id+L.carr]||{}).on))return;
@@ -151,7 +159,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* กันชนคน: ห้ามผ่านจุดหยุดหน้าคน (เบรกปกติไม่ทัน = หยุดฉุกเฉิน) */
    if(r.why==='ped'&&r.em){const sp=pedS(L,r.em),lim=sp-.8-.1;if(u.s+ds>lim){ds=Math.max(0,lim-u.s);nv=0;if(v>2){TF.emergN++;if(r.em.me)emerg(st,u,v,r.em)}}}
    if(r.em&&r.em.me&&a<-4&&v>3)hardBrake(st,u,v,r.em);
-   u.s+=ds;u.v=nv;u.a=a;u.why=nv<.3?(r.why||u.why):'';u.st=nv<.3?'stopped':(a<-1?'brake':'cruise');u.pm=nv<.3&&u.why==='ped'&&!!(r.em&&r.em.me)?1:0;
+   u.s+=ds;u.v=nv;u.a=a;u.why=nv<.3?(r.why||u.why):'';u.st=nv<.3?'stopped':(a<-1?'brake':'cruise');u.pm=nv<.3&&u.why==='ped'&&(!!(r.em&&r.em.me)||(u.jw==='ped'&&!!u.jwMe))?1:0;
    if(nv<.3){if(!u.stopT)u.stopT=st.simT;if(u.pm)dangerHold(st,u)}else{if(u.stopT){u.ls=st.simT-u.stopT;u.goT=st.simT}u.stopT=0}
    if(u.oT>0)u.oT=Math.max(0,u.oT-dt);
    advance(st,u,L)}
@@ -188,21 +196,25 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  let sayT=0;
  /* ข้อความอัตโนมัติของจราจรทุกข้อความห่างกันอย่างน้อย 3 วินาที (กฎเหล็กข้อ 4 คำพูดไม่ทับกัน ข้อตรวจ V210-2 ข้อ 10) คำเตือนอันตรายในรอบลูปเดียวรวมเป็นข้อความเดียว */
  const tell=t=>{const now=Date.now();if(now-sayT<3000)return false;sayT=now;TF.sayN++;return MW.tell(t)};
- const yieldSay=u=>{if(u.saidY.y)return;if(tell(TX.yield(u.P.th)))u.saidY.y=1};
- const DQ={w:'',wT:0,b:[]};
- const dqBrake=(th,n)=>{const now=Date.now();DQ.b=DQ.b.filter(x=>now-x.t<3000&&x.th!==th);DQ.b.push({th,n,t:now});if(DQ.b.length>3)DQ.b.shift()};
- const dqFlush=()=>{const now=Date.now();const n0=DQ.b.length;DQ.b=DQ.b.filter(x=>now-x.t<3000);if(DQ.w&&now-DQ.wT>=3000)DQ.w='';TF.dangerDrop+=n0-DQ.b.length;if(!DQ.w&&!DQ.b.length)return;
-   if(tell(TX.danger(DQ.w,DQ.b.slice(-2)))){DQ.w='';DQ.b.length=0;TF.dangerN++}};
- const dqClear=()=>{DQ.w='';DQ.b.length=0};
+ /* คิวข้อความอัตโนมัติ: คำเตือนอันตรายมาก่อนข้อความจอดให้ข้ามเสมอ (ข้อตรวจ V210-3) คำเตือนรอได้ 6 วินาที เตือนเดินลงถนนทิ้งเมื่อผู้เล่นขึ้นจากผิวถนนแล้ว ข้อความจอดให้ข้ามรอได้ 4 วินาที จำว่าพูดแล้วเมื่อพูดได้จริง */
+ const DQ={w:'',wT:0,b:[],y:'',yT:0,yu:null};
+ const yieldSay=u=>{if(u.saidY.y)return;DQ.y=TX.yield(u.P.th);DQ.yT=Date.now();DQ.yu=u};
+ const dqBrake=(th,n)=>{const now=Date.now();DQ.b=DQ.b.filter(x=>now-x.t<6000&&x.th!==th);DQ.b.push({th,n,t:now});if(DQ.b.length>3)DQ.b.shift()};
+ const meOnRoad=()=>{try{const W0=Wd(),RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return false;return W0.tileL(me.l,me.t)===W0.T.ROAD&&RG.lanesAtL(me.l,me.t).some(id=>RG.lane[id].cls==='main')}catch(e){return false}};
+ const dqFlush=()=>{const now=Date.now();const n0=DQ.b.length;DQ.b=DQ.b.filter(x=>now-x.t<6000);TF.dangerDrop+=n0-DQ.b.length;if(DQ.w&&(now-DQ.wT>=6000||!meOnRoad()))DQ.w='';if(DQ.y&&now-DQ.yT>=4000){DQ.y='';DQ.yu=null}
+   if(!DQ.w&&!DQ.b.length&&!DQ.y)return;if(now-sayT<3000)return;
+   if(DQ.w||DQ.b.length){if(tell(TX.danger(DQ.w,DQ.b.slice(-2)))){DQ.w='';DQ.b.length=0;TF.dangerN++}return}
+   if(tell(DQ.y)){if(DQ.yu)DQ.yu.saidY.y=1;DQ.y='';DQ.yu=null}};
+ const dqClear=()=>{DQ.w='';DQ.b.length=0;DQ.y='';DQ.yu=null};
  const dirName=(dx,dy)=>{try{return Wd().dirTo(dx,dy)}catch(e){return ''}};
  const hardBrake=(st,u,v,p)=>{if(!st.live)return;if(st.simT-u.hornT>6000){u.hornT=st.simT;u.hornN++;TF.hornN++;TF.skidN++;ev(st,'skid',u);ev(st,'horn',u);
    let n=NaN;try{if(p){const L=laneOf(u.ln);n=Math.round(pedS(L,p)-u.s)}}catch(e){}if(!Number.isFinite(n))n=Math.round(Math.hypot(u.x-S.x,u.y-S.y));dqBrake(u.P.th,Math.max(1,n))}};/* ระยะ = หน้ารถถึงตัวผู้เล่นตามช่องทาง (ข้อตรวจ V210-2 ข้อ 25) */
  const emerg=(st,u,v,p)=>{hardBrake(st,u,v,p)};
- /* ถอยรถที่ตัวรถทับคน p ไปหลังคน 1 เมตร จอดนิ่ง ถ้าถอยแล้วหลุดต้นช่องทางหรือทับคันหลัง ลบคันนั้น */
- const pedOut=(st,u,p)=>{try{TF.pedOut++;const L=laneOf(u.ln);if(!L||!p){u.gone=1;return}const ns=pedS(L,p)-1;const A=st.by[u.ln]||[];let fo=null;for(const w of A){if(w!==u&&!w.gone&&w.s<=u.s&&(!fo||w.s>fo.s))fo=w}
+ /* ถอยรถที่ตัวรถทับคน p ไปไว้หลังคน จอดนิ่ง ถ้าถอยแล้วหลุดต้นช่องทางหรือทับคันหลัง ลบคันนั้น */
+ const pedOut=(st,u,p)=>{try{TF.pedOut++;const L=laneOf(u.ln);if(!L||!p){u.gone=1;return}const ns=pedS(L,p)-.45;/* ถอยเท่าที่จำเป็นให้พ้นช่วงทับ (คันหลังที่จอดชิดไม่ถูกลบเพราะถอยมากเกิน) */const A=st.by[u.ln]||[];let fo=null;for(const w of A){if(w!==u&&!w.gone&&w.s<=u.s&&(!fo||w.s>fo.s))fo=w}
    if(ns-u.P.len<0||(fo&&fo.s>ns-u.P.len-.5)){u.gone=1;return}u.s=Math.min(u.s,ns);u.v=0;u.a=0;u.st='stopped';u.why='ped';u.pm=p.me?1:0;if(!u.stopT)u.stopT=st.simT}catch(e){u.gone=1}};
  /* ทุกคันที่ตัวรถ (รวมส่วนท้ายหลังเลี้ยว) ทับคนในรายการ: ถอยหรือลบ (หลังอุ่นถนน และตัวซ่อม tf_ped) */
- const pedClear=(st,peds)=>{let n=0;try{const RG=CY().RG;index(st);for(const p of peds){RG.lanesAtL(p.l,p.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,p.l,p.t);(st.by[ln]||[]).forEach(u=>{if(!u.gone&&sp>u.s-u.P.len-.3&&sp<u.s+.5){pedOut(st,u,p);n++}})});
+ const pedClear=(st,peds)=>{let n=0;try{const RG=CY().RG;index(st);for(const p of peds){RG.lanesAtL(p.l,p.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,p.l,p.t);(st.by[ln]||[]).forEach(u=>{if(!u.gone&&onBody(u,sp)){pedOut(st,u,p);n++}})});
    for(const u of st.V){if(!u.gone&&u.tl&&tailHit(u,p.l,p.t)){u.gone=1;n++}}}keepIf(st.V,u=>!u.gone);index(st);place(st)}catch(e){TF.err++;MW.er('traffic','ถอยรถที่ทับคน',e)}return n};
  const dangerHold=(st,u)=>{if(!st.live)return;if(u.stopT&&st.simT-u.stopT>4000&&u.hornN<2&&st.simT-u.hornT>8000){u.hornT=st.simT;u.hornN++;TF.hornN++;ev(st,'horn',u)}};
  /* ผู้เล่นเดินลงผิวถนนนอกทางม้าลายขณะมีรถมาในระยะ 40 เมตร */
@@ -256,10 +268,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
  let lastL='',lastLT=0;
  /* กด T ซ้ำได้ข้อความเดิมภายใน 1.5 วินาที = ไม่พูดซ้ำ (ตัวกรองข้อความซ้ำของเกม) ข้อความเปลี่ยน = พูดทันที (ข้อตรวจ V210-2 ข้อ 9) */
- const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
+ const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
  /* ช่องนี้มีตัวรถอยู่หรือไม่ (ตัวชนของระบบแผนที่ถามทุกก้าว ข้อตรวจ V210-1 ข้อ 2): ผู้เล่นก้าวเข้าตัวรถไม่ได้ ทั้งรถจอดและรถกำลังวิ่งผ่าน
     ถือว่ารถกินทั้งแถบช่องทางตามขวาง และตามยาวตั้งแต่ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร */
- const occ=(x,y)=>{try{if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(sp>=u.s-u.P.len-.4&&sp<=u.s+.4)return u}}
+ const occ=(x,y)=>{try{if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp))return u}}
    for(const u of LS.V){if(u.tl&&tailHit(u,p[0],p[1]))return u}return null}catch(e){TF.err++;MW.er('traffic','ตรวจตัวรถในช่อง',e);return null}};
  /* รถจอดรอผู้เล่นอยู่ (ต่างฝ่ายต่างรอ) บอกให้ก้าวออกด้านข้างให้พ้นช่องทาง (ข้อตรวจ V210-2 ข้อ 8) */
  const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้เจ้าหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};
@@ -286,7 +298,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const laneBad=u=>{const L=laneOf(u.ln);return !L||u.s<-1||u.s>L.len+1};
  const overlapList=()=>{const o=[];index(LS);Object.keys(LS.by).forEach(k=>{const A=LS.by[k];for(let j=1;j<A.length;j++){if(A[j-1].s-A[j-1].P.len-A[j].s<-.5)o.push(A[j])}});return o};
  /* รถทุกคันที่ตัวรถทับช่องที่ผู้เล่นยืน ทั้งรถวิ่งและรถจอด รวมส่วนท้ายหลังเลี้ยว (ข้อตรวจ V210-2 ข้อ 2 และ 7) */
- const pedHit=()=>{const o=[];try{const RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return o;RG.lanesAtL(me.l,me.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,me.l,me.t);(LS.by[ln]||[]).forEach(u=>{if(sp>u.s-u.P.len-.3&&sp<u.s+.5)o.push(u)})});LS.V.forEach(u=>{if(u.tl&&!o.includes(u)&&tailHit(u,me.l,me.t))o.push(u)})}catch(e){}return o};
+ const pedHit=()=>{const o=[];try{const RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return o;RG.lanesAtL(me.l,me.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,me.l,me.t);(LS.by[ln]||[]).forEach(u=>{if(onBody(u,sp))o.push(u)})});LS.V.forEach(u=>{if(u.tl&&!o.includes(u)&&tailHit(u,me.l,me.t))o.push(u)})}catch(e){}return o};
  /* จอดนิ่งเกิน 150 วินาทีโดยไม่มีเหตุ: ไม่นับไฟแดง แถวรถ รอคน ที่จอดหน้าบ้าน และรถที่ยังรอช่องว่างอยู่จริงที่ปากซอย ประตู หรือจุดเลี้ยว (ข้อตรวจ V210-2 ข้อ 3) */
  const stuck=()=>LS.V.filter(u=>u.stopT&&LS.simT-u.stopT>150000&&u.why!=='red'&&u.why!=='queue'&&u.why!=='ped'&&u.why!=='park'&&!(LS.simT-(u.jbT||-1e15)<3000));
  MW.reg('traffic',{VT,TK,HR,TF,TX,DT,CAP,
