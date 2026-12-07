@@ -18,7 +18,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   water:{n:'น้ำดื่ม 600 มิลลิลิตร',u:'ขวด',mx:20},milk:{n:'นมจืด 225 มิลลิลิตร',u:'กล่อง',mx:20},tea:{n:'ชาเขียว 500 มิลลิลิตร',u:'ขวด',mx:20},coffee:{n:'กาแฟกระป๋อง',u:'กระป๋อง',mx:20},
   ojuice:{n:'น้ำส้ม 350 มิลลิลิตร',u:'ขวด',mx:20},energy:{n:'เครื่องดื่มชูกำลัง',u:'ขวด',mx:20},rice:{n:'ข้าวกะเพราไก่ไข่ดาว อุ่นแล้ว',u:'กล่อง',mx:10},friedrice:{n:'ข้าวผัดหมู อุ่นแล้ว',u:'กล่อง',mx:10},
   noodle:{n:'บะหมี่ถ้วย ยังไม่ได้เติมน้ำร้อน',u:'ถ้วย',mx:20},noodleh:{n:'บะหมี่ถ้วย เติมน้ำร้อนแล้ว',u:'ถ้วย',mx:5},bread:{n:'ขนมปังไส้สังขยา',u:'ชิ้น',mx:20},chips:{n:'มันฝรั่งทอดกรอบ',u:'ซอง',mx:20},fruit:{n:'ฝรั่งตัดแต่งพร้อมทาน',u:'ถ้วย',mx:10}};
- const BAG0=()=>({phone:1,wallet:1}),CASH0=1000,IDRX=/^[a-z][a-z0-9_]{0,23}$/,BQ=9999,BN=64;
+ const BAG0=()=>({phone:1,wallet:1}),CASH0=15000,/* รอบ 213: ผู้บงการสั่ง 7 ธ.ค. 2569 12:25 เงินตั้งต้น 15,000 บาท (เดิม 1,000) */IDRX=/^[a-z][a-z0-9_]{0,23}$/,BQ=9999,BN=64;
  const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
  const bagOk=v=>isObj(v)&&Object.keys(v).length<=BN&&Object.keys(v).every(k=>IDRX.test(k)&&Number.isInteger(v[k])&&v[k]>=0&&v[k]<=(MWI[k]?MWI[k].mx:BQ));
  /* ซ่อมกระเป๋า: ไม่ใช่ก้อนข้อมูลเลย ใช้ของตั้งต้น / ก้อนข้อมูลที่ถูกบางส่วน เก็บทุกชนิดที่จำนวนเป็นตัวเลข ปัดให้อยู่ในช่วง ทิ้งเฉพาะรหัสเสียและจำนวนที่ไม่ใช่ตัวเลข (ไม่เติมของตั้งต้นให้กระเป๋าที่ผู้เล่นใช้ของหมดเอง) */
@@ -52,7 +52,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   hmN:{t:'int',min:0,max:9999,d:()=>0,n:'เลขห้องคอนโด'},
   hmD:{t:'int',min:0,max:99999,d:()=>0,n:'วันสุดท้ายของสัญญาเช่า (นับวันตามเวลาไทย)'},
   hmP:{t:'int',min:0,max:99999,d:()=>0,n:'วันที่ซื้อสิทธิ์ใช้สระว่ายน้ำและห้องฟิตเนส'},
-  fr:{t:'bag',e:1,d:()=>({}),n:'ของในตู้เย็นห้องคอนโด'}};
+  fr:{t:'bag',e:1,d:()=>({}),n:'ของในตู้เย็นห้องคอนโด'},
+  c15:{t:'int',min:0,max:1,d:()=>0,n:'ได้รับเงินตั้งต้นใหม่ 15,000 บาทแล้ว (รอบ 213 ครั้งเดียวต่อเซฟ)'}};
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};
@@ -87,12 +88,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const f=bagFix({phone:2.6,wallet:9,'Bad Key':1,junk:'x',newthing:7});T(JSON.stringify(f)===JSON.stringify({phone:3,wallet:3,newthing:7})&&bagOk(f),'ตัวซ่อมกระเป๋าผิด (ต้องเก็บของที่รหัสยังไม่รู้จัก ทิ้งเฉพาะรหัสเสีย)')}
   T(!Object.keys(MWI).some(k=>/card|บัตร/.test(k+MWI[k].n)),'มีบัตรในรายการของ (ผู้บงการห้ามมีระบบบัตรใดๆ)');
   T(JSON.stringify(bagFix({}))==='{}'&&JSON.stringify(bagFix(7))===JSON.stringify(BAG0()),'ตัวซ่อมกระเป๋าเติมของให้กระเป๋าที่ว่างเอง หรือไม่คืนของตั้งต้นให้ก้อนที่เสียทั้งก้อน');
+  T(CASH0===15000&&!!SCH.c15&&SCH.c15.d()===0,'เงินตั้งต้นของรอบ 213 ไม่ใช่ 15,000 บาท');
   T(okv('cash',0)&&okv('cash',CASH0)&&okv('cash',3e9)&&!okv('cash',-1)&&!okv('cash',0.5),'ตัวตรวจเงินสดผิด (ตัวเลขเกินสองพันล้านต้องผ่าน)');
   {const o=def();delete o.cash;delete o.bag;T(auditO(o,false)===2,'เซฟรอบ 206 ที่ไม่มีเงินสดและกระเป๋าไม่ถูกนับ');auditO(o,true);T(o.cash===CASH0&&JSON.stringify(o.bag)===JSON.stringify(BAG0()),'เซฟรอบ 206 ไม่ได้ของตั้งต้น')}
   {const o=def();o.fr=7;auditO(o,true);const q=def();delete q.hmT;delete q.fr;T(JSON.stringify(o.fr)==='{}'&&auditO(q,false)===2&&okv('fr',{water:2})&&!okv('hmT',3),'ตัวซ่อมช่องคอนโดของรอบ 211 ผิด')}
   return F};
- MW.reg('state',{ST,sNow,tick:()=>{ST.mig()},
+ /* รอบ 213 (ผู้บงการสั่ง 7 ธ.ค. 2569 12:25 "ตังค์ปรับขึ้นให้อยู่ในกระเป๋าทุกคนตอนเข้ามาในโลก 15,000 บาท"): คนมาใหม่ได้ 15,000 บาท (CASH0)
+    คนที่เคยมาแล้วเงินสดน้อยกว่า 15,000 บาท เติมให้เป็น 15,000 บาท ครั้งเดียวต่อเซฟ (ช่อง c15) เข้าออกโลกซ้ำไม่เติมอีก กันปั๊มเงิน คนที่มีมากกว่าอยู่แล้วไม่ลด */
+ const G15=15000;let g15T=0;
+ const g15=()=>{try{if(!ST.has()||S.mw.c15===1)return 0;const now=Date.now();if(now-g15T<5000)return 0;g15T=now;let up=0;const ok=ST.tx(d=>{if(!(d.cash>=G15)){d.cash=G15;up=1}d.c15=1},true);if(ok&&up&&MW.inMw)MW.tell('ได้รับเงินตั้งต้นใหม่ของโลกปัจจุบัน เงินสดในกระเป๋าตอนนี้ 15,000 บาท');return ok?1:0}catch(e){MW.er('state','เติมเงินตั้งต้น 15,000 บาท',e);return 0}};
+ MW.reg('state',{ST,sNow,G15,g15,tick:()=>{ST.mig();g15()},
   dgh:is=>{try{ST.selfT().forEach(w=>is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: '+w));if(KS.some(k=>!SCH[k].n||typeof SCH[k].d!=='function'||!okv(k,SCH[k].d())))is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: สคีมาไม่ครบ')}catch(e){is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
+ MW.rule('st_c15','ทุกเซฟที่เคยมาโลกปัจจุบันได้รับเงินตั้งต้นใหม่ 15,000 บาทแล้ว (ครั้งเดียว)',()=>!ST.has()||S.mw.c15===1,()=>{g15()},{sys:'state',g:15000});
  MW.rule('sv_obj','ข้อมูลโลกปัจจุบันในเซฟเป็นก้อนข้อมูลที่ถูกต้อง',()=>S.mw===undefined||ST.has(),()=>{ST.ensure()},{sys:'state'});
  KS.forEach(k=>MW.rule('sv_'+k,'ค่า '+SCH[k].n+' ในเซฟของโลกปัจจุบัน',()=>{if(!ST.has())return true;if(S.mw[k]===undefined)ST.mig();/* รอบ 207: ช่องที่ยังไม่มีในเซฟเดิม เติมค่าเริ่มต้น ไม่นับเป็นค่าเสีย */return okv(k,S.mw[k])},()=>{if(ST.has())S.mw[k]=fixv(k,S.mw[k])},{sys:'state'}));
  MW.rule('sv_order','เวลาที่มาครั้งแรกต้องไม่หลังเวลาที่มาครั้งล่าสุด',()=>!ST.has()||!(S.mw.first>S.mw.last),()=>{if(ST.has())S.mw.first=S.mw.last},{sys:'state'});

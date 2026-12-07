@@ -4,12 +4,12 @@
    ไฟถนนเปิด 18:00 ปิด 06:00 / ช่วงเวลาเร่งด่วน วันจันทร์ถึงศุกร์ 07:00 ถึง 08:59 และ 16:30 ถึง 19:29 (ตัวคิดของเฟส 1 ใช้ปรับความถี่ของเสียงรถ)
    อยากให้เวลาในเกมเดินเร็วกว่าจริง แก้ค่าคงที่ RATE ที่เดียว (1 = เท่าเวลาจริง) สภาพอากาศเริ่มในเฟส 3 ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
- const RATE=1,TZ=25200000,EPOCH=1798736400000;/* TZ = 7 ชั่วโมง / EPOCH ใช้เฉพาะตอน RATE ไม่เท่า 1 */
+ const RATE=24,TZ=25200000,EPOCH=1798736400000;/* รอบ 213: 1 ชั่วโมงจริง = 1 วันในเกม (ต้นชั่วโมงจริงคือเที่ยงคืนในเกม) วันที่และวันในสัปดาห์ยังเป็นวันจริง เช็คอินของโลกผู้ฝึกตนไม่เกี่ยว *//* TZ = 7 ชั่วโมง / EPOCH ใช้เฉพาะตอน RATE ไม่เท่า 1 */
  const DAYN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
  const MON=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
  const PH=[['ดึก',0,300],['รุ่งเช้า',300,420],['กลางวัน',420,1020],['เย็น',1020,1140],['ค่ำ',1140,1380],['ดึก',1380,1440]];/* ชื่อ นาทีเริ่ม นาทีจบ (ไม่รวม) */
  const sNow=()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}};
- const gNow=()=>{const n=sNow();return RATE===1?n:EPOCH+(n-EPOCH)*RATE};
+ const gOf=n=>{if(RATE===1)return n;const D=86400000,b=Math.floor((n+TZ)/D)*D-TZ;return b+((((n-EPOCH)*RATE)%D)+D)%D};const gNow=()=>gOf(sNow());
  /* แยกส่วนของเวลาไทย จากเวลาสากลบวก 7 ชั่วโมง (ไม่พึ่งเขตเวลาของเครื่อง) */
  const parts=t=>{const d=new Date((Number.isFinite(t)?t:gNow())+TZ);return{y:d.getUTCFullYear(),by:d.getUTCFullYear()+543,mo:d.getUTCMonth()+1,d:d.getUTCDate(),wd:d.getUTCDay(),h:d.getUTCHours(),mi:d.getUTCMinutes(),s:d.getUTCSeconds()}};
  const phaseOf=p=>{const m=p.h*60+p.mi;for(const x of PH)if(m>=x[1]&&m<x[2])return x[0];return 'ดึก'};
@@ -35,7 +35,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(rushOf(parts(at(2026,12,7,7,0)))==='เช้า'&&rushOf(parts(at(2026,12,7,9,0)))===''&&rushOf(parts(at(2026,12,7,16,30)))==='เย็น'&&rushOf(parts(at(2026,12,7,19,30)))===''&&rushOf(parts(at(2026,12,5,8,0)))==='','ช่วงเวลาเร่งด่วนผิด (วันที่ 7 ธันวาคม 2569 เป็นวันจันทร์ วันที่ 5 เป็นวันเสาร์)');
   {const t=clockTxt(at(2026,12,7,18,0),true);T(/^ตอนนี้เวลา 18 นาฬิกาตรง วันจันทร์ที่ 7 ธันวาคม พ.ศ. 2569 ช่วงเย็น เวลาประเทศไทย ไฟถนนเปิดอยู่ ช่วงเวลาเร่งด่วนตอนเย็น/.test(t)&&!/undefined|NaN/.test(t),'ข้อความนาฬิกาผิด '+t)}
   return F};
- const TW={RATE,parts,phaseOf,lightsOn,rushOf,clockTxt,shortTxt,dateTxt,hm,sNow,gNow,TS,selfT,DAYN,MON};
+ const TW={RATE,gOf,parts,phaseOf,lightsOn,rushOf,clockTxt,shortTxt,dateTxt,hm,sNow,gNow,TS,selfT,DAYN,MON};
  MW.reg('time',Object.assign({},TW,{tick,
   leave:()=>{TS.lt=null;TS.rush=null},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน เวลา: '+w))}catch(e){is.push('โลกปัจจุบัน เวลา: ตัวตรวจตอนเริ่มพัง '+e.message)}}}));

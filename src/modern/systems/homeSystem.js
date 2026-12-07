@@ -28,7 +28,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const g=k=>{const ST=ST0(),v=ST?ST.get(k):undefined;return Number.isInteger(v)?v:0};
  const today=()=>{try{const L9=LF();return L9&&L9.dayNo?L9.dayNo():0}catch(e){return 0}};
  const sNow=()=>{try{return MW.sys.state.sNow()}catch(e){return Date.now()}};
- const thHour=()=>Math.floor(((sNow()+TZ)%DAYMS)/3600000);
+ const thHour=()=>{try{return TM().parts().h}catch(e){return Math.floor(((sNow()+TZ)%DAYMS)/3600000)}};/* รอบ 213: ชั่วโมงของนาฬิกาในเกม (1 ชั่วโมงจริง = 1 วันในเกม) */
  const active=()=>{const d=today();return d>0&&g('hmT')>0&&g('hmD')>=d};
  const left=()=>active()?g('hmD')-today()+1:0;
  const passOk=()=>active()||(g('hmP')>0&&g('hmP')===today());
@@ -145,9 +145,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sofa=()=>{const s=sitting();if(s){standUp(1);return}const L9=LF();if(!L9)return;if(L9.sitStart(0,{w:'โซฟา'})){fx('mwsofa');MW.tell('เจ้านั่งลงบนโซฟา พักผ่อน ไม่เหนื่อยเพิ่ม เดินไปที่อื่นเมื่อไรก็ลุกเอง')}};
  const bed=()=>{const s=sitting();if(s){standUp(1);return}const L9=LF();if(!L9)return;if(L9.sitStart(1,{w:'เตียง',bed:1})){fx('mwbed');fx('mwbed',.7);fx('mwltof',1.6);
    MW.tell('เจ้าล้มตัวลงนอนบนเตียง จัดหมอน ปิดไฟ หลับสบาย นอนบนเตียงความสดชื่นเพิ่มชั่วโมงละ 20 คะแนนตามเวลาจริง มากกว่างีบบนม้านั่ง หลับเต็มอิ่มแล้วตื่นเอง เลือก ลุกจากเตียง ในเมนูเมื่อไรก็ได้ ตอนนี้ความสดชื่น '+L9.pct('ene')+' เปอร์เซ็นต์')}};
- const tv=()=>{if(H.tv){fx('mwtvof');H.tv=0;MW.tell('ปิดโทรทัศน์');return}H.tv=1;fx('mwtvon');let c='';try{c=TM().clockTxt(sNow(),true)}catch(e){}
+ const tv=()=>{if(H.tv){fx('mwtvof');H.tv=0;MW.tell('ปิดโทรทัศน์');return}H.tv=1;fx('mwtvon');let c='';try{c=TM().clockTxt(undefined,true)}catch(e){}
   setTimeout(()=>{if(H.tv&&H.in)MW.tell('โทรทัศน์รายงานข่าว '+c+' ข่าวเมือง: '+CN+' เปิดให้เช่าห้องแล้ว มีสระว่ายน้ำกลางแจ้งชั้น 8 และห้องฟิตเนส ร้านสะดวกซื้อรื่นรมย์เปิด 24 ชั่วโมง รับสมัครพนักงานแคชเชียร์และคนส่งของ สวนสาธารณะรื่นรมย์รับคนเก็บขยะ',1)},1800)};
- const view=()=>{let c='';try{c=TM().clockTxt(sNow(),true)}catch(e){}MW.tell('เจ้ายืนรับลมที่ระเบียงชั้น '+myFl()+' ได้ยินรถวิ่งในซอยรื่นรมย์ข้างล่าง เสียงเมืองกรุงเทพฯ ดังมาจากถนนเลียบเมืองทางทิศใต้ '+c,1)};
+ const view=()=>{let c='';try{c=TM().clockTxt(undefined,true)}catch(e){}MW.tell('เจ้ายืนรับลมที่ระเบียงชั้น '+myFl()+' ได้ยินรถวิ่งในซอยรื่นรมย์ข้างล่าง เสียงเมืองกรุงเทพฯ ดังมาจากถนนเลียบเมืองทางทิศใต้ '+c,1)};
  const mail=()=>{if(!active()&&!g('hmT')){MW.tell('ตู้จดหมายเป็นของลูกบ้าน เจ้ายังไม่ได้เช่าห้อง');return}run('เปิดตู้จดหมาย',[[1200,()=>fx('mwmbox')],[600,()=>fx('mwrcpt')]],()=>{MW.tell('ในตู้จดหมายของห้อง '+g('hmN')+' มีใบแจ้งจากนิติบุคคล: '+leaseTxt(),1);setTimeout(()=>{if(H.in)fx('mwmbox',0,.6)},1500)})};
  /* ---------- นิติบุคคล: เช่า ต่อสัญญา ย้ายออก สิทธิ์ใช้สระ ---------- */
  const cash=()=>g('cash');
@@ -256,7 +256,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน คอนโด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'home'},o||{}));
  R('hm_pt','ประตูล็อบบี้คอนโดอยู่ในโลกและกด Enter ได้',()=>!MW.inMw||(ptOk()&&NPC7.mwcondo===HND.mwcondo),()=>{put()},{g:2000});
- R('hm_pos','อยู่ในคอนโดได้เฉพาะตอนร่างยืนบนช่องประตูล็อบบี้ในโลกปัจจุบัน และคนที่ไม่ได้อยู่ในคอนโดไม่ยืนค้างบนช่องประตู',()=>(!H.in||(MW.inMw&&S.x===H.x&&S.y===H.y))&&(H.in||!MW.inMw||!atT()),()=>{if(H.in)reset();else mvTo(DOORL)});
+ R('hm_pos','อยู่ในคอนโดได้เฉพาะตอนร่างยืนบนช่องประตูล็อบบี้ในโลกปัจจุบัน และคนที่ไม่ได้อยู่ในคอนโดไม่ยืนค้างบนช่องประตู',()=>(!H.in||(MW.inMw&&S.x===H.x&&S.y===H.y))&&(H.in||!MW.inMw||!atT()),()=>{if(H.in)reset();else mvTo(DOORL)},{g:3000});
  R('hm_sp','ที่และจุดในคอนโดถูกต้อง',()=>!H.in||(['lobby','hall','room','fac','cab'].indexOf(H.sp)>=0&&(H.sp==='cab'||(H.at>=0&&H.at<spots().length))),()=>{H.sp='lobby';H.at=0;H.fl=1});
  R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||(H.in&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
  R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&H.sp==='room')},()=>{try{LF().L.sit=null}catch(e){}});

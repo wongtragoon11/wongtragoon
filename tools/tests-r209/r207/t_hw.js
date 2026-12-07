@@ -110,11 +110,11 @@ const J = JSON.stringify;
     T('ข2 สัตว์อสูรที่ออกมาอยู่ไม่ตามมาโลกปัจจุบัน (ซ่อนตัว ไม่ถูกเก็บเข้าแหวน ยังเป็นตัวที่เรียกออกมาอยู่) เกมบอกว่าสัตว์อสูรรออยู่ในโลกผู้ฝึกตน', p1.hid === 1 && p1.vis === false && p1.out === prep.got[0] && sy.filter(t => /^สัตว์อสูรรอเจ้าอยู่ในโลกผู้ฝึกตน/.test(t)).length === 1, [p1, sy]);
     { const sx = await snap(G); T('ข3 ของ เงิน ขั้นพลัง วิชา อุปกรณ์ และสัตว์อสูรของโลกผู้ฝึกตนในเซฟ ไม่ถูกแตะตอนข้ามมา', sx === S0, sdiff(S0, sx)) }
     const mwS = await Q('JSON.parse(JSON.stringify(S.mw))');
-    T('ข4 ร่างในโลกปัจจุบันมีเงินสด 1,000 บาท โทรศัพท์ 1 เครื่อง กระเป๋าสตางค์ 1 ใบ ไม่มีบัตรใดๆ', mwS.cash === 1000 && J(mwS.bag) === J({ phone: 1, wallet: 1 }), mwS);
+    T('ข4 ร่างในโลกปัจจุบันมีเงินสด 15,000 บาท โทรศัพท์ 1 เครื่อง กระเป๋าสตางค์ 1 ใบ ไม่มีบัตรใดๆ', mwS.cash === 15000 && J(mwS.bag) === J({ phone: 1, wallet: 1 }), mwS);
     // กระเป๋า I
     let t0 = await G.mark(); await key(G, 'i', 350); let m = await st(G); const bagSay = await says(G, t0);
     const invNames = await Q("S.inv.map(a=>I[a.id]&&I[a.id].n).filter(Boolean)");
-    T('ข5 กด I เปิดกระเป๋าของร่างคนธรรมดา 3 รายการ เงินสด โทรศัพท์ กระเป๋าสตางค์ ไม่มีของของโลกผู้ฝึกตนสักชิ้น', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน' && bagSay.length === 1 && bagSay[0] === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน 3 รายการ เงินสด 1,000 บาท' && J(m.items) === J(['เงินสด 1,000 บาท', 'โทรศัพท์มือถือ 1 เครื่อง', 'กระเป๋าสตางค์ 1 ใบ']) && !m.items.some(t => invNames.some(n => t.indexOf(n) >= 0)), [m, bagSay, invNames.slice(0, 5)]);
+    T('ข5 กด I เปิดกระเป๋าของร่างคนธรรมดา 3 รายการ เงินสด โทรศัพท์ กระเป๋าสตางค์ ไม่มีของของโลกผู้ฝึกตนสักชิ้น', m.mode === 'menu' && m.t === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน' && bagSay.length === 1 && bagSay[0] === 'กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน 3 รายการ เงินสด 15,000 บาท' && J(m.items) === J(['เงินสด 15,000 บาท', 'โทรศัพท์มือถือ 1 เครื่อง', 'กระเป๋าสตางค์ 1 ใบ']) && !m.items.some(t => invNames.some(n => t.indexOf(n) >= 0)), [m, bagSay, invNames.slice(0, 5)]);
     t0 = await G.mark(); await key(G, 'ArrowDown', 120); await key(G, 'Enter', 300); let sy2 = await says(G, t0);
     T('ข6 กด Enter ที่โทรศัพท์ในกระเป๋า ได้ยินเวลาประเทศไทย', sy2.some(t => /^ตอนนี้เวลา \d{1,2}[:.]\d{2}/.test(t) || /^ตอนนี้เวลา /.test(t)), sy2);
     await key(G, 'i', 300); m = await st(G);
@@ -122,7 +122,7 @@ const J = JSON.stringify;
     t0 = await G.mark(); await key(G, 'h', 300); sy2 = await says(G, t0);
     T('ข8 กด H ได้ยินร่างกายของร่างคนธรรมดา (รอบ 209 บอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ) ไม่ใช่พลังชีวิตและลมปราณของผู้ฝึกตน', sy2.length === 1 && /^ร่างคนธรรมดาในโลกปัจจุบัน ความอิ่ม \d+ เปอร์เซ็นต์ น้ำในร่างกาย \d+ เปอร์เซ็นต์ ความสดชื่น \d+ เปอร์เซ็นต์ สมรรถภาพร่างกาย \d+ จาก 100 ระดับ/.test(sy2[0]) && !/พลังชีวิต \d|ลมปราณ \d/.test(sy2[0]), sy2);
     t0 = await G.mark(); await key(G, 'l', 300); sy2 = await says(G, t0); m = await st(G);
-    T('ข9 กด L ได้ยินว่าอยู่ในร่างคนธรรมดา ชื่อ เงินสด ไม่บอกขั้นพลัง และไม่เปิดเมนูข้อมูลผู้ฝึกตน', m.mode === 'play' && sy2.length === 1 && /^เจ้าอยู่ในร่างคนธรรมดาของโลกปัจจุบัน ชื่อ ทดสอบร่างคนธรรมดา เงินสด 1,000 บาท/.test(sy2[0]) && !/หลอมรวม|สร้างรากฐาน|แก่นทอง|ขั้น \d/.test(sy2[0]), [m.mode, sy2]);
+    T('ข9 กด L ได้ยินว่าอยู่ในร่างคนธรรมดา ชื่อ เงินสด ไม่บอกขั้นพลัง และไม่เปิดเมนูข้อมูลผู้ฝึกตน', m.mode === 'play' && sy2.length === 1 && /^เจ้าอยู่ในร่างคนธรรมดาของโลกปัจจุบัน ชื่อ ทดสอบร่างคนธรรมดา เงินสด 15,000 บาท/.test(sy2[0]) && !/หลอมรวม|สร้างรากฐาน|แก่นทอง|ขั้น \d/.test(sy2[0]), [m.mode, sy2]);
     // ปุ่มของโลกผู้ฝึกตนทุกปุ่ม ต้องถูกปิด ไม่เปิดเมนู ไม่เปลี่ยนเซฟ
     const BLK = ['Digit1', 'Digit5', 'Digit0', 'KeyC', 'KeyZ', 'KeyB', 'KeyX', 'KeyF', 'KeyY', 'KeyD', 'KeyO', 'Tab', 'Shift+Tab', 'Backquote', 'Space', 'Shift+Enter', 'Shift+KeyB', 'Shift+KeyC', 'Shift+KeyE', 'Shift+KeyU', 'Shift+KeyH', 'Shift+KeyX', 'Shift+KeyT', 'Shift+KeyR', 'Shift+KeyG', 'Shift+KeyF', 'Shift+KeyD', 'Shift+KeyY', 'Shift+KeyI', 'Shift+KeyQ', 'Shift+KeyW', 'Shift+KeyV', 'Shift+KeyM', 'Shift+KeyO', 'Shift+Backslash', 'Shift+F3'];
     const badK = [];
@@ -168,11 +168,11 @@ const J = JSON.stringify;
       W.push({z:'mw1',n:'โต๊ะแลกเงินปลอม',x:12294,y:40326,npc:'exch'});out.c2=M.chk().filter(t=>/ไม่มีที่แลกเงิน/.test(t)).length;const fx2=[];window.__R5FXH.forEach(g=>{try{g(fx2)}catch(e){}});out.f2=!W.some(w=>w.n==='โต๊ะแลกเงินปลอม');
       const b0=JSON.stringify(S.mw.bag);S.mw.bag='เสีย';S.mw.cash=-5;out.c3=M.chk().filter(t=>/เงินสดของร่าง|ของในกระเป๋าของร่าง/.test(t)).length;const fx3=[];window.__R5FXH.forEach(g=>{try{g(fx3)}catch(e){}});out.f3=[S.mw.cash,JSON.stringify(S.mw.bag)];
       S.mw.bag={phone:1,wallet:1,newthing:4};S.mw.cash=1000;delete S.mw.cash;delete S.mw.bag;out.m=M.sys.state.ST.mig();out.f4=[S.mw.cash,JSON.stringify(S.mw.bag)];out.chk=M.chk();out.err=M.err;return out})()`);
-    T('ข21 ฉีดความผิดพลาด 4 แบบ: ช่องถามโลกมนุษย์ถูกลบ / มีโต๊ะแลกเงินโผล่ในโลกปัจจุบัน / กระเป๋าและเงินสดเสีย / เซฟรอบ 206 ที่ยังไม่มีสองช่องนี้ ตัวตรวจฟ้องและตัวซ่อมซ่อมครบ', inj.c1 === 1 && inj.f1 && inj.c2 === 1 && inj.f2 && inj.c3 === 3 && inj.f3[0] === 0 && inj.f3[1] === J({ phone: 1, wallet: 1 }) && inj.m === 2 && inj.f4[0] === 1000 && inj.f4[1] === J({ phone: 1, wallet: 1 }) && inj.chk.length === 0, inj);
+    T('ข21 ฉีดความผิดพลาด 4 แบบ: ช่องถามโลกมนุษย์ถูกลบ / มีโต๊ะแลกเงินโผล่ในโลกปัจจุบัน / กระเป๋าและเงินสดเสีย / เซฟรอบ 206 ที่ยังไม่มีสองช่องนี้ ตัวตรวจฟ้องและตัวซ่อมซ่อมครบ', inj.c1 === 1 && inj.f1 && inj.c2 === 1 && inj.f2 && inj.c3 === 3 && inj.f3[0] === 0 && inj.f3[1] === J({ phone: 1, wallet: 1 }) && inj.m === 2 && inj.f4[0] === 15000 && inj.f4[1] === J({ phone: 1, wallet: 1 }) && inj.chk.length === 0, inj);
     // โหลดหน้าใหม่ขณะอยู่ในโลกปัจจุบัน
     await Q("(save(),1)"); await sleep(1200); await G.reload(); await setup(G); await sleep(2500);
     const rl = await Q("(()=>{const o=window.__PET.o;const z=zoneAt(S.x,S.y);return {z:z&&z.id,hw:window.__MW.hw(),pet:S.petOut,hid:o?o.hid:null,vis:PETAPI9.vis(),fl:!!S.fl,med:!!S.med,mw:JSON.stringify(S.mw.bag),cash:S.mw.cash}})()");
-    T('ข22 โหลดหน้าใหม่ขณะอยู่ในโลกปัจจุบัน: ยังอยู่ที่เดิมในร่างคนธรรมดา สัตว์อสูรยังซ่อนและยังไม่ถูกเก็บเข้าแหวน กระเป๋าของร่างอยู่ครบ', rl.z === 'mw1' && rl.hw === 'mw' && rl.pet === prep.got[0] && rl.vis === false && !rl.fl && !rl.med && rl.mw === J({ phone: 1, wallet: 1 }) && rl.cash === 1000, rl);
+    T('ข22 โหลดหน้าใหม่ขณะอยู่ในโลกปัจจุบัน: ยังอยู่ที่เดิมในร่างคนธรรมดา สัตว์อสูรยังซ่อนและยังไม่ถูกเก็บเข้าแหวน กระเป๋าของร่างอยู่ครบ', rl.z === 'mw1' && rl.hw === 'mw' && rl.pet === prep.got[0] && rl.vis === false && !rl.fl && !rl.med && rl.mw === J({ phone: 1, wallet: 1 }) && rl.cash === 15000, rl);
     { const sx = await snap(G); T('ข23 หลังโหลดหน้าใหม่ ของของโลกผู้ฝึกตนในเซฟยังเท่าเดิมทุกค่า', sx === S0, sdiff(S0, sx)) }
     await key(G, 'i', 350); const m2 = await st(G); await G.play();
     T('ข24 หลังโหลดหน้าใหม่ กด I ยังเป็นกระเป๋าของร่างคนธรรมดา', m2.mode === 'menu' && /^กระเป๋าของร่างคนธรรมดาในโลกปัจจุบัน/.test(m2.t || ''), m2);

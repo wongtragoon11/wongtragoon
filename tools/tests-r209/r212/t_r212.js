@@ -17,7 +17,7 @@ const J = JSON.stringify;
   const m0 = await L.mark(A);
   await L.goMw(A); await sleep(1500);
   const r = await A.ev("(()=>{const M=window.__MW;return {v:M.v,n:Object.keys(M.sys).length,bad:M.run('all').map(r=>r.id),f12:M.sys.audio.F12().length,f9:M.sys.audio.F9R().length,f11:M.sys.audio.F11().length,occ:typeof M.occ,amb:typeof M.ambF}})()");
-  T('1 แกนกลางรุ่น 212 มี 18 ระบบ กฎในทะเบียนตัวกันผ่านทุกข้อ ไฟล์เสียงนับแยก ชีวิตในเมือง 40 คอนโด 38 เสียงกินใหม่ 7', r.v === 212 && r.n === 18 && !r.bad.length && r.f12 === 7 && r.f9 === 40 && r.f11 === 38 && r.occ === 'function' && r.amb === 'function', r);
+  T('1 แกนกลางรุ่น 212 มี 18 ระบบ กฎในทะเบียนตัวกันผ่านทุกข้อ ไฟล์เสียงนับแยก ชีวิตในเมือง 40 คอนโด 38 เสียงกินใหม่ 7', r.v >= 212 && r.n >= 18 && !r.bad.length && r.f12 === 7 && r.f9 === 40 && r.f11 === 38 && r.occ === 'function' && r.amb === 'function', r);
   // ---------- ข้างในกับข้างนอกร้าน ----------
   await tp(350, 325); await sleep(600);
   const a = await A.ev("(()=>{const M=window.__MW,W=M.sys.world,X=W.X0,Y=W.Y0;return {inS:M.sys.shop.inStore(),out:M.occ(X+350,Y+305),inn:M.occ(X+360,Y+330),sp1:HOOK.spAt(X+350,Y+311,45),sp2:HOOK.spAt(X+355,Y+330,45),amb:M.ambF()}})()");

@@ -24,9 +24,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
       ช่วงไหล่ก่อนและหลังเร่งด่วนตามตาราง R23 (06-09 16-20) ใช้ 0.85 เสาร์อาทิตย์ไม่มีช่วงเร่งด่วน กลางวันสูงสุด 0.8 (ข้อเสนอของ R23)
     v0 คือความเร็วบนถนนโล่ง ไม่ใช่ความเร็วเฉลี่ย (ความเร็วเฉลี่ยของ R23 รวมเวลาติดไฟแดง ไฟแดงเสมือนนอกเขตทำให้ความเร็วเฉลี่ยต่ำลงเอง) ตัวเลข v0 และรถเข้าออกหมู่บ้านเป็นข้อเสนอ */
  const HR=[[0,5,.15,55,300],[5,6,.5,45,90],[6,9,.85,32,40],[9,11,.75,38,70],[11,13,.8,38,70],[13,16,.7,38,70],[16,20,.85,30,40],[20,24,.6,45,90]];
- const tp=ms=>{try{return TMs().parts(ms)}catch(e){const d=new Date(ms+25200000);return{h:d.getUTCHours(),mi:d.getUTCMinutes(),wd:d.getUTCDay()}}};
+ const tp=ms=>{try{const T=TMs();return T.parts(T.gOf(ms))}catch(e){const d=new Date(ms+25200000);return{h:d.getUTCHours(),mi:d.getUTCMinutes(),wd:d.getUTCDay()}}};
  const hrow=ms=>{const p=tp(ms);const h=p.h+p.mi/60;for(const r of HR)if(h>=r[0]&&h<r[1])return{r,h,wd:p.wd};return{r:HR[0],h,wd:p.wd}};
- const rushNow=ms=>{try{return TMs().rushOf(TMs().parts(ms))}catch(e){return ''}};
+ const rushNow=ms=>{try{const T=TMs();return T.rushOf(T.parts(T.gOf(ms)))}catch(e){return ''}};
  const dens=ms=>{const q=hrow(ms),r=q.r,ru=rushNow(ms);if(ru)return ru==='เย็น'?1.15:1;let d=r[2];if(r[0]===20)d=.6-.3*Math.max(0,Math.min(1,(q.h-20)/4));if(q.wd===0||q.wd===6){if(r[0]===6)d=.5;else if(d>.8)d=.8}return d};
  const vMain=ms=>(rushNow(ms)?Math.min(hrow(ms).r[3],30):hrow(ms).r[3])/3.6;
  const hVil=ms=>hrow(ms).r[4];
