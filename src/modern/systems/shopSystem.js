@@ -10,8 +10,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio,EC=()=>MW.sys.econ,LF=()=>MW.sys.life;
  const PROD={water:{p:8,c:'cool'},milk:{p:15,c:'cool'},tea:{p:20,c:'cool'},coffee:{p:18,c:'cool'},ojuice:{p:20,c:'cool'},energy:{p:15,c:'cool'},
   rice:{p:45,c:'meal',heat:1,sn:'ข้าวกะเพราไก่ไข่ดาว กล่องแช่เย็น'},friedrice:{p:40,c:'meal',heat:1,sn:'ข้าวผัดหมู กล่องแช่เย็น'},
-  bread:{p:20,c:'shelf'},chips:{p:20,c:'shelf'},fruit:{p:20,c:'shelf'},noodle:{p:14,c:'shelf',sn:'บะหมี่กึ่งสำเร็จรูปแบบถ้วย'}};
- const PSRC='ราคาสินค้าอ้างอิงร้านสะดวกซื้อในประเทศไทย ข้าวกล่องพร้อมทาน 40 ถึง 45 บาท เครื่องดื่ม 15 ถึง 26 บาท ขนมและผลไม้ 20 ถึง 22 บาท บะหมี่ถ้วย 14 บาท น้ำดื่มขวดเล็ก 8 บาท';
+  bread:{p:20,c:'shelf'},chips:{p:20,c:'shelf'},fruit:{p:20,c:'shelf'},noodle:{p:14,c:'shelf',sn:'บะหมี่กึ่งสำเร็จรูปแบบถ้วย'},
+  /* รอบ 215: ราคาประมาณของร้านสะดวกซื้อในไทย (ยังไม่ได้เทียบประกาศราคาทีละชิ้น) */
+  pepsic:{p:15,c:'cool'},pepsib:{p:17,c:'cool'},pepsil:{p:30,c:'cool'},salt:{p:18,c:'cool'},cocow:{p:25,c:'cool'},yogd:{p:10,c:'cool'},
+  kmk:{p:45,c:'meal',heat:1,sn:'ข้าวมันไก่ กล่องแช่เย็น'},omelet:{p:40,c:'meal',heat:1,sn:'ข้าวไข่เจียวหมูสับ กล่องแช่เย็น'},spag:{p:45,c:'meal',heat:1,sn:'สปาเกตตีซอสมะเขือเทศ กล่องแช่เย็น'},
+  salapao:{p:20,c:'shelf'},sandw:{p:30,c:'shelf'},banana:{p:15,c:'shelf'},choco:{p:20,c:'shelf'},cracker:{p:20,c:'shelf'},nuts:{p:20,c:'shelf'},egg:{p:20,c:'shelf'}};
+ const PSRC='ราคาสินค้าอ้างอิงร้านสะดวกซื้อในประเทศไทย ข้าวกล่องพร้อมทาน 40 ถึง 45 บาท เครื่องดื่ม 10 ถึง 30 บาท ขนมและผลไม้ 15 ถึง 30 บาท บะหมี่ถ้วย 14 บาท น้ำดื่มขวดเล็ก 8 บาท';
  const CATN={cool:'ตู้แช่เครื่องดื่ม',meal:'ตู้แช่ข้าวกล่องพร้อมทาน',shelf:'ชั้นขนมปัง ขนม ผลไม้ และบะหมี่ถ้วย'};
  const MAXB=15,NOODMS=180000;
  const B={it:{},n:0,sum:0};

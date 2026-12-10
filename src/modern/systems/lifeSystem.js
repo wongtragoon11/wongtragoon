@@ -50,24 +50,33 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   else if(out.length&&!L.sit)MW.tell(out.join(' '))};
  /* ---------- กินและดื่ม (ปุ่ม V) ---------- */
  const FOOD={water:{d:1,thi:300,s:'mwdrink'},milk:{d:1,hun:80,thi:100,s:'mwsip'},tea:{d:1,thi:200,ene:30,s:'mwdrink'},coffee:{d:1,thi:80,ene:120,s:'mwsip'},ojuice:{d:1,hun:50,thi:150,s:'mwdrink'},energy:{d:1,thi:60,ene:150,caf:1,s:'mwdrink'},
+  pepsic:{d:1,hun:30,thi:130,ene:40,s:'mwsip',can:3,co:1},pepsib:{d:1,hun:50,thi:220,ene:60,s:'mwdrink',co:1},pepsil:{d:1,hun:130,thi:500,ene:150,s:'mwdrink',co:1},salt:{d:1,thi:320,ene:30,s:'mwdrink'},cocow:{d:1,hun:30,thi:200,s:'mwdrink'},yogd:{d:1,hun:30,thi:40,s:'mwsip'},
+  kmk:{hun:450,s:'mwbox'},omelet:{hun:420,s:'mwbox'},spag:{hun:380,s:'mwbox'},salapao:{hun:180,s:'mwwrap'},sandw:{hun:200,s:'mwwrap'},banana:{hun:100,thi:10,s:'mwwrap'},choco:{hun:90,ene:20,s:'mwwrap'},cracker:{hun:120,thi:-20,s:'mwchips'},nuts:{hun:110,thi:-20,s:'mwchips'},egg:{hun:140,s:'mwwrap'},
   rice:{hun:450,s:'mwbox'},friedrice:{hun:400,s:'mwbox'},noodleh:{hun:250,thi:100,s:'mwbox'},bread:{hun:150,s:'mwwrap'},chips:{hun:100,thi:-20,s:'mwchips'},fruit:{hun:80,thi:50,s:'mwbox'}};
  const CAFMAX=2;/* ฉลากเครื่องดื่มชูกำลังในประเทศไทย: ห้ามดื่มเกินวันละ 2 ขวด */
  const effTxt=f=>[f.hun>0?'อิ่มขึ้น '+f.hun/10:'',f.thi>0?'ดับกระหาย '+f.thi/10:(f.thi<0?'ทำให้คอแห้งเล็กน้อย':''),f.ene>0?'สดชื่นขึ้น '+f.ene/10:''].filter(Boolean).join(' ');
  const itemN=id=>{const ST=STM(),d=ST&&ST.MWI[id];return d?d.n:id},itemU=id=>{const ST=STM(),d=ST&&ST.MWI[id];return d?d.u:'ชิ้น'};
- const edible=()=>{const ST=STM();return ST?ST.bagList().filter(a=>FOOD[a[0]]||a[0]==='noodle'):[]};
+ const edible=()=>{const ST=STM();if(!ST)return [];const L9=ST.bagList().filter(a=>FOOD[a[0]]||a[0]==='noodle');Object.keys(SIPS).forEach(k=>{if(opN(k)>0&&!L9.some(a=>a[0]===k))L9.push([k,0])});return L9};/* รอบ 215: ขวดที่เปิดแล้วยังดื่มได้แม้ขวดใหม่ในกระเป๋าหมด */
  /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "เสียงกินเสียงเคี้ยว ให้มันเคี้ยวเยอะๆหน่อย ข้าวกล่องแล้วก็ตักหลายๆครั้งหน่อย กาแฟกระป๋องก็มีเสียงเปิดเป็นเสียงฟู่"):
     ข้าวกล่อง ข้าวผัด บะหมี่ถ้วย: เปิดฝา แล้วตักด้วยช้อนทีละคำ คำละเคี้ยว 2 ครั้ง (ข้าว 5 คำ บะหมี่ 4 คำ) แล้วกลืน / ขนมปัง: แกะห่อ กัดเคี้ยว 4 คำ / มันฝรั่งทอด ฝรั่ง: เคี้ยวกรอบ 5 และ 4 คำ
     กาแฟกระป๋อง: ดึงฝากระป๋อง เสียงฟู่ แล้วดูด 2 ครั้ง / เครื่องดื่มอื่น: ดื่ม 2 ครั้ง ทุกเสียงเรียงต่อกันไม่ทับกัน
     เสียงเคี้ยวเป็นเสียงบันทึกจริงที่มีในเกมแล้ว (r_eat_1 r_eat_2 เคี้ยวนุ่ม r_eat_3 ถึง r_eat_6 เคี้ยวกรอบ) เสียงช้อน ฝากระป๋อง และเสียงฟู่ เป็นไฟล์บันทึกจริงใหม่ */
  const CHS=['r_eat_1','r_eat_2'],CHC=['r_eat_3','r_eat_4','r_eat_5','r_eat_6'];
- const EATQ={rice:{n:5,sp:1,c:CHS},friedrice:{n:5,sp:1,c:CHS},noodleh:{n:4,sp:1,c:CHS},bread:{n:4,sp:0,c:CHS},chips:{n:5,sp:0,c:CHC,rs:'mwchips'},fruit:{n:4,sp:0,c:CHC}};
+ /* รอบ 215: ขวดมีฝาเกลียว ดื่มได้หลายครั้ง (จำนวนครั้งตามขนาดขวด ครั้งละราว 120 ถึง 200 มิลลิลิตร) แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด เปิดฝา ดื่ม แล้วปิดฝาเก็บ / กระป๋องเปิดแล้วปิดไม่ได้ ดื่มรวดเดียว */
+ const CAPO='r_mwcapo_1',CAPC='r_mwcapc_1';/* เสียงเปิดและปิดฝาขวดพลาสติก (ไฟล์เดี่ยว เล่นตรง ไม่อยู่ในชุดเสียงรอบ 209 ที่ล็อกจำนวนไว้ 40 ไฟล์) */
+ const capWant=()=>{try{const U=window.__AUDIO;if(U&&U.knWant){U.knWant(CAPO,1);U.knWant(CAPC,1)}}catch(e){}};
+ const cap=(A9,n,dl)=>{try{const o={g:.7,bus:'sfx',att:.005,rel:.08};if(dl>0)o.at=dl;L.cap=(L.cap|0)+1;return A9.play(n,o)}catch(e){return false}};
+ const SIPS={water:3,tea:4,ojuice:3,pepsib:4,pepsil:10,salt:4,cocow:3};
+ const part=(id,f)=>{const n=SIPS[id];if(!n)return f;const o={};Object.keys(f).forEach(k=>{o[k]=NK.indexOf(k)>=0&&f[k]>0?Math.max(10,Math.round(f[k]/n/10)*10):f[k]});return o};/* ผลต่อครั้งปัดเป็นคะแนนเต็ม (หน่วยในเกมคือ 10 ต่อ 1 คะแนน) */
+ const opN=id=>{const ST=STM(),o=ST?ST.get('op'):null;return o&&o[id]>0?o[id]|0:0};
+ const EATQ={kmk:{n:5,sp:1,c:CHS},omelet:{n:5,sp:1,c:CHS},spag:{n:5,sp:1,c:CHS},salapao:{n:4,sp:0,c:CHS},sandw:{n:4,sp:0,c:CHS},banana:{n:3,sp:0,c:CHS},choco:{n:3,sp:0,c:CHS},cracker:{n:5,sp:0,c:CHC,rs:'mwchips'},nuts:{n:5,sp:0,c:CHC,rs:'mwchips'},egg:{n:2,sp:0,c:CHS},rice:{n:5,sp:1,c:CHS},friedrice:{n:5,sp:1,c:CHS},noodleh:{n:4,sp:1,c:CHS},bread:{n:4,sp:0,c:CHS},chips:{n:5,sp:0,c:CHC,rs:'mwchips'},fruit:{n:4,sp:0,c:CHC}};
  const eatSnd=(A9,id,f)=>{try{const o=(n,t)=>A9.play(n,{g:.65,bus:'sfx',att:.005,rel:.08,at:t});
-   if(f.d){if(id==='coffee'){A9.fx('mwcan');A9.fx('mwfizz',.35);A9.fx(f.s,1.2);A9.fx(f.s,2.6)}else{A9.fx(f.s);A9.fx(f.s,1.6)}return 1}
+   if(f.d){if(id==='coffee'||f.can){A9.fx('mwcan');A9.fx('mwfizz',.35);const n=f.can||2;for(let i=0;i<n;i++)A9.fx(f.s,1.2+i*1.4)}else if(SIPS[id]){cap(A9,CAPO,0);if(f.co&&f.fresh)A9.fx('mwfizz',.45);A9.fx(f.s,1.1);A9.fx(f.s,2.5);if(f.left>0)cap(A9,CAPC,3.8)}else{A9.fx(f.s);A9.fx(f.s,1.6)}return 1}
    A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let t=.8;
    for(let i=0;i<q.n;i++){if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(q.c[Math.floor(Math.random()*q.c.length)],t);t+=.6}t+=.2}
    A9.fx('mwgulp',t);return q.n}catch(e){L.err++;return 0}};
- const eat=id=>{try{const ST=STM();if(!ST||!ST.has())return false;const f=FOOD[id],q=(ST.get('bag')||{})[id]|0;
-   if(q<=0){MW.tell('ในกระเป๋าไม่มี'+itemN(id)+'แล้ว');return false}
+ const eat=id=>{try{const ST=STM();if(!ST||!ST.has())return false;const f0=FOOD[id],q=(ST.get('bag')||{})[id]|0,o0=opN(id),f=f0?part(id,f0):f0;
+   if(q<=0&&o0<=0){MW.tell('ในกระเป๋าไม่มี'+itemN(id)+'แล้ว');return false}
    if(id==='noodle'){MW.tell('บะหมี่ถ้วยนี้ยังไม่ได้เติมน้ำร้อน ไปเติมที่มุมน้ำร้อนในร้านสะดวกซื้อก่อน');return false}
    if(!f){MW.tell('ของชิ้นนี้กินไม่ได้');return false}
    if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}
@@ -75,18 +84,20 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(f.d&&get('thi')>=980&&!(f.ene>0&&get('ene')<700)){MW.tell('ร่างกายมีน้ำเต็มที่แล้ว ตอนนี้ดื่มไม่ลง เก็บไว้ดื่มทีหลัง');return false}
    if(id==='noodleh'&&Date.now()<L.noodT){MW.tell('เส้นยังไม่นุ่ม รออีกประมาณ '+Math.ceil((L.noodT-Date.now())/1000)+' วินาที');return false}
    const day=dayNo();if(f.caf&&(ST.get('cafD')===day?ST.get('cafN'):0)>=CAFMAX){MW.tell('ฉลากข้างขวดเตือนว่าห้ามดื่มเกินวันละ '+CAFMAX+' ขวด วันนี้เจ้าดื่มครบแล้ว เก็บขวดนี้ไว้ก่อน');return false}
-   const ok=ST.tx(d=>{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
+   let fresh=0,left=0;const ok=ST.tx(d=>{if(SIPS[id]){const op=d.op&&typeof d.op==='object'?d.op:(d.op={});if(op[id]>0){left=op[id]-1}else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];fresh=1;left=SIPS[id]-1}if(left>0)op[id]=left;else delete op[id]}
+    else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id]}NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
-   L.eat++;const A9=AUS();try{if(A9)eatSnd(A9,id,f)}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
+   L.eat++;capWant();const A9=AUS();try{if(A9)eatSnd(A9,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
    const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
-   MW.tell('เจ้า'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
+   const how=SIPS[id]?(fresh?'บิดเปิดฝาขวดใหม่'+(f0.co?' ได้ยินเสียงซ่า':'')+' ':'เปิดฝาขวดเดิม ')+'ดื่มไป 1 ใน '+SIPS[id]+' ครั้งของขวด '+(left>0?'ปิดฝาเก็บไว้ ดื่มได้อีก '+left+' ครั้ง ':'ดื่มหมดขวดแล้ว ทิ้งขวดเปล่า '):'';
+   MW.tell(how+'เจ้า'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
  const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
- const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(FOOD[k]?' '+effTxt(FOOD[k]):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
+ const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
  const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
    if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม ซื้อได้ที่ร้านสะดวกซื้อรื่นรมย์ ริมถนนเลียบเมืองฝั่งใต้ กด M เลือก ลานหน้าร้านสะดวกซื้อรื่นรมย์ ตอนนี้ '+statusLine());
    /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
-   menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
+   capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
  const statMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('ยังไม่มีข้อมูลของร่างนี้');const g=k=>get(k)||0,E=MW.sys.econ;const day=dayNo(),left=Math.max(0,FCAP-(get('fitD')===day?g('fitG'):0));
    const it=[fitTxt()+' คนทั่วไปที่ไม่ออกกำลังกายอยู่ราว 35 นักกีฬาอยู่ที่ 85 ขึ้นไป',
@@ -147,6 +158,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(lvl(1000)===0&&lvl(501)===0&&lvl(500)===1&&lvl(300)===2&&lvl(150)===3&&lvl(1)===3&&lvl(0)===4,'เกณฑ์ของค่าร่างกายผิด');
   T(NK.every(k=>NTX[k].length===5&&NOGO[k]&&RATE.awake[k]<0&&Number.isFinite(RATE.away[k])),'ตารางค่าของร่างกายไม่ครบ');
   T(Object.keys(FOOD).every(k=>{const f=FOOD[k];return NK.some(q=>f[q]>0)&&GRPOK(f.s)&&NK.every(q=>f[q]===undefined||(Number.isInteger(f[q])&&Math.abs(f[q])<=500))}),'ตารางของกินผิด');
+  T(Object.keys(SIPS).every(k=>FOOD[k]&&FOOD[k].d&&SIPS[k]>=2&&SIPS[k]<=10&&NK.some(q=>part(k,FOOD[k])[q]>0))&&part('rice',FOOD.rice)===FOOD.rice,'ตารางขวดที่ดื่มได้หลายครั้งผิด');
   T(EX.every(x=>x.sec>=10&&x.rep>0&&x.g>0&&x.g<=FCAP&&(x.snd==='step'||GRPOK(x.snd))),'ตารางท่าออกกำลังกายผิด');
   T(fitLv(0)==='อ่อนแอ'&&fitLv(350)==='ปานกลาง'&&fitLv(1000)==='ระดับนักกีฬา'&&dayNo(Date.UTC(2026,11,6,17,0)-0)===dayNo(Date.UTC(2026,11,6,17,0))&&dayNo(Date.UTC(2026,11,6,16,59))+1===dayNo(Date.UTC(2026,11,6,17,0)),'ระดับสมรรถภาพหรือการนับวันตามเวลาไทยผิด');
   return F};
@@ -161,6 +173,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'life'},o||{}));
  R('l_npc','จุดออกกำลังกาย ม้านั่ง และทางเดินรอบสวน กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('l_self','ข้อทดสอบตัวเองของค่าร่างกาย ของกิน และท่าออกกำลังกาย',()=>selfT().length===0,null,{s:1});
+ R('l_op','เครื่องดื่มขวดที่เปิดแล้ว: เป็นชนิดที่ดื่มได้หลายครั้ง และจำนวนครั้งที่เหลือน้อยกว่าจำนวนครั้งของขวด (รอบ 215)',()=>{const ST=STM();if(!ST||!ST.has())return true;const o=ST.get('op');return !o||Object.keys(o).every(k=>SIPS[k]>0&&o[k]>0&&o[k]<SIPS[k])},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{const o=d.op&&typeof d.op==='object'?d.op:(d.op={});Object.keys(o).forEach(k=>{if(!(SIPS[k]>0)||!(o[k]>0))delete o[k];else if(o[k]>=SIPS[k])o[k]=SIPS[k]-1});return true})},{g:1500});
+ R('l_cap','ไฟล์เสียงเปิดปิดฝาขวดอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||(!!KNBY[CAPO]&&!!KNBY[CAPC]),null,{s:1});
  R('l_err','ระบบชีวิตประจำวันไม่ผิดพลาด',()=>L.err===0,null);
  R('l_ex','ออกกำลังกายและนั่งม้านั่งได้เฉพาะตอนอยู่ในโลกปัจจุบัน และไม่ทำสองอย่างพร้อมกัน',()=>(MW.inMw||(!L.ex&&!L.sit))&&!(L.ex&&L.sit),()=>{if(!MW.inMw){L.ex=null;L.sit=null}else if(L.ex&&L.sit)L.sit=null},{g:1500});
  R('l_exend','ชุดออกกำลังกายไม่ค้างเกินเวลาของท่า',()=>!L.ex||Date.now()<L.ex.end+15000,()=>{L.ex=null},{g:3000});

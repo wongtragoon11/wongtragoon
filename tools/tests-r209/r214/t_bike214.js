@@ -13,7 +13,7 @@ const L = require('../r210/lib210');
   await L.goMw(A); for (let i = 0; i < 25; i++) { await sleep(1000); if (await A.ev("NEWS.some(n=>n&&n.gd==='r214')")) break }
   const BK = 'window.__MW.sys.bike';
   const r0 = await A.ev(`(()=>{const M=window.__MW,b=${BK};return {v:M.v,bad:M.run('all').map(r=>r.id),n14:b.newsOk14(),n13:!!NEWS.find(n=>n&&n.gd==='r213'),self:b.selfT(),files:b.BT.map(t=>t.E)}})()`);
-  T('1 ระบบรถรุ่น 214 ไม่มีกฎเสีย ข่าวรอบ 214 เป็นข่าวล่าสุด ข่าวรอบ 213 ยังอยู่ ข้อทดสอบตัวเองผ่าน รถ 3 คันมีไฟล์เสียงเครื่องคันละไฟล์', r0.v === 214 && r0.bad.length === 0 && r0.n14 && r0.n13 && r0.self.length === 0 && r0.files.join() === 'r_mwbkid_1,r_mwtwoid_1,r_mwbigid_1', r0);
+  T('1 ระบบรถรุ่น 214 ไม่มีกฎเสีย ข่าวรอบ 214 เป็นข่าวล่าสุด ข่าวรอบ 213 ยังอยู่ ข้อทดสอบตัวเองผ่าน รถ 3 คันมีไฟล์เสียงเครื่องคันละไฟล์', r0.v >= 214 && r0.bad.length === 0 && r0.n14 && r0.n13 && r0.self.length === 0 && r0.files.join() === 'r_mwbkid_1,r_mwtwoid_1,r_mwbigid_1', r0);
   await A.ev("(()=>{window.__BD=0;const b0=HOOK.bedSet;HOOK.bedSet=function(id){if(/^mwbk/.test(id))window.__BD++;return b0.apply(this,arguments)};window.__ST=0;const s0=sfx;sfx=function(n){if(n==='step')window.__ST++;return s0.apply(this,arguments)};return 1})()");
   // หาทิศที่ว่างข้างหน้าอย่างน้อย 14 ช่อง
   const dir = await A.ev(`(()=>{const M=window.__MW,DX=[0,1,1,1,0,-1,-1,-1],DY=[-1,-1,0,1,1,1,0,-1];for(const f of [0,2,4,6]){let ok=true;for(let i=1;i<=14&&ok;i++){if(M.blk(S.x+DX[f]*i,S.y+DY[f]*i,S.x+DX[f]*(i-1),S.y+DY[f]*(i-1)))ok=false}if(ok)return f}return -1})()`);
