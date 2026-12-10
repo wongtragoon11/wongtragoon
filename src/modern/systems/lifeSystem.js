@@ -10,7 +10,7 @@
    ปุ่ม: V กินและดื่ม / S ทักษะชีวิตและสมรรถภาพ / H ฟังร่างกาย (ระบบร่างคนธรรมดาเรียก bodyLine) ผูกผ่านตัวกั้นคำสั่งของระบบร่างคนธรรมดา ใช้ทางเดียวกันทั้งคีย์บอร์ด แผงปุ่มสัมผัส และเมนูโทรศัพท์ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio;
- const mpA=a=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return;if(HOOK.mpAct)HOOK.mpAct(a)}catch(e){}};/* รอบ 211: อยู่ในคอนโด (ห้องส่วนตัว) ไม่ส่งเสียงให้คนข้างนอกได้ยิน */
+ const mpA=a=>{try{const HM=MW.sys.home;if(HM&&HM.quiet&&HM.quiet())return;/* รอบ 217: เฉพาะโซนส่วนตัวของคอนโด ล็อบบี้และชั้น 8 คนในโซนเดียวกันได้ยินกัน */if(HOOK.mpAct)HOOK.mpAct(a)}catch(e){}};/* รอบ 211: อยู่ในคอนโด (ห้องส่วนตัว) ไม่ส่งเสียงให้คนข้างนอกได้ยิน */
  const sNow=()=>{try{return MW.sys.state.sNow()}catch(e){return Date.now()}};
  const HRMS=3600000,DAYMS=86400000,TZ=25200000;
  const NK=['hun','thi','ene'],NN={hun:'ความอิ่ม',thi:'น้ำในร่างกาย',ene:'ความสดชื่น'};
