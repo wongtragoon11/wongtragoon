@@ -63,7 +63,7 @@ const FILES = "const FILES=x=>{const U=window.__AUDIO;return Array.isArray(x)?x.
   T('ก15 ข่าว F5 9 บรรทัด อยู่หลังข่าวรอบ 200 ถึง 204 (เกมจึงประกาศเป็นข่าวใหม่ตอนเข้าเกม) คู่มือ U และคู่มือละเอียดของข่าว ไม่มีคำต้องห้าม', nw.n === 9 && nw.ord === true && nw.g === true && nw.o === true && nw.bad === false, nw);
   { const d = await A.dgh(); T('ก16 ตัวตรวจตอนเริ่มของทั้งเกมว่าง', d.length === 0, d) }
   { await A.play(); const t1 = await A.mark(); await A.press('F4', 500); const sy = await A.says(t1); const da = await Q("(()=>({len:DAILY_ANN.length,req:DAILY_REQ.every(p=>DAILY_ANN.indexOf(p)>=0),bad:/undefined|NaN|\\[object|นิยาย|ผู้ดูแลเกม/.test(DAILY_ANN)}))()");
-    T('ก17 ข้อความประจำวัน (กด F4) เป็นสรุปงานล่าสุด มีดาวเหรินเจียนและเสียงร้าน ไม่มีคำเสีย', sy.some(x => /^ข้อความประจำวัน /.test(x) && /ดาวเหรินเจียน โลกของคนธรรมดา เปิดให้ทุกคนแล้ว/.test(x) && /เสียงในโรงน้ำชาและร้านค้าเปลี่ยนเป็นเสียงจริง/.test(x)) && da.req === true && da.bad === false && da.len < 9000, [sy.map(x => x.slice(0, 60)), da]) }
+    T('ก17 ข้อความประจำวัน (กด F4) เป็นสรุปงานล่าสุด (รอบ 216: เรื่องโลกปัจจุบัน และบั๊กเดินอัตโนมัติ) คงจดหมายของผู้พัฒนา ไม่มีคำเสีย', sy.some(x => /^ข้อความประจำวัน /.test(x) && /รอบ 216 เรื่องโลกปัจจุบัน ย่านรื่นรมย์ กรุงเทพมหานคร/.test(x) && /แก้บั๊กเดินอัตโนมัติตอนรถเยอะ/.test(x) && /ข้าพเจ้ายังเป็นมือใหม่/.test(x) && /กดเอฟห้าฟังได้/.test(x)) && da.req === true && da.bad === false && da.len < 9000, [sy.map(x => x.slice(0, 60)), da]) }
 
   // ---------- ข. วัดเสียงที่เกมถอดรหัสแล้วจริง ----------
   const WANT = `(()=>{const U=window.__AUDIO;${JSON.stringify(NAMES)}.concat(['r_sipw_3','r_sipw_5','r_sipw_7','r_leaves_41']).forEach(n=>U.knWant(n,1));return ${JSON.stringify(NAMES)}.every(n=>U.KN.buf[n])})()`;
