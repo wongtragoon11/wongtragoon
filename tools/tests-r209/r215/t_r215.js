@@ -13,7 +13,7 @@ const L = require('../r210/lib210');
   await L.goMw(A); await L.goMw(B); for (let i = 0; i < 25; i++) { await sleep(1000); if (await A.ev("NEWS.some(n=>n&&n.gd==='r215')")) break }
   const BK = 'window.__MW.sys.bike', LF = 'window.__MW.sys.life', ST = 'window.__MW.sys.state.ST';
   const r0 = await A.ev(`(()=>{const M=window.__MW,b=${BK};return {v:M.v,bad:M.run('all').map(r=>r.id),n15:b.newsOk15(),self:b.selfT(),go:typeof window.__GOPEN.r215}})()`);
-  T('1 รุ่น 215 ไม่มีกฎเสีย ข่าวรอบ 215 เป็นข่าวล่าสุด มีคู่มือละเอียด ข้อทดสอบตัวเองผ่าน', r0.v === 215 && r0.bad.length === 0 && r0.n15 && r0.self.length === 0 && r0.go === 'function', r0);
+  T('1 รุ่น 215 ไม่มีกฎเสีย ข่าวรอบ 215 เป็นข่าวล่าสุด มีคู่มือละเอียด ข้อทดสอบตัวเองผ่าน', r0.v >= 215 && r0.bad.length === 0 && r0.n15 && r0.self.length === 0 && r0.go === 'function', r0);
   // คนฟังยืนห่างคนขี่ 6 ก้าว
   const pa = await A.ev('[S.x,S.y]'); await B.ev(`(tele(${pa[0] + 6},${pa[1]},'ทดสอบ'),mode='play',mn=null,1)`); await sleep(1500);
   await A.ev(`(()=>{const b=${BK};b.B.t=0;b.give();b.mount();b.act(3);return 1})()`); await sleep(3000);

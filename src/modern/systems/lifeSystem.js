@@ -15,7 +15,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const HRMS=3600000,DAYMS=86400000,TZ=25200000;
  const NK=['hun','thi','ene'],NN={hun:'ความอิ่ม',thi:'น้ำในร่างกาย',ene:'ความสดชื่น'};
  const RATE={awake:{hun:-80,thi:-60,ene:-55},away:{hun:-40,thi:-30,ene:125},nap:{hun:-40,thi:-30,ene:125},sit:{hun:-80,thi:-60,ene:20},bed:{hun:-40,thi:-30,ene:200}};/* รอบ 211: นอนหลับบนเตียงในห้องคอนโด ฟื้นความสดชื่นเร็วกว่างีบบนม้านั่ง (ข้อเสนอของหัวหน้าวิศวกร) */
- const AWAYMIN=300000,AFLOOR=300,CRIT=150,REMIND=1800000,FCAP=15,FIT0=350,FITMIN=200;
+ const AWAYMIN=300000,AFLOOR=300,CRIT=150,REMIND=1800000,FCAP=15,FIT0=350,FITMIN=200,FITKEEP=850,REVIVE=500,FALLS='r_mwfall_1';/* รอบ 216: FITKEEP สมรรถภาพถึงระดับนักกีฬาแล้วไม่ลดลงอีก REVIVE ค่าหลังฟื้นจากหมดสติ */
  const lvl=v=>v<=0?4:v<=150?3:v<=300?2:v<=500?1:0;
  const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
   thi:['','เริ่มคอแห้ง','กระหายน้ำมาก','ปากแห้งจนเวียนหัว งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องดื่มน้ำก่อน กด V','ร่างกายขาดน้ำ ต้องดื่มน้ำเดี๋ยวนี้'],
@@ -26,7 +26,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pct=k=>{const v=get(k);return v===null?0:Math.round(v/10)};
  const dayNo=t=>{if(Number.isFinite(t))return Math.floor((t+TZ)/DAYMS);let n=sNow();try{const T9=MW.sys.time;if(T9&&typeof T9.gOf==='function')n=T9.gOf(n)}catch(e){}return Math.floor((n+TZ)/DAYMS)};/* รอบ 213 (ผู้บงการสั่ง 13:15): วันของร่างกาย (สมรรถภาพ กาแฟ) และวันของสัญญาเช่าคอนโดนับวันในเกม เวลาที่ส่งมาตรงๆ ใช้ตามที่ส่ง */
  /* ---------- สมรรถภาพ ---------- */
- const fitNow=()=>{const f=get('fit');if(f===null)return FIT0;const d=get('fitD')||0;if(!d)return f;const idle=dayNo()-d-3;return idle>0?Math.max(Math.min(f,FITMIN),f-idle*5):f};
+ const fitNow=()=>{const f=get('fit');if(f===null)return FIT0;if(f>=FITKEEP)return f;/* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ฝึกถึงระดับสูงแล้วไม่ลดลง */const d=get('fitD')||0;if(!d)return f;const idle=dayNo()-d-3;return idle>0?Math.max(Math.min(f,FITMIN),f-idle*5):f};
  const fitF=()=>Math.max(.8,Math.min(1.2,1.15-fitNow()/1000*.3));/* ตัวคูณความเหนื่อยและความกระหาย: สมรรถภาพ 35 = 1.045 สมรรถภาพ 100 = 0.85 */
  const fitLv=v=>v<250?'อ่อนแอ':v<450?'ปานกลาง':v<650?'แข็งแรง':v<850?'แข็งแรงมาก':'ระดับนักกีฬา';
  const fitTxt=()=>{const v=fitNow();return 'สมรรถภาพร่างกาย '+Math.round(v/10)+' จาก 100 ระดับ'+fitLv(v)};
@@ -40,11 +40,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const step=(dt,md)=>{const ST=STM();if(!ST||!ST.has()||!(dt>0))return;const R0=RATE[md]||RATE.awake,ff=md==='awake'?fitF():1;
   NK.forEach(k=>{let r=R0[k];if(md==='awake'&&k!=='hun')r*=ff;L.acc[k]+=r*dt/HRMS;const d=L.acc[k]<0?Math.ceil(L.acc[k]):Math.floor(L.acc[k]);if(!d)return;L.acc[k]-=d;const v0=get(k);if(v0===null)return;
    let v=v0+d;if(md==='away'&&d<0)v=Math.max(Math.min(v0,AFLOOR),v);v=Math.max(0,Math.min(1000,v));if(v!==v0)ST.set(k,v)})};
+ /* ---------- รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569 "ความหิวเหลือศูนย์ก็มีการตาย ตายอยู่ตรงไหนเกิดอยู่ตรงขอบตรงนั้น ตายในห้องคอนโดก็เกิดที่เดิม ค่าความหิวกลับมาอยู่ระดับกลางๆ"):
+    ความอิ่มหรือน้ำในร่างกายเหลือศูนย์ = หมดสติล้มลง (เสียงร่างล้มจริง) ฟื้นที่เดิม ถ้าล้มบนผิวถนนฟื้นที่ขอบทางใกล้ที่สุด ค่าที่หมดกลับมาอยู่ระดับกลาง 50 ---------- */
+ const edge=()=>{try{const T9=MW.sys.traffic;if(!T9||!T9.cross||!T9.cross(S.x,S.y).onRoad)return null;for(let r=1;r<=14;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=S.x+dx,y=S.y+dy;if(MW.zone(x,y)&&!T9.cross(x,y).onRoad&&MW.occ(x,y)>0&&!(MW.blk&&MW.blk(x,y,S.x,S.y)))return [x,y]}}catch(e){}return null};
+ const die=k=>{try{const ST=STM();if(!ST||!ST.has())return false;L.dead=(L.dead|0)+1;L.ex=null;L.sit=null;walk=false;
+   try{const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.on)BK.off(1)}catch(e){}
+   if(typeof mode!=='undefined'&&mode==='menu'){mode='play';mn=null}
+   try{const U=window.__AUDIO,A9=AUS();if(U&&U.knWant)U.knWant(FALLS,1);if(A9)A9.play(FALLS,{g:.8,bus:'sfx',att:.005,rel:.1})}catch(e){}
+   const e=edge();if(e){try{posAllow()}catch(x){}S.x=e[0];S.y=e[1];try{posNote()}catch(x){}}
+   ST.tx(d=>{NK.forEach(q=>{if(q!=='ene'&&d[q]<=0)d[q]=REVIVE});return true});
+   MW.tell((k==='thi'?'เจ้าขาดน้ำจนหมดสติ ล้มลงกับพื้น':'เจ้าอดอาหารจนหมดสติ ล้มลงกับพื้น')+' ครู่หนึ่งก็ฟื้นขึ้นมา'+(e?'ที่ขอบทาง พ้นจากผิวถนน':'ที่เดิม')+' ร่างกายยังอ่อนแรง ตอนนี้ '+statusLine()+' รีบหาอะไรกินและดื่ม',1);return true}catch(e){L.err++;MW.er('life','หมดสติ',e);return false}};
  const needTick=now=>{if(now-L.T<1000)return;L.T=now;const ST=STM();if(!MW.inMw||!ST||!ST.has()){L.live=0;return}
   const t=sNow(),nt=ST.get('nt');let dt=Number.isFinite(nt)?t-nt:0;if(!(dt>0))dt=0;const b4=NK.map(k=>lvl(get(k)));let back=0;
   if(!L.live||dt>AWAYMIN){if(dt>60000){step(Math.min(dt,30*DAYMS),'away');L.away++;if(dt>=1800000)back=1}L.live=1;NK.forEach(k=>{L.acc[k]=0})}
   else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):'awake');
   ST.set('nt',t);L.n++;
+  if(!back){const z0=NK.find(k=>k!=='ene'&&get(k)<=0);if(z0){die(z0);return}}/* รอบ 216: ความอิ่มหรือน้ำในร่างกายหมด = หมดสติ */
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
   if(back)setTimeout(()=>{try{if(MW.inMw)MW.tell('ระหว่างที่เจ้าไม่อยู่ ร่างนี้ได้พักผ่อน ตอนนี้ '+bodyLine())}catch(e){}},3500);
   else if(out.length&&!L.sit)MW.tell(out.join(' '))};
@@ -164,7 +175,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return F};
  function GRPOK(g){try{const A9=AUS();return !A9||!A9.GRP9||!!A9.GRP9[g]}catch(e){return false}}
  const put=()=>MW.npcPut(HND,DO);
- MW.reg('life',{eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,selfT,ALLT,HND,DO,put,
+ MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,selfT,ALLT,HND,DO,put,
   init:()=>{put()},
   tick:now=>{if(!MW.inMw){if(L.ex)L.ex=null;if(L.sit)L.sit=null;L.live=0;return}try{needTick(now)}catch(e){L.err++;MW.er('life','ค่าของร่างกาย',e)}try{lapTick(now);exTick(now);sitTick(now)}catch(e){L.err++;MW.er('life','ออกกำลังกาย',e)}},
   enter:()=>{L.live=0;L.T=0;L.lap.seq=[];L.lap.last=-1},
@@ -174,7 +185,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('l_npc','จุดออกกำลังกาย ม้านั่ง และทางเดินรอบสวน กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('l_self','ข้อทดสอบตัวเองของค่าร่างกาย ของกิน และท่าออกกำลังกาย',()=>selfT().length===0,null,{s:1});
  R('l_op','เครื่องดื่มขวดที่เปิดแล้ว: เป็นชนิดที่ดื่มได้หลายครั้ง และจำนวนครั้งที่เหลือน้อยกว่าจำนวนครั้งของขวด (รอบ 215)',()=>{const ST=STM();if(!ST||!ST.has())return true;const o=ST.get('op');return !o||Object.keys(o).every(k=>SIPS[k]>0&&o[k]>0&&o[k]<SIPS[k])},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{const o=d.op&&typeof d.op==='object'?d.op:(d.op={});Object.keys(o).forEach(k=>{if(!(SIPS[k]>0)||!(o[k]>0))delete o[k];else if(o[k]>=SIPS[k])o[k]=SIPS[k]-1});return true})},{g:1500});
- R('l_cap','ไฟล์เสียงเปิดปิดฝาขวดอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||(!!KNBY[CAPO]&&!!KNBY[CAPC]),null,{s:1});
+ R('l_cap','ไฟล์เสียงเปิดปิดฝาขวดอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||(!!KNBY[CAPO]&&!!KNBY[CAPC]&&!!KNBY[FALLS]),null,{s:1});
+ R('l_dead','ความอิ่มและน้ำในร่างกายไม่ค้างที่ศูนย์ (หมดแล้วต้องหมดสติและฟื้นที่ระดับกลาง รอบ 216)',()=>{const ST=STM();return !MW.inMw||!ST||!ST.has()||!(get('hun')<=0||get('thi')<=0)},()=>{die(get('thi')<=0?'thi':'hun')},{g:6000});
  R('l_err','ระบบชีวิตประจำวันไม่ผิดพลาด',()=>L.err===0,null);
  R('l_ex','ออกกำลังกายและนั่งม้านั่งได้เฉพาะตอนอยู่ในโลกปัจจุบัน และไม่ทำสองอย่างพร้อมกัน',()=>(MW.inMw||(!L.ex&&!L.sit))&&!(L.ex&&L.sit),()=>{if(!MW.inMw){L.ex=null;L.sit=null}else if(L.ex&&L.sit)L.sit=null},{g:1500});
  R('l_exend','ชุดออกกำลังกายไม่ค้างเกินเวลาของท่า',()=>!L.ex||Date.now()<L.ex.end+15000,()=>{L.ex=null},{g:3000});

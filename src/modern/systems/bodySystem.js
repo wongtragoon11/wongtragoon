@@ -27,12 +27,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const KC={};const kput=(k,L)=>L.split(' ').forEach(a=>{KC[a]=k});
  kput('ok','fwd back left right tl tr snap map nav go radar pradar pos enter del esc help guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14 checkin prem126');/* รอบ 208: เช็กอินรายวันและร้านหยกเซียนเป็นของบัญชี ใช้ได้ทุกโลก */
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
- kput('x','slot give auto med brk hpchk fly equip insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtN tgtP tgtCat pvp shipSit');
+ kput('x','slot give auto med brk hpchk fly equip insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtCat pvp shipSit');
  /* รอบ 209 (ผู้บงการสั่ง 6 ธ.ค. 2569 "ปุ่มของโลกเซียน กดในโลกมนุษย์แล้วไม่มีเสียง เพราะปุ่มพวกนั้นจะเอาไว้ใส่อะไรต่างๆ ในโลกมนุษย์"):
     ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (V กินและดื่ม G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
  kput('mwx','eatMenu quest skills');
  /* รอบ 210 ส่วนที่ 1 (ใบออกแบบ J210-1 ข้อ 7): ปุ่ม T ในโลกปัจจุบัน = ฟังรถและทางข้าม (คำสั่ง party ของโลกผู้ฝึกตน ทีมของผู้ฝึกตน ใช้ต่อในโลกผู้ฝึกตนเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
  kput('mwx','party');
+ /* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ปุ่ม Tab และ Shift Tab ในโลกปัจจุบัน = เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น (ในโลกผู้ฝึกตนเป็นการเลือกเป้าอสูรเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
+ kput('mwx','tgtN tgtP');
  /* ชื่อสิ่งที่ปิด (พูดให้ผู้เล่นรู้ว่ากดอะไรไป) */
  const LB={slot:'วิชา',give:'การมอบของให้ผู้เล่นอื่น',auto:'การใช้วิชาอัตโนมัติ',skills:'วิชาและทักษะ',med:'การนั่งสมาธิ',brk:'การทะลวงขั้น',hpchk:'การเช็กเลือดเป้าหมาย',fly:'การขี่กระบี่เหาะ',
   quest:'เควสต์',party:'ทีมของผู้ฝึกตน',equip:'อุปกรณ์',insight:'ใจยุทธ์',wheel:'วงล้อโชคชะตา',secrets:'ตำราลับ',rumors:'ข่าวลือยุทธภพ',forbid:'ศาสตร์ต้องห้าม',
@@ -70,7 +72,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ */
  /* รอบ 209: คำสั่งของชีวิตในเมือง (ชนิด mwx) ในโลกปัจจุบัน */
  const MWR={eatMenu:()=>{const L9=MW.sys.life;if(L9)L9.eatMenu()},quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
-  party:()=>{const T9=MW.sys.traffic;if(T9)T9.listen()}};/* รอบ 210: T ฟังรถและทางข้าม */
+  party:()=>{const T9=MW.sys.traffic;if(T9)T9.listen()},
+  tgtN:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(1)},tgtP:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(-1)}};/* รอบ 210: T ฟังรถและทางข้าม */
  const CLOSERS=['inv','map','help','skills','equip','whoOn','npcrank','msgset','prstat','fr196'];/* คำสั่งที่ตัวรับปุ่มของเกมปิดเมนูที่เปิดอยู่ให้ก่อนทำคำสั่ง */
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ
     รอบ 209: คำสั่งของโลกผู้ฝึกตนที่ปิด ไม่พูดอะไรเลย (ผู้บงการสั่ง) เว้นกรณีเดียว: ปุ่มนั้นเพิ่งปิดเมนูที่เปิดค้างอยู่ ต้องบอกว่า ปิดเมนู ไม่อย่างนั้นคนที่ใช้ตัวอ่านหน้าจอจะไม่รู้ว่าเมนูปิดไปแล้ว */

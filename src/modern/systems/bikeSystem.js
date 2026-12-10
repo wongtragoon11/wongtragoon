@@ -189,6 +189,20 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r215'&&!newer('r215',String(n.gd||''))&&Number.isFinite(n.id)?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r215');if(o){if(o.id<=mx){o.id=mx+1;return 1}return 0}
   NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r215',h:H15,b:NB15.slice()});return 1}catch(e){bad('ข่าวรอบ 215',e)}return 0};
  const newsOk15=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r215');return !!n&&!NEWS.some(x=>x&&x!==n&&!newer('r215',String(x.gd||''))&&/^r2\d\d$/.test(String(x.gd||''))&&x.id>=n.id)};
+ /* ---------- ข่าวรอบ 216 (F5) ลงหลังข่าวรอบ 215 ---------- */
+ const H16='รอบ 216: ข้างในข้างนอกอาคารแยกกัน ปุ่ม Tab เลือกสิ่งรอบตัว และหมดสติเมื่ออดอาหาร';
+ const NB16=['อยู่ในร้านสะดวกซื้อ กด A บอกเฉพาะของในร้าน อยู่นอกร้าน กด A ไม่บอกของในร้านอีกแล้ว',
+  'ปุ่ม Tab ในโลกปัจจุบัน เลื่อนเลือกสิ่งรอบตัวทีละอย่าง เรียงจากใกล้ไปไกล เฉพาะฝั่งเดียวกับเจ้า กด Shift Tab ย้อนกลับ เลือกแล้วล็อกเป็นเป้าหมาย กด Shift N เดินไปเอง',
+  'คนในร้านกับคนนอกร้านไม่เห็นกัน ทั้งปุ่ม P ผู้เล่นรอบตัว และการเลือกเป้าผู้เล่น',
+  'ความอิ่มหรือน้ำในร่างกายหมดจนเหลือศูนย์ เจ้าจะหมดสติล้มลง แล้วฟื้นที่เดิม ถ้าล้มบนถนนจะฟื้นที่ขอบทาง ค่าที่หมดกลับมาอยู่ระดับกลาง',
+  'สมรรถภาพที่ฝึกจนถึงระดับนักกีฬา 85 ขึ้นไป จะไม่ลดลงอีกแม้หยุดออกกำลังกาย',
+  'ประกาศโดย รักษ์ขนม'];
+ const nPut16=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r215'))return 0;
+  const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r216'&&!newer('r216',String(n.gd||''))&&Number.isFinite(n.id)?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r216');if(o){if(o.id<=mx){o.id=mx+1;return 1}return 0}
+  NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r216',h:H16,b:NB16.slice()});return 1}catch(e){bad('ข่าวรอบ 216',e)}return 0};
+ const newsOk16=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r216');return !!n&&!NEWS.some(x=>x&&x!==n&&!newer('r216',String(x.gd||''))&&/^r2\d\d$/.test(String(x.gd||''))&&x.id>=n.id)};
+ const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,5);
+ const gOpen16=()=>{try{menu('คู่มือ '+TT16,G16.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide16',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 216',e)}};
  const TT15='ได้ยินเสียงรถของคนอื่น เครื่องดื่มขวดดื่มได้หลายครั้ง และของกินเพิ่ม รอบ 215';
  const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: เปิดเมนูกินและดื่ม ปุ่ม V เลือกเครื่องดื่ม แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
   'เสียงเปิดปิดฝาขวดตอนนี้เป็นเสียงบันทึกจริงของฝาพลาสติก กำลังหาเสียงฝาเกลียวขวดน้ำแท้มาแทน']);
@@ -206,7 +220,8 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   'มือถือ: ปุ่มตามสถานการณ์มีปุ่มรถครบ สตาร์ท เกียร์ขึ้น เกียร์ลง ออกรถหรือเบรก เลี้ยวซ้าย เลี้ยวขวา บีบแตร ลงจากรถ เรียกรถ และคืนรถ',
   'ขี่รถเข้าอาคารไม่ได้ จอดหน้าประตูแล้วเดินเข้า ขี่อยู่ไม่มีเสียงเท้า'];
  const gOpen13=()=>{try{menu('คู่มือ '+TT13,G13.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide13',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรถ',e)}};
- const gPut13=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r213!==gOpen13){O.r213=gOpen13;f++}if(O.r214!==gOpen13){O.r214=gOpen13;f++}if(O.r215!==gOpen15){O.r215=gOpen15;f++}}catch(e){}
+ const gPut13=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r213!==gOpen13){O.r213=gOpen13;f++}if(O.r214!==gOpen13){O.r214=gOpen13;f++}if(O.r215!==gOpen15){O.r215=gOpen15;f++}if(O.r216!==gOpen16){O.r216=gOpen16;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT16)){G.push([TT16,G16.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT15)){G.push([TT15,G15.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT13);if(!e){G.push([TT13,G13.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G13.length||e[1].some((t,i)=>t!==G13[i])){e[1]=G13.slice();f++}}}catch(e){}return f};
  const ride=()=>B.on?1:0;
@@ -215,15 +230,15 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');
   T(GN(-1)==='เกียร์ถอยหลัง'&&GN(0)==='เกียร์ว่าง'&&GN(3)==='เกียร์ 3','ชื่อเกียร์ผิด');
   T(NB13.length===8&&!NB13.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 213 ผิด');
-  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
+  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB16.length===6&&G16.length===5&&!NB16.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวรอบ 216 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
   T(BT.every(b=>!!b.E&&b.id>0&&b.ref>0&&b.cr>b.id&&b.mx>b.cr&&b.ex>0&&b.ex<1&&b.gv>0&&b.gv<1),'ตารางรอบเครื่องผิด');
   const t0=B.t;try{for(let i=0;i<BT.length;i++){B.t=i;const b=BT[i],r0=rate(b.id),r1=rate(b.cr),r2=rate(b.mx);T(Math.abs(r0-1)<.2&&r1>r0+.5&&r2>=r1&&r2<=2.6&&rate(NaN)>=.8,'ระดับเสียงตามรอบเครื่องผิด '+b.k);
    T(SPD(2)/SPD(1)<1&&SPD(4)/SPD(3)<1,'อัตราทดเกียร์ผิด '+b.k)}}finally{B.t=t0}return E};
- MW.reg('bike',{getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
+ MW.reg('bike',{nPut16,newsOk16,gOpen16,getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
   init:()=>{gPut13();window.__MWRIDE=ride;window.__MWBKRX=rxEng;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true)}catch(e){bad('ปุ่มตัวเลข',e)}if(!B.iv)B.iv=setInterval(drive,50)},
   leave:()=>{off(1);B.has=0;B.quit=0;rxAll()},
-  start:()=>{try{nPut13();nPut14();nPut15();gPut13();setTimeout(gPut13,4000)}catch(e){}},/* รอบ 214: ลงข่าวรอบ 213 และ 214 ตอนเริ่มโลก (ต่อจากข่าวรอบ 211 ของระบบบ้าน) ไม่รอตัวซ่อม */
-  tick:()=>{const t9=Date.now();if(t9-(B.gT||0)>=2000){B.gT=t9;gPut13()}if(!B.nw&&MW.started&&typeof NEWS!=='undefined'){try{nPut13();nPut14();nPut15();B.nw=newsOk15()?1:0}catch(e){}}tick()}});
+  start:()=>{try{nPut13();nPut14();nPut15();nPut16();gPut13();setTimeout(gPut13,4000)}catch(e){}},/* รอบ 214: ลงข่าวรอบ 213 และ 214 ตอนเริ่มโลก (ต่อจากข่าวรอบ 211 ของระบบบ้าน) ไม่รอตัวซ่อม */
+  tick:()=>{const t9=Date.now();if(t9-(B.gT||0)>=2000){B.gT=t9;gPut13()}if(!B.nw&&MW.started&&typeof NEWS!=='undefined'){try{nPut13();nPut14();nPut15();nPut16();B.nw=newsOk16()?1:0}catch(e){}}tick()}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'bike'},o||{}));
  const okSt=()=>[-1,0,1,2,3,4].indexOf(B.g)>=0&&Number.isInteger(B.dir)&&B.dir>=0&&B.dir<8&&B.dir%2===0&&(!B.on||!!B.has)&&(!B.eng||!!B.has)&&(!B.mv||(!!B.on&&!!B.eng&&B.g!==0))&&(!B.auto||!!B.on)&&Number.isFinite(B.x)&&Number.isFinite(B.y);
  R('bk_st','สถานะรถมอเตอร์ไซค์ถูกต้อง (ขี่อยู่ต้องมีรถ เครื่องติดต้องมีรถ วิ่งต้องขี่อยู่ เครื่องติดและเข้าเกียร์ เกียร์ถอยหลังถึง 4 หันตามทิศหลัก)',okSt,()=>{if([-1,0,1,2,3,4].indexOf(B.g)<0)B.g=0;if(!(Number.isInteger(B.dir)&&B.dir>=0&&B.dir<8&&B.dir%2===0))B.dir=0;if(!B.has){B.on=0;B.eng=0;vClose()}if(!B.on){B.mv=0;B.auto=0}if(!B.eng||B.g===0)B.mv=0;if(!Number.isFinite(B.x)||!Number.isFinite(B.y)){B.x=S.x;B.y=S.y}});
@@ -234,9 +249,10 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  R('bk_rx','ตัวรับเสียงรถของผู้เล่นอื่นพร้อม เสียงรถคนอื่นไม่เกิน 6 คัน และไม่ค้างตอนอยู่ในอาคารหรือนอกโลกปัจจุบัน',()=>window.__MWBKRX===rxEng&&RV.size<=RXMAX&&(RV.size===0||(MW.inMw&&!indoor())),()=>{window.__MWBKRX=rxEng;if(!MW.inMw||indoor()||RV.size>RXMAX)rxAll()},{g:2000});
  R('bk_one','เสียงเครื่องที่เล่นอยู่เป็นไฟล์ของรถคันที่ใช้อยู่',()=>!EV.v||EV.v.n===TY().E,()=>{if(EV.v&&EV.v.n!==TY().E)vClose(1)});
  R('bk_ride','ตัวบอกว่ากำลังขี่รถ (ปิดเสียงเท้าตอนขี่) พร้อมใช้',()=>typeof window.__MWRIDE==='function',()=>{window.__MWRIDE=ride});
+ R('bk_news16','ข่าวรอบ 216 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 215',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r215')||newsOk16(),()=>{nPut16()},{g:2500});
  R('bk_news15','ข่าวรอบ 215 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 214',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r214')||newsOk15(),()=>{nPut15()},{g:2500});
  R('bk_news14','ข่าวรอบ 214 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 213',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r213')||newsOk14(),()=>{nPut14()},{g:2500});
- R('bk_guide','คู่มือละเอียดของรถมอเตอร์ไซค์ (ข่าวรอบ 213 และ 214) อยู่ในคู่มือของใหม่',()=>!!window.__GOPEN&&window.__GOPEN.r213===gOpen13&&window.__GOPEN.r214===gOpen13&&window.__GOPEN.r215===gOpen15&&(!Array.isArray(window.__GDX)||window.__GDX.some(x=>x&&x[0]===TT13&&Array.isArray(x[1])&&x[1].length===G13.length)),()=>{gPut13()},{g:5000});
+ R('bk_guide','คู่มือละเอียดของรถมอเตอร์ไซค์ (ข่าวรอบ 213 และ 214) อยู่ในคู่มือของใหม่',()=>!!window.__GOPEN&&window.__GOPEN.r213===gOpen13&&window.__GOPEN.r214===gOpen13&&window.__GOPEN.r215===gOpen15&&window.__GOPEN.r216===gOpen16&&(!Array.isArray(window.__GDX)||window.__GDX.some(x=>x&&x[0]===TT13&&Array.isArray(x[1])&&x[1].length===G13.length)),()=>{gPut13()},{g:5000});
  R('bk_news','ข่าวรอบ 213 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 212',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r211')||newsOk13(),()=>{nPut13()},{g:2000});
  R('bk_files','ไฟล์เสียงรถทั้ง 3 คันอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||BT.every(b=>[b.E,b.st,b.hn].every(f=>!f||!!KNBY[f])),null,{s:1});
  R('bk_self','ข้อทดสอบตัวเองของรถมอเตอร์ไซค์',()=>selfT().length===0,null,{s:1});

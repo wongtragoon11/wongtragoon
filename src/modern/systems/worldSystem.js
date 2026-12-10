@@ -108,6 +108,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sideAt=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,STO.b))return 's';if(inR(l,t,CONDO.b))return 'c';return ''};
  const meSide=()=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'c'}catch(e){}return sideAt(S.x,S.y)};
  const occ=(x,y)=>{try{if(!MW.inMw||!Number.isFinite(x)||!Number.isFinite(y))return 1;if(x===S.x&&y===S.y)return 1;const a=meSide(),b=sideAt(x,y);if(a==='c'||b==='c')return 0;return a===b?1:0}catch(e){return 1}};
+ /* ---------- รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569 "เข้าเซเว่นให้แท็บได้แต่ของที่อยู่ในเซเว่น ออกมานอกเซเว่นแท็บได้แต่สิ่งที่อยู่ด้านนอก"):
+    ปุ่ม Tab และ Shift Tab ในโลกปัจจุบัน เลื่อนเลือกสิ่งรอบตัวทีละอย่าง (ตู้ เคาน์เตอร์ ป้าย และสถานที่ เช่น ลานหน้าร้าน ทางม้าลาย ปากซอย) ในระยะ 39 ก้าว เรียงจากใกล้ไปไกล เฉพาะฝั่งเดียวกับผู้เล่น (MW.occ)
+    เลือกแล้วล็อกเป็นเป้าหมายเดินอัตโนมัติ (ตัวเดียวกับปุ่ม M) กด N ถามทิศ กด Shift N เดินไปเอง / ในคอนโดใช้เมนูของคอนโด (ระบบบ้าน) ---------- */
+ const TB={sel:null,n:0,err:0};
+ const tabList=()=>{try{const z=zoneAt(S.x,S.y);if(!z)return [];const seen={};return W.filter(w=>{if(!w||!(w.npc||w.mw)||!w.n||w.z!==z.id||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!(Math.hypot(w.x-S.x,w.y-S.y)<=39)||!(occ(w.x,w.y)>0))return false;const k=w.n+'@'+w.x+','+w.y;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))}catch(e){return []}};
+ const tab=d=>{try{if(!MW.inMw||mode!=='play')return false;const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return false;const L=tabList();TB.n++;
+   if(!L.length){TB.sel=null;MW.tell('รอบตัวในระยะ 39 ก้าวไม่มีอะไรให้เลือก',1);return true}
+   let i=L.indexOf(TB.sel);i=i<0?(d<0?L.length-1:0):(i+(d<0?-1:1)+L.length)%L.length;const w=L[i];TB.sel=w;goal=w;walk=false;
+   MW.tell('ที่ '+(i+1)+' จาก '+L.length+' '+String(w.n).replace(/ \(กด.*$/,'')+' '+rel(w.x-S.x,w.y-S.y)+' ล็อกเป็นเป้าหมายแล้ว กด Shift N เดินไปเอง',1);return true}catch(e){TB.err++;MW.er('world','ปุ่ม Tab',e);return false}};
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())}catch(e){return false}};
  const ambF=()=>indoorNow()?.15:1;
  const blk=(nx,ny,fx,fy)=>{try{const p=loc(nx,ny);if(!p)return '';const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
@@ -205,12 +214,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,
-  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF},
+  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;window.__MWTAB=tab},tab,tabList,TB,
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   leave:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   dgh:is=>{try{const r=reach();if(r.no.length)is.push('โลกปัจจุบัน แผนที่: ที่หมายที่เดินไปไม่ถึงจากจุดมาถึง '+r.no.join(' / '));if(r.pocket)is.push('โลกปัจจุบัน แผนที่: มีช่องที่เดินได้แต่ถูกตัดขาดจากจุดมาถึง '+r.pocket+' ช่อง')}catch(e){is.push('โลกปัจจุบัน แผนที่: ตัวค้นเส้นทางตอนเริ่มพัง '+e.message)}}});
  MW.rule('w_zone','เขตหมู่บ้านรื่นรมย์อยู่ในตารางเขต ป้ายเขตปลอดภัยและป้ายโลกปัจจุบันครบ',()=>{const z=Z.find(q=>q.id===ZID);return !!z&&z.mw===1&&z.safe===1&&z.b===0&&z.min===0&&Array.isArray(z.r)&&z.r.length===4&&z.r.every((v,i)=>v===ZO.r[i])},()=>{zPut()},{sys:'world'});
  MW.rule('w_fz','พื้นตั้งต้นของเขตหมู่บ้านรื่นรมย์',()=>!!window.__FZ77&&window.__FZ77[ZID]==='mws',()=>{fzPut()},{sys:'world'});
+ MW.rule('w_tab','ปุ่ม Tab ของโลกปัจจุบัน (เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น) ชี้มาที่ระบบแผนที่',()=>window.__MWTAB===tab,()=>{window.__MWTAB=tab},{sys:'world'});/* สิ่งที่เลือกค้างไว้แล้วผู้เล่นเดินข้ามประตูไปอีกฝั่ง: กด Tab ครั้งถัดไปเริ่มนับใหม่จากสิ่งที่ใกล้ที่สุดของฝั่งที่ยืนอยู่ */
  MW.rule('w_occ','ตัวแยกข้างในกับข้างนอกอาคาร (MW.occ) และตัวหรี่บรรยากาศข้างนอกในอาคาร (MW.ambF) ชี้มาที่ระบบแผนที่',()=>MW.occ===occ&&MW.ambF===ambF,()=>{MW.occ=occ;MW.ambF=ambF},{sys:'world'});
  MW.rule('w_api','ช่องการชน ตัวหาเส้นทาง พื้น และที่อยู่ ชี้มาที่ระบบแผนที่',()=>MW.blk===blk&&MW.next===next&&MW.surf===surf&&MW.where===where,()=>{MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},{sys:'world'});
  MW.rule('w_grid','กริดของหมู่บ้านรื่นรมย์ไม่เปลี่ยนระหว่างเล่น',()=>{const n=Date.now();if(n-sumT>30000){sumT=n;W9.sumOk=fnv(G)===SUM?1:0}return W9.sumOk===1},()=>{G.set(build());W9.sumOk=fnv(G)===SUM?1:0;sumT=Date.now()},{sys:'world'});
