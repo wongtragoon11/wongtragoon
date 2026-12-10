@@ -196,12 +196,13 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   'คนในร้านกับคนนอกร้านไม่เห็นกัน ทั้งปุ่ม P ผู้เล่นรอบตัว และการเลือกเป้าผู้เล่น',
   'ความอิ่มหรือน้ำในร่างกายหมดจนเหลือศูนย์ เจ้าจะหมดสติล้มลง แล้วฟื้นที่เดิม ถ้าล้มบนถนนจะฟื้นที่ขอบทาง ค่าที่หมดกลับมาอยู่ระดับกลาง',
   'สมรรถภาพที่ฝึกจนถึงระดับนักกีฬา 85 ขึ้นไป จะไม่ลดลงอีกแม้หยุดออกกำลังกาย',
+  'แก้เดินอัตโนมัติ (กด M หรือ Shift N) ตอนรถเยอะ เดิมรอรถเกินครึ่งวินาทีแล้วเกมสั่งหยุดกลางทางพร้อมบอกว่าเดินวนที่เดิม ตอนนี้ยืนรอรถผ่านแล้วเดินต่อเอง รอได้นานสุด 20 วินาที',
   'ประกาศโดย รักษ์ขนม'];
  const nPut16=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r215'))return 0;
   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r216'&&!newer('r216',String(n.gd||''))&&Number.isFinite(n.id)?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r216');if(o){if(o.id<=mx){o.id=mx+1;return 1}return 0}
   NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r216',h:H16,b:NB16.slice()});return 1}catch(e){bad('ข่าวรอบ 216',e)}return 0};
  const newsOk16=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r216');return !!n&&!NEWS.some(x=>x&&x!==n&&!newer('r216',String(x.gd||''))&&/^r2\d\d$/.test(String(x.gd||''))&&x.id>=n.id)};
- const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,5);
+ const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,6);
  const gOpen16=()=>{try{menu('คู่มือ '+TT16,G16.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide16',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 216',e)}};
  const TT15='ได้ยินเสียงรถของคนอื่น เครื่องดื่มขวดดื่มได้หลายครั้ง และของกินเพิ่ม รอบ 215';
  const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: เปิดเมนูกินและดื่ม ปุ่ม V เลือกเครื่องดื่ม แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
@@ -230,7 +231,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');
   T(GN(-1)==='เกียร์ถอยหลัง'&&GN(0)==='เกียร์ว่าง'&&GN(3)==='เกียร์ 3','ชื่อเกียร์ผิด');
   T(NB13.length===8&&!NB13.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 213 ผิด');
-  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB16.length===6&&G16.length===5&&!NB16.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวรอบ 216 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
+  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB16.length===7&&G16.length===6&&!NB16.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวรอบ 216 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
   T(BT.every(b=>!!b.E&&b.id>0&&b.ref>0&&b.cr>b.id&&b.mx>b.cr&&b.ex>0&&b.ex<1&&b.gv>0&&b.gv<1),'ตารางรอบเครื่องผิด');
   const t0=B.t;try{for(let i=0;i<BT.length;i++){B.t=i;const b=BT[i],r0=rate(b.id),r1=rate(b.cr),r2=rate(b.mx);T(Math.abs(r0-1)<.2&&r1>r0+.5&&r2>=r1&&r2<=2.6&&rate(NaN)>=.8,'ระดับเสียงตามรอบเครื่องผิด '+b.k);
    T(SPD(2)/SPD(1)<1&&SPD(4)/SPD(3)<1,'อัตราทดเกียร์ผิด '+b.k)}}finally{B.t=t0}return E};

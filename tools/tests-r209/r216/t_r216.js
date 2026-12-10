@@ -1,5 +1,5 @@
 // รอบ 216: ข้างในกับข้างนอกร้านแยกกันทุกปุ่มค้นหา (A Tab P) และปุ่ม Tab เลือกสิ่งรอบตัวในโลกปัจจุบัน ทดสอบ 2 เครื่อง คนหนึ่งในร้าน คนหนึ่งนอกร้าน
-// ใช้: node r216/t_r216.js ไฟล์เกม   ต้องได้ 12 ข้อ ใช้เวลาราว 2 นาที
+// ใช้: node r216/t_r216.js ไฟล์เกม   ต้องได้ 14 ข้อ ใช้เวลาราว 3 นาที
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const L = require('../r210/lib210');
 (async () => {
@@ -51,6 +51,25 @@ const L = require('../r210/lib210');
   T('11 น้ำในร่างกายเหลือศูนย์ตอนยืนบนถนน: หมดสติแล้วฟื้นที่ขอบทาง พ้นผิวถนน น้ำกลับมาระดับกลาง', !!road && k2.thi === 500 && k2.on === false && k2.d >= 1 && k2.d <= 20 && /^เจ้าขาดน้ำจนหมดสติ ล้มลงกับพื้น ครู่หนึ่งก็ฟื้นขึ้นมาที่ขอบทาง พ้นจากผิวถนน/.test(k2.say) && k2.bad.length === 0, { road, k2 });
   const k3 = await A.ev(`(()=>{const s=${ST},l=${LF},d=l.dayNo();s.set('fit',900);s.set('fitD',d-30);const a=l.fitNow();s.set('fit',600);const b=l.fitNow();s.set('fitD',d);return {a,b,keep:l.FITKEEP}})()`);
   T('12 สมรรถภาพถึงระดับนักกีฬา (85) แล้วไม่ลดลงแม้ไม่ออกกำลังกาย 30 วัน ต่ำกว่านั้นยังลดตามเดิม', k3.a === 900 && k3.b < 600 && k3.b >= 200 && k3.keep === 850, k3);
+  // เดินอัตโนมัติรอรถผ่าน (แก้ 11 ธ.ค. 2569): ให้ระบบจราจรบอกว่าช่องข้างหน้ามีรถวิ่งผ่านตามเวลาที่กำหนด (รถจำลองของชุดทดสอบเท่านั้น) แล้วดูว่าตัวเดินของเกมรอและเดินต่อเอง
+  const stub = ms => B.ev(`(()=>{const T=window.__MW.sys.traffic;if(!window.__occ0)window.__occ0=T.occ;const u=Date.now()+${ms};T.occ=(x,y)=>Date.now()<u?{v:5,pm:0,why:'',P:{th:'รถทดสอบ'}}:window.__occ0(x,y);return 1})()`);
+  const unstub = () => B.ev("(()=>{const T=window.__MW.sys.traffic;if(window.__occ0){T.occ=window.__occ0;window.__occ0=null}return 1})()");
+  const gd = () => B.ev("goal?Math.hypot(goal.x-S.x,goal.y-S.y):-1");
+  const farGoal = async () => { const n = await B.ev('window.__MW.sys.world.tabList().length'), ds = []; for (let i = 0; i < n; i++) { await press(B, 'Tab', false, 220); ds.push(await gd()) } const ok = ds.filter(d => d >= 3 && d <= 39); if (!ok.length) return -1; const want = ok.reduce((a, d) => Math.abs(d - 10) < Math.abs(a - 10) ? d : a, ok[0]); for (let i = 0; i < n; i++) { await press(B, 'Tab', false, 220); const d = await gd(); if (Math.abs(d - want) < 1e-6) return d } return -1 };
+  const saysOf = t0 => `window.__SAYS.filter(x=>x[0]>=${t0}).map(x=>String(x[1]))`;
+  await tp(B, 350, 308); await sleep(700);
+  const g14 = await farGoal(), p14 = await B.ev('[S.x,S.y]'), t14 = await B.ev('Date.now()');
+  await stub(3000); await B.ev("(A.go(),1)"); await sleep(1900);
+  const mid = await B.ev(`({walk,x:S.x,y:S.y,n:window.__MW.sys.world.TW.n,sy:${saysOf(t14)}})`);
+  for (let i = 0; i < 240; i++) { if (!(await B.ev('walk'))) break; await sleep(250) }
+  const end = await B.ev(`({walk,d:goal?Math.hypot(goal.x-S.x,goal.y-S.y):-1,g:window.__MWWG,sy:${saysOf(t14)}.slice(-6)})`); await unstub();
+  T('14 เดินอัตโนมัติเจอรถขวางช่องข้างหน้า 3 วินาที: ยืนรอที่เดิม ไม่ถูกสั่งหยุด เกมบอกว่ารอรถผ่าน รถไปแล้วเดินต่อเองจนถึงเป้าหมาย ไม่มีคำว่าเดินวนที่เดิม', g14 >= 3 && mid.walk === true && mid.x === p14[0] && mid.y === p14[1] && mid.n >= 1 && mid.sy.includes('รอรถทดสอบผ่านก่อน แล้วเดินต่อเอง') && end.walk === false && end.d >= 0 && end.d <= 2.5 && end.g === 1 && end.sy.some(t => /^ถึง/.test(t)) && !end.sy.some(t => /^หยุด:/.test(t)) && !mid.sy.some(t => /^หยุด:/.test(t)), { g14, mid, end });
+  await tp(B, 350, 308); await sleep(700);
+  const g15 = await farGoal(), t15 = await B.ev('Date.now()');
+  await stub(60000); await B.ev("(A.go(),1)"); await sleep(1500); const w15 = await B.ev('walk');
+  await B.ev("(window.__MW.sys.world.TW.t0-=20000,1)"); await sleep(900);
+  const e15 = await B.ev(`({walk,sy:${saysOf(t15)}})`); await unstub();
+  T('15 รอรถเกิน 20 วินาทีแล้วรถยังขวางอยู่: เดินอัตโนมัติหยุดเอง เกมบอกว่ามีรถวิ่งผ่านตรงหน้า (ไม่ใช่บอกว่าเดินวนที่เดิม)', g15 >= 3 && w15 === true && e15.walk === false && e15.sy.includes('อันตราย รถทดสอบกำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้') && !e15.sy.some(t => /เดินวนที่เดิม/.test(t)), { g15, w15, e15 });
   await tp(A, 350, 325);
   await sleep(1500);
   const fa = await A.ev("({bad:window.__MW.run('all').map(r=>r.id),e:window.__MW.sys.world.TB.err})"), fb = await B.ev("({bad:window.__MW.run('all').map(r=>r.id),e:window.__MW.sys.world.TB.err})");

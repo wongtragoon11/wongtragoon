@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1796929139109">
+<meta name="ipo-build" content="1796936679511">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -1249,7 +1249,7 @@ setInterval(()=>{if(!walk){if(awHist.length)awHist.length=0;return}if(mode!=='pl
  if(window.__MW&&window.__MW.here())ch=window.__MW.next(goal);else if(SOLID.length)ch=swNext(goal);/* รอบ 206: โลกปัจจุบันใช้ตัวหาเส้นทางบนกริดของเขต *//* รอบที่ 15: เส้นตรงถึงเป้าทะลุตัวอาคาร = คำนวณทางอ้อมรอบอาคาร (BFS ในเขตเดียวกัน) */
  for(const a of [[sx,sy],[sx,0],[0,sy]]){if(!ch&&(a[0]||a[1])&&free(a[0],a[1])){ch=a;break}}
  if(!ch){const sd=sx&&!sy?[[0,1],[0,-1]]:sy&&!sx?[[1,0],[-1,0]]:[];for(const a of sd){if(free(a[0],a[1])){ch=a;break}}}/* ทางตรงมีคนขวาง: ก้าวอ้อมข้างหนึ่งก้าว ไม่หยุดเดินทันที */
- {const key=S.x+','+S.y;if(awHist.filter(k=>k===key).length>=3){walk=false;awHist.length=0;return say('หยุด: เดินวนที่เดิม ไปต่อไม่ได้')}awHist.push(key);if(awHist.length>12)awHist.shift()}/* กันเดินวน: ยืนจุดเดิมครบ 3 ครั้งใน 12 ก้าวล่าสุด หยุดเอง */
+ {const key=S.x+','+S.y,wt=!!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600);window.__MWWG=1;if(!wt){if(awHist.filter(k=>k===key).length>=3){walk=false;awHist.length=0;return say('หยุด: เดินวนที่เดิม ไปต่อไม่ได้')}awHist.push(key);if(awHist.length>12)awHist.shift()}}/* รอบ 216: กำลังรอรถผ่านไม่ใช่เดินวนที่เดิม *//* กันเดินวน: ยืนจุดเดิมครบ 3 ครั้งใน 12 ก้าวล่าสุด หยุดเอง */
  if(!ch){walk=false;return say('หยุด: ไม่มีทางไปต่อ')}const zn=zoneAt(S.x+ch[0],S.y+ch[1]);if(zn.min>S.step&&!godOn()){walk=false;return say('หยุด: ข้างหน้าคือ '+zn.n+' อันตรายเกินระดับของเจ้า')}
  const f=DX.findIndex((v,i)=>v===ch[0]&&DY[i]===ch[1]);S.f=f;const px=S.x,py=S.y;move(f);if(walk&&S.x===px&&S.y===py&&!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600)){walk=false;say('หยุด: ก้าวต่อไปไม่ได้')}/* รอบ 212: กำลังรอรถผ่านไม่ใช่ก้าวไม่ได้ *//* move() สั่งหยุดเองเกือบทุกกรณี บรรทัดนี้กันกรณีที่เหลือไม่ให้ค้างวนเดินอยู่กับที่ */render()},20);
 CHK.push(()=>{const o=[];if(!Array.isArray(awHist)||awHist.length>12)o.push('เดินอัตโนมัติ: ประวัติตำแหน่งผิดปกติ');if(walk&&!goal)o.push('เดินอัตโนมัติ: เปิดเดินอยู่แต่ไม่มีเป้าหมาย');if(walk&&goal&&!(Number.isFinite(goal.x)&&Number.isFinite(goal.y)))o.push('เดินอัตโนมัติ: พิกัดเป้าหมายผิดปกติ');return o});
@@ -21233,6 +21233,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   dgh:is=>{try{const r=reach();if(r.no.length)is.push('โลกปัจจุบัน แผนที่: ที่หมายที่เดินไปไม่ถึงจากจุดมาถึง '+r.no.join(' / '));if(r.pocket)is.push('โลกปัจจุบัน แผนที่: มีช่องที่เดินได้แต่ถูกตัดขาดจากจุดมาถึง '+r.pocket+' ช่อง')}catch(e){is.push('โลกปัจจุบัน แผนที่: ตัวค้นเส้นทางตอนเริ่มพัง '+e.message)}}});
  MW.rule('w_zone','เขตหมู่บ้านรื่นรมย์อยู่ในตารางเขต ป้ายเขตปลอดภัยและป้ายโลกปัจจุบันครบ',()=>{const z=Z.find(q=>q.id===ZID);return !!z&&z.mw===1&&z.safe===1&&z.b===0&&z.min===0&&Array.isArray(z.r)&&z.r.length===4&&z.r.every((v,i)=>v===ZO.r[i])},()=>{zPut()},{sys:'world'});
  MW.rule('w_fz','พื้นตั้งต้นของเขตหมู่บ้านรื่นรมย์',()=>!!window.__FZ77&&window.__FZ77[ZID]==='mws',()=>{fzPut()},{sys:'world'});
+ MW.rule('w_wait','ตัวเดินอัตโนมัติของเกมเป็นรุ่นที่รอรถผ่านได้โดยตัวกันเดินวนไม่สั่งหยุด',()=>typeof awHist==='undefined'||!Array.isArray(awHist)||!awHist.length||window.__MWWG===1,()=>{},{sys:'world'});/* รอบ 216: ตัวเดินต้นฉบับ (แก้ในไฟล์เกมโดยตัวสร้าง) ตั้ง window.__MWWG ก่อนจดตำแหน่งลง awHist ทุกจังหวะ ถ้า awHist มีตำแหน่งแต่ไม่มีเครื่องหมาย แปลว่าไฟล์เกมเป็นตัวเดินรุ่นเก่าที่รอรถเกินครึ่งวินาทีแล้วหยุดกลางทาง (ซ่อมเองไม่ได้ ต้องสร้างเกมใหม่ จึงรายงานอย่างเดียว) */
  MW.rule('w_tab','ปุ่ม Tab ของโลกปัจจุบัน (เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น) ชี้มาที่ระบบแผนที่',()=>window.__MWTAB===tab,()=>{window.__MWTAB=tab},{sys:'world'});/* สิ่งที่เลือกค้างไว้แล้วผู้เล่นเดินข้ามประตูไปอีกฝั่ง: กด Tab ครั้งถัดไปเริ่มนับใหม่จากสิ่งที่ใกล้ที่สุดของฝั่งที่ยืนอยู่ */
  MW.rule('w_occ','ตัวแยกข้างในกับข้างนอกอาคาร (MW.occ) และตัวหรี่บรรยากาศข้างนอกในอาคาร (MW.ambF) ชี้มาที่ระบบแผนที่',()=>MW.occ===occ&&MW.ambF===ambF,()=>{MW.occ=occ;MW.ambF=ambF},{sys:'world'});
  MW.rule('w_api','ช่องการชน ตัวหาเส้นทาง พื้น และที่อยู่ ชี้มาที่ระบบแผนที่',()=>MW.blk===blk&&MW.next===next&&MW.surf===surf&&MW.where===where,()=>{MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},{sys:'world'});
@@ -23453,12 +23454,13 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   'คนในร้านกับคนนอกร้านไม่เห็นกัน ทั้งปุ่ม P ผู้เล่นรอบตัว และการเลือกเป้าผู้เล่น',
   'ความอิ่มหรือน้ำในร่างกายหมดจนเหลือศูนย์ เจ้าจะหมดสติล้มลง แล้วฟื้นที่เดิม ถ้าล้มบนถนนจะฟื้นที่ขอบทาง ค่าที่หมดกลับมาอยู่ระดับกลาง',
   'สมรรถภาพที่ฝึกจนถึงระดับนักกีฬา 85 ขึ้นไป จะไม่ลดลงอีกแม้หยุดออกกำลังกาย',
+  'แก้เดินอัตโนมัติ (กด M หรือ Shift N) ตอนรถเยอะ เดิมรอรถเกินครึ่งวินาทีแล้วเกมสั่งหยุดกลางทางพร้อมบอกว่าเดินวนที่เดิม ตอนนี้ยืนรอรถผ่านแล้วเดินต่อเอง รอได้นานสุด 20 วินาที',
   'ประกาศโดย รักษ์ขนม'];
  const nPut16=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r215'))return 0;
   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r216'&&!newer('r216',String(n.gd||''))&&Number.isFinite(n.id)?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r216');if(o){if(o.id<=mx){o.id=mx+1;return 1}return 0}
   NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r216',h:H16,b:NB16.slice()});return 1}catch(e){bad('ข่าวรอบ 216',e)}return 0};
  const newsOk16=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r216');return !!n&&!NEWS.some(x=>x&&x!==n&&!newer('r216',String(x.gd||''))&&/^r2\d\d$/.test(String(x.gd||''))&&x.id>=n.id)};
- const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,5);
+ const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,6);
  const gOpen16=()=>{try{menu('คู่มือ '+TT16,G16.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide16',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 216',e)}};
  const TT15='ได้ยินเสียงรถของคนอื่น เครื่องดื่มขวดดื่มได้หลายครั้ง และของกินเพิ่ม รอบ 215';
  const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: เปิดเมนูกินและดื่ม ปุ่ม V เลือกเครื่องดื่ม แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
@@ -23487,7 +23489,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');
   T(GN(-1)==='เกียร์ถอยหลัง'&&GN(0)==='เกียร์ว่าง'&&GN(3)==='เกียร์ 3','ชื่อเกียร์ผิด');
   T(NB13.length===8&&!NB13.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 213 ผิด');
-  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB16.length===6&&G16.length===5&&!NB16.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวรอบ 216 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
+  T(NB14.length===7&&!NB14.some(t=>/undefined|NaN/.test(t)),'ข่าวรอบ 214 ผิด');T(NB16.length===7&&G16.length===6&&!NB16.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวรอบ 216 ผิด');T(NB15.length===6&&G15.length===7&&!NB15.concat(G15).some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'ข่าวหรือคู่มือรอบ 215 ผิด');T(G13.length===10&&!G13.some(t=>!t||/undefined|NaN|นิยาย/.test(t)),'คู่มือรถผิด');
   T(BT.every(b=>!!b.E&&b.id>0&&b.ref>0&&b.cr>b.id&&b.mx>b.cr&&b.ex>0&&b.ex<1&&b.gv>0&&b.gv<1),'ตารางรอบเครื่องผิด');
   const t0=B.t;try{for(let i=0;i<BT.length;i++){B.t=i;const b=BT[i],r0=rate(b.id),r1=rate(b.cr),r2=rate(b.mx);T(Math.abs(r0-1)<.2&&r1>r0+.5&&r2>=r1&&r2<=2.6&&rate(NaN)>=.8,'ระดับเสียงตามรอบเครื่องผิด '+b.k);
    T(SPD(2)/SPD(1)<1&&SPD(4)/SPD(3)<1,'อัตราทดเกียร์ผิด '+b.k)}}finally{B.t=t0}return E};

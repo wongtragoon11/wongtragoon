@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# รอบ 216: สร้าง index.html จากรุ่นที่ลงเว็บอยู่ (รอบ 215) แทนบล็อกโลกปัจจุบัน และแก้ฟังก์ชันต้นฉบับ 4 จุด (ไม่ห่อทับ) เสียงใหม่ 1 ไฟล์
+# รอบ 216: สร้าง index.html จากรุ่นที่ลงเว็บอยู่ (รอบ 215) แทนบล็อกโลกปัจจุบัน และแก้ฟังก์ชันต้นฉบับ 5 จุด (ไม่ห่อทับ) เสียงใหม่ 1 ไฟล์
 # ใช้: python3 build216.py ไฟล์ปัจจุบัน ไฟล์ออก เลขรุ่น บล็อก.js
 import sys, re
 src, dst, build, bundf = sys.argv[1:5]
@@ -26,6 +26,10 @@ PATCH = [
  # 4 ปุ่ม P ผู้เล่นรอบตัว
  ("const L=raw.filter(v=>v.id!==u.uid&&Math.abs(v.x-S.x)<=39&&Math.abs(v.y-S.y)<=39);",
   "const L=raw.filter(v=>v.id!==u.uid&&Math.abs(v.x-S.x)<=39&&Math.abs(v.y-S.y)<=39&&" + (OCC % "v.x,v.y") + ");/* รอบ 216 */"),
+ # 5 ตัวเดินอัตโนมัติ: ช่วงที่กำลังรอรถผ่าน (โลกปัจจุบัน รอบ 212) ไม่นับเป็นเดินวนที่เดิม
+ #   เดิมยืนช่องเดิมครบ 3 จังหวะ (ราวครึ่งวินาที) ตัวกันเดินวนสั่งหยุดทันที การรอรถได้ถึง 20 วินาทีของรอบ 212 จึงไม่เคยทำงานจริงตอนรถเยอะ (พบ 11 ธ.ค. 2569 จากชุดทดสอบงานส่งของที่ผ่านบ้างตกบ้าง)
+ ("{const key=S.x+','+S.y;if(awHist.filter(k=>k===key).length>=3){walk=false;awHist.length=0;return say('หยุด: เดินวนที่เดิม ไปต่อไม่ได้')}awHist.push(key);if(awHist.length>12)awHist.shift()}",
+  "{const key=S.x+','+S.y,wt=!!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600);window.__MWWG=1;if(!wt){if(awHist.filter(k=>k===key).length>=3){walk=false;awHist.length=0;return say('หยุด: เดินวนที่เดิม ไปต่อไม่ได้')}awHist.push(key);if(awHist.length>12)awHist.shift()}}/* รอบ 216: กำลังรอรถผ่านไม่ใช่เดินวนที่เดิม */"),
 ]
 for o, n in PATCH:
     if out.count(n) == 1 and out.count(o) == 0: continue

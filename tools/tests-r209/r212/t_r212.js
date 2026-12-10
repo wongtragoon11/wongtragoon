@@ -46,7 +46,7 @@ const J = JSON.stringify;
   await tp(300, 288); await sleep(400);
   const w = await A.ev("(()=>{const M=window.__MW,T9=M.sys.traffic,o=T9.occ,W=M.sys.world;const fake={v:1,P:{th:'รถเก๋ง'}};T9.occ=(x,y)=>(x===S.x&&y===S.y+2)?fake:null;const g0=goal;try{goal={x:S.x,y:S.y+20,n:'ทดสอบ'};walk=true;const r1=M.blk(S.x,S.y+2,S.x,S.y);walk=false;const r2=M.blk(S.x,S.y+2,S.x,S.y);return {r1:r1==='\\u0001',r2,tw:W.TW.n}}finally{T9.occ=o;goal=g0;walk=false}})()");
   T('10 เดินอัตโนมัติแล้วรถวิ่งผ่านช่องข้างหน้า: ตัวเดินรอ (ไม่หยุดเดิน ไม่ชน) / เดินเองด้วยลูกศร: บอกอันตรายเหมือนเดิม', w.r1 === true && w.r2 === 'อันตราย รถเก๋งกำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้' && w.tw >= 1, w);
-  T('11 ตัวเดินของเกมไม่หยุดตอนรอรถผ่าน / ปุ่ม A ในอาคารหาเฉพาะข้างใน / ตัวตรวจโมเดลระยะไม่นับผนัง (จุดแก้อยู่ในไฟล์เกม)', src.split("if(mb==='\\u0001')return;").length === 2 && src.split('window.__MWWAIT&&Date.now()-window.__MWWAIT<600').length === 2 && src.split('dist(S,w)<=r&&OC9(w.x,w.y)').length === 2 && src.split('window.__SPRAW=1;').length === 3, '');
+  T('11 ตัวเดินของเกมไม่หยุดตอนรอรถผ่าน / ปุ่ม A ในอาคารหาเฉพาะข้างใน / ตัวตรวจโมเดลระยะไม่นับผนัง (จุดแก้อยู่ในไฟล์เกม)', src.split("if(mb==='\\u0001')return;").length === 2 && src.split('window.__MWWAIT&&Date.now()-window.__MWWAIT<600').length === 3 /* รอบ 216: มี 2 ที่ (ก้าวไม่ได้ และตัวกันเดินวน) */ && src.split('dist(S,w)<=r&&OC9(w.x,w.y)').length === 2 && src.split('window.__SPRAW=1;').length === 3, '');
   // ---------- คอนโด: คนข้างในอยู่ในตัวอาคาร ----------
   await tp(489, 89); await sleep(400); await A.page.keyboard.press('Enter'); await sleep(500);
   await A.ev("(()=>{const i=mn.items.findIndex(x=>/^กดกริ่ง/.test(x.t));mn.i=i;return i})()"); await A.page.keyboard.press('Enter');
