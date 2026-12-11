@@ -76,7 +76,9 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const indoor=()=>{try{const w=W0();if(w&&typeof w.indoorNow==='function'&&w.indoorNow())return true;const HM=MW.sys.home;return !!(HM&&HM.inB&&HM.inB())}catch(e){return false}};
  /* รอบ 218: ทำอาชีพของระบบอาชีพ (careerSystem.js) อยู่ = เปลี่ยนไปทำงานอื่น รถของบริษัทต้องคืน เหมือนตอนไปทำงานแคชเชียร์หรือเก็บขยะ */
  const crOn=()=>{try{const C=MW.sys.career;return !!(C&&C.on&&C.on())}catch(e){return false}};
- const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if((j&&j.k)||crOn())return false;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};
+ /* รอบ 219 (ผู้บงการสั่ง 11 ธ.ค. 2569 "รับงานส่งของต้องใช้โทรศัพท์"): เปิดรับงานในแอปไรเดอร์อยู่ = เป็นไรเดอร์ บริษัทให้ยืมรถตั้งแต่ตอนเปิดรับงาน (ไรเดอร์จริงมีรถตั้งแต่เริ่มกะ ไม่ใช่ตอนได้ถุง) */
+ const rdOn=()=>{try{const P9=MW.sys.phone;return !!(P9&&P9.rdOn&&P9.rdOn())}catch(e){return false}};
+ const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if((j&&j.k)||crOn())return false;if(rdOn())return true;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};
  const dist=()=>Math.max(Math.abs(S.x-B.x),Math.abs(S.y-B.y));
  const dirTxt=()=>{try{const w=W0(),d=dist();return d<1?'ตรงนี้':((w&&w.dirTo?w.dirTo(B.x-S.x,B.y-S.y):'')+' ห่าง '+d+' ก้าว')}catch(e){return ''}};
  const isPt=(x,y)=>{try{return typeof W!=='undefined'&&Array.isArray(W)&&W.some(o=>o&&o.mw&&o.x===x&&o.y===y)}catch(e){return false}};
@@ -87,7 +89,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const off=q=>{const was=B.on;B.mv=0;B.auto=0;B.goal=null;B.w0=0;B.eng=0;vClose();EV.rpm=0;if(was){B.on=0;B.x=S.x;B.y=S.y;if(!q)say('ดับเครื่อง กางขาตั้ง ลงจากรถแล้ว รถจอดอยู่ตรงนี้')}};
  const ret=why=>{if(!B.has)return;off(1);B.has=0;B.g=0;B.dir=0;B.back++;say(why||'คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว')};
  const getOff=()=>{if(!B.on)return;B.mv=0;B.auto=0;B.goal=null;B.w0=0;B.rvU=0;B.on=0;B.x=S.x;B.y=S.y;B.gof=(B.gof|0)+1;say(B.eng?'ลงจากรถแล้ว เครื่องยังติดอยู่ รถจอดอยู่ตรงนี้ กด Enter ขึ้นรถ':'ลงจากรถแล้ว รถจอดอยู่ตรงนี้ กด Enter ขึ้นรถ')};/* รอบ 215 (ผู้บงการสั่ง 11 ธ.ค. 2569): กด Esc ลงจากรถได้เลย ไม่ต้องดับเครื่องก่อน กด Enter ขึ้นรถ ปุ่ม 3 ดับเครื่อง */
- const mount=()=>{if(!B.has){say('ยังไม่มีรถ ต้องรับงานส่งของก่อน บริษัทจึงให้ยืมรถ');return}if(B.on)return;if(indoor()){say('อยู่ในอาคาร ขี่รถไม่ได้');return}if(dist()>1){say('รถอยู่ทาง'+dirTxt()+' ต้องเดินไปที่รถก่อน');return}
+ const mount=()=>{if(!B.has){say('ยังไม่มีรถ ต้องเปิดรับงานในแอปไรเดอร์ในโทรศัพท์ก่อน บริษัทจึงให้ยืมรถ กด C เปิดโทรศัพท์');return}if(B.on)return;if(indoor()){say('อยู่ในอาคาร ขี่รถไม่ได้');return}if(dist()>1){say('รถอยู่ทาง'+dirTxt()+' ต้องเดินไปที่รถก่อน');return}
   try{posAllow();S.x=B.x;S.y=B.y;posNote()}catch(e){bad('ขึ้นรถ',e)}walk=false;B.on=1;B.mv=0;B.auto=0;B.T=0;
   say('นั่งบน'+TY().n+' ยกขาตั้งขึ้นแล้ว หันหน้าไปทางทิศ'+DIRN[B.dir]+' '+GN(B.g)+(B.eng?' เครื่องติดอยู่':'')+(B.hint?'':' กด 3 สตาร์ทหรือดับเครื่อง 1 เกียร์ขึ้น 2 เกียร์ลง 4 บีบแตร ลูกศรขึ้นออกรถ ลงเบรก ซ้ายขวาเลี้ยว กด N เลือกที่หมายแล้วรถขับไปเอง Esc ลงจากรถโดยไม่ต้องดับเครื่อง Enter ดับเครื่องแล้วลง'));B.hint=1};
  const eng=()=>{if(!B.on)return;if(B.eng){B.mv=0;B.auto=0;B.goal=null;B.eng=0;vClose();EV.rpm=0;say('ดับเครื่องแล้ว');return}B.eng=1;const T=TY();B.stU=Date.now()+(T.st?3300:0);if(T.st)pl(T.st,.8);EV.rpm=T.id*1.6;EV.g=B.g;knw();say('สตาร์ทเครื่องติดแล้ว '+GN(B.g))};/* รอบ 214: เครื่องติดแล้วรอบพุ่งขึ้นเล็กน้อยแล้วค่อยๆ ลงหาเดินเบา เหมือนรถจริง */
@@ -95,7 +97,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   B.auto=0;B.goal=null;if(g===0||(g<0)!==(B.g<0))B.mv=0;B.g=g;say(GN(g))};
  const horn=()=>{if(!B.has)return;pl(TY().hn,.85);mp('mwthorn');B.horn++};
  const rev=()=>{const now=Date.now();B.rev++;B.rvU=now+600;if(now-(B.rvS||0)>2500){B.rvS=now;say('บิดคันเร่ง เสียงเครื่องไต่ขึ้น ปล่อยแล้วค่อยๆ ลง')}};/* รอบ 214: บิดค้าง (กดลูกศรขึ้นค้าง) รอบไต่ขึ้นเรื่อยๆ ปล่อยแล้วค่อยๆ ผ่อนลง */
- const pick=()=>{if(!B.has){say('ยังไม่มีรถ ต้องรับงานส่งของที่ป้ายรับสมัครงานก่อน');return}if(B.on){say('ลงจากรถก่อนจึงเรียกหรือเปลี่ยนรถได้');return}if(indoor()){say('ออกไปข้างนอกก่อน รถเข้ามาในอาคารไม่ได้');return}
+ const pick=()=>{if(!B.has){say('ยังไม่มีรถ ต้องเปิดรับงานในแอปไรเดอร์ในโทรศัพท์ก่อน กด C เปิดโทรศัพท์');return}if(B.on){say('ลงจากรถก่อนจึงเรียกหรือเปลี่ยนรถได้');return}if(indoor()){say('ออกไปข้างนอกก่อน รถเข้ามาในอาคารไม่ได้');return}
   try{menu('เรียกรถมอเตอร์ไซค์ของบริษัท เลือกคัน',BT.map((b,i)=>({t:b.n+(i===B.t?' คันที่ใช้อยู่':''),i})),{mw:'bike',ent:x=>{if(!x||!Number.isInteger(x.i)||!BT[x.i])return;mode='play';mn=null;if(B.on||!B.has||indoor())return;B.t=x.i;knw();const sp=spot();B.x=sp[0];B.y=sp[1];B.call=(B.call|0)+1;say('บริษัทส่ง'+BT[x.i].n+'มาจอด'+(sp[2]<0?'ตรงที่เจ้ายืน':'ทางทิศ'+DIRN[sp[2]]+'ของเจ้า ห่าง 1 ก้าว ก้าวไปที่รถ')+' แล้วกด Enter ขึ้นรถ')}})}catch(e){bad('เมนูเรียกรถ',e)}};/* รอบ 213 ส่วนที่ 6 (14:32): เรียกรถมาจอดข้างตัวและเลือกคันได้ทุกที่นอกอาคาร ตอนเป็นไรเดอร์ เลิกงานแล้วปุ่มหายเอง */
  const thr=()=>{if(!B.on)return;if(!B.eng){say('เครื่องยังไม่ติด กด 3 สตาร์ทก่อน');return}if(B.g===0){rev();return}if(B.mv)return;B.mv=1;B.T=0;say((B.g<0?'ถอยรถไปทางทิศ'+DIRN[(B.dir+4)%8]:'ออกรถไปทางทิศ'+DIRN[B.dir])+' '+GN(B.g))};
  const brake=q=>{const was=B.mv||B.auto;B.mv=0;B.auto=0;B.goal=null;B.w0=0;if(!q)say(was?'เบรก จอดรถแล้ว':'รถจอดอยู่')};
@@ -140,8 +142,8 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  }catch(e){bad('ขี่รถ',e)}};
  /* ---------- ยืมและคืนรถตามงานส่งของ ---------- */
  const tick=()=>{try{if(!MW.inMw)return;const j=J9();
-  const cn=j?(j.canc|0):0;if(B.cn===null)B.cn=cn;if(cn!==B.cn){B.cn=cn;if(!(j&&j.k==='del')){B.lastDel=0;B.quit=0;if(B.has){ret('งานส่งของถูกยกเลิก บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว');return}}}/* รอบ 214 (ผู้บงการแจ้ง 15:06 ยกเลิกงานแล้วรถไม่หาย): เดิมรถอยู่ต่อ 15 นาทีหลังยกเลิก ตอนนี้คืนทันที ปุ่มเรียกรถหายไปด้วย */
-  if(j&&j.k==='del'){B.lastDel=Date.now();if(!B.has&&!B.quit&&!indoor())give()}
+  const cn=j?(j.canc|0):0;if(B.cn===null)B.cn=cn;if(cn!==B.cn){B.cn=cn;if(!(j&&j.k==='del')&&!rdOn()){B.lastDel=0;B.quit=0;if(B.has){ret('งานส่งของถูกยกเลิก บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว');return}}}/* รอบ 214 (ผู้บงการแจ้ง 15:06 ยกเลิกงานแล้วรถไม่หาย): เดิมรถอยู่ต่อ 15 นาทีหลังยกเลิก ตอนนี้คืนทันที ปุ่มเรียกรถหายไปด้วย */
+  if((j&&j.k==='del')||rdOn()){B.lastDel=Date.now();if(!B.has&&!B.quit&&!indoor())give()}
   else{B.quit=0;if(B.has&&!riderOk())ret((j&&j.k)||crOn()?'เปลี่ยนไปทำงานอื่น คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว':'ไม่ได้รับงานส่งของนานเกิน 15 นาที บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว')}}catch(e){bad('ยืมคืนรถ',e)}};
  /* ---------- เมนูรถในปุ่มคุย (มือถือใช้แทนปุ่มตัวเลขและลูกศร) ---------- */
  const ctx=add=>{try{if(!MW.inMw||!B.has||indoor())return;
@@ -212,14 +214,14 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const gOpen15=()=>{try{menu('คู่มือ '+TT15,G15.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide15',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 215',e)}};
  /* ---------- คู่มือละเอียด (คู่มือเกม U หัวข้อคู่มือของใหม่) ของข่าวรอบ 213 และ 214 ---------- */
  const TT13='รถมอเตอร์ไซค์ไรเดอร์ และเสียงเครื่องตามรอบเครื่อง รอบ 213 และ 214';
- const G13=['ไรเดอร์ส่งอาหาร: รับงานส่งของที่ป้ายรับสมัครงานในร้านสะดวกซื้อ บริษัทให้ยืมรถมอเตอร์ไซค์ฟรีระหว่างทำงาน รถมาจอดช่องว่างข้างตัว เกมบอกทิศ',
+ const G13=['ไรเดอร์ส่งอาหาร: กด C เปิดโทรศัพท์ เลือกแอปไรเดอร์ส่งอาหาร แล้วเปิดรับงาน บริษัทให้ยืมรถมอเตอร์ไซค์ฟรีระหว่างเปิดรับงาน รถมาจอดช่องว่างข้างตัว เกมบอกทิศ',
   'ขึ้นรถ: ก้าวไปที่รถแล้วกด Enter ลงจากรถ: กด Esc ลงได้เลย ไม่ต้องดับเครื่องก่อน เครื่องยังติดรออยู่ที่รถ หรือกด Enter เพื่อดับเครื่อง กางขาตั้ง แล้วลง',
   'ปุ่มบนรถ: ปุ่ม 3 สตาร์ทหรือดับเครื่อง ปุ่ม 1 เกียร์ขึ้นถึงเกียร์ 4 ปุ่ม 2 เกียร์ลงถึงเกียร์ว่างแล้วเป็นเกียร์ถอยหลัง ปุ่ม 4 บีบแตร',
   'ลูกศรขึ้น ออกรถ ถ้าอยู่เกียร์ว่างคือบิดคันเร่ง กดค้างเสียงเครื่องไต่สูงขึ้นเรื่อยๆ ปล่อยแล้วค่อยๆ ลง ลูกศรลง เบรก ลูกศรซ้ายขวา เลี้ยวทีละ 90 องศา',
   'เสียงเครื่อง: รถจริงมีเสียงเครื่องเสียงเดียว ระดับเสียงขึ้นลงตามรอบเครื่อง ความดังเท่าเดิม ออกรถแล้วรอบไต่ขึ้นและรถค่อยๆ เร็วขึ้น เข้าเกียร์สูงขึ้นรอบตกแล้วไต่ใหม่ เบรกแล้วรอบค่อยๆ ลงจนเดินเบา',
   'รถ 3 คันเสียงจริงต่างกัน: รถสี่จังหวะสูบเดียว รถสองจังหวะ และบิ๊กไบค์สองสูบ เปลี่ยนคันตอนยังไม่ได้ขี่ ด้วยปุ่มเลข 1 ถึง 4 หรือปุ่มเรียกรถ เลือกคันแล้วรถมาจอดข้างตัว',
   'ขับอัตโนมัติ: ขี่อยู่แล้วกด N เลือกที่หมาย รถสตาร์ทเอง เข้าเกียร์เอง รอรถหรือคนผ่านเอง แล้วจอดหน้าที่หมาย กดลูกศรเพื่อยกเลิก',
-  'คืนรถ: ยกเลิกงานส่งของแล้วบริษัทเรียกรถคืนทันที ส่งของเสร็จแล้วรถยังอยู่ให้ขี่กลับไปรับงานต่อ ไม่รับงานส่งของนานเกิน 15 นาทีบริษัทเรียกคืน เลิกงานเองได้ที่ปุ่ม G เลือก เลิกงานไรเดอร์',
+  'คืนรถ: ปิดรับงานในแอปไรเดอร์แล้วบริษัทเรียกรถคืน ระหว่างเปิดรับงานรถอยู่กับเจ้าตลอด ส่งของเสร็จแล้วขี่กลับไปรอออเดอร์ต่อได้ เลิกงานเองได้ที่แอปไรเดอร์ในโทรศัพท์ หรือปุ่ม G เลือก เลิกงานไรเดอร์',
   'มือถือ: ปุ่มตามสถานการณ์มีปุ่มรถครบ สตาร์ท เกียร์ขึ้น เกียร์ลง ออกรถหรือเบรก เลี้ยวซ้าย เลี้ยวขวา บีบแตร ลงจากรถ เรียกรถ และคืนรถ',
   'ขี่รถเข้าอาคารไม่ได้ จอดหน้าประตูแล้วเดินเข้า ขี่อยู่ไม่มีเสียงเท้า'];
  const gOpen13=()=>{try{menu('คู่มือ '+TT13,G13.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide13',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรถ',e)}};
@@ -227,7 +229,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT16)){G.push([TT16,G16.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT15)){G.push([TT15,G15.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT13);if(!e){G.push([TT13,G13.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G13.length||e[1].some((t,i)=>t!==G13[i])){e[1]=G13.slice();f++}}}catch(e){}return f};
- const ride=()=>B.on?1:0;
+ const ride=()=>{if(B.on)return 1;try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
  const selfT=()=>{const E=[],T=(c,m)=>{if(!c)E.push(m)};
   T(DIRN.length===8&&BT.length===3&&BT.every(b=>[-1,1,2,3,4].every(g=>b.sp[g]>0)&&b.sp[4]<b.sp[1]&&!!b.E&&!!b.hn&&!!b.n),'ตารางรถ ความเร็ว หรือทิศผิด');
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');

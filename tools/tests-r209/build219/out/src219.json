@@ -1,0 +1,16 @@
+{
+"r_mwphun_1": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/effects/ogg/Unlock.ogg",
+"r_mwphlk_1": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/effects/ogg/Lock.ogg",
+"r_mwphtap_1": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/effects/ogg/KeypressStandard.ogg",
+"r_mwphtap_2": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/effects/ogg/KeypressReturn.ogg",
+"r_mwphnote_1": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/notifications/ogg/Adara.ogg",
+"r_mwphnote_2": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/notifications/ogg/Tethys.ogg",
+"r_mwphring_1": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/ringtones/ogg/Andromeda.ogg",
+"r_mwphring_2": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/ringtones/ogg/Rigel.ogg",
+"r_mwphring_3": "github.com/aosp-mirror/platform_frameworks_base:data/sounds/ringtones/ogg/Centaurus.ogg",
+"r_mwstrap_1": "github.com/lavenderdotpet/CC0-Public-Domain-Sounds:kenney_rpgaudio/Audio/clothBelt.ogg",
+"r_mwstrap_2": "github.com/lavenderdotpet/CC0-Public-Domain-Sounds:kenney_rpgaudio/Audio/clothBelt2.ogg",
+"r_mwwallet_1": "github.com/lavenderdotpet/CC0-Public-Domain-Sounds:kenney_rpgaudio/Audio/handleSmallLeather.ogg",
+"r_mwwallet_2": "github.com/lavenderdotpet/CC0-Public-Domain-Sounds:kenney_rpgaudio/Audio/handleSmallLeather2.ogg",
+"r_mwcoin_1": "github.com/lavenderdotpet/CC0-Public-Domain-Sounds:kenney_rpgaudio/Audio/handleCoins2.ogg"
+}
