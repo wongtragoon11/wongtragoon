@@ -182,5 +182,6 @@ const { boot, key, hear, wait, pick, playMode, menuAt, tp, step, pos, g, setv, t
   await sleep(4500); const INJ = /จุดงานเดินสายอยู่ในโลกเฉพาะตอนทำงาน|ทำอาชีพได้ทีละงาน|บอร์ดงานของหมู่บ้าน|ข่าว F5 ของรอบ 218|คู่มือละเอียดของรอบ 218|จำนวนงานที่ทำสำเร็จแยกตามอาชีพ|ปฏิเสธค่าเสีย/;
   const fin = await A.ev(`({bad:window.__MW.run('all').map(r=>r.id),cr:${CR}.C.err,j:${JB}.J.err,tb:window.__MW.tellBad,miss:window.__MW.sys.audio.F9.err,paid:${CR}.C.paid,earn:S.mw.earn})`);
   T('ช1 จบชุด: ไม่มีข้อผิดพลาดในคอนโซล ระบบอาชีพและระบบงานไม่มีข้อผิดพลาด กฎผ่านทุกข้อ ตัวตรวจเบื้องหลังว่าง ไม่มีข้อความเสียถูกพูด ไม่มีเสียงของงานที่เล่นไม่ได้', A.errs(INJ).length === 0 && fin.bad.length === 0 && fin.cr === 0 && fin.j === 0 && fin.tb === 0 && fin.miss === 0 && (await chk(A)).length === 0, [A.errs(INJ), fin, await chk(A)]);
+  try { console.log('  หมายเหตุ ยอดเสียงที่ถอดรหัสค้างไว้ระหว่างชุด (วินาที เพดานเตือนของเกม 720): ' + Math.round(await A.ev('window.__KQP||0')) + ' ตอน ' + (await A.ev('window.__KQI||""'))) } catch (e) {}
   await H.close(); process.exit(done('รอบ 218 อาชีพใหม่ 17 อาชีพ') ? 1 : 0);
 })().catch(e => { console.error('ชุดทดสอบพัง', e); process.exit(3) });

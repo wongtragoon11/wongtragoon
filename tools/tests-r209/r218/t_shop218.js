@@ -28,12 +28,16 @@ const { boot, key, hear, wait, pick, playMode, menuAt, tp, step, pos, g, setv, t
   T('ก5 แผนที่: ประตูทางเข้าร้านอยู่ข้างนอก ประตูทางออกอยู่ข้างใน จุดขายของสินค้าทุกหมวดอยู่ในตัวร้าน (จุดกด Enter ในร้าน 20 จุด) จุดกด Enter ห่างกันไม่ต่ำกว่า 3.2 ก้าว ทุกที่หมายเดินถึงได้ ไม่มีจุดลานหน้าร้านแบบเดิม', st0.npt === 52 && st0.ins === 20 && st0.at === true && J(st0.a) === J([350, 313, '', false]) && J(st0.b) === J([350, 315, 's', false]) && st0.gap >= 3.2 && st0.walk === true && st0.no.length === 0 && st0.old === false, st0);
   const f4 = await A.ev("(()=>{const a=String(DAILY_ANN);return {r:DAILY_REQ.every(t=>a.indexOf(t)>=0),a:/รอบ 218/.test(a)&&/สินค้าใหม่ 338 อย่าง/.test(a)&&/อาชีพใหม่ 17 อาชีพ/.test(a)&&/คนละ 10 บาท/.test(a),len:a.length,bad:/undefined|NaN|นิยาย|บัตร/.test(a)}})()");
   T('ก6 ประกาศประจำวัน F4 แจ้งข่าวรอบ 218 (ปุ่ม M สินค้าใหม่ 338 อย่าง อาชีพใหม่ 17 อาชีพ แคชเชียร์คนละ 10 บาท) ข้อความที่ประกาศต้องมีอยู่ครบ ไม่มีคำต้องห้าม', f4.r && f4.a && !f4.bad && f4.len < 9000, f4);
+  // ตอนเพิ่งมาถึงโลกปัจจุบันพร้อมอีกเครื่อง เกมถือเสียงของสองโลกค้างไว้ชั่วคราว (วัดได้ 618 ถึง 671 วินาที จากเพดานเตือน 720) รอให้เกมคืนหน่วยความจำรอบแรกก่อน แล้วจึงสั่งถอดเสียงใหม่ทั้งชุด (อีก 86 วินาที)
+  await wait(A, 'window.__AUDIO.KQ.ev>0&&window.__AUDIO.KQ.sec<560', 30000);
   // เสียงใหม่ 72 ไฟล์ถอดรหัสได้จริง
   await A.ev("(()=>{const A9=window.__MW.sys.audio;window.__AUDIO.knWant(A9.F18(),1);return 1})()");
   let au = null; for (let i = 0; i < 80; i++) { au = await A.ev(`(()=>{const U=window.__AUDIO,A9=window.__MW.sys.audio,F=A9.F18();const L=F.map(n=>{const b=U.KN.buf[n];if(!b)return [n,0,0];const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i+=3){const v=Math.abs(d[i]);if(v>pk)pk=v}return [n,Math.round(b.duration*100)/100,Math.round(pk*100)/100]});
     return {L,by:F.filter(n=>!/รอบ 218$/.test(String(U.KNBY[n]||''))),src:F.filter(n=>!/(FilmCow|Ben Burnes|CC0)/i.test(String(U.KNBY[n]||''))),pla:Object.keys(A9.PLA9).filter(c=>!U.ACTREG.includes(c)||!U.PLA[c]),u9:A9.used9(),tot:Object.keys(U.KN.url).length,sets:Object.keys(A9.GRP9).filter(k=>A9.FXU[k]==='goods'||A9.FXU[k]==='career').length,f9:A9.F9R().length,diag:typeof U.diag==='function'?U.diag().problems:['ไม่มี diag']}})()`); if (au.L.every(x => x[1] > 0)) break; await sleep(250) }
   T('ก7 เสียงบันทึกจริงชุดใหม่ 72 ไฟล์ 37 ชุด ถอดรหัสได้ทุกไฟล์ ยาว 0.2 ถึง 3.1 วินาที ยอดเสียงไม่แตกและไม่เงียบ มีที่มาและป้ายรอบ 218 ทุกไฟล์ ชุดเสียงเดิมของรอบ 209 ยังครบ 40 ไฟล์', au.L.length === 72 && au.sets === 37 && au.L.every(x => x[1] >= 0.2 && x[1] <= 3.1 && x[2] > 0.05 && x[2] < 0.96) && au.by.length === 0 && au.src.length === 0 && au.f9 === 40, [au.L.filter(x => !(x[1] >= 0.2 && x[1] <= 3.1 && x[2] > 0.05 && x[2] < 0.96)), au.by, au.src, au.sets, au.f9]);
   T('ก8 รหัสเสียงให้คนรอบตัวลงทะเบียนครบทุกรหัส ทุกชุดเสียงมีระบบเจ้าของ ตัวตรวจระบบเสียงของเกมไม่ฟ้อง จำนวนไฟล์เสียงรวมเพิ่ม 72 ไฟล์', au.pla.length === 0 && au.u9.length === 0 && au.diag.length === 0 && au.tot >= 1162, [au.pla, au.u9, au.diag, au.tot]);
+  // ข้อ ก7 สั่งถอดรหัสเสียงใหม่ทั้ง 72 ไฟล์พร้อมกัน (ผู้เล่นจริงทำไม่ได้) ต่อจากเสียงที่ถอดตอนเริ่มเกม รอให้เกมคืนหน่วยความจำรอบแรกก่อนไปต่อ ไม่อย่างนั้นการย้ายที่เร็วๆ ของชุดทดสอบดันเสียงที่ถอดค้างเกินเพดานเตือนของเกม (720 วินาที) ได้เป็นบางรอบ
+  await wait(A, 'window.__AUDIO.KQ.sec<560', 30000);
 
   // ---------- ข. เมนูแผนที่ M และปุ่ม Tab แยกข้างในกับข้างนอก ----------
   await tp(A, 300, 326); await sleep(400); await key(A, 'm', 500); m = await A.st(); let sd = await mapSides(A);
@@ -174,7 +178,14 @@ const { boot, key, hear, wait, pick, playMode, menuAt, tp, step, pos, g, setv, t
 
   // ---------- ซ. จบชุด ----------
   await A.ev('(window.__MW.sys.act.go(),1)'); await wait(A, 'window.__MW.inMw===true', 8000); await sleep(4500);
+  // ฝั่งผู้ฟัง: คนที่ยืนใกล้ต้องได้ยินรหัสการกระทำใหม่ทั้ง 18 รหัสจริง แม้เครื่องของเขายังไม่ได้ถอดรหัสชุดเสียงนั้น (เกมถอดตอนได้ยินแล้วเล่นตามหลังไม่เกิน 1.4 วินาที)
+  if (!(await B.ev('window.__MW.inMw===true'))) { await B.ev('(window.__MW.sys.act.go(),1)'); await wait(B, 'window.__MW.inMw===true', 8000) }
+  await playMode(A); await playMode(B); await tp(A, 300, 330); await tp(B, 303, 330); await key(B, 'r', 300); await sleep(5000);
+  const NEWC = ['mwspray', 'mwtowel', 'mwpage', 'mwcat', 'mwjpaper', 'mwjbox', 'mwjpen', 'mwjmeter', 'mwjlever', 'mwjleaf', 'mwjwater', 'mwjbin', 'mwjstock', 'mwjwipe', 'mwjjug', 'mwjsack', 'mwjcup', 'mwjtray'], hr = [];
+  for (const c of NEWC) { const a0 = await B.ev('window.__AUDIO.SPA.act'), n0 = await B.ev('window.__AUDIO.SPA.nobuf'); await A.ev(`(HOOK.mpAct('${c}'),1)`); let ok = false; for (let i = 0; i < 16 && !ok; i++) { await sleep(250); ok = (await B.ev('window.__AUDIO.SPA.act')) > a0 } hr.push([c, ok, (await B.ev('window.__AUDIO.SPA.nobuf')) - n0]) }
+  T('ซ0 ฝั่งผู้ฟัง: คนที่ยืนห่าง 3 ก้าวได้ยินรหัสการกระทำใหม่ครบทั้ง 18 รหัส (เกมเล่นเสียงจริงในเครื่องผู้ฟังทุกรหัส ไม่มีรหัสไหนเงียบเพราะยังไม่ได้ถอดรหัส) รหัสทั้งหมดลงทะเบียนในเกมครบ', hr.length === 18 && hr.every(x => x[1] && x[2] === 0) && (await A.ev(`${JSON.stringify(NEWC)}.every(c=>!!window.__MW.sys.audio.PLA9[c])`)) && Object.keys(await A.ev('window.__MW.sys.audio.PLA9')).length === 11 + 18, hr.filter(x => !(x[1] && x[2] === 0)));
   const INJ = /ของใช้ที่เปิดใช้แล้ว|แมวจรในสวนกด Enter ได้|เมนูแผนที่ M ของโลกปัจจุบัน|เคาน์เตอร์ ตู้แช่ ชั้นวาง/; const fin = await A.ev(`({bad:window.__MW.run('all').map(r=>r.id),err:window.__MW.err,g:${GD}.G.err,s:${SH}.SS.err,l:${LF}.L.err,tb:window.__MW.tellBad})`), finB = await rules(B);
   T('ซ1 จบชุด: ไม่มีข้อผิดพลาดในคอนโซลทั้งสองเครื่อง ระบบสินค้า ร้าน และชีวิตประจำวันไม่มีข้อผิดพลาด กฎผ่านทุกข้อ ตัวตรวจเบื้องหลังว่าง ไม่มีข้อความเสียถูกพูด', A.errs(INJ).length === 0 && B.errs(INJ).length === 0 && fin.bad.length === 0 && fin.err === 0 && fin.g === 0 && fin.s === 0 && fin.l === 0 && fin.tb === 0 && finB.bad.length === 0 && finB.err === 0 && (await chk(A)).length === 0 && (await chk(B)).length === 0, [A.errs(INJ), B.errs(INJ), fin, finB, await chk(A), await chk(B)]);
+  try { console.log('  หมายเหตุ ยอดเสียงที่ถอดรหัสค้างไว้ระหว่างชุด (วินาที เพดานเตือนของเกม 720): ' + Math.round(await A.ev('window.__KQP||0')) + ' ตอน ' + (await A.ev('window.__KQI||""'))) } catch (e) {}
   await H.close(); process.exit(done('รอบ 218 เมนูแผนที่ สินค้า และของใช้') ? 1 : 0);
 })().catch(e => { console.error('ชุดทดสอบพัง', e); process.exit(3) });
