@@ -137,6 +137,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const meSide=()=>sideAt(S.x,S.y);
  const occ=(x,y,pl)=>{try{if(!MW.inMw||!Number.isFinite(x)||!Number.isFinite(y))return 1;const a=meSide(),b=sideAt(x,y);if(x===S.x&&y===S.y)return pl&&a.charAt(0)==='c'&&!PUBS[a]?0:1;/* pl = ถามถึงผู้เล่นคนอื่น (ไม่ใช่เสียงหรือของ): ในโซนส่วนตัวของคอนโด คนที่ยืนช่องเดียวกันคืออยู่คนละห้อง ไม่เห็นกัน */if(a==='d'||b==='d'){const q=a==='d'?b:a;return q==='d'||q==='s'||q===''?1:0}if(a!==b)return 0;return a.charAt(0)==='c'&&!PUBS[a]?0:1}catch(e){return 1}};
  const vis=w=>{try{return !!w&&(w.ci?sideAt(w.x,w.y)===meSide():occ(w.x,w.y)>0)}catch(e){return false}};
+ /* รอบ 218 (ผู้บงการสั่ง 11 ธ.ค. 2569 11:02 "ตัว M ในร้านสะดวกซื้อยังเห็นภายนอกอยู่ อย่าให้เห็นภายนอก ให้เห็นประตู พอออกมาแล้วค่อยหาข้างนอก แต่ถ้าหาก็เป็นประตูเข้า"):
+    เมนูแผนที่ M และปุ่ม Tab แยกข้างในกับข้างนอกอาคารแบบเด็ดขาดตามรอยเท้าอาคาร (sideL) ไม่มีช่องประตูที่เห็นสองฝั่งเหมือนเสียงและคน (occ ฝั่ง d ยังใช้กับเสียงประตูและคนตรงประตูตามเดิม)
+    อยู่ในร้านสะดวกซื้อ เห็นเฉพาะจุดในร้านและประตูทางออก / อยู่ข้างนอก เห็นเฉพาะข้างนอก ของร้านเห็นแค่ประตูทางเข้า / อยู่ในคอนโด เห็นเฉพาะของในโซนที่ยืนอยู่ (เดิมปุ่ม M ในคอนโดใช้ไม่ได้)
+    ฟังก์ชันต้นฉบับ mapPlaces และ A.map ของเกมถาม MW.mapOk และ MW.mapName (แก้ที่ต้นฉบับใน build218.py ไม่ห่อทับ) */
+ const sideL=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,STO.b))return 's';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
+ const mapOk=w=>{try{if(!w||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!MW.inMw)return !w.ci;return sideL(w.x,w.y)===sideL(S.x,S.y)}catch(e){return !(w&&w.ci)}};
+ const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+STO.n;if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
  /* ตรวจผังข้างในคอนโด: ทุกโซนเดินถึงกันหมดจากช่องมาถึง ไม่มีช่องเดินได้รั่วออกนอกกรอบโซน ของทุกชิ้นอยู่บนช่องเดินได้ในโซนของตัวเอง */
  const czCheck=()=>{const o=[];try{let tot=0;CZ.forEach(z=>{let n=0;for(let t=z.r[1];t<=z.r[3];t++)for(let l=z.r[0];l<=z.r[2];l++)if(WK[G[t*N+l]])n++;const r=bfs(z.e[1]*N+z.e[0],()=>false);tot+=n;
     if(!WK[tileL(z.e[0],z.e[1])])o.push('โซน '+z.id+' ช่องมาถึงเดินไม่ได้');if(r.seen!==n)o.push('โซน '+z.id+' ช่องเดินได้ '+n+' ช่อง แต่เดินถึงจากช่องมาถึง '+r.seen+' ช่อง');
@@ -148,7 +155,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ปุ่ม Tab และ Shift Tab ในโลกปัจจุบัน เลื่อนเลือกสิ่งรอบตัวทีละอย่าง (ตู้ เคาน์เตอร์ ป้าย และสถานที่ เช่น ลานหน้าร้าน ทางม้าลาย ปากซอย) ในระยะ 39 ก้าว เรียงจากใกล้ไปไกล เฉพาะฝั่งเดียวกับผู้เล่น (MW.occ)
     เลือกแล้วล็อกเป็นเป้าหมายเดินอัตโนมัติ (ตัวเดียวกับปุ่ม M) กด N ถามทิศ กด Shift N เดินไปเอง / ในคอนโดใช้เมนูของคอนโด (ระบบบ้าน) ---------- */
  const TB={sel:null,n:0,err:0};
- const tabList=()=>{try{const z=zoneAt(S.x,S.y);if(!z)return [];const seen={};return W.filter(w=>{if(!w||!(w.npc||w.mw)||!w.n||w.z!==z.id||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!(Math.hypot(w.x-S.x,w.y-S.y)<=39)||!vis(w))return false;const k=w.n+'@'+w.x+','+w.y;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))}catch(e){return []}};
+ const tabList=()=>{try{const z=zoneAt(S.x,S.y);if(!z)return [];const seen={};return W.filter(w=>{if(!w||!(w.npc||w.mw)||!w.n||w.z!==z.id||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!(Math.hypot(w.x-S.x,w.y-S.y)<=39)||!mapOk(w))return false;/* รอบ 218: แยกฝั่งแบบเดียวกับเมนู M */const k=w.n+'@'+w.x+','+w.y;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))}catch(e){return []}};
  const tab=d=>{try{if(!MW.inMw||mode!=='play')return false;const L=tabList();/* รอบ 217: ในคอนโดใช้ได้แล้ว (ของในโซนที่ยืนอยู่) */TB.n++;
    if(!L.length){TB.sel=null;MW.tell('รอบตัวในระยะ 39 ก้าวไม่มีอะไรให้เลือก',1);return true}
    let i=L.indexOf(TB.sel);i=i<0?(d<0?L.length-1:0):(i+(d<0?-1:1)+L.length)%L.length;const w=L[i];TB.sel=w;goal=w;walk=false;
@@ -224,7 +231,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt('ลานกลางสวนสาธารณะรื่นรมย์',150,455);
  pt('ที่ดินว่างรอขาย ลานกรวด',455,420);
  /* รอบ 209: ร้านสะดวกซื้อ งาน และการออกกำลังกาย (ชนิดจุดลงท้ายด้วยชื่อระบบเจ้าของ: ร้าน งาน ชีวิตประจำวัน) จุดที่กด Enter ได้ห่างกันอย่างน้อย 3.2 ก้าว */
- pt('ลานหน้า'+STO.n+' ประตูอัตโนมัติอยู่ทางทิศใต้',350,312);
+ /* รอบ 218: จากข้างนอกเมนู M เห็นร้านเป็นประตูทางเข้า (เดิมชื่อ ลานหน้าร้าน ที่ช่อง 350,312) จากข้างในเห็นประตูทางออก ทั้งสองไม่ใช่จุดที่กด Enter เดินผ่านประตูอัตโนมัติได้เลย */
+ pt('ประตูทางเข้า'+STO.n+' (เดินลงใต้ 1 ก้าว ประตูเปิดเอง)',350,313);
+ pt('ประตูทางออกจาก'+STO.n+' (เดินขึ้นเหนือ 2 ก้าว ประตูเปิดเอง)',350,315);
  pt('เคาน์เตอร์คิดเงิน '+STO.n+' (กด Enter จ่ายเงิน)',336,320,'mwcash');
  pt('ตู้แช่เครื่องดื่ม (กด Enter เลือกเครื่องดื่ม)',371,324,'mwcool');
  pt('ตู้แช่ข้าวกล่องพร้อมทาน (กด Enter เลือก)',371,334,'mwmeal');
@@ -232,11 +241,32 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt('มุมน้ำร้อนสำหรับบะหมี่ถ้วย (กด Enter)',329,333,'mwhot');
  pt('ป้ายรับสมัครงานและจุดรับงานส่งของ (กด Enter)',346,316,'mwjob');
  pt('หลังเคาน์เตอร์ ที่ยืนพนักงานแคชเชียร์ (กด Enter)',336,316,'mwstaff');
+ /* รอบ 218 (ผู้บงการสั่ง 11 ธ.ค. 2569 "ต้องมีของมาเยอะๆ อาชีพมาเยอะๆ"): จุดขายสินค้าหมวดใหม่ 11 จุดในร้าน (ตารางสินค้าอยู่ใน goodsSystem.js) และที่ยืนพนักงานหลังเคาน์เตอร์ 2 จุด (careerSystem.js)
+    ทุกจุดอยู่บนพื้นในร้าน ห่างจุดที่กด Enter ได้จุดอื่นไม่ต่ำกว่า 3.2 ก้าว (กฎ w_npcgap) ตู้แช่ติดผนังตะวันออก ชั้นวาง 3 แถวกลางร้าน (หน้าชั้นด้านเหนือและด้านใต้) มุมกาแฟและตู้อาหารร้อนอยู่หน้าเคาน์เตอร์ */
+ pt('ตู้แช่ผลไม้สด (กด Enter เลือก)',371,318,'mwqfr');
+ pt('ตู้แช่ของว่าง แซนด์วิช ข้าวปั้น และขนมหวาน (กด Enter เลือก)',371,329,'mwqsn');
+ pt('ตู้แช่แข็งไอศกรีม (กด Enter เลือก)',371,339,'mwqic');
+ pt('มุมกาแฟสดและน้ำหวานเกล็ดหิมะ หน้าเคาน์เตอร์ (กด Enter สั่ง)',332,321,'mwqcf');
+ pt('ตู้อาหารร้อนหน้าเคาน์เตอร์ (กด Enter เลือก)',341,321,'mwqhf');
+ pt('ชั้นเบเกอรี่และขนมปัง (กด Enter เลือก)',350,320,'mwqbk');
+ pt('ชั้นขนมกรุบกรอบ (กด Enter เลือก)',350,326,'mwqsa');
+ pt('ชั้นถั่ว ผลไม้อบแห้ง และเนื้ออบแห้ง (กด Enter เลือก)',360,331,'mwqsb');
+ pt('ชั้นช็อกโกแลต ลูกอม และหมากฝรั่ง (กด Enter เลือก)',350,332,'mwqsc');
+ pt('ชั้นบิสกิต คุกกี้ และเวเฟอร์ (กด Enter เลือก)',360,337,'mwqsd');
+ pt('ชั้นของใช้ส่วนตัว หนังสือ และอาหารสัตว์ (กด Enter เลือก)',362,320,'mwqhh');
+ pt('หลังเคาน์เตอร์ มุมกาแฟสด ที่ยืนบาริสต้า (กด Enter)',332,316,'mwcrb');
+ pt('หลังเคาน์เตอร์ ตู้อาหารร้อน ที่ยืนพนักงานอาหารร้อน (กด Enter)',340,316,'mwcrh');
  pt('ป้ายรับคนเก็บขยะ หน้าทางเข้าสวนสาธารณะ (กด Enter)',153,318,'mwpark');
  pt('ทางเดินรอบสวน จุดเริ่มเดินออกกำลังกาย (กด Enter ฟังวิธี)',146,347,'mwlap');
  pt('ม้านั่งในสวน ริมลานกลางสวน (กด Enter นั่งพัก)',130,445,'mwbench');
  [['ตะวันตกเฉียงเหนือ',0],['ตะวันออกเฉียงเหนือ',1],['ตะวันออกเฉียงใต้',2],['ตะวันตกเฉียงใต้',3]].forEach(c=>pt('ทางเดินรอบสวน มุม'+c[0],LOOP[c[1]][0],LOOP[c[1]][1]));
  pt('ลานออกกำลังกายในสวน (กด Enter เลือกท่า)',170,475,'mwfit');
+ /* รอบ 218: จุดของอาชีพใหม่ (careerSystem.js) และแมวจรในสวน (goodsSystem.js) ทุกจุดอยู่บนช่องที่เดินได้ ห่างจุดที่กด Enter ได้จุดอื่นไม่ต่ำกว่า 3.2 ก้าว */
+ pt('บอร์ดประกาศรับสมัครงานของหมู่บ้าน ข้างป้อมยาม (กด Enter)',305,276,'mwcrv');
+ pt('จุดยืนประจำไม้กั้นหน้าป้อมยาม ที่ทำงานของ รปภ. (กด Enter)',306,283,'mwcrg');
+ pt('รถรับซื้อของเก่า จอดริมทางเท้าหน้าที่ดินว่าง (กด Enter)',318,308,'mwcrt');
+ pt('จุดตั้งแผงขายเครื่องดื่มเย็น ลานกลางสวน (กด Enter)',160,450,'mwcrk');
+ pt('แมวจรในสวน ข้างลานกลางสวน (กด Enter)',118,452,'mwcat');
  /* พื้นตั้งต้นของเขต (ตัวตรวจพื้นของรอบ 15 ต้องการชื่อพื้นของทุกเขต) ช่องจริงใช้พื้นตามกริดผ่าน surfAt */
  const fzPut=()=>{try{const F=window.__FZ77=window.__FZ77||{};if(F[ZID]!=='mws'){F[ZID]='mws';return 1}}catch(e){}return 0};
  const PTP=PT.map(w=>[w.x,w.y,w.z,w.n]);/* สำเนาตำแหน่งตอนเริ่ม ให้ตัวซ่อมคืนค่า */
@@ -250,8 +280,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  let sumT=0;
  MW.reg('world',{X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
-  sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,
-  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;window.__MWTAB=tab},tab,tabList,TB,
+  sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
+  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   leave:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   dgh:is=>{try{const r=reach();if(r.no.length)is.push('โลกปัจจุบัน แผนที่: ที่หมายที่เดินไปไม่ถึงจากจุดมาถึง '+r.no.join(' / '));if(r.pocket)is.push('โลกปัจจุบัน แผนที่: มีช่องที่เดินได้แต่ถูกตัดขาดจากจุดมาถึง '+r.pocket+' ช่อง');czCheck().forEach(w=>is.push('โลกปัจจุบัน ผังคอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน แผนที่: ตัวค้นเส้นทางตอนเริ่มพัง '+e.message)}}});
@@ -260,6 +290,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('w_wait','ตัวเดินอัตโนมัติของเกมเป็นรุ่นที่รอรถผ่านได้โดยตัวกันเดินวนไม่สั่งหยุด',()=>typeof awHist==='undefined'||!Array.isArray(awHist)||!awHist.length||window.__MWWG===1,()=>{},{sys:'world'});/* รอบ 216: ตัวเดินต้นฉบับ (แก้ในไฟล์เกมโดยตัวสร้าง) ตั้ง window.__MWWG ก่อนจดตำแหน่งลง awHist ทุกจังหวะ ถ้า awHist มีตำแหน่งแต่ไม่มีเครื่องหมาย แปลว่าไฟล์เกมเป็นตัวเดินรุ่นเก่าที่รอรถเกินครึ่งวินาทีแล้วหยุดกลางทาง (ซ่อมเองไม่ได้ ต้องสร้างเกมใหม่ จึงรายงานอย่างเดียว) */
  MW.rule('w_tab','ปุ่ม Tab ของโลกปัจจุบัน (เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น) ชี้มาที่ระบบแผนที่',()=>window.__MWTAB===tab,()=>{window.__MWTAB=tab},{sys:'world'});/* สิ่งที่เลือกค้างไว้แล้วผู้เล่นเดินข้ามประตูไปอีกฝั่ง: กด Tab ครั้งถัดไปเริ่มนับใหม่จากสิ่งที่ใกล้ที่สุดของฝั่งที่ยืนอยู่ */
  MW.rule('w_occ','ตัวแยกข้างในกับข้างนอกอาคาร (MW.occ) และตัวหรี่บรรยากาศข้างนอกในอาคาร (MW.ambF) ชี้มาที่ระบบแผนที่',()=>MW.occ===occ&&MW.ambF===ambF,()=>{MW.occ=occ;MW.ambF=ambF},{sys:'world'});
+ MW.rule('w_map','เมนูแผนที่ M ของโลกปัจจุบันถามตัวแยกข้างในกับข้างนอกอาคารของระบบแผนที่ (อยู่ในอาคารเห็นเฉพาะข้างใน อยู่ข้างนอกเห็นเฉพาะข้างนอก)',()=>MW.mapOk===mapOk&&MW.mapName===mapName,()=>{MW.mapOk=mapOk;MW.mapName=mapName},{sys:'world'});
+ MW.rule('w_door','ประตูทางเข้าร้านสะดวกซื้ออยู่ข้างนอก ประตูทางออกอยู่ข้างใน จุดในร้านทุกจุดอยู่ในตัวอาคาร',()=>{const a=PT.find(w=>/^ประตูทางเข้า/.test(w.n)),b=PT.find(w=>/^ประตูทางออกจาก/.test(w.n));return !!a&&!!b&&sideL(a.x,a.y)===''&&sideL(b.x,b.y)==='s'&&PT.filter(w=>/^mw(cash|cool|meal|shelf|hot|job|staff|q[a-z]+|crb|crh)$/.test(String(w.npc||''))).every(w=>sideL(w.x,w.y)==='s')&&PT.filter(w=>/^mw(crv|crg|crt|crk|cat|park|lap|bench|fit)$/.test(String(w.npc||''))).every(w=>sideL(w.x,w.y)==='')},null,{sys:'world',s:1});
  MW.rule('w_api','ช่องการชน ตัวหาเส้นทาง พื้น และที่อยู่ ชี้มาที่ระบบแผนที่',()=>MW.blk===blk&&MW.next===next&&MW.surf===surf&&MW.where===where,()=>{MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},{sys:'world'});
  MW.rule('w_grid','กริดของหมู่บ้านรื่นรมย์ไม่เปลี่ยนระหว่างเล่น',()=>{const n=Date.now();if(n-sumT>30000){sumT=n;W9.sumOk=fnv(G)===SUM?1:0}return W9.sumOk===1},()=>{G.set(build());W9.sumOk=fnv(G)===SUM?1:0;sumT=Date.now()},{sys:'world'});
  MW.rule('w_pt','จุดในโลกของหมู่บ้านรื่นรมย์อยู่ครบและอยู่ที่เดิม',()=>PT.every((w,i)=>w.x===PTP[i][0]&&w.y===PTP[i][1]&&w.z===PTP[i][2]&&w.n===PTP[i][3]&&W.includes(w)),()=>{ptPut()},{sys:'world'});

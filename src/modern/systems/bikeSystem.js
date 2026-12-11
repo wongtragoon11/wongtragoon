@@ -74,7 +74,9 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const W0=()=>MW.sys.world;
  const J9=()=>{const J=MW.sys.job;return J&&J.J?J.J:null};
  const indoor=()=>{try{const w=W0();if(w&&typeof w.indoorNow==='function'&&w.indoorNow())return true;const HM=MW.sys.home;return !!(HM&&HM.inB&&HM.inB())}catch(e){return false}};
- const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if(j&&j.k)return false;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};
+ /* รอบ 218: ทำอาชีพของระบบอาชีพ (careerSystem.js) อยู่ = เปลี่ยนไปทำงานอื่น รถของบริษัทต้องคืน เหมือนตอนไปทำงานแคชเชียร์หรือเก็บขยะ */
+ const crOn=()=>{try{const C=MW.sys.career;return !!(C&&C.on&&C.on())}catch(e){return false}};
+ const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if((j&&j.k)||crOn())return false;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};
  const dist=()=>Math.max(Math.abs(S.x-B.x),Math.abs(S.y-B.y));
  const dirTxt=()=>{try{const w=W0(),d=dist();return d<1?'ตรงนี้':((w&&w.dirTo?w.dirTo(B.x-S.x,B.y-S.y):'')+' ห่าง '+d+' ก้าว')}catch(e){return ''}};
  const isPt=(x,y)=>{try{return typeof W!=='undefined'&&Array.isArray(W)&&W.some(o=>o&&o.mw&&o.x===x&&o.y===y)}catch(e){return false}};
@@ -140,7 +142,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const tick=()=>{try{if(!MW.inMw)return;const j=J9();
   const cn=j?(j.canc|0):0;if(B.cn===null)B.cn=cn;if(cn!==B.cn){B.cn=cn;if(!(j&&j.k==='del')){B.lastDel=0;B.quit=0;if(B.has){ret('งานส่งของถูกยกเลิก บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว');return}}}/* รอบ 214 (ผู้บงการแจ้ง 15:06 ยกเลิกงานแล้วรถไม่หาย): เดิมรถอยู่ต่อ 15 นาทีหลังยกเลิก ตอนนี้คืนทันที ปุ่มเรียกรถหายไปด้วย */
   if(j&&j.k==='del'){B.lastDel=Date.now();if(!B.has&&!B.quit&&!indoor())give()}
-  else{B.quit=0;if(B.has&&!riderOk())ret(j&&j.k?'เปลี่ยนไปทำงานอื่น คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว':'ไม่ได้รับงานส่งของนานเกิน 15 นาที บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว')}}catch(e){bad('ยืมคืนรถ',e)}};
+  else{B.quit=0;if(B.has&&!riderOk())ret((j&&j.k)||crOn()?'เปลี่ยนไปทำงานอื่น คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว':'ไม่ได้รับงานส่งของนานเกิน 15 นาที บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว')}}catch(e){bad('ยืมคืนรถ',e)}};
  /* ---------- เมนูรถในปุ่มคุย (มือถือใช้แทนปุ่มตัวเลขและลูกศร) ---------- */
  const ctx=add=>{try{if(!MW.inMw||!B.has||indoor())return;
   if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwbk1',0);add('เกียร์ขึ้น ตอนนี้'+GN(B.g)+' (ปุ่ม 1)',()=>gear(1),'mwbk2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwbk3',0);

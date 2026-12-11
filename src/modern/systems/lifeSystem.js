@@ -81,10 +81,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const part=(id,f)=>{const n=SIPS[id];if(!n)return f;const o={};Object.keys(f).forEach(k=>{o[k]=NK.indexOf(k)>=0&&f[k]>0?Math.max(10,Math.round(f[k]/n/10)*10):f[k]});return o};/* ผลต่อครั้งปัดเป็นคะแนนเต็ม (หน่วยในเกมคือ 10 ต่อ 1 คะแนน) */
  const opN=id=>{const ST=STM(),o=ST?ST.get('op'):null;return o&&o[id]>0?o[id]|0:0};
  const EATQ={kmk:{n:5,sp:1,c:CHS},omelet:{n:5,sp:1,c:CHS},spag:{n:5,sp:1,c:CHS},salapao:{n:4,sp:0,c:CHS},sandw:{n:4,sp:0,c:CHS},banana:{n:3,sp:0,c:CHS},choco:{n:3,sp:0,c:CHS},cracker:{n:5,sp:0,c:CHC,rs:'mwchips'},nuts:{n:5,sp:0,c:CHC,rs:'mwchips'},egg:{n:2,sp:0,c:CHS},rice:{n:5,sp:1,c:CHS},friedrice:{n:5,sp:1,c:CHS},noodleh:{n:4,sp:1,c:CHS},bread:{n:4,sp:0,c:CHS},chips:{n:5,sp:0,c:CHC,rs:'mwchips'},fruit:{n:4,sp:0,c:CHC}};
+ /* รอบ 218 (ผู้บงการสั่ง 11 ธ.ค. 2569 "ต้องมีของมาเยอะๆ"): ของกินและเครื่องดื่มชุดใหม่มาจากตารางสินค้ากลาง (goodsSystem.js) เติมเข้าตารางเดิม 3 ตาราง ของเดิมไม่ถูกแทน
+    เสียงใหม่ของการกิน: แก้วน้ำแข็งมีหลอด (cup) เขย่าขวดก่อนดื่ม (sh) กัดไอศกรีม (pop) ซองขนมแท่ง (mwbar) บีบซอส (mwsauce) ทุกเสียงเป็นเสียงบันทึกจริง เรียงต่อกันไม่ทับกัน */
+ try{const GD=MW.sys.goods;if(GD&&GD.ORD)GD.ORD.forEach(k=>{const f=GD.foodOf(k);if(f&&!FOOD[k])FOOD[k]=f;const q=GD.eatqOf(k);if(q&&!EATQ[k])EATQ[k]={n:q.n,sp:q.sp,c:q.c==='C'?CHC:CHS,rs:q.rs,pop:q.pop};const s=GD.sipOf(k);if(s&&!SIPS[k])SIPS[k]=s})}catch(e){L.err++;MW.er('life','รับของกินจากตารางสินค้ากลาง',e)}
  const eatSnd=(A9,id,f)=>{try{const o=(n,t)=>A9.play(n,{g:.65,bus:'sfx',att:.005,rel:.08,at:t});
-   if(f.d){if(id==='coffee'||f.can){A9.fx('mwcan');A9.fx('mwfizz',.35);const n=f.can||2;for(let i=0;i<n;i++)A9.fx(f.s,1.2+i*1.4)}else if(SIPS[id]){cap(A9,CAPO,0);if(f.co&&f.fresh)A9.fx('mwfizz',.45);A9.fx(f.s,1.1);A9.fx(f.s,2.5);if(f.left>0)cap(A9,CAPC,3.8)}else{A9.fx(f.s);A9.fx(f.s,1.6)}return 1}
-   A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let t=.8;
-   for(let i=0;i<q.n;i++){if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(q.c[Math.floor(Math.random()*q.c.length)],t);t+=.6}t+=.2}
+   if(f.d){const z=f.sh&&(!SIPS[id]||f.fresh)?1.7:0;if(z)A9.fx('mwshake');/* รอบ 218: เขย่าขวดก่อนดื่ม ขวดที่เปิดแล้วไม่เขย่าซ้ำ */
+    if(f.cup){A9.fx('mwice');A9.fx('mwstraw',1.4);A9.fx('mwsip',2.1);A9.fx('mwsip',3.5);A9.fx('mwslurp',4.9)}/* รอบ 218: แก้วน้ำแข็งมีหลอด น้ำแข็งกระทบแก้ว เสียบหลอด ดูด 2 ครั้ง แล้วดูดก้นแก้ว */
+    else if(id==='coffee'||f.can){A9.fx('mwcan');A9.fx('mwfizz',.35);const n=f.can||2;for(let i=0;i<n;i++)A9.fx(f.s,1.2+i*1.4)}else if(SIPS[id]){cap(A9,CAPO,z);if(f.co&&f.fresh)A9.fx('mwfizz',z+.45);A9.fx(f.s,z+1.1);A9.fx(f.s,z+2.5);if(f.left>0)cap(A9,CAPC,z+3.8)}else{A9.fx(f.s,z);A9.fx(f.s,z+1.6)}return 1}
+   A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let t=f.s==='mwsauce'?1.9:.8;
+   for(let i=0;i<q.n;i++){if(q.pop){A9.fx('mwpop',t);t+=1.45;continue}/* รอบ 218: ไอศกรีม กัดทีละคำ */if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(q.c[Math.floor(Math.random()*q.c.length)],t);t+=.6}t+=.2}
    A9.fx('mwgulp',t);return q.n}catch(e){L.err++;return 0}};
  const eat=id=>{try{const ST=STM();if(!ST||!ST.has())return false;const f0=FOOD[id],q=(ST.get('bag')||{})[id]|0,o0=opN(id),f=f0?part(id,f0):f0;
    if(q<=0&&o0<=0){MW.tell('ในกระเป๋าไม่มี'+itemN(id)+'แล้ว');return false}
@@ -106,7 +111,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
  const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
  const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
-   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม ซื้อได้ที่ร้านสะดวกซื้อรื่นรมย์ ริมถนนเลียบเมืองฝั่งใต้ กด M เลือก ลานหน้าร้านสะดวกซื้อรื่นรมย์ ตอนนี้ '+statusLine());
+   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม ซื้อได้ที่ร้านสะดวกซื้อรื่นรมย์ ริมถนนเลียบเมืองฝั่งใต้ กด M เลือก ประตูทางเข้าร้านสะดวกซื้อรื่นรมย์ ตอนนี้ '+statusLine());
    /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
    capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
@@ -168,7 +173,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(lvl(1000)===0&&lvl(501)===0&&lvl(500)===1&&lvl(300)===2&&lvl(150)===3&&lvl(1)===3&&lvl(0)===4,'เกณฑ์ของค่าร่างกายผิด');
   T(NK.every(k=>NTX[k].length===5&&NOGO[k]&&RATE.awake[k]<0&&Number.isFinite(RATE.away[k])),'ตารางค่าของร่างกายไม่ครบ');
-  T(Object.keys(FOOD).every(k=>{const f=FOOD[k];return NK.some(q=>f[q]>0)&&GRPOK(f.s)&&NK.every(q=>f[q]===undefined||(Number.isInteger(f[q])&&Math.abs(f[q])<=500))}),'ตารางของกินผิด');
+  T(Object.keys(FOOD).every(k=>{const f=FOOD[k];return NK.some(q=>f[q]>0)&&GRPOK(f.s)&&NK.every(q=>f[q]===undefined||(Number.isInteger(f[q])&&Math.abs(f[q])<=800))}),'ตารางของกินผิด');/* รอบ 218: เพดานต่อชิ้น 80 คะแนน (น้ำดื่มขวด 1.5 ลิตร 75 คะแนน แบ่งดื่ม 8 ครั้ง) เดิม 50 */
   T(Object.keys(SIPS).every(k=>FOOD[k]&&FOOD[k].d&&SIPS[k]>=2&&SIPS[k]<=10&&NK.some(q=>part(k,FOOD[k])[q]>0))&&part('rice',FOOD.rice)===FOOD.rice,'ตารางขวดที่ดื่มได้หลายครั้งผิด');
   T(EX.every(x=>x.sec>=10&&x.rep>0&&x.g>0&&x.g<=FCAP&&(x.snd==='step'||GRPOK(x.snd))),'ตารางท่าออกกำลังกายผิด');
   T(fitLv(0)==='อ่อนแอ'&&fitLv(350)==='ปานกลาง'&&fitLv(1000)==='ระดับนักกีฬา'&&dayNo(Date.UTC(2026,11,6,17,0)-0)===dayNo(Date.UTC(2026,11,6,17,0))&&dayNo(Date.UTC(2026,11,6,16,59))+1===dayNo(Date.UTC(2026,11,6,17,0)),'ระดับสมรรถภาพหรือการนับวันตามเวลาไทยผิด');
