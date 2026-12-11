@@ -1,0 +1,143 @@
+// รอบ 220: เสียงบันทึกจริงชุดใหม่ (โหมดสั่นของโทรศัพท์ เสียงเงินสดตามจำนวนจริง รถเมล์และรถบรรทุกหกล้อ เบรกลม แผ่นเหล็กบนถนน ตุ๊กแกกลางคืน)
+// ใช้: node r220/t_sound220.js ไฟล์เกม   ใช้เวลาราว 4 นาที
+// ทดสอบแบบผู้เล่นจริงเท่าที่ทำได้: กดปุ่มจริง เลือกรายการจากข้อความที่ตัวอ่านหน้าจออ่าน ฟังข้อความและเสียงที่เกมสั่งเล่น มีผู้เล่น 2 คน
+// เสียงที่เล่นที่ตำแหน่งในโลก (เบรกลม แผ่นเหล็ก ตุ๊กแก) ดูจากตัวนับของระบบเสียง เพราะรถจริงบนถนนสุ่มตามเวลา ข้อที่ต้องแน่นอนจึงป้อนรายการรถเข้าตัวตรวจจับโดยตรง แล้วมีข้อที่ใช้รถจริงของตัวจำลองประกบ
+const { T, done } = require('../r201/lib');
+const { boot, key, hear, wait, pick, playMode, tp, g, setv, sl, ac, rules, chk, badSay, sleep, J, L } = require('../r218/lib218');
+const PH = 'window.__MW.sys.phone', A9 = 'window.__MW.sys.audio', T9 = 'window.__MW.sys.traffic', W0 = 'window.__MW.sys.world', SH = 'window.__MW.sys.shop', JB = 'window.__MW.sys.job';
+(async () => {
+  const file = process.argv[2]; if (!file) { console.error('ใช้: node r220/t_sound220.js ไฟล์เกม'); process.exit(2) }
+  const { H, X } = await boot(file, [['ทดสอบเสียง', 'p220a@test.x'], ['คนยืนฟัง', 'p220b@test.x']]); const A = X[0], B = X[1];
+  const ALL = []; const hearA = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
+  const phone = async re => { await playMode(A); await key(A, 'c', 600); return re ? pick(A, re) : A.st() };
+  // ตั้งเวลาของเกม (1 ชั่วโมงจริง = 1 วันของเกม) ให้ถึงชั่วโมงที่ต้องการ โดยเลื่อนเวลาเซิร์ฟเวอร์ไปข้างหน้า
+  const gameHour = async (hh) => { for (const Q of [A, B]) { const p = await Q.ev('(()=>{const p=window.__MW.sys.time.parts();return p.h*60+p.mi+p.s/60})()'); let d = hh * 60 + 5 - p; if (d < 0) d += 1440; await L.clockOff(Q, Math.round(d * 60000 / 24)) } await sleep(900); return A.ev('window.__MW.sys.time.parts().h') };
+  // ---------- ก โหมดสั่นของโทรศัพท์ ----------
+  await tp(A, 300, 326); await tp(B, 303, 328); await sleep(1200); await sl(A); await ac(A);
+  await phone(); let m = await A.st();
+  T('ก1 เมนูโทรศัพท์ยังมี 11 รายการ รายการเสียงเรียกเข้าเริ่มที่แบบที่ 1 จาก 3 แบบ', m.mode === 'menu' && m.t === 'โทรศัพท์มือถือ' && m.items.length === 11 && m.items.some(t => /^เสียงเรียกเข้า ตอนนี้แบบที่ 1 จาก 3 แบบ เลือกเพื่อเปลี่ยนและฟัง$/.test(t)), m.items);
+  await pick(A, /^เสียงเรียกเข้า ตอนนี้แบบที่ 1 จาก 3 แบบ/); await pick(A, /^เสียงเรียกเข้า ตอนนี้แบบที่ 2 จาก 3 แบบ/); m = await A.st();
+  T('ก2 เสียงเรียกเข้าแบบที่ 3 บอกว่าถัดไปเป็นโหมดสั่น', m.items.some(t => /^เสียงเรียกเข้า ตอนนี้แบบที่ 3 จาก 3 แบบ เลือกเพื่อเปลี่ยนและฟัง ถัดไปเป็นโหมดสั่น$/.test(t)), m.items);
+  await sl(A); let y = await hearA(() => pick(A, /^เสียงเรียกเข้า ตอนนี้แบบที่ 3 จาก 3 แบบ/), 500); let s = await sl(A); let p = await g(A, 'phR'); m = await A.st();
+  T('ก3 เลือกต่อจากแบบที่ 3 เป็นโหมดสั่น เกมบอก เล่นเสียงโทรศัพท์สั่นในมือให้ฟัง ค่าลงเซฟเป็น 3 รายการอัปเดตทันที เมนูยังเปิด', p === 3 && s.includes('i:mwphvib#1') && !s.some(x => /mwphring/.test(x)) && y.some(t => /^เปลี่ยนเป็นโหมดสั่น ออเดอร์เข้าและการแจ้งเตือนของแอป โทรศัพท์จะสั่นแทนเสียง$/.test(t)) && m.mode === 'menu' && m.items.some(t => /^เสียงเรียกเข้า ตอนนี้โหมดสั่น โทรศัพท์สั่นแทนเสียง เลือกเพื่อกลับไปเสียงเรียกเข้าแบบที่ 1$/.test(t)), [p, s, y, m.items]);
+  const nd = await A.ev(`${PH}.sndNeed()`);
+  T('ก4 โหมดสั่น: ระบบโทรศัพท์ขอถอดรหัสชุดเสียงสั่น', nd.includes('mwphvib'), nd);
+  // ออเดอร์เข้าในโหมดสั่น โทรศัพท์อยู่ในกระเป๋า (เมนูปิด)
+  await playMode(A); await sleep(500);
+  const offer = async () => { await A.ev(`(()=>{const P=${PH},J=${JB};mode='play';mn=null;if(!P.O.on)P.online();P.O.next=0;J.J.nextOrd=0;return 1})()`); for (let i = 0; i < 40; i++) { if (await A.ev(`!!${PH}.O.off`)) return true; await A.ev(`(${PH}.O.next=0,${JB}.J.nextOrd=0,1)`); await sleep(200) } return false };
+  await A.ev(`(()=>{const P=${PH};if(!P.O.on)P.online();return 1})()`); await sleep(400); await sl(A); await ac(A);
+  y = await hearA(async () => { await offer() }, 600); s = await sl(A); let c = await ac(A);
+  T('ก5 โหมดสั่น ออเดอร์เข้าตอนโทรศัพท์อยู่ในกระเป๋า: เล่นเสียงสั่นในกระเป๋า (ไฟล์ที่ 2) ไม่มีเสียงเรียกเข้า ส่งรหัส mwphvib ให้คนรอบตัว เกมอ่านออเดอร์ตามปกติ', s.includes('i:mwphvib#2') && !s.some(x => /mwphring/.test(x)) && c.includes('mwphvib') && !c.includes('mwphring') && y.some(t => /ออเดอร์/.test(t)), [s, c, y]);
+  const reg = await B.ev(`(()=>{const U=window.__AUDIO;return {reg:U.ACTREG.includes('mwphvib'),r:U.PLR.mwphvib,n:(U.PLA.mwphvib||[]).length,f:(U.PLA.mwphvib||[[[]]])[0][0]}})()`);
+  T('ก6 เครื่องของคนที่ยืนฟังรู้จักรหัสโทรศัพท์สั่น ระยะได้ยิน 5 ก้าว ใช้ไฟล์สั่น 2 ไฟล์', reg.reg && reg.r === 5 && reg.n === 1 && J(reg.f) === J(['r_mwphvib_1', 'r_mwphvib_2']), reg);
+  // ถือโทรศัพท์อยู่ (หน้าจอเปิด) ออเดอร์ไม่เด้งตอนเปิดเมนู (กฎรอบ 219) จึงเรียกตัวสั่นตรงๆ: หน้าจอเปิดใช้ไฟล์ในมือ หน้าจอปิดใช้ไฟล์ในกระเป๋า
+  await A.ev(`(()=>{const P=${PH};try{P.decline()}catch(e){}return 1})()`); await sleep(300); await phone(); await sleep(300); await sl(A);
+  const scr = await A.ev(`(${PH}.vib(),${PH}.P.scr)`); await sleep(200); s = await sl(A); await playMode(A); await sleep(500); await sl(A); const scr2 = await A.ev(`(${PH}.vib(),${PH}.P.scr)`); await sleep(200); const s7 = await sl(A);
+  T('ก7 โทรศัพท์สั่นตอนถืออยู่ (หน้าจอเปิด) ใช้ไฟล์สั่นในมือ (ไฟล์ที่ 1) เก็บโทรศัพท์แล้วใช้ไฟล์สั่นในกระเป๋า (ไฟล์ที่ 2)', scr === 1 && s.includes('i:mwphvib#1') && scr2 === 0 && s7.includes('i:mwphvib#2'), [scr, s, scr2, s7]);
+  await A.ev(`(()=>{const P=${PH};try{P.decline()}catch(e){}try{P.offline('')}catch(e){}return 1})()`); await sleep(500);
+  // กลับไปเสียงเรียกเข้าแบบที่ 1
+  await phone(); await sl(A); y = await hearA(() => pick(A, /^เสียงเรียกเข้า ตอนนี้โหมดสั่น/), 500); s = await sl(A); p = await g(A, 'phR');
+  T('ก8 เลือกต่อจากโหมดสั่น กลับเป็นเสียงเรียกเข้าแบบที่ 1 ค่าลงเซฟเป็น 0', p === 0 && s.includes('i:mwphring#1') && y.some(t => /^เปลี่ยนเสียงเรียกเข้าเป็นแบบที่ 1$/.test(t)), [p, s, y]);
+  await playMode(A);
+  // เซฟเสีย: ค่าเกินช่วง
+  const fix = await A.ev(`(()=>{const ST=window.__MW.sys.state.ST;let r0=null;try{r0=ST.tx(d=>{d.phR=9},true)}catch(e){r0='err'}window.__MW.run('all');window.__MW.run('all');const v=ST.get('phR');return {r0,v,vib:${PH}.vibOn(),m:${PH}.ringM()}})()`);
+  T('ก9 ช่องเสียงเรียกเข้าในเซฟเกินช่วง (9): ตัวกันไม่ให้ค้าง ค่ากลับเข้าช่วง 0 ถึง 3 โหมดสั่นไม่เปิดเอง', Number.isInteger(fix.v) && fix.v >= 0 && fix.v <= 3 && fix.vib === (fix.v === 3) && fix.m === fix.v, fix);
+  await setv(A, 'phR', 0); const e9 = await A.ev('window.__MW.err'); // การฉีดค่าเกินช่วงทำให้ตัวจัดการเซฟจดข้อผิดพลาดได้ (ตั้งใจ) ข้อถัดไปเทียบกับค่านี้
+  // ---------- ข เสียงเงินสดตามจำนวนจริง ----------
+  const cp = await A.ev(`[10,15,20,25,39,50,100,120,1500,4500,0,-3].map(a=>{const p=${A9}.cashParts(a);return [a,p.n,p.c]})`);
+  T('ข1 ตัวแบ่งแบงก์กับเหรียญ: 10 และ 15 บาทเป็นเหรียญ 20 บาทแบงก์ 1 ใบ 25 บาทแบงก์ 1 ใบกับเหรียญ 5 บาท 120 บาทแบงก์ 2 ใบ 4,500 บาทแบงก์ 5 ใบ ศูนย์และค่าติดลบไม่มีเสียง', J(cp) === J([[10, 0, 10], [15, 0, 15], [20, 1, 0], [25, 1, 5], [39, 1, 19], [50, 1, 0], [100, 1, 0], [120, 2, 0], [1500, 2, 0], [4500, 5, 0], [0, 0, 0], [-3, 0, 0]]), cp);
+  await sl(A); const d1 = await A.ev(`[${A9}.cash(10,0),${A9}.cash(20,0),${A9}.cash(25,0),${A9}.cash(4500,0),${A9}.cash(0,0),${A9}.cash('x',0)]`); s = await sl(A);
+  T('ข2 ตัวเล่นเสียงเงินสด: 10 บาทเสียงเหรียญ 20 บาทเสียงแบงก์ใบเดียว 25 บาทแบงก์ใบเดียวแล้วเหรียญ 4,500 บาทเสียงนับแบงก์หลายใบ ศูนย์และค่าผิดรูปเงียบ คืนเวลาที่เสียงใช้', J(s) === J(['g:mwcoin', 'i:mwbill#1', 'i:mwbill#1', 'g:mwcoin', 'i:mwbill#2']) && J(d1) === J([0.4, 0.5, 0.9, 1.5, 0, 0]), [s, d1]);
+  // จ่ายค่าโดยสารวิน (ตัวจบเที่ยวของระบบโทรศัพท์)
+  const c0 = await g(A, 'cash'); await sl(A); await ac(A); y = await hearA(() => A.ev(`(${PH}.finish(25,'ถึงที่หมายแล้ว',0),1)`), 600); s = await sl(A); c = await ac(A); const c1 = await g(A, 'cash');
+  T('ข3 จ่ายค่าโดยสารวิน 25 บาท: กระเป๋าสตางค์ แบงก์ใบเดียว แล้วเหรียญ เงินสดลด 25 บาทครั้งเดียว คนรอบตัวได้รหัสจ่ายเงิน', c0 - c1 === 25 && J(s.filter(x => /wallet|bill|coin/.test(x))) === J(['g:mwwallet', 'i:mwbill#1', 'g:mwcoin']) && c.includes('mwrdpay') && y.some(t => /จ่ายค่าโดยสาร 25 บาท/.test(t)), [c0, c1, s, c, y]);
+  await sl(A); await A.ev(`(${PH}.finish(10,'ถึงที่หมายแล้ว',0),1)`); await sleep(300); s = await sl(A);
+  T('ข4 จ่ายค่าโดยสารวิน 10 บาท: เสียงเหรียญอย่างเดียว ไม่มีเสียงแบงก์ (เหมือนรอบ 219)', J(s.filter(x => /wallet|bill|coin/.test(x))) === J(['g:mwwallet', 'g:mwcoin']), s);
+  // จ่ายของในร้านสะดวกซื้อ (ตัวจ่ายเงินจริงของร้าน)
+  const st = await A.ev(`(()=>{const W=${W0},b=W.STO.b;return [Math.floor((b[0]+b[2])/2),Math.floor((b[1]+b[3])/2)]})()`); await tp(A, st[0], st[1]); await sleep(900);
+  const buy = await A.ev(`(()=>{const P=${SH};if(!P.inStore())return {err:'ไม่ได้อยู่ในร้าน'};P.clear();const ids=Object.keys(P.PROD).filter(k=>P.PROD[k].p>0&&!P.PROD[k].heat).sort((a,b)=>P.PROD[a].p-P.PROD[b].p);const id=ids.find(k=>P.PROD[k].p%20!==0&&P.PROD[k].p>=20)||ids[0];const ok=P.pickOne(id);P.total();return {id,ok:!!ok,sum:P.B.sum,parts:${A9}.cashParts(P.B.sum)}})()`);
+  await sleep(300); await sl(A); await ac(A); const c2 = await g(A, 'cash'); y = await hearA(() => A.ev(`(${SH}.pay(),1)`), 700); s = await sl(A); c = await ac(A); const c3 = await g(A, 'cash');
+  const want = []; if (buy.parts && buy.parts.n > 0) want.push('i:mwbill#' + (buy.parts.n > 1 ? 2 : 1)); if (buy.parts && buy.parts.c > 0) want.push('g:mwcoin'); want.push('g:mwrcpt');
+  T('ข5 จ่ายของในร้านสะดวกซื้อ: เสียงแบงก์และเหรียญตามยอดจริง ก่อนเสียงรับใบเสร็จ เงินสดลดเท่ายอด คนรอบตัวได้รหัสจ่ายเงินเดิม', !buy.err && buy.sum > 0 && c2 - c3 === buy.sum && J(s.filter(x => /bill|coin|rcpt/.test(x))) === J(want) && c.includes('mwpay') && y.some(t => /เจ้าจ่ายเงินสด/.test(t)), [buy, c2, c3, s, c, y]);
+  const ctx = await A.ev(`(()=>{const A=${A9};return {store:A.CTX9.store.includes('mwbill')&&A.CTX9.store.includes('mwcoin'),condo:A.CTX9.condo.includes('mwbill'),files:A.ctxFiles().filter(n=>/mwbill|mwcoin/.test(n))}})()`);
+  T('ข6 อยู่ในร้าน: ชุดเสียงแบงก์และเหรียญอยู่ในกลุ่มที่ถอดรหัสไว้ (ไม่เงียบตอนจ่าย)', ctx.store && ctx.condo && ['r_mwbill_1', 'r_mwbill_2', 'r_mwcoin_1'].every(n => ctx.files.includes(n)), ctx);
+  // ---------- ค รถเมล์และรถบรรทุกหกล้อ ----------
+  const vt = await A.ev(`(()=>{const V=${T9}.VT,o={};['bus','truck'].forEach(k=>{const P=V[k];o[k]=P?[P.th,P.len,P.wid,P.a,P.b,P.bmax,P.snd,P.big,P.w.main,P.w.vil,P.yieldP]:null});o.keys=Object.keys(V);o.sum=o.keys.reduce((a,k)=>a+V[k].w.main,0);return o})()`);
+  T('ค1 ชนิดรถใหม่ รถเมล์ (ยาว 12 เมตร) และรถบรรทุกหกล้อ (ยาว 7.5 เมตร) น้ำหนักเกิดบนถนนเลียบเมืองอย่างละ 2 จาก 104 ไม่เข้าหมู่บ้าน เบรกฉุกเฉินเท่ารถเก๋ง ชนิดเดิม 5 ชนิดยังอยู่', J(vt.bus) === J(['รถเมล์', 12, 2.5, 1, 2, 9, 'car', 'bus', 2, 0, 0.2]) && J(vt.truck) === J(['รถบรรทุกหกล้อ', 7.5, 2.5, 1, 2, 9, 'car', 'truck', 2, 0, 0.14]) && vt.sum === 104 && ['car', 'taxi', 'moto', 'win', 'rider'].every(k => vt.keys.includes(k)), vt);
+  const kf = await A.ev(`(()=>{const A=${A9},o={};o.bus=[A.bigF({big:'bus'},'pass',0),A.bigF({big:'bus'},'pass',1),A.bigF({big:'bus'},'idle')];o.truck=[A.bigF({big:'truck'},'pass',5),A.bigF({big:'truck'},'idle')];o.car=[A.bigF({big:''},'pass',1),A.bigF(null,'idle')];o.files=A.FILES20.every(n=>!!window.__AUDIO.KN.url[n]);o.used=A.used20();return o})()`);
+  T('ค2 รถใหญ่ใช้ไฟล์เสียงของตัวเอง (รถเมล์ขับผ่าน 2 ไฟล์ เดินเบา 1 รถบรรทุกขับผ่าน 1 เดินเบา 1) รถเล็กไม่ใช้ ไฟล์ครบและมีที่ใช้ทุกไฟล์', J(kf.bus) === J(['r_mwbus_1', 'r_mwbus_2', 'r_mwbusid_1']) && J(kf.truck) === J(['r_mwtruck_1', 'r_mwtruckid_1']) && J(kf.car) === J(['', '']) && kf.files && kf.used.length === 0, kf);
+  // รถเมล์จริงวิ่งมาหาผู้เล่นที่ยืนบนทางม้าลายฝั่งตะวันออก ช่องซ้ายขาไปตะวันออก: ต้องจอดก่อนถึงตัว เบรกลมดัง เดินเบาด้วยไฟล์รถเมล์
+  await gameHour(2); await tp(A, 449, 291); await sleep(1500);
+  const a0 = await A.ev(`${A9}.AIRS.n`);
+  const bid = await A.ev(`(()=>{const T=${T9},RG=window.__MW.sys.city.RG,L=RG.lane.mE0,W=${W0};for(const dx of [70,80,60,90]){const u=T.add('bus','mE0',RG.sAt(L,449-dx,291),10,{id:'tb220'+dx});if(u)return u.id}return null})()`);
+  let seen = { stop: 0, idle: 0, minGap: 999, say: 0, pass: 0 }; const t0 = await A.mark();
+  for (let i = 0; i < 80; i++) { const q = await A.ev(`(()=>{const T=${T9},u=T.V.find(v=>v.id===${J(bid)}),vo=${A9}.veh().find(v=>v.id===${J(bid)});return u?{x:u.x-12000,v:u.v,st:u.st,f:vo?vo.f:'',k:vo?vo.k:''}:null})()`); if (!q) break; if (q.f && /^r_mwbus_[12]$/.test(q.f)) seen.pass = 1; if (q.v < 0.3) { seen.stop++; seen.minGap = Math.min(seen.minGap, 447 - q.x); if (q.f === 'r_mwbusid_1' && q.k === 'idle') seen.idle = 1 } if (seen.stop >= 8 && seen.idle) break; await sleep(250) }
+  const a1 = await A.ev(`${A9}.AIRS.n`); y = (await A.says(t0)).map(String); y.forEach(t => ALL.push(t)); const yt = await hearA(() => key(A, 't', 900), 300); const hit = await A.ev(`window.__MW.run('all').map(r=>r.id).filter(x=>/^tf_ped|^tf_gap|^tf_nan/.test(x))`);
+  T('ค3 รถเมล์วิ่งเข้าหาผู้เล่นที่ยืนบนทางม้าลาย: จอดสนิทก่อนถึงทางม้าลาย ไม่ทับตัวผู้เล่น กด T ฟังรถ เกมบอกว่าเป็นรถเมล์', !!bid && seen.stop >= 4 && seen.minGap > -0.6 && hit.length === 0 && yt.some(t => /รถเมล์/.test(t)), [bid, seen, hit, yt, y.filter(t => /รถ/.test(t))]);
+  T('ค4 รถเมล์จอดสนิทใกล้ตัว: เบรกลมปล่อยลมหนึ่งครั้ง แล้วเป็นลูปเดินเบาของรถเมล์', a1 - a0 === 1 && seen.idle === 1, [a0, a1, seen]);
+  // ผู้เล่นขึ้นทางเท้า รถเมล์ออกตัวต่อ
+  await tp(A, 449, 288); await sleep(600); const go = await wait(A, `(()=>{const u=${T9}.V.find(v=>v.id===${J(bid)});return !u||u.v>2})()`, 15000);
+  T('ค5 ผู้เล่นพ้นถนนแล้ว รถเมล์ออกตัวไปต่อ ไม่จอดค้าง', go);
+  // รถบรรทุกจริงขับผ่านผู้เล่นที่ยืนบนทางเท้าฝั่งใต้
+  await tp(A, 400, 307); await sleep(800);
+  const tid = await A.ev(`(()=>{const T=${T9},RG=window.__MW.sys.city.RG,L=RG.lane.mW0;for(const dx of [75,85,65,95]){const u=T.add('truck','mW0',RG.sAt(L,400+dx,304),11,{id:'tt220'+dx});if(u)return u.id}return null})()`);
+  let tf = ''; for (let i = 0; i < 48; i++) { const q = await A.ev(`(()=>{const vo=${A9}.veh().find(v=>v.id===${J(tid)});return vo?vo.f+' '+vo.k:''})()`); if (/^r_mwtruck_1 pass$/.test(q)) { tf = q; break } await sleep(250) }
+  T('ค6 รถบรรทุกหกล้อขับผ่านหน้าผู้เล่น: เล่นไฟล์ขับผ่านของรถบรรทุก', !!tid && tf === 'r_mwtruck_1 pass', [tid, tf]);
+  await key(A, 't', 900); // ปุ่มฟังรถยังใช้ได้กับรถชนิดใหม่ (ไม่มีข้อผิดพลาด)
+  // ตัวตรวจจับเบรกลม (ป้อนรายการรถตรงๆ ให้ผลแน่นอน)
+  await wait(A, "!!window.__AUDIO.KN.buf['r_mwair_1']", 8000);
+  const air = await A.ev(`(()=>{const A=${A9},W=${W0},x=S.x+8,y=S.y,n0=A.AIRS.n,r=[];const q=(id,v,d,big)=>({id,snd:'car',big:big===undefined?'bus':big,ln:'mE0',x,y,v,d:d===undefined?8:d});A.AIRS.pv.clear();
+    A.bigTick([q('z1',0)]);r.push(A.AIRS.n-n0);A.bigTick([q('z1',6)]);A.bigTick([q('z1',1)]);r.push(A.AIRS.n-n0);A.bigTick([q('z1',0)]);r.push(A.AIRS.n-n0);A.bigTick([q('z1',0)]);r.push(A.AIRS.n-n0);
+    A.bigTick([q('z2',6,200)]);A.bigTick([q('z2',0,200)]);r.push(A.AIRS.n-n0);A.bigTick([q('z3',6,8,'')]);A.bigTick([q('z3',0,8,'')]);r.push(A.AIRS.n-n0);A.bigTick([]);r.push(A.AIRS.pv.size);return r})()`);
+  T('ค7 เบรกลม: รถใหญ่ที่เห็นครั้งแรกตอนจอดอยู่แล้วเงียบ วิ่งแล้วจอดสนิทดัง 1 ครั้ง จอดต่อไม่ดังซ้ำ ไกลเกิน 70 ก้าวเงียบ รถเล็กเงียบ รถหายแล้วล้างตัวจำ', J(air) === J([0, 0, 1, 1, 1, 1, 0]), air);
+  const hn = await A.ev(`(()=>{const A=${A9},b0=A.VV.evBig,e0=A.VV.ev+A.VV.evFar;const r1=A.evPlay({kind:'horn',type:'bus',x:S.x+5,y:S.y}),r2=A.evPlay({kind:'horn',type:'truck',x:S.x+5,y:S.y});A.evPlay({kind:'horn',type:'car',x:S.x+5,y:S.y});return {r1,r2,big:A.VV.evBig-b0,car:A.VV.ev+A.VV.evFar-e0}})()`);
+  T('ค8 ยังไม่มีเสียงแตรจริงของรถใหญ่: รถเมล์และรถบรรทุกไม่บีบแตรด้วยไฟล์แตรรถยนต์ (เงียบ นับไว้) รถเก๋งยังบีบแตรได้เหมือนเดิม', hn.r1 === false && hn.r2 === false && hn.big === 2 && hn.car === 1, hn);
+  // ---------- ง ล้อรถทับแผ่นเหล็กบนถนนเลียบเมือง ----------
+  await tp(A, 226, 288); await sleep(900); const dec = await wait(A, "!!window.__AUDIO.KN.buf['r_mwplate_1']", 12000); // ยืนใกล้แผ่นเหล็ก ระบบเสียงต้องถอดรหัสไฟล์ล่วงหน้าเอง
+  T('ง0 เดินเข้าใกล้แผ่นเหล็ก: ไฟล์เสียงแผ่นเหล็กถูกถอดรหัสล่วงหน้าเองภายใน 12 วินาที (รถคันแรกไม่เงียบ)', dec, dec);
+  const pl = await A.ev(`(()=>{const A=${A9},W=${W0},px=W.X0+A.PLT.x,y=W.Y0+291,n0=A.PLT.n,r=[];const q=(id,x,v,o)=>Object.assign({id,snd:'car',big:'',ln:'mE0',x,y,v,d:5},o||{});A.PLT.pv.clear();
+    A.bigTick([q('c1',px-3,10)]);A.bigTick([q('c1',px+1,10)]);r.push(A.PLT.n-n0);A.bigTick([q('c1',px+4,10)]);r.push(A.PLT.n-n0);
+    A.bigTick([q('m1',px-3,10,{snd:'moto'})]);A.bigTick([q('m1',px+1,10,{snd:'moto'})]);r.push(A.PLT.n-n0);
+    A.bigTick([q('c2',px-1,1)]);A.bigTick([q('c2',px+1,1)]);r.push(A.PLT.n-n0);
+    A.bigTick([q('c3',px-30,10)]);A.bigTick([q('c3',px+30,10)]);r.push(A.PLT.n-n0);
+    A.bigTick([q('c4',px-3,10,{ln:'s1wo'})]);A.bigTick([q('c4',px+1,10,{ln:'s1wo'})]);r.push(A.PLT.n-n0);
+    A.bigTick([q('c5',px+2,10,{ln:'mW0',y:W.Y0+304})]);A.bigTick([q('c5',px-2,10,{ln:'mW0',y:W.Y0+304})]);r.push(A.PLT.n-n0);A.bigTick([]);r.push(A.PLT.pv.size);r.push(A.plNear());return r})()`);
+  T('ง1 แผ่นเหล็ก: รถยนต์ข้ามคอลัมน์ของแผ่นเหล็กดัง 1 ครั้ง ไม่ดังซ้ำ จักรยานยนต์เงียบ รถที่คลานช้าเงียบ ตำแหน่งกระโดดไกลเงียบ รถในซอยเงียบ ฝั่งขาไปตะวันตกดังเช่นกัน', J(pl) === J([1, 1, 1, 1, 1, 1, 2, 0, true]), pl);
+  const n1 = await A.ev(`${A9}.PLT.n`); const cid = await A.ev(`(()=>{const T=${T9},RG=window.__MW.sys.city.RG,L=RG.lane.mE0;for(const dx of [40,50,34,58]){const u=T.add('car','mE0',RG.sAt(L,226-dx,291),10,{id:'tc220'+dx});if(u)return u.id}return null})()`);
+  const crossed = await wait(A, `(()=>{const u=${T9}.V.find(v=>v.id===${J(cid)});return !u||u.x-12000>232})()`, 15000); await sleep(400); const n2 = await A.ev(`${A9}.PLT.n`);
+  T('ง2 รถเก๋งจริงของตัวจำลองวิ่งข้ามแผ่นเหล็กตอนผู้เล่นยืนอยู่ข้างถนน: เสียงล้อทับแผ่นเหล็กดัง', !!cid && crossed && n2 > n1, [cid, crossed, n1, n2]);
+  await tp(A, 420, 288); await sleep(600); const far = await A.ev(`${A9}.plNear()`);
+  T('ง3 ยืนห่างแผ่นเหล็กเกินระยะ ไม่ขอถอดรหัสไฟล์แผ่นเหล็ก', far === false, far);
+  // ---------- ช วินส่งถึงที่หมาย (ผู้บงการแจ้ง 12 ธ.ค. 00:38 วินปล่อยลงก่อนถึง) ----------
+  await gameHour(3); await playMode(A); await tp(A, 400, 308); await sleep(700); await phone(/^เรียกวินมอเตอร์ไซค์/); await pick(A, /^ลานกลางสวนสาธารณะรื่นรมย์/); await sleep(500); m = await A.st();
+  const cf = m.items ? m.items[0] : ''; const gl = await A.ev(`(()=>{const q=${PH}.ride();return 1})()`); await pick(A, /^ยืนยัน/); const tW = await A.mark();
+  const came = await wait(A, `${PH}.ride().ph==='wait'`, 60000); await sleep(400); await key(A, 'Enter', 600); const rode = await wait(A, `${PH}.ride().ph==='ride'`, 5000); const rs = await A.ev(`(()=>{const r=${PH}.ride();return {rest:r.rest,n:r.path?r.path.length:0,end:r.w?[r.w.x-12000,r.w.y-40000]:null}})()`);
+  const fin = await wait(A, `${PH}.ride().ph!=='ride'`, 150000); await sleep(600); y = (await A.says(tW)).map(String); y.forEach(t => ALL.push(t)); const pe = await A.ev(`(()=>{const W=${W0};return {x:S.x-12000,y:S.y-40000,tile:W.tileAt(S.x,S.y),T:[W.T.PATH,W.T.GRASS,W.T.GRAVEL,W.T.PLAZA]}})()`);
+  T('ช1 นั่งวินไปลานกลางสวนสาธารณะ: เกมไม่บอกว่าต้องเดินต่อ รถพาไปถึงที่หมายในสวน เกมบอกว่าถึงลานกลางสวนแล้ว ไม่ปล่อยลงกลางทาง', !/รถส่งได้ถึง/.test(cf) && came && rode && rs.rest === 0 && fin && y.some(t => /^ถึงลานกลางสวนสาธารณะรื่นรมย์.*แล้ว เจ้าลงจากรถ/.test(t)) && !y.some(t => /คนขับขอส่งเจ้าตรงนี้/.test(t)) && rs.end && Math.abs(pe.x - rs.end[0]) + Math.abs(pe.y - rs.end[1]) <= 2, [cf, came, rode, rs, fin, pe, y.slice(-3)]);
+  await sleep(7000);
+  // ---------- จ ตุ๊กแกกลางคืน ----------
+  let hh = await gameHour(22); let spot = null; for (const q of [[298, 250], [298, 200], [250, 150], [200, 200], [298, 120]]) { await tp(A, q[0], q[1]); await sleep(300); if (await A.ev(`!!${A9}.houseAt('mwscro')`)) { spot = q; break } }
+  const k0 = await A.ev(`(()=>{const A=${A9};A.NT.next=1;return {n:A.NT.n,on:A.ntOn()}})()`); await wait(A, `${A9}.NT.n>${k0.n}`, 6000); const k1 = await A.ev(`(()=>{const A=${A9},L=A.NT.last;return {n:A.NT.n,d:L?Math.round(Math.hypot(L[0]-S.x,L[1]-S.y)):-1,next:A.NT.next-Date.now(),need:A.vNeed().includes('r_mwtokay_1')}})()`);
+  T('จ1 กลางคืน (22 นาฬิกาของเกม) ยืนในหมู่บ้าน: ตุ๊กแกร้องจากหน้าตัวบ้านจริง (บ้านที่ประตูรั้วห่าง 10 ถึง 40 ก้าว) แล้วตั้งเวลาครั้งถัดไปห่าง 70 ถึง 160 วินาที', hh === 22 && !!spot && k0.on && k1.n === k0.n + 1 && k1.d >= 8 && k1.d <= 46 && k1.next > 60000 && k1.next <= 161000 && k1.need, [hh, spot, k0, k1]);
+  await tp(A, st[0], st[1]); await sleep(900); const k2 = await A.ev(`(()=>{const A=${A9};A.NT.next=1;return {n:A.NT.n,on:A.ntOn()}})()`); await sleep(1200); const k3 = await A.ev(`(()=>{const A=${A9};return {n:A.NT.n,next:A.NT.next}})()`);
+  T('จ2 กลางคืนแต่อยู่ในร้านสะดวกซื้อ: ไม่ได้ยินตุ๊กแก ตัวตั้งเวลาถูกล้าง', k2.on === false && k3.n === k2.n && k3.next === 0, [k2, k3]);
+  hh = await gameHour(12); if (spot) await tp(A, spot[0], spot[1]); await sleep(600); const k4 = await A.ev(`(()=>{const A=${A9};A.NT.next=1;return {n:A.NT.n,on:A.ntOn()}})()`); await sleep(1200); const k5 = await A.ev(`(()=>{const A=${A9};return {n:A.NT.n,next:A.NT.next}})()`);
+  T('จ3 กลางวัน (12 นาฬิกาของเกม): ตุ๊กแกไม่ร้อง ตัวตั้งเวลาถูกล้าง', hh === 12 && k4.on === false && k5.n === k4.n && k5.next === 0, [hh, k4, k5]);
+  // ---------- ฉ ตัวกัน ไฟล์เสียง ข่าว คู่มือ ----------
+  const ru = await A.ev(`(()=>{const G=window.__MW.G,ids=G.map(r=>r.id);return {n:ids.length,has:['au_files20','au_used20','au_big','au_night','au_cash','ph_vib','ph_news20','ph_guide20'].filter(k=>!ids.includes(k)),sv:ids.includes('sv_phR')}})()`); const rr = await rules(A);
+  T('ฉ1 กฎตรวจและซ่อมใหม่ของรอบ 220 ครบ 8 ข้อ กฎทั้งหมดผ่าน ไม่มีข้อผิดพลาดของโลกปัจจุบัน', ru.has.length === 0 && ru.sv && ru.n >= 254 && rr.bad.length === 0 && rr.err === e9, [ru, rr, e9]);
+  const inj = await A.ev(`(()=>{const A=${A9},M=window.__MW,o={};A.NT.next=12345;o.b1=M.run('all').map(r=>r.id).filter(k=>/^au_night$/.test(k));return o})()`); await sleep(500); Object.assign(inj, await A.ev(`(()=>{const A=${A9},M=window.__MW;return {next:A.NT.next,b2:M.run('all').map(r=>r.id)}})()`));
+  T('ฉ2 ฉีดความผิดพลาด: ตัวตั้งเวลาตุ๊กแกค้างตอนกลางวัน กฎ au_night จับได้ทันที ลูปเสียงล้างค่าเองในรอบถัดไป (ค่ากลับเป็น 0) แล้วกฎผ่าน', inj.b1.length === 1 && inj.next === 0 && inj.b2.length === 0, inj);
+  const fl = await A.ev(`(()=>{const A=${A9},U=window.__AUDIO,L=A.F20();return {n:L.length,cr:L.filter(k=>!/^Freesound เลขเสียง \\d+ .*ใบอนุญาต CC0 .* รอบ 220$/.test(String(U.KNBY[k]||''))),dur:Math.round(L.reduce((a,k)=>a+(+U.KN.dur[k]||0),0)*10)/10,f19:A.F19().length,f9r:A.F9R().length,lab:L.filter(k=>!A.LAB[k]),own:A.own(),tot:typeof KN_TOTAL==='number'?KN_TOTAL:-1}})()`);
+  T('ฉ3 เสียงใหม่ 12 ไฟล์ฝังครบ มีที่มาจาก Freesound ใบอนุญาต CC0 และป้ายรอบ 220 ทุกไฟล์ ยาวรวมไม่เกิน 50 วินาที ไฟล์ของรอบ 219 ยังนับได้ 14 ไฟล์ ทุกไฟล์มีป้ายหน้าที่และเจ้าของเดียว', fl.n === 12 && fl.cr.length === 0 && fl.dur > 30 && fl.dur <= 50 && fl.f19 === 14 && fl.lab.length === 0 && fl.own.length === 0 && (fl.tot === -1 || fl.tot >= 1188), fl);
+  const nw = await A.ev(`(()=>{const a=NEWS.find(n=>n&&n.gd==='r220'),b=NEWS.find(n=>n&&n.gd==='r219');return {a:a?[a.id,a.h,a.b.length]:null,b:b?b.id:null,top:NEWS.slice().sort((x,y)=>y.id-x.id)[0].gd,ann:DAILY_ANN.includes('รอบ 220')&&DAILY_ANN.includes('โหมดสั่น')&&!/บัตร|นิยาย/.test(DAILY_ANN)}})()`);
+  T('ฉ4 ข่าว F5 ของรอบ 220 อยู่เหนือข่าวรอบ 219 และเป็นข่าวล่าสุด ประกาศประจำวัน F4 เป็นของรอบ 220', !!nw.a && nw.a[0] > nw.b && nw.a[2] === 8 && /^รอบ 220: /.test(nw.a[1]) && nw.top === 'r220' && nw.ann, nw);
+  await playMode(A); y = await hearA(() => A.ev('(window.__GOPEN.r220(),1)'), 500); m = await A.st();
+  T('ฉ5 คู่มือละเอียดของรอบ 220 เปิดได้ มี 7 เรื่องกับรายการกลับ อ่านเรื่องโหมดสั่นได้', m.mode === 'menu' && /^คู่มือ โหมดสั่น เสียงแบงก์ รถเมล์ รถบรรทุก และเสียงเมือง รอบ 220$/.test(String(m.t)) && m.items.length === 8 && /^โทรศัพท์มือถือมีโหมดสั่นแล้ว/.test(m.items[0]) && m.items[7] === 'กลับคู่มือเกม', [m.t, m.items && m.items.length]);
+  await playMode(A);
+  const mob = await A.ev(`(()=>{const a=MAIN.find(x=>x[1]==='KeyC'),p=document.querySelector('#pad [data-code="KeyC"]');return {main:a?a[0]:'',pad:p?p.textContent:'',al:p?p.getAttribute('aria-label'):''}})()`);
+  T('ฉ6 ปุ่มโทรศัพท์บนมือถือยังครบ (เมนูและแผงปุ่มสัมผัส มีป้ายให้ตัวอ่านหน้าจอ) โหมดสั่นเข้าได้จากรายการเดิม ไม่มีปุ่มใหม่ที่ต้องผูก', mob.main === 'โทรศัพท์มือถือ (C)' && mob.pad === 'โทรศัพท์' && mob.al === 'ปุ่ม โทรศัพท์', mob);
+  await sleep(4500); const ck = await chk(A), ckB = await chk(B), dg = await A.dgh(), eA = A.errs(), eB = B.errs(), bs = badSay(ALL), mwE = await A.ev('window.__MW.err');
+  T('ฉ7 ตัวตรวจเบื้องหลังของเกมว่างทั้งสองเครื่อง ตัวตรวจตอนเริ่มว่าง ไม่มีข้อผิดพลาดในคอนโซล ข้อความที่พูดไม่มีคำต้องห้ามหรือค่าเสีย', ck.length === 0 && ckB.length === 0 && dg.length === 0 && eA.length === 0 && eB.length === 0 && bs.length === 0 && mwE === e9, [ck, ckB, dg, eA, eB, bs, mwE, e9]);
+  await H.close(); process.exit(done('รอบ 220 เสียงบันทึกจริงชุดใหม่') ? 1 : 0);
+})().catch(e => { console.error('ชุดทดสอบพัง', e); process.exit(3) });

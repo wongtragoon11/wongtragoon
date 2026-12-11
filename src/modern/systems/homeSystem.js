@@ -47,6 +47,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return 'เจ้าเช่า'+RT[t]+' '+roomNm()+' สัญญาใช้ได้ถึงสิ้น'+dayTxt(g('hmD'))+' เหลืออีก '+left()+' วัน'};
  /* ---------- เสียง ---------- */
  const fx=(k,dl,gn)=>{try{const A9=AUS();H.fx++;return !!(A9&&A9.fx(k,dl,gn))}catch(e){return false}};
+ const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
  const one=(n,gn)=>{try{const A9=AUS();H.fx++;return !!(A9&&A9.play(n,{g:gn||.75,bus:'sfx',att:.005,rel:.08}))}catch(e){return false}};
  const foot=f=>{try{const U=AU(),A9=AUS();if(!A9)return;let n='r_mwtile_'+(1+Math.floor(Math.random()*8));if(f==='wood'&&U&&U.FT&&Array.isArray(U.FT.wood)&&U.FT.wood.length)n=U.FT.wood[Math.floor(Math.random()*U.FT.wood.length)];A9.play(n,{g:.55,bus:'sfx',att:.004,rel:.05})}catch(e){}};
  const GL=()=>{try{return AUS().GRP9}catch(e){return null}};
@@ -186,7 +187,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rent=pl=>{const ST=ST0();if(!ST||!pl)return false;if(cash()<pl.p){MW.tell('เงินสดไม่พอ ค่าเช่า '+pl.p+' บาท เจ้ามี '+cash()+' บาท ทำงานในเมืองหาเงินก่อน กด G ดูงาน');return false}
   const t0=g('hmT'),was=active(),same=was&&t0===pl.t,nn=unitNo(pl.t);let dd=0;
   const ok=ST.tx(d=>{const td=today();if(!(td>0)||!(d.cash>=pl.p))return false;d.cash=d.cash-pl.p;if(same)d.hmD=Math.min(99999,d.hmD+pl.d);else{d.hmT=pl.t;d.hmN=nn;d.hmD=td+pl.d-1}dd=d.hmD},true);
-  if(!ok){MW.tell('ทำสัญญาไม่สำเร็จ ยังไม่เสียเงิน ลองใหม่อีกครั้ง');return false}H.rent++;obPut();fx('mwrcpt');if(!t0||t0!==pl.t)fx('mwfscan',1.4);
+  if(!ok){MW.tell('ทำสัญญาไม่สำเร็จ ยังไม่เสียเงิน ลองใหม่อีกครั้ง');return false}H.rent++;obPut();const ct=cashFx(pl.p,0);/* รอบ 220: นับแบงก์จ่ายค่าเช่าก่อนรับใบเสร็จ */fx('mwrcpt',ct);if(!t0||t0!==pl.t)fx('mwfscan',ct+1.4);
   MW.tell((same?'ต่อสัญญาแล้ว ':'ทำสัญญาเช่าแล้ว ')+pl.n+' จ่ายเงินสด '+pl.p+' บาท ได้ใบเสร็จ '+(same?'':'ลงทะเบียนลายนิ้วมือเข้าประตูล็อบบี้ และรับรหัสกลอนประตูห้องแล้ว ')+'ห้องของเจ้าคือ'+roomNm()+' สัญญาใช้ได้ถึงสิ้น'+dayTxt(dd)+' ขึ้นลิฟต์ไปห้องได้เลย เงินสดเหลือ '+cash()+' บาท');return true};
  function rentMenu(){try{const it=PLAN.map(p=>{const ext=active()&&g('hmT')===p.t;return {t:(ext?'ต่อสัญญา ':'เช่า ')+p.n+' ราคา '+p.p+' บาท',a:'p',p}});it.push({t:'เงินสดของเจ้า '+cash()+' บาท',a:'i'},{t:'ปิดเมนู',a:'x'});
    menu('เช่าห้องหรือต่อสัญญา ไม่เก็บเงินประกัน',it,{mw:'condo',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);if(x.a==='p'&&active()&&g('hmT')!==x.p.t)return confirmMove(x.p);mode='play';mn=null;if(x.a==='p')rent(x.p);else MW.tell('ปิดเมนู')}})}catch(e){bad('เมนูเช่าห้อง',e)}}
@@ -194,7 +195,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const moveOut=()=>{const ST=ST0();if(!ST||!g('hmT')){MW.tell('เจ้ายังไม่ได้เช่าห้อง');return false}if(frTot()>0){MW.tell('ในตู้เย็นยังมีของ '+frTot()+' ชิ้น ขึ้นไปเอาของออกก่อนแจ้งย้ายออก');return false}
   const ok=ST.tx(d=>{d.hmT=0;d.hmN=0;d.hmD=0},true);if(ok){obPut();fx('mwrcpt');MW.tell('แจ้งย้ายออกแล้ว นิติบุคคลยกเลิกลายนิ้วมือและรหัสประตูห้องของเจ้า เช่าใหม่ได้ทุกเมื่อ')}return ok};
  const buyPass=()=>{const ST=ST0();if(!ST)return;if(passOk()){MW.tell(active()?'เจ้าเป็นลูกบ้าน ใช้สระและห้องฟิตเนสได้ฟรี':'วันนี้เจ้าซื้อสิทธิ์ใช้สระแล้ว ใช้ได้ถึงเที่ยงคืน');return}if(cash()<PASS){MW.tell('เงินสดไม่พอ ค่าใช้สระและฟิตเนส '+PASS+' บาท เจ้ามี '+cash()+' บาท');return}
-  const ok=ST.tx(d=>{const td=today();if(!(td>0)||!(d.cash>=PASS))return false;d.cash=d.cash-PASS;d.hmP=td},true);if(ok){fx('mwrcpt');MW.tell('จ่าย '+PASS+' บาท ได้สายรัดข้อมือเข้าสระว่ายน้ำและห้องฟิตเนสชั้น 8 ใช้ได้ถึงเที่ยงคืนวันนี้ ขึ้นลิฟต์ไปชั้น 8 ได้เลย เงินสดเหลือ '+cash()+' บาท')}else MW.tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน')};
+  const ok=ST.tx(d=>{const td=today();if(!(td>0)||!(d.cash>=PASS))return false;d.cash=d.cash-PASS;d.hmP=td},true);if(ok){fx('mwrcpt',cashFx(PASS,0));MW.tell('จ่าย '+PASS+' บาท ได้สายรัดข้อมือเข้าสระว่ายน้ำและห้องฟิตเนสชั้น 8 ใช้ได้ถึงเที่ยงคืนวันนี้ ขึ้นลิฟต์ไปชั้น 8 ได้เลย เงินสดเหลือ '+cash()+' บาท')}else MW.tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน')};
  function deskMenu(){try{const it=[{t:active()?'ต่อสัญญาเช่า หรือย้ายห้อง':'เช่าห้อง',a:'rent'},{t:'ฟังสถานะสัญญาเช่า',a:'lease'},{t:'ป้ายราคา: '+PLAN.map(p=>p.n+' '+p.p+' บาท').join(' / ')+' / คนนอกใช้สระและฟิตเนสวันละ '+PASS+' บาท',a:'i'}];
    if(!active())it.push({t:'ซื้อสิทธิ์ใช้สระว่ายน้ำและห้องฟิตเนสวันนี้ '+PASS+' บาท',a:'pass'});if(g('hmT'))it.push({t:'แจ้งย้ายออก',a:'out'});it.push({t:'ปิดเมนู',a:'x'});
    menu('เคาน์เตอร์นิติบุคคล '+CN,it,{mw:'condo',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);if(x.a==='lease')return MW.tell(leaseTxt(),1);if(x.a==='rent')return rentMenu();

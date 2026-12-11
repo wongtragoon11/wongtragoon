@@ -1,0 +1,118 @@
+{
+"r_mwphvib_1": {
+"d": 1.68,
+"pk": 0.876,
+"kb": 13.7,
+"gain_db": 34.4,
+"t_loud025": 1.335,
+"src": "freesound.org/s/69585"
+},
+"r_mwphvib_2": {
+"d": 3.26,
+"pk": 0.887,
+"kb": 26.0,
+"gain_db": 32.8,
+"t_loud025": 0.389,
+"src": "freesound.org/s/369842"
+},
+"r_mwbill_1": {
+"d": 0.6,
+"pk": 0.884,
+"kb": 5.1,
+"gain_db": 17.8,
+"t_loud025": 0.173,
+"src": "freesound.org/s/407138"
+},
+"r_mwbill_2": {
+"d": 1.5,
+"pk": 0.87,
+"kb": 12.3,
+"gain_db": 21.5,
+"t_loud025": 1.262,
+"src": "freesound.org/s/407137"
+},
+"r_mwbus_1": {
+"d": 6.0,
+"pk": 0.876,
+"kb": 47.4,
+"gain_db": -1.0,
+"t_loud025": 3.0,
+"src": "freesound.org/s/264309"
+},
+"r_mwbus_2": {
+"d": 6.0,
+"pk": 0.872,
+"kb": 47.4,
+"gain_db": 17.3,
+"t_loud025": 3.0,
+"src": "freesound.org/s/138247"
+},
+"r_mwbusid_1": {
+"d": 8.138,
+"pk": 0.889,
+"kb": 64.1,
+"gain_db": 7.4,
+"t_loud025": 4.804,
+"src": "freesound.org/s/54909",
+"l": [
+0.1,
+8.03794
+],
+"rms50_median_db": -16.8,
+"rms50_dev_at_seam_db": 1.3,
+"rms50_dev_all_db": 1.7,
+"seam_step": 0.0098,
+"step_p99_9": 0.1251,
+"rho": 0.502
+},
+"r_mwtruck_1": {
+"d": 6.0,
+"pk": 0.894,
+"kb": 47.4,
+"gain_db": 0.4,
+"t_loud025": 3.0,
+"src": "freesound.org/s/134898"
+},
+"r_mwtruckid_1": {
+"d": 3.153,
+"pk": 0.897,
+"kb": 25.1,
+"gain_db": 8.0,
+"t_loud025": 2.377,
+"src": "freesound.org/s/134897",
+"l": [
+0.1,
+3.05293
+],
+"rms50_median_db": -13.9,
+"rms50_dev_at_seam_db": 1.2,
+"rms50_dev_all_db": 2.1,
+"seam_step": 0.0151,
+"step_p99_9": 0.1472,
+"rho": 0.322
+},
+"r_mwair_1": {
+"d": 1.6,
+"pk": 0.891,
+"kb": 13.1,
+"gain_db": 1.3,
+"t_loud025": 0.393,
+"src": "freesound.org/s/393663"
+},
+"r_mwplate_1": {
+"d": 1.0,
+"pk": 0.874,
+"kb": 8.4,
+"gain_db": 3.4,
+"t_loud025": 0.441,
+"src": "freesound.org/s/321077"
+},
+"r_mwtokay_1": {
+"d": 6.55,
+"pk": 0.864,
+"kb": 51.7,
+"gain_db": -1.0,
+"t_loud025": 0.225,
+"src": "freesound.org/s/351301"
+}
+}

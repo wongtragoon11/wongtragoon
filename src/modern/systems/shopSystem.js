@@ -34,6 +34,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const inStore=()=>{try{const W0=Wd();if(!W0||!MW.inMw)return false;return W0.inR(S.x-W0.X0,S.y-W0.Y0,W0.STO.b)}catch(e){return false}};
  const fx=(g,dl,gn)=>{try{const A9=AUS();return A9?A9.fx(g,dl,gn):false}catch(e){return false}};
  const act=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
+ const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
  /* ---------- หยิบของใส่ตะกร้า ---------- */
  /* รอบ 218: เสียงและคำบอกตอนหยิบตามหมวดของตารางสินค้ากลาง (ตู้อาหารร้อน เปิดถาด ที่คีบ ปิดถาด / มุมกาแฟ น้ำแข็ง น้ำลงแก้ว หลอด / ของอบร้อน เสียงเครื่องปิ้ง) หมวดเดิมใช้เสียงเดิม */
  const pickSnd=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c],A9=AUS();if(sec&&Array.isArray(sec.ps)&&A9){sec.ps.forEach(a=>{if(a[2]&&A9.fxi)A9.fxi(a[0],a[2],a[1]);else A9.fx(a[0],a[1])});if(GD.CAT[id]&&GD.CAT[id].toast)A9.fx('mwtoast',2.7);return}}catch(e){SS.err++}fx(P.c==='cool'?'mwpickb':'mwpickp')};
@@ -65,7 +66,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const it=Object.assign({},B.it),sum=B.sum,n=B.n,heat=Object.keys(it).some(k=>PROD[k].heat);
    const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
    if(!ok){MW.tell('คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า ลองใหม่อีกครั้ง');return false}
-   clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
+   clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
    MW.tell('พนักงานสแกนสินค้า '+n+' ชิ้น รวม '+sum+' บาท '+(heat?'อุ่นอาหารให้จนร้อน ':'')+'เจ้าจ่ายเงินสด รับของใส่ถุง พนักงานกล่าวว่า ขอบคุณค่ะ '+(E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดคงเหลือ'):'')+' กด V เพื่อกินหรือดื่ม');return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
  const ret=()=>{total();const n=B.n;clear();if(n){SS.ret+=n;fx('mwput')}return n};
  function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const it=B.n?[{t:'จ่ายเงิน '+B.sum+' บาท ของ '+B.n+' ชิ้น เจ้ามี'+((E&&E.cashTxt())||'เงินสด 0 บาท'),a:'pay'},{t:'ฟังของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด ไม่ซื้อแล้ว',a:'ret'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}]

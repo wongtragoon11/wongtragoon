@@ -7,7 +7,10 @@
    ทุกเครื่องเหมือนกัน: วินาทีที่รถเกิด ชนิดรถ ช่องทาง ปลายทาง การตัดสินใจจอดให้คน และไฟแดงเสมือน คิดจากแฮชของเวลาเซิร์ฟเวอร์ (ไม่ใช้ Math.random ในตัวจำลอง)
      ตำแหน่งย่อยหลังเจอคนบนถนนต่างกันได้เล็กน้อย (แต่ละเครื่องเห็นคนตามความหน่วงของเน็ต)
    ผู้เล่นปลอดภัยเสมอ (ข้อตัดสิน 31.40.2): รถหยุดก่อนถึงตัวผู้เล่นทุกครั้ง เบรกปกติไม่ทันก็หยุดฉุกเฉิน บีบแตร ไม่มีการบาดเจ็บ ไม่เสียเงิน ไม่เสียของ
-   ปุ่ม T ในโลกปัจจุบัน: ฟังรถและทางข้าม (listen) ข้อความอัตโนมัติ: รถจอดให้ข้าม และคำเตือนอันตรายเมื่อเดินลงถนนตอนรถมา ===== */
+   ปุ่ม T ในโลกปัจจุบัน: ฟังรถและทางข้าม (listen) ข้อความอัตโนมัติ: รถจอดให้ข้าม และคำเตือนอันตรายเมื่อเดินลงถนนตอนรถมา
+   รอบ 220 (11 ธ.ค. 2569 ผู้บงการเปิดสิทธิ์เว็บให้หาเสียงได้แล้ว กฎ rules/modern-world-add-r220.md): เพิ่มรถเมล์และรถบรรทุกหกล้อบนถนนเลียบเมือง (มีเสียงบันทึกจริงของตัวเองแล้ว: ขับผ่าน จอดเดินเบา เบรกลม)
+     น้ำหนักเกิด 2 และ 2 จากตาราง R23 ข้อ 5.1 (ผลนับจริง รถโดยสาร 2.0 เปอร์เซ็นต์ของรถบนถนนกรุงเทพฯ) ไม่เข้าซอยและหมู่บ้าน ขนาดและการเร่งตาม R23 ข้อ 5.3 กลุ่มรถใหญ่ โอกาสจอดให้คนข้ามของรถเมล์ 20 เปอร์เซ็นต์ (R23 ข้อ 6)
+     เบรกฉุกเฉิน (bmax) เท่ารถเก๋ง ผู้เล่นปลอดภัยเสมอเหมือนเดิม ช่อง big บอกระบบเสียงว่าใช้ไฟล์ของรถใหญ่ชนิดไหน ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const CY=()=>MW.sys.city,Wd=()=>MW.sys.world,TMs=()=>MW.sys.time;
  const DT=.125,WDT=.25,WARM=75,LAG=5000,CAP=220,TRIM=200,U32=4294967296;
@@ -16,7 +19,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   taxi:{th:'แท็กซี่',len:5,wid:1.8,T:1.5,s0:2,a:1.5,b:2,bmax:9,snd:'car',w:{main:15,vil:0},yieldP:.14},
   moto:{th:'จักรยานยนต์',len:2.2,wid:.9,T:1,s0:1,a:2.5,b:2,bmax:10,snd:'moto',w:{main:30,vil:60},yieldP:.08},
   win:{th:'วินมอเตอร์ไซค์',len:2.2,wid:.9,T:1,s0:1,a:2.5,b:2,bmax:10,snd:'moto',w:{main:7,vil:0},yieldP:.08},
-  rider:{th:'ไรเดอร์ส่งอาหาร',len:2.2,wid:.9,T:1,s0:1,a:2.5,b:2,bmax:10,snd:'moto',w:{main:10,vil:0},yieldP:.08}};
+  rider:{th:'ไรเดอร์ส่งอาหาร',len:2.2,wid:.9,T:1,s0:1,a:2.5,b:2,bmax:10,snd:'moto',w:{main:10,vil:0},yieldP:.08},
+  /* รอบ 220: รถใหญ่ (เสียงชั้นเดียวกับรถยนต์ ใช้ไฟล์ของตัวเองตามช่อง big) */
+  bus:{th:'รถเมล์',len:12,wid:2.5,T:1.8,s0:2.5,a:1,b:2,bmax:9,snd:'car',big:'bus',w:{main:2,vil:0},yieldP:.2},
+  truck:{th:'รถบรรทุกหกล้อ',len:7.5,wid:2.5,T:1.8,s0:2.5,a:1,b:2,bmax:9,snd:'car',big:'truck',w:{main:2,vil:0},yieldP:.14}};
  /* รถเข้าออกหมู่บ้านในส่วนที่ 1 เป็นรถของคนในบ้านเท่านั้น (รถเก๋ง 40 จักรยานยนต์ 60 จาก R23 5.1 คอลัมน์ซอย: สี่ล้อ 24 สองล้อส่วนตัว 36) แท็กซี่ วิน และไรเดอร์ที่มาส่งของแล้วกลับออก ทำในส่วนที่ 3 (ข้อตรวจ V210-1 ข้อ 18) */
  const TK=Object.keys(VT);TK.forEach(k=>{const P=VT[k];P.k=k;P.sab=2*Math.sqrt(P.a*P.b)});
  /* ตามเวลาไทย: [ชั่วโมงเริ่ม ชั่วโมงจบ ความหนาแน่น ความเร็วที่อยากได้ v0 กม./ชม. รถเข้าออกหมู่บ้าน 1 คันต่อกี่วินาที]
@@ -237,7 +243,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<5?ms:TF.avg*.95+ms*.05;if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
  const trim=st=>{const W0=Wd();if(!W0)return;st.V.sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y));const n=st.V.length-TRIM;if(n>0){st.V.length=TRIM;TF.trim+=n}index(st)};
  /* ---------- ช่องให้ระบบอื่น (สัญญาข้อ 7) ---------- */
- const near=(x,y,R)=>{const o=[];for(const u of LS.V){const d=Math.hypot(u.x-x,u.y-y);if(d<=R)o.push({id:u.id,t:u.t,th:u.P.th,snd:u.P.snd,x:u.x,y:u.y,hx:u.hx,hy:u.hy,v:u.v,a:u.a,st:u.st,why:u.why,ln:u.ln,d,len:u.P.len,gp:Number.isFinite(u.gp)?u.gp:999,ls:u.ls||0,mv:u.stopT?0:LS.simT-(u.goT||-1e9),pm:u.pm||0})}o.sort((a,b)=>a.d-b.d);return o};
+ const near=(x,y,R)=>{const o=[];for(const u of LS.V){const d=Math.hypot(u.x-x,u.y-y);if(d<=R)o.push({id:u.id,t:u.t,th:u.P.th,snd:u.P.snd,big:u.P.big||'',x:u.x,y:u.y,hx:u.hx,hy:u.hy,v:u.v,a:u.a,st:u.st,why:u.why,ln:u.ln,d,len:u.P.len,gp:Number.isFinite(u.gp)?u.gp:999,ls:u.ls||0,mv:u.stopT?0:LS.simT-(u.goT||-1e9),pm:u.pm||0})}o.sort((a,b)=>a.d-b.d);return o};
  const take=()=>{const e=LS.ev.splice(0);return e};
  const n=()=>LS.V.length;
  const nMap=()=>{const W0=Wd();if(!W0)return 0;return LS.V.filter(u=>u.x>=W0.X0&&u.x<=W0.X0+600).length};

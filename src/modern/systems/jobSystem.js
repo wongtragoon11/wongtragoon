@@ -20,6 +20,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const J={k:'',del:null,cash:null,park:null,nextOrd:0,n:0,err:0,paid:0,lit:[],litId:0,litT:0,bcT:0,canc:0};
  const fx=(g,dl,gn)=>{try{const A9=AUS();return A9?A9.fx(g,dl,gn):false}catch(e){return false}};
  const act=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
+ const billFx=(i,dl)=>{try{const A9=AUS();return !!(A9&&A9.fxi&&A9.fxi('mwbill',i,dl))}catch(e){return false}};/* รอบ 220: ลูกค้ายื่นแบงก์ให้แคชเชียร์ */
  const rnd=(a,b)=>a+Math.random()*(b-a);
  const active=()=>!!J.k||crOn();
  const canWork=()=>{const L9=LF();if(!L9)return '';const b=L9.busy();if(b)return b+' ลุกหรือทำให้เสร็จก่อนค่อยรับงาน';return L9.canDo()};
@@ -64,7 +65,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    MW.tell('เจ้าเริ่มกะแคชเชียร์ ได้เงินตามจำนวนลูกค้าที่คิดเงินให้ คนละ '+CPAY+' บาท เมื่อลูกค้าวางของบนเคาน์เตอร์ กด Enter สแกนทีละชิ้นจนครบ ปล่อยลูกค้ารอนานจะเดินออก เดินออกจากหลังเคาน์เตอร์ หรือกด G เพื่อเลิกกะ');return true}catch(e){J.err++;MW.er('job','เริ่มกะแคชเชียร์',e);return false}};
  const cashScan=()=>{const c=J.cash;if(!c)return false;const u=c.cust;if(!u){MW.tell('ยังไม่มีลูกค้าที่เคาน์เตอร์ รอสักครู่ กด G เพื่อดูงานหรือเลิกกะ');return false}
   fx('mwbeep');u.left--;if(u.left>0){MW.tell('สแกนแล้ว เหลืออีก '+u.left+' ชิ้น',1);return true}
-  fx('mwrcpt',.35);fx('mwbag',1);act('mwpay');c.cust=null;c.served++;c.next=Date.now()+cGap();const ok=payOut(CPAY,'jc',1);if(ok)c.got+=CPAY;try{const L9=LF();if(L9)L9.add({thi:-3,ene:-3})}catch(e){}
+  billFx(1,.05);fx('mwcoin',.6);/* รอบ 220: รับแบงก์จากลูกค้า แล้วทอนเหรียญ */fx('mwrcpt',.95);fx('mwbag',1.6);act('mwpay');c.cust=null;c.served++;c.next=Date.now()+cGap();const ok=payOut(CPAY,'jc',1);if(ok)c.got+=CPAY;try{const L9=LF();if(L9)L9.add({thi:-3,ene:-3})}catch(e){}
   MW.tell('สแกนครบ รับเงิน ทอนเงิน ใส่ถุงให้ลูกค้า ลูกค้ากล่าวขอบคุณแล้วเดินออกไป '+(ok?'ได้ค่าบริการ '+CPAY+' บาท ':'แต่บันทึกค่าบริการไม่สำเร็จ ')+'กะนี้คิดเงินให้ลูกค้าแล้ว '+c.served+' คน ได้เงินรวม '+c.got+' บาท');return true};
  const cashEnd=why=>{const c=J.cash;if(J.k!=='cash'||!c)return;J.k='';J.cash=null;const min=Math.floor((Date.now()-c.t0)/60000);
   MW.tell((why?why+' ':'')+'เลิกกะแคชเชียร์ ทำงาน '+min+' นาที คิดเงินให้ลูกค้า '+c.served+' คน '+(c.got>0?'กะนี้ได้เงินรวม '+c.got+' บาท '+cashNow():'กะนี้ยังไม่ได้คิดเงินให้ลูกค้าคนไหน งานนี้ได้เงินตามจำนวนลูกค้า คนละ '+CPAY+' บาท'))};

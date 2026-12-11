@@ -66,7 +66,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* รอบ 219 โทรศัพท์มือถือ (phoneSystem.js): เซฟเดิมได้ค่าเริ่มต้น 0 */
   rdN:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนเที่ยวที่นั่งวินมอเตอร์ไซค์'},
   rdB:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารวินมอเตอร์ไซค์ที่จ่ายไปทั้งหมด (บาท)'},
-  phR:{t:'int',min:0,max:2,d:()=>0,n:'เสียงเรียกเข้าของโทรศัพท์ที่เลือก (0 ถึง 2)'}};
+  phR:{t:'int',min:0,max:3,d:()=>0,n:'เสียงเรียกเข้าของโทรศัพท์ที่เลือก (0 ถึง 2 และ 3 คือโหมดสั่น รอบ 220)'}};
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};

@@ -176,14 +176,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const DIR=new Uint8Array(N*N);let QQ=null;
  /* ช่องทางรถของถนนเลียบเมือง (ไม่รวมทางม้าลาย) เดินอัตโนมัติไม่เดินบนช่องนี้ ข้ามถนนบนทางม้าลายเท่านั้น (บทเรียนรอบ 206: เดิมตัดมุมลงช่องทางรถข้างทางม้าลาย) */
  const lane=c=>{const t=(c-c%N)/N;return G[c]===T.ROAD&&t>=RD.w0&&t<=RD.e1};
- const bfs=(si,isT,av)=>{const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
+ const bfs=(si,isT,av,okT)=>{/* รอบ 220: okT (ถ้าให้มา) = ตารางชนิดพื้นที่ยอมให้ผ่าน ใช้กับเส้นทางของวินมอเตอร์ไซค์ ไม่ให้ตัดผ่านช่องประตูร้านหรือในอาคาร */const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
   while(h<tl){const c=QQ[h++];if(isT(c)){hit=c;break}const cx=c%N,cy=(c-cx)/N;
-   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni)))continue;
+   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni))||(okT&&!okT[G[ni]]))continue;
     if(DX[d]&&DY[d]&&(!WK[G[cy*N+nx]]||!WK[G[ny*N+cx]]))continue;DIR[ni]=d+1;if(tl<QQ.length)QQ[tl++]=ni}}
   W9.bfs++;W9.ms=Date.now()-t0;return{hit,seen:tl}};
  const back=(si,e)=>{const P=[];let c=e,g=0;while(c!==si&&g++<N*N){const d=DIR[c]-1;if(d<0||d>7)return null;P.push(d);c=c-(DY[d]*N+DX[d])}P.reverse();return P};
  /* หาเส้นทางที่ไม่เหยียบช่องทางรถก่อน ไม่พบ (หรือเริ่มหรือจบบนช่องทางรถ) จึงใช้ทุกช่องที่เดินได้ */
- const path=(sl,st,gl,gt)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1):null;if(!r||r.hit<0)r=bfs(si,isT,0);return r.hit<0?null:back(si,r.hit)};
+ const path=(sl,st,gl,gt,okT)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT);return r.hit<0?null:back(si,r.hit)};
  const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y)||!MW.zone(S.x,S.y))return null;const gp=loc(g.x,g.y),sp=loc(S.x,S.y);if(!gp||!sp)return null;
    const gk=gp[0]+','+gp[1],pk=sp[0]+','+sp[1];
    if(Array.isArray(g.mwP)&&g.mwG===gk&&g.mwK===pk&&g.mwP.length){const d=g.mwP[0];if(!blk(S.x+DX[d],S.y+DY[d],S.x,S.y)){g.mwP.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);return[DX[d],DY[d]]}}
