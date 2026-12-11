@@ -12,7 +12,8 @@ const L = require('../r210/lib210');
   const tp = (X, l, t) => X.ev(`(walk=false,posAllow(),S.x=12000+${l},S.y=40000+${t},posNote(),mode='play',mn=null,1)`);
   const press = async (X, key, shift, ms) => { const t0 = await X.ev('Date.now()'); await X.ev(`(document.dispatchEvent(new KeyboardEvent('keydown',{key:'${key}',code:'${key === 'Tab' ? 'Tab' : 'Key' + key.toUpperCase()}',shiftKey:${!!shift},bubbles:true,cancelable:true})),1)`); await sleep(ms || 400); return X.ev(`window.__SAYS.filter(x=>x[0]>=${t0}).map(x=>String(x[1]))`) };
   const side = X => X.ev("(()=>{const M=window.__MW,z=zoneAt(S.x,S.y);const P=W.filter(w=>w&&w.npc&&z&&w.z===z.id&&Math.hypot(w.x-S.x,w.y-S.y)<=39);return {same:P.filter(w=>M.occ(w.x,w.y)>0).map(w=>w.n),other:P.filter(w=>!(M.occ(w.x,w.y)>0)).map(w=>w.n)}})()");
-  const sideT = X => X.ev("(()=>{const M=window.__MW,z=zoneAt(S.x,S.y);const P=W.filter(w=>w&&(w.npc||w.mw)&&w.n&&z&&w.z===z.id&&Math.hypot(w.x-S.x,w.y-S.y)<=39);return {same:P.filter(w=>M.occ(w.x,w.y)>0).map(w=>w.n),other:P.filter(w=>!(M.occ(w.x,w.y)>0)).map(w=>w.n)}})()");
+  // รอบ 218: ปุ่ม Tab แยกฝั่งแบบเดียวกับเมนู M (ฝั่งของตัวอาคารจริง ประตูทางเข้าอยู่ข้างนอก ประตูทางออกอยู่ข้างใน) ไม่ใช้เขตประตูที่เห็นได้สองฝั่งของปุ่ม A
+  const sideT = X => X.ev("(()=>{const W0=window.__MW.sys.world,z=zoneAt(S.x,S.y),me=W0.sideL(S.x,S.y);const P=W.filter(w=>w&&(w.npc||w.mw)&&w.n&&z&&w.z===z.id&&Math.hypot(w.x-S.x,w.y-S.y)<=39);return {same:P.filter(w=>W0.sideL(w.x,w.y)===me).map(w=>w.n),other:P.filter(w=>W0.sideL(w.x,w.y)!==me).map(w=>w.n)}})()");
   await tp(A, 350, 325); await tp(B, 350, 308); await sleep(2500);
   for (let i = 0; i < 20; i++) { if (await A.ev("NEWS.some(n=>n&&n.gd==='r216')")) break; await sleep(1000) }
   const r0 = await A.ev("({v:window.__MW.v,bad:window.__MW.run('all').map(r=>r.id),tab:typeof window.__MWTAB,n16:window.__MW.sys.bike.newsOk16(),go:typeof window.__GOPEN.r216})");
@@ -29,8 +30,9 @@ const L = require('../r210/lib210');
   const tb = []; for (let i = 0; i < Math.min(6, tbs.same.length + 1); i++) tb.push((await press(B, 'Tab'))[0] || '');
   const gb = await B.ev("(()=>({n:goal&&goal.n,occ:goal?window.__MW.occ(goal.x,goal.y):-1}))()");
   T('5 กด Tab นอกร้าน: เลือกได้เฉพาะของข้างนอก ไม่เจอของในร้าน', tbs.same.length >= 1 && tb.every(t => /^ที่ \d+ จาก \d+ /.test(t)) && gb.occ === 1 && tbs.same.includes(gb.n) && !ta.same.some(n => tb.some(t => t.indexOf(n.replace(/ \(กด.*$/, '')) >= 0)), { tb: tb.map(t => t.slice(0, 44)), gb });
+  for (let i = 0; i < 9; i++) await press(A, 'Tab', false, 200);   // รอบ 218: ในร้านมี 21 อย่าง อย่างแรกอยู่ติดตัว เลือกอย่างที่อยู่ไกลออกไปก่อนสั่งเดิน
   const d0 = await A.ev("Math.hypot(goal.x-S.x,goal.y-S.y)"); await A.ev("(A.go(),1)"); await sleep(3000); const d1 = await A.ev("({d:Math.hypot(goal.x-S.x,goal.y-S.y),in:window.__MW.sys.shop.inStore()})"); await A.ev("(walk=false,1)");
-  T('6 เลือกด้วย Tab แล้วกด Shift N เดินไปหาเอง (ยังอยู่ในร้าน)', d1.d < d0 && d1.in === true, { d0, d1 });
+  T('6 เลือกด้วย Tab แล้วกด Shift N เดินไปหาเอง (ยังอยู่ในร้าน)', d0 >= 5 && d1.d < d0 && d1.in === true, { d0, d1 });
   await tp(A, 350, 325); await sleep(2200);
   const p1 = await A.ev("(()=>{try{return HOOK.tg9.list('ply').map(v=>String(v.n||v.id))}catch(e){return ['ERR '+e.message]}})()"), p2 = await B.ev("(()=>{try{return HOOK.tg9.list('ply').map(v=>String(v.n||v.id))}catch(e){return ['ERR '+e.message]}})()");
   const pp = await press(A, 'p', false, 1800);

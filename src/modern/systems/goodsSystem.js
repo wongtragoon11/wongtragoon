@@ -486,7 +486,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(eneNow()>=ENEMAX){MW.tell('ตอนนี้เจ้าสดชื่นดีอยู่แล้ว เก็บ'+nm(id)+'ไว้ใช้ตอนเพลีย');return false}
     if(now<(G.cd.fresh||0)){MW.tell('เพิ่ง'+(c.use==='mist'?'ฉีดหน้า':'เช็ดหน้า')+'ไป ผิวยังเย็นอยู่ ใช้ได้อีกครั้งในอีก '+waitTxt(G.cd.fresh-now));return false}
     const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('ใช้'+nm(id)+'ไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.cd.fresh=now+FRESHCD;G.n++;G.wipe++;
-    if(c.use==='mist'){fx('mwspray');fx('mwspray',.7);act('mwspray')}else{fx('mwwrap');fx('mwcloth',.9);act('mweat')}
+    if(c.use==='mist'){fx('mwspray');fx('mwspray',.7);act('mwspray')}else{fx('mwwrap');fx('mwcloth',.9);act('mwtowel')}
     MW.tell((c.use==='mist'?'เจ้าหลับตาแล้วฉีดสเปรย์น้ำแร่ใส่หน้า ละอองเย็นชื่นใจ':(r.fresh&&(c.uses||1)>1?'เจ้าแกะห่อทิชชู่เปียก ดึงออกมา 1 แผ่น เช็ดหน้าและต้นคอ':c.uses>1?'เจ้าดึงทิชชู่เปียกออกมา 1 แผ่น เช็ดหน้าและต้นคอ':'เจ้าฉีกซองผ้าเย็น คลี่ออกเช็ดหน้าและต้นคอ เย็นสบาย'))+' สดชื่นขึ้น '+((c.g|0)/10)+' '+((c.uses||1)>1?(r.left>0?'ใช้ได้อีก '+r.left+' ครั้ง ':'ใช้หมดแล้ว ทิ้ง'+(c.use==='mist'?'ขวด':'ห่อ')+'เปล่า '):'')+'ตอนนี้ '+stat());return true}
    if(c.use==='news'){const t=newsTxt();const r=spend(id,null);if(!r){MW.tell('อ่านไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);act('mwpage');
     MW.tell('เจ้ากางหนังสือพิมพ์ออกอ่าน '+t+' อ่านจบแล้วพับทิ้งลงถังขยะ');return true}

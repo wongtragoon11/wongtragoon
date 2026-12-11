@@ -72,7 +72,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ST={SCH,KS,okv,n:0,rej:0,rb:0};
  ST.has=()=>isObj(S.mw);
  ST.get=k=>ST.has()?S.mw[k]:undefined;
- ST.MWI=MWI;ST.CASH0=CASH0;ST.BAG0=BAG0;
+ ST.MWI=MWI;ST.CASH0=CASH0;ST.BAG0=BAG0;ST.BN=BN;/* รอบ 218: ร้านถามเพดานจำนวนชนิดของในกระเป๋า */
  ST.bagList=()=>{const b=ST.has()?S.mw.bag:null;return bagOk(b)?Object.keys(b).filter(k=>b[k]>0).map(k=>[k,b[k]]):[]};/* อ่านอย่างเดียว แก้ของในกระเป๋าต้องผ่าน ST.tx */
  ST.set=(k,v)=>{if(!SCH[k]){ST.rej++;MW.er('state','ตั้งค่าช่องที่ไม่มีในสคีมา '+k);return false}if(!ST.has()){ST.rej++;return false}
   if(!okv(k,v)){ST.rej++;MW.er('state','ปฏิเสธค่าเสีย '+k+' '+String(v).slice(0,24));return false}S.mw[k]=v;return true};

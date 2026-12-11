@@ -23,7 +23,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  try{const GD=GDS();if(GD){GD.ORD.forEach(k=>{const c=GD.CAT[k];if(PROD[k])return;const P={p:c.p,c:c.sec};if(c.heat)P.heat=1;if(c.sn)P.sn=c.sn;PROD[k]=P});
    Object.keys(GD.SEC).forEach(s=>{if(!CATN[s])CATN[s]=GD.SEC[s].n});
    Object.keys(GD.AT).forEach(a=>{const L=GD.AT[a];if(a==='mwcool'||a==='mwmeal'){const c=a==='mwcool'?'cool':'meal';L.forEach(s=>{SUB[c].push(s);PAR[s]=['cat',c]})}else if(L.length>1)L.forEach(s=>{PAR[s]=['grp',a]})})}}catch(e){MW.er('shop','รับสินค้าจากตารางสินค้ากลาง',e)}
- const MAXB=15,NOODMS=180000;
+ const MAXB=15,NOODMS=180000,KMAX=60;/* รอบ 218: กระเป๋าใส่ของได้ไม่เกิน 60 ชนิด (ศูนย์กลางสถานะรับได้ 64 ชนิด เผื่อโทรศัพท์ กระเป๋าสตางค์ และของที่ได้จากทางอื่น) ร้านมีสินค้ากว่า 360 อย่าง ต้องบอกผู้เล่นตอนหยิบ ไม่ใช่ล้มตอนจ่ายเงิน */
  const B={it:{},n:0,sum:0};
  const SS={in:0,doorT:0,ent:0,out:0,buy:0,spent:0,ret:0,err:0,greet:0,nood:0};
  const nm=id=>{const P=PROD[id];if(P&&P.sn)return P.sn;const ST=STM(),d=ST&&ST.MWI[id];return d?d.n:id};
@@ -41,6 +41,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pickOne=id=>{try{const P=PROD[id],ST=STM();if(!P||!ST||!ST.has())return false;if(!inStore()){MW.tell('ต้องอยู่ในร้านก่อนจึงหยิบของได้');return false}total();
    if(B.n>=MAXB){MW.tell('ตะกร้าเต็มแล้ว ใส่ได้ไม่เกิน '+MAXB+' ชิ้น ไปจ่ายเงินที่เคาน์เตอร์ก่อน');return false}
    const have=(ST.get('bag')||{})[id]|0,mx=ST.MWI[id]?ST.MWI[id].mx:99;if(have+(B.it[id]|0)+1>mx){MW.tell('เจ้าถือ'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id)+' ในกระเป๋ามีอยู่แล้ว '+have+' '+un(id));return false}
+   {const bg=ST.get('bag')||{},ks=Object.keys(bg).concat(Object.keys(B.it).filter(k=>!(k in bg)));if(ks.indexOf(id)<0&&ks.length>=KMAX){MW.tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ของในกระเป๋ากับในตะกร้ารวมกันครบแล้ว หยิบชนิดใหม่ไม่ได้ กินหรือใช้ของเดิมให้หมดสักชนิดก่อน');return false}}
    B.it[id]=(B.it[id]|0)+1;total();pickSnd(id,P);act('mwpick');
    MW.tell(pickTxt(id,P)+'ใส่ตะกร้า ราคา '+P.p+' บาท ในตะกร้ามี '+B.n+' ชิ้น รวม '+B.sum+' บาท');return true}catch(e){SS.err++;MW.er('shop','หยิบของ',e);return false}};
  const cnt=c=>Object.keys(PROD).filter(k=>PROD[k].c===c).length;
@@ -100,9 +101,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(!L9||Object.keys(PROD).every(k=>k==='noodle'||!!L9.FOOD[k]||!!(GDS()&&GDS().usable(k))),'มีสินค้าที่ซื้อแล้วกินไม่ได้และใช้ไม่ได้');
   T(Object.keys(SUB).every(c=>SUB[c].every(s=>!!CATN[s]&&cnt(s)>0))&&Object.keys(PAR).every(s=>!!CATN[s])&&(!GDS()||Object.keys(GDS().AT).every(a=>typeof HND[a]==='function'&&!!DO[a])),'หมวดสินค้าใหม่ของรอบ 218 ไม่ครบ (หมวดย่อย หมวดแม่ หรือจุดขาย)');
   T(Object.keys(CATN).every(c=>Object.keys(PROD).some(k=>PROD[k].c===c)),'มีตู้หรือชั้นที่ไม่มีสินค้า');
+  T(!ST||(Number.isInteger(ST.BN)&&KMAX>=20&&KMAX<=ST.BN-2),'เพดานจำนวนชนิดของในกระเป๋าของร้านเกินที่ศูนย์กลางสถานะรับได้');
   {const o=B.it,n0=B.n,s0=B.sum;B.it={water:2,rice:1};T(total()===61&&B.n===3,'คิดราคารวมผิด');B.it=o;B.n=n0;B.sum=s0}
   return F};
- MW.reg('shop',{PROD,PSRC,CATN,MAXB,B,SS,nm,total,basketTxt,clear,inStore,pickOne,shelfMenu,shelfItems,pay,ret,priceList,fill,doorTick,GUIDE,HND,DO,put,selfT,ALLT,CAT0,SUB,PAR,cnt,grpMenu,secOpen,pickSnd,pickTxt,
+ MW.reg('shop',{PROD,PSRC,CATN,MAXB,KMAX,B,SS,nm,total,basketTxt,clear,inStore,pickOne,shelfMenu,shelfItems,pay,ret,priceList,fill,doorTick,GUIDE,HND,DO,put,selfT,ALLT,CAT0,SUB,PAR,cnt,grpMenu,secOpen,pickSnd,pickTxt,
   init:()=>{put()},
   tick:now=>{try{doorTick(now)}catch(e){SS.err++;MW.er('shop','ประตูร้าน',e)}},
   enter:()=>{SS.in=inStore()?1:0},

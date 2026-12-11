@@ -88,7 +88,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PLA9={mwsdoor:[[g9('mwsdoor'),.6,0],[g9('mwchime'),.4,.55]],mwpick:[[g9('mwpickp'),.55,0]],mwpay:[[g9('mwbeep'),.4,0],[g9('mwrcpt'),.5,.45],[g9('mwbag'),.5,1.1]],mweat:[[g9('mwwrap').concat(g9('mwbox')),.5,0]],mwdrink:[[g9('mwdrink'),.55,0]],
   mwknock:[[g9('mwknock'),.75,0]],mwfit:[[g9('mwcloth'),.55,0]],mwlitp:[[g9('mwrustle'),.6,0]],mwsit:[[g9('mwcloth'),.5,0]],mwup:[[g9('mwgetup'),.5,0]],mwhot:[[g9('mwpour'),.55,0]],
   /* รอบ 218: รหัสที่คนรอบตัวได้ยินของของใช้และอาชีพใหม่ (ทุกการกระทำของผู้เล่นต้องมีเสียงให้คนอื่นได้ยิน) */
-  mwspray:[[g9('mwspray'),.5,0]],mwpage:[[g9('mwpage'),.5,0]],mwcat:[[g9('mwmeow'),.5,0]],mwjpaper:[[g9('mwpaper'),.55,0]],mwjbox:[[g9('mwparcel'),.6,0]],mwjpen:[[g9('mwpen'),.5,0]],mwjmeter:[[g9('mwmeter'),.55,0]],mwjlever:[[g9('mwlever'),.6,0]],
+  mwspray:[[g9('mwspray'),.5,0]],mwtowel:[[g9('mwwrap'),.5,0],[g9('mwcloth'),.5,.9]],mwpage:[[g9('mwpage'),.5,0]],mwcat:[[g9('mwmeow'),.5,0]],mwjpaper:[[g9('mwpaper'),.55,0]],mwjbox:[[g9('mwparcel'),.6,0]],mwjpen:[[g9('mwpen'),.5,0]],mwjmeter:[[g9('mwmeter'),.55,0]],mwjlever:[[g9('mwlever'),.6,0]],
   mwjleaf:[[g9('mwleaf'),.6,0]],mwjwater:[[g9('mwwater'),.6,0]],mwjbin:[[g9('mwbinl'),.55,0],[g9('mwgarb'),.6,.6]],mwjstock:[[g9('mwstock'),.55,0]],mwjwipe:[[g9('mwspray'),.5,0],[g9('mwwipe'),.5,.6]],mwjjug:[[g9('mwjug'),.6,0]],mwjsack:[[g9('mwsack'),.6,0]],
   mwjcup:[[g9('mwice'),.5,0]],mwjtray:[[g9('mwtray'),.5,0]]};
  const PLR9={mwsdoor:35,mwknock:40},PLRD=25;/* ระยะที่คนรอบตัวได้ยิน (ก้าว) ประตูร้านและเสียงเคาะประตูดังไกลกว่าเสียงหยิบของ */
