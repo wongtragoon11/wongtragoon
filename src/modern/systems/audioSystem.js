@@ -187,7 +187,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const reg=()=>{let f=0;try{const U=AU();if(!U||!Array.isArray(U.ACTREG)||!U.PLA)return 0;if(!U.ACTREG.includes('mwtp')){U.ACTREG.push('mwtp');f++}
    Object.keys(PLAX).forEach(c=>{const s=JSON.stringify(PLAX[c]);if(JSON.stringify(U.PLA[c])!==s){U.PLA[c]=JSON.parse(s);f++}if(U.PLR&&U.PLR[c]!==40){U.PLR[c]=40;f++}if(U.PLW&&U.PLW[c]!==.6){U.PLW[c]=.6;f++}});
    Object.keys(PLA9).forEach(c=>{if(!U.ACTREG.includes(c)){U.ACTREG.push(c);f++}const s=JSON.stringify(PLA9[c]);if(JSON.stringify(U.PLA[c])!==s){U.PLA[c]=JSON.parse(s);f++}const r=PLR9[c]||PLRD;if(U.PLR&&U.PLR[c]!==r){U.PLR[c]=r;f++}if(U.PLW&&U.PLW[c]!==.6){U.PLW[c]=.6;f++}})}catch(e){MW.er('audio','ลงทะเบียนรหัสเสียงคนรอบตัว',e)}AS.reg+=f;return f};
- const labels=()=>{let f=0;try{const U=window.__KNUSE=window.__KNUSE||[];Object.keys(LAB).forEach(n=>{if(!U.some(a=>a&&a[0]===n&&a[1]===LAB[n])){U.push([n,LAB[n]]);f++}})}catch(e){}AS.lab+=f;return f};
+ /* รอบ 218: ตัวตรวจป้ายเดิมไล่รายการป้ายของทั้งเกมซ้ำทุกไฟล์ (ไฟล์เสียงเพิ่มทุกรอบ รอบนี้กินเวลา 4.7 จาก 5.8 มิลลิวินาทีของตัวตรวจโลกปัจจุบัน) ตอนนี้ทำดัชนีครั้งเดียวต่อรอบตรวจ ผลเท่าเดิม */
+ const labSet=U=>{const s=new Set();for(const a of U)if(a)s.add(a[0]+'\u0001'+a[1]);return s};
+ const labHas=U=>{const s=labSet(U);return Object.keys(LAB).every(n=>s.has(n+'\u0001'+LAB[n]))};
+ const labels=()=>{let f=0;try{const U=window.__KNUSE=window.__KNUSE||[],s=labSet(U);Object.keys(LAB).forEach(n=>{if(!s.has(n+'\u0001'+LAB[n])){U.push([n,LAB[n]]);f++}})}catch(e){}AS.lab+=f;return f};
  const todOf=()=>{try{const T0=MW.sys.time,p=T0.parts(),h=p.h;if(T0.rushOf(p))return 'rush';if(h>=0&&h<5)return 'late';if(h>=22||h<6)return 'night';if(h>=17)return 'eve';return 'day'}catch(e){return 'day'}};
  /* ---------- เสียงของรถหนึ่งคัน: ต้นเสียง ตัวกรองความทึบ ความดัง ซ้ายขวา ต่อเข้าชั้นเสียงบรรยากาศของเกม (ปิดด้วย F3 ได้ ไม่หรี่ตอนเปิดเมนู) ---------- */
  const fileOk=n=>{try{const U=AU();return !!(U&&U.KN&&U.KN.url&&U.KN.url[n])}catch(e){return false}};
@@ -325,7 +328,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_scn','เขตหมู่บ้านรื่นรมย์มีรายการเสียงชีวิตของบ้านครบ 4 แบบ (เสียงรถอยู่ตัวจัดตารางรถ)',()=>{const U=AU();const L=U&&U.SCN&&U.SCN[ZID];return Array.isArray(L)&&L.length===4&&L.every(e=>Array.isArray(e)&&!!SCB[e[0]]&&e[1]>0)},()=>{const U=AU();AS.scn='';if(!scnSet()&&U&&U.SCN)U.SCN[ZID]=Object.keys(SCB).map(k=>[k,SCB[k]])});
  R('au_zbed','ลูปสำรองบรรยากาศของหมู่บ้านรื่นรมย์ (รอบ 207 ดังขึ้น 10 เดซิเบล)',()=>{const U=AU();return !!U&&!!U.ZBED&&same(U.ZBED[ZID],ZB)},()=>{const U=AU();if(U&&U.ZBED)U.ZBED[ZID]=ZB.slice()});
  R('au_pla','รหัสเสียงข้ามประตูมิติให้คนรอบตัวลงทะเบียนครบ',()=>{const U=AU();return !!U&&U.ACTREG.includes('mwtp')&&U.ACTRX.includes('mwtpin')&&Object.keys(PLAX).every(c=>same(U.PLA[c],PLAX[c]))},()=>{reg()});
- R('au_lab','ป้ายหน้าที่ของไฟล์เสียงใหม่ในคลังเสียง',()=>{const U=window.__KNUSE;return Array.isArray(U)&&Object.keys(LAB).every(n=>U.some(a=>a&&a[0]===n&&a[1]===LAB[n]))},()=>{labels()});
+ R('au_lab','ป้ายหน้าที่ของไฟล์เสียงใหม่ในคลังเสียง',()=>{const U=window.__KNUSE;return Array.isArray(U)&&labHas(U)},()=>{labels()});
  R('au_role','เสียงประตูมิติในหมู่บ้านลำธารใสเป็นไฟล์ใหม่',()=>{const U=AU();return !!U&&!!U.ROLE.n_mwgv&&same(U.KNB.n_mwgv,['r_mwgate_2'])&&Array.isArray(U.ROLE.n_mwgv.kn)&&U.ROLE.n_mwgv.kn.length===1&&U.ROLE.n_mwgv.kn[0].kn==='r_mwgate_2'},null,{s:1});
  R('au_mus','ทำนองดนตรีของหมู่บ้านรื่นรมย์ (เครื่องดนตรีจีนโบราณ ทำนองของตัวเอง)',()=>{const U=AU();const m=U&&U.MSTY&&U.MSTY.mwres;return !!m&&m.bpm>0&&!['village','city','rjcity','rjtea'].some(k=>same(U.MSTY[k],m))},null,{s:1});
  R('au_man','รายการชุดเสียงมีลูปประจำเขต (ความดังรอบ 207) และเสียงชนผนังของหมู่บ้านรื่นรมย์ ในชุด '+PACK,()=>{const M=man();if(!M)return true;const i=packI(),b=M.beds&&M.beds[ZID];return i>=0&&!!b&&b[0]===BEDN&&b[1]===i&&b[6]===BEDG&&!!(M.wb192&&M.wb192.p&&Array.isArray(M.wb192.p[ZID]))&&!!(M.by&&M.by[BEDN])},null,{s:1});

@@ -46,7 +46,7 @@ const J = JSON.stringify;
 
   // ---------- ในโลกปัจจุบัน ----------
   await tapF('g:map'); await waitKind('grp:map'); t0 = await P.mark(); await tapF('c:S+Equal'); await sleep(400); sy = await P.says(t0);
-  T('7 แตะนาฬิกาในโลกปัจจุบัน ได้ยินเรื่องไฟถนนด้วย', sy.some(t => /^ตอนนี้เวลา .* เวลาประเทศไทย ไฟถนน(เปิด|ปิด)อยู่/.test(t)), sy);
+  T('7 แตะนาฬิกาในโลกปัจจุบัน ได้ยินเรื่องไฟถนนด้วย', sy.some(t => /^ตอนนี้เวลา .* ตามนาฬิกาของโลกปัจจุบัน ไฟถนน(เปิด|ปิด)อยู่/.test(t)), sy);/* รอบ 218: ในโลกปัจจุบันนาฬิกาบอกเวลาของที่นั่น ไม่พูดว่าเวลาประเทศไทย */
   await home(); await P.ev('(S.f=0,1)'); t0 = await P.mark(); for (let i = 0; i < 22; i++)await tapF('mv:ArrowUp'); sy = await P.says(t0); p = await P.ev('[S.x,S.y]');
   T('8 แตะเดินหน้า 22 ครั้ง เดินขึ้นเหนือ 22 ก้าว ผ่านประตูมิติ ลงทางเท้า ขึ้นทางม้าลาย ได้ยินชื่อพื้น (รอบ 207 ทางเท้าเป็นแผ่นหิน เสียงเท้าต่างจากถนน)', p[0] === 12300 && p[1] === 40304 && sy.indexOf('เหยียบทางเท้าปูแผ่นหิน') >= 0 && sy.indexOf('เหยียบทางม้าลาย') > sy.indexOf('เหยียบทางเท้าปูแผ่นหิน'), [p, sy.filter(t => /^เหยียบ|^ชน/.test(t))]);
   await tapF('g:map'); await waitKind('grp:map'); t0 = await P.mark(); await tapF('c:KeyR'); await sleep(400); sy = await P.says(t0);
