@@ -48,6 +48,22 @@ body = body[:k2] + ''.join(', ' + json.dumps(x) + ': ' + json.dumps(ent(x)) for 
 P1 = json.loads(body)
 if len(P1) != len(P0) + len(NEWN) or any(P1[x]['b'] != ENT[x]['b'] for x in NEWN) or any(P1[x] != P0[x] for x in P0): raise SystemExit('หยุด: ชุดเสียงหลักหลังแก้ไม่ตรง')
 out = out[:i] + body + out[j:]; n_edit += 1
+# รอบ 220 ส่วนที่ 2: แทนเสียงเท้าคอนกรีต r_mwconc_1 ถึง 8 (ชื่อเดิม เนื้อเสียงใหม่) ในชุดเสียงหลัก และที่มาของเสียงใน KNBY จำนวนไฟล์เสียงของเกมเท่าเดิม
+REP = json.load(open(os.path.join(HERE, 'out', 'rep220.json'), encoding='utf8')); REPCR = json.load(open(os.path.join(HERE, 'out', 'repcredit220.json'), encoding='utf8'))
+if sorted(REP) != ['r_mwconc_%d' % k for k in range(1, 9)] or sorted(REPCR) != sorted(REP) or any(not REPCR[x].endswith(' รอบ 220') or 'ใบอนุญาต CC0 ' not in REPCR[x] for x in REP): raise SystemExit('หยุด: ชุดแทนเสียงเท้าคอนกรีตผิด')
+i = out.index(tag) + len(tag); j = out.index('</script>', i); body = out[i:j]; P0 = json.loads(body)
+for x in sorted(REP):
+    mm = re.findall(json.dumps(x) + r': \{"b": "[A-Za-z0-9+/=]+", "d": [0-9.]+\}', body)
+    if len(mm) != 1: raise SystemExit('หยุด: หาเสียงเดิมในชุดเสียงหลักไม่พบหนึ่งที่ ' + x)
+    body = body.replace(mm[0], json.dumps(x) + ': ' + json.dumps({'b': REP[x]['b'], 'd': float(REP[x]['d'])}))
+P1 = json.loads(body)
+if set(P1) != set(P0) or any(P1[x]['b'] != REP[x]['b'] for x in REP) or any(P1[x] != P0[x] for x in P0 if x not in REP): raise SystemExit('หยุด: ชุดเสียงหลักหลังแทนเสียงเท้าไม่ตรง')
+out = out[:i] + body + out[j:]
+for x in sorted(REP):
+    mm = re.findall(json.dumps(x, ensure_ascii=False) + r':"[^"]*"', out)
+    if len(mm) != 1: raise SystemExit('หยุด: หาที่มาของเสียงเดิมไม่พบหนึ่งที่ ' + x)
+    out = out.replace(mm[0], json.dumps(x, ensure_ascii=False) + ':' + json.dumps(REPCR[x], ensure_ascii=False))
+n_edit += 1
 # ประกาศประจำวัน F4: เปลี่ยนข่าวล่าสุดเป็นรอบ 220 คงคำทักทายและจดหมายเดิม ข่าวเก่าอยู่ใน F5 ครบ
 A0 = "const DAILY_ANN='ประกาศจากผู้พัฒนามรรคาเซียนออนไลน์ ข้าพเจ้าขอคารวะสหายทุกท่าน ข่าวล่าสุด "
 A1 = " ข้าพเจ้ายังเป็นมือใหม่บนเส้นทางการสร้างเกม"
@@ -62,6 +78,7 @@ NEWS = ('12 ธันวาคม 2569 รอบ 220 เรื่องโลก
  'สี่ บนถนนเลียบเมืองมีแผ่นเหล็กปิดงานท่อ อยู่ทางตะวันตกของประตูหมู่บ้าน รถยนต์วิ่งทับแล้วดังกึงกัง เป็นเสียงที่บันทึกจากถนนในกรุงเทพฯ ใช้เป็นจุดสังเกตได้ '
  'ห้า ตอนกลางคืนได้ยินตุ๊กแกร้องจากบ้านในหมู่บ้าน '
  'หก วินมอเตอร์ไซค์ส่งถึงที่หมายกลางแจ้งทุกที่แล้ว รวมในสวนและที่ดินว่าง ไม่ปล่อยลงที่ปากทางเหมือนเดิม '
+ 'เจ็ด เสียงเดินบนพื้นคอนกรีต ถนน และทางม้าลาย เปลี่ยนเป็นเสียงคนเดินบนพื้นคอนกรีตจริง ก้าวละเสียง '
  'รอบก่อนหน้า โทรศัพท์มือถือ กดซี เรียกวินมอเตอร์ไซค์ผ่านโทรศัพท์ และรับงานส่งของผ่านแอปไรเดอร์ สินค้าใหม่ 338 อย่าง อาชีพใหม่ 17 อาชีพ '
  'กำลังทำต่อ น้ำมันรถ รถยนต์ และการต่อยตีกัน '
  'ทุกเรื่องมีในคู่มือ กดยู เลือก คู่มือละเอียดทีละเรื่อง')
@@ -71,7 +88,7 @@ rep("const DAILY_REQ=['รอบ 219 เรื่องโลกปัจจุ�
     "const DAILY_REQ=['รอบ 220 เรื่องโลกปัจจุบัน ย่านรื่นรมย์ กรุงเทพมหานคร','โทรศัพท์มือถือมีโหมดสั่น','ข้าพเจ้ายังเป็นมือใหม่'];")
 k = out.index("const DAILY_ANN='"); e = out.index("';", k)
 if e - k > 9000 or out[k:e].count("'") != 1: raise SystemExit('หยุด: ประกาศยาวเกินหรือผิดรูป')
-if n_edit != 4: raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
+if n_edit != 5: raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
 if out.count('window.__MW={v:220,') != 1 or out.count('(รอบ 220) ===== */') != 1 or 'จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 219)' in out or out.count("R('au_files20'") != 1 or out.count("MW.reg('phone'") != 1 or out.count("MW.reg('career'") != 1 or out.count("MW.reg('goods'") != 1: raise SystemExit('หยุด: บล็อกใหม่ไม่ถูกต้อง')
 open(dst, 'w', encoding='utf8').write(out)
 print('เลขรุ่น', m[0], '->', build, 'แก้', n_edit, 'จุดนอกบล็อก เสียงใหม่', len(NEWN), 'ไฟล์ จำนวนไฟล์เสียง', tot0, '->', tot0 + len(NEWN), 'ขนาด', len(out.encode('utf8')))

@@ -24,7 +24,7 @@
      เสียงรถดังขึ้น: รถยนต์ 1.0 (รอบ 209 0.76) จักรยานยนต์ 0.9 (0.65) ระยะได้ยินถนนเลียบเมือง 125 ก้าว (95) ลูปจราจร 0.42 (0.3) ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const AU=()=>window.__AUDIO,ZID='mw1',BEDN='r_q9bmw1_1',PACK='sfx206a.bin';
- const GRP={mwconc:[8,'เสียงเท้าบนพื้นคอนกรีต ถนน ทางม้าลาย และทางเดินคอนกรีตในสวน'],mwgrass:[8,'เสียงเท้าบนสนามหญ้าในสวนสาธารณะ'],mwgravel:[8,'เสียงเท้าบนกรวดในที่ดินว่าง ก้าวเดี่ยว'],
+ const GRP={mwconc:[8,'เสียงเท้าบนพื้นคอนกรีต ถนน ทางม้าลาย และทางเดินคอนกรีตในสวน (รอบ 220 เสียงคนเดินบนพื้นคอนกรีตจริง)'],mwgrass:[8,'เสียงเท้าบนสนามหญ้าในสวนสาธารณะ'],mwgravel:[8,'เสียงเท้าบนกรวดในที่ดินว่าง ก้าวเดี่ยว'],
   mwstone:[3,'เสียงเท้าบนทางเท้าปูแผ่นหิน'],mwtile:[8,'เสียงเท้าบนลานปูกระเบื้อง'],
   mwwall:[1,'ชนกำแพง รั้ว อาคาร ต้นไม้ และเกาะกลางถนนในย่าน (ชั้นทึบ)'],mwfence:[1,'ชนกำแพง รั้ว อาคาร ต้นไม้ และเกาะกลางถนนในย่าน (ชั้นรั้วเหล็กสั่น)'],
   mwgate:[2,'ประตูมิติ ก้าวเข้าประตู ร่างปรากฏ และเสียงประตูมิติดังเป็นระยะ'],mwcar:[7,'รถยนต์แล่นผ่านบนช่องจราจร'],mwmoto:[1,'มอเตอร์ไซค์เร่งเครื่องออกตัวบนช่องจราจร'],mwcdoor:[3,'เพื่อนบ้านปิดประตูรถหน้าบ้าน'],
@@ -367,7 +367,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   tick:now=>{beacon(now);vehTick(now);hum(now);stAmb(now);stLife(now);night(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw){scnSet();want9()}}},
   dgh:is=>{try{own().forEach(w=>is.push('โลกปัจจุบัน เสียง: '+w));const nu=used();if(nu.length)is.push('โลกปัจจุบัน เสียง: ไฟล์ที่ไม่มีที่ใช้ '+nu.join(' '))}catch(e){is.push('โลกปัจจุบัน เสียง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'audio'},o||{}));
- R('au_files','ไฟล์เสียงของโลกปัจจุบันทุกไฟล์ ฝังในชุดเสียงหลัก มีที่มาและป้ายรอบ 206 หรือรอบ 207 ครบ',()=>{const U=AU();return !!U&&FILES.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 20[67]$/.test(String(U.KNBY[n]||'')))},null,{s:1});
+ R('au_files','ไฟล์เสียงของโลกปัจจุบันทุกไฟล์ ฝังในชุดเสียงหลัก มีที่มาและป้ายรอบ 206 หรือรอบ 207 ครบ (เสียงเท้าคอนกรีต 8 ไฟล์แทนเป็นเสียงบันทึกจริงในรอบ 220 ใบอนุญาต CC0)',()=>{const U=AU();return !!U&&FILES.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&(/^r_mwconc_/.test(n)?/ใบอนุญาต CC0 .* รอบ 220$/:/รอบ 20[67]$/).test(String(U.KNBY[n]||'')))},null,{s:1});
  R('au_ft','ชุดเสียงเท้าของโลกปัจจุบันครบ 5 ชุด จำนวนไฟล์ตามที่ประกาศ',()=>{const U=AU();return !!U&&!!U.FT&&FSETS.every(k=>same(U.FT[k],AS.ft&&AS.ft[k])&&U.FT[k].length===GRP[k][0])},()=>{const U=AU();snap();FSETS.forEach(k=>{if(AS.ft&&AS.ft[k])U.FT[k]=AS.ft[k].slice()})});
  R('au_fdif','พื้นต่างวัสดุของโลกปัจจุบันใช้ชุดเสียงเท้าต่างกัน (ถนนคอนกรีต ทางเท้าแผ่นหิน ลานกระเบื้อง สนามหญ้า ลานกรวด)',()=>new Set(['mwr','mws','mwq','mwg','mwv'].map(k=>FS[k])).size===5&&FS.mwx===FS.mwr&&FS.mwp===FS.mwr,null,{s:1});
  R('au_fsurf','พื้น 8 แบบของโลกปัจจุบันชี้ไปชุดเสียงเท้าที่ถูกต้อง ความดังตามที่ประกาศ',fsurfOk,()=>{const U=AU();fsNew();snap();Object.keys(FS).forEach(k=>{const q=AS.fsg&&AS.fsg[k];if(q)U.FSURF[k]={set:q.set,r:q.r,g:q.g}})});

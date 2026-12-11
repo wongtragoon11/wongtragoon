@@ -114,5 +114,61 @@
 "gain_db": -1.0,
 "t_loud025": 0.225,
 "src": "freesound.org/s/351301"
+},
+"r_mwconc_1": {
+"d": 0.24,
+"pk": 0.463,
+"kb": 2.5,
+"gain_db": 11.4,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_2": {
+"d": 0.24,
+"pk": 0.609,
+"kb": 2.5,
+"gain_db": 7.9,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_3": {
+"d": 0.24,
+"pk": 0.613,
+"kb": 2.5,
+"gain_db": 7.5,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_4": {
+"d": 0.24,
+"pk": 0.652,
+"kb": 2.5,
+"gain_db": 0.9,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_5": {
+"d": 0.24,
+"pk": 0.875,
+"kb": 2.5,
+"gain_db": 7.6,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_6": {
+"d": 0.24,
+"pk": 0.545,
+"kb": 2.5,
+"gain_db": 1.4,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_7": {
+"d": 0.24,
+"pk": 0.454,
+"kb": 2.5,
+"gain_db": 6.8,
+"src": "freesound.org/s/219673"
+},
+"r_mwconc_8": {
+"d": 0.24,
+"pk": 0.647,
+"kb": 2.5,
+"gain_db": 5.8,
+"src": "freesound.org/s/219673"
 }
 }

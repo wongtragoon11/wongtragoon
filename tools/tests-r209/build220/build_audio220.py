@@ -8,7 +8,7 @@
 import sys, os, re, json, base64, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(HERE, '..')
 sys.path.insert(0, os.path.join(T, 'build207'))
-from au import SR, dec, env5
+from au import SR, dec, env5, loud, metrics
 import numpy as np
 SRCD, OUT, BASEF = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
@@ -22,6 +22,7 @@ META = {
  '407138': ('contadordehistoriascast', 'Counting Money (Bills).wav', 'CC0', 'FW'), '407137': ('contadordehistoriascast', 'Counting Money faster (bills).wav', 'CC0', 'FW'),
  '264309': ('olliehahn12', 'Bus Passing.aif', 'CC0', 'FS'), '138247': ('Hupguy', 'Bus Passing.wav', 'CC0', 'FS'), '54909': ('qubodup', 'Bus Motor/Engine Sound Loop', 'CC0', 'FS'),
  '134898': ('jberkuta14', 'Truck Driving', 'CC0', 'FS'), '134897': ('jberkuta14', 'Dump Truck', 'CC0', 'FS'), '393663': ('chripei', 'WaHi Airbrakes blast.mp3', 'CC0', 'FS'),
+ '219673': ('harrietniamh', 'Footsteps on Concrete.mp3', 'CC0', 'FS'),
  '321077': ('freesoundjon01', 'Raod Noise Over Steel Plates Bangkok.WAV', 'CC0', 'FS'), '351301': ('mopedmetzger', 'gekko.mp3', 'CC0', 'FS'),
 }
 BASET = open(BASEF, encoding='utf8').read().lower()
@@ -89,6 +90,30 @@ cut('r_mwair_1', '393663', 0.30, 1.90, 5, 350, 'เบรกลมของร�
 # ---------- เสียงเมืองไทย ----------
 cut('r_mwplate_1', '321077', 3.10, 4.10, 8, 120, 'ล้อรถทับแผ่นเหล็กบนถนนในกรุงเทพฯ บันทึกด้วย Zoom H1 (รถคันแรกของไฟล์)')
 cut('r_mwtokay_1', '351301', 1.05, 7.60, 10, 200, 'เสียงตุ๊กแกร้อง 3 ครั้ง')
+# ---------- รอบ 220 ส่วนที่ 2 (ผู้บงการสั่ง 12 ธ.ค. 2569 00:38 เสียงเดินพื้นคอนกรีตของจริง): แทนชุดเสียงเท้าคอนกรีต r_mwconc_1 ถึง 8 ทั้งชุด ชื่อไฟล์เดิม ----------
+#  ต้นทาง Freesound 219673 ผู้บันทึกเดินบนพื้นคอนกรีตเองแล้วบันทึกด้วย Sony D50 ใบอนุญาต CC0 พื้นเสียงของไฟล์ -44.9 dB
+#  แยกก้าวด้วยซองความดัง (เกิน 6 เท่าของพื้นเสียง ห่างกันอย่างน้อย 0.3 วินาที) ได้ 13 ก้าว เลือก 8 ก้าวที่ดังที่สุดที่เป็นเสียงกระทบเดียว (ก้าวที่ 1.770 มีเสียงกระทบสองจังหวะ ไม่ใช้) ก้าวเบาต้องขยายมาก หางยาวจะมีเสียงซ่าของพื้นติดมา จึงตัดสั้นและเฟดท้าย 90 มิลลิวินาที
+#  ไฟล์ละหนึ่งก้าว (ส้นแล้วปลายเท้า) ยาว 0.24 วินาที เดิมไฟล์ละ 0.12 วินาทีจากเกม C-Dogs ซึ่งตัดหางเสียงของพื้นทิ้ง ไฟล์เดิมเก็บไว้ที่ build220/old_mwconc
+REP = {}; REPCR = {}
+xs = load('219673')
+for i, t in enumerate((0.685, 1.235, 2.915, 3.425, 3.895, 4.395, 4.870, 5.330)):
+    nm = 'r_mwconc_%d' % (i + 1); a = t - 0.012; b = a + 0.24
+    # ปรับระดับด้วยความดัง (ค่าสูงสุดของ RMS ช่วง 50 มิลลิวินาที) ให้เท่าชุดเดิม -22.5 dB ทุกไฟล์ (ชุดทดสอบเสียงเท้ารอบ 204 และ 206 วัดค่านี้ ไฟล์ในชุดต้องดังใกล้กัน และพื้นทุกแบบดังใกล้ค่ากลาง) ไม่ใช่ปรับที่ยอด
+    y = fade(seg(xs, a, b), 2, 90); out = os.path.join(OUT, nm + '.mp3'); g = 10 ** ((-22.5 - 20 * np.log10(loud(y))) / 20)
+    for _ in range(4):
+        enc(y * g, out); z = dec(out); lz = 20 * np.log10(loud(z))
+        if abs(lz + 22.5) <= 0.3: break
+        g *= 10 ** ((-22.5 - lz) / 20)
+    z = dec(out); dd = round(len(z) / SR, 3); pk = float(np.abs(z).max())
+    if metrics(z.astype(np.float32))['b'] != 1: raise SystemExit('หยุด: ไฟล์ไม่ใช่ก้าวเดียว ' + nm)  # ตัววัดเดียวกับชุดทดสอบ r207 ข้อ ก10
+    if pk >= 0.95 or abs(20 * np.log10(loud(z)) + 22.5) > 0.5 or not (0.2 <= dd <= 0.30): raise SystemExit('หยุด: ยอด ความดัง หรือความยาวผิด ' + nm)
+    REP[nm] = {'b': base64.b64encode(open(out, 'rb').read()).decode('ascii'), 'd': '%.3f' % dd}
+    REPCR[nm] = ('Freesound เลขเสียง 219673 ชื่อ Footsteps on Concrete.mp3 ผู้บันทึก harrietniamh ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริงของคนเดินบนพื้นคอนกรีต บันทึกด้วย Sony D50 ดึงจาก' + FSD +
+                 ' ไฟล์ clips/219673.wav ก้าวที่ %d ตัดช่วงวินาที %.3f ถึง %.3f ปรับระดับ %+.1f dB แทนเสียงเท้าคอนกรีตชุดเดิม รอบ 220' % (i + 1, a, b, 20 * np.log10(g)))
+    INFO[nm] = {'d': dd, 'pk': round(pk, 3), 'kb': round(os.path.getsize(out) / 1024, 1), 'gain_db': round(float(20 * np.log10(g)), 1), 'src': 'freesound.org/s/219673'}
+    print(nm, INFO[nm])
+json.dump(REP, open(os.path.join(OUT, 'rep220.json'), 'w', encoding='utf8'), ensure_ascii=False)
+json.dump(REPCR, open(os.path.join(OUT, 'repcredit220.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 for nm, o in (('entries220.json', E), ('credit220.json', CRED), ('src220.json', SRC), ('info220.json', INFO)):
     json.dump(o, open(os.path.join(OUT, nm), 'w', encoding='utf8'), ensure_ascii=False, indent=0 if nm != 'entries220.json' else None)
 sets = {}
