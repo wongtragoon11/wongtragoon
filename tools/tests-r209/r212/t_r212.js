@@ -27,7 +27,7 @@ const J = JSON.stringify;
   T('3 ยืนข้างนอกร้าน เสียงคนในร้านไม่ได้ยิน เสียงข้างนอกได้ยิน บรรยากาศข้างนอกเต็มที่', b.inS === false && b.inn === 0 && b.out === 1 && b.sp === null && b.amb === 1, b);
   const jn = await A.ev("(()=>{const s=document.getElementById('game')?'':'';return 1})()");
   const src = require('fs').readFileSync(file, 'utf8');
-  T('4 การแจ้งผู้เล่นเข้ามาใกล้ไม่นับคนที่อยู่คนละฝั่งผนัง และลูปบรรยากาศข้างนอกเบาในอาคาร (จุดแก้ฟังก์ชันต้นฉบับอยู่ในไฟล์เกมครบ)', src.split('&&!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(v.x,v.y)>0)))cur[v.id]').length === 2 && src.split("if((id==='zone'||id==='ins')&&name&&window.__MW&&window.__MW.ambF)").length === 2 && jn === 1, '');
+  T('4 การแจ้งผู้เล่นเข้ามาใกล้ไม่นับคนที่อยู่คนละฝั่งผนัง และลูปบรรยากาศข้างนอกเบาในอาคาร (จุดแก้ฟังก์ชันต้นฉบับอยู่ในไฟล์เกมครบ)', src.split('&&!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(v.x,v.y,1)>0)))cur[v.id]').length === 2/* รอบ 217: ตัวกรองผู้เล่นส่งเครื่องหมายว่าถามถึงผู้เล่น */ && src.split("if((id==='zone'||id==='ins')&&name&&window.__MW&&window.__MW.ambF)").length === 2 && jn === 1, '');
   // ---------- ประตูเลื่อนปิด ----------
   await tp(350, 312); await sleep(400); await sl(); await A.page.keyboard.press('ArrowDown'); await sleep(300); await A.page.keyboard.press('ArrowDown'); await sleep(3400); const d1 = await sl();
   T('5 เดินเข้าร้าน ประตูเลื่อนเปิดแล้วปิดเองหลัง 2.6 วินาที (เสียงปิดของประตูบานเดียวกัน)', d1.includes('g:mwsdoor') && d1.some(n => /^r_s5close_[12]$/.test(n)), d1);
@@ -53,7 +53,7 @@ const J = JSON.stringify;
   await L.until(A, '!window.__MW.sys.home.H.busy&&window.__MW.sys.home.H.in===1', { ms: 15000 });
   const c1 = await A.ev("(()=>{const W=window.__MW.sys.world;return {x:S.x-W.X0,y:S.y-W.Y0,o:window.__MW.occ(W.X0+489,W.Y0+95),sp:HOOK.spAt(W.X0+489,W.Y0+95,45)}})()");
   const ka = await L.hearDo(A, async () => { await A.page.keyboard.press('a') }, 500); const km = await L.hearDo(A, async () => { await A.page.keyboard.press('m') }, 500); const ks = await A.st();
-  T('12 อยู่ในคอนโด เสียงข้างนอกไม่เข้ามา / ปุ่ม A รอบตัว บอกเฉพาะจุดในล็อบบี้ / ปุ่ม M ใช้กับข้างนอกไม่เปิดแผนที่ บอกให้ออกจากคอนโดก่อน', c1.x === 489 && c1.y === 89 && c1.o === 0 && c1.sp === null && ka.say.some(t => /^รอบตัวในล็อบบี้ชั้น 1: ประตูกระจกล็อบบี้ เจ้าอยู่ตรงนี้/.test(t)) && km.say.some(t => /ปุ่มนี้ใช้กับข้างนอก/.test(t)) && ks.mode === 'play', [c1, ka.say, km.say, ks.mode]);
+  T('12 อยู่ในคอนโด เสียงข้างนอกไม่เข้ามา / ปุ่ม A รอบตัว บอกเฉพาะจุดในล็อบบี้ / ปุ่ม M ใช้กับข้างนอกไม่เปิดแผนที่ บอกให้ออกจากคอนโดก่อน', c1.x === 489 && c1.y === 87 && c1.o === 0 && c1.sp === null && ka.say.some(t => /^รอบตัวในล็อบบี้ชั้น 1: ประตูกระจกล็อบบี้ ทางออกจากคอนโด เจ้าอยู่ตรงนี้/.test(t))/* รอบ 217: ร่างยืนหลังประตูในล็อบบี้จริง */ && km.say.some(t => /ปุ่มนี้ใช้กับข้างนอก/.test(t)) && ks.mode === 'play', [c1, ka.say, km.say, ks.mode]);
   await A.ev(`(posAllow(),S.x=S.x+1,posNote(),1)`); await sleep(700); const nd = await A.ev('window.__MW.sys.home.H.in'); await A.ev(`(posAllow(),S.x=S.x-1,posNote(),1)`); await sleep(400);
   const cx = await A.ev("(()=>{try{return (window.__MW.sys.body.hwCtx([])||[]).map(a=>a[0])}catch(e){return ['ERR']}})()");
   T('12ข ร่างถูกขยับเล็กน้อยโดยไม่ได้เดินเอง ไม่เด้งออกจากคอนโด / เมนูโทรศัพท์ในคอนโดมีเฉพาะปุ่มของข้างใน', nd === 1 && cx.length >= 1 && cx[0] === 'เมนูในคอนโดรื่นรมย์ เรสซิเดนซ์' && !cx.some(t => /ประตูล็อบบี้|ฟังรถ|หยุดเดิน/.test(t)), [nd, cx]);

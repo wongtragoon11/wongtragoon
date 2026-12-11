@@ -122,7 +122,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- เดินไปหาของ (เดินอัตโนมัติของเกม ตัวหาเส้นทางบนกริด) และย้ายโซน ---------- */
  const walkTo=w=>{if(!w||w.ci!==H.z)return;standUp(0);loopOff();try{goal=w;walk=true}catch(e){}MW.tell('เดินไป'+nmOf(w)+' กดปุ่มใดก็ได้เพื่อหยุด')};
  const tp=(zid,k)=>{const z=zById(zid);if(!z){bad('ย้ายโซน',new Error(String(zid)));return false}let p=z.e;if(k){const o=z.ob.find(b=>b[0]===k);if(o)p=[o[1],o[2]]}goalOff();mvTo(p);sync();H.ak=areaK();return true};
- const doorTxt=()=>{try{const d=OB.find(w=>w.ci==='hall'&&mine(w));return d?'อยู่'+rel(d.x-S.x,d.y-S.y)+' ประมาณ '+Math.max(1,Math.round(dOf(d)))+' ก้าว':'อยู่บนทางเดินนี้'}catch(e){return 'อยู่บนทางเดินนี้'}};
+ const doorTxt=()=>{try{const d=OB.find(w=>w.ci==='hall'&&mine(w));return d?'อยู่'+rel(d.x-S.x,d.y-S.y):'อยู่บนทางเดินนี้'}catch(e){return 'อยู่บนทางเดินนี้'}};
  /* ---------- ลิฟต์ ---------- */
  const floors=()=>{const o=[[1,'ชั้น 1 ล็อบบี้'],[8,'ชั้น 8 สระว่ายน้ำและห้องฟิตเนส']];if(active())o.push([myFl(),'ชั้น '+myFl()+' ห้องของเจ้า '+g('hmN')]);return o};
  const call=()=>{if(H.busy)return;const f0=1+Math.floor(Math.random()*28),wait=1500+Math.min(30,Math.abs(f0-H.fl))*900;
@@ -237,7 +237,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ปุ่ม Tab N W และ Shift N ทำงานตามปกติกับของในโซน / ปุ่มแผนที่ M ติดตามใกล้สุด และติดตามผู้เล่น ใช้กับข้างนอก (รอบ 212 ผู้บงการสั่ง "เข้าไปคือไม่เกี่ยวกับโลกภายนอก") */
  const MOVE={fwd:1,back:1,left:1,right:1},KOUT={map:1,trackNear:1,ptrack:1};
  const radarIn=()=>{sync();if(H.z==='cab')return 'รอบตัวในลิฟต์ ตอนนี้ชั้น '+H.fl+' กด Enter เลือกชั้น';const L=zOb().filter(w=>!isU(w)||mine(w)||dOf(w)<=6);
-  return 'รอบตัวใน'+spName()+': '+L.map(w=>nmOf(w)+(w.x===S.x&&w.y===S.y?' เจ้าอยู่ตรงนี้':' '+rel(w.x-S.x,w.y-S.y)+' '+Math.max(1,Math.round(dOf(w)))+' ก้าว')).join(' / ')};
+  return 'รอบตัวใน'+spName()+': '+L.map(w=>nmOf(w)+(w.x===S.x&&w.y===S.y?' เจ้าอยู่ตรงนี้':' '+rel(w.x-S.x,w.y-S.y))).join(' / ')};/* rel ของเกมบอกทิศพร้อมจำนวนก้าวอยู่แล้ว */
  const key=a=>{try{if(!H.in)return false;sync();if(a==='enter'||a==='talk'){bMenu();return true}
    if(MOVE[a]||a==='go'){if(H.busy){MW.tell('เจ้ากำลัง'+H.busy+' กด Enter ถ้าจะหยุด',1);return true}if(sitting()){standUp(1);return true}return false}
    if(a==='pos'){MW.tell(whereTxt(),1);return true}if(a==='radar'){MW.tell(radarIn(),1);return true}
