@@ -1,5 +1,5 @@
 // รอบ 219: โทรศัพท์มือถือในโลกปัจจุบัน (ปุ่ม C) เรียกวินมอเตอร์ไซค์ แอปไรเดอร์รับงานส่งของ และแอปอื่น
-// ใช้: node r219/t_phone219.js ไฟล์เกม   ต้องได้ 49 ข้อ ใช้เวลาราว 5 นาที
+// ใช้: node r219/t_phone219.js ไฟล์เกม   ต้องได้ 50 ข้อ ใช้เวลาราว 5 นาที
 // ทดสอบแบบผู้เล่นจริง: กดปุ่มจริง เลือกรายการจากข้อความที่ตัวอ่านหน้าจออ่าน ฟังข้อความ เสียงที่เกมสั่งเล่น และรหัสเสียงที่ส่งให้คนรอบตัว มีผู้เล่นคนที่สองยืนฟังอยู่ใกล้ๆ
 const { T, done } = require('../r201/lib');
 const { boot, key, hear, wait, pick, playMode, tp, pos, g, setv, tx, sl, ac, rules, chk, badSay, sleep, J } = require('../r218/lib218');
@@ -17,6 +17,8 @@ const PH = 'window.__MW.sys.phone', BK = 'window.__MW.sys.bike', JB = 'window.__
   await tp(A, 300, 326); await tp(B, 303, 328); await sleep(1200); await sl(A); await ac(A);
   let y = await hearA(() => key(A, 'c', 700)); let m = await A.st(); let s = await sl(A), c = await ac(A);
   T('ก1 กด C ในโลกปัจจุบัน เปิดเมนูโทรศัพท์มือถือ 11 รายการ มีเสียงปลดล็อกของเครื่องจริง และคนรอบตัวได้ยิน', m.mode === 'menu' && m.t === 'โทรศัพท์มือถือ' && m.items.length === 11 && /^เรียกวินมอเตอร์ไซค์/.test(m.items[0]) && /^แอปไรเดอร์ส่งอาหาร ปิดรับงานอยู่$/.test(m.items[1]) && /เก็บโทรศัพท์/.test(m.items[10]) && s.includes('g:mwphun') && c.includes('mwphone') && y.some(t => /^โทรศัพท์มือถือ 11 รายการ/.test(t)), [m, s, c, y]);
+  { await sl(A); await ac(A); const y8 = []; for (let i = 0; i < 3; i++) { const yy = await hearA(() => key(A, 'c', i === 2 ? 700 : 120), 150); yy.forEach(t => y8.push(t)) } const m8 = await A.st(), s8 = await sl(A), c8 = await ac(A);
+    T('ก8 กด C ซ้ำ 3 ครั้งตอนเมนูโทรศัพท์เปิดอยู่ (กดรัว) เมนูโทรศัพท์ยังเปิดอยู่ 11 รายการ เกมอ่านชื่อเมนูให้ใหม่ ไม่มีเสียงปลดล็อกหรือเสียงล็อกหน้าจอซ้ำ และไม่ส่งเสียงให้คนรอบตัวซ้ำ (ข้อผิดพลาด B219-04)', m8.mode === 'menu' && m8.t === 'โทรศัพท์มือถือ' && m8.items.length === 11 && y8.length >= 1 && y8.every(t => /^โทรศัพท์มือถือ 11 รายการ/.test(t)) && !s8.includes('g:mwphun') && !s8.includes('g:mwphlk') && !c8.includes('mwphone'), [m8.mode, m8.t, y8.length, s8, c8]) }
   const info = async re => { const r = await hearA(() => pick(A, re), 500); const q = await A.st(); return { r, open: q.mode === 'menu' && q.t === 'โทรศัพท์มือถือ' } };
   const i1 = await info(/^กระเป๋าเงินและรายได้/), i2 = await info(/^สุขภาพของร่างกาย/), i3 = await info(/^นาฬิกาและวันที่/), i4 = await info(/^ห้องเช่าของเจ้า/), i5 = await info(/^วิธีใช้โทรศัพท์/);
   T('ก2 รายการฟังข้อมูล (เงิน สุขภาพ เวลา ห้องเช่า วิธีใช้) พูดข้อมูลจริงและเมนูยังเปิดอยู่', i1.open && i2.open && i3.open && i4.open && i5.open && i1.r.some(t => /^เงินสด 15,000 บาท รายได้จากการทำงานทั้งหมด 0 บาท ส่งของสำเร็จ 0 งาน นั่งวินมาแล้ว 0 เที่ยว จ่ายค่าโดยสารรวม 0 บาท$/.test(t)) && i2.r.some(t => /ความอิ่ม \d+ เปอร์เซ็นต์/.test(t) && /สมรรถภาพร่างกาย/.test(t)) && i3.r.some(t => /^ตอนนี้เวลา .*ตามนาฬิกาของโลกปัจจุบัน/.test(t)) && i4.r.some(t => /ยังไม่ได้เช่าห้อง/.test(t)) && i5.r.some(t => /กด C เพื่อหยิบโทรศัพท์มือถือ/.test(t)), [i1, i2, i3, i4, i5]);
