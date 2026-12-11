@@ -35,10 +35,12 @@ const J = JSON.stringify;
   const vg = await A.ev("(()=>{const A=window.__MW.sys.audio;return {VG:A.VG,veh:typeof A.vehTick,RON:A.RON,old:typeof A.carOne}})()");
   T('ข1 เสียงรถขับผ่านดังขึ้น: ความดังฐานรถยนต์ขับผ่านไม่ต่ำกว่า 1.52 (รอบ 209 ตัวจัดตารางเดิม 0.76) เล่นทีละคันตามตัวจำลองจราจร ได้ยินเริ่มที่ 110 ก้าว', !!vg && vg.VG.pass >= 1.52 && vg.veh === 'function' && vg.RON === 110 && vg.old === 'undefined', vg);
   T('ข2 เสียงรถเดินเบาและมอเตอร์ไซค์มีความดังฐานเป็นตัวเลขบวก', !!vg && vg.VG.idle > 0 && vg.VG.moto > 0 && vg.VG.mid > 0, vg);
+  // รอบ 218: ข้อ ข3 ตกมาตั้งแต่ก่อนรอบ 217 เพราะข้อทดสอบวัดค่า "ห่างถนน 256 ก้าว" ตอนยังยืนอยู่ลานประตูมิติ (ห่างถนน 22 ก้าว เสียงถนนต้องดังอยู่แล้ว) ไม่ได้ย้ายไปยืนไกลถนนก่อนวัด เกมถูก แก้ที่ข้อทดสอบ
+  await A.ev("(walk=false,tele(12300,40562,'t'),1)"); await sleep(1500);
   const hum = await A.ev("(()=>{const A=window.__MW.sys.audio;return {on:A.HUM.on,g:A.HUM.g,d:A.HUM.d}})()");
   await A.ev("(walk=false,tele(12200,40297,'t'),1)"); await sleep(1300);
   const hum2 = await A.ev("(()=>{const A=window.__MW.sys.audio,U=window.__AUDIO;return {on:A.HUM.on,g:A.HUM.g,d:A.HUM.d,med:U&&U.med?U.med():1}})()");
-  T('ข3 ลูปเสียงจราจรบนถนนเลียบเมืองดังขึ้น 3 เดซิเบล: ความดังสูงสุดบนถนนไม่เกิน 0.42 คูณตัวคูณช่วงเวลา (1.25) และไม่ติดลบ ห่างถนน 256 ก้าวเงียบ', hum2.on === 1 && hum2.g > .3 * .35 && hum2.g <= .42 * 1.25 * (hum2.med || 1) + 1e-9 && hum.g === 0, [hum, hum2]);
+  T('ข3 ลูปเสียงจราจรบนถนนเลียบเมืองดังขึ้น 3 เดซิเบล: ความดังสูงสุดบนถนนไม่เกิน 0.42 คูณตัวคูณช่วงเวลา (1.25) และไม่ติดลบ ห่างถนน 256 ก้าวเงียบ', hum2.on === 1 && hum2.g > .3 * .35 && hum2.g <= .42 * 1.25 * (hum2.med || 1) + 1e-9 && hum.g === 0 && hum.d >= 256, [hum, hum2]);
 
   // ---------- ค. ข่าว F5 และคู่มือ U ----------
   const nw = await A.ev(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r210'),mx=Math.max(...NEWS.map(x=>x.id)),n9=NEWS.find(x=>x&&x.gd==='r209'),A9=window.__MW.sys.act,g=(window.__GDX||[]).find(x=>x&&x[0]===A9.TT10);return {id:n?n.id:0,mx,id9:n9?n9.id:0,h:n?n.h:'',b:n?n.b.length:0,cnt:NEWS.filter(x=>x&&x.gd==='r210').length,go:typeof (window.__GOPEN&&window.__GOPEN.r210),g0:g?g[0]:'',gl:g&&g[1]?g[1].length:0,tt:A9.TT10}})()`);

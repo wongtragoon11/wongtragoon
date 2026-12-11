@@ -17,7 +17,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rushOf=p=>{if(p.wd===0||p.wd===6)return '';const m=p.h*60+p.mi;if(m>=420&&m<540)return 'เช้า';if(m>=990&&m<1170)return 'เย็น';return ''};
  const hm=p=>p.h+' นาฬิกา'+(p.mi?' '+p.mi+' นาที':'ตรง');
  const dateTxt=p=>'วัน'+DAYN[p.wd]+'ที่ '+p.d+' '+MON[p.mo-1]+' พ.ศ. '+p.by;
- const clockTxt=(t,inMw)=>{const p=parts(t),r=rushOf(p);let s='ตอนนี้เวลา '+hm(p)+' '+dateTxt(p)+' ช่วง'+phaseOf(p)+' เวลาประเทศไทย';
+ /* รอบ 218 (B218-07 เป็นมาตั้งแต่รอบ 213): นาฬิกาเคยบอกเวลาของเกม (1 ชั่วโมงจริง = 1 วัน) แล้วพูดว่า เวลาประเทศไทย ทั้งในหมู่บ้านและในโลกปัจจุบัน ตอนนี้นอกโลกปัจจุบันบอกเวลาประเทศไทยจริง ในโลกปัจจุบันบอกเวลาของที่นั่นและพูดว่า ตามนาฬิกาของโลกปัจจุบัน */
+ const clockTxt=(t,inMw)=>{const gm=!!inMw&&RATE!==1,p=parts(Number.isFinite(t)?t:(inMw?gNow():sNow())),r=rushOf(p);let s='ตอนนี้เวลา '+hm(p)+' '+dateTxt(p)+' ช่วง'+phaseOf(p)+(gm?' ตามนาฬิกาของโลกปัจจุบัน':' เวลาประเทศไทย');
   if(inMw)s+=(lightsOn(p)?' ไฟถนนเปิดอยู่':' ไฟถนนปิดอยู่')+(r?' ช่วงเวลาเร่งด่วนตอน'+r+' รถบนถนนเลียบเมืองหนาแน่น':'');return s};
  const shortTxt=t=>{const p=parts(t);return 'ตอนนี้ '+hm(p)+' ช่วง'+phaseOf(p)+(lightsOn(p)?' ไฟถนนเปิดอยู่':'')};
  /* แจ้งเมื่อไฟถนนเปิดปิด และเมื่อเข้าออกช่วงเวลาเร่งด่วน ระหว่างที่อยู่ในโลกปัจจุบัน (จำค่าล่าสุด แจ้งเฉพาะตอนเปลี่ยน) */
@@ -33,7 +34,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(phaseOf(parts(at(2026,12,7,4,59)))==='ดึก'&&phaseOf(parts(at(2026,12,7,5,0)))==='รุ่งเช้า'&&phaseOf(parts(at(2026,12,7,7,0)))==='กลางวัน'&&phaseOf(parts(at(2026,12,7,17,0)))==='เย็น'&&phaseOf(parts(at(2026,12,7,19,0)))==='ค่ำ'&&phaseOf(parts(at(2026,12,7,23,0)))==='ดึก','ช่วงของวันผิด');
   T(lightsOn(parts(at(2026,12,7,18,0)))&&!lightsOn(parts(at(2026,12,7,17,59)))&&lightsOn(parts(at(2026,12,7,5,59)))&&!lightsOn(parts(at(2026,12,7,6,0))),'เวลาเปิดปิดไฟถนนผิด');
   T(rushOf(parts(at(2026,12,7,7,0)))==='เช้า'&&rushOf(parts(at(2026,12,7,9,0)))===''&&rushOf(parts(at(2026,12,7,16,30)))==='เย็น'&&rushOf(parts(at(2026,12,7,19,30)))===''&&rushOf(parts(at(2026,12,5,8,0)))==='','ช่วงเวลาเร่งด่วนผิด (วันที่ 7 ธันวาคม 2569 เป็นวันจันทร์ วันที่ 5 เป็นวันเสาร์)');
-  {const t=clockTxt(at(2026,12,7,18,0),true);T(/^ตอนนี้เวลา 18 นาฬิกาตรง วันจันทร์ที่ 7 ธันวาคม พ.ศ. 2569 ช่วงเย็น เวลาประเทศไทย ไฟถนนเปิดอยู่ ช่วงเวลาเร่งด่วนตอนเย็น/.test(t)&&!/undefined|NaN/.test(t),'ข้อความนาฬิกาผิด '+t)}
+  {const t=clockTxt(at(2026,12,7,18,0),true);T(/^ตอนนี้เวลา 18 นาฬิกาตรง วันจันทร์ที่ 7 ธันวาคม พ.ศ. 2569 ช่วงเย็น (ตามนาฬิกาของโลกปัจจุบัน|เวลาประเทศไทย) ไฟถนนเปิดอยู่ ช่วงเวลาเร่งด่วนตอนเย็น/.test(t)&&/ เวลาประเทศไทย$/.test(clockTxt(at(2026,12,7,18,0),false))&&!/undefined|NaN/.test(t),'ข้อความนาฬิกาผิด '+t)}
   return F};
  const TW={RATE,gOf,parts,phaseOf,lightsOn,rushOf,clockTxt,shortTxt,dateTxt,hm,sNow,gNow,TS,selfT,DAYN,MON};
  MW.reg('time',Object.assign({},TW,{tick,

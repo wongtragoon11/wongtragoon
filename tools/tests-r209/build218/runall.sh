@@ -6,6 +6,7 @@ OLD=$1; NEW=$2; OUT=${3:-/tmp/run/all}; mkdir -p "$OUT"; touch "$OUT/SUM.txt"; c
 one() { n=$1; shift; if grep -q "^$n |" "$OUT/SUM.txt"; then return; fi; "$@" > "$OUT/$n.log" 2>&1; rc=$?; echo "$n | $(grep -a '^== \|ผ่าน\|เสีย' "$OUT/$n.log" | grep -av FAIL | tail -1 | cut -c1-150) | rc=$rc" >> "$OUT/SUM.txt"; }
 one r218_shop node r218/t_shop218.js "$NEW"
 one r218_career node r218/t_career218.js "$NEW"
+one r218_dev node r218/t_dev218.js "$NEW"
 one r217_condo node r217/t_condo.js "$NEW"
 one r216 node r216/t_r216.js "$NEW"
 one r215 node r215/t_r215.js "$NEW"

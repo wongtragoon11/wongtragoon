@@ -165,6 +165,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    else if(kind==='pick'){if(Math.random()<.4){at(0,'mwpickb',O.cool[0],slRnd(O.cool[1],O.cool[3]))}else{const h=O.sh[Math.floor(Math.random()*O.sh.length)];at(0,'mwpickp',slRnd(h[0],h[2]),h[1])}}
    else{at(0,'mwmicro',O.hot[0],slRnd(O.hot[1],O.hot[3]))}
    Q.sort((a,b)=>a.t-b.t);SL.q.push(...Q)}catch(e){SL.err++;SL.q.length=0;MW.er('audio','เสียงชีวิตในร้าน',e)}};
+ /* รอบ 218 (B218-06 เป็นมาก่อนรอบ 218): ตอนข้ามโลก เกมถือเสียงของสองโลกค้างไว้พร้อมกัน (วัดได้ 564 ถึง 671 วินาทีของเสียง เพดานเตือนของเกม 720) โทรศัพท์หน่วยความจำน้อยเสี่ยงเต็ม
+    มาถึงโลกปัจจุบัน: คืนเสียงการกระทำของโลกผู้ฝึกตนที่เกมถอดเตรียมไว้ตอนมีคนอยู่ใกล้ (ราว 330 วินาที ในโลกมนุษย์ไม่มีใครใช้วิชา ตัวเตรียมเสียงของเกมจึงไม่ถอดชุดนี้ในโลกมนุษย์แล้ว แก้ที่ฟังก์ชันต้นฉบับใน build218.py)
+    ออกจากโลกปัจจุบัน: คืนเสียงของโลกปัจจุบันทั้งหมด ใช้ตัวคืนหน่วยความจำของเกมเอง (knEvict) เสียงที่กำลังดังอยู่ดังต่อจนจบ เสียงที่ต้องใช้อีกเกมถอดใหม่ตอนใช้ */
+ const SW={n:0,c:0,err:0};
+ const swap=toMw=>{try{const U=AU();if(!U||!U.KN||!U.KN.buf||!U.KN.use||!U.KQ||!U.KQ.eagerSet||typeof U.knEvict!=='function')return 0;const KN=U.KN,E=U.KQ.eagerSet;let c=0;
+   if(toMw){const keep=new Set(wantL()[0].concat(ctxFiles(),vNeed()));Object.keys(U.PLA||{}).forEach(k=>{if(/^mw|^bk/.test(k))return;(U.PLA[k]||[]).forEach(a=>{let L=[];try{L=typeof a[0]==='string'&&U.rs?U.rs(a[0])||[]:[]}catch(e){}L.forEach(n=>{if(KN.buf[n]&&KN.use[n]!==0&&!E.has(n)&&!keep.has(n)){KN.use[n]=0;c++}})})})}
+   else Object.keys(KN.buf).forEach(n=>{if(/^r_mw/.test(n)&&!E.has(n)){KN.use[n]=0;c++}});
+   if(c)U.knEvict();SW.n++;SW.c+=c;return c}catch(e){SW.err++;MW.er('audio','คืนหน่วยความจำเสียงตอนข้ามโลก',e);return 0}};
  const xing=ph=>{if(ph===0){want(1);play('r_mwgate_1',{g:.8,bus:'sfx',att:.005,rel:.08})}else play('r_mwgate_2',{g:.75,bus:'sfx',att:.005,rel:.06,at:.9})};
  /* เสียงประตูมิติกลับหมู่บ้านดังเป็นระยะ จากตำแหน่งของประตู ได้ยินในระยะ 45 ก้าว */
  let bT=0;
@@ -300,11 +308,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.reg('audio',{FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
   GRP9,FILES9,PLA9,PLR9,F9,FXU,fx,fxi,fxAt,G212,F9R,F11,F12,F18,CTXR,stAmb,used9,fsNew,FSNEW,CTX9,ctx9,ctxFiles,want9,setsRdy,
   NCAR,SL,SLG,stLife,slIn,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
-  VMAX,RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
+  SW,swap,VMAX,RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
   init:()=>{fsNew();snap();reg();labels();MW.scnPlay=scnPlay},
   start:()=>{fsNew();snap();reg();labels();setTimeout(()=>{reg();labels()},3000)},
-  enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;want(1);scnSet();VV.T=0},
-  leave:()=>{bT=0;AS.scn='';try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwrd',null,0);HOOK.bedSet('mwst',null,0)}}catch(e){}HUM.on=0;HUM.g=0;F9.amb=0;vehStopAll(.3)},
+  enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;swap(1);want(1);scnSet();VV.T=0},
+  leave:()=>{bT=0;AS.scn='';try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwrd',null,0);HOOK.bedSet('mwst',null,0)}}catch(e){}HUM.on=0;HUM.g=0;F9.amb=0;vehStopAll(.3);swap(0)},
   tick:now=>{beacon(now);vehTick(now);hum(now);stAmb(now);stLife(now);if(now-(AS.wT||0)>2000){AS.wT=now;if(near())want(0);if(MW.inMw){scnSet();want9()}}},
   dgh:is=>{try{own().forEach(w=>is.push('โลกปัจจุบัน เสียง: '+w));const nu=used();if(nu.length)is.push('โลกปัจจุบัน เสียง: ไฟล์ที่ไม่มีที่ใช้ '+nu.join(' '))}catch(e){is.push('โลกปัจจุบัน เสียง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'audio'},o||{}));
@@ -339,6 +347,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_scp','ตัวเล่นเสียงชีวิตของเกมถามระบบเสียงของโลกปัจจุบัน (เสียงบ้านเกิดที่บ้านจริง)',()=>MW.scnPlay===scnPlay,()=>{MW.scnPlay=scnPlay});
  R('au_mv','ตัวเล่นเสียงของเกมที่เสียงรถใช้ (HOOK.eng2 HOOK.bedSet HOOK.sndAt HOOK.spAt) พร้อมใช้',()=>!!HOOK.eng2&&typeof HOOK.eng2.c==='function'&&typeof HOOK.bedSet==='function'&&typeof HOOK.sndAt==='function'&&typeof HOOK.spAt==='function',null,{s:1});
  R('au_trerr','เสียงรถ ลูปเสียงจราจร และเสียงบ้านไม่ผิดพลาด',()=>VV.err===0&&HUM.err===0&&HS.err===0,null);
+ R('au_swap','ตัวคืนหน่วยความจำเสียงตอนข้ามโลกไม่ผิดพลาด',()=>SW.err===0&&typeof swap==='function',null);
  R('au_hum','ลูปเสียงจราจรดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศ',()=>(MW.inMw&&ambOn&&!document.hidden)||!HUM.on,()=>{try{HOOK.bedSet('mwrd',null,0)}catch(e){}HUM.on=0;HUM.g=0},{g:3000});
  R('au_veh','เสียงรถพร้อมกันไม่เกิน '+VMAX+' คัน ดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศและหน้าเกมเปิดอยู่ ทุกเสียงผูกกับรถที่ยังอยู่',()=>{if(VO.size>VMAX)return false;if(!VO.size)return true;if(!MW.inMw||!ambOn||document.hidden)return false;const T=MW.sys.traffic;if(!T||!T.V)return false;const ids=new Set(T.V.map(u=>u.id));let ok=true;VO.forEach((vo,id)=>{if(!ids.has(id)&&!vo.dead)ok=false});return ok},()=>{vehStopAll(.2)},{g:1500});
  R('au_files10','ไฟล์เสียงรถชุดใหม่ของรอบ 210 ฝังครบ มีที่มาและป้ายรอบ 210',()=>{const U=AU();return !!U&&FILES10.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 210$/.test(String(U.KNBY[n]||'')))},null,{s:1});

@@ -544,8 +544,36 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const put=()=>MW.npcPut(HND,DO);
  const opOk=()=>{try{const ST=STM();if(!ST||!ST.has())return true;const o=ST.get('us')||{};return Object.keys(o).every(k=>{const c=CAT[k];return !c||(!!c.use&&o[k]>=1&&o[k]<(c.uses||1)&&have(k)>0)})}catch(e){return false}};
  const opFix=()=>{try{const ST=STM();if(!ST||!ST.has())return;ST.tx(d=>{if(!d.us||typeof d.us!=='object'||Array.isArray(d.us)){d.us={};return}Object.keys(d.us).forEach(k=>{const c=CAT[k];if(c&&!(c.use&&d.us[k]>=1&&d.us[k]<(c.uses||1)&&d.bag[k]>0))delete d.us[k]})},true)}catch(e){G.err++}};
- MW.reg('goods',{CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsTxt,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,
-  init:()=>{put()},
+ /* ---------- บัญชีทดสอบของผู้สร้างเกม: เสกของและเงินสดของโลกปัจจุบัน (ผู้บงการสั่ง 11 ธ.ค. 2569 16:01 "ให้ผู้พัฒนาสามารถซื้อของในยุคปัจจุบันได้ด้วย เสกของ")
+    ลงทะเบียนในเมนู F8 ตัวเดียวของเกม (ทะเบียน GMREG ของเกม ไม่ห่อฟังก์ชัน) ผู้เล่นทั่วไปไม่เห็นเมนูนี้ ทุกฟังก์ชันตรวจบัญชีซ้ำเอง ข้อความชุดนี้ไม่อยู่ในข้อความของผู้เล่นและไม่อยู่ในประกาศ
+    ของเข้ากระเป๋าผ่านธุรกรรมของศูนย์กลางสถานะ (เพดานต่อชนิดและจำนวนชนิดเดียวกับผู้เล่น) เงินที่เสกไม่นับเป็นรายได้จากงาน ---------- */
+ const DV={n:0,cash:0,deny:0},DVQ=[1,5,10,20],DVC=[1000,10000,100000,1000000],DVA=['mwdvit','mwdvca'],DVNO='ร่างในโลกปัจจุบันยังไม่มี ก้าวผ่านประตูมิติไปโลกปัจจุบันหนึ่งครั้งก่อน';
+ const dvOk=()=>{try{return !!devAcct()}catch(e){return false}};
+ const dvSay=t=>{try{say('[ผู้พัฒนา] '+t,1)}catch(e){G.err++}};
+ const dvCap=M=>Math.min(9999,M&&M.mx>0?M.mx:9999);
+ const dvIds=s=>{try{const ST=STM();if(!ST)return [];if(s==='old'){const S9=MW.sys.shop;return S9&&S9.PROD?Object.keys(S9.PROD).filter(k=>!CAT[k]&&!!ST.MWI[k]):[]}/* สินค้าชุดแรกของร้าน (รอบ 209 และ 215) เฉพาะของที่ร้านขายจริง ไม่รวมของที่เกิดจากการกระทำ เช่น บะหมี่ถ้วยที่เทน้ำร้อนแล้ว */return SEC[s]?secIds(s):[]}catch(e){return []}};
+ const dvCan=id=>{try{return !!CAT[id]||dvIds('old').indexOf(id)>=0}catch(e){return false}};
+ const dvAdd=(id,n)=>{try{if(!dvOk()){DV.deny++;return 0}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return 0}
+   const M=ST.MWI[id];n=Math.floor(+n||0);if(!M||!dvCan(id)||!(n>=1)){dvSay('เสกไม่สำเร็จ ไม่มีของชิ้นนี้');return 0}let got=0,why='';const cap=dvCap(M);
+   const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋ามีของครบ '+ST.BN+' ชนิดแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}d.bag[id]=cur+got},true);
+   if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw)fx('mwpickp');
+   dvSay('เสก'+M.n+' '+got+' '+M.u+' ใส่กระเป๋าของร่างในโลกปัจจุบันแล้ว ตอนนี้มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap+' '+M.u:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
+ const dvCash=n=>{try{if(!dvOk()){DV.deny++;return false}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return false}n=Math.floor(+n||0);if(!(n>=1&&n<=1e9)){dvSay('เสกเงินไม่สำเร็จ จำนวนเงินไม่ถูกต้อง');return false}
+   const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+n)},true);if(!ok){dvSay('เสกเงินไม่สำเร็จ บันทึกไม่ได้ ลองใหม่อีกครั้ง');return false}DV.cash++;if(MW.inMw)fx('mwbag');
+   let c='';try{const E=MW.sys.econ;c=E&&E.cashTxt?String(E.cashTxt()||''):''}catch(e){}dvSay('เสกเงินสด '+n+' บาท ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบันแล้ว '+c);return true}catch(e){G.err++;MW.er('goods','เสกเงินสด',e);return false}};
+ const dvMenu=()=>{try{if(!dvOk()){DV.deny++;return}const ST=STM();if(!ST||!ST.has()){mode='play';mn=null;return dvSay(DVNO)}
+   const it=Object.keys(SEC).map(s=>({t:SEC[s].n+' '+secIds(s).length+' อย่าง',s}));it.push({t:'สินค้าชุดแรกของร้าน '+dvIds('old').length+' อย่าง',s:'old'});
+   menu('เสกของโลกปัจจุบัน เลือกหมวด',it,{ent:x=>{if(!x||!x.s||!dvOk())return;const ids=dvIds(x.s);if(!ids.length){mode='play';mn=null;return dvSay('หมวดนี้ไม่มีของ')}
+     menu('เลือกของที่จะเสก',ids.map(id=>({t:ST.MWI[id].n+' มีอยู่ '+have(id)+' '+ST.MWI[id].u,id})),{ent:y=>{if(!y||!y.id||!dvOk())return;const M=ST.MWI[y.id],cap=dvCap(M);
+       menu('เสก'+M.n+' เลือกจำนวน',DVQ.filter(q=>q<cap).map(q=>({t:q+' '+M.u,q})).concat([{t:'เต็มจำนวนที่ถือได้ '+cap+' '+M.u,q:cap}]),{ent:z=>{if(!z||!(z.q>=1))return;mode='play';mn=null;dvAdd(y.id,z.q)}})}})}})}catch(e){G.err++;MW.er('goods','เมนูเสกของ',e)}};
+ const dvCashM=()=>{try{if(!dvOk()){DV.deny++;return}const ST=STM();if(!ST||!ST.has()){mode='play';mn=null;return dvSay(DVNO)}
+   menu('เสกเงินสดของโลกปัจจุบัน เลือกจำนวน',DVC.map(q=>({t:q+' บาท',q})),{ent:z=>{if(!z||!(z.q>=1))return;mode='play';mn=null;dvCash(z.q)}})}catch(e){G.err++;MW.er('goods','เมนูเสกเงินสด',e)}};
+ const dvReg=()=>{let f=0;try{if(typeof GMREG==='undefined'||!Array.isArray(GMREG))return 0;
+   [{t:'เสกของโลกปัจจุบัน ใส่กระเป๋าของร่างในโลกปัจจุบัน ทุกอย่างที่ร้านสะดวกซื้อขาย เลือกหมวด เลือกของ เลือกจำนวน',a:DVA[0],f:()=>dvMenu()},{t:'เสกเงินสดของโลกปัจจุบัน ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบัน เลือกจำนวนบาท',a:DVA[1],f:()=>dvCashM()}].forEach(e=>{
+    {const L=GMREG.filter(x=>x&&x.a===e.a);if(L.length===1&&typeof L[0].f==='function')return}for(let i=GMREG.length-1;i>=0;i--)if(GMREG[i]&&GMREG[i].a===e.a)GMREG.splice(i,1);GMREG.push(e);f++})}catch(e){G.err++}return f};
+ const dvRegOk=()=>{try{return typeof GMREG!=='undefined'&&Array.isArray(GMREG)&&DVA.every(a=>{const L=GMREG.filter(x=>x&&x.a===a);return L.length===1&&typeof L[0].f==='function'})}catch(e){return false}};
+ MW.reg('goods',{DV,DVQ,DVC,DVA,dvOk,dvIds,dvCan,dvAdd,dvCash,dvMenu,dvCashM,dvReg,dvRegOk,CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsTxt,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,
+  init:()=>{put();dvReg()},
   tick:now=>{if(!MW.inMw)return;catTick(now)},
   leave:()=>{G.cd={}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน สินค้า: '+w));const m=merged();if(m.length)is.push('โลกปัจจุบัน สินค้า: ตารางของระบบอื่นรับสินค้าไม่ครบ '+m.length+' รายการ เช่น '+m.slice(0,3).join(' / '))}catch(e){is.push('โลกปัจจุบัน สินค้า: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -554,5 +582,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('gd_merge','สินค้าทุกอย่างในตารางกลางอยู่ในรายการของในกระเป๋า ตารางราคาของร้าน และตารางของกิน ครบและตรงกัน',()=>merged().length===0,null,{s:1});
  R('gd_npc','แมวจรในสวนกด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('gd_us','ของใช้ที่เปิดใช้แล้ว จำนวนครั้งที่เหลืออยู่ในช่วงของชิ้นนั้น และยังมีของอยู่ในกระเป๋า',opOk,()=>{opFix()},{g:3000});
+ R('gd_dev','รายการเสกของและเสกเงินสดของโลกปัจจุบันอยู่ในเมนู F8 ครบ 2 รายการ ไม่ซ้ำ และบัญชีทั่วไปเรียกใช้ไม่ได้',()=>dvRegOk()&&(dvOk()||(DV.n===0&&DV.cash===0)),()=>{dvReg()},{g:3000});
  R('gd_err','ระบบสินค้าและของใช้ไม่ผิดพลาด',()=>G.err===0,null);
 })()}catch(e){console.error('R218 goods',e);try{bugLog('รอบ 218','ตารางสินค้าโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('goods','ตั้งไฟล์',e)}catch(x){}}
