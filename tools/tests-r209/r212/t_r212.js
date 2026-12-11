@@ -33,6 +33,8 @@ const J = JSON.stringify;
   T('5 เดินเข้าร้าน ประตูเลื่อนเปิดแล้วปิดเองหลัง 2.6 วินาที (เสียงปิดของประตูบานเดียวกัน)', d1.includes('g:mwsdoor') && d1.some(n => /^r_s5close_[12]$/.test(n)), d1);
   // ---------- เสียงกิน ----------
   await A.ev(`(${SM}.tx(d=>{d.bag.rice=(d.bag.rice|0)+1;d.bag.coffee=(d.bag.coffee|0)+1;d.bag.chips=(d.bag.chips|0)+1;d.hun=300;d.thi=300;d.ene=500}),1)`); await sleep(300); await sl();
+  // รอบ 220: ตัวจดว่าไฟล์ถูกถอดรหัสแล้ว (เก็บทุก 150 มิลลิวินาที) ตัวคืนหน่วยความจำของเกมลบไฟล์ที่ไม่ได้ใช้เกิน 8 วินาทีเมื่อถอดไว้รวมเกิน 240 วินาที ข้อ 9 จึงตรวจจากตัวจด ไม่ใช่จากหน่วยความจำตอนท้าย
+  await A.ev("(()=>{const U=window.__AUDIO,L=['r_eat_1','r_eat_2','r_eat_3','r_eat_6','r_mwspoon_1','r_mwcan_1','r_mwfizz_1','r_s5close_1'];window.__DEC212=new Set();clearInterval(window.__DEC212T);window.__DEC212T=setInterval(()=>{L.forEach(n=>{if(U.KN.buf[n])window.__DEC212.add(n)})},150);return 1})()");
   const e1 = await A.ev("window.__MW.sys.life.eat('rice')"); await sleep(400); const s1 = await sl();
   T('6 กินข้าวกล่อง: เปิดฝา ตักด้วยช้อน 5 คำ เคี้ยว 10 ครั้ง แล้วกลืน', e1 === true && s1[0] === 'g:mwbox' && s1.filter(n => n === 'g:mwspoon').length === 5 && s1.filter(n => /^r_eat_[12]$/.test(n)).length === 10 && s1[s1.length - 1] === 'g:mwgulp', s1);
   await sleep(9000); await sl(); const e2 = await A.ev("window.__MW.sys.life.eat('coffee')"); await sleep(400); const s2 = await sl();
@@ -40,7 +42,7 @@ const J = JSON.stringify;
   await sleep(3000); await sl(); const e3 = await A.ev("window.__MW.sys.life.eat('chips')"); await sleep(400); const s3 = await sl();
   T('8 มันฝรั่งทอด: ล้วงถุง เคี้ยวกรอบ 10 ครั้ง แล้วกลืน', e3 === true && s3.filter(n => /^r_eat_[3-6]$/.test(n)).length === 10 && s3[s3.length - 1] === 'g:mwgulp', s3);
   await sleep(8000);
-  const dec = await A.ev("(()=>{const U=window.__AUDIO;return ['r_eat_1','r_eat_2','r_eat_3','r_eat_6','r_mwspoon_1','r_mwcan_1','r_mwfizz_1','r_s5close_1'].filter(n=>!U.KN.buf[n])})()");
+  const dec = await A.ev("(()=>{const U=window.__AUDIO;clearInterval(window.__DEC212T);return ['r_eat_1','r_eat_2','r_eat_3','r_eat_6','r_mwspoon_1','r_mwcan_1','r_mwfizz_1','r_s5close_1'].filter(n=>!U.KN.buf[n]&&!(window.__DEC212&&window.__DEC212.has(n)))})()");
   T('9 เสียงเคี้ยว ช้อน ฝากระป๋อง เสียงฟู่ และประตูปิด ถอดรหัสแล้วเล่นได้จริง (ไม่เงียบ)', dec.length === 0, dec);
   // ---------- เดินอัตโนมัติรอรถผ่าน ----------
   await tp(300, 288); await sleep(400);

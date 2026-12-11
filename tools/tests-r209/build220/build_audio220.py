@@ -22,6 +22,11 @@ META = {
  '407138': ('contadordehistoriascast', 'Counting Money (Bills).wav', 'CC0', 'FW'), '407137': ('contadordehistoriascast', 'Counting Money faster (bills).wav', 'CC0', 'FW'),
  '264309': ('olliehahn12', 'Bus Passing.aif', 'CC0', 'FS'), '138247': ('Hupguy', 'Bus Passing.wav', 'CC0', 'FS'), '54909': ('qubodup', 'Bus Motor/Engine Sound Loop', 'CC0', 'FS'),
  '134898': ('jberkuta14', 'Truck Driving', 'CC0', 'FS'), '134897': ('jberkuta14', 'Dump Truck', 'CC0', 'FS'), '393663': ('chripei', 'WaHi Airbrakes blast.mp3', 'CC0', 'FS'),
+ '183488': ('ecfike', 'Semi Pass.wav', 'CC0', 'FS'), '21187': ('cognito perceptu', 'idling diesel loop.wav', 'CC0', 'FS'), '339682': ('azdipu', '3Wheeler Starts', 'CC0', 'FS'),
+ '20012': ('stinkhorn', "HC_Toyota Pickup_Spaced Omni's.wav", 'CC BY 3.0', 'FS'), '325808': ('soundjoao', 'Motor Loop.wav', 'CC0', 'FS'), '157803': ('SoundCollectah', 'motorcycle passing.mp3', 'CC0', 'FS'),
+ '120145': ('kaldan', 'hd1200.mp3', 'CC0', 'FS'), '379372': ('13FPanska_Sychra_Petr', 'bus_door_opening.wav', 'CC0', 'FS'), '379373': ('13FPanska_Sychra_Petr', 'bus_door_opening and closing at bus stop .wav', 'CC0', 'FS'),
+ '219558': ('qubodup', 'Bus Driving Off.flac', 'CC BY 3.0', 'FS'), '413566': ('p0lter', 'Refrigerator Hum', 'CC0', 'FS'), '182503': ('swiftoid', 'Birds Chirping 01 - Down small park lane', 'CC0', 'FS'),
+ '129678': ('FreethinkerAnon', 'crickets', 'CC0', 'FS'),
  '219673': ('harrietniamh', 'Footsteps on Concrete.mp3', 'CC0', 'FS'),
  '321077': ('freesoundjon01', 'Raod Noise Over Steel Plates Bangkok.WAV', 'CC0', 'FS'), '351301': ('mopedmetzger', 'gekko.mp3', 'CC0', 'FS'),
 }
@@ -33,7 +38,7 @@ def was_used(fid):
 E = {}; CRED = {}; SRC = {}; INFO = {}
 def load(fid):
     m = META[fid]
-    if m[2] != 'CC0': raise SystemExit('หยุด: ใบอนุญาตไม่ใช่ CC0 ' + fid)
+    if m[2] not in ('CC0', 'CC BY 3.0'): raise SystemExit('หยุด: ใบอนุญาตใช้ไม่ได้ ' + fid)  # ส่วนที่ 3: CC BY 3.0 ใช้ได้ ต้องมีชื่อผู้บันทึกในที่มา
     u = was_used(fid)
     if u: raise SystemExit('หยุด: ไฟล์ต้นทางเคยใช้ในเกมแล้ว (' + u + ') ' + fid)
     x = dec(os.path.join(SRCD, m[3], fid + ('.wav' if m[3] == 'FS' else '.ogg'))).astype(np.float64)
@@ -54,7 +59,7 @@ def put(name, y, fid, note, loop_n=0, maxd=11.0):
     if loop_n: e['l'] = [PAD, round(PAD + loop_n / SR, 5)]
     m = META[fid]
     via = ('ดึงจาก' + FSD + ' ไฟล์ clips/' + fid + '.wav') if m[3] == 'FS' else 'ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org'
-    cr = ('Freesound เลขเสียง ' + fid + ' ชื่อ ' + m[1] + ' ผู้บันทึก ' + m[0] + ' ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ' + via + ' ' + note + ' ปรับระดับ %+.1f dB' % (20 * np.log10(g)) + ' รอบ 220')
+    cr = ('Freesound เลขเสียง ' + fid + ' ชื่อ ' + m[1] + ' ผู้บันทึก ' + m[0] + ' ใบอนุญาต ' + ('CC0 สาธารณสมบัติ' if m[2] == 'CC0' else 'CC BY 3.0 ให้เครดิตผู้บันทึก ' + m[0]) + ' เสียงบันทึกจริง ' + via + ' ' + note + ' ปรับระดับ %+.1f dB' % (20 * np.log10(g)) + ' รอบ 220')
     if re.search(r'undefined|NaN|null|"|บัตร', cr): raise SystemExit('หยุด: ข้อความต้องห้าม ' + name)
     E[name] = e; CRED[name] = cr; SRC[name] = fid
     INFO[name] = {'d': d, 'pk': round(pk, 3), 'kb': round(os.path.getsize(out) / 1024, 1), 'gain_db': round(float(20 * np.log10(g)), 1), 't_loud025': loud_peak_t(z), 'src': 'freesound.org/s/' + fid}
@@ -69,11 +74,21 @@ def passby(name, fid, lo, hi, note):
     put(name, fade(seg(x, a, b), 350, 700), fid, note + ' ตัดช่วงวินาที %.2f ถึง %.2f ยอดเสียงอยู่ที่วินาทีที่ 3.0 ของไฟล์' % (a, b))
     t = INFO[name]['t_loud025']
     if abs(t - 3.0) > 0.15: raise SystemExit('หยุด: ยอดเสียงของไฟล์ขับผ่านไม่อยู่ที่วินาทีที่ 3 ' + name + ' ' + str(t))
-def loop(name, fid, a, L_lo, L_hi, cf, note):
+def passpad(name, fid, lo, hi, note):
+    # ไฟล์ขับผ่านที่ยอดเสียงอยู่ก่อนวินาทีที่ 3 ของไฟล์ต้นทาง: ใส่ช่วงเงียบด้านหน้าให้ยอดอยู่ที่วินาทีที่ 3.0 (ไม่แตะเนื้อเสียง) แล้วเฟดเข้าตรงต้นเสียงจริง
+    x = load(fid); tp = lo + loud_peak_t(seg(x, lo, hi)); b = tp + 3.0
+    if b > len(x) / SR: raise SystemExit('หยุด: ช่วงขับผ่านเกินไฟล์ ' + fid)
+    y = fade(seg(x, 0.0, b), 300, 700); pad = 3.0 - tp
+    if pad < 0: raise SystemExit('หยุด: ไม่ต้องเติมช่วงเงียบ ใช้ passby ' + fid)
+    put(name, np.concatenate([np.zeros(int(round(pad * SR))), y]), fid, note + ' ใช้ช่วงวินาที 0.00 ถึง %.2f เติมช่วงเงียบด้านหน้า %.2f วินาที ยอดเสียงอยู่ที่วินาทีที่ 3.0 ของไฟล์' % (b, pad))
+    t = INFO[name]['t_loud025']
+    if abs(t - 3.0) > 0.15: raise SystemExit('หยุด: ยอดเสียงของไฟล์ขับผ่านไม่อยู่ที่วินาทีที่ 3 ' + name + ' ' + str(t))
+def loop(name, fid, a, L_lo, L_hi, cf, note, sparse=False):
+    # sparse = เสียงบรรยากาศที่ดังเป็นช่วงๆ ตามธรรมชาติ (นกร้อง) ความดังรอบรอยต่อต่างจากค่ากลางได้ ตรวจเฉพาะการกระโดดของคลื่นที่รอยต่อ (กันเสียงคลิก)
     x = load(fid); y, n, rho = loop_xf(x, a, L_lo, L_hi, cf)
     put(name, fade(padded(y), 3, 20), fid, note + ' ช่วงวินาที %.2f ถึง %.2f ทำลูป %.3f วินาที (เฟดไขว้ %.1f วินาทีภายในไฟล์เดียวกัน)' % (a, a + (n + int(cf * SR)) / SR, n / SR, cf), n)
     I = INFO[name]; I['rho'] = round(rho, 3)
-    if I['rms50_dev_at_seam_db'] > 2.5 or I['seam_step'] > max(0.02, 3 * I['step_p99_9']): raise SystemExit('หยุด: รอยต่อลูปสะดุด ' + name + ' ' + json.dumps(I))
+    if (not sparse and I['rms50_dev_at_seam_db'] > 2.5) or I['seam_step'] > max(0.02, 3 * I['step_p99_9']): raise SystemExit('หยุด: รอยต่อลูปสะดุด ' + name + ' ' + json.dumps(I))
 # ---------- โทรศัพท์สั่น (โหมดสั่น แทนเสียงเรียกเข้าและเสียงแจ้งเตือน) ----------
 cut('r_mwphvib_1', '69585', 11.52, 13.20, 8, 40, 'โทรศัพท์ Sony Ericsson W300i สั่นตอนถืออยู่ในมือ (ช่วงหลังของไฟล์) สั่น 2 ครั้ง')
 cut('r_mwphvib_2', '369842', 0.36, 3.62, 20, 60, 'โทรศัพท์ iPhone 6 สั่นอยู่ในกระเป๋าเป้ สั่น 2 ครั้ง')
@@ -114,6 +129,20 @@ for i, t in enumerate((0.685, 1.235, 2.915, 3.425, 3.895, 4.395, 4.870, 5.330)):
     print(nm, INFO[nm])
 json.dump(REP, open(os.path.join(OUT, 'rep220.json'), 'w', encoding='utf8'), ensure_ascii=False)
 json.dump(REPCR, open(os.path.join(OUT, 'repcredit220.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+# ---------- รอบ 220 ส่วนที่ 3 (ผู้บงการสั่ง 12 ธ.ค. 2569 02:03): รถชนิดใหม่ ป้ายรถเมล์ ตู้แช่ในร้าน เสียงในสวน ----------
+passby('r_mwsemi_1', '183488', 8.5, 12.5, 'รถพ่วง (semi truck) ขับผ่านบนทางหลวง')
+loop('r_mwsemiid_1', '21187', 0.05, 0.85, 1.0, 0.1, 'รถบรรทุกโม่ปูนจอดติดเครื่องเดินเบา (รถบรรทุกหนักเครื่องดีเซล ไม่ใช่รถพ่วงคันเดียวกัน)')
+loop('r_mwtuk_1', '339682', 18.0, 6.5, 7.5, 0.5, 'สามล้อเครื่อง (auto rickshaw หรือตุ๊กตุ๊ก) ติดเครื่องอยู่ ช่วงหลังสตาร์ทติดแล้ว')
+passby('r_mwsong_1', '20012', 2.5, 5.5, 'รถกระบะโตโยต้าขับผ่าน บันทึกด้วยไมค์รอบทิศสองตัววางห่างกัน (ใช้เป็นรถสองแถว ซึ่งดัดแปลงจากรถกระบะ)')
+loop('r_mwsongid_1', '325808', 0.05, 1.8, 2.2, 0.2, 'เครื่องดีเซลของรถตู้ บันทึกด้วย Zoom H2 (ใช้เป็นรถสองแถวจอดเดินเบา รถดีเซลขนาดเล็กชั้นเดียวกัน)')
+passpad('r_mwloud_1', '157803', 1.0, 4.0, 'มอเตอร์ไซค์เสียงดังมากขับผ่านหน้าต่าง')
+passby('r_mwloud_2', '120145', 8.0, 11.5, 'มอเตอร์ไซค์ฮาร์เลย์รุ่นเก่าขับผ่าน บันทึกด้วย Edirol R09')
+cut('r_mwbdo_1', '379372', 1.40, 2.00, 5, 120, 'ประตูรถเมล์เปิด')
+cut('r_mwbdo_2', '379373', 1.60, 3.20, 5, 150, 'ประตูรถเมล์เปิดตอนจอดที่ป้าย (ช่วงก่อนเสียงเตือนของรถ)')
+cut('r_mwbgo_1', '219558', 0.30, 7.30, 10, 600, 'รถเมล์ออกจากสถานีตอนกลางคืน')
+loop('r_mwcool_1', '413566', 2.0, 6.0, 7.0, 0.8, 'ตู้เย็นหรือตู้แช่เดินเครื่อง')
+loop('r_mwbird_1', '182503', 2.0, 8.0, 9.0, 1.0, 'นกร้องตามทางเดินในสวนเล็กวันแดดออก บันทึก 24 บิต 96 กิโลเฮิรตซ์', sparse=True)
+loop('r_mwcrick_1', '129678', 1.0, 6.5, 7.5, 0.6, 'จิ้งหรีดร้อง')
 for nm, o in (('entries220.json', E), ('credit220.json', CRED), ('src220.json', SRC), ('info220.json', INFO)):
     json.dump(o, open(os.path.join(OUT, nm), 'w', encoding='utf8'), ensure_ascii=False, indent=0 if nm != 'entries220.json' else None)
 sets = {}
