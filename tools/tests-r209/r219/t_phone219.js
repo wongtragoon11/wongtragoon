@@ -1,5 +1,5 @@
 // รอบ 219: โทรศัพท์มือถือในโลกปัจจุบัน (ปุ่ม C) เรียกวินมอเตอร์ไซค์ แอปไรเดอร์รับงานส่งของ และแอปอื่น
-// ใช้: node r219/t_phone219.js ไฟล์เกม   ใช้เวลาราว 6 นาที
+// ใช้: node r219/t_phone219.js ไฟล์เกม   ต้องได้ 49 ข้อ ใช้เวลาราว 5 นาที
 // ทดสอบแบบผู้เล่นจริง: กดปุ่มจริง เลือกรายการจากข้อความที่ตัวอ่านหน้าจออ่าน ฟังข้อความ เสียงที่เกมสั่งเล่น และรหัสเสียงที่ส่งให้คนรอบตัว มีผู้เล่นคนที่สองยืนฟังอยู่ใกล้ๆ
 const { T, done } = require('../r201/lib');
 const { boot, key, hear, wait, pick, playMode, tp, pos, g, setv, tx, sl, ac, rules, chk, badSay, sleep, J } = require('../r218/lib218');
@@ -88,6 +88,10 @@ const PH = 'window.__MW.sys.phone', BK = 'window.__MW.sys.bike', JB = 'window.__
   // เงินไม่พอ
   await setv(A, 'cash', 5); await tp(A, 300, 326); await sleep(500); y = await hearA(() => book(/^ทางม้าลายกลาง หน้าประตูหมู่บ้านรื่นรมย์/), 500); r = await rd();
   T('ข19 เงินสดไม่พอค่าโดยสาร เรียกวินไม่ได้ เกมบอกจำนวนที่ต้องใช้และเงินที่มี', r.ph === '' && y.some(t => /^เงินสดไม่พอค่าโดยสาร 10 บาท เงินสดตอนนี้ 5 บาท$/.test(t)), [r, y]); await setv(A, 'cash', 15000);
+  // ฝั่งผู้ฟัง: รหัสเสียงใหม่ของรอบ 219 เล่นจริงในเครื่องของคนที่ยืนใกล้ๆ (วิธีเดียวกับข้อ ซ0 ของ r218/t_shop218.js)
+  await playMode(A); await tp(A, 300, 326); await tp(B, 303, 328); await sleep(1500); const hr = [];
+  for (const cd of ['mwphone', 'mwphnote', 'mwphring', 'mwrdon', 'mwrdpay']) { const a0 = await B.ev('window.__AUDIO.SPA.act'), n0 = await B.ev('window.__AUDIO.SPA.nobuf'); await A.ev(`(HOOK.mpAct('${cd}'),1)`); let ok = false; for (let i = 0; i < 16 && !ok; i++) { await sleep(250); ok = (await B.ev('window.__AUDIO.SPA.act')) > a0 } hr.push([cd, ok, (await B.ev('window.__AUDIO.SPA.nobuf')) - n0]) }
+  T('ข20 ฝั่งผู้ฟัง: คนที่ยืนห่าง 3 ก้าวได้ยินรหัสเสียงใหม่ของโทรศัพท์และวินครบ 5 รหัส เกมเล่นเสียงจริงในเครื่องผู้ฟังทุกรหัส', hr.length === 5 && hr.every(x => x[1] && x[2] === 0), hr);
   // ---------- ค แอปไรเดอร์ส่งอาหาร ----------
   await tp(A, 320, 308); await sleep(500); await phone(/^แอปไรเดอร์ส่งอาหาร ปิดรับงานอยู่$/); await sleep(400); m = await A.st();
   T('ค1 แอปไรเดอร์: ยังไม่เปิดรับงาน มีรายการเปิดรับงาน วิธีทำงาน และกลับหน้าโทรศัพท์', m.t === 'แอปไรเดอร์ส่งอาหาร' && m.items.length === 3 && /^เปิดรับงาน เริ่มงานไรเดอร์ส่งอาหาร/.test(m.items[0]) && /^ฟังวิธีทำงานและค่าส่ง$/.test(m.items[1]), m);
