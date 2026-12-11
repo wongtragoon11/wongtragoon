@@ -1,8 +1,9 @@
 #!/bin/sh
 # รันชุดทดสอบทั้งหมดทีละชุดบนไฟล์เกม (กฎ 36.5 ข้อ 3 ถึง 6): sh build217/runall.sh ไฟล์รุ่นที่ลงเว็บอยู่ ไฟล์ใหม่ โฟลเดอร์เก็บผล
+# รันต่อจากที่ค้างได้ (ชุดที่มีบรรทัดสรุปใน SUM.txt แล้วไม่รันซ้ำ ลบโฟลเดอร์เก็บผลเพื่อเริ่มใหม่)
 # สรุปอยู่ที่ โฟลเดอร์เก็บผล/SUM.txt บรรทัดละชุด (ชื่อชุด บรรทัดสรุปของชุด รหัสออก)
-OLD=$1; NEW=$2; OUT=${3:-/tmp/run/all}; mkdir -p "$OUT"; : > "$OUT/SUM.txt"; cd "$(dirname "$0")/.."
-one() { n=$1; shift; "$@" > "$OUT/$n.log" 2>&1; rc=$?; echo "$n | $(grep -a '^== \|ผ่าน\|เสีย' "$OUT/$n.log" | grep -av FAIL | tail -1 | cut -c1-150) | rc=$rc" >> "$OUT/SUM.txt"; }
+OLD=$1; NEW=$2; OUT=${3:-/tmp/run/all}; mkdir -p "$OUT"; touch "$OUT/SUM.txt"; cd "$(dirname "$0")/.."
+one() { n=$1; shift; if grep -q "^$n |" "$OUT/SUM.txt"; then return; fi; "$@" > "$OUT/$n.log" 2>&1; rc=$?; echo "$n | $(grep -a '^== \|ผ่าน\|เสีย' "$OUT/$n.log" | grep -av FAIL | tail -1 | cut -c1-150) | rc=$rc" >> "$OUT/SUM.txt"; }
 one r217_condo node r217/t_condo.js "$NEW"
 one r216 node r216/t_r216.js "$NEW"
 one r215 node r215/t_r215.js "$NEW"
