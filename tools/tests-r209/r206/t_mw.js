@@ -305,13 +305,13 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     await G.ev(`(tele(${VP[0] - 2},${VP[1] + 2},'t'),mode='play',mn=null,1)`); await G2.ev(`(tele(${VP[0] + 2},${VP[1] + 2},'t'),mode='play',mn=null,1)`); await sleep(3500);
     let t0 = await G2.mark(); await G.ev("(window.__MW.sys.act.go(),1)"); await sleep(3500);
     const al = await G2.ev(`window.__AUDIO.SPA.alog.filter(x=>x[0]>=${t0}).map(x=>[x[2],x[3]])`);
-    /* รอบ 218: ตั้งแต่รอบ 213 (ผู้บงการสั่ง 7 ธ.ค. 2569 14:38) เสียงประตูมิติได้ยินคนเดียว ไม่ส่งให้คนข้างๆ (รหัส mwtp mwtpin อยู่ในรายการ ACT_PRIV213 ของเกม) ข้อ ญ1 ญ2 เดิมคาดว่าคนข้างๆ ได้ยิน จึงตกมาตั้งแต่รอบ 213 */
+    /* รอบ 222 ส่วนที่ 9 (ผู้บงการสั่ง 12 ธ.ค. 2569 18:27): การกระทำทุกอย่างคนรอบตัวได้ยิน รวมก้าวเข้าและมาถึงทางประตูมิติ (แทนรายการได้ยินคนเดียวของรอบ 213 ที่ข้อ ญ1 ญ2 ของรอบ 218 ใช้) */
     const pv = await G.ev("[window.__ACTPRIV('mwtp'),window.__ACTPRIV('mwtpin'),window.__ACTPRIV('mwsdoor')]");
-    T('ญ1 เสียงก้าวเข้าประตูมิติเป็นเสียงส่วนตัว (รอบ 213): คนที่ยืนข้างประตูมิติในหมู่บ้านไม่ได้ยินรหัส mwtp ของเพื่อน และไม่มีเสียงเคลื่อนย้ายของโลกผู้ฝึกตนหลุดมา ส่วนเสียงประตูร้านยังเป็นเสียงที่คนรอบตัวได้ยิน', J(pv) === J([true, true, false]) && !al.some(x => /^(mwtp|mwtpin|tp|tpin)$/.test(x[0])), [pv, al]);
+    T('ญ1 คนที่ยืนข้างประตูมิติในหมู่บ้านได้ยินเพื่อนก้าวเข้าประตูมิติ (รหัส mwtp มาถึง) และไม่มีเสียงเคลื่อนย้ายของโลกผู้ฝึกตนหลุดมา ประตูมิติและประตูร้านเป็นเสียงที่คนรอบตัวได้ยิน', J(pv) === J([false, false, false]) && al.some(x => x[0] === 'mwtp') && !al.some(x => /^(tp|tpin)$/.test(x[0])), [pv, al]);
     await G.ev(`(tele(${ARR[0] + 3},${ARR[1]},'t'),mode='play',mn=null,1)`); await sleep(2500); t0 = await G.mark(); await G2.ev("(window.__MW.sys.act.go(),1)"); await sleep(3500);
     const al2 = await G.ev(`window.__AUDIO.SPA.alog.filter(x=>x[0]>=${t0}).map(x=>[x[2],x[3]])`);
     const g2z = await G2.st();
-    T('ญ2 เสียงมาถึงทางประตูมิติเป็นเสียงส่วนตัว (รอบ 213): คนที่ยืนบนลานประตูมิติไม่ได้ยินรหัส mwtpin ของเพื่อนที่มาถึง และเพื่อนมาถึงโลกปัจจุบันจริง', g2z.z === 'mw1' && !al2.some(x => /^(mwtp|mwtpin|tp|tpin)$/.test(x[0])), [g2z.z, al2]);
+    T('ญ2 คนที่ยืนบนลานประตูมิติได้ยินเพื่อนมาถึงทางประตูมิติ (รหัส mwtpin) ไม่มีเสียงเคลื่อนย้ายของโลกผู้ฝึกตน และเพื่อนมาถึงโลกปัจจุบันจริง', g2z.z === 'mw1' && al2.some(x => x[0] === 'mwtpin') && !al2.some(x => /^(tp|tpin)$/.test(x[0])), [g2z.z, al2]);
     const sp = await G.ev(`[window.__AUDIO.surfAt(${ARR[0]},${ARR[1]}),window.__AUDIO.surfAt(${X0 + 100},${Y0 + 400}),window.__AUDIO.surfAt(${X0 + 450},${Y0 + 400})]`);
     T('ญ3 เสียงเท้าของคนอื่นในโลกปัจจุบันใช้พื้นเดียวกับของเจ้า (ลาน หญ้า กรวด)', J(sp) === J(['mwq', 'mwg', 'mwv']), sp);
     T('ญ4 สองเครื่องตัวตรวจเบื้องหลังว่าง ไม่มีข้อผิดพลาด', (await G2.chk()).length === 0 && G2.errs().length === 0 && (await G.chk()).length === 0, [await G2.chk(), G2.errs()]);
