@@ -3,7 +3,7 @@
 // เสียงที่ผูกกับข้อความ ทดสอบผ่านคำพูดจริงของเกม (say) ซึ่งเป็นทางเดียวกับตอนเล่นจริง เลื่อนขั้นผ่านตัวจ่ายเสียง sfx จริง
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FILE = process.argv[2];
-const P = { equip: 'r_lneq_1', unequip: 'r_lnuq_1', wear: 'r_lnwc_1', wearh: 'r_lnwh_1', potion: 'r_lnpo_1', absorb: 'r_lnab_1', levelup: 'r_lnlv_1', brkfail: 'r_lnbf_1', situp: 'r_lnsu_1', shielddown: 'r_lnsd_1', login: 'r_lnlg_1', online: 'r_lnio_1', offline: 'r_lnif_1' };
+const P = { equip: 'r_lneq_1', unequip: 'r_lngs_1', wear: 'r_lnwc_1', wearh: 'r_lnvh_1', potion: 'r_lnpl_1', absorb: 'r_lnab_1', levelup: 'r_lnlv_1', brkfail: 'r_fizzle_1', situp: 'r_lnsu_1', shielddown: 'r_lnsd_1', login: 'r_lnlg_1', online: 'r_lnio_1', offline: 'r_lnif_1' };
 const SAYS = [['equip', 'สวมใส่ กระบี่ไม้ทดสอบ'], ['unequip', 'ถอด กระบี่ไม้ทดสอบ'], ['wear', 'สวม ชุดผ้าทดสอบ'], ['wearh', 'สวม เกราะเหล็กทดสอบ'], ['potion', 'กินโอสถทดสอบ'], ['absorb', 'ดูดซับหินวิญญาณทดสอบ'], ['brkfail', 'ทะลวงล้มเหลว ทดสอบ'], ['situp', 'ลุกขึ้นจากการนั่งสมาธิ'], ['shielddown', 'เกราะปราณสลายไป']];
 (async () => {
   const H = await mk(FILE, {}); const A = wrap(await H.client('t222g', 't222g@x.th', {})); await sleep(3500);
@@ -19,7 +19,7 @@ const SAYS = [['equip', 'สวมใส่ กระบี่ไม้ทดส
   const sy = {};
   for (const [r, txt] of SAYS) {
     let h = false, old = [];
-    for (let k = 0; k < 3 && !h; k++) { const t0 = await now(); await A.ev(`(say(${JSON.stringify(txt)}),1)`); await sleep(900); h = await heard(P[r], t0); old = await got(OLD[r] || [], t0); if (!h) await sleep(900) }
+    for (let k = 0; k < 3 && !h; k++) { const t0 = await now(); await A.ev(`(say(${JSON.stringify(txt)}),1)`); await sleep(900); h = await heard(P[r], t0); old = await got((OLD[r] || []).filter(f => f !== P[r]), t0); if (!h) await sleep(900) }
     sy[r] = { h, old }; await sleep(600);
   }
   // เข้าเกมบัญชีเดิม: คำต้อนรับของเกมเล่นเสียงเข้าเกม (บัญชีใหม่เล่นเสียงสร้างบัญชีใหม่ ทดสอบแล้วในส่วนที่ 5) ปิดธงบัญชีใหม่ของหน้าทดสอบก่อน

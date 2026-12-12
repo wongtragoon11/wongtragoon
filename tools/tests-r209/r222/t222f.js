@@ -3,7 +3,7 @@
 // ข้อสุดท้ายเร่งนาฬิกาของหน้าทดสอบเพื่อเดินการนับถอยหลังรีเซ็ตจนจบ หน้าทดสอบจะโหลดใหม่เอง จึงต้องเป็นข้อสุดท้ายเสมอ
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FILE = process.argv[2];
-const P = { page: 'r_lnpg_1', pageflip: 'r_lnpf_1', bookclose: 'r_lnbk_1', slotset: 'r_lnss_1', purge: 'r_lnpu_1', register: 'r_lnrg_1' };
+const P = { page: 'r_lnpg_1', pageflip: 'r_lnpp_1', bookclose: 'r_lnbb_1', slotset: 'r_lnsx_1', purge: 'r_lnpu_1', register: 'r_lnrg_1' };
 (async () => {
   const H = await mk(FILE, {}); const A = wrap(await H.client('t222f', 't222f@x.th', {})); await sleep(3500);
   // จดเสียงที่เริ่มเล่นจริงทุกเสียง (ดักที่ตัวเล่นเสียงของเบราว์เซอร์ในหน้าทดสอบเท่านั้น ไม่แตะตัวเกม)
@@ -50,8 +50,8 @@ const P = { page: 'r_lnpg_1', pageflip: 'r_lnpf_1', bookclose: 'r_lnbk_1', slots
   const jump = async (L, wait) => { const t = await now(); await A.ev(`(window.__T222OFF=window.__T222GO+60000-window.__T222D0()-(${L})*1000+500,1)`); await sleep(wait); return t };
   t0 = await jump(45, 1000); cd.s45 = await heard('r_lnuc_1', t0); cd.s45old = await got(['r_gong_1', 'r_gong_2'], t0);
   t0 = await jump(10, 1000); cd.s10 = await heard('r_lnuc_1', t0);
-  t0 = await jump(5, 700); cd.s5 = await heard('r_lnu5_1', t0); cd.s5old = await got(['r_tap_1', 'r_tap_2'], t0);
-  t0 = await jump(4, 700); cd.s4 = await heard('r_lnu5_1', t0);
+  t0 = await jump(5, 700); cd.s5 = await heard('r_lncl_1', t0); cd.s5old = await got(['r_tap_1', 'r_tap_2'], t0);
+  t0 = await jump(4, 700); cd.s4 = await heard('r_lncl_1', t0);
   await A.ev(`(window.__CLOUD_FLUSH=()=>new Promise(r=>setTimeout(r,4000)),1)`);/* ทดสอบเท่านั้น: หน่วงการส่งเซฟขึ้นคลาวด์ 4 วินาที หน้าจึงยังไม่โหลดใหม่ตอนตรวจเสียง */
   try { t0 = await jump(-1, 900); cd.sv = await heard('r_lnus_1', t0); if (!cd.sv) cd.dbg = await A.ev(`(()=>{const K=window.__AUDIO.KN;const nm=b=>{for(const k in K.buf)if(K.buf[k]===b)return k;return '?'};return {st:window.__T222F.filter(x=>x.t>=${t0}).map(x=>x.b?nm(x.b):'u:'+String(x.u).slice(-30)),dec:!!K.buf.r_lnus_1,url:!!K.url.r_lnus_1,on:window.__UPD.on,href:location.href.slice(-40),said:typeof lastSay==='string'?lastSay.slice(0,40):''}})()`) } catch (e) { cd.err = String(e).slice(0, 120) }
   T('ค1 นับถอยหลังรีเซ็ตจริง: ประกาศ 60 วินาที นับ 45 นับ 10 นับ 5 นับ 4 และกำลังบันทึกและรีเซ็ต ดังเป็นเสียงที่เลือกทุกจังหวะ ไม่ใช่ฆ้องหรือเสียงเคาะเดิม', cd.s60 && cd.s45 && cd.s10 && cd.s5 && cd.s4 && cd.sv && !cd.s60old.length && !cd.s45old.length && !cd.s5old.length, cd);

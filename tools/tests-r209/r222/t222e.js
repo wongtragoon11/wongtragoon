@@ -2,7 +2,7 @@
 // ใช้: IPO_DIR=โฟลเดอร์ที่มีไฟล์เกมและ sfx*.bin node r222/t222e.js ไฟล์ใหม่
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FILE = process.argv[2];
-const P = { button: 'r_lnmb_1', open: 'r_lnmo_1', close: 'r_lnmc_1', toggle: 'r_lntg_1', bagmove: 'r_lnbm_1', pick: 'r_lnpk_1', drop: 'r_lndp_1', buy: 'r_lnby_1', sell: 'r_lnsl_1', notify: 'r_lnnt_1', logout: 'r_lnlo_1' };
+const P = { button: 'r_lnmb_1', open: 'r_lnmo_1', close: 'r_lnmc_1', toggle: 'r_lntt_1', bagmove: 'r_lnbm_1', pick: 'r_lnpk_1', drop: 'r_lndd_1', buy: 'r_lnby_1', sell: 'r_lnsl_1', notify: 'r_lnnt_1', logout: 'r_lnlo_1' };
 (async () => {
   const H = await mk(FILE, {}); const A = wrap(await H.client('t222e', 't222e@x.th', {})); await sleep(3500);
   // จดเสียงที่เริ่มเล่นจริงทุกเสียง (ดักที่ตัวเล่นเสียงของเบราว์เซอร์ในหน้าทดสอบเท่านั้น ไม่แตะตัวเกม) แล้วเทียบกับไฟล์ในคลังเสียง

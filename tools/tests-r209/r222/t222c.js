@@ -4,10 +4,12 @@ const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const fs = require('fs');
 const FILE = process.argv[2], BASE = process.argv[3];
 const tagj = (s, t) => { const g = '<script type="application/json" id="' + t + '">', i = s.indexOf(g) + g.length; return JSON.parse(s.slice(i, s.indexOf('</script>', i))) };
-const EXP = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: 'r_lnrw_1', chatm: 'r_lnsm_1', chatinm: 'r_lnrm_1', chatp: 'r_lnsp_1', chatinp: 'r_lnrp_1', chatt: 'r_lnst_1' };
+const EXP = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: 'r_lnrw_1', chatm: 'r_lncm_1', chatinm: 'r_lnrm_1', chatp: 'r_chs_p_1', chatinp: 'r_lnrp_1', chatt: 'r_lnst_1' };
+// รอบ 222 ส่วนที่ 8: ส่งแชทแผนที่และส่งข้อความส่วนตัวเปลี่ยนตามหน้าฟังเลือกชุดที่ 8 (ชื่อไฟล์เดิมผิดประเภท) ไฟล์ 9 ไฟล์ของส่วนที่ 1 ยังฝังอยู่ครบ ข้อมูลในไฟล์ตรวจด้วยชุดเดิม EXP0
+const EXP0 = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: 'r_lnrw_1', chatm: 'r_lnsm_1', chatinm: 'r_lnrm_1', chatp: 'r_lnsp_1', chatinp: 'r_lnrp_1', chatt: 'r_lnst_1' };
 (async () => {
   const S0 = fs.readFileSync(BASE, 'utf8'), S1 = fs.readFileSync(FILE, 'utf8');
-  const P0 = tagj(S0, 'sfxpack'), P1 = tagj(S1, 'sfxpack'), M0 = tagj(S0, 'sfx189'), M1 = tagj(S1, 'sfx189'), N = Object.values(EXP);
+  const P0 = tagj(S0, 'sfxpack'), P1 = tagj(S1, 'sfxpack'), M0 = tagj(S0, 'sfx189'), M1 = tagj(S1, 'sfx189'), N = Object.values(EXP0);
   // ---------- ก ข้อมูลในไฟล์ ----------
   const had = N.every(n => P0[n]);  // ไฟล์ฐานเป็นรุ่นที่มีเสียงแชทรอบ 222 แล้ว (รันซ้ำในรอบถัดไป) ตรวจว่าคงเดิม
   const okN = n => P1[n] && P1[n].d > 0.1 && P1[n].d < 4.6;
