@@ -17,9 +17,10 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   // ---------- ก ผัง แผนที่ และป้ายที่ดิน ----------
   let r = await A.ev(`(()=>{const W=${W0},T=W.T,t=(l,y)=>W.tileL(l,y);const rc=W.reach();return {fence:t(462,330)===T.FENCE&&t(537,330)===T.FENCE&&t(500,349)===T.FENCE&&t(480,310)===T.FENCE,open:t(470,310)===T.PLAZA&&t(528,311)===T.PLAZA,plaza:t(472,338)===T.PLAZA,isl:t(484,320)===T.FIXT&&t(501,323)===T.FIXT,
     off:t(519,316)===T.BLDG&&t(519,320)===T.COUNTER&&t(519,321)===T.PLAZA,side:t(470,307)===T.SIDE,
-    car:[W.carL(472,338),W.carL(470,307),W.carL(300,288),W.carL(470,300),W.carL(300,240),W.carL(470,288),W.carL(470,297),W.carL(401,312),W.carL(150,400),W.carL(484,320)],pocket:rc.pocket,no:rc.no,lot:window.__MW.sys.econ.lotSign()}})()`);
+    car:[W.carL(472,338),W.carL(470,307),W.carL(300,288),W.carL(470,300),W.carL(300,240),W.carL(470,288),W.carL(470,297),W.carL(401,312),W.carL(150,400),W.carL(484,320)],road:[W.roadL(472,338),W.roadL(470,307),W.roadL(300,288),W.roadL(470,300),W.roadL(300,240),W.roadL(470,288),W.roadL(470,297),W.roadL(401,312),W.roadL(150,400),W.roadL(484,320)],pocket:rc.pocket,no:rc.no,lot:window.__MW.sys.econ.lotSign()}})()`);
   T('ก1 ร้านเช่ารถเป็นลานในรั้วจริง ช่องเปิดรั้วทางรถ 2 ทาง เกาะตู้จ่ายน้ำมัน สำนักงานและเคาน์เตอร์ ทุกช่องที่เดินได้ไปถึงจากจุดมาถึง', r.fence && r.open && r.plaza && r.isl && r.off && r.side && r.pocket === 0 && r.no.length === 0, r);
-  T('ก2 รถขับได้เฉพาะถนน ทางม้าลาย ลานร้าน และทางรถข้ามทางเท้า ไม่ขึ้นทางเท้าอื่น เกาะกลาง ลานร้านกาแฟ สวน หรือเกาะตู้น้ำมัน', J(r.car) === J([true, true, true, true, true, false, false, false, false, false]), r.car);
+  // รอบ 224 (ผู้บงการสั่ง 13 ธ.ค. 2569 "ไปได้ทุกที่"): carL = ทุกพื้นกลางแจ้ง ทางเท้า ลานร้านกาแฟ และสวนจึงเป็นจริง ความหมายเดิม (ทางรถหลัก) ย้ายไปเป็น roadL ตรวจทั้งสองแบบ
+  T('ก2 รถขับได้ทุกพื้นกลางแจ้ง (รอบ 224) ยกเว้นเกาะกลางและเกาะตู้น้ำมัน ทางรถหลัก (roadL) ยังเป็นเฉพาะถนน ทางม้าลาย ลานร้าน และทางรถข้ามทางเท้า', J(r.car) === J([true, true, true, true, true, true, false, true, true, false]) && J(r.road) === J([true, true, true, true, true, false, false, false, false, false]), { car: r.car, road: r.road });
   T('ก3 ป้ายขายที่ดินหักแปลงร้านเช่ารถแล้ว เหลือ 47 ไร่ 1 งาน 64 ตารางวา', /47 ไร่ 1 งาน 64 ตารางวา/.test(r.lot), r.lot);
   await tp(A, 470, 300); await tp(B, 300, 326); await sleep(800);
   let w = await walkM(A, /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์/, 60000); let p = await pos(A);
@@ -56,7 +57,8 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   await key(A, 'ArrowUp', 200); let mx = 0; const t1 = Date.now(); let stopped = false;
   while (Date.now() - t1 < 25000) { c = await cs(); mx = Math.max(mx, c.v * 3.6); if (Date.now() - t1 > 2500 && c.v === 0) { stopped = true; break } await sleep(150) }
   y = ALL.slice(-12); c = await cs();
-  T('ค6 เหยียบคันเร่งเกียร์ 1 รถออกจากลาน ผ่านช่องเปิดรั้วและทางรถข้ามทางเท้าลงถนน ไม่เกิน 40 กิโลเมตรต่อชั่วโมง ระบบเบรกฉุกเฉินหยุดรถก่อนเกาะกลางถนนหรือก่อนรถคันอื่น', stopped && mx > 20 && mx <= 41 && c.sy < 338 && c.sy >= 300 && c.sx === 472, { mx, c });
+  // รอบ 224: ในลานจำกัด 20 ทางรถข้ามทางเท้าจำกัด 15 กิโลเมตรต่อชั่วโมง (ความเร็วตามพื้น) ช่วงถนนก่อนเกาะกลางสั้น รถจึงเร็วสุดราว 20 (เดิมเกิน 20)
+  T('ค6 เหยียบคันเร่งเกียร์ 1 รถออกจากลาน ผ่านช่องเปิดรั้วและทางรถข้ามทางเท้าลงถนน ไม่เกิน 40 กิโลเมตรต่อชั่วโมง (รอบ 224 ในลานไม่เกิน 20) ระบบเบรกฉุกเฉินหยุดรถก่อนเกาะกลางถนนหรือก่อนรถคันอื่น', stopped && mx >= 15 && mx <= 41 && c.sy < 338 && c.sy >= 300 && c.sx === 472, { mx, c });
   r = await A.ev(`(()=>{const C=${CR},W=${W0};return C.body().every(q=>{const p=W.loc(q[0],q[1]);return p&&W.carL(p[0],p[1])})})()`);
   T('ค7 ทุกช่องของตัวรถอยู่บนช่องที่รถขับได้ตลอด', r === true, r);
   // ตรวจรถคันอื่นไม่ทับตัวรถของเรา 6 วินาที
@@ -133,9 +135,11 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   y = ALL.slice(-6); c = await cs();
   const wk9 = ALL.filter(t => /เจ้าเดินลงถนน|จอดให้เจ้าข้าม|จอดรอให้เจ้า/.test(t));
   T('ฉ4 ระหว่างนั่งในรถ ระบบจราจรไม่พูดคำเตือนของคนเดินถนน', wk9.length === 0, wk9);
-  T('ฉ3 รถบรรทุกขับอัตโนมัติไปหน้าร้านกาแฟ (Shift N) ออกจากลาน เลี้ยวซ้ายลงถนนฝั่งใต้ วิ่งไปทางตะวันตกตามทิศของถนน แล้วจอดใกล้ที่หมาย ตัวรถอยู่บนถนนตลอด', goalCafe && st9.auto === 1 && ok9 && bad9 === 0 && Math.abs(c.sx - 401) <= 30 && c.sy >= 299 && c.sy <= 305 && c.h === 6, { st9, c, bad9, y });
+  const pw9 = await A.ev(`${CR}.parkWhy()`);
+  // รอบ 224: รถไปได้ทุกที่ ตัวหาเส้นทางจบที่ที่จอดที่ลงจากรถได้ใกล้ประตูร้านกาแฟ (อาจเป็นริมถนนหรือลานหน้าร้าน ไม่ใช่ถนนเสมอแบบรอบ 223) ตรวจว่าลงจากรถได้แทนตำแหน่งบนถนน
+  T('ฉ3 รถบรรทุกขับอัตโนมัติไปหน้าร้านกาแฟ (Shift N) ออกจากลาน ไปถึงแล้วจอดใกล้ที่หมาย ตัวรถอยู่บนพื้นที่รถขับได้ตลอด จอดตรงที่ลงจากรถได้ (รอบ 224)', goalCafe && st9.auto === 1 && ok9 && bad9 === 0 && Math.abs(c.sx - 401) <= 30 && Math.abs(c.sy - 312) <= 30 && pw9 === '', { st9, c, bad9, pw9, y });
   // ---------- ช ข่าว คู่มือ ตัวตรวจ ข้อความ ----------
-  r = await A.ev(`(()=>{const n=NEWS.find(x=>x.gd==='r223'),q=NEWS.find(x=>x.gd==='r223b');return {top:!!n&&!!q&&q.id===Math.max(...NEWS.map(x=>x.id))&&n.id===Math.max(...NEWS.filter(x=>x!==q).map(x=>x.id)),h:n?n.h:'',gd:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='ร้านเช่ารถและรถยนต์ รอบ 223'),go:typeof window.__GOPEN.r223,self:window.__MW.sys.car.selfT()}})()`);
+  r = await A.ev(`(()=>{const n=NEWS.find(x=>x.gd==='r223'),q=NEWS.find(x=>x.gd==='r223b');const nw=x=>/^r(22[4-9]|2[3-9]\\d)/.test(String(x.gd||'')),O=NEWS.filter(x=>!nw(x));/* รอบ 224: ข่าวรอบใหม่กว่าอยู่บน ตรวจเฉพาะข่าวรอบ 223 ลงไป และข่าวรอบใหม่ต้องอยู่เหนือ */return {top:!!n&&!!q&&q.id===Math.max(...O.map(x=>x.id))&&n.id===Math.max(...O.filter(x=>x!==q).map(x=>x.id))&&NEWS.filter(nw).every(x=>x.id>q.id),h:n?n.h:'',gd:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='ร้านเช่ารถและรถยนต์ รอบ 223'),go:typeof window.__GOPEN.r223,self:window.__MW.sys.car.selfT()}})()`);
   T('ช1 ข่าว F5 รอบ 223 อยู่บนสุด (ใต้ส่วนที่ 2 ของรอบเดียวกัน) มีคู่มือละเอียดในคู่มือของใหม่ ข้อทดสอบตัวเองผ่าน', r.top && /^รอบ 223: ร้านเช่ารถรื่นรมย์/.test(r.h) && r.gd && r.go === 'function' && r.self.length === 0, r);
   const rl = await rules(A), ck = await chk(A), er = A.errs();
   T('ช2 ตัวตรวจทั้งระบบผ่าน ไม่มีข้อผิดพลาดในคอนโซล', rl.bad.length === 0 && rl.err === 0 && ck.length === 0 && er.length === 0, { rl, ck, er: er.slice(0, 5) });

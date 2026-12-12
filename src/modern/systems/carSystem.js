@@ -13,7 +13,10 @@
    4 ห้องโดยสาร: อยู่ในรถ เสียงข้างนอก (บรรยากาศ รถคันอื่น ผู้เล่นอื่น) ผ่านตัวกรองห้องโดยสารของตัวผสมเสียง (HOOK.cabin) เบาและทึบตามความหรูของรถ เปิดกระจกแล้วกลับมาเกือบเท่าข้างนอก
    5 เช่า: ค่าเช่าเป็นวันจริง 24 ชั่วโมงตามเวลาเซิร์ฟเวอร์ ต่อสัญญาได้ คืนก่อนกำหนดไม่คืนเงิน หมดเวลาบริษัทรับรถคืนเอง เติมน้ำมันเต็มถังให้ทุกครั้ง น้ำมันหมดเครื่องดับ เติมที่ตู้จ่ายน้ำมันราคาจริง
    6 คนรอบตัวได้ยิน: เสียงเครื่อง (รหัส cr ตามด้วยเลขคันและช่วงรอบเครื่อง ระยะตามขนาดรถ) สตาร์ท ดับเครื่อง ประตู แตร กระจก และเติมน้ำมัน (ตาราง PLA9 ของ audioSystem.js)
-   ช่องเซฟ crT crE crX crY crD crF crK crN crB crQ (core/stateManager.js เซฟเดิมได้ 0 = ไม่ได้เช่า) ===== */
+   ช่องเซฟ crT crE crX crY crD crF crK crN crB crQ (core/stateManager.js เซฟเดิมได้ 0 = ไม่ได้เช่า)
+   รอบ 224 (ผู้บงการสั่ง 13 ธ.ค. 2569 00:42 และ 00:44 "ทำเหมือนเขา ไปได้ทุกที่ คนขึ้นได้ตามจำนวนเบาะนั่งของรถ" ตามเกม Life in Nature เอกสารโปรเจกต์ rules/modern-world-add-r224.md):
+     รถขับได้ทุกพื้นกลางแจ้ง (worldSystem carL) จำกัดความเร็วนอกถนนตามพื้น บอกเมื่อเปลี่ยนพื้น ชนสิ่งของและคนที่ยืนอยู่ไม่ได้ ห้ามจอดบนทางเท้า ทางม้าลาย หน้าประตู ประตูมิติ และที่ที่ขวางทางเดิน
+     ผู้เล่นคนอื่นขึ้นรถได้ตามจำนวนเบาะ (ช่อง mapchat/mwride) ล็อกประตูได้ เชิญทุกคนลงได้ เตือนน้ำมันที่ 20 10 5 ลิตร หลุดหรือรีสตาร์ตแล้วกลับที่นั่งเดิม (ช่องเซฟ crS) ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio,EC=()=>MW.sys.econ,TMs=()=>MW.sys.time,TFS=()=>MW.sys.traffic,BKS=()=>MW.sys.bike,LFS=()=>MW.sys.life;
  const DIRN=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
@@ -60,7 +63,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const HOW='เดินไปที่รถ ยืนข้างรถแล้วกด Enter เปิดประตูขึ้นรถ กด 3 สตาร์ทเครื่อง กด 1 เข้าเกียร์ 1 กดลูกศรขึ้นเหยียบคันเร่ง รถเร่งจนถึงความเร็วสูงสุดของเกียร์แล้ววิ่งคงที่ กด 1 เพิ่มเกียร์เพื่อเร็วขึ้น 2 ลดเกียร์ ลูกศรลงเบรกจนหยุด ซ้ายขวาเลี้ยว 90 องศา ตอนเร็วเกินความเร็วเลี้ยว ซ้ายขวาคือเปลี่ยนเลนทีละ 1 ช่อง Shift ซ้ายขวาเปลี่ยนเลนได้ทุกความเร็ว 4 แตร 5 เปิดปิดกระจก 6 ฟังหน้าปัด Esc ลงจากรถโดยเครื่องยังติด Enter ในรถคือดับเครื่องแล้วลง กด M เลือกที่หมายแล้วกด Shift N รถขับไปเอง';
  /* ---------- สถานะ ---------- */
  const C={has:0,t:0,on:0,eng:0,g:0,h:0,x:0,y:0,tr:[],v:0,acc:0,th:0,br:0,aeb:0,rpm:0,f:0,k:0,e:0,win:0,wp:0,wT:0,wF:0,stU:0,busyU:0,auto:0,path:null,pi:0,goal:null,w0:0,
-  rvU:0,iv:0,T:0,sT:0,svT:0,ptw:null,warn:0,lowT:0,limT:0,wrongT:0,aebT:0,expN:0,ex:0,err:0,rent:0,ret:0,fuelN:0,steps:0,aebN:0,turnN:0,laneN:0,hornN:0,doorN:0,winN:0,keyN:0,said:'',ld:0,cabS:'',rxn:0};
+  rvU:0,iv:0,T:0,sT:0,svT:0,ptw:null,warn:0,lowT:0,limT:0,wrongT:0,aebT:0,expN:0,ex:0,err:0,rent:0,ret:0,fuelN:0,steps:0,aebN:0,turnN:0,laneN:0,hornN:0,doorN:0,winN:0,keyN:0,said:'',ld:0,cabS:'',rxn:0,
+  lk:0,lkT:0,lkN:0,ej:0,ejN:0,fw:0,sk:'',skT:0,skN:0,cap:0,capN:0,crpT:0,vpT:0,pkNo:0,seatBk:0,rsN:0,aebH:0,blkS:0,sit0:0};/* รอบ 224: sit0 นั่งที่คนขับแล้วยังไม่ได้ขยับรถ (ส่งสถานะนั่งในรถทันที ผู้โดยสารขึ้นได้เลย ไม่ต้องรอ 10 วินาที) aebH เวลาที่เบรกฉุกเฉินปล่อยคันเร่ง blkS เวลาที่บอกว่าข้างหน้าติด lk ล็อกประตู ej ครั้งที่เชิญผู้โดยสารลง fw เตือนน้ำมันแล้ว sk พื้นที่บอกล่าสุด cap ความเร็วจำกัดตามพื้น seatBk กลับที่นั่งคนขับหลังโหลดเซฟ */
  const TY=()=>CT[C.t]||CT[0];
  const bad=(w,e)=>{C.err++;MW.er('car',w,e)};
  const tell=(t,f)=>{try{MW.tell(t,f)}catch(e){}};
@@ -96,11 +100,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const RN={mk:'',u:null,tk:null,subOff:0,first:0,lap1:0,rows:new Map(),cars:new Map(),cell:new Map(),pts:new Map(),mine:null,rx:0,bad:0,err:0,perm:0,lapN:0,towN:0,bT:0,pub:{last:null,t:0,h:[],off:0,n:0,ok:0,err:0,full:0,busy:0,busyT:0,lastErr:''}};
  const myId=()=>{try{const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP;return M&&M.auth&&M.auth.currentUser?M.auth.currentUser.uid:''}catch(e){return ''}};
  const plyMap=now=>{if(now-PLY.t<250)return PLY.m;PLY.t=now;const m=new Map();try{const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[],me=myId(),n0=sNow();
-   (L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;if(Number.isFinite(q.t)&&q.t<n0-15000)return;if(me&&String(q.id).split('~')[0]===me)return;if(!MW.zone(q.x,q.y))return;m.set(key9(Math.round(q.x),Math.round(q.y)),q.n||q.name||'ผู้เล่นอีกคน')}catch(e){}})}catch(e){}PLY.m=m;return m};
+   (L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;if(Number.isFinite(q.t)&&q.t<n0-15000)return;const qu=String(q.id).split('~')[0];if(me&&qu===me)return;if(PAX.L.some(r=>r.u===qu))return;{const vp=VEHP.get(qu);if(vp&&now-vp<4000)return}/* รอบ 224: ผู้โดยสารของรถเจ้าและคนที่นั่งรถคันอื่นอยู่ (รหัส crp) ไม่ใช่คนยืนขวางทาง */if(!MW.zone(q.x,q.y))return;m.set(key9(Math.round(q.x),Math.round(q.y)),q.n||q.name||'ผู้เล่นอีกคน')}catch(e){}})}catch(e){}PLY.m=m;return m};
  /* ช่องนี้ขับเข้าไปได้ไหม คืนข้อความบอกว่าติดอะไร ('' = ว่าง) dyn = ตรวจรถและคนด้วย */
  const cellWhy=(x,y,dyn)=>{if(!carOk(x,y)){const W0=Wd(),p=W0&&W0.loc(x,y);if(!p)return 'สุดเขตย่าน';const k=W0.tileL(p[0],p[1]);return 'ขอบ'+(W0.TN&&W0.TN[k]?W0.TN[k]:'ทาง')}
   if(!dyn)return '';try{const TF=TFS();const u=TF&&TF.occ?TF.occ(x,y,1):null;if(u)return u.P&&u.P.th?u.P.th:'รถคันอื่น'}catch(e){}
-  {const rc=RN.cell.get(key9(x,y));if(rc)return CT[rc.t].n+' ของ '+rc.n}/* รอบ 223 ส่วนที่ 2: รถของผู้เล่นคนอื่นที่จอดอยู่ */
+  {const rc=RN.cell.get(key9(x,y));if(rc)return CT[rc.t].n+' ของ '+rc.n}{const pn=ptMap().get(key9(x,y));if(pn)return pn}/* รอบ 224: รถไปได้ทุกที่แล้ว คนประจำจุดและสิ่งของกลางแจ้ง (ป้าย ม้านั่ง ตู้) ขับทับไม่ได้ *//* รอบ 223 ส่วนที่ 2: รถของผู้เล่นคนอื่นที่จอดอยู่ */
   const n=plyMap(Date.now()).get(key9(x,y));if(n)return 'ผู้เล่นอีกคน';return ''};
  /* ตรวจตัวรถตำแหน่งใหม่ เฉพาะช่องที่ยังไม่ใช่ตัวรถตอนนี้ (รถที่อยู่ในที่แปลกจากเซฟเก่าขยับออกได้) */
  const fitWhy=(nb)=>{const cur=new Set(body().map(c=>key9(c[0],c[1])));for(const c of nb){if(cur.has(key9(c[0],c[1])))continue;const w=cellWhy(c[0],c[1],1);if(w)return w}return ''};
@@ -109,6 +113,32 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const doorCell=()=>doorOf(C.x,C.y,C.h,TY(),body());
  const dist=()=>{if(!C.has)return 1e9;let d=1e9;body().forEach(c=>{d=Math.min(d,Math.max(Math.abs(S.x-c[0]),Math.abs(S.y-c[1])))});return d};
  const dirTxt=(x,y)=>{try{const W0=Wd(),d=Math.max(Math.abs(x-S.x),Math.abs(y-S.y));return d<1?'ตรงนี้':((W0&&W0.dirTo?W0.dirTo(x-S.x,y-S.y):'')+' ห่าง '+d+' ก้าว')}catch(e){return ''}};
+ /* ---------- รอบ 224: พื้นที่รถอยู่และความเร็วตามพื้น (ผู้บงการสั่ง 13 ธ.ค. 2569 รถไปได้ทุกที่แบบเกม Life in Nature) ----------
+    ถนนและทางม้าลายใช้ความเร็วตามเกียร์และกฎหมายเดิม ลานคอนกรีต 20 ทางเท้าและทางเดินในสวน 15 (ทางของคนเดิน) สนามหญ้าและลานกรวด 30 (พื้นขรุขระ ล้อยึดน้อย) กิโลเมตรต่อชั่วโมง
+    ล้อข้างใดข้างหนึ่งอยู่บนพื้นช้า ทั้งคันใช้ความเร็วของพื้นนั้น (ช่องตัวรถทุกช่องและแถวข้างหน้า 1 แถว) */
+ const SURF={road:['ถนน',0],yard:['ลานคอนกรีต',20],side:['ทางเท้า',15],path:['ทางเดินในสวน',15],grass:['สนามหญ้า',30],gravel:['ลานกรวด',30]};
+ const surfK=(x,y)=>{try{const W0=Wd(),p=W0&&W0.loc(x,y);if(!p)return '';const T9=W0.T,k=W0.tileL(p[0],p[1]);return k===T9.ROAD||k===T9.CROSS?'road':k===T9.PLAZA?'yard':k===T9.SIDE?'side':k===T9.PATH?'path':k===T9.GRASS?'grass':k===T9.GRAVEL?'gravel':''}catch(e){return ''}};
+ const capOf=cs=>{let v=0;for(const c of cs){const q=SURF[surfK(c[0],c[1])];if(q&&q[1]>0&&(!v||q[1]<v))v=q[1]}return v};
+ const capNow=()=>{try{const T=TY(),cs=body().slice();if(C.g>=0)for(let j=0;j<T.W;j++)cs.push([C.x+DXF[C.h]*(T.fr+1)-RX9(C.h)*j,C.y+DYF[C.h]*(T.fr+1)-RY9(C.h)*j]);return capOf(cs)}catch(e){return 0}};
+ const surfTick=now=>{try{const k=surfK(C.x,C.y);if(!k)return;if(!C.sk){C.sk=k;return}if(k===C.sk||now-C.skT<2500)return;C.sk=k;C.skT=now;C.skN++;const q=SURF[k];
+   tell(k==='road'?'รถลงถนนแล้ว':'รถขึ้น'+q[0]+' ความเร็วจำกัด '+q[1]+' กิโลเมตรต่อชั่วโมง'+(k==='side'||k==='path'?' เป็นทางของคนเดิน ระวังคน':k==='yard'?'':' พื้นขรุขระ'),1)}catch(e){bad('บอกพื้นที่รถอยู่',e)}};
+ /* คนประจำจุดและสิ่งของที่กด Enter ได้ (จุดในแผนที่ที่มีชนิด) ที่อยู่นอกผิวถนน รถขับทับไม่ได้ ไม่นับจุดของรถ (crv) และจุดบนผิวถนนกับทางม้าลาย (รอบ 223 รถบนถนนวิ่งได้ตามเดิม) */
+ const PTM={t:0,m:new Map()};
+ const ptMap=()=>{const now=Date.now();if(now-PTM.t<1000)return PTM.m;PTM.t=now;const m=new Map();try{const W0=Wd(),T9=W0&&W0.T;if(W0&&Array.isArray(W))for(const w of W){if(!w||!w.mw||!w.npc||w.crv||w.z!=='mw1'||!Number.isFinite(w.x)||!Number.isFinite(w.y))continue;const p=W0.loc(w.x,w.y);if(!p)continue;const k=W0.tileL(p[0],p[1]);if(!W0.CARK||!W0.CARK[k]||k===T9.ROAD||k===T9.CROSS)continue;m.set(key9(w.x,w.y),String(w.n||'สิ่งของ').replace(/ \(.*$/,''))}}catch(e){}PTM.m=m;return m};
+ /* กฎที่จอด (ลงจากรถเอง): ห้ามจอดบนทางเท้าและทางม้าลาย (ผิดกฎหมายจราจรไทย ขวางคนเดิน) ห้ามจอดห่างประตูมิติหรือจุดมาถึงไม่เกิน 4 ก้าว (แบบเกม Life in Nature ที่ลงจากรถใกล้จุดเดินทางไม่ได้)
+    ห้ามจอดห่างประตูอาคาร ประตูกระจก ประตูรั้ว หรือจุดที่กด Enter ได้ไม่เกิน 2 ก้าว (ไม่นับตู้จ่ายน้ำมัน) และห้ามจอดที่ที่ตัวรถตัดทางเดินจนคนผ่านไม่ได้ (ตรวจช่องรอบตัวรถว่ายังเดินถึงกันได้)
+    ลงจากรถเพราะระบบ (หมดสติ ออกจากโลก หมดสัญญา) ไม่ตรวจ รถลากดูแลตามเดิม */
+ const cutsPath=b=>{try{const W0=Wd(),bs=new Set(b.map(c=>key9(c[0],c[1])));let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b.forEach(c=>{x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])});const M=4;
+   const free=(x,y)=>{if(x<x0-M||x>x1+M||y<y0-M||y>y1+M)return false;const k9=key9(x,y);if(bs.has(k9)||RN.cell.has(k9))return false;const p=W0.loc(x,y);return !!p&&!!W0.WK[W0.tileL(p[0],p[1])]};
+   const ring=[];b.forEach(c=>{for(let d=0;d<8;d++){const x=c[0]+DXF[d],y=c[1]+DYF[d];if(free(x,y))ring.push(key9(x,y))}});if(!ring.length)return false;
+   const seen=new Set([ring[0]]),q=[ring[0]];while(q.length){const a=q.pop().split(','),x=+a[0],y=+a[1];for(let d=0;d<8;d+=2){const nx=x+DXF[d],ny=y+DYF[d],nk=key9(nx,ny);if(!seen.has(nk)&&free(nx,ny)){seen.add(nk);q.push(nk)}}}
+   return ring.some(k=>!seen.has(k))}catch(e){return false}};
+ const parkWhy=()=>{try{if(!C.has)return '';const W0=Wd(),T9=W0.T,b=body();
+   for(const c of b){const p=W0.loc(c[0],c[1]);if(!p)continue;const k=W0.tileL(p[0],p[1]);if(k===T9.SIDE)return 'จอดบนทางเท้าไม่ได้ ผิดกฎหมายจราจรและขวางคนเดิน ขับลงถนนหรือเข้าลานก่อนจึงลงจากรถได้';if(k===T9.CROSS)return 'จอดบนทางม้าลายไม่ได้ ผิดกฎหมายจราจร ขับเลยไปก่อนจึงลงจากรถได้'}
+   for(const q of [W0.PORTAL,W0.ARR]){if(!Array.isArray(q))continue;const qx=W0.X0+q[0],qy=W0.Y0+q[1];if(b.some(c=>Math.max(Math.abs(c[0]-qx),Math.abs(c[1]-qy))<=4))return 'จอดใกล้ประตูมิติและจุดมาถึงไม่ได้ คนที่ข้ามมาจะชนรถ ขับห่างออกไปอีกนิดก่อนจึงลงจากรถได้'}
+   for(const c of b){const p=W0.loc(c[0],c[1]);if(!p)continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const k=W0.tileL(p[0]+dx,p[1]+dy);if(k===T9.DOOR||k===T9.SDOOR||k===T9.GATE)return 'จอดขวางประตูไม่ได้ ขับห่างออกไปอีกนิดก่อนจึงลงจากรถได้'}}
+   if(Array.isArray(W))for(const w of W){if(!w||!w.mw||!w.npc||w.crv||w.npc==='mwrcf'||w.z!=='mw1'||!Number.isFinite(w.x)||!Number.isFinite(w.y))continue;if(b.some(c=>Math.max(Math.abs(c[0]-w.x),Math.abs(c[1]-w.y))<=2))return 'จอดขวาง'+String(w.n||'จุดบริการ').replace(/ \(.*$/,'')+'ไม่ได้ ขับห่างออกไปอีกนิดก่อนจึงลงจากรถได้'}
+   if(cutsPath(b))return 'จอดตรงนี้แล้วตัวรถจะขวางทางเดินจนคนผ่านไม่ได้ ขับไปจอดที่กว้างกว่านี้';return ''}catch(e){bad('ตรวจที่จอด',e);return ''}};
  const inLot=()=>{try{const W0=Wd(),R=W0.RC.plot;return body().every(c=>{const p=W0.loc(c[0],c[1]);return !!p&&p[0]>=R[0]&&p[0]<=R[2]&&p[1]>=R[1]&&p[1]<=R[3]})}catch(e){return false}};
  /* ---------- จุดของรถในแผนที่ (เมนู M และ Tab หารถเจอ กด Enter ข้างรถขึ้นรถ) ---------- */
  const ptName=()=>'รถเช่าของเจ้า '+TY().n+' (ยืนข้างรถแล้วกด Enter ขึ้นรถ)';
@@ -132,11 +162,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const stepIx=(dx,dy)=>{for(let d=0;d<8;d++)if(DXF[d]===dx&&DYF[d]===dy)return d;return -1};
  const encCore=(t,s,eS,x,y,h,tr,T)=>{const hd='c1|'+t+'|'+s+'|'+eS+'|';if(s===2)return hd+'|||';const need=T.L-T.fr,q=trail(T,[[x,y,h]].concat((tr||[]).slice(1)));let w='';
    for(let i=1;i<need&&i<q.length;i++){const d=stepIx(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);if(d<0||[0,2,4,6].indexOf(q[i][2])<0){w='';break}w+=d+''+q[i][2]}return hd+x+'|'+y+'|'+h+'|'+w};
- const enc=()=>{if(!C.has||!CT[C.t])return '';const s=!C.on?0:(C.stopT&&Date.now()-C.stopT>=10000&&C.v<=.05&&!C.th&&!C.auto)?1:2;return encCore(C.t,s,Math.max(0,Math.floor((+C.e||0)/1000)),C.x,C.y,C.h,C.tr,TY())};
+ const enc=()=>{if(!C.has||!CT[C.t])return '';const s=!C.on?0:(C.v<=.05&&!C.th&&!C.auto&&(C.sit0||(C.stopT&&Date.now()-C.stopT>=10000)))?1:2;/* รอบ 224: เพิ่งขึ้นนั่งยังไม่ขยับ = นั่งในรถทันที */return encCore(C.t,s,Math.max(0,Math.floor((+C.e||0)/1000)),C.x,C.y,C.h,C.tr,TY())};
  const RE9=/^c1\|([0-5])\|([012])\|(\d{1,11})\|(\d{0,6})\|(\d{0,6})\|([0246]?)\|((?:[0-7][0246]){0,12})$/;
  const dec=(u,v,now)=>{try{if(!v||typeof v!=='object'||typeof v.m!=='string'||typeof v.n!=='string'||typeof v.t!=='number'||!Number.isFinite(v.t))return null;const m=RE9.exec(v.m);if(!m)return null;
    const t=+m[1],s=+m[2],e=+m[3]*1000,T=CT[t];if(!T||!(e>now)||e>now+(MAXD+2)*DAY||v.t>now+120000)return null;/* หมดสัญญาแล้ว หรือเวลาเกินจริง ไม่นับ */
-   const n=String(v.n).replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน',o={u,n,t,s,e,rt:v.t,x:0,y:0,h:0,tr:[],cells:[],door:null};if(s===2)return m[4]===''&&m[5]===''&&m[6]===''&&m[7]===''?o:null;
+   const n=String(v.n).replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน',o={u,n,t,s,e,rt:v.t,x:0,y:0,h:0,tr:[],cells:[],door:null,lk:0,ej:0};
+   {const q=typeof v.tt==='string'?TTRE.exec(v.tt):null;if(q){o.lk=+q[1];o.ej=+q[2]}}/* รอบ 224: ช่อง tt ล็อกประตูและครั้งที่เชิญผู้โดยสารลง ไม่มีช่องนี้ (เครื่องรุ่นเก่า) = ไม่ล็อก ครั้งที่ 0 */if(s===2)return m[4]===''&&m[5]===''&&m[6]===''&&m[7]===''?o:null;
    if(m[4]===''||m[5]===''||m[6]==='')return null;const x=+m[4],y=+m[5],h=+m[6];if(!Wl(x,y))return null;
    const tr=[[x,y,h]],q=m[7];for(let i=0;i<q.length;i+=2){const d=+q[i],p=tr[tr.length-1];tr.push([p[0]+DXF[d],p[1]+DYF[d],+q[i+1]])}
    const cs=bodyOf(x,y,h,tr,T);if(!cs.length||!cs.every(c=>carOk(c[0],c[1])))return null;/* ตัวรถต้องอยู่บนทางรถทุกช่อง ข้อมูลเสียหรือจงใจขวางทางเท้า ไม่นับ */
@@ -146,7 +177,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ptsSync=()=>{let f=0;try{const keep=new Set();if(MW.inMw)RN.cars.forEach((o,u)=>{const p=o.s===2?[o.x,o.y]:(o.door||[o.x,o.y]),nm=remName(o);let w=RN.pts.get(u);
      if(!w){w={z:'mw1',n:nm,x:p[0],y:p[1],mw:1,npc:'mwrco',fk:1,obj:1,crv:1,rco:u};RN.pts.set(u,w);f++}if(w.x!==p[0]||w.y!==p[1]||w.n!==nm){w.x=p[0];w.y=p[1];w.n=nm;f++}keep.add(u);if(W.indexOf(w)<0){W.push(w);f++}});
    RN.pts.forEach((w,u)=>{if(keep.has(u))return;const i=W.indexOf(w);if(i>=0){W.splice(i,1);f++}RN.pts.delete(u)})}catch(e){bad('จุดรถของผู้เล่นคนอื่น',e)}maskSync();return f};
- const remBuild=()=>{try{const now=sNow(),lv=liveMap(),me=myId(),cars=new Map(),cell=new Map(),L=[];
+ const remBuild=()=>{try{const now=sNow(),lv=liveAll(),me=myId(),cars=new Map(),cell=new Map(),L=[];/* รอบ 224: ตำแหน่งคนขับรถที่กำลังวิ่งใช้รายการออนไลน์ 75 วินาที (คนที่จอดนิ่งส่งตำแหน่งทุก 15 วินาที เดิมตัดที่ 15 วินาทีรถหายแวบ ผู้โดยสารหลุดจากรถ) */
    RN.rows.forEach((v,u)=>{if(u===me)return;const o=dec(u,v,now);if(o)L.push(o)});L.sort((a,b)=>b.rt-a.rt);
    for(const o of L){if(cars.size>=RMAX)break;if(o.s===2){const p=lv.get(o.u);if(!p)continue;o.x=p[0];o.y=p[1];cars.set(o.u,o);continue}/* กำลังขับ เห็นตามตำแหน่งคนขับ คนขับออฟไลน์ไม่เห็น */
     if(now-o.rt>STALE)continue;if(o.cells.some(c=>cell.has(key9(c[0],c[1]))))continue;/* ทับคันที่เขียนทีหลัง ข้อมูลเก่า ไม่นับ */
@@ -156,18 +187,19 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const subOff=()=>{const u=RN.u;RN.u=null;RN.tk=null;RN.mine=null;RN.first=0;RN.lap1=0;RN.rows=new Map();try{if(typeof u==='function')u()}catch(e){}return remClear()};
  const subOn=()=>{try{if(RN.u||!MW.inMw||Date.now()<RN.subOff)return false;const M=net();if(!M||typeof M.rt.onValue!=='function')return false;RN.mine=null;RN.first=0;
    const tk={};RN.tk=tk;/* ตัวฟังเก่าที่ยกเลิกแล้วแต่ยังส่งข้อมูลมา ไม่นับ (ข้อมูลในเครื่องอาจส่งมาทันทีก่อนได้ตัวยกเลิก) */
-   const un=M.rt.onValue(M.rt.ref(M.rdb,'mapchat/mwcar'),sn=>{try{if(RN.tk!==tk)return;RN.rx++;const v=sn&&typeof sn.val==='function'?sn.val():null,me=myId(),rows=new Map();let mine='';
-     if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).slice(0,400).forEach(k=>{if(!u9(k))return;const r=v[k];if(k===me){mine=r&&typeof r.m==='string'?r.m:'';return}if(r&&typeof r==='object')rows.set(k,r)});
-     RN.rows=rows;if(!RN.pub.busy)RN.mine=mine;remBuild();if(!RN.first){RN.first=1;RN.lap1=1}}catch(e){RN.err++;bad('รับรถของผู้เล่นคนอื่น',e)}},
+   const un=M.rt.onValue(M.rt.ref(M.rdb,'mapchat/mwcar'),sn=>{try{if(RN.tk!==tk)return;RN.rx++;const v=sn&&typeof sn.val==='function'?sn.val():null,me=myId(),rows=new Map();let mine='',mtt='';
+     if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).slice(0,400).forEach(k=>{if(!u9(k))return;const r=v[k];if(k===me){mine=r&&typeof r.m==='string'?r.m:'';mtt=r&&typeof r.tt==='string'?r.tt:'';return}if(r&&typeof r==='object')rows.set(k,r)});
+     RN.rows=rows;if(!RN.pub.busy){RN.mine=mine;RN.mineTT=mtt}remBuild();if(!RN.first){RN.first=1;RN.lap1=1}}catch(e){RN.err++;bad('รับรถของผู้เล่นคนอื่น',e)}},
     e=>{if(RN.tk!==tk)return;RN.perm++;RN.subOff=Date.now()+600000;const u=RN.u;RN.u=null;RN.tk=null;RN.mine=null;RN.rows=new Map();remClear();try{if(typeof u==='function')u()}catch(x){}});
    if(RN.tk!==tk){try{if(typeof un==='function')un()}catch(e){}return false}/* ถูกปฏิเสธทันทีระหว่างสมัคร */RN.u=typeof un==='function'?un:null;if(!RN.u)RN.tk=null;return !!RN.u}catch(e){RN.u=null;bad('ฟังรถของผู้เล่นคนอื่น',e);return false}};
  const pubTick=now=>{const P=RN.pub;try{if(P.busy&&now-P.busyT>15000)P.busy=0;if(!C.ld||P.busy||now<P.off)return 0;const M=net();if(!M)return 0;const u=myId();if(!u9(u))return 0;
    if(MW.inMw&&RN.u&&(!RN.first||RN.lap1))return 0;/* เพิ่งกลับเข้าโลก รอดูก่อนว่าที่จอดเดิมมีรถคันอื่นไหม ย้ายแล้วจึงส่ง ไม่ให้อีกเครื่องเห็นรถทับกันแล้วย้ายรถของตัวเองด้วย */
    const want=enc(),have=RN.u?RN.mine:P.last;if(have===null&&!want)return 0;/* ไม่รู้ว่ามีแถวเก่าไหม และไม่มีรถ ไม่ต้องลบ */
-   if(want===have&&!(want&&now-P.t>=HB))return 0;if(now-P.t<GAP)return 0;P.h=P.h.filter(t=>now-t<600000);if(P.h.length>=BUD){P.full++;return 0}
+   const wtt=want?ttEnc():'',htt=RN.u?RN.mineTT:P.lastTT;/* รอบ 224: ช่อง tt (ล็อกประตู เชิญลง) เปลี่ยนก็ต้องเขียน */
+   if(want===have&&(!want||wtt===htt)&&!(want&&now-P.t>=HB))return 0;if(now-P.t<GAP)return 0;P.h=P.h.filter(t=>now-t<600000);if(P.h.length>=BUD){P.full++;return 0}
    P.t=now;P.h.push(now);P.busy=1;P.busyT=now;P.n++;const rf=M.rt.ref(M.rdb,'mapchat/mwcar/'+u);
-   const pr=want?M.rt.set(rf,{n:nm9(),m:want,t:M.rt.serverTimestamp()}):M.rt.remove(rf);P.last=want;if(RN.u)RN.mine=want;
-   TOx(pr,8000).then(()=>{P.busy=0;P.ok++},e=>{P.busy=0;P.err++;P.last=null;if(RN.u)RN.mine=null;const m=String(e&&e.message||e);P.lastErr=m.slice(0,120);if(/permission/i.test(m))P.off=Date.now()+600000});return 1}
+   const pr=want?M.rt.set(rf,{n:nm9(),m:want,tt:wtt,t:M.rt.serverTimestamp()}):M.rt.remove(rf);P.last=want;P.lastTT=wtt;if(RN.u){RN.mine=want;RN.mineTT=wtt}
+   TOx(pr,8000).then(()=>{P.busy=0;P.ok++},e=>{P.busy=0;P.err++;P.last=null;P.lastTT=null;if(RN.u){RN.mine=null;RN.mineTT=null}const m=String(e&&e.message||e);P.lastErr=m.slice(0,120);if(/permission/i.test(m))P.off=Date.now()+600000});return 1}
   catch(e){P.busy=0;bad('ส่งตำแหน่งรถ',e);return 0}};
  const lotHas=cs=>{try{const W0=Wd(),R=W0.RC.plot;return cs.length>0&&cs.every(c=>{const p=W0.loc(c[0],c[1]);return !!p&&p[0]>=R[0]&&p[0]<=R[2]&&p[1]>=R[1]&&p[1]<=R[3]})}catch(e){return false}};
  /* ช่องรับรถที่ว่าง 10 ช่อง ช่องแรกที่ทุกช่องของตัวรถว่าง (ไม่ทับรถของเจ้าเอง รถคันอื่น คน) */
@@ -182,7 +214,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* เวลาเริ่มจอดนอกลาน: ลงจากรถทางไหนก็ตาม (ลงเอง ออกจากโลก หมดสติ ตัวซ่อม) จอดในลาน = 0 */
  const pkSet=()=>{if(!C.has||C.on)return;if(lotHas(body()))C.pkT=0;else if(!(C.pkT>0))C.pkT=Math.round(sNow())};
  /* เวลาจอดนอกลาน: เตือนตอน 15 นาที ลากตอน 20 นาที (เจ้าออฟไลน์ ลากตอนกลับมา) */
- const towTick=()=>{try{if(!C.has||C.on||!C.ld)return 0;const s0=sNow(),inL=lotHas(body());if(inL){if(C.pkT){C.pkT=0;C.twW=0;svPut(1)}return 0}
+ const towTick=()=>{try{if(!C.has||C.on||!C.ld||PAX.L.length)return 0;/* รอบ 224: มีคนนั่งอยู่ในรถ รถลากไม่ลาก */const s0=sNow(),inL=lotHas(body());if(inL){if(C.pkT){C.pkT=0;C.twW=0;svPut(1)}return 0}
    if(!(C.pkT>0)){C.pkT=Math.round(s0);svPut(1);return 0}const age=s0-C.pkT;
    if(age>=TOW)return relocate('จอดนอกลานร้านเกิน 20 นาที',1)?1:0;
    if(age>=TOW-5*60000&&!C.twW){C.twW=1;if(MW.inMw)tell(TY().n+'ของเจ้าจอดนอกลานร้านเช่ารถมา 15 นาทีแล้ว อีก 5 นาทีรถลากจะนำกลับไปจอดที่ลานร้าน ถ้ายังใช้อยู่ให้ขึ้นรถ หรือขับกลับไปจอดในลาน',1)}return 0}catch(e){bad('รถลาก',e);return 0}};
@@ -192,7 +224,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const maskSync=()=>{try{const W9=Wd();if(!W9||typeof W9.carMask!=='function')return 0;const ks=[];if(C.has&&!C.on&&MW.inMw)body().forEach(c=>ks.push(key9(c[0],c[1])));if(MW.inMw)RN.cell.forEach((o,k)=>ks.push(k));
    const sig=ks.join(';');if(sig===RN.mk)return 0;RN.mk=sig;W9.carMask(ks.map(k=>{const a=k.split(',');return W9.loc(+a[0],+a[1])}).filter(Boolean));return 1}catch(e){bad('ช่องรถจอดของตัวหาเส้นทาง',e);return 0}};
  const remInfo=w=>{try{const o=w&&RN.cars.get(w.rco);if(!o){tell('รถคันนี้ออกไปแล้ว',1);return false}const T=CT[o.t];
-   tell(remName(o)+' ขนาดยาว '+T.L+' ก้าว กว้าง '+T.W+' ก้าว'+(o.s===2?' ':' ตัวรถกินที่ เดินชนได้ เดินอ้อมไป ')+'รถของผู้เล่นคนอื่น ขึ้นได้เฉพาะเจ้าของ เช่ารถของเจ้าเองได้ที่ร้านเช่ารถรื่นรมย์',1);return true}catch(e){bad('ดูรถของผู้เล่นคนอื่น',e);return false}};
+   tell(remName(o)+' ขนาดยาว '+T.L+' ก้าว กว้าง '+T.W+' ก้าว'+(o.s===2?' ':' ตัวรถกินที่ เดินชนได้ เดินอ้อมไป ')+'รถของผู้เล่นคนอื่น ขึ้นเป็นผู้โดยสารได้เมื่อเจ้าของนั่งในรถและไม่ล็อกประตู เช่ารถของเจ้าเองได้ที่ร้านเช่ารถรื่นรมย์',1);return true}catch(e){bad('ดูรถของผู้เล่นคนอื่น',e);return false}};
  /* เมนู M: หมวดรถยนต์ในย่าน (รถของเจ้าและรถของผู้เล่นคนอื่น) อยู่บนสุดของเมนูแผนที่ ฟังก์ชัน A.map ของเกมถาม MW.mapCats */
  const carsList=()=>{const L=[];try{if(C.has){if(C.on)L.push({t:'รถเช่าของเจ้า '+TY().n+' เจ้านั่งอยู่ในรถ'});else{const dc=doorCell()||[C.x,C.y];L.push({t:'รถเช่าของเจ้า '+TY().n+' จอดอยู่'+dirTxt(dc[0],dc[1]),w:C.ptw&&W.indexOf(C.ptw)>=0?C.ptw:null})}}
    const R9=[];RN.cars.forEach(o=>{const w=RN.pts.get(o.u);if(w&&W.indexOf(w)>=0)R9.push([Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y)),o,w])});R9.sort((a,b)=>a[0]-b[0]);
@@ -203,7 +235,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      if(!x.w||!Number.isFinite(x.w.x)||W.indexOf(x.w)<0){tell(x.t,1);return}goal=x.w;mode='play';tell('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด',1);walk=true}})}catch(e){bad('หมวดรถยนต์',e)}};
  const mapCats=()=>{try{if(!MW.inMw||indoor())return [];const n=(C.has?1:0)+RN.cars.size;return [{t:'หมวดรถยนต์ในย่าน '+(n?'มีรถ '+n+' คัน':'ตอนนี้ไม่มีรถ')+' กด Enter ดูรายการรถ',open:openCars}]}catch(e){return []}};
  /* ---------- ห้องโดยสาร: ตัวกรองเสียงข้างนอกของตัวผสมเสียง ---------- */
- const cabWant=()=>{if(!C.on||!MW.inMw)return null;const T=TY(),o=Math.max(0,Math.min(1,C.wp));return{g:T.cab[0]+(1-T.cab[0])*o*.9,lp:o>=.98?0:Math.round(T.cab[1]+(14000-T.cab[1])*o*o)}};
+ const cabWant=()=>{if(!MW.inMw)return null;let T=null,o=0;if(C.on){T=TY();o=C.wp}else if(RD.on&&CT[RD.t]){T=CT[RD.t];o=RD.wp}else return null;o=Math.max(0,Math.min(1,+o||0));/* รอบ 224: ผู้โดยสารใช้ห้องโดยสารของรถที่นั่ง กระจกฝั่งตัวเอง */return{g:T.cab[0]+(1-T.cab[0])*o*.9,lp:o>=.98?0:Math.round(T.cab[1]+(14000-T.cab[1])*o*o)}};
  const cabSet=q=>{try{if(typeof HOOK==='undefined'||typeof HOOK.cabin!=='function')return;const w=cabWant(),s=w?w.g.toFixed(2)+'/'+w.lp:'off';if(s===C.cabS&&!q)return;C.cabS=s;HOOK.cabin(!!w,w?w.lp:0,w?w.g:1,.25)}catch(e){bad('ห้องโดยสาร',e)}};
  const cabOk=()=>{try{if(typeof HOOK==='undefined'||typeof HOOK.cabinState!=='function')return true;const st=HOOK.cabinState(),w=cabWant();return w?!!st.on:!st.on}catch(e){return true}};
  /* ---------- เสียงเครื่อง: เสียงเดียว ระดับเสียงตามรอบเครื่อง (กฎ 31.68) ---------- */
@@ -228,7 +260,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rxAll=()=>{Array.from(RV.keys()).forEach(o=>rxStop(o,1))};
  const rxPos=(r,o)=>{const x=o&&Number.isFinite(o.x)?o.x:r.x,y=o&&Number.isFinite(o.y)?o.y:r.y;const p=typeof HOOK!=='undefined'&&HOOK.spAt?HOOK.spAt(x,y,r.T?r.T.rx:45):null;return p&&p.g>.02?p:null};
  const rxSet=(r,o,tc)=>{const p=rxPos(r,o);if(!p)return false;const t=r.c.currentTime;r.g.gain.setTargetAtTime(Math.min(1,r.T.g[1]*p.g*.9),t,tc||.2);if(r.pn)r.pn.pan.setTargetAtTime(Math.max(-.9,Math.min(.9,p.pan||0)),t,.2);return true};
- const rxEng=(o,cd,x,y)=>{try{if(!o||typeof o!=='object'||!MW.inMw)return false;RX.rx++;if(cd==='crx'){rxStop(o);return true}
+ const rxEng=(o,cd,x,y)=>{try{if(!o||typeof o!=='object'||!MW.inMw)return false;RX.rx++;o.vehT=Date.now();/* รอบ 224: เขานั่งรถอยู่ ตัวเล่นเสียงเท้าผู้เล่นอื่นของเกมหลักไม่เล่นเสียงเท้าให้เขา */
+   const ou=typeof o.id==='string'?o.id.split('~')[0]:'';if(cd==='crp'){if(u9(ou))VEHP.set(ou,Date.now());return true}/* รอบ 224: รหัสผู้โดยสาร */
+   if(RD.on&&ou&&ou===RD.o){rxStop(o,1);pvCode(cd);return true}/* รอบ 224: เครื่องของรถที่เรานั่งอยู่ ได้ยินจากในห้องโดยสาร ไม่ใช่จากข้างนอก */if(cd==='crx'){rxStop(o);return true}
    const m=/^cr([0-5])([0-9])$/.exec(cd);if(!m)return false;const T=CT[+m[1]];if(!T||indoor()){rxStop(o,1);return false}
    let r=RV.get(o);if(r&&r.n!==T.f[1]){rxStop(o,1);r=null}if(r){r.x=x;r.y=y}
    if(!rxPos(r||{x,y,T},null)){if(r)rxStop(o);return false}
@@ -242,29 +276,34 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const svPut=(force,big)=>{try{const ST=STM();if(!ST||!ST.has())return false;const now=Date.now();if(!force&&now-C.svT<2000)return false;C.svT=now;
    const fx=Math.round(Math.max(0,Math.min(TY().tank,C.f))*10),k=Math.round(Math.max(0,C.k));
    const pk=C.has&&!C.on&&Number.isFinite(C.pkT)&&C.pkT>0?Math.round(C.pkT):0;
-   return !!ST.tx(d=>{if(C.has){d.crT=C.t+1;d.crE=Math.round(C.e);d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=fx;d.crK=Math.min(1e12,k);d.crP=pk}else{d.crT=0;d.crE=0;d.crX=0;d.crY=0;d.crD=0;d.crF=0;d.crK=0;d.crP=0}},!!big)}catch(e){bad('บันทึกรถ',e);return false}};
+   return !!ST.tx(d=>{if(C.has){d.crT=C.t+1;d.crE=Math.round(C.e);d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=fx;d.crK=Math.min(1e12,k);d.crP=pk;d.crS=C.on?1:0}else{d.crT=0;d.crE=0;d.crX=0;d.crY=0;d.crD=0;d.crF=0;d.crK=0;d.crP=0;d.crS=0}},!!big)}catch(e){bad('บันทึกรถ',e);return false}};
  const svLoad=()=>{try{const ST=STM();if(!ST||!ST.has())return false;C.ld=1;/* รอบ 223 ส่วนที่ 2: อ่านเซฟรถแล้ว ตัวส่งตำแหน่งรถเริ่มทำงาน */const t=ST.get('crT')|0;if(!t){if(C.has&&!C.on)drop();return false}
    const e=+ST.get('crE')||0,x=ST.get('crX')|0,y=ST.get('crY')|0,h=ST.get('crD')|0;if(!CT[t-1])return false;
    if(e<=sNow()){C.t=t-1;expire(1);return false}
    if(C.has&&C.t===t-1)return true;C.has=1;C.t=t-1;C.e=e;C.x=x;C.y=y;C.h=[0,2,4,6].indexOf(h)>=0?h:0;C.tr=[[x,y,C.h]];C.pkT=Math.max(0,+ST.get('crP')||0);C.f=Math.min(TY().tank,(ST.get('crF')|0)/10);C.k=ST.get('crK')|0;C.on=0;C.eng=0;C.g=0;C.v=0;C.warn=0;
    if(!Wl(x,y)){const b=freeBay(TY(),1)||(()=>{const W0=Wd(),R=W0.RC;return [W0.X0+R.bay[0],W0.Y0+R.bay[1]]})();C.x=b[0];C.y=b[1];C.h=0;C.tr=[[C.x,C.y,0]];C.pkT=0}
-   if(!C.pkT&&!lotHas(body()))C.pkT=Math.round(sNow());/* เซฟก่อนรอบ 223 ส่วนที่ 2 ไม่มีเวลาจอด เริ่มนับตอนนี้ */wantAll(C.t);ptSync();return true}catch(e){bad('อ่านเซฟรถ',e);return false}};
+   if(!C.pkT&&!lotHas(body()))C.pkT=Math.round(sNow());/* เซฟก่อนรอบ 223 ส่วนที่ 2 ไม่มีเวลาจอด เริ่มนับตอนนี้ */
+   if((ST.get('crS')|0)===1&&Math.max(Math.abs(S.x-C.x),Math.abs(S.y-C.y))<=2)C.seatBk=Date.now();/* รอบ 224: ตอนเซฟนั่งที่นั่งคนขับอยู่ หลุดหรือรีสตาร์ตแล้วกลับที่นั่งเดิม (ทำในรอบ tick ตอนพร้อม) */wantAll(C.t);ptSync();return true}catch(e){bad('อ่านเซฟรถ',e);return false}};
  /* ---------- ขึ้นลงรถ ---------- */
  const lock=ms=>{C.busyU=Date.now()+ms};
  const busy=()=>Date.now()<C.busyU;
- const otherOn=()=>{try{const b=BKS();if(b&&b.on&&b.on())return 'เจ้ากำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'เจ้านั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
+ const otherOn=()=>{try{if(RD.on)return 'เจ้านั่งรถของคนอื่นอยู่ ลงจากรถก่อน กด Esc';/* รอบ 224 */const b=BKS();if(b&&b.on&&b.on())return 'เจ้ากำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'เจ้านั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
  const mount=()=>{try{if(!C.has){tell('เจ้ายังไม่ได้เช่ารถ ไปที่เคาน์เตอร์ร้านเช่ารถรื่นรมย์ กด M เลือกเคาน์เตอร์ร้านเช่ารถ',1);return false}if(C.on||busy())return false;
    if(indoor()){tell('อยู่ในอาคาร ออกไปข้างนอกก่อน',1);return false}const ob=otherOn();if(ob){tell(ob,1);return false}
    const d=dist();if(d>2){const dc=doorCell()||[C.x,C.y];tell('รถของเจ้าอยู่'+dirTxt(dc[0],dc[1])+' เดินไปให้ถึงข้างรถก่อน หรือกด M เลือก หมวดรถยนต์ในย่าน แล้วเลือก รถเช่าของเจ้า',1);return false}
    lock(900);C.doorN++;snd('r_lncdo_1',.6);mp('mwrcdo');wantAll(C.t);
-   setTimeout(()=>{try{if(!C.has||C.on)return;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();walk=false;C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();ptSync();cabSet(1);pl('r_lncdc_1',.6);mp('mwrcdc');
+   setTimeout(()=>{try{if(!C.has||C.on)return;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();walk=false;C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;ptSync();cabSet(1);pl('r_lncdc_1',.6);mp('mwrcdc');
      const T=TY();tell('นั่งในที่นั่งคนขับ '+T.n+' ปิดประตูแล้ว หันหน้าไปทาง'+DIRN[C.h]+' '+GN(C.g)+(C.eng?' เครื่องติดอยู่':' เครื่องยังไม่ติด กด 3 สตาร์ท')+' กระจก'+(C.win?'เปิด':'ปิด')+' น้ำมัน '+fuelPct()+' เปอร์เซ็นต์'+(C.hint?'':' '+HOW),1);C.hint=1}catch(e){bad('ขึ้นรถ',e)}},450);return true}catch(e){bad('ขึ้นรถ',e);return false}};
  const getOff=(q,why)=>{try{if(!C.on)return false;const dc=doorCell();if(!dc){if(!q)tell('ประตูรถติดสิ่งกีดขวางทั้งสองข้าง ขับออกไปที่โล่งก่อนจึงลงได้',1);return false}
    if(C.v>.5){if(!q)tell('รถยังวิ่งอยู่ กดลูกศรลงเบรกให้หยุดก่อนจึงลงจากรถได้',1);return false}
+   if(!q){const pw=parkWhy();if(pw){C.pkNo++;tell(pw,1);return false}}/* รอบ 224: กฎที่จอด */
    C.on=0;C.v=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.aeb=0;C.pkT=lotHas(body())?0:Math.round(sNow());svPut(1);posAllow();S.x=dc[0];S.y=dc[1];posNote();walk=false;cabSet(1);C.doorN++;
    plAt('r_lncdo_1',.6,30);mp('mwrcdo');setTimeout(()=>{plAt('r_lncdc_1',.65,35);mp('mwrcdc')},500);ptSync();
    if(!q)tell((why?why+' ':'')+(C.eng?'ลงจากรถแล้ว เครื่องยังติดอยู่ ':'ลงจากรถแล้ว ')+'รถจอดอยู่'+dirTxt(C.x,C.y)+' กด Enter ข้างรถเพื่อขึ้น',1);return true}catch(e){bad('ลงจากรถ',e);return false}};
  /* ---------- เครื่อง เกียร์ แตร กระจก ---------- */
+ /* รอบ 224: เตือนน้ำมันที่ 20 10 และ 5 ลิตรแบบเกม Life in Nature (ถังเล็กเตือนเฉพาะระดับที่ต่ำกว่าครึ่งถัง) เติมแล้วเตือนใหม่ได้ ได้ยินเสียงเตือนน้ำมันของรถ */
+ const fuelWarn=now=>{const T=TY(),FW=[20,10,5].filter(l=>l<T.tank*.5);FW.forEach((l,i)=>{if(C.f>l+1)C.fw&=~(1<<i)});let hit=-1;FW.forEach((l,i)=>{if(C.f<=l&&!(C.fw&(1<<i)))hit=i});if(hit<0)return;FW.forEach((l,i)=>{if(C.f<=l)C.fw|=1<<i});
+  C.lowT=now;snd('r_lnclf_1',.6);const L=Math.max(0,C.f),km=Math.round(L/T.cons*100);tell((FW[hit]<=10?'น้ำมันใกล้หมด ':'น้ำมัน')+'เหลือ '+fuelPct()+' เปอร์เซ็นต์ ราว '+Math.max(0,Math.round(L))+' ลิตร วิ่งได้อีกราว '+km+' กิโลเมตร เติมที่ตู้จ่ายน้ำมันของร้านเช่ารถ หรือโทรเรียกรถเติมน้ำมัน',1)};
  const fuelPct=()=>Math.max(0,Math.min(100,Math.round(C.f/TY().tank*100)));
  const eng=()=>{if(!C.on||busy())return;const T=TY();
   if(C.eng){if(C.v>.5){tell('รถยังวิ่งอยู่ หยุดรถก่อนจึงดับเครื่อง',1);return}C.eng=0;C.th=0;C.auto=0;vClose();C.rpm=0;pl(T.f[4],T.g[4]);mp('mwrcp'+C.t);tell('ดับเครื่องแล้ว',1);svPut(1);return}
@@ -285,7 +324,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- คันเร่ง เบรก เลี้ยว เปลี่ยนเลน ---------- */
  const thr=()=>{if(!C.on||busy())return;if(!C.eng){tell('เครื่องยังไม่ติด กด 3 สตาร์ทก่อน',1);return}if(Date.now()<C.stU){tell('เครื่องกำลังติด รอสักครู่',1);return}
   if(C.g===0){C.rvU=Date.now()+600;if(Date.now()-(C.rvS||0)>2500){C.rvS=Date.now();tell('เกียร์ว่าง เหยียบคันเร่ง เสียงเครื่องไต่ขึ้น รถไม่วิ่ง เข้าเกียร์ก่อน',1)}return}
-  C.auto=0;C.path=null;const was=C.th;C.th=1;C.br=0;if(!was)tell((C.g<0?'ถอยหลังไปทาง'+DIRN[(C.h+4)%8]:'เหยียบคันเร่ง ไปทาง'+DIRN[C.h])+' '+GN(C.g),1)};
+  /* รอบ 224: รถหยุดอยู่และช่องถัดไปติดของ เหยียบคันเร่งแล้วไม่ไป บอกทุก 2.5 วินาที (ตัวกดค้างของเกมเรียกซ้ำทุกจังหวะ เดิมพูดเหยียบคันเร่งซ้ำรัวและรถขยับไปมาหน้าสิ่งกีดขวาง) */
+  if(C.v<=.05){const fa=freeAhead(1,C.g<0);if(fa[1]&&fa[0]===0){C.th=0;const n9=Date.now();if(n9-(C.blkS||0)>2500){C.blkS=n9;tell(C.g<0?'ข้างหลังติด'+fa[1]+' ถอยต่อไม่ได้ กด 1 เข้าเกียร์เดินหน้า':'ข้างหน้าติด'+fa[1]+' ไปต่อไม่ได้ เลี้ยว หรือกด 2 จนเป็นเกียร์ถอยหลังแล้วถอยออก',1)}return}}
+  C.auto=0;C.path=null;const was=C.th;C.th=1;C.br=0;if(!was&&Date.now()-(C.aebH||0)>3000)tell((C.g<0?'ถอยหลังไปทาง'+DIRN[(C.h+4)%8]:'เหยียบคันเร่ง ไปทาง'+DIRN[C.h])+' '+GN(C.g),1)};/* รอบ 224: เบรกฉุกเฉินเพิ่งปล่อยคันเร่ง กดค้างอยู่ไม่พูดซ้ำ */
  const brake=q=>{const was=C.th||C.auto||C.v>.3;C.th=0;C.auto=0;C.path=null;C.br=1;if(!q)tell(was?'เบรก':'รถจอดอยู่',1)};
  const turnOk=d=>{const T=TY(),nh=(C.h+(d>0?2:6))%8;const nb=bodyOf(C.x,C.y,nh,C.tr,T);const w=fitWhy(nb);return [nh,w]};
  const turn=d=>{if(!C.on||busy())return;const T=TY();if(C.g<0){tell('ถอยหลังอยู่ หมุนพวงมาลัยถอยไม่ได้ในเกมนี้ เปลี่ยนเป็นเกียร์เดินหน้าก่อน',1);return}
@@ -313,24 +354,41 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ตัวหาเส้นทางคิดต้นทุนการเลี้ยว (ไดก์สตราบนสถานะ ช่อง x ทิศ 4 ทิศ ก้าวตรง 1 เลี้ยว 90 องศา TURN) ได้ทางตรงเลี้ยวน้อยแบบคนขับจริง ไม่ซิกแซก
     ช่องบนเส้นทางต้องมีที่ว่างรอบตัวกว้างพอกับตัวรถ (กว้างรถ ลบ 1 ช่องทุกด้าน) ขับชิดซ้ายแบบไทยบนถนนเลียบเมือง (ฝั่งเหนือไปตะวันออก ฝั่งใต้ไปตะวันตก) */
  const TURN=12,RQ={n:0,ms:0};
- const route=(gx,gy)=>{try{const t0=Date.now(),W0=Wd(),N=W0.N,T=TY(),rr=T.W-1,p0=W0.loc(C.x,C.y),pg=W0.loc(gx,gy);if(!p0||!pg)return null;const RD=W0.RD;
-   const okC=new Map();const ok=(l,t)=>{const k=t*N+l;let v=okC.get(k);if(v===undefined){v=true;for(let a=-rr;a<=rr&&v;a++)for(let b=-rr;b<=rr;b++){if(!W0.carL(l+a,t+b)){v=false;break}}okC.set(k,v)}return v};
-   let best=-1,bd=1e9;for(let r=0;r<=30&&best<0;r++){for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const l=pg[0]+a,t=pg[1]+b;if(l<0||t<0||l>=N||t>=N||!ok(l,t))continue;const d=Math.hypot(a,b);if(d<bd){bd=d;best=t*N+l}}}
-   if(best<0)return null;const si=p0[1]*N+p0[0],D=new Map(),P=new Map(),H=[];const DD=[0,2,4,6];
+ const route=(gx,gy)=>{try{const t0=Date.now(),W0=Wd(),N=W0.N,T=TY(),rr=T.W-1,p0=W0.loc(C.x,C.y),pg=W0.loc(gx,gy);if(!p0||!pg)return null;const RD=W0.RD,T9=W0.T,DD=[0,2,4,6];
+   /* รอบ 224 (รถไปได้ทุกที่): ค้นแบบ A* บนสถานะ ช่อง x ทิศ ระยะแมนฮัตตันถึงที่หมายเป็นตัวประมาณ (ไม่เกินต้นทุนจริง จึงได้ทางที่ถูกที่สุด)
+      ต้นทุนต่อก้าวตามพื้น ถนนและทางรถ 1 ลาน 2 หญ้าหรือกรวด 3 ทางเดินในสวน 4 ทางเท้า 10 ห่างทั้งต้นทางและปลายทางเกิน 80 ก้าวบวก 8 (ไม่ตัดผ่านลานหรือสวนเพื่อลัดทาง ยังไปได้ถ้าไม่มีถนน)
+      ช่องที่มีสิ่งของหรือคนประจำจุดนอกผิวถนนห้ามทับ จบที่ช่องห่างที่หมายไม่เกิน 30 ก้าวที่จอดแล้วลงจากรถได้ (ตัวรถตรงตามทิศที่มาถึง ไม่ทับทางเท้า ทางม้าลาย ไม่ใกล้ประตู จุดบริการ ประตูมิติ)
+      ต้นทุนปิดท้าย 5 ต่อก้าวที่ห่างที่หมาย (ขับบนลาน หญ้า หรือทางเดินในสวนเข้าใกล้ที่หมายคุ้มกว่าจอดไกล ขับยาวบนทางเท้าไม่คุ้ม) ไม่มีที่จอดที่ลงได้เลย ใช้ช่องที่ใกล้ที่สุดที่ไปถึง แล้วบอกคนขับ */
+   const PB=new Set();ptMap().forEach((n,k)=>{const a=k.split(','),p=W0.loc(+a[0],+a[1]);if(p)PB.add(p[1]*N+p[0])});
+   const PN=new Set();if(Array.isArray(W))for(const w of W){if(!w||!w.mw||!w.npc||w.crv||w.npc==='mwrcf'||w.z!=='mw1'||!Number.isFinite(w.x)||!Number.isFinite(w.y))continue;const p=W0.loc(w.x,w.y);if(!p)continue;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const l=p[0]+a,t=p[1]+b;if(l>=0&&t>=0&&l<N&&t<N)PN.add(t*N+l)}}
+   const PT=[W0.PORTAL,W0.ARR].filter(q=>Array.isArray(q)),DOORK=k=>k===T9.DOOR||k===T9.SDOOR||k===T9.GATE;
+   const farE=(l,t)=>Math.max(Math.abs(l-p0[0]),Math.abs(t-p0[1]))>80&&Math.max(Math.abs(l-pg[0]),Math.abs(t-pg[1]))>80;
+   const stepC=(l,t)=>{if(W0.roadL(l,t))return 1;const k=W0.tileL(l,t);return (k===T9.PLAZA?2:(k===T9.GRASS||k===T9.GRAVEL)?3:k===T9.PATH?4:10)+(farE(l,t)?8:0)};
+   const okC=new Map();const ok=(l,t)=>{const k=t*N+l;let v=okC.get(k);if(v===undefined){v=true;for(let a=-rr;a<=rr&&v;a++)for(let b=-rr;b<=rr;b++){if(!W0.carL(l+a,t+b)||PB.has((t+b)*N+l+a)){v=false;break}}okC.set(k,v)}return v};
+   const pkC=new Map();const parkOk=(cell,d)=>{const key=cell*4+d;let v=pkC.get(key);if(v!==undefined)return v;v=true;const l=cell%N,t=(cell-l)/N,h=DD[d],x=W0.X0+l,y=W0.Y0+t;
+     for(const c of bodyOf(x,y,h,[[x,y,h]],T)){const p=W0.loc(c[0],c[1]);if(!p||!W0.carL(p[0],p[1])){v=false;break}const k=W0.tileL(p[0],p[1]);if(k===T9.SIDE||k===T9.CROSS||PN.has(p[1]*N+p[0])||PT.some(q=>Math.max(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]))<=4)){v=false;break}
+      let dr=false;for(let b=-2;b<=2&&!dr;b++)for(let a=-2;a<=2;a++){if(DOORK(W0.tileL(p[0]+a,p[1]+b))){dr=true;break}}if(dr){v=false;break}}
+     pkC.set(key,v);return v};
+   const cand=cell=>{const l=cell%N,t=(cell-l)/N;return Math.max(Math.abs(l-pg[0]),Math.abs(t-pg[1]))<=30&&ok(l,t)},term=cell=>{const l=cell%N,t=(cell-l)/N;return 5*Math.hypot(l-pg[0],t-pg[1])};
+   const si=p0[1]*N+p0[0],D=new Map(),P=new Map(),H=[];
    const push=(k,c)=>{H.push([c,k]);let i=H.length-1;while(i>0){const q=(i-1)>>1;if(H[q][0]<=H[i][0])break;[H[q],H[i]]=[H[i],H[q]];i=q}};
    const pop=()=>{const top=H[0],last=H.pop();if(H.length){H[0]=last;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(b<H.length&&H[b][0]<H[m][0])m=b;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return top};
-   const rel=(k,c,f)=>{const o=D.get(k);if(o!==undefined&&o<=c)return;D.set(k,c);P.set(k,f);push(k,c)};
-   const h0=DD.indexOf(C.h);rel(si*4+(h0<0?0:h0),0,-1);let hit=-1,n=0;
-   while(H.length&&n<600000){const q=pop();n++;const c=q[0],k=q[1];if(D.get(k)!==c)continue;const cell=k>>2,d=k&3;if(cell===best){hit=k;break}
+   const hh=k=>{const cl=k>>2,cx=cl%N;return Math.abs(cx-pg[0])+Math.abs((cl-cx)/N-pg[1])};
+   const rel=(k,c,f)=>{const o=D.get(k);if(o!==undefined&&o<=c)return;D.set(k,c);P.set(k,f);push(k,c+hh(k))};
+   const h0=DD.indexOf(C.h);rel(si*4+(h0<0?0:h0),0,-1);let hit=-1,n=0,fb=-1,fbv=1e18;
+   while(H.length&&n<600000){const q=pop();n++;const k=q[1];if(k<0){hit=-k-1;break}/* ช่องปิดท้าย (จอดได้) ถูกที่สุดแล้ว */const c=D.get(k);if(c===undefined||q[0]!==c+hh(k))continue;const cell=k>>2,d=k&3;
+    if(fb>=0&&q[0]>fbv+150)break;/* ไม่มีที่จอดที่ลงได้ในราคาใกล้เคียง ใช้ช่องที่ใกล้ที่สุด */
+    {const f=P.get(k);if(!(f>=0&&(f>>2)===cell)&&cand(cell)){const tv=c+term(cell);if(parkOk(cell,d))push(-k-1,tv);else if(tv<fbv){fbv=tv;fb=k}}}/* หมุนอยู่กับที่ช่องสุดท้ายรถไม่ได้หมุนจริง นับเฉพาะทิศที่ขับมาถึง */
     const cx=cell%N,cy=(cell-cx)/N,h=DD[d];
-    if(!((cy>=RD.w0&&cy<=RD.w1&&h===6)||(cy>=RD.e0&&cy<=RD.e1&&h===2))){const nx=cx+DXF[h],ny=cy+DYF[h];if(nx>=0&&ny>=0&&nx<N&&ny<N){const ni=ny*N+nx;if(ni===best||ok(nx,ny)||(cell===si&&W0.carL(nx,ny)))rel(ni*4+d,c+1,k)}}
+    if(!((cy>=RD.w0&&cy<=RD.w1&&h===6)||(cy>=RD.e0&&cy<=RD.e1&&h===2))){const nx=cx+DXF[h],ny=cy+DYF[h];if(nx>=0&&ny>=0&&nx<N&&ny<N){const ni=ny*N+nx;if(ok(nx,ny)||(cell===si&&W0.carL(nx,ny)))rel(ni*4+d,c+stepC(nx,ny),k)}}
     rel(cell*4+((d+1)&3),c+TURN,k);rel(cell*4+((d+3)&3),c+TURN,k)}
-   RQ.n++;RQ.ms=Date.now()-t0;if(hit<0)return null;const o=[];let k=hit,g9=0;while(k>=0&&g9++<N*N*4){const cell=k>>2;if(cell!==si){const w=[W0.X0+cell%N,W0.Y0+Math.floor(cell/N)];const L=o[o.length-1];if(!L||L[0]!==w[0]||L[1]!==w[1])o.push(w)}k=P.get(k);if(k===undefined)break}
-   o.reverse();return {p:o,far:Math.round(bd)}}catch(e){bad('หาเส้นทางรถ',e);return null}};
+   const pk=hit>=0?1:0;if(hit<0)hit=fb;
+   RQ.n++;RQ.ms=Date.now()-t0;RQ.nodes=n;if(hit<0)return null;const o=[];let k=hit,g9=0;while(k>=0&&g9++<N*N*4){const cell=k>>2;if(cell!==si){const w=[W0.X0+cell%N,W0.Y0+Math.floor(cell/N)];const L=o[o.length-1];if(!L||L[0]!==w[0]||L[1]!==w[1])o.push(w)}k=P.get(k);if(k===undefined)break}
+   const hc=hit>>2,hl=hc%N;o.reverse();return {p:o,far:Math.round(Math.hypot(hl-pg[0],(hc-hl)/N-pg[1])),pk}}catch(e){bad('หาเส้นทางรถ',e);return null}};
  const autoGo=g=>{if(!C.on)return false;if(!C.eng){tell('สตาร์ทเครื่องก่อน กด 3',1);return false}const r=route(g.x,g.y);
   if(!r||!r.p.length){tell('รถไปถึง'+(g.n?' '+String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+'ไม่ได้ ไม่มีถนนที่รถคันนี้ผ่านได้ ลงจากรถแล้วเดินไป',1);return false}
   C.path=r.p;C.pi=0;C.auto=1;C.th=0;C.br=0;C.goal=g;C.w0=0;if(C.g<=0)C.g=1;
-  tell('ขับอัตโนมัติไป'+(g.n?' '+String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+' ระยะทางราว '+nf(r.p.length)+' เมตร'+(r.far>2?' จอดได้ใกล้สุดห่างที่หมาย '+r.far+' ก้าว':'')+' กดลูกศรเพื่อหยุด',1);return true};
+  tell('ขับอัตโนมัติไป'+(g.n?' '+String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+' ระยะทางราว '+nf(r.p.length)+' เมตร'+(r.far>2?' จอดได้ใกล้สุดห่างที่หมาย '+r.far+' ก้าว':'')+(r.pk?'':' แถวที่หมายไม่มีที่จอดที่ลงจากรถได้ ถึงแล้วขับไปจอดที่อื่นก่อนลง')+' กดลูกศรเพื่อหยุด',1);return true};
  const autoCtl=(now,dt)=>{const T=TY(),P=C.path;if(!P){C.auto=0;return}
   while(C.pi<P.length&&P[C.pi][0]===C.x&&P[C.pi][1]===C.y)C.pi++;
   if(C.pi>=P.length){C.auto=0;C.path=null;C.th=0;C.br=1;tell('ถึง'+(C.goal&&C.goal.n?' '+String(C.goal.n).replace(/ \(.*$/,''):'ที่หมาย')+'แล้ว จอดรถ เครื่องยังติดอยู่ กด Esc ลงจากรถ',1);return}
@@ -345,7 +403,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(C.v<vT-.3){C.th=1;C.br=0}else if(C.v>vT+.4){C.th=0;C.acc=-Math.min(6,(C.v-vT)*2+1)}else C.th=0;
   if(C.w0&&now-C.w0>20000){C.auto=0;C.path=null;C.br=1;C.w0=0;tell('ทางข้างหน้ายังไม่ว่างนานเกินไป จอดรถแล้ว กด M เลือกที่หมายใหม่ หรือขับเองด้วยลูกศร',1)}};
  /* ---------- ลูปหลัก ทุก 50 มิลลิวินาที ---------- */
- const drive=()=>{try{const now=Date.now(),dt=C.T?Math.min(.25,Math.max(0,(now-C.T)/1000)):.05;C.T=now;
+ const drive=()=>{try{const now=Date.now(),dt=C.T?Math.min(.25,Math.max(0,(now-C.T)/1000)):.05;C.T=now;rTick(now);/* รอบ 224: ผู้โดยสาร */
    if(!C.has){sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;rxTick(now)}return}
    winTick(now);
    if(C.on&&(!MW.inMw||indoor())){C.v=0;getOff(1);if(C.on){C.on=0;cabSet(1);pkSet();ptSync()}}
@@ -353,7 +411,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const T=TY();
    /* น้ำมัน: เดินเบาตามชั่วโมง วิ่งตามระยะทาง */
    if(C.eng&&now>=C.stU){C.f-=T.idl*dt/3600;if(C.f<=0){C.f=0;C.eng=0;C.th=0;C.auto=0;vClose();tell('น้ำมันหมด เครื่องดับ รถไหลจนหยุด เติมน้ำมันที่ตู้จ่ายน้ำมันของร้าน หรือโทรเรียกรถเติมน้ำมันจากเมนูรถ',1)}
-    else if(fuelPct()<=10&&now-C.lowT>120000){C.lowT=now;snd('r_lnclf_1',.6);tell('น้ำมันใกล้หมด เหลือ '+fuelPct()+' เปอร์เซ็นต์',1)}}
+    else fuelWarn(now)}/* รอบ 224: เตือนที่ 20 10 5 ลิตร แบบเกม Life in Nature */
    /* หมดเวลาเช่า */
    const ms=C.e-sNow();if(ms<=0){if(C.on&&C.v>.3){C.auto=0;C.th=0;C.br=1;if(!C.ex){C.ex=1;tell('หมดเวลาเช่าแล้ว ชะลอจอดรถก่อน บริษัทจะรับรถคืน',1)}}else expire(0)}
    else{const W9=[[60000,4,'อีก 1 นาที'],[600000,2,'อีก 10 นาที'],[3600000,1,'อีก 1 ชั่วโมง']];const a=W9.find(q=>ms<=q[0]);if(a&&!(C.warn&a[1])){W9.forEach(q=>{if(ms<=q[0])C.warn|=q[1]});if(MW.inMw)tell('สัญญาเช่า'+T.n+'จะหมดใน'+a[2]+' ต่อสัญญาได้จากเมนูรถหรือที่เคาน์เตอร์',1)}}
@@ -367,12 +425,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(C.th&&C.eng&&now>=C.stU&&C.g!==0){a=accOf(C.v,C.g)}
    else a=-(resOf(C.v,T)+(C.eng&&C.g!==0?.5:0));
    if(C.g!==0&&C.v>vm+.2&&C.eng)a=Math.min(a,-1.5);
+   if(C.on){const cap=capNow();C.cap=cap;if(cap>0){const vc=cap/KMH;if(C.v>vc+.05){a=Math.min(a,-Math.min(4,1.5+(C.v-vc)));C.capN++}else if(a>0)a=Math.min(a,(vc-C.v)/Math.max(dt,.01))}}else C.cap=0;/* รอบ 224: ความเร็วจำกัดตามพื้น เร่งได้ถึงความเร็วจำกัดพอดี ไม่เกิน (เร็วกว่าเกิน 0.05 เมตรต่อวินาทีเบรกลง) */
    if(C.br){br=Math.max(br,T.ab);if(C.v<=.05){C.br=0;C.v=0}}
    if(C.acc<0)br=Math.max(br,-C.acc);
    /* ระบบเบรกฉุกเฉินอัตโนมัติ */
    if(C.on&&C.v>.05){const rev=C.g<0,K=Math.min(300,Math.ceil(C.v*C.v/(2*Math.min(T.ab,7))+3));const fa=freeAhead(K,rev);const D=fa[0]+.45-(C.prog||0);/* ไม่เจออะไรในระยะมอง (ยาวกว่าระยะเบรกเสมอ) = ทางว่าง ไม่เบรก */
-    if(!fa[1]){}else if(D<=.05){C.v=0;C.prog=0;C.th=0;if(!C.auto)C.br=0;if(now-C.aebT>2500){C.aebT=now;C.aebN++;fxB();tell('เบรกฉุกเฉินอัตโนมัติ หยุดแล้ว ข้างหน้าติด'+fa[1],1)}}
-    else{const need=C.v*C.v/(2*Math.max(.15,D-.2));if(need>Math.max(br,.4)&&need>1.2){br=Math.max(br,Math.min(12,need*1.05));C.th=0;if(need>T.ab*.8&&now-C.aebT>2500){C.aebT=now;C.aebN++;if(C.v>5)fxB();tell('เบรกฉุกเฉินอัตโนมัติ ข้างหน้ามี'+fa[1]+' ห่าง '+Math.max(1,Math.round(D))+' เมตร',1)}}}}
+    if(!fa[1]){}else if(D<=.05){C.v=0;C.prog=0;C.th=0;C.aebH=now;br=Math.max(br,T.ab);/* รอบ 224: หยุดแล้วต้องหยุดจริงในจังหวะนี้ (เดิมอัตราเร่งที่คิดไว้ก่อนยังบวกความเร็วกลับ รถคืบต่อและเบรกฉุกเฉินซ้ำทุก 2.5 วินาที) */if(!C.auto)C.br=0;if(now-C.aebT>2500){C.aebT=now;C.aebN++;fxB();tell('เบรกฉุกเฉินอัตโนมัติ หยุดแล้ว ข้างหน้าติด'+fa[1],1)}}
+    else{const need=C.v*C.v/(2*Math.max(.15,D-.2));if(need>Math.max(br,.4)&&need>1.2){br=Math.max(br,Math.min(12,need*1.05));C.th=0;C.aebH=now;if(need>T.ab*.8&&now-C.aebT>2500){C.aebT=now;C.aebN++;if(C.v>5)fxB();tell('เบรกฉุกเฉินอัตโนมัติ ข้างหน้ามี'+fa[1]+' ห่าง '+Math.max(1,Math.round(D))+' เมตร',1)}}}}
    if(br>0)a=-br;
    C.v=Math.max(0,C.v+a*dt);if(C.g!==0&&C.v>vm*1.25)C.v=vm*1.25;if(!C.on&&C.v>0){C.v=Math.max(0,C.v-6*dt)}
    /* เดินหน้าทีละช่อง */
@@ -381,7 +440,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* รอบเครื่อง */
    const tg=rpmTg(now);C.rpm+=(tg-C.rpm)*(1-Math.exp(-(tg>C.rpm?(C.g===0?4.5:6):3)*dt));if(!Number.isFinite(C.rpm))C.rpm=T.id;
    sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;rxTick(now)}
-   if(C.on){cabSet();warnTick(now);if(C.v>0||C.th)svPut(0);if(C.v>.05||C.th||C.auto)C.stopT=0;else if(!C.stopT)C.stopT=now}}catch(e){bad('ขับรถ',e)}};
+   if(C.on){cabSet();warnTick(now);surfTick(now);aheadTick(now);if(C.v>0||C.th)svPut(0);if(C.v>.05||C.th||C.auto){C.stopT=0;C.sit0=0}else if(!C.stopT)C.stopT=now}}catch(e){bad('ขับรถ',e)}};
  const fxB=()=>{try{const A=AUS();if(A&&A.fx)A.fx('mwtbrk',0,.55)}catch(e){}};
  /* เตือนความเร็วตามกฎหมาย (ในเมือง 80 กิโลเมตรต่อชั่วโมง ในหมู่บ้าน 30) และขับย้อนศรบนถนนเลียบเมือง */
  const warnTick=now=>{try{const W0=Wd(),p=W0.loc(C.x,C.y);if(!p)return;const RD=W0.RD,main=p[1]>=RD.sn0&&p[1]<=RD.ss1,lim=main?80:30,k=kmh(C.v);
@@ -403,7 +462,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ne=Math.round(C.e+DAY),ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;d.cash-=T.p;d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crE=ne},true);if(!ok){tell('ต่อสัญญาไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.e=ne;C.warn=0;C.ex=0;try{const A=AUS();if(A&&A.cash)A.cash(T.p,0)}catch(e){}tell('ต่อสัญญาเช่าอีก 1 วัน จ่าย '+nf(T.p)+' บาท '+leftTxt(),1);return true}catch(e){bad('ต่อสัญญา',e);return false}};
  const drop=()=>{if(C.on){C.on=0;cabSet(1)}C.has=0;C.eng=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.v=0;vClose(1);if(EV.sent){EV.sent=0;mp('crx')}ptSync();svPut(1,1)};
- const giveBack=()=>{try{if(!C.has)return false;if(C.on){tell('ลงจากรถก่อน กด Esc แล้วมาคืนที่เคาน์เตอร์',1);return false}if(!inLot()){tell('ต้องจอดรถในลานของร้านเช่ารถก่อนจึงคืนได้ ตอนนี้รถอยู่'+dirTxt(C.x,C.y),1);return false}
+ const giveBack=()=>{try{if(!C.has)return false;if(C.on){tell('ลงจากรถก่อน กด Esc แล้วมาคืนที่เคาน์เตอร์',1);return false}if(PAX.L.length){tell('ยังมีผู้โดยสารนั่งอยู่ในรถ '+PAX.L.length+' คน ขึ้นรถแล้วกด 8 เชิญทุกคนลงก่อนจึงคืนรถได้',1);return false}/* รอบ 224 */if(!inLot()){tell('ต้องจอดรถในลานของร้านเช่ารถก่อนจึงคืนได้ ตอนนี้รถอยู่'+dirTxt(C.x,C.y),1);return false}
    const n=TY().n;drop();C.ret++;tell('คืน'+n+'แล้ว ขอบคุณที่ใช้บริการ ค่าเช่าที่เหลือไม่คืนเงิน',1);return true}catch(e){bad('คืนรถ',e);return false}};
  const expire=q=>{try{const n=TY().n;if(C.on){C.v=0;getOff(1,'')}if(C.has){drop();C.expN++;if(!q&&MW.inMw)tell('หมดเวลาเช่า'+n+'แล้ว บริษัทรับรถคืนเรียบร้อย ขอบคุณที่ใช้บริการ',1)}else{const ST=STM();if(ST&&ST.has()&&(ST.get('crT')|0))ST.tx(d=>{d.crT=0;d.crE=0;d.crX=0;d.crY=0;d.crD=0;d.crF=0;d.crK=0;d.crP=0},false)}}catch(e){bad('หมดเวลาเช่า',e)}};
  /* ---------- เติมน้ำมัน ---------- */
@@ -429,30 +488,35 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    menu('เคาน์เตอร์ร้านเช่ารถรื่นรมย์ เช่าเป็นวัน วันละ 24 ชั่วโมงจริง',it,{mw:'rcrent',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='r')return tell(RULE.join(' '),1);if(x.a==='h')return tell(HOW,1);if(x.a==='s')return tell(PSRC,1);
     if(x.a==='i')return dash();if(x.a==='ext'){shut();return extend()}if(x.a==='ret'){shut();return giveBack()}if(Number.isInteger(x.i))carM(x.i)}})}catch(e){bad('เมนูร้านเช่ารถ',e)}};
  const carM=i=>{try{const T=CT[i];if(!T)return;menu(T.n+' วันละ '+nf(T.p)+' บาท',[{t:'ฟังรายละเอียดรถ',a:'d'},{t:'เช่า 1 วัน จ่ายเงินสด '+nf(T.p)+' บาท',a:'y'},{t:'กลับ',a:'b'}],{mw:'rccar',ent:x=>{if(!x)return;if(x.a==='d')return tell(carInfo(T),1);if(x.a==='b')return rentM();if(x.a==='y'){shut();rent(i)}}})}catch(e){bad('เมนูรถ',e)}};
- const HND={mwrcr:rentM,mwrcf:fuelM,mwrcv:()=>{mount()},mwrco:w=>{remInfo(w)}};
- const DO={mwrcr:'เช่ารถ ต่อสัญญา หรือคืนรถที่ร้านเช่ารถ',mwrcf:'เติมน้ำมันรถเช่า',mwrcv:'ขึ้นรถเช่าของเจ้า',mwrco:'ฟังว่าเป็นรถของใคร'};
+ const HND={mwrcr:rentM,mwrcf:fuelM,mwrcv:()=>{mount()},mwrco:w=>{remMenu(w&&w.rco)}};/* รอบ 224: รถของผู้เล่นคนอื่น กด Enter เปิดเมนูขึ้นรถเป็นผู้โดยสาร */
+ const DO={mwrcr:'เช่ารถ ต่อสัญญา หรือคืนรถที่ร้านเช่ารถ',mwrcf:'เติมน้ำมันรถเช่า',mwrcv:'ขึ้นรถเช่าของเจ้า',mwrco:'ขึ้นรถเป็นผู้โดยสาร หรือฟังว่าเป็นรถของใคร'};
  const put=()=>MW.npcPut(HND,DO);
  /* ---------- ปุ่ม ---------- */
- const on=()=>!!C.on;
- const key=a=>{try{if(!MW.inMw||!C.has)return false;C.keyN++;
-   if(!C.on){if(a==='enter'&&dist()<=2&&!indoor()&&!otherOn()){let pt=false;try{pt=Array.isArray(W)&&W.some(o=>o&&o.mw&&!o.crv&&o.x===S.x&&o.y===S.y)}catch(e){}if(!pt){mount();return true}}return false}
-   if(a==='enter'){if(C.v>.5){tell('รถยังวิ่งอยู่ เบรกให้หยุดก่อน',1);return true}if(C.eng){const T=TY();C.eng=0;vClose();C.rpm=0;pl(T.f[4],T.g[4]);mp('mwrcp'+C.t)}getOff(0,'ดับเครื่องแล้ว');return true}
+ const on=()=>!!C.on||!!RD.on;/* รอบ 224: นั่งเป็นผู้โดยสารนับว่าอยู่ในรถด้วย */const drv=()=>!!C.on,riding=()=>!!RD.on;
+ const key=a=>{try{if(!MW.inMw)return false;if(RD.on){C.keyN++;return rKey(a)}/* รอบ 224: นั่งเป็นผู้โดยสาร */
+   if(!C.on&&a==='enter'&&!indoor()&&!otherOn()){let pt=false;try{pt=Array.isArray(W)&&W.some(o=>o&&o.mw&&!o.crv&&o.x===S.x&&o.y===S.y)}catch(e){}
+    if(!pt){if(C.has&&dist()<=2){C.keyN++;mount();return true}const rc=remNear(2);if(rc){C.keyN++;remMenu(rc.u);return true}}}/* รอบ 224: ยืนข้างรถของผู้เล่นคนอื่นกด Enter เปิดเมนูขึ้นรถ */
+   if(!C.has||!C.on)return false;C.keyN++;
+   if(a==='enter'){if(C.v>.5){tell('รถยังวิ่งอยู่ เบรกให้หยุดก่อน',1);return true}{const pw=parkWhy();if(pw){C.pkNo++;tell(pw,1);return true}}/* รอบ 224: ตรวจที่จอดก่อนดับเครื่อง */if(C.eng){const T=TY();C.eng=0;vClose();C.rpm=0;pl(T.f[4],T.g[4]);mp('mwrcp'+C.t)}getOff(0,'ดับเครื่องแล้ว');return true}
    if(a==='fwd'||a==='back'||a==='left'||a==='right'){if(C.auto){brake(1);tell('ยกเลิกขับอัตโนมัติ เบรกแล้ว',1);return true}if(a==='fwd')thr();else if(a==='back')brake();else turn(a==='right'?1:-1);return true}
    if(a==='tl'||a==='tr'||a==='snap'){tell('อยู่ในรถ ใช้ลูกศรซ้ายขวาเลี้ยว',1);return true}
    return false}catch(e){bad('ปุ่มในรถ',e);return false}};
- const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5,Digit6:6,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4,Numpad5:5,Numpad6:6};
- const act=n=>{if(n===1)gear(1);else if(n===2)gear(-1);else if(n===3)eng();else if(n===4)horn();else if(n===5)winT();else if(n===6)dash()};
- const kd=e=>{try{if(!C.on||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+ const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5,Digit6:6,Digit7:7,Digit8:8,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4,Numpad5:5,Numpad6:6};/* รอบ 224: 7 ล็อกประตู 8 ผู้โดยสาร (ไม่ใช้ปุ่มตัวเลขแป้น 7 8 เพราะแป้น 8 เป็นลูกศรขึ้นตอนปิด Num Lock) */
+ const act=n=>{if(n===1)gear(1);else if(n===2)gear(-1);else if(n===3)eng();else if(n===4)horn();else if(n===5)winT();else if(n===6)dash();else if(n===7)lockT();else if(n===8)paxMenu()};
+ const kd=e=>{try{if(RD.on&&!C.on)return rKd(e);/* รอบ 224: ผู้โดยสาร */if(!C.on||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
    if(e.shiftKey){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();if(C.auto){brake(1);tell('ยกเลิกขับอัตโนมัติ',1);return}lane(e.code==='ArrowRight'?1:-1)}return}
    if(e.code==='Escape'||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();getOff(0);return}
    const n=DK[e.code];if(!n)return;e.preventDefault();e.stopImmediatePropagation();act(n)}catch(x){bad('ปุ่มตัวเลขในรถ',x)}};
  const ku=e=>{try{if(e&&(e.code==='ArrowUp'||e.code==='Numpad8')&&(C.rvU||0)>Date.now())C.rvU=Date.now()}catch(x){}};
  /* ---------- ปุ่มตามสถานการณ์ (มือถือ และคนที่ใช้เมนูแทนปุ่มตัวเลข) รหัสไม่ซ้ำ (กฎ 31.73) ---------- */
- const ctx=add=>{try{if(!MW.inMw||!C.has||indoor())return;
+ const ctx=add=>{try{if(!MW.inMw||indoor())return;
+  if(RD.on){add('ลงจากรถ (Esc หรือ Enter) ลงได้เมื่อรถจอด',()=>rExit(),'mwrc18',0);add('ฟังว่าอยู่ที่ไหน ความเร็ว และเบาะที่นั่ง (ปุ่ม 6)',()=>rInfo(),'mwrc19',0);add((RD.win?'ปิดกระจก':'เปิดกระจก')+'ฝั่งที่นั่งของเจ้า (ปุ่ม 5)',()=>rWin(),'mwrc20',0);add('ฟังว่าในรถมีใครบ้าง (ปุ่ม 8)',()=>rPax(),'mwrc21',0);return}/* รอบ 224: ผู้โดยสาร */
+  if(!C.on){const rc=remNear(2);if(rc)add('ขึ้นรถ'+CT[rc.t].n+' ของ '+rc.n+' เป็นผู้โดยสาร (Enter)',()=>remMenu(rc.u),'mwrc22',0)}/* รอบ 224: ยืนข้างรถของผู้เล่นคนอื่น */
+  if(!C.has)return;
   if(C.on){add(C.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwrc1',0);add('เกียร์ขึ้น ตอนนี้'+GN(C.g)+' (ปุ่ม 1)',()=>gear(1),'mwrc2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwrc3',0);
    add(C.th||C.auto?'เบรก (ลูกศรลง)':C.g===0?'เร่งเครื่องอยู่กับที่ (ลูกศรขึ้น)':'เหยียบคันเร่ง (ลูกศรขึ้น)',()=>{if(C.th||C.auto)brake();else thr()},'mwrc4',0);
    add('เลี้ยวซ้าย (ลูกศรซ้าย)',()=>turn(-1),'mwrc5',0);add('เลี้ยวขวา (ลูกศรขวา)',()=>turn(1),'mwrc6',0);add('เปลี่ยนเลนไปซ้าย (Shift ลูกศรซ้าย)',()=>lane(-1),'mwrc7',0);add('เปลี่ยนเลนไปขวา (Shift ลูกศรขวา)',()=>lane(1),'mwrc8',0);
-   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0)}
+   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0);add((C.lk?'ปลดล็อกประตู ให้คนอื่นขึ้นรถได้':'ล็อกประตู ไม่ให้คนอื่นขึ้นรถ')+' (ปุ่ม 7)',()=>lockT(),'mwrc16',0);add('ผู้โดยสารในรถ '+PAX.L.length+' คน (ปุ่ม 8)',()=>paxMenu(),'mwrc17',0)}
   else if(dist()<=2)add('ขึ้นรถ'+TY().n+' (Enter)',()=>mount(),'mwrc13',0);
   add('ต่อสัญญาเช่าอีก 1 วัน โทรหาร้าน '+nf(TY().p)+' บาท',()=>extend(),'mwrc14',0);
   if(C.f<TY().tank*.25)add('โทรเรียกรถเติมน้ำมันมาเติมถึงที่ ค่าบริการ 300 บาท บวกค่าน้ำมัน',()=>callFuel(),'mwrc15',0)}catch(e){bad('ปุ่มตามสถานการณ์ของรถ',e)}};
@@ -461,6 +525,195 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const cost=300+Math.ceil(L*pr),E=EC(),ST=STM(),cash=E&&E.cash();if(cash===null||cash<cost){tell('เงินสดไม่พอ ต้องจ่าย '+nf(cost)+' บาท',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=cost))return false;d.cash-=cost;d.crQ=Math.min(1e12,(d.crQ|0)+cost)},true);if(!ok){tell('เรียกไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.f=Math.min(T.tank,C.f+L);C.fuelN++;svPut(1);plAt('r_lncrf_1',.55,20);mp('mwrcfu');try{const A=AUS();if(A&&A.cash)A.cash(cost,0)}catch(e){}tell('รถบริการมาเติม'+FUEL[T.fu][0]+' '+L.toFixed(1)+' ลิตร ค่าน้ำมันรวมค่าบริการ '+nf(cost)+' บาท',1);return true}catch(e){bad('เรียกเติมน้ำมัน',e);return false}};
+  /* ---------- รอบ 224 (ผู้บงการสั่ง 13 ธ.ค. 2569 00:42 "ทำเหมือนเขา ไปได้ทุกที่ คนขึ้นได้ตามจำนวนเบาะนั่งของรถ" และ 00:44 "ศึกษาเกม ln ทุกอย่างให้ละเอียด") ----------
+    ผู้โดยสาร: ผู้เล่นคนอื่นขึ้นรถเช่าของเจ้าได้ตามจำนวนเบาะจริงของรถคันนั้น (ตาราง CT ช่อง seat รวมคนขับ) แบบเกม Life in Nature ที่รถมีที่นั่งตามรุ่น
+    ช่อง mapchat/mwride/{uid} ของผู้โดยสาร (กฎแชทแผนที่รอบ 175 ที่มีอยู่แล้ว ไม่ต้องวางกฎใหม่) m = p1|รหัสเจ้าของรถ|เบาะที่ขอ|ชนิดรถ|หมดสัญญา (วินาทีเซิร์ฟเวอร์)|ครั้งที่เชิญลงตอนขึ้นรถ
+    แถวรถของเจ้าของ (mapchat/mwcar) มีช่อง tt = r1|ล็อกประตู 0 หรือ 1|ครั้งที่เชิญผู้โดยสารลงทั้งหมด 0 ถึง 99 (เครื่องรุ่นเก่าไม่อ่านช่องนี้ ไม่พัง)
+    แบ่งเบาะแบบเดียวกันทุกเครื่อง: เรียงตามเวลาเซิร์ฟเวอร์ที่ขึ้นรถ (เท่ากันเรียงตามรหัส) คนที่ขึ้นก่อนได้เบาะที่ขอ ถ้ามีคนแล้วได้เบาะว่างเบาะแรก เบาะเต็มแล้วคนที่มาทีหลังต้องลง
+    คนที่ออฟไลน์หรืออยู่ห่างรถเกิน 40 ก้าวไม่กินเบาะ ผู้โดยสารที่ขึ้นก่อนเจ้าของเชิญทุกคนลงไม่นับ
+    ขึ้นได้เมื่อ: เจ้าของนั่งที่นั่งคนขับ ประตูไม่ล็อก รถจอดนิ่ง ยืนห่างตัวรถไม่เกิน 2 ก้าว เบาะยังว่าง / ลงได้เมื่อรถจอดนิ่ง ลงฝั่งซ้าย (ฝั่งผู้โดยสารของรถไทย) ฝั่งที่ไม่ใช่ผิวถนนก่อน
+    ผู้โดยสารไปกับรถเอง ตำแหน่งตามรถ (รถกำลังวิ่ง = ตำแหน่งออนไลน์ของคนขับ) ไม่มีเสียงเท้า ได้ยินเสียงเครื่องจากในห้องโดยสาร (รหัส cr ของคนขับ) เสียงข้างนอกผ่านตัวกรองห้องโดยสาร กระจกฝั่งตัวเอง
+    ผู้โดยสารส่งรหัส crp ทุก 1.5 วินาทีตอนรถวิ่ง เครื่องอื่นจึงไม่เล่นเสียงเท้าให้เขา และระบบเบรกฉุกเฉินไม่นับเขาเป็นคนยืนขวาง (ตัวรถเป็นของคนขับ)
+    หลุดหรือรีสตาร์ต: กลับมาภายใน 30 นาที รถยังอยู่ เบาะยังว่าง ได้กลับขึ้นที่นั่งเดิม (แบบเกม Life in Nature) ไม่อย่างนั้นลงยืนข้างทางที่ไม่ใช่ผิวถนน ---------- */
+ const RRE=/^p1\|([A-Za-z0-9_-]{1,40})\|(\d{1,2})\|([0-5])\|(\d{1,11})\|(\d{1,2})$/,TTRE=/^r1\|([01])\|(\d{1,2})$/;
+ const RW={u:null,tk:null,rows:new Map(),mine:null,first:0,rx:0,err:0,perm:0,subOff:0,pub:{last:null,t:0,h:[],off:0,n:0,ok:0,err:0,full:0,busy:0,busyT:0,lastErr:''}};
+ const RD={on:0,o:'',n:'',t:0,e:0,ej:0,want:0,seat:0,x:0,y:0,h:0,sx:0,sy:0,mvT:0,moving:0,since:0,miss:0,chkT:0,win:0,wp:0,wT:0,wT0:0,wF:0,wD:4000,saidS:0,stopT:0,hist:[],px:0,py:0,lastSay:0,boardN:0,endN:0,rejN:0,restN:0,cutN:0,err:0,why:'',rst:0,rstT:0,rdyT:0,arr:0};
+ const PAX={L:[],k:'',first:1,t:0,in:0,out:0};
+ const VEHP=new Map(),LVH=new Map();
+ const PV={v:null,t:0,b:0,opn:0};
+ const RGAP=1500,RBUD=30,RHB=10*60000,RSTALE=12*3600000,RBACK=30*60000;
+ const ttEnc=()=>'r1|'+(C.lk?1:0)+'|'+(Math.max(0,C.ej|0)%100);
+ const rEnc=()=>RD.on&&u9(RD.o)?'p1|'+RD.o+'|'+Math.max(1,Math.min(11,RD.want|0))+'|'+RD.t+'|'+Math.floor(RD.e/1000)+'|'+(Math.max(0,RD.ej|0)%100):'';
+ const rDec=(u,v,now)=>{try{if(!u9(u)||!v||typeof v!=='object'||typeof v.m!=='string'||typeof v.t!=='number'||!Number.isFinite(v.t))return null;const m=RRE.exec(v.m);if(!m||!CT[+m[3]])return null;if(v.t>now+120000||now-v.t>RSTALE)return null;
+   const n=String(typeof v.n==='string'?v.n:'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน';return {u,n,o:m[1],s:+m[2],t:+m[3],e:+m[4]*1000,j:+m[5],rt:v.t}}catch(e){return null}};
+ /* o = รถ {u เจ้าของ t ชนิด e หมดสัญญา (มิลลิวินาที ปัดเป็นวินาที) ej ครั้งที่เชิญลง} rows = แถว mapchat/mwride keep(u) = ยังนับคนนี้ไหม (ออนไลน์และอยู่ใกล้รถ) */
+ const seatsOf=(o,rows,keep)=>{const T=o&&CT[o.t];if(!T||!rows)return [];const cap=Math.max(0,T.seat-1),now=sNow(),L=[];
+   rows.forEach((v,u)=>{if(u===o.u)return;const r=rDec(u,v,now);if(!r||r.o!==o.u||r.t!==o.t||r.e!==o.e||r.j!==((o.ej|0)%100))return;if(keep&&!keep(u))return;L.push(r)});
+   L.sort((a,b)=>a.rt-b.rt||(a.u<b.u?-1:a.u>b.u?1:0));const used=new Set(),out=[];
+   for(const r of L){let s=r.s>=1&&r.s<=cap&&!used.has(r.s)?r.s:0;if(!s){for(let i=1;i<=cap;i++)if(!used.has(i)){s=i;break}}if(!s)continue;used.add(s);r.seat=s;out.push(r)}return out};
+ const seatName=(t,s)=>{const T=CT[t];if(!T||!(s>=1&&s<T.seat))return 'เบาะที่ '+s;if(s===1)return 'เบาะหน้าข้างคนขับ';if(T.k==='trk')return 'เบาะหน้าริมประตูซ้าย';if(T.k==='spt')return s===2?'เบาะหลังซ้าย':'เบาะหลังขวา';
+   if(T.k==='van'){const r=Math.floor((s-2)/3),c=(s-2)%3;return 'เบาะแถว '+(r+2)+' '+['ซ้าย','กลาง','ขวา'][c]}return ['','','เบาะหลังซ้าย','เบาะหลังกลาง','เบาะหลังขวา'][s]||('เบาะที่ '+s)};
+ /* ตำแหน่งออนไลน์ของทุกคนที่เห็น (ไม่ตัดที่ 15 วินาทีเหมือนตัวรับคนขวางทาง ผู้โดยสารที่นั่งนิ่งส่งตำแหน่งทุก 15 วินาที รายการของเกมเก็บไว้ 75 วินาที) */
+ const liveAll=()=>{const m=new Map();try{const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[];(L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;const u=String(q.id||'').split('~')[0];if(u9(u)&&MW.zone(q.x,q.y))m.set(u,[Math.round(q.x),Math.round(q.y)])}catch(e){}})}catch(e){}return m};
+ const keepOf=o=>{const lv=liveAll(),me=myId();return u=>{if(u===me)return !!RD.on&&RD.o===o.u;const p=lv.get(u);return !!p&&Math.max(Math.abs(p[0]-o.x),Math.abs(p[1]-o.y))<=40}};
+ /* รถที่กำลังวิ่ง (สถานะ 2) จำทิศและเวลาที่ขยับล่าสุดของคนขับ ใช้ตัดสินว่ารถจอดนิ่งหรือยังวิ่ง */
+ const remMotion=now=>{try{const keep=new Set();RN.cars.forEach((o,u)=>{if(o.s!==2)return;keep.add(u);const q=LVH.get(u);if(!q){LVH.set(u,{x:o.x,y:o.y,h:-1,t:0});return}
+     if(q.x!==o.x||q.y!==o.y){const dx=o.x-q.x,dy=o.y-q.y;if(!dx||!dy){const d=stepIx(Math.sign(dx),Math.sign(dy));if(d>=0)q.h=d}q.x=o.x;q.y=o.y;q.t=now}});LVH.forEach((q,u)=>{if(!keep.has(u))LVH.delete(u)})}catch(e){bad('รถของคนอื่นที่กำลังวิ่ง',e)}};
+ /* ตำแหน่งรถที่กำลังวิ่ง (สถานะ 2) ตามตำแหน่งออนไลน์ของคนขับทุก 250 มิลลิวินาที (เดิมสร้างรายการรถใหม่ทุก 2 วินาที ผู้โดยสารกระโดดทีละหลายช่อง และช่วงที่ไม่มีข้อมูลใหม่ 1.5 วินาทีเห็นว่ารถจอดแล้ว ลงจากรถที่วิ่งอยู่หรือขึ้นรถที่กำลังวิ่งได้) */
+ const remLive=now=>{try{if(now-(RN.lvT||0)<250||!MW.inMw||!RN.u)return;RN.lvT=now;let lv=null;RN.cars.forEach(o=>{if(o.s!==2)return;if(!lv)lv=liveAll();const p=lv.get(o.u);if(p){o.x=p[0];o.y=p[1]}});if(lv)remMotion(now)}catch(e){bad('ตำแหน่งรถที่กำลังวิ่ง',e)}};
+ const movingRem=o=>{if(!o||o.s!==2)return false;const q=LVH.get(o.u);return !q||Date.now()-q.t<1500};
+ const headOf=o=>{if(!o)return 0;if(o.s!==2)return [0,2,4,6].indexOf(o.h)>=0?o.h:0;const q=LVH.get(o.u);return q&&q.h>=0?q.h:0};
+ const bodyRem=o=>o.s!==2&&o.cells&&o.cells.length?o.cells:bodyOf(o.x,o.y,headOf(o),[[o.x,o.y,headOf(o)]],CT[o.t]);
+ const remDist=o=>{let d=1e9;bodyRem(o).forEach(c=>{d=Math.min(d,Math.max(Math.abs(c[0]-S.x),Math.abs(c[1]-S.y)))});return d};
+ const remNear=r=>{let b=null,bd=1e9;try{if(!MW.inMw||indoor())return null;RN.cars.forEach(o=>{const d=remDist(o);if(d<=r&&d<bd){bd=d;b=o}})}catch(e){}return b};
+ /* ---------- ข้อมูลผู้โดยสารบนเซิร์ฟเวอร์ (ฟัง และส่งแถวของตัวเอง) ---------- */
+ const rSubOff=()=>{const u=RW.u;RW.u=null;RW.tk=null;RW.mine=null;RW.first=0;RW.rows=new Map();try{if(typeof u==='function')u()}catch(e){}};
+ const rSubOn=()=>{try{if(RW.u||!MW.inMw||Date.now()<RW.subOff)return false;const M=net();if(!M||typeof M.rt.onValue!=='function')return false;RW.mine=null;RW.first=0;const tk={};RW.tk=tk;
+   const un=M.rt.onValue(M.rt.ref(M.rdb,'mapchat/mwride'),sn=>{try{if(RW.tk!==tk)return;RW.rx++;const v=sn&&typeof sn.val==='function'?sn.val():null,me=myId(),rows=new Map();let mine='';
+     if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).slice(0,400).forEach(k=>{if(!u9(k))return;const r=v[k];if(!r||typeof r!=='object')return;if(k===me)mine=typeof r.m==='string'?r.m:'';rows.set(k,r)});
+     RW.rows=rows;if(!RW.pub.busy)RW.mine=mine;if(!RW.first)RW.first=1}catch(e){RW.err++;bad('รับข้อมูลผู้โดยสาร',e)}},
+    e=>{if(RW.tk!==tk)return;RW.perm++;RW.subOff=Date.now()+600000;const u=RW.u;RW.u=null;RW.tk=null;RW.mine=null;RW.rows=new Map();try{if(typeof u==='function')u()}catch(x){}});
+   if(RW.tk!==tk){try{if(typeof un==='function')un()}catch(e){}return false}RW.u=typeof un==='function'?un:null;if(!RW.u)RW.tk=null;return !!RW.u}catch(e){RW.u=null;bad('ฟังข้อมูลผู้โดยสาร',e);return false}};
+ const rPubTick=now=>{const P=RW.pub;try{if(P.busy&&now-P.busyT>15000)P.busy=0;if(P.busy||now<P.off)return 0;const M=net();if(!M)return 0;const u=myId();if(!u9(u))return 0;
+   if(MW.inMw&&RW.u&&(!RW.first||!RD.rst))return 0;/* ยังไม่รู้ว่ามีแถวเก่าไหม หรือยังไม่ได้ตัดสินว่าจะกลับขึ้นที่นั่งเดิม รอก่อน */
+   const want=rEnc(),have=RW.u?RW.mine:P.last;if(have===null&&!want)return 0;
+   if(want===have&&!(want&&now-P.t>=RHB))return 0;if(now-P.t<RGAP)return 0;P.h=P.h.filter(t=>now-t<600000);if(P.h.length>=RBUD){P.full++;return 0}
+   P.t=now;P.h.push(now);P.busy=1;P.busyT=now;P.n++;const rf=M.rt.ref(M.rdb,'mapchat/mwride/'+u);
+   const pr=want?M.rt.set(rf,{n:nm9(),m:want,t:M.rt.serverTimestamp()}):M.rt.remove(rf);P.last=want;if(RW.u)RW.mine=want;
+   TOx(pr,8000).then(()=>{P.busy=0;P.ok++},e=>{P.busy=0;P.err++;P.last=null;if(RW.u)RW.mine=null;const m=String(e&&e.message||e);P.lastErr=m.slice(0,120);if(/permission/i.test(m))P.off=Date.now()+600000;if(want&&RD.on&&rEnc()===want)RD.why='net'});return 1}
+  catch(e){P.busy=0;bad('ส่งข้อมูลผู้โดยสาร',e);return 0}};
+ /* ---------- ขึ้นรถของผู้เล่นคนอื่น ---------- */
+ const boardWhy=o=>{if(!o)return 'รถคันนี้ออกไปแล้ว';if(RD.on)return 'เจ้านั่งรถอยู่แล้ว';if(C.on)return 'เจ้านั่งในรถเช่าของเจ้าอยู่ ลงจากรถก่อน';if(!MW.inMw||indoor())return 'อยู่ในอาคาร ออกไปข้างนอกก่อน';{const ob=otherOn();if(ob)return ob}
+   if(o.s===0)return 'เจ้าของรถไม่ได้นั่งอยู่ในรถ รถล็อกไว้';if(o.lk)return 'เจ้าของรถล็อกประตูไว้ บอกเจ้าของให้กด 7 ปลดล็อก';if(movingRem(o))return 'รถกำลังวิ่งอยู่ รอให้รถจอดนิ่งก่อน';
+   if(remDist(o)>2)return 'ยืนห่างรถเกินไป เดินไปให้ถึงข้างรถก่อน';if(!RW.u||!RW.first)return 'ยังเชื่อมต่อข้อมูลผู้โดยสารไม่ได้ ลองใหม่อีกครั้ง';
+   if(seatsOf(o,RW.rows,keepOf(o)).length>=CT[o.t].seat-1)return 'รถเต็มแล้ว รถคันนี้มี '+CT[o.t].seat+' ที่นั่งรวมคนขับ';return ''};
+ const freeTxt=o=>{const T=CT[o.t],n=seatsOf(o,RW.rows,keepOf(o)).length;return 'ผู้โดยสาร '+n+' คน ที่ว่าง '+Math.max(0,T.seat-1-n)+' จาก '+(T.seat-1)+' ที่'};
+ const remMenu=u=>{try{const o=u?RN.cars.get(u):null;if(!o){tell('รถคันนี้ออกไปแล้ว',1);return false}const T=CT[o.t],why=boardWhy(o);
+   const it=[{t:why?'ขึ้นรถไม่ได้ '+why:'ขึ้นรถเป็นผู้โดยสาร '+freeTxt(o),a:'b'},{t:'ฟังข้อมูลรถ ขนาด และที่นั่ง',a:'i'},{t:'กลับ',a:'x'}];
+   menu(remName(o),it,{mw:'rcboard',ent:x=>{if(!x)return;if(x.a==='b'){shut();board(u)}else if(x.a==='i'){const q=RN.cars.get(u);if(!q){tell('รถคันนี้ออกไปแล้ว',1);return}tell(remName(q)+' '+T.sz+' ยาว '+T.L+' ก้าว กว้าง '+T.W+' ก้าว '+T.seat+' ที่นั่งรวมคนขับ '+freeTxt(q)+(q.lk?' ประตูล็อกอยู่':'')+(q.s===2?'':' ตัวรถกินที่ เดินชนได้ เดินอ้อมไป'),1)}else shut()}});return true}catch(e){bad('เมนูขึ้นรถของผู้เล่นคนอื่น',e);return false}};
+ const board=u=>{try{const o=u?RN.cars.get(u):null,why=boardWhy(o);if(why){RD.rejN++;tell('ขึ้นรถไม่ได้ '+why,1);return false}
+   const T=CT[o.t],L=seatsOf(o,RW.rows,keepOf(o)),used=new Set(L.map(r=>r.seat));let s=0;for(let i=1;i<T.seat;i++)if(!used.has(i)){s=i;break}if(!s){RD.rejN++;tell('ขึ้นรถไม่ได้ รถเต็มแล้ว',1);return false}
+   const now=Date.now();Object.assign(RD,{on:1,o:u,n:o.n,t:o.t,e:o.e,ej:(o.ej|0)%100,want:s,seat:s,x:o.x,y:o.y,h:headOf(o),sx:0,sy:0,mvT:0,moving:0,since:now,miss:0,chkT:0,win:0,wp:0,wT:0,saidS:1,stopT:now,hist:[],px:S.x,py:S.y,why:''});RD.boardN++;
+   lock(900);try{walk=false}catch(e){}wantAll(o.t);plAt('r_lncdo_1',.6,30);mp('mwrcdo');
+   setTimeout(()=>{try{if(!RD.on||RD.o!==u)return;posAllow();S.x=RD.x;S.y=RD.y;S.f=RD.h;posNote();RD.sx=S.x;RD.sy=S.y;cabSet(1);pl('r_lncdc_1',.6);mp('mwrcdc');
+     tell('ขึ้นรถแล้ว นั่ง'+seatName(RD.t,RD.seat)+' ใน'+T.n+' ของ '+RD.n+' รถพาเจ้าไปเอง กด Esc หรือ Enter ลงจากรถตอนรถจอด กด 6 ฟังว่าอยู่ที่ไหน กด 5 เปิดปิดกระจกฝั่งเจ้า กด 8 ฟังว่าในรถมีใคร',1)}catch(e){bad('ขึ้นรถของผู้เล่นคนอื่น',e)}},450);return true}catch(e){bad('ขึ้นรถของผู้เล่นคนอื่น',e);return false}};
+ /* ช่องที่ลงจากรถ: รอบตัวรถ เดินได้ กลางแจ้ง ไม่มีรถหรือคนอื่น ฝั่งซ้ายก่อน (ฝั่งผู้โดยสารของรถไทย) ฝั่งที่ไม่ใช่ผิวถนนก่อน */
+ const exitCell=o=>{try{const W0=Wd(),T9=W0.T,T=CT[RD.t]||CT[0];let cs,h,ax,ay;if(o&&o.s!==2&&o.cells&&o.cells.length){cs=o.cells;h=[0,2,4,6].indexOf(o.h)>=0?o.h:0;ax=o.x;ay=o.y}else{ax=RD.x;ay=RD.y;h=[0,2,4,6].indexOf(RD.h)>=0?RD.h:0;cs=bodyOf(ax,ay,h,[[ax,ay,h]],T)}
+   const bs=new Set(cs.map(c=>key9(c[0],c[1]))),occ=new Set(RN.cell.keys());if(C.has&&!C.on)body().forEach(c=>occ.add(key9(c[0],c[1])));const pm=plyMap(Date.now()),seen=new Set();let best=null,bsc=1e9;
+   cs.forEach(c=>{for(let d=0;d<8;d++){const x=c[0]+DXF[d],y=c[1]+DYF[d],k9=key9(x,y);if(seen.has(k9)||bs.has(k9))continue;seen.add(k9);const p=W0.loc(x,y);if(!p)continue;const k=W0.tileL(p[0],p[1]);if(!W0.WK[k]||!W0.CARK[k]||occ.has(k9)||pm.has(k9))continue;
+     const lat=(x-ax)*RX9(h)+(y-ay)*RY9(h),side=lat<=-T.W?0:lat>=1?4:2,sc=(k===T9.ROAD||k===T9.CROSS?20:0)+side+Math.max(Math.abs(x-ax),Math.abs(y-ay))*.1;if(sc<bsc){bsc=sc;best=[x,y]}}});return best}catch(e){bad('หาที่ลงจากรถ',e);return null}};
+ /* ช่องยืนที่ใกล้ที่สุดที่ไม่ใช่ผิวถนน (ทางเท้า ลาน หญ้า) ไม่ทับรถ ใช้ตอนกลับเข้าเกมแล้วขึ้นรถเดิมไม่ได้ */
+ const curbNear=(x,y)=>{try{const W0=Wd(),T9=W0.T,occ=new Set(RN.cell.keys());if(C.has&&!C.on)body().forEach(c=>occ.add(key9(c[0],c[1])));let best=null,bs=1e9;
+   for(let r=0;r<=12;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const cx=x+dx,cy=y+dy,p=W0.loc(cx,cy);if(!p)continue;const k=W0.tileL(p[0],p[1]);if(!W0.WK[k]||!W0.CARK[k]||occ.has(key9(cx,cy)))continue;
+     const sc=(k===T9.ROAD||k===T9.CROSS?100:0)+Math.hypot(dx,dy);if(sc<bs){bs=sc;best=[cx,cy]}}if(best&&bs<100)break}return best}catch(e){return null}};
+ /* ลงจากรถ: msg ข้อความนำ forced ลงเพราะระบบ (หาช่องลงไม่ได้ก็ยืนที่เดิม) noPlace ไม่ย้ายตำแหน่ง (ออกจากโลก ถูกย้ายไปแล้ว) rej ขึ้นไม่สำเร็จ (กลับไปยืนที่เดิมก่อนขึ้น) */
+ const rEnd=(msg,forced,noPlace,rej)=>{try{if(!RD.on)return false;const o=RN.cars.get(RD.o);let p=null;
+   if(!noPlace){p=rej&&Number.isFinite(RD.px)&&RD.px?[RD.px,RD.py]:exitCell(o);if(!p&&!forced){tell('ประตูรถติดสิ่งกีดขวางทุกด้าน รอให้รถขยับไปที่โล่งก่อนจึงลงได้',1);return false}if(!p)p=curbNear(RD.x,RD.y)}
+   RD.on=0;RD.endN++;RD.moving=0;pvClose(1);cabSet(1);if(p){posAllow();S.x=p[0];S.y=p[1];posNote()}try{walk=false}catch(e){}
+   if(!noPlace&&!rej){plAt('r_lncdo_1',.6,30);mp('mwrcdo');setTimeout(()=>{plAt('r_lncdc_1',.65,35);mp('mwrcdc')},500)}
+   if(!noPlace){let wh='';try{const W0=Wd();wh=W0&&W0.where?W0.where(S.x,S.y):''}catch(e){}tell((msg?msg+' ':'')+(rej?'':'ลงจากรถแล้ว ')+(wh?wh:''),1)}else if(msg)tell(msg,1);return true}catch(e){RD.on=0;bad('ลงจากรถของผู้เล่นคนอื่น',e);return false}};
+ const rExit=()=>{if(!RD.on)return false;if(Date.now()-RD.since<1200)return false;if(RD.moving){tell('รถยังวิ่งอยู่ ลงไม่ได้ รอให้รถจอดก่อน',1);return false}return rEnd('',0)};
+ const rKey=a=>{if(a==='enter'){rExit();return true}if(['fwd','back','left','right','tl','tr','snap'].indexOf(a)>=0){const now=Date.now();if(now-RD.lastSay>2500){RD.lastSay=now;tell('เจ้านั่งเป็นผู้โดยสาร คนขับเป็นคนพาไป กด Esc ลงจากรถตอนรถจอด กด 6 ฟังว่าอยู่ที่ไหน',1)}return true}return false};
+ const rKd=e=>{try{if(!RD.on||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+   const esc=e.code==='Escape'||e.key==='Escape',n={Digit5:5,Digit6:6,Digit8:8,Numpad5:5,Numpad6:6}[e.code];if(!esc&&!n)return;e.preventDefault();e.stopImmediatePropagation();if(esc)rExit();else if(n===5)rWin();else if(n===6)rInfo();else rPax()}catch(x){bad('ปุ่มของผู้โดยสาร',x)}};
+ const rInfo=()=>{try{if(!RD.on)return;const T=CT[RD.t]||CT[0],H=RD.hist;let sp=0;if(H.length>=2){const a=H[0],b=H[H.length-1],dt=(b[0]-a[0])/1000;if(dt>.3)sp=Math.round(Math.hypot(b[1]-a[1],b[2]-a[2])/dt*KMH)}
+   let wh='';try{const W0=Wd();wh=W0&&W0.where?W0.where(S.x,S.y):''}catch(e){}const o=RN.cars.get(RD.o);
+   tell('นั่ง'+seatName(RD.t,RD.seat)+' ใน'+T.n+' ของ '+RD.n+' '+(o&&o.s===0?'คนขับลงจากรถแล้ว รถจอดอยู่ ':RD.moving?'รถกำลังวิ่ง ราว '+sp+' กิโลเมตรต่อชั่วโมง ไปทาง'+DIRN[RD.h]+' ':'รถจอดอยู่ หันไปทาง'+DIRN[RD.h]+' ')+(wh||'')+' กระจกฝั่งเจ้า'+(RD.win?'เปิด':'ปิด'),1)}catch(e){bad('ฟังว่าอยู่ที่ไหน',e)}};
+ const rWin=()=>{if(!RD.on)return;const now=Date.now();if(now<RD.wT){tell('กระจกกำลังเลื่อนอยู่',1);return}RD.win=RD.win?0:1;const f=RD.win?'r_lncwd_1':'r_lncwu_1';RD.wF=RD.wp;RD.wT0=now;let d=4000;try{const U=U9();if(U&&U.KN&&U.KN.dur&&U.KN.dur[f])d=Math.round(U.KN.dur[f]*1000)}catch(e){}
+   RD.wT=now+d;RD.wD=d;pl(f,.55);mp(RD.win?'mwrcwd':'mwrcwu');tell(RD.win?'เปิดกระจกฝั่งที่นั่งของเจ้า เสียงข้างนอกดังเข้ามา':'ปิดกระจกฝั่งที่นั่งของเจ้า',1)};
+ const rPax=()=>{try{const o=RN.cars.get(RD.o);if(!RD.on||!o)return;const me=myId(),L=seatsOf(o,RW.rows,keepOf(o));tell('ในรถมีคนขับ '+RD.n+(o.s===0?' ลงจากรถแล้ว':'')+' ผู้โดยสาร '+L.length+' คน '+L.map(r=>(r.u===me?'เจ้า':r.n)+' '+seatName(RD.t,r.seat)).join(' ')+(o.lk?' ประตูล็อกอยู่':''),1)}catch(e){bad('ฟังว่าในรถมีใคร',e)}};
+ /* ---------- เสียงเครื่องในห้องโดยสารของผู้โดยสาร: ไฟล์ในรถของรถคันนั้น ระดับเสียงตามช่วงรอบเครื่องที่คนขับส่งมา ช่อง skill ไม่ผ่านตัวกรองห้องโดยสาร ---------- */
+ const pvClose=q=>{const v=PV.v;PV.v=null;if(!v)return;try{const t=v.c.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,q?.03:.1);v.s.stop(t+(q?.15:.6))}catch(e){}};
+ const pvCode=cd=>{try{if(cd==='crx'){pvClose(0);PV.t=0;return}const m=/^cr([0-5])([0-9])$/.exec(cd);if(!m||!RD.on)return;const T=CT[+m[1]];if(!T)return;PV.t=Date.now();PV.b=+m[2];const f=T.f[0];let v=PV.v;if(v&&v.n!==f){pvClose(1);v=null}
+   if(!v){const H=H2();if(!H)return;const c=H.c();if(!c)return;const b=H.buf(f);if(!b){H.want(f);return}const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;const lp=H.lp(f);if(lp&&lp[1]>lp[0]&&lp[1]<=b.duration){s.loopStart=lp[0];s.loopEnd=lp[1]}g.gain.value=0;s.connect(g);g.connect(H.bus(c,'skill'));
+    s.start(c.currentTime,lp?lp[0]+Math.random()*(lp[1]-lp[0])*.9:0);s.onended=()=>{try{s.disconnect();g.disconnect()}catch(e){}};v=PV.v={s,g,c,n:f};PV.opn++}
+   const t=v.c.currentTime,H=H2();v.s.playbackRate.setTargetAtTime(rateT(T,T.id+(T.rd-T.id)*PV.b/9),t,.25);v.g.gain.setTargetAtTime(Math.min(1,T.g[0]*(1+.3*RD.wp)*(H&&H.med?H.med():1)),t,.2)}catch(e){bad('เสียงเครื่องในรถของคนอื่น',e)}};
+ /* ---------- รอบของผู้โดยสาร (ทุก 50 มิลลิวินาทีในลูปรถ) ---------- */
+ const rideTick=now=>{if(!RD.on)return;try{
+   if(!MW.inMw){rEnd('',1,1);return}if(indoor()){rEnd('',1);return}
+   if(RD.why==='net'){RD.why='';rEnd('ขึ้นรถไม่สำเร็จ ส่งข้อมูลไปเซิร์ฟเวอร์ไม่ได้',1,0,1);return}
+   const o=RN.cars.get(RD.o);
+   if(!o||o.t!==RD.t||o.e!==RD.e){if(!RD.miss)RD.miss=now;if(now-RD.miss>8000)rEnd('รถของ '+RD.n+' ไม่อยู่ในย่านแล้ว เจ้าของอาจคืนรถ หมดสัญญา หรือออกจากเกม',1);return}RD.miss=0;
+   if(((o.ej|0)%100)!==RD.ej){rEnd('เจ้าของรถเชิญผู้โดยสารทุกคนลงจากรถ',1);return}
+   if(now-RD.since<450)return;/* ระหว่างเปิดประตูขึ้นรถ */
+   if(o.x!==RD.x||o.y!==RD.y){RD.x=o.x;RD.y=o.y;RD.mvT=now;RD.hist.push([now,o.x,o.y])}RD.h=headOf(o);if(RD.hist.length&&now-RD.hist[0][0]>4000)RD.hist=RD.hist.filter(q=>now-q[0]<4000);
+   if(S.x!==RD.x||S.y!==RD.y){if(RD.sx&&(S.x!==RD.sx||S.y!==RD.sy)&&Math.max(Math.abs(S.x-RD.sx),Math.abs(S.y-RD.sy))>3){RD.cutN++;rEnd('',1,1);return}/* ระบบอื่นย้ายเจ้าไปที่อื่น (ตาย เคลื่อนย้าย) จบการนั่งรถ */
+    posAllow();S.x=RD.x;S.y=RD.y;S.f=RD.h;posNote();RD.sx=S.x;RD.sy=S.y}
+   const mv=o.s===2&&now-RD.mvT<1500;if(mv&&!RD.moving){RD.moving=1;if(RD.saidS&&now-RD.stopT>2500)tell('รถออกตัว',1);RD.saidS=0}else if(!mv&&RD.moving){RD.moving=0;RD.stopT=now}
+   if(!RD.moving&&!RD.saidS&&now-RD.stopT>2000){RD.saidS=1;tell('รถจอดแล้ว ลงได้ กด Esc',1)}
+   {const tg=RD.win?1:0;if(now>=RD.wT)RD.wp=tg;else{const k=Math.max(0,Math.min(1,(now-RD.wT0)/(RD.wD||4000)));RD.wp=RD.wF+(tg-RD.wF)*k}}
+   cabSet();if(PV.v&&now-PV.t>3000)pvClose(0);
+   try{if(walk){walk=false;const n9=Date.now();if(n9-RD.lastSay>2500){RD.lastSay=n9;tell('เจ้านั่งเป็นผู้โดยสาร เดินไปที่หมายเองไม่ได้ บอกคนขับให้พาไป หรือกด Esc ลงจากรถตอนรถจอด',1)}}}catch(e){}
+   if(now-RD.chkT>=500){RD.chkT=now;const me=myId(),L=seatsOf(o,RW.rows,keepOf(o)),mine=L.find(r=>r.u===me);
+    if(mine){if(mine.seat!==RD.seat){RD.seat=mine.seat;tell('ย้ายไปนั่ง'+seatName(RD.t,RD.seat),1)}}
+    else if(RW.u&&RW.first&&RW.mine&&RW.mine===rEnc()&&RW.rows.has(me)&&!RW.pub.busy){rEnd('รถเต็มแล้ว มีคนขึ้นก่อนเจ้า เบาะไม่พอ',1,0,1);return}
+    else if(now-RD.since>15000&&!RW.mine){rEnd('ขึ้นรถไม่สำเร็จ ส่งข้อมูลไปเซิร์ฟเวอร์ไม่ได้',1,0,1);return}}
+  }catch(e){RD.err++;bad('นั่งรถของผู้เล่นคนอื่น',e)}};
+ /* ---------- คนขับ: รายชื่อผู้โดยสารของรถเจ้า บอกตอนมีคนขึ้นลง ล็อกประตู เชิญทุกคนลง ---------- */
+ const myCar=()=>({u:myId(),t:C.t,e:Math.floor((+C.e||0)/1000)*1000,ej:(C.ej|0)%100,x:C.x,y:C.y});
+ const paxTick=now=>{if(now-PAX.t<1000)return;PAX.t=now;try{if(!C.has||!MW.inMw||!RW.u||!RW.first||!u9(myId())){if(PAX.L.length){PAX.L=[];PAX.k=''}PAX.first=1;return}
+   const o=myCar(),L=seatsOf(o,RW.rows,keepOf(o)),k=L.map(r=>r.u+':'+r.seat).join(',');if(k===PAX.k){PAX.first=0;return}const was=PAX.L;PAX.k=k;PAX.L=L;if(PAX.first){PAX.first=0;return}
+   const inn=L.filter(r=>!was.some(q=>q.u===r.u)),out=was.filter(r=>!L.some(q=>q.u===r.u)),T=TY(),free=Math.max(0,T.seat-1-L.length);
+   if(inn.length){PAX.in+=inn.length;tell(inn.map(r=>r.n+' ขึ้นรถ นั่ง'+seatName(C.t,r.seat)).join(' ')+' ผู้โดยสาร '+L.length+' คน ที่ว่าง '+free+' ที่'+(C.on?' กด 8 ดูผู้โดยสาร กด 7 ล็อกประตู':''),1)}
+   if(out.length){PAX.out+=out.length;tell(out.map(r=>r.n).join(' ')+' ลงจากรถแล้ว ผู้โดยสารเหลือ '+L.length+' คน',1)}}catch(e){bad('ผู้โดยสารในรถ',e)}};
+ const lockT=()=>{if(!C.has||!C.on)return;const now=Date.now();if(now-C.lkT<1500){tell('รอสักครู่',1);return}C.lkT=now;C.lk=C.lk?0:1;C.lkN++;
+   tell(C.lk?'ล็อกประตูแล้ว คนอื่นขึ้นรถไม่ได้ ผู้โดยสารที่นั่งอยู่ลงได้ตามปกติ':'ปลดล็อกประตูแล้ว คนอื่นขึ้นรถได้ ที่ว่าง '+Math.max(0,TY().seat-1-PAX.L.length)+' ที่',1)};
+ const ejectAll=()=>{if(!C.has||!C.on)return false;if(C.v>.5){tell('หยุดรถก่อน จึงเชิญผู้โดยสารลงได้',1);return false}if(!PAX.L.length){tell('ไม่มีผู้โดยสารในรถ',1);return false}C.ej=((C.ej|0)+1)%100;C.ejN++;tell('เชิญผู้โดยสารทุกคนลงจากรถแล้ว '+PAX.L.length+' คน',1);return true};
+ const paxMenu=()=>{try{if(!C.has)return;const T=TY(),L=PAX.L,it=[{t:'ผู้โดยสาร '+L.length+' คน จาก '+(T.seat-1)+' ที่นั่ง ประตู'+(C.lk?'ล็อกอยู่':'ไม่ได้ล็อก')}];L.forEach(r=>it.push({t:r.n+' นั่ง'+seatName(C.t,r.seat)}));
+   if(C.on){it.push({t:C.lk?'ปลดล็อกประตู ให้คนอื่นขึ้นรถได้ (ปุ่ม 7)':'ล็อกประตู ไม่ให้คนอื่นขึ้นรถ (ปุ่ม 7)',a:'lk'});if(L.length)it.push({t:'เชิญผู้โดยสารทุกคนลงจากรถ (ต้องจอดรถก่อน)',a:'ej'})}it.push({t:'กลับ',a:'x'});
+   menu('ผู้โดยสารใน'+T.n,it,{mw:'rcpax',ent:x=>{if(!x)return;if(x.a==='lk'){shut();lockT()}else if(x.a==='ej'){shut();ejectAll()}else if(x.a==='x')shut();else tell(x.t,1)}})}catch(e){bad('เมนูผู้โดยสาร',e)}};
+ /* ---------- หลุดหรือรีสตาร์ต: กลับที่นั่งเดิม (แบบเกม Life in Nature) ---------- */
+ const rRestore=()=>{try{if(RD.rst||!MW.inMw)return;const n9=Date.now();if(!RD.rstT)RD.rstT=n9;if(!RW.u||!RW.first||!RN.u||!RN.first){if(n9-RD.rstT>20000)RD.rst=1;return}/* เชื่อมต่อไม่ได้นานเกินไป ตัดสินว่าไม่มีแถวเก่า */
+   if(!RD.rdyT)RD.rdyT=n9;if(n9-RD.rdyT<2500)return;/* รอตำแหน่งออนไลน์ของคนรอบตัวมาครบก่อน */RD.rst=1;
+   const me=myId(),r0=RW.rows.get(me);if(!r0||RD.on||C.on)return;const now=sNow(),r=rDec(me,r0,now),o=r?RN.cars.get(r.o):null;
+   const back=!!r&&!!o&&o.t===r.t&&o.e===r.e&&((o.ej|0)%100)===r.j&&now-r.rt<RBACK&&!indoor()&&!otherOn();
+   if(back){const L=seatsOf(o,RW.rows,u=>u===me||keepOf(o)(u)),mine=L.find(q=>q.u===me);if(mine){const n0=Date.now();Object.assign(RD,{on:1,o:o.u,n:o.n,t:o.t,e:o.e,ej:r.j,want:r.s,seat:mine.seat,x:o.x,y:o.y,h:headOf(o),sx:0,sy:0,mvT:0,moving:0,since:n0-500,miss:0,chkT:0,win:0,wp:0,wT:0,saidS:1,stopT:n0,hist:[],px:S.x,py:S.y,why:''});RD.restN++;
+     posAllow();S.x=RD.x;S.y=RD.y;S.f=RD.h;posNote();RD.sx=S.x;RD.sy=S.y;cabSet(1);tell('กลับขึ้นนั่ง'+seatName(RD.t,RD.seat)+'ใน'+CT[RD.t].n+' ของ '+RD.n+' ที่เดิมแล้ว กด Esc ลงจากรถตอนรถจอด',1);return}}
+   const p=curbNear(S.x,S.y);if(p&&(p[0]!==S.x||p[1]!==S.y)){posAllow();S.x=p[0];S.y=p[1];posNote()}tell('เจ้าหลุดจากเกมตอนนั่งรถ'+(o?CT[o.t].n+' ของ '+o.n:'')+' กลับมาแล้วขึ้นรถคันเดิมไม่ได้ ลงยืนข้างทางแล้ว',1)}catch(e){bad('กลับที่นั่งเดิม',e)}};
+ /* คนขับ: ตอนเซฟนั่งที่นั่งคนขับอยู่ (crS) กลับขึ้นที่นั่งเดิมเมื่อพร้อม (อยู่ในโลกปัจจุบัน นอกอาคาร ไม่ได้ทำอย่างอื่นอยู่) เครื่องดับไว้เพื่อความปลอดภัย */
+ const seatBack=()=>{try{if(!C.seatBk)return;if(!C.has||C.on||RD.on||!MW.inMw||indoor()||otherOn()||Date.now()-C.seatBk>30000){C.seatBk=0;return}if(Math.max(Math.abs(S.x-C.x),Math.abs(S.y-C.y))>60){C.seatBk=0;return}
+   C.seatBk=0;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();try{walk=false}catch(e){}C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;C.sk='';C.rsN++;ptSync();cabSet(1);svPut(1);
+   tell('กลับขึ้นนั่งที่นั่งคนขับ'+TY().n+'ที่เดิมแล้ว '+(C.eng?'เครื่องติดอยู่':'เครื่องดับอยู่ กด 3 สตาร์ท')+' กด Esc ลงจากรถ',1)}catch(e){bad('กลับที่นั่งคนขับ',e)}};
+ /* รอบรวมทุก 50 มิลลิวินาที: ผู้โดยสาร รหัส crp ตอนรถวิ่ง (ผู้โดยสารรถเช่าและคนซ้อนวิน) รายชื่อผู้โดยสารของคนขับ ล้างตารางเก่า */
+ const rTick=now=>{try{remLive(now);rideTick(now);if(now-C.crpT>=1500&&MW.inMw){let rd=RD.on&&(RD.moving||now-RD.mvT<3000);if(!rd){try{const P9=MW.sys.phone;rd=!!(P9&&P9.riding&&P9.riding())}catch(e){}}if(rd){C.crpT=now;mp('crp')}}
+   paxTick(now);if(!RD.on&&PV.v)pvClose(1);if(now-C.vpT>5000){C.vpT=now;VEHP.forEach((t,u)=>{if(now-t>8000)VEHP.delete(u)})}}catch(e){bad('รอบผู้โดยสาร',e)}};
+
+ /* ---------- รอบ 224: เตือนสิ่งขวางทางล่วงหน้าแบบเกม Life in Nature (กฎ 224.40 และรายงาน reports/life-in-nature-cars-items-sounds.md ข้อ 2.7) ----------
+    คนขับเดินหน้าเร็วกว่า 1 เมตรต่อวินาที (ไม่ได้ขับอัตโนมัติ) มองทางข้างหน้าเต็มความกว้างรถ 100 ก้าว เจอรถที่จอดอยู่ คนที่ยืนอยู่ สิ่งของ หรือขอบทางที่รถไปต่อไม่ได้ บอกทันทีว่าเป็นอะไร ห่างกี่ก้าว
+    เหลือ 20 ก้าวนับถอยหลังทุก 5 ก้าว (20 15 10 5) ไม่เตือนรถที่วิ่งอยู่ในจราจร (รถติดเป็นเรื่องปกติ ระบบเบรกฉุกเฉินดูแลอยู่) ข้อความเตือนพูดเฉพาะคนขับ ผู้โดยสารไม่ได้ยิน (กฎ 224.39) */
+ const AH={k:'',bk:9,t:0,sayT:0,n:0};
+ const aheadWhy=(x,y)=>{if(!carOk(x,y))return cellWhy(x,y,0);const k9=key9(x,y);{const rc=RN.cell.get(k9);if(rc)return CT[rc.t].n+' ของ '+rc.n+' จอดอยู่'}{const pn=ptMap().get(k9);if(pn)return pn}if(plyMap(Date.now()).get(k9))return 'ผู้เล่นอีกคนยืนอยู่';return ''};
+ const aheadTick=now=>{try{if(!C.on||C.auto||C.g<=0||C.v<1){if(C.v<.3){AH.k='';AH.bk=9}return}if(now-AH.t<300)return;AH.t=now;const T=TY();let hit='',dd=0,hk='';
+   for(let k=1;k<=100&&!hit;k++){const bx=C.x+DXF[C.h]*(T.fr+k),by=C.y+DYF[C.h]*(T.fr+k);for(let j=0;j<T.W;j++){const x=bx-RX9(C.h)*j,y=by-RY9(C.h)*j,w=aheadWhy(x,y);if(w){hit=w;dd=k;hk=key9(x,y)+'|'+C.h;break}}}
+   if(!hit){AH.k='';AH.bk=9;return}const bk=dd<=20?Math.ceil(dd/5):9;
+   if(hk!==AH.k){if(now-AH.sayT<1500&&AH.k)return;AH.k=hk;AH.bk=bk;AH.sayT=now;AH.n++;tell('ข้างหน้ามี'+hit+' ห่าง '+dd+' ก้าว',1);return}
+   if(bk<AH.bk){AH.bk=bk;AH.sayT=now;AH.n++;tell('เหลือ '+dd+' ก้าว',1)}}catch(e){bad('เตือนสิ่งขวางทางข้างหน้า',e)}};
+ /* มาถึงโลกปัจจุบัน (ข้ามประตูมิติหรือเข้าเกม) มีรถจอดอยู่ในระยะ 15 ก้าว บอกทันทีว่าคันไหนอยู่ทางไหน กันเดินชนรถที่ไม่มีทางได้ยินมาก่อน (กฎ 224.40) */
+ const arrTick=()=>{try{if(RD.arr||!MW.inMw||!RN.u||!RN.first)return;RD.arr=1;if(indoor()||RD.on||C.on)return;const L=[];RN.cars.forEach(o=>{if(o.s===2)return;const d=remDist(o);if(d<=15)L.push([d,o])});
+   if(C.has){const d=dist();if(d<=15&&d>2)L.push([d,{t:C.t,n:'เจ้า',own:1}])}if(!L.length)return;L.sort((a,b)=>a[0]-b[0]);
+   tell('ระวัง มีรถจอดอยู่ใกล้ '+L.slice(0,3).map(e=>(e[1].own?'รถเช่าของเจ้า ':CT[e[1].t].n+' ของ '+e[1].n+' ')+'ห่าง '+e[0]+' ก้าว').join(' ')+' เดินชนได้ ต้องเดินอ้อม',1)}catch(e){bad('บอกรถที่จอดใกล้ตอนมาถึง',e)}};
+ /* ---------- ข่าว F5 และคู่มือ U ของรอบ 224 ---------- */
+ const H224='รอบ 224: รถไปได้ทุกที่นอกอาคาร คนอื่นขึ้นรถได้ตามจำนวนเบาะ แบบเกม Life in Nature';
+ const NB224=['รถเช่าไปได้ทุกที่นอกอาคารแล้ว ทั้งถนน ทางเท้า สนามหญ้าในสวน ทางเดินในสวน ลานกรวดในที่ดินว่าง ลานหน้าร้าน และลานหน้าคอนโด ส่วนในอาคาร กำแพง รั้ว ต้นไม้ และเกาะกลางถนนยังผ่านไม่ได้',
+  'นอกถนนรถจำกัดความเร็วเองตามพื้น ทางเท้าและทางเดินในสวน 15 กิโลเมตรต่อชั่วโมง ลานคอนกรีต 20 สนามหญ้าและลานกรวด 30 เกมบอกทุกครั้งที่รถขึ้นพื้นใหม่ ป้าย ม้านั่ง และคนที่ยืนประจำจุดขับทับไม่ได้ ระบบเบรกฉุกเฉินหยุดให้',
+  'ห้ามจอดบนทางเท้าและทางม้าลาย ห้ามจอดใกล้ประตูมิติ หน้าประตูอาคาร หรือขวางจุดบริการ และห้ามจอดขวางทางเดินจนคนผ่านไม่ได้ เกมบอกเหตุผลถ้าจอดตรงนั้นไม่ได้',
+  'คนอื่นขึ้นรถได้ตามจำนวนเบาะจริง รถเก๋งเล็ก รถเก๋งกลาง และรถหรู 5 ที่นั่ง รถตู้ 12 ที่นั่ง รถสปอร์ต 4 ที่นั่ง รถบรรทุกหกล้อ 3 ที่นั่ง รวมคนขับ เต็มแล้วขึ้นไม่ได้',
+  'ขึ้นรถของคนอื่น: เจ้าของต้องนั่งที่นั่งคนขับและจอดรถอยู่ ยืนข้างรถแล้วกด Enter เลือก ขึ้นรถเป็นผู้โดยสาร รถพาไปเอง กด Esc หรือ Enter ลงตอนรถจอด กด 6 ฟังว่าอยู่ที่ไหน กด 5 เปิดปิดกระจกฝั่งตัวเอง กด 8 ฟังว่าในรถมีใคร',
+  'เจ้าของรถ: กด 7 ล็อกหรือปลดล็อกประตู กด 8 ดูผู้โดยสารและเชิญทุกคนลง เกมบอกเมื่อมีคนขึ้นหรือลง มีผู้โดยสารอยู่คืนรถไม่ได้ และรถลากไม่ลากรถที่มีคนนั่ง',
+  'ผู้โดยสารได้ยินเสียงเครื่องจากในห้องโดยสาร คนข้างนอกไม่ได้ยินเสียงเท้าของคนที่นั่งรถอยู่แล้ว (เดิมได้ยินเสียงเท้าวิ่งรัวตอนรถผ่าน) นั่งรถไม่นับเป็นก้าวเดิน',
+  'น้ำมันเตือนที่ 20 10 และ 5 ลิตร บอกว่าวิ่งได้อีกกี่กิโลเมตร หลุดเน็ตหรือปิดเกมตอนนั่งรถ กลับมาภายใน 30 นาทีได้นั่งที่เดิม คนขับก็กลับที่นั่งคนขับ',
+  'ขับเดินหน้าอยู่ เกมเตือนล่วงหน้า 100 ก้าวเมื่อข้างหน้ามีรถจอด คนยืนอยู่ สิ่งของ หรือขอบทาง บอกว่าเป็นอะไร ห่างกี่ก้าว เหลือ 20 ก้าวนับถอยหลังทุก 5 ก้าว มาถึงโลกปัจจุบันแล้วมีรถจอดใกล้ในระยะ 15 ก้าว เกมบอกทันที',
+  'ประกาศโดย รักษ์ขนม'];
+ const TT224='รถไปได้ทุกที่และผู้โดยสาร รอบ 224',GD224=NB224.slice(0,NB224.length-1).concat(['ปุ่มของผู้โดยสาร: Esc หรือ Enter ลงจากรถ 5 กระจก 6 ฟังว่าอยู่ที่ไหนและความเร็ว 8 ในรถมีใคร ลูกศรและปุ่มเดินใช้ไม่ได้ระหว่างนั่งรถ มือถือมีปุ่มตามสถานการณ์ครบทุกคำสั่ง',
+  'ปุ่มของคนขับเพิ่ม: 7 ล็อกประตู 8 ผู้โดยสาร มือถือมีปุ่มล็อกประตูและปุ่มผู้โดยสารในปุ่มตามสถานการณ์ ปุ่มเดิม 1 ถึง 6 ใช้ได้เหมือนเดิม']);
+ const old224=n=>{const g=String(n&&n.gd||'');const m=/^r(\d{3})/.exec(g);return !!m&&+m[1]<224};
+ const nPut224=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&/^r223/.test(String(n.gd||''))))return 0;
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r224'&&Number.isFinite(n.id)&&(old224(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r224');let f=0;
+   if(o){if(o.id<=mx){o.id=mx+10;f=1}}else{NEWS.push({id:mx+10,d:'2026-12-13',c:[C_MAP,C_SYS],gd:'r224',h:H224,b:NB224.slice()});f=1}return f}catch(e){bad('ข่าวรอบ 224',e)}return 0};
+ const newsOk224=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r224');return !!n&&!NEWS.some(x=>x&&x!==n&&(old224(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const gOpen224=()=>{try{menu('คู่มือ '+TT224,GD224.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rcguide224',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 224',e)}};
+ const gPut224=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r224!==gOpen224){G0.r224=gOpen224;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT224);if(!e){G.push([TT224,GD224.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD224.length||e[1].some((t,i)=>t!==GD224[i])){e[1]=GD224.slice();f++}}}catch(e){}return f};
  /* ---------- ให้ระบบอื่นถาม ---------- */
  const cells=()=>{try{const W0=Wd();if(!C.has||!W0)return [];return body().map(c=>W0.loc(c[0],c[1])).filter(Boolean)}catch(e){return []}};
  const blkAt=(nx,ny,fx,fy)=>{try{{const rc=RN.cell.get(key9(nx,ny));if(rc&&rc!==RN.cell.get(key9(fx,fy)))return 'ชน'+CT[rc.t].n+' ของ '+rc.n+(rc.s===1?' ที่จอดอยู่ เจ้าของนั่งอยู่ในรถ':' ที่จอดอยู่')+' เดินอ้อมไป'}/* รอบ 223 ส่วนที่ 2: รถของผู้เล่นคนอื่นที่จอดอยู่เดินทะลุไม่ได้ ยืนติดอยู่ในตัวรถก้าวออกได้ */
@@ -488,7 +741,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    let f=0,o2=o;if(o){if(o.id<=mx){o.id=mx+10;f=1}}else{o2={id:mx+10,/* เว้นเลข 9 ช่อง: ข่าวส่วนย่อยของรอบก่อนที่ลงทีหลังได้เลขต่อจากเลขสูงสุดของรอบเก่า จะไม่ชนหรือเลยข่าวรอบ 223 (บั๊กรอบ 223: บัญชีทั่วไป ข่าวรอบ 222 ส่วนที่ลงทีหลังได้เลขเท่ากัน rc_news ฟ้องชั่วคราว) */d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r223',h:H23,b:NB23.slice()};NEWS.push(o2);f=1}
    /* รอบ 223 ส่วนที่ 2 อยู่เหนือข่าวรอบ 223 เสมอ */const q=NEWS.find(n=>n&&n.gd==='r223b');if(!q){NEWS.push({id:o2.id+1,d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r223b',h:H23B,b:NB23B.slice()});f=1}else if(!(q.id>o2.id)){q.id=o2.id+1;f=1}return f}catch(e){bad('ข่าวรอบ 223',e)}return 0};
  const newsOk23=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r223'),q=NEWS.find(x=>x&&x.gd==='r223b');return !!n&&!!q&&q.id>n.id&&!NEWS.some(x=>x&&x!==n&&x!==q&&(old23(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
- const TT23='ร้านเช่ารถและรถยนต์ รอบ 223',GD23=NB23.slice(0,7).concat(NB23B.slice(0,5),[HOW]);
+ const TT23='ร้านเช่ารถและรถยนต์ รอบ 223',GD23=NB23.slice(0,7).concat(NB23B.slice(0,5),[HOW]).map(t=>t.replace('ขับได้บนถนนเท่านั้น ห้ามขึ้นทางเท้า','ตั้งแต่รอบ 224 ขับได้ทุกพื้นกลางแจ้ง นอกถนนจำกัดความเร็วตามพื้น').replace('ขนาดเท่าไร ขึ้นได้เฉพาะรถของตัวเอง','ขนาดเท่าไร ตั้งแต่รอบ 224 ขึ้นเป็นผู้โดยสารได้ตามจำนวนเบาะ'));/* รอบ 224: คู่มือไม่บอกกฎเก่าที่เปลี่ยนแล้ว ข่าวรอบ 223 เก็บข้อความเดิมไว้ครบ */
  const gOpen23=()=>{try{menu('คู่มือ '+TT23,GD23.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rcguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 223',e)}};
  const gPut23=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r223!==gOpen23){G0.r223=gOpen23;f++}if(G0.r223b!==gOpen23){G0.r223b=gOpen23;f++}/* รอบ 223 ส่วนที่ 2: ข่าว r223b เปิดคู่มือละเอียดเดียวกัน (คู่มือมีเรื่องรถของผู้เล่นคนอื่นแล้ว) ตัวตรวจตอนเริ่มกำหนดให้ข่าวทุกข่าวมีคู่มือ */}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT23);if(!e){G.push([TT23,GD23.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD23.length||e[1].some((t,i)=>t!==GD23[i])){e[1]=GD23.slice();f++}}}catch(e){}return f};
@@ -520,19 +773,31 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      const o2=dec('t'+i,{n:'ทดสอบ',m:encCore(i,2,eS,0,0,0,[],t),t:now},now);T(!!o2&&o2.s===2&&!o2.cells.length,'ถอดข้อความรถกำลังวิ่งไม่ได้ '+t.k)});
    const dsk=[W0.X0+R.desk[0],W0.Y0+R.desk[1]];
    T(['c1|9|0|'+eS+'|'+x0+'|'+y0+'|0|','c1|0|0|'+eS+'|'+x0+'|'+y0+'|1|','c1|0|0|'+(eS-7200)+'|'+x0+'|'+y0+'|0|','c1|0|0|'+eS+'|'+dsk[0]+'|'+dsk[1]+'|0|','c1|0|2|'+eS+'|'+x0+'|'+y0+'|0|','c1|0|0|'+eS+'|'+x0+'|'+y0+'|0|x','x'].every(m=>!dec('t',{n:'ทดสอบ',m,t:now},now))&&!dec('t',{n:5,m:'c1|0|0|'+eS+'|'+x0+'|'+y0+'|0|',t:now},now),'ข้อความรถเสียหรือหมดสัญญาต้องไม่นับ')}catch(e){E.push('ตรวจช่องรับรถและข้อความรถของผู้เล่นคนอื่นไม่ได้ '+e.message)}
+  /* รอบ 224: แบ่งเบาะแบบเดียวกันทุกเครื่อง ข้อความผู้โดยสาร พื้นและความเร็ว ข่าวและคู่มือ */
+  try{const now=sNow(),eS=Math.floor(now/1000)+3600,o={u:'own1',t:3,e:eS*1000,ej:0},rows=new Map(),mk=(u,s,dt,j)=>rows.set(u,{n:'คน'+u,m:'p1|own1|'+s+'|3|'+eS+'|'+(j|0),t:now-dt});
+   mk('pa',1,9000);mk('pb',1,8000);mk('pc',2,7000);const L=seatsOf(o,rows,null);T(L.length===2&&L[0].u==='pa'&&L[0].seat===1&&L[1].u==='pb'&&L[1].seat===2&&!L.some(r=>r.u==='pc'),'แบ่งเบาะรถบรรทุก 3 ที่นั่งผิด (คนที่ขึ้นก่อนได้เบาะก่อน เต็มแล้วคนหลังไม่ได้นั่ง)');
+   mk('pd',1,6000,5);T(seatsOf(o,rows,null).length===2&&seatsOf(Object.assign({},o,{ej:5}),rows,null).map(r=>r.u).join()==='pd','ผู้โดยสารที่ขึ้นก่อนเจ้าของเชิญลงต้องไม่นับ');
+   T(seatsOf(o,rows,u=>u!=='pa').map(r=>r.u+r.seat).join()==='pb1,pc2','คนที่ออฟไลน์แล้วต้องไม่กินเบาะ');
+   const r0=rDec('pz',{n:'ทดสอบ',m:'p1|own1|2|3|'+eS+'|0',t:now},now);T(!!r0&&r0.o==='own1'&&r0.s===2&&r0.t===3&&r0.e===eS*1000&&r0.j===0,'ถอดข้อความผู้โดยสารผิด');
+   T(['p1|own1|2|9|'+eS+'|0','p1|own 1|2|3|'+eS+'|0','p1|own1|2|3|'+eS,'x'].every(m=>!rDec('pz',{n:'ทดสอบ',m,t:now},now))&&!rDec('pz',{n:'ทดสอบ',m:'p1|own1|2|3|'+eS+'|0',t:now+600000},now),'ข้อความผู้โดยสารเสียต้องไม่นับ');
+   T(CT.every((t,i)=>{for(let s=1;s<t.seat;s++){const n=seatName(i,s);if(!n||BAD.test(n))return false}return true})&&seatName(2,11)==='เบาะแถว 5 ซ้าย'&&seatName(0,1)==='เบาะหน้าข้างคนขับ','ชื่อเบาะผิด');
+   T(capOf([])===0&&SURF.side[1]===15&&SURF.grass[1]===30&&SURF.yard[1]===20,'ความเร็วตามพื้นผิด');
+   T(ttEnc().length<=90&&TTRE.test(ttEnc()),'ช่องล็อกประตูผิดรูป');
+   T(NB224.length>=6&&GD224.length>=10&&NB224.concat(GD224,[H224,TT224]).every(t=>typeof t==='string'&&t.trim()&&!BAD.test(t)),'ข่าวหรือคู่มือรอบ 224 ผิด')}catch(e){E.push('ตรวจระบบผู้โดยสารไม่ได้ '+e.message)}
   return E};
  const fileList=()=>{const o=new Set();CT.forEach(t=>{t.f.forEach(f=>o.add(f));o.add(t.hn)});SHARED.forEach(f=>o.add(f));return Array.from(o)};
- const eject=()=>{if(!C.on)return false;C.v=0;C.on=0;C.th=0;C.br=0;C.auto=0;C.path=null;cabSet(1);pkSet();ptSync();svPut(1,1);return true};
+ const eject=()=>{if(RD.on){rEnd('',1);return true}/* รอบ 224: หมดสติตอนนั่งรถคนอื่น ลงข้างรถ */if(!C.on)return false;C.v=0;C.on=0;C.th=0;C.br=0;C.auto=0;C.path=null;cabSet(1);pkSet();ptSync();svPut(1,1);return true};
  MW.reg('car',{eject,C,CT,FUEL,PSRC,RULE,HOW,H23,NB23,TT23,GD23,SHARED,EV,RV,RX,DIRN,GN,TY,bodyOf,body,cells,blkAt,carOk,cellWhy,fitWhy,doorCell,dist,mount,getOff,eng,gear,horn,winT,dash,thr,brake,turn,lane,stepOne,freeAhead,route,RQ,TURN,autoGo,drive,
   rent,extend,giveBack,expire,drop,fill,fuelM,rentM,carM,callFuel,pumpNear,inLot,svPut,svLoad,ptSync,cabSet,cabWant,cabOk,rateT,rxEng,rxTick,band,accOf,Vg,t100,carInfo,leftTxt,fuelPct,key,act,ctx,on,selfT,ALLT,fileList,nPut23,newsOk23,gOpen23,gPut23,put,HND,DO,
   RN,maskSync,enc,encCore,dec,RE9,remBuild,remClear,ptsSync,subOn,subOff,pubTick,lotHas,freeBay,relocate,lapTick,towTick,remCells,remInfo,remName,carsList,openCars,mapCats,doorOf,TOW,STALE,HB,
-  init:()=>{put();gPut23();window.__MWCRRX=rxEng;MW.mapCats=mapCats;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true);C.kd=1}catch(e){bad('ปุ่มในรถ',e)}if(!C.iv)C.iv=setInterval(drive,50)},
-  start:()=>{put();gPut23();setTimeout(gPut23,4000)},
-  enter:()=>{svLoad();ptSync();subOn()},
-  leave:()=>{if(C.on){C.v=0;C.on=0;C.th=0;C.br=0;C.auto=0;C.path=null;cabSet(1)}pkSet();svPut(1);ptSync();subOff();rxAll();if(EV.v)vClose(1);if(EV.sent){EV.sent=0;mp('crx')}},
-  tick:now=>{now=now||Date.now();if(now-(C.gT||0)>=2000){C.gT=now;gPut23();if(MW.started&&!newsOk23()){nPut23()}C.nw=newsOk23()?1:0;/* ตรวจทุก 2 วินาทีตลอด ไม่ล็อกว่าลงแล้ว */
-   if(MW.inMw){if(!C.has)svLoad();ptSync();subOn();if(RN.u){remBuild();if(RN.lap1){RN.lap1=0;lapTick(1)}else lapTick(0)}if(C.twMsg){const t=C.twMsg;C.twMsg='';tell(t+(C.has?' รถอยู่'+dirTxt(C.x,C.y):''),1)}}else if(RN.u||RN.pts.size)subOff();
-   towTick();pubTick(now)/* รอบ 223 ส่วนที่ 2: ทำงานทุกโลก ออกไปโลกอื่นแล้วรถหมดสัญญาก็ลบแถวได้ */}},
+  SURF,surfK,capOf,capNow,surfTick,ptMap,parkWhy,cutsPath,fuelWarn,drv,riding,RW,RD,PAX,VEHP,PV,LVH,RRE,TTRE,ttEnc,rEnc,rDec,seatsOf,seatName,rSubOn,rSubOff,rPubTick,rTick,rideTick,paxTick,board,boardWhy,remMenu,remNear,rEnd,rExit,rKey,rInfo,rWin,rPax,exitCell,curbNear,lockT,ejectAll,paxMenu,pvCode,pvClose,rRestore,seatBack,remMotion,remLive,movingRem,bodyRem,remDist,headOf,keepOf,freeTxt,liveAll,AH,aheadWhy,aheadTick,arrTick,H224,NB224,TT224,GD224,nPut224,newsOk224,gOpen224,gPut224,
+  init:()=>{put();gPut23();gPut224();window.__MWCRRX=rxEng;MW.mapCats=mapCats;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true);C.kd=1}catch(e){bad('ปุ่มในรถ',e)}if(!C.iv)C.iv=setInterval(drive,50)},
+  start:()=>{put();gPut23();gPut224();setTimeout(()=>{gPut23();gPut224()},4000)},
+  enter:()=>{svLoad();ptSync();subOn();rSubOn();RD.rst=0;RD.rstT=0;RD.rdyT=0;RD.arr=0},
+  leave:()=>{if(RD.on)rEnd('',1,1);/* รอบ 224 */if(C.on){C.v=0;C.on=0;C.th=0;C.br=0;C.auto=0;C.path=null;cabSet(1)}pkSet();svPut(1);ptSync();subOff();rSubOff();rxAll();pvClose(1);PAX.L=[];PAX.k='';PAX.first=1;if(EV.v)vClose(1);if(EV.sent){EV.sent=0;mp('crx')}},
+  tick:now=>{now=now||Date.now();if(now-(C.gT||0)>=2000){C.gT=now;gPut23();if(MW.started&&!newsOk23()){nPut23()}C.nw=newsOk23()?1:0;/* ตรวจทุก 2 วินาทีตลอด ไม่ล็อกว่าลงแล้ว */gPut224();if(MW.started&&!newsOk224())nPut224();
+   if(MW.inMw){if(!C.has)svLoad();ptSync();subOn();rSubOn();if(RN.u){remBuild();remMotion(now);if(RN.lap1){RN.lap1=0;lapTick(1)}else lapTick(0)}rRestore();seatBack();arrTick();/* รอบ 224 */if(C.twMsg){const t=C.twMsg;C.twMsg='';tell(t+(C.has?' รถอยู่'+dirTxt(C.x,C.y):''),1)}}else if(RN.u||RN.pts.size||RW.u){subOff();rSubOff()}
+   towTick();pubTick(now);rPubTick(now)/* รอบ 224: ทำงานทุกโลก ออกจากโลกแล้วลบแถวผู้โดยสารได้ *//* รอบ 223 ส่วนที่ 2: ทำงานทุกโลก ออกไปโลกอื่นแล้วรถหมดสัญญาก็ลบแถวได้ */}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน รถเช่า: '+w))}catch(e){is.push('โลกปัจจุบัน รถเช่า: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'car'},o||{}));
  const okSt=()=>{if(!C.has)return !C.on&&!C.eng&&!C.auto;return !!CT[C.t]&&[-1,0,1,2,3,4].indexOf(C.g)>=0&&[0,2,4,6].indexOf(C.h)>=0&&Number.isInteger(C.x)&&Number.isInteger(C.y)&&Number.isFinite(C.v)&&C.v>=0&&C.v<=80&&Number.isFinite(C.f)&&C.f>=0&&C.f<=TY().tank+.01&&Number.isFinite(C.e)&&C.e>0&&Array.isArray(C.tr)&&(!C.on||C.has)&&(!C.auto||C.on)&&(!C.th||C.on)};
@@ -557,5 +822,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('rc_mask','ตัวหาเส้นทางเดินรู้ช่องที่รถจอดอยู่ตรงกับรถจริง',()=>{const W9=Wd();if(!W9||typeof W9.carMaskN!=='function')return true;let n=MW.inMw?RN.cell.size:0;if(C.has&&!C.on&&MW.inMw){const ks=new Set(RN.cell.keys());body().forEach(c=>{if(!ks.has(key9(c[0],c[1])))n++})}return W9.carMaskN()===n},()=>{RN.mk='#';maskSync()},{g:3000});
  R('rc_cats','หมวดรถยนต์ในเมนู M ต่ออยู่กับเกม',()=>MW.mapCats===mapCats,()=>{MW.mapCats=mapCats});
  R('rc_self','ข้อทดสอบตัวเองของรถเช่า (ตารางรถ ขนาด ราคา เสียง ข้อความ ผัง)',()=>selfT().length===0,null,{s:1});
+ /* รอบ 224: ผู้โดยสาร ล็อกประตู พื้น และกฎที่จอด */
+ R('rc_ride','สถานะผู้โดยสารถูกต้อง (นั่งรถคนอื่นต้องมีเจ้าของ ชนิดรถ เบาะ อยู่ในโลกปัจจุบันนอกอาคาร ไม่ขับรถตัวเองพร้อมกัน)',()=>!RD.on||(u9(RD.o)&&!!CT[RD.t]&&RD.seat>=1&&RD.seat<CT[RD.t].seat&&MW.inMw&&!indoor()&&!C.on),()=>{rEnd('',1,!MW.inMw)},{g:2000});
+ R('rc_rpos','ผู้โดยสารอยู่ที่ตำแหน่งรถ',()=>!RD.on||Date.now()-RD.since<1500||Math.max(Math.abs(S.x-RD.x),Math.abs(S.y-RD.y))<=1,()=>{if(Math.max(Math.abs(S.x-RD.x),Math.abs(S.y-RD.y))>60)rEnd('',1,1);else{posAllow();S.x=RD.x;S.y=RD.y;posNote();RD.sx=S.x;RD.sy=S.y}},{g:2000});
+ R('rc_rnet','ข้อมูลผู้โดยสาร ฟังเฉพาะตอนอยู่ในโลกปัจจุบัน ตัวฟังมีตัวเดียว',()=>(MW.inMw||!RW.u)&&(!RW.u||typeof RW.u==='function')&&(!!RW.u===!!RW.tk),()=>{if(!MW.inMw||!!RW.u!==!!RW.tk)rSubOff()},{g:3000});
+ R('rc_rpub','ส่งข้อมูลผู้โดยสารไม่เกินกำหนด ห่างกันอย่างน้อย 1.5 วินาที ไม่เกิน 30 ครั้งใน 10 นาที ไม่ค้าง',()=>{const P=RW.pub,n=Date.now(),h=P.h.filter(t=>n-t<600000);return h.length<=RBUD&&!(P.busy&&n-P.busyT>15000)&&h.every((t,i)=>i===0||t-h[i-1]>=RGAP)},()=>{const P=RW.pub;P.busy=0;P.h=P.h.filter(t=>Date.now()-t<600000)});
+ R('rc_pax','รายชื่อผู้โดยสารของรถเจ้าไม่เกินจำนวนเบาะ ไม่มีเบาะซ้ำ',()=>{if(!C.has)return PAX.L.length===0;const cap=TY().seat-1,s=new Set(PAX.L.map(r=>r.seat));return PAX.L.length<=cap&&s.size===PAX.L.length&&PAX.L.every(r=>r.seat>=1&&r.seat<=cap)},()=>{PAX.L=[];PAX.k='';PAX.t=0},{g:3000});
+ R('rc_pv','เสียงเครื่องในห้องโดยสารของผู้โดยสารดังเฉพาะตอนนั่งรถคนอื่น',()=>!PV.v||RD.on,()=>{pvClose(1)},{g:2000});
+ R('rc_lock','ล็อกประตูและครั้งที่เชิญลงอยู่ในช่วง',()=>(C.lk===0||C.lk===1)&&Number.isInteger(C.ej)&&C.ej>=0&&C.ej<100,()=>{C.lk=C.lk?1:0;C.ej=Math.max(0,Math.min(99,C.ej|0))});
+ R('rc_cap','ความเร็วจำกัดตามพื้นเป็นค่าที่รู้จัก',()=>[0,15,20,30].indexOf(C.cap)>=0,()=>{C.cap=0});
+ R('rc_veh','ตารางคนที่นั่งรถคันอื่นไม่ค้างเกิน 200 คน',()=>VEHP.size<=200&&LVH.size<=RMAX,()=>{VEHP.clear();LVH.clear()},{g:3000});
+ R('rc_news224','ข่าว F5 ของรอบ 224 อยู่บนสุดเหนือข่าวรอบก่อน',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&/^r223/.test(String(n.gd||'')))||newsOk224(),()=>{nPut224()},{g:2500});
+ R('rc_guide224','คู่มือละเอียดของรอบ 224',()=>!!window.__GOPEN&&window.__GOPEN.r224===gOpen224&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT224&&Array.isArray(x[1])&&x[1].length===GD224.length),()=>{gPut224()},{g:2500});
  R('rc_err','ระบบรถเช่าไม่ผิดพลาด',()=>C.err===0,null);
 })()}catch(e){console.error('R223 car',e);try{if(typeof bugLog==='function')bugLog('รอบ 223','ระบบรถเช่าตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('car','ตั้งไฟล์',e)}catch(x){}}

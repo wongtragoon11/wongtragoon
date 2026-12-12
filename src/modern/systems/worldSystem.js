@@ -101,8 +101,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ช่วยอ่านกริด ---------- */
  const loc=(x,y)=>{const l=x-X0,t=y-Y0;return(l>=0&&t>=0&&l<N&&t<N)?[l,t]:null};
  const tileL=(l,t)=>(l>=0&&t>=0&&l<N&&t<N)?G[t*N+l]:T.WALL;
- /* รอบ 223: ช่องที่รถยนต์ขับได้ ถนน ทางม้าลาย ลานของร้านเช่ารถ และทางเท้าตรงทางรถข้าม (CDRV) เท่านั้น ห้ามขึ้นทางเท้า สนามหญ้า ลานอื่น หรือเข้าอาคาร */
- const carL=(l,t)=>{if(l<0||t<0||l>=N||t>=N)return false;const k=G[t*N+l];if(k===T.ROAD||k===T.CROSS)return true;if(k===T.PLAZA)return inR(l,t,RC.plot);if(k===T.SIDE)return CDRV.some(r=>inR(l,t,r));return false};
+ /* รอบ 223: ทางรถหลัก (roadL) ถนน ทางม้าลาย ลานของร้านเช่ารถ และทางเท้าตรงทางรถข้าม (CDRV) รอบ 224 ใช้เป็นทางหลักของตัวหาเส้นทางขับอัตโนมัติ */
+ const roadL=(l,t)=>{if(l<0||t<0||l>=N||t>=N)return false;const k=G[t*N+l];if(k===T.ROAD||k===T.CROSS)return true;if(k===T.PLAZA)return inR(l,t,RC.plot);if(k===T.SIDE)return CDRV.some(r=>inR(l,t,r));return false};
+ /* รอบ 224 (ผู้บงการสั่ง 13 ธ.ค. 2569 00:42 "ทำเหมือนเขา ไปได้ทุกที่" ตามเกม Life in Nature ที่รถอยู่ได้ทุกช่องว่างข้างนอก เข้าอาคารไม่ได้ เอกสารโปรเจกต์ rules/modern-world-add-r224.md):
+    รถยนต์ขับได้ทุกพื้นกลางแจ้งที่คนเดินได้ คือ ถนน ทางม้าลาย ทางเท้า สนามหญ้า ลานกรวด ทางเดินในสวน และลานคอนกรีตทุกลาน (หน้าร้าน คอนโด ประตูมิติ ร้านเช่ารถ)
+    ห้ามเข้าอาคาร (พื้นในร้าน พื้นในคอนโด ประตู) และผ่านกำแพง รั้ว ประตูรั้วบ้าน ต้นไม้ พุ่มไม้ เกาะกลางถนน ของตั้ง น้ำในสระ หรือที่ดินในรั้วบ้าน */
+ const CARK=new Uint8Array(NT);[T.ROAD,T.CROSS,T.SIDE,T.GRASS,T.GRAVEL,T.PATH,T.PLAZA].forEach(t=>{CARK[t]=1});
+ const carL=(l,t)=>{if(l<0||t<0||l>=N||t>=N)return false;return CARK[G[t*N+l]]===1};
  const tileAt=(x,y)=>{const p=loc(x,y);return p?G[p[1]*N+p[0]]:-1};
  const dirTo=(dx,dy)=>{const i=((Math.round(Math.atan2(dx,-dy)/(Math.PI/4))%8)+8)%8;return DN[i]};
  const nearOf=(l,t,L)=>{let b=null,bd=1e9;L.forEach(p=>{const d=Math.hypot(p[0]-l,p[1]-t);if(d<bd){bd=d;b=p}});return b?'ทาง'+dirTo(b[0]-l,b[1]-t)+' ห่างประมาณ '+Math.max(1,Math.round(bd))+' ก้าว':''};
@@ -323,7 +328,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{RC,CDRV,carL,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,

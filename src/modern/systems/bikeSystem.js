@@ -60,7 +60,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const rxAll=()=>{Array.from(RV.keys()).forEach(o=>rxStop(o,1))};
  const rxPos=(r,o)=>{const x=o&&Number.isFinite(o.x)?o.x:r.x,y=o&&Number.isFinite(o.y)?o.y:r.y;const p=typeof HOOK!=='undefined'&&HOOK.spAt?HOOK.spAt(x,y,RXR):null;return p&&p.g>.02?p:null};
  const rxSet=(r,o,tc)=>{const p=rxPos(r,o);if(!p)return false;const t=r.c.currentTime;r.g.gain.setTargetAtTime(Math.min(1,r.T.gv*p.g*.9),t,tc||.2);if(r.pn)r.pn.pan.setTargetAtTime(Math.max(-.9,Math.min(.9,p.pan||0)),t,.2);return true};
- const rxEng=(o,cd,x,y)=>{try{if(!o||typeof o!=='object'||!MW.inMw)return false;RX.rx++;if(cd==='bkx'){rxStop(o);return true}
+ const rxEng=(o,cd,x,y)=>{try{if(!o||typeof o!=='object'||!MW.inMw)return false;RX.rx++;o.vehT=Date.now();/* รอบ 224: เขาขี่รถอยู่ ตัวเล่นเสียงเท้าผู้เล่นอื่นของเกมหลักไม่เล่นเสียงเท้าให้คนที่อยู่บนรถ */if(cd==='bkx'){rxStop(o);return true}
    const m=/^bk([0-2])([0-9])$/.exec(cd);if(!m)return false;const T=BT[+m[1]];if(!T||indoor()){rxStop(o,1);return false}
    let r=RV.get(o);if(r&&r.n!==T.E){rxStop(o,1);r=null}if(r){r.x=x;r.y=y}
    if(!rxPos(r||{x,y},null)){if(r)rxStop(o);return false}
