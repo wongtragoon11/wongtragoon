@@ -21,10 +21,10 @@ const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)
   T('ก1 รายการได้ยินคนเดียวเหลือเสียงแจ้งของหายากและเสียงหายใจสัตว์อสูร รหัสแยก 17 รหัสอยู่ในทะเบียน รหัสเดิมยังรับได้ เสียงที่คนรอบตัวได้ยินเป็นไฟล์เดียวกับเจ้าของทั้ง 25 รหัส',
     st.bad.length === 0 && st.ap && Object.values(st.m).length === 25 && Object.values(st.m).every(Boolean) && st.reg && st.old && JSON.stringify(st.priv) === '[true,true,false,false,false,false,false,false]', st);
   T('ก2 ต้นฉบับแก้ครบ: ไม่มีรายการรอบ 213 แล้ว เสียงร้องเล่นของสัตว์อสูรไม่ส่ง ของตกเข้ากระเป๋าเองตอนตีอสูรใช้เสียงที่ไม่ส่ง',
-    !src.includes('ACT_PRIV213') && src.includes("pfx(p,'call',x,y,rd?.5:.6,1)}") && src.includes("if(!q)act({atk:'pa'") && src.includes("try{sfx('pickq')}catch(e){}},700);") && src.includes('HOOK.lq=(HOOK.lq|0)+1;try{S.ground.filter(') && src.includes("sfx('cpourq');say(msg.join"));
+    !src.includes('ACT_PRIV213') && src.includes("pfx(p,'call',x,y,rd?.5:.6,1)}") && (src.includes("if(!q)act({atk:'pa'")||src.includes("if(!q&&t!=='atk'&&t!=='hurt'&&t!=='die')act({atk:'pa'")) && src.includes("try{sfx('pickq')}catch(e){}},700);") && src.includes('HOOK.lq=(HOOK.lq|0)+1;try{S.ground.filter(') && src.includes("sfx('cpourq');say(msg.join"));
   // ---------- ก3 คนที่สองได้รับรหัสการกระทำจริง ----------
   const ids = await A.ev(`(()=>{const w=Object.keys(I).find(k=>I[k]&&I[k].u==='eq'),a=Object.keys(I).find(k=>I[k]&&I[k].u==='arm');return {w,a}})()`);
-  const EXP = ['bag', 'bagc', 'equip', 'wearh', 'wear', 'uneq', 'unwear', 'scroll', 'learn', 'buy', 'sell', 'pick', 'harv', 'cpour', 'gavel', 'drop', 'absorb', 'door', 'doorc', 'soulset', 'stow', 'turn', 'capinn', 'join', 'sect', 'lvl', 'tpo'];
+  const EXP = ['bag', 'bagc', 'equip', 'wearh', 'wear', 'uneq', 'unwear', 'scroll', 'learn', 'buy', 'sell', 'pick', 'harv', 'cpour', 'gavel', 'drop', 'absorb', 'door', 'doorc', 'soulset', 'stow', 'turn', 'capinn', 'join', 'lvl', 'tpo'];/* รอบ 222 ส่วนที่ 10: เข้าเขตสำนัก (sect) ได้ยินคนเดียวแล้ว ต้องไม่ถึงคนที่สอง */
   await B.ev(WARM(EXP)); await sleep(3500);
   const STEPS = [
     ['bag', async () => { await A.play(); await A.focus(); await A.press('i', 300) }],
@@ -51,7 +51,7 @@ const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)
   const rc = al.map(x => x[1]), miss = EXP.filter(c => !rc.includes(c)), notPlayed = pb;
   const cnt = c => rc.filter(x => x === c).length;
   T('ก3 คนที่ยืนห่าง 2 ก้าวได้รับรหัสการกระทำ 27 อย่างจริงและเล่นเสียงจริง (เปิดปิดกระเป๋า สวมถอด ตำรา ซื้อ ขาย เก็บ ประมูล ทิ้ง ดูดซับ ประตู ฝังวิญญาณ ฝากของ หันตัว พิธี เข้าสังกัด เข้าสำนัก ทะลวงขั้น เคลื่อนย้าย)',
-    miss.length === 0 && notPlayed.length === 0 && said.lvl && said.lvl[0] === 4, { miss, notPlayed, said, rc });
+    miss.length === 0 && notPlayed.length === 0 && !rc.includes('sect') && said.lvl && said.lvl[0] === 4, { miss, notPlayed, said, rc });
   T('ก4 เหตุการณ์ที่มีเสียงของตัวเองส่งรหัสเดียว: ขายไม่ได้ยินเสียงซื้อซ้อน เก็บเกี่ยวไม่ได้ยินเสียงเก็บของซ้อน ดูดซับไม่ได้ยินเสียงเลื่อนขั้น ไม่มีรหัสกลางเดิม',
     cnt('buy') === 1 && cnt('pick') === 1 && cnt('lvl') === 1 && cnt('coin') === 0 && cnt('eq') === 0, { buy: cnt('buy'), pick: cnt('pick'), lvl: cnt('lvl'), rc });
   // ---------- ก5 ไฟล์เสียงที่คนที่สองได้ยินจริง ----------
@@ -79,9 +79,9 @@ const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)
   const cv = [await A.ev('window.__AUDIO.ROLE.chatin.vol'), await B.ev('window.__AUDIO.ROLE.chatin.vol'), await A.ev('window.__AUDIO.ROLE.chat.vol')];
   T('ก7 เสียงมีข้อความแชทโลกเข้าเบาลงเหลือ 0.7 ทั้งสองเครื่อง เสียงส่งแชทโลกของตัวเองเท่าเดิม', JSON.stringify(cv) === '[0.7,0.7,1]', cv);
   // ---------- ก8 ข่าวและคู่มือ ----------
-  const nw = await A.ev(`(()=>{const L=NEWS.slice().sort((a,b)=>b.id-a.id);return {top:L[0].gd,h:L[0].h,n:(L[0].b||[]).length,g:typeof GUIDE.r222i==='function'?GUIDE.r222i().length:0,txt:JSON.stringify(L[0])}})()`);
+  const nw = await A.ev(`(()=>{const L=NEWS.slice().sort((a,b)=>b.id-a.id),o=NEWS.find(n=>n.gd==='r222i');return {top:L[0].gd,ok:window.__R222J.nOk(),h:o&&o.h,n:(o&&o.b||[]).length,g:typeof GUIDE.r222i==='function'?GUIDE.r222i().length:0,txt:JSON.stringify(o)}})()`);
   await A.ev('(window.__GOPEN.r222i(),1)'); await sleep(300); const gm = await A.st(); await A.play();
-  T('ก8 ข่าว F5 อยู่บนสุด คู่มือ U มี 9 ข้อและเปิดได้ ไม่มีคำต้องห้าม', nw.top === 'r222i' && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|Life In Nature|blood_killer/.test(nw.txt), { nw, gm });
+  T('ก8 ข่าว F5 อยู่บนสุด คู่มือ U มี 9 ข้อและเปิดได้ ไม่มีคำต้องห้าม', (nw.top === 'r222i' || /^r222[j-z]$/.test(nw.top)) && nw.ok && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|Life In Nature|blood_killer/.test(nw.txt), { nw, gm });
   // ---------- ก9 ตัวตรวจและตัวซ่อม ----------
   // ทำในรอบประมวลผลเดียว (ตัวซ่อมของเกมทำงานทุก 3 วินาที) เลื่อนนาฬิกาในหน้าทดสอบไป 6 วินาทีเพื่อจำลองตัวกันเสียงค้าง แล้วคืนนาฬิกาจริง
   const fx = await A.ev(`(()=>{const U=window.__AUDIO,J=window.__R222J;U.ROLE.chatin.vol=1;U.ACTREG.splice(U.ACTREG.indexOf('turn'),1);delete U.PLA.sell;U.SAYM.equip='eq';window.__ACTPRIV=c=>true;HOOK.lq=3;
