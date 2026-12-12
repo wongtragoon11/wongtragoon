@@ -84,7 +84,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CLOSERS=['inv','map','help','skills','equip','whoOn','npcrank','msgset','prstat','fr196'];/* คำสั่งที่ตัวรับปุ่มของเกมปิดเมนูที่เปิดอยู่ให้ก่อนทำคำสั่ง */
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ
     รอบ 209: คำสั่งของโลกผู้ฝึกตนที่ปิด ไม่พูดอะไรเลย (ผู้บงการสั่ง) เว้นกรณีเดียว: ปุ่มนั้นเพิ่งปิดเมนูที่เปิดค้างอยู่ ต้องบอกว่า ปิดเมนู ไม่อย่างนั้นคนที่ใช้ตัวอ่านหน้าจอจะไม่รู้ว่าเมนูปิดไปแล้ว */
- const hwKey=a=>{let w='';try{w=hw();if(!w)return false;{const P9=MW.sys.phone;if(w==='mw'&&P9&&P9.key&&P9.key(a))return true}/* รอบ 219: นั่งซ้อนท้ายวินอยู่ หรือวินมาจอดรอ ปุ่มเดินและ Enter เป็นของระบบโทรศัพท์ */{const HM=MW.sys.home;if(w==='mw'&&HM&&HM.key&&HM.key(a))return true}{const BK=MW.sys.bike;if(w==='mw'&&BK&&BK.key&&BK.key(a))return true}/* รอบ 213: ขี่รถมอเตอร์ไซค์ไรเดอร์ *//* รอบ 211: อยู่ในคอนโด ลูกศรและ Enter เปิดเมนูในอาคาร */const k=KC[a];if(k==='ok')return false;BS.n++;BS.last=a;
+ const hwKey=a=>{let w='';try{w=hw();if(!w)return false;{const P9=MW.sys.phone;if(w==='mw'&&P9&&P9.key&&P9.key(a))return true}/* รอบ 219: นั่งซ้อนท้ายวินอยู่ หรือวินมาจอดรอ ปุ่มเดินและ Enter เป็นของระบบโทรศัพท์ */{const HM=MW.sys.home;if(w==='mw'&&HM&&HM.key&&HM.key(a))return true}{const CR9=MW.sys.car;if(w==='mw'&&CR9&&CR9.key&&CR9.key(a))return true}/* รอบ 223: นั่งในรถยนต์เช่า หรือยืนข้างรถเช่าแล้วกด Enter */{const BK=MW.sys.bike;if(w==='mw'&&BK&&BK.key&&BK.key(a))return true}/* รอบ 213: ขี่รถมอเตอร์ไซค์ไรเดอร์ *//* รอบ 211: อยู่ในคอนโด ลูกศรและ Enter เปิดเมนูในอาคาร */const k=KC[a];if(k==='ok')return false;BS.n++;BS.last=a;
    if(k&&RT[k]){BS.route++;RT[k](w);return true}
    if(k==='mwx'&&w==='mw'&&MWR[a]){BS.route++;MWR[a]();return true}
    if(!k)BS.unk++;BS.mute++;
@@ -98,7 +98,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:46 "คอนโดผมมันเด้งตลอดเวลา ปุ่มมันเด้ง ... เข้าไปคือไม่เกี่ยวกับโลกภายนอก"): ในคอนโดมีเฉพาะปุ่มของข้างใน (เมนูในคอนโด ลุก กิน) ไม่มีปุ่มของโลกข้างนอก ปุ่มไม่ขึ้นเสียงซ้ำ */
   {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;add('เมนูใน'+HM.CN,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add('ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);return}}
   {const P9=MW.sys.phone;if(P9&&P9.ctx)P9.ctx(add)}/* รอบ 219: ปุ่มตามสถานการณ์ของโทรศัพท์ (ขึ้นซ้อนท้ายวิน รับออเดอร์ ไปรับของที่ร้าน) */
-  {const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
+  {const CR9=MW.sys.car;if(CR9&&CR9.ctx)CR9.ctx(add)}/* รอบ 223: ปุ่มของรถยนต์เช่า */{const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
   {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (สั่งเครื่องดื่ม รับออเดอร์ ชง เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
   if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('ล็อกเป้าหมาย '+j.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')},'mwdel',1)}
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);

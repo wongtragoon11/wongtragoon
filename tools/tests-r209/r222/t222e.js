@@ -40,7 +40,7 @@ const P = { button: 'r_lnmb_1', open: 'r_lnmo_1', close: 'r_lnmc_1', toggle: 'r_
   T('ก5 หน้าที่เสียงอีก 7 อย่าง (เปิดปิดตัวเลือก เก็บของ ทิ้งของ ซื้อ ขาย แจ้งเตือน ออกเกม) ดังเป็นเสียงที่เลือก ไม่ใช่เสียงเดิม', Object.values(lv).every(x => x.h && !x.old.length), lv);
   await sleep(5000);
   const nw = await A.ev(`(()=>{const o=NEWS.find(n=>n&&n.gd==='r222d');const top=[...NEWS].sort((a,b)=>b.id-a.id)[0];return {has:!!o,top:top&&top.gd,ok:window.__R222E.nOk(),t:o&&[o.h].concat(o.b)}})()`);
-  T('ข1 ข่าว F5 เสียงเมนูชุดใหม่รอบ 222 อยู่บนสุด', nw.has && (nw.top === 'r222d' || /^r222[e-z]$/.test(nw.top || '')) && nw.ok, nw);
+  T('ข1 ข่าว F5 เสียงเมนูชุดใหม่รอบ 222 อยู่บนสุด', nw.has && (nw.top === 'r222d' || /^r222[e-z]$/.test(nw.top || '') || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok, nw);
   const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|ผู้บงการ|บัตร|Life In Nature|blood_killer/;
   T('ข2 ข้อความข่าวไม่มีคำต้องห้ามและไม่เอ่ยชื่อที่มาของเสียง', !BAD.test(JSON.stringify(nw.t)), nw.t);
   const gd = await A.ev(`(()=>{const G=window.__GDX||[];const e=G.find(x=>x&&x[0]==='เสียงเมนู กระเป๋า เงิน และแจ้งเตือน รอบ 222');window.__GOPEN.r222d();const m={mode,t:mn&&mn.t,n:mn&&mn.items&&mn.items.length};mode='play';mn=null;return {e:!!e,m}})()`);

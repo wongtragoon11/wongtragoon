@@ -111,7 +111,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   return false}catch(e){bad('ปุ่มบนรถ',e);return false}};
  const ku=e=>{try{if(e&&(e.code==='ArrowUp'||e.code==='Numpad8')&&(B.rvU||0)>Date.now())B.rvU=Date.now()}catch(x){}};/* รอบ 214: ปล่อยลูกศรขึ้น = ปล่อยคันเร่ง รอบเริ่มลงทันที (กดค้างปุ่มซ้ำเองทุกไม่กี่สิบมิลลิวินาที กดครั้งเดียวเป็นการบิดสั้น 0.6 วินาที) */
  const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4};
- const kd=e=>{try{if(!B.has||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;const esc=e.code==='Escape'||e.key==='Escape',n=DK[e.code];if(!n&&!esc)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(esc){if(B.on){e.preventDefault();e.stopImmediatePropagation();getOff()}return}if(!B.on){if(indoor())return;e.preventDefault();e.stopImmediatePropagation();pick();return}e.preventDefault();e.stopImmediatePropagation();act(n)}catch(x){bad('ปุ่มตัวเลขบนรถ',x)}};
+ const kd=e=>{try{if(!B.has||!MW.inMw||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return}catch(x){}/* รอบ 223: นั่งในรถยนต์เช่าอยู่ ปุ่มตัวเลขและ Esc เป็นของรถยนต์ */const esc=e.code==='Escape'||e.key==='Escape',n=DK[e.code];if(!n&&!esc)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(esc){if(B.on){e.preventDefault();e.stopImmediatePropagation();getOff()}return}if(!B.on){if(indoor())return;e.preventDefault();e.stopImmediatePropagation();pick();return}e.preventDefault();e.stopImmediatePropagation();act(n)}catch(x){bad('ปุ่มตัวเลขบนรถ',x)}};
  /* ---------- วิ่งหนึ่งช่อง: ตรวจกริดของเขตก่อน แล้วใช้ move ของเกม (ชนคน ชนผนัง ประตูเขต) ห้ามขี่เข้าอาคาร ---------- */
  const step=f=>{const px=S.x,py=S.y,nx=px+DXF[f],ny=py+DYF[f];let mb='';try{mb=MW.blk?MW.blk(nx,ny,px,py):''}catch(e){mb=''}
   if(mb)return (typeof mb==='string'&&mb.length>1)?mb:'blk';
@@ -229,7 +229,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT16)){G.push([TT16,G16.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT15)){G.push([TT15,G15.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT13);if(!e){G.push([TT13,G13.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G13.length||e[1].some((t,i)=>t!==G13[i])){e[1]=G13.slice();f++}}}catch(e){}return f};
- const ride=()=>{if(B.on)return 1;try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
+ const ride=()=>{if(B.on)return 1;try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 1}catch(e){}/* รอบ 223: นั่งในรถยนต์เช่าก็ไม่มีเสียงเท้า */try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
  const selfT=()=>{const E=[],T=(c,m)=>{if(!c)E.push(m)};
   T(DIRN.length===8&&BT.length===3&&BT.every(b=>[-1,1,2,3,4].every(g=>b.sp[g]>0)&&b.sp[4]<b.sp[1]&&!!b.E&&!!b.hn&&!!b.n),'ตารางรถ ความเร็ว หรือทิศผิด');
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');

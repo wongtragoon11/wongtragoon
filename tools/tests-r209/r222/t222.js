@@ -9,6 +9,10 @@ const fnv = b => { let h = 0x811c9dc5; for (let i = 0; i < b.length; i += 7) { h
   const M0 = man(BASE), M1 = man(FILE), E = M1.v222.a, D = path.dirname(FILE);
   // ---------- ก ข้อมูลในไฟล์ ----------
   const p0 = fs.readFileSync(path.join(path.dirname(BASE), 'sfx189a.bin')), p1 = fs.readFileSync(path.join(D, 'sfx222a.bin'));
+  const SKIPA = !!M0.v222;/* รอบ 223: หมวด ก เทียบไฟล์รอบ 222 กับรอบ 221 เท่านั้น ถ้าไฟล์เทียบเป็นรอบ 222 ขึ้นไป (ชุดรวมของรอบหลัง) ข้ามหมวด ก หมวด ข ค ง ยังตรวจครบ */
+  const newE = SKIPA ? E.map(r => M1.e.find(x => x[0] === r[3]) || [r[3]]) : M1.e.slice(M0.e.length);
+  if (SKIPA) console.log('  ข้ามหมวด ก: ไฟล์เทียบมีเสียงอสูรรอบ 222 อยู่แล้ว (หมวด ก ใช้กับไฟล์รอบ 221 เท่านั้น)');
+  else {
   T('ก1 ชุดเสียงประจำเป็นไฟล์ใหม่ sfx222a.bin ขนาดและค่า h ตรงรายการ', M1.packs[0].f === 'sfx222a.bin' && p1.length === M1.packs[0].n && fnv(p1) === M1.packs[0].h, M1.packs[0]);
   T('ก2 ส่วนต้นของ sfx222a.bin ตรงกับ sfx189a.bin ทุกไบต์ (เสียงเดิมไม่ขยับ)', p0.length === M1.v222.n0 && p1.subarray(0, p0.length).equals(p0));
   T('ก3 ชุดเสียงอื่นในรายการไม่เปลี่ยน', JSON.stringify(M1.packs.slice(1)) === JSON.stringify(M0.packs.slice(1)));
@@ -16,11 +20,11 @@ const fnv = b => { let h = 0x811c9dc5; for (let i = 0; i < b.length; i += 7) { h
   T('ก5 เสียงประจำอสูรเดิมทุกหน้าที่ไม่เปลี่ยน', Object.keys(M0.mv).every(k => Object.keys(M0.mv[k]).every(t => M1.mv[k] && M1.mv[k][t] === M0.mv[k][t])));
   const keep = k => JSON.stringify(Object.keys(M0[k]).reduce((o, x) => (o[x] = M1[k][x], o), {})) === JSON.stringify(M0[k]);
   T('ก6 ชื่อแฝง ที่มา และรายการตรวจแล้วของเดิมไม่เปลี่ยน', keep('al') && keep('by') && keep('vok'));
-  const newE = M1.e.slice(M0.e.length);
   const okE = E.every(r => { const [k, t, c, f] = r, e = newE.find(x => x[0] === f); return !!e && e[1] === 0 && e[2] >= p0.length && e[2] + e[3] <= p1.length && M1.al['r_' + c + '_1'] === f && M1.vok[f] && M1.vok[f][0] === t && /Life In Nature/.test(M1.by[f] || '') && M1.mv[k][t] === c && ['call', 'atk', 'hurt', 'die'].includes(t) });
   T('ก7 เสียงใหม่ทุกตัวมีชื่อแฝง หน้าที่ ที่มา และตำแหน่งในไฟล์ถูกต้อง', okE && newE.length === E.length && E.length >= 100, { n: E.length });
   T('ก8 เสียงหนึ่งไฟล์มีเจ้าของเดียว', new Set(E.map(r => r[3])).size === E.length && new Set(E.map(r => r[0] + '.' + r[1])).size === E.length && new Set(E.map(r => M1.vok[r[3]][1])).size === E.length);
   T('ก9 ไม่ทับหน้าที่ที่มีเสียงประจำอยู่แล้ว', E.every(r => !(M0.mv[r[0]] && M0.mv[r[0]][r[1]])));
+  }
   // ---------- ข เปิดเกมจริง ----------
   const H = await mk(FILE, {}); const A = wrap(await H.client('t222', 't222@x.th', {})); await sleep(3500);
   const J = JSON.stringify(E);
@@ -63,7 +67,7 @@ const fnv = b => { let h = 0x811c9dc5; for (let i = 0; i < b.length; i += 7) { h
   // ---------- ง ข่าว คู่มือ ข้อความ ----------
   await sleep(6000);
   const nw = await A.ev(`(()=>{const o=NEWS.find(n=>n&&n.gd==='r222b');const top=[...NEWS].sort((a,b)=>b.id-a.id)[0];return {has:!!o,top:top&&top.gd,ok:window.__R222.nOk(),h:o&&o.h,b:o&&o.b,ids:NEWS.filter(n=>/^r22/.test(String(n.gd||''))).map(n=>n.gd+':'+n.id)}})()`);
-  T('ง1 ข่าว F5 เสียงร้องอสูรรอบ 222 อยู่บนสุด เหนือข่าวเสียงแชทรอบ 222 และรอบ 221 (ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้)', nw.has && (nw.top === 'r222b' || /^r222[c-z]$/.test(nw.top || '')) && nw.ok, nw);
+  T('ง1 ข่าว F5 เสียงร้องอสูรรอบ 222 อยู่บนสุด เหนือข่าวเสียงแชทรอบ 222 และรอบ 221 (ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้)', nw.has && (nw.top === 'r222b' || /^r222[c-z]$/.test(nw.top || '') || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok, nw);
   const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร|Life In Nature|blood_killer/;
   T('ง2 ข้อความข่าวไม่มีคำต้องห้ามและไม่เอ่ยชื่อที่มาของเสียง (ผู้บงการสั่งไม่ต้องแสดงเครดิต)', !BAD.test(JSON.stringify([nw.h, nw.b])), nw.b);
   const gd = await A.ev(`(()=>{const G=window.__GDX||[];const e=G.find(x=>x&&x[0]==='เสียงร้องของอสูร รอบ 222');window.__GOPEN.r222b();const m={mode,t:mn&&mn.t,n:mn&&mn.items&&mn.items.length};mode='play';mn=null;return {e:!!e,g:typeof GUIDE.r222b,m}})()`);

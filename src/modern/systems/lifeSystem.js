@@ -44,7 +44,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ความอิ่มหรือน้ำในร่างกายเหลือศูนย์ = หมดสติล้มลง (เสียงร่างล้มจริง) ฟื้นที่เดิม ถ้าล้มบนผิวถนนฟื้นที่ขอบทางใกล้ที่สุด ค่าที่หมดกลับมาอยู่ระดับกลาง 50 ---------- */
  const edge=()=>{try{const T9=MW.sys.traffic;if(!T9||!T9.cross||!T9.cross(S.x,S.y).onRoad)return null;for(let r=1;r<=14;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=S.x+dx,y=S.y+dy;if(MW.zone(x,y)&&!T9.cross(x,y).onRoad&&MW.occ(x,y)>0&&!(MW.blk&&MW.blk(x,y,S.x,S.y)))return [x,y]}}catch(e){}return null};
  const die=k=>{try{const ST=STM();if(!ST||!ST.has())return false;L.dead=(L.dead|0)+1;L.ex=null;L.sit=null;walk=false;
-   try{const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.on)BK.off(1)}catch(e){}
+   try{const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.on)BK.off(1)}catch(e){}try{const CR9=MW.sys.car;if(CR9&&CR9.eject)CR9.eject()}catch(e){}/* รอบ 223: หมดสติในรถเช่า ออกจากที่นั่ง รถจอดอยู่ที่เดิม */
    if(typeof mode!=='undefined'&&mode==='menu'){mode='play';mn=null}
    try{const U=window.__AUDIO,A9=AUS();if(U&&U.knWant)U.knWant(FALLS,1);if(A9)A9.play(FALLS,{g:.8,bus:'sfx',att:.005,rel:.1})}catch(e){}
    const e=edge();if(e){try{posAllow()}catch(x){}S.x=e[0];S.y=e[1];try{posNote()}catch(x){}}

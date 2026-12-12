@@ -74,7 +74,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ตำแหน่งคนบนถนน (ผู้เล่น และผู้เล่นออนไลน์ในเขต) พิกัดในเขต ---------- */
  const myId=()=>{try{const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP;return M&&M.auth&&M.auth.currentUser?M.auth.currentUser.uid:''}catch(e){return ''}};
  const pedsNow=()=>{const o=[];try{const W0=Wd();if(!W0)return o;if(MW.zone(S.x,S.y)){const p=W0.loc(S.x,S.y);if(p)o.push({l:p[0],t:p[1],me:1})}
-   const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[],me=myId(),n0=srv();(L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;if(Number.isFinite(q.t)&&q.t<n0-15000)return;/* ตำแหน่งค้างเกิน 15 วินาทีไม่นับ (ข้อตรวจ V210-1 ข้อ 25) */if(me&&String(q.id).split('~')[0]===me)return;if(!MW.zone(q.x,q.y))return;const p=W0.loc(q.x,q.y);if(p&&o.length<12)o.push({l:p[0],t:p[1],me:0})}catch(e){}})}catch(e){}return o};
+   const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[],me=myId(),n0=srv();(L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;if(Number.isFinite(q.t)&&q.t<n0-15000)return;/* ตำแหน่งค้างเกิน 15 วินาทีไม่นับ (ข้อตรวจ V210-1 ข้อ 25) */if(me&&String(q.id).split('~')[0]===me)return;if(!MW.zone(q.x,q.y))return;const p=W0.loc(q.x,q.y);if(p&&o.length<12)o.push({l:p[0],t:p[1],me:0})}catch(e){}})
+   {const CR9=MW.sys.car;if(CR9&&CR9.cells){const me9=o.length&&o[0].me?o[0]:null;CR9.cells().forEach(c=>{if(me9&&c[0]===me9.l&&c[1]===me9.t)return;if(o.length<60)o.push({l:c[0],t:c[1],me:0,car:1})})}}/* รอบ 223: ทุกช่องของรถเช่าของเจ้า (จอดหรือกำลังขับ) รถคันอื่นหยุดก่อนถึงเหมือนหยุดให้คน */}catch(e){}return o};
  /* สถานะทางม้าลาย: มีคนบนผิวถนนฝั่งนั้นของทางม้าลาย (on) มีคนยืนรอที่จุดรอข้าม (wait) */
  const zebra=(st,peds)=>{const RG=CY().RG,z={};Object.keys(RG.xw).forEach(id=>{const q=RG.xw[id];['E','W'].forEach(c=>{const rows=c==='E'?[290,296]:[299,305],wr=c==='E'?[[288,289],[297,298]]:[[306,307],[297,298]];
    let on=0,wait=0,me=0;peds.forEach(p=>{if(p.l>=q.c0&&p.l<=q.c1&&p.t>=rows[0]&&p.t<=rows[1]){on=1;if(p.me)me=1}else if(p.l>=q.c0-1&&p.l<=q.c1+1&&wr.some(w=>p.t>=w[0]&&p.t<=w[1])){wait=1;if(p.me)me=me||2}});
@@ -223,7 +224,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   danger:(w,B)=>'อันตราย '+[w?'เจ้าเดินลงถนน รถกำลังมาทาง'+w:'',B.length?B.map(b=>b.th+'เบรกกะทันหันห่าง '+b.n+' ก้าว').join(' และ ')+' บีบแตรใส่เจ้า':''].filter(Boolean).join(' ')};
  let sayT=0;
  /* ข้อความอัตโนมัติของจราจรทุกข้อความห่างกันอย่างน้อย 3 วินาที (กฎเหล็กข้อ 4 คำพูดไม่ทับกัน ข้อตรวจ V210-2 ข้อ 10) คำเตือนอันตรายในรอบลูปเดียวรวมเป็นข้อความเดียว */
- const tell=t=>{const now=Date.now();if(now-sayT<3000)return false;sayT=now;TF.sayN++;return MW.tell(t)};
+ const tell=t=>{const now=Date.now();if(now-sayT<3000)return false;{const CR9=MW.sys.car;if(CR9&&CR9.on&&CR9.on())return false}/* รอบ 223: นั่งในรถยนต์เช่าอยู่ ไม่พูดคำเตือนของคนเดินถนน (เดินลงถนน จอดให้ข้าม) เสียงแตรและเบรกของรถคันอื่นยังดังตามจริง */sayT=now;TF.sayN++;return MW.tell(t)};
  /* คิวข้อความอัตโนมัติ: คำเตือนอันตรายมาก่อนข้อความจอดให้ข้ามเสมอ (ข้อตรวจ V210-3) คำเตือนรอได้ 6 วินาที เตือนเดินลงถนนทิ้งเมื่อผู้เล่นขึ้นจากผิวถนนแล้ว ข้อความจอดให้ข้ามรอได้ 4 วินาที จำว่าพูดแล้วเมื่อพูดได้จริง */
  const DQ={w:'',wT:0,b:[],y:'',yT:0,yu:null};
  const yieldSay=u=>{if(u.saidY.y)return;DQ.y=TX.yield(u.P.th);DQ.yT=Date.now();DQ.yu=u};
@@ -299,7 +300,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
  /* ช่องนี้มีตัวรถอยู่หรือไม่ (ตัวชนของระบบแผนที่ถามทุกก้าว ข้อตรวจ V210-1 ข้อ 2): ผู้เล่นก้าวเข้าตัวรถไม่ได้ ทั้งรถจอดและรถกำลังวิ่งผ่าน
     ถือว่ารถกินทั้งแถบช่องทางตามขวาง และตามยาวตั้งแต่ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร */
- const occ=(x,y)=>{try{if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp)){if(u.v<.3&&u.pm&&u.why==='ped'){u.sq=1;continue}/* รถที่จอดรอผู้เล่นเองไม่ขวางทาง ผู้เล่นเดินแทรกผ่านข้างรถได้ */return u}}}
+ const occ=(x,y,all)=>{try{/* รอบ 223: all = นับรถที่จอดรอคนด้วย (ระบบเบรกฉุกเฉินของรถเช่าใช้ รถยนต์ขับแทรกรถที่จอดรอไม่ได้ ต่างจากคนเดิน) */if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=RG.lanesAtL(p[0],p[1]);for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp)){if(!all&&u.v<.3&&u.pm&&u.why==='ped'){u.sq=1;continue}/* รถที่จอดรอผู้เล่นเองไม่ขวางทาง ผู้เล่นเดินแทรกผ่านข้างรถได้ */return u}}}
    for(const u of LS.V){if(u.tl&&tailHit(u,p[0],p[1]))return u}return null}catch(e){TF.err++;MW.er('traffic','ตรวจตัวรถในช่อง',e);return null}};
  /* รถจอดรอผู้เล่นอยู่ (ต่างฝ่ายต่างรอ) บอกให้ก้าวออกด้านข้างให้พ้นช่องทาง (ข้อตรวจ V210-2 ข้อ 8) */
  const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้เจ้าหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};

@@ -56,7 +56,7 @@ const EXP0 = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: '
   // ---------- ค ข่าว คู่มือ ตัวตรวจ ----------
   await sleep(4000);
   const nw = await A.ev(`(()=>{const o=NEWS.find(n=>n&&n.gd==='r222');const top=[...NEWS].sort((a,b)=>b.id-a.id)[0];return {has:!!o,top:top&&top.gd,ok:window.__R222C.nOk(),t:o&&[o.h].concat(o.b)}})()`);
-  T('ค1 ข่าว F5 รอบ 222 อยู่บนสุด (ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้)', nw.has && (nw.top === 'r222' || /^r222[a-z]$/.test(nw.top || '')) && nw.ok, nw);
+  T('ค1 ข่าว F5 รอบ 222 อยู่บนสุด (ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้)', nw.has && (nw.top === 'r222' || /^r222[a-z]$/.test(nw.top || '') || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok, nw);
   const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร|Life In Nature|blood_killer/;
   T('ค2 ข้อความข่าวไม่มีคำต้องห้ามและไม่เอ่ยชื่อที่มาของเสียง', !BAD.test(JSON.stringify(nw.t)), nw.t);
   const gd = await A.ev(`(()=>{const G=window.__GDX||[];const e=G.find(x=>x&&x[0]==='เสียงแชทและเสียงผู้เล่นเข้าออก รอบ 222');window.__GOPEN.r222();const m={mode,t:mn&&mn.t,n:mn&&mn.items&&mn.items.length};mode='play';mn=null;return {e:!!e,m}})()`);
