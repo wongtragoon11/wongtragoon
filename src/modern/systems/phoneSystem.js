@@ -164,7 +164,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(ph==='wait'&&a==='enter'&&!indoor()&&cheb(RD.gx,RD.gy)<=2){board();return true}return false}catch(e){bad('ปุ่มตอนนั่งวิน',e);return false}};
  /* ---------- แอปไรเดอร์ส่งอาหาร ---------- */
  const jk=()=>{try{const J9=JB();return J9&&J9.J?J9.J.k:''}catch(e){return ''}};
- const crOn=()=>{try{const C=CRS();return !!(C&&C.on&&C.on())}catch(e){return false}};
+ const crOn=()=>{try{const C=CRS(),F=MW.sys.cafe;return !!(C&&C.on&&C.on())||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟนับเป็นงานอื่นด้วย */
  const gap=()=>{try{const J9=JB();if(J9&&J9.delGap){const g=+J9.delGap();if(g>0)return g}}catch(e){}return 60000};
  const ordTxt=o=>!o?'ออเดอร์ส่งของ':'รับของที่ร้านสะดวกซื้อรื่นรมย์ ส่งที่'+o.lab+' ซอยรื่นรมย์ '+o.soi+' ฝั่ง'+o.side+' ระยะจากร้านประมาณ '+o.m+' เมตร ค่าส่ง '+o.pay+' บาท';
  const ringI=()=>{try{const ST=STM(),v=ST&&ST.has()?ST.get('phR'):0;return Number.isInteger(v)&&v>=0&&v<RINGS?v:0}catch(e){return 0}};

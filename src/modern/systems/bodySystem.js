@@ -99,7 +99,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;add('เมนูใน'+HM.CN,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add('ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);return}}
   {const P9=MW.sys.phone;if(P9&&P9.ctx)P9.ctx(add)}/* รอบ 219: ปุ่มตามสถานการณ์ของโทรศัพท์ (ขึ้นซ้อนท้ายวิน รับออเดอร์ ไปรับของที่ร้าน) */
   {const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
-  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}/* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
+  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (สั่งเครื่องดื่ม รับออเดอร์ ชง เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
   if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('ล็อกเป้าหมาย '+j.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')},'mwdel',1)}
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
   if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);

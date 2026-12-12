@@ -75,7 +75,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const J9=()=>{const J=MW.sys.job;return J&&J.J?J.J:null};
  const indoor=()=>{try{const w=W0();if(w&&typeof w.indoorNow==='function'&&w.indoorNow())return true;const HM=MW.sys.home;return !!(HM&&HM.inB&&HM.inB())}catch(e){return false}};
  /* รอบ 218: ทำอาชีพของระบบอาชีพ (careerSystem.js) อยู่ = เปลี่ยนไปทำงานอื่น รถของบริษัทต้องคืน เหมือนตอนไปทำงานแคชเชียร์หรือเก็บขยะ */
- const crOn=()=>{try{const C=MW.sys.career;return !!(C&&C.on&&C.on())}catch(e){return false}};
+ const crOn=()=>{try{const C=MW.sys.career,F=MW.sys.cafe;return !!(C&&C.on&&C.on())||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟนับเป็นงานอื่นด้วย */
  /* รอบ 219 (ผู้บงการสั่ง 11 ธ.ค. 2569 "รับงานส่งของต้องใช้โทรศัพท์"): เปิดรับงานในแอปไรเดอร์อยู่ = เป็นไรเดอร์ บริษัทให้ยืมรถตั้งแต่ตอนเปิดรับงาน (ไรเดอร์จริงมีรถตั้งแต่เริ่มกะ ไม่ใช่ตอนได้ถุง) */
  const rdOn=()=>{try{const P9=MW.sys.phone;return !!(P9&&P9.rdOn&&P9.rdOn())}catch(e){return false}};
  const riderOk=()=>{const j=J9();if(j&&j.k==='del')return true;if((j&&j.k)||crOn())return false;if(rdOn())return true;return !!B.lastDel&&Date.now()-B.lastDel<IDLE};

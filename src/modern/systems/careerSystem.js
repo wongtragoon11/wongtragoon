@@ -151,7 +151,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const tgtName=()=>{const r=C.r,j=JM[C.k];if(!r||!j)return '';if(r.sell)return 'รถรับซื้อของเก่า';const st=r.stops[r.i];return st?stopName(j,st):''};
  const nextTxt=()=>{const r=C.r,j=JM[C.k];if(!r||!j)return '';if(r.sell){const p=ptOf('mwcrt');return 'รถรับซื้อของเก่า'+(p?' '+dirTxt(p.x,p.y):'')}const st=r.stops[r.i];if(!st)return '';return 'จุดต่อไป '+stopName(j,st)+' '+dirTxt(st.x,st.y)+' เหลืออีก '+(r.stops.length-r.i)+' '+(j.coll?'หลัง':j.u)};
  /* ---------- เงื่อนไขก่อนรับงาน ---------- */
- const other=()=>{try{const J9=JB();return !!(J9&&J9.J&&J9.J.k)}catch(e){return false}};
+ const other=()=>{try{const J9=JB(),F=MW.sys.cafe;return !!(J9&&J9.J&&J9.J.k)||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: ทำกะบาริสต้าร้านกาแฟอยู่ก็นับเป็นงานค้าง */
  const rate=()=>{try{const T9=TM();return T9&&T9.RATE>0?T9.RATE:1}catch(e){return 1}};
  const winWait=j=>{const p=gp();if(!p)return '';const gm=((j.win[0]*60-(p.h*60+p.mi))%1440+1440)%1440;return 'เปิดรับงานอีกประมาณ '+Math.max(1,Math.ceil(gm/rate()))+' นาที'};
  const hourTxt=()=>{try{const p=gp(),T9=TM();return p&&T9&&T9.hm?T9.hm(p):''}catch(e){return ''}};
