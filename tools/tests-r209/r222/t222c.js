@@ -9,11 +9,14 @@ const EXP = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: 'r
   const S0 = fs.readFileSync(BASE, 'utf8'), S1 = fs.readFileSync(FILE, 'utf8');
   const P0 = tagj(S0, 'sfxpack'), P1 = tagj(S1, 'sfxpack'), M0 = tagj(S0, 'sfx189'), M1 = tagj(S1, 'sfx189'), N = Object.values(EXP);
   // ---------- ก ข้อมูลในไฟล์ ----------
-  T('ก1 ชุดเสียงหลักมีเสียงใหม่ 9 ไฟล์ ความยาวพอดี เสียงเดิมไม่เปลี่ยน', Object.keys(P1).length === Object.keys(P0).length + 9 && N.every(n => P1[n] && P1[n].d > 0.1 && P1[n].d < 4.6 && !P0[n]) && Object.keys(P0).every(n => JSON.stringify(P1[n]) === JSON.stringify(P0[n])));
+  const had = N.every(n => P0[n]);  // ไฟล์ฐานเป็นรุ่นที่มีเสียงแชทรอบ 222 แล้ว (รันซ้ำในรอบถัดไป) ตรวจว่าคงเดิม
+  const okN = n => P1[n] && P1[n].d > 0.1 && P1[n].d < 4.6;
+  T('ก1 ชุดเสียงหลักมีเสียงแชทใหม่ 9 ไฟล์ ความยาวพอดี เสียงเดิมไม่เปลี่ยน', N.every(okN) && (had ? N.every(n => JSON.stringify(P1[n]) === JSON.stringify(P0[n])) : (Object.keys(P1).length === Object.keys(P0).length + 9 && N.every(n => !P0[n]))) && Object.keys(P0).every(n => JSON.stringify(P1[n]) === JSON.stringify(P0[n])));
   const tot = s => +(/const KN_TOTAL=(\d+),/.exec(s) || [])[1];
-  T('ก2 จำนวนไฟล์เสียงเพิ่ม 9 และมีที่มาของทุกไฟล์ในตารางที่มา', tot(S1) === tot(S0) + 9 && N.every(n => S1.includes(JSON.stringify(n) + ':"ชุดเสียง Life In Nature')));
+  T('ก2 จำนวนไฟล์เสียงถูกต้อง และมีที่มาของทุกไฟล์ในตารางที่มา', (had ? tot(S1) >= tot(S0) : tot(S1) === tot(S0) + 9) && N.every(n => S1.includes(JSON.stringify(n) + ':"ชุดเสียง Life In Nature')));
   const same = k => JSON.stringify(M1[k]) === JSON.stringify(M0[k]);
-  T('ก3 ข้อมูลเสียงชุดอื่นไม่เปลี่ยน เปลี่ยนเฉพาะการผูก 6 หน้าที่ของแชท', ['packs', 'e', 'mv', 'al', 'vok', 'by', 'beds', 'cur'].every(same) && Object.keys(M0.knb).every(r => (EXP[r] && /^chat/.test(r)) ? JSON.stringify(M1.knb[r]) === JSON.stringify([EXP[r]]) : JSON.stringify(M1.knb[r]) === JSON.stringify(M0.knb[r])) && !!M1.c222);
+  const chatKnb = Object.keys(EXP).filter(r => /^chat/.test(r) && r !== 'chatt').every(r => JSON.stringify(M1.knb[r]) === JSON.stringify([EXP[r]]));
+  T('ก3 การผูก 6 หน้าที่ของแชทถูกต้อง ข้อมูลเสียงชุดอื่นของรอบนี้ไม่เปลี่ยน', chatKnb && !!M1.c222 && (had ? JSON.stringify(M1.c222) === JSON.stringify(M0.c222) : (['packs', 'e', 'mv', 'al', 'vok', 'by', 'beds', 'cur'].every(same) && Object.keys(M0.knb).every(r => (EXP[r] && /^chat/.test(r)) ? true : JSON.stringify(M1.knb[r]) === JSON.stringify(M0.knb[r])))));
   const cnt = (s, x) => s.split(x).length - 1;
   T('ก4 หน้าที่ใหม่ ส่งข้อความติดต่อทีมงาน อยู่ครบทุกตาราง และตัวส่งข้อความถึงทีมงานใช้หน้าที่ใหม่', cnt(S1, "AU.play('chatt',1)}catch(e){}try{histPush('[ถึงทีมงาน] '") === 1 && cnt(S1, "chatt:{bus:'ui'") === 1 && cnt(S1, "chatt:['r_lnst_1']") === 1 && cnt(S1, "chatt:'nchs'") === 1 && cnt(S1, "'chatp','chatt','chatin'") === 1 && cnt(S1, "AU.play('plon',.5)") === 1 && cnt(S1, "AU.play('ploff',.6)") === 2 && cnt(S1, "AU.play('online',.5)") === 0 && cnt(S1, "chatt:'ส่งข้อความติดต่อทีมงาน'") === 1);
   // ---------- ข เปิดเกมจริง ----------
@@ -44,12 +47,14 @@ const EXP = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: 'r
   const t2 = await A.mark(); await B.page.close();
   let off = false; for (let i = 0; i < 60 && !off; i++) { await sleep(500); off = await A.ev(`(window.__T222P||[]).some(x=>x[0]>=${t2}&&x[1]==='ploff')`) }
   T('ข6 ผู้เล่นอีกคนออกจากเกม เครื่องแรกเล่นเสียงผู้เล่นออกจากเกม (เสียงที่เลือก)', off && b.o.ploff === EXP.ploff);
-  const keep = await A.ev(`(()=>{const R=window.__AUDIO.ROLE,f=r=>(R[r].kn||[]).map(e=>e.kn).join(',');return {online:f('online'),offline:f('offline'),logout:f('logout')}})()`);
-  T('ข7 เสียงอินเทอร์เน็ตกลับมา อินเทอร์เน็ตหลุด และออกจากเกม F10 ของเราเอง ยังเป็นเสียงเดิม', keep.online === 'r_bellnote_1' && keep.offline === 'r_tp_out_1' && keep.logout === 'r_logout_1', keep);
+  const keep = await A.ev(`(()=>{const R=window.__AUDIO.ROLE,f=r=>(R[r].kn||[]).map(e=>e.kn).join(',');const M=(window.__SFXX189&&window.__SFXX189.man)||{},E=(M.e222&&M.e222.roles)||{},G=(M.g222&&M.g222.roles)||{};return {online:f('online'),offline:f('offline'),logout:f('logout'),later:{online:G.online||'',offline:G.offline||'',logout:E.logout||''}}})()`);
+  /* รอบ 222 ส่วนที่ 4 และ 6: ผู้บงการเลือกเสียงใหม่ให้สามหน้าที่นี้ภายหลัง ส่วนที่ 1 (แชท) ต้องไม่แตะ จึงรับเสียงเดิมหรือเสียงของส่วนหลังเท่านั้น */
+  const ok7 = (r, o) => keep[r] === o || (!!keep.later[r] && keep[r] === keep.later[r]);
+  T('ข7 เสียงอินเทอร์เน็ตกลับมา อินเทอร์เน็ตหลุด และออกจากเกม F10 ของเราเอง ไม่ถูกส่วนแชทเปลี่ยน (เป็นเสียงเดิม หรือเสียงที่ผู้บงการเลือกในส่วนหลัง)', ok7('online', 'r_bellnote_1') && ok7('offline', 'r_tp_out_1') && ok7('logout', 'r_logout_1'), keep);
   // ---------- ค ข่าว คู่มือ ตัวตรวจ ----------
   await sleep(4000);
   const nw = await A.ev(`(()=>{const o=NEWS.find(n=>n&&n.gd==='r222');const top=[...NEWS].sort((a,b)=>b.id-a.id)[0];return {has:!!o,top:top&&top.gd,ok:window.__R222C.nOk(),t:o&&[o.h].concat(o.b)}})()`);
-  T('ค1 ข่าว F5 รอบ 222 อยู่บนสุด', nw.has && nw.top === 'r222' && nw.ok, nw);
+  T('ค1 ข่าว F5 รอบ 222 อยู่บนสุด (ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้)', nw.has && (nw.top === 'r222' || /^r222[a-z]$/.test(nw.top || '')) && nw.ok, nw);
   const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร|Life In Nature|blood_killer/;
   T('ค2 ข้อความข่าวไม่มีคำต้องห้ามและไม่เอ่ยชื่อที่มาของเสียง', !BAD.test(JSON.stringify(nw.t)), nw.t);
   const gd = await A.ev(`(()=>{const G=window.__GDX||[];const e=G.find(x=>x&&x[0]==='เสียงแชทและเสียงผู้เล่นเข้าออก รอบ 222');window.__GOPEN.r222();const m={mode,t:mn&&mn.t,n:mn&&mn.items&&mn.items.length};mode='play';mn=null;return {e:!!e,m}})()`);
