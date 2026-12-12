@@ -84,7 +84,7 @@ const SQOLD = { eat: ['r_eat_1'], sip: ['r_sipw_1', 'r_ahh_1'], brew: ['r_pourw_
   const rv = {}; const sex0 = await A.ev('S.sex||""');
   for (const [sx, f, nf, code] of [['m', P.revive, 'r_lnrf_1', 'rsp'], ['f', 'r_lnrf_1', P.revive, 'frsp']]) {
     let h = false, other = [], old = [], codes = [];
-    for (let k = 0; k < 3 && !h; k++) { await A.ev(`(S.sex=${JSON.stringify(sx)},1)`); const t0 = await now(); await A.ev(`(say('ฟื้นที่ลานเกิด ทดสอบ'),1)`); await sleep(3300); h = await heard(f, t0); other = await got([nf], t0); old = await got(OLD.revive || [], t0); codes = await A.ev(`window.__T222IC.filter(x=>x[1]>=${t0}).map(x=>x[0])`); if (!h) await sleep(1500) }
+    for (let k = 0; k < 3 && !h; k++) { await A.ev(`(S.sex=${JSON.stringify(sx)},1)`); const t0 = await now(); await A.ev(`(window.__RSP9=Date.now(),say('ฟื้นที่ลานเกิด ทดสอบ'),1)`);/* รอบ 224: เสียงฟื้นตามเพศเล่นเฉพาะตอนเจ้าฟื้นเอง ตัวฟื้นจริงจดเวลา __RSP9 ก่อนพูด ข้อทดสอบจดแบบเดียวกัน (รุ่นเก่าไม่สนค่านี้) */ await sleep(3300); h = await heard(f, t0); other = await got([nf], t0); old = await got(OLD.revive || [], t0); codes = await A.ev(`window.__T222IC.filter(x=>x[1]>=${t0}).map(x=>x[0])`); if (!h) await sleep(1500) }
     rv[sx] = { h, other, old, codes, ok: codes.includes(code) && !codes.includes('rev') }; await sleep(2500);
   }
   await A.ev(`(S.sex=${JSON.stringify(sex0)},1)`);

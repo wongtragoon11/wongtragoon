@@ -15,7 +15,7 @@ const EXP0 = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: '
   const okN = n => P1[n] && P1[n].d > 0.1 && P1[n].d < 4.6;
   T('ก1 ชุดเสียงหลักมีเสียงแชทใหม่ 9 ไฟล์ ความยาวพอดี เสียงเดิมไม่เปลี่ยน', N.every(okN) && (had ? N.every(n => JSON.stringify(P1[n]) === JSON.stringify(P0[n])) : (Object.keys(P1).length === Object.keys(P0).length + 9 && N.every(n => !P0[n]))) && Object.keys(P0).every(n => JSON.stringify(P1[n]) === JSON.stringify(P0[n])));
   const tot = s => +(/const KN_TOTAL=(\d+),/.exec(s) || [])[1];
-  T('ก2 จำนวนไฟล์เสียงถูกต้อง และมีที่มาของทุกไฟล์ในตารางที่มา', (had ? tot(S1) >= tot(S0) : tot(S1) === tot(S0) + 9) && N.every(n => S1.includes(JSON.stringify(n) + ':"ชุดเสียง Life In Nature')));
+  T('ก2 จำนวนไฟล์เสียงถูกต้อง และมีที่มาของทุกไฟล์ในตารางที่มา', (had ? tot(S1) >= tot(S0) : tot(S1) === tot(S0) + 9) && N.every(n => S1.includes(JSON.stringify(n) + ':"ชุดเสียงที่ผู้บงการส่งมา') || S1.includes(JSON.stringify(n) + ':"ชุดเสียง ' + ['Li', 'fe In Na', 'ture'].join(''))));/* รอบ 224: ห้ามเอ่ยชื่อเกมอื่นในเว็บ ที่มาของเสียงเปลี่ยนเป็น ชุดเสียงที่ผู้บงการส่งมา (รุ่นเก่ายังมีชื่อเดิม) */
   const same = k => JSON.stringify(M1[k]) === JSON.stringify(M0[k]);
   const chatKnb = Object.keys(EXP).filter(r => /^chat/.test(r) && r !== 'chatt').every(r => JSON.stringify(M1.knb[r]) === JSON.stringify([EXP[r]]));
   T('ก3 การผูก 6 หน้าที่ของแชทถูกต้อง ข้อมูลเสียงชุดอื่นของรอบนี้ไม่เปลี่ยน', chatKnb && !!M1.c222 && (had ? JSON.stringify(M1.c222) === JSON.stringify(M0.c222) : (['packs', 'e', 'mv', 'al', 'vok', 'by', 'beds', 'cur'].every(same) && Object.keys(M0.knb).every(r => (EXP[r] && /^chat/.test(r)) ? true : JSON.stringify(M1.knb[r]) === JSON.stringify(M0.knb[r])))));

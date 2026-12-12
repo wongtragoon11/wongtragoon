@@ -59,13 +59,25 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ST=()=>MW.sys.state&&MW.sys.state.ST;
  /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด (ของกินยังใช้ปุ่ม V ตามเดิม) */
  const bagIt=()=>{const T=ST(),E=MW.sys.econ,GD=MW.sys.goods,it=[];if(!T||!T.has())return it;const c=E&&E.cashTxt();if(c)it.push({t:c,a:'cash'});
-  T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น')+(GD&&GD.bagTxt?GD.bagTxt(k):''),k})});return it};
- const bagMw=()=>{const T=ST(),E=MW.sys.econ;if(!T||!T.has())return say(TX.emptyBag);const it=bagIt();
-  if(!it.length)return say(TX.emptyBag);
-  menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',ent:x=>{if(!x)return;if(x.a==='cash')return say(x.t+' อยู่ในกระเป๋าสตางค์',1);
+  T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น')+(GD&&GD.bagTxt?GD.bagTxt(k):''),k,n:d?d.n:k})});return it};/* รอบ 224: n ชื่อของ ให้ค้นของจับเฉพาะชื่อ */
+ /* รอบ 224 (บทเรียนจากเกมต้นแบบ ค้นของในกระเป๋าด้วยคำ ผู้บงการสั่ง 13 ธ.ค. 2569 ทำระบบของให้ถึงระดับนั้น): กระเป๋าที่มีของตั้งแต่ 5 อย่าง มีรายการ ค้นหาของในกระเป๋า ท้ายสุด (ไม่เลื่อนลำดับของเดิม)
+    พิมพ์ชื่อบางส่วน ไม่สนช่องว่างและตัวพิมพ์ จับเฉพาะชื่อของ (ไม่จับจำนวน หน่วย หรือคำแนะนำ กด Enter) ได้เมนูผลค้นหาที่ใช้ของได้เหมือนกระเป๋า ใช้ของแล้วรายการผลค้นหาคิดใหม่จากคำเดิม
+    กระเป๋าบอกจำนวนรายการเท่าของที่มี ไม่นับแถวค้นหา (บันทึกรอบ 208) ตัวเลือกในเมนูเดิมแยกเป็น bagEnt ใช้ร่วมกันสองเมนู ไม่เขียนซ้ำ */
+ const BAGQN=5,BQ={n:0,q:'',hit:0,err:0};/* BQ ตัวนับให้ตัวตรวจและชุดทดสอบ */
+ const bagList=()=>{const it=bagIt();if(it.filter(x=>x.k).length>=BAGQN)it.push({t:'ค้นหาของในกระเป๋า พิมพ์ชื่อบางส่วน',a:'find'});return it};
+ const bagNorm=t=>String(t==null?'':t).replace(/\s+/g,'').toLowerCase();
+ const bagHits=q=>{const n=bagNorm(q);return n?bagIt().filter(x=>x.k&&bagNorm(x.n).includes(n)):[]};
+ const bagEnt=(x,relist,tag)=>{const E=MW.sys.econ;if(!x)return;if(x.a==='find')return bagFind();if(x.a==='cash')return say(x.t+' อยู่ในกระเป๋าสตางค์',1);
    if(x.k==='phone'){try{MW.sys.act.clock()}catch(e){say(x.t,1)}return}if(x.k==='wallet')return say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1);
-   {const GD=MW.sys.goods;if(GD&&GD.usable&&GD.usable(x.k)){GD.use(x.k);if(mode==='menu'&&mn&&mn.mw==='bag'){const i=mn.i|0,L=bagIt();if(!L.length){mode='play';mn=null}else{mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}return}}
-   say(x.t,1)}})};
+   {const GD=MW.sys.goods;if(GD&&GD.usable&&GD.usable(x.k)){GD.use(x.k);if(mode==='menu'&&mn&&mn.mw===tag){const i=mn.i|0,L=relist();if(!L.length){mode='play';mn=null}else{mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1));if(tag==='bag')mn.cnt=L.filter(q=>q.a!=='find').length}}return}}
+   say(x.t,1)};
+ const bagMw=()=>{const T=ST();if(!T||!T.has())return say(TX.emptyBag);const it=bagList();
+  if(!it.length)return say(TX.emptyBag);
+  menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',cnt:it.filter(x=>x.a!=='find').length,ent:x=>bagEnt(x,bagList,'bag')})};
+ const bagFind=()=>{try{BQ.n++;ask('พิมพ์ชื่อของที่จะหาในกระเป๋า บางส่วนก็ได้ แล้วกด Enter',v=>{try{const q=String(v==null?'':v).trim().slice(0,40);BQ.q=q;
+    if(!q){mode='play';mn=null;return say('ยกเลิกการค้นหา',1)}const L=bagHits(q);BQ.hit=L.length;
+    if(!L.length){mode='play';mn=null;return say('ไม่พบ '+q+' ในกระเป๋า',1)}
+    menu('ผลค้นหา '+q+' พบ '+L.length+' อย่าง',L,{mw:'bagq',ent:x=>bagEnt(x,()=>bagHits(q),'bagq')})}catch(e){BQ.err++;MW.er('body','ผลค้นของในกระเป๋า',e)}},{ok:'ค้นหา'})}catch(e){BQ.err++;MW.er('body','ค้นของในกระเป๋า',e)}};
  const bagRj=()=>{const R0=RJ();let L=null;try{L=R0&&typeof R0.bag==='function'?R0.bag():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e)}
   if(!Array.isArray(L)||!L.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('rj'),L.map(t=>({t})),{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
  const bodyTxt=w=>{let t=TX.body(w);if(w==='rj'){try{const R0=RJ(),b=R0&&typeof R0.body==='function'?R0.body():'';if(b)t+=' '+b}catch(e){MW.er('body','อ่านแรงกาย',e)}}
@@ -129,12 +141,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ทุกคำสั่งใน KEYS มีชนิด (คำสั่งที่ตารางรู้จักแต่ไม่มีใน KEYS ตอนนี้ไม่เป็นไร เช่น shipSit มีเฉพาะตอนอยู่บนเรือ) */
  const unk=()=>{try{return Array.from(new Set(Object.values(KEYS))).filter(a=>!KC[a])}catch(e){return ['อ่าน KEYS ไม่ได้']}};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[TX.keep,TX.pet,TX.emptyBag,TX.acct,TX.body('mw'),TX.body('rj'),TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),naviTxt('mw'),naviTxt('rj')].concat(Object.values(LB));
+ const ALLT=()=>[TX.keep,TX.pet,TX.emptyBag,TX.acct,TX.body('mw'),TX.body('rj'),TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),naviTxt('mw'),naviTxt('rj')].concat(Object.values(LB),['ค้นหาของในกระเป๋า พิมพ์ชื่อบางส่วน','พิมพ์ชื่อของที่จะหาในกระเป๋า บางส่วนก็ได้ แล้วกด Enter','ยกเลิกการค้นหา','ไม่พบ น้ำ ในกระเป๋า','ผลค้นหา น้ำ พบ 2 อย่าง','ค้นหา']);
  const srcOk=()=>{const o=[];try{const h=typeof HOOK.handle0==='function'?HOOK.handle0.toString():'';/* handle ถูกห่อด้วยตัวถามรหัสของรอบ 193 อ่านตัวต้นฉบับที่เก็บไว้ */if((h.match(/__MW\.hwKey/g)||[]).length<8)o.push('ตัวรับปุ่ม');if(!spdMul.toString().includes('__MW'))o.push('ความเร็วเดิน');
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};
  MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
- MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
+ MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagList,bagHits,bagNorm,bagEnt,bagFind,BQ,BAGQN,/* รอบ 224 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
   init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))is.push('ร่างคนธรรมดา: ข้อความเสีย '+String(t).slice(0,40))});unk().forEach(a=>is.push('ร่างคนธรรมดา: คำสั่ง '+a+' ยังไม่ได้จัดชนิดในโลกมนุษย์'));
    srcOk().forEach(w=>is.push('ร่างคนธรรมดา: ฟังก์ชันต้นฉบับไม่ได้ถามโลกมนุษย์ '+w));Object.keys(KC).forEach(a=>{if((KC[a]==='x'||KC[a]==='mwx')&&!LB[a])is.push('ร่างคนธรรมดา: คำสั่งที่ปิด '+a+' ไม่มีชื่อ')})}
@@ -145,6 +157,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job&&!!MW.sys.traffic&&!!MW.sys.phone,null,{s:1,g:3000});
  R('b_ctx','เมนูโทรศัพท์ถามระบบร่างคนธรรมดาก่อนแสดงปุ่มตามสถานการณ์ (ฟังก์ชันต้นฉบับ mobCtxList)',()=>{try{return typeof mobCtxList==='function'&&mobCtxList.toString().includes('__MW.hwCtx')}catch(e){return false}},null,{s:1});
  R('b_kc','ทุกคำสั่งในตารางปุ่มมีชนิดสำหรับโลกมนุษย์ (คำสั่งใหม่ต้องจัดชนิดก่อนลงเว็บ)',()=>unk().length===0,null,{g:8000});
+ R('b_bagq','ค้นของในกระเป๋าโลกปัจจุบันไม่ผิดพลาด รายการค้นหาขึ้นเฉพาะกระเป๋าที่มีของตั้งแต่ 5 อย่างเป็นแถวสุดท้ายแถวเดียว และค้นจับเฉพาะชื่อของ (รอบ 224)',()=>{if(BQ.err)return false;try{const L=bagList(),k=L.filter(x=>x.k).length,f=L.filter(x=>x.a==='find');if(L.some(x=>x.k&&typeof x.n!=='string'))return false;return k>=BAGQN?f.length===1&&L[L.length-1].a==='find':f.length===0}catch(e){return false}},null,{g:3000});
  R('b_src','ฟังก์ชันต้นฉบับถามโลกมนุษย์ครบ (ตัวรับปุ่ม ความเร็วเดิน เสียงเกราะ นั่งสมาธิ แต้มจากสมาธิ สัตว์อสูร)',()=>srcOk().length===0,null,{s:1});
  R('b_fly','ไม่ได้อยู่บนฟ้าในโลกมนุษย์',()=>!(hw()&&S.fl),()=>{clean('บนฟ้า')},{g:1500});
  R('b_med','ไม่ได้นั่งสมาธิในโลกมนุษย์',()=>!(hw()&&S.med),()=>{clean('สมาธิ')},{g:1500});
