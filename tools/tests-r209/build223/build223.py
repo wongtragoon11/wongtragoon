@@ -69,6 +69,13 @@ rep("  const busIn=(c,name)=>{const M=mixInit(c);const b=M.bus[name]||M.bus.skil
 # ---------- 3 เสียงเครื่องรถยนต์เช่าของผู้เล่นอื่น (แก้ plHear ต้นฉบับ) ----------
 rep("const plHear=(o,cd,x,y,dl,now)=>{if(cd&&window.__MWBKRX&&/^bk([0-9][0-9]|x)$/.test(cd)){try{return !!window.__MWBKRX(o,cd,x,y)}catch(e){return false}}",
     "const plHear=(o,cd,x,y,dl,now)=>{if(cd&&window.__MWBKRX&&/^bk([0-9][0-9]|x)$/.test(cd)){try{return !!window.__MWBKRX(o,cd,x,y)}catch(e){return false}}if(cd&&window.__MWCRRX&&/^cr([0-9][0-9]|x)$/.test(cd)){try{return !!window.__MWCRRX(o,cd,x,y)}catch(e){return false}}/* รอบ 223: เสียงเครื่องรถยนต์เช่าของผู้เล่นอื่น */")
+# ---------- 3.1 เมนู M มีหมวดรถยนต์ในย่าน (รอบ 223 ส่วนที่ 2 แก้ A.map ต้นฉบับ ไม่ห่อทับ) ----------
+MAP_O = ("const L=mapPlaces(z);if(!L.length)return say('เขต '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า');\n"
+ " menu('แผนที่และจุดเชื่อมโยง '+((z.mw&&window.__MW&&window.__MW.mapName&&window.__MW.mapName())||z.n),L.map(w=>({t:(w.z===z.id?'':znm(w.z)+' : ')+w.n,w})),{ent:x=>{goal=x.w;mode='play';say('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด');walk=true}})},")
+MAP_N = ("let CA=[];try{const f=z.mw&&window.__MW&&window.__MW.mapCats;if(typeof f==='function'){const r=f();if(Array.isArray(r))CA=r.filter(c=>c&&typeof c.t==='string'&&typeof c.open==='function').slice(0,4)}}catch(e){CA=[]}/* รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด ไม่ปนกับสถานที่ */\n"
+ " const L=mapPlaces(z).filter(w=>!(z.mw&&w.crv));if(!L.length&&!CA.length)return say('เขต '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า');\n"
+ " menu('แผนที่และจุดเชื่อมโยง '+((z.mw&&window.__MW&&window.__MW.mapName&&window.__MW.mapName())||z.n),CA.map(c=>({t:c.t,cat:c})).concat(L.map(w=>({t:(w.z===z.id?'':znm(w.z)+' : ')+w.n,w}))),{ent:x=>{if(x&&x.cat){try{x.cat.open()}catch(e){say('เปิดหมวดไม่สำเร็จ ลองกด M ใหม่')}return}goal=x.w;mode='play';say('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด');walk=true}})},")
+rep(MAP_O, MAP_N)
 # ---------- 4 ข่าวทุกส่วนของรอบ 222 ยอมให้ข่าวรอบที่ใหม่กว่า (r223 ขึ้นไป) อยู่เหนือ (แก้ NEWER ต้นฉบับ 7 ส่วน ไม่อย่างนั้นข่าวรอบ 222 กับ 223 แย่งกันขึ้นบนสุดไม่จบ บทเรียน 222.6) ----------
 NW_RE = re.compile(r"const NEWER=g=>/\^r222\[([a-z])-z\]\$/\.test\(String\(g\|\|''\)\);")
 cs = NW_RE.findall(out)  # ทุกส่วนของรอบ 222 ที่มีในไฟล์ (ส่วนที่ 1 ถึง 10 ตอนรอบ 223 สร้างบนส่วนที่ 10) ไม่ล็อกจำนวนไว้ เพราะส่วนใหม่ของรอบ 222 อาจลงเว็บก่อน
@@ -79,9 +86,9 @@ for c in cs:
 left = re.findall(r"const NEWER=g=>[^;]*;", out)
 bad = [x for x in left if '2[3-9]' not in x]
 if bad: raise SystemExit('หยุด: ยังมีข่าวส่วนที่ไม่ยอมให้รอบ 223 อยู่เหนือ %r' % bad[:3])
-if n_edit != 7 + len(cs): raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
+if n_edit != 8 + len(cs): raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
 print('แก้ NEWER %d ส่วน: %s' % (len(cs), ''.join(cs)))
-need = [("MW.reg('car'", 1), ("MW.reg('cafe'", 1), ("(รอบ 223) ===== */", 1), ('HOOK.cabin=(on,lp,g,tc)', 1), ('window.__MWCRRX&&/^cr', 1), ("R('rc_self'", 1)]
+need = [("MW.reg('car'", 1), ("window.__MW.mapCats;if(typeof f==='function')", 1), ("MW.reg('cafe'", 1), ("(รอบ 223) ===== */", 1), ('HOOK.cabin=(on,lp,g,tc)', 1), ('window.__MWCRRX&&/^cr', 1), ("R('rc_self'", 1)]
 for a, c in need:
     if out.count(a) != c: raise SystemExit('หยุด: ตรวจผลไม่ผ่าน %r พบ %d' % (a, out.count(a)))
 if 'จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 221)' in out: raise SystemExit('หยุด: บล็อกเก่ายังอยู่')

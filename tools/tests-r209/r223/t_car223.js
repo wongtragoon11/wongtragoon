@@ -12,6 +12,8 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   const cs = () => A.ev(`(()=>{const C=${CR}.C;return {has:C.has,on:C.on,eng:C.eng,g:C.g,h:C.h,x:C.x-12000,y:C.y-40000,v:C.v,rpm:C.rpm,f:C.f,win:C.win,wp:C.wp,auto:C.auto,t:C.t,e:C.e,sx:S.x-12000,sy:S.y-40000,ev:${CR}.EV.v?[${CR}.EV.v.n,${CR}.EV.v.bus]:null,cab:HOOK.cabinState()}})()`);
   const sNow = () => A.ev('window.__MW.sys.time.sNow()');
   const tick = ms => sleep(ms || 300);
+  // รอบ 223 ส่วนที่ 2: รถทุกคันอยู่ในหมวดรถยนต์ของเมนู M (กด M เลือกหมวด แล้วเลือกรถ)
+  const walkCar = async (P, re, ms) => { await playMode(P); await key(P, 'm', 500); const r0 = await pick(P, /^หมวดรถยนต์ในย่าน/); if (r0.err) return r0; await sleep(300); const r = await pick(P, re); if (r.err) return r; await wait(P, '!walk', ms || 60000); await sleep(500); r.p = await pos(P); return r };
   // ---------- ก ผัง แผนที่ และป้ายที่ดิน ----------
   let r = await A.ev(`(()=>{const W=${W0},T=W.T,t=(l,y)=>W.tileL(l,y);const rc=W.reach();return {fence:t(462,330)===T.FENCE&&t(537,330)===T.FENCE&&t(500,349)===T.FENCE&&t(480,310)===T.FENCE,open:t(470,310)===T.PLAZA&&t(528,311)===T.PLAZA,plaza:t(472,338)===T.PLAZA,isl:t(484,320)===T.FIXT&&t(501,323)===T.FIXT,
     off:t(519,316)===T.BLDG&&t(519,320)===T.COUNTER&&t(519,321)===T.PLAZA,side:t(470,307)===T.SIDE,
@@ -40,9 +42,9 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   await menuAt(A); await pick(A, /^รถหรู/); y = await hearA(() => pick(A, /^เช่า 1 วัน/), 300);
   T('ข6 เช่าได้ครั้งละคันเดียว เช่าคันที่สองไม่ได้ เงินไม่ถูกหัก', (await g(A, 'cash')) === 3800 && y.some(t => /เช่าได้ครั้งละ 1 คัน/.test(t)), y);
   // ---------- ค ขึ้นรถ สตาร์ท เกียร์ ขับ ----------
-  await playMode(A); w = await walkM(A, /^รถเช่าของเจ้า/, 40000); await sl(A); await ac(A);
+  await playMode(A); w = await walkCar(A, /^รถเช่าของเจ้า/, 40000); await sl(A); await ac(A);
   y = await hearA(() => key(A, 'Enter', 1200), 200); c = await cs(); let L = await A.ev('window.__AC.slice()'); let S9 = await A.ev('window.__SL.slice()');
-  T('ค1 กด M เลือกรถเช่าของเจ้า เดินไปถึงข้างรถ กด Enter เปิดประตูขึ้นนั่งที่คนขับ ปิดประตู คนรอบตัวได้ยินประตู ห้องโดยสารเปิดตัวกรองเสียงข้างนอก', !w.err && c.on && c.sx === 472 && c.sy === 338 && c.cab.on === 1 && Math.abs(c.cab.g - .32) < .02 && c.cab.lp === 1100 && L.includes('mwrcdo') && L.includes('mwrcdc') && S9.includes('r_lncdc_1') && y.some(t => /^นั่งในที่นั่งคนขับ รถเก๋งเล็ก/.test(t)), { w: w.err, c, L, S9, y });
+  T('ค1 กด M เลือกหมวดรถยนต์ แล้วเลือกรถเช่าของเจ้า เดินไปถึงข้างรถ กด Enter เปิดประตูขึ้นนั่งที่คนขับ ปิดประตู คนรอบตัวได้ยินประตู ห้องโดยสารเปิดตัวกรองเสียงข้างนอก', !w.err && c.on && c.sx === 472 && c.sy === 338 && c.cab.on === 1 && Math.abs(c.cab.g - .32) < .02 && c.cab.lp === 1100 && L.includes('mwrcdo') && L.includes('mwrcdc') && S9.includes('r_lncdc_1') && y.some(t => /^นั่งในที่นั่งคนขับ รถเก๋งเล็ก/.test(t)), { w: w.err, c, L, S9, y });
   T('ค2 เกมบอกวิธีขับครั้งแรก และจุดรถเช่าในแผนที่หายไปตอนนั่งในรถ', y.some(t => /กด 3 สตาร์ทเครื่อง/.test(t)) && (await A.ev('W.filter(w=>w.crv).length')) === 0, y);
   await sl(A); await ac(A); y = await hearA(() => key(A, 'Digit3', 300)); await sleep(4300); c = await cs(); L = await A.ev('window.__AC.slice()'); S9 = await A.ev('window.__SL.slice()');
   T('ค3 กด 3 สตาร์ทเครื่อง ได้ยินเสียงสตาร์ทในรถของคันนี้ คนรอบตัวได้ยินเสียงสตาร์ทนอกรถ แล้วเสียงเครื่องเดินเบาในห้องโดยสารดังต่อ ส่งเสียงเครื่องให้คนรอบตัว', c.eng && S9.includes('r_lnc0s_1') && L.includes('mwrcs0') && c.ev && c.ev[0] === 'r_lnc0i_1' && c.ev[1] === 'skill' && L.some(x => /^cr0\d$/.test(x)) && y.some(t => /^สตาร์ทเครื่อง เกียร์ว่าง/.test(t)), { c, L, S9, y });
@@ -124,7 +126,7 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   await menuAt(A); await pick(A, /^รถบรรทุกหกล้อ/); await pick(A, /^เช่า 1 วัน/); await sleep(300);
   r = await A.ev(`(()=>{const C=${CR},W=${W0};const b=C.body();return {n:b.length,ok:b.every(q=>{const p=W.loc(q[0],q[1]);return p&&W.carL(p[0],p[1])}),xs:[Math.min(...b.map(q=>q[0]))-12000,Math.max(...b.map(q=>q[0]))-12000],ys:[Math.min(...b.map(q=>q[1]))-40000,Math.max(...b.map(q=>q[1]))-40000]}})()`);
   T('ฉ2 รถบรรทุกหกล้อกินที่ 8 คูณ 3 ช่อง (ยาว 8 เมตร กว้าง 3 เมตร) จอดในลานได้ทั้งคัน', r.n === 24 && r.ok && r.xs[1] - r.xs[0] === 2 && r.ys[1] - r.ys[0] === 7, r);
-  await walkM(A, /^รถเช่าของเจ้า/, 40000); await key(A, 'Enter', 1300); await key(A, 'Digit3', 300); await sleep(4300);
+  await walkCar(A, /^รถเช่าของเจ้า/, 40000); await key(A, 'Enter', 1300); await key(A, 'Digit3', 300); await sleep(4300);
   const goalCafe = await A.ev(`(()=>{const w=W.find(o=>o.mw&&/^ประตูทางเข้าร้านกาแฟรื่นรมย์/.test(o.n));goal=w;walk=true;return !!w})()`);
   let ok9 = false, bad9 = 0; tg = Date.now(); await sleep(600); const st9 = await cs();
   while (Date.now() - tg < 120000) { c = await cs(); bad9 += await A.ev(`(()=>{const C=${CR},W=${W0};return C.body().some(q=>{const p=W.loc(q[0],q[1]);return !p||!W.carL(p[0],p[1])})?1:0})()`); if (!c.auto && c.v === 0 && Date.now() - tg > 3000) { ok9 = true; break } await sleep(400) }
@@ -133,8 +135,8 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   T('ฉ4 ระหว่างนั่งในรถ ระบบจราจรไม่พูดคำเตือนของคนเดินถนน', wk9.length === 0, wk9);
   T('ฉ3 รถบรรทุกขับอัตโนมัติไปหน้าร้านกาแฟ (Shift N) ออกจากลาน เลี้ยวซ้ายลงถนนฝั่งใต้ วิ่งไปทางตะวันตกตามทิศของถนน แล้วจอดใกล้ที่หมาย ตัวรถอยู่บนถนนตลอด', goalCafe && st9.auto === 1 && ok9 && bad9 === 0 && Math.abs(c.sx - 401) <= 30 && c.sy >= 299 && c.sy <= 305 && c.h === 6, { st9, c, bad9, y });
   // ---------- ช ข่าว คู่มือ ตัวตรวจ ข้อความ ----------
-  r = await A.ev(`(()=>{const n=NEWS.find(x=>x.gd==='r223');return {top:!!n&&n.id===Math.max(...NEWS.map(x=>x.id)),h:n?n.h:'',gd:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='ร้านเช่ารถและรถยนต์ รอบ 223'),go:typeof window.__GOPEN.r223,self:window.__MW.sys.car.selfT()}})()`);
-  T('ช1 ข่าว F5 รอบ 223 อยู่บนสุด มีคู่มือละเอียดในคู่มือของใหม่ ข้อทดสอบตัวเองผ่าน', r.top && /^รอบ 223: ร้านเช่ารถรื่นรมย์/.test(r.h) && r.gd && r.go === 'function' && r.self.length === 0, r);
+  r = await A.ev(`(()=>{const n=NEWS.find(x=>x.gd==='r223'),q=NEWS.find(x=>x.gd==='r223b');return {top:!!n&&!!q&&q.id===Math.max(...NEWS.map(x=>x.id))&&n.id===Math.max(...NEWS.filter(x=>x!==q).map(x=>x.id)),h:n?n.h:'',gd:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='ร้านเช่ารถและรถยนต์ รอบ 223'),go:typeof window.__GOPEN.r223,self:window.__MW.sys.car.selfT()}})()`);
+  T('ช1 ข่าว F5 รอบ 223 อยู่บนสุด (ใต้ส่วนที่ 2 ของรอบเดียวกัน) มีคู่มือละเอียดในคู่มือของใหม่ ข้อทดสอบตัวเองผ่าน', r.top && /^รอบ 223: ร้านเช่ารถรื่นรมย์/.test(r.h) && r.gd && r.go === 'function' && r.self.length === 0, r);
   const rl = await rules(A), ck = await chk(A), er = A.errs();
   T('ช2 ตัวตรวจทั้งระบบผ่าน ไม่มีข้อผิดพลาดในคอนโซล', rl.bad.length === 0 && rl.err === 0 && ck.length === 0 && er.length === 0, { rl, ck, er: er.slice(0, 5) });
   T('ช3 ข้อความทั้งหมดที่เกมพูดระหว่างทดสอบไม่มีคำต้องห้าม', badSay(ALL).length === 0, badSay(ALL));

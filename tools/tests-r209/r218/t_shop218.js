@@ -11,7 +11,7 @@ const L219 = require('../r219/lib219'); // รอบ 219: งานส่งข�
   for (let i = 0; i < 30; i++) { if (await A.ev("NEWS.some(n=>n&&n.gd==='r218')")) break; await sleep(1000) }
   await setv(A, 'cash', 20000); await setv(B, 'cash', 20000);
   // รายการเมนู M ที่เปิดอยู่ จับคู่กับจุดในโลกเพื่อดูว่าอยู่ฝั่งไหน
-  const mapSides = X => X.ev(`(()=>{const W0=${WD};return (mn&&mn.items?mn.items:[]).map(x=>x&&x.w?W0.sideL(x.w.x,x.w.y):'?')})()`);
+  const mapSides = X => X.ev(`(()=>{const W0=${WD};return (mn&&mn.items?mn.items:[]).map(x=>x&&x.w?W0.sideL(x.w.x,x.w.y):x&&x.cat?''/* รอบ 223 ส่วนที่ 2: หมวดรถยนต์ในย่าน มีเฉพาะตอนอยู่ข้างนอก */:'?')})()`);
   let m, y, r, p;
 
   // ---------- ก. ตั้งระบบ ----------
@@ -44,6 +44,7 @@ const L219 = require('../r219/lib219'); // รอบ 219: งานส่งข�
   await tp(A, 300, 326); await sleep(400); await key(A, 'm', 500); m = await A.st(); let sd = await mapSides(A);
   T('ข1 ยืนข้างนอก (ลานประตูมิติ) กด M: หัวเมนูบอกชื่อย่าน ทุกรายการเป็นที่ข้างนอก ไม่มีจุดในร้านและไม่มีของในคอนโด ร้านสะดวกซื้อเหลือรายการเดียวคือประตูทางเข้า ไม่มีประตูทางออก', m.mode === 'menu' && /^แผนที่และจุดเชื่อมโยง ย่านรื่นรมย์ กรุงเทพมหานคร/.test(m.t) && sd.length === m.items.length && sd.every(s => s === '') && m.items.filter(t => /ร้านสะดวกซื้อ/.test(t)).length === 1 && /^ประตูทางเข้าร้านสะดวกซื้อรื่นรมย์/.test(m.items.find(t => /ร้านสะดวกซื้อ/.test(t)) || '') && !m.items.some(t => !/^เคาน์เตอร์ร้านเช่ารถรื่นรมย์/.test(t)/* รอบ 223: เคาน์เตอร์ร้านเช่ารถเป็นช่องบริการข้างนอกอาคาร */ && /ตู้แช่|เคาน์เตอร์|ชั้น|ทางออก|มุมกาแฟ|ตู้อาหารร้อน|ป้ายรับสมัครงานและจุดรับงาน/.test(t)), [m.t, m.items, sd]);
   const nOut = m.items.length;
+  const nCat = sd.length - (await A.ev('(mn&&mn.items?mn.items:[]).filter(x=>x&&x.w).length'));/* รอบ 223 ส่วนที่ 2: หมวดรถยนต์ในย่าน เป็นรายการในเมนู M แต่ไม่ใช่สถานที่ (mapPlaces ไม่นับ) */
   r = await pick(A, /^ประตูทางเข้าร้านสะดวกซื้อ/); await wait(A, '!walk', 60000); await sleep(500); p = await pos(A);
   T('ข2 เลือกประตูทางเข้าจากเมนู M เดินอัตโนมัติจริงจากลานประตูมิติไปถึงหน้าประตูร้าน ยังอยู่ข้างนอก', !r.err && Math.abs(p.l - 350) <= 1 && Math.abs(p.t - 313) <= 1 && p.side === '' && p.walk === false, [r.err, p]);
   y = await step(A, 0, 1, 2); p = await pos(A);
@@ -80,7 +81,7 @@ const L219 = require('../r219/lib219'); // รอบ 219: งานส่งข�
   T('ข11 เข้าล็อบบี้คอนโดแล้วกด M (เดิมเกมบอกว่าปุ่มนี้ใช้กับข้างนอก): เมนูเปิด หัวเมนูบอกชื่อคอนโด มีเฉพาะของในล็อบบี้ 4 อย่าง ไม่มีที่ข้างนอก เลือกตู้จดหมายแล้วเดินอัตโนมัติไปถึง', hin === true && m.mode === 'menu' && /คอนโดรื่นรมย์ เรสซิเดนซ์$/.test(m.t) && m.items.length === 4 && sd.every(s => s === 'c1') && !r.err && Math.hypot(p.l - 499, p.t - 81) <= 2.6, [hin, m.t, m.items, sd, r.err, p]);
   await tp(A, 489, 87); await sleep(300); await menuAt(A); await pick(A, /ออกจากคอนโด/); await wait(A, '!window.__MW.sys.home.inB()', 20000); await sleep(800);
   const outc = await A.ev(`(()=>{const L=mapPlaces(zoneAt(S.x,S.y));return {n:L.length,ci:L.filter(w=>w.ci).length,in:window.__MW.sys.home.inB()}})()`);
-  T('ข12 ออกจากคอนโดแล้วเมนู M กลับเป็นรายการข้างนอก ไม่มีของในคอนโด', outc.in === false && outc.n === nOut && outc.ci === 0, outc);
+  T('ข12 ออกจากคอนโดแล้วเมนู M กลับเป็นรายการข้างนอก ไม่มีของในคอนโด', outc.in === false && outc.n === nOut - nCat && outc.ci === 0, Object.assign({ nOut, nCat }, outc));
 
   // ---------- ค. สินค้า ----------
   await walkM(A, /^ประตูทางเข้าร้านสะดวกซื้อ/); await step(A, 0, 1, 2); await sleep(400); await sl(A);

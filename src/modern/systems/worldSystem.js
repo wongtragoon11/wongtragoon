@@ -65,7 +65,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 223: ร้านเช่ารถรื่นรมย์และปั๊มน้ำมันของร้าน (carSystem.js) ลานคอนกรีตในรั้วติดทางเท้าฝั่งใต้ของถนนเลียบเมือง ทางตะวันออกของร้านกาแฟ ตรงข้ามทางม้าลายฝั่งตะวันออก
     plot แปลง in ลานด้านใน gw ge ช่องเปิดรั้วทางรถเข้าออก (ตะวันตก ตะวันออก) dw de ทางรถข้ามทางเท้าหน้าช่องเปิด (ยังเป็นทางเท้า คนเดินได้ รถข้ามได้)
     isl เกาะตู้จ่ายน้ำมัน 2 เกาะ (ของตั้ง เดินทับไม่ได้) off สำนักงานร้าน cnt เคาน์เตอร์บริการหน้าสำนักงาน desk จุดยืนหน้าเคาน์เตอร์ pump จุดยืนข้างตู้จ่ายน้ำมัน bay ที่นั่งคนขับของรถที่ส่งให้ลูกค้า (หันหน้าขึ้นเหนือ) */
- const RC={plot:[462,310,537,349],in:[464,312,535,347],gw:[466,310,475,311],ge:[524,310,533,311],dw:[466,306,475,309],de:[524,306,533,309],isl:[[484,318,485,323],[500,318,501,323]],off:[510,314,529,319],cnt:[512,320,527,320],desk:[519,321],pump:[[486,320],[499,320]],bay:[472,338],n:'ร้านเช่ารถรื่นรมย์'};
+ const RC={plot:[462,310,537,349],in:[464,312,535,347],gw:[466,310,475,311],ge:[524,310,533,311],dw:[466,306,475,309],de:[524,306,533,309],isl:[[484,318,485,323],[500,318,501,323]],off:[510,314,529,319],cnt:[512,320,527,320],desk:[519,321],pump:[[486,320],[499,320]],bay:[472,338],bays:[[472,338],[478,338],[484,338],[490,338],[496,338],[502,338],[508,338],[514,338],[520,338],[526,338]],n:'ร้านเช่ารถรื่นรมย์'};/* รอบ 223 ส่วนที่ 2: ช่องรับรถ 10 ช่องแถวใต้ของลาน (หัวรถหันเหนือ รถบรรทุกยาวถึงแถว 345 กว้าง 3 ช่องไปทางตะวันตกของคนขับ) รถของผู้เล่นคนอื่นจอดอยู่ใช้ช่องถัดไป และรถลากย้ายรถมาที่นี่ */
  /* ช่องทางเท้าที่รถข้ามได้: หน้าประตูหมู่บ้าน (ถนนรื่นรมย์ต่อกับถนนเลียบเมือง) และทางเข้าออกร้านเช่ารถ */
  const CDRV=[[296,286,303,289],RC.dw,RC.de];
  /* รอบ 209: ทางเดินรอบสวน 4 มุม (นับรอบเดินออกกำลังกาย เรียงตามเข็มนาฬิกา) ม้านั่ง และลานออกกำลังกาย */
@@ -203,18 +203,24 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const DIR=new Uint8Array(N*N);let QQ=null;
  /* ช่องทางรถของถนนเลียบเมือง (ไม่รวมทางม้าลาย) เดินอัตโนมัติไม่เดินบนช่องนี้ ข้ามถนนบนทางม้าลายเท่านั้น (บทเรียนรอบ 206: เดิมตัดมุมลงช่องทางรถข้างทางม้าลาย) */
  const lane=c=>{const t=(c-c%N)/N;return G[c]===T.ROAD&&t>=RD.w0&&t<=RD.e1};
- const bfs=(si,isT,av,okT)=>{/* รอบ 220: okT (ถ้าให้มา) = ตารางชนิดพื้นที่ยอมให้ผ่าน ใช้กับเส้นทางของวินมอเตอร์ไซค์ ไม่ให้ตัดผ่านช่องประตูร้านหรือในอาคาร */const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
+ /* รอบ 223 ส่วนที่ 2: ช่องที่รถจอดอยู่ (รถเช่าของเจ้าที่จอด และรถของผู้เล่นคนอื่น) ระบบรถตั้งให้ ตัวหาเส้นทางของการเดินอัตโนมัติ (M Tab) เดินอ้อมรถ ไม่เดินชนแล้วหยุด
+    ใช้เฉพาะตอนหาเส้นทางเดิน ตัวตรวจผัง (reach czCheck unstick) ไม่นับรถ */
+ let CARM=null,CARL=[];
+ const carMask=L=>{try{if(!CARM)CARM=new Uint8Array(N*N);for(const i of CARL)CARM[i]=0;CARL=[];(Array.isArray(L)?L:[]).forEach(p=>{if(!p)return;const l=p[0],t=p[1];if(Number.isInteger(l)&&Number.isInteger(t)&&l>=0&&t>=0&&l<N&&t<N){const i=t*N+l;if(!CARM[i]){CARM[i]=1;CARL.push(i)}}});return CARL.length}catch(e){MW.er('world','ช่องรถจอด',e);return -1}};
+ const carMaskN=()=>CARL.length;
+ const bfs=(si,isT,av,okT,cm)=>{/* รอบ 220: okT (ถ้าให้มา) = ตารางชนิดพื้นที่ยอมให้ผ่าน ใช้กับเส้นทางของวินมอเตอร์ไซค์ ไม่ให้ตัดผ่านช่องประตูร้านหรือในอาคาร รอบ 223: cm = เดินอ้อมรถที่จอด */const CM=cm&&CARL.length?CARM:null;const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
   while(h<tl){const c=QQ[h++];if(isT(c)){hit=c;break}const cx=c%N,cy=(c-cx)/N;
-   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni))||(okT&&!okT[G[ni]]))continue;
+   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni))||(okT&&!okT[G[ni]])||(CM&&CM[ni]))continue;
     if(DX[d]&&DY[d]&&(!WK[G[cy*N+nx]]||!WK[G[ny*N+cx]]))continue;DIR[ni]=d+1;if(tl<QQ.length)QQ[tl++]=ni}}
   W9.bfs++;W9.ms=Date.now()-t0;return{hit,seen:tl}};
  const back=(si,e)=>{const P=[];let c=e,g=0;while(c!==si&&g++<N*N){const d=DIR[c]-1;if(d<0||d>7)return null;P.push(d);c=c-(DY[d]*N+DX[d])}P.reverse();return P};
  /* หาเส้นทางที่ไม่เหยียบช่องทางรถก่อน ไม่พบ (หรือเริ่มหรือจบบนช่องทางรถ) จึงใช้ทุกช่องที่เดินได้ */
- const path=(sl,st,gl,gt,okT)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT);return r.hit<0?null:back(si,r.hit)};
+ const path=(sl,st,gl,gt,okT,cm)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT,cm):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT,cm);
+  if(r.hit<0&&cm&&CARL.length){r=av?bfs(si,isT,1,okT):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT)}/* รอบ 223: รถปิดทางหมด ใช้ทางเดิมไม่นับรถ */return r.hit<0?null:back(si,r.hit)};
  const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y)||!MW.zone(S.x,S.y))return null;const gp=loc(g.x,g.y),sp=loc(S.x,S.y);if(!gp||!sp)return null;
    const gk=gp[0]+','+gp[1],pk=sp[0]+','+sp[1];
    if(Array.isArray(g.mwP)&&g.mwG===gk&&g.mwK===pk&&g.mwP.length){const d=g.mwP[0];if(!blk(S.x+DX[d],S.y+DY[d],S.x,S.y)){g.mwP.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);return[DX[d],DY[d]]}}
-   const P=path(sp[0],sp[1],gp[0],gp[1]);g.mwG=gk;if(!P){g.mwP=null;W9.fail++;return null}g.mwP=P;if(!P.length)return null;const d=P.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);W9.n++;return[DX[d],DY[d]]}catch(e){MW.er('world','หาเส้นทาง',e);return null}};
+   const P=path(sp[0],sp[1],gp[0],gp[1],undefined,1);g.mwG=gk;if(!P){g.mwP=null;W9.fail++;return null}g.mwP=P;if(!P.length)return null;const d=P.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);W9.n++;return[DX[d],DY[d]]}catch(e){MW.er('world','หาเส้นทาง',e);return null}};
  /* ---------- พื้นใต้เท้า (เรียกจากฟังก์ชันต้นฉบับ surfAt) ---------- */
  const surf=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const k=G[p[1]*N+p[0]];return WK[k]?SF[k]:'mws'}catch(e){return ''}};
  /* ---------- ที่อยู่ (เรียกจากฟังก์ชันต้นฉบับ whereTxt ใช้ตอนกด R) ---------- */
@@ -318,7 +324,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
  MW.reg('world',{RC,CDRV,carL,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
-  blk,next,path,lane,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
+  blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
