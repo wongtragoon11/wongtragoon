@@ -192,7 +192,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const inCaf=()=>{try{return !!MW.inMw&&inR(S.x-X0,S.y-Y0,CAF.b)}catch(e){return false}};/* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())||inCaf()}catch(e){return false}};
  const ambF=()=>indoorNow()?.15:1;
- const blk=(nx,ny,fx,fy)=>{try{const p=loc(nx,ny);if(!p)return '';const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
+ const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car;return CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ */const p=loc(nx,ny);if(!p)return '';const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
    {const CR9=MW.sys.car;if(CR9&&CR9.C&&CR9.C.on&&fx===S.x&&fy===S.y&&typeof walk!=='undefined'&&walk===true){window.__MWWAIT=Date.now();return WAITM}}/* รอบ 223: นั่งในรถอยู่ ตัวเดินอัตโนมัติของเกมไม่ขยับตัวคนออกจากที่นั่ง ระบบรถเปลี่ยนเป็นขับอัตโนมัติเอง */
    const f=loc(fx,fy);if(f&&!WK[G[f[1]*N+f[0]]])return '';/* ยืนอยู่ในสิ่งกีดขวาง (เซฟเก่าหรือพิกัดผิด) ออกได้เสมอ กันติดถาวร */
    if(!WK[k])return bk(bTop(l,t,f?f[0]:l,f?f[1]:t),nx,ny,bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN));/* รอบ 226: จำสิ่งที่ชน เสียงชนตามสิ่งที่ชน */
