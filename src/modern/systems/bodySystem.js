@@ -51,7 +51,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   sum:w=>'ร่างคนธรรมดา'+WP[w]+'เรียกสัตว์อสูรไม่ได้ '+'สัตว์อสูรรออยู่ในโลกผู้ฝึกตน',
   emptyBag:'กระเป๋าของร่างนี้ว่างเปล่า',
   acct:'ของจากเช็กอินรายวันและร้านหยกเซียนเก็บไว้ในกระเป๋าของโลกผู้ฝึกตน'};/* รอบ 208: ต่อท้ายคำตอบของปุ่ม L */
- const BS={n:0,full:0,short:0,route:0,unk:0,err:0,mute:0,closed:0,last:'',lt:{},cl:0,clN:0,trans:0,w:'',enterT:0};
+ const BS={n:0,full:0,short:0,route:0,unk:0,err:0,mute:0,closed:0,last:'',lt:{},cl:0,clN:0,trans:0,w:'',enterT:0,bfb:0};/* รอบ 225: bfb นับครั้งที่ต้องใช้กระเป๋าสำรอง */
  const msg=(a,w)=>{const nm=LB[a]||'คำสั่งนี้',now=Date.now(),t=BS.lt[a]||0;BS.lt[a]=now;
   if(now-t<60000){BS.short++;return nm+' ใช้'+WP[w]+'ไม่ได้'}BS.full++;return nm+' เป็นของโลกผู้ฝึกตน '+TX.body(w)+'ไม่มีสิ่งนี้ '+TX.keep};
  /* ---------- คำสั่งของร่างคนธรรมดา ---------- */
@@ -60,26 +60,58 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด (ของกินยังใช้ปุ่ม V ตามเดิม) */
  const bagIt=()=>{const T=ST(),E=MW.sys.econ,GD=MW.sys.goods,it=[];if(!T||!T.has())return it;const c=E&&E.cashTxt();if(c)it.push({t:c,a:'cash'});
   T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น')+(GD&&GD.bagTxt?GD.bagTxt(k):''),k,n:d?d.n:k})});return it};/* รอบ 224: n ชื่อของ ให้ค้นของจับเฉพาะชื่อ */
- /* รอบ 224 (บทเรียนจากเกมต้นแบบ ค้นของในกระเป๋าด้วยคำ ผู้บงการสั่ง 13 ธ.ค. 2569 ทำระบบของให้ถึงระดับนั้น): กระเป๋าที่มีของตั้งแต่ 5 อย่าง มีรายการ ค้นหาของในกระเป๋า ท้ายสุด (ไม่เลื่อนลำดับของเดิม)
-    พิมพ์ชื่อบางส่วน ไม่สนช่องว่างและตัวพิมพ์ จับเฉพาะชื่อของ (ไม่จับจำนวน หน่วย หรือคำแนะนำ กด Enter) ได้เมนูผลค้นหาที่ใช้ของได้เหมือนกระเป๋า ใช้ของแล้วรายการผลค้นหาคิดใหม่จากคำเดิม
-    กระเป๋าบอกจำนวนรายการเท่าของที่มี ไม่นับแถวค้นหา (บันทึกรอบ 208) ตัวเลือกในเมนูเดิมแยกเป็น bagEnt ใช้ร่วมกันสองเมนู ไม่เขียนซ้ำ */
- const BAGQN=5,BQ={n:0,q:'',hit:0,err:0};/* BQ ตัวนับให้ตัวตรวจและชุดทดสอบ */
- const bagList=()=>{const it=bagIt();if(it.filter(x=>x.k).length>=BAGQN)it.push({t:'ค้นหาของในกระเป๋า พิมพ์ชื่อบางส่วน',a:'find'});return it};
- const bagNorm=t=>String(t==null?'':t).replace(/\s+/g,'').toLowerCase();
- const bagHits=q=>{const n=bagNorm(q);return n?bagIt().filter(x=>x.k&&bagNorm(x.n).includes(n)):[]};
- const bagEnt=(x,relist,tag)=>{const E=MW.sys.econ;if(!x)return;if(x.a==='find')return bagFind();if(x.a==='cash')return say(x.t+' อยู่ในกระเป๋าสตางค์',1);
-   if(x.k==='phone'){try{MW.sys.act.clock()}catch(e){say(x.t,1)}return}if(x.k==='wallet')return say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1);
-   {const GD=MW.sys.goods;if(GD&&GD.usable&&GD.usable(x.k)){GD.use(x.k);if(mode==='menu'&&mn&&mn.mw===tag){const i=mn.i|0,L=relist();if(!L.length){mode='play';mn=null}else{mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1));if(tag==='bag')mn.cnt=L.filter(q=>q.a!=='find').length}}return}}
-   say(x.t,1)};
- const bagMw=()=>{const T=ST();if(!T||!T.has())return say(TX.emptyBag);const it=bagList();
-  if(!it.length)return say(TX.emptyBag);
-  menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',cnt:it.filter(x=>x.a!=='find').length,ent:x=>bagEnt(x,bagList,'bag')})};
- const bagFind=()=>{try{BQ.n++;ask('พิมพ์ชื่อของที่จะหาในกระเป๋า บางส่วนก็ได้ แล้วกด Enter',v=>{try{const q=String(v==null?'':v).trim().slice(0,40);BQ.q=q;
-    if(!q){mode='play';mn=null;return say('ยกเลิกการค้นหา',1)}const L=bagHits(q);BQ.hit=L.length;
-    if(!L.length){mode='play';mn=null;return say('ไม่พบ '+q+' ในกระเป๋า',1)}
-    menu('ผลค้นหา '+q+' พบ '+L.length+' อย่าง',L,{mw:'bagq',ent:x=>bagEnt(x,()=>bagHits(q),'bagq')})}catch(e){BQ.err++;MW.er('body','ผลค้นของในกระเป๋า',e)}},{ok:'ค้นหา'})}catch(e){BQ.err++;MW.er('body','ค้นของในกระเป๋า',e)}};
- const bagRj=()=>{const R0=RJ();let L=null;try{L=R0&&typeof R0.bag==='function'?R0.bag():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e)}
+ /* รอบ 225 (ผู้บงการสั่ง 13 ธ.ค. 2569 "ทำกระเป๋าทุกโลกก่อน" ต่อจากคำสั่ง 02:21 กระเป๋าแบบเกมต้นแบบ จัดหมวด ใช้เมนูเดียวกันทุกโลก ไม่ใช้ปุ่มเต็มไปหมด):
+    โลกปัจจุบันและดาวเหรินเจียนส่งข้อมูลให้กระเป๋ากลาง (window.__BAGU ในไฟล์เกมหลัก ตัวเดียวกับโลกผู้ฝึกตน) ตามรูปแบบเดียวกัน P = w t empty cats money() all() acts(x)
+    หน้าแรก เงิน ของที่ใช้บ่อย ของทั้งหมด หมวดที่มีของ ค้นหา / หน้าหมวด ของในหมวด / Enter ที่ของ เมนูของชิ้นนั้น ของที่ทำได้อย่างเดียวทำเลย / Esc ย้อนทีละหน้า
+    ค้นของในกระเป๋าของรอบ 224 ย้ายไปอยู่ในกระเป๋ากลาง ใช้ได้ทุกโลก (กฎเดิม ของตั้งแต่ 5 อย่าง จับเฉพาะชื่อของ) / ของกินและเครื่องดื่มกินจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม
+    กระเป๋าสำรองแบบรายการเดียว (bagMw0 bagRj0 อ่านอย่างเดียว) ใช้เฉพาะตอนกระเป๋ากลางพัง และตัวตรวจ b_bag225 ฟ้อง */
+ const LIF=()=>MW.sys.life,GDS=()=>MW.sys.goods;
+ const GVB={wipe:'เช็ดหน้า',mist:'ฉีดหน้า',cat:'ให้แมวกิน ต้องอยู่ที่แมวจรในสวน',news:'อ่าน',mag:'อ่าน'};
+ const gUse=k=>{const G=GDS(),c=G&&G.CAT&&G.CAT[k];return c&&c.use?c:null};
+ const mwCat=k=>{const L9=LIF(),F=L9&&L9.FOOD&&L9.FOOD[k];if(F)return F.d?'drink':'food';if(k==='noodle')return 'food';if(gUse(k))return 'use';if(k==='phone'||k==='wallet')return 'carry';return 'etc'};
+ const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
+ const PVM={w:'mw',t:'กระเป๋าของ'+TX.body('mw'),empty:TX.emptyBag,
+  cats:[['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
+  money:()=>{const E=MW.sys.econ,c=E&&E.cashTxt();return c?{t:c}:null},
+  all:()=>{const T=ST();if(!T||!T.has())return [];return T.bagList().map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
+  acts:x=>{const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
+   if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}},
+    {t:'ฟังรายละเอียด',stay:1,f:()=>{let t=x.t;try{const e=L9.eatItems().find(y=>y.k===k);if(e)t=e.t}catch(er){}say(t,1)}}]}
+   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}
+   if(k==='phone')return [{t:'เปิดโทรศัพท์',f:()=>{const P9=MW.sys.phone;if(P9&&P9.open)P9.open()}},{t:'ดูเวลา',stay:1,f:()=>{try{MW.sys.act.clock()}catch(e){say(x.t,1)}}}];
+   if(k==='wallet')return [{t:'ดูเงินในกระเป๋าสตางค์',f:()=>say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1)}];
+   return [{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]}};
+ const rjB=()=>{const R0=RJ();try{return R0&&typeof R0.bagL==='function'?R0.bagL():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e);return null}};
+ const PVR={w:'rj',t:'กระเป๋าของ'+TX.body('rj'),empty:TX.emptyBag,
+  cats:[['raw','ของที่เก็บหาได้'],['made','ของที่ทำขึ้น'],['shop','ของในร้านน้ำชา'],['wear','เสื้อผ้าที่สวมอยู่']],
+  money:()=>{const B=rjB();return B&&B.cash?{t:B.cash}:null},
+  all:()=>{const B=rjB();return B&&Array.isArray(B.L)?B.L:[]},
+  acts:x=>[{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]};
+ const bagOpen=(P,old)=>{const U=window.__BAGU;if(U&&typeof U.open==='function'){try{return U.open(P)}catch(e){MW.er('body','เปิดกระเป๋ากลาง',e)}}BS.bfb++;return old()};
+ const bagMw0=()=>{const T=ST();if(!T||!T.has())return say(TX.emptyBag);const it=bagIt();if(!it.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
+ const bagRj0=()=>{const R0=RJ();let L=null;try{L=R0&&typeof R0.bag==='function'?R0.bag():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e)}
   if(!Array.isArray(L)||!L.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('rj'),L.map(t=>({t})),{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
+ const bagMw=()=>bagOpen(PVM,bagMw0),bagRj=()=>bagOpen(PVR,bagRj0);
+ /* รอบ 225: ข่าว F5 และคู่มือละเอียดของกระเป๋าแบบเดียวกันทุกโลก วางแบบเดียวกับรอบ 224 (carSystem.js) หลังเกมเริ่ม เหนือข่าวรอบก่อน ตรวจทุก 2 วินาที
+    บทเรียน: ใส่ข่าวตอนโหลดไฟล์ทำให้เลขของข่าวที่ใส่ทีหลังเลื่อนขึ้น ข่าวเก่าเลยข้ามเกณฑ์เลข 138 ของตัวตรวจคู่มือของใหม่ (B225-04) */
+ const H225='รอบ 225: กระเป๋าแบบเดียวกันทุกโลก ทั้งโลกผู้ฝึกตน โลกปัจจุบัน และดาวเหรินเจียน',TT225='กระเป๋าแบบเดียวกันทุกโลก รอบ 225';
+ const NB225=['กระเป๋าแบบเดียวกันทุกโลก ทั้งโลกผู้ฝึกตน โลกปัจจุบัน และดาวเหรินเจียน กด I เปิดกระเป๋า ใช้แค่ลูกศรขึ้นลง Enter และ Esc ไม่ต้องจำปุ่มอื่น',
+  'หน้าแรกของกระเป๋า มี เงิน ของที่ใช้บ่อย ของทั้งหมด หมวดที่มีของพร้อมจำนวน และค้นหาของในกระเป๋า (เมื่อมีของตั้งแต่ 5 อย่าง พิมพ์ชื่อแค่บางส่วนก็ได้)',
+  'กด Enter ที่หมวด ฟังของในหมวด บรรทัดละชื่อกับจำนวน สั้นลง ไม่มีคำอธิบายยาวปน',
+  'กด Enter ที่ของ เปิดเมนูของชิ้นนั้น เช่น ใช้ กิน ดื่ม สวม ฟังรายละเอียด ส่งให้ผู้เล่นที่ยืนใกล้ ทิ้ง ของที่ทำได้อย่างเดียว กด Enter แล้วทำเลย ทำเสร็จกลับมาที่ของชิ้นเดิม',
+  'กด Esc ย้อนกลับทีละหน้า หน้าแรกกด Esc หรือ I ปิดกระเป๋า บนโทรศัพท์มีปุ่มกลับ',
+  'ของที่ใช้บ่อย 10 อย่างขึ้นมาให้เลือกก่อน เกมจำแยกแต่ละโลก',
+  'โลกปัจจุบันกินและดื่มจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม ของใช้ เช่น ผ้าเย็น หนังสือพิมพ์ ใช้จากกระเป๋าได้เหมือนเดิม',
+  'ปุ่มลัดเดิมยังใช้ได้ Tab และ Shift Tab ไปหมวดถัดไปหรือก่อนหน้า กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้',
+  'ประกาศโดย รักษ์ขนม'];
+ const GD225=NB225.slice(0,NB225.length-1);
+ const old225=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<225};
+ const nPut225=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r224'))return 0;/* วางหลังข่าวรอบ 224 ลงแล้วเท่านั้น (ระบบรถวางข่าวรอบ 224 ในลูปเกม) ลำดับจึงแน่นอน */const o=NEWS.find(n=>n&&n.gd==='r225'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old225(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-13',c:[C_SYS],gd:'r225',h:H225,b:NB225.slice()});return 1}catch(e){MW.er('body','ข่าวรอบ 225',e)}return 0};
+ const newsOk225=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r225');return !!n&&!NEWS.some(x=>x&&x!==n&&(old225(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const gOpen225=()=>{try{menu('คู่มือ '+TT225,GD225.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide225',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){MW.er('body','คู่มือรอบ 225',e)}};
+ const gPut225=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r225!==gOpen225){G0.r225=gOpen225;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT225);if(!e){G.push([TT225,GD225.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD225.length||e[1].some((t,i)=>t!==GD225[i])){e[1]=GD225.slice();f++}}}catch(e){}return f};
  const bodyTxt=w=>{let t=TX.body(w);if(w==='rj'){try{const R0=RJ(),b=R0&&typeof R0.body==='function'?R0.body():'';if(b)t+=' '+b}catch(e){MW.er('body','อ่านแรงกาย',e)}}
   else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=' '+(b||'สุขภาพปกติ')}return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
@@ -137,7 +169,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ลูปเกม: จับการข้ามเข้าออกโลกมนุษย์ทั้งสองใบ (ลูปของแกนกลางจับเฉพาะโลกปัจจุบัน) */
  const tick=now=>{const w=hw();if(w!==BS.w){const o=BS.w;BS.w=w;BS.trans++;if(w){BS.enterT=now;const p=(()=>{try{return !!(PETAPI9&&PETAPI9.out())}catch(e){return false}})();clean('เข้า'+WN[w]);
     if(p&&!o)setTimeout(()=>{try{if(hw())say(TX.pet)}catch(e){}},1600)}relabel(w==='mw');MW.note(w?'เข้าร่างคนธรรมดา'+WP[w]:'กลับร่างผู้ฝึกตน')}
-  else if(w&&now-(BS.ck||0)>=1000){BS.ck=now;if(leak().length)clean('ตัวเฝ้า')}};
+  else if(w&&now-(BS.ck||0)>=1000){BS.ck=now;if(leak().length)clean('ตัวเฝ้า')}
+  if(now-(BS.nT||0)>=2000){BS.nT=now;gPut225()}if(MW.started&&!newsOk225())nPut225()};/* รอบ 225: คู่มือตรวจทุก 2 วินาที ข่าวตรวจทุกรอบลูป (ข่าวรอบ 224 ลงในรอบลูปไหน ข่าวรอบ 225 ขึ้นไปอยู่เหนือในรอบถัดไปทันที ตัวซ่อมไม่ต้องทำงาน) */
  /* ทุกคำสั่งใน KEYS มีชนิด (คำสั่งที่ตารางรู้จักแต่ไม่มีใน KEYS ตอนนี้ไม่เป็นไร เช่น shipSit มีเฉพาะตอนอยู่บนเรือ) */
  const unk=()=>{try{return Array.from(new Set(Object.values(KEYS))).filter(a=>!KC[a])}catch(e){return ['อ่าน KEYS ไม่ได้']}};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
@@ -146,8 +179,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};
  MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
- MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagList,bagHits,bagNorm,bagEnt,bagFind,BQ,BAGQN,/* รอบ 224 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
-  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx},
+ MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagMw0,bagRj0,bagOpen,PVM,PVR,mwCat,mwLine,rjB,H225,TT225,NB225,GD225,nPut225,newsOk225,gOpen225,gPut225,/* รอบ 225 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
+  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;gPut225()},start:()=>{gPut225();setTimeout(gPut225,4000)},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))is.push('ร่างคนธรรมดา: ข้อความเสีย '+String(t).slice(0,40))});unk().forEach(a=>is.push('ร่างคนธรรมดา: คำสั่ง '+a+' ยังไม่ได้จัดชนิดในโลกมนุษย์'));
    srcOk().forEach(w=>is.push('ร่างคนธรรมดา: ฟังก์ชันต้นฉบับไม่ได้ถามโลกมนุษย์ '+w));Object.keys(KC).forEach(a=>{if((KC[a]==='x'||KC[a]==='mwx')&&!LB[a])is.push('ร่างคนธรรมดา: คำสั่งที่ปิด '+a+' ไม่มีชื่อ')})}
    catch(e){is.push('ร่างคนธรรมดา: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -157,7 +190,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job&&!!MW.sys.traffic&&!!MW.sys.phone,null,{s:1,g:3000});
  R('b_ctx','เมนูโทรศัพท์ถามระบบร่างคนธรรมดาก่อนแสดงปุ่มตามสถานการณ์ (ฟังก์ชันต้นฉบับ mobCtxList)',()=>{try{return typeof mobCtxList==='function'&&mobCtxList.toString().includes('__MW.hwCtx')}catch(e){return false}},null,{s:1});
  R('b_kc','ทุกคำสั่งในตารางปุ่มมีชนิดสำหรับโลกมนุษย์ (คำสั่งใหม่ต้องจัดชนิดก่อนลงเว็บ)',()=>unk().length===0,null,{g:8000});
- R('b_bagq','ค้นของในกระเป๋าโลกปัจจุบันไม่ผิดพลาด รายการค้นหาขึ้นเฉพาะกระเป๋าที่มีของตั้งแต่ 5 อย่างเป็นแถวสุดท้ายแถวเดียว และค้นจับเฉพาะชื่อของ (รอบ 224)',()=>{if(BQ.err)return false;try{const L=bagList(),k=L.filter(x=>x.k).length,f=L.filter(x=>x.a==='find');if(L.some(x=>x.k&&typeof x.n!=='string'))return false;return k>=BAGQN?f.length===1&&L[L.length-1].a==='find':f.length===0}catch(e){return false}},null,{g:3000});
+ R('b_bag225','กระเป๋าโลกปัจจุบันและดาวเหรินเจียนส่งข้อมูลให้กระเป๋ากลางครบ ทุกของมีรหัส ชื่อ หมวดที่มีจริง และเมนูของชิ้นนั้น ไม่ต้องใช้กระเป๋าสำรอง (รอบ 225)',()=>{if(BS.bfb)return false;try{const U=window.__BAGU;return !!U&&typeof U.open==='function'&&typeof U.ok==='function'&&U.ok(PVM)&&U.ok(PVR)}catch(e){return false}},()=>{BS.bfb=0},{g:4000});
+ R('b_news225','ข่าว F5 ของรอบ 225 อยู่บนสุดเหนือข่าวรอบก่อน',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r224')||newsOk225(),()=>{nPut225()},{g:2500});
+ R('b_guide225','คู่มือละเอียดของรอบ 225 (ข่าวเลข 138 ขึ้นไปต้องมีคู่มือละเอียด)',()=>!!window.__GOPEN&&window.__GOPEN.r225===gOpen225&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT225),()=>{gPut225()},{g:2500});
  R('b_src','ฟังก์ชันต้นฉบับถามโลกมนุษย์ครบ (ตัวรับปุ่ม ความเร็วเดิน เสียงเกราะ นั่งสมาธิ แต้มจากสมาธิ สัตว์อสูร)',()=>srcOk().length===0,null,{s:1});
  R('b_fly','ไม่ได้อยู่บนฟ้าในโลกมนุษย์',()=>!(hw()&&S.fl),()=>{clean('บนฟ้า')},{g:1500});
  R('b_med','ไม่ได้นั่งสมาธิในโลกมนุษย์',()=>!(hw()&&S.med),()=>{clean('สมาธิ')},{g:1500});

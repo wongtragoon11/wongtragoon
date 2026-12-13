@@ -4,6 +4,9 @@
 const { T, done } = require('../r201/lib');
 const { boot, key, hear, wait, pick, playMode, menuAt, tp, step, pos, g, setv, tx, sl, ac, rules, chk, badSay, walkM, sleep, J } = require('./lib218');
 const L219 = require('../r219/lib219'); // รอบ 219: งานส่งของรับผ่านแอปไรเดอร์ในโทรศัพท์
+/* รอบ 225: ใช้ของจากกระเป๋าแบบใหม่ หน้าแรก -> หมวดของใช้ -> ของ -> เมนูของชิ้นนั้น แล้วกด Enter ที่การกระทำแรก (ไม่ปิดเปิดกระเป๋าซ้ำ เสียงเปิดกระเป๋าจึงไม่เพิ่ม) */
+const bo = async (A, re) => { let s = await A.st(); if (s.mode !== 'menu' || !/^กระเป๋า/.test(s.t || '')) { await playMode(A); await key(A, 'i', 300); s = await A.st() }
+  if (s.t !== 'กระเป๋า ของใช้') { if (/^กระเป๋า /.test(s.t)) { await A.ev('(mn&&mn.back&&mn.back(),1)'); s = await A.st() } if (s.t !== 'กระเป๋า ของใช้') await pick(A, /^ของใช้ /) } await pick(A, re) };
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r218/t_shop218.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['ทดสอบร้านหนึ่ง', 's218a@test.x'], ['ทดสอบร้านสอง', 's218b@test.x']]); const A = X[0], B = X[1];
@@ -128,26 +131,26 @@ const L219 = require('../r219/lib219'); // รอบ 219: งานส่งข�
   await sleep(500); await sl(A); await ac(A);
 
   // ---------- จ. ของใช้ที่ไม่ใช่ของกิน ----------
-  await setv(A, 'ene', 500); await playMode(A); await key(A, 'i', 500); m = await A.st();
-  T('จ1 กด I กระเป๋า: ของใช้บอกว่ากด Enter แล้วทำอะไร ของที่ใช้ได้หลายครั้งบอกจำนวนครั้งที่เหลือ', m.mode === 'menu' && m.items.some(t => /^ผ้าเย็น 1 ซอง กด Enter เพื่อเช็ดหน้า$/.test(t)) && m.items.some(t => /^ทิชชู่เปียก ห่อ 10 แผ่น 1 ห่อ ชิ้นที่เปิดอยู่ใช้ได้อีก 10 ครั้ง กด Enter เพื่อเช็ดหน้า$/.test(t)) && m.items.some(t => /^สเปรย์น้ำแร่ฉีดหน้า 50 มิลลิลิตร 1 ขวด ชิ้นที่เปิดอยู่ใช้ได้อีก 15 ครั้ง กด Enter เพื่อฉีดหน้า$/.test(t)) && m.items.some(t => /^หนังสือพิมพ์รายวัน 1 ฉบับ กด Enter เพื่ออ่าน$/.test(t)) && m.items.some(t => /^อาหารแมวเปียก 1 ซอง กด Enter เพื่อให้แมว/.test(t)), m.items);
-  const n0 = m.items.length; y = await hear(A, () => pick(A, /^ผ้าเย็น/), 500); let s1 = await A.st(); let snd = await sl(A), acs = await ac(A);
+  await setv(A, 'ene', 500); await playMode(A); await key(A, 'i', 500); await pick(A, /^ของใช้ /); m = await A.st();/* รอบ 225: หน้าแรกของกระเป๋าเป็นหมวด ของใช้อยู่ในหมวดของใช้ */
+  T('จ1 กด I กระเป๋า: ของใช้บอกว่ากด Enter แล้วทำอะไร ของที่ใช้ได้หลายครั้งบอกจำนวนครั้งที่เหลือ', m.mode === 'menu' && m.items.some(t => /^ผ้าเย็น 1 ซอง$/.test(t)) && m.items.some(t => /^ทิชชู่เปียก ห่อ 10 แผ่น 1 ห่อ ชิ้นที่เปิดอยู่ใช้ได้อีก 10 ครั้ง$/.test(t)) && m.items.some(t => /^สเปรย์น้ำแร่ฉีดหน้า 50 มิลลิลิตร 1 ขวด ชิ้นที่เปิดอยู่ใช้ได้อีก 15 ครั้ง$/.test(t)) && m.items.some(t => /^หนังสือพิมพ์รายวัน 1 ฉบับ$/.test(t)) && m.items.some(t => /^อาหารแมวเปียก 1 ซอง/.test(t)), m.items);
+  const n0 = m.items.length; y = await (bo(A, /^ผ้าเย็น/).then(() => hear(A, () => key(A, 'Enter', 60), 500))); let s1 = await A.st(); let snd = await sl(A), acs = await ac(A);
   T('จ2 กด Enter ที่ผ้าเย็น: เช็ดหน้า สดชื่นขึ้น 2 ผ้าเย็นหมดจากกระเป๋า เมนูกระเป๋ายังเปิดและรายการลดลง 1 มีเสียงฉีกซองและเสียงผ้า คนรอบตัวได้ยิน', y.some(t => /^เจ้าฉีกซองผ้าเย็น คลี่ออกเช็ดหน้าและต้นคอ เย็นสบาย สดชื่นขึ้น 2 /.test(t)) && (await g(A, 'ene')) === 520 && (await g(A, 'bag')).ctow === undefined && s1.mode === 'menu' && s1.items.length === n0 - 1 && snd.join(',') === 'g:mwwrap,g:mwcloth' && /* รอบ 224: เปิดกระเป๋าด้วย I ในโลกปัจจุบันได้เสียงเปิดกระเป๋าและคนรอบตัวได้ยิน (รหัส bag) เหมือนเสียงปิด (bagc) ที่มีอยู่แล้ว */ (acs.join(',') === 'mwtowel' || acs.join(',') === 'bag,mwtowel'), [y, s1.items.length, n0, snd, acs]);
-  y = await hear(A, () => pick(A, /^ทิชชู่เปียก/), 500);
+  y = await (bo(A, /^ทิชชู่เปียก/).then(() => hear(A, () => key(A, 'Enter', 60), 500)));
   T('จ3 เช็ดหน้าซ้ำทันทีไม่ได้: เกมบอกว่าเพิ่งเช็ดไป ใช้ได้อีกครั้งในอีก 5 นาที ของไม่ถูกใช้', y.some(t => /^เพิ่งเช็ดหน้าไป ผิวยังเย็นอยู่ ใช้ได้อีกครั้งในอีก 5 นาที$/.test(t)) && (await g(A, 'bag')).wwip === 1 && J(await g(A, 'us')) === '{}', y);
-  await A.ev(`(${GD}.G.cd={},1)`); y = await hear(A, () => pick(A, /^ทิชชู่เปียก/), 500); s1 = await A.st(); const us1 = await g(A, 'us');
+  await A.ev(`(${GD}.G.cd={},1)`); y = await (bo(A, /^ทิชชู่เปียก/).then(() => hear(A, () => key(A, 'Enter', 60), 500))); s1 = await A.st(); const us1 = await g(A, 'us');
   T('จ4 ครบเวลาแล้วใช้ทิชชู่เปียก: แกะห่อ ดึง 1 แผ่น สดชื่นขึ้น ห่อยังอยู่ในกระเป๋า เกมจำว่าเหลืออีก 9 ครั้ง เมนูกระเป๋าบอกจำนวนที่เหลือ', y.some(t => /^เจ้าแกะห่อทิชชู่เปียก ดึงออกมา 1 แผ่น เช็ดหน้าและต้นคอ สดชื่นขึ้น \d+ ใช้ได้อีก 9 ครั้ง/.test(t)) && us1.wwip === 9 && (await g(A, 'bag')).wwip === 1 && s1.items.some(t => /^ทิชชู่เปียก ห่อ 10 แผ่น 1 ห่อ ชิ้นที่เปิดอยู่ใช้ได้อีก 9 ครั้ง/.test(t)), [y, us1, s1.items]);
   const all10 = await A.ev(`(()=>{const G=${GD};let n=0;for(let i=0;i<9;i++){G.G.cd={};S.mw.ene=300;if(G.use('wwip'))n++}return {n,bag:S.mw.bag.wwip===undefined,us:S.mw.us.wwip===undefined,bad:window.__MW.run('all').map(r=>r.id)}})()`); await sleep(300);
   T('จ5 ใช้ทิชชู่เปียกต่อจนครบ 10 แผ่น: ห่อหมดจากกระเป๋า ช่องนับในเซฟถูกล้าง กฎผ่าน', all10.n === 9 && all10.bag && all10.us && all10.bad.length === 0, all10);
-  await playMode(A); await A.ev(`(${GD}.G.cd={},1)`); await setv(A, 'ene', 950); await key(A, 'i', 500); y = await hear(A, () => pick(A, /^สเปรย์น้ำแร่/), 500);
-  await setv(A, 'ene', 400); const y2 = await hear(A, () => pick(A, /^สเปรย์น้ำแร่/), 500); snd = await sl(A); acs = await ac(A);
+  await playMode(A); await A.ev(`(${GD}.G.cd={},1)`); await setv(A, 'ene', 950); await key(A, 'i', 500); y = await (bo(A, /^สเปรย์น้ำแร่/).then(() => hear(A, () => key(A, 'Enter', 60), 500)));
+  await setv(A, 'ene', 400); const y2 = await (bo(A, /^สเปรย์น้ำแร่/).then(() => hear(A, () => key(A, 'Enter', 60), 500))); snd = await sl(A); acs = await ac(A);
   T('จ6 สเปรย์น้ำแร่: ตอนสดชื่นดีอยู่แล้วเกมบอกให้เก็บไว้ ไม่เสียของ ตอนเพลียฉีดได้ สดชื่นขึ้น เหลืออีก 14 ครั้ง มีเสียงฉีดสเปรย์ 2 ครั้ง คนรอบตัวได้ยิน', y.some(t => /^ตอนนี้เจ้าสดชื่นดีอยู่แล้ว เก็บสเปรย์น้ำแร่ฉีดหน้า 50 มิลลิลิตรไว้ใช้ตอนเพลีย$/.test(t)) && y2.some(t => /^เจ้าหลับตาแล้วฉีดสเปรย์น้ำแร่ใส่หน้า ละอองเย็นชื่นใจ สดชื่นขึ้น 1\.5 ใช้ได้อีก 14 ครั้ง/.test(t)) && (await g(A, 'us')).mist === 14 && snd.filter(x => x === 'g:mwspray').length === 2 && acs.indexOf('mwspray') >= 0, [y, y2, snd, acs]);
-  y = await hear(A, () => pick(A, /^หนังสือพิมพ์รายวัน/), 600); snd = await sl(A);
+  y = await (bo(A, /^หนังสือพิมพ์รายวัน/).then(() => hear(A, () => key(A, 'Enter', 60), 600))); snd = await sl(A);
   const np = await A.ev(`(()=>{const C=window.__MW.sys.career;return [C.priceTxt(),C.adTxt()]})()`);
   T('จ7 อ่านหนังสือพิมพ์: มีประกาศรับสมัครงานประจำวัน ราคารับซื้อของเก่าของวันนั้น (ตรงกับที่รถรับซื้อของเก่าบอก) และเกร็ดประจำวัน อ่านจบของหมดจากกระเป๋า มีเสียงพลิกหน้ากระดาษ', y.some(t => /^เจ้ากางหนังสือพิมพ์ออกอ่าน หนังสือพิมพ์รายวัน ฉบับวัน/.test(t) && t.indexOf(np[0]) > 0 && t.indexOf(np[1]) > 0 && /เกร็ดวันนี้/.test(t)) && (await g(A, 'bag')).npap === undefined && snd.filter(x => x === 'g:mwpage').length === 2 && badSay(y).length === 0, [y, np, snd]);
-  const mg = []; for (let i = 0; i < 5; i++) { await A.ev(`(${GD}.G.cd={},1)`); const q = await hear(A, () => pick(A, /^นิตยสารสุขภาพ/), 450); mg.push(q[0] || '') } const mgc = await hear(A, async () => { await A.ev(`(${GD}.use('magh'),1)`) }, 300);
+  const mg = []; for (let i = 0; i < 5; i++) { await A.ev(`(${GD}.G.cd={},1)`); const q = await (bo(A, /^นิตยสารสุขภาพ/).then(() => hear(A, () => key(A, 'Enter', 60), 450))); mg.push(q[0] || '') } const mgc = await hear(A, async () => { await A.ev(`(${GD}.use('magh'),1)`) }, 300);
   const arts = await A.ev(`${GD}.MAG.magh`);
   T('จ8 นิตยสารสุขภาพอ่านได้ 5 บทความ เรียงตามลำดับไม่ซ้ำ บอกจำนวนบทความที่เหลือ อ่านครบแล้วนิตยสารหมดจากกระเป๋า', mg.every((t, i) => t.indexOf(arts[i]) > 0 && (i < 4 ? new RegExp('เหลืออีก ' + (4 - i) + ' บทความ$').test(t) : /อ่านครบทุกบทความแล้ว/.test(t))) && (await g(A, 'bag')).magh === undefined && (await g(A, 'us')).magh === undefined && /^ในกระเป๋าไม่มีนิตยสารสุขภาพแล้ว$/.test(mgc[0] || ''), [mg, mgc]);
-  y = await hear(A, () => pick(A, /^อาหารแมวเปียก/), 500); await playMode(A);
+  y = await (bo(A, /^อาหารแมวเปียก/).then(() => hear(A, () => key(A, 'Enter', 60), 500))); await playMode(A);
   T('จ9 กด Enter ที่อาหารแมวตอนไม่ได้อยู่ที่แมว: เกมบอกว่าต้องเดินไปหาแมวจรที่ข้างลานกลางสวน ของไม่ถูกใช้', y.some(t => /^อาหารแมวเปียก ใช้ให้อาหารแมวจรในสวนสาธารณะรื่นรมย์ เดินไปหาแมวที่ข้างลานกลางสวนแล้วกด Enter$/.test(t)) && (await g(A, 'bag')).catf === 1, y);
 
   // ---------- ฉ. แมวจรในสวน ----------
