@@ -48,7 +48,7 @@ const J = JSON.stringify;
   await tp(A, 489, 89); await sleep(400); await key(A, 'Enter', 500); let m = await A.st();
   let y = await hear(A, async () => { await pick(A, /^กดกริ่งเรียกนิติบุคคล/); await idle(A, 15000) }, 600); let h = await hx(A);
   T('ข1 กด Enter ที่ประตูล็อบบี้ กดกริ่ง เข้ามายืนหลังประตูกระจกในล็อบบี้ (ร่างอยู่บนช่องจริงในอาคาร) เกมบอกว่าเดินเองได้และบอกปุ่ม Tab', /ประตูกระจกล็อบบี้/.test(m.t || '') && h.in === 1 && h.z === 'lobby' && h.l === 489 && h.t === 87 && h.fl === 1 && h.side === 'c1' && y.some(t => /เดินเองได้ด้วยลูกศร/.test(t) && /กด Tab/.test(t)), [m.t, h, y]);
-  T('ข2 ในล็อบบี้: พื้นกระเบื้องในคอนโด ในอาคาร (เสียงข้างนอกเบา) ลูปพัดลมระบายอากาศ ที่ส่วนกลาง', h.sf === 'mwc' && h.ind === true && h.amb === 'r_mwvent_1' && h.q === false && (await A.ev('window.__MW.ambF()')) === 0.15, h);
+  T('ข2 ในล็อบบี้: พื้นกระเบื้องในคอนโด ในอาคาร (เสียงข้างนอกเบา) ลูปพัดลมระบายอากาศ ที่ส่วนกลาง', h.sf === 'm5lobby'/* รอบ 226: พื้นล็อบบี้แยกพื้นที่ */ && h.ind === true && h.amb === 'r_mwvent_1' && h.q === false && (await A.ev('window.__MW.ambF()')) === 0.15, h);
   y = await step(A, 0, -1, 3); h = await hx(A);
   T('ข3 กดลูกศรเดินขึ้นเหนือ 3 ก้าว ร่างขยับจริง 3 ช่อง ยังอยู่ในคอนโด ไม่เปิดเมนู', h.l === 489 && h.t === 84 && h.in === 1 && (await A.st()).mode === 'play', [h, y]);
   await tp(A, 480, 81); await sleep(300); y = await step(A, -1, 0, 1); h = await hx(A);
@@ -87,7 +87,7 @@ const J = JSON.stringify;
 
   // ---------- ง. ในห้อง ----------
   await tp(A, 426, 61); await sleep(300); await step(A, 0, -1, 1); h = await hx(A); y = await step(A, 1, 0, 1); const yb = await step(A, 0, -1, 1); const h2 = await hx(A);
-  T('ง1 เดินจากมุมครัว (กระเบื้อง) ขึ้นไปพื้นไม้: พื้นใต้เท้าเปลี่ยนเป็นพื้นไม้ในห้อง เดินชนเตียงเกมบอกว่าชนเตียง', h.t === 60 && h.sf === 'mww' && yb.some(t => /^ชนเตียง/.test(t)) && h2.l === 427 && h2.t === 60, [h, yb, h2]);
+  T('ง1 เดินจากมุมครัว (กระเบื้อง) ขึ้นไปพื้นไม้: พื้นใต้เท้าเปลี่ยนเป็นพื้นไม้ในห้อง เดินชนเตียงเกมบอกว่าชนเตียง', h.t === 60 && h.sf === 'm5room_wood'/* รอบ 226 */ && yb.some(t => /^ชนเตียง/.test(t)) && h2.l === 427 && h2.t === 60, [h, yb, h2]);
   await tp(A, 426, 61); await sleep(400); await sl(A); y = await step(A, 1, 0, 1); await sleep(400); h = await hx(A); const s3 = await sl(A); const y3 = await step(A, -1, 0, 1); await sleep(400); const s4 = await sl(A);
   T('ง2 เดินเข้าห้องน้ำ: ไฟเปิดเอง (เสียงสวิตช์) เกมบอกว่าเข้าห้องน้ำ เดินออก: ไฟปิด เกมบอก', h.ak === 'bath' && s3.includes('g:mwlton') && y.some(t => /^เข้าห้องน้ำ เปิดไฟ$/.test(t)) && s4.includes('g:mwltof') && y3.some(t => /^ออกจากห้องน้ำ ปิดไฟ$/.test(t)), [h, s3, y, s4, y3]);
   await tp(A, 426, 58); await sleep(400); await sl(A); y = await step(A, 0, -1, 1); await sleep(500); h = await hx(A); const s5 = await sl(A); const f5 = await A.ev('window.__MW.ambF()'); const y5 = await step(A, 0, 1, 1); await sleep(500); const s6 = await sl(A), h6 = await hx(A);

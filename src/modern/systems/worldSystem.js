@@ -11,7 +11,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const X0=12000,Y0=40000,N=601,ZID='mw1',ZN='ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน';/* รอบ 210: ผู้บงการสั่งเปลี่ยนชื่อ ที่นี่ไม่ใช่หมู่บ้านแล้ว เป็นเมืองใหญ่ กรุงเทพมหานคร เขต mw1 เป็นย่านรื่นรมย์ หมู่บ้านรื่นรมย์ยังเป็นหมู่บ้านจัดสรรในย่านนี้ (กฎ 31.39 31.40) */
  const T={HEDGE:0,ROAD:1,SIDE:2,CROSS:3,GRASS:4,GRAVEL:5,PATH:6,PLAZA:7,WALL:8,FENCE:9,GATE:10,BLDG:11,MEDIAN:12,LOT:13,TREE:14,BARR:15,DOOR:16,FLOOR:17,SDOOR:18,SHELF:19,COOLER:20,COUNTER:21,CTILE:22,CWOOD:23,FIXT:24,POOLW:25},NT=26;/* รอบ 217: พื้นกระเบื้องในคอนโด พื้นไม้ในห้อง ของตั้งในคอนโด (เดินทับไม่ได้) น้ำในสระ *//* รอบ 209: พื้นในร้าน ประตูอัตโนมัติ (เดินผ่านได้) ชั้นวางสินค้า ตู้แช่ เคาน์เตอร์ */
  const WK=new Uint8Array(NT);[T.ROAD,T.SIDE,T.CROSS,T.GRASS,T.GRAVEL,T.PATH,T.PLAZA,T.FLOOR,T.SDOOR,T.CTILE,T.CWOOD].forEach(t=>{WK[t]=1});
- const SF=['','mwr','mws','mwx','mwg','mwv','mwp','mwq'];SF[T.FLOOR]='mwf';SF[T.SDOOR]='mwf';SF[T.CTILE]='mwc';SF[T.CWOOD]='mww';/* รอบ 209: พื้นกระเบื้องในร้านสะดวกซื้อ (ชุดเสียงเท้ากระเบื้อง ชื่อพื้นของตัวเอง) *//* ชื่อพื้นในตาราง FSURF ของชนิดช่องที่เดินได้ (ตามลำดับรหัสชนิด) */
+ const SF=[];SF[T.ROAD]='m5road_vil';SF[T.SIDE]='m5side_vil';SF[T.CROSS]='m5cross';SF[T.GRASS]='m5grass';SF[T.GRAVEL]='m5gravel';SF[T.PATH]='m5path';SF[T.PLAZA]='m5plaza_park';SF[T.FLOOR]='m5floor_store';SF[T.SDOOR]='m5door_shop';SF[T.CTILE]='m5hall';SF[T.CWOOD]='m5room_wood';/* รอบ 226: SF = พื้นตั้งต้นของชนิดช่อง ใช้เฉพาะตอนตารางพื้นตามพื้นที่ (WTI) ยังไม่พร้อม พื้นจริงแยก 30 พื้นที่ตามเสียงเดินที่ผู้บงการเลือก (หน้าเลือกเสียงชุดที่ 11) *//* รอบ 209: พื้นกระเบื้องในร้านสะดวกซื้อ (ชุดเสียงเท้ากระเบื้อง ชื่อพื้นของตัวเอง) *//* ชื่อพื้นในตาราง FSURF ของชนิดช่องที่เดินได้ (ตามลำดับรหัสชนิด) */
  const TN=['แนวพุ่มไม้','ถนน','ทางเท้า','ทางม้าลาย','สนามหญ้า','ลานกรวด','ทางเดินในสวน','ลานคอนกรีต','กำแพง','รั้ว','ประตูรั้ว','ผนังอาคาร','เกาะกลางถนน','ที่ดินในรั้วบ้าน','ต้นไม้ใหญ่','แผงกั้นถนน','ประตูกระจก','พื้นในร้าน','ประตูกระจกอัตโนมัติ','ชั้นวางสินค้า','ตู้แช่','เคาน์เตอร์','พื้นกระเบื้องในคอนโด','พื้นไม้ในห้อง','ของตั้งในคอนโด','น้ำในสระ'];
  /* ---------- ผัง (พิกัดในเขต นับจาก 0 ถึง 600) ---------- */
  const RD={sn0:286,sn1:289,w0:290,w1:296,m0:297,m1:298,e0:299,e1:305,ss0:306,ss1:309};/* ทางเท้าเหนือ ผิวถนนฝั่งเหนือ (w0 ถึง w1) เกาะกลาง ผิวถนนฝั่งใต้ (e0 ถึง e1) ทางเท้าใต้
@@ -57,7 +57,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     plot แปลงของร้าน (มีรั้วกั้นจากที่ดินว่าง) fc ลานหน้าร้าน b ตัวอาคาร in พื้นในร้าน door ประตูกระจกอัตโนมัติ (ผนังด้านเหนือ) cnt เคาน์เตอร์คิดเงิน (หลังเคาน์เตอร์เป็นที่ยืนพนักงาน)
     sh ชั้นวางสินค้า 3 แถว cool ตู้แช่ติดผนังตะวันออก hot โต๊ะเตาอุ่นอาหารและน้ำร้อนติดผนังตะวันตก staff ที่ยืนพนักงานหลังเคาน์เตอร์ */
  const STO={plot:[324,310,377,343],fc:[326,310,375,313],b:[326,314,375,341],in:[327,315,374,340],door:[349,314,352,314],cnt:[331,318,341,319],sh:[[345,322,366,323],[345,328,366,329],[345,334,366,335]],cool:[373,316,374,339],hot:[327,331,328,336],staff:[327,315,341,317],n:'ร้านสะดวกซื้อรื่นรมย์'};
- /* รอบ 221: ร้านกาแฟรื่นรมย์ (ผู้บงการสั่ง 12 ธ.ค. 2569 09:36 ให้มีร้านแบบเกมร้านกาแฟ CafeTycoon ระบบร้านอยู่ใน cafeSystem.js) อาคารจริงเดินเข้าได้ อยู่ทางตะวันออกของร้านสะดวกซื้อ หน้าร้านติดทางเท้าฝั่งใต้ของถนนเลียบเมือง เปิด 24 ชั่วโมง
+ /* รอบ 221: ร้านกาแฟรื่นรมย์ (ผู้บงการสั่ง 12 ธ.ค. 2569 09:36 ให้มีร้านแบบเกมร้านกาแฟต้นแบบ ระบบร้านอยู่ใน cafeSystem.js) อาคารจริงเดินเข้าได้ อยู่ทางตะวันออกของร้านสะดวกซื้อ หน้าร้านติดทางเท้าฝั่งใต้ของถนนเลียบเมือง เปิด 24 ชั่วโมง
     plot แปลงของร้าน (มีรั้วกั้นจากที่ดินว่าง) fc ลานหน้าร้าน b ตัวอาคาร in พื้นในร้าน door ประตูกระจกมีกระดิ่ง (ผนังด้านเหนือ) bar เคาน์เตอร์บาร์กาแฟ แนวเหนือใต้ยาวถึงผนังด้านใต้
     staff ที่ทำงานบาริสต้าหลังเคาน์เตอร์ (ระหว่างผนังตะวันตกกับเคาน์เตอร์ เข้าได้ทางช่องด้านเหนือของเคาน์เตอร์ทางเดียว) tb โต๊ะลูกค้า 9 ตัว ตัวละ 2 คูณ 2 ช่อง เรียง 3 แถว 3 คอลัมน์ */
  const CAF={plot:[380,310,423,341],fc:[382,310,421,312],b:[382,313,421,339],in:[383,314,420,338],door:[400,313,403,313],bar:[389,318,390,338],staff:[383,318,388,338],ord:[392,323],job:[386,323],
@@ -195,14 +195,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const blk=(nx,ny,fx,fy)=>{try{const p=loc(nx,ny);if(!p)return '';const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
    {const CR9=MW.sys.car;if(CR9&&CR9.C&&CR9.C.on&&fx===S.x&&fy===S.y&&typeof walk!=='undefined'&&walk===true){window.__MWWAIT=Date.now();return WAITM}}/* รอบ 223: นั่งในรถอยู่ ตัวเดินอัตโนมัติของเกมไม่ขยับตัวคนออกจากที่นั่ง ระบบรถเปลี่ยนเป็นขับอัตโนมัติเอง */
    const f=loc(fx,fy);if(f&&!WK[G[f[1]*N+f[0]]])return '';/* ยืนอยู่ในสิ่งกีดขวาง (เซฟเก่าหรือพิกัดผิด) ออกได้เสมอ กันติดถาวร */
-   if(!WK[k])return bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN);
-   if(f&&l!==f[0]&&t!==f[1]){const a=G[f[1]*N+l],b=G[t*N+f[0]];if(!WK[a]||!WK[b])return 'ทางแคบ เดินเฉียงผ่านมุม'+TN[!WK[a]?a:b]+'ไม่ได้ เดินตรงก่อน'}
-   {const CR9=MW.sys.car;if(CR9&&CR9.blkAt){const b=CR9.blkAt(nx,ny,fx,fy);if(b)return b}}/* รอบ 223: รถเช่าของเจ้าที่จอดอยู่กินที่ตามขนาดจริง เดินทะลุไม่ได้ ยืนอยู่ในตัวรถ (เซฟเก่า) ออกได้เสมอ */
+   if(!WK[k])return bk(bTop(l,t,f?f[0]:l,f?f[1]:t),nx,ny,bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN));/* รอบ 226: จำสิ่งที่ชน เสียงชนตามสิ่งที่ชน */
+   if(f&&l!==f[0]&&t!==f[1]){const a=G[f[1]*N+l],b=G[t*N+f[0]];if(!WK[a]||!WK[b])return bk(!WK[a]?bTop(l,f[1],f[0],f[1]):bTop(f[0],t,f[0],f[1]),nx,ny,'ทางแคบ เดินเฉียงผ่านมุม'+TN[!WK[a]?a:b]+'ไม่ได้ เดินตรงก่อน')}
+   {const CR9=MW.sys.car;if(CR9&&CR9.blkAt){const b=CR9.blkAt(nx,ny,fx,fy);if(b)return bk('car_parked',nx,ny,b)}}/* รอบ 223: รถเช่าของเจ้าที่จอดอยู่กินที่ตามขนาดจริง เดินทะลุไม่ได้ ยืนอยู่ในตัวรถ (เซฟเก่า) ออกได้เสมอ */
    /* รอบ 210: ช่องที่มีตัวรถอยู่ (รถจอดหรือรถกำลังวิ่งผ่าน) ก้าวเข้าไปไม่ได้ ถามระบบจราจร */
    const TF9=MW.sys.traffic;if(TF9&&typeof TF9.occ==='function'){const u=TF9.occ(nx,ny);if(u){
     /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 ทำเรื่องค้างของจราจรให้เสร็จ ข้อค้าง 31.45 ข้อ 2): เดินอัตโนมัติ (กด M) แล้วรถวิ่งผ่านช่องข้างหน้า รอรถผ่านแล้วเดินต่อเอง ไม่หยุดเดิน ไม่ชน รอได้ไม่เกิน 20 วินาที เกินแล้วหยุดตามเดิม */
     try{if(typeof walk!=='undefined'&&walk===true&&goal){const now=Date.now();if(!(TW.on&&TW.x===S.x&&TW.y===S.y&&now-TW.last<1500))Object.assign(TW,{on:1,x:S.x,y:S.y,t0:now,said:0});TW.last=now;window.__MWWAIT=now;if(now-TW.t0<20000){if(!TW.said){TW.said=1;TW.n++;MW.tell('รอ'+u.P.th+'ผ่านก่อน แล้วเดินต่อเอง')}return WAITM}TW.on=0}}catch(e){}
-    return TF9.bumpTxt(u)}}
+    return bk(u.v>=.3?'car_moving':'car_parked',nx,ny,TF9.bumpTxt(u))}}/* รอบ 226: รถวิ่งผ่าน (เร็ว 0.3 ขึ้นไป) กับรถจอด มีเสียงของตัวเอง */
    return ''}catch(e){MW.er('world','ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างบนกริดทั้งเขต) ---------- */
  const DIR=new Uint8Array(N*N);let QQ=null;
@@ -227,7 +227,50 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(Array.isArray(g.mwP)&&g.mwG===gk&&g.mwK===pk&&g.mwP.length){const d=g.mwP[0];if(!blk(S.x+DX[d],S.y+DY[d],S.x,S.y)){g.mwP.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);return[DX[d],DY[d]]}}
    const P=path(sp[0],sp[1],gp[0],gp[1],undefined,1);g.mwG=gk;if(!P){g.mwP=null;W9.fail++;return null}g.mwP=P;if(!P.length)return null;const d=P.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);W9.n++;return[DX[d],DY[d]]}catch(e){MW.er('world','หาเส้นทาง',e);return null}};
  /* ---------- พื้นใต้เท้า (เรียกจากฟังก์ชันต้นฉบับ surfAt) ---------- */
- const surf=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const k=G[p[1]*N+p[0]];return WK[k]?SF[k]:'mws'}catch(e){return ''}};
+  /* ---------- รอบ 226 (ผู้บงการเลือก 13 ธ.ค. 2569 หน้าเลือกเสียงชุดที่ 11 และ 12): พื้นแยก 30 พื้นที่ และสิ่งที่ชน 44 แบบ ----------
+    WTOP = พื้นที่ (ลำดับเดียวกับหน้าเลือกเสียงชุดที่ 11) ชื่อพื้นในเกม = 'm5' + พื้นที่ ระบบเสียง (audioSystem.js FS) ชี้แต่ละพื้นไปชุดเสียงเท้าที่ผู้บงการเลือก
+    WTI = พื้นที่ของทุกช่อง (ลำดับ + 1) คิดครั้งเดียวตอนตั้งระบบ พร้อมนับทุกคู่ (ช่องเดินได้, สิ่งกีดขวางรอบตัว 8 ทิศ) ว่ารู้สิ่งที่ชนครบ ตัวตรวจ w_wtop w_btop ดูผลนับ
+    BTOP = สิ่งที่ชน (ลำดับเดียวกับหน้าเลือกเสียงชุดที่ 12) blk จำสิ่งที่ชนครั้งล่าสุด bumpK ให้รหัสเสียงชน 'mw1_' + สิ่งที่ชน แก่ wbHit ของเกม (ข้อมูล wb192.p ในชุดเสียง)
+    กรอบพื้นที่ใช้ค่าคงที่ชุดเดียวกับตอนสร้างกริด ผลตรงกับตัวพิสูจน์ความครบใน tools/tests-r209/build226/cand/topics_cover.py ทุกช่อง (ทดสอบ r226/t_snd226.js) */
+ const WTOP=["road_main","road_vil","cross","side_main","side_vil","plaza_portal","grass","path","plaza_park","fit","gravel","plaza_store","floor_store","staff_store","door_shop","plaza_cafe","floor_cafe","staff_cafe","yard_rental","plaza_condo","lobby","cab","hall","room_wood","room_tile","room_bath","room_balc","fac_land","fac_deck","fac_gym"];
+ const WIX={};WTOP.forEach((a,i)=>{WIX[a]=i});const WTS=WTOP.map(a=>'m5'+a);
+ const BTOP=["wall_vil","wall_edge","barrier","median","hedge","tree","fence_park","fence_lot","fence_house","gate_house","guard","fence_shop","store_glass","store_wall","cafe_glass","cafe_wall","rental_office","condo_glass","door_condo","shelf","cooler","counter_store","counter_hot","counter_cafe","cafe_table","fuel_island","counter_rental","condo_wall","bath_wall","cab_wall","lift_door","desk_condo","mailbox","room_door","bed","sofa","kitchen","sink","balcony_rail","pool","shower","gym","car_parked","car_moving"];
+ const FITR=[165,470,175,480];/* ลานออกกำลังกายในสวน มุมตะวันออกเฉียงใต้ของลานกลางสวน รอบจุดเครื่องออกกำลังกาย */
+ const arOf=(z,l,t)=>{for(const a of z.ar||[])if(l>=a[1]&&l<=a[3]&&t>=a[2]&&t<=a[4])return a[0];return ''};
+ const fxOf=(z,l,t)=>{for(const a of z.fx||[])if(inR(l,t,a))return a[4];return ''};
+ const FXT={"เคาน์เตอร์นิติบุคคล":"desk_condo","ตู้จดหมาย":"mailbox","ประตูลิฟต์":"lift_door","แผงปุ่มลิฟต์":"cab_wall","ประตูห้องพัก":"room_door","ประตูห้อง":"room_door","เตียง":"bed","โซฟา":"sofa","เคาน์เตอร์ครัว":"kitchen","อ่างล้างหน้าและชักโครก":"sink","ราวระเบียง":"balcony_rail","ฝักบัวข้างสระ":"shower","เครื่องออกกำลังกาย":"gym"};/* ของตั้งในคอนโด -> สิ่งที่ชน */
+ const wTop=(l,t,k)=>{
+  if(k===T.ROAD)return t>=RD.w0&&t<=RD.e1?'road_main':'road_vil';if(k===T.CROSS)return 'cross';
+  if(k===T.SIDE)return (t>=RD.sn0&&t<=RD.sn1)||(t>=RD.ss0&&t<=RD.ss1)?'side_main':'side_vil';
+  if(k===T.GRASS)return 'grass';if(k===T.PATH)return 'path';if(k===T.GRAVEL)return 'gravel';if(k===T.SDOOR)return 'door_shop';
+  if(k===T.PLAZA){if(inR(l,t,PZ))return 'plaza_portal';if(inR(l,t,PARK.pl))return inR(l,t,FITR)?'fit':'plaza_park';if(inR(l,t,STO.fc))return 'plaza_store';if(inR(l,t,CAF.fc))return 'plaza_cafe';if(inR(l,t,RC.plot))return 'yard_rental';if(inR(l,t,CONDO.p))return 'plaza_condo';return ''}
+  if(k===T.FLOOR){if(inR(l,t,STO.in))return inR(l,t,STO.staff)?'staff_store':'floor_store';if(inR(l,t,CAF.in))return inR(l,t,CAF.staff)?'staff_cafe':'floor_cafe';return ''}
+  if(k===T.CTILE||k===T.CWOOD){const z=czAt(l,t);if(!z)return '';if(z.id==='lobby'||z.id==='cab'||z.id==='hall')return z.id;
+   if(z.id==='r1'||z.id==='r2'){if(k===T.CWOOD)return 'room_wood';const a=arOf(z,l,t);return a==='bath'?'room_bath':a==='balc'?'room_balc':'room_tile'}
+   if(z.id==='fac'){const a=arOf(z,l,t);return a==='land'?'fac_land':a==='gym'?'fac_gym':a==='deck'?'fac_deck':''}}
+  return ''};
+ const bTop=(l,t,fl,ft)=>{if(l<0||t<0||l>=N||t>=N)return '';const k=G[t*N+l];
+  if(k===T.BARR)return 'barrier';if(k===T.WALL)return l<=1||l>=N-2||t<=1||t>=N-2?'wall_edge':'wall_vil';if(k===T.MEDIAN)return 'median';
+  if(k===T.HEDGE)return 'hedge';if(k===T.TREE)return 'tree';if(k===T.GATE)return 'gate_house';if(k===T.SHELF)return 'shelf';if(k===T.COOLER)return 'cooler';
+  if(k===T.DOOR)return 'door_condo';if(k===T.POOLW)return 'pool';
+  if(k===T.FENCE){if(inR(l,t,CAF.plot)||inR(l,t,RC.plot)||inR(l,t,STO.plot))return 'fence_shop';if(plotAt(l,t))return 'fence_house';if(t>=310&&l<=287)return 'fence_park';if(t>=310&&l>=312)return 'fence_lot';return ''}
+  if(k===T.COUNTER){if(inR(l,t,CAF.plot))return 'counter_cafe';if(inR(l,t,RC.plot))return 'counter_rental';if(inR(l,t,STO.hot))return 'counter_hot';return 'counter_store'}
+  if(k===T.FIXT){if(inR(l,t,CAF.plot))return 'cafe_table';if(inR(l,t,RC.plot))return 'fuel_island';const z=czAt(l,t);return z?FXT[fxOf(z,l,t)]||'':''}
+  if(k===T.BLDG){if(inR(l,t,STO.b))return t===STO.b[1]?'store_glass':'store_wall';if(inR(l,t,CAF.b))return t===CAF.b[1]?'cafe_glass':'cafe_wall';if(inR(l,t,RC.off))return 'rental_office';if(inR(l,t,GUARD))return 'guard';
+   if(inR(l,t,CONDO.b)){const fz=czAt(fl,ft);if(!fz)return 'condo_glass';if(fz.id==='cab')return 'cab_wall';if((fz.id==='r1'||fz.id==='r2')&&arOf(fz,fl,ft)==='bath')return 'bath_wall';return 'condo_wall'}}
+  return ''};/* บ้านและที่ดินในรั้วบ้าน (LOT) เดินไปไม่ถึง ไม่มีสิ่งที่ชน ถ้าวันหนึ่งเดินถึงได้ ตัวตรวจ w_btop ฟ้อง */
+ const N8=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+ const W26={n:0,miss:0,top:[],bn:0,bmiss:0,bc:{},bmissL:0,ms:0};let WTI=null;
+ const wtBuild=()=>{const t0=Date.now(),A=new Uint8Array(N*N),cnt=WTOP.map(()=>0),bc={};let miss=0,bn=0,bmiss=0;
+  for(let t=0;t<N;t++)for(let l=0;l<N;l++){const i=t*N+l,k=G[i];if(!WK[k])continue;const j=WIX[wTop(l,t,k)];if(j===undefined){miss++;continue}A[i]=j+1;cnt[j]++;
+   for(const d of N8){const x=l+d[0],y=t+d[1];if(x<0||y<0||x>=N||y>=N||WK[G[y*N+x]])continue;const b=bTop(x,y,l,t);bn++;if(b)bc[b]=(bc[b]|0)+1;else bmiss++}}
+  WTI=A;Object.assign(W26,{n:cnt.reduce((a,b)=>a+b,0),miss,top:cnt,bn,bmiss,bc,ms:Date.now()-t0});return miss+bmiss};
+ try{wtBuild()}catch(e){MW.er('world','ตารางพื้นตามพื้นที่',e)}
+ const BK={t:'',x:-1,y:-1,at:0};
+ const bk=(t,x,y,s)=>{if(s){BK.t=t||'';BK.x=x;BK.y=y;BK.at=Date.now();if(!t)W26.bmissL++}return s};/* จำสิ่งที่ชน (ข้อความชนส่งต่อตามเดิม) */
+ const bumpK=(x,y)=>BK.t&&BK.x===x&&BK.y===y&&Date.now()-BK.at<2000?ZID+'_'+BK.t:'';/* รหัสเสียงชนของช่องที่เพิ่งชน ไม่รู้ = '' (wbHit ใช้เสียงชนของเขต) */
+ const walkK=(x,y)=>{try{const p=loc(x,y);if(!p||!WTI)return '';const j=WTI[p[1]*N+p[0]];return j?WTOP[j-1]:''}catch(e){return ''}};
+ const surf=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const i=p[1]*N+p[0],k=G[i];if(!WK[k])return 'm5side_vil';const j=WTI?WTI[i]:0;return j?WTS[j-1]:SF[k]}catch(e){return ''}};/* รอบ 226: พื้นตามพื้นที่ */
  /* ---------- ที่อยู่ (เรียกจากฟังก์ชันต้นฉบับ whereTxt ใช้ตอนกด R) ---------- */
  const where=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const l=p[0],t=p[1],k=G[t*N+l];let d='';
    if(t>=RD.sn0&&t<=RD.ss1){if(k===T.CROSS){const c=XW.find(q=>l>=q[0]&&l<=q[1]);d='บนทางม้าลาย'+(c?c[2]:'')+' ข้ามถนนเลียบเมือง'}
@@ -318,7 +361,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt('ตู้จ่ายน้ำมันหมายเลข 2 ร้านเช่ารถรื่นรมย์ (กด Enter เติมน้ำมัน)',RC.pump[1][0],RC.pump[1][1],'mwrcf');
  pt('ทางเข้า'+RC.n+'และปั๊มน้ำมัน ฝั่งตะวันตก',470,312);
  /* พื้นตั้งต้นของเขต (ตัวตรวจพื้นของรอบ 15 ต้องการชื่อพื้นของทุกเขต) ช่องจริงใช้พื้นตามกริดผ่าน surfAt */
- const fzPut=()=>{try{const F=window.__FZ77=window.__FZ77||{};if(F[ZID]!=='mws'){F[ZID]='mws';return 1}}catch(e){}return 0};
+ const fzPut=()=>{try{const F=window.__FZ77=window.__FZ77||{};if(F[ZID]!=='m5side_vil'){F[ZID]='m5side_vil';return 1}/* รอบ 226 */}catch(e){}return 0};
  const PTP=PT.map(w=>[w.x,w.y,w.z,w.n]);/* สำเนาตำแหน่งตอนเริ่ม ให้ตัวซ่อมคืนค่า */
  const ptPut=()=>{let f=0;PT.forEach((w,i)=>{if(!W.includes(w)){W.push(w);f++}const q=PTP[i];if(w.x!==q[0]||w.y!==q[1]||w.z!==q[2]||w.n!==q[3]){w.x=q[0];w.y=q[1];w.z=q[2];w.n=q[3];f++}});return f};
  /* ---------- ค้นทั่วทั้งเขตจากจุดมาถึง (ตัวตรวจตอนเริ่ม) ---------- */
@@ -328,21 +371,24 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
-  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
+  init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   leave:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
   dgh:is=>{try{const r=reach();if(r.no.length)is.push('โลกปัจจุบัน แผนที่: ที่หมายที่เดินไปไม่ถึงจากจุดมาถึง '+r.no.join(' / '));if(r.pocket)is.push('โลกปัจจุบัน แผนที่: มีช่องที่เดินได้แต่ถูกตัดขาดจากจุดมาถึง '+r.pocket+' ช่อง');czCheck().forEach(w=>is.push('โลกปัจจุบัน ผังคอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน แผนที่: ตัวค้นเส้นทางตอนเริ่มพัง '+e.message)}}});
  MW.rule('w_zone','เขตหมู่บ้านรื่นรมย์อยู่ในตารางเขต ป้ายเขตปลอดภัยและป้ายโลกปัจจุบันครบ',()=>{const z=Z.find(q=>q.id===ZID);return !!z&&z.mw===1&&z.safe===1&&z.b===0&&z.min===0&&Array.isArray(z.r)&&z.r.length===4&&z.r.every((v,i)=>v===ZO.r[i])},()=>{zPut()},{sys:'world'});
- MW.rule('w_fz','พื้นตั้งต้นของเขตหมู่บ้านรื่นรมย์',()=>!!window.__FZ77&&window.__FZ77[ZID]==='mws',()=>{fzPut()},{sys:'world'});
+ MW.rule('w_fz','พื้นตั้งต้นของเขตหมู่บ้านรื่นรมย์',()=>!!window.__FZ77&&window.__FZ77[ZID]==='m5side_vil',()=>{fzPut()},{sys:'world'});
  MW.rule('w_wait','ตัวเดินอัตโนมัติของเกมเป็นรุ่นที่รอรถผ่านได้โดยตัวกันเดินวนไม่สั่งหยุด',()=>typeof awHist==='undefined'||!Array.isArray(awHist)||!awHist.length||window.__MWWG===1,()=>{},{sys:'world'});/* รอบ 216: ตัวเดินต้นฉบับ (แก้ในไฟล์เกมโดยตัวสร้าง) ตั้ง window.__MWWG ก่อนจดตำแหน่งลง awHist ทุกจังหวะ ถ้า awHist มีตำแหน่งแต่ไม่มีเครื่องหมาย แปลว่าไฟล์เกมเป็นตัวเดินรุ่นเก่าที่รอรถเกินครึ่งวินาทีแล้วหยุดกลางทาง (ซ่อมเองไม่ได้ ต้องสร้างเกมใหม่ จึงรายงานอย่างเดียว) */
  MW.rule('w_tab','ปุ่ม Tab ของโลกปัจจุบัน (เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น) ชี้มาที่ระบบแผนที่',()=>window.__MWTAB===tab,()=>{window.__MWTAB=tab},{sys:'world'});/* สิ่งที่เลือกค้างไว้แล้วผู้เล่นเดินข้ามประตูไปอีกฝั่ง: กด Tab ครั้งถัดไปเริ่มนับใหม่จากสิ่งที่ใกล้ที่สุดของฝั่งที่ยืนอยู่ */
  MW.rule('w_occ','ตัวแยกข้างในกับข้างนอกอาคาร (MW.occ) และตัวหรี่บรรยากาศข้างนอกในอาคาร (MW.ambF) ชี้มาที่ระบบแผนที่',()=>MW.occ===occ&&MW.ambF===ambF,()=>{MW.occ=occ;MW.ambF=ambF},{sys:'world'});
  MW.rule('w_map','เมนูแผนที่ M ของโลกปัจจุบันถามตัวแยกข้างในกับข้างนอกอาคารของระบบแผนที่ (อยู่ในอาคารเห็นเฉพาะข้างใน อยู่ข้างนอกเห็นเฉพาะข้างนอก)',()=>MW.mapOk===mapOk&&MW.mapName===mapName,()=>{MW.mapOk=mapOk;MW.mapName=mapName},{sys:'world'});
  MW.rule('w_door','ประตูทางเข้าร้านสะดวกซื้ออยู่ข้างนอก ประตูทางออกอยู่ข้างใน จุดในร้านทุกจุดอยู่ในตัวอาคาร',()=>{const a=PT.find(w=>/^ประตูทางเข้า/.test(w.n)),b=PT.find(w=>/^ประตูทางออกจาก/.test(w.n));return !!a&&!!b&&sideL(a.x,a.y)===''&&sideL(b.x,b.y)==='s'&&PT.filter(w=>/^mw(cash|cool|meal|shelf|hot|job|staff|q[a-z]+|crb|crh)$/.test(String(w.npc||''))).every(w=>sideL(w.x,w.y)==='s')&&PT.filter(w=>/^mw(crv|crg|crt|crk|cat|park|lap|bench|fit)$/.test(String(w.npc||''))).every(w=>sideL(w.x,w.y)==='')},null,{sys:'world',s:1});
  MW.rule('w_api','ช่องการชน ตัวหาเส้นทาง พื้น และที่อยู่ ชี้มาที่ระบบแผนที่',()=>MW.blk===blk&&MW.next===next&&MW.surf===surf&&MW.where===where,()=>{MW.blk=blk;MW.next=next;MW.surf=surf;MW.where=where},{sys:'world'});
+ MW.rule('w_wtop','รอบ 226: ทุกช่องที่เดินได้ในย่านรื่นรมย์มีพื้นตามพื้นที่ 30 แบบ (เสียงเดินที่ผู้บงการเลือก หน้าเลือกเสียงชุดที่ 11) และทุกพื้นที่มีช่องจริง',()=>!!WTI&&W26.miss===0&&W26.n===WALKN&&W26.top.length===WTOP.length&&W26.top.every(c=>c>0),()=>{wtBuild()},{sys:'world'});
+ MW.rule('w_btop','รอบ 226: ทุกจุดที่เดินชนได้ในย่านรื่นรมย์รู้ว่าชนอะไร (44 แบบ หน้าเลือกเสียงชุดที่ 12) ไม่มีจุดชนที่ไม่มีเสียงของตัวเอง',()=>W26.bn>0&&W26.bmiss===0&&W26.bmissL===0&&BTOP.every(t=>t==='car_parked'||t==='car_moving'||W26.bc[t]>0)&&(!BK.t||BTOP.includes(BK.t)),()=>{wtBuild();W26.bmissL=0},{sys:'world'});
+ MW.rule('w_bk','รอบ 226: ตัวบอกสิ่งที่ชนและพื้นตามพื้นที่ (MW.bumpK MW.walkK) ชี้มาที่ระบบแผนที่',()=>MW.bumpK===bumpK&&MW.walkK===walkK,()=>{MW.bumpK=bumpK;MW.walkK=walkK},{sys:'world'});
  MW.rule('w_grid','กริดของหมู่บ้านรื่นรมย์ไม่เปลี่ยนระหว่างเล่น',()=>{const n=Date.now();if(n-sumT>30000){sumT=n;W9.sumOk=fnv(G)===SUM?1:0}return W9.sumOk===1},()=>{G.set(build());W9.sumOk=fnv(G)===SUM?1:0;sumT=Date.now()},{sys:'world'});
  MW.rule('w_pt','จุดในโลกของหมู่บ้านรื่นรมย์อยู่ครบและอยู่ที่เดิม',()=>PT.every((w,i)=>w.x===PTP[i][0]&&w.y===PTP[i][1]&&w.z===PTP[i][2]&&w.n===PTP[i][3]&&W.includes(w)),()=>{ptPut()},{sys:'world'});
  MW.rule('w_pos','ผู้เล่นยืนบนช่องที่เดินได้ในโลกปัจจุบัน',()=>{const sp=loc(S.x,S.y);return !sp||!MW.zone(S.x,S.y)||!!WK[G[sp[1]*N+sp[0]]]},()=>{unstick()},{sys:'world',g:3000});

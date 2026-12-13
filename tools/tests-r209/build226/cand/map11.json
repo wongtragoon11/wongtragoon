@@ -1,0 +1,9671 @@
+{
+"page": 11,
+"db": "choices/b11",
+"topics": [
+{
+"id": "road_main",
+"title": "ถนนเลียบเมือง ถนนใหญ่ 4 ช่องทาง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwconc",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (คอนกรีต)",
+"files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+],
+"game_files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "road_vil",
+"title": "ถนนในหมู่บ้าน คือถนนรื่นรมย์และซอยรื่นรมย์ 1 ถึง 4",
+"options": [
+{
+"no": 0,
+"id": "cur_mwconc",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (คอนกรีต)",
+"files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+],
+"game_files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "cross",
+"title": "ทางม้าลาย 3 แห่งบนถนนเลียบเมือง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwconc",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (คอนกรีต)",
+"files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+],
+"game_files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "side_main",
+"title": "ทางเท้าริมถนนเลียบเมืองทั้งสองฝั่ง รวมป้ายรถเมล์และทางรถเข้าออก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwstone",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (แผ่นหิน)",
+"files": [
+"r_mwstone_1.mp3",
+"r_mwstone_2.mp3",
+"r_mwstone_3.mp3"
+],
+"game_files": [
+"r_mwstone_1.mp3",
+"r_mwstone_2.mp3",
+"r_mwstone_3.mp3"
+]
+},
+{
+"no": 1,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "side_vil",
+"title": "ทางเท้าในหมู่บ้าน ริมถนนรื่นรมย์และซอยรื่นรมย์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwstone",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (แผ่นหิน)",
+"files": [
+"r_mwstone_1.mp3",
+"r_mwstone_2.mp3",
+"r_mwstone_3.mp3"
+],
+"game_files": [
+"r_mwstone_1.mp3",
+"r_mwstone_2.mp3",
+"r_mwstone_3.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+}
+]
+},
+{
+"id": "plaza_portal",
+"title": "ลานประตูมิติ จุดมาถึงโลกปัจจุบัน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "grass",
+"title": "สนามหญ้าในสวนสาธารณะรื่นรมย์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwgrass",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (หญ้า)",
+"files": [
+"r_mwgrass_1.mp3",
+"r_mwgrass_2.mp3",
+"r_mwgrass_3.mp3",
+"r_mwgrass_4.mp3",
+"r_mwgrass_5.mp3",
+"r_mwgrass_6.mp3",
+"r_mwgrass_7.mp3",
+"r_mwgrass_8.mp3"
+],
+"game_files": [
+"r_mwgrass_1.mp3",
+"r_mwgrass_2.mp3",
+"r_mwgrass_3.mp3",
+"r_mwgrass_4.mp3",
+"r_mwgrass_5.mp3",
+"r_mwgrass_6.mp3",
+"r_mwgrass_7.mp3",
+"r_mwgrass_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "grass",
+"label": "หญ้า แบบ 1",
+"files": [
+"grassstep2.ogg",
+"grassstep3.ogg",
+"grassstep5.ogg",
+"grassstep6.ogg",
+"grassstep7.ogg",
+"grassstep8.ogg"
+],
+"game_files": [
+"grass_1.mp3",
+"grass_2.mp3",
+"grass_3.mp3",
+"grass_4.mp3",
+"grass_5.mp3",
+"grass_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "grass1",
+"label": "หญ้า แบบ 2",
+"files": [
+"grass1step1.ogg",
+"grass1step2.ogg",
+"grass1step3.ogg",
+"grass1step4.ogg"
+],
+"game_files": [
+"grass1_1.mp3",
+"grass1_2.mp3",
+"grass1_3.mp3",
+"grass1_4.mp3"
+]
+},
+{
+"no": 3,
+"id": "grass2",
+"label": "หญ้า แบบ 3",
+"files": [
+"grass2step1.ogg",
+"grass2step2.ogg",
+"grass2step3.ogg"
+],
+"game_files": [
+"grass2_1.mp3",
+"grass2_2.mp3",
+"grass2_3.mp3"
+]
+},
+{
+"no": 4,
+"id": "grass3",
+"label": "หญ้า แบบ 4",
+"files": [
+"grass3step1.ogg",
+"grass3step2.ogg",
+"grass3step3.ogg",
+"grass3step4.ogg",
+"grass3step5.ogg"
+],
+"game_files": [
+"grass3_1.mp3",
+"grass3_2.mp3",
+"grass3_3.mp3",
+"grass3_4.mp3",
+"grass3_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "grass5",
+"label": "หญ้า แบบ 5",
+"files": [
+"grass5step1.ogg",
+"grass5step2.ogg",
+"grass5step3.ogg",
+"grass5step4.ogg",
+"grass5step5.ogg"
+],
+"game_files": [
+"grass5_1.mp3",
+"grass5_2.mp3",
+"grass5_3.mp3",
+"grass5_4.mp3",
+"grass5_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "grass6",
+"label": "หญ้า แบบ 6",
+"files": [
+"grass6step1.ogg",
+"grass6step2.ogg",
+"grass6step3.ogg",
+"grass6step4.ogg",
+"grass6step5.ogg"
+],
+"game_files": [
+"grass6_1.mp3",
+"grass6_2.mp3",
+"grass6_3.mp3",
+"grass6_4.mp3",
+"grass6_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "grass7",
+"label": "หญ้า แบบ 7",
+"files": [
+"grass7step1.ogg",
+"grass7step3.ogg",
+"grass7step5.ogg"
+],
+"game_files": [
+"grass7_1.mp3",
+"grass7_2.mp3",
+"grass7_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "shortgrass",
+"label": "หญ้าสั้น",
+"files": [
+"shortgrassstep1.ogg",
+"shortgrassstep2.ogg",
+"shortgrassstep3.ogg",
+"shortgrassstep4.ogg"
+],
+"game_files": [
+"shortgrass_1.mp3",
+"shortgrass_2.mp3",
+"shortgrass_3.mp3",
+"shortgrass_4.mp3"
+]
+},
+{
+"no": 9,
+"id": "grasspacked",
+"label": "หญ้าอัดแน่น",
+"files": [
+"grasspackedstep1.ogg",
+"grasspackedstep2.ogg",
+"grasspackedstep3.ogg",
+"grasspackedstep4.ogg",
+"grasspackedstep5.ogg"
+],
+"game_files": [
+"grasspacked_1.mp3",
+"grasspacked_2.mp3",
+"grasspacked_3.mp3",
+"grasspacked_4.mp3",
+"grasspacked_5.mp3"
+]
+}
+]
+},
+{
+"id": "path",
+"title": "ทางเดินในสวนสาธารณะ ทางเข้าสวน ทางเดินรอบสวน และทางเดินกลางสวน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwconc",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (คอนกรีต)",
+"files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+],
+"game_files": [
+"r_mwconc_1.mp3",
+"r_mwconc_2.mp3",
+"r_mwconc_3.mp3",
+"r_mwconc_4.mp3",
+"r_mwconc_5.mp3",
+"r_mwconc_6.mp3",
+"r_mwconc_7.mp3",
+"r_mwconc_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 22,
+"id": "gravel",
+"label": "กรวด แบบ 1",
+"files": [
+"gravelstep1.ogg",
+"gravelstep2.ogg",
+"gravelstep3.ogg",
+"gravelstep4.ogg",
+"gravelstep5.ogg"
+],
+"game_files": [
+"gravel_1.mp3",
+"gravel_2.mp3",
+"gravel_3.mp3",
+"gravel_4.mp3",
+"gravel_5.mp3"
+]
+},
+{
+"no": 23,
+"id": "gravel1",
+"label": "กรวด แบบ 2",
+"files": [
+"gravel1step2.ogg",
+"gravel1step3.ogg",
+"gravel1step4.ogg",
+"gravel1step5.ogg"
+],
+"game_files": [
+"gravel1_1.mp3",
+"gravel1_2.mp3",
+"gravel1_3.mp3",
+"gravel1_4.mp3"
+]
+}
+]
+},
+{
+"id": "plaza_park",
+"title": "ลานกลางสวนสาธารณะ ที่มีม้านั่ง แผงขายเครื่องดื่ม และแมวจร",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "fit",
+"title": "ลานออกกำลังกายในสวน มุมหนึ่งของลานกลางสวน ถ้าเลือกต่างจากลานกลางสวน จะกันมุมรอบเครื่องออกกำลังกายเป็นพื้นของตัวเอง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "synthetic",
+"label": "พื้นสังเคราะห์",
+"files": [
+"syntheticstep1.ogg",
+"syntheticstep2.ogg",
+"syntheticstep3.ogg",
+"syntheticstep4.ogg",
+"syntheticstep5.ogg"
+],
+"game_files": [
+"synthetic_1.mp3",
+"synthetic_2.mp3",
+"synthetic_3.mp3",
+"synthetic_4.mp3",
+"synthetic_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "mat",
+"label": "เสื่อ",
+"files": [
+"matstep1.ogg",
+"matstep2.ogg",
+"matstep3.ogg"
+],
+"game_files": [
+"mat_1.mp3",
+"mat_2.mp3",
+"mat_3.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 21,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 22,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "gravel",
+"title": "ที่ดินว่างรอขาย ลานกรวด",
+"options": [
+{
+"no": 0,
+"id": "cur_mwgravel",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กรวด)",
+"files": [
+"r_mwgravel_1.mp3",
+"r_mwgravel_2.mp3",
+"r_mwgravel_3.mp3",
+"r_mwgravel_4.mp3",
+"r_mwgravel_5.mp3",
+"r_mwgravel_6.mp3",
+"r_mwgravel_7.mp3",
+"r_mwgravel_8.mp3"
+],
+"game_files": [
+"r_mwgravel_1.mp3",
+"r_mwgravel_2.mp3",
+"r_mwgravel_3.mp3",
+"r_mwgravel_4.mp3",
+"r_mwgravel_5.mp3",
+"r_mwgravel_6.mp3",
+"r_mwgravel_7.mp3",
+"r_mwgravel_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "gravel",
+"label": "กรวด แบบ 1",
+"files": [
+"gravelstep1.ogg",
+"gravelstep2.ogg",
+"gravelstep3.ogg",
+"gravelstep4.ogg",
+"gravelstep5.ogg"
+],
+"game_files": [
+"gravel_1.mp3",
+"gravel_2.mp3",
+"gravel_3.mp3",
+"gravel_4.mp3",
+"gravel_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "gravel1",
+"label": "กรวด แบบ 2",
+"files": [
+"gravel1step2.ogg",
+"gravel1step3.ogg",
+"gravel1step4.ogg",
+"gravel1step5.ogg"
+],
+"game_files": [
+"gravel1_1.mp3",
+"gravel1_2.mp3",
+"gravel1_3.mp3",
+"gravel1_4.mp3"
+]
+},
+{
+"no": 3,
+"id": "rocks",
+"label": "หินก้อนเล็ก แบบ 1",
+"files": [
+"rocksstep2.ogg",
+"rocksstep3.ogg",
+"rocksstep4.ogg",
+"rocksstep5.ogg"
+],
+"game_files": [
+"rocks_1.mp3",
+"rocks_2.mp3",
+"rocks_3.mp3",
+"rocks_4.mp3"
+]
+},
+{
+"no": 4,
+"id": "rocks1",
+"label": "หินก้อนเล็ก แบบ 2",
+"files": [
+"rocks1step1.ogg",
+"rocks1step2.ogg",
+"rocks1step5.ogg"
+],
+"game_files": [
+"rocks1_1.mp3",
+"rocks1_2.mp3",
+"rocks1_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "rocks3",
+"label": "หินก้อนเล็ก แบบ 3",
+"files": [
+"rocks3step1.ogg",
+"rocks3step2.ogg",
+"rocks3step3.ogg",
+"rocks3step4.ogg",
+"rocks3step5.ogg"
+],
+"game_files": [
+"rocks3_1.mp3",
+"rocks3_2.mp3",
+"rocks3_3.mp3",
+"rocks3_4.mp3",
+"rocks3_5.mp3"
+]
+}
+]
+},
+{
+"id": "plaza_store",
+"title": "ลานหน้าร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 18,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 21,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+}
+]
+},
+{
+"id": "floor_store",
+"title": "ในร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+}
+]
+},
+{
+"id": "staff_store",
+"title": "หลังเคาน์เตอร์ร้านสะดวกซื้อ ที่ยืนพนักงาน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "mat",
+"label": "เสื่อ",
+"files": [
+"matstep1.ogg",
+"matstep2.ogg",
+"matstep3.ogg"
+],
+"game_files": [
+"mat_1.mp3",
+"mat_2.mp3",
+"mat_3.mp3"
+]
+},
+{
+"no": 2,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "synthetic",
+"label": "พื้นสังเคราะห์",
+"files": [
+"syntheticstep1.ogg",
+"syntheticstep2.ogg",
+"syntheticstep3.ogg",
+"syntheticstep4.ogg",
+"syntheticstep5.ogg"
+],
+"game_files": [
+"synthetic_1.mp3",
+"synthetic_2.mp3",
+"synthetic_3.mp3",
+"synthetic_4.mp3",
+"synthetic_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+}
+]
+},
+{
+"id": "door_shop",
+"title": "ช่องประตูกระจกร้านสะดวกซื้อและร้านกาแฟ แถวเดียวตรงธรณีประตู",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "metal",
+"label": "โลหะ แบบ 1",
+"files": [
+"metalstep1.ogg",
+"metalstep2.ogg",
+"metalstep3.ogg",
+"metalstep4.ogg",
+"metalstep5.ogg"
+],
+"game_files": [
+"metal_1.mp3",
+"metal_2.mp3",
+"metal_3.mp3",
+"metal_4.mp3",
+"metal_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "metal1",
+"label": "โลหะ แบบ 2",
+"files": [
+"metal1step2.ogg",
+"metal1step3.ogg",
+"metal1step4.ogg",
+"metal1step5.ogg"
+],
+"game_files": [
+"metal1_1.mp3",
+"metal1_2.mp3",
+"metal1_3.mp3",
+"metal1_4.mp3"
+]
+},
+{
+"no": 3,
+"id": "metal2",
+"label": "โลหะ แบบ 3",
+"files": [
+"metal2step1.ogg",
+"metal2step2.ogg",
+"metal2step3.ogg",
+"metal2step4.ogg",
+"metal2step5.ogg"
+],
+"game_files": [
+"metal2_1.mp3",
+"metal2_2.mp3",
+"metal2_3.mp3",
+"metal2_4.mp3",
+"metal2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "metal3",
+"label": "โลหะ แบบ 4",
+"files": [
+"metal3step1.ogg",
+"metal3step2.ogg",
+"metal3step3.ogg",
+"metal3step4.ogg",
+"metal3step5.ogg"
+],
+"game_files": [
+"metal3_1.mp3",
+"metal3_2.mp3",
+"metal3_3.mp3",
+"metal3_4.mp3",
+"metal3_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "metal4",
+"label": "โลหะ แบบ 5",
+"files": [
+"metal4step1.ogg",
+"metal4step2.ogg",
+"metal4step3.ogg",
+"metal4step4.ogg",
+"metal4step5.ogg"
+],
+"game_files": [
+"metal4_1.mp3",
+"metal4_2.mp3",
+"metal4_3.mp3",
+"metal4_4.mp3",
+"metal4_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "metal5",
+"label": "โลหะ แบบ 6",
+"files": [
+"metal5step1.ogg",
+"metal5step2.ogg",
+"metal5step3.ogg",
+"metal5step4.ogg",
+"metal5step5.ogg"
+],
+"game_files": [
+"metal5_1.mp3",
+"metal5_2.mp3",
+"metal5_3.mp3",
+"metal5_4.mp3",
+"metal5_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "metal6",
+"label": "โลหะ แบบ 7",
+"files": [
+"metal6step1.ogg",
+"metal6step2.ogg",
+"metal6step3.ogg",
+"metal6step4.ogg",
+"metal6step5.ogg"
+],
+"game_files": [
+"metal6_1.mp3",
+"metal6_2.mp3",
+"metal6_3.mp3",
+"metal6_4.mp3",
+"metal6_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "metal7",
+"label": "โลหะ แบบ 8",
+"files": [
+"metal7step1.ogg",
+"metal7step2.ogg",
+"metal7step3.ogg",
+"metal7step5.ogg"
+],
+"game_files": [
+"metal7_1.mp3",
+"metal7_2.mp3",
+"metal7_3.mp3",
+"metal7_4.mp3"
+]
+},
+{
+"no": 9,
+"id": "metal9",
+"label": "โลหะ แบบ 9",
+"files": [
+"metal9step1.ogg",
+"metal9step2.ogg",
+"metal9step3.ogg",
+"metal9step4.ogg",
+"metal9step5.ogg"
+],
+"game_files": [
+"metal9_1.mp3",
+"metal9_2.mp3",
+"metal9_3.mp3",
+"metal9_4.mp3",
+"metal9_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "metal10",
+"label": "โลหะ แบบ 10",
+"files": [
+"metal10step1.ogg",
+"metal10step3.ogg",
+"metal10step4.ogg",
+"metal10step5.ogg"
+],
+"game_files": [
+"metal10_1.mp3",
+"metal10_2.mp3",
+"metal10_3.mp3",
+"metal10_4.mp3"
+]
+},
+{
+"no": 11,
+"id": "metal11",
+"label": "โลหะ แบบ 11",
+"files": [
+"metal11step1.ogg",
+"metal11step3.ogg",
+"metal11step4.ogg",
+"metal11step5.ogg"
+],
+"game_files": [
+"metal11_1.mp3",
+"metal11_2.mp3",
+"metal11_3.mp3",
+"metal11_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "metal12",
+"label": "โลหะ แบบ 12",
+"files": [
+"metal12step1.ogg",
+"metal12step2.ogg",
+"metal12step3.ogg",
+"metal12step4.ogg",
+"metal12step5.ogg"
+],
+"game_files": [
+"metal12_1.mp3",
+"metal12_2.mp3",
+"metal12_3.mp3",
+"metal12_4.mp3",
+"metal12_5.mp3"
+]
+},
+{
+"no": 13,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+}
+]
+},
+{
+"id": "plaza_cafe",
+"title": "ลานหน้าร้านกาแฟ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 18,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 21,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 22,
+"id": "deck",
+"label": "ไม้ระเบียง",
+"files": [
+"deckstep1.ogg",
+"deckstep2.ogg",
+"deckstep3.ogg",
+"deckstep4.ogg",
+"deckstep5.ogg"
+],
+"game_files": [
+"deck_1.mp3",
+"deck_2.mp3",
+"deck_3.mp3",
+"deck_4.mp3",
+"deck_5.mp3"
+]
+}
+]
+},
+{
+"id": "floor_cafe",
+"title": "ในร้านกาแฟ ที่นั่งลูกค้าและหน้าเคาน์เตอร์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "hardwood1",
+"label": "ไม้เนื้อแข็ง แบบ 1",
+"files": [
+"hardwood1step1.ogg",
+"hardwood1step2.ogg",
+"hardwood1step3.ogg",
+"hardwood1step4.ogg",
+"hardwood1step5.ogg"
+],
+"game_files": [
+"hardwood1_1.mp3",
+"hardwood1_2.mp3",
+"hardwood1_3.mp3",
+"hardwood1_4.mp3",
+"hardwood1_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "hardwood2",
+"label": "ไม้เนื้อแข็ง แบบ 2",
+"files": [
+"hardwood2step1.ogg",
+"hardwood2step2.ogg",
+"hardwood2step3.ogg",
+"hardwood2step4.ogg",
+"hardwood2step5.ogg"
+],
+"game_files": [
+"hardwood2_1.mp3",
+"hardwood2_2.mp3",
+"hardwood2_3.mp3",
+"hardwood2_4.mp3",
+"hardwood2_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "hardwood4",
+"label": "ไม้เนื้อแข็ง แบบ 3",
+"files": [
+"hardwood4step1.ogg",
+"hardwood4step3.ogg",
+"hardwood4step5.ogg"
+],
+"game_files": [
+"hardwood4_1.mp3",
+"hardwood4_2.mp3",
+"hardwood4_3.mp3"
+]
+},
+{
+"no": 4,
+"id": "wood1",
+"label": "ไม้ แบบ 1",
+"files": [
+"wood1step1.ogg",
+"wood1step2.ogg",
+"wood1step3.ogg",
+"wood1step4.ogg",
+"wood1step5.ogg"
+],
+"game_files": [
+"wood1_1.mp3",
+"wood1_2.mp3",
+"wood1_3.mp3",
+"wood1_4.mp3",
+"wood1_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "wood5",
+"label": "ไม้ แบบ 2",
+"files": [
+"wood5step3.ogg",
+"wood5step4.ogg",
+"wood5step5.ogg"
+],
+"game_files": [
+"wood5_1.mp3",
+"wood5_2.mp3",
+"wood5_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "plank",
+"label": "แผ่นไม้กระดาน",
+"files": [
+"plankstep1.ogg",
+"plankstep2.ogg",
+"plankstep3.ogg",
+"plankstep4.ogg",
+"plankstep5.ogg"
+],
+"game_files": [
+"plank_1.mp3",
+"plank_2.mp3",
+"plank_3.mp3",
+"plank_4.mp3",
+"plank_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "plywood",
+"label": "ไม้อัด",
+"files": [
+"plywoodstep1.ogg",
+"plywoodstep2.ogg",
+"plywoodstep3.ogg",
+"plywoodstep4.ogg",
+"plywoodstep5.ogg"
+],
+"game_files": [
+"plywood_1.mp3",
+"plywood_2.mp3",
+"plywood_3.mp3",
+"plywood_4.mp3",
+"plywood_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 22,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 23,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 24,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 25,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 26,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 27,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 28,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "staff_cafe",
+"title": "หลังเคาน์เตอร์บาร์ร้านกาแฟ ที่ทำงานบาริสต้า",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "mat",
+"label": "เสื่อ",
+"files": [
+"matstep1.ogg",
+"matstep2.ogg",
+"matstep3.ogg"
+],
+"game_files": [
+"mat_1.mp3",
+"mat_2.mp3",
+"mat_3.mp3"
+]
+},
+{
+"no": 2,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "synthetic",
+"label": "พื้นสังเคราะห์",
+"files": [
+"syntheticstep1.ogg",
+"syntheticstep2.ogg",
+"syntheticstep3.ogg",
+"syntheticstep4.ogg",
+"syntheticstep5.ogg"
+],
+"game_files": [
+"synthetic_1.mp3",
+"synthetic_2.mp3",
+"synthetic_3.mp3",
+"synthetic_4.mp3",
+"synthetic_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "hardwood1",
+"label": "ไม้เนื้อแข็ง แบบ 1",
+"files": [
+"hardwood1step1.ogg",
+"hardwood1step2.ogg",
+"hardwood1step3.ogg",
+"hardwood1step4.ogg",
+"hardwood1step5.ogg"
+],
+"game_files": [
+"hardwood1_1.mp3",
+"hardwood1_2.mp3",
+"hardwood1_3.mp3",
+"hardwood1_4.mp3",
+"hardwood1_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "hardwood2",
+"label": "ไม้เนื้อแข็ง แบบ 2",
+"files": [
+"hardwood2step1.ogg",
+"hardwood2step2.ogg",
+"hardwood2step3.ogg",
+"hardwood2step4.ogg",
+"hardwood2step5.ogg"
+],
+"game_files": [
+"hardwood2_1.mp3",
+"hardwood2_2.mp3",
+"hardwood2_3.mp3",
+"hardwood2_4.mp3",
+"hardwood2_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "hardwood4",
+"label": "ไม้เนื้อแข็ง แบบ 3",
+"files": [
+"hardwood4step1.ogg",
+"hardwood4step3.ogg",
+"hardwood4step5.ogg"
+],
+"game_files": [
+"hardwood4_1.mp3",
+"hardwood4_2.mp3",
+"hardwood4_3.mp3"
+]
+},
+{
+"no": 7,
+"id": "wood1",
+"label": "ไม้ แบบ 1",
+"files": [
+"wood1step1.ogg",
+"wood1step2.ogg",
+"wood1step3.ogg",
+"wood1step4.ogg",
+"wood1step5.ogg"
+],
+"game_files": [
+"wood1_1.mp3",
+"wood1_2.mp3",
+"wood1_3.mp3",
+"wood1_4.mp3",
+"wood1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "wood5",
+"label": "ไม้ แบบ 2",
+"files": [
+"wood5step3.ogg",
+"wood5step4.ogg",
+"wood5step5.ogg"
+],
+"game_files": [
+"wood5_1.mp3",
+"wood5_2.mp3",
+"wood5_3.mp3"
+]
+},
+{
+"no": 9,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 12,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+}
+]
+},
+{
+"id": "yard_rental",
+"title": "ร้านเช่ารถ ลานในรั้วและปั๊มน้ำมัน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 2,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "plaza_condo",
+"title": "ลานหน้าล็อบบี้คอนโด",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "lobby",
+"title": "คอนโด ล็อบบี้ชั้น 1",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+}
+]
+},
+{
+"id": "cab",
+"title": "คอนโด ในลิฟต์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "metal",
+"label": "โลหะ แบบ 1",
+"files": [
+"metalstep1.ogg",
+"metalstep2.ogg",
+"metalstep3.ogg",
+"metalstep4.ogg",
+"metalstep5.ogg"
+],
+"game_files": [
+"metal_1.mp3",
+"metal_2.mp3",
+"metal_3.mp3",
+"metal_4.mp3",
+"metal_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "metal1",
+"label": "โลหะ แบบ 2",
+"files": [
+"metal1step2.ogg",
+"metal1step3.ogg",
+"metal1step4.ogg",
+"metal1step5.ogg"
+],
+"game_files": [
+"metal1_1.mp3",
+"metal1_2.mp3",
+"metal1_3.mp3",
+"metal1_4.mp3"
+]
+},
+{
+"no": 3,
+"id": "metal2",
+"label": "โลหะ แบบ 3",
+"files": [
+"metal2step1.ogg",
+"metal2step2.ogg",
+"metal2step3.ogg",
+"metal2step4.ogg",
+"metal2step5.ogg"
+],
+"game_files": [
+"metal2_1.mp3",
+"metal2_2.mp3",
+"metal2_3.mp3",
+"metal2_4.mp3",
+"metal2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "metal3",
+"label": "โลหะ แบบ 4",
+"files": [
+"metal3step1.ogg",
+"metal3step2.ogg",
+"metal3step3.ogg",
+"metal3step4.ogg",
+"metal3step5.ogg"
+],
+"game_files": [
+"metal3_1.mp3",
+"metal3_2.mp3",
+"metal3_3.mp3",
+"metal3_4.mp3",
+"metal3_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "metal4",
+"label": "โลหะ แบบ 5",
+"files": [
+"metal4step1.ogg",
+"metal4step2.ogg",
+"metal4step3.ogg",
+"metal4step4.ogg",
+"metal4step5.ogg"
+],
+"game_files": [
+"metal4_1.mp3",
+"metal4_2.mp3",
+"metal4_3.mp3",
+"metal4_4.mp3",
+"metal4_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "metal5",
+"label": "โลหะ แบบ 6",
+"files": [
+"metal5step1.ogg",
+"metal5step2.ogg",
+"metal5step3.ogg",
+"metal5step4.ogg",
+"metal5step5.ogg"
+],
+"game_files": [
+"metal5_1.mp3",
+"metal5_2.mp3",
+"metal5_3.mp3",
+"metal5_4.mp3",
+"metal5_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "metal6",
+"label": "โลหะ แบบ 7",
+"files": [
+"metal6step1.ogg",
+"metal6step2.ogg",
+"metal6step3.ogg",
+"metal6step4.ogg",
+"metal6step5.ogg"
+],
+"game_files": [
+"metal6_1.mp3",
+"metal6_2.mp3",
+"metal6_3.mp3",
+"metal6_4.mp3",
+"metal6_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "metal7",
+"label": "โลหะ แบบ 8",
+"files": [
+"metal7step1.ogg",
+"metal7step2.ogg",
+"metal7step3.ogg",
+"metal7step5.ogg"
+],
+"game_files": [
+"metal7_1.mp3",
+"metal7_2.mp3",
+"metal7_3.mp3",
+"metal7_4.mp3"
+]
+},
+{
+"no": 9,
+"id": "metal9",
+"label": "โลหะ แบบ 9",
+"files": [
+"metal9step1.ogg",
+"metal9step2.ogg",
+"metal9step3.ogg",
+"metal9step4.ogg",
+"metal9step5.ogg"
+],
+"game_files": [
+"metal9_1.mp3",
+"metal9_2.mp3",
+"metal9_3.mp3",
+"metal9_4.mp3",
+"metal9_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "metal10",
+"label": "โลหะ แบบ 10",
+"files": [
+"metal10step1.ogg",
+"metal10step3.ogg",
+"metal10step4.ogg",
+"metal10step5.ogg"
+],
+"game_files": [
+"metal10_1.mp3",
+"metal10_2.mp3",
+"metal10_3.mp3",
+"metal10_4.mp3"
+]
+},
+{
+"no": 11,
+"id": "metal11",
+"label": "โลหะ แบบ 11",
+"files": [
+"metal11step1.ogg",
+"metal11step3.ogg",
+"metal11step4.ogg",
+"metal11step5.ogg"
+],
+"game_files": [
+"metal11_1.mp3",
+"metal11_2.mp3",
+"metal11_3.mp3",
+"metal11_4.mp3"
+]
+},
+{
+"no": 12,
+"id": "metal12",
+"label": "โลหะ แบบ 12",
+"files": [
+"metal12step1.ogg",
+"metal12step2.ogg",
+"metal12step3.ogg",
+"metal12step4.ogg",
+"metal12step5.ogg"
+],
+"game_files": [
+"metal12_1.mp3",
+"metal12_2.mp3",
+"metal12_3.mp3",
+"metal12_4.mp3",
+"metal12_5.mp3"
+]
+},
+{
+"no": 13,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 17,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 18,
+"id": "carpet",
+"label": "พรม แบบ 1",
+"files": [
+"carpetstep1.ogg",
+"carpetstep2.ogg",
+"carpetstep3.ogg",
+"carpetstep5.ogg",
+"carpetstep6.ogg",
+"carpetstep7.ogg",
+"carpetstep8.ogg"
+],
+"game_files": [
+"carpet_1.mp3",
+"carpet_2.mp3",
+"carpet_3.mp3",
+"carpet_4.mp3",
+"carpet_5.mp3",
+"carpet_6.mp3",
+"carpet_7.mp3"
+]
+},
+{
+"no": 19,
+"id": "carpet1",
+"label": "พรม แบบ 2",
+"files": [
+"carpet1step1.ogg",
+"carpet1step3.ogg",
+"carpet1step4.ogg",
+"carpet1step5.ogg"
+],
+"game_files": [
+"carpet1_1.mp3",
+"carpet1_2.mp3",
+"carpet1_3.mp3",
+"carpet1_4.mp3"
+]
+},
+{
+"no": 20,
+"id": "carpet2",
+"label": "พรม แบบ 3",
+"files": [
+"carpet2step1.ogg",
+"carpet2step2.ogg",
+"carpet2step3.ogg",
+"carpet2step4.ogg",
+"carpet2step5.ogg"
+],
+"game_files": [
+"carpet2_1.mp3",
+"carpet2_2.mp3",
+"carpet2_3.mp3",
+"carpet2_4.mp3",
+"carpet2_5.mp3"
+]
+},
+{
+"no": 21,
+"id": "carpet3",
+"label": "พรม แบบ 4",
+"files": [
+"carpet3step2.ogg",
+"carpet3step3.ogg",
+"carpet3step4.ogg",
+"carpet3step5.ogg"
+],
+"game_files": [
+"carpet3_1.mp3",
+"carpet3_2.mp3",
+"carpet3_3.mp3",
+"carpet3_4.mp3"
+]
+},
+{
+"no": 22,
+"id": "carpet4",
+"label": "พรม แบบ 5",
+"files": [
+"carpet4step1.ogg",
+"carpet4step2.ogg",
+"carpet4step3.ogg",
+"carpet4step4.ogg",
+"carpet4step5.ogg"
+],
+"game_files": [
+"carpet4_1.mp3",
+"carpet4_2.mp3",
+"carpet4_3.mp3",
+"carpet4_4.mp3",
+"carpet4_5.mp3"
+]
+},
+{
+"no": 23,
+"id": "carpet5",
+"label": "พรม แบบ 6",
+"files": [
+"carpet5step2.ogg",
+"carpet5step3.ogg",
+"carpet5step4.ogg",
+"carpet5step5.ogg"
+],
+"game_files": [
+"carpet5_1.mp3",
+"carpet5_2.mp3",
+"carpet5_3.mp3",
+"carpet5_4.mp3"
+]
+}
+]
+},
+{
+"id": "hall",
+"title": "คอนโด ทางเดินชั้นห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "carpet",
+"label": "พรม แบบ 1",
+"files": [
+"carpetstep1.ogg",
+"carpetstep2.ogg",
+"carpetstep3.ogg",
+"carpetstep5.ogg",
+"carpetstep6.ogg",
+"carpetstep7.ogg",
+"carpetstep8.ogg"
+],
+"game_files": [
+"carpet_1.mp3",
+"carpet_2.mp3",
+"carpet_3.mp3",
+"carpet_4.mp3",
+"carpet_5.mp3",
+"carpet_6.mp3",
+"carpet_7.mp3"
+]
+},
+{
+"no": 2,
+"id": "carpet1",
+"label": "พรม แบบ 2",
+"files": [
+"carpet1step1.ogg",
+"carpet1step3.ogg",
+"carpet1step4.ogg",
+"carpet1step5.ogg"
+],
+"game_files": [
+"carpet1_1.mp3",
+"carpet1_2.mp3",
+"carpet1_3.mp3",
+"carpet1_4.mp3"
+]
+},
+{
+"no": 3,
+"id": "carpet2",
+"label": "พรม แบบ 3",
+"files": [
+"carpet2step1.ogg",
+"carpet2step2.ogg",
+"carpet2step3.ogg",
+"carpet2step4.ogg",
+"carpet2step5.ogg"
+],
+"game_files": [
+"carpet2_1.mp3",
+"carpet2_2.mp3",
+"carpet2_3.mp3",
+"carpet2_4.mp3",
+"carpet2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "carpet3",
+"label": "พรม แบบ 4",
+"files": [
+"carpet3step2.ogg",
+"carpet3step3.ogg",
+"carpet3step4.ogg",
+"carpet3step5.ogg"
+],
+"game_files": [
+"carpet3_1.mp3",
+"carpet3_2.mp3",
+"carpet3_3.mp3",
+"carpet3_4.mp3"
+]
+},
+{
+"no": 5,
+"id": "carpet4",
+"label": "พรม แบบ 5",
+"files": [
+"carpet4step1.ogg",
+"carpet4step2.ogg",
+"carpet4step3.ogg",
+"carpet4step4.ogg",
+"carpet4step5.ogg"
+],
+"game_files": [
+"carpet4_1.mp3",
+"carpet4_2.mp3",
+"carpet4_3.mp3",
+"carpet4_4.mp3",
+"carpet4_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "carpet5",
+"label": "พรม แบบ 6",
+"files": [
+"carpet5step2.ogg",
+"carpet5step3.ogg",
+"carpet5step4.ogg",
+"carpet5step5.ogg"
+],
+"game_files": [
+"carpet5_1.mp3",
+"carpet5_2.mp3",
+"carpet5_3.mp3",
+"carpet5_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+}
+]
+},
+{
+"id": "room_wood",
+"title": "คอนโด ในห้องพัก ส่วนที่เป็นพื้นไม้ คือโซฟา เตียง และห้องนอน",
+"options": [
+{
+"no": 0,
+"id": "cur_st_wood",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (พื้นไม้)",
+"files": [
+"r_st_wood_1.mp3",
+"r_st_wood_2.mp3",
+"r_st_wood_3.mp3",
+"r_st_wood_4.mp3",
+"r_st_wood_5.mp3",
+"r_st_wood_6.mp3"
+],
+"game_files": [
+"r_st_wood_1.mp3",
+"r_st_wood_2.mp3",
+"r_st_wood_3.mp3",
+"r_st_wood_4.mp3",
+"r_st_wood_5.mp3",
+"r_st_wood_6.mp3"
+]
+},
+{
+"no": 1,
+"id": "hardwood1",
+"label": "ไม้เนื้อแข็ง แบบ 1",
+"files": [
+"hardwood1step1.ogg",
+"hardwood1step2.ogg",
+"hardwood1step3.ogg",
+"hardwood1step4.ogg",
+"hardwood1step5.ogg"
+],
+"game_files": [
+"hardwood1_1.mp3",
+"hardwood1_2.mp3",
+"hardwood1_3.mp3",
+"hardwood1_4.mp3",
+"hardwood1_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "hardwood2",
+"label": "ไม้เนื้อแข็ง แบบ 2",
+"files": [
+"hardwood2step1.ogg",
+"hardwood2step2.ogg",
+"hardwood2step3.ogg",
+"hardwood2step4.ogg",
+"hardwood2step5.ogg"
+],
+"game_files": [
+"hardwood2_1.mp3",
+"hardwood2_2.mp3",
+"hardwood2_3.mp3",
+"hardwood2_4.mp3",
+"hardwood2_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "hardwood4",
+"label": "ไม้เนื้อแข็ง แบบ 3",
+"files": [
+"hardwood4step1.ogg",
+"hardwood4step3.ogg",
+"hardwood4step5.ogg"
+],
+"game_files": [
+"hardwood4_1.mp3",
+"hardwood4_2.mp3",
+"hardwood4_3.mp3"
+]
+},
+{
+"no": 4,
+"id": "wood1",
+"label": "ไม้ แบบ 1",
+"files": [
+"wood1step1.ogg",
+"wood1step2.ogg",
+"wood1step3.ogg",
+"wood1step4.ogg",
+"wood1step5.ogg"
+],
+"game_files": [
+"wood1_1.mp3",
+"wood1_2.mp3",
+"wood1_3.mp3",
+"wood1_4.mp3",
+"wood1_5.mp3"
+]
+},
+{
+"no": 5,
+"id": "wood5",
+"label": "ไม้ แบบ 2",
+"files": [
+"wood5step3.ogg",
+"wood5step4.ogg",
+"wood5step5.ogg"
+],
+"game_files": [
+"wood5_1.mp3",
+"wood5_2.mp3",
+"wood5_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "plank",
+"label": "แผ่นไม้กระดาน",
+"files": [
+"plankstep1.ogg",
+"plankstep2.ogg",
+"plankstep3.ogg",
+"plankstep4.ogg",
+"plankstep5.ogg"
+],
+"game_files": [
+"plank_1.mp3",
+"plank_2.mp3",
+"plank_3.mp3",
+"plank_4.mp3",
+"plank_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "plywood",
+"label": "ไม้อัด",
+"files": [
+"plywoodstep1.ogg",
+"plywoodstep2.ogg",
+"plywoodstep3.ogg",
+"plywoodstep4.ogg",
+"plywoodstep5.ogg"
+],
+"game_files": [
+"plywood_1.mp3",
+"plywood_2.mp3",
+"plywood_3.mp3",
+"plywood_4.mp3",
+"plywood_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "carpet",
+"label": "พรม แบบ 1",
+"files": [
+"carpetstep1.ogg",
+"carpetstep2.ogg",
+"carpetstep3.ogg",
+"carpetstep5.ogg",
+"carpetstep6.ogg",
+"carpetstep7.ogg",
+"carpetstep8.ogg"
+],
+"game_files": [
+"carpet_1.mp3",
+"carpet_2.mp3",
+"carpet_3.mp3",
+"carpet_4.mp3",
+"carpet_5.mp3",
+"carpet_6.mp3",
+"carpet_7.mp3"
+]
+},
+{
+"no": 10,
+"id": "carpet1",
+"label": "พรม แบบ 2",
+"files": [
+"carpet1step1.ogg",
+"carpet1step3.ogg",
+"carpet1step4.ogg",
+"carpet1step5.ogg"
+],
+"game_files": [
+"carpet1_1.mp3",
+"carpet1_2.mp3",
+"carpet1_3.mp3",
+"carpet1_4.mp3"
+]
+},
+{
+"no": 11,
+"id": "carpet2",
+"label": "พรม แบบ 3",
+"files": [
+"carpet2step1.ogg",
+"carpet2step2.ogg",
+"carpet2step3.ogg",
+"carpet2step4.ogg",
+"carpet2step5.ogg"
+],
+"game_files": [
+"carpet2_1.mp3",
+"carpet2_2.mp3",
+"carpet2_3.mp3",
+"carpet2_4.mp3",
+"carpet2_5.mp3"
+]
+},
+{
+"no": 12,
+"id": "carpet3",
+"label": "พรม แบบ 4",
+"files": [
+"carpet3step2.ogg",
+"carpet3step3.ogg",
+"carpet3step4.ogg",
+"carpet3step5.ogg"
+],
+"game_files": [
+"carpet3_1.mp3",
+"carpet3_2.mp3",
+"carpet3_3.mp3",
+"carpet3_4.mp3"
+]
+},
+{
+"no": 13,
+"id": "carpet4",
+"label": "พรม แบบ 5",
+"files": [
+"carpet4step1.ogg",
+"carpet4step2.ogg",
+"carpet4step3.ogg",
+"carpet4step4.ogg",
+"carpet4step5.ogg"
+],
+"game_files": [
+"carpet4_1.mp3",
+"carpet4_2.mp3",
+"carpet4_3.mp3",
+"carpet4_4.mp3",
+"carpet4_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "carpet5",
+"label": "พรม แบบ 6",
+"files": [
+"carpet5step2.ogg",
+"carpet5step3.ogg",
+"carpet5step4.ogg",
+"carpet5step5.ogg"
+],
+"game_files": [
+"carpet5_1.mp3",
+"carpet5_2.mp3",
+"carpet5_3.mp3",
+"carpet5_4.mp3"
+]
+}
+]
+},
+{
+"id": "room_tile",
+"title": "คอนโด ในห้องพัก ส่วนทางเข้าและมุมครัว",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+}
+]
+},
+{
+"id": "room_bath",
+"title": "คอนโด ห้องน้ำในห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "wetconcrete",
+"label": "คอนกรีตเปียก",
+"files": [
+"wetconcretestep1.ogg",
+"wetconcretestep2.ogg",
+"wetconcretestep3.ogg",
+"wetconcretestep4.ogg",
+"wetconcretestep5.ogg"
+],
+"game_files": [
+"wetconcrete_1.mp3",
+"wetconcrete_2.mp3",
+"wetconcrete_3.mp3",
+"wetconcrete_4.mp3",
+"wetconcrete_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "puddle",
+"label": "แอ่งน้ำ",
+"files": [
+"puddlestep1.ogg",
+"puddlestep2.ogg",
+"puddlestep3.ogg",
+"puddlestep4.ogg"
+],
+"game_files": [
+"puddle_1.mp3",
+"puddle_2.mp3",
+"puddle_3.mp3",
+"puddle_4.mp3"
+]
+}
+]
+},
+{
+"id": "room_balc",
+"title": "คอนโด ระเบียงห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "deck",
+"label": "ไม้ระเบียง",
+"files": [
+"deckstep1.ogg",
+"deckstep2.ogg",
+"deckstep3.ogg",
+"deckstep4.ogg",
+"deckstep5.ogg"
+],
+"game_files": [
+"deck_1.mp3",
+"deck_2.mp3",
+"deck_3.mp3",
+"deck_4.mp3",
+"deck_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 8,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 21,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 22,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "fac_land",
+"title": "คอนโด ชั้น 8 โถงหน้าลิฟต์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 6,
+"id": "carpet",
+"label": "พรม แบบ 1",
+"files": [
+"carpetstep1.ogg",
+"carpetstep2.ogg",
+"carpetstep3.ogg",
+"carpetstep5.ogg",
+"carpetstep6.ogg",
+"carpetstep7.ogg",
+"carpetstep8.ogg"
+],
+"game_files": [
+"carpet_1.mp3",
+"carpet_2.mp3",
+"carpet_3.mp3",
+"carpet_4.mp3",
+"carpet_5.mp3",
+"carpet_6.mp3",
+"carpet_7.mp3"
+]
+},
+{
+"no": 7,
+"id": "carpet1",
+"label": "พรม แบบ 2",
+"files": [
+"carpet1step1.ogg",
+"carpet1step3.ogg",
+"carpet1step4.ogg",
+"carpet1step5.ogg"
+],
+"game_files": [
+"carpet1_1.mp3",
+"carpet1_2.mp3",
+"carpet1_3.mp3",
+"carpet1_4.mp3"
+]
+},
+{
+"no": 8,
+"id": "carpet2",
+"label": "พรม แบบ 3",
+"files": [
+"carpet2step1.ogg",
+"carpet2step2.ogg",
+"carpet2step3.ogg",
+"carpet2step4.ogg",
+"carpet2step5.ogg"
+],
+"game_files": [
+"carpet2_1.mp3",
+"carpet2_2.mp3",
+"carpet2_3.mp3",
+"carpet2_4.mp3",
+"carpet2_5.mp3"
+]
+},
+{
+"no": 9,
+"id": "carpet3",
+"label": "พรม แบบ 4",
+"files": [
+"carpet3step2.ogg",
+"carpet3step3.ogg",
+"carpet3step4.ogg",
+"carpet3step5.ogg"
+],
+"game_files": [
+"carpet3_1.mp3",
+"carpet3_2.mp3",
+"carpet3_3.mp3",
+"carpet3_4.mp3"
+]
+},
+{
+"no": 10,
+"id": "carpet4",
+"label": "พรม แบบ 5",
+"files": [
+"carpet4step1.ogg",
+"carpet4step2.ogg",
+"carpet4step3.ogg",
+"carpet4step4.ogg",
+"carpet4step5.ogg"
+],
+"game_files": [
+"carpet4_1.mp3",
+"carpet4_2.mp3",
+"carpet4_3.mp3",
+"carpet4_4.mp3",
+"carpet4_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "carpet5",
+"label": "พรม แบบ 6",
+"files": [
+"carpet5step2.ogg",
+"carpet5step3.ogg",
+"carpet5step4.ogg",
+"carpet5step5.ogg"
+],
+"game_files": [
+"carpet5_1.mp3",
+"carpet5_2.mp3",
+"carpet5_3.mp3",
+"carpet5_4.mp3"
+]
+}
+]
+},
+{
+"id": "fac_deck",
+"title": "คอนโด ชั้น 8 ลานริมสระว่ายน้ำกลางแจ้ง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 2,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 4,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+},
+{
+"no": 5,
+"id": "deck",
+"label": "ไม้ระเบียง",
+"files": [
+"deckstep1.ogg",
+"deckstep2.ogg",
+"deckstep3.ogg",
+"deckstep4.ogg",
+"deckstep5.ogg"
+],
+"game_files": [
+"deck_1.mp3",
+"deck_2.mp3",
+"deck_3.mp3",
+"deck_4.mp3",
+"deck_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "wetconcrete",
+"label": "คอนกรีตเปียก",
+"files": [
+"wetconcretestep1.ogg",
+"wetconcretestep2.ogg",
+"wetconcretestep3.ogg",
+"wetconcretestep4.ogg",
+"wetconcretestep5.ogg"
+],
+"game_files": [
+"wetconcrete_1.mp3",
+"wetconcrete_2.mp3",
+"wetconcrete_3.mp3",
+"wetconcrete_4.mp3",
+"wetconcrete_5.mp3"
+]
+},
+{
+"no": 7,
+"id": "puddle",
+"label": "แอ่งน้ำ",
+"files": [
+"puddlestep1.ogg",
+"puddlestep2.ogg",
+"puddlestep3.ogg",
+"puddlestep4.ogg"
+],
+"game_files": [
+"puddle_1.mp3",
+"puddle_2.mp3",
+"puddle_3.mp3",
+"puddle_4.mp3"
+]
+},
+{
+"no": 8,
+"id": "stone2",
+"label": "หิน",
+"files": [
+"stone2step1.ogg",
+"stone2step2.ogg",
+"stone2step3.ogg"
+],
+"game_files": [
+"stone2_1.mp3",
+"stone2_2.mp3",
+"stone2_3.mp3"
+]
+},
+{
+"no": 9,
+"id": "concrete",
+"label": "คอนกรีต แบบ 1",
+"files": [
+"concretestep1.ogg",
+"concretestep2.ogg",
+"concretestep3.ogg",
+"concretestep4.ogg",
+"concretestep5.ogg",
+"concretestep6.ogg"
+],
+"game_files": [
+"concrete_1.mp3",
+"concrete_2.mp3",
+"concrete_3.mp3",
+"concrete_4.mp3",
+"concrete_5.mp3",
+"concrete_6.mp3"
+]
+},
+{
+"no": 10,
+"id": "concrete1",
+"label": "คอนกรีต แบบ 2",
+"files": [
+"concrete1step1.ogg",
+"concrete1step2.ogg",
+"concrete1step3.ogg",
+"concrete1step4.ogg",
+"concrete1step5.ogg"
+],
+"game_files": [
+"concrete1_1.mp3",
+"concrete1_2.mp3",
+"concrete1_3.mp3",
+"concrete1_4.mp3",
+"concrete1_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "concrete2",
+"label": "คอนกรีต แบบ 3",
+"files": [
+"concrete2step1.ogg",
+"concrete2step2.ogg",
+"concrete2step3.ogg",
+"concrete2step4.ogg",
+"concrete2step5.ogg"
+],
+"game_files": [
+"concrete2_1.mp3",
+"concrete2_2.mp3",
+"concrete2_3.mp3",
+"concrete2_4.mp3",
+"concrete2_5.mp3"
+]
+},
+{
+"no": 12,
+"id": "concrete3",
+"label": "คอนกรีต แบบ 4",
+"files": [
+"concrete3step2.ogg",
+"concrete3step3.ogg",
+"concrete3step4.ogg"
+],
+"game_files": [
+"concrete3_1.mp3",
+"concrete3_2.mp3",
+"concrete3_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "concrete4",
+"label": "คอนกรีต แบบ 5",
+"files": [
+"concrete4step1.ogg",
+"concrete4step2.ogg",
+"concrete4step3.ogg"
+],
+"game_files": [
+"concrete4_1.mp3",
+"concrete4_2.mp3",
+"concrete4_3.mp3"
+]
+},
+{
+"no": 14,
+"id": "concrete5",
+"label": "คอนกรีต แบบ 6",
+"files": [
+"concrete5step1.ogg",
+"concrete5step2.ogg",
+"concrete5step3.ogg",
+"concrete5step4.ogg"
+],
+"game_files": [
+"concrete5_1.mp3",
+"concrete5_2.mp3",
+"concrete5_3.mp3",
+"concrete5_4.mp3"
+]
+},
+{
+"no": 15,
+"id": "concrete6",
+"label": "คอนกรีต แบบ 7",
+"files": [
+"concrete6step2.ogg",
+"concrete6step3.ogg",
+"concrete6step5.ogg"
+],
+"game_files": [
+"concrete6_1.mp3",
+"concrete6_2.mp3",
+"concrete6_3.mp3"
+]
+},
+{
+"no": 16,
+"id": "concrete8",
+"label": "คอนกรีต แบบ 8",
+"files": [
+"concrete8step1.ogg",
+"concrete8step2.ogg",
+"concrete8step3.ogg",
+"concrete8step4.ogg",
+"concrete8step5.ogg"
+],
+"game_files": [
+"concrete8_1.mp3",
+"concrete8_2.mp3",
+"concrete8_3.mp3",
+"concrete8_4.mp3",
+"concrete8_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "concrete12",
+"label": "คอนกรีต แบบ 9",
+"files": [
+"concrete12step1.ogg",
+"concrete12step2.ogg",
+"concrete12step3.ogg",
+"concrete12step4.ogg",
+"concrete12step5.ogg"
+],
+"game_files": [
+"concrete12_1.mp3",
+"concrete12_2.mp3",
+"concrete12_3.mp3",
+"concrete12_4.mp3",
+"concrete12_5.mp3"
+]
+},
+{
+"no": 18,
+"id": "concrete13",
+"label": "คอนกรีต แบบ 10",
+"files": [
+"concrete13step1.ogg",
+"concrete13step2.ogg",
+"concrete13step3.ogg",
+"concrete13step4.ogg",
+"concrete13step5.ogg"
+],
+"game_files": [
+"concrete13_1.mp3",
+"concrete13_2.mp3",
+"concrete13_3.mp3",
+"concrete13_4.mp3",
+"concrete13_5.mp3"
+]
+},
+{
+"no": 19,
+"id": "concrete14",
+"label": "คอนกรีต แบบ 11",
+"files": [
+"concrete14step1.ogg",
+"concrete14step3.ogg",
+"concrete14step4.ogg"
+],
+"game_files": [
+"concrete14_1.mp3",
+"concrete14_2.mp3",
+"concrete14_3.mp3"
+]
+},
+{
+"no": 20,
+"id": "concrete15",
+"label": "คอนกรีต แบบ 12",
+"files": [
+"concrete15step1.ogg",
+"concrete15step3.ogg",
+"concrete15step4.ogg"
+],
+"game_files": [
+"concrete15_1.mp3",
+"concrete15_2.mp3",
+"concrete15_3.mp3"
+]
+},
+{
+"no": 21,
+"id": "concrete16",
+"label": "คอนกรีต แบบ 13",
+"files": [
+"concrete16step1.ogg",
+"concrete16step2.ogg",
+"concrete16step3.ogg",
+"concrete16step4.ogg",
+"concrete16step5.ogg"
+],
+"game_files": [
+"concrete16_1.mp3",
+"concrete16_2.mp3",
+"concrete16_3.mp3",
+"concrete16_4.mp3",
+"concrete16_5.mp3"
+]
+},
+{
+"no": 22,
+"id": "concrete17",
+"label": "คอนกรีต แบบ 14",
+"files": [
+"concrete17step3.ogg",
+"concrete17step4.ogg",
+"concrete17step5.ogg"
+],
+"game_files": [
+"concrete17_1.mp3",
+"concrete17_2.mp3",
+"concrete17_3.mp3"
+]
+},
+{
+"no": 23,
+"id": "concrete19",
+"label": "คอนกรีต แบบ 15",
+"files": [
+"concrete19step1.ogg",
+"concrete19step2.ogg",
+"concrete19step3.ogg",
+"concrete19step4.ogg",
+"concrete19step5.ogg"
+],
+"game_files": [
+"concrete19_1.mp3",
+"concrete19_2.mp3",
+"concrete19_3.mp3",
+"concrete19_4.mp3",
+"concrete19_5.mp3"
+]
+},
+{
+"no": 24,
+"id": "cement2",
+"label": "ปูนซีเมนต์",
+"files": [
+"cement2step1.ogg",
+"cement2step2.ogg",
+"cement2step3.ogg",
+"cement2step4.ogg",
+"cement2step5.ogg"
+],
+"game_files": [
+"cement2_1.mp3",
+"cement2_2.mp3",
+"cement2_3.mp3",
+"cement2_4.mp3",
+"cement2_5.mp3"
+]
+}
+]
+},
+{
+"id": "fac_gym",
+"title": "คอนโด ชั้น 8 ห้องฟิตเนส",
+"options": [
+{
+"no": 0,
+"id": "cur_mwtile",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (กระเบื้อง)",
+"files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+],
+"game_files": [
+"r_mwtile_1.mp3",
+"r_mwtile_2.mp3",
+"r_mwtile_3.mp3",
+"r_mwtile_4.mp3",
+"r_mwtile_5.mp3",
+"r_mwtile_6.mp3",
+"r_mwtile_7.mp3",
+"r_mwtile_8.mp3"
+]
+},
+{
+"no": 1,
+"id": "mat",
+"label": "เสื่อ",
+"files": [
+"matstep1.ogg",
+"matstep2.ogg",
+"matstep3.ogg"
+],
+"game_files": [
+"mat_1.mp3",
+"mat_2.mp3",
+"mat_3.mp3"
+]
+},
+{
+"no": 2,
+"id": "synthetic",
+"label": "พื้นสังเคราะห์",
+"files": [
+"syntheticstep1.ogg",
+"syntheticstep2.ogg",
+"syntheticstep3.ogg",
+"syntheticstep4.ogg",
+"syntheticstep5.ogg"
+],
+"game_files": [
+"synthetic_1.mp3",
+"synthetic_2.mp3",
+"synthetic_3.mp3",
+"synthetic_4.mp3",
+"synthetic_5.mp3"
+]
+},
+{
+"no": 3,
+"id": "carpet",
+"label": "พรม แบบ 1",
+"files": [
+"carpetstep1.ogg",
+"carpetstep2.ogg",
+"carpetstep3.ogg",
+"carpetstep5.ogg",
+"carpetstep6.ogg",
+"carpetstep7.ogg",
+"carpetstep8.ogg"
+],
+"game_files": [
+"carpet_1.mp3",
+"carpet_2.mp3",
+"carpet_3.mp3",
+"carpet_4.mp3",
+"carpet_5.mp3",
+"carpet_6.mp3",
+"carpet_7.mp3"
+]
+},
+{
+"no": 4,
+"id": "carpet1",
+"label": "พรม แบบ 2",
+"files": [
+"carpet1step1.ogg",
+"carpet1step3.ogg",
+"carpet1step4.ogg",
+"carpet1step5.ogg"
+],
+"game_files": [
+"carpet1_1.mp3",
+"carpet1_2.mp3",
+"carpet1_3.mp3",
+"carpet1_4.mp3"
+]
+},
+{
+"no": 5,
+"id": "carpet2",
+"label": "พรม แบบ 3",
+"files": [
+"carpet2step1.ogg",
+"carpet2step2.ogg",
+"carpet2step3.ogg",
+"carpet2step4.ogg",
+"carpet2step5.ogg"
+],
+"game_files": [
+"carpet2_1.mp3",
+"carpet2_2.mp3",
+"carpet2_3.mp3",
+"carpet2_4.mp3",
+"carpet2_5.mp3"
+]
+},
+{
+"no": 6,
+"id": "carpet3",
+"label": "พรม แบบ 4",
+"files": [
+"carpet3step2.ogg",
+"carpet3step3.ogg",
+"carpet3step4.ogg",
+"carpet3step5.ogg"
+],
+"game_files": [
+"carpet3_1.mp3",
+"carpet3_2.mp3",
+"carpet3_3.mp3",
+"carpet3_4.mp3"
+]
+},
+{
+"no": 7,
+"id": "carpet4",
+"label": "พรม แบบ 5",
+"files": [
+"carpet4step1.ogg",
+"carpet4step2.ogg",
+"carpet4step3.ogg",
+"carpet4step4.ogg",
+"carpet4step5.ogg"
+],
+"game_files": [
+"carpet4_1.mp3",
+"carpet4_2.mp3",
+"carpet4_3.mp3",
+"carpet4_4.mp3",
+"carpet4_5.mp3"
+]
+},
+{
+"no": 8,
+"id": "carpet5",
+"label": "พรม แบบ 6",
+"files": [
+"carpet5step2.ogg",
+"carpet5step3.ogg",
+"carpet5step4.ogg",
+"carpet5step5.ogg"
+],
+"game_files": [
+"carpet5_1.mp3",
+"carpet5_2.mp3",
+"carpet5_3.mp3",
+"carpet5_4.mp3"
+]
+},
+{
+"no": 9,
+"id": "linoleum",
+"label": "เสื่อน้ำมัน",
+"files": [
+"linoleumstep1.ogg",
+"linoleumstep2.ogg",
+"linoleumstep3.ogg",
+"linoleumstep4.ogg",
+"linoleumstep5.ogg"
+],
+"game_files": [
+"linoleum_1.mp3",
+"linoleum_2.mp3",
+"linoleum_3.mp3",
+"linoleum_4.mp3",
+"linoleum_5.mp3"
+]
+},
+{
+"no": 10,
+"id": "hardwood1",
+"label": "ไม้เนื้อแข็ง แบบ 1",
+"files": [
+"hardwood1step1.ogg",
+"hardwood1step2.ogg",
+"hardwood1step3.ogg",
+"hardwood1step4.ogg",
+"hardwood1step5.ogg"
+],
+"game_files": [
+"hardwood1_1.mp3",
+"hardwood1_2.mp3",
+"hardwood1_3.mp3",
+"hardwood1_4.mp3",
+"hardwood1_5.mp3"
+]
+},
+{
+"no": 11,
+"id": "hardwood2",
+"label": "ไม้เนื้อแข็ง แบบ 2",
+"files": [
+"hardwood2step1.ogg",
+"hardwood2step2.ogg",
+"hardwood2step3.ogg",
+"hardwood2step4.ogg",
+"hardwood2step5.ogg"
+],
+"game_files": [
+"hardwood2_1.mp3",
+"hardwood2_2.mp3",
+"hardwood2_3.mp3",
+"hardwood2_4.mp3",
+"hardwood2_5.mp3"
+]
+},
+{
+"no": 12,
+"id": "hardwood4",
+"label": "ไม้เนื้อแข็ง แบบ 3",
+"files": [
+"hardwood4step1.ogg",
+"hardwood4step3.ogg",
+"hardwood4step5.ogg"
+],
+"game_files": [
+"hardwood4_1.mp3",
+"hardwood4_2.mp3",
+"hardwood4_3.mp3"
+]
+},
+{
+"no": 13,
+"id": "wood1",
+"label": "ไม้ แบบ 1",
+"files": [
+"wood1step1.ogg",
+"wood1step2.ogg",
+"wood1step3.ogg",
+"wood1step4.ogg",
+"wood1step5.ogg"
+],
+"game_files": [
+"wood1_1.mp3",
+"wood1_2.mp3",
+"wood1_3.mp3",
+"wood1_4.mp3",
+"wood1_5.mp3"
+]
+},
+{
+"no": 14,
+"id": "wood5",
+"label": "ไม้ แบบ 2",
+"files": [
+"wood5step3.ogg",
+"wood5step4.ogg",
+"wood5step5.ogg"
+],
+"game_files": [
+"wood5_1.mp3",
+"wood5_2.mp3",
+"wood5_3.mp3"
+]
+},
+{
+"no": 15,
+"id": "tile",
+"label": "กระเบื้อง แบบ 1",
+"files": [
+"tilestep1.ogg",
+"tilestep2.ogg",
+"tilestep3.ogg",
+"tilestep4.ogg",
+"tilestep5.ogg"
+],
+"game_files": [
+"tile_1.mp3",
+"tile_2.mp3",
+"tile_3.mp3",
+"tile_4.mp3",
+"tile_5.mp3"
+]
+},
+{
+"no": 16,
+"id": "tile1",
+"label": "กระเบื้อง แบบ 2",
+"files": [
+"tile1step1.ogg",
+"tile1step2.ogg",
+"tile1step3.ogg",
+"tile1step4.ogg",
+"tile1step5.ogg"
+],
+"game_files": [
+"tile1_1.mp3",
+"tile1_2.mp3",
+"tile1_3.mp3",
+"tile1_4.mp3",
+"tile1_5.mp3"
+]
+},
+{
+"no": 17,
+"id": "tile2",
+"label": "กระเบื้อง แบบ 3",
+"files": [
+"tile2step1.ogg",
+"tile2step2.ogg",
+"tile2step3.ogg",
+"tile2step4.ogg",
+"tile2step5.ogg"
+],
+"game_files": [
+"tile2_1.mp3",
+"tile2_2.mp3",
+"tile2_3.mp3",
+"tile2_4.mp3",
+"tile2_5.mp3"
+]
+},
+{
+"no": 18,
+"id": "tile4",
+"label": "กระเบื้อง แบบ 4",
+"files": [
+"tile4step3.ogg",
+"tile4step4.ogg",
+"tile4step5.ogg"
+],
+"game_files": [
+"tile4_1.mp3",
+"tile4_2.mp3",
+"tile4_3.mp3"
+]
+}
+]
+}
+]
+}

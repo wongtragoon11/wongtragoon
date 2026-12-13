@@ -28,7 +28,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const M = await A.ev(MEAS), FT = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FT).forEach(k=>{R[k]=U.FT[k].slice()});return R})()');
   const F204 = await A.ev('window.__AUDIO.FT204||null');
   const FS = await A.ev('(()=>{const U=window.__AUDIO,R={};Object.keys(U.FSURF).forEach(k=>{R[k]={set:U.FSURF[k].set,g:U.FSURF[k].g}});return R})()');
-  const HARD = { street77: 1, carpet77: 1, mwconc: 1, mwtile: 1, mwgravel: 1, mwstone: 1 }, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
+  const HARD = { street77: 1, carpet77: 1, m5con1: 1, m5con2: 1, m5con4: 1, m5con5: 1, m5con6: 1, m5con10: 1, m5cem: 1, m5sgr: 1, m5grv: 1, m5til1: 1, m5til2: 1, m5til3: 1, m5hwd: 1, m5met: 1, m5crp: 1, m5wod: 1, m5dek: 1, m5mat: 1 }/* รอบ 226: ชุดเสียงเท้าของโลกปัจจุบัน 18 ชุด ก้าวเดี่ยวสั้นตามธรรมชาติ (เหมือนในตัวเกม) */, usedSets = [...new Set(Object.keys(FS).map(k => FS[k].set))];
   console.log('ชุดหลักที่ถอดรหัสไว้ล่วงหน้า', eagerSec0, 'วินาที / เสียงเท้าที่พร้อมก่อนขอ', JSON.stringify(ready0));
 
   // ---------- ก. ตารางชุดเสียงเท้า ----------
@@ -37,7 +37,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   T('ก3 ชุดของพื้นที่ไม่ได้แก้ (กรวด หิน ไม้ โคลน ทราย หิมะ พงหญ้าสูง และพื้นในนคร) เหมือนเดิมทุกไฟล์', Object.keys(KEEP).every(k => JSON.stringify(FT[k]) === JSON.stringify(KEEP[k])), Object.keys(KEEP).filter(k => JSON.stringify(FT[k]) !== JSON.stringify(KEEP[k])).map(k => k + ':' + JSON.stringify(FT[k])));
   // รอบ 206: โลกปัจจุบันเพิ่มชุดเสียงเท้า 3 ชุด (mwconc mwgrass mwgravel) และพื้น 7 แบบ จำนวนในข้อ ก4 ข2 ข10 ข11 จึงเพิ่มตาม ชุดคอนกรีตเป็นเสียงกระทบสั้นแบบพื้นปูน (HARD เหมือนในตัวเกม)
   // รอบ 207: โลกปัจจุบันเพิ่มอีก 2 ชุด (mwstone ทางเท้าปูแผ่นหิน 3 ไฟล์ mwtile ลานปูกระเบื้อง 8 ไฟล์) ชุดกรวดเปลี่ยนเป็นก้าวเดี่ยวก้าวละไฟล์ (ผู้บงการสั่งตัดเสียงก้าวที่ติดท้าย) ทั้งสามชุดเป็นก้าวเดี่ยวที่บันทึกมาเป็นก้าวละไฟล์ สั้นตามธรรมชาติ (HARD เหมือนในตัวเกม)
-  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 24 ชุด (รอบ 206 เพิ่ม 3 ชุด รอบ 207 เพิ่ม 2 ชุดของโลกปัจจุบัน) ไม่มีชุดว่าง ชุดแผ่นหินมี 3 ไฟล์ ชุดอื่นอย่างน้อย 4 ไฟล์', Object.keys(FT).length === 24 && Object.keys(FT).every(k => FT[k].length >= (k === 'mwstone' ? 3 : 4)), Object.keys(FT).map(k => k + ':' + FT[k].length));
+  T('ก4 จำนวนชุดเสียงเท้าทั้งหมด 37 ชุด (รอบ 226: ชุดของโลกปัจจุบัน 5 ชุดเดิมออก ชุดใหม่ 18 ชุด) ไม่มีชุดว่าง ชุดของโลกปัจจุบันอย่างน้อย 3 ไฟล์ (ก้าวเดี่ยวที่ไม่ซ้ำกัน) ชุดอื่นอย่างน้อย 4 ไฟล์', Object.keys(FT).length === 37 && Object.keys(FT).every(k => FT[k].length >= (/^m5/.test(k) ? 3 : 4)), Object.keys(FT).map(k => k + ':' + FT[k].length));
   const allN = [].concat(...Object.keys(WANT).map(k => (F204 || {})[k] || []));
   T('ก5 ไม่มีไฟล์ไหนอยู่สองชุด', new Set(allN).size === allN.length && allN.length === 56, allN.length);
   const info = await A.ev(`(()=>{const U=window.__AUDIO,L=${JSON.stringify(allN)};return L.map(n=>({n,url:!!U.KN.url[n],emb:!!U.KN.bytes[n],by:U.KNBY[n]||'',d:U.KN.dur[n],eager:U.KQ.eagerSet.has(n),buf:!!U.KN.buf[n]}))})()`);
@@ -54,7 +54,7 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   const flat = [].concat(...walkSets.map(k => (M[k] || []).map(m => m ? Object.assign({ k }, m) : { k, n: '?', dur: 0, loud: -99, f170: 0 })));
   T('ข1 ถอดรหัสเสียงเท้าได้ครบทุกไฟล์ของทุกชุด', Object.keys(FT).every(k => (M[k] || []).length === FT[k].length && M[k].every(m => m)), Object.keys(FT).filter(k => !(M[k] || []).every(m => m)));
   const short = flat.filter(m => usedWalk.includes(m.k) && !HARD[m.k] && !(m.dur >= 0.2));
-  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูน พรม และก้าวเดี่ยวของโลกปัจจุบัน ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 20, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
+  T('ข2 เสียงเท้าทุกไฟล์ของทุกพื้นที่ใช้อยู่ยาวอย่างน้อย 0.2 วินาที ไม่ใช่เศษเสียง (ยกเว้นพื้นปูน พรม และก้าวเดี่ยวของโลกปัจจุบัน ซึ่งเป็นเสียงกระทบสั้นตามไฟล์ต้นฉบับ)', short.length === 0 && usedWalk.length === 33/* รอบ 226: 20 - 5 + 18 */, short.map(m => m.n + ' ' + m.dur).slice(0, 12));
   const new6 = flat.filter(m => NEW6.includes(m.k));
   T('ข3 ไฟล์ของ 6 พื้นที่แก้ ยาว 0.25 ถึง 0.7 วินาทีทุกไฟล์ จำนวน 45 ไฟล์', new6.length === 45 && new6.every(m => m.dur >= 0.25 && m.dur <= 0.7), new6.filter(m => !(m.dur >= 0.25 && m.dur <= 0.7)).map(m => m.n + ' ' + m.dur).slice(0, 12));
   const ld = new6.filter(m => !(m.loud >= -24.5 && m.loud <= -20.5));
@@ -75,10 +75,10 @@ const BAD = `(window.__FT204?window.__FT204.bad(false):['ไม่มีระ�
   T('ข9 พื้นในนคร 8 แบบใช้ชุดเสียงเท้าและความดังตามตารางรอบ 204 ไม่มีพื้นไหนใช้เสียงเท้าสั้นและดังเกินของชุดเดิม', Object.keys(CITY).every(k => FS[k] && FS[k].set === CITY[k][0] && FS[k].g === CITY[k][1]) && !Object.keys(FS).some(k => FS[k].set === 'pier77' || FS[k].set === 'hall77'), Object.keys(FS).filter(k => /77$/.test(FS[k].set)).map(k => k + ':' + FS[k].set + ':' + FS[k].g));
   const eff = {}; Object.keys(FS).forEach(k => { if (meds[FS[k].set] > -90 && FS[k].g > 0) eff[k] = Math.round((meds[FS[k].set] + 20 * Math.log10(FS[k].g)) * 10) / 10 });
   const ea = Object.values(eff).sort((x, y) => x - y), ec = ea[Math.floor(ea.length / 2)], eout = Object.keys(eff).filter(k => Math.abs(eff[k] - ec) > 3.5);
-  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 64 พื้น (รอบ 206 เพิ่มพื้นของโลกปัจจุบัน 7 แบบ รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ 1 แบบ)', eout.length === 0 && Object.keys(eff).length === 66/* รอบ 217: พื้นกระเบื้องและพื้นไม้ในคอนโด 2 แบบ */, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
+  T('ข10 ความดังที่ได้ยินจริงของทุกพื้น (ความดังของชุด บวกความดังของพื้น) ต่างจากค่ากลางไม่เกิน 3.5 เดซิเบล ครบ 64 พื้น (รอบ 206 เพิ่มพื้นของโลกปัจจุบัน 7 แบบ รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ 1 แบบ)', eout.length === 0 && Object.keys(eff).length === 86/* รอบ 226: พื้นของโลกปัจจุบัน 10 แบบเดิมเป็น 30 พื้นที่ *//* รอบ 217: พื้นกระเบื้องและพื้นไม้ในคอนโด 2 แบบ */, [ec, Object.keys(eff).length, eout.map(k => k + ' ' + eff[k])]);
   for (let r = 0; r < 12; r++) { await A.ev(WANTALL); await sleep(400); if (await A.ev(`Object.keys(window.__AUDIO.FT).every(k=>window.__AUDIO.FT[k].every(n=>window.__AUDIO.KN.buf[n]))`)) break }/* รอบ 206: ไฟล์ที่ไม่ใช่ชุดถอดรหัสล่วงหน้า (เช่นเสียงเท้าโลกปัจจุบัน) ถูกคืนหน่วยความจำได้ระหว่างทาง ขอถอดซ้ำก่อนวัด */
   const lv = await A.ev('(()=>{const Q=window.__FT204;if(!Q||!Q.lvScan)return null;const n=Q.lvScan(999);return{n,meas:Object.keys(Q.lv).length,bad:Q.lvBad(),eff:Object.keys(Q.lvEff()).length}})()');
-  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 66, lv);/* รอบ 209: 64 พื้น */
+  T('ข11 ตัววัดเสียงที่เล่นจริงในเกมวัดครบทุกไฟล์ของทุกพื้นที่ใช้อยู่ และไม่ฟ้องพื้นไหน', !!lv && lv.meas === usedWalk.reduce((a, k) => a + FT[k].length, 0) && lv.bad.length === 0 && lv.eff === 86/* รอบ 226 */, lv);/* รอบ 209: 64 พื้น */
 
   // ---------- ค. เดินจริงบนทุกพื้น ----------
   const SP = await A.ev(SPOTS);

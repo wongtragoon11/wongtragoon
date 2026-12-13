@@ -1,0 +1,4631 @@
+{
+"page": 12,
+"db": "choices/b12",
+"topics": [
+{
+"id": "wall_vil",
+"title": "กำแพงหมู่บ้านรื่นรมย์ แนวกำแพงริมถนนเลียบเมือง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 2,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 3,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 4,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 5,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 6,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 7,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+},
+{
+"no": 8,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 9,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 10,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 11,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 12,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 13,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 14,
+"id": "wallgeneric",
+"label": "ชนทั่วไป แบบ 5",
+"src": "wallgeneric.ogg",
+"file": "wallgeneric.mp3"
+},
+{
+"no": 15,
+"id": "wallbump",
+"label": "ชนกระแทก",
+"src": "wallbump.ogg",
+"file": "wallbump.mp3"
+},
+{
+"no": 16,
+"id": "wallslam",
+"label": "กระแทกแรง",
+"src": "wallslam.ogg",
+"file": "wallslam.mp3"
+}
+]
+},
+{
+"id": "wall_edge",
+"title": "กำแพงสุดเขตย่านรื่นรมย์ ขอบแผนที่ทั้งสี่ด้าน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 2,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 3,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 4,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 5,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 6,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 7,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+},
+{
+"no": 8,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 9,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 10,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 11,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 12,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 13,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 14,
+"id": "wallgeneric",
+"label": "ชนทั่วไป แบบ 5",
+"src": "wallgeneric.ogg",
+"file": "wallgeneric.mp3"
+},
+{
+"no": 15,
+"id": "wallbump",
+"label": "ชนกระแทก",
+"src": "wallbump.ogg",
+"file": "wallbump.mp3"
+},
+{
+"no": 16,
+"id": "wallslam",
+"label": "กระแทกแรง",
+"src": "wallslam.ogg",
+"file": "wallslam.mp3"
+}
+]
+},
+{
+"id": "barrier",
+"title": "แผงกั้นถนนสุดเขต ปลายถนนเลียบเมืองทั้งสองข้าง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallplastic",
+"label": "ชนพลาสติก",
+"src": "wallplastic.ogg",
+"file": "wallplastic.mp3"
+},
+{
+"no": 2,
+"id": "wallcone",
+"label": "ชนกรวยจราจร แบบ 1",
+"src": "wallcone.ogg",
+"file": "wallcone.mp3"
+},
+{
+"no": 3,
+"id": "wallcone1",
+"label": "ชนกรวยจราจร แบบ 2",
+"src": "wallcone1.ogg",
+"file": "wallcone1.mp3"
+},
+{
+"no": 4,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+},
+{
+"no": 5,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 16,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 17,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "median",
+"title": "ขอบเกาะกลางถนนเลียบเมือง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "concretetrip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 1",
+"src": "concretetrip.ogg",
+"file": "concretetrip.mp3"
+},
+{
+"no": 2,
+"id": "concrete2trip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 2",
+"src": "concrete2trip.ogg",
+"file": "concrete2trip.mp3"
+},
+{
+"no": 3,
+"id": "concrete3trip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 3",
+"src": "concrete3trip.ogg",
+"file": "concrete3trip.mp3"
+},
+{
+"no": 4,
+"id": "concrete4trip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 4",
+"src": "concrete4trip.ogg",
+"file": "concrete4trip.mp3"
+},
+{
+"no": 5,
+"id": "concrete5trip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 5",
+"src": "concrete5trip.ogg",
+"file": "concrete5trip.mp3"
+},
+{
+"no": 6,
+"id": "concrete7trip",
+"label": "สะดุดขอบพื้นคอนกรีต แบบ 6",
+"src": "concrete7trip.ogg",
+"file": "concrete7trip.mp3"
+},
+{
+"no": 7,
+"id": "cementtrip",
+"label": "สะดุดขอบพื้นปูน",
+"src": "cementtrip.ogg",
+"file": "cementtrip.mp3"
+},
+{
+"no": 8,
+"id": "stonetrip",
+"label": "สะดุดขอบพื้นหิน",
+"src": "stonetrip.ogg",
+"file": "stonetrip.mp3"
+},
+{
+"no": 9,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 10,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 11,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+},
+{
+"no": 12,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 13,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 14,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 15,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 16,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 17,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 18,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 19,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 20,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+}
+]
+},
+{
+"id": "hedge",
+"title": "แนวพุ่มไม้ ขอบลาน สุดซอย ริมลานคอนโด และที่ว่างทั่วไป",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallbrush",
+"label": "ชนพุ่มไม้ แบบ 1",
+"src": "wallbrush.ogg",
+"file": "wallbrush.mp3"
+},
+{
+"no": 2,
+"id": "wallbrush1",
+"label": "ชนพุ่มไม้ แบบ 2",
+"src": "wallbrush1.ogg",
+"file": "wallbrush1.mp3"
+},
+{
+"no": 3,
+"id": "wallbrush2",
+"label": "ชนพุ่มไม้ แบบ 3",
+"src": "wallbrush2.ogg",
+"file": "wallbrush2.mp3"
+},
+{
+"no": 4,
+"id": "wallbrushtangle",
+"label": "ชนพุ่มไม้รก",
+"src": "wallbrushtangle.ogg",
+"file": "wallbrushtangle.mp3"
+},
+{
+"no": 5,
+"id": "wallfoliage",
+"label": "ชนใบไม้หนา",
+"src": "wallfoliage.ogg",
+"file": "wallfoliage.mp3"
+},
+{
+"no": 6,
+"id": "wallleave",
+"label": "ชนใบไม้",
+"src": "wallleave.ogg",
+"file": "wallleave.mp3"
+},
+{
+"no": 7,
+"id": "wallbranch",
+"label": "ชนกิ่งไม้",
+"src": "wallbranch.ogg",
+"file": "wallbranch.mp3"
+}
+]
+},
+{
+"id": "tree",
+"title": "ต้นไม้ใหญ่ในสวนสาธารณะ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "walltree",
+"label": "ชนต้นไม้",
+"src": "walltree.ogg",
+"file": "walltree.mp3"
+},
+{
+"no": 2,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 3,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 4,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 5,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 6,
+"id": "wallbranch",
+"label": "ชนกิ่งไม้",
+"src": "wallbranch.ogg",
+"file": "wallbranch.mp3"
+},
+{
+"no": 7,
+"id": "wallfoliage",
+"label": "ชนใบไม้หนา",
+"src": "wallfoliage.ogg",
+"file": "wallfoliage.mp3"
+},
+{
+"no": 8,
+"id": "wallleave",
+"label": "ชนใบไม้",
+"src": "wallleave.ogg",
+"file": "wallleave.mp3"
+}
+]
+},
+{
+"id": "fence_park",
+"title": "รั้วเหล็กสวนสาธารณะ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 2,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+},
+{
+"no": 3,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 4,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+},
+{
+"no": 5,
+"id": "wallgate",
+"label": "ชนประตูรั้ว แบบ 1",
+"src": "wallgate.ogg",
+"file": "wallgate.mp3"
+},
+{
+"no": 6,
+"id": "wallgate1",
+"label": "ชนประตูรั้ว แบบ 2",
+"src": "wallgate1.ogg",
+"file": "wallgate1.mp3"
+},
+{
+"no": 7,
+"id": "wallgrate",
+"label": "ชนตะแกรง",
+"src": "wallgrate.ogg",
+"file": "wallgrate.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 16,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 17,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+}
+]
+},
+{
+"id": "fence_lot",
+"title": "รั้วลวดหนามที่ดินว่าง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 2,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+},
+{
+"no": 3,
+"id": "wallchain",
+"label": "ชนโซ่",
+"src": "wallchain.ogg",
+"file": "wallchain.mp3"
+},
+{
+"no": 4,
+"id": "wallgrate",
+"label": "ชนตะแกรง",
+"src": "wallgrate.ogg",
+"file": "wallgrate.mp3"
+},
+{
+"no": 5,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+}
+]
+},
+{
+"id": "fence_house",
+"title": "รั้วบ้านเดี่ยวและทาวน์เฮาส์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 2,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+},
+{
+"no": 3,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 4,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 15,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 16,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 17,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 18,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 19,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 20,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 21,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 22,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 23,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 24,
+"id": "wallboard",
+"label": "ชนแผ่นกระดาน",
+"src": "wallboard.ogg",
+"file": "wallboard.mp3"
+}
+]
+},
+{
+"id": "gate_house",
+"title": "ประตูรั้วบ้านที่ล็อกอยู่",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallgate",
+"label": "ชนประตูรั้ว แบบ 1",
+"src": "wallgate.ogg",
+"file": "wallgate.mp3"
+},
+{
+"no": 2,
+"id": "wallgate1",
+"label": "ชนประตูรั้ว แบบ 2",
+"src": "wallgate1.ogg",
+"file": "wallgate1.mp3"
+},
+{
+"no": 3,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 4,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+},
+{
+"no": 5,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 16,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 17,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "guard",
+"title": "ผนังป้อมยามหมู่บ้าน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 2,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 3,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 4,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 5,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 6,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 7,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 8,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 9,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 10,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 11,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 12,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 13,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 14,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 15,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 16,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 17,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 18,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 19,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+}
+]
+},
+{
+"id": "fence_shop",
+"title": "รั้วข้างร้าน คือร้านสะดวกซื้อ ร้านกาแฟ และร้านเช่ารถ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 2,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 13,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 14,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+},
+{
+"no": 15,
+"id": "wallgrate",
+"label": "ชนตะแกรง",
+"src": "wallgrate.ogg",
+"file": "wallgrate.mp3"
+},
+{
+"no": 16,
+"id": "wallplastic",
+"label": "ชนพลาสติก",
+"src": "wallplastic.ogg",
+"file": "wallplastic.mp3"
+},
+{
+"no": 17,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+}
+]
+},
+{
+"id": "store_glass",
+"title": "ผนังกระจกหน้าร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 2,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 3,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 4,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 5,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 6,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 7,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 8,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+}
+]
+},
+{
+"id": "store_wall",
+"title": "ผนังด้านข้างและด้านหลังร้านสะดวกซื้อ ชนได้ทั้งจากในร้านและนอกร้าน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallsheetrock",
+"label": "ชนผนังยิปซัม",
+"src": "wallsheetrock.ogg",
+"file": "wallsheetrock.mp3"
+},
+{
+"no": 2,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 3,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 4,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 5,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 6,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 7,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 8,
+"id": "wallgeneric",
+"label": "ชนทั่วไป แบบ 5",
+"src": "wallgeneric.ogg",
+"file": "wallgeneric.mp3"
+},
+{
+"no": 9,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 10,
+"id": "wallbump",
+"label": "ชนกระแทก",
+"src": "wallbump.ogg",
+"file": "wallbump.mp3"
+},
+{
+"no": 11,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 12,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 13,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 14,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 15,
+"id": "walltile",
+"label": "ชนผนังกระเบื้อง",
+"src": "walltile.ogg",
+"file": "walltile.mp3"
+}
+]
+},
+{
+"id": "cafe_glass",
+"title": "ผนังกระจกหน้าร้านกาแฟ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 2,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 3,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 4,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 5,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 6,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 7,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 8,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+}
+]
+},
+{
+"id": "cafe_wall",
+"title": "ผนังด้านข้างและด้านหลังร้านกาแฟ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallsheetrock",
+"label": "ชนผนังยิปซัม",
+"src": "wallsheetrock.ogg",
+"file": "wallsheetrock.mp3"
+},
+{
+"no": 2,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 3,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 4,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 5,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 6,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 7,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 8,
+"id": "wallgeneric",
+"label": "ชนทั่วไป แบบ 5",
+"src": "wallgeneric.ogg",
+"file": "wallgeneric.mp3"
+},
+{
+"no": 9,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 10,
+"id": "wallbump",
+"label": "ชนกระแทก",
+"src": "wallbump.ogg",
+"file": "wallbump.mp3"
+},
+{
+"no": 11,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 12,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 13,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 14,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+},
+{
+"no": 15,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 16,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 17,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 18,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+}
+]
+},
+{
+"id": "rental_office",
+"title": "ผนังสำนักงานร้านเช่ารถ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 2,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 3,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 4,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 5,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 6,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 7,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 8,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 9,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 10,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 11,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+},
+{
+"no": 12,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 13,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 14,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 15,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 16,
+"id": "wallsheetrock",
+"label": "ชนผนังยิปซัม",
+"src": "wallsheetrock.ogg",
+"file": "wallsheetrock.mp3"
+}
+]
+},
+{
+"id": "condo_glass",
+"title": "ผนังกระจกคอนโดด้านนอก ริมลานหน้าล็อบบี้",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 2,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 3,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 4,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 5,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 6,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 7,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 8,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+},
+{
+"no": 10,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 11,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+}
+]
+},
+{
+"id": "door_condo",
+"title": "ประตูกระจกล็อบบี้คอนโดตอนล็อกอยู่ หรือตอนชนจากข้างใน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 2,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 3,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 4,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 5,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 6,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 7,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 8,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+},
+{
+"no": 10,
+"id": "walldoor",
+"label": "ชนประตู แบบ 1",
+"src": "walldoor.ogg",
+"file": "walldoor.mp3"
+},
+{
+"no": 11,
+"id": "walldoor1",
+"label": "ชนประตู แบบ 2",
+"src": "walldoor1.ogg",
+"file": "walldoor1.mp3"
+},
+{
+"no": 12,
+"id": "walldoor2",
+"label": "ชนประตู แบบ 3",
+"src": "walldoor2.ogg",
+"file": "walldoor2.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 16,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 17,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 18,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 19,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 20,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 21,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 22,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+}
+]
+},
+{
+"id": "shelf",
+"title": "ชั้นวางสินค้าในร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallstand",
+"label": "ชนชั้นวาง",
+"src": "wallstand.ogg",
+"file": "wallstand.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 12,
+"id": "wallcardboard",
+"label": "ชนกล่องกระดาษ",
+"src": "wallcardboard.ogg",
+"file": "wallcardboard.mp3"
+},
+{
+"no": 13,
+"id": "wallplastic",
+"label": "ชนพลาสติก",
+"src": "wallplastic.ogg",
+"file": "wallplastic.mp3"
+},
+{
+"no": 14,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 15,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+},
+{
+"no": 16,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+}
+]
+},
+{
+"id": "cooler",
+"title": "ตู้แช่เครื่องดื่มและอาหารในร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+},
+{
+"no": 2,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 3,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 4,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 5,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 6,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 7,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 8,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 9,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 16,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 17,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 18,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 19,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 20,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 21,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "counter_store",
+"title": "เคาน์เตอร์คิดเงินร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 2,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 3,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 4,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 5,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 6,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 7,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 8,
+"id": "wallplastic",
+"label": "ชนพลาสติก",
+"src": "wallplastic.ogg",
+"file": "wallplastic.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 14,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 15,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 16,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 17,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 18,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+}
+]
+},
+{
+"id": "counter_hot",
+"title": "โต๊ะเตาอุ่นอาหารและเครื่องทำน้ำร้อนในร้านสะดวกซื้อ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 11,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 12,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 13,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 14,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "counter_cafe",
+"title": "เคาน์เตอร์บาร์ร้านกาแฟ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 2,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 3,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 4,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 5,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 6,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 7,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 8,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 9,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+}
+]
+},
+{
+"id": "cafe_table",
+"title": "โต๊ะลูกค้าในร้านกาแฟ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 2,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 3,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 4,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 5,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 6,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+}
+]
+},
+{
+"id": "fuel_island",
+"title": "เกาะตู้จ่ายน้ำมันในร้านเช่ารถ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 13,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 14,
+"id": "wallpole",
+"label": "ชนเสา",
+"src": "wallpole.ogg",
+"file": "wallpole.mp3"
+}
+]
+},
+{
+"id": "counter_rental",
+"title": "เคาน์เตอร์ร้านเช่ารถ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 2,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 3,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 4,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 5,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 6,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 7,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 8,
+"id": "wallboard",
+"label": "ชนแผ่นกระดาน",
+"src": "wallboard.ogg",
+"file": "wallboard.mp3"
+}
+]
+},
+{
+"id": "condo_wall",
+"title": "ผนังในคอนโด ล็อบบี้ ทางเดิน ห้องพัก และชั้น 8",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallsheetrock",
+"label": "ชนผนังยิปซัม",
+"src": "wallsheetrock.ogg",
+"file": "wallsheetrock.mp3"
+},
+{
+"no": 2,
+"id": "wallbuilding",
+"label": "ชนผนังอาคาร",
+"src": "wallbuilding.ogg",
+"file": "wallbuilding.mp3"
+},
+{
+"no": 3,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 4,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 5,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 6,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 7,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+},
+{
+"no": 8,
+"id": "wallgeneric",
+"label": "ชนทั่วไป แบบ 5",
+"src": "wallgeneric.ogg",
+"file": "wallgeneric.mp3"
+},
+{
+"no": 9,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 10,
+"id": "wallbump",
+"label": "ชนกระแทก",
+"src": "wallbump.ogg",
+"file": "wallbump.mp3"
+},
+{
+"no": 11,
+"id": "wallbrick",
+"label": "ชนอิฐ แบบ 1",
+"src": "wallbrick.ogg",
+"file": "wallbrick.mp3"
+},
+{
+"no": 12,
+"id": "wallbrick1",
+"label": "ชนอิฐ แบบ 2",
+"src": "wallbrick1.ogg",
+"file": "wallbrick1.mp3"
+},
+{
+"no": 13,
+"id": "wallbrick2",
+"label": "ชนอิฐ แบบ 3",
+"src": "wallbrick2.ogg",
+"file": "wallbrick2.mp3"
+},
+{
+"no": 14,
+"id": "wallbrick3",
+"label": "ชนอิฐ แบบ 4",
+"src": "wallbrick3.ogg",
+"file": "wallbrick3.mp3"
+}
+]
+},
+{
+"id": "bath_wall",
+"title": "ผนังห้องน้ำในห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "walltile",
+"label": "ชนผนังกระเบื้อง",
+"src": "walltile.ogg",
+"file": "walltile.mp3"
+},
+{
+"no": 2,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 3,
+"id": "wallsheetrock",
+"label": "ชนผนังยิปซัม",
+"src": "wallsheetrock.ogg",
+"file": "wallsheetrock.mp3"
+},
+{
+"no": 4,
+"id": "wallconcrete",
+"label": "ชนคอนกรีต",
+"src": "wallconcrete.ogg",
+"file": "wallconcrete.mp3"
+},
+{
+"no": 5,
+"id": "wall",
+"label": "ชนทั่วไป แบบ 1",
+"src": "wall.ogg",
+"file": "wall.mp3"
+},
+{
+"no": 6,
+"id": "wall1",
+"label": "ชนทั่วไป แบบ 2",
+"src": "wall1.ogg",
+"file": "wall1.mp3"
+},
+{
+"no": 7,
+"id": "wall2",
+"label": "ชนทั่วไป แบบ 3",
+"src": "wall2.ogg",
+"file": "wall2.mp3"
+},
+{
+"no": 8,
+"id": "wall3",
+"label": "ชนทั่วไป แบบ 4",
+"src": "wall3.ogg",
+"file": "wall3.mp3"
+}
+]
+},
+{
+"id": "cab_wall",
+"title": "ผนังลิฟต์และแผงปุ่มในลิฟต์",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 11,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 12,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+},
+{
+"no": 13,
+"id": "wallmetalglass",
+"label": "ชนกรอบโลหะกับกระจก",
+"src": "wallmetalglass.ogg",
+"file": "wallmetalglass.mp3"
+}
+]
+},
+{
+"id": "lift_door",
+"title": "ประตูลิฟต์ ที่ล็อบบี้ ชั้นห้องพัก และชั้น 8",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 11,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 12,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+},
+{
+"no": 13,
+"id": "walldoor",
+"label": "ชนประตู แบบ 1",
+"src": "walldoor.ogg",
+"file": "walldoor.mp3"
+},
+{
+"no": 14,
+"id": "walldoor1",
+"label": "ชนประตู แบบ 2",
+"src": "walldoor1.ogg",
+"file": "walldoor1.mp3"
+},
+{
+"no": 15,
+"id": "walldoor2",
+"label": "ชนประตู แบบ 3",
+"src": "walldoor2.ogg",
+"file": "walldoor2.mp3"
+}
+]
+},
+{
+"id": "desk_condo",
+"title": "เคาน์เตอร์นิติบุคคลในล็อบบี้คอนโด",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 2,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 3,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 4,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 5,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 6,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 7,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 8,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 9,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+}
+]
+},
+{
+"id": "mailbox",
+"title": "ตู้จดหมายในล็อบบี้คอนโด",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 11,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 12,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "room_door",
+"title": "ประตูห้องพัก ชนจากทางเดินหรือจากในห้อง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "walldoor",
+"label": "ชนประตู แบบ 1",
+"src": "walldoor.ogg",
+"file": "walldoor.mp3"
+},
+{
+"no": 2,
+"id": "walldoor1",
+"label": "ชนประตู แบบ 2",
+"src": "walldoor1.ogg",
+"file": "walldoor1.mp3"
+},
+{
+"no": 3,
+"id": "walldoor2",
+"label": "ชนประตู แบบ 3",
+"src": "walldoor2.ogg",
+"file": "walldoor2.mp3"
+},
+{
+"no": 4,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 5,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 6,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 7,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 8,
+"id": "wallboard",
+"label": "ชนแผ่นกระดาน",
+"src": "wallboard.ogg",
+"file": "wallboard.mp3"
+}
+]
+},
+{
+"id": "bed",
+"title": "เตียงในห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 2,
+"id": "wallsofa",
+"label": "ชนโซฟา แบบ 1",
+"src": "wallsofa.ogg",
+"file": "wallsofa.mp3"
+},
+{
+"no": 3,
+"id": "wallcouch",
+"label": "ชนโซฟา แบบ 2",
+"src": "wallcouch.ogg",
+"file": "wallcouch.mp3"
+},
+{
+"no": 4,
+"id": "wallcloth",
+"label": "ชนผ้า แบบ 1",
+"src": "wallcloth.ogg",
+"file": "wallcloth.mp3"
+},
+{
+"no": 5,
+"id": "wallclothing",
+"label": "ชนผ้า แบบ 2",
+"src": "wallclothing.ogg",
+"file": "wallclothing.mp3"
+},
+{
+"no": 6,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 7,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 8,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 9,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+}
+]
+},
+{
+"id": "sofa",
+"title": "โซฟาในห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallsofa",
+"label": "ชนโซฟา แบบ 1",
+"src": "wallsofa.ogg",
+"file": "wallsofa.mp3"
+},
+{
+"no": 2,
+"id": "wallcouch",
+"label": "ชนโซฟา แบบ 2",
+"src": "wallcouch.ogg",
+"file": "wallcouch.mp3"
+},
+{
+"no": 3,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 4,
+"id": "wallcloth",
+"label": "ชนผ้า แบบ 1",
+"src": "wallcloth.ogg",
+"file": "wallcloth.mp3"
+},
+{
+"no": 5,
+"id": "wallclothing",
+"label": "ชนผ้า แบบ 2",
+"src": "wallclothing.ogg",
+"file": "wallclothing.mp3"
+}
+]
+},
+{
+"id": "kitchen",
+"title": "เคาน์เตอร์ครัวในห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcounter",
+"label": "ชนเคาน์เตอร์",
+"src": "wallcounter.ogg",
+"file": "wallcounter.mp3"
+},
+{
+"no": 2,
+"id": "walltable",
+"label": "ชนโต๊ะ",
+"src": "walltable.ogg",
+"file": "walltable.mp3"
+},
+{
+"no": 3,
+"id": "wallfurniture",
+"label": "ชนเฟอร์นิเจอร์",
+"src": "wallfurniture.ogg",
+"file": "wallfurniture.mp3"
+},
+{
+"no": 4,
+"id": "wallwood1",
+"label": "ชนไม้ แบบ 1",
+"src": "wallwood1.ogg",
+"file": "wallwood1.mp3"
+},
+{
+"no": 5,
+"id": "wallwood2",
+"label": "ชนไม้ แบบ 2",
+"src": "wallwood2.ogg",
+"file": "wallwood2.mp3"
+},
+{
+"no": 6,
+"id": "wallwood3",
+"label": "ชนไม้ แบบ 3",
+"src": "wallwood3.ogg",
+"file": "wallwood3.mp3"
+},
+{
+"no": 7,
+"id": "wallwood4",
+"label": "ชนไม้ แบบ 4",
+"src": "wallwood4.ogg",
+"file": "wallwood4.mp3"
+},
+{
+"no": 8,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 9,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+}
+]
+},
+{
+"id": "sink",
+"title": "อ่างล้างหน้าและชักโครกในห้องน้ำ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "walltile",
+"label": "ชนผนังกระเบื้อง",
+"src": "walltile.ogg",
+"file": "walltile.mp3"
+},
+{
+"no": 2,
+"id": "wallhard",
+"label": "ชนของแข็ง",
+"src": "wallhard.ogg",
+"file": "wallhard.mp3"
+},
+{
+"no": 3,
+"id": "wallstone",
+"label": "ชนหิน แบบ 1",
+"src": "wallstone.ogg",
+"file": "wallstone.mp3"
+},
+{
+"no": 4,
+"id": "wallstone1",
+"label": "ชนหิน แบบ 2",
+"src": "wallstone1.ogg",
+"file": "wallstone1.mp3"
+},
+{
+"no": 5,
+"id": "wallplastic",
+"label": "ชนพลาสติก",
+"src": "wallplastic.ogg",
+"file": "wallplastic.mp3"
+}
+]
+},
+{
+"id": "balcony_rail",
+"title": "ราวระเบียงห้องพัก",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+},
+{
+"no": 2,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 13,
+"id": "wallglass",
+"label": "ชนกระจก แบบ 1",
+"src": "wallglass.ogg",
+"file": "wallglass.mp3"
+},
+{
+"no": 14,
+"id": "wallglass1",
+"label": "ชนกระจก แบบ 2",
+"src": "wallglass1.ogg",
+"file": "wallglass1.mp3"
+},
+{
+"no": 15,
+"id": "wallglass2",
+"label": "ชนกระจก แบบ 3",
+"src": "wallglass2.ogg",
+"file": "wallglass2.mp3"
+},
+{
+"no": 16,
+"id": "wallglass3",
+"label": "ชนกระจก แบบ 4",
+"src": "wallglass3.ogg",
+"file": "wallglass3.mp3"
+},
+{
+"no": 17,
+"id": "wallglass4",
+"label": "ชนกระจก แบบ 5",
+"src": "wallglass4.ogg",
+"file": "wallglass4.mp3"
+},
+{
+"no": 18,
+"id": "wallglass5",
+"label": "ชนกระจก แบบ 6",
+"src": "wallglass5.ogg",
+"file": "wallglass5.mp3"
+},
+{
+"no": 19,
+"id": "wallglass6",
+"label": "ชนกระจก แบบ 7",
+"src": "wallglass6.ogg",
+"file": "wallglass6.mp3"
+},
+{
+"no": 20,
+"id": "wallglass7",
+"label": "ชนกระจก แบบ 8",
+"src": "wallglass7.ogg",
+"file": "wallglass7.mp3"
+},
+{
+"no": 21,
+"id": "wallfence",
+"label": "ชนรั้ว แบบ 1",
+"src": "wallfence.ogg",
+"file": "wallfence.mp3"
+},
+{
+"no": 22,
+"id": "wallfence1",
+"label": "ชนรั้ว แบบ 2",
+"src": "wallfence1.ogg",
+"file": "wallfence1.mp3"
+}
+]
+},
+{
+"id": "pool",
+"title": "ขอบสระว่ายน้ำชั้น 8 ตรงที่ยังลงสระไม่ได้",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallwater",
+"label": "ชนน้ำ",
+"src": "wallwater.ogg",
+"file": "wallwater.mp3"
+},
+{
+"no": 2,
+"id": "puddlestep1",
+"label": "เท้าแตะแอ่งน้ำ",
+"src": "puddlestep1.ogg",
+"file": "puddlestep1.mp3"
+},
+{
+"no": 3,
+"id": "shallowstep1",
+"label": "เท้าแตะน้ำตื้น",
+"src": "shallowstep1.ogg",
+"file": "shallowstep1.mp3"
+},
+{
+"no": 4,
+"id": "waterstep1",
+"label": "เท้าลุยน้ำ แบบ 1",
+"src": "waterstep1.ogg",
+"file": "waterstep1.mp3"
+},
+{
+"no": 5,
+"id": "water2step1",
+"label": "เท้าลุยน้ำ แบบ 2",
+"src": "water2step1.ogg",
+"file": "water2step1.mp3"
+},
+{
+"no": 6,
+"id": "water3step1",
+"label": "เท้าลุยน้ำ แบบ 3",
+"src": "water3step1.ogg",
+"file": "water3step1.mp3"
+},
+{
+"no": 7,
+"id": "walltile",
+"label": "ชนผนังกระเบื้อง",
+"src": "walltile.ogg",
+"file": "walltile.mp3"
+}
+]
+},
+{
+"id": "shower",
+"title": "ฝักบัวข้างสระว่ายน้ำ",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallpole",
+"label": "ชนเสา",
+"src": "wallpole.ogg",
+"file": "wallpole.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 12,
+"id": "wallrail",
+"label": "ชนราวเหล็ก",
+"src": "wallrail.ogg",
+"file": "wallrail.mp3"
+}
+]
+},
+{
+"id": "gym",
+"title": "เครื่องออกกำลังกายในห้องฟิตเนส",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 2,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 3,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 11,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 12,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+},
+{
+"no": 13,
+"id": "wallchain",
+"label": "ชนโซ่",
+"src": "wallchain.ogg",
+"file": "wallchain.mp3"
+},
+{
+"no": 14,
+"id": "wallbars",
+"label": "ชนลูกกรงเหล็ก",
+"src": "wallbars.ogg",
+"file": "wallbars.mp3"
+}
+]
+},
+{
+"id": "car_parked",
+"title": "รถยนต์ที่จอดอยู่ คือรถเช่าของเจ้า รถของผู้เล่นคนอื่น และรถที่จอดรอบนถนน",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "wallcar",
+"label": "ชนรถยนต์ แบบ 1",
+"src": "wallcar.ogg",
+"file": "wallcar.mp3"
+},
+{
+"no": 2,
+"id": "wallcar1",
+"label": "ชนรถยนต์ แบบ 2",
+"src": "wallcar1.ogg",
+"file": "wallcar1.mp3"
+},
+{
+"no": 3,
+"id": "fistshit_vehicle",
+"label": "มือกระทบตัวรถ",
+"src": "fistshit_vehicle.ogg",
+"file": "fistshit_vehicle.mp3"
+},
+{
+"no": 4,
+"id": "wallmetal",
+"label": "ชนโลหะ แบบ 1",
+"src": "wallmetal.ogg",
+"file": "wallmetal.mp3"
+},
+{
+"no": 5,
+"id": "wallmetal1",
+"label": "ชนโลหะ แบบ 2",
+"src": "wallmetal1.ogg",
+"file": "wallmetal1.mp3"
+},
+{
+"no": 6,
+"id": "wallmetal2",
+"label": "ชนโลหะ แบบ 3",
+"src": "wallmetal2.ogg",
+"file": "wallmetal2.mp3"
+},
+{
+"no": 7,
+"id": "wallmetal3",
+"label": "ชนโลหะ แบบ 4",
+"src": "wallmetal3.ogg",
+"file": "wallmetal3.mp3"
+},
+{
+"no": 8,
+"id": "wallmetal4",
+"label": "ชนโลหะ แบบ 5",
+"src": "wallmetal4.ogg",
+"file": "wallmetal4.mp3"
+},
+{
+"no": 9,
+"id": "wallmetal5",
+"label": "ชนโลหะ แบบ 6",
+"src": "wallmetal5.ogg",
+"file": "wallmetal5.mp3"
+},
+{
+"no": 10,
+"id": "wallmetal6",
+"label": "ชนโลหะ แบบ 7",
+"src": "wallmetal6.ogg",
+"file": "wallmetal6.mp3"
+},
+{
+"no": 11,
+"id": "wallmetal7",
+"label": "ชนโลหะ แบบ 8",
+"src": "wallmetal7.ogg",
+"file": "wallmetal7.mp3"
+},
+{
+"no": 12,
+"id": "wallmetal8",
+"label": "ชนโลหะ แบบ 9",
+"src": "wallmetal8.ogg",
+"file": "wallmetal8.mp3"
+},
+{
+"no": 13,
+"id": "wallmetal9",
+"label": "ชนโลหะ แบบ 10",
+"src": "wallmetal9.ogg",
+"file": "wallmetal9.mp3"
+},
+{
+"no": 14,
+"id": "wallbigmetal",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 1",
+"src": "wallbigmetal.ogg",
+"file": "wallbigmetal.mp3"
+},
+{
+"no": 15,
+"id": "wallbigmetal1",
+"label": "ชนโลหะชิ้นใหญ่ แบบ 2",
+"src": "wallbigmetal1.ogg",
+"file": "wallbigmetal1.mp3"
+}
+]
+},
+{
+"id": "car_moving",
+"title": "รถกำลังวิ่งผ่านตรงหน้า เกมไม่ให้ก้าวลงไป ไม่ได้ชนจริง",
+"options": [
+{
+"no": 0,
+"id": "cur_mwbump",
+"label": "เสียงเดิมที่ใช้อยู่ตอนนี้ (เสียงชนเดียวกันทุกอย่าง)",
+"src": "r_mwwall_1 + r_mwfence_1",
+"file": "cur_mwbump.mp3"
+},
+{
+"no": 1,
+"id": "vehicle_bmv_horn",
+"label": "แตรรถ",
+"src": "vehicle_bmv_horn.ogg",
+"file": "vehicle_bmv_horn.mp3"
+},
+{
+"no": 2,
+"id": "wallcar",
+"label": "ชนรถยนต์ แบบ 1",
+"src": "wallcar.ogg",
+"file": "wallcar.mp3"
+},
+{
+"no": 3,
+"id": "wallcar1",
+"label": "ชนรถยนต์ แบบ 2",
+"src": "wallcar1.ogg",
+"file": "wallcar1.mp3"
+}
+]
+}
+]
+}

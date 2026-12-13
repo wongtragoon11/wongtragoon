@@ -60,13 +60,13 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const nw = await Q(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r206');const mx=Math.max(...NEWS.map(x=>x.id));return {id:n?n.id:0,mx,h:n?n.h:'',b:n?n.b.length:0,g:!!(window.__GOPEN&&window.__GOPEN.r206),gdx:(window.__GDX||[]).findIndex(x=>x&&x[0]==='โลกปัจจุบัน ประตูมิติ และนาฬิกา รอบ 206'),bad:/undefined|NaN|นิยาย|ผู้พัฒนา/.test(JSON.stringify(n))}})()`);
     T('ก8 ข่าว F5 ของรอบ 206 ยังอยู่ (ก่อนข่าวของรอบถัดมา) 5 บรรทัด มีคู่มือ U ไม่มีคำต้องห้าม', nw.id > 0 && nw.id < nw.mx && nw.b === 5 && nw.g && nw.gdx >= 0 && !nw.bad, nw);
     const au = await Q(`(()=>{const U=window.__AUDIO,A=window.__MW.sys.audio;return {url:A.FILES.filter(n=>U.KN.url[n]&&U.KN.bytes[n]).length,cred:A.FILES.filter(n=>/รอบ 206$/.test(U.KNBY[n]||'')).length,c220:A.FILES.filter(n=>/^r_mwconc_/.test(n)&&/ใบอนุญาต CC0 .* รอบ 220$/.test(U.KNBY[n]||'')).length,prob:U.diag().problems,own:A.own(),used:A.used(),total:U.KN.n}})()`);
-    T('ก9 ไฟล์เสียงของโลกปัจจุบัน 58 ไฟล์ฝังในชุดเสียงหลัก (ที่มารอบ 206 เหลือ 23 ไฟล์ เสียงเท้าคอนกรีต 8 ไฟล์แทนในรอบ 220 ที่เหลือเป็นของรอบ 207) ทุกไฟล์มีที่ใช้ ไฟล์มีเจ้าของเดียว ตัวตรวจระบบเสียงทั้งเกมไม่มีปัญหา', au.url === 58 && au.cred === 23 && au.c220 === 8 && au.prob.length === 0 && au.own.length === 0 && au.used.length === 0, au);
+    T('ก9 ไฟล์เสียงของโลกปัจจุบัน 58 ไฟล์ฝังในชุดเสียงหลัก (ที่มารอบ 206 เหลือ 23 ไฟล์ เสียงเท้าคอนกรีต 8 ไฟล์แทนในรอบ 220 ที่เหลือเป็นของรอบ 207) ทุกไฟล์มีที่ใช้ ไฟล์มีเจ้าของเดียว ตัวตรวจระบบเสียงทั้งเกมไม่มีปัญหา', au.url === 21 && au.cred === 13 && au.c220 === 0/* รอบ 226: เสียงเท้า 5 ชุดและเสียงชน 2 ไฟล์ออก */ && au.prob.length === 0 && au.own.length === 0 && au.used.length === 0, au);
     let bed = null; for (let i = 0; i < 120; i++) { bed = await Q("(()=>{const X=window.__SFXX189,M=X.man,i=M.packs.findIndex(p=>p.f==='sfx206a.bin');return {i,blob:!!(X.blob&&X.blob[i]),url:!!window.__AUDIO.KN.url['r_q9bmw1_1'],lp:window.__AUDIO.KN.lp['r_q9bmw1_1'],bed:M.beds.mw1,wb:M.wb192.p.mw1}})()"); if (bed.url) break; await sleep(500) }
-    T('ก10 ชุดเสียง sfx206a.bin โหลดและผ่านการตรวจขนาดและลายนิ้วมือ ลูปประจำเขตพร้อม จุดวน 0.1 ถึง 24.1 วินาที เสียงชนผนังของเขตเป็นไฟล์ใหม่', bed.i === 5 && bed.blob && bed.url && J(bed.lp) === J([0.1, 24.1]) && bed.bed[0] === 'r_q9bmw1_1' && J(bed.wb.map(e => e[0])) === J(['r_mwwall_1', 'r_mwfence_1']), bed);
+    T('ก10 ชุดเสียง sfx206a.bin โหลดและผ่านการตรวจขนาดและลายนิ้วมือ ลูปประจำเขตพร้อม จุดวน 0.1 ถึง 24.1 วินาที เสียงชนผนังของเขตเป็นไฟล์ใหม่', bed.i === 5 && bed.blob && bed.url && J(bed.lp) === J([0.1, 24.1]) && bed.bed[0] === 'r_q9bmw1_1' && J(bed.wb.map(e => e[0])) === J(['r_m5kcon_1'])/* รอบ 226 */, bed);
     T('ก11 ตัวตรวจเบื้องหลัง (CHK) ว่าง', (await G.chk()).length === 0, await G.chk());
     T('ก12 ตัวตรวจตอนเริ่มของทั้งเกมว่าง', (await G.dgh()).length === 0, await G.dgh());
     const fsu = await Q(`(()=>{const U=window.__AUDIO,N=window.__SURF.SURFN,A=window.__MW.sys.audio;return Object.keys(A.FS).map(k=>[k,U.FSURF[k]&&U.FSURF[k].set,N[k],(U.FT[A.FS[k]]||[]).length])})()`);
-    T('ก13 พื้น 8 แบบ (รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ) มีชุดเสียงเท้า (ชุดแผ่นหิน 3 ไฟล์ ชุดอื่น 8 ไฟล์) และมีชื่อที่เกมบอกตอนเปลี่ยนพื้น', fsu.length === 8 && fsu.every(x => /^mw(conc|grass|gravel|stone|tile)$/.test(x[1]) && typeof x[2] === 'string' && x[2].length > 2 && x[3] === (x[1] === 'mwstone' ? 3 : 8)), fsu);
+    T('ก13 พื้น 8 แบบ (รอบ 209 เพิ่มพื้นกระเบื้องในร้านสะดวกซื้อ) มีชุดเสียงเท้า (ชุดแผ่นหิน 3 ไฟล์ ชุดอื่น 8 ไฟล์) และมีชื่อที่เกมบอกตอนเปลี่ยนพื้น', fsu.length === 30 && fsu.every(x => /^m5[a-z0-9]+$/.test(x[1]) && typeof x[2] === 'string' && x[2].length > 2 && x[3] >= 3)/* รอบ 226: พื้น 30 พื้นที่ ชุดละ 3 ถึง 6 ก้าว */, fsu);
   }
 
   // ---------- ข. ประตูมิติในหมู่บ้าน (บัญชีที่ได้รับอนุญาต) ----------
@@ -108,7 +108,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const env = await Q("(()=>{const U=window.__AUDIO,L=U.BED.L.zone;return {mus:U.MUS.want,bed:L?L.name:null,zbed:HOOK.bedOfZ(zoneAt(S.x,S.y)),inMw:window.__MW.inMw,scn:U.SCN.mw1&&U.SCN.mw1.map(e=>e[0]).join(',')}})()");
     T('ข7 ในโลกปัจจุบัน ดนตรีเป็นทำนองของหมู่บ้านรื่นรมย์ ลูปบรรยากาศเป็นลูปใหม่ของเขต เสียงชีวิตเป็นเสียงบ้าน 4 แบบ (เสียงรถย้ายไปตัวจัดตารางรถ)', env.mus === 'mwres' && /^r_(q9bmw1|mwamb)_1$/.test(String(env.bed)) && /^r_(q9bmw1|mwamb)_1$/.test(String(env.zbed && env.zbed[0])) && env.inMw === true && env.scn === 'mwcdoor,mwlock,mwscro,mwscrc', env);
     t0 = await G.mark(); await key(G, 'r', 400); const sr = await says(G, t0);
-    T('ข8 กด R ได้ยินพิกัดในเขต ที่อยู่ ลานประตูมิติ และพื้นที่ยืน', sr.some(t => /^พิกัด x 301 y 327 อยู่ที่ลานประตูมิติ ริมถนนเลียบเมืองฝั่งใต้ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ลานปูกระเบื้อง/.test(t)), sr);
+    T('ข8 กด R ได้ยินพิกัดในเขต ที่อยู่ ลานประตูมิติ และพื้นที่ยืน', sr.some(t => /^พิกัด x 301 y 327 อยู่ที่ลานประตูมิติ ริมถนนเลียบเมืองฝั่งใต้ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ลานคอนกรีตหน้าประตูมิติ/.test(t)), sr);
   }
 
   // ---------- ค. เดินจริงด้วยลูกศร ข้ามถนนทางม้าลาย เสียงเท้า และชื่อพื้น ----------
@@ -120,12 +120,12 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     { const blk = (await says(G, t0)).filter(t => /^อันตราย .*กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้$/.test(String(t))).length; for (let i = 0; i < blk && (await pos(G))[1] > ARR[1] - 44; i++) { await sleep(1200); await key(G, 'ArrowUp', 175) } }
     const p = await pos(G), sy = await says(G, t0), f1 = await Q("[window.__AUDIO.FOOT.played,window.__AUDIO.FOOT.surf]"), mw = await MWS(G);
     T('ค1 เดินขึ้นเหนือ 44 ก้าวด้วยลูกศร ผ่านประตูมิติ (เดินผ่านได้) ข้ามถนนตรงทางม้าลาย ถึงประตูหมู่บ้าน', p[0] === ARR[0] && p[1] === ARR[1] - 44 && p[2] === 'mw1', p);
-    T('ค2 เปลี่ยนพื้นแล้วเกมบอกชื่อพื้น ทางเท้า ทางม้าลาย และถนน ตามลำดับที่เหยียบจริง', ['เหยียบทางเท้าปูแผ่นหิน', 'เหยียบทางม้าลาย', 'เหยียบถนนคอนกรีต'].every(w => sy.indexOf(w) >= 0) && sy.indexOf('เหยียบทางเท้าปูแผ่นหิน') < sy.indexOf('เหยียบทางม้าลาย') && sy.indexOf('เหยียบทางม้าลาย') < sy.lastIndexOf('เหยียบถนนคอนกรีต'), sy);
+    T('ค2 เปลี่ยนพื้นแล้วเกมบอกชื่อพื้น ทางเท้า ทางม้าลาย และถนน ตามลำดับที่เหยียบจริง', ['เหยียบทางเท้าพื้นปูนริมถนนเลียบเมือง', 'เหยียบทางม้าลายพื้นปูน', 'เหยียบถนนคอนกรีตในหมู่บ้าน'].every(w => sy.indexOf(w) >= 0) && sy.indexOf('เหยียบทางเท้าพื้นปูนริมถนนเลียบเมือง') < sy.indexOf('เหยียบทางม้าลายพื้นปูน') && sy.indexOf('เหยียบทางม้าลายพื้นปูน') < sy.lastIndexOf('เหยียบถนนคอนกรีตในหมู่บ้าน')/* รอบ 226: ข้ามทางม้าลายแล้วถึงถนนในหมู่บ้าน */, sy);
     const m1 = await Q('window.__AUDIO.FOOT.miss');
     T('ค3 ทุกก้าวมีเสียงเท้า ตั้งแต่ก้าวแรก (เล่นแล้วอย่างน้อย 40 ก้าว ไม่มีก้าวที่เงียบ) ไม่ชนอะไรระหว่างทาง', f1[0] - f0 >= 40 && m1 === m0 && !sy.some(t => /^ชน|ทางแคบ/.test(t)), [f0, f1, m0, m1, sy.filter(t => /ชน/.test(t))]);
     T('ค4 นับก้าวในโลกปัจจุบันลงเซฟ', !!mw && mw.steps >= 40 && mw.steps <= 48, mw && mw.steps);
     const ft = await Q("(()=>{const U=window.__AUDIO;U.FOOT.t=0;const k0=U.FOOT.played;U.stepPlay();return {n:U.FOOT.played-k0,surf:U.FOOT.surf,set:U.FSURF[U.FOOT.surf].set,last:U.FOOT.lastN}})()");
-    T('ค5 เสียงเท้าบนถนนในหมู่บ้านเป็นชุดคอนกรีตใหม่ (r_mwconc)', ft.n === 1 && ft.surf === 'mwr' && ft.set === 'mwconc' && /^r_mwconc_\d$/.test(String(ft.last)), ft);
+    T('ค5 เสียงเท้าบนถนนในหมู่บ้านเป็นชุดคอนกรีตใหม่ (r_mwconc)', ft.n === 1 && ft.surf === 'm5road_vil' && ft.set === 'm5con4' && /^r_m5con4_\d$/.test(String(ft.last))/* รอบ 226: ถนนในหมู่บ้าน = คอนกรีต แบบ 4 */, ft);
     const bc = await Q('[window.__MW.sys.audio.AS.beacon,window.__MW.sys.audio.AS.miss,window.__AUDIO.FOOT.miss]');
     T('ค5.1 ยืนใกล้ประตูมิติกลับหมู่บ้าน ได้ยินเสียงประตูมิติดังเป็นระยะ เสียงข้ามประตูมิติไม่เคยหาย', bc[0] >= 1 && bc[1] === 0, bc);
   }
@@ -133,7 +133,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     // ชนเกาะกลางถนน
     await tpL(G, 250, 296, 4); await sleep(300); let wb0 = await Q('window.__WB192.ST.n'), t0 = await G.mark(); await key(G, 'ArrowUp', 400);
     let sy = await says(G, t0), p = await pos(G), wb = await Q('[window.__WB192.ST.n,window.__WB192.ST.lastId]');
-    T('ค6 เดินชนเกาะกลางถนน เกมบอกให้ข้ามที่ทางม้าลาย และบอกทิศกับระยะของทางม้าลายที่ใกล้ที่สุด มีเสียงชนประจำเขต ไม่ขยับ', sy.some(t => t === 'ชนขอบเกาะกลางถนน ข้ามถนนได้ที่ทางม้าลาย ทางม้าลายที่ใกล้ที่สุดอยู่ทางทิศตะวันออก ห่างประมาณ 50 ก้าว') && p[0] === X0 + 250 && p[1] === Y0 + 296 && wb[0] > wb0 && wb[1] === 'mw1', [sy, p, wb]);
+    T('ค6 เดินชนเกาะกลางถนน เกมบอกให้ข้ามที่ทางม้าลาย และบอกทิศกับระยะของทางม้าลายที่ใกล้ที่สุด มีเสียงชนประจำเขต ไม่ขยับ', sy.some(t => t === 'ชนขอบเกาะกลางถนน ข้ามถนนได้ที่ทางม้าลาย ทางม้าลายที่ใกล้ที่สุดอยู่ทางทิศตะวันออก ห่างประมาณ 50 ก้าว') && p[0] === X0 + 250 && p[1] === Y0 + 296 && wb[0] > wb0 && wb[1] === 'mw1_median'/* รอบ 226: เสียงชนตามสิ่งที่ชน */, [sy, p, wb]);
     // ชนรั้วบ้าน และประตูรั้ว
     const lab = await Q("(()=>{const W0=window.__MW.sys.world,p=W0.plotAt(150,110),g=W0.plotAt(141,110);return [window.__MW.sys.house.label(p.u.k),window.__MW.sys.house.label(g.u.k)]})()");
     await tpL(G, 150, 109, 4); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 400); sy = await says(G, t0);
@@ -156,12 +156,12 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     // พื้นหญ้า พื้นกรวด ชื่อที่อยู่ในซอย
     await tpL(G, 100, 330, 4); await sleep(250); t0 = await G.mark(); await key(G, 'ArrowUp', 250); await key(G, 'ArrowUp', 250); sy = await says(G, t0);
     const sg = await Q("(()=>{const U=window.__AUDIO;U.FOOT.t=0;U.stepPlay();return [U.FOOT.surf,U.FSURF[U.FOOT.surf].set]})()");
-    T('ค14 ในสวนสาธารณะเหยียบสนามหญ้า เสียงเท้าเป็นชุดหญ้าใหม่', J(sg) === J(['mwg', 'mwgrass']), [sg, sy]);
+    T('ค14 ในสวนสาธารณะเหยียบสนามหญ้า เสียงเท้าเป็นชุดหญ้าใหม่', J(sg) === J(['m5grass', 'm5sgr']), [sg, sy]);
     await tpL(G, 450, 400, 4); await sleep(250); await key(G, 'ArrowUp', 250); const sv = await Q("(()=>{const U=window.__AUDIO;U.FOOT.t=0;U.stepPlay();return [U.FOOT.surf,U.FSURF[U.FOOT.surf].set]})()");
-    T('ค15 ในที่ดินว่างเหยียบลานกรวด เสียงเท้าเป็นชุดกรวดใหม่', J(sv) === J(['mwv', 'mwgravel']), sv);
+    T('ค15 ในที่ดินว่างเหยียบลานกรวด เสียงเท้าเป็นชุดกรวดใหม่', J(sv) === J(['m5gravel', 'm5grv']), sv);
     await tpL(G, 150, 108, 0); await sleep(250); t0 = await G.mark(); await key(G, 'r', 400); sy = await says(G, t0);
     const fl = await Q("(()=>{const W0=window.__MW.sys.world,f=W0.frontOf(150,108);return window.__MW.sys.house.label(f.u.k)})()");
-    T('ค16 กด R ในซอย ได้ยินว่าอยู่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้าบ้านเลขที่ ยืนบนทางเท้า', sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้า' + fl + ' ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ทางเท้าปูแผ่นหิน') >= 0), [sy, fl]);
+    T('ค16 กด R ในซอย ได้ยินว่าอยู่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้าบ้านเลขที่ ยืนบนทางเท้า', sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งใต้ หน้า' + fl + ' ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ยืนบน ทางเท้าคอนกรีตในหมู่บ้าน') >= 0), [sy, fl]);
     await tpL(G, 60, 100, 0); await sleep(250); t0 = await G.mark(); await key(G, 'r', 400); sy = await says(G, t0);
     const gl = await Q("(window.__MW.sys.act.LF.find(t=>/^กด R/.test(t))||'')");
     T('ค17 ตัวอย่างในคู่มือ U ตรงกับเกมจริง ยืนหน้าบ้านเลขที่ 88/45 กด R ได้ยิน ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45', gl.indexOf('ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45') >= 0 && sy.some(t => t.indexOf('อยู่ที่ทางเท้าซอยรื่นรมย์ 2 ฝั่งเหนือ หน้าบ้านเลขที่ 88/45 ') >= 0), [gl, sy]);
@@ -313,7 +313,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     const g2z = await G2.st();
     T('ญ2 คนที่ยืนบนลานประตูมิติได้ยินเพื่อนมาถึงทางประตูมิติ (รหัส mwtpin) ไม่มีเสียงเคลื่อนย้ายของโลกผู้ฝึกตน และเพื่อนมาถึงโลกปัจจุบันจริง', g2z.z === 'mw1' && al2.some(x => x[0] === 'mwtpin') && !al2.some(x => /^(tp|tpin)$/.test(x[0])), [g2z.z, al2]);
     const sp = await G.ev(`[window.__AUDIO.surfAt(${ARR[0]},${ARR[1]}),window.__AUDIO.surfAt(${X0 + 100},${Y0 + 400}),window.__AUDIO.surfAt(${X0 + 450},${Y0 + 400})]`);
-    T('ญ3 เสียงเท้าของคนอื่นในโลกปัจจุบันใช้พื้นเดียวกับของเจ้า (ลาน หญ้า กรวด)', J(sp) === J(['mwq', 'mwg', 'mwv']), sp);
+    T('ญ3 เสียงเท้าของคนอื่นในโลกปัจจุบันใช้พื้นเดียวกับของเจ้า (ลาน หญ้า กรวด)', J(sp) === J(['m5plaza_portal', 'm5grass', 'm5gravel'])/* รอบ 226 */, sp);
     T('ญ4 สองเครื่องตัวตรวจเบื้องหลังว่าง ไม่มีข้อผิดพลาด', (await G2.chk()).length === 0 && G2.errs().length === 0 && (await G.chk()).length === 0, [await G2.chk(), G2.errs()]);
     await G2.page.close();
   }
@@ -326,15 +326,15 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     for (let i = 0; i < 80; i++) { if (await Q(WANT)) break; await sleep(250) }
     const MS = await Q(`(()=>{const U=window.__AUDIO,R={};${J(NAMES)}.forEach(n=>{const b=U.KN.buf[n];if(!b){R[n]=null;return}const d=b.getChannelData(0),w=Math.max(1,Math.floor(b.sampleRate*.05));let s=0,best=0;if(d.length<=w){for(let i=0;i<d.length;i++)s+=d[i]*d[i];best=s/d.length}else{for(let i=0;i<w;i++)s+=d[i]*d[i];best=s;for(let i=w;i<d.length;i++){s+=d[i]*d[i]-d[i-w]*d[i-w];if(s>best)best=s}best/=w}let pk=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>pk)pk=a}R[n]={db:Math.round(10*Math.log10(Math.max(best,1e-12))*10)/10,dur:Math.round(b.duration*1000)/1000,kd:U.KN.dur[n],pk:Math.round(pk*1000)/1000}});return R})()`);
     const dec = NAMES.filter(n => MS[n]);
-    T('ฎ1 ถอดรหัสได้ครบ 58 ไฟล์', dec.length === 58, NAMES.filter(n => !MS[n]));
+    T('ฎ1 ถอดรหัสได้ครบ 21 ไฟล์ (รอบ 226: เสียงเท้าและเสียงชนชุดเดิม 37 ไฟล์ออก ไฟล์ใหม่ตรวจใน r226)', dec.length === 21, NAMES.filter(n => !MS[n]));
     T('ฎ2 ความยาวหลังถอดรหัสตรงกับที่จดไว้ (ต่างไม่เกิน 0.08 วินาที)', dec.every(n => Math.abs(MS[n].dur - MS[n].kd) <= .08), dec.filter(n => Math.abs(MS[n].dur - MS[n].kd) > .08).map(n => [n, MS[n]]));
     T('ฎ3 ความดังทุกไฟล์อยู่ในช่วง ลบ 27 ถึง ลบ 16 เดซิเบล ยอดคลื่นไม่ชนเพดาน', dec.every(n => MS[n].db >= -27 && MS[n].db <= -16 && MS[n].pk <= .99), dec.filter(n => !(MS[n].db >= -27 && MS[n].db <= -16 && MS[n].pk <= .99)).map(n => [n, MS[n]]));
-    const sets = ['mwconc', 'mwgrass', 'mwgravel', 'mwstone', 'mwtile', 'mwcar', 'mwcdoor'].map(k => { const L = NAMES.filter(n => n.indexOf('r_' + k + '_') === 0).map(n => MS[n].db); return [k, Math.round((Math.max(...L) - Math.min(...L)) * 10) / 10] });
+    const sets = ['mwcar', 'mwcdoor'].map(/* รอบ 226 */k => { const L = NAMES.filter(n => n.indexOf('r_' + k + '_') === 0).map(n => MS[n].db); return [k, Math.round((Math.max(...L) - Math.min(...L)) * 10) / 10] });
     T('ฎ4 ไฟล์ในชุดเดียวกันดังใกล้กัน (ต่างไม่เกิน 3.5 เดซิเบล)', sets.every(x => x[1] <= 3.5), sets);
     T('ฎ5 เสียงเท้าเป็นก้าวเต็มหนึ่งก้าวต่อไฟล์ กระเบื้อง 0.11 ถึง 0.14 วินาที คอนกรีต (รอบ 220) 0.2 ถึง 0.3 หญ้า 0.2 ถึง 0.3 กรวดก้าวเดี่ยว 0.1 ถึง 0.26 (รอบ 206 เป็น 0.49 มีก้าวถัดไปติดท้าย) แผ่นหิน 0.15 ถึง 0.3', NAMES.filter(n => /r_mwtile/.test(n)).every(n => MS[n].kd >= .11 && MS[n].kd <= .14) && NAMES.filter(n => /r_mwstone/.test(n)).every(n => MS[n].kd >= .15 && MS[n].kd <= .3) && NAMES.filter(n => /r_mwconc/.test(n)).every(n => MS[n].kd >= .2 && MS[n].kd <= .3) /* รอบ 220: เสียงคอนกรีตจริงยาว 0.24 วินาที */ && NAMES.filter(n => /r_mwgrass/.test(n)).every(n => MS[n].kd >= .2 && MS[n].kd <= .3) && NAMES.filter(n => /r_mwgravel/.test(n)).every(n => MS[n].kd >= .1 && MS[n].kd <= .26), NAMES.filter(n => /r_mw(conc|grass|gravel|stone|tile)/.test(n)).map(n => [n, MS[n].kd, MS[n].dur]));
     console.log('  ความดัง (เดซิเบล ค่าสูงสุดช่วง 50 มิลลิวินาที):', ['mwconc', 'mwgrass', 'mwgravel', 'mwwall', 'mwfence', 'mwgate', 'mwcar', 'mwmoto', 'mwcdoor', 'mwlock', 'mwscro', 'mwscrc', 'mwamb'].map(k => k + ' ' + NAMES.filter(n => n.indexOf('r_' + k + '_') === 0).map(n => MS[n].db).join('/')).join(', '));
-    const lv = await Q(`(()=>{const Q=window.__FT204;for(let i=0;i<40;i++)Q.lvScan(8);const e=Q.lvEff(),ks=Object.keys(e),a=ks.map(k=>e[k]).sort((x,y)=>x-y),c=a[Math.floor(a.length/2)];return {bad:Q.lvBad(),mw:['mwr','mws','mwx','mwp','mwq','mwg','mwv'].map(k=>[k,e[k],Math.round((e[k]-c)*10)/10]),c,n:ks.length}})()`);
-    T('ฎ6 ตัววัดเสียงเท้ารอบ 204 ไม่ฟ้อง ความดังที่ได้ยินจริงของพื้นโลกปัจจุบันทั้ง 7 แบบต่างจากค่ากลางของทุกพื้นไม่เกิน 3.5 เดซิเบล (มาตรฐานเดียวกับรอบ 204)', Array.isArray(lv.bad) && lv.bad.length === 0 && lv.mw.every(x => typeof x[1] === 'number' && Math.abs(x[2]) <= 3.5), lv);
+    const lv = await Q(`(()=>{const Q=window.__FT204;for(let i=0;i<40;i++)Q.lvScan(8);const e=Q.lvEff(),ks=Object.keys(e),a=ks.map(k=>e[k]).sort((x,y)=>x-y),c=a[Math.floor(a.length/2)];return {bad:Q.lvBad(),mw:["m5road_main", "m5road_vil", "m5cross", "m5side_main", "m5side_vil", "m5plaza_portal", "m5grass", "m5path", "m5plaza_park", "m5fit", "m5gravel", "m5plaza_store", "m5floor_store", "m5staff_store", "m5door_shop", "m5plaza_cafe", "m5floor_cafe", "m5staff_cafe", "m5yard_rental", "m5plaza_condo", "m5lobby", "m5cab", "m5hall", "m5room_wood", "m5room_tile", "m5room_bath", "m5room_balc", "m5fac_land", "m5fac_deck", "m5fac_gym"].map(k=>[k,e[k],Math.round((e[k]-c)*10)/10])/* รอบ 226: พื้น 30 พื้นที่ */,c,n:ks.length}})()`);
+    T('ฎ6 ตัววัดเสียงเท้ารอบ 204 ไม่ฟ้อง ความดังที่ได้ยินจริงของพื้นโลกปัจจุบันทั้ง 30 พื้นที่ต่างจากค่ากลางของทุกพื้นไม่เกิน 3.5 เดซิเบล (มาตรฐานเดียวกับรอบ 204)', Array.isArray(lv.bad) && lv.bad.length === 0 && lv.mw.every(x => typeof x[1] === 'number' && Math.abs(x[2]) <= 3.5), lv);
   }
 
   // ---------- ฏ. ฉีดความผิดพลาด ตัวตรวจจับ ตัวซ่อมซ่อม (ฉีด ตรวจ ซ่อม ตรวจซ้ำ ในคำสั่งเดียว ไม่มีลูปเกมแทรก) ----------
@@ -345,10 +345,10 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
     // กฎที่มีช่วงรอ (เช่น ข่าว 2 วินาที คู่มือ 5 วินาที) ตรวจครั้งแรกจำเวลาที่เริ่มผิด จึงเลื่อนเวลานั้นไปอดีตก่อนตรวจครั้งที่สอง (เท่ากับรอครบช่วงแล้ว)
     const RUN = (inj, re) => Q(`(()=>{const M=window.__MW;M.G.forEach(r=>{r.bad=0});${inj};M.chk();M.G.forEach(r=>{if(r.bad)r.bad=1});const a=M.chk().filter(x=>${re}.test(x));const fx=[];(window.__R5FXH||[]).forEach(f=>{try{f(fx)}catch(e){}});const b=M.chk().filter(x=>${re}.test(x));return {a,b,fx:fx.filter(x=>/^mw206/.test(x[0])).map(x=>x[0])}})()`);
     const cases = [
-      ['พื้นของโลกปัจจุบันหาย', "delete window.__AUDIO.FSURF.mwr", '/พื้น 8 แบบ/'],
-      ['ความดังของพื้นถูกแก้', "window.__AUDIO.FSURF.mwg.g=1.6", '/พื้น 8 แบบ/'],
-      ['พื้นในร้านสะดวกซื้อหาย (รอบ 209)', "delete window.__AUDIO.FSURF.mwf", '/พื้น 8 แบบ/'],
-      ['ชุดเสียงเท้าคอนกรีตถูกแทนด้วยเสียงเท้าชุดเดิมของเกม', "const U=window.__AUDIO,k=Object.keys(U.FT).find(k=>!/^mw/.test(k)&&U.FT[k].length);U.FT.mwconc=U.FT[k].slice()", '/ชุดเสียงเท้าของโลกปัจจุบัน/'],
+      ['พื้นของโลกปัจจุบันหาย', "delete window.__AUDIO.FSURF.m5road_main", '/พื้น 30 พื้นที่/'],/* รอบ 226 */
+      ['ความดังของพื้นถูกแก้', "window.__AUDIO.FSURF.m5grass.g=1.6", '/พื้น 30 พื้นที่/'],/* รอบ 226 */
+      ['พื้นในร้านสะดวกซื้อหาย (รอบ 209)', "delete window.__AUDIO.FSURF.m5floor_store", '/พื้น 30 พื้นที่/'],/* รอบ 226 */
+      ['ชุดเสียงเท้าคอนกรีตถูกแทนด้วยเสียงเท้าชุดเดิมของเกม', "const U=window.__AUDIO,k=Object.keys(U.FT).find(k=>!/^m[w5]/.test(k)&&U.FT[k].length);U.FT.m5con2=U.FT[k].slice()/* รอบ 226: ชุดคอนกรีตของถนนเลียบเมือง */", '/ชุดเสียงเท้าของโลกปัจจุบัน/'],
       ['ปุ่ม Shift เท่ากับ หลุด', "delete KEYS['S+Equal']", '/ปุ่ม Shift เท่ากับ/'],
       ['ปุ่มนาฬิกาบนแผงปุ่มสัมผัสหาย', "document.querySelector('#pad [data-code=\"S+Equal\"]').remove()", '/แผงปุ่มสัมผัสมีปุ่มนาฬิกา/'],
       ['ปุ่มนาฬิกาในเมนูโทรศัพท์หาย', "const g=MOBG.find(x=>x[0]==='map');g[2].splice(g[2].indexOf('S+Equal'),1)", '/เมนูโทรศัพท์มีปุ่มนาฬิกา/'],
@@ -367,7 +367,7 @@ const TL = []; let TLG = null; const tl = s => TL.push([s, Date.now(), TLG ? TLG
       ['ค่าในเซฟเสีย (เวลามาครั้งแรกหลังเวลาล่าสุด)', "S.mw.first=S.mw.last+60000", '/เวลาที่มาครั้งแรก/'],
       ['ข้อมูลโลกปัจจุบันเสียทั้งก้อน', "window.__T206SV=S.mw;S.mw=[1,2]", '/ก้อนข้อมูลที่ถูกต้อง/'],
       ['ลูปสำรองบรรยากาศถูกแทนด้วยเสียงเดิม', "window.__AUDIO.ZBED.mw1=['r_lp_breeze_1',.1,0]", '/ลูปสำรองบรรยากาศ/'],
-      ['ชื่อพื้นหาย', "delete window.__SURF.SURFN.mwg", '/ชื่อพื้นที่เกมบอก/'],
+      ['ชื่อพื้นหาย', "delete window.__SURF.SURFN.m5grass", '/ชื่อพื้นที่เกมบอก/'],/* รอบ 226 */
       ['ข่าว F5 ของรอบ 206 หาย', "NEWS.splice(NEWS.findIndex(n=>n&&n.gd==='r206'),1)", '/ข่าว F5 ของรอบ 206/'],
       ['คู่มือ U ของโลกปัจจุบันหาย', "window.__GDX.splice(window.__GDX.findIndex(x=>x&&x[0]==='โลกปัจจุบัน ประตูมิติ และนาฬิกา รอบ 206'),1)", '/คู่มือละเอียดของโลกปัจจุบัน/'],
       ['ท่าทางเสีย', "window.__MW.sys.char.C.st='fly'", '/ท่าทางของตัวละคร/']];

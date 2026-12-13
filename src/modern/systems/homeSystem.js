@@ -49,13 +49,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fx=(k,dl,gn)=>{try{const A9=AUS();H.fx++;return !!(A9&&A9.fx(k,dl,gn))}catch(e){return false}};
  const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
  const one=(n,gn)=>{try{const A9=AUS();H.fx++;return !!(A9&&A9.play(n,{g:gn||.75,bus:'sfx',att:.005,rel:.08}))}catch(e){return false}};
- const foot=f=>{try{const U=AU(),A9=AUS();if(!A9)return;let n='r_mwtile_'+(1+Math.floor(Math.random()*8));if(f==='wood'&&U&&U.FT&&Array.isArray(U.FT.wood)&&U.FT.wood.length)n=U.FT.wood[Math.floor(Math.random()*U.FT.wood.length)];A9.play(n,{g:.55,bus:'sfx',att:.004,rel:.05})}catch(e){}};
+ const foot=f=>{try{const A9=AUS();if(A9&&A9.stepNow)A9.stepNow(.55)}catch(e){}};/* รอบ 226: ก้าวในฉากคอนโด (เข้าออกล็อบบี้ ลิฟต์ ห้องพัก) ใช้ชุดเสียงเท้าของพื้นที่ยืนอยู่ตามที่ผู้บงการเลือก */
  const GL=()=>{try{return AUS().GRP9}catch(e){return null}};
  const loopOn=k=>{try{if(typeof HOOK.bedSet!=='function')return;const G9=GL(),q=G9&&G9[k];if(!q)return;const U=AU();HOOK.bedSet('mwhx','r_'+k+'_1',q[2]*(U&&U.med?U.med():1),0,20000,1,.4);H.lx=k}catch(e){bad('ลูปเสียงของใช้',e)}};
  const loopOff=()=>{if(!H.lx)return;H.lx='';try{if(typeof HOOK.bedSet==='function')HOOK.bedSet('mwhx',null,0)}catch(e){}};
  const MINE=['mwfscan','mwlatch','mwkey','mwdopn','mwdcls','mwlfto','mwlftc','mwding','mwvent','mwmbox','mwshwr','mwtap','mwflush','mwfill','mwclick','mwlton','mwltof','mwbed','mwrise','mwsofa','mwtvon','mwtvof','mwbalo','mwbalc','mwpool','mwswim','mwfrdg','mwmwo','mwmwc','mwmwh'];
  const prep=()=>{try{const U=AU(),G9=GL();if(!U||!U.knWant||!G9)return 0;const L=[];MINE.forEach(k=>{const q=G9[k];if(q)for(let i=1;i<=q[0];i++)L.push('r_'+k+'_'+i)});
-   ['r_mwac_1','r_mwmicro_1','r_mwpour_1','r_mwbox_1','r_mwput_1','r_mwput_2','r_mwpickb_1','r_mwrcpt_1'].forEach(n=>L.push(n));for(let i=1;i<=8;i++)L.push('r_mwtile_'+i);if(U.FT&&Array.isArray(U.FT.wood))U.FT.wood.forEach(n=>L.push(n));
+   ['r_mwac_1','r_mwmicro_1','r_mwpour_1','r_mwbox_1','r_mwput_1','r_mwput_2','r_mwpickb_1','r_mwrcpt_1'].forEach(n=>L.push(n));try{const A9=AUS();if(A9&&A9.FS&&U.FT)['m5plaza_condo','m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].forEach(k=>(U.FT[A9.FS[k]]||[]).forEach(n=>{if(!L.includes(n))L.push(n)}))}catch(x){}/* รอบ 226: ชุดเสียงเท้าของทุกพื้นที่ในคอนโด */
    U.knWant(L,1);return L.length}catch(e){bad('เตรียมเสียงคอนโด',e);return 0}};
  /* ---------- ลำดับเหตุการณ์ (ทุกตัวจับเวลาผูกกับเลขลำดับ ออกจากอาคารหรือหยุดแล้วลำดับเก่าหยุดทันที) ---------- */
  const run=(label,steps,done)=>{try{walk=false}catch(e){}const tok=++H.tok;clearTimeout(H.tm);H.busy=label||'';H.bt=Date.now();H.seq++;let i=0;
@@ -306,7 +306,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const put=()=>MW.npcPut(HND,DO)+obPut();
  const sndOk=()=>{const G9=GL();return !!G9&&MINE.every(k=>G9[k]&&G9[k][0]>0&&typeof G9[k][1]==='string')};
  const ptOk=()=>{try{const W0=MW.sys.world;return !!W0&&W0.PT.some(p=>p.npc==='mwcondo'&&p.x===W0.X0+DOORL[0]&&p.y===W0.Y0+DOORL[1])}catch(e){return false}};
- const surfOk=()=>{try{const U=AU();return !!U&&!!U.FSURF&&!!U.FSURF.mwc&&U.FSURF.mwc.set==='mwtile'&&!!U.FSURF.mww&&U.FSURF.mww.set==='wood'&&!!U.FT&&Array.isArray(U.FT.wood)&&U.FT.wood.length>0}catch(e){return false}};
+ const surfOk=()=>{try{const A=AUS();return !!A&&typeof A.fsurfOk==='function'&&A.fsurfOk()&&['m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].every(k=>!!A.FS[k])}catch(e){return false}};/* รอบ 226: พื้นในคอนโดแยก 10 พื้นที่ ชุดเสียงเท้าตามที่ผู้บงการเลือก ตรวจผ่านระบบเสียง */
  let tT=0;
  MW.reg('home',{H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,walkTo,tp,call,ride,liftMenu,
   inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,outMenu,key,rose,standUp,stop,run,
@@ -324,7 +324,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('hm_room','อยู่ในห้องได้เฉพาะห้องชนิดที่เช่า',()=>!H.in||!isRoom()||g('hmT')===(H.z==='r2'?2:1),()=>{kickOut()});
  R('hm_ob','ของในคอนโดอยู่ครบ ชื่อและตำแหน่งถูก กด Enter ได้',()=>obOk(),()=>{put()},{g:2500});
  R('hm_grid','ผังข้างในคอนโดถูกต้อง ของครบทุกชิ้น',()=>{const W0=WD();return !!W0&&W0.czCheck().length===0&&OB.length===W0.CZ.reduce((a,z)=>a+z.ob.length,0)},null,{s:1});
- R('hm_surf','พื้นกระเบื้องและพื้นไม้ในคอนโดมีชุดเสียงเท้า',()=>surfOk(),()=>{try{AUS().fsNew()}catch(e){}},{g:5000});
+ R('hm_surf','พื้นทุกพื้นที่ในคอนโดมีชุดเสียงเท้าตามที่ผู้บงการเลือก (รอบ 226)',()=>surfOk(),()=>{try{AUS().fsFix()}catch(e){}},{g:5000});
  R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||(H.in&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
  R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&isRoom())},()=>{try{LF().L.sit=null}catch(e){}});
  R('hm_busy','ลำดับเหตุการณ์ในคอนโดไม่ค้าง',()=>!H.busy||Date.now()-H.bt<420000,()=>{stop(0)});

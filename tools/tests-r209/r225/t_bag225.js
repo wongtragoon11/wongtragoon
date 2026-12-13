@@ -114,7 +114,7 @@ const { boot, key, hear, pick, playMode, g, setv, tx, rules, chk, badSay, sleep,
   await A.ev("(delete S.bg225,1)"); await key(A, 'i', 500); m = await st(); c = await chk(A); await playMode(A);
   T('จ3 เซฟเก่าที่ไม่มีช่อง bg225 เปิดกระเป๋าได้ ไม่มีข้อผิดพลาด', m.bag === 1 && !c.some(t => /กระเป๋า/.test(t)), { m, c });
   // ---------- ฉ ข่าว คู่มือ ตัวตรวจทั้งระบบ ----------
-  const nw = await A.ev("(()=>{const n=NEWS.find(x=>x&&x.gd==='r225');return {ok:!!n,top:!!n&&!NEWS.some(x=>x&&x!==n&&x.id>=n.id),b:n?n.b.length:0,g:typeof (window.__GOPEN||{}).r225==='function'}})()");
+  const nw = await A.ev("(()=>{const n=NEWS.find(x=>x&&x.gd==='r225');return {ok:!!n,top:!!n&&!NEWS.some(x=>x&&x!==n&&x.id>=n.id&&!/^r2(2[6-9]|[3-9]\d)/.test(String(x.gd||''))),/* รอบ 226: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */b:n?n.b.length:0,g:typeof (window.__GOPEN||{}).r225==='function'}})()");
   T('ฉ1 ข่าว F5 รอบ 225 มี 9 บรรทัด อยู่บนสุด มีคู่มือละเอียด', nw.ok && nw.top && nw.b === 9 && nw.g, nw);
   const dg = await A.dgh(); c = await chk(A); const er = A.errs(/BG ขั้น \d+: ยังไม่ได้วิชา/);/* ตั้งขั้นพลัง 25 ตรงๆ เพื่อเข้าดาวเหรินเจียน (แบบชุดไล่กดปุ่ม) ตัวเฝ้าวิชาตามขั้นจึงบอกว่ายังไม่ได้วิชา ไม่เกี่ยวกับกระเป๋า */
   T('ฉ2 ตัวตรวจตอนเริ่มและตัวตรวจทุก 4 วินาทีว่าง ไม่มีข้อผิดพลาดในคอนโซล', dg.length === 0 && c.length === 0 && er.length === 0, { dg, c, er: er.slice(0, 5) });

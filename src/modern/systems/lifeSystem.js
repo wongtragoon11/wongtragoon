@@ -149,7 +149,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    try{mpA('mwfit')}catch(e){}MW.tell('เริ่ม'+x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที อยู่กับที่จนครบ ถ้าเดินออกไปเท่ากับหยุดกลางคัน');return true}catch(e){L.err++;MW.er('life','เริ่มออกกำลังกาย',e);return false}};
  const exTick=now=>{const e=L.ex;if(!e)return;const x=EX.find(q=>q.id===e.id);if(!x||!MW.inMw){L.ex=null;return}
   if(S.x!==e.x||S.y!==e.y){L.ex=null;MW.tell('เจ้าเดินออกมากลางคัน '+x.n+' ชุดนี้ไม่นับ');return}
-  if(e.i<x.rep&&now>=e.next){e.i++;e.next+=e.gap;try{const A9=AUS();if(A9){if(x.snd==='step')A9.play('r_mwtile_'+(1+Math.floor(Math.random()*8)),{g:.6,bus:'sfx',att:.004,rel:.05});else if(e.i%2===1)A9.fx(x.snd,0,.6)}}catch(er){}
+  if(e.i<x.rep&&now>=e.next){e.i++;e.next+=e.gap;try{const A9=AUS();if(A9){if(x.snd==='step')A9.stepNow(.6)/* รอบ 226: ก้าวตามพื้นที่ยืนอยู่ */;else if(e.i%2===1)A9.fx(x.snd,0,.6)}}catch(er){}
    if(e.i%6===0){try{mpA('mwfit')}catch(er){}}}
   if(now<e.end)return;L.ex=null;L.exDone++;let g=0;try{const ST=STM();ST.set('exn',Math.min(1e6,(get('exn')||0)+1));g=gain(x.g);add(x.c);const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(er){L.err++;MW.er('life','จบชุดออกกำลังกาย',er)}
   MW.tell(x.done+' '+gainTxt(g)+' '+statusLine())};
