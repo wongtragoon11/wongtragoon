@@ -39,7 +39,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic';
   T('ง1 กดลูกศรขึ้นค้าง 25 วินาทีบนถนนเลียบเมืองช่วงเร่งด่วน รถของเจ้าวิ่งตามรถคันหน้าไปได้ไกลกว่า 150 เมตร เบรกฉุกเฉินจนหยุดไม่เกิน 2 ครั้ง (เดิมหยุดทุกครั้งที่ตามรถ)', c.x - g0.x > 150 && aeb <= 2, { d: c.x - g0.x, aeb, y: y.slice(-6) });
   await key(A, 'ArrowDown', 200); await wait(A, `${CR}.C.v===0`, 8000);
   // ---------- จ ถอยหลังติดรถที่จอดรอรถของเจ้าอยู่ข้างหลัง ----------
-  await place(300, 292, 2, 1); await A.ev(`(${TF}.add('car','mE0',444,0),1)`); await sleep(400); await A.ev(`(${CR}.C.g=-1,1)`);
+  await place(300, 292, 2, 1); await A.ev(`(()=>{const C=${CR}.C,u0=${TF}.add('car','mE0',444,0),LS=${TF}.LS();LS.V.forEach(u=>{if(u!==u0&&/^mE[01]$/.test(u.ln)&&u.x<C.x&&u.x>C.x-160)u.gone=1});return 1})()`); await sleep(400); await A.ev(`(${CR}.C.g=-1,1)`);/* รอบ 228: รถในจราจรคันอื่นข้างหลัง 160 เมตรออกไปก่อน ข้อนี้วัดเฉพาะรถเก๋งที่จอดชิดท้าย (เดิมช่วงเร่งด่วนรถบรรทุกมาต่อท้ายระหว่างถอย เวลาไม่พอ ตกเป็นพักๆ) */
   const e0 = await cs(); y = await hr(async () => { await A.page.keyboard.down('ArrowUp'); await sleep(6000); await A.page.keyboard.up('ArrowUp') }, 300); c = await cs();
   T('จ1 รถเก๋งจอดชิดท้ายรถของเจ้า เข้าเกียร์ถอยหลังแล้วกดลูกศรขึ้นค้าง รถคันหลังหลบให้ (เปลี่ยนช่อง ถอย หรือขับเลี่ยง) รถของเจ้าถอยได้อย่างน้อย 6 ก้าว (เดิมติดตลอด)', e0.x - c.x >= 6, { e0, c, y: y.slice(-5) });
   await key(A, 'ArrowDown', 200); await wait(A, `${CR}.C.v===0`, 6000); await A.ev(`(${CR}.C.g=1,1)`);
@@ -90,7 +90,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic';
   await A.ev(`(()=>{(window.__F227||[]).forEach(w=>{const i=W.indexOf(w);if(i>=0)W.splice(i,1)});window.__F227=null;return 1})()`); await sleep(1300);
   T('ด4 ขับอัตโนมัติตอนหัวรถติดแผงกั้นและข้างตัวรถติด รถถอยหลังออกเองแล้วเลี้ยวไปจอดใกล้ที่หมาย (เดิมรถไม่ไปเลย)', s2.auto === 1 && rvSeen && ok2 && Math.abs(c.x - 480) <= 30 && Math.abs(c.y - 395) <= 30 && y.some(t => /ถอยหลังออกก่อน/.test(t)) && c.g >= 1, { s2, c, rvSeen, y: y.slice(-5) });
   // ---------- ญ ข่าว คู่มือ ตัวตรวจ ----------
-  r = await A.ev(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r227');return {top:!!n&&n.id===Math.max(...NEWS.map(x=>x.id)),h:n?n.h:'',g:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='รถไม่ติดและรถบนถนนหลบให้ รอบ 227'),o:!!(window.__GOPEN&&window.__GOPEN.r227),g224:(window.__GDX.find(x=>x[0]==='รถไปได้ทุกที่และผู้โดยสาร รอบ 224')||[0,[]])[1].some(t=>/^ห้ามจอด/.test(t))}})()`);
+  r = await A.ev(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r227');return {top:!!n&&n.id===Math.max(...NEWS.filter(x=>!/^r2(2[89]|[3-9]\\d)/.test(String(x.gd||''))).map(x=>x.id)),/* รอบ 228: ข่าวรอบใหม่กว่าอยู่เหนือได้ */h:n?n.h:'',g:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='รถไม่ติดและรถบนถนนหลบให้ รอบ 227'),o:!!(window.__GOPEN&&window.__GOPEN.r227),g224:(window.__GDX.find(x=>x[0]==='รถไปได้ทุกที่และผู้โดยสาร รอบ 224')||[0,[]])[1].some(t=>/^ห้ามจอด/.test(t))}})()`);
   T('ญ1 ข่าว F5 รอบ 227 อยู่บนสุด มีคู่มือละเอียด คู่มือรอบ 224 ไม่มีบรรทัดห้ามจอดที่ล้าสมัย', r.top && /^รอบ 227: รถไม่ติดแล้ว/.test(r.h) && r.g && r.o && !r.g224, r);
   let rl = await rules(A); for (let i = 0; i < 20 && rl.bad.length; i++) { await sleep(250); rl = await rules(A) }
   const ck = await chk(A), er = A.errs(), cnt = await A.ev(`({tf:${TF}.TF.err,car:${CR}.C.err})`);

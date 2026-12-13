@@ -78,7 +78,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const engOff=()=>{try{const b=BKS();if(b&&b.rxEng)b.rxEng(GH,'bkx')}catch(e){}GH.x=NaN;GH.y=NaN};
  const tx=band=>{const now=Date.now();if((band!==RD.sb&&now-RD.sT>=250)||now-RD.sT>=900){RD.sb=band;RD.sT=now;RD.sent=1;act('bk'+RD.bt+band)}};/* คนรอบตัวได้ยินเสียงเครื่องที่ตำแหน่งของเจ้า (รหัสเดียวกับรถของระบบรถ) */
  const txOff=()=>{if(RD.sent){RD.sent=0;RD.sb=-1;act('bkx')}};
- const horn=()=>{try{const T=btOf();if(T&&T.hn&&typeof HOOK.sndAt==='function')HOOK.sndAt(T.hn,RD.gx,RD.gy,45,.55);if(cheb(RD.gx,RD.gy)<=3)act('mwthorn')}catch(e){bad('แตรวิน',e)}};
+ const horn=()=>{try{const T=btOf();if(T&&T.hn&&typeof HOOK.sndAt==='function')HOOK.sndAt(T.hn,RD.gx,RD.gy,45,.55);if(cheb(RD.gx,RD.gy)<=3)act(T.hp||'mwthorn')/* รอบ 228: แตรของรถวินคันนั้น */}catch(e){bad('แตรวิน',e)}};
  const warm=()=>{try{const U=window.__AUDIO,T=btOf();if(U&&U.knWant&&T)[T.E,T.hn].forEach(f=>{if(f)U.knWant(f,1)})}catch(e){}};
  const clear=()=>{txOff();engOff();RD=R0()};
  const goLeave=back=>{const now=Date.now(),bt=RD.bt,gx=RD.gx,gy=RD.gy;txOff();RD=R0();if(!Number.isFinite(gx)||!Number.isFinite(gy)){engOff();return}Object.assign(RD,{ph:'leave',bt,lp:back||[],li:0,lT:now+1200,gx,gy,t0:now})};/* คนขับขี่ออกไป เสียงเครื่องค่อยๆ ไกลออก */
