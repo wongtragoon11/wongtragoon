@@ -19,7 +19,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic';
   for (const k of KS) {
     const p = await find(k, 1); if (!p) { got[k] = 'ไม่พบในแผนที่'; continue }
     await put(p[0], p[1] + 4, 3, 0); const y = await hear(A, () => hold(2600), 300); const c = await cs();
-    got[k] = c.y < p[1] && c.sy === c.y && !y.some(t => /เบรกฉุกเฉิน|ข้างหน้าติด/.test(t)) ? 'ok' : J({ p, c, y: y.slice(-3) });
+    got[k] = c.y < p[1] && c.sy === c.y && !y.some(t => /เบรกฉุกเฉิน|ข้างหน้าติด/.test(t) && !/สุดเขตย่าน|ผนัง/.test(t)) ? 'ok'/* รอบ 230: ไม่จำกัดความเร็วแล้ว รถวิ่งไกลขึ้นถึงขอบย่านแล้วเบรกตามจริง ไม่นับ */ : J({ p, c, y: y.slice(-3) });
   }
   T('ก1 ขับตรงเข้าหารั้ว กำแพง แนวพุ่มไม้ ต้นไม้ใหญ่ เกาะกลางถนน แผงกั้นถนน รถทะลุผ่านไปได้ ไม่เบรกฉุกเฉิน ไม่ติด', KS.filter(k => got[k] !== 'ไม่พบในแผนที่').length >= 4 && KS.every(k => got[k] === 'ok' || got[k] === 'ไม่พบในแผนที่'), got);
   // ข อาคารเข้าไม่ได้
