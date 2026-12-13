@@ -27,22 +27,22 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   let w = await walkM(A, /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์/, 60000); let p = await pos(A);
   T('ก4 กด M เห็นเคาน์เตอร์ร้านเช่ารถ เลือกแล้วเดินอัตโนมัติไปถึงหน้าเคาน์เตอร์ (ข้ามถนนที่ทางม้าลาย หยุดห่างไม่เกิน 2 ก้าวแบบจุดที่กด Enter)', !w.err && Math.max(Math.abs(p.l - 519), Math.abs(p.t - 321)) <= 2 && p.t >= 321, { w: w.err, p });
   // ---------- ข เช่ารถ ----------
-  await tx(A, 'd.cash=500;d.crT=0;d.crE=0;d.crN=0;d.crB=0;d.crQ=0');
+  await tx(A, 'd.cash=100;d.crT=0;d.crE=0;d.crN=0;d.crB=0;d.crQ=0');
   let m = await menuAt(A);
   const prices = (m.items || []).map(t => (/วันละ ([\d,]+) บาท/.exec(t || '') || [])[1]).filter(Boolean).map(s => +s.replace(/,/g, ''));
-  T('ข1 กด Enter ที่เคาน์เตอร์ เมนูมีรถ 6 คัน ราคาเรียงจากถูกไปแพง บอกความหรูและความเร็วสูงสุด มีเงื่อนไข วิธีขับ ที่มาของราคา', /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์/.test(m.t || '') && J(prices) === J([1200, 2100, 2500, 3500, 4300, 7500]) && m.items.some(t => /^ฟังเงื่อนไขการเช่า/.test(t)) && m.items.some(t => /^ฟังที่มาของราคา/.test(t)) && m.items.every(t => !/วันละ/.test(t) || /ความหรู \d ดาว เร็วสุด \d+ กิโลเมตรต่อชั่วโมง/.test(t)), m);
+  T('ข1 กด Enter ที่เคาน์เตอร์ เมนูมีรถ 6 คัน ราคาเรียงจากถูกไปแพง บอกความหรูและความเร็วสูงสุด มีเงื่อนไข วิธีขับ ที่มาของราคา', /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์/.test(m.t || '') && J(prices) === J([250, 420, 500, 700, 900, 1500]) && m.items.some(t => /^ฟังเงื่อนไขการเช่า/.test(t)) && m.items.some(t => /^ฟังที่มาของราคา/.test(t)) && m.items.every(t => !/วันละ/.test(t) || /ความหรู \d ดาว เร็วสุด \d+ กิโลเมตรต่อชั่วโมง/.test(t)), m);
   let y = await hearA(() => pick(A, /^ฟังที่มาของราคา/), 300);
   T('ข2 ที่มาของราคาบอกราคาเช่าจริงในกรุงเทพฯ และราคาน้ำมันจริง', y.some(t => /Yaris วันละ 1,200 บาท/.test(t) && /38\.19/.test(t) && /39\.34/.test(t)), y);
   await pick(A, /^รถเก๋งเล็ก/); y = await hearA(() => pick(A, /^ฟังรายละเอียดรถ/), 300);
   T('ข3 รายละเอียดรถบอกความเร็วสูงสุดของเกียร์ 1 ถึง 4 ขนาด น้ำหนัก ที่นั่ง อัตราเร่ง ถังน้ำมัน และที่มาของเสียง', y.some(t => /เกียร์ 1 เร็วสุด 40 เกียร์ 2 เร็วสุด 70 เกียร์ 3 เร็วสุด 105 เกียร์ 4 เร็วสุด 150/.test(t) && /ยาว 4 เมตร กว้าง 2 เมตร/.test(t) && /ราว 12\.5 วินาที/.test(t) && /Doğan SLX/.test(t)), y);
   y = await hearA(() => pick(A, /^เช่า 1 วัน/), 400); let c = await cs();
-  T('ข4 เงินสดไม่พอ เช่าไม่ได้ เกมบอกว่าขาดอีกเท่าไร เงินไม่ถูกหัก', !c.has && (await g(A, 'cash')) === 500 && y.some(t => /^เงินสดไม่พอ .*ขาดอีก 700 บาท/.test(t)), { c, y });
+  T('ข4 เงินสดไม่พอ เช่าไม่ได้ เกมบอกว่าขาดอีกเท่าไร เงินไม่ถูกหัก', !c.has && (await g(A, 'cash')) === 100 && y.some(t => /^เงินสดไม่พอ .*ขาดอีก 150 บาท/.test(t)), { c, y });
   await tx(A, 'd.cash=5000'); await menuAt(A); await pick(A, /^รถเก๋งเล็ก/); await sl(A); await ac(A);
   const t0 = await sNow(); y = await hearA(() => pick(A, /^เช่า 1 วัน/), 600); c = await cs();
   r = await A.ev(`({cash:window.__MW.sys.state.ST.get('cash'),crT:window.__MW.sys.state.ST.get('crT'),crE:window.__MW.sys.state.ST.get('crE'),crN:window.__MW.sys.state.ST.get('crN'),crB:window.__MW.sys.state.ST.get('crB'),crF:window.__MW.sys.state.ST.get('crF'),pt:W.filter(w=>w.crv).map(w=>w.n)})`);
-  T('ข5 เช่ารถเก๋งเล็ก จ่าย 1,200 บาท ได้รถที่จุดรับรถ เวลาเช่า 24 ชั่วโมงจริงตามเวลาเซิร์ฟเวอร์ น้ำมันเต็มถัง ลงเซฟ มีจุดรถเช่าของเจ้าในแผนที่', c.has && r.cash === 3800 && r.crT === 1 && Math.abs(r.crE - t0 - 86400000) < 60000 && r.crN === 1 && r.crB === 1200 && r.crF === 500 && c.x === 472 && c.y === 338 && r.pt.length === 1 && y.some(t => /^เช่ารถเก๋งเล็ก.* 1 วัน จ่ายเงินสด 1,200 บาท/.test(t)), { c, r, y });
+  T('ข5 เช่ารถเก๋งเล็ก จ่าย 250 บาท ได้รถที่จุดรับรถ เวลาเช่า 24 ชั่วโมงจริงตามเวลาเซิร์ฟเวอร์ น้ำมันเต็มถัง ลงเซฟ มีจุดรถเช่าของเจ้าในแผนที่', c.has && r.cash === 4750 && r.crT === 1 && Math.abs(r.crE - t0 - 86400000) < 60000 && r.crN === 1 && r.crB === 250 && r.crF === 500 && c.x === 472 && c.y === 338 && r.pt.length === 1 && y.some(t => /^เช่ารถเก๋งเล็ก.* 1 วัน จ่ายเงินสด 250 บาท/.test(t)), { c, r, y });
   await menuAt(A); await pick(A, /^รถหรู/); y = await hearA(() => pick(A, /^เช่า 1 วัน/), 300);
-  T('ข6 เช่าได้ครั้งละคันเดียว เช่าคันที่สองไม่ได้ เงินไม่ถูกหัก', (await g(A, 'cash')) === 3800 && y.some(t => /เช่าได้ครั้งละ 1 คัน/.test(t)), y);
+  T('ข6 เช่าได้ครั้งละคันเดียว เช่าคันที่สองไม่ได้ เงินไม่ถูกหัก', (await g(A, 'cash')) === 4750 && y.some(t => /เช่าได้ครั้งละ 1 คัน/.test(t)), y);
   // ---------- ค ขึ้นรถ สตาร์ท เกียร์ ขับ ----------
   await playMode(A); w = await walkCar(A, /^รถเช่าของเจ้า/, 40000); await sl(A); await ac(A);
   y = await hearA(() => key(A, 'Enter', 1200), 200); c = await cs(); let L = await A.ev('window.__AC.slice()'); let S9 = await A.ev('window.__SL.slice()');
@@ -125,7 +125,7 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   // ---------- ฉ คืนรถ และรถบรรทุกขับอัตโนมัติ ----------
   await tx(A, 'd.cash=20000'); await tp(A, 519, 321); await menuAt(A); await pick(A, /^รถเก๋งขนาดกลาง/); await pick(A, /^เช่า 1 วัน/); await sleep(300);
   await menuAt(A); y = await hearA(() => pick(A, /^คืนรถ/), 300); c = await cs();
-  T('ฉ1 คืนรถที่เคาน์เตอร์ (รถจอดในลาน) รถหายไป ไม่คืนเงินค่าเช่า', !c.has && (await g(A, 'cash')) === 17900 && y.some(t => /^คืนรถเก๋งขนาดกลาง.*แล้ว/.test(t)), { c, y });
+  T('ฉ1 คืนรถที่เคาน์เตอร์ (รถจอดในลาน) รถหายไป ไม่คืนเงินค่าเช่า', !c.has && (await g(A, 'cash')) === 19580 && y.some(t => /^คืนรถเก๋งขนาดกลาง.*แล้ว/.test(t)), { c, y });
   await menuAt(A); await pick(A, /^รถบรรทุกหกล้อ/); await pick(A, /^เช่า 1 วัน/); await sleep(300);
   r = await A.ev(`(()=>{const C=${CR},W=${W0};const b=C.body();return {n:b.length,ok:b.every(q=>{const p=W.loc(q[0],q[1]);return p&&W.carL(p[0],p[1])}),xs:[Math.min(...b.map(q=>q[0]))-12000,Math.max(...b.map(q=>q[0]))-12000],ys:[Math.min(...b.map(q=>q[1]))-40000,Math.max(...b.map(q=>q[1]))-40000]}})()`);
   T('ฉ2 รถบรรทุกหกล้อกินที่ 8 คูณ 3 ช่อง (ยาว 8 เมตร กว้าง 3 เมตร) จอดในลานได้ทั้งคัน', r.n === 24 && r.ok && r.xs[1] - r.xs[0] === 2 && r.ys[1] - r.ys[0] === 7, r);

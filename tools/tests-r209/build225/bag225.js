@@ -85,10 +85,11 @@
    if(!info)A.push({t:CONS(d)?verbOf(id)+(s.q>=2?' เลือกจำนวนได้':''):(XV[d.u]||'ใช้'),u:1,f:()=>useAsk(id)});
    A.push({t:'ฟังรายละเอียด',stay:1,f:()=>say(d.n+' จำนวน '+s.q+' '+descOf(id),1)});
    if(window.__XFG)A.push({t:'ส่งให้ผู้เล่นที่ยืนใกล้',f:()=>window.__XFG.bag({id})});A.push({t:'ทิ้ง',f:()=>invDel({id})});return A}};
- const bX1=keep=>{const P=PX;if(!keep)return pg1(P,null,'open');if(BGU.P===P&&BGU.lv>=2&&BGU.g)return pg2(P,BGU.g,typeof keep==='string'?keep:(BGU.cur&&BGU.cur.id),'');
+ const bDir=P=>{BGU.n++;return bAll(P).length?pg2(P,{k:'all'},null,'go','bagopen'):pg1(P,null,'open')};/* รอบ 231: กด I เจอรายการของทั้งหมดเลย หน้าแรกอยู่หลัง Esc */
+ const bX1=keep=>{const P=PX;if(!keep)return bDir(P);if(BGU.P===P&&BGU.lv>=2&&BGU.g)return pg2(P,BGU.g,typeof keep==='string'?keep:(BGU.cur&&BGU.cur.id),'');
   return pg1(P,(mode==='menu'&&mn&&mn.bag===1)?mn.items[mn.i]:null,'')};
  window.__BAGU={v:225,BGU,PX,BQN,ok:bOk,L1:bL1,grp:bGrp,norm:bNorm,used:bUsed,tab:bTab,
-  open:P=>{try{if(!P||typeof P.all!=='function')throw new Error('ข้อมูลกระเป๋าไม่ครบ');return pg1(P,null,'open')}catch(e){bErr('เปิดกระเป๋า',e);throw e}},
+  open:P=>{try{if(!P||typeof P.all!=='function')throw new Error('ข้อมูลกระเป๋าไม่ครบ');return bDir(P)}catch(e){bErr('เปิดกระเป๋า',e);throw e}},
   x:keep=>{try{return bX1(keep)}catch(e){bErr('กระเป๋าโลกผู้ฝึกตน',e);throw e}},
   xCat:c=>{try{BGU.P=PX;return pg2(PX,{k:'c',c},null,'go','bagopen')}catch(e){bErr('เปิดหมวด',e);return invMenu()}}};
  /* ---------- ตัวตรวจ ตัวซ่อม ตัวตรวจตอนเริ่ม ---------- */
