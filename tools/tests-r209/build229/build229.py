@@ -18,7 +18,7 @@ if out.count('c9.on&&walk===true&&z.mw') != 1: raise SystemExit('หยุด: �
 NX = re.compile(''.join(['li', r'fe\s*in\s*na', 'ture|aud', r'io\s*wan', 'der']), re.I)
 if NX.search(out): raise SystemExit('หยุด: มีชื่อเกมอื่นในไฟล์ %r' % NX.search(out).group(0))
 need = [("(รอบ 229) ===== */", 1), ("R('rc_g229'", 1), ("R('rc_news229'", 1), ("gd:'r229'", 1), ("gd:'r228'", 1), ("const gOk=(x,y)=>", 1), ("const gL=(l,t)=>", 1), ("R('rc_snd228'", 1), ("const revBeep=now=>", 1),
-        ("c9.on&&walk===true&&z.mw", 1), ("MW.reg('car'", 1), ("window.__BAGU={", 1), ("function npcPick(z){", 1), ('"r_mwrevb_1": {"b": "', 1), ("if(n)return 'ผู้เล่นอีกคน'", 0)]
+        ("c9.on&&walk===true&&z.mw", 1), ("MW.reg('car'", 1), ("window.__BAGU={", 1), ("function npcPick(z){", 1), ('"r_mwrevb_1": {"b": "', 1), ("if(n)return 'ผู้เล่นอีกคน'", 1), ("const occWhy=(x,y)=>", 1), ("const nearC=cs=>", 1), ("rxPos(r||{x,y,T},o)", 1), ("if(!inC&&dist()>2){if(EV.sent)", 0), ("!cellWhy(c[0],c[1],1)&&!occWhy(c[0],c[1])", 1)]
 for a, c in need:
     if out.count(a) != c: raise SystemExit('หยุด: ตรวจผลไม่ผ่าน %r พบ %d' % (a, out.count(a)))
 if 'จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 228)' in out: raise SystemExit('หยุด: บล็อกเก่ายังอยู่')
