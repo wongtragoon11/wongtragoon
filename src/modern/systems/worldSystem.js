@@ -391,7 +391,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('w_bk','รอบ 226: ตัวบอกสิ่งที่ชนและพื้นตามพื้นที่ (MW.bumpK MW.walkK) ชี้มาที่ระบบแผนที่',()=>MW.bumpK===bumpK&&MW.walkK===walkK,()=>{MW.bumpK=bumpK;MW.walkK=walkK},{sys:'world'});
  MW.rule('w_grid','กริดของหมู่บ้านรื่นรมย์ไม่เปลี่ยนระหว่างเล่น',()=>{const n=Date.now();if(n-sumT>30000){sumT=n;W9.sumOk=fnv(G)===SUM?1:0}return W9.sumOk===1},()=>{G.set(build());W9.sumOk=fnv(G)===SUM?1:0;sumT=Date.now()},{sys:'world'});
  MW.rule('w_pt','จุดในโลกของหมู่บ้านรื่นรมย์อยู่ครบและอยู่ที่เดิม',()=>PT.every((w,i)=>w.x===PTP[i][0]&&w.y===PTP[i][1]&&w.z===PTP[i][2]&&w.n===PTP[i][3]&&W.includes(w)),()=>{ptPut()},{sys:'world'});
- MW.rule('w_pos','ผู้เล่นยืนบนช่องที่เดินได้ในโลกปัจจุบัน',()=>{const sp=loc(S.x,S.y);return !sp||!MW.zone(S.x,S.y)||!!WK[G[sp[1]*N+sp[0]]]},()=>{unstick()},{sys:'world',g:3000});
+ MW.rule('w_pos','ผู้เล่นยืนบนช่องที่เดินได้ในโลกปัจจุบัน (นั่งในรถไม่นับ รถทะลุกำแพงได้ รอบ 229)',()=>{const sp=loc(S.x,S.y);const c9=MW.sys.car;if(c9&&((c9.C&&c9.C.on)||(c9.RD&&c9.RD.on)))return true;return !sp||!MW.zone(S.x,S.y)||!!WK[G[sp[1]*N+sp[0]]]},()=>{unstick()},{sys:'world',g:3000});
  MW.rule('w_size','เขตกว้างยาวไม่ต่ำกว่า 500 ช่อง พิกัดบวกทุกจุด',()=>N>=500&&X0>=0&&Y0>=0&&ZO.r.every(v=>v>=0),null,{sys:'world',s:1});
  MW.rule('w_dest','ที่หมายทุกจุดอยู่บนช่องที่เดินได้ ไม่อยู่ในตัวอาคาร ชื่อถูกต้อง',()=>PT.every(w=>{const p=loc(w.x,w.y);return !!p&&!!WK[G[p[1]*N+p[0]]]&&typeof w.n==='string'&&w.n.trim().length>0&&!BAD.test(w.n)}),null,{sys:'world',s:1});
  MW.rule('w_npcgap','จุดที่คุยได้ไม่ชิดกันเกินไป',()=>PT.filter(w=>w.npc).every((a,i,L)=>L.every((b,j)=>i===j||Math.hypot(a.x-b.x,a.y-b.y)>=3.2)),null,{sys:'world',s:1});

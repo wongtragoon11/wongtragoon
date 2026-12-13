@@ -8,6 +8,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic';
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r227/t_car227.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['รถไม่ติด', 'c227@test.x']]); const A = X[0];
+  const GH = await A.ev('!!(window.__MW.sys.car&&window.__MW.sys.car.gOk)');/* รอบ 229: รถทะลุได้ทุกอย่างยกเว้นอาคาร ข้อที่ตรวจว่ารถติดสิ่งกีดขวางรับแบบใหม่ (ตรวจแบบใหม่ใน r229/t_ghost229.js) */
   const ALL = []; const hr = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
   { const p0 = await A.ev('(()=>{const p=window.__MW.sys.time.parts();return p.h*60+p.mi+p.s/60})()'); let dm = 16 * 60 + 5 - p0; if (dm < 0) dm += 1440; await L.clockOff(A, Math.round(dm * 60000 / 24)); await sleep(3000) }/* เวลาในเกมเร็วกว่าเวลาจริง 24 เท่า ตั้งเป็น 16:05 ของเกม ช่วง 16 ถึง 20 นาฬิการถเยอะ (ราว 10 นาทีจริง) */
   const cs = () => A.ev(`(()=>{const C=${CR}.C;return {has:C.has,on:C.on,eng:C.eng,g:C.g,h:C.h,x:C.x-12000,y:C.y-40000,v:Math.round(C.v*10)/10,auto:C.auto,sx:S.x-12000,sy:S.y-40000,yN:C.yN|0,abN:C.abN|0}})()`);
@@ -88,7 +89,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic';
   let ok2 = false, rvSeen = false; while (Date.now() - tg2 < 60000) { c = await cs(); if (c.g < 0 && c.v > 0) rvSeen = true; if (!c.auto && c.v === 0 && Date.now() - tg2 > 4000) { ok2 = true; break } await sleep(300) }
   y = (await A.says(tg2)).map(String); c = await cs();
   await A.ev(`(()=>{(window.__F227||[]).forEach(w=>{const i=W.indexOf(w);if(i>=0)W.splice(i,1)});window.__F227=null;return 1})()`); await sleep(1300);
-  T('ด4 ขับอัตโนมัติตอนหัวรถติดแผงกั้นและข้างตัวรถติด รถถอยหลังออกเองแล้วเลี้ยวไปจอดใกล้ที่หมาย (เดิมรถไม่ไปเลย)', s2.auto === 1 && rvSeen && ok2 && Math.abs(c.x - 480) <= 30 && Math.abs(c.y - 395) <= 30 && y.some(t => /ถอยหลังออกก่อน/.test(t)) && c.g >= 1, { s2, c, rvSeen, y: y.slice(-5) });
+  T('ด4 ขับอัตโนมัติตอนหัวรถติดแผงกั้นและข้างตัวรถติด รถถอยหลังออกเองแล้วเลี้ยวไปจอดใกล้ที่หมาย (เดิมรถไม่ไปเลย)', GH ? (ok2 && Math.abs(c.x - 480) <= 30 && Math.abs(c.y - 395) <= 30 && c.g >= 1) : (s2.auto === 1 && rvSeen && ok2 && Math.abs(c.x - 480) <= 30 && Math.abs(c.y - 395) <= 30 && y.some(t => /ถอยหลังออกก่อน/.test(t)) && c.g >= 1), { s2, c, rvSeen, y: y.slice(-5) });
   // ---------- ญ ข่าว คู่มือ ตัวตรวจ ----------
   r = await A.ev(`(()=>{const n=NEWS.find(x=>x&&x.gd==='r227');return {top:!!n&&n.id===Math.max(...NEWS.filter(x=>!/^r2(2[89]|[3-9]\\d)/.test(String(x.gd||''))).map(x=>x.id)),/* รอบ 228: ข่าวรอบใหม่กว่าอยู่เหนือได้ */h:n?n.h:'',g:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='รถไม่ติดและรถบนถนนหลบให้ รอบ 227'),o:!!(window.__GOPEN&&window.__GOPEN.r227),g224:(window.__GDX.find(x=>x[0]==='รถไปได้ทุกที่และผู้โดยสาร รอบ 224')||[0,[]])[1].some(t=>/^ห้ามจอด/.test(t))}})()`);
   T('ญ1 ข่าว F5 รอบ 227 อยู่บนสุด มีคู่มือละเอียด คู่มือรอบ 224 ไม่มีบรรทัดห้ามจอดที่ล้าสมัย', r.top && /^รอบ 227: รถไม่ติดแล้ว/.test(r.h) && r.g && r.o && !r.g224, r);

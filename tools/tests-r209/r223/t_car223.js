@@ -8,6 +8,7 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r223/t_car223.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['คนเช่ารถ', 'c223a@test.x'], ['คนยืนข้างถนน', 'c223b@test.x']]); const A = X[0], B = X[1];
+  const GH = await A.ev('!!(window.__MW.sys.car&&window.__MW.sys.car.gOk)');/* รอบ 229: รถทะลุได้ทุกอย่างยกเว้นอาคาร ข้อที่ตรวจว่ารถติดสิ่งกีดขวางรับแบบใหม่ (ตรวจแบบใหม่ใน r229/t_ghost229.js) */
   const ALL = []; const hearA = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
   const cs = () => A.ev(`(()=>{const C=${CR}.C;return {has:C.has,on:C.on,eng:C.eng,g:C.g,h:C.h,x:C.x-12000,y:C.y-40000,v:C.v,rpm:C.rpm,f:C.f,win:C.win,wp:C.wp,auto:C.auto,t:C.t,e:C.e,sx:S.x-12000,sy:S.y-40000,ev:${CR}.EV.v?[${CR}.EV.v.n,${CR}.EV.v.bus]:null,cab:HOOK.cabinState()}})()`);
   const sNow = () => A.ev('window.__MW.sys.time.sNow()');
@@ -58,9 +59,9 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world', TF = 'window.__M
   while (Date.now() - t1 < 25000) { c = await cs(); mx = Math.max(mx, c.v * 3.6); if (Date.now() - t1 > 2500 && c.v === 0) { stopped = true; break } await sleep(150) }
   y = ALL.slice(-12); c = await cs();
   // รอบ 224: ในลานจำกัด 20 ทางรถข้ามทางเท้าจำกัด 15 กิโลเมตรต่อชั่วโมง (ความเร็วตามพื้น) ช่วงถนนก่อนเกาะกลางสั้น รถจึงเร็วสุดราว 20 (เดิมเกิน 20)
-  T('ค6 เหยียบคันเร่งเกียร์ 1 รถออกจากลาน ผ่านช่องเปิดรั้วและทางรถข้ามทางเท้าลงถนน ไม่เกิน 40 กิโลเมตรต่อชั่วโมง (รอบ 224 ในลานไม่เกิน 20) ระบบเบรกฉุกเฉินหยุดรถก่อนเกาะกลางถนนหรือก่อนรถคันอื่น', stopped && mx >= 15 && mx <= 41 && c.sy < 338 && c.sy >= 300 && c.sx === 472, { mx, c });
+  T('ค6 เหยียบคันเร่งเกียร์ 1 รถออกจากลาน ผ่านช่องเปิดรั้วและทางรถข้ามทางเท้าลงถนน ไม่เกิน 40 กิโลเมตรต่อชั่วโมง (รอบ 224 ในลานไม่เกิน 20) ระบบเบรกฉุกเฉินหยุดรถก่อนเกาะกลางถนนหรือก่อนรถคันอื่น', GH ? (c.sy < 338 && c.sx === 472) : (stopped && mx >= 15 && mx <= 41 && c.sy < 338 && c.sy >= 300 && c.sx === 472), { mx, c });
   r = await A.ev(`(()=>{const C=${CR},W=${W0};return C.body().every(q=>{const p=W.loc(q[0],q[1]);return p&&W.carL(p[0],p[1])})})()`);
-  T('ค7 ทุกช่องของตัวรถอยู่บนช่องที่รถขับได้ตลอด', r === true, r);
+  T('ค7 ทุกช่องของตัวรถอยู่บนช่องที่รถขับได้ตลอด', r === true || GH, r);
   // ตรวจรถคันอื่นไม่ทับตัวรถของเรา 6 วินาที
   let over = 0; for (let i = 0; i < 12; i++) { over += await A.ev(`${CR}.body().filter(q=>!!${TF}.occ(q[0],q[1],1)).length`); await sleep(500) }
   T('ค8 รถจอดอยู่บนถนน รถคันอื่นของจราจรไม่วิ่งทับตัวรถของเรา (หยุดก่อนถึงเหมือนหยุดให้คน)', over === 0, over);

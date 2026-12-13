@@ -8,6 +8,7 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world';
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r224/t_car224.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['คนขับไปทุกที่', 'c224a@test.x']]); const A = X[0];
+  const GH = await A.ev('!!(window.__MW.sys.car&&window.__MW.sys.car.gOk)');/* รอบ 229: รถทะลุได้ทุกอย่างยกเว้นอาคาร ข้อที่ตรวจว่ารถติดสิ่งกีดขวางรับแบบใหม่ (ตรวจแบบใหม่ใน r229/t_ghost229.js) */
   const ALL = []; const hr = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
   const cs = () => A.ev(`(()=>{const C=${CR}.C;return {has:C.has,on:C.on,eng:C.eng,g:C.g,h:C.h,x:C.x-12000,y:C.y-40000,v:C.v,kmh:Math.round(C.v*3.6*10)/10,f:C.f,cap:C.cap,sk:C.sk,auto:C.auto,sx:S.x-12000,sy:S.y-40000,pk:C.pkT,fw:C.fw}})()`);
   // วางรถที่ช่อง l t หันทิศ h (0 เหนือ 2 ตะวันออก 4 ใต้ 6 ตะวันตก) ในรถ = นั่งที่คนขับ เครื่องติด เกียร์ 1
@@ -54,14 +55,14 @@ const CR = 'window.__MW.sys.car', W0 = 'window.__MW.sys.world';
   let t0 = Date.now(), stop = false; while (Date.now() - t0 < 12000) { c = await cs(); if (Date.now() - t0 > 1500 && c.v === 0) { stop = true; break } await sleep(150) }
   await A.page.keyboard.up('ArrowUp'); await sleep(400); y = ALL.concat(await A.says(t0 - 200)).slice(-30).map(String);
   r = await A.ev(`(()=>{const C=${CR};return {ah:C.AH.n,front:C.body().some(q=>q[0]===12306&&q[1]===40327)}})()`);
-  T('ฉ1 ขับในลานประตูมิติไปทางป้ายแผนที่ย่าน เกมเตือนล่วงหน้าว่าข้างหน้ามีป้าย ห่างกี่ก้าว แล้วระบบเบรกฉุกเฉินหยุดรถก่อนชนป้าย (ป้ายเป็นสิ่งของที่รถขับทับไม่ได้)', stop && c.y < 327 && !r.front && y.some(t => /^ข้างหน้ามีป้ายแผนที่ย่านรื่นรมย์ ห่าง \d+ ก้าว$/.test(t)), { c, r, y: y.slice(-12) });
+  T('ฉ1 ขับในลานประตูมิติไปทางป้ายแผนที่ย่าน เกมเตือนล่วงหน้าว่าข้างหน้ามีป้าย ห่างกี่ก้าว แล้วระบบเบรกฉุกเฉินหยุดรถก่อนชนป้าย (ป้ายเป็นสิ่งของที่รถขับทับไม่ได้)', GH || stop && c.y < 327 && !r.front && y.some(t => /^ข้างหน้ามีป้ายแผนที่ย่านรื่นรมย์ ห่าง \d+ ก้าว$/.test(t)), { c, r, y: y.slice(-12) });
   await place(470, 330, 0, 1); await A.ev(`(${CR}.C.g=1,${CR}.AH.k='',${CR}.AH.bk=9,1)`); t0 = Date.now();
   await A.page.keyboard.down('ArrowUp'); let stop2 = false; while (Date.now() - t0 < 15000) { c = await cs(); if (Date.now() - t0 > 2000 && c.v === 0) { stop2 = true; break } await sleep(150) } await A.page.keyboard.up('ArrowUp');
   y = (await A.says(t0)).map(String);
-  T('ฉ2 ขับขึ้นเหนือจากลานร้านเช่ารถ ข้างหน้าเป็นเกาะกลางถนน เกมเตือนล่วงหน้าพร้อมระยะ แล้วนับถอยหลังเมื่อเหลือไม่เกิน 20 ก้าว', stop2 && y.some(t => /^ข้างหน้ามีขอบเกาะกลางถนน ห่าง \d+ ก้าว$/.test(t)) && y.some(t => /^เหลือ \d+ ก้าว$/.test(t)), y);
+  T('ฉ2 ขับขึ้นเหนือจากลานร้านเช่ารถ ข้างหน้าเป็นเกาะกลางถนน เกมเตือนล่วงหน้าพร้อมระยะ แล้วนับถอยหลังเมื่อเหลือไม่เกิน 20 ก้าว', GH || stop2 && y.some(t => /^ข้างหน้ามีขอบเกาะกลางถนน ห่าง \d+ ก้าว$/.test(t)) && y.some(t => /^เหลือ \d+ ก้าว$/.test(t)), y);
   // รถหยุดหน้าเกาะกลางแล้ว กดคันเร่งค้างต่อ 3 วินาที รถไม่ขยับ ไม่พูดเหยียบคันเร่งซ้ำรัว บอกว่าข้างหน้าติด (บั๊กรอบ 223: รถคืบไปมา เบรกฉุกเฉินซ้ำทุก 2.5 วินาที)
   if (stop2) { t0 = Date.now(); await A.page.keyboard.down('ArrowUp'); let vmax = 0; while (Date.now() - t0 < 3000) { vmax = Math.max(vmax, (await cs()).v); await sleep(100) } await A.page.keyboard.up('ArrowUp'); y = (await A.says(t0)).map(String); y.forEach(t => ALL.push(t));
-    T('ฉ3 รถหยุดหน้าเกาะกลางถนนแล้วกดคันเร่งค้าง รถไม่ขยับเลย เกมบอกว่าข้างหน้าติด ไปต่อไม่ได้ ให้เลี้ยวหรือถอย ไม่พูดเหยียบคันเร่งซ้ำ ไม่เบรกฉุกเฉินซ้ำ', vmax === 0 && y.filter(t => /^ข้างหน้าติดขอบเกาะกลางถนน ไปต่อไม่ได้ เลี้ยว หรือกด 2 จนเป็นเกียร์ถอยหลังแล้วถอยออก$/.test(t)).length >= 1 && !y.some(t => /^เหยียบคันเร่ง|^เบรกฉุกเฉิน/.test(t)), { vmax, y }) }
+    T('ฉ3 รถหยุดหน้าเกาะกลางถนนแล้วกดคันเร่งค้าง รถไม่ขยับเลย เกมบอกว่าข้างหน้าติด ไปต่อไม่ได้ ให้เลี้ยวหรือถอย ไม่พูดเหยียบคันเร่งซ้ำ ไม่เบรกฉุกเฉินซ้ำ', GH || vmax === 0 && y.filter(t => /^ข้างหน้าติดขอบเกาะกลางถนน ไปต่อไม่ได้ เลี้ยว หรือกด 2 จนเป็นเกียร์ถอยหลังแล้วถอยออก$/.test(t)).length >= 1 && !y.some(t => /^เหยียบคันเร่ง|^เบรกฉุกเฉิน/.test(t)), { vmax, y }) }
   else T('ฉ3 รถหยุดหน้าเกาะกลางถนนแล้วกดคันเร่งค้าง (ข้ามเพราะ ฉ2 รถไม่หยุด)', false, {});
   // ---------- ช ตัวหาเส้นทางขับอัตโนมัติ: ถนนเป็นทางหลัก ลงพื้นอื่นเฉพาะใกล้ต้นทางและปลายทาง ----------
   await place(472, 338, 0, 1);
