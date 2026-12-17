@@ -1,0 +1,31 @@
+{
+ "files": {
+  "src/game/security-guard.js": "83d80c21392ac8c29472f0f21660399422453b6e0ec3d2e7169fab9b9c98e6ce",
+  "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
+  "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
+ },
+ "history": [
+  {
+   "at": "2026-12-17T19:42:16.669Z",
+   "reason": "สร้างครั้งแรก รอบ 232 ตามคำสั่งผู้บงการ 18 ธ.ค. 2569 ให้ล็อก security-guard.js และ firebase.rules เป็นโซนหวงห้ามสูงสุด",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": null,
+     "to": "83d80c21392ac8c29472f0f21660399422453b6e0ec3d2e7169fab9b9c98e6ce"
+    },
+    {
+     "file": "firebase.rules",
+     "from": null,
+     "to": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903"
+    },
+    {
+     "file": "firestore.rules",
+     "from": null,
+     "to": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
+    }
+   ]
+  }
+ ],
+ "_note": "ลายนิ้วมือ SHA-256 ของไฟล์หวงห้าม สร้างโดย build.js ห้ามแก้ด้วยมือ ทุกครั้งที่เปลี่ยนต้องมีคำสั่งอนุญาตของผู้บงการบันทึกใน history"
+}
