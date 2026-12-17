@@ -66,6 +66,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     plot แปลง in ลานด้านใน gw ge ช่องเปิดรั้วทางรถเข้าออก (ตะวันตก ตะวันออก) dw de ทางรถข้ามทางเท้าหน้าช่องเปิด (ยังเป็นทางเท้า คนเดินได้ รถข้ามได้)
     isl เกาะตู้จ่ายน้ำมัน 2 เกาะ (ของตั้ง เดินทับไม่ได้) off สำนักงานร้าน cnt เคาน์เตอร์บริการหน้าสำนักงาน desk จุดยืนหน้าเคาน์เตอร์ pump จุดยืนข้างตู้จ่ายน้ำมัน bay ที่นั่งคนขับของรถที่ส่งให้ลูกค้า (หันหน้าขึ้นเหนือ) */
  const RC={plot:[462,310,537,349],in:[464,312,535,347],gw:[466,310,475,311],ge:[524,310,533,311],dw:[466,306,475,309],de:[524,306,533,309],isl:[[484,318,485,323],[500,318,501,323]],off:[510,314,529,319],cnt:[512,320,527,320],desk:[519,321],pump:[[486,320],[499,320]],bay:[472,338],bays:[[472,338],[478,338],[484,338],[490,338],[496,338],[502,338],[508,338],[514,338],[520,338],[526,338]],n:'ร้านเช่ารถรื่นรมย์'};/* รอบ 223 ส่วนที่ 2: ช่องรับรถ 10 ช่องแถวใต้ของลาน (หัวรถหันเหนือ รถบรรทุกยาวถึงแถว 345 กว้าง 3 ช่องไปทางตะวันตกของคนขับ) รถของผู้เล่นคนอื่นจอดอยู่ใช้ช่องถัดไป และรถลากย้ายรถมาที่นี่ */
+ /* รอบ 233: ตลาดนัดรื่นรมย์ (marketSystem.js) แผงขายอาหารริมทาง 14 แผงบนลานกรวดของที่ดินว่าง ช่วงระหว่างรั้วร้านกาแฟกับรั้วร้านเช่ารถ ตรงช่องรั้วด้านเหนือหน้าทางม้าลายฝั่งตะวันออก
+    ไม่เปลี่ยนกริด (แผงเป็นจุดที่เดินผ่านได้ แบบจุดตั้งแผงเครื่องดื่มในสวน) r กรอบของตลาด ent ทางเข้า st แผง [รหัสจุด คอลัมน์ แถว ชื่อ] แถวตะวันตกคอลัมน์ 444 แถวตะวันออกคอลัมน์ 456 ทางเดินกลางกว้าง 11 ก้าว แผงห่างกัน 5 ก้าว (กฎ w_npcgap 3.2 ก้าว) */
+ const MKT={n:'ตลาดนัดรื่นรมย์',r:[440,313,460,349],ent:[449,312],st:[['mwmka',444,316,'แผงหมูปิ้งและข้าวเหนียว'],['mwmkb',444,321,'แผงโจ๊ก ปาท่องโก๋ และน้ำเต้าหู้'],['mwmkc',444,326,'ร้านข้าวแกง'],['mwmkd',444,331,'ร้านข้าวมันไก่'],['mwmke',444,336,'ร้านก๋วยเตี๋ยว'],['mwmkf',444,341,'ร้านอาหารตามสั่ง'],['mwmkg',444,346,'ร้านข้าวขาหมูและข้าวหมูแดง'],
+  ['mwmkh',456,316,'รถเข็นผลไม้สด'],['mwmki',456,321,'แผงน้ำชงและน้ำผลไม้ปั่น'],['mwmkj',456,326,'แผงขนมไทย'],['mwmkk',456,331,'ร้านส้มตำไก่ย่าง'],['mwmkl',456,336,'แผงลูกชิ้นปิ้งและของทอด'],['mwmkm',456,341,'ร้านผัดไทยและหอยทอด'],['mwmkn',456,346,'ร้านข้าวต้มโต้รุ่ง']]};
  /* ช่องทางเท้าที่รถข้ามได้: หน้าประตูหมู่บ้าน (ถนนรื่นรมย์ต่อกับถนนเลียบเมือง) และทางเข้าออกร้านเช่ารถ */
  const CDRV=[[296,286,303,289],RC.dw,RC.de];
  /* รอบ 209: ทางเดินรอบสวน 4 มุม (นับรอบเดินออกกำลังกาย เรียงตามเข็มนาฬิกา) ม้านั่ง และลานออกกำลังกาย */
@@ -360,6 +364,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt('ตู้จ่ายน้ำมันหมายเลข 1 ร้านเช่ารถรื่นรมย์ (กด Enter เติมน้ำมัน)',RC.pump[0][0],RC.pump[0][1],'mwrcf');
  pt('ตู้จ่ายน้ำมันหมายเลข 2 ร้านเช่ารถรื่นรมย์ (กด Enter เติมน้ำมัน)',RC.pump[1][0],RC.pump[1][1],'mwrcf');
  pt('ทางเข้า'+RC.n+'และปั๊มน้ำมัน ฝั่งตะวันตก',470,312);
+ /* รอบ 233: ตลาดนัดรื่นรมย์ ทางเข้า (ที่หมายของเมนู M) และแผง 14 แผง (กด Enter ซื้อ ตัวรับอยู่ใน marketSystem.js) */
+ pt('ทางเข้า'+MKT.n+' ช่องรั้วด้านเหนือของที่ดินว่าง',MKT.ent[0],MKT.ent[1]);
+ MKT.st.forEach(a=>pt(a[3]+' '+MKT.n+' (กด Enter ซื้อ)',a[1],a[2],a[0]));
  /* พื้นตั้งต้นของเขต (ตัวตรวจพื้นของรอบ 15 ต้องการชื่อพื้นของทุกเขต) ช่องจริงใช้พื้นตามกริดผ่าน surfAt */
  const fzPut=()=>{try{const F=window.__FZ77=window.__FZ77||{};if(F[ZID]!=='m5side_vil'){F[ZID]='m5side_vil';return 1}/* รอบ 226 */}catch(e){}return 0};
  const PTP=PT.map(w=>[w.x,w.y,w.z,w.n]);/* สำเนาตำแหน่งตอนเริ่ม ให้ตัวซ่อมคืนค่า */
@@ -371,7 +378,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,

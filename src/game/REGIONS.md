@@ -254,11 +254,11 @@
 | 002460 | audio-engine.js | 3030 | 193K | รอบ 205 (5 ธ.ค. 2569 ผู้บงการสั่ง "เสียงร้านเอาทุกอย่าง" และ "ต้องเสียงจริง เสียงของ… |
 | 002470 | ui-manager.js | 1371 | 15K | รอบ 203 (5 ธ.ค. 2569 ผู้บงการสั่ง "จัดเมนูโทรศัพท์ให้เล่นง่ายๆ คุณไปทดสอบเล่นดู มันย… |
 | 002480 | audio-engine.js | 4076 | 12K | รอบ 204 (5 ธ.ค. 2569 ผู้บงการสั่ง "ไปค้นเสียงในเว็บฟรี แล้วก็เสียงพื้นใหม่ด้วย เสียง… |
-| 002490 | modern-world.js | 75 | 4K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
+| 002490 | modern-world.js | 75 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
 | 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/core/stateManager.js |
-| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 62K | ดึงไฟล์ src/modern/systems/worldSystem.js |
+| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 63K | ดึงไฟล์ src/modern/systems/worldSystem.js |
 | 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
 | 002560 | src/modern/systems/characterSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/characterSystem.js |
@@ -279,7 +279,8 @@
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 49K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
 | 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 186K | ดึงไฟล์ src/modern/systems/carSystem.js |
-| 002740 | modern-world.js | 154 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
+| 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 29K | ดึงไฟล์ src/modern/systems/marketSystem.js |
+| 002740 | modern-world.js | 157 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002750 | audio-engine.js | 4168 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
