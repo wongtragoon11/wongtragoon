@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232) ไม่ได้ถูกโหลดโดยตัวเกม
+   ใช้: node tools/build-tests/test-build.js   (ทำงานในโฟลเดอร์ชั่วคราว ไม่แตะไฟล์จริงในคลัง)
+   ทุกข้อคัดลอกไฟล์ที่ต้องใช้ไปโฟลเดอร์ชั่วคราว แก้ตามสถานการณ์ แล้วดูว่า build.js ทำถูกไหม */
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), crypto = require('crypto');
+const REPO = path.join(__dirname, '..', '..');
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ipo-build-test-'));
+const NEED = ['build.js', 'index.html', 'FILE_MAP.md', 'CLAUDE.md', 'firebase.rules', 'firestore.rules'];
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+function cpDir(a, b) { fs.mkdirSync(b, { recursive: true }); for (const e of fs.readdirSync(a, { withFileTypes: true })) { const s = path.join(a, e.name), d = path.join(b, e.name); e.isDirectory() ? cpDir(s, d) : fs.copyFileSync(s, d); } }
+function fresh() { fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true }); for (const f of NEED) if (fs.existsSync(path.join(REPO, f))) fs.copyFileSync(path.join(REPO, f), path.join(TMP, f)); cpDir(path.join(REPO, 'src'), path.join(TMP, 'src')); }
+function run(...a) { const r = cp.spawnSync(process.execPath, [path.join(TMP, 'build.js'), ...a], { encoding: 'utf8' }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') }; }
+const P = f => path.join(TMP, f), rd = f => fs.readFileSync(P(f), 'utf8'), wr = (f, t) => fs.writeFileSync(P(f), t);
+function blocks() { const h = fs.readFileSync(P('index.html')); const gt = Buffer.from('<script type="text/plain" id="game">'), et = Buffer.from('</script>'); const gs = h.indexOf(gt) + gt.length, ge = h.indexOf(et, gs); const ls = h.lastIndexOf(Buffer.from('<script>')) + 8, le = h.indexOf(et, ls); return { game: h.slice(gs, ge), loader: h.slice(ls, le), rest: sha(Buffer.concat([h.slice(0, gs), h.slice(ge, ls), h.slice(le)]).toString('latin1').replace(/ipo-build" content="\d+"/, 'ipo-build" content="X"')), build: /ipo-build" content="(\d+)"/.exec(h.slice(0, 4000).toString('latin1'))[1], all: sha(h) }; }
+let pass = 0, fail = 0; const T = (name, cond, extra) => { if (cond) { pass++; console.log('ผ่าน ' + name); } else { fail++; console.log('ตก   ' + name + (extra ? '\n     ' + String(extra).split('\n').slice(0, 6).join('\n     ') : '')); } };
+const edit = (f, a, b) => { const t = rd(f); if (!t.includes(a)) throw new Error('ไม่พบข้อความที่จะแก้ใน ' + f + ': ' + a); wr(f, t.replace(a, b)); };
+
+fresh(); const B0 = blocks();
+let r = run('--check');
+T('1 ไฟล์ตั้งต้น: ตรวจผ่าน index.html ตรงกับไฟล์ย่อยทุกไบต์', r.code === 0 && /ตรวจผ่านทั้งหมด/.test(r.out), r.out);
+r = run(); let B = blocks();
+T('2 ประกอบร่างโดยไม่ได้แก้อะไร: index.html ไม่ถูกเขียนใหม่ เลข ipo-build เดิม', r.code === 0 && B.all === B0.all, r.out);
+
+fresh(); edit('src/game/combat-system.js', 'function strike(', '/* ทดสอบประกอบร่าง */function strike(');
+r = run(); B = blocks();
+T('3 แก้ไฟล์ย่อยหนึ่งจุด: โค้ดเกมใน index.html เปลี่ยนเฉพาะจุดนั้น', r.code === 0 && B.game.toString().replace('/* ทดสอบประกอบร่าง */function strike(', 'function strike(') === B0.game.toString() && B.game.length === B0.game.length + Buffer.byteLength('/* ทดสอบประกอบร่าง */'), r.out);
+T('3ข ส่วนอื่นของ index.html (หน้าเว็บ คลังเสียง ตัวเริ่มเกม) ไม่เปลี่ยนแม้ไบต์เดียว', B.loader.equals(B0.loader) && B.rest === B0.rest);
+T('3ค เลข ipo-build เปลี่ยนเป็นเลขใหม่ 13 หลักที่มากกว่าเดิม', /^\d{13}$/.test(B.build) && +B.build > +B0.build, B.build + ' เดิม ' + B0.build);
+r = run('--check'); T('3ง ตรวจซ้ำหลังประกอบ: ผ่าน', r.code === 0, r.out);
+r = run(); T('3จ ประกอบซ้ำทันที: ไม่เขียนใหม่ เลขรุ่นไม่ขยับ', r.code === 0 && blocks().all === B.all, r.out);
+
+fresh(); edit('src/game/combat-system.js', 'function strike(', 'function strike(){if(){}}function strike_x(');
+const before = blocks().all; r = run();
+T('4 ไวยากรณ์ผิดลึกในฟังก์ชัน: หยุด ไม่เขียน index.html', r.code === 1 && /ไวยากรณ์ผิด/.test(r.out) && blocks().all === before, r.out);
+
+fresh(); edit('src/game/ui-manager.js', 'function say(', '/* ก */function say('); run();
+{ const h = fs.readFileSync(P('index.html')); const k = h.indexOf(Buffer.from('function render(')); fs.writeFileSync(P('index.html'), Buffer.concat([h.slice(0, k), Buffer.from('/* แก้ตรงๆ */'), h.slice(k)])); }
+edit('src/game/ui-manager.js', '/* ก */function say(', '/* ข */function say(');
+const b5 = blocks().all; r = run();
+T('5 มีคนแก้ index.html ตรงๆ แล้วแก้ไฟล์ย่อยด้วย: หยุด ไม่เขียนทับงานใน index.html', r.code === 3 && /ถูกแก้ตรงๆ/.test(r.out) && blocks().all === b5, r.out);
+r = run('--check'); T('5ข โหมดตรวจฟ้องว่าไม่ตรง', r.code === 1 && /ไม่ตรง/.test(r.out), r.out);
+
+fresh(); edit('src/game/security-guard.js', 'function sg99(', 'function  sg99(');
+r = run(); T('6 แตะไฟล์หวงห้าม security-guard.js หนึ่งตัวอักษร: หยุดทันที', r.code === 2 && /ไฟล์หวงห้ามถูกเปลี่ยน/.test(r.out) && blocks().all === B0.all, r.out);
+r = run('--check'); T('6ข โหมดตรวจก็หยุด', r.code === 2, r.out);
+r = run('--owner-approved-lock-update'); T('6ค ขออนุญาตโดยไม่ใส่คำสั่งของผู้บงการ: ไม่ยอม', r.code === 2, r.out);
+fresh(); edit('firebase.rules', '"pcard"', '"pcardx"'); r = run('--check'); T('7 แตะ firebase.rules: หยุดทันที', r.code === 2 && /firebase\.rules/.test(r.out), r.out);
+fresh(); fs.rmSync(P('firebase.rules')); r = run('--check'); T('7ข ลบ firebase.rules: หยุดทันที', r.code === 2 && /หายไป/.test(r.out), r.out);
+
+fresh(); wr('src/game/new-system.js', '// ระบบทดสอบ\n\n//#region [game 000015] ระบบใหม่ทดสอบ\nvar __NEWSYS232=1;\n//#endregion [game 000015]\n');
+r = run(); T('8 เพิ่มไฟล์ใหม่แต่ไม่จดใน FILE_MAP.md: หยุด', r.code === 1 && /FILE_MAP\.md ยังไม่มีชื่อไฟล์: new-system\.js/.test(r.out), r.out);
+wr('FILE_MAP.md', rd('FILE_MAP.md') + '\n- new-system.js ระบบทดสอบ\n'); r = run(); B = blocks();
+{ const g = B.game.toString(), g0 = B0.game.toString(), k = g.indexOf('var __NEWSYS232=1;'); T('8ข จดแล้วประกอบได้ โค้ดใหม่ไปอยู่ตรงลำดับที่กำหนด (หลังส่วน 000010 ก่อนส่วน 000020)', r.code === 0 && k > 0 && g.slice(0, k) + g.slice(k + 'var __NEWSYS232=1;'.length) === g0, r.out); }
+
+fresh(); wr('src/game/game-core.js', rd('src/game/game-core.js') + '\nvar x=1;\n'); r = run('--check'); T('9 มีโค้ดนอกส่วน //#region: หยุด (กันโค้ดที่จะไม่ถูกประกอบ)', r.code === 1 && /นอกส่วน/.test(r.out), r.out);
+fresh(); edit('src/game/game-core.js', '//#endregion [game 000020]', '//#endregion [game 000021]'); r = run('--check'); T('10 เครื่องหมายปิดส่วนเสีย: หยุด', r.code === 1, r.out);
+fresh(); edit('src/game/game-data.js', '//#region [game 000060]', '//#region [game 000050]'); edit('src/game/game-data.js', '//#endregion [game 000060]', '//#endregion [game 000050]'); r = run('--check'); T('11 เลขลำดับซ้ำกัน: หยุด', r.code === 1 && /เลขลำดับซ้ำ/.test(r.out), r.out);
+fresh(); wr('src/game/game-core.js', rd('src/game/game-core.js').replace(/\n/, '\r\n')); r = run('--check'); T('12 ไฟล์มีอักขระขึ้นบรรทัดแบบ Windows: หยุด', r.code === 1 && /CR/.test(r.out), r.out);
+fresh(); edit('src/game/ui-manager.js', 'function say(', "var __t='<\/script>';function say("); r = run(); T('13 โค้ดมีข้อความปิดแท็ก script: หยุด', r.code === 1 && /ปิดแท็ก script/.test(r.out) && blocks().all === B0.all, r.out);
+
+fresh(); edit('src/modern/systems/citizenSystem.js', 'try{', '/* ทดสอบ */try{'); r = run('--no-bump'); B = blocks();
+T('14 แก้ไฟล์ใน src/modern: ถูกดึงเข้าเกม และ --no-bump ไม่เปลี่ยนเลขรุ่น', r.code === 0 && B.game.toString().includes('/* ---- src/modern/systems/citizenSystem.js ---- */') && B.game.length === B0.game.length + Buffer.byteLength('/* ทดสอบ */') && B.build === B0.build, r.out);
+fresh(); edit('src/game/audio-engine.js', 'function sfx(', '/* ล */function sfx('); r = run('--build', '1899999999999'); T('15 กำหนดเลขรุ่นเอง', r.code === 0 && blocks().build === '1899999999999', r.out);
+fresh(); edit('src/game/security-guard.js', 'const FIREBASE_CONFIG', '/* x */const FIREBASE_CONFIG');
+r = run('--owner-approved-lock-update', 'ทดสอบ: ผู้บงการสั่งอนุญาตแก้ตัวเริ่มเกม'); B = blocks(); const lk = JSON.parse(rd('src/game/lock.json'));
+T('16 แก้ไฟล์หวงห้ามโดยมีคำสั่งอนุญาต: ประกอบได้ ตัวเริ่มเกมเปลี่ยน และจดคำสั่งอนุญาตไว้ในประวัติ', r.code === 0 && !B.loader.equals(B0.loader) && B.game.equals(B0.game) && lk.history.length >= 2 && /ทดสอบ: ผู้บงการสั่งอนุญาต/.test(lk.history[lk.history.length - 1].reason), r.out);
+fresh(); fs.rmSync(P('src/modern/systems/cafeSystem.js')); r = run('--check'); T('17 ไฟล์ที่ //#include อ้างถึงหายไป: หยุด', r.code === 1 && /ไม่พบไฟล์/.test(r.out), r.out);
+
+fs.rmSync(TMP, { recursive: true, force: true });
+console.log('\nสรุป: ผ่าน ' + pass + ' ข้อ ตก ' + fail + ' ข้อ');
+process.exit(fail ? 1 : 0);
