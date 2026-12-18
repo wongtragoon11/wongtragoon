@@ -6,7 +6,8 @@
      ไฟล์นี้ลงทะเบียนของเข้าตารางเดิม 3 ตารางตอนตั้งระบบ รูปเดียวกับที่ตารางสินค้ากลางใช้: รายการของในกระเป๋า (ST.MWI) ผลต่อร่างกาย (FOOD) และจังหวะการกิน (EATQ) ของระบบชีวิตประจำวัน มีตัวกัน mk_reg คอยตรวจและลงทะเบียนซ้ำ
    4 ไม่มีช่องเซฟใหม่ ของที่ซื้ออยู่ในกระเป๋า (bag) ช่องเดิม เซฟเก่าใช้ได้ทันที รหัสของขึ้นต้นด้วย k ตามด้วยตัวอักษรของแผง ไม่ซ้ำกับตารางสินค้ากลาง (ตรวจตอนเริ่ม)
    5 เสียง: จ่ายเงินใช้เสียงแบงก์และเหรียญตามจำนวนเงินจริง (ชุดเดิม) กินและดื่มใช้เสียงบันทึกจริงชุดเดิมของระบบชีวิตประจำวัน ระบบเสียงถามชุดที่ต้องถอดรหัสจาก sndNeed ของไฟล์นี้ (แก้วน้ำแข็งและเสียงเงิน)
-     ยังไม่มีเสียงบรรยากาศตลาดและเสียงทำอาหารของแผง (เตาถ่าน กระทะ ครก) เพราะต้องเป็นเสียงบันทึกจริงชุดใหม่ที่ผู้บงการเลือกเอง จึงไม่ใช้เสียงอื่นมาแทน
+     รอบ 234 (ผู้บงการสั่ง 18 ธ.ค. 2569 06:08 ว่าเสียงมีอยู่แล้วในชุดเสียงที่ส่งมา และ 06:16 ให้ทำต่อ): เพิ่มเสียงบรรยากาศผู้คนของตลาด (ชั้นลูป mwmk ดังตามระยะ) เสียงทำอาหารของแผงที่ตำแหน่งแผง และเสียงทำอาหารตอนซื้อ ดูหัวข้อ เสียงของตลาด ด้านล่าง
+     ของปิ้งย่าง ส้มตำ และน้ำผลไม้ปั่น ยังไม่มีเสียงทำอาหาร เพราะชุดเสียงไม่มีไฟล์เตาถ่าน ครก และเครื่องปั่นที่ชื่อตรง ไม่ใช้เสียงอื่นมาแทน
    ราคา: ที่มาอยู่ใน PSRC33 (ผู้เล่นฟังได้จากเมนูของทุกแผง) และ docs/rules/modern-world-add-r233.md
    แถวของ: [รหัส ชื่อ ลักษณนาม ราคาบาท อิ่ม น้ำ สดชื่น ตัวเลือก] หน่วยของค่าร่างกายเท่าตารางสินค้ากลาง (หนึ่งในสิบของคะแนน น้ำติดลบ = ทำให้คอแห้ง)
      ตัวเลือก: sp ใช้ช้อน (เสียงเปิดกล่อง) cr เคี้ยวกรอบ bite กี่คำ dr เครื่องดื่ม cup แก้วน้ำแข็งมีหลอด b1 ขวดดื่มรวดเดียว mx ถือได้กี่ชิ้น ===== */
@@ -122,7 +123,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
-   MK.buy++;MK.spent+=c.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?+A9.cash(c.p,0)||0:0}catch(e){}MK.lock=now+Math.min(2500,Math.round(t*1000)+150);
+   MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);
    tell('เจ้าซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+' '+cashNow()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
  /* ---------- เมนูของแผง ---------- */
  const title=s=>stName(s.k)+' '+s.who+'ถามว่า รับอะไรดี'+s.pol;
@@ -141,6 +142,40 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   tell('เจ้าเดินเข้ามาในตลาดนัดรื่นรมย์ แผงเรียงสองแถวตามทางเดินกลาง '+(L.length?'ตอนนี้เปิดอยู่ '+L.length+' แผง กด Tab เลือกแผง แล้วเดินไปกด Enter':'ตอนนี้ปิดทุกแผง แผงแรกของเช้าวันใหม่เปิด 5 นาฬิกา '+waitTxt(5,p)))};
  /* ---------- ชุดเสียงที่ต้องถอดรหัส (ระบบเสียงถาม ctxFiles): แก้วน้ำแข็งเมื่อถือน้ำแก้วของตลาด เสียงเงินเมื่ออยู่ใกล้ตลาด ---------- */
  const sndNeed=()=>{const o=[];try{const ST=STM();if(!MW.inMw||!ST||!ST.has())return o;const b=ST.get('bag')||{};if(Object.keys(b).some(k=>b[k]>0&&ITM[k]&&ITM[k].cup))o.push('mwice','mwstraw','mwslurp');if(inMk(SNDR))o.push('mwbill','mwcoin')}catch(e){}return o};
+ /* ---------- เสียงของตลาด (รอบ 234) เสียงบันทึกจริงจากชุดเสียงที่ผู้บงการส่งมา ตารางชุดเสียงอยู่ใน audioSystem.js (mwmkamb mwmkfry mwmkboil mwmkcut mwmkpour)
+    1 เสียงทำอาหารตอนซื้อ ตามของที่ซื้อจริง: ทอดหรือผัดในกระทะ ต้มหรือลวกในหม้อน้ำเดือด หั่นผลไม้ เทน้ำลงแก้ว ของที่ไม่มีเสียงตรง (ปิ้งย่าง ตำ ปั่น ตักข้าวแกง สับไก่) ไม่มีเสียงทำอาหาร
+    2 เสียงทำอาหารของแผง: แผงที่เปิดอยู่และมีเสียงตรง ดังจากตำแหน่งของแผงเป็นระยะ ทีละแผง ได้ยินในระยะ LV.R ก้าว ผู้เล่นฟังทิศเพื่อหาแผงได้
+    3 บรรยากาศผู้คน: ลูปเดียว ดังตามระยะจากขอบตลาด (0 ที่ AMB.R ก้าว เต็มเมื่ออยู่ในตลาด) และตามจำนวนแผงที่เปิด ในอาคารเบาและทึบตามตัวหรี่ของแผนที่ (MW.ambF) ---------- */
+ const AUD=()=>window.__AUDIO;
+ const CKS={mwmkfry:['kbpt','kckj','kfkp','kfkf','kfkj','kfsw','kfrn','kfkt','kjkt','kjrt','kllt','klgt','klpp','kltt','kmpk','kmpj','kmht','kmos'],
+  mwmkboil:['kbjk','kbje','kens','kety','kebk','keyt','kenr','knkm','knkp','knlm','knks'],
+  mwmkcut:['khsp','khtm','khfr','khmm','khml','khcp','khct'],
+  mwmkpour:['kbtf','kict','kicd','kicm','kikf','kiol','kiny','kikk','kikh']};
+ const CKD={mwmkfry:1.15,mwmkboil:.75,mwmkcut:.98,mwmkpour:2.56};/* ความยาวของไฟล์ที่ยาวที่สุดในชุด (วินาที) บวกเผื่อ เสียงเงินเริ่มหลังจากนี้ */
+ const CKI={};Object.keys(CKS).forEach(g=>CKS[g].forEach(id=>{CKI[id]=CKI[id]?'ซ้ำ':g}));
+ const ckOf=id=>{const g=CKI[id];return g&&g!=='ซ้ำ'?g:''};
+ const CK={n:0,last:''};
+ const LIFE={mwmkb:'mwmkboil',mwmke:'mwmkboil',mwmkf:'mwmkfry',mwmkh:'mwmkcut',mwmki:'mwmkpour',mwmkl:'mwmkfry',mwmkm:'mwmkfry',mwmkn:'mwmkboil'};
+ const LV={n:0,err:0,next:0,last:'',R:16,try:0};
+ const lifeList=p=>{const W0=Wd();if(!W0)return [];return SL.filter(s=>LIFE[s.k]&&isOpen(s,p)).map(s=>{const a=stRow(s.k);if(!a)return null;const x=W0.X0+a[1],y=W0.Y0+a[2];return{k:s.k,x,y,d:Math.hypot(S.x-x,S.y-y)}}).filter(c=>c&&c.d<=LV.R).sort((a,b)=>a.d-b.d).slice(0,3)};
+ const lifeTick=now=>{try{if(now<LV.next)return;LV.next=now+1000;if(!MW.inMw||typeof ambOn==='undefined'||!ambOn||document.hidden||now<MK.lock+400||!inMk(LV.R))return;
+   const A9=AUS();if(!A9||typeof A9.fxAt!=='function')return;const C=lifeList(tNow());if(!C.length)return;
+   const L=C.length>1?C.filter(c=>c.k!==LV.last):C,c=L[Math.floor(Math.random()*L.length)]||C[0];LV.try++;
+   if(A9.fxAt(LIFE[c.k],c.x,c.y,LV.R+2,.45))LV.n++;LV.last=c.k;LV.next=now+3000+Math.floor(Math.random()*2500)}catch(e){LV.err++;bad('เสียงทำอาหารของแผง',e)}};
+ const AMB={on:0,g:0,n:0,err:0,T:0,pan:0,d:-1,G:.34,R:45,F:'r_mwmkamb_1'};
+ const mkDist=()=>{try{const M=MT(),W0=Wd();if(!M||!W0)return 1e9;const l=S.x-W0.X0,t=S.y-W0.Y0,r=M.r;return Math.hypot(Math.max(r[0]-l,0,l-r[2]),Math.max(r[1]-t,0,t-r[3]))}catch(e){return 1e9}};
+ const ambG=(d,n)=>{if(!(d>=0)||!(n>0))return 0;return (d<=0?1:Math.pow(Math.max(0,1-d/AMB.R),1.6))*(.45+.55*Math.min(1,n/8))};/* d = ระยะจากขอบตลาด (ก้าว) n = จำนวนแผงที่เปิด คืน 0 ถึง 1 */
+ const ambPan=d=>{try{if(!(d>.5))return 0;const M=MT(),W0=Wd(),r=M.r,qx=Math.max(W0.X0+r[0],Math.min(W0.X0+r[2],S.x)),qy=Math.max(W0.Y0+r[1],Math.min(W0.Y0+r[3],S.y)),dx=qx-S.x,dy=qy-S.y,q=Math.hypot(dx,dy);if(!(q>.5))return 0;
+   const fx=DX[S.f],fy=DY[S.f],fl=Math.hypot(fx,fy)||1,pn=(dx*-(fy/fl)+dy*(fx/fl))/q*.8*Math.min(1,q/6);return Number.isFinite(pn)?Math.max(-.8,Math.min(.8,pn)):0}catch(e){return 0}};
+ const ambOff=()=>{try{if(AMB.on&&typeof HOOK!=='undefined'&&typeof HOOK.bedSet==='function')HOOK.bedSet('mwmk',null,0)}catch(e){}AMB.on=0;AMB.g=0};
+ const ambTick=now=>{try{if(now-AMB.T<300)return;AMB.T=now;if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;
+   if(!MW.inMw||typeof ambOn==='undefined'||!ambOn||document.hidden)return ambOff();
+   const d=mkDist();AMB.d=d;if(!(d<AMB.R))return ambOff();
+   let f=1;try{f=typeof MW.ambF==='function'?+MW.ambF():1}catch(e){f=1}if(!(f>=0&&f<=1))f=1;
+   const U=AUD(),g=AMB.G*ambG(d,openList(tNow()).length)*f*(U&&U.med?U.med():1);
+   if(!(g>.003)||!U||!U.KN||!U.KN.url[AMB.F])return ambOff();
+   if(!U.KN.buf[AMB.F]){if(U.knWant)U.knWant(AMB.F,1);return}
+   AMB.pan=ambPan(d);HOOK.bedSet('mwmk',AMB.F,g,AMB.pan,f<1?1500:20000,1,.8);AMB.on=1;AMB.n++;AMB.g=g}catch(e){AMB.err++;bad('เสียงบรรยากาศตลาดนัด',e)}};
  /* ---------- ข่าว F5 และคู่มือ U ของรอบ 233 ---------- */
  const H233='รอบ 233: ตลาดนัดรื่นรมย์ อาหารริมทางของกรุงเทพฯ '+SL.length+' แผง '+IT.length+' อย่าง';
  const NB233=['ตลาดนัดรื่นรมย์เปิดแล้ว อยู่บนลานกรวดของที่ดินว่าง ฝั่งใต้ของถนนเลียบเมือง ระหว่างร้านกาแฟรื่นรมย์กับร้านเช่ารถรื่นรมย์ ตรงกับทางม้าลายฝั่งตะวันออก กด M เลือก ทางเข้าตลาดนัดรื่นรมย์ แล้วเดินลงใต้ แผงเรียงสองแถวซ้ายและขวาของทางเดินกลาง กด Tab เลือกแผง',
@@ -148,7 +183,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'วิธีซื้อ '+HOW33,
   'แต่ละแผงเปิดปิดตามนาฬิกาของโลกปัจจุบันเหมือนตลาดจริง 1 ชั่วโมงจริงเท่ากับ 1 วันในเกม ทุกชั่วโมงจริงตลาดจึงหมุนครบทั้งวัน ตอนเช้ามีหมูปิ้งและโจ๊ก กลางวันมีข้าวแกง ข้าวมันไก่ ก๋วยเตี๋ยว และอาหารตามสั่ง ตอนเย็นมีส้มตำ ของทอด และผัดไทย กลางคืนมีข้าวต้มโต้รุ่งถึง 4 นาฬิกา ช่วง 4 ถึง 5 นาฬิกาปิดทุกแผง แผงที่ปิดอยู่ กด Enter แล้วเกมบอกว่าอีกกี่นาทีจะเปิด และแผงไหนเปิดอยู่ตอนนั้น',
   'ราคาตั้งจากราคาอาหารริมทางในกรุงเทพฯ ปี 2569 อาหารจานเดียว 35 ถึง 80 บาท ส่วนใหญ่ 45 ถึง 60 บาท ของปิ้งไม้ละ 10 ถึง 20 บาท น้ำแก้วละ 12 ถึง 35 บาท ฟังที่มาของราคาได้ในเมนูของทุกแผง',
-  'เสียงจ่ายเงิน เสียงกิน และเสียงดื่ม เป็นเสียงบันทึกจริงชุดเดิมของเกม เสียงบรรยากาศตลาดและเสียงทำอาหารของแต่ละแผงยังไม่มี จะเพิ่มเมื่อได้เสียงบันทึกจริงที่ตรงกับของจริง',
+  'เสียงจ่ายเงิน เสียงกิน และเสียงดื่ม เป็นเสียงบันทึกจริงชุดเดิมของเกม เสียงบรรยากาศผู้คนของตลาดและเสียงทำอาหารของแผงเพิ่มในรอบ 234 อ่านรายละเอียดในข่าวรอบ 234',
   'ประกาศโดย รักษ์ขนม'];
  const TT233='ตลาดนัดรื่นรมย์ รอบ 233',GD233=NB233.slice(0,NB233.length-1);
  const old233=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<233};
@@ -159,9 +194,26 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen233=()=>{try{menu('คู่มือ '+TT233,GD233.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 233',e)}};
  const gPut233=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r233!==gOpen233){G0.r233=gOpen233;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT233);if(!e){G.push([TT233,GD233.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD233.length||e[1].some((t,i)=>t!==GD233[i])){e[1]=GD233.slice();f++}}}catch(e){}return f};
+ /* ---------- ข่าว F5 และคู่มือ U ของรอบ 234 (เสียงของตลาด) ตัวตรวจตอนเริ่มของเกมบังคับว่าข่าวทุกรอบต้องมีคู่มือละเอียดของตัวเอง (window.__GOPEN รหัสรอบ) ---------- */
+ const H234='รอบ 234: เสียงของตลาดนัดรื่นรมย์ บรรยากาศผู้คนและเสียงทำอาหารของแผง';
+ const NB234=['ตลาดนัดรื่นรมย์มีเสียงบรรยากาศผู้คนแล้ว เริ่มได้ยินเมื่ออยู่ห่างขอบตลาดไม่เกิน '+AMB.R+' ก้าว ยิ่งเดินเข้าใกล้ยิ่งดัง ดังที่สุดเมื่ออยู่ในตลาด แผงเปิดมากเสียงผู้คนยิ่งหนาแน่น ช่วง 4 ถึง 5 นาฬิกาที่ปิดทุกแผง ตลาดเงียบ',
+  'แผงที่ทอดหรือผัด แผงที่ต้มหรือลวก รถเข็นผลไม้สด และแผงน้ำชง มีเสียงทำอาหารดังมาจากตำแหน่งของแผงเป็นระยะ เมื่อแผงเปิดอยู่และเจ้าอยู่ห่างแผงไม่เกิน '+LV.R+' ก้าว ฟังทิศของเสียงเพื่อเดินไปหาแผงได้',
+  'ตอนซื้อ ของที่ทอดหรือผัดมีเสียงทอดในกระทะ ของที่ต้มหรือลวกมีเสียงน้ำเดือด ผลไม้หั่นชิ้นมีเสียงมีดหั่น น้ำชงและน้ำเต้าหู้มีเสียงเทน้ำลงแก้ว จบแล้วจึงเป็นเสียงจ่ายเงิน',
+  'อยู่ในร้านกาแฟหรือในอาคาร เสียงผู้คนของตลาดจะเบาและทึบลง เมื่อปิดเสียงบรรยากาศของเกม เสียงของตลาดปิดด้วย',
+  'เสียงทั้งหมดเป็นเสียงบันทึกจริง ของปิ้งย่าง ส้มตำ และน้ำผลไม้ปั่น ยังไม่มีเสียงทำอาหาร เพราะยังไม่มีเสียงบันทึกจริงของเตาถ่าน ครก และเครื่องปั่นที่ตรงกับของจริง',
+  'ประกาศโดย รักษ์ขนม'];
+ const old234=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<234};
+ const nPut234=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r233'))return 0;/* รอข่าวรอบ 233 ลงก่อน ลำดับข่าวจะไม่สลับ */
+   const o=NEWS.find(n=>n&&n.gd==='r234'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old234(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-18',c:[C_MAP,C_FIX],gd:'r234',h:H234,b:NB234.slice()});return 1}catch(e){bad('ข่าวรอบ 234',e)}return 0};
+ const newsOk234=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r234');return !!n&&!NEWS.some(x=>x&&x!==n&&(old234(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const TT234='เสียงของตลาดนัดรื่นรมย์ รอบ 234',GD234=NB234.slice(0,NB234.length-1);
+ const gOpen234=()=>{try{menu('คู่มือ '+TT234,GD234.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 234',e)}};
+ const gPut234=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r234!==gOpen234){G0.r234=gOpen234;f++}}catch(e){}
+  try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT234);if(!e){G.push([TT234,GD234.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD234.length||e[1].some((t,i)=>t!==GD234[i])){e[1]=GD234.slice();f++}}}catch(e){}return f};
  /* ---------- ข้อความทั้งหมด ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
- const ALLT=()=>{const L=[PSRC33,HOW33,H233,TT233,hoursAll(),'ปิดเมนู','เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',nowTxt({h:12,mi:20,s:0}),waitTxt(5,{h:4,mi:10,s:0}),'ฟังรายการและราคาทั้งแผง','ฟังเวลาเปิดของทุกแผงในตลาด','ฟังที่มาของราคา'].concat(NB233,Object.values(DO));
+ const ALLT=()=>{const L=[PSRC33,HOW33,H233,TT233,hoursAll(),'ปิดเมนู','เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',nowTxt({h:12,mi:20,s:0}),waitTxt(5,{h:4,mi:10,s:0}),'ฟังรายการและราคาทั้งแผง','ฟังเวลาเปิดของทุกแผงในตลาด','ฟังที่มาของราคา'].concat(NB233,NB234,[H234,TT234],Object.values(DO));
   SL.forEach(s=>{L.push(title(s),priceList(s),stName(s.k),hrTxt(s))});IT.forEach(r=>{const c=ITM[r[0]];if(c)L.push(c.n,c.u,lineOf(c))});return L};
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   try{const ST=STM(),A9=AUS(),W0=Wd(),GD=GDS(),L9=LF(),M=MT();
@@ -185,16 +237,26 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    {const T9=TM();if(T9)T(T9.RATE===24,'ข่าวของตลาดบอกว่า 1 ชั่วโมงจริงเท่ากับ 1 วันในเกม แต่อัตราเร็วของนาฬิกาโลกปัจจุบันไม่ใช่ 24 เท่าแล้ว ต้องแก้ข้อความ')}
    T(waitTxt(5,{h:4,mi:0,s:0})==='จะเปิดในอีกประมาณ '+Math.ceil(60/rate())+' นาที'+(rate()!==1?'ตามเวลาจริง':'')&&waitTxt(5,null)===''&&/^ตอนนี้เวลา 7 นาฬิกาตรง/.test(nowTxt({h:7,mi:0}))&&/^ตอนนี้เวลา 7 นาฬิกา 5 นาที/.test(nowTxt({h:7,mi:5})),'ตัวบอกเวลาและเวลารอเปิดของแผงผิด');
    ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t)||MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))});
+   /* รอบ 234: เสียงของตลาด */
+   T(Object.keys(CKS).every(g=>CKS[g].length>0&&CKS[g].every(id=>!!ITM[id]&&CKI[id]===g))&&Object.keys(CKS).every(g=>CKD[g]>0&&CKD[g]<3),'ตารางเสียงทำอาหารของของในตลาดผิด (รหัสของไม่มีจริง ซ้ำสองชุด หรือไม่มีความยาว)');
+   T(Object.keys(LIFE).every(k=>!!SI[k]&&!!CKS[LIFE[k]]&&SI[k].it.some(id=>ckOf(id)===LIFE[k])),'เสียงทำอาหารของแผงไม่ตรงกับของที่แผงขาย');
+   T(IT.every(r=>{const g=ckOf(r[0]),c=ITM[r[0]];return !g||(g==='mwmkpour'?!!c.dr:!c.dr)}),'เสียงเทน้ำต้องเป็นเครื่องดื่ม เสียงทอด ต้ม หั่น ต้องเป็นของกิน');
+   T(ambG(0,14)===1&&ambG(AMB.R,14)===0&&ambG(0,0)===0&&ambG(10,14)>ambG(30,14)&&ambG(0,2)<ambG(0,9)&&ambG(5,14)<=1&&ambG(NaN,5)===0,'สูตรความดังของบรรยากาศตลาดผิด');
+   T(AMB.G>0&&AMB.G<=.5&&AMB.R>=30&&AMB.R<=49&&LV.R>=10&&LV.R<AMB.R,'ค่าความดังหรือระยะได้ยินของเสียงตลาดออกนอกช่วง');
+   if(A9&&A9.GRP9){T(['mwmkamb','mwmkfry','mwmkboil','mwmkcut','mwmkpour'].every(g=>!!A9.GRP9[g])&&A9.GRP9.mwmkamb[0]===1&&A9.GRP9.mwmkfry[0]===3&&A9.GRP9.mwmkboil[0]===4&&A9.GRP9.mwmkcut[0]===3&&A9.GRP9.mwmkpour[0]===1,'ชุดเสียงของตลาดนัดไม่ครบในตารางเสียง');
+    T(typeof A9.fx==='function'&&typeof A9.fxAt==='function'&&typeof A9.F34==='function'&&A9.F34().length===12&&A9.F34().includes(AMB.F),'ตัวเล่นเสียงหรือรายการไฟล์เสียงของตลาดนัดไม่ครบ')}
+   T(NB234.length===6&&NB234.every(t=>typeof t==='string'&&t.length>8)&&GD234.length===5&&NB234[0].includes('ไม่เกิน '+AMB.R+' ก้าว')&&NB234[1].includes('ไม่เกิน '+LV.R+' ก้าว'),'ข่าวหรือคู่มือเรื่องเสียงของตลาดไม่ครบ หรือระยะในข่าวไม่ตรงค่าจริง');
   }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
  MW.reg('market',{MK,IT,ITM,SL,SI,PSRC33,HOW33,H233,NB233,TT233,GD233,NEAR,KMAX,LOCKMAX,
   MT,stRow,stName,hrTxt,tNow,nowTxt,waitTxt,rate,openAt,isOpen,openList,openTxt,hoursAll,priceList,lineOf,title,atSt,inMk,buy,stM,regItems,regOk,sndNeed,inTick,riding,mkMenu,closeM,
   selfT,ALLT,HND,DO,put,nPut233,newsOk233,gOpen233,gPut233,
-  init:()=>{put();regItems();gPut233()},
-  start:()=>{put();regItems();gPut233();setTimeout(()=>{try{regItems();gPut233()}catch(e){}},4000)},
-  tick:now=>{try{inTick(now)}catch(e){bad('ลูปตลาดนัด',e)}
-   if(now-MK.tT>=2000){MK.tT=now;gPut233();if(!MK.nw&&MW.started){nPut233();MK.nw=newsOk233()?1:0}}},
+  CKS,CKD,CKI,ckOf,CK,LIFE,LV,lifeList,lifeTick,AMB,mkDist,ambG,ambPan,ambOff,ambTick,H234,NB234,TT234,GD234,nPut234,newsOk234,gOpen234,gPut234,
+  init:()=>{put();regItems();gPut233();gPut234()},
+  start:()=>{put();regItems();gPut233();gPut234();setTimeout(()=>{try{regItems();gPut233();gPut234()}catch(e){}},4000)},
+  tick:now=>{try{inTick(now)}catch(e){bad('ลูปตลาดนัด',e)}ambTick(now);lifeTick(now);
+   if(now-MK.tT>=2000){MK.tT=now;gPut233();gPut234();if(!MK.nw&&MW.started){nPut233();nPut234();MK.nw=newsOk233()&&newsOk234()?1:0}}},
   enter:()=>{MK.in=inMk(0)?1:0},
-  leave:()=>{MK.in=0;MK.lock=0;closeM()},
+  leave:()=>{MK.in=0;MK.lock=0;closeM();ambOff();LV.next=0},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ตลาดนัด: '+w))}catch(e){is.push('โลกปัจจุบัน ตลาดนัด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'market'},o||{}));
  R('mk_npc','แผงทั้ง 14 แผงของตลาดนัดรื่นรมย์ กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
@@ -206,4 +268,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('mk_guide','คู่มือละเอียดของรอบ 233',()=>!!window.__GOPEN&&window.__GOPEN.r233===gOpen233&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT233&&Array.isArray(x[1])&&x[1].length===GD233.length),()=>{gPut233()},{g:2500});
  R('mk_self','ข้อทดสอบตัวเองของตลาดนัด (ของ ราคา แผง เวลาเปิด จุดในแผนที่ เสียง ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('mk_err','ระบบตลาดนัดไม่ผิดพลาด',()=>MK.err===0,null);
+ R('mk_amb','ลูปบรรยากาศผู้คนของตลาดนัดดังเฉพาะตอนอยู่ในโลกปัจจุบัน เปิดเสียงบรรยากาศ อยู่ห่างขอบตลาดไม่เกิน 45 ก้าว และมีแผงเปิด',()=>{try{return !AMB.on||(!!MW.inMw&&typeof ambOn!=='undefined'&&!!ambOn&&mkDist()<AMB.R+3&&openList(tNow()).length>0)}catch(e){return true}},()=>{ambOff()},{g:3000});
+ R('mk_ambg','ความดังของบรรยากาศตลาดนัดเป็นตัวเลขและไม่เกินเพดาน',()=>Number.isFinite(AMB.g)&&AMB.g>=0&&AMB.g<=AMB.G+.001&&Number.isFinite(AMB.pan)&&Math.abs(AMB.pan)<=.8,()=>{ambOff();AMB.pan=0},{g:1000});
+ R('mk_life','ตัวจับจังหวะเสียงทำอาหารของแผงไม่ค้าง (รอบถัดไปไม่ไกลเกิน 12 วินาที)',()=>!(LV.next-Date.now()>12000),()=>{LV.next=0},{g:2000});
+ R('mk_snd','เสียงของตลาดนัดไม่ผิดพลาด',()=>AMB.err===0&&LV.err===0,null);
+ R('mk_news234','ข่าว F5 ของรอบ 234 อยู่และอยู่เหนือข่าวรอบ 233',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r233')||newsOk234(),()=>{nPut234()},{g:2500});
+ R('mk_guide234','คู่มือละเอียดของรอบ 234 (เสียงของตลาดนัด)',()=>!!window.__GOPEN&&window.__GOPEN.r234===gOpen234&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT234&&Array.isArray(x[1])&&x[1].length===GD234.length),()=>{gPut234()},{g:2500});
 })()}catch(e){console.error('R233 market',e);try{bugLog('รอบ 233','ตลาดนัดโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('market','ตั้งไฟล์',e)}catch(x){}}

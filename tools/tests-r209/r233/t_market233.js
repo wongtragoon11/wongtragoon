@@ -95,7 +95,7 @@ const MK = 'window.__MW.sys.market', W0 = 'window.__MW.sys.world', LF = 'window.
   // ---------- จ ข่าว คู่มือ และจบ ----------
   await wait(A, `${MK}.newsOk233()`, 12000);
   r = await A.ev(`(()=>{const M=${MK};const n=NEWS.find(x=>x&&x.gd==='r233'),o=NEWS.find(x=>x&&x.gd==='r230');const top=NEWS.slice().sort((a,b)=>b.id-a.id)[0];return {has:!!n,above:!!n&&!!o&&n.id>o.id,top:top&&top.gd,b:n?n.b.length:0,g:Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===M.TT233&&x[1].length===6),go:typeof window.__GOPEN.r233}})()`);
-  T('จ1 ข่าว F5 ของรอบ 233 อยู่บนสุด เหนือข่าวรอบ 230 มี 7 บรรทัด คู่มือ U มีหัวข้อตลาดนัดรื่นรมย์ 6 เรื่อง', r.has && r.above && r.top === 'r233' && r.b === 7 && r.g && r.go === 'function', r);
+  T('จ1 ข่าว F5 ของรอบ 233 อยู่เหนือข่าวรอบ 230 (ข่าวบนสุดคือรอบ 234 เสียงของตลาด) มี 7 บรรทัด คู่มือ U มีหัวข้อตลาดนัดรื่นรมย์ 6 เรื่อง', r.has && r.above && r.top === 'r234' && r.b === 7 && r.g && r.go === 'function', r);
   y = await hearA(async () => { await A.ev('(window.__GOPEN.r233(),1)'); await sleep(400) }, 300); m = await A.st();
   T('จ2 เปิดคู่มือตลาดนัดรื่นรมย์ได้ มี 6 เรื่องกับปุ่มกลับคู่มือเกม', m.mode === 'menu' && /^คู่มือ ตลาดนัดรื่นรมย์ รอบ 233/.test(m.t || '') && (m.items || []).length === 7, m); await playMode(A);
   // ออกจากโลกปัจจุบันตอนเมนูแผงเปิดอยู่: เมนูต้องปิด
