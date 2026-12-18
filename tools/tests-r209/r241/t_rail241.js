@@ -44,8 +44,12 @@ const RL = 'window.__MW.sys.rail', DS = 'window.__MW.sys.dist';
   T('ข6 นั่งในตู้ กด Tab เกมบอกว่าอยู่ในรถเลือกเป้าหมายไม่ได้', y.some(t => /^เจ้านั่งอยู่ในตู้โดยสารชั้น 3/.test(t) && /อยู่ในรถเลือกเป้าหมายไม่ได้/.test(t)), y);
   y = await hearA(async () => { await setU(660 + 13); await sleep(1200) }, 300); s = await st();
   T('ข7 ขบวนออก หัวรถจักรเปิดหวูด นายตรวจมาเจาะตั๋ว ตั๋วถูกเก็บ เงินไม่ถูกหักซ้ำ', s.on === 1 && s.t1 === 0 && s.cash === 485 && y.some(t => /^หัวรถจักรเปิดหวูด ขบวนรถธรรมดาออกจากสถานีรถไฟกลางแล้ว/.test(t)) && y.some(t => /^นายตรวจเดินมาตรวจตั๋ว เจ้ายื่นตั๋วรถไฟรถธรรมดา/.test(t)), { s, y });
-  let t0 = await now(); await setU(660 + 40); await sleep(3000); let ci = await snd('/^r_mwlclk_1$/', t0); s = await st();
+  let t0 = await now(); await setU(660 + 40); await sleep(3000); const eA = await A.ev(`(()=>{const v=${RL}.EG.v;return v?+v.s.playbackRate.value.toFixed(3):0})()`); let ci = await snd('/^r_mwlclk_1$/', t0); s = await st();
   T('ข8 รถวิ่ง ในตู้ได้ยินเสียงในตู้และล้อของตู้ตัวเองกระทบรอยต่อราง เสียงล้อทึบ (ฟังผ่านพื้น) ไม่เอียงซ้ายขวา', s.on === 1 && ci.length >= 3 && ci.every(e => e[4] === 2500 && e[3] === 0) && s.gi > 0, { n: ci.length, s });
+  // ---------- รอบ 242 (ผู้บงการสั่ง 19 ธ.ค. 2569 02:51) เดินในตู้ได้ ในตู้ได้ยินล้อบนราง เครื่องหัวรถจักรเร่งไต่ระดับ ----------
+  const eg = () => A.ev(`(()=>{const R=${RL},v=R.EG&&R.EG.v;return {on:R.RL.on,hap:R.RL.hap|0,horn:R.RL.horn|0,rt:v?+v.s.playbackRate.value.toFixed(3):0,er:+(R.EG.rt||0).toFixed(3),en:R.EG.n,eg:v?+v.g.gain.value.toFixed(3):0,gr:+R.RL.gr.toFixed(3),gl:+R.RL.gl.toFixed(3)}})()`);
+  { const p0 = await at(); for (let i = 0; i < 4; i++) { await key(A, 'ArrowUp', 300); await sleep(250); await key(A, 'ArrowRight', 250); await sleep(250) } await sleep(400); const p1 = await at(), e = await eg();
+    T('ฉ1 ระหว่างรถวิ่งกดปุ่มเดินแล้วเดินในตู้ได้ ยังนั่งรถไฟอยู่ ในตู้ได้ยินล้อบนรางและเครื่องหัวรถจักร ตอนออกตัวเครื่องเร่งไต่ระดับสูงกว่าเดินเบา', e.on === 1 && p1.z === 'mwt1' && p1.l !== p0.l && e.gr > .02 && e.gl > .01 && e.rt >= .82 && eA > 1, { p0, p1, e, eA }) }
   y = await hearA(async () => { await setU(660 + 26.4 + 4 + 26.4 + 1); await sleep(1200) }, 300); s = await st();
   T('ข9 ถึงสถานีระหว่างทาง เกมบอกชื่อสถานีและสถานีต่อไป ในตู้ไม่ได้ยินเสียงข้างนอก (รอบ 242)', y.some(t => /^ถึงสถานีบางซื่อ ขบวนจอดครู่เดียว สถานีต่อไป สถานีดอนเมือง/.test(t)) && s.gv === 0, { y, s });
   y = await hearA(async () => { await setU(360 + 2); await sleep(1500) }, 300); p = await at(); s = await st();
@@ -73,8 +77,13 @@ const RL = 'window.__MW.sys.rail', DS = 'window.__MW.sys.dist';
   T('ง1 ขบวนวิ่งผ่านจุดฟัง ล้อทุกเพลากระทบรอยต่อรางข้างตัว 30 ครั้ง (หัวรถจักร 6 เพลา ตู้โดยสาร 6 ตู้ ตู้ละ 4 เพลา)', ld.length >= 29 && ld.length <= 31, { n: ld.length, all: cl.length, gm });
   T('ง2 จังหวะเป็นทีละตู้: เสียงเป็นคู่ชิดกัน (ต๊อกๆ) มีช่วงเว้นกลางตู้ยาวกว่าช่วงระหว่างคู่อย่างน้อย 2.5 เท่า 6 ถึง 8 ช่วง (ตู้ละช่วง และช่วงในหัวรถจักร)', big >= 6 && big <= 8 && md > 60 && md < 400, { big, md, gp: gp.map(g => Math.round(g)) });
   T('ง3 ระหว่างขบวนผ่านได้ยินเครื่องยนต์หัวรถจักรและเสียงตัวขบวนวิ่ง', gs.some(g => g[0] > .02) && gs.some(g => g[1] > .02), gs);
+  // ---------- ฉ รอบ 242 หวูดลากยาวได้ยินแต่ไกล และเครื่องหัวรถจักรค่อยๆ ไต่ระดับตอนออกตัว (ยืนบนชานชาลา 1 สถานีอยุธยา ห่างขบวนที่เข้าชานชาลา 2) ----------
+  { await tpa(Z.Y, 417, 296); await sleep(400); const e0 = await eg(); await setU(360 - 41); await sleep(3000); const e1 = await eg();
+    T('ฉ2 ขบวนรถธรรมดาใกล้ถึงสถานีอยุธยา บีบหวูดลากยาวตั้งแต่ยังอยู่ไกล คนยืนข้างนอกได้ยิน', e1.hap > e0.hap, { e0, e1 });
+    await setU(400 - 1); await sleep(3500); const e2 = await eg(); await sleep(8000); const e3 = await eg();
+    T('ฉ3 ขบวนออกจากสถานีอยุธยา บีบหวูดลากยาว เครื่องหัวรถจักรค่อยๆ ไต่ระดับสูงขึ้น', e2.horn > e1.horn && e2.rt > 0 && e3.rt > e2.rt + .02 && e3.rt <= 1.181, { e1, e2, e3 }) }
   // ---------- จ ปิดท้าย ----------
   hl = await health(); const bs = badSay(ALL);
   T('จ1 จบทั้งเส้นทาง ตัวกันทุกข้อผ่าน ไม่มีข้อผิดพลาดของระบบใหม่ ไม่มีข้อความเสียที่ถูกอ่านออกไป', hl.ok && bs.length === 0 && ALL.every(t => !/undefined|NaN|\[object/.test(t)), { hl, bs: bs.slice(0, 3) });
-  await H.close(); process.exit(done('รอบ 241 รถไฟทางไกลและเสียงล้อกระทบรางทีละตู้ 23 ข้อ') ? 1 : 0);
+  await H.close(); process.exit(done('รอบ 241 รถไฟทางไกลและเสียงล้อกระทบรางทีละตู้ 26 ข้อ (รอบ 242 เพิ่ม 3 ข้อ)') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2) });

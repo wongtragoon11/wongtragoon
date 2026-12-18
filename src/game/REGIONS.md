@@ -282,7 +282,7 @@
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 33K | ดึงไฟล์ src/modern/systems/trainSystem.js |
-| 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 41K | ดึงไฟล์ src/modern/systems/railSystem.js |
+| 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 46K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002740 | modern-world.js | 163 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002750 | audio-engine.js | 4168 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 | 002760 | combat-system.js | 1660 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
