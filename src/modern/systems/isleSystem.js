@@ -10,7 +10,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const DS=MW.sys.dist,IS=DS&&DS.ISLE;if(!IS||!DS.ZM||!DS.ZM.mw3||!DS.ZM.mw4||!DS.ZM.mwy1||!DS.ZM.mwf1||!DS.ZM.mwk1||!IS.KT)throw new Error('ไม่มีผังเกาะเมือง');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,EC=()=>MW.sys.econ,AUS=()=>MW.sys.audio,AUD=()=>window.__AUDIO;
  const Z3=DS.ZM.mw3,Z4=IS.Z4,ZY=IS.ZY,ZF=IS.ZF,ZK=IS.ZK,KT=IS.KT,YC=IS.YC,ISN=IS.ISN,PSK=IS.PSK,BR9='สะพานปรีดี-ธำรง';
- const IL={on:0,md:'',to:'',dep:0,arr:0,go:0,dst:'',bx:0,by:0,lock:0,err:0,sayT:0,fy:0,kr:0,buy:0,stp:0,wor:0,don:0,br:0,ex:0,kick:0,warn:0,rec:0,sndT:0,gf:0,tT:0,nw:0,kend:0,cab:0};
+ const IL={on:0,md:'',to:'',dep:0,arr:0,go:0,dst:'',bx:0,by:0,lock:0,err:0,sayT:0,fy:0,kr:0,buy:0,stp:0,wor:0,don:0,br:0,ex:0,kick:0,warn:0,rec:0,sndT:0,gf:0,tT:0,nw:0,kend:0,cab:0,cs:-1,cpb:0,cpd:0,cpl:0,cpx:0,nw3:0};
  const bad=(w,e)=>{IL.err++;MW.er('isle',w,e)};
  const tell=(t,i)=>MW.tell(t,i);
  const srv=()=>{try{const v=+MW.sys.time.sNow();if(Number.isFinite(v)&&v>1e12)return v}catch(e){}return Date.now()};
@@ -116,7 +116,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ถนนโรจนะอยู่ทางใต้ มีอาคารพิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา ปลายถนนทางตะวันออกคือเชิง'+BR9+' เดินข้ามไปฝั่งสถานีรถไฟได้ทุกเวลา',
   'โบราณสถาน 4 แห่งเก็บค่าเข้าชมคนไทยแห่งละ '+FEE+' บาท วิหารพระมงคลบพิตรเข้าฟรี เรือข้ามฟาก '+FARE+' บาท วิ่ง 5 ถึง 20 นาฬิกา รถตุ๊กตุ๊กเหมาชั่วโมงละ '+KH+' บาท',
   'รถยังไม่วิ่งบนถนนของเกาะเมืองในรอบนี้ กด M เลือกที่หมายแล้วกด Enter เกมเดินอัตโนมัติไปให้ กด Tab เลือกสิ่งรอบตัว กด R ฟังว่ายืนอยู่ตรงไหน'];
- const MKT=['ตลาดเจ้าพรหม ตลาดเก่าแก่ของเกาะเมืองอยุธยา อยู่ตรงที่ถนนนเรศวรมาบรรจบถนนอู่ทอง ชื่อตลาดมาจากศาลพระพรหมริมถนนนเรศวร','เป็นตลาดเช้า คึกคักที่สุดตั้งแต่เช้ามืดถึงก่อนเที่ยง มีอาหาร ขนมไทย ผัก ปลา เนื้อสัตว์ เสื้อผ้า ร้านทอง และร้านก๋วยเตี๋ยวขึ้นชื่อ','ในเกมรอบนี้เดินชมตลาดและสแกนสะสมตราประทับได้ แผงขายของยังไม่เปิดขาย'];
+ const MKT=['ตลาดเจ้าพรหม ตลาดเก่าแก่ของเกาะเมืองอยุธยา อยู่ตรงที่ถนนนเรศวรมาบรรจบถนนอู่ทอง ชื่อตลาดมาจากศาลพระพรหมริมถนนนเรศวร','เป็นตลาดเช้า คึกคักที่สุดตั้งแต่เช้ามืดถึงก่อนเที่ยง มีอาหาร ขนมไทย ผัก ปลา เนื้อสัตว์ เสื้อผ้า ร้านทอง และร้านก๋วยเตี๋ยวขึ้นชื่อ','ของจริงไม่มีเวลาเปิดปิดทางการ แต่ละร้านเปิดปิดไม่พร้อมกัน ในเกมมีแผงขายของกิน 7 แผง เปิดตั้งแต่เช้ามืด ส่วนใหญ่เก็บร้านก่อนบ่าย กด Tab หาแผง ยืนที่แผงแล้วกด Enter ซื้อ ราคาเท่ากับของชนิดเดียวกันที่ตลาดนัดรื่นรมย์','ร้านหมูปิ้งเจ้าดังและร้านชาของตลาดจริงอยู่ฝั่งตรงข้ามท่าเรือข้ามฟาก ในเกมแผงหมูปิ้งและแผงชาจึงอยู่มุมตลาดด้านท่าเรือ ริมถนนนเรศวร'];
  /* ---------- นั่งเรือ นั่งรถ ปุ่ม และที่อยู่ ---------- */
  const rideTxt=()=>{if(!IL.on)return '';const ms=srv();if(IL.md==='f')return ms<IL.dep?'เจ้านั่งอยู่บนเรือข้ามฟาก เรือออกในอีก '+secTxt((IL.dep-ms)/1000)+' ไป'+SIDE[IL.to]:'เจ้านั่งอยู่บนเรือข้ามฟาก กลาง'+PSK+' ถึง'+SIDE[IL.to]+'ในอีก '+secTxt((IL.arr-ms)/1000);
   const q=KT[IL.to];return 'เจ้านั่งอยู่บนรถตุ๊กตุ๊ก ไป'+(q?q[3]:'')+' ถึงในอีก '+secTxt((IL.arr-ms)/1000)};
@@ -158,10 +158,54 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen242=()=>{try{menu('คู่มือ '+TT242,GD242.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'iyguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 242',e)}};
  const gPut242=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r242!==gOpen242){G0.r242=gOpen242;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT242);if(!e){GX.push([TT242,GD242.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD242.length){e[1]=GD242.slice();f++}}}catch(e){}return f};
+ /* ---------- รอบ 243 แผงขายของกินในตลาดเจ้าพรหม 7 แผง (ผู้บงการสั่ง 19 ธ.ค. 2569 05:10 ทำต่อ ข้อมูลจริงและแหล่ง docs/rules/modern-world-add-r243.md)
+    ชื่อแผงและที่ตั้งอยู่ในตัวสร้างเมือง (ISLE.CPP) ของที่ขายใช้รหัสและราคาเดียวกับตลาดนัดรื่นรมย์ (marketSystem.js ตาราง IT) จึงไม่มีของใหม่และไม่มีช่องเซฟใหม่
+    ตลาดเช้า เวลาเปิดปิดตามนาฬิกาของโลกปัจจุบัน แผงเปิดเช้ามืด ปิดไม่เกิน 18 นาฬิกา คนขายทำของก่อนแล้วจึงรับเงิน (เสียงชุดเดิมของตลาดนัด ไม่ดังทับกัน) ---------- */
+ const MKS=()=>MW.sys.market,CPR=2.6;
+ const CPS=[[5,10,'พ่อค้า','ครับ',['kbjk','kbje','kbpt','kbtf']],[6,13,'แม่ค้า','ค่ะ',['kckw','kcpn','kcpk','kcs2','kckj']],[7,18,'พ่อค้า','ครับ',['kens','kety','kenr']],[6,18,'แม่ค้า','ค่ะ',['khsp','khtm','khfr','khmm','khml','khcp']],
+  [6,14,'แม่ค้า','ค่ะ',['kjkk','kjkt','kjkb','kjbl','kjlc']],[5,14,'แม่ค้า','ค่ะ',['kict','kicd','kikf','kiol','kiny']],[5,11,'พ่อค้า','ครับ',['kamp','kakn']]].map((a,k)=>({k,n:IS.CPP&&IS.CPP[k]?IS.CPP[k][0]:'แผงในตลาดเจ้าพรหม',o:a[0],c:a[1],who:a[2],pol:a[3],it:a[4]}));
+ const shutCs=()=>{try{mode='play';mn=null}catch(e){}};
+ const cpAt=(k,r)=>{try{if(!MW.inMw||DS.here()!==Z4)return false;const w=DS.PTL.find(q=>q.npc==='mwics'&&q.sk===k);return !!w&&Math.hypot(S.x-w.x,S.y-w.y)<=(r||CPR)}catch(e){return false}};
+ const cpHours=()=>'เวลาเปิดของแผงในตลาดเจ้าพรหม '+CPS.map(s=>s.n+' '+s.o+' ถึง '+s.c+' นาฬิกา').join(' ');
+ const cpPrice=s=>{try{const M=MKS();return s.n+' '+s.it.map(id=>M.lineOf(M.ITM[id])).join(' ')}catch(e){return s.n}};
+ const cpEff=c=>{try{const L9=MW.sys.life;return L9&&L9.effTxt?L9.effTxt(c.f)||'':''}catch(e){return ''}};
+ const cpOpenTxt=p=>{try{const M=MKS(),L=CPS.filter(s=>M.isOpen(s,p));return L.length?'แผงที่เปิดอยู่ตอนนี้ '+L.map(s=>s.n).join(' '):'ตอนนี้ทุกแผงในตลาดเจ้าพรหมยังไม่เปิดหรือเก็บร้านแล้ว'}catch(e){return ''}};
+ const cpBuy=(k,id)=>{try{const s=CPS[k],M=MKS(),c=M&&M.ITM?M.ITM[id]:null,st=ST(),E=EC();if(!s||!c||s.it.indexOf(id)<0||!st||!E)return false;
+   if(!cpAt(k)){IL.cpd++;tell('ต้องยืนที่'+s.n+'ก่อนจึงซื้อได้ กด Tab หา'+s.n,1);return false}
+   const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'เก็บร้านแล้ว '+M.hrTxt(s)+' '+M.nowTxt(p)+' ปิดเมนู',1);return false}
+   const now=Date.now();if(now<IL.cpl){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
+   const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.MWI[id].mx:c.mx,KM=Math.min(M.KMAX||60,st.BN||M.KMAX||60);
+   if(have+1>mx){tell('เจ้าถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+KM+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
+   const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
+   if(!st.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
+   IL.cpb++;let t0=0,t=0;try{const A9=AUS(),g=M.ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=+M.CKD[g]||0}t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}
+   IL.cpl=now+Math.min(3900,Math.round((t0+t)*1000)+150);
+   tell('เจ้าซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
+ const cpM=w=>{try{const k=w?w.sk:-1,s=CPS[k],M=MKS();if(!s)return;if(!M||!M.ITM||typeof M.tNow!=='function')return tell(s.n+'ยังขายไม่ได้ตอนนี้ ระบบตลาดยังไม่พร้อม ลองใหม่อีกครั้ง',1);
+   const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;return tell(s.n+'ยังไม่เปิด '+M.hrTxt(s)+' '+M.nowTxt(p)+' '+M.waitTxt(s.o,p)+' '+cpOpenTxt(p),1)}
+   IL.cs=k;const it=s.it.map(id=>{const c=M.ITM[id],e=cpEff(c);return{t:M.lineOf(c)+(e?' '+e:''),id}}).concat([{t:'ฟังรายการและราคาทั้งแผง',a:'pl'},{t:'ฟังเวลาเปิดของทุกแผงในตลาดเจ้าพรหม',a:'hr'},{t:'ฟังวิธีซื้อ '+M.HOW33,a:'i'},{t:'ปิดเมนู',a:'x'}]);
+   menu(s.n+' '+s.who+'ถามว่า รับอะไรดี'+s.pol,it,{mw:'iycs',ent:x=>{if(!x)return;if(x.a==='pl')return tell(cpPrice(s),1);if(x.a==='hr')return tell(cpHours(),1);if(x.a==='i')return tell(M.HOW33,1);if(x.a==='x'){shutCs();return tell('ปิดเมนู',1)}cpBuy(k,x.id)}})}catch(e){bad('เมนูแผงในตลาดเจ้าพรหม',e)}};
+ const cpTick=()=>{try{if(mode==='menu'&&!!mn&&mn.mw==='iycs'&&!cpAt(IL.cs,5)){IL.cpx++;shutCs();tell('เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}}catch(e){bad('ปิดเมนูแผงในตลาดเจ้าพรหม',e)}};
+ /* ข่าว F5 และคู่มือ U รอบ 243 */
+ const H243='รอบ 243: แผงขายของกินในตลาดเจ้าพรหมเปิดแล้ว 7 แผง';
+ const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด V เพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',
+  'ตลาดเจ้าพรหมเป็นตลาดเช้า ของจริงไม่มีเวลาเปิดปิดทางการ แต่ละร้านเปิดปิดไม่พร้อมกัน ในเกมเปิดปิดตามนาฬิกาของโลกปัจจุบัน '+cpHours(),
+  'ร้านหมูปิ้งเจ้าดังและร้านชาของตลาดจริงอยู่ฝั่งตรงข้ามท่าเรือข้ามฟาก ในเกมแผงหมูปิ้งและแผงชาจึงอยู่มุมตลาดด้านท่าเรือ ริมถนนนเรศวร',
+  'ราคาเท่ากับของชนิดเดียวกันที่ตลาดนัดรื่นรมย์ คนขายทำของให้ก่อนแล้วจึงรับเงิน ใช้เสียงทอด ลวก หั่น และเทน้ำชุดเดิมที่เป็นเสียงบันทึกจริง','ประกาศโดย รักษ์ขนม'];
+ const TT243='ตลาดเจ้าพรหม แผงขายของกิน 7 แผง รอบ 243',GD243=NB243.slice(0,NB243.length-1);
+ const old243=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<243};
+ const nPut243=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r242'))return 0;
+   const o=NEWS.find(n=>n&&n.gd==='r243'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old243(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-19',c:[C_MAP,C_ITEM],gd:'r243',h:H243,b:NB243.slice()});return 1}catch(e){bad('ข่าวรอบ 243',e);return 0}};
+ const newsOk243=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r243');return !!n&&!NEWS.some(x=>x&&x!==n&&(old243(x)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const gOpen243=()=>{try{menu('คู่มือ '+TT243,GD243.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'iyguide3',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 243',e)}};
+ const gPut243=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r243!==gOpen243){G0.r243=gOpen243;f++}}catch(e){}
+  try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT243);if(!e){GX.push([TT243,GD243.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD243.length){e[1]=GD243.slice();f++}}}catch(e){}return f};
  /* ---------- จุดที่กด Enter ได้ ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
- const HND={mwifb:ferry,mwisg:()=>lines('ป้ายแผนที่'+ISN,SIGN(),'iysign'),mwitk:kMenu,mwiti:booth,mwiwo:worship,mwiqr:qr,mwimk:()=>lines('ป้ายตลาดเจ้าพรหม',MKT,'iymkt'),mwibr:bridge,mwiex:leave,mwiin:hist};
- const DO={mwifb:'ลงเรือข้ามฟาก',mwisg:'ฟังป้ายแผนที่เกาะเมือง',mwitk:'เหมาหรือเรียกรถตุ๊กตุ๊ก',mwiti:'ซื้อตั๋วเข้าชมหรือเข้าวิหาร',mwiwo:'ไหว้พระและทำบุญ',mwiqr:'สแกนเก็บตราประทับ',mwimk:'ฟังป้ายตลาดเจ้าพรหม',mwibr:'เดินข้ามสะพานปรีดี-ธำรง',mwiex:'ออกจากโบราณสถาน',mwiin:'ฟังประวัติ'};
- const ALLT=()=>[FHOW,H242,TT242,KHOW,SHOW,LHOW,fInfo('Y'),fInfo('I'),secTxt(5),secTxt(150)].concat(NB242,SIGN(),MKT,bookL(),Object.values(HIS).flat(),Object.values(WO).flat(),PL);
+ const HND={mwifb:ferry,mwisg:()=>lines('ป้ายแผนที่'+ISN,SIGN(),'iysign'),mwitk:kMenu,mwiti:booth,mwiwo:worship,mwiqr:qr,mwimk:()=>lines('ป้ายตลาดเจ้าพรหม',MKT.concat([cpHours()]),'iymkt'),mwics:cpM,mwibr:bridge,mwiex:leave,mwiin:hist};
+ const DO={mwifb:'ลงเรือข้ามฟาก',mwisg:'ฟังป้ายแผนที่เกาะเมือง',mwitk:'เหมาหรือเรียกรถตุ๊กตุ๊ก',mwiti:'ซื้อตั๋วเข้าชมหรือเข้าวิหาร',mwiwo:'ไหว้พระและทำบุญ',mwiqr:'สแกนเก็บตราประทับ',mwimk:'ฟังป้ายตลาดเจ้าพรหม',mwics:'ซื้อของกินที่แผงในตลาดเจ้าพรหม',mwibr:'เดินข้ามสะพานปรีดี-ธำรง',mwiex:'ออกจากโบราณสถาน',mwiin:'ฟังประวัติ'};
+ const ALLT=()=>[FHOW,H242,TT242,KHOW,SHOW,LHOW,fInfo('Y'),fInfo('I'),secTxt(5),secTxt(150)].concat(NB242,NB243,[H243,TT243,cpHours()],CPS.map(s=>cpPrice(s)),SIGN(),MKT,bookL(),Object.values(HIS).flat(),Object.values(WO).flat(),PL);
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    T([0,5,9.9,10,15,19.9,20,25,30,39.9].every(u=>{const f=fAt(u*1000);return Number.isFinite(f.left)&&f.left>0&&f.left<=FDK&&f.pp>=0&&f.pp<=1})&&fAt(0).st==='Y'&&fAt(12000).st==='YI'&&fAt(22000).st==='I'&&fAt(32000).st==='IY','ตารางเรือข้ามฟากผิด');
    T(fWait('Y',1000)===0&&fWait('Y',9000)>0&&fWait('I',21000)===0&&Math.abs(fWait('I',5000)-15)<1e-6&&fWait('Y',35000)>0,'เวลารอเรือผิด');
@@ -173,11 +217,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T(DS.walkAt(ZF.X0+6,ZF.Y0+3)&&[...Array(8)].every((v,i)=>DS.walkAt(ZK.X0+4,ZK.Y0+1+3*i)),'ที่นั่งบนเรือหรือในรถตุ๊กตุ๊กไม่อยู่บนช่องที่เดินได้');
    T(Object.keys(HIS).every(k=>DS.PTL.some(w=>w.npc==='mwiin'&&(w.sk+','+w.i)===k))&&DS.PTL.filter(w=>w.npc==='mwiin').every(w=>!!HIS[w.sk+','+w.i]),'ประวัติกับจุดในโบราณสถานไม่ตรงกัน');
    T(kDur('I','Y')===30&&kDur('H','R')>=6&&kDur('H','R')<=25,'เวลานั่งรถตุ๊กตุ๊กผิด');
+   T(CPS.length===7&&CPS.length===(IS.CPP||[]).length&&CPS.every(s=>!!s.n&&Number.isInteger(s.o)&&Number.isInteger(s.c)&&s.o>=0&&s.o<s.c&&s.c<=18&&s.it.length>0&&s.it.every(id=>!!(MKS()&&MKS().ITM&&MKS().ITM[id]))&&DS.PTL.filter(w=>w.npc==='mwics'&&w.sk===s.k&&DS.walkAt(w.x,w.y)).length===1),'แผงในตลาดเจ้าพรหมผิด เวลา ของ หรือจุดไม่ครบ');
+   T(IS.CPP.every((a,i)=>IS.CPP.every((b,j)=>i>=j||Math.hypot(a[1]-b[1],a[2]-b[2])>=6)),'แผงในตลาดเจ้าพรหมอยู่ชิดกันเกินไป');
    const s=STM();if(s&&s.SCH)T(['ist','ifee','idon','iwor','ify','ifsp','itk','ikx'].every(k=>!!s.SCH[k]),'ช่องเซฟของเกาะเมืองไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('isle',{IL,IS,FC,FDK,FRN,FOPEN,FARE,FW,FG,FR,KH,KHR,FEE,TK0,TK1,OP1,PL,HIS,WO,KT,fAt,fWait,fOpen,sOpen,kLeft,kOn,kDur,srv,mins,bookL,book,rideTxt,key,recover,selfT,ALLT,HND,DO,H242,NB242,TT242,
+ MW.reg('isle',{IL,CPS,cpAt,cpM,cpBuy,cpHours,cpPrice,cpTick,H243,NB243,TT243,nPut243,newsOk243,gOpen243,gPut243,IS,FC,FDK,FRN,FOPEN,FARE,FW,FG,FR,KH,KHR,FEE,TK0,TK1,OP1,PL,HIS,WO,KT,fAt,fWait,fOpen,sOpen,kLeft,kOn,kDur,srv,mins,bookL,book,rideTxt,key,recover,selfT,ALLT,HND,DO,H242,NB242,TT242,
   on:()=>!!IL.on,whereTxt:()=>IL.on?rideTxt():'',
-  init:()=>{MW.npcPut(HND,DO);gPut242()},
-  tick:now=>{try{if(IL.on)rideTick();else if(MW.inMw)recover();if(MW.inMw){closeTick(now);kTick()}sndTick(now);if(now-IL.tT>=2000){IL.tT=now;gPut242();if(MW.started){nPut242();if(newsOk242())IL.nw=1}}}catch(e){bad('ลูปเกาะเมือง',e)}},
+  init:()=>{MW.npcPut(HND,DO);gPut242();gPut243()},
+  tick:now=>{try{if(IL.on)rideTick();else if(MW.inMw)recover();if(MW.inMw){closeTick(now);kTick();cpTick()}sndTick(now);if(now-IL.tT>=2000){IL.tT=now;gPut242();gPut243();if(MW.started){nPut242();nPut243();if(newsOk242())IL.nw=1;if(newsOk243())IL.nw3=1}}}catch(e){bad('ลูปเกาะเมือง',e)}},
   leave:()=>{IL.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('เกาะเมืองอยุธยา: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'isle'},o||{}));
@@ -186,6 +232,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('is_stuck','ไม่มีคนค้างอยู่บนเรือหรือในรถตุ๊กตุ๊กโดยไม่ได้นั่ง',()=>!MW.inMw||IL.on||(DS.here()!==ZF&&DS.here()!==ZK),()=>{recover()},{g:1500});
  R9('is_hire','เวลาเหมารถตุ๊กตุ๊กไม่เกิน 24 ชั่วโมงของเกม',()=>kLeft()<=KHR*24,()=>{endHire('')});
  R9('is_news','ข่าวและคู่มือของรอบ 242 อยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!IL.nw||(newsOk242()&&!!window.__GOPEN&&window.__GOPEN.r242===gOpen242),()=>{nPut242();gPut242()});
+ R9('is_news243','ข่าวและคู่มือของรอบ 243 แผงในตลาดเจ้าพรหมอยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!IL.nw3||(newsOk243()&&!!window.__GOPEN&&window.__GOPEN.r243===gOpen243),()=>{nPut243();gPut243()});
+ R9('is_cpmenu','เมนูของแผงในตลาดเจ้าพรหมไม่ค้างเปิดเมื่อเดินห่างจากแผง',()=>!(mode==='menu'&&!!mn&&mn.mw==='iycs')||cpAt(IL.cs,5),()=>{shutCs()},{g:1500});
  R9('is_snd','เสียงเรือข้ามฟากไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||IL.gf===0,()=>{sndOff()},{g:1500});
  R9('is_self','ตารางเรือ ผัง จุด ประวัติ และข้อความของเกาะเมืองถูกต้อง',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R242 isle',e);try{bugLog('รอบ 242','ระบบเกาะเมืองอยุธยาตั้งไม่สำเร็จ '+e)}catch(x){}}
