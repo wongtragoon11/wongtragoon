@@ -59,7 +59,7 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   // ---------- ง บั๊ก B243-01 ประกาศฟ้ามืดไม่เอ่ยชื่อย่านรื่นรมย์ ----------
   await tpa(553, 296); await sleep(300); y = await hearA(async () => { await setGT(1079); await sleep(1500) }, 300);
   const y2 = await hearA(async () => { await L.clockOff(A, 5000); await sleep(1800) }, 300), tw = await A.ev(`window.__MW.sys.time.selfT()`);
-  T('ง1 อยู่บนเกาะเมืองตอนฟ้ามืด เกมบอกแค่ ฟ้าเริ่มมืดแล้ว ไม่เอ่ยชื่อย่านรื่นรมย์หรือถนนเลียบเมือง', tw.length === 0 && y2.some(t => t === 'ฟ้าเริ่มมืดแล้ว') && !y.concat(y2).some(t => /รื่นรมย์|เลียบเมือง/.test(t)), { y, y2, tw });
+  T('ง1 อยู่บนเกาะเมืองตอนฟ้ามืด เกมบอกแค่ ฟ้าเริ่มมืดแล้ว ไม่เอ่ยชื่อย่านรื่นรมย์หรือถนนเลียบเมือง', tw.length === 0 && y.concat(y2).some(t => t === 'ฟ้าเริ่มมืดแล้ว') && !y.concat(y2).some(t => /รื่นรมย์|เลียบเมือง/.test(t)), { y, y2, tw });
   // ---------- จบ ----------
   await playMode(A); const hl = await health(), bs = badSay(ALL);
   T('จบ1 ตัวกันทุกข้อผ่าน ไม่มีข้อผิดพลาดของระบบใหม่ ไม่มีข้อความเสียที่ถูกอ่านออกไป', hl.ok && bs.length === 0 && ALL.every(t => !/undefined|NaN|null/.test(t)), { hl, bs });

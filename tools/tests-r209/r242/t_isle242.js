@@ -24,7 +24,7 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   // ---------- ก ตัวกัน ----------
   await tp(A, 300, 326); await sleep(500); await setv(A, 'cash', 1000); await tx(A, 'd.bag=window.__MW.sys.state.ST.BAG0();d.hun=800;d.thi=800;d.ene=900');
   let r = await A.ev(`(()=>{const I=${IS},D=${DS},G=window.__MW.G;return {is:I.selfT(),ds:D.selfT(),ids:G.filter(q=>q.sys==='isle').map(q=>q.id),dup:G.length-new Set(G.map(q=>q.id)).size,zs:['mw4','mwy1','mwf1','mwk1'].map(k=>!!Z.find(z=>z.id===k))}})()`);
-  T('ก1 ข้อทดสอบตัวเองของเกาะเมืองและตัวสร้างเมืองผ่าน ตัวกัน 7 ข้อ รหัสไม่ซ้ำ เขตใหม่ 4 เขตอยู่ในตารางเขต', r.is.length === 0 && r.ds.length === 0 && r.ids.length === 7 && r.dup === 0 && r.zs.every(Boolean), r);
+  T('ก1 ข้อทดสอบตัวเองของเกาะเมืองและตัวสร้างเมืองผ่าน ตัวกัน 9 ข้อ (รอบ 243 เพิ่ม is_news243 is_cpmenu) รหัสไม่ซ้ำ เขตใหม่ 4 เขตอยู่ในตารางเขต', r.is.length === 0 && r.ds.length === 0 && r.ids.length === 9 && r.dup === 0 && r.zs.every(Boolean), r);
   await setGT(600);
   // ---------- ข เรือข้ามฟาก ----------
   await setU(15); let y = await enter(Z.Y, 110, 300); let s = await st();
