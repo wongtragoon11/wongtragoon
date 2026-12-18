@@ -1891,7 +1891,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  W.push({z:PWZ,n:'หีบของขวัญประจำวันของโลกใบเล็ก (กด Enter รับ)',x:PX0+10,y:PY0+9,pw:1,pwact:'gift'});
  const thDay=()=>{let n=Date.now();try{const vc=HOOK.vc&&HOOK.vc();if(vc&&vc.srvNow)n=vc.srvNow()}catch(e){}return Math.floor((n+7*3600000)/86400000)};PB.thDay=thDay;
  const veinV=()=>Math.round(20000*Math.pow(2.2,Math.floor((S.step|0)/5))*2);
- const gGive=(L,why)=>{const C=window.__PCON,out=[];L.forEach(([id,q])=>{if(!(q>0))return;let ok=0;try{ok=C&&C.gift?C.gift(id,q,why):0}catch(e){PB.err++}if(ok&&I[id])out.push(I[id].n+' '+q)});return out};
+ const gGive=(L,why)=>{const out=[];L.forEach(([id,q])=>{if(!(q>0))return;let ok=0;try{ok=typeof HOOK.pconGift==='function'?HOOK.pconGift(id,q,why):0}catch(e){PB.err++}if(ok&&I[id])out.push(I[id].n+' '+q)});return out};
  const giftOpen=()=>{if(S.pwg)return say('หีบของขวัญประจำวัน เจ้าของโลกใบเล็กเท่านั้นที่รับได้');const L=pwLv();if(!L)return say('ที่นี่ไม่ใช่โลกใบเล็กของเจ้า');const h=hm(),dk=dayKey();
    if(h.pwgift===dk)return say('วันนี้รับของขวัญประจำวันแล้ว พรุ่งนี้มารับใหม่');if(!window.__PCON)return say('ระบบของใช้ยังไม่พร้อม ลองใหม่อีกครั้ง');h.pwgift=dk;
    const v=veinV()*2;S.gold=(Number(S.gold)||0)+v*100;const g=gGive([['cx2a',1],['cpot',2],['cfg15',1],['cfgsafe',L>=5?1:0],['crev',L>=9?1:0]],'gift');fx54('pwgift');try{save()}catch(e){}
@@ -2982,7 +2982,7 @@ try{(()=>{
     u.end-=Math.round(u.tot/TEARN[u.t]*1000);const left=Math.ceil((u.end-Date.now())/1000);sv();if(left<=3){say('เรือพุ่งผ่านรอยฉีกมิติ โผล่เหนือ '+u.to.n);return T(800,arrive)}say('เรือพุ่งผ่านรอยฉีกมิติ ย่นทางไปได้ อีก '+tvT(left)+' ถึง '+u.to.n)})},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null})}
  function useTal(id){const u=S.voy77;if(!u)return say('ใช้ได้เฉพาะตอนเรือเดินทางไกล');if(!remN(id,1))return say('ไม่มียันต์แผ่นนี้แล้ว');const pc=id==='nltal2'?.25:.1;u.end-=Math.round(u.tot*pc*1000);sv();const left=Math.ceil((u.end-Date.now())/1000);
   if(left<=3){say('ยันต์ทำงาน ลมปราณห่อเรือพุ่งไปข้างหน้า โผล่เหนือ '+u.to.n);return T(800,arrive)}say('ยันต์ทำงาน ลมปราณห่อเรือพุ่งไปข้างหน้า ย่นทางไป '+Math.round(pc*100)+' เปอร์เซ็นต์ อีก '+tvT(left)+' ถึง '+u.to.n)}
- NL.voyMenu=voyMenu;NL.tear=tear;NL.useTal=useTal;NL.voyEvent=voyEvent;
+ NL.voyMenu=voyMenu;NL.tear=tear;NL.useTal=useTal;/* รอบ 236: ไม่เปิด voyEvent ออกหน้าต่างแล้ว (เรียกจากคอนโซลซ้ำๆ เพื่อเก็บเหรียญจากเหตุการณ์กลางทางได้) ใช้ภายในบล็อกนี้ที่เดียว */
  /* เดินทางค้างไว้ตอนปิดเกม: กลับเข้ามาแล้วเดินทางต่อ ถ้าเลยเวลาแล้วถึงทันที */
  T(3500,()=>{const v=S.voy77;if(!v)return;const z=zoneAt(S.x,S.y);if(!v.to||!Number.isFinite(v.end)||!S.shp||S.shp.id!==v.id||!z||!/^bd_sh/.test(z.id)){delete S.voy77;try{window.__SHTRVSET&&window.__SHTRVSET(0)}catch(e){}sv();return}
   voyStart(0);if(Date.now()>=v.end)T(1500,arrive);else say('เรือเหาะยังเดินทางต่อไป '+v.to.n+' อีก '+tvT(Math.ceil((v.end-Date.now())/1000))+' ถึง')});
@@ -3757,7 +3757,7 @@ try{(()=>{
    if(now>=VT.nx){VT.nx=now+4000;fx('vt85c')}if(now>=VT.t1)vtGo()}catch(e){err85('ฉีกมิติ',e);VT.on=0}},500);
  /* ปราณฟื้นช้าหลังฉีกมิติ: การฟื้นตามธรรมชาติเหลือหนึ่งในสี่ (โอสถฟื้นปราณยังได้เต็ม) */
  let lq=null;setInterval(()=>{try{const now=Date.now();if(!(S.vt85q>now)){lq=null;return}if(lq!=null&&S.qi>lq){const d=S.qi-lq;if(d<mqi()*.05)S.qi=lq+d*.25}lq=S.qi}catch(e){}},500);
- A.vt85=tearMenu;NL.tearMenu=tearMenu;NL.vtStart=vtStart;NL.vtPay=vtPay;if(!KEYS['S+t'])KEYS['S+t']='vt85';if(!MAIN.some(m=>m[1]==='S+KeyT'))MAIN.push(['ฉีกมิติเดินทางไปที่ที่เคยไป ขั้นหลอมความว่างเปล่า (Shift T)','S+KeyT']);
+ A.vt85=tearMenu;NL.tearMenu=tearMenu;NL.vtPay=vtPay;/* รอบ 236: ไม่เปิด vtStart ออกหน้าต่างแล้ว (เรียกจากคอนโซลโดยอ้างว่าจ่ายแล้ว จะได้เงินคืนฟรีทุกครั้งที่เงื่อนไขไม่ผ่าน) ใช้ภายในบล็อกนี้ที่เดียวผ่าน vtPay */if(!KEYS['S+t'])KEYS['S+t']='vt85';if(!MAIN.some(m=>m[1]==='S+KeyT'))MAIN.push(['ฉีกมิติเดินทางไปที่ที่เคยไป ขั้นหลอมความว่างเปล่า (Shift T)','S+KeyT']);
  /* ---------- คู่มือ ข่าว ตัวตรวจ ---------- */
  try{GUIDE.nl80&&(()=>{const og=GUIDE.nl80;GUIDE.nl80=()=>og().concat([{t:'15 ฉีกมิติเดินทาง กด Shift T: ขั้นหลอมความว่างเปล่าไปที่ที่เคยไปได้เอง ใช้แต้มฝึกฝน หินวิญญาณ และปราณ 60 เปอร์เซ็นต์ ยืนนิ่งรวมพลัง 20 ถึง 60 วินาที หลังฉีกปราณฟื้นช้า 10 นาที เสี่ยงใบมีดมิติ ข้ามทวีปต้องมีพลังโจมตีรวม 1,000 ล้าน แข็งแกร่งพอไปคนเดียวได้แต่อันตราย อ่อนกว่านั้นต้องร่วมพลังกับผู้หลอมความว่างเปล่าคนอื่น ยิ่งพลังรวมสูงยิ่งปลอดภัย'},
    {t:'16 จิตสัมผัส: ขั้นหลอมความว่างเปล่า ปุ่ม A ทุกหมวดรับรู้ได้ไกล 60 ก้าวขึ้นไป ขั้นละ 4 ก้าว (ขั้นอื่น 39 ก้าว) กด Shift S เปลี่ยนหมวดเหมือนเดิม และรู้สึกถึงสมบัติซ่อนไกล 40 ก้าว'},{t:'17 วิชาหลอมความว่างเปล่า 6 วิชา เรียนที่ผู้เฒ่าเฝ้ารอยร้าว ทุ่งรอยร้าวนภา'},

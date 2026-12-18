@@ -259,6 +259,6 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  R('bk_news14','ข่าวรอบ 214 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 213',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r213')||newsOk14(),()=>{nPut14()},{g:2500});
  R('bk_guide','คู่มือละเอียดของรถมอเตอร์ไซค์ (ข่าวรอบ 213 และ 214) อยู่ในคู่มือของใหม่',()=>!!window.__GOPEN&&window.__GOPEN.r213===gOpen13&&window.__GOPEN.r214===gOpen13&&window.__GOPEN.r215===gOpen15&&window.__GOPEN.r216===gOpen16&&(!Array.isArray(window.__GDX)||window.__GDX.some(x=>x&&x[0]===TT13&&Array.isArray(x[1])&&x[1].length===G13.length)),()=>{gPut13()},{g:5000});
  R('bk_news','ข่าวรอบ 213 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 212',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r211')||newsOk13(),()=>{nPut13()},{g:2000});
- R('bk_files','ไฟล์เสียงรถทั้ง 3 คันอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||BT.every(b=>[b.E,b.st,b.hn].every(f=>!f||!!KNBY[f])),null,{s:1});
+ R('bk_files','ไฟล์เสียงรถทั้ง 3 คันอยู่ในชุดเสียงพร้อมที่มา',()=>{const KB=window.__AUDIO&&window.__AUDIO.KNBY;return !KB||BT.every(b=>[b.E,b.st,b.hn].every(f=>!f||!!KB[f]))},null,{s:1});
  R('bk_self','ข้อทดสอบตัวเองของรถมอเตอร์ไซค์',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R213 bike',e);try{if(window.__MW)window.__MW.er('bike','ตั้งไฟล์',e)}catch(x){}}

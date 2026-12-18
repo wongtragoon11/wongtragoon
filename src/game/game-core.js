@@ -353,7 +353,7 @@ try{
     ตอนนี้ทุก 0.25 วินาที ทำต่อกันหลายตัวภายในเวลาที่กำหนด (8 มิลลิวินาที เครื่องช้า 4) ครบทุกตัวภายในไม่กี่วินาที ไม่กระตุก
     BGT จดจังหวะ (ครบกี่รอบ รอบล่าสุดใช้กี่วินาที) ตัวซ่อม (watchdog) กับตัวตรวจเฝ้ากันและกัน ตัวไหนหยุดเกิน 15 วินาที อีกตัวสั่งเริ่มใหม่ */
  window.__BG=BG;const BGT=window.__BGT={t0:Date.now(),sweeps:0,sweepT:Date.now(),lastSweepMs:0,last:Date.now(),iv:0,restart:0,n:0};
- function bgRound(){if(!BGT.go)BGT.go=Date.now();if(Date.now()-BGT.go<4500)return;/* รอให้ทุกระบบเริ่มเสร็จก่อน (ตัวซ่อมรอบแรก 3 วินาที) ไม่ฟ้องของที่กำลังสร้างตอนเข้าเกม */const bud=(window.__PERF&&window.__PERF.low)?4:8,t0=performance.now();let k=0;do{bgOne();k++}while(k<CHK.length&&performance.now()-t0<bud);BGT.last=Date.now();BGT.n+=k;
+ function bgRound(){if(!BGT.go)BGT.go=Date.now();if(Date.now()-BGT.go<4500){BGT.last=Date.now();return}/* รอบ 236: ช่วงรอ 4.5 วินาทีแรกก็ถือว่าตัวตรวจยังทำงานอยู่ เดิมจังหวะล่าสุดถูกจดไว้ตั้งแต่ตอนเริ่มโหลดเกม เครื่องที่โหลดเกมนานเกิน 10 วินาที (โทรศัพท์) จึงถูกฟ้องผิดว่า ตัวตรวจเบื้องหลังหยุดทำงานเกิน 15 วินาที ทุกครั้งที่เข้าเกม *//* รอให้ทุกระบบเริ่มเสร็จก่อน (ตัวซ่อมรอบแรก 3 วินาที) ไม่ฟ้องของที่กำลังสร้างตอนเข้าเกม */const bud=(window.__PERF&&window.__PERF.low)?4:8,t0=performance.now();let k=0;do{bgOne();k++}while(k<CHK.length&&performance.now()-t0<bud);BGT.last=Date.now();BGT.n+=k;
   try{const W=window.__WDT;if(W&&!document.hidden&&Date.now()-W.last>15000&&typeof W.start==='function'){W.start();W.restart++;bugLog('ตัวซ่อมอัตโนมัติ','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}}
  function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}
   const fresh=[];o.forEach(m0=>{const m=String(m0).replace(/\d[\d,.]*/g,'#');if(!BG.issues[m]){BG.issues[m]={n:0,t:Date.now(),x:String(m0)};fresh.push(String(m0))}BG.issues[m].n++;BG.issues[m].last=Date.now();BG.issues[m].x=String(m0)});
@@ -838,3 +838,25 @@ try{(()=>{
 })()}catch(e){console.error('R142',e);try{bugLog('รอบ 142','ไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002110]
+
+//#region [game 002770] รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) | r236Core CHK.push
+try{(()=>{/* ===== รอบ 236: ค่าพื้นฐานในเซฟที่เสียแล้วไม่มีใครซ่อม =====
+   ทดสอบโดยทำค่าในเซฟให้เสียทีละช่อง 60 แบบ พบ 2 ช่องที่เสียแล้วค้างตลอด เซฟแล้วโหลดใหม่ก็ยังเสีย:
+   1) ทิศที่หัน S.f นอกช่วง 0 ถึง 7: ตัวคำนวณตำแหน่งเสียงฟ้องผิดพลาดไม่หยุด เดินไม่ได้
+   2) สมุดภารกิจ S.q ไม่ใช่ข้อมูลภารกิจ: เปิดสมุดภารกิจไม่ได้
+   ตัวซ่อมคืนค่าตั้งต้น (ทิศ 0 ภารกิจข้อแรก) ไม่แตะค่าที่ถูกอยู่แล้ว ไม่มีช่องใหม่ในเซฟ ไม่มีปุ่มใหม่ */
+ const fBad=()=>!Number.isInteger(S.f)||S.f<0||S.f>7;
+ const qBad=()=>!S.q||typeof S.q!=='object'||Array.isArray(S.q)||!Number.isFinite(+S.q.k)||!Number.isFinite(+S.q.got);
+ const SHP=[['sec',1],['garden',1],['bd',0],['tank',0],['frag',0]];/* ช่องที่ต้องเป็นรายการ (1) หรือตารางข้อมูล (0) ถ้ามีอยู่แต่ผิดรูป เดิมค้างจนกว่าจะโหลดเกมใหม่ ช่องที่ยังไม่ถูกสร้างไม่แตะ ปล่อยให้ระบบเจ้าของสร้างเอง */
+ const shpBad=()=>SHP.filter(a=>{const v=S[a[0]];if(v===undefined)return false;return a[1]?!Array.isArray(v):(!v||typeof v!=='object'||Array.isArray(v))}).map(a=>a[0]);
+ const r236Core=fx=>{try{
+   {const b=shpBad();if(b.length){b.forEach(k=>{S[k]=SHP.find(a=>a[0]===k)[1]?[]:{}});fx.push(['shape236','ช่องข้อมูลในเซฟผิดรูป ตั้งใหม่แล้ว ('+b.join(' ')+')'])}}
+   if(fBad()){const v=Math.floor(+S.f);S.f=Number.isFinite(v)?((v%8)+8)%8:0;fx.push(['face236','ทิศที่หันในเซฟผิดรูป ตั้งใหม่แล้ว'])}
+   if(qBad()){const o=(S.q&&typeof S.q==='object'&&!Array.isArray(S.q))?S.q:{};S.q=Object.assign(o,{k:Number.isFinite(+o.k)?Math.max(0,Math.floor(+o.k)):0,got:Number.isFinite(+o.got)?Math.max(0,Math.floor(+o.got)):0});fx.push(['quest236','สมุดภารกิจในเซฟผิดรูป ตั้งใหม่แล้ว'])}
+  }catch(e){}};
+ CHK.push(()=>{const o=[];try{if(fBad())o.push('ตัวละคร: ทิศที่หันผิดรูป '+S.f);if(qBad())o.push('ตัวละคร: สมุดภารกิจผิดรูป');const b=shpBad();if(b.length)o.push('ตัวละคร: ช่องข้อมูลในเซฟผิดรูป '+b.join(' '))}catch(e){o.push('ตัวตรวจรอบ 236 (ค่าพื้นฐาน) ทำงานพลาด: '+e.message)}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(r236Core);
+ {const f0=[];r236Core(f0);f0.forEach(m=>{try{bugLog('ซ่อมอัตโนมัติ',m[1])}catch(e){}})}/* ซ่อมทันทีตอนเข้าเกม */
+ window.__R236C={fBad,qBad,shpBad};
+})()}catch(e){console.error('R236C',e);try{bugLog('รอบ 236','ตัวซ่อมค่าพื้นฐานเริ่มไม่สำเร็จ: '+e)}catch(x){}}
+//#endregion [game 002770]

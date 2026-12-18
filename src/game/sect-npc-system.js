@@ -1172,7 +1172,7 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
   if(ty==='P'){if(!p||p.id!==from||age>20000)return;const a=pl.split(',');return doPull(+a[0],+a[1],String(a[2]||''),+a[3]||0)}
   if(ty==='G'){if(age>600000)return;GK()[from]=fn;sv();snd('ring',.6);return say(fn+' ให้กุญแจเรือเหาะแก่เจ้า เดินไปที่ประตูเรือของเขาแล้วกด Enter เพื่อขึ้นเรือได้',1)}
   if(ty==='H'){if(GK()[from]){delete GK()[from];sv();if(S.gst&&S.gst.o===from&&!related(from))gOut('เจ้าของเรือเก็บกุญแจคืนแล้ว');else say(fn+' เก็บกุญแจเรือเหาะคืนแล้ว',1)}return}}
- const hookPM=()=>{const X=window.__XF;if(!X||X._pty)return;const o=X.pm;X._pty=1;X.pm=function(id,v){try{if(v&&typeof v.m==='string'&&v.m.slice(0,3)===PX){const b=v.m.slice(3),i=b.indexOf('|');if(i>0){let age=0;try{age=Math.max(0,srvNow()-v.t)}catch(e){}onCtl(String(id),v.n,b.slice(0,i),b.slice(i+1),age)}return true}}catch(e){bugLog('ระบบทีม',(e&&e.message)||String(e));return true}return typeof o==='function'?o.apply(this,arguments):false}};
+ const hookPM=()=>{const X=window.__XF;if(!X||X._pty)return;const o=X.pm;X._pty=1;X.pm=function(id,v){try{if(v&&typeof v.m==='string'&&v.m.slice(0,3)===PX){const b=v.m.slice(3),i=b.indexOf('|');if(i>0){let age=0;try{age=Math.max(0,HOOK.srvNow()-v.t)}catch(e){}onCtl(String(id),v.n,b.slice(0,i),b.slice(i+1),age)}return true}}catch(e){bugLog('ระบบทีม',(e&&e.message)||String(e));return true}return typeof o==='function'?o.apply(this,arguments):false}};
  hookPM();setTimeout(hookPM,3000);setInterval(hookPM,15000);
  /* รอบ 122: ทีมรวน (ผู้พัฒนาแจ้ง: บางทีคนในทีมตีกันเอง ออกแล้วเข้าใหม่ไม่ได้อยู่ในทีมแต่ชื่อยังอยู่)
     สาเหตุ 1) สมาชิกแต่ละเครื่องจำทีมเอง ส่งคำสั่งผ่านกล่องข้อความที่มีช่องเดียวต่อผู้ส่ง คนที่ออฟไลน์ได้แค่ข้อความสุดท้าย คำสั่งเข้าทีมหรือยุบทีมจึงหาย
@@ -1827,7 +1827,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
  try{if(Array.isArray(window.__GDX))window.__GDX.unshift(['กลับสำนัก',['กด Shift H กลับหน้าประตูสำนักของเจ้าได้จากทุกที่','ใช้ไม่ได้ในดินแดนลับ สงครามสำนัก ตอนเหาะ และตอนรับทัณฑ์สายฟ้า','ที่บ้าน ค่ายกลเคลื่อนย้ายก็พาไปหน้าประตูสำนักได้']])}catch(e){}
  /* 3) ตัวเฝ้าค่าห้ามลดเพิ่ม (ระหว่างเล่น) */
  const UG={kills:null,perm:null,pslv:null,sec:null,pst:{}};
- const ugSnap=()=>{UG.kills=Math.floor(+S.kills||0);UG.perm=+S.permAtk||0;UG.pslv=S.ps&&Number.isInteger(S.ps.lv)?S.ps.lv:null;UG.psid=S.ps?String(S.ps.name)+','+S.ps.x+','+S.ps.y:'';UG.sec=Array.isArray(S.sec)?S.sec.slice():[];UG.pst={};[...(Array.isArray(S.pets)?S.pets:[]),...(Array.isArray(S.pen)?S.pen:[])].forEach(q=>{if(q&&typeof q.id==='string'&&Number.isInteger(q.st))UG.pst[q.id]=q.st})};
+ const ugSnap=()=>{UG.kills=Math.floor(+S.kills||0);UG.perm=Math.min(.1,Math.max(0,+S.permAtk||0));/* รอบ 236: จำไม่เกิน +10% ที่เกมให้ได้ */UG.pslv=S.ps&&Number.isInteger(S.ps.lv)?S.ps.lv:null;UG.psid=S.ps?String(S.ps.name)+','+S.ps.x+','+S.ps.y:'';UG.sec=Array.isArray(S.sec)?S.sec.slice():[];UG.pst={};[...(Array.isArray(S.pets)?S.pets:[]),...(Array.isArray(S.pen)?S.pen:[])].forEach(q=>{if(q&&typeof q.id==='string'&&Number.isInteger(q.st))UG.pst[q.id]=q.st})};
  const fix=(w,t)=>{R75.ug++;try{bugLog(w,t+' คืนค่าให้แล้ว')}catch(e){}};
  setTimeout(()=>{ugSnap();setInterval(()=>{try{if(window.__DUP||window.__SAVE_LOCK||window.__FIXING)return;
    const k=Math.floor(+S.kills||0);if(UG.kills!=null&&k<UG.kills){S.kills=UG.kills;fix('ใจยุทธ์','จำนวนอสูรที่สังหารลดจาก '+UG.kills+' เป็น '+k)}
@@ -1843,7 +1843,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
     if(o&&okSave(o)&&svo>sv0&&!(Array.isArray(o.fixd)&&Array.isArray(S.fixd)&&S.fixd.some(id=>!o.fixd.includes(id)))){/* เซฟที่โหลดมาเก่ากว่าที่เครื่องนี้เคยเล่น และไม่ใช่เซฟที่เพิ่งถูกกู้คืน */
      let ch=[];try{ch=window.__SB69&&window.__SB69.merge?window.__SB69.merge(o):[]}catch(e){ch=[]}
      const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){S.step=st;ch.push('step')}
-     ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});if((+o.permAtk||0)>(+S.permAtk||0)){S.permAtk=+o.permAtk;ch.push('permAtk')}
+     ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});{const op236=Math.min(.1,Math.max(0,+o.permAtk||0));/* รอบ 236: รับจากเซฟอีกชุดไม่เกิน +10% */if(op236>(+S.permAtk||0)){S.permAtk=op236;ch.push('permAtk')}}
      if(Array.isArray(o.sec)){if(!Array.isArray(S.sec))S.sec=[];o.sec.forEach(id=>{if(typeof id==='string'&&!S.sec.includes(id)){S.sec.push(id);ch.push('sec')}})}
      if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('ตัวละครของเจ้าบางค่าย้อนกลับเพราะโหลดเซฟเก่า เกมคืนค่าที่ลดลงให้แล้ว',1)}}}
    }catch(e){R75.err++}

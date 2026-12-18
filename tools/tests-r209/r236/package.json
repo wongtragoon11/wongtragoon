@@ -1,0 +1,6 @@
+{
+  "name": "ipo-lint236",
+  "private": true,
+  "description": "ตัวตรวจโค้ดของชุดทดสอบรอบ 236 (ใช้ตอนพัฒนาเท่านั้น ไม่เกี่ยวกับตัวเกม)",
+  "devDependencies": { "eslint": "^9.39.0", "globals": "^16.0.0" }
+}

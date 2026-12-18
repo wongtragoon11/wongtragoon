@@ -2210,7 +2210,7 @@ try{(()=>{const E2=HOOK.eng2,SH=window.__SHIP;if(!E2||!SH)throw new Error('ไ�
  function turn(d){D.blk=0;const h=(hd()+(d<0?7:1))%8;setH(h);D.nsT=Date.now()+2500;say((d<0?'หันซ้าย':'หันขวา')+' หัวเรือชี้ไป'+DN[h],1)}
  D.gear=v=>{D.gl=v;say('ใส่'+GN[v]+(v<5?' เรือเร่งได้ไม่เกินเกียร์นี้':' เร่งได้เต็มที่'))};
  const HELP=' กดลูกศรขึ้นค้างไว้เพื่อเร่ง บนโทรศัพท์แตะลูกศรขึ้นครั้งเดียวเรือเร่งค้างให้ แตะลูกศรลงเพื่อเบรก ซ้ายขวาหันทิศ R ฟังตำแหน่งเรือ M ฟังสิ่งรอบเรือ T เลือกปลายทางให้เรือแล่นไปเอง Space เร่งเครื่องอยู่กับที่ เลข 1 ถึง 5 จำกัดเกียร์ เลข 6 เลือกสถานที่หรือผู้เล่นในแผนที่นี้ให้เรือแล่นไปหาเอง เลข 7 เช็คผู้เล่นนอกเรือ D ลุก';
- const stand=m=>{D.ap=null;if(D.mode==='rem'){D.hl=null;D.ack=0;D.bw=null;D.la=0;try{HOOK.vc().MP.lastW=0}catch(e){}if(m){try{snd('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}}}D.rem=0;D.on=false;D.lat=0;D.v=0;D.keys={};D.acc=0;D.mode='';try{save()}catch(e){}if(m)say(m)};
+ const stand=m=>{D.ap=null;if(D.mode==='rem'){D.hl=null;D.ack=0;D.bw=null;D.la=0;try{HOOK.vc().MP.lastW=0}catch(e){}if(m){try{snd18('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}}}D.rem=0;D.on=false;D.lat=0;D.v=0;D.keys={};D.acc=0;D.mode='';try{save()}catch(e){}if(m)say(m)};
  D.sitShip=()=>{if(!inOwn())return say('ต้องอยู่ในเรือของตัวเองที่จอดอยู่ จึงนั่งที่หางเสือได้');const id=S.shp.id;
   if(!(bfOf(id)>0))return say('ในแท่นค่ายกลไม่มีหินวิญญาณ เติมหินวิญญาณก่อน');const E=ENG(),st=!E.on;if(st){E.on=true;E.rev=Math.floor(Date.now()/1000);try{SN.ign()}catch(e){}try{mp18('shiprev')}catch(e){}}
   if(S.shp.h==null)S.shp.h=0;D.on=true;D.mode='ship';D.rem=0;D.ap=null;D.blk=0;D.v=0;D.acc=0;D.keys={};D.cg=0;D.mv=0;walk=false;
@@ -2221,7 +2221,7 @@ try{(()=>{const E2=HOOK.eng2,SH=window.__SHIP;if(!E2||!SH)throw new Error('ไ�
   if(gDeck()){const r=owRec(),st=r&&r.st,n0=HOOK.vc().srvNow();if(!r||n0-(+r.t||0)>45000)return say('ไม่ได้รับสัญญาณจากเครื่องของเจ้าของเรือ เจ้าของเรือต้องออนไลน์และเปิดเกมอยู่ เรือจึงแล่นได้ ลองใหม่อีกครั้ง');
    if(!st)return say(r.gh?'เจ้าของเรือกำลังนั่งหางเสือเรือลำอื่นอยู่ ขับเรือลำนี้ไม่ได้ตอนนี้':'ยังไม่ได้รับข้อมูลหางเสือจากเครื่องของเจ้าของเรือ ถ้าเจ้าของเรือยังไม่ได้รีเฟรชเกม ขอให้รีเฟรชแล้วลองใหม่');
    {const why=gWhy(st);if(why){{const kc=why===RC[9]?9:why===RC[4]?4:why===RC[7]?7:0;if(kc)gKnock(kc)}return say(why)}}
-   D.on=true;D.mode='rem';D.rh=st.h;D.gl=5;D.v=0;D.keys={};D.lat=0;D.pd=0;D.hl=null;D.hk='';D.ack=0;D.bw=null;D.la=0;D.gbl=0;D.gg=null;D.gz=r.sb?String(r.sb[3]||''):'';D.seat=(Date.now()%1e9)||1;D.sitT=Date.now();walk=false;try{snd('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}
+   D.on=true;D.mode='rem';D.rh=st.h;D.gl=5;D.v=0;D.keys={};D.lat=0;D.pd=0;D.hl=null;D.hk='';D.ack=0;D.bw=null;D.la=0;D.gbl=0;D.gg=null;D.gz=r.sb?String(r.sb[3]||''):'';D.seat=(Date.now()%1e9)||1;D.sitT=Date.now();walk=false;try{snd18('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}
    return say('นั่งลงที่หางเสือเรือของเจ้าของแล้ว หัวเรือชี้ไป'+DN[hd()]+' รอเรือตอบรับสักครู่ กดลูกศรขึ้นค้างเพื่อเร่ง บนโทรศัพท์แตะลูกศรขึ้นครั้งเดียวเรือเร่งค้างให้ ลงเบรก ซ้ายขวาหันทิศ เลข 1 ถึง 5 จำกัดเกียร์ R ฟังตำแหน่งเรือ M ฟังสิ่งรอบเรือ D ลุก')}
   return say('ต้องอยู่ในเรือของตัวเองก่อน วางเรือจากกระเป๋า เดินเข้าประตูเรือ แล้วกด D เพื่อนั่งที่หางเสือ')};
  /* เซฟเก่าที่ยังบินแบบเหาะอยู่: จอดเรือลงที่พื้นให้เอง แล้วขับจากในเรือแทน (ไม่มีการเหาะอีกแล้ว) */
@@ -2689,7 +2689,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
    if(!window.__GOPEN||typeof window.__GOPEN.r189!=='function')o.push('รอบ 189: ไม่มีคู่มือละเอียด')}catch(e){o.push('รอบ 189 ตัวตรวจพัง '+e.message)}return o};
  CHK.push(()=>{try{return chk()}catch(e){return['รอบ 189 ตัวตรวจพัง '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{chk().forEach(m=>is.push(m))});
- window.__R189={chk,Q,snd,ui:id=>useItem(id),ad:(id,q)=>add(id,q),cnt:cnt9,inv:()=>S.inv.map(a=>a.id+':'+a.q).slice(0,30),wpn:()=>S.wpn};
+ window.__R189={chk,Q,snd,/* รอบ 236: เอาตัวช่วยทดสอบ ui (ใช้ของ) และ ad (เพิ่มของ) ออกจากหน้าต่าง เพราะใครก็พิมพ์ในคอนโซลของเบราว์เซอร์เพื่อเสกของได้ ไม่มีโค้ดส่วนไหนเรียกใช้ */cnt:cnt9,inv:()=>S.inv.map(a=>a.id+':'+a.q).slice(0,30),wpn:()=>S.wpn};
 })()}catch(e){console.error('R189',e);try{bugLog('รอบ 189','เสียงประจำไม่สำเร็จ: '+e)}catch(x){}}
 
 /* ===== รอบ 190 (29 พ.ย. 2569) แก้เสียงอสูรรอบ 189: เสียงประจำอสูรต้องเป็นเสียงสัตว์จริงตรงหน้าที่ (ร้อง จู่โจม เจ็บ ตาย หายใจ) ห้ามเสียงฝีเท้า คาถา ม้า ต้นไม้ หีบ หน้ากระดาษ

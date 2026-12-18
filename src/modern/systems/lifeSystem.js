@@ -190,7 +190,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('l_npc','จุดออกกำลังกาย ม้านั่ง และทางเดินรอบสวน กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('l_self','ข้อทดสอบตัวเองของค่าร่างกาย ของกิน และท่าออกกำลังกาย',()=>selfT().length===0,null,{s:1});
  R('l_op','เครื่องดื่มขวดที่เปิดแล้ว: เป็นชนิดที่ดื่มได้หลายครั้ง และจำนวนครั้งที่เหลือน้อยกว่าจำนวนครั้งของขวด (รอบ 215)',()=>{const ST=STM();if(!ST||!ST.has())return true;const o=ST.get('op');return !o||Object.keys(o).every(k=>SIPS[k]>0&&o[k]>0&&o[k]<SIPS[k])},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{const o=d.op&&typeof d.op==='object'?d.op:(d.op={});Object.keys(o).forEach(k=>{if(!(SIPS[k]>0)||!(o[k]>0))delete o[k];else if(o[k]>=SIPS[k])o[k]=SIPS[k]-1});return true})},{g:1500});
- R('l_cap','ไฟล์เสียงเปิดปิดฝาขวดอยู่ในชุดเสียงพร้อมที่มา',()=>typeof KNBY==='undefined'||(!!KNBY[CAPO]&&!!KNBY[CAPC]&&!!KNBY[FALLS]),null,{s:1});
+ R('l_cap','ไฟล์เสียงเปิดปิดฝาขวดอยู่ในชุดเสียงพร้อมที่มา',()=>{const KB=window.__AUDIO&&window.__AUDIO.KNBY;return !KB||(!!KB[CAPO]&&!!KB[CAPC]&&!!KB[FALLS])},null,{s:1});
  R('l_dead','ความอิ่มและน้ำในร่างกายไม่ค้างที่ศูนย์ (หมดแล้วต้องหมดสติและฟื้นที่ระดับกลาง รอบ 216)',()=>{const ST=STM();return !MW.inMw||!ST||!ST.has()||!(get('hun')<=0||get('thi')<=0)},()=>{die(get('thi')<=0?'thi':'hun')},{g:6000});
  R('l_err','ระบบชีวิตประจำวันไม่ผิดพลาด',()=>L.err===0,null);
  R('l_ex','ออกกำลังกายและนั่งม้านั่งได้เฉพาะตอนอยู่ในโลกปัจจุบัน และไม่ทำสองอย่างพร้อมกัน',()=>(MW.inMw||(!L.ex&&!L.sit))&&!(L.ex&&L.sit),()=>{if(!MW.inMw){L.ex=null;L.sit=null}else if(L.ex&&L.sit)L.sit=null},{g:1500});

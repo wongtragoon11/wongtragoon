@@ -682,7 +682,7 @@ function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat
  const nowT=()=>Date.now();
  if(!S.fbCd)S.fbCd={};if(S.permAtk==null)S.permAtk=0;if(!S.fbDone)S.fbDone={};if(S.luck==null)S.luck=0;
  const _sB19=sectB;sectB=function(k){let v=_sB19(k);
-  if(k==='atk'){v*=1+(S.permAtk||0);if((S.fbA||0)>nowT())v*=S.fbAm||1}
+  if(k==='atk'){v*=1+Math.min(.1,Math.max(0,+S.permAtk||0));/* รอบ 236: ศาสตร์ฝืนลิขิตฟ้าใช้ได้ครั้งเดียวตลอดชีพ ได้ +10% ค่าที่เกินนี้คือค่าที่ถูกแก้จากนอกเกม ไม่นำมาคิดพลัง */if((S.fbA||0)>nowT())v*=S.fbAm||1}
   if(k==='def'&&(S.fbD||0)>nowT())v*=S.fbDm||1;
   return v};
  const FB=[
@@ -788,7 +788,7 @@ try{
   MS.forEach(m=>{if(m.dead||!m.ai||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70)return;if(m.ai.seen&&now-m.ai.seen<1500&&now-(m.ai.t||0)>8000)bad++});
   if(bad)o.push('อสูร '+bad+' ตัวใกล้ผู้เล่นไม่ขยับ (ตัวคิดไม่ทำงานกับมัน)');return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const now=Date.now();let n=0;if(document.hidden)return;
-  MS.forEach(m=>{if(m.dead||!m.ai||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70)return;if(m.ai.seen&&now-m.ai.seen<1500&&now-(m.ai.t||0)>8000){m.ai.st='idle';m.ai.t=now+ri(200,2000);m.ai.tgt=null;n++}});
+  MS.forEach(m=>{if(m.dead||!m.ai||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70)return;if(m.ai.seen&&now-m.ai.seen<1500&&now-(m.ai.t||0)>8000){m.ai.st='idle';m.ai.t=now+200+Math.floor(Math.random()*1801);m.ai.tgt=null;n++}});
   if(n)fx.push(['mobstuck','ปลุกอสูร '+n+' ตัวที่ไม่ขยับให้เดินต่อแล้ว'])});
  try{TIPS.push('บอสไม่สะกดพลังผู้ฝึกตน แต่ป้องกันหนามากและตีแรง ผู้ฝึกตนอัปเต็มขั้นเดียวกับบอสสู้คนเดียวใช้เวลาอย่างน้อยราว 5 นาที รวมทีม ผู้ติดตาม และสัตว์อสูรช่วยกันจะล้มได้เร็วขึ้นตามพลังของทุกคน เกราะและป้องกันยิ่งหนายิ่งรับไหว')}catch(e){}
  try{TIPS.push('ผู้ฝึกตนขั้นใหญ่ต่ำกว่าอสูร เช่น สร้างรากฐานสู้อสูรแก่นทองคำ ทำความเสียหายได้แค่ 1 ใน 100 ไม่มีทางชนะ ต้องฝึกให้ถึงขั้นของโซนก่อนจึงเข้าสู้ได้')}catch(e){}
@@ -893,7 +893,7 @@ try{
   const lo=Math.max(5,Number(C.min)||20),hi=Math.max(lo+1,Number(m.k==='rab'?C.rabMax:C.max)||140);
   for(let i=0;i<8;i++){const ang=Math.random()*Math.PI*2,d=lo+Math.random()*(hi-lo);
    const tx=Math.round(rflc(m.x+Math.cos(ang)*d,r[0],r[2])),ty=Math.round(rflc(m.y+Math.sin(ang)*d,r[1],r[3]));
-   if(Math.max(Math.abs(tx-m.x),Math.abs(ty-m.y))>=Math.min(lo,8)&&canStand(m,tx,ty))return[tx,ty]}
+   if(Math.max(Math.abs(tx-m.x),Math.abs(ty-m.y))>=Math.min(lo,8,Math.max(2,Math.floor(Math.max(r[2]-r[0],r[3]-r[1])/3)))&&canStand(m,tx,ty))return[tx,ty]}/* รอบ 236: ห้องเล็กในดินแดนลับ (กว้าง 12 ช่อง) ระยะเดินขั้นต่ำ 8 ช่องทำให้อสูรกลางห้องเลือกทางไม่ได้เลย ตัวซ่อมจึงปลุกและย้ายอสูร 38 ตัววนไม่หยุด ระยะขั้นต่ำจึงย่อตามขนาดอาณาเขต (หนึ่งในสามของด้านยาว ไม่ต่ำกว่า 2) อาณาเขตกว้าง 24 ช่องขึ้นไปได้ค่า 8 เท่าเดิม */
   return null}
  /* เดินเตร่แบบหยาบของอสูรที่อยู่ไกลผู้เล่น (นอกระยะ 70 ก้าวหรือต่างแผนที่): ทุก 4 ถึง 8 วินาที (คูณ MAI.cfg.slow) กระโดดตามเส้นตรงไปทางจุดหมายครั้งละไม่เกิน 40 ก้าว
     จำนวนก้าวคิดจากเวลาที่ผ่านไปจริงตามความเร็วของชนิดนั้นคูณสัดส่วนเวลาที่เดินจริง (duty) ตรวจเฉพาะช่องปลายทาง (ไม่ทับตัวอื่น ไม่เข้าเขตปลอดภัย ไม่ลงน้ำ ไม่ออกนอกอาณาเขต ไม่ใช่ช่องผู้เล่น) ถอยหลังได้ไม่เกิน 3 ก้าว */
@@ -1656,3 +1656,33 @@ try{(()=>{
 })()}catch(e){console.error('R184b',e);try{bugLog('รอบ 184','ต่อสู้ผู้เล่นไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002280]
+
+//#region [game 002760] รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ | r236Pick CHK.push
+try{(()=>{/* ===== รอบ 236: ตัวกันของบั๊กที่ตรวจเจอ =====
+   บั๊กเดิม: ห้องปิดในดินแดนลับกว้าง 12 ช่อง แต่ตัวเลือกทางเดินเตร่ (roamPick) บังคับระยะขั้นต่ำ 8 ช่อง อสูรที่ยืนกลางห้อง 38 ตัวจึงเลือกทางไม่ได้ตลอดไป
+   ตัวซ่อมปลุกและย้ายอสูรชุดนี้วนทุกไม่กี่วินาทีในเครื่องของผู้เล่นทุกคน เปลืองเครื่องและทำให้บันทึกบั๊กเต็มไปด้วยข้อความซ้ำ
+   แก้ที่ต้นเหตุแล้วใน roamPick (ระยะขั้นต่ำย่อตามขนาดอาณาเขต) ตัวกันนี้เฝ้าไม่ให้กลับมา: สุ่มถามตัวเลือกทางของอสูรในเขตเล็กทุกตัว ถ้าเลือกไม่ได้เกิน 3 ตัวให้ฟ้อง
+   ไม่มีช่องใหม่ในเซฟ ไม่มีปุ่มใหม่ ไม่แตะไฟล์หวงห้าม */
+ const r236Pick=()=>{const M=window.__MAI;if(!M||typeof M.roamPick!=='function'||!M.cfg||M.cfg.roam!==true)return 0;
+  const SM={};Z.forEach(z=>{if(z&&Array.isArray(z.r)&&Math.max(z.r[2]-z.r[0],z.r[3]-z.r[1])<24)SM[z.id]=1});let bad=0;
+  for(let i=0;i<MS.length;i++){const m=MS[i];if(!m||m.dead||!m.ai||m.tmp||!SM[m.z])continue;try{if(typeof M.isBoss==='function'&&M.isBoss(m.k))continue}catch(e){continue}
+   let ok=false;for(let k=0;k<12&&!ok;k++){try{ok=!!M.roamPick(m)}catch(e){ok=false;break}}if(!ok)bad++}
+  return bad};
+ const r236Chk=()=>{try{const n=r236Pick();return n>3?['อสูรเดินเตร่: อสูรในเขตเล็ก '+n+' ตัวเลือกทางเดินไม่ได้ (ตัวซ่อมจะปลุกวนไม่หยุด)']:[]}catch(e){return['ตัวตรวจรอบ 236 ทำงานพลาด: '+e.message]}};
+ CHK.push(r236Chk);
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{r236Chk().forEach(m=>is.push(m))});
+ /* พลังโจมตีถาวร (ศาสตร์ฝืนลิขิตฟ้า ใช้ได้ครั้งเดียวตลอดชีพ +10%) และพรโชค (ครั้งละ 10 ตัว) ต้องไม่เกินที่เกมให้ได้
+    บั๊กเดิม: ไม่มีเพดาน ค่าที่ถูกแก้จากนอกเกม (เช่น 1,000,000,000,000) ถูกนำไปคูณพลังโจมตีตรงๆ ตัวตรวจไม่ฟ้อง เซฟแล้วโหลดใหม่ก็ยังอยู่
+    ตัวคิดพลัง (sectB) จำกัดค่าที่นำมาคิดไว้แล้ว ตัวซ่อมนี้ปรับค่าในเซฟกลับด้วย */
+ const permBad=()=>{const v=S.permAtk;return typeof v!=='number'||!Number.isFinite(v)||v<0||v>.1+1e-9};
+ const luckBad=()=>{const v=S.luck;return typeof v!=='number'||!Number.isFinite(v)||v<0||v>10};
+ const r236Fix=fx=>{try{
+   if(permBad()){const v=+S.permAtk;S.permAtk=(Number.isFinite(v)&&v>0)?.1:0;fx.push(['perm236','พลังโจมตีถาวรผิดจากที่เกมให้ได้ ปรับกลับเป็น '+Math.round(S.permAtk*100)+' เปอร์เซ็นต์แล้ว'])}
+   if(luckBad()){const v=Math.floor(+S.luck);S.luck=Number.isFinite(v)?Math.max(0,Math.min(10,v)):0;fx.push(['luck236','จำนวนพรโชคที่เหลือผิดจากที่เกมให้ได้ ปรับกลับเป็น '+S.luck+' แล้ว'])}
+  }catch(e){}};
+ CHK.push(()=>{const o=[];try{if(permBad())o.push('ศาสตร์ต้องห้าม: พลังโจมตีถาวรผิดปกติ '+S.permAtk);if(luckBad())o.push('พรโชค: จำนวนที่เหลือผิดปกติ '+S.luck)}catch(e){o.push('ตัวตรวจรอบ 236 (พลังถาวร) ทำงานพลาด: '+e.message)}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(r236Fix);
+ {const f0=[];r236Fix(f0);f0.forEach(m=>{try{bugLog('ซ่อมอัตโนมัติ',m[1])}catch(e){}})}/* ซ่อมทันทีตอนเข้าเกม ไม่รอรอบตัวซ่อม 3 วินาที */
+ window.__R236={pick:r236Pick,chk:r236Chk,permBad,luckBad};
+})()}catch(e){console.error('R236',e);try{bugLog('รอบ 236','ตัวกันอสูรในห้องเล็กเริ่มไม่สำเร็จ: '+e)}catch(x){}}
+//#endregion [game 002760]

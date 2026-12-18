@@ -341,7 +341,7 @@ try{(()=>{
    say(String(m||'')+' แต่ยันต์คืนชีพลุกเป็นไฟ เจ้าฟื้นขึ้นตรงที่เดิม เลือดและลมปราณเต็ม เหลือยันต์ '+cntC('crev')+' ใบ');return true}catch(e){er('ยันต์คืนชีพ',e);return false}};rev.__rev=1;
   const ix=DIEH.findIndex(f=>f&&f.__pw);if(ix>=0)DIEH.splice(ix,0,rev);else DIEH.push(rev)}
  /* หินหลอม: ให้ช่างหลอมเรียกใช้ */
- window.__PCON={gift:giveC,use:useC,cnt:cntC,x2Left,deliver:conDeliver,tend:conTend,CON,CB,fg:()=>['cfgsure','cfg15','cfgsafe'].filter(id=>cntC(id)>0)};
+ HOOK.pconGift=giveC;/* รอบ 236: ตัวมอบของย้ายมาอยู่ช่องส่วนตัว HOOK (มองไม่เห็นจากคอนโซลของเบราว์เซอร์) เดิมอยู่ที่ window.__PCON.gift ใครก็พิมพ์เรียกเพื่อเสกของได้ */window.__PCON={use:useC,cnt:cntC,x2Left,deliver:conDeliver,tend:conTend,CON,CB,fg:()=>['cfgsure','cfg15','cfgsafe'].filter(id=>cntC(id)>0)};
  setInterval(()=>{try{const o=pc();Object.keys(TBF).forEach(k=>{if(+o[k]>0&&!o[k+'s']&&bufLeft(k)<=0){o[k+'s']=1;say(TBF[k].e)}})}catch(e){}},5000);/* รอบ 158: บอกตอนหมดฤทธิ์ทุกชนิด */
  setInterval(conTend,3000);
  const conMenu=()=>{const w=notReady();menu('ของใช้แล้วหมด '+(w||'หยกคงเหลือ '+F(bal()))+Object.keys(TBF).map(k=>bufLeft(k)>0?' '+({x2:'ยาเร่งปราณ',lk:'ธูปดาวโชค',sp:'ยันต์เทพเหินลม',hd:'ยันต์ซ่อนกลิ่นอาย'})[k]+'เหลือ '+tmC(bufLeft(k)):'').join(''),CON.map(c=>({t:c.n+' '+c.p+' หยก มีอยู่ '+cntC(c.it||c.i)+' '+c.d,c})),{ent:x=>{const c=x.c;
