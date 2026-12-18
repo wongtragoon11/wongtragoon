@@ -35,7 +35,7 @@ const rules = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-unreachable': 
   }
   const stale = WAIT.names.filter(n => !usedWait[n]);
   if (stale.length) { bad++; console.log('รายการรออนุญาตใน lint-wait.json มีชื่อที่ไม่พบแล้ว ให้ลบออก: ' + stale.join(' ')) }
-  if (waited) console.log('ข้ามไว้ ' + waited + ' จุดในไฟล์หวงห้ามที่รอผู้บงการอนุญาตแก้: ' + Object.keys(usedWait).join(' '));
+  if (waited) console.log('ข้ามไว้ ' + waited + ' จุดในไฟล์หวงห้าม (เหตุผลอยู่ใน lint-wait.json): ' + Object.keys(usedWait).join(' '));
   console.log(bad ? 'ไม่ผ่าน: พบ ' + bad + ' จุด' : 'ผ่าน: ไม่พบชื่อที่มองไม่เห็น คีย์ซ้ำ หรือโค้ดที่ไปไม่ถึง');
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('ตัวตรวจพัง', e); process.exit(2) });
