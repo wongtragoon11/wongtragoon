@@ -11,6 +11,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const press = async k => { const sh = k.startsWith('S+'), b = sh ? k.slice(2) : k; const code = /^[a-z]$/.test(b) ? 'Key' + b.toUpperCase() : /^\d$/.test(b) ? 'Digit' + b : ({ '/': 'Slash', '\\': 'Backslash', '.': 'Period', ',': 'Comma', '[': 'BracketLeft', ']': 'BracketRight', "'": 'Quote', Backquote: 'Backquote', Semicolon: 'Semicolon' })[b] || b; await A.page.keyboard.press((sh ? 'Shift+' : '') + code) };
   for (const k of keys) {
     if (process.argv[4]) await A.ev(process.argv[4]);
+    /* รอบ 243: ปุ่ม Shift Y วาสนาเปิดเมนูเฉพาะตอนมีเหตุการณ์วาสนาค้าง ผลเดิมจึงขึ้นกับเวลาที่รัน ตั้งเหตุการณ์ค้างให้ก่อนกดทุกครั้ง เมนูวาสนาจึงถูกตรวจทุกรอบ */
+    if (k === 'S+y') await A.ev("(()=>{try{const r=S.r14;if(!r||!r.pend){newEnc();mode='play';mn=null}}catch(e){}return 1})()");
     const before = Date.now();
     try { await press(k) } catch (e) { bad.push(k + ' press ' + e.message) }
     await sleep(150);
