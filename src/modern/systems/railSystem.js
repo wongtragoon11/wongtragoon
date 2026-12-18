@@ -28,7 +28,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* เพลาของขบวน: ระยะจากหัวขบวน (เมตร) หัวรถจักร 2 แคร่ แคร่ละ 3 เพลา แล้วตู้โดยสาร 6 ตู้ ตู้ละ 2 แคร่ แคร่ละ 2 เพลา */
  const LOCO=16.26,CAR=20,NCAR=6,CAX=[1.9,4.1,15.9,18.1],AX=[1.88,3.53,5.18,11.08,12.73,14.38];for(let k=0;k<NCAR;k++)CAX.forEach(a=>AX.push(LOCO+CAR*k+a));
  const SND={clk:'r_mwlclk_1',rol:'r_mwlrol_1',loc:'r_mwlloc_1',inn:'r_mwlin_1',horn:'r_mwlhorn_1',bell:'r_mwlbell_1',riv:'r_mwlriv_1',sta:'r_mwlsta_1',ayu:'r_mwlayu_1'},FILES=Object.keys(SND).map(k=>SND[k]);
- const SGL=.42,SGR=.5,SGC=.6,SGI=.3,SGIN=.3,SGV=.3,SGW=.12,RLO=230,RRO=200,RCK=60,RRV=110;/* ความดังสูงสุด: เครื่องยนต์หัวรถจักร ตัวขบวน ล้อกระทบราง ล้อกระทบรางในตู้ เสียงในตู้ น้ำ / ระยะได้ยิน (ก้าว): หัวรถจักร ตัวขบวน ล้อกระทบราง แม่น้ำ */
+ const SGL=.42,SGR=.5,SGC=.6,SGI=.3,SGIN=.3,SGV=.095,RLO=230,RRO=200,RCK=60,RRV=110;/* รอบ 242: น้ำไหลริมแม่น้ำ (SGV) เดิม .3 ดังกว่าบรรยากาศย่านราว 14 เดซิเบล ลดเหลือดังกว่าบรรยากาศย่าน 4 เดซิเบลตอนยืนริมตลิ่ง *//* ความดังสูงสุด: เครื่องยนต์หัวรถจักร ตัวขบวน ล้อกระทบราง ล้อกระทบรางในตู้ เสียงในตู้ น้ำ / ระยะได้ยิน (ก้าว): หัวรถจักร ตัวขบวน ล้อกระทบราง แม่น้ำ */
  const RL={on:0,sv:0,dep:0,arr:0,cl:10,dn:2,bx:0,by:0,pre:0,go:0,tkd:0,stp:0,fin:0,n:0,err:0,lock:0,sayT:0,sndT:0,ckE:0,ck:0,cki:0,gl:0,gr:0,gi:0,gv:0,buy:0,brd:0,free:0,pay:0,xg:0,rec:0,bell:0,horn:0,nw:0,tT:0,ev:OB.map(()=>({h:-1}))};
  const bad=(w,e)=>{RL.err++;MW.er('rail',w,e)};
  const tell=(t,i)=>MW.tell(t,i);
@@ -154,8 +154,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!MW.inMw||typeof ambOn==='undefined'||!ambOn||document.hidden)return sndOff();const U=AUD();if(!U||!U.KN)return sndOff();
    const ms=srv(),L=lis(),md0=U.med?U.med():1,t0=Math.max(now,RL.ckE),t1=now+LOOK;if(RL.on||L)preload(U);evTick(ms,L,md0);
    if(RL.on){const sv=SV[RL.sv],t=(ms-RL.dep)/1000;HOOK.bedSet('mwl1',null,0);RL.gl=0;RL.gr=0;if(!sv){sndOff();RL.ckE=t1;return}
-    const r=t<0?{v:0,s:0,dw:0}:rideAt(sv,t),vm=TY[sv.ty].vmax,win=t<0?(sv.fr==='C'?SND.sta:SND.ayu):t>=sv.run?(sv.to==='C'?SND.sta:SND.ayu):r.dw?SND.sta:'';/* หน้าต่างตู้ชั้น 3 เปิด ตอนจอดได้ยินเสียงสถานีข้างนอก */
-    RL.gi=bed('mwl2',SND.inn,SGIN*Math.min(1,r.v/vm)*md0,0,5000,U);RL.gv=win?bed('mwl3',win,SGW*md0,0,3500,U):(HOOK.bedSet('mwl3',null,0),0);
+    const r=t<0?{v:0,s:0,dw:0}:rideAt(sv,t),vm=TY[sv.ty].vmax;/* รอบ 242 (ผู้บงการสั่ง 02:51): อยู่ในตู้แล้วเสียงข้างนอกต้องหายไป จึงไม่เล่นเสียงสถานีทางหน้าต่างอีก */
+    RL.gi=bed('mwl2',SND.inn,SGIN*Math.min(1,r.v/vm)*md0,0,5000,U);HOOK.bedSet('mwl3',null,0);RL.gv=0;
     if(t>=0&&t1>t0&&r.v>.8){const s0=rideAt(sv,t+(t0-now)/1000).s,s1=rideAt(sv,t+(t1-now)/1000).s;if(s1>s0&&s1-s0<JL)CAX.forEach(a=>{for(let j=Math.floor((s0-a)/JL)+1;j*JL+a<=s1;j++){click(ckIn(a)*md0*(.85+Math.random()*.15),0,(t0-now+(j*JL+a-s0)/(s1-s0)*(t1-t0))/1000,2500);RL.cki++}})}
     RL.ckE=t1;return}
    if(!L){sndOff();RL.ckE=t1;return}
@@ -222,7 +222,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T([1,2].every(pf=>!DS.walkAt(ZC.X0+G.C.cen,ZC.Y0+G.C.tk[pf])&&DS.walkAt(ZC.X0+G.C.cen,ZC.Y0+G.C.tk[pf]-2)&&!DS.walkAt(Z3.X0+G.Y.tk[pf],Z3.Y0+G.Y.cen)),'แนวรางไม่ตรงกับผังสถานี');
    T(filesOk(),'ไฟล์เสียงของรถไฟทางไกลไม่ครบหรือไม่มีที่มา');
    const ST=STM();if(ST&&ST.SCH)T(!!ST.SCH.ln&&!!ST.SCH.lsp,'ช่องเซฟของรถไฟทางไกลไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('rail',{RL,G,SV,OB,TY,AX,CAX,CYC,ACC,JL,DW,TKT,LOCO,CAR,NCAR,TLEN,SND,FILES,LOOK,SGL,SGR,SGC,SGI,SGIN,SGW,BP,BT,svOfY,bellAt,ring,need,ckG,seatAt,ckIn,RLO,RRO,RCK,RRV,HOW,PSRC,PIER,H241,NB241,TT241,GD241,HND,DO,ALLT,SIGN,srv,cyc,obAt,docked,segT,rideAt,stopsOf,nextOf,nextTxt,secTxt,tkReg,tkOk,tkN,busy,goIn,goOut,buy,ticket,board,xBlock,cross,pier,sign,getOn,landAt,stepOff,arrive,conduct,rideTxt,whereTxt,rideTick,inCoach,recover,key,lis,panOf,hearAt,crossings,preload,sndTick,sndOff,evTick,filesOk,nPut241,newsOk241,gOpen241,gPut241,selfT,on:()=>RL.on===1,
+ MW.reg('rail',{RL,G,SV,OB,TY,AX,CAX,CYC,ACC,JL,DW,TKT,LOCO,CAR,NCAR,TLEN,SND,FILES,LOOK,SGL,SGR,SGC,SGI,SGIN,BP,BT,svOfY,bellAt,ring,need,ckG,seatAt,ckIn,RLO,RRO,RCK,RRV,HOW,PSRC,PIER,H241,NB241,TT241,GD241,HND,DO,ALLT,SIGN,srv,cyc,obAt,docked,segT,rideAt,stopsOf,nextOf,nextTxt,secTxt,tkReg,tkOk,tkN,busy,goIn,goOut,buy,ticket,board,xBlock,cross,pier,sign,getOn,landAt,stepOff,arrive,conduct,rideTxt,whereTxt,rideTick,inCoach,recover,key,lis,panOf,hearAt,crossings,preload,sndTick,sndOff,evTick,filesOk,nPut241,newsOk241,gOpen241,gPut241,selfT,on:()=>RL.on===1,
   init:()=>{tkReg();MW.npcPut(HND,DO);gPut241()},
   tick:now=>{try{if(RL.on)rideTick();else if(MW.inMw&&inCoach())recover();sndTick(now);if(now-RL.tT>=2000){RL.tT=now;gPut241();if(MW.started){nPut241();if(newsOk241())RL.nw=1}}}catch(e){bad('ลูปรถไฟทางไกล',e)}},
   leave:()=>{RL.on=0;sndOff()},

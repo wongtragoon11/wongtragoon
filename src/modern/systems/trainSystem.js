@@ -127,7 +127,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 240: ขอเสียงของขบวนทุกช่วง (หัว กลาง ท้าย ในตู้) ไว้ล่วงหน้าตอนอยู่ในที่ที่ได้ยินขบวน เดิมขอทีละไฟล์ตอนถึงช่วงนั้น ครั้งแรกที่ขบวนผ่านเสียงจึงขาดเป็นช่วงระหว่างรอถอดไฟล์ */
  const preload=U=>{try{if(!U||!U.KN||!U.knWant)return 0;let n=0;['head','mid','tail','in'].forEach(r=>{const F0=fileOf(r);if(F0&&U.KN.url[F0]&&!U.KN.buf[F0]){U.knWant(F0,1);n++}});return n}catch(e){return 0}};
  /* รอบ 240: ตัวคูณเสียงข้างนอกตอนอยู่ในตู้ (ระบบแผนที่ใช้กับลูปบรรยากาศประจำเขต) ไม่ได้นั่งรถ 1 / ยืนในตู้ตอนประตูยังเปิด .5 / ประตูปิดแล้ว .05 ตู้ปรับอากาศปิดสนิท เสียงถนนข้างล่างแทบไม่เข้า */
- const cabF=()=>{try{if(!TR.on)return 1;return srv()<TR.dep-(DOCK-SHUT)*1000?.5:.05}catch(e){return 1}};
+ const cabF=()=>{try{return TR.on?.05:1}catch(e){return 1}};/* รอบ 242 (ผู้บงการสั่ง 19 ธ.ค. 2569 02:51): เข้าไปในตู้แล้ว แม้ประตูยังไม่ปิด เสียงข้างนอกต้องหายไป จึงเหลือ .05 ตลอดเวลาที่อยู่ในตู้ (เดิมประตูเปิด .5) */
  const sndOff=()=>{try{if(TR.sg>0&&typeof HOOK!=='undefined'&&typeof HOOK.bedSet==='function')HOOK.bedSet('mwrt',null,0)}catch(e){}TR.sg=0;TR.sk=-1;TR.sd=-1;TR.sr='';TR.sf=''};
  const gainAt=(q,L)=>{const dx=Math.max(0,Math.abs(L.c-q.c)-HALF),dy=L.t===null?L.dy:L.t-q.row,d=Math.hypot(dx,dy,L.h),sp=Math.min(1,Math.abs(q.v)/8);const ah=(L.c-q.c)*(q.v<0?-1:1);/* ผู้ฟังอยู่หน้าขบวน (บวก) หรือหลังขบวน (ลบ) ตามทิศที่ขบวนวิ่ง */return{d,g:d<SR9?Math.pow(1-d/SR9,GP)*sp:0,dx:q.c-L.c,dy:L.t===null?-L.dy:q.row-L.t,r:ah>HALF+NEAR?'head':ah<-(HALF+NEAR)?'tail':'mid'}};
  const sndTick=now=>{try{if(now-TR.sndT<250)return;TR.sndT=now;if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;
