@@ -85,7 +85,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   crS:{t:'int',min:0,max:1,d:()=>0,n:'ตอนเซฟนั่งอยู่ที่นั่งคนขับของรถเช่า 1 นั่งอยู่ 0 ไม่ได้นั่ง (รอบ 224 หลุดหรือรีสตาร์ตแล้วกลับที่นั่งเดิมแบบเกมต้นแบบ)'},
   /* รอบ 238 รถไฟฟ้าสายสีคราม (trainSystem.js): เซฟเดิมได้ค่าเริ่มต้น 0 */
   rn:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนเที่ยวที่นั่งรถไฟฟ้า'},
-  rsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟฟ้าที่จ่ายไปทั้งหมด (บาท)'}};
+  rsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟฟ้าที่จ่ายไปทั้งหมด (บาท)'},
+  /* รอบ 241: รถไฟทางไกล */
+  ln:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนเที่ยวที่นั่งรถไฟทางไกล'},
+  lsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟทางไกลที่จ่ายไปทั้งหมด (บาท)'}};
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};

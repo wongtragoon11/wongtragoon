@@ -158,6 +158,8 @@ try{(()=>{
 
 //#include [game 002737] src/modern/systems/trainSystem.js
 
+//#include [game 002738] src/modern/systems/railSystem.js
+
 //#region [game 002740] ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์
 /* ===== จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 230) ===== */
 
