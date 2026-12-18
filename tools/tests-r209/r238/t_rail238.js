@@ -16,7 +16,10 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist', W0 = 'window.__
   const trs = () => A.ev(`(()=>{const t=${TR}.TR;return {on:t.on,fr:t.fr,to:t.to,sg:t.sg,sr:t.sr,sf:t.sf,sk:t.sk,sd:t.sd,dn:t.dn,lock:t.lock,rec:t.rec,err:t.err,n:t.n}})()`);
   const unlock = () => wait(A, `${TR}.TR.lock<=Date.now()`, 8000);
   // เลื่อนเวลาเซิร์ฟเวอร์ไปข้างหน้าให้ขบวนที่ 0 อยู่ที่วินาที u ของรอบ 220 วินาที (ขบวนที่ 1 ห่างครึ่งรอบ)
-  const setU = async u => { const cur = await A.ev(`(((${TR}.srv()/1000)%220)+220)%220`); const d = ((u - cur) % 220 + 220) % 220; await L.clockOff(A, Math.round(d * 1000)); await sleep(350); return A.ev(`(((${TR}.srv()/1000)%220)+220)%220`) };
+  // รอบ 240: ตารางเวลาเปลี่ยน (วิ่ง 75 วินาที กลับขบวน 30 วินาที รอบละ 280 วินาที) ค่า u ในชุดนี้ยังเขียนตามรอบ 220 วินาทีเดิม ตัวช่วยแปลงเป็นจุดเดียวกันของช่วงเดียวกันในตารางใหม่ (ช่วงจอดใช้วินาทีเดิม ช่วงวิ่งและกลับขบวนใช้สัดส่วนเดิม)
+  const OS = [20, 55, 15, 20, 20, 55, 15, 20]; let NS = null, CY = 220;
+  const u2 = u => { let a = 0, b = 0; for (let i = 0; i < 8; i++) { if (u < a + OS[i] || i === 7) return b + (OS[i] === NS[i] ? u - a : (u - a) * NS[i] / OS[i]); a += OS[i]; b += NS[i] } };
+  const setU = async u0 => { if (!NS) { NS = await A.ev(`${TR}.SEG.map(s=>s[0])`); CY = await A.ev(`${TR}.CYC`) } const u = u2(u0); const cur = await A.ev(`(((${TR}.srv()/1000)%${CY})+${CY})%${CY}`); const d = ((u - cur) % CY + CY) % CY; await L.clockOff(A, Math.round(d * 1000)); await sleep(350); return A.ev(`(((${TR}.srv()/1000)%${CY})+${CY})%${CY}`) };
   const enter = async ms => hearA(() => key(A, 'Enter', 300), ms == null ? 500 : ms);
   const health = async w => { const r = await rules(A), c = await chk(A); return { ok: r.bad.length === 0 && r.err === 0 && c.length === 0, r, c: c.slice(0, 4), w } };
   await spy(A);
@@ -34,7 +37,7 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist', W0 = 'window.__
   await unlock(); y = await hearA(() => key(A, 'r', 300), 400);
   T('ข3 กด R บอกที่อยู่บนชั้นสถานี และชื่อพื้นของสถานีเอง (ไม่อ่านชื่อพื้นของคอนโดหรือหมู่บ้าน)', y.some(t => /อยู่ที่ชั้นจำหน่ายเหรียญโดยสาร สถานีรื่นรมย์ โถงด้านนอกประตูกั้น/.test(t) && /รถไฟฟ้าสายสีคราม/.test(t) && /ยืนบน พื้นกระเบื้องชั้นจำหน่ายเหรียญโดยสาร/.test(t) && !/คอนโด|หมู่บ้าน/.test(t)), y);
   await playMode(A); await key(A, 'm', 500); let m = await A.st();
-  T('ข4 เมนูแผนที่ M บนชั้นสถานีมีตู้จำหน่ายเหรียญ ประตูกั้น บันไดลง ประตูขึ้นรถ และปลายทางเดินลอยฟ้า ของทั้งสองสถานี ไม่มีหมวดรถยนต์', (m.items || []).filter(t => /^ตู้จำหน่ายเหรียญโดยสาร สถานี/.test(t)).length === 2 && (m.items || []).filter(t => /^ประตูขึ้นรถไฟฟ้า/.test(t)).length === 6 && (m.items || []).filter(t => /^บันไดลงทางออก/.test(t)).length === 4 && !(m.items || []).some(t => /หมวดรถยนต์/.test(t)), m.items); await playMode(A);
+  T('ข4 เมนูแผนที่ M บนชั้นสถานีมีตู้จำหน่ายเหรียญ ประตูกั้น บันไดลง ประตูขึ้นรถ ของสถานีที่ยืนอยู่ และปลายทางเดินลอยฟ้า 2 ฝั่ง ไม่มีหมวดรถยนต์ (รอบ 240 ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 ไม่ให้เจอของอีกสถานี เดิมข้อนี้คาดว่าเจอของทั้งสองสถานี)', (m.items || []).filter(t => /^ตู้จำหน่ายเหรียญโดยสาร สถานีรื่นรมย์/.test(t)).length === 1 && (m.items || []).filter(t => /^ตู้จำหน่ายเหรียญโดยสาร สถานี/.test(t)).length === 1 && (m.items || []).filter(t => /^ประตูขึ้นรถไฟฟ้า/.test(t)).length === 3 && (m.items || []).filter(t => /^บันไดลงทางออก/.test(t)).length === 2 && (m.items || []).filter(t => /^ปลายทางเดินลอยฟ้า/.test(t)).length === 2 && !(m.items || []).some(t => /หมวดรถยนต์/.test(t)), m.items); await playMode(A);
   await tpa(MR, 97, 16); y = await enter(600); p = await at(MR);
   T('ข5 ไม่มีเหรียญโดยสาร กด Enter ที่ประตูกั้นขาเข้า ประตูไม่เปิด เกมบอกให้ไปซื้อที่ตู้ ตัวไม่ขยับ', p.l === 97 && p.t === 16 && y.some(t => /^ประตูกั้นไม่เปิด เจ้าไม่มีเหรียญโดยสารรถไฟฟ้า/.test(t)), { p, y });
   await tpa(MR, 101, 14); m = await menuAt(A);

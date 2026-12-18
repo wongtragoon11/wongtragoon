@@ -122,7 +122,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    pt(z,'ประตูกั้นขาออก '+q+' (กด Enter หยอดเหรียญโดยสารคืนแล้วออก)',g.gp[0],g.gp[1],'mwrgo',{rk:s.k});
    g.bd.forEach((c,i)=>pt(z,'ประตูขึ้นรถไฟฟ้า ชานชาลา '+g.brd+' '+q+' ขบวนไปสถานี'+oth+' ประตูที่ '+(i+1)+' (กด Enter ขึ้นรถ)',c,g.brd===1?6:26,'mwrbd',{rk:s.k,dn:i+1}));
    pt(z,'ชานชาลา '+g.arv+' '+q+' ขบวนจากสถานี'+oth+'มาสุดทางที่นี่',s.bx+50,g.arv===1?8:24);
-   pt(z,'ปลายทางเดินลอยฟ้า ฝั่ง'+q,s.u==='E'?SKY[0]+1:SKY[1]-1,15)})}
+   pt(z,'ปลายทางเดินลอยฟ้า ฝั่ง'+q,s.u==='E'?SKY[0]+1:SKY[1]-1,15);
+   /* รอบ 240: จุดบันไดในสถานี ปุ่ม Tab เจอเฉพาะของในชั้นที่ยืนอยู่ จึงต้องมีจุดบันไดให้หาทางขึ้นชานชาลาและทางลงได้ (จุดบอกทาง กด Enter ไม่ได้ เดินขึ้นลงเอง) ชื่อไม่เอ่ยถึงสถานีอื่น */
+   g.st.forEach((c,i)=>{const sd=i?'ตะวันออก':'ตะวันตก';[1,2].forEach(p=>{const tt=p===g.brd?'ชานชาลาขึ้นรถ':'ชานชาลาที่ขบวนมาสุดทาง';
+     pt(z,'บันไดขึ้นชานชาลา '+p+' '+q+' '+tt+' บันไดฝั่ง'+sd,c[0]+1,p===1?13:19);
+     pt(z,'บันไดลงชั้นจำหน่ายเหรียญโดยสาร '+q+' จากชานชาลา '+p+' บันไดฝั่ง'+sd+' ลงไปหาประตูกั้นขาออก',c[0]+1,p===1?9:23)})})})}
  /* จุดบันไดบนทางเท้าของย่าน (อยู่ในเขตระดับถนน) */
  const SPT=[];STN.forEach(s=>{const zz=ZM[s.zs],h={id:s.zs,X0:zz?zz.X0:W1.X0,Y0:zz?zz.Y0:W1.Y0,PT:zz?zz.PT:SPT};[[s.e1,1,'เหนือ'],[s.e2,2,'ใต้']].forEach(a=>{s['w'+a[1]]=pt(h,'บันไดขึ้นสถานีรถไฟฟ้า'+s.n+' ทางออก '+a[1]+' ทางเท้าฝั่ง'+a[2]+'ของถนนเลียบเมือง (กด Enter ขึ้นบันได)',a[0][0],a[0][1],'mwrup',{rk:s.k,ex:a[1]})})});/* ของย่านรื่นรมย์เก็บใน SPT (กริดของ mw1 ไม่ถูกแตะ จุดวางบนทางเท้าเดิม) ของย่านใหม่เก็บในรายการจุดของเขตนั้น */
  pt(Z2,'ป้ายแผนที่ย่าน'+SUN+' (กด Enter ฟัง)',286,280,'mwdsign');
@@ -157,6 +161,24 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* อยู่ห่างจุดบันไดขึ้นสถานีบนทางเท้าไม่เกิน m ก้าว (ระบบเสียงใช้ถอดรหัสเสียงของสถานีไว้ก่อนขึ้นไปถึง) */
  const nearUp=m=>{try{const z=MW.zone(S.x,S.y);if(!z)return false;return PTL.some(w=>w.npc==='mwrup'&&w.z===z.id&&Math.abs(w.x-S.x)<=m&&Math.abs(w.y-S.y)<=m)}catch(e){return false}};
  const riding=()=>{try{const TR=MW.sys.train;return !!(TR&&TR.on&&TR.on())}catch(e){return false}};
+ /* ---------- รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 ปุ่ม Tab ห้ามเจอของสถานีอื่นและทางลงของสถานีอื่น ต้องคิดว่าตัวเองเป็นคน): คนเห็นและเดินไปหาได้เฉพาะของที่อยู่ชั้นเดียวกันและส่วนเดียวกันของสถานีที่ยืนอยู่
+    ส่วนของชั้นสถานี (จากรหัสพื้นที่ของช่อง): u โถงด้านนอกประตูกั้น p ด้านในประตูกั้น s1 s2 บันไดไปชานชาลา 1 และ 2 เลข 1 และ 2 คือชานชาลา sky ทางเดินลอยฟ้า ตาราง SEE บอกว่ายืนส่วนไหนเห็นจุดของส่วนไหน
+      โถงด้านนอกกับทางเดินลอยฟ้าอยู่ชั้นเดียวกันและต่อกันทางช่องประตู จึงเห็นกัน บันไดเห็นทั้งชั้นล่างและชานชาลาที่บันไดนั้นไปถึง ชานชาลาสองฝั่งมีรางคั่น ไม่เห็นกัน
+    ปุ่ม Tab (tab จริง): เจอเฉพาะจุดในส่วนที่เห็นจากส่วนที่ยืน และเป็นสถานีเดียวกัน / เมนูแผนที่ M: เจอทุกจุดของสถานีที่ยืนอยู่ กับปลายทางเดินลอยฟ้าทั้งสองฝั่ง (ทางเดียวที่เดินไปอีกสถานีได้) ไม่เจอของอีกสถานี ยืนบนทางเดินลอยฟ้าเจอปลายทางเดินทั้งสองฝั่งกับของในโถงด้านนอกของสถานีที่ใกล้กว่า
+    นั่งอยู่ในตู้รถไฟฟ้า: ไม่เจออะไร (อยู่ในรถ เดินไปไหนไม่ได้) เขตอื่นของตัวสร้างเมืองยังไม่มีการแบ่งส่วน ตอบว่าเจอเหมือนเดิม ระบบแผนที่ (worldSystem.js mapOk) ส่งต่อมาที่ mapOk ของไฟล์นี้ ---------- */
+ const SEE={u:['u','sky'],sky:['sky','u'],p:['p'],s1:['p','1'],s2:['p','2'],1:['1'],2:['2']};
+ const secAt=(x,y)=>{if(zAt(x,y)!==ZR)return null;const a=arAt(x,y);if(!a||!a.k)return null;if(a.k==='sky')return{s:(x-ZR.X0)*2<=STN[0].bx+STN[1].bx+100?STN[0].k:STN[1].k,f:'sky'};/* บนทางเดินลอยฟ้า สถานีของช่องคือสถานีที่ใกล้กว่า */const s=STN.find(q=>a.k.charAt(0)===q.k),f=s?a.k.slice(1):'';return s&&SEE[f]?{s:s.k,f}:null};
+ const see=(me,pw,tab)=>{if(!me||!pw||!SEE[me.f]||!SEE[pw.f])return false;if(tab)return SEE[me.f].includes(pw.f)&&(me.f==='sky'||pw.f==='sky'||me.s===pw.s);return pw.f==='sky'||(me.f==='sky'?pw.f==='u'&&pw.s===me.s:me.s===pw.s)};
+ const mapOk=(w,tab)=>{try{if(!w||w.z!==ZR.id||zAt(S.x,S.y)!==ZR)return true;if(riding())return false;return see(secAt(S.x,S.y),secAt(w.x,w.y),!!tab)}catch(e){D.err++;return true}};
+ const tabWhy=()=>{try{if(zAt(S.x,S.y)===ZR&&riding()){const t9=String(MW.sys.train.rideTxt()||'');return t9?t9+' อยู่ในรถเลือกเป้าหมายไม่ได้':''}}catch(e){}return ''};
+ /* ตัวตรวจ: ส่วนของช่องตัวอย่างถูก ตาราง SEE ตอบถูกทุกคู่ที่สำคัญ ทุกจุดของชั้นสถานีอยู่ในส่วนใดส่วนหนึ่ง ทุกส่วนของทุกสถานีมีจุดให้ปุ่ม Tab อย่างน้อยหนึ่งจุด (ไม่มีชั้นที่กด Tab แล้วหาทางไปต่อไม่ได้) */
+ const seeOk=()=>{try{const P=(l,t)=>secAt(ZR.X0+l,ZR.Y0+t),a=STN[0].g,b=STN[1].g,ua=P(a.x1[0],a.x1[1]),pa=P(a.gp[0],a.gp[1]),a1=P(a.bd[0],6),a2=P(STN[0].bx+50,24),ub=P(b.x1[0],b.x1[1]),sk=P(SKY[0]+1,15),st=P(a.st[0][0],11);
+   return !!ua&&ua.s==='A'&&ua.f==='u'&&!!pa&&pa.f==='p'&&!!a1&&a1.f==='1'&&!!a2&&a2.f==='2'&&!!ub&&ub.s==='B'&&ub.f==='u'&&!!sk&&sk.f==='sky'&&!!st&&st.f==='s1'&&P(a.bd[0],TK1)===null
+    &&see(ua,ua,1)&&see(ua,sk,1)&&!see(ua,pa,1)&&!see(ua,a1,1)&&!see(ua,ub,1)&&!see(pa,ua,1)&&!see(pa,a1,1)&&see(st,pa,1)&&see(st,a1,1)&&!see(st,a2,1)&&!see(a1,a2,1)&&!see(a1,pa,1)&&see(sk,ua,1)&&see(sk,ub,1)&&see(sk,sk,1)
+    &&see(ua,a1,0)&&see(ua,pa,0)&&see(ua,sk,0)&&!see(ua,ub,0)&&!see(a1,ub,0)&&sk.s==='A'&&see(sk,ua,0)&&!see(sk,ub,0)&&!see(sk,pa,0)&&!see(sk,a1,0)&&see(sk,sk,0)&&P(SKY[1]-1,15).s==='B'&&!see(null,ua,1)&&!see(ua,null,0)
+    &&ZR.PT.every(w=>!!secAt(w.x,w.y))&&STN.every(s=>['u','p','1','2'].every(f=>ZR.PT.some(w=>{const q=secAt(w.x,w.y);return !!q&&q.s===s.k&&q.f===f})))}catch(e){return false}};
+ /* ระบบแผนที่ส่งต่อมาจริง: ตอนผู้เล่นยืนบนชั้นสถานี คำตอบของ MW.mapOk ต้องเท่ากับของไฟล์นี้ทุกจุด */
+ const fwdOk=()=>{try{if(!MW.inMw||zAt(S.x,S.y)!==ZR)return true;return ZR.PT.every(w=>MW.mapOk(w,'tab')===mapOk(w,1)&&MW.mapOk(w)===mapOk(w,0))}catch(e){return false}};
  const surf=(x,y)=>{try{const z=zAt(x,y);if(!z)return '';const i=(y-z.Y0)*z.NW+(x-z.X0);if(!WK[z.G[i]])return z.fz;const a=z.AR[z.A[i]];return a&&a.sf?a.sf:z.fz}catch(e){return ''}};
  const DIRT=d=>d>0?'ทางตะวันออก':'ทางตะวันตก';
  const more=(z,a,l,t)=>{const k=a.k;
@@ -241,8 +263,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    Tt(shopN(269,'W')===1&&shopN(230,'W')===10&&shopN(229,'W')===-1&&shopN(225,'W')===11&&shopN(331,'E')===1&&shopN(14,'W')===59&&shopN(586,'E')===59,'เลขห้องตึกแถวผิด');
    Tt(houseN(SOI[0],291,true)===2&&houseN(SOI[0],291,false)===1&&houseN(SOI[1],308,true)===1&&houseN(SOI[1],587,false)===28,'บ้านเลขที่ผิด');
    Tt(STN.every(s=>{const g=s.g;return g.stop[0]>=g.pf[0]&&g.stop[1]<=g.pf[1]&&g.bd.every(c=>c>=g.stop[0]&&c<=g.stop[1])}),'ช่วงจอดของขบวนไม่อยู่ในชานชาลา');
-   Tt(STN[1].bx+50-(STN[0].bx+50)===601,'ระยะระหว่างสองสถานีไม่เท่าระยะระหว่างสองย่าน')}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
- MW.reg('dist',{D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+   Tt(STN[1].bx+50-(STN[0].bx+50)===601,'ระยะระหว่างสองสถานีไม่เท่าระยะระหว่างสองย่าน');Tt(seeOk(),'ส่วนของชั้นสถานีสำหรับปุ่ม Tab และเมนูแผนที่ผิด')}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
+ MW.reg('dist',{D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO)},start:()=>{sfPut();bedPut();scnPut()},
   tick:now=>{if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});
@@ -261,4 +283,5 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('d_ovl','เขตใหม่ไม่ทับเขตอื่น',()=>overlap().length===0,null,{s:1});
  R9('d_gap','จุดที่กด Enter ได้ไม่ชิดกันเกินไป และจุดบันไดของย่านรื่นรมย์อยู่บนทางเท้า',()=>gapBad().length===0,null,{s:1});
  R9('d_api','การชน ตัวหาเส้นทาง พื้น และที่อยู่ของเขตใหม่ ต่อกับระบบแผนที่',apiOk,null);
+ R9('d_see','ปุ่ม Tab บนชั้นสถานีรถไฟฟ้าเจอเฉพาะของในชั้นและส่วนที่ยืนอยู่ เมนูแผนที่เจอเฉพาะของสถานีที่ยืนอยู่กับปลายทางเดินลอยฟ้า ไม่เจอของอีกสถานี (รอบ 240)',()=>seeOk()&&fwdOk(),null);
 })()}catch(e){console.error('R238 district',e);try{bugLog('รอบ 238','ตัวสร้างเมืองตั้งไม่สำเร็จ '+e)}catch(x){}}

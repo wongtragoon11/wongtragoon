@@ -16,6 +16,7 @@ const STEPS = [
   ['ตัวส่องคอนโซลแบบผู้เล่นจริง (p197.js)', ['tools/tests-r209/p197.js', 'index.html', 'real', 'login'], o => /EXTERNAL/.test(o) && !/pageerror|console\.error|CRASH/.test(o), 300],
   ['ช่องส่วนตัวแบบผู้เล่นจริง 15 ข้อ (t_priv237.js)', ['tools/tests-r209/r237/t_priv237.js', 'index.html'], o => /ผ่าน 15 ข้อ ไม่ผ่าน 0 ข้อ/.test(o), 480],
   ['เรือเหาะทั้งเส้นทางแบบผู้เล่นจริง 23 ข้อ (t_ship239.js)', ['tools/tests-r209/r239/t_ship239.js', 'index.html'], o => /ผ่าน 23 ข้อ ไม่ผ่าน 0 ข้อ/.test(o), 480],
+  ['รถไฟฟ้าแบบผู้เล่นจริง 26 ข้อ ปุ่ม Tab เมนูแผนที่ เสียงวิ่งผ่าน ในตู้และในอาคาร (t_rail240.js เพิ่มรอบ 240)', ['tools/tests-r209/r240/t_rail240.js', 'index.html'], o => /ผ่าน 26 ไม่ผ่าน 0/.test(o) && !/CRASH/.test(o), 900],
   ['กวาดทุกปุ่มและทุกเมนูแบบผู้เล่นจริง (t_keysweep.js)', ['tools/tests-r209/t_keysweep.js', 'index.html'], o => { const m = /keys (\d+) menus (\d+)/.exec(o); return !!m && +m[1] >= 102 && +m[2] >= 33 && /BAD 0 \[\]/.test(o) && /CHK \[\]/.test(o) && /ERRORS 0 \[\]/.test(o); }, 480, { IPO_PRIV: '1' }],
 ];
 let bad = 0;
