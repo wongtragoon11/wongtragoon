@@ -23,10 +23,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const shortTxt=t=>{const p=parts(t);return 'ตอนนี้ '+hm(p)+' ช่วง'+phaseOf(p)+(lightsOn(p)?' ไฟถนนเปิดอยู่':'')};
  /* แจ้งเมื่อไฟถนนเปิดปิด และเมื่อเข้าออกช่วงเวลาเร่งด่วน ระหว่างที่อยู่ในโลกปัจจุบัน (จำค่าล่าสุด แจ้งเฉพาะตอนเปลี่ยน) */
  const TS={lt:null,rush:null,n:0,lastT:0};
+ /* รอบ 243 บั๊ก B243-01 (ผู้บงการแจ้ง 19 ธ.ค. 2569 05:26): ประกาศเหล่านี้ดังทุกที่ในโลกปัจจุบัน ห้ามเอ่ยชื่อย่าน ถนน หรือสถานที่ บอกแค่มืด สว่าง รถติด รถโล่ง (ข้อทดสอบตัวเองจับชื่อสถานที่) */
+ const TXT={dk:'ฟ้าเริ่มมืดแล้ว',lt:'ฟ้าสว่างแล้ว',rj:'รถเริ่มติดแล้ว',rc:'รถโล่งแล้ว'};
  const tick=now=>{if(!MW.inMw){TS.lt=null;TS.rush=null;return}if(now-TS.lastT<1000)return;TS.lastT=now;const p=parts(),l=lightsOn(p),r=rushOf(p);
   if(TS.lt===null){TS.lt=l;TS.rush=r;return}
-  if(l!==TS.lt){TS.lt=l;TS.n++;try{say(l?'ฟ้าเริ่มมืด ไฟถนนในย่านรื่นรมย์สว่างขึ้นแล้ว':'ฟ้าสางแล้ว ไฟถนนในย่านรื่นรมย์ดับลง')}catch(e){}}
-  if(r!==TS.rush){const was=TS.rush;TS.rush=r;TS.n++;try{say(r?'เข้าช่วงเวลาเร่งด่วนตอน'+r+' รถบนถนนเลียบเมืองเริ่มหนาแน่น':was?'พ้นช่วงเวลาเร่งด่วนแล้ว ถนนเลียบเมืองโล่งขึ้น':'')}catch(e){}}};
+  if(l!==TS.lt){TS.lt=l;TS.n++;try{say(l?TXT.dk:TXT.lt)}catch(e){}}
+  if(r!==TS.rush){const was=TS.rush;TS.rush=r;TS.n++;try{say(r?TXT.rj:was?TXT.rc:'')}catch(e){}}};
  /* ข้อทดสอบตัวเอง: เวลาที่รู้คำตอบแน่นอน */
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};const at=(y,mo,d,h,mi)=>Date.UTC(y,mo-1,d,h,mi)-TZ;
   {const p=parts(at(2026,12,5,23,15));T(p.by===2569&&p.mo===12&&p.d===5&&p.wd===6&&p.h===23&&p.mi===15,'แยกส่วนเวลาไทยผิด (วันที่ 5 ธันวาคม 2569 เป็นวันเสาร์)')}
@@ -35,8 +37,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(lightsOn(parts(at(2026,12,7,18,0)))&&!lightsOn(parts(at(2026,12,7,17,59)))&&lightsOn(parts(at(2026,12,7,5,59)))&&!lightsOn(parts(at(2026,12,7,6,0))),'เวลาเปิดปิดไฟถนนผิด');
   T(rushOf(parts(at(2026,12,7,7,0)))==='เช้า'&&rushOf(parts(at(2026,12,7,9,0)))===''&&rushOf(parts(at(2026,12,7,16,30)))==='เย็น'&&rushOf(parts(at(2026,12,7,19,30)))===''&&rushOf(parts(at(2026,12,5,8,0)))==='','ช่วงเวลาเร่งด่วนผิด (วันที่ 7 ธันวาคม 2569 เป็นวันจันทร์ วันที่ 5 เป็นวันเสาร์)');
   {const t=clockTxt(at(2026,12,7,18,0),true);T(/^ตอนนี้เวลา 18 นาฬิกาตรง วันจันทร์ที่ 7 ธันวาคม พ.ศ. 2569 ช่วงเย็น (ตามนาฬิกาของโลกปัจจุบัน|เวลาประเทศไทย) ไฟถนนเปิดอยู่ ช่วงเวลาเร่งด่วนตอนเย็น/.test(t)&&/ เวลาประเทศไทย$/.test(clockTxt(at(2026,12,7,18,0),false))&&!/undefined|NaN/.test(t),'ข้อความนาฬิกาผิด '+t)}
+  T(Object.values(TXT).every(t=>typeof t==='string'&&t.length>3&&!/ย่าน|ถนน|ซอย|รื่นรมย์|เลียบเมือง|แสงตะวัน|อยุธยา|เกาะเมือง|สถานี/.test(t)),'ประกาศฟ้ามืด ฟ้าสว่าง รถติด รถโล่ง ห้ามเอ่ยชื่อย่านหรือสถานที่');
   return F};
- const TW={RATE,gOf,parts,phaseOf,lightsOn,rushOf,clockTxt,shortTxt,dateTxt,hm,sNow,gNow,TS,selfT,DAYN,MON};
+ const TW={RATE,gOf,parts,phaseOf,lightsOn,rushOf,clockTxt,shortTxt,dateTxt,hm,sNow,gNow,TS,TXT,selfT,DAYN,MON};
  MW.reg('time',Object.assign({},TW,{tick,
   leave:()=>{TS.lt=null;TS.rush=null},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน เวลา: '+w))}catch(e){is.push('โลกปัจจุบัน เวลา: ตัวตรวจตอนเริ่มพัง '+e.message)}}}));

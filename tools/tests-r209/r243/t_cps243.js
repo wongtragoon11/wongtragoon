@@ -1,4 +1,4 @@
-// รอบ 243: แผงขายของกินในตลาดเจ้าพรหม 7 แผง บนเกาะเมืองอยุธยา (ผู้บงการสั่ง 19 ธ.ค. 2569 05:10 ทำต่อ ประหยัดให้ได้มากที่สุด)
+// รอบ 243: แผงขายของกินในตลาดเจ้าพรหม 7 แผง บนเกาะเมืองอยุธยา และบั๊ก B243-01 ประกาศฟ้ามืดเอ่ยชื่อย่านรื่นรมย์ (ผู้บงการสั่ง 19 ธ.ค. 2569 05:10 ทำต่อ ประหยัดให้ได้มากที่สุด)
 // ใช้: node tools/tests-r209/r243/t_cps243.js index.html   ผู้เล่น 1 คน เปิดเกมแบบเดียวกับที่ผู้เล่นเจอจริง (ช่องส่วนตัวปิด) กด Enter Tab และเลือกเมนูจริง ฟังข้อความที่ถูกอ่านออกไป
 process.env.IPO_PRIV = '1';
 const LIB = require('../r201/lib'), done = LIB.done;
@@ -56,8 +56,12 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   T('ค3 กด Tab ในตลาดเจอแผงขายของ', tb.some(t => /แผง.{2,40} ในตลาดเจ้าพรหม/.test(t)), tb.slice(0, 8));
   r = await A.ev(`(()=>{const N=typeof NEWS!=='undefined'&&Array.isArray(NEWS)?NEWS.find(n=>n&&n.gd==='r243'):null;return {n:!!N,ok:${IS}.newsOk243(),b:N?N.b.length:0}})()`);
   T('ค4 ข่าวรอบ 243 อยู่ในบันทึกการอัพเดทและเรียงถูกลำดับ', r.n && r.ok && r.b === 6, r);
+  // ---------- ง บั๊ก B243-01 ประกาศฟ้ามืดไม่เอ่ยชื่อย่านรื่นรมย์ ----------
+  await tpa(553, 296); await sleep(300); y = await hearA(async () => { await setGT(1079); await sleep(1500) }, 300);
+  const y2 = await hearA(async () => { await L.clockOff(A, 5000); await sleep(1800) }, 300), tw = await A.ev(`window.__MW.sys.time.selfT()`);
+  T('ง1 อยู่บนเกาะเมืองตอนฟ้ามืด เกมบอกแค่ ฟ้าเริ่มมืดแล้ว ไม่เอ่ยชื่อย่านรื่นรมย์หรือถนนเลียบเมือง', tw.length === 0 && y2.some(t => t === 'ฟ้าเริ่มมืดแล้ว') && !y.concat(y2).some(t => /รื่นรมย์|เลียบเมือง/.test(t)), { y, y2, tw });
   // ---------- จบ ----------
   await playMode(A); const hl = await health(), bs = badSay(ALL);
   T('จบ1 ตัวกันทุกข้อผ่าน ไม่มีข้อผิดพลาดของระบบใหม่ ไม่มีข้อความเสียที่ถูกอ่านออกไป', hl.ok && bs.length === 0 && ALL.every(t => !/undefined|NaN|null/.test(t)), { hl, bs });
-  await H.close(); process.exit(done('รอบ 243 แผงในตลาดเจ้าพรหม 16 ข้อ') ? 1 : 0);
+  await H.close(); process.exit(done('รอบ 243 แผงในตลาดเจ้าพรหม 17 ข้อ') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2) });
