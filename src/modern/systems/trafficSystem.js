@@ -287,7 +287,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const warm=(st,t)=>{const t0=performance.now();clear(st);st.simT=t-WARM*1000;st.lastK=Math.floor(st.simT/1000);const lv=st.live;st.live=0;const n=Math.round(WARM/WDT);for(let i=0;i<n;i++)step(st,WDT,[]);st.live=lv;st.simT=Math.max(st.simT,t-50);const ms=performance.now()-t0;return ms};
  const warmNote=ms=>{TF.warmMs=ms;TF.warm++;WL.push(ms);if(WL.length>5)WL.shift();TF.warmMax=Math.max(...WL)};
  /* หน้าเกมซ่อน: เกมรอบ 49 ถือว่าหน้าเกมเปิดอยู่เสมอ (document.hidden เป็นเท็จตลอด เกมเล่นต่อตอนจอดับ) จราจรจึงเดินต่อและมีเสียงต่อเหมือนเสียงอื่น ถ้าเบราว์เซอร์หยุดตัวจับเวลาจริง ทางเวลาห่างเกิน 5 วินาทีสร้างถนนใหม่ */
- const tick=now=>{if(!MW.inMw||document.hidden){if(LS.V.length||LS.pend.length)clear(LS);LS.simT=0;LS.live=0;dqClear();return}
+ const tick=now=>{if(!MW.in1||document.hidden){if(LS.V.length||LS.pend.length)clear(LS);LS.simT=0;LS.live=0;dqClear();return}
   const t0=performance.now();let wd=0;try{if(!HOMES.length)mkHomes();const T=srv();LS.live=1;
    if(!LS.simT||T-LS.simT>LAG||LS.simT-T>1000){if(LS.simT)TF.reset++;warmNote(warm(LS,T));wd=1}/* เวลาเซิร์ฟเวอร์ถอยเกิน 1 วินาที = สร้างใหม่ ไม่ค้างรอ (ข้อตรวจ V210-2 ข้อ 21) */
    LS.peds=pedsNow();if(wd)pedClear(LS,LS.peds);zebra(LS,LS.peds);let n=0;while(LS.simT+DT*1000<=T&&n<16){step(LS,DT,LS.peds);n++;TF.steps++}
@@ -331,7 +331,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
  /* ช่องนี้มีตัวรถอยู่หรือไม่ (ตัวชนของระบบแผนที่ถามทุกก้าว ข้อตรวจ V210-1 ข้อ 2): ผู้เล่นก้าวเข้าตัวรถไม่ได้ ทั้งรถจอดและรถกำลังวิ่งผ่าน
     ถือว่ารถกินทั้งแถบช่องทางตามขวาง และตามยาวตั้งแต่ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร */
- const occ=(x,y,all)=>{try{/* รอบ 223: all = นับรถที่จอดรอคนด้วย (ระบบเบรกฉุกเฉินของรถเช่าใช้ รถยนต์ขับแทรกรถที่จอดรอไม่ได้ ต่างจากคนเดิน) */if(!MW.inMw||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=all?coreLanes(p[0],p[1]):RG.lanesAtL(p[0],p[1]);/* รอบ 227: รถของผู้เล่นเห็นรถในจราจรเฉพาะแกนกลางช่องทาง */for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp)){if(!all&&u.v<.3&&u.pm&&u.why==='ped'){u.sq=1;continue}/* รถที่จอดรอผู้เล่นเองไม่ขวางทาง ผู้เล่นเดินแทรกผ่านข้างรถได้ */return u}}}
+ const occ=(x,y,all)=>{try{/* รอบ 223: all = นับรถที่จอดรอคนด้วย (ระบบเบรกฉุกเฉินของรถเช่าใช้ รถยนต์ขับแทรกรถที่จอดรอไม่ได้ ต่างจากคนเดิน) */if(!MW.in1||!LS.V.length)return null;const W0=Wd(),RG=CY().RG,p=W0.loc(x,y);if(!p)return null;const ls=all?coreLanes(p[0],p[1]):RG.lanesAtL(p[0],p[1]);/* รอบ 227: รถของผู้เล่นเห็นรถในจราจรเฉพาะแกนกลางช่องทาง */for(const ln of ls){const L=RG.lane[ln],sp=RG.sAt(L,p[0],p[1]);for(const u of LS.by[ln]||[]){if(onBody(u,sp)){if(!all&&u.v<.3&&u.pm&&u.why==='ped'){u.sq=1;continue}/* รถที่จอดรอผู้เล่นเองไม่ขวางทาง ผู้เล่นเดินแทรกผ่านข้างรถได้ */return u}}}
    for(const u of LS.V){if(u.tl&&tailHit(u,p[0],p[1]))return u}return null}catch(e){TF.err++;MW.er('traffic','ตรวจตัวรถในช่อง',e);return null}};
  /* รอบ 227 (ผู้บงการสั่ง 13 ธ.ค. 2569 ให้รถบนถนนหลบเรา ห้ามติดค้าง): รถในจราจรคันที่ขวางรถของผู้เล่น (ขวางการเลี้ยว เปลี่ยนเลน เดินหน้า หรือถอย) หลบให้ทันที cs = ช่องที่รถของผู้เล่นต้องใช้
     1 เปลี่ยนไปช่องข้างๆ ถ้าว่าง 2 ถอยไปหลังช่องที่รถของผู้เล่นต้องใช้ ถ้าข้างหลังว่าง 3 ขับเลี่ยงออกไป (ลบจากตัวจำลองของเครื่องนี้) คืนวิธีที่หลบ lane back gone ('' = ไม่ได้หลบ) */
@@ -345,14 +345,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รถจอดรอผู้เล่นอยู่ (ต่างฝ่ายต่างรอ) บอกให้ก้าวออกด้านข้างให้พ้นช่องทาง (ข้อตรวจ V210-2 ข้อ 8) */
  const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้เจ้าหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};
  /* ยืนห่างผิวถนนไม่เกิน 3 ก้าว (ปุ่มตามสถานการณ์ของเมนูโทรศัพท์) */
- const nearRoad=()=>{try{if(!MW.inMw)return false;const W0=Wd(),RG=CY().RG,p=W0.loc(S.x,S.y);if(!p)return false;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(RG.lanesAtL(p[0]+dx,p[1]+dy).some(id=>RG.lane[id].cls!=='soi'))return true}return false}/* เฉพาะถนนเลียบเมืองและถนนรื่นรมย์ (ถนนซอยหน้าบ้านไม่ขึ้นปุ่ม ข้อตรวจ V210-2 ข้อ 17) */catch(e){return false}};
+ const nearRoad=()=>{try{if(!MW.in1)return false;const W0=Wd(),RG=CY().RG,p=W0.loc(S.x,S.y);if(!p)return false;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(RG.lanesAtL(p[0]+dx,p[1]+dy).some(id=>RG.lane[id].cls!=='soi'))return true}return false}/* เฉพาะถนนเลียบเมืองและถนนรื่นรมย์ (ถนนซอยหน้าบ้านไม่ขึ้นปุ่ม ข้อตรวจ V210-2 ข้อ 17) */catch(e){return false}};
  /* ---------- ปุ่ม ฟังรถ บนแผงปุ่มสัมผัส (มีเฉพาะในโลกปัจจุบัน นอกนั้นซ่อน ตัวอ่านหน้าจอไม่เห็น) ปุ่มเรียกตัวรับปุ่มของเกมเหมือนกด T ผ่านตัวกั้นคำสั่งของร่างคนธรรมดา ---------- */
  const PADC='KeyT',PADT='ฟังรถ',PADA='ปุ่ม ฟังรถและทางข้าม T';
  const padBtn=()=>{try{const P=$('pad');return P?P.querySelector('[data-code="'+PADC+'"]'):null}catch(e){return null}};
  const padPut=()=>{let f=0;try{const P=$('pad');if(!P)return 0;let b=padBtn();if(!b){b=document.createElement('button');b.type='button';b.tabIndex=-1;b.dataset.code=PADC;b.onmousedown=e=>e.preventDefault();
     b.onclick=()=>{try{if(mode==='input')return;handle({code:PADC,shiftKey:false});render()}catch(e){}};P.appendChild(b);f++}
-   if(b.textContent!==PADT){b.textContent=PADT;f++}if(b.getAttribute('aria-label')!==PADA){b.setAttribute('aria-label',PADA);f++}const hid=!MW.inMw;if(b.hidden!==hid){b.hidden=hid;f++}}catch(e){TF.err++;MW.er('traffic','ปุ่มสัมผัสฟังรถ',e)}return f};
- const padOk=()=>{try{const P=$('pad');if(!P)return true;const b=padBtn();return !!b&&b.textContent===PADT&&b.getAttribute('aria-label')===PADA&&b.hidden===!MW.inMw}catch(e){return false}};
+   if(b.textContent!==PADT){b.textContent=PADT;f++}if(b.getAttribute('aria-label')!==PADA){b.setAttribute('aria-label',PADA);f++}const hid=!MW.in1;if(b.hidden!==hid){b.hidden=hid;f++}}catch(e){TF.err++;MW.er('traffic','ปุ่มสัมผัสฟังรถ',e)}return f};
+ const padOk=()=>{try{const P=$('pad');if(!P)return true;const b=padBtn();return !!b&&b.textContent===PADT&&b.getAttribute('aria-label')===PADA&&b.hidden===!MW.in1}catch(e){return false}};
  /* ---------- อุ่นถนนในหน่วยความจำแยก (ตัวตรวจตอนเริ่ม และชุดทดสอบ) ---------- */
  const dry=(tMs,sec)=>{const t0=performance.now();const st=mkS(),bak=Object.assign({},TF);let bad=0,overlap=0,maxWait=0;try{if(!HOMES.length)mkHomes();st.simT=+tMs-(+sec||60)*1000;st.lastK=Math.floor(st.simT/1000);const n=Math.round((+sec||60)/WDT);
    for(let i=0;i<n;i++){step(st,WDT,[]);if(i%8===0){index(st);Object.keys(st.by).forEach(k=>{const A=st.by[k];for(let j=1;j<A.length;j++){if(A[j-1].s-A[j-1].P.len-A[j].s<-.5)overlap++}})}}
@@ -383,8 +383,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(r.ms>150)is.push('โลกปัจจุบัน จราจร: อุ่นถนนทดลองใช้เวลาเกิน 150 มิลลิวินาที');if(!(r.n>0))is.push('โลกปัจจุบัน จราจร: ช่วงเร่งด่วนไม่มีรถ');
    if(!HOMES.length)is.push('โลกปัจจุบัน จราจร: ไม่มีบ้านปลายทาง')}catch(e){is.push('โลกปัจจุบัน จราจร: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'traffic'},o||{}));
- R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!MW.inMw||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;TF.warmMs=warm(LS,srv());TF.warm++;LS.live=1},{g:4000});
- R('tf_out','นอกโลกปัจจุบันไม่มีรถค้างในตัวจำลอง',()=>MW.inMw||LS.V.length===0,()=>{TF.fixN++;clear(LS)},{g:2000});
+ R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!MW.in1||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;TF.warmMs=warm(LS,srv());TF.warm++;LS.live=1},{g:4000});
+ R('tf_out','นอกโลกปัจจุบันไม่มีรถค้างในตัวจำลอง',()=>MW.in1||LS.V.length===0,()=>{TF.fixN++;clear(LS)},{g:2000});
  R('tf_nan','รถทุกคันมีตำแหน่ง ความเร็ว และชนิดถูกต้อง (ไม่มีค่าเสีย)',()=>!LS.V.some(vBad),()=>{TF.fixN++;keepIf(LS.V,u=>!vBad(u));index(LS)});
  R('tf_lane','รถทุกคันอยู่บนช่องทางที่มีจริงและอยู่ในช่วงของช่องทาง',()=>!LS.V.some(laneBad),()=>{TF.fixN++;keepIf(LS.V,u=>!laneBad(u));index(LS)});
  R('tf_gap','ไม่มีรถสองคันซ้อนกันในช่องทางเดียวกัน',()=>overlapList().length===0,()=>{TF.fixN++;const b=new Set(overlapList());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:1000});

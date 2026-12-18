@@ -196,7 +196,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const inCaf=()=>{try{return !!MW.inMw&&inR(S.x-X0,S.y-Y0,CAF.b)}catch(e){return false}};/* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())||inCaf()}catch(e){return false}};
  const ambF=()=>indoorNow()?.15:1;
- const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car;return CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ */const p=loc(nx,ny);if(!p)return '';const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
+ const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car;return CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ */const p=loc(nx,ny);if(!p){const D9=MW.sys.dist;return D9&&D9.blk?D9.blk(nx,ny,fx,fy):''}/* รอบ 238: ช่องข้างหน้าอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (เขตใหม่) */const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
    {const CR9=MW.sys.car;if(CR9&&CR9.C&&CR9.C.on&&fx===S.x&&fy===S.y&&typeof walk!=='undefined'&&walk===true){window.__MWWAIT=Date.now();return WAITM}}/* รอบ 223: นั่งในรถอยู่ ตัวเดินอัตโนมัติของเกมไม่ขยับตัวคนออกจากที่นั่ง ระบบรถเปลี่ยนเป็นขับอัตโนมัติเอง */
    const f=loc(fx,fy);if(f&&!WK[G[f[1]*N+f[0]]])return '';/* ยืนอยู่ในสิ่งกีดขวาง (เซฟเก่าหรือพิกัดผิด) ออกได้เสมอ กันติดถาวร */
    if(!WK[k])return bk(bTop(l,t,f?f[0]:l,f?f[1]:t),nx,ny,bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN));/* รอบ 226: จำสิ่งที่ชน เสียงชนตามสิ่งที่ชน */
@@ -226,7 +226,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* หาเส้นทางที่ไม่เหยียบช่องทางรถก่อน ไม่พบ (หรือเริ่มหรือจบบนช่องทางรถ) จึงใช้ทุกช่องที่เดินได้ */
  const path=(sl,st,gl,gt,okT,cm)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT,cm):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT,cm);
   if(r.hit<0&&cm&&CARL.length){r=av?bfs(si,isT,1,okT):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT)}/* รอบ 223: รถปิดทางหมด ใช้ทางเดิมไม่นับรถ */return r.hit<0?null:back(si,r.hit)};
- const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y)||!MW.zone(S.x,S.y))return null;const gp=loc(g.x,g.y),sp=loc(S.x,S.y);if(!gp||!sp)return null;
+ const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y)||!MW.zone(S.x,S.y))return null;const gp=loc(g.x,g.y),sp=loc(S.x,S.y);if(!gp||!sp){const D9=MW.sys.dist;return D9&&D9.next?D9.next(g):null}/* รอบ 238: เขตใหม่หาเส้นทางในกริดของตัวเอง */
    const gk=gp[0]+','+gp[1],pk=sp[0]+','+sp[1];
    if(Array.isArray(g.mwP)&&g.mwG===gk&&g.mwK===pk&&g.mwP.length){const d=g.mwP[0];if(!blk(S.x+DX[d],S.y+DY[d],S.x,S.y)){g.mwP.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);return[DX[d],DY[d]]}}
    const P=path(sp[0],sp[1],gp[0],gp[1],undefined,1);g.mwG=gk;if(!P){g.mwP=null;W9.fail++;return null}g.mwP=P;if(!P.length)return null;const d=P.shift();g.mwK=(sp[0]+DX[d])+','+(sp[1]+DY[d]);W9.n++;return[DX[d],DY[d]]}catch(e){MW.er('world','หาเส้นทาง',e);return null}};
@@ -274,9 +274,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bk=(t,x,y,s)=>{if(s){BK.t=t||'';BK.x=x;BK.y=y;BK.at=Date.now();if(!t)W26.bmissL++}return s};/* จำสิ่งที่ชน (ข้อความชนส่งต่อตามเดิม) */
  const bumpK=(x,y)=>BK.t&&BK.x===x&&BK.y===y&&Date.now()-BK.at<2000?ZID+'_'+BK.t:'';/* รหัสเสียงชนของช่องที่เพิ่งชน ไม่รู้ = '' (wbHit ใช้เสียงชนของเขต) */
  const walkK=(x,y)=>{try{const p=loc(x,y);if(!p||!WTI)return '';const j=WTI[p[1]*N+p[0]];return j?WTOP[j-1]:''}catch(e){return ''}};
- const surf=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const i=p[1]*N+p[0],k=G[i];if(!WK[k])return 'm5side_vil';const j=WTI?WTI[i]:0;return j?WTS[j-1]:SF[k]}catch(e){return ''}};/* รอบ 226: พื้นตามพื้นที่ */
+ const surf=(x,y)=>{try{const p=loc(x,y);if(!p){const D9=MW.sys.dist;return D9&&D9.surf?D9.surf(x,y):''}/* รอบ 238 */const i=p[1]*N+p[0],k=G[i];if(!WK[k])return 'm5side_vil';const j=WTI?WTI[i]:0;return j?WTS[j-1]:SF[k]}catch(e){return ''}};/* รอบ 226: พื้นตามพื้นที่ */
  /* ---------- ที่อยู่ (เรียกจากฟังก์ชันต้นฉบับ whereTxt ใช้ตอนกด R) ---------- */
- const where=(x,y)=>{try{const p=loc(x,y);if(!p)return '';const l=p[0],t=p[1],k=G[t*N+l];let d='';
+ const where=(x,y)=>{try{const p=loc(x,y);if(!p){const D9=MW.sys.dist;return D9&&D9.where?D9.where(x,y):''}/* รอบ 238 */const l=p[0],t=p[1],k=G[t*N+l];let d='';
    if(t>=RD.sn0&&t<=RD.ss1){if(k===T.CROSS){const c=XW.find(q=>l>=q[0]&&l<=q[1]);d='บนทางม้าลาย'+(c?c[2]:'')+' ข้ามถนนเลียบเมือง'}
     else if(t<=RD.sn1)d='ทางเท้าฝั่งเหนือของถนนเลียบเมือง'+(l>=GX[0]&&l<=GX[1]?' หน้าประตูหมู่บ้านรื่นรมย์':' ริมกำแพงหมู่บ้านรื่นรมย์');
     else if(t>=RD.ss0)d='ทางเท้าฝั่งใต้ของถนนเลียบเมือง'+(l<=287?' ริมรั้วสวนสาธารณะ':l<=311?' หน้าลานประตูมิติ':' ริมรั้วที่ดินว่าง');

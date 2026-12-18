@@ -67,7 +67,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(r.ph==='wait')return r.drv+'จอดรออยู่'+dirTxt(r.gx,r.gy);if(r.ph==='ride')return 'เจ้านั่งซ้อนท้ายวินไป'+r.dn+' เหลืออีก '+Math.max(0,r.path.length-r.ri)+' เมตร';return ''};
  const busyR=()=>RD.ph&&RD.ph!=='leave';
  /* เหตุที่เรียกวินไม่ได้ตอนนี้ ('' = เรียกได้) */
- const cant=()=>{try{if(!MW.inMw)return 'ใช้ได้เฉพาะในโลกปัจจุบัน';if(busyR())return 'เจ้าเรียกวินไว้แล้ว '+rideTxt();
+ const cant=()=>{try{if(!MW.inMw)return 'ใช้ได้เฉพาะในโลกปัจจุบัน';if(!MW.in1)return 'ย่านนี้ยังไม่มีวินมอเตอร์ไซค์ให้บริการ วินรับส่งเฉพาะในย่านรื่นรมย์';/* รอบ 238 */if(busyR())return 'เจ้าเรียกวินไว้แล้ว '+rideTxt();
    if(indoor())return 'เจ้าอยู่ในอาคาร ออกไปยืนริมถนนหรือทางเท้าก่อน วินเข้ามารับในอาคารไม่ได้';
    {const CR9=MW.sys.car;if(CR9&&CR9.on&&CR9.on())return 'เจ้านั่งอยู่ในรถยนต์เช่า ลงจากรถก่อนจึงเรียกวินได้'}/* รอบ 223 */const b=BKS();if(b&&b.B&&b.B.has)return 'เจ้ามีรถมอเตอร์ไซค์ของบริษัทอยู่แล้ว ขี่ไปเองได้ ถ้าจะนั่งวินให้ปิดรับงานในแอปไรเดอร์และคืนรถก่อน';
    if(O.on)return 'เจ้าเปิดรับงานไรเดอร์อยู่ ปิดรับงานในแอปไรเดอร์ก่อนจึงเรียกวินได้';
@@ -154,7 +154,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(now-RD.t0>1200+LEAVEMS)clear()};
  const drive=()=>{try{const now=Date.now();
    if(P.scr&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ph/.test(String(mn.mw||'')))){P.scr=0;if(MW.inMw)fx('mwphlk')}/* เมนูโทรศัพท์ปิดแล้ว (ไม่ว่าปิดทางไหน) = ล็อกหน้าจอ */
-   const ph=RD.ph;if(!ph)return;if(!MW.inMw){clear();return}
+   const ph=RD.ph;if(!ph)return;if(!MW.in1){clear();return}/* รอบ 238: วินอยู่ในย่านรื่นรมย์เท่านั้น */
    if(ph==='find')findTick(now);else if(ph==='come')comeTick(now);else if(ph==='wait')waitTick(now);else if(ph==='ride')rideTick(now);else if(ph==='leave')leaveTick(now);else clear()}catch(e){bad('ลูปวิน',e);try{clear()}catch(x){}}};
  /* ---------- ปุ่มตอนวินมาจอดรอ และตอนนั่งซ้อนท้าย (ตัวกั้นคำสั่งของร่างถามก่อน) ---------- */
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1};
@@ -175,7 +175,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ring=()=>{if(vibOn())vib();else{fxi('mwphring',ringI()+1);act('mwphring')}};
  const note=()=>{if(vibOn())vib();else{fx('mwphnote');act('mwphnote')}};
  const rdTxt=()=>jk()==='del'?'กำลังส่งของอยู่':O.acc?'รับออเดอร์ไว้แล้ว รอไปรับถุงที่ร้าน':O.off?'มีออเดอร์รอกดรับ':O.on?'เปิดรับงานอยู่ รอออเดอร์':'ปิดรับงานอยู่';
- const online=()=>{try{if(!MW.inMw)return false;if(O.on){tell('เจ้าเปิดรับงานอยู่แล้ว รอออเดอร์เข้า');return false}
+ const online=()=>{try{if(!MW.inMw)return false;if(!MW.in1){tell('แอปไรเดอร์ยังไม่มีงานส่งของในย่านนี้ เปิดรับงานได้เฉพาะในย่านรื่นรมย์');return false}/* รอบ 238 */if(O.on){tell('เจ้าเปิดรับงานอยู่แล้ว รอออเดอร์เข้า');return false}
    if(busyR()){tell('เจ้าเรียกวินไว้อยู่ ให้เที่ยวนี้จบก่อนจึงเปิดรับงานได้');return false}
    const k=jk();if((k&&k!=='del')||crOn()){tell('เจ้ามีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อนจึงเปิดรับงานไรเดอร์ได้');return false}
    const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why){tell(why);return false}
@@ -305,13 +305,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(r.ph==='ride')return r.ri>=0&&r.ri<=r.path.length&&!indoor();return true};
  const ordSt=()=>{if(!O.on)return !O.off&&!O.acc;if(O.off&&O.acc)return false;if(O.off&&!(O.off.o&&O.off.exp>0))return false;if(O.acc&&!(O.acc.o&&O.acc.by>0))return false;return true};
  const voiceOk=()=>{try{const b=BKS();if(!b||!b.RV)return true;return !!RD.ph||!b.RV.has(GH)}catch(e){return true}};
- MW.reg('phone',{P,O,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
+ MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
   ride:()=>RD,riding:()=>RD.ph==='ride',rdOn:()=>!!O.on,fare,route,prefix,rideOk,dropOk,dests,cant,rideTxt,rdTxt,ordTxt,howRd,moneyTxt,items,
   open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,vibOn,vib,note,cashFx,sndNeed,hasPhone,
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
   init:()=>{gPut19();gPut20();if(!P.iv)P.iv=setInterval(drive,60)},
   start:()=>{gPut19();gPut20();setTimeout(()=>{gPut19();gPut20()},4000)},
-  tick:now=>{if(MW.inMw)orderTick(now);if(now-P.tT>=2000){P.tT=now;gPut19();gPut20();if(!P.nw&&MW.started){nPut19();P.nw=newsOk19()?1:0}if(P.nw&&!P.nw20&&MW.started){nPut20();P.nw20=newsOk20()?1:0}}},
+  tick:now=>{if(MW.in1)orderTick(now);if(now-P.tT>=2000){P.tT=now;gPut19();gPut20();if(!P.nw&&MW.started){nPut19();P.nw=newsOk19()?1:0}if(P.nw&&!P.nw20&&MW.started){nPut20();P.nw20=newsOk20()?1:0}}},
   leave:()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0;O.miss=0;P.scr=0},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรศัพท์มือถือ: '+w))}catch(e){is.push('โลกปัจจุบัน โทรศัพท์มือถือ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'phone'},o||{}));
@@ -320,7 +320,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('ph_walk','นั่งซ้อนท้ายวินอยู่ไม่เดินอัตโนมัติ และไม่ได้ขี่รถของตัวเองซ้อน',()=>{try{const b=BKS();return !(RD.ph==='ride'&&(walk||(b&&b.B&&b.B.on)))}catch(e){return true}},()=>{try{walk=false}catch(e){}const b=BKS();if(b&&b.B&&b.B.on)clear()},{g:1500});
  R('ph_eng','เสียงเครื่องรถวินดังเฉพาะตอนมีรถวินอยู่ (ยกเลิกหรือจบเที่ยวแล้วต้องเงียบ)',voiceOk,()=>{engOff()},{g:2000});
  R('ph_ord','สถานะแอปไรเดอร์ถูกต้อง (มีออเดอร์ได้เฉพาะตอนเปิดรับงาน ออเดอร์รอกดรับกับออเดอร์ที่รับแล้วไม่ซ้อนกัน)',ordSt,()=>{O.off=null;O.acc=null},{g:1500});
- R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||(!RD.ph&&!O.on&&!O.off&&!O.acc),()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
+ R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||(!RD.ph&&!O.on&&!O.off&&!O.acc),()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
  R('ph_have','ร่างในโลกปัจจุบันมีโทรศัพท์มือถือติดตัว (ของติดตัวตั้งต้น ไม่มีระบบไหนเอาออก)',()=>{const ST=STM();return !ST||!ST.has()||hasPhone()},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{if(!d.bag||typeof d.bag!=='object'||Array.isArray(d.bag))d.bag={};if(!(d.bag.phone>0))d.bag.phone=1},true)},{g:3000});
  R('ph_key','ปุ่ม C ในโลกปัจจุบันเปิดโทรศัพท์มือถือ และตัวกั้นคำสั่งถามระบบโทรศัพท์ก่อน',()=>{const B9=MW.sys.body;return !!B9&&B9.KC.equip==='mwx'&&typeof B9.MWR.equip==='function'&&!!B9.MWL.KeyC&&B9.hwKey.toString().includes('MW.sys.phone')},null,{s:1});
  R('ph_ride0','ตัวบอกว่ากำลังนั่งรถ (ปิดเสียงเท้า) รวมตอนนั่งซ้อนท้ายวิน',()=>RD.ph!=='ride'||(typeof window.__MWRIDE==='function'&&window.__MWRIDE()===1),null,{g:2000});

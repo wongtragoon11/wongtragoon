@@ -154,6 +154,10 @@ try{(()=>{
 
 //#include [game 002735] src/modern/systems/marketSystem.js
 
+//#include [game 002736] src/modern/systems/districtSystem.js
+
+//#include [game 002737] src/modern/systems/trainSystem.js
+
 //#region [game 002740] ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์
 /* ===== จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 230) ===== */
 

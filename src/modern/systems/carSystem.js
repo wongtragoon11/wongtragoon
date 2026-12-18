@@ -259,7 +259,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    it.push({t:'กลับเมนูแผนที่',back:1});
    menu('หมวดรถยนต์ในย่าน มี '+L.length+' คัน',it,{mw:'rccars',ent:x=>{if(!x)return;if(x.back){try{if(typeof A!=='undefined'&&A.map)return A.map()}catch(e){}return}
      if(!x.w||!Number.isFinite(x.w.x)||W.indexOf(x.w)<0){tell(x.t,1);return}goal=x.w;mode='play';tell('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด',1);walk=true}})}catch(e){bad('หมวดรถยนต์',e)}};
- const mapCats=()=>{try{if(!MW.inMw||indoor())return [];const n=(C.has?1:0)+RN.cars.size;return [{t:'หมวดรถยนต์ในย่าน '+(n?'มีรถ '+n+' คัน':'ตอนนี้ไม่มีรถ')+' กด Enter ดูรายการรถ',open:openCars}]}catch(e){return []}};
+ const mapCats=()=>{try{if(!MW.in1||indoor())return [];/* รอบ 238: รถอยู่ในย่านรื่นรมย์ เขตอื่นไม่มีหมวดรถ */const n=(C.has?1:0)+RN.cars.size;return [{t:'หมวดรถยนต์ในย่าน '+(n?'มีรถ '+n+' คัน':'ตอนนี้ไม่มีรถ')+' กด Enter ดูรายการรถ',open:openCars}]}catch(e){return []}};
  /* ---------- ห้องโดยสาร: ตัวกรองเสียงข้างนอกของตัวผสมเสียง ---------- */
  const cabWant=()=>{if(!MW.inMw)return null;let T=null,o=0;if(C.on){T=TY();o=C.wp}else if(RD.on&&CT[RD.t]){T=CT[RD.t];o=RD.wp}else return null;o=Math.max(0,Math.min(1,+o||0));/* รอบ 224: ผู้โดยสารใช้ห้องโดยสารของรถที่นั่ง กระจกฝั่งตัวเอง */return{g:T.cab[0]+(1-T.cab[0])*o*.9,lp:o>=.98?0:Math.round(T.cab[1]+(14000-T.cab[1])*o*o)}};
  const cabSet=q=>{try{if(typeof HOOK==='undefined'||typeof HOOK.cabin!=='function')return;const w=cabWant(),s=w?w.g.toFixed(2)+'/'+w.lp:'off';if(s===C.cabS&&!q)return;C.cabS=s;HOOK.cabin(!!w,w?w.lp:0,w?w.g:1,.25)}catch(e){bad('ห้องโดยสาร',e)}};

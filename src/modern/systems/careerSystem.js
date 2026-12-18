@@ -161,7 +161,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(j.kind==='vend'&&!Object.keys(vstock()).length)return 'เจ้ายังไม่มีเครื่องดื่มเย็นที่ยังไม่เปิดอยู่ในกระเป๋า ไปซื้อที่ตู้แช่เครื่องดื่มในร้านสะดวกซื้อรื่นรมย์ก่อน แล้วกลับมาตั้งแผง';
    if(j.area==='store'){const S9=SH();if(!S9||!S9.inStore())return j.n+' รับได้ที่'+BDN.store}
    if(j.area==='park'){const J9=JB();if(!J9||!J9.inPark())return j.n+' รับได้ที่'+BDN.park}}catch(e){bad('ตรวจเงื่อนไขก่อนรับงาน',e)}return ''};
- const canStart=j=>{if(!MW.inMw)return 'x';if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'รับงานในคอนโดไม่ได้ ออกทางประตูกระจกล็อบบี้ก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
+ const canStart=j=>{if(!MW.inMw)return 'x';if(!MW.in1)return 'อาชีพนี้ทำได้เฉพาะในย่านรื่นรมย์ กลับไปย่านรื่นรมย์ก่อน';/* รอบ 238 */if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'รับงานในคอนโดไม่ได้ ออกทางประตูกระจกล็อบบี้ก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
  const clear=()=>{unplace();C.r=null;C.s=null;C.k=''};
  const closeOrd=()=>{try{if(mode==='menu'&&mn&&(mn.mw==='crord'||mn.mw==='crquiz')){mode='play';mn=null}}catch(e){}};
  const stopAll=()=>{closeOrd();clear()};
@@ -201,7 +201,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(j.area==='store'){const S9=SH();if(S9&&!S9.inStore())return routeEnd('เจ้าเดินออกจากร้าน')}
   if(j.area==='park'){const J9=JB();if(J9&&J9.inPark&&!J9.inPark())return routeEnd('เจ้าเดินออกจากสวน')}};
  /* ---------- ตัวขับ 2: งานประจำจุด ---------- */
- const atPost=j=>{const p=ptOf(j.st);return !!p&&MW.inMw&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
+ const atPost=j=>{const p=ptOf(j.st);return !!p&&MW.in1&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
  const sGap=j=>{const g=j.gap[tod()]||j.gap.day;return rnd(g[0],g[1])};
  const shift=id=>{try{const j=JM[id];if(!j||j.eng!=='post')return false;const why=canStart(j);if(why){if(why!=='x')MW.tell(why);return false}
    if(!atPost(j)){MW.tell('ต้องยืนที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน')+'ก่อนจึงเริ่มกะได้');return false}
@@ -258,11 +258,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const listMenu=()=>{try{const it=JOBS.map(j=>({t:jobLine(j)+' '+(j.st?'ทำที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน'):'รับงานที่'+BDN[j.bd]),j:j.id}));it.push({t:'ฟังที่มาของค่าตอบแทน',a:'src'},{t:'ปิดเมนู',a:'x'});
    menu('อาชีพในย่านรื่นรมย์',it,{mw:'crlist',ent:x=>{if(!x)return;if(x.a==='src')return MW.tell(PAYSRC,1);mode='play';mn=null;if(x.j){const j=JM[x.j];return goTo(ptOf(j.st||BDP[j.bd]))}MW.tell('ปิดเมนู')}});return true}catch(e){bad('รายการอาชีพ',e);return false}};
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) */
- const ctx=add=>{try{if(!MW.inMw||!C.k)return;const j=JM[C.k];if(!j)return;
+ const ctx=add=>{try{if(!MW.in1||!C.k)return;const j=JM[C.k];if(!j)return;
    if(C.r){const t=tgt();if(t&&!walk&&Math.hypot(t.x-S.x,t.y-S.y)>NEAR)add('เดินไป'+tgtName(),()=>go(),'mwcrgo',1)}
    if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1);
    add('ดูงานที่ทำอยู่',()=>jobMenu(),'mwjob')}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
- const sndNeed=()=>{try{return MW.inMw&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
+ const sndNeed=()=>{try{return MW.in1&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function villM(){board('vill')}
  function stopM(w){try{const r=C.r;if(!r||!r.w||w!==r.w){if(w&&w.npc==='mwcrx')wRm(w);MW.tell('ตรงนี้ไม่มีงานให้ทำแล้ว');return}stopDo()}catch(e){bad('จุดงาน',e)}}
@@ -335,14 +335,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   menu:jobMenu,jobMenu,board,listMenu,choose,go,goTo,tgt,nextTxt,statTxt,ctx,sndNeed,stopAll,clear,place,unplace,selfT,ALLT,ok1,ptsOk,HND,DO,put,nPut18,newsOk18,gOpen18,gPut18,
   init:()=>{put();gPut18()},
   start:()=>{gPut18();setTimeout(()=>{gPut18()},4000)},
-  tick:now=>{if(!MW.inMw){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
+  tick:now=>{if(!MW.in1){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
    if(now-C.tT>=2000){C.tT=now;gPut18();if(!C.nw&&MW.started){nPut18();C.nw=newsOk18()?1:0}}},
   leave:()=>{stopAll()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน อาชีพ: '+w))}catch(e){is.push('โลกปัจจุบัน อาชีพ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'career'},o||{}));
  R('cr_npc','บอร์ดงานของหมู่บ้าน จุดทำงานประจำ รถรับซื้อของเก่า และจุดงานเดินสาย กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('cr_one','ทำอาชีพได้ทีละงาน สถานะตรงกับงานที่ทำอยู่ ไม่ซ้อนกับงานส่งของ แคชเชียร์ และเก็บขยะ',ok1,()=>{stopAll()},{g:1500});
- R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||!C.k,()=>{stopAll()},{g:1500});
+ R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||!C.k,()=>{stopAll()},{g:1500});
  R('cr_pts','จุดงานเดินสายอยู่ในโลกเฉพาะตอนทำงาน มีได้จุดเดียว อยู่บนช่องที่เดินได้',ptsOk,()=>{unplace();if(C.r)place()},{g:1500});
  R('cr_self','ข้อทดสอบตัวเองของตารางอาชีพ (แถวอาชีพ เสียง จุดงาน ระดับ ราคาของเก่า ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('cr_news','ข่าว F5 ของรอบ 218 อยู่และอยู่เหนือข่าวรอบ 200 ถึง 217',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r217')||newsOk18(),()=>{nPut18()},{g:2500});
