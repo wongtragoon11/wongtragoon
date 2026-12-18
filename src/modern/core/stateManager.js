@@ -88,7 +88,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   rsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟฟ้าที่จ่ายไปทั้งหมด (บาท)'},
   /* รอบ 241: รถไฟทางไกล */
   ln:{t:'int',min:0,max:1e9,d:()=>0,n:'จำนวนเที่ยวที่นั่งรถไฟทางไกล'},
-  lsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟทางไกลที่จ่ายไปทั้งหมด (บาท)'}};
+  lsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าโดยสารรถไฟทางไกลที่จ่ายไปทั้งหมด (บาท)'},
+  /* รอบ 242: เกาะเมืองอยุธยา */
+  ist:{t:'int',min:0,max:127,d:()=>0,n:'ตราประทับในสมุดสะสม (บิต 7 แห่ง)'},ifee:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าเข้าชมโบราณสถานรวม (บาท)'},idon:{t:'int',min:0,max:1e12,d:()=>0,n:'ทำบุญรวม (บาท)'},iwor:{t:'int',min:0,max:1e9,d:()=>0,n:'ไหว้พระและสักการะ (ครั้ง)'},
+  ify:{t:'int',min:0,max:1e9,d:()=>0,n:'เที่ยวเรือข้ามฟาก'},ifsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าเรือข้ามฟากรวม (บาท)'},itk:{t:'int',min:0,max:1e9,d:()=>0,n:'ชั่วโมงที่เหมารถตุ๊กตุ๊ก'},ikx:{t:'int',min:0,max:1e13,d:()=>0,n:'เวลาหมดเหมารถตุ๊กตุ๊ก (เวลาเซิร์ฟเวอร์ มิลลิวินาที)'}};
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
   if(s.t==='int')return Number.isInteger(v)&&v>=s.min&&v<=s.max;if(s.t==='time')return v>=T0&&v<=sNow()+DAY;return false};

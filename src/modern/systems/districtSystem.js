@@ -18,7 +18,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     พื้นที่วัสดุและชื่อตรงกับของ mw1 อยู่แล้ว (ถนนเลียบเมือง ทางเท้าริมถนนเลียบเมือง ทางม้าลาย สนามหญ้าในสวน ทางเดินในสวน) ใช้ชื่อพื้นของ mw1 ตรงๆ พื้นอื่นต้องมีชื่อของตัวเอง เพราะชื่อพื้นของ mw1 บอกสถานที่ของ mw1 (ในหมู่บ้าน หน้าคอนโด) บั๊ก B238-02 */
  const SFX={m6road_soi:['m5con4','ถนนคอนกรีตในซอย'],m6side_soi:['m5con1','ทางเท้าคอนกรีต'],m6plaza_sta:['m5con6','ลานคอนกรีตหน้าสถานีรถไฟฟ้า'],m6sta_hall:['m5til3','พื้นกระเบื้องชั้นจำหน่ายเหรียญโดยสาร'],m6sta_plat:['m5til2','พื้นกระเบื้องชานชาลา'],m6sta_stair:['m5til3','บันไดพื้นกระเบื้องในสถานี'],m6sky:['m5con2','พื้นคอนกรีตทางเดินลอยฟ้า'],
   /* รอบ 241: พื้นของสถานีรถไฟกลาง ย่านสถานีรถไฟอยุธยา และตู้โดยสาร (ชุดเสียงเท้าเดิมของ mw1 จับคู่ตามวัสดุ) */
-  m6rs_hall:['m5til3','พื้นกระเบื้องโถงสถานีรถไฟ'],m6rs_plat:['m5con6','พื้นคอนกรีตชานชาลาสถานีรถไฟ'],m6rs_yard:['m5con6','ลานคอนกรีตหน้าสถานีรถไฟ'],m6rs_bank:['m5con1','ทางเดินคอนกรีตริมแม่น้ำ'],m6rs_pier:['m5con2','พื้นคอนกรีตท่าเรือ'],m6rs_trk:['m5con2','ทางเดินคอนกรีตริมทางรถไฟ'],m6rs_coach:['m5til2','พื้นตู้โดยสารรถไฟ']};
+  m6rs_hall:['m5til3','พื้นกระเบื้องโถงสถานีรถไฟ'],m6rs_plat:['m5con6','พื้นคอนกรีตชานชาลาสถานีรถไฟ'],m6rs_yard:['m5con6','ลานคอนกรีตหน้าสถานีรถไฟ'],m6rs_bank:['m5con1','ทางเดินคอนกรีตริมแม่น้ำ'],m6rs_pier:['m5con2','พื้นคอนกรีตท่าเรือ'],m6rs_trk:['m5con2','ทางเดินคอนกรีตริมทางรถไฟ'],m6rs_coach:['m5til2','พื้นตู้โดยสารรถไฟ'],
+  /* รอบ 242: พื้นของเกาะเมืองอยุธยา โบราณสถาน เรือข้ามฟาก และรถตุ๊กตุ๊ก */
+  m6is_market:['m5con1','พื้นคอนกรีตในตลาด'],m6is_lawn:['m5sgr','สนามหญ้า'],m6is_yard:['m5con6','ลานคอนกรีต'],m6is_brick:['m5grv','ทางเดินอิฐในโบราณสถาน'],m6is_wihan:['m5til1','พื้นหินอ่อนในวิหาร'],m6is_deck:['m5wod','พื้นไม้บนเรือข้ามฟาก'],m6is_tuk:['m5met','พื้นรถตุ๊กตุ๊ก']};
  const SF1=['m5road_main','m5side_main','m5cross','m5grass','m5path'];
  /* ---------- ตัวสร้างเขต ---------- */
  const ZS=[],ZM={};
@@ -196,7 +198,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   [260,300,340].forEach((t,i)=>pt(z,'ประตูขึ้นรถไฟ ชานชาลา 2 '+YST+' ขบวนไปกรุงเทพมหานคร ประตูที่ '+(i+1)+' (กด Enter ขึ้นรถ)',431,t,'mwlbo',{rk:'Y',pf:2,dn:i+1}));
   pt(z,'ทางม้าลายหน้าสถานีรถไฟ ฝั่งสถานี',368,300);LN3.forEach(q=>pt(z,'ปาก'+q[2]+' ที่'+rd,357,q[1]+4));
   pt(z,'ร้านเช่าจักรยานและมอเตอร์ไซค์ในซอยท่าเรือ (ยังไม่เปิดให้เช่า)',270,296);
-  pt(z,'ท่าเรือข้ามฟากไปเกาะเมือง'+AYU+' (กด Enter ฟังข้อมูล)',110,300,'mwlfy');
+  pt(z,'ท่าเรือข้ามฟากไปเกาะเมือง'+AYU+' (กด Enter ลงเรือ ค่าเรือ 5 บาท)',110,300,'mwifb',{sd:'Y'});/* รอบ 242: เรือเปิดแล้ว ตัวขับอยู่ที่ isleSystem.js */
   pt(z,'ปลายทางเดินริม'+rv+' ทางเหนือ',125,101);pt(z,'ปลายทางเดินริม'+rv+' ทางใต้',125,499);
   pt(z,'สุด'+rd+' ทางเหนือ',357,41);pt(z,'สุด'+rd+' ทางใต้',357,559);
   pt(z,'ทางเดินริมทางรถไฟ ทางเหนือของสถานี จุดฟังขบวนวิ่งผ่าน',417,100);pt(z,'ทางเดินริมทางรถไฟ ทางใต้ของสถานี จุดฟังขบวนวิ่งผ่าน',417,500)}
@@ -207,6 +209,69 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   seal(z);z.arr=[4,2];z.seeds=COACH.map((n,i)=>[4,2+5*i])}
  const RAIL={AYU,CST,YST,RLEN,COACH,C:{k:'C',n:CST,z:'mws1',ax:'x',cen:108,tk:[0,19,26],pf:[0,16,23],hd:1,door:[150,3]},Y:{k:'Y',n:YST,z:'mw3',ax:'y',cen:300,tk:[0,421,433],pf:[0,417,427],hd:-1,xg:[[0,0],[418,310],[424,310]]},seat:(i,dn)=>[4+8*Math.max(0,Math.min(2,(dn|0)-1)),2+5*i]};/* hd ทิศที่ขบวนออกไปตามแกน (สถานีรถไฟกลาง ออกไปทางตะวันออก บวก / อยุธยา ขบวนจากกรุงเทพมหานครวิ่งขึ้นเหนือ ลบ) */
  pt(Z2,'ประตูทางเข้า'+CST+' ทางเท้าฝั่งใต้ของถนนเลียบเมือง (กด Enter เดินเข้าสถานี)',460,308,'mwlen');
+ /* ---------- รอบ 242 (ผู้บงการสั่ง 19 ธ.ค. 2569 01:55 ทำแล้วลงเว็บ ต่อจากแผนรอบ 241 ข้อ 3) เกาะเมืองอยุธยา ระบบอยู่ที่ isleSystem.js ข้อมูลจริงและแหล่งอยู่ใน docs/rules/modern-world-add-r242.md ข้อ 242.3 ----------
+    mw4  เกาะเมืองอยุธยา กว้างยาว 601 ช่อง (แผนที่ภายนอก) แม่น้ำป่าสักอยู่ทางตะวันออก ท่าเรือข้ามฟากตรงข้ามสถานีรถไฟ ถนนอู่ทองเลียบริมน้ำ ถนนนเรศวรวิ่งตะวันออกไปตะวันตก ตลาดเจ้าพรหมอยู่หัวมุมถนนนเรศวรกับถนนอู่ทอง
+         วัดมหาธาตุกับวัดราชบูรณะอยู่เหนือถนนนเรศวร มีถนนชีกุนคั่น วัดพระศรีสรรเพชญ์และวิหารพระมงคลบพิตรอยู่ฝั่งตะวันตกของถนนศรีสรรเพชญ์ บึงพระรามกับวัดพระรามอยู่ใต้ถนนนเรศวร ศาลหลักเมืองอยู่ริมถนนนเรศวรฝั่งใต้ ถนนโรจนะทางใต้ไปเชิงสะพานปรีดี-ธำรง (ระยะและตำแหน่งย่อจากของจริง ทิศหลักตามของจริง)
+    mwy1 อุทยานประวัติศาสตร์บนเกาะเมือง 5 เขตในเขตเดียว (วัดมหาธาตุ วัดราชบูรณะ วัดพระราม วัดพระศรีสรรเพชญ์ และในวิหารพระมงคลบพิตร) เขตละ 150 ช่อง มีกำแพงคั่น เดินข้ามเขตไม่ได้ ปุ่ม Tab และเมนูแผนที่เจอเฉพาะของในเขตที่ยืนอยู่ (ycOf)
+    mwf1 บนเรือข้ามฟาก / mwk1 ในรถตุ๊กตุ๊ก (8 คัน คนละคัน) */
+ const ISN='เกาะเมือง'+AYU,PSK='แม่น้ำป่าสัก';
+ const Z4=zone('mw4',ISN+' จังหวัดพระนครศรี'+AYU+' โลกปัจจุบัน',18000,40000,601,601,'m6side_soi',['r_mwlisl_1',.0343,0],T.LOT,'lot',1);
+ {const z=Z4,rd=(k,n,f)=>area(z,k,{n,sf:f});
+  area(z,'lot',{bk:'fence_lot',bt:'ชนรั้วที่ดิน เป็นบ้านเรือนและที่ดินของชาวเกาะเมือง ยังไม่เปิดให้เข้า'});area(z,'edge',{bk:'wall_edge',bt:'ชนกำแพงขอบเขต'+ISN+' สุดเขตทางนี้'});
+  area(z,'riv',{bk:'balcony_rail',bt:'ชนราวกันตกริมตลิ่ง ข้างล่างเป็น'+PSK});area(z,'pond',{bk:'pool',bt:'ชนขอบบึงพระราม ข้างหน้าเป็นน้ำ'});
+  area(z,'stall',{bk:'counter_store',bt:'ชนแผงขายของในตลาดเจ้าพรหม'});area(z,'shb',{bk:'store_wall',bt:'ชนผนังอาคารศาลหลักเมือง'});
+  [['wM','วัดมหาธาตุ ทางเข้าอยู่ริมถนนนเรศวร'],['wR','วัดราชบูรณะ ทางเข้าอยู่ริมถนนนเรศวร'],['wP','วัดพระราม ทางเข้าอยู่ริมถนนศรีสรรเพชญ์'],['wS','วัดพระศรีสรรเพชญ์และพระราชวังโบราณ ทางเข้าอยู่ริมถนนศรีสรรเพชญ์'],['wV','วิหารพระมงคลบพิตร ประตูอยู่ริมถนนศรีสรรเพชญ์']].forEach(q=>area(z,q[0],{bk:'wall_vil',bt:'ชนกำแพง'+q[1]}));
+  rd('bank','ทางเดินริม'+PSK+' ฝั่ง'+ISN+' แม่น้ำอยู่ทางตะวันออก','m6rs_bank');rd('pier','ท่าเรือข้ามฟากฝั่ง'+ISN+' ริม'+PSK+' ฝั่งตรงข้ามคือสถานีรถไฟ'+AYU,'m6rs_pier');
+  [['u','ถนนอู่ทอง','ตะวันตก','ตะวันออก ฝั่งแม่น้ำ'],['n','ถนนนเรศวร','เหนือ','ใต้'],['s','ถนนศรีสรรเพชญ์','ตะวันตก','ตะวันออก'],['c','ถนนชีกุน','ตะวันตก ฝั่งวัดราชบูรณะ','ตะวันออก ฝั่งวัดมหาธาตุ'],['r','ถนนโรจนะ','เหนือ','ใต้']].forEach(q=>{rd(q[0]+'A','ทางเท้าฝั่ง'+q[2]+' '+q[1],'m6side_soi');rd(q[0]+'R','กลาง'+q[1]+' ช่วงนี้ยังไม่มีรถวิ่ง','m6road_soi');rd(q[0]+'B','ทางเท้าฝั่ง'+q[3]+' '+q[1],'m6side_soi')});
+  rd('mkt','ทางเดินในตลาดเจ้าพรหม ตลาดเช้าเก่าแก่ของเกาะเมือง','m6is_market');rd('pk','สนามหญ้ารอบบึงพระราม','m6is_lawn');rd('sh','ลานศาลหลักเมือง'+AYU,'m6is_yard');
+  R(z,566,2,598,598,T.POOLW,'riv');R(z,556,100,565,500,T.PLAZA,'bank');R(z,566,296,577,304,T.PLAZA,'pier');
+  R(z,540,40,542,560,T.SIDE,'uA');R(z,543,40,550,560,T.ROAD,'uR');R(z,551,40,555,560,T.SIDE,'uB');
+  R(z,150,60,152,560,T.SIDE,'sA');R(z,153,60,158,560,T.ROAD,'sR');R(z,159,60,161,560,T.SIDE,'sB');
+  R(z,300,120,302,289,T.SIDE,'cA');R(z,303,120,308,289,T.ROAD,'cR');R(z,309,120,311,289,T.SIDE,'cB');
+  R(z,162,470,539,472,T.SIDE,'rA');R(z,162,473,539,480,T.ROAD,'rR');R(z,162,481,539,483,T.SIDE,'rB');
+  R(z,40,290,539,292,T.SIDE,'nA');R(z,40,293,539,300,T.ROAD,'nR');R(z,40,301,539,303,T.SIDE,'nB');
+  R(z,440,236,539,289,T.PLAZA,'mkt');for(let k=0;k<5;k++)R(z,450,242+10*k,529,245+10*k,T.FIXT,'stall');
+  R(z,190,130,299,289,T.BLDG,'wR');R(z,312,130,420,289,T.BLDG,'wM');R(z,40,60,149,230,T.BLDG,'wS');R(z,40,236,149,289,T.BLDG,'wV');R(z,162,320,235,440,T.BLDG,'wP');
+  R(z,240,304,439,465,T.PLAZA,'pk');R(z,270,330,420,440,T.POOLW,'pond');R(z,445,304,480,330,T.PLAZA,'sh');R(z,455,312,470,322,T.BLDG,'shb');
+  R(z,0,0,600,1,T.WALL,'edge');R(z,0,599,600,600,T.WALL,'edge');R(z,0,0,1,600,T.WALL,'edge');R(z,599,0,600,600,T.WALL,'edge');
+  seal(z);z.arr=[570,300];
+  pt(z,'ท่าเรือข้ามฟากฝั่ง'+ISN+' เรือไปสถานีรถไฟ'+AYU+' (กด Enter ลงเรือ ค่าเรือ 5 บาท)',575,300,'mwifb',{sd:'I'});
+  pt(z,'ป้ายแผนที่'+ISN+' (กด Enter ฟัง)',553,296,'mwisg');pt(z,'จุดจอดรถตุ๊กตุ๊กหน้าท่าเรือข้ามฟาก (กด Enter เหมารถหรือเรียกรถที่เหมาไว้)',553,306,'mwitk',{tk:'I'});
+  pt(z,'ช่องขายตั๋วเข้าชมวัดมหาธาตุ ริมถนนนเรศวร (กด Enter)',366,290,'mwiti',{sk:0});pt(z,'ช่องขายตั๋วเข้าชมวัดราชบูรณะ ริมถนนนเรศวร (กด Enter)',245,290,'mwiti',{sk:1});
+  pt(z,'ช่องขายตั๋วเข้าชมวัดพระราม ริมถนนศรีสรรเพชญ์ (กด Enter)',160,380,'mwiti',{sk:2});pt(z,'ช่องขายตั๋วเข้าชมวัดพระศรีสรรเพชญ์และพระราชวังโบราณ ริมถนนศรีสรรเพชญ์ (กด Enter)',151,145,'mwiti',{sk:3});
+  pt(z,'ประตูวิหารพระมงคลบพิตร ริมถนนศรีสรรเพชญ์ เข้าฟรี (กด Enter เข้าวิหาร)',151,262,'mwiti',{sk:4});
+  pt(z,'ศาลหลักเมือง'+AYU+' (กด Enter สักการะ)',462,309,'mwiwo',{wk:'L'});pt(z,'ป้ายสแกนสะสมตราประทับ ศาลหลักเมือง (กด Enter)',450,326,'mwiqr',{pk:5});
+  pt(z,'ป้ายตลาดเจ้าพรหม (กด Enter ฟัง)',450,288,'mwimk');pt(z,'ป้ายสแกนสะสมตราประทับ ตลาดเจ้าพรหม (กด Enter)',500,288,'mwiqr',{pk:6});
+  pt(z,'เชิงสะพานปรีดี-ธำรง ปลายถนนโรจนะ (กด Enter เดินข้ามสะพานไปฝั่งสถานีรถไฟ)',536,471,'mwibr',{to:'Y'});
+  pt(z,'ริมบึงพระราม',340,306);pt(z,'อาคารพิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา ริมถนนโรจนะ (ในเกมยังไม่เปิดให้เข้าชม)',300,471);pt(z,'ทางแยกถนนนเรศวรกับถนนอู่ทอง',538,296);pt(z,'ทางแยกถนนนเรศวรกับถนนศรีสรรเพชญ์',156,296)}
+ pt(Z3,'จุดจอดรถตุ๊กตุ๊กลานหน้า'+YST+' (กด Enter เหมารถหรือเรียกรถที่เหมาไว้)',375,320,'mwitk',{tk:'Y'});pt(Z3,'เชิงสะพานปรีดี-ธำรง สุดถนนหน้าสถานีรถไฟทางใต้ (กด Enter เดินข้ามสะพานไป'+ISN+')',357,552,'mwibr',{to:'I'});
+ const YC=[['mahathat','วัดมหาธาตุ'],['ratcha','วัดราชบูรณะ'],['phraram','วัดพระราม'],['sanphet','วัดพระศรีสรรเพชญ์และพระราชวังโบราณ'],['wihan','วิหารพระมงคลบพิตร']];
+ const ZY=zone('mwy1','อุทยานประวัติศาสตร์พระนครศรี'+AYU+' บน'+ISN+' โลกปัจจุบัน',19000,40000,780,160,'m6is_brick',['r_mwlhpk_1',.0403,0],T.WALL,'yw',0);
+ const ycOf=x=>{const l=x-ZY.X0-5;return l>=0&&l<775?Math.floor(l/155):-1};
+ {const z=ZY;area(z,'yw',{bk:'wall_vil',bt:'ชนกำแพงโบราณสถาน ทางออกอยู่ทางใต้ กด Tab หาทางออก'});
+  YC.forEach((c,k)=>{const x0=5+155*k,n=c[1];
+   if(k<4){area(z,'g'+k,{n:'สนามหญ้าใน'+n,sf:'m6is_lawn'});area(z,'p'+k,{n:'ทางเดินอิฐใน'+n,sf:'m6is_brick'});area(z,'r'+k,{bk:'wall_vil',bt:'ชนฐานโบราณสถานก่ออิฐใน'+n+' ห้ามปีนขึ้น เดินรอบฐานได้'});
+    R(z,x0,5,x0+149,154,T.GRASS,'g'+k);R(z,x0+70,20,x0+79,154,T.PATH,'p'+k);R(z,x0+10,70,x0+139,79,T.PATH,'p'+k);R(z,x0+55,28,x0+94,56,T.BLDG,'r'+k);R(z,x0+15,90,x0+45,110,T.BLDG,'r'+k)}
+   else{area(z,'v',{n:'ในวิหารพระมงคลบพิตร',sf:'m6is_wihan',ind:1});area(z,'va',{bk:'counter_store',bt:'ชนฐานชุกชีที่ประดิษฐานพระมงคลบพิตร'});area(z,'vw',{bk:'condo_wall',bt:'ชนผนังวิหารพระมงคลบพิตร ประตูอยู่ทางใต้'});
+    R(z,x0+40,40,x0+109,154,T.FLOOR,'v');R(z,x0+55,45,x0+94,70,T.BLDG,'va')}});
+  seal(z);z.arr=[80,148];z.seeds=YC.map((c,k)=>[5+155*k+75,148])}
+ const ZF=zone('mwf1','บนเรือข้ามฟาก'+PSK+' โลกปัจจุบัน',20000,40000,14,8,'m6is_deck',['r_mwfeng_1',.102,0],T.WALL,'fw',0);
+ {const z=ZF;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
+ const ZK=zone('mwk1','ในรถตุ๊กตุ๊ก โลกปัจจุบัน',20100,40000,12,26,'m6is_tuk',['r_mwkeng_1',.0891,0],T.WALL,'kw',0);
+ {const z=ZK;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
+ const ISLE={ISN,PSK,Z4,ZY,ZF,ZK,YC,ycOf,PIER:{Y:[110,300],I:[575,300]},LAND:{Y:[118,300],I:[565,300]},BR:{Y:[357,552],I:[536,471]},YGATE:YC.map((c,k)=>[5+155*k+75,148]),
+  OUT:[[366,291],[245,291],[160,381],[151,146],[151,263]],QR:YC.map((c,k)=>[5+155*k+92,146]),EX:YC.map((c,k)=>[5+155*k+75,152])};
+ /* จุดในอุทยานประวัติศาสตร์ (mwy1) และจุดจอดรถตุ๊กตุ๊กหน้าทุกที่หมาย: ประวัติและการทำงานอยู่ใน isleSystem.js */
+ {const z=ZY,P=(k,l,t,n,ty,ex)=>pt(z,n,5+155*k+l,t,ty,ex);
+  YC.forEach((c,k)=>{P(k,75,152,'ทางออก'+c[1]+' (กด Enter ออกไปถนน)','mwiex',{sk:k});P(k,92,146,'ป้ายสแกนสะสมตราประทับ '+c[1]+' (กด Enter)','mwiqr',{pk:k})});
+  P(0,75,60,'ฐานพระปรางค์ประธานวัดมหาธาตุ (กด Enter ฟังประวัติ)','mwiin',{sk:0,i:0});P(0,120,100,'พระเศียรพระพุทธรูปในรากต้นโพธิ์ (กด Enter แสดงความเคารพ)','mwiwo',{wk:'H'});P(0,30,114,'ซากพระวิหารหลวงวัดมหาธาตุ (กด Enter ฟังประวัติ)','mwiin',{sk:0,i:1});
+  P(1,75,60,'พระปรางค์ประธานและกรุใต้องค์ปรางค์ วัดราชบูรณะ (กด Enter ฟังประวัติ)','mwiin',{sk:1,i:0});P(1,30,114,'เจดีย์ที่เชื่อว่าสร้างตรงที่ถวายพระเพลิงเจ้าอ้ายพระยาและเจ้ายี่พระยา (กด Enter ฟังประวัติ)','mwiin',{sk:1,i:1});
+  P(2,75,60,'พระปรางค์ประธานวัดพระราม (กด Enter ฟังประวัติ)','mwiin',{sk:2,i:0});P(2,140,100,'ริมกำแพงวัดพระรามด้านบึงพระราม (กด Enter ฟังประวัติ)','mwiin',{sk:2,i:1});
+  P(3,75,60,'พระเจดีย์ทรงระฆัง 3 องค์ วัดพระศรีสรรเพชญ์ (กด Enter ฟังประวัติ)','mwiin',{sk:3,i:0});P(3,75,100,'ฐานพระวิหารหลวงวัดพระศรีสรรเพชญ์ (กด Enter ฟังประวัติ)','mwiin',{sk:3,i:1});P(3,30,114,'เขตพระราชวังหลวงเดิม (กด Enter ฟังประวัติ)','mwiin',{sk:3,i:2});
+  P(4,75,74,'หน้าพระมงคลบพิตร (กด Enter สักการะ)','mwiwo',{wk:'V'});P(4,50,120,'ป้ายประวัติวิหารพระมงคลบพิตร (กด Enter ฟัง)','mwiin',{sk:4,i:0})}
+ const KT={I:[Z4,553,306,'ท่าเรือข้ามฟากฝั่งเกาะเมือง'],M:[Z4,526,291,'ตลาดเจ้าพรหม'],H:[Z4,372,291,'วัดมหาธาตุ'],R:[Z4,251,291,'วัดราชบูรณะ'],P:[Z4,160,386,'วัดพระราม'],S:[Z4,151,151,'วัดพระศรีสรรเพชญ์'],V:[Z4,151,268,'วิหารพระมงคลบพิตร'],L:[Z4,452,302,'ศาลหลักเมือง'],Y:[Z3,375,320,YST]};
+ Object.keys(KT).forEach(k=>{const q=KT[k];if(k!=='I'&&k!=='Y')pt(q[0],'จุดจอดรถตุ๊กตุ๊กหน้า'+q[3]+' (กด Enter เหมารถหรือเรียกรถที่เหมาไว้)',q[1],q[2],'mwitk',{tk:k})});
+ ISLE.KT=KT;
  /* จุดบันไดบนทางเท้าของย่าน (อยู่ในเขตระดับถนน) */
  const SPT=[];STN.forEach(s=>{const zz=ZM[s.zs],h={id:s.zs,X0:zz?zz.X0:W1.X0,Y0:zz?zz.Y0:W1.Y0,PT:zz?zz.PT:SPT};[[s.e1,1,'เหนือ'],[s.e2,2,'ใต้']].forEach(a=>{s['w'+a[1]]=pt(h,'บันไดขึ้นสถานีรถไฟฟ้า'+s.n+' ทางออก '+a[1]+' ทางเท้าฝั่ง'+a[2]+'ของถนนเลียบเมือง (กด Enter ขึ้นบันได)',a[0][0],a[0][1],'mwrup',{rk:s.k,ex:a[1]})})});/* ของย่านรื่นรมย์เก็บใน SPT (กริดของ mw1 ไม่ถูกแตะ จุดวางบนทางเท้าเดิม) ของย่านใหม่เก็บในรายการจุดของเขตนั้น */
  pt(Z2,'ป้ายแผนที่ย่าน'+SUN+' (กด Enter ฟัง)',286,280,'mwdsign');
@@ -240,7 +305,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- พื้นใต้เท้า และที่อยู่ ---------- */
  /* อยู่ห่างจุดบันไดขึ้นสถานีบนทางเท้าไม่เกิน m ก้าว (ระบบเสียงใช้ถอดรหัสเสียงของสถานีไว้ก่อนขึ้นไปถึง) */
  const nearUp=m=>{try{const z=MW.zone(S.x,S.y);if(!z)return false;return PTL.some(w=>w.npc==='mwrup'&&w.z===z.id&&Math.abs(w.x-S.x)<=m&&Math.abs(w.y-S.y)<=m)}catch(e){return false}};
- const riding=()=>{try{const TR=MW.sys.train,RL=MW.sys.rail;return !!((TR&&TR.on&&TR.on())||(RL&&RL.on&&RL.on()))}catch(e){return false}};/* รอบ 241: นั่งรถไฟทางไกลนับด้วย */
+ const riding=()=>{try{const TR=MW.sys.train,RL=MW.sys.rail,IS9=MW.sys.isle;return !!((TR&&TR.on&&TR.on())||(RL&&RL.on&&RL.on())||(IS9&&IS9.on&&IS9.on()))}catch(e){return false}};/* รอบ 242: นั่งเรือข้ามฟากและรถตุ๊กตุ๊กนับด้วย *//* รอบ 241: นั่งรถไฟทางไกลนับด้วย */
  /* ---------- รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 ปุ่ม Tab ห้ามเจอของสถานีอื่นและทางลงของสถานีอื่น ต้องคิดว่าตัวเองเป็นคน): คนเห็นและเดินไปหาได้เฉพาะของที่อยู่ชั้นเดียวกันและส่วนเดียวกันของสถานีที่ยืนอยู่
     ส่วนของชั้นสถานี (จากรหัสพื้นที่ของช่อง): u โถงด้านนอกประตูกั้น p ด้านในประตูกั้น s1 s2 บันไดไปชานชาลา 1 และ 2 เลข 1 และ 2 คือชานชาลา sky ทางเดินลอยฟ้า ตาราง SEE บอกว่ายืนส่วนไหนเห็นจุดของส่วนไหน
       โถงด้านนอกกับทางเดินลอยฟ้าอยู่ชั้นเดียวกันและต่อกันทางช่องประตู จึงเห็นกัน บันไดเห็นทั้งชั้นล่างและชานชาลาที่บันไดนั้นไปถึง ชานชาลาสองฝั่งมีรางคั่น ไม่เห็นกัน
@@ -249,8 +314,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const SEE={u:['u','sky'],sky:['sky','u'],p:['p'],s1:['p','1'],s2:['p','2'],1:['1'],2:['2']};
  const secAt=(x,y)=>{if(zAt(x,y)!==ZR)return null;const a=arAt(x,y);if(!a||!a.k)return null;if(a.k==='sky')return{s:(x-ZR.X0)*2<=STN[0].bx+STN[1].bx+100?STN[0].k:STN[1].k,f:'sky'};/* บนทางเดินลอยฟ้า สถานีของช่องคือสถานีที่ใกล้กว่า */const s=STN.find(q=>a.k.charAt(0)===q.k),f=s?a.k.slice(1):'';return s&&SEE[f]?{s:s.k,f}:null};
  const see=(me,pw,tab)=>{if(!me||!pw||!SEE[me.f]||!SEE[pw.f])return false;if(tab)return SEE[me.f].includes(pw.f)&&(me.f==='sky'||pw.f==='sky'||me.s===pw.s);return pw.f==='sky'||(me.f==='sky'?pw.f==='u'&&pw.s===me.s:me.s===pw.s)};
- const mapOk=(w,tab)=>{try{if(!w||w.z!==ZR.id||zAt(S.x,S.y)!==ZR)return true;if(riding())return false;return see(secAt(S.x,S.y),secAt(w.x,w.y),!!tab)}catch(e){D.err++;return true}};
- const tabWhy=()=>{try{if(zAt(S.x,S.y)===ZR&&riding()){const t9=String(MW.sys.train.rideTxt()||'');return t9?t9+' อยู่ในรถเลือกเป้าหมายไม่ได้':''}if(zAt(S.x,S.y)===ZT&&riding()){const RL9=MW.sys.rail,t9=String(RL9&&RL9.rideTxt?RL9.rideTxt()||'':'');return t9?t9+' อยู่ในรถเลือกเป้าหมายไม่ได้':''}}catch(e){}return ''};
+ const mapOk=(w,tab)=>{try{if(w&&w.z===ZY.id&&zAt(S.x,S.y)===ZY)return ycOf(w.x)===ycOf(S.x);/* รอบ 242: ในอุทยานประวัติศาสตร์เห็นเฉพาะของในโบราณสถานที่ยืนอยู่ (มีกำแพงคั่น) */if(!w||w.z!==ZR.id||zAt(S.x,S.y)!==ZR)return true;if(riding())return false;return see(secAt(S.x,S.y),secAt(w.x,w.y),!!tab)}catch(e){D.err++;return true}};
+ const tabWhy=()=>{try{if((zAt(S.x,S.y)===ZF||zAt(S.x,S.y)===ZK)&&riding()){const I9=MW.sys.isle,t9=String(I9&&I9.rideTxt?I9.rideTxt()||'':'');return t9?t9+' เลือกเป้าหมายไม่ได้':''}if(zAt(S.x,S.y)===ZR&&riding()){const t9=String(MW.sys.train.rideTxt()||'');return t9?t9+' อยู่ในรถเลือกเป้าหมายไม่ได้':''}if(zAt(S.x,S.y)===ZT&&riding()){const RL9=MW.sys.rail,t9=String(RL9&&RL9.rideTxt?RL9.rideTxt()||'':'');return t9?t9+' อยู่ในรถเลือกเป้าหมายไม่ได้':''}}catch(e){}return ''};
  /* ตัวตรวจ: ส่วนของช่องตัวอย่างถูก ตาราง SEE ตอบถูกทุกคู่ที่สำคัญ ทุกจุดของชั้นสถานีอยู่ในส่วนใดส่วนหนึ่ง ทุกส่วนของทุกสถานีมีจุดให้ปุ่ม Tab อย่างน้อยหนึ่งจุด (ไม่มีชั้นที่กด Tab แล้วหาทางไปต่อไม่ได้) */
  const seeOk=()=>{try{const P=(l,t)=>secAt(ZR.X0+l,ZR.Y0+t),a=STN[0].g,b=STN[1].g,ua=P(a.x1[0],a.x1[1]),pa=P(a.gp[0],a.gp[1]),a1=P(a.bd[0],6),a2=P(STN[0].bx+50,24),ub=P(b.x1[0],b.x1[1]),sk=P(SKY[0]+1,15),st=P(a.st[0][0],11);
    return !!ua&&ua.s==='A'&&ua.f==='u'&&!!pa&&pa.f==='p'&&!!a1&&a1.f==='1'&&!!a2&&a2.f==='2'&&!!ub&&ub.s==='B'&&ub.f==='u'&&!!sk&&sk.f==='sky'&&!!st&&st.f==='s1'&&P(a.bd[0],TK1)===null
@@ -273,7 +338,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(z===Z3){if(k==='tsp')return t<200?' ทางเหนือของ'+YST+' '+(200-t)+' ก้าว':' ทางใต้ของ'+YST+' '+(t-400)+' ก้าว';if(k==='bank')return ' ท่าเรือข้ามฟากอยู่'+(t<296?'ทางใต้ '+(296-t)+' ก้าว':t>303?'ทางเหนือ '+(t-303)+' ก้าว':'ตรงนี้');if(k==='rdW'||k==='rdE'||k==='rdR'){const q=LN3.find(a=>t>=a[1]&&t<=a[1]+7);return q?' ตรงปาก'+q[2]:t>=270&&t<=330?' หน้า'+YST:''}return ''}
   if(z===ZR&&k==='sky'){const a0=l-SKY[0]+1,b0=SKY[1]-l+1;return ' สถานี'+RUEN+'อยู่ทางตะวันตก '+a0+' ก้าว สถานี'+SUN+'อยู่ทางตะวันออก '+b0+' ก้าว'}
   return ''};
- const where=(x,y)=>{try{const z=zAt(x,y);if(!z)return '';if(x===S.x&&y===S.y&&riding()){const RL9=MW.sys.rail,t9=MW.sys.train.whereTxt()||(RL9&&RL9.whereTxt?RL9.whereTxt():'');if(t9)return t9}const l=x-z.X0,t=y-z.Y0,i=t*z.NW+l,a=z.AR[z.A[i]];if(!a||!WK[z.G[i]]||!a.n)return 'อยู่ใน'+z.n;return 'อยู่ที่'+a.n+more(z,a,l,t)+' '+z.n}catch(e){bad('บอกที่อยู่',e);return ''}};
+ const where=(x,y)=>{try{const z=zAt(x,y);if(!z)return '';if(x===S.x&&y===S.y&&riding()){const RL9=MW.sys.rail,t9=MW.sys.train.whereTxt()||(RL9&&RL9.whereTxt?RL9.whereTxt():'')||(MW.sys.isle&&MW.sys.isle.whereTxt?MW.sys.isle.whereTxt():'');if(t9)return t9}const l=x-z.X0,t=y-z.Y0,i=t*z.NW+l,a=z.AR[z.A[i]];if(!a||!WK[z.G[i]]||!a.n)return 'อยู่ใน'+z.n;return 'อยู่ที่'+a.n+more(z,a,l,t)+' '+z.n}catch(e){bad('บอกที่อยู่',e);return ''}};
  /* ---------- ย้ายตัวผู้เล่น (ขึ้นลงบันได ผ่านประตูกั้น ขึ้นลงรถไฟฟ้า) ทำงานแบบเดียวกับตัวย้ายในคอนโด แล้วให้แกนกลางรู้เขตใหม่ทันที ---------- */
  const mvTo=(x,y,q)=>{try{if(!Number.isFinite(x)||!Number.isFinite(y))return false;posAllow();S.x=x;S.y=y;posNote();if(q)return true;/* q = เลื่อนตามขบวนรถไฟฟ้า ไม่แจ้งการย้ายและไม่แตะการเดิน */try{walk=false;goal=null}catch(e){}D.mv++;try{if(typeof HOOK!=='undefined'&&HOOK.mpAct)HOOK.mpAct('mwtp')}catch(e){}try{MW.tick()}catch(e){}return true}catch(e){bad('ย้ายตำแหน่ง',e);return false}};
  /* ช่องที่เดินได้ใกล้ที่สุดในเขต (ตัวซ่อมตำแหน่ง) หาไม่พบใช้ช่องมาถึงของเขต */
@@ -346,7 +411,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    Tt(houseN(SOI[0],291,true)===2&&houseN(SOI[0],291,false)===1&&houseN(SOI[1],308,true)===1&&houseN(SOI[1],587,false)===28,'บ้านเลขที่ผิด');
    Tt(STN.every(s=>{const g=s.g;return g.stop[0]>=g.pf[0]&&g.stop[1]<=g.pf[1]&&g.bd.every(c=>c>=g.stop[0]&&c<=g.stop[1])}),'ช่วงจอดของขบวนไม่อยู่ในชานชาลา');
    Tt(STN[1].bx+50-(STN[0].bx+50)===601,'ระยะระหว่างสองสถานีไม่เท่าระยะระหว่างสองย่าน');Tt(seeOk(),'ส่วนของชั้นสถานีสำหรับปุ่ม Tab และเมนูแผนที่ผิด')}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
- MW.reg('dist',{RAIL,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+ const indoorAt=(x,y)=>{const a=arAt(x,y);return !!a&&a.ind===1};/* รอบ 242: ในวิหารพระมงคลบพิตร เสียงข้างนอกเบาและทึบ (ระบบแผนที่ indoorNow ถามมาที่นี่) */
+ MW.reg('dist',{RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO)},start:()=>{sfPut();bedPut();scnPut()},
   tick:now=>{if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});

@@ -82,8 +82,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!DS.mvTo(Z3.X0+p[0],Z3.Y0+p[1]))return tell('ข้ามรางไม่สำเร็จ ลองใหม่อีกครั้ง',1);RL.xg++;RL.lock=Date.now()+600;
    tell('เจ้ามองซ้ายมองขวา ไม่มีขบวน แล้วเดินข้ามรางมาถึงชานชาลา '+to+' '+G.YST+(to===2?' ขบวนไป'+BKK+'จอดที่ชานชาลานี้ กด Tab หาประตูขึ้นรถไฟ '+nextTxt('Y'):' อาคารสถานีและทางออกอยู่ทางตะวันตก'),1)}catch(e){bad('ทางข้ามราง',e)}};
  /* ---------- ท่าเรือ และป้ายแผนที่ย่าน ---------- */
- const PIER='ท่าเรือข้ามฟากไปเกาะเมือง'+AYU+' ของจริงค่าเรือคนละ 5 บาท เรือข้ามแม่น้ำป่าสักไปขึ้นฝั่งเกาะเมือง ซึ่งมีตลาด วัด และโบราณสถาน ในเกมเรือข้ามฟากและเกาะเมืองจะเปิดในรอบถัดไป ตอนนี้ยืนฟังเสียงแม่น้ำที่ท่าเรือได้';
- const pier=()=>{try{tell(PIER,1)}catch(e){bad('ท่าเรือ',e)}};
  const SIGN=()=>['ย่าน'+G.YST+' จังหวัดพระนครศรี'+AYU+' กว้างยาวด้านละ 601 ก้าว ระยะในย่านย่อจากของจริง ทางรถไฟทอดเหนือใต้อยู่ฝั่งตะวันออกของย่าน แม่น้ำป่าสักอยู่ฝั่งตะวันตก',
   G.YST+'ของจริงเปิดใช้เมื่อ 26 มีนาคม 2439 มี 3 ชานชาลา ในเกมเปิด 2 ชานชาลา ชานชาลา 1 ติดอาคารสถานี ขบวนจาก'+BKK+'จอด ชานชาลา 2 อยู่ระหว่างราง ขบวนไป'+BKK+'จอด ข้ามไปชานชาลา 2 ที่ทางข้ามราง',
   'ในอาคารสถานีมีช่องขายตั๋ว ป้ายบอกเวลาขบวน และที่นั่งรอ รถธรรมดา '+TY[1].fare+' บาท รถเร็ว '+TY[2].fare+' บาท',
@@ -91,7 +89,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ออกจากอาคารสถานีทางตะวันตกเป็นลานหน้าสถานี ข้ามถนนหน้าสถานีรถไฟที่ทางม้าลาย แล้วเดินเข้าซอยท่าเรือไปทางตะวันตก ผ่านร้านเช่าจักรยานและมอเตอร์ไซค์ สุดซอยเป็นท่าเรือข้ามฟากริมแม่น้ำป่าสัก',
   'ทางเดินริมแม่น้ำป่าสักทอดเหนือใต้ เชื่อมซอยสถานีรถไฟ 1 ทางเหนือ ซอยท่าเรือตรงกลาง และซอยสถานีรถไฟ 2 ทางใต้ ทุกซอยออกไปถนนหน้าสถานีรถไฟได้',
   'ทางเดินริมทางรถไฟต่อจากชานชาลา 1 ไปทางเหนือและทางใต้ ยืนตรงนั้นฟังขบวนวิ่งผ่านได้ ได้ยินเสียงล้อกระทบรอยต่อรางทีละตู้',
-  'ย่านนี้เปิดช่วงแรก เดินสำรวจได้ทั้งย่าน บ้าน ร้านเช่าจักรยาน เรือข้ามฟาก และเกาะเมือง จะเปิดในรอบถัดไป กลับ'+BKK+'ได้ด้วยรถไฟจากชานชาลา 2 ถ้าเงินไม่พอค่าตั๋ว ขึ้นรถได้ นายตรวจจะให้เดินทางต่อ'];
+  'ย่านนี้เปิดช่วงแรก เดินสำรวจได้ทั้งย่าน บ้านและร้านเช่าจักรยานจะเปิดในรอบถัดไป ไปเกาะเมืองได้ 3 ทาง เรือข้ามฟากสุดซอยท่าเรือ 5 บาท เดินข้ามสะพานปรีดี-ธำรงสุดถนนหน้าสถานีรถไฟทางใต้ หรือเหมารถตุ๊กตุ๊กที่ลานหน้าสถานี กลับ'+BKK+'ได้ด้วยรถไฟจากชานชาลา 2 ถ้าเงินไม่พอค่าตั๋ว ขึ้นรถได้ นายตรวจจะให้เดินทางต่อ'];
  const sign=()=>{try{menu('ป้ายแผนที่ย่าน'+G.YST,SIGN().map(t=>({t})),{mw:'rlsign',ent:x=>say(x?x.t:'',1)})}catch(e){bad('ป้ายแผนที่ย่าน',e)}};
  /* ---------- ขึ้นรถ นั่งรถ ลงรถ ---------- */
  const getOn=w=>{try{const k=w&&w.rk,s=stn(k);if(!s)return;if(RL.on)return;if(locked())return;const ms=srv(),q=docked(k,k==='C'?w.pf:0,ms);
@@ -216,9 +214,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gPut241=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r241!==gOpen241){G0.r241=gOpen241;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT241);if(!e){GX.push([TT241,GD241.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD241.length||e[1].some((t,i)=>t!==GD241[i])){e[1]=GD241.slice();f++}}}catch(e){}return f};
  /* ---------- จุดที่กด Enter ได้ ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
- const HND={mwlen:goIn,mwlex:goOut,mwlti:ticket,mwlbd:board,mwlbo:getOn,mwlxg:cross,mwlfy:pier,mwlsg:sign};
- const DO={mwlen:'เดินเข้าสถานีรถไฟกลาง',mwlex:'เดินออกจากสถานีรถไฟกลางไปถนนเลียบเมือง',mwlti:'ซื้อตั๋วรถไฟ',mwlbd:'ฟังเวลาขบวนรถไฟ',mwlbo:'ขึ้นรถไฟเมื่อขบวนจอด',mwlxg:'ข้ามรางไปอีกชานชาลา',mwlfy:'ฟังข้อมูลท่าเรือข้ามฟาก',mwlsg:'ฟังว่าย่านสถานีรถไฟอยุธยามีอะไร'};
- const ALLT=()=>[HOW,PSRC,PIER,H241,TT241,TY[1].tn,TY[2].tn,nextTxt('C'),nextTxt('Y'),arrTxt(SV[0]),arrTxt(SV[1]),arrTxt(SV[3]),secTxt(5),secTxt(300)].concat(NB241,SIGN(),Object.values(DO));
+ const HND={mwlen:goIn,mwlex:goOut,mwlti:ticket,mwlbd:board,mwlbo:getOn,mwlxg:cross,mwlsg:sign};
+ const DO={mwlen:'เดินเข้าสถานีรถไฟกลาง',mwlex:'เดินออกจากสถานีรถไฟกลางไปถนนเลียบเมือง',mwlti:'ซื้อตั๋วรถไฟ',mwlbd:'ฟังเวลาขบวนรถไฟ',mwlbo:'ขึ้นรถไฟเมื่อขบวนจอด',mwlxg:'ข้ามรางไปอีกชานชาลา',mwlsg:'ฟังว่าย่านสถานีรถไฟอยุธยามีอะไร'};
+ const ALLT=()=>[HOW,PSRC,H241,TT241,TY[1].tn,TY[2].tn,nextTxt('C'),nextTxt('Y'),arrTxt(SV[0]),arrTxt(SV[1]),arrTxt(SV[3]),secTxt(5),secTxt(300)].concat(NB241,SIGN(),Object.values(DO));
  const filesOk=()=>{try{const U=AUD();if(!U||!U.KN||!U.KN.pack)return true;return FILES.every(F=>!!U.KN.url[F]&&/ใบอนุญาต (CC0|CC BY 3\.0) .* รอบ 24[12]$/.test(String((U.KNBY||{})[F]||'')))}catch(e){return false}};
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    T(SV.every(sv=>OB.some(o=>o.z===sv.to&&o.pf===sv.ap&&md(sv.dep+sv.run)===md(o.tA))&&OB.some(o=>o.z===sv.fr&&o.pf===sv.pf&&o.sb===sv.i&&md(o.tD)===md(sv.dep))),'ตารางขบวนกับเวลาที่ขบวนถึงและออกจากสถานีไม่ตรงกัน');
@@ -240,13 +238,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T([1,2].every(pf=>!DS.walkAt(ZC.X0+G.C.cen,ZC.Y0+G.C.tk[pf])&&DS.walkAt(ZC.X0+G.C.cen,ZC.Y0+G.C.tk[pf]-2)&&!DS.walkAt(Z3.X0+G.Y.tk[pf],Z3.Y0+G.Y.cen)),'แนวรางไม่ตรงกับผังสถานี');
    T(filesOk(),'ไฟล์เสียงของรถไฟทางไกลไม่ครบหรือไม่มีที่มา');
    const ST=STM();if(ST&&ST.SCH)T(!!ST.SCH.ln&&!!ST.SCH.lsp,'ช่องเซฟของรถไฟทางไกลไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('rail',{RL,EG,egRate,thOut,thRide,hornAt,G,SV,OB,TY,AX,CAX,CYC,ACC,JL,DW,TKT,LOCO,CAR,NCAR,TLEN,SND,FILES,LOOK,SGL,SGR,SGC,SGI,SGIN,BP,BT,svOfY,bellAt,ring,need,ckG,seatAt,ckIn,RLO,RRO,RCK,RRV,HOW,PSRC,PIER,H241,NB241,TT241,GD241,HND,DO,ALLT,SIGN,srv,cyc,obAt,docked,segT,rideAt,stopsOf,nextOf,nextTxt,secTxt,tkReg,tkOk,tkN,busy,goIn,goOut,buy,ticket,board,xBlock,cross,pier,sign,getOn,landAt,stepOff,arrive,conduct,rideTxt,whereTxt,rideTick,inCoach,recover,key,lis,panOf,hearAt,crossings,preload,sndTick,sndOff,evTick,filesOk,nPut241,newsOk241,gOpen241,gPut241,selfT,on:()=>RL.on===1,
+ MW.reg('rail',{RL,EG,egRate,thOut,thRide,hornAt,G,SV,OB,TY,AX,CAX,CYC,ACC,JL,DW,TKT,LOCO,CAR,NCAR,TLEN,SND,FILES,LOOK,SGL,SGR,SGC,SGI,SGIN,BP,BT,svOfY,bellAt,ring,need,ckG,seatAt,ckIn,RLO,RRO,RCK,RRV,HOW,PSRC,H241,NB241,TT241,GD241,HND,DO,ALLT,SIGN,srv,cyc,obAt,docked,segT,rideAt,stopsOf,nextOf,nextTxt,secTxt,tkReg,tkOk,tkN,busy,goIn,goOut,buy,ticket,board,xBlock,cross,sign,getOn,landAt,stepOff,arrive,conduct,rideTxt,whereTxt,rideTick,inCoach,recover,key,lis,panOf,hearAt,crossings,preload,sndTick,sndOff,evTick,filesOk,nPut241,newsOk241,gOpen241,gPut241,selfT,on:()=>RL.on===1,
   init:()=>{tkReg();MW.npcPut(HND,DO);gPut241()},
   tick:now=>{try{if(RL.on)rideTick();else if(MW.inMw&&inCoach())recover();sndTick(now);if(now-RL.tT>=2000){RL.tT=now;gPut241();if(MW.started){nPut241();if(newsOk241())RL.nw=1}}}catch(e){bad('ลูปรถไฟทางไกล',e)}},
   leave:()=>{RL.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('รถไฟทางไกล: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'rail'},o||{}));
- R9('rl_npc','ประตูสถานี ช่องขายตั๋ว ป้ายบอกเวลาขบวน ประตูขึ้นรถไฟ ทางข้ามราง ท่าเรือ และป้ายแผนที่ย่าน กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{MW.npcPut(HND,DO)});
+ R9('rl_npc','ประตูสถานี ช่องขายตั๋ว ป้ายบอกเวลาขบวน ประตูขึ้นรถไฟ ทางข้ามราง และป้ายแผนที่ย่าน กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{MW.npcPut(HND,DO)});
  R9('rl_tk','ตั๋วรถไฟทั้งสองชนิดอยู่ในรายการของในกระเป๋า ถือได้ชนิดละ 2 ใบ',tkOk,()=>{tkReg()});
  R9('rl_ride','คนที่นั่งรถไฟทางไกลอยู่ต้องอยู่ในเขตตู้โดยสาร และมีเวลาถึงที่ถูกต้อง',()=>!RL.on||(DS.here()===ZT&&!!SV[RL.sv]&&RL.arr-RL.dep===SV[RL.sv].run*1000&&srv()<RL.arr+30000),()=>{if(DS.here()===ZT&&SV[RL.sv])arrive();else RL.on=0},{g:1500});
  R9('rl_coach','ไม่มีคนค้างอยู่ในเขตตู้โดยสารโดยไม่ได้นั่งรถไฟ',()=>!MW.inMw||!inCoach(),()=>{recover()},{g:1500});

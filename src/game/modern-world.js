@@ -160,6 +160,8 @@ try{(()=>{
 
 //#include [game 002738] src/modern/systems/railSystem.js
 
+//#include [game 002739] src/modern/systems/isleSystem.js
+
 //#region [game 002740] ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์
 /* ===== จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 230) ===== */
 
