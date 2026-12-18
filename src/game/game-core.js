@@ -860,3 +860,21 @@ try{(()=>{/* ===== รอบ 236: ค่าพื้นฐานในเซฟ�
  window.__R236C={fBad,qBad,shpBad};
 })()}catch(e){console.error('R236C',e);try{bugLog('รอบ 236','ตัวซ่อมค่าพื้นฐานเริ่มไม่สำเร็จ: '+e)}catch(x){}}
 //#endregion [game 002770]
+
+//#region [game 002780] รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ตัวตรวจและตัวซ่อมของช่องส่วนตัว PV9 | r237Fix CHK.push
+try{(()=>{/* ===== รอบ 237: ช่องส่วนตัว PV9 =====
+   เดิมบล็อกโค้ดของเกมคุยกันผ่านชื่อบนหน้าต่างของเบราว์เซอร์ (window.__ชื่อ) กว่า 450 ชื่อ คนพิมพ์คำสั่งในคอนโซลจึงเรียกฟังก์ชันของเกมได้
+   รอบนี้ตัวประกอบร่าง build.js ย้ายทุกชื่อเข้ากล่องส่วนตัว PV9 ที่ตัวเริ่มเกมสร้างไว้ บนหน้าต่างต้องไม่มีชื่อของเกมเหลือ
+   ตัวตรวจ: ดูชื่อหลักของเกมบนหน้าต่างจริง ถ้าพบ แปลว่ามีโค้ดวางของบนหน้าต่างด้วยทางที่ตัวประกอบร่างไม่เห็น หรือมีคนวางเองจากคอนโซล ตัวซ่อมลบทิ้ง (เกมไม่ได้อ่านจากตรงนั้นอยู่แล้ว)
+   ทำงานเฉพาะเมื่อช่องส่วนตัวเปิดใช้จริง (กล่องมีของ และไม่ใช่หน้าต่างเอง) ถ้าปิดช่องส่วนตัวใน build.js หรือเป็นชุดทดสอบแบบเข้ากันได้ ตัวตรวจข้าม
+   ไม่มีช่องใหม่ในเซฟ ไม่มีปุ่มใหม่ ไม่มีเสียงใหม่ */
+ const NM=['__GAME_OK','__SAVEFN','__WD','__XF','__AUDIO','__SHIP','__PTY','__R5FXH','__R5DGH','__MPFIX','__R5FIX','__HALT','__KEY','__ACC','__NAME','__RENAME','__PCON','__BOX'];
+ const on=()=>{try{return typeof PV9==='object'&&!!PV9&&PV9!==window&&Array.isArray(PV9.__R5FXH)}catch(e){return false}};
+ const leak=()=>{if(!on())return [];return NM.filter(k=>{try{return window[k]!==undefined}catch(e){return false}})};
+ const r237Fix=fx=>{try{const L=leak();if(L.length){L.forEach(k=>{try{delete window[k]}catch(e){}try{if(window[k]!==undefined)window[k]=undefined}catch(e){}});fx.push(['priv237','พบชื่อของเกมบนหน้าต่างของเบราว์เซอร์ ลบออกแล้ว ('+L.join(' ')+')'])}}catch(e){}};
+ CHK.push(()=>{const o=[];try{const L=leak();if(L.length)o.push('ช่องส่วนตัว: พบชื่อของเกมบนหน้าต่างของเบราว์เซอร์ '+L.join(' '))}catch(e){o.push('ตัวตรวจรอบ 237 (ช่องส่วนตัว) ทำงานพลาด: '+e.message)}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(r237Fix);
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(typeof PV9!=='object'||!PV9)is.push('ช่องส่วนตัว: ตัวเริ่มเกมไม่ได้ส่งกล่องส่วนตัวมา');leak().forEach(k=>is.push('ช่องส่วนตัว: ชื่อ '+k+' ยังอยู่บนหน้าต่างของเบราว์เซอร์'))}catch(e){is.push('ตัวตรวจตอนเริ่มรอบ 237 ทำงานพลาด: '+e.message)}});
+ window.__R237={on,leak};
+})()}catch(e){console.error('R237',e);try{bugLog('รอบ 237','ตัวตรวจช่องส่วนตัวเริ่มไม่สำเร็จ: '+e)}catch(x){}}
+//#endregion [game 002780]

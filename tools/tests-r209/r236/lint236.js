@@ -15,7 +15,7 @@ const h = fs.readFileSync(FILE, 'utf8');
 const GT = '<script type="text/plain" id="game">', i = h.indexOf(GT), j = h.indexOf('</script>', i);
 const k = h.lastIndexOf('<script>'), l = h.indexOf('</script>', k);
 if (i < 0 || k < 0) { console.error('หยุด: ไม่พบบล็อกโค้ดใน ' + FILE); process.exit(2); }
-const src = { 'game.js': '(function(){const GMV=window.__gmv;\n' + h.slice(i + GT.length, j) + '\n})();', 'loader.js': h.slice(k + 8, l) };
+const src = { 'game.js': '(function(){const PV9=window["_ipoPV"],GMV=PV9.__gmv;\n' + h.slice(i + GT.length, j) + '\n})();', 'loader.js': h.slice(k + 8, l) };
 const rules = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-unreachable': 'error', 'no-redeclare': 'error', 'no-const-assign': 'error', 'no-dupe-args': 'error', 'no-dupe-else-if': 'error', 'no-duplicate-case': 'error', 'no-self-assign': 'error', 'use-isnan': 'error', 'valid-typeof': 'error', 'no-unsafe-negation': 'error', 'no-constant-binary-expression': 'error', 'no-loss-of-precision': 'error', 'no-sparse-arrays': 'error', 'no-unsafe-optional-chaining': 'error', 'no-obj-calls': 'error', 'getter-return': 'error', 'no-compare-neg-zero': 'error', 'no-ex-assign': 'error', 'for-direction': 'error', 'no-unreachable-loop': 'error', 'no-invalid-regexp': 'error', 'no-unsafe-finally': 'error', 'no-empty-character-class': 'error', 'no-use-before-define': ['error', { functions: false, classes: true, variables: false }] };
 (async () => {
   const eslint = new ESLint({ cwd: __dirname, overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2024, sourceType: 'script', globals: { ...globals.browser } }, linterOptions: { reportUnusedDisableDirectives: false }, rules }] });

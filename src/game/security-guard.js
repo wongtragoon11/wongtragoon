@@ -3094,6 +3094,7 @@ try{(()=>{
 
 //#region [loader 000020] E,AK
 const E=id=>document.getElementById(id),AK='ipo_acc';
+const PV9=Object.create(null);/*ipo-pv9*/ /* รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ช่องส่วนตัวของเกม ตัวประกอบร่าง build.js เปลี่ยนทุกจุดที่เขียนว่า window.__ชื่อ ให้มาเก็บในกล่องนี้แทน คนพิมพ์คำสั่งในคอนโซลจึงมองไม่เห็นและเรียกไม่ได้ ห้ามวางกล่องนี้บน window */
 
 //#endregion [loader 000020]
 
@@ -3373,7 +3374,7 @@ async function start(email,name){/* กันเกมเริ่มซ้อ�
  if(CLOUD)await cloudStart(email,name);if(window.__STARTID!==myStart)return;/* มีการกดเข้าสู่ระบบใหม่ระหว่างรอ รอบเก่าเลิก ไม่เปิดเกมซ้อน */if(window.__GAME_OK)return;
  try{const X=window.__SFXX;if(X&&!X.t1){const t9=Date.now();let said=0;while(!X.t1&&Date.now()-t9<5000){if(!said&&Date.now()-t9>400){said=1;try{msg('กำลังเตรียมชุดเสียงจริงใหม่ รอสักครู่')}catch(e){}}await new Promise(r=>setTimeout(r,100))}}}catch(e){}if(window.__STARTID!==myStart||window.__GAME_OK)return;/* รอบ 188: รอชุดเสียงเสริมไม่เกิน 5 วินาที */try{const X=window.__SFXX189;if(X&&!X.t1){const t9=Date.now();let lt=0;while(!X.t1&&Date.now()-t9<45000){if(Date.now()-lt>4000){lt=Date.now();try{msg('กำลังเตรียมเสียงประจำการกระทำและไอเทม '+(X.pc|0)+' เปอร์เซ็นต์ รอสักครู่')}catch(e){}}await new Promise(r=>setTimeout(r,120))}}}catch(e){}if(window.__STARTID!==myStart||window.__GAME_OK)return;/* รอบ 189: รอชุดเสียงประจำ (กฎหมวด 30) ไม่เกิน 45 วินาที ครั้งต่อไปอ่านจากเครื่อง */
 
- E('login').hidden=true;E('app').hidden=false;E('l_out').hidden=false;const g=document.createElement('script');window.__gmv=GMX;g.textContent='(function(){const GMV=window.__gmv;try{delete window.__gmv}catch(e){window.__gmv=undefined}\n'+E('game').textContent+'\n})();';document.body.appendChild(g);try{delete window.__gmv}catch(e){}setTimeout(()=>{if(!window.__GAME_OK)fatal('เกมโหลดไม่สำเร็จ')},300)}catch(e){window.__STARTING=0;E('login').hidden=false;E('app').hidden=true;
+ E('login').hidden=true;E('app').hidden=false;E('l_out').hidden=false;const g=document.createElement('script'),hk9='_ipo'+Math.random().toString(36).slice(2)+Date.now().toString(36);/* รอบ 237: ส่งช่องส่วนตัว PV9 ให้โค้ดเกมผ่านชื่อสุ่มที่ใช้ครั้งเดียวแล้วลบทันที */window.__gmv=GMX;window[hk9]=PV9;g.textContent='(function(){const PV9=window["'+hk9+'"];try{delete window["'+hk9+'"]}catch(e){window["'+hk9+'"]=undefined}const GMV=window.__gmv;try{delete window.__gmv}catch(e){window.__gmv=undefined}\n'+E('game').textContent+'\n})();';document.body.appendChild(g);try{delete window[hk9]}catch(e){}try{delete window.__gmv}catch(e){}setTimeout(()=>{if(!window.__GAME_OK)fatal('เกมโหลดไม่สำเร็จ')},300)}catch(e){window.__STARTING=0;E('login').hidden=false;E('app').hidden=true;
  /* รอบ 182 (เกมออนไลน์มืออาชีพ): เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ตอนเข้าเกม ลองใหม่ให้เอง เว้น 3 5 10 15 20 30 วินาที บอกผู้เล่นทุกครั้ง กดเข้าสู่ระบบเองได้ตลอด */
  if(e&&e.retry&&!window.__GAME_OK){const n9=window.__RETRY9=(window.__RETRY9|0)+1,d9=[3,5,10,15,20,30][Math.min(5,n9-1)];msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ เกมจะลองใหม่ให้เองใน '+d9+' วินาที ครั้งที่ '+n9+' หรือกดเข้าสู่ระบบเองก็ได้');clearTimeout(window.__RETRY9T);window.__RETRY9T=setTimeout(()=>{try{if(!window.__GAME_OK&&!(window.__STARTING&&Date.now()-window.__STARTING<20000))start(email,name)}catch(x){}},d9*1000);return}
  msg('เริ่มเกมไม่สำเร็จ '+e.message)}}

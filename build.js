@@ -15,7 +15,11 @@
      บล็อก loader = ตัวเริ่มเกม (สคริปต์ท้ายไฟล์ index.html: ตั้งค่า Firebase เข้าสู่ระบบ ซิงก์เซฟ โหลดชุดเสียง)
      บรรทัด //#include [game เลขลำดับ] ที่อยู่ไฟล์ = ดึงไฟล์นั้นทั้งไฟล์มาวาง นำหน้าด้วยคอมเมนต์ชื่อไฟล์
      นอกส่วนเหล่านี้ มีได้เฉพาะบรรทัดว่างและคอมเมนต์ที่ขึ้นต้นด้วย // (ใช้เป็นหัวอธิบายไฟล์)
-   ตัวประกอบร่างไม่แก้ ไม่จัดรูป ไม่ย่อโค้ด ต่อข้อความตรงตัวทุกตัวอักษร ===== */
+   ตัวประกอบร่างไม่จัดรูป ไม่ย่อโค้ด ต่อข้อความตรงตัวทุกตัวอักษร ยกเว้นอย่างเดียว (รอบ 237 ช่องส่วนตัว):
+     ทุกจุดที่ไฟล์ย่อยเขียนว่า window.__ชื่อ จะถูกเปลี่ยนเป็น PV9.__ชื่อ ตอนประกอบ
+     PV9 เป็นกล่องเก็บของส่วนตัวที่ตัวเริ่มเกมสร้างไว้ คนพิมพ์คำสั่งในคอนโซลของเบราว์เซอร์มองไม่เห็นและเรียกไม่ได้
+     ไฟล์ย่อยยังเขียน window.__ชื่อ ตามเดิมได้เลย ไม่ต้องเปลี่ยนวิธีเขียน
+     ถ้าช่องส่วนตัวทำให้เกมมีปัญหา: เปลี่ยน PRIVATE ข้างล่างเป็น false แล้วรัน node build.js เกมจะกลับไปทำงานแบบก่อนรอบ 237 ทันที ===== */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm');
 const ROOT = __dirname;
@@ -25,7 +29,13 @@ const LOCKED = ['src/game/security-guard.js', 'firebase.rules', 'firestore.rules
 const BLOCKS = ['game', 'loader'];
 const GAME_TAG = '<script type="text/plain" id="game">', LOADER_TAG = '<script>', END_TAG = '</script>';
 /* ตัวห่อเดียวกับที่ตัวเริ่มเกมใช้ตอนสั่งโค้ดเกมทำงาน (ฟังก์ชัน start ในบล็อก loader) ใช้ตรวจไวยากรณ์เท่านั้น */
-const WRAP_HEAD = '(function(){const GMV=window.__gmv;try{delete window.__gmv}catch(e){window.__gmv=undefined}\n', WRAP_TAIL = '\n})();';
+const WRAP_HEAD = '(function(){const PV9=window["_ipoPV"];const GMV=PV9.__gmv;try{delete PV9.__gmv}catch(e){PV9.__gmv=undefined}\n', WRAP_TAIL = '\n})();';
+/* รอบ 237: ช่องส่วนตัว PV9 (คำอธิบายอยู่หัวไฟล์) */
+const PRIVATE = true;
+const PRIV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/'; // บรรทัดสร้างกล่องในตัวเริ่มเกม (src/game/security-guard.js ส่วน loader 000020) ต้องมีที่เดียว
+const PRIV_KEEP = ['__proto__', '__defineGetter__', '__defineSetter__', '__lookupGetter__', '__lookupSetter__']; // ชื่อของเบราว์เซอร์เอง ไม่ย้าย
+const RE_PRIV = /(?<![.\w$])window\s*\.\s*(__[A-Za-z0-9_$]+)/g;
+const RE_PRIV_BAD = /(?<![.\w$])(?:(?:globalThis|self)\s*\.\s*__[A-Za-z0-9_$]|(?:window|globalThis|self)\s*\[\s*['"`]__)/;
 
 const args = process.argv.slice(2);
 const has = f => args.includes(f);
@@ -84,8 +94,16 @@ function assemble(block) {
   }
   return { list, text: out.join('') };
 }
-const built = {};
-for (const b of BLOCKS) built[b] = assemble(b);
+const built = {}, privN = {};
+for (const b of BLOCKS) {
+  built[b] = assemble(b);
+  privN[b] = 0;
+  const bad = RE_PRIV_BAD.exec(built[b].text);
+  if (bad) die(1, 'บล็อก ' + b + ' เรียกชื่อของเกมบนหน้าต่างด้วยรูปที่ตัวประกอบร่างย้ายเข้าช่องส่วนตัวไม่ได้: ' + JSON.stringify(built[b].text.slice(bad.index, bad.index + 60)) + ' ให้เขียนเป็น window.__ชื่อ ตรงๆ');
+  if (PRIVATE) built[b].text = built[b].text.replace(RE_PRIV, (m, nm) => { if (PRIV_KEEP.includes(nm)) return m; privN[b]++; return 'PV9.' + nm; });
+}
+if (built.loader.text.split(PRIV_MARK).length !== 2) die(1, 'ตัวเริ่มเกมต้องมีบรรทัดสร้างช่องส่วนตัว ' + PRIV_MARK + ' หนึ่งที่พอดี (ส่วน loader 000020)');
+if (PRIVATE && RE_PRIV.test(built.game.text + built.loader.text.replace(/__proto__|__(define|lookup)[GS]etter__/g, ''))) die(1, 'ยังมี window.__ชื่อ เหลือหลังย้ายเข้าช่องส่วนตัว');
 
 /* ---------- 3) ตรวจไวยากรณ์และข้อห้าม ---------- */
 function syntax(code, what) {
@@ -205,5 +223,5 @@ const st2 = { _note: 'สถานะการประกอบร่างค�
 for (const b of BLOCKS) st2[b] = { sha256: sha(neu[b]), bytes: neu[b].length, chars: built[b].text.length, parts: built[b].list.length };
 if (writeIfChanged(STATE, JSON.stringify(st2, null, 1) + '\n')) console.log('บันทึก ' + STATE);
 if (writeIfChanged(TOC, tocText())) console.log('สร้างสารบัญส่วน ' + TOC);
-for (const b of BLOCKS) ok('บล็อก ' + b + ': ' + info(b));
+for (const b of BLOCKS) ok('บล็อก ' + b + ': ' + info(b) + (PRIVATE ? ' / ย้ายเข้าช่องส่วนตัว ' + privN[b] + ' จุด' : ' / ช่องส่วนตัวปิดอยู่'));
 ok('ไฟล์หวงห้าม ' + LOCKED.length + ' ไฟล์ ลายนิ้วมือตรง / FILE_MAP.md ครบ / ไวยากรณ์ถูกต้อง');

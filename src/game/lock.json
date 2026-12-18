@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "83d80c21392ac8c29472f0f21660399422453b6e0ec3d2e7169fab9b9c98e6ce",
+  "src/game/security-guard.js": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -23,6 +23,17 @@
      "file": "firestore.rules",
      "from": null,
      "to": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-18T06:08:50.231Z",
+   "reason": "18 ธ.ค. 2569 12:53 ผู้บงการตอบ ทำเลย ต่อเรื่องค้างของรอบ 236 ว่าฟังก์ชันที่ยังเปิดไว้บนหน้าต่างเบราว์เซอร์กว่า 850 ตัวต้องแตะไฟล์หวงห้าม และ 12:58 สั่ง เอาที่คิดว่าดีที่สุด เกมต้องไม่พัง / แก้เฉพาะ security-guard.js ส่วน loader 000020 (สร้างช่องส่วนตัว PV9) และ loader 000060 (ส่งช่องส่วนตัวให้โค้ดเกมตอนเริ่ม)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "83d80c21392ac8c29472f0f21660399422453b6e0ec3d2e7169fab9b9c98e6ce",
+     "to": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff"
     }
    ]
   }

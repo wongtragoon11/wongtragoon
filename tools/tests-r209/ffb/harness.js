@@ -7,7 +7,15 @@ const CLIENT = fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8');
 const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
 function buildModule(page, key) { return page.evaluate(k => Object.keys(window.__FFB[k]), key).then(ks => `const M=window.__FFB.${key};\nexport const {${ks.join(',')}}=M;\nexport default M;`); }
 const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n';
-function gameHtml(file, extra) { let s = fs.readFileSync(file, 'utf8'); const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a); return s.slice(0, b) + TESTHOOK + (extra || '') + s.slice(b); }
+// รอบ 237 ช่องส่วนตัว PV9: ปกติชุดทดสอบเปิดเกมแบบ "เข้ากันได้" คือให้กล่องส่วนตัวเป็นหน้าต่างเอง ชุดทดสอบเก่าที่เรียก window.__ชื่อ จึงใช้ได้ตามเดิม
+// ตั้ง IPO_PRIV=1 เพื่อเปิดเกมแบบเดียวกับที่ผู้เล่นเจอจริง (กล่องส่วนตัวมองไม่เห็นจากหน้าต่าง) คำสั่งที่ส่งผ่าน ev จะถูกเปลี่ยน window.__ชื่อ เป็น PV9.__ชื่อ ให้เอง
+const PRIV = process.env.IPO_PRIV === '1', PV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/';
+const GOK = "typeof PV9!=='undefined'?PV9.__GAME_OK:window.__GAME_OK";
+function gameHtml(file, extra) { let s = fs.readFileSync(file, 'utf8'); if (!PRIV && s.includes(PV_MARK)) s = s.replace(PV_MARK, 'const PV9=window;'); if (PRIV) return privHtml(s, extra); const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a); return s.slice(0, b) + TESTHOOK + (extra || '') + s.slice(b); }
+function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a);
+  const hook = TESTHOOK.replace("window.__T={ev:function(__c){return eval(__c)}}", "window.__T={ev:function(__c){return eval(String(__c).replace(/(^|[^.\\w$])window\\.(__(?!T\\b|SAYS\\b|SPK\\b|FFB|ffb)[A-Za-z0-9_$]+)/g,'$1PV9.$2'))}}").split('window.__SR').join('PV9.__SR');
+  if (hook === TESTHOOK) throw new Error('privHtml: แปลงตัวช่วยทดสอบไม่ได้');
+  return s.slice(0, b) + hook + (extra || '') + s.slice(b); }
 class Harness {
   constructor(o) { this.o = Object.assign({ file: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/index.html', snd: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/sounds', dir: (process.env.IPO_DIR||'/home/claude/wongtragoon') }, o || {}); this.hub = new Hub(); this.clients = []; }
   async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); }
@@ -70,14 +78,14 @@ class Harness {
   }
   async login(C, opt) {
     const p = C.page; opt = opt || {};
-    const auto = await p.waitForFunction(() => (window.__GAME_OK && window.__T) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, null, { timeout: 60000 }).then(h => h.jsonValue());
+    const auto = await p.waitForFunction(G => (window.__T && window.__T.ev(G)) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, GOK, { timeout: 60000 }).then(h => h.jsonValue());
     if (auto === 'form') {
       await p.fill('#l_name', C.name); await p.fill('#l_mail', C.email); await p.fill('#l_pass', opt.pw || 'pass1234');
       const sx = await p.$('input[name="l_sex"][value="' + (opt.sex || 'm') + '"]'); if (sx) await sx.check();
       const exists = !!this.hub.users[C.email.toLowerCase()];
       await p.click(exists ? '#l_in' : '#l_new');
     }
-    await p.waitForFunction(() => window.__GAME_OK && window.__T, null, { timeout: 120000 });
+    await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 });
     await p.waitForTimeout(opt.settle || 3000);
   }
   async close() { try { await this.browser.close() } catch (e) {} }
