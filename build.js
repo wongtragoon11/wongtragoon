@@ -34,8 +34,15 @@ const WRAP_HEAD = '(function(){const PV9=window["_ipoPV"];const GMV=PV9.__gmv;tr
 const PRIVATE = true;
 const PRIV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/'; // บรรทัดสร้างกล่องในตัวเริ่มเกม (src/game/security-guard.js ส่วน loader 000020) ต้องมีที่เดียว
 const PRIV_KEEP = ['__proto__', '__defineGetter__', '__defineSetter__', '__lookupGetter__', '__lookupSetter__']; // ชื่อของเบราว์เซอร์เอง ไม่ย้าย
-const RE_PRIV = /(?<![.\w$])window\s*\.\s*(__[A-Za-z0-9_$]+)/g;
-const RE_PRIV_BAD = /(?<![.\w$])(?:(?:globalThis|self)\s*\.\s*__[A-Za-z0-9_$]|(?:window|globalThis|self)\s*\[\s*['"`]__)/;
+/* รอบ 239: ตัวนำหน้าของคำว่า window ต้องไม่ใช่ส่วนของชื่ออื่น (เช่น a.window หรือ mywindow) แต่ต้องยอมเครื่องหมายกระจาย ... ด้วย
+   เดิมใช้ (?<![.\w$]) จุดของ ... จึงทำให้ ...window.__ชื่อ ไม่ถูกย้ายเข้าช่องส่วนตัว และตัวกันขั้นสุดท้ายใช้รูปเดียวกันจึงมองไม่เห็น
+   (บั๊ก B239-01: เมนูเดินทางไกลของเรือเหาะไม่มีปลายทางข้ามทะเลไปดินแดนใจกลางบนเว็บจริง) */
+const PRIV_PRE = '(?<![\\w$])(?<!(?<!\\.\\.)\\.)';
+const RE_PRIV = new RegExp(PRIV_PRE + 'window\\s*\\.\\s*(__[A-Za-z0-9_$]+)', 'g');
+const RE_PRIV_BAD = new RegExp(PRIV_PRE + '(?:(?:globalThis|self)\\s*(?:\\?\\s*)?\\.\\s*__[A-Za-z0-9_$]|window\\s*\\?\\s*\\.\\s*__[A-Za-z0-9_$]|(?:window|globalThis|self)\\s*(?:\\?\\s*\\.\\s*)?\\[\\s*[\'"`]__)');
+/* รอบ 239 ตัวกันขั้นสุดท้าย: หลังย้ายแล้วต้องไม่เหลือ window.__ชื่อ เลยแม้จุดเดียว ไม่ว่าข้างหน้าเป็นตัวอักษรอะไร (ไม่ใช้เงื่อนไขตัวนำหน้า จะได้ไม่พลาดแบบเดิม) */
+const RE_PRIV_LEFT = /window\s*(?:\?\s*)?\.\s*(__[A-Za-z0-9_$]+)/g;
+function privLeft(text) { const out = []; let m; RE_PRIV_LEFT.lastIndex = 0; while ((m = RE_PRIV_LEFT.exec(text))) { if (!PRIV_KEEP.includes(m[1])) out.push(text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 30).replace(/\s+/g, ' ')); } return out; }
 
 const args = process.argv.slice(2);
 const has = f => args.includes(f);
@@ -103,7 +110,7 @@ for (const b of BLOCKS) {
   if (PRIVATE) built[b].text = built[b].text.replace(RE_PRIV, (m, nm) => { if (PRIV_KEEP.includes(nm)) return m; privN[b]++; return 'PV9.' + nm; });
 }
 if (built.loader.text.split(PRIV_MARK).length !== 2) die(1, 'ตัวเริ่มเกมต้องมีบรรทัดสร้างช่องส่วนตัว ' + PRIV_MARK + ' หนึ่งที่พอดี (ส่วน loader 000020)');
-if (PRIVATE && RE_PRIV.test(built.game.text + built.loader.text.replace(/__proto__|__(define|lookup)[GS]etter__/g, ''))) die(1, 'ยังมี window.__ชื่อ เหลือหลังย้ายเข้าช่องส่วนตัว');
+if (PRIVATE) for (const b of BLOCKS) { const left = privLeft(built[b].text); if (left.length) die(1, 'บล็อก ' + b + ' ยังมี window.__ชื่อ เหลือหลังย้ายเข้าช่องส่วนตัว ' + left.length + ' จุด (ชื่อที่เหลือจะหาไม่เจอบนเว็บจริง ระบบนั้นจะเสียเงียบๆ) จุดแรก: ' + JSON.stringify(left[0]) + ' ให้เขียนเป็น window.__ชื่อ ตรงๆ ที่ไม่ได้ต่อจากชื่ออื่น'); }
 
 /* ---------- 3) ตรวจไวยากรณ์และข้อห้าม ---------- */
 function syntax(code, what) {

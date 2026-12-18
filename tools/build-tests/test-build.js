@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232) ไม่ได้ถูกโหลดโดยตัวเกม
+/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232 เพิ่มข้อ 27 ถึง 31 ของช่องส่วนตัวในรอบ 239) ไม่ได้ถูกโหลดโดยตัวเกม
    ใช้: node tools/build-tests/test-build.js   (ทำงานในโฟลเดอร์ชั่วคราว ไม่แตะไฟล์จริงในคลัง)
    ทุกข้อคัดลอกไฟล์ที่ต้องใช้ไปโฟลเดอร์ชั่วคราว แก้ตามสถานการณ์ แล้วดูว่า build.js ทำถูกไหม */
 'use strict';
@@ -66,6 +66,20 @@ fresh(); edit('src/game/security-guard.js', 'const FIREBASE_CONFIG', '/* x */con
 r = run('--owner-approved-lock-update', 'ทดสอบ: ผู้บงการสั่งอนุญาตแก้ตัวเริ่มเกม'); B = blocks(); const lk = JSON.parse(rd('src/game/lock.json'));
 T('16 แก้ไฟล์หวงห้ามโดยมีคำสั่งอนุญาต: ประกอบได้ ตัวเริ่มเกมเปลี่ยน และจดคำสั่งอนุญาตไว้ในประวัติ', r.code === 0 && !B.loader.equals(B0.loader) && B.game.equals(B0.game) && lk.history.length >= 2 && /ทดสอบ: ผู้บงการสั่งอนุญาต/.test(lk.history[lk.history.length - 1].reason), r.out);
 fresh(); fs.rmSync(P('src/modern/systems/cafeSystem.js')); r = run('--check'); T('17 ไฟล์ที่ //#include อ้างถึงหายไป: หยุด', r.code === 1 && /ไม่พบไฟล์/.test(r.out), r.out);
+
+/* รอบ 239 ช่องส่วนตัว PV9: ทุกรูปของการเรียกชื่อของเกมบนหน้าต่างต้องถูกย้าย หรือทำให้หยุด ห้ามหลุดไปถึงเว็บจริง (บั๊ก B239-01) */
+const SP_A = 'function strike(', gameTxt = () => blocks().game.toString();
+fresh(); edit('src/game/combat-system.js', SP_A, 'function t239a(){return [...window.__NL77.extra([],1)]}' + SP_A);
+r = run(); T('27 รูป ...window.__ชื่อ (เครื่องหมายกระจาย) ถูกย้ายเข้าช่องส่วนตัว', r.code === 0 && gameTxt().includes('function t239a(){return [...PV9.__NL77.extra([],1)]}') && !/window\s*\.\s*__(?!proto__|defineGetter__|defineSetter__|lookupGetter__|lookupSetter__)[A-Za-z0-9_$]/.test(gameTxt()), r.out);
+T('27ข โค้ดเกมจริงของคลังไม่มี window.__ชื่อ เหลือแม้จุดเดียว', !/window\s*\.\s*__(?!proto__|defineGetter__|defineSetter__|lookupGetter__|lookupSetter__)[A-Za-z0-9_$]/.test(B0.game.toString() + B0.loader.toString()));
+fresh(); edit('src/game/combat-system.js', SP_A, 'function t239b(q){return q.window.__T239}' + SP_A);
+r = run(); T('28 รูปที่ย้ายไม่ได้ (ชื่ออื่น.window.__ชื่อ) ตัวกันขั้นสุดท้ายหยุด ไม่เขียน index.html', r.code === 1 && /ยังมี window\.__ชื่อ เหลือหลังย้ายเข้าช่องส่วนตัว/.test(r.out) && blocks().all === B0.all, r.out);
+fresh(); edit('src/game/combat-system.js', SP_A, 'function t239c(){return window?.__T239}' + SP_A);
+r = run(); T('29 รูป window?.__ชื่อ หยุด', r.code === 1 && /ย้ายเข้าช่องส่วนตัวไม่ได้/.test(r.out) && blocks().all === B0.all, r.out);
+fresh(); edit('src/game/combat-system.js', SP_A, 'function t239d(){return [...globalThis.__T239]}' + SP_A);
+r = run(); T('30 รูป ...globalThis.__ชื่อ หยุด', r.code === 1 && /ย้ายเข้าช่องส่วนตัวไม่ได้/.test(r.out) && blocks().all === B0.all, r.out);
+fresh(); edit('src/game/combat-system.js', SP_A, 'function t239e(){return [...window["__T239"]]}' + SP_A);
+r = run(); T('31 รูป ...window["__ชื่อ"] หยุด', r.code === 1 && /ย้ายเข้าช่องส่วนตัวไม่ได้/.test(r.out) && blocks().all === B0.all, r.out);
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log('\nสรุป: ผ่าน ' + pass + ' ข้อ ตก ' + fail + ' ข้อ');

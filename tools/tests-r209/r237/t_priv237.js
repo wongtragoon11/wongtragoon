@@ -17,7 +17,10 @@ const realNames = pg => pg.evaluate(() => Object.getOwnPropertyNames(window).fil
 (async () => {
   const H = new Harness({ file: process.argv[2] || GAME }); await H.start();
   const A = await H.client('ผู้ตรวจช่องส่วนตัว', 'v237@test.x'); await sleep(2500); await A.ev(SETUP);
-  const errs = () => A.errors.filter(e => !/404|Failed to load/.test(e));
+  // รอบ 239: ข้อ จ วางชื่อปลอม __SAVEFN __XF บนหน้าต่างเอง ถ้าตัวตรวจเบื้องหลังของเกม (ทุก 4 วินาที) วิ่งก่อนตัวซ่อม (ทุก 3 วินาที) เกมจะฟ้องของปลอมนั้นในคอนโซล ซึ่งเป็นการทำงานที่ถูก
+  // เดิมข้อ ช1 นับข้อความนั้นเป็นข้อผิดพลาด จึงผ่านบ้างตกบ้างตามจังหวะ (ตกในด่านรอบ 239) จดตำแหน่งก่อนวางของปลอม แล้วไม่นับเฉพาะข้อความฟ้องของปลอมสองชื่อนั้นที่เกิดหลังจุดนั้น
+  let injAt = -1; const FAKE = /^console: BG ช่องส่วนตัว: พบชื่อของเกมบนหน้าต่างของเบราว์เซอร์ (__SAVEFN __XF|__SAVEFN|__XF)$/;
+  const errs = () => A.errors.filter((e, i) => !/404|Failed to load/.test(e) && !(injAt >= 0 && i >= injAt && FAKE.test(e)));
   // ก เกมเริ่มได้ในแบบช่องส่วนตัว
   T('ก1 เกมเริ่มได้และเล่นได้', (await A.ev('mode')) === 'play' && (await A.ev('typeof S.step')) === 'number', await A.ev('mode'));
   const n = await A.ev('Object.keys(PV9).length');
@@ -47,6 +50,7 @@ const realNames = pg => pg.evaluate(() => Object.getOwnPropertyNames(window).fil
   const dg = await A.ev("(()=>{const is=[];(window.__R5DGH||[]).forEach((f,i)=>{try{f(is)}catch(e){is.push('ตัวตรวจตอนเริ่ม '+i+' พัง '+e.message)}});return is})()");
   T('ง2 ตัวตรวจตอนเริ่มทุกตัวไม่ฟ้อง', Array.isArray(dg) && dg.length === 0, dg && dg.slice ? dg.slice(0, 8) : dg);
   // จ ตัวซ่อม: มีคนวางชื่อของเกมบนหน้าต่างเองจากคอนโซล ตัวตรวจต้องจับได้ ตัวซ่อมต้องลบ และเกมต้องไม่ใช้ของปลอมนั้น
+  injAt = A.errors.length;
   await A.page.evaluate(() => { window.__SAVEFN = () => { window._fake237 = 1 }; window.__XF = { give() { window._fake237 = 2 } } });
   const lk = await A.ev('window.__R237.leak()');
   T('จ1 ตัวตรวจจับชื่อที่ถูกวางบนหน้าต่างได้', Array.isArray(lk) && lk.includes('__SAVEFN') && lk.includes('__XF'), lk);
