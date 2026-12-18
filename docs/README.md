@@ -4,6 +4,7 @@
 
 - docs/rules/ กฎเหล็กและคู่มือ
 - docs/reports/ รายงานประจำรอบ (roundN.md)
+- docs/reports/dark-horizon-study.md รายงานศึกษาเกมแนวเสียงอีกเกมหนึ่ง (รอบ 235 เอกสารอย่างเดียว ข้อเสนอยังรอคำสั่ง)
 
 ## สถานะการย้ายเอกสารจาก Project Knowledge (249 ฉบับ)
 
