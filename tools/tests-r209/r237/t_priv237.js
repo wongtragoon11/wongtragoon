@@ -51,8 +51,9 @@ const realNames = pg => pg.evaluate(() => Object.getOwnPropertyNames(window).fil
   T('ง2 ตัวตรวจตอนเริ่มทุกตัวไม่ฟ้อง', Array.isArray(dg) && dg.length === 0, dg && dg.slice ? dg.slice(0, 8) : dg);
   // จ ตัวซ่อม: มีคนวางชื่อของเกมบนหน้าต่างเองจากคอนโซล ตัวตรวจต้องจับได้ ตัวซ่อมต้องลบ และเกมต้องไม่ใช้ของปลอมนั้น
   injAt = A.errors.length;
-  await A.page.evaluate(() => { window.__SAVEFN = () => { window._fake237 = 1 }; window.__XF = { give() { window._fake237 = 2 } } });
-  const lk = await A.ev('window.__R237.leak()');
+  // รอบ 244: วางของปลอมบนหน้าต่างจริงแล้วถามตัวตรวจในคำสั่งเดียวกัน (เดิมแยกสองคำสั่ง ตัวซ่อมทุก 3 วินาทีของเกมลบของปลอมไปก่อนตัวตรวจถูกถาม ข้อ จ1 จึงตกตามจังหวะ ตกในด่านรอบ 244 สองครั้ง รันแยกผ่าน) เกณฑ์เท่าเดิม: ตัวตรวจต้องจับได้ทั้งสองชื่อ
+  // window['ชื่อ'] แบบวงเล็บเหลี่ยมไม่ถูกตัวแปลงของชุดทดสอบย้ายเข้ากล่องส่วนตัว จึงเป็นหน้าต่างจริงเหมือนคนพิมพ์ในคอนโซล
+  const lk = await A.ev("(()=>{window['__SAVEFN']=()=>{window._fake237=1};window['__XF']={give(){window._fake237=2}};return window.__R237.leak()})()");
   T('จ1 ตัวตรวจจับชื่อที่ถูกวางบนหน้าต่างได้', Array.isArray(lk) && lk.includes('__SAVEFN') && lk.includes('__XF'), lk);
   await A.ev("(()=>{try{save()}catch(e){}return 1})()"); await sleep(9000);
   const aft = await A.page.evaluate(() => [typeof window.__SAVEFN, typeof window.__XF, window._fake237 || 0]);
