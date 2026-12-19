@@ -9,10 +9,11 @@ const cellOf = (x, y) => Math.floor(x / 40) + '_' + Math.floor(y / 40);
 function start(hub, db, o) {
   o = o || {}; const seed = String(o.seed || ''), M = {}, ST = { w: 0, e: 0, last: '' }; let busy = false, stop = false, k = 0;
   const mid = u => 'q' + crypto.createHash('sha256').update('ipo-r247-mirror-' + seed + u).digest('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 27);
-  const nm = u => (M[u] = M[u] || { id: mid(u), n: NAMES[(Object.keys(M).length + (+o.off || 0)) % NAMES.length], cell: '' });
+  const TN = ['ทดสอบเดินเมือง', 'ทดสอบผู้ฝึกตน', 'ทดสอบโทรศัพท์', 'ทดสอบคนขับ']; /* รหัสและชื่อผูกกับกลุ่มและชื่อผู้ทดสอบ เริ่มรอบใหม่ใช้รหัสเดิม ไม่เกิดคนซ้ำค้างในรายชื่อ */
+  const nm = (u, tn) => { if (M[u]) return M[u]; const i = Math.max(0, TN.indexOf(String(tn || ''))), key = TN.includes(String(tn || '')) ? 't' + i : u; return (M[u] = { id: mid(key), n: NAMES[(i + (+o.off || 0)) % NAMES.length], cell: '' }) };
   const J = v => v == null ? null : JSON.parse(JSON.stringify(v)), SV = { '.sv': 'timestamp' };
   const tick = async () => { if (busy || stop) return; busy = true; try { const up = {}, P = J(hub.getAt('presence')) || {}, seen = {};
-      for (const c of Object.keys(P)) for (const u of Object.keys(P[c] || {})) { const v = P[c][u]; if (!v || typeof v.x !== 'number') continue; seen[u] = 1; const m = nm(u);
+      for (const c of Object.keys(P)) for (const u of Object.keys(P[c] || {})) { const v = P[c][u]; if (!v || typeof v.x !== 'number') continue; seen[u] = 1; const m = nm(u, v.n);
         if (!PUB.has(String(v.z || ''))) { if (m.cell) { up['presence/' + m.cell + '/' + m.id] = null; m.cell = '' } continue }
         if (o.quiet && o.quiet()) v.a = '';
         const cl = cellOf(v.x, v.y); if (m.cell && m.cell !== cl) up['presence/' + m.cell + '/' + m.id] = null; m.cell = cl; up['presence/' + cl + '/' + m.id] = Object.assign({}, v, { n: m.n, t: SV }) }
