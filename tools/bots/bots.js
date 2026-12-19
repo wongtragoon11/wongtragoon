@@ -1,5 +1,5 @@
 // ผู้เล่นออนไลน์จำลอง 30 คน (รอบ 247 ผู้บงการสั่ง 19 ธ.ค. 2569 16:48 ถึง 17:16) รันบนเซิร์ฟเวอร์ GitHub Actions ไม่ใช่ส่วนของตัวเกม
-// เขียนเฉพาะช่องของตัวเอง presence/{ช่อง}/{รหัส} online/{รหัส} mapchat/mwcar/{รหัส} ผ่าน REST ด้วยค่าลับ FIREBASE_DB_SECRET (ไม่สมัครบัญชี ไม่ใช้รหัสผ่าน)
+// เขียนเฉพาะช่องของตัวเอง presence/{ช่อง}/{รหัส} online/{รหัส} pcard/{รหัส} (ข้อมูลผู้ฝึกตน) mapchat/mwcar/{รหัส} ผ่าน REST ด้วยค่าลับ FIREBASE_DB_SECRET (ไม่สมัครบัญชี ไม่ใช้รหัสผ่าน)
 // ทุกคนจดสิ่งที่ทำและสิ่งผิดปกติที่เจอลง out/ ตอนจบหรือถูกสั่งหยุด ลบข้อมูลของตัวเองออกจากฐานข้อมูลทั้งหมด
 // ใช้: node tools/bots/bots.js [นาที]   ชุดทดสอบ: require แล้วเรียก run({db, min, out})
 'use strict';
@@ -15,9 +15,9 @@ const ROSTER = [
   ['ต้นกล้า', 'm', 'mw1', 'walk', 3], ['ปลายฟ้า', 'f', 'mw1', 'walk', 5], ['นนท์ชัย', 'm', 'mw1', 'walk', 2], ['แบงค์', 'm', 'mw1', 'jog', 8], ['ออมจัง', 'f', 'mw1', 'jog', 5],
   ['ข้าวหอม', 'f', 'mw1', 'visit', 4], ['ธนากร', 'm', 'mw1', 'visit', 6], ['ชัยวัฒน์', 'm', 'mw1', 'drive', 7], ['วิภาวดี', 'f', 'mw1', 'drive', 5], ['ก้องภพ', 'm', 'mw1', 'listen', 3],
   ['พิมพ์ใจ', 'f', 'mw1', 'listen', 4], ['มายด์', 'f', 'mw2', 'walk', 6], ['ภูผา', 'm', 'mw3', 'walk', 4], ['จันทร์เจ้า', 'f', 'mw4', 'walk', 7], ['เต้ย', 'm', '@m', 'walk', 1],
-  ['น้ำหวาน', 'f', '@m', 'walk', 3], ['หลินเฟิง', 'm', 'v', 'walk', 6], ['ไป๋ซือเหยียน', 'f', 'v', 'fly', 16], ['เฉินซวงหลง', 'm', 'v', 'sit', 12], ['หลิวอวี้ซิน', 'f', 'v', 'visit', 8],
-  ['มู่ชิงซวง', 'f', 'c', 'walk', 9], ['เหลยอวิ๋นเทียน', 'm', 'c', 'fly', 18], ['ฟางซินอวี่', 'f', 'c', 'sit', 10], ['ฉินเยว่หยาง', 'm', '@c', 'walk', 4], ['ลั่วเสวี่ยอิง', 'f', '@c', 'walk', 11],
-  ['จางเทียนหยวน', 'm', '@c', 'walk', 7], ['ซ่งหลิงเอ๋อ', 'f', '@c', 'fly', 15], ['กู้ชางไห่', 'm', '@c', 'visit', 6], ['ใบเตย', 'f', '@b', 'walk', 2], ['กันต์', 'm', '@b', 'walk', 9]];
+  ['น้ำหวาน', 'f', '@m', 'walk', 3], ['หลินเฟิง', 'm', 'v', 'walk', 12], ['ไป๋ซือเหยียน', 'f', 'v', 'fly', 30], ['เฉินซวงหลง', 'm', 'v', 'sit', 42], ['หลิวอวี้ซิน', 'f', 'v', 'visit', 18],
+  ['มู่ชิงซวง', 'f', 'c', 'walk', 36], ['เหลยอวิ๋นเทียน', 'm', 'c', 'fly', 54], ['ฟางซินอวี่', 'f', 'c', 'sit', 27], ['ฉินเยว่หยาง', 'm', '@c', 'walk', 8], ['ลั่วเสวี่ยอิง', 'f', '@c', 'walk', 48],
+  ['จางเทียนหยวน', 'm', '@c', 'walk', 22], ['ซ่งหลิงเอ๋อ', 'f', '@c', 'fly', 33], ['กู้ชางไห่', 'm', '@c', 'visit', 15], ['ใบเตย', 'f', '@b', 'walk', 5], ['กันต์', 'm', '@b', 'walk', 59]];
 const ZK = Object.keys(GR), POOL = { '@m': ZK.filter(k => /^mw[1-4]$/.test(k)), '@b': ZK.filter(k => /^(bd_|nlb_|nlh_|k\d|ps_in|zrj_)/.test(k)), '@c': ZK.filter(k => !/^(mw|bd_|nlb_|nlh_|k\d|ps_in|zrj_)/.test(k) && GR[k].W * GR[k].H >= 20000) };
 const idOf = i => crypto.createHash('sha256').update('ipo-r247-bot-' + i).digest('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 28);
 const IDS = new Set(ROSTER.map((r, i) => idOf(i)));
@@ -54,6 +54,10 @@ function run(o) {
   const lg = (b, e, x) => { const ln = JSON.stringify({ t: new Date(srv()).toISOString(), who: b ? b.n : 'ระบบ', id: b ? b.i : -1, x: b ? b.x : undefined, y: b ? b.y : undefined, z: b ? b.g.z : undefined, e, x2: x }); try { fs.appendFileSync(LOG, ln + '\n') } catch (er) {} if (o.echo) console.log(ln) };
   const act = (b, c) => { b.q.push(c); while (b.q.length > 6 || b.q.join('.').length > 40) b.q.shift(); b.seq = (b.seq + 1) % ACT_M; b.qt = srv(); b.dirty = true };
   const aStr = b => b.st + b.q.join('.') + ':' + b.seq.toString(36);
+  const STT = MAP.st || []; const card = b => { const r = STT[Math.max(0, Math.min(STT.length - 1, b.lv))] || ['', 100, 10, 5, 30]; const mh = Math.round(r[1] * 1.2), at = Math.round(r[2] * 1.25); return { n: b.n, st: b.lv, hp: mh, mh, at, df: Math.max(5, Math.round(at * .35)), pw: Math.round(r[4] * 1.3), eq: '', ti: '', ch: b.lv >= 40 ? 'ฉายา' + (b.sx === 'f' ? 'เซียนหญิงผู้ข้ามทัณฑ์' : 'ผู้ข้ามทัณฑ์สายฟ้า') : '', t: SV } };
+  const realm = lv => String((STT[lv] || [''])[0]).split(' ')[0];
+  const grow = b => { const now = Date.now(); if (b.trib && b.trib.length && now >= b.trib[0]) { b.trib.shift(); act(b, 'trstrike'); if (!b.trib.length) lg(b, 'ผ่านทัณฑ์สายฟ้าสำเร็จ') } if (b.g.k.startsWith('mw') || now < (b.upT || 0)) return; if (!b.upT) { b.upT = now + R(15, 35) * 60000; return } b.upT = now + R(15, 35) * 60000; if (b.lv >= STT.length - 1) return;
+    const old = realm(b.lv); b.lv++; b.cardDirty = true; b.dirty = true; b.onlDirty = true; lg(b, 'ทะลวงขั้นเป็น ' + (STT[b.lv] || [''])[0]); if (realm(b.lv) !== old) { act(b, 'trcloud'); b.trib = [now + 8000, now + 11000, now + 14000]; lg(b, 'เมฆทัณฑ์สายฟ้าก่อตัว รับทัณฑ์ข้ามขั้นใหญ่') } };
   const pres = b => ({ n: b.n, x: b.x, y: b.y, t: SV, z: b.g.z, a: aStr(b), q: b.qt || 0, lv: b.lv, pv: 0 });
   const go = (b, p, ms) => { b.path = p && p.length > 1 ? p : null; b.pi = 0; b.sp = ms || 550; b.nx = Date.now() };
   const place = (b, x, y) => { b.x = x; b.y = y; b.dirty = true };
@@ -76,31 +80,31 @@ function run(o) {
   const busyOn = {};
   // ---------- ผู้มาเยือน: เดินเข้าไปหาผู้เล่นจริง ยืนใกล้ แล้วเดินจากไป ----------
   const visit = b => { const now = Date.now();
-    if (b.mode === 'start' || b.mode === 'vpick') { const C = REAL.filter(p => gridOf(p) && (busyOn[p.u] | 0) < 2); if (!C.length) { b.mode = 'vwander'; b.until = now + R(20000, 40000); go(b, far(b.g, b.x, b.y, 15, 50), 600); return }
+    if (b.mode === 'start' || b.mode === 'vpick') { const C = REAL.filter(p => gridOf(p) && (busyOn[p.u] | 0) < 2); if (!C.length) { b.mode = 'vwander'; b.until = now + R(20000, 40000); go(b, far(b.g, b.x, b.y, 15, 50), 250); return }
       C.sort((p, q) => (b.seen && b.seen[p.u] || 0) - (b.seen && b.seen[q.u] || 0)); const p = C[0], g = gridOf(p); b.tg = p.u; busyOn[p.u] = (busyOn[p.u] | 0) + 1; (b.seen = b.seen || {})[p.u] = now;
       let path = g === b.g ? toward(g, b.x, b.y, p.x, p.y, 160) : null;
       if (!path) { const t = snap(g, p.x, p.y); const r = t && far(g, t[0], t[1], 40, 48); if (!r) { b.k.nopath++; ST.noPath++; lg(b, 'หาทางไปหาผู้เล่น ' + p.n + ' ไม่ได้ ที่ ' + p.x + ',' + p.y + ' (' + p.z + ') อาจเป็นจุดที่เดินเข้าไม่ถึง'); busyOn[p.u]--; b.mode = 'vwander'; b.until = now + 20000; return }
         path = r.reverse(); b.g = g; place(b, path[0][0], path[0][1]); b.k.tp++; lg(b, 'ปรากฏตัวห่างผู้เล่น ' + p.n + ' ราว 45 ก้าว แล้วเดินเข้าไปหา') }
       else lg(b, 'เดินไปหาผู้เล่น ' + p.n + ' ระยะ ' + path.length + ' ก้าว');
-      go(b, path.slice(0, Math.max(1, path.length - 2)), 520); b.mode = 'vgo'; b.until = now + 180000; return }
+      go(b, path.slice(0, Math.max(1, path.length - 2)), 230); b.mode = 'vgo'; b.until = now + 180000; return }
     const p = REAL.find(q => q.u === b.tg);
     if (b.mode === 'vgo') { if (!p || now > b.until) { if (p) lg(b, 'ตามผู้เล่น ' + p.n + ' ไม่ทันใน 3 นาที เลิกตาม'); return leave(b) }
       const d = Math.abs(p.x - b.x) + Math.abs(p.y - b.y); if (d <= 3) { b.mode = 'vstay'; b.until = now + R(40000, 80000); b.path = null; b.k.visit++; lg(b, 'มาถึงข้างผู้เล่น ' + p.n + ' ระยะ ' + d + ' ก้าว ยืนอยู่ด้วยสักพัก'); return }
-      if (!b.path || (b.path && Math.abs(b.path[b.path.length - 1][0] - p.x) + Math.abs(b.path[b.path.length - 1][1] - p.y) > 5)) { const np = toward(b.g, b.x, b.y, p.x, p.y, 200); if (np) go(b, np.slice(0, Math.max(1, np.length - 2)), 520); else { lg(b, 'ผู้เล่น ' + p.n + ' ไปอยู่ที่เดินไปไม่ถึง'); return leave(b) } } return }
+      if (!b.path || (b.path && Math.abs(b.path[b.path.length - 1][0] - p.x) + Math.abs(b.path[b.path.length - 1][1] - p.y) > 5)) { const np = toward(b.g, b.x, b.y, p.x, p.y, 200); if (np) go(b, np.slice(0, Math.max(1, np.length - 2)), 230); else { lg(b, 'ผู้เล่น ' + p.n + ' ไปอยู่ที่เดินไปไม่ถึง'); return leave(b) } } return }
     if (b.mode === 'vstay') { if (!p) { lg(b, 'ผู้เล่นที่มาหาออฟไลน์หรือไปโลกอื่นแล้ว'); return leave(b) } const d = Math.abs(p.x - b.x) + Math.abs(p.y - b.y);
       if (d > 6) { if (gridOf(p) !== b.g) return leave(b); b.mode = 'vgo'; b.until = now + 120000; b.path = null; lg(b, 'ผู้เล่น ' + p.n + ' เดินไป ตามไปด้วย'); return }
       if (now > b.until) { lg(b, 'บอกลาผู้เล่น ' + p.n + ' แล้วเดินจากไป'); return leave(b) }
-      if (!b.path && Math.random() < .05) { const s = far(b.g, b.x, b.y, 1, 2); if (s && Math.abs(s[s.length - 1][0] - p.x) + Math.abs(s[s.length - 1][1] - p.y) >= 1) go(b, s, 700) } return }
+      if (!b.path && Math.random() < .05) { const s = far(b.g, b.x, b.y, 1, 2); if (s && Math.abs(s[s.length - 1][0] - p.x) + Math.abs(s[s.length - 1][1] - p.y) >= 1) go(b, s, 300) } return }
     if (b.mode === 'vleave') { if (!b.path) { b.mode = 'vcool'; b.until = now + R(20000, 60000) } return }
-    if (b.mode === 'vcool' || b.mode === 'vwander') { if (now > b.until) b.mode = 'vpick'; else if (!b.path && Math.random() < .03) go(b, far(b.g, b.x, b.y, 8, 30), 600) } };
-  const leave = b => { if (b.tg && busyOn[b.tg]) busyOn[b.tg]--; b.tg = null; b.mode = 'vleave'; const p = far(b.g, b.x, b.y, 55, 80); if (!p) { b.k.nopath++; lg(b, 'หาทางเดินออกไปไกลไม่ได้ อาจติดอยู่ในพื้นที่แคบ'); b.mode = 'vcool'; b.until = Date.now() + 30000; return } go(b, p, 520) };
+    if (b.mode === 'vcool' || b.mode === 'vwander') { if (now > b.until) b.mode = 'vpick'; else if (!b.path && Math.random() < .03) go(b, far(b.g, b.x, b.y, 8, 30), 250) } };
+  const leave = b => { if (b.tg && busyOn[b.tg]) busyOn[b.tg]--; b.tg = null; b.mode = 'vleave'; const p = far(b.g, b.x, b.y, 55, 80); if (!p) { b.k.nopath++; lg(b, 'หาทางเดินออกไปไกลไม่ได้ อาจติดอยู่ในพื้นที่แคบ'); b.mode = 'vcool'; b.until = Date.now() + 30000; return } go(b, p, 230) };
   // ---------- คนเดินเล่น นักวิ่ง ผู้เหาะ ผู้นั่งสมาธิ ----------
   const wander = b => { const now = Date.now(); if (b.pool && now > b.moveT && !b.path) { const k = pick(b.pool.filter(z => z !== b.g.k)) || b.g.k, g = GR[k], s = snap(g, ...g.spawn); if (s) { const p = far(g, s[0], s[1], 5, 40), q = p ? p[p.length - 1] : s; b.g = g; place(b, q[0], q[1]); lg(b, 'เดินทางไป ' + (g.n || k)) } b.moveT = now + (b.pool === POOL['@b'] ? R(3, 8) : R(6, 15)) * 60000; b.until = 0 } if (b.path || now < b.until) return;
-    if (b.role === 'sit') { if (b.st === 'M') { b.st = 'G'; b.dirty = true; lg(b, 'ลุกจากสมาธิ เดินยืดเส้นยืดสาย'); go(b, far(b.g, b.x, b.y, 10, 40), 650); b.until = 0; return } if (Math.random() < .5) { b.st = 'M'; b.dirty = true; b.until = now + R(120000, 300000); lg(b, 'นั่งสมาธิดูดซับลมปราณ'); return } }
+    if (b.role === 'sit') { if (b.st === 'M') { b.st = 'G'; b.dirty = true; lg(b, 'ลุกจากสมาธิ เดินยืดเส้นยืดสาย'); go(b, far(b.g, b.x, b.y, 10, 40), 250); b.until = 0; return } if (Math.random() < .5) { b.st = 'M'; b.dirty = true; b.until = now + R(120000, 300000); lg(b, 'นั่งสมาธิดูดซับลมปราณ'); return } }
     if (b.role === 'fly') { if (b.st === 'F' && Math.random() < .25) { b.st = 'G'; b.dirty = true; b.until = now + R(20000, 45000); lg(b, 'ร่อนลงพักบนพื้น'); return } if (b.st === 'G') { b.st = 'F'; b.dirty = true; lg(b, 'เหาะขึ้นฟ้า') } }
-    const [a, c, ms] = b.role === 'jog' ? [60, 160, 300] : b.role === 'fly' ? [40, 120, 300] : [15, 90, R(500, 700)];
+    const [a, c, ms] = b.role === 'jog' ? [60, 160, 170] : b.role === 'fly' ? [40, 160, 120] : [15, 90, R(220, 280)];
     const p = far(b.g, b.x, b.y, a, c); if (!p) { b.k.nopath++; ST.noPath++; lg(b, 'หาที่เดินต่อไม่ได้ อาจติดอยู่ในพื้นที่แคบ'); const s = snap(b.g, ...b.g.spawn); if (s) place(b, s[0], s[1]); b.until = now + 10000; return }
-    go(b, p, ms); b.until = now + (b.role === 'fly' ? R(3000, 15000) : R(5000, 30000)) };
+    go(b, p, ms); b.until = now + (b.role === 'fly' ? R(2000, 8000) : R(2000, 10000)) };
   // ---------- คนขับรถ (รถเก๋งเล็กจอดในลานร้านเช่ารถ) และคนยืนฟังที่ยืนรอใกล้รถ ----------
   const CAR = {}; const DXF = [0, 1, 1, 1, 0, -1, -1, -1], DYF = [-1, -1, 0, 1, 1, 1, 0, -1];
   const carRec = (b, s) => { const c = CAR[b.id], e = Math.floor((srv() + 86400000) / 1000); const h = 0, back = [4, 0, 2, 6][0], w = s === 2 ? '' : ('' + back + h).repeat(2);
@@ -108,36 +112,37 @@ function run(o) {
   const setCar = (b, s, x, y) => { const c = CAR[b.id]; if (x !== undefined) { c.x = x; c.y = y } c.s = s; c.dirty = true };
   const drive = b => { const now = Date.now(), c = CAR[b.id]; if (!c) return; if (now < b.until) return;
     switch (b.mode) {
-      case 'start': case 'dwalk': if (b.mode === 'start') { b.mode = 'dwalk'; go(b, far(b.g, b.x, b.y, 20, 60), 600); b.until = now + R(20000, 60000); return } if (b.path) return;
-        { const p = toward(b.g, b.x, b.y, c.x - 2, c.y, 600); if (!p) { b.k.nopath++; lg(b, 'เดินกลับไปที่รถไม่ได้'); place(b, c.x - 2, c.y); } else { go(b, p, 560); lg(b, 'เดินกลับไปที่รถในลานร้านเช่ารถ') } b.mode = 'dtocar'; return }
+      case 'start': case 'dwalk': if (b.mode === 'start') { b.mode = 'dwalk'; go(b, far(b.g, b.x, b.y, 20, 60), 250); b.until = now + R(20000, 60000); return } if (b.path) return;
+        { const p = toward(b.g, b.x, b.y, c.x - 2, c.y, 250); if (!p) { b.k.nopath++; lg(b, 'เดินกลับไปที่รถไม่ได้'); place(b, c.x - 2, c.y); } else { go(b, p, 240); lg(b, 'เดินกลับไปที่รถในลานร้านเช่ารถ') } b.mode = 'dtocar'; return }
       case 'dtocar': if (b.path) return; act(b, 'mwrcdo'); lg(b, 'เปิดประตูรถ ขึ้นนั่ง'); b.mode = 'din'; b.until = now + 1200; return;
       case 'din': place(b, c.x, c.y); act(b, 'mwrcdc'); setCar(b, 1); b.mode = 'dstart'; b.until = now + R(1500, 4000); lg(b, 'ปิดประตูรถ'); return;
       case 'dstart': act(b, 'mwrcs0'); b.mode = 'dgo'; b.until = now + 2500; lg(b, 'สตาร์ทเครื่องรถ'); return;
       case 'dgo': { const p = far(b.g, c.x, c.y, 150, 320, true); if (!p) { b.k.nopath++; lg(b, 'หาเส้นทางถนนออกจากลานไม่ได้'); b.mode = 'dstop'; return } b.route = p; b.ri = 0; b.back = false; setCar(b, 2); b.mode = 'ddrive'; b.k.drive++; b.eT = 0; lg(b, 'ออกรถ ขับไปตามถนน ' + p.length + ' ช่อง'); return }
-      case 'ddrive': { const sp = 2 + (b.ri > 6 && b.ri < b.route.length - 8 ? 1 : 0); b.ri = Math.min(b.route.length - 1, b.ri + sp); const q = b.route[b.ri]; place(b, q[0], q[1]);
+      case 'ddrive': { const sp = 3 + (b.ri > 6 && b.ri < b.route.length - 8 ? 2 : 0); b.ri = Math.min(b.route.length - 1, b.ri + sp); const q = b.route[b.ri]; place(b, q[0], q[1]);
         if (now - b.eT >= 900) { b.eT = now; act(b, 'cr0' + (b.ri < 4 || b.ri > b.route.length - 6 ? 2 : R(4, 6))) }
         b.until = now + 300; if (b.ri >= b.route.length - 1) { if (!b.back) { const r = toward2(b.g, q[0], q[1], c.x, c.y); if (!r) { lg(b, 'หาทางขับกลับลานไม่ได้ จอดตรงนี้แทน'); setCar(b, 1, q[0], q[1]); b.mode = 'dstop'; return } b.route = r; b.ri = 0; b.back = true; lg(b, 'กลับรถ ขับกลับไปจอดที่ลาน'); return } setCar(b, 1); b.mode = 'dstop'; b.until = now + 1500; lg(b, 'จอดรถเข้าช่องจอด') } return }
       case 'dstop': act(b, 'mwrcp0'); act(b, 'crx'); setCar(b, 0); b.mode = 'dout'; b.until = now + R(2000, 5000); lg(b, 'ดับเครื่องรถ'); return;
       case 'dout': { act(b, 'mwrcdo'); const s = snap(b.g, c.x - 2, c.y) || snap(b.g, c.x + 3, c.y); if (s) place(b, s[0], s[1]); b.mode = 'dclose'; b.until = now + 1100; lg(b, 'เปิดประตูลงจากรถ'); return }
-      case 'dclose': act(b, 'mwrcdc'); lg(b, 'ปิดประตูรถ แล้วเดินไปที่อื่น'); b.mode = 'dwalk'; go(b, far(b.g, b.x, b.y, 40, 120), 600); b.until = now + R(60000, 150000); return } };
+      case 'dclose': act(b, 'mwrcdc'); lg(b, 'ปิดประตูรถ แล้วเดินไปที่อื่น'); b.mode = 'dwalk'; go(b, far(b.g, b.x, b.y, 40, 120), 250); b.until = now + R(60000, 150000); return } };
   const toward2 = (g, x, y, tx, ty) => { const ti = idx(g, tx, ty); const r = bfs(g, x, y, true, c => c === ti, 2000); return r && r.end >= 0 ? chain(g, r.end) : null };
   const listen = b => { const now = Date.now(); const d = B.find(q => q.role === 'drive' && q.pair === b.i); if (!d || !CAR[d.id]) return wander(b); const c = CAR[d.id];
     const want = d.mode === 'dtocar' || d.mode === 'din' || d.mode === 'dstart' || d.mode === 'dgo' || (d.mode === 'ddrive' && d.back) || d.mode === 'dstop' || d.mode === 'dout' || d.mode === 'dclose';
-    if (want) { if (b.mode !== 'lnear') { const p = toward(b.g, b.x, b.y, c.x - 4, c.y + 1, 600); if (p) { go(b, p, 560); lg(b, 'เดินไปยืนรอใกล้รถของ ' + d.n + ' ฟังเสียงรถ') } b.mode = 'lnear' } return }
+    if (want) { if (b.mode !== 'lnear') { const p = toward(b.g, b.x, b.y, c.x - 4, c.y + 1, 250); if (p) { go(b, p, 240); lg(b, 'เดินไปยืนรอใกล้รถของ ' + d.n + ' ฟังเสียงรถ') } b.mode = 'lnear' } return }
     if (b.mode === 'lnear') { b.mode = 'lstay'; b.until = now + R(20000, 45000); lg(b, 'ยืนคุยกับ ' + d.n + ' ข้างรถสักพัก'); return }
     if (b.mode === 'lstay' && now < b.until) return; if (b.mode === 'lstay') { b.mode = 'walk'; lg(b, 'แยกย้ายเดินไปที่อื่น') } wander(b) };
   // ---------- รอบการทำงานหลัก ----------
   const stepAll = () => { const now = Date.now(); for (const b of B) { try {
-    if (b.role === 'visit') visit(b); else if (b.role === 'drive') drive(b); else if (b.role === 'listen') listen(b); else wander(b);
-    if (b.path && now >= b.nx) { b.pi++; const q = b.path[b.pi]; if (q) { place(b, q[0], q[1]); b.k.step++ } if (!q || b.pi >= b.path.length - 1) b.path = null; b.nx = now + (b.st === 'F' ? Math.min(b.sp, 320) : b.sp) }
+    grow(b); if (b.role === 'visit') visit(b); else if (b.role === 'drive') drive(b); else if (b.role === 'listen') listen(b); else wander(b);
+    let mv = 0; while (b.path && now >= b.nx && mv++ < 3) { b.pi++; const q = b.path[b.pi]; if (q) { place(b, q[0], q[1]); b.k.step++ } if (!q || b.pi >= b.path.length - 1) b.path = null; b.nx = Math.max(b.nx + (b.st === 'F' ? 120 : b.sp), now - 400) }
   } catch (e) { ST.lastErr = String(e && e.stack || e).slice(0, 200); lg(b, 'ตัวควบคุมผิดพลาด ' + ST.lastErr) } } };
   let onlT = 0, sumT = 0;
   const flush = async (force) => { const now = Date.now(), up = {};
-    for (const b of B) { const c = cellOf(b.x, b.y); if (!(force || b.dirty || now - b.wT > 20000)) continue; if (b.cell && b.cell !== c) up['presence/' + b.cell + '/' + b.id] = null; up['presence/' + c + '/' + b.id] = pres(b); b.cell = c; b.wT = now; b.dirty = false }
-    if (force || now - onlT > 50000) { onlT = now; for (const b of B) up['online/' + b.id] = { n: b.n, t: SV, tm: b.sx === 'f' ? '~f' : '', lv: b.lv } }
+    for (const b of B) { const c = cellOf(b.x, b.y); if (!(force || b.dirty || now - b.wT > 20000) || (!force && now - b.wT < 240)) continue; if (b.cell && b.cell !== c) up['presence/' + b.cell + '/' + b.id] = null; up['presence/' + c + '/' + b.id] = pres(b); b.cell = c; b.wT = now; b.dirty = false }
+    if (force || now - onlT > 50000 || B.some(b => b.onlDirty)) { onlT = now; for (const b of B) { up['online/' + b.id] = { n: b.n, t: SV, tm: b.sx === 'f' ? '~f' : '', lv: b.lv }; b.onlDirty = false } }
+    for (const b of B) if (force || b.cardDirty || now - (b.cT || 0) > 600000) { up['pcard/' + b.id] = card(b); b.cardDirty = false; b.cT = now }
     for (const b of B) { const c = CAR[b.id]; if (c && (c.dirty || now - (c.wT || 0) > 240000 || force)) { up['mapchat/mwcar/' + b.id] = carRec(b, c.s); c.dirty = false; c.wT = now } }
     if (!Object.keys(up).length) return; try { await db.patch('', up); ST.patch++ } catch (e) { ST.patchErr++; ST.lastErr = String(e && e.message || e).slice(0, 120); if (ST.patchErr % 20 === 1) lg(null, 'เขียนฐานข้อมูลไม่สำเร็จ ' + ST.lastErr); for (const b of B) b.dirty = true } };
-  const clear = async () => { const up = {}; for (const b of B) { if (b.cell) up['presence/' + b.cell + '/' + b.id] = null; up['online/' + b.id] = null; up['mapchat/mwcar/' + b.id] = null } try { await db.patch('', up); lg(null, 'ลบข้อมูลผู้เล่นจำลองออกจากฐานข้อมูลแล้ว') } catch (e) { lg(null, 'ลบข้อมูลตอนจบไม่สำเร็จ ' + String(e && e.message || e).slice(0, 100)) } };
+  const clear = async () => { const up = {}; for (const b of B) { if (b.cell) up['presence/' + b.cell + '/' + b.id] = null; up['online/' + b.id] = null; up['pcard/' + b.id] = null; up['mapchat/mwcar/' + b.id] = null } try { await db.patch('', up); lg(null, 'ลบข้อมูลผู้เล่นจำลองออกจากฐานข้อมูลแล้ว') } catch (e) { lg(null, 'ลบข้อมูลตอนจบไม่สำเร็จ ' + String(e && e.message || e).slice(0, 100)) } };
   const summary = () => { const L = ['# บันทึกผู้เล่นออนไลน์จำลอง ' + new Date(T0 + off).toISOString(), '', 'เวลารัน ' + Math.round((Date.now() - T0) / 60000) + ' นาที เขียนฐานข้อมูล ' + ST.patch + ' ครั้ง ผิดพลาด ' + ST.patchErr + ' อ่านรายชื่อ ' + ST.scan + ' ครั้ง ผิดพลาด ' + ST.scanErr + ' ผู้เล่นจริงพร้อมกันสูงสุด ' + ST.realMax + ' คน', '', '| ชื่อ | เพศ | โลก | หน้าที่ | ก้าว | เยี่ยมผู้เล่น | ขับรถ | หาทางไม่ได้ |', '|---|---|---|---|---|---|---|---|'];
     for (const b of B) L.push('| ' + [b.n, b.sx === 'f' ? 'หญิง' : 'ชาย', b.g.z, b.role, b.k.step, b.k.visit, b.k.drive, b.k.nopath].join(' | ') + ' |');
     L.push('', 'ความผิดปกติในข้อมูลผู้เล่นจริงที่พบ: ' + (Object.keys(ST.anom).map(k => k + ' ' + ST.anom[k]).join(', ') || 'ไม่พบ'), 'ข้อผิดพลาดล่าสุด: ' + (ST.lastErr || 'ไม่มี'));
@@ -150,7 +155,7 @@ function run(o) {
     const D = B.filter(b => b.role === 'drive'), Ls = B.filter(b => b.role === 'listen'); D.forEach((d, j) => { const bay = (MAP.g.mw1.bays || [])[9 - j]; if (bay) CAR[d.id] = { x: bay[0], y: bay[1], s: 0, dirty: true }; if (Ls[j]) d.pair = Ls[j].i });
     lg(null, 'เริ่มรอบ ' + B.length + ' คน นาน ' + MIN + ' นาที'); await scan(); await flush(true);
     const onStop = () => { stop = true }; try { process.on('SIGINT', onStop); process.on('SIGTERM', onStop) } catch (e) {}
-    while (!stop && Date.now() < END && !(o.stopFn && o.stopFn())) { stepAll(); await flush(false); if (Date.now() - scanT > 5000) scan(); if (Date.now() - sumT > 300000) { sumT = Date.now(); summary() } await new Promise(r => setTimeout(r, 300)) }
+    while (!stop && Date.now() < END && !(o.stopFn && o.stopFn())) { stepAll(); await flush(false); if (Date.now() - scanT > 5000) scan(); if (Date.now() - sumT > 300000) { sumT = Date.now(); summary() } await new Promise(r => setTimeout(r, 120)) }
     await clear(); const s = summary(); try { process.off('SIGINT', onStop); process.off('SIGTERM', onStop) } catch (e) {} return { ST, B, s };
   })();
 }

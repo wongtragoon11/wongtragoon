@@ -1,0 +1,70 @@
+# ผู้ทดสอบ 4 คนเล่นเกมจริงหลายชั่วโมงบนเซิร์ฟเวอร์ GitHub (รอบ 247 ผู้บงการสั่ง 19 ธ.ค. 2569) ไม่ใช่ส่วนของตัวเกม ไม่เขียนฐานข้อมูลจริง
+# เปิดเกมรุ่นล่าสุดจากสาขา main กับฐานข้อมูลจำลอง กดทุกปุ่ม ฟังทุกเสียง ใช้ไอเทมทุกชิ้น เดินทุกที่ แตะปุ่มโทรศัพท์ทุกปุ่ม แล้วส่งรายงานลง docs/reports/bots/ ในสาขา bots
+# เริ่มเมื่อแก้ไฟล์ .github/audit-now ในสาขา bots หรือกดรันเองที่แท็บ Actions
+name: ผู้ทดสอบเล่นเกมจริงหลายชั่วโมง
+on:
+  push:
+    branches: [bots]
+    paths: ['.github/audit-now']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            docs/reports/bots
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: เตรียมตัวเปิดเกม
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm i --no-save --silent playwright@1.63.0
+          sudo mkdir -p /opt/npm-tools && sudo ln -sfn /tmp/pw/node_modules /opt/npm-tools/node_modules
+          /usr/bin/google-chrome --version
+      - name: เล่นเกมราว 5 ชั่วโมง
+        run: |
+          node tools/tests-r209/r247/audit247.js game/index.html 290 > audit.out 2>&1 || true
+          node tools/tests-r209/r247/t_listen247.js game/index.html > listen.out 2>&1 || true
+          node tools/tests-r209/r247/report247.js report.md || true
+          tail -n 3 audit.out listen.out || true
+      - name: เก็บบันทึกทั้งหมด 30 วัน
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ github.run_id }}
+          path: |
+            /tmp/audit247/
+            /tmp/listen247.json
+            report.md
+            audit.out
+            listen.out
+          retention-days: 30
+          if-no-files-found: warn
+      - name: ส่งรายงานขึ้นสาขา bots
+        if: always()
+        run: |
+          [ -f report.md ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs/reports/bots
+          f="docs/reports/bots/audit-$(date -u +%Y%m%d-%H%M).md"
+          { echo "# รายงานผู้ทดสอบเล่นเกมจริง $(date -u +%F)"; echo; cat report.md; } > "$f"
+          git add "$f"
+          git commit -m "รายงานผู้ทดสอบเล่นเกมจริง $(date -u +%F)" || exit 0
+          git pull --rebase origin bots || true
+          git push origin HEAD:bots || true
