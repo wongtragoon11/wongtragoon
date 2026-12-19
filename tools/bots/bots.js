@@ -171,7 +171,7 @@ function run(o) {
 const restDb = (url, secret) => { const u = p => url.replace(/\/+$/, '') + '/' + p + '.json?auth=' + encodeURIComponent(secret);
   const rq = async (m, p, v) => { const r = await fetch(u(p), { method: m, headers: { 'Content-Type': 'application/json' }, body: v === undefined ? undefined : JSON.stringify(v), signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error('เซิร์ฟเวอร์ตอบ ' + r.status); return r.json() };
   return { get: p => rq('GET', p), put: (p, v) => rq('PUT', p, v), patch: (p, v) => rq('PATCH', p, v) } };
-module.exports = { run, ROSTER, idOf, GR, bfs, far, toward, cellOf };
+module.exports = { run, ROSTER, idOf, GR, bfs, far, toward, cellOf, restDb };
 if (require.main === module) {
   const sec = process.env.FIREBASE_DB_SECRET; if (!sec) { console.error('ไม่มีค่า FIREBASE_DB_SECRET'); process.exit(2) }
   const url = process.env.DB_URL || 'https://wongtragoon-6123-default-rtdb.firebaseio.com';

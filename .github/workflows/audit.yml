@@ -1,4 +1,4 @@
-# ผู้ทดสอบ 4 คนเล่นเกมจริงหลายชั่วโมงบนเซิร์ฟเวอร์ GitHub (รอบ 247 ผู้บงการสั่ง 19 ธ.ค. 2569) ไม่ใช่ส่วนของตัวเกม ไม่เขียนฐานข้อมูลจริง
+# ผู้ทดสอบ 4 กลุ่ม กลุ่มละ 4 คน (16 คน) เล่นเกมจริงหลายชั่วโมง และออนไลน์ในเว็บจริงให้ทุกคนเห็นผ่าน tools/bots/mirror.jsบนเซิร์ฟเวอร์ GitHub (รอบ 247 ผู้บงการสั่ง 19 ธ.ค. 2569) ไม่ใช่ส่วนของตัวเกม ไม่เขียนฐานข้อมูลจริง
 # เปิดเกมรุ่นล่าสุดจากสาขา main กับฐานข้อมูลจำลอง กดทุกปุ่ม ฟังทุกเสียง ใช้ไอเทมทุกชิ้น เดินทุกที่ แตะปุ่มโทรศัพท์ทุกปุ่ม แล้วส่งรายงานลง docs/reports/bots/ ในสาขา bots
 # เริ่มเมื่อแก้ไฟล์ .github/audit-now ในสาขา bots หรือกดรันเองที่แท็บ Actions
 name: ผู้ทดสอบเล่นเกมจริงหลายชั่วโมง
@@ -16,6 +16,10 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +40,11 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm i --no-save --silent playwright@1.63.0
           sudo mkdir -p /opt/npm-tools && sudo ln -sfn /tmp/pw/node_modules /opt/npm-tools/node_modules
           /usr/bin/google-chrome --version
-      - name: เล่นเกมราว 5 ชั่วโมง
+      - name: เล่นเกมราว 5 ชั่วโมง (ผู้ทดสอบออนไลน์ในเว็บจริงด้วย)
+        env:
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
+          MIRROR: '1'
+          GROUP: ${{ matrix.group }}
         run: |
           node tools/tests-r209/r247/audit247.js game/index.html 240 > audit.out 2>&1 || true
           node tools/tests-r209/r247/t_listen247.js game/index.html > listen.out 2>&1 || true
@@ -46,7 +54,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: audit-${{ github.run_id }}
+          name: audit-${{ github.run_id }}-g${{ matrix.group }}
           path: |
             /tmp/audit247/
             /tmp/listen247.json
@@ -62,9 +70,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p docs/reports/bots
-          f="docs/reports/bots/audit-$(date -u +%Y%m%d-%H%M).md"
-          { echo "# รายงานผู้ทดสอบเล่นเกมจริง $(date -u +%F)"; echo; cat report.md; } > "$f"
+          f="docs/reports/bots/audit-$(date -u +%Y%m%d-%H%M)-g${{ matrix.group }}.md"
+          { echo "# รายงานผู้ทดสอบเล่นเกมจริง กลุ่ม ${{ matrix.group }} $(date -u +%F)"; echo; cat report.md; } > "$f"
           git add "$f"
           git commit -m "รายงานผู้ทดสอบเล่นเกมจริง $(date -u +%F)" || exit 0
-          git pull --rebase origin bots || true
-          git push origin HEAD:bots || true
+          for i in 1 2 3; do git pull --rebase origin bots && git push origin HEAD:bots && break; sleep $((RANDOM % 20 + 5)); done || true
