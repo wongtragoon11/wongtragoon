@@ -16,7 +16,7 @@ function start(hub, db, o) {
       for (const c of Object.keys(P)) for (const u of Object.keys(P[c] || {})) { const v = P[c][u]; if (!v || typeof v.x !== 'number') continue; seen[u] = 1; const m = nm(u, v.n);
         if (!PUB.has(String(v.z || ''))) { if (m.cell) { up['presence/' + m.cell + '/' + m.id] = null; m.cell = '' } continue }
         if (o.quiet && o.quiet()) v.a = '';
-        const cl = cellOf(v.x, v.y); if (m.cell && m.cell !== cl) up['presence/' + m.cell + '/' + m.id] = null; m.cell = cl; up['presence/' + cl + '/' + m.id] = Object.assign({}, v, { n: m.n, t: SV }) }
+        const cl = cellOf(v.x, v.y), sig = cl + '|' + v.x + '|' + v.y + '|' + (v.a || '') + '|' + (v.lv || 0) + '|' + (v.z || ''); if (sig === m.sig && Date.now() - (m.wt || 0) < 20000) continue; /* ส่งเฉพาะตอนเปลี่ยน หรือทุก 20 วินาที ประหยัดโควตาข้อมูล */ m.sig = sig; m.wt = Date.now(); if (m.cell && m.cell !== cl) up['presence/' + m.cell + '/' + m.id] = null; m.cell = cl; up['presence/' + cl + '/' + m.id] = Object.assign({}, v, { n: m.n, t: SV }) }
       if (k++ % 60 === 0) for (const u of Object.keys(M)) { const m = M[u]; const on = J(hub.getAt('online/' + u)), pc = J(hub.getAt('pcard/' + u)), car = J(hub.getAt('mapchat/mwcar/' + u));
         up['online/' + m.id] = on && seen[u] ? Object.assign({}, on, { n: m.n, t: SV }) : null; up['pcard/' + m.id] = pc ? Object.assign({}, pc, { n: m.n, t: SV }) : null; up['mapchat/mwcar/' + m.id] = car ? Object.assign({}, car, { n: m.n, t: SV }) : null;
         if (!seen[u] && m.cell) { up['presence/' + m.cell + '/' + m.id] = null; m.cell = '' } }
