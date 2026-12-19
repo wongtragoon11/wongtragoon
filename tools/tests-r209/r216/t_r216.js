@@ -52,7 +52,7 @@ const L = require('../r210/lib210');
   await sleep(1200); if (k2) k2.bad = await A.ev("window.__MW.run('all').map(r=>r.id)");
   T('11 น้ำในร่างกายเหลือศูนย์ตอนยืนบนถนน: หมดสติแล้วฟื้นที่ขอบทาง พ้นผิวถนน น้ำกลับมาระดับกลาง', !!road && k2.thi === 500 && k2.on === false && k2.d >= 1 && k2.d <= 20 && /^เจ้าขาดน้ำจนหมดสติ ล้มลงกับพื้น ครู่หนึ่งก็ฟื้นขึ้นมาที่ขอบทาง พ้นจากผิวถนน/.test(k2.say) && k2.bad.length === 0, { road, k2 });
   const k3 = await A.ev(`(()=>{const s=${ST},l=${LF},d=l.dayNo();s.set('fit',900);s.set('fitD',d-30);const a=l.fitNow();s.set('fit',600);const b=l.fitNow();s.set('fitD',d);return {a,b,keep:l.FITKEEP}})()`);
-  T('12 สมรรถภาพถึงระดับนักกีฬา (85) แล้วไม่ลดลงแม้ไม่ออกกำลังกาย 30 วัน ต่ำกว่านั้นยังลดตามเดิม', k3.a === 900 && k3.b < 600 && k3.b >= 200 && k3.keep === 850, k3);
+  T('12 สมรรถภาพไม่ลดลงแม้ไม่ออกกำลังกาย 30 วัน ทั้งระดับนักกีฬาและต่ำกว่า (รอบ 245 ผู้บงการสั่งให้กำลังกายไม่ลดอีก เดิมต่ำกว่า 85 ลดตามเวลา)', k3.a === 900 && k3.b === 600 && k3.keep === 850, k3);
   // เดินอัตโนมัติรอรถผ่าน (แก้ 11 ธ.ค. 2569): ให้ระบบจราจรบอกว่าช่องข้างหน้ามีรถวิ่งผ่านตามเวลาที่กำหนด (รถจำลองของชุดทดสอบเท่านั้น) แล้วดูว่าตัวเดินของเกมรอและเดินต่อเอง
   const stub = ms => B.ev(`(()=>{const T=window.__MW.sys.traffic;if(!window.__occ0)window.__occ0=T.occ;const u=Date.now()+${ms};T.occ=(x,y)=>Date.now()<u?{v:5,pm:0,why:'',P:{th:'รถทดสอบ'}}:window.__occ0(x,y);return 1})()`);
   const unstub = () => B.ev("(()=>{const T=window.__MW.sys.traffic;if(window.__occ0){T.occ=window.__occ0;window.__occ0=null}return 1})()");
