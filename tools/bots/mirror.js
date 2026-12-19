@@ -1,5 +1,5 @@
 // รอบ 247 (ผู้บงการสั่ง 19 ธ.ค. 2569 19:10 ให้คนที่ออนไลน์ตรวจสอบได้ทุกอย่าง): ส่งผู้ทดสอบที่เล่นเกมจริงบนเซิร์ฟเวอร์ GitHub (ฐานข้อมูลจำลอง) เข้าเว็บจริงให้ทุกคนเห็น
-// อ่านจากฐานข้อมูลจำลองทุก 0.6 วินาที แล้วเขียนเฉพาะช่องของตัวเองในฐานข้อมูลจริง presence online pcard mapchat/mwcar ด้วยชื่อแบบคนจริง ไม่เขียนเซฟ ตลาด หรือของใดๆ
+// อ่านจากฐานข้อมูลจำลองทุก 1 วินาที แล้วเขียนเฉพาะช่องของตัวเองในฐานข้อมูลจริง presence online pcard mapchat/mwcar ด้วยชื่อแบบคนจริง ไม่เขียนเซฟ ตลาด หรือของใดๆ
 // เข้าแผนที่ที่ไม่ใช่ที่สาธารณะ (บ้าน ห้องส่วนตัว โลกใบเล็ก) ไม่ส่งตำแหน่ง ตอนจบลบข้อมูลของตัวเองทั้งหมด
 'use strict';
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
@@ -16,11 +16,11 @@ function start(hub, db, o) {
         if (!PUB.has(String(v.z || ''))) { if (m.cell) { up['presence/' + m.cell + '/' + m.id] = null; m.cell = '' } continue }
         if (o.quiet && o.quiet()) v.a = '';
         const cl = cellOf(v.x, v.y); if (m.cell && m.cell !== cl) up['presence/' + m.cell + '/' + m.id] = null; m.cell = cl; up['presence/' + cl + '/' + m.id] = Object.assign({}, v, { n: m.n, t: SV }) }
-      if (k++ % 40 === 0) for (const u of Object.keys(M)) { const m = M[u]; const on = J(hub.getAt('online/' + u)), pc = J(hub.getAt('pcard/' + u)), car = J(hub.getAt('mapchat/mwcar/' + u));
+      if (k++ % 60 === 0) for (const u of Object.keys(M)) { const m = M[u]; const on = J(hub.getAt('online/' + u)), pc = J(hub.getAt('pcard/' + u)), car = J(hub.getAt('mapchat/mwcar/' + u));
         up['online/' + m.id] = on && seen[u] ? Object.assign({}, on, { n: m.n, t: SV }) : null; up['pcard/' + m.id] = pc ? Object.assign({}, pc, { n: m.n, t: SV }) : null; up['mapchat/mwcar/' + m.id] = car ? Object.assign({}, car, { n: m.n, t: SV }) : null;
         if (!seen[u] && m.cell) { up['presence/' + m.cell + '/' + m.id] = null; m.cell = '' } }
       if (Object.keys(up).length) { await db.patch('', up); ST.w++ } } catch (e) { ST.e++; ST.last = String(e && e.message || e).slice(0, 120) } finally { busy = false } };
-  const iv = setInterval(tick, 600);
+  const iv = setInterval(tick, 1000);
   return { ST, M, stop: async () => { stop = true; clearInterval(iv); const up = {}; for (const u of Object.keys(M)) { const m = M[u]; if (m.cell) up['presence/' + m.cell + '/' + m.id] = null; up['online/' + m.id] = null; up['pcard/' + m.id] = null; up['mapchat/mwcar/' + m.id] = null } try { if (Object.keys(up).length) await db.patch('', up) } catch (e) { ST.e++ } } };
 }
 module.exports = { start };

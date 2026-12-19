@@ -146,8 +146,8 @@ function run(o) {
   } catch (e) { ST.lastErr = String(e && e.stack || e).slice(0, 200); lg(b, 'ตัวควบคุมผิดพลาด ' + ST.lastErr) } } };
   let onlT = 0, sumT = 0;
   const flush = async (force) => { const now = Date.now(), up = {};
-    for (const b of B) { const c = cellOf(b.x, b.y); if (!(force || b.dirty || now - b.wT > 20000) || (!force && now - b.wT < 240)) continue; if (b.cell && b.cell !== c) up['presence/' + b.cell + '/' + b.id] = null; up['presence/' + c + '/' + b.id] = pres(b); b.cell = c; b.wT = now; b.dirty = false }
-    if (force || now - onlT > 50000 || B.some(b => b.onlDirty)) { onlT = now; for (const b of B) { up['online/' + b.id] = { n: b.n, t: SV, tm: b.sx === 'f' ? '~f' : '', lv: b.lv }; b.onlDirty = false } }
+    for (const b of B) { const c = cellOf(b.x, b.y); if (!(force || b.dirty || now - b.wT > 20000) || (!force && now - b.wT < 500)) continue; if (b.cell && b.cell !== c) up['presence/' + b.cell + '/' + b.id] = null; up['presence/' + c + '/' + b.id] = pres(b); b.cell = c; b.wT = now; b.dirty = false }
+    if (force || now - onlT > 120000 || B.some(b => b.onlDirty)) { onlT = now; for (const b of B) { up['online/' + b.id] = { n: b.n, t: SV, tm: b.sx === 'f' ? '~f' : '', lv: b.lv }; b.onlDirty = false } }
     const sentC = []; for (const b of B) if (force || b.cardDirty || now - (b.cT || 0) > 180000) { up['pcard/' + b.id] = card(b); sentC.push(b) }
     for (const b of B) { const c = CAR[b.id]; if (c && (c.dirty || now - (c.wT || 0) > 240000 || force)) { up['mapchat/mwcar/' + b.id] = carRec(b, c.s); c.dirty = false; c.wT = now } }
     if (!Object.keys(up).length) return; try { await db.patch('', up); ST.patch++; sentC.forEach(b => { b.cardDirty = false; b.cT = now }) } catch (e) { ST.patchErr++; ST.lastErr = String(e && e.message || e).slice(0, 120); if (ST.patchErr % 20 === 1) lg(null, 'เขียนฐานข้อมูลไม่สำเร็จ ' + ST.lastErr); for (const b of B) b.dirty = true } };
@@ -164,13 +164,14 @@ function run(o) {
     const D = B.filter(b => b.role === 'drive'), Ls = B.filter(b => b.role === 'listen'); D.forEach((d, j) => { const bay = (MAP.g.mw1.bays || [])[9 - j]; if (bay) CAR[d.id] = { x: bay[0], y: bay[1], s: 0, dirty: true }; if (Ls[j]) d.pair = Ls[j].i });
     lg(null, 'เริ่มรอบ ' + B.length + ' คน นาน ' + MIN + ' นาที'); await scan(); await flush(true);
     const onStop = () => { stop = true }; try { process.on('SIGINT', onStop); process.on('SIGTERM', onStop) } catch (e) {}
-    while (!stop && Date.now() < END && !(o.stopFn && o.stopFn())) { stepAll(); await flush(false); if (Date.now() - scanT > 5000) scan(); if (Date.now() - sumT > 300000) { sumT = Date.now(); summary() } await new Promise(r => setTimeout(r, 120)) }
+    while (!stop && Date.now() < END && !(o.stopFn && o.stopFn())) { stepAll(); await flush(false); if (Date.now() - scanT > 30000) scan(); if (Date.now() - sumT > 300000) { sumT = Date.now(); summary() } await new Promise(r => setTimeout(r, 120)) }
     await clear(); const s = summary(); try { process.off('SIGINT', onStop); process.off('SIGTERM', onStop) } catch (e) {} return { ST, B, s };
   })();
 }
-const restDb = (url, secret) => { const u = p => url.replace(/\/+$/, '') + '/' + p + '.json?auth=' + encodeURIComponent(secret);
-  const rq = async (m, p, v) => { const r = await fetch(u(p), { method: m, headers: { 'Content-Type': 'application/json' }, body: v === undefined ? undefined : JSON.stringify(v), signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error('เซิร์ฟเวอร์ตอบ ' + r.status); return r.json() };
-  return { get: p => rq('GET', p), put: (p, v) => rq('PUT', p, v), patch: (p, v) => rq('PATCH', p, v) } };
+const restDb = (url, secret) => { const u = (p, q) => url.replace(/\/+$/, '') + '/' + p + '.json?auth=' + encodeURIComponent(secret) + (q || '');
+  const rq = async (m, p, v, q) => { const r = await fetch(u(p, q), { method: m, headers: { 'Content-Type': 'application/json' }, body: v === undefined ? undefined : JSON.stringify(v), signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error('เซิร์ฟเวอร์ตอบ ' + r.status); return q === '&print=silent' ? null : r.json() };
+  /* แพ็กเกจฟรีของ Firebase นับข้อมูลที่ตอบกลับเป็นข้อมูลดาวน์โหลด เขียนแบบ print=silent ไม่ให้ตอบกลับ */
+  return { get: p => rq('GET', p), put: (p, v) => rq('PUT', p, v), patch: (p, v) => rq('PATCH', p, v, '&print=silent') } };
 module.exports = { run, ROSTER, idOf, GR, bfs, far, toward, cellOf, restDb };
 if (require.main === module) {
   const sec = process.env.FIREBASE_DB_SECRET; if (!sec) { console.error('ไม่มีค่า FIREBASE_DB_SECRET'); process.exit(2) }
