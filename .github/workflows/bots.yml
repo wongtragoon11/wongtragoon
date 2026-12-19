@@ -1,0 +1,57 @@
+# ผู้เล่นออนไลน์จำลอง 30 คน (รอบ 247 ผู้บงการสั่ง 19 ธ.ค. 2569) รันครั้งละเกือบ 6 ชั่วโมงบนเซิร์ฟเวอร์ GitHub ไม่ใช่ส่วนของตัวเกม
+# เริ่มเมื่อแก้ไฟล์ .github/bots-now ในสาขา bots หรือกดรันเองที่แท็บ Actions สั่งรอบใหม่ระหว่างรอบเก่ายังรันอยู่ รอบเก่าหยุดและลบข้อมูลของตัวเองก่อน
+# เขียนเฉพาะช่องของผู้เล่นจำลอง (presence online mapchat/mwcar) ตอนจบลบออกเอง บันทึกเก็บเป็นไฟล์แนบ 30 วัน และสรุปลง docs/reports/bots/ ในสาขา bots
+name: ผู้เล่นออนไลน์จำลอง
+on:
+  push:
+    branches: [bots]
+    paths: ['.github/bots-now']
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'นาทีที่ให้ออนไลน์ (ไม่เกิน 350)'
+        default: '350'
+permissions:
+  contents: write
+concurrency:
+  group: bots
+  cancel-in-progress: true
+jobs:
+  bots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/bots
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ผู้เล่นจำลองออนไลน์
+        env:
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
+          OUT: out
+        run: node tools/bots/bots.js ${{ github.event.inputs.minutes || '350' }}
+      - name: เก็บบันทึก 30 วัน
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bots-log-${{ github.run_id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: สรุปลงสาขา bots
+        if: always()
+        run: |
+          [ -f out/summary.md ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git sparse-checkout add docs/reports/bots
+          mkdir -p docs/reports/bots
+          f="docs/reports/bots/run-$(date -u +%Y%m%d-%H%M).md"
+          cp out/summary.md "$f"
+          { echo; echo '## เหตุการณ์ 300 บรรทัดสุดท้าย'; echo; echo '```'; tail -n 300 out/bots-log.jsonl; echo '```'; } >> "$f"
+          git add "$f"
+          git commit -m "บันทึกผู้เล่นออนไลน์จำลอง $(date -u +%F)" || exit 0
+          git pull --rebase origin bots || true
+          git push origin HEAD:bots || true
