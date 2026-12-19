@@ -17,7 +17,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const mins=()=>{try{const p=MW.sys.time.parts();if(Number.isFinite(p.h)&&Number.isFinite(p.mi))return p.h*60+p.mi}catch(e){}return 720};
  const secTxt=n=>{n=Math.max(1,Math.round(n));return n>=60?Math.floor(n/60)+' นาที'+(n%60?' '+(n%60)+' วินาที':''):n+' วินาที'};
  const locked=()=>{if(Date.now()<IL.lock){tell('รอสักครู่ ขั้นตอนก่อนหน้ายังไม่เสร็จ',1);return true}return false};
- const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'เจ้านั่งอยู่ในรถยนต์ ลงจากรถก่อน';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'เจ้าขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อน';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'เจ้านั่งรถไฟอยู่'}catch(e){}return ''};
+ const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อน';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อน';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'คุณนั่งรถไฟอยู่'}catch(e){}return ''};
  const ST=()=>{const s=STM();return s&&s.has()?s:null};
  const num=k=>{try{const s=ST();const v=s?s.get(k):0;return Number.isInteger(v)?v:0}catch(e){return 0}};
  const cashTxt=()=>{try{const t=EC().cashTxt();return t?' เหลือ'+t:''}catch(e){return ''}};
@@ -26,7 +26,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* จ่ายเงินสด n บาท และบวกช่องสถิติ k (ทำในธุรกรรมเดียว เงินไม่พอไม่หัก) */
  const pay=(n,k)=>{try{const s=ST(),E=EC();if(!s||!E)return false;const c=E.cash();if(c===null||c<n)return false;return !!s.tx(d=>{if(!(d.cash>=n))return false;d.cash-=n;if(k)d[k]=Math.min(1e12,(Number.isInteger(d[k])?d[k]:0)+n)},true)}catch(e){bad('จ่ายเงิน',e);return false}};
  const addN=(k,n,mx)=>{try{const s=ST();if(s)s.tx(d=>{d[k]=Math.min(mx||1e9,(Number.isInteger(d[k])?d[k]:0)+n)},true)}catch(e){bad('บันทึกสถิติ',e)}};
- const lack=n=>{let c=0;try{c=EC().cash()||0}catch(e){}return 'เงินสดไม่พอ ต้องใช้ '+n+' บาท เจ้ามี '+c+' บาท'};
+ const lack=n=>{let c=0;try{c=EC().cash()||0}catch(e){}return 'เงินสดไม่พอ ต้องใช้ '+n+' บาท คุณมี '+c+' บาท'};
  const mv=(z,l,t)=>{if(!DS.mvTo(z.X0+l,z.Y0+t)){tell('ไปไม่สำเร็จ ลองใหม่อีกครั้ง',1);return false}IL.lock=Date.now()+600;return true};
  const lines=(n,L,mw)=>{try{menu(n,L.map(t=>({t})),{mw,ent:x=>say(x?x.t:'',1)})}catch(e){bad('เมนู '+n,e)}};
  /* ---------- เรือข้ามฟาก ---------- */
@@ -41,9 +41,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!fOpen())return tell(fInfo(sd),1);const ms=srv(),f=fAt(ms);if(f.st!==sd||f.left<=2)return tell(fInfo(sd),1);
    if(!pay(FARE,'ifsp'))return tell(lack(FARE)+' ค่าเรือคนละ '+FARE+' บาท ไปอีกฝั่งได้ฟรีทาง'+BR9,1);cashFx(FARE);
    Object.assign(IL,{on:1,md:'f',to:sd==='Y'?'I':'Y',dep:ms+Math.round(f.left*1000),go:0,bx:S.x,by:S.y});IL.arr=IL.dep+FRN*1000;
-   if(!mv(ZF,6,3)){IL.on=0;return}tell('เจ้าจ่ายค่าเรือ '+FARE+' บาทที่ช่องเก็บเงินหน้าท่า แล้วก้าวลงเรือข้ามฟาก นั่งบนม้านั่งไม้ เรือออกในอีก '+secTxt(f.left)+' ข้าม'+PSK+'ไป'+SIDE[IL.to]+cashTxt()+' ก่อนเรือออกกด Esc ขึ้นจากเรือได้ ค่าเรือไม่คืน',1)}catch(e){bad('ลงเรือ',e)}};
+   if(!mv(ZF,6,3)){IL.on=0;return}tell('คุณจ่ายค่าเรือ '+FARE+' บาทที่ช่องเก็บเงินหน้าท่า แล้วก้าวลงเรือข้ามฟาก นั่งบนม้านั่งไม้ เรือออกในอีก '+secTxt(f.left)+' ข้าม'+PSK+'ไป'+SIDE[IL.to]+cashTxt()+' ก่อนเรือออกกด Esc ขึ้นจากเรือได้ ค่าเรือไม่คืน',1)}catch(e){bad('ลงเรือ',e)}};
  const fLand=()=>{const to=IL.to,p=to==='Y'?IS.LAND.Y:IS.LAND.I;IL.on=0;IL.fy++;addN('ify',1);mv(to==='Y'?Z3:Z4,p[0],p[1]);
-  tell(to==='I'?'เรือเทียบท่าฝั่ง'+ISN+' เจ้าก้าวขึ้นมายืนบนทางเดินริม'+PSK+' ถนนอู่ทองอยู่ทางตะวันตก ตลาดเจ้าพรหมอยู่ทางตะวันตกเฉียงเหนือ ป้ายแผนที่'+ISN+'อยู่ริมถนนอู่ทอง กด Tab หรือกด M เลือกที่หมาย':'เรือเทียบท่าฝั่งสถานีรถไฟ เจ้าก้าวขึ้นมายืนบนท่าเรือ เดินไปทางตะวันออกตามซอยท่าเรือ ข้ามถนนหน้าสถานีรถไฟที่ทางม้าลาย ถึงสถานีรถไฟ'+'อยุธยา',1)};
+  tell(to==='I'?'เรือเทียบท่าฝั่ง'+ISN+' คุณก้าวขึ้นมายืนบนทางเดินริม'+PSK+' ถนนอู่ทองอยู่ทางตะวันตก ตลาดเจ้าพรหมอยู่ทางตะวันตกเฉียงเหนือ ป้ายแผนที่'+ISN+'อยู่ริมถนนอู่ทอง กด Tab หรือกด M เลือกที่หมาย':'เรือเทียบท่าฝั่งสถานีรถไฟ คุณก้าวขึ้นมายืนบนท่าเรือ เดินไปทางตะวันออกตามซอยท่าเรือ ข้ามถนนหน้าสถานีรถไฟที่ทางม้าลาย ถึงสถานีรถไฟ'+'อยุธยา',1)};
  /* ---------- รถตุ๊กตุ๊ก ---------- */
  const KH=200,KHR=150000;/* 1 ชั่วโมงของนาฬิกาเกม = 150 วินาทีจริง (1 ชั่วโมงจริง = 1 วันในเกม) */
  const kLeft=()=>Math.max(0,num('ikx')-srv());
@@ -51,28 +51,28 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const kMenu=w=>{try{const k=w&&w.tk;if(!KT[k])return;if(IL.on)return;const b=busy();if(b)return tell(b,1);
    if(!kOn())return menu('จุดจอดรถตุ๊กตุ๊ก '+KT[k][3],[{t:'เหมารถตุ๊กตุ๊ก 1 ชั่วโมง '+KH+' บาท (ชั่วโมงตามนาฬิกาของเกม ราว 2 นาทีครึ่ง)',a:'hire'},{t:'ฟังราคาและวิธีใช้',a:'how'}],{mw:'iktk',ent:x=>{if(!x)return;if(x.a==='how')return say(KHOW,1);mode='play';mn=null;hire(k)}});
    const it=Object.keys(KT).filter(q=>q!==k).map(q=>({t:'ไป'+KT[q][3],a:q}));
-   menu('รถตุ๊กตุ๊กที่เจ้าเหมาไว้ เหลือเวลาอีก '+secTxt(kLeft()/1000),it.concat([{t:'เหมาต่ออีก 1 ชั่วโมง '+KH+' บาท',a:'more'},{t:'คืนรถ จบการเหมา (เวลาที่เหลือไม่คืนเงิน)',a:'end'}]),{mw:'iktk',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='more')return hire(k);if(x.a==='end'){endHire('เจ้าบอกคนขับว่าพอแล้ว คนขับรับทราบ ขับรถออกไปรับลูกค้าคนอื่น');return}ride(k,x.a)}})}catch(e){bad('จุดจอดรถตุ๊กตุ๊ก',e)}};
+   menu('รถตุ๊กตุ๊กที่คุณเหมาไว้ เหลือเวลาอีก '+secTxt(kLeft()/1000),it.concat([{t:'เหมาต่ออีก 1 ชั่วโมง '+KH+' บาท',a:'more'},{t:'คืนรถ จบการเหมา (เวลาที่เหลือไม่คืนเงิน)',a:'end'}]),{mw:'iktk',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='more')return hire(k);if(x.a==='end'){endHire('คุณบอกคนขับว่าพอแล้ว คนขับรับทราบ ขับรถออกไปรับลูกค้าคนอื่น');return}ride(k,x.a)}})}catch(e){bad('จุดจอดรถตุ๊กตุ๊ก',e)}};
  const hire=k=>{try{if(locked())return;if(!pay(KH,''))return tell(lack(KH)+' เหมารถตุ๊กตุ๊กชั่วโมงละ '+KH+' บาท ไปที่ต่างๆ เดินไปได้ หรือนั่งเรือข้ามฟาก',1);cashFx(KH);
    const s=ST(),n=Math.max(srv(),num('ikx'))+KHR;if(s)s.tx(d=>{d.ikx=n;d.itk=Math.min(1e9,(Number.isInteger(d.itk)?d.itk:0)+1)},true);IL.kend=0;IL.lock=Date.now()+800;
-   tell('เจ้าจ่าย '+KH+' บาท เหมารถตุ๊กตุ๊กหน้ากบ 1 ชั่วโมง'+cashTxt()+' คนขับถามว่าจะไปไหน กด Enter ที่จุดจอดรถตุ๊กตุ๊กอีกครั้งแล้วเลือกที่หมาย ทุกที่หมายมีจุดจอด คนขับจะตามไปรับ',1)}catch(e){bad('เหมารถตุ๊กตุ๊ก',e)}};
+   tell('คุณจ่าย '+KH+' บาท เหมารถตุ๊กตุ๊กหน้ากบ 1 ชั่วโมง'+cashTxt()+' คนขับถามว่าจะไปไหน กด Enter ที่จุดจอดรถตุ๊กตุ๊กอีกครั้งแล้วเลือกที่หมาย ทุกที่หมายมีจุดจอด คนขับจะตามไปรับ',1)}catch(e){bad('เหมารถตุ๊กตุ๊ก',e)}};
  const endHire=t=>{try{const s=ST();if(s)s.tx(d=>{d.ikx=0},true);IL.kend=1;if(t)tell(t,1)}catch(e){bad('จบการเหมา',e)}};
  const kDur=(a,b)=>{const p=KT[a],q=KT[b];if(p[0]!==q[0])return 30;return Math.max(6,Math.min(25,Math.round(Math.hypot(p[1]-q[1],p[2]-q[2])/14)))};
  const ride=(from,to)=>{try{if(!KT[to]||!KT[from])return;if(!kOn())return tell('ครบเวลาเหมาแล้ว เหมาใหม่ได้ที่จุดจอดรถตุ๊กตุ๊ก',1);if(locked())return;const ms=srv(),d=kDur(from,to);
    IL.cab=(IL.cab+1)%8;Object.assign(IL,{on:1,md:'k',to,dep:ms,arr:ms+d*1000,go:1,bx:S.x,by:S.y,dst:to});if(!mv(ZK,4,1+3*IL.cab)){IL.on=0;return}IL.kr++;
-   tell('เจ้าขึ้นนั่งเบาะหลังรถตุ๊กตุ๊ก คนขับออกรถไป'+KT[to][3]+(KT[from][0]!==KT[to][0]?' ข้าม'+BR9:'')+' ถึงในอีก '+secTxt(d),1)}catch(e){bad('นั่งรถตุ๊กตุ๊ก',e)}};
- const kLand=()=>{const q=KT[IL.to];IL.on=0;if(!q)return;mv(q[0],q[1],q[2]);tell('รถตุ๊กตุ๊กจอดที่จุดจอดหน้า'+q[3]+' เจ้าลงจากรถ คนขับจอดรอ เหมาเหลืออีก '+secTxt(kLeft()/1000)+' จะไปต่อกด Enter ที่จุดจอดรถตุ๊กตุ๊ก',1)};
+   tell('คุณขึ้นนั่งเบาะหลังรถตุ๊กตุ๊ก คนขับออกรถไป'+KT[to][3]+(KT[from][0]!==KT[to][0]?' ข้าม'+BR9:'')+' ถึงในอีก '+secTxt(d),1)}catch(e){bad('นั่งรถตุ๊กตุ๊ก',e)}};
+ const kLand=()=>{const q=KT[IL.to];IL.on=0;if(!q)return;mv(q[0],q[1],q[2]);tell('รถตุ๊กตุ๊กจอดที่จุดจอดหน้า'+q[3]+' คุณลงจากรถ คนขับจอดรอ เหมาเหลืออีก '+secTxt(kLeft()/1000)+' จะไปต่อกด Enter ที่จุดจอดรถตุ๊กตุ๊ก',1)};
  const KHOW='รถตุ๊กตุ๊กหน้ากบเป็นรถสามล้อเครื่องของอยุธยา จุดบริการหลักอยู่ที่สถานีรถไฟและหน้าโบราณสถาน ของจริงเหมาได้ชั่วโมงละ 200 ถึง 300 บาท ในเกมชั่วโมงละ '+KH+' บาท นับตามนาฬิกาของเกม 1 ชั่วโมงเท่ากับราว 2 นาทีครึ่ง เหมาแล้วกด Enter ที่จุดจอดรถตุ๊กตุ๊กไหนก็ได้ เลือกที่หมาย คนขับพาไปส่งที่จุดจอดหน้าที่หมาย ไปสถานีรถไฟได้ทาง'+BR9+' เวลาหมด คนขับขอตัว เหมาต่อได้';
  /* ---------- โบราณสถาน ---------- */
  const FEE=10,TK0=480,TK1=1020,OP1=1080;
  const sOpen=()=>{const m=mins();return m>=TK0&&m<OP1};
  const booth=w=>{try{const k=w&&w.sk;if(!(k>=0&&k<5))return;if(IL.on)return;const b=busy();if(b)return tell(b,1);const n=YC[k][1];
-   if(k===4){if(!sOpen())return tell(n+'ปิดแล้ว ในเกมเปิด 8 ถึง 18 นาฬิกา',1);if(!mv(ZY,IS.YGATE[4][0],IS.YGATE[4][1]))return;IL.ex++;return tell('เจ้าถอดรองเท้า เดินผ่านประตูเข้ามาใน'+n+' ข้างในเงียบและเย็น หันหน้าไปทางเหนือคือพระมงคลบพิตร พระพุทธรูปสำริดองค์ใหญ่ กด Tab หาจุดสักการะ',1)}
+   if(k===4){if(!sOpen())return tell(n+'ปิดแล้ว ในเกมเปิด 8 ถึง 18 นาฬิกา',1);if(!mv(ZY,IS.YGATE[4][0],IS.YGATE[4][1]))return;IL.ex++;return tell('คุณถอดรองเท้า เดินผ่านประตูเข้ามาใน'+n+' ข้างในเงียบและเย็น หันหน้าไปทางเหนือคือพระมงคลบพิตร พระพุทธรูปสำริดองค์ใหญ่ กด Tab หาจุดสักการะ',1)}
    const m=mins();menu('ช่องขายตั๋วเข้าชม'+n,[{t:'ซื้อตั๋วเข้าชม '+FEE+' บาท แล้วเดินเข้า'+n,a:'buy'},{t:'ฟังเวลาเปิดปิดและค่าเข้าชม',a:'how'}],{mw:'iyti',ent:x=>{if(!x)return;if(x.a==='how')return say(SHOW,1);mode='play';mn=null;
     if(m<TK0||m>=TK1)return tell('ช่องขายตั๋วปิดแล้ว ขายตั๋ว 8 นาฬิกาถึง 17 นาฬิกา เปิดให้ชมถึง 18 นาฬิกา',1);if(locked())return;
     if(!pay(FEE,'ifee'))return tell(lack(FEE)+' ค่าเข้าชมคนไทย '+FEE+' บาท',1);cashFx(FEE);IL.buy++;if(!mv(ZY,IS.YGATE[k][0],IS.YGATE[k][1]))return;
-    tell('เจ้าจ่ายค่าเข้าชม '+FEE+' บาท เจ้าหน้าที่ยื่นตั๋วเข้าชมให้'+cashTxt()+' เจ้าเดินผ่านประตูเข้ามาใน'+n+' เป็นลานกว้าง สนามหญ้าและทางเดินอิฐ กด Tab ฟังจุดสำคัญ ทางออกอยู่ทางใต้ ด้านหลังเจ้า',1)}})}catch(e){bad('ช่องขายตั๋วเข้าชม',e)}};
+    tell('คุณจ่ายค่าเข้าชม '+FEE+' บาท เจ้าหน้าที่ยื่นตั๋วเข้าชมให้'+cashTxt()+' คุณเดินผ่านประตูเข้ามาใน'+n+' เป็นลานกว้าง สนามหญ้าและทางเดินอิฐ กด Tab ฟังจุดสำคัญ ทางออกอยู่ทางใต้ ด้านหลังคุณ',1)}})}catch(e){bad('ช่องขายตั๋วเข้าชม',e)}};
  const SHOW='โบราณสถานในอุทยานประวัติศาสตร์พระนครศรีอยุธยาบนเกาะเมือง วัดมหาธาตุ วัดราชบูรณะ วัดพระราม และวัดพระศรีสรรเพชญ์กับพระราชวังโบราณ เก็บค่าเข้าชมคนไทยแห่งละ '+FEE+' บาท ขายตั๋ว 8 นาฬิกาถึง 17 นาฬิกา เปิดให้ชมถึง 18 นาฬิกา นักเรียนนักศึกษาของจริงเข้าฟรี วิหารพระมงคลบพิตรไม่เก็บค่าเข้าชม เวลาในเกมเป็นนาฬิกาของโลกปัจจุบัน';
- const leave=w=>{try{const k=w&&Number.isInteger(w.sk)?w.sk:IS.ycOf(S.x);if(!(k>=0&&k<5))return;const o=IS.OUT[k];if(!mv(Z4,o[0],o[1]))return;IL.ex++;tell('เจ้าเดินออกจาก'+YC[k][1]+' มายืนบนทางเท้าหน้าทางเข้า กด R ฟังว่ายืนอยู่ตรงไหน',1)}catch(e){bad('ออกจากโบราณสถาน',e)}};
+ const leave=w=>{try{const k=w&&Number.isInteger(w.sk)?w.sk:IS.ycOf(S.x);if(!(k>=0&&k<5))return;const o=IS.OUT[k];if(!mv(Z4,o[0],o[1]))return;IL.ex++;tell('คุณเดินออกจาก'+YC[k][1]+' มายืนบนทางเท้าหน้าทางเข้า กด R ฟังว่ายืนอยู่ตรงไหน',1)}catch(e){bad('ออกจากโบราณสถาน',e)}};
  /* ประวัติ (ข้อเท็จจริงที่ยืนยันได้เท่านั้น แหล่งอยู่ในข้อ 242.3) */
  const HIS={'0,0':['ฐานพระปรางค์ประธานวัดมหาธาตุ วัดนี้เป็นที่ประดิษฐานพระบรมสารีริกธาตุของพระนคร บรรจุไว้ใต้ฐานพระปรางค์ประธานเมื่อ พ.ศ. 1927','วัดมหาธาตุเป็นที่พำนักของสมเด็จพระสังฆราชฝ่ายคามวาสี องค์พระปรางค์ประธานพังลงมาหลายครั้ง ที่เห็นตอนนี้เหลือเพียงฐาน','ทองคำและของมีค่าจากกรุใต้ฐานพระปรางค์ จัดแสดงที่พิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา ริมถนนโรจนะ'],
   '0,1':['ซากพระวิหารหลวงวัดมหาธาตุ เหลือแนวกำแพงอิฐและฐานเสา','วัดถูกทำลายและทิ้งร้างหลังเสียกรุงครั้งที่ 2 พ.ศ. 2310 ปัจจุบันกรมศิลปากรดูแลเป็นส่วนหนึ่งของอุทยานประวัติศาสตร์พระนครศรีอยุธยา'],
@@ -86,14 +86,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   '4,0':['วิหารพระมงคลบพิตร ประดิษฐานพระมงคลบพิตร พระพุทธรูปสำริดองค์ใหญ่ ปางมารวิชัย','เดิมพระมงคลบพิตรประดิษฐานกลางแจ้งทางตะวันออกของพระราชวังหลวง สมเด็จพระเจ้าทรงธรรมโปรดให้ย้ายมาไว้ทางตะวันตกและสร้างมณฑปครอบ ต่อมายอดมณฑปถูกฟ้าผ่า สมเด็จพระเจ้าเสือจึงโปรดให้ซ่อมเป็นพระวิหาร','เมื่อเสียกรุง พ.ศ. 2310 พระวิหารถูกไฟไหม้ องค์พระชำรุด ได้รับการบูรณะหลายครั้งในสมัยต่อมา ทุกวันนี้คนไทยมาไหว้ขอพรไม่ขาด']};
  const hist=w=>{try{const L=HIS[(w&&w.sk)+','+(w&&w.i)];if(!L)return;lines(String(w.n||'').replace(/ \(กด Enter.*$/,''),L,'iyhis')}catch(e){bad('ฟังประวัติ',e)}};
  /* ---------- ไหว้พระ ทำบุญ ---------- */
- const WO={H:['พระเศียรพระพุทธรูปในรากต้นโพธิ์','นั่งลงพนมมือไหว้พระเศียร ให้ศีรษะต่ำกว่าพระเศียร','เจ้าย่อตัวลงนั่ง พนมมือไหว้ ศีรษะต่ำกว่าพระเศียรตามที่วัดขอให้นักท่องเที่ยวทุกคนทำ เจ้าหน้าที่ที่ยืนดูอยู่พยักหน้า'],
-  V:['พระมงคลบพิตร','กราบพระมงคลบพิตร 3 ครั้ง','เจ้านั่งพับเพียบ พนมมือ กราบพระมงคลบพิตร 3 ครั้ง ขอพรให้ตัวเองและครอบครัว'],
-  L:['ศาลหลักเมือง','สักการะศาลหลักเมือง','เจ้ายืนสงบหน้าศาลหลักเมือง พนมมือไหว้ ขอพรให้บ้านเมืองสงบสุข']};
+ const WO={H:['พระเศียรพระพุทธรูปในรากต้นโพธิ์','นั่งลงพนมมือไหว้พระเศียร ให้ศีรษะต่ำกว่าพระเศียร','คุณย่อตัวลงนั่ง พนมมือไหว้ ศีรษะต่ำกว่าพระเศียรตามที่วัดขอให้นักท่องเที่ยวทุกคนทำ เจ้าหน้าที่ที่ยืนดูอยู่พยักหน้า'],
+  V:['พระมงคลบพิตร','กราบพระมงคลบพิตร 3 ครั้ง','คุณนั่งพับเพียบ พนมมือ กราบพระมงคลบพิตร 3 ครั้ง ขอพรให้ตัวเองและครอบครัว'],
+  L:['ศาลหลักเมือง','สักการะศาลหลักเมือง','คุณยืนสงบหน้าศาลหลักเมือง พนมมือไหว้ ขอพรให้บ้านเมืองสงบสุข']};
  const LHOW='ศาลหลักเมืองพระนครศรีอยุธยา สร้างใหม่และเปิดเมื่อ พ.ศ. 2527 บนที่ตั้งเทวสถานหรือศาลพระกาฬสมัยอยุธยา ย่านกลางเมืองเดิม องค์เสาหลักเมืองเป็นไม้ชัยพฤกษ์ ยอดแกะสลักเป็นดอกบัวซ้อน 7 ชั้น มีกระจกครอบ มองเห็นได้จากข้างนอก';
  const worship=w=>{try{const k=w&&w.wk,q=WO[k];if(!q)return;const it=[{t:q[1],a:'w'},{t:'ทำบุญใส่ตู้บริจาค 20 บาท',a:20},{t:'ทำบุญใส่ตู้บริจาค 100 บาท',a:100}];if(k==='L')it.push({t:'ฟังประวัติศาลหลักเมือง',a:'h'});
    menu(q[0],it,{mw:'iywo',ent:x=>{if(!x)return;if(x.a==='h')return say(LHOW,1);mode='play';mn=null;if(locked())return;
     if(x.a==='w'){fx('mwcloth',0);IL.wor++;addN('iwor',1);IL.lock=Date.now()+900;return tell(q[2],1)}
-    const n=+x.a;if(!pay(n,'idon'))return tell(lack(n),1);cashFx(n);IL.don++;IL.lock=Date.now()+900;tell('เจ้าหย่อนเงิน '+n+' บาทลงตู้บริจาค ทำบุญบำรุงศาสนสถาน'+cashTxt(),1)}})}catch(e){bad('ไหว้พระ',e)}};
+    const n=+x.a;if(!pay(n,'idon'))return tell(lack(n),1);cashFx(n);IL.don++;IL.lock=Date.now()+900;tell('คุณหย่อนเงิน '+n+' บาทลงตู้บริจาค ทำบุญบำรุงศาสนสถาน'+cashTxt(),1)}})}catch(e){bad('ไหว้พระ',e)}};
  /* ---------- สมุดสะสมตราประทับ ---------- */
  const PL=['วัดมหาธาตุ','วัดราชบูรณะ','วัดพระราม','วัดพระศรีสรรเพชญ์และพระราชวังโบราณ','วิหารพระมงคลบพิตร','ศาลหลักเมือง','ตลาดเจ้าพรหม'],PMASK=(1<<PL.length)-1;
  const hasPh=()=>{try{const s=ST(),b=s?s.get('bag'):null;return !!(b&&b.phone>0)}catch(e){return false}};
@@ -101,13 +101,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bookL=()=>{const v=num('ist')&PMASK;return ['สมุดสะสมตราประทับ'+ISN+' สะสมแล้ว '+nSt(v)+' จาก '+PL.length+' แห่ง'].concat(PL.map((n,i)=>(v&(1<<i)?'ได้ตราประทับแล้ว ':'ยังไม่ได้ ')+n),
   ['ค่าเข้าชมโบราณสถานที่จ่ายไปทั้งหมด '+num('ifee')+' บาท','ทำบุญรวม '+num('idon')+' บาท','ไหว้พระและสักการะ '+num('iwor')+' ครั้ง','นั่งเรือข้ามฟาก '+num('ify')+' เที่ยว ค่าเรือรวม '+num('ifsp')+' บาท','เหมารถตุ๊กตุ๊กรวม '+num('itk')+' ชั่วโมง'])};
  const book=()=>lines('สมุดสะสมตราประทับ',bookL(),'iybook');
- const qr=w=>{try{const k=w&&w.pk;if(!(k>=0&&k<PL.length))return;if(!hasPh())return tell('ป้ายนี้ต้องใช้โทรศัพท์มือถือสแกนเพื่อเก็บตราประทับ เจ้าไม่มีโทรศัพท์ติดตัว',1);if(locked())return;
-   const v=num('ist');IL.lock=Date.now()+900;fx('mwphtap',0);if(v&(1<<k)){fx('mwphnote',.3);return tell('เจ้าสแกนป้าย โทรศัพท์แจ้งว่ามีตราประทับ'+PL[k]+'อยู่แล้ว สะสมแล้ว '+nSt(v)+' จาก '+PL.length+' แห่ง ดูสมุดได้ที่เมนูโทรศัพท์ กด C',1)}
+ const qr=w=>{try{const k=w&&w.pk;if(!(k>=0&&k<PL.length))return;if(!hasPh())return tell('ป้ายนี้ต้องใช้โทรศัพท์มือถือสแกนเพื่อเก็บตราประทับ คุณไม่มีโทรศัพท์ติดตัว',1);if(locked())return;
+   const v=num('ist');IL.lock=Date.now()+900;fx('mwphtap',0);if(v&(1<<k)){fx('mwphnote',.3);return tell('คุณสแกนป้าย โทรศัพท์แจ้งว่ามีตราประทับ'+PL[k]+'อยู่แล้ว สะสมแล้ว '+nSt(v)+' จาก '+PL.length+' แห่ง ดูสมุดได้ที่เมนูโทรศัพท์ กด C',1)}
    const s=ST();if(!s||!s.tx(d=>{d.ist=((Number.isInteger(d.ist)?d.ist:0)|(1<<k))&PMASK},true))return tell('เก็บตราประทับไม่สำเร็จ ลองใหม่อีกครั้ง',1);IL.stp++;fx('mwphnote',.4);
-   const n=nSt(num('ist'));tell('เจ้ายกโทรศัพท์สแกนป้าย ได้ตราประทับ'+PL[k]+'ลงสมุดสะสมในโทรศัพท์ สะสมแล้ว '+n+' จาก '+PL.length+' แห่ง'+(n===PL.length?' ครบทุกแห่งแล้ว':''),1)}catch(e){bad('สแกนตราประทับ',e)}};
+   const n=nSt(num('ist'));tell('คุณยกโทรศัพท์สแกนป้าย ได้ตราประทับ'+PL[k]+'ลงสมุดสะสมในโทรศัพท์ สะสมแล้ว '+n+' จาก '+PL.length+' แห่ง'+(n===PL.length?' ครบทุกแห่งแล้ว':''),1)}catch(e){bad('สแกนตราประทับ',e)}};
  /* ---------- สะพาน ป้าย ตลาด ---------- */
  const bridge=w=>{try{const to=w&&w.to;if(to!=='Y'&&to!=='I')return;if(IL.on)return;const b=busy();if(b)return tell(b,1);if(locked())return;const p=IS.BR[to];if(!mv(to==='Y'?Z3:Z4,p[0],p[1]))return;IL.br++;
-   tell(to==='Y'?'เจ้าเดินข้าม'+BR9+'ข้าม'+PSK+' มาถึงเชิงสะพานฝั่งสถานีรถไฟ สุดถนนหน้าสถานีรถไฟทางใต้ สถานีรถไฟอยู่ทางเหนือ (ระยะย่อจากของจริง)':'เจ้าเดินข้าม'+BR9+'ข้าม'+PSK+' มาถึงเชิงสะพานฝั่ง'+ISN+' ปลายถนนโรจนะ ถนนอู่ทองอยู่ทางตะวันออก (ระยะย่อจากของจริง)',1)}catch(e){bad('สะพาน',e)}};
+   tell(to==='Y'?'คุณเดินข้าม'+BR9+'ข้าม'+PSK+' มาถึงเชิงสะพานฝั่งสถานีรถไฟ สุดถนนหน้าสถานีรถไฟทางใต้ สถานีรถไฟอยู่ทางเหนือ (ระยะย่อจากของจริง)':'คุณเดินข้าม'+BR9+'ข้าม'+PSK+' มาถึงเชิงสะพานฝั่ง'+ISN+' ปลายถนนโรจนะ ถนนอู่ทองอยู่ทางตะวันออก (ระยะย่อจากของจริง)',1)}catch(e){bad('สะพาน',e)}};
  const SIGN=()=>[ISN+' กว้างยาวด้านละ 601 ก้าว ระยะและตำแหน่งย่อจากของจริง ทิศหลักตามของจริง แม่น้ำป่าสักอยู่ทางตะวันออก ท่าเรือข้ามฟากอยู่ตรงข้ามสถานีรถไฟ',
   'ถนนอู่ทองเลียบริมแม่น้ำเหนือใต้ ถนนนเรศวรวิ่งจากถนนอู่ทองไปทางตะวันตก ตลาดเจ้าพรหมอยู่หัวมุมถนนนเรศวรกับถนนอู่ทอง',
   'ทางเหนือของถนนนเรศวร วัดมหาธาตุอยู่ฝั่งตะวันออกของถนนชีกุน วัดราชบูรณะอยู่ฝั่งตะวันตก ทางเข้าทั้งสองวัดอยู่ริมถนนนเรศวร',
@@ -118,18 +118,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'รถยังไม่วิ่งบนถนนของเกาะเมืองในรอบนี้ กด M เลือกที่หมายแล้วกด Enter เกมเดินอัตโนมัติไปให้ กด Tab เลือกสิ่งรอบตัว กด R ฟังว่ายืนอยู่ตรงไหน'];
  const MKT=['ตลาดเจ้าพรหม ตลาดเก่าแก่ของเกาะเมืองอยุธยา อยู่ตรงที่ถนนนเรศวรมาบรรจบถนนอู่ทอง ชื่อตลาดมาจากศาลพระพรหมริมถนนนเรศวร','เป็นตลาดเช้า คึกคักที่สุดตั้งแต่เช้ามืดถึงก่อนเที่ยง มีอาหาร ขนมไทย ผัก ปลา เนื้อสัตว์ เสื้อผ้า ร้านทอง และร้านก๋วยเตี๋ยวขึ้นชื่อ','แต่ละร้านเปิดปิดไม่พร้อมกัน ตลาดมีแผงขายของกิน 7 แผง เปิดตั้งแต่เช้ามืด ส่วนใหญ่เก็บร้านก่อนบ่าย กด Tab หาแผง ยืนที่แผงแล้วกด Enter ซื้อ ราคาเท่ากับของชนิดเดียวกันที่ตลาดนัดรื่นรมย์','แผงหมูปิ้งเจ้าดังและแผงชาอยู่มุมตลาดด้านท่าเรือข้ามฟาก ริมถนนนเรศวร'];
  /* ---------- นั่งเรือ นั่งรถ ปุ่ม และที่อยู่ ---------- */
- const rideTxt=()=>{if(!IL.on)return '';const ms=srv();if(IL.md==='f')return ms<IL.dep?'เจ้านั่งอยู่บนเรือข้ามฟาก เรือออกในอีก '+secTxt((IL.dep-ms)/1000)+' ไป'+SIDE[IL.to]:'เจ้านั่งอยู่บนเรือข้ามฟาก กลาง'+PSK+' ถึง'+SIDE[IL.to]+'ในอีก '+secTxt((IL.arr-ms)/1000);
-  const q=KT[IL.to];return 'เจ้านั่งอยู่บนรถตุ๊กตุ๊ก ไป'+(q?q[3]:'')+' ถึงในอีก '+secTxt((IL.arr-ms)/1000)};
+ const rideTxt=()=>{if(!IL.on)return '';const ms=srv();if(IL.md==='f')return ms<IL.dep?'คุณนั่งอยู่บนเรือข้ามฟาก เรือออกในอีก '+secTxt((IL.dep-ms)/1000)+' ไป'+SIDE[IL.to]:'คุณนั่งอยู่บนเรือข้ามฟาก กลาง'+PSK+' ถึง'+SIDE[IL.to]+'ในอีก '+secTxt((IL.arr-ms)/1000);
+  const q=KT[IL.to];return 'คุณนั่งอยู่บนรถตุ๊กตุ๊ก ไป'+(q?q[3]:'')+' ถึงในอีก '+secTxt((IL.arr-ms)/1000)};
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1,esc:1};
  const key=a=>{try{if(!IL.on||!MOVE[a])return false;const ms=srv();
-   if(IL.md==='f'&&ms<IL.dep-2000){if(a==='esc'||a==='enter'){IL.on=0;if(!DS.walkAt(IL.bx,IL.by)||!DS.mvTo(IL.bx,IL.by)){const p=IS.PIER[IL.to==='I'?'Y':'I'];DS.mvTo((IL.to==='I'?Z3:Z4).X0+p[0],(IL.to==='I'?Z3:Z4).Y0+p[1])}tell('เจ้าขึ้นจากเรือกลับมายืนบนท่า ค่าเรือไม่คืน',1);return true}return false}
+   if(IL.md==='f'&&ms<IL.dep-2000){if(a==='esc'||a==='enter'){IL.on=0;if(!DS.walkAt(IL.bx,IL.by)||!DS.mvTo(IL.bx,IL.by)){const p=IS.PIER[IL.to==='I'?'Y':'I'];DS.mvTo((IL.to==='I'?Z3:Z4).X0+p[0],(IL.to==='I'?Z3:Z4).Y0+p[1])}tell('คุณขึ้นจากเรือกลับมายืนบนท่า ค่าเรือไม่คืน',1);return true}return false}
    if(IL.md==='f'&&a!=='enter'&&a!=='esc')return false;/* บนเรือเดินบนพื้นเรือได้ */
    const n=Date.now();if(n-IL.sayT>2500){IL.sayT=n;tell(rideTxt()+(IL.md==='k'?' นั่งอยู่บนรถลงกลางทางไม่ได้':' ลงได้เมื่อถึงท่า'),1)}return true}catch(e){bad('ปุ่มตอนนั่งเรือหรือรถ',e);return false}};
  const rideTick=()=>{if(!IL.on)return;const z=DS.here(),ms=srv();if(z!==(IL.md==='f'?ZF:ZK)){IL.on=0;return}
   if(IL.md==='f'){if(ms>=IL.arr)return fLand();if(!IL.go&&ms>=IL.dep){IL.go=1;tell('เรือออกจากท่าแล้ว ข้าม'+PSK+' ถึง'+SIDE[IL.to]+'ในอีก '+secTxt(FRN))}return}
   if(ms>=IL.arr)kLand()};
  /* ออกจากเกมหรือโหลดหน้าใหม่ระหว่างนั่ง: กลับมายืนบนเรือหรือในรถโดยไม่ได้นั่ง ให้ถือว่าถึงแล้ว (เรือถึงฝั่งเกาะเมือง รถถึงจุดจอดหน้าท่าเรือ) */
- const recover=()=>{const z=DS.here();if(IL.on||(z!==ZF&&z!==ZK))return false;IL.rec++;if(z===ZF){const p=IS.LAND.I;mv(Z4,p[0],p[1]);tell('เรือข้ามฟากเทียบท่าฝั่ง'+ISN+'แล้ว เจ้าขึ้นจากเรือ',1)}else{const q=KT.I;mv(Z4,q[1],q[2]);tell('รถตุ๊กตุ๊กจอดที่จุดจอดหน้าท่าเรือข้ามฟาก เจ้าลงจากรถ',1)}return true};
+ const recover=()=>{const z=DS.here();if(IL.on||(z!==ZF&&z!==ZK))return false;IL.rec++;if(z===ZF){const p=IS.LAND.I;mv(Z4,p[0],p[1]);tell('เรือข้ามฟากเทียบท่าฝั่ง'+ISN+'แล้ว คุณขึ้นจากเรือ',1)}else{const q=KT.I;mv(Z4,q[1],q[2]);tell('รถตุ๊กตุ๊กจอดที่จุดจอดหน้าท่าเรือข้ามฟาก คุณลงจากรถ',1)}return true};
  /* เวลาปิด: อยู่ในโบราณสถานตอนปิด เจ้าหน้าที่เชิญออก 20 วินาทีแล้วพาออกมาส่งที่ทางออก */
  const closeTick=now=>{if(DS.here()!==ZY||sOpen()){IL.warn=0;return}if(!IL.warn){IL.warn=now;tell('ถึงเวลาปิดแล้ว เจ้าหน้าที่ขอให้นักท่องเที่ยวทุกคนออกทางประตู กด Tab หาทางออก',1);return}if(now-IL.warn>=20000){IL.warn=0;IL.kick++;leave(null)}};
  const kTick=()=>{const s=ST();if(!s)return;const x=num('ikx');if(x>0&&x<=srv()&&!IL.on){endHire('ครบเวลาเหมารถตุ๊กตุ๊กแล้ว คนขับขอตัวไปรับลูกค้าคนอื่น เหมาใหม่ได้ที่จุดจอดรถตุ๊กตุ๊ก')}};
@@ -175,18 +175,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'เก็บร้านแล้ว '+M.hrTxt(s)+' '+M.nowTxt(p)+' ปิดเมนู',1);return false}
    const now=Date.now();if(now<IL.cpl){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
    const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.MWI[id].mx:c.mx,KM=Math.min(M.KMAX||60,st.BN||M.KMAX||60);
-   if(have+1>mx){tell('เจ้าถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
-   if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+KM+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
-   const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
+   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KM+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
+   const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
    if(!st.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    IL.cpb++;let t0=0,t=0;try{const A9=AUS(),g=M.ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=+M.CKD[g]||0}t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}
    IL.cpl=now+Math.min(3900,Math.round((t0+t)*1000)+150);
-   tell('เจ้าซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
+   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
  const cpM=w=>{try{const k=w?w.sk:-1,s=CPS[k],M=MKS();if(!s)return;if(!M||!M.ITM||typeof M.tNow!=='function')return tell(s.n+'ยังขายไม่ได้ตอนนี้ ลองใหม่อีกครั้ง',1);
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;return tell(s.n+'ยังไม่เปิด '+M.hrTxt(s)+' '+M.nowTxt(p)+' '+M.waitTxt(s.o,p)+' '+cpOpenTxt(p),1)}
    IL.cs=k;const it=s.it.map(id=>{const c=M.ITM[id],e=cpEff(c);return{t:M.lineOf(c)+(e?' '+e:''),id}}).concat([{t:'ฟังรายการและราคาทั้งแผง',a:'pl'},{t:'ฟังเวลาเปิดของทุกแผงในตลาดเจ้าพรหม',a:'hr'},{t:'ฟังวิธีซื้อ '+M.HOW33,a:'i'},{t:'ปิดเมนู',a:'x'}]);
    menu(s.n+' '+s.who+'ถามว่า รับอะไรดี'+s.pol,it,{mw:'iycs',ent:x=>{if(!x)return;if(x.a==='pl')return tell(cpPrice(s),1);if(x.a==='hr')return tell(cpHours(),1);if(x.a==='i')return tell(M.HOW33,1);if(x.a==='x'){shutCs();return tell('ปิดเมนู',1)}cpBuy(k,x.id)}})}catch(e){bad('เมนูแผงในตลาดเจ้าพรหม',e)}};
- const cpTick=()=>{try{if(mode==='menu'&&!!mn&&mn.mw==='iycs'&&!cpAt(IL.cs,5)){IL.cpx++;shutCs();tell('เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}}catch(e){bad('ปิดเมนูแผงในตลาดเจ้าพรหม',e)}};
+ const cpTick=()=>{try{if(mode==='menu'&&!!mn&&mn.mw==='iycs'&&!cpAt(IL.cs,5)){IL.cpx++;shutCs();tell('คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}}catch(e){bad('ปิดเมนูแผงในตลาดเจ้าพรหม',e)}};
  /* ข่าว F5 และคู่มือ U รอบ 243 */
  const H243='รอบ 243: แผงขายของกินในตลาดเจ้าพรหมเปิดแล้ว 7 แผง';
  const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด V เพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',

@@ -112,6 +112,17 @@ function conf(t,cb){prevMode=mode;mode='confirm';cbk=cb;confT=String(t==null?'':
 //#endregion [game 000340]
 
 //#region [game 000400] รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด … | A
+/* รอบ 250: ตัวแบ่งหมวดสถานที่ของเมนู M ทุกโลก ดูจากชนิดของจุดและชื่อ ลำดับหมวดตายตัว ไม่มีของตกหล่น (ที่ไม่เข้าหมวดไหนอยู่ จุดอื่นๆ) ตัวตรวจ CHK ข้างล่าง */
+const MPG250={min:12,R:[['ทางไป ประตู และบันได',w=>!!(w.gate||w.portal||w.door)||/^(ทาง|ประตู|บันได|ลิฟต์|สะพาน|ซอย|ด่าน|วงเวท|ข้ามไป)|ทางไป|ไปย่าน|ไปเขต|ทางเข้า|ทางออก|ทางขึ้น|ทางลง/.test(w.n)],
+ ['การเดินทาง สถานี และรถ',w=>/สถานี|ป้ายรถ|ท่าเรือ|รถไฟ|รถเมล์|รถตุ๊ก|วินมอเตอร์|มอเตอร์ไซค์รับจ้าง|ลานจอด|ที่จอดรถ|เช่ารถ|เช่าจักรยาน|ปั๊มน้ำมัน|เรือ|ช่องขายตั๋ว|ตู้จำหน่าย/.test(w.n)],
+ ['ร้านค้า ตลาด และของกิน',w=>!!w.shop||/ร้าน|แผง|ตลาด|เซเว่น|คาเฟ่|กาแฟ|ศูนย์อาหาร|ห้าง|โรงเตี๊ยม|หอการค้า|ช่างหลอม|โรงน้ำชา|ภัตตาคาร/.test(w.n)],
+ ['ผู้คน',w=>!!w.npc],
+ ['งานและอาชีพ',w=>/งาน|โกดัง|รับสมัคร|อาชีพ|กระดานภารกิจ|รถยก/.test(w.n)],
+ ['บ้าน อาคาร และสถานที่สำคัญ',w=>/บ้าน|คอนโด|ห้อง|อาคาร|ตึก|ถ้ำ|คฤหาสน์|หอ|ตำหนัก|วิหาร|วัด|โบราณ|พิพิธภัณฑ์|โรงพยาบาล|คลินิก|สวน|สระ|ฟิตเนส|ลาน|โรงเรียน|ธนาคาร|ไปรษณีย์|สำนัก|ศาล|พระราชวัง|เจดีย์|ป้อม/.test(w.n)]],
+ other:'จุดอื่นๆ'};
+function mpgOf250(L){const G=MPG250.R.map(r=>[r[0],[]]),O=[];(Array.isArray(L)?L:[]).forEach(w=>{if(!w||typeof w.n!=='string')return;const k=MPG250.R.findIndex(r=>{try{return r[1](w)}catch(e){return false}});if(k<0)O.push(w);else G[k][1].push(w)});if(O.length)G.push([MPG250.other,O]);return G.filter(g=>g[1].length)}
+CHK.push(()=>{const o=[];try{if(mode==='menu'&&mn&&/^แผนที่และจุดเชื่อมโยง .* หมวด/.test(String(mn.t))&&typeof mn.back!=='function')o.push('เมนู M: หน้าหมวดไม่มีทางกลับ');
+  const z=zoneAt(S.x,S.y);if(z&&mode==='menu'&&mn&&/^แผนที่และจุดเชื่อมโยง/.test(String(mn.t))){const L=mapPlaces(z),n=mpgOf250(L).reduce((a,g)=>a+g[1].length,0);if(n!==L.filter(w=>w&&typeof w.n==='string').length)o.push('เมนู M: แบ่งหมวดแล้วสถานที่ไม่ครบ '+n+' จาก '+L.length)}}catch(e){o.push('เมนู M: ตัวตรวจหมวดพัง '+e.message)}return o});
 const A={
 fwd(){move(S.f)},back(){move((S.f+4)%8)},left(){if(rl&&Date.now()<rlT)return cyc(-1);move((S.f+6)%8)},right(){if(rl&&Date.now()<rlT)return cyc(1);move((S.f+2)%8)},
 tl(){S.f=(S.f+7)%8;lastTurn=-1;say(DN[S.f]);beep(250,.03);try{HOOK.mpAct&&HOOK.mpAct('turn')}catch(e){}},tr(){S.f=(S.f+1)%8;lastTurn=1;say(DN[S.f]);beep(350,.03);try{HOOK.mpAct&&HOOK.mpAct('turn')}catch(e){}},
@@ -122,7 +133,12 @@ map(){const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเขตที�
     หมู่บ้านและทุ่งที่เดินต่อเนื่องกัน (open) เห็นสถานที่ของทุกเขตที่ต่อกัน มีชื่อเขตนำหน้า (เดิมเป็นตัวดักแยกในแพตช์ 15 ยุบรวมไว้ที่นี่แล้ว) */
  let CA=[];try{const f=z.mw&&window.__MW&&window.__MW.mapCats;if(typeof f==='function'){const r=f();if(Array.isArray(r))CA=r.filter(c=>c&&typeof c.t==='string'&&typeof c.open==='function').slice(0,4)}}catch(e){CA=[]}/* รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด ไม่ปนกับสถานที่ */
  const L=mapPlaces(z).filter(w=>!(z.mw&&w.crv));if(!L.length&&!CA.length)return say('เขต '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า');
- menu('แผนที่และจุดเชื่อมโยง '+((z.mw&&window.__MW&&window.__MW.mapName&&window.__MW.mapName())||z.n),CA.map(c=>({t:c.t,cat:c})).concat(L.map(w=>({t:(w.z===z.id?'':znm(w.z)+' : ')+w.n,w}))),{ent:x=>{if(x&&x.cat){try{x.cat.open()}catch(e){say('เปิดหมวดไม่สำเร็จ ลองกด M ใหม่')}return}goal=x.w;mode='play';say('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด');walk=true}})},
+ const ttl='แผนที่และจุดเชื่อมโยง '+((z.mw&&window.__MW&&window.__MW.mapName&&window.__MW.mapName())||z.n),row=w=>({t:(w.z===z.id?'':znm(w.z)+' : ')+w.n,w});
+ const ent=x=>{if(x&&x.cat){try{x.cat.open()}catch(e){say('เปิดหมวดไม่สำเร็จ ลองกด M ใหม่')}return}if(!x||!x.w)return;goal=x.w;mode='play';say('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด');walk=true};
+ /* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:30 "กด M สถานที่เยอะเกิน จัดเป็นหมวดหมู่"): สถานที่เกิน MPG250.min แห่ง เปิดเป็นหมวดก่อน (หมวดรถยนต์ของโลกปัจจุบันอยู่บนสุดตามเดิม) Enter เข้าหมวด Esc กลับหมวด บรรทัดท้ายสุดคือสถานที่ทั้งหมด */
+ if(L.length<=MPG250.min)return menu(ttl,CA.map(c=>({t:c.t,cat:c})).concat(L.map(row)),{ent});
+ const G=mpgOf250(L),top=()=>{menu(ttl,CA.map(c=>({t:c.t,cat:c})).concat(G.map(g=>({t:g[0]+' '+g[1].length+' แห่ง',mg:g})),[{t:'สถานที่ทั้งหมด '+L.length+' แห่ง',mg:['สถานที่ทั้งหมด',L]}]),{ent:x=>{if(!x||!x.mg)return ent(x);
+   menu(ttl+' หมวด'+x.mg[0],x.mg[1].map(row),{ent,back:()=>top(),backT:'↩ กลับหมวดสถานที่'})}})};top()},
 nav(){if(goal&&goal.mon&&(goal.mon.dead||!MS.includes(goal.mon)))goal=null;/* เป้าที่เป็นอสูรซึ่งตายแล้ว ล้างทิ้ง */if(!goal)return say('ยังไม่ได้เลือกเป้าหมาย กด M');say('เป้าหมาย '+goal.n+' อยู่ '+rel(goal.x-S.x,goal.y-S.y)+' รวมประมาณ '+Math.round(dist(S,goal))+' ก้าว')},
 radar(){const r=S.step>=10?30:15,z=zoneAt(S.x,S.y);const l=MS.filter(m=>!m.dead&&m.z===z.id&&dist(S,m)<=r).sort((a,b)=>dist(S,a)-dist(S,b));
  const OC9=(x,y)=>!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(x,y)>0));/* รอบ 212: ปุ่ม A รอบตัว ในอาคารของโลกปัจจุบันหาเฉพาะสิ่งที่อยู่ข้างใน อยู่ข้างนอกไม่หาสิ่งที่อยู่ข้างใน */const n=W.filter(w=>w.npc&&w.z===z.id&&dist(S,w)<=r&&OC9(w.x,w.y));const nd=ND.filter(a=>!a.dead&&a.z===z.id&&dist(S,a)<=r&&OC9(a.x,a.y));nd.slice(0,4).forEach(a=>say('สมุนไพร '+I[a.id].n+' '+rel(a.x-S.x,a.y-S.y)));if(!l.length&&!n.length&&!nd.length)return say('ไม่พบเป้าหมายรอบตัว');
@@ -320,7 +336,7 @@ function mobHoldOn(e,i,mm){e.addEventListener('pointerdown',ev=>{if(ev&&ev.butto
 function renderMob(){if(!isMob)return;const pMn=mobMn;mobMode=mode;mobMn=mn;const m=$('mob');$('pad').hidden=true;m.hidden=false;const H=c=>handle({code:c.replace('S+',''),shiftKey:c.startsWith('S+')});let L=[],kind=mode;if(mode!=='menu')mobSel=null;if(mode!=='play')mobLog=false;
  let cx=$('mobctx'),mm=$('mobmain');if(!cx||!mm){m.innerHTML='';cx=document.createElement('div');cx.id='mobctx';cx.setAttribute('role','group');cx.setAttribute('aria-label','ปุ่มตามสถานการณ์');cx.hidden=true;mm=document.createElement('div');mm.id='mobmain';m.appendChild(cx);m.appendChild(mm);mobSig='';mobCtxSig='~';mobKind=''}
  mobTop();
- if(mode==='menu'){kind=(mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]?'menu:sel':'menu';L.push([mn.t,null,'hdr']);L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}]);if(mn.back)L.push([mobSym(mn.backT||'กลับเข้ากระเป๋า'),()=>mn.back()]);
+ if(mode==='menu'){kind=(mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]?'menu:sel':'menu';L.push([mn.t,null,'hdr']);L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}]);if(mn.back)L.push([mobSym(mn.backT||'กลับเข้ากระเป๋า'),()=>mn.back()]);if(Array.isArray(mn.mobX))mn.mobX.forEach(b=>{if(Array.isArray(b)&&typeof b[0]==='string'&&typeof b[1]==='function')L.push([b[0],b[1]])});/* รอบ 250: ปุ่มเพิ่มของเมนูนั้น เช่น หมวดถัดไปในกระเป๋า */
   if((mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]){const xs=mn.items[mobSel],lrX=typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(xs));L.push(['เลือก: '+xs.t,null,'sel']);L.push([lrX?'กด Enter ที่บรรทัดนี้ (ฝัง ถอด หรือฟังวิธีใช้)':'ใช้หรือกิน (ของหลายชิ้นเลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Enter')}]);if(lrX){L.push(['ดูค่าวิญญาณและช่วงต่ำสุดสูงสุด (ลูกศรขวา)',()=>{mn.i=mobSel;H('ArrowRight')}]);L.push(['ล้างวิญญาณ ใช้หินล้างวิญญาณ 1 ก้อน (ลูกศรซ้าย)',()=>{mn.i=mobSel;mobSel=null;H('ArrowLeft')}])}if(mn.del)L.push([lrX?'สลายวิญญาณ ได้เศษหินคืน (Delete)':'ทิ้ง (เลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Delete')}]);L.push(['กลับไปรายการ',()=>{mobSel=null}])}
   else{mn.items.forEach((x,i)=>L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x)))){mobSel=i;mobSelI=i}else if(mn.ent)H('Enter');else say(x.t)}]));if(mn.items.length>8)L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}])}}
  else if(mode==='slot'){L.push(['เลือกปุ่มหมายเลขที่จะติดตั้ง '+SK[mn.pick].n,null,'hdr']);for(let d=1;d<=10;d++)L.push([String(d%10),()=>H('Digit'+(d%10))]);L.push(['ยกเลิก',()=>H('Escape')])}
@@ -467,7 +483,7 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
  const CRITNOW=/^ต่อสู้ผู้เล่น: |^คู่ต่อสู้ |ฟื้นที่ลานเกิด|ร่างระเบิดตาย|^เตือน เลือดเหลือน้อย/;window.__CRITNOW=CRITNOW;let lastHitSum=0;
  /* ตัวแปรของคิวเบื้องหลังรอบที่ 13: RPBUDGET = จำนวนตัวอักษรสูงสุดต่อรอบ (ยกเว้นบรรทัดแรกที่พูดเสมอ) RPQMAX = เพดานบรรทัดที่รอพูด MS_CH = เวลาโดยประมาณต่อตัวอักษรที่ตัวอ่านหน้าจอใช้ (ต้องปรับด้วยตัวอ่านหน้าจอจริง)
     RP_MIN = ช่วงห่างต่ำสุดระหว่างรอบ RP_MAX = ช่วงห่างสูงสุดที่รอตามความยาว (ข้อความยาวมากไม่รอเกินนี้ จะได้ไม่ชนอายุทิ้งของเรื่องอันตราย) STALE_GAP = ช่วงห่างต่ำสุดของประโยคสรุปข้อความเก่า ค่าอายุทิ้ง MSGTTL กับลำดับความสำคัญ MSGPRI อยู่ตารางเดียวต้นไฟล์ */
- const RPBUDGET=90,RPQMAX=6,MS_CH=45,RP_MIN=3000,RP_MAX=6000,STALE_GAP=10000;
+ const RPBUDGET=90,RPQMAX=60,MS_CH=45,RP_MIN=3000,RP_MAX=30000,STALE_GAP=10000;/* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:33): อ่านทุกข้อความต่อกันจนจบ ไม่ตัดเป็น และอีก N ข้อความ ไม่ทิ้งข้อความที่รอนาน ไม่บอกให้ไปอ่านในบันทึก RPQMAX จาก 6 เป็น 60 RP_MAX จาก 6 เป็น 30 วินาที รอบถัดไปจึงไม่พูดทับข้อความยาว RPBUDGET ไม่ใช้ตัดแล้ว */
  const ttlOf=k=>MSGTTL[k==='hit'?'mine':k]||8000;
  function msgKind(t){t=String(t||'');
   if(/เลือดเหลือน้อย|^เตือน |^อันตราย|ถูก.*สังหาร|ระบบตรวจพบ/.test(t))return'danger';if(/พลังรวม|^สวม|^ถอด/.test(t))return'sys';/* รอบ 124: ข้อความปุ่ม L ปุ่ม C และสวมถอดอุปกรณ์ มีคำว่า โจมตี ตามด้วยตัวเลข เดิมถูกนับเป็นหมวดต่อสู้ คนที่ปิดเสียงหมวดต่อสู้ใน F6 จึงกด L แล้วเงียบ สวมเกราะแล้วไม่บอกพลังรวม */
@@ -487,17 +503,17 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   function onMsg(t){if(!t)return;if(ANNRE.test(t)){lastUser=Date.now();window.__ANNN++;put(RA,t);try{const T=window.speechSynthesis;if(T){T.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(tts||window.__ANNTTS)T.speak(u)}}catch(e){}return}const crit161=CRITNOW.test(t);if(crit161){MQ.crit=(MQ.crit|0)+1;if(/พ่ายแพ้|ถูก.*(ฆ่า|สังหาร)|ฟื้นที่ลานเกิด|ร่างระเบิดตาย/.test(t)){bg=bg.filter(e=>!e||e.k!=='hit');lastHitSum=Date.now()}}/* แพ้หรือตายแล้ว การโดนตีที่ค้างอยู่ไม่ต้องพูด */if(performance.now()-uT<450||window.__UIN124>performance.now()||crit161){uq.push(t);if(!uPend){uPend=true;setTimeout(flushUser,0)}}else{if(S.quiet&&!urgent(t))return;
   const hit=/ โจมตี \d+ เหลือ \d+$| โจมตีเจ้า \d+ เหลือ \d+ จาก \d+/.test(t),now=Date.now();/* รอบ 161: ผู้เล่นและบริวารของเขาตีเจ้า นับรวมเป็นการโดนตี */
   if(!hit){const o=bg.find(e=>e.t===t);if(o){o.c=(o.c||1)+1;o.at=now;return}}/* ข้อความซ้ำกันในคิว รวมเป็นบรรทัดเดียวมีจำนวน */
-  bg.push({t,k:hit?'hit':msgKind(t),at:now,c:1});if(bg.length>40){bg.shift();MQ.over++}capQ()}}
+  bg.push({t,k:hit?'hit':msgKind(t),at:now,c:1});if(bg.length>RPQMAX+20){bg.shift();MQ.over++}capQ()}}
  const raw=Node.prototype.appendChild;
  L.appendChild=function(n){const r=raw.call(this,n);try{onMsg(n.textContent)}catch(e){}return r};
  /* 3) ข้อความเบื้องหลัง: ทิ้งที่เก่าเกินอายุ แล้วรวมสรุปไม่เกินงบตัวอักษร พูดบรรทัดสำคัญและใหม่ก่อน รอบถัดไปรอให้พูดจบโดยประมาณ ถ้ามีเรื่องอันตรายรอสั้นลง
     ที่ทิ้งเพราะเก่าไม่พูด ถ้าเก่าตั้งแต่ 3 บรรทัดขึ้นไปบอกครั้งเดียว (ไม่ถี่กว่า 10 วินาที) force = หน้าเกมกลับมาให้เห็นอีกครั้ง */
  function flushBg(force){const now=Date.now();
-  if(bg.length){const keep=[];bg.forEach(e=>{const age=now-e.at;if(age>ttlOf(e.k)){MQ.old++;if(age>MQ.maxAge)MQ.maxAge=age;if(e.k!=='hit')MQ.ps++}else keep.push(e)});if(keep.length!==bg.length)bg=keep}
+  if(bg.length){const keep=[];bg.forEach(e=>{const age=now-e.at;if(e.k==='hit'&&age>ttlOf(e.k)){/* รอบ 250 ทิ้งตามอายุเฉพาะบรรทัดโดนตี ข้อความอื่นอ่านทุกบรรทัด */MQ.old++;if(age>MQ.maxAge)MQ.maxAge=age;if(e.k!=='hit')MQ.ps++}else keep.push(e)});if(keep.length!==bg.length)bg=keep}
   if(!bg.length&&MQ.ps<3){MQ.ps=0;return}
   if(mode==='input')return;
   const hot=bg.some(e=>e.k==='danger')||(S.hp<mhp()*.3&&bg.some(e=>e.k==='hit'));
-  if(!force){if(now-lastUser<(hot?800:2500))return;if(now<bgEnd)return}
+  if(!force){if(now-lastUser<(hot?800:2500))return;if(now<bgEnd&&!hot)return}/* รอบ 250 เรื่องอันตรายไม่ต้องรอข้อความยาวอ่านจบ */
   lastBg=now;MQ.flushes++;
   const q=bg.splice(0);let hit=0;const rest=[];let autoLine=null;
   q.forEach(e=>{if(e.k==='hit')hit++;else if(/^ออโต้: /.test(e.t))autoLine=e.t;else{const o=rest.find(r=>r.t===e.t);if(o){o.c+=e.c||1;if(e.at>o.at)o.at=e.at}else rest.push({t:e.t,k:e.k,at:e.at,c:e.c||1})}});
@@ -506,12 +522,12 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   if(hit){const s=(S.hp<mhp()*.3?'อันตราย ':'')+'ถูกโจมตี '+hit+' ครั้ง เลือด '+Math.floor(S.hp)+' จาก '+mhp();out.push(s);used+=s.length}
   if(autoLine){out.push(autoLine);used+=autoLine.length}
   const pick=[];
-  for(const e of rest){const s=e.c>1?e.t+' รวม '+e.c+' ครั้ง':e.t;if(pick.length&&used+s.length>RPBUDGET)break;pick.push({e,s});used+=s.length}
-  pick.sort((a,b)=>(a.e.k==='danger'?0:1)-(b.e.k==='danger'?0:1)||a.e.at-b.e.at).forEach(p=>{const age=now-p.e.at;if(age>ttlOf(p.e.k))MQ.badOld++;MQ.lat.push([p.e.k,age]);if(MQ.lat.length>200)MQ.lat.shift();out.push(p.s)});
+  for(const e of rest){const s=e.c>1?e.t+' รวม '+e.c+' ครั้ง':e.t;pick.push({e,s});used+=s.length}
+  pick.sort((a,b)=>(a.e.k==='danger'?0:1)-(b.e.k==='danger'?0:1)||a.e.at-b.e.at).forEach(p=>{const age=now-p.e.at;MQ.lat.push([p.e.k,age]);if(MQ.lat.length>200)MQ.lat.shift();out.push(p.s)});
   MQ.said+=pick.length;
   const more=rest.length-pick.length;
-  if(more>0)out.push('และอีก '+more+' ข้อความ กดปุ่มอัญประกาศเลื่อนอ่านในบันทึก');
-  if(MQ.ps>=3&&now-MQ.staleAt>STALE_GAP){MQ.staleAt=now;out.push('ข้ามข้อความ '+MQ.ps+' รายการ เพราะมาถี่เกินหรือเก่าแล้ว เลื่อนอ่านได้ในบันทึก กดปุ่มอัญประกาศ')}
+  if(more>0)MQ.over+=more;/* รอบ 250 อ่านครบทุกบรรทัด more เป็น 0 เสมอ */
+  if(MQ.ps>=3&&now-MQ.staleAt>STALE_GAP)MQ.staleAt=now;/* รอบ 250 ไม่บอกให้ไปอ่านในบันทึก */
   MQ.ps=0;
   if(!out.length)return;const t=out.join('. ');bgEnd=now+Math.min(RP_MAX,Math.max(RP_MIN,t.length*MS_CH));put(RP,t);ttsSay(t,false)}
  setInterval(()=>{try{flushBg()}catch(e){}},1000);
@@ -528,7 +544,7 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   const nh=bg.filter(e=>e&&e.k!=='hit').length;
   if(nh>RPQMAX+2)o.push('ข้อความ: คิวรอพูดเกินเพดาน '+RPQMAX+' บรรทัด (มี '+nh+')');
   if(bg.some(e=>!e||typeof e.t!=='string'||!MSGTTL[e.k==='hit'?'mine':e.k]||!Number.isFinite(e.at)))o.push('ข้อความ: มีบรรทัดในคิวที่ไม่มีชนิดหรือเวลา');
-  else if(!document.hidden&&bg.some(e=>now-e.at>2*ttlOf(e.k)+2000))o.push('ข้อความ: มีบรรทัดค้างในคิวนานกว่าสองเท่าของอายุทิ้ง');
+  else if(!document.hidden&&bg.some(e=>e.k==='hit'&&now-e.at>2*ttlOf(e.k)+2000))o.push('ข้อความ: มีบรรทัดค้างในคิวนานกว่าสองเท่าของอายุทิ้ง');
   if(MQ.badOld>0)o.push('ข้อความ: เคยพูดข้อความที่เก่าเกินอายุทิ้ง '+MQ.badOld+' ครั้ง');
   if(MQ.replayBad>0)o.push('ข้อความ: เคยพูดแชทที่เก่าเกินกำหนดตอนเริ่มฟัง '+MQ.replayBad+' ครั้ง');
   return o};

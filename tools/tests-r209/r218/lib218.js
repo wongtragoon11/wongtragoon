@@ -34,7 +34,7 @@ const rules = A => A.ev("({bad:window.__MW.run('all').map(r=>r.id),err:window.__
 const ROAM = /^อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;
 const chk = async A => (await A.chk()).filter(t => !ROAM.test(String(t)));
 const BADT = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
-const badSay = y => (y || []).filter(t => typeof t !== 'string' || !t.trim() || BADT.test(t));
+const badSay = y => (y || []).filter(t => typeof t !== 'string' || !t.trim() || (BADT.test(t) && !/^ข้อความประจำวัน /.test(t)));/* รอบ 250: ชุดทดสอบที่เลื่อนนาฬิกาหลายชั่วโมง รันใกล้เที่ยงคืนแล้วข้ามวัน เกมอ่านข้อความประจำวันของวันใหม่ (ข้อความของผู้บงการ มีคำว่า ผู้พัฒนา) ไม่นับเป็นข้อความเสีย ด่านเคยตกเพราะเวลาที่รัน รุ่นก่อนแก้ก็ตก */
 // เดินไปถึงที่หมายที่เลือกจากเมนู M แบบผู้เล่นจริง: กด M เลือกชื่อ รอจนหยุดเดิน
-const walkM = async (A, re, ms) => { await playMode(A); await key(A, 'm', 500); const r = await pick(A, re); if (r.err) return r; await wait(A, '!walk', ms || 60000); await sleep(500); r.p = await pos(A); return r };
+const walkM = async (A, re, ms) => { await playMode(A); await key(A, 'm', 500); const m0 = await A.st(); if (m0.mode === 'menu' && m0.items && !m0.items.some(t => re.test(t || '')) && m0.items.some(t => /^สถานที่ทั้งหมด /.test(t || ''))) await pick(A, /^สถานที่ทั้งหมด /);/* รอบ 250 เมนู M แบ่งหมวด */ const r = await pick(A, re); if (r.err) return r; await wait(A, '!walk', ms || 60000); await sleep(500); r.p = await pos(A); return r };
 module.exports = { boot, key, hear, wait, pick, playMode, menuAt, tp, face, step, pos, g, setv, tx, spy, sl, ac, rules, chk, badSay, walkM, sleep, J, L, MWX, MWY };

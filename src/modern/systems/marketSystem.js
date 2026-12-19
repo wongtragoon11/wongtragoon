@@ -118,13 +118,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const p=tNow();if(!isOpen(s,p)){MK.deny++;closeM();tell(stName(k)+'เก็บร้านแล้ว '+hrTxt(s)+' '+nowTxt(p)+' ปิดเมนู',1);return false}
    const now=Date.now();if(now<MK.lock){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:c.mx;
-   if(have+1>mx){tell('เจ้าถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
-   if(!(id in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
-   const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
+   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
+   const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);
-   tell('เจ้าซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+' '+cashNow()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
+   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+' '+cashNow()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
  /* ---------- เมนูของแผง ---------- */
  const title=s=>stName(s.k)+' '+s.who+'ถามว่า รับอะไรดี'+s.pol;
  const stM=k=>{try{const s=SI[k];if(!s)return;const p=tNow();
@@ -137,9 +137,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const put=()=>MW.npcPut(HND,DO);
  /* ---------- เดินเข้าตลาด: บอกครั้งเดียวต่อการเข้า ไม่ถี่กว่า 1 นาที ไม่บอกตอนนั่งในรถหรือตอนเมนูเปิดอยู่ ---------- */
  const riding=()=>{try{const C9=MW.sys.car,B9=MW.sys.bike;return !!((C9&&typeof C9.on==='function'&&C9.on())||(B9&&typeof B9.on==='function'&&B9.on()))}catch(e){return false}};
- const inTick=now=>{if(mode==='menu'&&!!mn&&mn.mw==='mkst'&&!inMk(3)){closeM();tell('เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}/* ถูกพาออกจากตลาดตอนเมนูเปิดอยู่ (เพื่อนเรียกไป ขึ้นรถของคนอื่น) เมนูซื้อของไม่ค้าง */
+ const inTick=now=>{if(mode==='menu'&&!!mn&&mn.mw==='mkst'&&!inMk(3)){closeM();tell('คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}/* ถูกพาออกจากตลาดตอนเมนูเปิดอยู่ (เพื่อนเรียกไป ขึ้นรถของคนอื่น) เมนูซื้อของไม่ค้าง */
   const s=inMk(0);if(s===!!MK.in)return;MK.in=s?1:0;if(!s||!MW.inMw||riding()||mode!=='play'||now-MK.annT<ANNGAP)return;MK.annT=now;MK.ent++;const p=tNow(),L=openList(p);
-  tell('เจ้าเดินเข้ามาในตลาดนัดรื่นรมย์ แผงเรียงสองแถวตามทางเดินกลาง '+(L.length?'ตอนนี้เปิดอยู่ '+L.length+' แผง กด Tab เลือกแผง แล้วเดินไปกด Enter':'ตอนนี้ปิดทุกแผง แผงแรกของเช้าวันใหม่เปิด 5 นาฬิกา '+waitTxt(5,p)))};
+  tell('คุณเดินเข้ามาในตลาดนัดรื่นรมย์ แผงเรียงสองแถวตามทางเดินกลาง '+(L.length?'ตอนนี้เปิดอยู่ '+L.length+' แผง กด Tab เลือกแผง แล้วเดินไปกด Enter':'ตอนนี้ปิดทุกแผง แผงแรกของเช้าวันใหม่เปิด 5 นาฬิกา '+waitTxt(5,p)))};
  /* ---------- ชุดเสียงที่ต้องถอดรหัส (ระบบเสียงถาม ctxFiles): แก้วน้ำแข็งเมื่อถือน้ำแก้วของตลาด เสียงเงินเมื่ออยู่ใกล้ตลาด ---------- */
  const sndNeed=()=>{const o=[];try{const ST=STM();if(!MW.inMw||!ST||!ST.has())return o;const b=ST.get('bag')||{};if(Object.keys(b).some(k=>b[k]>0&&ITM[k]&&ITM[k].cup))o.push('mwice','mwstraw','mwslurp');if(inMk(SNDR))o.push('mwbill','mwcoin')}catch(e){}return o};
  /* ---------- เสียงของตลาด (รอบ 234) เสียงบันทึกจริงจากชุดเสียงที่ผู้บงการส่งมา ตารางชุดเสียงอยู่ใน audioSystem.js (mwmkamb mwmkfry mwmkboil mwmkcut mwmkpour)
@@ -197,7 +197,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ข่าว F5 และคู่มือ U ของรอบ 234 (เสียงของตลาด) ตัวตรวจตอนเริ่มของเกมบังคับว่าข่าวทุกรอบต้องมีคู่มือละเอียดของตัวเอง (window.__GOPEN รหัสรอบ) ---------- */
  const H234='รอบ 234: เสียงของตลาดนัดรื่นรมย์ บรรยากาศผู้คนและเสียงทำอาหารของแผง';
  const NB234=['ตลาดนัดรื่นรมย์มีเสียงบรรยากาศผู้คนแล้ว เริ่มได้ยินเมื่ออยู่ห่างขอบตลาดไม่เกิน '+AMB.R+' ก้าว ยิ่งเดินเข้าใกล้ยิ่งดัง ดังที่สุดเมื่ออยู่ในตลาด แผงเปิดมากเสียงผู้คนยิ่งหนาแน่น ช่วง 4 ถึง 5 นาฬิกาที่ปิดทุกแผง ตลาดเงียบ',
-  'แผงที่ทอดหรือผัด แผงที่ต้มหรือลวก รถเข็นผลไม้สด และแผงน้ำชง มีเสียงทำอาหารดังมาจากตำแหน่งของแผงเป็นระยะ เมื่อแผงเปิดอยู่และเจ้าอยู่ห่างแผงไม่เกิน '+LV.R+' ก้าว ฟังทิศของเสียงเพื่อเดินไปหาแผงได้',
+  'แผงที่ทอดหรือผัด แผงที่ต้มหรือลวก รถเข็นผลไม้สด และแผงน้ำชง มีเสียงทำอาหารดังมาจากตำแหน่งของแผงเป็นระยะ เมื่อแผงเปิดอยู่และคุณอยู่ห่างแผงไม่เกิน '+LV.R+' ก้าว ฟังทิศของเสียงเพื่อเดินไปหาแผงได้',
   'ตอนซื้อ ของที่ทอดหรือผัดมีเสียงทอดในกระทะ ของที่ต้มหรือลวกมีเสียงน้ำเดือด ผลไม้หั่นชิ้นมีเสียงมีดหั่น น้ำชงและน้ำเต้าหู้มีเสียงเทน้ำลงแก้ว จบแล้วจึงเป็นเสียงจ่ายเงิน',
   'อยู่ในร้านกาแฟหรือในอาคาร เสียงผู้คนของตลาดจะเบาและทึบลง เมื่อปิดเสียงบรรยากาศของเกม เสียงของตลาดปิดด้วย',
   'เสียงทั้งหมดเป็นเสียงบันทึกจริง ของปิ้งย่าง ส้มตำ และน้ำผลไม้ปั่น ยังไม่มีเสียงทำอาหาร เพราะยังไม่มีเสียงบันทึกจริงของเตาถ่าน ครก และเครื่องปั่นที่ตรงกับของจริง',
@@ -213,7 +213,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT234);if(!e){G.push([TT234,GD234.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD234.length||e[1].some((t,i)=>t!==GD234[i])){e[1]=GD234.slice();f++}}}catch(e){}return f};
  /* ---------- ข้อความทั้งหมด ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
- const ALLT=()=>{const L=[PSRC33,HOW33,H233,TT233,hoursAll(),'ปิดเมนู','เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',nowTxt({h:12,mi:20,s:0}),waitTxt(5,{h:4,mi:10,s:0}),'ฟังรายการและราคาทั้งแผง','ฟังเวลาเปิดของทุกแผงในตลาด','ฟังที่มาของราคา'].concat(NB233,NB234,[H234,TT234],Object.values(DO));
+ const ALLT=()=>{const L=[PSRC33,HOW33,H233,TT233,hoursAll(),'ปิดเมนู','คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',nowTxt({h:12,mi:20,s:0}),waitTxt(5,{h:4,mi:10,s:0}),'ฟังรายการและราคาทั้งแผง','ฟังเวลาเปิดของทุกแผงในตลาด','ฟังที่มาของราคา'].concat(NB233,NB234,[H234,TT234],Object.values(DO));
   SL.forEach(s=>{L.push(title(s),priceList(s),stName(s.k),hrTxt(s))});IT.forEach(r=>{const c=ITM[r[0]];if(c)L.push(c.n,c.u,lineOf(c))});return L};
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   try{const ST=STM(),A9=AUS(),W0=Wd(),GD=GDS(),L9=LF(),M=MT();

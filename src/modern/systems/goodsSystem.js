@@ -31,8 +31,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   fr:{n:'ผลไม้สด',at:'mwqfr',ps:[['mwpickp',0]]},
   ic:{n:'ไอศกรีม',at:'mwqic',ps:[['mwpickp',0]]},
   hf:{n:'อาหารร้อนจากตู้หน้าเคาน์เตอร์',at:'mwqhf',ps:[['mwtray',0,1],['mwtong',.5],['mwtray',1.7,2]],pk:['เปิดตู้อาหารร้อน ใช้ที่คีบหยิบ','']},
-  cfh:{n:'กาแฟและเครื่องดื่มร้อน',at:'mwqcf',ps:[['mwpot',0],['mwcupf',.9]],pk:['พนักงานชง','ให้ เจ้ารับแก้วร้อนมา']},
-  cfi:{n:'กาแฟและเครื่องดื่มเย็น',at:'mwqcf',ps:[['mwice',0],['mwcupf',1.1],['mwstraw',3.1]],pk:['พนักงานตักน้ำแข็งแล้วชง','ให้ เสียบหลอดเรียบร้อย เจ้ารับแก้วมา']},
+  cfh:{n:'กาแฟและเครื่องดื่มร้อน',at:'mwqcf',ps:[['mwpot',0],['mwcupf',.9]],pk:['พนักงานชง','ให้ คุณรับแก้วร้อนมา']},
+  cfi:{n:'กาแฟและเครื่องดื่มเย็น',at:'mwqcf',ps:[['mwice',0],['mwcupf',1.1],['mwstraw',3.1]],pk:['พนักงานตักน้ำแข็งแล้วชง','ให้ เสียบหลอดเรียบร้อย คุณรับแก้วมา']},
   cfs:{n:'น้ำหวานเกล็ดหิมะ',at:'mwqcf',ps:[['mwice',0],['mwstraw',1.3]],pk:['กด','จากตู้ลงแก้ว เสียบหลอด']},
   bk:{n:'เบเกอรี่และขนมปัง',at:'mwqbk',ps:[['mwpickp',0]]},
   sa:{n:'ขนมกรุบกรอบ',at:'mwqsa',ps:[['mwpickp',0]]},
@@ -479,36 +479,36 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dayNo=()=>{try{const T9=TM();return Math.floor(((T9&&T9.gNow?T9.gNow():Date.now())+25200000)/86400000)}catch(e){return Math.floor(Date.now()/86400000)}};
  const newsTxt=()=>{let d='';try{const T9=TM();d=T9?T9.dateTxt(T9.parts()):''}catch(e){}const CR=MW.sys.career;let a='',b='';try{if(CR&&CR.priceTxt)a=CR.priceTxt();if(CR&&CR.adTxt)b=CR.adTxt()}catch(e){}
   return 'หนังสือพิมพ์รายวัน ฉบับ'+(d||'วันนี้')+' '+[b,a,TIPS[dayNo()%TIPS.length]].filter(Boolean).join(' ')};
- const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'เจ้ากำลัง'+HM.H.busy+' ทำให้เสร็จก่อน'}catch(e){}return ''};
+ const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'คุณกำลัง'+HM.H.busy+' ทำให้เสร็จก่อน'}catch(e){}return ''};
  const use=id=>{try{const c=CAT[id],ST=STM();if(!c||!c.use||!ST||!ST.has())return false;if(!MW.inMw){return false}
    if(!have(id)){MW.tell('ในกระเป๋าไม่มี'+nm(id)+'แล้ว');return false}const why=blocked();if(why){MW.tell(why);return false}const now=Date.now();
    if(c.use==='wipe'||c.use==='mist'){
-    if(eneNow()>=ENEMAX){MW.tell('ตอนนี้เจ้าสดชื่นดีอยู่แล้ว เก็บ'+nm(id)+'ไว้ใช้ตอนเพลีย');return false}
+    if(eneNow()>=ENEMAX){MW.tell('ตอนนี้คุณสดชื่นดีอยู่แล้ว เก็บ'+nm(id)+'ไว้ใช้ตอนเพลีย');return false}
     if(now<(G.cd.fresh||0)){MW.tell('เพิ่ง'+(c.use==='mist'?'ฉีดหน้า':'เช็ดหน้า')+'ไป ผิวยังเย็นอยู่ ใช้ได้อีกครั้งในอีก '+waitTxt(G.cd.fresh-now));return false}
     const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('ใช้'+nm(id)+'ไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.cd.fresh=now+FRESHCD;G.n++;G.wipe++;
     if(c.use==='mist'){fx('mwspray');fx('mwspray',.7);act('mwspray')}else{fx('mwwrap');fx('mwcloth',.9);act('mwtowel')}
-    MW.tell((c.use==='mist'?'เจ้าหลับตาแล้วฉีดสเปรย์น้ำแร่ใส่หน้า ละอองเย็นชื่นใจ':(r.fresh&&(c.uses||1)>1?'เจ้าแกะห่อทิชชู่เปียก ดึงออกมา 1 แผ่น เช็ดหน้าและต้นคอ':c.uses>1?'เจ้าดึงทิชชู่เปียกออกมา 1 แผ่น เช็ดหน้าและต้นคอ':'เจ้าฉีกซองผ้าเย็น คลี่ออกเช็ดหน้าและต้นคอ เย็นสบาย'))+' สดชื่นขึ้น '+((c.g|0)/10)+' '+((c.uses||1)>1?(r.left>0?'ใช้ได้อีก '+r.left+' ครั้ง ':'ใช้หมดแล้ว ทิ้ง'+(c.use==='mist'?'ขวด':'ห่อ')+'เปล่า '):'')+'ตอนนี้ '+stat());return true}
+    MW.tell((c.use==='mist'?'คุณหลับตาแล้วฉีดสเปรย์น้ำแร่ใส่หน้า ละอองเย็นชื่นใจ':(r.fresh&&(c.uses||1)>1?'คุณแกะห่อทิชชู่เปียก ดึงออกมา 1 แผ่น เช็ดหน้าและต้นคอ':c.uses>1?'คุณดึงทิชชู่เปียกออกมา 1 แผ่น เช็ดหน้าและต้นคอ':'คุณฉีกซองผ้าเย็น คลี่ออกเช็ดหน้าและต้นคอ เย็นสบาย'))+' สดชื่นขึ้น '+((c.g|0)/10)+' '+((c.uses||1)>1?(r.left>0?'ใช้ได้อีก '+r.left+' ครั้ง ':'ใช้หมดแล้ว ทิ้ง'+(c.use==='mist'?'ขวด':'ห่อ')+'เปล่า '):'')+'ตอนนี้ '+stat());return true}
    if(c.use==='news'){const t=newsTxt();const r=spend(id,null);if(!r){MW.tell('อ่านไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);act('mwpage');
-    MW.tell('เจ้ากางหนังสือพิมพ์ออกอ่าน '+t+' อ่านจบแล้วพับทิ้งลงถังขยะ');return true}
+    MW.tell('คุณกางหนังสือพิมพ์ออกอ่าน '+t+' อ่านจบแล้วพับทิ้งลงถังขยะ');return true}
    if(c.use==='mag'){if(now<(G.cd.read||0)){MW.tell('เพิ่งอ่านจบไปบทหนึ่ง พักสายตาก่อน อ่านต่อได้ในอีก '+waitTxt(G.cd.read-now));return false}
     const L=MAG[id]||[],n=c.uses||1,i0=n-leftOf(id),art=L[Math.max(0,Math.min(L.length-1,i0))]||'';const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('อ่านไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
     G.cd.read=now+READCD;G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);fx('mwpage',4.4);act('mwpage');
-    MW.tell('เจ้าเปิด'+nm(id)+'อ่าน '+art+' อ่านแล้วผ่อนคลาย สดชื่นขึ้น '+((c.g|0)/10)+' '+(r.left>0?'เหลืออีก '+r.left+' บทความ':'อ่านครบทุกบทความแล้ว วางนิตยสารทิ้งไว้ให้คนอื่นอ่านต่อ'));return true}
+    MW.tell('คุณเปิด'+nm(id)+'อ่าน '+art+' อ่านแล้วผ่อนคลาย สดชื่นขึ้น '+((c.g|0)/10)+' '+(r.left>0?'เหลืออีก '+r.left+' บทความ':'อ่านครบทุกบทความแล้ว วางนิตยสารทิ้งไว้ให้คนอื่นอ่านต่อ'));return true}
    if(c.use==='cat'){if(nearCat())return catFeed(id);MW.tell(nm(id)+' ใช้ให้อาหารแมวจรในสวนสาธารณะรื่นรมย์ เดินไปหาแมวที่ข้างลานกลางสวนแล้วกด Enter');return false}
    return false}catch(e){G.err++;MW.er('goods','ใช้ของ',e);return false}};
  /* ---------- แมวจรในสวน ---------- */
  const catPt=()=>{try{const W0=Wd();return W0?W0.PT.find(p=>p.npc==='mwcat')||null:null}catch(e){return null}};
  const nearCat=()=>{const p=catPt();return !!p&&MW.inMw&&Math.hypot(p.x-S.x,p.y-S.y)<=3.5};
  const catFood=()=>['catf','catl'].filter(k=>have(k)>0);
- const catFeed=id=>{try{const c=CAT[id];if(!c||c.use!=='cat'||!have(id)){MW.tell('เจ้าไม่มีอาหารแมวในกระเป๋า');return false}const now=Date.now();
+ const catFeed=id=>{try{const c=CAT[id];if(!c||c.use!=='cat'||!have(id)){MW.tell('คุณไม่มีอาหารแมวในกระเป๋า');return false}const now=Date.now();
    if(now<G.catT){MW.tell('แมวเพิ่งกินอิ่มไป นอนเลียขนอยู่ ยังไม่หิว ลองมาใหม่ในอีก '+waitTxt(G.catT-now));fx('mwpurr',0,.5);return false}
    const r=spend(id,eneUp(20));if(!r){MW.tell('ให้อาหารแมวไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.catT=now+CATCD;G.fed++;G.n++;
    fx('mwwrap');fx('mwmeow',.8);fx('mwcate',1.6);fx('mwpurr',4.9);act('mwcat');
-   MW.tell('เจ้าฉีกซอง'+(id==='catl'?'ขนมแมวเลีย':'อาหารแมวเปียก')+' แมวจรสามตัววิ่งมาคลอเคลียที่ขา ร้องเหมียว แล้วก้มกินอย่างเอร็ดอร่อย ตัวสีส้มกินเสร็จก็ครางเบาๆ เจ้ารู้สึกอิ่มใจ สดชื่นขึ้น 2 '+((c.uses||1)>1?(r.left>0?'ในแพ็กเหลืออีก '+r.left+' ซอง':'หมดแพ็กแล้ว'):''));return true}catch(e){G.err++;MW.er('goods','ให้อาหารแมว',e);return false}};
- function catM(){try{const L=catFood();const it=[];L.forEach(k=>it.push({t:'ให้'+nm(k)+' เจ้ามี '+have(k)+' '+CAT[k].u+(CAT[k].uses>1?' ใช้ได้อีก '+leftOf(k)+' ครั้งในชิ้นที่เปิดอยู่':''),k}));
+   MW.tell('คุณฉีกซอง'+(id==='catl'?'ขนมแมวเลีย':'อาหารแมวเปียก')+' แมวจรสามตัววิ่งมาคลอเคลียที่ขา ร้องเหมียว แล้วก้มกินอย่างเอร็ดอร่อย ตัวสีส้มกินเสร็จก็ครางเบาๆ คุณรู้สึกอิ่มใจ สดชื่นขึ้น 2 '+((c.uses||1)>1?(r.left>0?'ในแพ็กเหลืออีก '+r.left+' ซอง':'หมดแพ็กแล้ว'):''));return true}catch(e){G.err++;MW.er('goods','ให้อาหารแมว',e);return false}};
+ function catM(){try{const L=catFood();const it=[];L.forEach(k=>it.push({t:'ให้'+nm(k)+' คุณมี '+have(k)+' '+CAT[k].u+(CAT[k].uses>1?' ใช้ได้อีก '+leftOf(k)+' ครั้งในชิ้นที่เปิดอยู่':''),k}));
    it.push({t:'ลูบหัวแมว',a:'pet'},{t:'แมวจรสามตัวอาศัยอยู่ข้างลานกลางสวน ตัวสีส้ม ตัวสีขาวดำ และตัวลายสลิด ซื้ออาหารแมวได้ที่ชั้นของใช้ในร้านสะดวกซื้อรื่นรมย์ ซองละ 15 บาท',a:'i'},{t:'ปิดเมนู',a:'x'});
    menu('แมวจรในสวน',it,{mw:'cat',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;if(x.k)return catFeed(x.k);
-    if(x.a==='pet'){fx('mwmeow');fx('mwpurr',.7,.6);act('mwcat');return MW.tell('เจ้าย่อตัวลงลูบหัวแมวตัวสีส้ม มันหลับตาพริ้มแล้วครางเบาๆ')}MW.tell('ปิดเมนู')}})}catch(e){G.err++;MW.er('goods','เมนูแมว',e)}}
+    if(x.a==='pet'){fx('mwmeow');fx('mwpurr',.7,.6);act('mwcat');return MW.tell('คุณย่อตัวลงลูบหัวแมวตัวสีส้ม มันหลับตาพริ้มแล้วครางเบาๆ')}MW.tell('ปิดเมนู')}})}catch(e){G.err++;MW.er('goods','เมนูแมว',e)}}
  const catTick=now=>{try{if(!MW.inMw||now<G.meowT)return;G.meowT=now+14000+Math.random()*22000;const p=catPt();if(!p)return;const d=Math.hypot(p.x-S.x,p.y-S.y);if(d>32||d<1)return;const A9=AUS();if(A9&&A9.fxAt)A9.fxAt('mwmeow',p.x,p.y,34,.5)}catch(e){G.err++}};
  /* ---------- เมนูกระเป๋า: ของใช้กด Enter แล้วใช้ ของกินบอกให้กด V (ระบบร่างคนธรรมดาเรียกจากเมนูกระเป๋า) ---------- */
  const bagEnt=id=>{try{if(usable(id)){const r=use(id);return {used:r,close:!have(id)}}}catch(e){G.err++;MW.er('goods','ใช้ของจากกระเป๋า',e)}return null};

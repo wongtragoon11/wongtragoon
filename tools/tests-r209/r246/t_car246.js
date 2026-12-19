@@ -92,7 +92,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   const cell = await A.ev(`(()=>{const b=${CR}.body(),s=new Set(b.map(c=>c[0]+','+c[1]));for(const c of b)for(const d of [[0,1],[0,-1],[1,0],[-1,0]]){const x=c[0]+d[0],y=c[1]+d[1];if(!s.has(x+','+y)&&window.__MW.sys.dist.walkAt(x,y))return [x,y,-d[0],-d[1]]}return null})()`);
   if (cell) { await at(cell[0], cell[1]); await face(cell[2], cell[3]); await sleep(300) }
   y = await hearA(() => key(A, 'ArrowUp', 500), 300); r = await A.ev(`({x:S.x,y:S.y})`);
-  T('ช3 เดินชนรถที่จอดอยู่ในย่านแสงตะวัน เดินทะลุไม่ได้ เกมบอกว่าชนรถ', !!cell && r.x === cell[0] && r.y === cell[1] && y.some(t => /ชนรถเช่าของเจ้า/.test(t)), { cell, r, y });
+  T('ช3 เดินชนรถที่จอดอยู่ในย่านแสงตะวัน เดินทะลุไม่ได้ เกมบอกว่าชนรถ', !!cell && r.x === cell[0] && r.y === cell[1] && y.some(t => /ชนรถเช่าของคุณ/.test(t)), { cell, r, y });
   // ---------- ซ ตัวกันทั้งหมด ข้อความ ----------
   await playMode(A); await sleep(4500); const hz = await health(); const bs = badSay(ALL);
   T('ซ1 ตัวกันทุกข้อผ่าน ไม่มีข้อผิดพลาดของระบบรถ ตัวสร้างเมือง โทรศัพท์ และแผนที่', hz.ok, hz);

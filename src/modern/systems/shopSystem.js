@@ -41,8 +41,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pickTxt=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c];if(sec&&Array.isArray(sec.pk))return sec.pk[0]+nm(id)+sec.pk[1]+(GD.CAT[id]&&GD.CAT[id].toast?' พนักงานอบร้อนให้':'')+' '}catch(e){}return 'หยิบ'+nm(id)};
  const pickOne=id=>{try{const P=PROD[id],ST=STM();if(!P||!ST||!ST.has())return false;if(!inStore()){MW.tell('ต้องอยู่ในร้านก่อนจึงหยิบของได้');return false}total();
    if(B.n>=MAXB){MW.tell('ตะกร้าเต็มแล้ว ใส่ได้ไม่เกิน '+MAXB+' ชิ้น ไปจ่ายเงินที่เคาน์เตอร์ก่อน');return false}
-   const have=(ST.get('bag')||{})[id]|0,mx=ST.MWI[id]?ST.MWI[id].mx:99;if(have+(B.it[id]|0)+1>mx){MW.tell('เจ้าถือ'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id)+' ในกระเป๋ามีอยู่แล้ว '+have+' '+un(id));return false}
-   {const bg=ST.get('bag')||{},ks=Object.keys(bg).concat(Object.keys(B.it).filter(k=>!(k in bg)));if(ks.indexOf(id)<0&&ks.length>=KMAX){MW.tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ของในกระเป๋ากับในตะกร้ารวมกันครบแล้ว หยิบชนิดใหม่ไม่ได้ กินหรือใช้ของเดิมให้หมดสักชนิดก่อน');return false}}
+   const have=(ST.get('bag')||{})[id]|0,mx=ST.MWI[id]?ST.MWI[id].mx:99;if(have+(B.it[id]|0)+1>mx){MW.tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id)+' ในกระเป๋ามีอยู่แล้ว '+have+' '+un(id));return false}
+   {const bg=ST.get('bag')||{},ks=Object.keys(bg).concat(Object.keys(B.it).filter(k=>!(k in bg)));if(ks.indexOf(id)<0&&ks.length>=KMAX){MW.tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ของในกระเป๋ากับในตะกร้ารวมกันครบแล้ว หยิบชนิดใหม่ไม่ได้ กินหรือใช้ของเดิมให้หมดสักชนิดก่อน');return false}}
    B.it[id]=(B.it[id]|0)+1;total();pickSnd(id,P);act('mwpick');
    MW.tell(pickTxt(id,P)+'ใส่ตะกร้า ราคา '+P.p+' บาท ในตะกร้ามี '+B.n+' ชิ้น รวม '+B.sum+' บาท');return true}catch(e){SS.err++;MW.er('shop','หยิบของ',e);return false}};
  const cnt=c=>Object.keys(PROD).filter(k=>PROD[k].c===c).length;
@@ -62,25 +62,25 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return CAT0.map(c=>CATN[c]+' '+Object.keys(PROD).filter(k=>PROD[k].c===c).map(k=>nm(k)+' '+PROD[k].p+' บาท').join(' ')).join(' ')+(n?' และยังมีสินค้าอีก '+n+' อย่างใน '+more.length+' หมวด ฟังราคาได้ที่ตู้หรือชั้นของแต่ละหมวด':'')};
  const pay=()=>{try{const ST=STM(),E=EC();if(!ST||!ST.has()||!E)return false;total();if(!B.n){MW.tell('ตะกร้าว่าง ยังไม่มีของให้คิดเงิน');return false}
    if(!inStore()){clear();MW.tell('ต้องจ่ายเงินที่เคาน์เตอร์ในร้าน');return false}
-   const cash=E.cash();if(cash===null||cash<B.sum){MW.tell('เงินสดไม่พอ ของในตะกร้าราคา '+B.sum+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(B.sum-(cash||0))+' บาท วางของคืนบางชิ้น หรือไปทำงานหาเงินก่อน กด G ดูงาน');return false}
+   const cash=E.cash();if(cash===null||cash<B.sum){MW.tell('เงินสดไม่พอ ของในตะกร้าราคา '+B.sum+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(B.sum-(cash||0))+' บาท วางของคืนบางชิ้น หรือไปทำงานหาเงินก่อน กด G ดูงาน');return false}
    const it=Object.assign({},B.it),sum=B.sum,n=B.n,heat=Object.keys(it).some(k=>PROD[k].heat);
    const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
    if(!ok){MW.tell('คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า ลองใหม่อีกครั้ง');return false}
    clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
-   MW.tell('พนักงานสแกนสินค้า '+n+' ชิ้น รวม '+sum+' บาท '+(heat?'อุ่นอาหารให้จนร้อน ':'')+'เจ้าจ่ายเงินสด รับของใส่ถุง พนักงานกล่าวว่า ขอบคุณค่ะ '+(E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดคงเหลือ'):'')+' กด V เพื่อกินหรือดื่ม');return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
+   MW.tell('พนักงานสแกนสินค้า '+n+' ชิ้น รวม '+sum+' บาท '+(heat?'อุ่นอาหารให้จนร้อน ':'')+'คุณจ่ายเงินสด รับของใส่ถุง พนักงานกล่าวว่า ขอบคุณค่ะ '+(E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดคงเหลือ'):'')+' กด V เพื่อกินหรือดื่ม');return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
  const ret=()=>{total();const n=B.n;clear();if(n){SS.ret+=n;fx('mwput')}return n};
- function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const it=B.n?[{t:'จ่ายเงิน '+B.sum+' บาท ของ '+B.n+' ชิ้น เจ้ามี'+((E&&E.cashTxt())||'เงินสด 0 บาท'),a:'pay'},{t:'ฟังของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด ไม่ซื้อแล้ว',a:'ret'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}]
+ function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const it=B.n?[{t:'จ่ายเงิน '+B.sum+' บาท ของ '+B.n+' ชิ้น คุณมี'+((E&&E.cashTxt())||'เงินสด 0 บาท'),a:'pay'},{t:'ฟังของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด ไม่ซื้อแล้ว',a:'ret'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}]
     :[{t:'ตะกร้ายังว่าง เลือกของจากตู้แช่หรือชั้นวางก่อน แล้วกลับมาจ่ายเงินที่นี่',a:'i'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}];
    menu('เคาน์เตอร์คิดเงิน',it,{mw:'cash',ent:x=>{if(!x)return;if(x.a==='bk')return MW.tell(basketTxt(),1);if(x.a==='pl')return MW.tell(priceList(),1);if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;
-    if(x.a==='pay')pay();else if(x.a==='ret'){const n=ret();MW.tell(n?'เจ้าวางของ '+n+' ชิ้นคืนที่เคาน์เตอร์ ไม่ได้ซื้อ':'ตะกร้าว่างอยู่แล้ว')}else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูเคาน์เตอร์',e)}}
+    if(x.a==='pay')pay();else if(x.a==='ret'){const n=ret();MW.tell(n?'คุณวางของ '+n+' ชิ้นคืนที่เคาน์เตอร์ ไม่ได้ซื้อ':'ตะกร้าว่างอยู่แล้ว')}else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูเคาน์เตอร์',e)}}
  /* ---------- มุมน้ำร้อน ---------- */
- const fill=()=>{try{const ST=STM(),L9=LF();if(!ST||!ST.has())return false;const b=ST.get('bag')||{};if(!((b.noodle|0)>0)){MW.tell('เจ้าไม่มีบะหมี่ถ้วยที่ยังไม่ได้เติมน้ำร้อน หยิบได้ที่ชั้นขนมกลางร้าน แล้วจ่ายเงินก่อน');return false}
-   const mx=ST.MWI.noodleh.mx;if((b.noodleh|0)>=mx){MW.tell('เจ้าถือบะหมี่ที่เติมน้ำร้อนแล้วได้ไม่เกิน '+mx+' ถ้วย กินของเดิมก่อน');return false}
+ const fill=()=>{try{const ST=STM(),L9=LF();if(!ST||!ST.has())return false;const b=ST.get('bag')||{};if(!((b.noodle|0)>0)){MW.tell('คุณไม่มีบะหมี่ถ้วยที่ยังไม่ได้เติมน้ำร้อน หยิบได้ที่ชั้นขนมกลางร้าน แล้วจ่ายเงินก่อน');return false}
+   const mx=ST.MWI.noodleh.mx;if((b.noodleh|0)>=mx){MW.tell('คุณถือบะหมี่ที่เติมน้ำร้อนแล้วได้ไม่เกิน '+mx+' ถ้วย กินของเดิมก่อน');return false}
    const ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;d.bag.noodle--;if(d.bag.noodle===0)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
    SS.nood++;if(L9)L9.L.noodT=Date.now()+NOODMS;fx('mwbox');fx('mwpour',.5);act('mwhot');
    setTimeout(()=>{try{const T2=STM();/* เติมถ้วยใหม่ซ้อนเข้ามาระหว่างรอ เวลาถูกเลื่อนออกไป ตัวจับเวลาของถ้วยก่อนต้องไม่บอกว่าพร้อม (ถ้วยล่าสุดมีตัวจับเวลาของตัวเอง) */if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่ถ้วยครบ 3 นาทีแล้ว เส้นนุ่มกำลังดี กด V เลือกกินได้')}catch(e){}},NOODMS+500);
-   MW.tell('เจ้าฉีกฝาบะหมี่ถ้วย เติมน้ำร้อนจนถึงขีด ปิดฝาไว้ รอ 3 นาทีให้เส้นนุ่ม แล้วกด V เลือกกิน');return true}catch(e){SS.err++;MW.er('shop','เติมน้ำร้อน',e);return false}};
- function hotM(){try{if(crHit('mwhot'))return;const ST=STM(),n=ST&&ST.has()?((ST.get('bag')||{}).noodle|0):0;menu('มุมน้ำร้อน',[{t:'เติมน้ำร้อนใส่บะหมี่ถ้วย เจ้ามี '+n+' ถ้วยที่ยังไม่ได้เติม',a:'fill'},{t:'ปิดเมนู',a:'x'}],{mw:'hot',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='fill')fill();else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูน้ำร้อน',e)}}
+   MW.tell('คุณฉีกฝาบะหมี่ถ้วย เติมน้ำร้อนจนถึงขีด ปิดฝาไว้ รอ 3 นาทีให้เส้นนุ่ม แล้วกด V เลือกกิน');return true}catch(e){SS.err++;MW.er('shop','เติมน้ำร้อน',e);return false}};
+ function hotM(){try{if(crHit('mwhot'))return;const ST=STM(),n=ST&&ST.has()?((ST.get('bag')||{}).noodle|0):0;menu('มุมน้ำร้อน',[{t:'เติมน้ำร้อนใส่บะหมี่ถ้วย คุณมี '+n+' ถ้วยที่ยังไม่ได้เติม',a:'fill'},{t:'ปิดเมนู',a:'x'}],{mw:'hot',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='fill')fill();else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูน้ำร้อน',e)}}
  /* ---------- ประตูอัตโนมัติ ---------- */
  const GUIDE='ตู้แช่เครื่องดื่มและตู้แช่ข้าวกล่องอยู่ติดผนังด้านตะวันออก ชั้นขนมอยู่กลางร้าน เคาน์เตอร์คิดเงินอยู่ทางตะวันตกของประตู มุมน้ำร้อนอยู่ติดผนังด้านตะวันตก ป้ายรับสมัครงานอยู่ข้างประตู ผนังด้านตะวันออกยังมีตู้แช่ผลไม้สด ตู้แช่ของว่างและขนมหวาน และตู้แช่แข็งไอศกรีม ชั้นวางกลางร้าน 3 แถวมีเบเกอรี่ ขนมกรุบกรอบ ถั่วและของอบแห้ง ช็อกโกแลตและลูกอม บิสกิต และของใช้ มุมกาแฟสดกับตู้อาหารร้อนอยู่หน้าเคาน์เตอร์ กด M เลือกจุดในร้านแล้วเดินไปได้ ในร้านเมนู M มีแต่จุดในร้านและประตูทางออก หยิบของใส่ตะกร้าก่อน แล้วไปจ่ายเงินที่เคาน์เตอร์';
  const doorTick=now=>{const s=inStore();if(s===!!SS.in)return;SS.in=s?1:0;if(!MW.inMw){clear();return}
@@ -88,8 +88,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "ประตูเลื่อนก็มีแต่เสียงเลื่อน ไม่มีเสียงปิด"): ประตูเลื่อนปิดเองหลังคนเดินผ่าน 2.6 วินาที เสียงปิดเป็นไฟล์บันทึกจริงของประตูบานเดียวกับเสียงเปิด (FilmCow sliding door large close 2 และ 3 ที่มีในเกมแล้ว r_s5close_1 r_s5close_2) */
    try{const A9=MW.sys.audio;if(A9&&A9.play)A9.play('r_s5close_'+(1+Math.floor(Math.random()*2)),{g:.6,bus:'sfx',att:.005,rel:.08,at:2.6})}catch(e){}}
   const W0=Wd();
-  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง เจ้าเข้ามาใน'+W0.bn(S.x,S.y).s+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
-  else{SS.out++;const n=ret();MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เจ้าออกมาที่ลานหน้าร้าน'+(n?' ของในตะกร้า '+n+' ชิ้นที่ยังไม่ได้จ่ายเงิน เจ้าวางคืนไว้ที่เคาน์เตอร์แล้ว':''))}};
+  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง คุณเข้ามาใน'+W0.bn(S.x,S.y).s+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
+  else{SS.out++;const n=ret();MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด คุณออกมาที่ลานหน้าร้าน'+(n?' ของในตะกร้า '+n+' ชิ้นที่ยังไม่ได้จ่ายเงิน คุณวางคืนไว้ที่เคาน์เตอร์แล้ว':''))}};
  const HND={mwcash:cashM,mwcool:coolM,mwmeal:mealM,mwshelf:shelfM,mwhot:hotM};
  const DO={mwcash:'จ่ายเงินที่เคาน์เตอร์',mwcool:'เลือกเครื่องดื่มจากตู้แช่',mwmeal:'เลือกข้าวกล่องจากตู้แช่',mwshelf:'เลือกของจากชั้นวาง',mwhot:'เติมน้ำร้อนใส่บะหมี่ถ้วย'};
  /* รอบ 218: จุดขายหมวดใหม่ 11 จุด (ชนิดจุดและคำบอกอยู่ในตารางสินค้ากลาง) */

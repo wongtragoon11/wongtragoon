@@ -242,11 +242,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    for(let d=Math.max(0,inLn);d<=u.P.len+.01;d+=.5){const r=d-inLn;if(r<=c){const f=c>0?r/c:0;o.push([pa[0]+(pb[0]-pa[0])*f,pa[1]+(pb[1]-pa[1])*f])}else{const q=u.ts-(r-c);o.push([B.ax+B.dx*q,B.ay+B.dy*q])}}}catch(e){}return o};
  const tailHit=(u,l,t)=>tailPts(u).some(q=>Math.abs(q[0]-l)<=1&&Math.abs(q[1]-t)<=1);
  /* ---------- คำพูดอัตโนมัติ ---------- */
- const TX={yield:(th)=>th+'ชะลอจอดให้เจ้าข้าม',stopMe:th=>th+'จอดรอให้เจ้าข้าม',hard:(th,n)=>'อันตราย '+th+'เบรกกะทันหันห่าง '+n+' ก้าว บีบแตรใส่เจ้า',
-  walk:(d)=>'อันตราย เจ้าเดินลงถนน รถกำลังมาทาง'+d,none:'ไม่มีรถในระยะ',far:'ไม่มีถนนรถวิ่งใกล้ตัว',main:'ถนนเลียบเมือง',okX:'ข้ามได้ ไม่มีรถกำลังมาในระยะปลอดภัย',waitX:'รอก่อน รถกำลังมา',
-  goX:'ข้ามถนนเลียบเมืองที่ทางม้าลาย',onRoad:'เจ้ายืนอยู่บนผิวถนน ระวังรถ',vilOk:'ทางสะดวก',vilCar:'มีรถกำลังมา ชิดขอบทางไว้',outW:'ฟังรถได้เฉพาะในโลกปัจจุบัน',
-  wait4me:(th,a,b)=>th+'จอดรอให้เจ้าหลบ ก้าวไปทาง'+a+'หรือ'+b+' ให้พ้นช่องทางรถ',
-  danger:(w,B)=>'อันตราย '+[w?'เจ้าเดินลงถนน รถกำลังมาทาง'+w:'',B.length?B.map(b=>b.th+'เบรกกะทันหันห่าง '+b.n+' ก้าว').join(' และ ')+' บีบแตรใส่เจ้า':''].filter(Boolean).join(' ')};
+ const TX={yield:(th)=>th+'ชะลอจอดให้คุณข้าม',stopMe:th=>th+'จอดรอให้คุณข้าม',hard:(th,n)=>'อันตราย '+th+'เบรกกะทันหันห่าง '+n+' ก้าว บีบแตรใส่คุณ',
+  walk:(d)=>'อันตราย คุณเดินลงถนน รถกำลังมาทาง'+d,none:'ไม่มีรถในระยะ',far:'ไม่มีถนนรถวิ่งใกล้ตัว',main:'ถนนเลียบเมือง',okX:'ข้ามได้ ไม่มีรถกำลังมาในระยะปลอดภัย',waitX:'รอก่อน รถกำลังมา',
+  goX:'ข้ามถนนเลียบเมืองที่ทางม้าลาย',onRoad:'คุณยืนอยู่บนผิวถนน ระวังรถ',vilOk:'ทางสะดวก',vilCar:'มีรถกำลังมา ชิดขอบทางไว้',outW:'ฟังรถได้เฉพาะในโลกปัจจุบัน',
+  wait4me:(th,a,b)=>th+'จอดรอให้คุณหลบ ก้าวไปทาง'+a+'หรือ'+b+' ให้พ้นช่องทางรถ',
+  danger:(w,B)=>'อันตราย '+[w?'คุณเดินลงถนน รถกำลังมาทาง'+w:'',B.length?B.map(b=>b.th+'เบรกกะทันหันห่าง '+b.n+' ก้าว').join(' และ ')+' บีบแตรใส่คุณ':''].filter(Boolean).join(' ')};
  let sayT=0;
  /* ข้อความอัตโนมัติของจราจรทุกข้อความห่างกันอย่างน้อย 3 วินาที (กฎเหล็กข้อ 4 คำพูดไม่ทับกัน ข้อตรวจ V210-2 ข้อ 10) คำเตือนอันตรายในรอบลูปเดียวรวมเป็นข้อความเดียว */
  const tell=t=>{const now=Date.now();if(now-sayT<3000)return false;{const CR9=MW.sys.car;if(CR9&&CR9.on&&CR9.on())return false}/* รอบ 223: นั่งในรถยนต์เช่าอยู่ ไม่พูดคำเตือนของคนเดินถนน (เดินลงถนน จอดให้ข้าม) เสียงแตรและเบรกของรถคันอื่นยังดังตามจริง */sayT=now;TF.sayN++;return MW.tell(t)};
@@ -343,7 +343,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      if(!fo||fo.s<ns-u.P.len-.5){const p0=RG.ptOf(u.ln,u.s),p1=RG.ptOf(u.ln,ns);u.s=ns;u.v=Math.min(u.v,4);u.a=0;u.st=u.v<.3?'stopped':'brake';u.why=u.v<.3?'car':'';if(u.v<.3&&!u.stopT)u.stopT=LS.simT;if(p0&&p1){u.ox=p0[0]-p1[0];u.oy=p0[1]-p1[1];u.oT=1;u.oD=1}placeOne(u);TF.yN=(TF.yN|0)+1;return 'back'}/* ถอยไปหลังช่องที่ต้องใช้ ความเร็วไม่เกิน 4 เมตรต่อวินาที (ไม่หยุดกะทันหันให้คันหลังชน) */}}}
    u.gone=1;keepIf(LS.V,w=>!w.gone);index(LS);TF.yN=(TF.yN|0)+1;return 'gone'}catch(e){TF.err++;MW.er('traffic','รถหลบให้รถของผู้เล่น',e);return ''}};
  /* รถจอดรอผู้เล่นอยู่ (ต่างฝ่ายต่างรอ) บอกให้ก้าวออกด้านข้างให้พ้นช่องทาง (ข้อตรวจ V210-2 ข้อ 8) */
- const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้เจ้าหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};
+ const bumpTxt=u=>{if(u.v>=.3)return 'อันตราย '+u.P.th+'กำลังวิ่งผ่านตรงหน้า ก้าวลงไม่ได้';if(u.pm&&u.why==='ped'){const L=laneOf(u.ln),a=L?dirName(L.dy,-L.dx):'',b=L?dirName(-L.dy,L.dx):'';return a&&b?TX.wait4me(u.P.th,a,b):u.P.th+'จอดรอให้คุณหลบ ก้าวออกด้านข้างให้พ้นช่องทางรถ'}return 'ชน'+u.P.th+'ที่จอดอยู่ตรงหน้า เดินอ้อมหรือรอให้รถไปก่อน'};
  /* ยืนห่างผิวถนนไม่เกิน 3 ก้าว (ปุ่มตามสถานการณ์ของเมนูโทรศัพท์) */
  const nearRoad=()=>{try{if(!MW.in1)return false;const W0=Wd(),RG=CY().RG,p=W0.loc(S.x,S.y);if(!p)return false;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(RG.lanesAtL(p[0]+dx,p[1]+dy).some(id=>RG.lane[id].cls!=='soi'))return true}return false}/* เฉพาะถนนเลียบเมืองและถนนรื่นรมย์ (ถนนซอยหน้าบ้านไม่ขึ้นปุ่ม ข้อตรวจ V210-2 ข้อ 17) */catch(e){return false}};
  /* ---------- ปุ่ม ฟังรถ บนแผงปุ่มสัมผัส (มีเฉพาะในโลกปัจจุบัน นอกนั้นซ่อน ตัวอ่านหน้าจอไม่เห็น) ปุ่มเรียกตัวรับปุ่มของเกมเหมือนกด T ผ่านตัวกั้นคำสั่งของร่างคนธรรมดา ---------- */

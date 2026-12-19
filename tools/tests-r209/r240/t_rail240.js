@@ -22,7 +22,7 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist';
   const tabAll = async () => { await playMode(A); const out = []; let none = '';
     for (let i = 0; i < 24; i++) { const y = await hearA(() => key(A, 'Tab', 140), 240); const t = y.filter(x => /^ที่ \d+ จาก \d+ /.test(x))[0]; if (!t) { none = y.join(' / '); break } const m = /^ที่ (\d+) จาก (\d+) (.*?) (?:อยู่ตรงนี้|ข้างหน้า|ด้านหลัง|ทางซ้าย|ทางขวา)/.exec(t); const n = m ? m[3] : t; if (out.includes(n)) break; out.push(n); if (m && out.length >= +m[2]) break }
     return { out, none } };
-  const mapAll = async () => { await playMode(A); await key(A, 'm', 450); const m = await A.st(); await playMode(A); return (m.items || []).filter(t => t && !/^(ยกเลิก|ปิด|กลับ)/.test(t)) };
+  const mapAll = async () => { await playMode(A); await key(A, 'm', 450); let m = await A.st(); if (m.items && m.items.some(t => /^สถานที่ทั้งหมด /.test(t || ''))) { await pick(A, /^สถานที่ทั้งหมด /); m = await A.st() }/* รอบ 250 เมนู M แบ่งหมวด */ await playMode(A); return (m.items || []).filter(t => t && !/^(ยกเลิก|ปิด|กลับ)/.test(t)) };
   const cnt = (a, re) => a.filter(t => re.test(t)).length;
   await spy(A);
   // ---------- ก ตัวกันและตารางเวลา ----------
@@ -59,9 +59,9 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist';
   await key(A, 'Shift+N', 300); await wait(A, '!walk', 30000); await sleep(400); p = await at(MR);
   T('ง2 กด Tab เลือกบันไดขึ้นชานชาลา 1 แล้วกด Shift N เดินอัตโนมัติไปถึงตีนบันไดในชั้นด้านในประตูกั้น', !!got && p.l === 87 && p.t === 13 && p.z === 'mwr1', { got, p });
   await tpa(MR, 85, 7); await sleep(300); await setU(4); y = await hearA(() => key(A, 'Enter', 400), 700); let s1 = await trs(); await sleep(2500); let s2 = await trs();
-  T('ง3 ขบวนจอดประตูเปิด กด Enter ขึ้นรถได้ ยืนในตู้ตอนประตูยังเปิด เสียงข้างนอกหายไป เหลือไม่เกิน 1 ใน 20 (รอบ 242 ผู้บงการสั่ง)', s1.on === 1 && y.some(t => /^เจ้าก้าวเข้าตู้รถไฟฟ้า/.test(t)) && s2.amb === .05 && (s2.zn === '' || (s2.zn === 'r_mwrsta_1' && s2.zg < .01)) && s2.zlp <= 1600, { y, s1, s2 });
+  T('ง3 ขบวนจอดประตูเปิด กด Enter ขึ้นรถได้ ยืนในตู้ตอนประตูยังเปิด เสียงข้างนอกหายไป เหลือไม่เกิน 1 ใน 20 (รอบ 242 ผู้บงการสั่ง)', s1.on === 1 && y.some(t => /^คุณก้าวเข้าตู้รถไฟฟ้า/.test(t)) && s2.amb === .05 && (s2.zn === '' || (s2.zn === 'r_mwrsta_1' && s2.zg < .01)) && s2.zlp <= 1600, { y, s1, s2 });
   a = await tabAll(); b = await mapAll();
-  T('ง4 อยู่ในตู้ กด Tab เกมบอกว่าอยู่ในรถเลือกเป้าหมายไม่ได้ เมนู M ไม่มีของบนสถานีให้เลือก', a.out.length === 0 && /เจ้ายืนอยู่ในตู้รถไฟฟ้า/.test(a.none) && /อยู่ในรถเลือกเป้าหมายไม่ได้/.test(a.none) && cnt(b, /สถานี|ทางเดินลอยฟ้า/) === 0, { a, b });
+  T('ง4 อยู่ในตู้ กด Tab เกมบอกว่าอยู่ในรถเลือกเป้าหมายไม่ได้ เมนู M ไม่มีของบนสถานีให้เลือก', a.out.length === 0 && /คุณยืนอยู่ในตู้รถไฟฟ้า/.test(a.none) && /อยู่ในรถเลือกเป้าหมายไม่ได้/.test(a.none) && cnt(b, /สถานี|ทางเดินลอยฟ้า/) === 0, { a, b });
   await setU(20 + 37); await sleep(3200); let s3 = await trs();
   T('ง5 รถวิ่งกลางทาง ประตูปิด เสียงบรรยากาศข้างนอกเหลือไม่เกิน 1 ใน 20 และทึบ เสียงในตู้เบา (ไม่เกิน .2) และทึบ ไม่ใช่เสียงขบวนจากข้างนอก', s3.on === 1 && s3.amb === .05 && (s3.zg === -1 || (s3.zg >= 0 && s3.zg < .02)) && s3.sr === 'in' && s3.sg > .05 && s3.sg <= .2001 && s3.mg > .03 && s3.mg <= .21 && s3.mlp <= 1200, s3);
   y = await hearA(async () => { await setU(20 + 75 + 2); await sleep(1500) }, 200); p = await at(MR); await sleep(3200); let s4 = await trs();

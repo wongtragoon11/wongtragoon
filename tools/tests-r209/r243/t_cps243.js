@@ -32,13 +32,13 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   await setGT(420); y = await enter(528, 286); s = await st();
   T('ข2 7 โมงเช้า กด Enter ที่แผงหมูปิ้ง เปิดเมนูของแผง พ่อค้าถามว่ารับอะไรดี', s.mode === 'menu' && s.mw === 'iycs' && y.some(t => /แผงหมูปิ้งและข้าวเหนียว พ่อค้าถามว่า รับอะไรดีครับ/.test(t)) && s.items.some(t => /^หมูปิ้ง ไม้ละ 10 บาท/.test(t || '')), { y, s });
   y = await buy(/^หมูปิ้ง ไม้ละ 10 บาท/); s = await st();
-  T('ข3 เลือกหมูปิ้ง จ่าย 10 บาท ของเข้ากระเป๋า เมนูยังเปิดอยู่ให้ซื้อเพิ่ม', s.cash === 990 && s.kamp === 1 && s.mw === 'iycs' && y.some(t => /^เจ้าซื้อหมูปิ้ง 1 ไม้ จ่ายเงินสด 10 บาท พ่อค้าใส่ถุงยื่นให้/.test(t)), { y, s });
+  T('ข3 เลือกหมูปิ้ง จ่าย 10 บาท ของเข้ากระเป๋า เมนูยังเปิดอยู่ให้ซื้อเพิ่ม', s.cash === 990 && s.kamp === 1 && s.mw === 'iycs' && y.some(t => /^คุณซื้อหมูปิ้ง 1 ไม้ จ่ายเงินสด 10 บาท พ่อค้าใส่ถุงยื่นให้/.test(t)), { y, s });
   await unlock(); y = await hearA(async () => { r = await A.ev(`[${IS}.cpBuy(6,'kamp'),${IS}.cpBuy(6,'kamp')]`) }, 600); s = await st();
   T('ข4 กดซื้อซ้ำติดกันระหว่างคนขายทอนเงิน ได้ของครั้งเดียว หักเงินครั้งเดียว', r[0] === true && r[1] === false && s.cash === 980 && s.kamp === 2 && y.some(t => /กำลังทอนเงินและหยิบของให้อยู่/.test(t)), { y, s, r });
   y = await buy(/^ข้าวเหนียว ห่อละ 10 บาท/); s = await st();
-  T('ข5 รอคนขายเสร็จแล้วซื้อข้าวเหนียวต่อได้ เงินหักถูก', s.cash === 970 && s.kakn === 1 && y.some(t => /^เจ้าซื้อข้าวเหนียว 1 ห่อ/.test(t)), { y, s });
+  T('ข5 รอคนขายเสร็จแล้วซื้อข้าวเหนียวต่อได้ เงินหักถูก', s.cash === 970 && s.kakn === 1 && y.some(t => /^คุณซื้อข้าวเหนียว 1 ห่อ/.test(t)), { y, s });
   y = await hearA(async () => { await step(528, 276); await sleep(1200) }, 300); s = await st();
-  T('ข6 เดินห่างจากแผงขณะเมนูเปิด เมนูปิดเอง เกมบอก', s.mode !== 'menu' && y.some(t => /^เจ้าอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง/.test(t)), { y, s });
+  T('ข6 เดินห่างจากแผงขณะเมนูเปิด เมนูปิดเอง เกมบอก', s.mode !== 'menu' && y.some(t => /^คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง/.test(t)), { y, s });
   await unlock(); y = await hearA(async () => { r = await A.ev(`${IS}.cpBuy(6,'kamp')`) }, 400); s = await st();
   T('ข7 อยู่ห่างแผงซื้อไม่ได้ ไม่หักเงิน', r === false && s.cash === 970 && s.kamp === 2 && y.some(t => /^ต้องยืนที่แผงหมูปิ้งและข้าวเหนียวก่อนจึงซื้อได้/.test(t)), { y, s, r });
   await setv(A, 'cash', 5); y = await enter(528, 286); y = await buy(/^ข้าวเหนียว ห่อละ 10 บาท/); s = await st();
@@ -51,7 +51,7 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   for (let k = 0; k < 7; k++) { y = await enter(PT[k][0], PT[k][1]); s = await st(); ok.push(s.mw === 'iycs' && y.some(t => t.indexOf(nm[k] + ' ') === 0) ? 1 : 0); await playMode(A) }
   T('ค1 9 โมงเช้าทั้ง 7 แผงเปิด กด Enter ที่แต่ละแผงได้เมนูของแผงนั้นถูกแผง', ok.every(v => v === 1), { ok, nm });
   y = await enter(470, 256); y = await buy(/^ก๋วยเตี๋ยวหมูน้ำใส ถ้วยละ 50 บาท/); s = await st();
-  T('ค2 แผงก๋วยเตี๋ยว ซื้อก๋วยเตี๋ยวหมูน้ำใส 50 บาท ของเข้ากระเป๋า', s.kens === 1 && s.cash === 950 && y.some(t => /^เจ้าซื้อก๋วยเตี๋ยวหมูน้ำใส 1 ถ้วย/.test(t)), { y, s });
+  T('ค2 แผงก๋วยเตี๋ยว ซื้อก๋วยเตี๋ยวหมูน้ำใส 50 บาท ของเข้ากระเป๋า', s.kens === 1 && s.cash === 950 && y.some(t => /^คุณซื้อก๋วยเตี๋ยวหมูน้ำใส 1 ถ้วย/.test(t)), { y, s });
   await tpa(490, 268); await sleep(300); const tb = []; for (let i = 0; i < 6; i++) { const q = await hearA(() => key(A, 'Tab', 250), 400); q.forEach(t => tb.push(t)) }
   T('ค3 กด Tab ในตลาดเจอแผงขายของ', tb.some(t => /แผง.{2,40} ในตลาดเจ้าพรหม/.test(t)), tb.slice(0, 8));
   r = await A.ev(`(()=>{const N=typeof NEWS!=='undefined'&&Array.isArray(NEWS)?NEWS.find(n=>n&&n.gd==='r243'):null;return {n:!!N,ok:${IS}.newsOk243(),b:N?N.b.length:0}})()`);

@@ -68,22 +68,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const npcSeq=(id,sw)=>{const o=[];let pv=0;expand(id,sw).forEach(k=>{if(k===pv)return;pv=k;const s=sSnd(k,id);o.push([s[0],s[1]])});return o};/* พนักงานชง: ขั้นที่ซ้ำติดกัน (ช็อตคู่ สตีมสองรอบ น้ำเชื่อมหลายครั้ง) เล่นเสียงครั้งเดียว */
  const npcMake=(id,sw,t0)=>{let t=t0>0?t0:0;npcSeq(id,sw).forEach(a=>{fxi(a[0],a[1],t);t+=dur(a[0],a[1])+.15});return t};
  const buy=(id,sw)=>{try{const m=MI[id],ST=STM(),E=EC();sw=sw|0;if(!m||!ST||!ST.has()||!E||sw<0||sw>3)return false;
-   if(B.on){tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);return false}
+   if(B.on){tell('คุณกำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);return false}
    if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
-   const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้เจ้าอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
+   const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้คุณอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
-   if(have+1>mx){tell('เจ้าถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
-   if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าของเจ้าใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
-   const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ '+nm(id)+' ราคา '+m.p+' บาท เจ้ามี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(m.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
+   if(have+1>mx){tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
+   const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ '+nm(id)+' ราคา '+m.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(m.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
    if(!ok){tell('สั่งไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
-   tell('เจ้าสั่ง'+nm(id)+' '+SW[sw]+' จ่ายเงินสด '+m.p+' บาท พนักงานกล่าวว่า ขอบคุณค่ะ รอสักครู่นะคะ แล้วลงมือชงให้ทีละขั้น',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
- const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' เจ้าเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
+   tell('คุณสั่ง'+nm(id)+' '+SW[sw]+' จ่ายเงินสด '+m.p+' บาท พนักงานกล่าวว่า ขอบคุณค่ะ รอสักครู่นะคะ แล้วลงมือชงให้ทีละขั้น',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
+ const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
  const priceList=()=>KAT.map((k,i)=>k+' '+MN.filter(r=>r[4]===i).map(r=>nm(r[0])+' '+r[1]+' บาท').join(' ')).join(' ')+' ทุกเมนูเลือกความหวานได้ ไม่หวาน หวานน้อย หวานปกติ หรือหวานมาก';
  const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
- function ordM(){try{if(B.on)return tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
+ function ordM(){try{if(B.on)return tell('คุณกำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
    const it=KAT.map((k,i)=>({t:k+' '+MN.filter(r=>r[4]===i).length+' เมนู',k:i})).concat([{t:'ฟังเมนูและราคาทั้งร้าน',a:'pl'},{t:'ฟังวิธีสั่ง '+HOWO,a:'i'},{t:'ฟังที่มาของราคา',a:'src'},{t:'ปิดเมนู',a:'x'}]);
    menu('เคาน์เตอร์สั่งเครื่องดื่ม '+cfN(),it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
  const katM=k=>{try{const L=MN.filter(r=>r[4]===k);if(!L.length)return;
@@ -115,20 +115,20 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   +'ผิดขั้นดาวลด ผิด 3 ครั้งแก้วเสีย ชงเสร็จแล้วเลือกแก้วเสิร์ฟ ได้ค่าแรงแก้วละ '+WAGE+' บาท ทิปตามดาว ลูกค้ารอเกิน 3 นาทีเดินออก พลาดครบ 3 ครั้งต้องพักกะ เดินออกจากร้านหรือเลือกเลิกกะเพื่อจบกะ';
  const canStart=()=>{if(!MW.inMw)return 'x';try{const C9=CRS();if(C9&&C9.on&&C9.on())return BUSY;const J9=JB();if(J9&&J9.J&&J9.J.k)return BUSY;const why=J9&&J9.canWork?J9.canWork():'';if(why)return why}catch(e){}
    if(!atBar())return 'ต้องยืนหลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้าก่อนจึงเริ่มกะได้ ทางเข้าหลังเคาน์เตอร์อยู่ด้านเหนือสุดของเคาน์เตอร์';return ''};
- const BUSY='เจ้ามีงานค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อนจึงรับงานใหม่ได้';
+ const BUSY='คุณมีงานค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อนจึงรับงานใหม่ได้';
  const shiftStart=()=>{try{if(B.on)return jobMenu();const why=canStart();if(why){if(why!=='x')tell(why,1);return false}const now=Date.now();
    Object.assign(B,{on:1,t0:now,last:now,q:[],served:0,got:0,tip:0,miss:0,ruin:0,streak:0,next:now+rnd(4000,8000),lock:0,lockN:''});B.n++;CF.mkT=0;CF.ready=null;
-   tell('เจ้าคาดผ้ากันเปื้อน เริ่มกะบาริสต้าที่ร้านกาแฟรื่นรมย์ ค่าแรงแก้วละ '+WAGE+' บาท บวกทิปตามดาว ลูกค้าเข้าร้านจะได้ยินเสียงกระดิ่งประตู กด Enter ที่นี่หรือกด G เปิดเมนูงาน '+lvTxt(),1);return true}catch(e){bad('เริ่มกะ',e);return false}};
+   tell('คุณคาดผ้ากันเปื้อน เริ่มกะบาริสต้าที่ร้านกาแฟรื่นรมย์ ค่าแรงแก้วละ '+WAGE+' บาท บวกทิปตามดาว ลูกค้าเข้าร้านจะได้ยินเสียงกระดิ่งประตู กด Enter ที่นี่หรือกด G เปิดเมนูงาน '+lvTxt(),1);return true}catch(e){bad('เริ่มกะ',e);return false}};
  const shiftEnd=(why,quiet)=>{try{if(!B.on)return;const min=Math.floor((Date.now()-B.t0)/60000),left=B.q.length;B.on=0;B.q=[];B.lock=0;B.lockN='';closeM();
    if(!quiet)tell((why?why+' ':'')+'เลิกกะบาริสต้า ทำงาน '+min+' นาที เสิร์ฟ '+B.served+' แก้ว ได้ค่าแรงและทิปรวม '+B.got+' บาท'+(B.ruin?' แก้วเสีย '+B.ruin+' แก้ว':'')+(left?' ลูกค้าที่ยังอยู่ '+left+' คน พนักงานอีกคนรับช่วงต่อ':'')+' '+cashNow()+' '+lvTxt())}catch(e){bad('เลิกกะ',e)}};
  const gap=()=>{const g=GAP[tod()]||GAP.day;return rnd(g[0],g[1])};
  const leaveQ=c=>{const i=B.q.indexOf(c);if(i>=0)B.q.splice(i,1)};
- const barTick=now=>{if(!B.on)return;if(!inCafe())return shiftEnd('เจ้าเดินออกจากร้าน');if(now-B.last>IDLE)return shiftEnd('เจ้าไม่ได้ทำงานต่อนานเกิน 5 นาที ผู้จัดการร้านให้เลิกกะ');
+ const barTick=now=>{if(!B.on)return;if(!inCafe())return shiftEnd('คุณเดินออกจากร้าน');if(now-B.last>IDLE)return shiftEnd('คุณไม่ได้ทำงานต่อนานเกิน 5 นาที ผู้จัดการร้านให้เลิกกะ');
    if(B.lock&&now>=B.lock){B.lock=0;B.lockN=''}
    if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.5)}catch(e){}
      if(!(cfMenu()&&mn.mw==='cfstep'))tell('กระดิ่งประตูดัง '+c.w[0]+'เดินเข้าร้านมายืนรอที่เคาน์เตอร์ รอสั่ง '+nW()+' คน')}}
    for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.45)}catch(e){}
-     if(B.miss>=SMISS)return shiftEnd(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดครบ 3 ครั้งแล้ว ผู้จัดการร้านให้เจ้าพักกะ');tell(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง');continue}
+     if(B.miss>=SMISS)return shiftEnd(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดครบ 3 ครั้งแล้ว ผู้จัดการร้านให้คุณพักกะ');tell(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง');continue}
     if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง')}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
  const jobMenu=()=>{try{if(!B.on)return postM();B.last=Date.now();
@@ -154,7 +154,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    menu((pre||'')+'ชง'+nm(c.nd)+' '+SW[c.nsw]+' ของ'+c.w[0],stepItems(c),{mw:'cfstep',cid:c.id,ent:x=>{if(!x)return;
     if(x.a==='rc')return tell(recTxt(c.nd,c.nsw)+' ทำแล้ว '+(c.c?c.c.p:0)+' จาก '+(c.c?c.c.seq.length:0)+' ขั้น',1);if(x.a==='back'){shut();return jobMenu()}if(x.a==='dump')return dump(c);doStep(c,x.k,x.pw)}})}catch(e){bad('เมนูชง',e)}};
  const dump=c=>{try{const now=Date.now();if(!B.on||!B.q.includes(c)||!c.c){shut();return tell('แก้วนี้ไม่มีแล้ว',1)}if(now<B.lock)return tell('กำลัง'+B.lockN+' รอเสียงจบก่อน',1);if(!c.c.p)return tell('แก้วยังว่างอยู่ ยังไม่ต้องเททิ้ง',1);
-   B.last=now;fxi('mwsink',1);act('mwcfsk');B.lock=now+Math.max(600,Math.round(dur('mwsink',1)*1000)-200);B.lockN='เททิ้ง';c.c={p:0,seq:expand(c.nd,c.nsw),mis:0,done:0,pump:0};B.ruin++;tell('เจ้าเทแก้วนี้ทิ้งลงซิงก์ เริ่มชงใหม่ได้ตั้งแต่ขั้นแรก',1)}catch(e){bad('เททิ้ง',e)}};
+   B.last=now;fxi('mwsink',1);act('mwcfsk');B.lock=now+Math.max(600,Math.round(dur('mwsink',1)*1000)-200);B.lockN='เททิ้ง';c.c={p:0,seq:expand(c.nd,c.nsw),mis:0,done:0,pump:0};B.ruin++;tell('คุณเทแก้วนี้ทิ้งลงซิงก์ เริ่มชงใหม่ได้ตั้งแต่ขั้นแรก',1)}catch(e){bad('เททิ้ง',e)}};
  const doStep=(c,k,pw)=>{try{const now=Date.now();if(!B.on||!B.q.includes(c)||!c.c||c.c.done){shut();return tell('แก้วนี้ไม่มีแล้ว',1)}if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงชงได้ '+lab(),1);
    if(now<B.lock)return tell('กำลัง'+B.lockN+' รอเสียงจบก่อน',1);if(!(k>=1&&k<=10))return;B.last=now;const cp=c.c,exp=cp.seq[cp.p];
    if(k!==exp||(k===5&&pw!==MI[c.nd].pw)){cp.mis++;const why=k===5&&exp===5?'ใส่ผงผิดชนิด ยังไม่ได้ใส่ลงแก้ว':exp===8?'ยังกดน้ำเชื่อมไม่ครบตามความหวานที่จด':k===8?'ขั้นนี้ไม่ต้องกดน้ำเชื่อมแล้ว':'ขั้นนี้ยังไม่ใช่ ยังไม่ได้ทำ';
@@ -169,13 +169,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const serve=c=>{try{const now=Date.now();if(!B.on||!c||!B.q.includes(c)||!c.c||!c.c.done)return tell('แก้วนี้ไม่มีแล้ว',1);if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงเสิร์ฟได้ '+lab(),1);
    const dl=B.lock>now?(B.lock-now)/1000+.25:0;/* เสียงฝาแก้วของขั้นสุดท้ายยังไม่จบ: เสิร์ฟได้ทันที เสียงวางแก้วและเสียงเงินดังต่อจากเสียงฝาแก้ว ไม่ทับกัน */B.last=now;leaveQ(c);
    if(c.nd!==c.d||c.nsw!==c.sw){B.miss++;B.streak=0;fxi('mwsink',1,dl);act('mwcfsk');const t=c.w[0]+'บอกว่า ไม่ได้สั่ง'+nm(c.nd)+' '+SW[c.nsw]+' ที่สั่งคือ'+nm(c.d)+' '+SW[c.sw]+' ลูกค้าไม่รับ ไม่จ่ายเงิน แล้วเดินออกจากร้าน';
-    if(B.miss>=SMISS)return shiftEnd(t+' พลาดครบ 3 ครั้งแล้ว ผู้จัดการร้านให้เจ้าพักกะ');return tell(t+' พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง',1)}
+    if(B.miss>=SMISS)return shiftEnd(t+' พลาดครบ 3 ครั้งแล้ว ผู้จัดการร้านให้คุณพักกะ');return tell(t+' พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง',1)}
    const st=stars(c),m=MI[c.d],ST=STM();let tip=TIPS[st],xtra=0;if(st===5){B.streak++;if(B.streak>=3){xtra=STREAKB;B.streak=0}}else B.streak=0;
    const base=WAGE+tip+xtra,lb=LVB[lvOf(done())],bon=Math.floor(base*lb/100),amt=base+bon;
    const ok=!!ST&&ST.has()&&ST.tx(d=>{d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);d.cfn=Math.min(1e9,(d.cfn|0)+1)},true);
    fx('mwput',dl);let t=dl+.6;try{const A9=AUS();t+=A9&&A9.cash?A9.cash(m.p,t):0}catch(e){}if(tip+xtra>0)fx('mwcoin',t+.2);act('mwcfsv');try{const L9=LF();if(L9)L9.add({hun:0,thi:-2,ene:-2})}catch(e){}
    if(ok){B.served++;B.got+=amt;B.tip+=tip+xtra}else MW.er('cafe','จ่ายค่าแรงบาริสต้าไม่สำเร็จ '+amt);
-   tell('เสิร์ฟ'+nm(c.d)+' '+SW[c.sw]+' ให้'+c.w[0]+' ได้ '+st+' ดาว ลูกค้าจ่ายค่าเครื่องดื่ม '+m.p+' บาทเข้าร้าน '+(ok?'เจ้าได้ค่าแรง '+WAGE+' บาท'+(tip?' ทิป '+tip+' บาท':' ไม่มีทิป')+(xtra?' เสิร์ฟ 5 ดาวติดกัน 3 แก้ว ลูกค้าชมว่ากาแฟอร่อย ทิปเพิ่ม '+xtra+' บาท':'')+(bon?' โบนัสความชำนาญ '+bon+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ')
+   tell('เสิร์ฟ'+nm(c.d)+' '+SW[c.sw]+' ให้'+c.w[0]+' ได้ '+st+' ดาว ลูกค้าจ่ายค่าเครื่องดื่ม '+m.p+' บาทเข้าร้าน '+(ok?'คุณได้ค่าแรง '+WAGE+' บาท'+(tip?' ทิป '+tip+' บาท':' ไม่มีทิป')+(xtra?' เสิร์ฟ 5 ดาวติดกัน 3 แก้ว ลูกค้าชมว่ากาแฟอร่อย ทิปเพิ่ม '+xtra+' บาท':'')+(bon?' โบนัสความชำนาญ '+bon+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ')
     +' กะนี้เสิร์ฟแล้ว '+B.served+' แก้ว ได้รวม '+B.got+' บาท'+(nW()?' รอสั่งอีก '+nW()+' คน':''),1);return ok}catch(e){bad('เสิร์ฟ',e);return false}};
  function postM(){try{if(B.on)return jobMenu();const C9=CRS(),J9=JB();if((C9&&C9.on&&C9.on())||(J9&&J9.J&&J9.J.k))return tell(BUSY,1);
    menu('ที่ทำงานบาริสต้า ร้านกาแฟรื่นรมย์',[{t:'เริ่มกะบาริสต้า ค่าแรงแก้วละ '+WAGE+' บาท บวกทิปตามดาว '+lvTxt(),a:'go'},{t:'ฟังวิธีทำงาน '+HOWB,a:'i'},{t:'ฟังสูตรเครื่องดื่มทั้งร้าน',a:'book'},{t:'ปิดเมนู',a:'x'}],
@@ -187,8 +187,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
  const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
-   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เจ้าผลักประตูกระจกเข้ามาใน'+n9+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
-   else tell('เจ้าผลักประตูกระจกออกจาก'+n9+' กระดิ่งที่ประตูดัง')};
+   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('คุณผลักประตูกระจกเข้ามาใน'+n9+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
+   else tell('คุณผลักประตูกระจกออกจาก'+n9+' กระดิ่งที่ประตูดัง')};
  const HND={mwcfo:ordM,mwcfj:postM};
  const DO={mwcfo:'สั่งเครื่องดื่มที่ร้านกาแฟ',mwcfj:'เริ่มกะบาริสต้า หรือเปิดเมนูงานบาริสต้า'};
  const put=()=>MW.npcPut(HND,DO);
@@ -246,7 +246,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'cafe'},o||{}));
  R('cf_npc','เคาน์เตอร์สั่งเครื่องดื่มและที่ทำงานบาริสต้าของร้านกาแฟ กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('cf_q','กะบาริสต้า ลูกค้า ออเดอร์ และแก้วที่กำลังชงถูกต้องครบ ลูกค้ารอไม่เกิน 4 คน',okQ,()=>{shiftEnd('ระบบตรวจพบข้อมูลกะผิดปกติ จบกะให้ก่อน เงินที่ได้แล้วไม่หาย')},{g:1500});
- R('cf_out','ไม่มีกะบาริสต้าค้างเมื่อไม่ได้อยู่ในร้านกาแฟในโลกปัจจุบัน',()=>!B.on||(MW.inMw&&inCafe()),()=>{shiftEnd('เจ้าอยู่นอกร้าน')},{g:3000});
+ R('cf_out','ไม่มีกะบาริสต้าค้างเมื่อไม่ได้อยู่ในร้านกาแฟในโลกปัจจุบัน',()=>!B.on||(MW.inMw&&inCafe()),()=>{shiftEnd('คุณอยู่นอกร้าน')},{g:3000});
  R('cf_one','ทำกะบาริสต้าได้เมื่อไม่มีงานอื่นค้าง (งานส่งของ แคชเชียร์ เก็บขยะ และอาชีพอื่น)',()=>{if(!B.on)return true;try{const C9=CRS(),J9=JB();return !(C9&&C9.C&&C9.C.k)&&!(J9&&J9.J&&J9.J.k)}catch(e){return true}},()=>{shiftEnd('มีงานอื่นค้างอยู่')},{g:2000});
  R('cf_lock','ตัวรอเสียงของขั้นการชงไม่ค้างนานเกิน 15 วินาที',()=>!B.lock||B.lock-Date.now()<=LOCKMAX,()=>{B.lock=0;B.lockN=''},{g:500});
  R('cf_mk','ตัวรอพนักงานชงแก้วที่ลูกค้าสั่งไม่ค้างนานเกิน 60 วินาที',()=>(!CF.mkT||CF.mkT-Date.now()<=60000)&&(!CF.ready||!!MI[CF.ready.id]),()=>{CF.mkT=0;CF.ready=null},{g:1000});

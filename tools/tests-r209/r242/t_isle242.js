@@ -30,7 +30,7 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   await setU(15); let y = await enter(Z.Y, 110, 300); let s = await st();
   T('ข1 เรืออยู่อีกฝั่ง กด Enter ที่ท่าเรือฝั่งสถานี เกมบอกว่าอีกนานเท่าไรเรือมา ไม่หักเงิน', s.on === 0 && s.cash === 1000 && y.some(t => /จะมาเทียบท่าฝั่งสถานีรถไฟอยุธยาในอีก/.test(t)), { y, s });
   await setU(1); y = await enter(Z.Y, 110, 300); s = await st(); let p = await at();
-  T('ข2 เรือจอดอยู่ กด Enter จ่ายค่าเรือ 5 บาท ลงเรือ นั่งบนเรือ เกมบอกว่าเรือออกเมื่อไร', s.on === 1 && s.md === 'f' && s.cash === 995 && s.ifsp === 5 && p.z === 'mwf1' && y.some(t => /^เจ้าจ่ายค่าเรือ 5 บาท/.test(t)), { y, s, p });
+  T('ข2 เรือจอดอยู่ กด Enter จ่ายค่าเรือ 5 บาท ลงเรือ นั่งบนเรือ เกมบอกว่าเรือออกเมื่อไร', s.on === 1 && s.md === 'f' && s.cash === 995 && s.ifsp === 5 && p.z === 'mwf1' && y.some(t => /^คุณจ่ายค่าเรือ 5 บาท/.test(t)), { y, s, p });
   await playMode(A); await key(A, 'ArrowUp', 300); await key(A, 'ArrowRight', 300); p = await at(); s = await st();
   T('ข3 บนเรือเดินบนพื้นเรือได้ ยังอยู่บนเรือ', s.on === 1 && p.z === 'mwf1', { p, s });
   y = await hearA(async () => { await setU(11) ; await sleep(800) }, 300);
@@ -48,7 +48,7 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   T('ค3 มีโทรศัพท์ สแกนป้ายตลาดเจ้าพรหม ได้ตราประทับลงสมุดสะสม', s.ist === 64 && y.some(t => /ได้ตราประทับตลาดเจ้าพรหม/.test(t)), { y, s });
   // ---------- ง โบราณสถาน ----------
   y = await menuP(Z.I, 366, 290, /^ซื้อตั๋วเข้าชม 10 บาท/); s = await st(); p = await at();
-  T('ง1 ช่องขายตั๋ววัดมหาธาตุ ซื้อตั๋ว 10 บาท เดินเข้าวัด อยู่ในเขตวัดมหาธาตุ', s.cash === 985 && s.ifee === 10 && p.z === 'mwy1' && p.l >= 5 && p.l < 155 && y.some(t => /^เจ้าจ่ายค่าเข้าชม 10 บาท/.test(t)), { y, s, p });
+  T('ง1 ช่องขายตั๋ววัดมหาธาตุ ซื้อตั๋ว 10 บาท เดินเข้าวัด อยู่ในเขตวัดมหาธาตุ', s.cash === 985 && s.ifee === 10 && p.z === 'mwy1' && p.l >= 5 && p.l < 155 && y.some(t => /^คุณจ่ายค่าเข้าชม 10 บาท/.test(t)), { y, s, p });
   await playMode(A); const tb = []; for (let i = 0; i < 7; i++) { const q = await hearA(() => key(A, 'Tab', 250), 400); q.forEach(t => tb.push(t)) }
   T('ง2 กด Tab ในวัดมหาธาตุเจอเฉพาะของในวัดนี้ ไม่เจอของวัดอื่น', tb.some(t => /วัดมหาธาตุ|พระเศียร/.test(t)) && !tb.some(t => /ราชบูรณะ|วัดพระราม|ศรีสรรเพชญ์|มงคลบพิตร/.test(t)), tb);
   y = await enter(Z.P, 80, 60, 700); s = await st();
@@ -77,9 +77,9 @@ const IS = 'window.__MW.sys.isle', DS = 'window.__MW.sys.dist';
   await enter(Z.P, 625 + 75, 152);
   // ---------- ช รถตุ๊กตุ๊ก ----------
   y = await menuP(Z.I, 553, 306, /^เหมารถตุ๊กตุ๊ก 1 ชั่วโมง 200 บาท/); s = await st();
-  T('ช1 เหมารถตุ๊กตุ๊ก 1 ชั่วโมง 200 บาท', s.cash === 755 && s.itk === 1 && s.kl > 140000 && y.some(t => /^เจ้าจ่าย 200 บาท เหมารถตุ๊กตุ๊ก/.test(t)), { y, s });
+  T('ช1 เหมารถตุ๊กตุ๊ก 1 ชั่วโมง 200 บาท', s.cash === 755 && s.itk === 1 && s.kl > 140000 && y.some(t => /^คุณจ่าย 200 บาท เหมารถตุ๊กตุ๊ก/.test(t)), { y, s });
   y = await menuP(Z.I, 553, 306, /^ไปวัดพระราม/); s = await st(); p = await at();
-  T('ช2 เลือกที่หมาย ขึ้นนั่งรถตุ๊กตุ๊ก', s.on === 1 && s.md === 'k' && p.z === 'mwk1' && y.some(t => /^เจ้าขึ้นนั่งเบาะหลังรถตุ๊กตุ๊ก/.test(t)), { y, s, p });
+  T('ช2 เลือกที่หมาย ขึ้นนั่งรถตุ๊กตุ๊ก', s.on === 1 && s.md === 'k' && p.z === 'mwk1' && y.some(t => /^คุณขึ้นนั่งเบาะหลังรถตุ๊กตุ๊ก/.test(t)), { y, s, p });
   y = await hearA(async () => { await L.clockOff(A, 26000); await sleep(1200) }, 300); s = await st(); p = await at();
   T('ช3 ถึงจุดจอดหน้าวัดพระราม ลงจากรถ คนขับจอดรอ', s.on === 0 && p.z === 'mw4' && p.l === 160 && p.t === 386 && y.some(t => /^รถตุ๊กตุ๊กจอดที่จุดจอดหน้าวัดพระราม/.test(t)), { y, s, p });
   y = await menuP(Z.I, 160, 386, /^ไปสถานีรถไฟอยุธยา/); await L.clockOff(A, 31000); await sleep(1200); p = await at();

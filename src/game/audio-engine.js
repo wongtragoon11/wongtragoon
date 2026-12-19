@@ -424,7 +424,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   let LP=L;try{if(rot&&EXT188.n&&L.length>1){const D=L.filter(x=>x&&x.kn&&KN.buf[x.kn]);if(D.length&&D.length<L.length){if(Math.random()<.6){const U=L.filter(x=>x&&x.kn&&!KN.buf[x.kn]&&EXT188.has[x.kn]);if(U.length)knWant(U[Math.floor(Math.random()*U.length)].kn)}LP=D}}}catch(e){LP=L}/* รอบ 188: มีเสียงที่ถอดแล้วใช้ก่อน ดังทันทีผ่าน Web Audio */
   let v=rot?LP[Math.floor(Math.random()*LP.length)]:L[0];
   if(rot&&LP.length>1&&LAST[role]===v.u)v=LP[(LP.indexOf(v)+1)%LP.length];LAST[role]=v.u;
-  if(R.bus==='ui')LIVE.forEach(x=>{if(x.bus==='ui'&&!x.fade)fadeOut(x,30)});
+  if(R.bus==='ui')LIVE.forEach(x=>{if(x.bus==='ui'&&!x.fade&&!/^chat/.test(String(x.role||'')))fadeOut(x,30)});/* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:33): เสียงแชทไม่ถูกตัดเมื่อกดปุ่มอื่น เล่นจนจบ */
   if(/^steps/.test(role))LIVE.forEach(x=>{if(/^steps/.test(x.role)&&!x.fade)fadeOut(x,40)});
   const same=live(role);if(same.length>=3)fadeOut(same.sort((x,y)=>x.t0-y.t0)[0],120);
   const lp=!!(opt.loop&&R.loop),wr=(!lp&&R.bus!=='bgm')?WAB.get(v.u):null,wc=(wr&&wr.s==='ok')?waCtx():null,mb=mixBusOf(role,R);

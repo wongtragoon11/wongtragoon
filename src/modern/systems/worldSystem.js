@@ -126,10 +126,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bumpTxt=(l,t,k,fl,ft)=>{try{const fo=Number.isFinite(fl)&&Number.isFinite(ft);/* fl ft = ช่องที่ยืน ไม่ส่งมาก็ได้ */
    if(k===T.BARR)return 'ชนแผงกั้นถนน ถนนเลียบเมืองช่วงต่อจากนี้ปิดไม่ให้คนเดิน รถยังวิ่งผ่านได้';/* รอบ 210: รถวิ่งเข้าออกผ่านแผงกั้น (ข้อตรวจ V210-1 ข้อ 7) */
    if(k===T.WALL){if(l<=1||l>=599||t<=1||t>=599)return 'ชนกำแพงสุดเขตย่านรื่นรมย์ ไปต่อไม่ได้';return 'ชนกำแพงหมู่บ้านรื่นรมย์ ประตูหมู่บ้านอยู่'+nearOf(l,t,[[299.5,284.5]])}
-   if(k===T.MEDIAN){if(fo&&G[ft*N+fl]===T.CROSS)return 'ชนขอบเกาะกลางถนน เจ้ายืนอยู่บนทางม้าลายแล้ว เดินตรงขึ้นเหนือหรือลงใต้ตามทางม้าลายเพื่อข้ามถนน';/* บทเรียนรอบ 206: ยืนบนทางม้าลายแล้วก้าวข้างไปชนเกาะกลาง เดิมบอกให้ไปหาทางม้าลายที่อยู่ใต้เท้า */
+   if(k===T.MEDIAN){if(fo&&G[ft*N+fl]===T.CROSS)return 'ชนขอบเกาะกลางถนน คุณยืนอยู่บนทางม้าลายแล้ว เดินตรงขึ้นเหนือหรือลงใต้ตามทางม้าลายเพื่อข้ามถนน';/* บทเรียนรอบ 206: ยืนบนทางม้าลายแล้วก้าวข้างไปชนเกาะกลาง เดิมบอกให้ไปหาทางม้าลายที่อยู่ใต้เท้า */
     return 'ชนขอบเกาะกลางถนน ข้ามถนนได้ที่ทางม้าลาย ทางม้าลายที่ใกล้ที่สุดอยู่'+nearOf(l,t,XW.map(c=>[(c[0]+c[1])/2,t]))}
    /* รอบ 221: ร้านกาแฟรื่นรมย์ (ตรวจก่อนข้อความของร้านสะดวกซื้อและของในคอนโด) */
-   if(inR(l,t,CAF.plot)){if(k===T.COUNTER)return 'ชนเคาน์เตอร์บาร์กาแฟ'+(fo&&inR(fl,ft,CAF.staff)?' เจ้ายืนอยู่หลังเคาน์เตอร์ ที่ทำงานบาริสต้า ทางออกจากหลังเคาน์เตอร์อยู่ด้านเหนือสุด':' ทางเข้าหลังเคาน์เตอร์อยู่ด้านเหนือสุดของเคาน์เตอร์');if(k===T.FIXT)return 'ชนโต๊ะของร้านกาแฟ เดินอ้อมโต๊ะไปตามทางเดิน';
+   if(inR(l,t,CAF.plot)){if(k===T.COUNTER)return 'ชนเคาน์เตอร์บาร์กาแฟ'+(fo&&inR(fl,ft,CAF.staff)?' คุณยืนอยู่หลังเคาน์เตอร์ ที่ทำงานบาริสต้า ทางออกจากหลังเคาน์เตอร์อยู่ด้านเหนือสุด':' ทางเข้าหลังเคาน์เตอร์อยู่ด้านเหนือสุดของเคาน์เตอร์');if(k===T.FIXT)return 'ชนโต๊ะของร้านกาแฟ เดินอ้อมโต๊ะไปตามทางเดิน';
     if(k===T.BLDG)return 'ชนผนังกระจก'+CAF.n+' ประตูกระจกอยู่'+nearOf(l,t,[[401.5,313]]);if(k===T.FENCE)return 'ชนรั้วข้าง'+CAF.n}
    if(inR(l,t,RC.plot)){if(k===T.FIXT)return 'ชนเกาะตู้จ่ายน้ำมัน จุดยืนเติมน้ำมันอยู่ข้างเกาะ';if(k===T.COUNTER)return 'ชนเคาน์เตอร์ร้านเช่ารถ ยืนหน้าเคาน์เตอร์ด้านใต้แล้วกด Enter';if(k===T.BLDG)return 'ชนผนังสำนักงานร้านเช่ารถ เคาน์เตอร์อยู่'+nearOf(l,t,[[RC.desk[0],RC.desk[1]]]);if(k===T.FENCE)return 'ชนรั้ว'+RC.n+' ทางเข้าออกอยู่'+nearOf(l,t,[[470.5,311],[528.5,311]])}/* รอบ 223 */
    if(k===T.SHELF)return 'ชนชั้นวางสินค้า เดินอ้อมไปตามช่องทางเดินระหว่างชั้น';
@@ -381,7 +381,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const reach=()=>{const si=ARR[1]*N+ARR[0];const r=bfs(si,()=>false);const no=PT.filter(w=>{const p=loc(w.x,w.y);return !p||!DIR[p[1]*N+p[0]]}).map(w=>w.n);return{seen:r.seen,walk:WALKN,pocket:WALKN-r.seen-czWalk(),no,ms:W9.ms}};/* รอบ 217: ช่องข้างในคอนโดตั้งใจไม่เชื่อมกับข้างนอก ตรวจแยกด้วย czCheck */
  /* ยืนในสิ่งกีดขวาง: หาช่องเดินได้ที่ใกล้ที่สุด */
  const unstick=()=>{const sp=loc(S.x,S.y);if(!sp)return false;const si=sp[1]*N+sp[0];if(WK[G[si]])return false;let best=-1,bd=1e9;for(let r=1;r<=12&&best<0;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const l=sp[0]+dx,t=sp[1]+dy;if(l<0||t<0||l>=N||t>=N||!WK[G[t*N+l]])continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=t*N+l}}}
-  if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
+  if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('คุณยืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
  MW.reg('world',{lq,bo,bn,MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
