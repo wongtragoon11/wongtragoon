@@ -240,7 +240,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PXN=['คุณแอน','คุณบี','คุณนุ่น','คุณต่าย','คุณมิว','คุณปอนด์','คุณกิ๊ฟ','คุณเจน','คุณโบ๊ท','คุณป้าศรี','คุณลุงมานพ','คุณน้าแดง'];
  const DVOFF=30000,DVPICK=300000,DVARR=30,DVLEFT=120000,DVGAP=[20000,60000],DVMIN=80,DVMAX=600,DVSTOP=.3,DVLOAD=20000,DVUNL=15000;
  const DV={on:0,next:0,off:null,acc:null,miss:0,n:0,got:0,out:0,bd:0,lf:0,err:0};
- const DVHOW='แอปงานขับรถ ใช้รถเช่าของเจ้าในย่านรื่นรมย์ งานตามชนิดรถ รถเก๋งเล็ก รถเก๋งขนาดกลาง และรถหรู รับส่งผู้โดยสาร รถตู้รับส่งผู้โดยสารเป็นกลุ่ม รถบรรทุกหกล้อขนของ รถสปอร์ตส่งพัสดุและเอกสารด่วน ขึ้นนั่งที่คนขับ กด C เปิดโทรศัพท์ เลือก แอปงานขับรถ แล้วเลือก เปิดรับงาน งานเข้าเฉพาะตอนนั่งที่คนขับ โทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน 30 วินาที จากนั้นเลือก นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน 30 ก้าว ผู้โดยสารเดินมาขึ้นรถเอง ของขนาดใหญ่คนงานยกขึ้นท้ายรถราว 20 วินาที แล้วเลือก นำทางไปส่ง ถึงที่หมายแล้วจอดรถ ของขนาดใหญ่ยกลงราว 15 วินาที แล้วผู้จ้างจ่ายเงินสด ไปรับไม่ทันใน 5 นาที หรือลงจากรถทิ้งงานไว้เกิน 2 นาที งานจะถูกยกเลิกและไม่ได้เงิน ไม่กดรับ 3 งานติดกันแอปจะปิดรับงานให้ ค่าเช่ารถและค่าน้ำมันเจ้าจ่ายเอง';
+ const DVHOW='แอปงานขับรถ ใช้รถเช่าของเจ้าในย่านที่รถยนต์ขับได้ ทุกย่านที่มีร้านเช่ารถ งานตามชนิดรถ รถเก๋งเล็ก รถเก๋งขนาดกลาง และรถหรู รับส่งผู้โดยสาร รถตู้รับส่งผู้โดยสารเป็นกลุ่ม รถบรรทุกหกล้อขนของ รถสปอร์ตส่งพัสดุและเอกสารด่วน ขึ้นนั่งที่คนขับ กด C เปิดโทรศัพท์ เลือก แอปงานขับรถ แล้วเลือก เปิดรับงาน งานเข้าเฉพาะตอนนั่งที่คนขับ โทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน 30 วินาที จากนั้นเลือก นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน 30 ก้าว ผู้โดยสารเดินมาขึ้นรถเอง ของขนาดใหญ่คนงานยกขึ้นท้ายรถราว 20 วินาที แล้วเลือก นำทางไปส่ง ถึงที่หมายแล้วจอดรถ ของขนาดใหญ่ยกลงราว 15 วินาที แล้วผู้จ้างจ่ายเงินสด ไปรับไม่ทันใน 5 นาที หรือลงจากรถทิ้งงานไว้เกิน 2 นาที งานจะถูกยกเลิกและไม่ได้เงิน ไม่กดรับ 3 งานติดกันแอปจะปิดรับงานให้ ค่าเช่ารถและค่าน้ำมันเจ้าจ่ายเอง';
  const DVRATE='ค่าโดยสารคนตามประกาศกระทรวงคมนาคม เรื่องอัตราค่าโดยสารรถยนต์รับจ้างผ่านระบบอิเล็กทรอนิกส์ พุทธศักราช 2564 รถขนาดเล็ก 2 กิโลเมตรแรก 40 ถึง 45 บาท รถขนาดกลาง 45 ถึง 50 บาท รถขนาดใหญ่ 100 ถึง 150 บาท เกมใช้ราคาต่ำสุด รถเก๋งเล็ก 40 บาท รถเก๋งขนาดกลางและรถหรู 45 บาท รถตู้ 100 บาทต่อคัน เกิน 2 กิโลเมตรบวกกิโลเมตรละ 6 7 และ 12 บาทตามลำดับ ค่าขนส่งของเป็นราคาที่เกมตั้ง รถหกล้อในย่าน 350 ถึง 550 บาทตามของ ราคาเริ่มต้นจริงของรถหกล้อเรียกผ่านแอปในกรุงเทพและปริมณฑลอยู่ที่ 1,950 บาทสำหรับเที่ยวไกล พัสดุด่วน 60 ถึง 90 บาท เกิน 1 กิโลเมตรบวกกิโลเมตรละ 50 และ 10 บาท แอปแจ้งราคาตอนงานเข้าแล้วไม่เปลี่ยน คนขับได้เต็มจำนวน เกมไม่หักส่วนแบ่งของแอป รถตู้และรถบรรทุกงานเข้าช้ากว่า';
  const CRS9=()=>MW.sys.car;
  const dvCar=()=>{try{const c=CRS9();if(!c||!c.C||!c.C.has||!Array.isArray(c.CT))return null;return c.CT[c.C.t]||null}catch(e){return null}};
@@ -257,15 +257,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvDoor=()=>{dvSnd('r_lncdo_1');act('mwrcdo');setTimeout(()=>{try{if(!MW.inMw)return;dvSnd('r_lncdc_1');act('mwrcdc')}catch(e){}},1200)};
  const dvLift=()=>{fx('mwcrate');act('mwjbox')};/* คนรอบตัวได้ยินเสียงวางกล่อง (รหัสเดิมของงานส่งพัสดุ) */
  const dvWarm=()=>{try{const U=window.__AUDIO;if(U&&U.knWant)['r_lncdo_1','r_lncdc_1'].forEach(f=>U.knWant(f,1))}catch(e){}};
- const dvClr=()=>{DV.on=0;DV.off=null;DV.acc=null;DV.miss=0;DV.out=0;DV.bd=0};
+ const dvClr=()=>{DV.on=0;DV.off=null;DV.acc=null;DV.miss=0;DV.out=0;DV.bd=0;DV.z=''};
  /* เหตุที่เปิดรับงานไม่ได้ตอนนี้ ('' = เปิดได้) */
- const dvWhy=seat=>{try{if(!MW.inMw)return 'ใช้ได้เฉพาะในโลกปัจจุบัน';if(!MW.in1)return 'แอปยังไม่มีงานในย่านนี้ รับงานได้เฉพาะในย่านรื่นรมย์ ซึ่งรถยนต์ขับได้';
-   const T=dvCar();if(!T)return 'ต้องมีรถยนต์ก่อน เช่ารถได้ที่ร้านเช่ารถรื่นรมย์';if(!DVK[T.k])return T.n+' ยังไม่มีงานในแอปนี้';
+ /* รอบ 246: ตรงที่ยืนอยู่รถยนต์ขับได้ไหม (ทุกย่านที่มีร้านเช่ารถ) และระยะทางของงานในย่านใหม่ */
+ const dvZ=()=>{try{const c=CRS9();return !!c&&typeof c.wid==='function'&&c.wid(S.x,S.y)==='mw'}catch(e){return false}};
+ const dvLen=(p,d)=>{try{const D9=MW.sys.dist;return D9&&D9.plen?D9.plen(p.x,p.y,d.x,d.y):null}catch(e){return null}};
+ const dvWhy=seat=>{try{if(!MW.inMw)return 'ใช้ได้เฉพาะในโลกปัจจุบัน';if(!dvZ())return 'ตรงนี้ยังไม่มีงาน รับงานได้ในย่านที่รถยนต์ขับได้ ทุกย่านที่มีร้านเช่ารถ';
+   const T=dvCar();if(!T)return 'ต้องมีรถยนต์ก่อน เช่ารถได้ที่ร้านเช่ารถของทุกย่าน';if(!DVK[T.k])return T.n+' ยังไม่มีงานในแอปนี้';
    if(seat&&!dvDrv())return 'ขึ้นไปนั่งที่คนขับของรถเช่าก่อน เดินไปที่รถแล้วกด Enter';if(O.on)return 'เจ้าเปิดรับงานไรเดอร์อยู่ ปิดรับงานในแอปไรเดอร์ก่อน';if(busyR())return 'เจ้าเรียกวินไว้อยู่ ให้เที่ยวนี้จบก่อน';
    const k=jk();if(k||crOn())return 'เจ้ามีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อน';const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why)return why;return ''}catch(e){dvBad('ตรวจก่อนรับงานขับรถ',e);return 'เปิดรับงานไม่ได้ชั่วคราว ลองใหม่อีกครั้ง'}};
  const dvOn=()=>{try{if(DV.on){tell('เปิดรับงานอยู่แล้ว รองาน โทรศัพท์จะดังเมื่อมีงาน');return false}const why=dvWhy(1);if(why){tell(why);return false}
-   const now=Date.now(),T=dvCar();dvClr();DV.on=1;DV.next=now+rnd(6000,15000);want();dvWarm();fx('mwphtap',0,.3);
-   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' จอดหรือขับในย่านรื่นรมย์ได้ เมื่อมีงานโทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน '+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
+   const now=Date.now(),T=dvCar();dvClr();DV.on=1;DV.z=MW.zid||'';/* รอบ 246: ย่านที่เปิดรับงาน */DV.next=now+rnd(6000,15000);want();dvWarm();fx('mwphtap',0,.3);
+   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' งานอยู่ในย่านนี้ เมื่อมีงานโทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน '+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
  /* งานเลิกกลางคัน: ผู้โดยสารที่นั่งอยู่จะเปิดประตูลง ของที่ขนอยู่ผู้จ้างมารับคืนเอง */
  const dvLose=t=>{const a=DV.acc;DV.acc=null;DV.bd=0;DV.out=0;DV.next=Date.now()+dvGap();if(a&&a.ph==='ride'&&MW.inMw&&(a.j.kd==='pax'||a.j.kd==='grp'))dvDoor();if(t)tell(t)};
  const dvGone=j=>j.kd==='cargo'?'ผู้จ้างมารับของคืนไปแล้ว ไม่ได้ค่าขนส่ง':j.kd==='parcel'?'ผู้ส่งยกเลิกงาน ไม่ได้ค่าส่ง':j.pn+'ลงจากรถไปแล้ว ไม่ได้ค่าโดยสาร';
@@ -289,7 +292,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const near=L.filter(w=>cheb(w.x,w.y)<=DVMAX);const ok=(r,w)=>!!r&&Array.isArray(r.p)&&(r.p.length>0||cheb(w.x,w.y)<=DVARR);
    for(let i=0;i<3&&near.length;i++){const p=rPick(near),ds=L.filter(w=>w!==p&&lab(w.n)!==lab(p.n)&&Math.max(Math.abs(w.x-p.x),Math.abs(w.y-p.y))>=DVMIN);if(!ds.length)continue;
     const d=rPick(ds);let r1=null,r2=null;try{r1=c.rte(p.x,p.y);r2=r1?c.rte(d.x,d.y):null}catch(e){r1=null}if(!ok(r1,p)||!ok(r2,d))continue;
-    const rp=route(p.x,p.y,d.x,d.y),m=Array.isArray(rp)&&rp.length?rp.length:Math.max(Math.abs(d.x-p.x),Math.abs(d.y-p.y));
+    const rp=route(p.x,p.y,d.x,d.y)||dvLen(p,d),m=Array.isArray(rp)&&rp.length?rp.length:Math.max(Math.abs(d.x-p.x),Math.abs(d.y-p.y));
     const j={kd,k:T.k,pn:rPick(PXN),np:1,g:'',p:{x:p.x,y:p.y,n:lab(p.n)},d:{x:d.x,y:d.y,n:lab(d.n)},pl:lab(p.n),dl:lab(d.n),m,fare:0};
     if(kd==='cargo'){const q=rPick(CARGO);j.g=q[0];j.fare=fareGood(q[1],50,m)}else if(kd==='parcel'){const q=rPick(PARC);j.g=q[0];j.fare=fareGood(q[1],10,m)}
     else{j.fare=fareCar(T.k,m);if(kd==='grp'){const mx=Math.min(7,dvSeat());if(mx<2)return null;j.np=2+Math.floor(Math.random()*(mx-1));j.pn=j.pn+'กับเพื่อนอีก '+(j.np-1)+' คน'}}
@@ -305,7 +308,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(j.kd==='cargo')dvLift();else{dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox')}}
    if(!ok){tell('ถึง'+j.dl+'แล้ว แต่บันทึกเงินไม่สำเร็จ ลองใหม่เที่ยวหน้า');return}DV.n++;DV.got+=j.fare;cashFx(j.fare,.3);
    tell('ถึง'+j.dl+'แล้ว '+(j.kd==='cargo'?'ยก'+j.g+'ลงครบแล้ว ผู้รับจ่ายค่าขนส่งเป็นเงินสด ':j.kd==='parcel'?'ส่ง'+j.g+'ถึงมือผู้รับแล้ว ได้ค่าส่งเป็นเงินสด ':j.pn+'จ่ายค่าโดยสารเป็นเงินสด ')+j.fare+' บาท กล่าวขอบคุณ '+(j.kd==='pax'||j.kd==='grp'?'แล้วลงจากรถไป ':'')+cashNow()+' รองานถัดไป')};
- const dvTick=now=>{try{if(!DV.on&&!DV.off&&!DV.acc)return;if(!MW.inMw){dvClr();return}if(!MW.in1){dvOff('เจ้าออกนอกย่านรื่นรมย์');return}
+ const dvTick=now=>{try{if(!DV.on&&!DV.off&&!DV.acc)return;if(!MW.inMw){dvClr();return}if(!dvZ()||(DV.z&&DV.z!==MW.zid)){dvOff('เจ้าออกนอกย่านที่เปิดรับงานไว้');return}/* รอบ 246: ทุกย่านที่รถยนต์ขับได้ */
    if(!dvCar()){dvOff('ไม่มีรถเช่าแล้ว');return}if(jk()||crOn()||O.on){dvOff('เจ้าไปทำงานอื่น');return}
    const drv=dvDrv(),a=DV.acc;if(drv)DV.out=0;else if(!DV.out){DV.out=now;if(a)tell(a.ph==='ride'?(a.j.kd==='pax'||a.j.kd==='grp'?a.j.pn+'ยังนั่งรออยู่ในรถ':'ยังมีงานส่งค้างอยู่ในรถ')+' กลับมานั่งที่คนขับภายใน 2 นาที ไม่งั้นงานจะถูกยกเลิก':'ยังมีงานรับค้างอยู่ กลับมานั่งที่คนขับภายใน 2 นาที ไม่งั้นงานจะถูกยกเลิก')}
    if(!drv&&DV.off){DV.off=null;DV.next=now+dvGap()}/* ลงจากรถตอนงานรอกดรับ: งานไปให้คนขับคนอื่น ไม่นับว่าไม่กดรับ */
@@ -452,7 +455,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(r.ph==='ride')return r.ri>=0&&r.ri<=r.path.length&&!indoor();return true};
  const ordSt=()=>{if(!O.on)return !O.off&&!O.acc;if(O.off&&O.acc)return false;if(O.off&&!(O.off.o&&O.off.exp>0))return false;if(O.acc&&!(O.acc.o&&O.acc.by>0))return false;return true};
  const voiceOk=()=>{try{const b=BKS();if(!b||!b.RV)return true;return !!RD.ph||!b.RV.has(GH)}catch(e){return true}};
- MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
+ MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,dvZ,dvLen,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
   ride:()=>RD,riding:()=>RD.ph==='ride',rdOn:()=>!!O.on,fare,route,prefix,rideOk,dropOk,dests,cant,rideTxt,rdTxt,ordTxt,howRd,moneyTxt,items,
   open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,vibOn,vib,note,cashFx,sndNeed,hasPhone,
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
@@ -468,7 +471,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('ph_eng','เสียงเครื่องรถวินดังเฉพาะตอนมีรถวินอยู่ (ยกเลิกหรือจบเที่ยวแล้วต้องเงียบ)',voiceOk,()=>{engOff()},{g:2000});
  R('ph_ord','สถานะแอปไรเดอร์ถูกต้อง (มีออเดอร์ได้เฉพาะตอนเปิดรับงาน ออเดอร์รอกดรับกับออเดอร์ที่รับแล้วไม่ซ้อนกัน)',ordSt,()=>{O.off=null;O.acc=null},{g:1500});
  R('ph_dv','สถานะแอปงานขับรถถูกต้อง (มีงานได้เฉพาะตอนเปิดรับงาน งานรอกดรับกับงานที่รับแล้วไม่ซ้อนกัน ค่าโดยสารและจุดรับส่งครบ รอบ 245)',dvSt,()=>{dvClr()},{g:1500});
- R('ph_dvout','ไม่มีงานขับรถค้างเมื่อไม่ได้อยู่ในย่านรื่นรมย์ (รอบ 245)',()=>MW.in1||(!DV.on&&!DV.off&&!DV.acc),()=>{dvClr()},{g:1500});
+ R('ph_dvout','ไม่มีงานขับรถค้างเมื่อไม่ได้อยู่ในย่านที่เปิดรับงาน (รอบ 245 ขยายทุกย่านรอบ 246)',()=>(dvZ()&&(!DV.z||DV.z===MW.zid))||(!DV.on&&!DV.off&&!DV.acc),()=>{dvClr()},{g:1500});
  R('ph_n245','ข่าว F5 ของรอบ 245 อยู่และอยู่เหนือข่าวรอบก่อนหน้า',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r244')||newsOk245(),()=>{nPut245()},{g:2500});
  R('ph_g245','คู่มือละเอียดของรอบ 245',()=>!!window.__GOPEN&&window.__GOPEN.r245===gOpen245&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT245&&Array.isArray(x[1])&&x[1].length===GD245.length),()=>{gPut245()},{g:5000});
  R('ph_dverr','แอปงานขับรถไม่ผิดพลาด (รอบ 245)',()=>DV.err===0,null);
