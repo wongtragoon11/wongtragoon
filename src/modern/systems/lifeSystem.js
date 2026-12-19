@@ -111,7 +111,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
  const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
  const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
-   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม ซื้อได้ที่ร้านสะดวกซื้อรื่นรมย์ ริมถนนเลียบเมืองฝั่งใต้ กด M เลือก ประตูทางเข้าร้านสะดวกซื้อรื่นรมย์ ตอนนี้ '+statusLine());
+   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม '+(()=>{try{const n=Wd().bn(S.x,S.y).s;return 'ซื้อได้ที่'+n+(MW.in1?' ริมถนนเลียบเมืองฝั่งใต้':'')+' กด M เลือก ประตูทางเข้า'+n}catch(e){return 'ซื้อได้ที่ร้านสะดวกซื้อ'}})()+' ตอนนี้ '+statusLine());
    /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
    capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */

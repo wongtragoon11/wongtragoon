@@ -31,7 +31,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const total=()=>{let s=0,n=0;Object.keys(B.it).forEach(k=>{s+=PROD[k].p*B.it[k];n+=B.it[k]});B.n=n;B.sum=s;return s};
  const basketTxt=()=>{total();if(!B.n)return 'ตะกร้าว่าง';return 'ในตะกร้ามี '+Object.keys(B.it).map(k=>nm(k)+' '+B.it[k]+' '+un(k)).join(' ')+' รวม '+B.n+' ชิ้น ราคา '+B.sum+' บาท'};
  const clear=()=>{B.it={};B.n=0;B.sum=0};
- const inStore=()=>{try{const W0=Wd();if(!W0||!MW.inMw)return false;return W0.inR(S.x-W0.X0,S.y-W0.Y0,W0.STO.b)}catch(e){return false}};
+ const inStore=()=>{try{const W0=Wd();if(!W0||!MW.inMw)return false;const q=W0.lq(S.x,S.y);return W0.inR(q[0],q[1],W0.STO.b)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ (ระบบแผนที่ lq) */
  const fx=(g,dl,gn)=>{try{const A9=AUS();return A9?A9.fx(g,dl,gn):false}catch(e){return false}};
  const act=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
  const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
@@ -88,7 +88,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "ประตูเลื่อนก็มีแต่เสียงเลื่อน ไม่มีเสียงปิด"): ประตูเลื่อนปิดเองหลังคนเดินผ่าน 2.6 วินาที เสียงปิดเป็นไฟล์บันทึกจริงของประตูบานเดียวกับเสียงเปิด (FilmCow sliding door large close 2 และ 3 ที่มีในเกมแล้ว r_s5close_1 r_s5close_2) */
    try{const A9=MW.sys.audio;if(A9&&A9.play)A9.play('r_s5close_'+(1+Math.floor(Math.random()*2)),{g:.6,bus:'sfx',att:.005,rel:.08,at:2.6})}catch(e){}}
   const W0=Wd();
-  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง เจ้าเข้ามาใน'+W0.STO.n+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
+  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง เจ้าเข้ามาใน'+W0.bn(S.x,S.y).s+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
   else{SS.out++;const n=ret();MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เจ้าออกมาที่ลานหน้าร้าน'+(n?' ของในตะกร้า '+n+' ชิ้นที่ยังไม่ได้จ่ายเงิน เจ้าวางคืนไว้ที่เคาน์เตอร์แล้ว':''))}};
  const HND={mwcash:cashM,mwcool:coolM,mwmeal:mealM,mwshelf:shelfM,mwhot:hotM};
  const DO={mwcash:'จ่ายเงินที่เคาน์เตอร์',mwcool:'เลือกเครื่องดื่มจากตู้แช่',mwmeal:'เลือกข้าวกล่องจากตู้แช่',mwshelf:'เลือกของจากชั้นวาง',mwhot:'เติมน้ำร้อนใส่บะหมี่ถ้วย'};

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797633109694">
+<meta name="ipo-build" content="1797657694676">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -21946,7 +21946,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* รอบ 221: ร้านกาแฟรื่นรมย์ ฝั่ง f = ในตัวอาคารร้านกาแฟ (CAF.b) / e = ช่องประตูร้านกาแฟ (ช่องหน้าประตู 1 ช่อง ช่องประตู และ 2 ช่องหลังประตู) แบบเดียวกับฝั่ง d ของร้านสะดวกซื้อ
     DRS บอกว่าช่องประตูแต่ละฝั่งเป็นของอาคารไหน คนตรงช่องประตูเห็นและได้ยินทั้งข้างนอกและในอาคารของประตูนั้น แต่ไม่เห็นในอาคารอื่น */
  const CDV=[CAF.door[0],CAF.door[1]-1,CAF.door[2],CAF.door[1]+2],DRS={d:'s',e:'f'};
- const sideAt=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,SDV))return 'd';if(inR(l,t,CDV))return 'e';if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
+ /* รอบ 244: สาขาร้านในเขตใหม่ (ตัวสร้างเมือง BR) lq แปลงพิกัดโลกเป็นช่องของย่านรื่นรมย์ (ในกริดของย่านรื่นรมย์ หรือในแปลงสาขาร้าน ระยะเผื่อ m) นอกนั้นคืนช่องนอกกริดแบบเดิม
+    bo = ค่าบวกกลับเป็นพิกัดโลกของร้านชนิด k (s ร้านสะดวกซื้อ f ร้านกาแฟ) ในเขตที่ยืน (เขตที่ไม่มีสาขาได้ของย่านรื่นรมย์) / bn = ชื่อร้านของเขตที่ยืน
+    ฝั่งข้างในข้างนอกอาคาร (sideAt sideL) ร้านสะดวกซื้อ ร้านกาแฟ เสียงในร้าน และปุ่ม Tab กับเมนู M ของสาขาจึงทำงานแบบเดียวกับร้านต้นฉบับ */
+ const lq=(x,y,m)=>{const p=loc(x,y);if(p)return p;try{const D9=MW.sys.dist,q=D9&&D9.brL?D9.brL(x,y,m):null;if(q)return q}catch(e){}return [x-X0,y-Y0]};
+ const bo=(x,y,k)=>{if(loc(x,y))return [X0,Y0];try{const D9=MW.sys.dist,q=D9&&D9.brO?D9.brO(x,y,k):null;if(q)return q}catch(e){}return [X0,Y0]};
+ const bn=(x,y)=>{const o={s:STO.n,f:CAF.n};if(loc(x,y))return o;try{const D9=MW.sys.dist,q=D9&&D9.brN?D9.brN(x,y):null;if(q){if(q.s)o.s=q.s;if(q.f)o.f=q.f}}catch(e){}return o};
+ const sideAt=(x,y)=>{const q=lq(x,y),l=q[0],t=q[1];if(inR(l,t,SDV))return 'd';if(inR(l,t,CDV))return 'e';if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
  const meSide=()=>sideAt(S.x,S.y);
  const occ=(x,y,pl)=>{try{if(!MW.inMw||!Number.isFinite(x)||!Number.isFinite(y))return 1;const a=meSide(),b=sideAt(x,y);if(x===S.x&&y===S.y)return pl&&a.charAt(0)==='c'&&!PUBS[a]?0:1;/* pl = ถามถึงผู้เล่นคนอื่น (ไม่ใช่เสียงหรือของ): ในโซนส่วนตัวของคอนโด คนที่ยืนช่องเดียวกันคืออยู่คนละห้อง ไม่เห็นกัน */if(DRS[a]||DRS[b]){const q=DRS[a]?b:a,dd=DRS[a]?a:b;return q===''||q===dd||q===DRS[dd]||!!DRS[q]?1:0}if(a!==b)return 0;return a.charAt(0)==='c'&&!PUBS[a]?0:1}catch(e){return 1}};
  const vis=w=>{try{return !!w&&(w.ci?sideAt(w.x,w.y)===meSide():occ(w.x,w.y)>0)}catch(e){return false}};
@@ -21954,9 +21960,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     เมนูแผนที่ M และปุ่ม Tab แยกข้างในกับข้างนอกอาคารแบบเด็ดขาดตามรอยเท้าอาคาร (sideL) ไม่มีช่องประตูที่เห็นสองฝั่งเหมือนเสียงและคน (occ ฝั่ง d ยังใช้กับเสียงประตูและคนตรงประตูตามเดิม)
     อยู่ในร้านสะดวกซื้อ เห็นเฉพาะจุดในร้านและประตูทางออก / อยู่ข้างนอก เห็นเฉพาะข้างนอก ของร้านเห็นแค่ประตูทางเข้า / อยู่ในคอนโด เห็นเฉพาะของในโซนที่ยืนอยู่ (เดิมปุ่ม M ในคอนโดใช้ไม่ได้)
     ฟังก์ชันต้นฉบับ mapPlaces และ A.map ของเกมถาม MW.mapOk และ MW.mapName (แก้ที่ต้นฉบับใน build218.py ไม่ห่อทับ) */
- const sideL=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
+ const sideL=(x,y)=>{const q=lq(x,y),l=q[0],t=q[1];if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
  const mapOk=(w,tab)=>{try{if(!w||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!MW.inMw)return !w.ci;if(sideL(w.x,w.y)!==sideL(S.x,S.y))return false;if(!loc(S.x,S.y)){const D9=MW.sys.dist;if(D9&&D9.mapOk)return D9.mapOk(w,tab==='tab')}/* รอบ 240: ผู้เล่นอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (บนชั้นสถานีรถไฟฟ้า เจอเฉพาะของสถานีและชั้นที่ยืนอยู่) tab = ถามจากปุ่ม Tab */return true}catch(e){return !(w&&w.ci)}};
- const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+STO.n;if(s==='f')return 'ใน'+CAF.n;if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
+ const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+bn(S.x,S.y).s;if(s==='f')return 'ใน'+bn(S.x,S.y).f;/* รอบ 244: ชื่อสาขา */if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
  /* ตรวจผังข้างในคอนโด: ทุกโซนเดินถึงกันหมดจากช่องมาถึง ไม่มีช่องเดินได้รั่วออกนอกกรอบโซน ของทุกชิ้นอยู่บนช่องเดินได้ในโซนของตัวเอง */
  const czCheck=()=>{const o=[];try{let tot=0;CZ.forEach(z=>{let n=0;for(let t=z.r[1];t<=z.r[3];t++)for(let l=z.r[0];l<=z.r[2];l++)if(WK[G[t*N+l]])n++;const r=bfs(z.e[1]*N+z.e[0],()=>false);tot+=n;
     if(!WK[tileL(z.e[0],z.e[1])])o.push('โซน '+z.id+' ช่องมาถึงเดินไม่ได้');if(r.seen!==n)o.push('โซน '+z.id+' ช่องเดินได้ '+n+' ช่อง แต่เดินถึงจากช่องมาถึง '+r.seen+' ช่อง');
@@ -21973,7 +21979,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(!L.length){TB.sel=null;let wy='';try{const D9=MW.sys.dist;wy=D9&&D9.tabWhy?String(D9.tabWhy()||''):''}catch(e){}/* รอบ 240: นั่งอยู่ในตู้รถไฟฟ้า บอกเหตุผล */MW.tell(wy||'รอบตัวในระยะ 39 ก้าวไม่มีอะไรให้เลือก',1);return true}
    let i=L.indexOf(TB.sel);i=i<0?(d<0?L.length-1:0):(i+(d<0?-1:1)+L.length)%L.length;const w=L[i];TB.sel=w;goal=w;walk=false;
    MW.tell('ที่ '+(i+1)+' จาก '+L.length+' '+String(w.n).replace(/ \(กด.*$/,'')+' '+rel(w.x-S.x,w.y-S.y)+' ล็อกเป็นเป้าหมายแล้ว กด Shift N เดินไปเอง',1);return true}catch(e){TB.err++;MW.er('world','ปุ่ม Tab',e);return false}};
- const inCaf=()=>{try{return !!MW.inMw&&inR(S.x-X0,S.y-Y0,CAF.b)}catch(e){return false}};/* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
+ const inCaf=()=>{try{const q=lq(S.x,S.y);return !!MW.inMw&&inR(q[0],q[1],CAF.b)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ *//* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())||inCaf()||!!(MW.sys.dist&&MW.sys.dist.indoorAt&&MW.sys.dist.indoorAt(S.x,S.y))}catch(e){return false}};/* รอบ 242: ในอาคารของตัวสร้างเมือง (วิหาร) นับเป็นในอาคาร */
  const ambF=()=>{if(indoorNow())return .15;try{const T9=MW.sys.train,f=T9&&T9.cabF?+T9.cabF():1;return f>0&&f<1?f:1}catch(e){return 1}};/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): นั่งอยู่ในตู้รถไฟฟ้า ลูปบรรยากาศข้างนอกเบาและทึบ ระบบรถไฟฟ้าบอกตัวคูณ (ประตูเปิด .5 ประตูปิด .05) */
  const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car;return CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ */const p=loc(nx,ny);if(!p){const D9=MW.sys.dist;return D9&&D9.blk?D9.blk(nx,ny,fx,fy):''}/* รอบ 238: ช่องข้างหน้าอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (เขตใหม่) */const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
@@ -22158,7 +22164,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{lq,bo,bn,MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;PV9.__MWTAB=tab},tab,tabList,TB,
@@ -22850,8 +22856,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   mk:['mwmkamb','mwmkfry','mwmkboil','mwmkcut','mwmkpour','mwbill','mwcoin'],
   /* รอบ 238: อยู่บนชั้นสถานีรถไฟฟ้า หรือห่างบันไดขึ้นสถานีไม่เกิน 40 ก้าว ถอดรหัสเสียงของรถไฟฟ้าไว้ก่อน */
   tr:['mwrtrn','mwrhd','mwrtl','mwrdop','mwrdcl','mwrgate','mwrtap','mwrslot','mwrsun','mwrsta','mwbill','mwcoin']};/* รอบ 219: ระบบโทรศัพท์บอกชุดที่ต้องใช้ตอนนั้น (sndNeed) เหมือนกลุ่ม gd และ cr */
- const ctx9=()=>{const out=[];try{if(!MW.inMw)return out;{const D9=MW.sys.dist,z9=D9&&D9.here?D9.here():null;if((z9&&z9.id==='mwr1')||(D9&&D9.nearUp&&D9.nearUp(40)))out.push('tr')}/* รอบ 238 */const W0=MW.sys.world,JB=MW.sys.job,LF=MW.sys.life;if(!W0||!W0.STO)return out;const lx=S.x-W0.X0,ly=S.y-W0.Y0,nr=(r,m)=>lx>=r[0]-m&&lx<=r[2]+m&&ly>=r[1]-m&&ly<=r[3]+m,np=(t,m)=>W0.PT.some(p=>p.npc===t&&Math.abs(p.x-S.x)<=m&&Math.abs(p.y-S.y)<=m);
-   if(nr(W0.STO.plot,30))out.push('store');if(nr(W0.STO.b,8))out.push('instore');if(W0.CAF&&nr(W0.CAF.plot,15))out.push('cf');/* รอบ 221 */if(W0.MKT&&Array.isArray(W0.MKT.r)&&nr(W0.MKT.r,45))out.push('mk');/* รอบ 234 */
+ const ctx9=()=>{const out=[];try{if(!MW.inMw)return out;{const D9=MW.sys.dist,z9=D9&&D9.here?D9.here():null;if((z9&&z9.id==='mwr1')||(D9&&D9.nearUp&&D9.nearUp(40)))out.push('tr')}/* รอบ 238 */const W0=MW.sys.world,JB=MW.sys.job,LF=MW.sys.life;if(!W0||!W0.STO)return out;const lx=S.x-W0.X0,ly=S.y-W0.Y0,nr=(r,m)=>lx>=r[0]-m&&lx<=r[2]+m&&ly>=r[1]-m&&ly<=r[3]+m,bq=W0.lq?W0.lq(S.x,S.y,30):[lx,ly],nb=(r,m)=>bq[0]>=r[0]-m&&bq[0]<=r[2]+m&&bq[1]>=r[1]-m&&bq[1]<=r[3]+m,/* รอบ 244: ร้านสะดวกซื้อและร้านกาแฟรวมสาขาในเขตใหม่ */np=(t,m)=>W0.PT.some(p=>p.npc===t&&Math.abs(p.x-S.x)<=m&&Math.abs(p.y-S.y)<=m);
+   if(nb(W0.STO.plot,30))out.push('store');if(nb(W0.STO.b,8))out.push('instore');if(W0.CAF&&nb(W0.CAF.plot,15))out.push('cf');/* รอบ 221 */if(W0.MKT&&Array.isArray(W0.MKT.r)&&nr(W0.MKT.r,45))out.push('mk');/* รอบ 234 */
    if(LF&&LF.edible&&LF.edible().length)out.push('eat');
    if(JB&&JB.J&&JB.J.k==='del')out.push('del');
    if((JB&&JB.J&&(JB.J.k==='park'||JB.J.lit.length>0))||np('mwpark',12))out.push('park');
@@ -22879,13 +22885,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const SLG=['mwput','mwbeep','mwrcpt','mwbag','mwsdoor','mwchime','mwpickp','mwpickb','mwmicro'];
  const SLW=[['pay',4],['door',2],['pick',3],['micro',1]];
  const slRnd=(a,b)=>a+Math.random()*(b-a);
- const slPlay=e=>{try{const W0=MW.sys.world;const ok=!!HOOK.sndAt(e.k,W0.X0+e.x,W0.Y0+e.y,60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
+ const slPlay=e=>{try{const W0=MW.sys.world;const o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],ok=!!HOOK.sndAt(e.k,o[0]+e.x,o[1]+e.y,60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
  const slIn=()=>{try{const SH=MW.sys.shop,W0=MW.sys.world;return !!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO)}catch(e){return false}};
  const stLife=now=>{try{if(!slIn()){SL.q.length=0;SL.next=0;return}
    while(SL.q.length&&SL.q[0].t<=now)slPlay(SL.q.shift());
    if(!SL.next){SL.next=now+slRnd(3000,7000);return}
    if(now<SL.next||SL.q.length)return;SL.next=now+slRnd(6000,15000);
-   const W0=MW.sys.world,O=W0.STO,C=O.cnt,lx=S.x-W0.X0,ly=S.y-W0.Y0;let r=Math.random()*SLW.reduce((a,w)=>a+w[1],0),kind='pay';for(const w of SLW){if((r-=w[1])<0){kind=w[0];break}}
+   const W0=MW.sys.world,O=W0.STO,C=O.cnt,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],lx=q[0],ly=q[1];/* รอบ 244: รวมสาขา */let r=Math.random()*SLW.reduce((a,w)=>a+w[1],0),kind='pay';for(const w of SLW){if((r-=w[1])<0){kind=w[0];break}}
    if(kind==='pay'&&lx>=C[0]-4&&lx<=C[2]+4&&ly>=C[1]-4&&ly<=C[3]+4){SL.skip++;return}
    const Q=[],at=(dt,k,x,y)=>Q.push({t:now+dt,k,x,y});SL.n++;
    if(kind==='pay'){const x=slRnd(C[0]+1,C[2]-1),y=C[1];let t=0;at(t,'mwput',x,y);const nb=2+Math.floor(Math.random()*3);for(let i=0;i<nb;i++){t+=slRnd(700,1200);at(t,'mwbeep',x,y)}t+=slRnd(1500,2500);at(t,'mwrcpt',x,y);t+=slRnd(800,1400);at(t,'mwbag',x,y)}
@@ -23016,8 +23022,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const inS=!!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO&&Array.isArray(W0.STO.cool));
    if(!inS){if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=0;return}
    const U=AU();if(!U||!U.KN||!U.KN.url[COOL.F])return;if(!U.KN.buf[COOL.F]){if(U.knWant)U.knWant(COOL.F,1);return}
-   const c=W0.STO.cool,lx=S.x-W0.X0,ly=S.y-W0.Y0,cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy);
-   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(W0.X0+cx,W0.Y0+cy,COOL.R+2):null;
+   const c=W0.STO.cool,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],lx=q[0],ly=q[1],cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy);
+   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(o[0]+cx,o[1]+cy,COOL.R+2):null;
    if(g>.003){HOOK.bedSet('mwcl',COOL.F,g,p?p.pan:0,20000,1,.6);COOL.on=1;COOL.n++}else if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=g}catch(e){COOL.err++;MW.er('audio','เสียงตู้แช่',e)}};
  /* พื้นที่เปิดที่มีเสียงธรรมชาติ: สวนสาธารณะ (ดังเต็ม) และที่ดินว่างลานกรวด (0.8 ของสวน ต้นไม้น้อยกว่า) [พื้นที่ ตัวคูณ] */
  /* รอบ 221: ลูปบรรยากาศในร้านกาแฟรื่นรมย์ (ชั้นเสียง mwcf) ดังเฉพาะตอนอยู่ในตัวอาคารร้านกาแฟ เบาลงช่วงกลางดึกของเกม (22 นาฬิกาถึงก่อน 6 นาฬิกา ลูกค้าน้อย) ไม่หรี่ตอนเปิดเมนู ปิดเมื่อปิดเสียงบรรยากาศ หน้าเกมถูกซ่อน หรือออกจากร้าน */
@@ -23513,7 +23519,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
  const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
  const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
-   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม ซื้อได้ที่ร้านสะดวกซื้อรื่นรมย์ ริมถนนเลียบเมืองฝั่งใต้ กด M เลือก ประตูทางเข้าร้านสะดวกซื้อรื่นรมย์ ตอนนี้ '+statusLine());
+   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม '+(()=>{try{const n=Wd().bn(S.x,S.y).s;return 'ซื้อได้ที่'+n+(MW.in1?' ริมถนนเลียบเมืองฝั่งใต้':'')+' กด M เลือก ประตูทางเข้า'+n}catch(e){return 'ซื้อได้ที่ร้านสะดวกซื้อ'}})()+' ตอนนี้ '+statusLine());
    /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
    capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
@@ -23634,7 +23640,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const total=()=>{let s=0,n=0;Object.keys(B.it).forEach(k=>{s+=PROD[k].p*B.it[k];n+=B.it[k]});B.n=n;B.sum=s;return s};
  const basketTxt=()=>{total();if(!B.n)return 'ตะกร้าว่าง';return 'ในตะกร้ามี '+Object.keys(B.it).map(k=>nm(k)+' '+B.it[k]+' '+un(k)).join(' ')+' รวม '+B.n+' ชิ้น ราคา '+B.sum+' บาท'};
  const clear=()=>{B.it={};B.n=0;B.sum=0};
- const inStore=()=>{try{const W0=Wd();if(!W0||!MW.inMw)return false;return W0.inR(S.x-W0.X0,S.y-W0.Y0,W0.STO.b)}catch(e){return false}};
+ const inStore=()=>{try{const W0=Wd();if(!W0||!MW.inMw)return false;const q=W0.lq(S.x,S.y);return W0.inR(q[0],q[1],W0.STO.b)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ (ระบบแผนที่ lq) */
  const fx=(g,dl,gn)=>{try{const A9=AUS();return A9?A9.fx(g,dl,gn):false}catch(e){return false}};
  const act=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
  const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
@@ -23691,7 +23697,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "ประตูเลื่อนก็มีแต่เสียงเลื่อน ไม่มีเสียงปิด"): ประตูเลื่อนปิดเองหลังคนเดินผ่าน 2.6 วินาที เสียงปิดเป็นไฟล์บันทึกจริงของประตูบานเดียวกับเสียงเปิด (FilmCow sliding door large close 2 และ 3 ที่มีในเกมแล้ว r_s5close_1 r_s5close_2) */
    try{const A9=MW.sys.audio;if(A9&&A9.play)A9.play('r_s5close_'+(1+Math.floor(Math.random()*2)),{g:.6,bus:'sfx',att:.005,rel:.08,at:2.6})}catch(e){}}
   const W0=Wd();
-  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง เจ้าเข้ามาใน'+W0.STO.n+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
+  if(s){SS.ent++;const first=!SS.greet;SS.greet=1;MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เสียงกระดิ่งดัง เจ้าเข้ามาใน'+W0.bn(S.x,S.y).s+' อากาศเย็นจากเครื่องปรับอากาศ พนักงานกล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ'+(first?' '+GUIDE:''))}
   else{SS.out++;const n=ret();MW.tell('ประตูกระจกอัตโนมัติเลื่อนเปิด เจ้าออกมาที่ลานหน้าร้าน'+(n?' ของในตะกร้า '+n+' ชิ้นที่ยังไม่ได้จ่ายเงิน เจ้าวางคืนไว้ที่เคาน์เตอร์แล้ว':''))}};
  const HND={mwcash:cashM,mwcool:coolM,mwmeal:mealM,mwshelf:shelfM,mwhot:hotM};
  const DO={mwcash:'จ่ายเงินที่เคาน์เตอร์',mwcool:'เลือกเครื่องดื่มจากตู้แช่',mwmeal:'เลือกข้าวกล่องจากตู้แช่',mwshelf:'เลือกของจากชั้นวาง',mwhot:'เติมน้ำร้อนใส่บะหมี่ถ้วย'};
@@ -25613,10 +25619,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const cashNow=()=>{try{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''}catch(e){return ''}};
  const CA=()=>{try{const W0=Wd();return W0&&W0.CAF?W0.CAF:null}catch(e){return null}};
  const inCafe=()=>{try{const W0=Wd();return !!(W0&&W0.inCaf&&W0.inCaf())}catch(e){return false}};
- const inLR=r=>{try{const W0=Wd();return !!W0&&MW.inMw&&W0.inR(S.x-W0.X0,S.y-W0.Y0,r)}catch(e){return false}};
+ const inLR=r=>{try{const W0=Wd(),q=W0.lq(S.x,S.y);return !!W0&&MW.inMw&&W0.inR(q[0],q[1],r)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ (ระบบแผนที่ lq bo bn) */
+ const cfO=()=>{try{const W0=Wd();return W0.bo(S.x,S.y,'f')}catch(e){const W0=Wd();return [W0.X0,W0.Y0]}},cfN=()=>{try{return Wd().bn(S.x,S.y).f}catch(e){return 'ร้านกาแฟ'}};
  const atBar=()=>{const C9=CA();return !!C9&&inLR(C9.staff)};/* หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า */
- const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&Math.hypot(S.x-(W0.X0+C9.ord[0]),S.y-(W0.Y0+C9.ord[1]))<=NEAR}catch(e){return false}};
- const dirTxt=(l,t)=>{try{const W0=Wd(),dx=W0.X0+l-S.x,dy=W0.Y0+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' ห่างประมาณ '+d+' ก้าว'}catch(e){return ''}};
+ const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&(o=>Math.hypot(S.x-(o[0]+C9.ord[0]),S.y-(o[1]+C9.ord[1]))<=NEAR)(cfO())}catch(e){return false}};
+ const dirTxt=(l,t)=>{try{const W0=Wd(),o=cfO(),dx=o[0]+l-S.x,dy=o[1]+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' ห่างประมาณ '+d+' ก้าว'}catch(e){return ''}};
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
  const tod=()=>{const p=gp();if(!p)return 'day';const h=p.h;return (h>=6&&h<9)||(h>=11&&h<13)||(h>=16&&h<19)?'peak':(h>=9&&h<22)?'day':'night'};
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
@@ -25652,7 +25659,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const npcMake=(id,sw,t0)=>{let t=t0>0?t0:0;npcSeq(id,sw).forEach(a=>{fxi(a[0],a[1],t);t+=dur(a[0],a[1])+.15});return t};
  const buy=(id,sw)=>{try{const m=MI[id],ST=STM(),E=EC();sw=sw|0;if(!m||!ST||!ST.has()||!E||sw<0||sw>3)return false;
    if(B.on){tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);return false}
-   if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มในร้านกาแฟรื่นรมย์ก่อน',1);return false}
+   if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
    const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้เจ้าอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
    if(have+1>mx){tell('เจ้าถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
@@ -25668,7 +25675,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
  function ordM(){try{if(B.on)return tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
    const it=KAT.map((k,i)=>({t:k+' '+MN.filter(r=>r[4]===i).length+' เมนู',k:i})).concat([{t:'ฟังเมนูและราคาทั้งร้าน',a:'pl'},{t:'ฟังวิธีสั่ง '+HOWO,a:'i'},{t:'ฟังที่มาของราคา',a:'src'},{t:'ปิดเมนู',a:'x'}]);
-   menu('เคาน์เตอร์สั่งเครื่องดื่ม ร้านกาแฟรื่นรมย์',it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
+   menu('เคาน์เตอร์สั่งเครื่องดื่ม '+cfN(),it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
  const katM=k=>{try{const L=MN.filter(r=>r[4]===k);if(!L.length)return;
    menu(KAT[k],L.map(r=>({t:nm(r[0])+' '+r[1]+' บาท',id:r[0]})).concat([{t:'กลับ',a:'back'}]),{mw:'cfkat',ent:x=>{if(!x)return;if(x.a==='back')return ordM();swM(x.id)}})}catch(e){bad('เมนูหมวด',e)}};
  const swM=id=>{try{const m=MI[id];if(!m)return;
@@ -25769,9 +25776,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(inCafe()&&atOrd())add('สั่งเครื่องดื่มที่เคาน์เตอร์',()=>ordM(),'mwcfby',0)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
- const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.6);act('mwcfbe');
-   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เจ้าผลักประตูกระจกเข้ามาใน'+C9.n+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
-   else tell('เจ้าผลักประตูกระจกออกจาก'+C9.n+' กระดิ่งที่ประตูดัง')};
+ const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
+   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เจ้าผลักประตูกระจกเข้ามาใน'+n9+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
+   else tell('เจ้าผลักประตูกระจกออกจาก'+n9+' กระดิ่งที่ประตูดัง')};
  const HND={mwcfo:ordM,mwcfj:postM};
  const DO={mwcfo:'สั่งเครื่องดื่มที่ร้านกาแฟ',mwcfj:'เริ่มกะบาริสต้า หรือเปิดเมนูงานบาริสต้า'};
  const put=()=>MW.npcPut(HND,DO);
@@ -27235,7 +27242,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   m6rs_hall:['m5til3','พื้นกระเบื้องโถงสถานีรถไฟ'],m6rs_plat:['m5con6','พื้นคอนกรีตชานชาลาสถานีรถไฟ'],m6rs_yard:['m5con6','ลานคอนกรีตหน้าสถานีรถไฟ'],m6rs_bank:['m5con1','ทางเดินคอนกรีตริมแม่น้ำ'],m6rs_pier:['m5con2','พื้นคอนกรีตท่าเรือ'],m6rs_trk:['m5con2','ทางเดินคอนกรีตริมทางรถไฟ'],m6rs_coach:['m5til2','พื้นตู้โดยสารรถไฟ'],
   /* รอบ 242: พื้นของเกาะเมืองอยุธยา โบราณสถาน เรือข้ามฟาก และรถตุ๊กตุ๊ก */
   m6is_market:['m5con1','พื้นคอนกรีตในตลาด'],m6is_lawn:['m5sgr','สนามหญ้า'],m6is_yard:['m5con6','ลานคอนกรีต'],m6is_brick:['m5grv','ทางเดินอิฐในโบราณสถาน'],m6is_wihan:['m5til1','พื้นหินอ่อนในวิหาร'],m6is_deck:['m5wod','พื้นไม้บนเรือข้ามฟาก'],m6is_tuk:['m5met','พื้นรถตุ๊กตุ๊ก']};
- const SF1=['m5road_main','m5side_main','m5cross','m5grass','m5path'];
+ const SF1=['m5road_main','m5side_main','m5cross','m5grass','m5path','m5plaza_store','m5floor_store','m5staff_store','m5door_shop','m5plaza_cafe','m5floor_cafe','m5staff_cafe'];/* รอบ 244: พื้นของร้านสะดวกซื้อและร้านกาแฟ ชื่อพื้นของ mw1 ไม่มีชื่อย่าน สาขาจึงใช้ชื่อเดิม */
  /* ---------- ตัวสร้างเขต ---------- */
  const ZS=[],ZM={};
  const zone=(id,n,X0,Y0,NW,NH,fz,bed,dt,dk,out)=>{const z={id,n,X0,Y0,NW,NH,fz,bed,G:new Uint8Array(NW*NH),A:new Uint8Array(NW*NH),AR:[null],AK:{},PT:[],sum:0,walk:0,arr:null,DIR:null,QQ:null,out:out?1:0};/* out = แผนที่ภายนอก (ต้องกว้างยาวไม่ต่ำกว่า 500 ช่อง) ชั้นสถานีและทางเดินลอยฟ้าเป็นสิ่งปลูกสร้าง ไม่นับ */z.G.fill(dt);ZS.push(z);ZM[id]=z;z.dk=dk;return z};
@@ -27245,6 +27252,23 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const fnv=a=>{let h=2166136261>>>0;for(let i=0;i<a.length;i+=3){h^=a[i];h=Math.imul(h,16777619)>>>0}return h};
  const seal=z=>{const da=z.AK[z.dk];for(let i=0;i<z.A.length;i++)if(!z.A[i])z.A[i]=da;z.sum=(fnv(z.G)^Math.imul(fnv(z.A),31))>>>0;let n=0;for(let i=0;i<z.G.length;i++)if(WK[z.G[i]])n++;z.walk=n};
  const pt=(z,n,l,t,ty,ex)=>{const w=Object.assign({z:z.id,n,x:z.X0+l,y:z.Y0+t,mw:1},ex||{});if(ty){w.npc=ty;w.fk=1;w.obj=1}z.PT.push(w);return w};
+ /* ---------- รอบ 244: สาขาร้านสะดวกซื้อและร้านกาแฟในทุกย่าน (ผู้บงการสั่ง 19 ธ.ค. 2569 12:09 "ไว้ทุกเมืองที่มีตอนนี้") ----------
+    คัดลอกแปลงร้านของย่านรื่นรมย์ (STO.plot และ CAF.plot ของ worldSystem.js) ทีละช่องมาวางในเขตใหม่ ผัง ผนัง ตู้ ชั้น เคาน์เตอร์ และจุดกด Enter เหมือนต้นฉบับทุกช่อง
+    BR ทะเบียนสาขา: เขต ชนิด (s ร้านสะดวกซื้อ f ร้านกาแฟ) ชื่อ dx dy (ช่องของเขต = ช่องของย่านรื่นรมย์ บวก dx dy) แถวบนสุดของแปลงติดทางเท้าเสมอ
+    วางทับได้เฉพาะที่ดินว่าง (รายการ ok) ถ้าทับถนน ทางเท้า หรือสิ่งอื่น ตัวสร้างหยุดทันที / ระบบที่ใช้ตำแหน่งในร้านแปลงพิกัดผ่าน brL brO brN (ระบบแผนที่ lq bo bn)
+    งานในร้าน (แคชเชียร์ เติมสินค้า บาริสต้า) ยังมีที่ย่านรื่นรมย์ที่เดียว จุดงาน (BJOB) จึงไม่คัดลอก / ร้านเช่ารถและปั๊มน้ำมันรอรอบที่รถขับในเขตใหม่ได้ */
+ const BR=[],BJOB={mwjob:1,mwstaff:1,mwcrb:1,mwcrh:1,mwcfj:1};
+ const brPlot=k=>k==='s'?W1.STO.plot:W1.CAF.plot;
+ const brTx=(k,n)=>({plaza_store:'ลานหน้า'+n+' ประตูอัตโนมัติอยู่ทางทิศใต้',floor_store:n+' ด้านใน',staff_store:n+' ด้านใน หลังเคาน์เตอร์ ที่ยืนของพนักงาน',door_shop:n+(k==='s'?' ตรงประตูกระจกอัตโนมัติ':' ตรงประตูกระจก'),
+  plaza_cafe:'ลานหน้า'+n+' ประตูกระจกอยู่ทางทิศใต้',floor_cafe:n+' ด้านใน',staff_cafe:n+' ด้านใน หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า',
+  fence_shop:'ชนรั้วข้าง'+n,store_glass:'ชนผนังกระจก'+n+' ประตูอัตโนมัติอยู่กลางผนังด้านเหนือ',store_wall:'ชนผนัง'+n,shelf:'ชนชั้นวางสินค้าใน'+n,cooler:'ชนตู้แช่ใน'+n,counter_store:'ชนเคาน์เตอร์คิดเงิน',counter_hot:'ชนโต๊ะเตาอุ่นอาหารและเครื่องทำน้ำร้อน',
+  cafe_glass:'ชนผนังกระจก'+n+' ประตูกระจกอยู่กลางผนังด้านเหนือ',cafe_wall:'ชนผนัง'+n,counter_cafe:'ชนเคาน์เตอร์บาร์กาแฟ',cafe_table:'ชนโต๊ะลูกค้าใน'+n});
+ const brPut=(z,k,n,dx,dy,ok)=>{const P=brPlot(k),o=k==='s'?W1.STO.n:W1.CAF.n,TX=brTx(k,n),b={z,k,n,dx,dy,ox:z.X0+dx,oy:z.Y0+dy,c:0,p:0},okA=[0].concat(ok.map(a=>z.AK[a]));/* 0 = ช่องที่ยังไม่ได้วางอะไร (ตอนปิดเขตกลายเป็นที่ดินตั้งต้น) */
+  for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++){const g=W1.G[t*W1.N+l],w=WK[g],nm=w?W1.wTop(l,t,g):W1.bTop(l,t,l,t),tx=TX[nm],x=l+dx,y=t+dy;
+   if(!tx)throw new Error('ช่องของแปลงร้านไม่รู้จัก '+l+','+t+' '+nm);if(x<0||y<0||x>=z.NW||y>=z.NH||okA.indexOf(z.A[y*z.NW+x])<0)throw new Error('สาขา '+n+' ทับของเดิมที่ '+x+','+y);
+   const key=k+'_'+nm;if(!z.AK[key])area(z,key,w?{n:tx,sf:'m5'+nm}:{bk:nm,bt:tx});R(z,x,y,x,y,g,key);b.c++}
+  W1.PT.forEach(w=>{const l=w.x-W1.X0,t=w.y-W1.Y0;if(!(l>=P[0]&&l<=P[2]&&t>=P[1]&&t<=P[3])||BJOB[w.npc])return;pt(z,String(w.n).split(o).join(n),l+dx,t+dy,w.npc||null);b.p++});
+  BR.push(b);return b};
  /* ---------- เขต mw2 ย่านแสงตะวัน ---------- */
  const SUN='แสงตะวัน',RUEN='รื่นรมย์';
  const RD={sn0:286,sn1:289,w0:290,w1:296,m0:297,m1:298,e0:299,e1:305,ss0:306,ss1:309};/* หน้าตัดถนนเลียบเมือง เท่ากับของ mw1 ทุกแถว ถนนจึงต่อเป็นเส้นเดียวกัน */
@@ -27292,6 +27316,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   [[230,360],[260,400],[340,360],[370,400],[250,335],[350,335],[230,434],[370,434],[280,385],[320,385]].forEach(p=>R(z,p[0],p[1],p[0],p[1],T.TREE,'pkt'));
   /* ขอบย่าน */
   R(z,0,0,600,1,T.WALL,'edge');R(z,0,599,600,600,T.WALL,'edge');R(z,0,0,1,600,T.WALL,'edge');R(z,599,0,600,600,T.WALL,'edge');R(z,0,RD.sn0,1,RD.ss1,T.BARR,'barr');R(z,599,RD.sn0,600,RD.ss1,T.BARR,'barr');
+  brPut(z,'s','ร้านสะดวกซื้อ'+SUN,116,0,['vac']);brPut(z,'f','ร้านกาแฟ'+SUN,116,0,['vac']);/* รอบ 244: ฝั่งใต้ของถนนเลียบเมือง ตรงทางม้าลายฝั่งตะวันออก */
   seal(z);z.arr=[300,281];
   pt(z,'ลานหน้าสถานีรถไฟฟ้า'+SUN+' ฝั่งเหนือ',300,276);pt(z,'ลานหน้าสถานีรถไฟฟ้า'+SUN+' ฝั่งใต้',300,320);
   SOI.forEach(s=>pt(z,'ปากซอย'+SUN+' '+s[0],s[2]==='W'?293:306,s[1]+4));
@@ -27403,6 +27428,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   R(z,414,60,419,540,T.PLAZA,'tsp');R(z,414,200,419,400,T.PLAZA,'p1');
   R(z,420,2,434,598,T.POOLW,'tk');R(z,423,200,431,400,T.PLAZA,'p2');
   R(z,0,0,600,1,T.WALL,'edge');R(z,0,599,600,600,T.WALL,'edge');R(z,0,0,1,600,T.WALL,'edge');R(z,599,0,600,600,T.WALL,'edge');
+  brPut(z,'s','ร้านสะดวกซื้อซอยท่าเรือ',-74,-6,['hs']);brPut(z,'f','ร้านกาแฟซอยท่าเรือ',-74,-6,['hs']);/* รอบ 244: ฝั่งใต้ของซอยท่าเรือ ทางเดินจากสถานีไปท่าเรือ */
   seal(z);z.arr=[417,300];z.seeds=[[427,300]];/* ชานชาลา 2 อยู่ระหว่างราง ไปถึงได้ทางทางข้ามราง (กด Enter) ตัวตรวจการไปถึงจึงเริ่มค้นจากชานชาลา 2 ด้วย */
   pt(z,'ป้ายแผนที่ย่าน'+YST+' (กด Enter ฟัง)',378,292,'mwlsg');
   pt(z,'ลานหน้า'+YST,383,300);pt(z,'ประตูอาคาร'+YST+' ฝั่งลานหน้าสถานี',396,300);pt(z,'ประตูอาคาร'+YST+' ฝั่งชานชาลา 1',413,300);
@@ -27451,6 +27477,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   R(z,190,130,299,289,T.BLDG,'wR');R(z,312,130,420,289,T.BLDG,'wM');R(z,40,60,149,230,T.BLDG,'wS');R(z,40,236,149,289,T.BLDG,'wV');R(z,162,320,235,440,T.BLDG,'wP');
   R(z,240,304,439,465,T.PLAZA,'pk');R(z,270,330,420,440,T.POOLW,'pond');R(z,445,304,480,330,T.PLAZA,'sh');R(z,455,312,470,322,T.BLDG,'shb');
   R(z,0,0,600,1,T.WALL,'edge');R(z,0,599,600,600,T.WALL,'edge');R(z,0,0,1,600,T.WALL,'edge');R(z,599,0,600,600,T.WALL,'edge');
+  brPut(z,'s','ร้านสะดวกซื้อถนนนเรศวร',158,-6,[]);brPut(z,'f','ร้านกาแฟถนนโรจนะ',60,174,[]);/* รอบ 244: ร้านสะดวกซื้อฝั่งใต้ของถนนนเรศวร ทางตะวันออกของศาลหลักเมือง ใกล้ตลาดเจ้าพรหมและท่าเรือ / ร้านกาแฟฝั่งใต้ของถนนโรจนะ ใกล้เชิงสะพานปรีดี-ธำรง */
   seal(z);z.arr=[570,300];
   pt(z,'ท่าเรือข้ามฟากฝั่ง'+ISN+' เรือไปสถานีรถไฟ'+AYU+' (กด Enter ลงเรือ ค่าเรือ 5 บาท)',575,300,'mwifb',{sd:'I'});
   pt(z,'ป้ายแผนที่'+ISN+' (กด Enter ฟัง)',553,296,'mwisg');pt(z,'จุดจอดรถตุ๊กตุ๊กหน้าท่าเรือข้ามฟาก (กด Enter เหมารถหรือเรียกรถที่เหมาไว้)',553,306,'mwitk',{tk:'I'});
@@ -27496,6 +27523,23 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const ALLPT=()=>SPT.concat(...ZS.map(z=>z.PT));
  /* ---------- อ่านกริด ---------- */
  const zAt=(x,y)=>{for(const z of ZS){const l=x-z.X0,t=y-z.Y0;if(l>=0&&t>=0&&l<z.NW&&t<z.NH)return z}return null};
+ /* รอบ 244: แปลงพิกัดของสาขาร้าน brL = ช่องของย่านรื่นรมย์ที่ตรงกับพิกัดนี้ (ในแปลงสาขา ระยะเผื่อ m ก้าว) / brO = ค่าบวกกลับเป็นพิกัดโลกของร้านชนิด k ในเขตที่ยืน / brN = ชื่อร้านของเขตที่ยืน */
+ const brL=(x,y,m)=>{m=m>0?m:0;const z=zAt(x,y);if(!z)return null;for(const b of BR){if(b.z!==z)continue;const P=brPlot(b.k),l=x-b.ox,t=y-b.oy;if(l>=P[0]-m&&l<=P[2]+m&&t>=P[1]-m&&t<=P[3]+m)return [l,t]}return null};
+ const brO=(x,y,k)=>{const z=zAt(x,y);if(!z)return null;for(const b of BR)if(b.z===z&&b.k===k)return [b.ox,b.oy];return null};
+ const brN=(x,y)=>{const z=zAt(x,y),o={s:'',f:''};if(z)for(const b of BR)if(b.z===z)o[b.k]=b.n;return o};
+ /* ตัวตรวจสาขาร้าน: ครบ 6 ร้าน ทุกช่องตรงต้นฉบับ จุดครบ ชื่อไม่มีย่านรื่นรมย์ หน้าร้านติดทางเท้า การแปลงพิกัดไปกลับตรงกัน และระบบแผนที่ส่งต่อมาถูก */
+ const brT=()=>{const o=[];try{if(BR.length!==6)o.push('สาขาร้านไม่ครบ 6 ร้าน');const W9=MW.sys.world;
+  BR.forEach(b=>{const P=brPlot(b.k),z=b.z,fc=(b.k==='s'?W1.STO:W1.CAF).fc;let bad9=0;
+   for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++)if(z.G[(t+b.dy)*z.NW+l+b.dx]!==W1.G[t*W1.N+l])bad9++;
+   if(bad9||b.c!==(P[2]-P[0]+1)*(P[3]-P[1]+1))o.push(b.n+' ผังไม่ตรงต้นฉบับ '+bad9+' ช่อง');
+   const L=z.PT.filter(w=>{const q=brL(w.x,w.y);return !!q&&q[0]>=P[0]&&q[0]<=P[2]&&q[1]>=P[1]&&q[1]<=P[3]});
+   if(!b.p||L.length!==b.p||!L.some(w=>w.npc===(b.k==='s'?'mwcash':'mwcfo'))||L.some(w=>/รื่นรมย์/.test(w.n)||!!BJOB[w.npc]))o.push(b.n+' จุดในร้านไม่ครบหรือชื่อผิด');
+   if(!WK[z.G[(P[1]+b.dy-1)*z.NW+fc[0]+b.dx]]||!WK[z.G[(P[1]+b.dy-1)*z.NW+fc[2]+b.dx]])o.push(b.n+' หน้าร้านไม่ติดทางเท้า');
+   const q=brL(b.ox+P[0],b.oy+P[3]),q2=W9&&W9.lq?W9.lq(b.ox+P[0],b.oy+P[3]):null,r=brO(b.ox+P[0],b.oy+P[1],b.k);
+   if(!q||q[0]!==P[0]||q[1]!==P[3]||!r||r[0]!==b.ox||r[1]!==b.oy||brN(b.ox+P[0],b.oy+P[1])[b.k]!==b.n||brL(b.ox+P[0]-1,b.oy+P[1])!==null)o.push(b.n+' แปลงพิกัดผิด');
+   if(!q2||q2[0]!==P[0]||q2[1]!==P[3]||!W9.bo||W9.bo(b.ox+P[0],b.oy+P[1],b.k)[0]!==b.ox||W9.bo(b.ox+P[0],b.oy+P[1],b.k)[1]!==b.oy||!W9.bn||W9.bn(b.ox+P[0],b.oy+P[1])[b.k]!==b.n)o.push(b.n+' ระบบแผนที่ไม่ส่งต่อมาที่สาขา');
+   if(MW.txtBad(b.n)||/รื่นรมย์/.test(b.n))o.push('ชื่อสาขาเสีย '+b.n)});
+  if(![H244,TT244].concat(NB244).every(t=>!MW.txtBad(t)&&!/นิยาย|ในเกม|ของจริง|undefined|NaN/.test(t)))o.push('ข้อความข่าวรอบ 244 เสีย')}catch(e){o.push('ตัวตรวจสาขาร้านพัง '+e.message)}return o};
  const here=()=>zAt(S.x,S.y);
  const arAt=(x,y)=>{const z=zAt(x,y);if(!z)return null;return z.AR[z.A[(y-z.Y0)*z.NW+(x-z.X0)]]||null};
  const walkAt=(x,y)=>{const z=zAt(x,y);return !!z&&!!WK[z.G[(y-z.Y0)*z.NW+(x-z.X0)]]};
@@ -27628,11 +27672,29 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    Tt(shopN(269,'W')===1&&shopN(230,'W')===10&&shopN(229,'W')===-1&&shopN(225,'W')===11&&shopN(331,'E')===1&&shopN(14,'W')===59&&shopN(586,'E')===59,'เลขห้องตึกแถวผิด');
    Tt(houseN(SOI[0],291,true)===2&&houseN(SOI[0],291,false)===1&&houseN(SOI[1],308,true)===1&&houseN(SOI[1],587,false)===28,'บ้านเลขที่ผิด');
    Tt(STN.every(s=>{const g=s.g;return g.stop[0]>=g.pf[0]&&g.stop[1]<=g.pf[1]&&g.bd.every(c=>c>=g.stop[0]&&c<=g.stop[1])}),'ช่วงจอดของขบวนไม่อยู่ในชานชาลา');
+   brT().forEach(m=>o.push(m));/* รอบ 244 */
    Tt(STN[1].bx+50-(STN[0].bx+50)===601,'ระยะระหว่างสองสถานีไม่เท่าระยะระหว่างสองย่าน');Tt(seeOk(),'ส่วนของชั้นสถานีสำหรับปุ่ม Tab และเมนูแผนที่ผิด')}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
  const indoorAt=(x,y)=>{const a=arAt(x,y);return !!a&&a.ind===1};/* รอบ 242: ในวิหารพระมงคลบพิตร เสียงข้างนอกเบาและทึบ (ระบบแผนที่ indoorNow ถามมาที่นี่) */
- MW.reg('dist',{RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
-  init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO)},start:()=>{sfPut();bedPut();scnPut()},
-  tick:now=>{if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}},
+ /* ข่าว F5 และคู่มือ U รอบ 244 (สาขาร้านในทุกย่าน) แบบเดียวกับรอบ 243 */
+ const brNm=(z,k)=>{const b=BR.find(q=>q.z===z&&q.k===k);return b?b.n:''};
+ const H244='รอบ 244: ทุกย่านมีร้านสะดวกซื้อและร้านกาแฟแล้ว';
+ const NB244=['ย่าน'+SUN+' มี'+brNm(Z2,'s')+'และ'+brNm(Z2,'f')+' อยู่ฝั่งใต้ของถนนเลียบเมือง ตรงทางม้าลายฝั่งตะวันออก',
+  'ย่าน'+YST+' มี'+brNm(Z3,'s')+'และ'+brNm(Z3,'f')+' อยู่ฝั่งใต้ของซอยท่าเรือ ระหว่างทางเดินจากสถานีไปท่าเรือข้ามฟาก',
+  ISN+' มี'+brNm(Z4,'s')+' อยู่ฝั่งใต้ของถนนนเรศวร ทางตะวันออกของศาลหลักเมือง ใกล้ตลาดเจ้าพรหม และมี'+brNm(Z4,'f')+' อยู่ฝั่งใต้ของถนนโรจนะ ใกล้เชิงสะพานปรีดี-ธำรง',
+  'ทุกร้านเปิด 24 ชั่วโมง ของ ราคา และวิธีซื้อเหมือนร้านของย่าน'+RUEN+' กด M เลือกประตูทางเข้าร้าน หรือกด Tab หา เข้าไปในร้านแล้วกด Tab เจอเฉพาะของในร้าน',
+  'งานในร้าน เช่น แคชเชียร์และบาริสต้า ยังรับได้ที่ย่าน'+RUEN+'ที่เดียว ร้านเช่ารถและปั๊มน้ำมันของย่านใหม่จะตามมาเมื่อรถขับในย่านใหม่ได้'];
+ const TT244='ร้านสะดวกซื้อและร้านกาแฟทุกย่าน รอบ 244',GD244=NB244.slice(0,4);
+ const old244=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<244};
+ const nPut244=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r243'))return 0;
+   const o=NEWS.find(n=>n&&n.gd==='r244'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old244(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-19',c:[C_MAP,C_ITEM],gd:'r244',h:H244,b:NB244.slice()});return 1}catch(e){bad('ข่าวรอบ 244',e);return 0}};
+ const newsOk244=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r244');return !!n&&!NEWS.some(x=>x&&x!==n&&(old244(x)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const gOpen244=()=>{try{menu('คู่มือ '+TT244,GD244.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'brguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 244',e)}};
+ const gPut244=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r244!==gOpen244){G0.r244=gOpen244;f++}}catch(e){}
+  try{const GX=PV9.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT244);if(!e){GX.push([TT244,GD244.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD244.length){e[1]=GD244.slice();f++}}}catch(e){}return f};
+ MW.reg('dist',{H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+  init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO);gPut244()},start:()=>{sfPut();bedPut();scnPut()},
+  tick:now=>{if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();if(MW.started){nPut244();if(newsOk244())D.nw=1}}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'dist'},o||{}));
  R9('d_zone','เขตของย่านใหม่และชั้นสถานีรถไฟฟ้าอยู่ในตารางเขต ป้ายเขตปลอดภัยและป้ายโลกปัจจุบันครบ',zOk,()=>{zPut()});
@@ -27648,6 +27710,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R9('d_plan','ผังของเขตใหม่: ทุกช่องเดินถึงกัน ทุกที่หมายไปถึงได้ ทุกช่องมีที่อยู่ พื้น และสิ่งที่ชน ขนาดและพิกัดถูกต้อง',()=>ZS.every(z=>check(z).length===0),null,{s:1});
  R9('d_ovl','เขตใหม่ไม่ทับเขตอื่น',()=>overlap().length===0,null,{s:1});
  R9('d_gap','จุดที่กด Enter ได้ไม่ชิดกันเกินไป และจุดบันไดของย่านรื่นรมย์อยู่บนทางเท้า',()=>gapBad().length===0,null,{s:1});
+ R9('d_br','รอบ 244: สาขาร้านสะดวกซื้อและร้านกาแฟในย่านแสงตะวัน ซอยท่าเรือ ถนนนเรศวร และถนนโรจนะ ผังตรงต้นฉบับ จุดครบ และแปลงพิกัดถูก',()=>brT().length===0,()=>{ptPut()},{g:8000});
+ R9('d_news244','ข่าวและคู่มือของรอบ 244 สาขาร้านในทุกย่านอยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!D.nw||(newsOk244()&&!!PV9.__GOPEN&&PV9.__GOPEN.r244===gOpen244),()=>{nPut244();gPut244()});
  R9('d_api','การชน ตัวหาเส้นทาง พื้น และที่อยู่ของเขตใหม่ ต่อกับระบบแผนที่',apiOk,null);
  R9('d_see','ปุ่ม Tab บนชั้นสถานีรถไฟฟ้าเจอเฉพาะของในชั้นและส่วนที่ยืนอยู่ เมนูแผนที่เจอเฉพาะของสถานีที่ยืนอยู่กับปลายทางเดินลอยฟ้า ไม่เจอของอีกสถานี (รอบ 240)',()=>seeOk()&&fwdOk(),null);
 })()}catch(e){console.error('R238 district',e);try{bugLog('รอบ 238','ตัวสร้างเมืองตั้งไม่สำเร็จ '+e)}catch(x){}}

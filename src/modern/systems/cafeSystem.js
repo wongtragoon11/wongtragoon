@@ -29,10 +29,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cashNow=()=>{try{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''}catch(e){return ''}};
  const CA=()=>{try{const W0=Wd();return W0&&W0.CAF?W0.CAF:null}catch(e){return null}};
  const inCafe=()=>{try{const W0=Wd();return !!(W0&&W0.inCaf&&W0.inCaf())}catch(e){return false}};
- const inLR=r=>{try{const W0=Wd();return !!W0&&MW.inMw&&W0.inR(S.x-W0.X0,S.y-W0.Y0,r)}catch(e){return false}};
+ const inLR=r=>{try{const W0=Wd(),q=W0.lq(S.x,S.y);return !!W0&&MW.inMw&&W0.inR(q[0],q[1],r)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ (ระบบแผนที่ lq bo bn) */
+ const cfO=()=>{try{const W0=Wd();return W0.bo(S.x,S.y,'f')}catch(e){const W0=Wd();return [W0.X0,W0.Y0]}},cfN=()=>{try{return Wd().bn(S.x,S.y).f}catch(e){return 'ร้านกาแฟ'}};
  const atBar=()=>{const C9=CA();return !!C9&&inLR(C9.staff)};/* หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า */
- const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&Math.hypot(S.x-(W0.X0+C9.ord[0]),S.y-(W0.Y0+C9.ord[1]))<=NEAR}catch(e){return false}};
- const dirTxt=(l,t)=>{try{const W0=Wd(),dx=W0.X0+l-S.x,dy=W0.Y0+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' ห่างประมาณ '+d+' ก้าว'}catch(e){return ''}};
+ const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&(o=>Math.hypot(S.x-(o[0]+C9.ord[0]),S.y-(o[1]+C9.ord[1]))<=NEAR)(cfO())}catch(e){return false}};
+ const dirTxt=(l,t)=>{try{const W0=Wd(),o=cfO(),dx=o[0]+l-S.x,dy=o[1]+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' ห่างประมาณ '+d+' ก้าว'}catch(e){return ''}};
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
  const tod=()=>{const p=gp();if(!p)return 'day';const h=p.h;return (h>=6&&h<9)||(h>=11&&h<13)||(h>=16&&h<19)?'peak':(h>=9&&h<22)?'day':'night'};
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
@@ -68,7 +69,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const npcMake=(id,sw,t0)=>{let t=t0>0?t0:0;npcSeq(id,sw).forEach(a=>{fxi(a[0],a[1],t);t+=dur(a[0],a[1])+.15});return t};
  const buy=(id,sw)=>{try{const m=MI[id],ST=STM(),E=EC();sw=sw|0;if(!m||!ST||!ST.has()||!E||sw<0||sw>3)return false;
    if(B.on){tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);return false}
-   if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มในร้านกาแฟรื่นรมย์ก่อน',1);return false}
+   if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
    const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้เจ้าอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
    if(have+1>mx){tell('เจ้าถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
@@ -84,7 +85,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
  function ordM(){try{if(B.on)return tell('เจ้ากำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
    const it=KAT.map((k,i)=>({t:k+' '+MN.filter(r=>r[4]===i).length+' เมนู',k:i})).concat([{t:'ฟังเมนูและราคาทั้งร้าน',a:'pl'},{t:'ฟังวิธีสั่ง '+HOWO,a:'i'},{t:'ฟังที่มาของราคา',a:'src'},{t:'ปิดเมนู',a:'x'}]);
-   menu('เคาน์เตอร์สั่งเครื่องดื่ม ร้านกาแฟรื่นรมย์',it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
+   menu('เคาน์เตอร์สั่งเครื่องดื่ม '+cfN(),it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
  const katM=k=>{try{const L=MN.filter(r=>r[4]===k);if(!L.length)return;
    menu(KAT[k],L.map(r=>({t:nm(r[0])+' '+r[1]+' บาท',id:r[0]})).concat([{t:'กลับ',a:'back'}]),{mw:'cfkat',ent:x=>{if(!x)return;if(x.a==='back')return ordM();swM(x.id)}})}catch(e){bad('เมนูหมวด',e)}};
  const swM=id=>{try{const m=MI[id];if(!m)return;
@@ -185,9 +186,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(inCafe()&&atOrd())add('สั่งเครื่องดื่มที่เคาน์เตอร์',()=>ordM(),'mwcfby',0)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
- const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.6);act('mwcfbe');
-   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เจ้าผลักประตูกระจกเข้ามาใน'+C9.n+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
-   else tell('เจ้าผลักประตูกระจกออกจาก'+C9.n+' กระดิ่งที่ประตูดัง')};
+ const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
+   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เจ้าผลักประตูกระจกเข้ามาใน'+n9+' กระดิ่งที่ประตูดัง '+(first?'ได้กลิ่นกาแฟคั่วหอม ได้ยินเสียงลูกค้าคุยกันเบาๆ พนักงานหลังเคาน์เตอร์บาร์กล่าวว่า สวัสดีค่ะ ยินดีต้อนรับค่ะ เคาน์เตอร์สั่งเครื่องดื่มอยู่ทาง'+dirTxt(C9.ord[0],C9.ord[1])+' กด Tab เลือกสิ่งในร้าน':'พนักงานกล่าวว่า สวัสดีค่ะ'))}
+   else tell('เจ้าผลักประตูกระจกออกจาก'+n9+' กระดิ่งที่ประตูดัง')};
  const HND={mwcfo:ordM,mwcfj:postM};
  const DO={mwcfo:'สั่งเครื่องดื่มที่ร้านกาแฟ',mwcfj:'เริ่มกะบาริสต้า หรือเปิดเมนูงานบาริสต้า'};
  const put=()=>MW.npcPut(HND,DO);

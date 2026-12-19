@@ -166,7 +166,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 221: ร้านกาแฟรื่นรมย์ ฝั่ง f = ในตัวอาคารร้านกาแฟ (CAF.b) / e = ช่องประตูร้านกาแฟ (ช่องหน้าประตู 1 ช่อง ช่องประตู และ 2 ช่องหลังประตู) แบบเดียวกับฝั่ง d ของร้านสะดวกซื้อ
     DRS บอกว่าช่องประตูแต่ละฝั่งเป็นของอาคารไหน คนตรงช่องประตูเห็นและได้ยินทั้งข้างนอกและในอาคารของประตูนั้น แต่ไม่เห็นในอาคารอื่น */
  const CDV=[CAF.door[0],CAF.door[1]-1,CAF.door[2],CAF.door[1]+2],DRS={d:'s',e:'f'};
- const sideAt=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,SDV))return 'd';if(inR(l,t,CDV))return 'e';if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
+ /* รอบ 244: สาขาร้านในเขตใหม่ (ตัวสร้างเมือง BR) lq แปลงพิกัดโลกเป็นช่องของย่านรื่นรมย์ (ในกริดของย่านรื่นรมย์ หรือในแปลงสาขาร้าน ระยะเผื่อ m) นอกนั้นคืนช่องนอกกริดแบบเดิม
+    bo = ค่าบวกกลับเป็นพิกัดโลกของร้านชนิด k (s ร้านสะดวกซื้อ f ร้านกาแฟ) ในเขตที่ยืน (เขตที่ไม่มีสาขาได้ของย่านรื่นรมย์) / bn = ชื่อร้านของเขตที่ยืน
+    ฝั่งข้างในข้างนอกอาคาร (sideAt sideL) ร้านสะดวกซื้อ ร้านกาแฟ เสียงในร้าน และปุ่ม Tab กับเมนู M ของสาขาจึงทำงานแบบเดียวกับร้านต้นฉบับ */
+ const lq=(x,y,m)=>{const p=loc(x,y);if(p)return p;try{const D9=MW.sys.dist,q=D9&&D9.brL?D9.brL(x,y,m):null;if(q)return q}catch(e){}return [x-X0,y-Y0]};
+ const bo=(x,y,k)=>{if(loc(x,y))return [X0,Y0];try{const D9=MW.sys.dist,q=D9&&D9.brO?D9.brO(x,y,k):null;if(q)return q}catch(e){}return [X0,Y0]};
+ const bn=(x,y)=>{const o={s:STO.n,f:CAF.n};if(loc(x,y))return o;try{const D9=MW.sys.dist,q=D9&&D9.brN?D9.brN(x,y):null;if(q){if(q.s)o.s=q.s;if(q.f)o.f=q.f}}catch(e){}return o};
+ const sideAt=(x,y)=>{const q=lq(x,y),l=q[0],t=q[1];if(inR(l,t,SDV))return 'd';if(inR(l,t,CDV))return 'e';if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
  const meSide=()=>sideAt(S.x,S.y);
  const occ=(x,y,pl)=>{try{if(!MW.inMw||!Number.isFinite(x)||!Number.isFinite(y))return 1;const a=meSide(),b=sideAt(x,y);if(x===S.x&&y===S.y)return pl&&a.charAt(0)==='c'&&!PUBS[a]?0:1;/* pl = ถามถึงผู้เล่นคนอื่น (ไม่ใช่เสียงหรือของ): ในโซนส่วนตัวของคอนโด คนที่ยืนช่องเดียวกันคืออยู่คนละห้อง ไม่เห็นกัน */if(DRS[a]||DRS[b]){const q=DRS[a]?b:a,dd=DRS[a]?a:b;return q===''||q===dd||q===DRS[dd]||!!DRS[q]?1:0}if(a!==b)return 0;return a.charAt(0)==='c'&&!PUBS[a]?0:1}catch(e){return 1}};
  const vis=w=>{try{return !!w&&(w.ci?sideAt(w.x,w.y)===meSide():occ(w.x,w.y)>0)}catch(e){return false}};
@@ -174,9 +180,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     เมนูแผนที่ M และปุ่ม Tab แยกข้างในกับข้างนอกอาคารแบบเด็ดขาดตามรอยเท้าอาคาร (sideL) ไม่มีช่องประตูที่เห็นสองฝั่งเหมือนเสียงและคน (occ ฝั่ง d ยังใช้กับเสียงประตูและคนตรงประตูตามเดิม)
     อยู่ในร้านสะดวกซื้อ เห็นเฉพาะจุดในร้านและประตูทางออก / อยู่ข้างนอก เห็นเฉพาะข้างนอก ของร้านเห็นแค่ประตูทางเข้า / อยู่ในคอนโด เห็นเฉพาะของในโซนที่ยืนอยู่ (เดิมปุ่ม M ในคอนโดใช้ไม่ได้)
     ฟังก์ชันต้นฉบับ mapPlaces และ A.map ของเกมถาม MW.mapOk และ MW.mapName (แก้ที่ต้นฉบับใน build218.py ไม่ห่อทับ) */
- const sideL=(x,y)=>{const l=x-X0,t=y-Y0;if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
+ const sideL=(x,y)=>{const q=lq(x,y),l=q[0],t=q[1];if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
  const mapOk=(w,tab)=>{try{if(!w||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!MW.inMw)return !w.ci;if(sideL(w.x,w.y)!==sideL(S.x,S.y))return false;if(!loc(S.x,S.y)){const D9=MW.sys.dist;if(D9&&D9.mapOk)return D9.mapOk(w,tab==='tab')}/* รอบ 240: ผู้เล่นอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (บนชั้นสถานีรถไฟฟ้า เจอเฉพาะของสถานีและชั้นที่ยืนอยู่) tab = ถามจากปุ่ม Tab */return true}catch(e){return !(w&&w.ci)}};
- const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+STO.n;if(s==='f')return 'ใน'+CAF.n;if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
+ const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+bn(S.x,S.y).s;if(s==='f')return 'ใน'+bn(S.x,S.y).f;/* รอบ 244: ชื่อสาขา */if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
  /* ตรวจผังข้างในคอนโด: ทุกโซนเดินถึงกันหมดจากช่องมาถึง ไม่มีช่องเดินได้รั่วออกนอกกรอบโซน ของทุกชิ้นอยู่บนช่องเดินได้ในโซนของตัวเอง */
  const czCheck=()=>{const o=[];try{let tot=0;CZ.forEach(z=>{let n=0;for(let t=z.r[1];t<=z.r[3];t++)for(let l=z.r[0];l<=z.r[2];l++)if(WK[G[t*N+l]])n++;const r=bfs(z.e[1]*N+z.e[0],()=>false);tot+=n;
     if(!WK[tileL(z.e[0],z.e[1])])o.push('โซน '+z.id+' ช่องมาถึงเดินไม่ได้');if(r.seen!==n)o.push('โซน '+z.id+' ช่องเดินได้ '+n+' ช่อง แต่เดินถึงจากช่องมาถึง '+r.seen+' ช่อง');
@@ -193,7 +199,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!L.length){TB.sel=null;let wy='';try{const D9=MW.sys.dist;wy=D9&&D9.tabWhy?String(D9.tabWhy()||''):''}catch(e){}/* รอบ 240: นั่งอยู่ในตู้รถไฟฟ้า บอกเหตุผล */MW.tell(wy||'รอบตัวในระยะ 39 ก้าวไม่มีอะไรให้เลือก',1);return true}
    let i=L.indexOf(TB.sel);i=i<0?(d<0?L.length-1:0):(i+(d<0?-1:1)+L.length)%L.length;const w=L[i];TB.sel=w;goal=w;walk=false;
    MW.tell('ที่ '+(i+1)+' จาก '+L.length+' '+String(w.n).replace(/ \(กด.*$/,'')+' '+rel(w.x-S.x,w.y-S.y)+' ล็อกเป็นเป้าหมายแล้ว กด Shift N เดินไปเอง',1);return true}catch(e){TB.err++;MW.er('world','ปุ่ม Tab',e);return false}};
- const inCaf=()=>{try{return !!MW.inMw&&inR(S.x-X0,S.y-Y0,CAF.b)}catch(e){return false}};/* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
+ const inCaf=()=>{try{const q=lq(S.x,S.y);return !!MW.inMw&&inR(q[0],q[1],CAF.b)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ *//* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())||inCaf()||!!(MW.sys.dist&&MW.sys.dist.indoorAt&&MW.sys.dist.indoorAt(S.x,S.y))}catch(e){return false}};/* รอบ 242: ในอาคารของตัวสร้างเมือง (วิหาร) นับเป็นในอาคาร */
  const ambF=()=>{if(indoorNow())return .15;try{const T9=MW.sys.train,f=T9&&T9.cabF?+T9.cabF():1;return f>0&&f<1?f:1}catch(e){return 1}};/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): นั่งอยู่ในตู้รถไฟฟ้า ลูปบรรยากาศข้างนอกเบาและทึบ ระบบรถไฟฟ้าบอกตัวคูณ (ประตูเปิด .5 ประตูปิด .05) */
  const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car;return CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ */const p=loc(nx,ny);if(!p){const D9=MW.sys.dist;return D9&&D9.blk?D9.blk(nx,ny,fx,fy):''}/* รอบ 238: ช่องข้างหน้าอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (เขตใหม่) */const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
@@ -378,7 +384,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('เจ้ายืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{lq,bo,bn,MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,

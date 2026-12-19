@@ -189,8 +189,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   mk:['mwmkamb','mwmkfry','mwmkboil','mwmkcut','mwmkpour','mwbill','mwcoin'],
   /* รอบ 238: อยู่บนชั้นสถานีรถไฟฟ้า หรือห่างบันไดขึ้นสถานีไม่เกิน 40 ก้าว ถอดรหัสเสียงของรถไฟฟ้าไว้ก่อน */
   tr:['mwrtrn','mwrhd','mwrtl','mwrdop','mwrdcl','mwrgate','mwrtap','mwrslot','mwrsun','mwrsta','mwbill','mwcoin']};/* รอบ 219: ระบบโทรศัพท์บอกชุดที่ต้องใช้ตอนนั้น (sndNeed) เหมือนกลุ่ม gd และ cr */
- const ctx9=()=>{const out=[];try{if(!MW.inMw)return out;{const D9=MW.sys.dist,z9=D9&&D9.here?D9.here():null;if((z9&&z9.id==='mwr1')||(D9&&D9.nearUp&&D9.nearUp(40)))out.push('tr')}/* รอบ 238 */const W0=MW.sys.world,JB=MW.sys.job,LF=MW.sys.life;if(!W0||!W0.STO)return out;const lx=S.x-W0.X0,ly=S.y-W0.Y0,nr=(r,m)=>lx>=r[0]-m&&lx<=r[2]+m&&ly>=r[1]-m&&ly<=r[3]+m,np=(t,m)=>W0.PT.some(p=>p.npc===t&&Math.abs(p.x-S.x)<=m&&Math.abs(p.y-S.y)<=m);
-   if(nr(W0.STO.plot,30))out.push('store');if(nr(W0.STO.b,8))out.push('instore');if(W0.CAF&&nr(W0.CAF.plot,15))out.push('cf');/* รอบ 221 */if(W0.MKT&&Array.isArray(W0.MKT.r)&&nr(W0.MKT.r,45))out.push('mk');/* รอบ 234 */
+ const ctx9=()=>{const out=[];try{if(!MW.inMw)return out;{const D9=MW.sys.dist,z9=D9&&D9.here?D9.here():null;if((z9&&z9.id==='mwr1')||(D9&&D9.nearUp&&D9.nearUp(40)))out.push('tr')}/* รอบ 238 */const W0=MW.sys.world,JB=MW.sys.job,LF=MW.sys.life;if(!W0||!W0.STO)return out;const lx=S.x-W0.X0,ly=S.y-W0.Y0,nr=(r,m)=>lx>=r[0]-m&&lx<=r[2]+m&&ly>=r[1]-m&&ly<=r[3]+m,bq=W0.lq?W0.lq(S.x,S.y,30):[lx,ly],nb=(r,m)=>bq[0]>=r[0]-m&&bq[0]<=r[2]+m&&bq[1]>=r[1]-m&&bq[1]<=r[3]+m,/* รอบ 244: ร้านสะดวกซื้อและร้านกาแฟรวมสาขาในเขตใหม่ */np=(t,m)=>W0.PT.some(p=>p.npc===t&&Math.abs(p.x-S.x)<=m&&Math.abs(p.y-S.y)<=m);
+   if(nb(W0.STO.plot,30))out.push('store');if(nb(W0.STO.b,8))out.push('instore');if(W0.CAF&&nb(W0.CAF.plot,15))out.push('cf');/* รอบ 221 */if(W0.MKT&&Array.isArray(W0.MKT.r)&&nr(W0.MKT.r,45))out.push('mk');/* รอบ 234 */
    if(LF&&LF.edible&&LF.edible().length)out.push('eat');
    if(JB&&JB.J&&JB.J.k==='del')out.push('del');
    if((JB&&JB.J&&(JB.J.k==='park'||JB.J.lit.length>0))||np('mwpark',12))out.push('park');
@@ -218,13 +218,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const SLG=['mwput','mwbeep','mwrcpt','mwbag','mwsdoor','mwchime','mwpickp','mwpickb','mwmicro'];
  const SLW=[['pay',4],['door',2],['pick',3],['micro',1]];
  const slRnd=(a,b)=>a+Math.random()*(b-a);
- const slPlay=e=>{try{const W0=MW.sys.world;const ok=!!HOOK.sndAt(e.k,W0.X0+e.x,W0.Y0+e.y,60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
+ const slPlay=e=>{try{const W0=MW.sys.world;const o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],ok=!!HOOK.sndAt(e.k,o[0]+e.x,o[1]+e.y,60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
  const slIn=()=>{try{const SH=MW.sys.shop,W0=MW.sys.world;return !!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO)}catch(e){return false}};
  const stLife=now=>{try{if(!slIn()){SL.q.length=0;SL.next=0;return}
    while(SL.q.length&&SL.q[0].t<=now)slPlay(SL.q.shift());
    if(!SL.next){SL.next=now+slRnd(3000,7000);return}
    if(now<SL.next||SL.q.length)return;SL.next=now+slRnd(6000,15000);
-   const W0=MW.sys.world,O=W0.STO,C=O.cnt,lx=S.x-W0.X0,ly=S.y-W0.Y0;let r=Math.random()*SLW.reduce((a,w)=>a+w[1],0),kind='pay';for(const w of SLW){if((r-=w[1])<0){kind=w[0];break}}
+   const W0=MW.sys.world,O=W0.STO,C=O.cnt,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],lx=q[0],ly=q[1];/* รอบ 244: รวมสาขา */let r=Math.random()*SLW.reduce((a,w)=>a+w[1],0),kind='pay';for(const w of SLW){if((r-=w[1])<0){kind=w[0];break}}
    if(kind==='pay'&&lx>=C[0]-4&&lx<=C[2]+4&&ly>=C[1]-4&&ly<=C[3]+4){SL.skip++;return}
    const Q=[],at=(dt,k,x,y)=>Q.push({t:now+dt,k,x,y});SL.n++;
    if(kind==='pay'){const x=slRnd(C[0]+1,C[2]-1),y=C[1];let t=0;at(t,'mwput',x,y);const nb=2+Math.floor(Math.random()*3);for(let i=0;i<nb;i++){t+=slRnd(700,1200);at(t,'mwbeep',x,y)}t+=slRnd(1500,2500);at(t,'mwrcpt',x,y);t+=slRnd(800,1400);at(t,'mwbag',x,y)}
@@ -355,8 +355,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const inS=!!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO&&Array.isArray(W0.STO.cool));
    if(!inS){if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=0;return}
    const U=AU();if(!U||!U.KN||!U.KN.url[COOL.F])return;if(!U.KN.buf[COOL.F]){if(U.knWant)U.knWant(COOL.F,1);return}
-   const c=W0.STO.cool,lx=S.x-W0.X0,ly=S.y-W0.Y0,cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy);
-   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(W0.X0+cx,W0.Y0+cy,COOL.R+2):null;
+   const c=W0.STO.cool,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],lx=q[0],ly=q[1],cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy);
+   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(o[0]+cx,o[1]+cy,COOL.R+2):null;
    if(g>.003){HOOK.bedSet('mwcl',COOL.F,g,p?p.pan:0,20000,1,.6);COOL.on=1;COOL.n++}else if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=g}catch(e){COOL.err++;MW.er('audio','เสียงตู้แช่',e)}};
  /* พื้นที่เปิดที่มีเสียงธรรมชาติ: สวนสาธารณะ (ดังเต็ม) และที่ดินว่างลานกรวด (0.8 ของสวน ต้นไม้น้อยกว่า) [พื้นที่ ตัวคูณ] */
  /* รอบ 221: ลูปบรรยากาศในร้านกาแฟรื่นรมย์ (ชั้นเสียง mwcf) ดังเฉพาะตอนอยู่ในตัวอาคารร้านกาแฟ เบาลงช่วงกลางดึกของเกม (22 นาฬิกาถึงก่อน 6 นาฬิกา ลูกค้าน้อย) ไม่หรี่ตอนเปิดเมนู ปิดเมื่อปิดเสียงบรรยากาศ หน้าเกมถูกซ่อน หรือออกจากร้าน */
