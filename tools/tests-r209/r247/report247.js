@@ -1,11 +1,34 @@
 // รอบ 247: แปลงผลของ audit247.js (/tmp/audit247/summary.json) และ t_listen247.js (/tmp/listen247.json) เป็นรายงานภาษาไทยอ่านด้วยตัวอ่านหน้าจอได้
 // ใช้: node tools/tests-r209/r247/report247.js [ไฟล์ปลายทาง]
 const fs = require('fs');
-const S = JSON.parse(fs.readFileSync('/tmp/audit247/summary.json', 'utf8')); let LS = null; try { LS = JSON.parse(fs.readFileSync('/tmp/listen247.json', 'utf8')) } catch (e) {}
+// รอบ 247 ต่อ: รวมผลทุกกลุ่มเป็นรายงานเดียว ใช้: node report247.js ปลายทาง [สรุปกลุ่ม1.json สรุปกลุ่ม2.json ...] (ไม่ใส่ใช้ /tmp/audit247/summary.json) ไฟล์ฟังเสียงรถจากตัวแปร LISTEN (คั่นด้วยจุลภาค) หรือ /tmp/listen247.json
+const RK = { err: 7, bad: 6, silent: 5, neg: 4, gone: 3, ok: 2, dup: 1, skip: 0 };
+const SF = process.argv.slice(3).filter(f => fs.existsSync(f)); if (!SF.length) SF.push('/tmp/audit247/summary.json');
+const SS = SF.map(f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { console.error('อ่านสรุปไม่ได้', f, e.message); return null } }).filter(Boolean);
+if (!SS.length) { fs.writeFileSync(process.argv[2] || '/tmp/audit247/report.md', '## ผลผู้ทดสอบเล่นเกมจริง\n\n- ไม่มีผลสรุปจากกลุ่มใดเลย ผู้ทดสอบอาจหยุดก่อนเขียนผล ดูไฟล์แนบของรอบนี้ในแท็บ Actions\n'); console.log('ไม่มีผลสรุป'); process.exit(0) }
+const mergeAll = L => { const M = { bots: {}, keys: [], mob: [], ctx: [], menus: [], steps: {}, silentAct: [], neg: [], err: [], chk: [], bad: [], lib: [], stuck: [], slow: [], walkFail: [], cov: {}, prob: {}, nAct: 0, min: 0, groups: [] };
+  L.forEach((s, gi) => { const tag = 'กลุ่ม ' + (s.sh ? s.sh.g : gi + 1); M.groups.push({ tag, min: s.min || 0, nAct: s.nAct || 0 }); M.min = Math.max(M.min, s.min || 0); M.nAct += s.nAct || 0;
+    Object.keys(s.bots || {}).forEach(k => { M.bots[tag + ' ' + k] = s.bots[k] });
+    for (const k of ['keys', 'mob', 'ctx', 'menus', 'silentAct', 'neg', 'err', 'chk', 'bad', 'stuck', 'slow', 'walkFail', 'items', 'jobs', 'jobFail', 'fight', 'adiag']) if (Array.isArray(s[k])) M[k] = (M[k] || []).concat(s[k]);
+    Object.keys(s.steps || {}).forEach(k => { const a = M.steps[k] = M.steps[k] || { n: 0, mute: 0, snd: {} }, b = s.steps[k] || {}; a.n += b.n || 0; a.mute += b.mute || 0; Object.keys(b.snd || {}).forEach(x => { a.snd[x] = (a.snd[x] || 0) + b.snd[x] }) });
+    if (Array.isArray(s.lib)) M.lib = M.lib.concat(s.lib); if (s.libAll) M.libAll = s.libAll;
+    Object.keys(s.prob || {}).forEach(k => { M.prob[k] = (M.prob[k] || []).concat(s.prob[k] || []) });
+    Object.keys(s.cov || {}).forEach(k => { const a = M.cov[k] = M.cov[k] || { done: {}, mine: 0 }, b = s.cov[k] || {}; if (b.all && !a.all) a.all = b.all; a.mine += b.mine || 0; Object.keys(b.done || {}).forEach(id => { const q = a.done[id], c = b.done[id]; if (q == null || (RK[c] || 0) > (RK[q] || 0)) a.done[id] = c }) });
+    if (s.mirror) M.mirror = s.mirror });
+  if (!M.lib.length) M.lib = null; return M };
+const S = mergeAll(SS); let LS = null; for (const f of String(process.env.LISTEN || '/tmp/listen247.json').split(',')) { try { LS = JSON.parse(fs.readFileSync(f, 'utf8')); break } catch (e) {} }
 const o = [], P = s => o.push(s), cut = (t, n) => String(t == null ? '' : t).replace(/\s+/g, ' ').slice(0, n || 110), uniq = (a, f) => { const m = new Map(); a.forEach(x => { const k = f(x); m.set(k, (m.get(k) || 0) + 1) }); return [...m.entries()].sort((a, b) => b[1] - a[1]) };
 P('## ผลผู้ทดสอบเล่นเกมจริง (เครื่องทดสอบ เกมฉบับเดียวกับในเว็บ)'); P('');
 P('เวลาเล่นรวม ' + S.min + ' นาที ผู้ทดสอบ ' + Object.keys(S.bots).length + ' คน การกระทำที่จดไว้: ' + Object.keys(S.bots).map(k => S.bots[k].n + ' ' + S.bots[k].acts + ' ครั้ง').join(', '));
 P('จำนวนข้อที่ทดสอบ: ปุ่มคีย์บอร์ด ' + S.keys.length + ' ครั้ง ปุ่มโทรศัพท์ ' + S.mob.length + ' ปุ่ม ปุ่มตามสถานการณ์ ' + S.ctx.length + ' ครั้ง เมนู ' + S.menus.length + ' เมนู ก้าวเดิน ' + Object.values(S.steps).reduce((a, b) => a + b.n, 0) + ' ก้าว ไฟล์เสียง ' + (S.lib ? S.lib.length : 0) + ' ไฟล์'); P('');
+if (S.groups.length > 1) P('ผลรวมจาก ' + S.groups.length + ' กลุ่ม: ' + S.groups.map(g => g.tag + ' เล่น ' + g.min + ' นาที การกระทำ ' + g.nAct).join(', '));
+{ const CN = { point: 'จุดในแผนที่ (ร้าน ผู้คน ประตู ป้าย ของให้เก็บ)', npc: 'ผู้คนในเกม', zone: 'เขตแผนที่', item: 'ไอเทม ทุกคำสั่งของแต่ละชิ้น', skill: 'วิชา ติดตั้งแล้วใช้จริง', monster: 'อสูร สู้จริงจนตาย', recipe: 'สูตรสร้างของ ใส่วัตถุดิบแล้วสร้างจริง', keyDeep: 'ปุ่มคีย์บอร์ด ไล่เมนูลึกทุกชั้น', mob: 'ปุ่มโทรศัพท์ทุกหมวด แตะแบบ TalkBack', phone: 'แอปในโทรศัพท์โลกปัจจุบัน', menu: 'เมนูต่างกันที่เปิดเจอ', mitem: 'รายการในเมนูที่กดแล้ว' };
+  const CR = { ok: 'ปกติ', neg: 'เกมตอบว่าทำไม่ได้', silent: 'เงียบ', bad: 'ข้อความเสีย', err: 'ข้อผิดพลาด', gone: 'หาไม่เจอ', dup: 'ซ้ำ', skip: 'ข้ามเพราะอันตราย' };
+  P(''); P('### 0. ความครบ: เกมมีทั้งหมดเท่าไร ผู้ทดสอบทำแล้วเท่าไร'); P('- การกระทำของตัวไล่ทุกอย่างรวม ' + S.nAct + ' ครั้ง (ไม่นับการเล่นต่อเนื่องและงานขับรถ)');
+  for (const k of Object.keys(CN)) { const C = S.cov[k]; if (!C) continue; const d = C.done || {}, cnt = {}; Object.keys(d).forEach(i => { cnt[d[i]] = (cnt[d[i]] || 0) + 1 });
+    const all = Array.isArray(C.all) ? C.all : null, tested = all ? all.filter(a => d[a[0]] && d[a[0]] !== 'skip').length : Object.keys(d).filter(i => d[i] !== 'skip').length;
+    P('- ' + CN[k] + ': ' + (all ? 'เกมมี ' + all.length + ' ทดสอบแล้ว ' + tested + ' (' + (all.length ? Math.round(tested * 100 / all.length) : 0) + '%)' : 'ทดสอบแล้ว ' + tested) + ' ผล ' + Object.keys(cnt).sort((a, b) => (RK[b] || 0) - (RK[a] || 0)).map(c => (CR[c] || c) + ' ' + cnt[c]).join(' ')) }
+  P('') }
 P('### 1. ข้อผิดพลาดของเกม'); const E = uniq(S.err.flatMap(x => x.e), x => cut(x, 140)); P(E.length ? E.slice(0, 12).map(([t, n]) => '- ' + t + ' (' + n + ' ครั้ง)').join('\n') : '- ไม่พบข้อผิดพลาดในคอนโซล');
 const C = uniq(S.chk.flatMap(x => (x.c || []).concat(x.r || [])), x => cut(x, 140)); P(C.length ? C.slice(0, 12).map(([t, n]) => '- ตัวตรวจแจ้ง: ' + t + ' (' + n + ')').join('\n') : '- ตัวตรวจ CHK และกฎโลกปัจจุบันไม่แจ้งอะไร');
 const B = uniq(S.bad.flatMap(x => x.bad), x => cut(x, 140)); if (B.length) P(B.slice(0, 8).map(([t]) => '- ข้อความมีคำต้องห้ามหรือค่าเสีย: ' + t).join('\n')); P('');
@@ -32,4 +55,32 @@ if (S.fight && S.fight.length) { P('### 11. ต่อสู้กับอสู
 if (S.adiag && S.adiag.length) { const D = uniq(S.adiag.flatMap(x => x.p || []), x => cut(x, 140)); P('### 12. ตัวตรวจเสียงของเกมเองแจ้งปัญหา ' + D.length + ' เรื่อง'); D.slice(0, 30).forEach(([t, n]) => P('- ' + t + ' (' + n + ')')); P('') }
 if (LS) { P('### 9. ฟังเสียงรถผ่านและเสียงค้าง (ผู้ทดสอบ 2 คน)'); const near = LS.pass.filter(p => typeof p.d === 'number'); P('- รถของอีกคนขับผ่าน: ระยะ ระดับเสียง และเสียงวนที่เล่นอยู่ วินาทีต่อวินาที'); near.filter((p, i) => i % 3 === 0).slice(0, 30).forEach(p => P('  - วินาที ' + p.s + ' ห่าง ' + p.d + ' ก้าว ดัง ' + p.db + ' dB เสียงวน ' + (p.lp.join(' ') || 'ไม่มี'))); const last = LS.pass[LS.pass.length - 1]; P('- ' + last.s + ': เสียงวนที่ยังเล่นอยู่ ' + (last.lp.join(' ') || 'ไม่มี'));
   P('- ยืนข้างถนน 60 วินาที เสียงวนที่เล่นนานที่สุด: ' + Object.entries(LS.loopMax || {}).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0] + ' ' + x[1] + ' วินาที').join(', ')); LS.own.forEach(p => P('- ลงจากรถแล้วเดินห่าง ' + p.away + ' ก้าว ดัง ' + p.db + ' dB เครื่องติด ' + (p.eng ? 'ใช่' : 'ไม่') + ' เสียงวน ' + (p.lp.join(' ') || 'ไม่มี'))); P('') }
+{ const PR = S.prob || {}, L = k => PR[k] || [], st = w => String(w || '').replace(/ > [^>]*$/, '');
+  P('### 14. ปัญหาที่ตัวไล่ทุกอย่างเจอ เรียงจากร้ายแรง');
+  const E = uniq(L('err'), x => cut((x.e || [])[0], 150)); P('- ข้อผิดพลาดในคอนโซลที่เกิดตามหลังการกระทำทันที ' + E.length + ' แบบ:'); E.slice(0, 25).forEach(([t, n]) => { const ex = L('err').find(x => cut((x.e || [])[0], 150) === t); P('  - ' + t + ' (' + n + ' ครั้ง) เกิดหลัง: ' + cut(ex && ex.what, 150)) });
+  if (L('thrown').length) { P('- การกระทำที่ทำแล้วสะดุด ' + L('thrown').length + ' ครั้ง:'); uniq(L('thrown'), x => cut(x.what, 110) + ' : ' + cut(x.e, 80)).slice(0, 15).forEach(([t, n]) => P('  - ' + t + ' (' + n + ')')) }
+  if (L('reload').length) { P('- หน้าเว็บโหลดใหม่เองระหว่างทดสอบ ' + L('reload').length + ' ครั้ง:'); uniq(L('reload'), x => cut(x.why, 120)).slice(0, 10).forEach(([t, n]) => P('  - หลัง ' + t + ' (' + n + ')')) }
+  if (L('dead').length) { P('- ตัวละครตายระหว่างทดสอบ ' + L('dead').length + ' ครั้ง:'); uniq(L('dead'), x => cut(x.why, 120) + ' เขต ' + x.z).slice(0, 15).forEach(([t, n]) => P('  - หลัง ' + t + ' (' + n + ')')) }
+  if (L('trib').length) { P('- การกระทำที่ทำให้ทัณฑ์สายฟ้าเริ่มเอง ' + L('trib').length + ' ครั้ง:'); uniq(L('trib'), x => cut(x.why, 120)).slice(0, 10).forEach(([t, n]) => P('  - ' + t + ' (' + n + ')')) }
+  if (L('worldJump').length) { P('- การกระทำที่พาข้ามโลกโดยไม่ได้เลือกเดินทาง ' + L('worldJump').length + ' ครั้ง:'); uniq(L('worldJump'), x => cut(x.why, 120)).slice(0, 10).forEach(([t, n]) => P('  - ' + t + ' (' + n + ')')) }
+  const RF = L('recipe').concat(L('recipeFail')); if (RF.length) { P('- สูตรสร้างของที่สร้างไม่ได้ทั้งที่วัตถุดิบครบ ' + L('recipeFail').length + ' สูตร สูตรที่อ้างของที่ไม่มีในเกม ' + L('recipe').length + ' สูตร:'); RF.slice(0, 25).forEach(x => P('  - สถานี ' + x.np + ' สูตรที่ ' + (x.i + 1) + ' ' + cut(x.n || x.why, 60) + (x.said && x.said[0] ? ' : ' + cut(x.said[0], 80) : ''))) }
+  if (L('itemRow').length) P('- ไอเทมที่ใส่กระเป๋าแล้วไม่ขึ้นในกระเป๋า ' + L('itemRow').length + ' ชิ้น: ' + L('itemRow').slice(0, 30).map(x => x.nm).join(', '));
+  if (L('skillRow').length) P('- วิชาที่เรียนแล้วไม่ขึ้นในเมนูทักษะ ' + L('skillRow').length + ' วิชา: ' + L('skillRow').slice(0, 30).map(x => x.nm).join(', '));
+  if (L('monFail').length || L('monAlive').length) P('- อสูรที่หาตัวไม่เจอ ' + L('monFail').length + ' ชนิด สู้แล้วไม่ตาย ' + L('monAlive').length + ' ชนิด: ' + L('monFail').concat(L('monAlive')).slice(0, 30).map(x => x.nm).join(', '));
+  if (L('ptFail').length || L('zoneFail').length) P('- จุดหรือเขตที่ย้ายไปยืนไม่ได้ ' + (L('ptFail').length + L('zoneFail').length) + ' แห่ง: ' + L('ptFail').map(x => x.id).concat(L('zoneFail').map(x => x.nm)).slice(0, 30).join(', '));
+  if (L('muteSteps').length) P('- เขตที่เดินแล้วไม่มีเสียงเท้าเลย ' + L('muteSteps').length + ' เขต: ' + L('muteSteps').slice(0, 30).map(x => x.nm).join(', '));
+  if (L('emptyItem').length) P('- เมนูที่มีรายการว่าง ' + L('emptyItem').length + ' จุด: ' + uniq(L('emptyItem'), x => cut(x.from, 80)).slice(0, 10).map(([t]) => t).join(' | '));
+  const SI = L('silent'); P('- กดแล้วเงียบ ไม่มีข้อความและไม่มีเสียงตอบเลย ' + SI.length + ' ครั้ง กลุ่มตามเมนูที่พบ:'); uniq(SI, x => cut(st(x.what), 120)).slice(0, 40).forEach(([t, n]) => P('  - ' + t + ' (' + n + ' รายการ)'));
+  const NS = L('noSnd'); if (NS.length) P('- มีข้อความแต่ไม่มีเสียงประกอบ ' + NS.length + ' ครั้ง แยกตามหมวด: ' + uniq(NS, x => x.cat).map(([t, n]) => t + ' ' + n).join(', '));
+  if (L('cap').length || L('trunc').length) { P('- เมนูที่ยาวเกินจนกดไม่ครบ หรือหมดเวลาก่อนกดครบ ' + (L('cap').length + L('trunc').length) + ' เมนู:'); L('cap').concat(L('trunc')).slice(0, 15).forEach(x => P('  - ' + cut(x.from, 110) + ' มี ' + x.n + ' รายการ กดไป ' + (x.done != null ? x.done : x.cap))) }
+  if (L('replay').length) P('- เมนูที่เปิดซ้ำตามทางเดิมไม่ได้ (รายการเปลี่ยนหลังกด เช่นของหมด) ' + L('replay').length + ' ครั้ง');
+  if (L('mobMiss').length) P('- รายการเมนูที่หาปุ่มบนจอโทรศัพท์ไม่เจอ (กดด้วยคีย์บอร์ดแทน) ' + L('mobMiss').length + ' ครั้ง: ' + uniq(L('mobMiss'), x => cut(x.t || x.lab || x.code, 50)).slice(0, 12).map(([t]) => t).join(', '));
+  P('') }
+if (S.fight && S.fight.length) { const F = S.fight.filter(f => f.k); if (F.length) { P('### 15. เสียงของอสูรแต่ละชนิดตอนสู้จริง (' + F.length + ' ชนิด)'); const no = F.filter(f => !(f.snd || []).length); P('- อสูรที่สู้แล้วไม่ได้ยินเสียงต่อสู้เลย ' + no.length + ' ชนิด' + (no.length ? ': ' + no.slice(0, 30).map(f => f.nm).join(', ') : ''));
+  F.slice(0, 60).forEach(f => P('- ' + f.nm + (f.dead ? '' : ' (ยังไม่ตาย)') + ': ' + ((f.snd || []).join(' ') || 'ไม่มีเสียง'))); P('') } }
+{ const CN2 = { point: 'จุดในแผนที่', zone: 'เขตแผนที่', item: 'ไอเทม', skill: 'วิชา', monster: 'อสูร', recipe: 'สูตรสร้างของ', keyDeep: 'ปุ่มคีย์บอร์ด', mob: 'ปุ่มโทรศัพท์' }; let any = false;
+  for (const k of Object.keys(CN2)) { const C = S.cov[k]; if (!C || !Array.isArray(C.all)) continue; const d = C.done || {}, miss = C.all.filter(a => !d[a[0]] || d[a[0]] === 'skip'); if (!miss.length) continue;
+    if (!any) { P('### 16. สิ่งที่ยังไม่ได้ทดสอบในรอบนี้ (หมดเวลา กลุ่มหยุดก่อน หรือข้ามเพราะอันตราย)'); any = true }
+    P('- ' + CN2[k] + ' ' + miss.length + ' อย่าง: ' + miss.slice(0, 40).map(a => cut(a[1] || a[0], 40)).join(', ') + (miss.length > 40 ? ' และอีก ' + (miss.length - 40) : '')) }
+  if (any) P('') }
 fs.writeFileSync(process.argv[2] || '/tmp/audit247/report.md', o.join('\n') + '\n'); console.log('เขียนรายงาน', o.length, 'บรรทัด');
