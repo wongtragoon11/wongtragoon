@@ -82,7 +82,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   await A.ev(`(${PH}.dvOff('ทดสอบ'),1)`); await playMode(A);
   // ---------- ฉ ตัวตรวจ ข่าว คู่มือ เบาะ ----------
   let r = await A.ev(`(()=>{const c=${CR},p=${PH},N=typeof NEWS!=='undefined'?NEWS.find(n=>n&&n.gd==='r249'):null;return {self:c.selfT(),pself:p.selfT(),n:!!N,b:N?N.b.length:0,ok:c.newsOk249(),g:!!(window.__GDX||[]).find(x=>x&&x[0]===c.TT249),seat:[c.seatName(6,2),c.seatName(6,29),c.seatName(8,6)],crT:window.__MW.sys.state.ST.get('crT')}})()`);
-  T('ฉ1 ข้อทดสอบตัวเองของรถและโทรศัพท์ผ่าน ข่าวรอบ 249 อยู่บนสุด มีคู่มือ ชื่อเบาะรถบัสและรถอเนกประสงค์ถูก เซฟเก็บรถคันที่ 9 ได้', r.self.length === 0 && r.pself.length === 0 && r.n && r.b === 4 && r.ok && r.g && r.seat[0] === 'เบาะแถว 2 ริมหน้าต่างซ้าย' && r.seat[1] === 'เบาะแถว 8 ริมหน้าต่างขวา' && r.seat[2] === 'เบาะแถวสามขวา' && r.crT === 9, r);
+  T('ฉ1 ข้อทดสอบตัวเองของรถและโทรศัพท์ผ่าน ข่าวรอบ 249 อยู่บนสุด มีคู่มือ ชื่อเบาะรถบัสและรถอเนกประสงค์ถูก เซฟเก็บรถคันที่ 9 ได้', r.self.length === 0 && r.pself.length === 0 && r.n && r.b === 5 && r.ok && r.g && r.seat[0] === 'เบาะแถว 2 ริมหน้าต่างซ้าย' && r.seat[1] === 'เบาะแถว 8 ริมหน้าต่างขวา' && r.seat[2] === 'เบาะแถวสามขวา' && r.crT === 9, r);
   await sleep(2500); const hl = await health(), bs = badSay(ALL);
   T('จบ1 ตัวกันทุกข้อผ่าน ไม่มีข้อผิดพลาดของรถ โทรศัพท์ และเสียง ไม่มีข้อความเสียที่ถูกอ่านออกไป', hl.ok && bs.length === 0 && ALL.every(t => !/undefined|NaN/.test(t)), { hl, bs });
   await H.close(); process.exit(done('รอบ 249 รถเช่าใหม่ 3 คัน 24 ข้อ') ? 1 : 0);

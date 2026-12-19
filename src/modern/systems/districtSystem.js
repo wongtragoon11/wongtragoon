@@ -20,7 +20,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* รอบ 241: พื้นของสถานีรถไฟกลาง ย่านสถานีรถไฟอยุธยา และตู้โดยสาร (ชุดเสียงเท้าเดิมของ mw1 จับคู่ตามวัสดุ) */
   m6rs_hall:['m5til3','พื้นกระเบื้องโถงสถานีรถไฟ'],m6rs_plat:['m5con6','พื้นคอนกรีตชานชาลาสถานีรถไฟ'],m6rs_yard:['m5con6','ลานคอนกรีตหน้าสถานีรถไฟ'],m6rs_bank:['m5con1','ทางเดินคอนกรีตริมแม่น้ำ'],m6rs_pier:['m5con2','พื้นคอนกรีตท่าเรือ'],m6rs_trk:['m5con2','ทางเดินคอนกรีตริมทางรถไฟ'],m6rs_coach:['m5til2','พื้นตู้โดยสารรถไฟ'],
   /* รอบ 242: พื้นของเกาะเมืองอยุธยา โบราณสถาน เรือข้ามฟาก และรถตุ๊กตุ๊ก */
-  m6is_market:['m5con1','พื้นคอนกรีตในตลาด'],m6is_lawn:['m5sgr','สนามหญ้า'],m6is_yard:['m5con6','ลานคอนกรีต'],m6is_brick:['m5grv','ทางเดินอิฐในโบราณสถาน'],m6is_wihan:['m5til1','พื้นหินอ่อนในวิหาร'],m6is_deck:['m5wod','พื้นไม้บนเรือข้ามฟาก'],m6is_tuk:['m5met','พื้นรถตุ๊กตุ๊ก']};
+  m6is_market:['m5con1','พื้นคอนกรีตในตลาด'],m6is_lawn:['m5sgr','สนามหญ้า'],m6is_yard:['m5con6','ลานคอนกรีต'],m6is_brick:['m5grv','ทางเดินอิฐในโบราณสถาน'],m6is_wihan:['m5til1','พื้นหินอ่อนในวิหาร'],m6is_deck:['m5wod','พื้นไม้บนเรือข้ามฟาก'],m6is_tuk:['m5met','พื้นรถตุ๊กตุ๊ก'],m6wh_floor:['m5con6','พื้นคอนกรีตในโกดังสินค้า']};
  const SF1=['m5road_main','m5side_main','m5cross','m5grass','m5path','m5plaza_store','m5floor_store','m5staff_store','m5door_shop','m5plaza_cafe','m5floor_cafe','m5staff_cafe','m5yard_rental'];/* รอบ 246: ลานร้านเช่ารถ *//* รอบ 244: พื้นของร้านสะดวกซื้อและร้านกาแฟ ชื่อพื้นของ mw1 ไม่มีชื่อย่าน สาขาจึงใช้ชื่อเดิม */
  /* ---------- ตัวสร้างเขต ---------- */
  const ZS=[],ZM={};
@@ -258,7 +258,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   R(z,240,304,439,465,T.PLAZA,'pk');R(z,270,330,420,440,T.POOLW,'pond');R(z,445,304,480,330,T.PLAZA,'sh');R(z,455,312,470,322,T.BLDG,'shb');
   R(z,0,0,600,1,T.WALL,'edge');R(z,0,599,600,600,T.WALL,'edge');R(z,0,0,1,600,T.WALL,'edge');R(z,599,0,600,600,T.WALL,'edge');
   brPut(z,'s','ร้านสะดวกซื้อถนนนเรศวร',158,-6,[]);brPut(z,'f','ร้านกาแฟถนนโรจนะ',60,174,[]);/* รอบ 244: ร้านสะดวกซื้อฝั่งใต้ของถนนนเรศวร ทางตะวันออกของศาลหลักเมือง ใกล้ตลาดเจ้าพรหมและท่าเรือ / ร้านกาแฟฝั่งใต้ของถนนโรจนะ ใกล้เชิงสะพานปรีดี-ธำรง */
-  brPut(z,'r','ร้านเช่ารถถนนโรจนะ',-100,174,[]);/* รอบ 246: ข้างร้านกาแฟถนนโรจนะ ทางตะวันตก */seal(z);z.arr=[570,300];
+  brPut(z,'r','ร้านเช่ารถถนนโรจนะ',-100,174,[]);/* รอบ 246: ข้างร้านกาแฟถนนโรจนะ ทางตะวันตก */seal(z);z.arr=[570,300];   pt(z,'ประตูโกดังสินค้าถนนโรจนะ (กด Enter เข้าโกดัง)',400,470,'mwhin');/* รอบ 249 ส่วนที่ 2 */
   pt(z,'ท่าเรือข้ามฟากฝั่ง'+ISN+' เรือไปสถานีรถไฟ'+AYU+' (กด Enter ลงเรือ ค่าเรือ 5 บาท)',575,300,'mwifb',{sd:'I'});
   pt(z,'ป้ายแผนที่'+ISN+' (กด Enter ฟัง)',553,296,'mwisg');pt(z,'จุดจอดรถตุ๊กตุ๊กหน้าท่าเรือข้ามฟาก (กด Enter เหมารถหรือเรียกรถที่เหมาไว้)',553,306,'mwitk',{tk:'I'});
   pt(z,'ช่องขายตั๋วเข้าชมวัดมหาธาตุ ริมถนนนเรศวร (กด Enter)',366,290,'mwiti',{sk:0});pt(z,'ช่องขายตั๋วเข้าชมวัดราชบูรณะ ริมถนนนเรศวร (กด Enter)',245,290,'mwiti',{sk:1});
@@ -284,6 +284,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  {const z=ZF;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
  const ZK=zone('mwk1','ในรถตุ๊กตุ๊ก โลกปัจจุบัน',20100,40000,12,26,'m6is_tuk',['r_mwkeng_1',.0891,0],T.WALL,'kw',0);
  {const z=ZK;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
+
+ /* ---------- รอบ 249 ส่วนที่ 2 (ผู้บงการสั่ง 19 ธ.ค. 2569 19:48 "รถยก ... ไม่มีโกดังก็สร้างขึ้นมาสิ"): โกดังสินค้าถนนโรจนะ บนเกาะเมืองอยุธยา เป็นอาคารภายใน (ไม่ต้องกว้าง 500 ช่อง) ประตูอยู่ทางเท้าฝั่งเหนือของถนนโรจนะ
+    ผัง 44 x 30 ช่อง: ชั้นวางพาเลทสูง 4 แถว ลานจอดรถยกมุมตะวันตกเฉียงใต้ ลานขึ้นของหน้าประตูโกดัง งานขับรถยกอยู่ท้ายไฟล์นี้ (fkM fkTick) ---------- */
+ const WHN='โกดังสินค้าถนนโรจนะ';
+ const ZH=zone('mwh1',WHN+' จังหวัดพระนครศรี'+AYU+' โลกปัจจุบัน',20200,40000,44,30,'m6wh_floor',['r_mwcwha_1',.03,0],T.WALL,'hw',0);
+ {const z=ZH;area(z,'hw',{bk:'store_wall',bt:'ชนผนังโกดังสินค้า'});area(z,'hf',{n:'ทางเดินระหว่างชั้นวางพาเลท',sf:'m6wh_floor'});area(z,'hr',{bk:'shelf',bt:'ชนชั้นวางพาเลทสูงในโกดัง'});
+  area(z,'hk',{n:'ลานจอดรถยก',sf:'m6wh_floor'});area(z,'hd',{n:'ลานขึ้นของหน้าประตูโกดัง',sf:'m6wh_floor'});
+  R(z,1,1,42,28,T.FLOOR,'hf');for(let i=0;i<4;i++)R(z,5+i*9,4,9+i*9,17,T.SHELF,'hr');R(z,2,21,12,27,T.FLOOR,'hk');R(z,14,21,41,27,T.FLOOR,'hd');seal(z);z.arr=[22,26];
+  pt(z,'ประตู'+WHN+' ทางออกไปถนนโรจนะ (กด Enter ออกจากโกดัง)',22,28,'mwhout');pt(z,'รถยกในลานจอดรถยก (กด Enter เริ่มกะขับรถยก หรือยกพาเลทขึ้นรถบรรทุก)',7,24,'mwhfk');pt(z,'ป้าย'+WHN+' (กด Enter ฟัง)',30,23,'mwhsg');
+  for(let i=0;i<4;i++)pt(z,'ชั้นวางพาเลทแถวที่ '+(i+1),7+i*9,19)}
  const ISLE={ISN,PSK,CPP,Z4,ZY,ZF,ZK,YC,ycOf,PIER:{Y:[110,300],I:[575,300]},LAND:{Y:[118,300],I:[565,300]},BR:{Y:[357,552],I:[536,471]},YGATE:YC.map((c,k)=>[5+155*k+75,148]),
   OUT:[[366,291],[245,291],[160,381],[151,146],[151,263]],QR:YC.map((c,k)=>[5+155*k+92,146]),EX:YC.map((c,k)=>[5+155*k+75,152])};
  /* จุดในอุทยานประวัติศาสตร์ (mwy1) และจุดจอดรถตุ๊กตุ๊กหน้าทุกที่หมาย: ประวัติและการทำงานอยู่ใน isleSystem.js */
@@ -421,7 +431,55 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   CST+'อยู่ฝั่งใต้ของถนนเลียบเมือง ทางตะวันออกของลานหน้าสถานีรถไฟฟ้า ประตูทางเข้าอยู่บนทางเท้าฝั่งใต้ ใกล้ทางม้าลายฝั่งตะวันออก ในสถานีมีรถไฟทางไกลไป'+AYU+' รถธรรมดา 15 บาท รถเร็ว 20 บาท',
   'ย่านนี้เปิดช่วงแรก เดินสำรวจได้ทั้งย่าน ร้าน งาน และรถ จะเปิดในรอบถัดไป กด M เลือกที่หมายแล้วกด Enter เกมเดินอัตโนมัติไปให้ กด Tab เลือกสิ่งรอบตัว กด R ฟังว่ายืนอยู่ตรงไหน'];
  const sign=()=>{try{menu('ป้ายแผนที่ย่าน'+SUN,SIGN().map(t=>({t})),{mw:'dsign',ent:x=>say(x?x.t:'',1)})}catch(e){bad('ป้ายแผนที่ย่าน',e)}};
- const HND={mwdsign:sign},DO={mwdsign:'ฟังว่าย่าน'+SUN+'มีอะไร'};
+
+ /* ---------- รอบ 249 ส่วนที่ 2: โกดังสินค้าถนนโรจนะ (เขต mwh1) เข้าออก ป้าย และงานขับรถยก
+    งานขับรถยกคัดลอกโครงจากงานแคชเชียร์ของ jobSystem.js (cashStart cashScan cashEnd cashTick): ลูกค้ามาแล้วรอ กด Enter ทำงานทีละชิ้น ปล่อยรอนาน 3 ครั้งพักกะ ค่าพลังกายต่องานเท่างานแคชเชียร์ ช่วงเวลากลางวันกลางคืนคัดลอกจาก tod ของ jobSystem.js
+    ต่างกันเฉพาะ: ลูกค้าคือรถบรรทุกมารับของ (รายการของคัดลอกจากงานขนของรถบรรทุก CARGO ของ phoneSystem.js 5 รายการแรก) งานแต่ละชิ้นคือยกพาเลท 1 พาเลท ได้เงินพาเลทละ FKP บาท จ่ายทันทีที่วางบนรถ
+    เสียงต่อ 1 พาเลท: เดินหน้าเข้าชั้นวาง r_mwcfkf_1 (4.5 วินาที) ถอยหลังมีเสียงเตือน r_mwcfkr_1 (6 วินาที) วางพาเลทบนรถ (เสียงยกลังสินค้าเดิม mwcrate) แล้วผ่อนเครื่อง r_mwcfkd_1 (3.2 วินาที) รถบรรทุกมาจอดใช้เสียงเบรกลมเดิม r_mwair_1 ที่ลานขึ้นของ
+    กะเก็บในหน่วยความจำเท่านั้น ไม่มีช่องเซฟใหม่ (ออกจากเกมกะก็จบ เงินที่ได้จ่ายเข้าเซฟทุกพาเลทแล้ว) ---------- */
+ const FKP=15,FKW=45000,FKMISS=3,FKSEQ=[0,4600,10700],FKDUR=14000,WHO=[400,471],WHI=[22,26],FKF=['r_mwcfks_1','r_mwcfkf_1','r_mwcfkr_1','r_mwcfkd_1','r_mwcwhd_1','r_mwair_1','r_mwcrate_1','r_mwcrate_2'];
+ const FK={on:0,t0:0,n:0,got:0,miss:0,ord:null,next:0,st:-1,s0:0,k:0,ends:0,err:0};
+ const WHS=()=>[WHN+' อยู่ทางเท้าฝั่งเหนือของถนนโรจนะ บน'+ISN+' ในโกดังกว้าง 44 ก้าว ยาว 30 ก้าว มีชั้นวางพาเลทสูง 4 แถว ลานจอดรถยกอยู่มุมตะวันตกเฉียงใต้ ลานขึ้นของอยู่หน้าประตูโกดัง',
+  'งานขับรถยก ได้เงินพาเลทละ '+FKP+' บาท เดินไปที่รถยกในลานจอดรถยกแล้วกด Enter เริ่มกะ เมื่อรถบรรทุกถอยเข้าลานขึ้นของจะได้ยินเสียงเบรกลม กด Enter ที่รถยกเพื่อยกพาเลททีละพาเลทขึ้นรถ',
+  'รถบรรทุกรอได้ '+(FKW/1000)+' วินาที ถ้ายังไม่เริ่มยกของรถจะออกไป ปล่อยรถออกไป '+FKMISS+' คัน หัวหน้าโกดังให้พักกะ กด G ดูงานหรือเลิกกะ เดินออกจากลานจอดรถยกก็เลิกกะ'];
+ const whBusy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'เจ้านั่งอยู่ในรถยนต์ ลงจากรถก่อน';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'เจ้าขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อน';if(riding())return 'เจ้านั่งรถอยู่'}catch(e){}return ''};/* คัดลอกจาก busy ของ isleSystem.js */
+ const whPl=(f,g,R,x,y)=>{try{if(x!=null)return typeof HOOK!=='undefined'&&HOOK.sndAt?!!HOOK.sndAt(f,x,y,R||30,g):false;const A9=MW.sys.audio;return !!(A9&&A9.play&&A9.play(f,{g,bus:'sfx'}))}catch(e){return false}};
+ const whFx=(g,gn)=>{try{const A9=MW.sys.audio;return !!(A9&&A9.fx&&A9.fx(g,0,gn))}catch(e){return false}};
+ const whAct=c=>{try{if(typeof HOOK!=='undefined'&&HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
+ const whWant=()=>{try{const U=AUD();if(U&&U.knWant)U.knWant(FKF.slice(),1)}catch(e){}};
+ const inWh=()=>{try{return !!MW.inMw&&here()===ZH}catch(e){return false}};
+ const atFk=()=>{const l=S.x-ZH.X0,t=S.y-ZH.Y0;return l>=2&&l<=12&&t>=21&&t<=27};
+ const fkGap=()=>{let h=12;try{h=MW.sys.time.parts().h}catch(e){}const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));return h>=6&&h<22?r(20000,40000):r(40000,80000)};
+ const whIn=()=>{try{const b=whBusy();if(b){MW.tell(b,1);return false}whWant();whAct('mwwhd');whPl('r_mwcwhd_1',.6);if(!mvTo(ZH.X0+WHI[0],ZH.Y0+WHI[1]))return false;
+   MW.tell('ประตูเลื่อนเปิด เจ้าเดินเข้า'+WHN+' ยืนอยู่บนลานขึ้นของ ลานจอดรถยกอยู่ทางตะวันตก ชั้นวางพาเลทอยู่ทางเหนือ ประตูออกอยู่ทางใต้',1);return true}catch(e){bad('เข้าโกดังสินค้า',e);return false}};
+ const whOut=()=>{try{if(FK.on)fkEnd('เจ้าเดินออกจากโกดัง');whAct('mwwhd');whPl('r_mwcwhd_1',.6);if(!mvTo(Z4.X0+WHO[0],Z4.Y0+WHO[1]))return false;MW.tell('เจ้าเดินออกจาก'+WHN+' มายืนบนทางเท้าฝั่งเหนือของถนนโรจนะ',1);return true}catch(e){bad('ออกจากโกดังสินค้า',e);return false}};
+ const whSign=()=>{try{menu('ป้าย'+WHN,WHS().map(t=>({t})),{mw:'whsign',ent:x=>say(x?x.t:'',1)})}catch(e){bad('ป้ายโกดังสินค้า',e)}};
+ const fkEnd=why=>{if(!FK.on)return;const min=Math.floor((Date.now()-FK.t0)/60000);FK.on=0;FK.ord=null;FK.st=-1;FK.ends++;
+  MW.tell((why?why+' ':'')+'เลิกกะขับรถยก จอดรถยกไว้ที่ลานจอด ทำงาน '+min+' นาที ยก '+FK.n+' พาเลท '+(FK.got>0?'ได้เงินรวม '+FK.got+' บาท':'กะนี้ยังไม่ได้ยกพาเลทขึ้นรถ งานนี้ได้เงินพาเลทละ '+FKP+' บาท'))};
+ const fkStart=()=>{try{if(FK.on)return fkLoad();if(!inWh()||!atFk()){MW.tell('ต้องอยู่ที่ลานจอดรถยกก่อนจึงเริ่มกะได้',1);return false}const b=whBusy();if(b){MW.tell(b,1);return false}
+   const J9=MW.sys.job;if(J9&&J9.active&&J9.active()){MW.tell('เจ้ามีงานค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อน',1);return false}const why=J9&&J9.canWork?J9.canWork():'';if(why){MW.tell(why,1);return false}
+   const now=Date.now();Object.assign(FK,{on:1,t0:now,n:0,got:0,miss:0,ord:null,next:now+3000+Math.floor(Math.random()*4000),st:-1,s0:0});FK.k++;whWant();whPl('r_mwcfks_1',.55);whAct('mwfks');
+   MW.tell('เจ้าขึ้นนั่งรถยก สตาร์ทเครื่อง เริ่มกะขับรถยก ได้เงินพาเลทละ '+FKP+' บาท เมื่อรถบรรทุกมาจอดที่ลานขึ้นของจะได้ยินเสียงเบรกลม กด Enter ยกพาเลททีละพาเลทขึ้นรถ เดินออกจากลานจอดรถยก หรือกด G เพื่อเลิกกะ',1);return true}catch(e){FK.err++;bad('เริ่มกะขับรถยก',e);return false}};
+ const fkStep=now=>{if(!FK.on||FK.st<0)return;const o=FK.ord,dt=now-FK.s0;if(!o){FK.st=-1;return}
+  if(FK.st===0){whPl('r_mwcfkf_1',.55);whAct('mwfkf');FK.st=1;return}
+  if(FK.st===1&&dt>=FKSEQ[1]){whPl('r_mwcfkr_1',.5);whAct('mwfkr');FK.st=2;return}
+  if(FK.st===2&&dt>=FKSEQ[2]){whPl('r_mwcfkd_1',.5);whAct('mwfkd');whFx('mwcrate',.6);FK.st=3;return}
+  if(FK.st!==3||dt<FKDUR)return;FK.st=-1;o.left--;FK.n++;let ok=false;try{const J9=MW.sys.job;ok=!!(J9&&J9.payOut&&J9.payOut(FKP,null,0))}catch(e){}if(ok)FK.got+=FKP;const pd=ok?'ได้ '+FKP+' บาท ':'แต่บันทึกค่าจ้างไม่สำเร็จ ';
+  if(o.left>0){MW.tell('วางพาเลทบนรถบรรทุกแล้ว '+pd+'เหลืออีก '+o.left+' พาเลท กด Enter ยกพาเลทต่อไป');return}
+  FK.ord=null;FK.next=now+fkGap();try{const L9=MW.sys.life;if(L9&&L9.add)L9.add({thi:-3,ene:-3})}catch(e){}
+  MW.tell('วางพาเลทสุดท้ายแล้ว '+pd+'คนขับรถบรรทุกเซ็นรับ'+o.g+'แล้วขับออกไป กะนี้ยกแล้ว '+FK.n+' พาเลท ได้เงินรวม '+FK.got+' บาท')};
+ const fkLoad=()=>{try{if(!FK.on)return fkStart();if(FK.st>=0){MW.tell('รถยกกำลังยกพาเลทอยู่ รอให้วางบนรถให้เสร็จก่อน',1);return false}const o=FK.ord;if(!o){MW.tell('ยังไม่มีรถบรรทุกมารับของ รอฟังเสียงเบรกลมที่ลานขึ้นของ กด G ดูงานหรือเลิกกะ',1);return false}
+   FK.st=0;FK.s0=Date.now();o.go=1;fkStep(FK.s0);MW.tell('ยกพาเลทที่ '+(o.n-o.left+1)+' จาก '+o.n+' ขับรถยกเข้าหาชั้นวาง สอดงาแล้วยกพาเลทขึ้น',1);return true}catch(e){FK.err++;bad('ยกพาเลท',e);return false}};
+ const fkTick=now=>{if(!FK.on)return;try{if(!inWh())return fkEnd('เจ้าออกจากโกดังสินค้า');if(!atFk())return fkEnd('เจ้าเดินออกจากลานจอดรถยก');fkStep(now);const o=FK.ord;
+   if(!o){if(now>=FK.next){const C9=MW.sys.phone&&Array.isArray(MW.sys.phone.CARGO)&&MW.sys.phone.CARGO.length?MW.sys.phone.CARGO:[['สินค้าทั่วไป',0]],q=C9[Math.floor(Math.random()*Math.min(5,C9.length))],n=1+Math.floor(Math.random()*3);
+     FK.ord={g:String(q[0]),n,left:n,t:now,due:now+FKW,go:0};whPl('r_mwair_1',.5,40,ZH.X0+28,ZH.Y0+26);MW.tell('รถบรรทุกถอยเข้าลานขึ้นของ มารับ'+q[0]+' รวม '+n+' พาเลท กด Enter ที่รถยกเพื่อยกพาเลทขึ้นรถ')}return}
+   if(!o.go&&now>o.due){FK.ord=null;FK.miss++;FK.next=now+fkGap();if(FK.miss>=FKMISS)return fkEnd('รถบรรทุกรอนานจนออกไป '+FKMISS+' คันแล้ว หัวหน้าโกดังให้เจ้าพักกะ');MW.tell('รถบรรทุกรอนานเกินไป ขับออกจากลานขึ้นของไปแล้ว')}}catch(e){FK.err++;bad('ลูปงานขับรถยก',e)}};
+ const fkOn=()=>!!FK.on;
+ const fkM=()=>{try{const o=FK.ord;menu('งานขับรถยก',[{t:'กะขับรถยก ทำงานมาแล้ว '+Math.floor((Date.now()-FK.t0)/60000)+' นาที ยก '+FK.n+' พาเลท ได้เงิน '+FK.got+' บาท '+(o?'รถบรรทุกรอรับ'+o.g+' เหลือ '+o.left+' พาเลท กด Enter ที่รถยกเพื่อยก':'ยังไม่มีรถบรรทุกมารับของ'),a:'st'},{t:'เลิกกะ จอดรถยก',a:'end'}],
+   {mw:'fork',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(x.t,1);mode='play';mn=null;if(x.a==='end')fkEnd('')}})}catch(e){FK.err++;bad('เมนูงานขับรถยก',e)}};
+ const fkOk=()=>{if(!FK.on)return FK.ord===null&&FK.st<0;const o=FK.ord;return inWh()&&Number.isFinite(FK.t0)&&FK.n>=0&&FK.got>=0&&FK.got<=FK.n*FKP&&FK.miss>=0&&FK.miss<FKMISS&&Number.isFinite(FK.next)
+  &&(!o||(o.n>=1&&o.n<=3&&o.left>=1&&o.left<=o.n&&Number.isFinite(o.due)&&typeof o.g==='string'&&o.g.length>0))&&(FK.st<0||(FK.st<=3&&!!o))};
+ const HND={mwdsign:sign,mwhin:whIn,mwhout:whOut,mwhsg:whSign,mwhfk:fkStart},DO={mwdsign:'ฟังว่าย่าน'+SUN+'มีอะไร',mwhin:'เข้าโกดังสินค้า',mwhout:'ออกจากโกดังไปถนนโรจนะ',mwhsg:'ฟังป้ายโกดังสินค้า',mwhfk:'เริ่มกะขับรถยก หรือยกพาเลทขึ้นรถบรรทุก'};
  /* ---------- ลงทะเบียนเขต จุด และพื้นตั้งต้น ---------- */
  const zo=z=>({id:z.id,n:z.n,r:[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],b:0,safe:1,min:0,mw:1});
  const ZO={};ZS.forEach(z=>{ZO[z.id]=zo(z)});
@@ -470,7 +528,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    ZS.forEach(z=>check(z).forEach(m=>o.push(z.id+' '+m)));overlap().forEach(m=>o.push('เขตทับกัน '+m));gapBad().forEach(m=>o.push(m));
    Tt(sfOk(),'พื้นของเขตใหม่ไม่ได้ลงทะเบียน');Tt(Object.keys(SFX).every(k=>!MW.txtBad(SFX[k][1])&&!/หมู่บ้าน|คอนโด|รื่นรมย์/.test(SFX[k][1])),'ชื่อพื้นของเขตใหม่เสีย');Tt(ZS.every(z=>!!SFX[z.fz]),'พื้นตั้งต้นของเขตไม่อยู่ในตารางพื้น');
    Tt(zOk(),'เขตไม่อยู่ในตารางเขต');Tt(ptOk(),'จุดในโลกไม่ครบ');Tt(fzOk(),'พื้นตั้งต้นของเขตไม่ครบ');Tt(MW.npcOk(HND,DO),'ป้ายแผนที่ย่านไม่ได้ลงทะเบียน');
-   Tt(SIGN().every(t=>!MW.txtBad(t)),'ข้อความป้ายแผนที่ย่านเสีย');
+   Tt(SIGN().every(t=>!MW.txtBad(t)),'ข้อความป้ายแผนที่ย่านเสีย');Tt(WHS().every(t=>!MW.txtBad(t)),'ข้อความป้ายโกดังสินค้าเสีย');
+   Tt(FKP===15&&FKW===45000&&FKMISS===3&&FKSEQ[0]===0&&FKSEQ[1]>4524&&FKSEQ[2]>FKSEQ[1]+6000&&FKDUR>FKSEQ[2]+3155&&ZH.NW===44&&ZH.NH===30,'ค่าจ้าง ลำดับเสียง หรือขนาดของโกดังสินค้าผิด (รอบ 249)');
    Tt(pure(()=>blk(Z2.X0,Z2.Y0,Z2.X0+2,Z2.Y0+287)!==''&&blk(Z2.X0+200,Z2.Y0+297,Z2.X0+200,Z2.Y0+296)!==''&&blk(Z2.X0+300,Z2.Y0+297,Z2.X0+300,Z2.Y0+296)===''&&blk(Z2.X0+300,Z2.Y0+287,Z2.X0+300,Z2.Y0+288)===''),'การชนของย่านใหม่ไม่ทำงาน');{const B0=JSON.stringify(W1.BK);apiOk();Tt(JSON.stringify(W1.BK)===B0,'ตัวตรวจการชนทิ้งร่องรอยไว้ในตัวจำสิ่งที่ชน')}
    Tt(apiOk(),'ระบบแผนที่ไม่ส่งต่อมาที่ตัวสร้างเมือง');
    Tt(shopN(269,'W')===1&&shopN(230,'W')===10&&shopN(229,'W')===-1&&shopN(225,'W')===11&&shopN(331,'E')===1&&shopN(14,'W')===59&&shopN(586,'E')===59,'เลขห้องตึกแถวผิด');
@@ -496,9 +555,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen244=()=>{try{menu('คู่มือ '+TT244,GD244.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'brguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 244',e)}};
  const gPut244=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r244!==gOpen244){G0.r244=gOpen244;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT244);if(!e){GX.push([TT244,GD244.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD244.length){e[1]=GD244.slice();f++}}}catch(e){}return f};
- MW.reg('dist',{RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+ MW.reg('dist',{ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO);gPut244()},start:()=>{sfPut();bedPut();scnPut()},
-  tick:now=>{if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();if(MW.started){nPut244();if(newsOk244())D.nw=1}}},
+  tick:now=>{fkTick(now);if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();if(MW.started){nPut244();if(newsOk244())D.nw=1}}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'dist'},o||{}));
  R9('d_zone','เขตของย่านใหม่และชั้นสถานีรถไฟฟ้าอยู่ในตารางเขต ป้ายเขตปลอดภัยและป้ายโลกปัจจุบันครบ',zOk,()=>{zPut()});
@@ -508,6 +567,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('d_bed','เสียงบรรยากาศประจำเขตของเขตใหม่',bedOk,()=>{bedPut()},{g:2000});
  R9('d_man','เขตใหม่มีลูปบรรยากาศและเสียงชนผนังของตัวเองในรายการชุดเสียงประจำของเกม',manOk,null,{g:8000});
  R9('d_scn','รายการเสียงชีวิตของเขตใหม่เป็นรายการว่าง (ยังไม่มีผู้อยู่อาศัย)',scnOk,()=>{scnPut()},{g:1000});
+ R9('d_fk249','รอบ 249: กะขับรถยกในโกดังสินค้าถนนโรจนะ สถานะถูกต้อง (อยู่ในโกดัง จำนวนพาเลท เงิน รถบรรทุกที่รอ และลำดับเสียงไม่ค้าง)',fkOk,()=>{FK.on=0;FK.ord=null;FK.st=-1});
  R9('d_npc','ป้ายแผนที่ย่านแสงตะวันกด Enter ได้',()=>MW.npcOk(HND,DO),()=>{MW.npcPut(HND,DO)});
  R9('d_grid','กริดของเขตใหม่ไม่เปลี่ยนระหว่างเล่น',()=>D.sumOk===1,null);
  R9('d_pos','ผู้เล่นในเขตใหม่ยืนบนช่องที่เดินได้ (นั่งรถไฟฟ้าไม่นับ)',posOk,()=>{unstick()},{g:3000});
