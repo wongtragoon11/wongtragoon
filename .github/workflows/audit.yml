@@ -7,11 +7,13 @@ on:
     branches: [bots]
     paths: ['.github/audit-now']
   workflow_dispatch:
+  # ตั้งเวลาทุก 6 ชั่วโมงอยู่ที่ .github/workflows/audit-schedule.yml ในสาขา main (GitHub ตั้งเวลาได้เฉพาะสาขาหลัก) ซึ่งเรียกไฟล์นี้
+  workflow_call:
 permissions:
   contents: write
 concurrency:
   group: audit
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -23,6 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: bots
           sparse-checkout: |
             tools
             docs/reports/bots
