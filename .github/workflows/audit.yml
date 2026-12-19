@@ -51,7 +51,11 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: '4'
           TOTAL_MIN: '318'
+          IPO_DIR: ${{ github.workspace }}/game
         run: |
+          # รอบ 251 บั๊ก B251-01: ตัวเปิดเกมหาชุดเสียง sfx*.bin และโฟลเดอร์ sounds ที่ IPO_DIR ถ้าไม่ตั้งจะไปหาที่ /home/claude/wongtragoon ซึ่งไม่มีบนเซิร์ฟเวอร์ GitHub ชุดเสียงจึงโหลดไม่ได้ทั้งรอบ (404) ห้ามลบบรรทัด IPO_DIR และขั้นตรวจนี้
+          n=$(ls "$IPO_DIR"/sfx*.bin 2>/dev/null | wc -l || true); s=$(ls "$IPO_DIR"/sounds 2>/dev/null | wc -l || true); echo "ชุดเสียง $n ไฟล์ เสียงแยก $s ไฟล์ ที่ $IPO_DIR"
+          [ "$n" -ge 1 ] && [ "$s" -ge 1 ] || { echo 'ไม่พบชุดเสียงของเกม หยุดก่อนเริ่ม ผลเรื่องเสียงจะเชื่อไม่ได้'; exit 1; }
           node tools/tests-r209/r247/audit247.js game/index.html 240 > audit.out 2>&1 || true
           node tools/tests-r209/r247/t_listen247.js game/index.html > listen.out 2>&1 || true
           tail -n 3 audit.out listen.out || true
