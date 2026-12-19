@@ -33,22 +33,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ความดังตั้งจากระดับเดิมของไฟล์ต้นฉบับ (ลดส่วนต่างลงครึ่งหนึ่ง) รถหรูเงียบสุด รถสปอร์ตดังสุด เหมือนที่บันทึกมา cab ห้องโดยสารตอนปิดกระจก [ความดังของเสียงข้างนอก ความถี่ตัดเสียงแหลม] rx ระยะที่คนอื่นได้ยินเครื่อง (ก้าว) */
  const CT=[
   {k:'eco',n:'รถเก๋งเล็ก 4 ประตู เครื่อง 1.6 ลิตร',sz:'รถเล็ก',L:4,W:2,fr:1,kg:1050,seat:5,lux:1,V:[40,70,105,150],R:20,a0:6,P:130,cd:.7,ab:7,tv:30,tank:50,cons:7.5,idl:.8,fu:'g95',p:250,id:850,rd:6200,ex:.55,
-   f:['r_lnc0i_1','r_lnc0e_1','r_lnc0s_1','r_lnc0t_1','r_lnc0o_1','r_lnc0p_1'],sd:[4,4],g:[.34,.45,.62,.9,.52,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:45,
+   dr:['r_mwcdeo_1','r_mwcdec_1','mwrcdoe','mwrcdce'],f:['r_lnc0i_1','r_lnc0e_1','r_lnc0s_1','r_lnc0t_1','r_lnc0o_1','r_lnc0p_1'],sd:[4,4],g:[.34,.45,.62,.9,.52,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:45,
    src:'เสียงเครื่องบันทึกจากรถเก๋ง Tofaş Doğan SLX เครื่องสี่สูบ 1.6 ลิตร'},
   {k:'mid',n:'รถเก๋งขนาดกลาง เครื่อง 1.8 ลิตร',sz:'รถขนาดกลาง',L:5,W:2,fr:1,kg:1300,seat:5,lux:3,V:[45,80,120,180],R:22,a0:6.5,P:150,cd:.65,ab:7.5,tv:30,tank:50,cons:7,idl:.8,fu:'g95',p:420,id:800,rd:6500,ex:.55,
-   f:['r_lnc1i_1','r_lnc1e_1','r_lnc1s_1','r_lnc1s_1','r_lnc1o_1','r_lnc1p_1'],sd:[1.509,1.509],g:[.33,.43,.9,.9,.54,.41],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
+   dr:['r_mwcdmo_1','r_mwcdmc_1','mwrcdom','mwrcdcm'],f:['r_lnc1i_1','r_lnc1e_1','r_lnc1s_1','r_lnc1s_1','r_lnc1o_1','r_lnc1p_1'],sd:[1.509,1.509],g:[.33,.43,.9,.9,.54,.41],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
    src:'เสียงเครื่องจากชุดรถเก๋งตำรวจรุ่นซูเปอร์ของเกมต้นทาง (ใช้เฉพาะเสียงเครื่อง ไม่มีไซเรน) เสียงสตาร์ทจากชุดรถ BMV'},
   {k:'van',n:'รถตู้ 12 ที่นั่ง เครื่องดีเซล',sz:'รถใหญ่',L:5,W:2,fr:1,kg:2300,seat:12,lux:2,V:[35,65,100,150],R:18,a0:5.5,P:185,cd:1.6,ab:6.5,tv:25,tank:70,cons:10.5,idl:1,fu:'dsl',p:500,id:750,rd:4200,ex:.55,
-   f:['r_lnc2i_1','r_lnc2e_1','r_lnc2s_1','r_lnc2t_1','r_lnc2o_1','r_lnc2o_1'],sd:[4,4],g:[.4,.6,.76,.53,.73,.73],hn:'r_lnchn_1',hp:'mwrchb',cab:[.36,1200],rx:70,
+   dr:['r_mwcdvo_1','r_mwcdvc_1','mwrcdov','mwrcdcv'],ps:['r_mwcsvo_1','r_mwcsvc_1','mwrcsvo','mwrcsvc'],f:['r_lnc2i_1','r_lnc2e_1','r_lnc2s_1','r_lnc2t_1','r_lnc2o_1','r_lnc2o_1'],sd:[4,4],g:[.4,.6,.76,.53,.73,.73],hn:'r_lnchn_1',hp:'mwrchb',cab:[.36,1200],rx:70,
    src:'เสียงเครื่องดีเซลจากชุดรถ BMV ของเกมต้นทาง ตัวจำแนกเสียงฟังแล้วเป็นเสียงเครื่องแบบรถบรรทุกหรือรถโดยสาร'},
   {k:'trk',n:'รถบรรทุกหกล้อ เครื่องดีเซล',sz:'รถใหญ่มาก',L:8,W:3,fr:1,kg:6000,seat:3,lux:1,V:[20,40,60,90],R:12,a0:4.5,P:380,cd:4.5,ab:5.5,tv:20,tank:100,cons:20,idl:2,fu:'dsl',p:700,id:650,rd:2800,ex:.55,
-   f:['r_lnc5i_1','r_lnc5e_1','r_lnc5s_1','r_lnc5t_1','r_lnc5o_1','r_lnc5o_1'],sd:[4,4],g:[.37,.8,.51,.8,.28,.28],hn:'r_lnchn_1',hp:'mwrchb',cab:[.45,1400],rx:90,
+   dr:['r_mwcdto_1','r_mwcdtc_1','mwrcdot','mwrcdct'],rr:['r_mwcrto_1','r_mwcrtc_1','mwrcrto','mwrcrtc'],f:['r_lnc5i_1','r_lnc5e_1','r_lnc5s_1','r_lnc5t_1','r_lnc5o_1','r_lnc5o_1'],sd:[4,4],g:[.37,.8,.51,.8,.28,.28],hn:'r_lnchn_1',hp:'mwrchb',cab:[.45,1400],rx:90,
    src:'เสียงเครื่องจากชุดรถบรรทุกของเกมต้นทาง ตัวจำแนกเสียงฟังแล้วเป็นรถบรรทุก เสียงดับเครื่องจากชุดรถ BMV'},
   {k:'lux',n:'รถหรูขนาดใหญ่ 4 ประตู ห้องโดยสารเงียบ',sz:'รถขนาดกลางค่อนใหญ่',L:5,W:2,fr:2,kg:1750,seat:5,lux:5,V:[55,95,145,230],R:25,a0:8.5,P:300,cd:.62,ab:9,tv:30,tank:66,cons:9,idl:.9,fu:'g95',p:900,id:700,rd:6500,ex:.55,
-   f:['r_lnc3i_1','r_lnc3e_1','r_lnc3s_1','r_lnc3t_1','r_lnc3o_1','r_lnc3p_1'],sd:[4,4],g:[.19,.31,.89,.79,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.16,750],rx:45,
+   dr:['r_mwcdlo_1','r_mwcdlc_1','mwrcdol','mwrcdcl'],f:['r_lnc3i_1','r_lnc3e_1','r_lnc3s_1','r_lnc3t_1','r_lnc3o_1','r_lnc3p_1'],sd:[4,4],g:[.19,.31,.89,.79,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.16,750],rx:45,
    src:'เสียงเครื่องจากชุดรถเก๋งตำรวจของเกมต้นทาง ห้องโดยสารเงียบที่สุดในชุด (ใช้เฉพาะเสียงเครื่อง ไม่มีไซเรน)'},
   {k:'spt',n:'รถสปอร์ต 2 ประตู เสียงเครื่องดังกระหึ่ม',sz:'รถขนาดกลาง',L:5,W:2,fr:2,kg:1700,seat:4,lux:4,V:[70,115,170,250],R:25,a0:9,P:380,cd:.6,ab:10,tv:35,tank:60,cons:14,idl:1.4,fu:'g95',p:1500,id:750,rd:7000,ex:.55,
-   f:['r_lnc4i_1','r_lnc4e_1','r_lnc4s_1','r_lnc4t_1','r_lnc4o_1','r_lnc4p_1'],sd:[1.547,1.582],g:[.69,.9,.8,.9,.74,.9],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
+   dr:['r_mwcdso_1','r_mwcdsc_1','mwrcdos','mwrcdcs'],f:['r_lnc4i_1','r_lnc4e_1','r_lnc4s_1','r_lnc4t_1','r_lnc4o_1','r_lnc4p_1'],sd:[1.547,1.582],g:[.69,.9,.8,.9,.74,.9],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
    src:'เสียงเครื่องจากชุดรถ ford ของเกมต้นทาง เสียงดังที่สุดในชุดทั้งในและนอกรถ'}];
  const SHARED=['r_lncdo_1','r_lncdc_1','r_lncbl_1','r_lnclf_1','r_lncrf_1','r_lncwd_1','r_lncwu_1','r_mwrevb_1','r_mwtbrk_1','r_mwair_1'];/* รอบ 228: เสียงเตือนถอยหลัง ยางลากตอนเบรกแรง ลมเบรกรถบรรทุก (โหลดพร้อมรถ คนรอบตัวได้ยินด้วย) */
  const PSRC='ราคาเช่าในเกมปรับใหม่เมื่อ 13 ธันวาคม 2569 ให้คันดีที่สุดคือรถสปอร์ตวันละ 1,500 บาท คันอื่นลดตามสัดส่วนเหลือ 250 420 500 700 900 บาท ราคาก่อนปรับตั้งจากราคาเช่ารถขับเองรายวันในกรุงเทพฯ ปี 2569 Toyota Yaris วันละ 1,200 บาท Yaris Ativ 1,284 บาท Corolla Altis 2,140 บาท Camry และเอสยูวี 7 ที่นั่ง 3,210 บาท Mercedes-Benz C 220d 4,280 บาท'+
@@ -73,7 +73,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const U9=()=>{try{return window.__AUDIO||null}catch(e){return null}};
  const H2=()=>{try{return typeof HOOK!=='undefined'&&HOOK.eng2?HOOK.eng2:null}catch(e){return null}};
  const want=f=>{try{const U=U9();if(f&&U&&U.knWant)U.knWant(f,1)}catch(e){}};
- const wantAll=t=>{const T=CT[t]||TY();T.f.concat([T.hn],SHARED,XF[T.k]?[XF[T.k][0]]:[]).forEach(want)};
+ const DR0=['r_lncdo_1','r_lncdc_1','mwrcdo','mwrcdc'];/* รอบ 248: เสียงประตูตามรุ่นรถ [เปิด ปิด รหัสคนรอบตัวได้ยินตอนเปิด ตอนปิด] w ว่าง=ประตูคนขับ p=ประตูผู้โดยสาร (รถตู้ใช้ประตูสไลด์) r=ประตูท้าย (มีเฉพาะรถบรรทุก ไม่มีคืน null) รุ่นที่ไม่มีข้อมูลใช้เสียงเดิม DR0 */const drOf=(t,w)=>{const T=CT[t],A=T?(w==='r'?T.rr:w==='p'?(T.ps||T.dr):T.dr):null;return Array.isArray(A)&&A.length===4&&A.every(x=>typeof x==='string'&&x)?A:(w==='r'?null:DR0)};const wantAll=t=>{const T=CT[t]||TY();T.f.concat([T.hn],SHARED,(T.dr||[]).slice(0,2),(T.ps||[]).slice(0,2),(T.rr||[]).slice(0,2),XF[T.k]?[XF[T.k][0]]:[]).forEach(want)};
  const sNow=()=>{try{const v=TMs().sNow();return Number.isFinite(v)?v:Date.now()}catch(e){return Date.now()}};
  const nf=n=>{try{const E=EC();return E&&E.fmtN?E.fmtN(n):String(n)}catch(e){return String(n)}};
  const kmh=v=>Math.round(v*KMH);
@@ -327,14 +327,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const mount=()=>{try{if(!C.has){tell('เจ้ายังไม่ได้เช่ารถ ไปที่เคาน์เตอร์ร้านเช่ารถของย่าน กด M เลือกเคาน์เตอร์ร้านเช่ารถ',1);return false}if(C.on||busy())return false;if(!MW.inMw){const b9=owBusy();if(b9){tell(b9,1);return false}}/* รอบ 230 */
    if(indoor()){tell('อยู่ในอาคาร ออกไปข้างนอกก่อน',1);return false}const ob=otherOn();if(ob){tell(ob,1);return false}
    const d=dist();if(d>2){const dc=doorCell()||[C.x,C.y];tell(wid(C.x,C.y)!==wid(S.x,S.y)?'รถของเจ้าจอดอยู่อีกโลก กด Backspace เรียกรถมาข้างตัว':'รถของเจ้าอยู่'+dirTxt(dc[0],dc[1])+' เดินไปให้ถึงข้างรถก่อน'+(MW.inMw?' หรือกด M เลือก หมวดรถยนต์ในย่าน แล้วเลือก รถเช่าของเจ้า':'')+' หรือกด Backspace เรียกรถมาข้างตัว',1);return false}
-   lock(900);C.doorN++;snd('r_lncdo_1',.6);mp('mwrcdo');wantAll(C.t);
-   setTimeout(()=>{try{if(!C.has||C.on)return;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();walk=false;C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;ptSync();cabSet(1);pl('r_lncdc_1',.6);mp('mwrcdc');
+   lock(900);C.doorN++;wantAll(C.t);{const D9=drOf(C.t);snd(D9[0],.6);mp(D9[2])}
+   setTimeout(()=>{try{if(!C.has||C.on)return;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();walk=false;C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;ptSync();cabSet(1);pl(drOf(C.t)[1],.6);mp(drOf(C.t)[3]);
      const T=TY();tell('นั่งในที่นั่งคนขับ '+T.n+' ปิดประตูแล้ว หันหน้าไปทาง'+DIRN[C.h]+' '+GN(C.g)+(C.eng?' เครื่องติดอยู่':' เครื่องยังไม่ติด กด 3 สตาร์ท')+' กระจก'+(C.win?'เปิด':'ปิด')+' น้ำมัน '+fuelPct()+' เปอร์เซ็นต์'+(C.hint?'':' '+HOW),1);C.hint=1}catch(e){bad('ขึ้นรถ',e)}},450);return true}catch(e){bad('ขึ้นรถ',e);return false}};
  const getOff=(q,why)=>{try{if(!C.on)return false;const dc=doorCell();if(!dc){if(!q)tell('ประตูรถติดสิ่งกีดขวางทั้งสองข้าง ขับออกไปที่โล่งก่อนจึงลงได้',1);return false}
    if(C.v>.5){if(!q)tell('รถยังวิ่งอยู่ กดลูกศรลงเบรกให้หยุดก่อนจึงลงจากรถได้',1);return false}
    const pw9=q?'':parkWhy();if(pw9)C.pkNo++;C.pkHT=0;/* รอบ 227 (ผู้บงการสั่ง 13 ธ.ค. 2569 ลงได้ทุกที่): ไม่ห้ามลงจากรถเพราะที่จอดแล้ว บอกเป็นคำเตือนตอนลง (เดิมรอบ 224 ห้ามลง) */
    C.on=0;C.v=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.aeb=0;C.pkT=lotHas(body())?0:Math.round(sNow());svPut(1);posAllow();S.x=dc[0];S.y=dc[1];posNote();walk=false;cabSet(1);C.doorN++;
-   plAt('r_lncdo_1',.6,30);mp('mwrcdo');setTimeout(()=>{plAt('r_lncdc_1',.65,35);mp('mwrcdc')},500);ptSync();
+   {const D9=drOf(C.t);plAt(D9[0],.6,30);mp(D9[2]);setTimeout(()=>{plAt(D9[1],.65,35);mp(D9[3])},500)};ptSync();
    if(!q)tell((why?why+' ':'')+(C.eng?'ลงจากรถแล้ว เครื่องยังติดอยู่ ':'ลงจากรถแล้ว ')+'รถจอดอยู่'+dirTxt(C.x,C.y)+' กด Enter ข้างรถเพื่อขึ้น'+(pw9?' '+pw9:''),1);return true}catch(e){bad('ลงจากรถ',e);return false}};
  /* ---------- เครื่อง เกียร์ แตร กระจก ---------- */
  /* รอบ 224: เตือนน้ำมันที่ 20 10 และ 5 ลิตรแบบเกมต้นแบบ (ถังเล็กเตือนเฉพาะระดับที่ต่ำกว่าครึ่งถัง) เติมแล้วเตือนใหม่ได้ ได้ยินเสียงเตือนน้ำมันของรถ */
@@ -692,8 +692,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const board=u=>{try{const o=u?RN.cars.get(u):null,why=boardWhy(o);if(why){RD.rejN++;tell('ขึ้นรถไม่ได้ '+why,1);return false}
    const T=CT[o.t],L=seatsOf(o,RW.rows,keepOf(o)),used=new Set(L.map(r=>r.seat));let s=0;for(let i=1;i<T.seat;i++)if(!used.has(i)){s=i;break}if(!s){RD.rejN++;tell('ขึ้นรถไม่ได้ รถเต็มแล้ว',1);return false}
    const now=Date.now();Object.assign(RD,{on:1,o:u,n:o.n,t:o.t,e:o.e,ej:(o.ej|0)%100,want:s,seat:s,x:o.x,y:o.y,h:headOf(o),sx:0,sy:0,mvT:0,moving:0,since:now,miss:0,chkT:0,win:0,wp:0,wT:0,saidS:1,stopT:now,hist:[],px:S.x,py:S.y,why:''});RD.boardN++;
-   lock(900);try{walk=false}catch(e){}wantAll(o.t);plAt('r_lncdo_1',.6,30);mp('mwrcdo');
-   setTimeout(()=>{try{if(!RD.on||RD.o!==u)return;posAllow();S.x=RD.x;S.y=RD.y;S.f=RD.h;posNote();RD.sx=S.x;RD.sy=S.y;cabSet(1);pl('r_lncdc_1',.6);mp('mwrcdc');
+   lock(900);try{walk=false}catch(e){}wantAll(o.t);plAt(drOf(o.t)[0],.6,30);mp(drOf(o.t)[2]);
+   setTimeout(()=>{try{if(!RD.on||RD.o!==u)return;posAllow();S.x=RD.x;S.y=RD.y;S.f=RD.h;posNote();RD.sx=S.x;RD.sy=S.y;cabSet(1);pl(drOf(RD.t)[1],.6);mp(drOf(RD.t)[3]);
      tell('ขึ้นรถแล้ว นั่ง'+seatName(RD.t,RD.seat)+' ใน'+T.n+' ของ '+RD.n+' รถพาเจ้าไปเอง กด Esc หรือ Enter ลงจากรถตอนรถจอด กด 6 ฟังว่าอยู่ที่ไหน กด 5 เปิดปิดกระจกฝั่งเจ้า กด 8 ฟังว่าในรถมีใคร',1)}catch(e){bad('ขึ้นรถของผู้เล่นคนอื่น',e)}},450);return true}catch(e){bad('ขึ้นรถของผู้เล่นคนอื่น',e);return false}};
  /* ช่องที่ลงจากรถ: รอบตัวรถ เดินได้ กลางแจ้ง ไม่มีรถหรือคนอื่น ฝั่งซ้ายก่อน (ฝั่งผู้โดยสารของรถไทย) ฝั่งที่ไม่ใช่ผิวถนนก่อน */
  const exitCell=o=>{try{const W0=Wd(),T9=W0.T,T=CT[RD.t]||CT[0];let cs,h,ax,ay;if(o&&o.s!==2&&o.cells&&o.cells.length){cs=o.cells;h=[0,2,4,6].indexOf(o.h)>=0?o.h:0;ax=o.x;ay=o.y}else{ax=RD.x;ay=RD.y;h=[0,2,4,6].indexOf(RD.h)>=0?RD.h:0;cs=bodyOf(ax,ay,h,[[ax,ay,h]],T)}
@@ -708,7 +708,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rEnd=(msg,forced,noPlace,rej)=>{try{if(!RD.on)return false;const o=RN.cars.get(RD.o);let p=null;
    if(!noPlace){p=rej&&Number.isFinite(RD.px)&&RD.px?[RD.px,RD.py]:exitCell(o);if(!p&&!forced){tell('ประตูรถติดสิ่งกีดขวางทุกด้าน รอให้รถขยับไปที่โล่งก่อนจึงลงได้',1);return false}if(!p)p=curbNear(RD.x,RD.y)}
    RD.on=0;RD.endN++;RD.moving=0;pvClose(1);cabSet(1);if(p){posAllow();S.x=p[0];S.y=p[1];posNote()}try{walk=false}catch(e){}
-   if(!noPlace&&!rej){plAt('r_lncdo_1',.6,30);mp('mwrcdo');setTimeout(()=>{plAt('r_lncdc_1',.65,35);mp('mwrcdc')},500)}
+   if(!noPlace&&!rej){{const D9=drOf(RD.t);plAt(D9[0],.6,30);mp(D9[2]);setTimeout(()=>{plAt(D9[1],.65,35);mp(D9[3])},500)}}
    if(!noPlace){let wh='';try{const W0=Wd();wh=W0&&W0.where?W0.where(S.x,S.y):''}catch(e){}tell((msg?msg+' ':'')+(rej?'':'ลงจากรถแล้ว ')+(wh?wh:''),1)}else if(msg)tell(msg,1);return true}catch(e){RD.on=0;bad('ลงจากรถของผู้เล่นคนอื่น',e);return false}};
  const rExit=()=>{if(!RD.on)return false;if(Date.now()-RD.since<1200)return false;if(RD.moving){tell('รถยังวิ่งอยู่ ลงไม่ได้ รอให้รถจอดก่อน',1);return false}return rEnd('',0)};
  const rKey=a=>{if(a==='enter'){rExit();return true}if(['fwd','back','left','right','tl','tr','snap'].indexOf(a)>=0){const now=Date.now();if(now-RD.lastSay>2500){RD.lastSay=now;tell('เจ้านั่งเป็นผู้โดยสาร คนขับเป็นคนพาไป กด Esc ลงจากรถตอนรถจอด กด 6 ฟังว่าอยู่ที่ไหน',1)}return true}return false};
@@ -955,7 +955,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T(ttEnc().length<=90&&TTRE.test(ttEnc()),'ช่องล็อกประตูผิดรูป');
    T(NB224.length>=6&&GD224.length>=10&&NB224.concat(GD224,[H224,TT224]).every(t=>typeof t==='string'&&t.trim()&&!BAD.test(t)),'ข่าวหรือคู่มือรอบ 224 ผิด')}catch(e){E.push('ตรวจระบบผู้โดยสารไม่ได้ '+e.message)}
   return E};
- const fileList=()=>{const o=new Set();CT.forEach(t=>{t.f.forEach(f=>o.add(f));o.add(t.hn);if(XF[t.k])o.add(XF[t.k][0])});SHARED.forEach(f=>o.add(f));return Array.from(o)};
+ const fileList=()=>{const o=new Set();CT.forEach(t=>{t.f.forEach(f=>o.add(f));o.add(t.hn);if(XF[t.k])o.add(XF[t.k][0]);['dr','ps','rr'].forEach(w=>{if(Array.isArray(t[w]))t[w].slice(0,2).forEach(f=>o.add(f))})});SHARED.forEach(f=>o.add(f));['r_mwcbxa_1','r_mwcbxb_1'].forEach(f=>o.add(f));return Array.from(o)};/* รอบ 248: ประตูตามรุ่น ประตูสไลด์ ประตูท้าย และวางกล่องของงานขนของ */
  const eject=()=>{if(RD.on){rEnd('',1);return true}/* รอบ 224: หมดสติตอนนั่งรถคนอื่น ลงข้างรถ */if(!C.on)return false;C.v=0;C.on=0;C.th=0;C.br=0;C.auto=0;C.path=null;cabSet(1);pkSet();ptSync();svPut(1,1);return true};
  /* ---------- รอบ 230: ช่วยของระบบรถนอกโลกปัจจุบัน เรียกรถ เสียงท่อไอเสีย ---------- */
  const ptWant=()=>C.has&&!C.on&&(MW.inMw?!owCar():owHere()&&owCar());/* จุดรถในแผนที่ มีเมื่อรถกับเจ้าอยู่โลกเดียวกัน */
@@ -994,7 +994,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const call=()=>{try{const w=callWhy();if(w){tell(w,1);return false}const T=TY(),sp=callSpot();if(!sp){tell('รอบตัวไม่มีที่ว่างพอให้'+T.n+'จอด ขยับไปที่โล่งกว่านี้แล้วกด Backspace อีกครั้ง',1);return false}
    if(C.eng&&wid(C.x,C.y)!==wid(S.x,S.y)){C.eng=0;C.th=0;C.rpm=0;vClose(1);if(EV.sent){EV.sent=0;mp('crx')}}
    C.callU=Date.now()+2500;C.x=sp[0];C.y=sp[1];C.h=sp[2];C.tr=[[sp[0],sp[1],sp[2]]];C.v=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.prog=0;C.pkT=0;C.callN=(C.callN|0)+1;
-   pkSet();ptSync();maskSync();svPut(1);wantAll(C.t);pl('r_lncdc_1',.6);mp('mwrcdc');const dc=doorCell()||[C.x,C.y];
+   pkSet();ptSync();maskSync();svPut(1);wantAll(C.t);pl(drOf(C.t)[1],.6);mp(drOf(C.t)[3]);const dc=doorCell()||[C.x,C.y];
    tell(T.n+'ของเจ้ามาจอดข้างตัวแล้ว ประตูรถอยู่'+dirTxt(dc[0],dc[1])+' เดินไปที่ประตูแล้วกด Enter ขึ้นรถ',1);return true}catch(e){bad('เรียกรถ',e);return false}};
  const callA=()=>{call()};
  const bindCall=()=>{let f=0;try{if(typeof KEYS!=='undefined'&&!KEYS.Backspace){KEYS.Backspace='carcall';f++}if(typeof A!=='undefined'&&A.carcall!==callA){A.carcall=callA;f++}
@@ -1049,7 +1049,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT246);if(!e){G.push([TT246,GD246.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD246.length||e[1].some((t,i)=>t!==GD246[i])){e[1]=GD246.slice();f++}}}catch(e){}return f};
  MW.reg('car',{eject,C,CT,FUEL,PSRC,RULE,HOW,H23,NB23,TT23,GD23,SHARED,EV,RV,RX,DIRN,GN,TY,bodyOf,body,cells,blkAt,carOk,cellWhy,fitWhy,doorCell,dist,mount,getOff,eng,gear,horn,winT,dash,thr,brake,turn,lane,stepOne,freeAhead,route,RQ,TURN,autoGo,drive,
   rent,extend,giveBack,expire,drop,fill,fuelM,rentM,carM,callFuel,pumpNear,inLot,svPut,svLoad,ptSync,cabSet,cabWant,cabOk,rateT,rxEng,rxTick,band,accOf,Vg,t100,carInfo,leftTxt,fuelPct,key,act,ctx,on,selfT,ALLT,fileList,nPut23,newsOk23,gOpen23,gPut23,put,HND,DO,
-  RN,maskSync,enc,encCore,dec,RE9,remBuild,remClear,ptsSync,subOn,subOff,pubTick,lotHas,freeBay,relocate,lapTick,towTick,remCells,remDrive,remInfo,remName,carsList,openCars,mapCats,doorOf,TOW,STALE,HB,
+  RN,drOf,maskSync,enc,encCore,dec,RE9,remBuild,remClear,ptsSync,subOn,subOff,pubTick,lotHas,freeBay,relocate,lapTick,towTick,remCells,remDrive,remInfo,remName,carsList,openCars,mapCats,doorOf,TOW,STALE,HB,
   SURF,surfK,surfTick,ptMap,parkWhy,cutsPath,fuelWarn,drv,riding,RW,RD,PAX,VEHP,PV,LVH,RRE,TTRE,ttEnc,rEnc,rDec,seatsOf,seatName,rSubOn,rSubOff,rPubTick,rTick,rideTick,paxTick,board,boardWhy,remMenu,remNear,rEnd,rExit,rKey,rInfo,rWin,rPax,exitCell,curbNear,lockT,ejectAll,paxMenu,pvCode,pvClose,rRestore,seatBack,remMotion,remLive,movingRem,bodyRem,remDist,headOf,keepOf,freeTxt,liveAll,AH,aheadWhy,aheadTick,arrTick,H224,NB224,TT224,GD224,nPut224,newsOk224,gOpen224,gPut224,H227,NB227,TT227,GD227,PK227,rvTr,rvTurn,nPut227,newsOk227,gOpen227,gPut227,YD,yAsk,yNow,yTxt,leadV,nxtCells,aBlk,AR227,parkHard,TOWB,H228,NB228,TT228,GD228,nPut228,newsOk228,gOpen228,gPut228,revBeep,brkAir,newsUp,NUP,SND228,snd228,fxB,BLDN,bldK,gOk,occWhy,rxPos,nearC,H229,NB229,TT229,GD229,nPut229,newsOk229,gOpen229,gPut229,Wl,Gv,rcB,H246,NB246,TT246,GD246,nPut246,newsOk246,gOpen246,gPut246,OWQ,owSol,owWhy,owCar,owHere,inDrv,inAny,wid,owDir,ptAt,owBusy,ptWant,owKey,owCtx,owBlk,OWRMAX,owRoute,rte,CALLR,callWhy,callSpot,call,callA,bindCall,XF,XOF,rearOf,xOpen,xStop,rxRear,owTick,H230,NB230,TT230,GD230,nPut230,newsOk230,gOpen230,gPut230,
   init:()=>{put();gPut23();gPut224();gPut227();gPut228();gPut229();gPut230();gPut246();bindCall();window.__MWCRRX=rxEng;MW.mapCats=mapCats;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true);C.kd=1}catch(e){bad('ปุ่มในรถ',e)}padOn();if(!C.iv)C.iv=setInterval(drive,50)},
   start:()=>{put();gPut23();gPut224();gPut227();gPut228();gPut229();gPut230();gPut246();bindCall();setTimeout(()=>{gPut23();gPut224();gPut227();gPut228();gPut229();gPut230();gPut246();bindCall()},4000)},
@@ -1115,5 +1115,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('rc_news246','ข่าว F5 ของรอบ 246 อยู่บนสุดเหนือข่าวรอบก่อน',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r245')||newsOk246(),()=>{nPut246()},{g:2500});
  R('rc_guide246','คู่มือละเอียดของรอบ 246',()=>!!window.__GOPEN&&window.__GOPEN.r246===gOpen246&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT246&&Array.isArray(x[1])&&x[1].length===GD246.length),()=>{gPut246()},{g:2500});
  R('rc_zone246','รอบ 246: รถของเจ้าที่จอดในโลกปัจจุบันอยู่ในเขตที่รถยนต์ขับได้ และทั้งคันอยู่เขตเดียวกัน',()=>{if(!C.has||C.on||!C.ld||owCar())return true;const V=Gv(C.x,C.y);return !!V&&body().every(c=>Gv(c[0],c[1])===V)},()=>{relocate('รถจอดอยู่ในที่ที่รถเข้าไม่ได้',0)},{g:5000});
+ R('rc_door248','รอบ 248: เสียงประตูรถเช่าทุกรุ่น ประตูสไลด์รถตู้ ประตูท้ายรถบรรทุก และวางกล่อง มีครบและอยู่ในชุดเสียงพร้อมที่มา',()=>{if(!CT.every(T=>drOf(CT.indexOf(T))!==DR0))return false;const KB=window.__AUDIO&&window.__AUDIO.KNBY;return !KB||CT.every(T=>['dr','ps','rr'].every(w=>!T[w]||(!!KB[T[w][0]]&&!!KB[T[w][1]])))&&['r_mwcbxa_1','r_mwcbxb_1'].every(f=>!!KB[f])},null,{s:1});
  R('rc_err','ระบบรถเช่าไม่ผิดพลาด',()=>C.err===0,null);
 })()}catch(e){console.error('R223 car',e);try{if(typeof bugLog==='function')bugLog('รอบ 223','ระบบรถเช่าตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('car','ตั้งไฟล์',e)}catch(x){}}

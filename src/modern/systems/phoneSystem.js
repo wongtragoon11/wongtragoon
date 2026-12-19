@@ -254,9 +254,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvTxt=()=>DV.acc?(DV.acc.ph==='ride'?'กำลังไปส่ง'+dvW(DV.acc.j):'รับงานไว้แล้ว กำลังไปจุดรับ'):DV.off?'มีงานรอกดรับ':DV.on?'เปิดรับงานอยู่ รองาน':'ปิดรับงานอยู่';
  const dvJob=j=>(j.kd==='cargo'?'ขน'+j.g+' รับของที่'+j.pl+' ไปส่งที่'+j.dl:j.kd==='parcel'?'ส่ง'+j.g+' รับที่'+j.pl+' ไปส่งที่'+j.dl:j.pn+' รอที่'+j.pl+' ไปที่'+j.dl)+' ระยะทางราว '+j.m+' เมตร '+(j.kd==='cargo'||j.kd==='parcel'?'ค่าส่ง ':'ค่าโดยสาร ')+j.fare+' บาท';
  const dvSnd=f=>{try{const c=CRS9();if(dvDrv()){const A9=AUS();if(A9&&A9.play)A9.play(f,{g:.6,bus:'sfx'})}else if(c&&c.C&&typeof HOOK!=='undefined'&&HOOK.sndAt)HOOK.sndAt(f,c.C.x,c.C.y,30,.6)}catch(e){}};
- const dvDoor=()=>{dvSnd('r_lncdo_1');act('mwrcdo');setTimeout(()=>{try{if(!MW.inMw)return;dvSnd('r_lncdc_1');act('mwrcdc')}catch(e){}},1200)};
- const dvLift=()=>{fx('mwcrate');act('mwjbox')};/* คนรอบตัวได้ยินเสียงวางกล่อง (รหัสเดิมของงานส่งพัสดุ) */
- const dvWarm=()=>{try{const U=window.__AUDIO;if(U&&U.knWant)['r_lncdo_1','r_lncdc_1'].forEach(f=>U.knWant(f,1))}catch(e){}};
+ const dvDoor=()=>{const c=CRS9(),D=c&&c.drOf&&c.C?c.drOf(c.C.t,'p'):['r_lncdo_1','r_lncdc_1','mwrcdo','mwrcdc'];dvSnd(D[0]);act(D[2]);setTimeout(()=>{try{if(!MW.inMw)return;dvSnd(D[1]);act(D[3])}catch(e){}},1200)};/* รอบ 248: ประตูตามรุ่นรถ รถตู้ใช้ประตูสไลด์ */
+ const dvLift=p=>{const c=CRS9(),R=c&&c.drOf&&c.C?c.drOf(c.C.t,'r'):null,bx=()=>{try{if(!MW.inMw)return;dvSnd(Math.random()<.5?'r_mwcbxa_1':'r_mwcbxb_1');act('mwcbox')}catch(e){}};if(p===1&&R){dvSnd(R[0]);act(R[2]);setTimeout(bx,1500)}else bx();if(p===2&&R)setTimeout(()=>{try{if(!MW.inMw)return;dvSnd(R[1]);act(R[3])}catch(e){}},1300)};/* รอบ 248: วางกล่องกระดาษ p=1 เปิดประตูท้ายก่อน (ถึงจุดรับและจุดส่ง) p=2 ปิดประตูท้ายหลัง (ขนครบ ส่งเสร็จ) *//* คนรอบตัวได้ยินเสียงวางกล่อง (รหัสเดิมของงานส่งพัสดุ) */
+ const dvWarm=()=>{try{const U=window.__AUDIO;if(U&&U.knWant){const c=CRS9(),t=c&&c.C?c.C.t:-1,R=c&&c.drOf?c.drOf(t,'r'):null,P=c&&c.drOf?c.drOf(t,'p'):[];['r_lncdo_1','r_lncdc_1','r_mwcbxa_1','r_mwcbxb_1'].concat(P.slice(0,2),R?R.slice(0,2):[]).forEach(f=>U.knWant(f,1))}}catch(e){}};
  const dvClr=()=>{DV.on=0;DV.off=null;DV.acc=null;DV.miss=0;DV.out=0;DV.bd=0;DV.z=''};
  /* เหตุที่เปิดรับงานไม่ได้ตอนนี้ ('' = เปิดได้) */
  /* รอบ 246: ตรงที่ยืนอยู่รถยนต์ขับได้ไหม (ทุกย่านที่มีร้านเช่ารถ) และระยะทางของงานในย่านใหม่ */
@@ -300,12 +300,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
  const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
-   if(j.kd==='cargo'){dvLift();tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
+   if(j.kd==='cargo'){dvLift(2);tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
    dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox');tell('ผู้ส่งเปิดประตูวาง'+j.g+'ไว้ที่เบาะข้างคนขับ ปิดประตูแล้ว ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
    tell(j.pn+'เปิดประตูขึ้นนั่งเบาะหลัง ปิดประตูแล้ว บอกว่าไป'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง')};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
-   if(j.kd==='cargo')dvLift();else{dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox')}}
+   if(j.kd==='cargo')dvLift(2);else{dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox')}}
    if(!ok){tell('ถึง'+j.dl+'แล้ว แต่บันทึกเงินไม่สำเร็จ ลองใหม่เที่ยวหน้า');return}DV.n++;DV.got+=j.fare;cashFx(j.fare,.3);
    tell('ถึง'+j.dl+'แล้ว '+(j.kd==='cargo'?'ยก'+j.g+'ลงครบแล้ว ผู้รับจ่ายค่าขนส่งเป็นเงินสด ':j.kd==='parcel'?'ส่ง'+j.g+'ถึงมือผู้รับแล้ว ได้ค่าส่งเป็นเงินสด ':j.pn+'จ่ายค่าโดยสารเป็นเงินสด ')+j.fare+' บาท กล่าวขอบคุณ '+(j.kd==='pax'||j.kd==='grp'?'แล้วลงจากรถไป ':'')+cashNow()+' รองานถัดไป')};
  const dvTick=now=>{try{if(!DV.on&&!DV.off&&!DV.acc)return;if(!MW.inMw){dvClr();return}if(!dvZ()||(DV.z&&DV.z!==MW.zid)){dvOff('เจ้าออกนอกย่านที่เปิดรับงานไว้');return}/* รอบ 246: ทุกย่านที่รถยนต์ขับได้ */
@@ -318,10 +318,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(a.ph==='pick'&&now>a.by){dvLose('เจ้าไปรับช้าเกิน '+Math.round(DVPICK/60000)+' นาที ผู้จ้างยกเลิกงานแล้ว รองานถัดไป');note();return}
     if(dd>DVARR||sp>=DVSTOP){if(DV.bd){DV.bd=0;tell(a.ph==='pick'?'รถขยับออกไปก่อน ยังรับไม่เสร็จ จอดใกล้จุดรับอีกครั้ง':'รถขยับออกไปก่อน ยกของลงยังไม่เสร็จ จอดใกล้ที่หมายอีกครั้ง')}return}
     if(a.ph==='pick'){if(!DV.bd){if((j.kd==='pax'||j.kd==='grp')&&dvSeat()<j.np){dvLose('ที่นั่งว่างไม่พอ ผู้โดยสารขึ้นรถไม่ได้ ยกเลิกงานแล้ว');return}
-      DV.bd=now+(j.kd==='cargo'?DVLOAD:Math.min(15000,1500+dd*700));if(j.kd==='cargo')dvLift();
+      DV.bd=now+(j.kd==='cargo'?DVLOAD:Math.min(15000,1500+dd*700));if(j.kd==='cargo')dvLift(1);
       tell('ถึง'+j.pl+'แล้ว '+(j.kd==='cargo'?'คนงานกำลังยก'+j.g+'ขึ้นท้ายรถ ใช้เวลาราว '+DVLOAD/1000+' วินาที จอดรอ':j.kd==='parcel'?'ผู้ส่งเห็นรถแล้ว กำลังเดินมายื่น'+j.g+' จอดรอสักครู่':j.pn+'เห็นรถแล้ว กำลังเดินมาขึ้นรถ จอดรอสักครู่'));return}
      if(j.kd==='cargo'&&now<DV.bd&&now-(DV.lf||0)>4000){DV.lf=now;dvLift()}if(now>=DV.bd)dvBoard(a,now);return}
-    if(j.kd==='cargo'){if(!DV.bd){DV.bd=now+DVUNL;DV.lf=now;dvLift();tell('ถึง'+j.dl+'แล้ว คนงานกำลังยก'+j.g+'ลงจากท้ายรถ ใช้เวลาราว '+DVUNL/1000+' วินาที จอดรอ');return}
+    if(j.kd==='cargo'){if(!DV.bd){DV.bd=now+DVUNL;DV.lf=now;dvLift(1);tell('ถึง'+j.dl+'แล้ว คนงานกำลังยก'+j.g+'ลงจากท้ายรถ ใช้เวลาราว '+DVUNL/1000+' วินาที จอดรอ');return}
      if(now<DV.bd){if(now-(DV.lf||0)>4000){DV.lf=now;dvLift()}return}}
     dvDone(a,now);return}
    if(DV.off){if(now>DV.off.exp){DV.off=null;DV.miss++;DV.next=now+dvGap();if(DV.miss>=MISSMAX)dvOff('เจ้าไม่ได้กดรับ '+MISSMAX+' งานติดกัน');else tell('หมดเวลากดรับ แอปส่งงานให้คนขับคนอื่นแล้ว รองานถัดไป')}return}

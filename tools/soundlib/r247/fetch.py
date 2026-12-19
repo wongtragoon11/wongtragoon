@@ -19,10 +19,12 @@ for line in open(sys.argv[2],encoding='utf-8'):
             ti=re.search(r'<title>([^<]+)</title>',h)
             m.update(src='fs',lic=('CC0' if lic and lic.group(2)=='zero' else ('CC '+lic.group(2).upper()+' '+lic.group(3)) if lic else '?'),user=us.group(1) if us else '?',title=(ti.group(1).strip()[:80] if ti else ''),used='?')
             if au:
-                u=au.group(1).replace('-lq.','-hq.'); uo=re.sub(r'\.mp3$','.ogg',u)
+                u=au.group(1); u=u[u.rfind('https://'):].replace('-lq.','-hq.'); uo=re.sub(r'\.mp3$','.ogg',u)  # og:audio ของหน้าเสียงมีที่อยู่ซ้อนสองชั้น ใช้ตัวท้าย
                 fn=os.path.join(out,i+'.ogg')
-                try: open(fn,'wb').write(get(uo))
-                except Exception: fn=os.path.join(out,i+'.mp3'); open(fn,'wb').write(get(u))
+                if not (os.path.exists(fn) and os.path.getsize(fn)>0):  # ไม่เขียนทับไฟล์ที่ดึงมาแล้ว
+                    try: data=get(uo)
+                    except Exception: data=get(u); fn=os.path.join(out,i+'.mp3')
+                    open(fn,'wb').write(data)
         m['ok']=1
     except Exception as e: m['err']=str(e)[:120]
     meta[i]=m; print(i,m.get('src'),m.get('lic'),m.get('ok',m.get('err')),flush=True)

@@ -45,11 +45,12 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   await sl(A); await playMode(A); await key(A, 'c', 450); y = await hearA(() => pick(A, /^นำทางไปจุดรับผู้โดยสารที่/), 800);
   const nav1 = y.some(t => /ขับอัตโนมัติไป|อยู่ในระยะของ/.test(t));
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 200000); await sleep(1500); let snd = await sl(A); r = await dv();
-  T('จ1 เลือกนำทาง รถขับไปเอง จอดใกล้จุดรับ ผู้โดยสารเดินมาขึ้นรถ เสียงเปิดและปิดประตูรถดัง', nav1 && ok && r.ph === 'ride' && ALL.some(t => /เปิดประตูขึ้นนั่งเบาะหลัง/.test(t)) && snd.includes('r_lncdo_1') && snd.includes('r_lncdc_1'), { nav1, ok, r, y: y.slice(0, 2), snd: snd.filter(s => /lncd/.test(s)) });
+  const DK = await A.ev(`${CR}.drOf(${CR}.C.t,'p')`); /* รอบ 248: เสียงประตูตามรุ่นรถเช่า (รถคันนี้คือรถเก๋งเล็ก) */
+  T('จ1 เลือกนำทาง รถขับไปเอง จอดใกล้จุดรับ ผู้โดยสารเดินมาขึ้นรถ เสียงเปิดและปิดประตูรถดัง', nav1 && ok && r.ph === 'ride' && ALL.some(t => /เปิดประตูขึ้นนั่งเบาะหลัง/.test(t)) && DK[0] === 'r_mwcdeo_1' && snd.includes(DK[0]) && snd.includes(DK[1]), { nav1, ok, r, y: y.slice(0, 2), DK, snd: snd.filter(s => /lncd|mwcd|mwcs/.test(s)) });
   // ---------- ฉ นำทางไปส่ง จ่ายค่าโดยสาร ----------
   const c0 = r.cash, fare = r.fare; await playMode(A); await key(A, 'c', 450); y = await hearA(() => pick(A, /^นำทางไปส่งผู้โดยสารที่/), 800);
   ok = await hw(`!${PH}.DV.acc&&${PH}.DV.n===1`, 200000); await sleep(1500); snd = await sl(A); r = await dv();
-  T('ฉ1 ไปส่งถึงที่หมาย ผู้โดยสารจ่ายเงินสดเท่าค่าโดยสารที่แจ้ง เงินเข้า ลงจากรถ แอปรองานถัดไป', ok && r.cash === c0 + fare && r.got === fare && r.on === 1 && ALL.some(t => /จ่ายค่าโดยสารเป็นเงินสด/.test(t)) && snd.includes('r_lncdo_1'), { ok, r, c0, fare, y: y.slice(0, 2) });
+  T('ฉ1 ไปส่งถึงที่หมาย ผู้โดยสารจ่ายเงินสดเท่าค่าโดยสารที่แจ้ง เงินเข้า ลงจากรถ แอปรองานถัดไป', ok && r.cash === c0 + fare && r.got === fare && r.on === 1 && ALL.some(t => /จ่ายค่าโดยสารเป็นเงินสด/.test(t)) && snd.includes(DK[0]), { ok, r, c0, fare, y: y.slice(0, 2) });
   // ---------- ช ไม่กดรับ 3 งานติดกัน (เร่งเวลา) ----------
   await hearA(async () => { for (let i = 0; i < 3; i++) { await A.ev(`(${PH}.DV.next=0,1)`); await wait(A, `!!${PH}.DV.off`, 15000); await A.ev(`(${PH}.DV.off&&(${PH}.DV.off.exp=Date.now()-1),1)`); await sleep(1300) } }, 300);
   r = await dv();
@@ -75,7 +76,8 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   const job = (kd, g, fare) => A.ev(`(()=>{const D=${PH}.DV;D.on=1;D.off=null;D.out=0;D.bd=0;D.n=0;D.got=0;D.acc={ph:'pick',by:Date.now()+300000,j:{kd:'${kd}',k:'x',pn:'คุณแอน',np:1,g:'${g}',p:{x:S.x,y:S.y,n:'จุดรับทดสอบ'},d:{x:S.x,y:S.y,n:'ที่หมายทดสอบ'},pl:'จุดรับทดสอบ',dl:'ที่หมายทดสอบ',m:300,fare:${fare}}};return 1})()`);
   let c2 = (await dv()).cash; await sl(A); 
   ok = false; await hearA(async () => { await job('cargo', 'ลังผลไม้ 40 ลัง', 380); ok = await wait(A, `!${PH}.DV.acc&&${PH}.DV.n===1`, 60000) }, 300); snd = await sl(A); r = await dv();
-  T('ญ1 รถบรรทุก งานขนของ จอดที่จุดรับ คนงานยกของขึ้นราว 20 วินาที ถึงที่หมายยกลงราว 15 วินาที ได้ค่าขนส่งเงินสดครบ มีเสียงยกลัง', ok && r.cash === c2 + 380 && ALL.some(t => /คนงานกำลังยกลังผลไม้ 40 ลังขึ้นท้ายรถ/.test(t)) && ALL.some(t => /ยกลังผลไม้ 40 ลังลงครบแล้ว ผู้รับจ่ายค่าขนส่งเป็นเงินสด 380 บาท/.test(t)) && snd.filter(x => /mwcrate/.test(x)).length >= 3, { ok, r, c2, snd: snd.slice(0, 12) });
+  const RK = await A.ev(`${CR}.drOf(3,'r')`), PK = await A.ev(`${CR}.drOf(2,'p')`); /* รอบ 248: รถบรรทุกมีประตูท้าย รถตู้ผู้โดยสารใช้ประตูสไลด์ */
+  T('ญ1 รถบรรทุก งานขนของ จอดที่จุดรับ คนงานยกของขึ้นราว 20 วินาที ถึงที่หมายยกลงราว 15 วินาที ได้ค่าขนส่งเงินสดครบ มีเสียงยกลัง', ok && r.cash === c2 + 380 && ALL.some(t => /คนงานกำลังยกลังผลไม้ 40 ลังขึ้นท้ายรถ/.test(t)) && ALL.some(t => /ยกลังผลไม้ 40 ลังลงครบแล้ว ผู้รับจ่ายค่าขนส่งเป็นเงินสด 380 บาท/.test(t)) && snd.filter(x => /^r_mwcbx[ab]_1$/.test(x)).length >= 3 && Array.isArray(RK) && RK.join() === 'r_mwcrto_1,r_mwcrtc_1,mwrcrto,mwrcrtc' && Array.isArray(PK) && PK[0] === 'r_mwcsvo_1', { ok, r, c2, RK, PK, snd: snd.slice(0, 12) });
   c2 = r.cash; ok = false; await hearA(async () => { await job('parcel', 'ซองเอกสารด่วน', 60); ok = await wait(A, `!${PH}.DV.acc&&${PH}.DV.n===1`, 30000) }, 300); r = await dv();
   T('ญ2 รถสปอร์ต งานส่งพัสดุ ผู้ส่งวางพัสดุไว้ที่เบาะข้างคนขับ ส่งถึงมือผู้รับ ได้ค่าส่งเงินสดครบ', ok && r.cash === c2 + 60 && ALL.some(t => /วางซองเอกสารด่วนไว้ที่เบาะข้างคนขับ/.test(t)) && ALL.some(t => /ส่งซองเอกสารด่วนถึงมือผู้รับแล้ว ได้ค่าส่งเป็นเงินสด 60 บาท/.test(t)), { ok, r });
   await A.ev(`(${PH}.dvOff('ทดสอบ'),1)`);
