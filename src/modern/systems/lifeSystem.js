@@ -88,8 +88,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(f.d){const z=f.sh&&(!SIPS[id]||f.fresh)?1.7:0;if(z)A9.fx('mwshake');/* รอบ 218: เขย่าขวดก่อนดื่ม ขวดที่เปิดแล้วไม่เขย่าซ้ำ */
     if(f.cup){A9.fx('mwice');A9.fx('mwstraw',1.4);A9.fx('mwsip',2.1);A9.fx('mwsip',3.5);A9.fx('mwslurp',4.9)}/* รอบ 218: แก้วน้ำแข็งมีหลอด น้ำแข็งกระทบแก้ว เสียบหลอด ดูด 2 ครั้ง แล้วดูดก้นแก้ว */
     else if(id==='coffee'||f.can){A9.fx('mwcan');A9.fx('mwfizz',.35);const n=f.can||2;for(let i=0;i<n;i++)A9.fx(f.s,1.2+i*1.4)}else if(SIPS[id]){cap(A9,CAPO,z);if(f.co&&f.fresh)A9.fx('mwfizz',z+.45);A9.fx(f.s,z+1.1);A9.fx(f.s,z+2.5);if(f.left>0)cap(A9,CAPC,z+3.8)}else{A9.fx(f.s,z);A9.fx(f.s,z+1.6)}return 1}
-   A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let t=f.s==='mwsauce'?1.9:.8;
-   for(let i=0;i<q.n;i++){if(q.pop){A9.fx('mwpop',t);t+=1.45;continue}/* รอบ 218: ไอศกรีม กัดทีละคำ */if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(q.c[Math.floor(Math.random()*q.c.length)],t);t+=.6}t+=.2}
+   A9.fx(f.s);const q=EATQ[id];if(!q){A9.fx('mwgulp',1.5);return 1}let qc=null;try{const GD=MW.sys.goods;qc=GD&&GD.chewOf?GD.chewOf(id):null}catch(e){}if(!qc||!qc.length)qc=q.c;/* รอบ 252: เสียงเคี้ยวตามชนิดของกิน (ขนมกรุบกรอบ แครกเกอร์ ช็อกโกแลต ถั่ว ป๊อปคอร์น ลูกอม ผลไม้ ขนมปัง เนื้อ) ยังไม่พร้อมใช้เสียงเคี้ยวกลางเดิม */let t=f.s==='mwsauce'?1.9:.8;
+   for(let i=0;i<q.n;i++){if(q.pop){A9.fx('mwpop',t);t+=1.45;continue}/* รอบ 218: ไอศกรีม กัดทีละคำ */if(q.sp){A9.fx('mwspoon',t);t+=.55}else if(q.rs&&i===2){A9.fx(q.rs,t);t+=.45}for(let k=0;k<2;k++){o(qc[Math.floor(Math.random()*qc.length)],t);t+=.6}t+=.2}
    A9.fx('mwgulp',t);return q.n}catch(e){L.err++;return 0}};
  const eat=id=>{try{const ST=STM();if(!ST||!ST.has())return false;const f0=FOOD[id],q=(ST.get('bag')||{})[id]|0,o0=opN(id),f=f0?part(id,f0):f0;
    if(q<=0&&o0<=0){MW.tell('ในกระเป๋าไม่มี'+itemN(id)+'แล้ว');return false}
@@ -103,7 +103,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    let fresh=0,left=0;const ok=ST.tx(d=>{if(SIPS[id]){const op=d.op&&typeof d.op==='object'?d.op:(d.op={});if(op[id]>0){left=op[id]-1}else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];fresh=1;left=SIPS[id]-1}if(left>0)op[id]=left;else delete op[id]}
     else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id]}NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
-   L.eat++;capWant();const A9=AUS();try{if(A9)eatSnd(A9,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
+   L.eat++;capWant();const A9=AUS();try{if(A9){let B=A9;try{const GD=MW.sys.goods,d0=GD&&GD.isnd?GD.isnd(id,'d',0):0;if(d0>0){const sh=d0+.15;B={play:(n,o)=>A9.play(n,Object.assign({},o,{at:(o&&o.at>0?o.at:0)+sh})),fx:(g,dl,gn)=>A9.fx(g,(dl>0?dl:0)+sh,gn)}}}catch(e){}/* รอบ 252: หยิบของออกจากกระเป๋าก่อน (เสียงตามวัสดุ) แล้วเสียงเปิด กิน ดื่ม เดิมเลื่อนไปต่อท้าย ไม่ดังทับกัน */eatSnd(B,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
    const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
    const how=SIPS[id]?(fresh?'บิดเปิดฝาขวดใหม่'+(f0.co?' ได้ยินเสียงซ่า':'')+' ':'เปิดฝาขวดเดิม ')+'ดื่มไป 1 ใน '+SIPS[id]+' ครั้งของขวด '+(left>0?'ปิดฝาเก็บไว้ ดื่มได้อีก '+left+' ครั้ง ':'ดื่มหมดขวดแล้ว ทิ้งขวดเปล่า '):'';

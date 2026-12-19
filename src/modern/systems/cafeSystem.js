@@ -80,7 +80,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
    tell('คุณสั่ง'+nm(id)+' '+SW[sw]+' จ่ายเงินสด '+m.p+' บาท พนักงานกล่าวว่า ขอบคุณค่ะ รอสักครู่นะคะ แล้วลงมือชงให้ทีละขั้น',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
- const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
+ const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
  const priceList=()=>KAT.map((k,i)=>k+' '+MN.filter(r=>r[4]===i).map(r=>nm(r[0])+' '+r[1]+' บาท').join(' ')).join(' ')+' ทุกเมนูเลือกความหวานได้ ไม่หวาน หวานน้อย หวานปกติ หรือหวานมาก';
  const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
  function ordM(){try{if(B.on)return tell('คุณกำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);

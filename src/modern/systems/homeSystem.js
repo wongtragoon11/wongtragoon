@@ -156,10 +156,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const canFr=id=>{try{const L9=LF();return id!=='noodleh'&&!!(L9&&(L9.FOOD[id]||id==='noodle'))}catch(e){return false}};
  const frPut=id=>{const ST=ST0();if(!ST)return false;if(!canFr(id)){MW.tell('ของชิ้นนี้เก็บในตู้เย็นไม่ได้');return false}if(frTot()>=FRMAX){MW.tell('ตู้เย็นเต็มแล้ว ใส่ได้ไม่เกิน '+FRMAX+' ชิ้น');return false}{const mx=(ST.MWI&&ST.MWI[id]&&ST.MWI[id].mx)||9999,f0=ST.get('fr')||{};if((f0[id]|0)>=mx){MW.tell('ตู้เย็นใส่'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id));return false}}
   const ok=ST.tx(d=>{if(!((d.bag[id]|0)>0))return false;if(!d.fr||typeof d.fr!=='object')d.fr={};if(!d.fr[id]&&Object.keys(d.fr).length>=60)return false;d.bag[id]--;if(!d.bag[id])delete d.bag[id];d.fr[id]=(d.fr[id]|0)+1},true);
-  if(ok){fx('mwput');MW.tell('เก็บ'+nm(id)+' 1 '+un(id)+'เข้าตู้เย็น ในตู้มี '+frTot()+' ชิ้น')}else MW.tell('เก็บเข้าตู้เย็นไม่สำเร็จ ของยังอยู่ในกระเป๋า');return ok};
+  if(ok){{const GD=MW.sys.goods,dd=GD&&GD.isnd?GD.isnd(id,'d',0):0;fx('mwput',dd>0?dd:0)}/* รอบ 252: หยิบของออกจากกระเป๋า (เสียงตามวัสดุ) แล้ววางในตู้ */MW.tell('เก็บ'+nm(id)+' 1 '+un(id)+'เข้าตู้เย็น ในตู้มี '+frTot()+' ชิ้น')}else MW.tell('เก็บเข้าตู้เย็นไม่สำเร็จ ของยังอยู่ในกระเป๋า');return ok};
  const frTake=id=>{const ST=ST0();if(!ST)return false;const mx=(ST.MWI&&ST.MWI[id]&&ST.MWI[id].mx)||9999;
   const ok=ST.tx(d=>{if(!d.fr||!((d.fr[id]|0)>0))return false;if((d.bag[id]|0)>=mx)return false;if(!d.bag[id]&&Object.keys(d.bag).length>=64)return false;d.fr[id]--;if(!d.fr[id])delete d.fr[id];d.bag[id]=(d.bag[id]|0)+1},true);
-  if(ok){fx('mwpickb');MW.tell('หยิบ'+nm(id)+' 1 '+un(id)+'จากตู้เย็นใส่กระเป๋า กด V กินหรือดื่มได้')}else MW.tell('หยิบไม่สำเร็จ กระเป๋าใส่'+nm(id)+'เพิ่มไม่ได้แล้ว หรือในตู้ไม่มีแล้ว');return ok};
+  if(ok){{const GD=MW.sys.goods;if(!(GD&&GD.isnd&&GD.isnd(id,'g',0)>0))fx('mwpickb')}/* รอบ 252: หยิบจากตู้เย็นเข้ากระเป๋า เสียงตามวัสดุของชิ้นนั้น */MW.tell('หยิบ'+nm(id)+' 1 '+un(id)+'จากตู้เย็นใส่กระเป๋า กด V กินหรือดื่มได้')}else MW.tell('หยิบไม่สำเร็จ กระเป๋าใส่'+nm(id)+'เพิ่มไม่ได้แล้ว หรือในตู้ไม่มีแล้ว');return ok};
  function fridge(){try{loopOn('mwfrdg');const L9=LF(),eb=(L9?L9.edible():[]).filter(a=>canFr(a[0])),fl=frList();
    const it=fl.map(a=>({t:'หยิบ'+nm(a[0])+' ในตู้มี '+a[1]+' '+un(a[0]),a:'tk',id:a[0]})).concat(eb.map(a=>({t:'เก็บ'+nm(a[0])+' เข้าตู้เย็น ในกระเป๋ามี '+a[1]+' '+un(a[0]),a:'pt',id:a[0]})));
    if(!it.length)it.push({t:'ในตู้เย็นว่าง และในกระเป๋าไม่มีของกินที่เก็บได้',a:'i'});it.push({t:'ปิดตู้เย็น',a:'x'});

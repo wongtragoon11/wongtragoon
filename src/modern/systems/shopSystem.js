@@ -37,7 +37,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cashFx=(amt,dl)=>{try{const A9=AUS();return A9&&A9.cash?A9.cash(amt,dl):0}catch(e){return 0}};/* รอบ 220: เสียงเงินสดตามจำนวนจริง (แบงก์และเหรียญ) คืนค่าวินาทีที่เสียงใช้ */
  /* ---------- หยิบของใส่ตะกร้า ---------- */
  /* รอบ 218: เสียงและคำบอกตอนหยิบตามหมวดของตารางสินค้ากลาง (ตู้อาหารร้อน เปิดถาด ที่คีบ ปิดถาด / มุมกาแฟ น้ำแข็ง น้ำลงแก้ว หลอด / ของอบร้อน เสียงเครื่องปิ้ง) หมวดเดิมใช้เสียงเดิม */
- const pickSnd=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c],A9=AUS();if(sec&&Array.isArray(sec.ps)&&A9){sec.ps.forEach(a=>{if(a[2]&&A9.fxi)A9.fxi(a[0],a[2],a[1]);else A9.fx(a[0],a[1])});if(GD.CAT[id]&&GD.CAT[id].toast)A9.fx('mwtoast',2.7);return}}catch(e){SS.err++}fx(P.c==='cool'?'mwpickb':'mwpickp')};
+ const pickSnd=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c],A9=AUS();if(GD&&GD.isnd&&(!sec||!sec.pk)&&GD.isnd(id,'g',0)>0)return;/* รอบ 252: ของที่หยิบจากชั้นหรือตู้แช่ดังเสียงตามวัสดุของชิ้นนั้น (ตู้อาหารร้อนและมุมกาแฟยังเป็นเสียงขั้นตอนเดิม) */if(sec&&Array.isArray(sec.ps)&&A9){sec.ps.forEach(a=>{if(a[2]&&A9.fxi)A9.fxi(a[0],a[2],a[1]);else A9.fx(a[0],a[1])});if(GD.CAT[id]&&GD.CAT[id].toast)A9.fx('mwtoast',2.7);return}}catch(e){SS.err++}fx(P.c==='cool'?'mwpickb':'mwpickp')};
  const pickTxt=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c];if(sec&&Array.isArray(sec.pk))return sec.pk[0]+nm(id)+sec.pk[1]+(GD.CAT[id]&&GD.CAT[id].toast?' พนักงานอบร้อนให้':'')+' '}catch(e){}return 'หยิบ'+nm(id)};
  const pickOne=id=>{try{const P=PROD[id],ST=STM();if(!P||!ST||!ST.has())return false;if(!inStore()){MW.tell('ต้องอยู่ในร้านก่อนจึงหยิบของได้');return false}total();
    if(B.n>=MAXB){MW.tell('ตะกร้าเต็มแล้ว ใส่ได้ไม่เกิน '+MAXB+' ชิ้น ไปจ่ายเงินที่เคาน์เตอร์ก่อน');return false}

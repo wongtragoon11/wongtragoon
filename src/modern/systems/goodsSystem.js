@@ -519,6 +519,43 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(ice)o.push('mwice','mwstraw','mwslurp');if(pop)o.push('mwpop');if(bar)o.push('mwbar');if(sh)o.push('mwshake');if(sau)o.push('mwsauce');if(spr)o.push('mwspray');if(pg)o.push('mwpage');
    const p=catPt();if(ct||(p&&Math.hypot(p.x-S.x,p.y-S.y)<=45))o.push('mwmeow','mwcate','mwpurr');
    const SH9=MW.sys.shop;if(SH9&&SH9.inStore&&SH9.inStore())o.push('mwtray','mwtong','mwtoast','mwpot','mwcupf','mwice','mwstraw')}catch(e){}return o};
+ /* ---------- รอบ 252 (ผู้บงการสั่ง 20 ธ.ค. 2569 03:56 "ของเราเสียงมันซ้ำกันหลายอย่าง ไม่ว่าอันไหนเข้ากระเป๋าก็ซ้ำกันหมด ... ต้องฟังดูแล้วใส่"): เสียงประจำของแต่ละชนิด
+    ของทุกชิ้นในกระเป๋าของโลกปัจจุบันมีเสียงตามวัสดุของตัวเอง 13 แบบ: เสียงเก็บเข้ากระเป๋า (ตอนหยิบจากชั้น ซื้อที่แผง รับแก้วที่ร้านกาแฟ หยิบจากตู้เย็น) และเสียงหยิบออกมา (ตอนกด V กินหรือดื่ม และตอนเก็บเข้าตู้เย็น)
+    ของกิน 9 ชนิดมีเสียงเคี้ยวของตัวเอง (ขนมกรุบกรอบ แครกเกอร์ ช็อกโกแลต ถั่ว ป๊อปคอร์น ลูกอม ผลไม้ ขนมปัง เนื้อ) แทนเสียงเคี้ยวกลางเดิม ไฟล์ 47 ไฟล์ r_lni... ฝังในชุดเสียงหลัก (tools/tests-r209/build252)
+    จัดชนิดจากลักษณนามและชื่อของ (ของใหม่ที่เพิ่มทีหลังได้เสียงเองโดยไม่ต้องแก้ตารางนี้) ไฟล์ยังไม่ถอดรหัส ขอถอดแล้วคืน 0 ให้ระบบที่เรียกเล่นเสียงเดิมแทน จึงไม่มีจังหวะเงียบ
+    ไฟล์ของชนิดที่อยู่ในกระเป๋าและเสียงเก็บทุกชนิดตอนอยู่ใกล้ร้าน ถอดรหัสไว้ก่อนทุก 2 วินาที (isTick) */
+ const ISF={pet:['r_lnipetg_1','r_lnipetd_1'],gls:['r_lnipetg_1','r_lniglsd_1'],can:['r_lnicang_1','r_lnicand_1'],ctn:['r_lnictn_1','r_lnictn_1'],cup:['r_lnicup_1','r_lnicup_1'],box:['r_lnibox_1','r_lnibox_1'],
+  snk:['r_lnisnkg_1','r_lnisnkd_1'],sbg:['r_lnisbg_1','r_lnisbd_1'],bar:['r_lnibarg_1','r_lnibard_1'],bag:['r_lnibagg_1','r_lnibagd_1'],mnt:['r_lnimntg_1','r_lnimntd_1'],ppr:['r_lnippg_1','r_lnippd_1'],frt:['r_lnifrg_1','r_lnifrd_1']};
+ const ICH={chp:3,crk:3,cho:2,nut:3,pop:3,cnd:3,frt:3,brd:3,met:2},ISNO={phone:1,wallet:1};
+ const IS={n:0,d:0,ch:0,miss:0,err:0,want:0,T:0,last:''};
+ const isRec=id=>{try{const ST=STM(),M=ST&&ST.MWI?ST.MWI[id]:null;if(!M||ISNO[id])return null;const c=CAT[id]||null;let dr=c?!!c.dr:0;try{const L9=LF();if(!c&&L9&&L9.FOOD&&L9.FOOD[id])dr=!!L9.FOOD[id].d}catch(e){}return{n:String(M.n||''),u:String(M.u||''),sec:c?c.sec:'',dr}}catch(e){return null}};
+ const isCls=id=>{const r=isRec(id);if(!r)return '';const n=r.n,u=r.u,s=r.sec;
+  if(u==='กระป๋อง')return 'can';if(u==='แก้ว')return 'cup';if(u==='เล่ม'||u==='ฉบับ')return 'ppr';if(u==='แท่ง'||u==='อัน')return 'bar';
+  if(u==='ขวด')return /ชูกำลัง|วิตามิน|ซุปไก่|รังนก/.test(n)?'gls':'pet';if(u==='กล่อง')return r.dr?'ctn':'box';if(u==='ถ้วย'||u==='ชุด')return 'box';
+  if(u==='ซอง'){if(s==='sa'||/มันฝรั่ง|ข้าวเกรียบ|สาหร่าย|ตอร์ติ/.test(n))return 'snk';if(s==='sc'&&!/ช็อกโกแลต/.test(n))return 'mnt';return 'sbg'}
+  if(u==='ห่อ')return /ลูกอม/.test(n)?'mnt':'bag';if(u==='ถุง')return /ป๊อปคอร์น/.test(n)?'sbg':'bag';
+  if(u==='ลูก'||u==='หัว'||u==='ฝัก')return (s==='fr'||/กล้วย|แอปเปิล|มะพร้าว|ส้ม|ข้าวโพด|มัน/.test(n))&&!/ซาลาเปา/.test(n)?'frt':'bag';
+  if(u==='แพ็ก')return /ขนมแมว/.test(n)?'sbg':'box';if(u==='ชิ้น'||u==='ไม้')return 'bag';return ''};
+ const isChw=id=>{const r=isRec(id);if(!r||r.dr)return '';const n=r.n,u=r.u,s=r.sec;if(u==='กล่อง'||u==='ถ้วย'||u==='ชุด'||u==='แก้ว')return '';
+  if(/ป๊อปคอร์น/.test(n))return 'pop';if(s==='sa'||/มันฝรั่ง|ข้าวเกรียบ|สาหร่าย|ตอร์ติ|ข้าวพอง|ขนมวง/.test(n))return 'chp';
+  if(/แครกเกอร์|บิสกิต|คุกกี้|เวเฟอร์|เพรทเซล|ขนมปังกรอบ|ขนมปังกระเทียม/.test(n))return 'crk';if(/ช็อกโกแลต|กราโนล่า|ซีเรียล|โปรตีนบาร์/.test(n))return 'cho';
+  if((s==='sb'||s===''||s==='sa')&&/ถั่ว|อัลมอนด์|พิสตาชิ|เม็ดมะม่วง|เมล็ด/.test(n))return 'nut';if(s==='sc'||/ลูกอม|หมากฝรั่ง|ทอฟฟี่|อมยิ้ม|มาร์ชเมล/.test(n))return 'cnd';
+  if(s==='fr'||/กล้วย|อบแห้ง|ลูกเกด|มะขาม/.test(n))return 'frt';if(s==='bk'||/ขนมปัง|ครัวซอง|เค้ก|โดนัท|วาฟเฟิล|พาย|ซาลาเปา|แซนด์วิช|เบอร์เกอร์|ข้าวปั้น/.test(n))return 'brd';
+  if(/ไส้กรอก|ไก่|หมู|เนื้อ|ปลาเส้น|ปลาหมึก|นักเก็ต|ลูกชิ้น/.test(n))return 'met';return ''};
+ const isFiles=k=>{const o=[];ISF[k].forEach(f=>{if(!o.includes(f))o.push(f)});return o},chFiles=k=>{const o=[];for(let i=1;i<=(ICH[k]|0);i++)o.push('r_lnich'+k+'_'+i);return o};
+ const isAll=()=>{const o=[];Object.keys(ISF).forEach(k=>isFiles(k).forEach(f=>{if(!o.includes(f))o.push(f)}));Object.keys(ICH).forEach(k=>chFiles(k).forEach(f=>o.push(f)));return o};
+ const isRdy=f=>{try{const U=window.__AUDIO;if(!U||!U.KN||!U.KN.url[f])return false;if(U.KN.buf[f])return true;if(U.knWant)U.knWant(f,1);IS.want++;return false}catch(e){return false}};
+ /* เล่นเสียงเก็บ (k='g') หรือหยิบออกมา (k='d') ของชิ้นนั้น คืนความยาวที่เล่น (วินาที) หรือ 0 ถ้าไม่มีเสียงประจำหรือยังไม่พร้อม ให้ผู้เรียกเล่นเสียงเดิม */
+ const isnd=(id,k,dl)=>{try{if(!MW.inMw)return 0;const c=isCls(id);if(!c){IS.miss++;return 0}const f=ISF[c][k==='d'?1:0];if(!isRdy(f)){IS.miss++;return 0}const A9=AUS(),U=window.__AUDIO;if(!A9||typeof A9.play!=='function')return 0;
+   const o={g:.7,bus:'sfx',att:.005,rel:.08};if(dl>0)o.at=dl;if(!A9.play(f,o))return 0;if(k==='d')IS.d++;else IS.n++;IS.last=f;const d=+(U&&U.KN&&U.KN.dur[f])||0;return d>0&&d<5?d:.8}catch(e){IS.err++;MW.er('goods','เสียงประจำของ',e);return 0}};
+ /* เสียงเคี้ยวของชนิดนั้น (รายการไฟล์ที่ถอดรหัสแล้วครบ) หรือ null ให้ระบบชีวิตประจำวันใช้เสียงเคี้ยวกลางเดิม */
+ const chewOf=id=>{try{const k=isChw(id);if(!k)return null;const L=chFiles(k);if(!L.every(isRdy))return null;IS.ch++;return L}catch(e){IS.err++;return null}};
+ const isNeed=()=>{const o=[];try{const ST=STM();if(!MW.inMw||!ST||!ST.has())return o;const b=ST.get('bag')||{};Object.keys(b).forEach(id=>{if(!(b[id]>0))return;const c=isCls(id),h=isChw(id);if(c)isFiles(c).forEach(f=>{if(!o.includes(f))o.push(f)});if(h)chFiles(h).forEach(f=>{if(!o.includes(f))o.push(f)})});
+   const A9=AUS(),C=A9&&A9.ctx9?A9.ctx9():[];if(C.some(x=>x==='store'||x==='mk'||x==='cf'||x==='condo'))Object.keys(ISF).forEach(k=>{const f=ISF[k][0];if(!o.includes(f))o.push(f)})}catch(e){IS.err++}return o};
+ const isTick=now=>{try{if(now-IS.T<2000)return;IS.T=now;const U=window.__AUDIO;if(!U||!U.KN||!U.knWant)return;const L=isNeed(),nd=L.filter(f=>U.KN.url[f]&&!U.KN.buf[f]);if(nd.length){U.knWant(nd,0);IS.want++}if(U.KN.use)L.forEach(f=>{if(U.KN.buf[f])U.KN.use[f]=now})}catch(e){IS.err++}};
+ /* ตัวตรวจ: ทุกไฟล์มีในชุดเสียงหลักพร้อมที่มารอบ 252 / ของกินและเครื่องดื่มทุกชิ้นในรายการของในกระเป๋าได้เสียงประจำ */
+ const isBad=()=>{const w=[];try{const U=window.__AUDIO;if(U&&U.KN)isAll().forEach(f=>{if(!U.KN.url[f])w.push('ไม่มีไฟล์ '+f);else if(!/รอบ 252$/.test(String((U.KNBY||{})[f]||'')))w.push('ไม่มีที่มา '+f)});
+   const ST=STM();if(ST&&ST.MWI)Object.keys(ST.MWI).forEach(id=>{if(ISNO[id]||!isRec(id))return;const L9=LF(),fd=L9&&L9.FOOD&&L9.FOOD[id];if((CAT[id]||fd)&&!isCls(id))w.push('ไม่มีเสียงประจำ '+id)})}catch(e){w.push('ตัวตรวจพัง '+e.message)}return w};
  /* ---------- ข้อความทั้งหมด ข้อทดสอบตัวเอง และการลงทะเบียน ---------- */
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
  const ALLT=()=>[PSRC18,'แมวจรในสวน','ลูบหัวแมว'].concat(Object.keys(SEC).map(k=>SEC[k].n),Object.values(ATN),Object.values(ATDO),ORD.map(k=>CAT[k].n),ORD.filter(k=>CAT[k].sn).map(k=>CAT[k].sn),MAG.magh,MAG.magt,TIPS,[newsTxt()]);
@@ -556,7 +593,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvAdd=(id,n)=>{try{if(!dvOk()){DV.deny++;return 0}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return 0}
    const M=ST.MWI[id];n=Math.floor(+n||0);if(!M||!dvCan(id)||!(n>=1)){dvSay('เสกไม่สำเร็จ ไม่มีของชิ้นนี้');return 0}let got=0,why='';const cap=dvCap(M);
    const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋ามีของครบ '+ST.BN+' ชนิดแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}d.bag[id]=cur+got},true);
-   if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw)fx('mwpickp');
+   if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw&&!(isnd(id,'g',0)>0))fx('mwpickp');
    dvSay('เสก'+M.n+' '+got+' '+M.u+' ใส่กระเป๋าของร่างในโลกปัจจุบันแล้ว ตอนนี้มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap+' '+M.u:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
  const dvCash=n=>{try{if(!dvOk()){DV.deny++;return false}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return false}n=Math.floor(+n||0);if(!(n>=1&&n<=1e9)){dvSay('เสกเงินไม่สำเร็จ จำนวนเงินไม่ถูกต้อง');return false}
    const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+n)},true);if(!ok){dvSay('เสกเงินไม่สำเร็จ บันทึกไม่ได้ ลองใหม่อีกครั้ง');return false}DV.cash++;if(MW.inMw)fx('mwbag');
@@ -572,11 +609,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    [{t:'เสกของโลกปัจจุบัน ใส่กระเป๋าของร่างในโลกปัจจุบัน ทุกอย่างที่ร้านสะดวกซื้อขาย เลือกหมวด เลือกของ เลือกจำนวน',a:DVA[0],f:()=>dvMenu()},{t:'เสกเงินสดของโลกปัจจุบัน ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบัน เลือกจำนวนบาท',a:DVA[1],f:()=>dvCashM()}].forEach(e=>{
     {const L=GMREG.filter(x=>x&&x.a===e.a);if(L.length===1&&typeof L[0].f==='function')return}for(let i=GMREG.length-1;i>=0;i--)if(GMREG[i]&&GMREG[i].a===e.a)GMREG.splice(i,1);GMREG.push(e);f++})}catch(e){G.err++}return f};
  const dvRegOk=()=>{try{return typeof GMREG!=='undefined'&&Array.isArray(GMREG)&&DVA.every(a=>{const L=GMREG.filter(x=>x&&x.a===a);return L.length===1&&typeof L[0].f==='function'})}catch(e){return false}};
- MW.reg('goods',{DV,DVQ,DVC,DVA,dvOk,dvIds,dvCan,dvAdd,dvCash,dvMenu,dvCashM,dvReg,dvRegOk,CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsTxt,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,
+ MW.reg('goods',{DV,DVQ,DVC,DVA,dvOk,dvIds,dvCan,dvAdd,dvCash,dvMenu,dvCashM,dvReg,dvRegOk,CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsTxt,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,isnd,chewOf,isCls,isChw,isNeed,isBad,isAll,IS,ISF,ICH,
   init:()=>{put();dvReg()},
-  tick:now=>{if(!MW.inMw)return;catTick(now)},
+  tick:now=>{if(!MW.inMw)return;catTick(now);isTick(now)},
   leave:()=>{G.cd={}},
-  dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน สินค้า: '+w));const m=merged();if(m.length)is.push('โลกปัจจุบัน สินค้า: ตารางของระบบอื่นรับสินค้าไม่ครบ '+m.length+' รายการ เช่น '+m.slice(0,3).join(' / '))}catch(e){is.push('โลกปัจจุบัน สินค้า: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
+  dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน สินค้า: '+w));isBad().forEach(w=>is.push('โลกปัจจุบัน เสียงประจำของ: '+w));const m=merged();if(m.length)is.push('โลกปัจจุบัน สินค้า: ตารางของระบบอื่นรับสินค้าไม่ครบ '+m.length+' รายการ เช่น '+m.slice(0,3).join(' / '))}catch(e){is.push('โลกปัจจุบัน สินค้า: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'goods'},o||{}));
  R('gd_self','ข้อทดสอบตัวเองของตารางสินค้ากลาง (รหัส ราคา หมวด ผลต่อร่างกาย ของใช้ ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('gd_merge','สินค้าทุกอย่างในตารางกลางอยู่ในรายการของในกระเป๋า ตารางราคาของร้าน และตารางของกิน ครบและตรงกัน',()=>merged().length===0,null,{s:1});
@@ -584,4 +621,5 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('gd_us','ของใช้ที่เปิดใช้แล้ว จำนวนครั้งที่เหลืออยู่ในช่วงของชิ้นนั้น และยังมีของอยู่ในกระเป๋า',opOk,()=>{opFix()},{g:3000});
  R('gd_dev','รายการเสกของและเสกเงินสดของโลกปัจจุบันอยู่ในเมนู F8 ครบ 2 รายการ ไม่ซ้ำ และบัญชีทั่วไปเรียกใช้ไม่ได้',()=>dvRegOk()&&(dvOk()||(DV.n===0&&DV.cash===0)),()=>{dvReg()},{g:3000});
  R('gd_err','ระบบสินค้าและของใช้ไม่ผิดพลาด',()=>G.err===0,null);
+ R('gd_isnd','รอบ 252: เสียงประจำของแต่ละชนิด (เก็บ หยิบ เคี้ยว) ทุกไฟล์มีในชุดเสียงหลัก ของกินและเครื่องดื่มทุกชิ้นได้เสียงประจำ และตัวเล่นไม่ผิดพลาด',()=>IS.err===0&&isBad().length===0,null,{g:5000});
 })()}catch(e){console.error('R218 goods',e);try{bugLog('รอบ 218','ตารางสินค้าโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('goods','ตั้งไฟล์',e)}catch(x){}}
