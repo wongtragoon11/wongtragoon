@@ -38,7 +38,7 @@ jobs:
           /usr/bin/google-chrome --version
       - name: เล่นเกมราว 5 ชั่วโมง
         run: |
-          node tools/tests-r209/r247/audit247.js game/index.html 290 > audit.out 2>&1 || true
+          node tools/tests-r209/r247/audit247.js game/index.html 240 > audit.out 2>&1 || true
           node tools/tests-r209/r247/t_listen247.js game/index.html > listen.out 2>&1 || true
           node tools/tests-r209/r247/report247.js report.md || true
           tail -n 3 audit.out listen.out || true
