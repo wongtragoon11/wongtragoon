@@ -20,6 +20,9 @@ const BOTS = require('../../bots/bots.js');
   while (Date.now() - t0 < SEC * 1000) { await sleep(5000); await grab() }
   const near = await A.ev("(()=>{try{const L=HOOK.liveAll?HOOK.liveAll():[];return L.length}catch(e){return -2}})()");
   const cars = await A.ev("(()=>{try{const C=window.__MW.sys.car;return typeof C.carsList==='function'?(C.carsList()||[]).length:-3}catch(e){return -2}})()");
+  const who = await A.ev("(()=>{const L=HOOK.liveAll?HOOK.liveAll():[];const v=L.find(x=>x&&!x.npc&&x.id);if(!v)return null;HOOK.tg9.info(v);return v.n})()"); await sleep(3000); const card = await A.st(); await A.ev("(mode='play',mn=null,1)");
+  const cl = (card.items || []).join(' | '); console.log('ข้อมูลผู้ฝึกตน', who, cl.slice(0, 400));
+  T('ก5 กดดูข้อมูลผู้เล่นจำลองเห็นขั้นพลัง เลือด อุปกรณ์ ไม่ขึ้นว่าเกมรุ่นเก่า', !!who && /ขั้นพลัง/.test(cl) && /เลือด/.test(cl) && !/รุ่นเก่า/.test(cl) && (card.items || []).length >= 6, { who, cl: cl.slice(0, 600) });
   halt = true; const R = await P; const c = await chk(A), r = await rules(A);
   const names = BOTS.ROSTER.map(x => x[0]); const inSay = says.filter(t => names.some(n => t.includes(n)));
   console.log('ออนไลน์ที่ผู้เล่นจริงเห็น', onl, 'คนรอบตัว', near, 'รถที่เห็น', cars, 'เขียน', R.ST.patch, 'ผิด', R.ST.patchErr);
