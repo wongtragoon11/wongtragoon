@@ -7,17 +7,18 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'map.json'), 'utf8'));
 const unrle = (s, n) => { const a = new Uint8Array(n); let i = 0, v = 0; for (const r of s.split(',')) { const k = parseInt(r, 36) || 0; if (v) a.fill(1, i, Math.min(n, i + k)); i += k; v ^= 1 } return a };
 const GR = {};
-for (const k of Object.keys(MAP.g)) { const m = MAP.g[k], n = m.W * m.H; GR[k] = Object.assign({}, m, { k, walk: unrle(m.walk, n), road: m.road ? unrle(m.road, n) : null, prev: new Int32Array(n), dist: new Int32Array(n), q: new Int32Array(n) }) }
+for (const k of Object.keys(MAP.g)) { const m = MAP.g[k], n = m.W * m.H; GR[k] = Object.assign({}, m, { k, walk: unrle(m.walk, n), road: m.road ? unrle(m.road, n) : null, prev: null, dist: null, q: null }) }
+const buf = g => { if (!g.prev) { const n = g.W * g.H; g.prev = new Int32Array(n); g.dist = new Int32Array(n); g.q = new Int32Array(n) } return g };
 // รายชื่อ 30 คน: ชื่อ เพศ โลก หน้าที่ ขั้นพลัง
+// รายชื่อ 30 คน: ชื่อ เพศ แผนที่ (@c เดินทางทั่วโลกเซียน @m ทุกย่านโลกปัจจุบัน @b อาคารสาธารณะในโลกเซียน) หน้าที่ ขั้นพลัง
 const ROSTER = [
-  ['ต้นกล้า', 'm', 'mw1', 'walk', 3], ['ปลายฟ้า', 'f', 'mw1', 'walk', 5], ['นนท์ชัย', 'm', 'mw1', 'walk', 2], ['มายด์', 'f', 'mw1', 'walk', 6],
-  ['ภูผา', 'm', 'mw1', 'walk', 4], ['จันทร์เจ้า', 'f', 'mw1', 'walk', 7], ['เต้ย', 'm', 'mw1', 'walk', 1], ['น้ำหวาน', 'f', 'mw1', 'walk', 3],
-  ['แบงค์', 'm', 'mw1', 'jog', 8], ['ออมจัง', 'f', 'mw1', 'jog', 5], ['ข้าวหอม', 'f', 'mw1', 'visit', 4], ['ธนากร', 'm', 'mw1', 'visit', 6],
-  ['ใบเตย', 'f', 'mw1', 'visit', 2], ['กันต์', 'm', 'mw1', 'visit', 9], ['ชัยวัฒน์', 'm', 'mw1', 'drive', 7], ['วิภาวดี', 'f', 'mw1', 'drive', 5],
-  ['ก้องภพ', 'm', 'mw1', 'listen', 3], ['พิมพ์ใจ', 'f', 'mw1', 'listen', 4],
-  ['หลินเฟิง', 'm', 'v', 'walk', 6], ['มู่ชิงซวง', 'f', 'v', 'walk', 9], ['ฉินเยว่หยาง', 'm', 'v', 'walk', 4], ['ลั่วเสวี่ยอิง', 'f', 'v', 'walk', 11],
-  ['จางเทียนหยวน', 'm', 'v', 'walk', 7], ['ไป๋ซือเหยียน', 'f', 'v', 'fly', 16], ['เหลยอวิ๋นเทียน', 'm', 'v', 'fly', 18], ['ซ่งหลิงเอ๋อ', 'f', 'v', 'fly', 15],
-  ['เฉินซวงหลง', 'm', 'v', 'sit', 12], ['ฟางซินอวี่', 'f', 'v', 'sit', 10], ['หลิวอวี้ซิน', 'f', 'v', 'visit', 8], ['กู้ชางไห่', 'm', 'v', 'visit', 6]];
+  ['ต้นกล้า', 'm', 'mw1', 'walk', 3], ['ปลายฟ้า', 'f', 'mw1', 'walk', 5], ['นนท์ชัย', 'm', 'mw1', 'walk', 2], ['แบงค์', 'm', 'mw1', 'jog', 8], ['ออมจัง', 'f', 'mw1', 'jog', 5],
+  ['ข้าวหอม', 'f', 'mw1', 'visit', 4], ['ธนากร', 'm', 'mw1', 'visit', 6], ['ชัยวัฒน์', 'm', 'mw1', 'drive', 7], ['วิภาวดี', 'f', 'mw1', 'drive', 5], ['ก้องภพ', 'm', 'mw1', 'listen', 3],
+  ['พิมพ์ใจ', 'f', 'mw1', 'listen', 4], ['มายด์', 'f', 'mw2', 'walk', 6], ['ภูผา', 'm', 'mw3', 'walk', 4], ['จันทร์เจ้า', 'f', 'mw4', 'walk', 7], ['เต้ย', 'm', '@m', 'walk', 1],
+  ['น้ำหวาน', 'f', '@m', 'walk', 3], ['หลินเฟิง', 'm', 'v', 'walk', 6], ['ไป๋ซือเหยียน', 'f', 'v', 'fly', 16], ['เฉินซวงหลง', 'm', 'v', 'sit', 12], ['หลิวอวี้ซิน', 'f', 'v', 'visit', 8],
+  ['มู่ชิงซวง', 'f', 'c', 'walk', 9], ['เหลยอวิ๋นเทียน', 'm', 'c', 'fly', 18], ['ฟางซินอวี่', 'f', 'c', 'sit', 10], ['ฉินเยว่หยาง', 'm', '@c', 'walk', 4], ['ลั่วเสวี่ยอิง', 'f', '@c', 'walk', 11],
+  ['จางเทียนหยวน', 'm', '@c', 'walk', 7], ['ซ่งหลิงเอ๋อ', 'f', '@c', 'fly', 15], ['กู้ชางไห่', 'm', '@c', 'visit', 6], ['ใบเตย', 'f', '@b', 'walk', 2], ['กันต์', 'm', '@b', 'walk', 9]];
+const ZK = Object.keys(GR), POOL = { '@m': ZK.filter(k => /^mw[1-4]$/.test(k)), '@b': ZK.filter(k => /^(bd_|nlb_|nlh_|k\d|ps_in|zrj_)/.test(k)), '@c': ZK.filter(k => !/^(mw|bd_|nlb_|nlh_|k\d|ps_in|zrj_)/.test(k) && GR[k].W * GR[k].H >= 20000) };
 const idOf = i => crypto.createHash('sha256').update('ipo-r247-bot-' + i).digest('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 28);
 const IDS = new Set(ROSTER.map((r, i) => idOf(i)));
 const cellOf = (x, y) => Math.floor(x / 40) + '_' + Math.floor(y / 40);
@@ -29,7 +30,7 @@ const okAt = (g, x, y, road) => { const i = idx(g, x, y); return i >= 0 && (road
 const xy = (g, c) => { const l = c % g.W; return [g.x0 + l, g.y0 + (c - l) / g.W] };
 // ค้นกว้างบนตาราง (ถนนหรือทางเดิน) จากช่องเริ่ม stop คืนค่าจริงเมื่อเจอช่องที่ต้องการ
 function bfs(g, sx, sy, road, stop, lim) {
-  const s = idx(g, sx, sy), M = road ? g.road : g.walk; if (s < 0 || !M[s]) return null;
+  const s = idx(g, sx, sy), M = road ? g.road : g.walk; if (s < 0 || !M || !M[s]) return null; buf(g);
   const { prev, dist, q } = g; dist.fill(-1); let h = 0, tl = 0; q[tl++] = s; dist[s] = 0; prev[s] = -1; lim = lim || 1e9;
   while (h < tl) { const c = q[h++]; if (stop && stop(c, dist[c])) return { end: c, n: tl }; if (dist[c] >= lim) continue; const cx = c % g.W, cy = (c - cx) / g.W;
     for (const [dx, dy] of D4) { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= g.W || ny >= g.H) continue; const n = ny * g.W + nx; if (dist[n] >= 0 || !M[n]) continue; dist[n] = dist[c] + 1; prev[n] = c; q[tl++] = n } }
@@ -49,7 +50,7 @@ function run(o) {
   try { fs.mkdirSync(out, { recursive: true }) } catch (e) {}
   const LOG = path.join(out, 'bots-log.jsonl'); try { fs.writeFileSync(LOG, '') } catch (e) {}
   const ST = { patch: 0, patchErr: 0, scan: 0, scanErr: 0, real: 0, realMax: 0, anom: {}, lastErr: '', noPath: 0 };
-  const B = ROSTER.slice(0, N).map((r, i) => ({ i, id: idOf(i), n: r[0], sx: r[1], g: GR[r[2]], role: r[3], lv: r[4], x: 0, y: 0, st: r[3] === 'fly' ? 'F' : 'G', q: [], seq: R(1, 9000), qt: 0, path: null, pi: 0, nx: 0, mode: 'start', until: 0, cell: '', wT: 0, dirty: true, k: { step: 0, visit: 0, drive: 0, nopath: 0, tp: 0 }, last: '' }));
+  const B = ROSTER.slice(0, N).map((r, i) => ({ i, id: idOf(i), n: r[0], sx: r[1], pool: POOL[r[2]] || null, g: GR[POOL[r[2]] ? pick(POOL[r[2]]) : r[2]], moveT: Date.now() + R(5, 15) * 60000, role: r[3], lv: r[4], x: 0, y: 0, st: r[3] === 'fly' ? 'F' : 'G', q: [], seq: R(1, 9000), qt: 0, path: null, pi: 0, nx: 0, mode: 'start', until: 0, cell: '', wT: 0, dirty: true, k: { step: 0, visit: 0, drive: 0, nopath: 0, tp: 0 }, last: '' }));
   const lg = (b, e, x) => { const ln = JSON.stringify({ t: new Date(srv()).toISOString(), who: b ? b.n : 'ระบบ', id: b ? b.i : -1, x: b ? b.x : undefined, y: b ? b.y : undefined, z: b ? b.g.z : undefined, e, x2: x }); try { fs.appendFileSync(LOG, ln + '\n') } catch (er) {} if (o.echo) console.log(ln) };
   const act = (b, c) => { b.q.push(c); while (b.q.length > 6 || b.q.join('.').length > 40) b.q.shift(); b.seq = (b.seq + 1) % ACT_M; b.qt = srv(); b.dirty = true };
   const aStr = b => b.st + b.q.join('.') + ':' + b.seq.toString(36);
@@ -71,7 +72,7 @@ function run(o) {
       if (now - v.t < 30000) { (by[u] = by[u] || []).push(c); L.push({ u, n: String(v.n || ''), x: Math.round(v.x), y: Math.round(v.y), z: String(v.z || ''), t: v.t }) } } }
     for (const u of Object.keys(by)) { if (by[u].length > 1) { seenDup[u] = (seenDup[u] | 0) + 1; if (seenDup[u] >= 2) anom('dup', u, 'ผู้เล่นคนเดียวอยู่ ' + by[u].length + ' ช่องพร้อมกัน ' + by[u].join(' ')) } else delete seenDup[u] }
     REAL = L; ST.real = L.length; ST.realMax = Math.max(ST.realMax, L.length) } catch (e) { ST.scanErr++; ST.lastErr = String(e && e.message || e).slice(0, 120) } finally { scanBusy = false } };
-  const gridOf = p => { const g = GR[p.z === 'v' ? 'v' : p.z === 'mw1' ? 'mw1' : '']; if (!g) return null; return snap(g, p.x, p.y) ? g : null };
+  const gridOf = p => { const g = GR[p.z]; if (!g) return null; return snap(g, p.x, p.y) ? g : null };
   const busyOn = {};
   // ---------- ผู้มาเยือน: เดินเข้าไปหาผู้เล่นจริง ยืนใกล้ แล้วเดินจากไป ----------
   const visit = b => { const now = Date.now();
@@ -94,7 +95,7 @@ function run(o) {
     if (b.mode === 'vcool' || b.mode === 'vwander') { if (now > b.until) b.mode = 'vpick'; else if (!b.path && Math.random() < .03) go(b, far(b.g, b.x, b.y, 8, 30), 600) } };
   const leave = b => { if (b.tg && busyOn[b.tg]) busyOn[b.tg]--; b.tg = null; b.mode = 'vleave'; const p = far(b.g, b.x, b.y, 55, 80); if (!p) { b.k.nopath++; lg(b, 'หาทางเดินออกไปไกลไม่ได้ อาจติดอยู่ในพื้นที่แคบ'); b.mode = 'vcool'; b.until = Date.now() + 30000; return } go(b, p, 520) };
   // ---------- คนเดินเล่น นักวิ่ง ผู้เหาะ ผู้นั่งสมาธิ ----------
-  const wander = b => { const now = Date.now(); if (b.path || now < b.until) return;
+  const wander = b => { const now = Date.now(); if (b.pool && now > b.moveT && !b.path) { const k = pick(b.pool.filter(z => z !== b.g.k)) || b.g.k, g = GR[k], s = snap(g, ...g.spawn); if (s) { const p = far(g, s[0], s[1], 5, 40), q = p ? p[p.length - 1] : s; b.g = g; place(b, q[0], q[1]); lg(b, 'เดินทางไป ' + (g.n || k)) } b.moveT = now + (b.pool === POOL['@b'] ? R(3, 8) : R(6, 15)) * 60000; b.until = 0 } if (b.path || now < b.until) return;
     if (b.role === 'sit') { if (b.st === 'M') { b.st = 'G'; b.dirty = true; lg(b, 'ลุกจากสมาธิ เดินยืดเส้นยืดสาย'); go(b, far(b.g, b.x, b.y, 10, 40), 650); b.until = 0; return } if (Math.random() < .5) { b.st = 'M'; b.dirty = true; b.until = now + R(120000, 300000); lg(b, 'นั่งสมาธิดูดซับลมปราณ'); return } }
     if (b.role === 'fly') { if (b.st === 'F' && Math.random() < .25) { b.st = 'G'; b.dirty = true; b.until = now + R(20000, 45000); lg(b, 'ร่อนลงพักบนพื้น'); return } if (b.st === 'G') { b.st = 'F'; b.dirty = true; lg(b, 'เหาะขึ้นฟ้า') } }
     const [a, c, ms] = b.role === 'jog' ? [60, 160, 300] : b.role === 'fly' ? [40, 120, 300] : [15, 90, R(500, 700)];
