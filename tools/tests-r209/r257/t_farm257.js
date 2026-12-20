@@ -23,14 +23,14 @@ const FM = 'window.__MW.sys.farm', DS = 'window.__MW.sys.dist', IS = 'window.__M
   // ---------- ก ผัง ตัวตรวจ ของในกระเป๋า ช่องเซฟ ----------
   await tpa(F.SIGN[0], F.SIGN[1] - 2); await sleep(500);
   await A.ev(`(window.__MW.sys.state.ST.tx(d=>{d.bag=window.__MW.sys.state.ST.BAG0();d.cash=2000;d.hun=800;d.thi=800;d.ene=900},true),1)`);
-  let r = await A.ev(`(()=>{const D=${DS},P=D.PTL.filter(w=>w.npc==='mwfpl');return {fm:${FM}.selfT(),is:${IS}.selfT(),ds:D.selfT(),n:P.length,walk:P.every(w=>D.walkAt(w.x,w.y)),one:['mwftp','mwfsg','mwfag','mwfby'].map(n=>D.PTL.filter(w=>w.npc===n).length)}})()`);
+  let r = await A.ev(`(()=>{const D=${DS},P=D.PTL.filter(w=>w.npc==='mwfpl'&&w.z==='mw4');return {fm:${FM}.selfT(),is:${IS}.selfT(),ds:D.selfT(),n:P.length,walk:P.every(w=>D.walkAt(w.x,w.y)),one:['mwftp','mwfsg','mwfag','mwfby'].map(n=>D.PTL.filter(w=>w.npc===n&&w.z==='mw4').length)}})()`);/* รอบ 259: สวนผักมีทุกย่านแล้ว ข้อนี้นับเฉพาะจุดบนเกาะเมือง (สวนอื่นตรวจใน r259/t_farm259.js) */
   T('ก1 ผังสวนผักลงได้ ข้อทดสอบตัวเองของสวนผัก เกาะเมือง และตัวสร้างเมืองผ่าน แปลงผัก 10 แปลงอยู่บนช่องที่เดินได้ ก๊อกน้ำ ป้าย และแผงมีอย่างละจุด', F.ok === 1 && !F.bad && r.fm.length === 0 && r.is.length === 0 && r.ds.length === 0 && r.n === 10 && r.walk && r.one.every(n => n === 1), { F, r });
   r = await A.ev(`(()=>{const ST=window.__MW.sys.state.ST,M=${FM}.MINE,O=${FM}.ITEMS();return {n:M.length,reg:M.every(k=>ST.MWI[k]&&ST.MWI[k].n===O[k].n),sch:['fcn','fod','fom','fhv','fkg','fen','fp9','ft9','fw9'].every(k=>!!ST.SCH[k]),zero:[0,1,2,3,4,5,6,7,8,9].every(k=>ST.get('fp'+k)===0&&ST.get('ft'+k)===0&&ST.get('fw'+k)===0)&&ST.get('fcn')===0}})()`);
   T('ก2 ของของสวนผัก 21 ชนิดลงทะเบียนในกระเป๋า ช่องเซฟใหม่อยู่ในทะเบียนสถานะ ผู้เล่นใหม่ทุกแปลงว่าง บัวยังไม่มีน้ำ', r.n === 21 && r.reg && r.sch && r.zero, r);
   r = await A.ev(`(()=>{const z=${DS}.ZM.mw4,f=${DS}.ISLE.FARM,at=(l,t)=>{S.x=z.X0+l;S.y=z.Y0+t;return ${FM}.sndNeed()};const x0=S.x,y0=S.y,a=at(f.P[0][0],f.P[0][1]),b=at(f.BY[0],f.BY[1]),c=at(f.SIGN[0],f.SIGN[1]-60);S.x=x0;S.y=y0;return {a,b,c}})()`);
   T('ก4 ยืนในสวนผักระบบเสียงถอดรหัสเสียงรดน้ำ ก๊อก ปุ๋ย ตัดผัก ไว้ก่อน ยืนที่แผงในตลาดถอดเสียงเงินและถุง เดินห่างไม่ขอเสียงเหล่านี้', ['mwwater','mwtapf','mwsack','mwbag','mwmkcut'].every(g => r.a.includes(g)) && ['mwbill','mwcoin','mwbag'].every(g => r.b.includes(g)) && r.c.length === 0, r);
   let y = await enter(F.SIGN); let s = await st();
-  T('ก3 กด Enter ที่ป้ายสวนผัก ได้เมนูป้ายที่บอกวิธีปลูกและผักทุกชนิด', s.mw === 'fgsg' && s.items.some(t => /^สวนผักชุมชนให้เช่า ทุกคนได้แปลงผักของตัวเอง 10 แปลง/.test(t)) && s.items.some(t => /^ผักที่ปลูกได้ ผักบุ้งจีน 25 วัน/.test(t)), { s: s.items.slice(0, 3), y });
+  T('ก3 กด Enter ที่ป้ายสวนผัก ได้เมนูป้ายที่บอกวิธีปลูกและผักทุกชนิด', s.mw === 'fgsg' && s.items.some(t => /^สวนผักชุมชนมี 4 แห่ง ทุกคนได้แปลงผักของตัวเองแห่งละ 10 แปลง/.test(t)) && s.items.some(t => /^สวนผักชุมชนเกาะเมือง อยู่ฝั่งใต้ของถนนโรจนะ/.test(t)) && s.items.some(t => /^ผักที่ปลูกได้ ผักบุ้งจีน 25 วัน/.test(t)), { s: s.items.slice(0, 3), y });
   // ---------- ข แผงเมล็ดพันธุ์ ----------
   await playMode(A); await setGT(420); y = await enter(F.AG); s = await st();
   T('ข1 7 โมงเช้า กด Enter ที่แผงเมล็ดพันธุ์ เปิดเมนู แม่ค้าถามว่ารับอะไรดี', s.mw === 'fgag' && y.some(t => /^แผงเมล็ดพันธุ์ ปุ๋ย และบัวรดน้ำ แม่ค้าถามว่า รับอะไรดีค่ะ/.test(t)), { y, it: s.items.slice(0, 3) });
@@ -71,7 +71,7 @@ const FM = 'window.__MW.sys.farm', DS = 'window.__MW.sys.dist', IS = 'window.__M
   y = await enter(F.P[2]); y = y.concat(await pk(/^ถอนผักบุ้งจีนทิ้งเพื่อปลูกใหม่/)); const s3 = await st(); y = y.concat(await pk(/^ยืนยัน ถอนทิ้ง/)); s = await st();
   T('ค11 ถอนผักทิ้งต้องยืนยันก่อน ยืนยันแล้วแปลงว่าง', fp2a === 1 && s3.mw === 'fgcl' && s.fp2 === 0 && s.ft2 === 0 && s.b.zgsmg === 4 && y.some(t => /^คุณถอนผักบุ้งจีนในแปลงที่ 3 ทิ้งแล้ว/.test(t)), { y, fp2a, mw: s3.mw, s: [s.fp2, s.b] });
   y = await enter(F.P[0]); y = y.concat(await pk(/^ฟังสถานะทุกแปลงของคุณ/)); const y4 = await hearA(async () => { await step(F.P[0][0], F.P[0][1] - 14); await sleep(1500) }, 300); s = await st();
-  T('ค12 ฟังสถานะทุกแปลงได้ เดินห่างจากแปลงขณะเมนูเปิด เมนูปิดเอง', y.some(t => /^แปลงผักของคุณ แปลงที่ 1 ว่าง \/ แปลงที่ 2 ว่าง/.test(t)) && s.mode !== 'menu' && y4.some(t => /^คุณเดินห่างออกมาแล้ว ปิดเมนู/.test(t)), { y, y4 });
+  T('ค12 ฟังสถานะทุกแปลงได้ เดินห่างจากแปลงขณะเมนูเปิด เมนูปิดเอง', y.some(t => /^แปลงผักของคุณในสวนผักชุมชนเกาะเมือง แปลงที่ 1 ว่าง \/ แปลงที่ 2 ว่าง/.test(t)) && s.mode !== 'menu' && y4.some(t => /^คุณเดินห่างออกมาแล้ว ปิดเมนู/.test(t)), { y, y4 });
   // ---------- ง แผงรับซื้อผักและใบสั่งซื้อประจำวัน ----------
   const O = await A.ev(`(()=>{const d=${FM}.dayKey();return {d,L:${FM}.orders(d).map(o=>({n:o.n,o:o.c.o,cn:o.c.n,q:o.q,pp:o.pp}))}})()`);
   const o0 = O.L[0]; await A.ev(`(window.__MW.sys.state.ST.tx(d=>{d.bag[${JSON.stringify(o0.o)}]=Math.max(d.bag[${JSON.stringify(o0.o)}]|0,${o0.q})},true),1)`);

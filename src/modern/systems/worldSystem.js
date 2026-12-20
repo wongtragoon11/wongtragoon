@@ -53,6 +53,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PATHS=[[148,312,151,348],[30,346,260,348],[30,568,260,570],[30,346,32,570],[258,322,260,570],[261,322,285,325],[33,459,257,461],[149,349,151,567]];
  const TREES=[[60,330],[230,330],[15,330],[15,450],[15,580],[50,370],[80,410],[115,380],[190,375],[225,410],[50,500],[85,530],[120,555],[195,500],[230,535],[275,360],[275,480],[275,580],[100,585],[200,585]];
  const LOTA={in:[314,312,598,598],gW:[312,320,313,327],gN:[446,310,453,311],n:'ที่ดินว่างรอขาย'};
+ /* รอบ 259 (ผู้บงการสั่ง 20 ธ.ค. 2569 19:59 ให้ทำสวนผักได้ทุกเมือง): ผังสวนผักชุมชนที่ทุกย่านใช้ร่วมกัน คัดลอกจากผังสวนผักบนเกาะเมืองรอบ 257 (แปลง 10 แปลงห่างกัน 12 ช่องสองแถว ก๊อกน้ำ ป้าย) เพิ่มแผงสองแผงข้างทางเข้า
+    G กรอบสวน ent ด้านที่เป็นทางเข้า N เหนือ S ใต้ (ด้านใต้กลับแถวเหนือใต้ แปลง 1 ถึง 5 อยู่แถวใกล้ทางเข้าเสมอ) ตัวสร้างเมือง (districtSystem.js) เรียกใช้ฟังก์ชันนี้ ไม่เขียนผังใหม่
+    FARM1 สวนผักชุมชนรื่นรมย์ วางแปลงผักยกพื้นบนลานกรวดของที่ดินว่าง ทางใต้ของตลาดนัด ไม่เปลี่ยนพื้น (ลานกรวดเดิมเดินได้ทุกด้าน) ตัวตรวจของสวนผักฟ้องถ้าช่องในกรอบไม่ใช่ลานกรวดหรือมีจุดอื่นอยู่ในกรอบ */
+ const FLAY=(G,ent)=>{const fy=t=>ent==='S'?G[3]-t:G[1]+t,fx=l=>G[0]+l;return {G:G.slice(),ent,P:[0,1,2,3,4,5,6,7,8,9].map(k=>[fx(10+12*(k%5)),fy(k<5?12:32)]),TAP:[fx(4),fy(4)],SIGN:[fx(36),fy(3)],AG:[fx(66),fy(3)],BY:[fx(66),fy(9)]}};
+ const FARM1=Object.assign(FLAY([433,366,505,414],'N'),{z:ZID,n:'สวนผักชุมชนรื่นรมย์',loc:'บนที่ดินว่างรอขาย ทางใต้ของตลาดนัดรื่นรมย์ ย่านรื่นรมย์ กรุงเทพมหานคร',ok:0,bad:''});
  /* รอบ 209: ร้านสะดวกซื้อรื่นรมย์ ตัวอาคารจริงเดินเข้าได้ อยู่มุมตะวันตกเฉียงเหนือของที่ดินว่าง หน้าร้านติดทางเท้าฝั่งใต้ของถนนเลียบเมือง เปิด 24 ชั่วโมง
     plot แปลงของร้าน (มีรั้วกั้นจากที่ดินว่าง) fc ลานหน้าร้าน b ตัวอาคาร in พื้นในร้าน door ประตูกระจกอัตโนมัติ (ผนังด้านเหนือ) cnt เคาน์เตอร์คิดเงิน (หลังเคาน์เตอร์เป็นที่ยืนพนักงาน)
     sh ชั้นวางสินค้า 3 แถว cool ตู้แช่ติดผนังตะวันออก hot โต๊ะเตาอุ่นอาหารและน้ำร้อนติดผนังตะวันตก staff ที่ยืนพนักงานหลังเคาน์เตอร์ */
@@ -302,6 +307,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    else if(inR(l,t,CAF.fc))d='ลานหน้า'+CAF.n+' ริมถนนเลียบเมืองฝั่งใต้ ประตูกระจกอยู่ทางทิศใต้';/* รอบ 221 */
    else if(inR(l,t,CAF.b))d=CAF.n+' ด้านใน'+(k===T.SDOOR?' ตรงประตูกระจก':inR(l,t,CAF.staff)?' หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า':(l>=391&&l<=394&&t>=318)?' หน้าเคาน์เตอร์บาร์ ฝั่งลูกค้า':(l<=390&&t<=317)?' ช่องทางเข้าหลังเคาน์เตอร์บาร์':' โซนโต๊ะนั่งของลูกค้า');
    else if(l<=287)d=PARK.n+(k===T.PLAZA?' ลานกลางสวน':k===T.PATH?' บนทางเดินในสวน':' บนสนามหญ้า');
+   else if(FARM1.ok&&inR(l,t,FARM1.G))d=FARM1.n+' บนที่ดินว่างรอขาย ทางเดินกรวดระหว่างแปลงผักยกพื้น';/* รอบ 259 */
    else if(l>=312)d=LOTA.n;
    return d?'อยู่ที่'+d+' '+ZN:''}catch(e){MW.er('world','บอกที่อยู่',e);return ''}};
  /* ---------- เขต และจุดในโลก ---------- */
@@ -373,6 +379,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 233: ตลาดนัดรื่นรมย์ ทางเข้า (ที่หมายของเมนู M) และแผง 14 แผง (กด Enter ซื้อ ตัวรับอยู่ใน marketSystem.js) */
  pt('ทางเข้า'+MKT.n+' ช่องรั้วด้านเหนือของที่ดินว่าง',MKT.ent[0],MKT.ent[1]);
  MKT.st.forEach(a=>pt(a[3]+' '+MKT.n+' (กด Enter ซื้อ)',a[1],a[2],a[0]));
+ /* รอบ 259: สวนผักชุมชนรื่นรมย์ ช่องในกรอบต้องเป็นลานกรวดทั้งหมดจึงวางจุด แปลงของสวนนี้คือช่องเซฟที่ 10 ถึง 19 (ตัวรับอยู่ใน farmSystem.js) */
+ {const g=FARM1.G;for(let t=g[1];t<=g[3]&&!FARM1.bad;t++)for(let l=g[0];l<=g[2];l++)if(G[t*N+l]!==T.GRAVEL){FARM1.bad='ช่องในกรอบสวนผักรื่นรมย์ไม่ใช่ลานกรวดที่ '+l+' '+t;break}
+  if(!FARM1.bad){FARM1.ok=1;const n=FARM1.n;FARM1.P.forEach((p,k)=>{pt('แปลงผักยกพื้นแปลงที่ '+(k+1)+' '+n+' (กด Enter)',p[0],p[1],'mwfpl').sk=10+k});pt('ก๊อกน้ำ'+n+' (กด Enter เติมน้ำใส่บัวรดน้ำ)',FARM1.TAP[0],FARM1.TAP[1],'mwftp');
+   pt('ป้าย'+n+' (กด Enter ฟัง)',FARM1.SIGN[0],FARM1.SIGN[1],'mwfsg');pt('แผงเมล็ดพันธุ์ ปุ๋ย และบัวรดน้ำ ข้างทางเข้า'+n+' (กด Enter ซื้อของ)',FARM1.AG[0],FARM1.AG[1],'mwfag');pt('แผงรับซื้อผักจากสวน ข้างทางเข้า'+n+' (กด Enter ขายผัก)',FARM1.BY[0],FARM1.BY[1],'mwfby')}}
  /* พื้นตั้งต้นของเขต (ตัวตรวจพื้นของรอบ 15 ต้องการชื่อพื้นของทุกเขต) ช่องจริงใช้พื้นตามกริดผ่าน surfAt */
  const fzPut=()=>{try{const F=window.__FZ77=window.__FZ77||{};if(F[ZID]!=='m5side_vil'){F[ZID]='m5side_vil';return 1}/* รอบ 226 */}catch(e){}return 0};
  const PTP=PT.map(w=>[w.x,w.y,w.z,w.n]);/* สำเนาตำแหน่งตอนเริ่ม ให้ตัวซ่อมคืนค่า */
@@ -384,7 +394,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('คุณยืนติดอยู่ในสิ่งกีดขวาง ย้ายออกมายืนที่ทางเดินใกล้ที่สุดแล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{lq,bo,bn,MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{FLAY,FARM1,lq,bo,bn,MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
