@@ -375,6 +375,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   dens,vMain,hVil,cyc,sigOf,rushNow,near,take,n,nMap,ped,cross,listen,nearRoad,occ,bumpTxt,yieldTo,inCore,coreLanes,obsA,yldWant,goAround,pedsNow,add,out,dry,ALLT,mkHomes,warm:()=>{TF.warmMs=warm(LS,srv());TF.warm++;return TF.warmMs},
   tick,padPut,padOk,PADC,
   start:()=>{padPut()},
+  zchg:()=>{padPut()},/* รอบ 255 (B255-03): ย้ายเขตในโลกปัจจุบัน (เช่น นั่งรถไฟไปอยุธยา) ปุ่มฟังรถต้องซ่อนหรือขึ้นทันที เดิมรอตัวซ่อม */
   enter:()=>{clear(LS);LS.simT=0;LS.live=1;padPut()},
   leave:()=>{clear(LS);LS.simT=0;LS.live=0;padPut()},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t)||MW.txtBad(t))is.push('โลกปัจจุบัน จราจร: ข้อความเสีย '+String(t).slice(0,40))});

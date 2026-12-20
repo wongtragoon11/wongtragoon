@@ -1396,7 +1396,7 @@ try{(()=>{
    if(d.def!==c.def)d.def=c.def;if(d.atk!==c.atk)d.atk=c.atk});
    /* รอบ 171 (ผู้บงการ 23 พ.ย.: อสูรธรรมดาโหดๆ ให้ผู้เล่นรู้จักความลำบาก รีบพัฒนาตัวเอง): เดิมขั้น 20 ขึ้นไป ผู้เล่นอัปครบฟันตาย 1 ถึง 2 ครั้ง โดนตีไม่ถึง 1% / ตอนนี้ผู้เล่นอัปครบขั้นเดียวกันใช้ราว 5 วินาที โดนตีราว 1.2% ทุก 2 วินาที
       ผู้ที่อุปกรณ์ด้อยกว่าโดนหนักกว่ามาก ขั้น 5 ลงมาเท่าเดิม (ผู้เล่นใหม่) ค่อยๆ โหดขึ้นจนเต็มที่ขั้น 30 / ค่าเดิมเก็บใน def0 atk0 ไม่คิดซ้อน ไม่ต่ำกว่าเดิม / เลือดอสูรเท่าเดิม ความเหนียวมาจากป้องกัน */
-   Object.keys(MD).forEach(k=>{const d=MD[k];if(!d||ks.has(k)||d.pwboss||!(d.hp>0)||!Number.isFinite(MRM[k]))return;let c=C.LN[k];
+   Object.keys(MD).forEach(k=>{const d=MD[k];if(!d||ks.has(k)||d.pwboss||d.duel/* รอบ 255 (B255-01): คู่ประลองไม่ใช่อสูร ห้ามปรับค่าให้โหด */||!(d.hp>0)||!Number.isFinite(MRM[k]))return;let c=C.LN[k];
     if(!c){if(d.def0==null)d.def0=Math.max(0,+d.def||0);if(d.atk0==null)d.atk0=Math.max(1,+d.atk||1);const mr=Math.max(0,Math.min(R.length-1,MRM[k]|0)),p=ref(mr),raw=C.HPS*p.atk*p.m,d0=d.def0,a0=d.atk0,w=Math.max(0,Math.min(1,(mr-C.W0)/(C.W1-C.W0)));
      const dT=Math.max(d0,100*C.TN*raw/d.hp-100),aT=Math.max(a0,C.FRN*p.hp*(100+p.def)/100),df=Math.round(Math.pow(100+d0,1-w)*Math.pow(100+dT,w)-100),ak=Math.round(Math.pow(a0,1-w)*Math.pow(aT,w));
      c=C.LN[k]={mr,d0,a0,w:Math.round(w*100)/100,def:Math.max(d0,Number.isFinite(df)?df:d0),atk:Math.max(a0,Number.isFinite(ak)?ak:a0)}}

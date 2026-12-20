@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797731544317">
+<meta name="ipo-build" content="1797738003902">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -689,7 +689,7 @@ function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'
 let askO=null;/* ตัวเลือกช่องพิมพ์ {num: แป้นตัวเลข, ok: ชื่อปุ่มยืนยันบนโทรศัพท์} */
 function ask(p,cb,o){prevMode=mode;mode='input';cbk=cb;askO=o||null;const i=$('in');i.hidden=false;i.value='';if(askO&&askO.pw){i.type='password';i.setAttribute('autocomplete',askO.pw==='new'?'new-password':askO.pw==='cur'?'current-password':'off')}else if(i.type!=='text'){i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: ถามรหัสผ่าน (pw: cur รหัสตอนนี้ new รหัสใหม่ gm รหัสผู้พัฒนา) ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจัน */i.setAttribute('aria-label',p);i.inputMode=askO&&askO.num?'numeric':'text';i.focus();say(p)}
 function endAsk(){const i=$('in');i.hidden=true;i.inputMode='text';if(i.type!=='text'){i.value='';i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: คืนช่องรหัสผ่านเป็นช่องข้อความ ล้างรหัสที่พิมพ์ทิ้งทันที */askO=null;mode=prevMode;$('app').focus()}
-function menu(t,items,o){if(!(mode==='menu'&&mn&&mn.t===t))sfx(/^กระเป๋า/.test(String(t))?'bagopen':'open')/* รอบ 224: กระเป๋าของร่างในโลกปัจจุบันก็ได้เสียงเปิดกระเป๋า */;/*PATCH14*/if(!items.length){say(t+' ว่างเปล่า');return}/* รอบที่ 62: กันรายการเมนูว่าง เป็นตัวเลขล้วน หรือมีคำว่า undefined (เคยเกิด: คีย์ t ซ้ำทำให้ชื่อรายการกลายเป็นเลข, ขั้นพลังไม่มีชื่อ) ซ่อมชื่อให้อ่านได้และบันทึกบั๊ก */try{const BADW=/undefined|NaN|\[object/g;items.forEach((x,i)=>{if(!x)return;if(typeof x.t!=='string'||!x.t.trim()||/^[\d\s.,]+$/.test(x.t)){const f=(x.id&&I[x.id]&&I[x.id].n)||(typeof x.n==='string'&&x.n)||'';try{bugLog('เมนูว่าง',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+JSON.stringify(x.t))}catch(e){}if(f)x.t=f;else if(typeof x.t!=='string')x.t=String(x.t==null?'':x.t)}else if(BADW.test(x.t)){BADW.lastIndex=0;try{bugLog('เมนูข้อความเสีย',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+x.t.slice(0,80))}catch(e){}x.t=x.t.replace(BADW,'').replace(/\s+/g,' ').trim()}BADW.lastIndex=0});if(typeof t==='string'&&/undefined|NaN/.test(t)){try{bugLog('เมนูหัวข้อเสีย',t.slice(0,80))}catch(e){}t=t.replace(/undefined|NaN/g,'').replace(/\s+/g,' ')}}catch(e){}mode='menu';mn=Object.assign({t,items,i:0},o||{});say(t+' '+(o&&Number.isInteger(o.cnt)&&o.cnt>=0&&o.cnt<=items.length?o.cnt:items.length)+' รายการ '+items[0].t)}/* รอบ 224: o.cnt จำนวนที่บอก กระเป๋าบอกเท่าของที่มี ไม่นับแถวค้นหา */
+function menu(t,items,o){try{if(!(o&&o.qty)&&QTY.open){QTY.open=false;QTY.buf=''}}catch(e){}/* รอบ 255 (B255-05): เปิดเมนูอื่นทับหน้าต่างเลือกจำนวน ล้างสถานะหน้าต่างเลือกจำนวนด้วย */if(!(mode==='menu'&&mn&&mn.t===t))sfx(/^กระเป๋า/.test(String(t))?'bagopen':'open')/* รอบ 224: กระเป๋าของร่างในโลกปัจจุบันก็ได้เสียงเปิดกระเป๋า */;/*PATCH14*/if(!items.length){say(t+' ว่างเปล่า');return}/* รอบที่ 62: กันรายการเมนูว่าง เป็นตัวเลขล้วน หรือมีคำว่า undefined (เคยเกิด: คีย์ t ซ้ำทำให้ชื่อรายการกลายเป็นเลข, ขั้นพลังไม่มีชื่อ) ซ่อมชื่อให้อ่านได้และบันทึกบั๊ก */try{const BADW=/undefined|NaN|\[object/g;items.forEach((x,i)=>{if(!x)return;if(typeof x.t!=='string'||!x.t.trim()||/^[\d\s.,]+$/.test(x.t)){const f=(x.id&&I[x.id]&&I[x.id].n)||(typeof x.n==='string'&&x.n)||'';try{bugLog('เมนูว่าง',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+JSON.stringify(x.t))}catch(e){}if(f)x.t=f;else if(typeof x.t!=='string')x.t=String(x.t==null?'':x.t)}else if(BADW.test(x.t)){BADW.lastIndex=0;try{bugLog('เมนูข้อความเสีย',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+x.t.slice(0,80))}catch(e){}x.t=x.t.replace(BADW,'').replace(/\s+/g,' ').trim()}BADW.lastIndex=0});if(typeof t==='string'&&/undefined|NaN/.test(t)){try{bugLog('เมนูหัวข้อเสีย',t.slice(0,80))}catch(e){}t=t.replace(/undefined|NaN/g,'').replace(/\s+/g,' ')}}catch(e){}mode='menu';mn=Object.assign({t,items,i:0},o||{});say(t+' '+(o&&Number.isInteger(o.cnt)&&o.cnt>=0&&o.cnt<=items.length?o.cnt:items.length)+' รายการ '+items[0].t)}/* รอบ 224: o.cnt จำนวนที่บอก กระเป๋าบอกเท่าของที่มี ไม่นับแถวค้นหา */
 var confT='';/* รอบ 203: คำถามยืนยันล่าสุด เมนูโทรศัพท์แสดงเป็นหัวข้อเหนือปุ่ม ยืนยัน ยกเลิก */
 function conf(t,cb){prevMode=mode;mode='confirm';cbk=cb;confT=String(t==null?'':t);say(t+' กด Enter ยืนยัน หรือปุ่มอื่นยกเลิก')}
 /* ===== inventory ===== */
@@ -787,7 +787,7 @@ function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช
  if(d.u==='arm'){rem(id);const o167=S.arm;if(S.arm)add(S.arm,1);S.arm=id;eqXf167(id,o167);try{save()}catch(e){}return say('สวม '+d.n)}
  if(d.u==='eq'){rem(id);const o167=S.wpn;if(S.wpn)add(S.wpn,1);S.wpn=id;eqXf167(id,o167);try{save()}catch(e){}try{PV9.__WKEQ&&PV9.__WKEQ(id,'eq')}catch(e){}return say('สวมใส่ '+d.n+' โจมตี +'+d.atk)}
  if(d.u==='ps')return A.psPlace(id);if(d.u==='psmv')return A.psMove(id);/* รอบ 100: ป้ายย้ายสำนัก *//* ตราก่อตั้งสำนักส่วนตัว (รอบ 15 ชุดที่ 8) */
- if(d.u==='rn')return A.renameCard(id);/* บัตรเปลี่ยนชื่อ (รอบ 17) */
+ if(d.u==='rn')return A.renameCard(id);/* ยันต์เปลี่ยนชื่อ (รอบ 17 รอบ 255 เปลี่ยนจากบัตร) */
  if(d.u==='esc'){if(TB.on)return say('ทัณฑ์สายฟ้ากำลังจะฟาด ใช้ยันต์หนีไม่ได้');if(PV9.__SHMOVING&&PV9.__SHMOVING())return say('เรือกำลังแล่นอยู่กลางฟ้า ใช้ยันต์ส่งกลับไม่ได้ รอเรือจอดก่อน');let tx=SP0[0],ty=SP0[1],tn='หมู่บ้านลำธารใส';
   if(d.to){/* ยันต์ส่งกลับเมืองต่างๆ (รอบ 15 ชุดที่ 4) ปลายทางอ่านจากตารางวงเวทย์ DEST ตัวเดียวกัน ขั้นพลังไม่ถึงปลายทางใช้ไม่ได้และไม่เสียยันต์ */
    const e=((PV9.__T11&&PV9.__T11.DEST)||[]).find(a=>a.id===d.to),ez=e&&zoneAt(e.x,e.y);if(!e||!ez||ez.id!==d.to)return say('ยันต์ใบนี้ใช้ไม่ได้ ปลายทางเสียหาย');if(ez.min>S.step&&!godOn())return say('ระดับยังไม่ถึง ต้องถึง'+realmName(ez.min)+'จึงไปที่ '+e.t+' ได้');tx=e.x;ty=e.y;tn=e.t}
@@ -4096,7 +4096,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  setInterval(()=>{try{if(!SPA.q.length&&!Object.keys(SPA.others).length)return;const now=Date.now(),on=ambOn&&!document.hidden;
   const due=SPA.q.filter(s=>s.at<=now);if(due.length){SPA.q=SPA.q.filter(s=>s.at>now);if(on)due.forEach(s=>{if(now-s.at<1500)plStep(s.x,s.y)})}
   if(on)Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(now>=o.cue){o.cue=now+12000+Math.random()*8000;plCue(o.x,o.y)}})}catch(e){SPA.err++}},50);
- const spDiag=()=>{const pr=[];Object.keys(MD).forEach(k=>{if(!MONR[k])pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีเสียงประจำตัว');else if(!(HEAR[k]>0))pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีระยะได้ยิน')});
+ const spDiag=()=>{const pr=[];Object.keys(MD).forEach(k=>{if(MD[k]&&MD[k].duel)return;/* รอบ 255: คู่ประลองเป็นคน ไม่มีเสียงร้องประจำตัวแบบอสูร */if(!MONR[k])pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีเสียงประจำตัว');else if(!(HEAR[k]>0))pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีระยะได้ยิน')});
   BOSSES.forEach(k=>{if(!(HEAR[k]>=100))pr.push('เสียงเชิงพื้นที่: บอส '+k+' ได้ยินไม่ถึง 100 ก้าว')});
   if(!(PL_R>=30&&PL_R<=49))pr.push('เสียงเชิงพื้นที่: ระยะได้ยินผู้เล่นอื่นต้องอยู่ระหว่าง 30 ถึง 49 ก้าว');
   Object.keys(PLA).forEach(k=>PLA[k].forEach(a=>{if(KN.pack&&!plN(a[0]).length)pr.push('เสียงผู้เล่นอื่น: การกระทำ '+k+' ไม่มีไฟล์ '+a[0])}));
@@ -10152,15 +10152,15 @@ try{
  try{TIPS.push('กด Shift ; แล้วพูดได้เลย คนในระยะ 39 ก้าวได้ยินเสียงของเจ้าทันที กด Shift ; อีกครั้งเพื่อหยุดพูด / กด ; อัดข้อความเสียงส่งแชท')}catch(e){}
 }catch(e){console.error('R16 เสียงคุย',e);try{bugLog('รอบที่ 16','ใส่ระบบเสียงคุยไม่สำเร็จ: '+e)}catch(x){}}
 
-/* ===== รอบที่ 17: บัตรเปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำทุกเมือง) =====
-   ใช้บัตร 1 ใบ เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่)
-   ถ้าบันทึกชื่อขึ้นเซิร์ฟเวอร์ไม่สำเร็จ บัตรไม่หาย */
+/* ===== รอบที่ 17: ยันต์เปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำทุกเมือง) =====
+   ใช้ยันต์ 1 แผ่น เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่)
+   ถ้าบันทึกชื่อขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ยันต์ไม่หาย */
 try{
 {
  const RN_RE=/^[\u0E00-\u0E7Fa-zA-Z0-9 ]{2,20}$/;
  const RN={busy:0};
- I.rename_card={n:'บัตรเปลี่ยนชื่อ',u:'rn',p:10000};
- IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วบัตรหมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่';
+ I.rename_card={n:'ยันต์เปลี่ยนชื่อ',u:'rn',p:10000};
+ IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วยันต์หมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่';
  try{if(Array.isArray(SHOP.gen)&&!SHOP.gen.includes('rename_card'))SHOP.gen.push('rename_card')}catch(e){}
  try{if(SH9.gen&&Array.isArray(SH9.gen.list)&&!SH9.gen.list.includes('rename_card'))SH9.gen.list.push('rename_card')}catch(e){}
  const rnErr=n=>{
@@ -10170,31 +10170,31 @@ try{
   return ''};
  A.renameCard=function(id){
   try{
-   if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มีบัตรเปลี่ยนชื่อในกระเป๋าแล้ว');
+   if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
    if(typeof PV9.__RENAME!=='function')return say('ระบบเปลี่ยนชื่อยังไม่พร้อม ลองใหม่อีกครั้ง');
    if(RN.busy)return say('กำลังเปลี่ยนชื่ออยู่ รอสักครู่');
    ask('เปลี่ยนชื่อตัวละคร ชื่อตอนนี้ '+(S.pname||'ผู้ฝึกตน')+' พิมพ์ชื่อใหม่ 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข เว้นวรรค แล้วกด Enter (กด Escape เพื่อยกเลิก)',v=>{
     const nm=String(v==null?'':v).replace(/\s+/g,' ').trim();
     const er=rnErr(nm);if(er){say(er);return A.renameCard(id)}
-    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' บัตรจะถูกใช้หมด ครั้งหน้าต้องเข้าสู่ระบบด้วยชื่อใหม่',async()=>{
+    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' ยันต์จะถูกใช้หมด ครั้งหน้าต้องเข้าสู่ระบบด้วยชื่อใหม่',async()=>{
      try{
       if(RN.busy)return;
-      if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มีบัตรเปลี่ยนชื่อในกระเป๋าแล้ว');
+      if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
       RN.busy=1;say('กำลังบันทึกชื่อใหม่ รอสักครู่');
       let e2='';try{e2=await PV9.__RENAME(nm)}catch(x){e2='เปลี่ยนชื่อไม่สำเร็จ'}
       RN.busy=0;
-      if(e2)return say(e2+' บัตรยังอยู่ในกระเป๋า');
+      if(e2)return say(e2+' ยันต์ยังอยู่ในกระเป๋า');
       const old=S.pname||'ผู้ฝึกตน';rem('rename_card');S.pname=nm;try{save()}catch(x){}
       try{sfx('levelup')}catch(x){}
       say('เปลี่ยนชื่อสำเร็จ จาก '+old+' เป็น '+nm+' ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่นี้');
       try{if(mode==='menu'&&mn&&(mn.bag||mn.t==='กระเป๋า'))invMenu(true)}catch(x){}
-     }catch(x){RN.busy=0;try{bugLog('บัตรเปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ บัตรยังอยู่ในกระเป๋า')}
+     }catch(x){RN.busy=0;try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ ยันต์ยังอยู่ในกระเป๋า')}
     })})
-  }catch(x){try{bugLog('บัตรเปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('ใช้บัตรเปลี่ยนชื่อไม่สำเร็จ')}
+  }catch(x){try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('ใช้ยันต์เปลี่ยนชื่อไม่สำเร็จ')}
  };
- try{TIPS.push('ซื้อบัตรเปลี่ยนชื่อที่ร้านของชำ ราคา 10,000 หินวิญญาณต่ำ แล้วใช้จากกระเป๋าเพื่อเปลี่ยนชื่อตัวละคร')}catch(e){}
+ try{TIPS.push('ซื้อยันต์เปลี่ยนชื่อที่ร้านของชำ ราคา 10,000 หินวิญญาณต่ำ แล้วใช้จากกระเป๋าเพื่อเปลี่ยนชื่อตัวละคร')}catch(e){}
 }
-}catch(e){console.error('R17 บัตรเปลี่ยนชื่อ',e);try{bugLog('รอบที่ 17','ใส่บัตรเปลี่ยนชื่อไม่สำเร็จ: '+e)}catch(x){}}
+}catch(e){console.error('R17 ยันต์เปลี่ยนชื่อ',e);try{bugLog('รอบที่ 17','ใส่ยันต์เปลี่ยนชื่อไม่สำเร็จ: '+e)}catch(x){}}
 /* ===== รอบที่ 18 (10 พ.ย. 2569): อสูรทุกชนิดทุกระดับขั้นเก่งขึ้นอีก 1 เท่าตัว (MPOW = 2) =====
    ผู้เล่นใส่อาวุธเต็มที่แล้วฆ่าอสูรเร็วเกินไป จึงคูณเลือดและพลังโจมตีของอสูรทุกตัว (รวมบอสและอสูรขั้นใหม่) ด้วย 2 ค่าป้องกันคงเดิม (ถ้าคูณค่าป้องกันด้วย อสูรจะทนกว่า 2 เท่ามาก)
    ทำครั้งเดียวตอนโหลดเกม หลังตารางอสูรทุกชุดถูกสร้างครบแล้ว อสูรที่เกิดอยู่แล้วปรับเลือดตามสัดส่วน ตัวตรวจค่าบอสและสมดุลแผนที่หารค่านี้ออกก่อนเทียบ (PV9.__MPOW) */
@@ -14759,7 +14759,7 @@ try{(()=>{
  const xhit=(m,k,f)=>{try{if(!m||m.dead||!(m.hp>0))return 0;const d=hitMon(m,k,f);if(d>0)XS.n++;return d}catch(e){return 0}};
  const killIf=m=>{try{if(m&&!m.dead&&m.hp<=0)kill(m)}catch(e){}};
  const BLD=new Set();
- PV9.__WFX=(t,d,k)=>{if(!S.wpn||!I[S.wpn]||!t||!(d>0))return;const kd=kindOf(S.wpn),now=Date.now(),r=Math.random();XS.ok++;
+ PV9.__WFX=(t,d,k)=>{if(!S.wpn||!I[S.wpn]||!t||!(d>0))return;const kd=kindOf(S.wpn),now=Date.now(),r=Math.random();XS.ok++;if(HVW[kd])XS.hok=(XS.hok|0)+1;
   if(kd==='sword'){if(r<.15){xhit(t,k,.8);wfx(kd)}}
   else if(kd==='saber'){if(r<.2){xhit(t,k,.6);wfx(kd)}}
   else if(kd==='spear'){const o=MS.filter(q=>q!==t&&!q.dead&&q.hp>0&&q.z===t.z&&Math.hypot(q.x-t.x,q.y-t.y)<=2).sort((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y))[0];if(o){xhit(o,k,.5);killIf(o);wfx(kd)}}
@@ -14777,7 +14777,7 @@ try{(()=>{
  /* รอบ 158: ตัวตรวจอาวุธหนัก (ทุก 4 วินาที) */
  CHK.push(()=>{const o=[];try{Object.keys(HVW).forEach(k=>{const h=HVW[k];if(!WEF[k])o.push('อาวุธหนัก: ชนิด '+k+' ไม่มีในตารางอาวุธ');if(!(h.a>1&&h.a<=2&&h.r>1&&h.r<=2&&h.b>0&&h.f>=0&&h.p>0&&h.p<=1&&Number.isInteger(h.n)&&h.n>=1&&h.n<=12))o.push('อาวุธหนัก: ค่าของ '+k+' ผิด')});
    const h=hvW(),r=effRng({basic:1});if(!(Number.isFinite(r)&&r>=1.5&&r<=45*2))o.push('อาวุธหนัก: ระยะตีพื้นฐานผิดปกติ');if(h&&!(hvRad(h)>0&&hvRad(h)<=60))o.push('อาวุธหนัก: รัศมีแรงกระแทกผิดปกติ');if(!Number.isFinite(gearAtk()))o.push('อาวุธหนัก: พลังโจมตีอาวุธคำนวณผิด');
-   if(XS.ok>20&&h&&!XS.hv)o.push('อาวุธหนัก: ถืออาวุธหนักตีไปหลายครั้งแต่แรงกระแทกไม่ทำงาน')}catch(e){o.push('อาวุธหนัก: ตัวตรวจพัง '+e.message)}return o});
+   if((XS.hok|0)>20&&h&&!XS.hv)/* รอบ 255 (B255-04): นับเฉพาะครั้งที่ตีด้วยอาวุธหนัก เดิมนับทุกอาวุธ ถืออาวุธเบาตีมาก่อนแล้วเปลี่ยนเป็นอาวุธหนักจึงแจ้งผิด */o.push('อาวุธหนัก: ถืออาวุธหนักตีไปหลายครั้งแต่แรงกระแทกไม่ทำงาน')}catch(e){o.push('อาวุธหนัก: ตัวตรวจพัง '+e.message)}return o});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{[['ค้อนทดสอบ','hammer'],['ขวานทดสอบ','axe'],['ง้าวทดสอบ','halb'],['กระบองทดสอบ','staff'],['ดาบทดสอบ','saber']].forEach(([n,k])=>{let w='sword';for(const a of WRX)if(a[1].test(n)){w=a[0];break}if(w!==k||!HVW[w])is.push('อาวุธหนัก: แยกชนิด '+n+' ผิด')});if(!/อาวุธหนัก/.test(WEF.hammer[2]))is.push('อาวุธหนัก: คำอธิบายค้อนไม่บอกผลอาวุธหนัก')}catch(e){is.push('อาวุธหนัก: ตัวตรวจตอนเริ่มพัง '+e.message)}});
  setInterval(()=>{try{const now=Date.now();BLD.forEach(m=>{const b=m.bl;if(!b||m.dead||!(m.hp>0)||now>b.end){if(m.bl)delete m.bl;BLD.delete(m);return}if(now<b.nx)return;b.nx+=1000;m.hp-=b.d;try{if(m.sbid||BOSSREQ[m.k]||BOSSES.includes(m.k))BSH.note(m,b.d)}catch(e){}XS.n++;/* รอบ 199: เลือดไหลนับเป็นความเสียหายของเรา (เดิมบอสก็ไม่นับ เลือดบอสในเครื่องคนอื่นจึงไม่ลดตาม) */if(m.hp<=0){BLD.delete(m);delete m.bl;killIf(m)}})}catch(e){NL.err++}},250);
  {const ot=PV9.__TPO;PV9.__TPO=m=>{let v=1;try{v=ot?ot(m):1;if(m&&m.brk>Date.now())v*=1.15}catch(e){}return v}}
@@ -15527,7 +15527,7 @@ try{(()=>{
  /* ---------- ตัวตรวจ ---------- */
  CHK.push(()=>{const o=[];try{
   P.forEach(p=>{const z=Z.find(a=>a.id===p.id);if(!z)return o.push('ดินแดนใจกลาง: ไม่พบสถานที่ '+p.id);if(z.r[2]-z.r[0]<1999||z.r[3]-z.r[1]<1999)o.push('ดินแดนใจกลาง: '+p.n+' เล็กกว่า 2000');
-   const ms=MS.filter(m=>m.z===p.id);if(p.city){if(ms.length)o.push('ดินแดนใจกลาง: มีอสูรในเมือง '+p.n);return}
+   const ms=MS.filter(m=>m.z===p.id&&!m.duel);/* รอบ 255 (B255-02): คู่ประลองในเมืองไม่ใช่อสูร */if(p.city){if(ms.length)o.push('ดินแดนใจกลาง: มีอสูรในเมือง '+p.n);return}
    if(NL.pop[p.id]){const L=ms.filter(m=>m.k===p.mk);if(L.length<z.cnt*.9)o.push('ดินแดนใจกลาง: อสูรใน'+p.n+' เหลือน้อยผิดปกติ '+L.length);if(!ms.some(m=>m.k===p.bk))o.push('ดินแดนใจกลาง: ไม่พบบอสประจำถิ่น'+p.n);if(ms.some(m=>m.k!==p.mk&&m.k!==p.bk))o.push('ดินแดนใจกลาง: อสูรปนชนิดใน'+p.n)}
    else if(ms.length&&Date.now()-(NL.last[p.id]||0)>120000)o.push('ดินแดนใจกลาง: อสูรค้างใน'+p.n+'ที่ไม่มีคนอยู่');
    if(MAI.terr&&!MAI.terr[p.id])o.push('ดินแดนใจกลาง: '+p.n+' ไม่มีอาณาเขตอสูร');
@@ -16090,6 +16090,8 @@ try{(()=>{
   เขาเดินเข้าหา ฟันด้วยการตีปกติตามระบบอสูร และใช้วิชาที่เขาเรียนไว้ (ปรับตามขั้นและนิสัย) มีลมปราณจำกัด รักษาตัวเองได้ถ้าเรียนวิชารักษา
   พลังใกล้กันสู้นาน พลังห่างกันจบเร็ว เลือดฝ่ายใดเหลือไม่ถึงหนึ่งในสิบ การประลองจบทันที ไม่มีใครตาย เกิน 3 นาทีตัดสินจากเลือดที่เหลือ หนีออกเกิน 15 ก้าวถือว่าแพ้ */
  const DLK='dl106';const DL={m:null,iv:0};
+ /* รอบ 255 (B255-01): คู่ประลองเป็นคนไม่ใช่อสูร ลงทะเบียนเสียงคน (ชักอาวุธ ฟันกระบี่ กระทบตัว หายใจ) ขนาดตัวคน และความเร็วเดินคน ไว้ในตารางเสียงและตารางเดิน ก่อนเกิดตัว */
+ const dlReg=()=>{try{const A=PV9.__AUDIO;if(A&&A.MVOX&&!A.MVOX[DLK])A.MVOX[DLK]={call:'unsheathe',atk:'sw_sword',hurt:'hit_leather',die:'thud_b',br:'breath',r:1,g:.8};const Z=PV9.__MSIZE;if(Z&&!Z[DLK])Z[DLK]=[1,.2];const M=PV9.__MAI;if(M&&M.MSPD&&!(M.MSPD[DLK]>0))M.MSPD[DLK]=300}catch(e){}};
  const nSkills=(o,st)=>{const L=life(o),O=L.p5?L.p5[0]:.5,all=Object.keys(SK).filter(id=>{const k=SK[id];return k&&!k.passive&&!k.buff&&!k.heal&&Number.isFinite(k.m)}).sort((a,b)=>SK[a].m-SK[b].m);
   const n=Math.max(1,Math.min(all.length,1+Math.floor(st/6)+(O>.7?1:O<.3?-1:0)));const att=all.slice(0,n).slice(-3),hl=Object.keys(SK).find(id=>SK[id]&&SK[id].heal&&!SK[id].passive);return{att,heal:st>=10&&hl&&O>.25?hl:null}};
  function dlEnd(win,why){const m=DL.m;if(!m)return;const D=m.duel;DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;
@@ -16118,7 +16120,7 @@ try{(()=>{
   if(amt){amt=Math.floor(+amt||0);if(!(amt>=1))return say('เงินเดิมพันไม่ถูกต้อง');if(Math.floor(+S.coin||0)<amt)return say('เจ้ามีเหรียญทองไม่พอเดิมพัน');if(nGold(o)<amt)return say(N+' ส่ายหน้า เงินข้าไม่พอเดิมพันขนาดนั้น')}
   const z=zoneAt(S.x,S.y);if(!z)return say('ที่นี่ประลองไม่ได้');let px=null,py=null;for(const[dx,dy]of[[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[3,0],[0,3]]){const x=S.x+dx,y=S.y+dy;if(x<0||y<0)continue;const q=zoneAt(x,y);if(q&&q.id===z.id&&!solidAt(x,y)){px=x;py=y;break}}
   if(px==null)return say('ที่ตรงนี้แคบเกินไป ถอยออกไปที่โล่งก่อนแล้วค่อยประลอง');
-  const ns=nStat(st,L.eq),sk=nSkills(o,st);MD[DLK]={n:N,lv:st+1,hp:Math.max(1,Math.round(ns.mhp*(L.inj>0?.6:1))),atk:Math.max(1,Math.round(ns.atk)),def:Math.round(ns.def),aspd:1500,xp:0,it:[]};MRM[DLK]=st;
+  const ns=nStat(st,L.eq),sk=nSkills(o,st);MD[DLK]={n:N,lv:st+1,hp:Math.max(1,Math.round(ns.mhp*(L.inj>0?.6:1))),atk:Math.max(1,Math.round(ns.atk)),def:Math.round(ns.def),aspd:1500,xp:0,it:[],duel:1};MRM[DLK]=st;dlReg();
   S.qi-=cost;P.n++;P.f[k]=1;DB106=1;mode='play';mn=null;try{sfx('caparena')}catch(e){}
   try{spawn(z,DLK,px,py)}catch(e){DB106=0;return say('เริ่มประลองไม่สำเร็จ')}const m=MS[MS.length-1];m.tmp=1;m.ag=1;m.duel={N,k,st,amt:amt||0,t0:Date.now(),nx:Date.now()+2500,rr:Math.max(1e-6,nPow(st,L.eq))/Math.max(1,myPow()),hp0:m.hp,bud:0,bt:Date.now(),mq:Math.max(1,ns.mqi),qi:ns.mqi,sk,p5:L.p5||[.5,.5,.5,.5,.5],lose:0};
   DL.m=m;try{target=m}catch(e){}DL.iv=setInterval(dlTick,300);
@@ -16758,7 +16760,7 @@ try{(()=>{
    if(d.def!==c.def)d.def=c.def;if(d.atk!==c.atk)d.atk=c.atk});
    /* รอบ 171 (ผู้บงการ 23 พ.ย.: อสูรธรรมดาโหดๆ ให้ผู้เล่นรู้จักความลำบาก รีบพัฒนาตัวเอง): เดิมขั้น 20 ขึ้นไป ผู้เล่นอัปครบฟันตาย 1 ถึง 2 ครั้ง โดนตีไม่ถึง 1% / ตอนนี้ผู้เล่นอัปครบขั้นเดียวกันใช้ราว 5 วินาที โดนตีราว 1.2% ทุก 2 วินาที
       ผู้ที่อุปกรณ์ด้อยกว่าโดนหนักกว่ามาก ขั้น 5 ลงมาเท่าเดิม (ผู้เล่นใหม่) ค่อยๆ โหดขึ้นจนเต็มที่ขั้น 30 / ค่าเดิมเก็บใน def0 atk0 ไม่คิดซ้อน ไม่ต่ำกว่าเดิม / เลือดอสูรเท่าเดิม ความเหนียวมาจากป้องกัน */
-   Object.keys(MD).forEach(k=>{const d=MD[k];if(!d||ks.has(k)||d.pwboss||!(d.hp>0)||!Number.isFinite(MRM[k]))return;let c=C.LN[k];
+   Object.keys(MD).forEach(k=>{const d=MD[k];if(!d||ks.has(k)||d.pwboss||d.duel/* รอบ 255 (B255-01): คู่ประลองไม่ใช่อสูร ห้ามปรับค่าให้โหด */||!(d.hp>0)||!Number.isFinite(MRM[k]))return;let c=C.LN[k];
     if(!c){if(d.def0==null)d.def0=Math.max(0,+d.def||0);if(d.atk0==null)d.atk0=Math.max(1,+d.atk||1);const mr=Math.max(0,Math.min(R.length-1,MRM[k]|0)),p=ref(mr),raw=C.HPS*p.atk*p.m,d0=d.def0,a0=d.atk0,w=Math.max(0,Math.min(1,(mr-C.W0)/(C.W1-C.W0)));
      const dT=Math.max(d0,100*C.TN*raw/d.hp-100),aT=Math.max(a0,C.FRN*p.hp*(100+p.def)/100),df=Math.round(Math.pow(100+d0,1-w)*Math.pow(100+dT,w)-100),ak=Math.round(Math.pow(a0,1-w)*Math.pow(aT,w));
      c=C.LN[k]={mr,d0,a0,w:Math.round(w*100)/100,def:Math.max(d0,Number.isFinite(df)?df:d0),atk:Math.max(a0,Number.isFinite(ak)?ak:a0)}}
@@ -24822,6 +24824,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   dens,vMain,hVil,cyc,sigOf,rushNow,near,take,n,nMap,ped,cross,listen,nearRoad,occ,bumpTxt,yieldTo,inCore,coreLanes,obsA,yldWant,goAround,pedsNow,add,out,dry,ALLT,mkHomes,warm:()=>{TF.warmMs=warm(LS,srv());TF.warm++;return TF.warmMs},
   tick,padPut,padOk,PADC,
   start:()=>{padPut()},
+  zchg:()=>{padPut()},/* รอบ 255 (B255-03): ย้ายเขตในโลกปัจจุบัน (เช่น นั่งรถไฟไปอยุธยา) ปุ่มฟังรถต้องซ่อนหรือขึ้นทันที เดิมรอตัวซ่อม */
   enter:()=>{clear(LS);LS.simT=0;LS.live=1;padPut()},
   leave:()=>{clear(LS);LS.simT=0;LS.live=0;padPut()},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t)||MW.txtBad(t))is.push('โลกปัจจุบัน จราจร: ข้อความเสีย '+String(t).slice(0,40))});

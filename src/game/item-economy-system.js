@@ -98,7 +98,7 @@ function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช
  if(d.u==='arm'){rem(id);const o167=S.arm;if(S.arm)add(S.arm,1);S.arm=id;eqXf167(id,o167);try{save()}catch(e){}return say('สวม '+d.n)}
  if(d.u==='eq'){rem(id);const o167=S.wpn;if(S.wpn)add(S.wpn,1);S.wpn=id;eqXf167(id,o167);try{save()}catch(e){}try{window.__WKEQ&&window.__WKEQ(id,'eq')}catch(e){}return say('สวมใส่ '+d.n+' โจมตี +'+d.atk)}
  if(d.u==='ps')return A.psPlace(id);if(d.u==='psmv')return A.psMove(id);/* รอบ 100: ป้ายย้ายสำนัก *//* ตราก่อตั้งสำนักส่วนตัว (รอบ 15 ชุดที่ 8) */
- if(d.u==='rn')return A.renameCard(id);/* บัตรเปลี่ยนชื่อ (รอบ 17) */
+ if(d.u==='rn')return A.renameCard(id);/* ยันต์เปลี่ยนชื่อ (รอบ 17 รอบ 255 เปลี่ยนจากบัตร) */
  if(d.u==='esc'){if(TB.on)return say('ทัณฑ์สายฟ้ากำลังจะฟาด ใช้ยันต์หนีไม่ได้');if(window.__SHMOVING&&window.__SHMOVING())return say('เรือกำลังแล่นอยู่กลางฟ้า ใช้ยันต์ส่งกลับไม่ได้ รอเรือจอดก่อน');let tx=SP0[0],ty=SP0[1],tn='หมู่บ้านลำธารใส';
   if(d.to){/* ยันต์ส่งกลับเมืองต่างๆ (รอบ 15 ชุดที่ 4) ปลายทางอ่านจากตารางวงเวทย์ DEST ตัวเดียวกัน ขั้นพลังไม่ถึงปลายทางใช้ไม่ได้และไม่เสียยันต์ */
    const e=((window.__T11&&window.__T11.DEST)||[]).find(a=>a.id===d.to),ez=e&&zoneAt(e.x,e.y);if(!e||!ez||ez.id!==d.to)return say('ยันต์ใบนี้ใช้ไม่ได้ ปลายทางเสียหาย');if(ez.min>S.step&&!godOn())return say('ระดับยังไม่ถึง ต้องถึง'+realmName(ez.min)+'จึงไปที่ '+e.t+' ได้');tx=e.x;ty=e.y;tn=e.t}
@@ -652,17 +652,17 @@ try{
 
 //#endregion [game 001470]
 
-//#region [game 001560] รอบที่ 17: บัตรเปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำท…
+//#region [game 001560] รอบที่ 17: ยันต์เปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำท…
 
-/* ===== รอบที่ 17: บัตรเปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำทุกเมือง) =====
-   ใช้บัตร 1 ใบ เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่)
-   ถ้าบันทึกชื่อขึ้นเซิร์ฟเวอร์ไม่สำเร็จ บัตรไม่หาย */
+/* ===== รอบที่ 17: ยันต์เปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำทุกเมือง) =====
+   ใช้ยันต์ 1 แผ่น เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่)
+   ถ้าบันทึกชื่อขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ยันต์ไม่หาย */
 try{
 {
  const RN_RE=/^[\u0E00-\u0E7Fa-zA-Z0-9 ]{2,20}$/;
  const RN={busy:0};
- I.rename_card={n:'บัตรเปลี่ยนชื่อ',u:'rn',p:10000};
- IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วบัตรหมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่';
+ I.rename_card={n:'ยันต์เปลี่ยนชื่อ',u:'rn',p:10000};
+ IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วยันต์หมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่';
  try{if(Array.isArray(SHOP.gen)&&!SHOP.gen.includes('rename_card'))SHOP.gen.push('rename_card')}catch(e){}
  try{if(SH9.gen&&Array.isArray(SH9.gen.list)&&!SH9.gen.list.includes('rename_card'))SH9.gen.list.push('rename_card')}catch(e){}
  const rnErr=n=>{
@@ -672,31 +672,31 @@ try{
   return ''};
  A.renameCard=function(id){
   try{
-   if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มีบัตรเปลี่ยนชื่อในกระเป๋าแล้ว');
+   if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
    if(typeof window.__RENAME!=='function')return say('ระบบเปลี่ยนชื่อยังไม่พร้อม ลองใหม่อีกครั้ง');
    if(RN.busy)return say('กำลังเปลี่ยนชื่ออยู่ รอสักครู่');
    ask('เปลี่ยนชื่อตัวละคร ชื่อตอนนี้ '+(S.pname||'ผู้ฝึกตน')+' พิมพ์ชื่อใหม่ 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข เว้นวรรค แล้วกด Enter (กด Escape เพื่อยกเลิก)',v=>{
     const nm=String(v==null?'':v).replace(/\s+/g,' ').trim();
     const er=rnErr(nm);if(er){say(er);return A.renameCard(id)}
-    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' บัตรจะถูกใช้หมด ครั้งหน้าต้องเข้าสู่ระบบด้วยชื่อใหม่',async()=>{
+    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' ยันต์จะถูกใช้หมด ครั้งหน้าต้องเข้าสู่ระบบด้วยชื่อใหม่',async()=>{
      try{
       if(RN.busy)return;
-      if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มีบัตรเปลี่ยนชื่อในกระเป๋าแล้ว');
+      if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
       RN.busy=1;say('กำลังบันทึกชื่อใหม่ รอสักครู่');
       let e2='';try{e2=await window.__RENAME(nm)}catch(x){e2='เปลี่ยนชื่อไม่สำเร็จ'}
       RN.busy=0;
-      if(e2)return say(e2+' บัตรยังอยู่ในกระเป๋า');
+      if(e2)return say(e2+' ยันต์ยังอยู่ในกระเป๋า');
       const old=S.pname||'ผู้ฝึกตน';rem('rename_card');S.pname=nm;try{save()}catch(x){}
       try{sfx('levelup')}catch(x){}
       say('เปลี่ยนชื่อสำเร็จ จาก '+old+' เป็น '+nm+' ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่นี้');
       try{if(mode==='menu'&&mn&&(mn.bag||mn.t==='กระเป๋า'))invMenu(true)}catch(x){}
-     }catch(x){RN.busy=0;try{bugLog('บัตรเปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ บัตรยังอยู่ในกระเป๋า')}
+     }catch(x){RN.busy=0;try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ ยันต์ยังอยู่ในกระเป๋า')}
     })})
-  }catch(x){try{bugLog('บัตรเปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('ใช้บัตรเปลี่ยนชื่อไม่สำเร็จ')}
+  }catch(x){try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('ใช้ยันต์เปลี่ยนชื่อไม่สำเร็จ')}
  };
- try{TIPS.push('ซื้อบัตรเปลี่ยนชื่อที่ร้านของชำ ราคา 10,000 หินวิญญาณต่ำ แล้วใช้จากกระเป๋าเพื่อเปลี่ยนชื่อตัวละคร')}catch(e){}
+ try{TIPS.push('ซื้อยันต์เปลี่ยนชื่อที่ร้านของชำ ราคา 10,000 หินวิญญาณต่ำ แล้วใช้จากกระเป๋าเพื่อเปลี่ยนชื่อตัวละคร')}catch(e){}
 }
-}catch(e){console.error('R17 บัตรเปลี่ยนชื่อ',e);try{bugLog('รอบที่ 17','ใส่บัตรเปลี่ยนชื่อไม่สำเร็จ: '+e)}catch(x){}}
+}catch(e){console.error('R17 ยันต์เปลี่ยนชื่อ',e);try{bugLog('รอบที่ 17','ใส่ยันต์เปลี่ยนชื่อไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 001560]
 

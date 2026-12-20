@@ -3368,7 +3368,7 @@ try{(()=>{
  const xhit=(m,k,f)=>{try{if(!m||m.dead||!(m.hp>0))return 0;const d=hitMon(m,k,f);if(d>0)XS.n++;return d}catch(e){return 0}};
  const killIf=m=>{try{if(m&&!m.dead&&m.hp<=0)kill(m)}catch(e){}};
  const BLD=new Set();
- window.__WFX=(t,d,k)=>{if(!S.wpn||!I[S.wpn]||!t||!(d>0))return;const kd=kindOf(S.wpn),now=Date.now(),r=Math.random();XS.ok++;
+ window.__WFX=(t,d,k)=>{if(!S.wpn||!I[S.wpn]||!t||!(d>0))return;const kd=kindOf(S.wpn),now=Date.now(),r=Math.random();XS.ok++;if(HVW[kd])XS.hok=(XS.hok|0)+1;
   if(kd==='sword'){if(r<.15){xhit(t,k,.8);wfx(kd)}}
   else if(kd==='saber'){if(r<.2){xhit(t,k,.6);wfx(kd)}}
   else if(kd==='spear'){const o=MS.filter(q=>q!==t&&!q.dead&&q.hp>0&&q.z===t.z&&Math.hypot(q.x-t.x,q.y-t.y)<=2).sort((a,b)=>Math.hypot(a.x-t.x,a.y-t.y)-Math.hypot(b.x-t.x,b.y-t.y))[0];if(o){xhit(o,k,.5);killIf(o);wfx(kd)}}
@@ -3386,7 +3386,7 @@ try{(()=>{
  /* รอบ 158: ตัวตรวจอาวุธหนัก (ทุก 4 วินาที) */
  CHK.push(()=>{const o=[];try{Object.keys(HVW).forEach(k=>{const h=HVW[k];if(!WEF[k])o.push('อาวุธหนัก: ชนิด '+k+' ไม่มีในตารางอาวุธ');if(!(h.a>1&&h.a<=2&&h.r>1&&h.r<=2&&h.b>0&&h.f>=0&&h.p>0&&h.p<=1&&Number.isInteger(h.n)&&h.n>=1&&h.n<=12))o.push('อาวุธหนัก: ค่าของ '+k+' ผิด')});
    const h=hvW(),r=effRng({basic:1});if(!(Number.isFinite(r)&&r>=1.5&&r<=45*2))o.push('อาวุธหนัก: ระยะตีพื้นฐานผิดปกติ');if(h&&!(hvRad(h)>0&&hvRad(h)<=60))o.push('อาวุธหนัก: รัศมีแรงกระแทกผิดปกติ');if(!Number.isFinite(gearAtk()))o.push('อาวุธหนัก: พลังโจมตีอาวุธคำนวณผิด');
-   if(XS.ok>20&&h&&!XS.hv)o.push('อาวุธหนัก: ถืออาวุธหนักตีไปหลายครั้งแต่แรงกระแทกไม่ทำงาน')}catch(e){o.push('อาวุธหนัก: ตัวตรวจพัง '+e.message)}return o});
+   if((XS.hok|0)>20&&h&&!XS.hv)/* รอบ 255 (B255-04): นับเฉพาะครั้งที่ตีด้วยอาวุธหนัก เดิมนับทุกอาวุธ ถืออาวุธเบาตีมาก่อนแล้วเปลี่ยนเป็นอาวุธหนักจึงแจ้งผิด */o.push('อาวุธหนัก: ถืออาวุธหนักตีไปหลายครั้งแต่แรงกระแทกไม่ทำงาน')}catch(e){o.push('อาวุธหนัก: ตัวตรวจพัง '+e.message)}return o});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{[['ค้อนทดสอบ','hammer'],['ขวานทดสอบ','axe'],['ง้าวทดสอบ','halb'],['กระบองทดสอบ','staff'],['ดาบทดสอบ','saber']].forEach(([n,k])=>{let w='sword';for(const a of WRX)if(a[1].test(n)){w=a[0];break}if(w!==k||!HVW[w])is.push('อาวุธหนัก: แยกชนิด '+n+' ผิด')});if(!/อาวุธหนัก/.test(WEF.hammer[2]))is.push('อาวุธหนัก: คำอธิบายค้อนไม่บอกผลอาวุธหนัก')}catch(e){is.push('อาวุธหนัก: ตัวตรวจตอนเริ่มพัง '+e.message)}});
  setInterval(()=>{try{const now=Date.now();BLD.forEach(m=>{const b=m.bl;if(!b||m.dead||!(m.hp>0)||now>b.end){if(m.bl)delete m.bl;BLD.delete(m);return}if(now<b.nx)return;b.nx+=1000;m.hp-=b.d;try{if(m.sbid||BOSSREQ[m.k]||BOSSES.includes(m.k))BSH.note(m,b.d)}catch(e){}XS.n++;/* รอบ 199: เลือดไหลนับเป็นความเสียหายของเรา (เดิมบอสก็ไม่นับ เลือดบอสในเครื่องคนอื่นจึงไม่ลดตาม) */if(m.hp<=0){BLD.delete(m);delete m.bl;killIf(m)}})}catch(e){NL.err++}},250);
  {const ot=window.__TPO;window.__TPO=m=>{let v=1;try{v=ot?ot(m):1;if(m&&m.brk>Date.now())v*=1.15}catch(e){}return v}}
@@ -4136,7 +4136,7 @@ try{(()=>{
  /* ---------- ตัวตรวจ ---------- */
  CHK.push(()=>{const o=[];try{
   P.forEach(p=>{const z=Z.find(a=>a.id===p.id);if(!z)return o.push('ดินแดนใจกลาง: ไม่พบสถานที่ '+p.id);if(z.r[2]-z.r[0]<1999||z.r[3]-z.r[1]<1999)o.push('ดินแดนใจกลาง: '+p.n+' เล็กกว่า 2000');
-   const ms=MS.filter(m=>m.z===p.id);if(p.city){if(ms.length)o.push('ดินแดนใจกลาง: มีอสูรในเมือง '+p.n);return}
+   const ms=MS.filter(m=>m.z===p.id&&!m.duel);/* รอบ 255 (B255-02): คู่ประลองในเมืองไม่ใช่อสูร */if(p.city){if(ms.length)o.push('ดินแดนใจกลาง: มีอสูรในเมือง '+p.n);return}
    if(NL.pop[p.id]){const L=ms.filter(m=>m.k===p.mk);if(L.length<z.cnt*.9)o.push('ดินแดนใจกลาง: อสูรใน'+p.n+' เหลือน้อยผิดปกติ '+L.length);if(!ms.some(m=>m.k===p.bk))o.push('ดินแดนใจกลาง: ไม่พบบอสประจำถิ่น'+p.n);if(ms.some(m=>m.k!==p.mk&&m.k!==p.bk))o.push('ดินแดนใจกลาง: อสูรปนชนิดใน'+p.n)}
    else if(ms.length&&Date.now()-(NL.last[p.id]||0)>120000)o.push('ดินแดนใจกลาง: อสูรค้างใน'+p.n+'ที่ไม่มีคนอยู่');
    if(MAI.terr&&!MAI.terr[p.id])o.push('ดินแดนใจกลาง: '+p.n+' ไม่มีอาณาเขตอสูร');
@@ -4602,6 +4602,8 @@ try{(()=>{
   เขาเดินเข้าหา ฟันด้วยการตีปกติตามระบบอสูร และใช้วิชาที่เขาเรียนไว้ (ปรับตามขั้นและนิสัย) มีลมปราณจำกัด รักษาตัวเองได้ถ้าเรียนวิชารักษา
   พลังใกล้กันสู้นาน พลังห่างกันจบเร็ว เลือดฝ่ายใดเหลือไม่ถึงหนึ่งในสิบ การประลองจบทันที ไม่มีใครตาย เกิน 3 นาทีตัดสินจากเลือดที่เหลือ หนีออกเกิน 15 ก้าวถือว่าแพ้ */
  const DLK='dl106';const DL={m:null,iv:0};
+ /* รอบ 255 (B255-01): คู่ประลองเป็นคนไม่ใช่อสูร ลงทะเบียนเสียงคน (ชักอาวุธ ฟันกระบี่ กระทบตัว หายใจ) ขนาดตัวคน และความเร็วเดินคน ไว้ในตารางเสียงและตารางเดิน ก่อนเกิดตัว */
+ const dlReg=()=>{try{const A=window.__AUDIO;if(A&&A.MVOX&&!A.MVOX[DLK])A.MVOX[DLK]={call:'unsheathe',atk:'sw_sword',hurt:'hit_leather',die:'thud_b',br:'breath',r:1,g:.8};const Z=window.__MSIZE;if(Z&&!Z[DLK])Z[DLK]=[1,.2];const M=window.__MAI;if(M&&M.MSPD&&!(M.MSPD[DLK]>0))M.MSPD[DLK]=300}catch(e){}};
  const nSkills=(o,st)=>{const L=life(o),O=L.p5?L.p5[0]:.5,all=Object.keys(SK).filter(id=>{const k=SK[id];return k&&!k.passive&&!k.buff&&!k.heal&&Number.isFinite(k.m)}).sort((a,b)=>SK[a].m-SK[b].m);
   const n=Math.max(1,Math.min(all.length,1+Math.floor(st/6)+(O>.7?1:O<.3?-1:0)));const att=all.slice(0,n).slice(-3),hl=Object.keys(SK).find(id=>SK[id]&&SK[id].heal&&!SK[id].passive);return{att,heal:st>=10&&hl&&O>.25?hl:null}};
  function dlEnd(win,why){const m=DL.m;if(!m)return;const D=m.duel;DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;
@@ -4630,7 +4632,7 @@ try{(()=>{
   if(amt){amt=Math.floor(+amt||0);if(!(amt>=1))return say('เงินเดิมพันไม่ถูกต้อง');if(Math.floor(+S.coin||0)<amt)return say('เจ้ามีเหรียญทองไม่พอเดิมพัน');if(nGold(o)<amt)return say(N+' ส่ายหน้า เงินข้าไม่พอเดิมพันขนาดนั้น')}
   const z=zoneAt(S.x,S.y);if(!z)return say('ที่นี่ประลองไม่ได้');let px=null,py=null;for(const[dx,dy]of[[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,-2],[3,0],[0,3]]){const x=S.x+dx,y=S.y+dy;if(x<0||y<0)continue;const q=zoneAt(x,y);if(q&&q.id===z.id&&!solidAt(x,y)){px=x;py=y;break}}
   if(px==null)return say('ที่ตรงนี้แคบเกินไป ถอยออกไปที่โล่งก่อนแล้วค่อยประลอง');
-  const ns=nStat(st,L.eq),sk=nSkills(o,st);MD[DLK]={n:N,lv:st+1,hp:Math.max(1,Math.round(ns.mhp*(L.inj>0?.6:1))),atk:Math.max(1,Math.round(ns.atk)),def:Math.round(ns.def),aspd:1500,xp:0,it:[]};MRM[DLK]=st;
+  const ns=nStat(st,L.eq),sk=nSkills(o,st);MD[DLK]={n:N,lv:st+1,hp:Math.max(1,Math.round(ns.mhp*(L.inj>0?.6:1))),atk:Math.max(1,Math.round(ns.atk)),def:Math.round(ns.def),aspd:1500,xp:0,it:[],duel:1};MRM[DLK]=st;dlReg();
   S.qi-=cost;P.n++;P.f[k]=1;DB106=1;mode='play';mn=null;try{sfx('caparena')}catch(e){}
   try{spawn(z,DLK,px,py)}catch(e){DB106=0;return say('เริ่มประลองไม่สำเร็จ')}const m=MS[MS.length-1];m.tmp=1;m.ag=1;m.duel={N,k,st,amt:amt||0,t0:Date.now(),nx:Date.now()+2500,rr:Math.max(1e-6,nPow(st,L.eq))/Math.max(1,myPow()),hp0:m.hp,bud:0,bt:Date.now(),mq:Math.max(1,ns.mqi),qi:ns.mqi,sk,p5:L.p5||[.5,.5,.5,.5,.5],lose:0};
   DL.m=m;try{target=m}catch(e){}DL.iv=setInterval(dlTick,300);
