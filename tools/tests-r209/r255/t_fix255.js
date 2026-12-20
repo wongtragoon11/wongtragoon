@@ -54,11 +54,13 @@ const { pick, badSay } = require('../r218/lib218');
   const d1 = n1 && await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);const AU=window.__AUDIO;return {z:m&&m.z,duel:MD.dl106&&MD.dl106.duel,atk:MD.dl106&&MD.dl106.atk,def:MD.dl106&&MD.dl106.def,v:!!(AU.MVOX.dl106),sz:!!window.__MSIZE.dl106,sp:window.__MAI.MSPD.dl106}})()");
   T('ง1 กด Enter เลือก ขอประลองฝีมือ ได้คู่ประลอง มีเสียงคน ขนาดตัว และความเร็วเดิน 300', !!n1 && d1 && d1.duel === 1 && d1.v && d1.sz && d1.sp === 300, { n1, d1 });
   const dg = await ev("(()=>{const D=window.__AUDIO.diag();return D.problems.filter(t=>/dl106|ประลอง/.test(t))})()");
+  const t0d = await A.mark();
   for (let i = 0; i < 16; i++) { await full(); await sleep(1000) }
   const a1 = await ev("({on:window.__DL106.on(),atk:MD.dl106&&MD.dl106.atk,def:MD.dl106&&MD.dl106.def})");
+  const ys = a1.on ? [] : (await A.says(t0d)).map(String).filter(t => /ประลอง|ชนะ|แพ้|ออกจาก|ยุติ|หมดสติ|ผิดพลาด/.test(t)).slice(-4); /* รอบ 258: ถ้าการประลองจบก่อนเวลา พิมพ์ข้อความที่เกมพูดตอนจบ ไว้หาสาเหตุ */
   const cl = (await lines()).filter(t => /dl106|มีอสูรในเมือง|ความเร็วเดิน/.test(t));
   T('ง2 ระหว่างประลองตัวตรวจเสียงและตัวตรวจเบื้องหลังไม่แจ้งเรื่องคู่ประลอง ไม่แจ้งอสูรในเมือง', dg.length === 0 && cl.length === 0, { dg, cl });
-  T('ง3 ผ่านไป 16 วินาที ค่าโจมตีและป้องกันของคู่ประลองไม่ถูกตัวปรับความโหดของอสูรเปลี่ยน', !!d1 && a1.on && a1.atk === d1.atk && a1.def === d1.def, { d1, a1 });
+  T('ง3 ผ่านไป 16 วินาที ค่าโจมตีและป้องกันของคู่ประลองไม่ถูกตัวปรับความโหดของอสูรเปลี่ยน', !!d1 && a1.on && a1.atk === d1.atk && a1.def === d1.def, { d1, a1, ys });
   await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);if(m)window.__DL106.end(m);return 1})()"); await sleep(600); await A.play();
   // ประลองรอบสองกับคนอื่นที่ค่าโจมตีต่างกัน ค่าต้องเป็นของคนใหม่ ไม่ใช่ค่าที่ค้างจากรอบแรก
   let n2 = null, d2 = null; const skip = [n1];

@@ -1324,11 +1324,13 @@ try{(()=>{const SH=window.__SHIP;if(!SH||!SH.DECK)throw new Error('ไม่พ�
  const myS=()=>{const p=S.shp;return p?[p.id,p.x,p.y,p.z].join(','):''};
  setInterval(()=>{try{if(myS()!==FS.mine){FS.mine=myS();mkF()}}catch(e){}},2000);
  let busy=0;const scan=async()=>{if(busy)return;try{const V=HOOK.vc&&HOOK.vc();if(!V||!V.MP)return;const M=V.MP;if(!M.ready||M.failed||window.__MP_OFF||window.__DUP||!M.auth||!M.auth.currentUser||!M.rt)return;busy=1;
-  const me=M.auth.currentUser.uid,snap=await M.rt.get(M.rt.ref(M.rdb,'presence')),n0=V.srvNow(),m={};
+  const me=M.auth.currentUser.uid,snap=await (typeof HOOK.presAll258==='function'?HOOK.presAll258(M,25000):M.rt.get(M.rt.ref(M.rdb,'presence'))),n0=V.srvNow(),m={};
   snap.forEach(cs=>{cs.forEach(us=>{const v=us.val(),q=v&&v.sb,sb=Array.isArray(q)?q.slice(0,8):(q&&typeof q==='object'?[q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7]]:null);/* รอบที่ 46: เก็บช่องสิทธิ์แขกและทิศหัวเรือด้วย */if(!v||us.key===me||!sb||typeof v.t!=='number'||v.t<n0-75000)return;const p=m[us.key];
    if(!p||p.t<v.t)m[us.key]={c:String(cs.key),uid:String(us.key),n:String(v.n||'ผู้ฝึกตน').replace(/[^฀-๿a-zA-Z0-9 ]/g,'').trim().slice(0,20)||'ผู้ฝึกตน',sb,hl:(()=>{const h=v.hl,a=Array.isArray(h)?h.slice(0,6):(h&&typeof h==='object'?[h[0],h[1],h[2],h[3],h[4],h[5]]:null);return a&&typeof a[0]==='string'&&a[0].charAt(0)==='#'?a:null})()/* รอบ 198: ข้อมูลเรือของเจ้าของ (สิทธิ์แขก ทิศหัวเรือ สถานะ) */,t:v.t}})});
   FS.L=Object.values(m);const sig=JSON.stringify(FS.L.map(o=>[o.uid,o.n,[o.sb[0],o.sb[1],o.sb[2],o.sb[3],o.sb[4]>0?1:0,o.sb[5]],o.c]));if(sig!==FS.sig){FS.sig=sig;mkF()}}catch(e){}finally{busy=0}};
- setInterval(scan,4000);setTimeout(scan,2500);
+ /* รอบ 258: เดิมดึงตำแหน่งทั้งเกมทุก 4 วินาที ตอนนี้ใช้ก้อนเดียวกับระบบผู้ติดตาม (HOOK.presAll258 รับของที่ดึงไว้ไม่เกิน 25 วินาที) ดูทุก 20 วินาที
+    ย้ายแผนที่แล้วดูใน 1.5 วินาที อยู่โลกปัจจุบันทุก 60 วินาที ไม่ลดตอนจอดับเพราะผู้เล่นตาบอดเล่นทั้งที่จอดับ เสียงเรือขึ้นลงของคนที่อยู่ใกล้ยังมาทันทีทางข้อมูลตำแหน่งรอบตัวเหมือนเดิม (ทะเบียนบั๊ก B258-01) */
+ let nx258s=0,zk258s='';setInterval(()=>{try{const now=Date.now(),z=zoneAt(S.x,S.y),zk=z?z.id:'';if(zk!==zk258s){zk258s=zk;nx258s=Math.min(nx258s,now+1500)}if(now<nx258s)return;const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;if(!M||!M.ready||M.failed)return;nx258s=now+(z&&z.mw?60000:20000);scan()}catch(e){}},1000);
  /* ----- เสียงเรือของผู้อื่นที่จอดอยู่ใกล้ ลั่นเอี๊ยดเบาๆ ----- */
  let ambF=0;setInterval(()=>{try{if(window.__ENG2)return;const now=Date.now();if(now<ambF||!HOOK.sndAt)return;ambF=now+5000+Math.random()*5000;const z=zoneAt(S.x,S.y);if(!z)return;
   const f=W.filter(q=>q.shf&&q.z===z.id).sort((a,b)=>dist(S,a)-dist(S,b))[0];if(f&&dist(S,f)<=26)HOOK.sndAt(Math.random()<.65?'hullcreak':'creaktree',f.x,f.y-2,26,.45)}catch(e){}},1000);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797764473949">
+<meta name="ipo-build" content="1797772823148">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -10625,11 +10625,13 @@ try{(()=>{const SH=PV9.__SHIP;if(!SH||!SH.DECK)throw new Error('ไม่พบ�
  const myS=()=>{const p=S.shp;return p?[p.id,p.x,p.y,p.z].join(','):''};
  setInterval(()=>{try{if(myS()!==FS.mine){FS.mine=myS();mkF()}}catch(e){}},2000);
  let busy=0;const scan=async()=>{if(busy)return;try{const V=HOOK.vc&&HOOK.vc();if(!V||!V.MP)return;const M=V.MP;if(!M.ready||M.failed||PV9.__MP_OFF||PV9.__DUP||!M.auth||!M.auth.currentUser||!M.rt)return;busy=1;
-  const me=M.auth.currentUser.uid,snap=await M.rt.get(M.rt.ref(M.rdb,'presence')),n0=V.srvNow(),m={};
+  const me=M.auth.currentUser.uid,snap=await (typeof HOOK.presAll258==='function'?HOOK.presAll258(M,25000):M.rt.get(M.rt.ref(M.rdb,'presence'))),n0=V.srvNow(),m={};
   snap.forEach(cs=>{cs.forEach(us=>{const v=us.val(),q=v&&v.sb,sb=Array.isArray(q)?q.slice(0,8):(q&&typeof q==='object'?[q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7]]:null);/* รอบที่ 46: เก็บช่องสิทธิ์แขกและทิศหัวเรือด้วย */if(!v||us.key===me||!sb||typeof v.t!=='number'||v.t<n0-75000)return;const p=m[us.key];
    if(!p||p.t<v.t)m[us.key]={c:String(cs.key),uid:String(us.key),n:String(v.n||'ผู้ฝึกตน').replace(/[^฀-๿a-zA-Z0-9 ]/g,'').trim().slice(0,20)||'ผู้ฝึกตน',sb,hl:(()=>{const h=v.hl,a=Array.isArray(h)?h.slice(0,6):(h&&typeof h==='object'?[h[0],h[1],h[2],h[3],h[4],h[5]]:null);return a&&typeof a[0]==='string'&&a[0].charAt(0)==='#'?a:null})()/* รอบ 198: ข้อมูลเรือของเจ้าของ (สิทธิ์แขก ทิศหัวเรือ สถานะ) */,t:v.t}})});
   FS.L=Object.values(m);const sig=JSON.stringify(FS.L.map(o=>[o.uid,o.n,[o.sb[0],o.sb[1],o.sb[2],o.sb[3],o.sb[4]>0?1:0,o.sb[5]],o.c]));if(sig!==FS.sig){FS.sig=sig;mkF()}}catch(e){}finally{busy=0}};
- setInterval(scan,4000);setTimeout(scan,2500);
+ /* รอบ 258: เดิมดึงตำแหน่งทั้งเกมทุก 4 วินาที ตอนนี้ใช้ก้อนเดียวกับระบบผู้ติดตาม (HOOK.presAll258 รับของที่ดึงไว้ไม่เกิน 25 วินาที) ดูทุก 20 วินาที
+    ย้ายแผนที่แล้วดูใน 1.5 วินาที อยู่โลกปัจจุบันทุก 60 วินาที ไม่ลดตอนจอดับเพราะผู้เล่นตาบอดเล่นทั้งที่จอดับ เสียงเรือขึ้นลงของคนที่อยู่ใกล้ยังมาทันทีทางข้อมูลตำแหน่งรอบตัวเหมือนเดิม (ทะเบียนบั๊ก B258-01) */
+ let nx258s=0,zk258s='';setInterval(()=>{try{const now=Date.now(),z=zoneAt(S.x,S.y),zk=z?z.id:'';if(zk!==zk258s){zk258s=zk;nx258s=Math.min(nx258s,now+1500)}if(now<nx258s)return;const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;if(!M||!M.ready||M.failed)return;nx258s=now+(z&&z.mw?60000:20000);scan()}catch(e){}},1000);
  /* ----- เสียงเรือของผู้อื่นที่จอดอยู่ใกล้ ลั่นเอี๊ยดเบาๆ ----- */
  let ambF=0;setInterval(()=>{try{if(PV9.__ENG2)return;const now=Date.now();if(now<ambF||!HOOK.sndAt)return;ambF=now+5000+Math.random()*5000;const z=zoneAt(S.x,S.y);if(!z)return;
   const f=W.filter(q=>q.shf&&q.z===z.id).sort((a,b)=>dist(S,a)-dist(S,b))[0];if(f&&dist(S,f)<=26)HOOK.sndAt(Math.random()<.65?'hullcreak':'creaktree',f.x,f.y-2,26,.45)}catch(e){}},1000);
@@ -10670,12 +10672,27 @@ try{(()=>{
  /* ----- ผู้ติดตามของผู้เล่นอื่นที่อยู่ไกลเจ้าสำนัก: อ่านจากข้อมูลตำแหน่งทั้งเกมทุก 6 วินาที ----- */
  const cl=(t,k)=>String(t==null?'':t).replace(/[^฀-๿a-zA-Z0-9 ]/g,'').trim().slice(0,k);
  let busy=0;const scan=async()=>{if(busy)return;try{const V=HOOK.vc&&HOOK.vc();if(!V||!V.MP)return;const M=V.MP;if(!M.ready||M.failed||PV9.__MP_OFF||PV9.__DUP||!M.auth||!M.auth.currentUser||!M.rt)return;busy=1;
-  const me=M.auth.currentUser.uid,snap=await M.rt.get(M.rt.ref(M.rdb,'presence')),n0=V.srvNow(),out={},xp={};
+  const me=M.auth.currentUser.uid,snap=await HOOK.presAll258(M,4000),n0=V.srvNow(),out={},xp={};
   snap.forEach(cs=>{cs.forEach(us=>{const v=us.val(),uid=String(us.key);try{if(v&&uid!==me&&typeof v.t==='number'&&v.t>=n0-20000&&typeof v.z==='string'&&/^(mj[1-5]|bd_mr[1-5]_\d+|sw[1-4]|sr[1-6][abc])$/.test(v.z)&&typeof v.x==='number'&&typeof v.y==='number'&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(!xp[uid]||xp[uid].t<v.t))xp[uid]={id:uid,x:v.x,y:v.y,z:v.z.slice(0,20),t:v.t,c:'glob',n:String(v.n||'ผู้ฝึกตน').slice(0,20),pv:1}}catch(e){}/* รอบ 163: ผู้เล่นในเขตสู้ได้เสมอ ใช้ตรวจคนที่ตีศิษย์ของเจ้าตอนเจ้าอยู่ไกล */if(!v||uid===me||typeof v.t!=='number'||v.t<n0-75000||typeof v.sn!=='string')return;const fl=Array.isArray(v.fl)?v.fl:(v.fl&&typeof v.fl==='object'?Object.keys(v.fl).sort((a,b)=>a-b).map(k=>v.fl[k]):[]);
    const sn=cl(v.sn,16),ow=cl(v.n||'ผู้ฝึกตน',20)||'ผู้ฝึกตน';if(!sn)return;fl.slice(0,12).forEach((f0,j)=>{const f=Array.isArray(f0)?f0:(f0&&typeof f0==='object'?[0,1,2,3,4,5,6].map(i=>f0[i]):null);if(!f||typeof f[0]!=='string'||typeof f[2]!=='number'||typeof f[3]!=='number'||!(f[2]>=0&&f[3]>=0))return;const nm=cl(f[0],16);if(!nm)return;
     const id=uid+'~'+j,o={id,n:nm,x:f[2],y:f[3],t:v.t,c:'glob',a:'',q:0,lv:typeof f[4]==='number'?f[4]:-1,pv:0,z:typeof f[5]==='string'?f[5].slice(0,20):(typeof v.z==='string'?v.z.slice(0,20):''),md:typeof f[6]==='string'?f[6].slice(0,6):'fol',npc:1,sn,rk:f[1]==='e'?'e':'d',ow,sh:typeof v.sh==='string'?v.sh.slice(0,40):''};if(!out[id]||out[id].t<o.t)out[id]=o})})});
   PV9.__XLIVE=Object.values(out);PV9.__XPL163={m:xp,t:Date.now(),n:Object.keys(xp).length};try{HOOK.liveRefresh&&HOOK.liveRefresh()}catch(e){}}catch(e){}finally{busy=0}};
- setInterval(scan,6000);setTimeout(scan,3000);
+ /* รอบ 258 (20 ธ.ค. 2569): ลดการดึงตำแหน่งทั้งเกม เดิมทุกเครื่องดึงทั้งก้อนทุก 6 วินาที รวมกับระบบเรือทุก 4 วินาที เดือนธันวาคม 2569 ใช้ข้อมูลวันละ 30 ถึง 55 GB (โควตาฟรีเดือนละ 10 GB)
+    ดึงทุก 6 วินาทีเฉพาะตอนที่ต้องตัดสินการตีในเขตสู้ได้เสมอ (ตัวเองอยู่ในเขต หรือผู้ติดตามของตัวเองอยู่ในเขต HOOK.folFZ) นอกนั้นทุก 20 วินาที อยู่โลกปัจจุบันทุก 60 วินาที ย้ายแผนที่แล้วดูใหม่ใน 1.5 วินาที
+    ไม่ลดตอนจอดับ เพราะผู้เล่นตาบอดเล่นทั้งที่จอดับ (เกมถือว่าหน้าเกมเปิดอยู่เสมอ ดูตัวกันเกมหลับใน game-core.js)
+    ระบบเรือ (world-system.js) ใช้ก้อนเดียวกันผ่าน HOOK.presAll258 ไม่ดึงซ้ำ / ห้ามเพิ่มตัวดึงตำแหน่งทั้งเกมแบบวนรอบใหม่ (ทะเบียนบั๊ก B258-01) */
+ const PA258={snap:null,t:0,p:null,st:0,n:0,hit:0,ts:[]};
+ HOOK.presAll258=(M,maxAge)=>{const now=Date.now();if(PA258.snap&&now-PA258.t<maxAge){PA258.hit++;return Promise.resolve(PA258.snap)}if(PA258.p)return PA258.p;PA258.st=now;
+  const tmo=new Promise((ok,no)=>setTimeout(()=>no(new Error('ดึงตำแหน่งทั้งเกมเกิน 20 วินาที')),20000));
+  PA258.p=Promise.race([M.rt.get(M.rt.ref(M.rdb,'presence')),tmo]).then(s=>{PA258.snap=s;PA258.t=Date.now();PA258.n++;PA258.ts.push(PA258.t);if(PA258.ts.length>40)PA258.ts.splice(0,PA258.ts.length-40);return s}).finally(()=>{PA258.p=null});return PA258.p};
+ HOOK.presAllState258=()=>PA258;
+ const FZ258=/^(mj[1-5]|bd_mr[1-5]_\d+|sw[1-4]|sr[1-6][abc])$/;
+ const gap258=()=>{try{const z=zoneAt(S.x,S.y);if(z&&FZ258.test(z.id))return 6000;if(typeof HOOK.folFZ==='function')for(let j=0;j<12;j++)if(HOOK.folFZ(j))return 6000;if(z&&z.mw)return 60000}catch(e){}return 20000};
+ const rdy258=()=>{try{const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;return !!(M&&M.ready&&!M.failed&&!PV9.__MP_OFF&&!PV9.__DUP&&M.auth&&M.auth.currentUser&&M.rt)}catch(e){return false}};
+ let nx258=0,zk258='';setInterval(()=>{try{const now=Date.now(),z=zoneAt(S.x,S.y),zk=z?z.id:'';if(zk!==zk258){zk258=zk;nx258=Math.min(nx258,now+1500)}if(now<nx258||!rdy258())return;nx258=now+gap258();scan()}catch(e){}},1000);
+ CHK.push(()=>{const o=[];try{const now=Date.now();if(typeof HOOK.presAll258!=='function')o.push('รอบ 258: ตัวดึงตำแหน่งทั้งเกมแบบใช้ร่วมหาย');const k=PA258.ts.filter(t=>now-t<60000).length;if(k>20)o.push('รอบ 258: ดึงตำแหน่งทั้งเกมถี่ผิดปกติ '+k+' ครั้งในหนึ่งนาที');if(PA258.p&&now-PA258.st>30000)o.push('รอบ 258: การดึงตำแหน่งทั้งเกมค้างนานเกิน 30 วินาที')}catch(e){o.push('รอบ 258: ตัวตรวจการดึงตำแหน่งทั้งเกมทำงานพลาด')}return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(PA258.p&&Date.now()-PA258.st>30000){PA258.p=null;fx.push(['pa258','การดึงตำแหน่งทั้งเกมค้าง ล้างแล้วเริ่มใหม่'])}if(!Array.isArray(PA258.ts)){PA258.ts=[];fx.push(['pa258t','บันทึกเวลาการดึงตำแหน่งทั้งเกมเสีย ตั้งใหม่'])}});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{if(typeof HOOK.presAll258!=='function')is.push('รอบ 258: ตัวดึงตำแหน่งทั้งเกมแบบใช้ร่วมหาย')}catch(e){is.push('รอบ 258: ตัวตรวจตอนเริ่มของการดึงตำแหน่งทั้งเกมพลาด')}});
  /* ----- ข้อมูลผู้ติดตามทุกคนที่มองเห็น (ของตัวเองและของคนอื่น) ----- */
  const myUid=()=>{try{const V=HOOK.vc&&HOOK.vc();return V&&V.MP&&V.MP.auth&&V.MP.auth.currentUser?V.MP.auth.currentUser.uid:''}catch(e){return ''}};
  const MDT={fol:'เดินตามเจ้าสำนัก',roam:'เดินเล่นสำรวจแผนที่',guard:'เฝ้าจุดอยู่',go:'ทำงานตามคำสั่งเจ้าสำนัก',hunt:'ล่าอสูรอยู่'};
