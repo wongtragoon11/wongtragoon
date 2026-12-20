@@ -105,7 +105,7 @@ const QA = `(()=>{const Q=window.__ACTX&&window.__ACTX.ACT;return Q?Q.q.slice():
   // ข้อความตัวตรวจเบื้องหลังเรื่องสำนักส่วนตัวและผู้ติดตามในคอนโซลของเครื่องแรก มาจากสำนักจำลองของ ก6 (ตั้งในเขตเมือง ไม่มีอาคาร ยุบทันที ตัวตรวจของเกมจับได้ถูกต้อง) ยุบแล้วตัวตรวจว่าง จึงกรองเฉพาะสองหมวดนี้
   const fin = { ca: await A.chk(), cb: await B.chk(), da: await A.dgh(), db: await B.dgh(), ea: A.errs(/^console: BG (สำนักส่วนตัว|ผู้ติดตาม): /), eb: B.errs() };
   T('ก10 ข่าว F5 อยู่บนสุด 9 ข้อ คู่มือ U 9 ข้อเปิดได้ ไม่มีคำต้องห้าม ตัวตรวจจับตัวกันค้างและป้ายหาย ตัวซ่อมคืนได้ ตัวตรวจทุกตัวว่างทั้งสองเครื่อง ไม่มีข้อผิดพลาดในคอนโซล',
-    (nw.top === 'r222j' || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|Life In Nature|blood_killer/.test(nw.txt) &&
+    (nw.top === 'r222j' || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|เกมต้นแบบ|blood_killer/.test(nw.txt) &&
     fx.c1.some(x => /ป้ายหน้าที่เสียงประกาศ/.test(x)) && fx.c2.some(x => /ค้าง/.test(x)) && fx.fx.some(x => x[0] === 'r222k') && fx.c3.length === 0 && fx.uq === 0 && fx.use &&
     Object.values(fin).every(x => x.length === 0), { nw: [nw.top, nw.n, nw.g], gm: [gm.mode, gm.items && gm.items.length], fx, fin });
   process.exit(done('r222k'));

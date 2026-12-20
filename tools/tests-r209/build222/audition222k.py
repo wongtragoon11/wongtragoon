@@ -15,7 +15,7 @@ ZIPF, B6, XD, OUT = sys.argv[1:5]
 os.makedirs(XD, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 b6 = open(B6, encoding='utf8').read()
 game = open('/home/claude/wongtragoon/index.html', encoding='utf8').read()
-USED = set(re.findall(r'Life In Nature ที่ผู้บงการส่งมา ไฟล์ ([A-Za-z0-9_\-]+) ', game))
+USED = set(re.findall(r'เกมต้นแบบ ที่ผู้บงการส่งมา ไฟล์ ([A-Za-z0-9_\-]+) ', game))
 if len(USED) < 50: raise SystemExit('หยุด: อ่านรายชื่อไฟล์ที่เกมใช้อยู่ไม่ได้ (%d)' % len(USED))
 # ไฟล์ที่ผู้บงการเลือกในชุดที่ 6 และ 7 (ส่วนที่ 8 ยังไม่ลงเว็บตอนทำหน้านี้)
 TAKEN0 = {'questfinished', 'eat_apple', 'drink2', 'boiling4', 'fishcast', 'fishsplash3', 'turn', 'chime', 'safezoneenter', 'windandbirds', 'drawpaper', 'rocksstep1', 'ledgeland', 'gasp_m', 'gasp_f'}

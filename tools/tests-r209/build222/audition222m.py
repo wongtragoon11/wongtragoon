@@ -5,7 +5,7 @@
 import sys, os, re, json, html
 D, MAP9, B6, OUTF = sys.argv[1:5]
 game = open('/home/claude/wongtragoon/index.html', encoding='utf8').read()
-USED = set(re.findall(r'Life In Nature ที่ผู้บงการส่งมา ไฟล์ ([A-Za-z0-9_\-]+) ', game))
+USED = set(re.findall(r'เกมต้นแบบ ที่ผู้บงการส่งมา ไฟล์ ([A-Za-z0-9_\-]+) ', game))
 if len(USED) < 50: raise SystemExit('หยุด: อ่านรายชื่อไฟล์ที่เกมใช้อยู่ไม่ได้')
 REJ = set(x[1] for x in json.load(open(MAP9, encoding='utf8'))['dv'][1:])
 if len(REJ) != 22: raise SystemExit('หยุด: ตัวเลือกชุดที่ 9')

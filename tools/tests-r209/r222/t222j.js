@@ -81,7 +81,7 @@ const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)
   // ---------- ก8 ข่าวและคู่มือ ----------
   const nw = await A.ev(`(()=>{const L=NEWS.slice().sort((a,b)=>b.id-a.id),o=NEWS.find(n=>n.gd==='r222i');return {top:L[0].gd,ok:window.__R222J.nOk(),h:o&&o.h,n:(o&&o.b||[]).length,g:typeof GUIDE.r222i==='function'?GUIDE.r222i().length:0,txt:JSON.stringify(o)}})()`);
   await A.ev('(window.__GOPEN.r222i(),1)'); await sleep(300); const gm = await A.st(); await A.play();
-  T('ก8 ข่าว F5 อยู่บนสุด คู่มือ U มี 9 ข้อและเปิดได้ ไม่มีคำต้องห้าม', (nw.top === 'r222i' || /^r222[j-z]$/.test(nw.top) || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|Life In Nature|blood_killer/.test(nw.txt), { nw, gm });
+  T('ก8 ข่าว F5 อยู่บนสุด คู่มือ U มี 9 ข้อและเปิดได้ ไม่มีคำต้องห้าม', (nw.top === 'r222i' || /^r222[j-z]$/.test(nw.top) || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok && nw.n === 9 && nw.g === 9 && gm.mode === 'menu' && gm.items.length === 10 && !/นิยาย|เกมต้นแบบ|blood_killer/.test(nw.txt), { nw, gm });
   // ---------- ก9 ตัวตรวจและตัวซ่อม ----------
   // ทำในรอบประมวลผลเดียว (ตัวซ่อมของเกมทำงานทุก 3 วินาที) เลื่อนนาฬิกาในหน้าทดสอบไป 6 วินาทีเพื่อจำลองตัวกันเสียงค้าง แล้วคืนนาฬิกาจริง
   const fx = await A.ev(`(()=>{const U=window.__AUDIO,J=window.__R222J;U.ROLE.chatin.vol=1;U.ACTREG.splice(U.ACTREG.indexOf('turn'),1);delete U.PLA.sell;U.SAYM.equip='eq';window.__ACTPRIV=c=>true;HOOK.lq=3;

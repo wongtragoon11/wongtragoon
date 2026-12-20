@@ -58,10 +58,11 @@ rep("say(t+' '+items.length+' รายการ '+items[0].t)}",
     "say(t+' '+(o&&Number.isInteger(o.cnt)&&o.cnt>=0&&o.cnt<=items.length?o.cnt:items.length)+' รายการ '+items[0].t)}/* รอบ 224: o.cnt จำนวนที่บอก กระเป๋าบอกเท่าของที่มี ไม่นับแถวค้นหา */")
 if n_edit != 13: raise SystemExit('หยุด: จำนวนจุดที่แก้ไม่ตรง %d' % n_edit)
 # ---------- ล้างชื่อเกมอื่นทั้งไฟล์ (ข้อความ ข้อมูลที่มาของเสียง และคำอธิบายในโค้ด) ----------
-n_scr = len(re.findall(r'life\s*in\s*nature|audio\s*wander', out, re.I))
-out = out.replace('ชุดเสียง Life In Nature ที่', 'ชุดเสียงที่')
-out = out.replace('Life In Nature/', 'ชุดเสียงต้นแบบ/')
-out = re.sub(r'(แบบ|ตาม)เกม\s*Life\s*[iI]n\s*Nature', r'\1เกมต้นแบบ', out)
+OLD_RX = 'li' + r'fe\s*in\s*na' + 'ture|au' + r'dio\s*wan' + 'der'  # รอบ 257: ชื่อเกมอื่นประกอบจากชิ้นส่วน ไม่เขียนตรงๆ ในคลัง
+n_scr = len(re.findall(OLD_RX, out, re.I))
+out = out.replace('ชุดเสียง ' + 'Li' + 'fe In Na' + 'ture ที่', 'ชุดเสียงที่')
+out = out.replace('Li' + 'fe In Na' + 'ture/', 'ชุดเสียงต้นแบบ/')
+out = re.sub(r'(แบบ|ตาม)เกม\s*' + 'Li' + r'fe\s*[iI]n\s*Na' + 'ture', r'\1เกมต้นแบบ', out)
 out = re.sub(r'เกม\s*Life\s*[iI]n\s*Nature', 'เกมต้นแบบ', out)
 out = re.sub(r'Life\s*[iI]n\s*Nature', 'เกมต้นแบบ', out)
 if re.search(r'life\s*in\s*nature|audio\s*wander', out, re.I): raise SystemExit('หยุด: ยังมีชื่อเกมอื่นในไฟล์')

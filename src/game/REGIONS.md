@@ -257,7 +257,7 @@
 | 002490 | modern-world.js | 75 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
 | 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 71K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
-| 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/core/stateManager.js |
+| 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 19K | ดึงไฟล์ src/modern/core/stateManager.js |
 | 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 65K | ดึงไฟล์ src/modern/systems/worldSystem.js |
 | 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
@@ -280,11 +280,12 @@
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
 | 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 203K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 46K | ดึงไฟล์ src/modern/systems/marketSystem.js |
-| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 92K | ดึงไฟล์ src/modern/systems/districtSystem.js |
+| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 93K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 33K | ดึงไฟล์ src/modern/systems/trainSystem.js |
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
+| 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 33K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002750 | audio-engine.js | 4168 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 | 002760 | combat-system.js | 1660 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
 | 002770 | game-core.js | 842 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |

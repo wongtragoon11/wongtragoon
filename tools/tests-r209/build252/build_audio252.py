@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # รอบ 252: เสียงประจำของแต่ละชนิดในโลกปัจจุบัน (เสียงเก็บเข้ากระเป๋า เสียงหยิบออกมา และเสียงเคี้ยวตามชนิดอาหาร) จากชุดเสียงที่ผู้บงการส่งมา (ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว 12 ธ.ค. 2569)
 # ใช้: python3 -I build_audio252.py โฟลเดอร์ไฟล์ต้นทาง(.ogg ที่แตกจากชุดเสียง)  -> เขียน snd/ข้างไฟล์นี้ (mp3 44.1 kHz โมโน 64 kbps แบบเดียวกับรอบ 241 ถึง 249) และ snd/meta.json
-# วิธีฟัง: ทุกไฟล์ต้นทางผ่านโมเดลฟังเสียง PANNs CNN14 มาแล้วในบัญชี tools/sound-catalog/life-in-nature (tags.jsonl) ใช้เฉพาะไฟล์ที่โมเดลได้ยินเป็นเสียงจับของ (ขยำ บด แตกเปรี๊ยะ ครูด โลหะกระทบ เคี้ยว)
+# วิธีฟัง: ทุกไฟล์ต้นทางผ่านโมเดลฟังเสียง PANNs CNN14 มาแล้วในบัญชี tools/sound-catalog/pack-r222 (tags.jsonl) ใช้เฉพาะไฟล์ที่โมเดลได้ยินเป็นเสียงจับของ (ขยำ บด แตกเปรี๊ยะ ครูด โลหะกระทบ เคี้ยว)
 #   ตัดทิ้ง: ไฟล์ที่โมเดลได้ยินเป็นคนพูด (getwater_boddle 54%) ดนตรีหรือกระดิ่ง (getgift) แก้วแตก (getglass) ยานพาหนะหรือปืน (getlunchable) นก (drawlunchable) สูดจมูก (drawgift)
 #   และไฟล์สั้นหรือเบาจนโมเดลฟังไม่ออก (getapple drawapple getnut drawnut getcan drawcan getcup getfood getmeat getpaper gettowel drawbox drawbowl drawfish drawmeat drawpaper drawnapkin)
 #   ไฟล์ซ้ำทุกไบต์ใช้ครั้งเดียว (eatmeat = eatfish, eatprotein_bar = eatchocolate_bar)

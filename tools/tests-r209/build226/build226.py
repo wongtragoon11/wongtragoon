@@ -93,7 +93,7 @@ out = out[:i] + json.dumps(P1) + out[j:]; n_edit += 1
 if len(P1) != len(P0) - len(OLDN) + len(NEWN): raise SystemExit('หยุด: จำนวนในชุดเสียงหลักผิด')
 # ---------- 9 ชื่อเกมอื่น ----------
 n_cafe = out.count('CafeTycoon') + len(re.findall(r'life\s*in\s*nature|audio\s*wander', out, re.I))
-out = out.replace('ชุดเสียง Life In Nature ที่', 'ชุดเสียงที่').replace('Life In Nature/', 'ชุดเสียงต้นแบบ/')
+out = out.replace('ชุดเสียงต้นแบบ ที่', 'ชุดเสียงที่').replace('ชุดเสียงต้นแบบ/', 'ชุดเสียงต้นแบบ/')
 out = re.sub(r'(แบบ|ตาม)เกม\s*Life\s*[iI]n\s*Nature', r'\1เกมต้นแบบ', out); out = re.sub(r'Life\s*[iI]n\s*Nature', 'เกมต้นแบบ', out)
 out = re.sub(r'เกม(ร้านกาแฟ)?\s*CafeTycoon', lambda m: 'เกม' + (m.group(1) or '') + 'ต้นแบบ', out).replace('CafeTycoon', 'เกมต้นแบบ')
 if re.search(r'life\s*in\s*nature|audio\s*wander|cafe\s*tycoon', out, re.I): raise SystemExit('หยุด: ยังมีชื่อเกมอื่นในไฟล์')

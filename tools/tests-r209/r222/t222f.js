@@ -34,7 +34,7 @@ const P = { page: 'r_lnpg_1', pageflip: 'r_lnpp_1', bookclose: 'r_lnbb_1', slots
   await sleep(5000);
   const nw = await A.ev(`(()=>{const o=NEWS.find(n=>n&&n.gd==='r222e');const top=[...NEWS].sort((a,b)=>b.id-a.id)[0];return {has:!!o,top:top&&top.gd,ok:window.__R222F.nOk(),t:o&&[o.h].concat(o.b)}})()`);
   T('ข1 ข่าว F5 เสียงอัปเดตเกมชุดใหม่รอบ 222 อยู่บนสุด', nw.has && (nw.top === 'r222e' || /^r222[f-z]$/.test(nw.top || '') || /^r2(2[3-9]|[3-9]\d)/.test(nw.top || '')/* รอบ 223: ข่าวของรอบที่ใหม่กว่าอยู่บนสุดได้ */) && nw.ok, nw);
-  const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|ผู้บงการ|บัตร|Life In Nature|blood_killer/;
+  const BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|ผู้บงการ|บัตร|เกมต้นแบบ|blood_killer/;
   T('ข2 ข้อความข่าวไม่มีคำต้องห้ามและไม่เอ่ยชื่อที่มาของเสียง', !BAD.test(JSON.stringify(nw.t)), nw.t);
   const gd = await A.ev(`(()=>{const G=window.__GDX||[];const e=G.find(x=>x&&x[0]==='เสียงอัปเดตเกม คู่มือ และระบบ รอบ 222');window.__GOPEN.r222e();const m={mode,t:mn&&mn.t,n:mn&&mn.items&&mn.items.length};mode='play';mn=null;return {e:!!e,m}})()`);
   T('ข3 คู่มือละเอียดเสียงอัปเดตเกมชุดใหม่อยู่ในคู่มือ U และเปิดได้', gd.e && gd.m.mode === 'menu' && /เสียงอัปเดตเกม/.test(gd.m.t || '') && gd.m.n === 4, gd);

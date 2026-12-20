@@ -43,11 +43,11 @@ for a in A:
     ent.append([a['real'], 0, len(buf), len(mp), a['d']]); buf += mp
 reals = [a['real'] for a in A]
 if len(set(reals)) != len(reals) or len(set(a['f'] for a in A)) != len(A): raise SystemExit('หยุด: เสียงหนึ่งไฟล์มีเจ้าของมากกว่าหนึ่ง')
-SRC = 'ชุดเสียง Life In Nature ที่ผู้บงการส่งมา 12 ธ.ค. 2569 (ไฟล์ %s.ogg) ผู้บงการแจ้งว่าเจ้าของอนุญาตให้ใช้แล้ว ไม่ต้องแสดงเครดิต ตัดช่วงเงียบหัวท้าย ปรับความดังทั้งไฟล์ ไม่ดัดระดับเสียง รอบ 222'
+SRC = 'ชุดเสียงต้นแบบ ที่ผู้บงการส่งมา 12 ธ.ค. 2569 (ไฟล์ %s.ogg) ผู้บงการแจ้งว่าเจ้าของอนุญาตให้ใช้แล้ว ไม่ต้องแสดงเครดิต ตัดช่วงเงียบหัวท้าย ปรับความดังทั้งไฟล์ ไม่ดัดระดับเสียง รอบ 222'
 for a in A:
     man['al']['r_' + a['code'] + '_1'] = a['real']
     man['mv'].setdefault(a['k'], {})[a['t']] = a['code']
-    man['vok'][a['real']] = [a['t'], 'Life In Nature/' + a['f'] + '.ogg']
+    man['vok'][a['real']] = [a['t'], 'ชุดเสียงต้นแบบ/' + a['f'] + '.ogg']
     man['by'][a['real']] = SRC % a['f']
 man['e'].extend(ent)
 man['packs'][0] = {'f': 'sfx222a.bin', 'n': len(buf), 'h': fnv(bytes(buf))}

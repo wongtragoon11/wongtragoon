@@ -1840,7 +1840,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-31',c:[C_FIX,C_SYS
  'เสียงเตือนเป็นเครื่องดนตรีจีน บอสอยู่ใกล้เป็นกลองศึก เลือดน้อยเป็นกลองเบาจังหวะหัวใจ ฟื้นที่ลานเกิดเป็นระฆังกับขลุ่ยเซียว ได้ของหายากเป็นกู่เจิงกับระฆัง เข้าสังกัดสำนักเป็นฆ้อง',
  'เสียงในโฟลเดอร์ sounds ข้างไฟล์เกม (เข้าเกม ออกเกม ตาย ปราบบอส ได้ใจยุทธ์) ยังใช้ก่อนถ้ามี ถ้าโหลดไม่ได้ใช้เสียงจริงในไฟล์เกมแทน',
  'เสียงถอดรหัสเฉพาะที่ใกล้จะได้ใช้ ไม่ได้ใช้นานคืนหน่วยความจำ โทรศัพท์ไม่หน่วง ไฟล์เกมใหญ่ขึ้นเป็นราว 6 เมกะไบต์ เพราะฝังเสียงจริงไว้ในไฟล์ โหลดครั้งเดียวแล้วเล่นได้แม้เน็ตช้า',
- 'เครดิตเสียง ชุดหลักใบอนุญาต CC0 และสาธารณสมบัติ เสียงชุดใหม่รอบ 95 จาก Mixkit (Mixkit Sound Effects Free License) และ Pixabay (Pixabay Content License) จากผู้บันทึกเสียงใน freesound เช่น Nox_Sound, felix.blume, TRP, Auxide_Audio, scholzn กรมอุทยานแห่งชาติสหรัฐ (NPS) Versilian Studios, Jan Schupke (Vehicle), Vrymaa, SpaceJoe, rubberduck, Benjamin Burnes, Kenney คัดเลือกจากคลังเสียงของเกม conquest ของ hoffspot รายชื่อครบอยู่ในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม']})}catch(e){}
+ 'เครดิตเสียง ชุดหลักใบอนุญาต CC0 และสาธารณสมบัติ เสียงชุดใหม่รอบ 95 จาก Mixkit (Mixkit Sound Effects Free License) และ Pixabay (Pixabay Content License) จากผู้บันทึกเสียงใน freesound เช่น Nox_Sound, felix.blume, TRP, Auxide_Audio, scholzn กรมอุทยานแห่งชาติสหรัฐ (NPS) Versilian Studios, Jan Schupke (Vehicle), Vrymaa, SpaceJoe, rubberduck, Benjamin Burnes, Kenney คัดเลือกจากคลังเสียงใบอนุญาต CC0 และสาธารณสมบัติที่มีผู้รวบรวมไว้บน GitHub รายชื่อครบอยู่ในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม']})}catch(e){}
 
 //#endregion [game 001420]
 
