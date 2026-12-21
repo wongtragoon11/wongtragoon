@@ -76,7 +76,7 @@ const LF = 'window.__MW.sys.life', AU = 'window.__MW.sys.audio', W1 = 'window.__
   y = await hearA(async () => { await pick(A, /^หัวเราะ แบบ 1$/) }, 600); m = await A.st(); sd = await sl(A); cd = await ac(A);
   T('ค2 เลือกหัวเราะ แบบ 1 แล้วกด Enter ได้ยินเสียงหัวเราะตามเพศของตัวละคร ไม่มีเสียงพูด เมนูปิด ส่งรหัสให้คนรอบตัว', m.mode !== 'menu' && sd.includes('g:mwso17' + sex) && cd.includes('mws17' + sex) && !y.some(t => /^คุณ/.test(t)), { sd, cd, y, m: m.mode });
   await key(A, 'KeyX', 200); y = await hearA(async () => { await pick(A, /^หาว$/) }, 300); let sd4 = await sl(A), cd4 = await ac(A);
-  T('ค4 ทำท่าถัดไปก่อนเสียงท่าก่อนจบ เกมบอกให้รอสักครู่ ไม่มีเสียงและไม่ส่งรหัส', y.some(t => t === 'รอสักครู่ค่อยทำท่าต่อไป') && !sd4.some(x => /mwso/.test(x)) && !cd4.some(x => /^mws/.test(x)), { y, sd4, cd4 });
+  T('ค4 ทำท่าถัดไปก่อนเสียงท่าก่อนจบ ทำได้ทันทีไม่ต้องรอ (รอบ 262 ผู้บงการสั่งให้กดซ้ำรัวได้) ได้ยินเสียงหาว ส่งรหัสให้คนรอบตัว ไม่มีเสียงพูด (การตัดเสียงท่าก่อนตรวจใน r262/t_r262.js)', !y.some(t => /รอสักครู่/.test(t)) && sd4.includes('g:mwso09' + sex) && cd4.includes('mws09' + sex), { y, sd4, cd4 });
   T('ค3 เครื่อง B ได้ยินเสียงหัวเราะของ A', await heardB('mws17' + sex), await B.ev('window.__AUDIO.SPA.alog.slice(-5)'));
   await playMode(A); let okAll = true, info = [];
   for (const [k, n, sx] of mine) { await wait(A, `Date.now()>=(${LF}.L.emU||0)`, 12000); await key(A, 'KeyX', 300); const re = new RegExp('^' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'); await pick(A, re); await sleep(250); const s3 = await sl(A), c3 = await ac(A); const g = sx === 'n' ? 'n' : sex; const ok = s3.includes('g:mwso' + k + g) && c3.includes('mws' + k + g); okAll = okAll && ok; info.push([n, ok, s3.slice(-2), c3.slice(-2)]); await playMode(A) }

@@ -58,8 +58,8 @@ const youLeft = () => { const o = [], dir = path.join(__dirname, '../../../src/m
   await key(A, 'm', 500); await A.ev(`(mn.i=${ci},1)`); await key(A, 'Enter', 450); y = await hr(() => key(A, 'Enter', 500)); const wk = await A.ev('(()=>{const r={walk:!!walk,goal:goal&&goal.n||""};walk=false;goal=null;return r})()');
   T('ก13 เลือกสถานที่ในหมวด ล็อกเป้าแล้วเดินอัตโนมัติ', !!wk.goal && y.some(t => /^ล็อกเป้าหมาย /.test(t)), { wk, y });
   // ---------- ก ข้อความเบื้องหลังอ่านครบ และเสียงแชทไม่ถูกตัด (คำสั่ง 22:33) ----------
-  await playMode(A); await sleep(3000); const rp = await A.ev("(()=>{const now=Date.now(),L=[];for(let i=1;i<=12;i++){const t='ทดสอบข้อความยาวลำดับที่ '+i+' มีรายละเอียดยาวเกินงบตัวอักษรเดิมแน่นอน';L.push({t,k:window.__SR.kind(t),at:now-20000,c:1})}window.__SR.set(L);window.__SR.flushBg(true);return window.__SR.RP.textContent})()");
-  T('ก14 ข้อความเบื้องหลังหลายข้อความอ่านครบทุกข้อความต่อกัน ข้อความที่รอนานไม่ถูกทิ้ง ไม่บอกให้ไปอ่านในบันทึก', [...Array(12)].every((_, i) => rp.includes('ลำดับที่ ' + (i + 1) + ' ')) && !/บันทึก|และอีก|ข้ามข้อความ/.test(rp), rp.slice(0, 300));
+  await playMode(A); await sleep(3000); const rp = await A.ev("(()=>{const now=Date.now(),L=[];for(let i=1;i<=12;i++){const t='ทดสอบข้อความยาวลำดับที่ '+i+' มีรายละเอียดยาวเกินงบตัวอักษรเดิมแน่นอน';L.push({t,k:window.__SR.kind(t),at:now-1000,c:1})}window.__SR.set(L);window.__SR.flushBg(true);return window.__SR.RP.textContent})()");
+  T('ก14 ข้อความเบื้องหลังหลายข้อความอ่านครบทุกข้อความต่อกัน ไม่บอกให้ไปอ่านในบันทึก (รอบ 262 ผู้บงการสั่งห้ามพูดของเก่า ข้อความที่สดยังอ่านครบ ข้อความที่เก่าเกินอายุไม่พูด ตรวจใน r262/t_r262.js)', [...Array(12)].every((_, i) => rp.includes('ลำดับที่ ' + (i + 1) + ' ')) && !/บันทึก|และอีก|ข้ามข้อความ/.test(rp), rp.slice(0, 300));
   const AE = fs.readFileSync(path.join(__dirname, '../../../src/game/audio-engine.js'), 'utf8');
   T('ก15 เสียงใหม่ของหน้าจอไม่ตัดเสียงแชทที่กำลังดัง (ยกเว้นหน้าที่เสียงขึ้นต้นด้วย chat)', /if\(R\.bus==='ui'\)LIVE\.forEach\(x=>\{if\(x\.bus==='ui'&&!x\.fade&&!\/\^chat\//.test(AE), 0);
   // ---------- ข คำในโลกปัจจุบัน ----------

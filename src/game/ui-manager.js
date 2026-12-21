@@ -105,7 +105,7 @@ function render(){altFix();const z=zoneAt(S.x,S.y);$('stat').textContent=(mode==
 let askO=null;/* ตัวเลือกช่องพิมพ์ {num: แป้นตัวเลข, ok: ชื่อปุ่มยืนยันบนโทรศัพท์} */
 function ask(p,cb,o){prevMode=mode;mode='input';cbk=cb;askO=o||null;const i=$('in');i.hidden=false;i.value='';if(askO&&askO.pw){i.type='password';i.setAttribute('autocomplete',askO.pw==='new'?'new-password':askO.pw==='cur'?'current-password':'off')}else if(i.type!=='text'){i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: ถามรหัสผ่าน (pw: cur รหัสตอนนี้ new รหัสใหม่ gm รหัสผู้พัฒนา) ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจัน */i.setAttribute('aria-label',p);i.inputMode=askO&&askO.num?'numeric':'text';i.focus();say(p)}
 function endAsk(){const i=$('in');i.hidden=true;i.inputMode='text';if(i.type!=='text'){i.value='';i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: คืนช่องรหัสผ่านเป็นช่องข้อความ ล้างรหัสที่พิมพ์ทิ้งทันที */askO=null;mode=prevMode;$('app').focus()}
-function menu(t,items,o){try{if(!(o&&o.qty)&&QTY.open){QTY.open=false;QTY.buf=''}}catch(e){}/* รอบ 255 (B255-05): เปิดเมนูอื่นทับหน้าต่างเลือกจำนวน ล้างสถานะหน้าต่างเลือกจำนวนด้วย */if(!(mode==='menu'&&mn&&mn.t===t))sfx(/^กระเป๋า/.test(String(t))?'bagopen':'open')/* รอบ 224: กระเป๋าของร่างในโลกปัจจุบันก็ได้เสียงเปิดกระเป๋า */;/*PATCH14*/if(!items.length){say(t+' ว่างเปล่า');return}/* รอบที่ 62: กันรายการเมนูว่าง เป็นตัวเลขล้วน หรือมีคำว่า undefined (เคยเกิด: คีย์ t ซ้ำทำให้ชื่อรายการกลายเป็นเลข, ขั้นพลังไม่มีชื่อ) ซ่อมชื่อให้อ่านได้และบันทึกบั๊ก */try{const BADW=/undefined|NaN|\[object/g;items.forEach((x,i)=>{if(!x)return;if(typeof x.t!=='string'||!x.t.trim()||/^[\d\s.,]+$/.test(x.t)){const f=(x.id&&I[x.id]&&I[x.id].n)||(typeof x.n==='string'&&x.n)||'';try{bugLog('เมนูว่าง',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+JSON.stringify(x.t))}catch(e){}if(f)x.t=f;else if(typeof x.t!=='string')x.t=String(x.t==null?'':x.t)}else if(BADW.test(x.t)){BADW.lastIndex=0;try{bugLog('เมนูข้อความเสีย',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+x.t.slice(0,80))}catch(e){}x.t=x.t.replace(BADW,'').replace(/\s+/g,' ').trim()}BADW.lastIndex=0});if(typeof t==='string'&&/undefined|NaN/.test(t)){try{bugLog('เมนูหัวข้อเสีย',t.slice(0,80))}catch(e){}t=t.replace(/undefined|NaN/g,'').replace(/\s+/g,' ')}}catch(e){}mode='menu';mn=Object.assign({t,items,i:0},o||{});say(t+' '+(o&&Number.isInteger(o.cnt)&&o.cnt>=0&&o.cnt<=items.length?o.cnt:items.length)+' รายการ '+items[0].t)}/* รอบ 224: o.cnt จำนวนที่บอก กระเป๋าบอกเท่าของที่มี ไม่นับแถวค้นหา */
+function menu(t,items,o){try{if(!(o&&o.qty)&&QTY.open){QTY.open=false;QTY.buf=''}}catch(e){}/* รอบ 255 (B255-05): เปิดเมนูอื่นทับหน้าต่างเลือกจำนวน ล้างสถานะหน้าต่างเลือกจำนวนด้วย */if(!(mode==='menu'&&mn&&mn.t===t))sfx(/^กระเป๋า/.test(String(t))?'bagopen':'open')/* รอบ 224: กระเป๋าของร่างในโลกปัจจุบันก็ได้เสียงเปิดกระเป๋า */;/*PATCH14*/if(!items.length){say(t+' ว่างเปล่า');return}/* รอบที่ 62: กันรายการเมนูว่าง เป็นตัวเลขล้วน หรือมีคำว่า undefined (เคยเกิด: คีย์ t ซ้ำทำให้ชื่อรายการกลายเป็นเลข, ขั้นพลังไม่มีชื่อ) ซ่อมชื่อให้อ่านได้และบันทึกบั๊ก */try{const BADW=/undefined|NaN|\[object/g;items.forEach((x,i)=>{if(!x)return;if(typeof x.t!=='string'||!x.t.trim()||/^[\d\s.,]+$/.test(x.t)){const f=(x.id&&I[x.id]&&I[x.id].n)||(typeof x.n==='string'&&x.n)||'';try{bugLog('เมนูว่าง',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+JSON.stringify(x.t))}catch(e){}if(f)x.t=f;else if(typeof x.t!=='string')x.t=String(x.t==null?'':x.t)}else if(BADW.test(x.t)){BADW.lastIndex=0;try{bugLog('เมนูข้อความเสีย',String(t).slice(0,60)+' รายการที่ '+(i+1)+' '+x.t.slice(0,80))}catch(e){}x.t=x.t.replace(BADW,'').replace(/\s+/g,' ').trim()}BADW.lastIndex=0});if(typeof t==='string'&&/undefined|NaN/.test(t)){try{bugLog('เมนูหัวข้อเสีย',t.slice(0,80))}catch(e){}t=t.replace(/undefined|NaN/g,'').replace(/\s+/g,' ')}}catch(e){}mode='menu';mn=Object.assign({t,items,i:0},o||{});if(!(Number.isInteger(mn.i)&&mn.i>=0&&mn.i<items.length))mn.i=0;/* รอบ 262: o.i = เปิดเมนูที่รายการนี้ (เมนูท่าทางเปิดที่ท่าล่าสุด) */say(t+' '+(o&&Number.isInteger(o.cnt)&&o.cnt>=0&&o.cnt<=items.length?o.cnt:items.length)+' รายการ '+items[mn.i].t)}/* รอบ 224: o.cnt จำนวนที่บอก กระเป๋าบอกเท่าของที่มี ไม่นับแถวค้นหา */
 var confT='';/* รอบ 203: คำถามยืนยันล่าสุด เมนูโทรศัพท์แสดงเป็นหัวข้อเหนือปุ่ม ยืนยัน ยกเลิก */
 function conf(t,cb){prevMode=mode;mode='confirm';cbk=cb;confT=String(t==null?'':t);say(t+' กด Enter ยืนยัน หรือปุ่มอื่นยกเลิก')}
 
@@ -147,7 +147,7 @@ radar(){const r=S.step>=10?30:15,z=zoneAt(S.x,S.y);const l=MS.filter(m=>!m.dead&
 pradar(){say('ไม่พบผู้เล่นอื่น')},
 inv(){invMenu()},
 enter(){if(PEND){const p=PEND;PEND=null;PASS=1;try{move(p.f)}finally{PASS=0}return}if(!(S.hp>0)||!zoneAt(S.x,S.y)||!Array.isArray(S.ground))return;/* รอบที่ 5: ตายอยู่ หรือตำแหน่งผิด เก็บของไม่ได้ */const nd=ND.find(a=>!a.dead&&a.x===S.x&&a.y===S.y);if(nd){nd.dead=Date.now();if(!I[nd.id]){bugLog('เก็บของ','สมุนไพรไม่มีในรายการไอเทม '+nd.id);return}add(nd.id,1);sfx('pick');return say('เก็บ '+I[nd.id].n)}const g=S.ground.filter(a=>a&&a.x===S.x&&a.y===S.y);if(!g.length)return say('ไม่มีของให้เก็บตรงนี้');const o=[];g.forEach(a=>takeGround(a,o));sfx('pick');say(o.length?'เก็บ '+o.join(', '):'ของตรงนี้เสียหาย นำออกแล้ว')},
-del(){say('ปุ่ม Delete ใช้ได้ตอนเปิดกระเป๋า (I)')},
+del(){try{if(window.__CHATACT262&&window.__CHATACT262())return}catch(e){}/* รอบ 262: เพิ่งอ่านแชทด้วยปุ่มวงเล็บเหลี่ยม กด Delete เลือกสิ่งที่จะทำกับข้อความนั้น (ตอบกลับ) */say('ปุ่ม Delete ใช้ได้ตอนเปิดกระเป๋า (I) หรือหลังอ่านแชทด้วยปุ่มวงเล็บเหลี่ยม เพื่อตอบกลับข้อความนั้น')},
 auto(){if(auto){auto=false;return say('ปิดการใช้ทักษะอัตโนมัติ')}if(lastSlot<0)return say('กดทักษะเลข 1 ถึง 0 ก่อน แล้วค่อยกด Space');auto=true;warned=0;say('เปิดการใช้ทักษะอัตโนมัติ ช่อง '+(lastSlot+1))},
 skills(){menu('ทักษะ',S.known.map(k=>({t:SK[k].n+(S.slots.includes(k)?' ติดตั้งช่อง '+(S.slots.indexOf(k)+1):''),k})),{ent:x=>{mode='slot';mn.pick=x.k;say('ติดตั้ง '+SK[x.k].n+' ที่ปุ่มหมายเลขใด 1 ถึง 0')}})},
 hp(){const n=Date.now();say('พลังชีวิต '+Math.floor(S.hp)+' จาก '+mhp()+' ลมปราณ '+Math.floor(S.qi)+' จาก '+mqi()+(S.fear>n?' หวาดกลัวอีก '+Math.ceil((S.fear-n)/1000)+' วินาที':'')+(S.poison&&S.poison.until>n?' ติดพิษอีก '+Math.ceil((S.poison.until-n)/1000)+' วินาที':'')+(CAST.on?' กำลังรวมพลัง':''))},
@@ -183,7 +183,7 @@ msgN(){rd(1)},msgP(){rd(-1)},msgNew(){mi[ci]=S.chat[ci].length-1;rd(0)},msgOld()
 function chSend(c){try{const AU=window.__AUDIO;if(AU&&AU.play)AU.play(c===2?'chatm':c===4?'chatp':'chat',1)}catch(e){}}/* รอบ 95: เสียงส่งข้อความ แยกตามช่อง 1 โลก 2 แผนที่ 4 ส่วนตัว ไม่ซ้ำกัน */
 function msg(c,t){S.chat[c].push(t);S.chat[0].push(t);say('ส่งแล้ว');chSend(c)}
 function cat(d){let p=CATV.indexOf(ci);if(p<0)p=0;p=(p+d+CATV.length)%CATV.length;ci=CATV[p];if(!Array.isArray(S.chat[ci]))S.chat[ci]=[];say('หมวด '+CATS[ci]+' '+S.chat[ci].length+' ข้อความ')}
-function rd(d){const L=S.chat[ci];if(!L.length)return say('ไม่มีข้อความ');let i=(mi[ci]==null?L.length-1:mi[ci])+d;i=Math.max(0,Math.min(L.length-1,i));mi[ci]=i;const tx=histShow(L[i]);const t=document.createElement('div');t.textContent=tx;const lg=$('log');lg.appendChild(t);lg.scrollTop=lg.scrollHeight;
+function rd(d){const L=S.chat[ci];if(!L.length)return say('ไม่มีข้อความ');let i=(mi[ci]==null?L.length-1:mi[ci])+d;i=Math.max(0,Math.min(L.length-1,i));mi[ci]=i;try{const c9=window.__CR262;if(c9){c9.t=Date.now();c9.ci=ci;c9.i=i;c9.s=L[i]}}catch(e){}/* รอบ 262: จำข้อความที่เพิ่งอ่าน ให้ปุ่ม Delete ตอบกลับได้ */const tx=histShow(L[i]);const t=document.createElement('div');t.textContent=tx;const lg=$('log');lg.appendChild(t);lg.scrollTop=lg.scrollHeight;
  if(tts&&window.speechSynthesis&&!window.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang='th-TH';speechSynthesis.speak(u)}if(i===(d>0?L.length-1:0)&&d)beep(150,.1)}
 function cyc(d){if(!rl||!rl.length)return;let i=rl.indexOf(target);i=(i+d+rl.length)%rl.length;target=rl[i];rlT=Date.now()+8000;say('เป้า '+MD[target.k].n+' '+rel(target.x-S.x,target.y-S.y))}
 /* ===== input state machine ===== */
@@ -483,7 +483,8 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
  const CRITNOW=/^ต่อสู้ผู้เล่น: |^คู่ต่อสู้ |ฟื้นที่ลานเกิด|ร่างระเบิดตาย|^เตือน เลือดเหลือน้อย/;window.__CRITNOW=CRITNOW;let lastHitSum=0;
  /* ตัวแปรของคิวเบื้องหลังรอบที่ 13: RPBUDGET = จำนวนตัวอักษรสูงสุดต่อรอบ (ยกเว้นบรรทัดแรกที่พูดเสมอ) RPQMAX = เพดานบรรทัดที่รอพูด MS_CH = เวลาโดยประมาณต่อตัวอักษรที่ตัวอ่านหน้าจอใช้ (ต้องปรับด้วยตัวอ่านหน้าจอจริง)
     RP_MIN = ช่วงห่างต่ำสุดระหว่างรอบ RP_MAX = ช่วงห่างสูงสุดที่รอตามความยาว (ข้อความยาวมากไม่รอเกินนี้ จะได้ไม่ชนอายุทิ้งของเรื่องอันตราย) STALE_GAP = ช่วงห่างต่ำสุดของประโยคสรุปข้อความเก่า ค่าอายุทิ้ง MSGTTL กับลำดับความสำคัญ MSGPRI อยู่ตารางเดียวต้นไฟล์ */
- const RPBUDGET=90,RPQMAX=60,MS_CH=45,RP_MIN=3000,RP_MAX=30000,STALE_GAP=10000;/* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:33): อ่านทุกข้อความต่อกันจนจบ ไม่ตัดเป็น และอีก N ข้อความ ไม่ทิ้งข้อความที่รอนาน ไม่บอกให้ไปอ่านในบันทึก RPQMAX จาก 6 เป็น 60 RP_MAX จาก 6 เป็น 30 วินาที รอบถัดไปจึงไม่พูดทับข้อความยาว RPBUDGET ไม่ใช้ตัดแล้ว */
+ const RPBUDGET=90,RPQMAX=60,MS_CH=30,RP_MIN=1200,RP_MAX=6000,STALE_GAP=10000,LAT_MAX=2500,USER_GAP=700;/* รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 19:46 เสียงอ่านมาช้า กดไปนานแล้วหลายสิบวินาทีถึงพูดสิ่งที่ทำผ่านไปแล้ว บั๊ก B262-02): เดิมคิวเบื้องหลังหยุดรอทุกครั้งที่มีข้อความจากปุ่มภายใน 2.5 วินาที (เดินหรือกดต่อเนื่อง = ไม่ได้พูดเลย) และรอข้อความยาวอ่านจบได้ถึง 30 วินาที ข้อความจึงค้างแล้วพูดทีหลังนานมาก
+    แก้: ทุกข้อความต้องได้พูดภายใน LAT_MAX 2.5 วินาทีนับจากเกิด ไม่ว่าผู้เล่นกำลังกดปุ่มอยู่หรือข้อความก่อนหน้ายาวแค่ไหน รอหลังข้อความจากปุ่มแค่ USER_GAP 0.7 วินาที รอข้อความยาวไม่เกิน RP_MAX 6 วินาที ตรวจคิวทุก 0.25 วินาที ข้อความที่เก่าเกินอายุทิ้ง MSGTTL ไม่พูด (ยังอยู่ในประวัติข้อความ) ข้อความที่สดยังอ่านครบทุกบรรทัดต่อกันตามรอบ 250 *//* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:33): อ่านทุกข้อความต่อกันจนจบ ไม่ตัดเป็น และอีก N ข้อความ ไม่ทิ้งข้อความที่รอนาน ไม่บอกให้ไปอ่านในบันทึก RPQMAX จาก 6 เป็น 60 RP_MAX จาก 6 เป็น 30 วินาที รอบถัดไปจึงไม่พูดทับข้อความยาว RPBUDGET ไม่ใช้ตัดแล้ว */
  const ttlOf=k=>MSGTTL[k==='hit'?'mine':k]||8000;
  function msgKind(t){t=String(t||'');
   if(/เลือดเหลือน้อย|^เตือน |^อันตราย|ถูก.*สังหาร|ระบบตรวจพบ/.test(t))return'danger';if(/พลังรวม|^สวม|^ถอด/.test(t))return'sys';/* รอบ 124: ข้อความปุ่ม L ปุ่ม C และสวมถอดอุปกรณ์ มีคำว่า โจมตี ตามด้วยตัวเลข เดิมถูกนับเป็นหมวดต่อสู้ คนที่ปิดเสียงหมวดต่อสู้ใน F6 จึงกด L แล้วเงียบ สวมเกราะแล้วไม่บอกพลังรวม */
@@ -509,11 +510,12 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
  /* 3) ข้อความเบื้องหลัง: ทิ้งที่เก่าเกินอายุ แล้วรวมสรุปไม่เกินงบตัวอักษร พูดบรรทัดสำคัญและใหม่ก่อน รอบถัดไปรอให้พูดจบโดยประมาณ ถ้ามีเรื่องอันตรายรอสั้นลง
     ที่ทิ้งเพราะเก่าไม่พูด ถ้าเก่าตั้งแต่ 3 บรรทัดขึ้นไปบอกครั้งเดียว (ไม่ถี่กว่า 10 วินาที) force = หน้าเกมกลับมาให้เห็นอีกครั้ง */
  function flushBg(force){const now=Date.now();
-  if(bg.length){const keep=[];bg.forEach(e=>{const age=now-e.at;if(e.k==='hit'&&age>ttlOf(e.k)){/* รอบ 250 ทิ้งตามอายุเฉพาะบรรทัดโดนตี ข้อความอื่นอ่านทุกบรรทัด */MQ.old++;if(age>MQ.maxAge)MQ.maxAge=age;if(e.k!=='hit')MQ.ps++}else keep.push(e)});if(keep.length!==bg.length)bg=keep}
+  if(bg.length){const keep=[];bg.forEach(e=>{const age=now-e.at;if(age>ttlOf(e.k)){/* รอบ 262: ทุกชนิดที่เก่าเกินอายุทิ้งไม่พูด (รอบ 250 ทิ้งเฉพาะบรรทัดโดนตี ที่เหลือค้างแล้วพูดทีหลังหลายสิบวินาที) */MQ.old++;if(e.k!=='hit')MQ.drop262=(MQ.drop262|0)+1;if(age>MQ.maxAge)MQ.maxAge=age}else keep.push(e)});if(keep.length!==bg.length)bg=keep}
   if(!bg.length&&MQ.ps<3){MQ.ps=0;return}
   if(mode==='input')return;
   const hot=bg.some(e=>e.k==='danger')||(S.hp<mhp()*.3&&bg.some(e=>e.k==='hit'));
-  if(!force){if(now-lastUser<(hot?800:2500))return;if(now<bgEnd&&!hot)return}/* รอบ 250 เรื่องอันตรายไม่ต้องรอข้อความยาวอ่านจบ */
+  let o9=now;bg.forEach(e=>{if(e&&e.k!=='hit'&&e.at<o9)o9=e.at});const late=now-o9>=LAT_MAX;/* รอบ 262: มีข้อความรอครบ 2.5 วินาทีแล้ว พูดเลย ไม่รอปุ่มหรือข้อความยาว */
+  if(!force&&!late){if(now-lastUser<(hot?300:USER_GAP))return;if(now<bgEnd&&!hot)return}/* รอบ 250 เรื่องอันตรายไม่ต้องรอข้อความยาวอ่านจบ */
   lastBg=now;MQ.flushes++;
   const q=bg.splice(0);let hit=0;const rest=[];let autoLine=null;
   q.forEach(e=>{if(e.k==='hit')hit++;else if(/^ออโต้: /.test(e.t))autoLine=e.t;else{const o=rest.find(r=>r.t===e.t);if(o){o.c+=e.c||1;if(e.at>o.at)o.at=e.at}else rest.push({t:e.t,k:e.k,at:e.at,c:e.c||1})}});
@@ -523,14 +525,14 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   if(autoLine){out.push(autoLine);used+=autoLine.length}
   const pick=[];
   for(const e of rest){const s=e.c>1?e.t+' รวม '+e.c+' ครั้ง':e.t;pick.push({e,s});used+=s.length}
-  pick.sort((a,b)=>(a.e.k==='danger'?0:1)-(b.e.k==='danger'?0:1)||a.e.at-b.e.at).forEach(p=>{const age=now-p.e.at;MQ.lat.push([p.e.k,age]);if(MQ.lat.length>200)MQ.lat.shift();out.push(p.s)});
+  pick.sort((a,b)=>(a.e.k==='danger'?0:1)-(b.e.k==='danger'?0:1)||a.e.at-b.e.at).forEach(p=>{const age=now-p.e.at;MQ.lat.push([p.e.k,age]);if(MQ.lat.length>200)MQ.lat.shift();if(age>ttlOf(p.e.k))MQ.badOld++;if(age>(MQ.lmax262|0))MQ.lmax262=age;out.push(p.s)});
   MQ.said+=pick.length;
   const more=rest.length-pick.length;
   if(more>0)MQ.over+=more;/* รอบ 250 อ่านครบทุกบรรทัด more เป็น 0 เสมอ */
   if(MQ.ps>=3&&now-MQ.staleAt>STALE_GAP)MQ.staleAt=now;/* รอบ 250 ไม่บอกให้ไปอ่านในบันทึก */
   MQ.ps=0;
   if(!out.length)return;const t=out.join('. ');bgEnd=now+Math.min(RP_MAX,Math.max(RP_MIN,t.length*MS_CH));put(RP,t);ttsSay(t,false)}
- setInterval(()=>{try{flushBg()}catch(e){}},1000);
+ setInterval(()=>{try{flushBg()}catch(e){}},250);/* รอบ 262: ตรวจทุก 0.25 วินาที (เดิม 1 วินาที) */
  /* หน้าเกมกลับมาให้เห็น (ตัวจับเวลาถูกเบราว์เซอร์หน่วงตอนซ่อนหน้า): ทิ้งของเก่าตามอายุ บอกสรุปครั้งเดียว ไม่ปล่อยข้อความเก่าทะลักออกมา */
  document.addEventListener('visibilitychange',()=>{try{if(!document.hidden){MQ.vis=Date.now();flushBg(true)}}catch(e){}});
  /* 4) โหมดข้อความเงียบ: เบื้องหลังอ่านเฉพาะเรื่องด่วน (เลือดต่ำ ตาย บอสเกิด) กด V หรือ F6 สลับ */
@@ -547,6 +549,7 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   else if(!document.hidden&&bg.some(e=>e.k==='hit'&&now-e.at>2*ttlOf(e.k)+2000))o.push('ข้อความ: มีบรรทัดค้างในคิวนานกว่าสองเท่าของอายุทิ้ง');
   if(MQ.badOld>0)o.push('ข้อความ: เคยพูดข้อความที่เก่าเกินอายุทิ้ง '+MQ.badOld+' ครั้ง');
   if(MQ.replayBad>0)o.push('ข้อความ: เคยพูดแชทที่เก่าเกินกำหนดตอนเริ่มฟัง '+MQ.replayBad+' ครั้ง');
+  if(mode!=='input'&&bg.some(e=>e&&e.k!=='hit'&&now-e.at>LAT_MAX+2000))o.push('ข้อความ: มีข้อความรอพูดนานเกิน '+((LAT_MAX+2000)/1000)+' วินาที (ตัวพูดข้อความเบื้องหลังค้าง รอบ 262)');
   return o};
  CHK.push(()=>{try{return chkMsg()}catch(e){return['ตัวตรวจข้อความทำงานพลาด: '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{chkMsg().forEach(m=>is.push(m))});
@@ -555,6 +558,7 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   if(!Array.isArray(bg)){bg=[];fx.push(['mq0','คิวข้อความเบื้องหลังเสีย ตั้งใหม่แล้ว'])}
   else{const n=bg.length;bg=bg.filter(e=>e&&typeof e.t==='string'&&MSGTTL[e.k==='hit'?'mine':e.k]&&Number.isFinite(e.at));if(bg.length!==n)fx.push(['mq1','ตัดบรรทัดเสียออกจากคิวข้อความเบื้องหลังแล้ว'])}
   if(!document.hidden){const now=Date.now(),n=bg.length;bg=bg.filter(e=>now-e.at<=2*ttlOf(e.k)+2000);if(bg.length!==n){MQ.old+=n-bg.length;fx.push(['mq3','ตัดบรรทัดที่ค้างในคิวข้อความนานเกินสองเท่าของอายุทิ้งออกแล้ว (ตัวคิวไม่ได้ล้างเอง)'])}}/* ตัวล้างคิวทุก 1 วินาทีทิ้งตามอายุอยู่แล้ว บรรทัดค้างเกินสองเท่าแปลว่าตัวล้างสะดุด ตัวตรวจ chkMsg จึงฟ้อง ตัวซ่อมนี้ตัดให้ */
+  if(mode!=='input'&&bg.some(e=>e&&e.k!=='hit'&&Date.now()-e.at>LAT_MAX+2000)){bgEnd=0;lastUser=0;flushBg(true);fx.push(['mq5','ข้อความเบื้องหลังรอพูดนานเกิน พูดให้ทันทีแล้ว (รอบ 262)'])}
   const nh=bg.filter(e=>e.k!=='hit').length;if(nh>RPQMAX){capQ();fx.push(['mq2','คิวข้อความรอพูดเกินเพดาน ตัดบรรทัดสำคัญต่ำสุดออกแล้ว (ที่ระบบประวัติเก็บยังอยู่ในประวัติ)'])}
   });
  renderMob()}
@@ -675,8 +679,8 @@ function purgeLines(prefix){
  S.chat.forEach(a=>{for(let i=a.length-1;i>=0;i--)if(typeof a[i]==='string'&&a[i].indexOf(prefix)===0)a.splice(i,1)});
  try{Array.from($('log').children).forEach(c=>{if((c.textContent||'').indexOf(prefix)===0)c.remove()})}catch(e){}}
 /* ประกาศคงที่ในข้อความประจำวัน ผู้เล่นทุกคนเห็นทุกครั้งที่เข้าเกม แก้ข้อความได้ที่บรรทัดนี้ที่เดียว */
-const DAILY_ANN='ประกาศจากผู้พัฒนามรรคาเซียนออนไลน์ ข้าพเจ้าขอคารวะสหายทุกท่าน ข้าพเจ้าขออภัยสหายทุกท่าน เมื่อวันที่ 18 ธันวาคม 2569 การปรับปรุงเกมทำให้เรือเหาะส่วนตัวเดินทางไกลข้ามทะเลไปดินแดนใจกลางไม่ได้ ปลายทางข้ามทะเลหายไปจากเมนูเดินทางไกลในห้องบังคับเรือ ตอนนี้แก้ไขแล้ว ปลายทางเมืองดาวสวรรค์และท่าเรือแคว้นจ้าวกลับมาครบ ข้าพเจ้าขออภัยที่ทำให้ท่านเสียเวลา ต่อจากนี้ทุกครั้งก่อนปล่อยของใหม่ จะตรวจระบบเดิมแบบเดียวกับที่ท่านเล่นจริงก่อนเสมอ ข่าวล่าสุด 12 ธันวาคม 2569 รอบ 221 เรื่องโลกปัจจุบัน ย่านรื่นรมย์ กรุงเทพมหานคร ไปได้ทางประตูมิติในหมู่บ้านลำธารใส กดเอ็ม เลือก ประตูมิติสู่โลกปัจจุบัน เดินไปแล้วกดเอนเทอร์ ของใหม่รอบนี้ ร้านกาแฟรื่นรมย์ อยู่ฝั่งใต้ของถนนเลียบเมือง ทางตะวันออกของร้านสะดวกซื้อ เปิด 24 ชั่วโมง กดเอ็ม เลือก ประตูทางเข้าร้านกาแฟรื่นรมย์ เดินผ่านประตูกระจกเข้าไปได้ยินเสียงกระดิ่ง หนึ่ง สั่งเครื่องดื่มได้ 20 เมนู ที่เคาน์เตอร์สั่งเครื่องดื่ม กดเอนเทอร์ เลือกเมนูและความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่นของจริง สอง งานบาริสต้าแบบเกมร้านกาแฟ เดินไปหลังเคาน์เตอร์บาร์ กดเอนเทอร์ เริ่มกะ รับออเดอร์ ฟังที่ลูกค้าพูดแล้วเลือกให้ตรง ชงตามสูตรทีละขั้น เลขของขั้นไม่เปลี่ยน แล้วเสิร์ฟ ได้ค่าแรงและทิปตามดาว สาม เสียงของร้านกาแฟเป็นเสียงบันทึกจริงชุดใหม่ 14 ไฟล์ รอบก่อนหน้า โทรศัพท์มือถือ กดซี เรียกวินมอเตอร์ไซค์ผ่านโทรศัพท์ รับงานส่งของผ่านแอปไรเดอร์ และมีโหมดสั่น สินค้าใหม่ 338 อย่าง อาชีพใหม่ 17 อาชีพ ถนนเลียบเมืองมีรถเมล์ รถบรรทุก รถพ่วง ตุ๊กตุ๊ก รถสองแถว มอเตอร์ไซค์ท่อดัง และป้ายรถเมล์ กำลังทำต่อ ขึ้นรถเมล์และรถสองแถว น้ำมันรถ รถยนต์ และการต่อยตีกัน ทุกเรื่องมีในคู่มือ กดยู เลือก คู่มือละเอียดทีละเรื่อง ข้าพเจ้ายังเป็นมือใหม่บนเส้นทางการสร้างเกม เปรียบเหมือนศิษย์ที่เพิ่งก้าวเข้าประตูสำนัก ยังต้องเรียนรู้อีกมาก แต่สิ่งที่ทำให้ข้าพเจ้ามีแรงเดินต่อทุกวันคือพวกท่าน ทั้งผู้ที่เล่นทุกวัน ผู้ที่แจ้งบั๊ก ผู้ที่ให้คำแนะนำ และผู้ที่ยังอดทนรอแม้เกมจะมีข้อผิดพลาด มรรคาเซียนออนไลน์ตั้งใจสร้างขึ้นเพื่อให้ทุกคน รวมถึงผู้ที่มองไม่เห็น ได้ร่วมผจญภัยบนเส้นทางบำเพ็ญเพียรไปด้วยกันอย่างเท่าเทียม การสนับสนุนของท่านทำให้ความตั้งใจนี้เป็นจริงได้ทีละก้าว ขอบคุณที่ยังเดินบนมรรคานี้ไปด้วยกัน ขอให้ทุกท่านทะลวงขั้นสำเร็จและพบวาสนาที่ยิ่งใหญ่ ด้วยความเคารพและขอบคุณจากใจ ผู้พัฒนามรรคาเซียนออนไลน์ ข่าวเก่าทั้งหมดอยู่ในบันทึกการอัพเดท กดเอฟห้าฟังได้';/* ชุดแก้รอบ 199 ครั้งที่สอง (ผู้บงการสั่ง 5 ธ.ค.): ล้างข้อความประจำวันเก่า ใส่เรื่องบั๊กที่แก้รอบนี้ คงคำทักทายและจดหมายของผู้พัฒนาไว้ ข่าวเก่าอยู่ใน F5 ครบ ไม่ได้ลบ *//* รอบ 166 (ผู้บงการสั่ง): ประกาศประจำวันอธิบายทุกเรื่องที่ทำรอบ 161 ถึง 165 และจดหมายของผู้พัฒนา ข่าวเก่าอยู่ใน F5 *//* รอบ 165 (ผู้บงการสั่ง): ประกาศประจำวันเหลือข่าวใหม่และจดหมายของผู้พัฒนา ข่าวเก่าอยู่ใน F5 *//* รอบ 99: ผู้บงการสั่งล้างข้อความประจำวันเก่า (ดินแดนใจกลาง 15 พ.ย.) แล้วใส่สรุปงานที่แก้ล่าสุดแทน */
-const DAILY_REQ=['รอบ 221 เรื่องโลกปัจจุบัน ย่านรื่นรมย์ กรุงเทพมหานคร','ร้านกาแฟรื่นรมย์','ข้าพเจ้ายังเป็นมือใหม่','ข้าพเจ้าขออภัยสหายทุกท่าน'];/* รอบ 239 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:22): คำขออภัยเรื่องเรือเหาะข้ามทะเลไม่ได้ (บั๊ก B239-01) *//* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ประกาศประจำวันเปลี่ยนข่าวล่าสุดเป็นเรื่องโลกปัจจุบัน ข่าวเก่าอยู่ใน F5 *//* ข้อความที่ประกาศประจำวันต้องมี แก้พร้อมกับ DAILY_ANN ที่นี่ที่เดียว ตัวตรวจอยู่ในบล็อกชุดแก้รอบ 199 ครั้งที่สอง (เดิมแต่ละรอบมีตัวตรวจข่าวของตัวเอง 16 จุด ล้างประกาศทีต้องตามแก้ทุกจุด) */
+const DAILY_ANN='ประกาศจากผู้พัฒนามรรคาเซียนออนไลน์ ข้าพเจ้าขอคารวะสหายทุกท่าน อัปเดตรอบ 262 วันที่ 21 ธันวาคม 2569 มีดังนี้ หนึ่ง เสียงอ่านมาทันเหตุการณ์ ไม่ค้างแล้วมาพูดเรื่องที่ผ่านไปนานแล้ว ระหว่างเดินหรือกดปุ่มต่อเนื่องก็ได้ยินภายในไม่กี่วินาที สอง นั่งรถคันเดียวกัน เสียงท่าทางและเสียงพิมพ์ของเพื่อนดังอยู่ในรถกับท่าน ไม่ทึบเหมือนอยู่ข้างนอก คนนอกรถได้ยินเสียงคนในรถทึบลงตามตัวรถ สาม เสียงยาวของคนอื่นและเสียงร้องของอสูรขยับซ้ายขวาและดังเบาตามตำแหน่งจริงตลอดเวลา เดินสวนกันแล้วเสียงผ่านไปตามจริง ไม่ค้างอยู่ที่เดิม สี่ ทุกเมนูกดตัวอักษรตัวแรกของรายการเพื่อกระโดดไปรายการนั้นได้ เหมือนในกระเป๋า ห้า ตอบกลับแชทได้แล้ว อ่านแชทด้วยปุ่มวงเล็บเหลี่ยม แล้วกด Delete เลือกตอบกลับ คนอื่นจะได้ยินว่าท่านตอบใคร พร้อมข้อความของเขาและข้อความของท่าน หก ท่าทางกดซ้ำรัวได้ทันที เสียงท่าทาง เสียงนั่ง และเสียงลุกดังขึ้น เปิดปิดกระเป๋ารัวๆ ได้ยินเสียงครบทุกครั้ง ขอบคุณที่ยังเดินบนมรรคานี้ไปด้วยกัน ข่าวเก่าทั้งหมดอยู่ในบันทึกการอัพเดท กดเอฟห้าฟังได้';/* ชุดแก้รอบ 199 ครั้งที่สอง (ผู้บงการสั่ง 5 ธ.ค.): ล้างข้อความประจำวันเก่า ใส่เรื่องบั๊กที่แก้รอบนี้ คงคำทักทายและจดหมายของผู้พัฒนาไว้ ข่าวเก่าอยู่ใน F5 ครบ ไม่ได้ลบ *//* รอบ 166 (ผู้บงการสั่ง): ประกาศประจำวันอธิบายทุกเรื่องที่ทำรอบ 161 ถึง 165 และจดหมายของผู้พัฒนา ข่าวเก่าอยู่ใน F5 *//* รอบ 165 (ผู้บงการสั่ง): ประกาศประจำวันเหลือข่าวใหม่และจดหมายของผู้พัฒนา ข่าวเก่าอยู่ใน F5 *//* รอบ 99: ผู้บงการสั่งล้างข้อความประจำวันเก่า (ดินแดนใจกลาง 15 พ.ย.) แล้วใส่สรุปงานที่แก้ล่าสุดแทน */
+const DAILY_REQ=['อัปเดตรอบ 262','เสียงอ่านมาทันเหตุการณ์','นั่งรถคันเดียวกัน','ตอบกลับแชทได้แล้ว','กดตัวอักษรตัวแรก'];/* รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 20:12 ลบข้อความประจำวันเดิมที่ F4 ใส่ข้อความใหม่บอกสิ่งที่อัปเดตรอบนี้ ข่าวเก่าอยู่ใน F5 ครบ) *//* รอบ 239 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:22): คำขออภัยเรื่องเรือเหาะข้ามทะเลไม่ได้ (บั๊ก B239-01) *//* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ประกาศประจำวันเปลี่ยนข่าวล่าสุดเป็นเรื่องโลกปัจจุบัน ข่าวเก่าอยู่ใน F5 *//* ข้อความที่ประกาศประจำวันต้องมี แก้พร้อมกับ DAILY_ANN ที่นี่ที่เดียว ตัวตรวจอยู่ในบล็อกชุดแก้รอบ 199 ครั้งที่สอง (เดิมแต่ละรอบมีตัวตรวจข่าวของตัวเอง 16 จุด ล้างประกาศทีต้องตามแก้ทุกจุด) */
 function dailyText(){
  const d=new Date(),di=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);
  const bs=MS.filter(m=>BOSSES.includes(m.k)).map(m=>MD[m.k].n+(m.dead?' เกิดอีก '+Math.max(1,Math.ceil((respMs(m)-(Date.now()-m.dead))/60000))+' นาที':' พร้อมท้า')).join(' / ');
@@ -858,18 +862,22 @@ try{
  const bjName=x=>x&&x.id==='$a'&&S.arm&&I[S.arm]?I[S.arm].n:String((x&&x.t)||'');/* บรรทัดเกราะที่สวมอยู่ขึ้นต้นด้วย "สวมอยู่:" ใช้ชื่อเกราะจริงแทน */
  const bjKeys=s=>{const t=String(s).replace(BJ_START,'');if(!BJ_LETTER.test(t))return[];const o=[t[0].toLowerCase()];if(BJ_LEAD.includes(t[0])&&BJ_CONS.test(t.slice(1,2)))o.push(t[1]);return o};
  const bjFind=ch=>{const L=mn.items,n=L.length;for(let k=1;k<=n;k++){const j=(mn.i+k)%n;if(bjKeys(bjName(L[j])).includes(ch))return j}return -1};/* เริ่มหาจากชิ้นถัดไป วนรอบ จึงกดซ้ำแล้วไปชิ้นถัดไปที่ขึ้นต้นเหมือนกัน */
- const bjOn=()=>mode==='menu'&&!!mn&&(mn.bag||mn.t==='กระเป๋า')&&Array.isArray(mn.items)&&mn.items.length>0;/* รอบ 225: ทุกหน้าของกระเป๋าทุกโลก */
+ const bjBag=()=>!!mn&&(mn.bag||mn.t==='กระเป๋า');/* รอบ 225: ทุกหน้าของกระเป๋าทุกโลก */
+ const bjOn=()=>mode==='menu'&&!!mn&&!mn.noJump&&Array.isArray(mn.items)&&mn.items.length>0;/* รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 19:49 กดตัวอักษรนำทางได้ทุกที่เหมือนเลือกของในกระเป๋า บั๊ก B262-04): ทุกเมนูของทุกโลก (เดิมเฉพาะกระเป๋า) mn.noJump = เมนูที่ไม่ใช้ */
+ const BJ_MK=['inv','map','help','skills','equip','whoOn','npcrank','msgset','prstat','fr196','info','hp','pos','esc','enter','del','auto','fwd','back','left','right'];/* ปุ่มที่ตัวรับปุ่มใช้ตอนเปิดเมนู ตัวอักษรอังกฤษของปุ่มพวกนี้ในเมนูอื่นที่ไม่ใช่กระเป๋าทำงานตามเดิม */
  document.addEventListener('keydown',e=>{try{
   if(!bjOn()||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(mn.dig&&/^(Digit|Numpad)/.test(String(e.code||'')))return;/* รอบ 262: หน้าต่างพิมพ์ตัวเลข (เลือกจำนวน) แป้นแถวตัวเลขเป็นตัวเลขเสมอ แม้คีย์บอร์ดเป็นภาษาไทย */
   const c=e.key;if(typeof c!=='string'||c.length!==1)return;
   const thai=/[ก-ฮเ-ไ]/.test(c);if(!thai&&!/^[A-Za-z]$/.test(c))return;
   const ch=c.toLowerCase(),j=bjFind(ch);
   if(j<0&&!thai)return;/* อังกฤษที่ไม่มีของตรงกัน ใช้ปุ่มลัดเดิมตามปกติ */
+  if(!thai&&!bjBag()){let a9='';try{a9=KEYS[keyName(e)]||''}catch(x){}if(BJ_MK.includes(a9))return}/* รอบ 262: เมนูอื่น ตัวอักษรอังกฤษที่เป็นปุ่มของเมนู (L H R I M ฯลฯ) ทำงานตามเดิม */
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;/* ใช้ปุ่มตัวอักษรนี้แล้ว ไม่ส่งต่อให้ปุ่มลัดเดิมของเกม (ตำแหน่งปุ่มเดียวกันอาจเป็นปุ่มปิดกระเป๋า) */
-  if(j<0){say('ไม่มีของที่ขึ้นต้นด้วย '+c+' ในกระเป๋า',1);try{beep(150,.1)}catch(x){}return}
-  mn.i=j;say(mn.items[j].t,1);try{sfx('bagmove')}catch(x){}
+  if(j<0){say(bjBag()?'ไม่มีของที่ขึ้นต้นด้วย '+c+' ในกระเป๋า':'ไม่มีรายการที่ขึ้นต้นด้วย '+c,1);try{beep(150,.1)}catch(x){}return}
+  mn.i=j;say(mn.items[j].t,1);try{if(bjBag())sfx('bagmove');else beep(400,.03)}catch(x){}BJ262.n++
  }catch(err){}},true);/* capture = ทำงานก่อนตัวจัดการปุ่มเดิม */
- window.__BAGJUMP={keys:bjKeys,find:bjFind,name:bjName};
+ const BJ262={n:0};window.__BAGJUMP={keys:bjKeys,find:bjFind,name:bjName,on:bjOn,bag:bjBag,MK:BJ_MK,st:BJ262};
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-09',c:[C_SYS],h:'กดตัวอักษรในกระเป๋าเพื่อเลื่อนหาของ',t:'เปิดกระเป๋าแล้วกดตัวอักษรตัวแรกของชื่อของ เกมจะเลื่อนไปที่ของชิ้นนั้นให้ทันที กดซ้ำเพื่อไปชิ้นถัดไป',x:[
   'เปิดกระเป๋าด้วยปุ่ม I แล้วกดตัวอักษรตัวแรกของชื่อของ เช่น กด ย เพื่อไปที่ยันต์ กด ห เพื่อไปที่หินวิญญาณ',
   'ต้องสลับคีย์บอร์ดเป็นภาษาไทยก่อนจึงจะพิมพ์ตัวอักษรไทยได้',
@@ -1498,3 +1506,31 @@ try{(()=>{
 })()}catch(e){console.error('R203',e);try{bugLog('รอบ 203','ตั้งระบบไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002470]
+
+//#region [game 002790] รอบ 262 ตอบกลับแชท: อ่านแชทด้วยปุ่มวงเล็บเหลี่ยม แล้วกด Delete เลือกตอบกลับ
+/* ===== รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 20:12): ตอบกลับแชท
+   "เลื่อนไปแชทนั้น ... กดปุ่ม delete มันจะมีปุ่มเด้งขึ้นมาให้ทำอะไรกับแชทบ้าง ... ตอบกลับก็กด enter ... มันก็จะบอกต่อกับข้อความของคนนู้นคนนี้พร้อมกับข้อความของเขาแล้วก็พร้อมกับข้อความของเรา"
+   1 ผู้เล่นเลื่อนอ่านแชทด้วยปุ่ม [ และ ] (ตัวอ่าน rd จำข้อความที่เพิ่งอ่านไว้ที่ CR262) ภายใน 5 นาทีกด Delete (ปุ่ม Del ของแผงสัมผัส หรือเมนูโทรศัพท์) เปิดเมนู ทำอะไรกับข้อความของ ชื่อคนพูด
+   2 เลือก ตอบกลับ ชื่อ แล้ว Enter ช่องพิมพ์เปิด พิมพ์แล้ว Enter ส่งในช่องเดียวกับข้อความเดิม (แชทโลกหรือแชทแผนที่) ผ่านตัวส่งแชทเดิม msg ข้อความที่ส่ง = ตอบกลับ ชื่อ (ชื่อ พูดว่า ข้อความเดิมไม่เกิน 60 ตัวอักษร) ข้อความของเรา
+      ข้อความยาวเกินหนึ่งท่อน ตัวส่งแชทเดิมแบ่งส่งต่อกันเอง / อ่านข้อความนี้อีกครั้ง / ปิดเมนู
+   3 ข้อความส่วนตัว ข้อความระบบ และข้อความของตัวเอง ไม่มีตอบกลับ (ตัวส่งข้อความส่วนตัวอยู่ในไฟล์หวงห้าม ยังเรียกจากที่นี่ไม่ได้)
+   ไม่มีช่องใหม่ในฐานข้อมูล ไม่มีค่าใหม่ในเซฟ ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ===== */
+try{(()=>{
+ const CR=window.__CR262=window.__CR262||{t:0,ci:-1,i:-1,s:'',n:0,sent:0,err:0,last:''};
+ const CHN={'โลก':1,'แผนที่':2},WIN=300000;
+ const parse=s=>{try{const t=histPlain(String(s||'')).replace(/\u2063/g,'').replace(/ \((?:เมื่อครู่นี้|เมื่อ [^()]*ที่แล้ว)\)$/,'').trim();const m=/^\[([^\]]{1,20})\] ([^:()]{1,40}?)(?: \([^)]{0,95}\))?: ([\s\S]+)$/.exec(t);if(!m)return null;return{ch:CHN[m[1]]||0,cn:m[1],who:m[2].trim(),txt:m[3].trim(),line:t}}catch(e){return null}};
+ const clip=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n)+' ...':s};
+ const body=(p,v)=>'ตอบกลับ '+p.who+' ('+p.who+' พูดว่า '+clip(p.txt,60)+') '+String(v||'').replace(/\s+/g,' ').trim();
+ const reply=p=>{const cn=p.ch===1?'แชทโลก':'แชทแผนที่';ask('ตอบกลับ '+p.who+' ใน'+cn+' พิมพ์ข้อความแล้วกด Enter',v=>{try{endAsk();v=String(v||'').trim();if(!v)return say('ยกเลิก ไม่ได้ตอบกลับ');const b=body(p,v);CR.sent++;CR.last=b;msg(p.ch,(p.ch===1?'[โลก]':'[แผนที่]')+' คุณ: '+b)}catch(e){CR.err++;try{bugLog('ตอบกลับแชท',String(e&&e.message||e).slice(0,90))}catch(x){}}})};
+ window.__CHATACT262=()=>{try{if(mode!=='play'||!CR.t||Date.now()-CR.t>WIN)return false;const L=Array.isArray(S.chat)?S.chat[CR.ci]:null;const s=Array.isArray(L)&&L[CR.i]===CR.s?CR.s:'';if(!s)return false;const p=parse(s);if(!p)return false;CR.n++;
+   const it=[];if(p.ch&&p.who!=='คุณ')it.push({t:'ตอบกลับ '+p.who,a:'r'});it.push({t:'อ่านข้อความนี้อีกครั้ง',a:'a'},{t:'ปิดเมนู',a:'x'});
+   menu('ทำอะไรกับข้อความของ '+p.who,it,{ent:x=>{if(!x)return;if(x.a==='r'){mode='play';mn=null;return reply(p)}if(x.a==='a')return say(p.line,1);mode='play';mn=null;say('ปิดเมนู')}});return true}catch(e){CR.err++;return false}};
+ window.__CHATR262={parse,body,clip,CR};
+ try{MAIN.push(['ตอบกลับแชทที่เพิ่งอ่าน (อ่านด้วยปุ่มวงเล็บเหลี่ยม แล้วกด Delete)','Delete'])}catch(e){}
+ const chk=()=>{const o=[];try{if(typeof window.__CHATACT262!=='function')o.push('ตอบกลับแชท: ไม่มีตัวเปิดเมนู');if(!Number.isFinite(CR.t)||!Number.isInteger(CR.ci)||!Number.isInteger(CR.i))o.push('ตอบกลับแชท: ข้อมูลข้อความที่เพิ่งอ่านเสีย');if(CR.err)o.push('ตอบกลับแชท: เคยผิดพลาด '+CR.err+' ครั้ง');
+   const q=parse('[โลก] ทดสอบ (ฉายา): สวัสดี');if(!q||q.ch!==1||q.who!=='ทดสอบ'||q.txt!=='สวัสดี')o.push('ตอบกลับแชท: ตัวอ่านแชทอ่านรูปแบบแชทโลกไม่ได้');if(!/^ตอบกลับ ทดสอบ \(ทดสอบ พูดว่า สวัสดี\) ไปด้วย$/.test(body({who:'ทดสอบ',txt:'สวัสดี'},'ไปด้วย')))o.push('ตอบกลับแชท: รูปข้อความตอบกลับผิด')}catch(e){o.push('ตัวตรวจตอบกลับแชทพัง '+e.message)}return o};
+ CHK.push(chk);(window.__R5DGH=window.__R5DGH||[]).push(is=>{chk().forEach(m=>is.push(m))});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(!Number.isFinite(CR.t)||!Number.isInteger(CR.ci)||!Number.isInteger(CR.i)){CR.t=0;CR.ci=-1;CR.i=-1;CR.s='';fx.push(['cr262','ล้างข้อมูลข้อความที่เพิ่งอ่านที่เสียแล้ว'])}});
+})()}catch(e){console.error('R262',e);try{bugLog('รอบ 262','ตอบกลับแชทตั้งระบบไม่สำเร็จ: '+e)}catch(x){}}
+
+//#endregion [game 002790]

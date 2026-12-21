@@ -47,5 +47,25 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   }
   ok('จำนวนข้อในเงื่อนไขผ่านของด่านไม่น้อยกว่าจำนวนข้อในชุดทดสอบ (B261-11)', wrong.length === 0, wrong.join(' / '));
 }
+// 2.3 รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 ให้จดเป็นกฎเหล็ก ห้ามผิดพลาดอีก): ข้อตรวจคงที่ของบั๊ก B262-01 ถึง B262-07 อ่านจากไฟล์ย่อยโดยตรง ใครแก้ค่ากลับไปแบบเดิมจะไม่ผ่านทันที
+{
+  const UI = rd('src/game/ui-manager.js'), AE = rd('src/game/audio-engine.js'), CRS = rd('src/modern/systems/carSystem.js'), LFS = rd('src/modern/systems/lifeSystem.js');
+  const num = (s, re) => { const m = re.exec(s); return m ? +m[1] : NaN };
+  // B262-02 เสียงอ่านมาช้า: ทุกข้อความต้องได้พูดภายใน 3 วินาที รอข้อความยาวไม่เกิน 8 วินาที รอหลังข้อความจากปุ่มไม่เกิน 1 วินาที ตรวจคิวไม่ห่างกว่า 0.5 วินาที
+  const lat = num(UI, /LAT_MAX=(\d+)/), rpm = num(UI, /RP_MAX=(\d+)/), ug = num(UI, /USER_GAP=(\d+)/), iv = num(UI, /setInterval\(\(\)=>\{try\{flushBg\(\)\}catch\(e\)\{\}\},(\d+)\)/), msc = num(UI, /MS_CH=(\d+)/);
+  ok('เสียงอ่านไม่ช้า: LAT_MAX ไม่เกิน 3000 RP_MAX ไม่เกิน 8000 USER_GAP ไม่เกิน 1000 ตรวจคิวทุก 500 มิลลิวินาทีหรือถี่กว่า MS_CH ไม่เกิน 35 (B262-02)', lat <= 3000 && rpm <= 8000 && ug <= 1000 && iv <= 500 && msc <= 35 && /const late=now-o9>=LAT_MAX/.test(UI), JSON.stringify({ lat, rpm, ug, iv, msc }));
+  // B262-01 รถคันเดียวกัน: ช่อง plv ห้ามอยู่ในตัวกรองห้องโดยสาร ตัวเล่นเสียงผู้เล่นอื่นต้องถามระบบรถ
+  const cabk = (/const CABK=\{([^}]*)\}/.exec(AE) || [])[1] || '';
+  ok('เสียงคนในรถคันเดียวกันไม่ผ่านตัวกรองเสียงข้างนอก: ช่อง plv ไม่อยู่ใน CABK plAct ถามระบบรถ window.__MWVEH ระบบรถตั้งตัวตอบ (B262-01)', cabk.length > 0 && !/plv/.test(cabk) && /pl:1/.test(cabk) && /plv:1\.3/.test(AE) && /vehRel\(o,code\)/.test(AE) && /bus:vr&&vr\.in\?'plv':'pl'/.test(AE) && /window\.__MWVEH=vehRel/.test(CRS), cabk);
+  // B262-03 เสียงยาวค้างทิศเดิม: spOf ต้องคืนตำแหน่ง knSp ต้องลงทะเบียนตัวตามตำแหน่ง ตัวตามตำแหน่งต้องทำงานทุก 0.1 วินาที
+  ok('เสียงยาวตามตำแหน่งจริง: spOf คืน x y R knSp ลงทะเบียน sptAdd ตัวตามทำงานทุก 100 มิลลิวินาที เสียงอสูรตามตัวอสูร (B262-03)', /lp,back,x,y,R,pl:pl\?1:0\}\}/.test(AE) && /if\(nd\)sptAdd\(rec,nd,sp,/.test(AE) && /setInterval\(\(\)=>\{try\{sptTick\(\)\}catch\(e\)\{SPT\.err\+\+\}\},100\)/.test(AE) && /o:p\.o\|\|m,fo:p\.fo\|\|2/.test(AE), '');
+  // B262-04 กดตัวอักษรได้ทุกเมนู: ตัวเปิดใช้ต้องไม่จำกัดเฉพาะกระเป๋า
+  const bj = (/const bjOn=\(\)=>([^;]*);/.exec(UI) || [])[1] || '';
+  ok('กดตัวอักษรกระโดดได้ทุกเมนู ไม่จำกัดเฉพาะกระเป๋า หน้าต่างพิมพ์ตัวเลขไม่ถูกแย่ง (B262-04)', !!bj && !/mn\.bag|กระเป๋า/.test(bj) && /if\(mn\.dig&&\/\^\(Digit\|Numpad\)\//.test(UI), bj);
+  // B262-05 ท่าทางกดซ้ำได้ทันที ห้ามมีคำสั่งให้รอ
+  ok('ท่าทางกดซ้ำรัวได้ ไม่มีคำว่ารอสักครู่ค่อยทำท่าต่อไป ใช้ตัวเล่นที่ตัดเสียงก่อนหน้า (B262-05)', !/รอสักครู่ค่อยทำท่าต่อไป/.test(LFS) && /A9\.fxc\?A9\.fxc\(g,'emo'\)/.test(LFS), '');
+  // B262-07 เสียงของข้อความจากการกดปุ่มเล่นซ้ำได้เร็ว
+  ok('เสียงของข้อความที่เกิดจากการกดปุ่มเล่นซ้ำได้ทุก 0.15 วินาที (B262-07)', /x\[3\]\|\|\(n-lastInputT<500\?150:800\)/.test(AE), '');
+}
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);
