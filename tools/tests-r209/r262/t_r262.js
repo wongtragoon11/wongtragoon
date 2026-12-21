@@ -1,5 +1,5 @@
 // รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 19:46 ถึง 19:53): ชุดทดสอบแบบผู้เล่นจริง 3 เครื่อง (A คนขับ B ผู้โดยสารรถคันเดียวกัน C คนนอกรถ) บนเซิร์ฟเวอร์จำลอง
-// ซ ตอบกลับแชทและข้อความประจำวัน F4 (B262-08)
+// ซ ตอบกลับแชทและข้อความประจำวัน F4 (B262-08) ซ4 ซ5 ตอบกลับข้อความส่วนตัว (รอบ 263 B263-01)
 // ก เสียงอ่านไม่ช้า (B262-02) ข เสียงคนในรถคันเดียวกัน (B262-01) ค เสียงยาวตามตำแหน่งจริง (B262-03) ง ท่าทางกดรัวได้ ดังขึ้น นั่งลุกดังขึ้น (B262-05 B262-06)
 // จ กดตัวอักษรกระโดดในทุกเมนู (B262-04) ฉ เปิดปิดกระเป๋ารัวได้เสียงครบ (B262-07) ช ข่าวและคู่มือ ตัวตรวจว่าง
 // ใช้: node tools/tests-r209/r262/t_r262.js index.html   ตั้งค่าช่องส่วนตัวแบบผู้เล่นจริงเอง (IPO_PRIV=1) คัดลอกตัวช่วยจาก r224/t_ride224.js และ r260/t_social260.js
@@ -113,6 +113,19 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   await C.page.type('#in', 'ไปด้วยกันครับ'); await key(C, 'Enter', 800);
   const gotA = await until(A, `(S.chat[1]||[]).some(t=>String(t).indexOf(${J('ตอบกลับ ' + who + ' (' + who + ' พูดว่า ทดสอบตอบกลับสองหกสอง ไปตลาดกันไหม) ไปด้วยกันครับ')})>=0)`, 10000);
   T('ซ2 เลือกตอบกลับแล้ว Enter ช่องพิมพ์เปิด พิมพ์ข้อความแล้ว Enter เครื่อง A ได้รับแชทโลกว่า ตอบกลับ ชื่อ พร้อมข้อความเดิมของ A และข้อความของ C', m9.mode === 'input' && gotA, { mode: m9.mode, who, a: await A.ev("(S.chat[1]||[]).slice(-3)") });
+  // ---------- ซ4 ซ5 รอบ 263 ตอบกลับข้อความส่วนตัว (B263-01) A ส่งข้อความส่วนตัวหา C แล้ว C ตอบกลับด้วยปุ่ม Delete ----------
+  const an = await A.ev('S.pname'), cn = await C.ev('S.pname');
+  await A.ev(`(HOOK.pm28.send({id:${J(uc)},n:${J(cn)}},'ทดสอบส่วนตัวสองหกสาม ฝากของหน่อย'),1)`);
+  const gotP = await until(C, "(S.chat[4]||[]).some(t=>/ทดสอบส่วนตัวสองหกสาม/.test(String(t)))", 10000);
+  await playMode(C); for (let i = 0; i < 14 && (await C.ev('CATS[ci]')) !== 'ส่วนตัว'; i++) await key(C, 'Period', 250);
+  let rdP = ''; for (let i = 0; i < 6 && !/ทดสอบส่วนตัวสองหกสาม/.test(rdP); i++) { await key(C, 'BracketRight', 300); rdP = String(await C.ev('window.__CR262.s') || '') }
+  await key(C, 'Delete', 500); m = await C.st();
+  T('ซ4 C อ่านข้อความส่วนตัวของ A ด้วยปุ่มวงเล็บเหลี่ยม แล้วกด Delete เมนูมี ตอบกลับ ชื่อ A ทางข้อความส่วนตัว (เดิมไม่มีตอบกลับ)', gotP && m.mode === 'menu' && (m.items || []).includes('ตอบกลับ ' + an + ' ทางข้อความส่วนตัว'), { gotP, an, rdP, m: [m.mode, m.t, m.items] });
+  await pick(C, /^ตอบกลับ .* ทางข้อความส่วนตัว$/); const mp = await C.st(); await C.page.type('#in', 'ได้เลยครับ'); await key(C, 'Enter', 800);
+  const wantP = 'ตอบกลับ ' + an + ' (' + an + ' พูดว่า ทดสอบส่วนตัวสองหกสาม ฝากของหน่อย) ได้เลยครับ';
+  const gotPA = await until(A, `(S.chat[4]||[]).some(t=>String(t).indexOf(${J('[ส่วนตัว] ' + cn + ': ' + wantP)})===0)`, 10000);
+  const notB = await B.ev(`!(S.chat||[]).some(L=>(L||[]).some(t=>String(t).indexOf(${J(wantP)})>=0))&&!(S.chat[1]||[]).some(t=>/ทดสอบส่วนตัวสองหกสาม/.test(String(t)))`);
+  T('ซ5 เลือกตอบกลับแล้ว Enter พิมพ์ข้อความแล้ว Enter เครื่อง A ได้ข้อความส่วนตัวจาก C ว่า ตอบกลับ ชื่อ พร้อมข้อความเดิม ไม่หลุดไปแชทโลกหรือเครื่อง B', mp.mode === 'input' && gotPA && notB, { mode: mp.mode, notB, a: await A.ev('(S.chat[4]||[]).slice(-2)') });
   await playMode(C); y = await hr(C, () => key(C, 'F4', 600), 400);
   T('ซ3 กด F4 ข้อความประจำวันเป็นเรื่องอัปเดตรอบ 262 ไม่มีข้อความประจำวันเดิม', y.some(t => /อัปเดตรอบ 262/.test(t) && /ตอบกลับแชทได้แล้ว/.test(t) && !/เรือเหาะส่วนตัวเดินทางไกลข้ามทะเล/.test(t)), y.map(t => t.slice(0, 80)));
   // ---------- ช ข่าว คู่มือ สุขภาพรวม ----------
@@ -120,5 +133,5 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   T('ช1 ข่าว F5 รอบ 262 มีคู่มือละเอียดของรหัสเดียวกัน', nw.n && nw.g, nw);
   const bs = badSay(ALL); hA = await health(A); hB2 = await health(B); hc = await health(C); const er = X.map(P => (P.errors || []).filter(e => !/404|อสูรเดินเตร่|ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(e))));
   T('ช2 ไม่มีข้อความเสีย ตัวตรวจว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', bs.length === 0 && hA.ok && hB2.ok && hc.ok && er.every(e => e.length === 0), { bs: bs.slice(0, 5), A: hA.r.bad.concat(hA.c), B: hB2.r.bad.concat(hB2.c), C: hc.r.bad.concat(hc.c), er: er.map(e => e.slice(0, 3)) });
-  await H.close(); process.exit(done('รอบ 262 เสียงอ่านไม่ช้า รถคันเดียวกัน เสียงยาวตามตำแหน่ง ท่าทางกดรัว กดตัวอักษรทุกเมนู เปิดปิดกระเป๋ารัว ผู้เล่น 3 คน 27 ข้อ') ? 1 : 0);
+  await H.close(); process.exit(done('รอบ 262 เสียงอ่านไม่ช้า รถคันเดียวกัน เสียงยาวตามตำแหน่ง ท่าทางกดรัว กดตัวอักษรทุกเมนู เปิดปิดกระเป๋ารัว ตอบกลับข้อความส่วนตัว ผู้เล่น 3 คน 29 ข้อ') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2) });

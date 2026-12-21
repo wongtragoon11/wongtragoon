@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff",
+  "src/game/security-guard.js": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -34,6 +34,17 @@
      "file": "src/game/security-guard.js",
      "from": "83d80c21392ac8c29472f0f21660399422453b6e0ec3d2e7169fab9b9c98e6ce",
      "to": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-21T16:02:59.183Z",
+   "reason": "ผู้บงการ 21 ธ.ค. 2569 22:54 ตอบเรื่อง \"ตอบกลับข้อความส่วนตัวยังทำไม่ได้ เพราะต้องแก้ไฟล์หวงห้าม security-guard.js ถ้าต้องการ บอกอนุญาตเฉพาะเรื่องนี้ได้ครับ\" ว่า \"อนุญาตทำเลย ประหยัดให้ได้มากที่สุด\" (รอบ 263 แก้เฉพาะตัวรับและตัวส่งข้อความส่วนตัว: จำรหัสผู้ส่ง PM.from และ HOOK.pm28.who)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff",
+     "to": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3"
     }
    ]
   }

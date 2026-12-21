@@ -914,8 +914,8 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
     ข้อความส่วนตัวเขียนลง Realtime Database ที่ pm/{ผู้รับ}/{ผู้ส่ง} ผู้รับฟังเฉพาะกล่องของตัวเอง และลบข้อความทิ้งหลังอ่านแล้ว */
  const isPermX=isPerm;
  const PERM_PM='Realtime Database ยังไม่อนุญาตข้อความส่วนตัว ต้องเพิ่มกฎ pm ในหน้า Realtime Database > Rules ของ Firebase ก่อน';
- const PM={unsubs:[],failed:false,busy:false,lastSend:0,seen:{},on:false};
- const pushPriv=line=>{S.chat[4].push(line);S.chat[0].push(line);if(S.chat[4].length>100)S.chat[4].shift();if(S.chat[0].length>100)S.chat[0].shift()};
+ const PM={unsubs:[],failed:false,busy:false,lastSend:0,seen:{},on:false,from:new Map()};/* รอบ 263 (ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องตอบกลับข้อความส่วนตัว 21 ธ.ค. 2569 22:54): from จำรหัสผู้ส่งจริงของข้อความส่วนตัวที่เข้ามา บรรทัดในประวัติแชทต่อ id กับชื่อ ไม่เกิน 100 บรรทัด อ่านผ่าน HOOK.pm28.who ให้ปุ่ม Delete ตอบกลับถึงคนส่งจริง ไม่เดาจากชื่อ */
+ const pushPriv=(line,id,n)=>{S.chat[4].push(line);S.chat[0].push(line);if(S.chat[4].length>100)S.chat[4].shift();if(S.chat[0].length>100)S.chat[0].shift();if(id){try{PM.from.delete(line);PM.from.set(line,{id:String(id),n:String(n||'')});while(PM.from.size>100)PM.from.delete(PM.from.keys().next().value)}catch(e){}}};
  const lvTxt=v=>v.lv==null?'ไม่ทราบระดับ':realmName(Math.max(0,Math.min(R.length-1,v.lv)));
  const sendPM=async(to,text)=>{
   text=String(text||'').trim().slice(0,2000);if(!text)return say('ยกเลิก');if(text.length>120&&text.charAt(0)!=='\u2063'){const P=chatSplit(text,120);text=P[0];P.slice(1).forEach((p,k)=>setTimeout(()=>{try{sendPM(to,p)}catch(e){}},(k+1)*1200))}
@@ -952,9 +952,9 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
     try{const xf=window.__XF&&window.__XF.pm;if(xf&&xf(id,v))return}catch(e){bugLog('ส่งของ',(e&&e.message)||String(e))}/* ข้อความระบบส่งของ/ขอเก็บของ ไม่แสดงเป็นแชท (รอบที่ 18: เดิมเรียก XFpm ตรงๆ แต่ XFpm อยู่ในบล็อกแชทแมพ เรียกจากตรงนี้ไม่ถึง ผู้รับจึงไม่เคยได้ของ ตอนนี้เรียกผ่าน window.__XF) */
     if(v.m.charAt(0)==='⁣'&&v.m.charAt(1)==='X')return;/* ข้อความระบบที่ยังจัดการไม่ได้ ไม่อ่านออกเป็นแชท */
     const jm=window.__VMIN?window.__VMIN('p',id,v.n,chatJoin('p',String(v.n||''),v.m),v.t):chatJoin('p',String(v.n||''),v.m);if(jm==null)return;/* รอบ 174: ข้อความเสียง */const age=Math.max(0,srvNow()-v.t),pn=String(v.n||'ผู้ฝึกตน').slice(0,20),base='[ส่วนตัว] '+pn+': '+jm.slice(0,2000);
-    if(age>600000){pushPriv(base+' ('+agoTxt(age)+')');say('มีข้อความส่วนตัวเก่าจาก '+pn+' ส่งมาตอนเจ้าไม่อยู่ อ่านย้อนหลังได้ในหมวดส่วนตัว');return}/* เก่าเกิน 10 นาที: เก็บเข้าประวัติ ไม่อ่านเต็มข้อความ */
+    if(age>600000){pushPriv(base+' ('+agoTxt(age)+')',id,pn);say('มีข้อความส่วนตัวเก่าจาก '+pn+' ส่งมาตอนเจ้าไม่อยู่ อ่านย้อนหลังได้ในหมวดส่วนตัว');return}/* เก่าเกิน 10 นาที: เก็บเข้าประวัติ ไม่อ่านเต็มข้อความ */
     const line=age>CHAT_FRESH?base+' ('+agoTxt(age)+')':base;/* ข้อความส่วนตัวที่ส่งมาตอนยังไม่ได้ฟัง อ่านพร้อมบอกว่าส่งเมื่อกี่นาทีที่แล้ว */
-    pushPriv(line);alertIn('pm',line,age)};
+    pushPriv(line,id,pn);alertIn('pm',line,age)};
    const er=e=>{detachPM();if(isPerm(e)){PM.failed=true;say(DEVM(PERM_PM),1)}devErr('MP pm listen',e);};
    PM.unsubs=[rd.onChildAdded(r,h,er),rd.onChildChanged(r,h,er)];PM.on=true;
   }catch(e){detachPM();devErr('MP pm attach',e);}
@@ -975,7 +975,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    if(x.a==='card'){mode='play';return HOOK.tg9?HOOK.tg9.info(v):say('ยังดูข้อมูลไม่ได้')}/* รอบ 159 */
    if(x.a==='pm'){ask('พิมพ์ข้อความส่วนตัวถึง '+v.n,txt=>{mode='play';sendPM(v,txt)});return}
    say(x.t,1)}})};
- HOOK.pm28={send:(to,t)=>sendPM(to,t),fetch:m=>fetchOnline(m)};/* รอบ 196: ให้รายชื่อสหายส่งข้อความส่วนตัวและดูตำแหน่งผ่านของเดิม */
+ HOOK.pm28={send:(to,t)=>sendPM(to,t),fetch:m=>fetchOnline(m),who:s=>{const r=PM.from.get(String(s));return r?{id:r.id,n:r.n}:null}};/* รอบ 196: ให้รายชื่อสหายส่งข้อความส่วนตัวและดูตำแหน่งผ่านของเดิม */
  A.whoOn=async function(){
   if(window.__MP_OFF||!online())return say('ตอนนี้ออฟไลน์ มีเจ้าอยู่คนเดียว');
   try{
