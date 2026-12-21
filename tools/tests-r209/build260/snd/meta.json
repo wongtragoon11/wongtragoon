@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "r_mwemlm_1": {
+   "d": 2.81,
+   "l": null,
+   "bytes": 23031,
+   "info": {
+    "src": "clips/dev/119459.wav",
+    "cut": [
+     0.59,
+     3.4
+    ],
+    "heard": "Snicker 0.57 Laughter 0.42 Chuckle 0.26",
+    "d": 2.81,
+    "gain_db": 18.0,
+    "md5": "1497291048366b04f39ae0977496b167"
+   }
+  },
+  "r_mwemlf_1": {
+   "d": 2.82,
+   "l": null,
+   "bytes": 23031,
+   "info": {
+    "src": "clips/dev/93775.wav",
+    "cut": [
+     0.17,
+     2.99
+    ],
+    "heard": "Laughter 0.39 Chuckle 0.25 Speech 0.21",
+    "d": 2.82,
+    "gain_db": 12.8,
+    "md5": "c433c1ac2e327675940915fcc90182fd"
+   }
+  },
+  "r_mwemym_1": {
+   "d": 2.53,
+   "l": null,
+   "bytes": 20733,
+   "info": {
+    "src": "clips/dev/240139.wav",
+    "cut": [
+     0.55,
+     3.08
+    ],
+    "heard": "Gasp 0.64 Groan 0.14 Sigh 0.12 (คลังป้ายของโมเดลไม่มีป้ายหาว)",
+    "d": 2.53,
+    "gain_db": 2.0,
+    "md5": "930e8c7003c5bf98437b8b594bd0f128"
+   }
+  },
+  "r_mwemyf_1": {
+   "d": 2.408,
+   "l": null,
+   "bytes": 19897,
+   "info": {
+    "src": "clips/dev/371301.wav",
+    "cut": [
+     0.03,
+     2.44
+    ],
+    "heard": "Gasp 0.39 Sigh 0.31 Speech 0.12 (คลังป้ายของโมเดลไม่มีป้ายหาว)",
+    "d": 2.408,
+    "gain_db": 4.5,
+    "md5": "6b8cbbdb2745fadfe8808464eb1f6fa7"
+   }
+  },
+  "r_mwemcm_1": {
+   "d": 1.47,
+   "l": null,
+   "bytes": 12373,
+   "info": {
+    "src": "clips/dev/399624.wav",
+    "cut": [
+     1.01,
+     2.48
+    ],
+    "heard": "Cough 0.64 Throat clearing 0.17 (เลขเสียง 393733 และ 87411 ตัดแล้วป้าย Throat clearing นำ คัดออก)",
+    "d": 1.47,
+    "gain_db": -3.0,
+    "md5": "27e5458e60c6fb28dd5f050bb14c0cf6"
+   }
+  },
+  "r_mwemcf_1": {
+   "d": 1.55,
+   "l": null,
+   "bytes": 13000,
+   "info": {
+    "src": "clips/dev/87412.wav",
+    "cut": [
+     0.24,
+     1.79
+    ],
+    "heard": "Cough 0.61 Throat clearing 0.16",
+    "d": 1.55,
+    "gain_db": -3.0,
+    "md5": "57c3e6dd87947c18ece2b61976450f93"
+   }
+  },
+  "r_mwemsm_1": {
+   "d": 1.59,
+   "l": null,
+   "bytes": 13209,
+   "info": {
+    "src": "clips/dev/254884.wav",
+    "cut": [
+     0.37,
+     1.96
+    ],
+    "heard": "Sneeze 0.89 Speech 0.13 (เลขเสียง 413715 ตัดแล้วป้าย Speech นำ คัดออก)",
+    "d": 1.59,
+    "gain_db": -0.0,
+    "md5": "e912e0256f5bf9599264614fe2d38e37"
+   }
+  },
+  "r_mwemsf_1": {
+   "d": 0.69,
+   "l": null,
+   "bytes": 6104,
+   "info": {
+    "src": "clips/eval/150231.wav",
+    "cut": [
+     0.18,
+     0.87
+    ],
+    "heard": "Sneeze 0.96 Speech 0.24",
+    "d": 0.69,
+    "gain_db": 4.1,
+    "md5": "21eef9344034470facbb0f34887d6066"
+   }
+  },
+  "r_mwemhm_1": {
+   "d": 1.91,
+   "l": null,
+   "bytes": 15926,
+   "info": {
+    "src": "clips/dev/417750.wav",
+    "cut": [
+     0.01,
+     1.92
+    ],
+    "heard": "Sigh 0.50 Male speech 0.08",
+    "d": 1.91,
+    "gain_db": -0.7,
+    "md5": "c355edde6a2de38cff13514b753f5f4d"
+   }
+  },
+  "r_mwemhf_1": {
+   "d": 1.82,
+   "l": null,
+   "bytes": 15090,
+   "info": {
+    "src": "clips/dev/318089.wav",
+    "cut": [
+     0.09,
+     1.91
+    ],
+    "heard": "Sigh 0.77 Breathing 0.09",
+    "d": 1.82,
+    "gain_db": 4.6,
+    "md5": "f893ad5e87adfe91e78305ea3f7a34a3"
+   }
+  },
+  "r_mwempn_1": {
+   "d": 1.12,
+   "l": null,
+   "bytes": 9448,
+   "info": {
+    "src": "clips/dev/347231.wav",
+    "cut": [
+     0.92,
+     1.15
+    ],
+    "heard": "Clapping 0.63 หลังเรียง 4 ครั้ง",
+    "d": 1.12,
+    "gain_db": -2.9,
+    "md5": "c19a3173a4d9e91af0ec934fd118917f"
+   }
+  },
+  "r_mwemfn_1": {
+   "d": 2.0,
+   "l": null,
+   "bytes": 16553,
+   "info": {
+    "src": "clips/dev/177050.wav",
+    "cut": [
+     0.0,
+     2.0
+    ],
+    "heard": "Fart 0.88 (เลขเสียง 83093 ป้าย Fart เท่ากับ Vehicle และ 435267 ป้าย Animal นำ คัดออก)",
+    "d": 2.0,
+    "gain_db": 10.9,
+    "md5": "2831ae3f12670f6ee7f9ed2cc1d90a1a"
+   }
+  },
+  "r_mwembn_1": {
+   "d": 0.88,
+   "l": null,
+   "bytes": 7567,
+   "info": {
+    "src": "clips/eval/114585.wav",
+    "cut": [
+     0.71,
+     1.59
+    ],
+    "heard": "Burping 0.91 (เลขเสียง 218048 ป้าย Grunt นำ คัดออก)",
+    "d": 0.88,
+    "gain_db": 20.8,
+    "md5": "760aea8b789600bc71b00f4249a14fb2"
+   }
+  },
+  "r_mwemnn_1": {
+   "d": 1.06,
+   "l": null,
+   "bytes": 9030,
+   "info": {
+    "src": "clips/eval/272174.wav",
+    "cut": [
+     0.0,
+     0.19
+    ],
+    "heard": "Finger snapping 0.89 หลังเรียง 3 ครั้ง (ครั้งเดียว 0.08 ไม่ชัด ไฟล์ดีดนิ้วอื่น 6 ไฟล์ ป้าย Tick หรือ Slap นำ คัดออก)",
+    "d": 1.06,
+    "gain_db": -0.3,
+    "md5": "082f9472a4f4fa081742aaae2d53aeb2"
+   }
+  }
+ },
+ "cred": {
+  "r_mwemlm_1": "Freesound เลขเสียง 119459 ชื่อ Male Laughter.wav ผู้บันทึก Eneasz ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้ชายหัวเราะ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/119459.wav ตัดช่วงวินาที 0.59 ถึง 3.40 รอบ 260",
+  "r_mwemlf_1": "Freesound เลขเสียง 93775 ชื่อ Female Laugh.wav ผู้บันทึก rdneubauer ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้หญิงหัวเราะ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/93775.wav ตัดช่วงวินาที 0.17 ถึง 2.99 รอบ 260",
+  "r_mwemym_1": "Freesound เลขเสียง 240139 ชื่อ Yawn (Male).wav ผู้บันทึก Fortyseven203 ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้ชายหาว ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/240139.wav ตัดช่วงวินาที 0.55 ถึง 3.08 รอบ 260",
+  "r_mwemyf_1": "Freesound เลขเสียง 371301 ชื่อ B9_yawning.mp3 ผู้บันทึก Iamgiorgio ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้หญิงหาว ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/371301.wav ตัดช่วงวินาที 0.03 ถึง 2.44 รอบ 260",
+  "r_mwemcm_1": "Freesound เลขเสียง 399624 ชื่อ Man Coughing #2.MP3 ผู้บันทึก SoundsForHim ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้ชายไอ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/399624.wav ตัดช่วงวินาที 1.01 ถึง 2.48 รอบ 260",
+  "r_mwemcf_1": "Freesound เลขเสียง 87412 ชื่อ woman cough.wav ผู้บันทึก bowlingballout ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้หญิงไอ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/87412.wav ตัดช่วงวินาที 0.24 ถึง 1.79 รอบ 260",
+  "r_mwemsm_1": "Freesound เลขเสียง 254884 ชื่อ Man sneezing ผู้บันทึก jmayoff ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้ชายจาม ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/254884.wav ตัดช่วงวินาที 0.37 ถึง 1.96 รอบ 260",
+  "r_mwemsf_1": "Freesound เลขเสียง 150231 ชื่อ Female Sneeze ผู้บันทึก domvoice ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้หญิงจาม ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/eval/150231.wav ตัดช่วงวินาที 0.18 ถึง 0.87 รอบ 260",
+  "r_mwemhm_1": "Freesound เลขเสียง 417750 ชื่อ Sad male sigh :( ผู้บันทึก pfranzen ใบอนุญาต CC BY 3.0 (ให้เครดิตผู้บันทึก pfranzen) เสียงบันทึกจริง ใช้เป็นเสียงผู้ชายถอนหายใจ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/417750.wav ตัดช่วงวินาที 0.01 ถึง 1.92 รอบ 260",
+  "r_mwemhf_1": "Freesound เลขเสียง 318089 ชื่อ Sigh_3_Female ผู้บันทึก Drkvixn91 ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงผู้หญิงถอนหายใจ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/318089.wav ตัดช่วงวินาที 0.09 ถึง 1.91 รอบ 260",
+  "r_mwempn_1": "Freesound เลขเสียง 347231 ชื่อ clap.wav ผู้บันทึก BraveFrog ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงปรบมือ (ตัดเสียงปรบมือจริงครั้งเดียว เรียงเป็น 4 ครั้งห่างกันราว 0.29 วินาที) ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/347231.wav ตัดช่วงวินาที 0.92 ถึง 1.15 รอบ 260",
+  "r_mwemfn_1": "Freesound เลขเสียง 177050 ชื่อ Fart.wav ผู้บันทึก smokenweewALT ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงตด ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/dev/177050.wav ตัดช่วงวินาที 0.00 ถึง 2.00 รอบ 260",
+  "r_mwembn_1": "Freesound เลขเสียง 114585 ชื่อ Burp.aif ผู้บันทึก soundclown ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงเรอ ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/eval/114585.wav ตัดช่วงวินาที 0.71 ถึง 1.59 รอบ 260",
+  "r_mwemnn_1": "Freesound เลขเสียง 272174 ชื่อ Clear Finger Snap ผู้บันทึก Unicornaphobist ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ใช้เป็นเสียงดีดนิ้ว (ตัดเสียงดีดนิ้วจริงครั้งเดียว เรียงเป็น 3 ครั้งห่างกัน 0.42 วินาที) ในเมนูท่าทางและเสียงของโลกปัจจุบัน ดึงจากชุดข้อมูล FSD50K (Fonseca และคณะ Music Technology Group มหาวิทยาลัย Pompeu Fabra) ที่ huggingface.co/datasets/Fhrozen/FSD50k รุ่น ccf1acaff12f ไฟล์ clips/eval/272174.wav ตัดช่วงวินาที 0.00 ถึง 0.19 รอบ 260"
+ }
+}
