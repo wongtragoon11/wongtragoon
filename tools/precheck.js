@@ -70,6 +70,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // B263-04 B263-05 คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน และเสียงรถเก๋งขาดช่วง (ข้อผิดพลาดซ้ำเรื่องเดียวกับ B263-02)
   { const SG = rd('src/game/security-guard.js'), ASY = rd('src/modern/systems/audioSystem.js'), pm = num(SG, /PUSH_MOVE=(\d+)/);
     ok('ส่งตำแหน่งตอนเดินทุกก้าว PUSH_MOVE 100 ถึง 200 มิลลิวินาที ก้าวแล้วส่งทันทีผ่าน HOOK.stepAu รถเก๋งมีเสียงเครื่องต่อเนื่อง eng (B263-04 B263-05)', pm >= 100 && pm <= 200 && /stepAu=HOOK\.stepAu\|\|\[\]\)\.push\(\(\)=>\{try\{const d=\(MP\.lastW/.test(SG) && /CENG=\[/.test(ASY) && /return b\?\['',0\]:engK\(q\)\}/.test(ASY), 'PUSH_MOVE=' + pm); }
+  // B264-01 ไม่ได้ยินเสียงคนอื่นเดิน (รอบ 263 เปลี่ยนตัวส่งแต่ไม่แก้ตัวรับ)
+  { const AE = rd('src/game/audio-engine.js'), a = AE.indexOf('spOthers=function('), b = AE.indexOf('const spDiag=', a), R = a > 0 && b > a ? AE.slice(a, b) : '';
+    ok('เสียงเท้าผู้เล่นอื่นใช้ตัวจัดคิว stepPlan ไม่ลบก้าวที่ยังไม่ดังเมื่อตำแหน่งใหม่มาถึง (B264-01)', /stepPlan\(SPA\.q,v\.id,o\.se,now,k,span\)/.test(R) && !/SPA\.q\.filter\(s=>s\.id!==v\.id\)/.test(R) && num(R, /span=Math\.max\((\d+)/) <= 200, 'ตัวรับเสียงเท้า'); }
   // B262-07 เสียงของข้อความจากการกดปุ่มเล่นซ้ำได้เร็ว
   ok('เสียงของข้อความที่เกิดจากการกดปุ่มเล่นซ้ำได้ทุก 0.15 วินาที (B262-07)', /x\[3\]\|\|\(n-lastInputT<500\?150:800\)/.test(AE), '');
 }
