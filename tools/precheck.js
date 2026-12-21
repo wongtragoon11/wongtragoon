@@ -67,6 +67,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // B263-02 ก้าวซ้ายขวาเร็วแล้วเสียงรอบตัวเหมือนสโลว์โมชัน (ผู้บงการสั่งจดเป็นข้อผิดพลาดซ้ำ 21 ธ.ค. 2569 23:23)
   { const GC = rd('src/game/game-core.js'), ASY = rd('src/modern/systems/audioSystem.js');
     ok('ก้าวแล้วเสียงรอบตัวขยับทันที: move เรียก HOOK.stepAu ทุกก้าว ลูปเสียงที่มีที่มาเปลี่ยนซ้ายขวาเร็ว (BEDPAN ไม่เกิน 0.05 BEDPG ไม่เกิน 0.08) เสียงยาว SPT ช่วงละไม่เกิน 0.05 น้ำ เสียงยาว ตู้แช่ ลงทะเบียนครบ ไม่เรียกตัวจำลองจราจรทุกก้าว (B263-02)', /S\.x=nx;S\.y=ny;posNote\(\);try\{const n9=Date\.now\(\);if\(Array\.isArray\(HOOK\.stepAu\)/.test(GC) && num(AE, /BEDPAN=([\d.]+)/) <= .05 && num(AE, /BEDPG=([\d.]+)/) <= .08 && /pan\.setTargetAtTime\(p\.pan,t,\.0[1-5]\)/.test(AE) && /push\(wbTick\)/.test(AE) && /push\(\(\)=>\{try\{sptTick\(\)/.test(AE) && /COOL\.T=0;coolTick\(n\)/.test(ASY) && !/stepAu[\s\S]{0,200}vehTick\(n\)/.test(ASY), ''); }
+  // B263-04 B263-05 คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน และเสียงรถเก๋งขาดช่วง (ข้อผิดพลาดซ้ำเรื่องเดียวกับ B263-02)
+  { const SG = rd('src/game/security-guard.js'), ASY = rd('src/modern/systems/audioSystem.js'), pm = num(SG, /PUSH_MOVE=(\d+)/);
+    ok('ส่งตำแหน่งตอนเดินทุกก้าว PUSH_MOVE 100 ถึง 200 มิลลิวินาที ก้าวแล้วส่งทันทีผ่าน HOOK.stepAu รถเก๋งมีเสียงเครื่องต่อเนื่อง eng (B263-04 B263-05)', pm >= 100 && pm <= 200 && /stepAu=HOOK\.stepAu\|\|\[\]\)\.push\(\(\)=>\{try\{const d=\(MP\.lastW/.test(SG) && /CENG=\[/.test(ASY) && /return b\?\['',0\]:engK\(q\)\}/.test(ASY), 'PUSH_MOVE=' + pm); }
   // B262-07 เสียงของข้อความจากการกดปุ่มเล่นซ้ำได้เร็ว
   ok('เสียงของข้อความที่เกิดจากการกดปุ่มเล่นซ้ำได้ทุก 0.15 วินาที (B262-07)', /x\[3\]\|\|\(n-lastInputT<500\?150:800\)/.test(AE), '');
 }

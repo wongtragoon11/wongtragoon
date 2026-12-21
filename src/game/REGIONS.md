@@ -143,7 +143,7 @@
 | 001350 | security-guard.js | 215 | 295 | PATCH 27 (เพิ่มต่อท้าย) กฎเหล็ก: ของฝั่งผู้พัฒนา (ตรวจสอบระบบ ตรวจสอบเสียง เร่งแต้มท… / ['diag','spd'].forEach() |
 | 001360 | game-core.js | 372 | 768 | say() render() $('app').focus() window.__GAME_OK= |
 | 001370 | security-guard.js | 221 | 15K | PATCH GM FULL - เขียนจากโค้ดจริง ไม่มั่ว |
-| 001380 | security-guard.js | 368 | 202K | PATCH MP1 เรดาร์ผู้เล่นอื่น (กด P) + รายชื่อคนออนไลน์ (Shift+F1) ย้ายมาใช้ Realtime … |
+| 001380 | security-guard.js | 368 | 203K | PATCH MP1 เรดาร์ผู้เล่นอื่น (กด P) + รายชื่อคนออนไลน์ (Shift+F1) ย้ายมาใช้ Realtime … |
 | 001390 | security-guard.js | 2158 | 744 | PATCH QUOTA แจ้งผู้เล่นเมื่อโควตาเซิร์ฟเวอร์ฟรีเต็ม (ตั้งโดยโค้ดล็อกอินหรือระบบเรดาร… |
 | 001400 | audio-engine.js | 1838 | 2K | อัปเดต 30 ตุลาคม 2569: เสียงเดินดังทุกก้าว เปิดเมนูไม่หรี่เสียง ชุดเสียงใหม่ และแก้ต… |
 | 001410 | ui-manager.js | 776 | 7K | อัปเดต 30 ตุลาคม 2569 รอบที่ 2: ตำแหน่งผู้เล่นเรียลไทม์ ดนตรีจีนโบราณทุกสถานที่ ปีนเ… |
@@ -265,7 +265,7 @@
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 116K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 117K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/lifeSystem.js |

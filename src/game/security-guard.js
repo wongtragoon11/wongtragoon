@@ -425,7 +425,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
      2) ตัวอ่านทุกตัว (เรดาร์ P รายชื่อ Shift+F1 จำนวน K เลือกผู้รับของขวัญ เสียงฝีเท้า) รวมคนเดียวกันเหลือตำแหน่งที่ใหม่ที่สุดตำแหน่งเดียว (dedupe)
      3) ตำแหน่งเก่าของตัวเองที่ค้างในช่องอื่น ลบทิ้งเอง (ตรวจทั้งโลกครั้งแรกที่ส่งตำแหน่ง และตรวจช่องรอบตัวตลอดเวลา)
      4) บัญชีเดียวกันเปิดอยู่ 2 เครื่อง: เครื่องที่เดินล่าสุดเป็นตัวจริง เครื่องที่ยืนเฉยเกิน 10 วินาทีหยุดแสดงตำแหน่ง (yield) จนกว่าจะเดินอีกครั้ง และแจ้งเตือนผู้เล่น 1 ครั้งทุก 5 นาที */
- const PUSH_MOVE=500,PUSH_IDLE=15000,FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
+ const PUSH_MOVE=150,PUSH_FOL=500,PUSH_IDLE=15000,/* รอบ 263 (B263-04 ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องส่งตำแหน่งทุกก้าว 22 ธ.ค. 2569 00:56): กำลังเดินส่งทุกก้าว เร็วสุดทุก 0.15 วินาที (เดิม 0.5 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน ก้าวซ้ายขวาเร็วแล้วหายไป) ก้าวแล้วส่งทันทีผ่าน HOOK.stepAu ผู้ติดตามขยับยังส่งทุก 0.5 วินาทีเท่าเดิม */FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
  /* การกระทำของเจ้าให้ผู้เล่นอื่นได้ยิน (คำสั่งผู้บงการ: ทุกการกระทำต้องมีเสียงให้คนอื่นได้ยิน) ส่งในช่อง a ของตำแหน่งออนไลน์ เช่น G kfire.pick:1a = เดินอยู่ ใช้วิชาไฟ แล้วเก็บของ ลำดับที่ 1a
     สถานะ G เดิน F เหาะ M นั่งสมาธิ C ปีนเขา / ส่งทันทีที่มีการกระทำใหม่ (ไม่เกินทุก 0.15 วินาที) ถ้าเซิร์ฟเวอร์ไม่ยอมรับช่อง a (กฎฐานข้อมูลเข้มงวด) ส่งตำแหน่งต่อแบบเดิมไม่มีช่อง a ตำแหน่งจึงไม่พัง
     รอบที่ 13 (7 พ.ย. 2569) แก้ 4 อย่างให้ผู้เล่นอื่นได้ยินครบทุกการกระทำ:
@@ -462,7 +462,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
   if(MP.yieldT){if(!(actT()>MP.yieldT))return;MP.yieldT=0}/* หยุดแสดงตำแหน่งเพราะอีกเครื่องเล่นอยู่ เดินแล้วกลับมาแสดง */
   const now=Date.now(),moved=S.x!==MP.lx||S.y!==MP.ly,zz=zoneAt(S.x,S.y),zc=(zz?zz.id:'')!==MP.lz,cc=cellOf(S.x,S.y)!==MP.rcell;
   const st=ACT.ok!==false&&(ACT.dirty||actState()!==(ACT.last||'G:').charAt(0))&&now-MP.lastW>=150;
-  const fsg=((window.__PSX&&typeof window.__PSX.folSig==='function')?String(window.__PSX.folSig()):'')+(window.__PTSIG?'|'+String(window.__PTSIG()):''),fdirty=fsg!==(MP.fsig||'')&&now-MP.lastW>=PUSH_MOVE;/* ผู้ติดตามขยับ ส่งตำแหน่งใหม่ด้วย */
+  const fsg=((window.__PSX&&typeof window.__PSX.folSig==='function')?String(window.__PSX.folSig()):'')+(window.__PTSIG?'|'+String(window.__PTSIG()):''),fdirty=fsg!==(MP.fsig||'')&&now-MP.lastW>=PUSH_FOL;/* ผู้ติดตามขยับ ส่งตำแหน่งใหม่ด้วย */
   if(!((moved&&(cc||zc||now-MP.lastW>=PUSH_MOVE))||now-MP.lastW>=PUSH_IDLE||st||fdirty))return;
   MP.busy=true;
   try{
@@ -502,7 +502,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
  };
  /* ตรวจตำแหน่งของตัวเองทั้งโลก (ตอนเริ่มและทุก 20 วินาที): ตำแหน่งเก่าที่ค้างในช่องอื่นลบทิ้ง ถ้าเป็นอีกเครื่องที่เล่นอยู่ ใช้กติกาเครื่องที่เดินล่าสุดเป็นตัวจริง (ownSeen) */
  const ownScan=async uid=>{if(MP.scanBusy)return;MP.scanBusy=1;MP.scanT=Date.now();try{const snap=await MP.rt.get(MP.rt.ref(MP.rdb,'presence')),n0=srvNow();let fresh=false;snap.forEach(cs=>{if(cs.key===MP.rcell)return;const v=cs.child(uid).val();if(v){if(typeof v.t==='number'&&v.t>n0-STALE_OWN)fresh=true;ownSeen(uid,cs.key,v,n0)}});if(MP.yieldT&&!fresh&&Date.now()-MP.yieldT>STALE_OWN){MP.yieldT=0;MP.lastW=0}/* หยุดแสดงตำแหน่งเพราะเห็นสำเนาของตัวเองที่อื่น แต่ตอนนี้ไม่เหลือสำเนาสดแล้ว (อีกเครื่องปิดไปหรือเป็นสำเนาค้าง) กลับมาแสดงตำแหน่งเอง ไม่ต้องรอให้ผู้เล่นขยับ */}catch(e){devErr('MP scan',e)}finally{MP.scanBusy=0}};
- setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);
+ setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);(HOOK.stepAu=HOOK.stepAu||[]).push(()=>{try{const d=(MP.lastW||0)+PUSH_MOVE-Date.now();if(d<=0)push();else if(!MP.stT)MP.stT=setTimeout(()=>{MP.stT=0;try{push()}catch(e){}},d)}catch(e){}});
  addEventListener('pageshow',e=>{if(e&&e.persisted)MP.lastW=0});
  addEventListener('pagehide',()=>{try{const u=MP.auth&&MP.auth.currentUser;if(u&&MP.pwL)pwSave(u.uid,Date.now(),true)}catch(e){}});
  addEventListener('pagehide',()=>{try{if(MP.ready&&!MP.failed&&!window.__MP_OFF&&!window.__DUP&&MP.auth.currentUser&&MP.rcell)MP.rt.remove(MP.rt.ref(MP.rdb,'presence/'+MP.rcell+'/'+MP.auth.currentUser.uid)).catch(()=>{})}catch(e){}});
@@ -866,7 +866,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
   if(Object.keys(JN.known).length>400){JN.known={};JN.miss={};JN.seeded=0;fx.push(['jnk','ล้างรายชื่อคนใกล้ตัวที่ยาวผิดปกติ'])}
   return fx};
  window.__MPDBG=()=>({ready:MP.ready,failed:MP.failed,yieldT:MP.yieldT,lastMove:MP.lastMove,rcell:MP.rcell,subK:LV.k,cells:Object.keys(LV.data),live:liveList(),healed:MP.healed,dupSeen:MP.dupSeen,lastW:MP.lastW,myT:MP.myT,err:LV.err,wt:Object.assign({},MP.wt),left:Object.assign({},MP.left),fx:JSON.parse(JSON.stringify(MP.fx||{})),pwL:MP.pwL});/* ดูสถานะระบบตำแหน่ง (ผู้พัฒนาและตัวทดสอบ) */
- window.__MPDIAG=()=>{const p=[];if(ACT.ok===false)p.push('ออนไลน์: เซิร์ฟเวอร์ไม่รับช่องเสียงการกระทำ (a) ผู้เล่นอื่นจึงไม่ได้ยินเสียงวิชาและการกระทำของเจ้า ให้เพิ่มช่อง a ในกฎฐานข้อมูล presence');if(!(ACT.seq>=0&&ACT.seq<1679616))p.push('ออนไลน์: ลำดับการกระทำผิดปกติ');if(!(PUSH_MOVE<=2000))p.push('ออนไลน์: ส่งตำแหน่งช้ากว่า 2 วินาที ไม่เรียลไทม์');if(!(FRESH>PUSH_IDLE*2))p.push('ออนไลน์: เวลาหมดอายุตำแหน่งสั้นกว่ารอบส่งตำแหน่ง');
+ window.__MPDIAG=()=>{const p=[];if(ACT.ok===false)p.push('ออนไลน์: เซิร์ฟเวอร์ไม่รับช่องเสียงการกระทำ (a) ผู้เล่นอื่นจึงไม่ได้ยินเสียงวิชาและการกระทำของเจ้า ให้เพิ่มช่อง a ในกฎฐานข้อมูล presence');if(!(ACT.seq>=0&&ACT.seq<1679616))p.push('ออนไลน์: ลำดับการกระทำผิดปกติ');if(!(PUSH_MOVE<=200))p.push('ออนไลน์: ส่งตำแหน่งตอนเดินช้ากว่า 0.2 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน (B263-04)');if(!(PUSH_MOVE>=100))p.push('ออนไลน์: ส่งตำแหน่งถี่เกิน 10 ครั้งต่อวินาที เปลืองข้อมูล (B263-04)');if(!(FRESH>PUSH_IDLE*2))p.push('ออนไลน์: เวลาหมดอายุตำแหน่งสั้นกว่ารอบส่งตำแหน่ง');
   const t=dedupe([{id:'a',t:1,x:0,y:0},{id:'a',t:2,x:5,y:5},{id:'b',t:1,x:1,y:1}]);if(t.length!==2||t.find(v=>v.id==='a').t!==2)p.push('ออนไลน์: ตัวรวมผู้เล่นซ้อนทำงานผิด');return p};
  A.pradar=async function(){
   if(window.__MP_OFF)return say('ระบบเห็นผู้เล่นอื่นถูกปิดอยู่');

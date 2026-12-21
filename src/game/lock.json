@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3",
+  "src/game/security-guard.js": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -45,6 +45,17 @@
      "file": "src/game/security-guard.js",
      "from": "54ed21db748a03af6c1a6fb2374984d674a6a2cddec3f016edef8c6aa9fcc4ff",
      "to": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-21T18:01:56.431Z",
+   "reason": "ผู้บงการ 22 ธ.ค. 2569 00:56 ตอบคำขอ \"อนุญาตแก้ security-guard.js เรื่องส่งตำแหน่งทุกก้าว\" ว่า \"เกมส่วนมากเขาก็ทำแบบนั้นไม่ใช่หรอ ที่ว่าแก้อนุญาต อันที่ 2 ก็เหมือนกัน\" (รอบ 263 PUSH_MOVE 150 ส่งทันทีผ่าน HOOK.stepAu)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3",
+     "to": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964"
     }
    ]
   }
