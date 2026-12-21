@@ -916,10 +916,10 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const sptTick=()=>{if(!SPT.L.size)return;const c=waCtx();if(!c)return;const t=c.currentTime,LP0=Math.min(20000,c.sampleRate/2);
   SPT.L.forEach(q=>{try{if(q.c!==c||t>q.rec.end+.05){SPT.L.delete(q);return}
    const ob=q.o;if(ob&&q.fo&&!ob.ab&&Number.isFinite(ob.x)&&Number.isFinite(ob.y)){if(q.fol===0)q.fol=(q.fo===2||Math.max(Math.abs(ob.x-q.x),Math.abs(ob.y-q.y))<=3)?1:-1;if(q.fol>0&&(ob.x!==q.x||ob.y!==q.y)){q.x=ob.x;q.y=ob.y;SPT.fol++}}
-   const p=spOf(q.x,q.y,q.R,q.pl),k=Math.min(sptG(q,p)/q.g0,q.cap/q.gg0);q.dg.gain.setTargetAtTime(Math.max(0,k),t,.06);
-   if(p){if(q.pn)q.pn.pan.setTargetAtTime(p.pan,t,.06);let lp=p.lp>0?p.lp:LP0;if(q.lc>0)lp=Math.min(lp,q.lc);if(q.f)q.f.frequency.setTargetAtTime(lp,t,.08)}SPT.upd++}catch(e){SPT.err++;SPT.L.delete(q)}})};
- setInterval(()=>{try{sptTick()}catch(e){SPT.err++}},100);
- CHK.push(()=>{const o=[];try{if(SPT.L.size>SPT_MAX)o.push('เสียงตามตำแหน่ง: รายการเสียงยาวที่ตามตำแหน่งเกินเพดาน '+SPT_MAX);if(SPT.err)o.push('เสียงตามตำแหน่ง: ตัวตามตำแหน่งเสียงยาวเคยผิดพลาด '+SPT.err+' ครั้ง');const c=waCtx();if(c){let st=0;SPT.L.forEach(q=>{if(q.c===c&&c.currentTime>q.rec.end+1.5)st++});if(st)o.push('เสียงตามตำแหน่ง: มีเสียงที่จบแล้วค้างในรายการ '+st+' รายการ (ตัวตามตำแหน่งไม่ทำงาน)')}}catch(e){o.push('ตัวตรวจเสียงตามตำแหน่งพัง '+e.message)}return o});
+   const p=spOf(q.x,q.y,q.R,q.pl),k=Math.min(sptG(q,p)/q.g0,q.cap/q.gg0);q.dg.gain.setTargetAtTime(Math.max(0,k),t,.03);
+   if(p){if(q.pn)q.pn.pan.setTargetAtTime(p.pan,t,.03);let lp=p.lp>0?p.lp:LP0;if(q.lc>0)lp=Math.min(lp,q.lc);if(q.f)q.f.frequency.setTargetAtTime(lp,t,.08)}SPT.upd++}catch(e){SPT.err++;SPT.L.delete(q)}})};
+ setInterval(()=>{try{sptTick()}catch(e){SPT.err++}},100);(HOOK.stepAu=HOOK.stepAu||[]).push(()=>{try{sptTick()}catch(e){SPT.err++}});/* รอบ 263: ก้าวแล้วเสียงยาวขยับทันที ไม่รอรอบ 0.1 วินาที */
+ CHK.push(()=>{const o=[];try{if(SPT.L.size>SPT_MAX)o.push('เสียงตามตำแหน่ง: รายการเสียงยาวที่ตามตำแหน่งเกินเพดาน '+SPT_MAX);if(SPT.err)o.push('เสียงตามตำแหน่ง: ตัวตามตำแหน่งเสียงยาวเคยผิดพลาด '+SPT.err+' ครั้ง');if(!Array.isArray(HOOK.stepAu)||HOOK.stepAu.length<2)o.push('เสียงตามตำแหน่ง: ตัวปรับเสียงทันทีตอนก้าวหาย (B263-02)');const c=waCtx();if(c){let st=0;SPT.L.forEach(q=>{if(q.c===c&&c.currentTime>q.rec.end+1.5)st++});if(st)o.push('เสียงตามตำแหน่ง: มีเสียงที่จบแล้วค้างในรายการ '+st+' รายการ (ตัวตามตำแหน่งไม่ทำงาน)')}}catch(e){o.push('ตัวตรวจเสียงตามตำแหน่งพัง '+e.message)}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const c=waCtx();let n=0;SPT.L.forEach(q=>{if(!c||q.c!==c||c.currentTime>q.rec.end+1.5){SPT.L.delete(q);n++}});if(n)fx.push(['spt1','ล้างเสียงยาวที่จบแล้วออกจากรายการตามตำแหน่ง '+n+' รายการ'])}catch(e){}});
  /* ผู้เล่นอื่นก้าว 1 ก้าวที่ตำแหน่ง x y เสียงเท้าจริงตามพื้นตรงนั้น (หญ้า ดิน หิน ไม้ โคลน น้ำ ฯลฯ) */
  const plStep=(x,y)=>{const p=spOf(x,y,PL_R,1);if(!p||p.g*medCur<.03)return;const c=waCtx();if(!c)return;const P=FSURF[surfAt(x,y)]||FSURF.v,set=FT[P.set]||FT.dirt;
@@ -1032,6 +1032,8 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const BED={L:{},n:0,err:0,miss:0,zok:Date.now()};/* zok เวลาล่าสุดที่ตัวตั้งลูปประจำเขตเห็นว่าลูปที่เล่นตรงกับเขตที่ยืน (ชุดแก้รอบ 199 ครั้งที่สอง) */
  const bedStop=(L,sec)=>{try{const c=L.g.context,T=c.currentTime;L.g.gain.cancelScheduledValues(T);L.g.gain.setValueAtTime(L.g.gain.value,T);L.g.gain.linearRampToValueAtTime(0,T+sec);L.s.stop(T+sec+.05)}catch(e){}};
  /* ตั้งชั้นเสียง id ให้เล่นลูป name ที่ความดัง g ซ้ายขวา pan ตัดเสียงแหลม lp ความเร็ว rate (tc = ความเร็วในการเปลี่ยนความดัง วินาที) name = null หรือ g = 0 คือค่อยๆ จางหาย */
+ /* รอบ 263 (B263-02 ผู้บงการ 21 ธ.ค. 2569 23:17 ก้าวซ้ายขวาเร็วๆ แล้วเสียงเหมือนสโลว์โมชัน): ลูปเสียงที่มีที่มา (น้ำ กบ ตู้แช่ ถนน เกาะ รถไฟ ตลาด) เปลี่ยนซ้ายขวาภายในราว 0.1 วินาที (เดิม 0.2 วินาทีต่อช่วง ราว 0.6 วินาทีกว่าจะถึง) ความดังตามระยะเปลี่ยนเร็ว (เดิมผู้เรียกให้ 0.5 ถึง 0.8 วินาทีต่อช่วง) ตอนเริ่มและตอนจางหายยังค่อยๆ เหมือนเดิม */
+ const BEDPOS=new Set(['w1','w2','wf','mwcl','mwrd','mwi1','mwrt','mwmk']),BEDPAN=.03,BEDPG=.06;
  const bedSet=(id,name,g,pan,lp,rate,tc)=>{try{if((id==='zone'||id==='ins')&&name&&window.__MW&&window.__MW.ambF){const f9=window.__MW.ambF();if(f9<1){g=g*f9;lp=Math.min(lp>0?lp:20000,1500)}}/* รอบ 212: ในอาคารของโลกปัจจุบัน ลูปบรรยากาศข้างนอกเบาและทึบ */const c=waCtx();let L=BED.L[id];
    if(!c){if(L){bedStop(L,.2);delete BED.L[id]}return}
    if(L&&L.name!==name){bedStop(L,1.4);delete BED.L[id];L=null}/* เปลี่ยนลูป: ลูปเก่าค่อยๆ จางออก ลูปใหม่ค่อยๆ ดังขึ้น */
@@ -1042,7 +1044,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     f.type='lowpass';f.frequency.value=lp||20000;gg.gain.value=0;s.connect(f);f.connect(gg);let nd=gg,pn=null;if(c.createStereoPanner){pn=c.createStereoPanner();pn.pan.value=pan||0;gg.connect(pn);nd=pn}nd.connect(busIn(c,'amb'));
     s.onended=()=>{try{f.disconnect();gg.disconnect();if(pn)pn.disconnect()}catch(e){}};
     const off=lr?lr[0]+Math.random()*(lr[1]-lr[0])*.9:0;s.start(c.currentTime,off);L=BED.L[id]={name,s,f,g:gg,pn,t:Date.now()};BED.n++}
-   const T=c.currentTime,k=tc||.25;L.g.gain.setTargetAtTime(Math.min(1,g),T,L.t>Date.now()-300?Math.max(k,.6):k);if(L.pn)L.pn.pan.setTargetAtTime(Math.max(-.9,Math.min(.9,pan||0)),T,.2);
+   const T=c.currentTime,k=tc||.25,nw=L.t>Date.now()-300;L.g.gain.setTargetAtTime(Math.min(1,g),T,nw?Math.max(k,.6):BEDPOS.has(id)?Math.min(k,BEDPG):k);if(L.pn)L.pn.pan.setTargetAtTime(Math.max(-.9,Math.min(.9,pan||0)),T,BEDPOS.has(id)?BEDPAN:.2);
    L.f.frequency.setTargetAtTime(lp||20000,T,.3)}catch(e){BED.err++}};/* รอบที่ 5: ไม่เปลี่ยนความเร็วลูปเสียง */HOOK.bedSet=bedSet;/* รอบ 207: ชั้นลูปเสียงจราจรของโลกปัจจุบันใช้ตัวจัดชั้นลูปเดียวกับน้ำและบรรยากาศ */
  const WATERS=[
   {id:'clear',n:'ลำธารใส',t:'stream',w:1.2,mud:1.5,sand:[2],pts:[[300,6],[300,40],[250,72],[212,108],[200,150],[215,210],[232,262],[236,300],[226,345],[200,400],[190,494]],loop:'r_lp_stream_1',R:60,g:.5},
@@ -1077,12 +1079,12 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   window.__SURF={at:surfAt,now:()=>{const sf=surfOf();return(S.fl?'ลอยอยู่เหนือ':'')+surfName(sf,S.x,S.y)},SURFN};/* รอบ 206: ส่งตารางชื่อพื้นให้ตัวตรวจของโลกปัจจุบัน */
   /* เสียงน้ำ: ทุก 0.25 วินาที หาแหล่งน้ำที่ได้ยิน เลือก 2 แหล่งที่ดังที่สุด ความดัง = g x (1 - ระยะ/ระยะได้ยิน) ยกกำลัง 1.5 ต้นเสียงอยู่ที่ขอบน้ำจุดที่ใกล้ที่สุด ยืนในน้ำเสียงรอบตัว */
  const WB={upd:0,err:0,near:[],g:0};
- setInterval(()=>{try{const c=waCtx();if(!c||!ambOn||document.hidden){['w1','w2','wf'].forEach(i=>bedSet(i,null));WB.near=[];WB.g=0;return}
+ const wbTick=()=>{try{const c=waCtx();if(!c||!ambOn||document.hidden){['w1','w2','wf'].forEach(i=>bedSet(i,null));WB.near=[];WB.g=0;return}
   const C=[],gp=MAPC.g;for(const f of WATERS){const B=f.bb,R=f.R;if(S.x<B[0]-R||S.x>B[2]+R||S.y<B[1]-R||S.y>B[3]+R)continue;if(f.grp==null){const p0=f.c||f.pts[0];f.grp=grpKey(zoneAt(p0[0],p0[1]))}if(f.grp!==gp)continue;/* รอบที่ 5: ได้ยินเฉพาะน้ำในแผนที่เดียวกัน */const n=wNear(f,S.x,S.y);if(n.d>R)continue;
    const inside=n.d<1.5,p=inside?null:spOf(n.qx,n.qy,R+(f.c?f.r:f.w)+2),g=f.g*Math.pow(1-n.d/R,1.5)*medCur*(S.fl?.35:1)*(f.t==='stream'?WMOD.v:1);C.push({f,g,pan:p?p.pan:0,lp:p&&p.lp?p.lp:20000,d:n.d})}
   C.sort((a,b)=>b.g-a.g);WB.near=C.map(x=>x.f.id+':'+Math.round(x.d));const a=C[0],b=C.find(x=>a&&x.f.loop!==a.f.loop);WB.g=a?a.g:0;
   bedSet('w1',a?a.f.loop:null,a?a.g:0,a?a.pan:0,a?a.lp:20000,1);bedSet('w2',b?b.f.loop:null,b?b.g*.8:0,b?b.pan:0,b?b.lp:20000,1);
-  const fr=C.find(x=>x.f.frogs);bedSet('wf',fr?'r_lp_frogs_1':null,fr?fr.g*.45:0,fr?fr.pan:0,20000,1);WB.upd++}catch(e){WB.err++}},250);
+  const fr=C.find(x=>x.f.frogs);bedSet('wf',fr?'r_lp_frogs_1':null,fr?fr.g*.45:0,fr?fr.pan:0,20000,1);WB.upd++}catch(e){WB.err++}};setInterval(wbTick,250);(HOOK.stepAu=HOOK.stepAu||[]).push(wbTick);/* รอบ 263: ก้าวแล้วเสียงน้ำปรับทันที */
  /* บรรยากาศของแต่ละเขต [ลูป, ความดัง, ตัดเสียงแหลม] (เมืองหลวง: เสียงผู้คนตลาดที่อยู่ไกล ตัดเสียงแหลมจนฟังไม่ออกว่าพูดอะไร ในอาคาร: เสียงข้างนอกแผ่วๆ) */
  const ZBED={mw1:['r_mwamb_1',.3,0],/* รอบ 206: ลูปสำรองของหมู่บ้านรื่นรมย์ เล่นระหว่างรอลูปประจำเขตในชุด sfx206a.bin (รอบ 207 ดังขึ้น 10 เดซิเบล ผู้บงการ: บรรยากาศเบาเกินไป) */v:['r_lp_breeze_1',.1,0],re:['r_lp_morningbirds_1',.11,0],rw:['r_lp_forestbirds2_1',.1,0],rn:['r_lp_brookbirds_1',.11,0],rs:['r_lp_forestbirds_1',.12,0],b:['r_lp_windwood_1',.15,0],
   w:['r_lp_windhigh_1',.12,0],rd:['r_lp_windopen_1',.11,0],m:['r_lp_windhigh_1',.15,0],c:['r_lp_citychina_1',.11,0],k1:['r_lp_windhigh_1',.07,0],k2:['r_lp_riverbirds_1',.08,0],k3:['r_lp_breeze_1',.07,0],in:['r_lp_market_1',.03,1200]};/* รอบที่ 5: เลิกตัดเสียงแหลมจนอับ เหลือเฉพาะเสียงผู้คนในตลาดที่ไกล (2200) และเสียงข้างนอกผ่านผนังอาคาร (1200) */

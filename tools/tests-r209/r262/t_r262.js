@@ -1,5 +1,5 @@
 // รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 19:46 ถึง 19:53): ชุดทดสอบแบบผู้เล่นจริง 3 เครื่อง (A คนขับ B ผู้โดยสารรถคันเดียวกัน C คนนอกรถ) บนเซิร์ฟเวอร์จำลอง
-// ซ ตอบกลับแชทและข้อความประจำวัน F4 (B262-08) ซ4 ซ5 ตอบกลับข้อความส่วนตัว (รอบ 263 B263-01)
+// ซ ตอบกลับแชทและข้อความประจำวัน F4 (B262-08) ซ4 ซ5 ตอบกลับข้อความส่วนตัว (รอบ 263 B263-01) ค5 ก้าวซ้ายขวาเร็วเสียงขยับทันที (รอบ 263 B263-02)
 // ก เสียงอ่านไม่ช้า (B262-02) ข เสียงคนในรถคันเดียวกัน (B262-01) ค เสียงยาวตามตำแหน่งจริง (B262-03) ง ท่าทางกดรัวได้ ดังขึ้น นั่งลุกดังขึ้น (B262-05 B262-06)
 // จ กดตัวอักษรกระโดดในทุกเมนู (B262-04) ฉ เปิดปิดกระเป๋ารัวได้เสียงครบ (B262-07) ช ข่าวและคู่มือ ตัวตรวจว่าง
 // ใช้: node tools/tests-r209/r262/t_r262.js index.html   ตั้งค่าช่องส่วนตัวแบบผู้เล่นจริงเอง (IPO_PRIV=1) คัดลอกตัวช่วยจาก r224/t_ride224.js และ r260/t_social260.js
@@ -77,6 +77,14 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   T('ค3 เราวิ่งออกไปไกลพ้นระยะได้ยินระหว่างที่เสียงยังดัง เสียงค่อยๆ เงียบ ไม่ตามเรามา', p4 === 'จบแล้ว' || p4.g < .05, p4);
   await sleep(Math.max(1500, cd9[1] * 1000)); const p5 = await C.ev(`(()=>{const q=${q9};return {left:!!q,err:window.__SPT.err,add:window.__SPT.add,upd:window.__SPT.upd}})()`); hc = await health(C);
   T('ค4 เสียงจบแล้วหลุดจากรายการตามตำแหน่ง ตัวตามตำแหน่งไม่ผิดพลาด ตัวตรวจเสียงตามตำแหน่งว่าง', !p5.left && p5.err === 0 && p5.upd > 0 && !hc.c.some(t => /เสียงตามตำแหน่ง/.test(String(t))), { p5, c: hc.c });
+  // ---------- ค5 รอบ 263 (B263-02) ก้าวซ้ายขวาเร็วด้วยปุ่มจริง เสียงข้างหน้าขยับตามทันที ไม่เหมือนสโลว์โมชัน ----------
+  await playMode(C); const sp5 = await C.ev("(()=>{const M=window.__MW,x0=S.x,y0=S.y,ok=()=>!M.run('all').map(r=>r.id).includes('w_pos');for(let r=0;r<25;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){const x=x0+dx,y=y0+dy;if(M.blk(x-1,y,x,y)||M.blk(x,y,x-1,y))continue;posAllow();S.x=x;S.y=y;posNote();if(ok())return [x,y]}posAllow();S.x=x0;S.y=y0;posNote();return null})()");/* หาช่องที่เดินได้และก้าวซ้ายขวาได้จริงใกล้ตัว (วาร์ปไปช่องที่เดินไม่ได้ ตัวตรวจ w_pos ฟ้อง) */ await C.ev("(S.f=DX.findIndex((v,i)=>v===0&&DY[i]===-1),1)"); await sleep(400);
+  await C.ev(`(()=>{window.__O263={id:'zz263~1',x:S.x,y:S.y-3,lc:{},w:[],ch:263,ab:0};return window.__AUDIO.plAct(${J(cd9[0])},S.x,S.y-3,window.__O263,0)})()`);
+  const q5 = `Array.from(window.__SPT.L).find(q=>q.o===window.__O263)`, pn5 = () => C.ev(`(()=>{const q=${q5};return q&&q.pn?q.pn.pan.value:null})()`);
+  await until(C, `!!(${q5})`, 4000); await sleep(300); const x5 = await C.ev('S.x');
+  await C.page.keyboard.press('ArrowLeft'); await sleep(120); const a1 = await pn5(); await sleep(450); const a2 = await pn5();
+  await C.page.keyboard.press('ArrowRight'); await sleep(120); const b1 = await pn5(); await sleep(450); const b2 = await pn5(); const x6 = await C.ev('S.x');
+  T('ค5 ก้าวซ้ายแล้วขวาด้วยปุ่มจริง เสียงที่อยู่ข้างหน้าย้ายซ้ายขวาเกือบครบภายใน 0.12 วินาทีหลังกด (เดิมราว 0.3 ถึง 0.6 วินาที เหมือนสโลว์โมชัน)', !!sp5 && a1 != null && b1 != null && Math.abs(a2) > .1 && Math.abs(a1) >= Math.abs(a2) * .8 && Math.abs(b1 - b2) <= Math.abs(a2) * .2 && x6 === x5, { sp5, a1, a2, b1, b2, x5, x6 });
   // ---------- ง ท่าทางกดรัว ความดัง ----------
   await C.ev(`(()=>{const U=window.__AUDIO;const F=Object.keys(U.KN.url).filter(n=>/^r_mwso17[mf]_\\d+$/.test(n));U.knWant(F,1);return 1})()`); await sleep(1500);
   await playMode(C); await sl(C); await ac(C); await key(C, 'KeyX', 500); let y = await hr(C, async () => { await pick(C, /^หัวเราะ แบบ 1$/) }, 250);
@@ -133,5 +141,5 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   T('ช1 ข่าว F5 รอบ 262 มีคู่มือละเอียดของรหัสเดียวกัน', nw.n && nw.g, nw);
   const bs = badSay(ALL); hA = await health(A); hB2 = await health(B); hc = await health(C); const er = X.map(P => (P.errors || []).filter(e => !/404|อสูรเดินเตร่|ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(e))));
   T('ช2 ไม่มีข้อความเสีย ตัวตรวจว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', bs.length === 0 && hA.ok && hB2.ok && hc.ok && er.every(e => e.length === 0), { bs: bs.slice(0, 5), A: hA.r.bad.concat(hA.c), B: hB2.r.bad.concat(hB2.c), C: hc.r.bad.concat(hc.c), er: er.map(e => e.slice(0, 3)) });
-  await H.close(); process.exit(done('รอบ 262 เสียงอ่านไม่ช้า รถคันเดียวกัน เสียงยาวตามตำแหน่ง ท่าทางกดรัว กดตัวอักษรทุกเมนู เปิดปิดกระเป๋ารัว ตอบกลับข้อความส่วนตัว ผู้เล่น 3 คน 29 ข้อ') ? 1 : 0);
+  await H.close(); process.exit(done('รอบ 262 เสียงอ่านไม่ช้า รถคันเดียวกัน เสียงยาวตามตำแหน่ง ท่าทางกดรัว กดตัวอักษรทุกเมนู เปิดปิดกระเป๋ารัว ตอบกลับข้อความส่วนตัว เสียงขยับทันทีตอนก้าว ผู้เล่น 3 คน 30 ข้อ') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2) });

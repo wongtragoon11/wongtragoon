@@ -416,6 +416,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!MW.inMw||!ambOn||document.hidden){if(HUM.on){HOOK.bedSet('mwrd',null,0);HUM.on=0;HUM.g=0}return}
    const h=humOf(),U=AU();HUM.d=h.d;HUM.pan=h.pan;HUM.lp=h.lp;const g=h.g*(U&&U.med?U.med():1);HUM.g=g;
    if(g>.003){HOOK.bedSet('mwrd','r_mwroad_1',g,h.pan,h.lp,1,.6);HUM.on=1;HUM.upd++}else if(HUM.on){HOOK.bedSet('mwrd',null,0);HUM.on=0}}catch(e){HUM.err++;MW.er('audio','ลูปเสียงจราจร',e)}};
+ /* รอบ 263 (B263-02): ก้าวแล้วเสียงตู้แช่ปรับซ้ายขวาและความดังทันที ไม่รอรอบตัวจับเวลา 0.25 วินาที / เสียงรถและลูปถนนไม่เรียกตอนก้าว เพราะไปเร่งตัวจำลองจราจรจนเกินงบเวลา (ลองแล้วตัวตรวจฟ้องทั้งสามเครื่อง) สองอย่างนี้ยังปรับทุก 0.25 วินาทีแต่เปลี่ยนเสียงเร็วขึ้น */
+ try{if(typeof HOOK!=='undefined')(HOOK.stepAu=HOOK.stepAu||[]).push(()=>{if(!MW.inMw)return;const n=Date.now();try{COOL.T=0;coolTick(n)}catch(e){}})}catch(e){}
  /* สำเนาตารางพื้นตอนเริ่มเกม (ค่าที่ต้นฉบับประกาศ) ให้ตัวซ่อมคืนค่า */
  const snap=()=>{try{const U=AU();if(!U||!U.FSURF||!U.FT)return;if(!AS.fsg){const o={};Object.keys(FS).forEach(k=>{const P=U.FSURF[k];if(P)o[k]={set:P.set,r:P.r,g:P.g}});AS.fsg=o}if(!AS.ft){const o={};FSETS.forEach(k=>{if(Array.isArray(U.FT[k]))o[k]=U.FT[k].slice()});AS.ft=o}}catch(e){}};
  const ftWant=k=>{const n=(G26[k]||[0])[0],L=[];for(let i=1;i<=n;i++)L.push('r_'+k+'_'+i);return L};
