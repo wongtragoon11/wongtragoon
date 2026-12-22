@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797903557281">
+<meta name="ipo-build" content="1797908796445">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -23310,8 +23310,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- รอบ 265 (B265-01 ผู้บงการ 22 ธ.ค. 2569 06:47 เสียงเร่งรถโผล่มาใกล้ๆ แล้วหาย แล้วโผล่ใหม่ ไม่วิ่งไปเหมือนรถคันอื่น หลายคัน / 7 ธ.ค. 2569 รถจริงมีเสียงเครื่องเสียงเดียว เร่งแล้วไต่ระดับ ไม่ใช่ดังขึ้น): เสียงเครื่องของรถเก๋งและแท็กซี่ ----------
     รอบ 263 สลับเสียงเครื่อง (eng) กับเสียงขับผ่านและเสียงเดินเบาในช่องเดียวกัน เสียงเครื่องดังเท่าจังหวะดังสุดของรถขับผ่านตลอดเวลา พอสลับไปเสียงขับผ่าน (ต้นไฟล์เบามาก) เสียงจึงหายไป 2 ถึง 3 วินาที และทุกครั้งที่เริ่มใหม่ไต่ระดับจากเดินเบาทั้งที่รถวิ่งเร็วอยู่แล้ว จึงได้ยินเป็นเสียงเร่งเครื่อง
     ตอนนี้: หนึ่งคันมีเสียงเครื่องเสียงเดียว ชั้น EO แยกจากช่องเสียงรถ VO เริ่มตอนรถเข้ามาในระยะ RENG ก้าว (ไกล จึงเบา) ตามตัวรถไปจนพ้น REO ก้าว จอด ออกตัว วิ่ง เบรก เป็นเสียงเดียวกันที่ระดับไต่ขึ้นลงตามความเร็ว เสียงขับผ่าน (pass) ในช่อง VO ซ้อนตอนผ่านหน้าเท่านั้น ไม่แทนกัน
-    CENG [ไฟล์, ความดัง] วัดความดังแบบถ่วงตามหูคนให้ทุกไฟล์เท่ากัน ราว -25 dB ตอนอยู่ใกล้ เบากว่าจังหวะดังสุดของเสียงขับผ่าน (ราว -20 dB) ราว 5 dB ห้ามดังกว่า ENGM รถแต่ละคันระดับเครื่องต่างกันเล็กน้อย EMAX เสียงเครื่องพร้อมกันสูงสุด (EMAXL ในโหมดลื่น) คันใกล้ได้ก่อน */
- const EO=new Map(),EMAX=10,EMAXL=8,eMax=()=>PV9.__PERF&&PV9.__PERF.low?EMAXL:EMAX,RENG=70,REO=85,CENG=[['r_lnc0e_1',.44],['r_lnc1e_1',.38],['r_mwtidle_1',.36]],EGD=.26;
+    CENG [ไฟล์, ความดัง] วัดความดังแบบถ่วงตามหูคนให้ทุกไฟล์เท่ากัน ราว -25 dB ตอนอยู่ใกล้ เบากว่าจังหวะดังสุดของเสียงขับผ่าน (ราว -20 dB) ราว 5 dB ห้ามดังกว่า ENGM รถแต่ละคันระดับเครื่องต่างกันเล็กน้อย EMAX เสียงเครื่องพร้อมกันสูงสุด คันใกล้ได้ก่อน
+    16 มาจากการเก็บตำแหน่งรถจริงตลอดชั่วโมงเร่งด่วนของเกม 4 จุดยืน 312 คัน: รถเก๋งในระยะ 40 ก้าวมีได้ถึง 15 คัน ช่อง 8 คันมีเสียงโผล่ตอนรถใกล้แล้ว 49 ครั้ง ช่อง 16 ไม่มีเลย ความดังรวมเพิ่มไม่ถึง 1 เดซิเบล เสียงหนึ่งคันกินเครื่องราวร้อยละ 0.15 ของหนึ่งแกน */
+ const EO=new Map(),EMAX=16,eMax=()=>EMAX,RENG=70,REO=85,CENG=[['r_lnc0e_1',.44],['r_lnc1e_1',.38],['r_mwtidle_1',.36]],EGD=.26;
  const sedan=q=>!!q&&q.snd==='car'&&!bigOn(q),idN=id=>Number(String(id).replace(/\D/g,'').slice(-6))||0;
  const engF=id=>{const n=idN(id),L=CENG.filter(f=>fileOk(f[0]));return L.length?L[n%L.length]:null};
  const engR=(id,v)=>Math.max(.9,Math.min(1.8,Math.pow(1+Math.max(0,+v||0)/12,.55)*(1+((idN(id)*7)%11-5)/100)));/* เดินเบา 1 วิ่ง 40 กิโลเมตรต่อชั่วโมงราว 1.4 วิ่ง 60 ราว 1.6 */
@@ -23321,8 +23322,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const engStop=(vo,sec)=>{try{if(vo.dead)return;const T=vo.g.context.currentTime,d=sec||.8;glide(vo,'mg',vo.g.gain,0,T,d);vo.s.stop(T+d+.05);vo.dead=1;VV.stop++}catch(e){vo.dead=1}};
  const engSet=(vo,q)=>{try{/* ตำแหน่งที่รถจะไปถึงในรอบถัดไป เสียงเลื่อนไปหาจุดนั้นต่อเนื่อง ไม่ขยับเป็นขั้นทุก 0.25 วินาที */const p=posOf(q.x+(+q.hx||0)*(+q.v||0)*EGD,q.y+(+q.hy||0)*(+q.v||0)*EGD,ROFF+5)||posOf(q.x,q.y,ROFF+5),T=vo.g.context.currentTime,fi=Math.max(.15,Math.min(1,(Date.now()-vo.t+240)/(vo.fd||900)));
    const g=p?Math.max(0,Math.min(1,vo.eg*engV(q.v)*p.g*fi)):0;glide(vo,'mg',vo.g.gain,g,T,EGD);if(vo.p&&p)glide(vo,'mp',vo.p.pan,Math.max(-.95,Math.min(.95,p.pan)),T,EGD);if(p)vo.f.frequency.setTargetAtTime(p.lp,T,.1);vo.s.playbackRate.setTargetAtTime(engR(q.id,q.v),T,.3);vo.gv=g}catch(e){VV.err++}};
- /* คันที่ได้เสียง = คันที่ใกล้ที่สุด eMax คัน คันที่ดังอยู่แล้วได้แต้มต่อ 12 ก้าว (ไม่สลับไปมา) จุดสลับจึงอยู่ที่คันไกลสุดซึ่งเบา คันใกล้ไม่ถูกตัด */
- const engTick=L=>{const m=new Map(),C=[];for(const q of L)if(sedan(q)){m.set(q.id,q);const on=EO.has(q.id);if(q.d<=(on?REO:RENG))C.push([q.d-(on?12:0),q])}
+ /* คันที่ได้เสียง = คันที่ใกล้ที่สุด eMax คัน คันที่ดังอยู่แล้วได้แต้มต่อ 6 ก้าว (ไม่สลับไปมา) คันที่วิ่งผ่านไปแล้วถอยลำดับ 8 ก้าว คันที่กำลังเข้ามาจึงได้เสียงตั้งแต่ยังไกล จุดสลับอยู่ที่คันไกลสุดซึ่งเบา คันใกล้ไม่ถูกตัด */
+ const engTick=L=>{const m=new Map(),C=[];for(const q of L)if(sedan(q)){m.set(q.id,q);const on=EO.has(q.id);if(q.d<=(on?REO:RENG))C.push([q.d-(on?6:0)+((S.x-q.x)*(+q.hx||0)+(S.y-q.y)*(+q.hy||0)>0?0:8),q])}
    C.sort((a,b)=>a[0]-b[0]);const keep=new Set(C.slice(0,eMax()).map(c=>c[1].id));
    EO.forEach((vo,id)=>{const q=m.get(id);if(vo.dead||!q||!keep.has(id)){engStop(vo,1.1);EO.delete(id)}else engSet(vo,q)});
    for(const c of C){const q=c[1];if(!keep.has(q.id)||EO.has(q.id))continue;const f=engF(q.id);if(!f)continue;if(!bufOk(f[0])){try{HOOK.eng2.want(f[0])}catch(e){}VV.miss++;continue}
