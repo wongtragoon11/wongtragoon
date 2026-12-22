@@ -13,7 +13,7 @@ const hour = async (P, h) => { const p = await P.ev('(()=>{const p=window.__MW.s
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r265/t_car265.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['ฟังรถสองหกห้า', 'r265a@test.x']]); const [A] = X; await playMode(A); await hour(A, 3);
-  const road = await A.ev("(()=>{const W=window.__MW.sys.world;return [W.X0+300,W.Y0+W.RD.w0-2]})()"), sr = await spot(A, J(road)); await A.ev("(S.f=DX.findIndex((v,i)=>v===0&&DY[i]===1),1)"); await sleep(5000);
+  const road = await A.ev("(()=>{const W=window.__MW.sys.world;return [W.X0+350,W.Y0+W.RD.w0-2]})()")/* คอลัมน์ 350 ห่างทางม้าลาย (297 ถึง 302 และ 447 ถึง 452) ยืนตรงทางม้าลายรถบางคันจอดให้ข้าม (B265-03) */, sr = await spot(A, J(road)); await A.ev("(S.f=DX.findIndex((v,i)=>v===0&&DY[i]===1),1)"); await sleep(5000);
   // ตัววัด: แยกสายสัญญาณของเสียงรถทุกเสียงเข้าตัววิเคราะห์ (กรองเสียงทุ้มต่ำกว่า 400 เฮิรตซ์ออก ใกล้ที่หูคนได้ยิน) ไม่เปลี่ยนเสียงที่ออกลำโพง
   await A.ev("(()=>{const b0=HOOK.eng2.bus;HOOK.eng2.bus=(c,n)=>{const real=b0(c,n);if(!window.__TAP265){const g=window.__TAP265=c.createGain(),h=c.createBiquadFilter(),an=window.__TAN265=c.createAnalyser();h.type='highpass';h.frequency.value=400;h.Q.value=.5;an.fftSize=4096;g.connect(h);h.connect(an);window.__TZ265=new Float32Array(4096)}const g=c.createGain();g.connect(real);g.connect(window.__TAP265);return g};return 1})()");
   // จดทุก 0.1 วินาที only = เหลือรถคันนี้คันเดียวบนถนน
@@ -23,12 +23,12 @@ const hour = async (P, h) => { const p = await P.ev('(()=>{const p=window.__MW.s
     await sleep(sec * 1000); const n = await A.ev('(clearInterval(window.__R265T),window.__R265.length)'); let a = []; for (let i = 0; i < n; i += 200) a = a.concat(await A.ev(`window.__R265.slice(${i},${i + 200})`)); return a;
   };
   const clear = async () => { await A.ev(`(()=>{const V=${TR}.LS().V;V.splice(0,V.length);return 1})()`); await sleep(2200) };
-  const add = (ln, dx, v, id) => A.ev(`(()=>{const T=${TR},RG=window.__MW.sys.city.RG,L=RG.lane.${ln},s=RG.sAt(L,300+(${ln[1] === 'E' ? 1 : -1})*${dx},297),u=T.add('car','${ln}',s,${v},{id:${J(id)}});return u?u.id:null})()`);
+  const add = (ln, dx, v, id) => A.ev(`(()=>{const T=${TR},RG=window.__MW.sys.city.RG,L=RG.lane.${ln},s=RG.sAt(L,350+(${ln[1] === 'E' ? 1 : -1})*${dx},297),u=T.add('car','${ln}',s,${v},{id:${J(id)}});return u?u.id:null})()`);
   // ---------- ก รถเก๋งคันเดียววิ่งผ่าน (3 ไฟล์เครื่อง 2 ทิศ) ----------
   const med3 = a => a.map((v, i) => [a[Math.max(0, i - 1)], v, a[Math.min(a.length - 1, i + 1)]].sort((x, y) => x - y)[1]);/* ตัดค่ากระตุกของตัววัดจุดเดียว */
   const cv = [];
   for (const [ln, v, id] of [['mE0', 13, 'zz2650'], ['mW0', 13, 'zz2651'], ['mE1', 14, 'zz2652']]) {
-    await clear(); const u = await add(ln, -120, v, id), r = (await rec(u, 21)).filter(q => q[0] >= 0).map(q => { const m = q[2].find(k => k[0] === u); return m ? { t: q[0], p: q[1], d: m[1], v: m[2], s: m[3], r: m[4] } : null }).filter(Boolean);
+    let r = []; for (let tr = 0; tr < 3; tr++) { await clear(); const u = await add(ln, -120, v, id + tr); r = (await rec(u, 21)).filter(q => q[0] >= 0).map(q => { const m = q[2].find(k => k[0] === u); return m ? { t: q[0], p: q[1], d: m[1], v: m[2], s: m[3], r: m[4] } : null }).filter(Boolean); if (r.length > 60 && r.filter(q => q.d <= 60).every(q => q.v >= 6)) break }/* รถต้องวิ่งผ่านไม่จอด ถ้าถูกคนหรือรถขวาง ลองคันใหม่ */
     const P = med3(r.map(q => q.p)); r.forEach((q, i) => { q.p = P[i] }); const k = r.reduce((b, q, i) => q.d < r[b].d ? i : b, 0), pk = r.reduce((b, q, i) => q.p > r[b].p ? i : b, 0);
     let mx = -200, drop = 0; r.slice(0, k + 1).filter(q => q.d <= 52).forEach(q => { mx = Math.max(mx, q.p); drop = Math.max(drop, mx - q.p) }); let mn = 200, rise = 0; r.slice(Math.max(k, pk)).filter(q => q.d <= 68).forEach(q => { mn = Math.min(mn, q.p); rise = Math.max(rise, q.p - mn) });
     const on = r.filter(q => q.s), st = new Set(on.map(q => q.s)), quiet = r.filter(q => q.d <= 48 && q.p < -58).length, r0 = on.slice(0, 12).map(q => q.r);
