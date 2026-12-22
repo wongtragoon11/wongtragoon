@@ -725,11 +725,11 @@ function updMenu(seen0,ix){
 function updList(cat,seen0,catIx,ix){
  const L=newsOrd().filter(n=>inCat(n,cat));
  const it=[{t:'กลับไปเลือกหมวดหมู่',back:1}].concat(L.map(n=>({t:'อัพเดทที่ '+n.id+' วันที่ '+n.d+(n.id>seen0?' ใหม่':'')+' '+(n.h||n.t.slice(0,50)),n})));
- menu('หมวด '+cat+' '+L.length+' รายการ',it,{ent:x=>{if(x.back)return updMenu(seen0,catIx);const i=mn.i;updDetail(x.n,cat,seen0,catIx,i)}});
+ menu('หมวด '+cat+' '+L.length+' รายการ เรียงจากเก่าสุดถึงใหม่สุด',it,{ent:x=>{if(x.back)return updMenu(seen0,catIx);const i=mn.i;updDetail(x.n,cat,seen0,catIx,i)}});
  if(ix!=null&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}}
 function updDetail(n,cat,seen0,catIx,listIx){
  const it=[{t:n.h||('อัพเดทที่ '+n.id)},{t:'วันที่ '+n.d+' หมวด '+catsOf(n).join(' และ ')},{t:'สรุป '+n.t}].concat((n.x||[]).map((s,i)=>({t:(i+1)+'. '+s}))).concat([{t:'จบรายละเอียด กด Enter กลับไปรายการ',back:1}]);
- menu('อัพเดทที่ '+n.id,it,{ent:x=>{if(x.back)return updList(cat,seen0,catIx,listIx);say(x.t,1)}})}
+ menu('รายละเอียดอัพเดทที่ '+n.id,it,{ent:x=>{if(x.back)return updList(cat,seen0,catIx,listIx);say(x.t,1)}})}
 A.updates=function(){updMenu()};
 KEYS.F5='updates';
 MAIN.push(['บันทึกการอัพเดท','F5']);

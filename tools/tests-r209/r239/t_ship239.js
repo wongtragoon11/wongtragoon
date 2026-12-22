@@ -41,7 +41,7 @@ let pass = 0, fail = 0; const T = (n, ok, d) => { if (ok) pass++; else fail++; c
   T('ข1 เติมหินวิญญาณใส่เรือได้ (พอบิน 1 ชั่วโมง) หินในเรือเพิ่มตามจำนวน', s.bf === 3600000 && y.some(t => /เติมหินวิญญาณแล้ว/.test(t)), { y: y.slice(-2), s });
   m = await toCtl(); y = await hear(async () => { r = await pick(/สตาร์ทเครื่องเรือ/) }, 1200); s = await snap();
   T('ข2 สตาร์ทเครื่องเรือได้', s.eng === true && y.some(t => /สตาร์ทเครื่องเรือแล้ว/.test(t)), { y, s });
-  m = await toCtl(); y = await hear(async () => { r = await pick(/นั่งลงที่หางเสือ/) }, 1200); s = await snap();
+  m = await toCtl(); y = await hear(async () => { r = await pick(/^นั่งที่หางเสือ/) }, 1200); s = await snap();
   T('ข3 นั่งที่หางเสือได้', s.drv.on && s.drv.mode === 'ship' && y.some(t => /^นั่งหางเสือแล้ว/.test(t)), { y, s });
   const s0 = s; y = await hear(() => hold('ArrowUp', 5000), 300); s = await snap();
   T('ข4 กดลูกศรขึ้นค้าง เรือแล่นจริง ตำแหน่งเรือเปลี่ยน หินลด เกมบอกเกียร์', Math.hypot(s.shp[0] - s0.shp[0], s.shp[1] - s0.shp[1]) >= 10 && s.bf < s0.bf && y.some(t => /เกียร์/.test(t)), { s0, s, y });
@@ -57,7 +57,7 @@ let pass = 0, fail = 0; const T = (n, ok, d) => { if (ok) pass++; else fail++; c
   T('ค2 เมนูเดียวกันยังมีปลายทางในทวีปรอบนอก รวมเมืองหลวง', (m.items || []).some(t => /^เมืองหลวงเมฆาคราม ใช้เวลา/.test(t || '')) && m.items.length - sea.length >= 10, { n: m.items && m.items.length });
   // ง แล่นไปเมืองหลวงก่อน (เดินทางไกลในทวีป) แล้วข้ามทะเลจากเมืองหลวง ตามที่ผู้บงการแจ้ง
   y = await hear(async () => { r = await pick(/^เมืองหลวงเมฆาคราม ใช้เวลา/) }, 800);
-  T('ง1 เลือกเมืองหลวง เรือออกแล่น', y.some(t => /เรือเร่งเครื่องออกแล่น มุ่งหน้าไป เมืองหลวงเมฆาคราม/.test(t)), { r, y });
+  T('ง1 เลือกเมืองหลวง เรือออกแล่น', y.some(t => /^เรือออกแล่นไป เมืองหลวงเมฆาคราม/.test(t)), { r, y });
   const capOk = await wait("!window.__SHTRV&&!S.trv80", 90000); await sleep(800); s = await snap();
   const capZ = await A.ev("(()=>{const z=Z.find(z=>z.id===(S.shp||{}).z);return z?z.n:null})()");
   T('ง2 เรือถึงเมืองหลวงและจอดได้ ผู้เล่นยังอยู่ในเรือ', capOk && !!s.shp && /เมืองหลวง/.test(capZ || '') && /^bd_sh/.test(s.z || ''), { capOk, capZ, s });
@@ -76,7 +76,7 @@ let pass = 0, fail = 0; const T = (n, ok, d) => { if (ok) pass++; else fail++; c
   T('ง6 ถึงดินแดนใจกลาง เรือลงจอดที่ท่าปลายทาง ผู้เล่นยังอยู่ในเรือ' + (FULL ? ' (รอเวลาเดินทางจริง)' : ' (เลื่อนเวลาถึงที่หมาย)'), arr && !!s.shp && dest && s.shp[2] === dest.z && /^bd_sh/.test(s.z || '') && y.some(t => /เรือลงจอดที่ |เรือเหาะของเจ้าจอดที่ /.test(t)) && !y.some(t => /ไม่มีที่จอดเรือ/.test(t)), { arr, dest, s, y: y.slice(-4) });
   // จ ในดินแดนใจกลาง: แผนที่ทะเล และกลับทวีปรอบนอก
   m = await toCtl(); y = await hear(async () => { r = await pick(/^เดินทางไกล/) }, 700); m = await A.st();
-  T('จ1 ในดินแดนใจกลาง เมนูเดินทางไกลเป็นแผนที่ทะเล มีรายการกลับทวีปรอบนอก', m.mode === 'menu' && /กางแผนที่ทะเล/.test(m.t || '') && (m.items || []).some(t => /^กลับทวีปรอบนอก/.test(t || '')), m);
+  T('จ1 ในดินแดนใจกลาง เมนูเดินทางไกลเป็นแผนที่ทะเล มีรายการกลับทวีปรอบนอก', m.mode === 'menu' && /^เดินทางไกลด้วย.* หินในเรือ/.test(m.t || '') && (m.items || []).some(t => /^กลับทวีปรอบนอก/.test(t || '')), m);
   r = await pick(/^กลับทวีปรอบนอก/); m = await A.st(); const outN = (m.items || []).length;
   y = await hear(async () => { r = await pick(/เมืองหลวงเมฆาคราม/) }, 1200); s = await snap();
   T('จ2 เลือกกลับทวีปรอบนอก เลือกท่าเมืองหลวง เรือออกเดินทางกลับ', outN >= 1 && !!s.voy && s.voy.k === 'out' && y.some(t => /^เรือออกเดินทางไป/.test(t)), { outN, r, y, s });

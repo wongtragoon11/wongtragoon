@@ -645,7 +645,7 @@ const SPF18={
   say((had?'ขับพิษออกจากร่างแล้ว ':'ไม่มีพิษในร่าง ')+'ฟื้นเลือด '+h+' เหลือ '+Math.floor(S.hp));return true},
  dash:(id,k)=>{if(altFix()>0)return say('เกาะหน้าผาอยู่ พุ่งตัวไม่ได้'),false;posAllow(1500);let n=0;for(let i=0;i<k.len;i++){const x0=S.x,y0=S.y;move(S.f);if((S.x===x0&&S.y===y0)||!(S.hp>0))break;n++}
   if(!n)return false;snd18('whoosh',.9);snd18('swish',.5,.05);mp18('kfist');say('ก้าวลมพุ่งไปข้างหน้า '+n+' ก้าว');return true},
- regen:(id,k,now)=>{SPT18.rg={until:now+k.dur*1000,v:k.v};snd18('cast_heal',.7);snd18('buff',.4,.2);mp18('kheal');say('ฟื้นเลือดต่อเนื่อง '+k.dur+' วินาที');return true},
+ regen:(id,k,now)=>{SPT18.rg={until:now+k.dur*1000,v:k.v};snd18('cast_heal',.7);snd18('buff',.4,.2);mp18('kheal');say('ปราณฟื้นฟู ฟื้นเลือดต่อเนื่อง '+k.dur+' วินาที');return true},
  awe:(id,k,now)=>{const z=zoneAt(S.x,S.y);let n=0;MS.forEach(m=>{if(m.dead||!z||m.z!==z.id||Math.hypot(m.x-S.x,m.y-S.y)>k.r)return;m.stun=now+(BOSSES.includes(m.k)?1500:k.st*1000);n++});
   if(!n)return say('ไม่มีอสูรในรัศมี '+k.r+' ก้าว'),false;snd18('gong',.7);snd18('throll',.6,.1);mp18('kbuff');say('ปล่อยแรงกดดัน อสูร '+n+' ตัวขยับไม่ได้');return true},
  qifill:(id,k)=>{const mq=mqi(),mh=mhp();if(S.qi>=mq-1&&(!k.h||S.hp>=mh))return say('ลมปราณเต็มอยู่แล้ว'),false;S.qi=Math.min(mq,S.qi+mq*k.q+qiCost(k));if(k.h)S.hp=Math.min(mh,S.hp+mh*k.h);snd18('swell',.7);snd18('buff',.55,.3);mp18('kbuff');

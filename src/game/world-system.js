@@ -596,7 +596,7 @@ try{
      if(a.n>=5)return say('วันนี้ท้าชิงครบ 5 ครั้งแล้ว พรุ่งนี้มาใหม่');if(S.hp<mhp()*.5)return say('ร่างกายยังไม่พร้อมประลอง เลือดต้องเกินครึ่ง');if(S.qi<cost)return say('ลมปราณไม่พอ ต้องใช้ '+cost);
      S.qi-=cost;a.n++;busy7=1;mode='play';sfx('caparena');say('ลานประลอง ขึ้นเวทีสู้กับ '+f[0]+' ขั้น '+(f[1]+1));
      const r=duel7(f[1]);setTimeout(()=>{try{if(r.win){a.w=(a.w|0)+1;const first=tr<a.r;a.r=Math.min(a.r,tr);sfx('capwin');if(first){const g=100*(11-tr),e=100*(11-tr)*(S.step+1);S.coin=(S.coin||0)+g;S.exp+=e;say('เจ้าชนะ '+f[0]+' ใน '+r.rd+' ยก ขึ้นอันดับ '+tr+' ได้ '+g+' เหรียญทอง แต้มฝึกฝน '+e)}else say('เจ้าชนะ '+f[0]+' ในศึก '+r.rd+' ยก')}
-      else{a.l=(a.l|0)+1;sfx('caplose');say('เจ้าแพ้ '+f[0]+' ใน '+r.rd+' ยก ไม่บาดเจ็บ ฝึกแล้วกลับมาท้าใหม่ได้')}}catch(e){console.error('ARENA7',e)}busy7=0},2600)}};
+      else{a.l=(a.l|0)+1;sfx('caplose');say('เจ้าพ่ายแพ้ให้ '+f[0]+' ใน '+r.rd+' ยก ไม่บาดเจ็บ ฝึกแล้วกลับมาท้าใหม่ได้')}}catch(e){console.error('ARENA7',e)}busy7=0},2600)}};
    CHK.push(()=>{const o=[];if(!cap.poi7)return o;PO7.forEach(p=>{const w=W.find(a=>a.npc==='poi_'+p[0]);if(!w)o.push('จุดติดต่อหาย '+p[1]);else if(typeof NPC7['poi_'+p[0]]!=='function')o.push('จุดติดต่อไม่มีบทพูด '+p[1])});
     if(!window.__SURF||typeof window.__SURF.now!=='function')o.push('ตัวบอกพื้นที่เหยียบหาย');if(!ARENA79)o.push('ลานประลองท้าชิงหาย');else{try{ast()}catch(e){S.arena={};o.push('สถานะลานประลองเสีย ซ่อมแล้ว')}}
     W.forEach(w=>{if(w.zb7&&typeof NPC7[w.npc]!=='function')o.push('ป้ายบอกเขตไม่มีบทพูด '+w.n)});return o});
@@ -1572,7 +1572,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   if(b==='pen')return penMenu(t);
   if(b==='alch')return alchMenu(t);
   if(b==='spring'){const l=cdLeft('spring',1800000);if(l)return say('ตาน้ำวิญญาณยังไม่เต็ม แช่ได้อีกใน '+tm(l));S.hp=mhp();S.qi=mqi();S.fear=0;try{if(S.poison)S.poison.until=0}catch(e){}const h=hm();h.sp=Date.now()+(600000+120000*t);h.spt=t;cdSet('spring');fx54('hmbath');try{save()}catch(e){}
-   return say('แช่ตาน้ำวิญญาณแล้ว เลือดและลมปราณเต็ม ป้องกันเพิ่ม '+F(DBF[majT()]*2*t)+' โจมตีเพิ่ม '+(5+2*t)+'% นาน '+(10+2*t)+' นาที')}
+   return say('แช่ตาน้ำวิญญาณแล้ว ป้องกันเพิ่ม '+F(DBF[majT()]*2*t)+' โจมตีเพิ่ม '+(5+2*t)+'% นาน '+(10+2*t)+' นาที โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn())}
   if(b==='body')return pgMenu('body');if(b==='mind')return pgMenu('mind');
   if(b==='forge'){const L=[{t:'หลอมยกระดับอุปกรณ์ที่สวมอยู่',a:'up'},{t:'จารึกอักขระลงบนอุปกรณ์ที่สวมอยู่',a:'ins'},{t:'ย้ายระดับหลอมจากชิ้นเก่าไปชิ้นใหม่ ใช้หินเคลื่อนย้ายความเข้ม 1 ก้อน',a:'xf'}];if(RECIPES['hm54_'+t]&&RECIPES['hm54_'+t].length)L.push({t:'สร้างอาวุธและเกราะ ได้ถึงขั้น'+ACT22[Math.min(4,t-1)]+' '+RECIPES['hm54_'+t].length+' สูตร',a:'cr'});try{if(t>=4)for(let k9=0;k9<=(t>=5?5:2);k9++){const R9=RECIPES['nlforge'+k9];if(R9&&R9.length)L.push({t:'สร้างอาวุธและชุดเกราะดินแดนใจกลางชั้นที่ '+(k9+1)+' '+R9.length+' สูตร',a:'nl'+k9})}}catch(e){}/* รอบ 122: บ้านคฤหาสน์สร้างของดินแดนใจกลางชั้น 1 ถึง 3 วังเซียนลอยฟ้าสร้างได้ครบถึงขั้นหลอมความว่างเปล่า */
    return menu(n,L,{ent:x=>{if(x.a==='xf'&&window.__XFER)return window.__XFER.xfer();if(x.a==='up'){if(window.__ENH&&window.__ENH.menu)return window.__ENH.menu({n:'ห้องหลอมศาสตราในบ้าน'});mode='play';return say('ระบบหลอมยังไม่พร้อม')}if(x.a==='cr')return craftMenu('hm54_'+t,{n:'ห้องหลอมศาสตราในบ้าน'});if(/^nl\d$/.test(x.a))return craftMenu('nlforge'+x.a.slice(2),{n:'ห้องหลอมศาสตราในบ้าน'});insMenu()}})}
@@ -1625,7 +1625,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const info=typeof skInfo==='function'?skInfo:()=>'';const D=window.__HMDISC||(v=>v);
   const it=[{t:n+' เรียนวิชาได้ทุกวิชาของครูในเกม จ่ายครึ่งราคา วิชาทุกวิชาแรงขึ้น 10 เปอร์เซ็นต์ ยังไม่ได้เรียน '+open.length+' วิชา เรียนได้ตอนนี้ '+ok.length+' วิชา',info:1}].concat(open.map(x=>{const K=SKT[x.id],pr=D(K.pr);return{t:SK[x.id].n+' — '+info(x.id)+' ราคา '+priceFull(pr)+' (ลดครึ่งจาก '+priceFull(K.pr)+')'+(S.step<K.lv?' ต้องถึง '+realmName(K.lv):' เรียนได้')+(x.need?' วิชาของสำนักเจ้า':''),id:x.id}}));
   menu(n+' เลือกวิชา มี '+wallet9(),it,{ent:x=>{if(x.info)return say(x.t,1);const id=x.id,K=SKT[id];if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');if(S.step<K.lv)return say('ต้องถึง '+realmName(K.lv)+' จึงเรียนได้');
-   const ix=mn.i;payMenu(D(K.pr),'เรียน '+SK[id].n+' ที่หอคัมภีร์เซียน (ครึ่งราคา)',()=>{if(!S.known.includes(id))S.known.push(id);fx54('hmlib');try{save()}catch(e){}say('เรียน '+SK[id].n+' สำเร็จ กด S ติดตั้งที่ปุ่มตัวเลข')},()=>{scrollMenu(n,1);if(mn&&mn.items&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}})}})}
+   const ix=mn.i;payMenu(D(K.pr),'เรียน '+SK[id].n+' ที่หอคัมภีร์เซียน (ครึ่งราคา)',()=>{if(!S.known.includes(id))S.known.push(id);fx54('hmlib');try{save()}catch(e){}say('อ่านคัมภีร์เซียนจนเข้าใจ เรียน '+SK[id].n+' สำเร็จ กด S ติดตั้งที่ปุ่มตัวเลข')},()=>{scrollMenu(n,1);if(mn&&mn.items&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}})}})}
 
  /* ---------- รอบ 134: โลกใบเล็ก (ร้านหยกเซียน 14,990 หยก อัประดับละ 990 หยก ระดับ 1 ถึง 9) ผู้พัฒนาเลือก:
     แรงกว่าคฤหาสน์ตั้งแต่ระดับ 1 / นั่งสมาธิตรงไหนก็ได้ในโลกใบเล็ก +700% ทุกระดับ +50% ระดับ 9 +1,100% / ชีพจรวิญญาณ 8 สาย สวน 8 แปลง ทุกระดับ +1 (ระดับ 9 = 16)
@@ -2278,7 +2278,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    const L=v+1,need=L*2,fee=Math.round(800*L*L*Math.pow(3,etier(id))),ch=Math.max(30,100-(L-1)*9);
    menu('จารึกชั้น '+L+' ลงบน '+shortN(id)+' ใช้หมึก '+need+' มี '+cnt('rink')+' ค่าจารึก '+priceTxt(fee)+' โอกาส '+ch+'% พลาดเสียหมึกและค่าจารึก',[{t:'เริ่มจารึก',a:1},{t:'ยกเลิก'}],{ent:y=>{if(!y.a){mode='play';return say('ยกเลิก')}if(cnt('rink')<need){mode='play';return say('หมึกอักขระวิญญาณไม่พอ')}
     payMenu(fee,'ค่าจารึกอักขระ',()=>{mode='play';mn=null;if(insLv(id)!==v||cnt('rink')<need){try{giveChange9(fee,ST9.length)}catch(e){}return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าจารึกแล้ว')}remN('rink',need);
-     if(Math.random()*100<ch){ins()[id]=L;try{save()}catch(e){}fx54('hmins');say('จารึกสำเร็จ '+shortN(id)+' อักขระชั้น '+L+' '+stTxt(id))}
+     if(Math.random()*100<ch){ins()[id]=L;try{save()}catch(e){}fx54('hmins');say('จารึกสำเร็จ '+shortN(id)+' อักขระชั้น '+L+' '+stTxt(id)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn())}
      else{try{save()}catch(e){}fx54('hmfail');say('อักขระแตกกระจาย จารึกล้มเหลว '+shortN(id)+' ยังเป็นชั้น '+v)}},()=>{mode='play';mn=null})}})}})}
  /* ค่าพลัง: จารึกคูณค่าของชิ้นนั้น หลอมกายและจิตสัมผัสคูณค่ารวม ชุดสมบูรณ์ 8 ช่องหลอมถึงเกณฑ์ได้โบนัสชุด */
  /* รอบที่ 55: ค่าต้องเพิ่มขึ้นจริงเมื่ออัป จารึกแต่ละชั้นเพิ่มอย่างน้อย 60% ของค่าขั้นต่ำต่อชั้นของการหลอม (ของเกรดต่ำ 4% แทบไม่ขึ้น)
@@ -2990,7 +2990,7 @@ try{(()=>{
    T(1600,()=>{NL.busy=0;const u=S.voy77;if(!u)return;if(!ok)return say('ฉีกมิติไม่ติด เสียหินสุดยอดเปล่า โอกาสพลาด '+Math.round(TEARF[u.t]*100)+'%');
     u.end-=Math.round(u.tot/TEARN[u.t]*1000);const left=Math.ceil((u.end-Date.now())/1000);sv();if(left<=3){say('เรือพุ่งผ่านรอยฉีกมิติ โผล่เหนือ '+u.to.n);return T(800,arrive)}say('เรือพุ่งผ่านรอยฉีกมิติ ย่นทางไปได้ อีก '+tvT(left)+' ถึง '+u.to.n)})},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null})}
  function useTal(id){const u=S.voy77;if(!u)return say('ใช้ได้เฉพาะตอนเรือเดินทางไกล');if(!remN(id,1))return say('ไม่มียันต์แผ่นนี้แล้ว');const pc=id==='nltal2'?.25:.1;u.end-=Math.round(u.tot*pc*1000);sv();const left=Math.ceil((u.end-Date.now())/1000);
-  if(left<=3){say('ยันต์ทำงาน ลมปราณห่อเรือพุ่งไปข้างหน้า โผล่เหนือ '+u.to.n);return T(800,arrive)}say('ย่นทางไป '+Math.round(pc*100)+'% อีก '+tvT(left)+' ถึง '+u.to.n)}
+  if(left<=3){say('ยันต์ทำงาน ลมปราณห่อเรือพุ่งไปข้างหน้า โผล่เหนือ '+u.to.n);return T(800,arrive)}say('ยันต์ทำงาน ย่นทางไป '+Math.round(pc*100)+'% อีก '+tvT(left)+' ถึง '+u.to.n)}
  NL.voyMenu=voyMenu;NL.tear=tear;NL.useTal=useTal;/* รอบ 236: ไม่เปิด voyEvent ออกหน้าต่างแล้ว (เรียกจากคอนโซลซ้ำๆ เพื่อเก็บเหรียญจากเหตุการณ์กลางทางได้) ใช้ภายในบล็อกนี้ที่เดียว */
  /* เดินทางค้างไว้ตอนปิดเกม: กลับเข้ามาแล้วเดินทางต่อ ถ้าเลยเวลาแล้วถึงทันที */
  T(3500,()=>{const v=S.voy77;if(!v)return;const z=zoneAt(S.x,S.y);if(!v.to||!Number.isFinite(v.end)||!S.shp||S.shp.id!==v.id||!z||!/^bd_sh/.test(z.id)){delete S.voy77;try{window.__SHTRVSET&&window.__SHTRVSET(0)}catch(e){}sv();return}
@@ -3039,7 +3039,7 @@ try{(()=>{
  Object.keys(RARE.craft).forEach(cid=>{const p=PM[cid],key=RARE.craft[cid];if(!p||!RECIPES[key])return;const t='nlcr_'+key;NPC7[t]=n=>craftMenu(key,n);VD['npc_'+t]=.5;NPCDO[t]=CRN[key];
   const a=arrOf(p);npc({z:cid,n:CRN[key]+' '+p.n,x:a[0]+40,y:a[1]+16,npc:t})});
  NPC7.nlrefine=n=>{const L=[];for(let g=1;g<=9;g++)L.push({t:'หลอมแก่นอสูรขั้นที่ '+g+' 5 ก้อน เป็นแก่นอสูรขั้นที่ '+(g+1)+' 1 ก้อน (มี '+cnt9('nlcore'+g)+' ก้อน)',g});
-  menu(n.n,L,{ent:x=>{if(cnt9('nlcore'+x.g)<5)return say('แก่นอสูรขั้นที่ '+x.g+' ไม่พอ ต้องใช้ 5 ก้อน มี '+cnt9('nlcore'+x.g));if(!remN('nlcore'+x.g,5))return say('แก่นอสูรไม่พอ');add('nlcore'+(x.g+1),1);sv();say('ได้แก่นอสูรขั้นที่ '+(x.g+1)+' แล้ว เหลือแก่นอสูรขั้นที่ '+x.g+' '+cnt9('nlcore'+x.g)+' ก้อน')}})};
+  menu(n.n,L,{ent:x=>{if(cnt9('nlcore'+x.g)<5)return say('แก่นอสูรขั้นที่ '+x.g+' ไม่พอ ต้องใช้ 5 ก้อน มี '+cnt9('nlcore'+x.g));if(!remN('nlcore'+x.g,5))return say('แก่นอสูรไม่พอ');add('nlcore'+(x.g+1),1);sv();say('สร้าง แก่นอสูรขั้นที่ '+(x.g+1)+' สำเร็จ เหลือแก่นอสูรขั้นที่ '+x.g+' '+cnt9('nlcore'+x.g)+' ก้อน')}})};
  NPC7.nlbuy=n=>{const L=[];for(let m=0;m<60;m++){const id='nlt'+String(m).padStart(2,'0');const q=cnt9(id);if(q>0){const pr=TRP[Math.floor(m/10)];L.push({t:'ขาย'+I[id].n+' 1 ชิ้น ได้ '+pr[1]+' '+STN[pr[0]]+' (มี '+q+' ชิ้น)',id,pr})}}
   if(!L.length){mode='play';mn=null;return say(n.n+' รับซื้อของวิเศษจากบอสประจำถิ่น เจ้ายังไม่มี')}
   menu(n.n,L,{ent:x=>{if(!remN(x.id,1))return say('ไม่มีชิ้นนี้แล้ว');S[x.pr[0]]=(S[x.pr[0]]||0)+x.pr[1];sv();say('ขายแล้ว '+I[x.id].n+' ได้ '+x.pr[1]+' '+STN[x.pr[0]]+' เหลือ '+cnt9(x.id)+' ชิ้น')}})};

@@ -3338,7 +3338,7 @@ try{(()=>{
  let FI=null;
  const fish=n=>{try{const o=D(),now=Date.now();if(!FI){stUp(o);if(o.st<3)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100',1);if(o.g.fish>=999)return say('ตะกร้าปลาเต็มแล้ว',1);o.st-=3;FI={x:n.x,y:n.y,bite:now+rnd(3500,9500),cue:0};fxs('cast');return say('เหวี่ยงเบ็ดแล้ว ฟังเสียงปลาฮุบเหยื่อ แล้วกด Enter',1)}
    if(!FI.cue){FI=null;fxs('splash');return say('ดึงเบ็ดเร็วไป ปลายังไม่กินเหยื่อ',1)}
-   FI=null;const rk=rank(o.xp.fish),big=Math.random()<.08+.03*rk,nn=big?3:1;o.g.fish=Math.min(999,o.g.fish+nn);fxs('flop');say((big?'ปลาตัวใหญ่ นับเป็น 3 ตัว ':'ได้ปลา 1 ตัว ')+'รวม '+o.g.fish+' ตัว แรงกาย '+o.st,1);xpAdd(o,'fish',2)}catch(e){er('ตกปลา',e)}};
+   FI=null;const rk=rank(o.xp.fish),big=Math.random()<.08+.03*rk,nn=big?3:1;o.g.fish=Math.min(999,o.g.fish+nn);fxs('flop');say((big?'ปลาตัวใหญ่ นับเป็น 3 ตัว ':'ตวัดเบ็ดได้ปลา 1 ตัว ')+'รวม '+o.g.fish+' ตัว แรงกาย '+o.st,1);xpAdd(o,'fish',2)}catch(e){er('ตกปลา',e)}};
  /* ---------- กุลีท่าเรือ และคนส่งของ ---------- */
  const RCP=[['บัณฑิตหลิวซือ ที่เรือนตำราทางเหนือ','ข้ากำลังคัดตำราให้ที่ว่าการ ถ้าเจ้าชงชาเป็น คนอ่านหนังสือชอบชาหลงจิ่ง'],['หมอเฉินอี้ ที่ร้านยาทางตะวันตก','คนเมืองนี้ชอบชาเก๊กฮวย ดื่มแล้วชุ่มคอ ของดีต้องใช้น้ำจากบ่อน้ำพุหวาน'],['หลวงจีนจิ้งคง ที่วัดเมฆขาวทางตะวันออก','ชาที่ดีเริ่มจากน้ำที่เดือดพอดี ฟังเสียงกาให้เป็น'],['ช่างตีเหล็กจางต้าหนิว ที่โรงตีเหล็กทางใต้','ตีเหล็กทั้งวันคอแห้ง ถ้ามีแผงชาส่งถึงเตาได้คงดี']];
  const RPOS=[[500,110],[90,300],[520,420],[200,470]],POST=[330,300],DOCK=[440,552],WARE=[130,430];
@@ -3470,7 +3470,7 @@ try{(()=>{
    o.g[k]--;o.full+=e.f;o.st=Math.min(100,o.st+e.st);fxs(e.sn);say(e.v+GN[k][0]+'แล้ว '+bodyT(o)+' เหลือ '+o.g[k]+' '+GN[k][1],1);return 1};
  const useMenu=()=>{try{const o=D();stUp(o);fullUp(o);const it=EK.map(k=>({t:eatT(o,k),k}));it.push({t:robeT(o),k:'robe'},{t:bodyT(o),k:''},{t:'กลับสมุดอาชีพ',k:'b'});
    open('กินและใช้ของในตะกร้า',it,{rj:'use',back:()=>book(),backT:'↩ กลับสมุดอาชีพ',ent:x=>{if(!x)return;if(x.k==='b')return book();const p=D();stUp(p);fullUp(p);if(!x.k)return say(bodyT(p),1);
-     if(x.k==='robe'){if(p.robe)return say(robeT(p),1);if(p.g.robe<1)return say('ไม่มีชุดผ้าไหมปักลายในตะกร้า ตัดเย็บเองได้ที่โรงทอผ้า',1);p.g.robe--;p.robe=1;fxs('snip');upd(EK.length,robeT(p));try{save()}catch(e){}return say('สวมชุดผ้าไหมปักลายแล้ว ลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10',1)}
+     if(x.k==='robe'){if(p.robe)return say(robeT(p),1);if(p.g.robe<1)return say('ไม่มีชุดผ้าไหมปักลายในตะกร้า ตัดเย็บเองได้ที่โรงทอผ้า',1);p.g.robe--;p.robe=1;fxs('snip');upd(EK.length,robeT(p));try{save()}catch(e){}return say('เจ้าสวมชุดผ้าไหมปักลายแล้ว ลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10',1)}
      if(eat(x.k)){EK.forEach((k,i)=>upd(i,eatT(p,k)));upd(EK.length+1,bodyT(p))}}})}catch(e){er('ใช้ของ',e)}};
  const COLK=GK.concat(['bath']),COLM=[[6,40],[12,120],[COLK.length,300]];
  const colN=o=>COLK.filter(k=>o.seen[k]===1).length;

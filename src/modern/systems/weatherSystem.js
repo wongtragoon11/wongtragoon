@@ -82,15 +82,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const T9=MW.sys.train;if(T9&&T9.TR&&T9.TR.on)return 'trn';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'trn';
    const k=MW.surf(S.x,S.y);if(OPEN[k])return '';if(ROOF[k])return 'roof';if(k==='m6rs_coach')return 'trn';return 'in'}catch(e){return 'in'}};
  /* ---------- เสียงฝน: 3 ลูปไล่ตามความแรง และลูปฝนบนหลังคาหรือบนร่ม ผ่านตัวจัดชั้นลูปเดียวกับเสียงจราจร (HOOK.bedSet)
-    ความดังของทุกไฟล์ (ค่ากลางช่วง 50 มิลลิวินาที) วัดตอนสร้างเสียง build266 / lvDb ความดังที่ผู้เล่นได้ยินกลางแจ้ง ฝนหนักดังชัดแต่ไม่กลบเสียงเท้า เสียงรถ และเสียงอ่านหน้าจอ ---------- */
+    ความดังของทุกไฟล์ (ค่ากลางช่วง 50 มิลลิวินาที) วัดตอนสร้างเสียง build266 / lvDb ความดังที่ผู้เล่นได้ยินกลางแจ้ง ฝนหนักดังใกล้เคียงเสียงรถชั่วโมงเร่งด่วน (ค่ากลาง -26 เดซิเบล วัดรอบ 265) แต่เบากว่าเสียงเท้า (-22) และรถที่ผ่านหน้า ---------- */
  const BEDS=[['mwwxa','r_wxrna_1',-19.9],['mwwxb','r_wxrnb_1',-20.4],['mwwxc','r_wxrnc_1',-20.2]],BR=['mwwxr','r_wxrof_1',-21.7];
- const LVD=[[0,-60],[.03,-48],[.12,-41],[.33,-37],[.6,-33.5],[1,-30]],lvDb=I=>{for(let i=1;i<LVD.length;i++)if(I<=LVD[i][0]){const a=LVD[i-1],b=LVD[i];return a[1]+(b[1]-a[1])*(I-a[0])/(b[0]-a[0])}return LVD[LVD.length-1][1]};
+ const LVD=[[0,-60],[.03,-48],[.12,-40],[.33,-35.5],[.6,-31.5],[1,-27]],lvDb=I=>{for(let i=1;i<LVD.length;i++)if(I<=LVD[i][0]){const a=LVD[i-1],b=LVD[i];return a[1]+(b[1]-a[1])*(I-a[0])/(b[0]-a[0])}return LVD[LVD.length-1][1]};
  /* ที่กำบัง: [ตัวคูณเสียงฝน, ตัดเสียงแหลม, ตัวคูณเสียงบนหลังคา, ตัดเสียงแหลมของหลังคา] */
  const SHT={'':[1,20000,0,0],ride:[1,20000,0,0],um:[.8,14000,.75,12000],roof:[.5,5200,.5,6000],cabo:[.5,9000,.45,5000],cab:[.1,900,.6,3500],trn:[.05,700,.3,2500],in:[.2,900,0,0]};
  const mixW=I=>{const p=I<=.2?0:I>=.8?2:(I-.2)/.3,a=Math.min(1,p),b=Math.max(0,p-1);return [Math.cos(a*Math.PI/2),p<=1?Math.sin(a*Math.PI/2):Math.cos(b*Math.PI/2),Math.sin(b*Math.PI/2)]};
  const beds=(I,sh,um)=>{const q=SHT[sh===''&&um?'um':sh]||SHT.in;if(!(I>=.03))return [[0,0],[0,0],[0,0],[0,0]];const L=lvDb(I),w=mixW(I);return BEDS.map((b,i)=>[w[i]*db(L-b[2])*q[0],q[1]]).concat([[db(L-BR[2])*q[2],q[3]]])};
  const off=()=>{if(!WX.on)return;WX.on=0;try{BEDS.concat([BR]).forEach(b=>HOOK.bedSet(b[0],null,0))}catch(e){}};
- const want=()=>{try{const U=AU();if(U&&U.knWant){U.knWant(BEDS.map(b=>b[1]).concat([BR[1]]));U.knWant(Object.keys(FTN).reduce((a,k)=>a.concat(ftL(k)),[]))}}catch(e){}};
+ /* เตรียมเสียงล่วงหน้า (ชุดทดสอบ t_rain266 ฉ2 จับได้ว่าถ้าเริ่มถอดรหัสตอนเสียงต้องดัง คนข้างๆ ไม่ได้ยินเสียงกางร่มครั้งแรก): ฝนใกล้ตกหรือตกอยู่ = เสียงฝน เท้าเปียก ร่ม และฟ้าร้องถ้าฝนก้อนนี้มีฟ้าร้อง / มีร่มในกระเป๋า = เสียงร่ม */
+ const UMF=['r_wxumo_1','r_wxumc_1','r_wxumd_1','r_wxumg_1'],THFL=[1,2,3,4].reduce((a,i)=>a.concat(['r_wxthn_'+i,'r_wxthf_'+i]),[]);
+ const want=th=>{try{const U=AU();if(U&&U.knWant){U.knWant(BEDS.map(b=>b[1]).concat([BR[1]]));U.knWant(Object.keys(FTN).reduce((a,k)=>a.concat(ftL(k)),UMF.slice()));if(th)U.knWant(THFL)}}catch(e){}};
  const sndOn=()=>MW.inMw&&typeof ambOn!=='undefined'&&ambOn&&!document.hidden;
  const snd=(c,sh)=>{if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;if(!sndOn()||!(c.I>=.03))return off();const U=AU(),md=U&&U.med?U.med():1,B=beds(c.I,sh,UM.up),tc=sh!==WX.sh?.15:.8;
   BEDS.concat([BR]).forEach((b,i)=>{const g=B[i][0]*md;if(g>.003)HOOK.bedSet(b[0],b[1],g,0,B[i][1]||20000,1,tc);else HOOK.bedSet(b[0],null,0)});WX.on=1};
@@ -125,7 +127,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const msgOf=(c,r)=>{const l=lvOf(c.I);if(WX.lv===null||WX.rg!==r){WX.rg=r;WX.lv=l;WX.hv=l>=3?1:0;WX.sn=1;return ''}const was=WX.lv;WX.lv=l;let t='';
   if(l>0&&was===0){t=TX.start;WX.sn=0}else if(l===0&&was>0){t=TX.stop;WX.hv=0}else if(l>=3&&!WX.hv){WX.hv=1;t=TX[3]}else if(l===0){const s=soon(r,c.m)?1:0;if(s&&!WX.sn)t=TX.soon;WX.sn=s}if(l===0)WX.hv=0;return t};
  const tick=now=>{if(now-(WX.nwT||0)>=2000){WX.nwT=now;nPut266();gPut266()}if(!MW.inMw){if(WX.on)off();WX.lv=null;return}if(now-WX.T<400)return;WX.T=now;const r=rgMe(),c=cur(r),sh=shel();
-  if(now-WX.wT>5000){WX.wT=now;if(c.I>=.03||c.W>0||soon(r,c.m))want()}
+  if(now-WX.wT>5000){WX.wT=now;const nx=WX.tst?null:nextW(r,c.m,SOON);if(c.I>=.03||c.W>0||nx)want(c.th>0||!!(nx&&nx.th>0));else if(hasUm()){const U=AU();if(U&&U.knWant)U.knWant(UMF)}}
   const t=msgOf(c,r);if(t){WX.nMsg++;try{say(t)}catch(e){}}umTick(now,c,sh);snd(c,sh);WX.sh=sh;thunder(r,c,sh);bwTick(now,c,sh)};
  /* ---------- บัญชีผู้ดูแล: สั่งอากาศทดสอบเฉพาะเครื่องตัวเอง (เมนู F8 เดิม) ---------- */
  const TST=[['ฝนเบา',{I:.2,th:0,W:1,U:.2}],['ฝนปานกลาง',{I:.5,th:.35,W:1,U:.5}],['ฝนหนัก ฟ้าร้อง ฟ้าผ่า',{I:1,th:1,W:1,U:1}],['ฝนหยุด พื้นยังเปียก',{I:0,th:0,W:1,U:1}],['ฟ้าใส พื้นแห้ง',{I:0,th:0,W:0,U:0}],['กลับเป็นอากาศจริง',null]];
@@ -161,7 +163,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const w={a:1000,b:1200,k:3,pk:1,th:1,ru:10,fa:40,f1:0,f2:0};T(inten(w,1000)===0&&inten(w,1200)===0&&inten(w,1005)<inten(w,1015)&&inten(w,1100)>.6&&inten(w,1195)<inten(w,1165),'ฝนไม่ค่อยๆ แรงและซา')}
   {/* วันที่มีฝนหนัก: ก่อนตกพื้นแห้ง ระหว่างตกเปียกและมีแอ่ง หยุดแล้วแห้งภายใน 10 นาทีจริง */const y0=Math.floor(Date.UTC(2027,7,1)/DAYMS);let w=null;for(let i=0;i<60&&!w;i++){const L=showers(0,y0+i);if(L.length===1&&L[0].k===3&&!showers(0,y0+i-1).length&&!showers(0,y0+i+1).length)w=L[0]}
    if(!w)F.push('หาวันฝนหนักไม่เจอ');else{const g=m=>{const d=Math.floor(m/1440),B=day(0,d),i=Math.floor(m-d*1440);return [B.W[i],B.U[i]]};const a=g(w.a-5),b=g((w.a+w.b)/2),c=g(w.b+245);T(a[0]===0&&b[0]>.9&&b[1]>.25&&c[0]<.05,'ความเปียกผิด '+[a,b,c].map(q=>q.map(v=>v.toFixed(2)).join('/')).join(' '))}}
-  T(lvOf(0)===0&&lvOf(.1)===1&&lvOf(.5)===2&&lvOf(.9)===3&&lvDb(1)===-30&&lvDb(.2)<lvDb(.5)&&lvDb(.03)===-48,'ระดับฝนผิด');
+  T(lvOf(0)===0&&lvOf(.1)===1&&lvOf(.5)===2&&lvOf(.9)===3&&lvDb(1)===-27&&lvDb(.2)<lvDb(.5)&&lvDb(.03)===-48,'ระดับฝนผิด');
   {const a=beds(1,'',0),b=beds(1,'cab',0),c=beds(1,'in',0),d=beds(.1,'',0),e=beds(1,'',1);T(a[2][0]>a[1][0]&&a[3][0]===0&&b[3][0]>b[2][0]&&c[2][0]<a[2][0]*.25&&c[2][1]<=900&&d[0][0]>0&&d[2][0]===0&&e[3][0]>0&&[a,b,c,d,e].every(L=>L.every(q=>q[0]>=0&&q[0]<=1)),'ความดังฝนตามที่กำบังผิด')}
   {let n=0,nr=0;for(let q=0;q<2000;q++){const e=strike(0,q,1,1);if(e){n++;if(e.near)nr++;if(!(e.km>=.3&&e.km<=12.3&&e.v>=0&&e.v<4&&e.m>=q*2&&e.m<=q*2+2))F.push('ฟ้าผ่าผิดช่วง')}}T(n>700&&n<1100&&nr>40&&nr<n*.3&&strike(0,5,.2,1)===null&&strike(0,5,1,0)===null,'ฟ้าผ่าถี่หรือใกล้เกินไป '+n+' '+nr)}
   {const a=thSnd({km:.3,az:0,v:0,near:true},''),b=thSnd({km:10,az:0,v:0,near:false},''),c=thSnd({km:.3,az:0,v:0,near:true},'in');T(a.g>b.g*4&&c.g<a.g*.6&&c.lp<=900&&a.g<=1,'ความดังฟ้าร้องผิด')}

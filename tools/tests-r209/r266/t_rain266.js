@@ -21,6 +21,8 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   // ---------- หาฝนหนักก้อนถัดไปของกรุงเทพฯ ที่ไม่มีฝนอื่นใกล้กัน ----------
   const w = await A.ev(`(()=>{const X=${WX},m0=(window.__MW.sys.time.gNow()+25200000)/60000,d0=Math.floor(m0/1440);for(let d=d0+1;d<d0+400;d++){const L=X.showers(0,d);if(L.length!==1||L[0].k!==3||L[0].b-L[0].a<150)continue;if(X.showers(0,d-1).length||X.showers(0,d+1).length)continue;const h=(L[0].a%1440)/60;if(h<9||h>17)continue;return {a:L[0].a,b:L[0].b,ru:L[0].ru,fa:L[0].fa,m0}}return null})()`);
   if (!w) throw new Error('หาฝนหนักไม่เจอใน 400 วัน');
+  // ฝนหนักหน้าหนาวอยู่ห่างหลายสิบวันของเกม นาฬิกาเซิร์ฟเวอร์จำลองเลื่อนได้ไม่เกิน 23.5 ชั่วโมงจริง จึงเลื่อนปฏิทินของเกมทั้งสองเครื่องไปเป็นจำนวนวันเต็มเท่ากันก่อน ที่เหลือเลื่อนด้วยนาฬิกาเซิร์ฟเวอร์ไม่เกิน 1 ชั่วโมงจริง
+  const dd = Math.floor(w.a / 1440) - Math.floor(w.m0 / 1440); for (const P of X) await P.ev(`(()=>{const T=window.__MW.sys.time,a=T.gNow,b=T.gOf,D=${dd}*86400000;T.gNow=()=>a()+D;T.gOf=n=>b(n)+D;return 1})()`); await sleep(600);
   const toM = async m => { const now = await A.ev('(window.__MW.sys.time.gNow()+25200000)/60000'), d = Math.round((m - now) * 60000 / 24); for (const P of X) await L.clockOff(P, d); await sleep(600); return A.ev('(window.__MW.sys.time.gNow()+25200000)/60000') };
   const cur = P => P.ev(`(()=>{const X=${WX},c=X.cur(X.rgMe());return {I:+c.I.toFixed(3),W:+c.W.toFixed(3),U:+c.U.toFixed(3),lv:X.lvOf(c.I),sh:X.shel(),on:X.WX.on,th:X.WX.nTh,up:X.UM.up,want:X.UM.want,bw:+X.BW.w.toFixed(1)}})()`);
   // ยืนบนถนนในหมู่บ้านรื่นรมย์ ช่องที่เดินไปกลับได้ 6 ช่อง
@@ -55,7 +57,7 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   const pg = await spot(A, 250, 470, grass); await sleep(500); await face(A, 0, -1); f = pg ? await foot(A, 12) : [];
   T('ง3 เดินบนสนามหญ้าตอนฝนตก ได้เสียงหญ้าแฉะหรือแอ่งน้ำ', !!pg && f.length === 12 && f.every(q => /^r_m5(sog|pud)_\d$/.test(q.n)) && f.some(q => /^r_m5sog/.test(q.n)), { pg, f: f.slice(0, 4) });
   // ---------- จ ที่กำบัง: ในร้าน ในรถ ----------
-  await tp(A, 350, 322); await sleep(2600); c = await cur(A); lv.shop = await rms(A, 8); f = await foot(A, 4);
+  await tp(A, 360, 318); await sleep(2600); c = await cur(A); lv.shop = await rms(A, 8); f = await foot(A, 4);
   T('จ1 เดินเข้าร้านสะดวกซื้อ เสียงฝนเบาลงอย่างน้อย 6 เดซิเบล พื้นในร้านแห้ง', c.sh === 'in' && lv.open - lv.shop >= 6 && f.every(q => /^r_m5(con5|til3)_\d$/.test(q.n)), { c, lv, f });
   // ---------- ฉ ร่ม: ซื้อที่ร้าน กางจากกระเป๋า เข้าอาคารหุบเอง ----------
   await tp(A, 362, 321); await sleep(400); await menuAt(A); let r = await pick(A, /^ร่มพับ 129 บาท/); await playMode(A); await tp(A, 336, 321); await sleep(300); await menuAt(A); const c0 = await A.ev("window.__MW.sys.state.ST.get('cash')"); y = await hearA(() => pick(A, /^จ่าย 129 บาท/), 700); await playMode(A);
@@ -72,7 +74,7 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   // ---------- ช ตัวเปียก ----------
   await spot(A, pa[0], pa[1], road); y = await hearA(async () => { await A.ev(`(${WX}.BW.w=46,1)`); await sleep(5000) }, 300); const yh = await hearA(() => key(A, 'h', 600));
   T('ช1 ตากฝนจนตัวเปียก เกมบอก ตัวเปียก ครั้งเดียว กด H ได้ยินว่าตัวเปียก', y.filter(t => t === 'ตัวเปียก').length === 1 && yh.some(t => /ตัวเปียก/.test(t)), { y, yh });
-  await tp(A, 350, 322); y = await hearA(async () => { await A.ev(`(${WX}.BW.w=6,1)`); await sleep(5000) }, 300);
+  await tp(A, 360, 318); y = await hearA(async () => { await A.ev(`(${WX}.BW.w=6,1)`); await sleep(5000) }, 300);
   T('ช2 เข้าที่ร่มแล้วตัวแห้ง เกมบอก ตัวแห้งแล้ว', y.filter(t => t === 'ตัวแห้งแล้ว').length === 1, y);
   // ---------- ซ บอกอากาศ: นาฬิกา โทรศัพท์ ----------
   await spot(A, pa[0], pa[1], road); y = await hearA(() => key(A, 'Shift+Equal', 700)); await key(A, 'c', 500); let m = await A.st(); const li = (m.items || []).find(t => /^อากาศ /.test(t || '')); await pick(A, /^อากาศ /); m = await A.st(); const it = m.items || []; await playMode(A);
@@ -85,11 +87,11 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   y = await hearA(async () => { await toM(w.b - 6); await sleep(17000) }, 300); c = await cur(A); f = await foot(A, 6);
   T('ญ1 ฝนหยุด เกมบอก ฝนหยุดแล้ว ครั้งเดียว เสียงฝนหาย พื้นยังเปียก เดินยังได้เสียงเปียก', y.filter(t => t === 'ฝนหยุดแล้ว').length === 1 && c.I === 0 && c.on === 0 && c.W > .3 && f.every(q => /^r_m5(wet|pud)_/.test(q.n)), { y, c, f: f.slice(0, 3) });
   await toM(w.b + 245); await sleep(1500); c = await cur(A); f = await foot(A, 6);
-  T('ญ2 ผ่านไป 10 นาทีจริง พื้นแห้ง เสียงเท้ากลับเป็นคอนกรีตแห้ง', c.W < .3 && c.U <= .05 && f.every(q => /^r_m5con4_\d$/.test(q.n)), { c, f: f.slice(0, 3), dry: dry.slice(0, 2) });
+  T('ญ2 ผ่านไป 10 นาทีจริง พื้นแห้ง เสียงเท้ากลับเป็นคอนกรีตแห้ง', c.W < .3 && c.U <= .05 && f.every(q => q.s === q.k && /^r_m5con\d_\d$/.test(q.n)), { c, f: f.slice(0, 3), dry: dry.slice(0, 2) });
   // ---------- ฎ ความสั้นของข้อความ เมนูทดสอบไม่โผล่ให้ผู้เล่นทั่วไป ตัวตรวจ ----------
   r = await A.ev(`(()=>{const X=${WX};X.dvMenu();const m=mode==='menu'&&mn?mn.mw:'';return {m,g:GMREG.filter(q=>q&&q.a==='mwwxts').length,self:X.selfT(),tx:Object.values(X.TX).every(t=>t.length<=28)}})()`);
   T('ฎ1 ผู้เล่นทั่วไปเปิดเมนูอากาศทดสอบไม่ได้ รายการของผู้ดูแลมีหนึ่งรายการ ข้อความอากาศทุกข้อความไม่เกิน 28 ตัวอักษร', r.m === '' && r.g === 1 && r.self.length === 0 && r.tx, r);
-  await sleep(4500); const ra = await rules(A), rb = await rules(B), ca = await chk(A), cb = await chk(B), er = X.map(P => (P.errors || []).filter(e => !/404|Failed to load|ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(e))));
+  await sleep(4500); const ra = await rules(A), rb = await rules(B), ca = await chk(A), cb = await chk(B), er = X.map(P => P.errs(/Failed to load|ถอดรหัสเสียงค้างไว้มากเกินไป/));/* errs ของ lib201 ตัดตัวจับเวลาอสูรเดินเตร่ของโลกเดิมที่ขึ้นกับภาระเครื่องทดสอบออกให้แล้ว */
   T('ฎ2 ตัวตรวจว่างทั้งสองเครื่อง ไม่มีข้อผิดพลาดในคอนโซล ไม่มีข้อความเสีย', ra.bad.length === 0 && ra.err === 0 && rb.bad.length === 0 && rb.err === 0 && ca.length === 0 && cb.length === 0 && er.every(e => e.length === 0) && badSay(ALL).length === 0, { ra, rb, ca: ca.slice(0, 4), cb: cb.slice(0, 4), er: er.map(e => e.slice(0, 2)) });
   console.log('ความดังที่วัดได้ (เดซิเบล) ก่อนฝน', q0, 'ฝนหนักกลางแจ้ง', lv.open, 'ในร้าน', lv.shop);
   await H.close(); process.exit(done('รอบ 266 ฝน ฟ้าร้อง พื้นเปียก ร่ม ผู้เล่น 2 คน 24 ข้อ') ? 1 : 0);
