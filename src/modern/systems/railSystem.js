@@ -49,91 +49,92 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const tkOk=()=>{try{const ST=STM();if(!ST||!ST.MWI)return true;return [1,2].every(t=>{const y=TY[t],m=ST.MWI[y.tk];return !!m&&m.n===y.tn&&m.u===TKU&&m.mx===TKMX})}catch(e){return false}};
  const tkN=k=>{try{const ST=STM();if(!ST||!ST.has())return 0;return ((ST.get('bag')||{})[k])|0}catch(e){return 0}};
  const cashNow=()=>{try{const t=EC().cashTxt();return t?'เหลือ'+t:''}catch(e){return ''}};
- const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงเข้าสถานีได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงเข้าสถานีได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'คุณเรียกวินมอเตอร์ไซค์ไว้ ให้เที่ยวนั้นจบหรือยกเลิกก่อนจึงเข้าสถานีได้'}catch(e){}return ''};
+ const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงเข้าสถานีได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงเข้าสถานีได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'ยกเลิกวินก่อน'}catch(e){}return ''};
  const near=w=>!!w&&Math.max(Math.abs(S.x-w.x),Math.abs(S.y-w.y))<=2;
- const locked=()=>{if(Date.now()<RL.lock){tell('รอสักครู่ ขั้นตอนก่อนหน้ายังไม่เสร็จ',1);return true}return false};
+ const locked=()=>{if(Date.now()<RL.lock){tell('รอสักครู่',1);return true}return false};
  const stn=k=>k==='C'||k==='Y'?G[k]:null,oth=k=>k==='C'?'Y':'C',dstN=k=>k==='C'?AYU:BKK;
  /* ---------- ข้อความ ---------- */
- const HOW='วิธีนั่งรถไฟทางไกล ซื้อตั๋วที่ช่องขายตั๋วในโถงสถานี จ่ายเงินสด รถธรรมดาชั้น 3 ราคา '+TY[1].fare+' บาท รถเร็วชั้น 3 ราคา '+TY[2].fare+' บาท สถานีรถไฟไม่มีประตูกั้น ถือตั๋วเดินไปชานชาลาได้เลย กด Tab หาประตูขึ้นรถไฟ ยืนรอที่ประตู เมื่อขบวนจอดให้ขึ้นได้แล้วกด Enter เพื่อขึ้นรถ ขบวนออกตรงเวลา รถไม่รอคน ที่สถานีรถไฟอยุธยามีระฆังสถานี ตีตามรหัสบอกว่าขบวนไหนใกล้ถึงและขบวนไหนจะออก ฟังรหัสได้ที่ป้ายแผนที่ย่านสถานีรถไฟอยุธยา ขบวนออกแล้วนายตรวจมาตรวจตั๋ว ถ้าไม่มีตั๋วนายตรวจออกตั๋วให้บนขบวนในราคาเดียวกัน ถึงสถานีปลายทางเกมพาลงจากรถเอง';
- const PSRC='ค่าโดยสารตั้งตามของจริง รถไฟจาก'+BKK+'ไป'+AYU+' รถธรรมดาชั้น 3 คนละ '+TY[1].fare+' บาท อีกขบวนคนละ '+TY[2].fare+' บาท ของจริงใช้เวลาราว 2 ชั่วโมง ในเกมย่อตามนาฬิกาของโลกปัจจุบัน รถธรรมดานั่ง '+secTxt(SV[0].run)+' รถเร็วนั่ง '+secTxt(SV[2].run)+' ขบวนในเกมมีหัวรถจักรดีเซล 1 คันกับตู้โดยสารชั้น 3 จำนวน '+NCAR+' ตู้ ยาวราว '+TLEN+' เมตร จำนวนตู้ ความยาวตู้ และสถานีที่รถเร็วหยุด เป็นค่าประมาณ';
+ const HOW=['ซื้อตั๋วที่ช่องขายตั๋ว รถธรรมดา '+TY[1].fare+' บาท รถเร็ว '+TY[2].fare+' บาท','ถือตั๋วไปชานชาลาได้เลย ไม่มีประตูกั้น','กด Tab หาประตูขึ้นรถไฟ รถจอดแล้วกด Enter ขึ้น','รถออกตรงเวลา ไม่รอคน','ไม่มีตั๋ว นายตรวจออกให้บนรถ ราคาเท่ากัน','ถึงปลายทางเกมพาลงเอง'];
+ const PSRC=['ค่าโดยสารตามของจริง ของจริงใช้เวลาราว 2 ชั่วโมง','ในเกมรถธรรมดา '+secTxt(SV[0].run)+' รถเร็ว '+secTxt(SV[2].run),'หัวรถจักรดีเซล 1 คัน ตู้โดยสารชั้น 3 '+NCAR+' ตู้','จำนวนตู้และสถานีที่รถเร็วหยุดเป็นค่าประมาณ'];
  const nextOf=(k,ms)=>OB.filter(o=>o.z===k&&o.sb>=0).map(o=>{const q=obAt(o,ms),y=TY[SV[o.sb].ty];return{o,q,y,w:q.open?0:md(o.tA+o.b0-cyc(ms)),dp:md(o.tD-cyc(ms))}}).sort((a,b)=>a.dp-b.dp);
- const nextTxt=k=>{const ms=srv(),s=stn(k);if(!s)return '';return nextOf(k,ms).map(e=>e.y.n+'ไป'+dstN(k)+' ชานชาลา '+e.o.pf+' '+(e.q.open?'จอดอยู่ ขึ้นได้ ออกในอีก '+secTxt(e.dp):e.q.st&&e.q.dt<e.o.b0?'เพิ่งเข้าจอด ผู้โดยสารกำลังลง':e.q.st?'ปิดรับผู้โดยสารแล้ว กำลังจะออก ขบวนถัดไปให้ขึ้นได้ในอีก '+secTxt(e.w):'เข้าจอดและให้ขึ้นได้ในอีก '+secTxt(e.w)+' ออกในอีก '+secTxt(e.dp))).join(' / ')};
+ const nextL=k=>{const ms=srv(),s=stn(k);if(!s)return [];return nextOf(k,ms).map(e=>e.y.n+'ไป'+dstN(k)+' ชานชาลา '+e.o.pf+' '+(e.q.open?'ขึ้นได้ ออกในอีก '+secTxt(e.dp):e.q.st&&e.q.dt<e.o.b0?'เพิ่งจอด รอคนลง':'ขึ้นได้ในอีก '+secTxt(e.w)));};
+ const nextTxt=k=>nextL(k).join(' / ');
  /* ---------- ประตูสถานีรถไฟกลาง ---------- */
  const goIn=()=>{try{const b=busy();if(b)return tell(b,1);if(locked())return;if(!DS.mvTo(ZC.X0+G.C.door[0],ZC.Y0+G.C.door[1]))return tell('เข้าสถานีไม่สำเร็จ ลองใหม่อีกครั้ง',1);RL.lock=Date.now()+600;
-   tell('คุณเดินผ่านประตูเข้ามาในโถง'+G.CST+' ช่องขายตั๋วอยู่ทางตะวันตก ป้ายบอกเวลาขบวนอยู่กลางโถง ที่นั่งรออยู่ทางตะวันออก ชานชาลาอยู่ทางใต้ กด Tab เลือก รถไฟไป'+AYU+' รถธรรมดา '+TY[1].fare+' บาท รถเร็ว '+TY[2].fare+' บาท',1)}catch(e){bad('เข้าสถานีรถไฟกลาง',e)}};
+   tell('เข้า'+G.CST+'แล้ว ช่องขายตั๋วอยู่ทางตะวันตก',1)}catch(e){bad('เข้าสถานีรถไฟกลาง',e)}};
  const goOut=()=>{try{if(locked())return;if(!DS.mvTo(Z2.X0+460,Z2.Y0+307))return tell('ออกจากสถานีไม่สำเร็จ ลองใหม่อีกครั้ง',1);RL.lock=Date.now()+600;
-   tell('คุณเดินออกจาก'+G.CST+' มายืนบนทางเท้าฝั่งใต้ของถนนเลียบเมือง ย่าน'+DS.SUN+' กด R ฟังว่ายืนอยู่ตรงไหน',1)}catch(e){bad('ออกจากสถานีรถไฟกลาง',e)}};
+   tell('ออกจาก'+G.CST+'แล้ว',1)}catch(e){bad('ออกจากสถานีรถไฟกลาง',e)}};
  /* ---------- ช่องขายตั๋ว และป้ายบอกเวลาขบวน ---------- */
  const buy=(k,t)=>{try{const ST=STM(),E=EC(),y=TY[t];if(!ST||!ST.has()||!E||!y){tell('ช่องขายตั๋วขัดข้อง ลองใหม่อีกครั้ง',1);return false}if(locked())return false;
-   if(tkN(y.tk)>=TKMX){tell('คุณมี'+y.tn+'อยู่แล้ว '+TKMX+' '+TKU+' ถือได้ไม่เกิน '+TKMX+' '+TKU+' ใช้ตั๋วที่มีก่อน',1);return false}
-   const bg=ST.get('bag')||{},mxk=Math.min(KMAX,ST.BN||KMAX);if(!(y.tk in bg)&&Object.keys(bg).length>=mxk){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+mxk+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน หรือขึ้นรถไปก่อนแล้วซื้อตั๋วกับนายตรวจบนขบวน',1);return false}
-   const c=E.cash();if(c===null||c<y.fare){tell('เงินสดไม่พอ '+y.tn+'ราคา '+y.fare+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(y.fare-(c||0))+' บาท ถ้าจำเป็นต้องเดินทาง ขึ้นรถไปก่อนได้ นายตรวจจะเก็บเท่าที่ทำได้',1);return false}
+   if(tkN(y.tk)>=TKMX){tell('มี'+y.tn+'อยู่แล้ว '+TKMX+' '+TKU,1);return false}
+   const bg=ST.get('bag')||{},mxk=Math.min(KMAX,ST.BN||KMAX);if(!(y.tk in bg)&&Object.keys(bg).length>=mxk){tell('กระเป๋าเต็ม ใส่ได้ '+mxk+' ชนิด ซื้อตั๋วบนรถได้',1);return false}
+   const c=E.cash();if(c===null||c<y.fare){tell('เงินสดไม่พอ ขาดอีก '+(y.fare-(c||0))+' บาท ขึ้นรถไปก่อนได้',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=y.fare)||((d.bag[y.tk]|0)>=TKMX))return false;d.cash-=y.fare;d.bag[y.tk]=(d.bag[y.tk]|0)+1;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+y.fare)},true);
-   if(!ok){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
+   if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    let tt=0;try{const A9=AUS();tt=A9&&A9.cash?+A9.cash(y.fare,0)||0:0}catch(e){}RL.buy++;RL.lock=Date.now()+Math.min(3500,Math.round(tt*1000)+200);
-   tell('คุณจ่ายเงิน '+y.fare+' บาทที่ช่องขายตั๋ว พนักงานยื่น'+y.tn+'ให้ 1 '+TKU+' ไป'+dstN(k)+' '+cashNow()+' ถือตั๋วไปชานชาลาได้เลย กด Tab หาประตูขึ้นรถไฟ',1);return true}catch(e){bad('ซื้อตั๋วรถไฟ',e);return false}};
+   tell('ซื้อ'+y.tn+'แล้ว จ่าย '+y.fare+' บาท',1);return true}catch(e){bad('ซื้อตั๋วรถไฟ',e);return false}};
  const ticket=w=>{try{const k=w&&w.rk,s=stn(k);if(!s)return;
-   menu('ช่องขายตั๋ว '+s.n,[{t:'ซื้อ'+TY[1].tn+' ไป'+dstN(k)+' ราคา '+TY[1].fare+' บาท',a:'b1'},{t:'ซื้อ'+TY[2].tn+' ไป'+dstN(k)+' ราคา '+TY[2].fare+' บาท',a:'b2'},{t:'ฟังว่าขบวนถัดไปออกเมื่อไร',a:'next'},{t:'ฟังวิธีนั่งรถไฟ',a:'how'},{t:'ฟังที่มาของค่าโดยสารและขบวนรถ',a:'src'},{t:'ปิดเมนู',a:'x'}],
-    {mw:'rltk',ent:x=>{if(!x)return;if(x.a==='how')return say(HOW,1);if(x.a==='src')return say(PSRC,1);if(x.a==='next')return say(nextTxt(k),1);mode='play';mn=null;if(x.a==='b1'||x.a==='b2'){if(!near(w))return tell('คุณเดินออกห่างจากช่องขายตั๋วแล้ว กลับมายืนหน้าช่องก่อนจึงซื้อได้',1);buy(k,x.a==='b1'?1:2)}else tell('ปิดเมนู')}})}catch(e){bad('ช่องขายตั๋ว',e)}};
- const board=w=>{try{const k=w&&w.rk,s=stn(k);if(!s)return;tell('ป้ายบอกเวลาขบวน '+s.n+' '+nextTxt(k),1)}catch(e){bad('ป้ายบอกเวลาขบวน',e)}};
+   menu('ช่องขายตั๋ว '+s.n,[{t:'ซื้อ'+TY[1].tn+' '+TY[1].fare+' บาท',a:'b1'},{t:'ซื้อ'+TY[2].tn+' '+TY[2].fare+' บาท',a:'b2'},{t:'รถออกเมื่อไร',a:'next'},{t:'วิธีนั่งรถไฟ',a:'how'},{t:'ที่มาของค่าโดยสาร',a:'src'},{t:'ปิดเมนู',a:'x'}],
+    {mw:'rltk',ent:x=>{if(!x)return;if(x.a==='how')return MW.read('วิธีนั่งรถไฟ',HOW,'rlread',()=>ticket(w));if(x.a==='src')return MW.read('ที่มาของค่าโดยสาร',PSRC,'rlread',()=>ticket(w));if(x.a==='next')return MW.read('รถออกเมื่อไร',nextL(k),'rlread',()=>ticket(w));mode='play';mn=null;if(x.a==='b1'||x.a==='b2'){if(!near(w))return tell('ต้องยืนหน้าช่องขายตั๋ว',1);buy(k,x.a==='b1'?1:2)}else tell('ปิดเมนู')}})}catch(e){bad('ช่องขายตั๋ว',e)}};
+ const board=w=>{try{const k=w&&w.rk,s=stn(k);if(!s)return;MW.read('ป้ายบอกเวลา',nextL(k),'rlread')}catch(e){bad('ป้ายบอกเวลาขบวน',e)}};
  /* ---------- ทางข้ามรางที่สถานีอยุธยา ---------- */
- const xBlock=ms=>{for(const o of OB){if(o.z!=='Y'||o.pf!==1)continue;const q=obAt(o,ms);if(q.st||q.dt<=q.D+12)return 'ขบวนรถจอดขวางทางข้ามรางอยู่ เจ้าหน้าที่ยังไม่ให้ข้าม รอให้ขบวนออกไปก่อน';if(CYC-q.dt<=25)return 'ขบวนรถกำลังเข้าสถานี เจ้าหน้าที่เป่านกหวีดห้ามข้ามราง รอให้ขบวนจอดและออกไปก่อน'}return ''};
+ const xBlock=ms=>{for(const o of OB){if(o.z!=='Y'||o.pf!==1)continue;const q=obAt(o,ms);if(q.st||q.dt<=q.D+12)return 'รถจอดขวางทางอยู่ ข้ามไม่ได้';if(CYC-q.dt<=25)return 'รถกำลังเข้าสถานี ห้ามข้ามราง'}return ''};
  const cross=w=>{try{if(!w||(w.sd!==1&&w.sd!==2))return;if(locked())return;const b=xBlock(srv());if(b)return tell(b,1);const to=w.sd===1?2:1,p=G.Y.xg[to];
    if(!DS.mvTo(Z3.X0+p[0],Z3.Y0+p[1]))return tell('ข้ามรางไม่สำเร็จ ลองใหม่อีกครั้ง',1);RL.xg++;RL.lock=Date.now()+600;
-   tell('คุณมองซ้ายมองขวา ไม่มีขบวน แล้วเดินข้ามรางมาถึงชานชาลา '+to+' '+G.YST+(to===2?' ขบวนไป'+BKK+'จอดที่ชานชาลานี้ กด Tab หาประตูขึ้นรถไฟ '+nextTxt('Y'):' อาคารสถานีและทางออกอยู่ทางตะวันตก'),1)}catch(e){bad('ทางข้ามราง',e)}};
+   tell('ข้ามแล้ว ถึงชานชาลา '+to,1)}catch(e){bad('ทางข้ามราง',e)}};
  /* ---------- ท่าเรือ และป้ายแผนที่ย่าน ---------- */
- const SIGN=()=>['ย่าน'+G.YST+' จังหวัดพระนครศรี'+AYU+' กว้างยาวด้านละ 601 ก้าว ระยะในย่านย่อจากของจริง ทางรถไฟทอดเหนือใต้อยู่ฝั่งตะวันออกของย่าน แม่น้ำป่าสักอยู่ฝั่งตะวันตก',
-  G.YST+'ของจริงเปิดใช้เมื่อ 26 มีนาคม 2439 มี 3 ชานชาลา ในเกมเปิด 2 ชานชาลา ชานชาลา 1 ติดอาคารสถานี ขบวนจาก'+BKK+'จอด ชานชาลา 2 อยู่ระหว่างราง ขบวนไป'+BKK+'จอด ข้ามไปชานชาลา 2 ที่ทางข้ามราง',
-  'ในอาคารสถานีมีช่องขายตั๋ว ป้ายบอกเวลาขบวน และที่นั่งรอ รถธรรมดา '+TY[1].fare+' บาท รถเร็ว '+TY[2].fare+' บาท',
-  'ระฆังสถานีแขวนหน้าห้องนายสถานี ตีตามรหัสของรถไฟไทย ขบวนจาก'+BKK+' ห่าง 2 สถานีตี 1 ครั้ง ห่าง 1 สถานีตี 5 ครั้ง ขบวนไป'+BKK+' ห่าง 2 สถานีตี 2 ครั้งเร็วๆ ห่าง 1 สถานีตี 4 ครั้ง ขบวนจะออกตี 3 ครั้งช้าๆ',
-  'ออกจากอาคารสถานีทางตะวันตกเป็นลานหน้าสถานี ข้ามถนนหน้าสถานีรถไฟที่ทางม้าลาย แล้วเดินเข้าซอยท่าเรือไปทางตะวันตก ผ่านร้านเช่าจักรยานและมอเตอร์ไซค์ สุดซอยเป็นท่าเรือข้ามฟากริมแม่น้ำป่าสัก',
-  'ทางเดินริมแม่น้ำป่าสักทอดเหนือใต้ เชื่อมซอยสถานีรถไฟ 1 ทางเหนือ ซอยท่าเรือตรงกลาง และซอยสถานีรถไฟ 2 ทางใต้ ทุกซอยออกไปถนนหน้าสถานีรถไฟได้',
-  'ทางเดินริมทางรถไฟต่อจากชานชาลา 1 ไปทางเหนือและทางใต้ ยืนตรงนั้นฟังขบวนวิ่งผ่านได้ ได้ยินเสียงล้อกระทบรอยต่อรางทีละตู้',
-  'ฝั่งใต้ของซอยท่าเรือมีร้านเช่ารถและปั๊มน้ำมัน ร้านสะดวกซื้อ และร้านกาแฟ ทางตะวันตกสุดใกล้ทางเดินริมแม่น้ำคือตลาดนัดซอยท่าเรือ มี 14 แผงเหมือนตลาดนัดในกรุงเทพมหานคร',
-  'ย่านนี้เปิดช่วงแรก เดินสำรวจได้ทั้งย่าน บ้านและร้านเช่าจักรยานจะเปิดในรอบถัดไป ไปเกาะเมืองได้ 3 ทาง เรือข้ามฟากสุดซอยท่าเรือ 5 บาท เดินข้ามสะพานปรีดี-ธำรงสุดถนนหน้าสถานีรถไฟทางใต้ หรือเหมารถตุ๊กตุ๊กที่ลานหน้าสถานี กลับ'+BKK+'ได้ด้วยรถไฟจากชานชาลา 2 ถ้าเงินไม่พอค่าตั๋ว ขึ้นรถได้ นายตรวจจะให้เดินทางต่อ'];
+ const SIGN=()=>['ย่าน'+G.YST+' กว้างยาว 601 ก้าว ย่อจากของจริง','ทางรถไฟอยู่ฝั่งตะวันออก แม่น้ำป่าสักอยู่ฝั่งตะวันตก',
+  'ของจริงเปิดใช้เมื่อ 26 มีนาคม 2439','ชานชาลา 1 ติดอาคาร รถจาก'+BKK+'จอด','ชานชาลา 2 รถไป'+BKK+' ข้ามที่ทางข้ามราง',
+  'ในอาคารมีช่องขายตั๋วและป้ายบอกเวลา',
+  'ระฆัง รถจาก'+BKK+' ห่าง 2 สถานีตี 1 ครั้ง ห่าง 1 สถานีตี 5 ครั้ง','ระฆัง รถไป'+BKK+' ห่าง 2 สถานีตี 2 ครั้ง ห่าง 1 สถานีตี 4 ครั้ง','ระฆัง รถจะออก ตี 3 ครั้งช้าๆ',
+  'ทางตะวันตกของอาคารคือลานหน้าสถานี','ข้ามถนนที่ทางม้าลาย แล้วเข้าซอยท่าเรือ','สุดซอยท่าเรือคือท่าเรือข้ามฟาก',
+  'ทางเดินริมแม่น้ำเชื่อมซอยสถานีรถไฟ 1 ซอยท่าเรือ และซอย 2',
+  'ทางเดินริมทางรถไฟ ยืนฟังรถไฟวิ่งผ่านได้',
+  'ฝั่งใต้ของซอยท่าเรือมีร้านเช่ารถ ปั๊มน้ำมัน ร้านสะดวกซื้อ และร้านกาแฟ','ตลาดนัดซอยท่าเรือ 14 แผง อยู่ใกล้ทางเดินริมแม่น้ำ',
+  'ไปเกาะเมือง เรือข้ามฟาก 5 บาท เดินข้ามสะพาน หรือรถตุ๊กตุ๊ก','กลับ'+BKK+' ขึ้นรถไฟที่ชานชาลา 2'];
  const sign=()=>{try{menu('ป้ายแผนที่ย่าน'+G.YST,SIGN().map(t=>({t})),{mw:'rlsign',ent:x=>say(x?x.t:'',1)})}catch(e){bad('ป้ายแผนที่ย่าน',e)}};
  /* ---------- ขึ้นรถ นั่งรถ ลงรถ ---------- */
  const getOn=w=>{try{const k=w&&w.rk,s=stn(k);if(!s)return;if(RL.on)return;if(locked())return;const ms=srv(),q=docked(k,k==='C'?w.pf:0,ms);
    if(!q)return tell('ยังไม่มีขบวนจอดที่ชานชาลานี้ '+nextTxt(k)+' ยืนรอที่นี่ได้',1);
-   const sv=SV[q.o.sb],y=TY[sv.ty];if(!q.open)return tell(q.dt<q.o.b0?'ขบวน'+y.n+'เพิ่งเข้าจอด ผู้โดยสารขาเข้ากำลังลง รอสักครู่แล้วกด Enter อีกครั้ง':'ขบวนนี้กำลังจะออก พนักงานไม่ให้ขึ้นแล้ว รอขบวนถัดไป '+nextTxt(k),1);
+   const sv=SV[q.o.sb],y=TY[sv.ty];if(!q.open)return tell(q.dt<q.o.b0?'รอคนลงก่อน':'รถกำลังจะออก ขึ้นไม่ได้แล้ว',1);
    const p=G.seat(sv.i,w.dn),dep=ms+Math.round(q.left*1000);
    Object.assign(RL,{on:1,sv:sv.i,dep,arr:dep+sv.run*1000,cl:q.o.b1,dn:Math.max(1,Math.min(3,w.dn|0))||2,bx:S.x,by:S.y,pre:0,go:0,tkd:0,stp:0,fin:0,hz:-1,sayT:0,ckE:0});RL.brd++;
    if(!DS.mvTo(ZT.X0+p[0],ZT.Y0+p[1])){RL.on=0;return tell('ขึ้นรถไม่สำเร็จ ลองใหม่อีกครั้ง',1)}
-   tell('คุณก้าวขึ้นตู้โดยสารชั้น 3 ขบวน'+y.n+'ไป'+dstN(k)+' นั่งลงบนเก้าอี้ริมหน้าต่าง ขบวนจะออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1?' คุณมีตั๋วแล้ว':' คุณยังไม่มี'+y.tn+' นายตรวจจะออกตั๋วให้บนขบวน ราคา '+y.fare+' บาท')+' ถ้าจะลงก่อนขบวนออก กด Esc',1)}catch(e){bad('ขึ้นรถไฟ',e)}};
+   tell('ขึ้น'+y.n+'ไป'+dstN(k)+'แล้ว ออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1?'':' ยังไม่มีตั๋ว นายตรวจคิด '+y.fare+' บาท'),1)}catch(e){bad('ขึ้นรถไฟ',e)}};
  const landAt=(k,pf,dn)=>{const s=G[k],z=ZOF[k],o=(Math.max(1,Math.min(3,dn|0))-2);return k==='C'?[z.X0+s.cen+o*48,z.Y0+s.pf[pf]]:[z.X0+s.pf[pf],z.Y0+s.cen+o*40]};
  const alight=(k,pf,msg)=>{const p=landAt(k,pf,RL.dn);RL.on=0;RL.pre=0;DS.mvTo(p[0],p[1]);if(msg)tell(msg,1)};
  const stepOff=()=>{const sv=SV[RL.sv];RL.on=0;if(Number.isFinite(RL.bx)&&DS.walkAt(RL.bx,RL.by))DS.mvTo(RL.bx,RL.by);else if(sv)alight(sv.fr,sv.pf,'');tell('คุณลุกจากที่นั่ง ก้าวลงจากรถกลับมายืนบนชานชาลา',1)};
- const arrTxt=sv=>sv.to==='Y'?'ถึง'+G.YST+' คุณก้าวลงจากรถมายืนบนชานชาลา 1 ขบวนนี้ไปต่อทางเหนือ อาคารสถานีและทางออกอยู่ทางตะวันตก กด Tab หาประตูอาคารสถานี ออกไปลานหน้าสถานี ข้ามถนนแล้วเข้าซอยท่าเรือไปริมแม่น้ำป่าสักได้':'ถึง'+G.CST+' สถานีปลายทาง คุณก้าวลงจากรถมายืนบนชานชาลา '+sv.ap+' โถงสถานีและประตูออกถนนเลียบเมืองอยู่ทางเหนือ'+(sv.ap===2?' เดินไปทางตะวันตกอ้อมปลายรางก่อน':'')+' กด M เลือกประตูออกไปถนนเลียบเมือง';
+ const arrTxt=sv=>sv.to==='Y'?'ถึง'+G.YST+'แล้ว ทางออกอยู่ทางตะวันตก':'ถึง'+G.CST+'แล้ว ทางออกอยู่ทางเหนือ'+(sv.ap===2?' อ้อมปลายรางทางตะวันตก':'');
  const arrive=()=>{const sv=SV[RL.sv];if(!sv){RL.on=0;return}RL.n++;
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.ln=Math.min(1e9,(Number.isInteger(q.ln)?q.ln:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
   alight(sv.to,sv.ap,arrTxt(sv))};
  /* นายตรวจตรวจตั๋ว: มีตั๋วตรงชนิด เจาะแล้วเก็บ / มีตั๋วอีกชนิด ใช้แทนได้ (ตั๋วรถธรรมดาขึ้นรถเร็วเก็บส่วนต่าง) / ไม่มีตั๋ว ออกตั๋วบนขบวนราคาเดียวกัน / เงินไม่พอ ให้เดินทางต่อ ไม่มีทางตัน */
  const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
    const pay=n=>{const c=E?E.cash():null;if(c===null||c<n)return false;return !!ST.tx(d=>{if(!(d.cash>=n))return false;d.cash-=n;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+n)},true)};
-   if(tkN(y.tk)>=1&&use(y.tk))return tell('นายตรวจเดินมาตรวจตั๋ว คุณยื่น'+y.tn+' นายตรวจเจาะตั๋วแล้วเก็บไว้ เดินทางได้ถึงปลายทาง');
-   if(tkN(o.tk)>=1&&use(o.tk)){const df=y.fare-o.fare;if(df<=0)return tell('นายตรวจเดินมาตรวจตั๋ว คุณยื่น'+o.tn+' ตั๋วนี้ใช้กับขบวน'+y.n+'ได้ ไม่มีเงินทอนส่วนต่าง นายตรวจเจาะตั๋วแล้วเก็บไว้');
-    if(pay(df)){RL.pay++;return tell('นายตรวจเดินมาตรวจตั๋ว คุณยื่น'+o.tn+' ขบวนนี้เป็น'+y.n+' นายตรวจเก็บส่วนต่าง '+df+' บาท '+cashNow())}RL.free++;return tell('นายตรวจเดินมาตรวจตั๋ว คุณยื่น'+o.tn+' ขบวนนี้เป็น'+y.n+' ต้องจ่ายส่วนต่าง '+df+' บาท นายตรวจเห็นว่าคุณไม่มีเงินพอ จึงให้เดินทางต่อ')}
-   if(pay(y.fare)){RL.pay++;try{const A9=AUS();if(A9&&A9.cash)A9.cash(y.fare,0)}catch(e){}return tell('นายตรวจเดินมาตรวจตั๋ว คุณไม่มีตั๋ว นายตรวจออกตั๋วให้บนขบวน เก็บค่าโดยสาร '+y.fare+' บาท '+cashNow())}
-   RL.free++;tell('นายตรวจเดินมาตรวจตั๋ว คุณไม่มีตั๋วและเงินสดไม่พอค่าโดยสาร '+y.fare+' บาท นายตรวจจดชื่อไว้ แล้วให้เดินทางต่อจนถึงปลายทาง')}catch(e){bad('นายตรวจตรวจตั๋ว',e)}};
- const rideTxt=()=>{const sv=SV[RL.sv];if(!RL.on||!sv)return '';const ms=srv(),y=TY[sv.ty],d=sv.to==='Y'?G.YST:G.CST;if(ms<RL.dep)return 'คุณนั่งอยู่ในตู้โดยสารชั้น 3 ขบวน'+y.n+' จอดอยู่ที่'+G[sv.fr].n+' จะออกในอีก '+secTxt((RL.dep-ms)/1000);
-  const r=rideAt(sv,(ms-RL.dep)/1000),L=stopsOf(sv),nx=r.stp<L.length?'สถานี'+L[r.stp]:d;return 'คุณนั่งอยู่ในตู้โดยสารชั้น 3 ขบวน'+y.n+'ไป'+d+(r.dw?' ขบวนจอดอยู่ที่สถานี'+L[r.stp-1]:' สถานีต่อไป '+nx)+' ถึงปลายทางในอีก '+secTxt(Math.max(1,(RL.arr-ms)/1000))};
+   if(tkN(y.tk)>=1&&use(y.tk))return tell('ตรวจตั๋วแล้ว');
+   if(tkN(o.tk)>=1&&use(o.tk)){const df=y.fare-o.fare;if(df<=0)return tell('ตรวจตั๋วแล้ว ไม่คืนส่วนต่าง');
+    if(pay(df)){RL.pay++;return tell('ตรวจตั๋วแล้ว จ่ายส่วนต่าง '+df+' บาท')}RL.free++;return tell('ตรวจตั๋วแล้ว ขาดส่วนต่าง '+df+' บาท นายตรวจให้ไปต่อ')}
+   if(pay(y.fare)){RL.pay++;try{const A9=AUS();if(A9&&A9.cash)A9.cash(y.fare,0)}catch(e){}return tell('ไม่มีตั๋ว จ่ายบนรถ '+y.fare+' บาท')}
+   RL.free++;tell('ไม่มีตั๋วและเงินไม่พอ นายตรวจให้ไปต่อ')}catch(e){bad('นายตรวจตรวจตั๋ว',e)}};
+ const rideTxt=()=>{const sv=SV[RL.sv];if(!RL.on||!sv)return '';const ms=srv(),y=TY[sv.ty],d=sv.to==='Y'?G.YST:G.CST;if(ms<RL.dep)return y.n+' จอดที่'+G[sv.fr].n+' ออกในอีก '+secTxt((RL.dep-ms)/1000);
+  const r=rideAt(sv,(ms-RL.dep)/1000),L=stopsOf(sv),nx=r.stp<L.length?'สถานี'+L[r.stp]:d;return y.n+'ไป'+d+(r.dw?' จอดที่สถานี'+L[r.stp-1]:' สถานีต่อไป '+nx)+' ถึงในอีก '+secTxt(Math.max(1,(RL.arr-ms)/1000))};
  const whereTxt=()=>RL.on?rideTxt():'';
  const rideTick=()=>{if(!RL.on)return;const ms=srv(),sv=SV[RL.sv];if(!sv||DS.here()!==ZT){RL.on=0;return}
   if(ms>=RL.arr+1500)return arrive();const y=TY[sv.ty],d=sv.to==='Y'?G.YST:G.CST;
   if(ms<RL.dep){if(!RL.pre&&ms>=RL.dep-RL.cl*1000){RL.pre=1;tell('ขบวน'+y.n+'กำลังจะออกไป'+d+' ลงไม่ได้แล้ว')}return}
   const t=(ms-RL.dep)/1000,r=rideAt(sv,t),L=stopsOf(sv);
-  if(!RL.go){RL.go=1;RL.pre=1;tell('หัวรถจักรเปิดหวูด ขบวน'+y.n+'ออกจาก'+G[sv.fr].n+'แล้ว จอด '+L.length+' สถานีระหว่างทาง ถึง'+d+'ในอีก '+secTxt(sv.run-t))}
+  if(!RL.go){RL.go=1;RL.pre=1;tell('รถออกแล้ว ถึง'+d+'ในอีก '+secTxt(sv.run-t))}
   if(!RL.tkd&&t>=TKT)conduct();
   if(r.stp<L.length&&!r.dw&&r.q>=.8&&RL.hz!==r.stp){RL.hz=r.stp;try{const md9=(AUD()&&AUD().med)?AUD().med():1;if(HOOK.envK(SND.horn,{g:SGHI*md9,bus:'amb',att:.005,rel:.2,lp:1800}))RL.hap++}catch(e){}}/* รอบ 242: ใกล้ถึงสถานีระหว่างทาง หัวรถจักรบีบหวูด ในตู้ได้ยินทึบๆ */
- if(r.stp>RL.stp){RL.stp=r.stp;const nm=L[r.stp-1],nx=r.stp<L.length?'สถานี'+L[r.stp]:d;if(nm)tell('ถึงสถานี'+nm+' ขบวนจอดครู่เดียว สถานีต่อไป '+nx)}
-  if(!RL.fin&&r.last&&r.q>=.7){RL.fin=1;tell('สถานีต่อไป '+d+(sv.to==='C'?' สถานีปลายทาง':'')+' เตรียมตัวลง')}};
+ if(r.stp>RL.stp){RL.stp=r.stp;const nm=L[r.stp-1],nx=r.stp<L.length?'สถานี'+L[r.stp]:d;if(nm)tell('สถานี'+nm+' สถานีต่อไป '+nx)}
+  if(!RL.fin&&r.last&&r.q>=.7){RL.fin=1;tell('สถานีต่อไป '+d+(sv.to==='C'?' สถานีปลายทาง':''))}};
  /* ออกจากเกมหรือหน้าเกมถูกโหลดใหม่ระหว่างนั่งรถ: กลับมาจะยืนในเขตตู้โดยสารโดยไม่ได้นั่งรถ ให้ถือว่าขบวนของตู้นั้นถึงปลายทางแล้ว */
  const inCoach=()=>!RL.on&&DS.here()===ZT;
  const recover=()=>{if(!inCoach())return false;const i=Math.max(0,Math.min(3,Math.floor((S.y-ZT.Y0-1)/5))),sv=SV[i];RL.dn=2;RL.rec++;alight(sv.to,sv.ap,'รถไฟถึง'+(sv.to==='Y'?G.YST:G.CST)+'แล้ว คุณก้าวลงจากรถมายืนบนชานชาลา '+sv.ap);return true};
  const MOVE={go:1,enter:1,esc:1};/* รอบ 242 (ผู้บงการสั่ง 02:51 ในรถไฟต้องเดินได้): ปุ่มเดินไม่ถูกจับแล้ว เดินในตู้ของตัวเองได้ (ตู้แต่ละขบวนมีผนังกั้น) Enter และ Esc ยังเป็นปุ่มลงรถก่อนขบวนออก */
  const key=a=>{try{if(!RL.on||!MOVE[a])return false;const ms=srv(),can=ms<RL.dep-RL.cl*1000;
    if((a==='esc'||a==='enter')&&can){stepOff();return true}
-   const now=Date.now();if(now-RL.sayT>2500){RL.sayT=now;tell(rideTxt()+(can?' กด Esc ถ้าจะลง':' ลงได้เมื่อถึงสถานีปลายทาง'),1)}return true}catch(e){bad('ปุ่มตอนอยู่ในรถไฟ',e);return false}};
+   const now=Date.now();if(now-RL.sayT>2500){RL.sayT=now;tell(rideTxt()+(can?MW.hint('rlout','ลงจากรถกด Esc','ลงจากรถได้ก่อนรถออก'):''),1)}return true}catch(e){bad('ปุ่มตอนอยู่ในรถไฟ',e);return false}};
  /* ---------- เสียง ---------- */
  const lis=()=>{const z=DS.here();if(z===ZC)return{k:'C',a:S.x-ZC.X0,p:S.y-ZC.Y0};if(z===Z3)return{k:'Y',a:S.y-Z3.Y0,p:S.x-Z3.X0};return null};
  /* ทิศซ้ายขวาของเสียงที่จุด (ตามแกน, ตั้งฉากแกน) เทียบกับหน้าที่ผู้เล่นหัน */
@@ -180,7 +181,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ระฆังสถานี (สถานีรถไฟอยุธยาเท่านั้น) ตีทีละครั้งตามรหัสของรถไฟไทย ดังจากหน้าห้องนายสถานี: ขบวนขึ้น (จากกรุงเทพมหานคร ชานชาลา 1) ห่างสองสถานี u2 ห่างหนึ่งสถานี u1 / ขบวนล่อง (ไปกรุงเทพมหานคร ชานชาลา 2) d2 d1 / ขบวนจะออก go
     เวลาห่างหนึ่งสถานี = ขบวนออกจากสถานีก่อนหน้า (ถึงในอีกหนึ่งช่วงของขบวนนั้น) ห่างสองสถานี = ก่อนหน้านั้นอีกหนึ่งช่วงกับเวลาจอด / หวูดตอนขบวนเริ่มออกทั้งสองสถานี ดังจากหัวรถจักร คนในตู้ของขบวนนั้นได้ยินเบาลง */
  const BELLAT=[413,300],BP={u2:[0],u1:[0,.45,1.5,1.95,3],d2:[0,.45],d1:[0,.45,1.5,1.95],go:[0,1.4,2.8]};
- const BT={u2:'ระฆังสถานีดัง 1 ครั้ง ขบวนจาก'+BKK+'อยู่ห่าง 2 สถานี',u1:'ระฆังสถานีดัง 5 ครั้ง ขบวนจาก'+BKK+'อยู่ห่าง 1 สถานี กำลังจะเข้าชานชาลา 1',d2:'ระฆังสถานีดัง 2 ครั้งเร็วๆ ขบวนไป'+BKK+'อยู่ห่าง 2 สถานี',d1:'ระฆังสถานีดัง 4 ครั้ง ขบวนไป'+BKK+'อยู่ห่าง 1 สถานี กำลังจะเข้าชานชาลา 2',go:'ระฆังสถานีดัง 3 ครั้งช้าๆ ขบวนกำลังจะออกจากชานชาลา '};
+ const BT={u2:'ระฆัง 1 ครั้ง รถจาก'+BKK+'อยู่ห่าง 2 สถานี',u1:'ระฆัง 5 ครั้ง รถจาก'+BKK+'กำลังเข้าชานชาลา 1',d2:'ระฆัง 2 ครั้ง รถไป'+BKK+'อยู่ห่าง 2 สถานี',d1:'ระฆัง 4 ครั้ง รถไป'+BKK+'กำลังเข้าชานชาลา 2',go:'ระฆัง 3 ครั้ง รถกำลังออกจากชานชาลา '};
  const svOfY=o=>o.sb>=0?SV[o.sb]:(SV.find(v=>v.to==='Y'&&md(v.dep+v.run)===md(o.tA))||null);
  const bellAt=o=>{const sv=svOfY(o);if(!sv)return [];const T=segT(sv),up=o.pf===1;return [[up?'u2':'d2',o.tA-2*T-DW],[up?'u1':'d1',o.tA-T],['go',o.tD-12]]};
  const ring=(k,g,pan)=>{let n=0;try{BP[k].forEach(t=>{if(HOOK.envK(SND.bell,{g:Math.min(1,g),pan:pan||0,at:t,att:.003,rel:.4,bus:'amb'}))n++})}catch(e){bad('ระฆังสถานี',e)}RL.bell+=n;return n};
@@ -197,12 +198,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const H241='รอบ 241: '+G.CST+' รถไฟทางไกล และย่าน'+G.YST;
  const NB241=[G.CST+'เปิดแล้ว อยู่ในย่าน'+DS.SUN+' ฝั่งใต้ของถนนเลียบเมือง ประตูทางเข้าอยู่บนทางเท้าฝั่งใต้ ใกล้ทางม้าลายฝั่งตะวันออก กด M แล้วเลือก ประตูทางเข้า'+G.CST+' ในสถานีมีโถง ช่องขายตั๋ว ป้ายบอกเวลาขบวน ที่นั่งรอ และ 2 ชานชาลา',
   'รถไฟทางไกลไป'+AYU+'มี 2 แบบ รถธรรมดาชั้น 3 ราคา '+TY[1].fare+' บาท นั่ง '+secTxt(SV[0].run)+' จอด '+ST1.length+' สถานีระหว่างทาง คือ '+ST1.join(' ')+' และรถเร็วชั้น 3 ราคา '+TY[2].fare+' บาท นั่ง '+secTxt(SV[2].run)+' จอด '+ST2.length+' สถานี คือ '+ST2.join(' ')+' แต่ละแบบออกทุก '+secTxt(CYC),
-  HOW,
+  ...HOW,
   'ที่'+G.CST+' ขบวนจอดรอที่ชานชาลาก่อนออก ขึ้นไปนั่งรอได้ รถธรรมดาชานชาลา 1 รถเร็วชานชาลา 2 ซึ่งต้องเดินอ้อมปลายรางทางตะวันตก ระหว่างขบวนวิ่งเดินในตู้ได้ (ตั้งแต่รอบ 242) แต่ลงกลางทางไม่ได้ กด R ฟังว่าสถานีต่อไปคือที่ไหนและเหลืออีกกี่วินาที ถ้าออกจากเกมระหว่างนั่งรถ กลับเข้ามาจะยืนอยู่ที่ชานชาลาของสถานีปลายทาง',
   'ย่าน'+G.YST+' กว้างยาวด้านละ 601 ก้าว มีอาคารสถานี 2 ชานชาลา ลานหน้าสถานี ถนนหน้าสถานีรถไฟ ซอยท่าเรือ ร้านเช่าจักรยานและมอเตอร์ไซค์ ทางเดินริมแม่น้ำป่าสัก และท่าเรือข้ามฟาก ขากลับ'+BKK+'ขึ้นรถที่ชานชาลา 2 ต้องข้ามรางที่ทางข้ามราง เจ้าหน้าที่ให้ข้ามเมื่อไม่มีขบวนเข้าหรือจอดขวาง ขบวนที่อยุธยาจอดไม่นาน ไปรอที่ประตูขึ้นรถไฟก่อนเวลา',
   'เสียงล้อกระทบรางเป็นแบบของจริง ดังทีละตู้ ล้อแต่ละล้อดังตอนข้ามรอยต่อราง ตู้หนึ่งผ่านไปได้ยินต๊อกๆ ต๊อกๆ ตู้ถัดไปผ่านมาก็ดังอีกชุด ขบวนช้าจังหวะห่าง ขบวนเร็วจังหวะถี่ ยืนที่ทางเดินริมทางรถไฟทางเหนือหรือทางใต้ของ'+G.YST+' หรือบนชานชาลา ฟังขบวนเข้าและออกได้ ได้ยินเครื่องยนต์หัวรถจักรก่อน แล้วตู้โดยสารผ่านทีละตู้ ในตู้ก็ได้ยินล้อของตู้ที่นั่งอยู่',
   'ที่'+G.YST+'มีระฆังสถานีแขวนหน้าห้องนายสถานี ตีตามรหัสของรถไฟไทย ขบวนขึ้นจาก'+BKK+' อยู่ห่าง 2 สถานีตี 1 ครั้ง ห่าง 1 สถานีตี 5 ครั้ง เป็นสอง สอง หนึ่ง ขบวนล่องไป'+BKK+' อยู่ห่าง 2 สถานีตี 2 ครั้งเร็วๆ ห่าง 1 สถานีตี 4 ครั้ง เป็นสอง สอง ขบวนจะออกตี 3 ครั้งช้าๆ ฟังระฆังแล้วรู้ว่าขบวนไหนกำลังมา '+G.CST+'เป็นสถานีใหม่ ไม่มีระฆัง หัวรถจักรเปิดหวูดตอนออกทั้งสองสถานี ริมแม่น้ำป่าสักมีเสียงน้ำ ทุกเสียงเป็นเสียงบันทึกจริง ยังไม่มีเสียงบันทึกจริงของลมห้ามล้อ เสียงประกาศ และเสียงพ่อค้าแม่ค้าบนขบวน จึงยังบอกด้วยข้อความ',
-  PSRC,
+  ...PSRC,
   'ถ้าไม่มีตั๋ว ขึ้นรถได้ นายตรวจออกตั๋วให้บนขบวนในราคาเดียวกัน ตั๋วรถธรรมดาขึ้นรถเร็วได้โดยจ่ายส่วนต่าง 5 บาท ถ้าเงินไม่พอ นายตรวจจดชื่อไว้แล้วให้เดินทางต่อ จึงกลับ'+BKK+'ได้เสมอ เรือข้ามฟากและเกาะเมือง'+AYU+'จะเปิดในรอบถัดไป',
   'ประกาศโดย รักษ์ขนม'];
  const TT241='รถไฟทางไกลและย่านสถานีรถไฟอยุธยา รอบ 241',GD241=NB241.slice(0,NB241.length-1);
@@ -217,7 +218,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- จุดที่กด Enter ได้ ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
  const HND={mwlen:goIn,mwlex:goOut,mwlti:ticket,mwlbd:board,mwlbo:getOn,mwlxg:cross,mwlsg:sign};
  const DO={mwlen:'เดินเข้าสถานีรถไฟกลาง',mwlex:'เดินออกจากสถานีรถไฟกลางไปถนนเลียบเมือง',mwlti:'ซื้อตั๋วรถไฟ',mwlbd:'ฟังเวลาขบวนรถไฟ',mwlbo:'ขึ้นรถไฟเมื่อขบวนจอด',mwlxg:'ข้ามรางไปอีกชานชาลา',mwlsg:'ฟังว่าย่านสถานีรถไฟอยุธยามีอะไร'};
- const ALLT=()=>[HOW,PSRC,H241,TT241,TY[1].tn,TY[2].tn,nextTxt('C'),nextTxt('Y'),arrTxt(SV[0]),arrTxt(SV[1]),arrTxt(SV[3]),secTxt(5),secTxt(300)].concat(NB241,SIGN(),Object.values(DO));
+ const ALLT=()=>[...HOW,...PSRC,H241,TT241,TY[1].tn,TY[2].tn,nextTxt('C'),nextTxt('Y'),arrTxt(SV[0]),arrTxt(SV[1]),arrTxt(SV[3]),secTxt(5),secTxt(300)].concat(NB241,SIGN(),Object.values(DO));
  const filesOk=()=>{try{const U=AUD();if(!U||!U.KN||!U.KN.pack)return true;return FILES.every(F=>!!U.KN.url[F]&&/ใบอนุญาต (CC0|CC BY 3\.0) .* รอบ 24[12]$/.test(String((U.KNBY||{})[F]||'')))}catch(e){return false}};
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    T(SV.every(sv=>OB.some(o=>o.z===sv.to&&o.pf===sv.ap&&md(sv.dep+sv.run)===md(o.tA))&&OB.some(o=>o.z===sv.fr&&o.pf===sv.pf&&o.sb===sv.i&&md(o.tD)===md(sv.dep))),'ตารางขบวนกับเวลาที่ขบวนถึงและออกจากสถานีไม่ตรงกัน');

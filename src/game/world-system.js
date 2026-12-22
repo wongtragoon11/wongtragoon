@@ -535,7 +535,7 @@ try{
    try{if(window.__ADDWATER){
     window.__ADDWATER({id:'cgpond',n:'สระดอกบัวทอง',t:'pond',c:[X+400,Y+130],r:4,mud:1.2,loop:'r_lp_lake_1',R:26,g:.28,frogs:1});
     window.__ADDWATER({id:'cgcanal',n:'คลองเล็กชมจันทร์',t:'stream',w:1.2,mud:1.5,pts:[[X+312,Y+150],[X+345,Y+140],[X+380,Y+144],[X+420,Y+151],[X+488,Y+148]],bridge:[[X+340,Y+138,X+340,Y+145]],loop:'r_lp_stream_1',R:42,g:.4})}}catch(e){console.error('CAP7 น้ำ',e)}
-   const dir7=()=>{const L=W.filter(w=>w.cap7&&w.npc&&!/^poi_/.test(w.npc));menu('ถามทางในเมืองหลวง',L.map(w=>({t:w.n+' อยู่ '+rel(w.x-S.x,w.y-S.y)+' ประมาณ '+Math.round(dist(S,w))+' ก้าว',w})),{ent:x=>{goal=x.w;mode='play';say('ล็อกเป้าหมาย '+x.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด');walk=true}})};
+   const dir7=()=>{const L=W.filter(w=>w.cap7&&w.npc&&!/^poi_/.test(w.npc));menu('ถามทางในเมืองหลวง',L.map(w=>({t:w.n+' อยู่ '+rel(w.x-S.x,w.y-S.y)+' ประมาณ '+Math.round(dist(S,w))+' ก้าว',w})),{ent:x=>{goal=x.w;mode='play';say('เดินไป'+nmS(x.w.n));walk=true}})};
    const sell7=(p,n)=>{const L=Object.keys(SELLP).map(id=>({id,q:has7(id)})).filter(a=>a.q>0&&I[a.id]);if(!L.length)return say('ยังไม่มีวัตถุดิบจะขาย วัตถุดิบได้จากอสูร เช่น ขนกระต่าย เขี้ยวหมูป่า พิษงู');
     menu('ขายวัตถุดิบให้พ่อค้าตลาดนัด บวก 10 เปอร์เซ็นต์',L.map(a=>({t:I[a.id].n+' '+a.q+' ชิ้น ขายรวม '+Math.round(a.q*SELLP[a.id]*1.1)+' เหรียญทอง',a})),{ent:x=>{const id=x.a.id,b=has7(id);if(b<1)return say('ไม่มีของนี้แล้ว');remN(id,b);if(has7(id)>=b)return say('ขายไม่สำเร็จ');const g=Math.round(b*SELLP[id]*1.1);S.coin=(S.coin||0)+g;sfx('capshop');say('ขาย '+I[id].n+' '+b+' ชิ้น ได้ '+g+' เหรียญทอง');sell7(p,n)}})};
    const prog7=()=>{const nm=typeof realmName==='function'?realmName(S.step):'ขั้น '+(S.step+1),need=R[S.step]?R[S.step][3]:0;say('ขั้นพลังของเจ้า '+nm+' แต้มฝึกฝน '+Math.floor(S.exp)+' จากที่ต้องใช้ '+need+(S.exp>=need?' พอแล้ว กด B เพื่อทะลวงขั้น':' ยังขาด '+Math.ceil(need-S.exp)))};
@@ -1422,15 +1422,15 @@ try{(()=>{/* ===== รอบที่ 53: เรือเหาะแยกล�
  const plist=()=>{const me=myUid();return liveAny().filter(v=>v&&v.id&&v.id!==me&&String(v.id).split('~')[0]!==me&&Number.isFinite(v.x)&&Number.isFinite(v.y)).map(v=>Object.assign({d:Math.hypot(v.x-S.x,v.y-S.y)},v,v.npc?{n:(v.rk==='e'?'ผู้อาวุโส ':'ศิษย์ ')+String(v.n||'')+' ผู้ติดตามของ '+String(v.ow||'ผู้ฝึกตน')}:{})).sort((a,b)=>a.d-b.d)};
  const zn=id=>{const q=Z.find(a=>a.id===id);return q?q.n:'เขตอื่น'};
  const tick=(x,y,d,dl)=>{TRK.tries=(TRK.tries|0)+1;try{const p=HOOK.spAt?HOOK.spAt(x,y,Math.max(90,d+30)):null,pan=p?p.pan:0,g=Math.max(.3,.8-d/250);setTimeout(()=>{try{if(HOOK.envK&&HOOK.envK('tick',{g,pan,att:.002,rel:.12,bus:'skill'}))TRK.beeps++}catch(e){TRK.err++}},dl||0)}catch(e){TRK.err++}};
- function trkStop(q){if(!TRK.uid)return;const n=TRK.n;TRK.uid='';TRK.n='';TRK.pt=null;TRK.arr=0;TRK.lostT=0;if(!q){try{sfx('toggle')}catch(e){}say('หยุดสัญญาณติดตาม '+n+' แล้ว')}}
+ function trkStop(q){if(!TRK.uid)return;const n=TRK.n;TRK.uid='';TRK.n='';TRK.pt=null;TRK.arr=0;TRK.lostT=0;if(!q){try{sfx('toggle')}catch(e){}say('หยุดติดตาม'+n+'แล้ว')}}
  function trkStart(v){TRK.pt=v.pt||null;TRK.uid=v.pt?'pt:'+v.n:v.id;TRK.n=String(v.n||'ผู้ฝึกตน').slice(0,60);TRK.nx=0;TRK.lostT=0;TRK.said=Date.now();TRK.arr=0;TRK.starts++;try{sfx('toggle')}catch(e){}
-  say('เริ่มส่งสัญญาณติดตาม '+TRK.n+' ห่าง '+Math.round(v.d)+' ก้าว '+rel(v.x-S.x,v.y-S.y)+(v.z&&zoneAt(S.x,S.y)&&v.z!==zoneAt(S.x,S.y).id?' อยู่ใน'+zn(v.z):'')+' ฟังเสียงติ๊ดดังมาจากทิศไหน เดินไปทางนั้น ยิ่งใกล้ยิ่งถี่ จะหยุดกด Shift+P แล้วเลือก หยุดสัญญาณ')}
+  say('ติดตาม'+TRK.n+' '+rel(v.x-S.x,v.y-S.y)+(v.z&&zoneAt(S.x,S.y)&&v.z!==zoneAt(S.x,S.y).id?' อยู่ใน'+zn(v.z):'')+' เดินตามเสียงติ๊ด ยิ่งใกล้ยิ่งถี่')}
  TRK.start=v=>trkStart(v);/* รอบ 196: รายชื่อสหายส่งสัญญาณติดตามสหายที่อยู่ใกล้ */
  A.ptrack=function(){try{if(mode!=='play')return;const L=plist().slice(0,20),cz=zoneAt(S.x,S.y),it=[];if(TRK.uid)it.push({t:'หยุดสัญญาณติดตาม '+TRK.n,stop:1});
-   try{(window.__TRKPTS?window.__TRKPTS():[]).forEach(q=>{const d=Math.hypot(q.x-S.x,q.y-S.y);it.push({t:q.n+' (เปิดอยู่)'+(TRK.uid==='pt:'+q.n?' (กำลังติดตาม)':'')+(cz&&q.z!==cz.id?' อยู่ใน'+zn(q.z):' ห่าง '+Math.round(d)+' ก้าว '+rel(q.x-S.x,q.y-S.y)),v:Object.assign({d,pt:q},q)})})}catch(e){TRK.err++}
-   L.forEach(v=>it.push({t:v.n+(v.id===TRK.uid?' (กำลังติดตาม)':'')+' ห่าง '+Math.round(v.d)+' ก้าว '+rel(v.x-S.x,v.y-S.y)+(v.z&&cz&&v.z!==cz.id?' อยู่ใน'+zn(v.z):''),v}));
-   if(!it.length)return say('ไม่มีผู้เล่นหรือผู้ติดตามอยู่ในรัศมีรอบตัว และตอนนี้ไม่มีประตูที่เปิดอยู่');
-   menu('ติดตามด้วยสัญญาณเสียง เลือกผู้เล่น ผู้ติดตาม หรือประตูที่เปิดอยู่'+(L.length?' รอบตัวมี '+L.length+' ราย':' ไม่มีผู้เล่นอื่นรอบตัว'),it,{ent:x=>{mode='play';mn=null;if(x.stop)return trkStop();if(x.v)trkStart(x.v)}})}catch(e){TRK.err++}};
+   try{(window.__TRKPTS?window.__TRKPTS():[]).forEach(q=>{const d=Math.hypot(q.x-S.x,q.y-S.y);it.push({t:q.n+' (เปิดอยู่)'+(TRK.uid==='pt:'+q.n?' (กำลังติดตาม)':'')+(cz&&q.z!==cz.id?' อยู่ใน'+zn(q.z):' '+rel(q.x-S.x,q.y-S.y)),v:Object.assign({d,pt:q},q)})})}catch(e){TRK.err++}
+   L.forEach(v=>it.push({t:v.n+(v.id===TRK.uid?' (กำลังติดตาม)':'')+' '+rel(v.x-S.x,v.y-S.y)+(v.z&&cz&&v.z!==cz.id?' อยู่ใน'+zn(v.z):''),v}));
+   if(!it.length)return say('ไม่มีใครให้ติดตาม');
+   menu('ติดตามด้วยเสียง',it,{ent:x=>{mode='play';mn=null;if(x.stop)return trkStop();if(x.v)trkStart(x.v)}})}catch(e){TRK.err++}};
  setInterval(()=>{try{if(!TRK.uid)return;const now=Date.now();if(now<TRK.nx)return;let v=null;
    if(TRK.pt){const q=TRK.pt;let ok=false;try{ok=!q.ok||!!q.ok()}catch(e){}if(!ok){const n=TRK.n;trkStop(1);try{sfx('toggle')}catch(e){}say('สัญญาณติดตาม '+n+' หายไปแล้ว เพราะปิดแล้ว');return}
     const cz=zoneAt(S.x,S.y);if(cz&&q.z&&cz.id!==q.z){TRK.nx=now+3000;if(now-TRK.said>20000){TRK.said=now;say(q.n+' อยู่ใน'+zn(q.z)+' ไปที่นั่นก่อน แล้วสัญญาณจะบอกทิศ')}return}v={x:q.x,y:q.y,z:q.z}}

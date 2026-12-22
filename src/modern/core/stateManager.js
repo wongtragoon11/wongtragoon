@@ -138,7 +138,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 213 (ผู้บงการสั่ง 7 ธ.ค. 2569 12:25 "ตังค์ปรับขึ้นให้อยู่ในกระเป๋าทุกคนตอนเข้ามาในโลก 15,000 บาท"): คนมาใหม่ได้ 15,000 บาท (CASH0)
     คนที่เคยมาแล้วเงินสดน้อยกว่า 15,000 บาท เติมให้เป็น 15,000 บาท ครั้งเดียวต่อเซฟ (ช่อง c15) เข้าออกโลกซ้ำไม่เติมอีก กันปั๊มเงิน คนที่มีมากกว่าอยู่แล้วไม่ลด */
  const G15=15000;let g15T=0;
- const g15=()=>{try{if(!ST.has()||S.mw.c15===1)return 0;const now=Date.now();if(now-g15T<5000)return 0;g15T=now;let up=0;const ok=ST.tx(d=>{if(!(d.cash>=G15)){d.cash=G15;up=1}d.c15=1},true);if(ok&&up&&MW.inMw)MW.tell('ได้รับเงินตั้งต้นใหม่ของโลกปัจจุบัน เงินสดในกระเป๋าตอนนี้ 15,000 บาท');return ok?1:0}catch(e){MW.er('state','เติมเงินตั้งต้น 15,000 บาท',e);return 0}};
+ const g15=()=>{try{if(!ST.has()||S.mw.c15===1)return 0;const now=Date.now();if(now-g15T<5000)return 0;g15T=now;let up=0;const ok=ST.tx(d=>{if(!(d.cash>=G15)){d.cash=G15;up=1}d.c15=1},true);if(ok&&up&&MW.inMw)MW.tell('ได้รับเงินตั้งต้น 15,000 บาท');return ok?1:0}catch(e){MW.er('state','เติมเงินตั้งต้น 15,000 บาท',e);return 0}};
  MW.reg('state',{ST,sNow,G15,g15,tick:()=>{ST.mig();g15()},
   dgh:is=>{try{ST.selfT().forEach(w=>is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: '+w));if(KS.some(k=>!SCH[k].n||typeof SCH[k].d!=='function'||!okv(k,SCH[k].d())))is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: สคีมาไม่ครบ')}catch(e){is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('st_c15','ทุกเซฟที่เคยมาโลกปัจจุบันได้รับเงินตั้งต้นใหม่ 15,000 บาทแล้ว (ครั้งเดียว)',()=>!ST.has()||S.mw.c15===1,()=>{g15()},{sys:'state',g:15000});

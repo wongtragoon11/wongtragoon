@@ -877,7 +877,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    const u=MP.auth.currentUser;
    liveTick();const raw=await fetchNear();/* ข้อมูลเรียลไทม์จาก 9 ช่องรอบตัว รวมคนเดียวกันแล้ว */
    const L=raw.filter(v=>v.id!==u.uid&&Math.abs(v.x-S.x)<=39&&Math.abs(v.y-S.y)<=39&&!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(v.x,v.y,1)>0)));/* รอบ 216 */
-   if(!L.length)return say('ไม่มีผู้เล่นใกล้เคียง ในระยะ 39 ก้าว');
+   if(!L.length)return say('ไม่มีใคร');
    const zid=(x,y)=>{const z=zoneAt(x,y);return z?z.id:''},me=zid(S.x,S.y),same=L.filter(v=>zid(v.x,v.y)===me).sort((a,b)=>dist(S,a)-dist(S,b)),other=L.filter(v=>zid(v.x,v.y)!==me);
    const who=v=>(v.npc?v.n:(()=>{try{return HOOK.ttlN&&!(window.__MW&&window.__MW.hwAt&&window.__MW.hwAt(v.x,v.y))?HOOK.ttlN(v.id,v.n):v.n}catch(e){return v.n}})())/* รอบ 207: คนที่อยู่ในร่างคนธรรมดาของโลกมนุษย์ไม่มีฉายาของโลกผู้ฝึกตน *//* รอบ 159: ฉายาที่เติมขึ้นก่อนชื่อ */+(v.npc?' '+(v.rk==='e'?'ผู้อาวุโส':'ศิษย์')+' สำนัก'+v.sn+' ของเจ้าสำนัก '+v.ow:'');/* ผู้ติดตามสำนักส่วนตัว บอกตำแหน่ง สำนัก และเจ้าสำนัก */
    same.slice(0,5).forEach(v=>say(who(v)+' '+rel(v.x-S.x,v.y-S.y)));

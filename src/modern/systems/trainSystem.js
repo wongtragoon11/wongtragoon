@@ -51,77 +51,77 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const tokOk=()=>{try{const ST=STM();if(!ST||!ST.MWI)return true;const m=ST.MWI[TOK];return !!m&&m.n===TOKN&&m.u===TOKU&&m.mx===1}catch(e){return false}};
  const tokN=()=>{try{const ST=STM();if(!ST||!ST.has())return 0;return ((ST.get('bag')||{})[TOK])|0}catch(e){return 0}};
  const cashNow=()=>{try{const t=EC().cashTxt();return t?'เหลือ'+t:''}catch(e){return ''}};
- const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงขึ้นบันไดได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงขึ้นบันไดได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'คุณเรียกวินมอเตอร์ไซค์ไว้ ให้เที่ยวนั้นจบหรือยกเลิกก่อนจึงขึ้นสถานีได้'}catch(e){}return ''};
+ const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงขึ้นบันไดได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงขึ้นบันไดได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'ยกเลิกวินก่อน'}catch(e){}return ''};
  const near=w=>!!w&&Math.max(Math.abs(S.x-w.x),Math.abs(S.y-w.y))<=2;
  const locked=()=>{if(Date.now()<TR.lock){tell('รอสักครู่ ขั้นตอนก่อนหน้ายังไม่เสร็จ',1);return true}return false};
  const fx=(g,dl)=>{try{const A9=AUS();return A9&&A9.fx?!!A9.fx(g,dl||0):false}catch(e){return false}};
  const durOf=g=>{try{const U=AUD(),d=U&&U.KN&&U.KN.dur?+U.KN.dur['r_'+g+'_1']:0;return d>0&&d<6?d:0}catch(e){return 0}};
  /* ---------- บันไดระหว่างทางเท้ากับชั้นจำหน่ายเหรียญโดยสาร ---------- */
- const HOW='วิธีนั่ง'+LINE+' ซื้อเหรียญโดยสารที่ตู้จำหน่ายเหรียญโดยสาร ราคา '+FARE+' บาท จ่ายเงินสด ถือเหรียญไปที่ประตูกั้นขาเข้า กด Enter เพื่อแตะเหรียญแล้วเดินผ่าน ขึ้นบันไดไปชานชาลาที่ขบวนไปสถานีปลายทางจอด กด Tab หาประตูขึ้นรถไฟฟ้า ยืนรอที่ประตู เมื่อขบวนจอดและประตูเปิดแล้วกด Enter เพื่อขึ้นรถ ขบวนออกทุก '+secTxt(HEAD)+' วิ่งถึงสถานีถัดไปใน '+RUN+' วินาที ถึงแล้วเกมพาลงจากรถเอง ลงบันไดไปประตูกั้นขาออก กด Enter เพื่อหยอดเหรียญคืนแล้วเดินออก ถ้าไม่อยากเสียเงิน เดินทางเดินลอยฟ้าไปอีกสถานีได้ ระยะทาง 500 ก้าว';
- const PSRC='ค่าโดยสาร '+FARE+' บาท ตั้งจากค่าโดยสารเริ่มต้นของรถไฟฟ้าสายหลักในกรุงเทพมหานคร ปี 2569 ซึ่งคิด 17 ถึง 47 บาทตามจำนวนสถานี สายนี้มี 2 สถานีจึงมีราคาเดียว ขบวนรถยาว 4 ตู้ 87 เมตร วิ่งระหว่างสองสถานีซึ่งห่างกัน 601 เมตรใน '+RUN+' วินาที ความเร็วสูงสุดราว '+Math.round(DIST*1.5/RUN*3.6)+' กิโลเมตรต่อชั่วโมง';
+ const HOW=['ซื้อเหรียญที่ตู้ '+FARE+' บาท','แตะเหรียญที่ประตูกั้นขาเข้า กด Enter','ขึ้นบันไดไปชานชาลา กด Tab หาประตูขึ้นรถไฟฟ้า','ประตูเปิดแล้วกด Enter ขึ้นรถ รถมาทุก '+secTxt(HEAD),'ถึงแล้วเกมพาลงเอง','ลงบันไดไปประตูกั้นขาออก กด Enter หยอดเหรียญ','เดินทางเดินลอยฟ้าไปอีกสถานีได้ 500 ก้าว ไม่เสียเงิน'];
+ const PSRC=['ตั้งจากค่าเริ่มต้นของรถไฟฟ้าจริงในกรุงเทพ ปี 2569','ของจริง 17 ถึง 47 บาทตามจำนวนสถานี','รถ 4 ตู้ ยาว 87 เมตร วิ่ง '+RUN+' วินาที','เร็วสุดราว '+Math.round(DIST*1.5/RUN*3.6)+' กิโลเมตรต่อชั่วโมง'];
  const up=w=>{try{const s=byK(w&&w.rk);if(!s)return;const b=busy();if(b)return tell(b,1);if(locked())return;const g=s.g,p=w.ex===2?g.up2:g.up1;
    if(!DS.mvTo(ZR.X0+p[0],ZR.Y0+p[1]))return tell('ขึ้นบันไดไม่สำเร็จ ลองใหม่อีกครั้ง',1);TR.lock=Date.now()+600;
-   tell('คุณเดินขึ้นบันไดจากทางเท้า ถึงชั้นจำหน่ายเหรียญโดยสาร สถานี'+s.n+' '+LINE+' อยู่ที่โถงด้านนอกประตูกั้น กด Tab หาตู้จำหน่ายเหรียญโดยสาร ประตูกั้นขาเข้า บันไดลง และทางเดินลอยฟ้าไปสถานี'+oth(s).n+' ค่าโดยสาร '+FARE+' บาท',1)}catch(e){bad('ขึ้นบันไดสถานี',e)}};
+   tell('ขึ้นสถานี'+s.n+'แล้ว',1)}catch(e){bad('ขึ้นบันไดสถานี',e)}};
  const down=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;const z=DS.ZM[s.zs],X0=z?z.X0:W1.X0,Y0=z?z.Y0:W1.Y0,p=w.ex===2?s.a2:s.a1;
    if(!DS.mvTo(X0+p[0],Y0+p[1]))return tell('ลงบันไดไม่สำเร็จ ลองใหม่อีกครั้ง',1);TR.lock=Date.now()+600;
-   tell('คุณเดินลงบันไดทางออก '+(w.ex===2?2:1)+' ถึงทางเท้าฝั่ง'+(w.ex===2?'ใต้':'เหนือ')+'ของถนนเลียบเมือง '+s.zn+' กด R ฟังว่ายืนอยู่ตรงไหน',1)}catch(e){bad('ลงบันไดสถานี',e)}};
+   tell('ลงทางออก '+(w.ex===2?2:1)+'แล้ว ทางเท้าฝั่ง'+(w.ex===2?'ใต้':'เหนือ'),1)}catch(e){bad('ลงบันไดสถานี',e)}};
  /* ---------- ตู้จำหน่ายเหรียญโดยสาร ---------- */
  const buy=s=>{try{const ST=STM(),E=EC();if(!ST||!ST.has()||!E){tell('ตู้จำหน่ายเหรียญโดยสารขัดข้อง ลองใหม่อีกครั้ง',1);return false}if(locked())return false;
-   if(tokN()>=1){tell('คุณมี'+TOKN+'อยู่แล้ว 1 '+TOKU+' ใช้เหรียญนี้ที่ประตูกั้นขาเข้าก่อน ตู้ขายให้ครั้งละ 1 '+TOKU,1);return false}
-   const bg=ST.get('bag')||{};if(!(TOK in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
-   const c=E.cash();if(c===null||c<FARE){tell('เงินสดไม่พอ '+TOKN+'ราคา '+FARE+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(FARE-(c||0))+' บาท เดินทางเดินลอยฟ้าไปสถานี'+oth(s).n+'ได้โดยไม่เสียเงิน',1);return false}
+   if(tokN()>=1){tell('มีเหรียญอยู่แล้ว ใช้ที่ประตูกั้นขาเข้า',1);return false}
+   const bg=ST.get('bag')||{};if(!(TOK in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าเต็ม ใส่ได้ '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด',1);return false}
+   const c=E.cash();if(c===null||c<FARE){tell('เงินสดไม่พอ ขาดอีก '+(FARE-(c||0))+' บาท เดินทางเดินลอยฟ้าได้',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=FARE)||((d.bag[TOK]|0)>=1))return false;d.cash-=FARE;d.bag[TOK]=1;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true);
-   if(!ok){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
+   if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    let t=0;try{const A9=AUS();t=A9&&A9.cash?+A9.cash(FARE,0)||0:0}catch(e){}TR.buy++;TR.lock=Date.now()+Math.min(3500,Math.round(t*1000)+200);
-   tell('คุณหยอดเงิน '+FARE+' บาทที่ตู้ ตู้ปล่อย'+TOKN+'ลงช่องรับ 1 '+TOKU+' ไปสถานี'+oth(s).n+' '+cashNow()+' ถือเหรียญไปที่ประตูกั้นขาเข้า แล้วกด Enter',1);return true}catch(e){bad('ซื้อเหรียญโดยสาร',e);return false}};
+   tell('ได้เหรียญแล้ว จ่าย '+FARE+' บาท',1);return true}catch(e){bad('ซื้อเหรียญโดยสาร',e);return false}};
  const machine=w=>{try{const s=byK(w&&w.rk);if(!s)return;
-   menu('ตู้จำหน่ายเหรียญโดยสาร สถานี'+s.n,[{t:'ซื้อ'+TOKN+'ไปสถานี'+oth(s).n+' ราคา '+FARE+' บาท',a:'buy'},{t:'ฟังว่าขบวนถัดไปออกเมื่อไร',a:'next'},{t:'ฟังวิธีนั่งรถไฟฟ้า',a:'how'},{t:'ฟังที่มาของค่าโดยสาร',a:'src'},{t:'ปิดเมนู',a:'x'}],
-    {mw:'rtm',ent:x=>{if(!x)return;if(x.a==='how')return say(HOW,1);if(x.a==='src')return say(PSRC,1);if(x.a==='next')return say(nextTxt(s),1);mode='play';mn=null;if(x.a==='buy'){if(!near(w))return tell('คุณเดินออกห่างจากตู้แล้ว กลับมายืนหน้าตู้ก่อนจึงซื้อได้',1);buy(s)}else tell('ปิดเมนู')}})}catch(e){bad('ตู้จำหน่ายเหรียญโดยสาร',e)}};
- const nextTxt=s=>{const ms=srv(),q=docked(s,ms);if(q&&q.open)return 'ขบวนไปสถานี'+oth(s).n+'จอดอยู่ที่ชานชาลา '+s.g.brd+' ประตูเปิดอยู่ จะปิดในอีก '+secTxt(SHUT-q.u);return 'ขบวนถัดไปไปสถานี'+oth(s).n+' จะเปิดประตูที่ชานชาลา '+s.g.brd+' ในอีก '+secTxt(waitS(s,ms))};
+   menu('ตู้ขายเหรียญ',[{t:'ซื้อเหรียญไปสถานี'+oth(s).n+' '+FARE+' บาท',a:'buy'},{t:'รถมาเมื่อไร',a:'next'},{t:'วิธีนั่งรถไฟฟ้า',a:'how'},{t:'ที่มาของค่าโดยสาร',a:'src'},{t:'ปิดเมนู',a:'x'}],
+    {mw:'rtm',ent:x=>{if(!x)return;if(x.a==='how')return MW.read('วิธีนั่งรถไฟฟ้า',HOW,'rtread',()=>machine(w));if(x.a==='src')return MW.read('ที่มาของค่าโดยสาร',PSRC,'rtread',()=>machine(w));if(x.a==='next')return say(nextTxt(s),1);mode='play';mn=null;if(x.a==='buy'){if(!near(w))return tell('ต้องยืนหน้าตู้',1);buy(s)}else tell('ปิดเมนู')}})}catch(e){bad('ตู้จำหน่ายเหรียญโดยสาร',e)}};
+ const nextTxt=s=>{const ms=srv(),q=docked(s,ms);if(q&&q.open)return 'รถไป'+oth(s).n+' ชานชาลา '+s.g.brd+' ขึ้นได้ ปิดประตูในอีก '+secTxt(SHUT-q.u);return 'รถไป'+oth(s).n+' ชานชาลา '+s.g.brd+' มาในอีก '+secTxt(waitS(s,ms))};
  /* ---------- ประตูกั้นแขนหมุน ---------- */
  const gateIn=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(DS.paidAt(S.x,S.y))return tell('คุณอยู่ด้านในประตูกั้นแล้ว',1);
-   if(tokN()<1){TR.miss++;return tell('ประตูกั้นไม่เปิด คุณไม่มี'+TOKN+' ซื้อที่ตู้จำหน่ายเหรียญโดยสารในโถงนี้ ราคา '+FARE+' บาท กด Tab หาตู้',1)}
+   if(tokN()<1){TR.miss++;return tell('ประตูไม่เปิด ไม่มีเหรียญ ซื้อที่ตู้ '+FARE+' บาท',1)}
    const g=s.g,d=durOf('mwrtap');fx('mwrtap',0);fx('mwrgate',d>0?d+.05:.4);
-   if(!DS.mvTo(ZR.X0+g.gp[0],ZR.Y0+g.gp[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ ลองใหม่อีกครั้ง',1);TR.in++;TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;
-   tell('คุณแตะ'+TOKN+'ที่เครื่องอ่าน แขนหมุนปลดล็อก คุณเดินผ่านประตูกั้นเข้ามาด้านใน เก็บเหรียญไว้ใช้ตอนออก ขบวนไปสถานี'+oth(s).n+'จอดที่ชานชาลา '+g.brd+' บันไดขึ้นชานชาลา '+g.brd+' อยู่ทาง'+(g.brd===1?'เหนือ':'ใต้')+' กด Tab หาบันไดขึ้นชานชาลา ขึ้นไปแล้วกด Tab หาประตูขึ้นรถไฟฟ้า '+nextTxt(s),1)}catch(e){bad('ประตูกั้นขาเข้า',e)}};
- const gateOut=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(!DS.paidAt(S.x,S.y))return tell('คุณอยู่ด้านนอกประตูกั้นแล้ว',1);
+   if(!DS.mvTo(ZR.X0+g.gp[0],ZR.Y0+g.gp[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ',1);TR.in++;TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;
+   tell('ผ่านประตูกั้นแล้ว บันไดไปชานชาลา '+g.brd+' อยู่ทาง'+(g.brd===1?'เหนือ':'ใต้'),1)}catch(e){bad('ประตูกั้นขาเข้า',e)}};
+ const gateOut=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(!DS.paidAt(S.x,S.y))return tell('อยู่ด้านนอกแล้ว',1);
    const ST=STM(),g=s.g;let msg='';
-   if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ ลองใหม่อีกครั้ง',1);
-    const d=durOf('mwrslot');fx('mwrslot',0);fx('mwrgate',d>0?d+.05:.4);TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;msg='คุณหยอด'+TOKN+'คืนลงช่องของประตูกั้น แขนหมุนปลดล็อก คุณเดินผ่านออกมาที่โถงด้านนอก'}
+   if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
+    const d=durOf('mwrslot');fx('mwrslot',0);fx('mwrgate',d>0?d+.05:.4);TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;msg='หยอดเหรียญแล้ว ออกมาด้านนอก'}
    else{/* อยู่ด้านในโดยไม่มีเหรียญ (เหรียญหายหรือข้อมูลผิด): ของจริงพนักงานเก็บค่าโดยสารแล้วเปิดให้ออก ห้ามมีทางตัน */const E=EC(),c=E?E.cash():null;let paid=0;
     if(c!==null&&c>=FARE)paid=ST.tx(d=>{if(!(d.cash>=FARE))return false;d.cash-=FARE;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true)?1:0;
-    fx('mwrgate',0);TR.free++;TR.lock=Date.now()+900;msg='คุณไม่มี'+TOKN+' พนักงานสถานีมาตรวจ '+(paid?'เก็บค่าโดยสาร '+FARE+' บาท แล้ว':'เห็นว่าคุณไม่มีเงินพอ จึง')+'เปิดประตูกั้นให้คุณเดินออกมาที่โถงด้านนอก'}
-   if(!DS.mvTo(ZR.X0+g.gu[0],ZR.Y0+g.gu[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ ลองใหม่อีกครั้ง',1);TR.out++;
-   tell(msg+' สถานี'+s.n+' บันไดลงถนนและทางเดินลอยฟ้าอยู่ในโถงนี้ กด Tab เลือก',1)}catch(e){bad('ประตูกั้นขาออก',e)}};
+    fx('mwrgate',0);TR.free++;TR.lock=Date.now()+900;msg='ไม่มีเหรียญ '+(paid?'จ่าย '+FARE+' บาท':'พนักงานให้ออก')+' ออกมาด้านนอก'}
+   if(!DS.mvTo(ZR.X0+g.gu[0],ZR.Y0+g.gu[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ',1);TR.out++;
+   tell(msg,1)}catch(e){bad('ประตูกั้นขาออก',e)}};
  /* ---------- ขึ้นรถ นั่งรถ ลงรถ ---------- */
  const board=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(TR.on)return;if(locked())return;const ms=srv(),q=docked(s,ms),d=oth(s);
-   if(!q)return tell('ยังไม่มีขบวนจอด ประตูกั้นชานชาลาปิดอยู่ '+nextTxt(s)+' ยืนรอที่นี่ได้',1);
-   if(!q.open)return tell(q.u<OPEN0?'ขบวนไปสถานี'+d.n+'เพิ่งจอด ประตูกำลังจะเปิด กด Enter อีกครั้ง':'ประตูปิดแล้ว ขบวนนี้กำลังจะออก รอขบวนถัดไป อีก '+secTxt(waitS(s,ms)),1);
+   if(!q)return tell('รถยังไม่มา อีก '+secTxt(waitS(s,ms)),1);
+   if(!q.open)return tell(q.u<OPEN0?'ประตูกำลังเปิด':'ประตูปิดแล้ว คันถัดไปอีก '+secTxt(waitS(s,ms)),1);
    const off=Math.max(-HALF+2,Math.min(HALF-2,(w.x-ZR.X0)-cen(s)));
    Object.assign(TR,{on:1,fr:s.k,to:d.k,dep:ms+Math.round((DOCK-q.u)*1000),off,row:q.row,pre:0,sayT:0});TR.arr=TR.dep+RUN*1000;TR.brd++;
    DS.mvTo(ZR.X0+cen(s)+off,ZR.Y0+TR.row);
-   tell('คุณก้าวเข้าตู้รถไฟฟ้า ขบวนไปสถานี'+d.n+' ประตูจะปิดในอีก '+secTxt(SHUT-q.u)+' แล้วรถออก ยืนจับราวไว้ ถ้าจะลงก่อนประตูปิด กด Esc',1)}catch(e){bad('ขึ้นรถไฟฟ้า',e)}};
+   tell('ขึ้นรถแล้ว ประตูปิดในอีก '+secTxt(SHUT-q.u),1)}catch(e){bad('ขึ้นรถไฟฟ้า',e)}};
  const platY=p=>p===1?6:26;
  const alight=(s,plat,msg)=>{const g=s.g,x=Math.max(g.pf[0]+1,Math.min(g.pf[1]-1,cen(s)+Math.round(TR.off||0)));TR.on=0;TR.pre=0;DS.mvTo(ZR.X0+x,ZR.Y0+platY(plat));if(msg)tell(msg,1)};
  const stepOff=()=>{const s=byK(TR.fr);if(!s){TR.on=0;return}alight(s,s.g.brd,'คุณก้าวออกจากรถกลับมายืนบนชานชาลา '+s.g.brd+' สถานี'+s.n)};
  const arrive=()=>{const d=byK(TR.to);if(!d){TR.on=0;return}const g=d.g;TR.n++;
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.rn=Math.min(1e9,(Number.isInteger(q.rn)?q.rn:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
-  alight(d,g.arv,'ถึงสถานี'+d.n+' สถานีปลายทาง ประตูเปิด คุณก้าวออกจากรถมายืนบนชานชาลา '+g.arv+' บันไดลงชั้นจำหน่ายเหรียญโดยสารอยู่ทาง'+(g.arv===1?'ใต้':'เหนือ')+' กด Tab หาบันไดลง ลงไปแล้วกด Tab หาประตูกั้นขาออก')};
- const rideTxt=()=>{const ms=srv(),d=byK(TR.to);if(!d)return '';if(ms<TR.dep)return 'คุณยืนอยู่ในตู้รถไฟฟ้า รถจะออกไปสถานี'+d.n+'ในอีก '+secTxt((TR.dep-ms)/1000);return 'คุณยืนอยู่ในตู้รถไฟฟ้า กำลังวิ่งไปสถานี'+d.n+' ถึงในอีก '+secTxt(Math.max(1,(TR.arr-ms)/1000))};
- const whereTxt=()=>TR.on?rideTxt()+' '+LINE:'';
+  alight(d,g.arv,'ถึงสถานี'+d.n+'แล้ว ชานชาลา '+g.arv+' บันไดลงอยู่ทาง'+(g.arv===1?'ใต้':'เหนือ'))};
+ const rideTxt=()=>{const ms=srv(),d=byK(TR.to);if(!d)return '';if(ms<TR.dep)return 'อยู่ในรถไฟฟ้า ออกในอีก '+secTxt((TR.dep-ms)/1000);return 'ไปสถานี'+d.n+' ถึงในอีก '+secTxt(Math.max(1,(TR.arr-ms)/1000))};
+ const whereTxt=()=>TR.on?rideTxt():'';
  const rideTick=()=>{if(!TR.on)return;const ms=srv(),s=byK(TR.fr),d=byK(TR.to);if(!s||!d||DS.here()!==ZR){TR.on=0;return}
   if(ms>=TR.arr+AOPEN*1000)return arrive();
-  if(ms<TR.dep){if(!TR.pre&&ms>=TR.dep-(DOCK-SHUT)*1000){TR.pre=1;tell('ประตูรถไฟฟ้าปิดแล้ว รถกำลังจะออกไปสถานี'+d.n)}return}
+  if(ms<TR.dep){if(!TR.pre&&ms>=TR.dep-(DOCK-SHUT)*1000){TR.pre=1;tell('ประตูปิดแล้ว')}return}
   const q=Math.min(1,(ms-TR.dep)/(RUN*1000)),dir=d.bx>s.bx?1:-1,c=cen(s)+dir*DIST*sm(q)+TR.off;DS.mvTo(ZR.X0+Math.round(c),ZR.Y0+TR.row,1);
-  if(TR.pre<2&&q>=.72){TR.pre=2;tell('สถานีต่อไป สถานี'+d.n+' สถานีปลายทาง ผู้โดยสารทุกคนลงที่สถานีนี้')}};
+  if(TR.pre<2&&q>=.72){TR.pre=2;tell('สถานีต่อไป '+d.n+' สถานีปลายทาง')}};
  /* ออกจากเกมหรือหน้าเกมถูกโหลดใหม่ระหว่างนั่งรถ: กลับมาจะยืนบนรางโดยไม่ได้นั่งรถ ให้ถือว่ารถถึงปลายทางของรางนั้นแล้ว (ราง 1 ไปสถานีแสงตะวัน ราง 2 ไปสถานีรื่นรมย์) */
  const onTrack=()=>{if(TR.on||DS.here()!==ZR)return 0;const t=S.y-ZR.Y0;return Math.abs(t-TK1)<=1?1:Math.abs(t-TK2)<=1?2:0};
- const recover=()=>{const r=onTrack();if(!r)return false;const d=r===1?SB:SA;TR.off=0;TR.rec++;alight(d,d.g.arv,'รถไฟฟ้าถึงสถานี'+d.n+'แล้ว คุณก้าวออกจากรถมายืนบนชานชาลา '+d.g.arv);return true};
+ const recover=()=>{const r=onTrack();if(!r)return false;const d=r===1?SB:SA;TR.off=0;TR.rec++;alight(d,d.g.arv,'ถึงสถานี'+d.n+'แล้ว');return true};
  /* ตัวรับปุ่มระหว่างอยู่ในรถ (ตัวกั้นคำสั่งของร่างคนธรรมดาเรียก): เดินไม่ได้ Esc หรือ Enter ลงได้เฉพาะก่อนประตูปิด */
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1,esc:1};
  const key=a=>{try{if(!TR.on||!MOVE[a])return false;const ms=srv();
    if((a==='esc'||a==='enter')&&ms<TR.dep-(DOCK-SHUT)*1000){stepOff();return true}
-   const now=Date.now();if(now-TR.sayT>2500){TR.sayT=now;tell(rideTxt()+(ms<TR.dep-(DOCK-SHUT)*1000?' กด Esc ถ้าจะลง':' ประตูปิดแล้ว ลงได้เมื่อถึงสถานี'),1)}return true}catch(e){bad('ปุ่มตอนอยู่ในรถไฟฟ้า',e);return false}};
+   const now=Date.now();if(now-TR.sayT>2500){TR.sayT=now;tell(rideTxt()+(ms<TR.dep-(DOCK-SHUT)*1000?MW.hint('trout','ลงจากรถกด Esc','ลงได้ก่อนประตูปิด'):' ประตูปิดแล้ว'),1)}return true}catch(e){bad('ปุ่มตอนอยู่ในรถไฟฟ้า',e);return false}};
  /* ---------- เสียงขบวนวิ่ง: ลูปเดียว ดังตามระยะจากตัวขบวนทั้งขบวน (ไม่ใช่จุดเดียว) และตามความเร็ว ผู้ฟังบนชั้นสถานี บนทางเดินลอยฟ้า และบนถนนใต้ราง ได้ยินขบวนวิ่งผ่าน ---------- */
  const lis=()=>{const z=DS.here();if(z===ZR)return{c:S.x-ZR.X0,t:S.y-ZR.Y0,h:0};const mz=MW.zone(S.x,S.y);if(!mz||(mz.id!==W1.ZID&&mz.id!=='mw2'))return null;return{c:S.x-SX,t:null,h:HGT,dy:S.y-SY}};
  /* รอบ 240: ขอเสียงของขบวนทุกช่วง (หัว กลาง ท้าย ในตู้) ไว้ล่วงหน้าตอนอยู่ในที่ที่ได้ยินขบวน เดิมขอทีละไฟล์ตอนถึงช่วงนั้น ครั้งแรกที่ขบวนผ่านเสียงจึงขาดเป็นช่วงระหว่างรอถอดไฟล์ */
@@ -148,11 +148,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const H238='รอบ 238: ย่านแสงตะวัน และ'+LINE+' 2 สถานี';
  const NB238=['กรุงเทพมหานครมีย่านที่สองแล้ว ชื่อย่าน'+DS.SUN+' อยู่ทางตะวันออกของย่าน'+DS.RUEN+' กว้างยาวด้านละ 601 ก้าว มีถนน'+DS.SUN+' ซอย'+DS.SUN+' 1 ถึง 4 บ้านเดี่ยว 112 หลัง ตึกแถว 118 ห้อง ลานหน้าสถานี และสวนหย่อม ช่วงแรกนี้เดินสำรวจได้ทั้งย่าน บ้านและตึกแถวยังไม่มีผู้เช่า ร้าน งาน และรถของย่านนี้จะเปิดในรอบถัดไป',
   LINE+'เปิดแล้ว มี 2 สถานี สถานี'+DS.RUEN+'อยู่เหนือถนนเลียบเมืองกลางย่าน'+DS.RUEN+' สถานี'+DS.SUN+'อยู่กลางย่าน'+DS.SUN+' บันไดขึ้นสถานี'+DS.RUEN+'อยู่บนทางเท้าของถนนเลียบเมือง 2 ฝั่ง ทางออก 1 ฝั่งเหนือ ทางตะวันตกของประตูหมู่บ้าน ทางออก 2 ฝั่งใต้ ระหว่างลานประตูมิติกับร้านสะดวกซื้อ กด M แล้วเลือก บันไดขึ้นสถานีรถไฟฟ้า',
-  HOW,
+  ...HOW,
   'รถไม่รอคน ประตูเปิดอยู่ 15 วินาที ประตูปิดแล้วขึ้นไม่ได้ ต้องรอขบวนถัดไป ระหว่างรถวิ่งเดินไม่ได้และลงกลางทางไม่ได้ กด R ฟังว่าเหลืออีกกี่วินาทีถึงสถานี ถ้าออกจากเกมระหว่างนั่งรถ กลับเข้ามาจะยืนอยู่ที่ชานชาลาของสถานีปลายทาง',
   'ทางเดินลอยฟ้าใต้รางรถไฟฟ้าเชื่อมสองสถานี ยาว 500 ก้าว เดินได้ตลอดเวลาโดยไม่เสียเงิน เข้าได้จากโถงด้านนอกประตูกั้นของทั้งสองสถานี คนที่เงินไม่พอค่าโดยสารจึงกลับย่านเดิมได้เสมอ กด R ระหว่างเดิน เกมบอกว่าเหลืออีกกี่ก้าวถึงแต่ละสถานี',
   'เสียงขบวนรถไฟฟ้าได้ยินไกล '+SR9+' ก้าว ทั้งบนสถานี บนทางเดินลอยฟ้า และบนถนนเลียบเมืองใต้ราง ขบวนยาว 87 เมตร เสียงดังเต็มตลอดช่วงที่ตัวขบวนผ่านเหนือหรือข้างตัวคุณ แล้วค่อยเบาลงตามระยะ ขบวนที่จอดอยู่ไม่มีเสียงวิ่ง',
-  PSRC,
+  ...PSRC,
   'เสียงของขบวนมี 3 ช่วง หัวขบวนตอนวิ่งเข้ามา กลางขบวนตอนผ่านข้างตัวมีเสียงล้อกระทบราง และท้ายขบวนตอนวิ่งห่างออกไป ประตูรถมีเสียงเปิดและปิด ประตูกั้นแขนหมุน เครื่องอ่านตอนแตะเหรียญ และการหยอดเหรียญคืน มีเสียงของตัวเอง ทั้งหมดเป็นเสียงบันทึกจริง ยังไม่มีเสียงบันทึกจริงของเสียงประกาศและเสียงเท้าบนบันได จึงยังบอกด้วยข้อความ ระบบที่อยู่ในย่าน'+DS.RUEN+' คือวินมอเตอร์ไซค์ แอปไรเดอร์ งาน และรถเช่า ใช้ได้เฉพาะในย่าน'+DS.RUEN+' ออกจากย่านแล้วงานที่ทำค้างจะจบลง',
   'ปรับปรุงเมื่อ 18 ธันวาคม 2569 ขบวนวิ่งช้าลงให้ใกล้ของจริง วิ่งถึงสถานีถัดไปใน '+RUN+' วินาที ขบวนออกทุก '+secTxt(HEAD)+' เสียงขบวนได้ยินไกลขึ้นและวิ่งผ่านนานขึ้น ได้ยินตั้งแต่ขบวนยังอยู่ไกล ดังขึ้นจนผ่านตัว แล้วค่อยห่างออกไป อยู่ในร้าน ในห้อง หรือในอาคาร ไม่ได้ยินเสียงขบวน ตอนนั่งอยู่ในตู้ ประตูปิดแล้วเสียงข้างนอกเงียบลง ปุ่ม Tab บนสถานีเจอเฉพาะของในชั้นที่ยืนอยู่ มีจุดบันไดขึ้นชานชาลาและบันไดลงให้เลือก เมนูแผนที่ M เจอเฉพาะของสถานีที่ยืนอยู่กับปลายทางเดินลอยฟ้า ไม่เจอของอีกสถานี',
   'ประกาศโดย รักษ์ขนม'];
@@ -168,7 +168,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- จุดที่กด Enter ได้ ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
  const HND={mwrup:up,mwrdn:down,mwrtm:machine,mwrgi:gateIn,mwrgo:gateOut,mwrbd:board};
  const DO={mwrup:'ขึ้นบันไดไปสถานีรถไฟฟ้า',mwrdn:'ลงบันไดไปทางเท้า',mwrtm:'ซื้อเหรียญโดยสารรถไฟฟ้า',mwrgi:'แตะเหรียญโดยสารแล้วผ่านประตูกั้นเข้าไป',mwrgo:'หยอดเหรียญโดยสารคืนแล้วผ่านประตูกั้นออกมา',mwrbd:'ขึ้นรถไฟฟ้าเมื่อประตูเปิด'};
- const ALLT=()=>[HOW,PSRC,H238,TT238,TOKN,TOKU,nextTxt(SA),nextTxt(SB),secTxt(5),secTxt(75),secTxt(120)].concat(NB238,Object.values(DO));
+ const ALLT=()=>[...HOW,...PSRC,H238,TT238,TOKN,TOKU,nextTxt(SA),nextTxt(SB),secTxt(5),secTxt(75),secTxt(120)].concat(NB238,Object.values(DO));
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    T(CYC===280&&HEAD===140&&SEG0[7]+SEG[7][0]===CYC,'รอบของขบวนไม่ครบ 280 วินาที');
    T(DIST===601&&SX===DS.ZM.mw2.X0+300-cen(SB),'ระยะระหว่างสถานีหรือแนวรางเหนือถนนไม่ตรงกันสองย่าน');

@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964",
+  "src/game/security-guard.js": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -56,6 +56,17 @@
      "file": "src/game/security-guard.js",
      "from": "1bb11aad113507f61a1122371d35560b0968ccf3e7d544e22bc54013daa58fc3",
      "to": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-22T07:52:45.540Z",
+   "reason": "ผู้บงการตอบ \"อนุญาต\" 22 ธ.ค. 2569 14:52 ให้แก้ security-guard.js เฉพาะข้อความเดียวของปุ่ม P จาก \"ไม่มีผู้เล่นใกล้เคียง ในระยะ 39 ก้าว\" เป็น \"ไม่มีใคร\"",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964",
+     "to": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726"
     }
    ]
   }

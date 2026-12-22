@@ -242,10 +242,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    for(let d=Math.max(0,inLn);d<=u.P.len+.01;d+=.5){const r=d-inLn;if(r<=c){const f=c>0?r/c:0;o.push([pa[0]+(pb[0]-pa[0])*f,pa[1]+(pb[1]-pa[1])*f])}else{const q=u.ts-(r-c);o.push([B.ax+B.dx*q,B.ay+B.dy*q])}}}catch(e){}return o};
  const tailHit=(u,l,t)=>tailPts(u).some(q=>Math.abs(q[0]-l)<=1&&Math.abs(q[1]-t)<=1);
  /* ---------- คำพูดอัตโนมัติ ---------- */
- const TX={yield:(th)=>th+'ชะลอจอดให้คุณข้าม',stopMe:th=>th+'จอดรอให้คุณข้าม',hard:(th,n)=>'อันตราย '+th+'เบรกกะทันหันห่าง '+n+' ก้าว บีบแตรใส่คุณ',
-  walk:(d)=>'อันตราย คุณเดินลงถนน รถกำลังมาทาง'+d,none:'ไม่มีรถในระยะ',far:'ไม่มีถนนรถวิ่งใกล้ตัว',main:'ถนนเลียบเมือง',okX:'ข้ามได้ ไม่มีรถกำลังมาในระยะปลอดภัย',waitX:'รอก่อน รถกำลังมา',
-  goX:'ข้ามถนนเลียบเมืองที่ทางม้าลาย',onRoad:'คุณยืนอยู่บนผิวถนน ระวังรถ',vilOk:'ทางสะดวก',vilCar:'มีรถกำลังมา ชิดขอบทางไว้',outW:'ฟังรถได้เฉพาะในโลกปัจจุบัน',
-  wait4me:(th,a,b)=>th+'จอดรอให้คุณหลบ ก้าวไปทาง'+a+'หรือ'+b+' ให้พ้นช่องทางรถ',
+ const TX={yield:(th)=>th+'ชะลอให้คุณข้าม',stopMe:th=>th+'จอดรอให้คุณข้าม',hard:(th,n)=>'อันตราย '+th+'เบรกกะทันหันห่าง '+n+' ก้าว บีบแตรใส่คุณ',
+  walk:(d)=>'อันตราย คุณเดินลงถนน รถกำลังมาทาง'+d,none:'ไม่มีรถ',far:'ไม่มีถนนใกล้ตัว',main:'ถนนเลียบเมือง',okX:'ข้ามได้ ไม่มีรถกำลังมาในระยะปลอดภัย',waitX:'รอก่อน รถกำลังมา',
+  goX:'ทางม้าลายใกล้สุด',onRoad:'คุณอยู่บนถนน ระวังรถ',vilOk:'ทางสะดวก',vilCar:'มีรถกำลังมา ชิดขอบทาง',outW:'ฟังรถได้เฉพาะในโลกปัจจุบัน',
+  wait4me:(th,a,b)=>th+'รอให้คุณหลบ ก้าวไปทาง'+a+'หรือ'+b,
   danger:(w,B)=>'อันตราย '+[w?'คุณเดินลงถนน รถกำลังมาทาง'+w:'',B.length?B.map(b=>b.th+'เบรกกะทันหันห่าง '+b.n+' ก้าว').join(' และ ')+' บีบแตรใส่คุณ':''].filter(Boolean).join(' ')};
  let sayT=0;
  /* ข้อความอัตโนมัติของจราจรทุกข้อความห่างกันอย่างน้อย 3 วินาที (กฎเหล็กข้อ 4 คำพูดไม่ทับกัน ข้อตรวจ V210-2 ข้อ 10) คำเตือนอันตรายในรอบลูปเดียวรวมเป็นข้อความเดียว */
@@ -305,8 +305,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const out=k=>{try{if(!HOMES.length)mkHomes();const h=HOMES[k];if(!h)return null;const u=vNew(LS,'car',h.lo,h.so,0,'out',planOut(h));u.home=h.k;u.st='stopped';u.why='start';u.stopT=LS.simT-3000;LS.V.push(u);TF.born++;TF.outN++;index(LS);place(LS);ev(LS,'start',u);return u}catch(e){TF.err++;MW.er('traffic','รถออกจากบ้าน',e);return null}};
  /* ---------- ปุ่ม T: ฟังรถและทางข้าม ---------- */
  const descOf=(u,sp,L,lane2)=>{const d=Math.max(1,Math.round(Math.abs(sp-u.s)));const side=L.cls==='main'?(L.kerb?' ช่องซ้าย':' ช่องขวา'):'';
-  if(u.v<.3)return u.P.th+(u.why==='car'?'จอดรอรถที่ขวางทางอยู่':u.why==='ped'||u.why==='yield'?'จอดรอให้คนข้าม':u.why==='red'||u.why==='queue'?'จอดติดอยู่':'จอดอยู่')+' ห่าง '+d+' ก้าว'+side;
-  return u.P.th+'กำลังมาจากทาง'+dirName(-L.dx,-L.dy)+' ห่าง '+d+' ก้าว'+(u.v>11?' แล่นเร็ว':'')+side};
+  if(u.v<.3)return u.P.th+(u.why==='ped'||u.why==='yield'?'จอดรอคนข้าม':'จอดอยู่')+' '+d+' ก้าว'+side;
+  return u.P.th+'จาก'+dirName(-L.dx,-L.dy)+' '+d+' ก้าว'+(u.v>11?' เร็ว':'')+side};
  const scanLanes=(ids,l,t,R)=>{const RG=CY().RG,o=[];ids.forEach(id=>{const L=RG.lane[id];const sp=RG.sAt(L,L.dx?l:L.ax,L.dy?t:L.ay);for(const u of LS.by[id]||[]){const d=sp-u.s;if(d>=-u.P.len&&d<=R){const eta=u.v>.3?Math.max(0,d)/u.v:Infinity;o.push({u,L,sp,d,eta})}}});o.sort((a,b)=>a.d-b.d);return o};
  const cross=(x,y)=>{const r={road:'',onRoad:false,xw:'',ok:false,list:[],txt:''};try{const W0=Wd(),C=CY();if(!W0||!C)return r;const RG=C.RG,p=W0.loc(x,y);if(!p||!MW.zone(x,y)){r.txt=TX.outW;return r}const l=p[0],t=p[1];
    const k=W0.tileL(l,t);r.onRoad=RG.lanesAtL(l,t).length>0;const xz=Object.keys(RG.xw).map(i=>RG.xw[i]).find(q=>l>=q.c0-1&&l<=q.c1+1&&t>=286&&t<=309);r.xw=xz?xz.id:'';
@@ -315,16 +315,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(t>=278&&t<=318&&!vilEnd){r.road=TX.main;part.push(TX.main);let safe=true;
     const CW=[['E','ขาไปตะวันออก',['mE0','mE1']],['W','ขาไปตะวันตก',['mW0','mW1']]];if(t>=298)CW.reverse();/* ฝั่งที่ใกล้ตัวพูดก่อน */
     CW.forEach(c=>{const L=scanLanes(c[2],l,t,125).filter(q=>q.d>=-q.u.P.len);const show=L.slice(0,2);
-     part.push(c[1]+' '+(show.length?show.map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none+' 125 ก้าว'));
+     part.push(c[1]+' '+(show.length?show.map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none));
      L.forEach(q=>{r.list.push({t:q.u.t,th:q.u.P.th,dir:dirName(-q.L.dx,-q.L.dy),d:Math.round(Math.abs(q.d)),v:q.u.v,stop:q.u.v<.3});if(q.u.v>=.3&&q.eta<7)safe=false})});
     if(xz){r.ok=safe;part.unshift(safe?TX.okX:TX.waitX)}/* คำตัดสินพูดก่อน (ข้อตรวจ V210-1 ข้อ 22) */
     else{if(r.onRoad&&k!==W0.T.CROSS)part.push(TX.onRoad);let b=null,bd=1e9;Object.keys(RG.xw).forEach(i=>{const q=RG.xw[i],cx=(q.c0+q.c1)/2,dd=Math.abs(cx-l);if(dd<bd){bd=dd;b=q}});
-     if(b)part.push(TX.goX+' ทางม้าลายที่ใกล้ที่สุดอยู่ทาง'+dirName((b.c0+b.c1)/2-l,0)+' ห่างประมาณ '+Math.max(1,Math.round(bd))+' ก้าว')}}
+     if(b)part.push(TX.goX+' '+dirName((b.c0+b.c1)/2-l,0)+' '+Math.max(1,Math.round(bd))+' ก้าว')}}
    else{const ls=[];let nm='';if(l>=292&&l<=307&&t>=26&&t<=285){ls.push('vN','vS');nm='ถนนรื่นรมย์'}else{for(let i=0;i<4;i++){const s0=RG.SOIJ[i].t;if(t>=s0&&t<=s0+9){const w=l<296;ls.push(...(w?['s'+(i+1)+'wo','s'+(i+1)+'wi']:['s'+(i+1)+'eo','s'+(i+1)+'ei']));nm='ซอยรื่นรมย์ '+(i+1)}}}
-    if(ls.length){r.road=nm;const L=scanLanes(ls,l,t,70).filter(q=>q.d>=-q.u.P.len);part.push(nm+' '+(L.length?L.slice(0,2).map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none+' 70 ก้าว'));
+    if(ls.length){r.road=nm;const L=scanLanes(ls,l,t,70).filter(q=>q.d>=-q.u.P.len);part.push(nm+' '+(L.length?L.slice(0,2).map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none));
      L.forEach(q=>r.list.push({t:q.u.t,th:q.u.P.th,dir:dirName(-q.L.dx,-q.L.dy),d:Math.round(Math.abs(q.d)),v:q.u.v,stop:q.u.v<.3}));const mv=L.some(q=>q.u.v>=.3&&q.eta<6);r.ok=!mv;part.unshift(mv?TX.vilCar:TX.vilOk);
-     if(vilEnd)part.push(TX.main+'อยู่ทาง'+dirName(0,1)+' ห่างประมาณ '+Math.max(1,286-t)+' ก้าว')}
-    else{const dd=t<286?286-t:t-309;part.push(TX.far+' '+TX.main+'อยู่ทาง'+dirName(0,t<286?1:-1)+' ห่างประมาณ '+Math.max(1,dd)+' ก้าว')}}
+     if(vilEnd)part.push(TX.main+dirName(0,1)+' '+Math.max(1,286-t)+' ก้าว')}
+    else{const dd=t<286?286-t:t-309;part.push(TX.far+' '+TX.main+dirName(0,t<286?1:-1)+' '+Math.max(1,dd)+' ก้าว')}}
    r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
  let lastL='',lastLT=0;
  /* กด T ซ้ำได้ข้อความเดิมภายใน 1.5 วินาที = ไม่พูดซ้ำ (ตัวกรองข้อความซ้ำของเกม) ข้อความเปลี่ยน = พูดทันที (ข้อตรวจ V210-2 ข้อ 9) */

@@ -15,7 +15,7 @@
    แมวจรในสวน: ซื้ออาหารแมวจากร้านไปให้ได้ เสียงแมวเป็นเสียงบันทึกจริง ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,LF=()=>MW.sys.life,AUS=()=>MW.sys.audio,Wd=()=>MW.sys.world,TM=()=>MW.sys.time;
- const PSRC18='ราคาสินค้าหมวดใหม่อ้างอิงช่วงราคาของร้านสะดวกซื้อในประเทศไทยปี 2568 ถึง 2569 เครื่องดื่มมุมกาแฟสด 25 ถึง 50 บาท ข้าวกล่องและอาหารจานเดียว 30 ถึง 65 บาท ของว่างและอาหารร้อน 15 ถึง 45 บาท ขนมและเบเกอรี่ 5 ถึง 60 บาท ไอศกรีม 10 ถึง 49 บาท เป็นราคาประมาณตามกลุ่มสินค้า';
+ const PSRC18=['ราคาอ้างอิงร้านสะดวกซื้อไทย ปี 2568 ถึง 2569','มุมกาแฟสด 25 ถึง 50 บาท','ข้าวกล่องและจานเดียว 30 ถึง 65 บาท','ของว่างและอาหารร้อน 15 ถึง 45 บาท','ขนมและเบเกอรี่ 5 ถึง 60 บาท ไอศกรีม 10 ถึง 49 บาท'];
  /* ---------- หมวดสินค้า: n ชื่อหมวด / at ชนิดจุดในร้านที่ขาย / ps เสียงตอนหยิบ [ชุดเสียง หน่วงวินาที ลำดับไฟล์ในชุด (ไม่ใส่ = สุ่ม)] / pk คำบอกตอนหยิบ [ก่อนชื่อ หลังชื่อ] (ไม่ใส่ = หยิบ) ---------- */
  const SEC={
   cw:{n:'น้ำดื่ม น้ำแร่ และโซดา',at:'mwcool',ps:[['mwpickb',0]]},
@@ -664,55 +664,55 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const stat=()=>{try{const L9=LF();return L9&&L9.statusLine?L9.statusLine():''}catch(e){return ''}};
  /* บทความในนิตยสาร: ข้อเท็จจริงทั่วไปที่ตรวจสอบได้ (สุขภาพตามคำแนะนำขององค์การอนามัยโลกและหน่วยงานสาธารณสุข ภูมิศาสตร์ไทยตามข้อมูลทางการ) */
  const MAG={
-  magh:['บทความเรื่องการออกกำลังกาย ผู้ใหญ่ควรออกกำลังกายระดับปานกลางอย่างน้อยสัปดาห์ละ 150 นาที ตามคำแนะนำขององค์การอนามัยโลก เดินเร็ววันละ 30 นาที 5 วันก็ครบแล้ว',
-   'บทความเรื่องการนอน ผู้ใหญ่ควรนอนคืนละ 7 ถึง 9 ชั่วโมง เข้านอนและตื่นให้เป็นเวลาเดิมทุกวัน ร่างกายจะสดชื่นกว่านอนชดเชยวันหยุด',
-   'บทความเรื่องผักและผลไม้ องค์การอนามัยโลกแนะนำให้กินผักและผลไม้รวมกันอย่างน้อยวันละ 400 กรัม ราว 5 กำมือ',
-   'บทความเรื่องการดื่มน้ำ ร่างกายเสียน้ำทางเหงื่อและลมหายใจตลอดวัน กระหายเมื่อไรให้ดื่มน้ำเปล่า อากาศร้อนหรือออกกำลังกายต้องดื่มมากขึ้น',
-   'บทความเรื่องการล้างมือ ล้างมือด้วยสบู่และน้ำอย่างน้อย 20 วินาที ก่อนกินอาหารและหลังเข้าห้องน้ำ ลดการติดเชื้อทางเดินอาหารและทางเดินหายใจได้'],
-  magt:['บทความเรื่องดอยอินทนนท์ จังหวัดเชียงใหม่ ยอดเขาที่สูงที่สุดของประเทศไทย สูง 2,565 เมตรจากระดับน้ำทะเล อากาศเย็นตลอดปี',
-   'บทความเรื่องแม่น้ำเจ้าพระยา เริ่มต้นที่ปากน้ำโพ จังหวัดนครสวรรค์ ตรงที่แม่น้ำปิงกับแม่น้ำน่านไหลมารวมกัน แล้วไหลผ่านกรุงเทพมหานครลงอ่าวไทย',
-   'บทความเรื่องเกาะภูเก็ต เกาะที่ใหญ่ที่สุดของประเทศไทย อยู่ในทะเลอันดามัน มีสะพานเชื่อมกับแผ่นดินใหญ่ที่จังหวัดพังงา',
-   'บทความเรื่องอุทยานประวัติศาสตร์พระนครศรีอยุธยา ราชธานีเก่าของไทย ได้ขึ้นทะเบียนเป็นมรดกโลกเมื่อ พ.ศ. 2534',
-   'บทความเรื่องเยาวราช ย่านชาวไทยเชื้อสายจีนเก่าแก่ของกรุงเทพมหานคร ขึ้นชื่อเรื่องอาหารริมทางยามค่ำคืนและร้านทอง']};
- const TIPS=['เกร็ดวันนี้ ค่าจ้างขั้นต่ำของกรุงเทพมหานครคือวันละ 400 บาท','เกร็ดวันนี้ ขวดพลาสติกใสแกะฉลากและบีบให้แบนก่อนขาย ร้านรับซื้อของเก่าให้ราคาดีกว่า','เกร็ดวันนี้ ข้ามถนนให้ข้ามที่ทางม้าลาย หยุดฟังเสียงรถทั้งสองฝั่งก่อนก้าวลงถนน',
-  'เกร็ดวันนี้ ช่วงเช้า 7 ถึง 9 นาฬิกา และช่วงเย็นวันทำงาน รถบนถนนเลียบเมืองหนาแน่น','เกร็ดวันนี้ กระป๋องอะลูมิเนียมเป็นของเก่าที่ราคาต่อกิโลกรัมสูงที่สุดในบรรดาของที่เก็บได้ตามบ้าน','เกร็ดวันนี้ ร้านสะดวกซื้อรื่นรมย์เปิดตลอด 24 ชั่วโมง'];
+  magh:['ผู้ใหญ่ควรออกกำลังกายสัปดาห์ละ 150 นาที เดินเร็ววันละ 30 นาที 5 วันก็ครบ',
+   'ผู้ใหญ่ควรนอนคืนละ 7 ถึง 9 ชั่วโมง และตื่นเวลาเดิมทุกวัน',
+   'ควรกินผักและผลไม้อย่างน้อยวันละ 400 กรัม ราว 5 กำมือ',
+   'กระหายเมื่อไรให้ดื่มน้ำเปล่า อากาศร้อนต้องดื่มมากขึ้น',
+   'ล้างมือด้วยสบู่อย่างน้อย 20 วินาที ก่อนกินและหลังเข้าห้องน้ำ'],
+  magt:['ดอยอินทนนท์ เชียงใหม่ สูงที่สุดในประเทศไทย 2,565 เมตร',
+   'แม่น้ำเจ้าพระยาเริ่มที่ปากน้ำโพ นครสวรรค์ ไหลลงอ่าวไทย',
+   'ภูเก็ต เกาะที่ใหญ่ที่สุดของประเทศไทย อยู่ในทะเลอันดามัน',
+   'อยุธยา ราชธานีเก่าของไทย เป็นมรดกโลกเมื่อ พ.ศ. 2534',
+   'เยาวราช ย่านจีนเก่าแก่ของกรุงเทพ ขึ้นชื่ออาหารริมทาง']};
+ const TIPS=['เกร็ดวันนี้ ค่าจ้างขั้นต่ำของกรุงเทพมหานครคือวันละ 400 บาท','ขวดพลาสติกใส แกะฉลากและบีบแบนก่อนขาย ได้ราคาดีกว่า','ข้ามถนนที่ทางม้าลาย ฟังรถทั้งสองฝั่งก่อนก้าว',
+  'ช่วง 7 ถึง 9 นาฬิกา และช่วงเย็นวันทำงาน รถหนาแน่น','กระป๋องอะลูมิเนียมขายได้ราคาต่อกิโลกรัมสูงที่สุด','เกร็ดวันนี้ ร้านสะดวกซื้อรื่นรมย์เปิดตลอด 24 ชั่วโมง'];
  const dayNo=()=>{try{const T9=TM();return Math.floor(((T9&&T9.gNow?T9.gNow():Date.now())+25200000)/86400000)}catch(e){return Math.floor(Date.now()/86400000)}};
- const newsTxt=()=>{let d='';try{const T9=TM();d=T9?T9.dateTxt(T9.parts()):''}catch(e){}const CR=MW.sys.career;let a='',b='';try{if(CR&&CR.priceTxt)a=CR.priceTxt();if(CR&&CR.adTxt)b=CR.adTxt()}catch(e){}
-  return 'หนังสือพิมพ์รายวัน ฉบับ'+(d||'วันนี้')+' '+[b,a,TIPS[dayNo()%TIPS.length]].filter(Boolean).join(' ')};
- const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'คุณกำลัง'+HM.H.busy+' ทำให้เสร็จก่อน'}catch(e){}return ''};
+ /* รอบ 266: หนังสือพิมพ์เป็นรายการข่าวสั้นๆ (ประกาศงาน ราคาของเก่า เกร็ด) */
+ const newsL=()=>{const CR=MW.sys.career,o=[];try{if(CR&&CR.adTxt)o.push(CR.adTxt());if(CR&&CR.priceL)CR.priceL().forEach(t=>o.push('รับซื้อ'+t))}catch(e){}o.push(TIPS[dayNo()%TIPS.length]);return o};
+ const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'กำลัง'+HM.H.busy}catch(e){}return ''};
  const use=id=>{try{const c=CAT[id],ST=STM();if(!c||!c.use||!ST||!ST.has())return false;if(!MW.inMw){return false}
-   if(!have(id)){MW.tell('ในกระเป๋าไม่มี'+nm(id)+'แล้ว');return false}const why=blocked();if(why){MW.tell(why);return false}const now=Date.now();
+   if(!have(id)){MW.tell('ไม่มี'+nm(id)+'แล้ว');return false}const why=blocked();if(why){MW.tell(why);return false}const now=Date.now();
    if(c.use==='wipe'||c.use==='mist'){
-    if(eneNow()>=ENEMAX){MW.tell('ตอนนี้คุณสดชื่นดีอยู่แล้ว เก็บ'+nm(id)+'ไว้ใช้ตอนเพลีย');return false}
-    if(now<(G.cd.fresh||0)){MW.tell('เพิ่ง'+(c.use==='mist'?'ฉีดหน้า':'เช็ดหน้า')+'ไป ผิวยังเย็นอยู่ ใช้ได้อีกครั้งในอีก '+waitTxt(G.cd.fresh-now));return false}
-    const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('ใช้'+nm(id)+'ไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.cd.fresh=now+FRESHCD;G.n++;G.wipe++;
+    if(eneNow()>=ENEMAX){MW.tell('สดชื่นดีอยู่แล้ว');return false}
+    if(now<(G.cd.fresh||0)){MW.tell('ใช้ได้อีกครั้งในอีก '+waitTxt(G.cd.fresh-now));return false}
+    const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('ใช้ไม่สำเร็จ');return false}G.cd.fresh=now+FRESHCD;G.n++;G.wipe++;
     if(c.use==='mist'){fx('mwspray');fx('mwspray',.7);act('mwspray')}else{fx('mwwrap');fx('mwcloth',.9);act('mwtowel')}
-    MW.tell((c.use==='mist'?'คุณหลับตาแล้วฉีดสเปรย์น้ำแร่ใส่หน้า ละอองเย็นชื่นใจ':(r.fresh&&(c.uses||1)>1?'คุณแกะห่อทิชชู่เปียก ดึงออกมา 1 แผ่น เช็ดหน้าและต้นคอ':c.uses>1?'คุณดึงทิชชู่เปียกออกมา 1 แผ่น เช็ดหน้าและต้นคอ':'คุณฉีกซองผ้าเย็น คลี่ออกเช็ดหน้าและต้นคอ เย็นสบาย'))+' สดชื่นขึ้น '+((c.g|0)/10)+' '+((c.uses||1)>1?(r.left>0?'ใช้ได้อีก '+r.left+' ครั้ง ':'ใช้หมดแล้ว ทิ้ง'+(c.use==='mist'?'ขวด':'ห่อ')+'เปล่า '):'')+'ตอนนี้ '+stat());return true}
-   if(c.use==='news'){const t=newsTxt();const r=spend(id,null);if(!r){MW.tell('อ่านไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);act('mwpage');
-    MW.tell('คุณกางหนังสือพิมพ์ออกอ่าน '+t+' อ่านจบแล้วพับทิ้งลงถังขยะ');return true}
-   if(c.use==='mag'){if(now<(G.cd.read||0)){MW.tell('เพิ่งอ่านจบไปบทหนึ่ง พักสายตาก่อน อ่านต่อได้ในอีก '+waitTxt(G.cd.read-now));return false}
-    const L=MAG[id]||[],n=c.uses||1,i0=n-leftOf(id),art=L[Math.max(0,Math.min(L.length-1,i0))]||'';const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('อ่านไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
+    MW.tell((c.use==='mist'?'ฉีดหน้าแล้ว':'เช็ดหน้าแล้ว')+' สดชื่นขึ้น '+((c.g|0)/10)+((c.uses||1)>1?(r.left>0?' เหลือ '+r.left+' ครั้ง':' หมดแล้ว'):''));return true}
+   if(c.use==='news'){const r=spend(id,null);if(!r){MW.tell('อ่านไม่สำเร็จ');return false}G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);act('mwpage');
+    MW.read('หนังสือพิมพ์',newsL(),'news');return true}
+   if(c.use==='mag'){if(now<(G.cd.read||0)){MW.tell('อ่านต่อได้ในอีก '+waitTxt(G.cd.read-now));return false}
+    const L=MAG[id]||[],n=c.uses||1,i0=n-leftOf(id),art=L[Math.max(0,Math.min(L.length-1,i0))]||'';const r=spend(id,eneUp(c.g|0));if(!r){MW.tell('อ่านไม่สำเร็จ');return false}
     G.cd.read=now+READCD;G.n++;G.read++;fx('mwpage');fx('mwpage',2.2);fx('mwpage',4.4);act('mwpage');
-    MW.tell('คุณเปิด'+nm(id)+'อ่าน '+art+' อ่านแล้วผ่อนคลาย สดชื่นขึ้น '+((c.g|0)/10)+' '+(r.left>0?'เหลืออีก '+r.left+' บทความ':'อ่านครบทุกบทความแล้ว วางนิตยสารทิ้งไว้ให้คนอื่นอ่านต่อ'));return true}
-   if(c.use==='cat'){if(nearCat())return catFeed(id);MW.tell(nm(id)+' ใช้ให้อาหารแมวจรในสวนสาธารณะรื่นรมย์ เดินไปหาแมวที่ข้างลานกลางสวนแล้วกด Enter');return false}
+    MW.tell(art+' สดชื่นขึ้น '+((c.g|0)/10)+(r.left>0?' เหลือ '+r.left+' บทความ':' อ่านจบเล่มแล้ว'));return true}
+   if(c.use==='cat'){if(nearCat())return catFeed(id);MW.tell('ใช้ให้แมวจรในสวน');return false}
    return false}catch(e){G.err++;MW.er('goods','ใช้ของ',e);return false}};
  /* ---------- แมวจรในสวน ---------- */
  const catPt=()=>{try{const W0=Wd();return W0?W0.PT.find(p=>p.npc==='mwcat')||null:null}catch(e){return null}};
  const nearCat=()=>{const p=catPt();return !!p&&MW.inMw&&Math.hypot(p.x-S.x,p.y-S.y)<=3.5};
  const catFood=()=>['catf','catl'].filter(k=>have(k)>0);
- const catFeed=id=>{try{const c=CAT[id];if(!c||c.use!=='cat'||!have(id)){MW.tell('คุณไม่มีอาหารแมวในกระเป๋า');return false}const now=Date.now();
-   if(now<G.catT){MW.tell('แมวเพิ่งกินอิ่มไป นอนเลียขนอยู่ ยังไม่หิว ลองมาใหม่ในอีก '+waitTxt(G.catT-now));fx('mwpurr',0,.5);return false}
-   const r=spend(id,eneUp(20));if(!r){MW.tell('ให้อาหารแมวไม่สำเร็จ ลองใหม่อีกครั้ง');return false}G.catT=now+CATCD;G.fed++;G.n++;
+ const catFeed=id=>{try{const c=CAT[id];if(!c||c.use!=='cat'||!have(id)){MW.tell('ไม่มีอาหารแมว');return false}const now=Date.now();
+   if(now<G.catT){MW.tell('แมวอิ่มแล้ว มาใหม่ในอีก '+waitTxt(G.catT-now));fx('mwpurr',0,.5);return false}
+   const r=spend(id,eneUp(20));if(!r){MW.tell('ให้อาหารไม่สำเร็จ');return false}G.catT=now+CATCD;G.fed++;G.n++;
    fx('mwwrap');fx('mwmeow',.8);fx('mwcate',1.6);fx('mwpurr',4.9);act('mwcat');
-   MW.tell('คุณฉีกซอง'+(id==='catl'?'ขนมแมวเลีย':'อาหารแมวเปียก')+' แมวจรสามตัววิ่งมาคลอเคลียที่ขา ร้องเหมียว แล้วก้มกินอย่างเอร็ดอร่อย ตัวสีส้มกินเสร็จก็ครางเบาๆ คุณรู้สึกอิ่มใจ สดชื่นขึ้น 2 '+((c.uses||1)>1?(r.left>0?'ในแพ็กเหลืออีก '+r.left+' ซอง':'หมดแพ็กแล้ว'):''));return true}catch(e){G.err++;MW.er('goods','ให้อาหารแมว',e);return false}};
- function catM(){try{const L=catFood();const it=[];L.forEach(k=>it.push({t:'ให้'+nm(k)+' คุณมี '+have(k)+' '+CAT[k].u+(CAT[k].uses>1?' ใช้ได้อีก '+leftOf(k)+' ครั้งในชิ้นที่เปิดอยู่':''),k}));
-   it.push({t:'ลูบหัวแมว',a:'pet'},{t:'แมวจรสามตัวอาศัยอยู่ข้างลานกลางสวน ตัวสีส้ม ตัวสีขาวดำ และตัวลายสลิด ซื้ออาหารแมวได้ที่ชั้นของใช้ในร้านสะดวกซื้อรื่นรมย์ ซองละ 15 บาท',a:'i'},{t:'ปิดเมนู',a:'x'});
+   MW.tell('แมวกินอร่อย คุณสดชื่นขึ้น 2'+((c.uses||1)>1?(r.left>0?' เหลือ '+r.left+' ซอง':' หมดแพ็กแล้ว'):''));return true}catch(e){G.err++;MW.er('goods','ให้อาหารแมว',e);return false}};
+ function catM(){try{const L=catFood();const it=[];L.forEach(k=>it.push({t:'ให้'+nm(k)+' มี '+have(k)+' '+CAT[k].u,k}));
+   it.push({t:'ลูบหัวแมว',a:'pet'},{t:'ซื้ออาหารแมวที่ร้านสะดวกซื้อ ซองละ 15 บาท',a:'i'},{t:'ปิดเมนู',a:'x'});
    menu('แมวจรในสวน',it,{mw:'cat',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;if(x.k)return catFeed(x.k);
-    if(x.a==='pet'){fx('mwmeow');fx('mwpurr',.7,.6);act('mwcat');return MW.tell('คุณย่อตัวลงลูบหัวแมวตัวสีส้ม มันหลับตาพริ้มแล้วครางเบาๆ')}MW.tell('ปิดเมนู')}})}catch(e){G.err++;MW.er('goods','เมนูแมว',e)}}
+    if(x.a==='pet'){fx('mwmeow');fx('mwpurr',.7,.6);act('mwcat');return MW.tell('ลูบหัวแมวแล้ว')}MW.tell('ปิดเมนู')}})}catch(e){G.err++;MW.er('goods','เมนูแมว',e)}}
  const catTick=now=>{try{if(!MW.inMw||now<G.meowT)return;G.meowT=now+14000+Math.random()*22000;const p=catPt();if(!p)return;const d=Math.hypot(p.x-S.x,p.y-S.y);if(d>32||d<1)return;const A9=AUS();if(A9&&A9.fxAt)A9.fxAt('mwmeow',p.x,p.y,34,.5)}catch(e){G.err++}};
  /* ---------- เมนูกระเป๋า: ของใช้กด Enter แล้วใช้ ของกินกด Enter แล้วกิน (ระบบร่างคนธรรมดาเรียกจากเมนูกระเป๋า) ---------- */
  const bagEnt=id=>{try{if(usable(id)){const r=use(id);return {used:r,close:!have(id)}}}catch(e){G.err++;MW.er('goods','ใช้ของจากกระเป๋า',e)}return null};
- const bagTxt=id=>{const c=CAT[id];if(!c||!c.use)return '';const l=leftOf(id);return ((c.uses||1)>1?' ชิ้นที่เปิดอยู่ใช้ได้อีก '+l+' ครั้ง':'')+' กด Enter เพื่อ'+(c.use==='wipe'?'เช็ดหน้า':c.use==='mist'?'ฉีดหน้า':c.use==='cat'?'ให้แมว (ต้องอยู่ที่แมวจรในสวน)':'อ่าน')};
+ const bagTxt=id=>{const c=CAT[id];if(!c||!c.use)return '';const l=leftOf(id);return ((c.uses||1)>1?' เหลือ '+l+' ครั้ง':'')};
  /* ชุดเสียงที่ต้องถอดรหัสตามสิ่งที่ถืออยู่และที่อยู่ (ระบบเสียงถาม) */
  const sndNeed=()=>{const o=[];try{const ST=STM();if(!MW.inMw||!ST||!ST.has())return o;const b=ST.get('bag')||{};let ice=0,pop=0,bar=0,sh=0,sau=0,spr=0,pg=0,ct=0;
    Object.keys(b).forEach(k=>{const c=CAT[k];if(!c||!(b[k]>0))return;if(c.cup)ice=1;if(c.pop)pop=1;if(c.bar)bar=1;if(c.sh)sh=1;if(c.sauce)sau=1;if(c.use==='mist')spr=1;if(c.use==='news'||c.use==='mag')pg=1;if(c.use==='cat')ct=1});
@@ -758,7 +758,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ST=STM();if(ST&&ST.MWI)Object.keys(ST.MWI).forEach(id=>{if(ISNO[id]||!isRec(id))return;const L9=LF(),fd=L9&&L9.FOOD&&L9.FOOD[id];if((CAT[id]||fd)&&!isCls(id))w.push('ไม่มีเสียงประจำ '+id)})}catch(e){w.push('ตัวตรวจพัง '+e.message)}return w};
  /* ---------- ข้อความทั้งหมด ข้อทดสอบตัวเอง และการลงทะเบียน ---------- */
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
- const ALLT=()=>[PSRC18,'แมวจรในสวน','ลูบหัวแมว'].concat(Object.keys(SEC).map(k=>SEC[k].n),Object.values(ATN),Object.values(ATDO),ORD.map(k=>CAT[k].n),ORD.filter(k=>CAT[k].sn).map(k=>CAT[k].sn),MAG.magh,MAG.magt,TIPS,[newsTxt()]);
+ const ALLT=()=>[...PSRC18,'แมวจรในสวน','ลูบหัวแมว'].concat(Object.keys(SEC).map(k=>SEC[k].n),Object.values(ATN),Object.values(ATDO),ORD.map(k=>CAT[k].n),ORD.filter(k=>CAT[k].sn).map(k=>CAT[k].sn),MAG.magh,MAG.magt,TIPS,newsL());
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(DUP.length===0,'รหัสสินค้าซ้ำในตาราง '+DUP.join(' '));
   T(ORD.length>=300,'สินค้าในตารางไม่ครบ มี '+ORD.length+' อย่าง');
@@ -784,7 +784,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- บัญชีทดสอบของผู้สร้างเกม: เสกของและเงินสดของโลกปัจจุบัน (ผู้บงการสั่ง 11 ธ.ค. 2569 16:01 "ให้ผู้พัฒนาสามารถซื้อของในยุคปัจจุบันได้ด้วย เสกของ")
     ลงทะเบียนในเมนู F8 ตัวเดียวของเกม (ทะเบียน GMREG ของเกม ไม่ห่อฟังก์ชัน) ผู้เล่นทั่วไปไม่เห็นเมนูนี้ ทุกฟังก์ชันตรวจบัญชีซ้ำเอง ข้อความชุดนี้ไม่อยู่ในข้อความของผู้เล่นและไม่อยู่ในประกาศ
     ของเข้ากระเป๋าผ่านธุรกรรมของศูนย์กลางสถานะ (เพดานต่อชนิดและจำนวนชนิดเดียวกับผู้เล่น) เงินที่เสกไม่นับเป็นรายได้จากงาน ---------- */
- const DV={n:0,cash:0,deny:0},DVQ=[1,5,10,20],DVC=[1000,10000,100000,1000000],DVA=['mwdvit','mwdvca'],DVNO='ร่างในโลกปัจจุบันยังไม่มี ก้าวผ่านประตูมิติไปโลกปัจจุบันหนึ่งครั้งก่อน';
+ const DV={n:0,cash:0,deny:0},DVQ=[1,5,10,20],DVC=[1000,10000,100000,1000000],DVA=['mwdvit','mwdvca'],DVNO='ร่างในโลกปัจจุบันยังไม่มี ข้ามประตูมิติไปหนึ่งครั้งก่อน';
  const dvOk=()=>{try{return !!devAcct()}catch(e){return false}};
  const dvSay=t=>{try{say('[ผู้พัฒนา] '+t,1)}catch(e){G.err++}};
  const dvCap=M=>Math.min(9999,M&&M.mx>0?M.mx:9999);
@@ -792,12 +792,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvCan=id=>{try{return !!CAT[id]||dvIds('old').indexOf(id)>=0}catch(e){return false}};
  const dvAdd=(id,n)=>{try{if(!dvOk()){DV.deny++;return 0}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return 0}
    const M=ST.MWI[id];n=Math.floor(+n||0);if(!M||!dvCan(id)||!(n>=1)){dvSay('เสกไม่สำเร็จ ไม่มีของชิ้นนี้');return 0}let got=0,why='';const cap=dvCap(M);
-   const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋ามีของครบ '+ST.BN+' ชนิดแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}d.bag[id]=cur+got},true);
+   const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋าเต็ม '+ST.BN+' ชนิด';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}d.bag[id]=cur+got},true);
    if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw&&!(isnd(id,'g',0)>0))fx('mwpickp');
-   dvSay('เสก'+M.n+' '+got+' '+M.u+' ใส่กระเป๋าของร่างในโลกปัจจุบันแล้ว ตอนนี้มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap+' '+M.u:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
+   dvSay('เสก'+M.n+' '+got+' '+M.u+' มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
  const dvCash=n=>{try{if(!dvOk()){DV.deny++;return false}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return false}n=Math.floor(+n||0);if(!(n>=1&&n<=1e9)){dvSay('เสกเงินไม่สำเร็จ จำนวนเงินไม่ถูกต้อง');return false}
    const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+n)},true);if(!ok){dvSay('เสกเงินไม่สำเร็จ บันทึกไม่ได้ ลองใหม่อีกครั้ง');return false}DV.cash++;if(MW.inMw)fx('mwbag');
-   let c='';try{const E=MW.sys.econ;c=E&&E.cashTxt?String(E.cashTxt()||''):''}catch(e){}dvSay('เสกเงินสด '+n+' บาท ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบันแล้ว '+c);return true}catch(e){G.err++;MW.er('goods','เสกเงินสด',e);return false}};
+   let c='';try{const E=MW.sys.econ;c=E&&E.cashTxt?String(E.cashTxt()||''):''}catch(e){}dvSay('เสกเงินสด '+n+' บาทแล้ว '+c);return true}catch(e){G.err++;MW.er('goods','เสกเงินสด',e);return false}};
  const dvMenu=()=>{try{if(!dvOk()){DV.deny++;return}const ST=STM();if(!ST||!ST.has()){mode='play';mn=null;return dvSay(DVNO)}
    const it=Object.keys(SEC).map(s=>({t:SEC[s].n+' '+secIds(s).length+' อย่าง',s}));it.push({t:'สินค้าชุดแรกของร้าน '+dvIds('old').length+' อย่าง',s:'old'});
    menu('เสกของโลกปัจจุบัน เลือกหมวด',it,{ent:x=>{if(!x||!x.s||!dvOk())return;const ids=dvIds(x.s);if(!ids.length){mode='play';mn=null;return dvSay('หมวดนี้ไม่มีของ')}
@@ -806,10 +806,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvCashM=()=>{try{if(!dvOk()){DV.deny++;return}const ST=STM();if(!ST||!ST.has()){mode='play';mn=null;return dvSay(DVNO)}
    menu('เสกเงินสดของโลกปัจจุบัน เลือกจำนวน',DVC.map(q=>({t:q+' บาท',q})),{ent:z=>{if(!z||!(z.q>=1))return;mode='play';mn=null;dvCash(z.q)}})}catch(e){G.err++;MW.er('goods','เมนูเสกเงินสด',e)}};
  const dvReg=()=>{let f=0;try{if(typeof GMREG==='undefined'||!Array.isArray(GMREG))return 0;
-   [{t:'เสกของโลกปัจจุบัน ใส่กระเป๋าของร่างในโลกปัจจุบัน ทุกอย่างที่ร้านสะดวกซื้อขาย เลือกหมวด เลือกของ เลือกจำนวน',a:DVA[0],f:()=>dvMenu()},{t:'เสกเงินสดของโลกปัจจุบัน ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบัน เลือกจำนวนบาท',a:DVA[1],f:()=>dvCashM()}].forEach(e=>{
+   [{t:'เสกของโลกปัจจุบัน',a:DVA[0],f:()=>dvMenu()},{t:'เสกเงินสดของโลกปัจจุบัน ใส่กระเป๋าสตางค์ของร่างในโลกปัจจุบัน เลือกจำนวนบาท',a:DVA[1],f:()=>dvCashM()}].forEach(e=>{
     {const L=GMREG.filter(x=>x&&x.a===e.a);if(L.length===1&&typeof L[0].f==='function')return}for(let i=GMREG.length-1;i>=0;i--)if(GMREG[i]&&GMREG[i].a===e.a)GMREG.splice(i,1);GMREG.push(e);f++})}catch(e){G.err++}return f};
  const dvRegOk=()=>{try{return typeof GMREG!=='undefined'&&Array.isArray(GMREG)&&DVA.every(a=>{const L=GMREG.filter(x=>x&&x.a===a);return L.length===1&&typeof L[0].f==='function'})}catch(e){return false}};
- MW.reg('goods',{DV,DVQ,DVC,DVA,dvOk,dvIds,dvCan,dvAdd,dvCash,dvMenu,dvCashM,dvReg,dvRegOk,CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsTxt,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,isnd,chewOf,isCls,isChw,isNeed,isBad,isAll,IS,ISF,ICH,
+ MW.reg('goods',{DV,DVQ,DVC,DVA,dvOk,dvIds,dvCan,dvAdd,dvCash,dvMenu,dvCashM,dvReg,dvRegOk,CAT,ORD,SEC,AT,ATN,ATDO,PSRC18,MAG,TIPS,G,usable,foodOf,eatqOf,sipOf,secIds,use,spend,have,leftOf,bagEnt,bagTxt,newsL,dayNo,catM,catFeed,catPt,nearCat,sndNeed,selfT,merged,ALLT,HND,DO,put,opOk,isnd,chewOf,isCls,isChw,isNeed,isBad,isAll,IS,ISF,ICH,
   init:()=>{put();dvReg()},
   tick:now=>{if(!MW.inMw)return;catTick(now);isTick(now)},
   leave:()=>{G.cd={}},

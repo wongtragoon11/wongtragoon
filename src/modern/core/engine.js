@@ -26,6 +26,11 @@ try{(()=>{
  /* รอบ 209: ตัวพูดข้อความของชีวิตในเมือง กันสองเรื่อง (1) ข้อความที่มีค่าเสียไม่ถูกพูดออกไป และฟ้อง (2) ข้อความที่ขึ้นต้นตรงรูปแบบที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบของโลกผู้ฝึกตน (เช่น ขึ้นต้นด้วย กิน ดื่ม) เติมคำว่า เจ้า นำหน้า */
  const TBAD=/undefined|NaN|\[object|\bnull\b/;MW.tellN=0;MW.tellBad=0;
  MW.tell=(t,sys)=>{try{t=String(t==null?'':t).trim();if(!t)return false;if(TBAD.test(t)){MW.tellBad++;MW.er('engine','ข้อความเสีย '+t.slice(0,40));return false}const A9=MW.sys.act;if(A9&&A9.SAYRX&&A9.SAYRX.test(t))t='คุณ'+t;MW.tellN++;say(t,sys);return true}catch(e){MW.er('engine','พูดข้อความ',e);return false}};
+ /* รอบ 266 (กฎเหล็กข้อ 19 ข้อความต้องกระชับ): เรื่องยาวที่ผู้เล่นขอฟัง (วิธีใช้ เงื่อนไข ที่มาของราคา) เปิดเป็นรายการสั้นๆ เลื่อนฟังทีละบรรทัด ไม่พูดยาวรวดเดียว */
+ MW.read=(t,L,mw,bk)=>{try{menu(t,L.map(x=>({t:x})).concat(typeof bk==='function'?[{t:'กลับ',bk:1}]:[]),{mw:mw||'read',ent:x=>{if(x&&x.bk)return bk();if(x)MW.tell(x.t,1)}});return true}catch(e){MW.er('engine','เปิดรายการอ่าน',e);return false}};
+ /* รอบ 266: คำบอกปุ่มต่อท้ายข้อความ พูดเฉพาะ 3 ครั้งแรกของเครื่องนั้น หลังจากนั้นผู้เล่นรู้แล้ว ข้อความเหลือแต่เรื่องที่เกิดขึ้น */
+ const HN=(()=>{try{const o=JSON.parse(localStorage.getItem('ipo_mwhint')||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}})();
+ MW.hint=(k,pc,mob)=>{let t=pc;try{if(isMob&&mob)t=mob}catch(e){}const n=+HN[k]||0;if(n>=3||!t)return '';HN[k]=n+1;try{localStorage.setItem('ipo_mwhint',JSON.stringify(HN))}catch(e){}return ' '+t};MW.HN=HN;
  /* ลงทะเบียนจุดที่กด Enter ได้ของระบบชีวิตในเมือง: ตัวรับ ข้อความบอกว่า Enter ทำอะไร คืนจำนวนที่ต้องซ่อม (ตัวซ่อมเรียกซ้ำได้) */
  MW.npcPut=(H,D)=>{let f=0;try{Object.keys(H).forEach(t=>{if(NPC7[t]!==H[t]){NPC7[t]=H[t];f++}if(NPCDO[t]!==D[t]){NPCDO[t]=D[t];f++}if(VD['npc_'+t]!==.4){VD['npc_'+t]=.4;f++}})}catch(e){MW.er('engine','ลงทะเบียนจุดโต้ตอบ',e)}return f};
  /* ข้อความที่เมนูของเกมพูดเอง (หัวเมนูและรายการ ไม่ผ่าน MW.tell) ต้องไม่มีค่าเสีย คำต้องห้าม และไม่ขึ้นต้นตรงรูปแบบที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบ */

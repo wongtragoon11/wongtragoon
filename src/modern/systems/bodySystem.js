@@ -44,16 +44,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   nljour:'บันทึกการสำรวจดินแดนใจกลาง',xp84:'แต้มฝึกฝน',vt85:'การฉีกมิติ',tgstat:'สมาคมพ่อค้าสี่ธาตุ',sgstat:'สมาคมเรือเหาะ',prstat:'ขบวนผู้ยิ่งใหญ่',
   soul:'วิญญาณอุปกรณ์',mradar:'เรดาร์สมุนไพร',mradarB:'การเช็กอสูร',herbMenu:'สมุนไพรและของที่เก็บได้',tgtN:'การเลือกเป้า',tgtP:'การเลือกเป้า',tgtCat:'การเลือกเป้า',pvp:'การสู้ผู้เล่น',shipSit:'เรือเหาะ'};
  const TX={
-  keep:'ของ เงิน วิชา ขั้นพลัง และสัตว์อสูรของโลกผู้ฝึกตนรออยู่ครบ กลับไปแล้วใช้ได้เหมือนเดิม',
+  keep:'ของและพลังของโลกผู้ฝึกตนรออยู่ครบ',
   body:w=>'ร่างคนธรรมดา'+WP[w],
-  pet:w=>'สัตว์อสูรรอ'+(w==='mw'?'คุณ':'เจ้า')+'อยู่ในโลกผู้ฝึกตน กลับไปแล้วจะออกมาอยู่ข้างตัวเหมือนเดิม',
-  med:w=>'ร่างคนธรรมดา'+WP[w]+'ไม่มีลมปราณ นั่งสมาธิไม่ได้',
-  sum:w=>'ร่างคนธรรมดา'+WP[w]+'เรียกสัตว์อสูรไม่ได้ '+'สัตว์อสูรรออยู่ในโลกผู้ฝึกตน',
+  pet:w=>'สัตว์อสูรรออยู่ในโลกผู้ฝึกตน',
+  med:w=>'นั่งสมาธิไม่ได้',
+  sum:w=>'เรียกสัตว์อสูรไม่ได้ รออยู่ในโลกผู้ฝึกตน',
   emptyBag:'กระเป๋าของร่างนี้ว่างเปล่า',
-  acct:'ของจากเช็กอินรายวันและร้านหยกเซียนเก็บไว้ในกระเป๋าของโลกผู้ฝึกตน'};/* รอบ 208: ต่อท้ายคำตอบของปุ่ม L */
+  acct:'ของจากเช็กอินและร้านหยกเซียนอยู่ในโลกผู้ฝึกตน'};/* รอบ 208: ต่อท้ายคำตอบของปุ่ม L */
  const BS={n:0,full:0,short:0,route:0,unk:0,err:0,mute:0,closed:0,last:'',lt:{},cl:0,clN:0,trans:0,w:'',enterT:0,bfb:0};/* รอบ 225: bfb นับครั้งที่ต้องใช้กระเป๋าสำรอง */
  const msg=(a,w)=>{const nm=LB[a]||'คำสั่งนี้',now=Date.now(),t=BS.lt[a]||0;BS.lt[a]=now;
-  if(now-t<60000){BS.short++;return nm+' ใช้'+WP[w]+'ไม่ได้'}BS.full++;return nm+' เป็นของโลกผู้ฝึกตน '+TX.body(w)+'ไม่มีสิ่งนี้ '+TX.keep};
+  if(now-t<60000){BS.short++;return nm+' ใช้'+WP[w]+'ไม่ได้'}BS.full++;return nm+' ใช้ได้ในโลกผู้ฝึกตน'};
  /* ---------- คำสั่งของร่างคนธรรมดา ---------- */
  const RJ=()=>window.__RJ200;
  const ST=()=>MW.sys.state&&MW.sys.state.ST;
@@ -126,13 +126,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen225=()=>{try{menu('คู่มือ '+TT225,GD225.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide225',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){MW.er('body','คู่มือรอบ 225',e)}};
  const gPut225=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r225!==gOpen225){G0.r225=gOpen225;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT225);if(!e){G.push([TT225,GD225.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD225.length||e[1].some((t,i)=>t!==GD225[i])){e[1]=GD225.slice();f++}}}catch(e){}return f};
- const bodyTxt=w=>{let t=TX.body(w);if(w==='rj'){try{const R0=RJ(),b=R0&&typeof R0.body==='function'?R0.body():'';if(b)t+=' '+b}catch(e){MW.er('body','อ่านแรงกาย',e)}}
-  else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=' '+(b||'สุขภาพปกติ')}return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
+ const bodyTxt=w=>{let t='';if(w==='rj'){try{const R0=RJ(),b=R0&&typeof R0.body==='function'?R0.body():'';if(b)t+=b}catch(e){MW.er('body','อ่านแรงกาย',e)}}
+  else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=b||'สุขภาพปกติ'}return t};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
-  return (w==='mw'?'คุณ':'เจ้า')+'อยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep+' '+TX.acct};
- const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด I เปิดกระเป๋า กินและดื่มของในนั้นได้ กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
-  :'บนดาวเหรินเจียน กดขีดกลาง เปิดสมุดอาชีพ กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด U อ่านคู่มือ กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง';
- const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>say(naviTxt(w),1)};
+  return String(S.pname||'')+' ร่างคนธรรมดา'+(m?' '+m:'')};
+ const naviTxt=w=>w==='mw'?['กด M เลือกที่หมาย กด Enter เดินไปเอง','กด I กระเป๋า กินและดื่มในนั้น','กด C โทรศัพท์ กด G งาน','กด T ฟังรถก่อนข้ามถนน','กด H ฟังร่างกาย กด S ทักษะ','กด R ฟังว่าอยู่ที่ไหน','กลับโลกผู้ฝึกตนทางประตูมิติ']
+  :['กดขีดกลาง สมุดอาชีพ','กด M เลือกที่หมาย กด Enter เดินไปเอง','กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง'];
+ const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>MW.read('ผู้ชี้ทาง',naviTxt(w),'mwnavi')};
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ */
  /* รอบ 209: คำสั่งของชีวิตในเมือง (ชนิด mwx) ในโลกปัจจุบัน */
  const MWR={quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
@@ -158,9 +158,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const P9=MW.sys.phone;if(P9&&P9.ctx)P9.ctx(add)}/* รอบ 219: ปุ่มตามสถานการณ์ของโทรศัพท์ (ขึ้นซ้อนท้ายวิน รับออเดอร์ ไปรับของที่ร้าน) */
   {const CR9=MW.sys.car;if(CR9&&CR9.ctx)CR9.ctx(add)}/* รอบ 223: ปุ่มของรถยนต์เช่า */{const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
   {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (รับออเดอร์ เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
-  if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('ล็อกเป้าหมาย '+j.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')},'mwdel',1)}
-  if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
-  if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
+  if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('เดินไป'+j.del.w.n)},'mwdel',1)}
+  if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
+  if(j&&j.k==='park')add('ขยะใกล้สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
     if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
   /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
   const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};
