@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b",
+  "src/game/security-guard.js": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -78,6 +78,17 @@
      "file": "src/game/security-guard.js",
      "from": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726",
      "to": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-22T20:41:52.725Z",
+   "reason": "ผู้บงการตอบ \"อนุญาต\" 23 ธ.ค. 2569 03:41 ต่อคำถาม \"อนุญาตให้ผมแก้ security-guard.js เฉพาะค่าที่อยู่เซิร์ฟเวอร์ไทย แล้วเอาขึ้นเว็บโดยยกเว้นสองข้อนั้นไหมครับ\" (รอบ 267 ขั้นที่ 2 ใส่ที่อยู่เซิร์ฟเวอร์ไทย TH267_URL บรรทัดเดียว เปิดเฉพาะเครื่องที่เปิดเกมด้วย ?th=1)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b",
+     "to": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd"
     }
    ]
   }

@@ -10,7 +10,7 @@ const REPO = path.join(__dirname, '..', '..', '..');
 const { createServer } = require(path.join(REPO, 'server', 'src', 'server.js'));
 const { parsePath } = require(path.join(REPO, 'server', 'src', 'core.js'));
 const BASE = 'https://th.test', MODE = process.env.IPO_TH || '';
-const MARK = "const TH267_URL='';/*ipo-th267*/";
+const MARK = /const TH267_URL='[^']*';\/\*ipo-th267\*\//; // จุดตั้งที่อยู่เซิร์ฟเวอร์ไทยในไฟล์เกม (ว่าง หรือที่อยู่จริง) ชุดทดสอบแทนด้วยที่อยู่เซิร์ฟเวอร์ทดสอบเสมอ ไม่แตะเซิร์ฟเวอร์จริง
 const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/');
 
 async function boot(H) {
