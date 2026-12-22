@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# ตัวติดตั้งเซิร์ฟเวอร์ไทยบนเครื่อง Ubuntu 24.04 (รอบ 267 ขั้นที่ 2) รันด้วยสิทธิ์ root รันซ้ำได้ (ครั้งถัดไปคือการอัปเดต)
+# ใช้: BRANCH=round267 PUBLIC_IP=1.2.3.4 bash install.sh   ไม่มีความลับในไฟล์นี้
+# ติดตั้ง: Node 22 (จาก nodejs.org ตรวจลายนิ้วมือไฟล์) โค้ดจากคลัง (เฉพาะโฟลเดอร์ server และไฟล์กฎ) บริการ ipo-thai (ผู้ใช้ ipo ไม่ใช่ root)
+#          Caddy รับ https และ wss แล้วส่งต่อให้โปรแกรมที่ 127.0.0.1:8787 ออกใบรับรองและต่ออายุเอง ไฟร์วอลล์เปิดเฉพาะ 22 80 443 และสำรองฐานข้อมูลทุกวันเก็บ 14 วัน
+set -euo pipefail
+BRANCH="${BRANCH:-main}"; REPO="https://github.com/wongtragoon11/wongtragoon.git"; NODE_V="v22.24.0"
+PUBLIC_IP="${PUBLIC_IP:-$(curl -fsS4 --max-time 10 https://api.ipify.org || hostname -I | awk '{print $1}')}"
+HOST="$(echo "$PUBLIC_IP" | tr . -).sslip.io"
+export DEBIAN_FRONTEND=noninteractive
+echo "== 1 แพ็กเกจพื้นฐาน"; apt-get update -qq; apt-get install -y -qq curl git xz-utils ufw sqlite3 caddy >/dev/null
+echo "== 2 Node $NODE_V"
+if [ "$(/opt/node22/bin/node -v 2>/dev/null || true)" != "$NODE_V" ]; then
+  cd /tmp; F="node-$NODE_V-linux-x64.tar.xz"; curl -fsSLO "https://nodejs.org/dist/$NODE_V/$F"; curl -fsSLO "https://nodejs.org/dist/$NODE_V/SHASUMS256.txt"
+  grep " $F\$" SHASUMS256.txt | sha256sum -c -; rm -rf /opt/node22; mkdir -p /opt/node22; tar -xJf "$F" -C /opt/node22 --strip-components=1; rm -f "$F" SHASUMS256.txt
+fi
+echo "== 3 ผู้ใช้และโค้ด (สาขา $BRANCH)"
+id ipo >/dev/null 2>&1 || useradd --system --home /opt/ipo-thai --shell /usr/sbin/nologin ipo
+mkdir -p /opt/ipo-thai /var/lib/ipo-thai /var/backups/ipo-thai; chown ipo:ipo /var/lib/ipo-thai /var/backups/ipo-thai
+if [ ! -d /opt/ipo-thai/repo/.git ]; then rm -rf /opt/ipo-thai/repo; git clone -q --depth 1 --filter=blob:none --sparse -b "$BRANCH" "$REPO" /opt/ipo-thai/repo; git -C /opt/ipo-thai/repo sparse-checkout set server; fi
+git -C /opt/ipo-thai/repo fetch -q --depth 1 origin "$BRANCH"; git -C /opt/ipo-thai/repo checkout -q -B "$BRANCH" FETCH_HEAD
+test -f /opt/ipo-thai/repo/firebase.rules && test -f /opt/ipo-thai/repo/server/src/server.js
+echo "== 4 บริการ"
+cat > /etc/systemd/system/ipo-thai.service <<EOF
+[Unit]
+Description=IPO Thai game server
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=ipo
+Group=ipo
+WorkingDirectory=/opt/ipo-thai/repo
+Environment=TH_HOST=127.0.0.1 TH_PORT=8787 TH_DATA_DIR=/var/lib/ipo-thai TH_TRUST_PROXY=1 NODE_ENV=production
+ExecStart=/opt/node22/bin/node --no-warnings server/src/server.js
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ipo-thai
+MemoryMax=2G
+LimitNOFILE=65536
+[Install]
+WantedBy=multi-user.target
+EOF
+cat > /etc/cron.daily/ipo-thai-backup <<'EOF'
+#!/bin/sh
+# สำรองฐานข้อมูลเซิร์ฟเวอร์ไทยทุกวัน เก็บ 14 วัน
+f=/var/backups/ipo-thai/game-$(date +%Y%m%d).db
+[ -f /var/lib/ipo-thai/game.db ] && sqlite3 /var/lib/ipo-thai/game.db ".backup '$f'" && gzip -f "$f"
+find /var/backups/ipo-thai -name 'game-*.db.gz' -mtime +14 -delete
+EOF
+chmod 755 /etc/cron.daily/ipo-thai-backup
+systemctl daemon-reload; systemctl enable -q ipo-thai; systemctl restart ipo-thai
+echo "== 5 Caddy ($HOST)"
+cat > /etc/caddy/Caddyfile <<EOF
+$HOST {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8787
+}
+EOF
+systemctl enable -q caddy; systemctl restart caddy
+echo "== 6 ไฟร์วอลล์"; ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null
+echo "== 7 ตรวจ"
+for i in $(seq 1 20); do curl -fsS --max-time 3 http://127.0.0.1:8787/status >/dev/null 2>&1 && break; sleep 1; done
+echo "ในเครื่อง: $(curl -fsS --max-time 5 http://127.0.0.1:8787/status | cut -c1-160)"
+ok=0; for i in $(seq 1 30); do if curl -fsS --max-time 8 "https://$HOST/status" >/dev/null 2>&1; then ok=1; break; fi; sleep 4; done
+if [ "$ok" = 1 ]; then echo "ผ่าน: https://$HOST/status ตอบแล้ว"; else echo "ยังไม่ผ่าน: https://$HOST/status ยังไม่ตอบ"; journalctl -u caddy -n 25 --no-pager | cut -c1-220; exit 1; fi

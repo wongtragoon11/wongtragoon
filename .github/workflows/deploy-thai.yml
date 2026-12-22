@@ -1,0 +1,30 @@
+# ติดตั้งหรืออัปเดตเซิร์ฟเวอร์ไทย (รอบ 267 ขั้นที่ 2) ทำงานเมื่อแก้ไฟล์ .github/deploy-thai-now ในสาขา round267 หรือ main หรือกดรันเอง
+# ใช้ความลับของคลัง TH_SSH_PASSWORD (รหัสผ่าน root ของเครื่อง ผู้บงการใส่เอง ไม่อยู่ในคลัง) และตัวแปร TH_SSH_HOST ในไฟล์นี้ (เลข IP ไม่ใช่ความลับ)
+name: ติดตั้งเซิร์ฟเวอร์ไทย
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, round267]
+    paths: ['.github/deploy-thai-now']
+permissions:
+  contents: read
+concurrency:
+  group: deploy-thai
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TH_SSH_HOST: 165.101.65.23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - name: ติดตั้ง
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
