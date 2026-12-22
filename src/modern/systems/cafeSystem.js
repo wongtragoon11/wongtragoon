@@ -1,7 +1,7 @@
 /* ===== รอบ 221 ไฟล์ src/modern/systems/cafeSystem.js ร้านกาแฟรื่นรมย์ (ผู้บงการสั่ง 12 ธ.ค. 2569 09:36 ส่งลิงก์เกมร้านกาแฟต้นแบบ "อันนี้ไปศึกษามาให้ละเอียดแล้วก็ต้องมีร้านพวกนี้ด้วย")
    ร้านกาแฟสดของย่าน เปิด 24 ชั่วโมง เป็นอาคารจริงทางตะวันออกของร้านสะดวกซื้อ (ผังอยู่ใน worldSystem.js ค่า CAF) เดินเข้าทางประตูกระจกที่มีกระดิ่ง ข้างในกับข้างนอกแยกกันแบบร้านสะดวกซื้อ
    1 ลูกค้า: ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เมนู และความหวาน จ่ายเงินสด พนักงานชงให้ด้วยเสียงจริงทีละขั้น ได้แก้วเข้ากระเป๋า
-     เครื่องดื่มเป็นของในตารางสินค้ากลาง (goodsSystem.js หมวดมุมกาแฟสด) ดื่มด้วยปุ่ม V ผลต่อร่างกายเท่าเดิม ราคาของร้านนี้ตั้งจากราคาจริงในกรุงเทพฯ (PSRC21)
+     เครื่องดื่มเป็นของในตารางสินค้ากลาง (goodsSystem.js หมวดมุมกาแฟสด) ดื่มจากกระเป๋า ผลต่อร่างกายเท่าเดิม ราคาของร้านนี้ตั้งจากราคาจริงในกรุงเทพฯ (PSRC21)
    2 งานบาริสต้าแบบเกมต้นแบบ (ศึกษาจากการเล่นเกมจริง จดไว้ในเอกสารโปรเจกต์ reports/round200-plan.md หัวข้อ 2.1 และ rules/modern-world-add-r221.md):
      ลูกค้าเข้าร้านมีเสียงกระดิ่ง / รับออเดอร์ ฟังคำที่ลูกค้าพูด เลือก 1 ใน 4 ที่คล้ายกัน จดผิดลูกค้าไม่รับ / ชงตามสูตรทีละขั้น เลขของขั้นตายตัวเสมอ ผิดขั้นดาวลด ผิด 3 ครั้งแก้วเสีย พักแก้วไว้ทำแก้วอื่นได้
      เสิร์ฟได้ค่าแรงแก้วละ WAGE บาท บวกทิปตามดาว 5 ดาวติดกัน 3 แก้วทิปเพิ่ม / ลูกค้ารอนานดาวลด รอเกินเวลาเดินออก พลาดครบ 3 ครั้งผู้จัดการให้พักกะ
@@ -72,7 +72,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
    const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้คุณอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
-   if(have+1>mx){tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
+   if(have+1>mx){tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด I เลือกแก้วในกระเป๋า',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
    const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ '+nm(id)+' ราคา '+m.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(m.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
@@ -80,9 +80,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
    tell('คุณสั่ง'+nm(id)+' '+SW[sw]+' จ่ายเงินสด '+m.p+' บาท พนักงานกล่าวว่า ขอบคุณค่ะ รอสักครู่นะคะ แล้วลงมือชงให้ทีละขั้น',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
- const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
+ const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด I เลือกแล้วดื่มได้')};
  const priceList=()=>KAT.map((k,i)=>k+' '+MN.filter(r=>r[4]===i).map(r=>nm(r[0])+' '+r[1]+' บาท').join(' ')).join(' ')+' ทุกเมนูเลือกความหวานได้ ไม่หวาน หวานน้อย หวานปกติ หรือหวานมาก';
- const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
+ const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด I เลือกแล้วดื่มได้';
  function ordM(){try{if(B.on)return tell('คุณกำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
    const it=KAT.map((k,i)=>({t:k+' '+MN.filter(r=>r[4]===i).length+' เมนู',k:i})).concat([{t:'ฟังเมนูและราคาทั้งร้าน',a:'pl'},{t:'ฟังวิธีสั่ง '+HOWO,a:'i'},{t:'ฟังที่มาของราคา',a:'src'},{t:'ปิดเมนู',a:'x'}]);
    menu('เคาน์เตอร์สั่งเครื่องดื่ม '+cfN(),it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
@@ -132,8 +132,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง')}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
  const jobMenu=()=>{try{if(!B.on)return postM();B.last=Date.now();
-   const it=[{t:'1 รับออเดอร์ '+(nW()?'รอสั่ง '+nW()+' คน':'ยังไม่มีลูกค้ารอสั่ง'),a:'take'},{t:'2 ชงเครื่องดื่ม '+(nO()?'จดออเดอร์แล้ว '+nO()+' แก้ว':'ยังไม่มีออเดอร์ที่ต้องชง'),a:'make'},
-    {t:'3 เสิร์ฟ '+(nR()?'พร้อมเสิร์ฟ '+nR()+' แก้ว':'ยังไม่มีแก้วที่พร้อมเสิร์ฟ'),a:'serve'},{t:'4 สถานะสั้น '+shortTxt(),a:'st'},{t:'5 สถานะละเอียด',a:'det'},{t:'6 สูตรเครื่องดื่มทั้งร้าน',a:'book'},{t:'7 วิธีทำงาน',a:'how'},{t:'8 เลิกกะ',a:'end'}];
+   const it=[{t:'1 รับออเดอร์ '+(nW()?'รอสั่ง '+nW()+' คน':'ยังไม่มีลูกค้ารอสั่ง'),a:'take',cx:'mwcfod'},{t:'2 ชงเครื่องดื่ม '+(nO()?'จดออเดอร์แล้ว '+nO()+' แก้ว':'ยังไม่มีออเดอร์ที่ต้องชง'),a:'make'},
+    {t:'3 เสิร์ฟ '+(nR()?'พร้อมเสิร์ฟ '+nR()+' แก้ว':'ยังไม่มีแก้วที่พร้อมเสิร์ฟ'),a:'serve',cx:'mwcfsv'},{t:'4 สถานะสั้น '+shortTxt(),a:'st'},{t:'5 สถานะละเอียด',a:'det'},{t:'6 สูตรเครื่องดื่มทั้งร้าน',a:'book'},{t:'7 วิธีทำงาน',a:'how'},{t:'8 เลิกกะ',a:'end'}];
    menu('งานบาริสต้า ร้านกาแฟรื่นรมย์',it,{mw:'cfjob',ent:x=>{if(!x)return;if(!B.on){shut();return tell('กะจบไปแล้ว',1)}B.last=Date.now();
     if(x.a==='st')return tell(shortTxt(),1);if(x.a==='det')return tell(detTxt(),1);if(x.a==='how')return tell(HOWB,1);if(x.a==='book')return bookM();
     if(x.a==='end'){shut();return shiftEnd('')}if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงทำงานได้ '+lab(),1);if(x.a==='take')return takeM();if(x.a==='make')return makeM();if(x.a==='serve')return serveM(0)}});return true}catch(e){bad('เมนูงาน',e);return false}};
@@ -182,8 +182,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     {mw:'cfpost',ent:x=>{if(!x)return;if(x.a==='i')return tell(HOWB,1);if(x.a==='book')return bookM();shut();if(x.a==='go')shiftStart();else tell('ปิดเมนู',1)}});return true}catch(e){bad('ที่ทำงานบาริสต้า',e);return false}}
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) ปุ่มขึ้นเองตอนมีลูกค้ารอสั่งหรือมีแก้วพร้อมเสิร์ฟ */
  const ctx=add=>{try{if(!MW.inMw)return;if(B.on){if(nW())add('รับออเดอร์ รอสั่ง '+nW()+' คน',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงทำงานได้ '+lab(),1);takeM()},'mwcfod',1);
-    if(nR())add('เสิร์ฟ พร้อมเสิร์ฟ '+nR()+' แก้ว',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงเสิร์ฟได้ '+lab(),1);serveM(0)},'mwcfsv',1);add('เมนูงานบาริสต้า',()=>jobMenu(),'mwcfmn');return}
-   if(inCafe()&&atOrd())add('สั่งเครื่องดื่มที่เคาน์เตอร์',()=>ordM(),'mwcfby',0)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
+    if(nR())add('เสิร์ฟ พร้อมเสิร์ฟ '+nR()+' แก้ว',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงเสิร์ฟได้ '+lab(),1);serveM(0)},'mwcfsv',1);return}}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
  const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
@@ -206,7 +205,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r221'&&Number.isFinite(n.id)&&(old21(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r221');if(o){if(o.id<=mx&&NEWS.some(n=>old21(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r221',h:H21,b:NB21.slice()});return 1}catch(e){bad('ข่าวรอบ 221',e)}return 0};
  const newsOk21=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r221');return !!n&&!NEWS.some(x=>x&&x!==n&&old21(x)&&x.id>=n.id)};
- const TT21='ร้านกาแฟรื่นรมย์ รอบ 221',GD21=NB21.slice(0,6);
+ const TT21='ร้านกาแฟรื่นรมย์ รอบ 221',GD21=NB21.slice(0,6).map(t=>t.replace('แก้วเข้ากระเป๋า กด V เพื่อดื่ม','แก้วเข้ากระเป๋า กด I เลือกแล้วดื่มได้'));/* รอบ 266: คู่มือบอกวิธีปัจจุบัน ข่าวรอบ 221 คงเดิม */
  const gOpen21=()=>{try{menu('คู่มือ '+TT21,GD21.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'cfguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 221',e)}};
  const gPut21=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r221!==gOpen21){G0.r221=gOpen21;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT21);if(!e){G.push([TT21,GD21.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD21.length||e[1].some((t,i)=>t!==GD21[i])){e[1]=GD21.slice();f++}}}catch(e){}return f};

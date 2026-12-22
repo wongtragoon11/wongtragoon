@@ -9,7 +9,7 @@
         เสียงเครื่องรถใช้ตัวเล่นเสียงเครื่องของระบบรถ (bikeSystem.js rxEng ไฟล์บันทึกจริงของรถสี่จังหวะหรือสองจังหวะ) ไม่เขียนตัวเล่นเสียงซ้ำ คนรอบตัวได้ยินเสียงเครื่องตามรหัส bk ของระบบรถ
    2) แอปไรเดอร์ส่งอาหาร: งานส่งของรับผ่านแอปเหมือนไรเดอร์จริง เปิดรับงาน (บริษัทให้ยืมรถตั้งแต่ตอนนี้) รอออเดอร์ โทรศัพท์ดัง กดรับใน 30 วินาที ไปรับถุงที่ป้ายในร้านใน 5 นาที แล้วไปส่ง
         ตัวงานส่งของ ค่าส่ง ทิป และการคืนรถยังเป็นของ jobSystem.js และ bikeSystem.js ตามเดิม ไฟล์นี้ดูแลเฉพาะการเปิดปิดรับงาน ออเดอร์ที่เด้งเข้า และออเดอร์ที่กดรับแล้วรอไปรับถุง
-   3) ถึง 10) หางานอื่น กระเป๋าเงินและรายได้ สุขภาพของร่างกาย นาฬิกา แผนที่ ห้องเช่า เสียงเรียกเข้า (เลือกได้ 3 แบบ) และวิธีใช้
+   3) กระเป๋าเงินและรายได้ สมุดสะสม ห้องเช่า รถเช่า เสียงเรียกเข้า (เลือกได้ 3 แบบ) และวิธีใช้ (รอบ 266: หางานอื่น ร่างกาย นาฬิกา แผนที่ มีปุ่มของตัวเองอยู่แล้ว เอาออก)
    เสียงของโทรศัพท์ (ปลดล็อก ล็อก แตะปุ่ม แจ้งเตือน เสียงเรียกเข้า) เป็นไฟล์เสียงระบบของโทรศัพท์แอนดรอยด์จริง (เสียงที่เครื่องจริงเล่น โครงการ Android Open Source Project ใบอนุญาต Apache 2.0)
    สถานะการเรียกรถและออเดอร์อยู่ในหน่วยความจำของเครื่อง ไม่ลงเซฟ (ปิดเกมหรือออกจากโลกปัจจุบัน = ยกเลิก ไม่คิดเงิน) ช่องเซฟใหม่ 3 ช่อง rdN rdB phR เซฟเดิมได้ค่า 0
    รอบ 220 (11 ธ.ค. 2569 กฎ rules/modern-world-add-r220.md): โหมดสั่น รายการเสียงเรียกเข้าวนได้ 4 แบบ (เสียงเรียกเข้า 3 แบบ แล้วโหมดสั่น ช่อง phR เป็น 3) ในโหมดสั่น ออเดอร์เข้าและการแจ้งเตือนของแอปเป็นเสียงโทรศัพท์สั่น (เสียงบันทึกจริง)
@@ -160,9 +160,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1};
  const key=a=>{try{if(!MW.inMw)return false;const ph=RD.ph;
    if(ph==='ride'){if(a==='esc'){const now=Date.now();if(P.escT&&now-P.escT<=ESCMS){P.escT=0;stopHere()}else{P.escT=now;tell('กด Esc อีกครั้งภายใน 5 วินาที เพื่อขอลงจากรถตรงนี้ ค่าโดยสารคิดเต็ม '+RD.fare+' บาทตามที่ตกลงไว้')}return true}
-    if(MOVE[a]){const now=Date.now();if(now-P.sayT>2500){P.sayT=now;tell(rideTxt()+' นั่งไปเฉยๆ ได้เลย ถ้าจะขอลงกลางทาง กด Esc 2 ครั้ง')}return true}return false}
+    if(MOVE[a]){const now=Date.now();if(now-P.sayT>2500){P.sayT=now;tell(rideTxt()+' นั่งไปเฉยๆ ได้เลย ถ้าจะขอลงกลางทาง '+how9('กด Esc 2 ครั้ง','แตะปุ่ม ขอลงจากรถตรงนี้'))}return true}return false}
    if(ph==='wait'&&a==='enter'&&!indoor()&&cheb(RD.gx,RD.gy)<=2){board();return true}return false}catch(e){bad('ปุ่มตอนนั่งวิน',e);return false}};
  /* ---------- แอปไรเดอร์ส่งอาหาร ---------- */
+ const how9=(pc,mob)=>{try{return isMob?mob:pc}catch(e){return pc}};/* รอบ 266: บอกปุ่มให้ตรงกับเครื่องที่เล่น การกระทำหนึ่งอย่างมีที่เดียวบนแต่ละเครื่อง */
  const jk=()=>{try{const J9=JB();return J9&&J9.J?J9.J.k:''}catch(e){return ''}};
  const crOn=()=>{try{const C=CRS(),F=MW.sys.cafe;return !!(C&&C.on&&C.on())||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟนับเป็นงานอื่นด้วย */
  const gap=()=>{try{const J9=JB();if(J9&&J9.delGap){const g=+J9.delGap();if(g>0)return g}}catch(e){}return 60000};
@@ -180,7 +181,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const k=jk();if((k&&k!=='del')||crOn()){tell('คุณมีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อนจึงเปิดรับงานไรเดอร์ได้');return false}
    const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why){tell(why);return false}
    const now=Date.now();O.on=1;O.t0=now;O.off=null;O.acc=null;O.miss=0;O.ret=0;O.next=now+rnd(FIRST[0],FIRST[1]);want();fx('mwphtap',0,.3);
-   tell('เปิดรับงานไรเดอร์ส่งอาหารแล้ว บริษัทให้ยืมรถมอเตอร์ไซค์ระหว่างเปิดรับงาน'+(indoor()?' ออกไปนอกอาคารแล้วรถจะมาจอดข้างตัว':'')+' เมื่อมีออเดอร์โทรศัพท์จะดัง กด C เปิดโทรศัพท์เพื่อกดรับ');return true}catch(e){bad('เปิดรับงาน',e);return false}};
+   tell('เปิดรับงานไรเดอร์ส่งอาหารแล้ว บริษัทให้ยืมรถมอเตอร์ไซค์ระหว่างเปิดรับงาน'+(indoor()?' ออกไปนอกอาคารแล้วรถจะมาจอดข้างตัว':'')+' เมื่อมีออเดอร์โทรศัพท์จะดัง '+how9('กด C แล้ว Enter เพื่อรับ','ปุ่มรับออเดอร์จะขึ้นบนหน้าหลัก'));return true}catch(e){bad('เปิดรับงาน',e);return false}};
  const offline=why=>{try{if(!O.on&&!O.off&&!O.acc)return false;O.on=0;O.off=null;O.acc=null;O.miss=0;let had=false;
    const b=BKS();if(jk()==='del')O.ret=1;else if(b&&b.B&&b.B.has){had=true;b.B.lastDel=0;b.ret((why?why+' ':'')+'ปิดรับงานไรเดอร์แล้ว คืนรถมอเตอร์ไซค์ให้บริษัท')}
    if(!had)tell((why?why+' ':'')+'ปิดรับงานไรเดอร์แล้ว'+(O.ret?' ส่งของงานนี้เสร็จแล้วบริษัทจะเรียกรถคืน':''));return true}catch(e){bad('ปิดรับงาน',e);return false}};
@@ -188,7 +189,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(jk()||crOn()){O.off=null;tell('คุณมีงานค้างอยู่ รับออเดอร์นี้ไม่ได้');return false}
    const o=O.off.o,J9=JB();if(!o||(J9&&J9.ordOk&&!J9.ordOk(o))){O.off=null;O.next=Date.now()+5000;tell('ออเดอร์นี้ถูกยกเลิกไปแล้ว รอออเดอร์ใหม่');return false}
    const now=Date.now();O.acc={o,by:now+PICKMS};O.off=null;O.miss=0;fx('mwphtap',0,.3);
-   tell('กดรับออเดอร์แล้ว '+ordTxt(o)+' ไปรับถุงที่ป้ายรับสมัครงานในร้านสะดวกซื้อรื่นรมย์ภายใน '+Math.round(PICKMS/60000)+' นาที'+(inStore()?' ป้ายอยู่ในร้านนี้ เดินไปที่ป้ายแล้วกด Enter':' กด C เลือก แอปไรเดอร์ส่งอาหาร แล้วเลือก เดินไปรับของที่ร้าน ได้'));return true}catch(e){bad('รับออเดอร์',e);return false}};
+   tell('กดรับออเดอร์แล้ว '+ordTxt(o)+' ไปรับถุงที่ป้ายรับสมัครงานในร้านสะดวกซื้อรื่นรมย์ภายใน '+Math.round(PICKMS/60000)+' นาที'+(inStore()?' ป้ายอยู่ในร้านนี้ เดินไปที่ป้ายแล้วกด Enter':how9(' กด C แล้ว Enter เพื่อเดินไปรับของที่ร้าน',' แตะปุ่ม เดินไปรับของที่ร้านสะดวกซื้อ บนหน้าหลักได้')));return true}catch(e){bad('รับออเดอร์',e);return false}};
  const decline=()=>{if(!O.off)return false;O.off=null;O.next=Date.now()+gap();tell('ไม่รับออเดอร์นี้ รอออเดอร์ถัดไป');return true};
  const dropAcc=()=>{if(!O.acc)return false;O.acc=null;O.next=Date.now()+gap();tell('ยกเลิกออเดอร์ที่รับไว้แล้ว ร้านส่งให้ไรเดอร์คนอื่น');return true};
  const accOrd=()=>O.acc?O.acc.o:null;
@@ -209,15 +210,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(typeof mode!=='undefined'&&mode!=='play'){O.next=now+2000;return}/* เปิดเมนูอยู่ ยังไม่เด้งออเดอร์ทับ */
    const o=J9&&J9.delOrder?J9.delOrder():null;if(!o){O.next=now+10000;return}
    O.off={o,exp:now+OFFERMS};ring();try{renderMob()}catch(e){}
-   tell('ออเดอร์ใหม่เข้า '+ordTxt(o)+' กด C เปิดโทรศัพท์เพื่อกดรับภายใน '+Math.round(OFFERMS/1000)+' วินาที')}catch(e){bad('ลูปแอปไรเดอร์',e)}};
+   tell('ออเดอร์ใหม่เข้า '+ordTxt(o)+how9(' กด C แล้ว Enter เพื่อรับภายใน ',' แตะปุ่ม รับออเดอร์ บนหน้าหลักภายใน ')+Math.round(OFFERMS/1000)+' วินาที')}catch(e){bad('ลูปแอปไรเดอร์',e)}};
  const rdMenu=()=>{try{const it=[],k=jk(),now=Date.now();
-   if(k==='del')it.push({t:'คุณกำลังส่งของอยู่ เลือกเพื่อเปิดเมนูงาน ฟังที่หมายและเดินอัตโนมัติ',a:'job'});
-   else if(O.off)it.push({t:'ออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เหลือเวลา '+Math.max(0,Math.ceil((O.off.exp-now)/1000))+' วินาที',a:'i'},{t:'รับออเดอร์นี้',a:'acc'},{t:'ไม่รับออเดอร์นี้',a:'dec'});
-   else if(O.acc)it.push({t:'ออเดอร์ที่รับไว้ '+ordTxt(O.acc.o)+' ต้องไปรับถุงที่ร้านภายในอีก '+mmss(O.acc.by-now),a:'i'},{t:'เดินไปรับของที่ร้านสะดวกซื้อ',a:'go'},{t:'ยกเลิกออเดอร์ที่รับไว้',a:'cx'});
+   if(k==='del')it.push({t:'คุณกำลังส่งของอยู่ กด G ฟังที่หมายและเดินอัตโนมัติ',a:'i'});
+   else if(O.off)it.push({t:'ออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เหลือเวลา '+Math.max(0,Math.ceil((O.off.exp-now)/1000))+' วินาที '+how9('กดรับหรือไม่รับที่หน้าแรกของโทรศัพท์','แตะปุ่มรับหรือไม่รับบนหน้าหลัก'),a:'i'});
+   else if(O.acc)it.push({t:'ออเดอร์ที่รับไว้ '+ordTxt(O.acc.o)+' ต้องไปรับถุงที่ร้านภายในอีก '+mmss(O.acc.by-now),a:'i'},{t:'ยกเลิกออเดอร์ที่รับไว้',a:'cx'});
    else if(O.on)it.push({t:'เปิดรับงานอยู่ ยังไม่มีออเดอร์ โทรศัพท์จะดังเมื่อมีออเดอร์',a:'i'});
    it.push(O.on?{t:'ปิดรับงาน เลิกงานไรเดอร์ คืนรถให้บริษัท',a:'off'}:{t:'เปิดรับงาน เริ่มงานไรเดอร์ส่งอาหาร บริษัทให้ยืมรถมอเตอร์ไซค์',a:'on'},{t:'ฟังวิธีทำงานและค่าส่ง',a:'how'},{t:'กลับหน้าโทรศัพท์',a:'back'});
    menu('แอปไรเดอร์ส่งอาหาร',it,{mw:'phrd',ent:x=>{if(!x)return;const a=x.a;if(a==='i')return tell(x.t,1);if(a==='how')return tell(howRd(),1);if(a==='back')return open(1);
-     close();if(a==='job'){const J9=JB();if(J9&&J9.jobMenu)J9.jobMenu()}else if(a==='acc')accept();else if(a==='dec')decline();else if(a==='go')goStore();else if(a==='cx')dropAcc();else if(a==='off')offline('');else if(a==='on')online()}});return true}catch(e){bad('แอปไรเดอร์',e);return false}};
+     close();if(a==='cx')dropAcc();else if(a==='off')offline('');else if(a==='on')online()}});return true}catch(e){bad('แอปไรเดอร์',e);return false}};
  /* ---------- รอบ 245 แอปงานขับรถ (ผู้บงการสั่ง 19 ธ.ค. 2569 13:18 "เพิ่มอาชีพขับรถ" 13:42 "แยกงานตามประเภทรถ รถบรรทุกขนของ รถอื่นๆ จัดประเภทให้ทำ") ----------
     งานตามชนิดรถเช่าที่นั่งขับ: รถเก๋งเล็ก รถเก๋งขนาดกลาง รถหรู = รับส่งผู้โดยสาร / รถตู้ = รับส่งผู้โดยสารเป็นกลุ่ม / รถบรรทุกหกล้อ = ขนของ (คนงานยกขึ้นลง) / รถสปอร์ต 2 ประตู = ส่งพัสดุและเอกสารด่วน
     คัดลอกโครงจากแอปไรเดอร์ข้างบน (เปิดปิดรับงาน งานเด้งพร้อมเสียงเรียกเข้า กดรับภายใน 30 วินาที ไม่กดรับ 3 งานติดกันแอปปิดรับงานให้ ไปรับช้าเกิน 5 นาทีงานถูกยกเลิก)
@@ -269,7 +270,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const k=jk();if(k||crOn())return 'คุณมีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อน';const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why)return why;return ''}catch(e){dvBad('ตรวจก่อนรับงานขับรถ',e);return 'เปิดรับงานไม่ได้ชั่วคราว ลองใหม่อีกครั้ง'}};
  const dvOn=()=>{try{if(DV.on){tell('เปิดรับงานอยู่แล้ว รองาน โทรศัพท์จะดังเมื่อมีงาน');return false}const why=dvWhy(1);if(why){tell(why);return false}
    const now=Date.now(),T=dvCar();dvClr();DV.on=1;DV.z=MW.zid||'';/* รอบ 246: ย่านที่เปิดรับงาน */DV.next=now+rnd(6000,15000);want();dvWarm();fx('mwphtap',0,.3);
-   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' งานอยู่ในย่านนี้ เมื่อมีงานโทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน '+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
+   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' งานอยู่ในย่านนี้ เมื่อมีงานโทรศัพท์จะดัง '+how9('กด C แล้ว Enter เพื่อรับภายใน ','แตะปุ่ม รับงานขับรถ บนหน้าหลักภายใน ')+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
  /* งานเลิกกลางคัน: ผู้โดยสารที่นั่งอยู่จะเปิดประตูลง ของที่ขนอยู่ผู้จ้างมารับคืนเอง */
  const dvLose=t=>{const a=DV.acc;DV.acc=null;DV.bd=0;DV.out=0;DV.next=Date.now()+dvGap();if(a&&a.ph==='ride'&&MW.inMw&&(a.j.kd==='pax'||a.j.kd==='grp'))dvDoor();if(t)tell(t)};
  const dvGone=j=>j.kd==='cargo'?'ผู้จ้างมารับของคืนไปแล้ว ไม่ได้ค่าขนส่ง':j.kd==='parcel'?'ผู้ส่งยกเลิกงาน ไม่ได้ค่าส่ง':j.pn+'ลงจากรถไปแล้ว ไม่ได้ค่าโดยสาร';
@@ -280,7 +281,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const why=dvWhy(0);if(why){DV.next=now+dvGap();tell('รับงานนี้ไม่ได้ '+why);return false}if(dvKind()!==j.kd){DV.next=now+dvGap();tell('รถที่คุณใช้อยู่ไม่ตรงกับงานนี้ รองานใหม่');return false}
    if((j.kd==='pax'||j.kd==='grp')&&dvSeat()<j.np){DV.next=now+dvGap();tell('ที่นั่งว่างไม่พอ รับงานนี้ไม่ได้');return false}
    DV.acc={j,ph:'pick',by:now+DVPICK};DV.miss=0;DV.bd=0;DV.out=0;fx('mwphtap',0,.3);
-   tell('กดรับงานแล้ว ไปที่'+j.pl+' '+dirTxt(j.p.x,j.p.y)+' ภายใน '+Math.round(DVPICK/60000)+' นาที กด C เลือก นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน '+DVARR+' ก้าว'+(j.kd==='cargo'?' คนงานจะยกของขึ้นท้ายรถ':j.kd==='parcel'?' ผู้ส่งจะเดินมายื่นพัสดุให้':' ผู้โดยสารจะเดินมาขึ้นรถเอง'));return true}catch(e){dvBad('รับงานขับรถ',e);return false}};
+   tell('กดรับงานแล้ว ไปที่'+j.pl+' '+dirTxt(j.p.x,j.p.y)+' ภายใน '+Math.round(DVPICK/60000)+' นาที '+how9('กด C แล้ว Enter เพื่อ','แตะปุ่ม ')+'นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน '+DVARR+' ก้าว'+(j.kd==='cargo'?' คนงานจะยกของขึ้นท้ายรถ':j.kd==='parcel'?' ผู้ส่งจะเดินมายื่นพัสดุให้':' ผู้โดยสารจะเดินมาขึ้นรถเอง'));return true}catch(e){dvBad('รับงานขับรถ',e);return false}};
  const dvDec=()=>{if(!DV.off)return false;DV.off=null;DV.next=Date.now()+dvGap();tell('ไม่รับงานนี้ รองานถัดไป');return true};
  const dvCx=()=>{if(!DV.acc||DV.acc.ph!=='pick')return false;dvLose('ยกเลิกงานที่รับไว้แล้ว แอปส่งงานให้คนขับคนอื่น รองานถัดไป');return true};
  const dvEnd=()=>{if(!DV.acc||DV.acc.ph!=='ride')return false;if(dvSpd()>=DVSTOP){tell('จอดรถให้สนิทก่อน กดลูกศรลงเพื่อเบรก แล้วค่อยยกเลิกเที่ยวนี้');return false}const j=DV.acc.j;dvLose((j.kd==='pax'||j.kd==='grp'?j.pn+'ลงจากรถตรงนี้ ':'')+'เที่ยวนี้ยกเลิก ไม่ได้เงิน รองานถัดไป');return true};
@@ -301,9 +302,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
  const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
-   if(j.kd==='cargo'){dvLift(2);tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
-   dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox');tell('ผู้ส่งเปิดประตูวาง'+j.g+'ไว้ที่เบาะข้างคนขับ ปิดประตูแล้ว ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
-   tell(j.pn+'เปิดประตูขึ้นนั่งเบาะหลัง ปิดประตูแล้ว บอกว่าไป'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง')};
+   if(j.kd==='cargo'){dvLift(2);tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง');return}
+   dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox');tell('ผู้ส่งเปิดประตูวาง'+j.g+'ไว้ที่เบาะข้างคนขับ ปิดประตูแล้ว ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง');return}
+   tell(j.pn+'เปิดประตูขึ้นนั่งเบาะหลัง ปิดประตูแล้ว บอกว่าไป'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง')};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
    if(j.kd==='cargo')dvLift(2);else{dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox')}}
@@ -332,17 +333,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const kd=dvKind();if((kd==='pax'&&dvSeat()<1)||(kd==='grp'&&dvSeat()<2)){DV.next=now+15000;return}
    const j=dvPick();if(!j){DV.next=now+10000;return}
    DV.off={j,exp:now+DVOFF};ring();try{renderMob()}catch(e){}
-   tell('งานใหม่เข้า '+DVW[j.kd][0]+' '+dvJob(j)+' กด C เปิดโทรศัพท์เพื่อกดรับภายใน '+Math.round(DVOFF/1000)+' วินาที')}catch(e){dvBad('ลูปแอปขับรถ',e)}};
+   tell('งานใหม่เข้า '+DVW[j.kd][0]+' '+dvJob(j)+how9(' กด C แล้ว Enter เพื่อรับภายใน ',' แตะปุ่ม รับงานขับรถ บนหน้าหลักภายใน ')+Math.round(DVOFF/1000)+' วินาที')}catch(e){dvBad('ลูปแอปขับรถ',e)}};
  const dvMenu=()=>{try{const it=[],now=Date.now(),a=DV.acc,T=dvCar();
-   if(DV.off)it.push({t:'งานรอกดรับ '+dvJob(DV.off.j)+' เหลือเวลา '+Math.max(0,Math.ceil((DV.off.exp-now)/1000))+' วินาที',a:'i'},{t:'รับงานนี้',a:'acc'},{t:'ไม่รับงานนี้',a:'dec'});
-   else if(a&&a.ph==='pick')it.push({t:'งานที่รับไว้ '+dvJob(a.j)+' จุดรับอยู่'+dirTxt(a.j.p.x,a.j.p.y)+' ต้องไปถึงภายในอีก '+mmss(a.by-now),a:'i'},{t:'นำทางไปจุดรับ'+dvW(a.j)+'ที่'+a.j.pl+' รถขับไปเอง',a:'nav'},{t:'ยกเลิกงานที่รับไว้',a:'cx'});
-   else if(a)it.push({t:'กำลังไปส่ง'+dvW(a.j)+' '+dvJob(a.j)+' ที่หมายอยู่'+dirTxt(a.j.d.x,a.j.d.y),a:'i'},{t:'นำทางไปส่ง'+dvW(a.j)+'ที่'+a.j.dl+' รถขับไปเอง',a:'nav'},{t:'ยกเลิกเที่ยวนี้ตรงนี้ ไม่ได้เงิน',a:'end'});
+   if(DV.off)it.push({t:'งานรอกดรับ '+dvJob(DV.off.j)+' เหลือเวลา '+Math.max(0,Math.ceil((DV.off.exp-now)/1000))+' วินาที '+how9('กดรับหรือไม่รับที่หน้าแรกของโทรศัพท์','แตะปุ่มรับหรือไม่รับบนหน้าหลัก'),a:'i'});
+   else if(a&&a.ph==='pick')it.push({t:'งานที่รับไว้ '+dvJob(a.j)+' จุดรับอยู่'+dirTxt(a.j.p.x,a.j.p.y)+' ต้องไปถึงภายในอีก '+mmss(a.by-now),a:'i'},{t:'ยกเลิกงานที่รับไว้',a:'cx'});
+   else if(a)it.push({t:'กำลังไปส่ง'+dvW(a.j)+' '+dvJob(a.j)+' ที่หมายอยู่'+dirTxt(a.j.d.x,a.j.d.y),a:'i'},{t:'ยกเลิกเที่ยวนี้ตรงนี้ ไม่ได้เงิน',a:'end'});
    else if(DV.on)it.push({t:'เปิดรับงานอยู่ ยังไม่มีงาน'+(dvDrv()?' โทรศัพท์จะดังเมื่อมีงาน':' งานเข้าเฉพาะตอนนั่งที่คนขับ'),a:'i'});
    if(T&&DVK[T.k])it.push({t:'รถของคุณตอนนี้ '+T.n+' ได้งาน'+DVW[DVK[T.k]][0],a:'i'});
    if(DV.n)it.push({t:'รอบนี้ทำงานสำเร็จ '+DV.n+' เที่ยว ได้เงินรวม '+DV.got+' บาท',a:'i'});
    it.push(DV.on?{t:'ปิดรับงาน',a:'off'}:{t:'เปิดรับงาน เริ่มงานขับรถ งานตามชนิดรถเช่าของคุณ',a:'on'},{t:'ฟังวิธีทำงาน',a:'how'},{t:'ฟังอัตราค่าจ้าง',a:'rate'},{t:'กลับหน้าโทรศัพท์',a:'back'});
    menu('แอปงานขับรถ',it,{mw:'phdv',ent:x=>{if(!x)return;const q=x.a;if(q==='i')return tell(x.t,1);if(q==='how')return tell(DVHOW,1);if(q==='rate')return tell(DVRATE,1);if(q==='back')return open(1);
-    close();if(q==='acc')dvAcc();else if(q==='dec')dvDec();else if(q==='nav')dvNav();else if(q==='cx')dvCx();else if(q==='end')dvEnd();else if(q==='off')dvOff('');else if(q==='on')dvOn()}});return true}catch(e){dvBad('แอปขับรถ',e);return false}};
+    close();if(q==='cx')dvCx();else if(q==='end')dvEnd();else if(q==='off')dvOff('');else if(q==='on')dvOn()}});return true}catch(e){dvBad('แอปขับรถ',e);return false}};
  const dvSt=()=>{if(!DV.on)return !DV.off&&!DV.acc;if(DV.off&&DV.acc)return false;const ok=j=>!!j&&!!DVW[j.kd]&&j.fare>0&&j.np>=1&&!!j.pl&&!!j.dl&&!!j.p&&!!j.d&&Number.isFinite(j.p.x)&&Number.isFinite(j.p.y)&&Number.isFinite(j.d.x)&&Number.isFinite(j.d.y)&&(j.kd==='pax'||j.kd==='grp'?!!j.pn:!!j.g);
    if(DV.off&&!(ok(DV.off.j)&&DV.off.exp>0))return false;if(DV.acc&&!(ok(DV.acc.j)&&(DV.acc.ph==='pick'||DV.acc.ph==='ride')&&DV.acc.by>0))return false;return true};
  /* ข่าว F5 และคู่มือ U รอบ 245 (แบบเดียวกับรอบ 244 ใน districtSystem.js) */
@@ -364,11 +365,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- หน้าโทรศัพท์ ---------- */
  const moneyTxt=()=>{try{const ST=STM(),E=EC(),g=k=>{const v=ST&&ST.has()?ST.get(k):0;return Number.isFinite(v)?v:0};return (E&&E.cashTxt()?E.cashTxt():'เงินสด 0 บาท')+' รายได้จากการทำงานทั้งหมด '+E.fmtN(g('earn'))+' บาท ส่งของสำเร็จ '+g('jd')+' งาน นั่งวินมาแล้ว '+g('rdN')+' เที่ยว จ่ายค่าโดยสารรวม '+E.fmtN(g('rdB'))+' บาท'}catch(e){bad('สรุปเงิน',e);return 'อ่านยอดเงินไม่ได้ชั่วคราว'}};
  const items=()=>{const it=[],r=RD;
+  /* รอบ 266 (ผู้บงการถาม 22 ธ.ค. 2569 14:48 "รับงานต้องไปกดตรงไหน จะยากกว่าเดิมหรือเปล่า"): งานที่รอตอบและงานที่กำลังทำอยู่บรรทัดแรกเสมอ กด C แล้ว Enter รับงานหรือนำทางได้เลย ห้ามย้ายลงไปใต้รายการอื่น (กฎ ph_top266) */
+  if(O.off&&O.off.o)it.push({t:'มีออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เลือกเพื่อกดรับ',a:'oacc',cx:'mwodok'},{t:'ไม่รับออเดอร์นี้',a:'odec',cx:'mwodno'});
+  if(DV.off&&DV.off.j)it.push({t:'มีงานขับรถรอกดรับ '+dvJob(DV.off.j)+' เลือกเพื่อกดรับ',a:'dacc',cx:'mwdvok'},{t:'ไม่รับงานขับรถนี้',a:'ddec',cx:'mwdvno'});
+  if(DV.acc)it.push({t:DV.acc.ph==='ride'?'นำทางไปส่ง'+dvW(DV.acc.j)+'ที่'+DV.acc.j.dl:'นำทางไปจุดรับ'+dvW(DV.acc.j)+'ที่'+DV.acc.j.pl,a:'dnav',cx:'mwdvnav'});/* รอบ 245 */
+  if(O.acc&&!inStore())it.push({t:'เดินไปรับของที่ร้านสะดวกซื้อ '+ordTxt(O.acc.o),a:'ogo',cx:'mwodgo'});
   if(!busyR())it.push({t:'เรียกวินมอเตอร์ไซค์ ไปส่งที่หมายในย่านนี้ ค่าโดยสารเริ่มต้น '+FARE[0][1]+' บาท',a:'ride'});
-  else{it.push({t:rideTxt(),a:'rst'});if(r.ph==='wait'&&cheb(r.gx,r.gy)<=2)it.push({t:'ขึ้นซ้อนท้ายวิน',a:'rgo'});it.push(r.ph==='ride'?{t:'ขอลงจากรถตรงนี้ ค่าโดยสารคิดเต็ม '+r.fare+' บาท',a:'rstop'}:{t:'ยกเลิกการเรียกวิน ไม่คิดเงิน',a:'rx'})}
-  if(O.off&&O.off.o)it.push({t:'มีออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เลือกเพื่อกดรับ',a:'oacc'});
-  if(DV.off&&DV.off.j)it.push({t:'มีงานขับรถรอกดรับ '+dvJob(DV.off.j)+' เลือกเพื่อกดรับ',a:'dacc'});if(DV.acc)it.push({t:DV.acc.ph==='ride'?'นำทางไปส่ง'+dvW(DV.acc.j)+'ที่'+DV.acc.j.dl:'นำทางไปจุดรับ'+dvW(DV.acc.j)+'ที่'+DV.acc.j.pl,a:'dnav'});/* รอบ 245 */
-  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'หางานอื่นในย่านนี้',a:'jobs'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สุขภาพของร่างกาย',a:'body'},{t:'นาฬิกาและวันที่',a:'clock'},{t:'แผนที่ของที่ที่คุณอยู่',a:'map'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
+  else{it.push({t:rideTxt(),a:'rst'});if(r.ph!=='ride')it.push({t:'ยกเลิกการเรียกวิน ไม่คิดเงิน',a:'rx',cx:'mwrdx'})}/* รอบ 266: ขึ้นรถด้วย Enter ขอลงด้วย Esc 2 ครั้ง (มือถือมีปุ่มตามสถานการณ์) ไม่มีรายการซ้ำในโทรศัพท์ */
+  {const CR9=MW.sys.car;if(CR9&&CR9.phIt)CR9.phIt().forEach(x=>it.push(x))}/* รอบ 266: รถเช่า ต่อสัญญาและเรียกน้ำมันจากโทรศัพท์ */
+  /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55): งาน (G) ร่างกาย (H) นาฬิกา (Shift เท่ากับ) แผนที่ (M) มีปุ่มของตัวเองอยู่แล้ว เอาออกจากโทรศัพท์ ห้ามใส่กลับ (precheck ตรวจ) */
+  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
    {t:vibOn()?'เสียงเรียกเข้า ตอนนี้โหมดสั่น โทรศัพท์สั่นแทนเสียง เลือกเพื่อกลับไปเสียงเรียกเข้าแบบที่ 1':'เสียงเรียกเข้า ตอนนี้แบบที่ '+(ringI()+1)+' จาก '+RINGS+' แบบ เลือกเพื่อเปลี่ยนและฟัง'+(ringI()===RINGS-1?' ถัดไปเป็นโหมดสั่น':''),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
  const reItems=()=>{try{if(mode==='menu'&&mn&&mn.mw==='phone'){const i=mn.i|0,L=items();mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}catch(e){}};
  function open(q){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
@@ -376,14 +382,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    menu('โทรศัพท์มือถือ',items(),{mw:'phone',ent:x=>{if(!x)return;const a=x.a;
      if(a==='ride')return rideMenu();if(a==='rd')return rdMenu();if(a==='dv')return dvMenu();
      if(a==='rst')return tell(rideTxt()||'ไม่มีรถที่เรียกไว้',1);if(a==='money')return tell(moneyTxt(),1);if(a==='how')return tell(HOW,1);
-     if(a==='body'){let t='';try{const L9=LF();t=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){}return tell(t||'สุขภาพปกติ',1)}
      if(a==='stb'){try{const I9=MW.sys.isle;if(I9&&I9.book)return I9.book()}catch(e){}return tell('เปิดสมุดสะสมไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}/* รอบ 242 */
      if(a==='home'){let t='';try{const HM=HMS();t=HM&&HM.leaseTxt?HM.leaseTxt():''}catch(e){}return tell(t||'คุณยังไม่ได้เช่าห้อง',1)}
-     if(a==='clock'){try{MW.sys.act.clock()}catch(e){tell('อ่านเวลาไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}return}
      if(a==='ring'){const ST=STM(),n=(ringM()+1)%(RINGS+1);if(ST&&ST.has()&&ST.set('phR',n)){if(n===RINGS){fxi('mwphvib',1);reItems();tell('เปลี่ยนเป็นโหมดสั่น ออเดอร์เข้าและการแจ้งเตือนของแอป โทรศัพท์จะสั่นแทนเสียง',1)}else{fxi('mwphring',n+1);reItems();tell('เปลี่ยนเสียงเรียกเข้าเป็นแบบที่ '+(n+1),1)}}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
      close();
-     if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rgo')board();else if(a==='rstop')stopHere();else if(a==='rx')cancel('คุณยกเลิกการเรียกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='dacc')dvAcc();else if(a==='dnav')dvNav();
-     else if(a==='jobs'){const J9=JB();if(J9&&J9.jobMenu)J9.jobMenu()}else if(a==='map'){try{A.map()}catch(e){bad('เปิดแผนที่',e)}}}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
+     if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rx')cancel('คุณยกเลิกการเรียกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='odec')decline();else if(a==='ogo')goStore();else if(a==='dacc')dvAcc();else if(a==='ddec')dvDec();else if(a==='dnav')dvNav();else if(typeof x.f==='function')x.f()}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
  /* ---------- ปุ่มตามสถานการณ์บนมือถือ ---------- */
  const ctx=add=>{try{if(!MW.inMw)return;const r=RD;
    if(r.ph==='wait'&&!indoor()&&cheb(r.gx,r.gy)<=2)add('ขึ้นซ้อนท้ายวินมอเตอร์ไซค์ (Enter)',()=>board(),'mwrdgo',1);
@@ -408,7 +411,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r219'&&Number.isFinite(n.id)&&(old19(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r219');if(o){if(o.id<=mx&&NEWS.some(n=>old19(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r219',h:H19,b:NB19.slice()});return 1}catch(e){bad('ข่าวรอบ 219',e)}return 0};
  const newsOk19=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r219');return !!n&&!NEWS.some(x=>x&&x!==n&&old19(x)&&x.id>=n.id)};
- const TT19='โทรศัพท์มือถือ วินมอเตอร์ไซค์ และแอปไรเดอร์ รอบ 219',G19=NB19.slice(0,7).concat([RATE]);
+ const TT19='โทรศัพท์มือถือ วินมอเตอร์ไซค์ และแอปไรเดอร์ รอบ 219',G19=NB19.slice(0,7).map(t=>/^โทรศัพท์ยังใช้ฟังเงินและรายได้/.test(t)?'โทรศัพท์ยังใช้ฟังเงินและรายได้ ห้องเช่า สมุดสะสม ต่อสัญญารถเช่า และเลือกเสียงเรียกเข้าได้ ส่วนร่างกาย เวลา แผนที่ และงาน มีปุ่มของตัวเอง คือ H Shift เท่ากับ M และ G เสียงของโทรศัพท์เป็นเสียงของเครื่องจริง คนรอบตัวได้ยินโทรศัพท์ของคุณดัง':t).concat([RATE]);/* รอบ 266: คู่มือบอกวิธีปัจจุบัน */
  const gOpen19=()=>{try{menu('คู่มือ '+TT19,G19.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide19',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 219',e)}};
  const gPut19=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r219!==gOpen19){G0.r219=gOpen19;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT19);if(!e){G.push([TT19,G19.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G19.length||e[1].some((t,i)=>t!==G19[i])){e[1]=G19.slice();f++}}}catch(e){}return f};
@@ -466,6 +469,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   leave:()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0;O.miss=0;dvClr();P.scr=0},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรศัพท์มือถือ: '+w))}catch(e){is.push('โลกปัจจุบัน โทรศัพท์มือถือ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'phone'},o||{}));
+ /* รอบ 266 กฎเหล็กข้อ 16: เมนูโทรศัพท์ (C) ไม่มีรายการที่มีปุ่มของตัวเองอยู่แล้ว (งาน G ร่างกาย H นาฬิกา Shift เท่ากับ แผนที่ M) และไม่มีรายการซ้ำกัน */
+ R('ph_top266','งานที่รอกดรับและงานที่กำลังทำอยู่ เป็นบรรทัดแรกของเมนูโทรศัพท์ กด C แล้ว Enter ได้เลย',()=>{const L=items(),w=(O.off&&O.off.o)?'oacc':(DV.off&&DV.off.j)?'dacc':DV.acc?'dnav':'';return !w||(!!L[0]&&L[0].a===w)},null,{g:4000});
+ R('ph_one266','เมนูโทรศัพท์มือถือไม่มีรายการซ้ำกับปุ่มที่มีอยู่แล้ว',()=>{const a=items().map(x=>x&&x.a).filter(Boolean);return new Set(a).size===a.length&&!a.some(k=>k==='jobs'||k==='body'||k==='clock'||k==='map')},null,{s:1});
  R('ph_iv','ลูปของเที่ยวรถวินทำงาน',()=>!!P.iv,()=>{try{if(P.iv)clearInterval(P.iv)}catch(e){}P.iv=setInterval(drive,60)});
  R('ph_ride','สถานะการเรียกวินถูกต้อง (ขั้นตอน เส้นทาง ค่าโดยสาร ตำแหน่งรถ) และมีได้เฉพาะในโลกปัจจุบัน',rideSt,()=>{clear()},{g:1500});
  R('ph_walk','นั่งซ้อนท้ายวินอยู่ไม่เดินอัตโนมัติ และไม่ได้ขี่รถของตัวเองซ้อน',()=>{try{const b=BKS();return !(RD.ph==='ride'&&(walk||(b&&b.B&&b.B.on)))}catch(e){return true}},()=>{try{walk=false}catch(e){}const b=BKS();if(b&&b.B&&b.B.on)clear()},{g:1500});

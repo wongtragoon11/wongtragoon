@@ -175,13 +175,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'เก็บร้านแล้ว '+M.hrTxt(s)+' '+M.nowTxt(p)+' ปิดเมนู',1);return false}
    const now=Date.now();if(now<IL.cpl){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
    const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.MWI[id].mx:c.mx,KM=Math.min(M.KMAX||60,st.BN||M.KMAX||60);
-   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด I เลือกในกระเป๋า',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KM+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
    if(!st.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    IL.cpb++;let t0=0,t=0;try{const A9=AUS(),g=M.ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=+M.CKD[g]||0}t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}
    IL.cpl=now+Math.min(3900,Math.round((t0+t)*1000)+150);
-   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
+   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด I เลือกในกระเป๋าเพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
  const cpM=w=>{try{const k=w?w.sk:-1,s=CPS[k],M=MKS();if(!s)return;if(!M||!M.ITM||typeof M.tNow!=='function')return tell(s.n+'ยังขายไม่ได้ตอนนี้ ลองใหม่อีกครั้ง',1);
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;return tell(s.n+'ยังไม่เปิด '+M.hrTxt(s)+' '+M.nowTxt(p)+' '+M.waitTxt(s.o,p)+' '+cpOpenTxt(p),1)}
    IL.cs=k;const it=s.it.map(id=>{const c=M.ITM[id],e=cpEff(c);return{t:M.lineOf(c)+(e?' '+e:''),id}}).concat([{t:'ฟังรายการและราคาทั้งแผง',a:'pl'},{t:'ฟังเวลาเปิดของทุกแผงในตลาดเจ้าพรหม',a:'hr'},{t:'ฟังวิธีซื้อ '+M.HOW33,a:'i'},{t:'ปิดเมนู',a:'x'}]);
@@ -189,7 +189,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cpTick=()=>{try{if(mode==='menu'&&!!mn&&mn.mw==='iycs'&&!cpAt(IL.cs,5)){IL.cpx++;shutCs();tell('คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}}catch(e){bad('ปิดเมนูแผงในตลาดเจ้าพรหม',e)}};
  /* ข่าว F5 และคู่มือ U รอบ 243 */
  const H243='รอบ 243: แผงขายของกินในตลาดเจ้าพรหมเปิดแล้ว 7 แผง';
- const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด V เพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',
+ const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด I เลือกในกระเป๋าเพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',
   'ตลาดเจ้าพรหมเป็นตลาดเช้า แต่ละแผงเปิดปิดไม่พร้อมกัน '+cpHours(),
   'แผงหมูปิ้งเจ้าดังและแผงชาอยู่มุมตลาดด้านท่าเรือข้ามฟาก ริมถนนนเรศวร',
   'ราคาเท่ากับของชนิดเดียวกันที่ตลาดนัดรื่นรมย์ คนขายทำของให้ก่อนแล้วจึงรับเงิน','ประกาศโดย รักษ์ขนม'];

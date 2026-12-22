@@ -29,8 +29,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
  kput('x','slot give auto brk hpchk insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtCat pvp shipSit');
  /* รอบ 209 (ผู้บงการสั่ง 6 ธ.ค. 2569 "ปุ่มของโลกเซียน กดในโลกมนุษย์แล้วไม่มีเสียง เพราะปุ่มพวกนั้นจะเอาไว้ใส่อะไรต่างๆ ในโลกมนุษย์"):
-    ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (V กินและดื่ม G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
- kput('mwx','eatMenu quest skills');
+    ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
+ kput('mwx','quest skills');kput('x','eatMenu');/* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 กดกินได้อยู่แล้วยังทำเมนูกินขึ้นมาอีก): กินและดื่มจากกระเป๋า (I) ทางเดียว เมนูปุ่ม V ของโลกปัจจุบันเอาออก */
  /* รอบ 210 ส่วนที่ 1 (ใบออกแบบ J210-1 ข้อ 7): ปุ่ม T ในโลกปัจจุบัน = ฟังรถและทางข้าม (คำสั่ง party ของโลกผู้ฝึกตน ทีมของผู้ฝึกตน ใช้ต่อในโลกผู้ฝึกตนเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
  kput('mwx','party');
  /* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ปุ่ม Tab และ Shift Tab ในโลกปัจจุบัน = เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น (ในโลกผู้ฝึกตนเป็นการเลือกเป้าอสูรเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
@@ -57,29 +57,27 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- คำสั่งของร่างคนธรรมดา ---------- */
  const RJ=()=>window.__RJ200;
  const ST=()=>MW.sys.state&&MW.sys.state.ST;
- /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด (ของกินยังใช้ปุ่ม V ตามเดิม) */
+ /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด */
  const bagIt=()=>{const T=ST(),E=MW.sys.econ,GD=MW.sys.goods,it=[];if(!T||!T.has())return it;const c=E&&E.cashTxt();if(c)it.push({t:c,a:'cash'});
   T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น')+(GD&&GD.bagTxt?GD.bagTxt(k):''),k,n:d?d.n:k})});return it};/* รอบ 224: n ชื่อของ ให้ค้นของจับเฉพาะชื่อ */
  /* รอบ 225 (ผู้บงการสั่ง 13 ธ.ค. 2569 "ทำกระเป๋าทุกโลกก่อน" ต่อจากคำสั่ง 02:21 กระเป๋าแบบเกมต้นแบบ จัดหมวด ใช้เมนูเดียวกันทุกโลก ไม่ใช้ปุ่มเต็มไปหมด):
     โลกปัจจุบันและดาวเหรินเจียนส่งข้อมูลให้กระเป๋ากลาง (window.__BAGU ในไฟล์เกมหลัก ตัวเดียวกับโลกผู้ฝึกตน) ตามรูปแบบเดียวกัน P = w t empty cats money() all() acts(x)
     หน้าแรก เงิน ของที่ใช้บ่อย ของทั้งหมด หมวดที่มีของ ค้นหา / หน้าหมวด ของในหมวด / Enter ที่ของ เมนูของชิ้นนั้น ของที่ทำได้อย่างเดียวทำเลย / Esc ย้อนทีละหน้า
-    ค้นของในกระเป๋าของรอบ 224 ย้ายไปอยู่ในกระเป๋ากลาง ใช้ได้ทุกโลก (กฎเดิม ของตั้งแต่ 5 อย่าง จับเฉพาะชื่อของ) / ของกินและเครื่องดื่มกินจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม
+    ค้นของในกระเป๋าของรอบ 224 ย้ายไปอยู่ในกระเป๋ากลาง ใช้ได้ทุกโลก (กฎเดิม ของตั้งแต่ 5 อย่าง จับเฉพาะชื่อของ) / ของกินและเครื่องดื่มกินจากกระเป๋า (รอบ 266 เป็นทางเดียว ปุ่ม V เอาออก)
     กระเป๋าสำรองแบบรายการเดียว (bagMw0 bagRj0 อ่านอย่างเดียว) ใช้เฉพาะตอนกระเป๋ากลางพัง และตัวตรวจ b_bag225 ฟ้อง */
  const LIF=()=>MW.sys.life,GDS=()=>MW.sys.goods;
  const GVB={wipe:'เช็ดหน้า',mist:'ฉีดหน้า',cat:'ให้แมวกิน ต้องอยู่ที่แมวจรในสวน',news:'อ่าน',mag:'อ่าน'};
  const gUse=k=>{const G=GDS(),c=G&&G.CAT&&G.CAT[k];return c&&c.use?c:null};
  const mwCat=k=>{const L9=LIF(),F=L9&&L9.FOOD&&L9.FOOD[k];if(F)return F.d?'drink':'food';if(k==='noodle')return 'food';if(gUse(k))return 'use';if(k==='phone'||k==='wallet')return 'carry';return 'etc'};
- const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
+ const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();{const L9=LIF();if(L9&&L9.foodLine){const f9=L9.foodLine(k,q);if(f9)return f9}}/* รอบ 266: ของกินบอกผลของการกินในบรรทัดเดียว กด Enter กินเลย */let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
  const PVM={w:'mw',t:'กระเป๋าของ'+TX.body('mw'),empty:TX.emptyBag,
   cats:[['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
   money:()=>{const E=MW.sys.econ,c=E&&E.cashTxt();return c?{t:c}:null},
-  all:()=>{const T=ST();if(!T||!T.has())return [];return T.bagList().map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
+  all:()=>{const T=ST();if(!T||!T.has())return [];const L=T.bagList(),L9=LIF();try{if(L9&&L9.edible)L9.edible().forEach(a=>{if(!L.some(b=>b[0]===a[0]))L.push(a)})}catch(e){}/* รอบ 266: ขวดที่เปิดแล้วยังดื่มไม่หมดอยู่ในกระเป๋าด้วย แม้ขวดใหม่หมด (เดิมเห็นเฉพาะเมนูปุ่ม V) */return L.map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
   acts:x=>{const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
-   if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}},
-    {t:'ฟังรายละเอียด',stay:1,f:()=>{let t=x.t;try{const e=L9.eatItems().find(y=>y.k===k);if(e)t=e.t}catch(er){}say(t,1)}}]}
-   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}
-   if(k==='phone')return [{t:'เปิดโทรศัพท์',f:()=>{const P9=MW.sys.phone;if(P9&&P9.open)P9.open()}},{t:'ดูเวลา',stay:1,f:()=>{try{MW.sys.act.clock()}catch(e){say(x.t,1)}}}];
-   if(k==='wallet')return [{t:'ดูเงินในกระเป๋าสตางค์',f:()=>say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1)}];
+   if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}}]}
+   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}{const X9=MW.IU&&MW.IU[k];if(X9&&typeof X9.acts==='function'){const A9=X9.acts(x);if(Array.isArray(A9)&&A9.length)return A9}}/* รอบ 266: ของที่ระบบอื่นดูแลเอง (เช่น ร่ม) ลงทะเบียนที่ MW.IU[รหัสของ]={acts} */
+   if(k==='phone')return [{t:'ฟังรายละเอียด',f:()=>say(x.t+' กด C เพื่อใช้',1)}];/* รอบ 266: เปิดโทรศัพท์มีปุ่ม C อยู่แล้ว เวลามีปุ่ม Shift เท่ากับ เงินมีหน้าเงินของกระเป๋า ไม่ทำซ้ำในนี้ */
    return [{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]}};
  const rjB=()=>{const R0=RJ();try{return R0&&typeof R0.bagL==='function'?R0.bagL():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e);return null}};
  const PVR={w:'rj',t:'กระเป๋าของ'+TX.body('rj'),empty:TX.emptyBag,
@@ -120,7 +118,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'โลกปัจจุบันกินและดื่มจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม ของใช้ เช่น ผ้าเย็น หนังสือพิมพ์ ใช้จากกระเป๋าได้เหมือนเดิม',
   'ปุ่มลัดเดิมยังใช้ได้ Tab และ Shift Tab ไปหมวดถัดไปหรือก่อนหน้า กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้',
   'ประกาศโดย รักษ์ขนม'];
- const GD225=NB225.slice(0,NB225.length-1).map(t=>/^กระเป๋าแบบเดียวกันทุกโลก/.test(t)?t.replace('ใช้แค่ลูกศรขึ้นลง Enter และ Esc ไม่ต้องจำปุ่มอื่น','ใช้ลูกศรขึ้นลง Enter Esc และ Tab'):/^หน้าแรกของกระเป๋า/.test(t)?NB250[1]:/^กด Esc ย้อน/.test(t)?NB250[0]+' '+NB250[2]:/^ปุ่มลัดเดิม/.test(t)?'ปุ่มลัด: กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้':t);/* รอบ 250: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 เดิมเก็บไว้ตามจริง */
+ const GD225=NB225.slice(0,NB225.length-1).map(t=>/^กระเป๋าแบบเดียวกันทุกโลก/.test(t)?t.replace('ใช้แค่ลูกศรขึ้นลง Enter และ Esc ไม่ต้องจำปุ่มอื่น','ใช้ลูกศรขึ้นลง Enter Esc และ Tab'):/^หน้าแรกของกระเป๋า/.test(t)?NB250[1]:/^กด Esc ย้อน/.test(t)?NB250[0]+' '+NB250[2]:/^โลกปัจจุบันกินและดื่ม/.test(t)?'โลกปัจจุบันกินและดื่มจากกระเป๋าทางเดียว แต่ละบรรทัดบอกผลของการกิน กด Enter กินหรือดื่มเลย ของใช้ เช่น ผ้าเย็น หนังสือพิมพ์ ก็ใช้จากกระเป๋า':/^ปุ่มลัดเดิม/.test(t)?'ปุ่มลัด: กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้':t);/* รอบ 250: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 เดิมเก็บไว้ตามจริง */
  const old225=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<225};
  const nPut225=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r224'))return 0;/* วางหลังข่าวรอบ 224 ลงแล้วเท่านั้น (ระบบรถวางข่าวรอบ 224 ในลูปเกม) ลำดับจึงแน่นอน */const o=NEWS.find(n=>n&&n.gd==='r225'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old225(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-13',c:[C_SYS],gd:'r225',h:H225,b:NB225.slice()});return 1}catch(e){MW.er('body','ข่าวรอบ 225',e)}return 0};
@@ -132,12 +130,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=' '+(b||'สุขภาพปกติ')}return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
   return (w==='mw'?'คุณ':'เจ้า')+'อยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep+' '+TX.acct};
- const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด V กินและดื่ม กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
+ const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด I เปิดกระเป๋า กินและดื่มของในนั้นได้ กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
   :'บนดาวเหรินเจียน กดขีดกลาง เปิดสมุดอาชีพ กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด U อ่านคู่มือ กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง';
  const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>say(naviTxt(w),1)};
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ */
  /* รอบ 209: คำสั่งของชีวิตในเมือง (ชนิด mwx) ในโลกปัจจุบัน */
- const MWR={eatMenu:()=>{const L9=MW.sys.life;if(L9)L9.eatMenu()},quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
+ const MWR={quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
   party:()=>{const T9=MW.sys.traffic;if(T9)T9.listen()},
   equip:()=>{const P9=MW.sys.phone;if(P9&&P9.open)P9.open()},/* รอบ 219: C โทรศัพท์มือถือ */
   tgtN:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(1)},tgtP:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(-1)},   med:()=>{const L9=MW.sys.life;if(L9&&L9.floorSit)L9.floorSit()},fly:()=>{const L9=MW.sys.life;if(L9&&L9.emoMenu)L9.emoMenu()}};/* รอบ 260: Z นั่งพื้น X ท่าทางและเสียง *//* รอบ 210: T ฟังรถและทางข้าม */
@@ -156,21 +154,56 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CTXOK={walk:1,door:1,npc:1,pend:1};
  const mwCtx=o=>{const L9=MW.sys.life,J9=MW.sys.job,add=(t,f,k,cue)=>o.push([t,f,k,!!cue]);const j=J9?J9.J:null;
   /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:46 "คอนโดผมมันเด้งตลอดเวลา ปุ่มมันเด้ง ... เข้าไปคือไม่เกี่ยวกับโลกภายนอก"): ในคอนโดมีเฉพาะปุ่มของข้างใน (เมนูในคอนโด ลุก กิน) ไม่มีปุ่มของโลกข้างนอก ปุ่มไม่ขึ้นเสียงซ้ำ */
-  {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;add('เมนูใน'+HM.CN,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':'ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);return}}
+  {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;const t9=HM.entTxt?HM.entTxt():'';if(t9)add(t9,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':'ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');return}}
   {const P9=MW.sys.phone;if(P9&&P9.ctx)P9.ctx(add)}/* รอบ 219: ปุ่มตามสถานการณ์ของโทรศัพท์ (ขึ้นซ้อนท้ายวิน รับออเดอร์ ไปรับของที่ร้าน) */
   {const CR9=MW.sys.car;if(CR9&&CR9.ctx)CR9.ctx(add)}/* รอบ 223: ปุ่มของรถยนต์เช่า */{const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
-  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (สั่งเครื่องดื่ม รับออเดอร์ ชง เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
+  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (รับออเดอร์ เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
   if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('ล็อกเป้าหมาย '+j.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')},'mwdel',1)}
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
   if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
-  if(j&&j.k)add('ดูงานที่ทำอยู่',()=>J9.jobMenu(),'mwjob');
-  if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
-  if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);
+    if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
   /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
   const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};
- const hwCtx=L=>{try{const w=hw();if(!Array.isArray(L))return null;if(!w){const CR9=MW.sys.car;return CR9&&CR9.owCtx?CR9.owCtx(L):null}/* รอบ 230: โลกผู้ฝึกตน ปุ่มของรถต่อท้าย นั่งในรถเหลือเฉพาะปุ่มรถ */const o=L.filter(a=>a&&CTXOK[a[2]]).map(a=>a[2]==='npc'?[String(a[0]).replace(/^คุยกับ /,'ตรงนี้ ').replace(/\s*\(กด Enter[^)]*\)/,''),a[1],a[2],a[3]]:a);if(w==='mw')mwCtx(o);else{const CR9=MW.sys.car;if(CR9&&CR9.owCtx){const o2=CR9.owCtx(o);if(Array.isArray(o2)){o.length=0;o2.forEach(a=>o.push(a))}}}/* รอบ 230: ดาวเหรินเจียน ปุ่มของรถ */BS.ctx=(BS.ctx||0)+1;return o}catch(e){BS.err++;MW.er('body','ปุ่มตามสถานการณ์',e);return null}};
- /* รอบ 209: ป้ายของปุ่ม V G S ในเมนูโทรศัพท์และแผงปุ่มสัมผัส เปลี่ยนตามโลก (อยู่ในโลกปัจจุบันเป็นชื่อคำสั่งของชีวิตในเมือง ออกแล้วคืนป้ายเดิมของโลกผู้ฝึกตน) */
- const MWL={KeyV:['กินและดื่ม (V)','กินและดื่ม'],KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต'],KeyT:['ฟังรถและทางข้าม (T)',''],KeyC:['โทรศัพท์มือถือ (C)','โทรศัพท์'],KeyZ:['นั่งลงหรือลุกขึ้น (Z)','นั่งหรือลุก'],KeyX:['ท่าทางและเสียง (X)','ท่าทาง']};/* รอบ 260 *//* รอบ 219: ปุ่ม C *//* รอบ 210: ปุ่ม T บนแผงปุ่มสัมผัสเป็นของระบบจราจร (มีเฉพาะในโลกปัจจุบัน) ป้ายว่าง = ไม่แตะแผงปุ่ม */
+ /* ---------- รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 การกระทำหนึ่งอย่างทำได้จากปุ่มเดียวก็จบ กฎเหล็กข้อ 16): หน้าจอโทรศัพท์ของโลกมนุษย์ ----------
+    1 หมวดมีเฉพาะปุ่มที่โลกนั้นใช้ได้ (ชนิดคำสั่งใน KC) ปุ่มของโลกผู้ฝึกตนที่กดแล้วเงียบไม่ขึ้น / 2 ปุ่มหน้าหลัก (เดิน 4 ปุ่มด่วน ข้อความย้อนหลัง) ไม่ขึ้นซ้ำในหมวด
+    3 สิ่งที่ปุ่มโต้ตอบ (Enter) จะทำตอนนี้ขึ้นเป็นป้ายของปุ่มโต้ตอบ ไม่ขึ้นเป็นปุ่มตามสถานการณ์อีกปุ่ม (ENT) / 4 คำสั่งที่มีปุ่มตามสถานการณ์อยู่แล้วไม่ขึ้นในหมวด (MCX)
+    5 ขับรถอยู่ ปุ่มเดิน 6 ปุ่มเป็นปุ่มขับรถ (ระบบรถบอกป้ายและสิ่งที่ทำทาง drvPad) ไม่มีปุ่มเร่ง เบรก เลี้ยว ซ้ำอีกชุด
+    ปุ่มใหม่ใน MAIN ที่ยังไม่ได้จัดหมวดไปอยู่หมวดกิจกรรมเอง ไม่หาย */
+ const MG={mw:[['me','ตัวคุณและงาน',['KeyC','KeyG','KeyH','KeyS','KeyZ','KeyX','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','Tab','S+Tab','KeyR','S+Equal','KeyW','S+KeyS']],
+   ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]],
+  rj:[['me','ตัวเจ้าและงาน',['Minus','KeyH','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','KeyR','S+Equal','KeyW','S+KeyS']],
+   ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]]};
+ const MLB={mw:{KeyH:'ฟังร่างกาย ความอิ่ม น้ำ ความสดชื่น',KeyL:'ข้อมูลของคุณ',Tab:'เลือกสิ่งรอบตัวถัดไป','S+Tab':'เลือกสิ่งรอบตัวก่อนหน้า',KeyR:'ตอนนี้อยู่ที่ไหน','S+KeyN':'เดินไปที่เป้าหมายที่เลือกไว้',KeyN:'ฟังทิศและระยะถึงเป้าหมาย',KeyW:'หันหน้าไปทางทิศเหนือ',KeyZ:'นั่งลงกับพื้น',Enter:'โต้ตอบ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'},
+  rj:{KeyH:'ฟังร่างกาย',KeyL:'ข้อมูลของเจ้า',KeyR:'ตอนนี้อยู่ที่ไหน',Minus:'สมุดอาชีพและกิจการ',KeyW:'หันหน้าไปทางทิศเหนือ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'}};
+ const IRR={climbUp:1,climbDn:1,trackNear:1,dmgMode:1,npcrank:1};/* คำสั่งที่กดได้แต่ไม่มีความหมายในโลกมนุษย์ (ปีนเขา ตามอสูร ความเสียหาย อันดับ) ไม่ขึ้นบนหน้าจอโทรศัพท์ */
+ const HOME9=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','Enter','KeyA','KeyM','KeyI','Quote'];/* อยู่หน้าหลักแล้ว (Quote = ปุ่มข้อความย้อนหลัง) */
+ const MCX={mw:['KeyT','Backspace'],rj:[]};/* มีปุ่มตามสถานการณ์ขึ้นเองตอนใช้ได้: ฟังรถก่อนข้ามถนน / เรียกรถมาข้างตัว */
+ const cmdOf=c=>{try{return KEYS[keyName({code:c.replace('S+',''),shiftKey:c.startsWith('S+')})]||''}catch(e){return ''}};
+ const useOk=(c,w)=>{const a=cmdOf(c),k=KC[a];if(!a||IRR[a])return false;if(a==='rj200')return w==='rj';return k==='ok'||k==='bag'||k==='body'||k==='who'||k==='navi'||(k==='mwx'&&w==='mw'&&!!MWR[a])};
+ const MP={sig:'',G:null,cx:{},ent:null,entK:'',cueT:0,sit:0};
+ const mobW=()=>{const w=hw();if(!w){const CR9=MW.sys.car,p=!MW.inMw&&CR9&&CR9.drvPad?CR9.drvPad():null;if(!p)return null;const lab={},act={};Object.keys(p).forEach(c=>{lab[c]=p[c][0];if(p[c][1])act[c]=p[c][1]});return {G:null,lab,act}}/* ขับรถเช่าอยู่ในโลกผู้ฝึกตน: ปุ่มเดินเป็นปุ่มขับรถเหมือนกัน */const sit=w==='mw'&&MW.sys.life&&MW.sys.life.L&&MW.sys.life.L.sit?1:0,st9=(()=>{const g=MOBG.find(x=>x&&x[0]==='set');return g&&Array.isArray(g[2])?g[2]:[]})(),sg=w+sit+'|'+MAIN.length+'|'+st9.length;
+  if(!MP.G||MP.sig!==sg){MP.sig=sg;const put9={};HOME9.concat(MCX[w]).forEach(c=>{put9[c]=1});if(sit)put9.KeyZ=1;/* นั่งอยู่ มีปุ่ม ลุก ขึ้นเอง */
+   const G=MG[w].map(g=>[g[0],g[1],(g[2]||st9).filter(c=>{if(put9[c]||!useOk(c,w)||!MAIN.some(m=>m&&m[1]===c))return false;put9[c]=1;return true})]);
+   const et=G.find(g=>g[0]==='etc');MAIN.forEach(m=>{if(m&&!put9[m[1]]&&useOk(m[1],w)){put9[m[1]]=1;et[2].push(m[1])}});MP.G=G.filter(g=>g[2].length)}
+  const lab=Object.assign({},MLB[w]),act={};
+  if(MP.ent){lab.Enter='โต้ตอบ: '+MP.ent[0];act.Enter=()=>{try{mobCtxList()}catch(e){}/* คิดใหม่ตอนกด ป้ายเก่าไม่ทำของที่ผ่านไปแล้ว */const q=MP.ent;if(q)q[1]();else mobDo('Enter')}}
+  if(w==='mw'){for(const n of ['car','bike']){const V9=MW.sys[n],p=V9&&V9.drvPad?V9.drvPad():null;if(p){Object.keys(p).forEach(c=>{lab[c]=p[c][0];if(p[c][1])act[c]=p[c][1]});break}}}
+  return {G:MP.G,lab,act}};
+ const cxOn=k=>MP.cx[k]===1;
+ /* ของที่ปุ่มโต้ตอบทำได้ตอนนี้ เลือกอันเดียวขึ้นป้าย: รถหรือวินที่ยืนข้าง (ตัวรับปุ่มถามรถก่อน เว้นยืนทับจุดที่กดได้) แล้วงานที่ทำอยู่ แล้วประตูและคน */
+ const ENTV={mwrdgo:1,mwrc13:1,mwrc22:1,mwbk9:1},ENTJ={mwscan:1,mwcrord:1,mwcondo:1},ENTB={pend:1,door:1,npc:1};
+ const entPick=o=>{let i=-1;const on=()=>{try{return W.some(q=>q&&q.mw&&!q.crv&&q.x===S.x&&q.y===S.y)}catch(e){return false}},f=T=>o.findIndex(a=>a&&T[a[2]]);
+  i=f(ENTJ);if(i<0&&!(f(ENTB)>=0&&on()))i=f(ENTV);if(i<0)i=f(ENTB);if(i<0)i=f(ENTV);const e=i>=0?o[i]:null;if(e)o.splice(i,1);for(let k=o.length-1;k>=0;k--)if(o[k]&&ENTB[o[k][2]])o.splice(k,1);
+  MP.ent=e?[String(e[0]).replace(/^ตรงนี้ /,'').replace(/\s*\((?:Enter|กด Enter[^)]*)\)\s*$/,''),e[1]]:null;const kk=e?e[2]:'';if(e&&e[3]&&!MP.entK&&Date.now()-MP.cueT>1500){MP.cueT=Date.now();try{sfx('toggle')}catch(x){}}MP.entK=kk;return o};
+ /* ตัวตรวจของกฎเหล็กข้อ 16 (กฎ b_one266): ผังปุ่มโทรศัพท์ของโลกที่ยืนอยู่ ไม่มีปุ่มซ้ำ ไม่มีปุ่มที่กดแล้วไม่ทำอะไร คำสั่งที่ใช้ได้กดได้ครบทุกคำสั่ง และเมนูกินแยกจากกระเป๋าไม่กลับมา */
+ const oneBad=()=>{const o=[];try{const w=hw();if(MWR.eatMenu||KC.eatMenu!=='x')o.push('เมนูกินแยกจากกระเป๋ากลับมา');if(!w)return o;const q=mobW();if(!q){o.push('ไม่มีผังปุ่มของโลกนี้');return o}const sn={};HOME9.forEach(c=>{sn[c]=1});
+   q.G.forEach(g=>g[2].forEach(c=>{if(sn[c])o.push('ปุ่มซ้ำ '+c);sn[c]=1;if(!useOk(c,w))o.push('ปุ่มที่กดแล้วไม่ทำอะไร '+c)}));const sit=!!(MW.sys.life&&MW.sys.life.L&&MW.sys.life.L.sit);
+   MAIN.forEach(m=>{if(m&&useOk(m[1],w)&&!sn[m[1]]&&MCX[w].indexOf(m[1])<0&&!(m[1]==='KeyZ'&&sit))o.push('คำสั่งที่ไม่มีปุ่ม '+m[1])});
+   Object.keys(q.lab).forEach(c=>{if(typeof q.lab[c]!=='string'||!q.lab[c].trim()||BAD.test(q.lab[c]))o.push('ป้ายปุ่มเสีย '+c)})}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
+ const hwCtx=L=>{try{const o=hwCtx0(L);if(!hw()){MP.ent=null;MP.entK='';MP.cx={};return o}if(!Array.isArray(o))return o;entPick(o);MP.cx={};o.forEach(a=>{if(a)MP.cx[a[2]]=1});return o}catch(e){BS.err++;MW.er('body','ปุ่มโต้ตอบบนโทรศัพท์',e);return null}};
+ const hwCtx0=L=>{try{const w=hw();if(!Array.isArray(L))return null;if(!w){const CR9=MW.sys.car;return CR9&&CR9.owCtx?CR9.owCtx(L):null}/* รอบ 230: โลกผู้ฝึกตน ปุ่มของรถต่อท้าย นั่งในรถเหลือเฉพาะปุ่มรถ */const o=L.filter(a=>a&&CTXOK[a[2]]).map(a=>a[2]==='npc'?[String(a[0]).replace(/^คุยกับ /,'ตรงนี้ ').replace(/\s*\(กด Enter[^)]*\)/,''),a[1],a[2],a[3]]:a);if(w==='mw')mwCtx(o);else{const CR9=MW.sys.car;if(CR9&&CR9.owCtx){const o2=CR9.owCtx(o);if(Array.isArray(o2)){o.length=0;o2.forEach(a=>o.push(a))}}}/* รอบ 230: ดาวเหรินเจียน ปุ่มของรถ */BS.ctx=(BS.ctx||0)+1;return o}catch(e){BS.err++;MW.er('body','ปุ่มตามสถานการณ์',e);return null}};
+ /* รอบ 209: ป้ายของปุ่ม G S ในเมนูโทรศัพท์และแผงปุ่มสัมผัส เปลี่ยนตามโลก (อยู่ในโลกปัจจุบันเป็นชื่อคำสั่งของชีวิตในเมือง ออกแล้วคืนป้ายเดิมของโลกผู้ฝึกตน) */
+ const MWL={KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต'],KeyT:['ฟังรถและทางข้าม (T)',''],KeyC:['โทรศัพท์มือถือ (C)','โทรศัพท์'],KeyZ:['นั่งลงหรือลุกขึ้น (Z)','นั่งหรือลุก'],KeyX:['ท่าทางและเสียง (X)','ท่าทาง']};/* รอบ 260 *//* รอบ 219: ปุ่ม C *//* รอบ 210: ปุ่ม T บนแผงปุ่มสัมผัสเป็นของระบบจราจร (มีเฉพาะในโลกปัจจุบัน) ป้ายว่าง = ไม่แตะแผงปุ่ม */
  const RL={on:0,n:0,main:new Map(),pad:{}};
  const relabel=on=>{let f=0;try{Object.keys(MWL).forEach(c=>{MAIN.forEach(m=>{if(!m||m[1]!==c)return;if(on&&!RL.main.has(m))RL.main.set(m,m[0]);if(!RL.main.has(m))return;const want=on?MWL[c][0]:RL.main.get(m);if(m[0]!==want){m[0]=want;f++}});
     const P=$('pad'),b=MWL[c][1]&&P&&P.querySelector('[data-code="'+c+'"]');if(b){if(on&&!RL.pad[c])RL.pad[c]=[b.textContent,b.getAttribute('aria-label')];if(RL.pad[c]){const t=on?MWL[c][1]:RL.pad[c][0],al=on?'ปุ่ม '+MWL[c][1]:RL.pad[c][1];if(b.textContent!==t){b.textContent=t;f++}if(b.getAttribute('aria-label')!==al){b.setAttribute('aria-label',al);f++}}}});
@@ -194,15 +227,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const srcOk=()=>{const o=[];try{const h=typeof HOOK.handle0==='function'?HOOK.handle0.toString():'';/* handle ถูกห่อด้วยตัวถามรหัสของรอบ 193 อ่านตัวต้นฉบับที่เก็บไว้ */if((h.match(/__MW\.hwKey/g)||[]).length<8)o.push('ตัวรับปุ่ม');if(!spdMul.toString().includes('__MW'))o.push('ความเร็วเดิน');
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};
- MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
- MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagMw0,bagRj0,bagOpen,PVM,PVR,mwCat,mwLine,rjB,H225,TT225,NB225,GD225,nPut225,newsOk225,gOpen225,gPut225,/* รอบ 225 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
-  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;gPut225();gPut250()},start:()=>{gPut225();gPut250();setTimeout(()=>{gPut225();gPut250()},4000)},
+ MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.mobW=mobW;MW.cxOn=cxOn;MW.IU=MW.IU||{};MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
+ MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagMw0,bagRj0,bagOpen,PVM,PVR,mwCat,mwLine,rjB,H225,TT225,NB225,GD225,nPut225,newsOk225,gOpen225,gPut225,/* รอบ 225 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,MG,MLB,IRR,HOME9,MCX,MP,mobW,cxOn,cmdOf,useOk,entPick,oneBad,/* รอบ 266 */
+  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.mobW=mobW;MW.cxOn=cxOn;MW.IU=MW.IU||{};gPut225();gPut250()},start:()=>{gPut225();gPut250();setTimeout(()=>{gPut225();gPut250()},4000)},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))is.push('ร่างคนธรรมดา: ข้อความเสีย '+String(t).slice(0,40))});unk().forEach(a=>is.push('ร่างคนธรรมดา: คำสั่ง '+a+' ยังไม่ได้จัดชนิดในโลกมนุษย์'));
    srcOk().forEach(w=>is.push('ร่างคนธรรมดา: ฟังก์ชันต้นฉบับไม่ได้ถามโลกมนุษย์ '+w));Object.keys(KC).forEach(a=>{if((KC[a]==='x'||KC[a]==='mwx')&&!LB[a])is.push('ร่างคนธรรมดา: คำสั่งที่ปิด '+a+' ไม่มีชื่อ')})}
    catch(e){is.push('ร่างคนธรรมดา: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'body'},o||{}));
  R('b_api','ช่องถามโลกมนุษย์ (MW.hw MW.hwKey MW.hwCtx) ชี้มาที่ระบบร่างคนธรรมดา',()=>MW.hw===hw&&MW.hwKey===hwKey&&MW.hwAt===at&&MW.hwCtx===hwCtx,()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx});
- R('b_lab','ป้ายปุ่ม V G S ในเมนูโทรศัพท์ตรงกับโลกที่อยู่ (โลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง โลกอื่นเป็นป้ายเดิม)',labOk,()=>{relabel(hw()==='mw')},{g:1500});
+ R('b_one266','หนึ่งการกระทำมีปุ่มเดียว: ผังปุ่มโทรศัพท์ของโลกมนุษย์ไม่มีปุ่มซ้ำ ไม่มีปุ่มที่กดแล้วเงียบ และกินได้จากกระเป๋าทางเดียว (กฎเหล็กข้อ 16)',()=>oneBad().length===0,()=>{MP.G=null;MP.sig=''},{g:3000});
+ R('b_lab','ป้ายปุ่ม G S ในเมนูโทรศัพท์ตรงกับโลกที่อยู่ (โลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง โลกอื่นเป็นป้ายเดิม)',labOk,()=>{relabel(hw()==='mw')},{g:1500});
  R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job&&!!MW.sys.traffic&&!!MW.sys.phone,null,{s:1,g:3000});
  R('b_ctx','เมนูโทรศัพท์ถามระบบร่างคนธรรมดาก่อนแสดงปุ่มตามสถานการณ์ (ฟังก์ชันต้นฉบับ mobCtxList)',()=>{try{return typeof mobCtxList==='function'&&mobCtxList.toString().includes('__MW.hwCtx')}catch(e){return false}},null,{s:1});
  R('b_kc','ทุกคำสั่งในตารางปุ่มมีชนิดสำหรับโลกมนุษย์ (คำสั่งใหม่ต้องจัดชนิดก่อนลงเว็บ)',()=>unk().length===0,null,{g:8000});

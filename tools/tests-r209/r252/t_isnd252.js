@@ -20,7 +20,7 @@ const { boot, key, hear, playMode, tx, rules, chk, badSay, sleep, spy, sl, pick,
   // ข กินและดื่มจากกระเป๋าด้วยปุ่มจริง
   const ready = await A.ev("(()=>{const U=window.__AUDIO;return ['r_lnisnkd_1','r_lnichchp_1','r_lnipetd_1','r_lnifrd_1','r_lnichfrt_1'].every(f=>!!U.KN.buf[f])})()");
   T('ข1 ไฟล์ของชนิดที่อยู่ในกระเป๋าถอดรหัสไว้ก่อนแล้ว (ไม่เงียบตอนกดครั้งแรก)', ready, {});
-  const eatOne = async re => { await sl(A); await playMode(A); await hr(() => key(A, 'v', 450)); const y = await hr(() => pick(A, re), 300); await sleep(7000); return { y, s: await A.ev('window.__SL.slice()') } };
+  const eatOne = async re => { await sl(A); await playMode(A); await hr(() => key(A, 'i', 450)); const y = await hr(() => pick(A, re), 300); await sleep(7000); return { y, s: await A.ev('window.__SL.slice()') } };
   let r = await eatOne(/^มันฝรั่งทอดกรอบ/);
   const iD = r.s.indexOf('r_lnisnkd_1'), iC = r.s.findIndex(n => /^r_lnichchp_/.test(n)), iO = r.s.indexOf('g:mwchips');
   T('ข2 กินมันฝรั่ง ได้ยินเสียงหยิบซองขนมก่อน แล้วเสียงล้วงซอง และเสียงเคี้ยวขนมกรุบกรอบ (ไม่ใช่เสียงเคี้ยวกลางเดิม)', iD >= 0 && iO > iD && iC > iO && !r.s.some(n => /^r_eat_[3-6]$/.test(n)), { s: r.s.slice(0, 14), y: r.y });

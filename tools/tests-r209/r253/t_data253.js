@@ -27,7 +27,7 @@ const { boot, key, hear, playMode, tx, rules, chk, badSay, sleep, spy, sl, pick 
   T('ก4 ชื่อไม่ซ้ำกันในตารางเดียวกัน และไม่ซ้ำกับของพื้นฐานของระบบชีวิตประจำวัน (B253-01)', r.dg.length === 0 && r.dk.length === 0 && r.db.length === 0, { dg: r.dg, dk: r.dk, db: r.db });
   T('ก5 ของกินในตลาดทุกอย่างได้เสียงประจำตามวัสดุ และเสียงไม่กองอยู่แบบเดียว', r.nk.length === 0 && Object.keys(r.cls).length === 13 && Math.max(...Object.values(r.cls)) < 200, { nk: r.nk, cls: r.cls });
   // ข กินและดื่มของใหม่จากกระเป๋าด้วยปุ่มจริง
-  const eatOne = async (re, id) => { await sl(A); await playMode(A); const b0 = (await A.ev("window.__MW.sys.state.ST.get('bag')"))[id] | 0; await hr(() => key(A, 'v', 450)); const y = await hr(() => pick(A, re), 300); await sleep(7000); const b1 = (await A.ev("window.__MW.sys.state.ST.get('bag')"))[id] | 0; return { y, s: await A.ev('window.__SL.slice()'), b0, b1 } };
+  const eatOne = async (re, id) => { await sl(A); await playMode(A); const b0 = (await A.ev("window.__MW.sys.state.ST.get('bag')"))[id] | 0; await hr(() => key(A, 'i', 450)); const y = await hr(() => pick(A, re), 300); await sleep(7000); const b1 = (await A.ev("window.__MW.sys.state.ST.get('bag')"))[id] | 0; return { y, s: await A.ev('window.__SL.slice()'), b0, b1 } };
   let e = await eatOne(/^มันฝรั่งแผ่นรสพริกเผา/, 'zpcch');
   T('ข1 กินมันฝรั่งรสพริกเผา (ของใหม่) ของหายจากกระเป๋า 1 ชิ้น ได้เสียงซองขนมและเสียงเคี้ยวขนมกรุบกรอบ', e.b0 === 1 && e.b1 === 0 && e.s.includes('r_lnisnkd_1') && e.s.some(n => /^r_lnichchp_/.test(n)), { b: [e.b0, e.b1], s: e.s.slice(0, 10), y: e.y.slice(0, 3) });
   e = await eatOne(/^น้ำดื่ม 750/, 'zw750');

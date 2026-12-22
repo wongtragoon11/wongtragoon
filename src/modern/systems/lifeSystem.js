@@ -17,10 +17,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const RATE={awake:{hun:-80,thi:-60,ene:-55},away:{hun:-40,thi:-30,ene:125},nap:{hun:-40,thi:-30,ene:125},sit:{hun:-80,thi:-60,ene:20},bed:{hun:-40,thi:-30,ene:200}};/* รอบ 211: นอนหลับบนเตียงในห้องคอนโด ฟื้นความสดชื่นเร็วกว่างีบบนม้านั่ง (ข้อเสนอของหัวหน้าวิศวกร) */
  const AWAYMIN=300000,AFLOOR=300,CRIT=150,REMIND=1800000,FCAP=15,FIT0=350,FITKEEP=850,REVIVE=500,FALLS='r_mwfall_1';/* รอบ 216: FITKEEP สมรรถภาพถึงระดับนักกีฬาแล้วไม่ลดลงอีก REVIVE ค่าหลังฟื้นจากหมดสติ */
  const lvl=v=>v<=0?4:v<=150?3:v<=300?2:v<=500?1:0;
- const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
-  thi:['','เริ่มคอแห้ง','กระหายน้ำมาก','ปากแห้งจนเวียนหัว งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องดื่มน้ำก่อน กด V','ร่างกายขาดน้ำ ต้องดื่มน้ำเดี๋ยวนี้'],
+ const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด I เลือกของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
+  thi:['','เริ่มคอแห้ง','กระหายน้ำมาก','ปากแห้งจนเวียนหัว งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องดื่มน้ำก่อน กด I เลือกเครื่องดื่มในกระเป๋า','ร่างกายขาดน้ำ ต้องดื่มน้ำเดี๋ยวนี้'],
   ene:['','เริ่มเพลีย','ง่วงและเพลียมาก','ง่วงจนตาจะปิด งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องพักก่อน นั่งพักหรืองีบที่ม้านั่งในสวนได้','หมดแรง ร่างกายต้องการพักผ่อนเดี๋ยวนี้']};
- const NOGO={hun:'หิวจนมือสั่น ทำไม่ไหว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า',thi:'กระหายน้ำจนเวียนหัว ทำไม่ไหว ดื่มน้ำก่อน กด V',ene:'ง่วงและเพลียเกินไป ทำไม่ไหว นั่งพักหรืองีบที่ม้านั่งในสวนก่อน'};
+ const NOGO={hun:'หิวจนมือสั่น ทำไม่ไหว หาอะไรกินก่อน กด I เลือกของกินในกระเป๋า',thi:'กระหายน้ำจนเวียนหัว ทำไม่ไหว ดื่มน้ำก่อน กด I เลือกเครื่องดื่มในกระเป๋า',ene:'ง่วงและเพลียเกินไป ทำไม่ไหว นั่งพักหรืองีบที่ม้านั่งในสวนก่อน'};
  const L={live:0,T:0,acc:{hun:0,thi:0,ene:0},rem:{},n:0,err:0,away:0,eat:0,sit:null,ex:null,exDone:0,noodT:0,lap:{seq:[],dir:0,t0:0,s0:0,last:-1,n:0,rej:0}};
  const get=k=>{try{const ST=STM(),v=ST&&ST.has()?ST.get(k):undefined;return Number.isInteger(v)?v:null}catch(e){return null}};
  const pct=k=>{const v=get(k);return v===null?0:Math.round(v/10)};
@@ -59,7 +59,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
   if(back)setTimeout(()=>{try{if(MW.inMw)MW.tell('ระหว่างที่คุณไม่อยู่ ร่างนี้ได้พักผ่อน ตอนนี้ '+bodyLine())}catch(e){}},3500);
   else if(out.length&&!L.sit)MW.tell(out.join(' '))};
- /* ---------- กินและดื่ม (ปุ่ม V) ---------- */
+ /* ---------- กินและดื่ม (จากกระเป๋า ปุ่ม I) รอบ 266 เมนูปุ่ม V เดิม (eatMenu) เอาออก กินได้ทางเดียว ---------- */
  const FOOD={water:{d:1,thi:300,s:'mwdrink'},milk:{d:1,hun:80,thi:100,s:'mwsip'},tea:{d:1,thi:200,ene:30,s:'mwdrink'},coffee:{d:1,thi:80,ene:120,s:'mwsip'},ojuice:{d:1,hun:50,thi:150,s:'mwdrink'},energy:{d:1,thi:60,ene:150,caf:1,s:'mwdrink'},
   pepsic:{d:1,hun:30,thi:130,ene:40,s:'mwsip',can:3,co:1},pepsib:{d:1,hun:50,thi:220,ene:60,s:'mwdrink',co:1},pepsil:{d:1,hun:130,thi:500,ene:150,s:'mwdrink',co:1},salt:{d:1,thi:320,ene:30,s:'mwdrink'},cocow:{d:1,hun:30,thi:200,s:'mwdrink'},yogd:{d:1,hun:30,thi:40,s:'mwsip'},
   kmk:{hun:450,s:'mwbox'},omelet:{hun:420,s:'mwbox'},spag:{hun:380,s:'mwbox'},salapao:{hun:180,s:'mwwrap'},sandw:{hun:200,s:'mwwrap'},banana:{hun:100,thi:10,s:'mwwrap'},choco:{hun:90,ene:20,s:'mwwrap'},cracker:{hun:120,thi:-20,s:'mwchips'},nuts:{hun:110,thi:-20,s:'mwchips'},egg:{hun:140,s:'mwwrap'},
@@ -104,16 +104,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id]}NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
    L.eat++;capWant();const A9=AUS();try{if(A9){let B=A9;try{const GD=MW.sys.goods,d0=GD&&GD.isnd?GD.isnd(id,'d',0):0;if(d0>0){const sh=d0+.15;B={play:(n,o)=>A9.play(n,Object.assign({},o,{at:(o&&o.at>0?o.at:0)+sh})),fx:(g,dl,gn)=>A9.fx(g,(dl>0?dl:0)+sh,gn)}}}catch(e){}/* รอบ 252: หยิบของออกจากกระเป๋าก่อน (เสียงตามวัสดุ) แล้วเสียงเปิด กิน ดื่ม เดิมเลื่อนไปต่อท้าย ไม่ดังทับกัน */eatSnd(B,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
-   /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
-   const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
+   const none=edible().length===0;
    const how=SIPS[id]?(fresh?'บิดเปิดฝาขวดใหม่'+(f0.co?' ได้ยินเสียงซ่า':'')+' ':'เปิดฝาขวดเดิม ')+'ดื่มไป 1 ใน '+SIPS[id]+' ครั้งของขวด '+(left>0?'ปิดฝาเก็บไว้ ดื่มได้อีก '+left+' ครั้ง ':'ดื่มหมดขวดแล้ว ทิ้งขวดเปล่า '):'';
-   MW.tell(how+'คุณ'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
- const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
- const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
- const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
-   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม '+(()=>{try{const n=Wd().bn(S.x,S.y).s;return 'ซื้อได้ที่'+n+(MW.in1?' ริมถนนเลียบเมืองฝั่งใต้':'')+' กด M เลือก ประตูทางเข้า'+n}catch(e){return 'ซื้อได้ที่ร้านสะดวกซื้อ'}})()+' ตอนนี้ '+statusLine());
-   /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
-   capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
+   MW.tell(how+'คุณ'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว':''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
+ const STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู */
+ /* รอบ 266: บรรทัดของกินหนึ่งอย่างในกระเป๋า บอกจำนวน ขวดที่เปิดแล้ว และผลของการกินครบในบรรทัดเดียว ไม่ใช่ของกินคืนค่าว่าง */
+ const foodLine=(k,q)=>{if(!FOOD[k]&&k!=='noodle')return '';return itemN(k)+(q>0?' '+q+' '+itemU(k):'')+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน')};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
  const statMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('ยังไม่มีข้อมูลของร่างนี้');const g=k=>get(k)||0,E=MW.sys.econ;const day=dayNo(),left=Math.max(0,FCAP-(get('fitD')===day?g('fitG'):0));
    const it=[fitTxt()+' คนทั่วไปที่ไม่ออกกำลังกายอยู่ราว 35 นักกีฬาอยู่ที่ 85 ขึ้นไป',
@@ -153,7 +149,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(e.i%6===0){try{mpA('mwfit')}catch(er){}}}
   if(now<e.end)return;L.ex=null;L.exDone++;let g=0;try{const ST=STM();ST.set('exn',Math.min(1e6,(get('exn')||0)+1));g=gain(x.g);add(x.c);const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(er){L.err++;MW.er('life','จบชุดออกกำลังกาย',er)}
   MW.tell(x.done+' '+gainTxt(g)+' '+statusLine())};
- function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที',k:x.id})).concat([{t:fitTxt(),a:'fit'},{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;if(x.a==='fit')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
+ function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที',k:x.id})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
  /* ---------- ม้านั่ง ---------- */
  const NAPMAX=1800000;
  const sitStart=(nap,o)=>{try{o=o||{};if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('คุณกำลังทำงานอยู่ เลิกงานก่อนค่อยมา'+(o.w?(nap?'นอนบน':'นั่งบน')+o.w:'นั่งพัก')+' กด G ดูงาน');return false}
@@ -232,12 +228,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gPut262=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r262!==gOpen262){G0.r262=gOpen262;f++}}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT262);if(!e){GX.push([TT262,GD262.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD262.length||e[1].some((t,i)=>t!==GD262[i])){e[1]=GD262.slice();f++}}}catch(e){}return f};
  const gOpen260=()=>{try{menu('คู่มือ '+TT260,GD260.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'emoguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){L.err++;MW.er('life','คู่มือรอบ 260',e)}};
  const gPut260=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r260!==gOpen260){G0.r260=gOpen260;f++}if(G0.r261!==gOpen260){G0.r261=gOpen260;f++}/* รอบ 261: ข่าวรหัส gd r261 เปิดคู่มือเดียวกัน (คู่มือ GD260 เขียนใหม่ตามพฤติกรรมรอบ 261 แล้ว) บั๊ก B261-10 */}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT260);if(!e){GX.push([TT260,GD260.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD260.length||e[1].some((t,i)=>t!==GD260[i])){e[1]=GD260.slice();f++}}}catch(e){}return f};
- function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ฟังร่างกาย '+statusLine(),a:'st'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
+ function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
  function lapPt(){lapInfo()}
  const HND={mwlap:lapPt,mwbench:benchMenu,mwfit:fitMenu};
  const DO={mwlap:'ฟังวิธีเดินออกกำลังกายรอบสวน',mwbench:'นั่งพักหรืองีบบนม้านั่ง',mwfit:'เลือกท่าออกกำลังกาย'};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[EATT,STATT,FITT,BENCHT,'นั่งพักบนม้านั่ง','งีบหลับบนม้านั่ง',EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
+ const ALLT=()=>[STATT,FITT,BENCHT,'นั่งพักบนม้านั่ง','งีบหลับบนม้านั่ง',EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(lvl(1000)===0&&lvl(501)===0&&lvl(500)===1&&lvl(300)===2&&lvl(150)===3&&lvl(1)===3&&lvl(0)===4,'เกณฑ์ของค่าร่างกายผิด');
   T(NK.every(k=>NTX[k].length===5&&NOGO[k]&&RATE.awake[k]<0&&Number.isFinite(RATE.away[k])),'ตารางค่าของร่างกายไม่ครบ');
@@ -248,7 +244,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return F};
  function GRPOK(g){try{const A9=AUS();return !A9||!A9.GRP9||!!A9.GRP9[g]}catch(e){return false}}
  const put=()=>MW.npcPut(HND,DO);
- MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
+ MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,foodLine,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
   init:()=>{put();gPut260();gPut262();window.__MWPOST=postTxt},
   tick:now=>{try{if(now-(L.nwT||0)>=2000){L.nwT=now;gPut260();gPut262();if(MW.started){nPut260();nPut261();nPut262()}}}catch(e){}/* รอบ 260: ข่าวและคู่มือ */if(!MW.inMw){if(L.ex)L.ex=null;if(L.sit)L.sit=null;L.live=0;return}try{needTick(now)}catch(e){L.err++;MW.er('life','ค่าของร่างกาย',e)}try{lapTick(now);exTick(now);sitTick(now)}catch(e){L.err++;MW.er('life','ออกกำลังกาย',e)}},
   enter:()=>{L.live=0;L.T=0;L.lap.seq=[];L.lap.last=-1},

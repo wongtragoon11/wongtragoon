@@ -243,7 +243,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   if(walk&&goal&&!(fin(goal.x)&&fin(goal.y))){walk=false;goal=null;fx('walk2','เป้าเดินอัตโนมัติมีพิกัดผิดปกติ ยกเลิกแล้ว')}
   if(awHist.length>12)awHist.length=0;
   if(walk&&mode==='play'&&goal&&goal.mon&&((goal.mon.dead&&Date.now()-goal.mon.dead>1500)||!MS.includes(goal.mon))){walk=false;goal=null;fx('trk','ยังเดินตามอสูรที่ตายหรือหายไปแล้ว หยุดให้แล้ว')}/* ติดตามอสูร */
-  if(mobGrp&&!MOBG.some(x=>x[0]===mobGrp)){mobGrp=null;mobSig='';fx('mobg','หมวดเมนูโทรศัพท์ผิดปกติ กลับหน้าหลักให้แล้ว')}/* เมนูโทรศัพท์ */
+  if(mobGrp&&!mobGs().some(x=>x[0]===mobGrp)){mobGrp=null;mobSig='';fx('mobg','หมวดเมนูโทรศัพท์ผิดปกติ กลับหน้าหลักให้แล้ว')}/* เมนูโทรศัพท์ */
   if(auto&&!(S.slots[lastSlot]&&SK[S.slots[lastSlot]])){auto=false;fx('auto','ออโต้ไม่มีทักษะ ปิดให้แล้ว')}
   if(!Array.isArray(S.chat)||S.chat.length<CATS.length||S.chat.some(c=>!Array.isArray(c))){const oc=Array.isArray(S.chat)?S.chat:[];S.chat=Array.from({length:CATS.length},(_,i)=>Array.isArray(oc[i])?oc[i]:[]);fx('chat0','โครงแชทเสีย ซ่อมแล้ว')}
   if(S.giftAllT!=null&&typeof S.giftAllT==='number'&&(!fin(S.giftAllT)||S.giftAllT<0)){S.giftAllT=Date.now();fx('gat','ค่าเวลารับของขวัญผิดปกติ ตั้งใหม่เป็นตอนนี้')}

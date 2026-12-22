@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797908796445">
+<meta name="ipo-build" content="1797925849246">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -1285,7 +1285,7 @@ CHK.push(()=>{const o=[];try{if(GMV.online&&!PV9.__OFFLINE_SAVE&&!PV9.__DUP&&typ
 /* ===== MOBILE MENU UI ===== */
 const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const MAIN=[['⬆ เดินไปข้างหน้า','ArrowUp'],['⬇ ถอยหลัง','ArrowDown'],['⬅ ก้าวไปทางซ้าย','ArrowLeft'],['➡ ก้าวไปทางขวา','ArrowRight'],['หันซ้าย','KeyQ'],['หันขวา','KeyE'],['รีเซ็ตทิศ','KeyW'],['ปีนขึ้นภูเขา (Page Up)','PageUp'],['ปีนลงจากภูเขา (Page Down)','PageDown'],['เปิดกระเป๋า','KeyI'],['แผนที่และจุดหมาย','KeyM'],['เช็กระยะเป้าหมาย','KeyN'],['เดินไปเป้าหมายอัตโนมัติ','S+KeyN'],['เรดาร์มอนสเตอร์','KeyA'],['เก็บของที่พื้น','Enter'],['จัดทักษะ','KeyS'],['เช็กเลือดและปราณ','KeyH'],['ข้อมูลตัวละคร','KeyL'],['นั่งสมาธิ / ลุก','KeyZ'],['ทะลวงขั้น','KeyB'],['เช็กเลือดอสูรที่เลือก (F)','KeyF'],['อุปกรณ์','KeyC'],['เควสต์','KeyG'],['ออโต้ เปิด/ปิด','Space'],['แชทโลก','Backslash'],['แชทแผนที่','Slash'],['หมวดแชทถัดไป','Period'],['อ่านข้อความเก่า','BracketLeft'],['อ่านข้อความใหม่','BracketRight'],['คู่มือ','F1'],['เสียงพูดของเกม เปิด/ปิด','F2'],['เพิ่มเสียงดนตรี (Shift+Page Up)','S+PageUp'],['ลดเสียงดนตรี (Shift+Page Down)','S+PageDown'],['เพิ่มเสียงรอบข้าง บรรยากาศ สัตว์ อาวุธ (Shift+Home)','S+Home'],['ลดเสียงรอบข้าง บรรยากาศ สัตว์ อาวุธ (Shift+End)','S+End'],['ติดตามอสูรที่ใกล้ที่สุด (Shift+A)','S+KeyA'],['บอกพิกัด ทิศ และชั้นที่ปีน (R)','KeyR'],['เรดาร์ผู้เล่นออนไลน์ใกล้ตัว (P)','KeyP'],['ดนตรีและเสียงบรรยากาศ เปิด/ปิด (F3)','F3']];
-let mobSel=null,mobSig='',mobGrp=null,mobFocus='',mobCtxSig='~',mobCtxT=0,mobMode='',mobMn=null;
+let mobWS='',mobSel=null,mobSig='',mobGrp=null,mobFocus='',mobCtxSig='~',mobCtxT=0,mobMode='',mobMn=null;
 /* รอบ 203: mobLog = เปิดหน้าข้อความย้อนหลังอยู่ mobKind = ชนิดหน้าจอที่วาดล่าสุด (home grp:หมวด menu menu:sel slot confirm input log) mobLast = ปุ่มล่าสุดที่กดจากหน้าหลักหรือหมวด (ปิดเมนูแล้วจุดอ่านกลับมาที่ปุ่มนี้)
    mobAlways = ผู้เล่นเลือกให้กล่องข้อความย้อนหลังอยู่บนหน้าจอตลอดแบบเดิม (เก็บในเครื่อง ไม่อยู่ในเซฟ) MOBH = ตัวจับเวลาของการกดค้างปุ่มเดิน */
 let mobLog=false,mobKind='',mobLast='',mobAlways=false,mobSelI=-1;const MOBH={t:0,iv:0,n:0,at:0,cap:0};try{mobAlways=localStorage.getItem('ipo_moblog203')==='1'}catch(e){}
@@ -1296,15 +1296,15 @@ let mobLog=false,mobKind='',mobLast='',mobAlways=false,mobSelI=-1;const MOBH={t:
    0) #moblast ข้อความล่าสุดบรรทัดเดียว แตะเพื่อฟังซ้ำ กล่องข้อความเดิม (#log) ซ่อนจากตัวอ่านหน้าจอ กล่องบันทึก (#logall) ซ่อนไว้ เปิดอ่านจากปุ่ม ข้อความย้อนหลัง
    1) ปุ่มตามสถานการณ์ (#mobctx) ขึ้นเองเฉพาะตอนใช้ได้ หายไปเองเมื่อหมดเหตุการณ์ (หน่วง 2 วินาทีกันปุ่มกระพริบ) ปุ่มเดิมที่ยังใช้ได้ไม่ถูกสร้างใหม่ ปุ่มสำคัญขึ้นใหม่มีเสียงคลิกเบาๆ ห่างกันอย่างน้อย 1.5 วินาที
    2) ปุ่มเดินและหันตัว 6 ปุ่ม (MOBMOVE) เรียงเป็นแผงทิศบนจอ กดค้างเดินต่อเนื่อง 3) ปุ่มด่วน 4 ปุ่ม (MOBQUICK)
-   4) หมวดเมนู 8 หมวด (MOBG) ปุ่มเรียงตามลำดับในหมวด ใช้บ่อยอยู่บน มีปุ่ม กลับหน้าหลัก ทั้งต้นและท้ายรายการ กลับแล้วจุดอ่านอยู่ที่หมวดเดิม
+   4) หมวดเมนู 8 หมวด (MOBG) ปุ่มเรียงตามลำดับในหมวด ใช้บ่อยอยู่บน มีปุ่ม กลับหน้าหลัก ปุ่มเดียวต้นรายการ (รอบ 266 เอาปุ่มซ้ำท้ายรายการออก รวมปุ่มปิดเมนูท้ายเมนูยาว) กลับแล้วจุดอ่านอยู่ที่หมวดเดิม
    ทุกคำสั่งใน MAIN ยังอยู่ครบในหมวด คำสั่งที่ระบบอื่นเพิ่มเข้า MAIN ภายหลังและไม่ได้จัดหมวด ไปอยู่หมวดกิจกรรมและร้านหยกเอง รหัสหมวด me chat set ยังอยู่ (บล็อกรอบ 16 21 164 193 196 201 เพิ่มปุ่มเข้าหมวดเหล่านี้) */
 const MOBMOVE=['ArrowUp','KeyQ','KeyE','ArrowDown','ArrowLeft','ArrowRight'];/* ลำดับที่ตัวอ่านหน้าจอปัดเจอ ใช้บ่อยก่อน ตำแหน่งบนจอจัดเป็นแผงทิศด้วย CSS */
-const MOBQUICK=['Enter','KeyA','KeyM','KeyI'];
+const MOBQUICK=['Enter','KeyA','KeyM','KeyI'],MOBHOME=MOBQUICK.concat('Quote');/* รอบ 266: ปุ่มที่อยู่หน้าหลักแล้ว (Quote = ข้อความย้อนหลัง) ห้ามใส่ซ้ำในหมวด (กฎเหล็กข้อ 16) */
 const MOBG=[['sk','ต่อสู้และทักษะ',['Space','S+KeyA','KeyF','Tab','S+Tab','Backquote','KeyH','S+KeyO','S+F3','S+KeyZ']],
- ['me','ตัวละครและกระเป๋า',['KeyI','KeyV','KeyC','KeyL','KeyS','KeyZ','KeyB','KeyG','S+KeyK','S+KeyX','KeyD','S+Backslash','S+KeyR','S+KeyF','Minus']],
- ['map','แผนที่และเดินทาง',['Enter','KeyA','KeyM','S+KeyN','KeyN','KeyR','KeyX','PageUp','PageDown','KeyW','S+KeyS','KeyO','S+KeyM']],
+ ['me','ตัวละครและกระเป๋า',['KeyV','KeyC','KeyL','KeyS','KeyZ','KeyB','KeyG','S+KeyK','S+KeyX','KeyD','S+Backslash','S+KeyR','S+KeyF','Minus']],
+ ['map','แผนที่และเดินทาง',['S+KeyN','KeyN','KeyR','KeyX','PageUp','PageDown','KeyW','S+KeyS','KeyO','S+KeyM']],
  ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Semicolon','S+Semicolon','Equal','KeyT','KeyP','S+KeyP','KeyK','S+F1']],
- ['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','Quote','F6','F4','F5','S+F4','S+F2']],
+ ['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],
  ['soc','สำนัก สัตว์อสูร และสมาคม',['S+KeyU','S+KeyH','S+KeyB','S+KeyE','S+KeyC','S+KeyI','S+KeyQ','S+KeyW','S+KeyT','S+KeyV','S+F6']],
  ['etc','กิจกรรมและร้านหยก',null],
  ['set','เสียง คู่มือ และบัญชี',['S+PageUp','S+PageDown','S+Home','S+End','F3','F2','S+KeyL','KeyU','F1','S+Minus','F10','F8','S+F8','F9','S+F9']]];
@@ -1314,10 +1314,18 @@ const PHL={ArrowUp:'เดินหน้า',ArrowDown:'ถอยหลัง',
 const KHT='(?:Shift|Page|Up|Down|Home|End|Enter|Tab|F\\d{1,2}|[A-Z]|;|\\\\|ปุ่มเหนือ|ปุ่มอัญประกาศ|ปุ่มเท่ากับ|ขีดกลาง)',KHINT=new RegExp('\\s*\\('+KHT+'(?:[ +]'+KHT+')*\\)\\s*$');
 const mobSym=t=>String(t==null?'':t).replace(/^[✖↩◀▶⬆⬇⬅➡]️?\s*/,'');
 const mobLab=(t,c)=>{if(PHL[c])return PHL[c];const a=mobSym(t),b=a.replace(KHINT,'');return b||a};
-const mobItems=gid=>{const g=MOBG.find(x=>x[0]===gid);if(!g)return[];
+/* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 "การกระทำหนึ่งอย่างทำได้จากปุ่มเดียวก็จบ" กฎเหล็กข้อ 16): ในโลกมนุษย์หน้าจอโทรศัพท์ถามผังปุ่มจากระบบร่างคนธรรมดา (PV9.__MW.mobW ใน bodySystem.js)
+   คืน {G:หมวดของโลกนั้น lab:{รหัสปุ่ม:ป้าย} act:{รหัสปุ่ม:ฟังก์ชันแทนการกดปุ่ม}} คืน null = โลกผู้ฝึกตน ใช้ MOBG ของเดิมทุกอย่าง
+   เดิมในโลกปัจจุบันหน้าจอโทรศัพท์ยังแสดงปุ่มของโลกผู้ฝึกตน 30 ปุ่มที่กดแล้วเงียบ และปุ่มเดียวกันขึ้นหลายที่ */
+const mobW=()=>{try{const M=PV9.__MW,w=M&&typeof M.mobW==='function'?M.mobW():null;return w&&(w.G===null||(Array.isArray(w.G)&&w.G.length))&&w.lab&&w.act?w:null}catch(e){return null}};/* G เป็น null = ขับรถอยู่ในโลกผู้ฝึกตน เปลี่ยนเฉพาะป้ายของปุ่มเดิน หมวดใช้ของเดิม */
+const mobWSig=()=>{const w=mobW();return w?(w.G||[]).map(g=>g[0]+':'+(g[2]||[]).join(',')).join('|')+'|'+Object.keys(w.lab).map(k=>k+'='+w.lab[k]).join('|'):''};/* รอบ 266: ลายเซ็นของผังและป้าย เปลี่ยนเมื่อไหร่วาดใหม่ (แก้เฉพาะข้อความของปุ่มเดิม จุดอ่านไม่หลุด) */
+const mobGs=()=>{const w=mobW();return w&&w.G?w.G:MOBG};
+const mobPress=(c,f)=>()=>{const n=mobW(),a=n&&n.act[c];if(typeof a==='function')a();else f(c)};/* กดตอนไหนใช้ของตอนนั้น (ป้ายกับสิ่งที่ทำตรงกันเสมอ) */
+const mobItems=gid=>{const w=mobW();if(!w||!w.G)return mobItems0(gid);const q=w.G.find(x=>x[0]===gid);if(!q||!Array.isArray(q[2]))return[];const o=[];q[2].forEach(c=>{const m=MAIN.find(z=>z[1]===c);if(m)o.push([w.lab[c]||mobLab(m[0],c),c])});return o};
+const mobItems0=gid=>{const g=MOBG.find(x=>x[0]===gid);if(!g)return[];
  const sk=gid==='sk'?S.slots.map((id,i)=>id&&SK[id]?['ทักษะ '+((i+1)%10)+': '+SK[id].n+(effRng(SK[id])?' ไกล '+effRng(SK[id])+' ก้าว':''),'Digit'+((i+1)%10)]:null).filter(Boolean):[];
  if(g[2]){const o=[];g[2].forEach(c=>{const m=MAIN.find(q=>q[1]===c);if(m)o.push([mobLab(m[0],c),c])});return sk.concat(o)}
- const all=[].concat(...MOBG.filter(x=>x[2]).map(x=>x[2]),MOBMOVE);return sk.concat(MAIN.filter(m=>!all.includes(m[1])).map(m=>[mobLab(m[0],m[1]),m[1]]))};
+ const all=[].concat(...MOBG.filter(x=>x[2]).map(x=>x[2]),MOBMOVE,MOBHOME);return sk.concat(MAIN.filter(m=>!all.includes(m[1])).map(m=>[mobLab(m[0],m[1]),m[1]]))};
 /* กดปุ่มจากเมนูโทรศัพท์: ทักษะที่ยังติดเวลาพัก บอกเวลาที่ต้องรอ (บนคีย์บอร์ดกดรัวได้จึงเงียบไว้ แต่บนโทรศัพท์กดแล้วต้องมีคำตอบ) */
 const mobDo=c=>{const m=/^Digit(\d)$/.exec(c);if(m){const i=m[1]==='0'?9:+m[1]-1,id=S.slots[i],t=id&&cd[id]?cd[id]-Date.now():0;if(id&&SK[id]&&t>0)return say(SK[id].n+' ยังใช้ไม่ได้ รออีก '+Math.ceil(t/1000)+' วินาที')}
  handle({code:c.replace('S+',''),shiftKey:c.startsWith('S+')})};
@@ -1369,7 +1377,9 @@ function mobCtxList(){const now=Date.now(),L=[],z=zoneAt(S.x,S.y),zid=z&&z.id,H=
  let L9=L;try{const X=PV9.__MW&&PV9.__MW.hwCtx?PV9.__MW.hwCtx(L):null;if(Array.isArray(X))L9=X}catch(e){}
  const seen={};return L9.filter(l=>{if(seen[l[2]])return false;seen[l[2]]=1;return true}).slice(0,14)}
 /* อัปเดตกล่องปุ่มตามสถานการณ์ทีละปุ่ม ไม่ล้างทั้งกล่อง */
-function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog)L=mobCtxList()}catch(e){L=[]}cx._L=L;
+/* รอบ 266: ป้ายปุ่มตามสถานการณ์ไม่มีชื่อปุ่มคีย์บอร์ดในวงเล็บ เช่น (ปุ่ม 3) (Enter) ปุ่มพวกนี้มีเฉพาะบนโทรศัพท์ (กฎป้ายปุ่มรอบ 203) */
+const mobHint=t=>String(t==null?'':t).replace(/\s*\((?:กด )?(?:Enter|Esc|Esc หรือ Enter|Backspace|ปุ่ม \d|เลข \d ถึง \d)\)/g,'');
+function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog)L=mobCtxList().map(l=>Array.isArray(l)?[mobHint(l[0]),l[1],l[2],l[3]]:l)}catch(e){L=[]}cx._L=L;
  const sig=L.map(l=>l[2]+'\u0001'+l[0]).join('\u0002');if(sig===mobCtxSig&&!force)return;
  const oldK=new Set(mobCtxSig.split('\u0002').map(s=>s.split('\u0001')[0]));const grew=L.some(l=>l[3]&&!oldK.has(l[2]));mobCtxSig=sig;
  let h=cx.querySelector('[data-h]');if(!h){h=document.createElement('div');h.dataset.h='1';h.tabIndex=-1;h.style.fontWeight='bold';cx.prepend(h)}h.textContent='ปุ่มตามสถานการณ์ '+L.length+' ปุ่ม';
@@ -1403,24 +1413,23 @@ function mobHoldOn(e,i,mm){e.addEventListener('pointerdown',ev=>{if(ev&&ev.butto
  ['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,mobHoldEnd))}
 function renderMob(){if(!isMob)return;const pMn=mobMn;mobMode=mode;mobMn=mn;const m=$('mob');$('pad').hidden=true;m.hidden=false;const H=c=>handle({code:c.replace('S+',''),shiftKey:c.startsWith('S+')});let L=[],kind=mode;if(mode!=='menu')mobSel=null;if(mode!=='play')mobLog=false;
  let cx=$('mobctx'),mm=$('mobmain');if(!cx||!mm){m.innerHTML='';cx=document.createElement('div');cx.id='mobctx';cx.setAttribute('role','group');cx.setAttribute('aria-label','ปุ่มตามสถานการณ์');cx.hidden=true;mm=document.createElement('div');mm.id='mobmain';m.appendChild(cx);m.appendChild(mm);mobSig='';mobCtxSig='~';mobKind=''}
- mobTop();
+ mobTop();mobCtxUpd();/* รอบ 266: คิดปุ่มตามสถานการณ์ก่อนวาดหน้าหลัก ป้ายปุ่มโต้ตอบจึงตรงกับของตรงหน้า */
  if(mode==='menu'){kind=(mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]?'menu:sel':'menu';L.push([mn.t,null,'hdr']);L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}]);if(mn.back)L.push([mobSym(mn.backT||'กลับเข้ากระเป๋า'),()=>mn.back()]);if(Array.isArray(mn.mobX))mn.mobX.forEach(b=>{if(Array.isArray(b)&&typeof b[0]==='string'&&typeof b[1]==='function')L.push([b[0],b[1]])});/* รอบ 250: ปุ่มเพิ่มของเมนูนั้น เช่น หมวดถัดไปในกระเป๋า */
   if((mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]){const xs=mn.items[mobSel],lrX=typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(xs));L.push(['เลือก: '+xs.t,null,'sel']);L.push([lrX?'กด Enter ที่บรรทัดนี้ (ฝัง ถอด หรือฟังวิธีใช้)':'ใช้หรือกิน (ของหลายชิ้นเลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Enter')}]);if(lrX){L.push(['ดูค่าวิญญาณและช่วงต่ำสุดสูงสุด (ลูกศรขวา)',()=>{mn.i=mobSel;H('ArrowRight')}]);L.push(['ล้างวิญญาณ ใช้หินล้างวิญญาณ 1 ก้อน (ลูกศรซ้าย)',()=>{mn.i=mobSel;mobSel=null;H('ArrowLeft')}])}if(mn.del)L.push([lrX?'สลายวิญญาณ ได้เศษหินคืน (Delete)':'ทิ้ง (เลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Delete')}]);L.push(['กลับไปรายการ',()=>{mobSel=null}])}
-  else{mn.items.forEach((x,i)=>L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x)))){mobSel=i;mobSelI=i}else if(mn.ent)H('Enter');else say(x.t)}]));if(mn.items.length>8)L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}])}}
+  else{const dup9=mn.items.length>1;mn.items.forEach((x,i)=>{if(dup9&&x&&x.a==='x'&&/ปิดเมนู|^เก็บโทรศัพท์$|^ปิดตู้เย็น$|^ปิด$/.test(x.t))return;/* รอบ 266: ปุ่ม ปิดเมนูนี้ อยู่บนสุดแล้ว รายการที่แค่ปิดเมนูไม่ขึ้นซ้ำบนโทรศัพท์ */if(x&&x.cx&&PV9.__MW&&PV9.__MW.cxOn&&PV9.__MW.cxOn(x.cx))return;/* มีปุ่มตามสถานการณ์ตัวเดียวกันบนหน้าหลักแล้ว */L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x)))){mobSel=i;mobSelI=i}else if(mn.ent)H('Enter');else say(x.t)}])})}}
  else if(mode==='slot'){L.push(['เลือกปุ่มหมายเลขที่จะติดตั้ง '+SK[mn.pick].n,null,'hdr']);for(let d=1;d<=10;d++)L.push([String(d%10),()=>H('Digit'+(d%10))]);L.push(['ยกเลิก',()=>H('Escape')])}
  else if(mode==='confirm'){L.push([(confT?confT+' ':'')+'เลือก ยืนยัน หรือ ยกเลิก',null,'hdr']);L.push(['ยืนยัน',()=>H('Enter')]);L.push(['ยกเลิก',()=>H('Escape')])}
  else if(mode==='input'){L.push([askO&&askO.ok?askO.ok:'ส่งข้อความ',()=>{const v=askO&&askO.raw?$('in').value:$('in').value.trim(),cb=cbk;endAsk();cb(v)}]);L.push(['ยกเลิก',()=>{endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}])}
  else if(mobLog){kind='log';const LA=$('logall'),n=LA?LA.children.length:0;L.push(['ข้อความย้อนหลัง '+n+' ข้อความ ข้อความใหม่สุดอยู่ก่อนหัวข้อนี้ ปัดย้อนกลับเพื่ออ่านจากใหม่ไปเก่า ปุ่มปิดอยู่ถัดไป',null,'hdr']);L.push(['ปิดข้อความย้อนหลัง กลับไปเล่น',()=>mobLogSet(false),'lgx'])}
- else{const g=mobGrp?MOBG.find(x=>x[0]===mobGrp):null,its=g?mobItems(g[0]):[];
-  if(g&&its.length){kind='grp:'+g[0];const back=()=>{mobFocus='g:'+g[0];mobGrp=null};L.push(['หมวด '+g[1]+' '+its.length+' ปุ่ม',null,'hdr']);L.push(['กลับหน้าหลัก',back]);its.forEach(([t,c])=>L.push([t,()=>mobDo(c),'c:'+c]));
-   if(g[0]==='msg')L.push([mobAlways?'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้แสดงตลอด แตะเพื่อซ่อน':'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้ซ่อนอยู่ แตะเพื่อแสดงตลอดแบบเดิม',()=>mobAlwaysSet(!mobAlways),'alw']);
-   L.push(['กลับหน้าหลัก',back])}
+ else{const w9=mobW(),G9=mobGs(),g=mobGrp?G9.find(x=>x[0]===mobGrp):null,its=g?mobItems(g[0]):[];
+  if(g&&its.length){kind='grp:'+g[0];const back=()=>{mobFocus='g:'+g[0];mobGrp=null};L.push(['หมวด '+g[1]+' '+its.length+' ปุ่ม',null,'hdr']);L.push(['กลับหน้าหลัก',back]);its.forEach(([t,c])=>L.push([t,mobPress(c,mobDo),'c:'+c]));
+   if(g[0]==='msg')L.push([mobAlways?'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้แสดงตลอด แตะเพื่อซ่อน':'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้ซ่อนอยู่ แตะเพื่อแสดงตลอดแบบเดิม',()=>mobAlwaysSet(!mobAlways),'alw']);}
   else{kind='home';if(g)mobGrp=null;
-   MOBMOVE.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([mobLab(x[0],c),()=>H(c),'mv:'+c,'mv mv'+c])});
-   MOBQUICK.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([mobLab(x[0],c),()=>mobDo(c),'q:'+c,'qk'])});
-   MOBG.forEach(x=>{if(mobItems(x[0]).length)L.push(['หมวด '+x[1],()=>{mobGrp=x[0];mobFocus='hdr'},'g:'+x[0],'gp'])});
+   MOBMOVE.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([w9&&w9.lab[c]||mobLab(x[0],c),mobPress(c,H),'mv:'+c,'mv mv'+c])});
+   MOBQUICK.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([w9&&w9.lab[c]||mobLab(x[0],c),mobPress(c,mobDo),'q:'+c,'qk'])});
+   G9.forEach(x=>{if(mobItems(x[0]).length)L.push(['หมวด '+x[1],()=>{mobGrp=x[0];mobFocus='hdr'},'g:'+x[0],'gp'])});
    L.push(['ข้อความย้อนหลัง',()=>mobLogSet(true),'lg','gp'])}}
- mobCtxUpd();
+ mobWS=mobWSig();
  mm._L=L;const sig=kind+'|'+mobSel+'|'+mobGrp+'|'+L.map(l=>l[0]).join('|');if(sig===mobSig){mobFoc(mm);return}mobSig=sig;
  const K=mm.children,chg=kind!==mobKind||(mode==='menu'&&mn!==pMn);let same=!chg&&K.length===L.length;
  if(same)for(let i=0;i<L.length;i++){const e=K[i],l=L[i];if((e.tagName==='BUTTON')!==!!l[1]||(e.dataset.f||'')!==(l[2]||'')||e.className!==(l[3]||'')){same=false;break}}
@@ -1440,13 +1449,13 @@ function renderMob(){if(!isMob)return;const pMn=mobMn;mobMode=mode;mobMn=mn;cons
  mobKind=kind;mobFoc(mm)}
 if(isMob){$('app').removeAttribute('role');$('log').style.height='22vh';const st=document.createElement('style');st.textContent='#mobctx,#mobmain{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}#mobctx[hidden],#moblast[hidden],#logall[hidden]{display:none}#mob button{min-height:52px;font-size:16px;line-height:1.35}#mob #moblast{flex:1 1 100%;text-align:left;padding:10px;border-style:dashed}#mobmain .mv{flex:1 1 30%;text-align:center;min-height:64px;font-weight:bold;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#mobmain .mvKeyQ{order:1}#mobmain .mvArrowUp{order:2}#mobmain .mvKeyE{order:3}#mobmain .mvArrowLeft{order:4}#mobmain .mvArrowDown{order:5}#mobmain .mvArrowRight{order:6}#mobmain .qk{order:10;flex:1 1 45%}#mobmain .gp{order:20;flex:1 1 45%}';document.head.appendChild(st);
  ['pointerup','pointercancel','touchend','touchcancel','blur'].forEach(n=>window.addEventListener(n,mobHoldEnd,true));document.addEventListener('visibilitychange',mobHoldEnd);
- setInterval(()=>{try{if(mode!==mobMode||(mode==='menu'&&mn!==mobMn))renderMob();else{mobCtxUpd();mobTop()}}catch(e){}},700)}/* ทุก 0.7 วินาที: เมนูเปิดหรือปิดจากเหตุการณ์ที่ไม่ได้กดจากโทรศัพท์ วาดเมนูใหม่ ถ้าไม่เปลี่ยน อัปเดตเฉพาะปุ่มตามสถานการณ์ และบรรทัดข้อความล่าสุด */
+ setInterval(()=>{try{if(mode!==mobMode||(mode==='menu'&&mn!==mobMn))renderMob();else{mobCtxUpd();mobTop();if(mode==='play'&&!mobLog&&mobWSig()!==mobWS)renderMob()}}catch(e){}},700)}/* ทุก 0.7 วินาที: เมนูเปิดหรือปิดจากเหตุการณ์ที่ไม่ได้กดจากโทรศัพท์ วาดเมนูใหม่ ถ้าไม่เปลี่ยน อัปเดตเฉพาะปุ่มตามสถานการณ์ และบรรทัดข้อความล่าสุด */
 /* ตัวตรวจเบื้องหลัง CHK ของเมนูโทรศัพท์และการติดตามอสูร */
 CHK.push(()=>{const o=[];
  if(mode==='menu'&&mn&&/^แผนที่และจุดเชื่อมโยง/.test(mn.t)&&mn.items.some(x=>x.w&&x.w.lm&&!(PV9.__MPLM&&PV9.__MPLM(x.w))))o.push('แผนที่: เมนู M ที่เปิดอยู่มีจุดสังเกตที่ไม่ใช่สถานที่');/* เมนู M (จับกรณีระบบอื่นเขียนทับ A.map แล้วเอาจุดสังเกตกลับมา) */
  MAIN.forEach(q=>{if(!Array.isArray(q)||typeof q[0]!=='string'||typeof q[1]!=='string')o.push('เมนูโทรศัพท์: รายการใน MAIN ผิดรูปแบบ')});
  {const seen={};MAIN.forEach(q=>{if(q&&seen[q[1]])o.push('เมนูโทรศัพท์: ปุ่ม '+q[1]+' ซ้ำกัน 2 ปุ่ม');if(q)seen[q[1]]=1})}
- if(mobGrp&&!MOBG.some(x=>x[0]===mobGrp))o.push('เมนูโทรศัพท์: หมวดที่เปิดอยู่ไม่มีจริง');
+ if(mobGrp&&!mobGs().some(x=>x[0]===mobGrp))o.push('เมนูโทรศัพท์: หมวดที่เปิดอยู่ไม่มีจริง');
  if(isMob&&(!$('mobctx')||!$('mobmain')))o.push('เมนูโทรศัพท์: กล่องปุ่มหายไป');
  if(isMob&&mode!=='play'&&mode===mobMode&&$('mobctx')&&!$('mobctx').hidden)o.push('เมนูโทรศัพท์: ปุ่มตามสถานการณ์ค้างอยู่ตอนเปิดเมนู');/* mode===mobMode = วาดเมนูของโหมดนี้แล้ว (ระหว่างรอวาดใหม่ 0.7 วินาทีไม่นับ) */
  if(walk&&goal&&goal.mon&&(goal.mon.dead||!MS.includes(goal.mon)))o.push('ติดตามอสูร: ยังเดินตามอสูรที่ตายหรือหายไปแล้ว');
@@ -2045,7 +2054,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   if(walk&&goal&&!(fin(goal.x)&&fin(goal.y))){walk=false;goal=null;fx('walk2','เป้าเดินอัตโนมัติมีพิกัดผิดปกติ ยกเลิกแล้ว')}
   if(awHist.length>12)awHist.length=0;
   if(walk&&mode==='play'&&goal&&goal.mon&&((goal.mon.dead&&Date.now()-goal.mon.dead>1500)||!MS.includes(goal.mon))){walk=false;goal=null;fx('trk','ยังเดินตามอสูรที่ตายหรือหายไปแล้ว หยุดให้แล้ว')}/* ติดตามอสูร */
-  if(mobGrp&&!MOBG.some(x=>x[0]===mobGrp)){mobGrp=null;mobSig='';fx('mobg','หมวดเมนูโทรศัพท์ผิดปกติ กลับหน้าหลักให้แล้ว')}/* เมนูโทรศัพท์ */
+  if(mobGrp&&!mobGs().some(x=>x[0]===mobGrp)){mobGrp=null;mobSig='';fx('mobg','หมวดเมนูโทรศัพท์ผิดปกติ กลับหน้าหลักให้แล้ว')}/* เมนูโทรศัพท์ */
   if(auto&&!(S.slots[lastSlot]&&SK[S.slots[lastSlot]])){auto=false;fx('auto','ออโต้ไม่มีทักษะ ปิดให้แล้ว')}
   if(!Array.isArray(S.chat)||S.chat.length<CATS.length||S.chat.some(c=>!Array.isArray(c))){const oc=Array.isArray(S.chat)?S.chat:[];S.chat=Array.from({length:CATS.length},(_,i)=>Array.isArray(oc[i])?oc[i]:[]);fx('chat0','โครงแชทเสีย ซ่อมแล้ว')}
   if(S.giftAllT!=null&&typeof S.giftAllT==='number'&&(!fin(S.giftAllT)||S.giftAllT<0)){S.giftAllT=Date.now();fx('gat','ค่าเวลารับของขวัญผิดปกติ ตั้งใหม่เป็นตอนนี้')}
@@ -20843,7 +20852,7 @@ try{(()=>{
    {const seen={};MOBG.forEach(g=>{if(g&&Array.isArray(g[2]))g[2].forEach(c=>{if(typeof c!=='string')o.push('รอบ 203: รหัสปุ่มในหมวด '+g[0]+' ผิดรูปแบบ');else if(seen[c])o.push('รอบ 203: ปุ่ม '+c+' อยู่สองหมวด '+seen[c]+' กับ '+g[0]);else seen[c]=g[0]})})}
    if(MOBMOVE.length!==6||new Set(MOBMOVE).size!==6)o.push('รอบ 203: ปุ่มเดินของเมนูโทรศัพท์ไม่ครบ 6 ปุ่ม');
    MOBMOVE.concat(MOBQUICK).forEach(c=>{if(!MAIN.some(q=>q&&q[1]===c))o.push('รอบ 203: ปุ่มหน้าหลัก '+c+' ไม่มีคำสั่งใน MAIN')});
-   {const reach=new Set(MOBMOVE);MOBG.forEach(g=>{try{mobItems(g[0]).forEach(x=>{reach.add(x[1]);if(!Array.isArray(x)||typeof x[0]!=='string'||!x[0].trim()||/undefined|NaN|\[object/.test(x[0]))o.push('รอบ 203: ป้ายปุ่ม '+(x&&x[1])+' ในหมวด '+g[0]+' เสีย')})}catch(e){o.push('รอบ 203: รายการของหมวด '+(g&&g[0])+' พัง '+e.message)}});
+   {MOBG.forEach(g=>{if(g&&Array.isArray(g[2]))g[2].forEach(c=>{if(MOBMOVE.concat(MOBHOME).includes(c))o.push('รอบ 266: ปุ่มหน้าหลัก '+c+' ขึ้นซ้ำในหมวด '+g[0])})});const reach=new Set(MOBMOVE.concat(MOBHOME));MOBG.forEach(g=>{try{mobItems0(g[0]).forEach(x=>{reach.add(x[1]);if(!Array.isArray(x)||typeof x[0]!=='string'||!x[0].trim()||/undefined|NaN|\[object/.test(x[0]))o.push('รอบ 203: ป้ายปุ่ม '+(x&&x[1])+' ในหมวด '+g[0]+' เสีย')})}catch(e){o.push('รอบ 203: รายการของหมวด '+(g&&g[0])+' พัง '+e.message)}});
     MAIN.forEach(q=>{if(q&&!reach.has(q[1]))o.push('รอบ 203: คำสั่ง '+q[1]+' ไม่มีปุ่มในเมนูโทรศัพท์')})}
    MAIN.forEach(q=>{if(!q)return;const t=mobLab(q[0],q[1]);if(typeof t!=='string'||!t.trim())o.push('รอบ 203: ป้ายปุ่ม '+q[1]+' บนโทรศัพท์ว่าง');else if(/\((?:Shift|F\d|Page|Enter|Tab)[^)]*\)\s*$/.test(t)||/^[✖↩◀⬆⬇⬅➡]/.test(t))o.push('รอบ 203: ป้ายปุ่ม '+q[1]+' บนโทรศัพท์ยังมีชื่อปุ่มคีย์บอร์ดหรือสัญลักษณ์')});
    if(stat)SAMP.forEach(a=>{if(mobLab(a[0],a[1])!==a[2])o.push('รอบ 203: ตัวตัดชื่อปุ่มคีย์บอร์ดให้ผลผิดกับ '+a[0])});
@@ -20919,7 +20928,7 @@ try{(()=>{
   'ปุ่มเดิน ตัวอ่านหน้าจอปัดเจอตามลำดับ เดินหน้า หันซ้าย หันขวา ถอยหลัง ก้าวซ้าย ก้าวขวา บนจอเรียงเป็นแผงทิศ แถวบน หันซ้าย เดินหน้า หันขวา แถวล่าง ก้าวซ้าย ถอยหลัง ก้าวขวา',
   'กดค้างที่ปุ่มเดินเกินครึ่งวินาที ตัวละครเดินต่อเนื่องจนปล่อยนิ้ว หยุดเองเมื่อเปิดเมนู',
   'ปุ่มด่วน โต้ตอบ ใช้เก็บของ เข้าออกประตู คุยกับคนและร้านค้า เช็ครอบตัว บอกสิ่งที่อยู่รอบตัว แผนที่และจุดหมาย เลือกที่หมายแล้วเดินอัตโนมัติได้ กระเป๋า เปิดดูของ',
-  'แตะหมวดแล้วจุดอ่านไปที่หัวข้อของหมวด ปัดไปข้างหน้าเจอปุ่ม กลับหน้าหลัก แล้วเป็นปุ่มของหมวด ปุ่มที่ใช้บ่อยอยู่ก่อน ท้ายรายการมีปุ่ม กลับหน้าหลัก อีกปุ่ม',
+  'แตะหมวดแล้วจุดอ่านไปที่หัวข้อของหมวด ปัดไปข้างหน้าเจอปุ่ม กลับหน้าหลัก แล้วเป็นปุ่มของหมวด ปุ่มที่ใช้บ่อยอยู่ก่อน ปุ่มที่อยู่หน้าหลักแล้วไม่ขึ้นซ้ำในหมวด',
   'หมวด ต่อสู้และทักษะ มีทักษะที่ติดตั้ง ออโต้ ติดตามอสูร เช็กเลือดเป้า เลือกเป้า เช็กเลือดและปราณ เช็คอสูร สู้ผู้เล่น และการอ่านความเสียหาย',
   'เปิดเมนูใดก็ตาม จุดอ่านไปที่ชื่อเมนู ปัดไปข้างหน้าเจอ ปิดเมนูนี้ แล้วเป็นรายการ ปิดเมนูแล้วจุดอ่านกลับมาที่ปุ่มที่กดเปิด',
   'ปุ่ม ข้อความย้อนหลัง เปิดกล่องข้อความทั้งหมด จุดอ่านอยู่ที่หัวข้อ ปัดย้อนกลับอ่านจากข้อความใหม่ไปเก่า ปัดไปข้างหน้าเจอปุ่ม ปิดข้อความย้อนหลัง กลับไปเล่น ระหว่างเปิดอยู่เกมยังเดินต่อ',
@@ -21841,7 +21850,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    menu('แมวจรในสวน',it,{mw:'cat',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;if(x.k)return catFeed(x.k);
     if(x.a==='pet'){fx('mwmeow');fx('mwpurr',.7,.6);act('mwcat');return MW.tell('คุณย่อตัวลงลูบหัวแมวตัวสีส้ม มันหลับตาพริ้มแล้วครางเบาๆ')}MW.tell('ปิดเมนู')}})}catch(e){G.err++;MW.er('goods','เมนูแมว',e)}}
  const catTick=now=>{try{if(!MW.inMw||now<G.meowT)return;G.meowT=now+14000+Math.random()*22000;const p=catPt();if(!p)return;const d=Math.hypot(p.x-S.x,p.y-S.y);if(d>32||d<1)return;const A9=AUS();if(A9&&A9.fxAt)A9.fxAt('mwmeow',p.x,p.y,34,.5)}catch(e){G.err++}};
- /* ---------- เมนูกระเป๋า: ของใช้กด Enter แล้วใช้ ของกินบอกให้กด V (ระบบร่างคนธรรมดาเรียกจากเมนูกระเป๋า) ---------- */
+ /* ---------- เมนูกระเป๋า: ของใช้กด Enter แล้วใช้ ของกินกด Enter แล้วกิน (ระบบร่างคนธรรมดาเรียกจากเมนูกระเป๋า) ---------- */
  const bagEnt=id=>{try{if(usable(id)){const r=use(id);return {used:r,close:!have(id)}}}catch(e){G.err++;MW.er('goods','ใช้ของจากกระเป๋า',e)}return null};
  const bagTxt=id=>{const c=CAT[id];if(!c||!c.use)return '';const l=leftOf(id);return ((c.uses||1)>1?' ชิ้นที่เปิดอยู่ใช้ได้อีก '+l+' ครั้ง':'')+' กด Enter เพื่อ'+(c.use==='wipe'?'เช็ดหน้า':c.use==='mist'?'ฉีดหน้า':c.use==='cat'?'ให้แมว (ต้องอยู่ที่แมวจรในสวน)':'อ่าน')};
  /* ชุดเสียงที่ต้องถอดรหัสตามสิ่งที่ถืออยู่และที่อยู่ (ระบบเสียงถาม) */
@@ -21851,7 +21860,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const p=catPt();if(ct||(p&&Math.hypot(p.x-S.x,p.y-S.y)<=45))o.push('mwmeow','mwcate','mwpurr');
    const SH9=MW.sys.shop;if(SH9&&SH9.inStore&&SH9.inStore())o.push('mwtray','mwtong','mwtoast','mwpot','mwcupf','mwice','mwstraw')}catch(e){}return o};
  /* ---------- รอบ 252 (ผู้บงการสั่ง 20 ธ.ค. 2569 03:56 "ของเราเสียงมันซ้ำกันหลายอย่าง ไม่ว่าอันไหนเข้ากระเป๋าก็ซ้ำกันหมด ... ต้องฟังดูแล้วใส่"): เสียงประจำของแต่ละชนิด
-    ของทุกชิ้นในกระเป๋าของโลกปัจจุบันมีเสียงตามวัสดุของตัวเอง 13 แบบ: เสียงเก็บเข้ากระเป๋า (ตอนหยิบจากชั้น ซื้อที่แผง รับแก้วที่ร้านกาแฟ หยิบจากตู้เย็น) และเสียงหยิบออกมา (ตอนกด V กินหรือดื่ม และตอนเก็บเข้าตู้เย็น)
+    ของทุกชิ้นในกระเป๋าของโลกปัจจุบันมีเสียงตามวัสดุของตัวเอง 13 แบบ: เสียงเก็บเข้ากระเป๋า (ตอนหยิบจากชั้น ซื้อที่แผง รับแก้วที่ร้านกาแฟ หยิบจากตู้เย็น) และเสียงหยิบออกมา (ตอนกินหรือดื่มจากกระเป๋า และตอนเก็บเข้าตู้เย็น)
     ของกิน 9 ชนิดมีเสียงเคี้ยวของตัวเอง (ขนมกรุบกรอบ แครกเกอร์ ช็อกโกแลต ถั่ว ป๊อปคอร์น ลูกอม ผลไม้ ขนมปัง เนื้อ) แทนเสียงเคี้ยวกลางเดิม ไฟล์ 47 ไฟล์ r_lni... ฝังในชุดเสียงหลัก (tools/tests-r209/build252)
     จัดชนิดจากลักษณนามและชื่อของ (ของใหม่ที่เพิ่มทีหลังได้เสียงเองโดยไม่ต้องแก้ตารางนี้) ไฟล์ยังไม่ถอดรหัส ขอถอดแล้วคืน 0 ให้ระบบที่เรียกเล่นเสียงเดิมแทน จึงไม่มีจังหวะเงียบ
     ไฟล์ของชนิดที่อยู่ในกระเป๋าและเสียงเก็บทุกชนิดตอนอยู่ใกล้ร้าน ถอดรหัสไว้ก่อนทุก 2 วินาที (isTick) */
@@ -22783,7 +22792,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const LORE='โลกปัจจุบันคือโลกที่ปราณเหือดแห้งไปนานแล้ว ไม่มีใครฝึกตนได้ ผู้คนจึงคิดค้นเครื่องจักร ไฟฟ้า รถยนต์ และโทรศัพท์ใช้แทนวิชา ใครก้าวผ่านประตูมิติไป วิญญาณจะเข้าไปอยู่ในร่างคนธรรมดาของโลกนั้น ไม่มีวิชา ไม่มีลมปราณ เหาะไม่ได้ นั่งสมาธิไม่ได้ ของ เงิน และสัตว์อสูรของโลกผู้ฝึกตนติดตัวไปไม่ได้ กลับมาแล้วทุกอย่างคืนครบเหมือนเดิม ไม่มีอสูร ทั้งโลกปลอดภัย ประตูมิติบานนี้พาไปลานประตูมิติของย่านรื่นรมย์ กรุงเทพมหานคร';
  const TXT={
   closed:'ประตูมิติสู่โลกปัจจุบัน กรอบประตูเป็นโลหะเรียบเย็นเฉียบ ไม่มีลวดลายแบบค่ายกล ตอนนี้ปิดสนิท ยังใช้เดินทางไม่ได้ ผู้เฒ่าในหมู่บ้านเล่าว่าอีกฟากคือโลกที่ปราณเหือดแห้ง ผู้คนใช้เครื่องจักรแทนวิชา',
-  first:'คุณก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน วิญญาณของคุณอยู่ในร่างคนธรรมดาของโลกนี้ ไม่มีวิชา ไม่มีลมปราณ ของของโลกผู้ฝึกตนรออยู่ครบ ร่างนี้มีโทรศัพท์ กระเป๋าสตางค์ และเงินสดติดตัว กด I ดูของในกระเป๋า ข้างหน้าทางเหนือคือประตูมิติ เลยไปคือถนนเลียบเมือง ข้ามทางม้าลายกลางไปถึงประตูหมู่บ้านรื่นรมย์ ป้ายแผนที่ย่านอยู่ทางตะวันออก ห่าง 6 ก้าว ร้านสะดวกซื้อรื่นรมย์อยู่ถัดไปทางตะวันออก ซื้อของกินและหางานทำได้ที่นั่น กด M เลือกที่หมายแล้วเดินไปได้ กด G ดูงาน กด V กินและดื่ม กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา',
+  first:'คุณก้าวผ่านประตูมิติ ลืมตาขึ้นที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน วิญญาณของคุณอยู่ในร่างคนธรรมดาของโลกนี้ ไม่มีวิชา ไม่มีลมปราณ ของของโลกผู้ฝึกตนรออยู่ครบ ร่างนี้มีโทรศัพท์ กระเป๋าสตางค์ และเงินสดติดตัว กด I ดูของในกระเป๋า ข้างหน้าทางเหนือคือประตูมิติ เลยไปคือถนนเลียบเมือง ข้ามทางม้าลายกลางไปถึงประตูหมู่บ้านรื่นรมย์ ป้ายแผนที่ย่านอยู่ทางตะวันออก ห่าง 6 ก้าว ร้านสะดวกซื้อรื่นรมย์อยู่ถัดไปทางตะวันออก ซื้อของกินและหางานทำได้ที่นั่น กด M เลือกที่หมายแล้วเดินไปได้ กด G ดูงาน กด I เปิดกระเป๋า กินและดื่มของในนั้นได้ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา',
   arrive:'คุณก้าวผ่านประตูมิติ มายืนที่ลานประตูมิติ ย่านรื่นรมย์ กรุงเทพมหานคร โลกปัจจุบัน ในร่างคนธรรมดา',
   back:'เจ้าก้าวผ่านประตูมิติ กลับมายืนข้างประตูมิติในหมู่บ้านลำธารใส วิญญาณกลับเข้าร่างผู้ฝึกตน ปราณ วิชา และของทุกอย่างกลับมาครบเหมือนเดิม',
   kick:'โลกปัจจุบันยังไม่เปิดรับผู้มาเยือน ประตูมิติส่งเจ้ากลับหมู่บ้านลำธารใส',
@@ -22871,7 +22880,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'ของ เงิน อุปกรณ์ โอสถ สัตว์อสูร และผู้ติดตามของโลกผู้ฝึกตน ไม่ติดตัวไปโลกมนุษย์ ทุกอย่างรออยู่ครบ ไม่มีอะไรหาย',
   'ร่างในโลกมนุษย์มีของและเงินของโลกนั้นเอง บนดาวเหรินเจียนคือเงินอีแปะและของที่หาได้จากอาชีพ ในโลกปัจจุบันคือเงินบาท โทรศัพท์ และกระเป๋าสตางค์',
   'ในโลกมนุษย์ กด I ดูกระเป๋าของร่างนี้ กด H ฟังร่างกาย กด L ฟังว่าคุณเป็นใคร',
-  'ปุ่มของโลกผู้ฝึกตน เช่น ปุ่มเลขใช้วิชา C อุปกรณ์ Z นั่งสมาธิ B ทะลวงขั้น X เหาะ และปุ่มสำนัก ใช้ในโลกมนุษย์ไม่ได้ กดแล้วเงียบ ไม่มีเสียงตอบ ในโลกปัจจุบัน ปุ่ม V เป็นกินและดื่ม ปุ่ม G เป็นงานในเมือง ปุ่ม S เป็นทักษะชีวิตและสมรรถภาพ',
+  'ปุ่มของโลกผู้ฝึกตน เช่น ปุ่มเลขใช้วิชา C อุปกรณ์ Z นั่งสมาธิ B ทะลวงขั้น X เหาะ และปุ่มสำนัก ใช้ในโลกมนุษย์ไม่ได้ กดแล้วเงียบ ไม่มีเสียงตอบ ในโลกปัจจุบัน ปุ่ม G เป็นงานในเมือง ปุ่ม S เป็นทักษะชีวิตและสมรรถภาพ',
   'ปุ่มเดิน M แผนที่ Enter คุย แชท สหาย คู่มือ ข่าว และการตั้งค่า ใช้ได้เหมือนเดิมทุกโลก',
   'กลับโลกผู้ฝึกตนทางค่ายกลกลางเมืองหลินเจียง หรือทางประตูมิติบนลานประตูมิติ กลับแล้ววิญญาณเข้าร่างผู้ฝึกตน ขั้นพลัง วิชา ของ และสัตว์อสูรกลับมาเหมือนเดิมทุกอย่าง สัตว์อสูรที่ออกมาอยู่ก่อนไปจะออกมาอยู่ข้างตัวเอง',
   'โลกมนุษย์ไม่มีที่แลกเงินตราของโลกผู้ฝึกตน เงินของแต่ละโลกใช้ได้ในโลกนั้นเท่านั้น',
@@ -22911,8 +22920,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const TT9='ชีวิตในเมือง โลกปัจจุบัน รอบ 209';
  const G9=['ร้านสะดวกซื้อรื่นรมย์อยู่ริมถนนเลียบเมืองฝั่งใต้ ทางตะวันออกของลานประตูมิติ กด M เลือก ประตูทางเข้าร้านสะดวกซื้อรื่นรมย์ เดินไปถึงแล้วเดินลงใต้ผ่านประตูกระจกอัตโนมัติ ได้ยินเสียงประตูเลื่อนและเสียงกระดิ่ง ในร้านกด M เลือกจุดในร้านได้ทุกจุด และมีประตูทางออก',
   'ซื้อของ เดินไปที่ตู้แช่เครื่องดื่ม ตู้แช่ข้าวกล่อง หรือชั้นขนม กด Enter เลือกของแล้วกด Enter อีกครั้งเพื่อหยิบใส่ตะกร้า หยิบได้หลายชิ้น ตะกร้าใส่ได้ 15 ชิ้น แล้วเดินไปเคาน์เตอร์คิดเงิน กด Enter เลือก จ่ายเงิน ข้าวกล่องพนักงานอุ่นให้ จ่ายเงินสดเป็นบาทเท่านั้น เดินออกจากร้านโดยไม่จ่าย ของในตะกร้ากลับคืนร้าน',
-  'บะหมี่ถ้วยต้องเติมน้ำร้อนก่อน จ่ายเงินแล้วเดินไปมุมน้ำร้อนในร้าน กด Enter เลือก เติมน้ำร้อน รอ 3 นาที เกมบอกเมื่อเส้นนุ่ม แล้วกด V กิน',
-  'กด V เปิดเมนูกินและดื่ม บรรทัดแรกบอกความอิ่ม น้ำในร่างกาย และความสดชื่น บรรทัดถัดไปคือของกินแต่ละอย่างพร้อมผล กด Enter เพื่อกินหรือดื่มทีละชิ้น อิ่มมากแล้วกินไม่ลง เครื่องดื่มชูกำลังดื่มได้ไม่เกินวันละ 2 ขวดตามฉลาก',
+  'บะหมี่ถ้วยต้องเติมน้ำร้อนก่อน จ่ายเงินแล้วเดินไปมุมน้ำร้อนในร้าน กด Enter เลือก เติมน้ำร้อน รอ 3 นาที เกมบอกเมื่อเส้นนุ่ม แล้วกด I เลือกบะหมี่ถ้วยในกระเป๋า กด Enter กิน',
+  'กินและดื่มจากกระเป๋า กด I เลื่อนหาของกิน แต่ละบรรทัดบอกผลของการกิน กด Enter กินหรือดื่มทีละชิ้น กระเป๋าไม่ปิด กด Tab ไปหมวดอาหารหรือเครื่องดื่ม กด H ฟังร่างกาย อิ่มมากแล้วกินไม่ลง เครื่องดื่มชูกำลังดื่มได้ไม่เกินวันละ 2 ขวดตามฉลาก',
   'ค่าของร่างกาย ความอิ่มลดชั่วโมงละ 8 คะแนน น้ำในร่างกายลดชั่วโมงละ 6 คะแนน ความสดชื่นลดชั่วโมงละ 5 คะแนนครึ่ง ตามเวลาจริงระหว่างที่อยู่ในโลกปัจจุบัน เกมเตือนเมื่อเหลือ 50 30 และ 15 คะแนน ต่ำกว่า 15 ทำงานและออกกำลังกายไม่ได้ ไม่ตายและไม่เสียเงิน ระหว่างที่คุณออกจากเกมหรือไปโลกอื่น ร่างนี้ได้พัก ความสดชื่นกลับมาชั่วโมงละ 12 คะแนนครึ่ง',
   'งานส่งของ กด C เปิดโทรศัพท์ เลือกแอปไรเดอร์ส่งอาหาร แล้วเปิดรับงาน โทรศัพท์ดังเมื่อมีออเดอร์ กดรับแล้วไปรับถุงที่ป้ายรับสมัครงานในร้านสะดวกซื้อ พนักงานยื่นถุงให้และบอกบ้านเลขที่ กด G เลือก เดินอัตโนมัติไปจุดส่งของ ถึงหน้าบ้านแล้วกด Enter ได้ค่าส่ง 15 บาท บวกค่าระยะทาง ส่งทันเวลาอาจได้ทิป 10 หรือ 20 บาท แล้วรอออเดอร์ใหม่ ช่วงเที่ยงและช่วงเย็นออเดอร์เข้าถี่',
   'งานแคชเชียร์ เดินไปหลังเคาน์เตอร์ในร้าน กด Enter เริ่มกะ เมื่อได้ยินว่าลูกค้าวางของ กด Enter สแกนทีละชิ้นจนครบ ได้เงินตามจำนวนลูกค้าที่คิดเงินให้ คนละ 10 บาท ปล่อยลูกค้ารอนานเกิน 45 วินาทีลูกค้าเดินออก ครบ 3 คนผู้จัดการให้พักกะ เดินออกจากหลังเคาน์เตอร์หรือกด G เพื่อเลิกกะ',
@@ -23621,8 +23630,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
  kput('x','slot give auto brk hpchk insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtCat pvp shipSit');
  /* รอบ 209 (ผู้บงการสั่ง 6 ธ.ค. 2569 "ปุ่มของโลกเซียน กดในโลกมนุษย์แล้วไม่มีเสียง เพราะปุ่มพวกนั้นจะเอาไว้ใส่อะไรต่างๆ ในโลกมนุษย์"):
-    ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (V กินและดื่ม G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
- kput('mwx','eatMenu quest skills');
+    ชนิด mwx = ปุ่มของโลกผู้ฝึกตนที่ในโลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง (G งานในเมือง S ทักษะชีวิตและสมรรถภาพ) บนดาวเหรินเจียนยังปิดเงียบ */
+ kput('mwx','quest skills');kput('x','eatMenu');/* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 กดกินได้อยู่แล้วยังทำเมนูกินขึ้นมาอีก): กินและดื่มจากกระเป๋า (I) ทางเดียว เมนูปุ่ม V ของโลกปัจจุบันเอาออก */
  /* รอบ 210 ส่วนที่ 1 (ใบออกแบบ J210-1 ข้อ 7): ปุ่ม T ในโลกปัจจุบัน = ฟังรถและทางข้าม (คำสั่ง party ของโลกผู้ฝึกตน ทีมของผู้ฝึกตน ใช้ต่อในโลกผู้ฝึกตนเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
  kput('mwx','party');
  /* รอบ 216 (ผู้บงการสั่ง 11 ธ.ค. 2569): ปุ่ม Tab และ Shift Tab ในโลกปัจจุบัน = เลื่อนเลือกสิ่งรอบตัวฝั่งเดียวกับผู้เล่น (ในโลกผู้ฝึกตนเป็นการเลือกเป้าอสูรเหมือนเดิม บนดาวเหรินเจียนยังเงียบ) */
@@ -23649,29 +23658,27 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- คำสั่งของร่างคนธรรมดา ---------- */
  const RJ=()=>PV9.__RJ200;
  const ST=()=>MW.sys.state&&MW.sys.state.ST;
- /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด (ของกินยังใช้ปุ่ม V ตามเดิม) */
+ /* รอบ 218: ของใช้ที่ไม่ใช่ของกิน (ตารางสินค้ากลาง goodsSystem.js) กด Enter ในกระเป๋าแล้วใช้ได้เลย รายการบอกว่า Enter ทำอะไร ใช้แล้วรายการอัปเดตจำนวนทันที เมนูไม่ปิด */
  const bagIt=()=>{const T=ST(),E=MW.sys.econ,GD=MW.sys.goods,it=[];if(!T||!T.has())return it;const c=E&&E.cashTxt();if(c)it.push({t:c,a:'cash'});
   T.bagList().forEach(([k,q])=>{const d=T.MWI[k];it.push({t:(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น')+(GD&&GD.bagTxt?GD.bagTxt(k):''),k,n:d?d.n:k})});return it};/* รอบ 224: n ชื่อของ ให้ค้นของจับเฉพาะชื่อ */
  /* รอบ 225 (ผู้บงการสั่ง 13 ธ.ค. 2569 "ทำกระเป๋าทุกโลกก่อน" ต่อจากคำสั่ง 02:21 กระเป๋าแบบเกมต้นแบบ จัดหมวด ใช้เมนูเดียวกันทุกโลก ไม่ใช้ปุ่มเต็มไปหมด):
     โลกปัจจุบันและดาวเหรินเจียนส่งข้อมูลให้กระเป๋ากลาง (PV9.__BAGU ในไฟล์เกมหลัก ตัวเดียวกับโลกผู้ฝึกตน) ตามรูปแบบเดียวกัน P = w t empty cats money() all() acts(x)
     หน้าแรก เงิน ของที่ใช้บ่อย ของทั้งหมด หมวดที่มีของ ค้นหา / หน้าหมวด ของในหมวด / Enter ที่ของ เมนูของชิ้นนั้น ของที่ทำได้อย่างเดียวทำเลย / Esc ย้อนทีละหน้า
-    ค้นของในกระเป๋าของรอบ 224 ย้ายไปอยู่ในกระเป๋ากลาง ใช้ได้ทุกโลก (กฎเดิม ของตั้งแต่ 5 อย่าง จับเฉพาะชื่อของ) / ของกินและเครื่องดื่มกินจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม
+    ค้นของในกระเป๋าของรอบ 224 ย้ายไปอยู่ในกระเป๋ากลาง ใช้ได้ทุกโลก (กฎเดิม ของตั้งแต่ 5 อย่าง จับเฉพาะชื่อของ) / ของกินและเครื่องดื่มกินจากกระเป๋า (รอบ 266 เป็นทางเดียว ปุ่ม V เอาออก)
     กระเป๋าสำรองแบบรายการเดียว (bagMw0 bagRj0 อ่านอย่างเดียว) ใช้เฉพาะตอนกระเป๋ากลางพัง และตัวตรวจ b_bag225 ฟ้อง */
  const LIF=()=>MW.sys.life,GDS=()=>MW.sys.goods;
  const GVB={wipe:'เช็ดหน้า',mist:'ฉีดหน้า',cat:'ให้แมวกิน ต้องอยู่ที่แมวจรในสวน',news:'อ่าน',mag:'อ่าน'};
  const gUse=k=>{const G=GDS(),c=G&&G.CAT&&G.CAT[k];return c&&c.use?c:null};
  const mwCat=k=>{const L9=LIF(),F=L9&&L9.FOOD&&L9.FOOD[k];if(F)return F.d?'drink':'food';if(k==='noodle')return 'food';if(gUse(k))return 'use';if(k==='phone'||k==='wallet')return 'carry';return 'etc'};
- const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
+ const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();{const L9=LIF();if(L9&&L9.foodLine){const f9=L9.foodLine(k,q);if(f9)return f9}}/* รอบ 266: ของกินบอกผลของการกินในบรรทัดเดียว กด Enter กินเลย */let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
  const PVM={w:'mw',t:'กระเป๋าของ'+TX.body('mw'),empty:TX.emptyBag,
   cats:[['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
   money:()=>{const E=MW.sys.econ,c=E&&E.cashTxt();return c?{t:c}:null},
-  all:()=>{const T=ST();if(!T||!T.has())return [];return T.bagList().map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
+  all:()=>{const T=ST();if(!T||!T.has())return [];const L=T.bagList(),L9=LIF();try{if(L9&&L9.edible)L9.edible().forEach(a=>{if(!L.some(b=>b[0]===a[0]))L.push(a)})}catch(e){}/* รอบ 266: ขวดที่เปิดแล้วยังดื่มไม่หมดอยู่ในกระเป๋าด้วย แม้ขวดใหม่หมด (เดิมเห็นเฉพาะเมนูปุ่ม V) */return L.map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
   acts:x=>{const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
-   if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}},
-    {t:'ฟังรายละเอียด',stay:1,f:()=>{let t=x.t;try{const e=L9.eatItems().find(y=>y.k===k);if(e)t=e.t}catch(er){}say(t,1)}}]}
-   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}
-   if(k==='phone')return [{t:'เปิดโทรศัพท์',f:()=>{const P9=MW.sys.phone;if(P9&&P9.open)P9.open()}},{t:'ดูเวลา',stay:1,f:()=>{try{MW.sys.act.clock()}catch(e){say(x.t,1)}}}];
-   if(k==='wallet')return [{t:'ดูเงินในกระเป๋าสตางค์',f:()=>say('กระเป๋าสตางค์ของร่างนี้ มี'+(E?E.cashTxt():'เงินสด'),1)}];
+   if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}}]}
+   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}{const X9=MW.IU&&MW.IU[k];if(X9&&typeof X9.acts==='function'){const A9=X9.acts(x);if(Array.isArray(A9)&&A9.length)return A9}}/* รอบ 266: ของที่ระบบอื่นดูแลเอง (เช่น ร่ม) ลงทะเบียนที่ MW.IU[รหัสของ]={acts} */
+   if(k==='phone')return [{t:'ฟังรายละเอียด',f:()=>say(x.t+' กด C เพื่อใช้',1)}];/* รอบ 266: เปิดโทรศัพท์มีปุ่ม C อยู่แล้ว เวลามีปุ่ม Shift เท่ากับ เงินมีหน้าเงินของกระเป๋า ไม่ทำซ้ำในนี้ */
    return [{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]}};
  const rjB=()=>{const R0=RJ();try{return R0&&typeof R0.bagL==='function'?R0.bagL():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e);return null}};
  const PVR={w:'rj',t:'กระเป๋าของ'+TX.body('rj'),empty:TX.emptyBag,
@@ -23712,7 +23719,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'โลกปัจจุบันกินและดื่มจากกระเป๋าได้แล้ว ปุ่ม V ยังใช้ได้เหมือนเดิม ของใช้ เช่น ผ้าเย็น หนังสือพิมพ์ ใช้จากกระเป๋าได้เหมือนเดิม',
   'ปุ่มลัดเดิมยังใช้ได้ Tab และ Shift Tab ไปหมวดถัดไปหรือก่อนหน้า กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้',
   'ประกาศโดย รักษ์ขนม'];
- const GD225=NB225.slice(0,NB225.length-1).map(t=>/^กระเป๋าแบบเดียวกันทุกโลก/.test(t)?t.replace('ใช้แค่ลูกศรขึ้นลง Enter และ Esc ไม่ต้องจำปุ่มอื่น','ใช้ลูกศรขึ้นลง Enter Esc และ Tab'):/^หน้าแรกของกระเป๋า/.test(t)?NB250[1]:/^กด Esc ย้อน/.test(t)?NB250[0]+' '+NB250[2]:/^ปุ่มลัดเดิม/.test(t)?'ปุ่มลัด: กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้':t);/* รอบ 250: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 เดิมเก็บไว้ตามจริง */
+ const GD225=NB225.slice(0,NB225.length-1).map(t=>/^กระเป๋าแบบเดียวกันทุกโลก/.test(t)?t.replace('ใช้แค่ลูกศรขึ้นลง Enter และ Esc ไม่ต้องจำปุ่มอื่น','ใช้ลูกศรขึ้นลง Enter Esc และ Tab'):/^หน้าแรกของกระเป๋า/.test(t)?NB250[1]:/^กด Esc ย้อน/.test(t)?NB250[0]+' '+NB250[2]:/^โลกปัจจุบันกินและดื่ม/.test(t)?'โลกปัจจุบันกินและดื่มจากกระเป๋าทางเดียว แต่ละบรรทัดบอกผลของการกิน กด Enter กินหรือดื่มเลย ของใช้ เช่น ผ้าเย็น หนังสือพิมพ์ ก็ใช้จากกระเป๋า':/^ปุ่มลัดเดิม/.test(t)?'ปุ่มลัด: กดตัวอักษรตัวแรกของชื่อเพื่อกระโดดไปหา โลกผู้ฝึกตน Delete ทิ้ง Space ส่งให้ผู้เล่นที่ยืนใกล้':t);/* รอบ 250: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 เดิมเก็บไว้ตามจริง */
  const old225=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<225};
  const nPut225=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r224'))return 0;/* วางหลังข่าวรอบ 224 ลงแล้วเท่านั้น (ระบบรถวางข่าวรอบ 224 ในลูปเกม) ลำดับจึงแน่นอน */const o=NEWS.find(n=>n&&n.gd==='r225'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old225(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-13',c:[C_SYS],gd:'r225',h:H225,b:NB225.slice()});return 1}catch(e){MW.er('body','ข่าวรอบ 225',e)}return 0};
@@ -23724,12 +23731,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   else{let b='';try{const L9=MW.sys.life;b=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){MW.er('body','อ่านค่าของร่างกาย',e)}t+=' '+(b||'สุขภาพปกติ')}return t+' ไม่มีพลังชีวิตและลมปราณแบบผู้ฝึกตน'};/* รอบ 209: ร่างในโลกปัจจุบันบอกความอิ่ม น้ำ ความสดชื่น และสมรรถภาพ */
  const whoTxt=w=>{let m='';try{if(w==='mw'){const E=MW.sys.econ;m=E?E.cashTxt():''}else{const R0=RJ(),b=R0&&typeof R0.bag==='function'?R0.bag():null;m=Array.isArray(b)&&b[0]?b[0]:''}}catch(e){}
   return (w==='mw'?'คุณ':'เจ้า')+'อยู่ในร่างคนธรรมดาของ'+WN[w]+' ชื่อ '+String(S.pname||'')+(m?' '+m:'')+' กด I ดูของในกระเป๋าของร่างนี้ '+TX.keep+' '+TX.acct};
- const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด V กินและดื่ม กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
+ const naviTxt=w=>w==='mw'?'ในโลกปัจจุบัน กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด T ฟังรถและทางข้าม กด I เปิดกระเป๋า กินและดื่มของในนั้นได้ กด G ดูงานในเมือง กด S ฟังทักษะชีวิตและสมรรถภาพ กด H ฟังร่างกาย กด Shift เท่ากับ ฟังเวลา กด U อ่านคู่มือโลกปัจจุบัน กลับโลกผู้ฝึกตนทางประตูมิติบนลานประตูมิติ'
   :'บนดาวเหรินเจียน กดขีดกลาง เปิดสมุดอาชีพ กด M เลือกที่หมายแล้วกด Enter เดินไปเอง กด U อ่านคู่มือ กลับโลกผู้ฝึกตนทางลานค่ายกลกลางเมือง';
  const RT={bag:w=>w==='mw'?bagMw():bagRj(),body:w=>say(bodyTxt(w)),who:w=>say(whoTxt(w),1),navi:w=>say(naviTxt(w),1)};
  /* ตัวกั้นคำสั่ง: คืน true = ไฟล์นี้จัดการแล้ว (ปิดหรือใช้คำสั่งของร่างคนธรรมดา) ตัวรับปุ่มต้องไม่ทำคำสั่งเดิม / false = ทำคำสั่งเดิมตามปกติ */
  /* รอบ 209: คำสั่งของชีวิตในเมือง (ชนิด mwx) ในโลกปัจจุบัน */
- const MWR={eatMenu:()=>{const L9=MW.sys.life;if(L9)L9.eatMenu()},quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
+ const MWR={quest:()=>{const J9=MW.sys.job;if(J9)J9.jobMenu()},skills:()=>{const L9=MW.sys.life;if(L9)L9.statMenu()},
   party:()=>{const T9=MW.sys.traffic;if(T9)T9.listen()},
   equip:()=>{const P9=MW.sys.phone;if(P9&&P9.open)P9.open()},/* รอบ 219: C โทรศัพท์มือถือ */
   tgtN:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(1)},tgtP:()=>{const W9=MW.sys.world;if(W9&&W9.tab)W9.tab(-1)},   med:()=>{const L9=MW.sys.life;if(L9&&L9.floorSit)L9.floorSit()},fly:()=>{const L9=MW.sys.life;if(L9&&L9.emoMenu)L9.emoMenu()}};/* รอบ 260: Z นั่งพื้น X ท่าทางและเสียง *//* รอบ 210: T ฟังรถและทางข้าม */
@@ -23748,21 +23755,56 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const CTXOK={walk:1,door:1,npc:1,pend:1};
  const mwCtx=o=>{const L9=MW.sys.life,J9=MW.sys.job,add=(t,f,k,cue)=>o.push([t,f,k,!!cue]);const j=J9?J9.J:null;
   /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:46 "คอนโดผมมันเด้งตลอดเวลา ปุ่มมันเด้ง ... เข้าไปคือไม่เกี่ยวกับโลกภายนอก"): ในคอนโดมีเฉพาะปุ่มของข้างใน (เมนูในคอนโด ลุก กิน) ไม่มีปุ่มของโลกข้างนอก ปุ่มไม่ขึ้นเสียงซ้ำ */
-  {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;add('เมนูใน'+HM.CN,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':'ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);return}}
+  {const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){o.length=0;const t9=HM.entTxt?HM.entTxt():'';if(t9)add(t9,()=>HM.bMenu(),'mwcondo',0);if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':'ลุกจาก'+(L9.L.sit.w||'ม้านั่ง'),()=>L9.sitEnd(1),'mwsit');return}}
   {const P9=MW.sys.phone;if(P9&&P9.ctx)P9.ctx(add)}/* รอบ 219: ปุ่มตามสถานการณ์ของโทรศัพท์ (ขึ้นซ้อนท้ายวิน รับออเดอร์ ไปรับของที่ร้าน) */
   {const CR9=MW.sys.car;if(CR9&&CR9.ctx)CR9.ctx(add)}/* รอบ 223: ปุ่มของรถยนต์เช่า */{const BK=MW.sys.bike;if(BK&&BK.ctx)BK.ctx(add)}
-  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (สั่งเครื่องดื่ม รับออเดอร์ ชง เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
+  {const CR=MW.sys.career;if(CR&&CR.ctx)CR.ctx(add)}{const CF=MW.sys.cafe;if(CF&&CF.ctx)CF.ctx(add)}/* รอบ 221: ปุ่มตามสถานการณ์ของร้านกาแฟ (รับออเดอร์ เสิร์ฟ) *//* รอบ 218: ปุ่มตามสถานการณ์ของอาชีพใหม่ (เดินไปจุดต่อไป ฟังงาน ทำงานตรงนี้) *//* รอบ 213: เมนูรถมอเตอร์ไซค์ (มือถือใช้แทนปุ่มตัวเลขและลูกศร) */
   if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('ล็อกเป้าหมาย '+j.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')},'mwdel',1)}
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้าให้ลูกค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
   if(j&&j.k==='park')add('ฟังทิศของขยะชิ้นที่ใกล้ที่สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
-  if(j&&j.k)add('ดูงานที่ทำอยู่',()=>J9.jobMenu(),'mwjob');
-  if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
-  if(L9&&L9.edible().length&&(L9.get('hun')<=500||L9.get('thi')<=500))add('กินหรือดื่มของในกระเป๋า',()=>L9.eatMenu(),'mweat',1);
+    if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
   /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
   const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};
- const hwCtx=L=>{try{const w=hw();if(!Array.isArray(L))return null;if(!w){const CR9=MW.sys.car;return CR9&&CR9.owCtx?CR9.owCtx(L):null}/* รอบ 230: โลกผู้ฝึกตน ปุ่มของรถต่อท้าย นั่งในรถเหลือเฉพาะปุ่มรถ */const o=L.filter(a=>a&&CTXOK[a[2]]).map(a=>a[2]==='npc'?[String(a[0]).replace(/^คุยกับ /,'ตรงนี้ ').replace(/\s*\(กด Enter[^)]*\)/,''),a[1],a[2],a[3]]:a);if(w==='mw')mwCtx(o);else{const CR9=MW.sys.car;if(CR9&&CR9.owCtx){const o2=CR9.owCtx(o);if(Array.isArray(o2)){o.length=0;o2.forEach(a=>o.push(a))}}}/* รอบ 230: ดาวเหรินเจียน ปุ่มของรถ */BS.ctx=(BS.ctx||0)+1;return o}catch(e){BS.err++;MW.er('body','ปุ่มตามสถานการณ์',e);return null}};
- /* รอบ 209: ป้ายของปุ่ม V G S ในเมนูโทรศัพท์และแผงปุ่มสัมผัส เปลี่ยนตามโลก (อยู่ในโลกปัจจุบันเป็นชื่อคำสั่งของชีวิตในเมือง ออกแล้วคืนป้ายเดิมของโลกผู้ฝึกตน) */
- const MWL={KeyV:['กินและดื่ม (V)','กินและดื่ม'],KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต'],KeyT:['ฟังรถและทางข้าม (T)',''],KeyC:['โทรศัพท์มือถือ (C)','โทรศัพท์'],KeyZ:['นั่งลงหรือลุกขึ้น (Z)','นั่งหรือลุก'],KeyX:['ท่าทางและเสียง (X)','ท่าทาง']};/* รอบ 260 *//* รอบ 219: ปุ่ม C *//* รอบ 210: ปุ่ม T บนแผงปุ่มสัมผัสเป็นของระบบจราจร (มีเฉพาะในโลกปัจจุบัน) ป้ายว่าง = ไม่แตะแผงปุ่ม */
+ /* ---------- รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 การกระทำหนึ่งอย่างทำได้จากปุ่มเดียวก็จบ กฎเหล็กข้อ 16): หน้าจอโทรศัพท์ของโลกมนุษย์ ----------
+    1 หมวดมีเฉพาะปุ่มที่โลกนั้นใช้ได้ (ชนิดคำสั่งใน KC) ปุ่มของโลกผู้ฝึกตนที่กดแล้วเงียบไม่ขึ้น / 2 ปุ่มหน้าหลัก (เดิน 4 ปุ่มด่วน ข้อความย้อนหลัง) ไม่ขึ้นซ้ำในหมวด
+    3 สิ่งที่ปุ่มโต้ตอบ (Enter) จะทำตอนนี้ขึ้นเป็นป้ายของปุ่มโต้ตอบ ไม่ขึ้นเป็นปุ่มตามสถานการณ์อีกปุ่ม (ENT) / 4 คำสั่งที่มีปุ่มตามสถานการณ์อยู่แล้วไม่ขึ้นในหมวด (MCX)
+    5 ขับรถอยู่ ปุ่มเดิน 6 ปุ่มเป็นปุ่มขับรถ (ระบบรถบอกป้ายและสิ่งที่ทำทาง drvPad) ไม่มีปุ่มเร่ง เบรก เลี้ยว ซ้ำอีกชุด
+    ปุ่มใหม่ใน MAIN ที่ยังไม่ได้จัดหมวดไปอยู่หมวดกิจกรรมเอง ไม่หาย */
+ const MG={mw:[['me','ตัวคุณและงาน',['KeyC','KeyG','KeyH','KeyS','KeyZ','KeyX','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','Tab','S+Tab','KeyR','S+Equal','KeyW','S+KeyS']],
+   ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]],
+  rj:[['me','ตัวเจ้าและงาน',['Minus','KeyH','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','KeyR','S+Equal','KeyW','S+KeyS']],
+   ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]]};
+ const MLB={mw:{KeyH:'ฟังร่างกาย ความอิ่ม น้ำ ความสดชื่น',KeyL:'ข้อมูลของคุณ',Tab:'เลือกสิ่งรอบตัวถัดไป','S+Tab':'เลือกสิ่งรอบตัวก่อนหน้า',KeyR:'ตอนนี้อยู่ที่ไหน','S+KeyN':'เดินไปที่เป้าหมายที่เลือกไว้',KeyN:'ฟังทิศและระยะถึงเป้าหมาย',KeyW:'หันหน้าไปทางทิศเหนือ',KeyZ:'นั่งลงกับพื้น',Enter:'โต้ตอบ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'},
+  rj:{KeyH:'ฟังร่างกาย',KeyL:'ข้อมูลของเจ้า',KeyR:'ตอนนี้อยู่ที่ไหน',Minus:'สมุดอาชีพและกิจการ',KeyW:'หันหน้าไปทางทิศเหนือ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'}};
+ const IRR={climbUp:1,climbDn:1,trackNear:1,dmgMode:1,npcrank:1};/* คำสั่งที่กดได้แต่ไม่มีความหมายในโลกมนุษย์ (ปีนเขา ตามอสูร ความเสียหาย อันดับ) ไม่ขึ้นบนหน้าจอโทรศัพท์ */
+ const HOME9=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','Enter','KeyA','KeyM','KeyI','Quote'];/* อยู่หน้าหลักแล้ว (Quote = ปุ่มข้อความย้อนหลัง) */
+ const MCX={mw:['KeyT','Backspace'],rj:[]};/* มีปุ่มตามสถานการณ์ขึ้นเองตอนใช้ได้: ฟังรถก่อนข้ามถนน / เรียกรถมาข้างตัว */
+ const cmdOf=c=>{try{return KEYS[keyName({code:c.replace('S+',''),shiftKey:c.startsWith('S+')})]||''}catch(e){return ''}};
+ const useOk=(c,w)=>{const a=cmdOf(c),k=KC[a];if(!a||IRR[a])return false;if(a==='rj200')return w==='rj';return k==='ok'||k==='bag'||k==='body'||k==='who'||k==='navi'||(k==='mwx'&&w==='mw'&&!!MWR[a])};
+ const MP={sig:'',G:null,cx:{},ent:null,entK:'',cueT:0,sit:0};
+ const mobW=()=>{const w=hw();if(!w){const CR9=MW.sys.car,p=!MW.inMw&&CR9&&CR9.drvPad?CR9.drvPad():null;if(!p)return null;const lab={},act={};Object.keys(p).forEach(c=>{lab[c]=p[c][0];if(p[c][1])act[c]=p[c][1]});return {G:null,lab,act}}/* ขับรถเช่าอยู่ในโลกผู้ฝึกตน: ปุ่มเดินเป็นปุ่มขับรถเหมือนกัน */const sit=w==='mw'&&MW.sys.life&&MW.sys.life.L&&MW.sys.life.L.sit?1:0,st9=(()=>{const g=MOBG.find(x=>x&&x[0]==='set');return g&&Array.isArray(g[2])?g[2]:[]})(),sg=w+sit+'|'+MAIN.length+'|'+st9.length;
+  if(!MP.G||MP.sig!==sg){MP.sig=sg;const put9={};HOME9.concat(MCX[w]).forEach(c=>{put9[c]=1});if(sit)put9.KeyZ=1;/* นั่งอยู่ มีปุ่ม ลุก ขึ้นเอง */
+   const G=MG[w].map(g=>[g[0],g[1],(g[2]||st9).filter(c=>{if(put9[c]||!useOk(c,w)||!MAIN.some(m=>m&&m[1]===c))return false;put9[c]=1;return true})]);
+   const et=G.find(g=>g[0]==='etc');MAIN.forEach(m=>{if(m&&!put9[m[1]]&&useOk(m[1],w)){put9[m[1]]=1;et[2].push(m[1])}});MP.G=G.filter(g=>g[2].length)}
+  const lab=Object.assign({},MLB[w]),act={};
+  if(MP.ent){lab.Enter='โต้ตอบ: '+MP.ent[0];act.Enter=()=>{try{mobCtxList()}catch(e){}/* คิดใหม่ตอนกด ป้ายเก่าไม่ทำของที่ผ่านไปแล้ว */const q=MP.ent;if(q)q[1]();else mobDo('Enter')}}
+  if(w==='mw'){for(const n of ['car','bike']){const V9=MW.sys[n],p=V9&&V9.drvPad?V9.drvPad():null;if(p){Object.keys(p).forEach(c=>{lab[c]=p[c][0];if(p[c][1])act[c]=p[c][1]});break}}}
+  return {G:MP.G,lab,act}};
+ const cxOn=k=>MP.cx[k]===1;
+ /* ของที่ปุ่มโต้ตอบทำได้ตอนนี้ เลือกอันเดียวขึ้นป้าย: รถหรือวินที่ยืนข้าง (ตัวรับปุ่มถามรถก่อน เว้นยืนทับจุดที่กดได้) แล้วงานที่ทำอยู่ แล้วประตูและคน */
+ const ENTV={mwrdgo:1,mwrc13:1,mwrc22:1,mwbk9:1},ENTJ={mwscan:1,mwcrord:1,mwcondo:1},ENTB={pend:1,door:1,npc:1};
+ const entPick=o=>{let i=-1;const on=()=>{try{return W.some(q=>q&&q.mw&&!q.crv&&q.x===S.x&&q.y===S.y)}catch(e){return false}},f=T=>o.findIndex(a=>a&&T[a[2]]);
+  i=f(ENTJ);if(i<0&&!(f(ENTB)>=0&&on()))i=f(ENTV);if(i<0)i=f(ENTB);if(i<0)i=f(ENTV);const e=i>=0?o[i]:null;if(e)o.splice(i,1);for(let k=o.length-1;k>=0;k--)if(o[k]&&ENTB[o[k][2]])o.splice(k,1);
+  MP.ent=e?[String(e[0]).replace(/^ตรงนี้ /,'').replace(/\s*\((?:Enter|กด Enter[^)]*)\)\s*$/,''),e[1]]:null;const kk=e?e[2]:'';if(e&&e[3]&&!MP.entK&&Date.now()-MP.cueT>1500){MP.cueT=Date.now();try{sfx('toggle')}catch(x){}}MP.entK=kk;return o};
+ /* ตัวตรวจของกฎเหล็กข้อ 16 (กฎ b_one266): ผังปุ่มโทรศัพท์ของโลกที่ยืนอยู่ ไม่มีปุ่มซ้ำ ไม่มีปุ่มที่กดแล้วไม่ทำอะไร คำสั่งที่ใช้ได้กดได้ครบทุกคำสั่ง และเมนูกินแยกจากกระเป๋าไม่กลับมา */
+ const oneBad=()=>{const o=[];try{const w=hw();if(MWR.eatMenu||KC.eatMenu!=='x')o.push('เมนูกินแยกจากกระเป๋ากลับมา');if(!w)return o;const q=mobW();if(!q){o.push('ไม่มีผังปุ่มของโลกนี้');return o}const sn={};HOME9.forEach(c=>{sn[c]=1});
+   q.G.forEach(g=>g[2].forEach(c=>{if(sn[c])o.push('ปุ่มซ้ำ '+c);sn[c]=1;if(!useOk(c,w))o.push('ปุ่มที่กดแล้วไม่ทำอะไร '+c)}));const sit=!!(MW.sys.life&&MW.sys.life.L&&MW.sys.life.L.sit);
+   MAIN.forEach(m=>{if(m&&useOk(m[1],w)&&!sn[m[1]]&&MCX[w].indexOf(m[1])<0&&!(m[1]==='KeyZ'&&sit))o.push('คำสั่งที่ไม่มีปุ่ม '+m[1])});
+   Object.keys(q.lab).forEach(c=>{if(typeof q.lab[c]!=='string'||!q.lab[c].trim()||BAD.test(q.lab[c]))o.push('ป้ายปุ่มเสีย '+c)})}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
+ const hwCtx=L=>{try{const o=hwCtx0(L);if(!hw()){MP.ent=null;MP.entK='';MP.cx={};return o}if(!Array.isArray(o))return o;entPick(o);MP.cx={};o.forEach(a=>{if(a)MP.cx[a[2]]=1});return o}catch(e){BS.err++;MW.er('body','ปุ่มโต้ตอบบนโทรศัพท์',e);return null}};
+ const hwCtx0=L=>{try{const w=hw();if(!Array.isArray(L))return null;if(!w){const CR9=MW.sys.car;return CR9&&CR9.owCtx?CR9.owCtx(L):null}/* รอบ 230: โลกผู้ฝึกตน ปุ่มของรถต่อท้าย นั่งในรถเหลือเฉพาะปุ่มรถ */const o=L.filter(a=>a&&CTXOK[a[2]]).map(a=>a[2]==='npc'?[String(a[0]).replace(/^คุยกับ /,'ตรงนี้ ').replace(/\s*\(กด Enter[^)]*\)/,''),a[1],a[2],a[3]]:a);if(w==='mw')mwCtx(o);else{const CR9=MW.sys.car;if(CR9&&CR9.owCtx){const o2=CR9.owCtx(o);if(Array.isArray(o2)){o.length=0;o2.forEach(a=>o.push(a))}}}/* รอบ 230: ดาวเหรินเจียน ปุ่มของรถ */BS.ctx=(BS.ctx||0)+1;return o}catch(e){BS.err++;MW.er('body','ปุ่มตามสถานการณ์',e);return null}};
+ /* รอบ 209: ป้ายของปุ่ม G S ในเมนูโทรศัพท์และแผงปุ่มสัมผัส เปลี่ยนตามโลก (อยู่ในโลกปัจจุบันเป็นชื่อคำสั่งของชีวิตในเมือง ออกแล้วคืนป้ายเดิมของโลกผู้ฝึกตน) */
+ const MWL={KeyG:['งานในเมือง (G)','งานในเมือง'],KeyS:['ทักษะชีวิตและสมรรถภาพ (S)','ทักษะชีวิต'],KeyT:['ฟังรถและทางข้าม (T)',''],KeyC:['โทรศัพท์มือถือ (C)','โทรศัพท์'],KeyZ:['นั่งลงหรือลุกขึ้น (Z)','นั่งหรือลุก'],KeyX:['ท่าทางและเสียง (X)','ท่าทาง']};/* รอบ 260 *//* รอบ 219: ปุ่ม C *//* รอบ 210: ปุ่ม T บนแผงปุ่มสัมผัสเป็นของระบบจราจร (มีเฉพาะในโลกปัจจุบัน) ป้ายว่าง = ไม่แตะแผงปุ่ม */
  const RL={on:0,n:0,main:new Map(),pad:{}};
  const relabel=on=>{let f=0;try{Object.keys(MWL).forEach(c=>{MAIN.forEach(m=>{if(!m||m[1]!==c)return;if(on&&!RL.main.has(m))RL.main.set(m,m[0]);if(!RL.main.has(m))return;const want=on?MWL[c][0]:RL.main.get(m);if(m[0]!==want){m[0]=want;f++}});
     const P=$('pad'),b=MWL[c][1]&&P&&P.querySelector('[data-code="'+c+'"]');if(b){if(on&&!RL.pad[c])RL.pad[c]=[b.textContent,b.getAttribute('aria-label')];if(RL.pad[c]){const t=on?MWL[c][1]:RL.pad[c][0],al=on?'ปุ่ม '+MWL[c][1]:RL.pad[c][1];if(b.textContent!==t){b.textContent=t;f++}if(b.getAttribute('aria-label')!==al){b.setAttribute('aria-label',al);f++}}}});
@@ -23786,15 +23828,16 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const srcOk=()=>{const o=[];try{const h=typeof HOOK.handle0==='function'?HOOK.handle0.toString():'';/* handle ถูกห่อด้วยตัวถามรหัสของรอบ 193 อ่านตัวต้นฉบับที่เก็บไว้ */if((h.match(/__MW\.hwKey/g)||[]).length<8)o.push('ตัวรับปุ่ม');if(!spdMul.toString().includes('__MW'))o.push('ความเร็วเดิน');
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};
- MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
- MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagMw0,bagRj0,bagOpen,PVM,PVR,mwCat,mwLine,rjB,H225,TT225,NB225,GD225,nPut225,newsOk225,gOpen225,gPut225,/* รอบ 225 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,
-  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;gPut225();gPut250()},start:()=>{gPut225();gPut250();setTimeout(()=>{gPut225();gPut250()},4000)},
+ MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.mobW=mobW;MW.cxOn=cxOn;MW.IU=MW.IU||{};MW.hwTxt=(k,w)=>{w=w||hw()||'mw';const v=TX[k];return typeof v==='function'?v(w):String(v||'')};
+ MW.reg('body',{WN,WP,KC,LB,TX,BS,HC,at,hw,hwKey,msg,clean,leak,unk,srcOk,bagMw,bagIt,bagRj,bagMw0,bagRj0,bagOpen,PVM,PVR,mwCat,mwLine,rjB,H225,TT225,NB225,GD225,nPut225,newsOk225,gOpen225,gPut225,/* รอบ 225 */bodyTxt,whoTxt,naviTxt,ALLT,tick,MWR,MWL,RL,relabel,labOk,hwCtx,mwCtx,CTXOK,CLOSERS,MG,MLB,IRR,HOME9,MCX,MP,mobW,cxOn,cmdOf,useOk,entPick,oneBad,/* รอบ 266 */
+  init:()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx;MW.mobW=mobW;MW.cxOn=cxOn;MW.IU=MW.IU||{};gPut225();gPut250()},start:()=>{gPut225();gPut250();setTimeout(()=>{gPut225();gPut250()},4000)},
   dgh:is=>{try{ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))is.push('ร่างคนธรรมดา: ข้อความเสีย '+String(t).slice(0,40))});unk().forEach(a=>is.push('ร่างคนธรรมดา: คำสั่ง '+a+' ยังไม่ได้จัดชนิดในโลกมนุษย์'));
    srcOk().forEach(w=>is.push('ร่างคนธรรมดา: ฟังก์ชันต้นฉบับไม่ได้ถามโลกมนุษย์ '+w));Object.keys(KC).forEach(a=>{if((KC[a]==='x'||KC[a]==='mwx')&&!LB[a])is.push('ร่างคนธรรมดา: คำสั่งที่ปิด '+a+' ไม่มีชื่อ')})}
    catch(e){is.push('ร่างคนธรรมดา: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'body'},o||{}));
  R('b_api','ช่องถามโลกมนุษย์ (MW.hw MW.hwKey MW.hwCtx) ชี้มาที่ระบบร่างคนธรรมดา',()=>MW.hw===hw&&MW.hwKey===hwKey&&MW.hwAt===at&&MW.hwCtx===hwCtx,()=>{MW.hw=hw;MW.hwAt=at;MW.hwKey=hwKey;MW.hwCtx=hwCtx});
- R('b_lab','ป้ายปุ่ม V G S ในเมนูโทรศัพท์ตรงกับโลกที่อยู่ (โลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง โลกอื่นเป็นป้ายเดิม)',labOk,()=>{relabel(hw()==='mw')},{g:1500});
+ R('b_one266','หนึ่งการกระทำมีปุ่มเดียว: ผังปุ่มโทรศัพท์ของโลกมนุษย์ไม่มีปุ่มซ้ำ ไม่มีปุ่มที่กดแล้วเงียบ และกินได้จากกระเป๋าทางเดียว (กฎเหล็กข้อ 16)',()=>oneBad().length===0,()=>{MP.G=null;MP.sig=''},{g:3000});
+ R('b_lab','ป้ายปุ่ม G S ในเมนูโทรศัพท์ตรงกับโลกที่อยู่ (โลกปัจจุบันเป็นคำสั่งของชีวิตในเมือง โลกอื่นเป็นป้ายเดิม)',labOk,()=>{relabel(hw()==='mw')},{g:1500});
  R('b_mwx','คำสั่งของชีวิตในเมืองทุกตัว (ชนิด mwx) มีตัวรับในโลกปัจจุบัน และระบบเจ้าของลงทะเบียนแล้ว',()=>Object.keys(KC).filter(a=>KC[a]==='mwx').every(a=>typeof MWR[a]==='function')&&!!MW.sys.life&&!!MW.sys.job&&!!MW.sys.traffic&&!!MW.sys.phone,null,{s:1,g:3000});
  R('b_ctx','เมนูโทรศัพท์ถามระบบร่างคนธรรมดาก่อนแสดงปุ่มตามสถานการณ์ (ฟังก์ชันต้นฉบับ mobCtxList)',()=>{try{return typeof mobCtxList==='function'&&mobCtxList.toString().includes('__MW.hwCtx')}catch(e){return false}},null,{s:1});
  R('b_kc','ทุกคำสั่งในตารางปุ่มมีชนิดสำหรับโลกมนุษย์ (คำสั่งใหม่ต้องจัดชนิดก่อนลงเว็บ)',()=>unk().length===0,null,{g:8000});
@@ -23833,10 +23876,10 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const RATE={awake:{hun:-80,thi:-60,ene:-55},away:{hun:-40,thi:-30,ene:125},nap:{hun:-40,thi:-30,ene:125},sit:{hun:-80,thi:-60,ene:20},bed:{hun:-40,thi:-30,ene:200}};/* รอบ 211: นอนหลับบนเตียงในห้องคอนโด ฟื้นความสดชื่นเร็วกว่างีบบนม้านั่ง (ข้อเสนอของหัวหน้าวิศวกร) */
  const AWAYMIN=300000,AFLOOR=300,CRIT=150,REMIND=1800000,FCAP=15,FIT0=350,FITKEEP=850,REVIVE=500,FALLS='r_mwfall_1';/* รอบ 216: FITKEEP สมรรถภาพถึงระดับนักกีฬาแล้วไม่ลดลงอีก REVIVE ค่าหลังฟื้นจากหมดสติ */
  const lvl=v=>v<=0?4:v<=150?3:v<=300?2:v<=500?1:0;
- const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
-  thi:['','เริ่มคอแห้ง','กระหายน้ำมาก','ปากแห้งจนเวียนหัว งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องดื่มน้ำก่อน กด V','ร่างกายขาดน้ำ ต้องดื่มน้ำเดี๋ยวนี้'],
+ const NTX={hun:['','เริ่มหิวแล้ว','หิวมาก ท้องร้อง','หิวจนมือสั่น งานและการออกกำลังกายทำไม่ไหวแล้ว หาอะไรกินก่อน กด I เลือกของกินในกระเป๋า หรือไปซื้อที่ร้านสะดวกซื้อ','ไม่มีอะไรตกถึงท้องนานเกินไป ร่างกายอ่อนแรงมาก ต้องกินเดี๋ยวนี้'],
+  thi:['','เริ่มคอแห้ง','กระหายน้ำมาก','ปากแห้งจนเวียนหัว งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องดื่มน้ำก่อน กด I เลือกเครื่องดื่มในกระเป๋า','ร่างกายขาดน้ำ ต้องดื่มน้ำเดี๋ยวนี้'],
   ene:['','เริ่มเพลีย','ง่วงและเพลียมาก','ง่วงจนตาจะปิด งานและการออกกำลังกายทำไม่ไหวแล้ว ต้องพักก่อน นั่งพักหรืองีบที่ม้านั่งในสวนได้','หมดแรง ร่างกายต้องการพักผ่อนเดี๋ยวนี้']};
- const NOGO={hun:'หิวจนมือสั่น ทำไม่ไหว หาอะไรกินก่อน กด V ดูของกินในกระเป๋า',thi:'กระหายน้ำจนเวียนหัว ทำไม่ไหว ดื่มน้ำก่อน กด V',ene:'ง่วงและเพลียเกินไป ทำไม่ไหว นั่งพักหรืองีบที่ม้านั่งในสวนก่อน'};
+ const NOGO={hun:'หิวจนมือสั่น ทำไม่ไหว หาอะไรกินก่อน กด I เลือกของกินในกระเป๋า',thi:'กระหายน้ำจนเวียนหัว ทำไม่ไหว ดื่มน้ำก่อน กด I เลือกเครื่องดื่มในกระเป๋า',ene:'ง่วงและเพลียเกินไป ทำไม่ไหว นั่งพักหรืองีบที่ม้านั่งในสวนก่อน'};
  const L={live:0,T:0,acc:{hun:0,thi:0,ene:0},rem:{},n:0,err:0,away:0,eat:0,sit:null,ex:null,exDone:0,noodT:0,lap:{seq:[],dir:0,t0:0,s0:0,last:-1,n:0,rej:0}};
  const get=k=>{try{const ST=STM(),v=ST&&ST.has()?ST.get(k):undefined;return Number.isInteger(v)?v:null}catch(e){return null}};
  const pct=k=>{const v=get(k);return v===null?0:Math.round(v/10)};
@@ -23875,7 +23918,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
   if(back)setTimeout(()=>{try{if(MW.inMw)MW.tell('ระหว่างที่คุณไม่อยู่ ร่างนี้ได้พักผ่อน ตอนนี้ '+bodyLine())}catch(e){}},3500);
   else if(out.length&&!L.sit)MW.tell(out.join(' '))};
- /* ---------- กินและดื่ม (ปุ่ม V) ---------- */
+ /* ---------- กินและดื่ม (จากกระเป๋า ปุ่ม I) รอบ 266 เมนูปุ่ม V เดิม (eatMenu) เอาออก กินได้ทางเดียว ---------- */
  const FOOD={water:{d:1,thi:300,s:'mwdrink'},milk:{d:1,hun:80,thi:100,s:'mwsip'},tea:{d:1,thi:200,ene:30,s:'mwdrink'},coffee:{d:1,thi:80,ene:120,s:'mwsip'},ojuice:{d:1,hun:50,thi:150,s:'mwdrink'},energy:{d:1,thi:60,ene:150,caf:1,s:'mwdrink'},
   pepsic:{d:1,hun:30,thi:130,ene:40,s:'mwsip',can:3,co:1},pepsib:{d:1,hun:50,thi:220,ene:60,s:'mwdrink',co:1},pepsil:{d:1,hun:130,thi:500,ene:150,s:'mwdrink',co:1},salt:{d:1,thi:320,ene:30,s:'mwdrink'},cocow:{d:1,hun:30,thi:200,s:'mwdrink'},yogd:{d:1,hun:30,thi:40,s:'mwsip'},
   kmk:{hun:450,s:'mwbox'},omelet:{hun:420,s:'mwbox'},spag:{hun:380,s:'mwbox'},salapao:{hun:180,s:'mwwrap'},sandw:{hun:200,s:'mwwrap'},banana:{hun:100,thi:10,s:'mwwrap'},choco:{hun:90,ene:20,s:'mwwrap'},cracker:{hun:120,thi:-20,s:'mwchips'},nuts:{hun:110,thi:-20,s:'mwchips'},egg:{hun:140,s:'mwwrap'},
@@ -23920,16 +23963,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     else{if(!(d.bag[id]>0))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id]}NK.forEach(k=>{if(f[k])d[k]=Math.max(0,Math.min(1000,d[k]+f[k]))});if(f.caf){d.cafN=(d.cafD===day?d.cafN:0)+1;d.cafD=day}},true);
    if(!ok){MW.tell('กินไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
    L.eat++;capWant();const A9=AUS();try{if(A9){let B=A9;try{const GD=MW.sys.goods,d0=GD&&GD.isnd?GD.isnd(id,'d',0):0;if(d0>0){const sh=d0+.15;B={play:(n,o)=>A9.play(n,Object.assign({},o,{at:(o&&o.at>0?o.at:0)+sh})),fx:(g,dl,gn)=>A9.fx(g,(dl>0?dl:0)+sh,gn)}}}catch(e){}/* รอบ 252: หยิบของออกจากกระเป๋าก่อน (เสียงตามวัสดุ) แล้วเสียงเปิด กิน ดื่ม เดิมเลื่อนไปต่อท้าย ไม่ดังทับกัน */eatSnd(B,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
-   /* ของกินหมดกระเป๋า เมนูกินและดื่มปิดเอง ต้องบอกในประโยคเดียวกัน คนที่ใช้ตัวอ่านหน้าจอจะได้รู้ว่าเมนูปิดแล้ว (ไม่กดลูกศรแล้วตัวละครเดิน) */
-   const none=edible().length===0,inM=mode==='menu'&&!!mn&&mn.mw==='eat';
+   const none=edible().length===0;
    const how=SIPS[id]?(fresh?'บิดเปิดฝาขวดใหม่'+(f0.co?' ได้ยินเสียงซ่า':'')+' ':'เปิดฝาขวดเดิม ')+'ดื่มไป 1 ใน '+SIPS[id]+' ครั้งของขวด '+(left>0?'ปิดฝาเก็บไว้ ดื่มได้อีก '+left+' ครั้ง ':'ดื่มหมดขวดแล้ว ทิ้งขวดเปล่า '):'';
-   MW.tell(how+'คุณ'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว'+(inM?' ปิดเมนู':''):''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
- const EATT='ของกินและเครื่องดื่ม',STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู (หัวเมนูกินและดื่มห้ามขึ้นต้นด้วยคำว่า กิน ระบบเสียงเดิมจะเล่นเสียงกินโอสถของโลกผู้ฝึกตน) */
- const eatItems=()=>[{t:statusLine(),a:'st'}].concat(edible().map(([k,q])=>({t:itemN(k)+' '+q+' '+itemU(k)+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน'),k})));
- const eatMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('กระเป๋าของร่างนี้ว่างเปล่า');
-   if(!edible().length)return MW.tell('ในกระเป๋าไม่มีของกินหรือเครื่องดื่ม '+(()=>{try{const n=Wd().bn(S.x,S.y).s;return 'ซื้อได้ที่'+n+(MW.in1?' ริมถนนเลียบเมืองฝั่งใต้':'')+' กด M เลือก ประตูทางเข้า'+n}catch(e){return 'ซื้อได้ที่ร้านสะดวกซื้อ'}})()+' ตอนนี้ '+statusLine());
-   /* กินแล้วเมนูยังเปิดอยู่ รายการอัปเดตจำนวนที่เหลือทันที (ไม่เปิดเมนูซ้ำ เสียงอ่านจึงไม่ทับคำบอกผลของการกิน) ของกินหมดกระเป๋าเมนูปิดเอง */
-   capWant();menu(EATT,eatItems(),{mw:'eat',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);eat(x.k);if(mode==='menu'&&mn&&mn.mw==='eat'){if(!edible().length){mode='play';mn=null;return}const i=mn.i;mn.items=eatItems();mn.i=Math.max(0,Math.min(i,mn.items.length-1))}}})}catch(e){L.err++;MW.er('life','เมนูกินและดื่ม',e)}};
+   MW.tell(how+'คุณ'+(f.d?'ดื่ม':'กิน')+itemN(id)+' '+effTxt(f)+' ตอนนี้ '+statusLine()+(none?' ของกินและเครื่องดื่มในกระเป๋าหมดแล้ว':''));return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
+ const STATT='ทักษะชีวิตและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู */
+ /* รอบ 266: บรรทัดของกินหนึ่งอย่างในกระเป๋า บอกจำนวน ขวดที่เปิดแล้ว และผลของการกินครบในบรรทัดเดียว ไม่ใช่ของกินคืนค่าว่าง */
+ const foodLine=(k,q)=>{if(!FOOD[k]&&k!=='noodle')return '';return itemN(k)+(q>0?' '+q+' '+itemU(k):'')+(opN(k)>0?' มีขวดที่เปิดแล้ว ดื่มได้อีก '+opN(k)+' ครั้ง':'')+(SIPS[k]?' ขวดละ '+SIPS[k]+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน')};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
  const statMenu=()=>{try{const ST=STM();if(!ST||!ST.has())return MW.tell('ยังไม่มีข้อมูลของร่างนี้');const g=k=>get(k)||0,E=MW.sys.econ;const day=dayNo(),left=Math.max(0,FCAP-(get('fitD')===day?g('fitG'):0));
    const it=[fitTxt()+' คนทั่วไปที่ไม่ออกกำลังกายอยู่ราว 35 นักกีฬาอยู่ที่ 85 ขึ้นไป',
@@ -23969,7 +24008,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(e.i%6===0){try{mpA('mwfit')}catch(er){}}}
   if(now<e.end)return;L.ex=null;L.exDone++;let g=0;try{const ST=STM();ST.set('exn',Math.min(1e6,(get('exn')||0)+1));g=gain(x.g);add(x.c);const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(er){L.err++;MW.er('life','จบชุดออกกำลังกาย',er)}
   MW.tell(x.done+' '+gainTxt(g)+' '+statusLine())};
- function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที',k:x.id})).concat([{t:fitTxt(),a:'fit'},{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;if(x.a==='fit')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
+ function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' ใช้เวลาประมาณ '+x.sec+' วินาที',k:x.id})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
  /* ---------- ม้านั่ง ---------- */
  const NAPMAX=1800000;
  const sitStart=(nap,o)=>{try{o=o||{};if(L.ex){MW.tell('กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('คุณกำลังทำงานอยู่ เลิกงานก่อนค่อยมา'+(o.w?(nap?'นอนบน':'นั่งบน')+o.w:'นั่งพัก')+' กด G ดูงาน');return false}
@@ -24048,12 +24087,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const gPut262=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r262!==gOpen262){G0.r262=gOpen262;f++}}catch(e){}try{const GX=PV9.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT262);if(!e){GX.push([TT262,GD262.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD262.length||e[1].some((t,i)=>t!==GD262[i])){e[1]=GD262.slice();f++}}}catch(e){}return f};
  const gOpen260=()=>{try{menu('คู่มือ '+TT260,GD260.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'emoguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){L.err++;MW.er('life','คู่มือรอบ 260',e)}};
  const gPut260=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r260!==gOpen260){G0.r260=gOpen260;f++}if(G0.r261!==gOpen260){G0.r261=gOpen260;f++}/* รอบ 261: ข่าวรหัส gd r261 เปิดคู่มือเดียวกัน (คู่มือ GD260 เขียนใหม่ตามพฤติกรรมรอบ 261 แล้ว) บั๊ก B261-10 */}catch(e){}try{const GX=PV9.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT260);if(!e){GX.push([TT260,GD260.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD260.length||e[1].some((t,i)=>t!==GD260[i])){e[1]=GD260.slice();f++}}}catch(e){}return f};
- function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ฟังร่างกาย '+statusLine(),a:'st'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(bodyLine(),1);mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
+ function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
  function lapPt(){lapInfo()}
  const HND={mwlap:lapPt,mwbench:benchMenu,mwfit:fitMenu};
  const DO={mwlap:'ฟังวิธีเดินออกกำลังกายรอบสวน',mwbench:'นั่งพักหรืองีบบนม้านั่ง',mwfit:'เลือกท่าออกกำลังกาย'};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[EATT,STATT,FITT,BENCHT,'นั่งพักบนม้านั่ง','งีบหลับบนม้านั่ง',EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
+ const ALLT=()=>[STATT,FITT,BENCHT,'นั่งพักบนม้านั่ง','งีบหลับบนม้านั่ง',EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(lvl(1000)===0&&lvl(501)===0&&lvl(500)===1&&lvl(300)===2&&lvl(150)===3&&lvl(1)===3&&lvl(0)===4,'เกณฑ์ของค่าร่างกายผิด');
   T(NK.every(k=>NTX[k].length===5&&NOGO[k]&&RATE.awake[k]<0&&Number.isFinite(RATE.away[k])),'ตารางค่าของร่างกายไม่ครบ');
@@ -24064,7 +24103,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   return F};
  function GRPOK(g){try{const A9=AUS();return !A9||!A9.GRP9||!!A9.GRP9[g]}catch(e){return false}}
  const put=()=>MW.npcPut(HND,DO);
- MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,eatMenu,eatItems,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
+ MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,foodLine,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
   init:()=>{put();gPut260();gPut262();PV9.__MWPOST=postTxt},
   tick:now=>{try{if(now-(L.nwT||0)>=2000){L.nwT=now;gPut260();gPut262();if(MW.started){nPut260();nPut261();nPut262()}}}catch(e){}/* รอบ 260: ข่าวและคู่มือ */if(!MW.inMw){if(L.ex)L.ex=null;if(L.sit)L.sit=null;L.live=0;return}try{needTick(now)}catch(e){L.err++;MW.er('life','ค่าของร่างกาย',e)}try{lapTick(now);exTick(now);sitTick(now)}catch(e){L.err++;MW.er('life','ออกกำลังกาย',e)}},
   enter:()=>{L.live=0;L.T=0;L.lap.seq=[];L.lap.last=-1},
@@ -24153,7 +24192,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
    if(!ok){MW.tell('คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า ลองใหม่อีกครั้ง');return false}
    clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
-   MW.tell('พนักงานสแกนสินค้า '+n+' ชิ้น รวม '+sum+' บาท '+(heat?'อุ่นอาหารให้จนร้อน ':'')+'คุณจ่ายเงินสด รับของใส่ถุง พนักงานกล่าวว่า ขอบคุณค่ะ '+(E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดคงเหลือ'):'')+' กด V เพื่อกินหรือดื่ม');return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
+   MW.tell('พนักงานสแกนสินค้า '+n+' ชิ้น รวม '+sum+' บาท '+(heat?'อุ่นอาหารให้จนร้อน ':'')+'คุณจ่ายเงินสด รับของใส่ถุง พนักงานกล่าวว่า ขอบคุณค่ะ '+(E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดคงเหลือ'):'')+' กด I เลือกในกระเป๋าเพื่อกินหรือดื่ม');return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
  const ret=()=>{total();const n=B.n;clear();if(n){SS.ret+=n;fx('mwput')}return n};
  function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const it=B.n?[{t:'จ่ายเงิน '+B.sum+' บาท ของ '+B.n+' ชิ้น คุณมี'+((E&&E.cashTxt())||'เงินสด 0 บาท'),a:'pay'},{t:'ฟังของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด ไม่ซื้อแล้ว',a:'ret'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}]
     :[{t:'ตะกร้ายังว่าง เลือกของจากตู้แช่หรือชั้นวางก่อน แล้วกลับมาจ่ายเงินที่นี่',a:'i'},{t:'ฟังรายการสินค้าและราคาทั้งร้าน',a:'pl'},{t:'ปิดเมนู',a:'x'}];
@@ -24164,8 +24203,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const mx=ST.MWI.noodleh.mx;if((b.noodleh|0)>=mx){MW.tell('คุณถือบะหมี่ที่เติมน้ำร้อนแล้วได้ไม่เกิน '+mx+' ถ้วย กินของเดิมก่อน');return false}
    const ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;d.bag.noodle--;if(d.bag.noodle===0)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ ลองใหม่อีกครั้ง');return false}
    SS.nood++;if(L9)L9.L.noodT=Date.now()+NOODMS;fx('mwbox');fx('mwpour',.5);act('mwhot');
-   setTimeout(()=>{try{const T2=STM();/* เติมถ้วยใหม่ซ้อนเข้ามาระหว่างรอ เวลาถูกเลื่อนออกไป ตัวจับเวลาของถ้วยก่อนต้องไม่บอกว่าพร้อม (ถ้วยล่าสุดมีตัวจับเวลาของตัวเอง) */if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่ถ้วยครบ 3 นาทีแล้ว เส้นนุ่มกำลังดี กด V เลือกกินได้')}catch(e){}},NOODMS+500);
-   MW.tell('คุณฉีกฝาบะหมี่ถ้วย เติมน้ำร้อนจนถึงขีด ปิดฝาไว้ รอ 3 นาทีให้เส้นนุ่ม แล้วกด V เลือกกิน');return true}catch(e){SS.err++;MW.er('shop','เติมน้ำร้อน',e);return false}};
+   setTimeout(()=>{try{const T2=STM();/* เติมถ้วยใหม่ซ้อนเข้ามาระหว่างรอ เวลาถูกเลื่อนออกไป ตัวจับเวลาของถ้วยก่อนต้องไม่บอกว่าพร้อม (ถ้วยล่าสุดมีตัวจับเวลาของตัวเอง) */if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่ถ้วยครบ 3 นาทีแล้ว เส้นนุ่มกำลังดี กด I เลือกแล้วกินได้')}catch(e){}},NOODMS+500);
+   MW.tell('คุณฉีกฝาบะหมี่ถ้วย เติมน้ำร้อนจนถึงขีด ปิดฝาไว้ รอ 3 นาทีให้เส้นนุ่ม แล้วกด I เลือกกิน');return true}catch(e){SS.err++;MW.er('shop','เติมน้ำร้อน',e);return false}};
  function hotM(){try{if(crHit('mwhot'))return;const ST=STM(),n=ST&&ST.has()?((ST.get('bag')||{}).noodle|0):0;menu('มุมน้ำร้อน',[{t:'เติมน้ำร้อนใส่บะหมี่ถ้วย คุณมี '+n+' ถ้วยที่ยังไม่ได้เติม',a:'fill'},{t:'ปิดเมนู',a:'x'}],{mw:'hot',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='fill')fill();else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูน้ำร้อน',e)}}
  /* ---------- ประตูอัตโนมัติ ---------- */
  const GUIDE='ตู้แช่เครื่องดื่มและตู้แช่ข้าวกล่องอยู่ติดผนังด้านตะวันออก ชั้นขนมอยู่กลางร้าน เคาน์เตอร์คิดเงินอยู่ทางตะวันตกของประตู มุมน้ำร้อนอยู่ติดผนังด้านตะวันตก ป้ายรับสมัครงานอยู่ข้างประตู ผนังด้านตะวันออกยังมีตู้แช่ผลไม้สด ตู้แช่ของว่างและขนมหวาน และตู้แช่แข็งไอศกรีม ชั้นวางกลางร้าน 3 แถวมีเบเกอรี่ ขนมกรุบกรอบ ถั่วและของอบแห้ง ช็อกโกแลตและลูกอม บิสกิต และของใช้ มุมกาแฟสดกับตู้อาหารร้อนอยู่หน้าเคาน์เตอร์ กด M เลือกจุดในร้านแล้วเดินไปได้ ในร้านเมนู M มีแต่จุดในร้านและประตูทางออก หยิบของใส่ตะกร้าก่อน แล้วไปจ่ายเงินที่เคาน์เตอร์';
@@ -24313,10 +24352,10 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'งานเก็บขยะในสวนสาธารณะ รับงานที่ป้ายหน้าทางเข้าสวน ฟังเสียงแล้วเดินไปเก็บ ค่าจ้างชั่วโมงละ '+PWAGE+' บาท',
   WAGE];
  const jobMenu=()=>{try{{const D9=MW.sys.dist;if(D9&&D9.fkOn&&D9.fkOn())return D9.fkM()}/* รอบ 249: ทำกะขับรถยกในโกดังสินค้าอยู่ เมนูงานเป็นของโกดัง */if(cfOn())return MW.sys.cafe.jobMenu();/* รอบ 221: ทำกะบาริสต้าอยู่ เมนูงานเป็นของร้านกาแฟ */if(crOn())return crS().menu();/* รอบ 218: กำลังทำอาชีพของระบบอาชีพ เมนูงานเป็นของระบบนั้น */const now=Date.now();let it;
-   if(J.k==='del'&&J.del){const d=J.del;it=[{t:'งานส่งของ ไปส่งที่'+d.lab+' ซอยรื่นรมย์ '+d.soi+' ฝั่ง'+d.side+' จุดส่งของ'+dirTxt(d.w.x,d.w.y)+(now>d.due?' เลยเวลาที่กำหนดแล้ว':' เหลือเวลา '+mmss(d.due-now))+' ค่าส่ง '+d.pay+' บาท',a:'st'},{t:'เดินอัตโนมัติไปจุดส่งของ',a:'go'},{t:'ยกเลิกงานส่งของ เอาของกลับไปคืนร้าน ไม่ได้ค่าส่ง',a:'cancel'}]}
+   if(J.k==='del'&&J.del){const d=J.del;it=[{t:'งานส่งของ ไปส่งที่'+d.lab+' ซอยรื่นรมย์ '+d.soi+' ฝั่ง'+d.side+' จุดส่งของ'+dirTxt(d.w.x,d.w.y)+(now>d.due?' เลยเวลาที่กำหนดแล้ว':' เหลือเวลา '+mmss(d.due-now))+' ค่าส่ง '+d.pay+' บาท',a:'st'},{t:'เดินอัตโนมัติไปจุดส่งของ',a:'go',cx:'mwdel'},{t:'ยกเลิกงานส่งของ เอาของกลับไปคืนร้าน ไม่ได้ค่าส่ง',a:'cancel'}]}
    else if(J.k==='cash'&&J.cash){const c=J.cash;it=[{t:'กะแคชเชียร์ ทำงานมาแล้ว '+Math.floor((now-c.t0)/60000)+' นาที คิดเงินให้ลูกค้า '+c.served+' คน '+(c.cust?'มีลูกค้ารออยู่ เหลือ '+c.cust.left+' ชิ้น กด Enter ที่หลังเคาน์เตอร์เพื่อสแกน':'ยังไม่มีลูกค้า'),a:'st'},{t:'เลิกกะ รับค่าจ้าง',a:'end'}]}
    else if(J.k==='park'&&J.park){const p=J.park;it=[{t:'งานเก็บขยะในสวน เก็บได้ '+p.picked+' ชิ้น ทำงานมาแล้ว '+Math.floor((now-p.t0)/60000)+' นาที '+litTxt(),a:'st'},{t:'เลิกงาน รับค่าจ้าง',a:'end'}]}
-   else{it=idleItems().map(t=>({t,a:'st'}));if(crN())it.splice(1,0,{t:'ดูอาชีพอื่นในย่านรื่นรมย์อีก '+crN()+' อาชีพ เลือกแล้วเกมพาเดินไปจุดรับสมัคร',a:'cr'});try{const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.has)it.unshift({t:'เลิกงานไรเดอร์ คืนรถมอเตอร์ไซค์ให้บริษัท',a:'bkret'})}catch(e){}}/* รอบ 214: เลิกงานไรเดอร์ได้จากเมนูงาน (เดิมคืนรถได้เฉพาะเมนูรถ) */
+   else{it=idleItems().map(t=>({t,a:'st'}));if(crN())it.splice(1,0,{t:'ดูอาชีพอื่นในย่านรื่นรมย์อีก '+crN()+' อาชีพ เลือกแล้วเกมพาเดินไปจุดรับสมัคร',a:'cr'});try{const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.has)it.unshift({t:'เลิกงานไรเดอร์ คืนรถมอเตอร์ไซค์ให้บริษัท',a:'bkret',cx:'mwbk11'})}catch(e){}}/* รอบ 214: เลิกงานไรเดอร์ได้จากเมนูงาน (เดิมคืนรถได้เฉพาะเมนูรถ) */
    menu('งานในเมือง',it,{mw:'job',ent:x=>{if(!x)return;if(x.a==='st'){if(J.k==='park')return MW.tell(litTxt(),1);if(J.k==='del'&&J.del)return MW.tell('จุดส่งของ'+dirTxt(J.del.w.x,J.del.w.y)+(Date.now()>J.del.due?' เลยเวลาที่กำหนดแล้ว':' เหลือเวลา '+mmss(J.del.due-Date.now())),1);return MW.tell(x.t,1)}
     if(x.a==='cr'){const C=crS();if(C&&C.listMenu)return C.listMenu();return MW.tell(x.t,1)}
     mode='play';mn=null;if(x.a==='go'&&J.del){goal=J.del.w;walk=true;MW.tell('ล็อกเป้าหมาย '+J.del.w.n+' เริ่มเดินอัตโนมัติ กดปุ่มใดก็ได้เพื่อหยุด')}
@@ -24604,7 +24643,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const statTxt=()=>{const j=JM[C.k],now=Date.now();if(!j)return '';if(C.r){const r=C.r;return j.n+' '+(j.coll?'เก็บแล้ว '+r.cnt+' หลัง ในกระสอบมี '+(r.kg?kgT(r.kg):'ยังว่าง'):'ทำแล้ว '+r.cnt+' '+j.u+' ได้เงิน '+r.got+' บาท')+' '+nextTxt()}
   const s=C.s;return j.n+' ทำงานมาแล้ว '+Math.floor((now-s.t0)/60000)+' นาที '+(j.kind==='vend'?'ขายได้ '+s.served+' ชิ้น กำไรรวม '+s.profit+' บาท':'ให้บริการ '+s.served+' '+j.u+' ได้เงิน '+s.got+' บาท')+' พลาด '+s.miss+' ครั้ง '+(s.cust?s.cust.t+' กด Enter ที่จุดทำงานเพื่อเลือก':WAITT[j.kind])};
  const jobMenu=()=>{try{const j=JM[C.k];if(!j)return false;const it=[{t:statTxt(),a:'st'}];
-   if(C.r){it.push({t:'เดินอัตโนมัติไป'+tgtName(),a:'go'},{t:'ฟังวิธีทำงาน '+(j.coll?HOWC:HOWR),a:'i'},{t:j.coll&&C.r.kg>0?'เลิกงาน ของเก่าในกระสอบที่ยังไม่ได้ขายจะไม่ได้เงิน':'เลิกงาน เงินที่ได้แล้วเป็นของคุณ',a:'end'})}
+   if(C.r){it.push({t:'เดินอัตโนมัติไป'+tgtName(),a:'go',cx:'mwcrgo'},{t:'ฟังวิธีทำงาน '+(j.coll?HOWC:HOWR),a:'i'},{t:j.coll&&C.r.kg>0?'เลิกงาน ของเก่าในกระสอบที่ยังไม่ได้ขายจะไม่ได้เงิน':'เลิกงาน เงินที่ได้แล้วเป็นของคุณ',a:'end'})}
    else{if(C.s&&C.s.cust)it.push({t:'เลือกให้'+WHO[j.kind]+'ที่รออยู่',a:'ord'});it.push({t:'ฟังวิธีทำงาน '+HOWS,a:'i'},{t:'เลิกกะ',a:'end'})}
    menu('งานในเมือง',it,{mw:'job',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(statTxt(),1);if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;
     if(x.a==='go')return go();if(x.a==='ord')return ordOpen();if(x.a==='end'){if(C.r)routeEnd('');else if(C.s)shiftEnd('')}}});return true}catch(e){bad('เมนูงาน',e);return false}};
@@ -24618,8 +24657,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) */
  const ctx=add=>{try{if(!MW.in1||!C.k)return;const j=JM[C.k];if(!j)return;
    if(C.r){const t=tgt();if(t&&!walk&&Math.hypot(t.x-S.x,t.y-S.y)>NEAR)add('เดินไป'+tgtName(),()=>go(),'mwcrgo',1)}
-   if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1);
-   add('ดูงานที่ทำอยู่',()=>jobMenu(),'mwjob')}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
+   if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>{try{return MW.in1&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function villM(){board('vill')}
@@ -25137,7 +25175,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    ห้ามมีระบบบัตร (คำสั่งผู้บงการ 16 พ.ย. 2569): ล็อบบี้เข้าด้วยลายนิ้วมือ ห้องเข้าด้วยรหัสกลอนประตูดิจิทัล คนนอกได้สายรัดข้อมือ ===== */
 /* ===== รอบ 217 (ผู้บงการสั่ง 11 ธ.ค. 2569 01:01 "คอนโดต้องกด Enter เข้าไปแล้วเดินเองได้เหมือนบ้าน กด Tab ชั้นล่างเจอของในล็อบบี้ ชั้นอื่นเจอห้องต่างๆ ห้องเช่าตัวเองเจอของในห้อง") กฎ rules/modern-world-add-r217.md
    ข้างในคอนโดเป็นห้องจริงบนกริดของเขต (ตาราง CZ ในระบบแผนที่ worldSystem.js) ร่างเดินเองด้วยลูกศร ชนผนังและของตั้ง เสียงเท้าตามพื้นจริง (กระเบื้อง mwc พื้นไม้ในห้อง mww)
-   ของทุกชิ้นเป็นจุดในโลก (ป้าย ci = โซน ck = รหัสของ ไม่มีป้าย npc ตัวเดินอัตโนมัติของเกมจึงเดินถึงช่องของสิ่งนั้นพอดี ไม่หยุดห่าง 2 ก้าวแบบเป้าที่เป็นคน) ปุ่ม Tab ปุ่ม A และ Shift N ของโลกปัจจุบันจึงใช้ข้างในได้ กด Enter = เมนูของสิ่งที่ยืนติด ตามด้วยรายการเดินไปของทุกอย่างในโซน
+   ของทุกชิ้นเป็นจุดในโลก (ป้าย ci = โซน ck = รหัสของ ไม่มีป้าย npc ตัวเดินอัตโนมัติของเกมจึงเดินถึงช่องของสิ่งนั้นพอดี ไม่หยุดห่าง 2 ก้าวแบบเป้าที่เป็นคน) ปุ่ม Tab ปุ่ม A และ Shift N ของโลกปัจจุบันจึงใช้ข้างในได้ กด Enter = ใช้สิ่งที่ยืนติด (รอบ 266: ทำได้อย่างเดียวทำเลย หลายอย่างขึ้นเมนู รายการเดินไปซ้ำกับปุ่ม M และ Tab เอาออก)
    ลิฟต์และประตูห้อง = ย้ายร่างไปโซนอื่นด้วยลำดับเสียงเดิม / ข้ามเขตย่อยในห้อง (ห้องน้ำ ระเบียง ห้องนอน) = เสียงเปิดปิดไฟและประตูดังเอง / ตรรกะเช่า นอน อาบน้ำ ตู้เย็น ว่ายน้ำ ฟิตเนส ไม่เปลี่ยน
    ล็อบบี้กับชั้น 8 เป็นที่ส่วนกลาง (คนในโซนเดียวกันเห็นและได้ยินกัน) ทางเดิน ห้อง และในลิฟต์เป็นที่ส่วนตัว / ปิดเกมตอนอยู่ในคอนโด เข้าเกมใหม่มายืนหน้าประตูล็อบบี้ (สถานะในอาคารไม่ลงเซฟ) ===== */
 try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
@@ -25216,7 +25254,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const isOut=()=>{const k=areaK();return k==='balc'||k==='deck'};
  const indoor=()=>!!H.in&&!isOut();
  const amb=()=>{if(!H.in)return null;const k=areaK();if(k==='balc')return null;if(k==='deck')return ['r_mwpool_1',.45];if(isRoom())return ['r_mwac_1',.22];if(H.z==='fac')return ['r_mwvent_1',.3];return ['r_mwvent_1',H.z==='lobby'?.32:.22]};
- const whereTxt=()=>{sync();const c=cur(),k=areaK();return 'คุณอยู่'+spName()+' '+CN+(AN[k]?' '+AN[k]:'')+(c?' ตรง'+nmOf(c):'')+(H.busy?' กำลัง'+H.busy:'')+' เดินเองได้ด้วยลูกศร กด Tab เลือกของรอบตัว กด Enter เปิดเมนู'};
+ const whereTxt=()=>{sync();const c=cur(),k=areaK();return 'คุณอยู่'+spName()+' '+CN+(AN[k]?' '+AN[k]:'')+(c?' ตรง'+nmOf(c):'')+(H.busy?' กำลัง'+H.busy:'')+' เดินเองได้ด้วยลูกศร กด Tab เลือกของรอบตัว ยืนติดของแล้วกด Enter'};
  const hint=k=>({desk:'เช่าห้อง ต่อสัญญา และซื้อสิทธิ์ใช้สระได้ที่นี่',mail:'เปิดตู้จดหมายได้',lift:'กดเรียกลิฟต์ได้',panel:'เลือกชั้นได้',rdoor:'ออกจากห้องได้ที่นี่',bath:'อาบน้ำ ล้างหน้า และเข้าห้องน้ำได้',kitch:'มีตู้เย็น กาต้มน้ำ และไมโครเวฟ',sofa:'นั่งพักและเปิดโทรทัศน์ได้',bed:'นอนหลับได้',balc:'ได้ยินเสียงเมืองข้างนอก',pool:'ลงว่ายน้ำได้',pshw:'อาบน้ำล้างตัวหลังว่ายน้ำได้',gym:'ออกกำลังกายได้',door:'ออกจากคอนโดได้'})[k]||(/^u\d+$/.test(String(k))?'ห้องของคุณกดรหัสกลอนประตูเข้าได้':'');
  /* ---------- เข้าและออกจากอาคาร ---------- */
  const nearDoor=()=>{try{const W0=MW.sys.world;return !!W0&&MW.inMw&&Math.abs(S.x-(W0.X0+DOORL[0]))<=2&&Math.abs(S.y-(W0.Y0+DOORL[1]))<=2}catch(e){return false}};
@@ -25229,7 +25267,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    H.in=1;H.fl=1;H.ent++;H.tv=0;prep();goalOff();mvTo(z.e);sync();obPut();H.ak=areaK();
    const st=vis?[[900,()=>fx('mwkey')],[2600,()=>MW.tell('คุณกดกริ่ง เจ้าหน้าที่นิติบุคคลกดปลดกลอนประตูให้')],[700,()=>fx('mwlatch',0,.7)]]:[[600,()=>fx('mwfscan')],[500,()=>one('r_mwlatch_1')]];
    st.push([650,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[STEPMS,()=>foot('tile')],[700,()=>foot('tile')],[300,()=>one('r_mwdcls_2')]);
-   run('เดินเข้าคอนโด',st,()=>{MW.tell('คุณเข้ามาในล็อบบี้'+CN+' พื้นกระเบื้อง แอร์เย็น เสียงรถข้างนอกเบาลง ตอนนี้ยืนหลังประตูกระจก เดินเองได้ด้วยลูกศร ในล็อบบี้มีเคาน์เตอร์นิติบุคคล ตู้จดหมาย และลิฟต์ กด Tab เลือกของรอบตัวแล้วกด Shift N เดินไปเอง หรือกด Enter เปิดเมนู'+(active()&&left()<=2?' '+leaseTxt():''))});return true}catch(e){bad('เข้าคอนโด',e);return false}};
+   run('เดินเข้าคอนโด',st,()=>{MW.tell('คุณเข้ามาในล็อบบี้'+CN+' พื้นกระเบื้อง แอร์เย็น เสียงรถข้างนอกเบาลง ตอนนี้ยืนหลังประตูกระจก เดินเองได้ด้วยลูกศร ในล็อบบี้มีเคาน์เตอร์นิติบุคคล ตู้จดหมาย และลิฟต์ กด Tab เลือกของรอบตัวแล้วกด Shift N เดินไปเอง ถึงแล้วกด Enter'+(active()&&left()<=2?' '+leaseTxt():''))});return true}catch(e){bad('เข้าคอนโด',e);return false}};
  const reset=()=>{stop(0);loopOff();const L9=LF();try{if(L9&&L9.L&&L9.L.sit&&L9.L.sit.home)L9.L.sit=null}catch(e){}H.in=0;H.sp='';H.z='';H.ak='';H.at=0;H.tv=0};
  const exit=()=>{if(!H.in)return;stop(0);standUp(0);run('เดินออกจากคอนโด',[[650,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[STEPMS,()=>foot('tile')],[700,()=>foot('tile')],[400,()=>one('r_mwdcls_2')]],()=>{reset();goalOff();mvTo(DOORL);H.ext++;MW.tell('คุณเดินออกจาก'+CN+' มายืนที่ลานหน้าล็อบบี้ กลับเข้าได้ที่ประตูกระจก กด Enter')})};
  /* ข้ามเขตย่อยด้วยการเดิน: ไฟห้องน้ำ ประตูระเบียง ประตูห้องนอน ดังเอง และบอกว่าเข้ามาที่ไหน (การย้ายโซนด้วยลิฟต์และประตูห้องตั้งเขตย่อยเอง ไม่ผ่านตรงนี้) */
@@ -25248,7 +25286,6 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const standUp=sayIt=>{const s=sitting();if(!s)return false;try{LF().sitEnd(sayIt?1:0)}catch(e){bad('ลุกขึ้น',e)}return true};
  const rose=s=>{try{if(!s)return;if(s.bed){one('r_mwrise_1');if(H.in&&H.sp==='room')fx('mwlton',.9)}else fx('mwgetup')}catch(e){}};
  /* ---------- เดินไปหาของ (เดินอัตโนมัติของเกม ตัวหาเส้นทางบนกริด) และย้ายโซน ---------- */
- const walkTo=w=>{if(!w||w.ci!==H.z)return;standUp(0);loopOff();try{goal=w;walk=true}catch(e){}MW.tell('เดินไป'+nmOf(w)+' กดปุ่มใดก็ได้เพื่อหยุด')};
  const tp=(zid,k)=>{const z=zById(zid);if(!z){bad('ย้ายโซน',new Error(String(zid)));return false}let p=z.e;if(k){const o=z.ob.find(b=>b[0]===k);if(o)p=[o[1],o[2]]}goalOff();mvTo(p);sync();H.ak=areaK();return true};
  const doorTxt=()=>{try{const d=OB.find(w=>w.ci==='hall'&&mine(w));return d?'อยู่'+rel(d.x-S.x,d.y-S.y):'อยู่บนทางเดินนี้'}catch(e){return 'อยู่บนทางเดินนี้'}};
  /* ---------- ลิฟต์ ---------- */
@@ -25263,13 +25300,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   const T1=Math.max(3000,Math.abs(f-fr)*1300);
   run('ลิฟต์กำลังไปชั้น '+f,[[500,()=>fx('mwkey')],[2600,()=>one('r_mwlftc_1')],[T1,()=>MW.tell('ลิฟต์เคลื่อนไปชั้น '+f+' ประมาณ '+Math.round(T1/1000)+' วินาที')],[900,()=>{H.fl=f;one('r_mwding_1')}],[1700,()=>one('r_mwlfto_1')],[STEPMS,()=>foot('tile')],[600,()=>foot('tile')]],()=>arrive(f,1))};
  const arrive=(f,moved)=>{H.fl=f;tp(f===1?'lobby':f===8?'fac':'hall','lift');obPut();setTimeout(()=>{if(H.in&&H.z!=='cab')one('r_mwlftc_1',.5)},1500);
-  MW.tell((moved?'ถึงชั้น '+f+' ':'')+'คุณออกจากลิฟต์ ตอนนี้อยู่'+spName()+' หน้าลิฟต์ '+(f===8?(poolOpen()?'สระเปิด 6 โมงเช้าถึง 3 ทุ่ม ':'ตอนนี้สระปิดแล้ว เปิดอีกที 6 โมงเช้า ')+'ห้องฟิตเนสเปิดตลอด 24 ชั่วโมง':f===1?'ล็อบบี้':'ห้องของคุณ '+g('hmN')+' '+doorTxt())+' กด Tab เลือกของรอบตัว หรือกด Enter เปิดเมนู')};
+  MW.tell((moved?'ถึงชั้น '+f+' ':'')+'คุณออกจากลิฟต์ ตอนนี้อยู่'+spName()+' หน้าลิฟต์ '+(f===8?(poolOpen()?'สระเปิด 6 โมงเช้าถึง 3 ทุ่ม ':'ตอนนี้สระปิดแล้ว เปิดอีกที 6 โมงเช้า ')+'ห้องฟิตเนสเปิดตลอด 24 ชั่วโมง':f===1?'ล็อบบี้':'ห้องของคุณ '+g('hmN')+' '+doorTxt())+' กด Tab เลือกของรอบตัว ถึงแล้วกด Enter')};
  function liftMenu(){try{const it=floors().filter(x=>x[0]!==H.fl).map(x=>({t:'กดปุ่ม'+x[1],a:'fl',f:x[0]}));it.push({t:'ออกจากลิฟต์ที่ชั้น '+H.fl,a:'fl',f:H.fl},{t:'ปิดเมนู ยืนอยู่ในลิฟต์',a:'x'});
    menu('ในลิฟต์ '+CN+' ตอนนี้ชั้น '+H.fl,it,{mw:'condo',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='fl')ride(x.f);else MW.tell('ปิดเมนู ยังยืนอยู่ในลิฟต์ กด Enter เลือกชั้น')}})}catch(e){bad('เมนูลิฟต์',e)}}
  /* ---------- ห้อง ---------- */
  const inRoom=()=>{if(!active()){MW.tell(g('hmT')?'สัญญาเช่าหมดแล้ว กลอนประตูไม่รับรหัส ต่อสัญญาที่เคาน์เตอร์นิติบุคคลชั้น 1':'คุณยังไม่ได้เช่าห้อง');return}
   run('เปิดประตูห้อง',[[260,()=>one('r_mwkey_1')],[260,()=>one('r_mwkey_2')],[260,()=>one('r_mwkey_1')],[600,()=>one('r_mwkey_3')],[900,()=>one('r_mwlatch_2')],[600,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[600,()=>foot('tile')],[500,()=>one('r_mwdcls_1')],[400,()=>fx('mwlton')]],()=>{tp(g('hmT')===2?'r2':'r1');
-   MW.tell('คุณกดรหัสกลอนประตูดิจิทัล เปิดประตูเข้า'+roomNm()+' แล้วเปิดไฟ '+RT[g('hmT')]+' ในห้องมีห้องน้ำ มุมครัว โซฟาและโทรทัศน์ เตียง และระเบียง แอร์ทำงานเบาๆ เดินเองได้ด้วยลูกศร กด Tab เลือกของในห้อง หรือกด Enter เปิดเมนู')})};
+   MW.tell('คุณกดรหัสกลอนประตูดิจิทัล เปิดประตูเข้า'+roomNm()+' แล้วเปิดไฟ '+RT[g('hmT')]+' ในห้องมีห้องน้ำ มุมครัว โซฟาและโทรทัศน์ เตียง และระเบียง แอร์ทำงานเบาๆ เดินเองได้ด้วยลูกศร กด Tab เลือกของในห้อง ถึงแล้วกด Enter')})};
  const outRoom=()=>{run('ออกจากห้อง',[[400,()=>fx('mwltof')],[600,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[600,()=>foot('tile')],[700,()=>one('r_mwdcls_1')],[500,()=>one('r_mwlatch_2',.6)]],()=>{if(!(H.fl>=9&&H.fl<=28))H.fl=myFl()||9;tp('hall','u'+(g('hmN')%100));obPut();MW.tell('คุณปิดไฟ ออกจากห้อง ประตูล็อกเอง ตอนนี้อยู่ทางเดินชั้น '+H.fl+' หน้าห้อง '+g('hmN'))})};
  const shower=()=>{const n0=Date.now(),fr=n0-H.lastShw>1800000;run('อาบน้ำ',[[300,()=>loopOn('mwshwr')],[25000,null],[600,()=>loopOff()],[1200,()=>fx('mwcloth')]],()=>{H.shw++;H.lastShw=Date.now();if(fr){const L9=LF();if(L9)L9.add({ene:80})}
   MW.tell('คุณอาบน้ำเสร็จ ปิดฝักบัว เช็ดตัวด้วยผ้าเช็ดตัว '+(fr?'ตัวสะอาด สดชื่นขึ้น 8 คะแนน':'เพิ่งอาบไปเมื่อไม่นาน ตัวสะอาดอยู่แล้ว')+' '+st())})};
@@ -25286,7 +25323,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(ok){{const GD=MW.sys.goods,dd=GD&&GD.isnd?GD.isnd(id,'d',0):0;fx('mwput',dd>0?dd:0)}/* รอบ 252: หยิบของออกจากกระเป๋า (เสียงตามวัสดุ) แล้ววางในตู้ */MW.tell('เก็บ'+nm(id)+' 1 '+un(id)+'เข้าตู้เย็น ในตู้มี '+frTot()+' ชิ้น')}else MW.tell('เก็บเข้าตู้เย็นไม่สำเร็จ ของยังอยู่ในกระเป๋า');return ok};
  const frTake=id=>{const ST=ST0();if(!ST)return false;const mx=(ST.MWI&&ST.MWI[id]&&ST.MWI[id].mx)||9999;
   const ok=ST.tx(d=>{if(!d.fr||!((d.fr[id]|0)>0))return false;if((d.bag[id]|0)>=mx)return false;if(!d.bag[id]&&Object.keys(d.bag).length>=64)return false;d.fr[id]--;if(!d.fr[id])delete d.fr[id];d.bag[id]=(d.bag[id]|0)+1},true);
-  if(ok){{const GD=MW.sys.goods;if(!(GD&&GD.isnd&&GD.isnd(id,'g',0)>0))fx('mwpickb')}/* รอบ 252: หยิบจากตู้เย็นเข้ากระเป๋า เสียงตามวัสดุของชิ้นนั้น */MW.tell('หยิบ'+nm(id)+' 1 '+un(id)+'จากตู้เย็นใส่กระเป๋า กด V กินหรือดื่มได้')}else MW.tell('หยิบไม่สำเร็จ กระเป๋าใส่'+nm(id)+'เพิ่มไม่ได้แล้ว หรือในตู้ไม่มีแล้ว');return ok};
+  if(ok){{const GD=MW.sys.goods;if(!(GD&&GD.isnd&&GD.isnd(id,'g',0)>0))fx('mwpickb')}/* รอบ 252: หยิบจากตู้เย็นเข้ากระเป๋า เสียงตามวัสดุของชิ้นนั้น */MW.tell('หยิบ'+nm(id)+' 1 '+un(id)+'จากตู้เย็นใส่กระเป๋า กด I เลือกแล้วกินหรือดื่มได้')}else MW.tell('หยิบไม่สำเร็จ กระเป๋าใส่'+nm(id)+'เพิ่มไม่ได้แล้ว หรือในตู้ไม่มีแล้ว');return ok};
  function fridge(){try{loopOn('mwfrdg');const L9=LF(),eb=(L9?L9.edible():[]).filter(a=>canFr(a[0])),fl=frList();
    const it=fl.map(a=>({t:'หยิบ'+nm(a[0])+' ในตู้มี '+a[1]+' '+un(a[0]),a:'tk',id:a[0]})).concat(eb.map(a=>({t:'เก็บ'+nm(a[0])+' เข้าตู้เย็น ในกระเป๋ามี '+a[1]+' '+un(a[0]),a:'pt',id:a[0]})));
    if(!it.length)it.push({t:'ในตู้เย็นว่าง และในกระเป๋าไม่มีของกินที่เก็บได้',a:'i'});it.push({t:'ปิดตู้เย็น',a:'x'});
@@ -25295,7 +25332,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   run('ต้มน้ำ',[[4600,()=>fx('mwfill')],[700,()=>fx('mwclick')],[1500,()=>MW.tell('คุณเติมน้ำใส่กาต้มน้ำ กดสวิตช์ น้ำกำลังเดือด รอประมาณ 40 วินาที')],[38000,null],[900,()=>fx('mwclick')],[1300,()=>fx('mwbox')],[2600,()=>fx('mwpour')]],()=>{
    const L9=LF(),ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;d.bag.noodle--;if(!d.bag.noodle)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);
    if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ บะหมี่ถ้วยยังอยู่ในกระเป๋า');return}if(L9&&L9.L)L9.L.noodT=Date.now()+NOOD;const tk=H.tok;
-   MW.tell('น้ำเดือดแล้ว กาตัดไฟเอง คุณเปิดฝาบะหมี่ถ้วยแล้วเทน้ำร้อน รอ 3 นาทีเส้นจะนุ่ม');setTimeout(()=>{try{const T2=STM();if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่ถ้วยครบ 3 นาทีแล้ว เส้นนุ่มกำลังดี กด V เลือกกินได้')}catch(e){}},NOOD)})};
+   MW.tell('น้ำเดือดแล้ว กาตัดไฟเอง คุณเปิดฝาบะหมี่ถ้วยแล้วเทน้ำร้อน รอ 3 นาทีเส้นจะนุ่ม');setTimeout(()=>{try{const T2=STM();if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่ถ้วยครบ 3 นาทีแล้ว เส้นนุ่มกำลังดี กด I เลือกแล้วกินได้')}catch(e){}},NOOD)})};
  const MEALS=['rice','friedrice'],nm0=id=>nm(id).replace(/ อุ่นแล้ว$/,'');
  const micro=id=>{const ST=ST0();if(!ST)return;{const L9=LF();if(L9&&L9.get&&L9.get('hun')>=950){MW.tell('อิ่มมากแล้ว ตอนนี้กินไม่ลง เก็บข้าวกล่องไว้อุ่นทีหลัง');return}}if(!(((ST.get('bag')||{})[id]|0)>0)){MW.tell('คุณไม่มี'+nm(id)+'ในกระเป๋า');return}
   run('อุ่นอาหาร',[[900,()=>one('r_mwmwo_1')],[800,()=>fx('mwput')],[800,()=>one('r_mwmwc_1')],[350,()=>fx('mwkey')],[500,()=>fx('mwkey')],[30000,()=>{loopOn('mwmwh');MW.tell('คุณใส่'+nm0(id)+'ในไมโครเวฟ ตั้งเวลา 30 วินาที เครื่องเริ่มทำงาน')}],[600,()=>loopOff()],[1800,()=>fx('mwmicro')],/* รอบ 217 บั๊ก B217-02 (เป็นมาตั้งแต่รอบ 211 ผู้บงการแจ้ง 11 ธ.ค. 2569 "ไมโครเวฟต้องทำยาวๆ บอก 30 วิ ก็ต้องตั้ง"): ลำดับเหตุการณ์ทำคำสั่งก่อนแล้วจึงรอ เดิมเสียงเครื่องดัง 0.3 วินาทีแล้วเงียบ 30 วินาที ตอนนี้เสียงเครื่องดังตลอด 30 วินาทีจนเสียงเตือน */[1200,()=>one('r_mwmwo_1')],[800,null]],()=>{
@@ -25346,17 +25383,19 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   sofa:()=>[{t:sitting()?'ลุกจากโซฟา':'นั่งพักบนโซฟา',a:'sofa'},{t:H.tv?'ปิดโทรทัศน์':'เปิดโทรทัศน์ดูข่าว',a:'tv'}],
   bed:()=>[{t:sitting()?'ลุกจากเตียง':'นอนหลับบนเตียง',a:'bed'}],balc:()=>[{t:'ยืนรับลมฟังเสียงเมือง',a:'view'}],
   pool:()=>SWIM.map(x=>({t:x.n+' ประมาณ '+Math.round(x.lap*LAPMS/60000*10)/10+' นาที',a:'swim',x})),pshw:()=>[{t:'อาบน้ำล้างตัวที่ฝักบัว',a:'rinse'}],
-  gym:()=>{const L9=LF();return (L9&&L9.EX?L9.EX:[]).map(x=>({t:x.n+' ประมาณ '+x.sec+' วินาที',a:'ex',id:x.id})).concat([{t:'ฟังสมรรถภาพร่างกาย',a:'fit'}])}};
+  gym:()=>{const L9=LF();return (L9&&L9.EX?L9.EX:[]).map(x=>({t:x.n+' ประมาณ '+x.sec+' วินาที',a:'ex',id:x.id}))}};
  const acts=w=>{try{const f=isU(w)?ACT.unit:ACT[w.ck];return f?f(w):[]}catch(e){bad('เมนูของสิ่งของ',e);return []}};
  const DOA={exit,desk:deskMenu,mail,call,liftm:()=>liftMenu(),inroom:inRoom,outroom:outRoom,shower,face,toilet,fridge,kettle,micro:microMenu,sofa,tv,bed,view,rinse};
- /* กด Enter ในอาคาร: สิ่งที่ทำได้กับของที่ยืนติด ตามด้วยรายการเดินไปของทุกอย่างในโซน (ทางเดินชั้นห้องพักมีประตู 24 ห้อง รายการเดินไปจึงมีแต่ลิฟต์กับห้องของเจ้า ห้องอื่นใช้ปุ่ม Tab) */
- function bMenu(){try{if(!H.in)return outMenu();sync();if(H.z==='cab'&&!H.busy)return liftMenu();const it=[];
-   if(H.busy)it.push({t:'กำลัง'+H.busy+' เลือกเพื่อหยุด',a:'stop'});else{const U=nearOb();U.forEach(w=>acts(w).forEach(x=>it.push(U.length>1?Object.assign({},x,{t:nmOf(w)+': '+x.t}):x)));
-    zOb().filter(w=>U.indexOf(w)<0&&(!isU(w)||mine(w))).forEach(w=>it.push({t:'เดินไป'+nmOf(w)+' ประมาณ '+Math.max(1,Math.round(dOf(w)))+' ก้าว',a:'go',w}))}
-   it.push({t:'ฟังว่าอยู่ตรงไหน และค่าของร่างกาย',a:'where'},{t:'ปิดเมนู',a:'x'});const c=cur();
-   menu(CN+' '+spName()+(c?' ตรง'+nmOf(c):''),it,{mw:'condo',ent:x=>{if(!x)return;if(x.a==='where')return MW.tell(whereTxt()+' '+st(),1);if(x.a==='i')return MW.tell(x.t,1);if(x.a==='fit'){try{return MW.tell(LF().bodyLine(),1)}catch(e){return}}
-    if(x.a==='desk'||x.a==='micro'||x.a==='fridge'||x.a==='liftm')return DOA[x.a]();mode='play';mn=null;
-    if(x.a==='stop')return stop(1);if(x.a==='go')return walkTo(x.w);if(x.a==='swim')return swim(x.x);if(x.a==='ex')return gymEx(x.id);if(DOA[x.a])return DOA[x.a]();MW.tell('ปิดเมนู')}})}catch(e){bad('เมนูในคอนโด',e)}}
+ /* กด Enter ในอาคาร (รอบ 266 ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 ปุ่มเดียวก็จบ): ของที่ยืนติดทำได้อย่างเดียว = ทำเลย ทำได้หลายอย่าง = เมนูของสิ่งนั้น กำลังทำอะไรอยู่ = หยุด
+    รายการเดินไปและรายการฟังว่าอยู่ตรงไหนเอาออก เพราะปุ่ม M และ Tab เดินไป ปุ่ม R บอกตำแหน่ง ปุ่ม H บอกร่างกาย มีอยู่แล้วทุกอัน */
+ const nearIt=()=>{const U=nearOb(),it=[];U.forEach(w=>acts(w).forEach(x=>it.push(U.length>1?Object.assign({},x,{t:nmOf(w)+': '+x.t}):x)));return {U,it}};
+ const doIt=x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);
+   if(x.a==='desk'||x.a==='micro'||x.a==='fridge'||x.a==='liftm')return DOA[x.a]();mode='play';mn=null;
+   if(x.a==='swim')return swim(x.x);if(x.a==='ex')return gymEx(x.id);if(DOA[x.a])return DOA[x.a]();MW.tell('ปิดเมนู')};
+ const entTxt=()=>{try{if(!H.in)return '';if(H.busy)return 'หยุด'+H.busy;if(H.z==='cab')return 'เลือกชั้น';const n=nearIt();return n.it.length===1?String(n.it[0].t):n.it.length&&n.U[0]?nmOf(n.U[0]):''}catch(e){bad('ป้ายปุ่มโต้ตอบในคอนโด',e);return ''}};/* โทรศัพท์: บอกว่าปุ่มโต้ตอบจะทำอะไร */
+ function bMenu(){try{if(!H.in)return outMenu();sync();if(H.busy)return stop(1);if(H.z==='cab')return liftMenu();const n=nearIt(),it=n.it;
+   if(!it.length)return MW.tell('ตรงนี้ไม่มีอะไรให้กด กด Tab เลือกของใน'+spName().replace(/^ใน/,'')+' แล้วกด Shift N เดินไปเอง',1);if(it.length===1)return doIt(it[0]);
+   const c=cur();menu(CN+' '+spName()+(c?' ตรง'+nmOf(c):''),it.concat([{t:'ปิดเมนู',a:'x'}]),{mw:'condo',ent:doIt})}catch(e){bad('เมนูในคอนโด',e)}}
  function outMenu(){try{const it=[];if(active())it.push({t:'สแกนลายนิ้วมือ เปิดประตูเข้าคอนโด',a:'in'});else it.push({t:'กดกริ่งเรียกนิติบุคคล ขอเข้าไปเช่าห้องหรือใช้สระ',a:'vis'});
    it.push({t:'อ่านป้ายหน้าตึก: '+CN+' เปิดให้เช่าห้องแล้ว '+PLAN.map(p=>p.n+' '+p.p+' บาท').join(' / ')+' ไม่เก็บเงินประกัน มีสระว่ายน้ำกลางแจ้งและห้องฟิตเนสชั้น 8',a:'i'},{t:'ปิดเมนู',a:'x'});
    menu('ประตูกระจกล็อบบี้ '+CN,it,{mw:'condo',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;if(x.a==='in')enter(0);else if(x.a==='vis')enter(1);else MW.tell('ปิดเมนู')}})}catch(e){bad('เมนูหน้าคอนโด',e)}}
@@ -25370,7 +25409,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const key=a=>{try{if(!H.in)return false;sync();if(a==='enter'||a==='talk'){bMenu();return true}
    if(MOVE[a]||a==='go'||a==='map'){if(H.busy){MW.tell('คุณกำลัง'+H.busy+' กด Enter ถ้าจะหยุด',1);return true}if(sitting()){standUp(1);return true}return false}
    if(a==='pos'){MW.tell(whereTxt(),1);return true}if(a==='radar'){MW.tell(radarIn(),1);return true}
-   if(KOUT[a]){MW.tell('คุณอยู่ใน'+CN+' ปุ่มนี้ใช้กับข้างนอก ข้างในกด M หรือกด Tab เลือกของในชั้นที่ยืนอยู่แล้วเดินไปเอง หรือกด Enter เปิดเมนู ออกจากคอนโดได้ที่ประตูกระจกล็อบบี้',1);return true}}catch(e){bad('ปุ่มในคอนโด',e)}return false};
+   if(KOUT[a]){MW.tell('คุณอยู่ใน'+CN+' ปุ่มนี้ใช้กับข้างนอก ข้างในกด M หรือกด Tab เลือกของในชั้นที่ยืนอยู่แล้วเดินไปเอง ออกจากคอนโดได้ที่ประตูกระจกล็อบบี้',1);return true}}catch(e){bad('ปุ่มในคอนโด',e)}return false};
  /* ---------- ข่าว F5 และคู่มือ U ของรอบ 211 ---------- */
  const HEAD11='คอนโดรื่นรมย์ เรสซิเดนซ์ เปิดให้เช่าห้องแล้ว มีห้องของตัวเอง สระว่ายน้ำ และห้องฟิตเนส ทุกอย่างมีเสียงจริง รอบ 211';
  const NB11=['คอนโดรื่นรมย์ เรสซิเดนซ์ในหมู่บ้านรื่นรมย์ เปิดแล้ว กด M เลือก ประตูล็อบบี้คอนโดรื่นรมย์ เรสซิเดนซ์ เดินไปแล้วกด Enter',
@@ -25382,7 +25421,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const G11=['คอนโดรื่นรมย์ เรสซิเดนซ์อยู่ในหมู่บ้านรื่นรมย์ ระหว่างซอยรื่นรมย์ 1 กับซอย 2 กด M เลือก ประตูล็อบบี้คอนโดรื่นรมย์ เรสซิเดนซ์ เดินไปแล้วกด Enter',
   'คนที่ยังไม่ได้เช่า กดกริ่งเรียกนิติบุคคล เจ้าหน้าที่เปิดประตูให้ เดินไปเคาน์เตอร์นิติบุคคลเพื่อเช่าห้อง หรือซื้อสิทธิ์ใช้สระว่ายน้ำและห้องฟิตเนสวันละ 100 บาท',
   'ลูกบ้านสแกนลายนิ้วมือเข้าได้เลย ห้องของแต่ละคนเป็นห้องส่วนตัว คนอื่นเข้าไม่ได้',
-  'ในอาคาร เดินเองได้ด้วยลูกศร กด Tab เลือกของรอบตัวแล้วกด Shift N เดินไปเอง ยืนติดของแล้วกด Enter เปิดเมนูของสิ่งนั้น เมนูเดียวกันมีรายการเดินไปของทุกอย่างในชั้นนั้นพร้อมระยะเป็นก้าว กดปุ่มบอกตำแหน่งเพื่อฟังว่าอยู่ตรงไหน',
+  'ในอาคาร เดินเองได้ด้วยลูกศร กด Tab เลือกของรอบตัวแล้วกด Shift N เดินไปเอง ยืนติดของแล้วกด Enter ใช้สิ่งนั้น ของที่ทำได้หลายอย่างขึ้นเมนูให้เลือก กด R ฟังว่าอยู่ตรงไหน',
   'ขึ้นลงชั้นด้วยลิฟต์ กดเรียกลิฟต์ที่หน้าลิฟต์ รอกริ่งลิฟต์ดัง ประตูเปิด แล้วเลือกชั้น ชั้น 1 ล็อบบี้ ชั้น 8 สระว่ายน้ำและห้องฟิตเนส และชั้นห้องของคุณ',
   'หน้าห้องกดรหัสกลอนประตูดิจิทัลเข้าห้อง ออกจากห้องแล้วประตูล็อกเอง',
   'ห้องน้ำ: อาบน้ำ 25 วินาที สดชื่นขึ้น 8 คะแนน (ทุกครึ่งชั่วโมง) ล้างหน้า สดชื่นขึ้น 2 คะแนน เข้าห้องน้ำ / มุมครัว: ตู้เย็นเก็บของกินได้ 30 ชิ้น กาต้มน้ำเติมบะหมี่ถ้วย ไมโครเวฟอุ่นข้าวกล่องแล้วกิน',
@@ -25411,7 +25450,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r217'&&Number.isFinite(n.id)&&(old17(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r217');if(o){if(o.id<=mx&&NEWS.some(n=>old17(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r217',h:H17,b:NB17.slice()});return 1}catch(e){bad('ข่าวรอบ 217',e)}return 0};
  const newsOk17=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r217');return !!n&&!NEWS.some(x=>x&&x!==n&&old17(x)&&x.id>=n.id)};
- const TT17='คอนโดเดินเองได้ รอบ 217',G17=NB17.slice(0,6);
+ const TT17='คอนโดเดินเองได้ รอบ 217',G17=NB17.slice(0,6).map(t=>/^ยืนติดของแล้วกด Enter/.test(t)?'ยืนติดของแล้วกด Enter ใช้สิ่งนั้นเลย ของที่ทำได้หลายอย่างขึ้นเมนูให้เลือก อยากเดินไปที่ของชิ้นอื่น กด Tab หรือ M เลือก':t);/* รอบ 266 */
  const gOpen17=()=>{try{menu('คู่มือ '+TT17,G17.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide17',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 217',e)}};
  const gPut17=()=>{let f=0;try{const O=PV9.__GOPEN=PV9.__GOPEN||{};if(O.r217!==gOpen17){O.r217=gOpen17;f++}}catch(e){}
   try{const G=PV9.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT17);if(!e){G.push([TT17,G17.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G17.length||e[1].some((t,i)=>t!==G17[i])){e[1]=G17.slice();f++}}}catch(e){}return f};
@@ -25435,8 +25474,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const ptOk=()=>{try{const W0=MW.sys.world;return !!W0&&W0.PT.some(p=>p.npc==='mwcondo'&&p.x===W0.X0+DOORL[0]&&p.y===W0.Y0+DOORL[1])}catch(e){return false}};
  const surfOk=()=>{try{const A=AUS();return !!A&&typeof A.fsurfOk==='function'&&A.fsurfOk()&&['m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].every(k=>!!A.FS[k])}catch(e){return false}};/* รอบ 226: พื้นในคอนโดแยก 10 พื้นที่ ชุดเสียงเท้าตามที่ผู้บงการเลือก ตรวจผ่านระบบเสียง */
  let tT=0;
- MW.reg('home',{H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,walkTo,tp,call,ride,liftMenu,
-  inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,outMenu,key,rose,standUp,stop,run,
+ MW.reg('home',{H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
+  inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},
   enter:()=>{put();if(!H.in&&inBd())mvTo(DOORL)},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
@@ -25614,12 +25653,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)return;
   else{B.quit=0;if(B.has&&!riderOk())ret((j&&j.k)||crOn()?'เปลี่ยนไปทำงานอื่น คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว':'ไม่ได้รับงานส่งของนานเกิน 15 นาที บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว')}}catch(e){bad('ยืมคืนรถ',e)}};
  /* ---------- เมนูรถในปุ่มคุย (มือถือใช้แทนปุ่มตัวเลขและลูกศร) ---------- */
  const ctx=add=>{try{if(!MW.inMw||!B.has||indoor())return;
-  if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwbk1',0);add('เกียร์ขึ้น ตอนนี้'+GN(B.g)+' (ปุ่ม 1)',()=>gear(1),'mwbk2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwbk3',0);
-   add(B.mv||B.auto?'เบรก จอดรถ (ลูกศรลง)':B.g===0?'บิดเร่งเครื่อง (ลูกศรขึ้น)':'ออกรถ (ลูกศรขึ้น)',()=>{if(B.mv||B.auto)brake();else thr()},'mwbk4',0);
-   add('เลี้ยวซ้าย (ลูกศรซ้าย)',()=>turn(-1),'mwbk5',0);add('เลี้ยวขวา (ลูกศรขวา)',()=>turn(1),'mwbk6',0);add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwbk7',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(),'mwbk8',0);return}
+  if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwbk1',0);add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwbk7',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(),'mwbk8',0);return}
   if(dist()<=1)add('ขึ้นขี่'+TY().n+' (Enter)',()=>mount(),'mwbk9',0);
   add('เรียกรถมาจอดข้างตัว เลือกคัน ตอนนี้'+TY().n+' (เลข 1 ถึง 4)',()=>pick(),'mwbk10',0);
   add('คืนรถให้บริษัท',()=>{B.quit=1;ret()},'mwbk11',0)}catch(e){bad('เมนูรถ',e)}};
+ /* รอบ 266: ขี่อยู่ ปุ่มเดิน 6 ปุ่มบนโทรศัพท์คือปุ่มขี่รถ (หันซ้ายหันขวาเดิมเป็นเกียร์) ไม่มีชุดซ้ำในปุ่มตามสถานการณ์ */
+ const drvPad=()=>{try{if(!MW.inMw||!B.has||!B.on||indoor())return null;return {ArrowUp:[B.g===0?'บิดเร่งเครื่อง':'ออกรถ'],ArrowDown:['เบรก จอดรถ'],ArrowLeft:['เลี้ยวซ้าย'],ArrowRight:['เลี้ยวขวา'],KeyQ:['เกียร์ลง',()=>gear(-1)],KeyE:['เกียร์ขึ้น ตอนนี้'+GN(B.g),()=>gear(1)],Enter:['ดับเครื่องแล้วลงจากรถ']}}catch(e){bad('ป้ายปุ่มขี่รถ',e);return null}};
  /* ---------- ข่าวรอบ 213 (F5) ---------- */
  const H13='รอบ 213: เงินตั้งต้น 15,000 บาท เวลาในเกม 1 ชั่วโมงเท่ากับ 1 วัน และรถมอเตอร์ไซค์ไรเดอร์';
  const NB13=['ทุกคนมีเงินสด 15,000 บาทตอนเข้าโลกปัจจุบัน คนที่มีน้อยกว่าได้รับเติมให้ครบครั้งเดียว',
@@ -25676,7 +25715,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)return;
  const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,6);
  const gOpen16=()=>{try{menu('คู่มือ '+TT16,G16.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide16',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 216',e)}};
  const TT15='ได้ยินเสียงรถของคนอื่น เครื่องดื่มขวดดื่มได้หลายครั้ง และของกินเพิ่ม รอบ 215';
- const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: เปิดเมนูกินและดื่ม ปุ่ม V เลือกเครื่องดื่ม แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
+ const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: กด I เปิดกระเป๋า เลือกเครื่องดื่ม กด Enter แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
   'เสียงเปิดปิดฝาขวดตอนนี้เป็นเสียงบันทึกจริงของฝาพลาสติก กำลังหาเสียงฝาเกลียวขวดน้ำแท้มาแทน']);
  const gOpen15=()=>{try{menu('คู่มือ '+TT15,G15.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide15',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 215',e)}};
  /* ---------- คู่มือละเอียด (คู่มือเกม U หัวข้อคู่มือของใหม่) ของข่าวรอบ 213 และ 214 ---------- */
@@ -25706,7 +25745,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)return;
   T(BT.every(b=>!!b.E&&b.id>0&&b.ref>0&&b.cr>b.id&&b.mx>b.cr&&b.ex>0&&b.ex<1&&b.gv>0&&b.gv<1),'ตารางรอบเครื่องผิด');
   const t0=B.t;try{for(let i=0;i<BT.length;i++){B.t=i;const b=BT[i],r0=rate(b.id),r1=rate(b.cr),r2=rate(b.mx);T(Math.abs(r0-1)<.2&&r1>r0+.5&&r2>=r1&&r2<=2.6&&rate(NaN)>=.8,'ระดับเสียงตามรอบเครื่องผิด '+b.k);
    T(SPD(2)/SPD(1)<1&&SPD(4)/SPD(3)<1,'อัตราทดเกียร์ผิด '+b.k)}}finally{B.t=t0}return E};
- MW.reg('bike',{nPut16,newsOk16,gOpen16,getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
+ MW.reg('bike',{drvPad,/* รอบ 266 */nPut16,newsOk16,gOpen16,getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
   init:()=>{gPut13();PV9.__MWRIDE=ride;PV9.__MWBKRX=rxEng;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true)}catch(e){bad('ปุ่มตัวเลข',e)}if(!B.iv)B.iv=setInterval(drive,50)},
   leave:()=>{off(1);B.has=0;B.quit=0;rxAll()},
   start:()=>{try{nPut13();nPut14();nPut15();nPut16();gPut13();setTimeout(gPut13,4000)}catch(e){}},/* รอบ 214: ลงข่าวรอบ 213 และ 214 ตอนเริ่มโลก (ต่อจากข่าวรอบ 211 ของระบบบ้าน) ไม่รอตัวซ่อม */
@@ -25741,7 +25780,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)return;
         เสียงเครื่องรถใช้ตัวเล่นเสียงเครื่องของระบบรถ (bikeSystem.js rxEng ไฟล์บันทึกจริงของรถสี่จังหวะหรือสองจังหวะ) ไม่เขียนตัวเล่นเสียงซ้ำ คนรอบตัวได้ยินเสียงเครื่องตามรหัส bk ของระบบรถ
    2) แอปไรเดอร์ส่งอาหาร: งานส่งของรับผ่านแอปเหมือนไรเดอร์จริง เปิดรับงาน (บริษัทให้ยืมรถตั้งแต่ตอนนี้) รอออเดอร์ โทรศัพท์ดัง กดรับใน 30 วินาที ไปรับถุงที่ป้ายในร้านใน 5 นาที แล้วไปส่ง
         ตัวงานส่งของ ค่าส่ง ทิป และการคืนรถยังเป็นของ jobSystem.js และ bikeSystem.js ตามเดิม ไฟล์นี้ดูแลเฉพาะการเปิดปิดรับงาน ออเดอร์ที่เด้งเข้า และออเดอร์ที่กดรับแล้วรอไปรับถุง
-   3) ถึง 10) หางานอื่น กระเป๋าเงินและรายได้ สุขภาพของร่างกาย นาฬิกา แผนที่ ห้องเช่า เสียงเรียกเข้า (เลือกได้ 3 แบบ) และวิธีใช้
+   3) กระเป๋าเงินและรายได้ สมุดสะสม ห้องเช่า รถเช่า เสียงเรียกเข้า (เลือกได้ 3 แบบ) และวิธีใช้ (รอบ 266: หางานอื่น ร่างกาย นาฬิกา แผนที่ มีปุ่มของตัวเองอยู่แล้ว เอาออก)
    เสียงของโทรศัพท์ (ปลดล็อก ล็อก แตะปุ่ม แจ้งเตือน เสียงเรียกเข้า) เป็นไฟล์เสียงระบบของโทรศัพท์แอนดรอยด์จริง (เสียงที่เครื่องจริงเล่น โครงการ Android Open Source Project ใบอนุญาต Apache 2.0)
    สถานะการเรียกรถและออเดอร์อยู่ในหน่วยความจำของเครื่อง ไม่ลงเซฟ (ปิดเกมหรือออกจากโลกปัจจุบัน = ยกเลิก ไม่คิดเงิน) ช่องเซฟใหม่ 3 ช่อง rdN rdB phR เซฟเดิมได้ค่า 0
    รอบ 220 (11 ธ.ค. 2569 กฎ rules/modern-world-add-r220.md): โหมดสั่น รายการเสียงเรียกเข้าวนได้ 4 แบบ (เสียงเรียกเข้า 3 แบบ แล้วโหมดสั่น ช่อง phR เป็น 3) ในโหมดสั่น ออเดอร์เข้าและการแจ้งเตือนของแอปเป็นเสียงโทรศัพท์สั่น (เสียงบันทึกจริง)
@@ -25892,9 +25931,10 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1};
  const key=a=>{try{if(!MW.inMw)return false;const ph=RD.ph;
    if(ph==='ride'){if(a==='esc'){const now=Date.now();if(P.escT&&now-P.escT<=ESCMS){P.escT=0;stopHere()}else{P.escT=now;tell('กด Esc อีกครั้งภายใน 5 วินาที เพื่อขอลงจากรถตรงนี้ ค่าโดยสารคิดเต็ม '+RD.fare+' บาทตามที่ตกลงไว้')}return true}
-    if(MOVE[a]){const now=Date.now();if(now-P.sayT>2500){P.sayT=now;tell(rideTxt()+' นั่งไปเฉยๆ ได้เลย ถ้าจะขอลงกลางทาง กด Esc 2 ครั้ง')}return true}return false}
+    if(MOVE[a]){const now=Date.now();if(now-P.sayT>2500){P.sayT=now;tell(rideTxt()+' นั่งไปเฉยๆ ได้เลย ถ้าจะขอลงกลางทาง '+how9('กด Esc 2 ครั้ง','แตะปุ่ม ขอลงจากรถตรงนี้'))}return true}return false}
    if(ph==='wait'&&a==='enter'&&!indoor()&&cheb(RD.gx,RD.gy)<=2){board();return true}return false}catch(e){bad('ปุ่มตอนนั่งวิน',e);return false}};
  /* ---------- แอปไรเดอร์ส่งอาหาร ---------- */
+ const how9=(pc,mob)=>{try{return isMob?mob:pc}catch(e){return pc}};/* รอบ 266: บอกปุ่มให้ตรงกับเครื่องที่เล่น การกระทำหนึ่งอย่างมีที่เดียวบนแต่ละเครื่อง */
  const jk=()=>{try{const J9=JB();return J9&&J9.J?J9.J.k:''}catch(e){return ''}};
  const crOn=()=>{try{const C=CRS(),F=MW.sys.cafe;return !!(C&&C.on&&C.on())||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟนับเป็นงานอื่นด้วย */
  const gap=()=>{try{const J9=JB();if(J9&&J9.delGap){const g=+J9.delGap();if(g>0)return g}}catch(e){}return 60000};
@@ -25912,7 +25952,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const k=jk();if((k&&k!=='del')||crOn()){tell('คุณมีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อนจึงเปิดรับงานไรเดอร์ได้');return false}
    const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why){tell(why);return false}
    const now=Date.now();O.on=1;O.t0=now;O.off=null;O.acc=null;O.miss=0;O.ret=0;O.next=now+rnd(FIRST[0],FIRST[1]);want();fx('mwphtap',0,.3);
-   tell('เปิดรับงานไรเดอร์ส่งอาหารแล้ว บริษัทให้ยืมรถมอเตอร์ไซค์ระหว่างเปิดรับงาน'+(indoor()?' ออกไปนอกอาคารแล้วรถจะมาจอดข้างตัว':'')+' เมื่อมีออเดอร์โทรศัพท์จะดัง กด C เปิดโทรศัพท์เพื่อกดรับ');return true}catch(e){bad('เปิดรับงาน',e);return false}};
+   tell('เปิดรับงานไรเดอร์ส่งอาหารแล้ว บริษัทให้ยืมรถมอเตอร์ไซค์ระหว่างเปิดรับงาน'+(indoor()?' ออกไปนอกอาคารแล้วรถจะมาจอดข้างตัว':'')+' เมื่อมีออเดอร์โทรศัพท์จะดัง '+how9('กด C แล้ว Enter เพื่อรับ','ปุ่มรับออเดอร์จะขึ้นบนหน้าหลัก'));return true}catch(e){bad('เปิดรับงาน',e);return false}};
  const offline=why=>{try{if(!O.on&&!O.off&&!O.acc)return false;O.on=0;O.off=null;O.acc=null;O.miss=0;let had=false;
    const b=BKS();if(jk()==='del')O.ret=1;else if(b&&b.B&&b.B.has){had=true;b.B.lastDel=0;b.ret((why?why+' ':'')+'ปิดรับงานไรเดอร์แล้ว คืนรถมอเตอร์ไซค์ให้บริษัท')}
    if(!had)tell((why?why+' ':'')+'ปิดรับงานไรเดอร์แล้ว'+(O.ret?' ส่งของงานนี้เสร็จแล้วบริษัทจะเรียกรถคืน':''));return true}catch(e){bad('ปิดรับงาน',e);return false}};
@@ -25920,7 +25960,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(jk()||crOn()){O.off=null;tell('คุณมีงานค้างอยู่ รับออเดอร์นี้ไม่ได้');return false}
    const o=O.off.o,J9=JB();if(!o||(J9&&J9.ordOk&&!J9.ordOk(o))){O.off=null;O.next=Date.now()+5000;tell('ออเดอร์นี้ถูกยกเลิกไปแล้ว รอออเดอร์ใหม่');return false}
    const now=Date.now();O.acc={o,by:now+PICKMS};O.off=null;O.miss=0;fx('mwphtap',0,.3);
-   tell('กดรับออเดอร์แล้ว '+ordTxt(o)+' ไปรับถุงที่ป้ายรับสมัครงานในร้านสะดวกซื้อรื่นรมย์ภายใน '+Math.round(PICKMS/60000)+' นาที'+(inStore()?' ป้ายอยู่ในร้านนี้ เดินไปที่ป้ายแล้วกด Enter':' กด C เลือก แอปไรเดอร์ส่งอาหาร แล้วเลือก เดินไปรับของที่ร้าน ได้'));return true}catch(e){bad('รับออเดอร์',e);return false}};
+   tell('กดรับออเดอร์แล้ว '+ordTxt(o)+' ไปรับถุงที่ป้ายรับสมัครงานในร้านสะดวกซื้อรื่นรมย์ภายใน '+Math.round(PICKMS/60000)+' นาที'+(inStore()?' ป้ายอยู่ในร้านนี้ เดินไปที่ป้ายแล้วกด Enter':how9(' กด C แล้ว Enter เพื่อเดินไปรับของที่ร้าน',' แตะปุ่ม เดินไปรับของที่ร้านสะดวกซื้อ บนหน้าหลักได้')));return true}catch(e){bad('รับออเดอร์',e);return false}};
  const decline=()=>{if(!O.off)return false;O.off=null;O.next=Date.now()+gap();tell('ไม่รับออเดอร์นี้ รอออเดอร์ถัดไป');return true};
  const dropAcc=()=>{if(!O.acc)return false;O.acc=null;O.next=Date.now()+gap();tell('ยกเลิกออเดอร์ที่รับไว้แล้ว ร้านส่งให้ไรเดอร์คนอื่น');return true};
  const accOrd=()=>O.acc?O.acc.o:null;
@@ -25941,15 +25981,15 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(typeof mode!=='undefined'&&mode!=='play'){O.next=now+2000;return}/* เปิดเมนูอยู่ ยังไม่เด้งออเดอร์ทับ */
    const o=J9&&J9.delOrder?J9.delOrder():null;if(!o){O.next=now+10000;return}
    O.off={o,exp:now+OFFERMS};ring();try{renderMob()}catch(e){}
-   tell('ออเดอร์ใหม่เข้า '+ordTxt(o)+' กด C เปิดโทรศัพท์เพื่อกดรับภายใน '+Math.round(OFFERMS/1000)+' วินาที')}catch(e){bad('ลูปแอปไรเดอร์',e)}};
+   tell('ออเดอร์ใหม่เข้า '+ordTxt(o)+how9(' กด C แล้ว Enter เพื่อรับภายใน ',' แตะปุ่ม รับออเดอร์ บนหน้าหลักภายใน ')+Math.round(OFFERMS/1000)+' วินาที')}catch(e){bad('ลูปแอปไรเดอร์',e)}};
  const rdMenu=()=>{try{const it=[],k=jk(),now=Date.now();
-   if(k==='del')it.push({t:'คุณกำลังส่งของอยู่ เลือกเพื่อเปิดเมนูงาน ฟังที่หมายและเดินอัตโนมัติ',a:'job'});
-   else if(O.off)it.push({t:'ออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เหลือเวลา '+Math.max(0,Math.ceil((O.off.exp-now)/1000))+' วินาที',a:'i'},{t:'รับออเดอร์นี้',a:'acc'},{t:'ไม่รับออเดอร์นี้',a:'dec'});
-   else if(O.acc)it.push({t:'ออเดอร์ที่รับไว้ '+ordTxt(O.acc.o)+' ต้องไปรับถุงที่ร้านภายในอีก '+mmss(O.acc.by-now),a:'i'},{t:'เดินไปรับของที่ร้านสะดวกซื้อ',a:'go'},{t:'ยกเลิกออเดอร์ที่รับไว้',a:'cx'});
+   if(k==='del')it.push({t:'คุณกำลังส่งของอยู่ กด G ฟังที่หมายและเดินอัตโนมัติ',a:'i'});
+   else if(O.off)it.push({t:'ออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เหลือเวลา '+Math.max(0,Math.ceil((O.off.exp-now)/1000))+' วินาที '+how9('กดรับหรือไม่รับที่หน้าแรกของโทรศัพท์','แตะปุ่มรับหรือไม่รับบนหน้าหลัก'),a:'i'});
+   else if(O.acc)it.push({t:'ออเดอร์ที่รับไว้ '+ordTxt(O.acc.o)+' ต้องไปรับถุงที่ร้านภายในอีก '+mmss(O.acc.by-now),a:'i'},{t:'ยกเลิกออเดอร์ที่รับไว้',a:'cx'});
    else if(O.on)it.push({t:'เปิดรับงานอยู่ ยังไม่มีออเดอร์ โทรศัพท์จะดังเมื่อมีออเดอร์',a:'i'});
    it.push(O.on?{t:'ปิดรับงาน เลิกงานไรเดอร์ คืนรถให้บริษัท',a:'off'}:{t:'เปิดรับงาน เริ่มงานไรเดอร์ส่งอาหาร บริษัทให้ยืมรถมอเตอร์ไซค์',a:'on'},{t:'ฟังวิธีทำงานและค่าส่ง',a:'how'},{t:'กลับหน้าโทรศัพท์',a:'back'});
    menu('แอปไรเดอร์ส่งอาหาร',it,{mw:'phrd',ent:x=>{if(!x)return;const a=x.a;if(a==='i')return tell(x.t,1);if(a==='how')return tell(howRd(),1);if(a==='back')return open(1);
-     close();if(a==='job'){const J9=JB();if(J9&&J9.jobMenu)J9.jobMenu()}else if(a==='acc')accept();else if(a==='dec')decline();else if(a==='go')goStore();else if(a==='cx')dropAcc();else if(a==='off')offline('');else if(a==='on')online()}});return true}catch(e){bad('แอปไรเดอร์',e);return false}};
+     close();if(a==='cx')dropAcc();else if(a==='off')offline('');else if(a==='on')online()}});return true}catch(e){bad('แอปไรเดอร์',e);return false}};
  /* ---------- รอบ 245 แอปงานขับรถ (ผู้บงการสั่ง 19 ธ.ค. 2569 13:18 "เพิ่มอาชีพขับรถ" 13:42 "แยกงานตามประเภทรถ รถบรรทุกขนของ รถอื่นๆ จัดประเภทให้ทำ") ----------
     งานตามชนิดรถเช่าที่นั่งขับ: รถเก๋งเล็ก รถเก๋งขนาดกลาง รถหรู = รับส่งผู้โดยสาร / รถตู้ = รับส่งผู้โดยสารเป็นกลุ่ม / รถบรรทุกหกล้อ = ขนของ (คนงานยกขึ้นลง) / รถสปอร์ต 2 ประตู = ส่งพัสดุและเอกสารด่วน
     คัดลอกโครงจากแอปไรเดอร์ข้างบน (เปิดปิดรับงาน งานเด้งพร้อมเสียงเรียกเข้า กดรับภายใน 30 วินาที ไม่กดรับ 3 งานติดกันแอปปิดรับงานให้ ไปรับช้าเกิน 5 นาทีงานถูกยกเลิก)
@@ -26001,7 +26041,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const k=jk();if(k||crOn())return 'คุณมีงานอื่นค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อน';const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why)return why;return ''}catch(e){dvBad('ตรวจก่อนรับงานขับรถ',e);return 'เปิดรับงานไม่ได้ชั่วคราว ลองใหม่อีกครั้ง'}};
  const dvOn=()=>{try{if(DV.on){tell('เปิดรับงานอยู่แล้ว รองาน โทรศัพท์จะดังเมื่อมีงาน');return false}const why=dvWhy(1);if(why){tell(why);return false}
    const now=Date.now(),T=dvCar();dvClr();DV.on=1;DV.z=MW.zid||'';/* รอบ 246: ย่านที่เปิดรับงาน */DV.next=now+rnd(6000,15000);want();dvWarm();fx('mwphtap',0,.3);
-   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' งานอยู่ในย่านนี้ เมื่อมีงานโทรศัพท์จะดัง กด C แล้วเลือกงานที่รอกดรับภายใน '+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
+   tell('เปิดรับงานขับรถแล้ว '+T.n+' ได้งาน'+DVW[DVK[T.k]][0]+' งานอยู่ในย่านนี้ เมื่อมีงานโทรศัพท์จะดัง '+how9('กด C แล้ว Enter เพื่อรับภายใน ','แตะปุ่ม รับงานขับรถ บนหน้าหลักภายใน ')+DVOFF/1000+' วินาที');return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
  /* งานเลิกกลางคัน: ผู้โดยสารที่นั่งอยู่จะเปิดประตูลง ของที่ขนอยู่ผู้จ้างมารับคืนเอง */
  const dvLose=t=>{const a=DV.acc;DV.acc=null;DV.bd=0;DV.out=0;DV.next=Date.now()+dvGap();if(a&&a.ph==='ride'&&MW.inMw&&(a.j.kd==='pax'||a.j.kd==='grp'))dvDoor();if(t)tell(t)};
  const dvGone=j=>j.kd==='cargo'?'ผู้จ้างมารับของคืนไปแล้ว ไม่ได้ค่าขนส่ง':j.kd==='parcel'?'ผู้ส่งยกเลิกงาน ไม่ได้ค่าส่ง':j.pn+'ลงจากรถไปแล้ว ไม่ได้ค่าโดยสาร';
@@ -26012,7 +26052,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const why=dvWhy(0);if(why){DV.next=now+dvGap();tell('รับงานนี้ไม่ได้ '+why);return false}if(dvKind()!==j.kd){DV.next=now+dvGap();tell('รถที่คุณใช้อยู่ไม่ตรงกับงานนี้ รองานใหม่');return false}
    if((j.kd==='pax'||j.kd==='grp')&&dvSeat()<j.np){DV.next=now+dvGap();tell('ที่นั่งว่างไม่พอ รับงานนี้ไม่ได้');return false}
    DV.acc={j,ph:'pick',by:now+DVPICK};DV.miss=0;DV.bd=0;DV.out=0;fx('mwphtap',0,.3);
-   tell('กดรับงานแล้ว ไปที่'+j.pl+' '+dirTxt(j.p.x,j.p.y)+' ภายใน '+Math.round(DVPICK/60000)+' นาที กด C เลือก นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน '+DVARR+' ก้าว'+(j.kd==='cargo'?' คนงานจะยกของขึ้นท้ายรถ':j.kd==='parcel'?' ผู้ส่งจะเดินมายื่นพัสดุให้':' ผู้โดยสารจะเดินมาขึ้นรถเอง'));return true}catch(e){dvBad('รับงานขับรถ',e);return false}};
+   tell('กดรับงานแล้ว ไปที่'+j.pl+' '+dirTxt(j.p.x,j.p.y)+' ภายใน '+Math.round(DVPICK/60000)+' นาที '+how9('กด C แล้ว Enter เพื่อ','แตะปุ่ม ')+'นำทางไปจุดรับ รถจะขับไปเอง หรือขับไปเองก็ได้ จอดห่างจุดรับไม่เกิน '+DVARR+' ก้าว'+(j.kd==='cargo'?' คนงานจะยกของขึ้นท้ายรถ':j.kd==='parcel'?' ผู้ส่งจะเดินมายื่นพัสดุให้':' ผู้โดยสารจะเดินมาขึ้นรถเอง'));return true}catch(e){dvBad('รับงานขับรถ',e);return false}};
  const dvDec=()=>{if(!DV.off)return false;DV.off=null;DV.next=Date.now()+dvGap();tell('ไม่รับงานนี้ รองานถัดไป');return true};
  const dvCx=()=>{if(!DV.acc||DV.acc.ph!=='pick')return false;dvLose('ยกเลิกงานที่รับไว้แล้ว แอปส่งงานให้คนขับคนอื่น รองานถัดไป');return true};
  const dvEnd=()=>{if(!DV.acc||DV.acc.ph!=='ride')return false;if(dvSpd()>=DVSTOP){tell('จอดรถให้สนิทก่อน กดลูกศรลงเพื่อเบรก แล้วค่อยยกเลิกเที่ยวนี้');return false}const j=DV.acc.j;dvLose((j.kd==='pax'||j.kd==='grp'?j.pn+'ลงจากรถตรงนี้ ':'')+'เที่ยวนี้ยกเลิก ไม่ได้เงิน รองานถัดไป');return true};
@@ -26033,9 +26073,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
  const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
-   if(j.kd==='cargo'){dvLift(2);tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
-   dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox');tell('ผู้ส่งเปิดประตูวาง'+j.g+'ไว้ที่เบาะข้างคนขับ ปิดประตูแล้ว ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง');return}
-   tell(j.pn+'เปิดประตูขึ้นนั่งเบาะหลัง ปิดประตูแล้ว บอกว่าไป'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+' กด C เลือก นำทางไปส่ง หรือขับไปเอง')};
+   if(j.kd==='cargo'){dvLift(2);tell('ยก'+j.g+'ขึ้นท้ายรถครบแล้ว ผูกเชือกรัดของเรียบร้อย ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง');return}
+   dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox');tell('ผู้ส่งเปิดประตูวาง'+j.g+'ไว้ที่เบาะข้างคนขับ ปิดประตูแล้ว ไปส่งที่'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง');return}
+   tell(j.pn+'เปิดประตูขึ้นนั่งเบาะหลัง ปิดประตูแล้ว บอกว่าไป'+j.dl+' ตอนนี้อยู่'+dirTxt(j.d.x,j.d.y)+how9(' กด C แล้ว Enter เพื่อ',' แตะปุ่ม ')+'นำทางไปส่ง หรือขับไปเอง')};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
    if(j.kd==='cargo')dvLift(2);else{dvDoor();if(j.kd==='parcel'){fx('mwparcel',.4);act('mwjbox')}}
@@ -26064,17 +26104,17 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const kd=dvKind();if((kd==='pax'&&dvSeat()<1)||(kd==='grp'&&dvSeat()<2)){DV.next=now+15000;return}
    const j=dvPick();if(!j){DV.next=now+10000;return}
    DV.off={j,exp:now+DVOFF};ring();try{renderMob()}catch(e){}
-   tell('งานใหม่เข้า '+DVW[j.kd][0]+' '+dvJob(j)+' กด C เปิดโทรศัพท์เพื่อกดรับภายใน '+Math.round(DVOFF/1000)+' วินาที')}catch(e){dvBad('ลูปแอปขับรถ',e)}};
+   tell('งานใหม่เข้า '+DVW[j.kd][0]+' '+dvJob(j)+how9(' กด C แล้ว Enter เพื่อรับภายใน ',' แตะปุ่ม รับงานขับรถ บนหน้าหลักภายใน ')+Math.round(DVOFF/1000)+' วินาที')}catch(e){dvBad('ลูปแอปขับรถ',e)}};
  const dvMenu=()=>{try{const it=[],now=Date.now(),a=DV.acc,T=dvCar();
-   if(DV.off)it.push({t:'งานรอกดรับ '+dvJob(DV.off.j)+' เหลือเวลา '+Math.max(0,Math.ceil((DV.off.exp-now)/1000))+' วินาที',a:'i'},{t:'รับงานนี้',a:'acc'},{t:'ไม่รับงานนี้',a:'dec'});
-   else if(a&&a.ph==='pick')it.push({t:'งานที่รับไว้ '+dvJob(a.j)+' จุดรับอยู่'+dirTxt(a.j.p.x,a.j.p.y)+' ต้องไปถึงภายในอีก '+mmss(a.by-now),a:'i'},{t:'นำทางไปจุดรับ'+dvW(a.j)+'ที่'+a.j.pl+' รถขับไปเอง',a:'nav'},{t:'ยกเลิกงานที่รับไว้',a:'cx'});
-   else if(a)it.push({t:'กำลังไปส่ง'+dvW(a.j)+' '+dvJob(a.j)+' ที่หมายอยู่'+dirTxt(a.j.d.x,a.j.d.y),a:'i'},{t:'นำทางไปส่ง'+dvW(a.j)+'ที่'+a.j.dl+' รถขับไปเอง',a:'nav'},{t:'ยกเลิกเที่ยวนี้ตรงนี้ ไม่ได้เงิน',a:'end'});
+   if(DV.off)it.push({t:'งานรอกดรับ '+dvJob(DV.off.j)+' เหลือเวลา '+Math.max(0,Math.ceil((DV.off.exp-now)/1000))+' วินาที '+how9('กดรับหรือไม่รับที่หน้าแรกของโทรศัพท์','แตะปุ่มรับหรือไม่รับบนหน้าหลัก'),a:'i'});
+   else if(a&&a.ph==='pick')it.push({t:'งานที่รับไว้ '+dvJob(a.j)+' จุดรับอยู่'+dirTxt(a.j.p.x,a.j.p.y)+' ต้องไปถึงภายในอีก '+mmss(a.by-now),a:'i'},{t:'ยกเลิกงานที่รับไว้',a:'cx'});
+   else if(a)it.push({t:'กำลังไปส่ง'+dvW(a.j)+' '+dvJob(a.j)+' ที่หมายอยู่'+dirTxt(a.j.d.x,a.j.d.y),a:'i'},{t:'ยกเลิกเที่ยวนี้ตรงนี้ ไม่ได้เงิน',a:'end'});
    else if(DV.on)it.push({t:'เปิดรับงานอยู่ ยังไม่มีงาน'+(dvDrv()?' โทรศัพท์จะดังเมื่อมีงาน':' งานเข้าเฉพาะตอนนั่งที่คนขับ'),a:'i'});
    if(T&&DVK[T.k])it.push({t:'รถของคุณตอนนี้ '+T.n+' ได้งาน'+DVW[DVK[T.k]][0],a:'i'});
    if(DV.n)it.push({t:'รอบนี้ทำงานสำเร็จ '+DV.n+' เที่ยว ได้เงินรวม '+DV.got+' บาท',a:'i'});
    it.push(DV.on?{t:'ปิดรับงาน',a:'off'}:{t:'เปิดรับงาน เริ่มงานขับรถ งานตามชนิดรถเช่าของคุณ',a:'on'},{t:'ฟังวิธีทำงาน',a:'how'},{t:'ฟังอัตราค่าจ้าง',a:'rate'},{t:'กลับหน้าโทรศัพท์',a:'back'});
    menu('แอปงานขับรถ',it,{mw:'phdv',ent:x=>{if(!x)return;const q=x.a;if(q==='i')return tell(x.t,1);if(q==='how')return tell(DVHOW,1);if(q==='rate')return tell(DVRATE,1);if(q==='back')return open(1);
-    close();if(q==='acc')dvAcc();else if(q==='dec')dvDec();else if(q==='nav')dvNav();else if(q==='cx')dvCx();else if(q==='end')dvEnd();else if(q==='off')dvOff('');else if(q==='on')dvOn()}});return true}catch(e){dvBad('แอปขับรถ',e);return false}};
+    close();if(q==='cx')dvCx();else if(q==='end')dvEnd();else if(q==='off')dvOff('');else if(q==='on')dvOn()}});return true}catch(e){dvBad('แอปขับรถ',e);return false}};
  const dvSt=()=>{if(!DV.on)return !DV.off&&!DV.acc;if(DV.off&&DV.acc)return false;const ok=j=>!!j&&!!DVW[j.kd]&&j.fare>0&&j.np>=1&&!!j.pl&&!!j.dl&&!!j.p&&!!j.d&&Number.isFinite(j.p.x)&&Number.isFinite(j.p.y)&&Number.isFinite(j.d.x)&&Number.isFinite(j.d.y)&&(j.kd==='pax'||j.kd==='grp'?!!j.pn:!!j.g);
    if(DV.off&&!(ok(DV.off.j)&&DV.off.exp>0))return false;if(DV.acc&&!(ok(DV.acc.j)&&(DV.acc.ph==='pick'||DV.acc.ph==='ride')&&DV.acc.by>0))return false;return true};
  /* ข่าว F5 และคู่มือ U รอบ 245 (แบบเดียวกับรอบ 244 ใน districtSystem.js) */
@@ -26096,11 +26136,16 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- หน้าโทรศัพท์ ---------- */
  const moneyTxt=()=>{try{const ST=STM(),E=EC(),g=k=>{const v=ST&&ST.has()?ST.get(k):0;return Number.isFinite(v)?v:0};return (E&&E.cashTxt()?E.cashTxt():'เงินสด 0 บาท')+' รายได้จากการทำงานทั้งหมด '+E.fmtN(g('earn'))+' บาท ส่งของสำเร็จ '+g('jd')+' งาน นั่งวินมาแล้ว '+g('rdN')+' เที่ยว จ่ายค่าโดยสารรวม '+E.fmtN(g('rdB'))+' บาท'}catch(e){bad('สรุปเงิน',e);return 'อ่านยอดเงินไม่ได้ชั่วคราว'}};
  const items=()=>{const it=[],r=RD;
+  /* รอบ 266 (ผู้บงการถาม 22 ธ.ค. 2569 14:48 "รับงานต้องไปกดตรงไหน จะยากกว่าเดิมหรือเปล่า"): งานที่รอตอบและงานที่กำลังทำอยู่บรรทัดแรกเสมอ กด C แล้ว Enter รับงานหรือนำทางได้เลย ห้ามย้ายลงไปใต้รายการอื่น (กฎ ph_top266) */
+  if(O.off&&O.off.o)it.push({t:'มีออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เลือกเพื่อกดรับ',a:'oacc',cx:'mwodok'},{t:'ไม่รับออเดอร์นี้',a:'odec',cx:'mwodno'});
+  if(DV.off&&DV.off.j)it.push({t:'มีงานขับรถรอกดรับ '+dvJob(DV.off.j)+' เลือกเพื่อกดรับ',a:'dacc',cx:'mwdvok'},{t:'ไม่รับงานขับรถนี้',a:'ddec',cx:'mwdvno'});
+  if(DV.acc)it.push({t:DV.acc.ph==='ride'?'นำทางไปส่ง'+dvW(DV.acc.j)+'ที่'+DV.acc.j.dl:'นำทางไปจุดรับ'+dvW(DV.acc.j)+'ที่'+DV.acc.j.pl,a:'dnav',cx:'mwdvnav'});/* รอบ 245 */
+  if(O.acc&&!inStore())it.push({t:'เดินไปรับของที่ร้านสะดวกซื้อ '+ordTxt(O.acc.o),a:'ogo',cx:'mwodgo'});
   if(!busyR())it.push({t:'เรียกวินมอเตอร์ไซค์ ไปส่งที่หมายในย่านนี้ ค่าโดยสารเริ่มต้น '+FARE[0][1]+' บาท',a:'ride'});
-  else{it.push({t:rideTxt(),a:'rst'});if(r.ph==='wait'&&cheb(r.gx,r.gy)<=2)it.push({t:'ขึ้นซ้อนท้ายวิน',a:'rgo'});it.push(r.ph==='ride'?{t:'ขอลงจากรถตรงนี้ ค่าโดยสารคิดเต็ม '+r.fare+' บาท',a:'rstop'}:{t:'ยกเลิกการเรียกวิน ไม่คิดเงิน',a:'rx'})}
-  if(O.off&&O.off.o)it.push({t:'มีออเดอร์รอกดรับ '+ordTxt(O.off.o)+' เลือกเพื่อกดรับ',a:'oacc'});
-  if(DV.off&&DV.off.j)it.push({t:'มีงานขับรถรอกดรับ '+dvJob(DV.off.j)+' เลือกเพื่อกดรับ',a:'dacc'});if(DV.acc)it.push({t:DV.acc.ph==='ride'?'นำทางไปส่ง'+dvW(DV.acc.j)+'ที่'+DV.acc.j.dl:'นำทางไปจุดรับ'+dvW(DV.acc.j)+'ที่'+DV.acc.j.pl,a:'dnav'});/* รอบ 245 */
-  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'หางานอื่นในย่านนี้',a:'jobs'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สุขภาพของร่างกาย',a:'body'},{t:'นาฬิกาและวันที่',a:'clock'},{t:'แผนที่ของที่ที่คุณอยู่',a:'map'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
+  else{it.push({t:rideTxt(),a:'rst'});if(r.ph!=='ride')it.push({t:'ยกเลิกการเรียกวิน ไม่คิดเงิน',a:'rx',cx:'mwrdx'})}/* รอบ 266: ขึ้นรถด้วย Enter ขอลงด้วย Esc 2 ครั้ง (มือถือมีปุ่มตามสถานการณ์) ไม่มีรายการซ้ำในโทรศัพท์ */
+  {const CR9=MW.sys.car;if(CR9&&CR9.phIt)CR9.phIt().forEach(x=>it.push(x))}/* รอบ 266: รถเช่า ต่อสัญญาและเรียกน้ำมันจากโทรศัพท์ */
+  /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55): งาน (G) ร่างกาย (H) นาฬิกา (Shift เท่ากับ) แผนที่ (M) มีปุ่มของตัวเองอยู่แล้ว เอาออกจากโทรศัพท์ ห้ามใส่กลับ (precheck ตรวจ) */
+  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
    {t:vibOn()?'เสียงเรียกเข้า ตอนนี้โหมดสั่น โทรศัพท์สั่นแทนเสียง เลือกเพื่อกลับไปเสียงเรียกเข้าแบบที่ 1':'เสียงเรียกเข้า ตอนนี้แบบที่ '+(ringI()+1)+' จาก '+RINGS+' แบบ เลือกเพื่อเปลี่ยนและฟัง'+(ringI()===RINGS-1?' ถัดไปเป็นโหมดสั่น':''),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
  const reItems=()=>{try{if(mode==='menu'&&mn&&mn.mw==='phone'){const i=mn.i|0,L=items();mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}catch(e){}};
  function open(q){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
@@ -26108,14 +26153,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    menu('โทรศัพท์มือถือ',items(),{mw:'phone',ent:x=>{if(!x)return;const a=x.a;
      if(a==='ride')return rideMenu();if(a==='rd')return rdMenu();if(a==='dv')return dvMenu();
      if(a==='rst')return tell(rideTxt()||'ไม่มีรถที่เรียกไว้',1);if(a==='money')return tell(moneyTxt(),1);if(a==='how')return tell(HOW,1);
-     if(a==='body'){let t='';try{const L9=LF();t=L9&&L9.bodyLine?L9.bodyLine():''}catch(e){}return tell(t||'สุขภาพปกติ',1)}
      if(a==='stb'){try{const I9=MW.sys.isle;if(I9&&I9.book)return I9.book()}catch(e){}return tell('เปิดสมุดสะสมไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}/* รอบ 242 */
      if(a==='home'){let t='';try{const HM=HMS();t=HM&&HM.leaseTxt?HM.leaseTxt():''}catch(e){}return tell(t||'คุณยังไม่ได้เช่าห้อง',1)}
-     if(a==='clock'){try{MW.sys.act.clock()}catch(e){tell('อ่านเวลาไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}return}
      if(a==='ring'){const ST=STM(),n=(ringM()+1)%(RINGS+1);if(ST&&ST.has()&&ST.set('phR',n)){if(n===RINGS){fxi('mwphvib',1);reItems();tell('เปลี่ยนเป็นโหมดสั่น ออเดอร์เข้าและการแจ้งเตือนของแอป โทรศัพท์จะสั่นแทนเสียง',1)}else{fxi('mwphring',n+1);reItems();tell('เปลี่ยนเสียงเรียกเข้าเป็นแบบที่ '+(n+1),1)}}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
      close();
-     if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rgo')board();else if(a==='rstop')stopHere();else if(a==='rx')cancel('คุณยกเลิกการเรียกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='dacc')dvAcc();else if(a==='dnav')dvNav();
-     else if(a==='jobs'){const J9=JB();if(J9&&J9.jobMenu)J9.jobMenu()}else if(a==='map'){try{A.map()}catch(e){bad('เปิดแผนที่',e)}}}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
+     if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rx')cancel('คุณยกเลิกการเรียกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='odec')decline();else if(a==='ogo')goStore();else if(a==='dacc')dvAcc();else if(a==='ddec')dvDec();else if(a==='dnav')dvNav();else if(typeof x.f==='function')x.f()}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
  /* ---------- ปุ่มตามสถานการณ์บนมือถือ ---------- */
  const ctx=add=>{try{if(!MW.inMw)return;const r=RD;
    if(r.ph==='wait'&&!indoor()&&cheb(r.gx,r.gy)<=2)add('ขึ้นซ้อนท้ายวินมอเตอร์ไซค์ (Enter)',()=>board(),'mwrdgo',1);
@@ -26140,7 +26182,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r219'&&Number.isFinite(n.id)&&(old19(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r219');if(o){if(o.id<=mx&&NEWS.some(n=>old19(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r219',h:H19,b:NB19.slice()});return 1}catch(e){bad('ข่าวรอบ 219',e)}return 0};
  const newsOk19=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r219');return !!n&&!NEWS.some(x=>x&&x!==n&&old19(x)&&x.id>=n.id)};
- const TT19='โทรศัพท์มือถือ วินมอเตอร์ไซค์ และแอปไรเดอร์ รอบ 219',G19=NB19.slice(0,7).concat([RATE]);
+ const TT19='โทรศัพท์มือถือ วินมอเตอร์ไซค์ และแอปไรเดอร์ รอบ 219',G19=NB19.slice(0,7).map(t=>/^โทรศัพท์ยังใช้ฟังเงินและรายได้/.test(t)?'โทรศัพท์ยังใช้ฟังเงินและรายได้ ห้องเช่า สมุดสะสม ต่อสัญญารถเช่า และเลือกเสียงเรียกเข้าได้ ส่วนร่างกาย เวลา แผนที่ และงาน มีปุ่มของตัวเอง คือ H Shift เท่ากับ M และ G เสียงของโทรศัพท์เป็นเสียงของเครื่องจริง คนรอบตัวได้ยินโทรศัพท์ของคุณดัง':t).concat([RATE]);/* รอบ 266: คู่มือบอกวิธีปัจจุบัน */
  const gOpen19=()=>{try{menu('คู่มือ '+TT19,G19.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide19',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 219',e)}};
  const gPut19=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r219!==gOpen19){G0.r219=gOpen19;f++}}catch(e){}
   try{const G=PV9.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT19);if(!e){G.push([TT19,G19.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G19.length||e[1].some((t,i)=>t!==G19[i])){e[1]=G19.slice();f++}}}catch(e){}return f};
@@ -26198,6 +26240,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   leave:()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0;O.miss=0;dvClr();P.scr=0},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรศัพท์มือถือ: '+w))}catch(e){is.push('โลกปัจจุบัน โทรศัพท์มือถือ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'phone'},o||{}));
+ /* รอบ 266 กฎเหล็กข้อ 16: เมนูโทรศัพท์ (C) ไม่มีรายการที่มีปุ่มของตัวเองอยู่แล้ว (งาน G ร่างกาย H นาฬิกา Shift เท่ากับ แผนที่ M) และไม่มีรายการซ้ำกัน */
+ R('ph_top266','งานที่รอกดรับและงานที่กำลังทำอยู่ เป็นบรรทัดแรกของเมนูโทรศัพท์ กด C แล้ว Enter ได้เลย',()=>{const L=items(),w=(O.off&&O.off.o)?'oacc':(DV.off&&DV.off.j)?'dacc':DV.acc?'dnav':'';return !w||(!!L[0]&&L[0].a===w)},null,{g:4000});
+ R('ph_one266','เมนูโทรศัพท์มือถือไม่มีรายการซ้ำกับปุ่มที่มีอยู่แล้ว',()=>{const a=items().map(x=>x&&x.a).filter(Boolean);return new Set(a).size===a.length&&!a.some(k=>k==='jobs'||k==='body'||k==='clock'||k==='map')},null,{s:1});
  R('ph_iv','ลูปของเที่ยวรถวินทำงาน',()=>!!P.iv,()=>{try{if(P.iv)clearInterval(P.iv)}catch(e){}P.iv=setInterval(drive,60)});
  R('ph_ride','สถานะการเรียกวินถูกต้อง (ขั้นตอน เส้นทาง ค่าโดยสาร ตำแหน่งรถ) และมีได้เฉพาะในโลกปัจจุบัน',rideSt,()=>{clear()},{g:1500});
  R('ph_walk','นั่งซ้อนท้ายวินอยู่ไม่เดินอัตโนมัติ และไม่ได้ขี่รถของตัวเองซ้อน',()=>{try{const b=BKS();return !(RD.ph==='ride'&&(walk||(b&&b.B&&b.B.on)))}catch(e){return true}},()=>{try{walk=false}catch(e){}const b=BKS();if(b&&b.B&&b.B.on)clear()},{g:1500});
@@ -26224,7 +26269,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
 /* ===== รอบ 221 ไฟล์ src/modern/systems/cafeSystem.js ร้านกาแฟรื่นรมย์ (ผู้บงการสั่ง 12 ธ.ค. 2569 09:36 ส่งลิงก์เกมร้านกาแฟต้นแบบ "อันนี้ไปศึกษามาให้ละเอียดแล้วก็ต้องมีร้านพวกนี้ด้วย")
    ร้านกาแฟสดของย่าน เปิด 24 ชั่วโมง เป็นอาคารจริงทางตะวันออกของร้านสะดวกซื้อ (ผังอยู่ใน worldSystem.js ค่า CAF) เดินเข้าทางประตูกระจกที่มีกระดิ่ง ข้างในกับข้างนอกแยกกันแบบร้านสะดวกซื้อ
    1 ลูกค้า: ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เมนู และความหวาน จ่ายเงินสด พนักงานชงให้ด้วยเสียงจริงทีละขั้น ได้แก้วเข้ากระเป๋า
-     เครื่องดื่มเป็นของในตารางสินค้ากลาง (goodsSystem.js หมวดมุมกาแฟสด) ดื่มด้วยปุ่ม V ผลต่อร่างกายเท่าเดิม ราคาของร้านนี้ตั้งจากราคาจริงในกรุงเทพฯ (PSRC21)
+     เครื่องดื่มเป็นของในตารางสินค้ากลาง (goodsSystem.js หมวดมุมกาแฟสด) ดื่มจากกระเป๋า ผลต่อร่างกายเท่าเดิม ราคาของร้านนี้ตั้งจากราคาจริงในกรุงเทพฯ (PSRC21)
    2 งานบาริสต้าแบบเกมต้นแบบ (ศึกษาจากการเล่นเกมจริง จดไว้ในเอกสารโปรเจกต์ reports/round200-plan.md หัวข้อ 2.1 และ rules/modern-world-add-r221.md):
      ลูกค้าเข้าร้านมีเสียงกระดิ่ง / รับออเดอร์ ฟังคำที่ลูกค้าพูด เลือก 1 ใน 4 ที่คล้ายกัน จดผิดลูกค้าไม่รับ / ชงตามสูตรทีละขั้น เลขของขั้นตายตัวเสมอ ผิดขั้นดาวลด ผิด 3 ครั้งแก้วเสีย พักแก้วไว้ทำแก้วอื่นได้
      เสิร์ฟได้ค่าแรงแก้วละ WAGE บาท บวกทิปตามดาว 5 ดาวติดกัน 3 แก้วทิปเพิ่ม / ลูกค้ารอนานดาวลด รอเกินเวลาเดินออก พลาดครบ 3 ครั้งผู้จัดการให้พักกะ
@@ -26295,7 +26340,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
    const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้าให้คุณอยู่ รอสักครู่แล้วค่อยสั่งแก้วถัดไป',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
-   if(have+1>mx){tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด V',1);return false}
+   if(have+1>mx){tell('คุณถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว ในกระเป๋ามีอยู่แล้ว '+have+' แก้ว ดื่มก่อนแล้วค่อยสั่งเพิ่ม กด I เลือกแก้วในกระเป๋า',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KMAX+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
    const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ '+nm(id)+' ราคา '+m.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(m.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
@@ -26303,9 +26348,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
    tell('คุณสั่ง'+nm(id)+' '+SW[sw]+' จ่ายเงินสด '+m.p+' บาท พนักงานกล่าวว่า ขอบคุณค่ะ รอสักครู่นะคะ แล้วลงมือชงให้ทีละขั้น',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
- const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด V เพื่อดื่ม')};
+ const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('พนักงานยื่นแก้วให้ ได้แล้วค่ะ '+nm(r.id)+' '+SW[r.sw]+(inCafe()?'':' คุณเดินออกมาแล้ว พนักงานฝากแก้วไว้ให้ในกระเป๋าตั้งแต่จ่ายเงิน')+' กด I เลือกแล้วดื่มได้')};
  const priceList=()=>KAT.map((k,i)=>k+' '+MN.filter(r=>r[4]===i).map(r=>nm(r[0])+' '+r[1]+' บาท').join(' ')).join(' ')+' ทุกเมนูเลือกความหวานได้ ไม่หวาน หวานน้อย หวานปกติ หรือหวานมาก';
- const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด V เพื่อดื่ม';
+ const HOWO='ยืนที่เคาน์เตอร์สั่งเครื่องดื่ม กด Enter เลือกหมวด เลือกเมนู แล้วเลือกความหวาน จ่ายเงินสด พนักงานชงให้ทีละขั้น ได้ยินเสียงเครื่องบด เครื่องชงกาแฟ สตีมนม และเครื่องปั่น แก้วเข้ากระเป๋าตั้งแต่จ่ายเงิน กด I เลือกแล้วดื่มได้';
  function ordM(){try{if(B.on)return tell('คุณกำลังทำกะบาริสต้าอยู่ สั่งเครื่องดื่มเองไม่ได้ เลิกกะก่อน กด G ดูงาน',1);
    const it=KAT.map((k,i)=>({t:k+' '+MN.filter(r=>r[4]===i).length+' เมนู',k:i})).concat([{t:'ฟังเมนูและราคาทั้งร้าน',a:'pl'},{t:'ฟังวิธีสั่ง '+HOWO,a:'i'},{t:'ฟังที่มาของราคา',a:'src'},{t:'ปิดเมนู',a:'x'}]);
    menu('เคาน์เตอร์สั่งเครื่องดื่ม '+cfN(),it,{mw:'cford',ent:x=>{if(!x)return;if(x.a==='pl')return tell(priceList(),1);if(x.a==='i')return tell(HOWO,1);if(x.a==='src')return tell(PSRC21,1);if(x.a==='x'){shut();return tell('ปิดเมนู',1)}katM(x.k)}})}catch(e){bad('เมนูเคาน์เตอร์',e)}}
@@ -26355,8 +26400,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง')}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
  const jobMenu=()=>{try{if(!B.on)return postM();B.last=Date.now();
-   const it=[{t:'1 รับออเดอร์ '+(nW()?'รอสั่ง '+nW()+' คน':'ยังไม่มีลูกค้ารอสั่ง'),a:'take'},{t:'2 ชงเครื่องดื่ม '+(nO()?'จดออเดอร์แล้ว '+nO()+' แก้ว':'ยังไม่มีออเดอร์ที่ต้องชง'),a:'make'},
-    {t:'3 เสิร์ฟ '+(nR()?'พร้อมเสิร์ฟ '+nR()+' แก้ว':'ยังไม่มีแก้วที่พร้อมเสิร์ฟ'),a:'serve'},{t:'4 สถานะสั้น '+shortTxt(),a:'st'},{t:'5 สถานะละเอียด',a:'det'},{t:'6 สูตรเครื่องดื่มทั้งร้าน',a:'book'},{t:'7 วิธีทำงาน',a:'how'},{t:'8 เลิกกะ',a:'end'}];
+   const it=[{t:'1 รับออเดอร์ '+(nW()?'รอสั่ง '+nW()+' คน':'ยังไม่มีลูกค้ารอสั่ง'),a:'take',cx:'mwcfod'},{t:'2 ชงเครื่องดื่ม '+(nO()?'จดออเดอร์แล้ว '+nO()+' แก้ว':'ยังไม่มีออเดอร์ที่ต้องชง'),a:'make'},
+    {t:'3 เสิร์ฟ '+(nR()?'พร้อมเสิร์ฟ '+nR()+' แก้ว':'ยังไม่มีแก้วที่พร้อมเสิร์ฟ'),a:'serve',cx:'mwcfsv'},{t:'4 สถานะสั้น '+shortTxt(),a:'st'},{t:'5 สถานะละเอียด',a:'det'},{t:'6 สูตรเครื่องดื่มทั้งร้าน',a:'book'},{t:'7 วิธีทำงาน',a:'how'},{t:'8 เลิกกะ',a:'end'}];
    menu('งานบาริสต้า ร้านกาแฟรื่นรมย์',it,{mw:'cfjob',ent:x=>{if(!x)return;if(!B.on){shut();return tell('กะจบไปแล้ว',1)}B.last=Date.now();
     if(x.a==='st')return tell(shortTxt(),1);if(x.a==='det')return tell(detTxt(),1);if(x.a==='how')return tell(HOWB,1);if(x.a==='book')return bookM();
     if(x.a==='end'){shut();return shiftEnd('')}if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงทำงานได้ '+lab(),1);if(x.a==='take')return takeM();if(x.a==='make')return makeM();if(x.a==='serve')return serveM(0)}});return true}catch(e){bad('เมนูงาน',e);return false}};
@@ -26405,8 +26450,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     {mw:'cfpost',ent:x=>{if(!x)return;if(x.a==='i')return tell(HOWB,1);if(x.a==='book')return bookM();shut();if(x.a==='go')shiftStart();else tell('ปิดเมนู',1)}});return true}catch(e){bad('ที่ทำงานบาริสต้า',e);return false}}
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) ปุ่มขึ้นเองตอนมีลูกค้ารอสั่งหรือมีแก้วพร้อมเสิร์ฟ */
  const ctx=add=>{try{if(!MW.inMw)return;if(B.on){if(nW())add('รับออเดอร์ รอสั่ง '+nW()+' คน',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงทำงานได้ '+lab(),1);takeM()},'mwcfod',1);
-    if(nR())add('เสิร์ฟ พร้อมเสิร์ฟ '+nR()+' แก้ว',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงเสิร์ฟได้ '+lab(),1);serveM(0)},'mwcfsv',1);add('เมนูงานบาริสต้า',()=>jobMenu(),'mwcfmn');return}
-   if(inCafe()&&atOrd())add('สั่งเครื่องดื่มที่เคาน์เตอร์',()=>ordM(),'mwcfby',0)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
+    if(nR())add('เสิร์ฟ พร้อมเสิร์ฟ '+nR()+' แก้ว',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์จึงเสิร์ฟได้ '+lab(),1);serveM(0)},'mwcfsv',1);return}}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
  const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
@@ -26429,7 +26473,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r221'&&Number.isFinite(n.id)&&(old21(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r221');if(o){if(o.id<=mx&&NEWS.some(n=>old21(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r221',h:H21,b:NB21.slice()});return 1}catch(e){bad('ข่าวรอบ 221',e)}return 0};
  const newsOk21=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r221');return !!n&&!NEWS.some(x=>x&&x!==n&&old21(x)&&x.id>=n.id)};
- const TT21='ร้านกาแฟรื่นรมย์ รอบ 221',GD21=NB21.slice(0,6);
+ const TT21='ร้านกาแฟรื่นรมย์ รอบ 221',GD21=NB21.slice(0,6).map(t=>t.replace('แก้วเข้ากระเป๋า กด V เพื่อดื่ม','แก้วเข้ากระเป๋า กด I เลือกแล้วดื่มได้'));/* รอบ 266: คู่มือบอกวิธีปัจจุบัน ข่าวรอบ 221 คงเดิม */
  const gOpen21=()=>{try{menu('คู่มือ '+TT21,GD21.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'cfguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 221',e)}};
  const gPut21=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r221!==gOpen21){G0.r221=gOpen21;f++}}catch(e){}
   try{const G=PV9.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT21);if(!e){G.push([TT21,GD21.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD21.length||e[1].some((t,i)=>t!==GD21[i])){e[1]=GD21.slice();f++}}}catch(e){}return f};
@@ -27083,13 +27127,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   ' ออกตัวจากหยุดถึง '+(T.V[3]>=100?'100':'60')+' กิโลเมตรต่อชั่วโมงราว '+t100(T)+' วินาที เลี้ยว 90 องศาได้ไม่เกิน '+T.tv+' กิโลเมตรต่อชั่วโมง ถังน้ำมัน '+T.tank+' ลิตร '+FUEL[T.fu][0]+' กินน้ำมัน '+T.cons+' ลิตรต่อ 100 กิโลเมตร '+T.src;
  const t100=T=>{let v=0,t=0,g=1;const top=(T.V[3]>=100?100:60)/KMH;while(v<top&&t<120){if(v>=T.V[g-1]/KMH*.985&&g<4)g++;v+=accT(T,v,g)*.05;t+=.05}return Math.round(t*10)/10};
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
- const rentM=()=>{try{const it=[];if(C.has)it.push({t:'รถที่เช่าอยู่ '+TY().n+' '+leftTxt(),a:'i'},{t:'ต่อสัญญาอีก 1 วัน '+nf(TY().p)+' บาท',a:'ext'},{t:'คืนรถ (ต้องจอดในลานของร้าน)',a:'ret'});
+ const rentM=()=>{try{const it=[];if(C.has)it.push({t:'รถที่เช่าอยู่ '+TY().n+' '+leftTxt()+' ต่อสัญญาได้จากโทรศัพท์ กด C',a:'i'},{t:'คืนรถ (ต้องจอดในลานของร้าน)',a:'ret'});
    byPr().forEach(i=>it.push({t:carLine(CT[i],i),i}));it.push({t:'ฟังเงื่อนไขการเช่า',a:'r'},{t:'ฟังวิธีขับรถ',a:'h'},{t:'ฟังที่มาของราคา',a:'s'},{t:'ปิดเมนู',a:'x'});
    menu('เคาน์เตอร์'+((rcB(S.x,S.y)||{}).n||'ร้านเช่ารถ')+' เช่าเป็นวัน วันละ 24 ชั่วโมงจริง',it,{mw:'rcrent',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='r')return tell(RULE.join(' '),1);if(x.a==='h')return tell(HOW,1);if(x.a==='s')return tell(PSRC,1);
-    if(x.a==='i')return dash();if(x.a==='ext'){shut();return extend()}if(x.a==='ret'){shut();return giveBack()}if(Number.isInteger(x.i))carM(x.i)}})}catch(e){bad('เมนูร้านเช่ารถ',e)}};
+    if(x.a==='i')return dash();if(x.a==='ret'){shut();return giveBack()}if(Number.isInteger(x.i))carM(x.i)}})}catch(e){bad('เมนูร้านเช่ารถ',e)}};
  const carM=i=>{try{const T=CT[i];if(!T)return;menu(T.n+' วันละ '+nf(T.p)+' บาท',[{t:'ฟังรายละเอียดรถ',a:'d'},{t:'เช่า 1 วัน จ่ายเงินสด '+nf(T.p)+' บาท',a:'y'},{t:'กลับ',a:'b'}],{mw:'rccar',ent:x=>{if(!x)return;if(x.a==='d')return tell(carInfo(T),1);if(x.a==='b')return rentM();if(x.a==='y'){shut();rent(i)}}})}catch(e){bad('เมนูรถ',e)}};
  const HND={mwrcr:rentM,mwrcf:fuelM,mwrcv:()=>{mount()},mwrco:w=>{remMenu(w&&w.rco)}};/* รอบ 224: รถของผู้เล่นคนอื่น กด Enter เปิดเมนูขึ้นรถเป็นผู้โดยสาร */
- const DO={mwrcr:'เช่ารถ ต่อสัญญา หรือคืนรถที่ร้านเช่ารถ',mwrcf:'เติมน้ำมันรถเช่า',mwrcv:'ขึ้นรถเช่าของคุณ',mwrco:'ขึ้นรถเป็นผู้โดยสาร หรือฟังว่าเป็นรถของใคร'};
+ const DO={mwrcr:'เช่ารถ หรือคืนรถที่ร้านเช่ารถ',mwrcf:'เติมน้ำมันรถเช่า',mwrcv:'ขึ้นรถเช่าของคุณ',mwrco:'ขึ้นรถเป็นผู้โดยสาร หรือฟังว่าเป็นรถของใคร'};
  const put=()=>MW.npcPut(HND,DO);
  /* ---------- ปุ่ม ---------- */
  const on=()=>!!C.on||!!RD.on;/* รอบ 224: นั่งเป็นผู้โดยสารนับว่าอยู่ในรถด้วย */const drv=()=>!!C.on,riding=()=>!!RD.on;
@@ -27103,10 +27147,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(a==='tl'||a==='tr'||a==='snap'){tell('อยู่ในรถ ใช้ลูกศรซ้ายขวาเลี้ยว',1);return true}
     if(!MW.inMw&&['brk','fly','med','climbUp','climbDn','auto','slot','give','pride','pet','pcap'].indexOf(a)>=0){tell('อยู่ในรถ ลงจากรถก่อน กด Esc',1);return true}/* รอบ 230: นอกโลกปัจจุบัน นั่งในรถเหาะ ทะลวงขั้น ปีนเขา ออโต้ ใช้วิชา ไม่ได้ */
    return false}catch(e){bad('ปุ่มในรถ',e);return false}};
- const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5,Digit6:6,Digit7:7,Digit8:8,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4,Numpad5:5,Numpad6:6};/* รอบ 224: 7 ล็อกประตู 8 ผู้โดยสาร (ไม่ใช้ปุ่มตัวเลขแป้น 7 8 เพราะแป้น 8 เป็นลูกศรขึ้นตอนปิด Num Lock) */
- const act=n=>{if(n===1)gear(1);else if(n===2)gear(-1);else if(n===3)eng();else if(n===4)horn();else if(n===5)winT();else if(n===6)dash();else if(n===7)lockT();else if(n===8)paxMenu()};
+ const DK={Digit1:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5,Digit6:6,Digit7:7,Digit8:8,Numpad1:1,Numpad2:2,Numpad3:3,Numpad4:4,Numpad5:5,Numpad6:6};/* รอบ 224: 8 ผู้โดยสารและประตู (รอบ 266 ล็อกประตูอยู่ในเมนูนี้ที่เดียว ปุ่ม 7 เดิมบอกทาง) (ไม่ใช้ปุ่มตัวเลขแป้น 7 8 เพราะแป้น 8 เป็นลูกศรขึ้นตอนปิด Num Lock) */
+ const act=n=>{if(n===1)gear(1);else if(n===2)gear(-1);else if(n===3)eng();else if(n===4)horn();else if(n===5)winT();else if(n===6)dash();else if(n===7)tell('ล็อกประตูอยู่ในเมนูผู้โดยสารและประตู กด 8',1);else if(n===8)paxMenu()};
+ const laneK=d=>{if(C.auto){brake(1);tell('ยกเลิกขับอัตโนมัติ',1);return}lane(d)};/* รอบ 266: เปลี่ยนเลน ตัวเดียวทั้งคีย์บอร์ดและโทรศัพท์ */
  const kd=e=>{try{if(RD.on&&!C.on)return rKd(e);/* รอบ 224: ผู้โดยสาร */if(!C.on||!inDrv()||e.ctrlKey||e.altKey||e.metaKey)return;if(typeof mode!=='undefined'&&mode!=='play')return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
-   if(e.shiftKey){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();if(e.repeat){C.rpN++;return}if(C.auto){brake(1);tell('ยกเลิกขับอัตโนมัติ',1);return}lane(e.code==='ArrowRight'?1:-1)}return}
+   if(e.shiftKey){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();if(e.repeat){C.rpN++;return}laneK(e.code==='ArrowRight'?1:-1)}return}
    if(e.code==='Escape'||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(e.repeat){C.rpN++;return}getOff(0);return}
    const n=DK[e.code];if(!n)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat){C.rpN++;return}/* รอบ 224 ตรวจแก้: กดค้างไม่ทำซ้ำ กดหนึ่งครั้งทำหนึ่งครั้ง (เดิมตัวรับปุ่มของรถดักก่อนตัวกันกดค้างของเกม กด 1 ค้างเกียร์ขึ้นรวดเดียว กด 3 ค้างเครื่องติดดับสลับ กด 4 ค้างแตรดังรัวและส่งให้คนรอบตัว กด 7 ค้างพูดรอสักครู่ท่วม) */act(n)}catch(x){bad('ปุ่มตัวเลขในรถ',x)}};
  const ku=e=>{try{if(e&&(e.code==='ArrowUp'||e.code==='Numpad8')&&(C.rvU||0)>Date.now())C.rvU=Date.now()}catch(x){}};
@@ -27120,16 +27165,18 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const padOn=()=>{try{const pd=typeof document!=='undefined'?document.getElementById('pad'):null;if(pd&&!C.pdk){pd.addEventListener('click',padClk,true);C.pdk=1}return !!C.pdk}catch(e){bad('ผูกแผงปุ่มสัมผัสกับรถ',e);return false}};
  /* ---------- ปุ่มตามสถานการณ์ (มือถือ และคนที่ใช้เมนูแทนปุ่มตัวเลข) รหัสไม่ซ้ำ (กฎ 31.73) ---------- */
  const ctx=add=>{try{if(!inDrv()||indoor())return;
-  if(RD.on){add('ลงจากรถ (Esc หรือ Enter) ลงได้เมื่อรถจอด',()=>rExit(),'mwrc18',0);add('ฟังว่าอยู่ที่ไหน ความเร็ว และเบาะที่นั่ง (ปุ่ม 6)',()=>rInfo(),'mwrc19',0);add((RD.win?'ปิดกระจก':'เปิดกระจก')+'ฝั่งที่นั่งของคุณ (ปุ่ม 5)',()=>rWin(),'mwrc20',0);add('ฟังว่าในรถมีใครบ้าง (ปุ่ม 8)',()=>rPax(),'mwrc21',0);return}/* รอบ 224: ผู้โดยสาร */
+  if(RD.on){add('ฟังว่าอยู่ที่ไหน ความเร็ว และเบาะที่นั่ง (ปุ่ม 6)',()=>rInfo(),'mwrc19',0);add((RD.win?'ปิดกระจก':'เปิดกระจก')+'ฝั่งที่นั่งของคุณ (ปุ่ม 5)',()=>rWin(),'mwrc20',0);add('ฟังว่าในรถมีใครบ้าง (ปุ่ม 8)',()=>rPax(),'mwrc21',0);return}/* รอบ 224: ผู้โดยสาร (รอบ 266 ลงจากรถอยู่ที่ปุ่มโต้ตอบปุ่มเดียว ป้ายมาจาก drvPad) */
   if(!C.on){const rc=remNear(2);if(rc)add('ขึ้นรถ'+CT[rc.t].n+' ของ '+rc.n+' เป็นผู้โดยสาร (Enter)',()=>remMenu(rc.u),'mwrc22',0)}/* รอบ 224: ยืนข้างรถของผู้เล่นคนอื่น */
   if(!C.has)return;
   if(C.on){add(C.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwrc1',0);add('เกียร์ขึ้น ตอนนี้'+GN(C.g)+' (ปุ่ม 1)',()=>gear(1),'mwrc2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwrc3',0);
-   add(C.th||C.auto?'เบรก (ลูกศรลง)':C.g===0?'เร่งเครื่องอยู่กับที่ (ลูกศรขึ้น)':'เหยียบคันเร่ง (ลูกศรขึ้น)',()=>{if(C.th||C.auto)brake();else thr()},'mwrc4',0);
-   add('เลี้ยวซ้าย (ลูกศรซ้าย)',()=>turn(-1),'mwrc5',0);add('เลี้ยวขวา (ลูกศรขวา)',()=>turn(1),'mwrc6',0);add('เปลี่ยนเลนไปซ้าย (Shift ลูกศรซ้าย)',()=>lane(-1),'mwrc7',0);add('เปลี่ยนเลนไปขวา (Shift ลูกศรขวา)',()=>lane(1),'mwrc8',0);
-   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0);add((C.lk?'ปลดล็อกประตู ให้คนอื่นขึ้นรถได้':'ล็อกประตู ไม่ให้คนอื่นขึ้นรถ')+' (ปุ่ม 7)',()=>lockT(),'mwrc16',0);add('ผู้โดยสารในรถ '+PAX.L.length+' คน (ปุ่ม 8)',()=>paxMenu(),'mwrc17',0)}
-  else if(dist()<=2)add('ขึ้นรถ'+TY().n+' (Enter)',()=>mount(),'mwrc13',0);else add('เรียกรถมาข้างตัว (Backspace)',()=>call(),'mwrc30',0);/* รอบ 230 */
-  add('ต่อสัญญาเช่าอีก 1 วัน โทรหาร้าน '+nf(TY().p)+' บาท',()=>extend(),'mwrc14',0);
-  if(C.f<TY().tank*.25)add('โทรเรียกรถเติมน้ำมันมาเติมถึงที่ ค่าบริการ 300 บาท บวกค่าน้ำมัน',()=>callFuel(),'mwrc15',0)}catch(e){bad('ปุ่มตามสถานการณ์ของรถ',e)}};
+   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0);add('ผู้โดยสาร '+PAX.L.length+' คน และประตู ตอนนี้'+(C.lk?'ล็อกอยู่':'ไม่ได้ล็อก')+' (ปุ่ม 8)',()=>paxMenu(),'mwrc17',0)}
+  else if(dist()<=2)add('ขึ้นรถ'+TY().n+' (Enter)',()=>mount(),'mwrc13',0);else add('เรียกรถมาข้างตัว (Backspace)',()=>call(),'mwrc30',0);/* รอบ 230 */}catch(e){bad('ปุ่มตามสถานการณ์ของรถ',e)}};
+ /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 ปุ่มเดียวก็จบ): นั่งที่คนขับ ปุ่มเดิน 6 ปุ่มบนโทรศัพท์คือปุ่มขับรถ ไม่มีปุ่มเร่ง เบรก เลี้ยว เปลี่ยนเลน ซ้ำอีกชุดในปุ่มตามสถานการณ์ คืน {รหัสปุ่ม:[ป้าย ฟังก์ชัน]} ไม่มีฟังก์ชัน = ส่งปุ่มนั้นตามปกติ */
+ const drvPad=()=>{try{if(!inDrv()||indoor())return null;if(RD.on&&!C.on)return {Enter:['ลงจากรถ ลงได้เมื่อรถจอด']};if(!C.has||!C.on)return null;
+   return {ArrowUp:[C.g===0?'เร่งเครื่องอยู่กับที่':'เหยียบคันเร่ง'],ArrowDown:['เบรก'],ArrowLeft:['เลี้ยวซ้าย'],ArrowRight:['เลี้ยวขวา'],KeyQ:['เปลี่ยนเลนไปซ้าย',()=>laneK(-1)],KeyE:['เปลี่ยนเลนไปขวา',()=>laneK(1)],Enter:['ดับเครื่องแล้วลงจากรถ']}}catch(e){bad('ป้ายปุ่มขับรถ',e);return null}};
+ /* รอบ 266: เรื่องของรถเช่าที่สั่งทางโทรศัพท์ อยู่ในเมนูโทรศัพท์ (C) ที่เดียว ใช้ได้ทั้งคอมพิวเตอร์และมือถือ (เดิมมือถือเป็นปุ่มตามสถานการณ์ คอมพิวเตอร์ไม่มี) */
+ const phIt=()=>{try{if(!C.has)return [];const T=TY(),L=[{t:'รถเช่าของคุณ '+T.n+' '+leftTxt()+' เลือกเพื่อโทรต่อสัญญาอีก 1 วัน '+nf(T.p)+' บาท',f:()=>extend()}];
+   if(C.f<T.tank*.25)L.push({t:'โทรเรียกรถเติมน้ำมันมาเติมถึงที่ ค่าบริการ 300 บาท บวกค่าน้ำมัน',f:()=>callFuel()});return L}catch(e){bad('เมนูโทรศัพท์ของรถเช่า',e);return []}};
  /* น้ำมันหมดกลางทาง: บริการเติมน้ำมันถึงที่ (มีจริงในไทยผ่านแอปและปั๊มบางแห่ง) ค่าบริการ 300 บาท เติม 20 ลิตร */
  const callFuel=()=>{try{if(!C.has)return false;if(C.on&&C.v>.1){tell('หยุดรถก่อน',1);return false}if(C.eng){tell('ดับเครื่องก่อนเติมน้ำมัน',1);return false}const T=TY(),pr=FUEL[T.fu][1],L=Math.min(20,Math.max(0,T.tank-C.f));if(L<1){tell('น้ำมันยังเหลือมาก ไม่ต้องเรียก',1);return false}
    const cost=300+Math.ceil(L*pr),E=EC(),ST=STM(),cash=E&&E.cash();if(cash===null||cash<cost){tell('เงินสดไม่พอ ต้องจ่าย '+nf(cost)+' บาท',1);return false}
@@ -27196,7 +27243,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   catch(e){P.busy=0;bad('ส่งข้อมูลผู้โดยสาร',e);return 0}};
  /* ---------- ขึ้นรถของผู้เล่นคนอื่น ---------- */
  const boardWhy=o=>{if(!o)return 'รถคันนี้ออกไปแล้ว';if(RD.on)return 'คุณนั่งรถอยู่แล้ว';if(C.on)return 'คุณนั่งในรถเช่าของคุณอยู่ ลงจากรถก่อน';if(!MW.inMw||indoor())return 'อยู่ในอาคาร ออกไปข้างนอกก่อน';{const ob=otherOn();if(ob)return ob}
-   if(o.s===0)return 'เจ้าของรถไม่ได้นั่งอยู่ในรถ รถล็อกไว้';if(o.lk)return 'เจ้าของรถล็อกประตูไว้ บอกเจ้าของให้กด 7 ปลดล็อก';if(movingRem(o))return 'รถกำลังวิ่งอยู่ รอให้รถจอดนิ่งก่อน';
+   if(o.s===0)return 'เจ้าของรถไม่ได้นั่งอยู่ในรถ รถล็อกไว้';if(o.lk)return 'เจ้าของรถล็อกประตูไว้ บอกเจ้าของให้กด 8 แล้วเลือกปลดล็อก';if(movingRem(o))return 'รถกำลังวิ่งอยู่ รอให้รถจอดนิ่งก่อน';
    if(remDist(o)>2)return 'ยืนห่างรถเกินไป เดินไปให้ถึงข้างรถก่อน';if(!RW.u||!RW.first)return 'ยังเชื่อมต่อข้อมูลผู้โดยสารไม่ได้ ลองใหม่อีกครั้ง';
    if(seatsOf(o,RW.rows,keepOf(o)).length>=CT[o.t].seat-1)return 'รถเต็มแล้ว รถคันนี้มี '+CT[o.t].seat+' ที่นั่งรวมคนขับ';return ''};
  const freeTxt=o=>{const T=CT[o.t],n=seatsOf(o,RW.rows,keepOf(o)).length;return 'ผู้โดยสาร '+n+' คน ที่ว่าง '+Math.max(0,T.seat-1-n)+' จาก '+(T.seat-1)+' ที่'};
@@ -27266,14 +27313,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const paxTick=now=>{if(now-PAX.t<1000)return;PAX.t=now;try{if(!C.has||!MW.inMw||!RW.u||!RW.first||!u9(myId())){if(PAX.L.length){PAX.L=[];PAX.k=''}PAX.first=1;return}
    const o=myCar(),L=seatsOf(o,RW.rows,keepOf(o)),k=L.map(r=>r.u+':'+r.seat).join(',');if(k===PAX.k){PAX.first=0;return}const was=PAX.L;PAX.k=k;PAX.L=L;if(PAX.first){PAX.first=0;return}
    const inn=L.filter(r=>!was.some(q=>q.u===r.u)),out=was.filter(r=>!L.some(q=>q.u===r.u)),T=TY(),free=Math.max(0,T.seat-1-L.length);
-   if(inn.length){PAX.in+=inn.length;tell(inn.map(r=>r.n+' ขึ้นรถ นั่ง'+seatName(C.t,r.seat)).join(' ')+' ผู้โดยสาร '+L.length+' คน ที่ว่าง '+free+' ที่'+(C.on?' กด 8 ดูผู้โดยสาร กด 7 ล็อกประตู':''),1)}
+   if(inn.length){PAX.in+=inn.length;tell(inn.map(r=>r.n+' ขึ้นรถ นั่ง'+seatName(C.t,r.seat)).join(' ')+' ผู้โดยสาร '+L.length+' คน ที่ว่าง '+free+' ที่'+(C.on?' กด 8 ดูผู้โดยสารหรือล็อกประตู':''),1)}
    if(out.length){PAX.out+=out.length;tell(out.map(r=>r.n).join(' ')+' ลงจากรถแล้ว ผู้โดยสารเหลือ '+L.length+' คน',1)}}catch(e){bad('ผู้โดยสารในรถ',e)}};
  const lockT=()=>{if(!C.has||!C.on)return;const now=Date.now();if(now-C.lkT<1500){tell('รอสักครู่',1);return}C.lkT=now;C.lk=C.lk?0:1;C.lkN++;
    tell(C.lk?'ล็อกประตูแล้ว คนอื่นขึ้นรถไม่ได้ ผู้โดยสารที่นั่งอยู่ลงได้ตามปกติ':'ปลดล็อกประตูแล้ว คนอื่นขึ้นรถได้ ที่ว่าง '+Math.max(0,TY().seat-1-PAX.L.length)+' ที่',1)};
  const ejectAll=()=>{if(!C.has||!C.on)return false;if(C.v>.5){tell('หยุดรถก่อน จึงเชิญผู้โดยสารลงได้',1);return false}if(!PAX.L.length){tell('ไม่มีผู้โดยสารในรถ',1);return false}C.ej=((C.ej|0)+1)%100;C.ejN++;tell('เชิญผู้โดยสารทุกคนลงจากรถแล้ว '+PAX.L.length+' คน',1);return true};
  const paxMenu=()=>{try{if(!C.has)return;const T=TY(),L=PAX.L,it=[{t:'ผู้โดยสาร '+L.length+' คน จาก '+(T.seat-1)+' ที่นั่ง ประตู'+(C.lk?'ล็อกอยู่':'ไม่ได้ล็อก')}];L.forEach(r=>it.push({t:r.n+' นั่ง'+seatName(C.t,r.seat)}));
-   if(C.on){it.push({t:C.lk?'ปลดล็อกประตู ให้คนอื่นขึ้นรถได้ (ปุ่ม 7)':'ล็อกประตู ไม่ให้คนอื่นขึ้นรถ (ปุ่ม 7)',a:'lk'});if(L.length)it.push({t:'เชิญผู้โดยสารทุกคนลงจากรถ (ต้องจอดรถก่อน)',a:'ej'})}it.push({t:'กลับ',a:'x'});
-   menu('ผู้โดยสารใน'+T.n,it,{mw:'rcpax',ent:x=>{if(!x)return;if(x.a==='lk'){shut();lockT()}else if(x.a==='ej'){shut();ejectAll()}else if(x.a==='x')shut();else tell(x.t,1)}})}catch(e){bad('เมนูผู้โดยสาร',e)}};
+   if(C.on){it.push({t:C.lk?'ปลดล็อกประตู ให้คนอื่นขึ้นรถได้':'ล็อกประตู ไม่ให้คนอื่นขึ้นรถ',a:'lk'});if(L.length)it.push({t:'เชิญผู้โดยสารทุกคนลงจากรถ (ต้องจอดรถก่อน)',a:'ej'})}it.push({t:'กลับ',a:'x'});
+   menu('ผู้โดยสารและประตูของ'+T.n,it,{mw:'rcpax',ent:x=>{if(!x)return;if(x.a==='lk'){shut();lockT()}else if(x.a==='ej'){shut();ejectAll()}else if(x.a==='x')shut();else tell(x.t,1)}})}catch(e){bad('เมนูผู้โดยสาร',e)}};
  /* ---------- หลุดหรือรีสตาร์ต: กลับที่นั่งเดิม (แบบเกมต้นแบบ) ---------- */
  const rRestore=()=>{try{if(RD.rst||!MW.inMw)return;const n9=Date.now();if(!RD.rstT)RD.rstT=n9;if(!RW.u||!RW.first||!RN.u||!RN.first){if(n9-RD.rstT>20000)RD.rst=1;return}/* เชื่อมต่อไม่ได้นานเกินไป ตัดสินว่าไม่มีแถวเก่า */
    if(!RD.rdyT)RD.rdyT=n9;if(n9-RD.rdyT<2500)return;/* รอตำแหน่งออนไลน์ของคนรอบตัวมาครบก่อน */RD.rst=1;
@@ -27325,8 +27372,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'เสียงหายใจเฮือกตอนฟื้นดังเฉพาะตอนคุณฟื้นเอง ตามเพศของคุณ เดิมตอนคู่ต่อสู้ตาย เกมเล่นเสียงตามเพศของคุณแทนเพศของคู่ต่อสู้ และส่งเสียงนั้นให้คนรอบตัวด้วย',
   'ประกาศโดย รักษ์ขนม'];
  const PK227='ลงจากรถได้ทุกที่แล้ว (รอบ 227) ต้องหยุดรถก่อน จอดขวางประตู ประตูมิติ จุดบริการ ทางม้าลาย หรือทางเดิน เกมเตือนตอนลง ทิ้งรถไว้ตรงนั้นเกิน 3 นาที รถลากนำกลับลานร้านเช่ารถ ไม่มีค่าปรับ';/* รอบ 227: คู่มือรอบ 224 บรรทัดกฎที่จอดล้าสมัย (ข่าวรอบ 224 คงข้อความเดิม) */
- const TT224='รถไปได้ทุกที่และผู้โดยสาร รอบ 224',GD224=NB224.slice(0,NB224.length-1).map(t=>/^ห้ามจอดบนทางเท้า/.test(t)?PK227:t).concat(['ปุ่มของผู้โดยสาร: Esc หรือ Enter ลงจากรถ 5 กระจก 6 ฟังว่าอยู่ที่ไหนและความเร็ว 8 ในรถมีใคร ลูกศรและปุ่มเดินใช้ไม่ได้ระหว่างนั่งรถ มือถือมีปุ่มตามสถานการณ์ครบทุกคำสั่ง',
-  'ปุ่มของคนขับเพิ่ม: 7 ล็อกประตู 8 ผู้โดยสาร มือถือมีปุ่มล็อกประตูและปุ่มผู้โดยสารในปุ่มตามสถานการณ์ ปุ่มเดิม 1 ถึง 6 ใช้ได้เหมือนเดิม']);
+ const TT224='รถไปได้ทุกที่และผู้โดยสาร รอบ 224',GD224=NB224.slice(0,NB224.length-1).map(t=>/^ห้ามจอดบนทางเท้า/.test(t)?PK227:/^เจ้าของรถ: กด 7/.test(t)?t.replace('กด 7 ล็อกหรือปลดล็อกประตู กด 8 ดูผู้โดยสารและเชิญทุกคนลง','กด 8 เปิดเมนูผู้โดยสารและประตู ล็อกหรือปลดล็อกประตู ดูผู้โดยสาร และเชิญทุกคนลง'):t).concat(['ปุ่มของผู้โดยสาร: Esc หรือ Enter ลงจากรถ 5 กระจก 6 ฟังว่าอยู่ที่ไหนและความเร็ว 8 ในรถมีใคร ลูกศรและปุ่มเดินใช้ไม่ได้ระหว่างนั่งรถ มือถือมีปุ่มตามสถานการณ์ครบทุกคำสั่ง',
+  'ปุ่มของคนขับเพิ่ม: 8 ผู้โดยสารและประตู ล็อกประตูอยู่ในเมนูนี้ มือถือ: นั่งที่คนขับแล้วปุ่มเดิน 6 ปุ่มเป็นปุ่มขับรถ ปุ่มอื่นอยู่ในปุ่มตามสถานการณ์ ปุ่มเดิม 1 ถึง 6 ใช้ได้เหมือนเดิม']);
  const old224=n=>{const g=String(n&&n.gd||'');const m=/^r(\d{3})/.exec(g);return !!m&&+m[1]<224};
  const nPut224=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&/^r223/.test(String(n.gd||''))))return 0;
    const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r224'&&Number.isFinite(n.id)&&(old224(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r224');let f=0;
@@ -27577,7 +27624,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const gOpen249=()=>{try{menu('คู่มือ '+TT249,GD249.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rcguide249',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 249',e)}};
  const gPut249=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r249!==gOpen249){G0.r249=gOpen249;f++}}catch(e){}
   try{const G=PV9.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT249);if(!e){G.push([TT249,GD249.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD249.length||e[1].some((t,i)=>t!==GD249[i])){e[1]=GD249.slice();f++}}}catch(e){}return f};
- MW.reg('car',{eject,C,CT,FUEL,PSRC,RULE,HOW,H23,NB23,TT23,GD23,SHARED,EV,RV,RX,DIRN,GN,TY,bodyOf,body,cells,blkAt,carOk,cellWhy,fitWhy,doorCell,dist,mount,getOff,eng,gear,horn,winT,dash,thr,brake,turn,lane,stepOne,freeAhead,route,RQ,TURN,autoGo,drive,
+ MW.reg('car',{drvPad,phIt,laneK,/* รอบ 266 */eject,C,CT,FUEL,PSRC,RULE,HOW,H23,NB23,TT23,GD23,SHARED,EV,RV,RX,DIRN,GN,TY,bodyOf,body,cells,blkAt,carOk,cellWhy,fitWhy,doorCell,dist,mount,getOff,eng,gear,horn,winT,dash,thr,brake,turn,lane,stepOne,freeAhead,route,RQ,TURN,autoGo,drive,
   rent,extend,giveBack,expire,drop,fill,fuelM,rentM,carM,callFuel,pumpNear,inLot,svPut,svLoad,ptSync,cabSet,cabWant,cabOk,rateT,rxEng,rxTick,band,accOf,Vg,t100,carInfo,leftTxt,fuelPct,key,act,ctx,on,selfT,ALLT,fileList,nPut23,newsOk23,gOpen23,gPut23,put,HND,DO,
   RN,drOf,maskSync,enc,encCore,dec,RE9,remBuild,remClear,ptsSync,subOn,subOff,pubTick,lotHas,freeBay,relocate,lapTick,towTick,remCells,remDrive,remInfo,remName,carsList,openCars,mapCats,doorOf,TOW,STALE,HB,
   VR,vrBuild,vehRel,VBODY,/* รอบ 262 */SURF,surfK,surfTick,ptMap,parkWhy,cutsPath,fuelWarn,drv,riding,RW,RD,PAX,VEHP,PV,LVH,RRE,TTRE,ttEnc,rEnc,rDec,seatsOf,seatName,rSubOn,rSubOff,rPubTick,rTick,rideTick,paxTick,board,boardWhy,remMenu,remNear,rEnd,rExit,rKey,rInfo,rWin,rPax,exitCell,curbNear,lockT,ejectAll,paxMenu,pvCode,pvClose,rRestore,seatBack,remMotion,remLive,movingRem,bodyRem,remDist,headOf,keepOf,freeTxt,liveAll,AH,aheadWhy,aheadTick,arrTick,H224,NB224,TT224,GD224,nPut224,newsOk224,gOpen224,gPut224,H227,NB227,TT227,GD227,PK227,rvTr,rvTurn,nPut227,newsOk227,gOpen227,gPut227,YD,yAsk,yNow,yTxt,leadV,nxtCells,aBlk,AR227,parkHard,TOWB,H228,NB228,TT228,GD228,nPut228,newsOk228,gOpen228,gPut228,revBeep,brkAir,newsUp,NUP,SND228,snd228,fxB,BLDN,bldK,gOk,occWhy,rxPos,nearC,H229,NB229,TT229,GD229,nPut229,newsOk229,gOpen229,gPut229,Wl,Gv,rcB,H246,NB246,TT246,GD246,nPut246,newsOk246,gOpen246,gPut246,H249,NB249,TT249,GD249,nPut249,newsOk249,gOpen249,gPut249,byPr,OWQ,owSol,owWhy,owCar,owHere,inDrv,inAny,wid,owDir,ptAt,owBusy,ptWant,owKey,owCtx,owBlk,OWRMAX,owRoute,rte,CALLR,callWhy,callSpot,call,callA,bindCall,XF,XOF,rearOf,xOpen,xStop,rxRear,owTick,H230,NB230,TT230,GD230,nPut230,newsOk230,gOpen230,gPut230,
@@ -27656,7 +27703,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
 /* ===== รอบ 233 ไฟล์ src/modern/systems/marketSystem.js ตลาดนัดรื่นรมย์ อาหารริมทางของกรุงเทพมหานคร (ผู้บงการสั่ง 18 ธ.ค. 2569 03:15 "ทำกรุงเทพฯ ให้สมบูรณ์แบบ ... มีอะไรทำเยอะ มีที่ไปเยอะ ... ต้องเป็นความจริง ห้ามมั่ว ... อันไหนที่จะทำให้เกิดบั๊กก็อย่าไปยุ่ง")
    ตลาดนัดตั้งบนลานกรวดของที่ดินว่าง ช่วงระหว่างรั้วร้านกาแฟกับรั้วร้านเช่ารถ ตรงช่องรั้วด้านเหนือหน้าทางม้าลายฝั่งตะวันออก (ผังอยู่ใน worldSystem.js ค่า MKT) ไม่เปลี่ยนกริด แผงเป็นจุดที่กด Enter ได้ 14 จุด
    1 แผง 14 แผง ขายของ 77 อย่าง แต่ละแผงเปิดปิดตามนาฬิกาของโลกปัจจุบัน (ระบบเวลา รอบ 213: 1 ชั่วโมงจริง = 1 วันในเกม) แบบตลาดจริง เช้า กลางวัน เย็น และข้าวต้มโต้รุ่งถึง 4 นาฬิกา ช่วง 4 ถึง 5 นาฬิกาปิดทุกแผง ทุกชั่วโมงจริงตลาดหมุนครบทั้งวัน ผู้เล่นทุกคนจึงได้เจอทุกแผง
-   2 ซื้อ: ยืนที่แผง กด Enter เลือกของ จ่ายเงินสดทันที ของเข้ากระเป๋า เมนูไม่ปิดเอง ซื้อซ้ำได้ กินและดื่มด้วยปุ่ม V ผ่านระบบชีวิตประจำวันเดิม (ไม่เขียนทางกินใหม่)
+   2 ซื้อ: ยืนที่แผง กด Enter เลือกของ จ่ายเงินสดทันที ของเข้ากระเป๋า เมนูไม่ปิดเอง ซื้อซ้ำได้ กินและดื่มจากกระเป๋า ผ่านระบบชีวิตประจำวันเดิม (ไม่เขียนทางกินใหม่)
    3 ของของตลาดอยู่ในตาราง IT ของไฟล์นี้ ไม่อยู่ในตารางสินค้ากลาง เพราะตารางสินค้ากลางผูกกับร้านสะดวกซื้อ (ทุกหมวดต้องมีจุดขายในร้าน งานแคชเชียร์ และงานส่งของสุ่มจากตารางนั้น) ระบบเดิมที่ไม่มีบั๊กจึงไม่ถูกแตะ
      ไฟล์นี้ลงทะเบียนของเข้าตารางเดิม 3 ตารางตอนตั้งระบบ รูปเดียวกับที่ตารางสินค้ากลางใช้: รายการของในกระเป๋า (ST.MWI) ผลต่อร่างกาย (FOOD) และจังหวะการกิน (EATQ) ของระบบชีวิตประจำวัน มีตัวกัน mk_reg คอยตรวจและลงทะเบียนซ้ำ
    4 ไม่มีช่องเซฟใหม่ ของที่ซื้ออยู่ในกระเป๋า (bag) ช่องเดิม เซฟเก่าใช้ได้ทันที รหัสของขึ้นต้นด้วย k ตามด้วยตัวอักษรของแผง ไม่ซ้ำกับตารางสินค้ากลาง (ตรวจตอนเริ่ม)
@@ -27750,7 +27797,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   ['mwmkn',18,4,'แม่ค้า','ค่ะ',['knkm','knkp','knlm','knks','knkg','knpd','knpb','knkj','knpt','knkk','knpk','knmk']]];
  const SL=ST0.map(a=>({k:a[0],o:a[1],c:a[2],who:a[3],pol:a[4],it:a[5]})),SI={};SL.forEach(s=>{SI[s.k]=s});
  const PSRC33='ราคาของตลาดนัดรื่นรมย์ตั้งจากราคาอาหารริมทางในกรุงเทพฯ ปี 2569 ผลสำรวจอาหารจานเดียวช่วงเมษายนถึงมิถุนายน 2569 พบว่าร้านจำนวนมากปรับราคาขึ้นจานละ 5 ถึง 10 บาท จาก 40 เป็น 50 บาท และจาก 50 เป็น 60 บาท ย่านธุรกิจใจกลางเมืองเฉลี่ยจานละราว 65 บาท ย่านที่คนท้องถิ่นอยู่อาศัยราว 40 ถึง 80 บาท ตลาดนี้อยู่ในย่านที่พักอาศัย อาหารจานเดียวส่วนใหญ่จึงตั้งไว้ 45 ถึง 60 บาท ของปิ้งไม้ละ 10 บาท ราคาขนม ผลไม้ และน้ำ เป็นราคาประมาณของตลาดนัดทั่วไป มีข่าวปี 2568 ว่าร้านรถเข็นของปิ้งยังยืนราคาไม้ละ 10 บาท แต่ยังไม่ได้เทียบป้ายราคาทีละร้านในกรุงเทพฯ';
- const HOW33='ยืนที่แผง กด Enter เลือกของที่ต้องการ จ่ายเงินสดทันที คนขายใส่ถุงให้ ของเข้ากระเป๋า เมนูไม่ปิดเอง กด Enter ซ้ำเพื่อซื้อเพิ่ม กด Esc เพื่อปิดเมนู แล้วกด V เพื่อกินหรือดื่ม';
+ const HOW33='ยืนที่แผง กด Enter เลือกของที่ต้องการ จ่ายเงินสดทันที คนขายใส่ถุงให้ ของเข้ากระเป๋า เมนูไม่ปิดเอง กด Enter ซ้ำเพื่อซื้อเพิ่ม กด Esc เพื่อปิดเมนู แล้วกด I เลือกในกระเป๋าเพื่อกินหรือดื่ม';
  /* ---------- ตัวช่วย ---------- */
  const MT=()=>{try{const W0=Wd();return W0&&W0.MKT?W0.MKT:null}catch(e){return null}};
  const stRow=k=>{const M=MT();return M?M.st.find(a=>a[0]===k)||null:null};
@@ -27793,13 +27840,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const p=tNow();if(!isOpen(s,p)){MK.deny++;closeM();tell(stName(k)+'เก็บร้านแล้ว '+hrTxt(s)+' '+nowTxt(p)+' ปิดเมนู',1);return false}
    const now=Date.now();if(now<MK.lock){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
    const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:c.mx;
-   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด I เลือกในกระเป๋า',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท ไปทำงานหาเงินก่อน กด G ดูงาน',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0;{const GD=MW.sys.goods,dg=GD&&GD.isnd?GD.isnd(id,'g',t0+t+.2):0;if(dg>0)t+=dg+.2}/* รอบ 252: รับของจากคนขายแล้วเก็บเข้ากระเป๋า เสียงตามวัสดุ ต่อท้ายเสียงเงิน ไม่ทับกัน */}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);
-   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+' '+cashNow()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
+   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+' '+cashNow()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด I เลือกในกระเป๋าเพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
  /* ---------- เมนูของแผง ---------- */
  const title=s=>stName(s.k)+' '+s.who+'ถามว่า รับอะไรดี'+s.pol;
  const stM=k=>{try{const s=SI[k];if(!s)return;const p=tNow();
@@ -27935,7 +27982,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ตลาดนัด: '+w))}catch(e){is.push('โลกปัจจุบัน ตลาดนัด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'market'},o||{}));
  R('mk_npc','แผงทั้ง 14 แผงของตลาดนัดรื่นรมย์ กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
- R('mk_reg','ของกินของตลาดนัดอยู่ในรายการของในกระเป๋าและตารางของกินครบ (ซื้อแล้วกินได้ด้วยปุ่ม V)',regOk,()=>{regItems()},{g:500});
+ R('mk_reg','ของกินของตลาดนัดอยู่ในรายการของในกระเป๋าและตารางของกินครบ (ซื้อแล้วกินได้จากกระเป๋า)',regOk,()=>{regItems()},{g:500});
  R('mk_lock','ตัวรอเสียงทอนเงินของตลาดนัดไม่ค้างนานเกิน 4 วินาที',()=>!MK.lock||MK.lock-Date.now()<=LOCKMAX,()=>{MK.lock=0},{g:500});
  R('mk_menu','ไม่มีเมนูของแผงค้างเมื่อไม่ได้ยืนอยู่ในตลาดนัดในโลกปัจจุบัน',()=>{try{return !(mode==='menu'&&!!mn&&mn.mw==='mkst')||(MW.inMw&&inMk(3))}catch(e){return true}},()=>{closeM()},{g:1500});
  R('mk_in','สถานะอยู่ในตลาดนัดตรงกับตำแหน่งจริง',()=>!MW.inMw||!!MK.in===inMk(0),()=>{MK.in=inMk(0)?1:0},{g:2000});
@@ -29221,13 +29268,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'เก็บร้านแล้ว '+M.hrTxt(s)+' '+M.nowTxt(p)+' ปิดเมนู',1);return false}
    const now=Date.now();if(now<IL.cpl){tell(s.who+'กำลังทอนเงินและหยิบของให้อยู่ รอสักครู่แล้วค่อยซื้อเพิ่ม',1);return false}
    const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.MWI[id].mx:c.mx,KM=Math.min(M.KMAX||60,st.BN||M.KMAX||60);
-   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด V',1);return false}
+   if(have+1>mx){tell('คุณถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u+' ในกระเป๋ามีอยู่แล้ว '+have+' '+c.u+' '+(c.dr?'ดื่ม':'กิน')+'ก่อนแล้วค่อยซื้อเพิ่ม กด I เลือกในกระเป๋า',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าของคุณใส่ของได้ไม่เกิน '+KM+' ชนิด ตอนนี้ครบแล้ว กินหรือใช้ของเดิมให้หมดสักชนิดก่อน',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ '+c.n+' ราคา '+c.p+' บาท คุณมี'+(E.cashTxt()||'เงินสด 0 บาท')+' ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
    if(!st.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    IL.cpb++;let t0=0,t=0;try{const A9=AUS(),g=M.ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=+M.CKD[g]||0}t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}
    IL.cpl=now+Math.min(3900,Math.round((t0+t)*1000)+150);
-   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด V เพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
+   tell('คุณซื้อ'+c.n+' 1 '+c.u+' จ่ายเงินสด '+c.p+' บาท '+s.who+'ใส่ถุงยื่นให้ กล่าวว่า ขอบคุณ'+s.pol+' ในกระเป๋ามี '+(have+1)+' '+c.u+cashTxt()+' กด Enter ซื้อเพิ่ม หรือกด Esc ปิดเมนูแล้วกด I เลือกในกระเป๋าเพื่อ'+(c.dr?'ดื่ม':'กิน'),1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};
  const cpM=w=>{try{const k=w?w.sk:-1,s=CPS[k],M=MKS();if(!s)return;if(!M||!M.ITM||typeof M.tNow!=='function')return tell(s.n+'ยังขายไม่ได้ตอนนี้ ลองใหม่อีกครั้ง',1);
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;return tell(s.n+'ยังไม่เปิด '+M.hrTxt(s)+' '+M.nowTxt(p)+' '+M.waitTxt(s.o,p)+' '+cpOpenTxt(p),1)}
    IL.cs=k;const it=s.it.map(id=>{const c=M.ITM[id],e=cpEff(c);return{t:M.lineOf(c)+(e?' '+e:''),id}}).concat([{t:'ฟังรายการและราคาทั้งแผง',a:'pl'},{t:'ฟังเวลาเปิดของทุกแผงในตลาดเจ้าพรหม',a:'hr'},{t:'ฟังวิธีซื้อ '+M.HOW33,a:'i'},{t:'ปิดเมนู',a:'x'}]);
@@ -29235,7 +29282,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const cpTick=()=>{try{if(mode==='menu'&&!!mn&&mn.mw==='iycs'&&!cpAt(IL.cs,5)){IL.cpx++;shutCs();tell('คุณอยู่ห่างจากแผงแล้ว ปิดเมนูของแผง',1)}}catch(e){bad('ปิดเมนูแผงในตลาดเจ้าพรหม',e)}};
  /* ข่าว F5 และคู่มือ U รอบ 243 */
  const H243='รอบ 243: แผงขายของกินในตลาดเจ้าพรหมเปิดแล้ว 7 แผง';
- const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด V เพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',
+ const NB243=['ตลาดเจ้าพรหมบน'+ISN+'มีแผงขายของกินแล้ว 7 แผง '+CPS.map(s=>s.n).join(' '),'กด Tab หาแผง ยืนที่แผงแล้วกด Enter เลือกของ จ่ายเงินสด ของเข้ากระเป๋า กด Esc ปิดเมนู แล้วกด I เลือกในกระเป๋าเพื่อกินหรือดื่ม เดินห่างจากแผงเมนูปิดเอง',
   'ตลาดเจ้าพรหมเป็นตลาดเช้า แต่ละแผงเปิดปิดไม่พร้อมกัน '+cpHours(),
   'แผงหมูปิ้งเจ้าดังและแผงชาอยู่มุมตลาดด้านท่าเรือข้ามฟาก ริมถนนนเรศวร',
   'ราคาเท่ากับของชนิดเดียวกันที่ตลาดนัดรื่นรมย์ คนขายทำของให้ก่อนแล้วจึงรับเงิน','ประกาศโดย รักษ์ขนม'];

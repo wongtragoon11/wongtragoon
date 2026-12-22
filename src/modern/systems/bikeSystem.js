@@ -147,12 +147,12 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   else{B.quit=0;if(B.has&&!riderOk())ret((j&&j.k)||crOn()?'เปลี่ยนไปทำงานอื่น คืนรถมอเตอร์ไซค์ให้บริษัทแล้ว':'ไม่ได้รับงานส่งของนานเกิน 15 นาที บริษัทเรียกรถมอเตอร์ไซค์คืนแล้ว')}}catch(e){bad('ยืมคืนรถ',e)}};
  /* ---------- เมนูรถในปุ่มคุย (มือถือใช้แทนปุ่มตัวเลขและลูกศร) ---------- */
  const ctx=add=>{try{if(!MW.inMw||!B.has||indoor())return;
-  if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwbk1',0);add('เกียร์ขึ้น ตอนนี้'+GN(B.g)+' (ปุ่ม 1)',()=>gear(1),'mwbk2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwbk3',0);
-   add(B.mv||B.auto?'เบรก จอดรถ (ลูกศรลง)':B.g===0?'บิดเร่งเครื่อง (ลูกศรขึ้น)':'ออกรถ (ลูกศรขึ้น)',()=>{if(B.mv||B.auto)brake();else thr()},'mwbk4',0);
-   add('เลี้ยวซ้าย (ลูกศรซ้าย)',()=>turn(-1),'mwbk5',0);add('เลี้ยวขวา (ลูกศรขวา)',()=>turn(1),'mwbk6',0);add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwbk7',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(),'mwbk8',0);return}
+  if(B.on){add(B.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwbk1',0);add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwbk7',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(),'mwbk8',0);return}
   if(dist()<=1)add('ขึ้นขี่'+TY().n+' (Enter)',()=>mount(),'mwbk9',0);
   add('เรียกรถมาจอดข้างตัว เลือกคัน ตอนนี้'+TY().n+' (เลข 1 ถึง 4)',()=>pick(),'mwbk10',0);
   add('คืนรถให้บริษัท',()=>{B.quit=1;ret()},'mwbk11',0)}catch(e){bad('เมนูรถ',e)}};
+ /* รอบ 266: ขี่อยู่ ปุ่มเดิน 6 ปุ่มบนโทรศัพท์คือปุ่มขี่รถ (หันซ้ายหันขวาเดิมเป็นเกียร์) ไม่มีชุดซ้ำในปุ่มตามสถานการณ์ */
+ const drvPad=()=>{try{if(!MW.inMw||!B.has||!B.on||indoor())return null;return {ArrowUp:[B.g===0?'บิดเร่งเครื่อง':'ออกรถ'],ArrowDown:['เบรก จอดรถ'],ArrowLeft:['เลี้ยวซ้าย'],ArrowRight:['เลี้ยวขวา'],KeyQ:['เกียร์ลง',()=>gear(-1)],KeyE:['เกียร์ขึ้น ตอนนี้'+GN(B.g),()=>gear(1)],Enter:['ดับเครื่องแล้วลงจากรถ']}}catch(e){bad('ป้ายปุ่มขี่รถ',e);return null}};
  /* ---------- ข่าวรอบ 213 (F5) ---------- */
  const H13='รอบ 213: เงินตั้งต้น 15,000 บาท เวลาในเกม 1 ชั่วโมงเท่ากับ 1 วัน และรถมอเตอร์ไซค์ไรเดอร์';
  const NB13=['ทุกคนมีเงินสด 15,000 บาทตอนเข้าโลกปัจจุบัน คนที่มีน้อยกว่าได้รับเติมให้ครบครั้งเดียว',
@@ -209,7 +209,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const TT16='ข้างในข้างนอกอาคาร ปุ่ม Tab และการหมดสติ รอบ 216',G16=NB16.slice(0,6);
  const gOpen16=()=>{try{menu('คู่มือ '+TT16,G16.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide16',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 216',e)}};
  const TT15='ได้ยินเสียงรถของคนอื่น เครื่องดื่มขวดดื่มได้หลายครั้ง และของกินเพิ่ม รอบ 215';
- const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: เปิดเมนูกินและดื่ม ปุ่ม V เลือกเครื่องดื่ม แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
+ const G15=NB15.slice(0,5).concat(['ดื่มเครื่องดื่มขวด: กด I เปิดกระเป๋า เลือกเครื่องดื่ม กด Enter แต่ละครั้งได้ผลส่วนหนึ่งของทั้งขวด รายการบอกว่ามีขวดที่เปิดแล้วดื่มได้อีกกี่ครั้ง ดื่มครั้งสุดท้ายแล้วทิ้งขวดเปล่า',
   'เสียงเปิดปิดฝาขวดตอนนี้เป็นเสียงบันทึกจริงของฝาพลาสติก กำลังหาเสียงฝาเกลียวขวดน้ำแท้มาแทน']);
  const gOpen15=()=>{try{menu('คู่มือ '+TT15,G15.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide15',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 215',e)}};
  /* ---------- คู่มือละเอียด (คู่มือเกม U หัวข้อคู่มือของใหม่) ของข่าวรอบ 213 และ 214 ---------- */
@@ -239,7 +239,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   T(BT.every(b=>!!b.E&&b.id>0&&b.ref>0&&b.cr>b.id&&b.mx>b.cr&&b.ex>0&&b.ex<1&&b.gv>0&&b.gv<1),'ตารางรอบเครื่องผิด');
   const t0=B.t;try{for(let i=0;i<BT.length;i++){B.t=i;const b=BT[i],r0=rate(b.id),r1=rate(b.cr),r2=rate(b.mx);T(Math.abs(r0-1)<.2&&r1>r0+.5&&r2>=r1&&r2<=2.6&&rate(NaN)>=.8,'ระดับเสียงตามรอบเครื่องผิด '+b.k);
    T(SPD(2)/SPD(1)<1&&SPD(4)/SPD(3)<1,'อัตราทดเกียร์ผิด '+b.k)}}finally{B.t=t0}return E};
- MW.reg('bike',{nPut16,newsOk16,gOpen16,getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
+ MW.reg('bike',{drvPad,/* รอบ 266 */nPut16,newsOk16,gOpen16,getOff,nPut15,newsOk15,gOpen15,TT15,G15,B,BT,TY,EV,RV,RX,rxEng,rxTick,band,rateT,TT13,G13,gOpen13,gPut13,rate,spdK,rpmTick,nPut14,newsOk14,pick,SPD,DIRN,GN,give,ret,mount,off,eng,gear,horn,thr,brake,turn,act,key,ctx,step,selfT,riderOk,nPut13,newsOk13,on:()=>!!B.on,
   init:()=>{gPut13();window.__MWRIDE=ride;window.__MWBKRX=rxEng;try{window.addEventListener('keydown',kd,true);window.addEventListener('keyup',ku,true)}catch(e){bad('ปุ่มตัวเลข',e)}if(!B.iv)B.iv=setInterval(drive,50)},
   leave:()=>{off(1);B.has=0;B.quit=0;rxAll()},
   start:()=>{try{nPut13();nPut14();nPut15();nPut16();gPut13();setTimeout(gPut13,4000)}catch(e){}},/* รอบ 214: ลงข่าวรอบ 213 และ 214 ตอนเริ่มโลก (ต่อจากข่าวรอบ 211 ของระบบบ้าน) ไม่รอตัวซ่อม */

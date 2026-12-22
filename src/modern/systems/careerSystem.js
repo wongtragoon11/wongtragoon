@@ -246,7 +246,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const statTxt=()=>{const j=JM[C.k],now=Date.now();if(!j)return '';if(C.r){const r=C.r;return j.n+' '+(j.coll?'เก็บแล้ว '+r.cnt+' หลัง ในกระสอบมี '+(r.kg?kgT(r.kg):'ยังว่าง'):'ทำแล้ว '+r.cnt+' '+j.u+' ได้เงิน '+r.got+' บาท')+' '+nextTxt()}
   const s=C.s;return j.n+' ทำงานมาแล้ว '+Math.floor((now-s.t0)/60000)+' นาที '+(j.kind==='vend'?'ขายได้ '+s.served+' ชิ้น กำไรรวม '+s.profit+' บาท':'ให้บริการ '+s.served+' '+j.u+' ได้เงิน '+s.got+' บาท')+' พลาด '+s.miss+' ครั้ง '+(s.cust?s.cust.t+' กด Enter ที่จุดทำงานเพื่อเลือก':WAITT[j.kind])};
  const jobMenu=()=>{try{const j=JM[C.k];if(!j)return false;const it=[{t:statTxt(),a:'st'}];
-   if(C.r){it.push({t:'เดินอัตโนมัติไป'+tgtName(),a:'go'},{t:'ฟังวิธีทำงาน '+(j.coll?HOWC:HOWR),a:'i'},{t:j.coll&&C.r.kg>0?'เลิกงาน ของเก่าในกระสอบที่ยังไม่ได้ขายจะไม่ได้เงิน':'เลิกงาน เงินที่ได้แล้วเป็นของคุณ',a:'end'})}
+   if(C.r){it.push({t:'เดินอัตโนมัติไป'+tgtName(),a:'go',cx:'mwcrgo'},{t:'ฟังวิธีทำงาน '+(j.coll?HOWC:HOWR),a:'i'},{t:j.coll&&C.r.kg>0?'เลิกงาน ของเก่าในกระสอบที่ยังไม่ได้ขายจะไม่ได้เงิน':'เลิกงาน เงินที่ได้แล้วเป็นของคุณ',a:'end'})}
    else{if(C.s&&C.s.cust)it.push({t:'เลือกให้'+WHO[j.kind]+'ที่รออยู่',a:'ord'});it.push({t:'ฟังวิธีทำงาน '+HOWS,a:'i'},{t:'เลิกกะ',a:'end'})}
    menu('งานในเมือง',it,{mw:'job',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(statTxt(),1);if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;
     if(x.a==='go')return go();if(x.a==='ord')return ordOpen();if(x.a==='end'){if(C.r)routeEnd('');else if(C.s)shiftEnd('')}}});return true}catch(e){bad('เมนูงาน',e);return false}};
@@ -260,8 +260,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) */
  const ctx=add=>{try{if(!MW.in1||!C.k)return;const j=JM[C.k];if(!j)return;
    if(C.r){const t=tgt();if(t&&!walk&&Math.hypot(t.x-S.x,t.y-S.y)>NEAR)add('เดินไป'+tgtName(),()=>go(),'mwcrgo',1)}
-   if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1);
-   add('ดูงานที่ทำอยู่',()=>jobMenu(),'mwjob')}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
+   if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>{try{return MW.in1&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function villM(){board('vill')}

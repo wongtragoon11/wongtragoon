@@ -217,7 +217,7 @@ document.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'||e.c
 /* ===== MOBILE MENU UI ===== */
 const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const MAIN=[['⬆ เดินไปข้างหน้า','ArrowUp'],['⬇ ถอยหลัง','ArrowDown'],['⬅ ก้าวไปทางซ้าย','ArrowLeft'],['➡ ก้าวไปทางขวา','ArrowRight'],['หันซ้าย','KeyQ'],['หันขวา','KeyE'],['รีเซ็ตทิศ','KeyW'],['ปีนขึ้นภูเขา (Page Up)','PageUp'],['ปีนลงจากภูเขา (Page Down)','PageDown'],['เปิดกระเป๋า','KeyI'],['แผนที่และจุดหมาย','KeyM'],['เช็กระยะเป้าหมาย','KeyN'],['เดินไปเป้าหมายอัตโนมัติ','S+KeyN'],['เรดาร์มอนสเตอร์','KeyA'],['เก็บของที่พื้น','Enter'],['จัดทักษะ','KeyS'],['เช็กเลือดและปราณ','KeyH'],['ข้อมูลตัวละคร','KeyL'],['นั่งสมาธิ / ลุก','KeyZ'],['ทะลวงขั้น','KeyB'],['เช็กเลือดอสูรที่เลือก (F)','KeyF'],['อุปกรณ์','KeyC'],['เควสต์','KeyG'],['ออโต้ เปิด/ปิด','Space'],['แชทโลก','Backslash'],['แชทแผนที่','Slash'],['หมวดแชทถัดไป','Period'],['อ่านข้อความเก่า','BracketLeft'],['อ่านข้อความใหม่','BracketRight'],['คู่มือ','F1'],['เสียงพูดของเกม เปิด/ปิด','F2'],['เพิ่มเสียงดนตรี (Shift+Page Up)','S+PageUp'],['ลดเสียงดนตรี (Shift+Page Down)','S+PageDown'],['เพิ่มเสียงรอบข้าง บรรยากาศ สัตว์ อาวุธ (Shift+Home)','S+Home'],['ลดเสียงรอบข้าง บรรยากาศ สัตว์ อาวุธ (Shift+End)','S+End'],['ติดตามอสูรที่ใกล้ที่สุด (Shift+A)','S+KeyA'],['บอกพิกัด ทิศ และชั้นที่ปีน (R)','KeyR'],['เรดาร์ผู้เล่นออนไลน์ใกล้ตัว (P)','KeyP'],['ดนตรีและเสียงบรรยากาศ เปิด/ปิด (F3)','F3']];
-let mobSel=null,mobSig='',mobGrp=null,mobFocus='',mobCtxSig='~',mobCtxT=0,mobMode='',mobMn=null;
+let mobWS='',mobSel=null,mobSig='',mobGrp=null,mobFocus='',mobCtxSig='~',mobCtxT=0,mobMode='',mobMn=null;
 /* รอบ 203: mobLog = เปิดหน้าข้อความย้อนหลังอยู่ mobKind = ชนิดหน้าจอที่วาดล่าสุด (home grp:หมวด menu menu:sel slot confirm input log) mobLast = ปุ่มล่าสุดที่กดจากหน้าหลักหรือหมวด (ปิดเมนูแล้วจุดอ่านกลับมาที่ปุ่มนี้)
    mobAlways = ผู้เล่นเลือกให้กล่องข้อความย้อนหลังอยู่บนหน้าจอตลอดแบบเดิม (เก็บในเครื่อง ไม่อยู่ในเซฟ) MOBH = ตัวจับเวลาของการกดค้างปุ่มเดิน */
 let mobLog=false,mobKind='',mobLast='',mobAlways=false,mobSelI=-1;const MOBH={t:0,iv:0,n:0,at:0,cap:0};try{mobAlways=localStorage.getItem('ipo_moblog203')==='1'}catch(e){}
@@ -228,15 +228,15 @@ let mobLog=false,mobKind='',mobLast='',mobAlways=false,mobSelI=-1;const MOBH={t:
    0) #moblast ข้อความล่าสุดบรรทัดเดียว แตะเพื่อฟังซ้ำ กล่องข้อความเดิม (#log) ซ่อนจากตัวอ่านหน้าจอ กล่องบันทึก (#logall) ซ่อนไว้ เปิดอ่านจากปุ่ม ข้อความย้อนหลัง
    1) ปุ่มตามสถานการณ์ (#mobctx) ขึ้นเองเฉพาะตอนใช้ได้ หายไปเองเมื่อหมดเหตุการณ์ (หน่วง 2 วินาทีกันปุ่มกระพริบ) ปุ่มเดิมที่ยังใช้ได้ไม่ถูกสร้างใหม่ ปุ่มสำคัญขึ้นใหม่มีเสียงคลิกเบาๆ ห่างกันอย่างน้อย 1.5 วินาที
    2) ปุ่มเดินและหันตัว 6 ปุ่ม (MOBMOVE) เรียงเป็นแผงทิศบนจอ กดค้างเดินต่อเนื่อง 3) ปุ่มด่วน 4 ปุ่ม (MOBQUICK)
-   4) หมวดเมนู 8 หมวด (MOBG) ปุ่มเรียงตามลำดับในหมวด ใช้บ่อยอยู่บน มีปุ่ม กลับหน้าหลัก ทั้งต้นและท้ายรายการ กลับแล้วจุดอ่านอยู่ที่หมวดเดิม
+   4) หมวดเมนู 8 หมวด (MOBG) ปุ่มเรียงตามลำดับในหมวด ใช้บ่อยอยู่บน มีปุ่ม กลับหน้าหลัก ปุ่มเดียวต้นรายการ (รอบ 266 เอาปุ่มซ้ำท้ายรายการออก รวมปุ่มปิดเมนูท้ายเมนูยาว) กลับแล้วจุดอ่านอยู่ที่หมวดเดิม
    ทุกคำสั่งใน MAIN ยังอยู่ครบในหมวด คำสั่งที่ระบบอื่นเพิ่มเข้า MAIN ภายหลังและไม่ได้จัดหมวด ไปอยู่หมวดกิจกรรมและร้านหยกเอง รหัสหมวด me chat set ยังอยู่ (บล็อกรอบ 16 21 164 193 196 201 เพิ่มปุ่มเข้าหมวดเหล่านี้) */
 const MOBMOVE=['ArrowUp','KeyQ','KeyE','ArrowDown','ArrowLeft','ArrowRight'];/* ลำดับที่ตัวอ่านหน้าจอปัดเจอ ใช้บ่อยก่อน ตำแหน่งบนจอจัดเป็นแผงทิศด้วย CSS */
-const MOBQUICK=['Enter','KeyA','KeyM','KeyI'];
+const MOBQUICK=['Enter','KeyA','KeyM','KeyI'],MOBHOME=MOBQUICK.concat('Quote');/* รอบ 266: ปุ่มที่อยู่หน้าหลักแล้ว (Quote = ข้อความย้อนหลัง) ห้ามใส่ซ้ำในหมวด (กฎเหล็กข้อ 16) */
 const MOBG=[['sk','ต่อสู้และทักษะ',['Space','S+KeyA','KeyF','Tab','S+Tab','Backquote','KeyH','S+KeyO','S+F3','S+KeyZ']],
- ['me','ตัวละครและกระเป๋า',['KeyI','KeyV','KeyC','KeyL','KeyS','KeyZ','KeyB','KeyG','S+KeyK','S+KeyX','KeyD','S+Backslash','S+KeyR','S+KeyF','Minus']],
- ['map','แผนที่และเดินทาง',['Enter','KeyA','KeyM','S+KeyN','KeyN','KeyR','KeyX','PageUp','PageDown','KeyW','S+KeyS','KeyO','S+KeyM']],
+ ['me','ตัวละครและกระเป๋า',['KeyV','KeyC','KeyL','KeyS','KeyZ','KeyB','KeyG','S+KeyK','S+KeyX','KeyD','S+Backslash','S+KeyR','S+KeyF','Minus']],
+ ['map','แผนที่และเดินทาง',['S+KeyN','KeyN','KeyR','KeyX','PageUp','PageDown','KeyW','S+KeyS','KeyO','S+KeyM']],
  ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Semicolon','S+Semicolon','Equal','KeyT','KeyP','S+KeyP','KeyK','S+F1']],
- ['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','Quote','F6','F4','F5','S+F4','S+F2']],
+ ['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],
  ['soc','สำนัก สัตว์อสูร และสมาคม',['S+KeyU','S+KeyH','S+KeyB','S+KeyE','S+KeyC','S+KeyI','S+KeyQ','S+KeyW','S+KeyT','S+KeyV','S+F6']],
  ['etc','กิจกรรมและร้านหยก',null],
  ['set','เสียง คู่มือ และบัญชี',['S+PageUp','S+PageDown','S+Home','S+End','F3','F2','S+KeyL','KeyU','F1','S+Minus','F10','F8','S+F8','F9','S+F9']]];
@@ -246,10 +246,18 @@ const PHL={ArrowUp:'เดินหน้า',ArrowDown:'ถอยหลัง',
 const KHT='(?:Shift|Page|Up|Down|Home|End|Enter|Tab|F\\d{1,2}|[A-Z]|;|\\\\|ปุ่มเหนือ|ปุ่มอัญประกาศ|ปุ่มเท่ากับ|ขีดกลาง)',KHINT=new RegExp('\\s*\\('+KHT+'(?:[ +]'+KHT+')*\\)\\s*$');
 const mobSym=t=>String(t==null?'':t).replace(/^[✖↩◀▶⬆⬇⬅➡]️?\s*/,'');
 const mobLab=(t,c)=>{if(PHL[c])return PHL[c];const a=mobSym(t),b=a.replace(KHINT,'');return b||a};
-const mobItems=gid=>{const g=MOBG.find(x=>x[0]===gid);if(!g)return[];
+/* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 "การกระทำหนึ่งอย่างทำได้จากปุ่มเดียวก็จบ" กฎเหล็กข้อ 16): ในโลกมนุษย์หน้าจอโทรศัพท์ถามผังปุ่มจากระบบร่างคนธรรมดา (window.__MW.mobW ใน bodySystem.js)
+   คืน {G:หมวดของโลกนั้น lab:{รหัสปุ่ม:ป้าย} act:{รหัสปุ่ม:ฟังก์ชันแทนการกดปุ่ม}} คืน null = โลกผู้ฝึกตน ใช้ MOBG ของเดิมทุกอย่าง
+   เดิมในโลกปัจจุบันหน้าจอโทรศัพท์ยังแสดงปุ่มของโลกผู้ฝึกตน 30 ปุ่มที่กดแล้วเงียบ และปุ่มเดียวกันขึ้นหลายที่ */
+const mobW=()=>{try{const M=window.__MW,w=M&&typeof M.mobW==='function'?M.mobW():null;return w&&(w.G===null||(Array.isArray(w.G)&&w.G.length))&&w.lab&&w.act?w:null}catch(e){return null}};/* G เป็น null = ขับรถอยู่ในโลกผู้ฝึกตน เปลี่ยนเฉพาะป้ายของปุ่มเดิน หมวดใช้ของเดิม */
+const mobWSig=()=>{const w=mobW();return w?(w.G||[]).map(g=>g[0]+':'+(g[2]||[]).join(',')).join('|')+'|'+Object.keys(w.lab).map(k=>k+'='+w.lab[k]).join('|'):''};/* รอบ 266: ลายเซ็นของผังและป้าย เปลี่ยนเมื่อไหร่วาดใหม่ (แก้เฉพาะข้อความของปุ่มเดิม จุดอ่านไม่หลุด) */
+const mobGs=()=>{const w=mobW();return w&&w.G?w.G:MOBG};
+const mobPress=(c,f)=>()=>{const n=mobW(),a=n&&n.act[c];if(typeof a==='function')a();else f(c)};/* กดตอนไหนใช้ของตอนนั้น (ป้ายกับสิ่งที่ทำตรงกันเสมอ) */
+const mobItems=gid=>{const w=mobW();if(!w||!w.G)return mobItems0(gid);const q=w.G.find(x=>x[0]===gid);if(!q||!Array.isArray(q[2]))return[];const o=[];q[2].forEach(c=>{const m=MAIN.find(z=>z[1]===c);if(m)o.push([w.lab[c]||mobLab(m[0],c),c])});return o};
+const mobItems0=gid=>{const g=MOBG.find(x=>x[0]===gid);if(!g)return[];
  const sk=gid==='sk'?S.slots.map((id,i)=>id&&SK[id]?['ทักษะ '+((i+1)%10)+': '+SK[id].n+(effRng(SK[id])?' ไกล '+effRng(SK[id])+' ก้าว':''),'Digit'+((i+1)%10)]:null).filter(Boolean):[];
  if(g[2]){const o=[];g[2].forEach(c=>{const m=MAIN.find(q=>q[1]===c);if(m)o.push([mobLab(m[0],c),c])});return sk.concat(o)}
- const all=[].concat(...MOBG.filter(x=>x[2]).map(x=>x[2]),MOBMOVE);return sk.concat(MAIN.filter(m=>!all.includes(m[1])).map(m=>[mobLab(m[0],m[1]),m[1]]))};
+ const all=[].concat(...MOBG.filter(x=>x[2]).map(x=>x[2]),MOBMOVE,MOBHOME);return sk.concat(MAIN.filter(m=>!all.includes(m[1])).map(m=>[mobLab(m[0],m[1]),m[1]]))};
 /* กดปุ่มจากเมนูโทรศัพท์: ทักษะที่ยังติดเวลาพัก บอกเวลาที่ต้องรอ (บนคีย์บอร์ดกดรัวได้จึงเงียบไว้ แต่บนโทรศัพท์กดแล้วต้องมีคำตอบ) */
 const mobDo=c=>{const m=/^Digit(\d)$/.exec(c);if(m){const i=m[1]==='0'?9:+m[1]-1,id=S.slots[i],t=id&&cd[id]?cd[id]-Date.now():0;if(id&&SK[id]&&t>0)return say(SK[id].n+' ยังใช้ไม่ได้ รออีก '+Math.ceil(t/1000)+' วินาที')}
  handle({code:c.replace('S+',''),shiftKey:c.startsWith('S+')})};
@@ -301,7 +309,9 @@ function mobCtxList(){const now=Date.now(),L=[],z=zoneAt(S.x,S.y),zid=z&&z.id,H=
  let L9=L;try{const X=window.__MW&&window.__MW.hwCtx?window.__MW.hwCtx(L):null;if(Array.isArray(X))L9=X}catch(e){}
  const seen={};return L9.filter(l=>{if(seen[l[2]])return false;seen[l[2]]=1;return true}).slice(0,14)}
 /* อัปเดตกล่องปุ่มตามสถานการณ์ทีละปุ่ม ไม่ล้างทั้งกล่อง */
-function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog)L=mobCtxList()}catch(e){L=[]}cx._L=L;
+/* รอบ 266: ป้ายปุ่มตามสถานการณ์ไม่มีชื่อปุ่มคีย์บอร์ดในวงเล็บ เช่น (ปุ่ม 3) (Enter) ปุ่มพวกนี้มีเฉพาะบนโทรศัพท์ (กฎป้ายปุ่มรอบ 203) */
+const mobHint=t=>String(t==null?'':t).replace(/\s*\((?:กด )?(?:Enter|Esc|Esc หรือ Enter|Backspace|ปุ่ม \d|เลข \d ถึง \d)\)/g,'');
+function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog)L=mobCtxList().map(l=>Array.isArray(l)?[mobHint(l[0]),l[1],l[2],l[3]]:l)}catch(e){L=[]}cx._L=L;
  const sig=L.map(l=>l[2]+'\u0001'+l[0]).join('\u0002');if(sig===mobCtxSig&&!force)return;
  const oldK=new Set(mobCtxSig.split('\u0002').map(s=>s.split('\u0001')[0]));const grew=L.some(l=>l[3]&&!oldK.has(l[2]));mobCtxSig=sig;
  let h=cx.querySelector('[data-h]');if(!h){h=document.createElement('div');h.dataset.h='1';h.tabIndex=-1;h.style.fontWeight='bold';cx.prepend(h)}h.textContent='ปุ่มตามสถานการณ์ '+L.length+' ปุ่ม';
@@ -335,24 +345,23 @@ function mobHoldOn(e,i,mm){e.addEventListener('pointerdown',ev=>{if(ev&&ev.butto
  ['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,mobHoldEnd))}
 function renderMob(){if(!isMob)return;const pMn=mobMn;mobMode=mode;mobMn=mn;const m=$('mob');$('pad').hidden=true;m.hidden=false;const H=c=>handle({code:c.replace('S+',''),shiftKey:c.startsWith('S+')});let L=[],kind=mode;if(mode!=='menu')mobSel=null;if(mode!=='play')mobLog=false;
  let cx=$('mobctx'),mm=$('mobmain');if(!cx||!mm){m.innerHTML='';cx=document.createElement('div');cx.id='mobctx';cx.setAttribute('role','group');cx.setAttribute('aria-label','ปุ่มตามสถานการณ์');cx.hidden=true;mm=document.createElement('div');mm.id='mobmain';m.appendChild(cx);m.appendChild(mm);mobSig='';mobCtxSig='~';mobKind=''}
- mobTop();
+ mobTop();mobCtxUpd();/* รอบ 266: คิดปุ่มตามสถานการณ์ก่อนวาดหน้าหลัก ป้ายปุ่มโต้ตอบจึงตรงกับของตรงหน้า */
  if(mode==='menu'){kind=(mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]?'menu:sel':'menu';L.push([mn.t,null,'hdr']);L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}]);if(mn.back)L.push([mobSym(mn.backT||'กลับเข้ากระเป๋า'),()=>mn.back()]);if(Array.isArray(mn.mobX))mn.mobX.forEach(b=>{if(Array.isArray(b)&&typeof b[0]==='string'&&typeof b[1]==='function')L.push([b[0],b[1]])});/* รอบ 250: ปุ่มเพิ่มของเมนูนั้น เช่น หมวดถัดไปในกระเป๋า */
   if((mn.del||mn.lr)&&mobSel!=null&&mn.items[mobSel]){const xs=mn.items[mobSel],lrX=typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(xs));L.push(['เลือก: '+xs.t,null,'sel']);L.push([lrX?'กด Enter ที่บรรทัดนี้ (ฝัง ถอด หรือฟังวิธีใช้)':'ใช้หรือกิน (ของหลายชิ้นเลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Enter')}]);if(lrX){L.push(['ดูค่าวิญญาณและช่วงต่ำสุดสูงสุด (ลูกศรขวา)',()=>{mn.i=mobSel;H('ArrowRight')}]);L.push(['ล้างวิญญาณ ใช้หินล้างวิญญาณ 1 ก้อน (ลูกศรซ้าย)',()=>{mn.i=mobSel;mobSel=null;H('ArrowLeft')}])}if(mn.del)L.push([lrX?'สลายวิญญาณ ได้เศษหินคืน (Delete)':'ทิ้ง (เลือกจำนวนได้)',()=>{mn.i=mobSel;mobSel=null;H('Delete')}]);L.push(['กลับไปรายการ',()=>{mobSel=null}])}
-  else{mn.items.forEach((x,i)=>L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x)))){mobSel=i;mobSelI=i}else if(mn.ent)H('Enter');else say(x.t)}]));if(mn.items.length>8)L.push(['ปิดเมนูนี้',()=>{mode='play';say('ปิดเมนู')}])}}
+  else{const dup9=mn.items.length>1;mn.items.forEach((x,i)=>{if(dup9&&x&&x.a==='x'&&/ปิดเมนู|^เก็บโทรศัพท์$|^ปิดตู้เย็น$|^ปิด$/.test(x.t))return;/* รอบ 266: ปุ่ม ปิดเมนูนี้ อยู่บนสุดแล้ว รายการที่แค่ปิดเมนูไม่ขึ้นซ้ำบนโทรศัพท์ */if(x&&x.cx&&window.__MW&&window.__MW.cxOn&&window.__MW.cxOn(x.cx))return;/* มีปุ่มตามสถานการณ์ตัวเดียวกันบนหน้าหลักแล้ว */L.push([x.t,()=>{mn.i=i;if(mn.del||(typeof mn.lr==='function'&&(!mn.lrOk||mn.lrOk(x)))){mobSel=i;mobSelI=i}else if(mn.ent)H('Enter');else say(x.t)}])})}}
  else if(mode==='slot'){L.push(['เลือกปุ่มหมายเลขที่จะติดตั้ง '+SK[mn.pick].n,null,'hdr']);for(let d=1;d<=10;d++)L.push([String(d%10),()=>H('Digit'+(d%10))]);L.push(['ยกเลิก',()=>H('Escape')])}
  else if(mode==='confirm'){L.push([(confT?confT+' ':'')+'เลือก ยืนยัน หรือ ยกเลิก',null,'hdr']);L.push(['ยืนยัน',()=>H('Enter')]);L.push(['ยกเลิก',()=>H('Escape')])}
  else if(mode==='input'){L.push([askO&&askO.ok?askO.ok:'ส่งข้อความ',()=>{const v=askO&&askO.raw?$('in').value:$('in').value.trim(),cb=cbk;endAsk();cb(v)}]);L.push(['ยกเลิก',()=>{endAsk();mode='play';say('ยกเลิก ปิดเมนูแล้ว')}])}
  else if(mobLog){kind='log';const LA=$('logall'),n=LA?LA.children.length:0;L.push(['ข้อความย้อนหลัง '+n+' ข้อความ ข้อความใหม่สุดอยู่ก่อนหัวข้อนี้ ปัดย้อนกลับเพื่ออ่านจากใหม่ไปเก่า ปุ่มปิดอยู่ถัดไป',null,'hdr']);L.push(['ปิดข้อความย้อนหลัง กลับไปเล่น',()=>mobLogSet(false),'lgx'])}
- else{const g=mobGrp?MOBG.find(x=>x[0]===mobGrp):null,its=g?mobItems(g[0]):[];
-  if(g&&its.length){kind='grp:'+g[0];const back=()=>{mobFocus='g:'+g[0];mobGrp=null};L.push(['หมวด '+g[1]+' '+its.length+' ปุ่ม',null,'hdr']);L.push(['กลับหน้าหลัก',back]);its.forEach(([t,c])=>L.push([t,()=>mobDo(c),'c:'+c]));
-   if(g[0]==='msg')L.push([mobAlways?'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้แสดงตลอด แตะเพื่อซ่อน':'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้ซ่อนอยู่ แตะเพื่อแสดงตลอดแบบเดิม',()=>mobAlwaysSet(!mobAlways),'alw']);
-   L.push(['กลับหน้าหลัก',back])}
+ else{const w9=mobW(),G9=mobGs(),g=mobGrp?G9.find(x=>x[0]===mobGrp):null,its=g?mobItems(g[0]):[];
+  if(g&&its.length){kind='grp:'+g[0];const back=()=>{mobFocus='g:'+g[0];mobGrp=null};L.push(['หมวด '+g[1]+' '+its.length+' ปุ่ม',null,'hdr']);L.push(['กลับหน้าหลัก',back]);its.forEach(([t,c])=>L.push([t,mobPress(c,mobDo),'c:'+c]));
+   if(g[0]==='msg')L.push([mobAlways?'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้แสดงตลอด แตะเพื่อซ่อน':'กล่องข้อความย้อนหลังบนหน้าจอ ตอนนี้ซ่อนอยู่ แตะเพื่อแสดงตลอดแบบเดิม',()=>mobAlwaysSet(!mobAlways),'alw']);}
   else{kind='home';if(g)mobGrp=null;
-   MOBMOVE.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([mobLab(x[0],c),()=>H(c),'mv:'+c,'mv mv'+c])});
-   MOBQUICK.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([mobLab(x[0],c),()=>mobDo(c),'q:'+c,'qk'])});
-   MOBG.forEach(x=>{if(mobItems(x[0]).length)L.push(['หมวด '+x[1],()=>{mobGrp=x[0];mobFocus='hdr'},'g:'+x[0],'gp'])});
+   MOBMOVE.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([w9&&w9.lab[c]||mobLab(x[0],c),mobPress(c,H),'mv:'+c,'mv mv'+c])});
+   MOBQUICK.forEach(c=>{const x=MAIN.find(q=>q[1]===c);if(x)L.push([w9&&w9.lab[c]||mobLab(x[0],c),mobPress(c,mobDo),'q:'+c,'qk'])});
+   G9.forEach(x=>{if(mobItems(x[0]).length)L.push(['หมวด '+x[1],()=>{mobGrp=x[0];mobFocus='hdr'},'g:'+x[0],'gp'])});
    L.push(['ข้อความย้อนหลัง',()=>mobLogSet(true),'lg','gp'])}}
- mobCtxUpd();
+ mobWS=mobWSig();
  mm._L=L;const sig=kind+'|'+mobSel+'|'+mobGrp+'|'+L.map(l=>l[0]).join('|');if(sig===mobSig){mobFoc(mm);return}mobSig=sig;
  const K=mm.children,chg=kind!==mobKind||(mode==='menu'&&mn!==pMn);let same=!chg&&K.length===L.length;
  if(same)for(let i=0;i<L.length;i++){const e=K[i],l=L[i];if((e.tagName==='BUTTON')!==!!l[1]||(e.dataset.f||'')!==(l[2]||'')||e.className!==(l[3]||'')){same=false;break}}
@@ -372,13 +381,13 @@ function renderMob(){if(!isMob)return;const pMn=mobMn;mobMode=mode;mobMn=mn;cons
  mobKind=kind;mobFoc(mm)}
 if(isMob){$('app').removeAttribute('role');$('log').style.height='22vh';const st=document.createElement('style');st.textContent='#mobctx,#mobmain{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}#mobctx[hidden],#moblast[hidden],#logall[hidden]{display:none}#mob button{min-height:52px;font-size:16px;line-height:1.35}#mob #moblast{flex:1 1 100%;text-align:left;padding:10px;border-style:dashed}#mobmain .mv{flex:1 1 30%;text-align:center;min-height:64px;font-weight:bold;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#mobmain .mvKeyQ{order:1}#mobmain .mvArrowUp{order:2}#mobmain .mvKeyE{order:3}#mobmain .mvArrowLeft{order:4}#mobmain .mvArrowDown{order:5}#mobmain .mvArrowRight{order:6}#mobmain .qk{order:10;flex:1 1 45%}#mobmain .gp{order:20;flex:1 1 45%}';document.head.appendChild(st);
  ['pointerup','pointercancel','touchend','touchcancel','blur'].forEach(n=>window.addEventListener(n,mobHoldEnd,true));document.addEventListener('visibilitychange',mobHoldEnd);
- setInterval(()=>{try{if(mode!==mobMode||(mode==='menu'&&mn!==mobMn))renderMob();else{mobCtxUpd();mobTop()}}catch(e){}},700)}/* ทุก 0.7 วินาที: เมนูเปิดหรือปิดจากเหตุการณ์ที่ไม่ได้กดจากโทรศัพท์ วาดเมนูใหม่ ถ้าไม่เปลี่ยน อัปเดตเฉพาะปุ่มตามสถานการณ์ และบรรทัดข้อความล่าสุด */
+ setInterval(()=>{try{if(mode!==mobMode||(mode==='menu'&&mn!==mobMn))renderMob();else{mobCtxUpd();mobTop();if(mode==='play'&&!mobLog&&mobWSig()!==mobWS)renderMob()}}catch(e){}},700)}/* ทุก 0.7 วินาที: เมนูเปิดหรือปิดจากเหตุการณ์ที่ไม่ได้กดจากโทรศัพท์ วาดเมนูใหม่ ถ้าไม่เปลี่ยน อัปเดตเฉพาะปุ่มตามสถานการณ์ และบรรทัดข้อความล่าสุด */
 /* ตัวตรวจเบื้องหลัง CHK ของเมนูโทรศัพท์และการติดตามอสูร */
 CHK.push(()=>{const o=[];
  if(mode==='menu'&&mn&&/^แผนที่และจุดเชื่อมโยง/.test(mn.t)&&mn.items.some(x=>x.w&&x.w.lm&&!(window.__MPLM&&window.__MPLM(x.w))))o.push('แผนที่: เมนู M ที่เปิดอยู่มีจุดสังเกตที่ไม่ใช่สถานที่');/* เมนู M (จับกรณีระบบอื่นเขียนทับ A.map แล้วเอาจุดสังเกตกลับมา) */
  MAIN.forEach(q=>{if(!Array.isArray(q)||typeof q[0]!=='string'||typeof q[1]!=='string')o.push('เมนูโทรศัพท์: รายการใน MAIN ผิดรูปแบบ')});
  {const seen={};MAIN.forEach(q=>{if(q&&seen[q[1]])o.push('เมนูโทรศัพท์: ปุ่ม '+q[1]+' ซ้ำกัน 2 ปุ่ม');if(q)seen[q[1]]=1})}
- if(mobGrp&&!MOBG.some(x=>x[0]===mobGrp))o.push('เมนูโทรศัพท์: หมวดที่เปิดอยู่ไม่มีจริง');
+ if(mobGrp&&!mobGs().some(x=>x[0]===mobGrp))o.push('เมนูโทรศัพท์: หมวดที่เปิดอยู่ไม่มีจริง');
  if(isMob&&(!$('mobctx')||!$('mobmain')))o.push('เมนูโทรศัพท์: กล่องปุ่มหายไป');
  if(isMob&&mode!=='play'&&mode===mobMode&&$('mobctx')&&!$('mobctx').hidden)o.push('เมนูโทรศัพท์: ปุ่มตามสถานการณ์ค้างอยู่ตอนเปิดเมนู');/* mode===mobMode = วาดเมนูของโหมดนี้แล้ว (ระหว่างรอวาดใหม่ 0.7 วินาทีไม่นับ) */
  if(walk&&goal&&goal.mon&&(goal.mon.dead||!MS.includes(goal.mon)))o.push('ติดตามอสูร: ยังเดินตามอสูรที่ตายหรือหายไปแล้ว');
@@ -1414,7 +1423,7 @@ try{(()=>{
    {const seen={};MOBG.forEach(g=>{if(g&&Array.isArray(g[2]))g[2].forEach(c=>{if(typeof c!=='string')o.push('รอบ 203: รหัสปุ่มในหมวด '+g[0]+' ผิดรูปแบบ');else if(seen[c])o.push('รอบ 203: ปุ่ม '+c+' อยู่สองหมวด '+seen[c]+' กับ '+g[0]);else seen[c]=g[0]})})}
    if(MOBMOVE.length!==6||new Set(MOBMOVE).size!==6)o.push('รอบ 203: ปุ่มเดินของเมนูโทรศัพท์ไม่ครบ 6 ปุ่ม');
    MOBMOVE.concat(MOBQUICK).forEach(c=>{if(!MAIN.some(q=>q&&q[1]===c))o.push('รอบ 203: ปุ่มหน้าหลัก '+c+' ไม่มีคำสั่งใน MAIN')});
-   {const reach=new Set(MOBMOVE);MOBG.forEach(g=>{try{mobItems(g[0]).forEach(x=>{reach.add(x[1]);if(!Array.isArray(x)||typeof x[0]!=='string'||!x[0].trim()||/undefined|NaN|\[object/.test(x[0]))o.push('รอบ 203: ป้ายปุ่ม '+(x&&x[1])+' ในหมวด '+g[0]+' เสีย')})}catch(e){o.push('รอบ 203: รายการของหมวด '+(g&&g[0])+' พัง '+e.message)}});
+   {MOBG.forEach(g=>{if(g&&Array.isArray(g[2]))g[2].forEach(c=>{if(MOBMOVE.concat(MOBHOME).includes(c))o.push('รอบ 266: ปุ่มหน้าหลัก '+c+' ขึ้นซ้ำในหมวด '+g[0])})});const reach=new Set(MOBMOVE.concat(MOBHOME));MOBG.forEach(g=>{try{mobItems0(g[0]).forEach(x=>{reach.add(x[1]);if(!Array.isArray(x)||typeof x[0]!=='string'||!x[0].trim()||/undefined|NaN|\[object/.test(x[0]))o.push('รอบ 203: ป้ายปุ่ม '+(x&&x[1])+' ในหมวด '+g[0]+' เสีย')})}catch(e){o.push('รอบ 203: รายการของหมวด '+(g&&g[0])+' พัง '+e.message)}});
     MAIN.forEach(q=>{if(q&&!reach.has(q[1]))o.push('รอบ 203: คำสั่ง '+q[1]+' ไม่มีปุ่มในเมนูโทรศัพท์')})}
    MAIN.forEach(q=>{if(!q)return;const t=mobLab(q[0],q[1]);if(typeof t!=='string'||!t.trim())o.push('รอบ 203: ป้ายปุ่ม '+q[1]+' บนโทรศัพท์ว่าง');else if(/\((?:Shift|F\d|Page|Enter|Tab)[^)]*\)\s*$/.test(t)||/^[✖↩◀⬆⬇⬅➡]/.test(t))o.push('รอบ 203: ป้ายปุ่ม '+q[1]+' บนโทรศัพท์ยังมีชื่อปุ่มคีย์บอร์ดหรือสัญลักษณ์')});
    if(stat)SAMP.forEach(a=>{if(mobLab(a[0],a[1])!==a[2])o.push('รอบ 203: ตัวตัดชื่อปุ่มคีย์บอร์ดให้ผลผิดกับ '+a[0])});
@@ -1490,7 +1499,7 @@ try{(()=>{
   'ปุ่มเดิน ตัวอ่านหน้าจอปัดเจอตามลำดับ เดินหน้า หันซ้าย หันขวา ถอยหลัง ก้าวซ้าย ก้าวขวา บนจอเรียงเป็นแผงทิศ แถวบน หันซ้าย เดินหน้า หันขวา แถวล่าง ก้าวซ้าย ถอยหลัง ก้าวขวา',
   'กดค้างที่ปุ่มเดินเกินครึ่งวินาที ตัวละครเดินต่อเนื่องจนปล่อยนิ้ว หยุดเองเมื่อเปิดเมนู',
   'ปุ่มด่วน โต้ตอบ ใช้เก็บของ เข้าออกประตู คุยกับคนและร้านค้า เช็ครอบตัว บอกสิ่งที่อยู่รอบตัว แผนที่และจุดหมาย เลือกที่หมายแล้วเดินอัตโนมัติได้ กระเป๋า เปิดดูของ',
-  'แตะหมวดแล้วจุดอ่านไปที่หัวข้อของหมวด ปัดไปข้างหน้าเจอปุ่ม กลับหน้าหลัก แล้วเป็นปุ่มของหมวด ปุ่มที่ใช้บ่อยอยู่ก่อน ท้ายรายการมีปุ่ม กลับหน้าหลัก อีกปุ่ม',
+  'แตะหมวดแล้วจุดอ่านไปที่หัวข้อของหมวด ปัดไปข้างหน้าเจอปุ่ม กลับหน้าหลัก แล้วเป็นปุ่มของหมวด ปุ่มที่ใช้บ่อยอยู่ก่อน ปุ่มที่อยู่หน้าหลักแล้วไม่ขึ้นซ้ำในหมวด',
   'หมวด ต่อสู้และทักษะ มีทักษะที่ติดตั้ง ออโต้ ติดตามอสูร เช็กเลือดเป้า เลือกเป้า เช็กเลือดและปราณ เช็คอสูร สู้ผู้เล่น และการอ่านความเสียหาย',
   'เปิดเมนูใดก็ตาม จุดอ่านไปที่ชื่อเมนู ปัดไปข้างหน้าเจอ ปิดเมนูนี้ แล้วเป็นรายการ ปิดเมนูแล้วจุดอ่านกลับมาที่ปุ่มที่กดเปิด',
   'ปุ่ม ข้อความย้อนหลัง เปิดกล่องข้อความทั้งหมด จุดอ่านอยู่ที่หัวข้อ ปัดย้อนกลับอ่านจากข้อความใหม่ไปเก่า ปัดไปข้างหน้าเจอปุ่ม ปิดข้อความย้อนหลัง กลับไปเล่น ระหว่างเปิดอยู่เกมยังเดินต่อ',
