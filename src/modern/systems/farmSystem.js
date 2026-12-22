@@ -85,7 +85,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;FPT.forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
  const at=(w,r)=>{try{if(!w||!MW.inMw||zid()!==w.z)return false;return Math.hypot(S.x-w.x,S.y-w.y)<=(r||2.6)}catch(e){return false}};
  const walkAny=w=>{try{if(w.z===W1.ZID){const l=w.x-W1.X0,t=w.y-W1.Y0;return l>=0&&t>=0&&l<W1.N&&t<W1.N&&!!W1.WK[W1.G[t*W1.N+l]]}return DS.walkAt(w.x,w.y)}catch(e){return false}};
- const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};
+ const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};/* รอบ 266 (ด่าน t_farm257 ค12 และ t_farm259 ข8 จับได้): รายการอ่านของสวนผัก (fgread) ต้องปิดเองเมื่อเดินห่างเหมือนเมนูเดิม */MWS.fgread=()=>{let p=null;for(const k of ['fgpl','fgag','fgby']){const q=MWS[k]();if(q){if(at(q,5))return q;p=p||q}}return p};
  const menuNear=()=>{try{const f=MWS[mn.mw];return !f||at(f(),5)}catch(e){return true}};
  const sndNeed=()=>{try{const d=gHere();if(!d)return [];const g=d.F.G,X=S.x-d.X0,Y=S.y-d.Y0,o=[];
    if(X>=g[0]-25&&X<=g[2]+25&&Y>=g[1]-25&&Y<=g[3]+25)o.push('mwwater','mwtapf','mwsack','mwbag','mwmkcut','mwleaf');

@@ -64,7 +64,7 @@ const LF = 'window.__MW.sys.life', AU = 'window.__MW.sys.audio', W1 = 'window.__
   T('ข8 นั่งบนถนนได้ ไม่มีเสียงพูด', !!s2.sit && !y.some(t => /นั่ง|ลุก|ยืน|พื้น|ขยับ/.test(t)), y);
   await key(A, 'KeyZ', 500); await tpA(P.g); await A.ev(`(${LF}.L.ex={id:'t',x:S.x,y:S.y,t0:Date.now(),end:Date.now()+60000,gap:9e9,next:9e15,i:0},1)`);
   y = await hearA(() => key(A, 'KeyZ', 500), 300); s2 = await A.ev(`({sit:${LF}.L.sit})`); await A.ev(`(${LF}.L.ex=null,1)`);
-  T('ข9 กำลังออกกำลังกายอยู่ กด Z นั่งพื้นไม่ได้ เกมบอกเหตุผล', !s2.sit && y.some(t => /^กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน/.test(t)), y);
+  T('ข9 กำลังออกกำลังกายอยู่ กด Z นั่งพื้นไม่ได้ เกมบอกเหตุผล', !s2.sit && y.some(t => /^กำลังออกกำลังกายอยู่/.test(t)), y);
   // เสียงผู้เล่นอื่นไม่อับ: B หันหลังให้ A ตัวคำนวณตำแหน่งเสียงของผู้เล่นอื่นไม่ตัดเสียงแหลม ส่วนเสียงอสูรข้างหลังยังตัดเหมือนเดิม
   const sp = await B.ev(`(()=>{const f0=S.f;S.f=DX.findIndex((v,i)=>v===1&&DY[i]===0);const ax=S.x-3,ay=S.y,p=window.__AUDIO.spOf(ax,ay,30,1),q=window.__AUDIO.spOf(ax,ay,30),fr=window.__AUDIO.spOf(S.x+3,S.y,30,1);S.f=f0;return {p,q,fr}})()`);
   T('ข13 เสียงผู้เล่นอื่นที่อยู่ข้างหลังไม่ถูกตัดเสียงแหลมและดังเท่าอยู่ข้างหน้า (ไม่อับ) เสียงอื่นข้างหลังยังตัดตามเดิม', !!sp.p && sp.p.back === true && sp.p.lp === 0 && Math.abs(sp.p.g - sp.fr.g) < 1e-9 && sp.q.lp === 5200, sp);

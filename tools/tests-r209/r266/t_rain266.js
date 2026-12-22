@@ -30,14 +30,14 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   const road = "((x,y)=>/^m5road_vil$/.test(window.__MW.surf(x,y)))", grass = "((x,y)=>window.__MW.surf(x,y)==='m5grass')";
   // ตัววัดเสียง: แยกสัญญาณของลูปฝน 4 ชั้นเข้าตัววิเคราะห์ (ก่อนเข้าตัวปรับความดังรวม) ไม่เปลี่ยนเสียงที่ออกลำโพง
   const tap = P => P.ev("(()=>{const c=HOOK.eng2.c(),b=HOOK.eng2.bus(c,'amb');if(!window.__TRN){const an=window.__TRN=c.createAnalyser();an.fftSize=16384;b.connect(an);window.__TRZ=new Float32Array(16384)}return c.state})()");
-  const rms = async (P, n) => { const v = []; for (let i = 0; i < (n || 8); i++) { v.push(await P.ev('(()=>{const z=window.__TRZ;window.__TRN.getFloatTimeDomainData(z);let s=0;for(let i=0;i<z.length;i++)s+=z[i]*z[i];return 10*Math.log10(s/z.length+1e-12)})()')); await sleep(260) } v.sort((a, b) => a - b); return +v[v.length >> 1].toFixed(1) };
+  const rms = async (P, n, min) => { const v = []; for (let i = 0; i < (n || 8); i++) { v.push(await P.ev('(()=>{const z=window.__TRZ;window.__TRN.getFloatTimeDomainData(z);let s=0;for(let i=0;i<z.length;i++)s+=z[i]*z[i];return 10*Math.log10(s/z.length+1e-12)})()')); await sleep(260) } v.sort((a, b) => a - b); return +v[min ? 0 : v.length >> 1].toFixed(1) };/* min = ช่วงที่เงียบที่สุด ใช้วัดเสียงพื้นก่อนฝน เพราะเสียงรถผ่านทำให้ค่ากลางแกว่งได้ถึง 14 เดซิเบล (วัดจริง -31 ถึง -44.8) */
   for (const P of X) await tap(P);
   // ---------- ข ก่อนฝน ฟ้าครึ้ม เริ่มตก ----------
   await toM(w.a - 60); const pa = await spot(A, 296, 210, road), pb = await spot(B, pa[0], pa[1] + 3, null); await sleep(2500);
   let c = await cur(A); const foot = async (P, n) => { const o = []; for (let i = 0; i < n; i++) { await P.page.keyboard.press(Math.floor(i / 6) % 2 ? 'ArrowRight' : 'ArrowLeft'); await sleep(230); o.push(await P.ev(`(()=>{const F=window.__AUDIO.FOOT,k=window.__MW.surf(S.x,S.y);return {k,s:F.surf,n:F.lastN,e:${WX}.wetAt(k,S.x,S.y),x:S.x,y:S.y,p:F.played}})()`)) } return o };
   await face(A, 0, -1); let f = await foot(A, 12); const dry = f.map(q => q.n);
   T('ข1 ก่อนฝนตก พื้นแห้ง เดินบนถนนในหมู่บ้านได้เสียงคอนกรีตชุดเดิมทุกก้าว', c.I === 0 && c.W === 0 && f.every(q => q.s === 'm5road_vil' && /^r_m5con4_\d$/.test(q.n)), { c, f: f.slice(0, 4), pa });
-  const q0 = await rms(A);
+  const q0 = await rms(A, 12, 1);
   let y = await hearA(async () => { await toM(w.a - 20); await sleep(1500) }, 400);
   T('ข2 ก่อนฝนตกราว 1 นาทีจริง เกมบอกว่า ฟ้าครึ้ม คำเดียวสั้นๆ ครั้งเดียว', y.filter(t => t === 'ฟ้าครึ้ม').length === 1, y);
   const yb0 = hear(B, () => sleep(11000)); y = await hearA(async () => { await toM(w.a - 1); await sleep(10000) }, 400); const yb = await yb0; c = await cur(A);

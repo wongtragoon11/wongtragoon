@@ -54,7 +54,7 @@ const DS = 'window.__MW.sys.dist', X4 = 18000, XH = 20200, Y0 = 40000;
   await tpH(7, 25); await sleep(500); await playMode(A); await hearA(() => key(A, 'Enter', 600)); on1 = (await at()).fk.on; await key(A, 'g', 600); y = await hearA(() => pick(A, /^เลิกกะ จอดรถยก$/), 600); p = await at();
   T('ข11 เริ่มกะแล้วกด G เลือกเลิกกะ จอดรถยก กะจบ', on1 === 1 && p.fk.on === 0 && y.some(t => t.startsWith('เลิกกะแล้ว')), { on1, p, y });
   // ---------- ค ออกจากโกดัง ----------
-  await playMode(A); w = await walkM(A, /^ประตูโกดังสินค้าถนนโรจนะ ทางออก/, 30000); await clr(); y = await hearA(() => menuAt(A), 900); await grab(); p = await at();
+  await playMode(A); w = await walkM(A, /^ประตูโกดังสินค้าถนนโรจนะ/, 30000); await clr(); y = await hearA(() => menuAt(A), 900); await grab(); p = await at();
   T('ค1 กด M เลือกประตูทางออก เดินไปกด Enter ออกมายืนทางเท้าถนนโรจนะ ได้ยินประตูเลื่อน', !w.err && p.z === 'mw4' && p.l === 400 && p.t === 471 && y.some(t => t === 'ออกจากโกดังแล้ว') && SND.includes('r_mwcwhd_1') && ACT.includes('mwwhd'), { w, p, y, SND, ACT });
   // ---------- ง ตัวตรวจ ข่าว และข้อความ ----------
   await sleep(2500); const r = await rules(A), c = await chk(A);

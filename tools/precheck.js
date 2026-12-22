@@ -88,6 +88,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
 }
+// รอบ 266 กฎเหล็กข้อ 20 (B266-11 เกิดซ้ำเป็น B266-15): ชุดทดสอบในด่านห้ามรอข้อความที่ไม่มีในเกมแล้ว
+{ const r = cp.spawnSync(process.execPath, ['tools/testwords.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
+  ok('ชุดทดสอบในด่านไม่รอข้อความที่หายไปจากเกม (กฎเหล็กข้อ 20 B266-15)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 6).join(' / ').slice(0, 600)) }
 // รอบ 266 (B266-10): ย่อข้อความแล้วคำขึ้นต้นที่ตารางเสียงประกอบและตัวจัดหมวดใช้ ต้องยังอยู่
 { const N = [['ui-manager.js', "' รายการ เรียงจากเก่าสุดถึงใหม่สุด'"], ['ui-manager.js', "menu('รายละเอียดอัพเดทที่ '"], ['world-system.js', "'ยันต์ทำงาน ย่นทางไป '"], ['world-system.js', "'สร้าง แก่นอสูรขั้นที่ '"], ['world-system.js', "'เจ้าพ่ายแพ้ให้ '"], ['audio-engine.js', "'ตวัดเบ็ดได้ปลา 1 ตัว '"], ['combat-system.js', "'ปราณฟื้นฟู ฟื้นเลือดต่อเนื่อง '"], ['item-economy-system.js', "รอดตาย เลือด '"]].filter(a => !rd('src/game/' + a[0]).includes(a[1]));
   ok('ข้อความที่ย่อแล้วยังขึ้นต้นด้วยคำที่ตารางเสียงประกอบและตัวจัดหมวดใช้ (B266-10)', N.length === 0, N.map(a => a.join(' ')).join(' / ')) }

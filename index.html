@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797933004161">
+<meta name="ipo-build" content="1797937332533">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -29438,7 +29438,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;FPT.forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
  const at=(w,r)=>{try{if(!w||!MW.inMw||zid()!==w.z)return false;return Math.hypot(S.x-w.x,S.y-w.y)<=(r||2.6)}catch(e){return false}};
  const walkAny=w=>{try{if(w.z===W1.ZID){const l=w.x-W1.X0,t=w.y-W1.Y0;return l>=0&&t>=0&&l<W1.N&&t<W1.N&&!!W1.WK[W1.G[t*W1.N+l]]}return DS.walkAt(w.x,w.y)}catch(e){return false}};
- const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};
+ const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};/* รอบ 266 (ด่าน t_farm257 ค12 และ t_farm259 ข8 จับได้): รายการอ่านของสวนผัก (fgread) ต้องปิดเองเมื่อเดินห่างเหมือนเมนูเดิม */MWS.fgread=()=>{let p=null;for(const k of ['fgpl','fgag','fgby']){const q=MWS[k]();if(q){if(at(q,5))return q;p=p||q}}return p};
  const menuNear=()=>{try{const f=MWS[mn.mw];return !f||at(f(),5)}catch(e){return true}};
  const sndNeed=()=>{try{const d=gHere();if(!d)return [];const g=d.F.G,X=S.x-d.X0,Y=S.y-d.Y0,o=[];
    if(X>=g[0]-25&&X<=g[2]+25&&Y>=g[1]-25&&Y<=g[3]+25)o.push('mwwater','mwtapf','mwsack','mwbag','mwmkcut','mwleaf');
@@ -29664,7 +29664,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const nowW=(r,m)=>{const d=Math.floor(m/1440);let o=null;for(let q=d-1;q<=d;q++)for(const w of showers(r,q))if(w.a<=m&&w.b>m&&(!o||w.b>o.b))o=w;return o};
  const SOON=24,soon=(r,m)=>!WX.tst&&!!nextW(r,m,SOON);/* 24 นาทีของเกม = 1 นาทีจริง */
  /* ฝนตกครั้งแรกในช่วงเวลาเซิร์ฟเวอร์ t0 ถึง t1 (สวนผักใช้: ฝนรดน้ำให้แปลง) คืนเวลาเซิร์ฟเวอร์ หรือ 0 ถ้าไม่ตก ฝนเบามากไม่นับ */
- const rainFrom=(r,t0,t1)=>{try{const T=TM();if(!T||!(t1>t0))return 0;const m0=mOf(T.gOf(t0)),m1=mOf(T.gOf(t1));for(let d=Math.floor(m0/1440)-1;d<=Math.floor(m1/1440);d++)for(const w of showers(r,d)){const a=Math.max(m0,w.a+w.ru),b=Math.min(m1,w.b-w.fa*.6);if(a<b)return Math.round(t0+(a-m0)*60000/rate())}return 0}catch(e){bad('หาฝนย้อนหลัง',e);return 0}};
+ const rainFrom=(r,t0,t1)=>{try{if(WX.tst)return 0;/* สั่งอากาศทดสอบอยู่ (ผู้ดูแล หรือชุดทดสอบเรื่องอื่นที่ต้องได้ฟ้าใส) ฝนตามตารางจริงไม่รดน้ำให้ ไม่อย่างนั้นผลผลิตในชุดทดสอบสวนผักเปลี่ยนตามฝน (ด่าน t_farm257 ค9 จับได้) */const T=TM();if(!T||!(t1>t0))return 0;const m0=mOf(T.gOf(t0)),m1=mOf(T.gOf(t1));for(let d=Math.floor(m0/1440)-1;d<=Math.floor(m1/1440);d++)for(const w of showers(r,d)){const a=Math.max(m0,w.a+w.ru),b=Math.min(m1,w.b-w.fa*.6);if(a<b)return Math.round(t0+(a-m0)*60000/rate())}return 0}catch(e){bad('หาฝนย้อนหลัง',e);return 0}};
  /* ---------- อุณหภูมิ: ต่ำสุดราว 6 นาฬิกา สูงสุดราว 14 นาฬิกา ฝนทำให้เย็นลง ---------- */
  const temp=(r,m,I,W)=>{const d=Math.floor(m/1440),mo=new Date(d*DAYMS).getUTCMonth(),h=(m%1440)/60,j=(hs(r*31+5,d,3)-.5)*2.4,f=h>=6&&h<=14?.5-.5*Math.cos(Math.PI*(h-6)/8):.5+.5*Math.cos(Math.PI*((h<6?h+24:h)-14)/16);return Math.round(TMIN[mo]+j+(TMAX[mo]-TMIN[mo])*f-3*I-2.5*W)};
  /* ---------- ข้อความ (สั้น ไม่มีชื่อสถานที่) ---------- */

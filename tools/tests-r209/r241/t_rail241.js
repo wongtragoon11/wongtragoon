@@ -32,7 +32,7 @@ const RL = 'window.__MW.sys.rail', DS = 'window.__MW.sys.dist';
   // ---------- ข ขาไป: สถานีรถไฟกลาง ซื้อตั๋ว ขึ้นรถธรรมดา นายตรวจ สถานีระหว่างทาง ถึงอยุธยา ----------
   let y = await enter(Z.S, 460, 308); let p = await at();
   T('ข1 ยืนที่ประตูทางเข้าสถานีรถไฟกลางบนทางเท้าฝั่งใต้ของถนนเลียบเมือง กด Enter เข้ามาในโถงสถานี เกมบอกว่าช่องขายตั๋วและชานชาลาอยู่ทางไหน', p.z === 'mws1' && p.l === 150 && p.t === 3 && y.some(t => /^เข้าสถานีรถไฟกลางแล้ว ช่องขายตั๋วอยู่ทางตะวันตก$/.test(t)), { p, y });
-  await playMode(A); const tabs = []; for (let i = 0; i < 14; i++) { const q = (await hearA(() => key(A, 'Tab', 140), 240)).filter(x => /^ที่ \d+ จาก/.test(x))[0]; if (!q || tabs.includes(q)) break; tabs.push(q) }
+  await playMode(A); const tabs = []; for (let i = 0; i < 14; i++) { const q = (await hearA(() => key(A, 'Tab', 140), 240)).filter(x => / \d+ จาก \d+( |$)/.test(x))[0]; if (!q || tabs.includes(q)) break; tabs.push(q) }
   T('ข2 กด Tab ในโถงเจอช่องขายตั๋ว ป้ายบอกเวลาขบวน และประตูออกไปถนนเลียบเมือง', ['ช่องขายตั๋ว สถานีรถไฟกลาง', 'ป้ายบอกเวลาขบวน สถานีรถไฟกลาง', 'ประตูออกไปถนนเลียบเมือง'].every(n => tabs.some(t => t.includes(n))), tabs);
   await tpa(Z.C, 125, 3); await sleep(300); await menuAt(A); y = await hearA(async () => { await pick(A, /^ซื้อตั๋วรถไฟรถธรรมดา/) }, 900); await unlock(); let s = await st();
   T('ข3 ช่องขายตั๋ว เลือกซื้อตั๋วรถธรรมดา จ่าย 15 บาท ได้ตั๋ว 1 ใบ เกมบอกให้ไปชานชาลาได้เลย', s.cash === 485 && s.t1 === 1 && s.lsp === 15 && y.some(t => /^ซื้อตั๋วรถไฟรถธรรมดา.*แล้ว จ่าย 15 บาท$/.test(t)), { s, y });
