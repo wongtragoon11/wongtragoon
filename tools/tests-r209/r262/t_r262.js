@@ -61,7 +61,8 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   let hA = await health(A), hB2 = await health(B); hc = await health(C);
   T('ข6 ตัวตรวจโลกปัจจุบัน (รวม rc_veh262) และ CHK ว่างทั้งสามเครื่อง', hA.ok && hB2.ok && hc.ok, { A: hA.r.bad.concat(hA.c), B: hB2.r.bad.concat(hB2.c), C: hc.r.bad.concat(hc.c) });
   // ---------- ค เสียงยาวตามตำแหน่งจริง (C ย้ายออกห่างรถ) ----------
-  await C.ev(`(walk=false,posAllow(),S.x+=90,posNote(),S.f=DX.findIndex((v,i)=>v===0&&DY[i]===-1),mode='play',mn=null,1)`); await sleep(1500);
+  /* รอบ 264 (B264-02): ย้ายไกลแล้วต้องลงช่องที่เดินได้ เดิม C ยืนค้างช่องที่เดินไม่ได้เกิน 3 วินาที ตัวตรวจ d_pos ฟ้องถูกต้อง ชุดทดสอบผิดเอง */ const okPos = "(()=>{const M=window.__MW,x0=S.x,y0=S.y,ok=()=>!M.run('all').some(r=>r.id==='w_pos'||r.id==='d_pos');if(ok())return 1;for(let r=1;r<40;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){posAllow();S.x=x0+dx;S.y=y0+dy;posNote();if(ok())return 1}posAllow();S.x=x0;S.y=y0;posNote();return 0})()";
+  await C.ev(`(walk=false,posAllow(),S.x+=90,posNote(),${okPos},S.f=DX.findIndex((v,i)=>v===0&&DY[i]===-1),mode='play',mn=null,1)`); await sleep(1500);
   const cd9 = await C.ev("(()=>{const U=window.__AUDIO;let b='',bd=0;Object.keys(U.PLA).filter(c=>/^mws\\d\\d[mfn]$/.test(c)).forEach(c=>{const F=[].concat(...U.PLA[c].map(a=>Array.isArray(a[0])?a[0]:[a[0]]));const d=Math.min(...F.map(n=>+U.KN.dur[n]||0));if(d>bd){bd=d;b=c}});return [b,bd]})()");
   await C.ev(`(()=>{const U=window.__AUDIO;U.knWant([].concat(...U.PLA[${J(cd9[0])}].map(a=>Array.isArray(a[0])?a[0]:[a[0]])),1);return 1})()`);
   await until(C, `[].concat(...window.__AUDIO.PLA[${J(cd9[0])}].map(a=>Array.isArray(a[0])?a[0]:[a[0]])).every(n=>!!window.__AUDIO.KN.buf[n])`, 8000);
@@ -73,7 +74,7 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   T('ค1 คนอื่นเริ่มเสียงยาวตอนอยู่ซ้ายมือ 20 ก้าว เสียงมาจากซ้าย เราวิ่งผ่านไปจนเขาอยู่ขวามือ เสียงย้ายมาทางขวาตามจริงระหว่างที่เสียงยังดัง (ไม่ค้างทางซ้าย)', has9 && !!p1 && !!p2 && p1.pan < -.3 && p2.pan > .3, { cd9, played, has9, p1, p2 });
   await C.ev('(window.__O262.x=S.x+3,window.__O262.y=S.y,1)'); await sleep(400); const p3 = await C.ev(`(()=>{const q=${q9},o=window.__O262;return q?{qx:q.x,ox:o.x,g:q.dg.gain.value}:null})()`);
   T('ค2 เขาเดินเข้ามาใกล้ระหว่างที่เสียงยังดัง เสียงตามตัวเขามา ดังขึ้นตามระยะ', !!p3 && p3.qx === p3.ox && p3.g > p2.g, { p2, p3 });
-  await C.ev('(posAllow(),S.x+=200,posNote(),1)'); await sleep(600); const p4 = await C.ev(`(()=>{const q=${q9};return q?{g:q.dg.gain.value}:'จบแล้ว'})()`);
+  await C.ev(`(posAllow(),S.x+=200,posNote(),${okPos},1)`); await sleep(600); const p4 = await C.ev(`(()=>{const q=${q9};return q?{g:q.dg.gain.value}:'จบแล้ว'})()`);
   T('ค3 เราวิ่งออกไปไกลพ้นระยะได้ยินระหว่างที่เสียงยังดัง เสียงค่อยๆ เงียบ ไม่ตามเรามา', p4 === 'จบแล้ว' || p4.g < .05, p4);
   await sleep(Math.max(1500, cd9[1] * 1000)); const p5 = await C.ev(`(()=>{const q=${q9};return {left:!!q,err:window.__SPT.err,add:window.__SPT.add,upd:window.__SPT.upd}})()`); hc = await health(C);
   T('ค4 เสียงจบแล้วหลุดจากรายการตามตำแหน่ง ตัวตามตำแหน่งไม่ผิดพลาด ตัวตรวจเสียงตามตำแหน่งว่าง', !p5.left && p5.err === 0 && p5.upd > 0 && !hc.c.some(t => /เสียงตามตำแหน่ง/.test(String(t))), { p5, c: hc.c });
