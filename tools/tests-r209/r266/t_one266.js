@@ -4,9 +4,11 @@
 process.env.IPO_PRIV = '1';
 const LIB = require('../r201/lib'), done = LIB.done;
 const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(n).split(' ')[0]); return LIB.T(n, c, i) };
-const { boot, key, hear, wait, pick, playMode, menuAt, tp, step, tx, spy, rules, chk, badSay, sleep, L } = require('../r218/lib218');
+const { boot, key, hear, wait, pick, playMode, menuAt, tp: tp0, step, tx, spy, rules, chk, badSay, sleep, L } = require('../r218/lib218');
 const UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW.sys.phone', BD = 'window.__MW.sys.body', BK = 'window.__MW.sys.bike', LF = 'window.__MW.sys.life';
+// ตัวกัน BADTP (B267-08): ชุดทดสอบวางผู้เล่นบนช่องที่เดินไม่ได้ เกมจะย้ายออกให้เองใน 3 วินาที แต่ถ้าตัวตรวจเบื้องหลังมาถึงก่อนตัวซ่อม จะมีข้อความในคอนโซลและข้อ ฌ4 ตกแบบสุ่ม ทุกครั้งที่วางจึงถามกฎ w_pos ของเกมทันที วางผิดที่ข้อ ฌ4 ตกทุกครั้งพร้อมบอกพิกัด
+const BADTP = [], tp = async (C, l, t) => { const r = await tp0(C, l, t); try { if (await C.ev("(()=>{const r=window.__MW&&window.__MW.G&&window.__MW.G.find(r=>r.id==='w_pos');return !!r&&!r.ok()})()")) BADTP.push([l, t]) } catch (e) { } return r };
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r266/t_one266.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['ผู้เล่นคอมพิวเตอร์', 'r266a@test.x']]); const A = X[0];
@@ -102,7 +104,7 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
   T('ช4 โทรศัพท์ ขี่มอเตอร์ไซค์ ปุ่มหันซ้ายหันขวาเป็นเกียร์ลงเกียร์ขึ้น แตะแล้วเปลี่ยนเกียร์จริง ไม่มีปุ่มเกียร์ เบรก เลี้ยว ซ้ำอีกชุด ลงรถด้วยปุ่มโต้ตอบ', /เร่ง|ออกรถ/.test(bk.up) && bk.q === 'เกียร์ลง' && /^เกียร์ขึ้น/.test(bk.e) && /^ดับเครื่องแล้วลงจากรถ/.test(bk.en) && !cB.some(t => /เกียร์|เบรก|เลี้ยว|เร่ง/.test(t)) && g1 === 1 && g0 === 0 && !bo, { bk, cB, g1, g0, bo });
 
   // ---------- ซ โทรศัพท์: ในคอนโด ----------
-  await tp(A, 299, 345); await tp(P, 489, 89); await sleep(1500);/* ย้ายผู้เล่นอีกคนออกจากหน้าประตู ไม่อย่างนั้น Enter มีสองอย่างให้เลือก (ประตู กับ ดูข้อมูลผู้เล่น) ตามปกติของเกม */ await home(); const h0 = [await tapF('q:Enter')]; await sleep(300); h0.push((await P.st()).t, await tap(/^กดกริ่ง/), await hx(P)); await wait(P, `${HM}.H.in===1&&!${HM}.H.busy`, 20000); h0.push(await hx(P)); await sleep(500); await home(); await sleep(900); const eH = await ent(), cH = await cx(); await tp(P, 489, 77); await home(); await sleep(900); const eF = await ent(), cX = await cx();
+  await tp(A, 519, 321); await tp(P, 489, 89); await sleep(1500);/* ย้ายผู้เล่นอีกคนออกจากหน้าประตู ไม่อย่างนั้น Enter มีสองอย่างให้เลือก (ประตู กับ ดูข้อมูลผู้เล่น) ตามปกติของเกม */ await home(); const h0 = [await tapF('q:Enter')]; await sleep(300); h0.push((await P.st()).t, await tap(/^กดกริ่ง/), await hx(P)); await wait(P, `${HM}.H.in===1&&!${HM}.H.busy`, 20000); h0.push(await hx(P)); await sleep(500); await home(); await sleep(900); const eH = await ent(), cH = await cx(); await tp(P, 489, 77); await home(); await sleep(900); const eF = await ent(), cX = await cx();
   T('ซ1 โทรศัพท์ ในคอนโด ปุ่มโต้ตอบบอกสิ่งที่ยืนติด ไม่มีปุ่มเมนูคอนโดซ้ำอีกปุ่ม', /^โต้ตอบ: ออกจากคอนโด/.test(eH) && /^โต้ตอบ: กดเรียกลิฟต์/.test(eF) && cH.length === 0 && cX.length === 0, { h0, eH, cH, eF, cX }); await P.ev(`(${HM}.reset(),1)`); await tp(P, 299, 299);/* ออกจากตัวอาคารด้วย ไม่อย่างนั้นตัวกัน hm_pos ฟ้องว่ายืนค้างในอาคาร */
 
   // ---------- ฌ โลกผู้ฝึกตนบนโทรศัพท์ และตัวตรวจ ----------
@@ -112,6 +114,6 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
   T('ฌ2 ตัวตรวจกฎเหล็กข้อ 16 จับได้จริง: ใส่เมนูกินกลับ หรือใส่ปุ่มกระเป๋าซ้ำในหมวด ฟ้องทันที คืนแล้วผ่าน', fl2.a === 0 && fl2.e >= 1 && fl2.f >= 1 && fl2.z === 0, fl2);
   const rA = await rules(A), rP = await rules(P), cA = await chk(A), cP = await chk(P);
   T('ฌ3 กฎทุกข้อของโลกปัจจุบันผ่าน ไม่มีข้อผิดพลาด ตัวตรวจเบื้องหลังว่าง ทั้งสองเครื่อง', !rA.bad.length && !rP.bad.length && !rA.err && !rP.err && !cA.length && !cP.length, { rA, rP, cA, cP });
-  T('ฌ4 ข้อความทุกข้อความที่ได้ยินระหว่างทดสอบไม่มีค่าเสีย และไม่มีข้อผิดพลาดในคอนโซล', badSay(ALL).length === 0 && A.errs().length === 0 && P.errs().length === 0, { bad: badSay(ALL).slice(0, 5), ea: A.errs().slice(0, 3), ep: P.errs().slice(0, 3) });
+  T('ฌ4 ข้อความทุกข้อความที่ได้ยินระหว่างทดสอบไม่มีค่าเสีย และไม่มีข้อผิดพลาดในคอนโซล', badSay(ALL).length === 0 && A.errs().length === 0 && P.errs().length === 0 && BADTP.length === 0, { tp: BADTP, bad: badSay(ALL).slice(0, 5), ea: A.errs().slice(0, 3), ep: P.errs().slice(0, 3) });
   const n = done('รอบ 266 หนึ่งการกระทำหนึ่งปุ่ม'); process.exit(n ? 1 : 0);
 })().catch(e => { console.error('ชุดทดสอบล้ม', e); process.exit(1) });

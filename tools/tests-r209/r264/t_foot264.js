@@ -12,12 +12,15 @@ const spot = (P, ex, mw) => P.ev(`(()=>{const c=${ex},x0=c[0],y0=c[1],z0=zoneAt(
   for(let r=0;r<40;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){const x=x0+dx,y=y0+dy;if(zoneAt(x,y)!==z0)continue;let ok=true;for(let i=1;i<=6&&ok;i++)ok=free(x-i,y,x-i+1);if(!ok)continue;walk=false;posAllow();S.x=x;S.y=y;posNote();mode='play';mn=null;return [x,y]}return null})()`);
 const north = P => P.ev("(S.f=DX.findIndex((v,i)=>v===0&&DY[i]===-1),mode='play',mn=null,1)");
 const own = P => P.ev("(()=>{const F=window.__AUDIO.FOOT;return {m:F.moves,p:F.played,s:S.x}})()"), oth = P => P.ev("(()=>{const Q=window.__AUDIO.SPA;return {n:Q.steps,err:Q.err,o:Object.keys(Q.others).length}})()");
+// ตัวกันปุ่มค้าง HOLD264 (B267-07): เกมเริ่มเดินต่อเนื่องเมื่อปุ่มเดินค้างเกิน 0.16 วินาที (ถูกต้องตามเกม) ถ้าเครื่องทดสอบหน่วงจนสัญญาณปล่อยปุ่มมาช้า การกดทีละครั้งจะกลายเป็นกดค้างและได้ก้าวเกิน วัดเวลากดจนปล่อยของทุกปุ่มในหน้าเกม ถ้าปุ่มไหนค้างถึง 140 มิลลิวินาที รอบเดินนั้นใช้ตัดสินไม่ได้ เดินรอบนั้นใหม่เอง สูงสุด 4 ครั้ง
+const HOLD264 = 140, holdOn = P => P.page.evaluate(() => { if (window.KH264) return 1; const K = window.KH264 = { d: {}, max: 0 }; addEventListener('keydown', e => { if (!e.repeat) K.d[e.code] = performance.now() }, true); addEventListener('keyup', e => { const t = K.d[e.code]; if (t) { K.max = Math.max(K.max, performance.now() - t); delete K.d[e.code] } }, true); return 1 }), holdGet = P => P.page.evaluate(() => { const K = window.KH264, n = performance.now(); let m = K.max; for (const c in K.d) m = Math.max(m, n - K.d[c]); K.max = 0; K.d = {}; return Math.round(m) });
 // W เดิน 24 ก้าว (ซ้าย 6 ขวา 6 สองรอบ) R ยืนฟัง นับระหว่างที่ยังเดินอยู่ (ไม่นับหลังหยุด เพราะบั๊กเดิมได้ยินเฉพาะก้าวสุดท้ายตอนหยุด)
-async function walkT(W, R, gap) {
-  await north(W); await playMode(R); await sleep(900); const a0 = await own(W), b0 = await oth(R); const t0 = Date.now();
+async function walkT(W, R, gap) { let q = null; const p0 = await W.ev('[S.x,S.y]'); for (let n = 1; n <= 4; n++) { if (n > 1) await W.ev(`(walk=false,posAllow(),S.x=${p0[0]},S.y=${p0[1]},posNote(),mode='play',mn=null,1)`);/* ก้าวเกินทำให้ที่ยืนเลื่อน กลับที่เดิมก่อนเดินใหม่ */ q = await walk1(W, R, gap); q.redo = n - 1; if (q.hold < HOLD264) break; console.log('เครื่องทดสอบหน่วง ปุ่มค้างเอง ' + q.hold + ' มิลลิวินาที เดินรอบนี้ใหม่ ' + JSON.stringify(q)); await sleep(1500) } return q }
+async function walk1(W, R, gap) {
+  await holdOn(W); await holdGet(W); await north(W); await playMode(R); await sleep(900); const a0 = await own(W), b0 = await oth(R); const t0 = Date.now();
   for (let i = 0; i < 24; i++) { const at = t0 + i * gap, w = at - Date.now(); if (w > 0) await sleep(w); await W.page.keyboard.press(Math.floor(i / 6) % 2 ? 'ArrowRight' : 'ArrowLeft') }
-  const b1 = await oth(R), el = Date.now() - t0; await sleep(900); const a1 = await own(W), b2 = await oth(R);
-  return { gap, el, moved: a1.m - a0.m, own: a1.p - a0.p, heardWalking: b1.n - b0.n, heard: b2.n - b0.n, err: b2.err };
+  const b1 = await oth(R), el = Date.now() - t0; await sleep(900); const a1 = await own(W), b2 = await oth(R), hold = await holdGet(W);
+  return { gap, el, hold, moved: a1.m - a0.m, own: a1.p - a0.p, heardWalking: b1.n - b0.n, heard: b2.n - b0.n, err: b2.err };
 }
 async function world(tag, name, A, B) {
   for (const [W, R, who] of [[A, B, 'A เดิน B ฟัง'], [B, A, 'B เดิน A ฟัง']]) {
