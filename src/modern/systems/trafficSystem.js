@@ -292,7 +292,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!LS.simT||T-LS.simT>LAG||LS.simT-T>1000){if(LS.simT)TF.reset++;warmNote(warm(LS,T));wd=1}/* เวลาเซิร์ฟเวอร์ถอยเกิน 1 วินาที = สร้างใหม่ ไม่ค้างรอ (ข้อตรวจ V210-2 ข้อ 21) */
    LS.peds=pedsNow();if(wd)pedClear(LS,LS.peds);zebra(LS,LS.peds);let n=0;while(LS.simT+DT*1000<=T&&n<16){step(LS,DT,LS.peds);n++;TF.steps++}
    place(LS);index(LS);warn(LS);dqFlush();if(LS.V.length>CAP)trim(LS)}catch(e){TF.err++;MW.er('traffic','ตัวจำลอง',e)}
-  const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<5?ms:TF.avg*.95+ms*.05;if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
+  const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<=5?0:TF.avg*.95+ms*.05;/* รอบ 265 (B265-02): 5 รอบแรกตอนเพิ่งเปิดโลกช้าเป็นปกติ ไม่เอามาตั้งต้นค่าเฉลี่ย (เดิมรอบเดียวที่ช้าทำให้ฟ้องว่าช้าอยู่หลายวินาที) เครื่องที่ช้าจริงยังฟ้องภายในราว 6 วินาที */if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
  const trim=st=>{const W0=Wd();if(!W0)return;st.V.sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y));const n=st.V.length-TRIM;if(n>0){st.V.length=TRIM;TF.trim+=n}index(st)};
  /* ---------- ช่องให้ระบบอื่น (สัญญาข้อ 7) ---------- */
  const near=(x,y,R)=>{const o=[];for(const u of LS.V){const d=Math.hypot(u.x-x,u.y-y);if(d<=R)o.push({id:u.id,t:u.t,th:u.P.th,snd:u.P.snd,big:u.P.big||'',x:u.x,y:u.y,hx:u.hx,hy:u.hy,v:u.v,a:u.a,st:u.st,why:u.why,ln:u.ln,d,len:u.P.len,gp:Number.isFinite(u.gp)?u.gp:999,ls:u.ls||0,mv:u.stopT?0:LS.simT-(u.goT||-1e9),pm:u.pm||0})}o.sort((a,b)=>a.d-b.d);return o};
