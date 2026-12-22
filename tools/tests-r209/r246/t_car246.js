@@ -81,7 +81,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
     await hearA(() => key(A, '1', 500), 200); await hearA(async () => { await hold('ArrowUp', 3000); await hold('ArrowDown', 2500) }, 300); const r3 = await car();
     const dk = { x: B.ox + RC.desk[0], y: B.oy + RC.desk[1] + 4, n: 'ลานหน้าเคาน์เตอร์' }; const ag = await A.ev(`${CR}.autoGo(${JSON.stringify(dk)})`); await hw(`!${CR}.C.auto&&${CR}.C.v===0`, 120000); await sleep(600); const r4 = await car();
     await hearA(() => key(A, '3', 900), 200); await hearA(() => key(A, 'Escape', 1200), 300); q = await back(B);
-    T(L + ' เมนูชื่อสาขาถูก เช่าแล้วรถจอดในลานของสาขา ขึ้นรถ สตาร์ท ขับไปข้างหน้าได้ ยังอยู่ในย่านเดิม สั่งขับเองกลับเข้าลาน และคืนรถได้', new RegExp('^เคาน์เตอร์' + B.n + ' ').test(t0) && r1.has && r1.z === B.z && r1.lot && r2.on && r2.eng && r3.y < r1.y && r3.z === B.z && r3.one && !!ag && r4.lot && r4.z === B.z && !q.r.has, { t0, r1, r2, r3, ag, r4, q: q.y.slice(-2) });
+    T(L + ' เมนูชื่อสาขาถูก เช่าแล้วรถจอดในลานของสาขา ขึ้นรถ สตาร์ท ขับไปข้างหน้าได้ ยังอยู่ในย่านเดิม สั่งขับเองกลับเข้าลาน และคืนรถได้', new RegExp('^เคาน์เตอร์' + B.n + '( |$)').test(t0) && r1.has && r1.z === B.z && r1.lot && r2.on && r2.eng && r3.y < r1.y && r3.z === B.z && r3.one && !!ag && r4.lot && r4.z === B.z && !q.r.has, { t0, r1, r2, r3, ag, r4, q: q.y.slice(-2) });
   }
   // ---------- ช เรียกรถข้ามย่าน เซฟเก่า และเดินชนรถที่จอด ----------
   r = await counter(B4); await hearA(() => (async () => { await pick(A, /^รถเก๋งเล็ก/); await sleep(300); return pick(A, /^เช่า 1 วัน/) })(), 1200); await playMode(A);

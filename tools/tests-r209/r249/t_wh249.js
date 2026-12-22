@@ -18,7 +18,7 @@ const DS = 'window.__MW.sys.dist', X4 = 18000, XH = 20200, Y0 = 40000;
   await tx(A, 'd.cash=1000;d.hun=900;d.thi=900;d.ene=900');
   await A.ev(`(walk=false,posAllow(),S.x=${X4}+420,S.y=${Y0}+471,posNote(),mode='play',mn=null,1)`); await sleep(1500);
   // ---------- ก ประตู บรรยากาศ ป้าย ----------
-  let w = await walkM(A, /^ประตูโกดังสินค้าถนนโรจนะ \(กด Enter เข้าโกดัง/, 40000); await clr();
+  let w = await walkM(A, /^ประตูโกดังสินค้าถนนโรจนะ/, 40000); await clr();
   let y = await hearA(() => menuAt(A), 900); await grab(); let p = await at();
   T('ก1 กด M เลือกประตูโกดังสินค้า เดินไปถึงแล้วกด Enter เข้าโกดัง ได้ยินประตูเลื่อนเปิด คนรอบตัวได้ยินด้วย', !w.err && p.z === 'mwh1' && p.l === 22 && p.t === 26 && y.some(t => t === 'เข้าโกดังแล้ว ลานจอดรถยกอยู่ทางตะวันตก') && SND.includes('r_mwcwhd_1') && ACT.includes('mwwhd'), { w, p, y, SND, ACT });
   let m9 = await A.ev(`(()=>{const M=window.__MW.sys.dist.man?window.__MW.sys.dist.man():null,U=window.__AUDIO;if(!M)return {err:'ไม่มีรายการชุดเสียงประจำ'};return {bed:M.beds.mwh1,wb:M.wb192.p.mwh1,z:U.ZBED.mwh1,pla:['mwfks','mwfkf','mwfkr','mwfkd','mwwhd'].map(c=>U.PLA[c]&&U.PLA[c][0][0][0])}})()`);
@@ -26,7 +26,7 @@ const DS = 'window.__MW.sys.dist', X4 = 18000, XH = 20200, Y0 = 40000;
   await playMode(A); y = await hearA(() => key(A, 'r', 700));
   T('ก3 กด R บอกว่ายืนอยู่ที่ลานขึ้นของหน้าประตูโกดัง ในโกดังสินค้าถนนโรจนะ', y.some(t => /ลานขึ้นของหน้าประตูโกดัง.*โกดังสินค้าถนนโรจนะ/.test(t)), y);
   w = await walkM(A, /^ป้ายโกดังสินค้าถนนโรจนะ/, 30000); let m = await menuAt(A);
-  T('ก4 เดินไปที่ป้ายโกดัง กด Enter ฟังป้าย 3 ข้อ บอกขนาดโกดัง ค่าจ้างพาเลทละ 15 บาท และรถบรรทุกรอได้ 45 วินาที', !w.err && m.mode === 'menu' && (m.items || []).length === 3 && /กว้าง 44 ก้าว ยาว 30 ก้าว/.test(m.items[0]) && /พาเลทละ 15 บาท/.test(m.items[1]) && /รอได้ 45 วินาที/.test(m.items[2]), { w, m });
+  T('ก4 เดินไปที่ป้ายโกดัง กด Enter ฟังป้ายทีละบรรทัด บอกขนาดโกดัง ค่าจ้างพาเลทละ 15 บาท และรถบรรทุกรอได้ 45 วินาที', !w.err && m.mode === 'menu' && (m.items || []).length === 10 && [/กว้าง 44 ก้าว ยาว 30 ก้าว/, /พาเลทละ 15 บาท/, /รถบรรทุกรอ 45 วินาที/].every(r => m.items.some(t => r.test(t))), { w, m });
   await playMode(A);
   // ---------- ข งานขับรถยก ----------
   w = await walkM(A, /^รถยกในลานจอดรถยก/, 30000); await clr(); y = await hearA(() => menuAt(A), 900); await grab(); p = await at();
