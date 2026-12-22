@@ -1954,7 +1954,7 @@ try{(()=>{
  const bad168=()=>{const o=[];try{
    if(typeof window.__SWOPEN!=='function')o.push('รอบ 168: ไม่พบตัวบอกเวลาสงครามสำนัก');
    const B=window.__BGT,W=window.__WDT;if(!B||!W)o.push('รอบ 168: ไม่พบจังหวะตัวตรวจหรือตัวซ่อม');
-   else{if(!document.hidden&&Date.now()-W.last>15000)o.push('รอบ 168: ตัวซ่อมหยุดทำงาน');if(B.sweeps>2&&B.lastSweepMs>60000)o.push('รอบ 168: ตัวตรวจครบรอบช้าเกิน '+Math.round(B.lastSweepMs/1000)+' วินาที')}
+   else{if(!document.hidden&&Date.now()-W.last>15000&&Date.now()-B.last<10000)o.push('รอบ 168: ตัวซ่อมหยุดทำงาน');/* รอบ 269 (B269-11): ถ้าตัวตรวจเองก็ไม่ได้ทำงานมาเกิน 10 วินาที แปลว่าทั้งหน้าเกมค้าง (เครื่องช้า โหลดนาน โทรศัพท์พักหน้าเว็บ) ไม่ใช่ตัวซ่อมหยุด ไม่ฟ้อง ตัวซ่อมถูกเริ่มใหม่ท้ายรอบตรวจอยู่แล้ว เรื่องเดียวกับที่รอบ 236 แก้ให้ฝั่งตัวตรวจ */if(B.sweeps>2&&B.lastSweepMs>60000)o.push('รอบ 168: ตัวตรวจครบรอบช้าเกิน '+Math.round(B.lastSweepMs/1000)+' วินาที')}
    
    try{const H=window.__SAVEH;if(H&&H.sigBad&&Date.now()-H.sigBad<600000)o.push('บันทึกเซฟ: เซฟในเครื่องลายเซ็นไม่ตรง อาจถูกแก้นอกเกม');if(H&&H.recov&&Date.now()-H.recov<600000)o.push('บันทึกเซฟ: เพิ่งกู้จากเซฟสำรอง ('+(H.why||'')+')')}catch(e){}
    {const C=window.__BC125;if(!C||typeof C.ref!=='function')o.push('รอบ 168 บอส: ไม่พบตัวตั้งค่าบอส');else{if(!(C.CAPN>0&&C.CAPN<=.5&&C.CAPS>=C.CAPN&&C.CAPS<=.7))o.push('รอบ 168 บอส: เพดานความแรงต่อครั้งผิด');if(!(C.T>=360&&C.FR>=.022))o.push('รอบ 168 บอส: เป้าความเหนียวหรือความแรงถูกลดลง');
