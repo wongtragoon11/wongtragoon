@@ -48,7 +48,7 @@ function qtyMenu(title,have,unit,extra,run){have=Math.floor(Number(have)||0);if(
   ent:x=>{const b=QTY.buf,useB=!!b&&mn.i===QTY.bi;QTY.buf='';if(useB)return qtyGo(parseInt(b,10),have,run);if(!x)return;
    if(x.typ)return ask('พิมพ์จำนวน 1 ถึง '+have+' แล้วกด Enter',v=>qtyGo(numIn(v),have,run),{num:1,ok:'ตกลง'});
    qtyGo(x.n,have,run)},
-  bk:()=>{if(!QTY.buf)return say('ยังไม่ได้พิมพ์ตัวเลข เลือกจากรายการ หรือกด Esc กลับเข้ากระเป๋า');QTY.buf=QTY.buf.slice(0,-1);say(QTY.buf?'จำนวน '+QTY.buf+' '+unit+' กด Enter ยืนยัน':'ลบตัวเลขหมดแล้ว เลือกจากรายการ')},
+  bk:()=>{if(!QTY.buf)return say('พิมพ์ตัวเลขหรือเลือกจากรายการก่อน');QTY.buf=QTY.buf.slice(0,-1);say(QTY.buf?'จำนวน '+QTY.buf+' '+unit+' กด Enter ยืนยัน':'ลบตัวเลขหมดแล้ว เลือกจากรายการ')},
   dig:d=>{const b=(QTY.buf+d).replace(/^0+/,'');QTY.bi=mn.i;if(!b){QTY.buf='';return say('จำนวนต้องเป็น 1 ขึ้นไป')}const n=parseInt(b,10);
    if(n>have){QTY.buf=String(have);return say('มีแค่ '+have+' '+unit+' ใส่เป็น '+have+' กด Enter ยืนยัน')}QTY.buf=b;say(n+' '+unit+' กด Enter ยืนยัน')},
   back:()=>{QTY.open=false;QTY.buf='';invMenu(QTY.back?QTY.back.id:true);say('ยกเลิก กลับสู่กระเป๋า '+invHere())}})}
@@ -60,7 +60,7 @@ function dropN(id,n){const s=S.inv.find(a=>a.id===id);if(!s||!I[id])return say('
  n=Math.min(Math.floor(Number(n)),s.q);if(!(n>=1))return say('ยกเลิก จำนวนไม่ถูกต้อง');remN(id,n);if(!Array.isArray(S.ground))S.ground=[];
  const g=S.ground.find(a=>a&&a.mine&&a.id===id&&a.x===S.x&&a.y===S.y);if(g)g.q=Math.floor(Number(g.q)||0)+n;else S.ground.push({x:S.x,y:S.y,id,q:n,mine:1});
  try{if(HOOK.xfDrop)HOOK.xfDrop()}catch(e){}/* ประกาศให้ผู้เล่นใกล้ๆ รู้ทันที ไม่รอรอบ */
- const left=(S.inv.find(a=>a.id===id)||{q:0}).q;say('ทิ้งแล้ว '+shortN(id)+' '+n+' '+unitOf(id)+(left?' เหลือ '+left:' หมดกระเป๋า')+' วางไว้ตรงนี้ กด Enter เก็บคืนได้ ผู้เล่นอื่นที่มายืนตรงนี้ก็เก็บได้ถ้าเจ้าออนไลน์อยู่');invMenu(id);return n}
+ const left=(S.inv.find(a=>a.id===id)||{q:0}).q;say('ทิ้งแล้ว '+shortN(id)+' '+n+' '+unitOf(id)+(left?' เหลือ '+left:' หมดกระเป๋า')+hintS('drop1','กด Enter เก็บคืนได้ คนอื่นก็เก็บได้',''));invMenu(id);return n}
 /* ดูดซับหินวิญญาณ: เลือกจำนวน หินเป็นเงินด้วย ตั้งแต่ 10 ก้อนขึ้นไปถามยืนยันก่อน */
 function stoneAsk(id){if(!(S.hp>0))return say('ตอนนี้ดูดซับไม่ได้');
  if(id==='$s'){const have=Math.floor(Math.max(0,Number(S.gold)||0)/100);if(have<1)return say('หินวิญญาณไม่ถึง 1 ก้อน');
@@ -88,11 +88,11 @@ function consumeN(id,n){const d=I[id],s=S.inv.find(a=>a.id===id);if(!d||!s)retur
  const H=d.u==='hp',mx=H?mhp():mqi(),w=H?'เลือด':'ลมปราณ';let used=0;
  for(let i=0;i<n;i++){const cur=H?S.hp:S.qi;if(!(cur<mx))break;const nv=Math.min(mx,cur+d.v);if(H)S.hp=nv;else S.qi=nv;used++}
  if(!used){say(w+'เต็มอยู่แล้ว ไม่ต้อง'+v+nm);return 0}remN(id,used);
- say(v+nm+' '+used+' '+u+' '+w+' '+Math.floor(H?S.hp:S.qi)+' จาก '+mx+(used<n?' '+w+'เต็มแล้ว อีก '+(n-used)+' '+u+' เก็บไว้ในกระเป๋า':''));return used}
+ say(v+nm+' '+used+' '+u+' '+w+' '+Math.floor(H?S.hp:S.qi)+' จาก '+mx+(used<n?' เต็มแล้ว เหลือ '+(n-used)+' '+u:''));return used}
 /* ใช้ของ 1 ชิ้น (ยุบตัวห่อเกราะและวัตถุดิบเข้าแล้ว) ของกินส่งต่อ consumeN ข้อความขึ้นต้น กินโอสถ / กิน / ดื่ม / ดูดซับ ให้เสียงจริงตรงกับของ */
 function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช้ของที่ไม่มีอยู่จริง '+id);return say('ไม่มีของชิ้นนี้')}if(!S.inv.some(a=>a.id===id))return say('ไม่มี'+shortN(id)+'ในกระเป๋าแล้ว');
  if(d.u==='m')return say(d.n+': '+(IDESC[id]||MUSE[id]||'วัตถุดิบ'));
- if(CONS(d))return consumeN(id,1);if(d.u==='fd')return eatFood(id);if(d.u==='ship')return boatUse(id);if(d.u==='acc')return equipAcc(id);if(/^lk\d$/.test(id))return say(shortN(id)+' ใช้ตอนหลอมยกระดับ ไปที่ช่างหลอมศาสตราหรือห้องหลอมในเรือ เลือกอุปกรณ์ที่จะหลอม แล้วเลือกตัวเลือกแรก เริ่มหลอมพร้อมแปะยันต์ โอกาสสำเร็จเพิ่ม 15% ใช้ยันต์ขั้นเดียวกับของหรือสูงกว่าได้');if(d.u==='box')return window.__BOX?window.__BOX(id):say('หีบยังเปิดไม่ได้');
+ if(CONS(d))return consumeN(id,1);if(d.u==='fd')return eatFood(id);if(d.u==='ship')return boatUse(id);if(d.u==='acc')return equipAcc(id);if(/^lk\d$/.test(id))return say(shortN(id)+' ใช้ตอนหลอมที่ช่างหลอมศาสตรา โอกาสสำเร็จเพิ่ม 15%');if(d.u==='box')return window.__BOX?window.__BOX(id):say('หีบยังเปิดไม่ได้');
  if(d.u==='slsh')return slExMenu();if(d.u==='slst')return say(IDESC.slst+' มี '+slF(slCnt('slst'))+' ก้อน');/* รอบ 164 */
  if(!lvOk(id))return;
  if(d.u==='arm'){rem(id);const o167=S.arm;if(S.arm)add(S.arm,1);S.arm=id;eqXf167(id,o167);try{save()}catch(e){}return say('สวม '+d.n)}
@@ -108,7 +108,7 @@ function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช
   rem(id);buff=Math.max(buff,nw+d.dur*1000);if(window.__FX54&&window.__TAL188)window.__FX54('talw');else sfx('cast');return say(d.n.replace(/ \(.*$/,'')+' ลดความเสียหาย 50% นาน '+d.dur+' วินาที')}
  if(d.u==='pf')return say('ใช้ตอนทะลวงด้วยปุ่ม B ที่ขั้นสูงสุด');
  if(d.u==='sk'){if(S.known.includes(d.k))return say('เรียนวิชานี้แล้ว');if(!SK[d.k])return say('คัมภีร์นี้ยังใช้ไม่ได้');S.known.push(d.k);rem(id);return say('เรียนรู้ '+SK[d.k].n+' กด S เพื่อติดตั้ง')}
- say('ของชิ้นนี้กดใช้เองไม่ได้ ใช้เป็นวัตถุดิบกับช่างหลอม เตาปรุงยา หรือผู้รับซื้อที่ต้องการของชนิดนี้ หรือขายที่ร้าน')}/* รอบ 157: เดิมบอกว่าใช้ได้ในอนาคต */
+ say('ใช้เองไม่ได้ เป็นวัตถุดิบหรือของขาย')}/* รอบ 157: เดิมบอกว่าใช้ได้ในอนาคต */
 
 //#endregion [game 000350]
 
@@ -157,7 +157,7 @@ window.__DROPX={DROP_ROLLS,dropRolls,dropBad,dropRowOk};
 const CUR={c:['เหรียญทอง',()=>S.coin,v=>S.coin=v],l:['หินต่ำ',()=>Math.floor(S.gold/100),v=>{S.gold=v*100+S.gold%100}],m:['หินกลาง',()=>S.sm,v=>S.sm=v],h:['หินสูง',()=>S.sh,v=>S.sh=v],x:['หินสุดยอด',()=>S.sx,v=>S.sx=v]};
 const EX=[{f:'c',t:'l',cost:100,gain:1},{f:'l',t:'c',cost:1,gain:80},{f:'l',t:'m',cost:100,gain:1},{f:'m',t:'l',cost:1,gain:95},{f:'m',t:'h',cost:100,gain:1},{f:'h',t:'m',cost:1,gain:95},{f:'h',t:'x',cost:100,gain:1},{f:'x',t:'h',cost:1,gain:95}];
 function exchMenu(){const ops=EX.map(o=>({t:'แลก'+CUR[o.f][0]+' '+o.cost+' เป็น'+CUR[o.t][0]+' '+o.gain+' ต่อครั้ง (มี '+CUR[o.f][1]()+')',o}));ops.push({t:'ขายวัตถุดิบเป็นเหรียญทอง',sell:1});
- menu('ผู้แลกเงิน (เหรียญ '+S.coin+' หินต่ำ '+CUR.l[1]()+' กลาง '+S.sm+' สูง '+S.sh+' สุดยอด '+S.sx+')',ops,{ent:x=>{
+ menu('ผู้แลกเงิน เหรียญ '+S.coin+' หินต่ำ '+CUR.l[1]()+' กลาง '+S.sm+' สูง '+S.sh+' สุดยอด '+S.sx,ops,{ent:x=>{
   if(x.sell){const L=S.inv.filter(a=>SELLP[a.id]).map(a=>({t:I[a.id].n+' มี '+a.q+' ชิ้นละ '+SELLP[a.id]+' เหรียญ',id:a.id}));return menu('ขายวัตถุดิบ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const n=parseInt(v),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(n>0)||n>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}for(let i=0;i<n;i++)rem(y.id);S.coin+=n*SELLP[y.id];sfx('buy');say('ขายแล้ว ได้ '+n*SELLP[y.id]+' เหรียญ')})})}
   ask('แลกกี่ครั้ง',v=>{const n=parseInt(v),o=x.o;if(!(n>0)){mode='menu';return say('ยกเลิก')}if(CUR[o.f][1]()<o.cost*n){mode='menu';return say('ไม่พอ ต้องใช้'+CUR[o.f][0]+' '+o.cost*n)}CUR[o.f][2](CUR[o.f][1]()-o.cost*n);CUR[o.t][2](CUR[o.t][1]()+o.gain*n);sfx('buy');say('แลกแล้ว ได้'+CUR[o.t][0]+' '+o.gain*n)})}})}
 const RECIPES={tailor:[{o:'arm_hide',m:{hide:5,fur:5}},{o:'arm_bear',m:{rock:6,hide:6}},{o:'arm_king',m:{king_fang:3,hide:10}}],smith:[{o:'sw_tusk',m:{tusk:8,ore:2}},{o:'sw_scale',m:{scale:8,venom:5}}],herb:[{o:'pill_hp2',m:{herb_sp:6,shoot:2}},{o:'pill_qi2',m:{mush_sp:6,dew:2}}]};
@@ -166,7 +166,7 @@ function craftMenu(np,n){const has=id=>(S.inv.find(a=>a.id===id)||{q:0}).q;menu(
 //#endregion [game 000600]
 
 //#region [game 000630] รอบที่ 5: ตัวห่อกระเป๋าเดิมยุบเข้า invMenu/useItem ต้นฉบับแล้ว | _ci coinUse= A.equip=
-const _ci=coinUse;coinUse=function(id){if(id==='$c')say('แลกเหรียญเป็นหินวิญญาณได้ที่ผู้แลกเงินเศรษฐีเฉียนในหมู่บ้าน (F)');else if(id==='$s')_ci(id);else say('หินระดับกลางขึ้นไปใช้แลกที่ผู้แลกเงิน')};
+const _ci=coinUse;coinUse=function(id){if(id==='$c')say('แลกเหรียญเป็นหินวิญญาณที่เศรษฐีเฉียนในหมู่บ้าน');else if(id==='$s')_ci(id);else say('หินระดับกลางขึ้นไปใช้แลกที่ผู้แลกเงิน')};
 /* รอบที่ 5: ตัวห่อกระเป๋าเดิมยุบเข้า invMenu/useItem ต้นฉบับแล้ว */
 A.equip=function(){menu('อุปกรณ์',[{t:'อาวุธ: '+(S.wpn?I[S.wpn].n:'ไม่มี')+' กด Enter เพื่อถอด',s:'wpn'},{t:'เกราะ: '+(S.arm?I[S.arm].n:'ไม่มี')+' ป้องกันรวม '+defn()+' กด Enter เพื่อถอด',s:'arm'}],{ent:x=>{const id=S[x.s];if(id){add(id,1);S[x.s]=null;say('ถอดแล้ว')}mode='play'}})};
 
@@ -202,19 +202,19 @@ function bfOf(id){if(!S.bfuel||typeof S.bfuel!=='object'||Array.isArray(S.bfuel)
 function bfSet(id,v){bfOf(id);S.bfuel[id]=Math.max(0,Math.floor(Number(v)||0))}
 function bfTime(id){const d=I[id],sec=d&&d.burn?bfOf(id)/d.burn:0;if(sec<60)return Math.floor(sec)+' วินาที';if(sec<3600)return Math.floor(sec/60)+' นาที';return Math.floor(sec/3600)+' ชั่วโมง '+Math.floor(sec%3600/60)+' นาที'}
 function bfFill(id,after){const d=I[id];const P=[[600,'10 นาที'],[1800,'30 นาที'],[3600,'1 ชั่วโมง'],[10800,'3 ชั่วโมง'],[36000,'10 ชั่วโมง']];
- menu('เติมหินวิญญาณใส่'+shortN(id)+' ตอนนี้ในเรือมี '+priceTxt(bfOf(id))+' บินได้อีก '+bfTime(id)+' เรือลำนี้ใช้หิน '+d.burn+' หินต่ำทุกวินาทีที่บิน',
+ menu('เติมหินใส่'+shortN(id)+' มี '+priceTxt(bfOf(id))+' บินได้อีก '+bfTime(id),
   P.map(p=>({t:'เติมพอบิน '+p[1]+' ใช้ '+priceFull(p[0]*d.burn),v:p[0]*d.burn})).concat([{t:'ยกเลิก',x:1}]),{ent:x=>{if(x.x){mode='play';mn=null;return say('ยกเลิก')}
-   payMenu(x.v,'หินวิญญาณใส่เรือเหาะ',()=>{bfSet(id,bfOf(id)+x.v);mode='play';mn=null;snd18('coins',.7);snd18('swell',.45,.25);try{save()}catch(e){}say('ใส่หินวิญญาณเข้าค่ายกลขับเคลื่อนของเรือแล้ว ในเรือมี '+priceTxt(bfOf(id))+' บินได้อีก '+bfTime(id));if(after)after()},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null})}})}
+   payMenu(x.v,'หินวิญญาณใส่เรือเหาะ',()=>{bfSet(id,bfOf(id)+x.v);mode='play';mn=null;snd18('coins',.7);snd18('swell',.45,.25);try{save()}catch(e){}say('เติมหินวิญญาณแล้ว บินได้อีก '+bfTime(id));if(after)after()},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null})}})}
 
 //#endregion [game 000890]
 
 //#region [game 000910] foodShop shipShop
-function foodShop(n){menu(n.n+' จ่ายด้วยเหรียญทอง มี '+fmt9(Math.floor(S.coin||0))+' เหรียญ',FOODS18.map(id=>({t:I[id].n+' ราคา '+I[id].cp+' เหรียญทอง','id':id})),{ent:x=>{const cp=I[x.id].cp,mx=Math.min(99,Math.floor((S.coin||0)/cp));
+function foodShop(n){menu(n.n+' มีเหรียญทอง '+fmt9(Math.floor(S.coin||0)),FOODS18.map(id=>({t:I[id].n+' ราคา '+I[id].cp+' เหรียญทอง','id':id})),{ent:x=>{const cp=I[x.id].cp,mx=Math.min(99,Math.floor((S.coin||0)/cp));
   if(mx<1)return say('เหรียญทองไม่พอ ต้องใช้ '+cp+' เหรียญ มี '+Math.floor(S.coin||0));
   qtyMenu('ซื้อ'+shortN(x.id)+' กี่ชิ้น ชิ้นละ '+cp+' เหรียญทอง ซื้อได้ไม่เกิน '+mx+' ชิ้น',mx,'ชิ้น',null,q=>{q=Math.min(Math.floor(Number(q)),Math.floor((S.coin||0)/cp));mode='play';mn=null;if(!(q>=1))return say('ยกเลิก');
-   S.coin-=q*cp;add(x.id,q);sfx('buy');try{save()}catch(e){}say('ซื้อ'+shortN(x.id)+' '+q+' ชิ้น จ่าย '+q*cp+' เหรียญทอง เหลือ '+Math.floor(S.coin)+' กด I เปิดกระเป๋าแล้ว Enter เพื่อกิน')})}})}
-function shipShop(n){menu(n.n+' เรือเหาะใช้หินวิญญาณขับเคลื่อน หินจะไหลออกตลอดเวลาที่บิน หมดแล้วต้องเติมใหม่',SHIPS18.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].sp)+' ใช้หิน '+I[id].burn+' หินต่ำทุกวินาทีที่บิน (ชั่วโมงละ '+priceTxt(I[id].burn*3600)+')'+(S.inv.some(a=>a.id===id)?' (มีแล้ว)':''),id})),{ent:x=>{if(S.inv.some(a=>a.id===x.id))return say('เจ้ามีเรือลำนี้อยู่แล้ว');
-  payMenu(I[x.id].sp,I[x.id].n,()=>{add(x.id,1);mode='play';mn=null;try{save()}catch(e){}snd18('creaktree',.7);snd18('coins',.5,.2);say('ได้รับ'+shortN(x.id)+' ในเรือยังไม่มีหินวิญญาณ ใช้เรือจากกระเป๋าแล้วเลือกเติมหินวิญญาณก่อนขึ้นเรือ')},()=>shipShop(n))}})}
+   S.coin-=q*cp;add(x.id,q);sfx('buy');try{save()}catch(e){}say('ซื้อ'+shortN(x.id)+' '+q+' ชิ้น จ่าย '+q*cp+' เหรียญทอง เหลือ '+Math.floor(S.coin))})}})}
+function shipShop(n){menu(n.n+' เรือใช้หินวิญญาณตอนบิน',SHIPS18.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].sp)+' ใช้หิน '+I[id].burn+' หินต่ำทุกวินาทีที่บิน (ชั่วโมงละ '+priceTxt(I[id].burn*3600)+')'+(S.inv.some(a=>a.id===id)?' (มีแล้ว)':''),id})),{ent:x=>{if(S.inv.some(a=>a.id===x.id))return say('เจ้ามีเรือลำนี้อยู่แล้ว');
+  payMenu(I[x.id].sp,I[x.id].n,()=>{add(x.id,1);mode='play';mn=null;try{save()}catch(e){}snd18('creaktree',.7);snd18('coins',.5,.2);say('ได้รับ'+shortN(x.id)+' ใช้จากกระเป๋า เติมหินวิญญาณก่อนบิน')},()=>shipShop(n))}})}
 
 //#endregion [game 000910]
 
@@ -309,22 +309,22 @@ function slOk(o){return !!o&&typeof o==='object'&&typeof o.u==='string'&&SLRX.te
 function slLine(o){return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+slF(o.a)+' ป้องกัน '+slF(o.d)+' เลือด '+slF(o.h)}
 function slPct(v,r){return r[1]>r[0]?Math.round(100*(v-r[0])/(r[1]-r[0])):100}
 function slInfo(o){const r=slRng(o.st,o.g),q=k=>slF(o[k])+' จากช่วง '+slF(r[k][0])+' ถึง '+slF(r[k][1])+' ได้ '+slPct(o[k],r[k])+' ส่วนร้อยของช่วง';
- return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+q('a')+' ป้องกัน '+q('d')+' เลือด '+q('h')+(S.step<o.st?' ต้องถึง'+realmName(o.st)+'จึงฝังได้':'')+(slFull(o)?' ค่าเต็มทั้งสามค่าแล้ว':'')+' หินล้างวิญญาณมี '+slF(slCnt('slst'))+' ก้อน'+(slFull(o)?'':' กดลูกศรซ้ายเพื่อล้างค่าใหม่')}/* รอบ 185 */
+ return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+q('a')+' ป้องกัน '+q('d')+' เลือด '+q('h')+(S.step<o.st?' ต้องถึง'+realmName(o.st)+'จึงฝังได้':'')+(slFull(o)?' ค่าเต็มทั้งสามค่าแล้ว':'')+(slFull(o)?'':' หินล้างมี '+slF(slCnt('slst'))+hintS('slwash','กดลูกศรซ้ายล้างค่าใหม่',''))}/* รอบ 185 */
 function slCnt(id){const a=S.inv.find(q=>q&&q.id===id);return a?Math.max(0,Math.floor(+a.q||0)):0}
 function slOpen(t,items,o,keep,quiet){if(!items.length)return say(t+' ว่างเปล่า');if(!quiet)return (menu(t,items,o),keep!=null&&mn&&mn.items[keep]?(mn.i=keep):0);mode='menu';mn=Object.assign({t,items,i:Math.max(0,Math.min(items.length-1,keep|0))},o||{})}
 /* ยืนยันก่อนล้าง Esc หรือ ไม่ล้าง กลับเมนูเดิม done(true) หลังล้าง done(false) ไม่ล้าง */
-function slReAsk(o,done){const f=slFind(o&&o.u);if(!f)return say('ไม่พบวิญญาณดวงนี้แล้ว');const have=slCnt('slst');if(slFull(o))return say('วิญญาณดวงนี้ได้ค่าเต็มทั้งสามค่าแล้ว ล้างอีกค่าก็ไม่สูงขึ้น จึงไม่ล้าง ไม่เสียหินล้างวิญญาณ');/* รอบ 185 */
- if(have<1)return say('ไม่มีหินล้างวิญญาณ ได้จากเศษหินล้างวิญญาณ '+SLEX+' ก้อน มีเศษ '+slF(slCnt('slsh'))+' ก้อน กด Enter ที่เศษในกระเป๋าเพื่อหลอม');
- menu('ยืนยันล้าง'+slLine(o)+' ใช้หินล้างวิญญาณ 1 ก้อน มี '+slF(have)+' ก้อน ค่าเดิมทั้งสามค่าหายไป สุ่มใหม่',[{t:'ยืนยัน ล้างวิญญาณดวงนี้',y:1},{t:'ไม่ล้าง กลับ'}],{ent:x=>{if(!x||!x.y)return (done(false),say('ไม่ล้าง'));if(x.u185)return;x.u185=1;
-   if(!slFind(o.u))return (done(false),say('ไม่พบวิญญาณดวงนี้แล้ว'));if(slFull(o))return (done(false),say('วิญญาณดวงนี้ได้ค่าเต็มทั้งสามค่าแล้ว ไม่ล้าง ไม่เสียหินล้างวิญญาณ'));if(remN('slst',1)!==1)return (done(false),say('หักหินล้างวิญญาณไม่สำเร็จ'));const was=slLine(o);o.r=slRc(o)+1;slRoll(o);SLST.re++;S.slr185=Math.max(0,Math.floor(+S.slr185||0))+1;const fu=o.r>=slTgt(o)&&slFull(o);try{sfx('capdone')}catch(e){}if(fu)setTimeout(()=>{try{sfx('rare')}catch(e){}try{mp18('rare')}catch(e){}},900);try{save()}catch(e){}/* รอบ 185: นับครั้งเงียบๆ ได้เต็มเสียงของหายาก คนรอบตัวได้ยิน */
+function slReAsk(o,done){const f=slFind(o&&o.u);if(!f)return say('ไม่พบวิญญาณดวงนี้แล้ว');const have=slCnt('slst');if(slFull(o))return say('วิญญาณดวงนี้ค่าเต็มทั้งสามค่าแล้ว ไม่ต้องล้าง');/* รอบ 185 */
+ if(have<1)return say('ไม่มีหินล้างวิญญาณ หลอมจากเศษ '+SLEX+' ก้อน มีเศษ '+slF(slCnt('slsh'))+' ก้อน');
+ menu('ยืนยันล้าง'+slLine(o)+' ใช้หิน 1 ก้อน มี '+slF(have)+' ค่าเดิมหายไป สุ่มใหม่',[{t:'ยืนยัน ล้างวิญญาณดวงนี้',y:1},{t:'ไม่ล้าง กลับ'}],{ent:x=>{if(!x||!x.y)return (done(false),say('ไม่ล้าง'));if(x.u185)return;x.u185=1;
+   if(!slFind(o.u))return (done(false),say('ไม่พบวิญญาณดวงนี้แล้ว'));if(slFull(o))return (done(false),say('วิญญาณดวงนี้ค่าเต็มทั้งสามค่าแล้ว ไม่ต้องล้าง'));if(remN('slst',1)!==1)return (done(false),say('หักหินล้างวิญญาณไม่สำเร็จ'));const was=slLine(o);o.r=slRc(o)+1;slRoll(o);SLST.re++;S.slr185=Math.max(0,Math.floor(+S.slr185||0))+1;const fu=o.r>=slTgt(o)&&slFull(o);try{sfx('capdone')}catch(e){}if(fu)setTimeout(()=>{try{sfx('rare')}catch(e){}try{mp18('rare')}catch(e){}},900);try{save()}catch(e){}/* รอบ 185: นับครั้งเงียบๆ ได้เต็มเสียงของหายาก คนรอบตัวได้ยิน */
    done(true);say((fu?'ล้างแล้ว ได้ค่าเต็มทั้งสามค่า เดิม ':'ล้างแล้ว เดิม ')+was.replace(/^วิญญาณ\S+ ของ.*? โจมตี/,'โจมตี')+' ตอนนี้ '+slInfo(o),1)},back:()=>(done(false),say('ไม่ล้าง')),backT:'↩ ไม่ล้าง กลับ'})}
 function slEmbed(k,u){const f=slFind(u),bag=slBag();if(!f||f.w!=='bag')return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const o=f.o;if(!slK().includes(k))return say('ช่องนี้ฝังวิญญาณไม่ได้');
  if(!slId(k))return say('ต้องสวม'+slN(k)+'ก่อนจึงฝังวิญญาณได้');if(S.step<o.st)return say('วิญญาณดวงนี้ต้องถึง'+realmName(o.st)+'ก่อน');
  const i=bag.indexOf(o);if(i<0)return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const pw0=POW123(atk(),defn(),mhp(),mqi());bag.splice(i,1);const K=slSock(),old=K[k];K[k]=o;if(old&&typeof old==='object')bag.push(old);SLST.emb++;
  try{sfx('soulset')}catch(e){}/* รอบ 192: ฝังวิญญาณ = เสียงกลอนโลหะลงช่อง รอบ 222 ส่วนที่ 8: แยกจากเสียงติดตั้งวิชาลงปุ่ม */try{save()}catch(e){}const pw1=POW123(atk(),defn(),mhp(),mqi());
- say('ฝัง'+slLine(o)+' ใน'+slN(k)+'แล้ว'+(old?' วิญญาณเดิมกลับเข้ากระเป๋า':'')+' พลังรวม '+slF(pw0)+' เป็น '+slF(pw1)+' โจมตีรวม '+slF(atk())+' ป้องกันรวม '+slF(defn())+' เลือดสูงสุด '+slF(mhp()),1)}
+ say('ฝัง'+slLine(o)+' ใน'+slN(k)+'แล้ว'+(old?' ดวงเดิมกลับเข้ากระเป๋า':'')+' พลังรวม '+slF(pw0)+' เป็น '+slF(pw1),1)}
 function slOut(k){const K=slSock(),o=K[k];if(!o)return say('ช่องนี้ไม่มีวิญญาณ');if(slBag().length>=SLMAX)return say('วิญญาณในกระเป๋าเต็ม '+SLMAX+' ดวง สลายดวงที่ไม่ใช้ก่อน');
- delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' ออกจาก'+slN(k)+' เข้ากระเป๋าแล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp(),mqi())),1)}
+ delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' แล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp(),mqi())),1)}
 function slDissolve(u){const bag=slBag(),i=bag.findIndex(o=>o&&o.u===u);if(i<0)return 0;const o=bag[i],n=slDsOf(o);bag.splice(i,1);add('slsh',n);try{sfx('buy')}catch(e){}try{save()}catch(e){}return n}
 /* ย่อยอุปกรณ์: ของในกระเป๋าเท่านั้น (ชิ้นที่สวมอยู่ไม่อยู่ในกระเป๋า) ของร้านหยกย่อยไม่ได้ (ระบบร้านหยกคืนของที่หายตามบันทึกการซื้อ ย่อยได้ = เสกวิญญาณได้ไม่จำกัด) */
 function slCanDis(id){const d=I[id];return !!d&&(d.u==='eq'||d.u==='arm'||d.u==='acc')&&!d.prm&&slCnt(id)>0}
@@ -336,9 +336,9 @@ function slDisN(id,n){const out={n:0,souls:[],sh:0};if(!slCanDis(id))return out;
   if(Math.random()<SLCH[r]){let gr=r;while(gr<6&&Math.random()<SLUP[gr])gr++;const o=slNew(gr,st);slBag().push(o);out.souls.push(o);SLST.soul++;out.sh+=Math.ceil(slShOf(r,st)/2)}else out.sh+=slShOf(r,st)}
  if(out.sh>0)add('slsh',out.sh);return out}
 function slExN(n){n=Math.floor(+n)||0;if(n<1||slCnt('slsh')<n*SLEX)return 0;const got=remN('slsh',n*SLEX);if(got!==n*SLEX){if(got>0)add('slsh',got);return 0}add('slst',n);return n}
-function slExMenu(){const have=slCnt('slsh'),mx=Math.floor(have/SLEX);if(mx<1)return (say('เศษหินล้างวิญญาณไม่พอ ต้องมี '+SLEX+' ก้อนต่อหินล้างวิญญาณ 1 ก้อน มี '+slF(have)+' ก้อน'));
+function slExMenu(){const have=slCnt('slsh'),mx=Math.floor(have/SLEX);if(mx<1)return (say('เศษหินล้างวิญญาณไม่พอ ต้องมี '+SLEX+' มี '+slF(have)+' ก้อน'));
  qtyMenu('หลอมเศษหินล้างวิญญาณ '+SLEX+' ก้อน เป็นหินล้างวิญญาณ 1 ก้อน มีเศษ '+slF(have)+' ก้อน หลอมได้ '+slF(mx)+' ก้อน หลอมกี่ก้อน',mx,'ก้อน',null,q=>{mode='play';mn=null;const k=slExN(q);if(!k)return say('หลอมไม่สำเร็จ เศษไม่พอ');try{sfx('buy')}catch(e){}try{save()}catch(e){}
-  say('หลอมเศษหินล้างวิญญาณ '+slF(k*SLEX)+' ก้อน ได้หินล้างวิญญาณ '+slF(k)+' ก้อน ตอนนี้มีหินล้างวิญญาณ '+slF(slCnt('slst'))+' ก้อน เศษเหลือ '+slF(slCnt('slsh'))+' ก้อน',1)})}
+  say('ได้หินล้างวิญญาณ '+slF(k)+' ก้อน ตอนนี้มี '+slF(slCnt('slst'))+' เศษเหลือ '+slF(slCnt('slsh')),1)})}
 const SLHELP='วิญญาณอุปกรณ์: ย่อยอุปกรณ์ที่ไม่ใช้ที่ช่างหลอมศาสตรา ได้วิญญาณอุปกรณ์ หรือได้เศษหินล้างวิญญาณ ของระดับทั่วไปได้วิญญาณร้อยละ 10 ดีร้อยละ 22 หายากร้อยละ 40 ที่เหลือได้เศษหิน ของระดับสูงยังมีโอกาสได้วิญญาณระดับสูงกว่าของที่ย่อย ไปถึงยอดเยี่ยม สวรรค์ และตำนาน ของร้านหยกย่อยไม่ได้'
  +' / ค่าของวิญญาณขึ้นกับระดับและขั้นของอุปกรณ์ที่ย่อย มีโจมตี ป้องกัน เลือด สุ่มแยกกันในช่วงต่ำสุดถึงสูงสุด ค่าสูงออกยาก'
  +' / ฝัง: กด C เลือกช่องที่สวมอยู่ กด Enter แล้วเลื่อนลงไปที่วิญญาณ ลูกศรขวาดูค่าและช่วง ลูกศรซ้ายล้างค่าใหม่ (ถามยืนยันก่อน ใช้หินล้างวิญญาณ 1 ก้อน) Enter ฝัง วิญญาณที่ฝังอยู่กด Enter ถอดคืนกระเป๋า วิญญาณติดอยู่กับช่อง เปลี่ยนชิ้นวิญญาณยังอยู่'
@@ -349,9 +349,9 @@ const SLHELP='วิญญาณอุปกรณ์: ย่อยอุปก�
 function slSlotMenu(k,keep,off){try{const id=slId(k),sk=slSock()[k],bag=slBag().filter(o=>o&&typeof o==='object').slice().sort((x,y)=>y.g-x.g||(y.st-x.st)||((y.a+y.d+y.h)-(x.a+x.d+x.h)));
  if(!id&&!sk){mode='play';mn=null;return say('ช่อง'+slN(k)+'ว่าง ไม่ได้สวมอะไร สวมของก่อนจึงฝังวิญญาณได้')}
  const it=[];if(id)it.push({t:'ถอด'+shortN(id)+(typeof enTxt==='function'?enTxt(id):'')+' เข้ากระเป๋า',a:'off'});
- if(sk)it.push({t:'วิญญาณที่ฝังอยู่ '+slLine(sk)+(id?'':' ยังไม่ทำงาน สวม'+slN(k)+'ก่อน')+' กด Enter ถอดวิญญาณคืนกระเป๋า',a:'sl',o:sk});
+ if(sk)it.push({t:'วิญญาณที่ฝังอยู่ '+slLine(sk)+(id?'':' ยังไม่ทำงาน สวม'+slN(k)+'ก่อน')+' กด Enter ถอด',a:'sl',o:sk});
  bag.forEach(o=>it.push({t:'ฝัง'+slLine(o)+(S.step<o.st?' ต้องถึง'+realmName(o.st):''),so:o}));
- if(!bag.length)it.push({t:'ไม่มีวิญญาณอุปกรณ์ในกระเป๋า ย่อยอุปกรณ์ที่ไม่ใช้ที่ช่างหลอมศาสตรา ได้วิญญาณหรือเศษหินล้างวิญญาณ',a:'none'});
+ if(!bag.length)it.push({t:'ไม่มีวิญญาณอุปกรณ์ในกระเป๋า',a:'none'});
  const re=(i,q)=>slSlotMenu(k,i,off,q),T='ช่อง'+slN(k)+(id?' '+shortN(id):'')+' วิญญาณในกระเป๋า '+bag.length+' ดวง ลูกศรขวาดูค่าวิญญาณ ลูกศรซ้ายล้างวิญญาณ Enter เลือก';
  const O={ent:x=>{if(!x)return;const ix=mn?mn.i:0;if(x.a==='off'){if(typeof off==='function')return off(k);mode='play';mn=null;return say('ถอดที่เมนูอุปกรณ์ C')}
    if(x.a==='none'){mode='play';mn=null;return say(x.t)}if(x.a==='sl'){slOut(k);return re(0,1)}if(x.so){slEmbed(k,x.so.u);return re(id?1:0,1)}},
@@ -362,18 +362,18 @@ function slSlotMenu(k,keep,off){try{const id=slId(k),sk=slSock()[k],bag=slBag().
 const slBagOk=x=>!!(x&&typeof x.id==='string'&&x.id.indexOf('$sl')===0);
 function slBagOf(x){const u=x&&String(x.id).slice(3);return slBag().find(o=>o&&o.u===u)||null}
 function slBagLR(act,x){const o=slBagOf(x);if(!o)return say('ไม่พบวิญญาณดวงนี้แล้ว');if(act==='right')return say(slInfo(o),1);slReAsk(o,()=>invMenu(x.id))}
-function slBagEnt(id){const o=slBagOf({id});if(!o)return say('ไม่พบวิญญาณดวงนี้แล้ว');say(slInfo(o)+' ฝังได้ที่เมนูอุปกรณ์ กด C เลือกช่องที่สวมอยู่ แล้วกด Enter',1)}
+function slBagEnt(id){const o=slBagOf({id});if(!o)return say('ไม่พบวิญญาณดวงนี้แล้ว');say(slInfo(o)+hintS('slput','ฝังได้ที่เมนูอุปกรณ์ กด C',''),1)}
 function slDisAsk(id){const o=slBagOf({id});if(!o)return say('ไม่พบวิญญาณดวงนี้แล้ว');const n=slDsOf(o);
- menu('ยืนยันสลาย'+slLine(o)+' ได้เศษหินล้างวิญญาณ '+n+' ก้อน วิญญาณหายถาวร',[{t:'ยืนยัน สลายวิญญาณดวงนี้',y:1},{t:'ไม่สลาย กลับเข้ากระเป๋า'}],{ent:x=>{if(!x||!x.y){invMenu(id);return say('ไม่สลาย')}const got=slDissolve(o.u);invMenu(true);say(got?'สลายวิญญาณแล้ว ได้เศษหินล้างวิญญาณ '+got+' ก้อน มีเศษ '+slF(slCnt('slsh'))+' ก้อน':'ไม่พบวิญญาณดวงนี้แล้ว',1)},back:()=>{invMenu(id);say('ไม่สลาย')}})}
+ menu('ยืนยันสลาย'+slLine(o)+' ได้เศษ '+n+' ก้อน วิญญาณหายถาวร',[{t:'ยืนยัน สลายวิญญาณดวงนี้',y:1},{t:'ไม่สลาย กลับเข้ากระเป๋า'}],{ent:x=>{if(!x||!x.y){invMenu(id);return say('ไม่สลาย')}const got=slDissolve(o.u);invMenu(true);say(got?'สลายวิญญาณแล้ว ได้เศษ '+got+' ก้อน มีเศษ '+slF(slCnt('slsh')):'ไม่พบวิญญาณดวงนี้แล้ว',1)},back:()=>{invMenu(id);say('ไม่สลาย')}})}
 /* ช่างหลอมศาสตรา: เลือกอุปกรณ์ในกระเป๋าที่จะย่อย */
 function slDisMenu(n,keep){const L=(Array.isArray(S.inv)?S.inv:[]).filter(s=>s&&slCanDis(s.id)).map(s=>{const r=slRk(s.id),st=Math.floor(+LV[s.id]||0);return{t:shortN(s.id)+' ระดับ'+SLG[r]+' จำนวน '+s.q+' ของ'+realmName(st)+' โอกาสได้วิญญาณร้อยละ '+Math.round(SLCH[r]*100)+' ไม่ได้วิญญาณได้เศษหิน '+(SLSH[r]+Math.floor(st/5))+' ถึง '+(SLSH[r]+Math.floor(st/5)+2)+' ก้อนต่อชิ้น ได้วิญญาณได้เศษครึ่งหนึ่งด้วย',id:s.id}});
- if(!L.length){mode='play';mn=null;return say('ไม่มีอุปกรณ์ในกระเป๋าที่ย่อยได้ ชิ้นที่สวมอยู่ถอดออกก่อน ของร้านหยกย่อยไม่ได้')}
- if(slBag().length>=SLMAX){mode='play';mn=null;return say('วิญญาณในกระเป๋าเต็ม '+SLMAX+' ดวง สลายดวงที่ไม่ใช้ก่อน กด I แล้ว Tab ไปหมวดวิญญาณอุปกรณ์ กด Delete')}
+ if(!L.length){mode='play';mn=null;return say('ไม่มีอุปกรณ์ในกระเป๋าที่ย่อยได้ ชิ้นที่สวมอยู่ถอดออกก่อน')}
+ if(slBag().length>=SLMAX){mode='play';mn=null;return say('วิญญาณในกระเป๋าเต็ม '+SLMAX+' ดวง สลายดวงที่ไม่ใช้ก่อน')}
  slOpen((n&&n.n?n.n+' ':'')+'ย่อยอุปกรณ์ในกระเป๋า ได้วิญญาณอุปกรณ์หรือเศษหินล้างวิญญาณ ของที่ย่อยหายถาวร',L,{ent:x=>{if(!x)return;const id=x.id,ix=mn?mn.i:0,have=slCnt(id);if(!slCanDis(id))return say('ไม่มีของชิ้นนี้แล้ว');
    const go=q=>{menu('ยืนยันย่อย '+shortN(id)+' '+q+' ชิ้น ของหายถาวร',[{t:'ยืนยัน ย่อย '+shortN(id)+' '+q+' ชิ้น',y:1},{t:'ไม่ย่อย กลับ'}],{ent:y=>{if(!y||!y.y)return slDisMenu(n,ix);const R0=slDisN(id,q);if(!R0.n){slDisMenu(n,ix);return say('ย่อยไม่สำเร็จ')}
      try{R0.souls.length?sfx('levelup'):sfx('buy')}catch(e){}try{save()}catch(e){}const sTxt=R0.souls.length?' ได้'+R0.souls.map(slLine).join(' และ'):' ไม่ได้วิญญาณ';
      if(slCnt(id)>0||(Array.isArray(S.inv)&&S.inv.some(s=>s&&slCanDis(s.id))))slDisMenu(n,ix,1);else{mode='play';mn=null}
-     say('ย่อย '+shortN(id)+' '+R0.n+' ชิ้น'+sTxt+(R0.sh?' ได้เศษหินล้างวิญญาณ '+R0.sh+' ก้อน':'')+(R0.n<q?' (วิญญาณในกระเป๋าเต็ม หยุดย่อย)':'')+' มีวิญญาณในกระเป๋า '+slBag().length+' ดวง เศษ '+slF(slCnt('slsh'))+' ก้อน',1)},back:()=>slDisMenu(n,ix)})};
+     say('ย่อย '+shortN(id)+' '+R0.n+' ชิ้น'+sTxt+(R0.sh?' ได้เศษหินล้างวิญญาณ '+R0.sh+' ก้อน':'')+(R0.n<q?' วิญญาณในกระเป๋าเต็ม หยุดย่อย':''),1)},back:()=>slDisMenu(n,ix)})};
    if(have>1)return qtyMenu('ย่อย '+shortN(id)+' กี่ชิ้น มี '+have+' ชิ้น',have,'ชิ้น',null,go);go(1)},back:()=>{mode='play';mn=null;say('ปิดเมนู')}},keep,arguments[2])}
 
 const enTxt=id=>enh(id)?' +'+enh(id):'';
@@ -388,7 +388,7 @@ function eqXf167(nid,oid){XF167.msg='';try{if(!nid||!oid||nid===oid||!I[nid]||!I
  try{const IN=S.ins;if(IN&&typeof IN==='object'&&(+IN[oid]||0)>0){const cp=5+etier(nid);IN[nid]=Math.max(Math.min(Math.floor(+IN[oid]),cp),Math.floor(+IN[nid]||0));delete IN[oid]}}catch(e){}
  XF167.n++;XF167.last=oid+'>'+nid+' +'+la;XF167.msg=' ระดับหลอม +'+la+' ย้ายจาก'+shortN(oid)+'มาที่ชิ้นนี้ให้แล้ว ไม่ใช้หิน ชิ้นเดิมกลับเป็น +0'}catch(e){XF167.err++;try{bugLog('ย้ายระดับหลอมตอนสวม',String(e&&e.message||e))}catch(x){}}}
 function equipAcc(id){const d=I[id];if(!d||d.u!=='acc')return;if(!lvOk(id))return;if(!remN(id,1))return say('ไม่มีของชิ้นนี้แล้ว');const old=accOf(d.slot);if(old)add(old,1);S.acc[d.slot]=id;eqXf167(id,old);try{save()}catch(e){}/* รอบ 192: เสียงไอเทมของตัวเองดังแล้ว ไม่ซ้อนเสียงสวม */
- say('สวม'+ACSL[d.slot]+' '+d.n+enTxt(id)+(old?' ถอด'+I[old].n+'เข้ากระเป๋า':'')+' โจมตีรวม '+atk().toLocaleString('en-US')+' ป้องกันรวม '+defn())}
+ say('สวม'+ACSL[d.slot]+' '+d.n+enTxt(id)+(old?' ถอด'+I[old].n:'')+' โจมตีรวม '+atk().toLocaleString('en-US')+' ป้องกันรวม '+defn())}
 
 //#endregion [game 001090]
 
@@ -422,7 +422,7 @@ function payMenu(total,label,onPay,back){
 // ร้านค้า: แต่ละร้านขายเฉพาะของในขั้นใหญ่ของร้านนั้น
 const SH9={},TC9={};
 function shop9(n,key){const T=SH9[key];
- menu('ร้าน '+n.n+' สินค้า'+(T.lab||('ระดับ'+MAJOR[T.tier]))+' (มี '+wallet9()+')',(RECIPES[key]&&RECIPES[key].length?[{t:'สร้างของที่ร้านนี้ ใช้วัตถุดิบที่เก็บได้',craft:1}]:[]).concat(T.list.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+' — '+descOf(id,1)+(LV[id]?' (ต้องถึง'+realmName(LV[id])+')':''),id}))),{ent:x=>{
+ menu('ร้าน '+n.n+' สินค้า'+(T.lab||('ระดับ'+MAJOR[T.tier]))+' มี '+wallet9(),(RECIPES[key]&&RECIPES[key].length?[{t:'สร้างของที่ร้านนี้ ใช้วัตถุดิบที่เก็บได้',craft:1}]:[]).concat(T.list.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+' — '+descOf(id,1)+(LV[id]?' (ต้องถึง'+realmName(LV[id])+')':''),id}))),{ent:x=>{
   if(x.craft)return craftMenu(key,n);
   if(!lvOk(x.id,1))return;const ix=mn.i;
   ask('ซื้อ '+I[x.id].n+' กี่ชิ้น',v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}
@@ -432,7 +432,7 @@ function teach9(n,key){const T=TC9[key];
  const back=ix=>()=>{teach9(n,key);if(mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}};
  const svc=(T.svc?T.svc():[]).concat(T.heal?[['hp','รักษาเลือดจนเต็ม'],['qi','ฟื้นปราณจนเต็ม'],['both','รักษาเลือดและปราณจนเต็ม']].map(([w,t])=>({t:t+' ราคา '+priceFull(hfee()),f:()=>{const ix=mn.i;payMenu(hfee(),t,()=>{if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+Math.floor(S.hp)+' ปราณ '+Math.floor(S.qi))},back(ix))}})):[]);
  const it=svc.map(s=>({t:s.t,s})).concat(T.ids.map(id=>({t:SK[id].n+' — '+skInfo(id)+' ราคา '+priceFull(SKT[id].pr)+' ต้องถึง '+realmName(SKT[id].lv)+(S.known.includes(id)?' (เรียนแล้ว)':'')+skDesc(id),id})));
- menu(n.n+(T.tier!=null?' สอนวิชาระดับ'+MAJOR[T.tier]:' สอนวิชา')+' (มี '+wallet9()+')',it,{ent:x=>{
+ menu(n.n+(T.tier!=null?' สอนวิชาระดับ'+MAJOR[T.tier]:' สอนวิชา')+' มี '+wallet9(),it,{ent:x=>{
   if(x.s)return x.s.f();const id=x.id,K=SKT[id];
   if(T.need&&S.sect!==T.need)return say('ศิษย์ของสำนักนี้เท่านั้นที่เรียนวิชานี้ได้');
   if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');
@@ -489,7 +489,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
  const insB=k=>INS.reduce((a,x)=>((S.kills||0)>=x.k&&x.b[k])?a+x.b[k]:a,1);
  const _sB=sectB;sectB=function(k){return _sB(k)*insB(k)};
  KILLH.push(m=>{S.kills=(S.kills||0)+1;
-  const n=insCnt();if(n>(S.insN||0)){S.insN=n;const x=INS[n-1];say('ฝึกฝนจากการต่อสู้ ได้ใจยุทธ์ '+x.n+' '+x.d+' (สังหารครบ '+x.k+' ตัว)');sfx('levelup')}});/* ใจยุทธ์: ตะขอหลังสังหาร (เดิมห่อ kill) */
+  const n=insCnt();if(n>(S.insN||0)){S.insN=n;const x=INS[n-1];say('ฝึกฝนจากการต่อสู้ ได้ใจยุทธ์ '+x.n+' '+x.d);sfx('levelup')}});/* ใจยุทธ์: ตะขอหลังสังหาร (เดิมห่อ kill) */
  A.insight=function(){const kl=S.kills||0;
   menu('ใจยุทธ์ สังหารสะสม '+kl+' ตัว',INS.map(x=>({t:x.n+' '+x.d+' '+(kl>=x.k?'ปลดล็อกแล้ว':'สังหาร '+Math.min(kl,x.k)+' จาก '+x.k+' ตัว')})))};
  const ydKey=()=>{const d=new Date((()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}})());/* รอบ 209: เวลาของเซิร์ฟเวอร์ ตรงกับ dayKey */d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};HOOK.ydKey=ydKey;
@@ -551,7 +551,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
   const n=plots();
   const it=[];for(let i=0;i<n;i++){const p=S.garden[i];
    it.push({t:'แปลงที่ '+(i+1)+' '+(!p?'ว่าง กดเพื่อปลูก':left(p)>0?'กำลังปลูก '+I[p.id].n+' อีก '+tm(left(p)):'พร้อมเก็บเกี่ยว '+I[p.id].n+' กดเพื่อเก็บ'),i})}
-  menu('สวนสมุนไพร '+n+' แปลง มีหินวิญญาณต่ำ '+Math.floor(S.gold/100)+' ก้อน ขั้นสูงขึ้นได้แปลงเพิ่ม',it,{ent:x=>{
+  menu('สวนสมุนไพร '+n+' แปลง มีหินวิญญาณต่ำ '+Math.floor(S.gold/100),it,{ent:x=>{
    const p=S.garden[x.i];
    if(!p)return gPlant(x.i);
    if(left(p)>0)return say('ยังไม่โต อีก '+tm(left(p)));
@@ -560,7 +560,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
    gOpen(x.i)}});
   if(ix!=null&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}}
  function gPlant(i){
-  menu('เลือกเมล็ดปลูกแปลงที่ '+(i+1)+' มีหินวิญญาณต่ำ '+Math.floor(S.gold/100)+' ก้อน',SEEDS.map(s=>({t:s.n+' ราคา '+s.c+' หินต่ำ โตใน '+s.m+' นาที ได้ '+I[s.id].n+' '+s.y[0]+' ถึง '+s.y[1]+' ชิ้น',s})).concat([{t:'กลับ',back:1}]),{ent:x=>{
+  menu('เลือกเมล็ด แปลงที่ '+(i+1)+' มีหินวิญญาณต่ำ '+Math.floor(S.gold/100),SEEDS.map(s=>({t:s.n+' ราคา '+s.c+' หินต่ำ โตใน '+s.m+' นาที ได้ '+I[s.id].n+' '+s.y[0]+' ถึง '+s.y[1]+' ชิ้น',s})).concat([{t:'กลับ',back:1}]),{ent:x=>{
    if(x.back)return gOpen(i);
    const s=x.s;if(S.gold<s.c*100)return say('หินวิญญาณไม่พอ ต้องใช้ '+s.c+' ก้อน');
    S.gold-=s.c*100;S.garden[i]={id:s.id,t:Date.now(),m:s.m,y:s.y,ready:0};sfx('buy');say('ปลูก '+I[s.id].n+' แล้ว โตใน '+s.m+' นาที');gOpen(i)}})}
@@ -688,7 +688,7 @@ try{
       if(e2)return say(e2+' ยันต์ยังอยู่ในกระเป๋า');
       const old=S.pname||'ผู้ฝึกตน';rem('rename_card');S.pname=nm;try{save()}catch(x){}
       try{sfx('levelup')}catch(x){}
-      say('เปลี่ยนชื่อสำเร็จ จาก '+old+' เป็น '+nm+' ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่นี้');
+      say('เปลี่ยนชื่อสำเร็จ เป็น '+nm+' ครั้งหน้าเข้าสู่ระบบด้วยชื่อนี้');
       try{if(mode==='menu'&&mn&&(mn.bag||mn.t==='กระเป๋า'))invMenu(true)}catch(x){}
      }catch(x){RN.busy=0;try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ ยันต์ยังอยู่ในกระเป๋า')}
     })})
@@ -719,8 +719,8 @@ try{
   if(S.food&&typeof S.food==='object')Object.keys(S.food).forEach(k=>{const e=S.food[k];if(!e||!(e.t>now)){delete S.food[k];if(!fdSaid[k]&&e&&e.t>now-5000)say('ผลของอาหาร '+FXN18[k]+' หมดแล้ว');fdSaid[k]=0}});
   if(S.boat&&(!S.fl||!I[S.boat]||!S.inv.some(a=>a&&a.id===S.boat))){const was=S.fl;S.boat=0;if(was){S.fl=false;say('ไม่มีเรือเหาะในกระเป๋าแล้ว ลงมายืนบนพื้น');flyFx(false)}}
   if(S.boat&&S.fl&&I[S.boat]){const id=S.boat,d=I[id],L=bfOf(id),nv=Math.max(0,L-d.burn*([.5,.75,1][((window.__SHENG||{}).lv||3)-1]||1));bfSet(id,nv);const sec=nv/d.burn;
-   if(!(nv>0)){S.boat=0;S.fl=false;flyFx(false);snd18('creaktree',.7);try{if(window.__SHIP)window.__SHIP.land(id,1)}catch(e){}say('หินวิญญาณในเรือหมดแล้ว ค่ายกลขับเคลื่อนดับ เรือเหาะลอยลงจอดที่พื้น ใช้เรือจากกระเป๋าแล้วเติมหินวิญญาณใหม่');try{save()}catch(e){}}
-   else{[600,300,60,10].forEach(t=>{if(sec<=t&&(L/d.burn)>t)say('หินวิญญาณในเรือเหลือบินได้อีก '+bfTime(id)+(t<=60?' รีบลงจอดหรือเติมหินวิญญาณ':''))})}}
+   if(!(nv>0)){S.boat=0;S.fl=false;flyFx(false);snd18('creaktree',.7);try{if(window.__SHIP)window.__SHIP.land(id,1)}catch(e){}say('หินวิญญาณในเรือหมดแล้ว เรือลงจอด เติมหินใหม่จากกระเป๋า');try{save()}catch(e){}}
+   else{[600,300,60,10].forEach(t=>{if(sec<=t&&(L/d.burn)>t)say('หินวิญญาณในเรือเหลือบินได้อีก '+bfTime(id)+(t<=60?' รีบเติมหรือลงจอด':''))})}}
   if(S.boat&&S.fl&&now-crT>4000+Math.random()*3000){crT=now;snd18(Math.random()<.6?'hullcreak':'creaktree',.22)}/* เรือไม้ลั่นเบาๆ ระหว่างบิน */
  }catch(e){bugLog('รอบที่ 19',e.message)}},1000);
  /* ทารกวิญญาณหนีร่าง: ตะขอรอดตาย (ไม่ทำงานระหว่างทัณฑ์สายฟ้า) */
@@ -728,7 +728,7 @@ try{
   S.sfT=now+k.rcd*1000;S.hp=Math.max(1,Math.round(mhp()*k.hp));delete S.poison;S.fear=0;S.med=false;LEV18=now+4000;let mv=0;
   try{const z0=zoneAt(S.x,S.y);if(z0&&!S.fl&&!(altFix()>0))for(let a=0;a<30&&!mv;a++){const ang=Math.random()*6.283,r=10-Math.floor(a/5),x=Math.round(S.x+Math.cos(ang)*r),y=Math.round(S.y+Math.sin(ang)*r),zz=zoneAt(x,y);if(r<3)break;if(zz&&zz.id===z0.id&&!solidAt(x,y)&&!(heightAt(x,y)>0)&&!(window.__AUDIO&&window.__AUDIO.waterSurf&&window.__AUDIO.waterSurf(x,y))&&!MS.some(m=>!m.dead&&m.x===x&&m.y===y)){mv=Math.round(Math.hypot(x-S.x,y-S.y));mp18('tpo');posAllow(2500);S.x=x;S.y=y;posNote()}}}catch(e){}
   snd18('bossimp',.6);snd18('levit',.7,.25);snd18('portal',.8,.5);snd18('tp_in',.6,1.1);setTimeout(()=>mp18('rev'),400);
-  say('ร่างกายถูกทำลาย ทารกวิญญาณลอยออกจากร่าง'+(mv?' เหาะหนีไป '+mv+' ก้าว':'')+' แล้วรวมปราณสร้างร่างใหม่ รอดตายด้วยเลือด '+Math.floor(S.hp)+' อสูรประชิดตีไม่ถึง 4 วินาที ใช้ได้อีกครั้งใน '+Math.round(k.rcd/60)+' นาที');return true}catch(e){return false}});
+  say('ร่างกายถูกทำลาย ทารกวิญญาณสร้างร่างใหม่ เลือด '+Math.floor(S.hp)+' ใช้ได้อีกใน '+Math.round(k.rcd/60)+' นาที');return true}catch(e){return false}});
  /* โหลดเสียงที่ระบบใหม่ใช้ไว้ล่วงหน้า */
  setTimeout(()=>{try{const AU=window.__AUDIO;if(AU&&AU.knWant&&AU.rs)['levit','blink','portal','whoosh','cast_heal','imp_heal','ward','buff','gong','throll','swell','swish','eat','drink','creaktree','coins','tp_in'].forEach(k=>{const L=AU.rs(k);if(L.length)AU.knWant(L)})}catch(e){}},4000);
  CHK.push(()=>{const o=[];
@@ -761,18 +761,18 @@ try{(()=>{
  /* ----- เมนูอุปกรณ์ (C) ครบ 8 ช่อง ----- */
  const SLOTS=[['wpn','อาวุธ'],['arm','เกราะ']].concat(ACSK.map(k=>[k,ACSL[k]]));
  const slotId=k=>k==='wpn'||k==='arm'?(S[k]&&I[S[k]]?S[k]:null):accOf(k);
- A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp(),mqi()))+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+F(defn())+' เลือดสูงสุด '+F(Math.round(mhp()))+' ลมปราณสูงสุด '+F(Math.round(mqi()))+' (พลังรวมคิดจาก โจมตี บวกป้องกัน 2 เท่า บวกเลือดสูงสุดหาร 10 คูณด้วย 1 บวกส่วนของป้องกัน บวกลมปราณสูงสุดหาร 20 ใส่ชุดดีที่สุดของขั้นนี้แบบยังไม่หลอม เลือดนับเกือบ 2 เท่า ป้องกันมากกว่านั้นจากการหลอม หรือชุดร้านหยก พลังรวมขึ้นตามป้องกัน ส่วนที่เกินขึ้นแบบรากที่สอง ป้องกัน 4 เท่าของอ้างอิง เลือดนับ 3 เท่า ป้องกันอ้างอิงของขั้นนี้ '+F(pw162Ref(S.step))+')',SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):'')+' กด Enter เลือก ถอด หรือฝังวิญญาณ',k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
+ A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp(),mqi()))+' โจมตี '+F(atk())+' ป้องกัน '+F(defn()),SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):'')+' กด Enter เลือก ถอด หรือฝังวิญญาณ',k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
  /* รอบ 164: ถอดของในช่อง (เดิมอยู่ใน Enter ของเมนู C ตอนนี้เป็นรายการแรกของเมนูช่อง) */
  const unequip22=k=>{const id=slotId(k);mode='play';mn=null;if(!id)return say('ช่องนี้ว่าง');const P0=window.__EQP121?window.__EQP121():null;
-   add(id,1);if(k==='wpn'||k==='arm')S[k]=null;else delete S.acc[k];try{save()}catch(e){}say('ถอด'+I[id].n+'เข้ากระเป๋าแล้ว'+(P0&&window.__EQD121?' '+window.__EQD121(P0):'')+' (ระดับหลอมยังติดอยู่กับของชิ้นนั้น'+(slSock()[k]?' วิญญาณยังฝังอยู่ในช่อง'+slN(k)+' ทำงานอีกครั้งเมื่อสวมของในช่องนี้':'')+')')};HOOK.unequip22=unequip22;/* รอบ 121: บอกค่าก่อนและหลังถอด */
+   add(id,1);if(k==='wpn'||k==='arm')S[k]=null;else delete S.acc[k];try{save()}catch(e){}say('ถอด'+I[id].n+'เข้ากระเป๋าแล้ว'+(P0&&window.__EQD121?' '+window.__EQD121(P0):'')+(slSock()[k]?' วิญญาณยังอยู่ในช่องนี้':''))};HOOK.unequip22=unequip22;/* รอบ 121: บอกค่าก่อนและหลังถอด */
  /* ----- หลอมยกระดับ ----- */
  const FEE=[100,2000,40000,1000000,20000000],cnt=id=>(S.inv.find(a=>a&&a.id===id)||{q:0}).q;
  const need=(id)=>{const L=enh(id)+1,t=etier(id);return{L,t,rf:stoneId(slotOfId(id)||'wpn',t),nrf:1+Math.floor(L/2),rc:L%5===0?'rc'+t:null,lk:(()=>{for(let k=t;k<5;k++)if(cnt('lk'+k)>0)return 'lk'+k;return 'lk'+t})(),fee:FEE[t]*L,ch:Math.min(100,(L<=3?100:Math.max(3,Math.round(100*Math.pow(.86,L-3))))+(window.__PRMFG?window.__PRMFG(id):0))}};/* รอบ 128 ชุดเกราะเซียนหลอมสำเร็จง่ายขึ้น 10% / รอบ 160 ตามระดับ ยอดเยี่ยม 10 สวรรค์ 15 ตำนาน 20 */
- function enhOne(id,host){const cap=ecap(id),cur=enh(id);if(cur>=cap){mode='play';mn=null}if(cur>=cap)return say(I[id].n+' หลอมถึงขั้นสูงสุด +'+cap+' แล้ว ของขั้นใหญ่สูงกว่าจึงหลอมได้สูงกว่านี้');
+ function enhOne(id,host){const cap=ecap(id),cur=enh(id);if(cur>=cap){mode='play';mn=null}if(cur>=cap)return say(I[id].n+' หลอมถึงขั้นสูงสุด +'+cap+' แล้ว');
   const q=need(id),lack=[];if(cnt(q.rf)<q.nrf)lack.push(I[q.rf].n+' '+cnt(q.rf)+'/'+q.nrf);if(q.rc&&cnt(q.rc)<1)lack.push(I[q.rc].n+' 0/1');
-  const txt='หลอม '+I[id].n+' จาก +'+cur+' เป็น +'+q.L+' ใช้ '+I[q.rf].n+' '+q.nrf+' ก้อน'+(q.rc?' และ'+I[q.rc].n+' 1 ก้อน':'')+' ค่าหลอม '+priceFull(q.fee)+' ถ้าสำเร็จค่าพลังจาก '+stTxt(id,cur)+' เป็น '+stTxt(id,cur+1)+' โอกาสสำเร็จ '+q.ch+'% ถ้าล้มเหลววัตถุดิบและค่าหลอมหาย แต่ระดับเดิมไม่ลด';
-  if(lack.length){mode='play';mn=null;return say(txt+' วัตถุดิบไม่พอ '+lack.join(' '))}
-  const lc=Math.min(100,q.ch+15),ops=[];if(q.ch<100&&cnt(q.lk)>0)ops.push({t:'เริ่มหลอมพร้อมแปะ'+I[q.lk].n+' (มี '+cnt(q.lk)+' แผ่น) โอกาสสำเร็จ '+lc+'%',a:'luck'});ops.push({t:'เริ่มหลอมโดยไม่แปะยันต์ โอกาสสำเร็จ '+q.ch+'%',a:'go'});if(q.ch<100&&cnt(q.lk)<1)ops.push({t:'ไม่มียันต์ฟ้าประทานโชคขั้น'+ACT22[q.t]+'ขึ้นไป ซื้อได้ที่ช่างหลอมศาสตรา (เพิ่มโอกาส 15%)',a:'x'});/* รอบ 141: หินหลอมจากร้านหยก (สวรรค์ 100% / เสริมโชค +15% / รักษาวัตถุดิบ) */const PC9=window.__PCON;if(PC9&&q.ch<100){const hl=cnt(q.lk)>0,nm=id=>I[id].n.replace(' (ร้านหยก)','')+' (มี '+PC9.cnt(id)+' ก้อน)';PC9.fg().forEach(ps=>{
+  const txt='หลอม '+I[id].n+' +'+cur+' เป็น +'+q.L+' ใช้ '+I[q.rf].n+' '+q.nrf+' ก้อน'+(q.rc?' และ'+I[q.rc].n+' 1 ก้อน':'')+' ค่าหลอม '+priceFull(q.fee)+' ค่าพลัง '+stTxt(id,cur)+' เป็น '+stTxt(id,cur+1)+' โอกาส '+q.ch+'% พลาดเสียวัตถุดิบและค่าหลอม ระดับไม่ลด';
+  if(lack.length){mode='play';mn=null;return say('วัตถุดิบไม่พอ '+lack.join(' '))}
+  const lc=Math.min(100,q.ch+15),ops=[];if(q.ch<100&&cnt(q.lk)>0)ops.push({t:'เริ่มหลอมพร้อมแปะ'+I[q.lk].n+' (มี '+cnt(q.lk)+' แผ่น) โอกาสสำเร็จ '+lc+'%',a:'luck'});ops.push({t:'เริ่มหลอมโดยไม่แปะยันต์ โอกาสสำเร็จ '+q.ch+'%',a:'go'});if(q.ch<100&&cnt(q.lk)<1)ops.push({t:'ไม่มียันต์ฟ้าประทานโชคขั้น'+ACT22[q.t]+'ขึ้นไป ซื้อได้ที่ช่างหลอมศาสตรา',a:'x'});/* รอบ 141: หินหลอมจากร้านหยก (สวรรค์ 100% / เสริมโชค +15% / รักษาวัตถุดิบ) */const PC9=window.__PCON;if(PC9&&q.ch<100){const hl=cnt(q.lk)>0,nm=id=>I[id].n.replace(' (ร้านหยก)','')+' (มี '+PC9.cnt(id)+' ก้อน)';PC9.fg().forEach(ps=>{
    if(ps==='cfgsure')ops.unshift({t:'ใช้'+nm(ps)+' สำเร็จแน่นอน 100%',a:'p',ps});
    if(ps==='cfg15'){ops.unshift({t:'ใช้'+nm(ps)+' โอกาสสำเร็จ '+Math.min(100,q.ch+15)+'%',a:'p',ps});if(hl)ops.unshift({t:'ใช้'+nm(ps)+' และแปะ'+I[q.lk].n+' โอกาสสำเร็จ '+Math.min(100,q.ch+30)+'%',a:'p',ps,L:1})}
    if(ps==='cfgsafe'){ops.unshift({t:'ใช้'+nm(ps)+' โอกาส '+q.ch+'% ถ้าล้มเหลววัตถุดิบได้คืน',a:'p',ps});if(hl)ops.unshift({t:'ใช้'+nm(ps)+' และแปะ'+I[q.lk].n+' โอกาส '+lc+'% ถ้าล้มเหลววัตถุดิบและยันต์ได้คืน',a:'p',ps,L:1})}})}
@@ -784,14 +784,14 @@ try{(()=>{
     let sv=0;if(!ok&&ps==='cfgsafe'){add(q.rf,q.nrf);if(q.rc)add(q.rc,1);if(useL)add(q.lk,1);sv=1}try{save()}catch(e){}forgeShow(id,cur,q.L,ok,ch,useL?q.lk:null,sv,ps)},()=>{mode='play';mn=null})}})}
  /* การหลอม: สุ่มเวลา 2.5 ถึง 6 วินาที เสียงเครื่องสูบลม ไฟปะทุ ค้อนตีทั่งเป็นจังหวะสุ่ม แล้วจึงเฉลยผล (ผลถูกบันทึกทันทีตั้งแต่เริ่ม กันรีเฟรชหนี) */
  function forgeShow(id,cur,L,ok,ch,lk,sv,ps){window.__FORGING=1;const D=2500+Math.random()*3500,T=[];const at=(ms,f)=>T.push(setTimeout(()=>{try{f()}catch(e){}},ms));
-  sd('bellows',.7);at(250,()=>sd('crackle',.5));at(500,()=>sd('firechg',.45));mp18('craft');say('เริ่มหลอม '+shortN(id)+' +'+cur+' ไป +'+L+(lk?' แปะ'+shortN(lk)+'แล้ว':'')+(ps&&I[ps]?' ใช้'+I[ps].n.replace(' (ร้านหยก)','')+'แล้ว':'')+' โอกาส '+ch+'% เตาหลอมลุกโชน รอฟังเสียงค้อน');
+  sd('bellows',.7);at(250,()=>sd('crackle',.5));at(500,()=>sd('firechg',.45));mp18('craft');say('เริ่มหลอม '+shortN(id)+' +'+cur+' ไป +'+L+' โอกาส '+ch+'%');
   let t=700,n=0;while(t<D-500){const k=n%3===2?'hammer':'anvil';at(t,()=>sd(k,.55+Math.random()*.2));t+=300+Math.random()*550;n++}
   at(D*.55,()=>sd('bellows',.5));at(D-350,()=>sd('swell',.5));
-  at(D,()=>{window.__FORGING=0;if(ok){sd('ring',.75);sd('levelup',.6);if(L%5===0)at(300,()=>sd('gong',.7));mp18('capdone');say('หลอมสำเร็จ '+shortN(id)+' +'+L+' ค่าพลังชิ้นนี้จาก '+stTxt(id,cur)+' เพิ่มเป็น '+stTxt(id,L)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn());BQ.ev('enh')}
-   else{sd('iceshat',.7);at(150,()=>sd('thud_b',.6));at(350,()=>sd('fizzle',.7));mp18('brkfail');say('หลอมล้มเหลว ศาสตราสะท้านแตกประกาย '+shortN(id)+' ยังเป็น +'+cur+(sv?' หินหลอมรักษาวัตถุดิบทำงาน วัตถุดิบ'+(lk?'และยันต์':'')+'ได้คืนครบ เสียเฉพาะค่าหลอม':' วัตถุดิบและค่าหลอมสูญไป'))}});
+  at(D,()=>{window.__FORGING=0;if(ok){sd('ring',.75);sd('levelup',.6);if(L%5===0)at(300,()=>sd('gong',.7));mp18('capdone');say('หลอมสำเร็จ '+shortN(id)+' +'+L+' '+stTxt(id,cur)+' เป็น '+stTxt(id,L));BQ.ev('enh')}
+   else{sd('iceshat',.7);at(150,()=>sd('thud_b',.6));at(350,()=>sd('fizzle',.7));mp18('brkfail');say('หลอมล้มเหลว '+shortN(id)+' ยังเป็น +'+cur+(sv?' วัตถุดิบ'+(lk?'และยันต์':'')+'ได้คืนครบ':' วัตถุดิบและค่าหลอมหาย'))}});
   at(D+8000,()=>{window.__FORGING=0})}
- function enhMenu(host){const L=SLOTS.map(([k,n])=>({k,n,id:slotId(k)})).filter(x=>x.id);if(!L.length)return say('ยังไม่ได้สวมอุปกรณ์ สวมอาวุธ เกราะ หรือเครื่องประดับก่อน แล้วมาหลอม');
-  menu((host&&host.n||'ช่างหลอมศาสตรา')+' เลือกอุปกรณ์ที่สวมอยู่เพื่อหลอมยกระดับ',L.map(x=>({t:x.n+': '+shortN(x.id)+' +'+enh(x.id)+' จาก +'+ecap(x.id)+' ตอนนี้ '+stTxt(x.id),id:x.id})),{ent:x=>enhOne(x.id,host)})}
+ function enhMenu(host){const L=SLOTS.map(([k,n])=>({k,n,id:slotId(k)})).filter(x=>x.id);if(!L.length)return say('ยังไม่ได้สวมอุปกรณ์');
+  menu((host&&host.n||'ช่างหลอมศาสตรา')+' เลือกชิ้นที่จะหลอม',L.map(x=>({t:x.n+': '+shortN(x.id)+' +'+enh(x.id)+' จาก +'+ecap(x.id)+' ตอนนี้ '+stTxt(x.id),id:x.id})),{ent:x=>enhOne(x.id,host)})}
  window.__ENH={menu:enhMenu,need};
  /* ----- ร้านของรอบที่ 22 ----- */
  function buyQty(id,back){const d=I[id];if(!lvOk(id,1))return;let wl=0;try{ST9.forEach(x=>{wl+=(Number(CUR[x.k][1]())||0)*x.u})}catch(e){}const mx=Math.min(1e9,Math.floor(wl/Math.max(1,d.p)));if(mx<1)return say('หินวิญญาณไม่พอซื้อ'+shortN(id)+' ราคาชิ้นละ '+priceFull(d.p));/* รอบที่ 55: ซื้อได้เท่าที่เงินพอ ไม่จำกัด 99 */qtyMenu('ซื้อ'+shortN(id)+' กี่ชิ้น ชิ้นละ '+priceFull(d.p),mx,'ชิ้น',null,q=>{q=Math.floor(Number(q));if(!(q>=1))return say('ยกเลิก');
@@ -799,11 +799,12 @@ try{(()=>{
  function shopList(n,title,ids){menu(n.n+' '+title,ids.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+(LV[id]>S.step?' (ต้องถึง'+realmName(LV[id])+')':''),id})),{ent:x=>buyQty(x.id)})}
  const accIds=maxT=>{const o=[];for(let t=0;t<=maxT;t++)ACSK.forEach(sl=>o.push('ac_'+sl+t));return o};
  const stT=t=>ESK.map(sl=>stoneId(sl,t)).concat(['rc'+t,'lk'+t]);
+ const FGHL=['หลอมได้ทุกชิ้นที่สวมอยู่ แต่ละชั้นค่าพลังเพิ่ม 10%','หลอมได้ถึง +5 ที่ขั้นหลอมรวมลมปราณ สร้างรากฐาน +10 แก่นทองคำ +15 วิญญาณแรกเริ่ม +20 เทพแปลงกาย +25','อาวุธใช้ศิลาหลอมศาสตรา เกราะใช้เกล็ดเหล็กหลอมเกราะ','หมวกใช้ผลึกหลอมมงกุฎ รองเท้าใช้ขนวิหคหลอมรองเท้า','เข็มขัดใช้เอ็นอสูรหลอมเข็มขัด กำไลใช้หยกหลอมกำไล','แหวนใช้ผลึกดาราหลอมแหวน สร้อยคอใช้ไข่มุกหลอมสร้อยคอ','วัตถุดิบต้องเป็นขั้นเดียวกับของ','ชั้นที่ 5 10 15 20 25 ใช้แก่นหลอมสวรรค์เพิ่ม','หลอมถึง +3 สำเร็จแน่นอน จากนั้นยิ่งสูงยิ่งยาก','โอกาสที่ +5 ราว 74% +10 ราว 35% +15 ราว 16% +20 ราว 8% +25 ราว 4%','ล้มเหลวเสียวัตถุดิบและค่าหลอม แต่ระดับไม่ลด','แปะยันต์ฟ้าประทานโชค โอกาสเพิ่ม 15%','ศิลาหลอมได้จากอสูร บอส หีบสมบัติลับ และภารกิจค่าหัว'];
  function forgeNpc(n,village){const st=stT(0);
   menu(n.n,[{t:'หลอมยกระดับอุปกรณ์ที่สวมอยู่',a:'up'},{t:'ย่อยอุปกรณ์ที่ไม่ใช้ ได้วิญญาณอุปกรณ์หรือเศษหินล้างวิญญาณ',a:'sldis'},{t:'ย่อยชุดร้านหยกที่ไม่ใช้ ได้วิญญาณระดับยอดเยี่ยม สวรรค์ หรือตำนานแน่นอน',a:'pdis'},{t:'หลอมเศษหินล้างวิญญาณ '+SLEX+' ก้อน เป็นหินล้างวิญญาณ 1 ก้อน (มีเศษ '+slF(slCnt('slsh'))+' ก้อน)',a:'slex'},{t:'ซื้อศิลาหลอม แก่นหลอมสวรรค์ และยันต์ฟ้าประทานโชค',a:'buy'},{t:'ฟังวิธีหลอม',a:'help'},{t:'ฟังวิธีใช้วิญญาณอุปกรณ์',a:'slh'}],{ent:x=>{
-   if(x.a==='sldis')return slDisMenu(n);if(x.a==='pdis')return window.__PFEQ?window.__PFEQ.dis(n):say('ระบบชุดร้านหยกยังไม่พร้อม');if(x.a==='slex')return slExMenu();if(x.a==='slh'){mode='play';mn=null;return say(SLHELP)}/* รอบ 164 */
-   if(x.a==='up')return enhMenu(n);if(x.a==='buy'){if(village)return shopList(n,'วัตถุดิบหลอมระดับหลอมรวมลมปราณ',st);return menu(n.n+' เลือกระดับวัตถุดิบหลอม',[0,1,2,3,4].map(t=>({t:'วัตถุดิบหลอมระดับ'+TN(t),tr:t})),{ent:y=>shopList(n,'วัตถุดิบหลอมระดับ'+TN(y.tr),stT(y.tr))})/* รอบที่ 62: เดิมคีย์ t ซ้ำ ชื่อรายการกลายเป็นเลข 0 ถึง 4 */}mode='play';mn=null;
-   say('หลอมยกระดับได้ทุกชิ้นที่สวมอยู่ อาวุธ เกราะ หมวก รองเท้า เข็มขัด กำไล แหวน สร้อยคอ ของขั้นหลอมรวมลมปราณหลอมได้ถึง +5 สร้างรากฐาน +10 แก่นทองคำ +15 วิญญาณแรกเริ่ม +20 เทพแปลงกาย +25 หลอมแต่ละชั้นค่าพลังเพิ่ม 10% แต่ละช่องใช้วัตถุดิบต่างกัน อาวุธใช้ศิลาหลอมศาสตรา เกราะใช้เกล็ดเหล็กหลอมเกราะ หมวกใช้ผลึกหลอมมงกุฎ รองเท้าใช้ขนวิหคหลอมรองเท้า เข็มขัดใช้เอ็นอสูรหลอมเข็มขัด กำไลใช้หยกหลอมกำไล แหวนใช้ผลึกดาราหลอมแหวน สร้อยคอใช้ไข่มุกหลอมสร้อยคอ ต้องเป็นขั้นเดียวกับของ ชั้นที่ 5 10 15 20 25 ใช้แก่นหลอมสวรรค์เพิ่ม หลอมถึง +3 สำเร็จแน่นอน จากนั้นยิ่งสูงยิ่งยาก +5 ราว 74% +10 ราว 35% +15 ราว 16% +20 ราว 8% +25 ราว 4% ล้มเหลววัตถุดิบและค่าหลอมหาย แต่ระดับไม่ลด แปะยันต์ฟ้าประทานโชคเพิ่มโอกาสได้อีก 15% ศิลาหลอมได้จากอสูร บอส หีบสมบัติลับ และภารกิจค่าหัว')}})}
+   if(x.a==='sldis')return slDisMenu(n);if(x.a==='pdis')return window.__PFEQ?window.__PFEQ.dis(n):say('ระบบชุดร้านหยกยังไม่พร้อม');if(x.a==='slex')return slExMenu();if(x.a==='slh')return readL('วิธีใช้วิญญาณอุปกรณ์',SLHELP,()=>forgeNpc(n,village));/* รอบ 164 */
+   if(x.a==='up')return enhMenu(n);if(x.a==='buy'){if(village)return shopList(n,'วัตถุดิบหลอมระดับหลอมรวมลมปราณ',st);return menu(n.n+' เลือกระดับวัตถุดิบหลอม',[0,1,2,3,4].map(t=>({t:'วัตถุดิบหลอมระดับ'+TN(t),tr:t})),{ent:y=>shopList(n,'วัตถุดิบหลอมระดับ'+TN(y.tr),stT(y.tr))})/* รอบที่ 62: เดิมคีย์ t ซ้ำ ชื่อรายการกลายเป็นเลข 0 ถึง 4 */}
+   readL('วิธีหลอม',FGHL,()=>forgeNpc(n,village))}})}
  function gearNpc(n,village){if(village)return shopList(n,'เครื่องประดับระดับหลอมรวมลมปราณ',accIds(0));
   menu(n.n,[0,1,2,3,4].map(t=>({t:'เครื่องประดับระดับ'+TN(t),tr:t})).concat([{t:'อาวุธและเกราะระดับเทพแปลงกาย',d:1}]),{ent:x=>{if(x.d)return shopList(n,'อาวุธและเกราะระดับเทพแปลงกาย',['wpn_d1','wpn_d2','wpn_d3','arm_d1','arm_d2','arm_d3']);shopList(n,'เครื่องประดับระดับ'+TN(x.tr),ACSK.map(sl=>'ac_'+sl+x.tr))}})}
  /* ----- กระดานภารกิจค่าหัว ----- */
@@ -822,7 +823,7 @@ try{(()=>{
    else L.push({id,ty:'boss',t,k:z.boss[0],z:z.id,n:1,m:4,p:0})};
   for(let i=0;i<9;i++)mk(T);if(T>0)for(let i=0;i<4;i++)mk(T-1);L.push({id:'b'+(n++),ty:'enh',t:T,n:2,m:1.2,p:0});L.forEach(q=>{q.ss=ESK[Math.floor(r()*ESK.length)]});return L}
  const BQ={get(){const d=dayKey();if(!S.bq||typeof S.bq!=='object'||S.bq.d!==d||S.bq.T!==myT()||!Array.isArray(S.bq.L)){const keep=S.bq&&S.bq.d===d&&Array.isArray(S.bq.L)?S.bq.L.filter(q=>q&&q.acc):[];S.bq={d,T:myT(),L:keep.concat(genTasks().filter(q=>!keep.some(k=>k.id===q.id)))}}if(S.bq.L.some(q=>!q.got&&!zOk(q)))S.bq.L=S.bq.L.filter(q=>q.got||zOk(q));return S.bq},
-  ev(kind,a){try{const B=BQ.get();B.L.forEach(q=>{if(!q.acc||q.got||q.p>=q.n)return;if((kind==='kill'&&q.ty==='kill'&&q.k===a)||(kind==='kill'&&q.ty==='boss'&&q.k===a)||(kind==='enh'&&q.ty==='enh')||(kind==='med'&&q.ty==='med')||(kind==='go'&&q.ty==='go'&&q.id===a)){q.p=Math.min(q.n,q.p+1);if(q.p>=q.n){sd('questdone',.6);say('ภารกิจค่าหัวสำเร็จ: '+tTxt(q,1)+' กลับไปส่งที่กระดานภารกิจค่าหัว')}}})}catch(e){bugLog('ภารกิจค่าหัว',e.message)}}};
+  ev(kind,a){try{const B=BQ.get();B.L.forEach(q=>{if(!q.acc||q.got||q.p>=q.n)return;if((kind==='kill'&&q.ty==='kill'&&q.k===a)||(kind==='kill'&&q.ty==='boss'&&q.k===a)||(kind==='enh'&&q.ty==='enh')||(kind==='med'&&q.ty==='med')||(kind==='go'&&q.ty==='go'&&q.id===a)){q.p=Math.min(q.n,q.p+1);if(q.p>=q.n){sd('questdone',.6);say('ภารกิจค่าหัวสำเร็จ: '+tTxt(q,1)+' กลับไปส่งที่กระดาน')}}})}catch(e){bugLog('ภารกิจค่าหัว',e.message)}}};
  const zn=id=>(Z.find(z=>z.id===id)||{n:''}).n;
  function tTxt(q,short){const pr=q.ty==='give'?'มี '+Math.min(q.n,cnt(q.k))+'/'+q.n:q.ty==='med'?Math.floor(q.p/60)+'/'+Math.floor(q.n/60)+' นาที':q.p+'/'+q.n;
   const s=q.ty==='kill'?'ล่า'+MD[q.k].n+' '+q.n+' ตัว ที่'+zn(q.z):q.ty==='boss'?'ปราบ'+MD[q.k].n+' ที่'+zn(q.z)+' (รวมตี้)':q.ty==='give'?'ส่ง'+shortN(q.k)+' '+q.n+' ชิ้น (ได้จากอสูรที่'+zn(q.z)+')':q.ty==='go'?'สำรวจ'+q.k+' ที่'+zn(q.z):q.ty==='med'?'นั่งสมาธิ '+Math.floor(q.n/60)+' นาที':'หลอมยกระดับอุปกรณ์สำเร็จ '+q.n+' ครั้ง';
@@ -886,9 +887,9 @@ try{(()=>{
  function wayTxt(q,setG){const z=q.z&&Z.find(a=>a.id===q.z),here=zoneAt(S.x,S.y),inZ=!!(z&&here&&here.id===z.id);
   if(q.ty==='med')return 'นั่งสมาธิที่ไหนก็ได้ กด Z นับเวลาเฉพาะตอนนั่งสมาธิ';if(q.ty==='enh')return 'ไปที่ช่างหลอมศาสตราในหมู่บ้านหรือเมืองหลวง หรือห้องหลอมศาสตราในเรือเหาะ หลอมสำเร็จครบแล้วภารกิจเสร็จ';
   if(!z)return '';const zt='เขต '+z.n+' (เข้าได้ตั้งแต่'+realmName(z.min||0)+')';
-  if(q.ty==='go'){if(inZ){if(setG){goal={x:q.x,y:q.y,n:'จุดสำรวจภารกิจ '+q.k,z:z.id};GQ[q.id]=dayKey()}return 'จุดสำรวจ '+q.k+' อยู่ในเขตนี้ '+rel(q.x-S.x,q.y-S.y)+' ห่าง '+Math.round(Math.hypot(q.x-S.x,q.y-S.y))+' ก้าว'+(setG?' ตั้งเป้าให้แล้ว กด Shift N เดินไปอัตโนมัติ':'')+' เดินไปให้ห่างไม่เกิน 4 ก้าวภารกิจจะสำเร็จเอง'}
-   return 'จุดสำรวจ '+q.k+' อยู่ใน'+zt+' เดินทางไปที่เขตนั้นก่อน พอเข้าเขตแล้วเกมจะบอกทางและตั้งเป้าให้เอง'}
-  const mk=q.ty==='give'?'อสูรในเขตนั้น':MD[q.k]?MD[q.k].n:'อสูร';return (q.ty==='give'?'เก็บ'+shortN(q.k)+'จาก'+mk:(q.ty==='boss'?'ปราบ':'ล่า')+mk)+' ที่'+zt+(inZ?' เจ้าอยู่ในเขตนี้แล้ว กด A ดูเรดาร์อสูร':'')+(q.ty==='give'?' แล้วนำมาส่งที่กระดานภารกิจค่าหัว':'')}
+  if(q.ty==='go'){if(inZ){if(setG){goal={x:q.x,y:q.y,n:'จุดสำรวจภารกิจ '+q.k,z:z.id};GQ[q.id]=dayKey()}return 'จุดสำรวจ '+q.k+' '+rel(q.x-S.x,q.y-S.y)+(setG?hintS('bqgo','กด Shift N เดินไป',''):'')}
+   return 'จุดสำรวจ '+q.k+' อยู่ใน'+zt+' ไปที่เขตนั้นก่อน'}
+  const mk=q.ty==='give'?'อสูรในเขตนั้น':MD[q.k]?MD[q.k].n:'อสูร';return (q.ty==='give'?'เก็บ'+shortN(q.k)+'จาก'+mk:(q.ty==='boss'?'ปราบ':'ล่า')+mk)+' ที่'+(inZ?'เขตนี้':zt)+(q.ty==='give'?' แล้วนำมาส่งที่กระดาน':'')}
  const GQ={};let lastZ='';
  setInterval(()=>{try{if(mode!=='play'||!S.bq||!Array.isArray(S.bq.L))return;const z=zoneAt(S.x,S.y);if(!z){lastZ='';return}if(z.id===lastZ)return;lastZ=z.id;
   const L=S.bq.L.filter(q=>q.acc&&!q.got&&q.p<q.n&&q.z===z.id);if(!L.length)return;const g=L.find(q=>q.ty==='go');
@@ -935,22 +936,22 @@ try{(()=>{/* รอบที่ 38: หินเคลื่อนย้าย�
  const own=id=>cnt(id)>0||S.wpn===id||S.arm===id||(S.acc&&Object.keys(S.acc).some(k=>S.acc[k]===id));
  const snd=(k,g,at)=>{try{snd18(k,g,at)}catch(e){}};
  function buy(n){ask('ซื้อหินเคลื่อนย้ายความเข้มกี่ก้อน ก้อนละ '+priceTxt(XP)+' พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));mode='play';if(!(q>=1&&q<=1e9))return say('ยกเลิก');const tot=XP*q*100;
-   if(!((Number(S.gold)||0)>=tot))return say('หินวิญญาณไม่พอ ต้องใช้ '+priceTxt(XP*q));S.gold-=tot;add(XID,q);try{sfx('pick')}catch(e){}try{save()}catch(e){}say('ซื้อหินเคลื่อนย้ายความเข้ม '+q+' ก้อน จ่าย '+priceTxt(XP*q)+' ตอนนี้มี '+cnt(XID)+' ก้อน')})}
- function xfer(n){if(cnt(XID)<1&&!(window.__PRMX&&window.__PRMX()))return say('ต้องมีหินเคลื่อนย้ายความเข้ม 1 ก้อน ซื้อได้ที่ช่างหลอมศาสตรา ก้อนละ '+priceTxt(XP)+' หรือได้จากบอส');
+   if(!((Number(S.gold)||0)>=tot))return say('หินวิญญาณไม่พอ ต้องใช้ '+priceTxt(XP*q));S.gold-=tot;add(XID,q);try{sfx('pick')}catch(e){}try{save()}catch(e){}say('ซื้อหินเคลื่อนย้ายความเข้ม '+q+' ก้อน จ่าย '+priceTxt(XP*q)+' มี '+cnt(XID)+' ก้อน')})}
+ function xfer(n){if(cnt(XID)<1&&!(window.__PRMX&&window.__PRMX()))return say('ต้องมีหินเคลื่อนย้ายความเข้ม 1 ก้อน ซื้อก้อนละ '+priceTxt(XP));
   const src=Object.keys(S.enh||{}).filter(id=>I[id]&&enh(id)>0&&own(id)&&slotOfId(id));
   if(!src.length){mode='play';mn=null;return say('ไม่มีอุปกรณ์ที่หลอมแล้วให้ย้ายความเข้ม')}
   menu('เลือกอุปกรณ์ต้นทาง ที่จะย้ายความเข้มออก',src.map(id=>({t:SLN[slotOfId(id)]+' '+shortN(id)+' +'+enh(id),id})),{ent:x=>{const a=x.id,sl=slotOfId(a),la=enh(a);
    const ids=[S.wpn,S.arm].concat(S.acc?Object.keys(S.acc).map(k=>S.acc[k]):[]).concat(S.inv.map(q=>q.id)).filter((id,i,A)=>id&&I[id]&&A.indexOf(id)===i&&id!==a&&slotOfId(id)===sl&&enh(id)<la);
-   if(!ids.length){mode='play';mn=null;return say('ไม่มี'+SLN[sl]+'ชิ้นอื่นที่ระดับหลอมต่ำกว่า +'+la+' ให้ย้ายไป ต้องมีชิ้นปลายทางอยู่ในกระเป๋าหรือสวมอยู่')}
+   if(!ids.length){mode='play';mn=null;return say('ไม่มี'+SLN[sl]+'ชิ้นอื่นที่หลอมต่ำกว่า +'+la)}
    menu('ย้ายความเข้ม +'+la+' จาก '+shortN(a)+' ไปชิ้นไหน',ids.map(id=>{const nl=Math.min(la,ecap(id));return{t:shortN(id)+' ตอนนี้ +'+enh(id)+' ย้ายแล้วเป็น +'+nl+' (หลอมได้ถึง +'+ecap(id)+')'+(nl<la?' ส่วนเกิน '+(la-nl)+' ชั้นหายไป':''),id}}),{ent:y=>{const t=y.id,nl=Math.min(la,ecap(t));mode='play';mn=null;
-    const fr128=!!(window.__PRMX&&window.__PRMX(t));if(enh(a)!==la||!own(a)||!own(t)||(!fr128&&cnt(XID)<1))return say(!fr128&&cnt(XID)<1?'ย้ายเข้าชุดเกราะเซียนไม่ต้องใช้หิน แต่ชิ้นนี้ต้องใช้หินเคลื่อนย้ายความเข้ม 1 ก้อน':'ข้อมูลเปลี่ยนไป ยกเลิกการย้าย');
+    const fr128=!!(window.__PRMX&&window.__PRMX(t));if(enh(a)!==la||!own(a)||!own(t)||(!fr128&&cnt(XID)<1))return say(!fr128&&cnt(XID)<1?'ต้องใช้หินเคลื่อนย้ายความเข้ม 1 ก้อน':'ข้อมูลเปลี่ยนไป ยกเลิกการย้าย');
     if(!fr128&&remN(XID,1)<1)return say('ไม่มีหินเคลื่อนย้ายความเข้ม');S.enh[t]=nl;delete S.enh[a];window.__XFERT=Date.now();/* รอบที่ 55: ย้ายทุกอย่างของชิ้นนั้น ระดับจารึกอักขระย้ายไปด้วย */try{const IN=S.ins;if(IN&&typeof IN==='object'&&(+IN[a]||0)>0){const cp=5+etier(t);IN[t]=Math.max(Math.min(Math.floor(+IN[a]),cp),Math.floor(+IN[t]||0));delete IN[a]}}catch(e){}try{save()}catch(e){}
     snd('anvil',.7);snd('buff',.6,.35);snd('levelup',.6,.8);try{mp18('capdone')}catch(e){}
-    say('ย้ายความเข้มสำเร็จ ระดับหลอมและอักขระที่จารึกไว้ย้ายไปทั้งหมด '+shortN(t)+' เป็น +'+nl+(S.ins&&S.ins[t]?' อักขระชั้น '+S.ins[t]:'')+' แล้ว '+shortN(a)+' กลับเป็น +0 หลอมต่อได้ถึง +'+ecap(t)+' โจมตีรวม '+atk().toLocaleString('en-US')+' ป้องกันรวม '+defn())}})}})}
+    say('ย้ายความเข้มสำเร็จ '+shortN(t)+' เป็น +'+nl+(S.ins&&S.ins[t]?' อักขระชั้น '+S.ins[t]:'')+' '+shortN(a)+' กลับเป็น +0')}})}})}
  /* ร้านรับซื้อคืน (รีไซเคิล): ขายของทุกอย่างในกระเป๋าที่มีราคา ได้ครึ่งหนึ่งของราคาซื้อ */
  function recy(n){const L=S.inv.filter(a=>a&&I[a.id]&&I[a.id].p>0&&a.q>0).map(a=>({t:I[a.id].n+(enh(a.id)>0?' +'+enh(a.id):'')+' มี '+a.q+' ชิ้น รับซื้อชิ้นละ '+priceTxt(Math.floor(I[a.id].p*.5)),id:a.id}));
   if(!L.length){mode='play';mn=null;return say('ไม่มีของในกระเป๋าที่ร้านรับซื้อได้ ของที่สวมอยู่ต้องถอดก่อน')}
-  menu('รับซื้อคืนของ ได้ครึ่งหนึ่งของราคาซื้อ เลือกของที่จะขาย (มี '+wallet9()+')',L,{ent:y=>{const id=y.id,h=cnt(id);ask('ขาย '+shortN(id)+' กี่ชิ้น มี '+h+' ชิ้น พิมพ์จำนวน',v=>{const q=Math.floor(+v);if(!(q>=1&&q<=cnt(id))){mode='play';return say('ยกเลิก หรือมีไม่พอ')}
+  menu('รับซื้อคืน ได้ครึ่งราคา มี '+wallet9(),L,{ent:y=>{const id=y.id,h=cnt(id);ask('ขาย '+shortN(id)+' กี่ชิ้น มี '+h+' ชิ้น พิมพ์จำนวน',v=>{const q=Math.floor(+v);if(!(q>=1&&q<=cnt(id))){mode='play';return say('ยกเลิก หรือมีไม่พอ')}
     const got=remN(id,q);if(got<1){mode='play';return say('ขายไม่สำเร็จ')}const tot=Math.floor(I[id].p*.5)*got;S.gold+=tot*100;if(cnt(id)<1&&!own(id)&&S.enh)delete S.enh[id];try{sfx('buy')}catch(e){}try{save()}catch(e){}
     say('ขาย '+shortN(id)+' '+got+' ชิ้น ได้ '+priceTxt(tot));recy(n)})}})}
  const _t=A.talk;A.talk=function(){const r=_t.apply(this,arguments);try{const n=npcNear();if(n&&(n.npc==='forge22'||n.npc==='forge22v')&&mode==='menu'&&mn&&Array.isArray(mn.items)&&!mn.items.some(x=>x&&x._xf)){const oe=mn.ent;
@@ -980,7 +981,7 @@ try{(()=>{const EQ121={n:0,bad:0,last:'',lastT:0};window.__EQ121=EQ121;let dep=0
  const st=(id,k)=>{try{return id&&I[id]&&I[id][k]?Math.round(eStat(id,k)*(k==='atk'?hvMulOf(id):1)):0}catch(e){return 0}};/* รอบ 168: นับตัวคูณอาวุธหนัก เดิมเทียบค่าดิบ เปลี่ยนจากอาวุธหนักเป็นอาวุธเบาที่ค่าดิบสูงกว่าเล็กน้อย จดบั๊กปลอม */
  const chk=(id,f,self,args)=>{const d=I[id];if(dep||!d||!['eq','arm','acc'].includes(d.u))return f.apply(self,args);dep++;let r;
   try{const P0=pw0(),old=cur(d),a0=atk(),d0=defn(),ga=st(id,'atk')-st(old,'atk'),gd=st(id,'def')-st(old,'def');r=f.apply(self,args);
-   try{if(cur(d)===id&&old!==id){EQ121.n++;const a1=atk(),d1=defn();try{const P1=pw0(),xm=(typeof XF167==='object'&&XF167.msg)||'';const why=(P1.p<P0.p&&!xm&&old&&enh(old)>enh(id))?' พลังรวมลดเพราะชิ้นเดิมหลอมไว้ +'+enh(old)+' ชิ้นนี้ +'+enh(id)+' ย้ายความเข้มได้ที่ช่างหลอมศาสตรา':'';say('สวม'+d.n+(enh(id)?' +'+enh(id):'')+' แล้ว'+xm+' '+dl(P0)+why);if(typeof XF167==='object')XF167.msg=''}catch(e){}if((ga>0&&!(a1>a0))||(gd>0&&!(d1>d0))){EQ121.bad++;EQ121.last=d.n+' โจมตีรวม '+a0+' เป็น '+a1+' ป้องกันรวม '+d0+' เป็น '+d1;EQ121.lastT=Date.now();bugLog('สวมอุปกรณ์','ค่าพลังไม่ขึ้น '+EQ121.last)}}}catch(e){}}
+   try{if(cur(d)===id&&old!==id){EQ121.n++;const a1=atk(),d1=defn();try{const P1=pw0(),xm=(typeof XF167==='object'&&XF167.msg)||'';const why=(P1.p<P0.p&&!xm&&old&&enh(old)>enh(id))?' ชิ้นเดิมหลอมไว้ +'+enh(old)+' ชิ้นนี้ +'+enh(id):'';say('สวม'+d.n+(enh(id)?' +'+enh(id):'')+' แล้ว'+xm+' '+dl(P0)+why);if(typeof XF167==='object')XF167.msg=''}catch(e){}if((ga>0&&!(a1>a0))||(gd>0&&!(d1>d0))){EQ121.bad++;EQ121.last=d.n+' โจมตีรวม '+a0+' เป็น '+a1+' ป้องกันรวม '+d0+' เป็น '+d1;EQ121.lastT=Date.now();bugLog('สวมอุปกรณ์','ค่าพลังไม่ขึ้น '+EQ121.last)}}}catch(e){}}
   finally{dep--}return r};
  const ou=useItem;useItem=function(id){return chk(id,ou,this,arguments)};const oa=equipAcc;equipAcc=function(id){return chk(id,oa,this,arguments)};
  CHK.push(()=>{const o=[];if(EQ121.bad&&Date.now()-EQ121.lastT<600000)o.push('สวมอุปกรณ์แล้วค่าพลังไม่ขึ้น: '+EQ121.last);return o});
@@ -1074,8 +1075,8 @@ try{(()=>{
 try{(()=>{
  A.soul=function(){try{if(mode!=='play'&&mode!=='menu')return;const K=slSock(),n=Object.keys(K).filter(k=>K[k]).length;
   const it=[{t:'ดูวิญญาณในกระเป๋า '+slBag().length+' ดวง ลูกศรขวาดูค่า ลูกศรซ้ายล้าง Delete สลาย',a:'bag'}].concat(slK().map(k=>{const id=slId(k),o=K[k];return{t:slN(k)+': '+(id?shortN(id):'ไม่ได้สวม')+(o?' วิญญาณ '+slLine(o).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):' ยังไม่ฝังวิญญาณ')+' กด Enter ฝังหรือถอด',k}}));
-  it.push({t:'หลอมเศษหินล้างวิญญาณ '+SLEX+' ก้อน เป็นหินล้างวิญญาณ 1 ก้อน มีเศษ '+slF(slCnt('slsh'))+' ก้อน หินล้าง '+slF(slCnt('slst'))+' ก้อน',a:'ex'},{t:'ฟังวิธีใช้วิญญาณอุปกรณ์',a:'help'});
-  menu('วิญญาณอุปกรณ์ ฝังอยู่ '+n+' จาก 8 ช่อง โจมตีจากวิญญาณ '+slF(slSum('a'))+' ป้องกัน '+slF(slSum('d'))+' เลือด '+slF(slSum('h')),it,{ent:x=>{if(!x)return;if(x.a==='help'){mode='play';mn=null;return say(SLHELP)}if(x.a==='ex')return slExMenu();
+  it.push({t:'หลอมเศษหินล้างวิญญาณ '+SLEX+' ก้อนเป็นหินล้าง 1 ก้อน มีเศษ '+slF(slCnt('slsh'))+' หินล้าง '+slF(slCnt('slst')),a:'ex'},{t:'ฟังวิธีใช้วิญญาณอุปกรณ์',a:'help'});
+  menu('วิญญาณอุปกรณ์ ฝังอยู่ '+n+' จาก 8 ช่อง',it,{ent:x=>{if(!x)return;if(x.a==='help')return readL('วิธีใช้วิญญาณอุปกรณ์',SLHELP);if(x.a==='ex')return slExMenu();
     if(x.a==='bag'){const U=window.__BAGU;if(U&&typeof U.xCat==='function')return U.xCat(8);return invMenu()}/* รอบ 225: เปิดกระเป๋ากลางที่หมวดวิญญาณอุปกรณ์ */
     slSlotMenu(x.k,null,HOOK.unequip22)}})}catch(e){SLST.err++;SLST.last='เมนูรวม '+(e&&e.message);try{bugLog('วิญญาณอุปกรณ์',SLST.last)}catch(x){}}};
  if(KEYS['S+\\']&&KEYS['S+\\']!=='soul')bugLog('รอบ 164','ปุ่ม Shift \\ ชนกับ '+KEYS['S+\\']);KEYS['S+\\']='soul';
