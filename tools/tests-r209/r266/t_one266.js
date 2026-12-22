@@ -33,7 +33,7 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
   y = await hearA(() => pick(A, /^ข้าวมันไก่/), 500); m = await A.st(); const b1 = await bag(A);
   T('ก3 กด Enter ที่ของกิน กินทันที จำนวนลดหนึ่ง กระเป๋าไม่ปิด ไม่มีเมนูซ้อน', b1.kmk === b0.kmk - 1 && y.some(t => /^คุณกินข้าวมันไก่/.test(t)) && m.mode === 'menu' && /กระเป๋า/.test(m.t || ''), { b0, b1, y, m: m.t });
   y = await hearA(() => pick(A, /^น้ำดื่ม/), 500); m = await A.st(); await playMode(A);
-  T('ก4 กด Enter ที่น้ำดื่ม ดื่มทันที แล้วบรรทัดบอกว่าขวดที่เปิดแล้วเหลือดื่มได้อีกกี่ครั้ง', y.some(t => /คุณดื่มน้ำดื่ม/.test(t)) && (m.items || []).some(t => /^น้ำดื่ม.*ดื่มได้อีก \d ครั้ง/.test(t || '')), { y, L: (m.items || []).filter(t => /น้ำ/.test(t || '')) });
+  T('ก4 กด Enter ที่น้ำดื่ม ดื่มทันที แล้วบรรทัดบอกว่าขวดที่เปิดแล้วเหลือดื่มได้อีกกี่ครั้ง', y.some(t => /คุณดื่มน้ำดื่ม/.test(t)) && (m.items || []).some(t => /^น้ำดื่ม.*ขวดเปิดแล้วเหลือ \d ครั้ง/.test(t || '')), { y, L: (m.items || []).filter(t => /น้ำ/.test(t || '')) });
 
   // ---------- ข คอมพิวเตอร์: โทรศัพท์มือถือไม่มีรายการที่มีปุ่มของตัวเองอยู่แล้ว ----------
   await key(A, 'c', 500); m = await A.st(); const pI = await A.ev("mn&&mn.items?mn.items.map(x=>x&&x.a||''):[]"); await playMode(A);
@@ -46,9 +46,9 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
 
   // ---------- ค คอมพิวเตอร์: รถเช่า ล็อกประตูที่เดียว ต่อสัญญาที่เดียว ----------
   await tp(A, 519, 321); await sleep(700); m = await menuAt(A); await pick(A, /^รถเก๋งเล็ก/); await hearA(() => pick(A, /^เช่า 1 วัน/), 700); await playMode(A); m = await menuAt(A); const rI = m.items || []; await playMode(A);
-  T('ค1 เช่ารถแล้ว เมนูที่เคาน์เตอร์ไม่มีรายการต่อสัญญาซ้ำ บอกว่าต่อได้จากโทรศัพท์', (await A.ev(`!!${CR}.C.has`)) && rI.some(t => /ต่อสัญญาได้จากโทรศัพท์ กด C/.test(t || '')) && !rI.some(t => /^ต่อสัญญา/.test(t || '')) && rI.some(t => /^คืนรถ/.test(t || '')), rI);
-  const c1 = await cash(A), e1 = await A.ev(`${CR}.leftTxt()`); await key(A, 'c', 500); m = await A.st(); const xI = (m.items || []).filter(t => /รถเช่าของคุณ/.test(t || '')); y = await hearA(() => pick(A, /^รถเช่าของคุณ/), 800); await playMode(A); const c2 = await cash(A), e2 = await A.ev(`${CR}.leftTxt()`);
-  T('ค2 กด C มีรายการรถเช่าของคุณหนึ่งรายการ เลือกแล้วต่อสัญญาอีก 1 วันจริง จ่ายเงินตามราคา', xI.length === 1 && c1 - c2 === (await A.ev(`${CR}.TY().p`)) && e1 !== e2, { xI, c1, c2, e1, e2, y });
+  T('ค1 เช่ารถแล้ว เมนูที่เคาน์เตอร์ไม่มีรายการต่อสัญญาซ้ำ บอกว่าต่อได้จากโทรศัพท์', (await A.ev(`!!${CR}.C.has`)) && rI.some(t => /ต่อสัญญากด C/.test(t || '')) && !rI.some(t => /^ต่อสัญญา/.test(t || '')) && rI.some(t => /^คืนรถ/.test(t || '')), rI);
+  const c1 = await cash(A), e1 = await A.ev(`${CR}.leftTxt()`); await key(A, 'c', 500); m = await A.st(); const xI = (m.items || []).filter(t => /ต่อสัญญารถเช่า/.test(t || '')); y = await hearA(() => pick(A, /^ต่อสัญญารถเช่า/), 800); await playMode(A); const c2 = await cash(A), e2 = await A.ev(`${CR}.leftTxt()`);
+  T('ค2 กด C มีรายการต่อสัญญารถเช่าหนึ่งรายการ เลือกแล้วต่อสัญญาอีก 1 วันจริง จ่ายเงินตามราคา', xI.length === 1 && c1 - c2 === (await A.ev(`${CR}.TY().p`)) && e1 !== e2, { xI, c1, c2, e1, e2, y });
   const dc = await A.ev(`${CR}.doorCell()`); await A.ev(`(walk=false,posAllow(),S.x=${dc[0]},S.y=${dc[1]},posNote(),mode='play',mn=null,1)`); await sleep(400); await hearA(() => key(A, 'Enter', 1500), 300);
   y = await hearA(() => key(A, '7', 500)); const lk0 = await A.ev(`${CR}.C.lk`); await key(A, '8', 500); m = await A.st(); const lkI = (m.items || []).filter(t => /^(ล็อก|ปลดล็อก)ประตู/.test(t || '')); const yl = await hearA(() => pick(A, /^(ล็อก|ปลดล็อก)ประตู/), 600); await playMode(A); const lk1 = await A.ev(`${CR}.C.lk`);
   T('ค3 ในรถ ปุ่ม 7 บอกให้ไปที่ปุ่ม 8 ไม่ล็อกเอง ปุ่ม 8 เปิดเมนูผู้โดยสารและประตู มีรายการล็อกหนึ่งรายการ เลือกแล้วล็อกหรือปลดล็อกจริง', (await A.ev(`${CR}.C.on`)) && y.some(t => /กด 8/.test(t)) && /^ผู้โดยสารและประตู/.test(m.t || '') && lkI.length === 1 && !!lk0 !== !!lk1, { y, t: m.t, it: m.items, lk0, lk1, yl });
@@ -56,11 +56,11 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
 
   // ---------- ง คอมพิวเตอร์: คอนโด Enter ทำสิ่งที่ยืนติดเลย ----------
   await A.ev(`(()=>{if(${CR}.C.on)${CR}.getOff(1);return 1})()`); await sleep(500);
-  await tp(A, 489, 89); await sleep(500); await menuAt(A); await hearA(async () => { await pick(A, /^กดกริ่งเรียกนิติบุคคล/); await idle(A, 15000) }, 500); let h = await hx(A);
+  await tp(A, 489, 89); await sleep(500); await menuAt(A); await hearA(async () => { await pick(A, /^กดกริ่ง/); await idle(A, 15000) }, 500); let h = await hx(A);
   await tp(A, 480, 81); await sleep(300); await key(A, 'Enter', 450); m = await A.st(); await pick(A, /^เช่าห้อง$/); await hearA(() => pick(A, /^เช่า ห้องสตูดิโอ 24 ตารางเมตร สัญญารายสัปดาห์/), 700); await playMode(A);
   T('ง1 คอนโด ยืนที่เคาน์เตอร์กด Enter ครั้งเดียวได้คุยกับเจ้าหน้าที่เลย ไม่ต้องเลือกซ้ำอีกชั้น', h.in === 1 && !(m.items || []).some(t => /^คุยกับเจ้าหน้าที่|^เดินไป/.test(t || '')) && (m.items || []).some(t => /^เช่าห้อง$/.test(t || '')), { h, t: m.t, it: m.items });
   await tp(A, 489, 82); await sleep(300); y = await hearA(() => key(A, 'Enter', 450)); m = await A.st();
-  T('ง2 ยืนกลางล็อบบี้ที่ไม่มีของติดตัว กด Enter เกมบอกว่าไม่มีอะไรให้กดและบอกปุ่มเดินไป ไม่เปิดเมนูรายการเดินไปซ้ำกับปุ่ม M', m.mode === 'play' && y.some(t => /^ตรงนี้ไม่มีอะไรให้กด กด Tab/.test(t)), { y, m: m.t });
+  T('ง2 ยืนกลางล็อบบี้ที่ไม่มีของติดตัว กด Enter เกมบอกว่าไม่มีอะไรให้กดและบอกปุ่มเดินไป ไม่เปิดเมนูรายการเดินไปซ้ำกับปุ่ม M', m.mode === 'play' && y.some(t => /^ตรงนี้ไม่มีอะไรให้กด/.test(t)), { y, m: m.t });
   await tp(A, 489, 77); await sleep(300); y = await hearA(() => key(A, 'Enter', 600)); const lb = await hx(A);
   T('ง3 ยืนหน้าลิฟต์กด Enter ครั้งเดียว เรียกลิฟต์เลย', !!lb.busy && lb.mode === 'play', { lb, y });
   let inL = await wait(A, "mode==='menu'&&mn&&/^ในลิฟต์/.test(String(mn.t||''))", 50000); const un = await A.ev("window.__MW.sys.state.ST.get('hmN')"), fl = Math.floor(un / 100); m = await A.st(); await pick(A, new RegExp('^กดปุ่ม.* ' + fl + '(?:\\D|$)')); await wait(A, `${HM}.H.z==='hall'&&!${HM}.H.busy`, 60000);
@@ -102,7 +102,7 @@ const CR = 'window.__MW.sys.car', HM = 'window.__MW.sys.home', PH = 'window.__MW
   T('ช4 โทรศัพท์ ขี่มอเตอร์ไซค์ ปุ่มหันซ้ายหันขวาเป็นเกียร์ลงเกียร์ขึ้น แตะแล้วเปลี่ยนเกียร์จริง ไม่มีปุ่มเกียร์ เบรก เลี้ยว ซ้ำอีกชุด ลงรถด้วยปุ่มโต้ตอบ', /เร่ง|ออกรถ/.test(bk.up) && bk.q === 'เกียร์ลง' && /^เกียร์ขึ้น/.test(bk.e) && /^ดับเครื่องแล้วลงจากรถ/.test(bk.en) && !cB.some(t => /เกียร์|เบรก|เลี้ยว|เร่ง/.test(t)) && g1 === 1 && g0 === 0 && !bo, { bk, cB, g1, g0, bo });
 
   // ---------- ซ โทรศัพท์: ในคอนโด ----------
-  await tp(A, 299, 345); await tp(P, 489, 89); await sleep(1500);/* ย้ายผู้เล่นอีกคนออกจากหน้าประตู ไม่อย่างนั้น Enter มีสองอย่างให้เลือก (ประตู กับ ดูข้อมูลผู้เล่น) ตามปกติของเกม */ await home(); const h0 = [await tapF('q:Enter')]; await sleep(300); h0.push((await P.st()).t, await tap(/^กดกริ่งเรียกนิติบุคคล/), await hx(P)); await wait(P, `${HM}.H.in===1&&!${HM}.H.busy`, 20000); h0.push(await hx(P)); await sleep(500); await home(); await sleep(900); const eH = await ent(), cH = await cx(); await tp(P, 489, 77); await home(); await sleep(900); const eF = await ent(), cX = await cx();
+  await tp(A, 299, 345); await tp(P, 489, 89); await sleep(1500);/* ย้ายผู้เล่นอีกคนออกจากหน้าประตู ไม่อย่างนั้น Enter มีสองอย่างให้เลือก (ประตู กับ ดูข้อมูลผู้เล่น) ตามปกติของเกม */ await home(); const h0 = [await tapF('q:Enter')]; await sleep(300); h0.push((await P.st()).t, await tap(/^กดกริ่ง/), await hx(P)); await wait(P, `${HM}.H.in===1&&!${HM}.H.busy`, 20000); h0.push(await hx(P)); await sleep(500); await home(); await sleep(900); const eH = await ent(), cH = await cx(); await tp(P, 489, 77); await home(); await sleep(900); const eF = await ent(), cX = await cx();
   T('ซ1 โทรศัพท์ ในคอนโด ปุ่มโต้ตอบบอกสิ่งที่ยืนติด ไม่มีปุ่มเมนูคอนโดซ้ำอีกปุ่ม', /^โต้ตอบ: ออกจากคอนโด/.test(eH) && /^โต้ตอบ: กดเรียกลิฟต์/.test(eF) && cH.length === 0 && cX.length === 0, { h0, eH, cH, eF, cX }); await P.ev(`(${HM}.reset(),1)`);
 
   // ---------- ฌ โลกผู้ฝึกตนบนโทรศัพท์ และตัวตรวจ ----------

@@ -29,9 +29,9 @@ const DS = 'window.__MW.sys.dist', MK = 'window.__MW.sys.market', TMQ = 'window.
     // ข เดินเข้าตลาดจากทางเท้า
     await at(ex, ey - 3); await sleep(400); await A.ev(`(${MK}.MK.annT=0,1)`); let s = await st();/* ประกาศเข้าตลาดเว้นช่วง 60 วินาทีตามระบบเดิม ANNGAP */
     let y = await walkN(0, 1, 4); s = await st();
-    T('ข1 ' + b.n + ' เดินลงใต้จากทางเท้า 4 ก้าวผ่านช่องรั้วเข้าตลาด เกมบอกชื่อตลาดสาขาและจำนวนแผงที่เปิด', ck.h === 7 && s.inMk && s.mkIn === 1 && s.mn === b.n && y.some(t => t.indexOf('คุณเดินเข้ามาใน' + b.n + ' ') === 0 && /เปิดอยู่ \d+ แผง/.test(t)), { ck, s, y: y.slice(0, 4) });
+    T('ข1 ' + b.n + ' เดินลงใต้จากทางเท้า 4 ก้าวผ่านช่องรั้วเข้าตลาด เกมบอกชื่อตลาดสาขาและจำนวนแผงที่เปิด', ck.h === 7 && s.inMk && s.mkIn === 1 && s.mn === b.n && y.some(t => t.indexOf('เข้า' + b.n + 'แล้ว') === 0 && /เปิดอยู่ \d+ แผง/.test(t)), { ck, s, y: y.slice(0, 4) });
     const tb = []; for (let i = 0; i < 4; i++) { const q = await hearA(() => key(A, 'Tab', 260), 250); q.forEach(t => tb.push(t)) }
-    T('ข2 ' + b.n + ' กด Tab ในตลาดเจอแผงของตลาดสาขานี้ ไม่มีชื่อย่านรื่นรมย์', tb.some(t => /^ที่ 2 จาก /.test(t) && t.indexOf(b.n) > 0 && /^ที่ 2 จาก \d+ แผง/.test(t)) && !tb.some(t => /รื่นรมย์|ป้ายประกาศขายที่ดิน/.test(t)), { tb: tb.slice(0, 6) });
+    T('ข2 ' + b.n + ' กด Tab ในตลาดเจอแผงของตลาดสาขานี้ ไม่มีชื่อย่านรื่นรมย์', tb.some(t => / 2 จาก \d+/.test(t) && /^แผง/.test(t) && t.indexOf(b.n) > 0) && !tb.some(t => /รื่นรมย์|ป้ายประกาศขายที่ดิน/.test(t)), { tb: tb.slice(0, 6) });
     await playMode(A); const mo = await A.ev(`(()=>{const W=window.__MW.sys.world,b=${DS}.MKB.find(q=>q.n===${JSON.stringify(b.n)});const L=b.z.PT.filter(w=>String(w.n).indexOf(b.n)>=0);return {ent:L.filter(w=>/^ทางเข้า/.test(w.n)&&W.mapOk(w)).length,stl:L.filter(w=>/^ตลาด|mwmk/.test(String(w.npc))&&W.mapOk(w)).length}})()`); let m;
     T('ข3 ' + b.n + ' เมนูแผนที่ M มีทางเข้าตลาดและแผงครบ 14 แผง', mo.ent === 1 && mo.stl === 14, mo);
     // ค ซื้อหมูปิ้งที่แผงจริง
@@ -49,7 +49,7 @@ const DS = 'window.__MW.sys.dist', MK = 'window.__MW.sys.market', TMQ = 'window.
   }
   // จ ตัวกันของตลาดนัดรื่นรมย์เดิม
   await tp(A, M.ent[0], M.ent[1] - 3); await sleep(400); await A.ev(`(${MK}.MK.annT=0,1)`); let y = await walkN(0, 1, 4); let s = await st();
-  T('จ1 ตลาดนัดรื่นรมย์เดิม เดินเข้าแล้วเกมบอกชื่อตลาดนัดรื่นรมย์ เหมือนเดิม', s.inMk && s.mn === 'ตลาดนัดรื่นรมย์' && y.some(t => t.indexOf('คุณเดินเข้ามาในตลาดนัดรื่นรมย์ ') === 0), { s, y: y.slice(0, 3) });
+  T('จ1 ตลาดนัดรื่นรมย์เดิม เดินเข้าแล้วเกมบอกชื่อตลาดนัดรื่นรมย์ เหมือนเดิม', s.inMk && s.mn === 'ตลาดนัดรื่นรมย์' && y.some(t => t.indexOf('เข้าตลาดนัดรื่นรมย์แล้ว') === 0), { s, y: y.slice(0, 3) });
   const a = M.st.find(q => q[0] === 'mwmka'); await tp(A, a[1], a[2]); await sleep(400); await unlock();
   const s0 = await st(); await hearA(() => key(A, 'Enter', 450), 300); const mOk = (await st()).mw === 'mkst'; await hearA(async () => { await pick(A, /^หมูปิ้ง ไม้ละ/) }, 900); s = await st();
   T('จ2 ตลาดนัดรื่นรมย์เดิม ซื้อหมูปิ้งที่แผงได้เหมือนเดิม', mOk && s.kamp === s0.kamp + 1 && s.cash < s0.cash, { mOk, s0: [s0.cash, s0.kamp], s: [s.cash, s.kamp] });

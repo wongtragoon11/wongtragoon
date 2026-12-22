@@ -23,8 +23,8 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   // ---------- ก เมนูร้านเช่ารถ ----------
   let m = await menuAt(A); const prices = (m.items || []).map(t => (/วันละ ([\d,]+) บาท/.exec(t || '') || [])[1]).filter(Boolean).map(s => +s.replace(/,/g, ''));
   T('ก1 กด Enter ที่เคาน์เตอร์ เมนูมีรถ 9 คัน เรียงจากถูกไปแพง มีรถกระบะ 280 รถอเนกประสงค์ 640 รถบัสเล็ก 1,000 บาท', JSON.stringify(prices) === JSON.stringify([250, 280, 420, 500, 640, 700, 900, 1000, 1500]) && ['รถกระบะ', 'รถอเนกประสงค์', 'รถบัสเล็ก'].every(n => (m.items || []).some(t => t.startsWith(n))), { prices, m });
-  await pick(A, /^รถบัสเล็ก/); let y = await hearA(() => pick(A, /^ฟังรายละเอียดรถ/), 400);
-  T('ก2 เลือกรถบัสเล็ก ฟังรายละเอียด บอกขนาด 30 ที่นั่ง ความเร็ว ถังน้ำมัน และที่มาของเสียง', y.some(t => /รถบัสเล็ก 30 ที่นั่ง .*ยาว 7 เมตร กว้าง 2 เมตร .*30 ที่นั่ง .*ถังน้ำมัน 95 ลิตร ดีเซล .*เสียงเครื่องบันทึกจากรถบัสจริง/.test(t)), y);
+  await pick(A, /^รถบัสเล็ก/); let y = await hearA(() => pick(A, /^รายละเอียดรถ/), 400); const inf = (await A.st()).items || []; await pick(A, /^กลับ$/);/* รอบ 266: รายละเอียดรถเป็นรายการสั้นๆ เลื่อนฟังทีละเรื่อง */
+  T('ก2 เลือกรถบัสเล็ก รายละเอียดเป็นรายการสั้นๆ บอกขนาด 30 ที่นั่ง ความเร็ว และถังน้ำมัน', ['รถบัสเล็ก 30 ที่นั่ง', 'ยาว 7 เมตร กว้าง 2 เมตร', 'เร็วสุด', 'ถัง 95 ลิตร ดีเซล', 'กินน้ำมัน'].every(q => inf.some(t => String(t).indexOf(q) >= 0)) && inf.every(t => String(t).length <= 80), { inf, y });
   // ---------- ข รถบัสเล็ก: เช่า ขึ้นรถ สตาร์ท ----------
   let c0 = (await cs()).cash; y = await hearA(() => pick(A, /^เช่า 1 วัน/), 600); let c = await cs();
   T('ข1 เช่ารถบัสเล็ก 1 วัน จ่ายเงินสด 1,000 บาท รถมาจอดที่ช่องรับรถ', c.has && c.t === 6 && c.cash === c0 - 1000, { c, y });
@@ -38,7 +38,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 30000); const off = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('ค2 งานเด้ง เป็นกลุ่มผู้โดยสาร 8 ถึง 29 คน ค่าโดยสารต่อคันตั้งแต่ 150 บาท', ok && !!off && off.kd === 'grp' && off.np >= 8 && off.np <= 29 && off.fare >= 150 && /กับเพื่อนอีก \d+ คน/.test(off.pn), off);
   await playMode(A); await key(A, 'c', 450); y = await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500); c = await cs();
-  T('ค3 กด C เลือกงานที่รอกดรับ รับงานแล้ว', c.ph === 'pick' && y.some(t => /กดรับงานแล้ว/.test(t)), { c, y });
+  T('ค3 กด C เลือกงานที่รอกดรับ รับงานแล้ว', c.ph === 'pick' && y.some(t => /^รับงานแล้ว/.test(t)), { c, y });
   await grab(); SND.length = 0; ACT.length = 0; await playMode(A); await key(A, 'c', 450); await hearA(() => pick(A, /^นำทางไปจุดรับผู้โดยสารที่/), 800);
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 240000); await sleep(1800); await grab(); c = await cs();
   T('ค4 นำทางไปจุดรับ รถบัสขับไปเอง จอดใกล้จุดรับ ผู้โดยสารทั้งกลุ่มขึ้นรถ ได้ยินประตูพับเปิดปิด', ok && c.ph === 'ride' && SND.includes(BD[0]) && SND.includes(BD[1]), { ok, c, SND: SND.slice(-20) });

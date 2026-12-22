@@ -86,6 +86,8 @@ class Harness {
       await p.click(exists ? '#l_in' : '#l_new');
     }
     await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 });
+    // รอบ 266: อากาศคิดจากเวลาจริง ชุดทดสอบเรื่องอื่นต้องได้ฟ้าใสพื้นแห้งทุกครั้ง (คำสั่งเดียวกับเมนูอากาศทดสอบของผู้ดูแล) ชุดที่ทดสอบฝนส่ง wx: 'real' แล้วสั่งอากาศเอง
+    if (opt.wx !== 'real') await p.evaluate(() => { try { window.__T.ev('(window.__MW&&window.__MW.sys.wx?window.__MW.sys.wx.set({I:0,W:0,U:0,th:0}):0)') } catch (e) { } });
     await p.waitForTimeout(opt.settle || 3000);
   }
   async close() { try { await this.browser.close() } catch (e) {} }

@@ -69,14 +69,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const GVB={wipe:'เช็ดหน้า',mist:'ฉีดหน้า',cat:'ให้แมวกิน ต้องอยู่ที่แมวจรในสวน',news:'อ่าน',mag:'อ่าน'};
  const gUse=k=>{const G=GDS(),c=G&&G.CAT&&G.CAT[k];return c&&c.use?c:null};
  const mwCat=k=>{const L9=LIF(),F=L9&&L9.FOOD&&L9.FOOD[k];if(F)return F.d?'drink':'food';if(k==='noodle')return 'food';if(gUse(k))return 'use';if(k==='phone'||k==='wallet')return 'carry';return 'etc'};
- const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();{const L9=LIF();if(L9&&L9.foodLine){const f9=L9.foodLine(k,q);if(f9)return f9}}/* รอบ 266: ของกินบอกผลของการกินในบรรทัดเดียว กด Enter กินเลย */let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
+ const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();{const L9=LIF();if(L9&&L9.foodLine){const f9=L9.foodLine(k,q);if(f9)return f9}}/* รอบ 266: ของกินบอกผลของการกินในบรรทัดเดียว กด Enter กินเลย */let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{const X9=MW.IU&&MW.IU[k];if(X9&&X9.line)t+=X9.line();if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
  const PVM={w:'mw',t:'กระเป๋าของ'+TX.body('mw'),empty:TX.emptyBag,
   cats:[['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
   money:()=>{const E=MW.sys.econ,c=E&&E.cashTxt();return c?{t:c}:null},
   all:()=>{const T=ST();if(!T||!T.has())return [];const L=T.bagList(),L9=LIF();try{if(L9&&L9.edible)L9.edible().forEach(a=>{if(!L.some(b=>b[0]===a[0]))L.push(a)})}catch(e){}/* รอบ 266: ขวดที่เปิดแล้วยังดื่มไม่หมดอยู่ในกระเป๋าด้วย แม้ขวดใหม่หมด (เดิมเห็นเฉพาะเมนูปุ่ม V) */return L.map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
   acts:x=>{const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
    if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}}]}
-   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}{const X9=MW.IU&&MW.IU[k];if(X9&&typeof X9.acts==='function'){const A9=X9.acts(x);if(Array.isArray(A9)&&A9.length)return A9}}/* รอบ 266: ของที่ระบบอื่นดูแลเอง (เช่น ร่ม) ลงทะเบียนที่ MW.IU[รหัสของ]={acts} */
+   {const X9=MW.IU&&MW.IU[k];if(X9&&typeof X9.acts==='function'){const A9=X9.acts(x);if(Array.isArray(A9)&&A9.length)return A9}}/* รอบ 266: ของที่ระบบอื่นดูแลเอง (เช่น ร่ม) ลงทะเบียนที่ MW.IU[รหัสของ]={acts snd line} */
+   if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}
    if(k==='phone')return [{t:'ฟังรายละเอียด',f:()=>say(x.t+' กด C เพื่อใช้',1)}];/* รอบ 266: เปิดโทรศัพท์มีปุ่ม C อยู่แล้ว เวลามีปุ่ม Shift เท่ากับ เงินมีหน้าเงินของกระเป๋า ไม่ทำซ้ำในนี้ */
    return [{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]}};
  const rjB=()=>{const R0=RJ();try{return R0&&typeof R0.bagL==='function'?R0.bagL():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e);return null}};
@@ -171,10 +172,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ปุ่มใหม่ใน MAIN ที่ยังไม่ได้จัดหมวดไปอยู่หมวดกิจกรรมเอง ไม่หาย */
  const MG={mw:[['me','ตัวคุณและงาน',['KeyC','KeyG','KeyH','KeyS','KeyZ','KeyX','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','Tab','S+Tab','KeyR','S+Equal','KeyW','S+KeyS']],
    ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]],
-  rj:[['me','ตัวเจ้าและงาน',['Minus','KeyH','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','KeyR','S+Equal','KeyW','S+KeyS']],
+  rj:[['me','ร่างกายและงาน',['Minus','KeyH','KeyL','S+KeyK']],['map','เดินทางและหาทาง',['S+KeyN','KeyN','KeyR','S+Equal','KeyW','S+KeyS']],
    ['chat','พูดคุยและผู้เล่น',['Backslash','Slash','Delete','Semicolon','S+Semicolon','Equal','KeyP','S+KeyP','KeyK','S+F1']],['msg','ข้อความและประกาศ',['BracketLeft','BracketRight','Period','F6','F4','F5','S+F4','S+F2']],['etc','กิจกรรมและร้านหยก',['KeyJ','S+KeyJ','F7']],['set','เสียง คู่มือ และบัญชี',null]]};
  const MLB={mw:{KeyH:'ฟังร่างกาย ความอิ่ม น้ำ ความสดชื่น',KeyL:'ข้อมูลของคุณ',Tab:'เลือกสิ่งรอบตัวถัดไป','S+Tab':'เลือกสิ่งรอบตัวก่อนหน้า',KeyR:'ตอนนี้อยู่ที่ไหน','S+KeyN':'เดินไปที่เป้าหมายที่เลือกไว้',KeyN:'ฟังทิศและระยะถึงเป้าหมาย',KeyW:'หันหน้าไปทางทิศเหนือ',KeyZ:'นั่งลงกับพื้น',Enter:'โต้ตอบ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'},
-  rj:{KeyH:'ฟังร่างกาย',KeyL:'ข้อมูลของเจ้า',KeyR:'ตอนนี้อยู่ที่ไหน',Minus:'สมุดอาชีพและกิจการ',KeyW:'หันหน้าไปทางทิศเหนือ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'}};
+  rj:{KeyH:'ฟังร่างกาย',KeyL:'ข้อมูลตัวละคร',KeyR:'ตอนนี้อยู่ที่ไหน',Minus:'สมุดอาชีพและกิจการ',KeyW:'หันหน้าไปทางทิศเหนือ',Delete:'ตอบกลับแชทที่เพิ่งอ่าน'}};
  const IRR={climbUp:1,climbDn:1,trackNear:1,dmgMode:1,npcrank:1};/* คำสั่งที่กดได้แต่ไม่มีความหมายในโลกมนุษย์ (ปีนเขา ตามอสูร ความเสียหาย อันดับ) ไม่ขึ้นบนหน้าจอโทรศัพท์ */
  const HOME9=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','Enter','KeyA','KeyM','KeyI','Quote'];/* อยู่หน้าหลักแล้ว (Quote = ปุ่มข้อความย้อนหลัง) */
  const MCX={mw:['KeyT','Backspace'],rj:[]};/* มีปุ่มตามสถานการณ์ขึ้นเองตอนใช้ได้: ฟังรถก่อนข้ามถนน / เรียกรถมาข้างตัว */
@@ -223,7 +224,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ทุกคำสั่งใน KEYS มีชนิด (คำสั่งที่ตารางรู้จักแต่ไม่มีใน KEYS ตอนนี้ไม่เป็นไร เช่น shipSit มีเฉพาะตอนอยู่บนเรือ) */
  const unk=()=>{try{return Array.from(new Set(Object.values(KEYS))).filter(a=>!KC[a])}catch(e){return ['อ่าน KEYS ไม่ได้']}};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[TX.keep,TX.pet('mw'),TX.pet('rj'),H250,TT250,...NB250,TX.emptyBag,TX.acct,TX.body('mw'),TX.body('rj'),TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),naviTxt('mw'),naviTxt('rj')].concat(Object.values(LB),['ค้นหาของในกระเป๋า พิมพ์ชื่อบางส่วน','พิมพ์ชื่อของที่จะหาในกระเป๋า บางส่วนก็ได้ แล้วกด Enter','ยกเลิกการค้นหา','ไม่พบ น้ำ ในกระเป๋า','ผลค้นหา น้ำ พบ 2 อย่าง','ค้นหา']);
+ const ALLT=()=>[TX.keep,TX.pet('mw'),TX.pet('rj'),H250,TT250,...NB250,TX.emptyBag,TX.acct,TX.body('mw'),TX.body('rj'),TX.med('mw'),TX.med('rj'),TX.sum('mw'),TX.sum('rj'),...naviTxt('mw'),...naviTxt('rj')].concat(Object.values(LB),['ค้นหาของในกระเป๋า พิมพ์ชื่อบางส่วน','พิมพ์ชื่อของที่จะหาในกระเป๋า บางส่วนก็ได้ แล้วกด Enter','ยกเลิกการค้นหา','ไม่พบ น้ำ ในกระเป๋า','ผลค้นหา น้ำ พบ 2 อย่าง','ค้นหา']);
  const srcOk=()=>{const o=[];try{const h=typeof HOOK.handle0==='function'?HOOK.handle0.toString():'';/* handle ถูกห่อด้วยตัวถามรหัสของรอบ 193 อ่านตัวต้นฉบับที่เก็บไว้ */if((h.match(/__MW\.hwKey/g)||[]).length<8)o.push('ตัวรับปุ่ม');if(!spdMul.toString().includes('__MW'))o.push('ความเร็วเดิน');
    if(!(HOOK.hvArm&&HOOK.hvArm.toString().includes('__MW')))o.push('เสียงเกราะ');if(!A.med.toString().includes('__MW.hw'))o.push('นั่งสมาธิ');if(!(typeof medAdd183==='function'&&medAdd183.toString().includes('__MW.hw')))o.push('แต้มจากสมาธิ');
    if(!(PETAPI9&&typeof PETAPI9.hide==='function'&&typeof PETAPI9.vis==='function'&&typeof PETAPI9.down==='function'&&typeof PETAPI9.riding==='function'))o.push('สัตว์อสูร')}catch(e){o.push('อ่านต้นฉบับไม่ได้ '+e.message)}return o};

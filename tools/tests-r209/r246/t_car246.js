@@ -28,23 +28,23 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   T('ก1 ร้านเช่ารถและปั๊มน้ำมันครบ 3 สาขา (แสงตะวัน ซอยท่าเรือ ถนนโรจนะ) ผังตรงต้นฉบับ จุดครบ ข้อทดสอบตัวเองของตัวสร้างเมืองและระบบรถผ่าน', RB.length === 3 && !!B2 && !!B3 && !!B4 && r.rc.length === 0 && r.ds.length === 0 && r.cs.length === 0 && r.pts.every(n => n === 4) && r.cz.join() === 'mw2,mw3,mw4', { RB, r });
   // ---------- ข ร้านเช่ารถรื่นรมย์เดิมยังเช่าและคืนได้ ----------
   r = await counter(M1); let y = [];
-  T('ข1 ร้านเช่ารถรื่นรมย์เดิม กด Enter ที่เคาน์เตอร์ เมนูชื่อเดิม', r.mode === 'menu' && /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์ /.test(r.t), r);
+  T('ข1 ร้านเช่ารถรื่นรมย์เดิม กด Enter ที่เคาน์เตอร์ เมนูชื่อเดิม', r.mode === 'menu' && /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์$/.test(r.t), r);
   y = await hearA(() => (async () => { await pick(A, /^รถเก๋งเล็ก/); await sleep(300); return pick(A, /^เช่า 1 วัน/) })(), 1200); r = await car();
   T('ข2 เช่ารถเก๋งเล็กที่ย่านรื่นรมย์ รถจอดในลานของร้านรื่นรมย์', r.has && r.z === 'mw1' && r.lot && r.one, { r, y });
   let q = await back(M1);
   T('ข3 คืนรถที่ร้านรื่นรมย์ได้ตามเดิม', !q.r.has && q.y.some(t => /^คืนรถเก๋งเล็ก/.test(t)), q);
   // ---------- ค ย่านแสงตะวัน เช่า ขึ้นรถ งานขับรถ นำทางอัตโนมัติ ----------
   r = await counter(B2);
-  T('ค1 ร้านเช่ารถแสงตะวัน กด Enter ที่เคาน์เตอร์ เมนูเช่ารถเปิด ชื่อสาขาถูก', r.mode === 'menu' && /^เคาน์เตอร์ร้านเช่ารถแสงตะวัน /.test(r.t) && r.items.some(t => /^รถเก๋งเล็ก/.test(t)) && r.zid === 'mw2', r);
+  T('ค1 ร้านเช่ารถแสงตะวัน กด Enter ที่เคาน์เตอร์ เมนูเช่ารถเปิด ชื่อสาขาถูก', r.mode === 'menu' && /^เคาน์เตอร์ร้านเช่ารถแสงตะวัน$/.test(r.t) && r.items.some(t => /^รถเก๋งเล็ก/.test(t)) && r.zid === 'mw2', r);
   const c0 = r.cash; y = await hearA(() => (async () => { await pick(A, /^รถเก๋งเล็ก/); await sleep(300); return pick(A, /^เช่า 1 วัน/) })(), 1200); r = await car();
   T('ค2 เลือกรถเก๋งเล็ก จ่ายเงินสด รถมาจอดที่ช่องรับรถในลานของสาขาแสงตะวัน', r.has && r.z === 'mw2' && r.lot && r.one && r.cash < c0 && y.some(t => /^เช่ารถเก๋งเล็ก/.test(t)), { r, y });
   await playMode(A); y = await hearA(() => key(A, 'm', 600), 300); r = await car();
-  T('ค3 กด M ในย่านแสงตะวัน มีหมวดรถยนต์ในย่าน', r.mode === 'menu' && r.items.some(t => /^หมวดรถยนต์ในย่าน มีรถ 1 คัน/.test(t)), r);
+  T('ค3 กด M ในย่านแสงตะวัน มีหมวดรถยนต์ในย่าน', r.mode === 'menu' && r.items.some(t => /^รถยนต์ในย่าน 1 คัน$/.test(t)), r);
   await playMode(A); r = await board();
   T('ค4 เดินไปที่ประตูรถ กด Enter ขึ้นรถ กด 3 สตาร์ทเครื่องในย่านแสงตะวัน', r.on && r.eng && r.zid === 'mw2', r);
   await playMode(A); await key(A, 'c', 450); await pick(A, /^แอปงานขับรถ/); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500);
   r = await A.ev(`({on:${PH}.DV.on,z:${PH}.DV.z})`);
-  T('ค5 เปิดรับงานขับรถในย่านแสงตะวันได้ (เดิมรับได้เฉพาะย่านรื่นรมย์)', r.on === 1 && r.z === 'mw2' && y.some(t => /เปิดรับงานขับรถแล้ว .*งานอยู่ในย่านนี้/.test(t)), { r, y });
+  T('ค5 เปิดรับงานขับรถในย่านแสงตะวันได้ (เดิมรับได้เฉพาะย่านรื่นรมย์)', r.on === 1 && r.z === 'mw2' && y.some(t => /^เปิดรับงานขับรถแล้ว/.test(t)), { r, y });
   await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 40000);
   const off = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('ค6 งานเด้งในย่านแสงตะวัน จุดรับและที่หมายอยู่ในย่านแสงตะวัน มีระยะทางและค่าโดยสาร', ok && !!off && off.fare > 0 && off.m > 0 && [off.p, off.d].every(p => p.x >= 12601 && p.x <= 13201 && p.y >= 40000 && p.y <= 40600), { off });
@@ -61,7 +61,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   // ---------- ง ขับเองถึงสุดเขตย่าน รถหยุด ไม่ข้ามไปย่านรื่นรมย์ ----------
   await hearA(() => key(A, 'Escape', 1200), 300); await at(12601 + 20, 40303); await face(-1, 0); await sleep(300);
   y = await hearA(() => key(A, 'Backspace', 1500), 300); r = await car();
-  T('ง1 ยืนบนถนนเลียบเมืองย่านแสงตะวัน กด Backspace เรียกรถมาข้างตัว รถมาจอดในย่านแสงตะวัน', r.has && !r.on && r.z === 'mw2' && r.one && y.some(t => /มาจอดข้างตัวแล้ว/.test(t)), { r, y });
+  T('ง1 ยืนบนถนนเลียบเมืองย่านแสงตะวัน กด Backspace เรียกรถมาข้างตัว รถมาจอดในย่านแสงตะวัน', r.has && !r.on && r.z === 'mw2' && r.one && y.some(t => /มาแล้ว อยู่/.test(t)), { r, y });
   r = await board(); let tl = 0; while (r.h !== 6 && tl++ < 4) { await hearA(() => key(A, 'ArrowLeft', 700), 200); r = await car() } const x0 = r.x; await hearA(() => key(A, '1', 500), 200);
   y = await hearA(async () => { await hold('ArrowUp', 16000); await hold('ArrowDown', 2500) }, 300); r = await car();
   T('ง2 เลี้ยวซ้ายหันไปทางตะวันตก เข้าเกียร์ 1 เหยียบคันเร่ง รถวิ่งได้ ถึงสุดเขตย่านแล้วหยุด รถทั้งคันยังอยู่ในย่านแสงตะวัน ไม่ข้ามไปย่านรื่นรมย์', r.h === 6 && r.x < x0 && r.x >= 12601 && r.x <= 12606 && r.z === 'mw2' && r.one && y.some(t => /สุดเขตย่าน/.test(t)), { x0, r, y: y.filter(t => /สุด|ชน|ขอบ/.test(t)).slice(-4) });
@@ -86,7 +86,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   // ---------- ช เรียกรถข้ามย่าน เซฟเก่า และเดินชนรถที่จอด ----------
   r = await counter(B4); await hearA(() => (async () => { await pick(A, /^รถเก๋งเล็ก/); await sleep(300); return pick(A, /^เช่า 1 วัน/) })(), 1200); await playMode(A);
   await at(12601 + 300, 40303); await face(1, 0); await sleep(300); y = await hearA(() => key(A, 'Backspace', 1500), 300); r = await car();
-  T('ช1 เช่ารถที่เกาะเมืองแล้วไปย่านแสงตะวัน กด Backspace รถตามมาจอดข้างตัวในย่านแสงตะวัน', r.has && r.z === 'mw2' && r.one && y.some(t => /มาจอดข้างตัวแล้ว/.test(t)), { r, y });
+  T('ช1 เช่ารถที่เกาะเมืองแล้วไปย่านแสงตะวัน กด Backspace รถตามมาจอดข้างตัวในย่านแสงตะวัน', r.has && r.z === 'mw2' && r.one && y.some(t => /มาแล้ว อยู่/.test(t)), { r, y });
   const sv = await A.ev(`(()=>{const C=${CR}.C;${CR}.svPut(1);const a=[C.x,C.y];C.has=0;${CR}.svLoad();return {a,b:[C.x,C.y],has:!!C.has}})()`);
   T('ช2 อ่านเซฟรถอีกครั้ง (เหมือนออกจากเกมแล้วกลับมา) รถยังจอดที่เดิมในย่านแสงตะวัน ไม่ถูกย้ายไปย่านรื่นรมย์', sv.has && sv.a[0] === sv.b[0] && sv.a[1] === sv.b[1], sv);
   const cell = await A.ev(`(()=>{const b=${CR}.body(),s=new Set(b.map(c=>c[0]+','+c[1]));for(const c of b)for(const d of [[0,1],[0,-1],[1,0],[-1,0]]){const x=c[0]+d[0],y=c[1]+d[1];if(!s.has(x+','+y)&&window.__MW.sys.dist.walkAt(x,y))return [x,y,-d[0],-d[1]]}return null})()`);

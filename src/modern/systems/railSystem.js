@@ -100,10 +100,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const p=G.seat(sv.i,w.dn),dep=ms+Math.round(q.left*1000);
    Object.assign(RL,{on:1,sv:sv.i,dep,arr:dep+sv.run*1000,cl:q.o.b1,dn:Math.max(1,Math.min(3,w.dn|0))||2,bx:S.x,by:S.y,pre:0,go:0,tkd:0,stp:0,fin:0,hz:-1,sayT:0,ckE:0});RL.brd++;
    if(!DS.mvTo(ZT.X0+p[0],ZT.Y0+p[1])){RL.on=0;return tell('ขึ้นรถไม่สำเร็จ ลองใหม่อีกครั้ง',1)}
-   tell('ขึ้น'+y.n+'ไป'+dstN(k)+'แล้ว ออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1?'':' ยังไม่มีตั๋ว นายตรวจคิด '+y.fare+' บาท'),1)}catch(e){bad('ขึ้นรถไฟ',e)}};
+   tell('ขึ้น'+y.n+'แล้ว ออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1?'':' ยังไม่มีตั๋ว นายตรวจคิด '+y.fare+' บาท'),1)}catch(e){bad('ขึ้นรถไฟ',e)}};
  const landAt=(k,pf,dn)=>{const s=G[k],z=ZOF[k],o=(Math.max(1,Math.min(3,dn|0))-2);return k==='C'?[z.X0+s.cen+o*48,z.Y0+s.pf[pf]]:[z.X0+s.pf[pf],z.Y0+s.cen+o*40]};
  const alight=(k,pf,msg)=>{const p=landAt(k,pf,RL.dn);RL.on=0;RL.pre=0;DS.mvTo(p[0],p[1]);if(msg)tell(msg,1)};
- const stepOff=()=>{const sv=SV[RL.sv];RL.on=0;if(Number.isFinite(RL.bx)&&DS.walkAt(RL.bx,RL.by))DS.mvTo(RL.bx,RL.by);else if(sv)alight(sv.fr,sv.pf,'');tell('คุณลุกจากที่นั่ง ก้าวลงจากรถกลับมายืนบนชานชาลา',1)};
+ const stepOff=()=>{const sv=SV[RL.sv];RL.on=0;if(Number.isFinite(RL.bx)&&DS.walkAt(RL.bx,RL.by))DS.mvTo(RL.bx,RL.by);else if(sv)alight(sv.fr,sv.pf,'');tell('ลงจากรถแล้ว',1)};
  const arrTxt=sv=>sv.to==='Y'?'ถึง'+G.YST+'แล้ว ทางออกอยู่ทางตะวันตก':'ถึง'+G.CST+'แล้ว ทางออกอยู่ทางเหนือ'+(sv.ap===2?' อ้อมปลายรางทางตะวันตก':'');
  const arrive=()=>{const sv=SV[RL.sv];if(!sv){RL.on=0;return}RL.n++;
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.ln=Math.min(1e9,(Number.isInteger(q.ln)?q.ln:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
@@ -130,7 +130,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(!RL.fin&&r.last&&r.q>=.7){RL.fin=1;tell('สถานีต่อไป '+d+(sv.to==='C'?' สถานีปลายทาง':''))}};
  /* ออกจากเกมหรือหน้าเกมถูกโหลดใหม่ระหว่างนั่งรถ: กลับมาจะยืนในเขตตู้โดยสารโดยไม่ได้นั่งรถ ให้ถือว่าขบวนของตู้นั้นถึงปลายทางแล้ว */
  const inCoach=()=>!RL.on&&DS.here()===ZT;
- const recover=()=>{if(!inCoach())return false;const i=Math.max(0,Math.min(3,Math.floor((S.y-ZT.Y0-1)/5))),sv=SV[i];RL.dn=2;RL.rec++;alight(sv.to,sv.ap,'รถไฟถึง'+(sv.to==='Y'?G.YST:G.CST)+'แล้ว คุณก้าวลงจากรถมายืนบนชานชาลา '+sv.ap);return true};
+ const recover=()=>{if(!inCoach())return false;const i=Math.max(0,Math.min(3,Math.floor((S.y-ZT.Y0-1)/5))),sv=SV[i];RL.dn=2;RL.rec++;alight(sv.to,sv.ap,'ถึง'+(sv.to==='Y'?G.YST:G.CST)+'แล้ว ชานชาลา '+sv.ap);return true};
  const MOVE={go:1,enter:1,esc:1};/* รอบ 242 (ผู้บงการสั่ง 02:51 ในรถไฟต้องเดินได้): ปุ่มเดินไม่ถูกจับแล้ว เดินในตู้ของตัวเองได้ (ตู้แต่ละขบวนมีผนังกั้น) Enter และ Esc ยังเป็นปุ่มลงรถก่อนขบวนออก */
  const key=a=>{try{if(!RL.on||!MOVE[a])return false;const ms=srv(),can=ms<RL.dep-RL.cl*1000;
    if((a==='esc'||a==='enter')&&can){stepOff();return true}

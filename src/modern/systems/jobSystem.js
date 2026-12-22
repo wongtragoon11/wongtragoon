@@ -103,8 +103,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const idleItems=()=>['ยังไม่ได้ทำงาน',
   'ส่งอาหาร งานละ '+DBASE+' บาทขึ้นไป รับในโทรศัพท์',
   'แคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท ที่ร้านสะดวกซื้อ',
-  'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน',
-  WAGE];
+  'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน'];
  const to9=t=>{const C=crS(),W0=Wd(),p=W0&&W0.PT.find(q=>q.npc===t);return !!(C&&C.goTo&&p&&C.goTo(p))};/* รอบ 266: พาเดินไปจุดรับงาน */
  const jobMenu=()=>{try{{const D9=MW.sys.dist;if(D9&&D9.fkOn&&D9.fkOn())return D9.fkM()}/* รอบ 249: ทำกะขับรถยกในโกดังสินค้าอยู่ เมนูงานเป็นของโกดัง */if(cfOn())return MW.sys.cafe.jobMenu();/* รอบ 221: ทำกะบาริสต้าอยู่ เมนูงานเป็นของร้านกาแฟ */if(crOn())return crS().menu();/* รอบ 218: กำลังทำอาชีพของระบบอาชีพ เมนูงานเป็นของระบบนั้น */const now=Date.now();let it;
    if(J.k==='del'&&J.del){const d=J.del;it=[{t:'ส่ง'+d.lab+' ซอย '+d.soi+' '+dirTxt(d.w.x,d.w.y)+(now>d.due?' เลยเวลาแล้ว':' เหลือ '+mmss(d.due-now)),a:'st'},{t:'เดินอัตโนมัติไปจุดส่งของ',a:'go',cx:'mwdel'},{t:'ยกเลิกงาน ไม่ได้ค่าส่ง',a:'cancel'}]}

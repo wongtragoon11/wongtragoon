@@ -474,11 +474,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fkGap=()=>{let h=12;try{h=MW.sys.time.parts().h}catch(e){}const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));return h>=6&&h<22?r(20000,40000):r(40000,80000)};
  const whIn=()=>{try{const b=whBusy();if(b){MW.tell(b,1);return false}whWant();whAct('mwwhd');whPl('r_mwcwhd_1',.6);if(!mvTo(ZH.X0+WHI[0],ZH.Y0+WHI[1]))return false;
    MW.tell('เข้าโกดังแล้ว ลานจอดรถยกอยู่ทางตะวันตก',1);return true}catch(e){bad('เข้าโกดังสินค้า',e);return false}};
- const whOut=()=>{try{if(FK.on)fkEnd('คุณเดินออกจากโกดัง');whAct('mwwhd');whPl('r_mwcwhd_1',.6);if(!mvTo(Z4.X0+WHO[0],Z4.Y0+WHO[1]))return false;MW.tell('ออกจากโกดังแล้ว',1);return true}catch(e){bad('ออกจากโกดังสินค้า',e);return false}};
+ const whOut=()=>{try{if(FK.on)fkEnd('ออกจากโกดัง');whAct('mwwhd');whPl('r_mwcwhd_1',.6);if(!mvTo(Z4.X0+WHO[0],Z4.Y0+WHO[1]))return false;MW.tell('ออกจากโกดังแล้ว',1);return true}catch(e){bad('ออกจากโกดังสินค้า',e);return false}};
  const whSign=()=>{try{menu('ป้าย'+WHN,WHS().map(t=>({t})),{mw:'whsign',ent:x=>say(x?x.t:'',1)})}catch(e){bad('ป้ายโกดังสินค้า',e)}};
  const fkEnd=why=>{if(!FK.on)return;const min=Math.floor((Date.now()-FK.t0)/60000);FK.on=0;FK.ord=null;FK.st=-1;FK.ends++;
   MW.tell((why?why+' ':'')+'เลิกกะแล้ว ยก '+FK.n+' พาเลท ได้ '+FK.got+' บาท')};
- const fkStart=()=>{try{if(FK.on)return fkLoad();if(!inWh()||!atFk()){MW.tell('ต้องอยู่ที่ลานจอดรถยกก่อนจึงเริ่มกะได้',1);return false}const b=whBusy();if(b){MW.tell(b,1);return false}
+ const fkStart=()=>{try{if(FK.on)return fkLoad();if(!inWh()||!atFk()){MW.tell('ต้องอยู่ที่ลานจอดรถยก',1);return false}const b=whBusy();if(b){MW.tell(b,1);return false}
    const J9=MW.sys.job;if(J9&&J9.active&&J9.active()){MW.tell('คุณมีงานค้างอยู่ กด G ดูงาน ทำให้เสร็จหรือเลิกก่อน',1);return false}const why=J9&&J9.canWork?J9.canWork():'';if(why){MW.tell(why,1);return false}
    const now=Date.now();Object.assign(FK,{on:1,t0:now,n:0,got:0,miss:0,ord:null,next:now+3000+Math.floor(Math.random()*4000),st:-1,s0:0});FK.k++;whWant();whPl('r_mwcfks_1',.55);whAct('mwfks');
    MW.tell('เริ่มกะขับรถยก พาเลทละ '+FKP+' บาท'+MW.hint('fkl','ได้ยินเสียงเบรกลม กด Enter ยกพาเลท','ได้ยินเสียงเบรกลม แตะปุ่ม โต้ตอบ ยกพาเลท'),1);return true}catch(e){FK.err++;bad('เริ่มกะขับรถยก',e);return false}};
@@ -490,12 +490,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(o.left>0){MW.tell('วางแล้ว '+pd+'เหลือ '+o.left+' พาเลท');return}
   FK.ord=null;FK.next=now+fkGap();try{const L9=MW.sys.life;if(L9&&L9.add)L9.add({thi:-3,ene:-3})}catch(e){}
   MW.tell('ครบแล้ว '+pd+'กะนี้ยก '+FK.n+' พาเลท ได้ '+FK.got+' บาท')};
- const fkLoad=()=>{try{if(!FK.on)return fkStart();if(FK.st>=0){MW.tell('รถยกกำลังยกพาเลทอยู่ รอให้วางบนรถให้เสร็จก่อน',1);return false}const o=FK.ord;if(!o){MW.tell('ยังไม่มีรถบรรทุกมารับของ',1);return false}
+ const fkLoad=()=>{try{if(!FK.on)return fkStart();if(FK.st>=0){MW.tell('กำลังยกอยู่',1);return false}const o=FK.ord;if(!o){MW.tell('ยังไม่มีรถบรรทุกมารับของ',1);return false}
    FK.st=0;FK.s0=Date.now();o.go=1;fkStep(FK.s0);MW.tell('ยกพาเลทที่ '+(o.n-o.left+1)+' จาก '+o.n,1);return true}catch(e){FK.err++;bad('ยกพาเลท',e);return false}};
- const fkTick=now=>{if(!FK.on)return;try{if(!inWh())return fkEnd('คุณออกจากโกดังสินค้า');if(!atFk())return fkEnd('คุณเดินออกจากลานจอดรถยก');fkStep(now);const o=FK.ord;
+ const fkTick=now=>{if(!FK.on)return;try{if(!inWh())return fkEnd('ออกจากโกดัง');if(!atFk())return fkEnd('ออกจากลานจอดรถยก');fkStep(now);const o=FK.ord;
    if(!o){if(now>=FK.next){const C9=MW.sys.phone&&Array.isArray(MW.sys.phone.CARGO)&&MW.sys.phone.CARGO.length?MW.sys.phone.CARGO:[['สินค้าทั่วไป',0]],q=C9[Math.floor(Math.random()*Math.min(5,C9.length))],n=1+Math.floor(Math.random()*3);
      FK.ord={g:String(q[0]),n,left:n,t:now,due:now+FKW,go:0};whPl('r_mwair_1',.5,40,ZH.X0+28,ZH.Y0+26);MW.tell('รถบรรทุกมาแล้ว รับ'+q[0]+' '+n+' พาเลท')}return}
-   if(!o.go&&now>o.due){FK.ord=null;FK.miss++;FK.next=now+fkGap();if(FK.miss>=FKMISS)return fkEnd('รถบรรทุกรอนานจนออกไป '+FKMISS+' คันแล้ว หัวหน้าโกดังให้คุณพักกะ');MW.tell('รถบรรทุกรอนานเกินไป ขับออกจากลานขึ้นของไปแล้ว')}}catch(e){FK.err++;bad('ลูปงานขับรถยก',e)}};
+   if(!o.go&&now>o.due){FK.ord=null;FK.miss++;FK.next=now+fkGap();if(FK.miss>=FKMISS)return fkEnd('รถบรรทุกออกไป '+FKMISS+' คันแล้ว หัวหน้าให้พักกะ');MW.tell('รถบรรทุกรอนานเกินไป ออกไปแล้ว')}}catch(e){FK.err++;bad('ลูปงานขับรถยก',e)}};
  const fkOn=()=>!!FK.on;
  const fkM=()=>{try{const o=FK.ord;menu('งานขับรถยก',[{t:'กะขับรถยก ยกแล้ว '+FK.n+' พาเลท ได้ '+FK.got+' บาท '+(o?'รอยก '+o.left+' พาเลท':'ยังไม่มีรถบรรทุก'),a:'st'},{t:'เลิกกะ จอดรถยก',a:'end'}],
    {mw:'fork',ent:x=>{if(!x)return;if(x.a==='st')return MW.tell(x.t,1);mode='play';mn=null;if(x.a==='end')fkEnd('')}})}catch(e){FK.err++;bad('เมนูงานขับรถยก',e)}};

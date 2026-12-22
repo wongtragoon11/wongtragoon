@@ -432,7 +432,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   ['magh','นิตยสารสุขภาพ','เล่ม',60,0,0,0,{use:'mag',n:5,g:15,mx:5}],
   ['magt','นิตยสารท่องเที่ยวเมืองไทย','เล่ม',75,0,0,0,{use:'mag',n:5,g:15,mx:5}],
   ['catf','อาหารแมวเปียก','ซอง',15,0,0,0,{use:'cat',n:1,mx:20}],
-  ['catl','ขนมแมวเลีย แพ็ก 4 ซอง','แพ็ก',45,0,0,0,{use:'cat',n:4,mx:10}]]);
+  ['catl','ขนมแมวเลีย แพ็ก 4 ซอง','แพ็ก',45,0,0,0,{use:'cat',n:4,mx:10}],
+  ['umb','ร่มพับ','คัน',129,0,0,0,{use:'umb',n:1,mx:3}]]);/* รอบ 266: ร่ม (กางและหุบอยู่ที่ weatherSystem.js) */
  /* ---------- รอบ 253 (ผู้บงการตกลง 20 ธ.ค. 2569 07:15 "OK" ต่อข้อเสนอ เพิ่มของเป็นแถวข้อมูลในระบบเดิม ประหยัดที่สุด ไม่มีข้อผิดพลาด ได้ของเยอะ): สินค้าใหม่ 109 อย่าง
     คัดลอกรูปแถวและค่าของสินค้าเดิมที่ใกล้ที่สุดในหมวดเดียวกัน (ภาชนะ จำนวนจิบ ผลต่อร่างกาย) ใช้ระบบร้าน ตู้เย็น กระเป๋า การกิน และเสียงประจำตามวัสดุของรอบ 252 ตามเดิมทั้งหมด ไม่มีโค้ดใหม่
     ทุกหมวดยังไม่เกิน 24 อย่างตามตัวตรวจ selfT ราคาอยู่ในช่วงของ PSRC18 ---------- */
@@ -680,7 +681,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 266: หนังสือพิมพ์เป็นรายการข่าวสั้นๆ (ประกาศงาน ราคาของเก่า เกร็ด) */
  const newsL=()=>{const CR=MW.sys.career,o=[];try{if(CR&&CR.adTxt)o.push(CR.adTxt());if(CR&&CR.priceL)CR.priceL().forEach(t=>o.push('รับซื้อ'+t))}catch(e){}o.push(TIPS[dayNo()%TIPS.length]);return o};
  const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'กำลัง'+HM.H.busy}catch(e){}return ''};
- const use=id=>{try{const c=CAT[id],ST=STM();if(!c||!c.use||!ST||!ST.has())return false;if(!MW.inMw){return false}
+ const use=id=>{try{const c=CAT[id],ST=STM();if(!c||!c.use||!ST||!ST.has())return false;if(c.use==='umb')return !!MW.sys.wx&&MW.sys.wx.umUse();if(!MW.inMw){return false}
    if(!have(id)){MW.tell('ไม่มี'+nm(id)+'แล้ว');return false}const why=blocked();if(why){MW.tell(why);return false}const now=Date.now();
    if(c.use==='wipe'||c.use==='mist'){
     if(eneNow()>=ENEMAX){MW.tell('สดชื่นดีอยู่แล้ว');return false}
@@ -726,7 +727,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ไฟล์ของชนิดที่อยู่ในกระเป๋าและเสียงเก็บทุกชนิดตอนอยู่ใกล้ร้าน ถอดรหัสไว้ก่อนทุก 2 วินาที (isTick) */
  const ISF={pet:['r_lnipetg_1','r_lnipetd_1'],gls:['r_lnipetg_1','r_lniglsd_1'],can:['r_lnicang_1','r_lnicand_1'],ctn:['r_lnictn_1','r_lnictn_1'],cup:['r_lnicup_1','r_lnicup_1'],box:['r_lnibox_1','r_lnibox_1'],
   snk:['r_lnisnkg_1','r_lnisnkd_1'],sbg:['r_lnisbg_1','r_lnisbd_1'],bar:['r_lnibarg_1','r_lnibard_1'],bag:['r_lnibagg_1','r_lnibagd_1'],mnt:['r_lnimntg_1','r_lnimntd_1'],ppr:['r_lnippg_1','r_lnippd_1'],frt:['r_lnifrg_1','r_lnifrd_1']};
- const ICH={chp:3,crk:3,cho:2,nut:3,pop:3,cnd:3,frt:3,brd:3,met:2},ISNO={phone:1,wallet:1};
+ const ICH={chp:3,crk:3,cho:2,nut:3,pop:3,cnd:3,frt:3,brd:3,met:2},ISNO={phone:1,wallet:1,umb:1};/* รอบ 266: ร่มมีเสียงของตัวเองที่ระบบอากาศ */
  const IS={n:0,d:0,ch:0,miss:0,err:0,want:0,T:0,last:''};
  const isRec=id=>{try{const ST=STM(),M=ST&&ST.MWI?ST.MWI[id]:null;if(!M||ISNO[id])return null;const c=CAT[id]||null;let dr=c?!!c.dr:0;try{const L9=LF();if(!c&&L9&&L9.FOOD&&L9.FOOD[id])dr=!!L9.FOOD[id].d}catch(e){}return{n:String(M.n||''),u:String(M.u||''),sec:c?c.sec:'',dr}}catch(e){return null}};
  const isCls=id=>{const r=isRec(id);if(!r)return '';const n=r.n,u=r.u,s=r.sec;
@@ -746,7 +747,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const isAll=()=>{const o=[];Object.keys(ISF).forEach(k=>isFiles(k).forEach(f=>{if(!o.includes(f))o.push(f)}));Object.keys(ICH).forEach(k=>chFiles(k).forEach(f=>o.push(f)));return o};
  const isRdy=f=>{try{const U=window.__AUDIO;if(!U||!U.KN||!U.KN.url[f])return false;if(U.KN.buf[f])return true;if(U.knWant)U.knWant(f,1);IS.want++;return false}catch(e){return false}};
  /* เล่นเสียงเก็บ (k='g') หรือหยิบออกมา (k='d') ของชิ้นนั้น คืนความยาวที่เล่น (วินาที) หรือ 0 ถ้าไม่มีเสียงประจำหรือยังไม่พร้อม ให้ผู้เรียกเล่นเสียงเดิม */
- const isnd=(id,k,dl)=>{try{if(!MW.inMw)return 0;const c=isCls(id);if(!c){IS.miss++;return 0}const f=ISF[c][k==='d'?1:0];if(!isRdy(f)){IS.miss++;return 0}const A9=AUS(),U=window.__AUDIO;if(!A9||typeof A9.play!=='function')return 0;
+ const isnd=(id,k,dl)=>{try{if(!MW.inMw)return 0;{const X9=MW.IU&&MW.IU[id];if(X9&&X9.snd)return X9.snd(k,dl)}/* รอบ 266: ของที่ระบบอื่นดูแลเอง */const c=isCls(id);if(!c){IS.miss++;return 0}const f=ISF[c][k==='d'?1:0];if(!isRdy(f)){IS.miss++;return 0}const A9=AUS(),U=window.__AUDIO;if(!A9||typeof A9.play!=='function')return 0;
    const o={g:.7,bus:'sfx',att:.005,rel:.08};if(dl>0)o.at=dl;if(!A9.play(f,o))return 0;if(k==='d')IS.d++;else IS.n++;IS.last=f;const d=+(U&&U.KN&&U.KN.dur[f])||0;return d>0&&d<5?d:.8}catch(e){IS.err++;MW.er('goods','เสียงประจำของ',e);return 0}};
  /* เสียงเคี้ยวของชนิดนั้น (รายการไฟล์ที่ถอดรหัสแล้วครบ) หรือ null ให้ระบบชีวิตประจำวันใช้เสียงเคี้ยวกลางเดิม */
  const chewOf=id=>{try{const k=isChw(id);if(!k)return null;const L=chFiles(k);if(!L.every(isRdy))return null;IS.ch++;return L}catch(e){IS.err++;return null}};
@@ -765,7 +766,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   T(ORD.every(k=>/^[a-z][a-z0-9]{1,7}$/.test(k)&&!/card/.test(k)),'รหัสสินค้าผิดรูปแบบ');
   T(ORD.every(k=>{const c=CAT[k];return !!SEC[c.sec]&&Number.isInteger(c.p)&&c.p>=1&&c.p<=500&&typeof c.n==='string'&&c.n.length>1&&typeof c.u==='string'&&!!c.u&&Number.isInteger(c.mx)&&c.mx>=1&&c.mx<=20}),'แถวสินค้าไม่ครบ (หมวด ราคา ชื่อ ลักษณนาม จำนวนที่ถือได้)');
   T(ORD.every(k=>{const c=CAT[k];return c.h>=0&&c.h<=600&&c.t>=-50&&c.t<=800&&c.e>=0&&c.e<=200}),'ผลต่อร่างกายของสินค้าออกนอกช่วง');
-  T(ORD.every(k=>{const c=CAT[k];return c.use?(c.h===0&&c.t===0&&c.e===0&&(c.uses||1)>=1&&(c.uses||1)<=c.mx&&['wipe','mist','news','mag','cat'].indexOf(c.use)>=0):(c.h>0||c.t>0||c.e>0)}),'มีสินค้าที่ซื้อแล้วไม่มีประโยชน์ หรือของใช้ที่ตั้งจำนวนครั้งผิด');
+  T(ORD.every(k=>{const c=CAT[k];return c.use?(c.h===0&&c.t===0&&c.e===0&&(c.uses||1)>=1&&(c.uses||1)<=c.mx&&['wipe','mist','news','mag','cat','umb'].indexOf(c.use)>=0):(c.h>0||c.t>0||c.e>0)}),'มีสินค้าที่ซื้อแล้วไม่มีประโยชน์ หรือของใช้ที่ตั้งจำนวนครั้งผิด');
   T(ORD.every(k=>{const c=CAT[k];return !c.dr||[c.sip?1:0,c.can?1:0,c.b1?1:0,c.cup?1:0,c.hotc?1:0].reduce((a,b)=>a+b,0)<=1}),'เครื่องดื่มมีภาชนะมากกว่าหนึ่งแบบ');
   T(Object.keys(SEC).every(s=>secIds(s).length>=4&&secIds(s).length<=24&&!!SEC[s].at&&Array.isArray(AT[SEC[s].at])&&AT[SEC[s].at].indexOf(s)>=0),'หมวดสินค้าไม่มีของ มีมากเกิน 24 อย่าง หรือไม่มีจุดขาย');
   T(Object.keys(AT).every(a=>AT[a].every(s=>!!SEC[s]&&SEC[s].at===a)&&(a==='mwcool'||a==='mwmeal'||(!!ATN[a]&&!!ATDO[a]))),'จุดขายกับหมวดสินค้าไม่ตรงกัน');

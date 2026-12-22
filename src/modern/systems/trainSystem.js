@@ -103,7 +103,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ขึ้นรถแล้ว ประตูปิดในอีก '+secTxt(SHUT-q.u),1)}catch(e){bad('ขึ้นรถไฟฟ้า',e)}};
  const platY=p=>p===1?6:26;
  const alight=(s,plat,msg)=>{const g=s.g,x=Math.max(g.pf[0]+1,Math.min(g.pf[1]-1,cen(s)+Math.round(TR.off||0)));TR.on=0;TR.pre=0;DS.mvTo(ZR.X0+x,ZR.Y0+platY(plat));if(msg)tell(msg,1)};
- const stepOff=()=>{const s=byK(TR.fr);if(!s){TR.on=0;return}alight(s,s.g.brd,'คุณก้าวออกจากรถกลับมายืนบนชานชาลา '+s.g.brd+' สถานี'+s.n)};
+ const stepOff=()=>{const s=byK(TR.fr);if(!s){TR.on=0;return}alight(s,s.g.brd,'ลงจากรถแล้ว ชานชาลา '+s.g.brd)};
  const arrive=()=>{const d=byK(TR.to);if(!d){TR.on=0;return}const g=d.g;TR.n++;
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.rn=Math.min(1e9,(Number.isInteger(q.rn)?q.rn:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
   alight(d,g.arv,'ถึงสถานี'+d.n+'แล้ว ชานชาลา '+g.arv+' บันไดลงอยู่ทาง'+(g.arv===1?'ใต้':'เหนือ'))};

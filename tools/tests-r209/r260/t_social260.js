@@ -57,7 +57,7 @@ const LF = 'window.__MW.sys.life', AU = 'window.__MW.sys.audio', W1 = 'window.__
   T('ข4 กด Z อีกครั้ง ลุกขึ้นยืน ไม่มีเสียงพูด ได้ยินเสียงลุกขึ้น (ไม่ใช่เสียงลุกชุดเดิม) ส่งรหัสลุกของชุดพื้นหญ้า', !s2.sit && s2.stn === 0 && sd.includes('g:mwzup') && !sd.includes('g:mwgetup') && cd.includes('mwfu' + s.ix) && !y.some(t => /นั่ง|ลุก|ยืน|พื้น|ขยับ/.test(t)), { s2, sd, cd, y });
   T('ข5 เครื่อง B ได้ยินเสียงลุกขึ้นของ A', await heardB('mwfu' + s.ix), await B.ev('window.__AUDIO.SPA.alog.slice(-5)'));
   y = await hearA(() => key(A, 'KeyR', 500), 200);
-  T('ข12 ยืนอยู่กด R เกมบอกว่ายืนบนพื้น', y.some(t => /ยืนบน สนามหญ้าสั้นในสวน/.test(t)), y);
+  T('ข12 ยืนอยู่กด R เกมบอกสถานที่ ไม่บอกว่านั่ง (รอบ 266 ยืนตามปกติไม่ต้องพูดชื่อพื้น)', y.some(t => /สวน/.test(t)) && !y.some(t => /นั่งอยู่/.test(t)), y);
   await tpA(P.c); await sl(A); await ac(A); y = await hearA(() => key(A, 'KeyZ', 500), 300); s2 = await A.ev(`({sit:${LF}.L.sit,ix:${AU}.FSETS.indexOf(${AU}.fsetNow())})`); sd = await sl(A); cd = await ac(A);
   T('ข7 นั่งบนทางเท้าคอนกรีต เสียงทรุดตัวเป็นของพื้นคอนกรีต ไม่ใช่หญ้า ไม่มีเสียงพูด', !!s2.sit && s2.sit.st === s2.ix && s2.ix !== s.ix && sd.includes('i:mwzsit#' + ZI[FS[s2.ix]]) && ZI[FS[s2.ix]] !== ZI.m5sgr && cd.includes('mwfd' + s2.ix) && !y.some(t => /นั่ง|ลุก|ยืน|พื้น|ขยับ/.test(t)), { s2, sd, cd, y });
   await key(A, 'KeyZ', 500); await tpA(P.r); y = await hearA(() => key(A, 'KeyZ', 500), 300); s2 = await A.ev(`({sit:${LF}.L.sit})`);
@@ -72,7 +72,7 @@ const LF = 'window.__MW.sys.life', AU = 'window.__MW.sys.audio', W1 = 'window.__
   await playMode(A); await sl(A); await ac(A); await clrB();
   const sex = await A.ev('S.sex==="f"?"f":"m"'), EM = await A.ev(`${LF}.EMO.map(e=>[e.k,e.n,e.s])`), mine = EM.filter(e => e[2] === 'n' || e[2].includes(sex));
   y = await hearA(() => key(A, 'KeyX', 500), 300); let m = await A.st();
-  T('ค1 กด X เปิดเมนูท่าทางและเสียง มีท่าของเพศตัวละครครบ (ผู้ชาย 29 ผู้หญิง 31) เรียงตามตาราง และปิดเมนูท้ายสุด', m.mode === 'menu' && /^ท่าทางและเสียง เลือกแล้วกด Enter คนรอบตัวได้ยิน$/.test(m.t || '') && JSON.stringify(m.items) === JSON.stringify(mine.map(e => e[1]).concat(['ปิดเมนู'])) && mine.length === (sex === 'f' ? 31 : 29), { m, sex, n: mine.length });
+  T('ค1 กด X เปิดเมนูท่าทางและเสียง มีท่าของเพศตัวละครครบ (ผู้ชาย 29 ผู้หญิง 31) เรียงตามตาราง และปิดเมนูท้ายสุด', m.mode === 'menu' && /^ท่าทางและเสียง$/.test(m.t || '') && JSON.stringify(m.items) === JSON.stringify(mine.map(e => e[1]).concat(['ปิดเมนู'])) && mine.length === (sex === 'f' ? 31 : 29), { m, sex, n: mine.length });
   y = await hearA(async () => { await pick(A, /^หัวเราะ แบบ 1$/) }, 600); m = await A.st(); sd = await sl(A); cd = await ac(A);
   T('ค2 เลือกหัวเราะ แบบ 1 แล้วกด Enter ได้ยินเสียงหัวเราะตามเพศของตัวละคร ไม่มีเสียงพูด เมนูปิด ส่งรหัสให้คนรอบตัว', m.mode !== 'menu' && sd.includes('g:mwso17' + sex) && cd.includes('mws17' + sex) && !y.some(t => /^คุณ/.test(t)), { sd, cd, y, m: m.mode });
   await key(A, 'KeyX', 200); y = await hearA(async () => { await pick(A, /^หาว$/) }, 300); let sd4 = await sl(A), cd4 = await ac(A);

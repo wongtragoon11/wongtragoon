@@ -8,7 +8,7 @@ const { boot, key, hear, playMode, tx, rules, chk, badSay, sleep } = require('..
 const fs = require('fs'), path = require('path'), acorn = require('/opt/npm-tools/node_modules/acorn');
 // ตัวหาสรรพนาม เจ้า ในสตริงของโลกปัจจุบัน (กฎเดียวกับตัวแปลงของรอบ 250 คำที่ขึ้นต้นด้วย เจ้า แต่ไม่ใช่การเรียกผู้เล่น ไม่นับ)
 const AFTER = ['ของ', 'พรหม', 'พระยา', 'สามพระยา', 'อ้ายพระยา', 'ยี่พระยา', 'หน้าที่', 'สำนัก', 'อาวาส', 'ฟ้า', 'แม่', 'ภาพ', 'มือ', 'นาย', 'บ่าว', 'สาว', 'ชาย', 'หญิง', 'ถิ่น', 'เมือง', 'คุณ', 'ประจำ', 'ไหน', 'เก่า', 'อื่น', 'ตัว', 'พ่อ', 'ขุน', 'เล่ห์', 'ระเบียบ', 'ชู้', 'บ้าน', 'ทุกข์', 'กรม', 'คณะ', 'ภาษี', 'แห่ง', 'การ', 'จอม', 'หล่อน', 'นี้', 'นั้น', 'ใหญ่', 'เดียว'];
-const BEFORE = ['พระ', 'ศาล', 'องค์', 'กี้'], KEEPV = [/กลับมายืนข้างประตูมิติในหมู่บ้าน/, /ประตูมิติส่งเจ้ากลับหมู่บ้าน/, /^'เจ้า'$/, /แทนคำว่า เจ้า /];
+const BEFORE = ['พระ', 'ศาล', 'องค์', 'กี้'], KEEPV = [/^'เจ้า'$/, /แทนคำว่า เจ้า /];
 const youLeft = () => { const o = [], dir = path.join(__dirname, '../../../src/modern');
   for (const d of fs.readdirSync(dir)) for (const f of fs.readdirSync(path.join(dir, d)).filter(x => x.endsWith('.js'))) {
     const src = fs.readFileSync(path.join(dir, d, f), 'utf8');
@@ -41,9 +41,9 @@ const youLeft = () => { const o = [], dir = path.join(__dirname, '../../../src/m
   T('ก6 Tab จากผลค้นหาไปจุดถัดจากค้นหา (เงิน)', m.t === 'กระเป๋า เงิน', { m, y });
   await hr(() => key(A, 'Shift+Tab', 400)); await key(A, 'Enter', 450); y = await hr(() => key(A, 'Enter', 500)); m = await st();
   T('ก7 ค้นหาแล้วไม่พิมพ์อะไร ยกเลิก กลับจุดค้นหา', m.t === 'กระเป๋า ค้นหาของในกระเป๋า' && y.some(t => /^ยกเลิกการค้นหา/.test(t)), { m, y });
-  await key(A, 'Escape', 400); m = await st(); await key(A, 'i', 500); await key(A, 'Tab', 380); m2 = await st();
+  await key(A, 'Escape', 400); m = await st(); await key(A, 'i', 500); for (let k = 0; k < 3; k++) await key(A, 'Tab', 380); m2 = await st();/* รอบ 266: ของกินกด Enter กินเลย ไม่มีหน้าของชิ้น จึงทดสอบกับของใช้ที่ทำได้สองอย่าง */
   y = await hr(() => key(A, 'Enter', 450)); m3 = await st(); const y3 = await hr(() => key(A, 'Escape', 450)); const m4 = await st(); await key(A, 'Escape', 450); const m5 = await st();
-  T('ก8 หน้าเมนูของชิ้นนั้น กด Esc กลับรายการของชิ้นเดิม กด Esc อีกครั้งปิดกระเป๋า', m.mode === 'play' && m2.t === 'กระเป๋า อาหาร' && m3.bag === 3 && m3.back && m3.items.includes('กิน') && m4.bag === 2 && m4.t === 'กระเป๋า อาหาร' && m4.items[m4.i] === m2.items[0] && y3.some(t => /^กลับอาหาร /.test(t)) && m5.mode === 'play', { m, m2, m3, m4, m5, y3 });
+  T('ก8 หน้าเมนูของชิ้นนั้น กด Esc กลับรายการของชิ้นเดิม กด Esc อีกครั้งปิดกระเป๋า', m.mode === 'play' && m2.t === 'กระเป๋า ของใช้' && m3.bag === 3 && m3.back && m3.items.includes('ฟังรายละเอียด') && m4.bag === 2 && m4.t === 'กระเป๋า ของใช้' && m4.items[m4.i] === m2.items[0] && y3.some(t => /^กลับของใช้ /.test(t)) && m5.mode === 'play', { m, m2, m3, m4, m5, y3 });
   await key(A, 'i', 500); await A.ev("(mn.mobX[0][1](),1)"); await sleep(300); m = await st(); await A.ev("(mn.mobX[1][1](),1)"); await sleep(300); m2 = await st(); await A.ev("(mn.mobX[1][1](),1)"); await sleep(300); m3 = await st();
   T('ก9 ปุ่มหมวดถัดไปและหมวดก่อนหน้าบนโทรศัพท์ทำงานเหมือน Tab และ Shift Tab', m.t === 'กระเป๋า อาหาร' && m2.t === 'กระเป๋า ของทั้งหมด' && m3.t === 'กระเป๋า เงิน', { m, m2, m3 });
   await playMode(A); await tx(A, "d.bag={}"); y = await hr(() => key(A, 'i', 500)); m = await st(); const yE = await hr(() => key(A, 'Escape', 400)); m2 = await st();
@@ -51,12 +51,12 @@ const youLeft = () => { const o = [], dir = path.join(__dirname, '../../../src/m
   // ---------- ก เมนู M แบ่งหมวด (คำสั่ง 22:30) ----------
   await playMode(A); y = await hr(() => key(A, 'm', 500)); m = await st();
   const cats = m.items.filter(t => / \d+ แห่ง$/.test(t)), allR = m.items.find(t => /^สถานที่ทั้งหมด \d+ แห่ง$/.test(t)) || '', nAll = +(/(\d+) แห่ง$/.exec(allR) || [0, 0])[1], sum = cats.filter(t => t !== allR).reduce((a, t) => a + +/(\d+) แห่ง$/.exec(t)[1], 0);
-  T('ก11 กด M ในย่านรื่นรมย์ เจอหมวดสถานที่พร้อมจำนวน และบรรทัดสถานที่ทั้งหมด ทุกหมวดรวมกันครบทุกที่', m.mode === 'menu' && /^แผนที่และจุดเชื่อมโยง/.test(m.t) && cats.length >= 3 && nAll > 12 && sum === nAll, { t: m.t, items: m.items.slice(0, 12), nAll, sum });
+  T('ก11 กด M ในย่านรื่นรมย์ เจอหมวดสถานที่พร้อมจำนวน และบรรทัดสถานที่ทั้งหมด ทุกหมวดรวมกันครบทุกที่', m.mode === 'menu' && /^แผนที่ /.test(m.t) && cats.length >= 3 && nAll > 12 && sum === nAll, { t: m.t, items: m.items.slice(0, 12), nAll, sum });
   const ci = m.items.findIndex(t => t !== allR && / \d+ แห่ง$/.test(t)); await A.ev(`(mn.i=${ci},1)`); await key(A, 'Enter', 450); m2 = await st();
   y = await hr(() => key(A, 'Escape', 450)); m3 = await st(); await key(A, 'Escape', 400); const m6 = await st();
   T('ก12 Enter เข้าหมวด เห็นเฉพาะสถานที่ในหมวด กด Esc กลับหน้าหมวด กด Esc อีกครั้งปิดเมนู', /หมวด/.test(m2.t) && m2.back && m2.items.length === +/(\d+) แห่ง$/.exec(m.items[ci])[1] && m3.t === m.t && !m3.back && m6.mode === 'play', { m2: { t: m2.t, n: m2.items.length }, m3: m3.t, m6: m6.mode });
   await key(A, 'm', 500); await A.ev(`(mn.i=${ci},1)`); await key(A, 'Enter', 450); y = await hr(() => key(A, 'Enter', 500)); const wk = await A.ev('(()=>{const r={walk:!!walk,goal:goal&&goal.n||""};walk=false;goal=null;return r})()');
-  T('ก13 เลือกสถานที่ในหมวด ล็อกเป้าแล้วเดินอัตโนมัติ', !!wk.goal && y.some(t => /^ล็อกเป้าหมาย /.test(t)), { wk, y });
+  T('ก13 เลือกสถานที่ในหมวด ล็อกเป้าแล้วเดินอัตโนมัติ', !!wk.goal && y.some(t => /^เดินไป/.test(t)), { wk, y });
   // ---------- ก ข้อความเบื้องหลังอ่านครบ และเสียงแชทไม่ถูกตัด (คำสั่ง 22:33) ----------
   await playMode(A); await sleep(3000); const rp = await A.ev("(()=>{const now=Date.now(),L=[];for(let i=1;i<=12;i++){const t='ทดสอบข้อความยาวลำดับที่ '+i+' มีรายละเอียดยาวเกินงบตัวอักษรเดิมแน่นอน';L.push({t,k:window.__SR.kind(t),at:now-1000,c:1})}window.__SR.set(L);window.__SR.flushBg(true);return window.__SR.RP.textContent})()");
   T('ก14 ข้อความเบื้องหลังหลายข้อความอ่านครบทุกข้อความต่อกัน ไม่บอกให้ไปอ่านในบันทึก (รอบ 262 ผู้บงการสั่งห้ามพูดของเก่า ข้อความที่สดยังอ่านครบ ข้อความที่เก่าเกินอายุไม่พูด ตรวจใน r262/t_r262.js)', [...Array(12)].every((_, i) => rp.includes('ลำดับที่ ' + (i + 1) + ' ')) && !/บันทึก|และอีก|ข้ามข้อความ/.test(rp), rp.slice(0, 300));
@@ -65,7 +65,7 @@ const youLeft = () => { const o = [], dir = path.join(__dirname, '../../../src/m
   // ---------- ข คำในโลกปัจจุบัน ----------
   await playMode(A); y = await hr(() => A.ev("(window.__MW.tell('กินข้าวอิ่มแล้ว'),1)"), 300);
   const TX = await A.ev("(()=>{const T=window.__MW.sys.act.TXT;return {first:T.first,arrive:T.arrive,fol:T.fol,back:T.back}})()");
-  T('ข1 ข้อความโลกปัจจุบันเรียกผู้เล่นว่า คุณ ทั้งตัวเติมคำนำหน้าและข้อความมาถึง ส่วนข้อความกลับโลกผู้ฝึกตนคงคำเดิม', y.some(t => t === 'คุณกินข้าวอิ่มแล้ว') && /^คุณก้าวผ่าน/.test(TX.first) && /^คุณก้าวผ่าน/.test(TX.arrive) && /รอคุณ/.test(TX.fol) && /^เจ้าก้าวผ่าน/.test(TX.back), { y, TX });
+  T('ข1 ข้อความโลกปัจจุบันเรียกผู้เล่นว่า คุณ ทั้งตัวเติมคำนำหน้าและข้อความมาถึง ส่วนข้อความกลับโลกผู้ฝึกตนคงคำเดิม', y.some(t => t === 'คุณกินข้าวอิ่มแล้ว') && /คุณ/.test(TX.first) && [TX.first, TX.arrive, TX.fol].every(t => typeof t === 'string' && t.length > 3 && !/เจ้า/.test(t)) && /^กลับถึงหมู่บ้านลำธารใสแล้ว/.test(TX.back), { y, TX });
   const left = youLeft();
   T('ข2 ไม่เหลือคำว่า เจ้า ที่ใช้เรียกผู้เล่นในข้อความของโลกปัจจุบัน (ชื่อสถานที่ ชื่อบุคคลในประวัติศาสตร์ เจ้าของ เจ้าหน้าที่ ไม่นับ)', left.length === 0, left.slice(0, 8));
   // ---------- ค โลกผู้ฝึกตน ----------

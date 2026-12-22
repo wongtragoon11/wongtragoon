@@ -34,7 +34,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gainTxt=g=>g>0?'สมรรถภาพเพิ่ม '+(g/10)+' เป็น '+Math.round(fitNow()/10):'สมรรถภาพเต็ม 100 แล้ว';
  /* ---------- ค่าของร่างกาย ---------- */
  const statusLine=()=>NK.map(k=>NS9[k]+' '+pct(k)).join(' ');/* รอบ 266: สั้น เช่น อิ่ม 50 น้ำ 60 สดชื่น 90 (เต็ม 100) */
- const bodyLine=()=>{const w=NK.map(k=>{const v=get(k);return v===null?'':NTX[k][Math.min(2,lvl(v))]}).filter(Boolean);return statusLine()+' '+fitTxt()+(w.length?' '+w.join(' '):'')};
+ const bodyLine=()=>{const w=NK.map(k=>{const v=get(k);return v===null?'':NTX[k][Math.min(2,lvl(v))]}).filter(Boolean);const X=MW.sys.wx,b=X&&X.bodyTxt?X.bodyTxt():'';if(b)w.push(b);/* รอบ 266: ตัวเปียก */return statusLine()+' '+fitTxt()+(w.length?' '+w.join(' '):'')};
  const canDo=()=>{for(const k of NK){const v=get(k);if(v!==null&&v<=CRIT)return NOGO[k]}return ''};
  const add=c=>{try{const ST=STM();if(!ST||!ST.has())return;NK.forEach(k=>{const d=Math.round(+c[k]||0);if(!d)return;const v0=get(k);if(v0===null)return;const v=Math.max(0,Math.min(1000,v0+d));if(v!==v0)ST.set(k,v)})}catch(e){L.err++;MW.er('life','ปรับค่าของร่างกาย',e)}};
  const step=(dt,md)=>{const ST=STM();if(!ST||!ST.has()||!(dt>0))return;const R0=RATE[md]||RATE.awake,ff=md==='awake'?fitF():1;

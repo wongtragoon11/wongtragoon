@@ -253,9 +253,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(L9&&L9.effTxt)T(IT.every(r=>{const t=effOf(ITM[r[0]]);return typeof t==='string'&&t.length>0}),'ของในตลาดบางอย่างไม่มีคำบอกผลต่อร่างกาย');
    if(A9&&A9.GRP9)T(['mwbill','mwcoin','mwice','mwstraw','mwslurp','mwsip','mwdrink','mwwrap','mwbox','mwspoon','mwgulp'].every(g=>!!A9.GRP9[g]),'ชุดเสียงที่ตลาดใช้ไม่ครบในตารางเสียง');
    T(Object.keys(HND).length===14&&SL.every(s=>typeof HND[s.k]==='function'&&typeof DO[s.k]==='string'&&!!DON[s.k]),'ตัวรับปุ่ม Enter ของแผงไม่ครบ');
-   T(NB233.length===7&&GD233.length===6,'ข่าวหรือคู่มือของรอบ 233 ไม่ครบ');
+   T(NB233.length===6+HOW33.length&&GD233.length===5+HOW33.length,'ข่าวหรือคู่มือของรอบ 233 ไม่ครบ');
    {const T9=TM();if(T9)T(T9.RATE===24,'ข่าวของตลาดบอกว่า 1 ชั่วโมงจริงเท่ากับ 1 วันในเกม แต่อัตราเร็วของนาฬิกาโลกปัจจุบันไม่ใช่ 24 เท่าแล้ว ต้องแก้ข้อความ')}
-   T(waitTxt(5,{h:4,mi:0,s:0})==='จะเปิดในอีกประมาณ '+Math.ceil(60/rate())+' นาที'+(rate()!==1?'ตามเวลาจริง':'')&&waitTxt(5,null)===''&&/^ตอนนี้เวลา 7 นาฬิกาตรง/.test(nowTxt({h:7,mi:0}))&&/^ตอนนี้เวลา 7 นาฬิกา 5 นาที/.test(nowTxt({h:7,mi:5})),'ตัวบอกเวลาและเวลารอเปิดของแผงผิด');
+   T(waitTxt(5,{h:4,mi:0,s:0})==='อีก '+Math.ceil(60/rate())+' นาที'&&waitTxt(5,null)===''&&/^ตอนนี้ 7 นาฬิกา$/.test(nowTxt({h:7,mi:0}))&&/^ตอนนี้ 7 นาฬิกา 5 นาที/.test(nowTxt({h:7,mi:5})),'ตัวบอกเวลาและเวลารอเปิดของแผงผิด');
    ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t)||MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))});
    /* รอบ 234: เสียงของตลาด */
    T(Object.keys(CKS).every(g=>CKS[g].length>0&&CKS[g].every(id=>!!ITM[id]&&CKI[id]===g))&&Object.keys(CKS).every(g=>CKD[g]>0&&CKD[g]<3),'ตารางเสียงทำอาหารของของในตลาดผิด (รหัสของไม่มีจริง ซ้ำสองชุด หรือไม่มีความยาว)');
