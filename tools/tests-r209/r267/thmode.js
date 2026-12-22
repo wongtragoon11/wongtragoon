@@ -1,0 +1,59 @@
+// โหมดเซิร์ฟเวอร์ไทยของชุดทดสอบ (รอบ 267 ทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม)
+// ตั้ง IPO_TH=1 แล้วรันชุดทดสอบเดิมชุดไหนก็ได้: ตัวเกมจะคุยกับเซิร์ฟเวอร์ไทยตัวจริง (server/src) ผ่านตัวเชื่อม thai-db.js ตัวจริง และถูกตรวจด้วยกฎฐานข้อมูลจริง (firebase.rules)
+// แทนฐานข้อมูลจำลองที่ไม่ตรวจกฎ ส่วนระบบบัญชีและ Firestore ยังใช้ตัวจำลองเดิม (ของจริงก็ยังอยู่กับ Firebase)
+//   IPO_TH=1  สลับโมดูลฐานข้อมูลของเกมเป็นตัวเชื่อมไทยโดยตรง (ใช้ได้กับไฟล์เกมทุกรุ่น)
+//   IPO_TH=2  ให้ตัวเลือกเซิร์ฟเวอร์ในตัวเกมทำงานเอง (ไฟล์เกมตั้งแต่รอบ 267) โดยใส่ที่อยู่เซิร์ฟเวอร์ทดสอบแทนค่าว่างในไฟล์เกม
+// เบราว์เซอร์ทดสอบเรียก https://th.test และ wss://th.test/ws เหมือนเรียกเครื่องจริงบนอินเทอร์เน็ต ชุดทดสอบต่อสายไปที่เซิร์ฟเวอร์ไทยในเครื่องทดสอบให้
+'use strict';
+const fs = require('fs'), path = require('path');
+const REPO = path.join(__dirname, '..', '..', '..');
+const { createServer } = require(path.join(REPO, 'server', 'src', 'server.js'));
+const { parsePath } = require(path.join(REPO, 'server', 'src', 'core.js'));
+const BASE = 'https://th.test', MODE = process.env.IPO_TH || '';
+const MARK = "const TH267_URL='';/*ipo-th267*/";
+const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/');
+
+async function boot(H) {
+  const th = createServer({ port: 0, testAuth: true, dataFile: process.env.IPO_TH_DB || null, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[th]', ...a); } });
+  th.port = await th.listen(); th.denials = [];
+  const hub = H.hub;
+  th.engine.onDeny = (auth, what, at, why) => { th.denials.push({ uid: auth && auth.uid, what, at, why }); if (th.denials.length > 500) th.denials.shift(); if (process.env.IPO_TH_LOG) console.log('[th] ปฏิเสธ', what, at, why || '', auth && auth.uid); };
+  if (MODE === '2') return th; // โหมด 2: ฐานข้อมูลจำลองของ Firebase ยังเป็นของจริงสำหรับเครื่องที่ไม่ได้ใช้เซิร์ฟเวอร์ไทย (ทางสำรอง) จึงไม่ต่อสายข้าม
+  // โหมด 1: ชุดทดสอบเดิมบางชุดอ่านหรือเขียนฐานข้อมูลจำลองตรงๆ: ต่อไปที่เซิร์ฟเวอร์ไทยแทน (เขียนแบบผู้ดูแลระบบ ไม่ผ่านกฎ เหมือนตัวจำลองเดิม)
+  hub.getAt = p => { const v = H.th.store.get(parsePath(norm(p))); return v === null ? null : JSON.parse(JSON.stringify(v)); };
+  hub.write = (ops, page) => { H.th.engine.write(null, ops.map(o => ({ p: norm(o[0]), v: o[1] })), { admin: true }); hub.writes++; };
+  Object.defineProperty(hub, 'root', { configurable: true, get() { return H.th.store.get([]) || {}; }, set() { } });
+  th.engine.onWrite = ops => { const t = Date.now(); for (const op of ops) hub.wlog.push([t, op.p.join('/')]); if (hub.wlog.length > 20000) hub.wlog.splice(0, 5000); };
+  return th;
+}
+function html(s) { if (MODE !== '2') return s; if (s.split(MARK).length !== 2) throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s.replace(MARK, 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/'); }
+async function attach(H, ctx) {
+  const port = () => H.th.port;
+  if (MODE === '2' && process.env.IPO_TH_OPT !== '0') await ctx.addInitScript("try{if(!sessionStorage.getItem('th_t_once')){sessionStorage.setItem('th_t_once','1');localStorage.setItem('ipo_th267','1')}}catch(e){}"); // โหมด 2: เครื่องทดสอบอยู่ในกลุ่มที่เปิดใช้เซิร์ฟเวอร์ไทย (เหมือนผู้เล่นที่เปิดเกมด้วย ?th=1 มาแล้ว)
+  await ctx.addInitScript("(()=>{const AU=window.__FFB_AUTH;if(!AU)return;let cu=AU.currentUser;const fix=v=>{if(v)v.getIdToken=async()=>'t.'+v.uid;return v};Object.defineProperty(AU,'currentUser',{configurable:true,get(){return cu},set(v){cu=fix(v)}});fix(cu)})()");
+  if (MODE !== '2') {
+    const ADAPTER = fs.readFileSync(path.join(REPO, 'thai-db.js'), 'utf8');
+    await ctx.route(/gstatic\.com\/firebasejs\/[^/]+\/firebase-database\.js/, route => route.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: ADAPTER + '\nawait thaiConnect({url:' + JSON.stringify(BASE) + ',token:()=>window.__FFB_AUTH.currentUser.getIdToken(),timeoutMs:20000});\n' }));
+  } else {
+    await ctx.route('https://game.test/thai-db.js*', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(path.join(REPO, 'thai-db.js'), 'utf8') }));
+  }
+  const rest = async route => {
+    const rq = route.request(), u = new URL(rq.url()), mt = rq.method(); let r;
+    try { r = await fetch('http://127.0.0.1:' + port() + u.pathname + u.search, { method: mt, headers: ['PUT', 'PATCH', 'POST'].includes(mt) ? { 'Content-Type': 'application/json' } : {}, body: ['PUT', 'PATCH', 'POST'].includes(mt) ? (rq.postData() || '') : undefined }); }
+    catch (e) { return route.abort('connectionrefused').catch(() => { }); }
+    const body = Buffer.from(await r.arrayBuffer()), headers = {}; r.headers.forEach((v, k) => { if (!/^(content-length|transfer-encoding|connection|keep-alive)$/i.test(k)) headers[k] = v; });
+    return route.fulfill({ status: r.status, headers, body }).catch(() => { });
+  };
+  await ctx.route(/^https:\/\/th\.test\//, rest);
+  if (MODE !== '2') await ctx.route(/^https:\/\/[a-z0-9-]+\.firebaseio\.com\//, rest);
+  await ctx.routeWebSocket(/^wss:\/\/th\.test\/ws/, ws => {
+    let up; const q = []; let open = false, dead = false;
+    try { up = new WebSocket('ws://127.0.0.1:' + port() + '/ws'); } catch (e) { try { ws.close({ code: 1011 }); } catch (x) { } return; }
+    up.onopen = () => { open = true; for (const m of q.splice(0)) up.send(m); };
+    up.onmessage = e => { if (!dead) try { ws.send(e.data); } catch (x) { } };
+    up.onclose = up.onerror = () => { if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } };
+    ws.onMessage(m => { if (dead) return; if (open) up.send(m); else q.push(m); });
+    ws.onClose(() => { dead = true; try { up.close(); } catch (x) { } });
+  });
+}
+module.exports = { boot, attach, html, BASE, MARK, MODE };

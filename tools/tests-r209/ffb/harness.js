@@ -4,6 +4,8 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const { Hub } = require('./hub');
 const CLIENT = fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8');
+// รอบ 267: ตั้ง IPO_TH=1 หรือ 2 ชุดทดสอบทุกชุดจะรันกับเซิร์ฟเวอร์ไทยตัวจริงและกฎฐานข้อมูลจริง (ดู r267/thmode.js) ไม่ตั้ง = ทำงานเหมือนเดิมทุกอย่าง
+const TH = process.env.IPO_TH ? require('../r267/thmode') : null;
 const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
 function buildModule(page, key) { return page.evaluate(k => Object.keys(window.__FFB[k]), key).then(ks => `const M=window.__FFB.${key};\nexport const {${ks.join(',')}}=M;\nexport default M;`); }
 const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n';
@@ -18,7 +20,7 @@ function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'
   return s.slice(0, b) + hook + (extra || '') + s.slice(b); }
 class Harness {
   constructor(o) { this.o = Object.assign({ file: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/index.html', snd: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/sounds', dir: (process.env.IPO_DIR||'/home/claude/wongtragoon') }, o || {}); this.hub = new Hub(); this.clients = []; }
-  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); }
+  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); if (TH) { this.html = TH.html(this.html); this.th = await TH.boot(this); } }
   async mkCtx(o) {
     const ctx = await this.browser.newContext(Object.assign({ viewport: { width: 1000, height: 800 } }, o || {}));
     const hub = this.hub;
@@ -49,6 +51,7 @@ class Harness {
       if (process.env.DEBUG_ABORT) console.log('ABORTED', u.slice(0, 160));
       return route.abort();
     });
+    if (TH) await TH.attach(this, ctx);
     return ctx;
   }
   async raw(url, ctx) {
@@ -90,6 +93,6 @@ class Harness {
     if (opt.wx !== 'real') await p.evaluate(() => { try { window.__T.ev('(window.__MW&&window.__MW.sys.wx?window.__MW.sys.wx.set({I:0,W:0,U:0,th:0}):0)') } catch (e) { } });
     await p.waitForTimeout(opt.settle || 3000);
   }
-  async close() { try { await this.browser.close() } catch (e) {} }
+  async close() { try { await this.browser.close() } catch (e) {} if (this.th) { try { await this.th.close() } catch (e) {} } }
 }
 module.exports = { Harness, gameHtml };

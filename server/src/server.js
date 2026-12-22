@@ -1,0 +1,242 @@
+'use strict';
+// เซิร์ฟเวอร์ไทยของเกมมรรคาเซียนออนไลน์ (รอบ 267)
+// หน้าที่: รับการเชื่อมต่อสดจากเครื่องผู้เล่น (WebSocket ที่ /ws) และคำขอแบบครั้งเดียว (REST รูปเดียวกับ Realtime Database: /ทางเดิน.json?auth=บัตรผ่าน)
+// ทุกคำขอผ่านการตรวจบัตรผ่าน (auth.js) และกฎความปลอดภัยชุดเดียวกับที่เกมใช้อยู่ (firebase.rules) ก่อนเสมอ
+// ตั้งค่าด้วยตัวแปรแวดล้อม ดู server/README.md
+const http = require('http'), https = require('https'), fs = require('fs'), path = require('path');
+const { WebSocketServer } = require('../vendor/ws');
+const { Rules } = require('./rules');
+const { Store } = require('./store');
+const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
+const { TokenVerifier, AuthError } = require('./auth');
+
+const VERSION = '267.1';
+const DEFAULT_MEM = ['presence', 'online', 'boom', 'bossdmg', 'voice', 'pvp', 'worldchat', 'mapchat'];
+const PUSH_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+let lastPushT = 0; const lastRand = [];
+function pushId(now) {
+  const dup = now === lastPushT; lastPushT = now; const ts = new Array(8); let n = now;
+  for (let i = 7; i >= 0; i--) { ts[i] = PUSH_CHARS.charAt(n % 64); n = Math.floor(n / 64); }
+  if (!dup) { for (let i = 0; i < 12; i++) lastRand[i] = Math.floor(Math.random() * 64); } else { let i = 11; for (; i >= 0 && lastRand[i] === 63; i--) lastRand[i] = 0; if (i >= 0) lastRand[i]++; }
+  let id = ts.join(''); for (let i = 0; i < 12; i++) id += PUSH_CHARS.charAt(lastRand[i]); return id;
+}
+// รูปที่ REST ส่งออก: วัตถุที่ชื่อช่องเป็นเลขเรียงกันถูกส่งเป็นรายการ แบบเดียวกับ Realtime Database
+function toWire(v) {
+  if (v === null || typeof v !== 'object') return v;
+  const ks = Object.keys(v); let allInt = ks.length > 0, max = -1;
+  for (const k of ks) { if (INT_KEY.test(k)) { const n = Number(k); if (n > max) max = n; } else { allInt = false; break; } }
+  if (allInt && max < 2 * ks.length) { const a = new Array(max + 1).fill(null); for (const k of ks) a[Number(k)] = toWire(v[k]); return a; }
+  const o = {}; for (const k of ks) o[k] = toWire(v[k]); return o;
+}
+
+function createServer(opt) {
+  const o = Object.assign({
+    port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
+    memTops: DEFAULT_MEM, flushMs: 25, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now,
+  }, opt || {});
+  const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
+  const store = new Store({ file: o.dataFile, memTops: o.memTops });
+  const engine = new Engine({ rules, store, now: o.now });
+  const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
+
+  // ---------- คิวส่งออกของแต่ละเครื่อง ----------
+  // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
+  function flush(c) {
+    if (!c.out.size) return;
+    if (c.ws.readyState !== 1) { c.out.clear(); c.slow = false; return; }
+    const ba = c.ws.bufferedAmount;
+    if (ba > o.hardBuf || c.out.size > o.qMax) { S.kicked++; try { c.ws.terminate(); } catch (e) { } return; }
+    if (ba > o.softBuf) { c.out.setSlow(); c.slow = true; S.slowN++; S.dirty.add(c); return; }
+    const data = '[' + c.out.take().join(',') + ']'; c.slow = false;
+    S.bytesOut += data.length;
+    try { c.ws.send(data); } catch (e) { }
+  }
+  function mkConn(ws, ip) {
+    const c = {
+      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), slow: false, kick: false, busy: false, wait: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
+      push(str, urgent, coKey) {
+        c.out.push(str, coKey);
+        if (urgent) { if (!c.kick) { c.kick = true; setImmediate(() => { c.kick = false; flush(c); }); } } else S.dirty.add(c);
+      },
+    };
+    return c;
+  }
+  const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); for (const c of d) flush(c); }, o.flushMs);
+  const beat = setInterval(() => {
+    const now = Date.now();
+    for (const c of S.conns) {
+      if (now - c.pong > 65000 || (!c.auth && now - c.t0 > 20000)) { try { c.ws.terminate(); } catch (e) { } continue; }
+      try { c.ws.ping(); } catch (e) { }
+    }
+  }, 20000);
+
+  const ok = (c, i, json) => c.push('{"i":' + i + ',"r":' + json + '}', true);
+  const fail = (c, i, e) => c.push('{"i":' + i + ',"e":' + JSON.stringify(e.code || 'error') + ',"m":' + JSON.stringify(String(e.message || '')) + '}', true);
+
+  async function doAuth(c, m) {
+    try {
+      const a = await verifier.verify(m.t);
+      if (c.auth && c.auth.uid !== a.uid) { try { c.ws.close(4003, 'uid changed'); } catch (e) { } return; }
+      c.auth = { uid: a.uid, token: a.token }; c.authExp = a.exp;
+      ok(c, m.i, JSON.stringify({ uid: a.uid, exp: a.exp, now: o.now() }));
+    } catch (e) {
+      S.authFail++;
+      if (e instanceof AuthError) fail(c, m.i, e); else { o.log('auth error', String(e && e.stack || e)); fail(c, m.i, { code: 'auth_unavailable', message: 'ตรวจบัตรผ่านไม่ได้ชั่วคราว' }); }
+    }
+  }
+  function handle(c, m) {
+    if (m === null || typeof m !== 'object' || !Number.isInteger(m.i)) { try { c.ws.close(1008, 'bad message'); } catch (e) { } return; }
+    if (m.o === 'auth') {
+      c.busy = true;
+      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) handle(c, c.wait.shift()); });
+      return;
+    }
+    if (c.auth && c.authExp + 30000 < o.now()) { c.auth = null; c.push('{"x":"authexp"}', true); }
+    try {
+      switch (m.o) {
+        case 'ping': return ok(c, m.i, String(o.now()));
+        case 'get': { const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
+        case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
+        case 'rm': engine.write(c.auth, [{ p: m.p, v: null }]); return ok(c, m.i, 'true');
+        case 'upd': {
+          if (m.v === null || typeof m.v !== 'object' || Array.isArray(m.v)) throw new BadReq('invalid_value', 'ค่าของคำสั่งแก้หลายช่องต้องเป็นวัตถุ');
+          const base = parsePath(m.p), ops = Object.keys(m.v).map(k => ({ p: base.concat(parsePath(k)), v: m.v[k] }));
+          if (ops.length) engine.write(c.auth, ops);
+          return ok(c, m.i, 'true');
+        }
+        case 'on': engine.subscribe(c, m.g, m.p, m.q); return ok(c, m.i, 'true');
+        case 'off': engine.unsubscribe(c, m.g); return ok(c, m.i, 'true');
+        case 'od': engine.onDisc(c, m.c, m.p, m.v); return ok(c, m.i, 'true');
+        case 'tx': { const v = engine.read(c.auth, m.p); engine.stats.tx++; return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
+        case 'txc': return ok(c, m.i, JSON.stringify(engine.cas(c.auth, m.p, typeof m.h === 'string' ? { h: m.h } : { b: m.b }, m.v, { origin: m.k === 1 ? c : null, oid: m.i, rv: m.rv !== 0 })));
+        default: throw new BadReq('invalid_op', 'ไม่รู้จักคำสั่ง');
+      }
+    } catch (e) {
+      if (e instanceof BadReq) return fail(c, m.i, e);
+      o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
+    }
+  }
+  function onMsg(c, data, isBinary) {
+    if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
+    const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
+    c.tok = Math.min(o.burst, c.tok + (now - c.tokT) * o.rate / 1000); c.tokT = now; c.tok -= 1 + (data.length >> 14);
+    if (c.tok < 0) { S.kicked++; try { c.ws.close(4008, 'rate'); } catch (e) { } return; }
+    let m; try { m = JSON.parse(data.toString('utf8')); } catch (e) { try { c.ws.close(1007, 'bad json'); } catch (x) { } return; }
+    const L = Array.isArray(m) ? m : [m];
+    if (L.length > 200) { try { c.ws.close(1008, 'too many'); } catch (e) { } return; }
+    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else handle(c, x); }
+  }
+
+  // ---------- REST ----------
+  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,POST,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', 'Cache-Control': 'no-store' };
+  const send = (res, st, body, extra) => { const h = Object.assign({ 'Content-Type': 'application/json; charset=utf-8' }, CORS, extra || {}); res.writeHead(st, h); res.end(body); };
+  const readBody = req => new Promise((res, rej) => { const B = []; let n = 0; req.on('data', d => { n += d.length; if (n > o.maxPayload) { rej(new BadReq('too_large', 'ข้อมูลใหญ่เกินไป')); req.destroy(); return; } B.push(d); }); req.on('end', () => res(Buffer.concat(B).toString('utf8'))); req.on('error', rej); });
+  const qv = (u, k) => { const v = u.searchParams.get(k); if (v === null) return undefined; try { return JSON.parse(v); } catch (e) { throw new BadReq('invalid_query', 'ค่า ' + k + ' ต้องเป็น JSON'); } };
+  async function rest(req, res, u) {
+    S.rest++;
+    try {
+      const p = parsePath(decodeURIComponent(u.pathname.slice(1, -5)));
+      const tok = u.searchParams.get('auth'); let auth = null;
+      if (tok) { const a = await verifier.verify(tok); auth = { uid: a.uid, token: a.token }; }
+      const silent = u.searchParams.get('print') === 'silent';
+      if (req.method === 'GET') {
+        let q = null;
+        const ob = qv(u, 'orderBy');
+        if (ob !== undefined || ['startAt', 'endAt', 'equalTo', 'limitToFirst', 'limitToLast'].some(k => u.searchParams.has(k))) {
+          q = {}; if (ob === '$key' || ob === undefined) q.ob = 'k'; else if (ob === '$value') q.ob = 'v'; else { q.ob = 'c'; q.ck = String(ob); }
+          const sa = qv(u, 'startAt'), ea = qv(u, 'endAt'), eq = qv(u, 'equalTo'), lf = qv(u, 'limitToFirst'), ll = qv(u, 'limitToLast');
+          if (sa !== undefined) q.sa = sa; if (ea !== undefined) q.ea = ea; if (eq !== undefined) q.eq = eq; if (lf !== undefined) q.lf = lf; if (ll !== undefined) q.ll = ll;
+        }
+        let v = engine.read(auth, p, q);
+        if (u.searchParams.get('shallow') === 'true' && v !== null && typeof v === 'object') { const s = {}; for (const k of Object.keys(v)) s[k] = true; v = s; } else v = toWire(v);
+        return send(res, 200, JSON.stringify(v === undefined ? null : v));
+      }
+      if (req.method === 'DELETE') { engine.write(auth, [{ p, v: null }]); return send(res, 200, 'null'); }
+      const raw = await readBody(req); let body; try { body = JSON.parse(raw); } catch (e) { throw new BadReq('invalid_json', 'ข้อมูลไม่ใช่ JSON'); }
+      if (req.method === 'PUT') { engine.write(auth, [{ p, v: body }]); return silent ? send(res, 204, '') : send(res, 200, JSON.stringify(toWire(store.get(p)))); }
+      if (req.method === 'PATCH') {
+        if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new BadReq('invalid_value', 'ต้องเป็นวัตถุ');
+        const ops = Object.keys(body).map(k => ({ p: p.concat(parsePath(k)), v: body[k] })); if (ops.length) engine.write(auth, ops);
+        return silent ? send(res, 204, '') : send(res, 200, raw);
+      }
+      if (req.method === 'POST') { const id = pushId(o.now()); engine.write(auth, [{ p: p.concat(id), v: body }]); return send(res, 200, JSON.stringify({ name: id })); }
+      return send(res, 405, '{"error":"method not allowed"}');
+    } catch (e) {
+      if (e instanceof AuthError) return send(res, 401, JSON.stringify({ error: 'Auth token is invalid' }));
+      if (e instanceof BadReq) return send(res, e.code === 'permission_denied' ? 401 : e.code === 'too_large' ? 413 : 400, JSON.stringify({ error: e.code === 'permission_denied' ? 'Permission denied' : e.code }));
+      if (e instanceof URIError) return send(res, 400, '{"error":"invalid_path"}');
+      o.log('rest error', String(e && e.stack || e)); return send(res, 500, '{"error":"internal"}');
+    }
+  }
+  function status() {
+    const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile };
+  }
+  const onReq = (req, res) => {
+    let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
+    if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+    if (u.pathname === '/status') return send(res, 200, JSON.stringify(status()));
+    if (u.pathname === '/' || u.pathname === '/healthz') return send(res, 200, '{"ok":true}');
+    if (u.pathname.endsWith('.json') && u.pathname.length > 6) return void rest(req, res, u);
+    return send(res, 404, '{"error":"not found"}');
+  };
+  const server = (o.tlsCert && o.tlsKey) ? https.createServer({ cert: fs.readFileSync(o.tlsCert), key: fs.readFileSync(o.tlsKey) }, onReq) : http.createServer(onReq);
+  server.requestTimeout = 30000; server.headersTimeout = 15000;
+  const wss = new WebSocketServer({ noServer: true, maxPayload: o.maxPayload, perMessageDeflate: false });
+  const ipOf = req => { if (o.trustProxy) { const f = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(); if (f) return f; } return (req.socket && req.socket.remoteAddress) || '?'; };
+  server.on('upgrade', (req, socket, head) => {
+    let pn = ''; try { pn = new URL(req.url, 'http://x').pathname; } catch (e) { }
+    const ip = ipOf(req), n = S.perIp.get(ip) || 0;
+    if (pn !== '/ws' || S.closed) { socket.destroy(); return; }
+    if (S.conns.size >= o.maxConns || n >= o.maxPerIp) { socket.write('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n'); socket.destroy(); return; }
+    wss.handleUpgrade(req, socket, head, ws => {
+      const c = mkConn(ws, ip); S.conns.add(c); S.perIp.set(ip, (S.perIp.get(ip) || 0) + 1);
+      ws.on('message', (d, bin) => onMsg(c, d, bin));
+      ws.on('pong', () => { c.pong = Date.now(); });
+      ws.on('error', () => { });
+      ws.on('close', () => {
+        if (!S.conns.delete(c)) return;
+        const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
+        S.dirty.delete(c); c.out.clear();
+        try { engine.drop(c); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
+      });
+      c.push('{"h":1,"now":' + o.now() + ',"v":' + JSON.stringify(VERSION) + '}', true);
+    });
+  });
+  return {
+    o, engine, store, rules, verifier, server, status, S,
+    listen() { return new Promise((res, rej) => { server.once('error', rej); server.listen(o.port, o.host, () => { server.removeListener('error', rej); res(server.address().port); }); }); },
+    close() {
+      S.closed = true; clearInterval(tick); clearInterval(beat);
+      return new Promise(res => {
+        for (const c of [...S.conns]) { try { c.ws.close(1012, 'restart'); } catch (e) { } }
+        setTimeout(() => { for (const c of [...S.conns]) { try { c.ws.terminate(); } catch (e) { } } server.close(() => { try { store.close(); } catch (e) { } res(); }); if (server.closeAllConnections) server.closeAllConnections(); }, 150);
+      });
+    },
+  };
+}
+
+if (require.main === module) {
+  const E = process.env, num = (k, d) => E[k] !== undefined && E[k] !== '' && Number.isFinite(+E[k]) ? +E[k] : d;
+  const dataDir = E.TH_DATA_DIR || path.join(__dirname, '..', 'data');
+  if (E.TH_TEST_AUTH === '1' && !['127.0.0.1', 'localhost', '::1'].includes(E.TH_HOST || '127.0.0.1')) { console.error('ห้ามเปิดโหมดบัตรทดสอบบนเครื่องที่รับการเชื่อมต่อจากภายนอก'); process.exit(2); }
+  if (E.TH_MEMORY_ONLY !== '1') fs.mkdirSync(dataDir, { recursive: true });
+  const log = (...a) => console.log(new Date().toISOString(), ...a);
+  const srv = createServer({
+    port: num('TH_PORT', 8080), host: E.TH_HOST || '127.0.0.1', dataFile: E.TH_MEMORY_ONLY === '1' ? null : path.join(dataDir, 'game.db'),
+    rulesFile: E.TH_RULES || path.join(__dirname, '..', '..', 'firebase.rules'), projectId: E.TH_PROJECT_ID || 'wongtragoon-6123',
+    memTops: E.TH_MEM_TOPS ? E.TH_MEM_TOPS.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_MEM,
+    maxConns: num('TH_MAX_CONNS', 1500), maxPerIp: num('TH_MAX_PER_IP', 80), rate: num('TH_RATE', 200), burst: num('TH_BURST', 1500), flushMs: num('TH_FLUSH_MS', 25),
+    trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log,
+  });
+  srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
+  let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
+  process.on('SIGTERM', stop); process.on('SIGINT', stop);
+  process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });
+  process.on('unhandledRejection', e => { log('คำสัญญาที่ไม่ได้จับ', String(e && e.stack || e)); });
+  setInterval(() => { const s = srv.status(); log('สถานะ', JSON.stringify({ conns: s.conns, authed: s.authed, views: s.views, writes: s.writes, denied: s.denied, rssMb: s.rssMb, ruleErrs: s.ruleErrs })); }, 300000).unref();
+}
+
+module.exports = { createServer, pushId, toWire, VERSION, DEFAULT_MEM };

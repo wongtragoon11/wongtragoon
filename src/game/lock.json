@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726",
+  "src/game/security-guard.js": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -67,6 +67,17 @@
      "file": "src/game/security-guard.js",
      "from": "6e0befcb75cf5a43e73a88f83053c683b03ce47e748800c5bf13ad6d89380964",
      "to": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-22T16:57:29.138Z",
+   "reason": "ผู้บงการตอบ \"OK\" 22 ธ.ค. 2569 17:43 ต่อคำถาม \"ให้ผมเริ่มเขียนโปรแกรมเซิร์ฟเวอร์ และอนุญาตให้แก้ไฟล์ security-guard.js เฉพาะจุดที่เกมต่อเซิร์ฟเวอร์ไหมครับ\" (รอบ 267 เซิร์ฟเวอร์ไทย แก้ 5 จุด: ตัวเลือกเซิร์ฟเวอร์ TH267 ที่รอสถานะเข้าสู่ระบบก่อนตัดสินและโหลดตัวเชื่อมตามเลขรุ่นของเกม จุดเรียกโมดูลฐานข้อมูล 2 จุด และที่อยู่ทางสำรอง REST ของเซฟ 2 จุด ที่อยู่เซิร์ฟเวอร์ยังว่าง)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "f194e6028beb7c682a075a362123e286806172e30aacabd95e0d42e912dda726",
+     "to": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b"
     }
    ]
   }
