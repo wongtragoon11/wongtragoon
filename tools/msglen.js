@@ -50,10 +50,19 @@ function scan(file) {
     for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(x => x && typeof x.type === 'string' && go(x, n)); else if (v && typeof v.type === 'string') go(v, n) } };
   go(ast, null);
   return out }
+// รอบ 266 (B266-12): ห้ามส่งรายการ (array) ให้ tell say บวกกับข้อความ หรือใส่เป็นข้อความของรายการเมนู เกมจะอ่านรวดเดียวมีจุลภาคคั่น ต้องเปิดด้วย MW.read
+function arrTell(files) {
+  const STR = /^(s|t|str|txt)$/, isArr = e => { if (!e) return false; if (e.type === 'ArrayExpression') return true; if (e.type === 'ConditionalExpression') return isArr(e.consequent) || isArr(e.alternate);
+    if (e.type === 'CallExpression' && e.callee.type === 'MemberExpression' && !e.callee.computed) { const p = e.callee.property.name, o = e.callee.object; if (p === 'concat') return isArr(o) || e.arguments.some(isArr); if (p === 'map' || p === 'filter' || p === 'sort') return !(o.type === 'Identifier' && STR.test(o.name)); if (p === 'slice') return isArr(o) } return false };
+  const G = {}, out = [], F = files.map(f => { const src = fs.readFileSync(f, 'utf8'), o = { f, V: {}, ast: acorn.parse(src, { ecmaVersion: 2024, sourceType: 'script', locations: true, allowReturnOutsideFunction: true }) };
+    each(o.ast, n => { if (n.type !== 'VariableDeclarator' || n.id.type !== 'Identifier' || !n.init) return; const i = n.init; let k = ''; if (isArr(i)) k = 'a'; else if (/Function/.test(i.type)) { if (i.body.type !== 'BlockStatement') { if (isArr(i.body)) k = 'f' } else each(i.body, q => { if (q.type === 'ReturnStatement' && q.argument && isArr(q.argument)) k = 'f' }) } if (k && n.id.name.length >= 3) { o.V[n.id.name] = k; if (/^[A-Z]/.test(n.id.name)) G[n.id.name] = k } }); return o });
+  F.forEach(o => { const bad = e => { if (!e) return ''; if (e.type === 'Identifier' && o.V[e.name] === 'a') return e.name; if (e.type === 'MemberExpression' && !e.computed && G[e.property.name] === 'a') return e.property.name; if (e.type === 'CallExpression' && e.callee.type === 'Identifier' && o.V[e.callee.name] === 'f') return e.callee.name + '()'; if (e.type === 'BinaryExpression' && e.operator === '+') return bad(e.left) || bad(e.right); if (e.type === 'ConditionalExpression') return bad(e.consequent) || bad(e.alternate); return '' };
+    each(o.ast, n => { let b = ''; if (n.type === 'CallExpression') { const c = n.callee, nm = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : ''; if (nm === 'tell' || nm === 'say') b = bad(n.arguments[0]) } else if (n.type === 'Property' && !n.computed && n.key.name === 't') b = bad(n.value); if (b) out.push(path.basename(o.f) + ':' + n.loc.start.line + ' อ่านรายการ ' + b + ' เป็นข้อความเดียว') }) });
+  return [...new Set(out)] }
 const key = x => x.f + '|' + x.k + '|' + x.t.replace(/[0-9]+/g, '#').slice(0, 90);
-const all = walk(MOD).flatMap(scan).sort((a, b) => b.len - a.len);
-module.exports = { all, key };
+const all = walk(MOD).flatMap(scan).filter(x => /[ก-๙]/.test(x.t)).sort((a, b) => b.len - a.len), arr = arrTell(walk(MOD));
+module.exports = { all, key, arr, arrTell };
 if (require.main === module) {
   const AF = path.join(__dirname, 'msglen-allow.json'), allow = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, 'utf8')) : { items: {} };
-  if (process.argv.includes('--check')) { const bad = all.filter(x => !(key(x) in allow.items)); if (bad.length) { console.log('ไม่ผ่าน ข้อความยาวเกินเพดาน ' + bad.length + ' จุด'); bad.slice(0, 40).forEach(x => console.log('  ' + x.len + ' ' + x.k + ' ' + x.f + ':' + x.l + ' ' + x.t.slice(0, 160))); process.exit(1) } console.log('ผ่าน ข้อความยาวเกินเพดานมีเฉพาะที่ยกเว้นไว้ ' + all.length + ' จุด'); process.exit(0) }
+  if (process.argv.includes('--check')) { if (arr.length) { console.log('ไม่ผ่าน อ่านรายการเป็นข้อความเดียว ' + arr.length + ' จุด'); arr.forEach(x => console.log('  ' + x)); process.exit(1) } const bad = all.filter(x => !(key(x) in allow.items)); if (bad.length) { console.log('ไม่ผ่าน ข้อความยาวเกินเพดาน ' + bad.length + ' จุด'); bad.slice(0, 40).forEach(x => console.log('  ' + x.len + ' ' + x.k + ' ' + x.f + ':' + x.l + ' ' + x.t.slice(0, 160))); process.exit(1) } console.log('ผ่าน ข้อความยาวเกินเพดานมีเฉพาะที่ยกเว้นไว้ ' + all.length + ' จุด'); process.exit(0) }
   console.log('ยาวเกินเพดาน ' + all.length + ' จุด'); all.forEach(x => console.log(x.len + '\t' + x.k + '\t' + x.f + ':' + x.l + '\t' + x.t)) }

@@ -79,5 +79,14 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // B262-07 เสียงของข้อความจากการกดปุ่มเล่นซ้ำได้เร็ว
   ok('เสียงของข้อความที่เกิดจากการกดปุ่มเล่นซ้ำได้ทุก 0.15 วินาที (B262-07)', /x\[3\]\|\|\(n-lastInputT<500\?150:800\)/.test(AE), '');
 }
+// 2.x รอบ 266 กฎเหล็กข้อ 16 ปุ่มเดียวจบ (B266-01 ถึง B266-05) และข้อ 19 ข้อความกระชับ (B266-06 B266-12)
+{ const PH = rd('src/modern/systems/phoneSystem.js'), BD = rd('src/modern/systems/bodySystem.js'), CR = rd('src/modern/systems/carSystem.js'), noC = s => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  const cnt = (s, re) => (noC(s).match(re) || []).length, ph = noC(PH), it = ph.slice(ph.indexOf('const items=('), ph.indexOf('const reItems='));
+  ok('ปุ่มเดียวจบ: กินได้จากกระเป๋าทางเดียว ไม่มีเมนูกินแยก (B266-01)', !/eatMenu\s*[:=]\s*(\(|function|[a-z]+=>)/.test(noC(BD)) && /KC\.eatMenu!=='x'/.test(BD), '');
+  ok('ปุ่มเดียวจบ: ล็อกรถ เชิญผู้โดยสารลง ต่อสัญญา และเรียกน้ำมัน สั่งได้ที่เดียว (B266-02)', cnt(CR, /[^.\w]lockT\(\)/g) === 1 && cnt(CR, /[^.\w]ejectAll\(\)/g) === 1 && cnt(CR, /=>extend\(\)/g) === 1 && cnt(CR, /=>callFuel\(\)/g) === 1, 'ล็อก ' + cnt(CR, /[^.\w]lockT\(\)/g) + ' เชิญลง ' + cnt(CR, /[^.\w]ejectAll\(\)/g) + ' ต่อสัญญา ' + cnt(CR, /=>extend\(\)/g) + ' น้ำมัน ' + cnt(CR, /=>callFuel\(\)/g));
+  ok('ปุ่มเดียวจบ: โทรศัพท์ในโลกปัจจุบันไม่มีรายการงานในเมือง ร่างกาย นาฬิกา และแผนที่ซ้ำกับปุ่มของมันเอง (B266-03)', it.length > 500 && !/a:'(jobs|body|clock|map)'/.test(it), 'ยาว ' + it.length);
+  const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
+  ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
+}
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);
