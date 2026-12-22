@@ -801,7 +801,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   if(st.perc&&st.pp[sp]&&bar%(st.pe||1)===0)vox(st.perc,st.perc==='drum'?(sp===0?36:43):(sp%4===0?72:79),t,st.pp[sp]*(.85+Math.random()*.3));
   if(st.bell&&sp===0&&bar%st.bell===0)vox('bell',deg(0)+T,t,.32)};
  /* เลือกแบบเพลงตามสถานะและสถานที่ คืนค่าว่าง = ไม่เล่นดนตรี */
- const musWant=()=>{if(!ux||!ambOn||document.hidden||!(S.bgmLv>0))return '';const now=Date.now();
+ const musWant=()=>{if(!ux||!ambOn||document.hidden||!(S.bgmLv>0))return '';if(typeof HOOK!=='undefined'&&typeof HOOK.carSong==='function'&&HOOK.carSong())return '';/* รอบ 268: ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว (ไม่ให้ดนตรีสองอย่างดังทับกัน) เพลงหยุดแล้วดนตรีกลับมาเอง */const now=Date.now();
   if(MUS.force&&now<MUS.force.until&&MSTY[MUS.force.st])return MUS.force.st;
   const z=zoneAt(S.x,S.y),id=z?z.id:'';
   if(S.med)return 'meditate';

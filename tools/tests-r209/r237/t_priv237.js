@@ -45,9 +45,12 @@ const realNames = pg => pg.evaluate(() => Object.getOwnPropertyNames(window).fil
   T('ค2 ระหว่างเล่นไม่มีข้อผิดพลาดในคอนโซล', errs().length === e0, errs().slice(e0, e0 + 6));
   await A.page.evaluate(keys => { keys.forEach(k => { try { delete window[k] } catch (e) { } }) }, keys);
   // ง ตัวตรวจเบื้องหลังของเกมทุกตัวเงียบ และตัวตรวจตอนเริ่มไม่ฟ้องเรื่องช่องส่วนตัว
-  const chk = await A.ev("(()=>{const o=[];CHK.forEach((f,i)=>{try{(f()||[]).forEach(m=>o.push(String(m)))}catch(e){o.push('ตัวตรวจ '+i+' พัง '+e.message)}});return o})()");
+  const ROAM237 = /^อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;/* รอบ 268 (B268-12 เรื่องเดียวกับ B263-03): คำเตือนความเร็วเครื่องทดสอบ ไม่ใช้ตัดสินข้อ ง1 ง2 กติกาเดียวกับ ROAM ของ r218/lib218.js */
+  const chk0 = await A.ev("(()=>{const o=[];CHK.forEach((f,i)=>{try{(f()||[]).forEach(m=>o.push(String(m)))}catch(e){o.push('ตัวตรวจ '+i+' พัง '+e.message)}});return o})()");
+  const chk = Array.isArray(chk0) ? chk0.filter(t => !ROAM237.test(String(t))) : chk0;
   T('ง1 ตัวตรวจเบื้องหลังทุกตัวไม่ฟ้อง', Array.isArray(chk) && chk.length === 0, chk && chk.slice ? chk.slice(0, 8) : chk);
-  const dg = await A.ev("(()=>{const is=[];(window.__R5DGH||[]).forEach((f,i)=>{try{f(is)}catch(e){is.push('ตัวตรวจตอนเริ่ม '+i+' พัง '+e.message)}});return is})()");
+  const dg0 = await A.ev("(()=>{const is=[];(window.__R5DGH||[]).forEach((f,i)=>{try{f(is)}catch(e){is.push('ตัวตรวจตอนเริ่ม '+i+' พัง '+e.message)}});return is})()");
+  const dg = Array.isArray(dg0) ? dg0.filter(t => !ROAM237.test(String(t))) : dg0;
   T('ง2 ตัวตรวจตอนเริ่มทุกตัวไม่ฟ้อง', Array.isArray(dg) && dg.length === 0, dg && dg.slice ? dg.slice(0, 8) : dg);
   // จ ตัวซ่อม: มีคนวางชื่อของเกมบนหน้าต่างเองจากคอนโซล ตัวตรวจต้องจับได้ ตัวซ่อมต้องลบ และเกมต้องไม่ใช้ของปลอมนั้น
   injAt = A.errors.length;

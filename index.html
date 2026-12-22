@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797937332533">
+<meta name="ipo-build" content="1797948709427">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -3924,7 +3924,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   if(st.perc&&st.pp[sp]&&bar%(st.pe||1)===0)vox(st.perc,st.perc==='drum'?(sp===0?36:43):(sp%4===0?72:79),t,st.pp[sp]*(.85+Math.random()*.3));
   if(st.bell&&sp===0&&bar%st.bell===0)vox('bell',deg(0)+T,t,.32)};
  /* เลือกแบบเพลงตามสถานะและสถานที่ คืนค่าว่าง = ไม่เล่นดนตรี */
- const musWant=()=>{if(!ux||!ambOn||document.hidden||!(S.bgmLv>0))return '';const now=Date.now();
+ const musWant=()=>{if(!ux||!ambOn||document.hidden||!(S.bgmLv>0))return '';if(typeof HOOK!=='undefined'&&typeof HOOK.carSong==='function'&&HOOK.carSong())return '';/* รอบ 268: ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว (ไม่ให้ดนตรีสองอย่างดังทับกัน) เพลงหยุดแล้วดนตรีกลับมาเอง */const now=Date.now();
   if(MUS.force&&now<MUS.force.until&&MSTY[MUS.force.st])return MUS.force.st;
   const z=zoneAt(S.x,S.y),id=z?z.id:'';
   if(S.med)return 'meditate';
@@ -21079,8 +21079,8 @@ try{(()=>{
    รอบ 219: ระบบที่ 22 โทรศัพท์มือถือ (phone ไฟล์ systems/phoneSystem.js เรียกวินมอเตอร์ไซค์ แอปไรเดอร์รับงานส่งของ และแอปอื่น) เลขรุ่นของบล็อกเป็น 219
    รอบ 210 ส่วนที่ 1 ก: โลกปัจจุบันเป็นเมืองใหญ่ กรุงเทพมหานคร (เปลี่ยนชื่อ) เสียงรถดังขึ้น ข่าวและคู่มือของรอบ เลขรุ่นของบล็อกเป็น 210 ===== */
 try{(()=>{
- const NEED=['engine','goods','state','world','city','time','char','house','econ','act','audio','db','body','life','shop','job','career','traffic','citizen','home','bike','phone','cafe','car','market','dist','train','rail','isle','farm','wx'];/* รอบ 266: อากาศ (weatherSystem.js ใช้เวลา แผนที่ เสียง สถานะ ยานพาหนะ) ต่อท้าย *//* รอบ 257: สวนผักชุมชนบนเกาะเมือง (farmSystem.js) *//* รอบ 242: เกาะเมืองอยุธยา (isleSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา เสียง) ต่อท้าย *//* รอบ 241: รถไฟทางไกล (railSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา และเสียง) ต่อท้าย *//* รอบ 238: ตัวสร้างเมือง (districtSystem.js ย่านใหม่และชั้นสถานีรถไฟฟ้า ใช้ระบบแผนที่และเสียง) และรถไฟฟ้า (trainSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา และเสียง) ต่อท้าย *//* รอบ 233: ระบบตลาดนัดรื่นรมย์ (marketSystem.js) ต่อท้าย ใช้ระบบแผนที่ เวลา สถานะ ชีวิตประจำวัน เศรษฐกิจ และเสียง *//* รอบ 223: ระบบร้านเช่ารถและรถยนต์ (carSystem.js) ต่อท้าย ใช้ระบบแผนที่ จราจร เสียง สถานะ และเวลา *//* รอบ 221: ระบบร้านกาแฟรื่นรมย์ (cafeSystem.js) ต่อท้าย ใช้ระบบแผนที่ เสียง สินค้า สถานะ และงาน *//* รอบ 219: ระบบโทรศัพท์มือถือ (phoneSystem.js) ต่อท้าย ใช้ระบบรถ งาน และแผนที่ที่ลงทะเบียนก่อนแล้ว *//* รอบ 218: ตารางสินค้ากลาง (goodsSystem.js ลงทะเบียนก่อนศูนย์กลางสถานะ เพราะรายการของในกระเป๋าอ่านจากตารางนี้) และอาชีพในย่าน (careerSystem.js ต่อจากงานในเมือง) *//* รอบ 211: ระบบคอนโดและห้องของเจ้า (homeSystem.js) ต่อท้าย */
- const TH={wx:'อากาศ',dist:'ตัวสร้างเมืองและย่านใหม่',train:'รถไฟฟ้า',rail:'รถไฟทางไกล',isle:'เกาะเมืองอยุธยา',farm:'สวนผักชุมชนทุกย่าน',market:'ตลาดนัดรื่นรมย์',engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',city:'ผังเมือง',traffic:'จราจร',citizen:'ชาวเมือง',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์',life:'ชีวิตประจำวันและร่างกาย',shop:'ร้านสะดวกซื้อ',job:'งานในเมือง',home:'คอนโดและห้องของคุณ',bike:'รถมอเตอร์ไซค์ไรเดอร์',goods:'สินค้าและของใช้',career:'อาชีพในย่าน',phone:'โทรศัพท์มือถือ',cafe:'ร้านกาแฟ',car:'ร้านเช่ารถและรถยนต์'};
+ const NEED=['engine','goods','state','world','city','time','char','house','econ','act','audio','db','body','life','shop','job','career','traffic','citizen','home','bike','phone','cafe','car','market','dist','train','rail','isle','farm','wx','radio'/* รอบ 268: เพลงในรถ (radioSystem.js ใช้ระบบรถ) */];/* รอบ 266: อากาศ (weatherSystem.js ใช้เวลา แผนที่ เสียง สถานะ ยานพาหนะ) ต่อท้าย *//* รอบ 257: สวนผักชุมชนบนเกาะเมือง (farmSystem.js) *//* รอบ 242: เกาะเมืองอยุธยา (isleSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา เสียง) ต่อท้าย *//* รอบ 241: รถไฟทางไกล (railSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา และเสียง) ต่อท้าย *//* รอบ 238: ตัวสร้างเมือง (districtSystem.js ย่านใหม่และชั้นสถานีรถไฟฟ้า ใช้ระบบแผนที่และเสียง) และรถไฟฟ้า (trainSystem.js ใช้ตัวสร้างเมือง สถานะ เศรษฐกิจ เวลา และเสียง) ต่อท้าย *//* รอบ 233: ระบบตลาดนัดรื่นรมย์ (marketSystem.js) ต่อท้าย ใช้ระบบแผนที่ เวลา สถานะ ชีวิตประจำวัน เศรษฐกิจ และเสียง *//* รอบ 223: ระบบร้านเช่ารถและรถยนต์ (carSystem.js) ต่อท้าย ใช้ระบบแผนที่ จราจร เสียง สถานะ และเวลา *//* รอบ 221: ระบบร้านกาแฟรื่นรมย์ (cafeSystem.js) ต่อท้าย ใช้ระบบแผนที่ เสียง สินค้า สถานะ และงาน *//* รอบ 219: ระบบโทรศัพท์มือถือ (phoneSystem.js) ต่อท้าย ใช้ระบบรถ งาน และแผนที่ที่ลงทะเบียนก่อนแล้ว *//* รอบ 218: ตารางสินค้ากลาง (goodsSystem.js ลงทะเบียนก่อนศูนย์กลางสถานะ เพราะรายการของในกระเป๋าอ่านจากตารางนี้) และอาชีพในย่าน (careerSystem.js ต่อจากงานในเมือง) *//* รอบ 211: ระบบคอนโดและห้องของเจ้า (homeSystem.js) ต่อท้าย */
+ const TH={radio:'เพลงในรถ',wx:'อากาศ',dist:'ตัวสร้างเมืองและย่านใหม่',train:'รถไฟฟ้า',rail:'รถไฟทางไกล',isle:'เกาะเมืองอยุธยา',farm:'สวนผักชุมชนทุกย่าน',market:'ตลาดนัดรื่นรมย์',engine:'แกนกลาง',state:'ศูนย์กลางสถานะ',world:'แผนที่และการชน',city:'ผังเมือง',traffic:'จราจร',citizen:'ชาวเมือง',time:'เวลา',char:'ท่าทางตัวละคร',house:'ที่อยู่อาศัย',econ:'เศรษฐกิจ',act:'การโต้ตอบ',audio:'เสียง',db:'ตรวจข้อมูลก่อนบันทึก',body:'ร่างคนธรรมดาในโลกมนุษย์',life:'ชีวิตประจำวันและร่างกาย',shop:'ร้านสะดวกซื้อ',job:'งานในเมือง',home:'คอนโดและห้องของคุณ',bike:'รถมอเตอร์ไซค์ไรเดอร์',goods:'สินค้าและของใช้',career:'อาชีพในย่าน',phone:'โทรศัพท์มือถือ',cafe:'ร้านกาแฟ',car:'ร้านเช่ารถและรถยนต์'};
  const MW=PV9.__MW={v:221,ph:2,OPEN:true,/* รอบ 208: ผู้บงการสั่ง 6 ธ.ค. 2569 เปิดโลกปัจจุบันให้ผู้เล่นทุกคนเข้าได้ */sys:{},TH,NEED,err:0,fix:0,last:'',E:{},ticks:0,tickT:0,started:0,inMw:false,zid:'',G:[],log:[],busy:0,iv:0};
  /* รอบ 238: โลกปัจจุบันมีมากกว่าหนึ่งเขต MW.inMw = อยู่ในโลกปัจจุบัน (เขตใดก็ได้ ร่าง กระเป๋า เงิน ค่าของร่างกาย นาฬิกา โทรศัพท์) MW.in1 = อยู่ในย่านรื่นรมย์ (mw1) ระบบที่ผูกตำแหน่งกับย่านรื่นรมย์ใช้ค่านี้ จึงทำงานเหมือนผู้เล่นอยู่นอกย่านเมื่อไปเขตอื่น */
  Object.defineProperty(MW,'in1',{get:()=>MW.inMw===true&&MW.zid==='mw1',enumerable:true});
@@ -26613,7 +26613,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ที่มาของราคาเช่า (อ้างอิงเต็มอยู่ที่ docs/reports/round223.md round224.md round249.md) รอบ 266 ย่อเป็นบรรทัดสั้น */
  const PSRC=['ราคาตั้งจากราคาเช่าจริงในกรุงเทพฯ ปี 2569 แล้วลดตามสัดส่วน','รถสปอร์ตและรถบัสเล็กหาราคาจริงไม่พบ เกมตั้งเอง','น้ำมันตามราคาหน้าปั๊ม 3 ถึง 11 ธันวาคม 2569'];
  const RULE=['1 วันคือ 24 ชั่วโมงจริง นับจากจ่ายเงิน','เช่าได้ทีละคัน ต่อได้ครั้งละ 1 วัน รวมไม่เกิน '+MAXD+' วัน','ต่อสัญญาในโทรศัพท์ กด C','น้ำมันเต็มถัง ตอนคืนไม่ต้องเติม','คืนรถในลานของร้าน ไม่คืนเงินที่เหลือ','หมดเวลาเช่า ร้านรับรถคืนเอง เตือนก่อน 1 ชั่วโมง 10 นาที และ 1 นาที','ไม่มีค่ามัดจำ รถเบรกเอง ไม่ชนใคร'];
- const HOW=['ยืนข้างรถ กด Enter ขึ้นรถ','กด 3 สตาร์ทหรือดับเครื่อง','กด 1 เกียร์ขึ้น กด 2 เกียร์ลง','ลูกศรขึ้นเหยียบคันเร่ง ลูกศรลงเบรก','ลูกศรซ้ายขวาเลี้ยว ตอนวิ่งเร็วคือเปลี่ยนเลน','Shift ลูกศรซ้ายขวา เปลี่ยนเลน','กด 4 แตร กด 5 กระจก กด 6 หน้าปัด','กด 8 ผู้โดยสารและล็อกประตู','Enter ในรถ ดับเครื่องแล้วลง Esc ลงโดยเครื่องยังติด','กด M เลือกที่หมายแล้วกด Shift N รถขับไปเอง'];
+ const HOW=['ยืนข้างรถ กด Enter ขึ้นรถ','กด 3 สตาร์ทหรือดับเครื่อง','กด 1 เกียร์ขึ้น กด 2 เกียร์ลง','ลูกศรขึ้นเหยียบคันเร่ง ลูกศรลงเบรก','ลูกศรซ้ายขวาเลี้ยว ตอนวิ่งเร็วคือเปลี่ยนเลน','Shift ลูกศรซ้ายขวา เปลี่ยนเลน','กด 4 แตร กด 5 กระจก กด 6 หน้าปัด','กด 8 ผู้โดยสารและล็อกประตู','กด 9 เพลงในรถ','Enter ในรถ ดับเครื่องแล้วลง Esc ลงโดยเครื่องยังติด','กด M เลือกที่หมายแล้วกด Shift N รถขับไปเอง'];
  const SN=T=>String(T&&T.n||'รถ').split(' ')[0];/* รอบ 266: ชื่อสั้นของรถ เช่น รถเก๋งเล็ก รถกระบะ ชื่อเต็มอยู่ใน รายละเอียดรถ */
  /* ---------- สถานะ ---------- */
  const C={has:0,t:0,on:0,eng:0,g:0,h:0,x:0,y:0,tr:[],v:0,acc:0,th:0,br:0,aeb:0,rpm:0,f:0,k:0,e:0,win:0,wp:0,wT:0,wF:0,stU:0,busyU:0,auto:0,path:null,pi:0,goal:null,w0:0,
@@ -27179,12 +27179,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(!f)return;e.preventDefault();e.stopImmediatePropagation();C.padN++;f();try{if(typeof render==='function')render()}catch(x){}}catch(x){bad('แผงปุ่มสัมผัสในรถ',x)}};
  const padOn=()=>{try{const pd=typeof document!=='undefined'?document.getElementById('pad'):null;if(pd&&!C.pdk){pd.addEventListener('click',padClk,true);C.pdk=1}return !!C.pdk}catch(e){bad('ผูกแผงปุ่มสัมผัสกับรถ',e);return false}};
  /* ---------- ปุ่มตามสถานการณ์ (มือถือ และคนที่ใช้เมนูแทนปุ่มตัวเลข) รหัสไม่ซ้ำ (กฎ 31.73) ---------- */
+ const RS268=add=>{const r=MW.sys.radio;if(r&&r.ctx)r.ctx(add)};/* รอบ 268: ปุ่มเพลงในรถ ต่อท้ายปุ่มของรถ ทั้งคนขับและผู้โดยสาร (ระบบเพลงในรถตัดสินเองว่านั่งในรถอยู่ไหม) */
  const ctx=add=>{try{if(!inDrv()||indoor())return;
-  if(RD.on){add('ฟังว่าอยู่ที่ไหน ความเร็ว และเบาะที่นั่ง (ปุ่ม 6)',()=>rInfo(),'mwrc19',0);add((RD.win?'ปิดกระจก':'เปิดกระจก')+'ฝั่งที่นั่งของคุณ (ปุ่ม 5)',()=>rWin(),'mwrc20',0);add('ฟังว่าในรถมีใครบ้าง (ปุ่ม 8)',()=>rPax(),'mwrc21',0);return}/* รอบ 224: ผู้โดยสาร (รอบ 266 ลงจากรถอยู่ที่ปุ่มโต้ตอบปุ่มเดียว ป้ายมาจาก drvPad) */
+  if(RD.on){add('ฟังว่าอยู่ที่ไหน ความเร็ว และเบาะที่นั่ง (ปุ่ม 6)',()=>rInfo(),'mwrc19',0);add((RD.win?'ปิดกระจก':'เปิดกระจก')+'ฝั่งที่นั่งของคุณ (ปุ่ม 5)',()=>rWin(),'mwrc20',0);add('ฟังว่าในรถมีใครบ้าง (ปุ่ม 8)',()=>rPax(),'mwrc21',0);RS268(add);return}/* รอบ 224: ผู้โดยสาร (รอบ 266 ลงจากรถอยู่ที่ปุ่มโต้ตอบปุ่มเดียว ป้ายมาจาก drvPad) */
   if(!C.on){const rc=remNear(2);if(rc)add('ขึ้น'+SN(CT[rc.t])+'ของ '+rc.n+' เป็นผู้โดยสาร (Enter)',()=>remMenu(rc.u),'mwrc22',0)}/* รอบ 224: ยืนข้างรถของผู้เล่นคนอื่น */
   if(!C.has)return;
   if(C.on){add(C.eng?'ดับเครื่อง (ปุ่ม 3)':'สตาร์ทเครื่อง (ปุ่ม 3)',()=>eng(),'mwrc1',0);add('เกียร์ขึ้น ตอนนี้'+GN(C.g)+' (ปุ่ม 1)',()=>gear(1),'mwrc2',0);add('เกียร์ลง (ปุ่ม 2)',()=>gear(-1),'mwrc3',0);
-   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0);add('ผู้โดยสาร '+PAX.L.length+' คน และประตู ตอนนี้'+(C.lk?'ล็อกอยู่':'ไม่ได้ล็อก')+' (ปุ่ม 8)',()=>paxMenu(),'mwrc17',0)}
+   add('บีบแตร (ปุ่ม 4)',()=>horn(),'mwrc9',0);add((C.win?'ปิดกระจก':'เปิดกระจก')+' (ปุ่ม 5)',()=>winT(),'mwrc10',0);add('ฟังหน้าปัด ความเร็ว น้ำมัน เวลาเช่า (ปุ่ม 6)',()=>dash(),'mwrc11',0);add('ลงจากรถ เครื่องยังติด (Esc)',()=>getOff(0),'mwrc12',0);add('ผู้โดยสาร '+PAX.L.length+' คน และประตู ตอนนี้'+(C.lk?'ล็อกอยู่':'ไม่ได้ล็อก')+' (ปุ่ม 8)',()=>paxMenu(),'mwrc17',0);RS268(add)}
   else if(dist()<=2)add('ขึ้น'+SN(TY())+' (Enter)',()=>mount(),'mwrc13',0);else add('เรียกรถมาข้างตัว (Backspace)',()=>call(),'mwrc30',0);/* รอบ 230 */}catch(e){bad('ปุ่มตามสถานการณ์ของรถ',e)}};
  /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 ปุ่มเดียวก็จบ): นั่งที่คนขับ ปุ่มเดิน 6 ปุ่มบนโทรศัพท์คือปุ่มขับรถ ไม่มีปุ่มเร่ง เบรก เลี้ยว เปลี่ยนเลน ซ้ำอีกชุดในปุ่มตามสถานการณ์ คืน {รหัสปุ่ม:[ป้าย ฟังก์ชัน]} ไม่มีฟังก์ชัน = ส่งปุ่มนั้นตามปกติ */
  const drvPad=()=>{try{if(!inDrv()||indoor())return null;if(RD.on&&!C.on)return {Enter:['ลงจากรถ ลงได้เมื่อรถจอด']};if(!C.has||!C.on)return null;
@@ -29805,6 +29806,369 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R('wx_body','ค่าตัวเปียกอยู่ในช่วง 0 ถึง 100',()=>Number.isFinite(BW.w)&&BW.w>=0&&BW.w<=100,()=>{BW.w=0;BW.on=0});
  R('wx_news266','ข่าวรอบ 266 อยู่ใน F5 และเปิดคู่มือได้',()=>!MW.started||Date.now()-MW.started<8000||(newsOk266()&&!!PV9.__GOPEN&&PV9.__GOPEN.r266===gOpen266),()=>{nPut266();gPut266()},{g:4000});
 })()}catch(e){console.error('R266 wx',e);try{bugLog('รอบ 266','อากาศโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(PV9.__MW)PV9.__MW.er('wx','ตั้งไฟล์',e)}catch(x){}}
+/* ---- src/modern/systems/radioSystem.js ---- */
+/* ===== รอบ 268 ไฟล์ src/modern/systems/radioSystem.js เพลงในรถ (ผู้บงการสั่ง 22 ธ.ค. 2569 18:48 "คนในรถต้องได้ยินเพลงเต็มเสียง ชัด เป็นสเตอริโอ ... ทำให้สมบูรณ์แบบ ไปศึกษามาดีๆ"
+   18:50 "ไปเช็คของเขามาด้วย ของเขาเคยผิดพลาดตรงไหนบ้าง บ้านเราห้ามผิดพลาดแบบเขาเด็ดขาด" 18:56 "ต้องมีที่ปรับเอาเสียงเพลงลงด้วย" 19:39 "อยากได้ไม่จำกัด" กฎและบทเรียนอยู่ที่ docs/rules/modern-world-add-r268.md)
+   1 เพลงเล่นผ่านตัวเล่นแบบฝังของ YouTube ตัวจริง (ทางที่ข้อตกลงของ YouTube อนุญาต) เกมไม่ดึงไฟล์เสียง ไม่เก็บเพลง ไม่ใส่ตัวกรองเสียง เสียงจึงเต็ม ชัด และเป็นสเตอริโอเท่ากับฟังใน YouTube
+     กรอบตัวเล่นต้องมองเห็นได้ขนาดไม่ต่ำกว่า 200 x 200 จุด ห้ามมีอะไรบัง มีตัวเล่นที่เล่นอยู่ได้ทีละตัว (ข้อกำหนดของ YouTube) เกมจึงวางไว้มุมขวาบนของหน้าเกมเฉพาะตอนมีเพลง
+   2 คนขับ (เจ้าของรถ นั่งที่คนขับ) เป็นคนเลือกเพลง: ค้นชื่อเพลง เพลงฮิตตอนนี้ วางลิงก์ หรือเพลงที่เคยเปิด คนในรถคันเดียวกันได้ยินเพลงเดียวกันท่อนเดียวกัน คนนอกรถไม่ได้ยิน
+     นาฬิกาของเพลง (t0) เริ่มนับตอนเครื่องคนขับได้ยินเพลงจริง ไม่ใช่ตอนกดปุ่ม คนที่ขึ้นรถทีหลังเข้ามาที่ท่อนเดียวกัน ลงจากรถเพลงในเครื่องตัวเองหยุด คนที่ยังนั่งอยู่ได้ยินต่อ
+   3 ข้อมูลของเพลงหนึ่งคันอยู่ที่ mapchat/mwradio/{รหัสเจ้าของรถ} = {n ชื่อเจ้าของ, m 'y1|รหัสวิดีโอ|t0|ความยาวมิลลิวินาที|เล่นวน|เวลาหมดสัญญาของรถ|เลขรอบการเล่น', tt ชื่อเพลง, t เวลาเซิร์ฟเวอร์}
+     ใช้ช่องฐานข้อมูลเดิม (กฎ mapchat เดิม ไม่ต้องวางกฎใหม่ แบบเดียวกับ mwcar mwride) ผู้โดยสารฟังเฉพาะแถวของเจ้าของรถคันที่นั่ง เจ้าของเขียนเฉพาะตอนเปลี่ยนเพลง และย้ำทุก 10 นาที
+     ตัวตนของวิทยุ = รหัสเจ้าของรถ + เวลาหมดสัญญาของรถคันนั้น เพลงจึงไม่มีทางไปดังในรถคันอื่น
+   4 ผลค้นจำร่วมกันทั้งเกมที่ mapchat/ys1_{แฮชของคำค้น}/{รหัสคนค้น} = {n,m 's1|รหัสวิดีโอ...ไม่เกิน 10',tt คำค้น,t} อายุ 30 วัน (ข้อกำหนดของ YouTube เรื่องเก็บข้อมูล) และจำในเครื่อง 7 วัน
+     การค้นของ YouTube ให้ฟรีวันละ 100 ครั้งทั้งเกม คำค้นที่เคยมีคนค้นแล้วจึงไม่นับ ส่วนเพลงฮิตตอนนี้และการอ่านชื่อเพลงใช้โควตาอีกก้อน (วันละ 10,000 หน่วย)
+   5 ค่าของเครื่อง (ความดัง ปิดเพลงเครื่องนี้ เล่นวน เพลงที่เคยเปิด 20 เพลง) เก็บในเครื่อง ไม่ใช้ช่องเซฟ เซฟเก่าจึงไม่เกี่ยว
+   ปุ่ม: นั่งในรถ กด 9 เปิดเมนูเพลงในรถ (ปุ่มเดียว เมนูเดียว) ผูกครบ คีย์บอร์ด แผงปุ่มสัมผัส (ปุ่ม 9 เดิม) และปุ่มตามสถานการณ์ในเมนูโทรศัพท์
+   คัดลอกจากของเดิม (กฎเหล็กข้อ 10): ตัวฟังและตัวส่งแถว mapchat จาก carSystem.js (rSubOn rPubTick) ตัวดักปุ่มและแผงปุ่มจาก carSystem.js (kd padClk padOn) ข่าวและคู่มือจาก lifeSystem.js รอบ 262
+   เขียนใหม่: ตัวคุมตัวเล่น YouTube นาฬิกาเพลง ตัวค้นและตัวจำผลค้น เพราะยังไม่มีที่ไหนในเกม ===== */
+try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
+ const PREV='r266';/* รหัสข่าวรอบล่าสุดก่อนรอบนี้ ข่าวรอบ 268 ลงหลังข่าวนี้ถูกลงแล้ว */
+ const CH='mapchat/mwradio/',SCH='mapchat/ys1_';
+ const VRE=/^[A-Za-z0-9_-]{11}$/,MRE=/^y1\|([A-Za-z0-9_-]{11})\|(\d{13})\|(\d{1,9})\|([01])\|(\d{1,10})\|(\d{1,6})$/,SRE=/^s1((?:\|[A-Za-z0-9_-]{11}){1,10})$/;
+ const VMIN=10,VMAX=100,VSTEP=10,HMAX=20,DMAX=12*3600000,LSK='ipo_carsong268',LSQ='ipo_carsongq268';
+ const GAP=2500,BUD=30,HB=10*60000,STALE=25*60000,LOADLAT=1,DRIFT=3,SEEKGAP=8000,BOXW=200,BOXH=200,QTTL=7*86400000,STTL=30*86400000,HTTL=3600000,QMAX=30;
+ const BOXLAB='เครื่องเล่นเพลงในรถ จาก YouTube',YTAPI='https://www.youtube.com/iframe_api',YT3='https://www.googleapis.com/youtube/v3/',OEM='https://www.youtube.com/oembed';
+ const MQUOTA='วันนี้ค้นเพลงใหม่ครบแล้ว ใช้เพลงฮิตตอนนี้หรือวางลิงก์แทน',MFAIL='ค้นไม่ได้ตอนนี้ ใช้วางลิงก์ YouTube แทน',MNET='ค้นไม่ได้ ตรวจอินเทอร์เน็ต';
+ /* iPhone และ iPad: เบราว์เซอร์ไม่ให้หน้าเว็บปรับความดังของเสียง ตั้งค่าแล้วไม่มีผล (ที่มา: ตารางความเข้ากันได้ของ HTMLMediaElement.volume ใน MDN และเอกสาร Safari ของ Apple)
+    เมนูบนเครื่องพวกนี้จึงไม่มี เบาลง ดังขึ้น มีบรรทัดบอกให้ใช้ปุ่มข้างเครื่องแทน ไม่ขึ้นปุ่มที่กดแล้วไม่มีผล (กฎเหล็กข้อ 16) */
+ const isIos=(ua,pf,tp)=>/iP(hone|ad|od)/.test(String(ua||''))||(String(pf||'')==='MacIntel'&&(+tp||0)>1);
+ const DEV={ios:(()=>{try{return isIos(navigator.userAgent,navigator.platform,navigator.maxTouchPoints)?1:0}catch(e){return 0}})()};
+ const MIOS='เครื่องนี้ปรับเสียงเพลงด้วยปุ่มข้างเครื่อง';
+ const ERRT={2:'ลิงก์เพลงไม่ถูก',5:'เครื่องเล่นเพลงขัดข้อง เลือกเพลงอื่น',100:'ไม่พบเพลงนี้ อาจถูกลบหรือตั้งเป็นส่วนตัว',101:'เพลงนี้เจ้าของไม่ให้เปิดนอก YouTube เลือกเพลงอื่น',150:'เพลงนี้เจ้าของไม่ให้เปิดนอก YouTube เลือกเพลงอื่น',153:'เครื่องเล่นเพลงขัดข้อง เลือกเพลงอื่น'};
+ const R={err:0,keyN:0,padN:0,pdk:0,kdk:0,openN:0,pickN:0,commitN:0,stopN:0,loadN:0,seekN:0,resN:0,kickN:0,killN:0,tick:0,tickT:0,giv:0};
+ const CARS=()=>MW.sys.car||null;
+ const bad=(w,e)=>{R.err++;MW.er('radio',w,e)};
+ const tell=(t,f)=>{try{return MW.tell(t,f)}catch(e){return false}};
+ const shut=()=>{try{mode='play';mn=null}catch(e){}};
+ const playing=()=>{try{return typeof mode==='undefined'||mode==='play'}catch(e){return true}};
+ const sNow=()=>{try{const T9=MW.sys.time,v=T9&&typeof T9.sNow==='function'?+T9.sNow():Date.now();return Number.isFinite(v)&&v>0?v:Date.now()}catch(e){return Date.now()}};
+ /* คัดลอกจาก carSystem.js: ช่องออนไลน์ รหัสผู้เล่น ชื่อ และตัวจับเวลารอเซิร์ฟเวอร์ */
+ const net=()=>{try{if(PV9.__MP_OFF||PV9.__HALTED)return null;const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser&&typeof M.rt.ref==='function'?M:null}catch(e){return null}};
+ const myId=()=>{try{const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP;return M&&M.auth&&M.auth.currentUser?String(M.auth.currentUser.uid||''):''}catch(e){return ''}};
+ const u9=u=>typeof u==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(u);
+ const nm9=()=>{const n=String((typeof S!=='undefined'&&S&&S.pname)||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,24);return n||'ผู้เล่น'};
+ const TOx=(p,ms)=>new Promise((res,rej)=>{let d=0;const t=setTimeout(()=>{if(!d){d=1;rej(new Error('หมดเวลารอเซิร์ฟเวอร์'))}},ms);Promise.resolve(p).then(v=>{if(!d){d=1;clearTimeout(t);res(v)}},e=>{if(!d){d=1;clearTimeout(t);rej(e)}})});
+ const appOn=()=>{try{const a=document.getElementById('app');return !!a&&!a.hidden}catch(e){return false}};
+ const halted=()=>{try{return !!PV9.__HALTED||!appOn()}catch(e){return true}};
+ /* ---------- ข้อความจากภายนอก (ชื่อเพลง ชื่อช่อง) ทำให้ปลอดภัยก่อนพูดหรือขึ้นเมนู: ตัดอักขระควบคุม และคำที่ตัวพูดของเกมถือเป็นค่าเสีย ---------- */
+ const clean=t=>String(t==null?'':t).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/undefined/g,'Undefined').replace(/NaN/g,'Nan').replace(/\[object/g,'(object').replace(/\bnull\b/g,'Null').replace(/\s+/g,' ').trim().slice(0,90).trim();
+ /* ชื่อเพลงและชื่อช่องมาจากภายนอก ยาวได้ถึง 90 ตัวอักษร ตัดก่อนพูดหรือขึ้นเมนูให้อยู่ในเพดานของกฎเหล็กข้อ 19 (พูด 60 หัวเมนู 40 รายการ 80) ตัดที่ช่องว่างถ้ามี ไม่ตัดกลางสระหรือวรรณยุกต์ */
+ const CMB=/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/;
+ const cut=(t,n)=>{t=String(t==null?'':t);if(t.length<=n)return t;const i=t.lastIndexOf(' ',n);if(i>=n*.6)return t.slice(0,i).trim();let k=n;while(k>1&&CMB.test(t[k]))k--;let s=t.slice(0,k);if(/[\uD800-\uDBFF]$/.test(s))s=s.slice(0,-1);return s.trim()};
+ /* ตัวกันเมนูของเกมถือว่ารายการที่เป็นตัวเลขล้วนคือรายการเสีย (จดบั๊ก) เพลงที่ชื่อเป็นตัวเลขล้วนจึงขึ้นเมนูว่า เพลง ตามด้วยชื่อ */
+ const nm=t=>/^[\d\s.,]+$/.test(t)?'เพลง '+t:t;
+ const unent=s=>String(s==null?'':s).replace(/&(#x[0-9a-fA-F]{1,6}|#\d{1,7}|amp|lt|gt|quot|apos);/g,(m,c)=>{if(c==='amp')return '&';if(c==='lt')return '<';if(c==='gt')return '>';if(c==='quot')return '"';if(c==='apos')return "'";const n=c[1]==='x'?parseInt(c.slice(2),16):parseInt(c.slice(1),10);return Number.isFinite(n)&&n>31&&n<0x110000&&!(n>=0xD800&&n<=0xDFFF)?String.fromCodePoint(n):' '});
+ /* รหัสวิดีโอจากลิงก์ที่ผู้เล่นวาง: youtu.be/รหัส youtube.com/watch?v=รหัส shorts embed live และ music.youtube.com รับข้อความที่มีคำอื่นปนหน้าลิงก์ได้ ไม่ใช่ลิงก์วิดีโอคืนค่าว่าง */
+ const vid1=x=>{try{if(!/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(x))return '';if(!/^https?:\/\//i.test(x))x='https://'+x;
+   const u=new URL(x),h=u.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/,''),p=u.pathname.split('/');let v='';
+   if(h==='youtu.be')v=p[1]||'';else if(h==='youtube.com'||h==='youtube-nocookie.com'){if(p[1]==='watch')v=u.searchParams.get('v')||'';else if(['shorts','embed','live','v'].indexOf(p[1])>=0)v=p[2]||''}
+   return VRE.test(v)?v:''}catch(e){return ''}};
+ /* แยกข้อความเป็นคำ แล้วรับเฉพาะคำที่ขึ้นต้นด้วยที่อยู่ของ YouTube จริง (ที่อยู่ที่มีคำว่า youtube.com อยู่กลางชื่อไม่นับ) */
+ const vidOf=s=>{try{const L=String(s==null?'':s).split(/[\s<>"']+/);for(let i=0;i<L.length&&i<40;i++){const v=vid1(L[i].replace(/^[(\[{]+/,'').replace(/[)\]}.,;!?]+$/,''));if(v)return v}return ''}catch(e){return ''}};
+ const nq=q=>clean(q).toLowerCase().replace(/[\u0021-\u002f\u003a-\u0040\u005b-\u0060\u007b-\u007e]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+ const h32=(s,seed)=>{let h=seed>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0};
+ const qKey=s=>('000000'+h32(s,2166136261).toString(36)).slice(-7)+('000000'+h32(s,97531).toString(36)).slice(-7);
+ /* ---------- ค่าของเครื่อง (ไม่อยู่ในเซฟ): v ความดัง 10 ถึง 100 off ปิดเพลงเครื่องนี้ตอนเป็นผู้โดยสาร lp เล่นวน h เพลงที่เคยเปิด ---------- */
+ const CFG={v:100,off:0,lp:0,h:[]};
+ const hOk=x=>!!x&&typeof x==='object'&&VRE.test(x.v)&&typeof x.t==='string'&&x.t.length<=90&&clean(x.t)===x.t;
+ const cfgOk=()=>Number.isInteger(CFG.v)&&CFG.v>=VMIN&&CFG.v<=VMAX&&CFG.v%VSTEP===0&&(CFG.off===0||CFG.off===1)&&(CFG.lp===0||CFG.lp===1)&&Array.isArray(CFG.h)&&CFG.h.length<=HMAX&&CFG.h.every(hOk);
+ const cfgFix=()=>{let v=Math.round((+CFG.v||0)/VSTEP)*VSTEP;if(!Number.isFinite(v)||v<VMIN||v>VMAX)v=100;CFG.v=v;CFG.off=CFG.off?1:0;CFG.lp=CFG.lp?1:0;
+   const seen={};CFG.h=(Array.isArray(CFG.h)?CFG.h:[]).map(x=>x&&typeof x==='object'&&VRE.test(x.v)?{v:x.v,t:clean(x.t)}:null).filter(x=>x&&!seen[x.v]&&(seen[x.v]=1)).slice(0,HMAX)};
+ const cfgLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LSK)||'null');if(j&&typeof j==='object'){CFG.v=j.v;CFG.off=j.off;CFG.lp=j.lp;CFG.h=j.h}}catch(e){}cfgFix()};
+ const cfgSave=()=>{try{localStorage.setItem(LSK,JSON.stringify(CFG));return true}catch(e){return false}};
+ const histAdd=(v,t)=>{if(!VRE.test(v))return;t=clean(t);CFG.h=[{v,t}].concat(CFG.h.filter(x=>x.v!==v)).slice(0,HMAX);cfgSave()};
+ /* ---------- ที่นั่ง: นั่งที่คนขับในรถของตัวเอง (own) หรือเป็นผู้โดยสารรถของคนอื่น u = เจ้าของรถ e = เวลาหมดสัญญาของรถ (วินาที) ---------- */
+ const seat=()=>{try{const c=CARS();if(!c||!c.C||!c.RD)return null;const C=c.C,RD=c.RD;
+   if(C.has&&C.on&&Number.isFinite(C.e)&&C.e>0)return {u:myId(),e:Math.floor(C.e/1000),own:1};
+   if(RD.on&&u9(RD.o)&&Number.isFinite(RD.e)&&RD.e>0)return {u:RD.o,e:Math.floor(RD.e/1000),own:0};
+   return null}catch(e){return null}};
+ /* ---------- แถวข้อมูลเพลงของรถหนึ่งคัน ---------- */
+ const kOf=o=>o.v+'|'+o.pid;
+ const enc=o=>'y1|'+o.v+'|'+Math.round(o.t0)+'|'+Math.round(o.d)+'|'+(o.lp?1:0)+'|'+o.e+'|'+o.pid;
+ const dec=v=>{try{if(!v||typeof v!=='object'||typeof v.m!=='string'||typeof v.t!=='number'||!Number.isFinite(v.t))return null;const m=MRE.exec(v.m);if(!m)return null;
+   const t0=+m[2],d=+m[3],e=+m[5],pid=+m[6];if(!Number.isFinite(t0)||!Number.isFinite(d)||d>DMAX||!(e>0))return null;
+   return {v:m[1],t0,d,lp:+m[4],e,pid,tt:clean(typeof v.tt==='string'?v.tt:''),t:v.t}}catch(e){return null}};
+ const onOk=o=>!!o&&VRE.test(o.v)&&Number.isFinite(o.t0)&&o.t0>0&&Number.isInteger(o.d)&&o.d>=0&&o.d<=DMAX&&(o.lp===0||o.lp===1)&&Number.isInteger(o.e)&&o.e>0&&Number.isInteger(o.pid)&&o.pid>=0&&o.pid<1e6&&typeof o.tt==='string'&&o.tt.length<=90;
+ /* ตำแหน่งของเพลงตอนนี้ตามนาฬิกาเซิร์ฟเวอร์ คืน null = เพลงจบแล้วหรือข้อมูลใช้ไม่ได้ pos -1 = ไม่รู้ความยาว (ถ่ายทอดสด) ไม่ไล่ตำแหน่ง */
+ const live=(o,own)=>{const now=sNow();let pos=(now-o.t0)/1000;if(pos<-5)return null;if(pos<0)pos=0;
+   if(o.d>0){const D=o.d/1000;if(o.lp)pos=pos%D;else if(pos>=D+(own?30:5))return null}else pos=-1;
+   return {k:kOf(o),v:o.v,pos,d:o.d,lp:o.lp,tt:o.tt,own1:own?1:0,pend:0}};
+ /* ---------- ตัวฟังแถว (คัดลอกแบบ rSubOn ของ carSystem.js แต่ฟังแถวเดียว ไม่ฟังทั้งช่อง) OWNS แถวของตัวเอง RIDE แถวของเจ้าของรถที่นั่งอยู่ ---------- */
+ const mkSub=()=>({u:'',un:null,tk:null,rec:null,raw:null,rx:0,first:0,err:0,perm:0,off:0});
+ const OWNS=mkSub(),RIDE=mkSub();
+ const subOff=Sb=>{const u=Sb.un;Sb.un=null;Sb.tk=null;Sb.u='';Sb.rec=null;Sb.raw=null;Sb.first=0;try{if(typeof u==='function')u()}catch(e){}};
+ const subOn=(Sb,uid)=>{try{if(Sb.un&&Sb.u===uid)return true;if(Sb.un)subOff(Sb);if(!u9(uid)||Date.now()<Sb.off)return false;const M=net();if(!M||typeof M.rt.onValue!=='function')return false;
+   const tk={};Sb.tk=tk;Sb.u=uid;Sb.first=0;Sb.rec=null;Sb.raw=null;
+   const un=M.rt.onValue(M.rt.ref(M.rdb,CH+uid),sn=>{try{if(Sb.tk!==tk)return;Sb.rx++;const v=sn&&typeof sn.val==='function'?sn.val():null;Sb.raw=v&&typeof v==='object'?v:null;Sb.rec=dec(Sb.raw);Sb.first=1}catch(e){Sb.err++;bad('รับข้อมูลเพลงในรถ',e)}},
+    ()=>{if(Sb.tk!==tk)return;Sb.perm++;Sb.off=Date.now()+600000;const u=Sb.un;Sb.un=null;Sb.tk=null;Sb.u='';Sb.rec=null;Sb.raw=null;Sb.first=0;try{if(typeof u==='function')u()}catch(x){}});
+   if(Sb.tk!==tk){try{if(typeof un==='function')un()}catch(e){}return false}Sb.un=typeof un==='function'?un:null;if(!Sb.un){Sb.tk=null;Sb.u=''}return !!Sb.un}catch(e){Sb.un=null;Sb.tk=null;Sb.u='';bad('ฟังข้อมูลเพลงในรถ',e);return false}};
+ /* ---------- เจ้าของรถ: pend เพลงที่เพิ่งเลือก รอให้เครื่องตัวเองได้ยินจริงก่อน on เพลงที่ประกาศแล้ว (ความจริงของวิทยุคันนี้) ---------- */
+ const OW={pend:null,on:null,boot:0,seq:0,had:0,t:-1,endT:0,endK:''};
+ const pk=P=>'P'+P.n+'|'+P.v;
+ const RX={api:0,apiT:0,apiN:0,apiE:0,p:null,rdy:0,box:null,wrap:null,capEl:null,pad:0,vis:0,visT:0,st:-9,stT:0,stN:0,cur:null,loadT:0,playT:0,seekT:0,seeks:[],res:[],errK:'',endK:'',errC:0,gest:0,kick:0,vol:-1,mk:0,mkN:0,mkL:[],failT:0,syncOff:0,seat:null,w:null,offSaid:0,noneT:0};
+ const pst=()=>{try{const s=RX.p&&RX.rdy?RX.p.getPlayerState():-9;return Number.isInteger(s)?s:-9}catch(e){return -9}};
+ const durMs=()=>{try{const d=Math.round((+RX.p.getDuration()||0)*1000);return d>0&&d<=DMAX?d:0}catch(e){return 0}};
+ const vdat=()=>{try{const d=RX.p&&typeof RX.p.getVideoData==='function'?RX.p.getVideoData():null;return d&&typeof d==='object'?d:null}catch(e){return null}};
+ const isLive=()=>{const d=vdat();return !!(d&&d.isLive===true)};
+ const titleOf=()=>{const d=vdat();return d&&typeof d.title==='string'?clean(d.title):''};
+ const ownStart=(v,tt)=>{const st=seat();if(!st||!st.own){tell('ต้องนั่งที่คนขับในรถของคุณก่อน',1);return false}if(!VRE.test(v))return false;
+   OW.boot=1;OW.pend={v,tt:clean(tt),n:++OW.seq,t:Date.now(),said:0};RX.errK='';RX.endK='';R.pickN++;return true};
+ const ownStop=()=>{OW.boot=1;const had=!!(OW.on||OW.pend);OW.on=null;OW.pend=null;R.stopN++;tell(had?'หยุดเพลงแล้ว':'ไม่มีเพลงเล่น',1)};
+ /* เครื่องของคนขับได้ยินเพลงจริงแล้ว: ตั้งนาฬิกาเพลงจากตำแหน่งที่ได้ยินตอนนี้ (บทเรียนเกมต้นแบบรอบ 222: นาฬิกาเริ่มตอนกดปุ่ม คนอื่นจึงได้ยินไม่ตรงกัน) */
+ const ownCommit=()=>{try{const P=OW.pend,st=seat();if(!P||!st||!st.own||!RX.cur||RX.cur.k!==pk(P)||pst()!==1)return false;
+   let cur=+RX.p.getCurrentTime();if(!Number.isFinite(cur)||cur<0)cur=0;const t0=Math.round(sNow()-cur*1000),d=isLive()?0:durMs();
+   OW.on={v:P.v,t0,d,lp:CFG.lp?1:0,e:st.e,pid:Math.floor(t0/1000)%1000000,tt:P.tt||titleOf()};OW.pend=null;RX.cur.k=kOf(OW.on);histAdd(OW.on.v,OW.on.tt);R.commitN++;return true}catch(e){bad('เริ่มนาฬิกาเพลง',e);return false}};
+ const ownTick=now=>{const c=CARS(),C=c&&c.C;if(!C)return;const st=RX.seat,has=!!C.has,e=has&&Number.isFinite(C.e)?Math.floor(C.e/1000):0;
+   /* เริ่มเกมใหม่: ถ้าแถวของตัวเองยังอยู่ ตรงกับรถคันเดิม และเพลงยังไม่จบ รับมาเล่นต่อจากท่อนเดิม (บทเรียน: รีสตาร์ตแล้วเพลงหาย) ถ้าไม่ตรง ตัวส่งจะลบแถวทิ้ง */
+   if(!OW.boot&&C.ld&&OWNS.first){const r=OWNS.rec;if(r&&has&&r.e===e&&live(r,0))OW.on={v:r.v,t0:r.t0,d:r.d,lp:r.lp,e:r.e,pid:r.pid,tt:r.tt};OW.boot=1}
+   if(!has){if(OW.boot&&(OW.on||OW.pend)){OW.on=null;OW.pend=null}}/* คืนรถ หมดสัญญา หรือเก็บรถ: วิทยุดับ (บทเรียน: เพลงผีตามคนหลังรถหมดสัญญา) */
+   else if(OW.on&&OW.on.e!==e){if(OW.had&&OW.t===C.t)OW.on.e=e;else OW.on=null}/* ต่อสัญญารถคันเดิม เพลงเล่นต่อ รถคันใหม่ วิทยุเริ่มจากเงียบ */
+   OW.had=has?1:0;OW.t=has?C.t:-1;
+   const P=OW.pend;if(P){if(!st||!st.own)OW.pend=null;else if(!P.said&&now-P.t>25000){P.said=1;tell('เพลงยังไม่เริ่ม ถ้าไม่ได้ยินอะไร ให้เลือกเพลงใหม่')}}
+   if(OW.endT&&now>=OW.endT){if(OW.on&&!OW.on.lp&&kOf(OW.on)===OW.endK)OW.on=null;OW.endT=0;OW.endK=''}
+   const o=OW.on;if(!o){OW.endT=0;OW.endK='';return}
+   const mine=!!(RX.cur&&RX.cur.k===kOf(o)&&pst()===1);
+   if(!o.lp&&o.d>0&&sNow()>o.t0+o.d+3000&&!mine){OW.on=null;return}/* เพลงจบตอนเจ้าของไม่ได้ฟังอยู่ */
+   if(o.d===0&&mine&&st&&st.own&&!isLive()){const d=durMs();if(d>0)o.d=d}};
+ /* ---------- ตัวส่งแถวของเจ้าของ (คัดลอกแบบ rPubTick ของ carSystem.js): เทียบกับแถวจริงในฐานข้อมูล ต่างเมื่อไรเขียนใหม่ เว้นระยะ ไม่เกินงบ และย้ำทุก 10 นาที ---------- */
+ const PB={t:0,h:[],busy:0,busyT:0,off:0,n:0,ok:0,err:0,full:0,perm:0,lastErr:''};
+ const pubTick=now=>{try{if(PB.busy&&now-PB.busyT>15000)PB.busy=0;if(PB.busy||now<PB.off||!OW.boot)return 0;const M=net();if(!M)return 0;const u=myId();if(!u9(u)||!OWNS.un||OWNS.u!==u||!OWNS.first)return 0;
+   const o=OW.on,want=o?enc(o):'',wtt=o?o.tt:'',raw=OWNS.raw,have=raw&&typeof raw.m==='string'?raw.m:'',htt=raw&&typeof raw.tt==='string'?raw.tt:'';
+   if(want===have&&(!want||wtt===htt)){if(!want||!raw||!(sNow()-(+raw.t||0)>=HB))return 0}
+   if(now-PB.t<GAP)return 0;PB.h=PB.h.filter(t=>now-t<600000);if(PB.h.length>=BUD){PB.full++;return 0}
+   PB.t=now;PB.h.push(now);PB.busy=1;PB.busyT=now;PB.n++;const rf=M.rt.ref(M.rdb,CH+u);let pr;
+   if(want){const rec={n:nm9(),m:want,t:M.rt.serverTimestamp()};if(wtt)rec.tt=wtt;pr=M.rt.set(rf,rec)}else pr=M.rt.remove(rf);
+   TOx(pr,8000).then(()=>{PB.busy=0;PB.ok++;PB.perm=0},e=>{PB.busy=0;PB.err++;const m=String(e&&e.message||e);PB.lastErr=m.slice(0,120);if(/permission/i.test(m)){PB.perm++;PB.off=Date.now()+(PB.perm>=3?600000:20000)}});return 1}catch(e){PB.busy=0;bad('ส่งข้อมูลเพลงในรถ',e);return 0}};
+ const subTick=()=>{const u=myId(),c=CARS(),C=c&&c.C;
+   if(u9(u)&&!halted()&&(!OW.boot||OW.on||OWNS.raw||(C&&C.has))){if(OWNS.u!==u||!OWNS.un)subOn(OWNS,u)}else if(OWNS.un)subOff(OWNS);
+   const st=RX.seat;if(st&&!st.own&&u9(st.u)&&!halted()){if(RIDE.u!==st.u||!RIDE.un)subOn(RIDE,st.u)}else if(RIDE.un)subOff(RIDE)};
+ /* ---------- สิ่งที่เครื่องนี้ควรเล่นตอนนี้ ---------- */
+ const want=()=>{const st=seat();RX.seat=st;if(!st)return null;
+   if(st.own){const P=OW.pend;if(P)return {k:pk(P),v:P.v,pos:0,d:0,lp:0,tt:P.tt,own1:1,pend:1};const o=OW.on;if(!o||o.e!==st.e)return null;return live(o,1)}
+   if(CFG.off)return null;const r=RIDE.rec;if(!r||RIDE.u!==st.u||r.e!==st.e||sNow()-r.t>STALE)return null;return live(r,0)};
+ /* ---------- ตัวเล่น YouTube ---------- */
+ const gestOk=()=>{try{return !!(RX.gest||(navigator.userActivation&&navigator.userActivation.hasBeenActive))}catch(e){return !!RX.gest}};
+ const apiLoad=now=>{try{const Y=window.YT;if(Y&&typeof Y.Player==='function'){RX.api=2;return true}
+   if(RX.api===1&&now-RX.apiT<15000)return false;if(RX.apiN>=4&&now-RX.apiT<60000)return false;
+   RX.api=1;RX.apiT=now;RX.apiN++;const old=document.getElementById('carsong268api');if(old)old.remove();
+   if(typeof window.onYouTubeIframeAPIReady!=='function')window.onYouTubeIframeAPIReady=()=>{};
+   const s=document.createElement('script');s.id='carsong268api';s.async=true;s.src=YTAPI;s.onerror=()=>{RX.api=0;RX.apiE++};document.head.appendChild(s);return false}catch(e){bad('โหลดตัวเล่น YouTube',e);return false}};
+ /* กรอบตัวเล่นเป็นแถบเต็มความกว้างติดขอบบนของจอ สูง 200 ตัวเล่น 200 x 200 อยู่ชิดขวา ชื่อเพลงอยู่ทางซ้าย (ข้อกำหนดของ YouTube: ตัวเล่นไม่ต่ำกว่า 200 x 200 มองเห็นอยู่ ไม่มีอะไรบัง)
+    ตอนแถบขึ้น เนื้อหาของเกมถูกดันลงเท่าความสูงของแถบ แล้วเลื่อนหน้าตามเท่ากัน ปุ่มของเกมจึงอยู่ที่เดิมบนจอ ไม่กระโดด และไม่มีปุ่มไหนถูกแถบทับจนกดไม่ได้ (เลื่อนหน้าขึ้นก็เจอครบ)
+    เดิมเป็นกรอบลอยมุมขวาบน: บนโทรศัพท์พอเลื่อนหน้า กรอบไปทับปุ่มเลี้ยวขวาและปุ่มตามสถานการณ์ แตะแล้วโดนตัวเล่นแทน บนคอมพิวเตอร์ทับปุ่มของแผงปุ่ม 8 ปุ่ม (วัดจริงก่อนลงเว็บ)
+    แถบอยู่ท้ายสุดของหน้าในลำดับของตัวอ่านหน้าจอ ปุ่มของเกมจึงมาก่อนเสมอ */
+ const scY=y=>{try{window.scrollTo({top:Math.max(0,y),behavior:'instant'})}catch(e){try{window.scrollTo(0,Math.max(0,y))}catch(x){}}};
+ /* ระยะเผื่อตอนเลื่อนหาปุ่มที่ได้ตัวชี้ (scroll-padding) ใส่เฉพาะโทรศัพท์ ที่เกมย้ายตัวชี้ไปที่ปุ่ม ปุ่มจึงไม่ไปอยู่ใต้แถบ บนคอมพิวเตอร์ตัวชี้อยู่ที่ตัวเกมทั้งก้อน ใส่แล้วหน้าเลื่อนเอง 22 จุดตอนปิดช่องพิมพ์ (วัดจริง) จึงไม่ใส่ */
+ const SPT=()=>{try{return typeof isMob!=='undefined'&&isMob?BOXH+'px':''}catch(e){return ''}};
+ const padSet=on=>{try{const H=document.documentElement,y0=Math.round(window.scrollY)||0;/* ดันที่ตัวหน้า (html) ไม่ใช่ที่ body: ระยะขอบของ body กับหัวเกมยังรวมกันเหมือนเดิม เนื้อหาจึงลงมา 200 พอดี (ดันที่ body วัดจริงได้เกิน 200) */
+   if(on&&!RX.pad){H.style.paddingTop=BOXH+'px';H.style.paddingBottom=BOXH+'px';H.style.scrollPaddingTop=SPT();RX.pad=1;scY(y0+BOXH)}/* เติมที่ว่างท้ายหน้าเท่ากันด้วย หน้าสั้นหรือหน้าที่หดทีหลังก็ยังเลื่อนตามได้ครบ 200 ปุ่มจึงไม่ขยับ */
+   else if(!on&&RX.pad){H.style.paddingTop='';H.style.paddingBottom='';H.style.scrollPaddingTop='';RX.pad=0;scY(y0-BOXH)}}catch(e){}};
+ const padOk=()=>{try{const v=document.documentElement.style.paddingTop===BOXH+'px';return RX.vis?(RX.pad===1&&v):(RX.pad===0&&!v)}catch(e){return true}};
+ const padFix=()=>{try{const H=document.documentElement,on=RX.vis?1:0;H.style.paddingTop=on?BOXH+'px':'';H.style.paddingBottom=on?BOXH+'px':'';H.style.scrollPaddingTop=on?SPT():'';RX.pad=on}catch(e){}};
+ const boxMk=()=>{let b=document.getElementById('carsong268');if(b&&RX.box===b&&RX.wrap&&RX.wrap.parentNode===b)return b;if(b)b.remove();
+   b=document.createElement('section');b.id='carsong268';b.setAttribute('aria-label',BOXLAB);
+   b.style.cssText='position:fixed;top:0;left:0;right:0;height:'+BOXH+'px;z-index:40;background:#000;color:#fff;display:block;box-sizing:border-box;overflow:hidden';
+   const c=document.createElement('div');c.id='carsong268t';c.style.cssText='position:absolute;top:0;left:0;right:'+BOXW+'px;bottom:0;padding:10px;font-size:16px;line-height:1.4;overflow:hidden;box-sizing:border-box';c.textContent='เพลงในรถ';
+   const w=document.createElement('div');w.id='carsong268w';w.style.cssText='position:absolute;top:0;right:0;width:'+BOXW+'px;height:'+BOXH+'px';
+   b.appendChild(c);b.appendChild(w);document.body.appendChild(b);RX.box=b;RX.capEl=c;RX.wrap=w;RX.vis=1;RX.visT=Date.now();padSet(1);return b};
+ const boxSet=on=>{const b=RX.box;if(!b)return;if(on&&!RX.vis){b.style.display='block';RX.vis=1;RX.visT=Date.now();padSet(1)}else if(!on&&RX.vis){b.style.display='none';RX.vis=0;padSet(0)}};
+ const capSet=w=>{try{const c=RX.capEl;if(!c)return;const t=w.pend?'กำลังเปิด '+cut(w.tt||'เพลง',68):nowTxt(w.tt);if(c.textContent!==t)c.textContent=t}catch(e){}};
+ const acc=()=>{try{const f=RX.p&&typeof RX.p.getIframe==='function'?RX.p.getIframe():null;if(!f)return false;if(f.getAttribute('tabindex')!=='-1')f.setAttribute('tabindex','-1');if(f.getAttribute('title')!=='เครื่องเล่นเพลง YouTube')f.setAttribute('title','เครื่องเล่นเพลง YouTube');return true}catch(e){return false}};
+ const volSet=()=>{try{if(!RX.p||!RX.rdy)return false;RX.p.setVolume(CFG.v);if(typeof RX.p.isMuted==='function'&&RX.p.isMuted())RX.p.unMute();RX.vol=CFG.v;return true}catch(e){return false}};
+ const onRdy=()=>{try{RX.rdy=1;acc();volSet()}catch(e){bad('ตัวเล่นพร้อม',e)}};
+ const onSt=e=>{try{const s=e&&Number.isInteger(e.data)?e.data:-9,now=Date.now();RX.st=s;RX.stT=now;RX.stN++;
+   if(s===1){RX.playT=now;volSet();if(OW.pend)ownCommit()}
+   else if(s===0){const o=OW.on;if(o&&!o.lp&&RX.cur&&RX.cur.k===kOf(o)&&!OW.endT){OW.endT=now+4000;OW.endK=kOf(o)}/* รอ 4 วินาทีค่อยดับวิทยุ ผู้โดยสารที่ช้ากว่าเล็กน้อยได้ฟังจนจบ */if(RX.cur&&RX.w&&RX.w.k===RX.cur.k&&!RX.w.lp)RX.endK=RX.cur.k}}catch(x){bad('สถานะตัวเล่น',x)}};
+ const onErr=e=>{try{const c=e&&Number.isInteger(e.data)?e.data:0,k=RX.cur?RX.cur.k:'';RX.errC=c;if(!k)return;RX.errK=k;const P=OW.pend;
+   if(P&&k===pk(P)){OW.pend=null;tell(ERRT[c]||'เปิดเพลงไม่ได้ เลือกเพลงอื่น',1)}/* เพลงเดิม (ถ้ามี) เล่นต่อเอง เพราะสิ่งที่ควรเล่นกลับเป็นเพลงที่ประกาศไว้ */
+   else if(RX.seat&&!RX.seat.own)tell('เพลงที่คนขับเปิด เล่นในเครื่องนี้ไม่ได้');
+   else if(RX.seat&&RX.seat.own&&OW.on&&k===kOf(OW.on)){OW.on=null;tell(ERRT[c]||'เปิดเพลงไม่ได้ เลือกเพลงอื่น')}}catch(x){bad('ตัวเล่นแจ้งข้อผิดพลาด',x)}};
+ const onBlk=()=>{RX.kick=1};
+ const plMk=now=>{try{if(RX.p)return true;if(RX.api!==2)return false;RX.mkL=RX.mkL.filter(t=>now-t<60000);if(RX.mkL.length>=3)return false;RX.mkL.push(now);
+   boxMk();const wr=RX.wrap;wr.textContent='';const h=document.createElement('div');h.id='carsong268p';wr.appendChild(h);RX.rdy=0;RX.mk=now;RX.mkN++;RX.cur=null;RX.st=-9;RX.vol=-1;
+   RX.p=new window.YT.Player('carsong268p',{width:BOXW,height:BOXH,playerVars:{playsinline:1,controls:1,rel:0,origin:location.origin},events:{onReady:onRdy,onStateChange:onSt,onError:onErr,onAutoplayBlocked:onBlk}});return true}catch(e){RX.p=null;bad('สร้างตัวเล่น YouTube',e);return false}};
+ const plOk=()=>{try{const f=RX.p&&typeof RX.p.getIframe==='function'?RX.p.getIframe():null;return !!f&&f.isConnected&&!!RX.box&&RX.box.contains(f)}catch(e){return false}};
+ const plKill=()=>{try{if(RX.p&&typeof RX.p.destroy==='function')RX.p.destroy()}catch(e){}RX.p=null;RX.rdy=0;RX.cur=null;RX.st=-9;RX.vol=-1;R.killN++;try{if(RX.wrap)RX.wrap.textContent=''}catch(e){}};
+ const stopNow=()=>{try{if(RX.p&&RX.rdy&&typeof RX.p.stopVideo==='function')RX.p.stopVideo()}catch(e){}RX.cur=null;RX.kick=0};
+ const hardStop=()=>{stopNow();boxSet(0);RX.w=null};
+ const load=(w,now)=>{try{let ss;if(w.pend)ss=0;else if(w.pos<0)ss=undefined;else{ss=w.pos+LOADLAT;if(w.lp&&w.pos<3)ss=0;if(w.d>0&&ss>=w.d/1000-1){if(w.lp)ss=0;else{RX.endK=w.k;if(RX.cur)stopNow();return false}}}
+   RX.cur={k:w.k,v:w.v,t:now,ss:ss||0};RX.loadT=now;RX.playT=0;RX.errC=0;RX.loadN++;RX.seeks.length=0;RX.res.length=0;RX.syncOff=0;RX.kick=gestOk()?0:1;RX.vol=-1;volSet();
+   const o={videoId:w.v};if(ss!==undefined)o.startSeconds=Math.max(0,Math.round(ss*10)/10);RX.st=-1;RX.stT=now;RX.p.loadVideoById(o);return true}catch(e){RX.cur=null;RX.failT=now;bad('สั่งเล่นเพลง',e);return false}};
+ /* ไล่ตำแหน่งเฉพาะตอนคลาดจริงเกิน 3 วินาที และไม่ถี่ (บทเรียน: ไล่ทั้งที่ไม่คลาด เพลงกระโดดไปมา) ช่วงสะดุดสั้นๆ ปล่อยให้ตัวเล่นฟื้นเอง */
+ const sync=(w,now)=>{try{if(w.pos<0||w.pend||now<RX.syncOff||now-RX.loadT<4000||now-RX.seekT<SEEKGAP||now-RX.playT<1500)return;const cur=+RX.p.getCurrentTime();if(!Number.isFinite(cur))return;
+   let dd=w.pos-cur;if(w.lp&&w.d>0){const D=w.d/1000;if(dd>D/2)dd-=D;else if(dd<-D/2)dd+=D}if(Math.abs(dd)<=DRIFT)return;if(w.d>0&&w.pos+.3>=w.d/1000-1)return;
+   RX.seeks=RX.seeks.filter(t=>now-t<60000);if(RX.seeks.length>=3){RX.syncOff=now+120000;return}RX.seeks.push(now);RX.seekT=now;R.seekN++;RX.p.seekTo(Math.max(0,w.pos+.3),true)}catch(e){bad('ไล่ตำแหน่งเพลง',e)}};
+ /* ตัวเล่นถูกพักโดยสิ่งอื่น (จอพัก สายเข้า) ทั้งที่เพลงยังควรเล่น: สั่งเล่นต่อที่ตำแหน่งจริง ไม่เกิน 3 ครั้งต่อนาที */
+ const resume=(w,now)=>{try{if(now-RX.stT<1000)return;RX.res=RX.res.filter(t=>now-t<60000);if(RX.res.length>=3)return;RX.res.push(now);R.resN++;if(w.pos>=0&&!w.pend)RX.p.seekTo(Math.max(0,w.pos+.3),true);RX.p.playVideo()}catch(e){bad('สั่งเล่นเพลงต่อ',e)}};
+ const tune=now=>{if(halted()){if(RX.cur||RX.vis)hardStop();return}
+   const w=want();RX.w=w;
+   if(!w){if(RX.cur)stopNow();boxSet(0);return}
+   if(now-RX.failT<3000)return;
+   if(!apiLoad(now)){const P=OW.pend;if(P&&now-P.t>20000){OW.pend=null;tell('โหลดเครื่องเล่นเพลงไม่ได้ ตรวจอินเทอร์เน็ต',1)}return}
+   if(!RX.p&&!plMk(now))return;
+   if(!RX.rdy){if(now-RX.mk>20000)plKill();return}
+   if(!plOk()){plKill();return}
+   boxSet(1);capSet(w);const c=RX.cur;
+   if(!c||c.k!==w.k){if(RX.errK===w.k||(RX.endK===w.k&&!w.lp))return;if(c&&!w.own1&&now-RX.loadT<2500)return;load(w,now);return}
+   const s=pst();
+   if(s===1){if(RX.vol!==CFG.v)volSet();if(w.pend)ownCommit();else sync(w,now)}
+   else if(s===0){if(w.lp&&!w.pend){if(now-RX.loadT>1500)load(w,now)}else if(!w.pend)RX.endK=w.k}
+   else if(s===2)resume(w,now);
+   else if(s===3){if(now-RX.stT>15000&&now-RX.loadT>60000)load(w,now)}/* ค้างนานจริงจึงโหลดใหม่ ไม่เกินนาทีละครั้ง (บทเรียน: เปิดสตรีมใหม่เร็วเกิน เพลงกระโดดและซ้ำ) */
+   /* สถานะยังไม่เริ่ม: รอ ไม่โหลดซ้ำเอง เพราะอาจมีโฆษณาของ YouTube เล่นอยู่ ถ้าเบราว์เซอร์ห้ามเล่นเองเพราะยังไม่เคยกดปุ่ม ตัวรับการกดปุ่มครั้งแรก (gestOn) สั่งโหลดใหม่ */};
+ /* ---------- ค้นหาเพลง ---------- */
+ const SR={kx:'',cap:0,capT:0,capBusy:0,seq:0,t:0,off:0,n:0,hitDev:0,hitShared:0,putN:0,hits:null,hitsT:0};
+ const QC={q:{}};
+ const qLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LSQ)||'null'),now=Date.now();if(j&&typeof j==='object'&&j.q&&typeof j.q==='object')Object.keys(j.q).slice(0,QMAX*2).forEach(k=>{const c=j.q[k];if(c&&Number.isFinite(c.t)&&now-c.t<QTTL&&Array.isArray(c.i)){const i=c.i.map(itOk).filter(Boolean).slice(0,10);if(i.length&&k===nq(k))QC.q[k]={t:c.t,i}}})}catch(e){}};
+ const qPut=(s,it)=>{try{QC.q[s]={t:Date.now(),i:it.slice(0,10)};const ks=Object.keys(QC.q);if(ks.length>QMAX)ks.sort((a,b)=>QC.q[a].t-QC.q[b].t).slice(0,ks.length-QMAX).forEach(k=>{delete QC.q[k]});localStorage.setItem(LSQ,JSON.stringify(QC))}catch(e){}};
+ const itOk=x=>x&&typeof x==='object'&&VRE.test(x.v)?{v:x.v,t:clean(x.t),ch:clean(x.ch).slice(0,40)}:null;
+ const keyOf=()=>{try{if(SR.kx)return SR.kx;const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP,k=M&&M.rdb&&M.rdb.app&&M.rdb.app.options?M.rdb.app.options.apiKey:'';return typeof k==='string'&&/^[A-Za-z0-9_-]{20,80}$/.test(k)?k:''}catch(e){return ''}};
+ const keyOk=()=>!!keyOf()&&SR.cap>=0;
+ const getJ=(url,ms)=>new Promise(res=>{let done=0,ac=null;const fin=o=>{if(!done){done=1;res(o)}};try{ac=new AbortController()}catch(e){}
+   const tm=setTimeout(()=>{try{if(ac)ac.abort()}catch(e){}fin({ok:0,st:0,j:null})},ms||8000);
+   try{fetch(url,{signal:ac?ac.signal:undefined,credentials:'omit',cache:'no-store'}).then(r=>r.json().then(j=>({ok:r.ok?1:0,st:r.status,j}),()=>({ok:r.ok?1:0,st:r.status,j:null}))).then(o=>{clearTimeout(tm);fin(o)},()=>{clearTimeout(tm);fin({ok:0,st:0,j:null})})}catch(e){clearTimeout(tm);fin({ok:0,st:0,j:null})}});
+ const FLD=encodeURIComponent('items(id,snippet(title,channelTitle,liveBroadcastContent),status(embeddable))');
+ /* ถามครั้งเดียวว่าคีย์ของเกมใช้บริการของ YouTube ได้ไหม (1 หน่วยของโควตาก้อนใหญ่) ใช้ไม่ได้ เมนูไม่ขึ้นรายการค้นหา (บทเรียน: ช่องวางลิงก์ที่ใช้ไม่ได้จริงแต่ยังโชว์) */
+ const capProbe=()=>{try{const k=keyOf(),now=Date.now();if(!k||SR.capBusy||SR.cap===1||now-SR.capT<(SR.cap===-1?6*3600000:30000))return;SR.capBusy=1;SR.capT=now;
+   getJ(YT3+'videos?part=id&id=M7lc1UVf-VE&fields='+encodeURIComponent('items(id)')+'&key='+encodeURIComponent(k),8000).then(o=>{SR.capBusy=0;SR.capT=Date.now();if(o.ok)SR.cap=1;else if(o.st>=400&&o.st<500)SR.cap=-1})}catch(e){SR.capBusy=0}};
+ const isQuota=j=>{try{const e=j&&j.error,s=JSON.stringify(e||{});return /quota|rateLimit|dailyLimit/i.test(s)}catch(e){return false}};
+ const mapV=x=>{try{const sn=x&&x.snippet,sr=!!(x&&x.id&&typeof x.id==='object'),v=x&&(sr?x.id.videoId:x.id),un=sr?unent:(q=>String(q==null?'':q));if(!sn||!VRE.test(v))return null;if(sn.liveBroadcastContent&&sn.liveBroadcastContent!=='none')return null;if(x.status&&x.status.embeddable===false)return null;
+   const t=clean(un(sn.title));return t?{v,t,ch:clean(un(sn.channelTitle)).slice(0,40)}:null}catch(e){return null}};
+ const dbGet=path=>{try{const M=net();if(!M)return Promise.resolve(undefined);const rf=M.rt.ref(M.rdb,path);
+   if(typeof M.rt.get==='function')return TOx(M.rt.get(rf),6000).then(sn=>sn&&typeof sn.val==='function'?sn.val():null,()=>undefined);
+   return new Promise(res=>{let un=null,done=0;const fin=v=>{if(done)return;done=1;try{if(typeof un==='function')un()}catch(e){}res(v)};try{un=M.rt.onValue(rf,sn=>fin(sn&&typeof sn.val==='function'?sn.val():null),()=>fin(undefined));if(done&&typeof un==='function')un()}catch(e){fin(undefined)}setTimeout(()=>fin(undefined),6000)})}catch(e){return Promise.resolve(undefined)}};
+ /* ผลค้นที่ผู้เล่นคนอื่นเคยค้นไว้ (อายุไม่เกิน 30 วัน คำค้นตรงกันทุกตัวอักษร) คืนรายการรหัสวิดีโอ หรือ null */
+ const shared=s=>dbGet(SCH+qKey(s)).then(v=>{try{if(!v||typeof v!=='object')return null;const now=sNow();let best=null;Object.keys(v).slice(0,50).forEach(k=>{const r=v[k];if(!r||typeof r!=='object'||r.tt!==s||typeof r.m!=='string'||!Number.isFinite(r.t)||now-r.t>STTL)return;const m=SRE.exec(r.m);if(m&&(!best||r.t>best.t))best={t:r.t,ids:m[1].split('|').filter(Boolean)}});return best?best.ids:null}catch(e){return null}});
+ const sharedPut=(s,ids)=>{try{const M=net(),u=myId();if(!M||!u9(u)||!ids.length)return;SR.putN++;TOx(M.rt.set(M.rt.ref(M.rdb,SCH+qKey(s)+'/'+u),{n:'เพลง',m:'s1|'+ids.slice(0,10).join('|'),tt:s,t:M.rt.serverTimestamp()}),8000).then(()=>{},()=>{})}catch(e){}};
+ const lookup=ids=>getJ(YT3+'videos?part=snippet,status&id='+encodeURIComponent(ids.join(','))+'&fields='+FLD+'&key='+encodeURIComponent(keyOf()),8000).then(o=>{if(!o.ok||!o.j||!Array.isArray(o.j.items))return null;const by={};o.j.items.forEach(x=>{const m=mapV(x);if(m)by[m.v]=m});return ids.map(i=>by[i]).filter(Boolean)});
+ const api=s=>{const now=Date.now();if(now<SR.off)return Promise.resolve({items:null,msg:MQUOTA});SR.t=now;
+   return getJ(YT3+'search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=10&safeSearch=moderate&regionCode=TH&relevanceLanguage=th&fields='+encodeURIComponent('items(id/videoId,snippet(title,channelTitle,liveBroadcastContent))')+'&q='+encodeURIComponent(s)+'&key='+encodeURIComponent(keyOf()),9000).then(o=>{
+    if(o.ok&&o.j&&Array.isArray(o.j.items)){SR.n++;const it=o.j.items.map(mapV).filter(Boolean).slice(0,10);if(it.length){qPut(s,it);sharedPut(s,it.map(x=>x.v))}return {items:it}}
+    if(o.st===403||o.st===429){if(isQuota(o.j)){SR.off=Date.now()+1800000;return {items:null,msg:MQUOTA}}SR.cap=-1;SR.capT=Date.now();return {items:null,msg:MFAIL}}
+    return {items:null,msg:o.st?MFAIL:MNET}})};
+ /* ลำดับการค้น: 1 ที่จำไว้ในเครื่อง 2 ที่ผู้เล่นคนอื่นเคยค้น (อ่านชื่อเพลงสดจาก YouTube ใช้โควตาก้อนใหญ่) 3 ค้นจริง (1 ใน 100 ครั้งต่อวัน) */
+ const find=s=>{try{const c=QC.q[s];if(c&&Date.now()-c.t<QTTL&&c.i.length){SR.hitDev++;return Promise.resolve({items:c.i})}if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
+   return shared(s).then(ids=>ids&&ids.length?lookup(ids).then(it=>{if(it&&it.length){SR.hitShared++;qPut(s,it);return {items:it}}return api(s)}):api(s)).catch(()=>({items:null,msg:MNET}))}catch(e){return Promise.resolve({items:null,msg:MFAIL})}};
+ const hits=()=>{const now=Date.now();if(SR.hits&&now-SR.hitsT<HTTL)return Promise.resolve({items:SR.hits});if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
+   return getJ(YT3+'videos?part=snippet,status&chart=mostPopular&videoCategoryId=10&regionCode=TH&maxResults=30&fields='+FLD+'&key='+encodeURIComponent(keyOf()),9000).then(o=>{if(o.ok&&o.j&&Array.isArray(o.j.items)){const it=o.j.items.map(mapV).filter(Boolean).slice(0,30);if(it.length){SR.hits=it;SR.hitsT=Date.now()}return {items:it}}return {items:null,msg:o.st?'โหลดเพลงฮิตไม่ได้ตอนนี้':'โหลดเพลงฮิตไม่ได้ ตรวจอินเทอร์เน็ต'}})};
+ const oemb=v=>getJ(OEM+'?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+v),6000).then(o=>o.st===401||o.st===403?{st:'noembed'}:o.st===404||o.st===400?{st:'gone'}:{st:'ok',tt:o.ok&&o.j&&typeof o.j.title==='string'?clean(o.j.title):''});
+ /* ข้อมูลของลิงก์ที่วาง: ถามบริการข้อมูลวิดีโอก่อน (คำตอบปกติเสมอแม้เพลงถูกลบหรือห้ามฝัง จึงไม่มีบรรทัดข้อผิดพลาดในคอนโซล) ใช้ไม่ได้จึงถามทางสำรองที่ไม่ใช้คีย์ */
+ const info1=v=>{if(!keyOk())return oemb(v);return getJ(YT3+'videos?part=snippet,status&id='+v+'&fields='+FLD+'&key='+encodeURIComponent(keyOf()),7000).then(o=>{if(!o.ok||!o.j||!Array.isArray(o.j.items))return oemb(v);const x=o.j.items[0];if(!x)return {st:'gone'};if(x.status&&x.status.embeddable===false)return {st:'noembed'};return {st:'ok',tt:x.snippet&&typeof x.snippet.title==='string'?clean(x.snippet.title):''}})};
+ /* ---------- เมนู (ปุ่มเดียว เมนูเดียว) ---------- */
+ const pick=x=>{if(!x)return;shut();if(ownStart(x.v,x.tt))tell('กำลังเปิด '+cut(x.tt||'เพลง',48),1)};
+ const resM=(h,items)=>{try{menu(cut(h,40),items.map(x=>({t:nm(cut(x.t||'เพลงไม่มีชื่อ',56)+(x.ch?' ช่อง '+cut(x.ch,18):'')),v:x.v,tt:x.t})),{mw:'rdres',ent:pick})}catch(e){bad('เมนูรายการเพลง',e)}};
+ const histM=()=>{try{menu('เพลงที่เคยเปิด',CFG.h.map(x=>({t:nm(cut(x.t,74))||'เพลงไม่มีชื่อ',v:x.v,tt:x.t})),{mw:'rdhist',ent:pick})}catch(e){bad('เมนูเพลงที่เคยเปิด',e)}};
+ const own1=()=>{const st=seat();return !!(st&&st.own)};
+ const doSearch=()=>{try{ask('พิมพ์ชื่อเพลง',q=>{try{const s=nq(q);if(!s){tell('ยกเลิก',1);return}if(!own1())return;tell('กำลังค้น',1);const id=++SR.seq;
+    find(s).then(o=>{try{if(id!==SR.seq)return;if(!o||!o.items||!o.items.length){tell((o&&o.msg)||'ไม่พบเพลง',1);return}if(!playing()||!own1())return;resM('ผลค้น '+cut(clean(s),32),o.items)}catch(e){bad('แสดงผลค้น',e)}})}catch(e){bad('ค้นหาเพลง',e)}},{ok:'ค้นหา'})}catch(e){bad('ช่องค้นหาเพลง',e)}};
+ const doHits=()=>{try{if(!own1())return;tell('กำลังโหลด',1);const id=++SR.seq;hits().then(o=>{try{if(id!==SR.seq)return;if(!o||!o.items||!o.items.length){tell((o&&o.msg)||'ไม่พบเพลง',1);return}if(!playing()||!own1())return;resM('เพลงฮิตตอนนี้',o.items)}catch(e){bad('แสดงเพลงฮิต',e)}})}catch(e){bad('เพลงฮิตตอนนี้',e)}};
+ const doLink=()=>{try{ask('วางลิงก์ YouTube',x=>{try{const v=vidOf(x);if(!v){tell(String(x||'').trim()?'ลิงก์ไม่ถูก ใช้ลิงก์วิดีโอของ YouTube':'ยกเลิก',1);return}if(!own1())return;tell('กำลังเปิดเพลง',1);const id=++SR.seq;
+    info1(v).then(o=>{try{if(id!==SR.seq)return;if(o.st==='noembed'){tell(ERRT[101],1);return}if(o.st==='gone'){tell(ERRT[100],1);return}if(ownStart(v,o.tt)&&o.tt)tell('เพลง '+cut(o.tt,54))}catch(e){bad('เปิดเพลงจากลิงก์',e)}})}catch(e){bad('วางลิงก์',e)}},{ok:'เปิดเพลง'})}catch(e){bad('ช่องวางลิงก์',e)}};
+ const volStep=d=>{const v=CFG.v+d*VSTEP;if(v<VMIN){tell('เบาสุดแล้ว',1);return}if(v>VMAX){tell('ดังสุดแล้ว',1);return}CFG.v=v;cfgSave();volSet();tell('เสียงเพลง '+v,1)};
+ const lpTxt=()=>CFG.lp?'เล่นวน เปิดอยู่':'เล่นวน ปิดอยู่';
+ const lpTog=x=>{CFG.lp=CFG.lp?0:1;cfgSave();const o=OW.on;if(o){if(!CFG.lp&&o.d>0){const now=sNow(),p=(((now-o.t0)%o.d)+o.d)%o.d;o.t0=Math.round(now-p)}o.lp=CFG.lp}if(x)x.t=lpTxt();tell(lpTxt(),1)};
+ const offTog=()=>{CFG.off=CFG.off?0:1;cfgSave();RX.errK='';RX.offSaid=1;tell(CFG.off?'ปิดเพลงเครื่องนี้แล้ว':'เปิดเพลงเครื่องนี้แล้ว',1)};
+ const nowTxt=tt=>'กำลังเล่น'+(tt?' '+cut(tt,68):'เพลง');
+ const stRow=st=>{if(st.own){if(OW.pend)return 'กำลังเปิด '+cut(OW.pend.tt||'เพลง',68);const o=OW.on;return o&&o.e===st.e&&live(o,1)?nowTxt(o.tt):''}
+   const r=RIDE.rec;if(!r||RIDE.u!==st.u||r.e!==st.e||sNow()-r.t>STALE||!live(r,0))return 'คนขับยังไม่ได้เปิดเพลง';if(CFG.off)return 'ปิดเพลงเครื่องนี้อยู่';if(RX.errK===kOf(r))return 'เพลงนี้เล่นในเครื่องนี้ไม่ได้';return nowTxt(r.tt)};
+ const mEnt=x=>{try{if(!x)return;const st=seat();if(!st){shut();return}const a=x.a;
+   if(a==='st')tell(x.t,1);else if(a==='v-')volStep(-1);else if(a==='v+')volStep(1);else if(a==='off'){shut();offTog()}
+   else if(!st.own){shut();tell('คนขับเป็นคนเลือกเพลง',1)}
+   else if(a==='s'){shut();doSearch()}else if(a==='hit'){shut();doHits()}else if(a==='l'){shut();doLink()}else if(a==='h')histM();else if(a==='x'){shut();ownStop()}else if(a==='lp')lpTog(x)}catch(e){bad('เลือกในเมนูเพลงในรถ',e)}};
+ const openM=()=>{try{const st=seat();if(!st)return false;R.openN++;const it=[],s=stRow(st);if(s)it.push({t:s,a:'st'});
+   if(st.own){capProbe();if(keyOk()){it.push({t:'ค้นหาเพลง',a:'s'});it.push({t:'เพลงฮิตตอนนี้',a:'hit'})}it.push({t:'วางลิงก์ YouTube',a:'l'});if(CFG.h.length)it.push({t:'เพลงที่เคยเปิด',a:'h'});if(OW.on||OW.pend)it.push({t:'หยุดเพลง',a:'x'});it.push({t:lpTxt(),a:'lp'})}
+   else it.push({t:CFG.off?'เปิดเพลงเครื่องนี้':'ปิดเพลงเครื่องนี้',a:'off'});
+   if(DEV.ios)it.push({t:MIOS,a:'st'});else{it.push({t:'เบาลง',a:'v-'});it.push({t:'ดังขึ้น',a:'v+'})}menu('เพลงในรถ',it,{mw:'rdsong',ent:mEnt});return true}catch(e){bad('เมนูเพลงในรถ',e);return false}};
+ /* ---------- ปุ่ม (คัดลอกแบบ kd padClk padOn ของ carSystem.js): ปุ่ม 9 ตอนนั่งในรถ ทั้งคนขับและผู้โดยสาร ---------- */
+ const gestOn=e=>{try{if(e&&e.isTrusted===false)return;RX.gest=1;if(RX.kick&&RX.cur&&RX.p&&RX.rdy){const s=pst();if(s===-1||s===5){RX.kick=0;R.kickN++;RX.cur=null}else RX.kick=0}}catch(x){}};
+ const kd=e=>{try{gestOn(e);if(e.code!=='Digit9'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(!playing())return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(halted()||!seat())return;
+   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;R.keyN++;openM()}catch(x){bad('ปุ่มเพลงในรถ',x)}};
+ const padClk=e=>{try{if(!playing())return;const b=e&&e.target&&e.target.closest?e.target.closest('button[data-code]'):null;if(!b||!b.dataset||b.dataset.code!=='Digit9'||halted()||!seat())return;
+   e.preventDefault();e.stopImmediatePropagation();R.padN++;openM();try{if(typeof render==='function')render()}catch(x){}}catch(x){bad('แผงปุ่มสัมผัสของเพลงในรถ',x)}};
+ const bind=()=>{let f=0;try{if(!R.kdk){window.addEventListener('keydown',kd,true);window.addEventListener('pointerdown',gestOn,true);window.addEventListener('click',gestOn,true)/* ตัวอ่านหน้าจอบนโทรศัพท์สั่งกดปุ่มเป็น click ไม่มี pointerdown */;R.kdk=1;f++}const pd=document.getElementById('pad');if(pd&&!R.pdk){pd.addEventListener('click',padClk,true);R.pdk=1;f++}}catch(e){bad('ผูกปุ่มเพลงในรถ',e)}return f};
+ const ctx=add=>{try{if(!seat()||halted())return;add('เพลงในรถ (ปุ่ม 9)',()=>openM(),'mwcarsong',0)}catch(e){bad('ปุ่มตามสถานการณ์ของเพลงในรถ',e)}};
+ /* ---------- ข่าวและคู่มือ (คัดลอกแบบรอบ 262 ของ lifeSystem.js) ---------- */
+ const H268='รอบ 268: เปิดเพลงในรถจาก YouTube คนในรถคันเดียวกันได้ยินเพลงเดียวกัน',TT268='เพลงในรถ รอบ 268';
+ const NB268=['นั่งในรถ กด 9 เปิดเมนูเพลงในรถ บนโทรศัพท์แตะปุ่ม เพลงในรถ',
+  'คนขับเลือกเพลงได้ 4 ทาง ค้นหาเพลง เพลงฮิตตอนนี้ วางลิงก์ YouTube เพลงที่เคยเปิด',
+  'คนในรถคันเดียวกันได้ยินเพลงเดียวกัน ขึ้นรถทีหลังได้ยินต่อจากท่อนที่เล่นอยู่',
+  'เบาลง ดังขึ้น อยู่ในเมนูเดียวกัน ปรับเฉพาะเครื่องตัวเอง เกมจำระดับไว้',
+  'ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว คนนอกรถไม่ได้ยินเพลงในรถ',
+  'เพลงเล่นผ่านเครื่องเล่นของ YouTube ที่แถบบนสุดของหน้าเกม บางเพลงมีโฆษณา'];
+ const GD268=['ค้นหาเพลง: พิมพ์ชื่อเพลงหรือชื่อนักร้อง แล้วเลือกจากรายการ',
+  'เพลงฮิตตอนนี้: เพลงฮิตในไทย 30 เพลง เปลี่ยนตามความนิยม',
+  'วางลิงก์: ในแอป YouTube กดแชร์ เลือกคัดลอกลิงก์ แล้ววางในช่องของเกม',
+  'เพลงที่เคยเปิด: เครื่องนี้จำ 20 เพลงล่าสุด',
+  'ความดัง: เลือก เบาลง หรือ ดังขึ้น ระดับ 10 ถึง 100 ส่วน iPhone ใช้ปุ่มข้างเครื่อง',
+  'ผู้โดยสาร: ปรับความดังเองได้ และปิดเพลงเฉพาะเครื่องตัวเองได้',
+  'เล่นวน: เปิดไว้ เพลงจบแล้วเริ่มใหม่ ปิดไว้ เพลงจบแล้วหยุด',
+  'ลงจากรถ เพลงในเครื่องหยุด กลับขึ้นรถได้ยินต่อจากท่อนที่เล่นอยู่',
+  'เพลงไม่ดัง: ตรวจอินเทอร์เน็ต หรือเลือกเพลงอื่น บางเพลงเจ้าของไม่ให้เปิดนอก YouTube',
+  'ค้นชื่อเพลงใหม่ได้จำนวนจำกัดต่อวันทั้งเกม ครบแล้วใช้เพลงฮิตตอนนี้หรือวางลิงก์'];
+ const GL268=NB268.concat(GD268);/* คู่มือ = ข่าว + รายละเอียด แบบเดียวกับรอบ 266 */
+ const oldR=(n,r)=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<r};
+ const nPut268=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV))return 0;const gd='r268',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,268)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-22',c:[C_SYS,C_MAP],gd,h:H268,b:NB268.slice()});return 1}catch(e){bad('ข่าวรอบ 268',e);return 0}};
+ const newsOk268=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r268');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,268)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
+ const gOpen268=()=>{try{menu('คู่มือ '+TT268,GL268.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'r268guide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 268',e)}};
+ const gPut268=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r268!==gOpen268){G0.r268=gOpen268;f++}}catch(e){}try{const GX=PV9.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT268);if(!e){GX.push([TT268,GL268.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GL268.length||e[1].some((t,i)=>t!==GL268[i])){e[1]=GL268.slice();f++}}}catch(e){}return f};
+ /* ---------- ตัวตรวจตอนเริ่ม ---------- */
+ const ALLT=()=>[H268,TT268,MQUOTA,MFAIL,MNET,MIOS,'เพลงในรถ','ค้นหาเพลง','เพลงฮิตตอนนี้','วางลิงก์ YouTube','เพลงที่เคยเปิด','หยุดเพลง','เล่นวน เปิดอยู่','เล่นวน ปิดอยู่','เปิดเพลงเครื่องนี้','ปิดเพลงเครื่องนี้','เบาลง','ดังขึ้น','เบาสุดแล้ว','ดังสุดแล้ว','หยุดเพลงแล้ว','ไม่มีเพลงเล่น','ปิดเพลงเครื่องนี้แล้ว','เปิดเพลงเครื่องนี้แล้ว','คนขับยังไม่ได้เปิดเพลง','ปิดเพลงเครื่องนี้อยู่','เพลงนี้เล่นในเครื่องนี้ไม่ได้','คนขับเป็นคนเลือกเพลง','ต้องนั่งที่คนขับในรถของคุณก่อน','พิมพ์ชื่อเพลง','กำลังค้น','กำลังโหลด','กำลังเปิดเพลง','ไม่พบเพลง','ยกเลิก','ลิงก์ไม่ถูก ใช้ลิงก์วิดีโอของ YouTube','เพลงยังไม่เริ่ม ถ้าไม่ได้ยินอะไร ให้เลือกเพลงใหม่','โหลดเครื่องเล่นเพลงไม่ได้ ตรวจอินเทอร์เน็ต','เพลงที่คนขับเปิด เล่นในเครื่องนี้ไม่ได้','เปิดเพลงไม่ได้ เลือกเพลงอื่น','เพลงในรถปิดอยู่ในเครื่องนี้','กด 9 เพื่อเปิด','แตะ เพลงในรถ เพื่อเปิด','โหลดเพลงฮิตไม่ได้ตอนนี้','โหลดเพลงฮิตไม่ได้ ตรวจอินเทอร์เน็ต','เพลงในรถ (ปุ่ม 9)','เพลงไม่มีชื่อ'].concat(NB268,GD268,Object.keys(ERRT).map(k=>ERRT[k]));
+ const selfT=()=>{const o=[],T=(c,w)=>{if(!c)o.push(w)};try{
+   const a={v:'M7lc1UVf-VE',t0:1797900000123,d:215000,lp:1,e:1797990000,pid:123456,tt:'ทดสอบ'},b=dec({m:enc(a),tt:'ทดสอบ',n:'ก',t:1797900001000});
+   T(!!b&&b.v===a.v&&b.t0===a.t0&&b.d===a.d&&b.lp===1&&b.e===a.e&&b.pid===a.pid&&b.tt==='ทดสอบ'&&onOk(Object.assign({},b)),'แถวข้อมูลเพลงเข้ารหัสแล้วถอดกลับไม่ตรง');
+   T(enc(a).length<=130&&MRE.test(enc(a)),'แถวข้อมูลเพลงยาวเกินกฎฐานข้อมูล');
+   T(dec({m:'y1|bad',t:1})===null&&dec({m:enc(a)})===null&&dec(null)===null&&dec({m:enc(Object.assign({},a,{d:DMAX+1})),t:1})===null,'แถวข้อมูลเพลงที่เสียไม่ถูกทิ้ง');
+   [['https://youtu.be/M7lc1UVf-VE?si=abc','M7lc1UVf-VE'],['https://www.youtube.com/watch?v=M7lc1UVf-VE&t=10s','M7lc1UVf-VE'],['ดูนี่ https://m.youtube.com/watch?v=M7lc1UVf-VE จ้า','M7lc1UVf-VE'],['music.youtube.com/watch?v=M7lc1UVf-VE&si=x','M7lc1UVf-VE'],['https://www.youtube.com/shorts/M7lc1UVf-VE','M7lc1UVf-VE'],['https://www.youtube.com/embed/M7lc1UVf-VE','M7lc1UVf-VE'],['https://www.youtube.com/live/M7lc1UVf-VE?feature=share','M7lc1UVf-VE'],
+    ['https://www.youtube.com/playlist?list=PL123',''],['https://example.com/watch?v=M7lc1UVf-VE',''],['https://youtube.com.evil.example/watch?v=M7lc1UVf-VE',''],['https://example.com/?u=youtube.com/watch?v=M7lc1UVf-VE',''],['(https://youtu.be/M7lc1UVf-VE).','M7lc1UVf-VE'],['https://notyoutube.com/watch?v=M7lc1UVf-VE',''],['M7lc1UVf-VE',''],['',''],['https://youtu.be/short','']].forEach(c=>T(vidOf(c[0])===c[1],'อ่านลิงก์ผิด '+c[0]));
+   T(!MW.txtBad('เพลง '+clean('a undefined NaN [object null b'))&&clean('  ก\n\tข  ')==='ก ข'&&clean('x'.repeat(200)).length===90,'ตัวทำความสะอาดชื่อเพลงปล่อยค่าเสียผ่าน');
+   T(unent('Tom &amp; Jerry &#39;x&#39; &quot;y&quot; &#x41;')==="Tom & Jerry 'x' \"y\" A",'ตัวถอดอักขระพิเศษของชื่อเพลงผิด');
+   T(nq('  รักเธอ   ที่สุด!! (Official MV) ')==='รักเธอ ที่สุด official mv'&&qKey('abc')===qKey('abc')&&qKey('abc')!==qKey('abd')&&/^[a-z0-9]{14}$/.test(qKey('ทดสอบ'))&&(SCH+qKey('x')).split('/')[1].length<=40,'ตัวทำคำค้นหรือแฮชของคำค้นผิด');
+   T(SRE.test('s1|M7lc1UVf-VE|jNQXAC9IVRw')&&!SRE.test('s1|bad')&&('s1|'+Array(10).fill('M7lc1UVf-VE').join('|')).length<=130,'แถวผลค้นร่วมผิดรูปหรือยาวเกิน');
+   ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||MW.txtBad(t))o.push('ข้อความเสีย '+String(t).slice(0,30))});
+   T(NB268.length===6&&GD268.length===10&&GL268.length===16&&GL268.every(t=>t.length<=90)&&H268.length<=70,'จำนวนหรือความยาวบรรทัดข่าวและคู่มือรอบ 268 ผิด');
+   T(cut('abc',5)==='abc'&&cut('x'.repeat(200),48).length===48&&cut('เพลงรัก ของเรา สองคน',16)==='เพลงรัก ของเรา'&&cut('กินข้าวกับน้ำพริก',4)==='กิน'&&cut(null,5)===''&&nm('1999')==='เพลง 1999'&&nm('17 นาที')==='17 นาที'&&nm('')===''&&cut('ab '+'c'.repeat(50),20).length===20,'ตัวตัดข้อความให้อยู่ในเพดานผิด');
+   T(isIos('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15','iPhone',5)&&isIos('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15','MacIntel',5)&&!isIos('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)','MacIntel',0)&&!isIos('Mozilla/5.0 (Linux; Android 13; Pixel 7) Chrome/120.0 Mobile','Linux armv81',5)&&!isIos('Mozilla/5.0 (Windows NT 10.0; Win64; x64)','Win32',0)&&(DEV.ios===0||DEV.ios===1),'ตัวดูว่าเป็น iPhone หรือ iPad ผิด');
+   T([MQUOTA,MFAIL,MNET,MIOS].concat(Object.keys(ERRT).map(k=>ERRT[k])).every(t=>t.length<=60),'ข้อความของเพลงในรถยาวเกิน 60 ตัวอักษร');
+   T(VMIN%VSTEP===0&&VMAX%VSTEP===0&&VMIN>0,'ช่วงความดังผิด')}catch(e){o.push('ตัวตรวจตอนเริ่มพัง '+e.message)}return o};
+ /* ---------- ลูป ---------- */
+ const tick=now=>{now=now||Date.now();R.tick++;R.tickT=now;
+   if(MW.started&&typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd===PREV)){if(!NEWS.some(n=>n&&n.gd==='r268'))nPut268();else if(R.tick%4===0&&!newsOk268())nPut268()}/* ข่าวรอบเก่าที่ลงช้าอาจได้เลขทับข่าวรอบนี้ตอนเริ่มเกม เลื่อนเลขของรอบนี้ตามทันที ไม่รอตัวซ่อม */
+   if(!R.pdk)bind();
+   try{tune(now)}catch(e){bad('ตัวคุมตัวเล่น',e)}
+   try{ownTick(now)}catch(e){bad('วิทยุของเจ้าของรถ',e)}
+   try{subTick()}catch(e){bad('ตัวฟังข้อมูลเพลง',e)}
+   pubTick(now);
+   const st=RX.seat;if(!st)RX.offSaid=0;else if(st.own){if(SR.cap===0)capProbe()}
+   else if(CFG.off&&!RX.offSaid){const r=RIDE.rec;if(r&&RIDE.u===st.u&&r.e===st.e&&sNow()-r.t<=STALE&&live(r,0)){RX.offSaid=1;tell('เพลงในรถปิดอยู่ในเครื่องนี้'+MW.hint('rdoff268','กด 9 เพื่อเปิด','แตะ เพลงในรถ เพื่อเปิด'))}}};
+ /* ตัวเฝ้าแยกจากลูปเกม: เกมหยุด (ถูกเตะ ออกจากระบบ) หรือลูปเกมค้าง เพลงต้องหยุด ไม่ค้างดังเป็นเพลงผี */
+ const guard=()=>{try{if((RX.cur||RX.vis)&&(halted()||Date.now()-R.tickT>6000))hardStop()}catch(e){}};
+ const carSong=()=>{try{return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3)&&Date.now()-R.tickT<3000)}catch(e){return false}};
+ MW.reg('radio',{R,CFG,RX,OW,OWNS,RIDE,PB,SR,QC,CH,SCH,seat,want,live,enc,dec,kOf,vidOf,clean,unent,nq,qKey,cfgOk,cfgFix,cfgLoad,cfgSave,histAdd,ownStart,ownStop,ownCommit,openM,find,hits,keyOf,keyOk,volStep,lpTog,offTog,plKill,hardStop,carSong,ctx,bind,cut,nm,DEV,isIos,padOk,padFix,selfT,ALLT,H268,NB268,TT268,GD268,GL268,nPut268,newsOk268,gOpen268,gPut268,
+  init:()=>{cfgLoad();qLoad();bind();gPut268();try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},
+  start:()=>{bind();gPut268();setTimeout(()=>{bind();gPut268()},4000)},
+  leave:()=>{},
+  tick,
+  dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน เพลงในรถ: '+w))}catch(e){is.push('โลกปัจจุบัน เพลงในรถ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
+ /* ---------- ตัวกัน (หนึ่งค่า หนึ่งกฎ หนึ่งตัวซ่อม) ข้อห้ามของแต่ละข้ออยู่ใน docs/rules/modern-world-add-r268.md ---------- */
+ const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'radio'},o||{}));
+ R9('rd_cfg','ค่าเพลงในรถของเครื่อง (ความดัง 10 ถึง 100 ปิดเพลงเครื่องนี้ เล่นวน เพลงที่เคยเปิด) ถูกรูป (รอบ 268)',cfgOk,()=>{cfgFix();cfgSave();volSet()});
+ R9('rd_bind','ปุ่ม 9 ของเพลงในรถผูกครบ คีย์บอร์ด และแผงปุ่มสัมผัส (รอบ 268)',()=>{try{return R.kdk===1&&(!document.getElementById('pad')||R.pdk===1)}catch(e){return false}},()=>{bind()},{g:5000});
+ R9('rd_one','ตัวเล่นเพลงในรถมีกรอบเดียว ตัวเล่นเดียว (ข้อกำหนดของ YouTube เล่นได้ทีละตัว) (รอบ 268)',()=>{try{return document.querySelectorAll('#carsong268').length<=1&&document.querySelectorAll('#carsong268 iframe').length<=1&&(!RX.box||RX.box.isConnected)}catch(e){return false}},()=>{plKill();try{document.querySelectorAll('#carsong268').forEach(b=>b.remove())}catch(e){}RX.box=null;RX.wrap=null;RX.capEl=null;RX.vis=0;padFix()},{g:2000});
+ R9('rd_ghost','ไม่ได้นั่งในรถที่เปิดเพลง ตัวเล่นต้องเงียบและกรอบต้องปิด ไม่มีเพลงผีตามคน (รอบ 268)',()=>{if(RX.w)return true;const s=pst();return s!==1&&s!==3&&!RX.vis},()=>{hardStop()},{g:3000});
+ R9('rd_src','เพลงที่ดังในเครื่องตรงกับเพลงของรถคันที่นั่ง ไม่ใช่เพลงของรถคันอื่น (รอบ 268)',()=>!RX.w||!RX.cur||pst()!==1||RX.cur.v===RX.w.v,()=>{RX.cur=null},{g:4000});
+ R9('rd_vol','ความดังของตัวเล่นเท่ากับระดับที่ตั้งไว้ ปรับแล้วมีผลทันทีทั้งขึ้นและลง (รอบ 268)',()=>{try{if(!RX.p||!RX.rdy||pst()!==1)return true;const v=+RX.p.getVolume();return !Number.isFinite(v)||Math.round(v)===CFG.v}catch(e){return true}},()=>{volSet()},{g:2500});
+ R9('rd_acc','กรอบตัวเล่นเพลงไม่อยู่ในลำดับปุ่ม Tab ของเกม มีชื่อให้ตัวอ่านหน้าจอ และไม่ถูกบัง (รอบ 268)',()=>{try{const f=RX.p&&RX.rdy&&typeof RX.p.getIframe==='function'?RX.p.getIframe():null;return !f||(f.getAttribute('tabindex')==='-1'&&!!f.getAttribute('title')&&!!RX.box&&!!RX.box.getAttribute('aria-label'))}catch(e){return true}},()=>{acc();try{if(RX.box)RX.box.setAttribute('aria-label',BOXLAB)}catch(e){}},{g:2000});
+ R9('rd_band','แถบตัวเล่นเพลงขึ้นเมื่อไร เนื้อหาของเกมต้องถูกดันลงพ้นแถบ แถบปิดแล้วต้องคืนที่เดิม ไม่มีปุ่มของเกมถูกทับค้าง (รอบ 268)',padOk,padFix,{g:1500});
+ R9('rd_sub','ผู้โดยสารฟังข้อมูลเพลงของเจ้าของรถคันที่นั่งเท่านั้น ไม่ได้นั่งรถคนอื่นไม่ฟังของใคร (รอบ 268)',()=>{const st=seat();if(st&&!st.own)return !net()||Date.now()<RIDE.off||RIDE.u===st.u;return !RIDE.un},()=>{RX.seat=seat();subTick()},{g:5000});
+ R9('rd_own','วิทยุของเจ้าของรถถูกรูป และดับเมื่อไม่มีรถ (รอบ 268)',()=>{const c=CARS(),C=c&&c.C;if(OW.on&&!onOk(OW.on))return false;if(OW.pend&&(!VRE.test(OW.pend.v)||typeof OW.pend.tt!=='string'))return false;return !(OW.boot&&(OW.on||OW.pend)&&C&&C.ld&&!C.has)},()=>{if(OW.on&&!onOk(OW.on))OW.on=null;if(OW.pend&&(!VRE.test(OW.pend.v)||typeof OW.pend.tt!=='string'))OW.pend=null;const c=CARS(),C=c&&c.C;if(C&&C.ld&&!C.has){OW.on=null;OW.pend=null}},{g:3000});
+ R9('rd_pub','แถวข้อมูลเพลงของเจ้าของรถในฐานข้อมูลตรงกับวิทยุของรถ (รอบ 268)',()=>{if(!OW.boot||!net()||!OWNS.un||!OWNS.first||Date.now()<PB.off)return true;const o=OW.on,want=o?enc(o):'',raw=OWNS.raw,have=raw&&typeof raw.m==='string'?raw.m:'';return want===have},()=>{if(PB.busy&&Date.now()-PB.busyT>15000)PB.busy=0},{g:30000});
+ R9('rd_halt','เกมหยุดหรือออกจากหน้าเกมแล้ว เพลงในรถต้องหยุด (รอบ 268)',()=>!halted()||(!RX.cur&&!RX.vis),()=>{hardStop()},{g:2000});
+ R9('rd_bgm','ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว ตัวบอกสถานะอยู่ครบ และตัวเฝ้าทำงาน (รอบ 268)',()=>{try{return HOOK.carSong===carSong&&!!R.giv}catch(e){return false}},()=>{try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},{g:2000});
+ R9('rd_news268','ข่าวรอบ 268 อยู่ใน F5 เหนือข่าวรอบก่อน และคู่มือของรหัส r268 อยู่ในคู่มือ U (รอบ 268)',()=>!MW.started||Date.now()-MW.started<15000||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd===PREV)||(newsOk268()&&!!PV9.__GOPEN&&PV9.__GOPEN.r268===gOpen268),()=>{nPut268();gPut268()},{g:2500});
+ R9('rd_self','ตัวเข้ารหัสแถวเพลง ตัวอ่านลิงก์ ตัวทำความสะอาดชื่อเพลง และข้อความของเพลงในรถถูกต้อง (รอบ 268)',()=>selfT().length===0,null,{s:1});
+})()}catch(e){console.error('R268 radio',e);try{bugLog('รอบ 268','ระบบเพลงในรถตั้งไม่สำเร็จ '+e)}catch(x){}}
 /* ===== รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บงการฟังแล้วเลือกเองทุกเสียงจากหน้าฟังเลือก
    ไฟล์ฝังในชุดเสียงหลัก (r_lnon_1 r_lnoff_1 r_lnsw_1 r_lnrw_1 r_lnsm_1 r_lnrm_1 r_lnsp_1 r_lnrp_1 r_lnst_1) ผูกหน้าที่ผ่านข้อมูล knb ของรายการ sfx189 (ตัวผูกเดิมของรอบ 189 อ่านเอง)
    หน้าที่ใหม่ chatt = ส่งข้อความติดต่อทีมงาน (เดิมใช้ chatp ร่วมกับส่งข้อความส่วนตัว) / plon ploff = ผู้เล่นคนอื่นเข้าและออกจากเกม (เดิมใช้ online ร่วมกับอินเทอร์เน็ตกลับมา และ logout ร่วมกับออกจากเกม F10 ของเราเอง)

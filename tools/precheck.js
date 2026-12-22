@@ -94,5 +94,14 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 // รอบ 266 (B266-10): ย่อข้อความแล้วคำขึ้นต้นที่ตารางเสียงประกอบและตัวจัดหมวดใช้ ต้องยังอยู่
 { const N = [['ui-manager.js', "' รายการ เรียงจากเก่าสุดถึงใหม่สุด'"], ['ui-manager.js', "menu('รายละเอียดอัพเดทที่ '"], ['world-system.js', "'ยันต์ทำงาน ย่นทางไป '"], ['world-system.js', "'สร้าง แก่นอสูรขั้นที่ '"], ['world-system.js', "'เจ้าพ่ายแพ้ให้ '"], ['audio-engine.js', "'ตวัดเบ็ดได้ปลา 1 ตัว '"], ['combat-system.js', "'ปราณฟื้นฟู ฟื้นเลือดต่อเนื่อง '"], ['item-economy-system.js', "รอดตาย เลือด '"]].filter(a => !rd('src/game/' + a[0]).includes(a[1]));
   ok('ข้อความที่ย่อแล้วยังขึ้นต้นด้วยคำที่ตารางเสียงประกอบและตัวจัดหมวดใช้ (B266-10)', N.length === 0, N.map(a => a.join(' ')).join(' / ')) }
+// รอบ 268 (B263-03 เกิดซ้ำเป็น B268-12): ชุดช่องส่วนตัวต้องกรองคำเตือนความเร็วเครื่องของอสูรเดินเตร่ทั้งในคอนโซล ตัวตรวจเบื้องหลัง และตัวตรวจตอนเริ่ม
+{ const P7 = rd('tools/tests-r209/r237/t_priv237.js');
+  ok('ชุดช่องส่วนตัวไม่ใช้คำเตือนเวลาคิดของอสูรเดินเตร่ตัดสินข้อ ง1 ง2 (B263-03 B268-12)', /chk0\.filter\(t => !ROAM237\.test/.test(P7) && /dg0\.filter\(t => !ROAM237\.test/.test(P7), '') }
+// รอบ 268 เพลงในรถ (docs/rules/modern-world-add-r268.md): ข้อบังคับของ YouTube และบทเรียน บ17 บ18 B268-02 B268-04 B268-05
+{ const RS = rd('src/modern/systems/radioSystem.js').replace(/\/\*[\s\S]*?\*\//g, ''), CR8 = rd('src/modern/systems/carSystem.js');
+  ok('เพลงในรถเล่นผ่านเครื่องเล่นของ YouTube เท่านั้น ไม่ดึง ไม่ส่งต่อ และไม่ดัดเสียงเอง (กฎรอบ 268 ข้อ 2.1 2.3)', /new window\.YT\.Player\(/.test(RS) && !/new Audio\(|AudioContext|decodeAudioData|captureStream|createMediaElementSource|createBiquadFilter|googlevideo|ytimg|youtube-dl|yt-dlp/.test(RS), '');
+  ok('เพลงในรถ: เครื่องเล่นเป็นแถบเต็มความกว้างที่ดันเนื้อหาเกมลง ไม่เป็นกรอบลอยทับปุ่ม (B268-02 B268-03)', /top:0;left:0;right:0;height:'\+BOXH/.test(RS) && /H\.style\.paddingTop=BOXH\+'px'/.test(RS) && /H\.style\.paddingBottom=BOXH\+'px'/.test(RS) && !/document\.body\.style/.test(RS) && /R9\('rd_band'/.test(RS), '');
+  ok('เพลงในรถ: ปุ่มตามสถานการณ์อยู่ท้ายปุ่มของรถทั้งคนขับและผู้โดยสาร ป้ายเป็นรูป (ปุ่ม 9) (B268-04 B268-05)', /add\('เพลงในรถ \(ปุ่ม 9\)'/.test(RS) && /'mwrc21',0\);RS268\(add\);return\}/.test(CR8) && /'mwrc17',0\);RS268\(add\)\}/.test(CR8) && (CR8.match(/RS268\(add\)/g) || []).length === 2, '');
+  ok('เพลงในรถ: ชื่อเพลงจากนอกเกมถูกตัดก่อนพูดและขึ้นเมนูทุกจุด (B268-06)', !/tell\('[^']*'\+\(?(x|o|OW\.pend)\.tt/.test(RS) && !/t:x\.t[+|,]/.test(RS), '') }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);

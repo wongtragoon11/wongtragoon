@@ -172,3 +172,6 @@ try{(()=>{
 
 // รอบ 266: ฝน ฟ้าร้อง พื้นเปียก ร่ม โหลดท้ายสุด (ใช้แผนที่ เสียง และยานพาหนะของระบบข้างบน)
 //#include [game 002746] src/modern/systems/weatherSystem.js
+
+// รอบ 268: เพลงในรถ ต้องโหลดหลังระบบรถ
+//#include [game 002747] src/modern/systems/radioSystem.js
