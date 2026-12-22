@@ -9,6 +9,7 @@
 const VIDS = {
   AAAAAAAAAAA: { d: 240, title: 'เพลงทดสอบหนึ่ง' }, BBBBBBBBBBB: { d: 200, title: 'เพลงทดสอบสอง' }, CCCCCCCCCCC: { d: 180, title: 'เพลงทดสอบสาม' }, DDDDDDDDDDD: { d: 300, title: 'เพลงของรถคันอื่น' },
   SHORTSHORT1: { d: 12, title: 'เพลงสั้น' }, LOOPLOOP111: { d: 8, title: 'เพลงวน' }, ERR150ERR15: { err: 150, title: 'เพลงที่ห้ามฝัง' }, HITHITHIT01: { d: 210, title: 'เพลงฮิตหนึ่ง' }, HITHITHIT02: { d: 190, title: 'เพลงฮิตสอง' },
+  PLAYLIST001: { d: 9, title: 'เพลงวนหนึ่ง' }, PLAYLIST002: { d: 10, title: 'เพลงวนสอง' }, PLAYLIST003: { d: 11, title: 'เพลงวนสาม' }, PLAYLIST004: { d: 9, title: 'เพลงวนสี่' },/* รอบ 270: เพลงสั้นของชุดเล่นวนทุกเพลง r270/t_loop270.js */
 };
 const STUB = `(function(){
  if(window.YT&&window.YT.__stub)return;

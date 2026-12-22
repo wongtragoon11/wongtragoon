@@ -174,7 +174,8 @@ const install = async P => {
   await playMode(A); y = await link(A, 'https://youtu.be/SHORTSHORT1'); const q1 = await until(A, playingV(A, 'SHORTSHORT1'), 5000), q2 = await until(B, playingV(B, 'SHORTSHORT1'), 8000); const sB = (await yt(B)).loads.slice(-1)[0];
   const e1 = await until(A, 'window.YTSTUB.info().s===0', 16000); const e2 = await until(A, `${RD}.OW.on===null&&${RD}.OW.pend===null`, 8000); await sleep(3200); const rE = rec(ua), e3 = await until(A, silent(A), 3000), e4 = await until(B, silent(B), 3000); m = await menu9(A); await playMode(A);
   T('จ11 เพลงจบ (ไม่เล่นวน) วิทยุดับเอง แถวข้อมูลถูกลบ ตัวเล่นเงียบและกรอบปิดทั้งสองเครื่อง เมนูไม่มีแถวกำลังเล่นค้าง B ได้ฟังจนจบเพลงของตัวเอง', q1 && q2 && e1 && e2 && !rE && e3 && e4 && !m.items.some(t => /^กำลังเล่น/.test(t)) && !m.items.includes('หยุดเพลง'), { q1, q2, e1, e2, rE, e3, e4, items: m.items, sB });
-  // เล่นวน
+  // เล่นวน (รอบ 270: มีหลายเพลงในรายการที่เคยเปิด เล่นวนจะเล่นทุกเพลง ซึ่งทดสอบในชุด r270/t_loop270.js ข้อนี้ทดสอบเครื่องที่เคยเปิดเพลงเดียว จึงล้างรายการก่อน)
+  await rd(A, '(R.CFG.h=[],R.cfgSave(),1)');
   y = await hr(A, async () => { await menu9(A); await pick(A, /^เล่นวน /); await sleep(200) }); st = await A.st(); await playMode(A);
   await link(A, 'https://youtu.be/LOOPLOOP111'); await until(A, playingV(A, 'LOOPLOOP111'), 5000); await until(B, playingV(B, 'LOOPLOOP111'), 8000); await sleep(13000); ia = await yt(A); ib = await yt(B); const mL = await mM();
   const la2 = ia.loads.filter(l => l[0] === 'LOOPLOOP111'), lb2 = ib.loads.filter(l => l[0] === 'LOOPLOOP111');
