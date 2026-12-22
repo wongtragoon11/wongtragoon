@@ -61,7 +61,7 @@ function arrTell(files) {
   return [...new Set(out)] }
 const key = x => x.f + '|' + x.k + '|' + x.t.replace(/[0-9]+/g, '#').slice(0, 90);
 const all = walk(MOD).flatMap(scan).filter(x => /[ก-๙]/.test(x.t)).sort((a, b) => b.len - a.len), arr = arrTell(walk(MOD));
-module.exports = { all, key, arr, arrTell };
+module.exports = { all, key, arr, arrTell, scan };
 if (require.main === module) {
   const AF = path.join(__dirname, 'msglen-allow.json'), allow = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, 'utf8')) : { items: {} };
   if (process.argv.includes('--check')) { if (arr.length) { console.log('ไม่ผ่าน อ่านรายการเป็นข้อความเดียว ' + arr.length + ' จุด'); arr.forEach(x => console.log('  ' + x)); process.exit(1) } const bad = all.filter(x => !(key(x) in allow.items)); if (bad.length) { console.log('ไม่ผ่าน ข้อความยาวเกินเพดาน ' + bad.length + ' จุด'); bad.slice(0, 40).forEach(x => console.log('  ' + x.len + ' ' + x.k + ' ' + x.f + ':' + x.l + ' ' + x.t.slice(0, 160))); process.exit(1) } console.log('ผ่าน ข้อความยาวเกินเพดานมีเฉพาะที่ยกเว้นไว้ ' + all.length + ' จุด'); process.exit(0) }

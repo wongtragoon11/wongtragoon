@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1797928950838">
+<meta name="ipo-build" content="1797929526566">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -19297,14 +19297,14 @@ try{(()=>{
    const c=onl()?ONLc():null,nm=c?nearMap():{},L=LST().slice(),onF=e=>!!(c&&c[e.u])&&!banned(e.u);
    L.sort((a,b)=>{const x=onF(a),y=onF(b);if(x!==y)return x?-1:1;if(!x&&(b.s||0)!==(a.s||0))return (b.s||0)-(a.s||0);return String(a.n).localeCompare(String(b.n),'th')});
    const it=L.map(e=>({t:line(e,c,nm),fu:e.u}));
-   if(!it.length)it.push({t:'ยังไม่มีสหาย เลื่อนลงแล้วเลือก เพิ่มสหายจากผู้เล่นรอบตัว หรือ เพิ่มสหายจากรายชื่อผู้เล่นที่ออนไลน์อยู่',a:'none'});
+   if(!it.length)it.push({t:'ยังไม่มีสหาย',a:'none'});
    it.push({t:'เพิ่มสหายจากผู้เล่นรอบตัว ในระยะ 39 ก้าว',a:'addN'},{t:'เพิ่มสหายจากรายชื่อผู้เล่นที่ออนไลน์อยู่',a:'addO'},{t:noteTxt(),a:'note'},{t:'วิธีใช้สหายร่วมมรรคา',a:'help'});
    const ttl=TITLE+' '+L.length+' คน'+(c?' ออนไลน์อยู่ '+L.filter(onF).length+' คน':onl()?' กำลังโหลดว่าใครออนไลน์':' ตอนนี้เจ้าเล่นแบบออฟไลน์ ไม่รู้ว่าใครออนไลน์');
    menu(ttl,it,{ent:x=>{try{
      if(x.fu)return openFriend(x.fu);
      if(x.a==='addN')return openAddN();
      if(x.a==='addO')return openAddO();
-     if(x.a==='note'){S.fr196.n=noteOn()?0:1;x.t=noteTxt();try{sfx('toggle')}catch(e){}try{save()}catch(e){}return say(noteOn()?'เปิดแจ้งเตือนแล้ว สหายเข้าหรือออกเกมเมื่อไร เกมบอกทันที แม้ปิดแจ้งคนเข้าออกด้วย Shift F2 ไว้':'ปิดแจ้งเตือนสหายเข้าออกเกมแล้ว ยังดูว่าใครออนไลน์ได้ที่รายชื่อสหาย',1)}
+     if(x.a==='note'){S.fr196.n=noteOn()?0:1;x.t=noteTxt();try{sfx('toggle')}catch(e){}try{save()}catch(e){}return say(noteOn()?'เปิดแจ้งเตือนสหายเข้าออกเกมแล้ว':'ปิดแจ้งเตือนสหายเข้าออกเกมแล้ว',1)}
      if(x.a==='help')return openHelp();
      say(x.t,1)}catch(e){er('เมนูสหาย',e);try{mode='play';mn=null}catch(x9){}say('ทำรายการไม่สำเร็จ ลองใหม่อีกครั้ง',1)}}})
   }catch(e){er('เปิดรายชื่อสหาย',e);try{mode='play';mn=null}catch(x){}say('เปิดรายชื่อสหายไม่สำเร็จ ลองใหม่อีกครั้ง',1)}};
