@@ -4,7 +4,7 @@
    ใช้: node tools/msglen.js            แสดงข้อความที่ยาวเกินเพดาน เรียงจากยาวไปสั้น
         node tools/msglen.js --check    ไม่ผ่านถ้ามีข้อความยาวเกินเพดานที่ไม่ได้อยู่ในรายการยกเว้น tools/msglen-allow.json (precheck.js เรียกแบบนี้)
    ชนิด: say พูด / menu หัวเมนู / item รายการเมนู / str ข้อความที่เก็บหรือคืนค่าไว้ให้จุดอื่นพูด (ไม่นับข่าว คู่มือ คำอธิบายกฎ และข้อความในบันทึกข้อผิดพลาด)
-   เพดาน: พูด 60 หัวเมนู 40 รายการเมนู 80 ตัวอักษร (ที่มา docs/reports/message-style-r266.md) */
+   เพดาน: โลกปัจจุบัน พูด 60 หัวเมนู 40 รายการเมนู 80 ตัวอักษร (ที่มา docs/reports/message-style-r266.md) / โลกผู้ฝึกตนและส่วนกลาง (รอบ 267) พูด 120 หัวเมนู 80 รายการเมนู 120 */
 'use strict';
 const fs = require('fs'), path = require('path');
 const REPO = path.join(__dirname, '..'), MOD = path.join(REPO, 'src/modern');
@@ -60,7 +60,10 @@ function arrTell(files) {
     each(o.ast, n => { let b = ''; if (n.type === 'CallExpression') { const c = n.callee, nm = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : ''; if (nm === 'tell' || nm === 'say') b = bad(n.arguments[0]) } else if (n.type === 'Property' && !n.computed && n.key.name === 't') b = bad(n.value); if (b) out.push(path.basename(o.f) + ':' + n.loc.start.line + ' อ่านรายการ ' + b + ' เป็นข้อความเดียว') }) });
   return [...new Set(out)] }
 const key = x => x.f + '|' + x.k + '|' + x.t.replace(/[0-9]+/g, '#').slice(0, 90);
-const all = walk(MOD).flatMap(scan).filter(x => /[ก-๙]/.test(x.t)).sort((a, b) => b.len - a.len), arr = arrTell(walk(MOD));
+// รอบ 267: โลกผู้ฝึกตนและส่วนกลาง (src/game) ตรวจเฉพาะที่พูด หัวเมนู และรายการเมนู เพดานกว้างกว่า เพราะชื่อขั้น ชื่อวิชา และค่าพลังยาวกว่าโลกปัจจุบัน ไม่นับชื่อคู่มือ
+const OLDF = ['ui-manager', 'game-core', 'combat-system', 'item-economy-system', 'sect-npc-system', 'world-system', 'audio-engine', 'topup-system', 'game-data'].map(f => path.join(REPO, 'src/game', f + '.js')), LIMO = { say: 120, menu: 80, item: 120 };
+const old = OLDF.flatMap(scan).filter(x => /[ก-๙]/.test(x.t) && LIMO[x.k] && x.len > LIMO[x.k] && !/^คู่มือ/.test(x.t));
+const all = walk(MOD).flatMap(scan).filter(x => /[ก-๙]/.test(x.t)).concat(old).sort((a, b) => b.len - a.len), arr = arrTell(walk(MOD));
 module.exports = { all, key, arr, arrTell, scan };
 if (require.main === module) {
   const AF = path.join(__dirname, 'msglen-allow.json'), allow = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, 'utf8')) : { items: {} };

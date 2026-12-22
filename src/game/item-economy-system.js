@@ -889,7 +889,7 @@ try{(()=>{
   if(!z)return '';const zt='เขต '+z.n+' (เข้าได้ตั้งแต่'+realmName(z.min||0)+')';
   if(q.ty==='go'){if(inZ){if(setG){goal={x:q.x,y:q.y,n:'จุดสำรวจภารกิจ '+q.k,z:z.id};GQ[q.id]=dayKey()}return 'จุดสำรวจ '+q.k+' '+rel(q.x-S.x,q.y-S.y)+(setG?hintS('bqgo','กด Shift N เดินไป',''):'')}
    return 'จุดสำรวจ '+q.k+' อยู่ใน'+zt+' ไปที่เขตนั้นก่อน'}
-  const mk=q.ty==='give'?'อสูรในเขตนั้น':MD[q.k]?MD[q.k].n:'อสูร';return (q.ty==='give'?'เก็บ'+shortN(q.k)+'จาก'+mk:(q.ty==='boss'?'ปราบ':'ล่า')+mk)+' ที่'+zt+(inZ?' เจ้าอยู่ในเขตนี้แล้ว กด A ดูเรดาร์อสูร':'')+(q.ty==='give'?' แล้วนำมาส่งที่กระดานภารกิจค่าหัว':'')}
+  const mk=q.ty==='give'?'อสูรในเขตนั้น':MD[q.k]?MD[q.k].n:'อสูร';return (q.ty==='give'?'เก็บ'+shortN(q.k)+'จาก'+mk:(q.ty==='boss'?'ปราบ':'ล่า')+mk)+' ที่'+(inZ?'เขตนี้':zt)+(q.ty==='give'?' แล้วนำมาส่งที่กระดาน':'')}
  const GQ={};let lastZ='';
  setInterval(()=>{try{if(mode!=='play'||!S.bq||!Array.isArray(S.bq.L))return;const z=zoneAt(S.x,S.y);if(!z){lastZ='';return}if(z.id===lastZ)return;lastZ=z.id;
   const L=S.bq.L.filter(q=>q.acc&&!q.got&&q.p<q.n&&q.z===z.id);if(!L.length)return;const g=L.find(q=>q.ty==='go');
