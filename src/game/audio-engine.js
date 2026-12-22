@@ -328,7 +328,7 @@ setTimeout(()=>{sndCheck()},9000);
   const sfxLvOk=()=>Number.isInteger(S.sfxLv)&&S.sfxLv>=0&&S.sfxLv<=10;
   const sfxApply=()=>{const f=(sfxLvOk()?S.sfxLv:5)/5;SFXK.forEach(k=>{BUSG[k]=Math.round(BUSB[k]*f*1000)/1000});
    try{const c=AC;if(c&&MIX.c===c&&MIX.bus)SFXK.forEach(k=>{const b=MIX.bus[k];if(b&&b.g){try{b.g.gain.cancelScheduledValues(c.currentTime)}catch(e){}b.g.gain.value=BUSG[k]}})}catch(e){}};
-  const sfxSay=()=>{const v=sfxLvOk()?S.sfxLv:5;say('เสียงรอบข้าง คือ บรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ และของใช้ '+v+' จาก 10'+(v===0?' ปิดเสียงรอบข้างทั้งหมด ยกเว้นเสียงเท้าและดนตรี กด Shift Home เพื่อเปิดคืน':v===5?' ระดับมาตรฐาน':''),1);try{if(v>0)sfx('pickq')}catch(e){}};
+  const sfxSay=()=>{const v=sfxLvOk()?S.sfxLv:5;say('เสียงรอบข้าง '+v+' จาก 10'+(v===0?' ปิดเสียงรอบข้าง กด Shift Home เปิดคืน':v===5?' ระดับมาตรฐาน':''),1);try{if(v>0)sfx('pickq')}catch(e){}};
   A.sfxUp=function(){S.sfxLv=Math.min(10,(sfxLvOk()?S.sfxLv:5)+1);sfxApply();sfxSay();save()};
   A.sfxDn=function(){S.sfxLv=Math.max(0,(sfxLvOk()?S.sfxLv:5)-1);sfxApply();sfxSay();save()};
   Object.assign(KEYS,{'S+Home':'sfxUp','S+End':'sfxDn'});
@@ -843,7 +843,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const INSBIND=[/* รอบ 222: เลื่อนขั้นเลิกผูกทำนองเครื่องดนตรีจีน ผู้บงการเลือกเสียงบันทึกจริงแทน (ทำนองยังอยู่ในเมนูดนตรีโบราณ และชุดเสียงอื่นที่ใช้ชุด levelup ยังเหมือนเดิม) *//* รอบ 222 ส่วนที่ 8: เรียนวิชาสำเร็จ เข้าเขตสำนัก ปีนถึงยอดเขา ได้ของหายาก เลิกผูกทำนองเช่นกัน ผู้บงการเลือกเสียงบันทึกจริงแทน (ทำนองยังฟังได้ในเมนูดนตรีของผู้พัฒนา) */['bossSpawn','bossSpawn'],['arena','gong'],['gong','gong'],['horn','gong'],['fly','fly'],['medstart','medstart'],['bossnear','bossnear'],['heartbeat','heartbeat']];/* รอบ 222 ส่วนที่ 8: ฟื้นที่ลานเกิดเลิกผูกทำนองด้วย ใช้เสียงหายใจเฮือกตามเพศตัวละคร */
  INSBIND.forEach(([r,n])=>{if(ROLE[r])ROLE[r].ins=n});
  /* ปรับเสียงดนตรี: Shift+Page Up ดังขึ้น Shift+Page Down เบาลง (ทำงานได้แม้เปิดเมนูอยู่ และไม่หยุดการเดินอัตโนมัติ) */
- const musSay=()=>{const v=S.bgmLv|0;say('เสียงดนตรี '+v+' จาก 10'+(v===0?' ปิดดนตรี':'')+(!ambOn?' ตอนนี้ดนตรีและเสียงบรรยากาศปิดอยู่ กด F3 เพื่อเปิด':''),1);
+ const musSay=()=>{const v=S.bgmLv|0;say('เสียงดนตรี '+v+' จาก 10'+(v===0?' ปิดดนตรี':'')+(!ambOn?' ปิดอยู่ กด F3 เปิด':''),1);
   const c=waCtx();if(c&&MUS.ready&&v>0&&ambOn){musGraph(c);vox('zheng',deg(10),c.currentTime+.02,.35*v/5,0,1)}};
  A.musUp=function(){S.bgmLv=Math.min(10,(Number.isInteger(S.bgmLv)?S.bgmLv:5)+1);musSay();save()};
  A.musDn=function(){S.bgmLv=Math.max(0,(Number.isInteger(S.bgmLv)?S.bgmLv:5)-1);musSay();save()};
@@ -1427,7 +1427,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    if(x.r5==='gust'||x.r5==='storm'){knWant(['r_lp_windopen_1','r_lp_windhigh_1','r_leaves_1','r_leaves_2']);if(!gust(x.r5==='storm'?AMBP.w:AMBP.re))say('กำลังเตรียมเสียง กด Enter อีกครั้ง');return true}
    if(x.r5==='roar'){mvWant('king');knWant(rs('gong'));const m={k:'king',x:S.x+DX[(S.f+6)%8]*6,y:S.y+DY[(S.f+6)%8]*6,vt:0};HOOK.bossFx('roar',m);return true}return true}
   if(x.sq){if(!seqPlay(x.sq,1))say('กำลังเตรียมเสียง กด Enter อีกครั้ง');return true}
-  if(x.sc){if(!scnPlay(x.sc,(zoneAt(S.x,S.y)||{}).id)){knWant(rs(({smith:'anvil',bird:'bird_day',creak:'creaktree',wings:'wingbeat',practice:'sw_sword'})[x.sc]||x.sc),1);say('กำลังเตรียมเสียง กด Enter อีกครั้ง'+(/^(anvil|bellows|grind|smith|frog)$/.test(x.sc)?' (เสียงนี้ดังจากจุดจริงในเขตของมันเท่านั้น)':''))}return true}
+  if(x.sc){if(!scnPlay(x.sc,(zoneAt(S.x,S.y)||{}).id)){knWant(rs(({smith:'anvil',bird:'bird_day',creak:'creaktree',wings:'wingbeat',practice:'sw_sword'})[x.sc]||x.sc),1);say('กำลังเตรียมเสียง กด Enter อีกครั้ง')}return true}
   if(x.el){const id=({fire:'firestorm',earth:'rockfall',air:'thunderfall',water:'mist',heal:'heal1'})[x.el],k=SK[id]||{rng:5,m:1.5,heal:x.el==='heal'?.3:0};skWant(id,k);if(!skPlay3(id,k,{pan:.6},false))say('กำลังเตรียมเสียง กด Enter อีกครั้ง');else if(!k.heal)setTimeout(()=>{try{posCue('cast',S.x+3,S.y,{id,m:1.5})}catch(e){}},0);return true}
   const v=MVOX[x.mv];mvWant(x.mv);const fake={k:x.mv,x:S.x+4,y:S.y,vt:0};let i=0;const p={g:1,pan:.7,lp:0};
   MVT.forEach((t,j)=>setTimeout(()=>{try{fake.vt=0;if(mvPlay(fake,t,p,0))i++}catch(e){}},j*1600));return true};
@@ -1903,7 +1903,7 @@ try{
  const gathered=pc=>new Promise(res=>{if(pc.iceGatheringState==='complete')return res();const f=()=>{if(pc.iceGatheringState==='complete'){try{pc.removeEventListener('icegatheringstatechange',f)}catch(e){}res()}};try{pc.addEventListener('icegatheringstatechange',f)}catch(e){}setTimeout(res,4000)});/* รอรวบรวมเส้นทางเชื่อมต่อครบ แล้วส่งทีเดียว ไม่ต้องส่งทีละเส้น */
  const sig=async(api,to,k,s)=>{if(VC.blk)return false;try{await api.rt.set(api.rt.ref(api.db,'voice/'+to+'/'+api.uid),{k,s:String(s).slice(0,7900),t:api.rt.serverTimestamp()});return true}catch(e){if(perm(e))block(e);return false}};
  const del=(api,from)=>{try{const r=api.rt.remove(api.rt.ref(api.db,'voice/'+api.uid+'/'+from));if(r&&r.catch)r.catch(()=>{})}catch(e){}};
- const block=e=>{if(VC.blk)return;VC.blk=Date.now();VC.bn=(VC.bn|0)+1;/* รอบที่ 68: ไม่เตือนบ่อย บอกผู้เล่นเฉพาะตอนเพิ่งกด ; (ภายใน 8 วินาที) และบอกครั้งเดียวต่อการกด ไม่พูดถึงผู้พัฒนาหรือกฎ ถ้าเคยต่อได้ในรอบนี้ถือว่าสะดุดชั่วคราว ลองใหม่เองเงียบๆ */const fresh=VC.askT&&Date.now()-VC.askT<8000;if(fresh&&!VC.saidBlk){VC.saidBlk=1;say(VC.okOnce?'เสียงคุยสะดุดชั่วคราว เกมกำลังเชื่อมต่อใหม่ให้เอง':'เสียงคุยยังเชื่อมต่อไม่ได้ตอนนี้ เกมจะลองเชื่อมต่อใหม่ให้เอง กด Shift ; อีกครั้งภายหลังได้')}if(VC.bn<=1)try{bugLog('รอบที่ 16','เสียงคุย: ฐานข้อมูลไม่อนุญาตช่อง voice (ดู window.__VOICE_RULES) '+e)}catch(x){}leave()};/* ถ้ายังไม่วางกฎ เงียบไว้ ไม่รบกวนผู้เล่นที่ไม่ได้กดพูด */
+ const block=e=>{if(VC.blk)return;VC.blk=Date.now();VC.bn=(VC.bn|0)+1;/* รอบที่ 68: ไม่เตือนบ่อย บอกผู้เล่นเฉพาะตอนเพิ่งกด ; (ภายใน 8 วินาที) และบอกครั้งเดียวต่อการกด ไม่พูดถึงผู้พัฒนาหรือกฎ ถ้าเคยต่อได้ในรอบนี้ถือว่าสะดุดชั่วคราว ลองใหม่เองเงียบๆ */const fresh=VC.askT&&Date.now()-VC.askT<8000;if(fresh&&!VC.saidBlk){VC.saidBlk=1;say(VC.okOnce?'เสียงคุยสะดุด กำลังเชื่อมต่อใหม่ให้เอง':'เสียงคุยเชื่อมต่อไม่ได้ กำลังลองใหม่ให้เอง')}if(VC.bn<=1)try{bugLog('รอบที่ 16','เสียงคุย: ฐานข้อมูลไม่อนุญาตช่อง voice (ดู window.__VOICE_RULES) '+e)}catch(x){}leave()};/* ถ้ายังไม่วางกฎ เงียบไว้ ไม่รบกวนผู้เล่นที่ไม่ได้กดพูด */
  const drop=id=>{const p=VC.peers[id];if(!p)return;delete VC.peers[id];try{p.pc.ontrack=null;p.pc.onconnectionstatechange=null;p.pc.close()}catch(e){}try{if(p.audio){p.audio.srcObject=null;if(p.audio.remove)p.audio.remove()}}catch(e){}};
  const leave=()=>{Object.keys(VC.peers).forEach(drop);if(VC.tm){clearInterval(VC.tm);VC.tm=null}if(VC.unsub){try{VC.unsub()}catch(e){}VC.unsub=null}
   try{if(VC.stream)VC.stream.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -1943,30 +1943,30 @@ try{
  const setTalk=on=>{VC.talk=!!on;if(VC.track)VC.track.enabled=!!on;VC.talkT=Date.now();try{beep(on?880:520,.08)}catch(e){}};
  const tick=()=>{const api=API();if(!api){if(VC.on)leave();return}
   const now=Date.now();VC.k++;
-  if(VC.talk&&now-VC.talkT>120000){setTalk(false);say('ปิดไมค์ให้อัตโนมัติ เพราะเปิดค้างเกิน 2 นาที กด Shift ; เพื่อพูดต่อ')}
+  if(VC.talk&&now-VC.talkT>120000){setTalk(false);say('ปิดไมค์ให้แล้ว เปิดค้างเกิน 2 นาที กด Shift ; พูดต่อ')}
   if(VC.k%4===0)manage(api).catch(()=>{})};
  const startListen=api=>{if(VC.on||VC.blk)return;VC.on=true;listen(api);VC.tm=setInterval(tick,250)};/* ฟังคนใกล้ตัวอัตโนมัติ ไม่ขอไมค์ ไม่ต้องกดอะไร */
  const getMic=async()=>{VC.joining=true;try{VC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});VC.track=VC.stream.getAudioTracks()[0]||null;if(!VC.track)throw new Error('no track');VC.track.enabled=false;
    Object.keys(VC.peers).forEach(id=>{const p=VC.peers[id];if(p.snd)p.snd.replaceTrack(VC.track).catch(()=>{})});VC.joining=false;return true}
-  catch(e){VC.joining=false;VC.stream=null;VC.track=null;say('เปิดไมโครโฟนไม่ได้ '+((e&&e.name==='NotAllowedError')?'เบราว์เซอร์ไม่อนุญาตให้ใช้ไมโครโฟน กดอนุญาตที่แถบที่อยู่เว็บ แล้วกด Shift ; ใหม่':'ไม่พบไมโครโฟน')+' ยังได้ยินคนอื่นอยู่');return false}};
+  catch(e){VC.joining=false;VC.stream=null;VC.track=null;say('เปิดไมโครโฟนไม่ได้ '+((e&&e.name==='NotAllowedError')?'กดอนุญาตที่แถบที่อยู่เว็บ แล้วกด Shift ; ใหม่':'ไม่พบไมโครโฟน'));return false}};
  A.voice=function(){
   const api=API();if(!api)return say('ต้องเข้าเกมแบบออนไลน์ก่อน จึงใช้เสียงคุยได้');
-  if(!sup())return say('เบราว์เซอร์นี้ไม่รองรับเสียงคุย ลองใช้ Chrome Edge Firefox หรือ Safari รุ่นใหม่');
+  if(!sup())return say('เบราว์เซอร์นี้ไม่รองรับเสียงคุย ลองใช้ Chrome Edge หรือ Safari');
   VC.asked=true;VC.askT=Date.now();VC.saidBlk=0;
   if(VC.blk){VC.blk=false;VC.bn=0}/* รอบที่ 61: กด ; ลองเชื่อมใหม่ทุกครั้ง ไม่ค้างสถานะใช้ไม่ได้ทั้งรอบที่เล่น (เดิมถ้าพลาดครั้งเดียว ต้องรีเฟรชหน้าเกมจึงจะลองใหม่) */
   if(VC.joining)return;VC.down=Date.now();
   if(VC.off){VC.off=false;say('เปิดเสียงคุยแล้ว')}
   startListen(api);
-  if(!VC.track){getMic().then(ok=>{if(!ok||!VC.on)return;VC.down=Date.now();setTalk(true);say('ไมค์เปิด พูดได้เลย คนในระยะ '+VC.R+' ก้าวได้ยิน กด Shift ; อีกครั้งเพื่อหยุดพูด');vcDiag()});return}
+  if(!VC.track){getMic().then(ok=>{if(!ok||!VC.on)return;VC.down=Date.now();setTalk(true);say('ไมค์เปิด คนในระยะ '+VC.R+' ก้าวได้ยิน กด Shift ; หยุดพูด');vcDiag()});return}
   if(VC.talk){setTalk(false);say('ปิดไมค์')}else{setTalk(true);say('ไมค์เปิด พูดได้เลย');vcDiag()}};
  /* รอบ 99: หลังเปิดไมค์ 7 วินาที บอกผู้พูดว่ามีใครได้ยินจริงไหม ถ้าไม่มีบอกสาเหตุ: ฐานข้อมูลยังไม่เปิดช่อง voice / ไม่มีใครในระยะ / มีคนในระยะแต่เชื่อมต่อตรงไม่ได้ (เครือข่ายกั้น) */
  let vcDT=0;const vcDiag=()=>{if(vcDT)clearTimeout(vcDT);vcDT=setTimeout(()=>{vcDT=0;try{if(!VC.talk)return;const api=API();VC.diagN=(VC.diagN|0)+1;
-   if(VC.blk){const gm=typeof isGM==='function'&&isGM();return say(gm?'เสียงคุย: ฐานข้อมูลปฏิเสธช่อง voice ไม่มีใครได้ยินเจ้า ต้องวางกฎ voice ใน Realtime Database ก่อน':'เสียงคุยยังใช้ไม่ได้ตอนนี้ เซิร์ฟเวอร์ยังไม่เปิดช่องเสียงคุย ยังไม่มีใครได้ยินเจ้า')}
+   if(VC.blk){const gm=typeof isGM==='function'&&isGM();return say(gm?'เสียงคุย: ฐานข้อมูลปฏิเสธช่อง voice ต้องวางกฎ voice ใน Realtime Database ก่อน':'เสียงคุยยังใช้ไม่ได้ ยังไม่มีใครได้ยินเจ้า')}
    if(!api)return say('หลุดจากระบบออนไลน์ ยังไม่มีใครได้ยินเจ้า');const n=near(api,VC.R).length,op=Object.keys(VC.peers).filter(k=>VC.peers[k].open).length;VC.diag={t:Date.now(),n,op};
-   if(!n)return say('ตอนนี้ไม่มีผู้เล่นอยู่ในระยะ '+VC.R+' ก้าว ยังไม่มีใครได้ยินเจ้า');
-   if(!op)return say('มีผู้เล่นในระยะ '+n+' คน แต่ยังเชื่อมเสียงไม่สำเร็จ เครือข่ายของเครื่องใดเครื่องหนึ่งอาจกั้นการเชื่อมต่อตรง เช่นเน็ตมือถือบางค่าย ลองใช้ไวไฟทั้งสองฝั่ง');
-   say('เชื่อมเสียงแล้ว '+op+' คน จาก '+n+' คนในระยะ คนเหล่านั้นได้ยินเจ้า')}catch(e){}},7000)};
- A.voiceOff=function(){VC.asked=true;if(VC.off&&!VC.on)return say('เสียงคุยปิดอยู่ กด Shift ; เพื่อเปิด');VC.off=true;leave();try{beep(300,.1)}catch(e){}say('ปิดเสียงคุยทั้งหมด ไมโครโฟนปิดสนิท และจะไม่ได้ยินเสียงใคร กด Shift ; เพื่อเปิดใหม่')};
+   if(!n)return say('ไม่มีใครในระยะ '+VC.R+' ก้าว');
+   if(!op)return say('มีคนในระยะ '+n+' คน แต่เชื่อมเสียงไม่สำเร็จ ลองใช้ไวไฟทั้งสองฝั่ง');
+   say('เชื่อมเสียงแล้ว '+op+' คน จาก '+n+' คนในระยะ')}catch(e){}},7000)};
+ A.voiceOff=function(){VC.asked=true;if(VC.off&&!VC.on)return say('เสียงคุยปิดอยู่ กด Shift ; เพื่อเปิด');VC.off=true;leave();try{beep(300,.1)}catch(e){}say('ปิดเสียงคุยและไมค์ทั้งหมดแล้ว กด Shift ; เปิดใหม่')};
  A.voiceIsOff=()=>!!VC.off;/* รอบ 176: เมนูข้อความเสียง (ปุ่ม ;) ใช้บอกสถานะเสียงคุยสด */
  setInterval(()=>{try{if(VC.blk&&!VC.on&&Date.now()-VC.blk>Math.min(300000,20000*(VC.bn|1)))VC.blk=false;if(!VC.on&&!VC.off&&!VC.blk&&!VC.joining&&sup()){const api=API();if(api)startListen(api)}}catch(e){}},2000);/* ออนไลน์เมื่อไร เริ่มฟังเมื่อนั้น (ยังไม่ขอไมค์จนกว่าจะกด ;) */
  document.addEventListener('keydown',e=>{try{if(e.code==='Semicolon'&&!e.repeat)VC.shDn=!!e.shiftKey}catch(x){}},true);
@@ -2259,24 +2259,24 @@ try{(()=>{const E2=HOOK.eng2,SH=window.__SHIP;if(!E2||!SH)throw new Error('ไ�
  window.__HELM198={HS,HLS,OW,G,RC,BKM,owRec,ownStatus,stOf,remCands,hlCells,inMine,gWhy,hlTick,owTick,ownHelm,gHelm,gPos,pexHl,pexEnsure};
  function turn(d){D.blk=0;const h=(hd()+(d<0?7:1))%8;setH(h);D.nsT=Date.now()+2500;say((d<0?'หันซ้าย':'หันขวา')+' หัวเรือชี้ไป'+DN[h],1)}
  D.gear=v=>{D.gl=v;say('ใส่'+GN[v]+(v<5?' เรือเร่งได้ไม่เกินเกียร์นี้':' เร่งได้เต็มที่'))};
- const HELP=' กดลูกศรขึ้นค้างไว้เพื่อเร่ง บนโทรศัพท์แตะลูกศรขึ้นครั้งเดียวเรือเร่งค้างให้ แตะลูกศรลงเพื่อเบรก ซ้ายขวาหันทิศ R ฟังตำแหน่งเรือ M ฟังสิ่งรอบเรือ T เลือกปลายทางให้เรือแล่นไปเอง Space เร่งเครื่องอยู่กับที่ เลข 1 ถึง 5 จำกัดเกียร์ เลข 6 เลือกสถานที่หรือผู้เล่นในแผนที่นี้ให้เรือแล่นไปหาเอง เลข 7 เช็คผู้เล่นนอกเรือ D ลุก';
+ const HELP='กดลูกศรขึ้นค้างเพื่อเร่ง บนโทรศัพท์แตะครั้งเดียวเร่งค้าง / ลูกศรลงเบรก ซ้ายขวาหันทิศ / T หรือเลข 6 เลือกปลายทาง เรือแล่นไปเอง / R ฟังตำแหน่งเรือ M ฟังสิ่งรอบเรือ / เลข 1 ถึง 5 จำกัดเกียร์ Space เร่งเครื่องอยู่กับที่ / เลข 7 เช็คผู้เล่นนอกเรือ / D ลุก';
  const stand=m=>{D.ap=null;if(D.mode==='rem'){D.hl=null;D.ack=0;D.bw=null;D.la=0;try{HOOK.vc().MP.lastW=0}catch(e){}if(m){try{snd18('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}}}D.rem=0;D.on=false;D.lat=0;D.v=0;D.keys={};D.acc=0;D.mode='';try{save()}catch(e){}if(m)say(m)};
  D.sitShip=()=>{if(!inOwn())return say('ต้องอยู่ในเรือของตัวเองที่จอดอยู่ จึงนั่งที่หางเสือได้');const id=S.shp.id;
   if(!(bfOf(id)>0))return say('ในแท่นค่ายกลไม่มีหินวิญญาณ เติมหินวิญญาณก่อน');const E=ENG(),st=!E.on;if(st){E.on=true;E.rev=Math.floor(Date.now()/1000);try{SN.ign()}catch(e){}try{mp18('shiprev')}catch(e){}}
   if(S.shp.h==null)S.shp.h=0;D.on=true;D.mode='ship';D.rem=0;D.ap=null;D.blk=0;D.v=0;D.acc=0;D.keys={};D.cg=0;D.mv=0;walk=false;
-  D.gl=5;say('นั่งลงที่หางเสือแล้ว'+(st?' สตาร์ทเครื่องให้แล้ว':'')+' หัวเรือชี้ไป'+DN[hd()]+HELP)};
- D.sit=on=>{if(D.rem&&D.mode==='ship'){if(on===false)return;if(!inOwn())return say(gDeck()?'แขกกำลังขับเรือของเจ้าอยู่ นั่งหางเสือเรือลำอื่นไม่ได้จนกว่าแขกจะลุกจากหางเสือ':'แขกกำลังขับเรือของเจ้าอยู่ ต้องเข้าไปในเรือก่อนจึงนั่งหางเสือขับเองแทนได้');D.rem=0;D.on=false;D.mode='';D.keys={};D.v=0;return D.sitShip()}/* รอบ 198: เจ้าของกด D ในเรือระหว่างแขกขับ = นั่งหางเสือขับเองแทนแขก */
+  D.gl=5;say('นั่งหางเสือแล้ว หัวเรือชี้ไป'+DN[hd()]+hintS('helm1','ลูกศรขึ้นเร่ง ลงเบรก ซ้ายขวาหันทิศ T เลือกปลายทาง D ลุก','ลูกศรขึ้นเร่งค้าง ลงเบรก ซ้ายขวาหันทิศ'))};
+ D.sit=on=>{if(D.rem&&D.mode==='ship'){if(on===false)return;if(!inOwn())return say(gDeck()?'แขกกำลังขับเรือของเจ้าอยู่ นั่งหางเสือไม่ได้':'แขกกำลังขับเรือของเจ้าอยู่ เข้าไปในเรือก่อนจึงขับแทนได้');D.rem=0;D.on=false;D.mode='';D.keys={};D.v=0;return D.sitShip()}/* รอบ 198: เจ้าของกด D ในเรือระหว่างแขกขับ = นั่งหางเสือขับเองแทนแขก */
   if(on==null)on=!D.on;if(!on)return stand('ลุกจากหางเสือ เรือหยุดนิ่ง กด D นั่งใหม่');
   if(inOwn())return D.sitShip();
-  if(gDeck()){const r=owRec(),st=r&&r.st,n0=HOOK.vc().srvNow();if(!r||n0-(+r.t||0)>45000)return say('ไม่ได้รับสัญญาณจากเครื่องของเจ้าของเรือ เจ้าของเรือต้องออนไลน์และเปิดเกมอยู่ เรือจึงแล่นได้ ลองใหม่อีกครั้ง');
-   if(!st)return say(r.gh?'เจ้าของเรือกำลังนั่งหางเสือเรือลำอื่นอยู่ ขับเรือลำนี้ไม่ได้ตอนนี้':'ยังไม่ได้รับข้อมูลหางเสือจากเครื่องของเจ้าของเรือ ถ้าเจ้าของเรือยังไม่ได้รีเฟรชเกม ขอให้รีเฟรชแล้วลองใหม่');
+  if(gDeck()){const r=owRec(),st=r&&r.st,n0=HOOK.vc().srvNow();if(!r||n0-(+r.t||0)>45000)return say('เจ้าของเรือต้องออนไลน์อยู่ เรือจึงแล่นได้ ลองใหม่');
+   if(!st)return say(r.gh?'เจ้าของเรือกำลังขับเรือลำอื่นอยู่':'ยังไม่ได้รับข้อมูลหางเสือจากเจ้าของเรือ ลองใหม่');
    {const why=gWhy(st);if(why){{const kc=why===RC[9]?9:why===RC[4]?4:why===RC[7]?7:0;if(kc)gKnock(kc)}return say(why)}}
    D.on=true;D.mode='rem';D.rh=st.h;D.gl=5;D.v=0;D.keys={};D.lat=0;D.pd=0;D.hl=null;D.hk='';D.ack=0;D.bw=null;D.la=0;D.gbl=0;D.gg=null;D.gz=r.sb?String(r.sb[3]||''):'';D.seat=(Date.now()%1e9)||1;D.sitT=Date.now();walk=false;try{snd18('rustle',.4)}catch(e){}try{mp18('up')}catch(e){}
-   return say('นั่งลงที่หางเสือเรือของเจ้าของแล้ว หัวเรือชี้ไป'+DN[hd()]+' รอเรือตอบรับสักครู่ กดลูกศรขึ้นค้างเพื่อเร่ง บนโทรศัพท์แตะลูกศรขึ้นครั้งเดียวเรือเร่งค้างให้ ลงเบรก ซ้ายขวาหันทิศ เลข 1 ถึง 5 จำกัดเกียร์ R ฟังตำแหน่งเรือ M ฟังสิ่งรอบเรือ D ลุก')}
-  return say('ต้องอยู่ในเรือของตัวเองก่อน วางเรือจากกระเป๋า เดินเข้าประตูเรือ แล้วกด D เพื่อนั่งที่หางเสือ')};
+   return say('นั่งหางเสือแล้ว หัวเรือชี้ไป'+DN[hd()]+' รอเรือตอบรับสักครู่'+hintS('helm1','ลูกศรขึ้นเร่ง ลงเบรก ซ้ายขวาหันทิศ D ลุก','ลูกศรขึ้นเร่งค้าง ลงเบรก ซ้ายขวาหันทิศ'))}
+  return say('ต้องอยู่ในเรือของตัวเองก่อน วางเรือจากกระเป๋าแล้วเดินเข้าประตูเรือ')};
  /* เซฟเก่าที่ยังบินแบบเหาะอยู่: จอดเรือลงที่พื้นให้เอง แล้วขับจากในเรือแทน (ไม่มีการเหาะอีกแล้ว) */
  setInterval(()=>{try{if(!(S.boat&&S.fl)||window.__SHTRV||(typeof BT18!=='undefined'&&BT18.on)||mode!=='play')return;const id=S.boat;S.boat=0;S.fl=false;D.on=false;let ok=false;try{ok=SH.land(id,1)}catch(e){}
-  say('เรือเหาะไม่บินขึ้นฟ้าแล้ว'+(S.shp?' จอดเรือลงที่พื้นให้แล้ว เดินเข้าประตูเรือ แล้วกด D นั่งที่หางเสือเพื่อขับ':' เก็บเรือเข้ากระเป๋าแล้ว วางเรือจากกระเป๋าแล้วเข้าไปขับในเรือ'));try{save()}catch(e){}}catch(e){}},1000);
+  say('เรือไม่บินขึ้นฟ้าแล้ว'+(S.shp?' จอดลงพื้นให้แล้ว ขับที่หางเสือในเรือ กด D':' เก็บเข้ากระเป๋าแล้ว'));try{save()}catch(e){}}catch(e){}},1000);
  D.rev=rp=>{const now=Date.now();revT=now+1500;if(!rp||now-(D.rvS||0)>1400){D.rvS=now;try{SN.rev()}catch(e){}try{mp18('shiprev')}catch(e){}if(!rp)say('เร่งเครื่อง')}};
  {const oa=A.auto;if(typeof oa==='function')A.auto=function(){if(D.on&&!D.rem&&mode==='play')return D.rev(false);return oa.apply(this,arguments)}}
  A.shipSit=function(){return D.sit()};if(!KEYS.d)KEYS.d='shipSit';if(!MAIN.some(m=>m[1]==='KeyD'))MAIN.push(['นั่งหรือลุกจากหางเสือเรือเหาะ (D)','KeyD']);
@@ -2291,13 +2291,13 @@ try{(()=>{const E2=HOOK.eng2,SH=window.__SHIP;if(!E2||!SH)throw new Error('ไ�
    if((e.code==='Digit7'||e.code==='Numpad7')&&!e.shiftKey&&D.mode==='ship'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)D.who();return}
    if((e.code==='Digit6'||e.code==='Numpad6')&&!e.shiftKey&&D.mode==='ship'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)D.goMenu();return}
    if(e.code==='KeyT'&&!e.shiftKey&&D.mode==='ship'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){D.v=0;D.lat=0;try{SH.room('ctl')}catch(x){}}return}
-   if(e.code==='KeyX'&&D.mode==='ship'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)say('นั่งอยู่ที่หางเสือ เรือขับไปบนพื้นได้เลย ไม่ต้องขึ้นฟ้า กด D เพื่อลุก');return}
+   if(e.code==='KeyX'&&D.mode==='ship'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)say('นั่งหางเสืออยู่ ขับไปบนพื้นได้เลย กด D ลุก');return}
    const m=/^(Digit|Numpad)([1-5])$/.exec(e.code);if(m&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)D.gear(+m[2]);return}}catch(x){}},true);
  addEventListener('keyup',e=>{const a=AK[e.key];if(a&&!D.rem){delete D.keys[a];if(a==='up')D.blk=0}},true);addEventListener('blur',()=>{D.keys={}});
  /* ปุ่มบนโทรศัพท์: กดค้างลูกศรขึ้นเร่ง ลงเบรก ซ้ายขวาหันทิศ */
  /* ปุ่มบนจอโทรศัพท์ (แตะทีละครั้ง กดค้างไม่ได้): แตะลูกศรขึ้น = เร่งค้างไว้ให้ แตะลูกศรลง = ผ่อนและเบรก แตะซ้ำตอนหยุดแล้ว = ถอยหลัง ซ้ายขวา Q E = หันครึ่งทิศ */
  ['fwd','back','left','right','tl','tr'].forEach(k=>{const o=A[k];if(typeof o!=='function')return;A[k]=function(){if(D.on&&!D.rem&&mode==='play'){const t=Date.now();
-   if(k==='fwd'){D.blk=0;if(!D.lat){D.lat=1;say('เร่งเครื่องค้างไว้ หัวเรือชี้ไป'+DN[hd()]+' แตะลูกศรลงเพื่อผ่อนและเบรก')}return}
+   if(k==='fwd'){D.blk=0;if(!D.lat){D.lat=1;say('เร่งค้างไว้ ไป'+DN[hd()]+hintS('helm2','แตะลูกศรลงเพื่อเบรก',''))}return}
    if(k==='back'){if(D.lat){D.lat=0;D.pd=t+2500;say('ผ่อนคันเร่ง เบรก')}else{D.pd=t+1500;if(Math.abs(D.v)<.3)say('ถอยหลัง')}return}
    if(t<(D.tq||0))return;D.tq=t+300;return turn(k==='left'||k==='tl'?-1:1)}return o.apply(this,arguments)}});
  /* เรือเคลื่อน: ตรวจเฉพาะตัวเรือจริง (ไม่ใช้ระยะเว้นตอนวางเรือ) ลอยข้ามเนินและน้ำได้ ชนอาคารหรือคนแล้วหยุด ถึงขอบเขตแผนที่ข้ามไปเขตถัดไปเองถ้าเข้าได้ */
@@ -2316,7 +2316,7 @@ try{(()=>{const E2=HOOK.eng2,SH=window.__SHIP;if(!E2||!SH)throw new Error('ไ�
    snap.forEach(cs=>{cs.forEach(us=>{const v=us.val();if(!v||us.key===u||typeof v.t!=='number'||v.t<n0-60000||v.z!==p.z||!Number.isFinite(+v.x)||!Number.isFinite(+v.y))return;const d=Math.hypot(v.x-p.x,v.y-p.y);if(d<=120)o.push({n:String(v.n||'ผู้ฝึกตน').slice(0,20),x:+v.x,y:+v.y,d})})});return o.sort((a,b)=>a.d-b.d).slice(0,12)}catch(e){return[]}};
  D.who=()=>{say('กำลังดูรอบเรือ');D.outside().then(L=>{mk();say(L.length?'นอกเรือมีผู้เล่น '+L.length+' คน: '+L.map(o=>o.n+' ทาง'+DN[dirTo(o.x-S.shp.x,o.y-S.shp.y)]+' '+Math.round(o.d)+' ก้าว').join(' , '):'ไม่มีผู้เล่นอยู่นอกเรือในระยะ 120 ก้าว')})};
  D.goMenu=async()=>{const p=S.shp;if(!p)return;const PL=(await D.outside()).filter(o=>o.d>6).map(o=>({w:{x:o.x,y:o.y,n:'ผู้เล่น '+o.n},d:o.d}));if(!D.on||D.mode!=='ship'||mode!=='play')return;mk();const L=PL.concat(W.filter(w=>w.z===p.z&&w.n&&!w.shd&&!w.shf&&!w.shipIn&&!w.fo&&Number.isFinite(w.x)).map(w=>({w,d:Math.hypot(w.x-p.x,w.y-p.y)})).filter(o=>o.d>6).sort((a,b)=>a.d-b.d).slice(0,40));
-  if(!L.length)return say('แผนที่นี้ไม่มีสถานที่ให้เลือก');D.v=0;D.lat=0;menu('ให้เรือแล่นไปที่ไหนหรือไปหาใครในแผนที่นี้',L.map(o=>({t:String(o.w.n).split(' (')[0].slice(0,40)+' ทาง'+DN[dirTo(o.w.x-p.x,o.w.y-p.y)]+' '+Math.round(o.d)+' ก้าว',o})),{ent:x=>{mode='play';mn=null;D.ap={x:x.o.w.x,y:x.o.w.y,n:String(x.o.w.n).split(' (')[0].slice(0,40)};D.blk=0;say('เรือกำลังแล่นไป '+D.ap.n+' เอง กดลูกศรใดก็ได้เพื่อยกเลิกแล้วขับเอง')}})};
+  if(!L.length)return say('แผนที่นี้ไม่มีสถานที่ให้เลือก');D.v=0;D.lat=0;menu('ให้เรือแล่นไปไหน',L.map(o=>({t:String(o.w.n).split(' (')[0].slice(0,40)+' ทาง'+DN[dirTo(o.w.x-p.x,o.w.y-p.y)]+' '+Math.round(o.d)+' ก้าว',o})).concat([{t:'วิธีขับเรือ',how:1}]),{ent:x=>{if(x.how)return readL('วิธีขับเรือ',HELP);mode='play';mn=null;D.ap={x:x.o.w.x,y:x.o.w.y,n:String(x.o.w.n).split(' (')[0].slice(0,40)};D.blk=0;say('เรือกำลังแล่นไป '+D.ap.n+hintS('helm3','กดลูกศรเพื่อขับเอง',''))}})};
  D.where=()=>{if(D.mode==='rem'){const q=gPos();if(!q)return say('ยังไม่รู้ตำแหน่งเรือ ลองใหม่อีกครั้ง');const zz=Z.find(a=>a.id===q.z);return say('เรืออยู่ที่ '+locTxt(q.x,q.y)+(zz?' ใน'+zz.n:'')+' หัวเรือชี้ไป'+DN[hd()]+((D.gg|0)>0?' กำลังแล่น เกียร์ '+D.gg:' จอดนิ่ง'))}const p=S.shp;if(!p)return;const z=Z.find(a=>a.id===p.z);say('เรืออยู่ที่ '+locTxt(p.x,p.y)+(z?' ใน'+z.n:'')+' หัวเรือชี้ไป'+DN[hd()]+(Math.abs(D.v)>.3?' ความเร็ว '+Math.round(Math.abs(D.v))+' ก้าวต่อวินาที เกียร์ '+Math.max(1,D.cg):' จอดนิ่ง'))};
  D.around=()=>{const p=D.mode==='rem'?gPos():S.shp;if(!p)return D.mode==='rem'?say('ยังไม่รู้ตำแหน่งเรือ ลองใหม่อีกครั้ง'):undefined;const L=W.filter(w=>w.z===p.z&&!w.shd&&w.n&&Number.isFinite(w.x)).map(w=>({w,d:Math.hypot(w.x-p.x,w.y-p.y)})).filter(o=>o.d<=60).sort((a,b)=>a.d-b.d).slice(0,4);
   say(L.length?'รอบเรือ: '+L.map(o=>String(o.w.n).split(' (')[0].slice(0,34)+' ทาง'+DN[dirTo(o.w.x-p.x,o.w.y-p.y)]+' '+Math.round(o.d)+' ก้าว').join(' , '):'รอบเรือไม่มีอะไรในระยะ 60 ก้าว')};
@@ -2529,18 +2529,18 @@ try{(()=>{
    return body+(S.vmOff===1?' (ปิดรับข้อความเสียงอยู่)':q?' เล่นให้ฟังทันที':' กด ; ฟัง')}catch(e){er('รับข้อความเสียง',e);return txt}};
  /* ---------- อัด ---------- */
  const stopTracks=()=>{try{if(VM.stream)VM.stream.getTracks().forEach(t=>t.stop())}catch(e){}VM.stream=null};
- const recStart=async(ch,to,toN)=>{try{if(VM.rec)return;if(!sup())return say('เบราว์เซอร์นี้อัดเสียงไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นใหม่',1);
+ const recStart=async(ch,to,toN)=>{try{if(VM.rec)return;if(!sup())return say('เบราว์เซอร์นี้อัดเสียงไม่ได้ ลองใช้ Chrome หรือ Safari',1);
    const left=GAP-(Date.now()-VM.lastSend);if(left>0)return say('ส่งข้อความเสียงได้อีกครั้งในอีก '+Math.ceil(left/1000)+' วินาที',1);
    if(!api())return say('ข้อความเสียงใช้ได้เฉพาะตอนออนไลน์',1);
    if(VM.audio)stopAudio();/* รอบ 175: หยุดเสียงที่ดังอยู่ก่อนอัด ไมค์จะได้ไม่อัดเสียงคนอื่นติดไป ข้อความที่รอเล่นต่อหลังอัดเสร็จ */
-   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VM.noMic++;return say('เปิดไมโครโฟนไม่ได้ '+((e&&e.name==='NotAllowedError')?'เบราว์เซอร์ไม่อนุญาตให้ใช้ไมโครโฟน กดอนุญาตที่แถบที่อยู่เว็บ แล้วลองใหม่':'ไม่พบไมโครโฟน'),1)}
+   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){VM.noMic++;return say('เปิดไมโครโฟนไม่ได้ '+((e&&e.name==='NotAllowedError')?'กดอนุญาตที่แถบที่อยู่เว็บ แล้วลองใหม่':'ไม่พบไมโครโฟน'),1)}
    const mt=pickMt();let r;try{r=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000})}catch(e){try{r=new MediaRecorder(st)}catch(e2){st.getTracks().forEach(t=>t.stop());er('สร้างตัวอัด',e2);return say('อัดเสียงไม่ได้ในเครื่องนี้',1)}}
    VM.stream=st;VM.rec=r;VM.chunks=[];VM.ch=ch;VM.to=to||'*';VM.toN=toN||'';VM.t0=Date.now();VM.blob=null;
    r.ondataavailable=ev=>{try{if(ev.data&&ev.data.size)VM.chunks.push(ev.data)}catch(e){}};
    r.onstop=()=>{try{const d=Math.min(MAXMS,Date.now()-VM.t0);stopTracks();VM.mt=String(r.mimeType||mt||'audio/webm').split(';')[0].slice(0,40);VM.blob=new Blob(VM.chunks,{type:VM.mt});VM.d=d;VM.rec=null;clearTimeout(VM.tm);
      if(!(VM.blob.size>0)||d<500){VM.blob=null;return say('ไม่ได้ยินเสียง หรือสั้นเกินไป ไม่ได้ส่ง',1)}afterRec()}catch(e){VM.rec=null;stopTracks();er('หยุดอัด',e)}};
    r.start(250);try{sfx('toggle')}catch(e){}
-   say('เริ่มอัด'+chN(ch)+(toN?' ถึง '+toN:'')+' พูดได้เลย ยาวสุด 15 วินาที กด ; อีกครั้งเพื่อหยุด',1);
+   say('เริ่มอัด'+chN(ch)+(toN?' ถึง '+toN:'')+' ไม่เกิน 15 วินาที กด ; หยุด',1);
    VM.tm=setTimeout(()=>{try{if(VM.rec&&VM.rec.state==='recording'){say('ครบ 15 วินาที หยุดอัดแล้ว',1);VM.rec.stop()}}catch(e){}},MAXMS)}catch(e){VM.rec=null;stopTracks();er('เริ่มอัด',e);say('อัดเสียงไม่สำเร็จ ลองใหม่',1)}};
  const recStop=()=>{try{if(VM.rec&&VM.rec.state==='recording'){try{sfx('toggle')}catch(e){}VM.rec.stop()}}catch(e){VM.rec=null;stopTracks();er('หยุดอัด',e)}};
  /* เล่นเสียงได้ทีละเสียงเท่านั้น เสียงใหม่หยุดเสียงเก่าก่อน และแจ้งคนรอว่าเสียงเก่าจบแล้ว (คิวเล่นทันทีจะได้ไม่ค้าง) */
@@ -2587,12 +2587,12 @@ try{(()=>{
  const pickTo=()=>{const seen={},L=[];VM.list.slice().reverse().forEach(x=>{if(!seen[x.uid]){seen[x.uid]=1;L.push({uid:x.uid,n:x.n,t:x.n+' (ส่งข้อความเสียงหาเจ้าล่าสุด)'})}});nearPl().forEach(p=>{if(!seen[p.uid]){seen[p.uid]=1;L.push({uid:p.uid,n:p.n,t:p.n+' (อยู่ใกล้เจ้า)'})}});
   if(!L.length)return say('ไม่มีผู้เล่นใกล้ตัวหรือคนที่เคยส่งข้อความเสียงหาเจ้า',1);menu('ส่งข้อความเสียงส่วนตัวถึงใคร',L.concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return A.vmsg();mode='play';mn=null;recStart('p',x.uid,x.n)},back:()=>A.vmsg()})};
  A.vmsg=function(){try{if(VM.rec&&VM.rec.state==='recording')return recStop();if(mode!=='play'&&mode!=='menu')return;
-   if(mode==='play'&&(VM.qOn||(VM.audio&&!VM.audio.paused))){const n=VM.q.length;VM.q.length=0;stopAudio();return say('หยุดข้อความเสียงแล้ว'+(n?' ข้ามที่รออีก '+n+' ข้อความ':'')+' ฟังย้อนหลังได้ในเมนู ;',1)}/* รอบ 175: เสียงดังอยู่ กดครั้งเดียวหยุด */
-   const it=[{t:'เล่นทันทีเมื่อมีคนส่งมา: '+(autoOn()?'เปิด':'ปิด'),a:'auto'},{t:'อัดส่งแชทโลก',a:'w'},{t:'อัดส่งแชทแผนที่',a:'m'},{t:'อัดส่งข้อความส่วนตัว',a:'p'},{t:'รับข้อความเสียง: '+(S.vmOff===1?'ปิด':'เปิด'),a:'off'},{t:'เสียงคุยสดกับคนใกล้ตัว (Shift ;): '+(vcOff()?'ปิดทั้งหมดอยู่ กดเพื่อเปิด':'เปิด กดเพื่อปิดทั้งหมด ไมค์ปิดสนิทและไม่ได้ยินใคร'),a:'vc'}];
+   if(mode==='play'&&(VM.qOn||(VM.audio&&!VM.audio.paused))){const n=VM.q.length;VM.q.length=0;stopAudio();return say('หยุดข้อความเสียงแล้ว'+(n?' ข้ามอีก '+n+' ข้อความ':''),1)}/* รอบ 175: เสียงดังอยู่ กดครั้งเดียวหยุด */
+   const it=[{t:'เล่นทันทีเมื่อมีคนส่งมา: '+(autoOn()?'เปิด':'ปิด'),a:'auto'},{t:'อัดส่งแชทโลก',a:'w'},{t:'อัดส่งแชทแผนที่',a:'m'},{t:'อัดส่งข้อความส่วนตัว',a:'p'},{t:'รับข้อความเสียง: '+(S.vmOff===1?'ปิด':'เปิด'),a:'off'},{t:'เสียงคุยสดกับคนใกล้ตัว (Shift ;): '+(vcOff()?'ปิด':'เปิด'),a:'vc'}];
    const L=VM.list.slice().reverse().slice(0,30).map(x=>({t:x.n+' '+chN(x.ch)+(x.d?' '+secT(x.d):'')+' เมื่อ '+agoTxt(Date.now()-x.at)+(mute().includes(x.uid)?' ปิดรับคนนี้อยู่':''),x}));
    menu('ข้อความเสียง'+(L.length?' '+L.length+' ข้อความ':''),it.concat(L,[{t:'ปิด',cl:1}]),
     {ent:x=>{if(x.cl){mode='play';mn=null;return say('ปิดเมนู')}if(x.x)return play(x.x);if(x.a==='off'){S.vmOff=S.vmOff===1?0:1;if(S.vmOff===1){VM.q.length=0;stopAudio()}try{save()}catch(e){}const i=mn?mn.i:0;A.vmsg();if(mn)mn.i=i;return say('รับข้อความเสียง '+(S.vmOff===1?'ปิด':'เปิด'),1)}
-      if(x.a==='auto'){S.vmAuto=autoOn()?0:1;if(S.vmAuto===0){VM.q.length=0;if(VM.qOn)stopAudio()}try{save()}catch(e){}const i=mn?mn.i:0;A.vmsg();if(mn)mn.i=i;return say(S.vmAuto===0?'ปิดการเล่นทันทีแล้ว มีข้อความเสียงมา จะบอกในแชท กด ; เลือกฟังจากรายการ':'เปิดการเล่นทันทีแล้ว ข้อความเสียงที่มีคนส่งมาจะดังให้ฟังเลย',1)}
+      if(x.a==='auto'){S.vmAuto=autoOn()?0:1;if(S.vmAuto===0){VM.q.length=0;if(VM.qOn)stopAudio()}try{save()}catch(e){}const i=mn?mn.i:0;A.vmsg();if(mn)mn.i=i;return say(S.vmAuto===0?'ปิดการเล่นทันทีแล้ว':'เปิดการเล่นทันทีแล้ว',1)}
       if(x.a==='vc'){mode='play';mn=null;try{if(vcOff())A.voice();else A.voiceOff()}catch(e){er('เสียงคุยสดจากเมนู',e)}return}
       if(x.a==='p')return pickTo();mode='play';mn=null;return recStart(x.a)},
      del:x=>{if(!x||!x.x)return;const M0=mute(),i=M0.indexOf(x.x.uid);if(i>=0){M0.splice(i,1);say('เปิดรับเสียงจาก '+x.x.n+' แล้ว',1)}else{M0.push(x.x.uid);if(M0.length>200)M0.shift();VM.q=VM.q.filter(q=>q&&q.x&&q.x.uid!==x.x.uid);say('ปิดรับเสียงจาก '+x.x.n+' แล้ว',1)}try{save()}catch(e){}const k=mn?mn.i:0;A.vmsg();if(mn)mn.i=k}})}catch(e){er('เมนูข้อความเสียง',e)}};
@@ -3299,30 +3299,30 @@ try{(()=>{
  /* ---------- ค่ายกลข้ามโลก ---------- */
  const cross=(x,y,msg)=>{try{if(TB.on)return say('กำลังรับทัณฑ์สายฟ้า เคลื่อนย้ายไม่ได้');if(S.boat)return say('ลงจากเรือเหาะก่อน ค่ายกลรับเฉพาะผู้ที่ยืนบนแท่น');
    if(S.fl){S.fl=false;try{flyFx(false)}catch(e){}}sesEnd('เจ้าออกจากแผง');FI=null;tele(x,y,msg);try{mpAct('tp')}catch(e){}try{save()}catch(e){}}catch(e){er('ข้ามโลก',e)}};
- const LORE='ดาวเหรินเจียนคือดาวของปุถุชน ผู้คนที่นั่นอยู่ด้วยฝีมือและการค้า ใครก้าวผ่านค่ายกลไป วิญญาณจะเข้าไปอยู่ในร่างคนธรรมดาของดาวนั้น ไม่มีวิชา ไม่มีลมปราณ เหาะไม่ได้ นั่งสมาธิไม่ได้ ของ เงิน และสัตว์อสูรของโลกผู้ฝึกตนติดตัวไปไม่ได้ ต้องหาเงิน'+CUR+'ด้วยอาชีพ กลับมาแล้วทุกอย่างของเจ้าคืนครบเหมือนเดิม';/* รอบ 207 */
- const gateV=()=>{try{if(!ok())return say('แท่นค่ายกลโบราณ ลวดลายบนแท่นหินจางมาก ค่ายกลยังหลับใหล ยังใช้เดินทางไม่ได้ ผู้เฒ่าในหมู่บ้านเล่าว่าอีกฟากของมันคือดาวของปุถุชน');
-   open('ค่ายกลข้ามโลก ไป'+CN+' '+PN,[{t:'ก้าวเข้าค่ายกล ไป'+CN,a:'go'},{t:'ฟังเรื่องของ'+PN,a:'info'},{t:'ยังไม่ไป ปิดเมนู',a:'x'}],{rj:'gate',ent:x=>{if(!x)return;if(x.a==='info')return say(LORE,1);shut();if(x.a==='go'){D();cross(ARR[0],ARR[1],'แสงค่ายกลกลืนร่างเจ้า เมื่อลืมตาอีกครั้ง เจ้ายืนอยู่กลางลานค่ายกลของ'+CN+' '+PN+' วิญญาณของเจ้าอยู่ในร่างคนธรรมดาของดาวนี้ ไม่มีวิชา ของของโลกผู้ฝึกตนรออยู่ครบ กด I ดูกระเป๋าของร่างนี้ กดขีดกลางเปิดสมุดอาชีพ')}else say('ปิดเมนู')}})}catch(e){er('ค่ายกลหมู่บ้าน',e)}};
+ const LORE='ดาวเหรินเจียนคือดาวของปุถุชน ผู้คนอยู่ด้วยฝีมือและการค้า / ข้ามไปแล้วเจ้าอยู่ในร่างคนธรรมดา ไม่มีวิชา เหาะและนั่งสมาธิไม่ได้ / ของ เงิน และสัตว์อสูรของโลกผู้ฝึกตนติดตัวไปไม่ได้ / หาเงิน'+CUR+'ด้วยอาชีพ / กลับมาแล้วทุกอย่างของเจ้าคืนครบเหมือนเดิม';/* รอบ 207 */
+ const gateV=()=>{try{if(!ok())return say('แท่นค่ายกลโบราณ ยังหลับใหล ใช้เดินทางไม่ได้');
+   open('ค่ายกลข้ามโลก ไป'+CN+' '+PN,[{t:'ก้าวเข้าค่ายกล ไป'+CN,a:'go'},{t:'ฟังเรื่องของ'+PN,a:'info'},{t:'ยังไม่ไป ปิดเมนู',a:'x'}],{rj:'gate',ent:x=>{if(!x)return;if(x.a==='info')return readL('เรื่องของ'+PN,LORE);shut();if(x.a==='go'){D();cross(ARR[0],ARR[1],'แสงค่ายกลกลืนร่างเจ้า เมื่อลืมตาอีกครั้ง เจ้ายืนอยู่กลางลานค่ายกลของ'+CN+' '+PN+' วิญญาณของเจ้าอยู่ในร่างคนธรรมดาของดาวนี้ ไม่มีวิชา ของของโลกผู้ฝึกตนรออยู่ครบ กด I ดูกระเป๋าของร่างนี้ กดขีดกลางเปิดสมุดอาชีพ')}else say('ปิดเมนู')}})}catch(e){er('ค่ายกลหมู่บ้าน',e)}};
  const gateC=()=>{try{open('ค่ายกลข้ามโลก กลับหมู่บ้านลำธารใส',[{t:'ก้าวเข้าค่ายกล กลับหมู่บ้านลำธารใส',a:'go'},{t:'ยังไม่กลับ ปิดเมนู',a:'x'}],{rj:'gate',ent:x=>{if(!x)return;shut();if(x.a==='go')cross(VG[0],VG[1]+1,'แสงค่ายกลกลืนร่างเจ้า เจ้ากลับมายืนข้างแท่นค่ายกลในหมู่บ้านลำธารใส วิญญาณกลับเข้าร่างผู้ฝึกตน ปราณ วิชา และของทุกอย่างกลับมาครบเหมือนเดิม');else say('ปิดเมนู')}})}catch(e){er('ค่ายกลเมือง',e)}};
 
  /* ---------- ศาลาทะเบียนราษฎร์ ร้านชำ แผงรับซื้อ ---------- */
- const WHAT='ที่'+CN+'เจ้าหากินได้หลายทาง เช่าแผงชงชาขายในโรงน้ำชาสมาคม เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ทางเหนือ ตักน้ำที่บ่อน้ำพุหวาน ตกปลาที่ท่าน้ำริมแม่น้ำ ขุดดินเหนียวที่บ่อดินริมแม่น้ำ เก็บลูกท้อที่สวนท้อทางตะวันตก เอาวัตถุดิบไปย่างปลาหรือเชื่อมท้อที่ครัวริมท่า ปั้นถ้วยชาที่โรงเผาถ้วย สานตะกร้าที่โรงสานไผ่ รับจ้างแบกลังที่ท่าเรือสินค้า หรือรับห่อของไปส่งจากโรงส่งสาร ตัดดอกโบตั๋นที่สวนข้างวัดเมฆขาวแล้วจัดช่อที่เรือนจัดดอกไม้ เก็บรังไหมที่เรือนเลี้ยงไหมแล้วทอผ้าตัดชุดที่โรงทอผ้า เก็บสมุนไพรที่เนินชายเมืองตะวันตกแล้วปรุงยาหอมที่เตาปรุงยาหลังร้านยา ของที่หาได้และของที่ทำขึ้นขายที่แผงรับซื้อในตลาด เอาไปใช้ที่แผงชาของเจ้า หรือเปิดกิจการของตัวเองที่สมาคมการค้า วางของขายให้ผู้เล่นคนอื่น และซื้อของจากกิจการของคนอื่นได้ที่ลานกิจการชาวเมือง ทักทายชาวเมืองที่อยู่ตามที่ทำกิน ให้ของขวัญที่เขาชอบแล้วจะสนิทกัน และฝากตัวเป็นลูกมือที่สำนักจัดหางานเพื่อรับค่าแรงช่วงที่ไม่อยู่ในเกม กด Mเลือกสถานที่แล้วเดินไปได้เลย';
+ const WHAT='เช่าแผงชงชาขายในโรงน้ำชาสมาคม / เก็บใบชาที่ไร่ชาเนินตะวันออก ตัดไผ่ที่ป่าไผ่ทางเหนือ ตักน้ำที่บ่อน้ำพุหวาน / ตกปลาที่ท่าน้ำ ขุดดินเหนียวที่บ่อดิน เก็บลูกท้อที่สวนท้อทางตะวันตก / ย่างปลาหรือเชื่อมท้อที่ครัวริมท่า ปั้นถ้วยชาที่โรงเผาถ้วย สานตะกร้าที่โรงสานไผ่ / รับจ้างแบกลังที่ท่าเรือสินค้า หรือส่งห่อของจากโรงส่งสาร / ตัดดอกโบตั๋นข้างวัดเมฆขาว แล้วจัดช่อที่เรือนจัดดอกไม้ / เก็บรังไหมที่เรือนเลี้ยงไหม แล้วทอผ้าตัดชุดที่โรงทอผ้า / เก็บสมุนไพรที่เนินชายเมืองตะวันตก แล้วปรุงยาหอมหลังร้านยา / ขายของที่แผงรับซื้อในตลาด หรือใช้ที่แผงชาของเจ้า / เปิดกิจการของตัวเองที่สมาคมการค้า ขายให้ผู้เล่นคนอื่น / ซื้อของจากคนอื่นได้ที่ลานกิจการชาวเมือง / ทักทายและให้ของขวัญชาวเมือง จะสนิทกัน / ฝากตัวเป็นลูกมือที่สำนักจัดหางาน ได้ค่าแรงช่วงที่ไม่อยู่ในเกม / กด M เลือกสถานที่แล้วเดินไปได้';
  const reg=n=>{try{const o=D();const it=[];if(!o.reg)it.push({t:'ขึ้นทะเบียนราษฎร์ รับทุนตั้งตัว 300 '+CUR,a:'reg'});else it.push({t:'เจ้าขึ้นทะเบียนราษฎร์แล้ว มีเงิน '+NF(o.cash)+' '+CUR,a:'cash'});
    it.push({t:'ถามว่าเมืองนี้ทำอะไรได้บ้าง',a:'what'},{t:'ถามเรื่องเงิน'+CUR,a:'money'},{t:'ถามเรื่องขั้นฝีมืออาชีพ',a:'rank'});
-   open(n.n,it,{rj:'reg',ent:x=>{if(!x)return;if(x.a==='reg'){const p=D();if(p.reg){shut();return say('เจ้าขึ้นทะเบียนไปแล้ว')}p.reg=1;earn(p,300);fxs('paper');fxs('coin');shut();try{save()}catch(e){}return say('ขุนนางทะเบียนจดชื่อเจ้าลงสมุดราษฎร์ แล้วนับเงินทุนตั้งตัวให้ 300 '+CUR+' ตอนนี้เจ้ามี '+NF(p.cash)+' '+CUR+' ลองไปเช่าแผงที่โรงน้ำชาสมาคม หรือหางานในเมืองดู')}
-     if(x.a==='what')return say(WHAT,1);if(x.a==='money')return say('ที่นี่ใช้เงิน'+CUR+'ทองแดง หินวิญญาณและเหรียญทองของโลกผู้ฝึกตนใช้ซื้อของที่นี่ไม่ได้ และเงิน'+CUR+'ก็เอากลับไปใช้ที่โลกผู้ฝึกตนไม่ได้',1);
-     if(x.a==='rank')return say('ทุกอาชีพมีขั้นฝีมือ 7 ขั้น จาก'+RKN[0]+'ถึง'+RKN[6]+' ยิ่งทำยิ่งชำนาญ ขั้นสูงขึ้นได้ของมากขึ้นและเรียนสูตรชาใหม่ได้ คนเดียวเรียนได้ทุกอาชีพ',1);say(x.t,1)}})}catch(e){er('ทะเบียน',e)}};
+   open(n.n,it,{rj:'reg',ent:x=>{if(!x)return;if(x.a==='reg'){const p=D();if(p.reg){shut();return say('เจ้าขึ้นทะเบียนไปแล้ว')}p.reg=1;earn(p,300);fxs('paper');fxs('coin');shut();try{save()}catch(e){}return say('จดทะเบียนราษฎร์แล้ว ได้เงินทุน 300 '+CUR+' มี '+NF(p.cash)+' '+CUR)}
+     if(x.a==='what')return readL('ทำอะไรได้บ้างที่'+CN,WHAT);if(x.a==='money')return say('ที่นี่ใช้เงิน'+CUR+'ทองแดง ใช้หินวิญญาณไม่ได้ และเอา'+CUR+'กลับไปใช้ไม่ได้',1);
+     if(x.a==='rank')return say('ทุกอาชีพมีขั้นฝีมือ 7 ขั้น ยิ่งทำยิ่งชำนาญ ได้ของมากขึ้นและสูตรชาใหม่',1);say(x.t,1)}})}catch(e){er('ทะเบียน',e)}};
  const upd=(i,t)=>{if(mode==='menu'&&mn&&mn.items&&mn.items[i]){mn.items[i].t=t;mn=Object.assign({},mn)}};/* แก้ข้อความรายการในเมนูที่เปิดอยู่ (เมนูโทรศัพท์วาดใหม่เมื่อ mn เป็นก้อนใหม่) */
  const shopT=(o,k)=>SN[k]+' '+PACK[k][0]+' ที่ ราคา '+PACK[k][1]+' '+CUR+' ตอนนี้มี '+NF(o.stock[k]);
  const shop=n=>{try{const o=D();const it=STK.map(k=>({t:shopT(o,k),k}));it.push({t:'เงินที่มี '+NF(o.cash)+' '+CUR,k:''});
    open(n.n+' ซื้อของเข้าแผงชา',it,{rj:'shop',ent:x=>{if(!x||!x.k)return say(x?x.t:'',1);const p=D(),pk=PACK[x.k];if(p.cash<pk[1])return say('เงินไม่พอ ต้องใช้ '+pk[1]+' '+CUR+' เจ้ามี '+NF(p.cash),1);if(p.stock[x.k]+pk[0]>9999)return say('ของชนิดนี้เต็มแผงแล้ว',1);p.cash-=pk[1];p.stock[x.k]+=pk[0];fxs('coin');
-     upd(STK.indexOf(x.k),shopT(p,x.k));upd(STK.length,'เงินที่มี '+NF(p.cash)+' '+CUR);say('ซื้อ'+SN[x.k]+' '+pk[0]+' ที่ ตอนนี้มี '+NF(p.stock[x.k])+' เงินเหลือ '+NF(p.cash)+' '+CUR,1)}})}catch(e){er('ร้านชำ',e)}};
+     upd(STK.indexOf(x.k),shopT(p,x.k));upd(STK.length,'เงินที่มี '+NF(p.cash)+' '+CUR);say('ซื้อ'+SN[x.k]+' '+pk[0]+' ที่ มี '+NF(p.stock[x.k])+' เงินเหลือ '+NF(p.cash)+' '+CUR,1)}})}catch(e){er('ร้านชำ',e)}};
  const buyer=n=>{try{const o=D();const tot=GK.reduce((a,k)=>a+o.g[k]*GN[k][2],0);const it=GK.map(k=>({t:'ขาย'+GN[k][0]+' '+NF(o.g[k])+' '+GN[k][1]+' '+GN[k][1]+'ละ '+GN[k][2]+' '+CUR,k}));it.push({t:'ขายทุกอย่างในตะกร้า ได้ '+NF(tot)+' '+CUR,k:'all'});
    open(n.n,it,{rj:'buy',ent:x=>{if(!x)return;const p=D(),L=x.k==='all'?GK:[x.k];let g=0,c=0;L.forEach(k=>{g+=p.g[k]*GN[k][2];c+=p.g[k];p.g[k]=0});if(!c)return say('ไม่มีของให้ขาย',1);earn(p,g);fxs('coin');shut();try{save()}catch(e){}say('ขายของได้ '+NF(g)+' '+CUR+' ตอนนี้มี '+NF(p.cash)+' '+CUR)}})}catch(e){er('รับซื้อ',e)}};
 
  /* ---------- งานเก็บเกี่ยว: เก็บใบชา ตัดไผ่ ตักน้ำ ---------- */
  const WK={leaf:{st:2,cd:1300,sn:'leaf',ok:'เด็ดใบชาสดได้',sp:'เจอยอดชาอ่อนทั้งกิ่ง'},wood:{st:3,cd:1500,sn:'chop',ok:'ฟันไผ่ได้',sp:'เจอกอไผ่แก่ลำตรง'},water:{st:2,cd:1500,sn:'splash',ok:'สาวถังขึ้นจากบ่อ ได้น้ำพุหวาน',sp:'น้ำใสเย็นเป็นพิเศษ ตักได้เต็มทุกถัง'},clay:{st:3,cd:1500,sn:'clay',ok:'ขุดดินเหนียวได้',sp:'เจอชั้นดินเหนียวเนื้อละเอียด'},peach:{st:2,cd:1300,sn:'bush',ok:'เก็บลูกท้อได้',sp:'เจอกิ่งที่ลูกท้อสุกทั้งกิ่ง'},bloom:{st:2,cd:1300,sn:'snip',ok:'ตัดดอกโบตั๋นได้',sp:'เจอพุ่มโบตั๋นบานสะพรั่งทั้งพุ่ม'},cocoon:{st:2,cd:1400,sn:'leaf',ok:'เก็บรังไหมจากกระด้งได้',sp:'เจอกระด้งที่หนอนไหมชักใยครบทุกตัว'},herb:{st:2,cd:1300,sn:'bush',ok:'เก็บสมุนไพรสดได้',sp:'เจอดงสมุนไพรงามทั้งดง'}};
  const WT={};
- const work=k=>{try{const o=D(),w=WK[k],now=Date.now();if(now<(WT[k]||0))return;stUp(o);if(o.st<w.st)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100 พักสักครู่ แรงกายฟื้นเองทีละน้อย',1);if(o.g[k]>=999)return say('ตะกร้าใส่'+GN[k][0]+'เต็มแล้ว เอาไปขายหรือใช้ที่แผงก่อน',1);
+ const work=k=>{try{const o=D(),w=WK[k],now=Date.now();if(now<(WT[k]||0))return;stUp(o);if(o.st<w.st)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100 พักสักครู่',1);if(o.g[k]>=999)return say('ตะกร้าใส่'+GN[k][0]+'เต็มแล้ว เอาไปขายหรือใช้ที่แผงก่อน',1);
    o.st-=w.st;WT[k]=now+w.cd;const rk=rank(o.xp[k]);let n=1+(Math.random()<.1*rk?1:0);const sp=Math.random()<.06;if(sp)n+=3;o.g[k]=Math.min(999,o.g[k]+n);fxs(w.sn);say((sp?w.sp+' ':'')+w.ok+' '+n+' '+GN[k][1]+' รวม '+o.g[k]+' '+GN[k][1]+' แรงกาย '+o.st,1);xpAdd(o,k,1)}catch(e){er('งานเก็บเกี่ยว',e)}};
  /* ---------- โรงทำของ: เอาวัตถุดิบมาทำของขาย (ทำอาหาร ปั้นถ้วยชา สานไผ่) ---------- */
  let MKT=0;
@@ -3336,24 +3336,24 @@ try{(()=>{
      L.forEach((k,i)=>upd(i,mkT(p,k)));upd(L.length,bagT(p));say('ทำ'+GN[x.k][0]+'ได้ '+nn+' '+GN[x.k][1]+' รวม '+p.g[x.k]+' '+GN[x.k][1]+' แรงกาย '+p.st,1);xpAdd(p,m.x,2)}})}catch(e){er('โรงทำของ',e)}};
  /* ---------- ตกปลา: ฟังเสียงปลาฮุบแล้วกด Enter ---------- */
  let FI=null;
- const fish=n=>{try{const o=D(),now=Date.now();if(!FI){stUp(o);if(o.st<3)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100',1);if(o.g.fish>=999)return say('ตะกร้าปลาเต็มแล้ว',1);o.st-=3;FI={x:n.x,y:n.y,bite:now+rnd(3500,9500),cue:0};fxs('cast');return say('เหวี่ยงเบ็ดลงแม่น้ำ รอฟังเสียงปลาฮุบเหยื่อ แล้วกด Enter ทันที',1)}
+ const fish=n=>{try{const o=D(),now=Date.now();if(!FI){stUp(o);if(o.st<3)return say('แรงกายไม่พอ เหลือ '+o.st+' จาก 100',1);if(o.g.fish>=999)return say('ตะกร้าปลาเต็มแล้ว',1);o.st-=3;FI={x:n.x,y:n.y,bite:now+rnd(3500,9500),cue:0};fxs('cast');return say('เหวี่ยงเบ็ดแล้ว ฟังเสียงปลาฮุบเหยื่อ แล้วกด Enter',1)}
    if(!FI.cue){FI=null;fxs('splash');return say('ดึงเบ็ดเร็วไป ปลายังไม่กินเหยื่อ',1)}
-   FI=null;const rk=rank(o.xp.fish),big=Math.random()<.08+.03*rk,nn=big?3:1;o.g.fish=Math.min(999,o.g.fish+nn);fxs('flop');say((big?'ปลาตัวใหญ่ดิ้นแรง นับเป็นปลา 3 ตัว ':'ตวัดเบ็ดได้ปลาแม่น้ำ 1 ตัว ')+'รวม '+o.g.fish+' ตัว แรงกาย '+o.st,1);xpAdd(o,'fish',2)}catch(e){er('ตกปลา',e)}};
+   FI=null;const rk=rank(o.xp.fish),big=Math.random()<.08+.03*rk,nn=big?3:1;o.g.fish=Math.min(999,o.g.fish+nn);fxs('flop');say((big?'ปลาตัวใหญ่ นับเป็น 3 ตัว ':'ได้ปลา 1 ตัว ')+'รวม '+o.g.fish+' ตัว แรงกาย '+o.st,1);xpAdd(o,'fish',2)}catch(e){er('ตกปลา',e)}};
  /* ---------- กุลีท่าเรือ และคนส่งของ ---------- */
  const RCP=[['บัณฑิตหลิวซือ ที่เรือนตำราทางเหนือ','ข้ากำลังคัดตำราให้ที่ว่าการ ถ้าเจ้าชงชาเป็น คนอ่านหนังสือชอบชาหลงจิ่ง'],['หมอเฉินอี้ ที่ร้านยาทางตะวันตก','คนเมืองนี้ชอบชาเก๊กฮวย ดื่มแล้วชุ่มคอ ของดีต้องใช้น้ำจากบ่อน้ำพุหวาน'],['หลวงจีนจิ้งคง ที่วัดเมฆขาวทางตะวันออก','ชาที่ดีเริ่มจากน้ำที่เดือดพอดี ฟังเสียงกาให้เป็น'],['ช่างตีเหล็กจางต้าหนิว ที่โรงตีเหล็กทางใต้','ตีเหล็กทั้งวันคอแห้ง ถ้ามีแผงชาส่งถึงเตาได้คงดี']];
  const RPOS=[[500,110],[90,300],[520,420],[200,470]],POST=[330,300],DOCK=[440,552],WARE=[130,430];
  const dock=n=>{try{const o=D(),j=o.job;const it=[];if(!j)it.push({t:'รับงานแบกลังสินค้าไปโกดังเหนือ ค่าแรง 24 '+CUR+' ใช้แรงกาย 10',a:'take'});else if(j.k==='port')it.push({t:'เจ้าแบกลังอยู่ เอาไปส่งผู้ดูแลโกดังเหนือ',a:'has'},{t:'วางลังคืน ยกเลิกงาน',a:'drop'});else it.push({t:'เจ้ามีห่อของต้องส่งอยู่ ส่งให้เสร็จก่อน',a:'has'});it.push({t:'ถามเรื่องงานท่าเรือ',a:'info'});
-   open(n.n,it,{rj:'dock',ent:x=>{if(!x)return;const p=D();if(x.a==='take'){if(p.job){shut();return say('เจ้ามีงานค้างอยู่')}stUp(p);if(p.st<10)return say('แรงกายไม่พอ เหลือ '+p.st+' ต้องมี 10',1);p.st-=10;p.job={k:'port',pay:24};fxs('crate');shut();return say('หัวหน้ากุลียกลังไม้ขึ้นบ่าเจ้า เอาไปส่งผู้ดูแลโกดังเหนือ กด Mเลือกโกดังสินค้าเหนือแล้วเดินไปได้')}
+   open(n.n,it,{rj:'dock',ent:x=>{if(!x)return;const p=D();if(x.a==='take'){if(p.job){shut();return say('เจ้ามีงานค้างอยู่')}stUp(p);if(p.st<10)return say('แรงกายไม่พอ เหลือ '+p.st+' ต้องมี 10',1);p.st-=10;p.job={k:'port',pay:24};fxs('crate');shut();return say('ยกลังแล้ว เอาไปส่งโกดังสินค้าเหนือ กด M เลือกโกดัง')}
      if(x.a==='drop'){p.job=null;fxs('crate');shut();return say('วางลังคืนแล้ว ไม่ได้ค่าแรง')}
-     if(x.a==='info')return say('เรือสินค้าเทียบท่าทั้งวัน ลังต้องไปถึงโกดังเหนือ แบกหนึ่งเที่ยวได้ 24 '+CUR+' ยิ่งแบกบ่อยฝีมือกุลียิ่งสูง ค่าแรงเพิ่มตามขั้น',1);say(x.t,1)}})}catch(e){er('ท่าเรือ',e)}};
- const ware=n=>{try{const o=D(),j=o.job;if(j&&j.k==='port'){const rk=rank(o.xp.port),pay=Math.floor(j.pay*(1+.1*(rk-1)));o.job=null;earn(o,pay);fxs('crate');fxs('coin');say('วางลังลงที่โกดัง ผู้ดูแลโกดังจ่ายค่าแรง '+pay+' '+CUR+' ตอนนี้มี '+NF(o.cash)+' '+CUR);xpAdd(o,'port',3);try{save()}catch(e){}return}
-   say('ผู้ดูแลโกดังเหนือ รับลังสินค้าจากท่าเรือ ถ้าอยากได้ค่าแรง ไปรับงานจากหัวหน้ากุลีที่ท่าเรือสินค้าริมแม่น้ำ')}catch(e){er('โกดัง',e)}};
+     if(x.a==='info')return say('แบกลังจากท่าไปโกดังเหนือ เที่ยวละ 24 '+CUR+' ขั้นฝีมือสูงขึ้นค่าแรงเพิ่ม',1);say(x.t,1)}})}catch(e){er('ท่าเรือ',e)}};
+ const ware=n=>{try{const o=D(),j=o.job;if(j&&j.k==='port'){const rk=rank(o.xp.port),pay=Math.floor(j.pay*(1+.1*(rk-1)));o.job=null;earn(o,pay);fxs('crate');fxs('coin');say('วางลังแล้ว ได้ค่าแรง '+pay+' '+CUR+' มี '+NF(o.cash)+' '+CUR);xpAdd(o,'port',3);try{save()}catch(e){}return}
+   say('ผู้ดูแลโกดังเหนือ: อยากได้ค่าแรง ไปรับงานจากหัวหน้ากุลีที่ท่าเรือ')}catch(e){er('โกดัง',e)}};
  const mailPay=i=>8+Math.floor(Math.hypot(RPOS[i][0]-POST[0],RPOS[i][1]-POST[1])/14);
  const post=n=>{try{const o=D(),j=o.job;const it=[];if(!j){const a=Math.floor(Date.now()/90000)%4,b=(a+1+Math.floor(Date.now()/270000)%3)%4;[a,b].forEach(i=>it.push({t:'รับห่อของไปส่ง'+RCP[i][0]+' ค่าส่ง '+mailPay(i)+' '+CUR+' ใช้แรงกาย 4',a:'take',i}))}else if(j.k==='mail')it.push({t:'เจ้าถือห่อของถึง'+RCP[j.to][0]+' อยู่',a:'has'},{t:'คืนห่อของ ยกเลิกงาน',a:'drop'});else it.push({t:'เจ้าแบกลังสินค้าอยู่ ส่งให้เสร็จก่อน',a:'has'});it.push({t:'ถามเรื่องงานส่งของ',a:'info'});
-   open(n.n,it,{rj:'post',ent:x=>{if(!x)return;const p=D();if(x.a==='take'){if(p.job){shut();return say('เจ้ามีงานค้างอยู่')}stUp(p);if(p.st<4)return say('แรงกายไม่พอ เหลือ '+p.st+' ต้องมี 4',1);p.st-=4;p.job={k:'mail',to:x.i,pay:mailPay(x.i)};fxs('paper');shut();return say('รับห่อของแล้ว ผู้รับคือ'+RCP[x.i][0]+' กด Mเลือกชื่อผู้รับแล้วเดินไปส่ง')}
+   open(n.n,it,{rj:'post',ent:x=>{if(!x)return;const p=D();if(x.a==='take'){if(p.job){shut();return say('เจ้ามีงานค้างอยู่')}stUp(p);if(p.st<4)return say('แรงกายไม่พอ เหลือ '+p.st+' ต้องมี 4',1);p.st-=4;p.job={k:'mail',to:x.i,pay:mailPay(x.i)};fxs('paper');shut();return say('รับห่อของแล้ว ส่งให้'+RCP[x.i][0]+' กด M เลือกชื่อผู้รับ')}
      if(x.a==='drop'){p.job=null;fxs('paper');shut();return say('คืนห่อของแล้ว ไม่ได้ค่าส่ง')}
-     if(x.a==='info')return say('โรงส่งสารรับฝากห่อของถึงคนทั่วเมือง ยิ่งไกลค่าส่งยิ่งมาก ส่งถึงมือผู้รับแล้วได้เงินทันที',1);say(x.t,1)}})}catch(e){er('โรงส่งสาร',e)}};
- const rcp=i=>n=>{try{const o=D(),j=o.job;if(j&&j.k==='mail'&&j.to===i){const rk=rank(o.xp.mail),pay=Math.floor(j.pay*(1+.1*(rk-1)));o.job=null;earn(o,pay);fxs('paper');fxs('coin');say(RCP[i][0].split(' ')[0]+'รับห่อของแล้วจ่ายค่าส่ง '+pay+' '+CUR+' ตอนนี้มี '+NF(o.cash)+' '+CUR);xpAdd(o,'mail',3);try{save()}catch(e){}return}
+     if(x.a==='info')return say('โรงส่งสาร ส่งห่อของถึงคนทั่วเมือง ยิ่งไกลค่าส่งยิ่งมาก',1);say(x.t,1)}})}catch(e){er('โรงส่งสาร',e)}};
+ const rcp=i=>n=>{try{const o=D(),j=o.job;if(j&&j.k==='mail'&&j.to===i){const rk=rank(o.xp.mail),pay=Math.floor(j.pay*(1+.1*(rk-1)));o.job=null;earn(o,pay);fxs('paper');fxs('coin');say(RCP[i][0].split(' ')[0]+'รับห่อของแล้ว ได้ '+pay+' '+CUR+' มี '+NF(o.cash)+' '+CUR);xpAdd(o,'mail',3);try{save()}catch(e){}return}
    say(RCP[i][0].split(' ')[0]+'พูดว่า '+RCP[i][1])}catch(e){er('ผู้รับของ',e)}};
 
  /* ---------- โรงน้ำชา ---------- */
@@ -3380,14 +3380,14 @@ try{(()=>{
  const info=(t,L,back)=>open(t,L.map(x=>({t:x})).concat([{t:'กลับ',b:1}]),{rj:'thinfo',ent:x=>{if(x&&x.b)return back();say(x?x.t:'',1)},back,backT:'↩ กลับ'});
  const recLines=o=>o.rec.map(k=>REC[k].n+' ราคา '+REC[k].p+' '+CUR+' ขั้นตอน '+REC[k].s.map(s=>s+' '+STEP[s].n).join(' แล้ว ')+' ใช้ '+Object.keys(REC[k].use).map(q=>SN[q]).join(' ')+' น้ำ และถ่าน');
  const upT=o=>{const u=upOf(o);return u>=UPG.length?'แผงของเจ้าขยายเต็มที่แล้ว รับลูกค้าได้ '+capOf(o)+' คนพร้อมกัน':'ขยายแผง ให้รับลูกค้าได้ '+(capOf(o)+1)+' คนพร้อมกัน ตอนนี้ '+capOf(o)+' คน ค่าขยาย '+UPG[u][0]+' '+CUR+' ต้องมีชื่อเสียงแผง '+UPG[u][1]+' ค่าเช่าเพิ่มรอบละ 8 '+CUR};
- const upDo=()=>{const o=D(),u=upOf(o);if(u>=UPG.length)return say(upT(o),1);if(o.rep<UPG[u][1])return say('ชื่อเสียงแผงยังไม่ถึง '+UPG[u][1]+' ตอนนี้ '+o.rep+' เถ้าแก่เนี้ยหวังยังไม่ให้ขยาย เสิร์ฟให้ได้ 5 ดาวบ่อยๆ ชื่อเสียงจะขึ้น',1);if(o.cash<UPG[u][0])return say('เงินไม่พอค่าขยายแผง ต้องใช้ '+UPG[u][0]+' '+CUR+' เจ้ามี '+NF(o.cash),1);
+ const upDo=()=>{const o=D(),u=upOf(o);if(u>=UPG.length)return say(upT(o),1);if(o.rep<UPG[u][1])return say('ชื่อเสียงแผงต้องถึง '+UPG[u][1]+' ตอนนี้ '+o.rep+' เสิร์ฟให้ได้ 5 ดาวบ่อยๆ',1);if(o.cash<UPG[u][0])return say('เงินไม่พอค่าขยายแผง ต้องใช้ '+UPG[u][0]+' '+CUR+' เจ้ามี '+NF(o.cash),1);
   yn('จ่าย '+UPG[u][0]+' '+CUR+' ขยายแผงให้รับลูกค้าได้ '+(capOf(o)+1)+' คนพร้อมกัน ค่าเช่าเพิ่มรอบละ 8 '+CUR+' ตกลงไหม',()=>{const p=D(),u2=upOf(p);if(SES||u2!==u||u2>=UPG.length||p.rep<UPG[u2][1]||p.cash<UPG[u2][0]){say('ขยายแผงไม่สำเร็จ เงินไม่ถูกหัก',1);return SES?front(0):prep(8)}
-    p.cash-=UPG[u2][0];p.up=u2+1;fxs('build');try{save()}catch(e){}say('ช่างไม้มาต่อโต๊ะและม้านั่งให้แผงของเจ้าแล้ว ตอนนี้รับลูกค้าได้ '+capOf(p)+' คนพร้อมกัน เงินเหลือ '+NF(p.cash)+' '+CUR,1);prep(8)},()=>prep(8))};
+    p.cash-=UPG[u2][0];p.up=u2+1;fxs('build');try{save()}catch(e){}say('ขยายแผงแล้ว รับลูกค้าได้ '+capOf(p)+' คนพร้อมกัน เงินเหลือ '+NF(p.cash)+' '+CUR,1);prep(8)},()=>prep(8))};
  const regLines=o=>PER.map((n,i)=>{const c=numOk(o.pv['p'+i],9999)?o.pv['p'+i]:0;return n+(c>=REGN?' เป็นลูกค้าประจำแล้ว ชอบสั่ง'+REC[FAV[i]].n:' พอใจฝีมือเจ้าแล้ว '+c+' ครั้ง อีก '+(REGN-c)+' ครั้งจะเป็นลูกค้าประจำ')});
  /* เคาน์เตอร์ตอนยังไม่เปิดแผง */
- const prep=idx=>{try{const o=D();const it=[{t:'เปิดแผง ค่าเช่ารอบนี้ '+rentOf(o)+' '+CUR+' เงินที่มี '+NF(o.cash),a:'open'},{t:'สั่งของตามที่แนะนำให้พอขายรอบนี้',a:'need'},{t:'เอาของในตะกร้ามาใช้ที่แผง ใบชาสด '+o.g.leaf+' ใบ ไผ่ฟืน '+o.g.wood+' ท่อน น้ำพุหวาน '+o.g.water+' ถัง',a:'conv'},{t:stockTxt(o),a:'say'},{t:'สมุดสูตรชา '+o.rec.length+' สูตร',a:'rec'},{t:'เรียนสูตรชาใหม่',a:'learn'},{t:'ชื่อเสียงแผง '+o.rep+' จาก 100 เปิดแผงมาแล้ว '+NF(o.days)+' รอบ เสิร์ฟแล้ว '+NF(o.served)+' ถ้วย ฝีมือปรุงชาขั้น '+rank(o.xp.tea)+' '+RKN[rank(o.xp.tea)-1],a:'say'},{t:'วิธีเล่น',a:'how'},{t:upT(o),a:'up'},{t:'ลูกค้าประจำของแผง '+regN(o)+' จาก '+PER.length+' แบบ',a:'regs'}];
+ const prep=idx=>{try{const o=D();const it=[{t:'เปิดแผง ค่าเช่ารอบนี้ '+rentOf(o)+' '+CUR+' เงินที่มี '+NF(o.cash),a:'open'},{t:'สั่งของตามที่แนะนำให้พอขายรอบนี้',a:'need'},{t:'เอาของในตะกร้ามาใช้ที่แผง ใบชา '+o.g.leaf+' ไผ่ฟืน '+o.g.wood+' น้ำพุหวาน '+o.g.water,a:'conv'},{t:stockTxt(o),a:'say'},{t:'สมุดสูตรชา '+o.rec.length+' สูตร',a:'rec'},{t:'เรียนสูตรชาใหม่',a:'learn'},{t:'ชื่อเสียงแผง '+o.rep+' เปิดแล้ว '+NF(o.days)+' รอบ เสิร์ฟ '+NF(o.served)+' ถ้วย ฝีมือปรุงชาขั้น '+rank(o.xp.tea),a:'say'},{t:'วิธีเล่น',a:'how'},{t:upT(o),a:'up'},{t:'ลูกค้าประจำของแผง '+regN(o)+' จาก '+PER.length+' แบบ',a:'regs'}];
    open('เคาน์เตอร์แผงชาของเจ้า',it,{rj:'thprep',ent:x=>{if(!x)return;const p=D();
-     if(x.a==='open'){if(!p.reg){shut();return say('เจ้ายังไม่ได้ขึ้นทะเบียนราษฎร์ ไปที่ศาลาทะเบียนราษฎร์กลางเมืองก่อน')}const r=rentOf(p);if(p.cash<r)return say('เงินไม่พอค่าเช่าแผง ต้องใช้ '+r+' '+CUR+' เจ้ามี '+NF(p.cash)+' ลองหางานในเมืองก่อน',1);if(p.rec.every(k=>lack(p,k).length))return say('ของในแผงไม่พอชงชาสักสูตร สั่งของก่อน',1);
+     if(x.a==='open'){if(!p.reg){shut();return say('ยังไม่ได้ขึ้นทะเบียนราษฎร์ ไปที่ศาลาทะเบียนราษฎร์กลางเมือง')}const r=rentOf(p);if(p.cash<r)return say('เงินไม่พอค่าเช่าแผง ต้องใช้ '+r+' '+CUR+' เจ้ามี '+NF(p.cash),1);if(p.rec.every(k=>lack(p,k).length))return say('ของในแผงไม่พอชงชาสักสูตร สั่งของก่อน',1);
       p.cash-=r;p.days=Math.min(1e7,p.days+1);SES={id:Date.now(),last:Date.now(),act:0,away:0,cust:[],next:2500,served:0,inc:0,tip:0,rent:r,extra:0,streak:0,walk:0,five:0,endSaid:0,deco:p.deco>0?1:0,cap:capOf(p),ev:evNew()};if(p.deco>0)p.deco--;fxs('open');try{save()}catch(e){}say('เปิดแผงแล้ว รอบนี้นานห้านาที จ่ายค่าเช่า '+r+' '+CUR);return front(0)}
      if(x.a==='need')return buyNeed(()=>prep(1));
      if(x.a==='conv')return conv();
@@ -3398,7 +3398,7 @@ try{(()=>{
      say(x.t,1)}},idx|0)}catch(e){er('เคาน์เตอร์',e)}};
  const decoT=o=>'ประดับแผงด้วยช่อดอกโบตั๋น มี '+o.g.bouquet+' ช่อ หนึ่งช่อประดับได้ 3 รอบ ตอนนี้ประดับได้อีก '+o.deco+' รอบ ลูกค้าให้ทิปเพิ่ม 1 ใน 10';
  const conv=()=>{const o=D();open('เอาของในตะกร้ามาใช้ที่แผง',[{t:'คั่วใบชาสด '+o.g.leaf+' ใบ เป็นใบชาหลงจิ่ง ใบชาสด 2 ใบได้ 1 ที่',a:'leaf'},{t:'เทน้ำพุหวาน '+o.g.water+' ถัง ใส่โอ่งของแผง',a:'water'},{t:'เอาไผ่ฟืน '+o.g.wood+' ท่อน มาเป็นเชื้อไฟของแผง',a:'wood'},{t:decoT(o),a:'deco'},{t:'กลับ',a:'b'}],{rj:'thinfo',back:()=>prep(2),backT:'↩ กลับ',ent:x=>{if(!x||x.a==='b')return prep(2);const p=D();
-   if(x.a==='deco'){if(p.g.bouquet<1)return say('ไม่มีช่อดอกโบตั๋นในตะกร้า จัดเองที่เรือนจัดดอกไม้ หรือซื้อจากกิจการของชาวเมือง',1);if(p.deco>96)return say('ดอกไม้ประดับแผงมีพอแล้ว',1);p.g.bouquet--;p.deco+=3;fxs('flower');upd(3,decoT(p));return say('ปักช่อดอกโบตั๋นประดับแผงแล้ว ประดับได้อีก '+p.deco+' รอบ ลูกค้าให้ทิปเพิ่ม 1 ใน 10',1)}
+   if(x.a==='deco'){if(p.g.bouquet<1)return say('ไม่มีช่อดอกโบตั๋นในตะกร้า จัดเองที่เรือนจัดดอกไม้ได้',1);if(p.deco>96)return say('ดอกไม้ประดับแผงมีพอแล้ว',1);p.g.bouquet--;p.deco+=3;fxs('flower');upd(3,decoT(p));return say('ประดับแผงแล้ว อีก '+p.deco+' รอบ ลูกค้าให้ทิปเพิ่ม 1 ใน 10',1)}
    if(x.a==='leaf'){const a=Math.min(Math.floor(p.g.leaf/2),9999-p.stock.lj);if(a<=0)return say(p.g.leaf<2?'ใบชาสดไม่พอ ต้องมีอย่างน้อย 2 ใบ':'ใบชาหลงจิ่งเต็มแผงแล้ว',1);p.g.leaf-=a*2;p.stock.lj+=a;fxs('leaf');upd(0,'คั่วใบชาสด '+p.g.leaf+' ใบ เป็นใบชาหลงจิ่ง ใบชาสด 2 ใบได้ 1 ที่');return say('คั่วใบชาสดได้ใบชาหลงจิ่ง '+a+' ที่ ตอนนี้มี '+NF(p.stock.lj)+' ที่',1)}
    if(x.a==='water'){const a=Math.min(p.g.water,9999-p.stock.water);if(a<=0)return say(p.g.water<1?'ไม่มีน้ำพุหวานในตะกร้า':'น้ำเต็มโอ่งแล้ว',1);p.g.water-=a;p.stock.water+=a;fxs('pour');upd(1,'เทน้ำพุหวาน '+p.g.water+' ถัง ใส่โอ่งของแผง');return say('เติมน้ำพุหวาน '+a+' ที่ ตอนนี้มี '+NF(p.stock.water)+' ที่',1)}
    if(x.a==='wood'){const a=Math.min(p.g.wood,9999-p.stock.coal);if(a<=0)return say(p.g.wood<1?'ไม่มีไผ่ฟืนในตะกร้า':'เชื้อไฟเต็มแผงแล้ว',1);p.g.wood-=a;p.stock.coal+=a;fxs('timber');upd(2,'เอาไผ่ฟืน '+p.g.wood+' ท่อน มาเป็นเชื้อไฟของแผง');return say('เติมเชื้อไฟ '+a+' ที่ ตอนนี้มี '+NF(p.stock.coal)+' ที่',1)}}})};
@@ -3406,22 +3406,22 @@ try{(()=>{
   open('เรียนสูตรชาใหม่ เงินที่มี '+NF(o.cash)+' '+CUR,L.map(k=>({t:REC[k].n+' ขายถ้วยละ '+REC[k].p+' ค่าเรียน '+REC[k].c+' '+CUR+' ต้องมีฝีมือปรุงชาขั้น '+REC[k].rk,k})).concat([{t:'กลับ',k:''}]),{rj:'thinfo',back:()=>prep(5),backT:'↩ กลับ',ent:x=>{if(!x||!x.k)return prep(5);const p=D(),r=REC[x.k];if(p.rec.includes(x.k))return prep(5);if(rank(p.xp.tea)<r.rk)return say('ฝีมือปรุงชายังไม่ถึงขั้น '+r.rk+' ตอนนี้ขั้น '+rank(p.xp.tea),1);if(p.cash<r.c)return say('เงินไม่พอ ต้องใช้ '+r.c+' '+CUR,1);p.cash-=r.c;p.rec.push(x.k);fxs('paper');try{save()}catch(e){}say('เรียนสูตร'+r.n+'แล้ว ขั้นตอน '+r.s.map(s=>STEP[s].n).join(' แล้ว '),1);prep(4)}})};
  /* หน้าแผง: ปุ่มเลข 1 ถึง 9 ความหมายตายตัว */
  const FT=()=>{const left=SES?Math.max(0,Math.ceil((DUR-SES.act)/1000)):0;return['1 รับคำสั่ง รอสั่ง '+cnt('wait')+' คน','2 ชงชา รอชง '+(cnt('ord')+cnt('brew'))+' กา','3 ยกไปเสิร์ฟ พร้อมเสิร์ฟ '+cnt('ready')+' ถ้วย','4 ฟังสถานะสั้นๆ','5 ของในแผง และสั่งของด่วน','6 สมุดสูตรชา','7 สถานะละเอียด','8 วิธีเล่น','9 ปิดแผงเก็บร้าน เหลือเวลา '+left+' วินาที']};
- const front=idx=>{if(!SES)return prep(0);const T=FT();open('หน้าแผงชา',T.map((t,i)=>({t,k:i+1})),{rj:'thfront',dig:d=>frontDo(+d),ent:x=>{if(x)frontDo(x.k)},back:()=>{shut();say('เจ้าถอยออกจากเคาน์เตอร์ แผงพักรับลูกค้า กด Enter ที่เคาน์เตอร์เพื่อกลับมา')},backT:'↩ ถอยออกจากเคาน์เตอร์ แผงพัก'},idx|0)};
+ const front=idx=>{if(!SES)return prep(0);const T=FT();open('หน้าแผงชา',T.map((t,i)=>({t,k:i+1})),{rj:'thfront',dig:d=>frontDo(+d),ent:x=>{if(x)frontDo(x.k)},back:()=>{shut();say('พักรับลูกค้า กด Enter ที่เคาน์เตอร์เพื่อกลับมา')},backT:'↩ ถอยออกจากเคาน์เตอร์ แผงพัก'},idx|0)};
  const frontSync=()=>{if(!(mine('thfront')&&SES))return;const T=FT();let ch=0;mn.items.forEach((x,i)=>{if(T[i]&&x.t!==T[i]){x.t=T[i];ch=1}});if(ch)mn=Object.assign({},mn)};
  const oldest=s=>{let b=null;SES.cust.forEach(c=>{if(c.st===s&&(!b||c.w>b.w))b=c});return b};
  const frontDo=k=>{try{if(!SES)return prep(0);const o=D();
    if(k===1){const c=oldest('wait');if(!c)return say('ไม่มีลูกค้ารอสั่ง',1);return order(c)}
    if(k===2){const c=oldest('brew')||oldest('ord');if(!c)return say('ไม่มีคำสั่งรอชง',1);if(!c.used){const L=lack(o,c.rec);if(L.length)return say('ของไม่พอชง'+REC[c.rec].n+' ขาด '+L.join(' ')+' กด 5 สั่งของด่วน',1);const u=Object.assign({water:1,coal:1},REC[c.rec].use);Object.keys(u).forEach(q=>{o.stock[q]-=u[q]});c.used=1;c.rem=REC[c.rec].s.slice();c.boil=null;c.mist=0}c.st='brew';return brew(c)}
    if(k===3){const c=oldest('ready');if(!c)return say('ยังไม่มีชาพร้อมเสิร์ฟ',1);return serve(c)}
-   if(k===4)return say('รอสั่ง '+cnt('wait')+' คน รอชง '+(cnt('ord')+cnt('brew'))+' กา พร้อมเสิร์ฟ '+cnt('ready')+' ถ้วย เหลือเวลา '+Math.max(0,Math.ceil((DUR-SES.act)/1000))+' วินาที',1);
+   if(k===4)return say('รอสั่ง '+cnt('wait')+' รอชง '+(cnt('ord')+cnt('brew'))+' พร้อมเสิร์ฟ '+cnt('ready')+' เหลือ '+Math.max(0,Math.ceil((DUR-SES.act)/1000))+' วินาที',1);
    if(k===5)return open('ของในแผง',[{t:stockTxt(o),a:'say'},{t:'สั่งของด่วนตามที่ขาด',a:'need'},{t:'กลับหน้าแผง',a:'b'}],{rj:'thinfo',back:()=>front(4),backT:'↩ กลับหน้าแผง',ent:x=>{if(!x)return;if(x.a==='need')return buyNeed(()=>front(4));if(x.a==='b')return front(4);say(x.t,1)}});
    if(k===6)return info('สมุดสูตรชา',recLines(o),()=>front(5));
-   if(k===7)return say('รอบนี้เสิร์ฟแล้ว '+SES.served+' ถ้วย รายรับ '+SES.inc+' ทิป '+SES.tip+' ค่าเช่า '+SES.rent+' ค่าของด่วน '+SES.extra+' ลูกค้าเดินออก '+SES.walk+' คน เสิร์ฟ 5 ดาวติดกัน '+SES.streak+' ถ้วย ชื่อเสียง '+o.rep+' เงิน '+NF(o.cash)+' '+CUR+' แผงรับลูกค้าได้ '+sesCap()+' คนพร้อมกัน ลูกค้าประจำ '+regN(o)+' แบบ',1);
+   if(k===7)return say('เสิร์ฟแล้ว '+SES.served+' ถ้วย รายรับ '+SES.inc+' ทิป '+SES.tip+' ลูกค้าเดินออก '+SES.walk+' ชื่อเสียง '+o.rep+' เงิน '+NF(o.cash)+' '+CUR,1);
    if(k===8)return info('วิธีเล่นแผงชา',HOW,()=>front(7));
    if(k===9)return yn('ปิดแผงเก็บร้านตอนนี้ใช่ไหม ลูกค้าที่เหลือจะกลับไป',()=>sesEnd('เจ้าปิดแผงเก็บร้าน'),()=>front(8))}catch(e){er('หน้าแผง',e)}};
  const order=c=>{const it=[{t:PER[c.per]+' พูดว่า: '+c.line,k:''}].concat(c.opt.map((k,i)=>({t:(i+1)+' '+REC[k].n,k})));
   const pickO=k=>{if(!SES||!SES.cust.includes(c)||c.st!=='wait')return front(0);if(k===c.rec){c.st='ord';fxs('write');say('จดคำสั่ง '+REC[k].n+' ให้'+PER[c.per]+'แล้ว',1);return front(1)}
-   SES.cust.splice(SES.cust.indexOf(c),1);SES.walk++;SES.streak=0;const o=D();o.rep=Math.max(0,o.rep-1);fxs('leave',seatPan(c));say('จดผิด '+PER[c.per]+'บอกว่าไม่ได้สั่งอย่างนั้น แล้วเดินออกไป ชื่อเสียงลด',1);front(0)};
+   SES.cust.splice(SES.cust.indexOf(c),1);SES.walk++;SES.streak=0;const o=D();o.rep=Math.max(0,o.rep-1);fxs('leave',seatPan(c));say('จดผิด '+PER[c.per]+'เดินออกไป ชื่อเสียงลด',1);front(0)};
   open('รับคำสั่ง',it,{rj:'thord',dig:d=>{const i=+d-1;if(i>=0&&i<c.opt.length)pickO(c.opt[i]);else say('กดเลข 1 ถึง '+c.opt.length,1)},ent:x=>{if(!x)return;if(!x.k)return say(x.t,1);pickO(x.k)},back:()=>front(0),backT:'↩ กลับหน้าแผง'})};
  const brewItems=c=>{const it=c.rem.map(s=>({t:s+' '+(s===1&&c.boil&&!c.boil.off?'ยกกาลงจากเตา ฟังเสียงน้ำเดือดก่อน':STEP[s].n),s}));it.push({t:'ดูสูตร'+REC[c.rec].n,a:'rec'},{t:'เททิ้งแล้วเริ่มชงใหม่ ใช้ของชุดใหม่',a:'redo'});return it};
  const brew=c=>open('ชง'+REC[c.rec].n+'ให้'+PER[c.per]+' กดเลขเลือกขั้นตอน กด Escape พักกานี้ไว้ก่อน',brewItems(c),{rj:'thbrew',cid:c.id,dig:d=>brewDo(c,+d),ent:x=>{if(!x)return;if(x.s)return brewDo(c,x.s);if(x.a==='rec')return say(REC[c.rec].n+' ขั้นตอน '+REC[c.rec].s.map(s=>s+' '+STEP[s].n).join(' แล้ว '),1);if(x.a==='redo'){c.used=0;c.rem=REC[c.rec].s.slice();c.boil=null;c.mist=0;c.st='ord';fxs('dump',null,'brew');blSync();say('เทชากานี้ทิ้งแล้ว กด 2 เพื่อเริ่มชงใหม่',1);return front(1)}},back:()=>{say('พักกานี้ไว้ก่อน',1);front(0)},backT:'↩ พักกานี้ไว้ กลับหน้าแผง'});
@@ -3429,7 +3429,7 @@ try{(()=>{
    if(d===1&&c.boil&&!c.boil.off&&need===1){const b=c.boil;b.off=1;if(now<b.ready){c.mist++;say('ยกกาลงเร็วไป น้ำยังไม่เดือด ชาจะจืด เสียดาวหนึ่งดวง',1)}else if(now>b.ready+6000){c.mist++;say('น้ำเดือดนานเกินไป น้ำแก่ ชาจะฝาด เสียดาวหนึ่งดวง',1)}else say('ยกกาลงตอนน้ำเดือดพอดี',1);fxs('lift',null,'brew');c.rem.shift();blSync();return brewNext(c)}
    if(!(d>=1&&d<=9))return;if(!c.rem.includes(d))return say(all.includes(d)?'ขั้น'+STEP[d].n+'ทำไปแล้ว':'สูตรนี้ไม่มีขั้น'+STEP[d].n,1);
    if(d!==need){c.mist++;if(c.mist>=3){c.pen++;c.used=0;c.rem=all.slice();c.boil=null;c.mist=0;c.st='ord';fxs('dump',null,'brew');blSync();say('พลาดครบสามครั้ง ชากานี้เสีย ต้องเริ่มชงใหม่ด้วยของชุดใหม่',1);return front(1)}return say('ผิดลำดับ ต้อง'+STEP[need].n+'ก่อน พลาดแล้ว '+c.mist+' ครั้ง',1)}
-   if(d===1){c.boil={ready:now+rnd(3000,7000),off:0,cueT:0};fxs('fire',null,'brew');say('ตั้งกาบนเตาถ่านแล้ว ฟังเสียงน้ำเดือด แล้วกด 1 อีกครั้งเพื่อยกลง',1);if(mine('thbrew')&&mn.items[0]&&mn.items[0].s===1){mn.items[0].t='1 ยกกาลงจากเตา ฟังเสียงน้ำเดือดก่อน';mn=Object.assign({},mn)}return}
+   if(d===1){c.boil={ready:now+rnd(3000,7000),off:0,cueT:0};fxs('fire',null,'brew');say('ตั้งกาแล้ว ฟังเสียงน้ำเดือด แล้วกด 1 ยกลง',1);if(mine('thbrew')&&mn.items[0]&&mn.items[0].s===1){mn.items[0].t='1 ยกกาลงจากเตา ฟังเสียงน้ำเดือดก่อน';mn=Object.assign({},mn)}return}
    fxs(STEP[d].sn,null,'brew');c.rem.shift();say(STEP[d].ok,1);brewNext(c)}catch(e){er('ชงชา',e)}};
  const brewNext=c=>{if(!c.rem.length){c.st='ready';fxs('pot',null,'brew',brewTail(),1);say('ชง'+REC[c.rec].n+'เสร็จ พร้อมเสิร์ฟ',1);return front(2)}brew(c)};
  const serve=c=>{try{const o=D(),r=REC[c.rec];let stars=5-c.pen-c.mist-(c.w>c.pat*.6?1:0);stars=Math.max(1,Math.min(5,stars));const pay=stars>=3?r.p:Math.ceil(r.p/2);let tip=stars===5?Math.ceil(r.p*.3):stars===4?Math.ceil(r.p*.15):0;
@@ -3437,11 +3437,11 @@ try{(()=>{
    if(tip>0)tip=Math.ceil(tip*(1+(o.robe?.2:0)+(SES.deco?.1:0)+(c.reg?.2:0)+(evOn('story')?.3:0)));/* รอบ 201: ชุดผ้าไหมและช่อดอกไม้ประดับแผงเพิ่มทิป รอบ 202: ลูกค้าประจำและช่วงนักเล่านิทานเพิ่มทิป */
    let newReg=0;if(stars>=4&&o.pv&&c.per>=0&&c.per<PER.length){const pk='p'+c.per,b0=numOk(o.pv[pk],9999)?o.pv[pk]:0;o.pv[pk]=Math.min(9999,b0+1);if(b0+1===REGN)newReg=1}
    SES.cust.splice(SES.cust.indexOf(c),1);earn(o,pay+tip);SES.served++;SES.inc+=pay;SES.tip+=tip;o.served=Math.min(1e9,o.served+1);{const sp=seatPan(c);fxs('serve',sp,'brew');if(tip>0)fxs(stars===5&&SES.streak>=2?'tip2':'tip',sp);fxs('sip',sp)}
-   say('เสิร์ฟ'+r.n+'ให้'+PER[c.per]+' ได้ '+stars+' ดาว รับ '+pay+' '+CUR+(tip?' ทิป '+tip:'')+(SES.streak>=2?' 5 ดาวติดกัน '+SES.streak+' ถ้วย':''),1);xpAdd(o,'tea',stars===5?3:2);if(newReg)say(PER[c.per]+'ติดใจฝีมือชงชาของเจ้า กลายเป็นลูกค้าประจำของแผงแล้ว ต่อไปจะรอได้นานขึ้นและให้ทิปเพิ่ม 2 ใน 10');front(cnt('wait')?0:cnt('ord')+cnt('brew')?1:cnt('ready')?2:0)}catch(e){er('เสิร์ฟ',e)}};
+   say('เสิร์ฟ'+r.n+'แล้ว '+stars+' ดาว ได้ '+pay+' '+CUR+(tip?' ทิป '+tip:'')+(SES.streak>=2?' 5 ดาวติดกัน '+SES.streak+' ถ้วย':''),1);xpAdd(o,'tea',stars===5?3:2);if(newReg)say(PER[c.per]+'เป็นลูกค้าประจำของแผงแล้ว รอได้นานขึ้น ทิปเพิ่ม 2 ใน 10');front(cnt('wait')?0:cnt('ord')+cnt('brew')?1:cnt('ready')?2:0)}catch(e){er('เสิร์ฟ',e)}};
  const sesEnd=why=>{try{if(!SES)return;const s=SES;SES=null;blStop();{const z=zNow();if(z&&z.id===ZT)fxs('close')}if(mine('th')||mine('yn'))shut();const o=D(),profit=s.inc+s.tip-s.rent-s.extra;try{save()}catch(e){}
-   say(why+' สรุปรอบนี้ เสิร์ฟ '+s.served+' ถ้วย ได้ 5 ดาว '+s.five+' ถ้วย รายรับ '+s.inc+' ทิป '+s.tip+' ค่าเช่า '+s.rent+' ค่าของด่วน '+s.extra+(profit>=0?' กำไร '+profit:' ขาดทุน '+(-profit))+' '+CUR+' ลูกค้าเดินออก '+s.walk+' คน ชื่อเสียงแผง '+o.rep+' เงินที่มี '+NF(o.cash)+' '+CUR)}catch(e){er('ปิดแผง',e);SES=null}};
+   say(why+' เสิร์ฟ '+s.served+' ถ้วย ได้ 5 ดาว '+s.five+' รายรับ '+s.inc+' ทิป '+s.tip+(profit>=0?' กำไร '+profit:' ขาดทุน '+(-profit))+' '+CUR+' ลูกค้าเดินออก '+s.walk+' ชื่อเสียง '+o.rep+' เงิน '+NF(o.cash))}catch(e){er('ปิดแผง',e);SES=null}};
  const counter=()=>{try{if(SES)return front(cnt('wait')?0:cnt('brew')+cnt('ord')?1:cnt('ready')?2:0);prep(0)}catch(e){er('เคาน์เตอร์',e)}};
- const keeper=n=>say('เถ้าแก่เนี้ยหวังผู้ดูแลโรงน้ำชาพูดว่า แผงว่างมีให้เช่าเป็นรอบ ไปที่เคาน์เตอร์แผงชาของเจ้าแล้วกด Enter ค่าเช่าขึ้นตามชื่อเสียงของแผง ชงให้ถูกสูตร ลูกค้าจะกลับมาอีก');
+ const keeper=n=>say('เถ้าแก่เนี้ยหวัง: เช่าแผงที่เคาน์เตอร์แผงชา กด Enter ชงให้ถูกสูตร ลูกค้าจะกลับมาอีก');
  /* ตัวเดินเวลาของแผงชาและการตกปลา ทุกครึ่งวินาที */
  setInterval(()=>{try{const now=Date.now();preTick(now);
    if(S.fl&&at()){S.fl=false;try{flyFx(false)}catch(e){}}/* บนดาวนี้ไม่มีใครอยู่บนฟ้าได้ (กรณีถูกย้ายตัวมาทั้งที่ยังเหาะ) */
@@ -3464,17 +3464,17 @@ try{(()=>{
  const eatT=(o,k)=>EAT[k].v+GN[k][0]+' มี '+o.g[k]+' '+GN[k][1]+' แรงกายเพิ่ม '+EAT[k].st+' ความอิ่มเพิ่ม '+EAT[k].f;
  const bodyT=o=>'แรงกาย '+o.st+' จาก 100 ความอิ่ม '+o.full+' จาก 100';
  const robeT=o=>o.robe?'เจ้าสวมชุดผ้าไหมปักลายอยู่ ลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10':'สวมชุดผ้าไหมปักลาย มี '+o.g.robe+' ชุด สวมแล้วลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10';
- const eat=k=>{const o=D(),e=EAT[k];stUp(o);fullUp(o);if(o.g[k]<1){say('ไม่มี'+GN[k][0]+'ในตะกร้า ทำเองที่'+(k==='balm'?'เตาปรุงยาหลังร้านยา':'ครัวริมท่า')+' หรือซื้อจากกิจการของชาวเมือง',1);return 0}
+ const eat=k=>{const o=D(),e=EAT[k];stUp(o);fullUp(o);if(o.g[k]<1){say('ไม่มี'+GN[k][0]+'ในตะกร้า ทำเองได้ที่'+(k==='balm'?'เตาปรุงยาหลังร้านยา':'ครัวริมท่า'),1);return 0}
    if(o.st>=100){say('แรงกายเต็ม 100 อยู่แล้ว เก็บไว้'+e.v+'ตอนเหนื่อยดีกว่า',1);return 0}
-   if(o.full+e.f>100){say('ยังอิ่มอยู่ ความอิ่ม '+o.full+' จาก 100 '+e.v+'เพิ่มไม่ไหว ความอิ่มลดเองหกวินาทีต่อหนึ่งแต้ม',1);return 0}
+   if(o.full+e.f>100){say('ยังอิ่มอยู่ ความอิ่ม '+o.full+' จาก 100',1);return 0}
    o.g[k]--;o.full+=e.f;o.st=Math.min(100,o.st+e.st);fxs(e.sn);say(e.v+GN[k][0]+'แล้ว '+bodyT(o)+' เหลือ '+o.g[k]+' '+GN[k][1],1);return 1};
  const useMenu=()=>{try{const o=D();stUp(o);fullUp(o);const it=EK.map(k=>({t:eatT(o,k),k}));it.push({t:robeT(o),k:'robe'},{t:bodyT(o),k:''},{t:'กลับสมุดอาชีพ',k:'b'});
    open('กินและใช้ของในตะกร้า',it,{rj:'use',back:()=>book(),backT:'↩ กลับสมุดอาชีพ',ent:x=>{if(!x)return;if(x.k==='b')return book();const p=D();stUp(p);fullUp(p);if(!x.k)return say(bodyT(p),1);
-     if(x.k==='robe'){if(p.robe)return say(robeT(p),1);if(p.g.robe<1)return say('ไม่มีชุดผ้าไหมปักลายในตะกร้า ตัดเย็บเองที่โรงทอผ้าและตัดเย็บ หรือซื้อจากกิจการของชาวเมือง',1);p.g.robe--;p.robe=1;fxs('snip');upd(EK.length,robeT(p));try{save()}catch(e){}return say('เจ้าสวมชุดผ้าไหมปักลายแล้ว ต่อไปลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10',1)}
+     if(x.k==='robe'){if(p.robe)return say(robeT(p),1);if(p.g.robe<1)return say('ไม่มีชุดผ้าไหมปักลายในตะกร้า ตัดเย็บเองได้ที่โรงทอผ้า',1);p.g.robe--;p.robe=1;fxs('snip');upd(EK.length,robeT(p));try{save()}catch(e){}return say('สวมชุดผ้าไหมปักลายแล้ว ลูกค้าแผงชาให้ทิปเพิ่ม 2 ใน 10',1)}
      if(eat(x.k)){EK.forEach((k,i)=>upd(i,eatT(p,k)));upd(EK.length+1,bodyT(p))}}})}catch(e){er('ใช้ของ',e)}};
  const COLK=GK.concat(['bath']),COLM=[[6,40],[12,120],[COLK.length,300]];
  const colN=o=>COLK.filter(k=>o.seen[k]===1).length;
- const colChk=o=>{const n=colN(o);while(o.col<COLM.length&&n>=COLM[o.col][0]){const m=COLM[o.col];o.col++;earn(o,m[1]);fxs('bellnote0');say('สมุดสะสมของเจ้ามีของครบ '+m[0]+' ชนิด สมาคมการค้ามอบรางวัล '+m[1]+' '+CUR)}};
+ const colChk=o=>{const n=colN(o);while(o.col<COLM.length&&n>=COLM[o.col][0]){const m=COLM[o.col];o.col++;earn(o,m[1]);fxs('bellnote0');say('สมุดสะสมครบ '+m[0]+' ชนิด ได้รางวัล '+m[1]+' '+CUR)}};
  const colTick=o=>{let ch=0;GK.forEach(k=>{if(o.g[k]>0&&o.seen[k]!==1){o.seen[k]=1;ch=1}});if(ch)colChk(o);return ch};
  const colT=o=>{const miss=COLK.filter(k=>o.seen[k]!==1);return 'สมุดสะสม เคยมีของแล้ว '+colN(o)+' จาก '+COLK.length+' ชนิด'+(miss.length?' ยังขาด '+miss.map(k=>itN(k)).join(' '):' ครบทุกชนิดแล้ว')};
 
@@ -3519,40 +3519,40 @@ try{(()=>{
  const nerr=(w,e)=>{BZ.fail++;const m=String((e&&e.message)||e);BZ.lastErr=w+' '+m;if(/permission/i.test(m)){BZ.perm++;BZ.permT=Date.now()}};
  /* ทำรายการกับเซิร์ฟเวอร์ทีละรายการ quiet = งานเบื้องหลัง ไม่พูดเมื่อไม่ว่างหรือผิดพลาด คืน 1 เมื่อสำเร็จ */
  const run=async(w,fn,quiet)=>{if(BZ.busy){if(!quiet)say('กำลังทำรายการก่อนหน้าอยู่ รอสักครู่แล้วกดใหม่',1);return 0}if(!MPx()||!uOk(myU())){if(!quiet)say('ตอนนี้ติดต่อสมาคมการค้าไม่ได้ ต้องต่ออินเทอร์เน็ตก่อน',1);return 0}
-   const tk=BZ.seq=(BZ.seq|0)%1e9+1;BZ.busy=tk;BZ.busyT=Date.now();try{await fn();BZ.ok++;return 1}catch(e){nerr(w,e);if(!quiet)say('ทำรายการไม่สำเร็จ ติดต่อสมาคมการค้าไม่ได้ เงินและของของเจ้าไม่เปลี่ยน ลองใหม่อีกครั้ง',1);return 0}finally{if(BZ.busy===tk)BZ.busy=0/* ปลดเฉพาะล็อกของรายการนี้ ถ้าตัวซ่อมปลดไปแล้วและมีรายการใหม่ถือล็อกอยู่ ห้ามปลดของรายการใหม่ */}};
+   const tk=BZ.seq=(BZ.seq|0)%1e9+1;BZ.busy=tk;BZ.busyT=Date.now();try{await fn();BZ.ok++;return 1}catch(e){nerr(w,e);if(!quiet)say('ทำรายการไม่สำเร็จ เงินและของไม่เปลี่ยน ลองใหม่อีกครั้ง',1);return 0}finally{if(BZ.busy===tk)BZ.busy=0/* ปลดเฉพาะล็อกของรายการนี้ ถ้าตัวซ่อมปลดไปแล้วและมีรายการใหม่ถือล็อกอยู่ ห้ามปลดของรายการใหม่ */}};
  const pubNow=async()=>{const o=D(),b=o.biz,u=myU();const w=1150-(Date.now()-BZ.pubT);if(w>0)await slp(w);BZ.pubT=Date.now();
    if(!b)await dbSet('mapchat/rjbiz/'+u,null);else await dbSet('mapchat/rjbiz/'+u,{n:cleanN(S.pname,24)||'ชาวเมือง',tt:b.n,m:enc(b),t:TSV()});BZ.pubT=Date.now();BZ.pubNeed=0;BZ.pubFail=0;BZ.mk=null};
  /* รับเงินจากยอดขาย: นับจากยอดสูงสุดที่เคยเห็น (seen) ผู้ซื้อที่ถอยยอดคืนทีหลังไม่ทำให้เจ้าของเสียเงิน และไม่ได้เงินซ้ำ */
  const credit=(o,L,sum)=>{const s=Math.min(L.put,Math.max(0,Math.floor(+sum||0)));L.sold=s;const d=s-L.seen;if(d<=0)return null;L.seen=s;const inc=d*L.p,net=inc-Math.floor(inc*5/100),b=o.biz;earn(o,net);if(b){b.inc=Math.min(1e9,b.inc+net);b.cnt=Math.min(1e9,b.cnt+d)}xpAdd(o,'trade',d);return{d,net}};
- const soldSay=(o,b,L)=>{if(!L.length)return;let net=0;L.forEach(e=>{net+=e[1].net});fxs('bell');fxs('coin');say('กิจการ '+b.n+' ของเจ้าขาย'+L.map(e=>itN(e[0])+' '+e[1].d+' '+itU(e[0])).join(' ')+' รับเงิน '+net+' '+CUR+' หลังหักค่าธรรมเนียมตลาด 5 ใน 100 ตอนนี้มี '+NF(o.cash)+' '+CUR)};
+ const soldSay=(o,b,L)=>{if(!L.length)return;let net=0;L.forEach(e=>{net+=e[1].net});fxs('bell');fxs('coin');say('กิจการ '+b.n+' ขาย'+L.map(e=>itN(e[0])+' '+e[1].d+' '+itU(e[0])).join(' ')+' ได้ '+net+' '+CUR+' หลังหักค่าธรรมเนียม มี '+NF(o.cash))};
  const pollAll=async()=>{const o=D(),b=o.biz,u=myU();if(!b)return;const got=[];for(const L of b.lots.slice()){const node=await dbGet('bossdmg/'+lotKey(u,L.k,L.lot));if(S.rj200!==o||o.biz!==b||!b.lots.includes(L))continue;const c=credit(o,L,sumOf(node,'').sum);if(c)got.push([L.k,c])}BZ.pollT=Date.now();if(got.length){soldSay(o,b,got);try{save()}catch(e){}}};
  const newLot=async(o,k,p)=>{const u=myU();let n=Math.max(0,Math.floor(+o.lotn[k]||0));for(let i=0;i<8;i++){n++;if(n>LOTMAX)throw new Error('เลขแผงเต็ม');o.lotn[k]=n;const node=await dbGet('bossdmg/'+lotKey(u,k,n));if(sumOf(node,'').sum===0)return{k,lot:n,put:0,p,seen:0,sold:0}}throw new Error('หาเลขแผงว่างไม่ได้')};
  const canPut=(o,k)=>k==='bath'?Math.min(...Object.keys(SVC.bath.use).map(q=>Math.floor(o.g[q]/SVC.bath.use[q])),Math.floor(o.st/SVC.bath.st)):o.g[k];
  const takeFor=(o,k,n)=>{const m=Math.min(n,canPut(o,k));if(m<1)return 0;if(k==='bath'){Object.keys(SVC.bath.use).forEach(q=>{o.g[q]-=SVC.bath.use[q]*m});o.st-=SVC.bath.st*m}else o.g[k]-=m;return m};
  const opAdd=(k,n,after)=>run('วางของ',async()=>{const o=D(),b=o.biz;if(!b||!BT[b.ty].L.includes(k))return;stUp(o);let L=b.lots.find(x=>x.k===k);
    if(canPut(o,k)<1){say(k==='bath'?'ของไม่พอเตรียม'+itN(k)+' ต้องมี '+useT(SVC.bath.use)+' และแรงกาย '+SVC.bath.st:'ไม่มี'+itN(k)+'ในตะกร้า',1);return}
-   if(!L){if(b.lots.length>=MAXL){say('แผงวางของได้ไม่เกิน '+MAXL+' อย่าง เก็บของอย่างอื่นกลับก่อน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('ป้ายแผงของ'+itN(k)+'ถูกเปลี่ยนครบจำนวนครั้งที่สมาคมการค้าออกให้แล้ว วางขายของชนิดนี้ไม่ได้อีก',1);return}L=await newLot(o,k,pDef(k));if(S.rj200!==o||o.biz!==b||b.lots.some(x=>x.k===k))return;b.lots.push(L)}
+   if(!L){if(b.lots.length>=MAXL){say('แผงวางของได้ไม่เกิน '+MAXL+' อย่าง เก็บของอย่างอื่นกลับก่อน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('เปลี่ยนป้าย'+itN(k)+'ครบจำนวนครั้งแล้ว วางขายไม่ได้อีก',1);return}L=await newLot(o,k,pDef(k));if(S.rj200!==o||o.biz!==b||b.lots.some(x=>x.k===k))return;b.lots.push(L)}
    const m=takeFor(o,k,Math.min(n,9999-L.put));if(m<1){say('แผงนี้วาง'+itN(k)+'สะสมเต็มแล้ว เก็บกลับแล้ววางใหม่',1);return}
    L.put+=m;fxs(k==='bath'?'splash':'carry');try{save()}catch(e){}BZ.pubNeed=1;
-   say((k==='bath'?'เตรียม':'วาง')+itN(k)+' '+m+' '+itU(k)+(k==='bath'?'ไว้ให้บริการ':'ขึ้นแผง')+' ราคา'+itU(k)+'ละ '+L.p+' '+CUR+' บนแผงเหลือ '+(L.put-L.sold)+' '+itU(k),1)}).then(r=>{if(after)after(r)});
+   say((k==='bath'?'เตรียม':'วาง')+itN(k)+' '+m+' '+itU(k)+' ราคา'+itU(k)+'ละ '+L.p+' '+CUR+' บนแผงเหลือ '+(L.put-L.sold)+' '+itU(k),1)}).then(r=>{if(after)after(r)});
  /* ถอนแผงของหนึ่งชนิด: ถอดจากป้ายร้านก่อน รอครู่หนึ่ง แล้วนับยอดขายสุดท้าย คืนจำนวนที่เหลือ ถ้าพลาดกลางทาง แผงกลับไปอยู่บนป้ายตามเดิม */
  const pull=async(o,b,L)=>{const u=myU(),keep=b.lots;b.lots=keep.filter(x=>x!==L);try{await pubNow();await slp(700);const node=await dbGet('bossdmg/'+lotKey(u,L.k,L.lot));const c=credit(o,L,sumOf(node,'').sum);if(c)soldSay(o,b,[[L.k,c]]);return L.put-L.sold}catch(e){if(o.biz===b){b.lots=keep;BZ.pubNeed=1}throw e}};
  const opTake=(k,after)=>run('เก็บของกลับ',async()=>{const o=D(),b=o.biz,L=b&&b.lots.find(x=>x.k===k);if(!L){say('ไม่มี'+itN(k)+'บนแผง',1);return}
    if(k!=='bath'&&o.g[k]+(L.put-L.sold)>999){say('ตะกร้าใส่'+itN(k)+'ไม่พอ เอาของในตะกร้าไปขายหรือใช้ก่อน',1);return}
    say('กำลังเก็บของลงจากแผง รอสักครู่');const rem=await pull(o,b,L);if(k!=='bath')o.g[k]=Math.min(999,o.g[k]+rem);try{save()}catch(e){}fxs('crate');
-   say(k==='bath'?'เลิกให้บริการอาบน้ำแล้ว น้ำร้อนที่เตรียมไว้ '+rem+' รอบเททิ้ง':'เก็บ'+itN(k)+' '+rem+' '+itU(k)+'กลับเข้าตะกร้าแล้ว',1)}).then(r=>{if(after)after(r)});
- const opPrice=(k,p,after)=>run('ตั้งราคา',async()=>{const o=D(),b=o.biz,L=b&&b.lots.find(x=>x.k===k);if(!L)return;if(p===L.p){say('ราคาเท่าเดิม ไม่ได้เปลี่ยน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('ป้ายแผงของ'+itN(k)+'ถูกเปลี่ยนครบจำนวนครั้งที่สมาคมการค้าออกให้แล้ว เปลี่ยนราคาไม่ได้อีก',1);return}
+   say(k==='bath'?'เลิกให้บริการอาบน้ำแล้ว น้ำร้อน '+rem+' รอบเททิ้ง':'เก็บ'+itN(k)+' '+rem+' '+itU(k)+'กลับเข้าตะกร้าแล้ว',1)}).then(r=>{if(after)after(r)});
+ const opPrice=(k,p,after)=>run('ตั้งราคา',async()=>{const o=D(),b=o.biz,L=b&&b.lots.find(x=>x.k===k);if(!L)return;if(p===L.p){say('ราคาเท่าเดิม ไม่ได้เปลี่ยน',1);return}if((o.lotn[k]||0)>=LOTMAX){say('เปลี่ยนป้าย'+itN(k)+'ครบจำนวนครั้งแล้ว เปลี่ยนราคาไม่ได้อีก',1);return}
    say('กำลังเปลี่ยนป้ายราคา รอสักครู่');const rem=await pull(o,b,L);let N=null;
    /* เปิดแผงเลขใหม่ไม่ได้ (เน็ตสะดุดหรือเลขแผงเต็ม): วางแผงเดิมกลับที่เดิม ราคาเดิม จำนวนเดิม ของและรอบอาบน้ำที่เตรียมไว้ต้องไม่หาย แผงเดิมราคาและจำนวนไม่เปลี่ยน ผู้ซื้อจึงซื้อต่อได้ตามปกติ */
-   try{N=await newLot(o,k,p)}catch(e){if(S.rj200===o&&o.biz===b&&!b.lots.some(x=>x.k===k))b.lots.push(L);try{save()}catch(x){}BZ.pubNeed=1;nerr('ตั้งราคา',e);say('เปลี่ยนป้ายราคาไม่สำเร็จ '+itN(k)+'ยังอยู่บนแผงในราคาเดิม ลองใหม่อีกครั้ง',1);return}
+   try{N=await newLot(o,k,p)}catch(e){if(S.rj200===o&&o.biz===b&&!b.lots.some(x=>x.k===k))b.lots.push(L);try{save()}catch(x){}BZ.pubNeed=1;nerr('ตั้งราคา',e);say('เปลี่ยนราคา'+itN(k)+'ไม่สำเร็จ ยังเป็นราคาเดิม ลองใหม่อีกครั้ง',1);return}
    N.put=rem;if(S.rj200===o&&o.biz===b&&!b.lots.some(x=>x.k===k))b.lots.push(N);try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');
    say('ตั้งราคา'+itN(k)+'ใหม่เป็น'+itU(k)+'ละ '+p+' '+CUR+' บนแผงมี '+rem+' '+itU(k),1)}).then(r=>{if(after)after(r)});
  const opClose=()=>run('ปิดกิจการ',async()=>{const o=D(),b=o.biz;if(!b)return;const over=b.lots.find(L=>L.k!=='bath'&&o.g[L.k]+(L.put-L.sold)>999);
-   if(over){say('ตะกร้าใส่'+itN(over.k)+'ไม่พอ ปิดกิจการไม่ได้ เอาของในตะกร้าไปขายก่อน',1);return}
+   if(over){say('ตะกร้าใส่'+itN(over.k)+'ไม่พอ ขายของในตะกร้าก่อน',1);return}
    say('กำลังเก็บร้าน รอสักครู่');const u=myU(),lots=b.lots.slice(),w=1150-(Date.now()-BZ.pubT);if(w>0)await slp(w);BZ.pubT=Date.now();
    try{await dbSet('mapchat/rjbiz/'+u,null);BZ.pubT=Date.now();BZ.mk=null;await slp(700);const nodes=[];for(const L of lots)nodes.push(await dbGet('bossdmg/'+lotKey(u,L.k,L.lot)));
      const got=[];lots.forEach((L,i)=>{const c=credit(o,L,sumOf(nodes[i],'').sum);if(c)got.push([L.k,c]);if(L.k!=='bath')o.g[L.k]=Math.min(999,o.g[L.k]+(L.put-L.sold))});soldSay(o,b,got)}catch(e){BZ.pubNeed=1;throw e}
-   o.biz=null;try{save()}catch(e){}fxs('paper');say('ปิดกิจการ '+b.n+' แล้ว ของที่เหลือบนแผงกลับเข้าตะกร้า รายได้รวมตลอดมา '+NF(b.inc)+' '+CUR)});
+   o.biz=null;try{save()}catch(e){}fxs('paper');say('ปิดกิจการ '+b.n+' แล้ว ของบนแผงกลับเข้าตะกร้า รายได้รวม '+NF(b.inc)+' '+CUR)});
  /* ---- ฝั่งผู้ซื้อ ---- */
  const deliver=(o,k)=>{if(k==='bath'){stUp(o);o.st=Math.min(100,o.st+SVC.bath.gain);o.bathT=Date.now();if(o.seen.bath!==1){o.seen.bath=1;colChk(o)}}else{o.g[k]=Math.min(999,o.g[k]+1);colTick(o)}};
  const finalize=o=>{const q=o.pend;if(!q)return 0;const pay=Math.min(o.cash,q.p);o.cash-=pay;o.spent=Math.min(1e9,o.spent+pay);deliver(o,q.k);o.pend=null;try{save()}catch(e){}return pay};
@@ -3564,32 +3564,32 @@ try{(()=>{
    try{await dbSet(path+'/'+me,{d:a.mine+1,t:TSV()});
      const rr=await Promise.all([dbGet('mapchat/rjbiz/'+shop.u),dbGet(path)]),s2=dec(shop.u,rr[0]),L2=s2&&s2.lots.find(x=>x.k===L.k&&x.lot===L.lot),b2=sumOf(rr[1],me);
      if(!L2||L2.p!==L.p||!winOf(rr[1],me,L2.put)){await dbSet(path+'/'+me,a.mine>0?{d:a.mine,t:TSV()}:null);o.pend=null;try{save()}catch(e){}L.rem=L2&&L2.p===L.p?Math.max(0,L2.put-(b2.sum-1)):0;
-       say(!L2?'กิจการนี้เพิ่งเก็บ'+itN(L.k)+'ลงจากแผง ซื้อไม่ทัน เงินไม่ถูกหัก':L2.p!==L.p?'กิจการนี้เพิ่งเปลี่ยนราคา'+itN(L.k)+' ซื้อไม่ทัน เงินไม่ถูกหัก เปิดดูกิจการนี้ใหม่เพื่อฟังราคาล่าสุด':'มีคนซื้อ'+itN(L.k)+'ชิ้นสุดท้ายตัดหน้าไป เงินไม่ถูกหัก',1);return}
+       say(!L2?'กิจการนี้เพิ่งเก็บ'+itN(L.k)+'ลงจากแผง เงินไม่ถูกหัก':L2.p!==L.p?'กิจการนี้เพิ่งเปลี่ยนราคา'+itN(L.k)+' เงินไม่ถูกหัก เปิดดูราคาใหม่':'มีคนซื้อ'+itN(L.k)+'ชิ้นสุดท้ายไปก่อน เงินไม่ถูกหัก',1);return}
      L.rem=Math.max(0,L2.put-b2.sum)}
-   catch(e){nerr('ซื้อของ',e);say('การเชื่อมต่อสะดุดระหว่างซื้อ เกมจะตรวจกับสมาคมการค้าให้เองว่าซื้อสำเร็จหรือไม่ เงินจะถูกหักเมื่อได้ของเท่านั้น',1);return}
+   catch(e){nerr('ซื้อของ',e);say('การเชื่อมต่อสะดุด เกมจะตรวจให้เองว่าซื้อสำเร็จหรือไม่ เงินถูกหักเมื่อได้ของเท่านั้น',1);return}
    const pay=finalize(o);fxs('coin');if(L.k==='bath')fxs('bath')
-   say(L.k==='bath'?'จ่าย '+pay+' '+CUR+' ให้กิจการ '+shop.n+' แล้วลงแช่น้ำสมุนไพรอุ่น หายเมื่อยทั้งตัว แรงกายตอนนี้ '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash)+' '+CUR:'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จากกิจการ '+shop.n+' จ่าย '+pay+' '+CUR+' ในตะกร้ามี '+o.g[L.k]+' '+itU(L.k)+' เงินเหลือ '+NF(o.cash)+' '+CUR,1)}).then(r=>{if(after)after(r)});
+   say(L.k==='bath'?'จ่าย '+pay+' '+CUR+' แช่น้ำสมุนไพรแล้ว แรงกาย '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash):'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จ่าย '+pay+' '+CUR+' มี '+o.g[L.k]+' เงินเหลือ '+NF(o.cash),1)}).then(r=>{if(after)after(r)});
  /* รายการซื้อที่ค้าง (เน็ตสะดุดหรือปิดเกมกลางทาง): ถามยอดของตัวเองบนเซิร์ฟเวอร์ ถ้ายอดขึ้นแล้วถือว่าซื้อสำเร็จ จึงส่งของและหักเงิน ถ้าไม่ขึ้นถือว่าไม่ได้ซื้อ */
  const recover=()=>run('ตรวจรายการค้าง',async()=>{const o=D(),q=o.pend,me=myU();if(!q)return;const v=await dbGet('bossdmg/'+q.key+'/'+me),d=v&&typeof v==='object'&&typeof v.d==='number'&&Number.isFinite(v.d)?Math.floor(v.d):0;if(S.rj200!==o||o.pend!==q)return;
-   if(d>=q.d){const pay=finalize(o);fxs('coin');say('รายการซื้อ'+itN(q.k)+'ที่ค้างอยู่สำเร็จแล้ว จ่าย '+pay+' '+CUR+(q.k==='bath'?' แรงกายตอนนี้ '+o.st+' จาก 100':' ของเข้าตะกร้าแล้ว'))}else{/* เขียนยอดเดิมทับอีกครั้ง กันคำสั่งเขียนที่ค้างในคิวตอนเน็ตหลุดไปถึงเซิร์ฟเวอร์ทีหลัง */await dbSet('bossdmg/'+q.key+'/'+me,q.d-1>0?{d:q.d-1,t:TSV()}:null);if(S.rj200!==o||o.pend!==q)return;o.pend=null;try{save()}catch(e){}say('รายการซื้อ'+itN(q.k)+'ที่ค้างอยู่ไม่สำเร็จ เงินไม่ถูกหัก')}},1);
+   if(d>=q.d){const pay=finalize(o);fxs('coin');say('ซื้อ'+itN(q.k)+'ที่ค้างอยู่สำเร็จแล้ว จ่าย '+pay+' '+CUR+(q.k==='bath'?' แรงกาย '+o.st+' จาก 100':''))}else{/* เขียนยอดเดิมทับอีกครั้ง กันคำสั่งเขียนที่ค้างในคิวตอนเน็ตหลุดไปถึงเซิร์ฟเวอร์ทีหลัง */await dbSet('bossdmg/'+q.key+'/'+me,q.d-1>0?{d:q.d-1,t:TSV()}:null);if(S.rj200!==o||o.pend!==q)return;o.pend=null;try{save()}catch(e){}say('รายการซื้อ'+itN(q.k)+'ที่ค้างอยู่ไม่สำเร็จ เงินไม่ถูกหัก')}},1);
  /* ร้านของชาวเมือง (ไม่ใช่ผู้เล่น): มีขายตลอด ราคาสูงกว่าที่ผู้เล่นควรตั้ง จึงเป็นเพดานราคาของตลาด และทำให้ผู้มาใหม่หาของกินกับที่อาบน้ำได้ตั้งแต่วันแรก ซื้อได้โดยไม่ผ่านเซิร์ฟเวอร์ เงินที่จ่ายออกจากระบบ */
  const NPCS=[{u:'@inn',npc:1,o:'เถ้าแก่โจว ชาวเมือง',n:'โรงเตี๊ยมริมท่า',ty:'f',t:0,lots:[{k:'grill',lot:1,put:0,p:40,rem:1,inf:1},{k:'candy',lot:1,put:0,p:28,rem:1,inf:1}]},{u:'@med',npc:1,o:'หมอเฉินอี้ ชาวเมือง',n:'ร้านยาหมอเฉิน',ty:'m',t:0,lots:[{k:'balm',lot:1,put:0,p:55,rem:1,inf:1},{k:'bath',lot:1,put:0,p:60,rem:1,inf:1}]}];
  const buyNpc=(s,L)=>{const o=D();stUp(o);const why=cantBuy(o,L.k,L.p);if(why){say(why,1);return 0}o.cash-=L.p;o.spent=Math.min(1e9,o.spent+L.p);deliver(o,L.k);try{save()}catch(e){}fxs('coin');if(L.k==='bath')fxs('bath')
-   say(L.k==='bath'?'จ่าย '+L.p+' '+CUR+' ให้'+s.n+' แล้วลงแช่น้ำสมุนไพรอุ่น หายเมื่อยทั้งตัว แรงกายตอนนี้ '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash)+' '+CUR:'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จาก'+s.n+' จ่าย '+L.p+' '+CUR+' ในตะกร้ามี '+o.g[L.k]+' '+itU(L.k)+' เงินเหลือ '+NF(o.cash)+' '+CUR,1);return 1};
+   say(L.k==='bath'?'จ่าย '+L.p+' '+CUR+' แช่น้ำสมุนไพรแล้ว แรงกาย '+o.st+' จาก 100 เงินเหลือ '+NF(o.cash):'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' จ่าย '+L.p+' '+CUR+' มี '+o.g[L.k]+' เงินเหลือ '+NF(o.cash),1);return 1};
  const HOWB=['กิจการคือแผงของเจ้าเองในลานกิจการชาวเมือง ผู้เล่นคนอื่นมาซื้อของหรือใช้บริการได้ทุกเวลา แม้เจ้าไม่ได้อยู่ในเกม','จดทะเบียนที่สมาคมการค้า ค่าธรรมเนียม '+FEE+' '+CUR+' เลือกประเภทกิจการแล้วตั้งชื่อ คนหนึ่งมีได้หนึ่งกิจการ','ประเภทกิจการมี '+BTK.map(t=>BT[t].n).join(' ')+' แต่ละประเภทวางของได้ตามชนิดของร้าน','กด Enter ที่สมาคมการค้าเพื่อจัดการกิจการ เลือกของ แล้ววางขึ้นแผงจากตะกร้า ตั้งราคาเองได้ตั้งแต่ราคาที่แผงรับซื้อให้ จนถึงสิบเท่า','เมื่อมีคนซื้อ เงินเข้ากระเป๋าเจ้าเองหลังหักค่าธรรมเนียมตลาด 5 ใน 100 ถ้าเจ้าอยู่ในเกมจะได้ยินเสียงกระดิ่งและคำบอกยอดขาย ถ้าไม่อยู่ เงินจะเข้าตอนเข้าเกมครั้งถัดไป','ร้านยาและโรงอาบน้ำสมุนไพรเตรียมรอบอาบน้ำได้ ใช้ '+useT(SVC.bath.use)+' ต่อรอบ ลูกค้าที่มาอาบได้แรงกายคืน '+SVC.bath.gain+' อาบได้สิบนาทีต่อครั้ง','ของกินอย่างปลาย่าง ท้อเชื่อม และยาหอม กินแล้วแรงกายเพิ่ม คนที่ทำงานหนักจึงต้องการ ตั้งราคาให้คนซื้อไหว ของจะขายออก','ซื้อของจากกิจการของคนอื่นได้ที่ลานกิจการชาวเมือง หรือเลือกเดินดูกิจการของชาวเมืองจากเมนูสมาคมการค้า','เปลี่ยนราคาหรือเก็บของกลับได้ทุกเมื่อ ปิดกิจการแล้วของกลับเข้าตะกร้า ค่าธรรมเนียมไม่ได้คืน'];
  const infoB=back=>open('วิธีทำกิจการ',HOWB.map(t=>({t})).concat([{t:'กลับ',b:1}]),{rj:'bzi',back,backT:'↩ กลับ',ent:x=>{if(x&&x.b)return back();say(x?x.t:'',1)}});
  const meT=o=>'เงินของเจ้า '+NF(o.cash)+' '+CUR+' แรงกาย '+stUp(o)+' จาก 100';
  const lotT=L=>itN(L.k)+' ราคา'+itU(L.k)+'ละ '+L.p+' '+CUR+(L.inf?' มีขายตลอด':L.rem>0?' เหลือ '+L.rem+' '+itU(L.k):' หมดแล้ว')+hintT(L.k);
  const shopLine=s=>'กิจการ '+s.n+' ของ '+s.o+' '+BT[s.ty].n+(s.lots.length?' มีของ '+s.lots.length+' อย่าง':' ยังไม่มีของบนแผง')+(s.u===myU()?' กิจการของเจ้าเอง':'');
  const mkShow=L=>{L=L.concat(NPCS);
-   open('ลานกิจการชาวเมือง '+L.length+' กิจการ',L.map(s=>({t:shopLine(s),s})).concat([{t:'ถามวิธีซื้อของ',a:'how'}]),{rj:'bzk',ent:x=>{if(!x)return;if(x.s)return shopView(x.s);say('เลือกกิจการแล้วกด Enter เพื่อฟังของบนแผง กด Enter ที่ของชิ้นไหนคือซื้อหนึ่งชิ้น เงินถูกหักเมื่อได้ของเท่านั้น ของกินเปิดกินได้จากสมุดอาชีพ ปุ่มขีดกลาง',1)}})};
- const market=()=>{try{const o=D();if(!o.reg)return say('ผู้ดูแลลานบอกว่า ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงจะซื้อขายในลานกิจการได้');if(BZ.mk&&Date.now()-BZ.mkT<15000)return mkShow(BZ.mk);if(!MPx()||!uOk(myU())){say('ตอนนี้ติดต่อป้ายกิจการของผู้เล่นไม่ได้ เห็นเฉพาะร้านของชาวเมือง');return mkShow([])}
+   open('ลานกิจการชาวเมือง '+L.length+' กิจการ',L.map(s=>({t:shopLine(s),s})).concat([{t:'ถามวิธีซื้อของ',a:'how'}]),{rj:'bzk',ent:x=>{if(!x)return;if(x.s)return shopView(x.s);say('กด Enter ที่กิจการเพื่อดูของ กด Enter ที่ของเพื่อซื้อหนึ่งชิ้น เงินถูกหักเมื่อได้ของเท่านั้น',1)}})};
+ const market=()=>{try{const o=D();if(!o.reg)return say('ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงซื้อขายได้');if(BZ.mk&&Date.now()-BZ.mkT<15000)return mkShow(BZ.mk);if(!MPx()||!uOk(myU())){say('ติดต่อกิจการของผู้เล่นไม่ได้ เห็นเฉพาะร้านของชาวเมือง');return mkShow([])}
    const tok=++BZ.tok;run('ดูกิจการ',async()=>{say('กำลังเดินดูป้ายกิจการของชาวเมือง รอสักครู่');const raw=await dbGet('mapchat/rjbiz'),now=sNow(),L=[];
      if(raw&&typeof raw==='object'&&!Array.isArray(raw))Object.keys(raw).slice(0,400).forEach(u=>{if(!uOk(u))return;const s=dec(u,raw[u]);if(s&&now-s.t<DAY30)L.push(s)});
      L.sort((a,b)=>(b.lots.length?1:0)-(a.lots.length?1:0)||b.t-a.t);BZ.mk=L.slice(0,60);BZ.mkT=Date.now();if(tok===BZ.tok&&mode==='play')mkShow(BZ.mk)})}catch(e){er('ลานกิจการ',e)}};
  const shopMenu=(s,idx)=>{const o=D(),own=s.u===myU(),it=s.lots.map(L=>({t:lotT(L),L}));it.push({t:meT(o),a:'me'},{t:'กลับไปรายชื่อกิจการ',a:'b'});
    open((own?'กิจการของเจ้าเอง ':'กิจการ ')+s.n+' ของ '+s.o,it,{rj:'bzv',back:()=>{shut();market()},backT:'↩ กลับไปรายชื่อกิจการ',ent:x=>{if(!x)return;if(x.a==='b'){shut();return market()}if(x.a==='me')return say(meT(D()),1);
-     if(own)return say('นี่คือกิจการของเจ้าเอง ซื้อของตัวเองไม่ได้ จัดการแผงได้ที่สมาคมการค้า',1);if(s.npc){if(buyNpc(s,x.L))upd(s.lots.length,meT(D()));return}if(x.L.rem<1)return say(itN(x.L.k)+'หมดแล้ว',1);
+     if(own)return say('กิจการของเจ้าเอง จัดการแผงที่สมาคมการค้า',1);if(s.npc){if(buyNpc(s,x.L))upd(s.lots.length,meT(D()));return}if(x.L.rem<1)return say(itN(x.L.k)+'หมดแล้ว',1);
      const i=s.lots.indexOf(x.L),m0=mn;buy(s,x.L,()=>{if(mine('bzv')&&mn.items===m0.items){upd(i,lotT(x.L));upd(s.lots.length,meT(D()))}})}},idx|0)};
  const shopView=s=>{if(s.npc)return shopMenu(s,0);if(!s.lots.length)return say('กิจการ '+s.n+' ยังไม่มีของบนแผง',1);const tok=++BZ.tok,me=myU();
    run('ดูร้าน',async()=>{const nodes=await Promise.all(s.lots.map(L=>dbGet('bossdmg/'+lotKey(s.u,L.k,L.lot))));s.lots.forEach((L,i)=>{L.rem=Math.max(0,L.put-sumOf(nodes[i],me).sum)});if(tok===BZ.tok&&(mode==='play'||mine('bzk')))shopMenu(s,0)})};
@@ -3601,22 +3601,22 @@ try{(()=>{
    open('กิจการ '+b.n+' '+BT[b.ty].n,it,{rj:'bzo',ent:x=>{if(!x)return;if(x.k)return shelf(x.k,0);
      if(x.a==='box'){const m0=mn;return run('นับยอด',async()=>{await pollAll();const p=D();if(p.biz&&mine('bzo')&&mn.items===m0.items){upd(0,boxT(p.biz));BT[p.biz.ty].L.forEach((k,i)=>upd(i+1,shelfT(p,p.biz,k)));say(boxT(p.biz),1)}})}
      if(x.a==='mk'){shut();return market()}if(x.a==='how')return infoB(()=>manage(KL.length+4));
-     if(x.a==='name')return ask('ตั้งชื่อกิจการใหม่ 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v),p=D();if(nameBad(nm)||!p.biz)return say('ชื่อใช้ไม่ได้ ต้องยาว 2 ถึง 16 ตัวอักษร ชื่อกิจการยังเป็นชื่อเดิม');p.biz.n=nm;try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');say('เปลี่ยนชื่อกิจการเป็น '+nm+' แล้ว')});
+     if(x.a==='name')return ask('ตั้งชื่อกิจการใหม่ 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v),p=D();if(nameBad(nm)||!p.biz)return say('ชื่อต้องยาว 2 ถึง 16 ตัวอักษร ยังเป็นชื่อเดิม');p.biz.n=nm;try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');say('เปลี่ยนชื่อกิจการเป็น '+nm+' แล้ว')});
      if(x.a==='close')return yn('ปิดกิจการ '+b.n+' ใช่ไหม ของบนแผงจะกลับเข้าตะกร้า ค่าธรรมเนียมจดทะเบียนไม่ได้คืน',()=>{shut();opClose()},()=>manage(KL.length+2))}},idx|0)};
  const shelf=(k,idx)=>{const o=D(),b=o.biz;if(!b||!BT[b.ty].L.includes(k))return guild();const L=b.lots.find(x=>x.k===k),svc=k==='bath',back=()=>manage(1+BT[b.ty].L.indexOf(k));
-   const it=[{t:(svc?'เตรียม'+itN(k)+' 1 รอบ ใช้ '+useT(SVC.bath.use)+' แรงกาย '+SVC.bath.st:'วาง'+itN(k)+'ขึ้นแผง 1 '+itU(k))+(L?'':' ราคาเริ่มต้น'+itU(k)+'ละ '+pDef(k)+' '+CUR),a:'one'},{t:svc?'ของที่ใช้เตรียม '+Object.keys(SVC.bath.use).map(q=>GN[q][0]+' มี '+o.g[q]).join(' ')+' แรงกาย '+stUp(o):'วาง'+itN(k)+'ทั้งหมดในตะกร้า '+o.g[k]+' '+itU(k),a:svc?'st':'all'},
-     {t:L?'ตั้งราคาใหม่ ตอนนี้'+itU(k)+'ละ '+L.p+' '+CUR+' ตั้งได้ตั้งแต่ '+pMin(k)+' ถึง '+pMax(k):'ตั้งราคาได้หลังวางของขึ้นแผงแล้ว',a:'p'},{t:svc?'เลิกให้บริการ น้ำร้อนที่เตรียมไว้เททิ้ง':'เก็บ'+itN(k)+'บนแผงกลับเข้าตะกร้า',a:'take'},{t:shelfT(o,b,k),a:'st'},{t:'กลับหน้ากิจการ',a:'b'}];
+   const it=[{t:(svc?'เตรียม'+itN(k)+' 1 รอบ ใช้ '+useT(SVC.bath.use)+' แรงกาย '+SVC.bath.st:'วาง'+itN(k)+'ขึ้นแผง 1 '+itU(k))+(L?'':' '+itU(k)+'ละ '+pDef(k)+' '+CUR),a:'one'},{t:svc?'ของที่ใช้เตรียม '+Object.keys(SVC.bath.use).map(q=>GN[q][0]+' มี '+o.g[q]).join(' ')+' แรงกาย '+stUp(o):'วาง'+itN(k)+'ทั้งหมดในตะกร้า '+o.g[k]+' '+itU(k),a:svc?'st':'all'},
+     {t:L?'ตั้งราคาใหม่ ตอนนี้'+itU(k)+'ละ '+L.p+' ตั้งได้ '+pMin(k)+' ถึง '+pMax(k):'ตั้งราคาได้หลังวางของขึ้นแผง',a:'p'},{t:svc?'เลิกให้บริการ น้ำร้อนที่เตรียมไว้เททิ้ง':'เก็บ'+itN(k)+'บนแผงกลับเข้าตะกร้า',a:'take'},{t:shelfT(o,b,k),a:'st'},{t:'กลับหน้ากิจการ',a:'b'}];
    const re=i=>()=>{if(mine('bzs')&&mn.items===it&&D().biz)shelf(k,i)};
    open(itN(k)+' ในกิจการ '+b.n,it,{rj:'bzs',back,backT:'↩ กลับหน้ากิจการ',ent:x=>{if(!x)return;if(x.a==='b')return back();if(x.a==='st')return say(x.t,1);
      if(x.a==='one')return opAdd(k,1,re(0));if(x.a==='all')return opAdd(k,9999,re(1));
      if(x.a==='take'){if(!L)return say('ไม่มี'+itN(k)+'บนแผง',1);if(svc)return yn('เลิกให้บริการอาบน้ำใช่ไหม น้ำร้อนที่เตรียมไว้ '+(L.put-L.sold)+' รอบจะเททิ้ง ไม่ได้ของคืน',()=>{shut();opTake(k)},()=>shelf(k,3));return opTake(k,re(3))}
-     if(x.a==='p'){if(!L)return say('วางของขึ้นแผงก่อน จึงตั้งราคาได้',1);return ask('ตั้งราคา'+itN(k)+'ต่อ'+itU(k)+' พิมพ์ตัวเลขตั้งแต่ '+pMin(k)+' ถึง '+pMax(k)+' แล้วกด Enter',v=>{const p=parseInt(String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,6),10);if(!Number.isInteger(p)||p<pMin(k)||p>pMax(k))return say('ราคาต้องเป็นตัวเลขตั้งแต่ '+pMin(k)+' ถึง '+pMax(k)+' ราคายังเป็นราคาเดิม',1);opPrice(k,p,re(2))},{num:1})}}},idx|0)};
- const regType=()=>{const o=D();if(o.cash<FEE)return say('เงินไม่พอค่าธรรมเนียม ต้องใช้ '+FEE+' '+CUR+' เจ้ามี '+NF(o.cash)+' ลองหางานในเมืองก่อน',1);
+     if(x.a==='p'){if(!L)return say('วางของขึ้นแผงก่อน จึงตั้งราคาได้',1);return ask('ตั้งราคา'+itN(k)+'ต่อ'+itU(k)+' พิมพ์ตัวเลขตั้งแต่ '+pMin(k)+' ถึง '+pMax(k)+' แล้วกด Enter',v=>{const p=parseInt(String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,6),10);if(!Number.isInteger(p)||p<pMin(k)||p>pMax(k))return say('ราคาต้องอยู่ระหว่าง '+pMin(k)+' ถึง '+pMax(k)+' ยังเป็นราคาเดิม',1);opPrice(k,p,re(2))},{num:1})}}},idx|0)};
+ const regType=()=>{const o=D();if(o.cash<FEE)return say('เงินไม่พอค่าธรรมเนียม ต้องใช้ '+FEE+' '+CUR+' เจ้ามี '+NF(o.cash),1);
    open('เลือกประเภทกิจการ',BTK.map(t=>({t:BT[t].n+' วางขายได้ '+BT[t].L.map(itN).join(' '),ty:t})).concat([{t:'ยังไม่เปิด กลับ',ty:''}]),{rj:'bzg',back:()=>guild(),backT:'↩ กลับ',ent:x=>{if(!x)return;if(!x.ty)return guild();const ty=x.ty;
-     ask('ตั้งชื่อกิจการของเจ้า 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v);if(nameBad(nm))return say('ชื่อกิจการใช้ไม่ได้ ต้องยาว 2 ถึง 16 ตัวอักษร ยังไม่ได้เปิดกิจการ เงินไม่ถูกหัก');
+     ask('ตั้งชื่อกิจการของเจ้า 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรค พิมพ์แล้วกด Enter',v=>{shut();const nm=cleanN(v);if(nameBad(nm))return say('ชื่อต้องยาว 2 ถึง 16 ตัวอักษร ยังไม่ได้เปิดกิจการ เงินไม่ถูกหัก');
        run('จดทะเบียน',async()=>{const p=D();if(p.biz)return say('เจ้ามีกิจการอยู่แล้ว');if(p.cash<FEE)return say('เงินไม่พอค่าธรรมเนียม');p.cash-=FEE;p.biz={n:nm,ty,lots:[],inc:0,cnt:0};try{save()}catch(e){}BZ.pubNeed=1;fxs('paper');fxs('coin');
-         say('นายทะเบียนกิจการประทับตราให้ กิจการ '+nm+' '+BT[ty].n+' เปิดแล้ว จ่ายค่าธรรมเนียม '+FEE+' '+CUR+' เหลือ '+NF(p.cash)+' กด Enter ที่สมาคมการค้าอีกครั้งเพื่อวางของขึ้นแผง')})})}})};
- const guild=n=>{try{const o=D();if(!o.reg)return say('นายทะเบียนกิจการบอกว่า ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงจะเปิดกิจการได้');if(o.biz)return manage(0);
+         say('เปิดกิจการ '+nm+' '+BT[ty].n+' แล้ว จ่ายค่าธรรมเนียม '+FEE+' '+CUR+' เหลือ '+NF(p.cash)+' กด Enter อีกครั้งเพื่อวางของขึ้นแผง')})})}})};
+ const guild=n=>{try{const o=D();if(!o.reg)return say('ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงเปิดกิจการได้');if(o.biz)return manage(0);
    open('สมาคมการค้า'+CN,[{t:'จดทะเบียนเปิดกิจการของเจ้า ค่าธรรมเนียม '+FEE+' '+CUR+' เงินที่มี '+NF(o.cash),a:'reg'},{t:'เดินดูกิจการของชาวเมือง',a:'mk'},{t:'ถามวิธีทำกิจการ',a:'how'}],{rj:'bzg',ent:x=>{if(!x)return;if(x.a==='mk'){shut();return market()}if(x.a==='how')return infoB(()=>guild());if(x.a==='reg')return regType()}})}catch(e){er('สมาคมการค้า',e)}};
  /* ---------- รอบ 202: ชาวเมืองมีชีวิต (กฎเหล็กหมวด 5: กระเป๋าเงินและของส่วนตัว วงจรหากิน ฐานะต่างกันตามความขยัน) ----------
     ชาวเมืองแต่ละคนเก็บใน S.rj200.tf[id] = {c เงินอีแปะ, sk ฝีมือ 1 ถึง 7, hg ความอิ่ม, fr มิตรภาพกับผู้เล่น, td วันที่ทักล่าสุด, gd วันที่ให้ของขวัญล่าสุด, st ของที่ทำได้รอขาย, fd ของกินที่เก็บไว้, rw ของตอบแทนมิตรภาพที่ให้แล้ว, wt รอบที่เหลือก่อนอยากซื้อของอีก}
@@ -3653,29 +3653,29 @@ try{(()=>{
      try{await dbSet(path+'/'+u,{d:a.mine+1,t:TSV()});node=await dbGet(path)}catch(e){try{await back()}catch(x){}fail();throw e}/* ไม่รู้ว่ายอดถึงเซิร์ฟเวอร์หรือไม่: เขียนยอดเดิมทับคืน ชาวเมืองไม่เสียเงิน */
      if(!ok9()||!winOf(node,u,L.put)){await back();return fail()}/* ผู้เล่นจริงซื้อชิ้นสุดท้ายตัดหน้า: ชาวเมืองถอย */
      done=1;t.c=Math.max(0,t.c-L.p);if(EAT[L.k])t.hg=Math.min(100,t.hg+EAT[L.k].f);TFS.buys++;const c=credit(o,L,sumOf(node,'').sum);fxs('bell');fxs('coin');try{save()}catch(e){}
-     say(tfName(d)+'แวะมาที่กิจการ '+b.n+' ของเจ้า ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' ราคา '+L.p+' '+CUR+(c?' เจ้ารับเงิน '+c.net+' '+CUR+' หลังหักค่าธรรมเนียมตลาด 5 ใน 100 ตอนนี้มี '+NF(o.cash)+' '+CUR:' เงินของรายการนี้สมาคมการค้าจ่ายให้เจ้าไปก่อนหน้านี้แล้ว'))},1).then(()=>fail(),()=>fail())};
+     say(tfName(d)+'ซื้อ'+itN(L.k)+' 1 '+itU(L.k)+' ที่กิจการ '+b.n+(c?' เจ้าได้ '+c.net+' '+CUR+' มี '+NF(o.cash):' เงินรายการนี้จ่ายให้เจ้าไปแล้ว'))},1).then(()=>fail(),()=>fail())};
  /* มิตรภาพ: ทักทายวันละครั้ง ให้ของขวัญวันละครั้ง ถึงระดับใหม่ชาวเมืองมอบของที่ตัวเองทำให้ และเล่าเรื่องตอนใหม่ */
  const frT=t=>{const lv=flv(t.fr);return 'มิตรภาพ ระดับ '+lv+' '+FLN[lv]+' มี '+t.fr+' แต้ม'+(lv<4?' อีก '+(FLV[lv+1]-t.fr)+' แต้มถึงระดับ'+FLN[lv+1]:' สนิทกันที่สุดแล้ว')};
  /* ส่วนคิดแต้มและของตอบแทน (ไม่พูด ไม่มีเสียง ใช้ในข้อทดสอบตัวเองได้) คืนรายการ [ระดับ จำนวนของ] ที่เพิ่งได้ */
  const frGain=(o,d,t,n)=>{t.fr=Math.min(1000,t.fr+Math.max(0,Math.floor(+n||0)));const R9=[];while(t.rw<4&&t.rw<flv(t.fr)){const g=FRW[t.rw+1];if(o.g[d.job]+g>999)break;/* ตะกร้าเต็ม: เก็บของตอบแทนไว้ให้ครั้งหน้า */t.rw++;o.g[d.job]+=g;R9.push([t.rw,g])}return R9};
- const frAdd=(o,d,t,n)=>{const R9=frGain(o,d,t,n);R9.forEach(e=>{fxs('bellnote0');say('มิตรภาพกับ'+tfName(d)+'เลื่อนเป็นระดับ '+e[0]+' '+FLN[e[0]]+' '+tfName(d)+'มอบ'+GN[d.job][0]+' '+e[1]+' '+GN[d.job][1]+'ให้เจ้าเป็นน้ำใจ และมีเรื่องราวตอนใหม่จะเล่าให้ฟัง')});return R9.length};
+ const frAdd=(o,d,t,n)=>{const R9=frGain(o,d,t,n);R9.forEach(e=>{fxs('bellnote0');say('มิตรภาพกับ'+tfName(d)+'เป็นระดับ '+e[0]+' '+FLN[e[0]]+' ได้'+GN[d.job][0]+' '+e[1]+' '+GN[d.job][1]+' มีเรื่องใหม่ให้ฟัง')});return R9.length};
  const tfHello=(d,t)=>{if(t.hg<30&&wealth(t.c)===0)return d.poor;const lv=flv(t.fr);return d.hi[lv>=3?2:lv>=1?1:0]};
- const tfStat=(d,t)=>{const w=wealth(t.c);return tfName(d)+' '+d.role+' ฐานะ'+WLN[w]+' มีเงิน '+NF(t.c)+' '+CUR+' ฝีมือขั้น '+t.sk+' '+RKN[t.sk-1]+(t.st?' มี'+GN[d.job][0]+'รอขาย '+t.st+' หน่วย':'')+(t.hg<30?' ตอนนี้กำลังหิว':' อิ่มท้องดี')+' ของที่อยากซื้อจากกิจการของเจ้าคือ '+d.want.map(k=>itN(k)+' ราคาไม่เกิน '+maxP(k,w)+' '+CUR).join(' และ ')+' ของขวัญที่ชอบคือ '+d.like.map(k=>GN[k][0]).join(' และ ')};
+ const tfStat=(d,t)=>{const w=wealth(t.c);return tfName(d)+' '+d.role+' ฐานะ'+WLN[w]+' มีเงิน '+NF(t.c)+' '+CUR+' ฝีมือขั้น '+t.sk+' '+RKN[t.sk-1]+(t.hg<30?' กำลังหิว':'')+' อยากซื้อ '+d.want.map(k=>itN(k)+' ราคาไม่เกิน '+maxP(k,w)+' '+CUR).join(' และ ')+' ชอบ '+d.like.map(k=>GN[k][0]).join(' และ ')};
  const tfTalk=d=>n=>{try{const o=D(),t=o.tf[d.id],nm=tfName(d);if(!t)return say(nm+'ไม่อยู่ตรงนี้ตอนนี้');
    open(d.n,[{t:'ทักทาย'+nm,a:'hi'},{t:'ถามความเป็นอยู่ของ'+nm,a:'st'},{t:'ให้ของขวัญจากตะกร้า',a:'gift'},{t:'ฟังเรื่องราวของ'+nm,a:'story'},{t:frT(t),a:'fr'}],{rj:'tf',ent:x=>{if(!x)return;const p=D(),q=p.tf[d.id];if(!q){shut();return}
-     if(x.a==='hi'){const today=dayN();let add=0;if(q.td!==today){q.td=today;add=12}say(nm+'พูดว่า '+tfHello(d,q)+(add?' มิตรภาพเพิ่ม '+add+' แต้ม':' วันนี้เจ้าทักทายไปแล้ว มิตรภาพจากการทักทายเพิ่มได้วันละครั้ง'),1);if(add){frAdd(p,d,q,add);try{save()}catch(e){}}upd(4,frT(q));return}
-     if(x.a==='st')return say(tfStat(d,q),1);if(x.a==='fr')return say(frT(q)+' ทักทายวันละครั้งได้ 12 แต้ม ให้ของขวัญวันละครั้ง ของที่ชอบได้ 45 แต้ม ของอื่นได้ 18 แต้ม',1);
+     if(x.a==='hi'){const today=dayN();let add=0;if(q.td!==today){q.td=today;add=12}say(nm+'พูดว่า '+tfHello(d,q)+(add?' มิตรภาพเพิ่ม '+add:' วันนี้ทักทายไปแล้ว'),1);if(add){frAdd(p,d,q,add);try{save()}catch(e){}}upd(4,frT(q));return}
+     if(x.a==='st')return say(tfStat(d,q),1);if(x.a==='fr')return say(frT(q)+' ทักทายวันละครั้งได้ 12 แต้ม ของขวัญที่ชอบ 45 แต้ม ของอื่น 18 แต้ม',1);
      if(x.a==='story')return tfStory(d);if(x.a==='gift')return tfGift(d)}})}catch(e){er('ชาวเมือง',e)}};
  const tfGift=d=>{const o=D(),t=o.tf[d.id],nm=tfName(d),L=GK.filter(k=>o.g[k]>0);if(t.gd===dayN())return say('วันนี้เจ้าให้ของขวัญ'+nm+'ไปแล้ว พรุ่งนี้ค่อยให้ใหม่',1);if(!L.length)return say('ตะกร้าของเจ้าว่างเปล่า ไม่มีของจะให้',1);
    open('เลือกของขวัญให้'+nm,L.map(k=>({t:GN[k][0]+' มี '+o.g[k]+' '+GN[k][1],k})).concat([{t:'ยังไม่ให้ กลับ',k:''}]),{rj:'tfg',back:()=>tfTalk(d)(),backT:'↩ กลับ',ent:x=>{if(!x)return;if(!x.k)return tfTalk(d)();const p=D(),q=p.tf[d.id];
      if(!q||q.gd===dayN()||!GN[x.k]||p.g[x.k]<1){shut();return say('ให้ของขวัญไม่ได้ ของในตะกร้าไม่เปลี่ยน')}
      p.g[x.k]--;q.gd=dayN();const like=d.like.includes(x.k),food=!!EAT[x.k],poor=wealth(q.c)===0&&q.hg<50;let add=like?45:18;
      if(food){if(q.hg<=65)q.hg=Math.min(100,q.hg+EAT[x.k].f);else q.fd=Math.min(9,q.fd+1);if(poor)add+=10}else q.c=Math.min(TFMAX,q.c+GN[x.k][2]);
-     fxs('bellnote0');shut();say(nm+'รับ'+GN[x.k][0]+'ไว้ '+(like?d.ty:food&&poor?'น้ำตาคลอ พูดว่า ขอบใจเจ้ามาก ข้าไม่ได้กินอิ่มมาหลายวันแล้ว':'พูดว่า ขอบใจเจ้านะ')+' มิตรภาพเพิ่ม '+add+' แต้ม');frAdd(p,d,q,add);try{save()}catch(e){}}})};
- const tfStory=d=>{const o=D(),t=o.tf[d.id],nm=tfName(d),lv=flv(t.fr),L=d.story.slice(0,lv);if(!L.length)return say(nm+'ยังไม่สนิทกับเจ้าพอจะเล่าเรื่องส่วนตัว ทักทายทุกวันหรือให้ของขวัญที่ชอบ มิตรภาพจะเพิ่ม',1);
+     fxs('bellnote0');shut();say(nm+'รับ'+GN[x.k][0]+'ไว้ '+(like?d.ty:food&&poor?'น้ำตาคลอ ขอบใจเจ้ามาก ข้าไม่ได้กินอิ่มมาหลายวันแล้ว':'ขอบใจเจ้านะ')+' มิตรภาพเพิ่ม '+add);frAdd(p,d,q,add);try{save()}catch(e){}}})};
+ const tfStory=d=>{const o=D(),t=o.tf[d.id],nm=tfName(d),lv=flv(t.fr),L=d.story.slice(0,lv);if(!L.length)return say(nm+'ยังไม่สนิทพอจะเล่าเรื่องส่วนตัว ทักทายหรือให้ของขวัญก่อน',1);
    open('เรื่องราวของ'+nm,L.map(x=>({t:nm+'เล่าว่า '+x})).concat(lv<4?[{t:'ยังมีเรื่องที่'+nm+'ไม่ได้เล่า ต้องสนิทกันมากกว่านี้'}]:[],[{t:'กลับ',b:1}]),{rj:'tfs',back:()=>tfTalk(d)(),backT:'↩ กลับ',ent:x=>{if(x&&x.b)return tfTalk(d)();say(x?x.t:'',1)}})};
  const tfList=()=>{try{const o=D(),L=TFL.map(d=>({d,t:o.tf[d.id]})).filter(e=>!!e.t).sort((a,b)=>b.t.c-a.t.c);
-   open('ชาวเมือง'+CN+' เรียงตามฐานะ',L.map((e,i)=>({t:'อันดับ '+(i+1)+' '+e.d.n+' ฐานะ'+WLN[wealth(e.t.c)]+' มีเงิน '+NF(e.t.c)+' '+CUR+' มิตรภาพระดับ '+flv(e.t.fr)+' '+FLN[flv(e.t.fr)],d:e.d})).concat([{t:'เงินของเจ้าเอง '+NF(o.cash)+' '+CUR+' เทียบได้กับฐานะ'+WLN[wealth(o.cash)]},{t:'กลับสมุดอาชีพ',b:1}]),{rj:'tfl',back:()=>book(),backT:'↩ กลับสมุดอาชีพ',ent:x=>{if(!x)return;if(x.b)return book();if(!x.d)return say(x.t,1);const q=D().tf[x.d.id];say((q?tfStat(x.d,q):x.t)+' พบได้ที่'+x.d.at+' กด Mเลือกชื่อแล้วเดินไปได้',1)}})}catch(e){er('ทำเนียบชาวเมือง',e)}};
+   open('ชาวเมือง'+CN+' เรียงตามฐานะ',L.map((e,i)=>({t:'อันดับ '+(i+1)+' '+e.d.n+' ฐานะ'+WLN[wealth(e.t.c)]+' มีเงิน '+NF(e.t.c)+' '+CUR+' มิตรภาพระดับ '+flv(e.t.fr)+' '+FLN[flv(e.t.fr)],d:e.d})).concat([{t:'เงินของเจ้าเอง '+NF(o.cash)+' '+CUR+' เทียบได้กับฐานะ'+WLN[wealth(o.cash)]},{t:'กลับสมุดอาชีพ',b:1}]),{rj:'tfl',back:()=>book(),backT:'↩ กลับสมุดอาชีพ',ent:x=>{if(!x)return;if(x.b)return book();if(!x.d)return say(x.t,1);const q=D().tf[x.d.id];say((q?tfStat(x.d,q):x.t)+' อยู่ที่'+x.d.at,1)}})}catch(e){er('ทำเนียบชาวเมือง',e)}};
  /* ---------- รอบ 202: สำนักจัดหางาน ฝากตัวเป็นลูกมือ ได้ค่าแรงช่วงที่ไม่อยู่ในเกม ----------
     เวลาใช้เวลาเซิร์ฟเวอร์ (ตั้งนาฬิกาเครื่องไปข้างหน้าไม่ได้ค่าแรงเพิ่ม) นับเมื่อไม่อยู่เกิน 10 นาที สูงสุด 12 ชั่วโมงต่อครั้ง ค่าแรงรอรับที่สำนักจัดหางาน ไม่หาย */
  const hRate=r=>10+6*(r-1);
@@ -3684,19 +3684,19 @@ try{(()=>{
  let HN=null;
  const hireCalc=(o,now)=>o.hire&&HK.includes(o.hire)&&o.xp?hirePay(now-o.seenT,rank(o.xp[o.hire])):0;
  const hireTick=(o,now)=>{try{const gap=now-o.seenT,pay=hireCalc(o,now);if(pay>0){o.wage=Math.min(1e6,o.wage+pay);HN={pay:(HN?HN.pay:0)+pay,k:o.hire,m:Math.floor(Math.min(gap,HMAX)/60000)};o.seenT=now;try{save()}catch(e){}}
-   o.seenT=now;if(HN&&mode==='play'&&at()&&!window.__HALTED){const h=HN;HN=null;say('ระหว่างที่เจ้าไม่อยู่ '+durT(h.m)+' เจ้าทำงานเป็นลูกมือ'+XN[h.k]+'ตามที่ฝากตัวไว้ ได้ค่าแรง '+h.pay+' '+CUR+' นายหน้าถังเก็บไว้ให้ที่สำนักจัดหางาน ตอนนี้มีค่าแรงรอรับ '+NF(o.wage)+' '+CUR)}}catch(e){er('งานฝากตัว',e)}};
+   o.seenT=now;if(HN&&mode==='play'&&at()&&!window.__HALTED){const h=HN;HN=null;say('ระหว่างที่เจ้าไม่อยู่ '+durT(h.m)+' ทำงานลูกมือ'+XN[h.k]+' ได้ '+h.pay+' '+CUR+' ค่าแรงรอรับที่สำนักจัดหางาน '+NF(o.wage))}}catch(e){er('งานฝากตัว',e)}};
  const hireT=o=>(o.hire?'เจ้าฝากตัวเป็นลูกมือ'+XN[o.hire]+'ไว้ที่สำนักจัดหางาน ได้ค่าแรงช่วงที่ไม่อยู่ในเกม':'เจ้ายังไม่ได้ฝากตัวทำงานที่สำนักจัดหางาน')+(o.wage>0?' มีค่าแรงรอรับ '+NF(o.wage)+' '+CUR:'');
- const LABI='สำนักจัดหางานรับฝากตัวคนที่มีฝีมือขั้น 2 ขึ้นไปเป็นลูกมือตามโรงงานและไร่สวน ช่วงที่เจ้าไม่อยู่ในเกมเกินสิบนาที เจ้าจะได้ค่าแรงตามขั้นฝีมือ นับให้สูงสุดสิบสองชั่วโมงต่อครั้ง ฝากได้ทีละหนึ่งอาชีพ กลับมาแล้วมารับค่าแรงที่นี่ ค่าแรงที่ยังไม่รับไม่หาย';
- const labor=n=>{try{const o=D();if(!o.reg)return say('นายหน้าถังบอกว่า ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงจะฝากตัวทำงานได้');
+ const LABI='ฝากตัวเป็นลูกมือได้เมื่อมีฝีมือขั้น 2 ขึ้นไป ทีละหนึ่งอาชีพ / ออกจากเกมเกิน 10 นาที ได้ค่าแรงตามขั้นฝีมือ สูงสุด 12 ชั่วโมงต่อครั้ง / กลับมารับค่าแรงที่นี่ ที่ยังไม่รับไม่หาย';
+ const labor=n=>{try{const o=D();if(!o.reg)return say('ขึ้นทะเบียนราษฎร์ที่ศาลาทะเบียนราษฎร์ก่อน จึงฝากตัวทำงานได้');
    const it=[];if(o.wage>0)it.push({t:'รับค่าแรงที่นายหน้าเก็บไว้ให้ '+NF(o.wage)+' '+CUR,a:'pay'});
-   it.push({t:o.hire?'ตอนนี้เจ้าฝากตัวเป็นลูกมือ'+XN[o.hire]+' ค่าแรงชั่วโมงละ '+hRate(rank(o.xp[o.hire]))+' '+CUR+' กด Enter เพื่อเลิกฝากตัว':'ตอนนี้เจ้ายังไม่ได้ฝากตัวทำงานที่ไหน',a:'cur'});
+   it.push({t:o.hire?'ฝากตัวเป็นลูกมือ'+XN[o.hire]+'อยู่ ชั่วโมงละ '+hRate(rank(o.xp[o.hire]))+' '+CUR+' กด Enter เลิกฝากตัว':'ยังไม่ได้ฝากตัวทำงานที่ไหน',a:'cur'});
    HK.forEach(k=>{const r=rank(o.xp[k]);it.push({t:r>=2?'ฝากตัวเป็นลูกมือ'+XN[k]+' ฝีมือขั้น '+r+' ค่าแรงชั่วโมงละ '+hRate(r)+' '+CUR:'ลูกมือ'+XN[k]+' ยังฝากตัวไม่ได้ ต้องมีฝีมือขั้น 2 ตอนนี้ขั้น '+r,k})});
    it.push({t:'ถามเรื่องงานฝากตัว',a:'info'});
    open((n&&n.n)||'สำนักจัดหางาน'+CN,it,{rj:'labor',ent:x=>{if(!x)return;const p=D();
-     if(x.a==='info')return say(LABI,1);
-     if(x.a==='pay'){const w=p.wage;if(!(w>0)){shut();return say('ไม่มีค่าแรงรอรับ')}p.wage=0;earn(p,w);fxs('coin');shut();try{save()}catch(e){}return say('นายหน้าถังนับค่าแรงให้เจ้า '+NF(w)+' '+CUR+' ตอนนี้มี '+NF(p.cash)+' '+CUR)}
-     if(x.a==='cur'){if(!p.hire)return say(x.t,1);const k0=p.hire;/* ข้อนี้อยู่บนสุดหลังรับค่าแรง คนกด Enter รัวจึงต้องถามยืนยันก่อน ตัวเลือกแรกคือไม่ */return yn('เลิกฝากตัวเป็นลูกมือ'+XN[k0]+'ใช่ไหม ค่าแรงที่ยังไม่รับยังอยู่ที่สำนักจัดหางาน',()=>{const p2=D();p2.hire='';fxs('paper');shut();try{save()}catch(e){}say('เลิกฝากตัวเป็นลูกมือ'+XN[k0]+'แล้ว ค่าแรงที่ยังไม่รับยังอยู่ที่สำนักจัดหางาน')},()=>labor(n))}
-     if(x.k){const r=rank(p.xp[x.k]);if(!HK.includes(x.k)||r<2)return say(x.t,1);p.hire=x.k;p.seenT=sNow();fxs('paper');shut();try{save()}catch(e){}return say('นายหน้าถังจดชื่อเจ้าเป็นลูกมือ'+XN[x.k]+' ช่วงที่เจ้าไม่อยู่ในเกมเกินสิบนาที เจ้าจะได้ค่าแรงชั่วโมงละ '+hRate(r)+' '+CUR+' นับให้สูงสุดสิบสองชั่วโมงต่อครั้ง กลับมาแล้วมารับค่าแรงที่นี่')}
+     if(x.a==='info')return readL('วิธีฝากตัวทำงาน',LABI);
+     if(x.a==='pay'){const w=p.wage;if(!(w>0)){shut();return say('ไม่มีค่าแรงรอรับ')}p.wage=0;earn(p,w);fxs('coin');shut();try{save()}catch(e){}return say('ได้ค่าแรง '+NF(w)+' '+CUR+' มี '+NF(p.cash)+' '+CUR)}
+     if(x.a==='cur'){if(!p.hire)return say(x.t,1);const k0=p.hire;/* ข้อนี้อยู่บนสุดหลังรับค่าแรง คนกด Enter รัวจึงต้องถามยืนยันก่อน ตัวเลือกแรกคือไม่ */return yn('เลิกฝากตัวเป็นลูกมือ'+XN[k0]+'ใช่ไหม ค่าแรงที่ยังไม่รับยังอยู่ที่สำนักจัดหางาน',()=>{const p2=D();p2.hire='';fxs('paper');shut();try{save()}catch(e){}say('เลิกฝากตัวเป็นลูกมือ'+XN[k0]+'แล้ว ค่าแรงที่ค้างรับยังอยู่')},()=>labor(n))}
+     if(x.k){const r=rank(p.xp[x.k]);if(!HK.includes(x.k)||r<2)return say(x.t,1);p.hire=x.k;p.seenT=sNow();fxs('paper');shut();try{save()}catch(e){}return say('ฝากตัวเป็นลูกมือ'+XN[x.k]+'แล้ว ออกจากเกมเกิน 10 นาที ได้ชั่วโมงละ '+hRate(r)+' '+CUR+' สูงสุด 12 ชั่วโมงต่อครั้ง')}
      say(x.t,1)}})}catch(e){er('สำนักจัดหางาน',e)}};
  /* ตัวเดินงานเบื้องหลังของกิจการ ทุก 2 วินาที: สมุดสะสม รายการซื้อค้าง ป้ายร้าน ยอดขาย และร้านกำพร้า (มีป้ายบนเซิร์ฟเวอร์แต่เซฟไม่มีกิจการ) */
  const bzTick=()=>{try{const o=S.rj200;if(!o||typeof o!=='object'||Array.isArray(o)||window.__HALTED)return;mig(o);if(audit(false))return;colTick(o);const now=Date.now();tfTick(o,now);if(MPx())hireTick(o,sNow());/* รอบ 202: ชีวิตชาวเมืองเดินทุก 30 วินาที และค่าแรงงานฝากตัว (ต้องรู้เวลาเซิร์ฟเวอร์ก่อน) */if(BZ.busy||!MPx()||!uOk(myU()))return;
@@ -3715,7 +3715,7 @@ try{(()=>{
  const pt=(z,n,x,y,ty,fn,doT,ex)=>{try{NPC7[ty]=fn;NPCDO[ty]=doT;PTF[ty]=fn;PTD[ty]=doT;VD['npc_'+ty]=.4;const w=Object.assign({z,n,x,y,npc:ty,rj200:1},ex||{});W.push(w);PT.push(w);return w}catch(e){er('จุด '+ty,e);return null}};
  pt('v','แท่นค่ายกลข้ามโลกโบราณ',VG[0],VG[1],'rjgv',gateV,'ค่ายกลโบราณ ยังหลับใหล');
  pt(ZC,'ค่ายกลข้ามโลก กลับหมู่บ้านลำธารใส',X0+300,Y0+298,'rjgc',gateC,'เดินทางกลับโลกผู้ฝึกตน');
- pt(ZC,'ป้ายบอกทาง'+CN,X0+304,Y0+300,'zb_rj1',n=>say(CN+' เมืองการค้าริมแม่น้ำบน'+PN+' ไม่มีอสูร ทั้งดาวเป็นเขตปลอดภัย '+WHAT),'อ่านว่าเมืองนี้มีอะไร',{zb7:1});
+ pt(ZC,'ป้ายบอกทาง'+CN,X0+304,Y0+300,'zb_rj1',n=>readL(CN+' ไม่มีอสูร ทั้งดาวปลอดภัย',WHAT),'อ่านว่าเมืองนี้มีอะไร',{zb7:1});
  pt(ZC,'ศาลาทะเบียนราษฎร์ ขุนนางทะเบียนซ่งเหวิน',X0+312,Y0+292,'rjreg',reg,'ขึ้นทะเบียนราษฎร์ รับทุนตั้งตัว');
  pt(ZC,'บ่อน้ำพุหวานกลางเมือง (กด Enter ตักน้ำ)',X0+288,Y0+292,'rjwell',()=>work('water'),'ตักน้ำพุหวานไว้ชงชาหรือขาย');
  pt(ZC,'ร้านชำเถ้าแก่ลู่ ใบชา ถ่าน และของแห้ง (ตลาดเช้า)',X0+270,Y0+322,'rjshop',shop,'ซื้อของเข้าแผงชา ถูกกว่าสั่งที่เคาน์เตอร์');
@@ -3767,12 +3767,12 @@ try{(()=>{
 
  /* ---------- สมุดอาชีพ (ปุ่มขีดกลาง) ---------- */
  const bizT=o=>o.biz?'กิจการของเจ้า '+o.biz.n+' '+BT[o.biz.ty].n+' มีของบนแผง '+o.biz.lots.length+' อย่าง ขายไปแล้ว '+NF(o.biz.cnt)+' ชิ้น รายได้รวม '+NF(o.biz.inc)+' '+CUR+' จัดการได้ที่สมาคมการค้าในตลาด':'เจ้ายังไม่มีกิจการ เปิดได้ที่สมาคมการค้าในตลาด ค่าธรรมเนียม '+FEE+' '+CUR;
- const book=()=>{try{if(!ok())return say('สมุดอาชีพยังว่างเปล่า อาชีพของปุถุชนอยู่บน'+PN+' ซึ่งค่ายกลข้ามโลกในหมู่บ้านลำธารใสยังหลับใหล');
-   if(S.rj200===undefined)return say('สมุดอาชีพยังว่างเปล่า เจ้ายังไม่เคยไป'+PN+' ไปที่แท่นค่ายกลข้ามโลกโบราณในหมู่บ้านลำธารใสแล้วกด Enter เพื่อเดินทาง');
+ const book=()=>{try{if(!ok())return say('สมุดอาชีพว่าง อาชีพอยู่บน'+PN+' ค่ายกลข้ามโลกยังหลับใหล');
+   if(S.rj200===undefined)return say('สมุดอาชีพว่าง ไป'+PN+'ที่แท่นค่ายกลข้ามโลกในหมู่บ้านลำธารใส');
    const o=D();stUp(o);const j=o.job;const it=[{t:'เงิน '+NF(o.cash)+' '+CUR+' แรงกาย '+o.st+' จาก 100'},{t:j?(j.k==='port'?'งานที่รับอยู่ แบกลังสินค้าไปโกดังเหนือ':'งานที่รับอยู่ ส่งห่อของถึง'+RCP[j.to][0]):'ตอนนี้ไม่มีงานที่รับอยู่'},{t:'แผงชา ชื่อเสียง '+o.rep+' จาก 100 เปิดแผงแล้ว '+NF(o.days)+' รอบ เสิร์ฟแล้ว '+NF(o.served)+' ถ้วย รู้สูตรชา '+o.rec.length+' สูตร'}];
    XK.forEach(k=>{const r=rank(o.xp[k]);it.push({t:'ฝีมือ'+XN[k]+' ขั้น '+r+' '+RKN[r-1]+(r<7?' อีก '+(RKT[r]-o.xp[k])+' แต้มถึงขั้นถัดไป':' ขั้นสูงสุด')})});
    fullUp(o);it.push({t:bagT(o)},{t:stockTxt(o)},{t:'กินและใช้ของในตะกร้า '+bodyT(o),a:'use'},{t:bizT(o),a:'biz'},{t:colT(o),a:'col'},{t:'ชาวเมือง'+CN+' '+TFL.length+' คน ฐานะและมิตรภาพกับเจ้า',a:'tf'},{t:hireT(o),a:'hire'},{t:'อาชีพและที่ทำกินใน'+CN,a:'what'},{t:'คู่มือ'+PN,a:'guide'});
-   open('สมุดอาชีพและกิจการ '+PN,it,{rj:'book',ent:x=>{if(!x)return;if(x.a==='what')return say(WHAT,1);if(x.a==='guide')return gOpen();if(x.a==='use')return useMenu();if(x.a==='tf')return tfList();say(x.t,1)}})}catch(e){er('สมุดอาชีพ',e)}};
+   open('สมุดอาชีพและกิจการ '+PN,it,{rj:'book',ent:x=>{if(!x)return;if(x.a==='what')return readL('ทำอะไรได้บ้างที่'+CN,WHAT);if(x.a==='guide')return gOpen();if(x.a==='use')return useMenu();if(x.a==='tf')return tfList();say(x.t,1)}})}catch(e){er('สมุดอาชีพ',e)}};
  A.rj200=book;
  const bind=()=>{let f=0;if(KEYS['Minus']!=='rj200'){if(KEYS['Minus'])try{bugLog('รอบ 200','ปุ่มขีดกลางชนกับ '+KEYS['Minus'])}catch(e){}KEYS['Minus']='rj200';f++}
   if(!MAIN.some(m=>m[1]==='Minus')){MAIN.push(['สมุดอาชีพและกิจการ ดาวเหรินเจียน (ขีดกลาง)','Minus']);f++}
@@ -3782,10 +3782,10 @@ try{(()=>{
  bind();try{renderMob()}catch(e){}
 
  /* ---------- เมนูเลือกโลกของผู้เล่นใหม่ (รอบ 201 เปิดแล้ว ถามครั้งเดียวในครั้งแรกที่บัญชีใหม่เข้าเกม กด Esc ปิดได้ แล้วไปอีกโลกทีหลังทางค่ายกลข้ามโลก) ---------- */
- const WM='โลกคนธรรมดา '+PN+' เริ่มที่'+CN+' ไม่ต้องต่อสู้ หากินด้วยอาชีพ เช่าแผงชงชาขาย เก็บใบชา ตกปลา ปลูกดอกไม้ ทอผ้า ปรุงยา รับจ้างส่งของ เปิดกิจการของตัวเองให้ผู้เล่นคนอื่นมาซื้อ เก็บเงิน'+CUR+' ไปโลกผู้ฝึกตนทีหลังได้ทางค่ายกลข้ามโลก';
+ const WM='โลกคนธรรมดา '+PN+' เริ่มที่'+CN+' ไม่ต้องต่อสู้ หากินด้วยอาชีพ ไปโลกผู้ฝึกตนทีหลังได้';
  const WC='โลกผู้ฝึกตน เริ่มที่หมู่บ้านลำธารใส นั่งสมาธิสะสมปราณ ล่าอสูร ทะลวงขั้นพลัง เข้าสำนัก ไป'+PN+'ทีหลังได้ทางค่ายกลข้ามโลก';
  const pickWorld=demo=>{try{open(demo?'ตัวอย่างเมนูเลือกโลกของผู้เล่นใหม่':'เลือกโลกที่จะเริ่มต้น เลือกแล้วไปอีกโลกได้ทีหลังทางค่ายกลข้ามโลก',[{t:'ฟังคำอธิบายโลกคนธรรมดา',a:'im'},{t:'ฟังคำอธิบายโลกผู้ฝึกตน',a:'ic'},{t:'เริ่มที่โลกคนธรรมดา '+PN,a:'m'},{t:'เริ่มที่โลกผู้ฝึกตน หมู่บ้านลำธารใส',a:'c'}],{rj:'world',ent:x=>{if(!x)return;if(x.a==='im')return say(WM,1);if(x.a==='ic')return say(WC,1);shut();
-    if(demo)return say(x.a==='m'?'ตัวอย่าง ผู้เล่นใหม่ที่เลือกข้อนี้จะเริ่มที่ลานค่ายกลของ'+CN+' และถูกพาไปขึ้นทะเบียนราษฎร์':'ตัวอย่าง ผู้เล่นใหม่ที่เลือกข้อนี้จะเริ่มที่หมู่บ้านลำธารใสเหมือนเดิม');
+    if(demo)return say(x.a==='m'?'ตัวอย่าง ข้อนี้เริ่มที่ลานค่ายกลของ'+CN+' แล้วพาไปขึ้นทะเบียนราษฎร์':'ตัวอย่าง ข้อนี้เริ่มที่หมู่บ้านลำธารใส');
     const o=D();if(o.w)return say('เจ้าเลือกโลกเริ่มต้นไปแล้ว');o.w=x.a==='m'?1:2;try{save()}catch(e){}
     if(x.a==='m')cross(ARR[0],ARR[1],'เจ้าเริ่มต้นชีวิตที่'+CN+' '+PN+' ไปที่ศาลาทะเบียนราษฎร์ทางเหนือของลานนี้เพื่อขึ้นทะเบียนและรับทุนตั้งตัว กด Mเลือกสถานที่แล้วเดินไปได้');else say('เจ้าเริ่มต้นที่หมู่บ้านลำธารใส โลกผู้ฝึกตน')}})}catch(e){er('เลือกโลก',e)}};
  Q.pickWorld=pickWorld;

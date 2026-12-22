@@ -5,7 +5,7 @@
 //#region [game 000610] รอบ 108: ยืนนอกเขตแล้วกด Enter เดิมพัง | npcNear _talk A.talk= A.craft=
 const npcNear=()=>{const z=zoneAt(S.x,S.y);if(!z)return null;/* รอบ 108: ยืนนอกเขตแล้วกด Enter เดิมพัง */return npcPick(z)};/* รอบ 224 ตรวจแก้ */
 const _talk=A.talk;A.talk=function(){const n=npcNear();if(n&&n.npc==='exch')return exchMenu();if(n&&n.npc==='tailor')return craftMenu('tailor',n);return _talk()};
-A.craft=function(){const n=npcNear();if(n&&RECIPES[n.npc])return craftMenu(n.npc,n);say('ต้องอยู่ใกล้ร้านช่างหนัง ร้านตีเหล็ก หรือร้านเภสัชกร แล้วกด Enter คุยกับเจ้าของร้าน')};
+A.craft=function(){const n=npcNear();if(n&&RECIPES[n.npc])return craftMenu(n.npc,n);say('ต้องอยู่ใกล้ร้านช่างหนัง ร้านตีเหล็ก หรือร้านเภสัชกร')};
 
 //#endregion [game 000610]
 
@@ -40,7 +40,7 @@ const SECT={k1:{n:'สำนักกระบี่ชิงหยุน',d:'�
 //#endregion [game 000970]
 
 //#region [game 000990] joinSect sectElder
-const joinSect=(id)=>{if(S.sect)return say('เจ้าสังกัด'+SECT[S.sect].n+'อยู่แล้ว ถ้าจะย้ายสำนัก ต้องออกจากสำนักเดิมก่อน (กด Shift U แล้วเลือกขอออกจากสำนัก) ออกแล้วแต้มคุณูปการและตำแหน่งหายหมด');if(S.step<4)return say('ต้องถึงหลอมรวมลมปราณ ขั้น 5 จึงเข้าสังกัดได้');{const cd=HOOK.sectCool?HOOK.sectCool():'';if(cd)return say(cd)}S.sect=id;try{if(HOOK.sectJoin)HOOK.sectJoin(id)}catch(e){bugLog('สำนัก','ตั้งตำแหน่งแรกเข้าไม่สำเร็จ '+(e&&e.message))}sfx('levelup');S.hp=Math.min(S.hp,mhp());say('เข้าสังกัด '+SECT[id].n+' สำเร็จ โบนัส: '+SECT[id].d+' นั่งสมาธิที่ห้องโถงชีพจรปราณได้ +100%')};
+const joinSect=(id)=>{if(S.sect)return say('เจ้าสังกัด'+SECT[S.sect].n+'อยู่แล้ว ออกจากสำนักเดิมก่อน กด Shift U แต้มคุณูปการและตำแหน่งจะหายหมด');if(S.step<4)return say('ต้องถึงหลอมรวมลมปราณ ขั้น 5 จึงเข้าสังกัดได้');{const cd=HOOK.sectCool?HOOK.sectCool():'';if(cd)return say(cd)}S.sect=id;try{if(HOOK.sectJoin)HOOK.sectJoin(id)}catch(e){bugLog('สำนัก','ตั้งตำแหน่งแรกเข้าไม่สำเร็จ '+(e&&e.message))}sfx('levelup');S.hp=Math.min(S.hp,mhp());say('เข้าสังกัด '+SECT[id].n+' สำเร็จ โบนัส: '+SECT[id].d)};
 const sectElder=(id,sk)=>n=>teachMenu(n,sk,[{t:'เข้าร่วม '+SECT[id].n+' ('+SECT[id].d+')'+(S.sect===id?' (เป็นศิษย์แล้ว)':''),f:()=>joinSect(id)}].concat(S.sect===id&&A.sect15?[{t:'กระดานภารกิจ ตำแหน่ง และแต้มคุณูปการของสำนัก (ปุ่ม Shift U)',f:()=>A.sect15()}]:[]),id);
 
 //#endregion [game 000990]
@@ -198,7 +198,7 @@ try{
  function promoState(r){const n=nextRank(r);if(!n)return{n:0,txt:'ถึงตำแหน่งสูงสุดของสำนักแล้ว'};const q=RK[n],miss=[];
   if(S.step<q.step)miss.push('ขั้นพลังถึง '+realmName(q.step));if(r.tot<q.tot)miss.push('คุณูปการสะสมอีก '+num(q.tot-r.tot));
   return{n,ok:!miss.length,txt:'ตำแหน่งถัดไป '+q.n+(miss.length?' ยังขาด '+miss.join(' และ '):' เงื่อนไขครบแล้ว รับภารกิจเลื่อนตำแหน่งได้ที่สำนัก')}}
- const status=()=>{const r=r15();if(!hs()){if(r.guest)return'เจ้าเป็นผู้รับเชิญ ไม่สังกัดสำนัก รับเบี้ยหวัดวันละ '+GPAY+' หินกลางในเขตปลอดภัย '+(r.gpaid===dayKey()?'วันนี้รับแล้ว':'วันนี้ยังไม่ได้รับ')+' เข้าสำนักเมื่อใดสถานะผู้รับเชิญหมดไป';
+ const status=()=>{const r=r15();if(!hs()){if(r.guest)return'เจ้าเป็นผู้รับเชิญ เบี้ยหวัดวันละ '+GPAY+' หินกลาง '+(r.gpaid===dayKey()?'วันนี้รับแล้ว':'วันนี้ยังไม่ได้รับ');
   if(S.step>=GSTEP)return'ยังไม่ได้เข้าสำนัก ขั้นพลังถึงวิญญาณแรกเริ่มแล้ว สมัครเป็นผู้รับเชิญได้ที่ Shift U ไม่สังกัดสำนัก รับเบี้ยหวัดวันละ '+GPAY+' หินกลาง';
   return'ยังไม่ได้เข้าสำนัก ไปคุยกับผู้อาวุโสของสำนักเมื่อถึงหลอมรวมลมปราณ ขั้น 5'}
   const ps=promoState(r);let t=SN(S.sect)+' ตำแหน่ง '+RK[r.rank].n+' คุณูปการที่ใช้ได้ '+num(r.con)+' สะสมทั้งหมด '+num(r.tot)+'. '+ps.txt+'.';
@@ -210,14 +210,14 @@ try{
  function submit(){const r=r15();const m=r.mis;
   if(!hs()||!m)return say('ไม่มีภารกิจที่รับอยู่');
   if(!sectZone())return say('ต้องไปส่งภารกิจที่ '+SN(S.sect)+' ก่อน');
-  if(!misDone(m))return say('ภารกิจยังไม่เสร็จ '+misText(m));
+  if(!misDone(m))return say('ยังไม่เสร็จ '+misText(m));
   if(m.id==='deliver'){if(remN(m.it[0],m.it[1])<m.it[1]){return say('ของส่งมอบไม่ครบ ตรวจกระเป๋าอีกครั้ง')}}
   r.mis=null;/* ล้างก่อนแจกรางวัล กันกดซ้ำได้รางวัลซ้ำ */
   giveCon(r,m.rw);r.done=Math.min(1e7,r.done+1);if(!m.promo)r.dn=Math.min(999,r.dn+1);
   if(m.promo){const ps=promoState(r);if(m.promo===r.rank+1&&S.step>=RK[m.promo].step&&r.tot>=RK[m.promo].tot){r.rank=m.promo;sfx('levelup');S.hp=Math.min(S.hp,mhp());
-    say('ภารกิจเลื่อนตำแหน่งสำเร็จ เจ้าได้เป็น '+RK[r.rank].n+' ของ'+SN(S.sect)+' โบนัสของสำนักเพิ่มขึ้น ได้คุณูปการ '+m.rw+(r.rank===5?' เจ้าถึงตำแหน่งสูงสุดแล้ว':'')+(r.rank>=4?' รับเบี้ยหวัดประจำวันได้ที่กระดานสำนัก':''));return}
-   sfx('scroll');return say('ได้คุณูปการ '+m.rw+' แต่เงื่อนไขตำแหน่งเปลี่ยนไปจึงยังไม่เลื่อน '+ps.txt)}
-  sfx('scroll');say('ส่งภารกิจสำเร็จ ได้แต้มคุณูปการ '+m.rw+' รวมที่ใช้ได้ '+num(r.con)+' วันนี้ทำแล้ว '+r.dn+' จาก '+DAYMAX)}
+    say('ภารกิจเลื่อนตำแหน่งสำเร็จ เจ้าได้เป็น '+RK[r.rank].n+' ของ'+SN(S.sect)+' ได้คุณูปการ '+m.rw+(r.rank===5?' ถึงตำแหน่งสูงสุดแล้ว':'')+(r.rank>=4?' รับเบี้ยหวัดรายวันที่กระดานสำนัก':''));return}
+   sfx('scroll');return say('ได้คุณูปการ '+m.rw+' แต่ยังไม่เลื่อนตำแหน่ง '+ps.txt)}
+  sfx('scroll');say('ส่งภารกิจสำเร็จ ได้แต้มคุณูปการ '+m.rw+' รวม '+num(r.con)+' วันนี้ '+r.dn+' จาก '+DAYMAX)}
  function accept(kind){const r=r15();
   if(!hs())return say('ยังไม่ได้เข้าสำนัก');if(!sectZone())return say('ต้องมารับภารกิจที่ '+SN(S.sect));
   if(r.mis)return say('มีภารกิจค้างอยู่แล้ว ทำให้เสร็จหรือยกเลิกก่อน');
@@ -235,7 +235,7 @@ try{
   n=Math.floor(fin(n,0));const room=DONMAX-r.dsm;
   if(room<=0)return say('วันนี้บริจาคครบ '+DONMAX+' ก้อนแล้ว');n=Math.min(n,room);
   if(n<1)return;if(!(S.sm>=n))return say('หินกลางไม่พอ มี '+Math.max(0,Math.floor(fin(S.sm,0)))+' ก้อน');
-  S.sm-=n;r.dsm+=n;giveCon(r,n*3);sfx('coinpour');say('บริจาคหินกลาง '+n+' ก้อน ได้คุณูปการ '+(n*3)+' รวมที่ใช้ได้ '+num(r.con)+' วันนี้บริจาคแล้ว '+r.dsm+' จาก '+DONMAX)}
+  S.sm-=n;r.dsm+=n;giveCon(r,n*3);sfx('coinpour');say('บริจาคหินกลาง '+n+' ก้อน ได้คุณูปการ '+(n*3)+' รวม '+num(r.con)+' วันนี้ '+r.dsm+' จาก '+DONMAX)}
  function payday(){const r=r15();
   if(!hs())return say('ยังไม่ได้เข้าสำนัก');if(!sectZone())return say('ต้องมารับที่ '+SN(S.sect));
   const p=PAY[r.rank]||0;if(!p)return say('เบี้ยหวัดสำหรับผู้อาวุโสขึ้นไป ตำแหน่งของเจ้ายังไม่มีสิทธิ์');
@@ -247,7 +247,7 @@ try{
   conf('ขอออกจาก'+SN(S.sect)+' จะเสียตำแหน่ง แต้มคุณูปการทั้งหมด '+num(r.con)+' ภารกิจที่รับอยู่ และโบนัสสำนัก ส่วนวิชาที่เรียนแล้วยังอยู่ ออกแล้วต้องรอ 1 วันก่อนเข้าสำนักใหม่',()=>{
    const q=r15();if(!hs())return;const nmz=SN(S.sect);S.sect=undefined;q.rank=0;q.con=0;q.tot=0;q.mis=null;q.left=Date.now();
    S.hp=Math.min(S.hp,mhp());if(Number.isFinite(S.qi))S.qi=Math.min(S.qi,mqi());sfx('doorclose');
-   say('ออกจาก'+nmz+'แล้ว วิชาที่เรียนไว้ยังใช้ได้ เข้าสำนักใหม่ได้เมื่อครบ 1 วัน')})}
+   say('ออกจาก'+nmz+'แล้ว เข้าสำนักใหม่ได้เมื่อครบ 1 วัน')})}
  HOOK.sectJoin=()=>{const r=norm();r.rank=1;r.con=0;r.tot=0;r.mis=null;r.left=0;r.guest=0};
  HOOK.sectCool=()=>{const r=r15();const w=r.left+DAYMS-Date.now();if(r.left>0&&w>0){const h=Math.ceil(w/3600000);return'เพิ่งออกจากสำนัก ต้องรออีกประมาณ '+h+' ชั่วโมงจึงเข้าสำนักใหม่ได้'}return''};
  /* ---------- เมนูกระดานสำนัก (Shift U) ---------- */
@@ -255,8 +255,8 @@ try{
   if(!hs()){if(S.step<GSTEP){say(status());return}
    const gi=[{t:'ดูสถานะผู้รับเชิญ',f:()=>say(status())}];
    if(r.guest){gi.push({t:'รับเบี้ยหวัดผู้รับเชิญ หินกลาง '+GPAY+' ก้อน'+(r.gpaid===dayKey()?' (วันนี้รับแล้ว)':''),f:()=>{guestPay();A.sect15()}});gi.push({t:'ลาออกจากผู้รับเชิญ',f:()=>{r.guest=0;say('ลาออกจากผู้รับเชิญแล้ว');A.sect15()}})}
-   else gi.push({t:'สมัครเป็นผู้รับเชิญ ไม่สังกัดสำนัก รับเบี้ยหวัดวันละ '+GPAY+' หินกลาง',f:()=>{r.guest=1;sfx('scroll');say('รับเจ้าเป็นผู้รับเชิญแล้ว รับเบี้ยหวัดได้วันละ '+GPAY+' หินกลางในเขตปลอดภัย');A.sect15()}});
-   menu('ผู้รับเชิญ (ขั้นวิญญาณแรกเริ่มขึ้นไป ไม่สังกัดสำนัก)',gi,{r15g:1,ent:x=>x.f()});return}
+   else gi.push({t:'สมัครเป็นผู้รับเชิญ ไม่สังกัดสำนัก รับเบี้ยหวัดวันละ '+GPAY+' หินกลาง',f:()=>{r.guest=1;sfx('scroll');say('รับเจ้าเป็นผู้รับเชิญแล้ว รับเบี้ยหวัดได้วันละ '+GPAY+' หินกลาง');A.sect15()}});
+   menu('ผู้รับเชิญ',gi,{r15g:1,ent:x=>x.f()});return}
   const here=sectZone(),it=[];
   it.push({t:'ดูสถานะ ตำแหน่ง และเงื่อนไขเลื่อนตำแหน่ง',f:()=>say(status())});
   if(r.mis){it.push({t:'ภารกิจที่รับอยู่ '+misText(r.mis),f:()=>say(misText(r.mis))});
@@ -271,7 +271,7 @@ try{
   it.push({t:'บริจาคหินกลาง 1 ก้อน ได้คุณูปการ 3 วันนี้บริจาคแล้ว '+r.dsm+' จาก '+DONMAX,f:()=>{donate(1);A.sect15()}});
   it.push({t:'บริจาคหินกลาง 5 ก้อน ได้คุณูปการ 15',f:()=>{donate(5);A.sect15()}});
   if(PAY[r.rank])it.push({t:'รับเบี้ยหวัดประจำวัน หินกลาง '+PAY[r.rank]+' ก้อน'+(r.paid===dayKey()?' (วันนี้รับแล้ว)':''),f:()=>{payday();A.sect15()}});
-  it.push({t:'ร้านคุณูปการของสำนัก ใช้แต้มคุณูปการแลกโอสถและอุปกรณ์เฉพาะสำนัก'+(here?'':' (ต้องอยู่ที่สำนัก)'),f:()=>{here?shopMenu():say('ต้องมาที่สำนักของเจ้าจึงแลกของได้')}});
+  it.push({t:'ร้านคุณูปการของสำนัก'+(here?'':' ต้องอยู่ที่สำนัก'),f:()=>{here?shopMenu():say('ต้องมาที่สำนักของเจ้าจึงแลกของได้')}});
   it.push({t:'ขอออกจากสำนัก',f:()=>leave()});
   menu(SN(S.sect)+' ตำแหน่ง '+RK[r.rank].n+' คุณูปการ '+num(r.con),it,{r15:1,ent:x=>x.f()})};
  /* ---------- นับความคืบหน้าภารกิจ ---------- */
@@ -282,7 +282,7 @@ try{
  function tick(){D15.hb=Date.now();if(window.__DUP)return;const r=r15();
   if(r.mis&&r.mis.id==='med'&&S.sect&&S.med&&mode==='play'&&r.mis.prog<r.mis.need){
    const z=zoneAt(S.x,S.y),h=W.find(w=>w.hall&&w.hall===S.sect&&z&&w.z===z.id&&dist(S,w)<=2);
-   if(h){r.mis.prog=Math.min(r.mis.need,r.mis.prog+1);if(r.mis.prog>=r.mis.need){say('นั่งสมาธิครบตามภารกิจสำนักแล้ว ไปส่งภารกิจที่กระดานสำนัก กด Shift U');sfx('scroll')}}}}
+   if(h){r.mis.prog=Math.min(r.mis.need,r.mis.prog+1);if(r.mis.prog>=r.mis.need){say('นั่งสมาธิครบตามภารกิจแล้ว ไปส่งที่กระดานสำนัก');sfx('scroll')}}}}
  const startTick=()=>{if(D15.iv)clearInterval(D15.iv);D15.iv=setInterval(()=>{try{tick()}catch(e){bugLog('สำนัก','ตัวเดินเวลาพลาด: '+e.message)}},1000);D15.hb=Date.now()};
 
  /* ---------- ร้านคุณูปการ (ชุดที่ 2): ของเฉพาะสำนัก ซื้อด้วยแต้มคุณูปการอย่างเดียว ขายต่อไม่ได้ ไม่มีที่อื่นขาย ---------- */
@@ -324,7 +324,7 @@ try{
   if(s.lim&&(b.c[s.id]|0)>=s.lim)return say('วันนี้ซื้อ '+I[s.id].n+' ครบ '+s.lim+' ชิ้นแล้ว');
   if(!(r.con>=s.cost))return say('แต้มคุณูปการไม่พอ ต้องใช้ '+F(s.cost)+' มี '+F(r.con));
   r.con-=s.cost;b.c[s.id]=(b.c[s.id]|0)+1;add(s.id,1);sfx('buy');
-  say('แลก '+I[s.id].n+' ด้วยคุณูปการ '+F(s.cost)+' เหลือ '+F(r.con)+(s.kind==='p'?'':s.kind==='k'?' ใช้จากกระเป๋าเพื่อเรียนวิชา':' ใส่ได้จากกระเป๋า'))}
+  say('แลก '+I[s.id].n+' ด้วยคุณูปการ '+F(s.cost)+' เหลือ '+F(r.con))}
  function shopMenu(){const r=r15();if(!hs())return;const b=buyOf(r);
   const rows=SHOP15.filter(s=>s.sect===S.sect&&shopOK(s));
   menu('ร้านคุณูปการ '+SN(S.sect)+' คุณูปการ '+F(r.con),rows.map(s=>{const d=I[s.id],lock=r.rank<s.rank?' ต้องเป็น'+RK[s.rank].n:S.step<(LV[s.id]|0)?' ต้องถึง'+realmName(LV[s.id]|0):'',
@@ -614,8 +614,8 @@ try{
  const nameOk=(v,self)=>{v=String(v||'').trim();if(!NAME_RE.test(v))return 'ชื่อต้องยาว 2 ถึง 16 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น';
   if(S.ps.npcs.some((n,i)=>i!==self&&n.n.toLowerCase()===v.toLowerCase())||v.toLowerCase()===String(S.ps.name).toLowerCase())return 'ชื่อนี้มีคนใช้แล้วในสำนัก ตั้งชื่ออื่น';return ''};
  /* รอบ 230 (ผู้บงการแจ้ง 13 ธ.ค. 2569 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ผู้อาวุโสและศิษย์มีเพศ sx (m ชาย f หญิง ไม่มี = ชาย) เลือกต่อจากตั้งชื่อ หรือเปลี่ยนที่เมนูเจ้าสำนัก เสียงร้องเจ็บและร้องตอนตายตามเพศของเขา ตัวตรวจ CHK ฟ้องค่าผิด normPS ลบค่าผิด */
-function sxAsk(i,cb){const n=S.ps&&S.ps.npcs[i];if(!n||!n.n){if(cb)cb();return}const role=n.r==='e'?'ผู้อาวุโส':'ศิษย์';menu('ตั้งชื่อ'+role+'ว่า '+n.n+' แล้ว เลือกเพศของ'+role+'คนนี้ เสียงร้องตอนต่อสู้ตามเพศนี้',[{t:'ชาย',v:'m'},{t:'หญิง',v:'f'}],{ent:x=>{mode='play';mn=null;const q=S.ps&&S.ps.npcs[i];if(q&&x&&(x.v==='m'||x.v==='f')){q.sx=x.v;try{save()}catch(e){}say(role+' '+q.n+' เป็นเพศ'+(x.v==='f'?'หญิง':'ชาย')+' แล้ว')}if(cb)setTimeout(()=>{try{cb()}catch(e){}},900)}})}
-function sxList(sel){const p=S.ps;if(!p||!validPS(p))return;normPS(p);const L=p.npcs.map((n,i)=>({n,i})).filter(a=>a.n&&a.n.n);if(!L.length)return say('ยังไม่มี NPC ที่ตั้งชื่อ ไปตั้งชื่อที่กระดานสำนักก่อน');const it=L.map(a=>({t:(a.n.r==='e'?'ผู้อาวุโส':'ศิษย์')+' '+a.n.n+' เพศ'+(a.n.sx==='f'?'หญิง':a.n.sx==='m'?'ชาย':'ยังไม่ได้เลือก ใช้เสียงผู้ชาย')+' กดเพื่อเปลี่ยน',k:a.i}));it.push({t:'กลับ',back:1});menu('เพศของผู้อาวุโสและศิษย์ เสียงร้องตอนต่อสู้ตามเพศ',it,{ent:x=>{if(x.back)return masterMenu();const q=S.ps&&S.ps.npcs[x.k];if(!q)return say('ไม่พบ NPC');const at=mn?mn.i:0;q.sx=q.sx==='f'?'m':'f';try{save()}catch(e){}sfx('toggle');say((q.r==='e'?'ผู้อาวุโส':'ศิษย์')+' '+q.n+' เป็นเพศ'+(q.sx==='f'?'หญิง':'ชาย'));sxList(at)}});if(mn&&sel>0)mn.i=Math.min(sel,it.length-1)}
+function sxAsk(i,cb){const n=S.ps&&S.ps.npcs[i];if(!n||!n.n){if(cb)cb();return}const role=n.r==='e'?'ผู้อาวุโส':'ศิษย์';menu('ตั้งชื่อ'+role+'ว่า '+n.n+' แล้ว เลือกเพศ',[{t:'ชาย',v:'m'},{t:'หญิง',v:'f'}],{ent:x=>{mode='play';mn=null;const q=S.ps&&S.ps.npcs[i];if(q&&x&&(x.v==='m'||x.v==='f')){q.sx=x.v;try{save()}catch(e){}say(role+' '+q.n+' เป็นเพศ'+(x.v==='f'?'หญิง':'ชาย')+' แล้ว')}if(cb)setTimeout(()=>{try{cb()}catch(e){}},900)}})}
+function sxList(sel){const p=S.ps;if(!p||!validPS(p))return;normPS(p);const L=p.npcs.map((n,i)=>({n,i})).filter(a=>a.n&&a.n.n);if(!L.length)return say('ยังไม่มี NPC ที่ตั้งชื่อ ไปตั้งชื่อที่กระดานสำนักก่อน');const it=L.map(a=>({t:(a.n.r==='e'?'ผู้อาวุโส':'ศิษย์')+' '+a.n.n+' เพศ'+(a.n.sx==='f'?'หญิง':a.n.sx==='m'?'ชาย':'ยังไม่ได้เลือก ใช้เสียงผู้ชาย')+' กดเพื่อเปลี่ยน',k:a.i}));it.push({t:'กลับ',back:1});menu('เพศของผู้อาวุโสและศิษย์',it,{ent:x=>{if(x.back)return masterMenu();const q=S.ps&&S.ps.npcs[x.k];if(!q)return say('ไม่พบ NPC');const at=mn?mn.i:0;q.sx=q.sx==='f'?'m':'f';try{save()}catch(e){}sfx('toggle');say((q.r==='e'?'ผู้อาวุโส':'ศิษย์')+' '+q.n+' เป็นเพศ'+(q.sx==='f'?'หญิง':'ชาย'));sxList(at)}});if(mn&&sel>0)mn.i=Math.min(sel,it.length-1)}
 window.__SXL=sxList;window.__SXA=sxAsk;
 CHK.push(()=>{try{const p=S.ps;if(!p||!Array.isArray(p.npcs))return[];const b=p.npcs.filter(n=>n&&n.sx!==undefined&&n.sx!=='m'&&n.sx!=='f').length;return b?['รอบ 230: เพศของผู้อาวุโสหรือศิษย์ผิด '+b+' คน']:[]}catch(e){return['รอบ 230 ตัวตรวจเพศของ NPC พัง '+e.message]}});
 function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0){say('ตั้งชื่อ NPC ในสำนักครบทุกคนแล้ว');return}
@@ -628,7 +628,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   if(!g&&S.step<SEAL.s)return say('ต้องถึง'+realmName(SEAL.s)+'จึงตั้งสำนักได้');if(!g&&S.sect)return say('ต้องออกจากสำนักเดิมก่อน (กด Shift U แล้วเลือกขอออกจากสำนัก)');
   if(S.fl||S.alt>0)return say('ลงมายืนบนพื้นก่อนจึงตั้งสำนักได้');if(CAST.on)return say('กำลังรวมพลังอยู่ รอก่อน');
   const dx=S.x,dy=S.y-1,e=siteErr(dx,dy,1,false);if(e)return say(e);
-  ask('ตั้งชื่อสำนักของเจ้า 2 ถึง 16 ตัวอักษร ที่นี่จะตั้งตรงหน้าเจ้า (ประตูอยู่ด้านเหนือของเจ้า)',v=>{v=String(v||'').trim();if(!NAME_RE.test(v))return say('ชื่อสำนักไม่ถูกต้อง ต้องยาว 2 ถึง 16 ตัวอักษร ภาษาไทย อังกฤษ ตัวเลข เว้นวรรค ใช้ตราอีกครั้งเพื่อลองใหม่');
+  ask('ตั้งชื่อสำนักของเจ้า 2 ถึง 16 ตัวอักษร ที่นี่จะตั้งตรงหน้าเจ้า (ประตูอยู่ด้านเหนือของเจ้า)',v=>{v=String(v||'').trim();if(!NAME_RE.test(v))return say('ชื่อสำนักต้องยาว 2 ถึง 16 ตัวอักษร ภาษาไทย อังกฤษ ตัวเลข ใช้ตราอีกครั้งเพื่อลองใหม่');
    const e2=siteErr(dx,dy,1,false);if(e2)return say(e2);
    conf('ยืนยันตั้งสำนัก '+v+' ที่นี่ อาคารตัน ขนาด '+PL[1].w+' x '+PL[1].h+' ช่อง มีผู้อาวุโส '+PL[1].e+' คน ศิษย์ '+PL[1].d+' คน ย้ายภายหลังได้ด้วยป้ายย้ายสำนัก',()=>{
     if(S.ps||TB.on)return;const e3=siteErr(S.x,S.y-1,1,false);if(e3)return say(e3);
@@ -636,7 +636,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
     if(cnt('ps_seal')>0)remN('ps_seal',1);
     S.ps={v:1,x:S.x,y:S.y-1,z:zoneAt(S.x,S.y).id,lv:1,name:v,npcs:[],gm:gm()?1:0,t:Date.now()};ensureQuota(S.ps);
     try{if(S.r15&&typeof S.r15==='object')S.r15.guest=0}catch(x){}
-    mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('ตั้งสำนัก '+v+' สำเร็จ ประตูอยู่ด้านเหนือของเจ้า กด Enter เพื่อเข้า ต้องตั้งชื่อผู้อาวุโสและศิษย์ให้ครบ');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)})})};
+    mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('ตั้งสำนัก '+v+' สำเร็จ ประตูอยู่ด้านเหนือของเจ้า กด Enter เข้า');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)})})};
  /* ----- ย้ายสำนัก (รอบ 100) ----- */
  let mvBusy=0;
  const mvErr=()=>{const p=S.ps;if(!p||!validPS(p))return 'เจ้ายังไม่มีสำนักส่วนตัว';if(TB.on)return 'ทัณฑ์สายฟ้ากำลังจะฟาด ย้ายสำนักไม่ได้';if(S.fl||S.alt>0)return 'ลงมายืนบนพื้นก่อนจึงย้ายสำนักได้';
@@ -649,10 +649,10 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    if(!gm()&&cnt('ps_move')<1)return say('ไม่พบป้ายย้ายสำนักในกระเป๋า');mvBusy=1;
    try{if(cnt('ps_move')>0)remN('ps_move',1);const ox=q.x,oy=q.y,oz=q.z;q.x=S.x;q.y=S.y-1;q.z=zoneAt(S.x,S.y).id;q.mv=(q.mv|0)+1;q.mvT=Date.now();
     if(!mkPS()){q.x=ox;q.y=oy;q.z=oz;mkPS();add('ps_move',1);say('ย้ายสำนักไม่สำเร็จ คืนป้ายให้แล้ว');return}
-    clearFoot();lastOut=[q.x,q.y+1];try{save()}catch(x){}sfx('levelup');say('ย้ายสำนัก '+q.name+' มาตั้งที่ '+zn+' แล้ว ประตูอยู่ด้านเหนือของเจ้า กด Enter เพื่อเข้า')}
+    clearFoot();lastOut=[q.x,q.y+1];try{save()}catch(x){}sfx('levelup');say('ย้ายสำนัก '+q.name+' มาที่ '+zn+' แล้ว ประตูอยู่ด้านเหนือของเจ้า')}
    finally{mvBusy=0}})};
  const mvBuy=()=>{const p=S.ps;if(!p)return say('ต้องมีสำนักส่วนตัวก่อนจึงซื้อป้ายย้ายสำนักได้');if(cnt('ps_move')>0)return say('เจ้ามีป้ายย้ายสำนักอยู่ในกระเป๋าแล้ว');
-  const fee=MVFEE[p.lv]||MVFEE[5],fin=()=>{if(!S.ps||cnt('ps_move')>0)return;add('ps_move',1);try{save()}catch(x){}sfx('buy');say('ได้รับป้ายย้ายสำนักแล้ว ไปยืนตรงที่อยากตั้งสำนัก แล้วใช้ป้ายจากกระเป๋า')};
+  const fee=MVFEE[p.lv]||MVFEE[5],fin=()=>{if(!S.ps||cnt('ps_move')>0)return;add('ps_move',1);try{save()}catch(x){}sfx('buy');say('ได้รับป้ายย้ายสำนักแล้ว ยืนตรงที่อยากตั้ง แล้วใช้จากกระเป๋า')};
   if(gm())return conf('ยืนยันรับป้ายย้ายสำนักฟรี (ผู้พัฒนา)',()=>{fin();mode='play';mn=null});
   payMenu(fee,'ป้ายย้ายสำนัก',fin,()=>{mode='play';mn=null})};
  /* ----- กระดานสำนัก ----- */
@@ -669,7 +669,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   const done=()=>{const q=S.ps;if(!q||q.lv+1!==p.lv+1)return;const nx2=PL[q.lv+1];if(!nx2)return;
    if(!gm()){const l2=lack(nx2.m);if(l2.length)return say('วัตถุดิบไม่พอ '+l2.join(', '));if(S.step<nx2.s)return say('ขั้นพลังยังไม่ถึง')}
    const e2=siteErr(q.x,q.y,q.lv+1,true);if(e2)return say('ขยายอาคารไม่ได้ '+e2);
-   if(!gm())Object.keys(nx2.m).forEach(k=>remN(k,nx2.m[k]));q.lv++;ensureQuota(q);mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('อัปเกรดสำนักเป็นระดับ '+q.lv+' แล้ว อาคารใหญ่ขึ้น มี NPC เพิ่ม ต้องตั้งชื่อให้ครบ');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)};
+   if(!gm())Object.keys(nx2.m).forEach(k=>remN(k,nx2.m[k]));q.lv++;ensureQuota(q);mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('อัปเกรดสำนักเป็นระดับ '+q.lv+' แล้ว มีคนเพิ่ม ตั้งชื่อให้ครบ');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)};
   if(g||nx.fee<=0){conf('ยืนยันอัปเกรดสำนักเป็นระดับ '+(p.lv+1)+(g?' (ผู้พัฒนา ฟรี)':''),()=>{done();mode='play';mn=null})}
   else payMenu(nx.fee,'อัปเกรดสำนักเป็นระดับ '+(p.lv+1),done,()=>{mode='play';mn=null})}
  function delMenu(n){conf('ยืนยันยุบสำนัก '+S.ps.name+' อาคารและ NPC ทั้งหมดหายไปถาวร ไม่คืนของและเงิน',()=>{const p=S.ps;if(!p)return;const z=zoneAt(S.x,S.y);if(z&&z.id==='ps_in'){posAllow();S.x=p.x;S.y=p.y+1;posNote()}
@@ -697,7 +697,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  setInterval(()=>{try{if(!S.med||!S.ps)return;const b=medPs183();if(b>0)medAdd183(medBase()*b*spd,'ps')}catch(e){}},1000);
  let remind='';
  setInterval(()=>{try{if(S.ps===undefined)S.ps=null;if(S.ps&&validPS(S.ps))normPS(S.ps);const cur=JSON.stringify(S.ps&&[S.ps.x,S.ps.y,S.ps.z,S.ps.lv,S.ps.name,S.ps.npcs,PWH9()]);if(cur!==sig)mkPS();if(S.ps&&validPS(S.ps))lastOut=[S.ps.x,S.ps.y+1];evict();
-  const z=zoneAt(S.x,S.y);if(S.ps&&z&&z.id==='ps_in'&&unnamed()>0&&remind!==z.id&&mode==='play'){remind=z.id;say('ยังมี NPC ที่ไม่มีชื่อ '+unnamed()+' คน คุยกับ NPC หรือกดที่กระดานสำนักเพื่อตั้งชื่อ')}else if(!z||z.id!=='ps_in')remind=''}catch(e){}},1500);
+  const z=zoneAt(S.x,S.y);if(S.ps&&z&&z.id==='ps_in'&&unnamed()>0&&remind!==z.id&&mode==='play'){remind=z.id;say('ยังมีคนในสำนักที่ไม่มีชื่อ '+unnamed()+' คน ตั้งชื่อที่กระดานสำนัก')}else if(!z||z.id!=='ps_in')remind=''}catch(e){}},1500);
  if(S.ps===undefined)S.ps=null;mkPS();
  /* ===== รอบ 15 ชุดที่ 10: ผู้ติดตามจากสำนัก (ผู้อาวุโสและศิษย์ตามเจ้าสำนักออกนอกสำนักได้) และสิ่งให้ทำในสำนัก ===== */
  const FO=[],FS={tr:[],lm:0,mx:null,my:null,mz:'',sk:{heal:0,qi:0,sc:0},seen:new WeakMap(),sn:0,st:0,skip:0};
@@ -815,14 +815,14 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   const sa=SWF(n,'a'),sd=SWF(n,'d'),sh=SWF(n,'h');if(sa>1||sd>1||sh>1)L.push({t:'แต้มสงครามสำนักเพิ่ม โจมตี '+pc(sa)+' ป้องกัน '+pc(sd)+' เลือด '+pc(sh)+' เปอร์เซ็นต์'});
   return L.filter(x=>x&&typeof x.t==='string'&&!/undefined|NaN|\[object/.test(x.t))};
  window.__FOCARD=nm=>{try{const n=npcByName(nm);return n?foCard(n):null}catch(e){FPV.err++;return null}};
- const foInfo=(n,back)=>{try{menu('ข้อมูล'+roleT(n)+' '+n.n+' เลื่อนลงอ่านทีละบรรทัด',foCard(n).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return back?back():masterMenu();say(x.t,1)}})}catch(e){FPV.err++;say('เปิดข้อมูลไม่สำเร็จ ลองใหม่')}};
+ const foInfo=(n,back)=>{try{menu('ข้อมูล'+roleT(n)+' '+n.n,foCard(n).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return back?back():masterMenu();say(x.t,1)}})}catch(e){FPV.err++;say('เปิดข้อมูลไม่สำเร็จ ลองใหม่')}};
  window.__FOINFO=(nm,back)=>{const n=npcByName(nm);if(!n)return false;foInfo(n,back);return true};
  /* รอบ 173: ค่าจริงของศิษย์ที่ออกมาข้างกาย ส่งไปกับบัตรข้อมูลผู้ฝึกตน (ช่อง eq รายการ fo:ชื่อ:ขั้น:เลือด:เลือดสูงสุด:โจมตี:ป้องกัน:พลังรวม ตัวเลขฐาน 36) ผู้อื่นกด Enter ดูได้ เกมทุกรุ่นอ่านเฉพาะช่องอุปกรณ์ที่รู้จัก รายการนี้จึงไม่กวน */
  window.__FOPUB=()=>{const o=[];try{FO.forEach(f=>{const n=npcByName(f.fn);if(!n||!/^[^:|]{1,16}$/.test(n.n))return;const v=[npcStep(n),n.dt>Date.now()?0:fHp(n),fMx(n),foAtk(n),fDef(n),foPow(n)].map(x=>Math.max(0,Math.round(+x||0)).toString(36));o.push('fo:'+n.n+':'+v.join(':'))})}catch(e){FPV.err++}return o};
  /* รอบ 172 (ผู้บงการ: รักษาให้ศิษย์ สัตว์อสูร และเพื่อนร่วมทีมได้): วิชารักษาของเจ้าฟื้นเลือดผู้อาวุโสและศิษย์ที่อยู่ข้างกายในระยะ 10 ก้าว ตามสัดส่วนเดียวกับวิชา คนที่ตายรอฟื้นรักษาไม่ได้ */
  window.__FOHEAL=(fr,r)=>{const out=[];try{fr=Math.max(0,Math.min(.5,+fr||0));if(!(fr>0))return out;const z=zid();FO.forEach(o=>{if(o.z!==z||Math.hypot(o.x-S.x,o.y-S.y)>(r||10))return;const n=npcByName(o.fn);if(!n||n.dt>Date.now())return;const mx=fMx(n),h=fHp(n);if(h>=mx)return;n.hp=Math.min(mx,h+Math.max(1,Math.round(mx*fr)));out.push(roleT(n)+' '+n.n+' '+Math.round(100*n.hp/mx)+'%')})}catch(e){FPV.err++}return out};
  function foInfoList(){const p=S.ps;if(!p||!validPS(p))return;normPS(p);const L=p.npcs.filter(n=>n&&n.n);if(!L.length)return say('ยังไม่มีผู้อาวุโสหรือศิษย์ที่ตั้งชื่อ');
-  menu('ข้อมูลผู้อาวุโสและศิษย์ เลือกคนเพื่อดูเลือด โจมตี ป้องกัน ทีละบรรทัด',L.map(n=>({t:roleT(n)+' '+n.n+' '+realmName(npcStep(n))+' พลังรวม '+Math.round(foPow(n)).toLocaleString('en-US')+(n.dt>Date.now()?' ตายรอฟื้น':' เลือด '+Math.round(100*fHp(n)/Math.max(1,fMx(n)))+' เปอร์เซ็นต์'),nm:n.n})).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return masterMenu();const n=npcByName(x.nm);if(!n)return say('ไม่พบ');foInfo(n,foInfoList)}})}
+  menu('ข้อมูลผู้อาวุโสและศิษย์',L.map(n=>({t:roleT(n)+' '+n.n+' '+realmName(npcStep(n))+' พลังรวม '+Math.round(foPow(n)).toLocaleString('en-US')+(n.dt>Date.now()?' ตายรอฟื้น':' เลือด '+Math.round(100*fHp(n)/Math.max(1,fMx(n)))+' เปอร์เซ็นต์'),nm:n.n})).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return masterMenu();const n=npcByName(x.nm);if(!n)return say('ไม่พบ');foInfo(n,foInfoList)}})}
  function foPv(o,n,ids,ns,L,now,dim,A0){try{let T=null,bd=1e9;L.forEach(u=>{const d=Math.hypot(u.x-o.x,u.y-o.y);if(d<bd){bd=d;T=u}});if(!T)return false;
   let pick=null;for(const id of ids){const k=SK[id];if(!k||k.heal||k.sp||k.buff)continue;if((o.cd[id]||0)>now)continue;if(!pick||(Number(k.m)||1)>(Number(SK[pick].m)||1))pick=id}
   o.ft={x:T.x,y:T.y,z:T.z,dead:false,hp:1,pv:1};o.fte=now+3000;if(!pick){o.fr=1.5;return true}
@@ -840,11 +840,11 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    if(n.hp>0){fAct(o,n.sx==='f'?'fhurt':'hurt');FSF.msgs.push(src+' โจมตี'+roleT(n)+' '+o.fn+' '+dm+' เหลือ '+n.hp+' จาก '+mx);return{dead:false,n:o.fn}}
    FPV.die++;try{HOOK.sndAt&&HOOK.sndAt('die',o.x,o.y,30,.75)}catch(e){}fAct(o,n.sx==='f'?'fdie':'die');/* รอบ 222 ส่วนที่ 10: ศิษย์ตายไม่ส่งเสียงตายของเจ้าให้คนรอบตัว รอบ 230: ร้องตามเพศของผู้อาวุโสหรือศิษย์คนนั้น */
    n.hp=0;n.dt=Date.now()+FREV;n.f=0;delete n.cmd;foSync();try{mkPS()}catch(e){}try{save()}catch(e){}
-   /* รอบ 230 (ผู้บงการแจ้ง 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ไม่เล่นเสียงตายของเจ้าตอนศิษย์ตายแล้ว เดิมเป็นเสียงตายตามเพศของเจ้า ศิษย์หญิงจึงได้เสียงผู้ชาย และดังทับเสียงร้องของศิษย์ เหลือเสียงร้องตอนตายที่ตัวศิษย์ตามเพศของเขา */say(roleT(n)+' '+o.fn+' ของเจ้าตายแล้ว '+(kt||('ถูก'+src+' ฆ่า'))+' ต้องรอ 5 นาทีจึงฟื้น ฟื้นแล้วกด Shift U เลือกผู้ติดตาม เรียกมาข้างกายได้เลย',1);return{dead:true,n:o.fn}}catch(e){FPV.err++;return null}};
+   /* รอบ 230 (ผู้บงการแจ้ง 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ไม่เล่นเสียงตายของเจ้าตอนศิษย์ตายแล้ว เดิมเป็นเสียงตายตามเพศของเจ้า ศิษย์หญิงจึงได้เสียงผู้ชาย และดังทับเสียงร้องของศิษย์ เหลือเสียงร้องตอนตายที่ตัวศิษย์ตามเพศของเขา */say(roleT(n)+' '+o.fn+' ของเจ้าตายแล้ว '+(kt||('ถูก'+src+' ฆ่า'))+' ฟื้นในอีก 5 นาที',1);return{dead:true,n:o.fn}}catch(e){FPV.err++;return null}};
  setInterval(()=>{try{const p=S.ps;if(!p||!Array.isArray(p.npcs))return;const now=Date.now();let rv=[];
    p.npcs.forEach(n=>{if(!n||typeof n!=='object')return;if(n.dt!==undefined&&!(Number.isFinite(n.dt)&&n.dt>0))delete n.dt;if(n.dt>now+FREV+60000)n.dt=now+FREV;
     if(n.dt&&now>=n.dt){delete n.dt;n.hp=fMx(n);rv.push(n)}else if(!n.dt&&Number.isFinite(n.hp)&&n.hp<fMx(n)&&now-(n.ht||0)>8000)n.hp=Math.min(fMx(n),n.hp+Math.ceil(fMx(n)*.05))});
-   if(rv.length){FPV.rev+=rv.length;try{mkPS()}catch(e){}try{save()}catch(e){}try{sfx('levelup')}catch(e){}say(rv.map(n=>roleT(n)+' '+n.n).join(' และ ')+' ฟื้นแล้ว กด Shift U เลือกผู้ติดตาม เรียกมาข้างกายได้เลย',1)}}catch(e){FPV.err++}},2000);
+   if(rv.length){FPV.rev+=rv.length;try{mkPS()}catch(e){}try{save()}catch(e){}try{sfx('levelup')}catch(e){}say(rv.map(n=>roleT(n)+' '+n.n).join(' และ ')+' ฟื้นแล้ว'+hintS('sectrv','กด Shift U เรียกมาข้างกายได้',''),1)}}catch(e){FPV.err++}},2000);
  CHK.push(()=>{const o=[];if(FPV.err>20)o.push('ผู้ติดตามสู้ผู้เล่น: ผิดพลาด '+FPV.err+' ครั้ง');try{const p=S.ps;if(p&&Array.isArray(p.npcs))p.npcs.forEach(n=>{if(n&&n.dt>Date.now()&&n.f===1)o.push('ผู้ติดตาม '+n.n+' ตายอยู่แต่ยังเดินตาม');if(n&&n.dt>Date.now()&&FO.some(a=>a.fn===n.n))o.push('ผู้ติดตาม '+n.n+' ตายอยู่แต่ยังอยู่ข้างกาย')})}catch(e){}return o});
  /* รอบที่ 25: ผู้ติดตามรับคำสั่ง (n.cmd) เดินห่างเจ้าสำนักได้ ไปไหนก็ได้ ทำงานเอง คำสั่ง: roam เดินเล่นทั่วแผนที่ guard เฝ้าจุด go ไปยังสถานที่แล้วเฝ้าอยู่ตรงนั้น hunt ล่าอสูรเองในแผนที่ */
  const FCM={roam:'เดินเล่นอิสระทั่วแผนที่',guard:'เฝ้าจุด',go:'ไปยังสถานที่',hunt:'ล่าอสูรเองในแผนที่'};
@@ -855,8 +855,8 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   const mt=z==='c'?4:0,ids=Object.keys(I).filter(id=>(I[id].u==='hp'||I[id].u==='qi')&&I[id].p>0&&itemTier(id)<=mt&&(LV[id]||0)<=S.step).sort((a,b)=>I[a].p-I[b].p);if(!ids.length){mode='play';mn=null;return say('ไม่มีโอสถที่ซื้อได้')}
   menu('ให้'+o.fn+'ไปซื้ออะไร',ids.map(id=>({t:shortN(id)+' ชิ้นละ '+priceFull(I[id].p),id})),{ent:y=>ask('ซื้อ'+shortN(y.id)+' กี่ชิ้น พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));mode='play';mn=null;if(!(q>=1&&q<=1e9))return say('ยกเลิก');const cost=I[y.id].p*q*100;if(S.gold<cost)return say('หินวิญญาณของเจ้าไม่พอ ต้องใช้ '+priceFull(I[y.id].p*q));
    setCmd([o],{m:'go',x:shop.x,y:shop.y,z,pl:shop.n.replace(/ \(.*$/,'').slice(0,40),buy:{id:y.id,q}},'จะไปซื้อ'+shortN(y.id)+' '+q+' ชิ้นที่ '+shop.n.replace(/ \(.*$/,'')+' แล้วกลับมาหาท่าน')},{num:1})})}
- function foBuy(o,c){const b=c.buy,nn=npcByName(o.fn);c.buy=null;if(nn)delete nn.cmd;o.cmd=null;o.mode='slot';o.mt=0;try{if(!b||!I[b.id])return;const cost=I[b.id].p*b.q*100;if(S.gold<cost){say(roleT(nn)+' '+o.fn+' รายงานว่า หินวิญญาณไม่พอจ่ายค่า'+shortN(b.id)+' ซื้อไม่ได้ กำลังกลับมา');return}
-   S.gold-=cost;add(b.id,b.q);fAct(o,'coin');try{HOOK.snd18&&HOOK.snd18('coins',.5)}catch(e){}try{save()}catch(e){}say(roleT(nn)+' '+o.fn+' ซื้อ'+shortN(b.id)+' '+b.q+' ชิ้นแล้ว จ่ายไป '+priceFull(I[b.id].p*b.q)+' ของเข้ากระเป๋าเจ้าแล้ว กำลังเดินกลับมา')}catch(e){FSF.err++}}
+ function foBuy(o,c){const b=c.buy,nn=npcByName(o.fn);c.buy=null;if(nn)delete nn.cmd;o.cmd=null;o.mode='slot';o.mt=0;try{if(!b||!I[b.id])return;const cost=I[b.id].p*b.q*100;if(S.gold<cost){say(roleT(nn)+' '+o.fn+' ซื้อ'+shortN(b.id)+'ไม่ได้ หินวิญญาณไม่พอ กำลังกลับมา');return}
+   S.gold-=cost;add(b.id,b.q);fAct(o,'coin');try{HOOK.snd18&&HOOK.snd18('coins',.5)}catch(e){}try{save()}catch(e){}say(roleT(nn)+' '+o.fn+' ซื้อ'+shortN(b.id)+' '+b.q+' ชิ้นแล้ว จ่าย '+priceFull(I[b.id].p*b.q)+' ของเข้ากระเป๋าเจ้าแล้ว')}catch(e){FSF.err++}}
  function freeTick(o,k,now,mz){const c=o.cmd;if(!c||now<o.mt)return;if(c.buy&&c.arr)return foBuy(o,c);
   if(now-(c.st||0)>5000){c.st=now;c.px=o.x;c.py=o.y;c.pz=o.z}
   if(c.m==='go'&&!c.arr&&o.z!==c.z){const t=near(c.z,c.x,c.y,1,6,o);fAct(o,'tpo');if(t){fMove(o,c.z,t[0],t[1]);fAct(o,'tpin')}else{c.m='guard';c.x=o.x;c.y=o.y;c.z=o.z}o.mt=now+600;return}
@@ -881,7 +881,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  function setCmd(L,cm,msg){const p=S.ps;if(!p||!L||!L.length)return;if(cm&&p.hold)p.hold=0;L.forEach(o=>{const nn=npcByName(o.fn);if(!nn)return;if(cm){const c=Object.assign({},cm);if(c.m==='guard'){c.x=o.x;c.y=o.y;c.z=o.z}if(c.m==='roam')c.z=o.z;nn.cmd=c;o.cmd=c}else{delete nn.cmd;o.cmd=null;o.mode='slot'}o.mt=0;o.fwt=0;o.fm='';o.ht=null});
   try{save()}catch(e){}try{HOOK.snd18&&HOOK.snd18('talk',.5)}catch(e){}const o=L[0],nn=o&&npcByName(o.fn);if(msg)say((L.length>1?'ผู้ติดตามทั้ง '+L.length+' คน':roleT(nn)+' '+o.fn)+' ตอบว่า รับคำสั่งท่านเจ้าสำนัก '+msg)}/* รอบ 163: ระบบรอบ 75 เรียกกลับโดยไม่มีข้อความ เดิมพูดว่า รับคำสั่ง undefined ตอนนี้ไม่พูด (ระบบที่เรียกบอกเอง) */
  function cmdMenu(L){const z=zid(),zo=zoneAt(S.x,S.y),who=L.length>1?'ผู้ติดตามทุกคน':L[0].fn;
-  const busy=L.some(o=>o&&o.cmd&&o.cmd.m);menu('สั่งงาน'+who+(busy?' (ตอนนี้ '+cmdTxt(L.find(o=>o&&o.cmd&&o.cmd.m))+')':''),[...(busy?[{t:'เลิกงาน กลับมาข้างกายเจ้า',a:'fol'}]:[]),{t:'เดินเล่นอิสระทั่วแผนที่นี้ ไปไหนก็ได้',a:'roam'},{t:'เฝ้าจุดที่ยืนอยู่ตอนนี้',a:'guard'},{t:'ไปเฝ้าจุดที่เจ้ายืนอยู่',a:'here'},{t:'ไปยังสถานที่ในแผนที่นี้ แล้วเฝ้าอยู่ตรงนั้น',a:'place'},{t:'ล่าอสูรเองในแผนที่นี้',a:'hunt'},{t:'ไปแผนที่อื่น เลือกแผนที่ สถานที่ และงานที่จะทำที่นั่น (วาร์ปไปเอง)',a:'far'},{t:'ไปซื้อโอสถที่ร้านในแผนที่นี้มาให้ จ่ายจากหินวิญญาณของเจ้า',a:'buy'}],{ent:x=>{if(x.a==='far'&&window.__FOFAR)return window.__FOFAR(L);if(x.a==='buy')return buyCmd(L[0]);
+  const busy=L.some(o=>o&&o.cmd&&o.cmd.m);menu('สั่งงาน'+who+(busy?' ตอนนี้ '+cmdTxt(L.find(o=>o&&o.cmd&&o.cmd.m)):''),[...(busy?[{t:'เลิกงาน กลับมาข้างกายเจ้า',a:'fol'}]:[]),{t:'เดินเล่นอิสระทั่วแผนที่นี้ ไปไหนก็ได้',a:'roam'},{t:'เฝ้าจุดที่ยืนอยู่ตอนนี้',a:'guard'},{t:'ไปเฝ้าจุดที่เจ้ายืนอยู่',a:'here'},{t:'ไปยังสถานที่ในแผนที่นี้ แล้วเฝ้าอยู่ตรงนั้น',a:'place'},{t:'ล่าอสูรเองในแผนที่นี้',a:'hunt'},{t:'ไปแผนที่อื่น เลือกแผนที่ สถานที่ และงานที่จะทำที่นั่น (วาร์ปไปเอง)',a:'far'},{t:'ไปซื้อโอสถที่ร้านในแผนที่นี้มาให้ จ่ายจากหินวิญญาณของเจ้า',a:'buy'}],{ent:x=>{if(x.a==='far'&&window.__FOFAR)return window.__FOFAR(L);if(x.a==='buy')return buyCmd(L[0]);
    if(x.a==='place'){const P=mapPlaces(zo).filter(w=>!w.shd&&!w.shf&&!w.fo);if(!P.length){mode='play';mn=null;return say('แผนที่นี้ไม่มีสถานที่ให้ไป')}return menu('ส่ง'+who+'ไปที่ไหน',P.map(w=>({t:w.n.replace(/ \(.*$/,''),w})),{ent:y=>{mode='play';mn=null;setCmd(L,{m:'go',x:y.w.x,y:y.w.y,z:y.w.z,pl:y.w.n.replace(/ \(.*$/,'').slice(0,40)},'จะเดินไปที่ '+y.w.n.replace(/ \(.*$/,'')+' แล้วเฝ้าอยู่ตรงนั้น')}})}
    mode='play';mn=null;if(x.a==='fol')return setCmd(L,null,'จะกลับมาติดตามท่าน');if(x.a==='roam')return setCmd(L,{m:'roam'},'จะเดินเล่นไปทั่วแผนที่นี้ ผู้เล่นอื่นเห็นข้าได้');if(x.a==='guard')return setCmd(L,{m:'guard'},'จะเฝ้าจุดนี้');
    if(x.a==='here')return setCmd(L,{m:'go',x:S.x,y:S.y,z,pl:'จุดที่เจ้าสำนักสั่ง'},'จะไปเฝ้าจุดที่ท่านยืนอยู่');if(x.a==='hunt'){if(zo&&zo.safe)return say('แผนที่นี้เป็นเขตปลอดภัย ไม่มีอสูรให้ล่า');return setCmd(L,{m:'hunt',z},'จะล่าอสูรในแผนที่นี้ต่อไปเรื่อยๆ แม้ท่านไปแผนที่อื่น จนกว่าท่านจะสั่งใหม่')}}})}
@@ -894,24 +894,24 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  function masterMenu(){const p=S.ps;if(!p||!validPS(p))return false;normPS(p);const cap=FOLCAP(p.lv),nf=p.npcs.filter(n=>n.f).length;
   const it=[{t:'สถานะสำนัก '+p.name+' ระดับ '+p.lv+' ผู้ติดตามตอนนี้ '+nf+' คน เลือกกี่คนก็ได้ ท่าทีผู้ติดตาม '+stanceT[p.fs]+' การใช้ทักษะ '+(p.fk?'เปิด':'ปิด')+' การออกรบ '+(p.fb?'เปิด':'ปิด'),i:1},
    {t:'เลือกผู้ติดตาม ใครออกมากับเจ้า ใครอยู่สำนัก เลือกกี่คนก็ได้',a:'fol'},{t:'ดูข้อมูลผู้อาวุโสและศิษย์ เลือด โจมตี ป้องกัน พลังรวม ทีละคน',a:'finfo'},{t:'เพศของผู้อาวุโสและศิษย์ เสียงร้องตอนต่อสู้ตามเพศ',a:'fsx'},{t:'เลือกทักษะที่ผู้ติดตามแต่ละคนจะใช้เอง',a:'sk'},{t:'ชุดร้านหยกของผู้อาวุโสและศิษย์ มอบชุดที่เจ้าไม่ใช้ให้สวม แข็งแกร่งขึ้น',a:'feq'},{t:'ผู้ติดตามออกรบช่วยเจ้า: '+(p.fb?'เปิด':'ปิด')+' (กดเพื่อสลับ)',a:'fb'},{t:'ท่าทีผู้ติดตาม: '+stanceT[p.fs]+' (กดเพื่อเปลี่ยน)',a:'st'},{t:'ผู้ติดตามใช้ทักษะทั้งหมด (ต่อสู้ รักษา ส่งปราณ เตือนภัย): '+(p.fk?'เปิด':'ปิด')+' (กดเพื่อสลับ)',a:'fk'},
-   {t:'เรียกทั้งหมด ผู้อาวุโสและศิษย์ทุกคนมาข้างกายเดี๋ยวนี้ ไม่ว่าอยู่ในสำนักหรือที่ไหน',a:'call'},{t:'ส่งผู้ติดตามทุกคนกลับสำนัก',a:'home'},
+   {t:'เรียกทั้งหมดมาข้างกาย',a:'call'},{t:'ส่งผู้ติดตามทุกคนกลับสำนัก',a:'home'},
    {t:'ผู้ติดตามออกรบ: เห็นอสูรใกล้เจ้าแล้วเข้าไปโจมตีด้วยทักษะที่เจ้าเลือก (ไม่เลือกก็ใช้ชุดอัตโนมัติ) ความแรงตามระดับพลังของเขา ยิ่งมีหลายคนยิ่งแรงต่อคนลดลงเล็กน้อย ได้ค่าประสบการณ์และของตกเป็นของเจ้า ผู้ติดตามไม่บาดเจ็บ ไม่โจมตีบอสที่เจ้ายังไม่ได้ยั่ว วิชารักษาของผู้อาวุโสช่วยเมื่อเลือดต่ำกว่า 55 เปอร์เซ็นต์ ผู้อาวุโสส่งปราณเมื่อปราณต่ำกว่า 30 เปอร์เซ็นต์ ศิษย์เตือนอสูรและบอส ม่านป้องกันให้ผู้ติดตามใช้ไม่ได้',i:1},
    {t:sectHere(),i:1},{t:'สิ่งที่ทำได้ในสำนัก: คลังสำนัก เตาหลอมและโต๊ะปรุงยา แปลงสมุนไพร สระปราณ (ระดับ 2) ลานประลองยุทธ์ หอภารกิจ (ระดับ 3) ห้องโถงนั่งสมาธิ และกระดานสำนัก',i:1},
    {t:'เมนูสำนักอื่นๆ (เข้าร่วม ภารกิจ ฯลฯ)',a:'oth'},{t:'ปิด',a:'cl'}];
   menu('สำนัก '+p.name+' ของเจ้า',it,{ent:x=>{const q=S.ps;if(!q)return closeM();if(x.i)return say(x.t);
    if(x.a==='fol')return folMenu(0);if(x.a==='finfo')return foInfoList();if(x.a==='fsx')return window.__SXL?window.__SXL(0):say('ระบบเพศของผู้อาวุโสและศิษย์ยังไม่พร้อม');if(x.a==='sk')return skPick();if(x.a==='feq')return window.__PFEQ?window.__PFEQ.menu():say('ระบบชุดร้านหยกยังไม่พร้อม');if(x.a==='fb'){q.fb=q.fb?0:1;sfx('toggle');try{save()}catch(e){}say('ผู้ติดตามออกรบ '+(q.fb?'เปิด':'ปิด'));return masterMenu()}if(x.a==='st'){q.fs=(q.fs+1)%3;sfx('toggle');try{save()}catch(e){}say('ท่าทีผู้ติดตาม '+stanceT[q.fs]);return masterMenu()}
    if(x.a==='fk'){q.fk=q.fk?0:1;sfx('toggle');try{save()}catch(e){}say('ผู้ติดตามช่วยด้วยทักษะ '+(q.fk?'เปิด':'ปิด'));return masterMenu()}
-   if(x.a==='call'){const nw=Date.now();let wd=0;(Array.isArray(q.npcs)?q.npcs:[]).forEach(nn=>{if(!nn||!nn.n)return;if(nn.dt&&nn.dt>nw){wd++;return}nn.f=1});/* รอบที่ 68: เรียกทั้งหมด ผู้อาวุโสและศิษย์ทุกคนมาหา ไม่ว่าอยู่ในสำนักหรือที่ไหน (คนบาดเจ็บสาหัสต้องรอฟื้นก่อน) */foSync();let n=0;FO.forEach(o=>{const nn=npcByName(o.fn);if(nn)delete nn.cmd;o.cmd=null;o.mode='slot';o.ht=null;o.ft=null;o.fm='';o.mt=0;if(foTp(o,'tpin'))n++});q.hold=1;q.fs=0;try{save()}catch(e){}say((n?'เรียกผู้อาวุโสและศิษย์ทั้งหมด '+n+' คนมาข้างกายแล้ว ทุกคนหยุดงานที่ทำอยู่ ยืนรอข้างกายจนกว่าเจ้าจะสั่งงานใหม่':'ไม่มีผู้อาวุโสหรือศิษย์ให้เรียก')+(wd?' ยังบาดเจ็บสาหัสอยู่ '+wd+' คน ฟื้นแล้วกดเรียกทั้งหมดอีกครั้ง':''));return}
+   if(x.a==='call'){const nw=Date.now();let wd=0;(Array.isArray(q.npcs)?q.npcs:[]).forEach(nn=>{if(!nn||!nn.n)return;if(nn.dt&&nn.dt>nw){wd++;return}nn.f=1});/* รอบที่ 68: เรียกทั้งหมด ผู้อาวุโสและศิษย์ทุกคนมาหา ไม่ว่าอยู่ในสำนักหรือที่ไหน (คนบาดเจ็บสาหัสต้องรอฟื้นก่อน) */foSync();let n=0;FO.forEach(o=>{const nn=npcByName(o.fn);if(nn)delete nn.cmd;o.cmd=null;o.mode='slot';o.ht=null;o.ft=null;o.fm='';o.mt=0;if(foTp(o,'tpin'))n++});q.hold=1;q.fs=0;try{save()}catch(e){}say((n?'เรียกผู้อาวุโสและศิษย์ '+n+' คนมาข้างกายแล้ว':'ไม่มีผู้อาวุโสหรือศิษย์ให้เรียก')+(wd?' ยังบาดเจ็บสาหัส '+wd+' คน':''));return}
    if(x.a==='home'){q.npcs.forEach(n=>{n.f=0});foSync();mkPS();try{save()}catch(e){}sfx('open');say('ส่งผู้ติดตามทุกคนกลับสำนักแล้ว');return masterMenu()}
    if(x.a==='oth'){closeM();FS.skip=1;try{A.sect15()}finally{FS.skip=0}return}closeM()}});return true}
  function folMenu(sel){const p=S.ps;if(!p||!validPS(p))return;normPS(p);const cap=FOLCAP(p.lv),now=Date.now(),L=p.npcs.map((n,i)=>({n,i})).filter(a=>a.n.n);
   if(!L.length)return say('ยังไม่มี NPC ที่ตั้งชื่อ ไปตั้งชื่อที่กระดานสำนักก่อน');
   const it=L.map(a=>{const n=a.n,st=a.n.m?(n.mo===2?'พักฟื้นบาดเจ็บ':'ออกทำภารกิจ ไม่ว่าง'):n.f?'ตามเจ้าอยู่':'อยู่ในสำนัก';return{t:roleT(n)+' '+n.n+' ระดับ '+realmName(npcStep(n))+' สถานะ '+st+(n.m?'':(n.f?' กดเพื่อส่งกลับสำนัก':' กดเพื่อเรียกมาข้างกาย')),nm:n.n}});
   it.push({t:'กลับ',back:1});
-  menu('เลือกผู้ติดตาม ตอนนี้ตามอยู่ '+p.npcs.filter(n=>n.f).length+' คน เลือกกี่คนก็ได้',it,{ent:x=>{if(x.back)return masterMenu();const q=S.ps;if(!q)return closeM();normPS(q);const n=q.npcs.find(a=>a.n===x.nm);if(!n)return say('ไม่พบ NPC');
-   if(n.m)return say(n.n+' ไม่ว่าง');if(!n.f&&n.dt>Date.now())return say(roleT(n)+' '+n.n+' ยังบาดเจ็บสาหัส ฟื้นที่สำนักในอีก '+fmtMs(n.dt-Date.now()));let idx=mn?mn.i:0;
+  menu('เลือกผู้ติดตาม ตามอยู่ '+p.npcs.filter(n=>n.f).length+' คน',it,{ent:x=>{if(x.back)return masterMenu();const q=S.ps;if(!q)return closeM();normPS(q);const n=q.npcs.find(a=>a.n===x.nm);if(!n)return say('ไม่พบ NPC');
+   if(n.m)return say(n.n+' ไม่ว่าง');if(!n.f&&n.dt>Date.now())return say(roleT(n)+' '+n.n+' ยังบาดเจ็บสาหัส ฟื้นในอีก '+fmtMs(n.dt-Date.now()));let idx=mn?mn.i:0;
    if(n.f){n.f=0;foSync();mkPS();try{save()}catch(e){}sfx('open');say(roleT(n)+' '+n.n+' กลับสำนักแล้ว')}
-   else{if(q.npcs.filter(a=>a.f).length>=FOLCAP(q.lv))return say('ผู้ติดตามเต็มแล้ว สำนักระดับ '+q.lv+' ตามได้ '+FOLCAP(q.lv)+' คน ส่งคนอื่นกลับก่อน หรืออัปเกรดสำนัก');
+   else{if(q.npcs.filter(a=>a.f).length>=FOLCAP(q.lv))return say('ผู้ติดตามเต็มแล้ว สำนักระดับ '+q.lv+' ตามได้ '+FOLCAP(q.lv)+' คน');
     if(airM())return say('ลงมายืนบนพื้นก่อนจึงเรียกผู้ติดตามได้');
     n.f=1;mkPS();foSync();try{save()}catch(e){}sfx('tp_in');say(roleT(n)+' '+n.n+' มาอยู่ข้างกายเจ้าแล้ว')}
    folMenu(idx)}});if(mn&&sel>0)mn.i=Math.min(sel,it.length-1)}
@@ -968,10 +968,10 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   conf('ลงแช่สระปราณชำระกาย ฟื้นเลือดและปราณเต็ม ใช้ได้ทุก 10 นาที',()=>{const q=S.ps;if(!q)return closeM();normPS(q);if(Date.now()<q.fc.pl+POOL_MS){closeM();return say('สระยังไม่พร้อม')}q.fc.pl=Date.now();S.hp=mhp();S.qi=mqi();try{save()}catch(e){}sfx('med');say('แช่สระปราณชำระกาย เลือดและปราณเต็มแล้ว');closeM()})};
  NPC7.psspar=()=>{const p=S.ps;if(!p||!validPS(p))return;normPS(p);const c=p.fc.sp,day=todayKey();if(c.d!==day){c.d=day;c.n=0}
   const L=p.npcs.filter(a=>a.n&&!a.m);if(!L.length)return say('ยังไม่มี NPC ที่ตั้งชื่อและว่างให้ประลอง');
-  menu('ลานประลองยุทธ์ วันนี้ประลองแล้ว '+c.n+' จาก '+SPAR_MAX+' ครั้ง ประลองแล้วเสียเลือด 10 เปอร์เซ็นต์ ได้ประสบการณ์เท่านั่งสมาธิ 10 นาที',L.map(a=>({t:roleT(a)+' '+a.n+' ระดับ '+realmName(npcStep(a)),nm:a.n})).concat([{t:'ปิด',cl:1}]),{ent:x=>{if(x.cl)return closeM();const q=S.ps;if(!q)return closeM();normPS(q);const cc=q.fc.sp,d2=todayKey();if(cc.d!==d2){cc.d=d2;cc.n=0}
+  menu('ลานประลองยุทธ์ วันนี้ '+c.n+' จาก '+SPAR_MAX+' ครั้ง',L.map(a=>({t:roleT(a)+' '+a.n+' ระดับ '+realmName(npcStep(a)),nm:a.n})).concat([{t:'ปิด',cl:1}]),{ent:x=>{if(x.cl)return closeM();const q=S.ps;if(!q)return closeM();normPS(q);const cc=q.fc.sp,d2=todayKey();if(cc.d!==d2){cc.d=d2;cc.n=0}
    if(TB.on||airM())return say('ตอนนี้ประลองไม่ได้');if(cc.n>=SPAR_MAX)return say('วันนี้ประลองครบ '+SPAR_MAX+' ครั้งแล้ว พรุ่งนี้ค่อยมาใหม่');if(S.hp<mhp()*.5)return say('เลือดต่ำเกินไป ต้องมีเลือดเกินครึ่งจึงประลองได้');
    const n=npcByName(x.nm);if(!n||n.m)return say('คู่ประลองไม่ว่าง');const g=Math.max(1,Math.round(medBase()*600*(1+.1*q.lv)));if(!Number.isFinite(g))return;
-   cc.n++;S.exp+=g;S.hp=Math.max(1,S.hp-Math.round(mhp()*.1));S.med=false;try{save()}catch(e){}sfx('cast');say('ประลองกับ'+roleT(n)+' '+n.n+' ได้ประสบการณ์ '+Math.round(g)+' วันนี้เหลือ '+(SPAR_MAX-cc.n)+' ครั้ง');closeM()}})};
+   cc.n++;S.exp+=g;S.hp=Math.max(1,S.hp-Math.round(mhp()*.1));S.med=false;try{save()}catch(e){}sfx('cast');say('ประลองกับ'+roleT(n)+' '+n.n+' ได้ประสบการณ์ '+Math.round(g)+' เหลือ '+(SPAR_MAX-cc.n)+' ครั้ง');closeM()}})};
  const MATS=['hide','fur','ore','rock','tusk','herb_sp','mush_sp','scale','venom'],MATS4=['gold_ore','leo_fang','ape_bone'];
  NPC7.psmis=()=>{const p=S.ps;if(!p||!validPS(p))return;const e=lockMsg(3);if(e)return say(e);normPS(p);const now=Date.now(),out=p.npcs.filter(a=>a.m>0&&a.mo!==2),ready=out.filter(a=>a.m<=now),going=out.filter(a=>a.m>now),rest=p.npcs.filter(a=>a.mo===2&&a.m>now);
   const it=[{t:'ออกเดินทาง '+going.length+' คน พร้อมรับผล '+ready.length+' คน พักฟื้น '+rest.length+' คน ส่งได้พร้อมกันไม่เกิน '+p.lv+' คน ใช้เวลา 30 นาทีจริง ได้หินต่ำและวัตถุดิบ มีโอกาสกลับมาบาดเจ็บ',i:1}];
@@ -1060,7 +1060,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    MS.forEach(m=>{if(m.z===a.z&&m.x>=a.f.x0-1&&m.x<=a.f.x1+1&&m.y>=a.f.y0-1&&m.y<=a.f.y1+1){m.y=a.y+4+Math.floor(Math.random()*3);m.x=a.x-3+Math.floor(Math.random()*7);if(m.home)m.home=[m.x,m.y]}});
    const zp=zoneAt(S.x,S.y);if(zp&&zp.id===a.z&&S.x>=a.f.x0&&S.x<=a.f.x1&&S.y>=a.f.y0&&S.y<=a.f.y1){try{posAllow()}catch(e){}S.x=a.x;S.y=a.y+1;try{posNote()}catch(e){}}});
   fsig=foreignSig();
-  if(L.lost&&S.ps&&!S.ps.gm&&!lostMsg){lostMsg=1;const nm=S.ps.name;S.ps=null;add('ps_seal',1);mkPS();evict();try{save()}catch(e){}say('พบว่าสำนักของผู้ฝึกตนอื่นตั้งทับที่เดียวกับสำนัก '+nm+' ก่อนเจ้า สำนักของเจ้าถูกยุบและคืนตราก่อตั้งให้ ใช้ตราตั้งใหม่ที่อื่นได้',1);setTimeout(()=>{lostMsg=0},5000);mkForeign()}}
+  if(L.lost&&S.ps&&!S.ps.gm&&!lostMsg){lostMsg=1;const nm=S.ps.name;S.ps=null;add('ps_seal',1);mkPS();evict();try{save()}catch(e){}say('สำนักของผู้ฝึกตนอื่นตั้งก่อนที่เดียวกับสำนัก '+nm+' สำนักเจ้าถูกยุบ ได้ตราก่อตั้งคืน ตั้งใหม่ที่อื่นได้',1);setTimeout(()=>{lostMsg=0},5000);mkForeign()}}
  const foreignSig=()=>JSON.stringify([FU,S.pwg&&S.pwg.o||'',Object.keys(FM).sort().map(k=>[k,FM[k]&&FM[k].x,FM[k]&&FM[k].y,FM[k]&&FM[k].l,FM[k]&&FM[k].n,FM[k]&&FM[k].o,FM[k]&&FM[k].z]),S.ps&&[S.ps.x,S.ps.y,S.ps.lv]]);
  window.__PSX={mine:()=>{const p=S.ps;if(!p||!validPS(p))return null;return{n:p.name,o:cleanO(S.pname),x:p.x,y:p.y,z:p.z,l:p.lv,g:p.gm?1:0}},
   setForeign:(m,uid)=>{FM=(m&&typeof m==='object')?m:{};FU=String(uid||'');try{mkForeign()}catch(e){console.error('R15 สำนักผู้อื่น',e);bugLog('รอบที่ 15','สร้างสำนักผู้อื่นไม่สำเร็จ: '+e)}},
@@ -1144,7 +1144,7 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
   all('P',q[0]+','+q[1]+','+q[2]+','+(q[3]||(auto?1:0)));if(!auto){snd('gong',.5);say('เรียกลูกทีม '+others().length+' คนมาหาแล้ว')}return true}
  function doPull(x,y,zid,fl){const p=P(),z=Z.find(a=>a.id===zid);if(!p||!z||!Number.isFinite(x)||!Number.isFinite(y))return;const zz=zoneAt(x,y);if(!zz||zz.id!==zid||z.inn||/^(bd_|ps_)/.test(zid))return;
   if(p.fol===0)return;if(!(S.hp>0)||TB.on||mode!=='play'&&mode!=='menu')return;if(S.gst&&S.gst.o===p.id&&fl===2)return;
-  if((z.min||0)>S.step&&!godOn())return say('หัวหน้าทีมไป '+z.n+' แต่เจ้ายังเข้าไม่ได้ ต้องถึง'+realmName(z.min)+'ก่อน');
+  if((z.min||0)>S.step&&!godOn())return say('หัวหน้าทีมไป '+z.n+' เจ้าต้องถึง'+realmName(z.min)+'ก่อน');
   const cz=zoneAt(S.x,S.y);if(cz&&cz.id===zid&&Math.hypot(S.x-x,S.y-y)<=6&&fl!==2)return;
   if(mode==='menu'){mode='play';mn=null}try{if(CAST.on)castCancel('ตามหัวหน้าทีม')}catch(e){}if(S.gst)delete S.gst;
   let px=x,py=y;for(const d of [[1,0],[-1,0],[0,1],[1,1],[-1,1],[2,0],[-2,0],[0,2]]){const a=x+d[0],b=y+d[1],q=zoneAt(a,b);if(q&&q.id===zid&&!solidAt(a,b)){px=a;py=b;break}}
@@ -1163,14 +1163,14 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
   if(ty==='A'){if(!p||!isLead()||!p.inv||!(Date.now()-(p.inv[from]||0)<300000))return ctl(from,'K','');delete p.inv[from];if(p.m.some(a=>a.u===from))return;if(p.m.length>=MAXM)return ctl(from,'K','f');
    ctl(from,'J',cn(myN()));p.m.forEach(a=>{if(a.u!==u){ctl(a.u,'M',from+':'+fn);ctl(from,'M',a.u+':'+cn(a.n))}});p.m.push({u:from,n:fn});p.t=Date.now();sv();snd('levelup',.5);return say(fn+' เข้าทีมแล้ว ตอนนี้มี '+p.m.length+' คน',1)}
   if(ty==='N'){if(p&&isLead()&&p.inv)delete p.inv[from];return say(fn+(pl==='b'?' อยู่ในทีมอื่นแล้ว':' ปฏิเสธคำชวนเข้าทีม'),1)}
-  if(ty==='J'){if(p&&p.id!==from&&p.m.length>1)return;const old=p&&p.id===from?p.m:[];S.pty={id:from,ln:cn(pl)||fn,m:[{u:from,n:cn(pl)||fn},{u,n:myN()}].concat(old.filter(a=>a.u!==from&&a.u!==u)),auto:0,fol:1,t:Date.now()};INV=null;sv();snd('levelup',.5);return say('เข้าทีมของ '+S.pty.ln+' แล้ว กด T ดูรายชื่อและตั้งค่า หัวหน้าเรียกหรือพาทีมไปด้วยได้',1)}
+  if(ty==='J'){if(p&&p.id!==from&&p.m.length>1)return;const old=p&&p.id===from?p.m:[];S.pty={id:from,ln:cn(pl)||fn,m:[{u:from,n:cn(pl)||fn},{u,n:myN()}].concat(old.filter(a=>a.u!==from&&a.u!==u)),auto:0,fol:1,t:Date.now()};INV=null;sv();snd('levelup',.5);return say('เข้าทีมของ '+S.pty.ln+' แล้ว'+hintS('ptyj','กด T ดูรายชื่อและตั้งค่า',''),1)}
   if(ty==='M'){const i=pl.indexOf(':');if(i<1)return;const id=pl.slice(0,i),n=cn(pl.slice(i+1));if(!p){if(INV&&INV.from===from){S.pty={id:from,ln:fn,m:[{u:from,n:fn},{u,n:myN()},{u:id,n}],auto:0,fol:1,t:Date.now()};sv()}return}if(p.id!==from||p.m.some(a=>a.u===id)||p.m.length>=MAXM+1)return;p.m.push({u:id,n});sv();return say(n+' เข้าทีมแล้ว')}
   if(ty==='X'){if(!p||p.id!==from)return;const a=p.m.find(q=>q.u===pl);if(!a)return;p.m=p.m.filter(q=>q.u!==pl);sv();return say(a.n+' ออกจากทีมแล้ว')}
   if(ty==='L'){if(!p||!isLead())return;const a=p.m.find(q=>q.u===from);if(!a)return;p.m=p.m.filter(q=>q.u!==from);sv();all('X',from);return say(a.n+' ออกจากทีมแล้ว',1)}
   if(ty==='K'){if(p&&p.id===from)return leaveLocal(pl==='f'?'ทีมเต็มแล้ว เข้าไม่ได้':'เจ้าถูกนำออกจากทีมของ '+p.ln);if(!p&&INV&&INV.from===from){INV=null;return say('คำชวนเข้าทีมหมดอายุแล้ว')}return}
   if(ty==='D'){if(p&&p.id===from)leaveLocal('หัวหน้ายุบทีมแล้ว');return}
   if(ty==='P'){if(!p||p.id!==from||age>20000)return;const a=pl.split(',');return doPull(+a[0],+a[1],String(a[2]||''),+a[3]||0)}
-  if(ty==='G'){if(age>600000)return;GK()[from]=fn;sv();snd('ring',.6);return say(fn+' ให้กุญแจเรือเหาะแก่เจ้า เดินไปที่ประตูเรือของเขาแล้วกด Enter เพื่อขึ้นเรือได้',1)}
+  if(ty==='G'){if(age>600000)return;GK()[from]=fn;sv();snd('ring',.6);return say(fn+' ให้กุญแจเรือเหาะแก่เจ้า ขึ้นเรือที่ประตูเรือของเขาได้',1)}
   if(ty==='H'){if(GK()[from]){delete GK()[from];sv();if(S.gst&&S.gst.o===from&&!related(from))gOut('เจ้าของเรือเก็บกุญแจคืนแล้ว');else say(fn+' เก็บกุญแจเรือเหาะคืนแล้ว',1)}return}}
  const hookPM=()=>{const X=window.__XF;if(!X||X._pty)return;const o=X.pm;X._pty=1;X.pm=function(id,v){try{if(v&&typeof v.m==='string'&&v.m.slice(0,3)===PX){const b=v.m.slice(3),i=b.indexOf('|');if(i>0){let age=0;try{age=Math.max(0,HOOK.srvNow()-v.t)}catch(e){}onCtl(String(id),v.n,b.slice(0,i),b.slice(i+1),age)}return true}}catch(e){bugLog('ระบบทีม',(e&&e.message)||String(e));return true}return typeof o==='function'?o.apply(this,arguments):false}};
  hookPM();setTimeout(hookPM,3000);setInterval(hookPM,15000);
@@ -1193,11 +1193,11 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
  const shipOf=uid=>{try{return (window.__SHF.list()||[]).find(a=>a.uid===uid)||null}catch(e){return null}};
  const gPerm=o=>{try{const s=window.__STOF&&o?window.__STOF(o.hl):null;if(s&&window.__GPTXT)return window.__GPTXT(s.m)+((s.m&1)?' กด D นั่งหางเสือขับเรือได้':'')}catch(e){}return 'ห้องต่างๆ และการขับเรือ ใช้ได้เมื่อเจ้าของเรืออนุญาต'};/* รอบ 198: เดิมบอกว่าห้องใช้ได้เฉพาะเจ้าของ แม้เจ้าของอนุญาตแล้ว */
  function gEnter(f,quiet){const uid=f.shf,o=shipOf(uid);if(!o||!o.sb)return say('ไม่พบข้อมูลเรือลำนี้ ลองใหม่อีกครั้ง');const t=Math.max(1,Math.min(4,+o.sb[0]||1));
-  if(!canBoard(uid)){snd('tap',.6);return say('นี่คือ'+f.fn+' ประตูปิดอยู่ ต้องได้กุญแจจากเจ้าของเรือ หรืออยู่ทีมเดียวกับเจ้าของ จึงขึ้นได้')}
+  if(!canBoard(uid)){snd('tap',.6);return say(f.fn+' ประตูปิดอยู่ ต้องมีกุญแจหรืออยู่ทีมเดียวกับเจ้าของ')}
   if(TB.on)return say('ทัณฑ์สายฟ้ากำลังจะมา ขึ้นเรือไม่ได้');if(String(o.sb[3]).slice(0,2)==='F:')return say('เรือลำนี้กำลังแล่นอยู่กลางฟ้า ขึ้นไม่ได้ รอเรือจอดก่อน');const R=SH.IN(t);if(!R||!R.ex)return;
   S.gst={o:uid,t,x:f.x,y:f.y,z:f.z,n:String(f.fn||'เรือเหาะ').slice(0,60)};posAllow(2500);try{if(CAST.on)castCancel('ขึ้นเรือ')}catch(e){}S.x=R.ex[0];S.y=R.ex[1]-1;S.f=0;S.med=false;walk=false;target=null;try{posNote()}catch(e){}
   if(!drP('bd_sh'+t)){if(!sfxK('shipdoor'))snd('door',.6);try{mp18('door')}catch(e){}}sv();
-  say('ขึ้น'+S.gst.n+'ในฐานะแขก เรือลำนี้มี '+SH.DECK[t].length+' ชั้น '+gPerm(o)+' เจ้าของขับเรือไปไหนเจ้าไปด้วย จะลงจากเรือ กด X ได้ทุกที่บนเรือ หรือเดินไปที่ประตูทางออกกลางด้านใต้ของดาดฟ้าแล้วกด Enter')}
+  say('ขึ้น'+S.gst.n+'ในฐานะแขก มี '+SH.DECK[t].length+' ชั้น '+gPerm(o)+' กด X ลงจากเรือ')}
  const sfxK=k=>{try{return snd18(k,.75)}catch(e){return false}};
  window.__GSTSB=()=>{try{const g=S.gst;if(!g)return null;const o=shipOf(g.o);return o&&o.sb?o.sb:null}catch(e){return null}};window.__GSTMOV=()=>{const b=window.__GSTSB();return!!(b&&String(b[3]).slice(0,2)==='F:')};function gOut(msg){const g=S.gst;if(!g)return;if(window.__GSTMOV()&&!/สิทธิ์/.test(String(msg||'')))return say('เรือกำลังแล่นอยู่กลางฟ้า ลงจากเรือไม่ได้ รอเรือจอดก่อน');const o=shipOf(g.o);let x=g.x,y=g.y,zid=g.z;if(o&&o.sb&&String(o.sb[3]).slice(0,2)!=='F:'&&Number.isInteger(+o.sb[1])){x=+o.sb[1];y=+o.sb[2];zid=String(o.sb[3])}
   let zz=zoneAt(x,y+1);{const q=window.__SHNEAR?window.__SHNEAR(x,y+1,zz?zz.id:zid):null;if(q){x=q[0];y=q[1]-1;zz=zoneAt(x,y+1)}else if(!zz){x=SP0[0];y=SP0[1]-1;zz=zoneAt(x,y+1)}}/* รอบที่ 67: แขกลงจากเรือก็ลงพื้นที่ยืนได้ใกล้เรือ */delete S.gst;posAllow(3000);S.x=x;S.y=y+1;S.f=4;S.med=false;walk=false;target=null;try{posNote()}catch(e){}if(!drP('bd_sh'+g.t)){snd('door',.6);try{mp18('door')}catch(e){}}sv();
@@ -1214,8 +1214,8 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
  function keyMenu(){const K=KS(),L=[],u=me();let near=[];try{near=(HOOK.vc().liveList()||[]).filter(v=>v&&v.id&&v.id!==u&&!String(v.id).includes('~'))}catch(e){}
   Object.keys(K).forEach(id=>L.push({t:'เก็บกุญแจคืนจาก '+K[id],rv:id}));const seen={};others().concat(near.map(v=>({u:v.id,n:v.n}))).forEach(a=>{if(!a.u||K[a.u]||seen[a.u])return;seen[a.u]=1;L.push({t:'ให้กุญแจเรือเหาะแก่ '+a.n,gv:a.u,n:a.n})});
   Object.keys(GK()).forEach(id=>L.push({t:'กุญแจที่เจ้าถือ: เรือของ '+GK()[id],i:1}));
-  if(!L.length){mode='play';mn=null;return say('ไม่มีผู้เล่นอยู่ใกล้ให้มอบกุญแจ กุญแจให้ได้กับลูกทีมหรือผู้เล่นที่อยู่ใกล้ คนในทีมเดียวกันขึ้นเรือของกันและกันได้โดยไม่ต้องมีกุญแจ')}
-  menu('กุญแจเรือเหาะ ผู้ที่มีกุญแจขึ้นเรือของเจ้าได้',L,{ent:x=>{if(x.i)return say(x.t);mode='play';mn=null;if(x.rv){const n=K[x.rv];delete K[x.rv];sv();ctl(x.rv,'H','');return say('เก็บกุญแจคืนจาก '+n+' แล้ว')}
+  if(!L.length){mode='play';mn=null;return say('ไม่มีผู้เล่นอยู่ใกล้ให้มอบกุญแจ')}
+  menu('กุญแจเรือเหาะ',L,{ent:x=>{if(x.i)return say(x.t);mode='play';mn=null;if(x.rv){const n=K[x.rv];delete K[x.rv];sv();ctl(x.rv,'H','');return say('เก็บกุญแจคืนจาก '+n+' แล้ว')}
     if(Object.keys(K).length>=20)return say('ให้กุญแจได้ไม่เกิน 20 คน');K[x.gv]=cn(x.n);sv();ctl(x.gv,'G','');snd('ring',.5);say('ให้กุญแจเรือเหาะแก่ '+x.n+' แล้ว เขาขึ้นเรือของเจ้าได้')}})}
  /* ----- เมนูทีม ปุ่ม T ----- */
  const _pt=A.party;
@@ -1233,10 +1233,10 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
    if(x.inv)return invite(x.inv);if(x.kick){if(!p||!isLead())return;p.m=p.m.filter(a=>a.u!==x.kick.u);sv();ctl(x.kick.u,'K','');all('X',x.kick.u);return say('นำ '+x.kick.n+' ออกจากทีมแล้ว')}
    switch(x.a){case 'name':return byName();case 'out':return gOut();case 'acc':if(!INV)return;if(S.pty&&S.pty.m.length<=1)delete S.pty;ctl(INV.from,'A','');return say('ตอบรับแล้ว รอหัวหน้าทีมยืนยันสักครู่');case 'dec':if(INV){ctl(INV.from,'N','');INV=null}return say('ปฏิเสธคำชวนแล้ว');
     case 'ros':return say('ทีมของ '+p.ln+' มี '+p.m.length+' คน '+roster());case 'pull':return pull(0);
-    case 'auto':p.auto=p.auto?0:1;lp=null;sv();return say(p.auto?'เปิดนำทีม เจ้าไปเขตไหนหรือไปไกลเกิน 25 ก้าว ลูกทีมถูกพาตามมาเอง ถ้าเจ้าอยู่บนเรือของตัวเอง ลูกทีมถูกพาขึ้นเรือด้วย':'ปิดนำทีมแล้ว');
+    case 'auto':p.auto=p.auto?0:1;lp=null;sv();return say(p.auto?'เปิดนำทีมแล้ว ลูกทีมถูกพาตามเจ้าเอง':'ปิดนำทีมแล้ว');
     case 'fol':p.fol=p.fol===0?1:0;sv();return say(p.fol===0?'ปิดแล้ว หัวหน้าพาเจ้าไปไม่ได้':'เปิดแล้ว หัวหน้าเรียกและพาเจ้าไปด้วยได้');
     case 'leave':ctl(p.id,'L','');return leaveLocal('ออกจากทีมแล้ว');case 'dis':all('D','');return leaveLocal('ยุบทีมแล้ว');case 'key':return keyMenu();case 'gdrv':if(window.__GPERM)return window.__GPERM();if(!S.shpm||typeof S.shpm!=='object')S.shpm={};S.shpm.drive=S.shpm.drive?0:1;sv();try{HOOK.vc().MP.lastW=0}catch(e){}snd('tap',.5);return say(S.shpm.drive?'อนุญาตให้แขกบนเรือขับเรือของเจ้าแล้ว แขกกด D นั่งหางเสือได้':'ไม่อนุญาตให้แขกขับเรือแล้ว');
-    case 'help':return say('ทีมมีได้ '+MAXM+' คน กด T ชวนผู้เล่นที่อยู่ใกล้ เขากด T ตอบรับ หัวหน้าเรียกลูกทีมมาหาได้ทุกเมื่อ หรือเปิดนำทีมให้ลูกทีมถูกพาตามเองเมื่อย้ายเขต คนในทีมขึ้นเรือเหาะของกันและกันได้ เจ้าของขับเรือไปไหนคนบนเรือไปด้วย คนนอกทีมต้องได้กุญแจจากเจ้าของเรือก่อน ให้กุญแจได้ในเมนูนี้');
+    case 'help':return readL('วิธีใช้ทีม',['ทีมมีได้ '+MAXM+' คน กด T ชวนผู้เล่นที่อยู่ใกล้ เขากด T ตอบรับ','หัวหน้าเรียกลูกทีมมาหาได้ทุกเมื่อ','เปิดนำทีม ลูกทีมถูกพาตามเองเมื่อย้ายเขต','คนในทีมขึ้นเรือเหาะของกันและกันได้ เจ้าของขับไปไหนคนบนเรือไปด้วย','คนนอกทีมต้องได้กุญแจจากเจ้าของเรือก่อน ให้ได้ในเมนูนี้']);
     case 'boss':return typeof _pt==='function'?_pt.apply(A,[]):null}}})};
  window.__PTY={vis:(v,z)=>{try{const cz=zoneAt(S.x,S.y);if(!cz||cz.id!==z||!/^bd_sh/.test(z))return false;const id=String(v.id).split('~')[0];return related(id)||!!GK()[id]||!!KS()[id]}catch(e){return false}},P,onCtl,ctl,gEnter,gOut,Q,canBoard,inv:()=>INV,mine:uid=>!!(uid&&(related(uid)||KS()[uid]))/* รอบ 198: เครื่องเจ้าของรับหางเสือเฉพาะคนในทีมหรือคนที่ถือกุญแจเรือ */};
  if(MAIN.some(m=>m[1]==='KeyT'))MAIN.forEach(m=>{if(m[1]==='KeyT')m[0]='ทีม ชวน เรียกทีม และกุญแจเรือ (T)'});else MAIN.push(['ทีม ชวน เรียกทีม และกุญแจเรือ (T)','KeyT']);try{renderMob()}catch(e){}
@@ -1257,7 +1257,7 @@ try{(()=>{/* รอบที่ 41: สั่งงานผู้ติดต�
  const JOB={guard:'เฝ้าอยู่ตรงนั้น',hunt:'ล่าอสูรในแผนที่นั้น',roam:'เดินเล่นทั่วแผนที่นั้น'};
  const cut=n=>String(n||'').replace(/ \(.*$/,'').slice(0,40);
  window.__FOPICK=function(){const L=F.FO().slice();if(!L.length){mode='play';mn=null;return say('ยังไม่มีผู้ติดตาม เลือกผู้ติดตามในเมนูสำนักก่อน')}
-  menu('สั่งงานผู้ติดตาม เลือกคนที่จะสั่ง คนอื่นทำงานของตัวเองต่อ',L.map(o=>({t:o.fn+(o.cmd&&o.cmd.m?' ตอนนี้ '+F.txt(o):''),o})).concat(L.length>1?[{t:'สั่งทุกคนพร้อมกัน '+L.length+' คน',all:1}]:[]),{ent:x=>F.menu(x.all?L:[x.o])})};
+  menu('สั่งงานผู้ติดตาม เลือกคน',L.map(o=>({t:o.fn+(o.cmd&&o.cmd.m?' ตอนนี้ '+F.txt(o):''),o})).concat(L.length>1?[{t:'สั่งทุกคนพร้อมกัน '+L.length+' คน',all:1}]:[]),{ent:x=>F.menu(x.all?L:[x.o])})};
  window.__FOFAR=function(L){const who=L.length>1?'ผู้ติดตามทุกคน':L[0].fn,cz=zoneAt(S.x,S.y);
   const ZL=Z.filter(z=>z&&!z.inn&&!/^(bd_|ps_)/.test(z.id)&&(z.min||0)<=S.step&&(!cz||z.id!==cz.id));
   if(!ZL.length){mode='play';mn=null;return say('ยังไม่มีแผนที่อื่นที่เจ้าเข้าได้')}
@@ -1349,33 +1349,33 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(PT.ride)dismount(1);if(S.petOut&&S.petOut!==p.id)unsummon(1);
   const o={id:p.id,x:S.x,y:S.y,z:zid(),mt:0,at:0,hid:0,ft:null,px:-1,py:-1,stT:0};if(!placeO(o,0)){return say('รอบตัวแคบเกินไป ไม่มีที่ให้'+p.n+'ออกมา')}
   PT.o=o;S.petOut=p.id;psnd('ring',S.x,S.y,.55);act('psum');setTimeout(()=>{try{if(PT.o===o&&!o.hid)pfx(p,'call',o.x,o.y,.75)}catch(e){}},250);
-  say('เรียก'+p.n+'ออกจากแหวน '+realmName(p.rm)+' ความแข็งแกร่ง +'+p.st+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+(o.hid?' ตอนนี้เจ้าอยู่บนฟ้า มันรออยู่ในแหวนก่อน ลงถึงพื้นเมื่อไรมันออกมาเอง':' อยู่ทาง'+dirTo(o.x,o.y)+(canRide(p)?' ขี่ได้ กด Shift+E':'')));try{save()}catch(e){}}
+  say('เรียก'+p.n+'ออกจากแหวน '+realmName(p.rm)+' +'+p.st+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+(o.hid?' เจ้าอยู่บนฟ้า มันจะออกมาเมื่อลงถึงพื้น':' อยู่ทาง'+dirTo(o.x,o.y)+(canRide(p)?' ขี่ได้ กด Shift+E':'')));try{save()}catch(e){}}
  function unsummon(q){const p=outP();if(PT.ride)dismount(1);if(PT.o&&p&&!PT.o.hid){psnd('ring',PT.o.x,PT.o.y,.5);act('pret')}PT.o=null;S.petOut=null;if(!q&&p)say('เก็บ'+p.n+'เข้าแหวนแล้ว');try{save()}catch(e){}}
  const dirTo=(x,y)=>{const dx=x-S.x,dy=y-S.y;if(!dx&&!dy)return'ที่เดียวกับเจ้า';const a=Math.atan2(dx,-dy)*180/Math.PI,i=((Math.round(a/45)%8)+8)%8;return DN[i]+' '+Math.round(Math.hypot(dx,dy))+' ก้าว'};
  /* ---------- จับอสูร ---------- */
  const chance=m=>{const g=S.step-rmOf(m.k),mx=Math.max(MD[m.k].hp,m.mhp||0),hf=m.hp/mx;if(bossK(m.k))return cl((.08+.004*g)/(1+rmOf(m.k)/8)*(1+(.1-hf)*3),.005,.12);return cl(.3+.1*g+(.2-hf)*1.5,.05,.9)};
- A.pcap=function(){try{if(mode!=='play')return;if(!hasRing())return say('ต้องมีแหวนเก็บอสูรก่อน ซื้อได้ที่ร้านแหวนเก็บอสูร แล้วจึงจับอสูรได้');const now=Date.now();if(now<PT.capT)return say('กำลังจับอยู่ รอสักครู่');
-  if(S.pets.length>=cap())return say('แหวนเก็บอสูรเต็มแล้ว เก็บได้ '+cap()+' ตัว ปล่อยตัวเก่าคืนป่าก่อนในเมนูสัตว์อสูร Shift+B');
+ A.pcap=function(){try{if(mode!=='play')return;if(!hasRing())return say('ต้องมีแหวนเก็บอสูรก่อน ซื้อที่ร้านแหวนเก็บอสูร');const now=Date.now();if(now<PT.capT)return say('กำลังจับอยู่ รอสักครู่');
+  if(S.pets.length>=cap())return say('แหวนเก็บอสูรเต็มแล้ว '+cap()+' ตัว ปล่อยตัวเก่าก่อน กด Shift+B');
   const z=zoneAt(S.x,S.y);let m=(typeof target!=='undefined'&&target&&!target.dead&&target.z===(z&&z.id)&&dist(S,target)<=3)?target:null;
   if(!m){let bd=3.01;MS.forEach(q=>{if(!q.dead&&q.hp>0&&z&&q.z===z.id){const d=dist(S,q);if(d<bd){bd=d;m=q}}})}
   if(!m)return say('ไม่มีอสูรในระยะ 3 ก้าว เข้าไปใกล้แล้วตีให้อ่อนแรงก่อน');
   const d0=MD[m.k];if(!d0)return;if(!capOK(m.k))return say(d0.n+' จับไม่ได้');
-  if(rmOf(m.k)>=S.step)return say(d0.n+' ระดับ '+realmName(rmOf(m.k))+' ไม่ต่ำกว่าเจ้า ('+realmName(S.step)+') จับได้เฉพาะอสูรที่ระดับต่ำกว่าเจ้า');
-  const mx=Math.max(d0.hp,m.mhp||0),hf=m.hp/mx,lim=bossK(m.k)?.1:.2;if(hf>lim)return say(d0.n+' ยังแข็งแรงเกินไป เลือดเหลือ '+Math.ceil(hf*100)+'% ต้องตีให้เหลือไม่เกิน '+Math.round(lim*100)+'% ก่อน'+(bossK(m.k)?' บอสจับยากมาก ยิ่งเก่งยิ่งจับยาก':''));
-  {const need=ringFor(m.k),have=ringT();if(need>have)return say(d0.n+' ตัวใหญ่และแรงเกินกว่า'+RINGS[have][1]+'จะผนึกได้ ต้องใช้'+RINGS[need][1]+'ขึ้นไป')}
+  if(rmOf(m.k)>=S.step)return say(d0.n+' ระดับ '+realmName(rmOf(m.k))+' จับได้เฉพาะตัวที่ต่ำกว่าเจ้า');
+  const mx=Math.max(d0.hp,m.mhp||0),hf=m.hp/mx,lim=bossK(m.k)?.1:.2;if(hf>lim)return say(d0.n+' ยังแข็งแรงเกินไป เลือดเหลือ '+Math.ceil(hf*100)+'% ตีให้เหลือไม่เกิน '+Math.round(lim*100)+'% ก่อน');
+  {const need=ringFor(m.k),have=ringT();if(need>have)return say(d0.n+' ต้องใช้'+RINGS[need][1]+'ขึ้นไป')}
   const c=chance(m);PT.capT=now+1500;psnd('ring',S.x,S.y,.6);act('pcap');say('ยก'+RINGS[ringT()][1]+'ขึ้นผนึก'+d0.n+' โอกาสสำเร็จ '+Math.round(c*100)+'%');
   setTimeout(()=>{try{if(m.dead||!(m.hp>0)||dist(S,m)>4.5){PT.n.fail++;return say('ผนึกไม่สำเร็จ '+d0.n+' หลุดออกไปแล้ว')}
    if(Math.random()<c){if(bossK(m.k)){kill(m)}else{m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead'}if(typeof target!=='undefined'&&target===m)target=null;
     const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),k:m.k,n:nm0(m.k),rm:rmOf(m.k),xp:0,st:0,dt:0,hp:0};p.hp=pMhp(p);S.pets.push(p);PT.n.cap++;
-    psnd('swell',S.x,S.y,.6);try{sfx('levelup')}catch(e){}if(bossK(m.k))act('bosskill');say('จับ'+p.n+'สำเร็จ'+(bossK(m.k)?' ผนึกบอสได้ ทุกคนเห็นบอสหายไปพร้อมกัน':'')+' เก็บเข้าแหวนแล้ว ระดับ '+realmName(p.rm)+(canRide(p)?' ตัวใหญ่ขี่ได้':' ตัวเล็กขี่ไม่ได้ แต่ช่วยสู้ได้')+' กด Shift+B เปิดเมนูสัตว์อสูรเพื่อเรียกออกมา');try{save()}catch(e){}}
+    psnd('swell',S.x,S.y,.6);try{sfx('levelup')}catch(e){}if(bossK(m.k))act('bosskill');say('จับ'+p.n+'สำเร็จ ระดับ '+realmName(p.rm)+(canRide(p)?' ขี่ได้':'')+' อยู่ในแหวนแล้ว'+hintS('petcap','กด Shift+B เรียกออกมา',''));try{save()}catch(e){}}
    else{PT.n.fail++;m.ag=1;m.at=0;psnd('fizzle',S.x,S.y,.6);act('pcapf');pfx({k:m.k},'call',m.x,m.y,.8);say('จับไม่สำเร็จ '+d0.n+' ดิ้นหลุดจากแรงผนึกและโกรธจัด')}}catch(e){PT.err++}},1200)}catch(e){PT.err++}};
  /* ---------- ขี่ ---------- */
  const shipOn=()=>{try{const D=window.__DRV;return !!(D&&D.mode&&!D.rem)}catch(e){return false}};/* รอบ 198: แขกขับเรือของเจ้าอยู่ เจ้าขี่สัตว์อสูรได้ */
  function mount(){const p=outP(),o=PT.o;if(!p||!o)return say('ยังไม่ได้เรียกสัตว์อสูรออกมา กด Shift+B');if(!canRide(p))return say(p.n+' ตัวเล็กเกินไป ขี่ไม่ได้');if(p.dt>Date.now()||!(p.hp>0))return say(p.n+' บาดเจ็บอยู่');
   const z=zoneAt(S.x,S.y);if(!z)return;if(air())return say('ลงถึงพื้นก่อนจึงจะขึ้นขี่ได้');if(shipOn())return say('กำลังขับเรือเหาะอยู่ ลงจากเรือก่อน');if(TB.on)return say('กำลังรับทัณฑ์สายฟ้า ขี่ไม่ได้');
-  if(o.hid||o.z!==z.id||Math.hypot(o.x-S.x,o.y-S.y)>2.5)return say(p.n+' อยู่ห่างเกินไป อยู่ทาง'+dirTo(o.x,o.y)+' เข้าไปใกล้ไม่เกิน 2 ก้าวก่อน');
+  if(o.hid||o.z!==z.id||Math.hypot(o.x-S.x,o.y-S.y)>2.5)return say(p.n+' อยู่ห่างเกินไป อยู่ทาง'+dirTo(o.x,o.y));
   if(S.med){S.med=false}PT.ride=1;PT.keys={u:0,d:0};PT.cruise=0;o.hid=1;psnd('rustle',S.x,S.y,.6);act('pmount');setTimeout(()=>{try{pfx(p,'call',S.x,S.y,.7)}catch(e){}},200);
-  say('ขึ้นขี่'+p.n+'แล้ว'+(canFly(p)?' บินข้ามสิ่งกีดขวางได้':'')+' กดลูกศรขึ้นค้างไว้ไปข้างหน้า ลูกศรลงถอย ซ้ายขวาเลี้ยว Escape ลงจากหลัง')}
+  say('ขึ้นขี่'+p.n+'แล้ว'+(canFly(p)?' บินได้':'')+hintS('petride','ลูกศรขึ้นไปข้างหน้า ซ้ายขวาเลี้ยว Escape ลงจากหลัง',''))}
  function dismount(q){if(!PT.ride)return;PT.ride=0;PT.keys={u:0,d:0};PT.cruise=0;const p=outP(),o=PT.o;
   try{const z=zoneAt(S.x,S.y);let bad=!z;try{if(z&&(solidAt(S.x,S.y)||heightAt(S.x,S.y)>0||npcBlk(S.x,S.y,z)))bad=true}catch(e){}if(bad&&z){let t=null;for(let r=1;r<=6&&!t;r++){for(let dx=-r;dx<=r&&!t;dx++)for(let dy=-r;dy<=r&&!t;dy++){const x=S.x+dx,y=S.y+dy,q2=zoneAt(x,y);if(q2&&q2.id===z.id&&!solidAt(x,y)&&!(heightAt(x,y)>0)&&!npcAt(x,y,q2))t=[x,y]}}if(t){S.x=t[0];S.y=t[1];posNote();render()}}}catch(e){PT.err++}
   if(o&&p&&p.hp>0){if(!placeO(o,0))o.hid=1}psnd('thud_s',S.x,S.y,.5);act('pmount');if(!q)say('ลงจากหลัง'+(p?p.n:'สัตว์อสูร')+'แล้ว')}
@@ -1411,8 +1411,8 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(fly&&now-(PT.wingT||0)>1150&&now-(o.stT||0)>900){PT.wingT=now;PT.n.wing=(PT.n.wing|0)+1;psnd(rd?'wingbeat':'smallwings',x,y,rd?.45:.38)}
   if(!PT.vT)PT.vT=now+5000+Math.random()*6000;if(now>=PT.vT){PT.vT=now+5000+Math.random()*6000;PT.n.voc=(PT.n.voc|0)+1;pfx(p,'call',x,y,rd?.5:.6,1)}}catch(e){PT.err++}}
  function petHurt(p,o,dm,who,how){if(!(p.hp>0))return;p.hp=Math.max(0,p.hp-dm);PT.hitT=Date.now();const x=o&&!o.hid?o.x:S.x,y=o&&!o.hid?o.y:S.y;pfx(p,'hurt',x,y,.7);
-  if(p.hp<=0){p.dt=Date.now()+REVIVE;p.hp=0;PT.n.die++;pfx(p,'die',x,y,.85);if(PT.ride)dismount(1);PT.o=null;S.petOut=null;say(p.n+' ของเจ้าถูก'+who+'ฆ่า'+(how||'')+' กลับเข้าแหวนไปพักฟื้น ฟื้นในอีก 5 นาที');try{save()}catch(e){}}
-  else if(p.hp<pMhp(p)*.3&&Date.now()-(PT.lowT||0)>8000){PT.lowT=Date.now();say('เตือน '+p.n+' เลือดเหลือน้อย '+F(p.hp)+' จาก '+F(pMhp(p))+' กด Shift+B เก็บเข้าแหวนได้')}}
+  if(p.hp<=0){p.dt=Date.now()+REVIVE;p.hp=0;PT.n.die++;pfx(p,'die',x,y,.85);if(PT.ride)dismount(1);PT.o=null;S.petOut=null;say(p.n+' ของเจ้าถูก'+who+'ฆ่า'+(how||'')+' ฟื้นในแหวนอีก 5 นาที');try{save()}catch(e){}}
+  else if(p.hp<pMhp(p)*.3&&Date.now()-(PT.lowT||0)>8000){PT.lowT=Date.now();say('เตือน '+p.n+' เลือดเหลือน้อย '+F(p.hp)+' จาก '+F(pMhp(p)))}}
  window.__PETHEAL=(fr,r)=>{try{fr=Math.max(0,Math.min(.5,+fr||0));const p=outP(),o=PT.o;if(!(fr>0)||!p||!o||o.hid||p.dt>Date.now()||!(p.hp>0)||o.z!==zid()||Math.hypot(o.x-S.x,o.y-S.y)>(r||10))return '';const mx=pMhp(p);if(p.hp>=mx)return '';p.hp=Math.min(mx,p.hp+Math.max(1,Math.round(mx*fr)));return 'สัตว์อสูร '+p.n+' '+Math.round(100*p.hp/mx)+'%'}catch(e){PT.err++;return ''}};/* รอบ 172: วิชารักษาของเจ้าฟื้นเลือดสัตว์อสูรที่ปล่อยออกมาในระยะ 10 ก้าว */
  function foPetFight(p,o,now,z){/* ชื่อขึ้นต้น fo: ข้อความสังหารจากสัตว์อสูรนับเป็นหมวดผู้ติดตามในการตั้งค่า F6 */
   if(S.petAgg===0||(o.hid&&!PT.ride))return false;const zo=zoneAt(S.x,S.y);/* รอบ 173: ขี่อยู่ก็สู้ ปล่อยพลังจากใต้ตัวเจ้า */if(!zo||(window.__SAFE9&&window.__SAFE9.safeAt9(S.x,S.y)))return false;
@@ -1486,10 +1486,10 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const pLine=p=>{const now=Date.now(),st=p.dt>now?'บาดเจ็บ ฟื้นในอีก '+tm(p.dt-now):p.id===S.petOut?(PT.ride?'กำลังขี่อยู่':PT.o&&!PT.o.hid?'ออกมาอยู่ด้วย อยู่ทาง'+dirTo(PT.o.x,PT.o.y):'ออกมาอยู่ด้วย รออยู่ในแหวนจนกว่าเจ้าลงถึงพื้น'):'อยู่ในแหวน';return p.n+' '+realmName(p.rm)+' +'+p.st+' ค่าพลัง '+F(pPow(p))+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+' '+st+(canRide(p)?(canFly(p)?' ขี่บินได้':' ขี่ได้'):'')};
  const infoL=p=>{const c=upCost(p);/* รอบ 159: ข้อมูลสัตว์อสูรเป็นรายบรรทัด บรรทัดแรกคือชื่อเสมอ */return [{t:String(p.n)},{t:'ชนิด '+nm0(p.k)},{t:'ขั้นพลัง '+realmName(p.rm)},{t:'ค่าพลัง '+F(pPow(p))},{t:'ความแข็งแกร่ง +'+p.st+' จาก '+STMAX},{t:'พลังโจมตี '+F(pAtk(p))},{t:'เลือด '+F(p.hp)+' จาก '+F(pMhp(p))},{t:'ป้องกัน '+F(pDef(p))},{t:'แต้มฝึกฝน '+F(p.xp)+' จาก '+F(pNeed(p))+' (ได้ครึ่งหนึ่งจากอสูรที่สังหารตอนออกมาอยู่ด้วย ระดับสูงสุดเท่าเจ้า)'},{t:canRide(p)?'ความเร็วตอนขี่ '+Math.round(1000/rideMs(p)*10)/10+' ก้าวต่อวินาที'+(canFly(p)?' บินได้':''):'ขี่ไม่ได้'},{t:p.st<STMAX?'อัปขั้นถัดไปใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด '+I[c.mat].n+' '+c.mq+' ชิ้น และค่าเลี้ยงดู '+priceFull(c.fee):'ความแข็งแกร่งเต็มแล้ว'}]}; const info=p=>infoL(p).map(x=>x.t).join(' ');
  function upgrade(p){if(p.st>=STMAX)return say(p.n+' ความแข็งแกร่งเต็ม +'+STMAX+' แล้ว');const c=upCost(p),hp=cntI('pet_pill'),hm=cntI(c.mat);
-  if(hp<c.pill||hm<c.mq||S.gold<c.fee*100)return say('ของไม่พอ อัป'+p.n+'เป็น +'+(p.st+1)+' ต้องใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด (มี '+hp+') '+I[c.mat].n+' '+c.mq+' ชิ้น (มี '+hm+') และค่าเลี้ยงดู '+priceFull(c.fee)+' โอสถซื้อได้ที่ร้านแหวนเก็บอสูร วัตถุดิบได้จากการล่าอสูร');
+  if(hp<c.pill||hm<c.mq||S.gold<c.fee*100)return say('ของไม่พอ อัป'+p.n+'เป็น +'+(p.st+1)+' ใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด มี '+hp+' '+I[c.mat].n+' '+c.mq+' ชิ้น มี '+hm+' ค่าเลี้ยงดู '+priceFull(c.fee));
   if(remN('pet_pill',c.pill)!==c.pill)return say('ใช้โอสถไม่สำเร็จ');if(remN(c.mat,c.mq)!==c.mq){add('pet_pill',c.pill);return say('ใช้วัตถุดิบไม่สำเร็จ')}S.gold-=c.fee*100;try{sfx('buy')}catch(e){}
   const f=pMhp(p);p.st++;p.hp=Math.min(pMhp(p),p.hp+(pMhp(p)-f));PT.n.up++;const o=PT.o;psnd('swell',o&&!o.hid&&p.id===S.petOut?o.x:S.x,o&&!o.hid&&p.id===S.petOut?o.y:S.y,.55);act('plvup');try{sfx('levelup')}catch(e){}
-  say(p.n+' ความแข็งแกร่งเพิ่มเป็น +'+p.st+' พลังโจมตี '+F(pAtk(p))+' เลือดสูงสุด '+F(pMhp(p))+(canRide(p)?' วิ่งเร็วขึ้น':''));try{save()}catch(e){}}
+  say(p.n+' เพิ่มเป็น +'+p.st+' โจมตี '+F(pAtk(p))+' เลือดสูงสุด '+F(pMhp(p)));try{save()}catch(e){}}
  function petMenu(p){const out=p.id===S.petOut,now=Date.now(),it=[];
   if(out)it.push({t:'เก็บเข้าแหวน',a:'in'});else it.push({t:p.dt>now?'เรียกออกมา (ยังบาดเจ็บ ฟื้นในอีก '+tm(p.dt-now)+')':'เรียกออกมา',a:'out'});
   if(out&&canRide(p))it.push({t:PT.ride?'ลงจากหลัง (Escape)':'ขึ้นขี่ (Shift+E)',a:'ride'});
@@ -1497,12 +1497,12 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   menu(pLine(p),it,{ent:x=>{mode='play';mn=null;if(x.a==='out')return summon(p);if(x.a==='in')return unsummon();if(x.a==='ride')return A.pride();if(x.a==='up')return upgrade(p);if(x.a==='info')return say(info(p));
    if(x.a==='name')return ask('ตั้งชื่อใหม่ให้'+p.n+' ไม่เกิน 20 ตัวอักษร',v=>{mode='play';mn=null;const n=String(v||'').replace(/[^฀-๿a-zA-Z0-9 ]/g,'').trim().slice(0,20);if(!n)return say('ยกเลิก');p.n=n;say('ตั้งชื่อเป็น '+n+' แล้ว');try{save()}catch(e){}});
    if(x.a==='free')return conf('ปล่อย'+p.n+'คืนป่า จะหายไปถาวร',()=>{mode='play';if(p.id===S.petOut)unsummon(1);try{(S.petRel=Array.isArray(S.petRel)?S.petRel:[]).push(p.id);if(S.petRel.length>300)S.petRel=S.petRel.slice(-300)}catch(e){}/* รอบที่ 72: จดว่าเจ้าของปล่อยเอง ตัวเฝ้าอสูรหายจะไม่คืน */S.pets=S.pets.filter(q=>q!==p);psnd('tp_out',S.x,S.y,.4);say('ปล่อย'+p.n+'คืนป่าแล้ว');try{save()}catch(e){}})}})}
- A.pet=function(){try{if(mode!=='play')return;norm();let gf=0;if(gm()&&!S.pets.length){gf=gmFill();if(gf){try{save()}catch(e){}}}/* แหวนของผู้พัฒนาว่าง: เติมสัตว์อสูรครบทุกชนิดให้เอง */if(!hasRing())return menu('สัตว์อสูรเลี้ยง ยังไม่มีแหวนเก็บอสูร',RINGS.map(r=>({t:r[1]+' ราคา '+priceFull(r[2])+' จับได้'+(r[3]>=99?'ทุกระดับที่ต่ำกว่าเจ้า':'ถึง'+realmName(r[3])),a:'h'})).concat([{t:'วิธีจับและเลี้ยงสัตว์อสูร',a:'help'}]),{ent:x=>{mode='play';mn=null;say(x.a==='help'?HELP:'แหวนเก็บอสูรทุกขั้นซื้อได้ที่ร้านแหวนเก็บอสูร ในหมู่บ้านเริ่มต้นและเมืองหลวง')}});
+ A.pet=function(){try{if(mode!=='play')return;norm();let gf=0;if(gm()&&!S.pets.length){gf=gmFill();if(gf){try{save()}catch(e){}}}/* แหวนของผู้พัฒนาว่าง: เติมสัตว์อสูรครบทุกชนิดให้เอง */if(!hasRing())return menu('สัตว์อสูรเลี้ยง ยังไม่มีแหวนเก็บอสูร',RINGS.map(r=>({t:r[1]+' ราคา '+priceFull(r[2])+' จับได้'+(r[3]>=99?'ทุกระดับที่ต่ำกว่าเจ้า':'ถึง'+realmName(r[3])),a:'h'})).concat([{t:'วิธีจับและเลี้ยงสัตว์อสูร',a:'help'}]),{ent:x=>{mode='play';mn=null;x.a==='help'?readL('วิธีจับและเลี้ยงสัตว์อสูร',HELP):say('ซื้อได้ที่ร้านแหวนเก็บอสูร ในหมู่บ้านเริ่มต้นและเมืองหลวง')}});
   const it=S.pets.map(p=>({t:pLine(p),p}));it.push({t:'แหวนที่ใช้อยู่ '+RINGS[ringT()][1]+(ringT()<3?' จับได้ถึง'+realmName(RINGS[ringT()][3]):' จับได้ทุกระดับที่ต่ำกว่าเจ้า'),a:'ring'},{t:'จับอสูรเป้าหมาย (Shift+C) แหวนเก็บได้ '+(gm()?'ไม่จำกัด':cap()+' ตัว มีอยู่ '+S.pets.length+' ตัว'),a:'cap'},{t:'สัตว์อสูรช่วยสู้ ตอนนี้'+(S.petAgg===0?'ปิด ไม่เข้าสู้':'เปิด ช่วยเจ้าสู้'),a:'agg'},{t:'ฟังสัตว์อสูรของผู้เล่นอื่นรอบตัว',a:'near'},{t:'วิธีจับและเลี้ยงสัตว์อสูร',a:'help'});if(gm())it.push({t:'เติมสัตว์อสูรทุกชนิดที่ยังไม่มีเข้าแหวน (เฉพาะผู้พัฒนา)',a:'gmfill'});
-  menu('สัตว์อสูรเลี้ยง '+S.pets.length+' ตัว ใช้'+RINGS[ringT()][1]+(gf?' แหวนของผู้พัฒนา เติมให้ครบทุกชนิดแล้ว':''),it,{ent:x=>{mode='play';mn=null;if(x.p)return petMenu(x.p);if(x.a==='gmfill')return A.gmPets();if(x.a==='cap')return A.pcap();if(x.a==='ring'&&ringPick())return;if(x.a==='ring')return say(RINGS.map(r=>r[1]+' '+priceFull(r[2])+' จับได้'+(r[3]>=99?'ทุกระดับ':'ถึง'+realmName(r[3]))).join(' / ')+' ซื้อได้ที่ร้านแหวนเก็บอสูร ในหมู่บ้านเริ่มต้นและเมืองหลวง');if(x.a==='agg'){S.petAgg=S.petAgg===0?1:0;return say('สัตว์อสูรช่วยสู้ '+(S.petAgg?'เปิด':'ปิด'))}
+  menu('สัตว์อสูรเลี้ยง '+S.pets.length+' ตัว ใช้'+RINGS[ringT()][1],it,{ent:x=>{mode='play';mn=null;if(x.p)return petMenu(x.p);if(x.a==='gmfill')return A.gmPets();if(x.a==='cap')return A.pcap();if(x.a==='ring'&&ringPick())return;if(x.a==='ring')return say(RINGS.map(r=>r[1]+' '+priceFull(r[2])+' จับได้'+(r[3]>=99?'ทุกระดับ':'ถึง'+realmName(r[3]))).join(' / ')+' ซื้อได้ที่ร้านแหวนเก็บอสูร ในหมู่บ้านเริ่มต้นและเมืองหลวง');if(x.a==='agg'){S.petAgg=S.petAgg===0?1:0;return say('สัตว์อสูรช่วยสู้ '+(S.petAgg?'เปิด':'ปิด'))}
    if(x.a==='near'){const L=others();if(!L.length)return say('ไม่มีสัตว์อสูรของผู้เล่นอื่นอยู่ใกล้');return L.slice(0,6).forEach(v=>say(String(v.pt[1])+' สัตว์อสูรของ '+v.n+' '+realmName(Math.max(0,Math.min(R.length-1,v.pt[4]|0)))+' +'+(v.pt[9]|0)+' ค่าพลัง '+F(+v.pt[10]||0)+(v.pt[6]===1?' เจ้าของกำลังขี่อยู่':'')+' อยู่ทาง'+dirTo(v.pt[2],v.pt[3])))}
-   say(HELP)}})}catch(e){PT.err++}};
- const HELP='สัตว์อสูรเลี้ยง: ซื้อแหวนเก็บอสูรที่ร้านแหวนเก็บอสูรในหมู่บ้านเริ่มต้นหรือเมืองหลวง มี 4 ขั้น ขั้นต่ำ 3,000 หินต่ำ จับตัวเล็กได้ถึงหลอมรวมลมปราณขั้น 5 ขั้นกลาง 30,000 ถึงสร้างรากฐานขั้น 3 ขั้นสูง 300,000 ถึงแก่นทองคำขั้น 9 ขั้นสูงสุด 3,000,000 จับได้ทุกระดับ เก็บได้ 3 ตัว จับได้เฉพาะอสูรที่ระดับต่ำกว่าเจ้า ตีให้เลือดเหลือไม่เกิน 20% แล้วกด Shift+C ยิ่งระดับห่างและเลือดน้อยยิ่งจับง่าย บอสจับได้แต่ต้องตีให้เหลือไม่เกิน 10% และโอกาสน้อยมาก ยิ่งบอสเก่งยิ่งน้อย จับพลาดอสูรโกรธจัด กด Shift+B เปิดเมนู เรียกออกมาได้ทีละตัว มันเดินตามและช่วยสู้ ได้แต้มฝึกฝนครึ่งหนึ่งจากอสูรที่สังหาร เลื่อนระดับได้ถึงระดับของเจ้า อัปความแข็งแกร่งด้วยโอสถเลี้ยงอสูรจากร้านยา วัตถุดิบอสูร และค่าเลี้ยงดูที่แพงขึ้นทุกขั้น ตัวใหญ่ขี่ได้ กด Shift+E ขึ้นขี่ ลูกศรขึ้นค้างไว้วิ่ง ลงถอย ซ้ายขวาเลี้ยว Escape ลงจากหลัง นกกับมังกรบินข้ามสิ่งกีดขวางได้ สัตว์อสูรตายได้ถ้าถูกอสูรอื่นหรือผู้เล่นอื่นโจมตี ฟื้นในแหวนหลัง 5 นาที';
+   readL('วิธีจับและเลี้ยงสัตว์อสูร',HELP,()=>A.pet())}})}catch(e){PT.err++}};
+ const HELP='ซื้อแหวนเก็บอสูรที่ร้านแหวนเก็บอสูร ในหมู่บ้านเริ่มต้นหรือเมืองหลวง / ขั้นต่ำ 3,000 หินต่ำ จับได้ถึงหลอมรวมลมปราณขั้น 5 / ขั้นกลาง 30,000 ถึงสร้างรากฐานขั้น 3 / ขั้นสูง 300,000 ถึงแก่นทองคำขั้น 9 / ขั้นสูงสุด 3,000,000 จับได้ทุกระดับ / เก็บได้ 3 ตัว จับได้เฉพาะอสูรที่ระดับต่ำกว่าเจ้า / ตีให้เลือดเหลือไม่เกิน 20% แล้วกด Shift+C / ยิ่งระดับห่างและเลือดน้อยยิ่งจับง่าย จับพลาดอสูรโกรธจัด / บอสต้องตีให้เหลือไม่เกิน 10% โอกาสน้อยมาก / กด Shift+B เปิดเมนู เรียกออกมาได้ทีละตัว มันช่วยสู้ / ได้แต้มฝึกฝนครึ่งหนึ่งจากอสูรที่สังหาร เลื่อนระดับได้ถึงระดับของเจ้า / อัปความแข็งแกร่งด้วยโอสถเลี้ยงอสูร วัตถุดิบอสูร และค่าเลี้ยงดู / ตัวใหญ่ขี่ได้ กด Shift+E ลูกศรขึ้นวิ่ง ลงถอย ซ้ายขวาเลี้ยว Escape ลงจากหลัง / นกกับมังกรบินข้ามสิ่งกีดขวางได้ / ถูกฆ่าแล้วฟื้นในแหวนหลัง 5 นาที';
  /* รอบที่ 53: ปุ่ม A เรียงจากใกล้ไปไกลเสมอ บอกไม่เกิน 8 อย่าง (รอบที่ 63: เหลือเฉพาะผู้คนและร้านค้า) */
  PT.rad={n:0,last:0,err:0};
  /* รอบที่ 64: ปุ่ม A แบ่งหมวด กด Shift S เปลี่ยนหมวด กด A บอกเฉพาะหมวดที่เลือก (ผู้คนและร้านค้า / สัตว์อสูรของผู้เล่นอื่น / สัตว์อสูรของเจ้า) ผู้เล่นและผู้ติดตามดูด้วย P */
@@ -1541,7 +1541,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const TCAT=[['mon','อสูร'],['ply','ผู้เล่น'],['fol','ศิษย์และผู้ติดตาม'],['pet','สัตว์อสูรของผู้อื่น']];PT.cat=PT.cat||'mon';
  A.tgtCat=function(){try{if(mode!=='play')return;const i=TCAT.findIndex(c=>c[0]===PT.cat),c=TCAT[(i+1)%TCAT.length];PT.cat=c[0];const z=zoneAt(S.x,S.y);
   const n=c[0]==='mon'?(z?monList(z.id).length:0):(HOOK.tg9?HOOK.tg9.list(c[0]).length:0);
-  say('หมวดเลือกเป้า '+c[1]+(c[0]==='mon'?' ในระยะ '+HPR+' ก้าว มี '+n+' ตัว':(HOOK.tg9&&HOOK.tg9.on()?' ในระยะ 39 ก้าว มี '+n+(c[0]==='pet'?' ตัว':' คน'):' ใช้ได้เฉพาะตอนออนไลน์'))+' กด Tab เลือก กด F เช็กเลือด กด Enter ดูข้อมูล',1)}catch(e){PT.err++}};
+  say('หมวดเลือกเป้า '+c[1]+(c[0]==='mon'?' '+n+' ตัว':(HOOK.tg9&&HOOK.tg9.on()?' '+n+(c[0]==='pet'?' ตัว':' คน'):' ใช้ได้เฉพาะตอนออนไลน์'))+hintS('tgcat','กด Tab เลือก กด F เช็กเลือด',''),1)}catch(e){PT.err++}};
  {const oe=A.enter;A.enter=function(){const self=this,args=arguments,orig=()=>oe.apply(self,args);try{const z=mode==='play'?zoneAt(S.x,S.y):null;if(!z)return orig();const C=[];
    const here=S.ground.filter(g=>g&&g.x===S.x&&g.y===S.y);
    const gname=g=>g.gold?'หินวิญญาณ':g.coin?'เหรียญทอง '+g.coin:(I[g.id]?I[g.id].n:'ของ')+(g.q>1?' '+g.q+' ชิ้น':'');
@@ -1552,8 +1552,8 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
    W.filter(q=>(q.go||q.shf||q.shr||q.shipOut||q.shipIn)&&q.z===z.id&&dist(S,q)<=(q.go?1.5:2)).slice(0,3).forEach(q=>{if(!C.some(c=>c.o&&c.w))C.push({t:'ใช้ '+String(q.n).replace(/ \(กด.*$/,''),f:orig,o:1,w:1})});
    const w=npcPick(z);/* รอบ 224 ตรวจแก้: เดิมป้ายบอกคนที่ใกล้ที่สุด แต่ talk ไปคุยกับคนแรกในตาราง */if(w)C.push({t:'คุยกับ '+String(w.n).replace(/ \(กด.*$/,''),f:()=>A.talk()});
    try{if(HOOK.tg9)HOOK.tg9.enterOpts().forEach(c=>C.push(c))}catch(e){PT.err++}/* รอบ 159: ดูข้อมูลผู้เล่นและศิษย์ใกล้ตัว */
-  others().filter(q=>Math.hypot(q.pt[2]-S.x,q.pt[3]-S.y)<=2.5).slice(0,3).forEach(v=>{const t=v.pt;C.push({t:'ดูข้อมูล'+String(t[1])+' สัตว์อสูรของ '+v.n,f:()=>menu('สัตว์อสูร '+String(t[1])+' ของ '+v.n+' เลื่อนลงอ่านทีละบรรทัด',PETLN173(v),{ent:x=>say(x.t,1)})})});
-   const p=outP(),o=PT.o;if(p&&o&&!o.hid&&!PT.ride&&Math.hypot(o.x-S.x,o.y-S.y)<=2.5)C.push({t:'ดู'+p.n+' สัตว์อสูรของเจ้า',f:()=>menu('ข้อมูลสัตว์อสูร '+p.n+' ของเจ้า เลื่อนลงอ่านทีละบรรทัด กด Esc ปิด',infoL(p),{ent:x=>say(x.t,1)})});
+  others().filter(q=>Math.hypot(q.pt[2]-S.x,q.pt[3]-S.y)<=2.5).slice(0,3).forEach(v=>{const t=v.pt;C.push({t:'ดูข้อมูล'+String(t[1])+' สัตว์อสูรของ '+v.n,f:()=>menu('สัตว์อสูร '+String(t[1])+' ของ '+v.n,PETLN173(v),{ent:x=>say(x.t,1)})})});
+   const p=outP(),o=PT.o;if(p&&o&&!o.hid&&!PT.ride&&Math.hypot(o.x-S.x,o.y-S.y)<=2.5)C.push({t:'ดู'+p.n+' สัตว์อสูรของเจ้า',f:()=>menu('ข้อมูลสัตว์อสูร '+p.n+' ของเจ้า',infoL(p),{ent:x=>say(x.t,1)})});
    if(!C.length)return orig();
    /* ของเดิมหลายอย่างที่ปุ่ม Enter เดิมทำรวดเดียว (เข้าประตู เก็บของชิ้นเดียว) นับเป็นตัวเลือกเดียว */
    const U=[];C.forEach(c=>{if(c.f===orig&&U.some(u=>u.f===orig)&&here.length<=1)return;U.push(c)});
@@ -1581,7 +1581,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  bindUI();
  /* ---------- ผู้ดูแลเกม: เสกแหวนพร้อมสัตว์อสูรทุกชนิด ---------- */
  const gmFill=()=>{let n=0;if(!gm())return 0;if(!Array.isArray(S.pets))S.pets=[];Object.keys(MD).forEach(k=>{if(!capOK(k)||S.pets.some(p=>p&&p.k===k))return;const p={id:'g'+k+Date.now().toString(36),k,n:nm0(k),rm:rmOf(k),xp:0,st:0,dt:0,hp:0};p.hp=pMhp(p);S.pets.push(p);n++});return n};
- A.gmPets=function(){if(!gm())return say('เฉพาะผู้พัฒนา');if(!S.inv.some(a=>a.id==='ring_beast4'))add('ring_beast4',1);const n=gmFill();psnd('swell',S.x,S.y,.5);say('[ผู้พัฒนา] เสกแหวนเก็บอสูรแล้ว เพิ่มสัตว์อสูร '+n+' ชนิด รวม '+S.pets.length+' ตัว กด Shift+B เปิดดู',1);try{save()}catch(e){}};
+ A.gmPets=function(){if(!gm())return say('เฉพาะผู้พัฒนา');if(!S.inv.some(a=>a.id==='ring_beast4'))add('ring_beast4',1);const n=gmFill();psnd('swell',S.x,S.y,.5);say('[ผู้พัฒนา] เพิ่มสัตว์อสูร '+n+' ชนิด รวม '+S.pets.length+' ตัว',1);try{save()}catch(e){}};
  GMREG.push({t:'เสกแหวนเก็บอสูรพร้อมสัตว์อสูรทุกชนิด',a:'gmpets',f:()=>{mode='play';mn=null;A.gmPets()}});
  /* ---------- ตัวตรวจอัตโนมัติ ---------- */
  const bindBad=()=>{const o=[];if(KEYS.f!=='hpchk'||typeof A.hpchk!=='function')o.push('เช็กเลือดอสูร: ปุ่ม F ไม่ได้ผูก');if(KEYS.Tab!=='tgtN'||KEYS['S+Tab']!=='tgtP'||typeof A.tgtN!=='function'||typeof A.tgtP!=='function')o.push('เช็กเลือดอสูร: ปุ่ม Tab หรือ Shift+Tab ไม่ได้ผูก');if(KEYS.Backquote!=='tgtCat'||typeof A.tgtCat!=='function'||!TCAT.some(c=>c[0]===PT.cat))o.push('หมวดเลือกเป้า: ปุ่มสลับหมวดไม่ได้ผูก หรือหมวดผิด');
@@ -1627,7 +1627,7 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
  const swOpen=window.__SWOPEN=()=>swDef()||!!swEv(),swLeft=()=>{let l=swDef()?Math.max(0,O1-swT()):0;const e=swEv();if(e)l=Math.max(l,e.end-window.__EVT.now());return l},swNext=()=>{const t=swT();let n=t<O0?O0-t:DAY-t+O0;try{const x=window.__EVT&&window.__EVT.next('sw');if(x&&x.ms>0&&x.ms<n)n=x.ms}catch(e){}return n};
  const swEvN=()=>{const e=swEv();return e&&!swDef()?' กิจกรรมพิเศษ'+(e.e.n?' '+e.e.n:''):''};
  const tm=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return((h?h+' ชั่วโมง ':'')+(m?m+' นาที ':'')+(!h&&!m?x+' วินาที':'')).trim()};
- const swStat=()=>swOpen()?'สงครามสำนักเปิดอยู่'+swEvN()+' ปิดในอีก '+tm(swLeft()):'สงครามสำนักปิดอยู่ เปิดครั้งต่อไปในอีก '+tm(swNext())+' (เปิดทุกวันเวลา 20 นาฬิกา นาน 1 ชั่วโมง และมีกิจกรรมพิเศษตามประกาศ)';
+ const swStat=()=>swOpen()?'สงครามสำนักเปิดอยู่'+swEvN()+' ปิดในอีก '+tm(swLeft()):'สงครามสำนักปิดอยู่ เปิดครั้งต่อไปในอีก '+tm(swNext())+'';
  const Fm=n=>Math.round(+n||0).toLocaleString('en-US');
  const FL=[null,
   {n:'ลานศึกหน้าผาลมกรด',d:'ลานหินบนหน้าผา ลมกรดพัดแรง อสูรขั้นต้นเฝ้าลาน',p:10},
@@ -1664,34 +1664,34 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
    if(MA&&SWK[f].length){if(!MA.terr)MA.terr={};const T={};SWK[f].forEach(k=>{T[k]=[[B.X0+1,B.Y0+1,B.X0+B.w-1,B.Y0+B.h-1]]});MA.terr[zid]=T}}}catch(e){err('บรรยากาศสงครามสำนัก',e)}
  W.push({z:'v',n:'ผู้เฝ้าประตูสงครามสำนัก ทิศตะวันออกของหมู่บ้าน (กด Enter คุย)',x:GX,y:GY,npc:'sw63'});
  try{NPCDO.sw63='พาเข้าสงครามสำนัก 4 ชั้น เปิดทุกวันเวลา 20 นาฬิกา (กด Enter คุย)'}catch(e){}try{VD.npc_sw63=.5}catch(e){}
- const RULE='สงครามสำนักเปิดทุกวันเวลา 20 นาฬิกา นาน 1 ชั่วโมง เตือนล่วงหน้า 10 นาที 5 นาที และ 1 นาที ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส ตอนเปิดกด Shift P เลือกประตูสงครามสำนัก แล้วเดินตามเสียงไป มี 4 ชั้น เข้าได้ทุกชั้น ใครดีใครได้ อสูรแต่ละชั้นต่างกัน ฆ่าอสูรชั้นที่ 1 ได้ตัวละ 10 แต้ม ชั้นที่ 2 ได้ 20 ชั้นที่ 3 ได้ 50 ชั้นที่ 4 ได้ 100 ฆ่าผู้เล่นไม่ได้แต้ม ตั้งทีมแล้วคนในทีมที่อยู่ชั้นเดียวกันได้แต้มเต็มทุกคน ข้างในฆ่ากันได้ไม่มีกฎ โหมดสันติภาพใช้ไม่ได้ แต่เลือกแบบโหมดสู้ได้ที่ Shift F3 ตายแล้วฟื้นที่หมู่บ้าน กลับเข้ามาใหม่ได้จนกว่าจะปิด หัวหน้าทีมเรียกลูกทีมกลับมาข้างกายได้ด้วยเมนูทีม กด T แต้มนำไปอัปพลังตัวเอง ผู้อาวุโส และศิษย์ ได้ในสำนักส่วนตัวของเจ้า กด Shift U';
+ const RULE='เปิดทุกวันเวลา 20 นาฬิกา นาน 1 ชั่วโมง เตือนล่วงหน้า 10 นาที 5 นาที และ 1 นาที / ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส ตอนเปิดกด Shift P เลือกประตู แล้วเดินตามเสียง / มี 4 ชั้น เข้าได้ทุกชั้น อสูรตัวละ 10 20 50 และ 100 แต้มตามชั้น / ฆ่าผู้เล่นไม่ได้แต้ม คนในทีมที่อยู่ชั้นเดียวกันได้แต้มเต็มทุกคน / ข้างในฆ่ากันได้ โหมดสันติภาพใช้ไม่ได้ เลือกแบบโหมดสู้ที่ Shift F3 / ตายแล้วฟื้นที่หมู่บ้าน กลับเข้ามาใหม่ได้จนกว่าจะปิด / หัวหน้าทีมเรียกลูกทีมมาข้างกายได้ กด T / แต้มใช้อัปพลังตัวเอง ผู้อาวุโส และศิษย์ ในสำนักส่วนตัว กด Shift U';
  /* ---------- เข้าออก ---------- */
  const myU=()=>{try{const m=HOOK.vc().MP;return m&&m.auth&&m.auth.currentUser?m.auth.currentUser.uid:''}catch(e){return ''}};
  const PT=()=>{try{return window.__PTY&&window.__PTY.P?window.__PTY.P():null}catch(e){return null}};
  const mates=()=>{const p=PT(),u=myU();return p&&u?p.m.filter(a=>a&&a.u&&a.u!==u):[]};
- function leadPull(){try{const p=PT(),u=myU();if(!p||!u||p.id!==u||!window.__PTY.ctl)return;const z=zoneAt(S.x,S.y);if(!z)return;const L=mates();if(!L.length)return;L.forEach(a=>window.__PTY.ctl(a.u,'P',S.x+','+S.y+','+z.id+',0'));say('พาลูกทีม '+L.length+' คนตามมา ลูกทีมที่ปิดยอมให้หัวหน้าพาไปจะไม่ถูกพามา')}catch(e){SW.err++}}
+ function leadPull(){try{const p=PT(),u=myU();if(!p||!u||p.id!==u||!window.__PTY.ctl)return;const z=zoneAt(S.x,S.y);if(!z)return;const L=mates();if(!L.length)return;L.forEach(a=>window.__PTY.ctl(a.u,'P',S.x+','+S.y+','+z.id+',0'));say('พาลูกทีม '+L.length+' คนตามมา')}catch(e){SW.err++}}
  function swEnter(f){if(!swOpen())return say(swStat());if(!FL[f])return;if(TB&&TB.on)return say('ทัณฑ์สายฟ้ากำลังดำเนินอยู่ เข้าสงครามสำนักไม่ได้');if(!(S.hp>0))return say('ยังฟื้นไม่เต็มตัว เข้าไม่ได้');if(S.fl)return say('ลงถึงพื้นก่อน');
   const B=BX(f);tele(B.in[0],B.in[1]);if(!drP((zoneAt(S.x,S.y)||{}).id))fx('swin');SW.ent++;try{save()}catch(e){}
-  say('ก้าวผ่านประตูเข้าสู่สงครามสำนัก ชั้นที่ '+f+' '+FL[f].n+' '+FL[f].d+' อสูรที่นี่คือ '+SWK[f].map(k=>MD[k].n).join(' ')+' ฆ่าได้ตัวละ '+FL[f].p+' แต้ม ที่นี่ฆ่ากันได้ไม่มีกฎ ปิดโหมดสู้ไม่ได้ ตายแล้วฟื้นที่หมู่บ้าน กลับเข้ามาใหม่ได้จนกว่าจะปิด ประตูทางออกอยู่ข้างหลังเจ้า '+swStat());
+  say('เข้าสู่สงครามสำนัก ชั้นที่ '+f+' '+FL[f].n+' อสูรตัวละ '+FL[f].p+' แต้ม ที่นี่ฆ่ากันได้ ปิดในอีก '+tm(swLeft()));
   setTimeout(leadPull,600)}
- function swLeave(why){const zw9=(zoneAt(S.x,S.y)||{}).id;{const b=S.swb;delete S.swb;let bz=null;try{bz=b&&Number.isFinite(b.x)&&Number.isFinite(b.y)?zoneAt(b.x,b.y):null}catch(e){}if(bz&&bz.nl77){tele(b.x,b.y);if(!drP(zw9))fx('swout');try{save()}catch(e){}return say((why||'ออกจากสงครามสำนัก')+' กลับมาที่ '+bz.n)}}tele(GX,GY+2);if(!drP(zw9))fx('swout');try{save()}catch(e){}say((why||'ออกจากสงครามสำนัก')+' กลับมาที่หน้าประตูสงครามสำนัก หมู่บ้านลำธารใส')}
+ function swLeave(why){const zw9=(zoneAt(S.x,S.y)||{}).id;{const b=S.swb;delete S.swb;let bz=null;try{bz=b&&Number.isFinite(b.x)&&Number.isFinite(b.y)?zoneAt(b.x,b.y):null}catch(e){}if(bz&&bz.nl77){tele(b.x,b.y);if(!drP(zw9))fx('swout');try{save()}catch(e){}return say((why||'ออกจากสงครามสำนัก')+' กลับมาที่ '+bz.n)}}tele(GX,GY+2);if(!drP(zw9))fx('swout');try{save()}catch(e){}say((why||'ออกจากสงครามสำนัก')+' กลับมาที่หมู่บ้านลำธารใส')}
  function gateMenu(n){const o=swOpen(),it=[];
   if(o)for(let f=1;f<=4;f++)it.push({t:'เข้าชั้นที่ '+f+' '+FL[f].n+' อสูร '+SWK[f].map(k=>MD[k].n).join(' ')+' ฆ่าได้ตัวละ '+FL[f].p+' แต้ม',fl:f});
   else it.push({t:'ประตูปิดอยู่ '+swStat(),info:1});
   it.push({t:'แต้มสงครามสำนักของเจ้า '+Fm(cnt('swpt'))+' แต้ม',pt:1},{t:'ฟังกติกาสงครามสำนัก',rule:1});
-  menu(n.n+' '+swStat(),it,{ent:x=>{if(x.info)return say(x.t);if(x.pt)return say(x.t+' นำไปอัปได้ในสำนักส่วนตัวของเจ้า กด Shift U แล้วเลือก อัปพลังด้วยแต้มสงครามสำนัก');if(x.rule)return say(RULE);mode='play';mn=null;try{const z0=zoneAt(S.x,S.y);if(!swIn()){if(z0&&z0.nl77)S.swb={x:S.x,y:S.y};else delete S.swb}}catch(e){}/* รอบที่ 78: เข้าจากดินแดนใจกลาง ออกมากลับที่เดิม */swEnter(x.fl)}})}
+  menu(n.n+' '+swStat(),it,{ent:x=>{if(x.info)return say(x.t);if(x.pt)return say(x.t+hintS('swpt1','อัปพลังได้ในสำนักส่วนตัว กด Shift U',''));if(x.rule)return readL('กติกาสงครามสำนัก',RULE);mode='play';mn=null;try{const z0=zoneAt(S.x,S.y);if(!swIn()){if(z0&&z0.nl77)S.swb={x:S.x,y:S.y};else delete S.swb}}catch(e){}/* รอบที่ 78: เข้าจากดินแดนใจกลาง ออกมากลับที่เดิม */swEnter(x.fl)}})}
  {const ot=A.talk;A.talk=function(){try{if(mode==='play'){const n=npcNear();if(n&&n.npc==='sw63')return gateMenu(n)}}catch(e){err('ประตูสงครามสำนัก',e);return}return ot.apply(this,arguments)}}
  {const oe=A.enter;A.enter=function(){try{if(mode==='play'&&swIn()){const z=zoneAt(S.x,S.y),w=W.find(q=>q.swout&&q.z===z.id&&dist(S,q)<=2);if(w)return swLeave()}}catch(e){err('ออกสงครามสำนัก',e);return}return oe.apply(this,arguments)}}
  /* ---------- ประกาศ เปิด ปิด ---------- */
- setTimeout(()=>{try{if(swOpen())say('ประกาศ '+swStat()+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P เลือกประตูสงครามสำนัก แล้วเดินตามเสียงไป')}catch(e){}},11000);
+ setTimeout(()=>{try{if(swOpen())say('ประกาศ '+swStat()+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P')}catch(e){}},11000);
  setInterval(()=>{try{const o=swOpen(),d=swDay();if(SW.was===null)SW.was=o;
-   if(o&&!SW.was){fxL('swopen');say('ประกาศ กลองศึกดังกึกก้องทั่วแผ่นดิน สงครามสำนักเปิดแล้ว'+swEvN()+' นาน '+tm(swLeft())+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P เลือกประตูสงครามสำนัก แล้วเดินตามเสียงไป ข้างในฆ่ากันได้ไม่มีกฎ ฆ่าอสูรได้แต้มไปอัปพลังสำนัก',1)}
+   if(o&&!SW.was){fxL('swopen');say('ประกาศ สงครามสำนักเปิดแล้ว'+swEvN()+' นาน '+tm(swLeft())+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P',1)}
    if(!o&&SW.was){fxL('swclose');say('ประกาศ สงครามสำนักปิดแล้ว เปิดอีกครั้งในอีก '+tm(swNext()),1)}SW.was=o;
-   if(!o){const nx=swNext(),k=nx<=60000?'1':nx<=300000?'5':nx<=600000?'10':'';const wk='o'+Math.round((Date.now()+nx)/60000)+k;if(k&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('ประกาศ สงครามสำนักจะเปิดในอีก '+Math.max(1,Math.ceil(nx/60000))+' นาที ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส',1)}}
+   if(!o){const nx=swNext(),k=nx<=60000?'1':nx<=300000?'5':nx<=600000?'10':'';const wk='o'+Math.round((Date.now()+nx)/60000)+k;if(k&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('ประกาศ สงครามสำนักจะเปิดในอีก '+Math.max(1,Math.ceil(nx/60000))+' นาที',1)}}
    else{const l=swLeft(),k=l<=60000?'1':l<=300000?'5':'';const wk='c'+Math.round((Date.now()+l)/60000)+k;if(k&&swIn()&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('อีก '+Math.max(1,Math.ceil(l/60000))+' นาที สงครามสำนักจะปิด',1)}}
    if(swIn()&&mode!=='input'){if(!o){if(mode==='menu'){mode='play';mn=null}swLeave('หมดเวลา สงครามสำนักปิดลง ม่านค่ายกลผลักเจ้าออกมา')}}
    if(SW.pend>0){const q=SW.pend;SW.pend=0;fx('swpt');say('ได้แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
-   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say('ทีมล่าอสูรได้ แต้มสงครามสำนักเข้ากระเป๋าเจ้า '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
+   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say('ทีมล่าอสูรได้ แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
   }catch(e){SW.err++;err('สงครามสำนัก',e)}},1000);
  /* ---------- ฆ่าอสูรได้แต้ม ทีมชั้นเดียวกันได้เต็มทุกคน ---------- */
  const SHQ={};
@@ -1719,13 +1719,13 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
  function upMenu(g,keep){const u=UP(),have=cnt('swpt'),it=['a','h','d'].map(k=>{const c=u[g][k],nx=c>=MAXLV?0:cost(c+1);return{t:KN[k]+' ขั้น '+c+' จาก '+MAXLV+' ตอนนี้ +'+Math.round(c*PER*100)+'%'+(c>=MAXLV?' เต็มแล้ว':' ขั้นต่อไปใช้ '+Fm(nx)+' แต้ม'+(have<nx?' แต้มไม่พอ':'')),k}});
   it.push({t:'มีแต้ม '+Fm(have)+' แต้ม กดหนึ่งครั้งอัปหนึ่งค่าหนึ่งขั้น'+((window.__PRMMO&&window.__PRMMO())?' สมาชิกเซียนจ่ายครึ่งราคา':'')+' ซื้อแต้มเพิ่มได้ที่ร้านหยกเซียน กด F7 เลือก แต้มสงครามสำนัก',info:1});/* รอบ 197 */
   menu('อัป'+GN[g]+' ด้วยแต้มสงครามสำนัก',it,{ent:x=>{if(x.info)return say(x.t);if(!inMyPS())return say('ต้องอยู่ในสำนักส่วนตัวของเจ้าก่อนจึงอัปได้');const U=UP(),c=U[g][x.k];if(c>=MAXLV)return say(KN[x.k]+'ของ'+GN[g]+' เต็ม '+MAXLV+' ขั้นแล้ว');const nx=cost(c+1);if(cnt('swpt')<nx)return say('แต้มไม่พอ ขั้นต่อไปใช้ '+Fm(nx)+' แต้ม มี '+Fm(cnt('swpt'))+' แต้ม');
-    if(remN('swpt',nx)<nx)return say('หักแต้มไม่สำเร็จ');U[g][x.k]=c+1;try{hwSnap()}catch(e){SW.err++}/* รอบ 195: จำขั้นสูงสุดก่อนเซฟ */SW.up++;fx('swup');try{save()}catch(e){}const i=mn?mn.i:0;upMenu(g,i);say('อัป'+KN[x.k]+'ของ'+GN[g]+' เป็นขั้น '+(c+1)+' +'+Math.round((c+1)*PER*100)+'% ใช้ '+Fm(nx)+' แต้ม เหลือ '+Fm(cnt('swpt'))+' แต้ม')}});
+    if(remN('swpt',nx)<nx)return say('หักแต้มไม่สำเร็จ');U[g][x.k]=c+1;try{hwSnap()}catch(e){SW.err++}/* รอบ 195: จำขั้นสูงสุดก่อนเซฟ */SW.up++;fx('swup');try{save()}catch(e){}const i=mn?mn.i:0;upMenu(g,i);say('อัป'+KN[x.k]+'ของ'+GN[g]+' เป็นขั้น '+(c+1)+' +'+Math.round((c+1)*PER*100)+'% ใช้ '+Fm(nx)+' แต้ม เหลือ '+Fm(cnt('swpt')))}});
   if(keep!=null&&mn&&mn.items&&mn.items[keep])mn.i=keep}
  function powMenu(){const L=[];try{L.push({t:'ตัวเจ้า พลังรบ '+Fm(window.__MYPW?window.__MYPW():0)});(S.ps&&Array.isArray(S.ps.npcs)?S.ps.npcs:[]).forEach(n=>{if(!n||!n.n)return;const s=window.__FOSTAT(n);L.push({t:(n.r==='e'?'ผู้อาวุโส ':'ศิษย์ ')+n.n+' '+realmName(s.st)+' พลังรบ '+Fm(foPow(n))+' เลือด '+Fm(s.hp)+' จาก '+Fm(s.mx)+' ป้องกัน '+Fm(s.df)+(n.dt>Date.now()?' บาดเจ็บสาหัส ฟื้นในอีก '+tm(n.dt-Date.now()):'')})})}catch(e){SW.err++}
   menu('ค่าพลังของเจ้า ผู้อาวุโส และศิษย์',L,{ent:x=>say(x.t)})}
  function swUpMain(){const u=UP(),s=g=>KN.a.split(' ')[0]+' '+u[g].a+' เลือด '+u[g].h+' ป้องกัน '+u[g].d;
-  if(!S.ps)return say('เจ้ายังไม่มีสำนักส่วนตัว แต้มสงครามสำนักเก็บไว้ในกระเป๋า มี '+Fm(cnt('swpt'))+' แต้ม สร้างสำนักส่วนตัวแล้วเข้าไปในสำนักจึงอัปได้');
-  menu('อัปพลังด้วยแต้มสงครามสำนัก มี '+Fm(cnt('swpt'))+' แต้ม'+(inMyPS()?'':' ต้องเข้าไปในสำนักของเจ้าก่อนจึงอัปได้'),[{t:'ตัวเจ้าเอง ขั้น '+s('me'),g:'me'},{t:'ผู้อาวุโสทั้งหมด ขั้น '+s('e'),g:'e'},{t:'ศิษย์ทั้งหมด ขั้น '+s('d'),g:'d'},{t:'ดูค่าพลังของเจ้า ผู้อาวุโส และศิษย์',pw:1}],{ent:x=>{if(x.pw)return powMenu();upMenu(x.g)}})}
+  if(!S.ps)return say('มี '+Fm(cnt('swpt'))+' แต้ม ต้องมีสำนักส่วนตัวก่อนจึงอัปได้');
+  menu('อัปพลังด้วยแต้มสงครามสำนัก มี '+Fm(cnt('swpt'))+(inMyPS()?'':' ต้องอยู่ในสำนักของเจ้า'),[{t:'ตัวเจ้าเอง ขั้น '+s('me'),g:'me'},{t:'ผู้อาวุโสทั้งหมด ขั้น '+s('e'),g:'e'},{t:'ศิษย์ทั้งหมด ขั้น '+s('d'),g:'d'},{t:'ดูค่าพลังของเจ้า ผู้อาวุโส และศิษย์',pw:1}],{ent:x=>{if(x.pw)return powMenu();upMenu(x.g)}})}
  window.__SWUP={main:swUpMain,up:upMenu,cost,mul,UP,MAX:MAXLV,PER,lv};/* รอบ 195: เพดานขั้นและร้อยละต่อขั้น ให้เพดานต่อสู้ผู้เล่น (รอบ 184) และตัวจับพลังเกินจริง (รอบ 127) ใช้ค่าเดียวกับระบบอัป lv(1e9) = เพดานจริงในบล็อกนี้ */
  {const o=A.sect15;if(typeof o==='function')A.sect15=function(){const r=o.apply(this,arguments);try{if(mode==='menu'&&mn&&Array.isArray(mn.items)&&!mn.items.some(x=>x&&x._sw)){const oe=mn.ent,it={t:'อัปพลังด้วยแต้มสงครามสำนัก ตัวเจ้า ผู้อาวุโส ศิษย์ (มี '+Fm(cnt('swpt'))+' แต้ม)',_sw:1},ci=mn.items.findIndex(x=>x&&x.a==='cl');if(ci>=0)mn.items.splice(ci,0,it);else mn.items.push(it);mn.ent=function(x){if(x&&x._sw)return swUpMain();return oe?oe.apply(this,arguments):undefined}}}catch(e){err('เมนูอัปสำนัก',e)}return r}}
  /* ตัวเฝ้าค่าห้ามลด (บั๊กเคยเกิดกับระดับหลอม): ขั้นอัปลดลงเองให้คืนค่า
@@ -1747,9 +1747,9 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
  /* รอบที่ 65: Shift F3 = โหมดสันติภาพ (แทนปุ่มเปิดปิด ใช้ S.pvp=0 เดิม ตีใครไม่ได้ ใครก็ตีไม่ได้ ใช้ได้เฉพาะนอกดินแดนลับและสงครามสำนัก) หรือโหมดสู้ 3 แบบ (S.pvp=1 กับ S.pvm) */
  {const op=A.pvp;const setPvp=v=>{if((S.pvp===1?1:0)===v)return;const os=say;try{say=function(){};op.apply(A)}finally{say=os}};
   A.pvp=function(){try{if(mode!=='play')return;const md=pvm(),pc=S.pvp!==1,us=x=>x?' (ใช้อยู่)':'';
-   menu('โหมดสู้ผู้เล่น ตอนนี้'+(pc?'สันติภาพ':'สู้แบบ'+MDN[md])+' (ในดินแดนลับและสงครามสำนักสู้ได้เสมอ ใช้แบบสู้ที่เลือกไว้ล่าสุด ตอนนี้คือแบบ'+MDN[md]+')',[{t:'โหมดสันติภาพ: ตีใครไม่ได้ และใครก็ตีเจ้าไม่ได้ ใช้ได้เฉพาะนอกดินแดนลับและสงครามสำนัก ผู้ติดตามที่เจ้าส่งเข้าไปในดินแดนลับหรือสงครามสำนักถูกตีได้เสมอ แม้เจ้าอยู่ข้างนอก'+us(pc),m:'peace'},{t:'แบบทั้งหมด ไม่ตีทีม: ตีได้ทุกคนยกเว้นคนในทีม'+us(!pc&&md==='all'),m:'all'},{t:'แบบทีม: ตีได้เฉพาะคนที่ทำร้ายเจ้าหรือคนในทีมก่อน'+us(!pc&&md==='team'),m:'team'},{t:'แบบสำนัก: ทุกคนเป็นศัตรู รวมคนในทีม พวกเดียวกันมีแค่ผู้อาวุโสและศิษย์ของเจ้า'+us(!pc&&md==='sect'),m:'sect'}],
-    {ent:x=>{mode='play';mn=null;if(x.m==='peace'){setPvp(0);fx('swmode');try{save()}catch(e){}return say('เปลี่ยนเป็นโหมดสันติภาพ ตีใครไม่ได้ และใครก็ตีเจ้าไม่ได้ (ในดินแดนลับและสงครามสำนักใช้ไม่ได้ ข้างในจะสู้แบบ'+MDN[pvm()]+')')}
-     S.pvm=x.m;setPvp(1);fx('swmode');try{save()}catch(e){}say('เปลี่ยนเป็นโหมดสู้แบบ'+MDN[x.m]+' ตีผู้เล่นที่เป็นศัตรูได้นอกเขตปลอดภัย ใช้ทั้งนอกเมือง ดินแดนลับ และสงครามสำนัก')}})}catch(e){err('โหมดสู้',e)}}}
+   menu('โหมดสู้ผู้เล่น '+(pc?'สันติภาพ':'สู้แบบ'+MDN[md]),[{t:'โหมดสันติภาพ: ตีใครไม่ได้ และใครก็ตีเจ้าไม่ได้ ใช้ได้เฉพาะนอกดินแดนลับและสงครามสำนัก ผู้ติดตามที่เจ้าส่งเข้าไปในดินแดนลับหรือสงครามสำนักถูกตีได้เสมอ แม้เจ้าอยู่ข้างนอก'+us(pc),m:'peace'},{t:'แบบทั้งหมด ไม่ตีทีม: ตีได้ทุกคนยกเว้นคนในทีม'+us(!pc&&md==='all'),m:'all'},{t:'แบบทีม: ตีได้เฉพาะคนที่ทำร้ายเจ้าหรือคนในทีมก่อน'+us(!pc&&md==='team'),m:'team'},{t:'แบบสำนัก: ทุกคนเป็นศัตรู รวมคนในทีม พวกเดียวกันมีแค่ผู้อาวุโสและศิษย์ของเจ้า'+us(!pc&&md==='sect'),m:'sect'}],
+    {ent:x=>{mode='play';mn=null;if(x.m==='peace'){setPvp(0);fx('swmode');try{save()}catch(e){}return say('เปลี่ยนเป็นโหมดสันติภาพ ยกเว้นในดินแดนลับและสงครามสำนัก')}
+     S.pvm=x.m;setPvp(1);fx('swmode');try{save()}catch(e){}say('เปลี่ยนเป็นโหมดสู้แบบ'+MDN[x.m]+' ใช้นอกเขตปลอดภัย')}})}catch(e){err('โหมดสู้',e)}}}
  /* ---------- คู่มือ ---------- */
  window.__GDX=[['บัฟเฟอร์เสียง แก้เสียงแตกและกระตุก',['กด Shift L แล้วเลือก บัฟเฟอร์เสียง','ปกติ 0.05 วินาที ใหญ่ 0.1 วินาที ใหญ่ที่สุด 0.2 วินาที ยิ่งใหญ่เสียงยิ่งไม่แตก แต่ช้ากว่าการกดเล็กน้อย','เลือกแล้วรีเฟรชหน้าเกมหนึ่งครั้งจึงมีผล']],['ตัวละครสำรองบนเซิร์ฟเวอร์',['เกมสำรองตัวละครของเจ้าขึ้นเซิร์ฟเวอร์เองทุกชั่วโมงและทุกวัน','ถ้าเงิน หินวิญญาณ ระดับหลอม จารึก หรือวิชาหาย แจ้งทีมงานพร้อมชื่อตัวละคร กู้คืนได้','กู้คืนแล้วเกมบอกเจ้าเอง ถ้ากู้ทั้งตัวละคร เกมจะโหลดใหม่หนึ่งครั้ง']],['โหมดลื่น เสียงไม่กระตุก',['กด Shift L ตั้งโหมดลื่น มี อัตโนมัติ เปิดตลอด และปิดตลอด','อัตโนมัติ: โทรศัพท์และคอมสเปกต่ำเปิดให้เอง และถ้าเครื่องทำงานไม่ทันระหว่างเล่นก็เปิดให้เอง','โหมดลื่นตัดเสียงก้องห้อง จำกัดเสียงที่ดังพร้อมกัน และใช้ตัวเล่นเสียงบัฟเฟอร์ใหญ่ เสียงจะไม่แตกไม่สะดุด','เปลี่ยนโหมดแล้วรีเฟรชหน้าเกมหนึ่งครั้งเพื่อให้ผลเต็มที่']],['กิจกรรมพิเศษ ดินแดนลับและสงครามสำนัก',['นอกจากเวลาเดิม (ดินแดนลับทุก 5 ชั่วโมง สงครามสำนักทุกวัน 20 นาฬิกา) ยังมีกิจกรรมพิเศษเปิดเพิ่มตามประกาศ','มีประกาศตอนตั้งกิจกรรม และเตือนก่อนเปิด 10 นาที 5 นาที และ 1 นาที','ตอนเปิดกด Shift P เลือกประตูที่เปิดอยู่ แล้วเดินตามเสียงไป กติกาข้างในเหมือนเดิมทุกอย่าง']],['สงครามสำนัก: เวลาเปิดและวิธีเข้า',['เปิดทุกวันเวลา 20 นาฬิกา นาน 1 ชั่วโมง มีประกาศเตือนล่วงหน้า 10 นาที 5 นาที และ 1 นาที ตอนเปิดมีเสียงกลองศึกดังสนั่น','ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส ตอนเปิดกด Shift P เลือก ประตูสงครามสำนัก แล้วเดินตามเสียงติ๊ดไป ปิดแล้วสัญญาณหายไป','ถึงผู้เฝ้าประตูแล้วกด Enter เลือกชั้น 1 ถึง 4 เข้าได้ทุกชั้น ไม่ต้องใช้ป้าย','ออกเองได้ที่ประตูมิติทางออกตรงจุดที่เข้ามา กด M เลือกแล้วเดินไป กด Enter','หมดเวลาถูกผลักออกมาที่หน้าประตูเอง']],
   ['สงครามสำนัก: แต้มและการล่า',['ฆ่าอสูรชั้นที่ 1 ได้ตัวละ 10 แต้ม ชั้นที่ 2 ได้ 20 ชั้นที่ 3 ได้ 50 ชั้นที่ 4 ได้ 100 อสูรแต่ละชั้นต่างกัน ชั้นยิ่งสูงยิ่งแข็งแกร่ง','ฆ่าผู้เล่นไม่ได้แต้ม แต่ข้างในฆ่ากันได้ไม่มีกฎ ปิดโหมดสู้ไม่ได้','ตั้งทีม (กด T) คนในทีมที่อยู่ชั้นเดียวกันได้แต้มเต็มทุกคน เรียกผู้ติดตามและสัตว์อสูรไปช่วยได้','หัวหน้าทีมเข้าชั้นไหน ลูกทีมที่ยอมให้หัวหน้าพาไปถูกพามาข้างหัวหน้าเอง','ตายแล้วฟื้นที่หมู่บ้าน เข้าใหม่ได้จนกว่าจะปิด หัวหน้าที่ยังอยู่ข้างในเรียกลูกทีมกลับมาได้ เมนูทีม เลือก เรียกลูกทีมทุกคนมาหาเจ้าตอนนี้']],
@@ -1788,7 +1788,7 @@ try{(()=>{/* ===== รอบที่ 72 (13 พ.ย. 2569): สัตว์อ�
   if(miss.length){if(!Array.isArray(S.pets))S.pets=[];if(!Array.isArray(S.pen))S.pen=[];const cap=P.cap?P.cap():3;
    miss.forEach(p=>{const c=JSON.parse(JSON.stringify(p));delete c.pen56;if(S.pets.length<cap)S.pets.push(c);else S.pen.push(c)});PG.fix+=miss.length;
    const nm=miss.map(p=>String(p.n||p.k).slice(0,20)).join(' ');try{bugLog('อสูรหาย','สัตว์อสูร '+nm+' หายไป'+(first?' หลังเข้าเกมใหม่':' ระหว่างเล่น')+' คืนให้แล้ว')}catch(e){}
-   try{say('สัตว์อสูร '+nm+' หายไปโดยเจ้าไม่ได้ปล่อย เกมคืนให้แล้ว'+(S.pen.some(p=>miss.some(m=>m.id===p.id))?' บางตัวอยู่ในคอกที่บ้าน':''),1)}catch(e){}try{P.pets&&P.pets()}catch(e){}try{save()}catch(e){}}
+   try{say('สัตว์อสูร '+nm+' หายไปเอง เกมคืนให้แล้ว'+(S.pen.some(p=>miss.some(m=>m.id===p.id))?' บางตัวอยู่ในคอกที่บ้าน':''),1)}catch(e){}try{P.pets&&P.pets()}catch(e){}try{save()}catch(e){}}
   all().forEach(p=>{try{const c=JSON.parse(JSON.stringify(p));delete c.pen56;K[p.id]=c}catch(e){}});svK(K)}
  PG.check=check;
  setTimeout(()=>{try{check(true)}catch(e){PG.err++}setInterval(()=>{try{check(false)}catch(e){PG.err++}},3000)},6000);
@@ -1814,7 +1814,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
  setInterval(()=>{try{const F=window.__FOCMD;if(!F||!F.FO)return;const L=F.FO();if(!L||!L.length)return;const pz=(zoneAt(S.x,S.y)||{}).id;
    const bad=L.filter(o=>o&&((realmZ(o.z)&&!mjOpenNow())||(warZ(o.z)&&!swOpenNow())));
    if(bad.length){F.set(bad,null);bad.forEach(o=>{o.mm=900});R75.fol+=bad.length;try{bugLog('ผู้ติดตามค้างในเขตที่ปิด',bad.map(o=>o.fn).join(' ')+' ยังอยู่ใน'+(warZ(bad[0].z)?'สงครามสำนัก':'ดินแดนลับ')+'ที่ปิดแล้ว เรียกกลับมาแล้ว')}catch(e){}
-    if(!(realmZ(pz)||warZ(pz)))say((bad.length>1?'ผู้ติดตาม '+bad.length+' คน':bad[0].fn)+' ออกจาก'+(warZ(bad[0].z)?'สงครามสำนัก':'ดินแดนลับ')+'ที่ปิดแล้ว กลับมาหาเจ้า',1)}
+    if(!(realmZ(pz)||warZ(pz)))say((bad.length>1?'ผู้ติดตาม '+bad.length+' คน':bad[0].fn)+' กลับมาหาเจ้าแล้ว '+(warZ(bad[0].z)?'สงครามสำนัก':'ดินแดนลับ')+'ปิด',1)}
    /* คำสั่งที่จำตำแหน่งไว้ในเขตที่ปิด (โหลดเกมใหม่จะไปเกิดในนั้น) ล้างทิ้ง */
    const p=S.ps;if(p&&Array.isArray(p.npcs))p.npcs.forEach(n=>{const c=n&&n.cmd;if(c&&((typeof c.pz==='string'&&((realmZ(c.pz)&&!mjOpenNow())||(warZ(c.pz)&&!swOpenNow())))||(typeof c.z==='string'&&((realmZ(c.z)&&!mjOpenNow())||(warZ(c.z)&&!swOpenNow())))))delete n.cmd})}catch(e){R75.err++}},2000);
  /* 2) กลับสำนัก Shift H */
@@ -1846,11 +1846,11 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
      const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){S.step=st;ch.push('step')}
      ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});{const op236=Math.min(.1,Math.max(0,+o.permAtk||0));/* รอบ 236: รับจากเซฟอีกชุดไม่เกิน +10% */if(op236>(+S.permAtk||0)){S.permAtk=op236;ch.push('permAtk')}}
      if(Array.isArray(o.sec)){if(!Array.isArray(S.sec))S.sec=[];o.sec.forEach(id=>{if(typeof id==='string'&&!S.sec.includes(id)){S.sec.push(id);ch.push('sec')}})}
-     if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('ตัวละครของเจ้าบางค่าย้อนกลับเพราะโหลดเซฟเก่า เกมคืนค่าที่ลดลงให้แล้ว',1)}}}
+     if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('เกมคืนค่าของเจ้าที่ลดลงเพราะโหลดเซฟเก่าให้แล้ว',1)}}}
    }catch(e){R75.err++}
   setInterval(()=>{try{if(window.__DUP||window.__SAVE_LOCK||window.__FIXING)return;localStorage.setItem(LKK(),JSON.stringify(S))}catch(e){}},15000)},9000);
  /* 4) เสียงให้ทั้งเกมฟัง */
- window.__SND75={send:async n=>{if(!(typeof isGM==='function'&&isGM()))return;const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;if(!M||!M.ready||!M.auth||!M.auth.currentUser)return say('[ผู้พัฒนา] ยังเชื่อมต่อเซิร์ฟเวอร์ไม่เสร็จ เสียงนี้เจ้าได้ยินคนเดียว',1);
+ window.__SND75={send:async n=>{if(!(typeof isGM==='function'&&isGM()))return;const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;if(!M||!M.ready||!M.auth||!M.auth.currentUser)return say('[ผู้พัฒนา] ยังไม่ต่อเซิร์ฟเวอร์ เสียงนี้เจ้าได้ยินคนเดียว',1);
    try{await M.rt.set(M.rt.push(M.rt.ref(M.rdb,'giftall')),{snd:1,n:String(n).slice(0,80),by:M.auth.currentUser.uid,t:M.rt.serverTimestamp()});R75.snd++}catch(e){say('[ผู้พัฒนา] ส่งเสียงให้ทั้งเกมไม่สำเร็จ '+String((e&&(e.code||e.message))||e).slice(0,60),1)}},
   recv:v=>{try{let now=Date.now();try{if(HOOK.srvNow)now=HOOK.srvNow()}catch(e){}if(now-(+v.t||0)>20000)return;const AU=window.__AUDIO;if(AU&&AU.knPlay)AU.knPlay(String(v.n||''))}catch(e){R75.err++}}};
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-14',c:[C_SYS,C_FIX],h:'กลับสำนักด้วย Shift H และเดินทะลุผู้อาวุโสกับศิษย์ได้',t:'กลับหน้าประตูสำนักได้จากทุกที่ เดินทะลุผู้อาวุโสและศิษย์ได้ ไม่ขวางทางอีก',x:['กด Shift H กลับหน้าประตูสำนักของเจ้าได้ทันที ใช้ไม่ได้ในดินแดนลับ สงครามสำนัก ตอนเหาะ และตอนรับทัณฑ์สายฟ้า ค่ายกลเคลื่อนย้ายที่บ้านก็มีปลายทางสำนักของเจ้า','เดินทะลุผู้อาวุโสและศิษย์ของทุกคนได้ กด Enter ตอนหันหน้าเข้าหายังคุยได้เหมือนเดิม','ดินแดนลับหรือสงครามสำนักปิดแล้ว ผู้อาวุโสและศิษย์ที่ยังอยู่ข้างในจะกลับมาหาเจ้าเอง','ผู้เล่นตายแล้วถูกส่งกลับลานเกิด คนที่อยู่แถวที่ตายได้ยินเสียงตายที่จุดนั้น และคนที่อยู่ลานเกิดได้ยินเสียงตอนเขามาโผล่','ระดับหลอม จารึก หลอมกาย หลอมจิต ขั้นอัป ขั้นพลัง จำนวนอสูรที่สังหาร พลังโจมตีถาวร ระดับสำนัก ตำราลับ และความแข็งแกร่งสัตว์อสูร มีตัวเฝ้าห้ามลดเอง ถ้าลด เกมคืนให้ทันที']})}catch(e){}
@@ -1886,7 +1886,7 @@ try{(()=>{
   return res}
  window.__OFF104={get runs(){return OF.runs},get err(){return OF.err}};/* ไม่เปิดฟังก์ชันคิดของบน window กันเรียกจากคอนโซล */
  setTimeout(()=>{try{const o=norm(),now=Date.now(),last=o.t;o.t=now;if(!last||now-last<300000)return;const ms=Math.min(MAXMS,now-last),r=catchUp(ms);OF.last={ms,r};OF.runs++;
-   if(r&&r.length){try{save()}catch(e){}say('ระหว่างที่เจ้าไม่อยู่ '+Math.round(ms/60000)+' นาที (คิดสูงสุด 12 ชั่วโมง) '+r.join(' / '))}}catch(e){err('เริ่ม',e)}},9000);
+   if(r&&r.length){try{save()}catch(e){}say('ระหว่างที่เจ้าไม่อยู่ '+Math.round(ms/60000)+' นาที '+r.join(' / '))}}catch(e){err('เริ่ม',e)}},9000);
  setInterval(()=>{try{norm().t=Date.now()}catch(e){}},60000);
  CHK.push(()=>{const o=[];try{const v=S.fo100;if(v&&!(Number.isFinite(v.t)&&v.t>=0&&v.t<=Date.now()+60000))o.push('ผู้ติดตามล่าตอนออฟไลน์: เวลาในเซฟผิด');if(!Number.isFinite(S.exp))o.push('ผู้ติดตามล่าตอนออฟไลน์: แต้มฝึกฝนเสีย');
    const NL=window.__NL77,FC=window.__FOCMD;if(NL&&FC&&Array.isArray(NL.act))FC.FO().forEach(f=>{if(f&&f.cmd&&f.cmd.m==='hunt'&&NL.PM&&NL.PM[f.z]&&!NL.PM[f.z].city&&!NL.act.includes(f.z)&&NL.act.length<4)o.push('ผู้ติดตามล่าอสูร: '+f.fn+' อยู่ที่ที่อสูรไม่เกิด')})}catch(e){o.push('ผู้ติดตามล่าตอนออฟไลน์: ตรวจไม่สำเร็จ')}return o});
@@ -2173,7 +2173,7 @@ try{(()=>{
    const it=L.map(e=>({t:line(e,c,nm),fu:e.u}));
    if(!it.length)it.push({t:'ยังไม่มีสหาย',a:'none'});
    it.push({t:'เพิ่มสหายจากผู้เล่นรอบตัว ในระยะ 39 ก้าว',a:'addN'},{t:'เพิ่มสหายจากรายชื่อผู้เล่นที่ออนไลน์อยู่',a:'addO'},{t:noteTxt(),a:'note'},{t:'วิธีใช้สหายร่วมมรรคา',a:'help'});
-   const ttl=TITLE+' '+L.length+' คน'+(c?' ออนไลน์อยู่ '+L.filter(onF).length+' คน':onl()?' กำลังโหลดว่าใครออนไลน์':' ตอนนี้เจ้าเล่นแบบออฟไลน์ ไม่รู้ว่าใครออนไลน์');
+   const ttl=TITLE+' '+L.length+' คน'+(c?' ออนไลน์ '+L.filter(onF).length+' คน':onl()?' กำลังโหลด':' เล่นออฟไลน์อยู่');
    menu(ttl,it,{ent:x=>{try{
      if(x.fu)return openFriend(x.fu);
      if(x.a==='addN')return openAddN();
@@ -2196,7 +2196,7 @@ try{(()=>{
      if(x.a==='st')return say(x.t,1);
      if(x.a==='pm'){const P=HOOK.pm28;if(!onl()||!P||typeof P.send!=='function')return say('ส่งข้อความส่วนตัวได้เฉพาะตอนออนไลน์',1);
       return ask(onNow(u)?'พิมพ์ข้อความส่วนตัวถึง '+e.n:'พิมพ์ข้อความฝากถึง '+e.n+' ไม่เกิน '+PMAX+' ตัวอักษร',txt=>{mode='play';mn=null;try{const s0=String(txt==null?'':txt).trim();
-        if(s0.length>PMAX&&!onNow(u)){Q.pmLong++;return say('ข้อความฝากถึงคนที่ออฟไลน์ยาวได้ไม่เกิน '+PMAX+' ตัวอักษร ข้อความนี้ยาว '+s0.length+' ตัวอักษร ยังไม่ได้ส่ง ย่อให้สั้นลงแล้วส่งใหม่',1)}
+        if(s0.length>PMAX&&!onNow(u)){Q.pmLong++;return say('ฝากข้อความได้ไม่เกิน '+PMAX+' ตัวอักษร ข้อความนี้ยาว '+s0.length+' ยังไม่ได้ส่ง',1)}
         P.send({id:e.u,n:e.n},s0)}catch(e2){er('ส่งข้อความหาสหาย',e2);say('ส่งข้อความไม่สำเร็จ ลองใหม่',1)}})}
      if(x.a==='card'){const T=HOOK.tg9;if(!onl()||!T||typeof T.info!=='function')return say('ดูข้อมูลผู้ฝึกตนได้เฉพาะตอนออนไลน์',1);mode='play';mn=null;const q=nearMap()[u];return T.info(Object.assign({id:e.u,n:e.n},q?{x:+q.x,y:+q.y,lv:q.lv}:{np:1}))}
      if(x.a==='where')return where(u);
@@ -2211,17 +2211,17 @@ try{(()=>{
     let L=null;try{const P=HOOK.pm28;L=P&&typeof P.fetch==='function'?await Promise.race([P.fetch(10000),new Promise(r=>setTimeout(()=>r(null),6000))]):null}catch(x){L=null}
     const v=Array.isArray(L)?L.find(q=>q&&q.id===u):null;
     if(v&&!v.np&&Number.isFinite(+v.x)&&Number.isFinite(+v.y)&&typeof HOOK.whereOf==='function'){const w=HOOK.whereOf(v,L);return say(e.n+' ออนไลน์อยู่ที่ '+(w&&w.t?w.t:'ที่อื่น'),1)}
-    return say(e.n+' ออนไลน์อยู่ แต่ยังไม่ทราบตำแหน่ง อาจอยู่ในที่ส่วนตัว เช่น สำนักส่วนตัว บ้าน หรือเรือเหาะ ลองถามด้วยข้อความส่วนตัว',1)}
+    return say(e.n+' ออนไลน์อยู่ แต่อยู่ในที่ส่วนตัว ไม่ทราบตำแหน่ง',1)}
    say('กำลังดูว่า '+e.n+' ออนไลน์ล่าสุดเมื่อไร',1);
    const t=await cardT(u),f=find(u);if(f&&t>f.s)f.s=t;
    const s=Math.max(t,f?f.s:0);
-   say(e.n+' ออฟไลน์อยู่'+(s>0?' ออนไลน์ล่าสุด'+agoAt(s):' ยังไม่มีข้อมูลว่าออนไลน์ล่าสุดเมื่อไร')+' ฝากข้อความส่วนตัวไว้ได้ เขาจะได้อ่านตอนเข้าเกม',1)
+   say(e.n+' ออฟไลน์อยู่'+(s>0?' ออนไลน์ล่าสุด'+agoAt(s):''),1)
   }catch(x){er('ฟังที่อยู่สหาย',x);say('ดูที่อยู่สหายไม่สำเร็จ ลองใหม่',1)}};
  const addMenu=(ttl,it)=>{it.push({t:'กลับไปรายชื่อสหาย',a:'back'});
   menu(ttl,it,{back,ent:x=>{try{if(x.a==='back')return openMain();const r=addFr(x.v.u,x.v.n);if(r.ok&&!/ เป็นสหายแล้ว$/.test(x.t))x.t+=' เป็นสหายแล้ว';say(r.t,1)}catch(e){er('เพิ่มสหาย',e);say('เพิ่มสหายไม่สำเร็จ ลองใหม่',1)}}})};
  const openAddN=()=>{try{if(!onl())return say('เพิ่มสหายได้เฉพาะตอนออนไลน์',1);const T=HOOK.tg9;const L=T&&typeof T.list==='function'?(T.list('ply')||[]):[];
    const it=L.filter(v=>v&&typeof v.id==='string'&&UIDRE.test(v.id)&&v.id!==myU()).slice(0,30).map(v=>{const n=clean(v.n,20)||'ผู้ฝึกตน',lv=lvT(v.lv);return{t:n+' '+(lv||'ไม่ทราบขั้นพลัง')+' '+dirT(v)+(isFr(v.id)?' เป็นสหายแล้ว':''),v:{u:v.id,n}}});
-   if(!it.length)return say('ไม่มีผู้เล่นคนอื่นในระยะ 39 ก้าว ลองเพิ่มจากรายชื่อผู้เล่นที่ออนไลน์อยู่',1);
+   if(!it.length)return say('ไม่มีผู้เล่นคนอื่นในระยะ 39 ก้าว',1);
    addMenu(TITLE+': เพิ่มจากผู้เล่นรอบตัว '+it.length+' คน กด Enter ที่ชื่อเพื่อเพิ่ม',it)}catch(e){er('เพิ่มสหายรอบตัว',e);say('เปิดรายชื่อผู้เล่นรอบตัวไม่สำเร็จ',1)}};
  const openAddO=()=>{try{if(!onl())return say('เพิ่มสหายได้เฉพาะตอนออนไลน์',1);const c=ONLc();if(!c)return say('ยังโหลดรายชื่อผู้เล่นที่ออนไลน์ไม่เสร็จ รอสักครู่แล้วลองใหม่',1);
    const m0=myU(),L=Object.keys(c).filter(u=>u!==m0&&UIDRE.test(u)&&!banned(u)&&c[u]&&typeof c[u].n==='string').map(u=>({u,n:clean(c[u].n,20)||'ผู้ฝึกตน',lv:c[u].lv})).sort((a,b)=>a.n.localeCompare(b.n,'th')).slice(0,150);
