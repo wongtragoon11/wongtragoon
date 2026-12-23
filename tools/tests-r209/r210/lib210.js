@@ -7,6 +7,8 @@ const base = require('../r201/lib');
 const { sleep } = base;
 const J = JSON.stringify;
 const DAY = 86400000, HR = 3600000, MIN = 60000, TZ = 25200000, LIM = 23.5 * HR;
+/* B267-18: ชุดทดสอบรันกับเซิร์ฟเวอร์ไทยและกฎฐานข้อมูลจริงเมื่อ IPO_TH เป็น 1 หรือ 2 (r267/thmode.js) ขอบช่วงเวลาที่กฎรับ เผื่อไว้ 1 นาที */
+const TH_ON = !!process.env.IPO_TH && process.env.IPO_TH !== '0', TH_FWD = HR - MIN, TH_BACK = -(48 * HR - MIN);
 const BAD = /undefined|NaN|Infinity|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
 const badSpeech = list => (list || []).filter(t => typeof t !== 'string' || !t.trim() || BAD.test(t));
 
@@ -34,6 +36,8 @@ const holdBody = A => ev(A, `(()=>{const C=${CK};return ${HB}})()`, 'ประ�
 async function clockOffSet(A, off, o) {
   o = o || {}; off = Math.round(+off);
   if (!Number.isFinite(off)) throw new Error('ค่าเลื่อนเวลาไม่ใช่ตัวเลข');
+  /* B267-18: กับเซิร์ฟเวอร์ไทยของชุดทดสอบ (กฎฐานข้อมูลจริง) ช่องเวลา t ของตำแหน่งและรายชื่อออนไลน์ต้องล้ำหน้าเวลาจริงไม่ถึง 1 ชั่วโมง และช้ากว่าไม่เกิน 48 ชั่วโมง เลื่อนเกินนั้นเกมจะส่งตำแหน่งไม่ได้ทั้งชุด แจ้งทันทีตรงที่เลื่อน ไม่ปล่อยให้ไปตกทีหลังแบบหาเหตุยาก */
+  if (TH_ON && (off > TH_FWD || off < TH_BACK)) throw new Error('เลื่อนเวลาเซิร์ฟเวอร์ ' + (off / MIN).toFixed(1) + ' นาที เกินช่วงที่กฎฐานข้อมูลจริงรับ (ล้ำหน้าไม่ถึง 1 ชั่วโมง ช้ากว่าไม่เกิน 48 ชั่วโมง) ค่าเลื่อนสะสมทุกครั้งที่เลื่อน ชุดที่เลื่อนนาฬิกาให้รันโหมดเดิม ไม่ตั้ง IPO_TH (B267-18)');
   if (!o.force && Math.abs(off) > LIM) throw new Error('เลื่อนเวลาเซิร์ฟเวอร์เกินบวกลบ 23.5 ชั่วโมงจากเวลาเครื่องไม่ได้ (ขอ ' + (off / HR).toFixed(2) + ' ชั่วโมง) เกิน 1 วันตัวตรวจ ออนไลน์: นาฬิกาเครื่องต่างจากเซิร์ฟเวอร์ จะฟ้อง และช่องเวลาในเซฟจะเสีย');
   return ev(A, `(()=>{const C=${CK};C.base=${off};C.t0=Date.now();const body=${o.body === false ? '0' : HB};return {off:+C.MP.off,srv:+C.srvNow(),rate:C.rate,body}})()`, 'ตั้งเวลาเซิร์ฟเวอร์');
 }
