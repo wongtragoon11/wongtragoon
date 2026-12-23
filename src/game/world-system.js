@@ -1950,13 +1950,12 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    const g=gGive([['cx2a',1],['cfg15',1],['cpot',2],['crev',Math.random()<.25?1:0],['cfgsure',Math.random()<.1?1:0]],'boss');fx54('pwboss');try{save()}catch(e){}
    say('ปราบราชันอสูรแห่งโลกใบเล็กสำเร็จ ได้แต้มฝึกฝน '+F(xe)+' หินวิญญาณ '+priceTxt(v)+(g.length?' และ '+g.join(' '):'')+' ตัวใหม่มาพรุ่งนี้')}catch(e){PB.err++}});
  /* รอบ 147 (ผู้บงการสั่ง): ปราบราชันได้ ประกาศทั่วโลก และผู้ร่วมปราบทุกคนประกาศของที่ตัวเองได้ (ทุกเครื่องที่ตีได้รางวัลเต็มจึงประกาศของตัวเอง)
-    ข้อความแรกบอกว่าใครร่วมปราบราชันตัวไหนในโลกของใคร ข้อความถัดไปบอกของที่ได้ ไม่เกิน 3 ข้อความต่อคน ห่างกัน 2.1 วินาทีตามตัวจำกัดแชทโลก */
+    รอบ 271 (B271-02 ผู้บงการแจ้ง 24 ธ.ค. 2569 02:15 ว่าดัง 3 ครั้ง): เดิมส่งได้ถึง 3 ข้อความต่อคนห่างกัน 2.1 วินาที ตอนนี้ข้อความเดียวต่อคน บอกใครปราบตัวไหนในโลกของใคร แล้วต่อด้วยของที่ได้เท่าที่พอในเพดานเดียว (หยก ของ หินวิญญาณ แต้ม ตามลำดับ) */
  const annKill=(m,xe,v,g,j)=>{try{if(typeof HOOK.wAnn!=='function')return;const me=String(S.pname||'ผู้ฝึกตน').slice(0,20),ow=S.pwg?String(S.pwg.n||'ผู้ฝึกตน').slice(0,24):me,
     bn=String((m&&MD[m.k]&&MD[m.k].n)||'').replace(/^[^(]*\(/,'').replace(/\)\s*$/,'').slice(0,30);
-   const head=me+' ร่วมปราบราชันอสูรแห่งโลกใบเล็ก'+(bn?' '+bn:'')+' ในโลกของ '+ow+' สำเร็จ';
-   const P=[(Number.isFinite(xe)&&xe>0?'แต้มฝึกฝน '+F(xe):''),(Number.isFinite(v)&&v>0?'หินวิญญาณ '+priceTxt(v):''),(j>0?'หยกเซียน '+j:'')].concat(Array.isArray(g)?g:[]).concat(['ของตกห้าเท่าและเหรียญสิบเท่าของบอสโลก']).filter(x=>x);
-   const max=130-String(HOOK.ANNP||'').length,L=[];let cur=me+' ได้';P.forEach(p=>{p=String(p).slice(0,60);if((cur+' '+p).length>max){L.push(cur);cur=me+' ได้อีก '+p}else cur+=' '+p});L.push(cur);
-   const all=[head].concat(L).slice(0,3);PB.ann=all;all.forEach((t,i)=>setTimeout(()=>{try{HOOK.wAnn(t).then(ok=>{if(!ok)PB.annErr=(PB.annErr|0)+1}).catch(()=>{PB.annErr=(PB.annErr|0)+1})}catch(e){PB.err++}},i*2100))}catch(e){PB.err++}};PB.annKill=annKill;
+   const max=130-String(HOOK.ANNP||'').length;let t=(me+' ปราบราชันอสูร'+(bn?' '+bn:'')+' ในโลกของ '+ow).slice(0,max),first=1;
+   [(j>0?'หยกเซียน '+j:'')].concat(Array.isArray(g)?g:[]).concat([(Number.isFinite(v)&&v>0?'หินวิญญาณ '+priceTxt(v):''),(Number.isFinite(xe)&&xe>0?'แต้มฝึกฝน '+F(xe):'')]).forEach(p=>{p=String(p||'').trim();if(!p)return;const a=(first?' ได้ ':' ')+p;if(t.length+a.length<=max){t+=a;first=0}});
+   PB.ann=[t];HOOK.wAnn(t).then(ok=>{if(!ok)PB.annErr=(PB.annErr|0)+1}).catch(()=>{PB.annErr=(PB.annErr|0)+1})}catch(e){PB.err++}};PB.annKill=annKill;
  const lairTxt=()=>{const m=bossM(),sh=pwShared();if(!sh)return 'ถ้ำราชันอสูร ยังไม่มีข้อมูลเจ้าของโลก ราชันยังไม่ออกมา';if(PB.done&&PB.done===PB.bid){let w='';try{if(PB.doneBid===PB.done&&Number.isFinite(PB.doneT)&&PB.doneT>0)w=' เมื่อเวลา '+new Date(PB.doneT).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' น.';if(PB.doneBid===PB.done&&PB.doneBy)w+=' โดย'+PB.doneBy}catch(e){w=''}return 'ถ้ำราชันอสูร ราชันอสูรวันนี้ถูกปราบแล้ว'+w+' ตัวใหม่ออกมาพรุ่งนี้'}
    if(m&&!m.pwoff&&m.hp>0)return 'ถ้ำราชันอสูร '+MD[m.k].n+' อยู่แถวนี้ เลือด '+Math.round(100*m.hp/MD[m.k].hp)+' เปอร์เซ็นต์ ทุกคนในโลกช่วยกันตีได้ ใครตีได้รางวัลเต็ม';return 'ถ้ำราชันอสูร ราชันกำลังจะออกมา'};PB.lairTxt=lairTxt;
  Object.assign(SND,{pwgift:[['ring',.5,0],['coins',.6,.25],['swell',.45,.55]],pwboss:[['gong',.7,0],['coins',.6,.4],['levelup',.6,.8]]});
