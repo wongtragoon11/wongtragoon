@@ -127,6 +127,12 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
 }
+// รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
+{ const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
+  ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
+  ok('คำตอบของผู้ตรวจระบบขึ้นช่องอ่านด่วนเอง ไม่ผ่านตัวส่งเข้าแชทเดิมที่ไม่อ่านออกเสียง (B272-01)', /__SR\.again\(line\)/.test(IQ) && !/__CHATIN108\s*\(/.test(IQ));
+  ok('ผู้ตรวจระบบไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์และไม่ใช้รูปแบบที่ Safari เก่าอ่านไม่ได้ (B272-02)', !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|__MPX/.test(IQ) && !/\(\?<[=!]/.test(IQ));
+  ok('คลังคำถามจริงของผู้ตรวจระบบไม่ลดลง (ถาม 142 คุยเล่น 96)', Q.ASK.length >= 142 && Q.QUIET.length >= 96); }
 // รอบ 272 กฎเหล็กข้อ 21 ถึง 25: F1 คือเช็คปิงอย่างเดียว คู่มือปุ่มเปิดจากคู่มือ U และ Shift ทับ และกฎชุดเซิร์ฟเวอร์ตัดสินอยู่ครบ (กันแชตอื่นรวมงานแล้วกฎหาย)
 { const UI = rd('src/game/ui-manager.js'), BD = rd('src/modern/systems/bodySystem.js'), TS = rd('src/game/thai-server.js'), CM = rd('CLAUDE.md'), SO = fs.existsSync(path.join(REPO, 'docs/rules/standing-orders-r272.md')) ? rd('docs/rules/standing-orders-r272.md') : '';
   ok('ปุ่ม F1 คือเช็คปิงของเซิร์ฟเวอร์ในทุกที่ (คีย์บอร์ด แผงปุ่มสัมผัส เมนูโทรศัพท์ โลกปัจจุบัน) และคู่มือปุ่มเปิดได้จาก Shift ทับ และคู่มือ U (กฎเหล็กข้อ 24)', /[,{]F1:'ping'/.test(UI) && /'S\+\/':'help'/.test(UI) && /\['F1','F1','เช็คปิง/.test(UI) && /\['เช็คปิงของเซิร์ฟเวอร์ \(F1\)','F1'\]/.test(UI) && /F1:'เช็คปิงของเซิร์ฟเวอร์'/.test(UI) && /\{t:'คู่มือปุ่มทั้งหมด',g:'keys'\}/.test(UI) && /kput\('ok','[^']*\bping\b/.test(BD) && /A\.ping=function/.test(TS) && !/กด F1 (ฟังปุ่ม|เลือก|เปิดคู่มือ)/.test(SRC));
