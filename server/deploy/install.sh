@@ -30,7 +30,7 @@ Wants=network-online.target
 User=ipo
 Group=ipo
 WorkingDirectory=/opt/ipo-thai/repo
-Environment=TH_HOST=127.0.0.1 TH_PORT=8787 TH_DATA_DIR=/var/lib/ipo-thai TH_TRUST_PROXY=1 NODE_ENV=production
+Environment=TH_HOST=127.0.0.1 TH_PORT=8787 TH_DATA_DIR=/var/lib/ipo-thai TH_TRUST_PROXY=1 NODE_ENV=production TH_DEFLATE=1
 ExecStart=/opt/node22/bin/node --no-warnings server/src/server.js
 Restart=always
 RestartSec=2

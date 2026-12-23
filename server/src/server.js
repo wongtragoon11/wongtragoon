@@ -33,13 +33,13 @@ function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
     memTops: DEFAULT_MEM, flushMs: 25, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
-    trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now,
+    trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now, deflate: false,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
   const store = new Store({ file: o.dataFile, memTops: o.memTops });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
-  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false, wIn: 0, wOut: 0 };
 
   // ---------- คิวส่งออกของแต่ละเครื่อง ----------
   // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
@@ -51,7 +51,7 @@ function createServer(opt) {
     if (ba > o.softBuf) { c.out.setSlow(); c.slow = true; S.slowN++; S.dirty.add(c); return; }
     const data = '[' + c.out.take().join(',') + ']'; c.slow = false;
     S.bytesOut += data.length;
-    try { c.ws.send(data); } catch (e) { }
+    try { if (c.plain) c.ws.send(data, { compress: false }); else c.ws.send(data); } catch (e) { }
   }
   function mkConn(ws, ip) {
     const c = {
@@ -171,8 +171,8 @@ function createServer(opt) {
     }
   }
   function status() {
-    const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile };
+    const mu = process.memoryUsage(); let authed = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; }
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -184,20 +184,27 @@ function createServer(opt) {
   };
   const server = (o.tlsCert && o.tlsKey) ? https.createServer({ cert: fs.readFileSync(o.tlsCert), key: fs.readFileSync(o.tlsKey) }, onReq) : http.createServer(onReq);
   server.requestTimeout = 30000; server.headersTimeout = 15000;
-  const wss = new WebSocketServer({ noServer: true, maxPayload: o.maxPayload, perMessageDeflate: false });
+  // รอบ 274: บีบอัดช่องสด (TH_DEFLATE=1) เบราว์เซอร์ทุกตัวรองรับเองโดยไม่ต้องแก้เกม เครื่องผู้เล่นส่งเซฟทั้งก้อนทุก 4 วินาทีทั้งที่เปลี่ยนจริงไม่ถึงหนึ่งในร้อย การบีบอัดแบบจำของก่อนหน้าจึงเหลือเฉพาะส่วนที่เปลี่ยน
+  // ฝั่งเซิร์ฟเวอร์บีบเฉพาะข้อความยาวเกิน 1 กิโลไบต์และไม่จำของก่อนหน้า (ประหยัดหน่วยความจำต่อคน) เพดานขนาดข้อความคิดหลังคลายแล้วเสมอ
+  const wss = new WebSocketServer({ noServer: true, maxPayload: o.maxPayload, perMessageDeflate: o.deflate ? { threshold: 1024, concurrencyLimit: 4, serverNoContextTakeover: true, zlibDeflateOptions: { level: 3, memLevel: 7 } } : false });
+  // เบราว์เซอร์ตระกูล Safari (รวมทุกเบราว์เซอร์บน iPhone และ iPad) มีบั๊กหลายตัวกับข้อความที่เซิร์ฟเวอร์บีบส่งไป (WebKit 228296 และ 326651) จึงไม่บีบขาลงให้กลุ่มนี้ทุกรุ่น ยังประหยัดขาขึ้นซึ่งเป็นส่วนใหญ่ได้
+  // รุ่น 15 ลงไปหลุดตั้งแต่ตกลงใช้การบีบอัด จึงไม่ตกลงใช้เลย ทำงานแบบเดิมทุกอย่าง
+  const webkit = ua => { ua = String(ua || ''); return /iPhone|iPad|iPod|CriOS|FxiOS/.test(ua) || (/AppleWebKit/.test(ua) && !/Chrome\/|Chromium\//.test(ua)); };
+  const noZ = ua => { ua = String(ua || ''); const m = /(?:iPhone OS|CPU OS) (\d+)_/.exec(ua) || (/Macintosh/.test(ua) && webkit(ua) ? /Version\/(\d+)\./.exec(ua) : null); return !!m && +m[1] < 16; };
   const ipOf = req => { if (o.trustProxy) { const f = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(); if (f) return f; } return (req.socket && req.socket.remoteAddress) || '?'; };
   server.on('upgrade', (req, socket, head) => {
     let pn = ''; try { pn = new URL(req.url, 'http://x').pathname; } catch (e) { }
     const ip = ipOf(req), n = S.perIp.get(ip) || 0;
     if (pn !== '/ws' || S.closed) { socket.destroy(); return; }
     if (S.conns.size >= o.maxConns || n >= o.maxPerIp) { socket.write('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n'); socket.destroy(); return; }
+    if (o.deflate && noZ(req.headers['user-agent'])) delete req.headers['sec-websocket-extensions'];
     wss.handleUpgrade(req, socket, head, ws => {
-      const c = mkConn(ws, ip); S.conns.add(c); S.perIp.set(ip, (S.perIp.get(ip) || 0) + 1);
+      const c = mkConn(ws, ip); c.sock = socket; c.plain = webkit(req.headers['user-agent']); S.conns.add(c); S.perIp.set(ip, (S.perIp.get(ip) || 0) + 1);
       ws.on('message', (d, bin) => onMsg(c, d, bin));
       ws.on('pong', () => { c.pong = Date.now(); });
       ws.on('error', () => { });
       ws.on('close', () => {
-        if (!S.conns.delete(c)) return;
+        if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0;
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); c.out.clear();
         try { engine.drop(c); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
@@ -229,7 +236,7 @@ if (require.main === module) {
     rulesFile: E.TH_RULES || path.join(__dirname, '..', '..', 'firebase.rules'), projectId: E.TH_PROJECT_ID || 'wongtragoon-6123',
     memTops: E.TH_MEM_TOPS ? E.TH_MEM_TOPS.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_MEM,
     maxConns: num('TH_MAX_CONNS', 1500), maxPerIp: num('TH_MAX_PER_IP', 80), rate: num('TH_RATE', 200), burst: num('TH_BURST', 1500), flushMs: num('TH_FLUSH_MS', 25),
-    trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log,
+    trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log, deflate: E.TH_DEFLATE === '1',
   });
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
