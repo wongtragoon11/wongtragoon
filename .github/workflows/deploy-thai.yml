@@ -5,10 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ติดตั้งหรืออัปเดต แล้วประกาศถ้ามีข้อความ   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่'
+        description: 'install = ติดตั้งหรืออัปเดต แล้วประกาศถ้ามีข้อความ   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)'
         default: install
       text:
         description: 'ข้อความประกาศถึงผู้เล่น ไม่เกิน 300 ตัวอักษร ว่างไว้ = ไม่ประกาศ'
+        default: ''
+      pub:
+        description: 'ใช้กับ report เท่านั้น: กุญแจสาธารณะ RSA (PEM เข้ารหัสฐาน64) ของคนที่จะเปิดอ่าน'
         default: ''
   push:
     branches: [main, round267]
@@ -29,7 +32,7 @@ jobs:
         with:
           sparse-checkout: server/deploy
       - name: ติดตั้ง
-        if: ${{ inputs.mode != 'announce' }}
+        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
@@ -37,7 +40,7 @@ jobs:
           sudo apt-get install -y -qq sshpass >/dev/null
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
       - name: ประกาศถึงผู้เล่น
-        if: ${{ inputs.text != '' }}
+        if: ${{ inputs.text != '' && inputs.mode != 'report' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           TEXT: ${{ inputs.text }}
@@ -47,3 +50,26 @@ jobs:
           command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           B="$(printf %s "$TEXT" | base64 -w0)"
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh
+      # คลังเป็นสาธารณะ บันทึกงานและไฟล์แนบใครก็เปิดได้ รายงานฉบับเต็มจึงถูกเข้ารหัสด้วยกุญแจของคนที่สั่งก่อนออกจากเครื่องของ GitHub เสมอ (รอบ 271)
+      - name: อ่านรายงานตัวตรวจ (เข้ารหัส)
+        if: ${{ inputs.mode == 'report' }}
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+          PUB: ${{ inputs.pub }}
+        run: |
+          set -euo pipefail
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          printf %s "$PUB" | base64 -d > /tmp/pub.pem; openssl pkey -pubin -in /tmp/pub.pem -noout || { echo "กุญแจสาธารณะใช้ไม่ได้"; exit 1; }
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          K="$(openssl rand -hex 32)"; echo "::add-mask::$K"; export K; mkdir -p out
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "bash -s" < server/deploy/report-live.sh | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
+          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out out/key.enc
+          echo "ขนาดรายงานที่เข้ารหัสแล้ว $(stat -c %s out/report.enc) ไบต์"
+      - name: เก็บรายงานที่เข้ารหัสแล้ว 1 วัน
+        if: ${{ inputs.mode == 'report' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-report
+          path: out/*.enc
+          retention-days: 1
+          if-no-files-found: error

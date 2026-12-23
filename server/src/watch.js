@@ -21,13 +21,16 @@ function label(m, users) { for (const r of JSERR) { const a = r.exec(m); if (a) 
 // เซฟค้าง: เกณฑ์เดียวกับตัวแจ้งเตือนผู้พัฒนาในเกม (gmaBad รอบ 177 และ 178)
 const stuck = s => !!(s && typeof s === 'object' && (s.lock || s.hl === 'stuck' || (typeof s.bh === 'number' && (s.bh > 600 || s.bh < 0))));
 const str = v => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''); // รายงานรูปผิดต้องไม่ทำให้พัง
+const NET = /fetch|network|offline|timeout|unavailable|disconnected|Load failed|หมดเวลา|ไม่ตอบ|เชื่อมต่อ|อินเทอร์เน็ต/i; // เน็ตของเครื่องนั้นเอง ไม่ใช่บั๊ก
+// เตือนเมื่อ: ข้อผิดพลาดของโปรแกรมตั้งแต่คนแรก ตัวตรวจในเกมตั้งแต่ 2 คน บันทึกบั๊ก (ส่วนใหญ่คือการซ่อมที่สำเร็จแล้ว) ตั้งแต่ 3 คน เรื่องเน็ตตั้งแต่ 4 คน
+const need = (k, m) => (NET.test(m) ? 4 : k === 'x' ? 1 : k === 'p' ? 2 : 3);
 const list = v => (Array.isArray(v) ? v : v !== null && typeof v === 'object' ? Object.values(v) : []);
 
 class Watch {
   constructor(srv, o) {
     this.srv = srv; this.o = Object.assign({ every: 5000, file: null, owner: '', tops: [], backupDir: '', diskDir: '', log: () => { }, now: Date.now }, o || {});
     this.P = new Map(); this.D = new Map(); this.den = new Map(); this.Q = []; this.errs = []; this.peak = []; this.lag = []; this.sv = new Map(); this.back = []; this.tops = new Set(this.o.tops);
-    this.st = { n: 0, bad: 0, last: 0, full: 0 }; this.out = null; this.bkT = 0; this.bkV = -1; this.base = 0; this.dirty = false; this.savedAt = 0; this.rowAt = 0; this.rowSig = ''; this.h = null;
+    this.st = { n: 0, bad: 0, last: 0, full: 0 }; this.out = null; this.t0 = this.o.now(); this.boot = 0; this.bkT = 0; this.bkV = -1; this.base = 0; this.dirty = false; this.savedAt = 0; this.rowAt = 0; this.rowSig = ''; this.h = null;
   }
   // ---------- ตัวจด (อยู่ในทางเดินของเกม ต้องเบาที่สุด) ----------
   onWrite(ops) {
@@ -56,14 +59,14 @@ class Watch {
     const b = str(R.e && R.e.b).replace(/\D/g, '').slice(0, 13), seen = new Set(), sg = new Set();
     const put = (k, m, old) => {
       m = norm(m); if (!m) return; const key = k + '|' + m; if (seen.has(key)) return; seen.add(key);
-      let e = this.P.get(key); if (!e) { if (this.P.size >= PMAX) this.prune(true); this.P.set(key, e = { k, m, a: t, z: t, d: new Map(), old: old ? 1 : 0 }); }
-      if (old && !quiet) return; if (t > e.z) e.z = t; e.d.delete(id); e.d.set(id, t); if (e.d.size > 300) e.d.delete(e.d.keys().next().value);
+      let e = this.P.get(key); if (!e) { if (this.P.size >= PMAX) this.prune(true); this.P.set(key, e = { k, m, a: t, z: t, d: new Map(), old: old ? 1 : 0, b }); }
+      if (b && (!e.b || b < e.b)) e.b = b; if (old && !quiet) return; if (t > e.z) e.z = t; e.d.delete(id); e.d.set(id, t); if (e.d.size > 300) e.d.delete(e.d.keys().next().value);
     };
     for (const m of list(R.p)) if (typeof m === 'string') put('p', m, quiet);
     const ev = (k, a, m) => { const s = code(k + str(a.t) + '|' + str(a.n) + '|' + m); sg.add(s); if (last && last.sg.has(s)) return; put(k, m, quiet || (k === 'g' && !last && !(Math.abs(a.t - R.t) < 10 * MIN))); }; // บันทึกบั๊กของเครื่องเก็บข้ามวัน ครั้งแรกที่เห็นเครื่องนี้ เรื่องเก่ากว่า 10 นาทีถือเป็นของเดิม
     for (const a of list(R.x)) if (a && typeof a === 'object' && typeof a.m === 'string') ev('x', a, a.m);
     for (const a of list(R.g)) if (a && typeof a === 'object') ev('g', a, str(a.s) + ' ' + str(a.m));
-    this.D.delete(id); this.D.set(id, { t, b, s: stuck(R.s) ? 1 : 0, p: seen.size, sg }); if (this.D.size > 3000) this.D.delete(this.D.keys().next().value); this.st.n++; if (!quiet) this.dirty = true;
+    this.D.delete(id); this.D.set(id, { t, b, s: stuck(R.s) ? 1 : 0, p: [...seen].some(k => k[0] !== 'g') ? 1 : 0, sg }); if (this.D.size > 3000) this.D.delete(this.D.keys().next().value); this.st.n++; if (!quiet) this.dirty = true;
   }
   prune(hard) {
     const now = this.o.now(), keep = hard ? 2 * 1440 * MIN : 14 * 1440 * MIN;
@@ -77,34 +80,35 @@ class Watch {
   tick() {
     const now = this.o.now(); if (this.base) for (const [u, d, R] of this.Q.splice(0, 200)) { try { this.take(u, d, R); } catch (e) { this.st.bad++; } }
     this.prune(false); this.peak.push({ t: now, n: this.srv.S.conns.size, k: this.srv.S.kicked });
-    if (this.h && (!this.lag.length || now - this.lag[this.lag.length - 1].t >= 5 * MIN)) { this.lag.push({ t: now, m: Math.max(0, Math.round(this.h.max / 1e6) - 20), p: Math.max(0, Math.round(this.h.percentile(99) / 1e6) - 20) }); this.h.reset(); }
+    if (this.h && !this.boot && now - this.t0 >= MIN) { this.boot = Math.max(1, Math.round(this.h.max / 1e6) - 20); this.h.reset(); this.lag.push({ t: now, m: 0, p: 0 }); }
+    if (this.h && this.boot && (!this.lag.length || now - this.lag[this.lag.length - 1].t >= 5 * MIN)) { this.lag.push({ t: now, m: Math.max(0, Math.round(this.h.max / 1e6) - 20), p: Math.max(0, Math.round(this.h.percentile(99) / 1e6) - 20) }); this.h.reset(); }
     this.st.last = now; if (this.base && this.dirty && now - this.savedAt > MIN) this.save(); this.out = this.sum(); this.row();
   }
   // จำข้ามการเริ่มบริการใหม่ ไม่อย่างนั้นปัญหาเดิมทุกเรื่องกลายเป็นเรื่องใหม่ทุกครั้งที่อัปเดต
-  save() { this.savedAt = this.o.now(); this.dirty = false; if (!this.o.file) return; const L = [...this.P.values()].map(e => [e.k, e.m, e.a, e.z, e.old]); fs.promises.writeFile(this.o.file + '.tmp', JSON.stringify({ v: 1, at: this.savedAt, L }), { mode: 0o600 }).then(() => fs.promises.rename(this.o.file + '.tmp', this.o.file)).catch(() => { this.st.bad++; }); }
-  load() { let j = null; try { j = JSON.parse(fs.readFileSync(this.o.file, 'utf8')); } catch (e) { return false; } if (!j || j.v !== 1 || !Array.isArray(j.L)) return false; for (const a of j.L) if (Array.isArray(a) && KIND[a[0]] && typeof a[1] === 'string') this.P.set(a[0] + '|' + a[1], { k: a[0], m: a[1], a: +a[2] || 0, z: +a[3] || 0, old: a[4] ? 1 : 0, d: new Map() }); return true; }
+  save() { this.savedAt = this.o.now(); this.dirty = false; if (!this.o.file) return; const L = [...this.P.values()].map(e => [e.k, e.m, e.a, e.z, e.old, e.b, e.d.size]); fs.promises.writeFile(this.o.file + '.tmp', JSON.stringify({ v: 2, at: this.savedAt, L, errs: this.errs.slice(-20) }), { mode: 0o600 }).then(() => fs.promises.rename(this.o.file + '.tmp', this.o.file)).catch(() => { this.st.bad++; }); }
+  load() { let j = null; try { j = JSON.parse(fs.readFileSync(this.o.file, 'utf8')); } catch (e) { return false; } if (!j || j.v !== 2 || !Array.isArray(j.L)) return false; for (const a of j.L) if (Array.isArray(a) && KIND[a[0]] && typeof a[1] === 'string') this.P.set(a[0] + '|' + a[1], { k: a[0], m: a[1], a: +a[2] || 0, z: +a[3] || 0, old: a[4] ? 1 : 0, b: String(a[5] || ''), d: new Map() }); return true; }
   // ครั้งแรกสุด: อ่านรายงานที่มีอยู่แล้วเป็นของเดิม ทีละคน ไม่บังทางของเกม
   async baseline() {
     if (!this.load()) { const store = this.srv.store; for (const u of store.keys(['devdiag'])) { const v = store.get(['devdiag', u]); if (v !== null && typeof v === 'object') for (const d of Object.keys(v)) { const R = v[d]; if (R !== null && typeof R === 'object') try { this.take(u, d, R, true); } catch (e) { this.st.bad++; } } await new Promise(r => setImmediate(r)); } this.st.n = 0; }
     this.base = this.o.now(); this.save();
   }
   // ---------- สรุป ----------
-  hot() { const now = this.o.now(), O = []; for (const e of this.P.values()) { if (now - e.z > WIN) continue; const D = [...e.d].filter(x => now - x[1] <= WIN); if (!D.length) continue; const U = new Set(D.map(x => x[0].split('/')[0])); O.push({ c: code(e.k + '|' + e.m), k: e.k, e, d: D.length, u: U.size, neu: !e.old && now - e.a <= WIN ? 1 : 0 }); } return O.sort((a, b) => b.neu - a.neu || b.d - a.d || b.e.z - a.e.z); }
+  hot() { const now = this.o.now(), O = []; for (const e of this.P.values()) { if (now - e.z > WIN) continue; const D = [...e.d].filter(x => now - x[1] <= WIN); if (!D.length) continue; const U = new Set(D.map(x => x[0].split('/')[0])); O.push({ c: code(e.k + '|' + e.m), k: e.k, e, d: D.length, u: U.size, neu: !e.old && now - e.a <= WIN ? 1 : 0, al: !e.old && now - e.a <= WIN && U.size >= need(e.k, e.m) ? 1 : 0 }); } const x = e => (e.k === 'g' ? 1 : 0); return O.sort((a, b) => b.al - a.al || b.neu - a.neu || x(a) - x(b) || b.d - a.d || b.e.z - a.e.z); }
   denied() { const o = {}; for (const m of this.den.values()) for (const [k, e] of m) { const a = o[k] || (o[k] = { n: 0, u: new Set() }); a.n += e.n; e.u.forEach(u => a.u.add(u)); } const r = {}; for (const k of Object.keys(o)) r[k] = [o[k].n, o[k].u.size]; return r; }
   bkAge() { if (!this.o.backupDir) return -1; const now = Date.now(); if (this.bkT && now - this.bkT < 5 * MIN) return this.bkV; this.bkT = now; return this.bkV = this.bkRead(); }
   bkRead() { try { let m = 0; for (const f of fs.readdirSync(this.o.backupDir)) if (/^game-.*\.gz$/.test(f)) m = Math.max(m, fs.statSync(path.join(this.o.backupDir, f)).mtimeMs); return m ? +((Date.now() - m) / 3600000).toFixed(1) : 9999; } catch (e) { return -1; } }
   free() { if (!this.o.diskDir) return -1; try { const s = fs.statfsSync(this.o.diskDir); return Math.round(s.bavail / s.blocks * 100); } catch (e) { return -1; } }
   sum() {
     const now = this.o.now(), H = this.hot(), den = this.denied(), W = [], live = [...this.D.values()].filter(d => now - d.t <= WIN), nb = live.reduce((a, d) => d.b > a ? d.b : a, '');
-    const sk = live.filter(d => d.s && now - d.t <= 15 * MIN).length, neu = H.filter(h => h.neu), bk = this.bkAge(), free = this.free(), conns = this.srv.S.conns.size, pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
-    for (const h of neu.slice(0, 3)) { const m = label(h.e.m, h.u); W.push('ปัญหาใหม่ ' + KIND[h.k] + ' ' + h.d + ' เครื่อง' + (m ? ' ' + m : '') + ' รหัส ' + h.c); } if (neu.length > 3) W.push('และปัญหาใหม่อีก ' + (neu.length - 3) + ' เรื่อง');
+    const sk = live.filter(d => d.s && now - d.t <= 15 * MIN).length, neu = H.filter(h => h.neu), al = H.filter(h => h.al), bk = this.bkAge(), free = this.free(), conns = this.srv.S.conns.size, pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
+    for (const h of al.slice(0, 3)) { const m = label(h.e.m, h.u); W.push('ปัญหาใหม่ ' + KIND[h.k] + ' ' + h.d + ' เครื่อง' + (m ? ' ' + m : '') + ' รหัส ' + h.c); } if (al.length > 3) W.push('และปัญหาใหม่อีก ' + (al.length - 3) + ' เรื่อง');
     if (sk) W.push('เซฟค้าง ' + sk + ' เครื่อง'); if (bu >= 2) W.push('เซฟถอยหลัง ' + bu + ' คน');
     for (const k of Object.keys(den)) { const [n, u] = den[k]; if (CRIT.has(k) ? (u >= 3 || n >= 30) : (u >= 5 || n >= 60)) W.push('คำขอ ' + k + ' ถูกปฏิเสธ ' + n + ' ครั้ง จาก ' + u + ' คน'); }
     if (kick >= 3) W.push('เซิร์ฟเวอร์ตัดการเชื่อมต่อ ' + kick + ' ครั้งใน 40 นาที'); if (re) W.push('กฎฐานข้อมูลผิดพลาด ' + re + ' ครั้ง');
     if (pk >= 8 && conns <= pk / 4) W.push('ผู้เล่นหายไปพร้อมกัน จาก ' + pk + ' เหลือ ' + conns + ' เครื่อง');
     if (this.errs.length) W.push('โปรแกรมเซิร์ฟเวอร์ผิดพลาด ' + this.errs.length + ' ครั้ง'); if (lp >= 200) W.push('เซิร์ฟเวอร์หน่วง ' + lp + ' มิลลิวินาที');
     if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง');
-    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, now: H.length, neu: neu.length, den, lag: [lp, lm], err: this.errs.length, bk, free, full: this.st.full, warn: W, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, m: label(h.e.m, h.u) })) } };
+    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
   }
   // หน้าสถานะเปิดได้ทุกคน จึงส่งผลที่คิดไว้แล้วจากรอบล่าสุด ไม่คิดใหม่ทุกครั้งที่มีคนเปิด at คือเวลาที่คิด ถ้าเก่าเกิน 1 นาทีแปลว่าตัวตรวจหยุด
   status() { return this.out ? this.out.o : { ok: 0, at: 0 }; }
