@@ -186,6 +186,32 @@ async function client(port, uid) {
     }
   });
 
+  console.log('ฎ: ตัวตรวจไฟล์ในโฟลเดอร์พักบนเครื่องปลายทาง (server/deploy/stage-check.sh)');
+  await sec('ฎ', async () => {
+    const SC = path.join(ROOT, 'server', 'deploy', 'stage-check.sh'), crypto = require('crypto'), net = require('net'), http = require('http');
+    const freePort = () => new Promise(r => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
+    const live = path.join(base, 'live'), stage = path.join(base, 'x-stage'); fs.mkdirSync(live); fs.writeFileSync(path.join(live, 'game.db'), 'ของจริงห้ามแตะ');
+    const port = await freePort();
+    const sc = (act, env) => new Promise(r => cp.execFile('bash', [SC], { encoding: 'utf8', timeout: 90000, env: Object.assign({}, process.env, { ACT: act, STAGE_DIR: stage, LIVE_DIR: live, NODE_BIN: process.execPath, REPO_DIR: ROOT, RUN_USER: '', STAGE_PORT: String(port), NEED_MB: '1' }, env || {}) }, (e, so, se) => r({ st: e ? (typeof e.code === 'number' ? e.code : 99) : 0, out: String(so || '') + String(se || '') })));
+    const statusUp = () => new Promise(r => { const q = http.get({ host: '127.0.0.1', port, path: '/status', timeout: 1500 }, s => { s.resume(); r(s.statusCode === 200); }); q.on('error', () => r(false)); q.on('timeout', () => { q.destroy(); r(false); }); });
+    const db = newDb(), R = importDir(mkSrc({ 'saves.json': { UIDSECRET1: { js: 'VALSECRET', st: 5, sv: 1 }, u2: { js: 'x'.repeat(5000), st: 1, sv: 2 } }, 'ban.json': { u9: { by: 'a', t: 1 } } }), db);
+    const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'), put = () => fs.copyFileSync(db, path.join(stage, 'game.db'));
+    const p1 = await sc('pre'); ok(R.ok && p1.st === 0 && /ผ่าน: โฟลเดอร์พักพร้อม/.test(p1.out) && fs.existsSync(stage) && fs.readdirSync(stage).length === 0, 'ฎ1 เตรียมโฟลเดอร์พักได้', p1.out.slice(-200));
+    put(); const c1 = await sc('check', { WANT_SHA: sha(db), WANT_ROWS: String(R.rows) });
+    ok(c1.st === 0 && /ลายนิ้วมือไฟล์ตรงกับต้นทาง/.test(c1.out) && new RegExp('จำนวนแถว ' + R.rows + ' ตรงกับต้นทาง').test(c1.out) && /โปรแกรมเซิร์ฟเวอร์เปิดไฟล์ที่ส่งมาได้/.test(c1.out) && /หยุดเซิร์ฟเวอร์พักแล้ว/.test(c1.out), 'ฎ2 ไฟล์ถูกต้อง ตรวจผ่านครบทุกขั้น', c1.out.slice(-300));
+    ok((await statusUp()) === false && !/SECRET/.test(c1.out + p1.out), 'ฎ3 ตรวจเสร็จไม่เหลือเซิร์ฟเวอร์พัก และผลที่พิมพ์ไม่มีรหัสบัญชีหรือค่า');
+    const c2 = await sc('check', { WANT_SHA: sha(db).replace(/^./, c => c === '0' ? '1' : '0'), WANT_ROWS: String(R.rows) }); ok(c2.st === 1 && /ไม่ผ่าน: ลายนิ้วมือไฟล์ไม่ตรงกับต้นทาง/.test(c2.out), 'ฎ4 ลายนิ้วมือไม่ตรง ไม่ผ่าน', c2.out.slice(-200));
+    const c3 = await sc('check', { WANT_SHA: sha(db), WANT_ROWS: String(R.rows + 1) }); ok(c3.st === 1 && /ไม่ผ่าน: จำนวนแถวไม่ตรงกับต้นทาง/.test(c3.out), 'ฎ5 จำนวนแถวไม่ตรง ไม่ผ่าน', c3.out.slice(-200));
+    const bad = path.join(stage, 'game.db'), buf = fs.readFileSync(db); fs.writeFileSync(bad, buf.subarray(0, Math.floor(buf.length / 2)));
+    const c4 = await sc('check', { WANT_SHA: sha(bad), WANT_ROWS: String(R.rows) }); ok(c4.st === 1 && /ไม่ผ่าน: (Node ของเครื่องนี้เปิดไฟล์ไม่ได้|ไฟล์ฐานข้อมูลไม่สมบูรณ์|จำนวนแถวไม่ตรง)/.test(c4.out) && (await statusUp()) === false, 'ฎ6 ไฟล์ขาดครึ่ง ไม่ผ่าน และไม่เริ่มเซิร์ฟเวอร์พัก', c4.out.slice(-200));
+    put(); const dummy = http.createServer((q, s) => { s.writeHead(200); s.end('{"ok":true,"disk":true}'); }); await new Promise(r => dummy.listen(port, '127.0.0.1', r));
+    const c5 = await sc('check', { WANT_SHA: sha(db), WANT_ROWS: String(R.rows) }); const alive = await statusUp(); await new Promise(r => dummy.close(r));
+    ok(c5.st === 1 && /ไม่ผ่าน: พอร์ตพักถูกใช้อยู่/.test(c5.out) && alive === true, 'ฎ7 พอร์ตพักมีโปรแกรมอื่นใช้อยู่ ไม่ผ่าน และไม่ไปหยุดโปรแกรมนั้น', c5.out.slice(-200));
+    const g1 = await sc('clean', { STAGE_DIR: live }), g2 = await sc('clean', { STAGE_DIR: path.join(base, 'ไม่ลงท้ายถูก') }), g3 = await sc('clean', { STAGE_DIR: path.join(live, 'in-stage') }), g4 = await sc('pre', { STAGE_PORT: '8787' }), g5 = await sc('ลบทุกอย่าง');
+    ok([g1, g2, g3, g4, g5].every(g => g.st === 1 && /ไม่ผ่าน:/.test(g.out)) && fs.readFileSync(path.join(live, 'game.db'), 'utf8') === 'ของจริงห้ามแตะ' && fs.existsSync(stage), 'ฎ8 ปฏิเสธโฟลเดอร์ของบริการจริง ชื่อโฟลเดอร์ผิด พอร์ตของบริการจริง และคำสั่งที่ไม่รู้จัก', [g1.out, g2.out, g3.out, g4.out, g5.out].map(x => x.slice(0, 60)));
+    const z = await sc('clean'); ok(z.st === 0 && !fs.existsSync(stage) && fs.readFileSync(path.join(live, 'game.db'), 'utf8') === 'ของจริงห้ามแตะ' && fs.readdirSync(live).length === 1, 'ฎ9 ลบโฟลเดอร์พักได้ ไฟล์ของบริการจริงไม่ถูกแตะตลอดทั้งชุด', z.out.slice(-120));
+  });
+
   fs.rmSync(base, { recursive: true, force: true });
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);
   process.exit(fail ? 1 : 0);

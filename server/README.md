@@ -80,7 +80,7 @@
 - src/migrate.js ย้ายโฟลเดอร์สำรองของ tools/backup.sh เข้าไฟล์ฐานข้อมูลใหม่ ใช้ตัวแปลง normVal ของ src/core.js ช่องชั่วคราว (DEFAULT_MEM) ไม่ย้าย อ่านกลับเทียบทุกลูก ปลายทางต้องเป็นไฟล์ใหม่ ผิดไฟล์เดียวไม่เหลือปลายทาง
 
     node --no-warnings server/src/migrate.js โฟลเดอร์สำรอง ไฟล์ฐานข้อมูลใหม่ [--skip=ช่อง,ช่อง] [--summary=ไฟล์]
-    node --no-warnings server/test/t_mig267.js        ต้องขึ้น ผ่าน 197 ไม่ผ่าน 0 (อยู่ในด่าน)
+    node --no-warnings server/test/t_mig267.js        ต้องขึ้น ผ่าน 206 ไม่ผ่าน 0 (อยู่ในด่าน)
 
 - ซ้อมย้ายด้วยไฟล์สำรองรายวันล่าสุดในเครื่องของ GitHub: แก้ไฟล์ .github/migrate-rehearsal-now แล้วส่งขึ้นสาขา (deploy/rehearse-migrate.sh) ไม่อ่าน Firebase ไม่แตะเครื่องเซิร์ฟเวอร์ ไม่เก็บไฟล์
 - ผลซ้อมกับข้อมูลจริงของ 22 ธ.ค. 2569: ผ่าน 24 ช่อง 178244 ค่า ไม่ตรง 0 ใช้ 41 วินาที ไฟล์ฐานข้อมูล 678.5 เมกะไบต์ รายละเอียด docs/reports/round267-stage3.md

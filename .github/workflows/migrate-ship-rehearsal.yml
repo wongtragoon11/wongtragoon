@@ -1,0 +1,39 @@
+# ซ้อมย้ายข้อมูลแล้วซ้อมส่งไฟล์ขึ้นเครื่องเซิร์ฟเวอร์ไทย (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ก) ทำงานเมื่อแก้ไฟล์ .github/migrate-ship-now ในสาขา round267-s3 หรือ main
+# ไฟล์ถูกส่งเข้าโฟลเดอร์พัก /var/lib/ipo-thai-stage ตรวจ แล้วลบทิ้ง ไม่แตะฐานข้อมูลและบริการที่ผู้เล่นใช้อยู่ ไม่อ่าน Firebase
+# ใช้ความลับ BACKUP_PASSWORD และ TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว ผลที่พิมพ์มีแต่ตัวเลข
+name: ซ้อมส่งข้อมูลขึ้นเซิร์ฟเวอร์ไทย
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, round267-s3]
+    paths: ['.github/migrate-ship-now']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deploy-thai
+  cancel-in-progress: false
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TH_SSH_HOST: 165.101.65.23
+      TH_PUBLIC_URL: https://165-101-65-23.sslip.io
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ซ้อมย้ายและซ้อมส่ง
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+          SHIP: '1'
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          sudo apt-get install -y -qq sshpass >/dev/null
+          bash server/deploy/rehearse-migrate.sh
