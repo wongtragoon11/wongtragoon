@@ -2057,7 +2057,7 @@ try{(()=>{
   return 'ข้าตอบได้ 7 เรื่อง คือ ชื่อ ระดับ งานที่ทำ ที่อยู่ เจ้าสำนัก สำนัก และอสูรแถวนี้ เรื่องอื่นโปรดถามท่านเจ้าสำนัก'+f.ow}
  const chatOut=(line,cat)=>{try{S.chat[cat].push(line);S.chat[0].push(line);if(S.chat[cat].length>100)S.chat[cat].splice(0,S.chat[cat].length-100);if(S.chat[0].length>100)S.chat[0].splice(0,S.chat[0].length-100)}catch(e){}say(line);sd('talk',.45)};
  /* ผู้เล่นพิมพ์แชทแมพเอ่ยชื่อผู้ติดตาม ชื่อสำนัก หรือคำว่าศิษย์ ผู้ติดตามที่อยู่แผนที่เดียวกันตอบ ทุกเครื่องคำนวณคำตอบเดียวกันเอง ไม่ต้องส่งข้อมูลเพิ่ม */
- window.__FOLCHAT=(who,msg,zid)=>{try{const m=String(msg||'').slice(0,120);if(!m||!zid)return;const L=folAll().filter(f=>f.z===zid);if(!L.length)return;
+ window.__FOLCHAT=(who,msg,zid)=>{try{const m=String(msg||'').slice(0,120);if(!m||!zid)return;if(HOOK.insp&&HOOK.insp.map(String(who||'').slice(0,20),String(msg).slice(0,200)))return;/* รอบ 272: ผู้ตรวจระบบตอบแชทแผนที่ */const L=folAll().filter(f=>f.z===zid);if(!L.length)return;
   let hit=L.filter(f=>m.includes(f.n));if(!hit.length)hit=L.filter(f=>f.sn&&m.includes(f.sn));if(!hit.length&&/ศิษย์|ผู้อาวุโส|ผู้ติดตาม/.test(m))hit=L.slice().sort((a,b)=>hs(a.id+m)-hs(b.id+m)).slice(0,1);
   hit.slice(0,2).forEach((f,i)=>T(250+i*900,()=>chatOut('[แผนที่] '+RK(f.rk)+' '+f.n+' (สำนัก'+f.sn+'): '+answer(f,m,cl(who,20)||'ผู้ฝึกตน'),2)))}catch(e){}};
  /* คุยกันเองเป็นครั้งคราว ทุกคนที่อยู่ใกล้ได้ยินประโยคเดียวกัน */

@@ -3283,7 +3283,7 @@ try{(()=>{
   return say2(folkGreet(o))}catch(e){err('ชาวนคร',e);say('ชาวนครยิ้มให้เจ้า')}};
  const folkTalk=n=>{try{if(typeof NL.talk100==='function')return NL.talk100(n,folkJob)}catch(e){err('ชาวนคร',e)}return folkJob(n)};/* รอบ 104: บทพูดใหม่ ท่าทีตามขั้นพลัง ข่าวลือ ทวีปรอบนอก ส่วนความรู้เฉพาะงานเดิมอยู่ในข้อขอความรู้ */
  FTY.forEach(t=>{NPC7[t]=folkTalk});
- /* คู่มือดินแดนใจกลาง (กด F1 หรือเมนูคู่มือ) */
+ /* คู่มือดินแดนใจกลาง (กด U หรือเมนูคู่มือ) */
  try{GUIDE.nl80=()=>[
   {t:'1 ไปอย่างไร: ขึ้นเรือเหาะของเจ้า นั่งหางเสือ เลือกเดินทางไกล เลือกดินแดนใจกลาง เรือยอดเยี่ยม 5 นาที รองลงมา 6 8 10 นาที ไปได้ด้วยเรือเท่านั้น วาร์ปไม่ได้'},
   {t:'2 ระหว่างเดินทาง: เรือแล่นจริง กด R บนเรือฟังพิกัด ทิศ และเวลาที่เหลือ ลงเรือไม่ได้จนกว่าเรือจอด Shift V ฟังสถานะ ฉีกมิติย่นทาง (ก้อนละ 10 หินสุดยอด) หรือใช้ยันต์ย่นทาง'},
@@ -3304,7 +3304,7 @@ try{(()=>{
   'ร้านในดินแดนใจกลางขายของแดนใหม่ที่ทวีปรอบนอกไม่มี ศาสตรา เกราะ เครื่องประดับ 6 ช่อง โอสถ และแก่นอสูร แต่ละนครขายชนิดต่างกัน ยังมีของทวีปรอบนอกบางส่วน',
   'เครื่องประดับวิหคชาดชั้นสูงหลอมที่โรงหลอม ซื้อไม่ได้ ช่างหลอมศาสตราอยู่ทุกนคร หลอม ย้ายความเข้ม ขายคืน ห้องหลอมในบ้านและในเรือย้ายความเข้มได้แล้ว',
   'ชาวนครนครละ 80 คน เดินไปทำงานของตัวเอง เดินมาทักทาย คุยแล้วได้ความรู้ ยามบอกทาง พ่อค้าบอกว่านครไหนขายอะไร',
-  'คู่มือดินแดนใจกลาง กด F1 เลือก ดินแดนใจกลาง']})}catch(e){err('ข่าว 80',e)}
+  'คู่มือดินแดนใจกลาง กด U เลือก ดินแดนใจกลาง']})}catch(e){err('ข่าว 80',e)}
  /* ---------- รอบที่ 81 (14 พ.ย.): ปิดงานค้างรอบ 80 ----------
     1) ค่าชุบร่างกาย S.tp77 อยู่ในตัวเลือกเซฟข้ามเครื่อง (ค่าที่ไม่ลด) ตัวนับของมีค่าของสำรอง และการคืนเฉพาะค่าที่ลดลงใน F8 (แก้ในตัวเลือกเซฟเดิม) + ตัวเฝ้าห้ามลดระหว่างเล่น
     2) แขกบนเรือรู้ว่าเรือแล่น (เจ้าของส่งเรือเป็นแบบกำลังบิน F: ทางช่อง sb) ลงเรือไม่ได้ กด R ฟังพิกัดเรือ ขึ้นเรือที่กำลังแล่นไม่ได้
@@ -4778,7 +4778,7 @@ try{(()=>{
  function pickResp(kind,msg,zid){const cand=W.filter(w=>{if(kind==='map'){if(w.z!==zid||Math.hypot(w.x-S.x,w.y-S.y)>30)return false}else if(!NL.PM[(w.hm7&&w.hm7.hz)||w.hz||w.z])return false;return grows(w)||Number.isInteger(w.st)});
   if(!cand.length)return null;const named=cand.find(w=>msg.includes(nm0(w).split(' ').pop())||msg.includes(nm0(w)));if(named)return{w:named,named:1};
   const L=cand.filter(w=>{const p=life(w).p5||[];return kind==='map'||p[1]>.6});if(!L.length)return null;let best=null,bv=-1;L.forEach(w=>{const v=(life(w).p5||[.5,.5])[1]+Math.random()*.6;if(v>bv){bv=v;best=w}});return best?{w:best}:null}
- window.__NPCCHAT108=(kind,text,zid)=>{try{const msg=String(text||'').slice(0,200);if(!msg||(kind!=='map'&&kind!=='world'))return;const now=Date.now();if(now-CH8.last<3000)return;
+ window.__NPCCHAT108=(kind,text,zid)=>{try{const msg=String(text||'').slice(0,200);if(!msg||(kind!=='map'&&kind!=='world'))return;if(HOOK.insp&&HOOK.insp.can(String(S.pname||'').slice(0,20),msg))return;/* รอบ 272: ผู้ตรวจระบบตอบแล้ว */const now=Date.now();if(now-CH8.last<3000)return;
    const it=(placeIn(msg)&&/ที่ไหน|อยู่ไหน|ไปยังไง|ไปทางไหน|ไปไง|คืออะไร|เป็นยังไง/.test(msg))?'where':(INTW.find(x=>x[1].test(msg))||[])[0]||'chat',r=pickResp(kind,msg,zid);if(!r)return;if(it==='chat'&&!r.named)return;/* ไม่เข้าใจและไม่ได้เรียกชื่อ ไม่ตอบ ไม่พูดลอยๆ */const pr=r.named||kind==='map'?1:.45;if(Math.random()>pr)return;
    CH8.last=now;CH8.q++;const o=r.w,dl=1200+Math.random()*2600+Math.min(3000,msg.length*30);
    setTimeout(()=>{CH8.q--;try{const t=reply8(o,r.named&&it==='chat'?'greet':it,msg);if(!t||/undefined|NaN|\[object/.test(t)){CH8.err++;return}
@@ -4962,8 +4962,9 @@ try{(()=>{
   if(it==='who')return 'ข้า'+N+' แห่ง'+hn+' ขั้น'+RNX(st);
   if(it==='named')return 'เรียกข้าหรือ'+you+' มีอะไรให้ช่วยก็ถามมาเลย ข้าอยู่ที่'+hn;
   return ''}
+ HOOK.npcAns=(k,x)=>{try{if(k==='zone'){const z=Z.find(q=>q&&String(q.id)===String(x));return z?placeAns(z):''}const o=W.find(w=>grows(w)&&NL.PM[(w.hm7&&w.hm7.hz)||w.z]);return o?String(replyW(o,k,String(x||''),'',1)).replace(/ท่านสหาย ?/g,''):''}catch(e){return ''}};/* รอบ 272: คำตอบเรื่องสถานที่ ที่ล่า เรือ สมาคม และอันดับ ให้ผู้ตรวจระบบใช้ตัวเดียวกัน */
  const CHW={n:0,seen:new Set(),last:0,err:0};
- window.__NPCW108=(from,text,t,own)=>{try{const msg=String(text||'').slice(0,200),fr=String(from||'').slice(0,20);if(!msg||!Number.isFinite(t))return;const key=t+'|'+fr+'|'+msg;if(CHW.seen.has(key))return;CHW.seen.add(key);if(CHW.seen.size>300)CHW.seen.clear();
+ window.__NPCW108=(from,text,t,own)=>{try{const msg=String(text||'').slice(0,200),fr=String(from||'').slice(0,20);if(!msg||!Number.isFinite(t))return;const key=t+'|'+fr+'|'+msg;if(CHW.seen.has(key))return;CHW.seen.add(key);if(CHW.seen.size>300)CHW.seen.clear();if(HOOK.insp&&HOOK.insp.world(fr,msg))return;/* รอบ 272: ผู้ตรวจระบบตอบเรื่องในเกมก่อน ผู้คนตอบเฉพาะเรื่องที่เหลือ */
    const H=strH(key);let it=placeIn(msg)&&/ที่ไหน|อยู่ไหน|ไปยังไง|ไปทางไหน|ไปไง|คืออะไร|เป็นยังไง|ขั้นเท่าไร/.test(msg)?'where':(INTW.find(x=>x[1].test(msg))||[])[0]||'';
    const pool=W.filter(w=>grows(w)&&NL.PM[(w.hm7&&w.hm7.hz)||w.z]&&!MORT.includes(w.role)).sort((a,b)=>a.n<b.n?-1:1);if(!pool.length)return;
    const named=pool.find(w=>{const n=nm0(w),g=n.split(' ').pop();return g.length>=3&&msg.includes(g)});if(!it&&named)it='named';if(!it||it==='chat')return;

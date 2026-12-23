@@ -18,12 +18,12 @@ const P = { page: 'r_lnpg_1', pageflip: 'r_lnpp_1', bookclose: 'r_lnbb_1', slots
   await A.play(); await sleep(600);
   const guide = [];
   for (let k = 0; k < 2; k++) {
-    let t0 = await now(); await A.press('F1', 800); const m = await A.st(); const pg = await heard(P.page, t0), pgOld = await got(OLD.page || [], t0);
+    let t0 = await now(); await A.press('Shift+Slash', 800); const m = await A.st(); const pg = await heard(P.page, t0), pgOld = await got(OLD.page || [], t0);
     await sleep(800); t0 = await now(); await A.press('Escape', 700); const bk = await heard(P.bookclose, t0), bkOld = await got(OLD.bookclose || [], t0); await sleep(900);
     const m2 = await A.st(); if (m2.mode === 'menu') { await A.press('Escape', 500); await sleep(800) }
     guide.push({ t: m.t, mode: m.mode, pg, pgOld, bk, bkOld });
   }
-  T('ก2 กด F1 เปิดคู่มือได้ยินเสียงเปิดคู่มือที่เลือก ปิดคู่มือได้ยินเสียงปิดคู่มือที่เลือก ไม่ใช่เสียงเดิม (สองรอบ)', guide.every(x => x.mode === 'menu' && /^คู่มือ/.test(x.t || '') && x.pg && !x.pgOld.length && x.bk && !x.bkOld.length), guide);
+  T('ก2 กด Shift ทับ เปิดคู่มือปุ่ม (รอบ 272 เดิม F1) ได้ยินเสียงเปิดคู่มือที่เลือก ปิดคู่มือได้ยินเสียงปิดคู่มือที่เลือก ไม่ใช่เสียงเดิม (สองรอบ)', guide.every(x => x.mode === 'menu' && /^คู่มือ/.test(x.t || '') && x.pg && !x.pgOld.length && x.bk && !x.bkOld.length), guide);
   const lv = {};
   for (const r of ['pageflip', 'slotset', 'purge', 'register']) {
     let h = false, old = [], loc = 0;
