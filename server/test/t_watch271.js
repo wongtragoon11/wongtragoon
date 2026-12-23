@@ -75,7 +75,7 @@ const M = 60000;
   const F = []; for (let i = 0; i < 9; i++) { const c = {}; F.push(c); S.S.conns.add(c); } run(); F.forEach(c => S.S.conns.delete(c)); [A, B, Cc].forEach(c => c.m.thaiClose()); await sleep(80); w = run(); ok(w.warn.some(x => /^ผู้เล่นหายไปพร้อมกัน จาก 13 เหลือ 1 เครื่อง$/.test(x)), 'ง5 ผู้เล่นหายไปพร้อมกัน เตือน', w.warn);
   { w = run(); const boot = w.boot; const t0 = Date.now(); while (Date.now() - t0 < 400); await sleep(60); W.lag.length = 0; w = run(); ok(boot > 0 && w.boot === boot && w.lag[1] >= 300 && w.lag[1] < 900, 'ง6 เซิร์ฟเวอร์ค้าง 0.4 วินาที วัดได้', w.lag); }
 
-  { const or = S.engine.read; S.engine.read = function (...a) { const t = Date.now(); while (Date.now() - t < 70); return or.apply(this, a); }; await O.m.get(O.r('saves/uidAAAAAAAAAAAAAAAA')); S.engine.read = or; w = run(); ok(w.slow.length === 1 && w.slow[0][0] === 'get saves' && w.slow[0][1] >= 60 && w.slow[0][2] === 1, 'ง7 บอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะคำขอช่องไหน', w.slow); }
+  { const or = S.engine.read; S.engine.read = function (...a) { const t = Date.now(); while (Date.now() - t < 70); return or.apply(this, a); }; await O.m.get(O.r('saves/uidAAAAAAAAAAAAAAAA')); S.engine.read = or; w = run(); w.slow = w.slow.filter(x => x[0] !== 'commit disk'); ok(w.slow.length === 1 && w.slow[0][0] === 'get saves' && w.slow[0][1] >= 60 && w.slow[0][2] === 1, 'ง7 บอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะคำขอช่องไหน', w.slow); }
 
   console.log('จ: แถวของเซิร์ฟเวอร์ในเมนูของผู้บงการ และการเริ่มบริการใหม่');
   T += 6 * M; run(); const sn = (await O.m.get(O.r('devdiag/' + OWNER + '/thaiserver'))).val();

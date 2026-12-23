@@ -33,7 +33,7 @@
 - src/server.js ตัวรับการเชื่อมต่อ (WebSocket ที่ /ws และ REST แบบเดียวกับ Realtime Database) กันถล่ม หน้าสถานะ /status
 - src/core.js ตัวกระจายข้อมูล ตัวฟัง คำสั่งตอนหลุด ธุรกรรม
 - src/rules.js ตัวอ่านและประเมินกฎ firebase.rules
-- src/store.js ที่เก็บข้อมูล (หน่วยความจำ และ SQLite)
+- src/store.js ที่เก็บข้อมูล (หน่วยความจำ และ SQLite) ช่องใน hotTops (ค่าตั้งต้น giftall) เก็บลงดิสก์ทุกครั้งและมีสำเนาในหน่วยความจำไว้อ่าน เพราะทุกเครื่องอ่านทั้งช่องทุกครั้งที่เข้าเกมหรือเปิดหน้าจอกลับมา (รอบ 271)
 - src/auth.js ตัวตรวจบัตรผ่านของ Firebase Auth
 - vendor/ws ไลบรารี WebSocket (ws 8.23.4 สัญญาอนุญาต MIT) คัดลอกมาไว้ในคลัง ไม่ต้องติดตั้งเพิ่ม
 - test/t_srv267.js test/t_store267.js ชุดทดสอบในด่าน test/load267.js เครื่องมือวัดภาระ
@@ -59,7 +59,7 @@
 ## ทดสอบ
 
     node --no-warnings server/test/t_srv267.js        ต้องขึ้น ผ่าน 122 ไม่ผ่าน 0
-    node --no-warnings server/test/t_store267.js      ต้องขึ้น ผ่าน 18015 ไม่ผ่าน 0
+    node --no-warnings server/test/t_store267.js      ต้องขึ้น ผ่าน 18019 ไม่ผ่าน 0
     node --no-warnings tools/tests-r209/r267/t_th267.js index.html    เกมจริง 4 เครื่อง ต้องขึ้น ผ่าน 29 ไม่ผ่าน 0
     IPO_TH=1 node tools/tests-r209/ชุดไหนก็ได้ index.html             รันชุดทดสอบเดิมของเกมกับเซิร์ฟเวอร์ไทยและกฎจริง
     node --no-warnings server/test/load267.js 300 15 40               วัดภาระ ผู้เล่นจำลอง 300 คน

@@ -51,7 +51,7 @@ class Watch {
     if (typeof st === 'number') a.st = st; if (typeof js === 'string') a.n = js.length; this.sv.delete(uid); this.sv.set(uid, a); if (this.sv.size > 5000) this.sv.delete(this.sv.keys().next().value);
     if (back) { this.back.push({ t: this.o.now(), u: uid }); if (this.back.length > 500) this.back.shift(); }
   }
-  onSlow(o, p, ms) { const q = String(Array.isArray(p) ? p[0] : p || '').split('/')[0], k = (/^[a-z]{2,4}$/.test(String(o)) ? o : '-') + ' ' + (this.tops.has(q) ? q : 'other'); this.slow.push({ t: this.o.now(), k, ms: Math.round(ms) }); if (this.slow.length > 500) this.slow.shift(); }
+  onSlow(o, p, ms) { const q = String(Array.isArray(p) ? p[0] : p || '').split('/')[0], k = (/^[a-z]{2,6}$/.test(String(o)) ? o : '-') + ' ' + (this.tops.has(q) ? q : 'other'); if (!this.boot && this.h) return; this.slow.push({ t: this.o.now(), k: o === 'commit' ? 'commit disk' : k, ms: Math.round(ms) }); if (this.slow.length > 500) this.slow.shift(); } // ช่วงเปิดบริการดูที่ boot
   onErr(m) { this.errs.push({ t: this.o.now(), m: String(m).slice(0, 300) }); if (this.errs.length > 200) this.errs.shift(); }
   // ---------- รวมรายงานหนึ่งเครื่อง ----------
   // นาฬิกาเครื่องผู้เล่นเชื่อไม่ได้ จึงใช้เวลาของเซิร์ฟเวอร์ และนับข้อผิดพลาดเฉพาะรายการที่ไม่อยู่ในรายงานครั้งก่อนของเครื่องเดียวกัน
@@ -129,6 +129,7 @@ function start(srv, o) {
   E.onWrite = ops => { if (ow) ow(ops); try { w.onWrite(ops); } catch (e) { w.st.bad++; } };
   E.onDeny = (a, op, at, why) => { if (od) od(a, op, at, why); try { w.onDeny(a, op, at); } catch (e) { w.st.bad++; } };
   try { w.h = monitorEventLoopDelay({ resolution: 20 }); w.h.enable(); } catch (e) { w.h = null; }
+  if (srv.store.q) srv.store.q.onSlow = ms => { try { w.onSlow('commit', '', ms); } catch (e) { w.st.bad++; } };
   srv.S.watch = w; w.ready = new Promise(r => setTimeout(() => w.baseline().catch(e => { w.st.bad++; w.o.log('ตัวตรวจอ่านรายงานเดิมไม่ได้', String(e && e.message || e)); w.base = w.o.now(); }).finally(r), w.o.wait === undefined ? 3000 : w.o.wait).unref());
   const iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref();
   w.stop = () => { clearInterval(iv); if (w.h) w.h.disable(); }; return w;
