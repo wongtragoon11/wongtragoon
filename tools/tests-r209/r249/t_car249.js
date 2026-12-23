@@ -76,8 +76,10 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   T('จ4 รถอเนกประสงค์ได้งานรับส่งผู้โดยสาร ค่าโดยสารต่อคันตั้งแต่ 100 บาท', y.some(t => /ได้งานรับส่งผู้โดยสาร/.test(t)) && ok && !!offU && offU.kd === 'pax' && offU.fare >= 100, { y, offU });
   await playMode(A); await key(A, 'c', 450); await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500);
   await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */
-  ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000); await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.d.x=S.x;a.j.d.y=S.y}return 1})()`);
-  const c3 = (await cs()).cash, n3 = (await cs()).n; const ok2 = await hw(`!${PH}.DV.acc&&${PH}.DV.n===${n3 + 1}`, 60000); await sleep(1000); c = await cs();
+  ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000);
+  // B267-21: อ่านค่าตั้งต้น (เงินสดและจำนวนเที่ยว) ก่อนสั่งให้ถึงที่หมาย ห้ามอ่านหลังสั่ง เกมจ่ายค่าโดยสารภายในราว 0.1 วินาทีหลังถึงที่หมาย (วัดได้ 84 มิลลิวินาที) เครื่องทดสอบงานหนักจะอ่านได้ค่าหลังจ่าย
+  const b3 = await cs(), c3 = b3.cash, n3 = b3.n; await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.d.x=S.x;a.j.d.y=S.y}return 1})()`);
+  const ok2 = await hw(`!${PH}.DV.acc&&${PH}.DV.n===${n3 + 1}`, 60000); await sleep(1000); c = await cs();
   T('จ5 ผู้โดยสารขึ้นรถ ส่งถึงที่หมาย ได้ค่าโดยสารเงินสดครบ', ok && ok2 && c.cash === c3 + offU.fare, { ok, ok2, c, fare: offU.fare });
   await A.ev(`(${PH}.dvOff('ทดสอบ'),1)`); await playMode(A);
   // ---------- ฉ ตัวตรวจ ข่าว คู่มือ เบาะ ----------
