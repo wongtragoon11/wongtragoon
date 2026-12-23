@@ -29,7 +29,7 @@ async function formFill(p, name, mail, pw, sex) {
     await p.waitForTimeout(k ? 300 : 150);
     await p.fill('#l_name', name); await p.fill('#l_mail', mail); await p.fill('#l_pass', pw);
     const sx = await p.$('input[name="l_sex"][value="' + sex + '"]'); if (sx) await sx.check();
-    const ok = await p.evaluate(v => document.getElementById('l_name').value === v[0] && document.getElementById('l_mail').value === v[1] && document.getElementById('l_pass').value === v[2], [name, mail, pw]);
+    const ok = await p.evaluate(v => ['l_name', 'l_mail', 'l_pass'].every((id, i) => { const el = document.getElementById(id), m = el.maxLength; return el.value === v[i] || (m > 0 && el.value === v[i].slice(0, m)) }), [name, mail, pw]); // ช่องชื่อรับได้ 20 ตัวอักษร ชื่อที่ยาวกว่าถูกตัดโดยช่องเอง ถือว่าตรง (B267-17)
     if (ok) return k;
   }
   throw new Error('harness.formFill: กรอกแบบฟอร์มเข้าสู่ระบบแล้วค่าในช่องไม่ตรง 5 รอบ');
