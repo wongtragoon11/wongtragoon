@@ -43,6 +43,9 @@ function createServer(opt) {
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
   const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
 
+  // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
+  const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
+
   // ---------- คิวส่งออกของแต่ละเครื่อง ----------
   // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
   function flush(c) {
@@ -65,7 +68,7 @@ function createServer(opt) {
     };
     return c;
   }
-  const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); for (const c of d) flush(c); }, o.flushMs);
+  const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); }, o.flushMs);
   const beat = setInterval(() => {
     const now = Date.now();
     for (const c of S.conns) {
@@ -120,8 +123,7 @@ function createServer(opt) {
       o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
     }
   }
-  // จับคำขอที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที ให้ตัวตรวจบอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะช่องไหน (รอบ 271)
-  const run = (c, m) => { const t = performance.now(); handle(c, m); const d = performance.now() - t; if (d > 50 && S.watch) S.watch.onSlow(m && m.o, m && m.p, d); };
+  const run = (c, m) => timed(m && m.o, () => handle(c, m), m && m.p);
   function onMsg(c, data, isBinary) {
     if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
     const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
@@ -204,7 +206,7 @@ function createServer(opt) {
         if (!S.conns.delete(c)) return;
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); c.out.clear();
-        try { engine.drop(c); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
+        try { timed('drop', () => engine.drop(c)); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
       });
       c.push('{"h":1,"now":' + o.now() + ',"v":' + JSON.stringify(VERSION) + '}', true);
     });

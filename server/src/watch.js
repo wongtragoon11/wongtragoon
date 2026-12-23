@@ -6,7 +6,7 @@
 //   สอง แถวชื่อ เซิร์ฟเวอร์ ในเมนู ตรวจบั๊กรายเครื่อง ของผู้บงการ (devdiag/{ผู้บงการ}/thaiserver อ่านได้คนเดียว) มีข้อความเต็มเฉพาะเรื่องของเซิร์ฟเวอร์และเรื่องใหม่
 // อ่านอย่างเดียว ไม่แก้ข้อมูลผู้เล่น ไม่อยู่ในทางเขียนของเกม (จดเข้าคิวแล้วค่อยทำทีหลัง) พังเองไม่ทำให้เซิร์ฟเวอร์ล้ม
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { monitorEventLoopDelay } = require('perf_hooks');
+const { monitorEventLoopDelay, PerformanceObserver } = require('perf_hooks');
 const { ownerUid } = require('../deploy/fb-announce.js');
 const MIN = 60000, WIN = 65 * MIN; // ช่วงที่ดูย้อนหลัง ยาวกว่ารอบของงานตรวจทุกชั่วโมงเล็กน้อย เรื่องใหม่จึงไม่หลุดระหว่างรอบ
 const PMAX = 3000; // จำนวนเรื่องที่จำได้
@@ -23,6 +23,7 @@ const stuck = s => !!(s && typeof s === 'object' && (s.lock || s.hl === 'stuck' 
 const str = v => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''); // รายงานรูปผิดต้องไม่ทำให้พัง
 const NET = /fetch|network|offline|timeout|unavailable|disconnected|Load failed|หมดเวลา|ไม่ตอบ|เชื่อมต่อ|อินเทอร์เน็ต/i; // เน็ตของเครื่องนั้นเอง ไม่ใช่บั๊ก
 // เตือนเมื่อ: ข้อผิดพลาดของโปรแกรมตั้งแต่คนแรก ตัวตรวจในเกมตั้งแต่ 2 คน บันทึกบั๊ก (ส่วนใหญ่คือการซ่อมที่สำเร็จแล้ว) ตั้งแต่ 3 คน เรื่องเน็ตตั้งแต่ 4 คน
+const INNER = new Set(['commit', 'gc', 'flush', 'drop']); // งานในตัวเซิร์ฟเวอร์เอง: ลงดิสก์ เก็บกวาดหน่วยความจำ ส่งออกเป็นชุด เครื่องหลุด
 const need = (k, m) => (NET.test(m) ? 4 : k === 'x' ? 1 : k === 'p' ? 2 : 3);
 const list = v => (Array.isArray(v) ? v : v !== null && typeof v === 'object' ? Object.values(v) : []);
 
@@ -51,7 +52,7 @@ class Watch {
     if (typeof st === 'number') a.st = st; if (typeof js === 'string') a.n = js.length; this.sv.delete(uid); this.sv.set(uid, a); if (this.sv.size > 5000) this.sv.delete(this.sv.keys().next().value);
     if (back) { this.back.push({ t: this.o.now(), u: uid }); if (this.back.length > 500) this.back.shift(); }
   }
-  onSlow(o, p, ms) { const q = String(Array.isArray(p) ? p[0] : p || '').split('/')[0], k = (/^[a-z]{2,6}$/.test(String(o)) ? o : '-') + ' ' + (this.tops.has(q) ? q : 'other'); if (!this.boot && this.h) return; this.slow.push({ t: this.o.now(), k: o === 'commit' ? 'commit disk' : k, ms: Math.round(ms) }); if (this.slow.length > 500) this.slow.shift(); } // ช่วงเปิดบริการดูที่ boot
+  onSlow(o, p, ms) { const q = String(Array.isArray(p) ? p[0] : p || '').split('/')[0], k = (/^[a-z]{2,6}$/.test(String(o)) ? o : '-') + ' ' + (this.tops.has(q) ? q : 'other'); if (!this.boot && this.h) return; this.slow.push({ t: this.o.now(), k: INNER.has(o) ? o : k, ms: Math.round(ms) }); if (this.slow.length > 500) this.slow.shift(); } // ช่วงเปิดบริการดูที่ boot
   onErr(m) { this.errs.push({ t: this.o.now(), m: String(m).slice(0, 300) }); if (this.errs.length > 200) this.errs.shift(); }
   // ---------- รวมรายงานหนึ่งเครื่อง ----------
   // นาฬิกาเครื่องผู้เล่นเชื่อไม่ได้ จึงใช้เวลาของเซิร์ฟเวอร์ และนับข้อผิดพลาดเฉพาะรายการที่ไม่อยู่ในรายงานครั้งก่อนของเครื่องเดียวกัน
@@ -129,10 +130,11 @@ function start(srv, o) {
   E.onWrite = ops => { if (ow) ow(ops); try { w.onWrite(ops); } catch (e) { w.st.bad++; } };
   E.onDeny = (a, op, at, why) => { if (od) od(a, op, at, why); try { w.onDeny(a, op, at); } catch (e) { w.st.bad++; } };
   try { w.h = monitorEventLoopDelay({ resolution: 20 }); w.h.enable(); } catch (e) { w.h = null; }
+  try { w.gc = new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.duration > 50) w.onSlow('gc', '', e.duration); }); w.gc.observe({ entryTypes: ['gc'] }); } catch (e) { w.gc = null; }
   if (srv.store.q) srv.store.q.onSlow = ms => { try { w.onSlow('commit', '', ms); } catch (e) { w.st.bad++; } };
   srv.S.watch = w; w.ready = new Promise(r => setTimeout(() => w.baseline().catch(e => { w.st.bad++; w.o.log('ตัวตรวจอ่านรายงานเดิมไม่ได้', String(e && e.message || e)); w.base = w.o.now(); }).finally(r), w.o.wait === undefined ? 3000 : w.o.wait).unref());
   const iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref();
-  w.stop = () => { clearInterval(iv); if (w.h) w.h.disable(); }; return w;
+  w.stop = () => { clearInterval(iv); if (w.h) w.h.disable(); if (w.gc) w.gc.disconnect(); }; return w;
 }
 // ค่าที่อ่านจากไฟล์กฎ: ใครคือผู้บงการ และมีช่องอะไรบ้าง
 const fromRules = f => ({ owner: ownerUid(f), tops: Object.keys(JSON.parse(fs.readFileSync(f, 'utf8')).rules).filter(k => /^[a-z]+$/i.test(k)) });
