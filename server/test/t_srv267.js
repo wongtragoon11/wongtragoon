@@ -333,6 +333,23 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     Z.m.thaiClose(); await new Promise(r => F.close(r));
   }
 
+  // ---------- ฒ ช่องประกาศจากเครื่องเซิร์ฟเวอร์ (รอบ 271) ----------
+  {
+    const inbox = require('../src/inbox'), { pushId } = require('../src/server'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inb-')), rf = path.join(ROOT, 'firebase.rules');
+    const S7 = createServer({ port: 0, testAuth: true, rulesFile: rf }), p7 = await S7.listen(), I = inbox.start(S7, dir, rf, pushId, { every: 40 });
+    const L7 = await client(p7, 'uPLAYER7'), got = []; L7.m.onChildAdded(L7.r('giftall'), s => got.push(s.val())); await sleep(80);
+    const put = async j => { try { fs.unlinkSync(path.join(dir, 'announce.out')); } catch (e) { } fs.writeFileSync(path.join(dir, 'a.tmp'), typeof j === 'string' ? j : JSON.stringify(j)); fs.renameSync(path.join(dir, 'a.tmp'), path.join(dir, 'announce.json')); await waitFor(() => fs.existsSync(path.join(dir, 'announce.out')), 3000); await sleep(60); return JSON.parse(fs.readFileSync(path.join(dir, 'announce.out'), 'utf8')); };
+    const r1 = await put({ id: 'run-1', at: Date.now(), msg: ' แก้แล้ว  สามเรื่อง ' });
+    ok(r1.ok === 1 && got.length === 1 && got[0].an === 1 && got[0].msg === 'แก้แล้ว สามเรื่อง' && got[0].by === OWNER && got[0].f === 'ผู้พัฒนา' && Math.abs(got[0].t - Date.now()) < 5000 && Object.keys(got[0]).length === 5, 'ฒ1 วางไฟล์ประกาศ เครื่องผู้เล่นที่ฟังอยู่ได้แถวประกาศของผู้พัฒนาครบช่อง', { r1, got });
+    ok(!fs.existsSync(path.join(dir, 'announce.json')) && S7.status().inbox === 1, 'ฒ2 ไฟล์คำสั่งถูกลบ หน้าสถานะนับ 1');
+    const r3 = [await put({ id: 'run-1', at: Date.now(), msg: 'ซ้ำ' }), await put({ id: 'run-2', at: Date.now() - 121000, msg: 'เก่า' }), await put({ id: 'run-3', at: Date.now(), msg: 'ก'.repeat(301) }), await put({ id: 'run-4', at: Date.now(), msg: '  ' }), await put({ id: 'run-5', at: Date.now(), msg: '<b>' }), await put({ id: '../x', at: Date.now(), msg: 'ก' }), await put('{เสีย'), await put('null')].map(r => r.err);
+    ok(r3.join() === 'dup,old,toolong,empty,badchar,badid,badid,badid' && got.length === 1 && S7.status().inbox === 1, 'ฒ3 รหัสซ้ำ ไฟล์เก่า ยาวเกิน ว่าง อักขระต้องห้าม รหัสผิด ไฟล์เสีย ไม่มีข้อไหนถูกประกาศ', r3);
+    const e4 = await rejects(L7.m.set(L7.r('giftall/x1'), { an: 1, msg: 'ปลอม', f: 'ผู้พัฒนา', by: OWNER, t: L7.m.serverTimestamp() }));
+    ok(!!e4 && got.length === 1, 'ฒ4 ผู้เล่นธรรมดาประกาศเองทางอินเทอร์เน็ตไม่ได้เหมือนเดิม');
+    const S8 = createServer({ port: 0, testAuth: true, rulesFile: rf }); await S8.listen(); ok(S8.status().inbox === -1, 'ฒ5 ไม่เปิดช่องประกาศ เซิร์ฟเวอร์ทำงานปกติ'); await S8.close();
+    I.stop(); L7.m.thaiClose(); await S7.close(); fs.rmSync(dir, { recursive: true, force: true });
+  }
+
   A.m.thaiClose(); B.m.thaiClose(); O.m.thaiClose(); await S.close();
   ok(S.rules.errs === 0, 'ฎ1 ตลอดการทดสอบ ตัวประเมินกฎไม่มีข้อผิดพลาดภายใน', S.rules.lastErr);
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);
