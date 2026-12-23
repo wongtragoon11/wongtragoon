@@ -3,6 +3,13 @@
 name: ติดตั้งเซิร์ฟเวอร์ไทย
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'install = ติดตั้งหรืออัปเดต แล้วประกาศถ้ามีข้อความ   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่'
+        default: install
+      text:
+        description: 'ข้อความประกาศถึงผู้เล่น ไม่เกิน 300 ตัวอักษร ว่างไว้ = ไม่ประกาศ'
+        default: ''
   push:
     branches: [main, round267]
     paths: ['.github/deploy-thai-now']
@@ -22,9 +29,21 @@ jobs:
         with:
           sparse-checkout: server/deploy
       - name: ติดตั้ง
+        if: ${{ inputs.mode != 'announce' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           sudo apt-get install -y -qq sshpass >/dev/null
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
+      - name: ประกาศถึงผู้เล่น
+        if: ${{ inputs.text != '' }}
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+          TEXT: ${{ inputs.text }}
+          RID: r${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          B="$(printf %s "$TEXT" | base64 -w0)"
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh

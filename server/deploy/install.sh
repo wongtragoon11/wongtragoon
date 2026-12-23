@@ -18,8 +18,15 @@ echo "== 3 ผู้ใช้และโค้ด (สาขา $BRANCH)"
 id ipo >/dev/null 2>&1 || useradd --system --home /opt/ipo-thai --shell /usr/sbin/nologin ipo
 mkdir -p /opt/ipo-thai /var/lib/ipo-thai /var/backups/ipo-thai; chown ipo:ipo /var/lib/ipo-thai /var/backups/ipo-thai
 if [ ! -d /opt/ipo-thai/repo/.git ]; then rm -rf /opt/ipo-thai/repo; git clone -q --depth 1 --filter=blob:none --sparse -b "$BRANCH" "$REPO" /opt/ipo-thai/repo; git -C /opt/ipo-thai/repo sparse-checkout set server; fi
+OLD="$(git -C /opt/ipo-thai/repo rev-parse HEAD)"
 git -C /opt/ipo-thai/repo fetch -q --depth 1 origin "$BRANCH"; git -C /opt/ipo-thai/repo checkout -q -B "$BRANCH" FETCH_HEAD
 test -f /opt/ipo-thai/repo/firebase.rules && test -f /opt/ipo-thai/repo/server/src/server.js
+echo "== 3.5 ลองเปิดโค้ดและกฎใหม่ข้างๆ ก่อน บริการจริงยังไม่ถูกแตะ (รอบ 271)"
+( cd /opt/ipo-thai/repo && exec runuser -u ipo -- env TH_MEMORY_ONLY=1 TH_HOST=127.0.0.1 TH_PORT=18787 /opt/node22/bin/node --no-warnings server/src/server.js ipo-try ) >/tmp/ipo-try.log 2>&1 & TRY=$!
+ok=0; for i in $(seq 1 40); do if curl -fsS --max-time 2 http://127.0.0.1:18787/status 2>/dev/null | grep -q '"ok":true'; then ok=1; break; fi; sleep 0.25; done
+pkill -u ipo -f 'server.js ipo-try' 2>/dev/null || true; wait "$TRY" 2>/dev/null || true
+if [ "$ok" != 1 ]; then echo "ไม่ผ่าน: โค้ดใหม่เปิดไม่ได้ คืนโค้ดเดิม บริการจริงไม่ถูกแตะ"; tail -n 5 /tmp/ipo-try.log | cut -c1-300; git -C /opt/ipo-thai/repo checkout -q -B "$BRANCH" "$OLD"; exit 1; fi
+echo "โค้ดใหม่เปิดได้"
 echo "== 4 บริการ"
 cat > /etc/systemd/system/ipo-thai.service <<EOF
 [Unit]
@@ -52,15 +59,16 @@ f=/var/backups/ipo-thai/game-$(date +%Y%m%d).db
 find /var/backups/ipo-thai -name 'game-*.db.gz' -mtime +14 -delete
 EOF
 chmod 755 /etc/cron.daily/ipo-thai-backup
-systemctl daemon-reload; systemctl enable -q ipo-thai; systemctl restart ipo-thai
+systemctl daemon-reload; systemctl enable -q ipo-thai; T0=$(date +%s%N); systemctl restart ipo-thai
+for i in $(seq 1 240); do curl -fsS --max-time 2 http://127.0.0.1:8787/status >/dev/null 2>&1 && break; sleep 0.25; done; echo "บริการหยุดและกลับมาใน $(( ($(date +%s%N) - T0) / 1000000 )) มิลลิวินาที"
 echo "== 5 Caddy ($HOST)"
-cat > /etc/caddy/Caddyfile <<EOF
+cat > /tmp/Caddyfile.new <<EOF
 $HOST {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:8787
 }
 EOF
-systemctl enable -q caddy; systemctl restart caddy
+if cmp -s /tmp/Caddyfile.new /etc/caddy/Caddyfile && systemctl is-active -q caddy; then echo "ค่าตั้งเดิม ไม่เริ่มใหม่ (ผู้เล่นไม่หลุดซ้ำ)"; else install -m 644 /tmp/Caddyfile.new /etc/caddy/Caddyfile; systemctl enable -q caddy; systemctl restart caddy; fi
 echo "== 6 ไฟร์วอลล์"; ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null
 echo "== 7 ตรวจ"
 for i in $(seq 1 20); do curl -fsS --max-time 3 http://127.0.0.1:8787/status >/dev/null 2>&1 && break; sleep 1; done
