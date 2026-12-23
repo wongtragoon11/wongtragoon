@@ -7,7 +7,7 @@ const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(
 const { boot, playMode, rules, chk, sleep, J } = require('../r218/lib218');
 const ROAM = /อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;
 // หาช่องที่ยืนได้ใกล้จุด (x0 y0) ที่ก้าวซ้ายขวาได้ แล้ววางตัวที่นั่น (วาร์ปไปช่องที่เดินไม่ได้ ตัวตรวจ w_pos ฟ้อง)
-const spot = (P, ex) => P.ev(`(()=>{const M=window.__MW,c=${ex},x0=c[0],y0=c[1],ok=()=>!M.run('all').map(r=>r.id).includes('w_pos');for(let r=0;r<30;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){const x=x0+dx,y=y0+dy;if(M.blk(x-1,y,x,y)||M.blk(x,y,x-1,y))continue;walk=false;posAllow();S.x=x;S.y=y;posNote();if(ok()){mode='play';mn=null;return [x,y]}}return null})()`);
+const spot = (P, ex) => P.ev(`(()=>{const M=window.__MW,c=${ex},x0=c[0],y0=c[1],RL=M.G.filter(r=>r.id==='w_pos'),ok=()=>RL.every(r=>{try{return !!r.ok()}catch(e){return false}});/* B267-16: ถามเฉพาะกฎตำแหน่ง ไม่รันตัวกันทั้งชุดทุกช่องที่ลอง */for(let r=0;r<30;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){const x=x0+dx,y=y0+dy;if(M.blk(x-1,y,x,y)||M.blk(x,y,x-1,y))continue;walk=false;posAllow();S.x=x;S.y=y;posNote();if(ok()){mode='play';mn=null;return [x,y]}}return null})()`);
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r263/t_r263.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['ก้าวสองหกสาม', 'r263a@test.x'], ['ฟังสองหกสาม', 'r263b@test.x']]); const [A, B] = X;
