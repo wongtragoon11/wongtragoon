@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "0dbd8287112003596c3f2c6fbc186f4ecbf6d5871d1e34472748b544cb102bb5",
+  "src/game/security-guard.js": "832ce20c11db758f181ddb188cdc9cdc3d7f26480ab9bafe53d4976c261f7ab9",
   "firebase.rules": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -138,6 +138,17 @@
      "file": "src/game/security-guard.js",
      "from": "019246a881feb850be78ebb70a94f2095a9bd759b2758636514cbd7526267e0a",
      "to": "0dbd8287112003596c3f2c6fbc186f4ecbf6d5871d1e34472748b544cb102bb5"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T23:13:24.654Z",
+   "reason": "ผู้บงการพิมพ์ในแชต 24 ธ.ค. 2569 06:01: อนุญาต (ตอบคำถามว่า อนุญาตให้ผมแก้ไฟล์ security-guard.js เฉพาะ 2 จุดนี้ไหมครับ: 1 ตัวส่งก้าวเดิน เปลี่ยนเป็นส่งทุกก้าวทันที 2 ตัวส่งคำตอบของชาวบ้านในเกมเข้าแชท)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "0dbd8287112003596c3f2c6fbc186f4ecbf6d5871d1e34472748b544cb102bb5",
+     "to": "832ce20c11db758f181ddb188cdc9cdc3d7f26480ab9bafe53d4976c261f7ab9"
     }
    ]
   }

@@ -57,3 +57,20 @@
  setTimeout(()=>{try{nPut272();gPut272()}catch(e){bugLog('ข่าวรอบ 272',e)}},6000);
 }
 //#endregion [game 002810]
+
+//#region [game 002830] รอบ 273 เดินเรียลไทม์ทุกก้าว: ตัวตรวจและตัวซ่อมของตัวส่งก้าว ข่าว F5 และคู่มือ U | SP273
+/* ตัวส่งก้าว stepFast อยู่ใน security-guard.js (ผู้บงการอนุญาตแก้ 24 ธ.ค. 2569 06:01) ตัวตรวจและตัวซ่อมอยู่ที่นี่ตามข้อบังคับโซนหวงห้ามข้อ 7
+   ตัวเลขที่ดู: MP.fly ก้าวที่ส่งแล้วรอคำตอบ MP.stepT เวลาก้าวล่าสุด MP.stepN จำนวนก้าวที่ส่ง MP.stepE จำนวนที่ถูกปฏิเสธ */
+{const mp273=()=>{try{const V=typeof HOOK.vc==='function'?HOOK.vc():null;return V&&V.MP||null}catch(e){return null}};
+ const stuck=M=>!!M&&(M.fly|0)>=8&&Date.now()-(M.stepT||0)>15000,many=M=>!!M&&(M.stepN|0)>50&&(M.stepE|0)>(M.stepN|0)*.2;
+ const TT273='เดินเรียลไทม์ทุกก้าว รอบ 273',GL273=['ทุกก้าวถึงคนรอบตัวทันที วิ่งสวนกันได้ยินครบทุกก้าว','ผู้คนในเกมตอบแชทแล้วได้ยินเสียงอ่าน','กด F1 เช็คปิง ปิงยิ่งน้อย คนอื่นยิ่งได้ยินก้าวของคุณเร็ว'];
+ const old273=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<273},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r272'),get=()=>NEWS.find(n=>n&&n.gd==='r273'),top=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old273(n)?n.id:0));
+ const nPut273=()=>{if(!rdy())return 0;const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-24',c:[C_SYS],gd:'r273',h:'รอบ 273: เดินเรียลไทม์ ทุกก้าวถึงคนอื่นทันที',b:GL273.slice(0,2)});return 1};
+ const gOpen273=()=>menu('คู่มือ '+TT273,GL273.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
+ const gPut273=()=>{let f=0;const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r273!==gOpen273){G0.r273=gOpen273;f++}const GX=window.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT273)){GX.push([TT273,GL273.slice()]);f++}return f};
+ CHK.push(()=>{const o=[];try{const M=mp273();if(stuck(M))o.push('ออนไลน์: ส่งก้าวเดินค้าง '+M.fly+' ก้าว');if(many(M))o.push('ออนไลน์: ก้าวเดินถูกปฏิเสธบ่อย '+M.stepE+' จาก '+M.stepN);const V=window.__MW;if(rdy()&&V&&V.started&&Date.now()-V.started>25000){const n=get();if(!n||n.id<=top(n))o.push('รอบ 273: ข่าวรอบ 273 ไม่อยู่บนสุดของรอบเก่า');if(!window.__GOPEN||window.__GOPEN.r273!==gOpen273)o.push('รอบ 273: คู่มือรอบ 273 หาย')}}catch(e){o.push('รอบ 273: ตัวตรวจก้าวเดินทำงานพลาด')}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const M=mp273();if(stuck(M)){M.fly=0;M.sent=null;M.lastW=0;fx.push(['sp273f','ส่งก้าวเดินค้าง ล้างแล้วส่งตำแหน่งใหม่'])}if(many(M)){M.stepN=0;M.stepE=0;M.sent=null;fx.push(['sp273e','ก้าวเดินถูกปฏิเสธบ่อย กลับไปส่งตำแหน่งเต็มแล้วเริ่มนับใหม่'])}nPut273();gPut273()});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const q={fly:9,stepT:Date.now()-20000,stepN:100,stepE:30};if(!stuck(q)||!many(q)||stuck({fly:9,stepT:Date.now()})||many({stepN:100,stepE:3}))is.push('รอบ 273: ตัวตรวจก้าวเดินตัดสินผิด')}catch(e){is.push('รอบ 273: ตัวตรวจตอนเริ่มทำงานพลาด')}});
+ setTimeout(()=>{try{nPut273();gPut273()}catch(e){bugLog('ข่าวรอบ 273',e)}},7000);
+}
+//#endregion [game 002830]
