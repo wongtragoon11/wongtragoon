@@ -33,18 +33,23 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   const rms = async (P, n, min) => { const v = []; for (let i = 0; i < (n || 8); i++) { v.push(await P.ev('(()=>{const z=window.__TRZ;window.__TRN.getFloatTimeDomainData(z);let s=0;for(let i=0;i<z.length;i++)s+=z[i]*z[i];return 10*Math.log10(s/z.length+1e-12)})()')); await sleep(260) } v.sort((a, b) => a - b); return +v[min ? 0 : v.length >> 1].toFixed(1) };/* min = ช่วงที่เงียบที่สุด ใช้วัดเสียงพื้นก่อนฝน เพราะเสียงรถผ่านทำให้ค่ากลางแกว่งได้ถึง 14 เดซิเบล (วัดจริง -31 ถึง -44.8) */
   for (const P of X) await tap(P);
   // ---------- ข ก่อนฝน ฟ้าครึ้ม เริ่มตก ----------
-  await toM(w.a - 60); const pa = await spot(A, 296, 210, road), pb = await spot(B, pa[0], pa[1] + 3, null); await sleep(2500);
+  /* B267-19: ความดังกลางแจ้ง (ก่อนฝน และฝนหนัก) วัดที่สนามหญ้าซึ่งอยู่ห่างถนน และนับเฉพาะตัวอย่างที่ตัวจำลองจราจรของเกมบอกว่าไม่มีรถในระยะ 90 ช่องของจุดวัด
+     เดิมวัดตรงที่ยืนบนถนน รถที่มาถึงจะจอดรอคน (ผู้เล่นทดสอบ) ห่าง 3 ช่อง เสียงเครื่องเดินเบาดังต่อเนื่องราว -25 เดซิเบล ฐานก่อนฝนจึงดังเกือบเท่าฝนหนัก (-27) และข้อ ค1 ตก
+     จราจรคิดจากเวลาเซิร์ฟเวอร์ ผลจึงขึ้นกับชั่วโมงจริงที่รัน (23 ธ.ค. 2569 ชั่วโมง 16 และ 17 ผ่าน ชั่วโมง 18 ตก 3 ครั้งจาก 3 ครั้ง) วัดจริงที่สนามหญ้า 39 วินาที ไม่มีรถในระยะ 120 ช่องเลย ฐาน -39.8 ถึง -44.8 */
+  const rmsOpen = async (P, n, min) => { const v = []; let car = 0; for (let i = 0; i < n * 4 && v.length < n; i++) { const r = await P.ev('(()=>{const z=window.__TRZ;window.__TRN.getFloatTimeDomainData(z);let s=0;for(let i=0;i<z.length;i++)s+=z[i]*z[i];return [10*Math.log10(s/z.length+1e-12),window.__MW.sys.traffic.near(S.x,S.y,90).length]})()'); if (r[1] === 0) v.push(r[0]); else car++; await sleep(260) } if (v.length < n) throw new Error('วัดความดังกลางแจ้ง: จุดวัดมีรถในระยะ 90 ช่อง ' + car + ' ตัวอย่าง ได้ตัวอย่างที่ไม่มีรถ ' + v.length + ' จาก ' + n + ' ต้องย้ายจุดวัดให้ห่างถนน'); v.sort((a, b) => a - b); return +v[min ? 0 : v.length >> 1].toFixed(1) };
+  let pa = null; const openAt = async () => { const g = await spot(A, 250, 470, grass); if (!g) throw new Error('วัดความดังกลางแจ้ง: หาช่องสนามหญ้าไม่ได้'); await sleep(2600) }, backA = async () => { await spot(A, pa[0], pa[1], road); await face(A, 0, -1); await sleep(600) };
+  await toM(w.a - 60); pa = await spot(A, 296, 210, road); const pb = await spot(B, pa[0], pa[1] + 3, null); await sleep(2500);
   let c = await cur(A); const foot = async (P, n) => { const o = []; for (let i = 0; i < n; i++) { await P.page.keyboard.press(Math.floor(i / 6) % 2 ? 'ArrowRight' : 'ArrowLeft'); await sleep(230); o.push(await P.ev(`(()=>{const F=window.__AUDIO.FOOT,k=window.__MW.surf(S.x,S.y);return {k,s:F.surf,n:F.lastN,e:${WX}.wetAt(k,S.x,S.y),x:S.x,y:S.y,p:F.played}})()`)) } return o };
   await face(A, 0, -1); let f = await foot(A, 12); const dry = f.map(q => q.n);
   T('ข1 ก่อนฝนตก พื้นแห้ง เดินบนถนนในหมู่บ้านได้เสียงคอนกรีตชุดเดิมทุกก้าว', c.I === 0 && c.W === 0 && f.every(q => q.s === 'm5road_vil' && /^r_m5con4_\d$/.test(q.n)), { c, f: f.slice(0, 4), pa });
-  const q0 = await rms(A, 12, 1);
+  await openAt(); const q0 = await rmsOpen(A, 12, 1); await backA();
   let y = await hearA(async () => { await toM(w.a - 20); await sleep(1500) }, 400);
   T('ข2 ก่อนฝนตกราว 1 นาทีจริง เกมบอกว่า ฟ้าครึ้ม คำเดียวสั้นๆ ครั้งเดียว', y.filter(t => t === 'ฟ้าครึ้ม').length === 1, y);
   const yb0 = hear(B, () => sleep(11000)); y = await hearA(async () => { await toM(w.a - 1); await sleep(10000) }, 400); const yb = await yb0; c = await cur(A);
   T('ข3 ฝนเริ่มตกพร้อมกันทั้งสองเครื่อง เกมบอก ฝนเริ่มตก ครั้งเดียว มีเสียงฝนดังขึ้น', y.filter(t => t === 'ฝนเริ่มตก').length === 1 && yb.filter(t => t === 'ฝนเริ่มตก').length === 1 && c.I > 0 && c.on === 1, { y, yb, c });
   // ---------- ค ฝนหนัก ฟ้าร้อง ----------
   const spyT = P => P.ev("(()=>{if(window.__THL)return 1;window.__THL=[];const e=HOOK.eng2.env;HOOK.eng2.env=(n,o)=>{const r=e(n,o);if(/^r_wxth/.test(n)&&r)window.__THL.push([n,Date.now(),+o.g.toFixed(3),+o.pan.toFixed(2)]);return r};return 1})()"); for (const P of X) await spyT(P);
-  y = await hearA(async () => { await toM(w.a + w.ru + 14); await sleep(3000) }, 300); c = await cur(A); const lv = {}; lv.open = await rms(A, 10);
+  y = await hearA(async () => { await toM(w.a + w.ru + 14); await sleep(3000) }, 300); c = await cur(A); const lv = {}; await openAt(); lv.open = await rmsOpen(A, 10); await backA();
   T('ค1 ฝนแรงขึ้นจนตกหนัก เกมบอก ฝนตกหนัก ครั้งเดียว ความดังของเสียงรอบตัวเพิ่มขึ้นอย่างน้อย 3 เดซิเบล แต่ไม่เกิน -20 เดซิเบล (ไม่กลบเสียงเท้าและเสียงอ่าน)', y.filter(t => t === 'ฝนตกหนัก').length === 1 && c.lv === 3 && lv.open - q0 >= 3 && lv.open < -20, { y, c, q0, lv });
   await sleep(45000); const ta = await A.ev('window.__THL'), tb = await B.ev('window.__THL'); const pair = ta.map(a => tb.find(b => b[0] === a[0] && Math.abs(b[1] - a[1]) < 1500)).filter(Boolean).length;
   T('ค2 ฝนหนักมีฟ้าร้องฟ้าผ่า สองเครื่องได้ยินครั้งเดียวกัน ไฟล์เดียวกัน ห่างกันไม่เกิน 1.5 วินาที', ta.length >= 2 && Math.abs(ta.length - tb.length) <= 1 && pair >= Math.min(ta.length, tb.length) - 1, { ta, tb });
