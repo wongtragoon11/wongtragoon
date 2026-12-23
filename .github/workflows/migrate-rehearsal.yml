@@ -1,0 +1,31 @@
+# ซ้อมย้ายข้อมูลเข้าเซิร์ฟเวอร์ไทย (รอบ 267 ขั้นที่ 3 ส่วนที่ 1) ทำงานเมื่อแก้ไฟล์ .github/migrate-rehearsal-now ในสาขา round267-s3 หรือ main
+# ใช้ไฟล์สำรองรายวันล่าสุดของคลังนี้ (ถอดรหัสด้วยความลับ BACKUP_PASSWORD ที่ผู้บงการใส่ไว้แล้ว) ไม่อ่าน Firebase ไม่แตะเครื่องเซิร์ฟเวอร์ไทย ไม่เก็บไฟล์ใดไว้
+# ผลอยู่ในหน้าสรุปของรอบที่รัน มีแต่ชื่อช่องกับตัวเลข
+name: ซ้อมย้ายข้อมูลเซิร์ฟเวอร์ไทย
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, round267-s3]
+    paths: ['.github/migrate-rehearsal-now']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: migrate-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ซ้อมย้าย
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/rehearse-migrate.sh
