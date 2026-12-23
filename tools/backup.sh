@@ -49,6 +49,8 @@ SAVES="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["saves"]
 SIZE="$(du -h "$OUT/backup-$STAMP.tar.gz.enc" | cut -f1)"
 { echo "## สำรองข้อมูล $STAMP"; echo "- สำรองสำเร็จ $ok ส่วน ล้มเหลว $fail ส่วน${failed:+ (}${failed# }${failed:+)}"; echo "- เซฟผู้เล่น $SAVES บัญชี"; echo "- ขนาดไฟล์เข้ารหัส $SIZE"; echo "- ข้ามข้อมูลชั่วคราว:${skipped}"; } >> "${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 echo "name=backup-$STAMP" >> "${GITHUB_OUTPUT:-/dev/null}"
+# รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง: ตัวย้ายวันย้ายจริง (server/deploy/migrate-live.sh) ขอโฟลเดอร์ข้อมูลที่เพิ่งดึงไว้ใช้ต่อด้วย KEEP_DIR (ต้องยังไม่มีอยู่) ปกติไม่ตั้ง ข้อมูลดิบถูกลบเหมือนเดิม
+if [ -n "${KEEP_DIR:-}" ] && [ "$fail" -eq 0 ]; then if [ -e "$KEEP_DIR" ]; then echo "::error::KEEP_DIR มีอยู่แล้ว"; rm -rf "$WORK"; exit 1; fi; mv "$DIR" "$KEEP_DIR"; fi
 rm -rf "$WORK"
 if [ "$fail" -gt 0 ]; then echo "::error::สำรองไม่ครบ $fail ส่วน:$failed"; exit 1; fi
 if [ "$SAVES" -lt 1 ]; then echo "::error::ไม่พบเซฟผู้เล่นในไฟล์สำรอง"; exit 1; fi

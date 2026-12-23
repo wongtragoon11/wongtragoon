@@ -1,0 +1,39 @@
+# เปิดการเขียนที่ Firebase คืน (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง ทางถอยหลังวันย้าย) ทำงานเมื่อแก้ไฟล์ .github/firebase-open-now ในสาขา main เท่านั้น
+# ใช้เมื่อต้องถอยกลับไปใช้ Firebase หลังปิดการเขียนไปแล้ว ทำเมื่อผู้บงการสั่งในแชตเท่านั้น เอากฎเดิมจากไฟล์แนบของรอบย้ายจริงล่าสุดที่เก็บไว้แบบเข้ารหัส ถอดรหัส แล้วส่งกลับขึ้นไปทั้งก้อน
+name: เปิดการเขียนที่ Firebase คืน
+on:
+  push:
+    branches: [main]
+    paths: ['.github/firebase-open-now']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deploy-thai
+  cancel-in-progress: false
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เปิดคืน
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT; F=""
+          for RUN in $(gh run list -R "$GITHUB_REPOSITORY" --workflow migrate-live.yml --limit 20 --json databaseId -q '.[].databaseId'); do
+            rm -rf "$W/a"; gh run download "$RUN" -R "$GITHUB_REPOSITORY" --dir "$W/a" >/dev/null 2>&1 || continue
+            F="$(find "$W/a" -type f -name 'firebase-rules-before-close.json.enc' | head -n 1)"; [ -z "$F" ] || break
+          done
+          [ -n "$F" ] || { echo "::error::ไม่พบไฟล์กฎเดิมในไฟล์แนบของรอบย้ายจริง"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$F" -out "$W/rules.json"
+          node --no-warnings server/deploy/fb-writes.js open "$W/rules.json"

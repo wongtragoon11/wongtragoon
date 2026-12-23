@@ -236,6 +236,71 @@ async function client(port, uid) {
     ok([s1, s2, s3].every(s => s.st === 1 && /ไม่ผ่าน:/.test(s.out)) && before.equals(fs.readFileSync(db)) && fs.readdirSync(dd).filter(f => /offsite/.test(f)).length === 0, 'ฏ7 ตัวถ่ายสำเนาปฏิเสธโฟลเดอร์ของบริการจริง ชื่อไฟล์ผิด และคำสั่งที่ไม่รู้จัก ฐานข้อมูลจริงไม่เปลี่ยน', [s1.out, s2.out, s3.out].map(x => x.slice(0, 70)));
   });
 
+  console.log('ฐ: เครื่องมือวันย้ายจริง (server/deploy/fb-writes.js server/src/merge-trial.js server/deploy/swap-live.sh)');
+  await sec('ฐ', async () => {
+    const http = require('http'), crypto = require('crypto');
+    const FW = path.join(ROOT, 'server', 'deploy', 'fb-writes.js'), SWP = path.join(ROOT, 'server', 'deploy', 'swap-live.sh');
+    const { closeWrites, countOpen } = require(FW), { mergeTrial } = require('../src/merge-trial');
+    const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.rules'), 'utf8')), realTxt = JSON.stringify(real), c0 = closeWrites(real);
+    const strip = n => { const o = {}; for (const k of Object.keys(n)) { if (k === '.write') continue; o[k] = n[k] && typeof n[k] === 'object' ? strip(n[k]) : n[k]; } return o; };
+    ok(c0.total > 20 && c0.open > 20 && countOpen(c0.rules) === 0 && c0.rules.rules['.write'] === false && deepEq(strip(c0.rules.rules), strip(real.rules)) && JSON.stringify(real) === realTxt && closeWrites(c0.rules).open === 0, 'ฐ1 ปิดกฎเขียนของไฟล์กฎจริง: ทุกจุดเป็นปิด กฎอ่านและกฎตรวจรูปคงเดิมทุกตัว ต้นฉบับไม่ถูกแก้ ปิดซ้ำได้ผลเดิม', { total: c0.total, open: c0.open });
+    ok([null, [], {}, { rules: 1 }, 'x'].every(v => thrown(() => closeWrites(v))) && closeWrites({ rules: { a: { '.read': true } } }).rules.rules['.write'] === false, 'ฐ2 กฎผิดรูปไม่ถูกปิดแบบเดา และกฎที่ไม่มีบรรทัดเขียนชั้นบนสุดได้บรรทัดปิดเพิ่ม');
+    // ตัวจำลองช่องตั้งกฎของฐานข้อมูล (รับเฉพาะรหัสลับที่ถูก)
+    const SEC = 'ลับ-' + Date.now(); let cur = realTxt, puts = 0, failPut = false;
+    const fb = http.createServer((q, s) => { const u = new URL(q.url, 'http://x'); if (u.pathname !== '/.settings/rules.json') { s.writeHead(404); return s.end('{}'); }
+      if (u.searchParams.get('auth') !== SEC) { s.writeHead(401); return s.end('{"error":"x"}'); }
+      if (q.method === 'GET') { s.writeHead(200); return s.end(cur); }
+      let b = ''; q.on('data', d => b += d); q.on('end', () => { if (failPut) { s.writeHead(400); return s.end('{}'); } try { JSON.parse(b); cur = b; puts++; s.writeHead(200); s.end('{"status":"ok"}'); } catch (e) { s.writeHead(400); s.end('{}'); } }); });
+    await new Promise(r => fb.listen(0, '127.0.0.1', r)); const U = 'http://127.0.0.1:' + fb.address().port;
+    const fw = (args, sec2) => new Promise(r => cp.execFile(process.execPath, ['--no-warnings', FW].concat(args), { encoding: 'utf8', timeout: 60000, env: Object.assign({}, process.env, { DB_URL: U, FIREBASE_DB_SECRET: sec2 === undefined ? SEC : sec2 }) }, (e, so, se) => r({ st: e ? (typeof e.code === 'number' ? e.code : 99) : 0, out: String(so || '') + String(se || '') })));
+    const keep = path.join(base, 'rules-before.json');
+    const w0 = await fw(['close', keep], 'ผิด'), w0b = await fw(['status'], '');
+    ok(w0.st === 1 && w0b.st === 1 && !fs.existsSync(keep) && cur === realTxt && puts === 0 && !new RegExp(SEC).test(w0.out + w0b.out) && !/auth=/.test(w0.out + w0b.out), 'ฐ3 รหัสลับผิดหรือไม่มี: ไม่สำเร็จ กฎไม่เปลี่ยน ไม่มีไฟล์ ผลที่พิมพ์ไม่มีรหัสลับ', w0.out.slice(-120));
+    const w1 = await fw(['status']), w2 = await fw(['close', keep]);
+    ok(w1.st === 0 && new RegExp('เปิดอยู่ ' + c0.open + ' จุด').test(w1.out) && w2.st === 0 && puts === 1 && countOpen(JSON.parse(cur)) === 0 && deepEq(JSON.parse(fs.readFileSync(keep, 'utf8')), real) && /อ่านกลับมาตรวจแล้วตรง/.test(w2.out) && !/auth\.uid|newData/.test(w2.out), 'ฐ4 ปิดการเขียน: กฎบนฐานข้อมูลปิดทุกจุด กฎเดิมถูกเก็บลงไฟล์ครบ ผลที่พิมพ์ไม่มีเนื้อกฎ', w2.out.slice(-160));
+    const w3 = await fw(['close', keep]), w3b = await fw(['status']);
+    ok(w3.st === 0 && puts === 1 && deepEq(JSON.parse(fs.readFileSync(keep, 'utf8')), real) && /ปิดอยู่แล้ว/.test(w3.out) && /เปิดอยู่ 0 จุด/.test(w3b.out), 'ฐ5 สั่งปิดซ้ำ: ไม่ส่งอะไร และไม่เขียนทับไฟล์กฎเดิมด้วยกฎที่ปิดแล้ว', w3.out.slice(-120));
+    const w4 = await fw(['open', path.join(base, 'ไม่มี.json')]); const closedF = path.join(base, 'closed.json'); fs.writeFileSync(closedF, cur); const w4b = await fw(['open', closedF]);
+    ok(w4.st === 1 && w4b.st === 1 && puts === 1 && countOpen(JSON.parse(cur)) === 0, 'ฐ6 เปิดคืนด้วยไฟล์ที่ไม่มี หรือไฟล์ที่เป็นกฎปิด: ไม่ทำ', [w4.out, w4b.out].map(x => x.slice(-80)));
+    const w5 = await fw(['open', keep]);
+    ok(w5.st === 0 && puts === 2 && deepEq(JSON.parse(cur), real) && /เปิดการเขียนที่ Firebase คืนแล้ว/.test(w5.out), 'ฐ7 เปิดคืน: กฎกลับมาตรงกับกฎเดิมทุกตัว', w5.out.slice(-120));
+    const keep2 = path.join(base, 'rules-before-2.json'); fs.writeFileSync(keep2, 'ของเดิมห้ามทับ'); const w6 = await fw(['close', keep2]); failPut = true; const keep3 = path.join(base, 'rules-before-3.json'), w7 = await fw(['close', keep3]); failPut = false;
+    ok(w6.st === 1 && fs.readFileSync(keep2, 'utf8') === 'ของเดิมห้ามทับ' && w7.st === 1 && puts === 2 && deepEq(JSON.parse(cur), real), 'ฐ8 มีไฟล์กฎเดิมอยู่แล้วแต่กฎยังเปิด: ไม่ทับไฟล์ และฐานข้อมูลไม่รับกฎใหม่: แจ้งไม่สำเร็จ กฎไม่เปลี่ยน', [w6.out, w7.out].map(x => x.slice(-80)));
+    await new Promise(r => fb.close(r));
+    // รวมเซฟช่วงทดลอง
+    const J9 = n => 'เซฟ' + n + 'x'.repeat(50), sv = (n, v) => ({ js: J9(n), st: 5, sv: v, dv: 'd', t: 1 });
+    const oldDb = newDb(), nwDb = newDb();
+    importDir(mkSrc({ 'saves.json': { UIDSECRETa: sv('ทดลองa', 9), ub: sv('ทดลองb', 4), uc: sv('ทดลองc', 2), ud: sv('ทดลองd', 7), ue: { st: 1, sv: 99 } }, 'market.json': { m1: { p: 1 } } }), oldDb);
+    const Rn = importDir(mkSrc({ 'saves.json': { UIDSECRETa: sv('ไฟa', 8), ub: sv('ไฟb', 4), uc: sv('ไฟc', 3), uz: sv('ไฟz', 1), ue: sv('ไฟe', 1) }, 'market.json': { m2: { p: 2 } }, 'ban.json': { u9: { by: 'a', t: 1 } } }), nwDb);
+    const oldBefore = readAll(oldDb), mg = cp.spawnSync(process.execPath, ['--no-warnings', path.join(ROOT, 'server', 'src', 'merge-trial.js'), oldDb, nwDb], { encoding: 'utf8', timeout: 60000 }), af = readAll(nwDb), mo = (mg.stdout || '') + (mg.stderr || '');
+    ok(Rn.ok && mg.status === 0 && af.v.saves.UIDSECRETa.js === J9('ทดลองa') && af.v.saves.UIDSECRETa.sv === 9 && af.v.saves.ub.js === J9('ไฟb') && af.v.saves.uc.js === J9('ไฟc') && af.v.saves.ud.js === J9('ทดลองd') && af.v.saves.uz.js === J9('ไฟz') && af.v.saves.ue.js === J9('ไฟe'), 'ฐ9 รวมเซฟช่วงทดลอง: เลขรุ่นเซฟมากกว่าใช้ของช่วงทดลอง เท่ากันหรือน้อยกว่าใช้ของ Firebase บัญชีที่ Firebase ไม่มีใช้ของช่วงทดลอง เซฟเสียถูกข้าม', mo.slice(-200));
+    ok(deepEq(af.v.market, { m2: { p: 2 } }) && af.v.ban.u9.by === 'a' && deepEq(readAll(oldDb).v, oldBefore.v) && /ช่วงทดลอง \(ใหม่กว่า\) 2 ใช้ของ Firebase 2 เซฟเสียข้าม 1/.test(mo) && !/SECRET|ทดลองa/.test(mo) && (!fs.existsSync(nwDb + '-wal') || fs.statSync(nwDb + '-wal').size === 0), 'ฐ10 ช่องอื่นไม่ถูกรวม ไฟล์ช่วงทดลองไม่ถูกแก้ ผลที่พิมพ์มีแต่ตัวเลข ไม่มีส่วนค้างนอกไฟล์หลัก', mo.slice(-200));
+    const mg2 = cp.spawnSync(process.execPath, ['--no-warnings', path.join(ROOT, 'server', 'src', 'merge-trial.js'), path.join(base, 'ไม่มี.db'), nwDb], { encoding: 'utf8' }); ok(mg2.status === 1 && deepEq(readAll(nwDb).v, af.v), 'ฐ11 ไม่พบไฟล์ช่วงทดลอง: หยุด ไฟล์ใหม่ไม่เปลี่ยน');
+    // สลับไฟล์ ด้วยตัวสั่งบริการจำลองที่เปิดโปรแกรมเซิร์ฟเวอร์ตัวจริง
+    const sw = path.join(base, 'sw'), live = path.join(sw, 'live'), stage = path.join(sw, 'x-stage'), bak = path.join(sw, 'bak'), stf = path.join(sw, 'state'), pidf = path.join(sw, 'pid'), failf = path.join(sw, 'failstart'); [live, stage, bak].forEach(d => fs.mkdirSync(d, { recursive: true }));
+    const pp = http.createServer(); await new Promise(r => pp.listen(0, '127.0.0.1', r)); const port = pp.address().port; await new Promise(r => pp.close(r));
+    const ctl = path.join(sw, 'systemctl'); fs.writeFileSync(ctl, '#!/usr/bin/env bash\ncase "$1" in\n is-active) cat "' + stf + '" 2>/dev/null || echo inactive;;\n stop) if [ -f "' + pidf + '" ]; then kill "$(cat "' + pidf + '")" 2>/dev/null || true; rm -f "' + pidf + '"; fi; echo inactive > "' + stf + '";;\n start) if [ -f "' + failf + '" ]; then exit 1; fi; TH_TEST_AUTH=1 TH_HOST=127.0.0.1 TH_PORT=' + port + ' TH_DATA_DIR="' + live + '" setsid "' + process.execPath + '" --no-warnings "' + path.join(ROOT, 'server', 'src', 'server.js') + '" >/dev/null 2>&1 & echo $! > "' + pidf + '"; echo active > "' + stf + '";;\n daemon-reload) ;;\nesac\n', { mode: 0o755 });
+    const E = { STAGE_DIR: stage, LIVE_DIR: live, BAK_DIR: bak, RUN_USER: '', SYSTEMCTL: ctl, PORT: String(port), UNIT_DIR: path.join(sw, 'ไม่มีโฟลเดอร์นี้') };
+    const run = (act, env) => new Promise(r => cp.execFile('bash', [SWP], { encoding: 'utf8', timeout: 120000, env: Object.assign({}, process.env, E, { ACT: act }, env || {}) }, (e, so, se) => r({ st: e ? (typeof e.code === 'number' ? e.code : 99) : 0, out: String(so || '') + String(se || '') })));
+    const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'), up = async () => { try { const r = await fetch('http://127.0.0.1:' + port + '/status', { signal: AbortSignal.timeout(1500) }); return (await r.json()).ok === true; } catch (e) { return false; } };
+    const rest = async p2 => { try { const r = await fetch('http://127.0.0.1:' + port + '/' + p2 + '.json', { signal: AbortSignal.timeout(3000) }); return r.status; } catch (e) { return -1; } };
+    fs.copyFileSync(oldDb, path.join(live, 'game.db')); const oldSha = sha(path.join(live, 'game.db'));
+    const st0 = await run('start'), u0 = await up(), x1 = (() => { fs.copyFileSync(nwDb, path.join(stage, 'game.db')); return 1; })(), want = sha(nwDb);
+    const a1 = await run('swap', { WANT_SHA: want, WANT_ROWS: String(af.n) });
+    ok(st0.st === 0 && u0 && x1 && a1.st === 1 && /ไม่ผ่าน: บริการยังทำงานอยู่/.test(a1.out) && sha(path.join(live, 'game.db')) !== want && fs.existsSync(path.join(stage, 'game.db')) && fs.readdirSync(bak).length === 0 && (await up()), 'ฐ12 สลับตอนบริการยังทำงาน: ไม่ทำ ไฟล์ไม่ถูกแตะ บริการยังตอบ', a1.out.slice(-120));
+    const a2 = await run('stop'), u2 = await up();
+    const a3 = await run('swap', { WANT_SHA: 'a'.repeat(64), WANT_ROWS: String(af.n) }), a3b = await run('swap', { WANT_SHA: want }), a3c = await run('swap', { WANT_SHA: want, WANT_ROWS: '1', STAGE_DIR: live }), a3d = await run('ลบทุกอย่าง');
+    ok(a2.st === 0 && u2 === false && [a3, a3b, a3c, a3d].every(a => a.st === 1 && /ไม่ผ่าน:/.test(a.out)) && fs.existsSync(path.join(live, 'game.db')) && fs.existsSync(path.join(stage, 'game.db')) && fs.readdirSync(bak).length === 0 && (await up()) === false, 'ฐ13 หยุดบริการได้ และลายนิ้วมือไม่ตรง ไม่บอกจำนวนแถว โฟลเดอร์พักผิด คำสั่งที่ไม่รู้จัก: ไม่สลับ ไม่เปิดบริการ ไฟล์อยู่ครบ', [a3.out, a3b.out, a3c.out, a3d.out].map(x => x.slice(0, 60)));
+    fs.writeFileSync(failf, '1'); const a4 = await run('swap', { WANT_SHA: want, WANT_ROWS: String(af.n) }); fs.rmSync(failf);
+    const bk4 = fs.readdirSync(bak), kept4 = bk4.length === 1 ? fs.readdirSync(path.join(bak, bk4[0])) : [];
+    ok(a4.st === 1 && /ไม่ผ่าน: เปิดบริการไม่ได้/.test(a4.out) && /คืนไฟล์เดิมแล้ว/.test(a4.out) && sha(path.join(live, 'game.db')) === oldSha && kept4.includes('new-game.db') && sha(path.join(bak, bk4[0], 'new-game.db')) === want && (await up()) === false, 'ฐ14 เปิดบริการไม่ขึ้นหลังสลับ: คืนไฟล์เดิมเข้าที่ ไฟล์ใหม่ถูกเก็บไว้ไม่ลบ บริการยังหยุดอยู่ (ไม่เปิดด้วยฐานข้อมูลช่วงทดลอง)', a4.out.slice(-200));
+    fs.mkdirSync(stage, { recursive: true }); fs.copyFileSync(nwDb, path.join(stage, 'game.db'));
+    const a5 = await run('swap', { WANT_SHA: want, WANT_ROWS: String(af.n) }), u5 = await up(), bk5 = fs.readdirSync(bak).filter(d => d !== bk4[0]), keptOld = bk5.length === 1 && fs.existsSync(path.join(bak, bk5[0], 'game.db')) ? readAll(path.join(bak, bk5[0], 'game.db')) : { v: null };
+    const S5 = await client(port, 'ub'), g5 = await S5.m.get(S5.r('saves/ub/js')); S5.m.thaiClose();
+    ok(a5.st === 0 && /ผ่าน: สลับไฟล์แล้ว/.test(a5.out) && u5 && g5.val() === J9('ไฟb') && keptOld.v && keptOld.v.saves.ub.js === J9('ทดลองb') && !fs.existsSync(path.join(stage, 'game.db')) && !/SECRET/.test(a5.out), 'ฐ15 สลับสำเร็จ: บริการเปิดด้วยไฟล์ใหม่ ผู้เล่นอ่านเซฟของตัวเองจากไฟล์ใหม่ได้ ไฟล์เดิมถูกเก็บไว้ครบ ไม่ถูกลบ', a5.out.slice(-200));
+    const a6 = await run('stop'); ok(a6.st === 0 && (await up()) === false && (await rest('saves')) === -1, 'ฐ16 หยุดบริการหลังทดสอบ ไม่เหลือโปรแกรมค้าง');
+  });
+
   fs.rmSync(base, { recursive: true, force: true });
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);
   process.exit(fail ? 1 : 0);

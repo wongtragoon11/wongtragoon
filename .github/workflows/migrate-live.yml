@@ -1,0 +1,49 @@
+# ย้ายข้อมูลวันย้ายจริง หรือซ้อมทั้งลำดับ (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง) ทำงานเมื่อแก้ไฟล์ .github/migrate-live-now
+# บรรทัดแรกของไฟล์นั้นเป็นคำว่า live และอยู่ในสาขา main = ย้ายจริง (ทำเมื่อผู้บงการสั่งในแชตเท่านั้น ต้องส่งพร้อมเกมรุ่นทุกเครื่องใช้เซิร์ฟเวอร์ไทยในคราวเดียว)
+# กรณีอื่นทั้งหมด = ซ้อม: ดึงข้อมูลล่าสุดจาก Firebase ย้าย ส่งขึ้นโฟลเดอร์พัก ตรวจ แล้วลบ ไม่หยุดบริการ ไม่สลับไฟล์ ไม่แตะกฎบน Firebase
+# ใช้ความลับ FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว ผลที่พิมพ์มีแต่ตัวเลข ลำดับและทางถอยอยู่ในหัวไฟล์ server/deploy/migrate-live.sh
+name: ย้ายข้อมูลขึ้นเซิร์ฟเวอร์ไทย
+on:
+  push:
+    branches: [main, round267-s3]
+    paths: ['.github/migrate-live-now']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deploy-thai
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TH_SSH_HOST: 165.101.65.23
+      TH_PUBLIC_URL: https://165-101-65-23.sslip.io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: m
+        name: ย้ายหรือซ้อม
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          sudo apt-get install -y -qq sshpass >/dev/null
+          MODE=rehearse
+          if [ "$(head -n 1 .github/migrate-live-now | tr -d '[:space:]')" = "live" ] && [ "$GITHUB_REF_NAME" = "main" ]; then MODE=live; fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          MODE="$MODE" OUT=out bash server/deploy/migrate-live.sh
+      - name: เก็บสำเนา Firebase ก่อนย้ายและกฎเดิม 30 วัน
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: migrate-${{ steps.m.outputs.mode }}-${{ github.run_id }}
+          path: out/*.enc
+          retention-days: 30
+          if-no-files-found: ignore
