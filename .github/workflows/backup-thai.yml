@@ -1,0 +1,46 @@
+# สำรองฐานข้อมูลของเซิร์ฟเวอร์ไทยออกนอกเครื่องทุกวัน 03:37 เวลาไทย (เข้ารหัส เก็บ 30 วัน) (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ข)
+# สั่งเองได้โดยแก้ไฟล์ .github/backup-thai-now ถ่ายสำเนาโดยไม่หยุดบริการ ใช้ความลับ BACKUP_PASSWORD และ TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว
+# ตารางเวลารายวันเริ่มทำงานเมื่อไฟล์นี้อยู่ในสาขา main
+name: สำรองเซิร์ฟเวอร์ไทยทุกวัน
+on:
+  schedule:
+    - cron: '37 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, round267-s3]
+    paths: ['.github/backup-thai-now']
+permissions:
+  contents: read
+concurrency:
+  group: deploy-thai
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TH_SSH_HOST: 165.101.65.23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: b
+        name: สำรองและเข้ารหัส
+        env:
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          sudo apt-get install -y -qq sshpass >/dev/null
+          bash server/deploy/backup-offsite.sh
+      - name: เก็บไฟล์สำรอง 30 วัน
+        if: ${{ always() && steps.b.outputs.name != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.b.outputs.name }}
+          path: out/*.enc
+          retention-days: 30
+          if-no-files-found: error

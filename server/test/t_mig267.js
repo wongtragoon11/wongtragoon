@@ -212,6 +212,30 @@ async function client(port, uid) {
     const z = await sc('clean'); ok(z.st === 0 && !fs.existsSync(stage) && fs.readFileSync(path.join(live, 'game.db'), 'utf8') === 'ของจริงห้ามแตะ' && fs.readdirSync(live).length === 1, 'ฎ9 ลบโฟลเดอร์พักได้ ไฟล์ของบริการจริงไม่ถูกแตะตลอดทั้งชุด', z.out.slice(-120));
   });
 
+  console.log('ฏ: สำรองฐานข้อมูลออกนอกเครื่อง (server/deploy/backup-offsite.sh และ snap-live.sh)');
+  await sec('ฏ', async () => {
+    const BO = path.join(ROOT, 'server', 'deploy', 'backup-offsite.sh'), SL = path.join(ROOT, 'server', 'deploy', 'snap-live.sh'), PW = 'รหัสทดสอบ-' + Date.now();
+    const run = (file, env, cwd) => new Promise(r => cp.execFile('bash', [file], { encoding: 'utf8', timeout: 90000, cwd: cwd || base, env: Object.assign({}, process.env, env) }, (e, so, se) => r({ st: e ? (typeof e.code === 'number' ? e.code : 99) : 0, out: String(so || '') + String(se || '') })));
+    const JB = JSON.stringify({ name: 'ทดสอบ', big: 'ข'.repeat(20000) }); const dd = path.join(base, 'bk-data'); fs.mkdirSync(dd); const db = path.join(dd, 'game.db');
+    const R = importDir(mkSrc({ 'saves.json': { UIDSECRET1: { js: 'VALSECRET' + 'x'.repeat(4000), st: 5, sv: 1, dv: 'd', t: 1 }, ub: { js: JB, st: 5, sv: 1, dv: 'd1', t: 1700000000000 } }, 'ban.json': { u9: { by: 'a', t: 1 } } }), db);
+    const S = createServer({ port: 0, testAuth: true, flushMs: 10, dataFile: db }); const port = await S.listen(); const A = await client(port, 'ub');
+    await A.m.set(A.r('saves/ub'), { js: JB + '2', st: 5, sv: 2, dv: 'd1', t: A.m.serverTimestamp() });
+    const out = path.join(base, 'bk-out'), r1 = await run(BO, { BACKUP_PASSWORD: PW, LOCAL_DB: db, OUT: out, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' });
+    const encs = fs.existsSync(out) ? fs.readdirSync(out).filter(f => /^thai-db-\d{4}-\d\d-\d\d_\d{4}\.db\.gz\.enc$/.test(f)) : [];
+    ok(R.ok && r1.st === 0 && encs.length === 1 && new RegExp('สำรองเซิร์ฟเวอร์ไทยสำเร็จ .* จำนวนแถว ' + R.rows + ' ').test(r1.out) && /ถอดรหัสกลับแล้วตรง/.test(r1.out) && !/SECRET/.test(r1.out), 'ฏ1 สำรองขณะเซิร์ฟเวอร์เปิดฐานข้อมูลอยู่ ได้ไฟล์เข้ารหัส ผลที่พิมพ์ไม่มีรหัสบัญชีหรือค่า', r1.out.slice(-300));
+    const g = await A.m.get(A.r('saves/ub/sv')); ok(g.val() === 2 && S.rules.errs === 0, 'ฏ2 เซิร์ฟเวอร์ยังทำงานปกติหลังถ่ายสำเนา');
+    A.m.thaiClose(); await S.close();
+    const rest = path.join(base, 'restored.db'), enc = encs.length ? path.join(out, encs[0]) : '';
+    const d1 = cp.spawnSync('bash', ['-c', 'openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$1" | gunzip > "$2"', 'x', enc, rest], { env: Object.assign({}, process.env, { BACKUP_PASSWORD: PW }), encoding: 'utf8' });
+    const back = d1.status === 0 ? readAll(rest) : { v: null, n: -1 };
+    ok(back.n === R.rows && back.v && back.v.saves.ub.js === JB + '2' && back.v.saves.ub.sv === 2 && back.v.saves.UIDSECRET1.st === 5 && back.v.ban.u9.by === 'a', 'ฏ3 ถอดรหัสไฟล์สำรองแล้วได้ฐานข้อมูลครบ รวมค่าที่เขียนก่อนถ่ายสำเนา', back.n);
+    const buf = enc ? fs.readFileSync(enc) : Buffer.alloc(0); ok(buf.length > 16 && buf.indexOf('VALSECRET') < 0 && buf.indexOf('SQLite format') < 0, 'ฏ4 ไฟล์สำรองอ่านตรงๆ ไม่ได้ (เข้ารหัสแล้ว)');
+    const r2 = await run(BO, { BACKUP_PASSWORD: '', LOCAL_DB: db, OUT: path.join(base, 'bk-out2') }); ok(r2.st === 1 && /BACKUP_PASSWORD/.test(r2.out) && !fs.existsSync(path.join(base, 'bk-out2')), 'ฏ5 ไม่มีรหัสผ่านไฟล์สำรอง หยุดและไม่สร้างไฟล์', r2.out.slice(-120));
+    const r3 = await run(BO, { BACKUP_PASSWORD: PW, LOCAL_DB: path.join(base, 'ไม่มีไฟล์.db'), OUT: path.join(base, 'bk-out3') }); ok(r3.st === 1 && (!fs.existsSync(path.join(base, 'bk-out3')) || fs.readdirSync(path.join(base, 'bk-out3')).length === 0), 'ฏ6 ไม่พบฐานข้อมูล หยุดและไม่เหลือไฟล์สำรองปลอม', r3.out.slice(-160));
+    const before = fs.readFileSync(db), s1 = await run(SL, { ACT: 'snap', LIVE_DB: db, SNAP_DB: path.join(dd, 'offsite-tmp.db'), NODE_BIN: process.execPath, RUN_USER: '' }), s2 = await run(SL, { ACT: 'snap', LIVE_DB: db, SNAP_DB: path.join(base, 'ชื่ออื่น.db'), NODE_BIN: process.execPath, RUN_USER: '' }), s3 = await run(SL, { ACT: 'ลบ', LIVE_DB: db, SNAP_DB: path.join(base, 'offsite-tmp.db'), NODE_BIN: process.execPath, RUN_USER: '' });
+    ok([s1, s2, s3].every(s => s.st === 1 && /ไม่ผ่าน:/.test(s.out)) && before.equals(fs.readFileSync(db)) && fs.readdirSync(dd).filter(f => /offsite/.test(f)).length === 0, 'ฏ7 ตัวถ่ายสำเนาปฏิเสธโฟลเดอร์ของบริการจริง ชื่อไฟล์ผิด และคำสั่งที่ไม่รู้จัก ฐานข้อมูลจริงไม่เปลี่ยน', [s1.out, s2.out, s3.out].map(x => x.slice(0, 70)));
+  });
+
   fs.rmSync(base, { recursive: true, force: true });
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);
   process.exit(fail ? 1 : 0);
