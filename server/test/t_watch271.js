@@ -1,7 +1,8 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 30 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 32 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
+const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
 const { createServer } = require('../src/server');
 const watch = require('../src/watch');
@@ -57,6 +58,8 @@ const M = 60000;
   await put(A, 'devA1', { p: ['เรื่องที่มีทุกรุ่น'], e: { b: '1797999124051' } }); await put(B, 'devB1', { p: ['เรื่องที่มีทุกรุ่น', 'เรื่องเฉพาะรุ่นใหม่'] }); w = run();
   ok(w.nb === 3 && w.old === 1 && W.P.get('p|เรื่องที่มีทุกรุ่น').b === '1797999124051' && W.P.get('p|เรื่องเฉพาะรุ่นใหม่').b === '1798056677814' && w.top.filter(a => a.k === 'p').length === 3 && w.top.filter(a => a.k === 'p' && !a.nb).length === 1, 'ข7 แยกได้ว่าเรื่องไหนพบเฉพาะเกมรุ่นล่าสุด', [w.nb, w.old, w.top]);
 
+  { const n0 = w.neu; await put(Cc, 'devC1', { p: ['ก: ตัวเดินเวลาหยุดทำงาน', 'ข: ลูปเกมหยุดทำงาน', 'ค: ตัวซิงก์หยุดทำงานเกิน 90 วินาที', 'ออนไลน์: เรดาร์ไม่ส่งตำแหน่งเกิน 2 นาที'] }); w = run(); ok(w.neu === n0 && w.frz === 1, 'ข8 หน้าเกมถูกพักทั้งหน้า ไม่นับเป็นปัญหาใหม่หลายเรื่อง นับแยก', [n0, w.neu, w.frz]); }
+
   console.log('ค: คำขอที่ถูกปฏิเสธ');
   await rejects(A.m.set(A.r('saves/uidBBBBBBBBBBBBBBBB'), { js: '{"a":1}', st: 1, sv: 1, t: { '.sv': 'timestamp' } })); await rejects(A.m.get(A.r('saves/uidBBBBBBBBBBBBBBBB'))); await rejects(A.m.set(A.r('nosuchplace/x'), 1)); w = run();
   ok(JSON.stringify(w.den.saves) === '[2,1]' && JSON.stringify(w.den.other) === '[1,1]' && !w.warn.some(x => /ถูกปฏิเสธ/.test(x)), 'ค1 นับแยกตามช่อง ชื่อช่องที่ไม่มีในกฎรวมเป็น other คนเดียวไม่กี่ครั้งไม่เตือน', w.den);
@@ -66,7 +69,7 @@ const M = 60000;
 
   console.log('ง: ตัวเซิร์ฟเวอร์เอง');
   ok(w.bk === 9999 && w.warn.includes('ยังไม่มีไฟล์สำรองบนเครื่อง'), 'ง1 ไม่มีไฟล์สำรองเลย เตือน', w.warn);
-  const f = path.join(bk, 'game-20261224.db.gz'); fs.writeFileSync(f, 'x'); W.bkT = 0; w = run(); ok(w.bk === 0 && !w.warn.some(x => /สำรอง/.test(x)), 'ง2 มีไฟล์สำรองใหม่ ไม่เตือน', w.bk);
+  const f = path.join(bk, 'game-20261224.db.gz'); fs.writeFileSync(path.join(bk, 'game-20261223.db.gz'), 'x'); fs.writeFileSync(f, 'x'.repeat(2000)); W.bkT = 0; w = run(); ok(w.bk === 0 && !w.warn.some(x => /สำรอง/.test(x)), 'ง2 มีไฟล์สำรองใหม่ ไม่เตือน', w.bk);
   fs.utimesSync(f, new Date(Date.now() - 40 * 3600000), new Date(Date.now() - 40 * 3600000)); W.bkT = 0; w = run(); ok(w.bk === 40 && w.warn.includes('ไฟล์สำรองล่าสุดเก่า 40 ชั่วโมง'), 'ง3 ไฟล์สำรองเก่าเกิน 30 ชั่วโมง เตือน', w.warn);
   W.onErr('op error set TypeError: x'); w = run(); ok(w.err === 1 && w.warn.includes('โปรแกรมเซิร์ฟเวอร์ผิดพลาด 1 ครั้ง') && w.free > 0, 'ง4 โปรแกรมเซิร์ฟเวอร์ผิดพลาด เตือน', w.warn);
   const F = []; for (let i = 0; i < 9; i++) { const c = {}; F.push(c); S.S.conns.add(c); } run(); F.forEach(c => S.S.conns.delete(c)); [A, B, Cc].forEach(c => c.m.thaiClose()); await sleep(80); w = run(); ok(w.warn.some(x => /^ผู้เล่นหายไปพร้อมกัน จาก 13 เหลือ 1 เครื่อง$/.test(x)), 'ง5 ผู้เล่นหายไปพร้อมกัน เตือน', w.warn);
@@ -85,6 +88,12 @@ const M = 60000;
   ok(w.ok === 1 && W2.st.bad === 0 && logs.length === 0, 'ฉ1 รายงานรูปผิดไม่ทำให้ตัวตรวจพัง', [W2.st, logs]);
   { const L = i => [{ p: ['devdiag', 'u' + i, 'dev' + i], v: rep('dev' + i, { p: ['แบบ ' + String.fromCharCode(0x0E01 + i % 40) + String.fromCharCode(0x0E01 + (i / 40 | 0) % 40) + String.fromCharCode(0x0E01 + (i / 1600 | 0) % 40)] }) }]; const t0 = process.hrtime.bigint(); for (let i = 0; i < 2600; i++) W2.onWrite(L(i)); const t1 = process.hrtime.bigint(); let mx = 0; for (let i = 0; i < 12; i++) { const a = process.hrtime.bigint(); W2.tick(); mx = Math.max(mx, Number(process.hrtime.bigint() - a) / 1e6); } w = S.status().watch;
     ok(W2.Q.length === 0 && w.full === 600 && W2.P.size <= 3000 && Number(t1 - t0) / 1e6 < 200 && mx < 60, 'ฉ2 รายงาน 2,600 เครื่องพร้อมกัน ไม่ค้าง รอบละไม่เกิน 60 มิลลิวินาที', [W2.Q.length, w.full, W2.P.size, Number(t1 - t0) / 1e6, mx]); console.log('   รอบตรวจที่ช้าที่สุด ' + mx.toFixed(1) + ' มิลลิวินาที'); }
+  console.log('ช: ตัวสำรองรายวันบนเครื่อง (server/deploy/backup-daily.sh)');
+  { const big = 'ก'.repeat(3000); for (let i = 0; i < 40; i++) S.engine.write(null, Array.from({ length: 250 }, (_, j) => ({ p: ['svbak', 'u' + i, 'k' + j], v: big })), { admin: true }); let n = 0; const wr = setInterval(() => { S.engine.write(null, [{ p: ['svbak', 'u' + n % 40, 'k' + n % 250], v: big + n }], { admin: true }); n++; }, 5); // ผู้เล่นเขียนตลอดเวลาที่สำรอง
+    const out = path.join(dir, 'bk2'); fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'game-20250101.db.gz'), 'เก่า'); fs.utimesSync(path.join(out, 'game-20250101.db.gz'), new Date(Date.now() - 20 * 86400000), new Date(Date.now() - 20 * 86400000));
+    const r = await new Promise(res => execFile('bash', [path.join(ROOT, 'server/deploy/backup-daily.sh')], { timeout: 60000, env: Object.assign({}, process.env, { BK_DIR: out, LIVE_DB: path.join(dir, 'game.db'), NODE_BIN: process.execPath, RUN_USER: '' }) }, (e, so, se) => res({ e: e ? String(e.code || e.signal) : '', so, se }))); clearInterval(wr);
+    const f = fs.readdirSync(out); let back = null; try { fs.writeFileSync(path.join(dir, 'back.db'), zlib.gunzipSync(fs.readFileSync(path.join(out, f[0])))); const d = new DatabaseSync(path.join(dir, 'back.db')); back = [Object.values(d.prepare('PRAGMA integrity_check').get())[0], d.prepare('SELECT count(*) AS n FROM kv').get().n]; d.close(); } catch (e) { back = String(e); }
+    ok(!r.e && n > 20 && f.length === 1 && /^game-\d{8}\.db\.gz$/.test(f[0]) && back[0] === 'ok' && back[1] >= 10000, 'ช1 สำรองจบได้ขณะผู้เล่นเขียนตลอด เปิดกลับสมบูรณ์ ไม่เหลือไฟล์ชั่วคราว ลบไฟล์เก่าเกิน 14 วัน', [r, n, f, back]); }
   W2.stop(); D.m.thaiClose(); O.m.thaiClose(); await S.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });

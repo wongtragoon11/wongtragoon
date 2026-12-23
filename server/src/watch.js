@@ -62,11 +62,12 @@ class Watch {
       let e = this.P.get(key); if (!e) { if (this.P.size >= PMAX) this.prune(true); this.P.set(key, e = { k, m, a: t, z: t, d: new Map(), old: old ? 1 : 0, b }); }
       if (b && (!e.b || b < e.b)) e.b = b; if (old && !quiet) return; if (t > e.z) e.z = t; e.d.delete(id); e.d.set(id, t); if (e.d.size > 300) e.d.delete(e.d.keys().next().value);
     };
-    for (const m of list(R.p)) if (typeof m === 'string') put('p', m, quiet);
+    // หน้าเกมถูกพักทั้งหน้า (จอดับ สลับแอป เครื่องค้าง): ตัวจับเวลาทุกตัวฟ้องพร้อมกัน เป็นเรื่องเดียว ไม่ใช่สิบเรื่อง (B269-11) นับแยกใน frz
+    const L = list(R.p).filter(m => typeof m === 'string'), frz = L.filter(m => /หยุดทำงาน/.test(m)).length >= 3; for (const m of L) put('p', m, quiet || frz);
     const ev = (k, a, m) => { const s = code(k + str(a.t) + '|' + str(a.n) + '|' + m); sg.add(s); if (last && last.sg.has(s)) return; put(k, m, quiet || (k === 'g' && !last && !(Math.abs(a.t - R.t) < 10 * MIN))); }; // บันทึกบั๊กของเครื่องเก็บข้ามวัน ครั้งแรกที่เห็นเครื่องนี้ เรื่องเก่ากว่า 10 นาทีถือเป็นของเดิม
     for (const a of list(R.x)) if (a && typeof a === 'object' && typeof a.m === 'string') ev('x', a, a.m);
     for (const a of list(R.g)) if (a && typeof a === 'object') ev('g', a, str(a.s) + ' ' + str(a.m));
-    this.D.delete(id); this.D.set(id, { t, b, s: stuck(R.s) ? 1 : 0, p: [...seen].some(k => k[0] !== 'g') ? 1 : 0, sg }); if (this.D.size > 3000) this.D.delete(this.D.keys().next().value); this.st.n++; if (!quiet) this.dirty = true;
+    this.D.delete(id); this.D.set(id, { t, b, s: stuck(R.s) ? 1 : 0, p: [...seen].some(k => k[0] !== 'g') ? 1 : 0, f: frz ? 1 : 0, sg }); if (this.D.size > 3000) this.D.delete(this.D.keys().next().value); this.st.n++; if (!quiet) this.dirty = true;
   }
   prune(hard) {
     const now = this.o.now(), keep = hard ? 2 * 1440 * MIN : 14 * 1440 * MIN;
@@ -96,7 +97,7 @@ class Watch {
   hot() { const now = this.o.now(), O = []; for (const e of this.P.values()) { if (now - e.z > WIN) continue; const D = [...e.d].filter(x => now - x[1] <= WIN); if (!D.length) continue; const U = new Set(D.map(x => x[0].split('/')[0])); O.push({ c: code(e.k + '|' + e.m), k: e.k, e, d: D.length, u: U.size, neu: !e.old && now - e.a <= WIN ? 1 : 0, al: !e.old && now - e.a <= WIN && U.size >= need(e.k, e.m) ? 1 : 0 }); } const x = e => (e.k === 'g' ? 1 : 0); return O.sort((a, b) => b.al - a.al || b.neu - a.neu || x(a) - x(b) || b.d - a.d || b.e.z - a.e.z); }
   denied() { const o = {}; for (const m of this.den.values()) for (const [k, e] of m) { const a = o[k] || (o[k] = { n: 0, u: new Set() }); a.n += e.n; e.u.forEach(u => a.u.add(u)); } const r = {}; for (const k of Object.keys(o)) r[k] = [o[k].n, o[k].u.size]; return r; }
   bkAge() { if (!this.o.backupDir) return -1; const now = Date.now(); if (this.bkT && now - this.bkT < 5 * MIN) return this.bkV; this.bkT = now; return this.bkV = this.bkRead(); }
-  bkRead() { try { let m = 0; for (const f of fs.readdirSync(this.o.backupDir)) if (/^game-.*\.gz$/.test(f)) m = Math.max(m, fs.statSync(path.join(this.o.backupDir, f)).mtimeMs); return m ? +((Date.now() - m) / 3600000).toFixed(1) : 9999; } catch (e) { return -1; } }
+  bkRead() { try { let m = 0; for (const f of fs.readdirSync(this.o.backupDir)) if (/^game-.*\.gz$/.test(f)) { const t = fs.statSync(path.join(this.o.backupDir, f)); if (t.size > 1024) m = Math.max(m, t.mtimeMs); } return m ? +((Date.now() - m) / 3600000).toFixed(1) : 9999; } catch (e) { return -1; } }
   free() { if (!this.o.diskDir) return -1; try { const s = fs.statfsSync(this.o.diskDir); return Math.round(s.bavail / s.blocks * 100); } catch (e) { return -1; } }
   sum() {
     const now = this.o.now(), H = this.hot(), den = this.denied(), W = [], live = [...this.D.values()].filter(d => now - d.t <= WIN), nb = live.reduce((a, d) => d.b > a ? d.b : a, '');
@@ -108,7 +109,7 @@ class Watch {
     if (pk >= 8 && conns <= pk / 4) W.push('ผู้เล่นหายไปพร้อมกัน จาก ' + pk + ' เหลือ ' + conns + ' เครื่อง');
     if (this.errs.length) W.push('โปรแกรมเซิร์ฟเวอร์ผิดพลาด ' + this.errs.length + ' ครั้ง'); if (lp >= 200) W.push('เซิร์ฟเวอร์หน่วง ' + lp + ' มิลลิวินาที');
     if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง');
-    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
+    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, frz: live.filter(d => d.f).length, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
   }
   // หน้าสถานะเปิดได้ทุกคน จึงส่งผลที่คิดไว้แล้วจากรอบล่าสุด ไม่คิดใหม่ทุกครั้งที่มีคนเปิด at คือเวลาที่คิด ถ้าเก่าเกิน 1 นาทีแปลว่าตัวตรวจหยุด
   status() { return this.out ? this.out.o : { ok: 0, at: 0 }; }
