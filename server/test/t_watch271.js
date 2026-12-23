@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 33 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 34 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
@@ -25,7 +25,7 @@ const M = 60000;
   const A = await client(port, 'uidAAAAAAAAAAAAAAAA'), B = await client(port, 'uidBBBBBBBBBBBBBBBB'), O = await client(port, OWNER);
   const put = (C, d, o) => C.m.set(C.r('devdiag/' + C.uid + '/' + d), rep(d, o));
   await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] }); await put(O, 'thaiserver', { p: ['แถวเก่าของเซิร์ฟเวอร์เอง'] });
-  const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
+  const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, learn: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
   const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); return S.status().watch; };
 
   console.log('ก: รายงานจากเครื่องผู้เล่น');
@@ -75,15 +75,17 @@ const M = 60000;
   const F = []; for (let i = 0; i < 9; i++) { const c = {}; F.push(c); S.S.conns.add(c); } run(); F.forEach(c => S.S.conns.delete(c)); [A, B, Cc].forEach(c => c.m.thaiClose()); await sleep(80); w = run(); ok(w.warn.some(x => /^ผู้เล่นหายไปพร้อมกัน จาก 13 เหลือ 1 เครื่อง$/.test(x)), 'ง5 ผู้เล่นหายไปพร้อมกัน เตือน', w.warn);
   { w = run(); const boot = w.boot; const t0 = Date.now(); while (Date.now() - t0 < 400); await sleep(60); W.lag.length = 0; w = run(); ok(boot > 0 && w.boot === boot && w.lag[1] >= 300 && w.lag[1] < 900, 'ง6 เซิร์ฟเวอร์ค้าง 0.4 วินาที วัดได้', w.lag); }
 
-  { const or = S.engine.read; S.engine.read = function (...a) { const t = Date.now(); while (Date.now() - t < 70); return or.apply(this, a); }; await O.m.get(O.r('saves/uidAAAAAAAAAAAAAAAA')); S.engine.read = or; w = run(); w.slow = w.slow.filter(x => !['commit', 'gc', 'flush', 'drop'].includes(x[0])); ok(w.slow.length === 1 && w.slow[0][0] === 'get saves' && w.slow[0][1] >= 60 && w.slow[0][2] === 1, 'ง7 บอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะคำขอช่องไหน', w.slow); }
+  { const or = S.engine.read; S.engine.read = function (...a) { const t = Date.now(); while (Date.now() - t < 70); return or.apply(this, a); }; await O.m.get(O.r('saves/uidAAAAAAAAAAAAAAAA')); S.engine.read = or; w = run(); w.slow = w.slow.filter(x => !['commit', 'gc', 'flush', 'drop'].includes(x[0])); ok(w.slow.length === 1 && w.slow[0][0] === 'get saves' && w.slow[0][1] >= 60 && w.slow[0][2] === 1 && w.why.run === 1, 'ง7 บอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะคำขอช่องไหน และเพราะโปรแกรมเราทำงานเอง ไม่ใช่รอดิสก์', [w.slow, w.why, W.why]); }
 
   console.log('จ: แถวของเซิร์ฟเวอร์ในเมนูของผู้บงการ และการเริ่มบริการใหม่');
   T += 6 * M; run(); const sn = (await O.m.get(O.r('devdiag/' + OWNER + '/thaiserver'))).val();
   ok(sn && sn.n === 'เซิร์ฟเวอร์' && sn.e.os === 'เซิร์ฟเวอร์ไทย' && sn.s.sf === 0 && sn.s.st === 0 && sn.p.some(x => /สำรอง/.test(x)) && sn.p.some(x => /ล่าสุดของโปรแกรม op error/.test(x)), 'จ1 ผู้บงการเปิดเมนูเดิมแล้วเห็นแถวของเซิร์ฟเวอร์', sn);
   const D = await client(port, 'uidDDDDDDDDDDDDDDDD'); ok(!!(await rejects(D.m.get(D.r('devdiag/' + OWNER + '/thaiserver')))) && W.D.size === 3, 'จ2 คนอื่นอ่านแถวนี้ไม่ได้ และแถวนี้ไม่ถูกนับเป็นเครื่องผู้เล่น', W.D.size);
   W.save(); for (let i = 0; i < 40 && !fs.existsSync(file); i++) await sleep(25); await sleep(60); W.stop(); S.engine.onWrite = S.engine.onDeny = null;
+  { const X = watch.start(S, Object.assign({}, opt, { file: path.join(dir, 'w2.json'), learn: 1440 * M })); await X.ready; for (const u of ['q1', 'q2', 'q3', 'q4']) X.take(u, 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.tick(); const a = X.status(); X.take('q5', 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.take('q1', 'dq2', rep('dq2', { x: [{ t: 1, m: 'zz is not defined', n: 1 }] })); X.tick(); const b = X.status(); X.stop(); S.engine.onWrite = S.engine.onDeny = null;
+    ok(a.neu === 1 && !a.warn.some(x => /ปัญหาใหม่/.test(x)) && b.warn.filter(x => /ปัญหาใหม่/.test(x)).length === 2, 'จ3 24 ชั่วโมงแรกเตือนเฉพาะข้อผิดพลาดของโปรแกรม กับเรื่องที่เกิดตั้งแต่ 5 คน', [a.warn, b.warn]); }
   const W2 = watch.start(S, opt); await W2.ready; await put(D, 'devD1', { p: ['ประตูบ้านของผู้เล่น เปิดไม่ได้ 7 บาน', 'หลังคารั่ว 2 จุด'] }); W2.tick(); w = S.status().watch;
-  ok(w.neu === 1 && w.now === 2, 'จ3 เริ่มบริการใหม่แล้วยังจำเรื่องเดิมได้ เตือนเฉพาะเรื่องใหม่จริง', w);
+  ok(w.neu === 1 && w.now === 2, 'จ4 เริ่มบริการใหม่แล้วยังจำเรื่องเดิมได้ เตือนเฉพาะเรื่องใหม่จริง', w);
 
   console.log('ฉ: ข้อมูลเสียและจำนวนมาก');
   for (const v of [{ n: 'x', d: 'devX', t: 1, p: { a: { b: 1 } } }, { n: 'x', d: 'devX', t: 1, x: { q: 'ข้อความ', r: { m: { c: 1 }, t: { d: 1 } } }, g: { q: { t: 'ไม่ใช่เลข', s: { z: 1 }, m: 5 } }, s: { bh: 'ก' } }, { n: 'x', d: 'devX', t: 1, e: { b: { c: 1 } } }]) await D.m.set(D.r('devdiag/' + D.uid + '/devX'), v); W2.tick(); w = S.status().watch;
