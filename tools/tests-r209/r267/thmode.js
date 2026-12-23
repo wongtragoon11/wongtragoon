@@ -1,8 +1,10 @@
 // โหมดเซิร์ฟเวอร์ไทยของชุดทดสอบ (รอบ 267 ทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม)
 // ตั้ง IPO_TH=1 แล้วรันชุดทดสอบเดิมชุดไหนก็ได้: ตัวเกมจะคุยกับเซิร์ฟเวอร์ไทยตัวจริง (server/src) ผ่านตัวเชื่อม thai-db.js ตัวจริง และถูกตรวจด้วยกฎฐานข้อมูลจริง (firebase.rules)
 // แทนฐานข้อมูลจำลองที่ไม่ตรวจกฎ ส่วนระบบบัญชีและ Firestore ยังใช้ตัวจำลองเดิม (ของจริงก็ยังอยู่กับ Firebase)
-//   IPO_TH=1  สลับโมดูลฐานข้อมูลของเกมเป็นตัวเชื่อมไทยโดยตรง (ใช้ได้กับไฟล์เกมทุกรุ่น)
-//   IPO_TH=2  ให้ตัวเลือกเซิร์ฟเวอร์ในตัวเกมทำงานเอง (ไฟล์เกมตั้งแต่รอบ 267) โดยใส่ที่อยู่เซิร์ฟเวอร์ทดสอบแทนค่าว่างในไฟล์เกม
+//   IPO_TH=1  ชุดทดสอบเดิมที่อ่านเขียนฐานข้อมูลจำลองตรงๆ ถูกต่อสายไปที่เซิร์ฟเวอร์ไทย ไฟล์เกมก่อนรอบ 267 (ไม่มีจุดตั้งที่อยู่) สลับโมดูลฐานข้อมูลเป็นตัวเชื่อมไทยโดยตรง
+//   IPO_TH=2  ไม่ต่อสายข้าม ฐานข้อมูลจำลองของ Firebase ยังแยกอยู่ ใช้พิสูจน์ว่าไม่มีอะไรไปที่ Firebase (ชุด t_th267.js)
+//   ขั้นที่ 3 ส่วนที่ 2ค (เกมรุ่นที่ทุกเครื่องใช้เซิร์ฟเวอร์ไทย): ไฟล์เกมที่มีจุดตั้งที่อยู่ ถูกแทนด้วยที่อยู่เซิร์ฟเวอร์ทดสอบทุกโหมด ตัวเลือกในเกมทำงานเอง ห้ามให้เกมในชุดทดสอบเห็นที่อยู่เครื่องจริง
+//   ตัดเน็ตของเครื่องเดียว: cut(H, ctx, true) ปิดสายสดและคำขอไปเซิร์ฟเวอร์ไทยของเครื่องนั้น เครื่องอื่นและเซิร์ฟเวอร์ไม่กระทบ cut(H, ctx, false) ต่อคืน
 // เบราว์เซอร์ทดสอบเรียก https://th.test และ wss://th.test/ws เหมือนเรียกเครื่องจริงบนอินเทอร์เน็ต ชุดทดสอบต่อสายไปที่เซิร์ฟเวอร์ไทยในเครื่องทดสอบให้
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -26,12 +28,19 @@ async function boot(H) {
   th.engine.onWrite = ops => { const t = Date.now(); for (const op of ops) hub.wlog.push([t, op.p.join('/')]); if (hub.wlog.length > 20000) hub.wlog.splice(0, 5000); };
   return th;
 }
-function html(s) { if (MODE !== '2') return s; if (s.split(MARK).length !== 2) throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s.replace(MARK, 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/'); }
+const marked = s => s.split(MARK).length === 2, SET = 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/', ownSel = s => typeof s === 'string' && s.includes(SET);
+function html(s) { if (!marked(s)) { if (MODE === '2') throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s; } return s.replace(MARK, SET); }
+// โหมดเดิม (IPO_TH=0): ที่อยู่ว่าง เกมใช้ฐานข้อมูลจำลองของ Firebase เหมือนก่อนรอบ 267 ไม่แตะเครื่องจริงเช่นกัน
+function blank(s) { return marked(s) ? s.replace(MARK, "const TH267_URL='';/*ipo-th267*/") : s; }
+// ไฟล์เกมยังมีที่อยู่เครื่องจริงอยู่หรือไม่ (ไม่ว่าง และยังไม่ถูกแทนด้วยที่อยู่ทดสอบ) ตัวเปิดเกมของชุดทดสอบทุกตัวต้องเช็กก่อนเปิด
+const real = s => { const m = /const TH267_URL='([^']*)';\/\*ipo-th267\*\//.exec(String(s)); return !!(m && m[1]); };
+function cut(H, ctx, off) { const c = H.thCut && H.thCut.get(ctx); if (!c) throw new Error('thmode: ไม่รู้จักเครื่องนี้'); c.off = !!off; if (c.off) for (const k of [...c.socks]) k(); }
 async function attach(H, ctx) {
-  const port = () => H.th.port;
-  if (MODE === '2' && process.env.IPO_TH_OPT !== '0') await ctx.addInitScript("try{if(!sessionStorage.getItem('th_t_once')){sessionStorage.setItem('th_t_once','1');localStorage.setItem('ipo_th267','1')}}catch(e){}"); // โหมด 2: เครื่องทดสอบอยู่ในกลุ่มที่เปิดใช้เซิร์ฟเวอร์ไทย (เหมือนผู้เล่นที่เปิดเกมด้วย ?th=1 มาแล้ว)
+  const port = () => H.th.port, own = ownSel(H.html); // own = ไฟล์เกมมีตัวเลือกเซิร์ฟเวอร์และถูกใส่ที่อยู่เซิร์ฟเวอร์ทดสอบแล้ว ตัวเลือกในเกมทำงานเอง
+  const net = { off: false, socks: new Set() }; (H.thCut = H.thCut || new Map()).set(ctx, net);
+  if (own && process.env.IPO_TH_OPT !== '0') await ctx.addInitScript("try{if(!sessionStorage.getItem('th_t_once')){sessionStorage.setItem('th_t_once','1');localStorage.setItem('ipo_th267','1')}}catch(e){}"); // โหมด 2: เครื่องทดสอบอยู่ในกลุ่มที่เปิดใช้เซิร์ฟเวอร์ไทย (เหมือนผู้เล่นที่เปิดเกมด้วย ?th=1 มาแล้ว)
   await ctx.addInitScript("(()=>{const AU=window.__FFB_AUTH;if(!AU)return;let cu=AU.currentUser;const fix=v=>{if(v)v.getIdToken=async()=>'t.'+v.uid;return v};Object.defineProperty(AU,'currentUser',{configurable:true,get(){return cu},set(v){cu=fix(v)}});fix(cu)})()");
-  if (MODE !== '2') {
+  if (!own) {
     const ADAPTER = fs.readFileSync(path.join(REPO, 'thai-db.js'), 'utf8');
     await ctx.route(/gstatic\.com\/firebasejs\/[^/]+\/firebase-database\.js/, route => route.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: ADAPTER + '\nawait thaiConnect({url:' + JSON.stringify(BASE) + ',token:()=>window.__FFB_AUTH.currentUser.getIdToken(),timeoutMs:20000});\n' }));
   } else {
@@ -39,6 +48,7 @@ async function attach(H, ctx) {
   }
   const rest = async route => {
     const rq = route.request(), u = new URL(rq.url()), mt = rq.method(); let r;
+    if (net.off) return route.abort('internetdisconnected').catch(() => { });
     try { r = await fetch('http://127.0.0.1:' + port() + u.pathname + u.search, { method: mt, headers: ['PUT', 'PATCH', 'POST'].includes(mt) ? { 'Content-Type': 'application/json' } : {}, body: ['PUT', 'PATCH', 'POST'].includes(mt) ? (rq.postData() || '') : undefined }); }
     catch (e) { return route.abort('connectionrefused').catch(() => { }); }
     const body = Buffer.from(await r.arrayBuffer()), headers = {}; r.headers.forEach((v, k) => { if (!/^(content-length|transfer-encoding|connection|keep-alive)$/i.test(k)) headers[k] = v; });
@@ -48,12 +58,14 @@ async function attach(H, ctx) {
   if (MODE !== '2') await ctx.route(/^https:\/\/[a-z0-9-]+\.firebaseio\.com\//, rest);
   await ctx.routeWebSocket(/^wss:\/\/th\.test\/ws/, ws => {
     let up; const q = []; let open = false, dead = false;
+    if (net.off) { try { ws.close({ code: 1006 }); } catch (x) { } return; }
     try { up = new WebSocket('ws://127.0.0.1:' + port() + '/ws'); } catch (e) { try { ws.close({ code: 1011 }); } catch (x) { } return; }
+    const kill = () => { net.socks.delete(kill); if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } try { up.close(); } catch (x) { } }; net.socks.add(kill);
     up.onopen = () => { open = true; for (const m of q.splice(0)) up.send(m); };
     up.onmessage = e => { if (!dead) try { ws.send(e.data); } catch (x) { } };
-    up.onclose = up.onerror = () => { if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } };
+    up.onclose = up.onerror = () => { net.socks.delete(kill); if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } };
     ws.onMessage(m => { if (dead) return; if (open) up.send(m); else q.push(m); });
-    ws.onClose(() => { dead = true; try { up.close(); } catch (x) { } });
+    ws.onClose(() => { net.socks.delete(kill); dead = true; try { up.close(); } catch (x) { } });
   });
 }
-module.exports = { boot, attach, html, BASE, MARK, MODE };
+module.exports = { boot, attach, html, blank, cut, marked, real, ownSel, BASE, MARK, MODE };

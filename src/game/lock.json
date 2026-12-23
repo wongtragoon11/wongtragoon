@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd",
+  "src/game/security-guard.js": "079aab3e66a188fa2ef963c39be1236364e9afa79d9b9c8c7978083a84252e81",
   "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -89,6 +89,17 @@
      "file": "src/game/security-guard.js",
      "from": "37a8b788b58021d3296aa6edd5247cf88687b5c31686d0449af70ebca2cfa59b",
      "to": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T04:12:03.944Z",
+   "reason": "23 ธ.ค. 2569 10:27 ผู้บงการ: ฉันอนุญาตให้แก้ security-guard.js เฉพาะตรงตัวเลือกเซิร์ฟเวอร์ TH267 เพื่อเรื่องนี้ (เกมรุ่นใหม่ที่ทุกคนใช้เซิร์ฟเวอร์ไทย ถ้าเซิร์ฟเวอร์ไทยล่มให้เกมหยุดรอแล้วกลับเข้าเกมเอง ไม่เด้งกลับ Firebase)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd",
+     "to": "079aab3e66a188fa2ef963c39be1236364e9afa79d9b9c8c7978083a84252e81"
     }
    ]
   }

@@ -165,21 +165,22 @@ function startTimers() {
 }
 function stopTimers() { clearInterval(ST.hb); clearInterval(ST.tokTimer); ST.hb = ST.tokTimer = null; }
 
-// เริ่มเชื่อมเซิร์ฟเวอร์ไทย คืนค่าเมื่อเชื่อมและยืนยันตัวสำเร็จ ถ้าไม่สำเร็จภายในเวลาที่กำหนดจะโยนข้อผิดพลาด (ผู้เรียกจะกลับไปใช้ Firebase)
+// เริ่มเชื่อมเซิร์ฟเวอร์ไทย คืนค่าเมื่อเชื่อมและยืนยันตัวสำเร็จ ถ้าไม่สำเร็จภายในเวลาที่กำหนดจะโยนข้อผิดพลาด
+// ขั้นที่ 3 ส่วนที่ 2ค: ผู้เรียก (ตัวเลือกเซิร์ฟเวอร์ในเกม) เรียกซ้ำเองจนสำเร็จ ไม่กลับไปใช้ Firebase อีกแล้ว ทุกครั้งที่เรียกเริ่มนับระยะลองใหม่จากต้น (ลองครั้งแรกทันที ครั้งที่สองราวครึ่งวินาที) เพื่อให้เข้าเกมได้เร็วเมื่อเซิร์ฟเวอร์กลับมา
 export function thaiConnect(o) {
   if (!o || !/^https?:\/\//.test(String(o.url || '')) || typeof o.token !== 'function') return Promise.reject(new Error('thaiConnect: ตั้งค่าไม่ครบ'));
   ST.WS = o.WebSocket || globalThis.WebSocket; if (!ST.WS) return Promise.reject(new Error('thaiConnect: เครื่องนี้ไม่มี WebSocket'));
   ST.base = String(o.url).replace(/\/+$/, ''); ST.wsUrl = ST.base.replace(/^http/, 'ws') + '/ws'; ST.tokenFn = o.token;
   ST.closed = false; ST.manualOff = false; ST.started = true;
   return new Promise((res, rej) => {
-    ST.firstTries = 0;
+    ST.firstTries = 0; ST.retry = 0;
     const t = setTimeout(() => { ST.firstRes = ST.firstRej = null; thaiClose(); rej(new Error('connect: หมดเวลา')); }, o.timeoutMs || 6000);
     ST.firstRes = v => { clearTimeout(t); startTimers(); res(v); };
     ST.firstRej = e => { clearTimeout(t); thaiClose(); rej(e); };
     if (ST.up) { const f = ST.firstRes; ST.firstRes = ST.firstRej = null; f(true); } else open();
   });
 }
-// เลิกใช้เซิร์ฟเวอร์ไทย (เช่นเมื่อเชื่อมไม่ได้และเกมกลับไปใช้ Firebase) ไม่ต่อใหม่อีก
+// ปิดการเชื่อมต่อและหยุดตัวจับเวลาทั้งหมด (เรียกเมื่อการเชื่อมครั้งแรกไม่สำเร็จ ผู้เรียกเรียก thaiConnect ใหม่ได้เสมอ) ไม่ต่อใหม่เองจนกว่าจะถูกเรียกอีก
 export function thaiClose() {
   ST.closed = true; stopTimers(); clearTimeout(ST.rtimer); ST.rtimer = null; ST.gen++;
   const ws = ST.ws; ST.ws = null; if (ws) { try { ws.onmessage = ws.onclose = ws.onerror = null; ws.close(); } catch (e) { } }

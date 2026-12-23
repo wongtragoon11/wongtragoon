@@ -6,6 +6,8 @@
 const fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const { Hub } = require('./ffb/hub');
+// รอบ 267 ขั้นที่ 3 ส่วนที่ 2ค: ไฟล์เกมรุ่นที่ทุกเครื่องใช้เซิร์ฟเวอร์ไทย ตัวส่องเปิดเซิร์ฟเวอร์ไทยของชุดทดสอบในเครื่องนี้ แล้วใส่ที่อยู่ทดสอบแทนที่อยู่เครื่องจริงในไฟล์เกม ห้ามให้ตัวส่องต่อเครื่องจริง (ตั้ง IPO_TH=0 = ที่อยู่ว่าง ใช้ฐานข้อมูลจำลองของ Firebase แบบเดิม)
+const TH = require('./r267/thmode');
 const CLIENT = fs.readFileSync(path.join(__dirname, 'ffb/client.js'), 'utf8');
 const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
 const FILE = process.argv[2] || '/home/claude/wongtragoon/index.html';
@@ -16,7 +18,7 @@ const ASSET = process.env.IPO_DIR || '/home/claude/wongtragoon';/* รอบ 206
 const OUTDIR = process.env.P197_OUT || '/home/claude/out', TAG = process.env.P197_TAG ? '_' + process.env.P197_TAG : '';
 const HOST = 'https://wongtragoon11.github.io/';
 const BASE = HOST + 'wongtragoon/';
-const CT = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.bin': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8' };
+const CT = { '.js': 'application/javascript; charset=utf-8', '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.bin': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8' };
 (async () => {
   const hub = new Hub();
   const args = MODE === 'harness' ? ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] : ['--no-sandbox', '--disable-gpu'];
@@ -24,7 +26,9 @@ const CT = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.ogg': 
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   await ctx.exposeBinding('__ffb', (src, op, a) => hub.handle(src.page, op, a));
   await ctx.addInitScript(CLIENT);
-  const html = fs.readFileSync(FILE, 'utf8');
+  let html = fs.readFileSync(FILE, 'utf8'), THX = null;
+  if (process.env.IPO_TH === '0') html = TH.blank(html); else if (TH.marked(html)) { html = TH.html(html); THX = { hub, html }; THX.th = await TH.boot(THX); }
+  if (TH.real(html)) throw new Error('p197: ไฟล์เกมยังมีที่อยู่เซิร์ฟเวอร์จริง ห้ามเปิด');
   const ev = [], ext = [];
   let phase = 'login-page';
   const T0 = Date.now();
@@ -54,6 +58,7 @@ const CT = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.ogg': 
     ext.push(phase + ' ' + req.resourceType() + ' ' + u.slice(0, 200));
     return route.abort();
   });
+  if (THX) await TH.attach(THX, ctx);
   const page = await ctx.newPage();
   page.on('console', m => { const l = m.location() || {}; rec('console.' + m.type(), m.text(), (l.url || '').slice(-50) + ':' + l.lineNumber + ':' + l.columnNumber); });
   page.on('pageerror', e => rec('pageerror', e && e.stack || e));
@@ -86,6 +91,6 @@ const CT = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg', '.ogg': 
   ev.forEach(e => { const k = e.phase + ' ' + e.kind; cnt[k] = (cnt[k] || 0) + 1; });
   console.log('COUNTS', JSON.stringify(cnt, null, 1));
   console.log('EXTERNAL', JSON.stringify([...new Set(ext)], null, 1));
-  await browser.close();
+  await browser.close(); if (THX) { try { await THX.th.close() } catch (e) { } }
   process.exit(0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });

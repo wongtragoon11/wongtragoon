@@ -4,8 +4,11 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const { Hub } = require('./hub');
 const CLIENT = fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8');
-// รอบ 267: ตั้ง IPO_TH=1 หรือ 2 ชุดทดสอบทุกชุดจะรันกับเซิร์ฟเวอร์ไทยตัวจริงและกฎฐานข้อมูลจริง (ดู r267/thmode.js) ไม่ตั้ง = ทำงานเหมือนเดิมทุกอย่าง
-const TH = process.env.IPO_TH ? require('../r267/thmode') : null;
+// รอบ 267: ตั้ง IPO_TH=1 หรือ 2 ชุดทดสอบทุกชุดจะรันกับเซิร์ฟเวอร์ไทยตัวจริงและกฎฐานข้อมูลจริง (ดู r267/thmode.js)
+// ขั้นที่ 3 ส่วนที่ 2ค (เกมรุ่นที่ทุกเครื่องใช้เซิร์ฟเวอร์ไทย): ไฟล์เกมมีที่อยู่เครื่องจริงฝังอยู่ ตัวเปิดเกมนี้ต้องแทนที่อยู่นั้นทุกครั้งก่อนเปิด ห้ามให้เกมในชุดทดสอบต่อเครื่องจริง
+//   ไม่ตั้ง IPO_TH หรือตั้ง 0 = โหมดเดิม ที่อยู่ว่าง เกมใช้ฐานข้อมูลจำลองของ Firebase (ไม่ตรวจกฎ) เหมือนก่อนรอบ 267 / ตั้ง 1 หรือ 2 = ใส่ที่อยู่เซิร์ฟเวอร์ทดสอบ เกมเลือกเซิร์ฟเวอร์ไทยเองแบบที่ผู้เล่นเจอจริง
+const THM = require('../r267/thmode');
+const TH = process.env.IPO_TH && process.env.IPO_TH !== '0' ? THM : null;
 const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
 function buildModule(page, key) { return page.evaluate(k => Object.keys(window.__FFB[k]), key).then(ks => `const M=window.__FFB.${key};\nexport const {${ks.join(',')}}=M;\nexport default M;`); }
 const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n';
@@ -18,9 +21,22 @@ function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'
   const hook = TESTHOOK.replace("window.__T={ev:function(__c){return eval(__c)}}", "window.__T={ev:function(__c){return eval(String(__c).replace(/(^|[^.\\w$])window\\.(__(?!T\\b|SAYS\\b|SPK\\b|FFB|ffb)[A-Za-z0-9_$]+)/g,'$1PV9.$2'))}}").split('window.__SR').join('PV9.__SR');
   if (hook === TESTHOOK) throw new Error('privHtml: แปลงตัวช่วยทดสอบไม่ได้');
   return s.slice(0, b) + hook + (extra || '') + s.slice(b); }
+// B267-14: กรอกแบบฟอร์มเข้าสู่ระบบแบบที่ไม่ชนกับตัวเริ่มของหน้าเกม แบบฟอร์มมองเห็นตั้งแต่หน้าเริ่มโหลด แต่ตัวเริ่มของหน้ายังทำงานต่ออีกราวครึ่งวินาที (วัดได้ 381 ถึง 511 มิลลิวินาที) แล้วจึงใส่ชื่อกับอีเมลที่จำไว้ลงช่อง ผูกปุ่ม และย้ายโฟกัสไปช่องชื่อ
+// ถ้ากรอกก่อนตัวเริ่มจบ ตัวอักษรไปลงผิดช่องหรือถูกเขียนทับ เกมตอบว่าชื่อ อีเมล หรือรหัสผ่านไม่ถูกต้อง แล้วไม่เริ่ม (วัดได้ 4 ใน 40 ครั้งหลังเกมโหลดหน้าใหม่เอง) จึงรอให้ปุ่มถูกผูกก่อน รอโฟกัสนิ่ง กรอก แล้วอ่านค่ากลับมาเทียบ ไม่ตรงกรอกใหม่
+async function formFill(p, name, mail, pw, sex) {
+  await p.waitForFunction(() => { const a = document.getElementById('l_in'), b = document.getElementById('l_new'), n = document.getElementById('l_name'); return !!a && !!b && !!n && !n.closest('[hidden]') && typeof a.onclick === 'function' && typeof b.onclick === 'function' }, null, { timeout: 60000 });
+  for (let k = 0; k < 5; k++) {
+    await p.waitForTimeout(k ? 300 : 150);
+    await p.fill('#l_name', name); await p.fill('#l_mail', mail); await p.fill('#l_pass', pw);
+    const sx = await p.$('input[name="l_sex"][value="' + sex + '"]'); if (sx) await sx.check();
+    const ok = await p.evaluate(v => document.getElementById('l_name').value === v[0] && document.getElementById('l_mail').value === v[1] && document.getElementById('l_pass').value === v[2], [name, mail, pw]);
+    if (ok) return k;
+  }
+  throw new Error('harness.formFill: กรอกแบบฟอร์มเข้าสู่ระบบแล้วค่าในช่องไม่ตรง 5 รอบ');
+}
 class Harness {
   constructor(o) { this.o = Object.assign({ file: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/index.html', snd: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/sounds', dir: (process.env.IPO_DIR||'/home/claude/wongtragoon') }, o || {}); this.hub = new Hub(); this.clients = []; }
-  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); if (TH) { this.html = TH.html(this.html); this.th = await TH.boot(this); } }
+  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); if (TH) { this.html = TH.html(this.html); this.th = await TH.boot(this); } else this.html = THM.blank(this.html); if (THM.real(this.html)) throw new Error('harness: ไฟล์เกมยังมีที่อยู่เซิร์ฟเวอร์จริง ห้ามเปิดในชุดทดสอบ'); }
   async mkCtx(o) {
     const ctx = await this.browser.newContext(Object.assign({ viewport: { width: 1000, height: 800 } }, o || {}));
     const hub = this.hub;
@@ -82,17 +98,14 @@ class Harness {
   async login(C, opt) {
     const p = C.page; opt = opt || {};
     const auto = await p.waitForFunction(G => (window.__T && window.__T.ev(G)) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, GOK, { timeout: 60000 }).then(h => h.jsonValue());
-    if (auto === 'form') {
-      await p.fill('#l_name', C.name); await p.fill('#l_mail', C.email); await p.fill('#l_pass', opt.pw || 'pass1234');
-      const sx = await p.$('input[name="l_sex"][value="' + (opt.sex || 'm') + '"]'); if (sx) await sx.check();
-      const exists = !!this.hub.users[C.email.toLowerCase()];
-      await p.click(exists ? '#l_in' : '#l_new');
-    }
-    await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 });
+    if (auto === 'form') { await formFill(p, C.name, C.email, opt.pw || 'pass1234', opt.sex || 'm'); const exists = !!this.hub.users[C.email.toLowerCase()]; await p.click(exists ? '#l_in' : '#l_new'); }
+    // รอเกมเริ่ม ถ้าไม่เริ่มในเวลา บอกสภาพหน้าเข้าสู่ระบบไว้ในข้อผิดพลาดด้วย (เดิมบอกแค่ว่าหมดเวลา หาสาเหตุไม่ได้ B267-14)
+    try { await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 }); }
+    catch (e) { const st = await p.evaluate(() => { const g = id => document.getElementById(id), L = g('login'), a = g('app'), h = g('halt'); return { lmsg: g('lmsg') ? String(g('lmsg').textContent) : '', login: !!L && !L.hidden, app: !!a && !a.hidden, halt: !!h && !h.hidden, name: g('l_name') ? g('l_name').value : '', mail: g('l_mail') ? g('l_mail').value : '' } }).catch(x => ({ err: String(x && x.message).slice(0, 120) })); throw new Error('harness.login: เกมไม่เริ่มใน 120 วินาที (' + C.email + ') สภาพหน้า ' + JSON.stringify(st) + ' :: ' + String(e && e.message).slice(0, 120)); }
     // รอบ 266: อากาศคิดจากเวลาจริง ชุดทดสอบเรื่องอื่นต้องได้ฟ้าใสพื้นแห้งทุกครั้ง (คำสั่งเดียวกับเมนูอากาศทดสอบของผู้ดูแล) ชุดที่ทดสอบฝนส่ง wx: 'real' แล้วสั่งอากาศเอง
     if (opt.wx !== 'real') await p.evaluate(() => { try { window.__T.ev('(window.__MW&&window.__MW.sys.wx?window.__MW.sys.wx.set({I:0,W:0,U:0,th:0}):0)') } catch (e) { } });
     await p.waitForTimeout(opt.settle || 3000);
   }
   async close() { try { await this.browser.close() } catch (e) {} if (this.th) { try { await this.th.close() } catch (e) {} } }
 }
-module.exports = { Harness, gameHtml };
+module.exports = { Harness, gameHtml, formFill };
