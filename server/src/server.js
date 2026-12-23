@@ -9,7 +9,7 @@ const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
 const { TokenVerifier, AuthError } = require('./auth');
-const inbox = require('./inbox');
+const inbox = require('./inbox'), watch = require('./watch');
 
 const VERSION = '267.1';
 const DEFAULT_MEM = ['presence', 'online', 'boom', 'bossdmg', 'voice', 'pvp', 'worldchat', 'mapchat'];
@@ -173,7 +173,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1 };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -224,8 +224,8 @@ if (require.main === module) {
   const dataDir = E.TH_DATA_DIR || path.join(__dirname, '..', 'data');
   if (E.TH_TEST_AUTH === '1' && !['127.0.0.1', 'localhost', '::1'].includes(E.TH_HOST || '127.0.0.1')) { console.error('ห้ามเปิดโหมดบัตรทดสอบบนเครื่องที่รับการเชื่อมต่อจากภายนอก'); process.exit(2); }
   if (E.TH_MEMORY_ONLY !== '1') fs.mkdirSync(dataDir, { recursive: true });
-  const log = (...a) => console.log(new Date().toISOString(), ...a);
-  const srv = createServer({
+  let srv = null; const log = (...a) => { console.log(new Date().toISOString(), ...a); if (srv && srv.S.watch && /error|ผิดพลาด|ไม่ได้จับ/.test(String(a[0]))) srv.S.watch.onErr(a.join(' ')); };
+  srv = createServer({
     port: num('TH_PORT', 8080), host: E.TH_HOST || '127.0.0.1', dataFile: E.TH_MEMORY_ONLY === '1' ? null : path.join(dataDir, 'game.db'),
     rulesFile: E.TH_RULES || path.join(__dirname, '..', '..', 'firebase.rules'), projectId: E.TH_PROJECT_ID || 'wongtragoon-6123',
     memTops: E.TH_MEM_TOPS ? E.TH_MEM_TOPS.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_MEM,
@@ -234,6 +234,7 @@ if (require.main === module) {
   });
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
   if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
+  if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });
