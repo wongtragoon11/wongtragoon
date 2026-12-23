@@ -91,7 +91,7 @@ function createServer(opt) {
     if (m === null || typeof m !== 'object' || !Number.isInteger(m.i)) { try { c.ws.close(1008, 'bad message'); } catch (e) { } return; }
     if (m.o === 'auth') {
       c.busy = true;
-      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) handle(c, c.wait.shift()); });
+      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) run(c, c.wait.shift()); });
       return;
     }
     if (c.auth && c.authExp + 30000 < o.now()) { c.auth = null; c.push('{"x":"authexp"}', true); }
@@ -119,6 +119,8 @@ function createServer(opt) {
       o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
     }
   }
+  // จับคำขอที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที ให้ตัวตรวจบอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะช่องไหน (รอบ 271)
+  const run = (c, m) => { const t = performance.now(); handle(c, m); const d = performance.now() - t; if (d > 50 && S.watch) S.watch.onSlow(m && m.o, m && m.p, d); };
   function onMsg(c, data, isBinary) {
     if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
     const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
@@ -127,7 +129,7 @@ function createServer(opt) {
     let m; try { m = JSON.parse(data.toString('utf8')); } catch (e) { try { c.ws.close(1007, 'bad json'); } catch (x) { } return; }
     const L = Array.isArray(m) ? m : [m];
     if (L.length > 200) { try { c.ws.close(1008, 'too many'); } catch (e) { } return; }
-    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else handle(c, x); }
+    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else run(c, x); }
   }
 
   // ---------- REST ----------

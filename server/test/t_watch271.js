@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 32 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 33 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
@@ -24,12 +24,12 @@ const M = 60000;
   const rep = (d, o) => Object.assign({ n: 'ผู้เล่นลับสุดยอด', d, t: Date.now(), e: { br: 'Chrome 143', os: 'Android', b: '1798056677814' }, s: { on: 1, lock: 0, hl: '', bh: 0, ok: 3 } }, o || {});
   const A = await client(port, 'uidAAAAAAAAAAAAAAAA'), B = await client(port, 'uidBBBBBBBBBBBBBBBB'), O = await client(port, OWNER);
   const put = (C, d, o) => C.m.set(C.r('devdiag/' + C.uid + '/' + d), rep(d, o));
-  await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] });
+  await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] }); await put(O, 'thaiserver', { p: ['แถวเก่าของเซิร์ฟเวอร์เอง'] });
   const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
   const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); return S.status().watch; };
 
   console.log('ก: รายงานจากเครื่องผู้เล่น');
-  let w = run(); ok(w.ok === 1 && w.neu === 0 && w.warn.every(x => !/ปัญหาใหม่/.test(x)), 'ก1 ปัญหาที่มีอยู่ก่อนเปิดตัวตรวจ ไม่นับเป็นเรื่องใหม่', w);
+  let w = run(); ok(w.ok === 1 && w.dev === 1 && !W.P.has('p|แถวเก่าของเซิร์ฟเวอร์เอง') && w.neu === 0 && w.warn.every(x => !/ปัญหาใหม่/.test(x)), 'ก1 ปัญหาที่มีอยู่ก่อนเปิดตัวตรวจ ไม่นับเป็นเรื่องใหม่ และไม่อ่านแถวของเซิร์ฟเวอร์เองเป็นเครื่องผู้เล่น', w);
   await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 15 รายการ', 'ประตูบ้านของผู้เล่น เปิดไม่ได้ 3 บาน'] }); w = run();
   ok(w.neu === 1 && w.dev === 1 && w.now === 2 && w.top[0].neu === 1 && w.top[0].m === '' && !w.warn.some(x => /ปัญหาใหม่/.test(x)), 'ก2 ตัวตรวจในเกมฟ้องเรื่องใหม่จากคนเดียว นับไว้ ยังไม่เตือน และไม่ใส่ข้อความของเครื่องนั้นลงหน้าสถานะ', w);
   await put(A, 'devA1', { p: ['ประตูบ้านของผู้เล่น เปิดไม่ได้ 4 บาน'] }); await put(B, 'devB1', { p: ['ประตูบ้านของผู้เล่น เปิดไม่ได้ 99 บาน'] }); w = run();
@@ -48,7 +48,7 @@ const M = 60000;
   const Cc = await client(port, 'uidCCCCCCCCCCCCCCCC');
   await put(Cc, 'devC1', { g: [{ t: Date.now() - 3 * 86400000, s: 'ระบบเก่า', m: 'พังเมื่อสามวันก่อน', n: 1 }, { t: Date.now() - 20000, s: 'ระบบใหม่', m: 'พังเมื่อครู่', n: 1 }] }); w = run();
   ok(w.neu === 1 && W.P.get('g|ระบบเก่า พังเมื่อสามวันก่อน').old === 1 && W.P.get('g|ระบบใหม่ พังเมื่อครู่').old === 0, 'ข1 บันทึกบั๊กเก่าที่ค้างในเครื่องไม่นับเป็นเรื่องใหม่ เรื่องที่เพิ่งเกิดนับ', w);
-  await put(Cc, 'devC1', { s: { on: 1, lock: 0, hl: 'stuck', bh: 700 } }); w = run(); ok(w.stuck === 1 && w.warn.includes('เซฟค้าง 1 เครื่อง'), 'ข2 เครื่องที่เซฟค้าง เตือน', w.warn);
+  const SK = { s: { on: 1, lock: 0, hl: 'stuck', bh: 700 } }; await put(Cc, 'devC1', SK); w = run(); const s1 = w; T += 31 * M; await put(Cc, 'devC1', SK); w = run(); ok(s1.stuck === 1 && !s1.warn.some(x => /เซฟค้าง/.test(x)) && w.stuck === 1 && w.warn.includes('เซฟค้าง 1 เครื่อง'), 'ข2 เครื่องเดียวเซฟค้างชั่วครู่ นับไว้ ค้างเกิน 30 นาที เตือน', [s1.warn, w.warn]);
   await put(Cc, 'devC1', { s: { on: 1, lock: 0, hl: '', bh: 0 } }); w = run(); ok(w.stuck === 0, 'ข3 เซฟขึ้นแล้ว เลิกเตือน');
   const sv = (C, st, n) => C.m.set(C.r('saves/' + C.uid), { js: '{"a":"' + 'x'.repeat(n) + '"}', st, sv: 1, t: { '.sv': 'timestamp' } });
   await sv(A, 12, 9000); await sv(B, 30, 20000); await sv(A, 13, 9100); await sv(B, 30, 19000); w = run(); ok(w.back === 0, 'ข4 เซฟปกติ ขั้นเท่าเดิมหรือสูงขึ้น ไม่เตือน', w.back);
@@ -74,6 +74,8 @@ const M = 60000;
   W.onErr('op error set TypeError: x'); w = run(); ok(w.err === 1 && w.warn.includes('โปรแกรมเซิร์ฟเวอร์ผิดพลาด 1 ครั้ง') && w.free > 0, 'ง4 โปรแกรมเซิร์ฟเวอร์ผิดพลาด เตือน', w.warn);
   const F = []; for (let i = 0; i < 9; i++) { const c = {}; F.push(c); S.S.conns.add(c); } run(); F.forEach(c => S.S.conns.delete(c)); [A, B, Cc].forEach(c => c.m.thaiClose()); await sleep(80); w = run(); ok(w.warn.some(x => /^ผู้เล่นหายไปพร้อมกัน จาก 13 เหลือ 1 เครื่อง$/.test(x)), 'ง5 ผู้เล่นหายไปพร้อมกัน เตือน', w.warn);
   { w = run(); const boot = w.boot; const t0 = Date.now(); while (Date.now() - t0 < 400); await sleep(60); W.lag.length = 0; w = run(); ok(boot > 0 && w.boot === boot && w.lag[1] >= 300 && w.lag[1] < 900, 'ง6 เซิร์ฟเวอร์ค้าง 0.4 วินาที วัดได้', w.lag); }
+
+  { const or = S.engine.read; S.engine.read = function (...a) { const t = Date.now(); while (Date.now() - t < 70); return or.apply(this, a); }; await O.m.get(O.r('saves/uidAAAAAAAAAAAAAAAA')); S.engine.read = or; w = run(); ok(w.slow.length === 1 && w.slow[0][0] === 'get saves' && w.slow[0][1] >= 60 && w.slow[0][2] === 1, 'ง7 บอกได้ว่าเซิร์ฟเวอร์สะดุดเพราะคำขอช่องไหน', w.slow); }
 
   console.log('จ: แถวของเซิร์ฟเวอร์ในเมนูของผู้บงการ และการเริ่มบริการใหม่');
   T += 6 * M; run(); const sn = (await O.m.get(O.r('devdiag/' + OWNER + '/thaiserver'))).val();
