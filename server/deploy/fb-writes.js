@@ -4,7 +4,7 @@
 // ทำที่กฎบน Firebase เท่านั้น ไม่แก้ไฟล์ firebase.rules ของคลัง (เซิร์ฟเวอร์ไทยอ่านไฟล์นั้นเป็นกฎของตัวเอง เช็คลิสต์ข้อ 45)
 // ปิด = อ่านกฎที่ใช้อยู่ เก็บต้นฉบับลงไฟล์ แล้วเปลี่ยนทุกบรรทัด .write เป็น false (กฎอ่านและกฎตรวจรูปคงเดิม) ผู้ดูแลที่ใช้รหัสลับฐานข้อมูลยังอ่านและสำรองได้ตามเดิม
 // เปิดคืน = ส่งไฟล์ต้นฉบับที่เก็บไว้กลับขึ้นไปทั้งก้อน
-// ใช้: node server/deploy/fb-writes.js status | close ไฟล์เก็บกฎเดิม | open ไฟล์กฎเดิม   ต้องมี FIREBASE_DB_SECRET  พิมพ์แต่ตัวเลข ไม่พิมพ์กฎและไม่พิมพ์ที่อยู่ที่มีรหัสลับ
+// ใช้: node server/deploy/fb-writes.js status | isopen | close ไฟล์เก็บกฎเดิม | open ไฟล์กฎเดิม   ต้องมี FIREBASE_DB_SECRET  พิมพ์แต่ตัวเลข ไม่พิมพ์กฎและไม่พิมพ์ที่อยู่ที่มีรหัสลับ
 const fs = require('fs');
 const DB_URL = (process.env.DB_URL || 'https://wongtragoon-6123-default-rtdb.firebaseio.com').replace(/\/+$/, '');
 
@@ -33,11 +33,15 @@ async function call(method, body) {
   }
   throw new Error(lastErr);
 }
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// เทียบกฎสองชุดโดยไม่สนลำดับของชื่อช่อง (ฐานข้อมูลอาจคืนกฎมาเรียงไม่เหมือนที่ส่งไป) รายการ เช่น .indexOn คงลำดับเดิม
+const canon = v => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((o, k) => { o[k] = canon(v[k]); return o; }, {}) : v;
+const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
 
 async function main(argv) {
   const act = argv[0], file = argv[1];
   if (act === 'status') { const cur = JSON.parse(await call('GET')); const c = closeWrites(cur); console.log('กฎเขียนบน Firebase ทั้งหมด ' + c.total + ' จุด เปิดอยู่ ' + c.open + ' จุด'); return 0; }
+  // isopen: รหัสออก 0 = ยังมีกฎเขียนเปิดอยู่ (ยังไม่ได้ย้าย) รหัสออก 3 = กฎเขียนปิดหมดแล้ว (ย้ายไปแล้ว) ใช้เป็นตัวกันไม่ให้ตัวย้ายรันซ้ำทับข้อมูลของเซิร์ฟเวอร์ไทย
+  if (act === 'isopen') { const c = closeWrites(JSON.parse(await call('GET'))); console.log('กฎเขียนบน Firebase ทั้งหมด ' + c.total + ' จุด เปิดอยู่ ' + c.open + ' จุด'); return c.open > 0 ? 0 : 3; }
   if (act === 'close') {
     if (!file) throw new Error('usage');
     const txt = await call('GET'), cur = JSON.parse(txt), c = closeWrites(cur);
@@ -59,5 +63,5 @@ async function main(argv) {
   }
   throw new Error('usage');
 }
-module.exports = { closeWrites, countOpen, main };
+module.exports = { closeWrites, countOpen, same, main };
 if (require.main === module) main(process.argv.slice(2)).then(c => process.exit(c), e => { console.log('::error::ตัวปิดเปิดการเขียนที่ Firebase ไม่สำเร็จ รหัส ' + String(e && e.message || 'x').replace(/[^a-z0-9-]/gi, '').slice(0, 40)); process.exit(1); });

@@ -5,7 +5,7 @@ name: ซ้อมย้ายข้อมูลเซิร์ฟเวอร�
 on:
   workflow_dispatch:
   push:
-    branches: [main, round267-s3]
+    branches: [round267-s3]
     paths: ['.github/migrate-rehearsal-now']
 permissions:
   contents: read

@@ -1,6 +1,9 @@
-# ย้ายข้อมูลวันย้ายจริง หรือซ้อมทั้งลำดับ (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง) ทำงานเมื่อแก้ไฟล์ .github/migrate-live-now
-# บรรทัดแรกของไฟล์นั้นเป็นคำว่า live และอยู่ในสาขา main = ย้ายจริง (ทำเมื่อผู้บงการสั่งในแชตเท่านั้น ต้องส่งพร้อมเกมรุ่นทุกเครื่องใช้เซิร์ฟเวอร์ไทยในคราวเดียว)
-# กรณีอื่นทั้งหมด = ซ้อม: ดึงข้อมูลล่าสุดจาก Firebase ย้าย ส่งขึ้นโฟลเดอร์พัก ตรวจ แล้วลบ ไม่หยุดบริการ ไม่สลับไฟล์ ไม่แตะกฎบน Firebase
+# ย้ายข้อมูลวันย้ายจริง เตรียมก่อนย้าย หรือซ้อมทั้งลำดับ (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง) ทำงานเมื่อแก้ไฟล์ .github/migrate-live-now บรรทัดแรกของไฟล์นั้นคือคำสั่ง
+#   live     ใช้ได้ในสาขา main เท่านั้น = ย้ายจริง (ทำเมื่อผู้บงการสั่งในแชตเท่านั้น ต้องส่งพร้อมเกมรุ่นทุกเครื่องใช้เซิร์ฟเวอร์ไทยในคราวเดียว และต้องรัน prep ผ่านก่อน)
+#   prep     เตรียมก่อนย้าย: หยุดบริการเซิร์ฟเวอร์ไทยช่วงทดลอง ลองเปิดและหยุดบริการ แล้วส่งประกาศถึงผู้เล่นเป็นระยะ 3 ครั้ง (ข้อความคือบรรทัดที่ 2 ถึง 4 ของไฟล์ เว้น 5 นาทีและ 2 นาที)
+#   rehearse ซ้อม: ดึงข้อมูลล่าสุดจาก Firebase ย้าย ส่งขึ้นโฟลเดอร์พัก ตรวจ แล้วลบ ไม่หยุดบริการ ไม่สลับไฟล์ ไม่แตะกฎบน Firebase
+#   คำอื่น หรือ live นอกสาขา main = ไม่ทำอะไร   ทุกคำสั่งหยุดเองถ้าย้ายไปแล้ว (กฎเขียนบน Firebase ปิดอยู่)
+# ก่อนส่งคำสั่ง live เข้า main ต้องปิดงานอื่นของกลุ่มคิว deploy-thai ไว้ก่อน (gh workflow disable) ถ้าการส่งครั้งเดียวกันเพิ่มหรือแก้ไฟล์สั่งงานของงานอื่นด้วย กลุ่มคิวนี้รอได้ทีละงาน งานที่มาทีหลังจะยกเลิกงานที่รออยู่
 # ใช้ความลับ FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว ผลที่พิมพ์มีแต่ตัวเลข ลำดับและทางถอยอยู่ในหัวไฟล์ server/deploy/migrate-live.sh
 name: ย้ายข้อมูลขึ้นเซิร์ฟเวอร์ไทย
 on:
@@ -34,11 +37,13 @@ jobs:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          L="$(head -n 1 .github/migrate-live-now | tr -d '[:space:]')"
+          MODE=""
+          if [ "$L" = "live" ] && [ "$GITHUB_REF_NAME" = "main" ]; then MODE=live; elif [ "$L" = "prep" ] || [ "$L" = "rehearse" ]; then MODE="$L"; fi
+          echo "mode=${MODE:-none}" >> "$GITHUB_OUTPUT"
+          if [ -z "$MODE" ]; then echo "บรรทัดแรกของไฟล์สั่งงานไม่ใช่คำสั่งของสาขานี้ ไม่ทำอะไร"; exit 0; fi
           sudo apt-get install -y -qq sshpass >/dev/null
-          MODE=rehearse
-          if [ "$(head -n 1 .github/migrate-live-now | tr -d '[:space:]')" = "live" ] && [ "$GITHUB_REF_NAME" = "main" ]; then MODE=live; fi
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          MODE="$MODE" OUT=out bash server/deploy/migrate-live.sh
+          ANNOUNCE="$(sed -n 2p .github/migrate-live-now)" ANNOUNCE2="$(sed -n 3p .github/migrate-live-now)" ANNOUNCE3="$(sed -n 4p .github/migrate-live-now)" MODE="$MODE" OUT=out bash server/deploy/migrate-live.sh
       - name: เก็บสำเนา Firebase ก่อนย้ายและกฎเดิม 30 วัน
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

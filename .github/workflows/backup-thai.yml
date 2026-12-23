@@ -1,5 +1,5 @@
 # สำรองฐานข้อมูลของเซิร์ฟเวอร์ไทยออกนอกเครื่องทุกวัน 03:37 เวลาไทย (เข้ารหัส เก็บ 30 วัน) (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ข)
-# สั่งเองได้โดยแก้ไฟล์ .github/backup-thai-now ถ่ายสำเนาโดยไม่หยุดบริการ ใช้ความลับ BACKUP_PASSWORD และ TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว
+# สั่งเองได้โดยสร้างหรือแก้ไฟล์ .github/backup-thai-run (ส่วนที่ 2ง เปลี่ยนชื่อจาก backup-thai-now เพื่อไม่ให้การส่งเข้า main วันย้ายจริงปลุกงานนี้ในกลุ่มคิว deploy-thai B267-24) ถ่ายสำเนาโดยไม่หยุดบริการ ใช้ความลับ BACKUP_PASSWORD และ TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว
 # ตารางเวลารายวันเริ่มทำงานเมื่อไฟล์นี้อยู่ในสาขา main
 name: สำรองเซิร์ฟเวอร์ไทยทุกวัน
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, round267-s3]
-    paths: ['.github/backup-thai-now']
+    paths: ['.github/backup-thai-run']
 permissions:
   contents: read
 concurrency:
