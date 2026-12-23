@@ -9,7 +9,7 @@ const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
 const { TokenVerifier, AuthError } = require('./auth');
-const inbox = require('./inbox'), watch = require('./watch');
+const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd');
 
 const VERSION = '267.1';
 const DEFAULT_HOT = ['giftall']; // ของขวัญและประกาศถึงทุกคน ราว 5,000 รายการ ทุกเครื่องขอใหม่ทุกครั้งที่เข้าเกมหรือเปิดหน้าจอกลับมา (วัดจริง 24 ธ.ค. 2569: อ่านจากดิสก์ครั้งละ 100 ถึง 296 มิลลิวินาที ระหว่างนั้นทุกคนรอ)
@@ -82,9 +82,9 @@ function createServer(opt) {
 
   async function doAuth(c, m) {
     try {
-      const a = await verifier.verify(m.t);
+      const a = S.crowd && S.crowd.is(m.t) ? S.crowd.verify(m.t) : await verifier.verify(m.t); // บัตรบอทใช้ได้เฉพาะตอนเปิดทดสอบ (รอบ 276 crowd.js)
       if (c.auth && c.auth.uid !== a.uid) { try { c.ws.close(4003, 'uid changed'); } catch (e) { } return; }
-      c.auth = { uid: a.uid, token: a.token }; c.authExp = a.exp;
+      c.auth = { uid: a.uid, token: a.token }; c.authExp = a.exp; if (a.bot && c.ws.readyState === 1) S.crowd.join(c);
       ok(c, m.i, JSON.stringify({ uid: a.uid, exp: a.exp, now: o.now() }));
     } catch (e) {
       S.authFail++;
@@ -99,6 +99,7 @@ function createServer(opt) {
       return;
     }
     if (c.auth && c.authExp + 30000 < o.now()) { c.auth = null; c.push('{"x":"authexp"}', true); }
+    if (c.bot && !S.crowd.allow(c, m)) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' });
     try {
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
@@ -178,7 +179,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, watch: S.watch ? S.watch.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, bots: S.crowd ? S.crowd.status() : null, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -203,7 +204,7 @@ function createServer(opt) {
       ws.on('pong', () => { c.pong = Date.now(); });
       ws.on('error', () => { });
       ws.on('close', () => {
-        if (!S.conns.delete(c)) return;
+        if (!S.conns.delete(c)) return; if (c.bot) S.crowd.leave(c);
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); c.out.clear();
         try { timed('drop', () => engine.drop(c)); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
@@ -240,6 +241,7 @@ if (require.main === module) {
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
   if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
   if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
+  if (E.TH_MEMORY_ONLY !== '1') try { crowd.start(srv, { dir: path.join(dataDir, 'inbox'), tops: watch.fromRules(srv.o.rulesFile).tops, log }); } catch (e) { log('เปิดทางเข้าของบอทไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 276: บอททดสอบภาระ ปกติปิดสนิท
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });

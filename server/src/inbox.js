@@ -16,6 +16,9 @@ function check(j, now, seen) {
 function start(srv, dir, rulesFile, pushId, o) {
   const opt = Object.assign({ every: 1000, log: () => { } }, o || {}), F = path.join(dir, 'announce.json'), OUT = path.join(dir, 'announce.out'), seen = new Set(), st = { n: 0, bad: 0 };
   const uid = ownerUid(rulesFile); fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  // รอบ 276: put ประกาศข้อความเดียว word (ถ้ามี) = ลบประกาศเดิมของผู้พัฒนาที่มีคำนี้ก่อน คนที่เข้าเกมทีหลังจึงได้ยินฉบับล่าสุดฉบับเดียว drop = ลบประกาศเรื่องที่จบแล้ว แตะเฉพาะแถวประกาศ (an:1) ไม่แตะของขวัญ
+  st.drop = word => { if (typeof word !== 'string' || word.length < 4) return 0; const g = srv.store.get(['giftall']) || {}, ops = []; for (const k of Object.keys(g)) { const v = g[k]; if (v && typeof v === 'object' && v.an === 1 && v.by === uid && typeof v.msg === 'string' && v.msg.includes(word)) ops.push({ p: ['giftall', k], v: null }); } for (let i = 0; i < ops.length; i += 100) srv.engine.write(null, ops.slice(i, i + 100), { admin: true }); return ops.length; };
+  st.put = (msg, word) => { const err = check({ id: 'self', at: 0, msg }, 0, new Set()); if (err) { st.bad++; opt.log('ประกาศของโปรแกรมใช้ไม่ได้', err); return err; } if (word) st.drop(word); srv.engine.write(null, [{ p: 'giftall/' + pushId(srv.o.now()), v: { an: 1, msg: clean(msg), f: 'ผู้พัฒนา', by: uid, t: { '.sv': 'timestamp' } } }], { admin: true }); st.n++; return ''; };
   const tick = () => {
     let raw; try { raw = fs.readFileSync(F, 'utf8'); } catch (e) { return; }
     let j = null, err = '', key = ''; try { j = JSON.parse(raw); } catch (e) { }
