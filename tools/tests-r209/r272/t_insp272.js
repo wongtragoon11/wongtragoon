@@ -27,6 +27,14 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
     const miss=Object.keys(K).filter(c=>!key(c));return {n:F.length,lost,unused,keys:Object.keys(K).length,miss,fee:SECT?1:0}})()`);
   T('ก6 เรื่องที่ถามบ่อย ชื่อผู้คน ร้าน ของ และสถานที่ทุกชื่อมีอยู่จริงในเกม', fq.n >= 60 && fq.lost.length === 0 && fq.unused.length === 0, fq);
   T('ก7 ปุ่มทุกปุ่มที่คำตอบบอก มีอยู่จริงในรายการปุ่มของเกม', fq.keys >= 20 && fq.miss.filter(c => c !== 'S+F7').length === 0, fq.miss);
+  // กวาดทุกชื่อในเกม: ของทุกชิ้นถาม 3 แบบ อสูรทุกตัว 2 แบบ แผนที่และวิชาทุกอัน ต้องตอบถูกตัว ไม่เงียบ ไม่มีค่าเสีย ไม่บอกว่าไม่รู้ (ของใหม่ที่เพิ่มทีหลังต้องผ่านด้วย)
+  const sw = await A.ev(`(()=>{const Q=HOOK.insp,co=n=>String(n||'').replace(/\\s*\\([^)]*\\)/g,'').replace(/\\s+ระดับ(ทั่วไป|ดี|กลาง|ต่ำ|สูงสุด|สูง|หายาก|ยอดเยี่ยม|ตำนาน|สวรรค์)(?=\\s|$)/g,'').trim(),o={n:0,none:[],wrong:[],bad:[],unk:[]},seen=new Set();
+    const ask=(q,nm,k,id)=>{Q.ctx={};o.n++;const a=Q.ans(q,{});if(!a){o.none.push(q);return}if(a.id===undefined||String(a.id)!==String(id)){const ot=k==='i'?co((I[a.id]||{}).n):k==='m'?co((MD[a.id]||{}).n):k==='s'?co((SK[a.id]||{}).n):co((Z.find(z=>z&&z.id===a.id)||{}).n);if(ot!==nm)o.wrong.push(q+' ได้ '+a.k+' '+a.a.slice(0,60))}if(a.a.length>245||/undefined|NaN|\\[object|เผม|null/.test(a.a))o.bad.push(q+' ได้ '+a.a.slice(0,120));if(/ยังไม่รู้|ยังไม่พบ/.test(a.a))o.unk.push(q)};
+    const each=(L,f)=>L.forEach(([id,n0])=>{const n=co(n0);if(!n||n.length<4||seen.has(n))return;seen.add(n);f(n,id)});
+    each(Object.keys(I).map(i=>[i,I[i].n]),(n,i)=>['หาที่ไหน',' ทำยังไง','ราคาเท่าไร'].forEach(s=>ask(n+s,n,'i',i)));each(Object.keys(MD).map(k=>[k,MD[k].n]),(n,k)=>['อยู่ไหน','ดรอปอะไร'].forEach(s=>ask(n+s,n,'m',k)));
+    each(Z.filter(z=>z&&!z.inn&&!/^(bd_|ps_|sgcab|csr_)/.test(String(z.id))).map(z=>[z.id,z.n]),(n,i)=>ask(n+'ไปยังไง',n,'z',i));each(Object.keys(SK).map(k=>[k,SK[k].n]),(n,k)=>ask(n+'เรียนที่ไหน',n,'s',k));
+    return {n:o.n,none:o.none.length,wrong:o.wrong.length,bad:o.bad.length,unk:o.unk.length,ex:o.none.concat(o.wrong,o.bad,o.unk).slice(0,6)}})()`);
+  T('ก8 กวาดถามของทุกชิ้น อสูรทุกตัว แผนที่และวิชาทุกอันในเกม ตอบถูกตัวทุกคำถาม ไม่เงียบ ไม่มีค่าเสีย', sw.n >= 4300 && sw.none + sw.wrong + sw.bad + sw.unk === 0, sw);
   // ---------- ข ถามจริงในแชทโลก พิมพ์จากแป้นพิมพ์ ----------
   let tEnd = 0; const chat = async (C, key, text) => { await C.play(); await C.focus(); const t0 = Date.now(); await C.page.keyboard.press(key); await sleep(350); await C.page.keyboard.type(text, { delay: 5 }); await C.page.keyboard.press('Enter'); tEnd = Date.now(); return t0 };
   const lines = (C, k, w) => C.ev(`(S.chat[${k}]||[]).map(String).filter(t=>t.includes(${JSON.stringify(w)}))`);
