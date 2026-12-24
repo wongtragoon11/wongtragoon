@@ -3789,7 +3789,7 @@ try{(()=>{
     const o=D();if(o.w)return say('เจ้าเลือกโลกเริ่มต้นไปแล้ว');o.w=x.a==='m'?1:2;try{save()}catch(e){}
     if(x.a==='m')cross(ARR[0],ARR[1],'เจ้าเริ่มต้นชีวิตที่'+CN+' '+PN+' ไปที่ศาลาทะเบียนราษฎร์ทางเหนือของลานนี้เพื่อขึ้นทะเบียนและรับทุนตั้งตัว กด Mเลือกสถานที่แล้วเดินไปได้');else say('เจ้าเริ่มต้นที่หมู่บ้านลำธารใส โลกผู้ฝึกตน')}})}catch(e){er('เลือกโลก',e)}};
  Q.pickWorld=pickWorld;
- {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!window.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||window.__HALTED)return;if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
+ {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!window.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||window.__HALTED)return;if(Date.now()-lastInputT<3000)return;/* รอบ 277 (B277-08): ผู้เล่นกำลังกดปุ่มอยู่ รอให้หยุด 3 วินาทีก่อน เมนูจึงไม่เด้งแย่งปุ่มเดิน */if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
 
  /* ---------- คู่มือ ข่าว ---------- */
  const TT='ดาวเหรินเจียน โลกของคนธรรมดา รอบ 200 ถึง 202';

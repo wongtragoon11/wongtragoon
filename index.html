@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-build" content="1798087790998">
+<meta name="ipo-build" content="1798089545427">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -2101,18 +2101,21 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
    try{const B=PV9.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}},3000);WDT.last=Date.now()};WDT.start()}
  /* เมนู M เฉพาะสถานที่ที่ไปได้ (รอบ 277 ย้ายจากเนื้อของ selfCheck มาเป็นตัวตรวจย่อย 12 ชิ้น ตรวจครบทุกเขตเหมือนเดิม) */
  for(let k=0;k<12;k++)(PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{Z.forEach((z,i)=>{if(i%12!==k)return;const L=mapPlaces(z);if(L.some(w=>w.lm&&!(PV9.__MPLM&&PV9.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!z.cabin&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')})});
- /* รอบ 277 (B277-05): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
-    ตอนนี้ทำทีละส่วน (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH ครั้งละราว 0.05 วินาที) และเริ่มแต่ละส่วนเฉพาะตอนที่ไม่มีข้อความรอพูด (รอได้ไม่เกิน 20 วินาที) ตรวจครบทุกตัวเหมือนเดิม */
- setTimeout(()=>{const G=PV9.__R5DGH=PV9.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=null,i=0,p1=null;
-  const wait=()=>{try{return Date.now()-t0<20000&&PV9.__SR.q().length>0}catch(e){return false}};
+ /* รอบ 277 (B277-05 B277-09): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
+    ตอนนี้ทำทีละชิ้น (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH) ตรวจครบทุกชิ้นเหมือนเดิม
+    ทำเฉพาะตอนไม่มีข้อความรอพูดและผู้เล่นไม่ได้กดปุ่มใน 1.2 วินาทีล่าสุด (รอได้ไม่เกิน 40 วินาที) ทำครั้งละราว 0.05 วินาทีแล้วพักอย่างน้อย 4 เท่าของเวลาที่เพิ่งใช้
+    ชิ้นไหนพบของผิดปกติ ตรวจชิ้นนั้นซ้ำหลัง 6 วินาที ฟ้องเฉพาะที่ผิดทั้งสองรอบ ระบบที่ยังเริ่มไม่เสร็จจึงไม่ถูกฟ้องผิด */
+ setTimeout(()=>{const G=PV9.__R5DGH=PV9.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=[],i=-1,re=[],p1=null,todo=null;
+  const wait=()=>{try{return Date.now()-t0<40000&&(PV9.__SR.q().length>0||Date.now()-lastInputT<1200)}catch(e){return false}};
+  const one=k=>{const n=is.length;if(k<0){const hold=G.splice(0);try{selfCheck().forEach(x=>is.push(x))}finally{G.unshift(...hold)}}else try{G[k](is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}return is.length>n};
   const step=()=>{try{if(wait()){setTimeout(step,150);return}
-    if(!is){const hold=G.splice(0);try{is=selfCheck()}finally{G.unshift(...hold)}}
-    else{const a=performance.now();while(i<G.length&&performance.now()-a<50){const h=G[i++];try{h(is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}}}
-    if(i<G.length){setTimeout(step,60);return}
-    if(is.length&&!p1){p1=is.map(nk);is=null;i=0;setTimeout(step,6000);return}/* พบของผิดปกติ: ตรวจซ้ำอีกรอบหลัง 6 วินาที ฟ้องเฉพาะที่ผิดทั้งสองรอบ ระบบที่ยังเริ่มไม่เสร็จจึงไม่ถูกฟ้องผิด (B277-09) */
-    if(p1)is=is.filter(x=>p1.includes(nk(x)));
-    PV9.__SC277={n:i,of:G.length,ms:Date.now()-t0,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
- {let c=0;CHK.push(()=>PV9.__SC277||++c<=20?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 20 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
+    const a=performance.now(),rest=()=>setTimeout(step,Math.max(60,Math.min(2000,4*(performance.now()-a))));
+    if(!todo){do{if(one(i))re.push(i);i++}while(i<G.length&&performance.now()-a<50);
+      if(i<G.length){rest();return}
+      if(re.length){p1=is.map(nk);is=[];todo=re.slice();setTimeout(step,6000);return}}
+    else{do{one(todo.shift())}while(todo.length&&performance.now()-a<50);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
+    PV9.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+ {let c=0;CHK.push(()=>PV9.__SC277||++c<=40?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 40 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  PV9.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});PV9.__WD=watchdog}
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 10 แก้ข้อความท่วมสำหรับผู้เล่นตาบอด: แยกข้อความตอบสนองปุ่ม (RA อ่านทันที) ออกจากข้อความเบื้องหลัง (RP รวมสรุป ไม่บัง)
@@ -20542,7 +20545,7 @@ try{(()=>{
     const o=D();if(o.w)return say('เจ้าเลือกโลกเริ่มต้นไปแล้ว');o.w=x.a==='m'?1:2;try{save()}catch(e){}
     if(x.a==='m')cross(ARR[0],ARR[1],'เจ้าเริ่มต้นชีวิตที่'+CN+' '+PN+' ไปที่ศาลาทะเบียนราษฎร์ทางเหนือของลานนี้เพื่อขึ้นทะเบียนและรับทุนตั้งตัว กด Mเลือกสถานที่แล้วเดินไปได้');else say('เจ้าเริ่มต้นที่หมู่บ้านลำธารใส โลกผู้ฝึกตน')}})}catch(e){er('เลือกโลก',e)}};
  Q.pickWorld=pickWorld;
- {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!PV9.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||PV9.__HALTED)return;if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
+ {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!PV9.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||PV9.__HALTED)return;if(Date.now()-lastInputT<3000)return;/* รอบ 277 (B277-08): ผู้เล่นกำลังกดปุ่มอยู่ รอให้หยุด 3 วินาทีก่อน เมนูจึงไม่เด้งแย่งปุ่มเดิน */if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
 
  /* ---------- คู่มือ ข่าว ---------- */
  const TT='ดาวเหรินเจียน โลกของคนธรรมดา รอบ 200 ถึง 202';
