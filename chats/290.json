@@ -60,9 +60,10 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/gate-try.js"
  ],
- "t": 1798116372331,
+ "t": 1798116407263,
  "branch": "round290",
  "sha": "512b0a104edc"
 }
