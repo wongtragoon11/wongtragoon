@@ -17,10 +17,15 @@ const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/'
 
 // รอบ 278: เปิดสมุดบัญชีเงินของเซิร์ฟเวอร์ในทุกชุดทดสอบ เกมจริงเล่นจริงเปลี่ยนเงินเมื่อไร เซิร์ฟเวอร์คิดเทียบทุกรายการ ผิดกติกา = พิมพ์บรรทัด สมุดเงินผิดกติกา แล้วด่านตก (tools/gate.js)
 // ไม่นับ: gm เงินที่ชุดทดสอบตั้งเอง ext เงินที่เปลี่ยนนอก ev  open fork cut late ชุดทดสอบสลับเซฟ  step day lim once ชุดทดสอบตั้งขั้น เลื่อนนาฬิกา หรือล้างของรายวันเอง
-const MSKIP = /:(gm|ext|open|opn-|fork|cut|step|day|lim|once)$/;
+const MSKIP = /:(gm|ext|open|opn-|fork|cut|step|day|lim|once|nol|form)$/;
 const codes = M => [...M.by].filter(x => x[0].startsWith('c:')).map(x => x[0].slice(2) + ' ' + x[1]).join(' '); // เหตุที่เกิดจริงในชุดนี้ รวมจากบันทึกของด่านหลายเครื่องแล้วรู้ว่ากติกาไหนยังไม่เคยถูกใช้ในชุดไหนเลย (รอบ 284)
+// รอบ 298: เปิดเซฟจริงของทุกคนเทียบกับสมุดในเซฟเดียวกัน ระหว่างเล่นและครั้งสุดท้ายก่อนจบ ไม่ตรง = ขึ้นเป็นเหตุ save:val ในสมุดเล่มนั้นแล้วด่านตก (nol กับ form ไม่นับ ชุดทดสอบสร้างเซฟเก่าเองได้)
+function truth(H, th) {
+  if (process.env.IPO_TRUTH === '0') return; try { th.truth = require(path.join(REPO, 'server', 'src', 'truth.js')).start(th, { every: 2000, step: 200 }); } catch (e) { console.log('สมุดเงินผิดกติกา 1 ตัวเทียบยอดจริงเปิดไม่ได้ ' + (e && e.message)); return; }
+  process.on('exit', () => { try { const T = th.truth; if (!T.on) return; for (const u of new Set([...T.at.keys(), ...T.want.keys()])) T.look(u); console.log('วัดได้ เทียบยอดจริงในเซฟ ' + T.n + ' ครั้ง ไม่ตรง ' + T.who.val.size + ' คน ไม่มีสมุด ' + (T.who.nol.size + T.who.form.size) + ' คน'); if (T.err) console.log('สมุดเงินผิดกติกา ' + T.err + ' ตัวเทียบยอดจริงพัง ' + T.lastE); } catch (e) { console.log('สมุดเงินผิดกติกา 1 เทียบยอดจริงไม่ได้ ' + (e && e.message)); } });
+}
 function money(H, th) {
-  items(H, th); realmL(H, th);
+  truth(H, th); items(H, th); realmL(H, th);
   if (process.env.IPO_MONEY === '0') return; try { th.money = require(path.join(REPO, 'server', 'src', 'money.js')).start(th, { file: null, every: 250, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[เงิน]', ...a); } }); } catch (e) { console.log('สมุดเงินผิดกติกา 1 เปิดไม่ได้ ' + (e && e.message)); return; }
   process.on('exit', () => { try { const M = th.money; if (!M.on) return; for (let i = 0; i < 200 && M.Q.length; i++) M.tick(); const s = M.status(), B = s.by.filter(x => !MSKIP.test(x[0])), n = B.reduce((a, x) => a + x[1], 0) + s.form + s.err; if (s.n) console.log('สมุดเงิน ' + s.uid + ' คน ' + s.n + ' รายการ\nวัดได้ เหตุของเงิน ' + codes(M)); if (n) { const L = M.db.prepare("SELECT w,d,r,c FROM led WHERE r NOT IN ('','gm','ext','open','opn-','fork','cut','step','day','lim','once') LIMIT 12").all(); console.log('สมุดเงินผิดกติกา ' + n + ' ' + JSON.stringify({ B, form: s.form, err: s.err, e: M.lastE, L })); } } catch (e) { console.log('สมุดเงินผิดกติกา 1 สรุปไม่ได้ ' + (e && e.message)); } });
 }

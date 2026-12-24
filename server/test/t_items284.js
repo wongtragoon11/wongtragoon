@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบสมุดของในกระเป๋ารอบ 284 เกมตัวจริง (item-ledger.js money-ledger.js และ add rem remN) กับเซิร์ฟเวอร์ตัวจริง (items.js) ครบ 9 แบบของ docs/rules/standing-orders-r272.md
 // ก เล่นปกติยาวๆ ของต้องตรงทุกชิ้น  ข ส่งค่าปลอม  ค ของนอกกระเป๋า  ง คู่กับเงิน  จ ส่งของระหว่างผู้เล่น  ฉ ของขวัญและร้านหยก  ช ซ้ำ ผิดลำดับ หาย ล้ม สองเครื่อง  ซ ข้อความมั่ว  ฌ เซิร์ฟเวอร์จริงผ่านเน็ต  ญ กติกาครบ  ฎ ความเร็วและหน่วยความจำ  ฐ ผู้ดูแลกู้เซฟให้
-// ใช้: node --no-warnings server/test/t_items284.js   ต้องขึ้น ผ่าน 81 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_items284.js   ต้องขึ้น ผ่าน 82 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { Items, parse, judge, cut, fp, stores, loadRules } = require('../src/items'), { createServer } = require('../src/server'), { Store } = require('../src/store'), { device, fresh } = require('./led278'), WebSocket = require('../vendor/ws');
 const REPO = path.join(__dirname, '..', '..'), RF = path.join(REPO, 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), J = JSON.stringify, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);

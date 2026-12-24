@@ -6,7 +6,7 @@
      ผล: S ขั้นที่เปลี่ยน E แต้มที่เปลี่ยน แต่ละตัวเป็น [ต่ำสุด, สูงสุด] ไม่ระบุ = ต้องไม่เปลี่ยน
      เงื่อนไข: st ตำแหน่งของค่าที่เป็นขั้นพลัง (ต้องไม่เกินขั้นจริงตอนนั้น) / fr ตำแหน่งของค่าที่เป็นขั้นพลังและต้องเท่าขั้นจริงพอดี / day max key once แบบเดียวกับกติกาเงิน / agg รวมหลายครั้งในรายการเดียวได้ / own รหัสที่ตัวสมุดจดเอง
      รอบ 298: cap wt mob เพดานแบบเดียวกับกติกาเงิน / by [ชื่อสิทธิ์, จำนวน] ต้องมีเงินหรือของที่เสียไปคู่กันในเซฟก้อนเดียวกัน (ตาราง CRED ท้ายไฟล์บอกว่ารายการไหนในสมุดเงินและสมุดของให้สิทธิ์อะไร) */
-const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, WORLDS } = require('./limit-lib');
+const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, hid, WORLDS } = require('./limit-lib');
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
 const one = v => [v, v], own = v => (Number.isFinite(v) ? v : NaN);
@@ -34,7 +34,7 @@ module.exports = T => {
     kill: ['แต้มจากอสูร', (p, c) => E(xp(p[0]) * c), { agg: 1, mob: kills }], kpw: ['แต้มเพิ่มในโลกใบเล็ก', (p, c) => E(Math.max(1, rd(xp(p[0]) * .5)) * c), { agg: 1, mob: kills }],
     kpet: ['แบ่งให้สัตว์อสูร', (p, c) => E(-fl(xp(p[0]) / 2) * c), { agg: 1 }],
     kfol: ['แบ่งให้ผู้ติดตาม', (p, c) => { const h = fl(xp(p[0]) / 2); return { E: [-(h + 1) * c, -h * c] }; }, { agg: 1 }], kfor: ['ส่วนที่แบ่งไม่ลงตัวคืน', (p, c) => ({ E: [-c, fl(xp(p[0]) / 2) * c] }), { agg: 1, mob: kills }],
-    offx: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => E(rd(xp(p[0]) * int(p[1], 1, 300) * .5)), { cap: perDay(L.HK / L.FO), wt: p => +p[1] }], pbx: ['ปราบราชันอสูรในโลกใบเล็ก', p => E1(Math.max(1, rd(m(s0(p[1])) * (1 + pwb(p[0])) * 3600))), { fr: 1, cap: WORLDS }],
+    offx: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => E(rd(xp(p[0]) * int(p[1], 1, 300) * .5)), { cap: perDay(L.HK / L.FO), wt: p => +p[1] }], pbx: ['ปราบราชันอสูรในโลกใบเล็ก', p => E1(Math.max(1, rd(m(s0(p[1])) * (1 + pwb(p[0])) * 3600))), { fr: 1, cap: hid(WORLDS) }],
     xpb: ['โบนัสของสมาชิก ระดับสะสม และยาเร่งปราณ', (p, c) => (int(p[0], 1, 1500) ? { E: [c, 1e300] } : null), { agg: 1, bonus: 0 }],
     // ---------- ของกินของใช้ ----------
     absx: ['ดูดซับหินวิญญาณ', p => E(own(T.STN[p[0]]) * int(p[1], 1, 1e15)), { by: p => ['abs,' + p[0], +p[1]] }], eatx: ['กินของที่ให้แต้ม', p => E(own(T.EAT[p[0]]) * int(p[1], 1, 1e9)), { by: p => ['use,' + p[0], +p[1]] }],

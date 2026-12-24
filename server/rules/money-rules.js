@@ -8,7 +8,7 @@
      เพดาน (รอบ 298 คิดใน limit ของ server/src/money.js): cap มากสุดต่อวันตามนาฬิกาเซิร์ฟเวอร์ นับเป็นน้ำหนัก wt แยกเรื่องด้วย ck / acc [ตั้งต้น, ต่อวัน] สะสมได้ไม่เกินเวลาที่ผ่านไป / mob อสูรต่อครึ่งชั่วโมง / pre ต้องตามหลังอีกรายการ [ข้อความขึ้นต้น, วินาที]
      ทุกเหตุที่ได้เงินต้องมีเพดานหรือมีของที่เสียไปคู่กัน ชุดทดสอบ t_settle293.js ไล่ทุกแถว
    s2:1 = รายการที่เซิร์ฟเวอร์จะเป็นคนคิดยอดเองทั้งหมดในขั้นถัดไป ต้องทำก่อนเปิดใช้คำตอบของเซิร์ฟเวอร์ */
-const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, WORLDS } = require('./limit-lib');
+const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, hid, WORLDS } = require('./limit-lib');
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
 const S = x => int(x, 0, 99), Q = x => int(x, 1, 1e9), one = v => [v, v];
@@ -21,7 +21,7 @@ const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('
 const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
 module.exports = T => {
   const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k), c = T.COIN[b || k]; return b && c ? [c[0] * 10, c[1] * 10] : c; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
-  const L = T.LIM, mob = mobOf(k => !!(T.MD[k] && T.MD[k].wb)), kills = n => p => mob(p[0], n), per1 = L.HK / L.FO /* วินาทีต่ออสูรหนึ่งตัวของผู้ติดตามทุกคนรวมกันตอนไม่อยู่ */, amtOf = i => (p, c, d) => d[i], EARN = 150000; // EARN เงินมากสุดต่อวันของงานหนึ่งอย่างในดาวเหรินเจียนและโลกปัจจุบัน งานที่เร็วสุดได้ 10 ต่อ 6 วินาที
+  const L = T.LIM, mob = mobOf(k => !!(T.MD[k] && T.MD[k].wb)), kills = n => p => mob(p[0], n), per1 = L.HK / L.FO /* วินาทีต่ออสูรหนึ่งตัวของผู้ติดตามทุกคนรวมกันตอนไม่อยู่ */, amtOf = i => (p, c, d) => d[i], EARN = hid(150000); // EARN เงินมากสุดต่อวันของงานหนึ่งอย่างในดาวเหรินเจียนและโลกปัจจุบัน งานที่เร็วสุดได้ 10 ต่อ 6 วินาที
   const upTo = (t, i, v) => [-1e300, Math.max(0, (v || 0) - ((t && t[i]) || 0))]; // เพิ่มได้ไม่เกินที่ทำให้ยอดเป็น v ของที่เกมซ่อมคืนจากสมุดของมันเองจึงไม่มีวันทำให้ยอดเพิ่ม
   const fw = s => T.FEST.RW[Math.max(0, Math.min(4, fl(S(s) / 10)))]; // หน่วยหินต่ำของเทศกาลตามขั้นใหญ่
   const buy = n => ({ V: one(-n) }), rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
@@ -93,7 +93,7 @@ module.exports = T => {
     hvein: ['ชีพจรวิญญาณในบ้าน', p => ({ G: one(100 * vein(S(p[0]), .5 + .25 * int(p[1], 1, 6))) }), { st: 0, day: 3, max: 1, key: 2 }],
     pvein: ['ชีพจรวิญญาณในโลกใบเล็ก', p => ({ G: one(100 * vein(S(p[0]), 2) * int(p[1], 1, 40)) }), { st: 0, day: 2, max: 40, add: 1 }],
     pore: ['หินดิบจากสายแร่ในโลกใบเล็ก', p => { const a = STT[int(p[0], 0, 5)]; return a ? { [a[0]]: one(Math.max(1, rd(a[1] * .45))) } : null; }, { cap: perDay(L.VEIN[1] / L.VEIN[0]) }],
-    pgift: ['หีบของขวัญในโลกใบเล็ก', p => ({ G: one(100 * vein(S(p[0]), 2) * 2) }), { st: 0, day: 1, max: 1 }], pboss: ['ปราบราชันอสูร', p => ({ G: one(100 * vein(S(p[0]), 2) * 3) }), { st: 0, cap: WORLDS }],
+    pgift: ['หีบของขวัญในโลกใบเล็ก', p => ({ G: one(100 * vein(S(p[0]), 2) * 2) }), { st: 0, day: 1, max: 1 }], pboss: ['ปราบราชันอสูร', p => ({ G: one(100 * vein(S(p[0]), 2) * 3) }), { st: 0, cap: hid(WORLDS) }],
     gst: ['หินวิญญาณจากสมบัติและภารกิจดินแดนใจกลาง', p => { const a = STT[int(p[0], 0, 5)], m = num(p[1], .2, 3); return a && [.2, .3, .6, 1, 1.5, 2, 3].includes(m) ? { [a[0]]: one(Math.max(1, rd(a[1] * m))) } : null; }, { ck: p => p[1], cap: p => ({ .2: perDay(48), .3: perDay(20) }[+p[1]] || Infinity), key: 1, max: p => ({ .6: 2 * T.NLN[0], 1: T.NLN[0], 1.5: T.NLN[1], 2: T.NLN[0], 3: T.NLN[0] }[+p[1]] || Infinity) }], // .2 ระหว่างเดินเรือ .3 ขุดสายแร่ จำกัดต่อวัน  ที่เหลือภารกิจและหีบ ได้จุดละครั้งตลอดชีพ
     pir: ['ปล้นโจรเรือเหาะ', p => { const c = coin('nlm' + String(p[0]).padStart(2, '0')) || [50, 100]; return { C: one(Math.max(20, rd((c[0] + c[1]) * 1.5))) }; }, { st: 0, cap: perDay(48) }],
     strp: ['ขายของวิเศษจากบอสประจำถิ่น', p => { const m = /^nlt(\d\d)$/.exec(p[0]), a = m && TRP[fl(+m[1] / 10)]; return a ? { [a[0]]: one(a[1]) } : null; }],

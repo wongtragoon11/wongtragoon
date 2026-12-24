@@ -49,6 +49,7 @@ class Realm extends Money {
   // สิทธิ์ที่ได้จากสมุดเงินและสมุดของ อยู่ในช่อง op ของแถวยอด: c จำนวนต่อชื่อสิทธิ์  me เลขล่าสุดที่อ่านแล้วต่อรอบเปิดเกมของแต่ละสมุด
   pack(S) { return this.xOf(S); } unpack(S) { const x = S.op; S.x = x && x.c && x.me ? x : null; S.op = [0, 0, 0]; this.xOf(S); return S; } xOf(S) { return S.x || (S.x = { c: {}, me: {} }); }
   take(uid, s, st, m) { this.half = 0; super.take(uid, s, st, m); this.pair = null; }
+  claim(B) { const t = B.b.slice(); for (const e of B.P) RLM.add(t, e.d); return t; } match(js, o) { const r = super.match(js, o); this.pair = null; return r; } // ยอดในเซฟรวมส่วนที่เกมยังพักไว้ด้วย
   // ส่วนที่พักรวมอยู่เปลี่ยนทุกวินาทีตอนนั่งสมาธิ แต่ยังไม่มีเลขลำดับ จึงไม่ต้องลงบัญชีทุกเซฟ ลงเมื่อมีรายการใหม่ หรือครบหนึ่งนาที (เทียบค่าในเซฟ)
   push(uid, s, st) { const h = /^1\|([a-z0-9]+)\|\d*\|[^|~]*\|(\d+)\|/.exec(s), now = this.o.now(); if (h) { const k = h[1] + '.' + h[2], o = this.seenN.get(uid); if (o && o[0] === k && now - o[1] < 60000) return; if (this.seenN.size > 3000) this.seenN.clear(); this.seenN.set(uid, [k, now]); } super.push(uid, s, st); }
   get(uid) { const S = super.get(uid); if (S && S.t === undefined) { const r = this.q.bal.get(uid); S.t = r ? r.t : 0; } return S; }
