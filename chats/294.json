@@ -57,11 +57,15 @@
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
   "CLAUDE.md",
+  "server/rules/fight-tables.json",
   "src/game/item-ledger.js",
+  "tools/gate.js",
+  "tools/itemscan-notes.json",
   "tools/itemscan-why.json",
-  "tools/money-tables.js"
+  "tools/money-tables.js",
+  "tools/tests-r209/r289/t_lock289.js"
  ],
- "t": 1798125777904,
+ "t": 1798126754069,
  "branch": "round294",
  "sha": "3d86ecf3c5b3"
 }
