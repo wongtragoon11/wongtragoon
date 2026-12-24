@@ -8,6 +8,7 @@
   "server/src/money-ck.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
+  "src/game/game-core.js",
   "src/game/item-economy-system.js",
   "src/game/sect-npc-system.js",
   "src/game/system-keeper.js",
@@ -20,10 +21,9 @@
   "tools/precheck.js",
   "tools/tests-r209/r295/t_crowd295.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r299/t_war299.js",
-  "src/game/game-core.js"
+  "tools/tests-r209/r299/t_war299.js"
  ],
- "t": 1798134504027,
+ "t": 1798134896397,
  "branch": "round295",
- "sha": "f4a86c68f498"
+ "sha": "9f36740f9ab4"
 }
