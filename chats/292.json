@@ -15,15 +15,15 @@
   "src/game/game-core.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
+  "tools/gate-try.js",
   "tools/gate.js",
   "tools/golive.js",
   "tools/precheck.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json",
-  "tools/gate-try.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798115829458,
+ "t": 1798116100968,
  "branch": "round292",
- "sha": "7c462ee1f7d2"
+ "sha": "dc778aa9641a"
 }
