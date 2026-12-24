@@ -913,7 +913,7 @@ try{(()=>{/* ===== รอบ 237: ช่องส่วนตัว PV9 =====
 /* ผู้บงการสั่ง 24 ธ.ค. 2569 17:35 ให้เป็นกฎหลักของทุกอย่าง: ต้องกันบั๊ก พังแล้วต้องซ่อม และใครก็ทำอะไรกับสิ่งนี้ไม่ได้
    จำทุกตัวที่ลงทะเบียนแล้ว: ตัวตรวจ (CHK) ตัวซ่อม (__R5FXH) ตัวตรวจตอนเริ่ม (__R5DGH) กฎของโลกปัจจุบัน (MW.G) และตัวกันของสมุดเงินกับสมุดของ (__GDL278) ทุก 5 วินาทีดูว่าอยู่ครบ
    ตัวไหนหาย รายชื่อถูกล้าง หรือกฎถูกเปลี่ยนไส้ ใส่คืนทันทีแล้วจดบั๊ก ตัวเฝ้านี้หยุดเมื่อไร ตัวตรวจฟ้องและตัวซ่อมปลุก ฝั่งโค้ดล็อกด้วย tools/guards.js */
-{const KP288={at:0,back:0,err:0,last:'',iv:0};window.__KP288=KP288;const C288=[new Set(),new Set(),new Set()],G288=new Map(),L288=new Map();
+{const KP288={at:Date.now(),back:0,err:0,last:'',iv:0};window.__KP288=KP288;/* เริ่มนับจากตอนโหลด ตัวเฝ้าเริ่มทำงานวินาทีที่ 8 ช่วงก่อนหน้านั้นไม่ใช่หยุดทำงาน (B288-06) */const C288=[new Set(),new Set(),new Set()],G288=new Map(),L288=new Map();
  const list288=k=>k===0?CHK:k===1?(Array.isArray(window.__R5FXH)?window.__R5FXH:(window.__R5FXH=[])):(Array.isArray(window.__R5DGH)?window.__R5DGH:(window.__R5DGH=[]));
  /* คืนตัวที่หายก่อน แล้วค่อยจำตัวใหม่ คืนจำนวนที่ใส่คืน */
  const hold288=(L,C)=>{let n=0;const s=new Set(L);C.forEach(f=>{if(!s.has(f)){L.push(f);n++}});L.forEach(f=>{if(typeof f==='function')C.add(f)});return n};
