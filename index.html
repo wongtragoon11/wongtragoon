@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านหยกมีของใหม่ทั้งสองโลก กล่องที่เปิดเองได้ และฉายาเทศกาลเพิ่มพลัง">
-<meta name="ipo-build" content="1798129819103">
+<meta name="ipo-build" content="1798131829555">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -31412,7 +31412,9 @@ try{(()=>{
  const srcL=(id,u)=>{const x=SRCX.find(q=>q[0].test(id));if(x)return[x[1]];const G=G88(),L=G?G.srcOf(id,1).filter(x=>!/^และอสูรอื่น/.test(x)).map(shT).filter(Boolean):[];if(!L.length&&F7X.test(I[id].n+(IDESC[id]||'')))return['ซื้อที่ร้านหยกเซียน กด F7'];
   const w=u&&/ดรอป|ดอป|ตก|ฟารม|ลา/.test(u)?[/^ตก/,/^ซื้อ/]:[/^ซื้อ/,/^ตก/];return L.map((t,i)=>[t,w[0].test(t)?0:w[1].test(t)?1:2,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
  const kn=id=>{const n=core(I[id].n),t=String(IDESC[id]||'');return t?cut(t.indexOf(n)===0?t:n+' '+t,170):''};/* คำอธิบายจริงของของชิ้นนั้น */
- const itemA=(id,it,u)=>{const d=I[id],n=core(d.n);if(it==='level')return LV[id]?n+' ใช้ได้เมื่อถึงขั้น'+realmName(LV[id]):n+' ไม่จำกัดขั้นพลัง';if(it==='what'&&kn(id))return kn(id);
+ /* รอบ 294 กล่องของร้านหยก ทุกคำถามตอบที่ซื้อ วิธีเปิด และของข้างในพร้อมกัน */
+ const isBx=id=>/^bx[a-z]+$/.test(String(id))&&!!I[id],bxA=id=>{const m=/ข้างในมี ([\s\S]*?)(?: ผูกกับ|$)/.exec(String(IDESC[id]||I[id].d||''));return core(I[id].n)+' ซื้อที่ร้านหยกเซียน กด F7 บรรทัดแรกคือเปิดกล่อง'+(m?' ข้างในมี '+cut(m[1],140):'')};
+ const itemA=(id,it,u)=>{const d=I[id],n=core(d.n);if(isBx(id))return bxA(id);if(it==='level')return LV[id]?n+' ใช้ได้เมื่อถึงขั้น'+realmName(LV[id]):n+' ไม่จำกัดขั้นพลัง';if(it==='what'&&kn(id))return kn(id);
   const c=craftT(id),s=srcL(id,u);if(it==='price')return d.p?n+' ราคา '+String(priceFull(d.p)).replace(/\s*\([^)]*\)/g,''):s.length?n+' '+s[0]:c||kn(id)||n+' ไม่มีราคาขายที่ผมรู้';
   if(it==='src'||!c)return s.length?n+' '+(u&&/ซือ/.test(u)&&/^ซื้อ/.test(s[0])?s[0]:s.slice(0,2).join(' หรือ ')):c||kn(id)||n+' ผมยังไม่รู้ที่หาแน่ชัด';return c};
  const goodA=id=>{const g=GD.m&&GD.m[id];return g?g.n+' '+g.l.map(x=>'ที่'+x[1]+' '+g.u+'ละ '+x[0]+' บาท').join(' ')+' ในโลกปัจจุบัน':''};
@@ -31521,6 +31523,7 @@ try{(()=>{
   ['ฉายา','ฉายาได้จากการทำสิ่งเดิมซ้ำจนครบ เช่น ส่งภารกิจครบ 100 ครั้งได้ ผู้ผ่านร้อยภารกิจ ผลทำงานทันที'],
   ['ข้อความเสียง|อัดเสียง','กด ; เปิดเมนูข้อความเสียง เลือกอัดส่งแชทโลก แชทแผนที่ หรือข้อความส่วนตัว'],
   ['เสียงแจ้งเตือน|ปิดเสียง(แชท|แชต|แจ้ง|บอส|เตือน)','กด F6 เลือก ตั้งค่าเสียงแจ้งเตือน กด Enter ที่แต่ละอย่างเพื่อปิดหรือเปิด'],
+  ['(เปิด|แกะ).{0,6}(กล่อง|ห่อ)(?!ของขวัญ|ทอง|ข้อความ|ข้าว|นม|ดนตรี|จดหมาย)|กล่อง(?!ของขวัญ|ทอง|ข้อความ|ข้าว|นม|ดนตรี|จดหมาย).{0,12}(เปิด|แกะ)(ยัง|ไง|อย่าง|ที่ไหน|ตรงไหน|ไม่ได้)|(กล่อง|ห่อ)(ที่ซื้อ|ร้านหยก|ของร้านหยก|เริ่มต้น|เสบียง|คนเมือง|เพื่อนร่วมทาง|นักเก็บเกี่ยว|นักเดินทาง|ช่างหลอม|เลี้ยงสัตว์|ข้ามทัณฑ์).{0,14}(เปิด|แกะ)','กล่องที่ซื้อจากร้านหยก กด F7 บรรทัดแรกคือเปิดกล่อง หรือกด I เลือกกล่องในกระเป๋าแล้วกด Enter ได้ของครบตามที่บอกไว้ก่อนซื้อ'],
   ['กระเป๋าเป้|สิทธิ์(ใช้ฟรี|ขับรถ|เดินทาง|ห้องพัก)|(เช่ารถ|ขับรถ|เดินทาง|รถไฟฟ้า|ห้องพัก)ฟรี|(ขยาย|เพิ่มช่อง|เพิ่มขนาด)กระเป๋า','กด F7 เลือก ของในโลกมนุษย์ มีกระเป๋าเป้ 4 ขนาด และสิทธิ์ขับรถฟรี เดินทางฟรี ห้องพักฟรี ครั้งละ 30 วัน'],
   ['ตราสมาชิก|สมาชิกเซียน|วีไอพี|\\bvip\\b','ตราสมาชิกเซียน 30 วัน 990 หยก แต้มฝึกฝนทุกทางเพิ่ม 30 เปอร์เซ็นต์ ซื้อที่ร้านหยกเซียน กด F7'],
   ['ไมค์|คุยเสียง|คุยสด|พูดสด|เสียงคุย','กด Shift ; พูดให้คนในระยะ 39 ก้าวได้ยิน กดอีกครั้งหยุดพูด กด ; อย่างเดียวคืออัดข้อความเสียง'],
@@ -31548,7 +31551,7 @@ try{(()=>{
   if(/ผู?\s*ตรวจ\s*ระบบ|ผูตรวจ|ตวดระบบ|ตรวดระบบ/.test(tl(t)))m=true;t=t.replace(/(ผู้?|พู่?)?\s*(ตรวจ|ตวด|ตรวด)\s*ระบบ|ผู้ตรวจ/g,' ').replace(/\s+/g,' ').trim();const u=tl(t),q=QRE.test(u);if(!q&&!m)return null;const how=m||HOW.test(u);
   if(ADM.test(u))return{k:'adm',a:adm(u)};const it=intOf(u);if(it==='key'){const f=faqA(u,m);if(f)return{k:'faq',a:f};const a=keyA(t);if(a)return{k:'key',a}}
   if(m&&X('(เป็น|คือ|นี่)?\\s*(คน(จริง)?|บอท|บอต|\\bai\\b|เอไอ|หุ่นยนต์|ระบบ|อัตโนมัติ)\\s*(ไหม|มั้ย|หรือ|รึ|ใช่|หรอ|เหรอ)').test(u))return{k:'ai',a:'ผมเป็นระบบตอบอัตโนมัติของเกม ไม่ใช่คน เรื่องที่ผมตอบไม่ได้ ส่งถึงทีมงาน กด Shift F7'};
-  const F=find(t),e0=F[0];if(!m&&CAS.test(u)&&!(e0&&e0.ex&&e0.e.q.length>=8))return null;const R=(e,i)=>{IQ.ctx[o.f||'']={e,t:Date.now()};return{k:e.k,a:entA(e,i||(e.k==='i'?'craft':'where'),u),id:e.id}};if(e0&&e0.ex&&e0.e.q.length>=4&&(it||m))return R(e0.e,it);
+  const F=find(t),e0=F[0];if(!m&&CAS.test(u)&&!(e0&&e0.ex&&e0.e.q.length>=8))return null;const R=(e,i)=>{IQ.ctx[o.f||'']={e,t:Date.now()};return{k:e.k,a:entA(e,i||(e.k==='i'?'craft':'where'),u),id:e.id}};if(e0&&e0.ex&&e0.e.q.length>=4&&(it||m||(e0.e.k==='i'&&isBx(e0.e.id))))return R(e0.e,it||'what');
   const T1=tier(t);if(T1)return{k:'tier',a:T1};
   if(HOOK.npcAns&&(REC.test(u)||/ล่า.{0,14}(ไหน)/.test(t)||(GO.test(u)&&(m||realmQ(t))))){const a=huntA(t);if(a)return{k:'rec',a}}
   if(how&&(q||!BUG.test(u))){const a=faqA(u,m);if(a)return{k:'faq',a}}
