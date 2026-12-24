@@ -47,6 +47,10 @@ const GOK = "typeof PV9!=='undefined'?PV9.__GAME_OK:window.__GAME_OK", GAME = 'h
   const mem = await A.page.evaluate(() => ['ipo_rem', 'ipo_pre'].map(k => (JSON.parse(localStorage.getItem(k) || '{}') || {}).n)); T('ก5 ชื่อที่จำไว้ในเครื่องยังเป็นชื่อจริง', mem.every(n => n === W.n2), mem);
   { const q = await A.ev('window.__PL277'); // นับจำนวนครั้ง ไม่จับเวลา จึงไม่ขึ้นกับความเร็วเครื่อง (รุ่นก่อนแก้นับได้ 3,144,510 ครั้ง)
     T('ก6 เปิดเกมไม่ค้างนาน: วางผู้คนถามเขตไม่เกิน 100,000 ครั้ง (B277-07)', q > 0 && q <= 100000, q); }
+  { // ตัวตรวจตอนเริ่มที่แบ่งเป็นชิ้น: ทำครบทุกชิ้นเองหลังเปิดเกม และยังจับของเสียได้ อย่างละครั้งเดียว (ใส่กฎเสีย ระบบเสีย และเขตที่ไม่มีสถานที่ แล้วเอาออก)
+    await until(() => A.ev('!!window.__SC277'), 60000); const c = await A.ev('[window.__SC277&&window.__SC277.n,window.__SC277&&window.__SC277.of]'), W3 = ['กฎเสียสองเจ็ดเจ็ด', 'ระบบเสียสองเจ็ดเจ็ด', 'เขตเสียสองเจ็ดเจ็ด'];
+    const r = await A.ev("(()=>{const M=window.__MW,W3=" + JSON.stringify(W3) + ",d0=M.sys.goods.dgh;M.rule('zz277',W3[0],()=>false,null,{s:1});M.sys.goods.dgh=is=>is.push(W3[1]);Z.push({id:'zz277',n:W3[2],r:[1,1,2,2]});let L=[];try{L=window.__DIAG().self}finally{M.G.splice(M.G.findIndex(r=>r.id==='zz277'),1);M.sys.goods.dgh=d0;Z.pop()}return [W3.map(w=>L.filter(t=>t.includes(w)).length),window.__DIAG().self.filter(t=>W3.some(w=>t.includes(w))).length]})()");
+    T('ก7 ตัวตรวจตอนเริ่มที่แบ่งเป็นชิ้นทำครบทุกชิ้นเอง และยังจับของเสียได้ครบอย่างละครั้งเดียว (B277-05)', c[0] > 100 && c[0] === c[1] && JSON.stringify(r) === '[[1,1,1],0]', [c, r]); }
   await A.page.close(); if (process.argv[3] === 'ก') { console.log('หยุดหลังหมวด ก: ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.close(); process.exit(bad ? 1 : 0); }
 
   console.log('ค เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน'); const ctxB = await device(); // เครื่องที่สอง ใช้ซ้ำหลายข้อ (ครั้งแรกเป็นเครื่องใหม่ที่ไม่เคยจำอะไรไว้)

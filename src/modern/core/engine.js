@@ -48,7 +48,8 @@ try{(()=>{
  /* ทะเบียนตัวกัน */
  MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',bad:0,nf:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
  const good=r=>{try{return !!r.ok()}catch(e){return false}};
- MW.run=m=>{const now=Date.now(),out=[];for(const r of MW.G){if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
+ /* รอบ 277: k K = รันเฉพาะกฎชิ้นที่ k จาก K ชิ้น ใช้กับตัวตรวจตอนเริ่มที่ทำทีละชิ้น ไม่ใส่ = ทุกข้อเหมือนเดิม */
+ MW.run=(m,k,K)=>{const now=Date.now(),out=[];for(let i=0;i<MW.G.length;i++){if(K&&i%K!==k)continue;const r=MW.G[i];if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
    if(m==='all'){out.push(r);continue}if(now-r.bad<r.g)continue;
    if(m==='fix'){if(!r.fix)continue;try{r.fix();r.nf++;MW.fix++;MW.note('ซ่อม '+r.w);out.push(r)}catch(e){MW.er(r.sys,'ตัวซ่อม '+r.id,e)}}else out.push(r)}return out};
  /* ลูปเกม: ตรวจการเข้าออกโลกปัจจุบัน แล้วเรียก tick ของทุกระบบ */
@@ -70,12 +71,14 @@ try{(()=>{
    if(MW.started&&!document.hidden&&Date.now()-MW.tickT>5000){loop();MW.fix++;fx.push(['mw206l','เริ่มลูปเกมของโลกปัจจุบันใหม่'])}
    if(window.__MW!==MW){window.__MW=MW;MW.fix++;fx.push(['mw206w','คืนแกนกลางของโลกปัจจุบัน'])}
    MW.run('fix').forEach(r=>fx.push(['mw206_'+r.id,'โลกปัจจุบัน: '+r.w]))}catch(e){MW.er('engine','ตัวซ่อม',e)}});
- (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{
+ /* รอบ 277 (B277-05): ตัวตรวจตอนเริ่มของโลกปัจจุบันแบ่งเป็นชิ้น (โครงทะเบียน กฎ 24 ชิ้น และของแต่ละระบบ) เดิมก้อนเดียวราว 1.1 วินาที หน้าเกมค้าง ตรวจครบทุกข้อเหมือนเดิม */
+ {const D=window.__R5DGH=window.__R5DGH||[],pc=f=>D.push(is=>{try{f(is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+  pc(is=>{
    NEED.forEach(n=>{if(!MW.sys[n])is.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน')});
    const ids=MW.G.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('โลกปัจจุบัน: รหัสกฎในทะเบียนตัวกันซ้ำกัน');
-   MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')});
-   MW.run('all').forEach(r=>is.push('โลกปัจจุบัน: '+r.w));
-   each('dgh',is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+   MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')})});
+  for(let k=0;k<24;k++)pc(is=>MW.run('all',k,24).forEach(r=>is.push('โลกปัจจุบัน: '+r.w)));
+  NEED.forEach(n=>pc(is=>{const s=MW.sys[n];if(s&&typeof s.dgh==='function'){try{s.dgh(is)}catch(e){MW.er(n,'dgh',e)}}}))}
  MW.reg('engine',{});
  MW.rule('e_loop','ลูปเกมของโลกปัจจุบันทำงาน',()=>!MW.started||!!MW.iv,()=>loop(),{sys:'engine'});
  MW.rule('e_tell','ข้อความของชีวิตในเมืองไม่มีค่าเสีย',()=>MW.tellBad===0,null,{sys:'engine'});

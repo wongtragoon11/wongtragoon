@@ -197,6 +197,7 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   ok('ตัวจับเวลาของตัวจำลองจราจรไม่ฟ้องเพราะสะดุดครั้งเดียว แต่ยังฟ้องเครื่องที่ช้าจริง (B277-06 B265-02)', r === '' && /TF\.avg<=4&&TF\.warmMid<=150/.test(TR), r); }
 // รอบ 277 เปิดเกมไม่ค้างนาน (B277-05 B277-07)
 { const WS = rd('src/game/world-system.js'), GC = rd('src/game/game-core.js');
-  ok('เปิดเกม: หาที่ว่างให้ผู้คนข้ามช่องนอกกรอบเมืองก่อนถามเขต และตัวตรวจตอนเริ่มทำทีละส่วนตอนไม่มีข้อความรอพูด (B277-05 B277-07)', /const freeNear=\(z,x,y\)=>\{const B=Z\.filter\(a=>a&&a\.id===z\);if\(!B\.some\(/.test(WS) && /if\(!B\.some\(a=>zIn\(a,X,Y\)\)\)continue;/.test(WS) && /window\.__PL277=q277;/.test(WS) && /window\.__SR\.q\(\)\.length>0/.test(GC) && !/setTimeout\(\(\)=>\{try\{SELF=selfCheck\(\)/.test(GC)); }
+  ok('เปิดเกม: หาที่ว่างให้ผู้คนข้ามช่องนอกกรอบเมืองก่อนถามเขต และตัวตรวจตอนเริ่มทำทีละส่วนตอนไม่มีข้อความรอพูด (B277-05 B277-07)', /const freeNear=\(z,x,y\)=>\{const B=Z\.filter\(a=>a&&a\.id===z\);if\(!B\.some\(/.test(WS) && /if\(!B\.some\(a=>zIn\(a,X,Y\)\)\)continue;/.test(WS) && /window\.__PL277=q277;/.test(WS) && /window\.__SR\.q\(\)\.length>0/.test(GC) && !/setTimeout\(\(\)=>\{try\{SELF=selfCheck\(\)/.test(GC));
+  ok('ตัวเข้าสู่ระบบกลางของชุดทดสอบ: กดเข้าเกมโดยไม่รอหน้าเกม และบัญชีใหม่ถือว่าตอบเมนูเลือกโลกแล้ว (B277-04 B277-08)', /'#l_new', \{ noWaitAfter: true/.test(rd('tools/tests-r209/ffb/harness.js')) && /if \(!opt\.world\) await p\.evaluate/.test(rd('tools/tests-r209/ffb/harness.js'))); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);
