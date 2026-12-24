@@ -25,6 +25,7 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "src/modern/systems/bodySystem.js",
+  "tools/gate-try.js",
   "tools/gate.js",
   "tools/golive.js",
   "tools/itemscan-notes.json",
@@ -60,10 +61,9 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json",
-  "tools/gate-try.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798116407263,
+ "t": 1798116557359,
  "branch": "round290",
- "sha": "512b0a104edc"
+ "sha": "d2290b1d2a13"
 }
