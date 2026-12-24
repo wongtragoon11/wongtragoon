@@ -2,20 +2,8 @@
  "r": "287",
  "doing": "การต่อสู้และการเดินให้เซิร์ฟเวอร์ตัดสิน เริ่มจากสำรวจโค้ดและคิดคู่ไปเงียบๆ (ผู้บงการสั่ง 16:46)",
  "state": "on",
- "files": [
-  "FILE_MAP.md",
-  "server/README.md",
-  "server/rules/fight-tables.json",
-  "server/src/core.js",
-  "server/src/fight.js",
-  "server/src/server.js",
-  "server/test/t_fight287.js",
-  "tools/fight-tables.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r287/t_duel287.js"
- ],
- "t": 1798113985726,
+ "files": [],
+ "t": 1798114370347,
  "branch": "round287",
  "sha": "ed24c3e5b450"
 }
