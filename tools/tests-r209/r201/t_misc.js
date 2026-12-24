@@ -3,7 +3,7 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
 (async () => {
   const H = await mk(process.argv[2]); const hub = H.hub;
   // ---------- ผู้เล่นใหม่: เมนูเลือกโลกขึ้นเอง ----------
-  const N1 = wrap(await H.client('ทดสอบคนใหม่หนึ่ง', 'new1@test.x')); await N1.focus();
+  const N1 = wrap(await H.client('ทดสอบคนใหม่หนึ่ง', 'new1@test.x', { world: 1 })); await N1.focus();
   T('บัญชีใหม่ยังไม่มีข้อมูลดาว', (await N1.rj()) === null && (await N1.ev('window.__NEWACC')) === 1);
   let s = null; for (let i = 0; i < 60; i++) { s = await N1.st(); if (s.mode === 'menu' && s.rj === 'world') break; await sleep(500) }
   T('ผู้เล่นใหม่: เมนูเลือกโลกขึ้นเองหลังเข้าเกม', s.rj === 'world' && /^เลือกโลกที่จะเริ่มต้น/.test(s.t) && s.items.length === 4 && /^ฟังคำอธิบายโลกคนธรรมดา$/.test(s.items[0]) && /^เริ่มที่โลกคนธรรมดา/.test(s.items[2]) && /^เริ่มที่โลกผู้ฝึกตน/.test(s.items[3]), s);
@@ -13,11 +13,11 @@ const { mk, wrap, sleep, T, done, X0, Y0, CX, TY0 } = require('./lib');
   T('เลือกโลกคนธรรมดา: ไปเกิดที่ลานค่ายกลของเมือง', s.z === 'rj1' && s.x === X0 + 300 && s.y === Y0 + 301 && s.mode === 'play' && o && o.w === 1 && sy.some(x => /เจ้าเริ่มต้นชีวิตที่เมืองหลินเจียง/.test(x)), [s, o && o.w, sy]);
   await sleep(6000); s = await N1.st(); T('ผู้เล่นใหม่อยู่ในเมืองได้ ไม่ถูกส่งกลับ ไม่ถูกถามซ้ำ', s.z === 'rj1' && s.mode === 'play', s);
   let c = await N1.chk(); T('ผู้เล่นใหม่ในเมือง: CHK สะอาด', c.length === 0, c);
-  const N2 = wrap(await H.client('ทดสอบคนใหม่สอง', 'new2@test.x')); await N2.focus(); for (let i = 0; i < 60; i++) { s = await N2.st(); if (s.rj === 'world') break; await sleep(500) }
+  const N2 = wrap(await H.client('ทดสอบคนใหม่สอง', 'new2@test.x', { world: 1 })); await N2.focus(); for (let i = 0; i < 60; i++) { s = await N2.st(); if (s.rj === 'world') break; await sleep(500) }
   await N2.ev('(mn.i=3,1)'); t0 = await N2.mark(); await N2.press('enter', 500); s = await N2.st(); sy = await N2.says(t0); o = await N2.rj();
   T('เลือกโลกผู้ฝึกตน: อยู่หมู่บ้านเหมือนเดิม', s.z === 'v' && s.mode === 'play' && o && o.w === 2 && sy.some(x => /เจ้าเริ่มต้นที่หมู่บ้านลำธารใส/.test(x)), [s, o && o.w, sy]);
   await sleep(5000); s = await N2.st(); T('เลือกแล้วไม่ถูกถามซ้ำ', s.mode === 'play', s);
-  const N3 = wrap(await H.client('ทดสอบคนใหม่สาม', 'new3@test.x')); await N3.focus(); for (let i = 0; i < 60; i++) { s = await N3.st(); if (s.rj === 'world') break; await sleep(500) }
+  const N3 = wrap(await H.client('ทดสอบคนใหม่สาม', 'new3@test.x', { world: 1 })); await N3.focus(); for (let i = 0; i < 60; i++) { s = await N3.st(); if (s.rj === 'world') break; await sleep(500) }
   await N3.press('esc', 400); s = await N3.st(); T('ปิดเมนูโดยไม่เลือก: อยู่หมู่บ้านเหมือนเดิม ไม่มีข้อมูลดาว', s.mode === 'play' && s.z === 'v' && (await N3.rj()) === null, s);
   await sleep(5000); T('ปิดแล้วไม่ถูกถามซ้ำในรอบเล่นนี้', (await N3.st()).mode === 'play');
   await N3.ev('(save(),1)'); await sleep(1500); await N3.reload(); wrap(N3); await sleep(19000); s = await N3.st(); T('เข้าเกมครั้งถัดไป (ไม่ใช่บัญชีใหม่แล้ว) ไม่ถูกถาม', s.mode === 'play', s);

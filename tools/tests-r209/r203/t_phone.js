@@ -9,7 +9,7 @@ const SWIPE = () => { const out = []; const vis = e => { for (let n = e; n && n.
 (async () => {
   const H = await mk(process.argv[2]);
   const pctx = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
-  const P = wrap(await H.client('ทดสอบมือถือ', 'ph203@test.x', { ctx: pctx }));
+  const P = wrap(await H.client('ทดสอบมือถือ', 'ph203@test.x', { ctx: pctx, world: 1 }));
   const pg = P.page;
   const sw = () => pg.evaluate(SWIPE);
   const mmL = () => pg.evaluate(() => [...document.querySelectorAll('#mobmain > *')].map(e => [e.tagName === 'BUTTON' ? 'B' : 'D', e.textContent, e.dataset.f || '', e.className || '']));
@@ -216,7 +216,7 @@ const SWIPE = () => { const out = []; const vis = e => { for (let n = e; n && n.
   T('คู่มือ U มีหัวข้อเมนูโทรศัพท์แบบใหม่', await P.ev("Array.isArray(window.__GDX)&&window.__GDX.some(x=>x[0]==='เมนูโทรศัพท์แบบใหม่ รอบ 203'&&x[1].length>=10)"));
 
   // ---------- 11) คอมพิวเตอร์ไม่เปลี่ยน ----------
-  const D = wrap(await H.client('ทดสอบคอม', 'pc203@test.x')); await D.focus(); for (let i = 0; i < 40; i++) { s = await D.st(); if (s.rj === 'world') break; await sleep(500) } await D.press('esc', 400);
+  const D = wrap(await H.client('ทดสอบคอม', 'pc203@test.x', { world: 1 })); await D.focus(); for (let i = 0; i < 40; i++) { s = await D.st(); if (s.rj === 'world') break; await sleep(500) } await D.press('esc', 400);
   o = await D.page.evaluate(() => { const L0 = document.getElementById('log'), LA = document.getElementById('logall'); return [!!document.getElementById('moblast'), L0.getAttribute('aria-hidden'), LA.hidden, document.getElementById('pad').hidden, document.getElementById('mob').hidden, document.getElementById('app').getAttribute('role'), document.getElementById('app').contains(LA)] });
   T('คอมพิวเตอร์: ไม่มีบรรทัดข้อความล่าสุด กล่องข้อความเดิมไม่ถูกซ่อน กล่องบันทึกแสดงอยู่นอกส่วนเกมเหมือนเดิม แผงปุ่มสัมผัสเหมือนเดิม', (await D.ev('isMob')) === false && o[0] === false && o[1] === null && o[2] === false && o[3] === false && o[4] === true && o[5] === 'application' && o[6] === false, o);
   await D.page.keyboard.press('Quote'); await sleep(300); T('คอมพิวเตอร์: ปุ่มอัญประกาศเข้าอ่านบันทึกแบบเลื่อนเหมือนเดิม', (await D.ev('window.__LR161.on')) === true && (await D.ev('mobLog')) === false && (await D.page.evaluate(() => document.getElementById('logall').contains(document.activeElement))));
