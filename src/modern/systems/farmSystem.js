@@ -125,7 +125,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!L.length){FL.deny++;tell('ไม่มีแปลงที่ใส่ปุ๋ยทองได้ ยังไม่เสียปุ๋ย',1);return false}
    const t9=L.map(j=>Math.max(1,Math.round(num('ft'+j)-plot(j,now).left*D/2)));
    if(!st.tx(d=>{L.forEach((j,i)=>{const v=d['fp'+j]|0,c=cOf(v);d['fp'+j]=pk(c.i,fOf(v),wOf(v),1);d['ft'+j]=t9[i]})},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ยังไม่เสียปุ๋ย',1);return false}
-   HOOK.jd.take('cgrow');FL.gd=(FL.gd|0)+1;FL.lk=Date.now()+1200;fx('mwsack',0);
+   HOOK.jd.take('cgrow');FL.gd=(FL.gd|0)+1;FL.lk=Date.now()+1200;fx('mwsack',0);if(HOOK.jd.fx)HOOK.jd.fx('pcgd');
    tell('ใส่ปุ๋ยทองแล้ว '+L.length+' แปลง เหลือปุ๋ย '+HOOK.jd.cnt('cgrow'),1);return true}catch(e){bad('ใส่ปุ๋ยทอง',e);return false}};
  const clear=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!st.tx(d=>{if(!cOf(d['fp'+k]|0))return false;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0},true)){tell('ถอนไม่สำเร็จ ผักยังอยู่ในแปลง',1);return false}
