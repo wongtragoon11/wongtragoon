@@ -908,3 +908,25 @@ try{(()=>{/* ===== รอบ 237: ช่องส่วนตัว PV9 =====
  window.__R237={on,leak};
 })()}catch(e){console.error('R237',e);try{bugLog('รอบ 237','ตัวตรวจช่องส่วนตัวเริ่มไม่สำเร็จ: '+e)}catch(x){}}
 //#endregion [game 002780]
+
+//#region [game 002900] รอบ 288 กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมห้ามหายระหว่างเล่น | KP288
+/* ผู้บงการสั่ง 24 ธ.ค. 2569 17:35 ให้เป็นกฎหลักของทุกอย่าง: ต้องกันบั๊ก พังแล้วต้องซ่อม และใครก็ทำอะไรกับสิ่งนี้ไม่ได้
+   จำทุกตัวที่ลงทะเบียนแล้ว: ตัวตรวจ (CHK) ตัวซ่อม (__R5FXH) ตัวตรวจตอนเริ่ม (__R5DGH) กฎของโลกปัจจุบัน (MW.G) และตัวกันของสมุดเงินกับสมุดของ (__GDL278) ทุก 5 วินาทีดูว่าอยู่ครบ
+   ตัวไหนหาย รายชื่อถูกล้าง หรือกฎถูกเปลี่ยนไส้ ใส่คืนทันทีแล้วจดบั๊ก ตัวเฝ้านี้หยุดเมื่อไร ตัวตรวจฟ้องและตัวซ่อมปลุก ฝั่งโค้ดล็อกด้วย tools/guards.js */
+{const KP288={at:Date.now(),back:0,err:0,last:'',iv:0};window.__KP288=KP288;/* เริ่มนับจากตอนโหลด ตัวเฝ้าเริ่มทำงานวินาทีที่ 8 ช่วงก่อนหน้านั้นไม่ใช่หยุดทำงาน (B288-06) */const C288=[new Set(),new Set(),new Set()],G288=new Map(),L288=new Map();
+ const list288=k=>k===0?CHK:k===1?(Array.isArray(window.__R5FXH)?window.__R5FXH:(window.__R5FXH=[])):(Array.isArray(window.__R5DGH)?window.__R5DGH:(window.__R5DGH=[]));
+ /* คืนตัวที่หายก่อน แล้วค่อยจำตัวใหม่ คืนจำนวนที่ใส่คืน */
+ const hold288=(L,C)=>{let n=0;const s=new Set(L);C.forEach(f=>{if(!s.has(f)){L.push(f);n++}});L.forEach(f=>{if(typeof f==='function')C.add(f)});return n};
+ /* a คือชื่อช่องของตัวตรวจในรายชื่อนั้น */ const rules288=(L,M,a)=>{let n=0;const s=new Map(L.map(r=>[r&&r.id,r]));M.forEach((q,id)=>{let r=s.get(id);if(!r){L.push(r=q.r);n++}if(r[a]!==q.chk||r.fix!==q.fix){r[a]=q.chk;r.fix=q.fix;n++}});L.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r[a]==='function'&&!M.has(r.id))M.set(r.id,{r,chk:r[a],fix:r.fix})});return n};
+ const run288=()=>{try{KP288.at=Date.now();let n=0;for(let k=0;k<3;k++)n+=hold288(list288(k),C288[k]);const V=window.__MW;if(V&&Array.isArray(V.G))n+=rules288(V.G,G288,'ok');if(Array.isArray(window.__GDL278))n+=rules288(window.__GDL278,L288,'chk');
+  if(n){KP288.back+=n;KP288.last='ใส่คืน '+n+' ตัว';bugLog('ตัวกัน','ตัวกันหรือตัวซ่อมหายไประหว่างเล่น ใส่คืนแล้ว '+n+' ตัว')}return n}catch(e){KP288.err++;KP288.last=String(e&&e.message||e).slice(0,80);return 0}};
+ const go288=()=>{clearInterval(KP288.iv);KP288.iv=setInterval(run288,5000);run288()};
+ KP288.run=run288;KP288.go=go288;KP288.n=()=>C288.map(c=>c.size).concat(G288.size,L288.size);
+ /* หน้าเกมหลับหรือค้าง ตัวตรวจนี้เองก็ไม่ได้เดิน จึงดูช่วงห่างจากการเรียกครั้งก่อนของตัวเอง เกิน 20 วินาทีไม่ฟ้อง (เช็คลิสต์ข้อ 42) */
+ let seen288=0;const dead288=()=>{const n=Date.now(),a=n-seen288;seen288=n;return a<2000&&n-KP288.at>30000};let bt288=0;setInterval(()=>{bt288=dead288()?bt288+1:0},1000);
+ /* ตัวตรวจกับตัวซ่อมใช้เกณฑ์เดียวกัน (เช็คลิสต์ข้อ 69) */ CHK.push(()=>{const o=[];if(bt288>2)o.push('ตัวกัน: ตัวเฝ้าตัวกันหยุดทำงาน');if(KP288.err>5)o.push('ตัวกัน: ตัวเฝ้าผิดพลาด '+KP288.err+' ครั้ง '+KP288.last);if(CHK.length<C288[0].size)o.push('ตัวกัน: ตัวตรวจหายไป '+(C288[0].size-CHK.length)+' ตัว');return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(bt288>2){go288();bt288=0;fx.push(['kp288','ปลุกตัวเฝ้าตัวกันและตัวซ่อม'])}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const f=()=>1,g=()=>2,L=[f,g],C=new Set();hold288(L,C);L.length=0;if(hold288(L,C)!==2||L.length!==2)is.push('ตัวกัน: ตัวเฝ้าใส่ตัวที่หายคืนไม่ครบ');const r={id:'a',ok:f,fix:g},Q=[r],M=new Map();rules288(Q,M,'ok');r.ok=()=>true;if(rules288(Q,M,'ok')!==1||r.ok!==f)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่ถูกเปลี่ยนไส้ไม่ได้');Q.length=0;if(rules288(Q,M,'ok')!==1||Q[0]!==r)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่หายไม่ได้')}catch(e){is.push('ตัวกัน: ตัวตรวจตอนเริ่มพัง '+e.message)}});
+ setTimeout(go288,8000);/* หลังทุกระบบลงทะเบียนครบ ตัวที่มาทีหลังจำเพิ่มทุก 5 วินาที */
+}
+//#endregion [game 002900]

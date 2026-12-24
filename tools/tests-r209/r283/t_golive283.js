@@ -9,7 +9,7 @@ const git = (...a) => cp.execFileSync('git', a, { cwd: W, env, encoding: 'utf8',
 fs.writeFileSync(STUB, `const fs=require('fs'),cp=require('child_process');let T=1.8e12;const C=()=>JSON.parse(fs.readFileSync(${JSON.stringify(CFG)},'utf8')),L=(k,v)=>fs.appendFileSync(${JSON.stringify(LOG)},JSON.stringify([k,v,T])+'\\n');let said=0;
 const main=()=>cp.execFileSync('git',['ls-remote','origin','refs/heads/main'],{cwd:${JSON.stringify(W)},encoding:'utf8'}).slice(0,40);
 module.exports={now:()=>T,sleep:ms=>{T+=ms;if(ms>=60000){L('wait',ms);const c=C();if(c.move)cp.execSync(c.move,{cwd:${JSON.stringify(W)}})}},
- tool:a=>{const c=C();L('tool',a.join(' '));if(/board/.test(a[0]))return a[2]==='back'||a[2]==='done'?{ok:true,out:''}:c.held?{ok:false,out:'ไม่ได้คิว รอบ 999 จองอยู่'}:{ok:true,out:'ได้คิวแล้ว'};return c.gate===false?{ok:false,out:'ไม่ผ่าน 1 เรื่อง ห้ามลงเว็บ'}:{ok:true,out:'รหัสงาน x\\nผ่านทุกด่าน (68 ด่าน)'}},
+ tool:a=>{const c=C();L('tool',a.join(' '));if(/board/.test(a[0]))return a[2]==='back'||a[2]==='done'?{ok:true,out:''}:c.held?{ok:false,out:'ไม่ได้คิว รอบ 999 จองอยู่'}:{ok:true,out:'ได้คิวแล้ว'};if(/guards/.test(a[0]))return c.grd===false?{ok:false,out:'ไม่ผ่าน 1 ข้อ\\n  ไม่ผ่าน ตัวกันของเซิร์ฟเวอร์ db_open หายไปทั้งตัว'}:{ok:true,out:'ผ่าน ตัวกันอยู่ครบ'};return c.gate===false?{ok:false,out:'ไม่ผ่าน 1 เรื่อง ห้ามลงเว็บ'}:{ok:true,out:'รหัสงาน x\\nผ่านทุกด่าน (68 ด่าน)'}},
  gh:a=>{const c=C();if(a[0]==='workflow'){said=T;L('announce',a[a.length-1]);return{ok:true,out:''}}if(a.includes('deploy-thai.yml'))return{ok:true,out:JSON.stringify([{databaseId:7,event:'workflow_dispatch',createdAt:new Date(said).toISOString().slice(0,19)+'Z',status:'completed',conclusion:c.annFail?'failure':'success'}])};return{ok:true,out:JSON.stringify([{name:'pages build and deployment',headSha:c.webOld?'0'.repeat(40):main(),status:'completed',conclusion:'success'}])}}};`);
 let ok = 0, bad = 0; const T = (n, c, i) => { c ? ok++ : bad++; console.log((c ? 'ผ่าน ' : 'ตก ') + n + (c ? '' : ' :: ' + String(JSON.stringify(i)).slice(0, 900))); };
 const TELL = 'แก้คนที่ถูกตีตอนเน็ตช้าแล้วหลุดซ้ำ จะได้สู้ต่อได้ไม่สะดุด', ORD = 'ทำเสร็จแล้วก็เอาขึ้นเว็บ';
@@ -23,6 +23,7 @@ try {
   T('ก2 ไม่บอกผู้เล่น บอกสั้นไป ยาวไป มีเลขรอบ เลขบั๊ก เวลา จุดอ่อน หรือเครื่องหมายที่รับไม่ได้ ไม่ขึ้นทุกแบบ และยังไม่แตะอะไร', B.every(x => x.code === 1 && !x.log.length) && main() === m0, B.map(x => [x.code, x.out.slice(0, 80), x.log.length]));
   r = run({ held: 1 }); T('ก3 แชตอื่นจองคิวอยู่ ไม่ประกาศ ไม่ขึ้น', r.code === 1 && !said(r) && main() === m0, r);
   r = run({ gate: false }); T('ก4 ด่านไม่ผ่าน ไม่ประกาศ ไม่ขึ้น คืนคิว', r.code === 1 && !said(r) && freed(r) && main() === m0, r);
+  r = run({ grd: false }); T('ก8 ตัวกันหรือตัวซ่อมถูกถอด ไม่ประกาศ ไม่ขึ้น คืนคิว บอกว่าตัวไหน (กฎเหล็กข้อ 30)', r.code === 1 && !said(r) && freed(r) && main() === m0 && /db_open/.test(r.out), r);
   r = run({ webOld: 1 }); T('ก5 เว็บยังไม่ตรงกับ main ล่าสุด ไม่ประกาศ ไม่ขึ้น คืนคิว', r.code === 1 && !said(r) && freed(r) && main() === m0, r);
   fs.writeFileSync(path.join(W, 'a'), '3'); r = run(); T('ก6 มีไฟล์ที่ยังไม่ได้คอมมิต ไม่ขึ้น', r.code === 1 && !said(r) && main() === m0, r); git('checkout', '-q', '--', 'a');
   fs.writeFileSync(path.join(W, '.github/deploy-thai-now'), 'x'); git('add', '-A'); git('commit', '-qm', 'c'); r = run(); T('ก7 มีไฟล์ที่สั่งงานบนเครื่องจริงติดไป ไม่ขึ้น', r.code === 1 && !said(r) && freed(r) && main() === m0, r); git('reset', '-q', '--hard', sha);
@@ -34,7 +35,7 @@ try {
   r = run();
   T('ข4 สั่งใหม่หลังหยุดกลางทาง ประกาศเดิมไม่ถูกส่งซ้ำ และขึ้นได้', r.code === 0 && said(r) === 0 && main() === sha && /ประกาศไปแล้ว ไม่ประกาศซ้ำ/.test(r.out), r);
   fs.writeFileSync(path.join(W, 'a'), '9'); git('commit', '-qam', 'd'); const s2 = git('rev-parse', 'HEAD'); r = run(); const K = r.log.map(x => x[0] === 'tool' ? x[1] : x[0]), an = r.log.find(x => x[0] === 'announce'), w9 = r.log.find(x => x[0] === 'wait');
-  T('ค1 ลำดับถูก: จองคิว ดูผลด่าน ประกาศ รอครบ 3 นาที แล้วจึงส่ง และคืนคิว', r.code === 0 && main() === s2 && K.join() === 'tools/board.js main,tools/gate-cloud.js --check,announce,wait,tools/board.js main done' && w9[1] > 170000 && w9[2] - an[2] >= 180000, { K, w9, an, out: r.out });
+  T('ค1 ลำดับถูก: จองคิว ดูผลด่าน ประกาศ รอครบ 3 นาที แล้วจึงส่ง และคืนคิว', r.code === 0 && main() === s2 && K.join().replace(/ --dir \S+/, '') === 'tools/board.js main,tools/gate-cloud.js --check,tools/guards.js --check --main,announce,wait,tools/board.js main done' && w9[1] > 170000 && w9[2] - an[2] >= 180000, { K, w9, an, out: r.out });
   T('ค2 ผู้เล่นได้ยินว่าทำอะไรและได้อะไร ด้วยคำขึ้นต้นเดียวกันทุกครั้ง', !!an && an[1] === 'text=อัปเดตเกมรอบนี้ ' + TELL, an);
   r = run(); T('ค3 สั่งซ้ำหลังขึ้นแล้ว ไม่ประกาศซ้ำ ไม่ส่งซ้ำ', r.code === 1 && !said(r) && /อยู่บนเว็บแล้ว/.test(r.out), r);
   // กฎและคำบอกของเครื่องมืออื่นชี้มาที่ตัวนี้

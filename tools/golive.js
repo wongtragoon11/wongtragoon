@@ -29,6 +29,9 @@ if (m0 === sha) stop('งานนี้อยู่บนเว็บแล้�
 const q = X.tool(['tools/board.js', 'main']); if (!/ได้คิวแล้ว/.test(q.out)) stop('ยังไม่ได้คิวขึ้นเว็บ ' + q.out.split('\n').pop().slice(0, 160));
 const back = m => { X.tool(['tools/board.js', 'main', 'back']); stop(m); };
 const g = X.tool(['tools/gate-cloud.js', '--check']); if (!g.ok || !/^ผ่านทุกด่าน/m.test(g.out)) back('งานนี้ยังไม่ผ่านทุกด่าน ' + g.out.split('\n').pop().slice(0, 200));
+// กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมต้องอยู่ครบเทียบกับบนเว็บ ตัดสินด้วยตัวล็อกของงานนี้ และตัวล็อกที่อยู่บน main แล้ว (งานที่แก้ตัวล็อกให้อ่อนลงจึงขึ้นไม่ได้)
+const guard = f => { const r = X.tool([f, '--dir', REPO, '--check', '--main']); if (!r.ok || !/^ผ่าน ตัวกันอยู่ครบ/m.test(r.out)) back('ตัวกันหรือตัวซ่อมหายไป หรือเทียบกับบนเว็บไม่ได้ (กฎเหล็กข้อ 30) ' + r.out.split('\n').slice(0, 3).join(' ').slice(0, 300)); };
+guard('tools/guards.js'); const gm = git(['show', 'origin/main:tools/guards.js']); if (gm.ok) { const f = path.join(require('os').tmpdir(), 'ipo-main-guards-' + process.pid + '.js'); fs.writeFileSync(f, gm.out); try { guard(f); } finally { fs.rmSync(f, { force: true }); } }
 const pages = s => { const r = X.gh(['run', 'list', '--repo', SLUG, '--branch', 'main', '--limit', '20', '--json', 'name,headSha,status,conclusion']); let L = []; try { L = JSON.parse(r.out); } catch (e) { } const p = L.find(x => x.name === 'pages build and deployment' && x.headSha === s); return p ? (p.status === 'completed' ? p.conclusion : 'รอ') : ''; };
 if (pages(m0) !== 'success') back('รุ่นบนเว็บยังไม่ตรงกับ main ล่าสุด รอให้เว็บของรอบก่อนขึ้นเสร็จก่อน');
 const trig = one(['diff', '--name-only', m0, sha, '--', '.github']).split('\n').filter(f => /-(now|run)$/.test(f)); if (trig.length) back('งานนี้มีไฟล์ที่สั่งงานบนเครื่องจริงติดไปด้วย ' + trig.join(' '));
