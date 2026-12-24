@@ -467,8 +467,8 @@ try{
    if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0>s.x1||s.y0>s.y1||s.x0<0||s.y0<0){o.push('อาคารตัน: '+s.n+' ขนาดผิดปกติ');return}
    if(!Array.isArray(s.door)||s.door.length!==2||(s.door[0]>=s.x0&&s.door[0]<=s.x1&&s.door[1]>=s.y0&&s.door[1]<=s.y1))o.push('อาคารตัน: ประตู '+s.n+' ผิดตำแหน่งหรืออยู่ในตัวอาคาร');
    const hit=W.find(w=>w.x>=s.x0&&w.x<=s.x1&&w.y>=s.y0&&w.y<=s.y1);if(hit)o.push('อาคารตัน: '+s.n+' ทับ '+String(hit.n).slice(0,24));
-   const dw=W.find(w=>w.go&&w.x===s.door[0]&&w.y===s.door[1]);if(!dw)o.push('อาคารตัน: ไม่พบประตูของ '+s.n);
-   else{const g=W.find(w=>w.go&&w.z===s.id&&/ทางออก/.test(w.n));if(!g)o.push('อาคารตัน: ไม่พบประตูทางออกของ '+s.n);else{if(!zoneAt(g.go.x,g.go.y)||solidAt(g.go.x,g.go.y))o.push('อาคารตัน: ทางออกของ '+s.n+' ลงบนผนังหรือนอกแผนที่')}}
+   const dw=W.find(w=>(w.go||w.pwhouse)&&w.x===s.door[0]&&w.y===s.door[1]);if(!dw)o.push('อาคารตัน: ไม่พบประตูของ '+s.n);
+   else if(!s.pwh){/* รอบ 291 (B291-06): บ้านในโลกใบเล็กเข้าออกด้วยตัวของมันเอง (hwDoor) ไม่มีจุดประตูทางออกในตาราง */const g=W.find(w=>w.go&&w.z===s.id&&/ทางออก/.test(w.n));if(!g)o.push('อาคารตัน: ไม่พบประตูทางออกของ '+s.n);else{if(!zoneAt(g.go.x,g.go.y)||solidAt(g.go.x,g.go.y))o.push('อาคารตัน: ทางออกของ '+s.n+' ลงบนผนังหรือนอกแผนที่')}}
    const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('อาคารตัน: '+s.n+' คร่อมหลายเขต');
   });
   if(SHOP15.length!==SHOPN||SHOP15.some(s=>!shopOK(s)))o.push('ร้านคุณูปการ: ตารางสินค้าไม่ครบ 39 รายการหรือไอเทมเสียหาย');
@@ -1010,7 +1010,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    W.filter(w=>w.ps&&w.z==='ps_in').forEach(w=>{const q2=zoneAt(w.x,w.y);if(!q2||q2.id!=='ps_in')o.push('สำนักส่วนตัว: จุดภายในตกนอกโซน')});
    const seen={};W.filter(w=>w.ps&&w.npc==='psn').forEach(w=>{const k=w.x+','+w.y;if(seen[k])o.push('สำนักส่วนตัว: NPC ซ้อนกัน');seen[k]=1});
    const nms=p.npcs.filter(n=>n.n).map(n=>n.n.toLowerCase());if(new Set(nms).size!==nms.length)o.push('สำนักส่วนตัว: ชื่อ NPC ซ้ำกัน');
-   if(S.sect&&!p.gm)o.push('สำนักส่วนตัว: เป็นสมาชิกสำนักอื่นพร้อมมีสำนักของตัวเอง');
+   /* รอบ 291 (B291-02): เมนูสำนักของเจ้ามีรายการ เข้าร่วมสำนักอื่น อยู่แล้ว เจ้าของสำนักที่สังกัดสำนักอื่นด้วยจึงไม่ใช่ข้อมูลเสีย เดิมฟ้องข้อนี้แล้วตัวซ่อมสร้างสำนักใหม่ทุก 3 วินาทีไม่จบ */
    FACS.forEach(f=>{const a=W.filter(w=>w.ps&&w.npc===f.k);if(a.length!==1)o.push('สำนักส่วนตัว: จุด '+f.k+' มี '+a.length+' (ต้อง 1)');else if(a[0].x!==f.x||a[0].y!==f.y||a[0].z!=='ps_in')o.push('สำนักส่วนตัว: จุด '+f.k+' ผิดตำแหน่ง');if(typeof NPC7[f.k]!=='function')o.push('สำนักส่วนตัว: จุด '+f.k+' ไม่มีเมนู')});
    {const pk={};W.filter(w=>w.ps&&w.z==='ps_in'&&w.npc).forEach(w=>{const k=w.x+','+w.y;if(pk[k])o.push('สำนักส่วนตัว: จุดซ้อนกัน '+k);pk[k]=1})}
    if(p.fk!==0&&p.fk!==1)o.push('สำนักส่วนตัว: ค่า fk เสีย');if(!(p.fs===0||p.fs===1||p.fs===2))o.push('สำนักส่วนตัว: ค่า fs เสีย');
@@ -1026,12 +1026,14 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   return o};
  const guardPS=()=>{try{return chkPS()}catch(e){return['ตัวตรวจสำนักส่วนตัวทำงานพลาด: '+e.message]}};
  CHK.push(guardPS);(window.__R5DGH=window.__R5DGH||[]).push(is=>{guardPS().forEach(m=>is.push(m))});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(!guardPS().length)return;
+ /* รอบ 291 (B291-02 กฎเหล็กข้อ 27): ซ่อมไม่หาย 3 ครั้งติดกัน หยุดซ่อม 10 นาทีแล้วแจ้ง ห้ามวนสร้างสำนักใหม่ไม่จบ */
+ const PF291={n:0,until:0,tot:0};window.__PF291=PF291;CHK.push(()=>{const o=[];if(Date.now()<PF291.until)o.push('สำนักส่วนตัว: ซ่อมไม่หาย 3 ครั้งติดกัน หยุดซ่อมชั่วคราว');return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(!guardPS().length){PF291.n=0;return}if(Date.now()<PF291.until)return;PF291.tot++;
   if(S.ps===undefined)S.ps=null;mkReg();if(!I.ps_seal){I.ps_seal={n:'ตราก่อตั้งสำนัก (ใช้ตั้งสำนักส่วนตัวบนที่โล่งนอกเขตปลอดภัย)',u:'ps'}}if(!IDESC.ps_seal)IDESC.ps_seal='ตราก่อตั้งสำนัก ใช้ตั้งสำนักส่วนตัว';
   const p=S.ps;if(p&&!validPS(p)){let ok=false;if(typeof p==='object'&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&typeof p.z==='string'&&typeof p.name==='string'&&NAME_RE.test(p.name)){p.lv=Number.isInteger(p.lv)?Math.min(5,Math.max(1,p.lv)):1;if(!Array.isArray(p.npcs))p.npcs=[];p.npcs=p.npcs.filter(n=>n&&(n.r==='e'||n.r==='d')).map(n=>({r:n.r,n:typeof n.n==='string'?n.n.slice(0,16):''}));
     const q=quota(p.lv);let e=0,d=0;p.npcs=p.npcs.filter(n=>n.r==='e'?++e<=q.e:++d<=q.d);ensureQuota(p);ok=validPS(p)}
    if(!ok){S.ps=null;if(cnt('ps_seal')<1)add('ps_seal',1,'psbk,ps_seal');fx.push(['r15p','ข้อมูลสำนักส่วนตัวเสียซ่อมไม่ได้ ยุบสำนักและคืนตราก่อตั้งให้'])}}
-  try{const want=wantFol().map(n=>n.n),seen={};for(let i=FO.length-1;i>=0;i--){const a=FO[i];const q=Number.isInteger(a.x)&&Number.isInteger(a.y)&&a.x>=0&&a.y>=0?zoneAt(a.x,a.y):null;const bad=!want.includes(a.fn)||!q||q.id!==a.z||solidAt(a.x,a.y)||!a.w||!W.includes(a.w)||seen[a.fn];if(bad){foDel(a);continue}seen[a.fn]=1;if(a.w.x!==a.x||a.w.y!==a.y||a.w.z!==a.z){a.w.x=a.x;a.w.y=a.y;a.w.z=a.z}}for(let i=W.length-1;i>=0;i--){const w=W[i];if(w&&w.fo&&!FO.some(a=>a.w===w))W.splice(i,1)}FS.err=0;FSF.err=0}catch(e){}/* รอบ 134: ลบเฉพาะตัวที่เสีย */mkPS();foSync();evict();const left=guardPS();fx.push(['r15p','สร้างสำนักส่วนตัวและสิ่งปลูกสร้างคืนแล้ว'+(left.length?' ยังเหลือ '+left.length+' ข้อ':'')])});
+  try{const want=wantFol().map(n=>n.n),seen={};for(let i=FO.length-1;i>=0;i--){const a=FO[i];const q=Number.isInteger(a.x)&&Number.isInteger(a.y)&&a.x>=0&&a.y>=0?zoneAt(a.x,a.y):null;const bad=!want.includes(a.fn)||!q||q.id!==a.z||solidAt(a.x,a.y)||!a.w||!W.includes(a.w)||seen[a.fn];if(bad){foDel(a);continue}seen[a.fn]=1;if(a.w.x!==a.x||a.w.y!==a.y||a.w.z!==a.z){a.w.x=a.x;a.w.y=a.y;a.w.z=a.z}}for(let i=W.length-1;i>=0;i--){const w=W[i];if(w&&w.fo&&!FO.some(a=>a.w===w))W.splice(i,1)}FS.err=0;FSF.err=0}catch(e){}/* รอบ 134: ลบเฉพาะตัวที่เสีย */mkPS();foSync();evict();const left=guardPS();if(!left.length)PF291.n=0;else if(++PF291.n>=3){PF291.n=0;PF291.until=Date.now()+600000}fx.push(['r15p','สร้างสำนักส่วนตัวและสิ่งปลูกสร้างคืนแล้ว'+(left.length?' ยังเหลือ '+left.length+' ข้อ':'')])});
  /* ----- สำนักของผู้เล่นอื่น (ข้อมูลมาจากโหนด sects ผ่าน window.__PSX.setForeign) ----- */
  let FM={},FU='',fsig='',lostMsg=0;
  const cleanO=o=>String(o==null?'':o).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9 ]/g,'').trim().slice(0,20)||'ผู้ฝึกตน';

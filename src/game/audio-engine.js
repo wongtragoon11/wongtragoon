@@ -1107,7 +1107,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   setInterval(()=>{try{const B=(ambOn&&!document.hidden&&!S.fl)?zbedOf():null;bedSet('zone',B?B[0]:null,B?B[1]*medCur:0,0,B&&B[2]?B[2]:20000,1,1.1);const L9=BED.L.zone;if(!(L9&&B&&L9.name!==B[0]))BED.zok=Date.now()/* ชุดแก้รอบ 199 ครั้งที่สอง: จดเวลาที่ลูปตรงกับเขตแล้ว ให้ตัวตรวจแยกได้ว่าไม่ตรงชั่วขณะตอนเพิ่งข้ามเขต หรือค้างจริง */}catch(e){BED.err++}},400);
  const waterDiag=()=>{const pr=[];WATERS.forEach(f=>{const P=f.c?[f.c]:f.pts;P.forEach(p=>{if(!(p[0]>=0&&p[1]>=0))pr.push('แหล่งน้ำ '+f.n+' มีพิกัดติดลบ');if(!zoneAt(p[0],p[1]))pr.push('แหล่งน้ำ '+f.n+' อยู่นอกแผนที่')});
    if(KN.pack&&!KN.url[f.loop])pr.push('แหล่งน้ำ '+f.n+' ไม่มีลูปเสียง '+f.loop);if(!(f.R>0&&f.g>0))pr.push('แหล่งน้ำ '+f.n+' ตั้งระยะได้ยินหรือความดังผิด')});
-  W.forEach(w=>{if(w.npc&&waterSurf(w.x,w.y)==='water')pr.push('แหล่งน้ำ: '+w.n+' ยืนอยู่ในน้ำ')});
+  W.forEach(w=>{if(w.npc&&!w.fo&&!w.fk&&waterSurf(w.x,w.y)==='water')pr.push('แหล่งน้ำ: '+w.n+' ยืนอยู่ในน้ำ')});/* รอบ 291 (B291-05): ผู้เล่นเดินลุยน้ำตื้นได้ ผู้ติดตามที่เดินตามจึงลุยน้ำได้ด้วย ตรวจเฉพาะผู้คนประจำที่ */
   Object.keys(ZBED).forEach(k=>{if(KN.pack&&!KN.url[ZBED[k][0]])pr.push('บรรยากาศเขต '+k+' ไม่มีลูปเสียง')});return pr};
  /* ตัวตรวจเบื้องหลัง CHK ของน้ำและลูปเสียง */
  CHK.push(()=>{const o=[];if(WB.err)o.push('เสียงน้ำ: เคยผิดพลาด '+WB.err+' ครั้ง');if(BED.err)o.push('ลูปเสียง: เคยผิดพลาด '+BED.err+' ครั้ง');
@@ -2847,7 +2847,8 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
  const LT={};
  const mp=c=>{try{if(REG[c]&&HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
  /* รอบ 278: สำนักของผู้เล่นคนอื่นบนแผนที่ (รหัส pso_ ตามด้วยเจ้าของ) เป็นอาคารแบบเดียวกับสำนักส่วนตัว ใช้เสียงผนังเดียวกัน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
- const WK=id=>!PL[id]&&PL.ps_in&&/^pso_/.test(String(id))?'ps_in':id;
+ /* รอบ 291 (B291-04): บ้านที่ตั้งในโลกใบเล็ก (รหัส pwh_ ตามด้วยระดับบ้าน) ผนังด้านนอกเป็นผนังเดียวกับโถงข้างใน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
+ const WK=id=>{if(PL[id])return id;const s=String(id);if(PL.ps_in&&/^pso_/.test(s))return 'ps_in';const h=/^pwh_([1-6])$/.exec(s);return h&&PL['bd_hm'+h[1]]?'bd_hm'+h[1]:id};
  const hit=(id,k,alt)=>{try{id=WK(id);if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
    const now=Date.now();if(now-(LT[id]||0)<300)return true;LT[id]=now;/* ชนรัว: เสียงเดียวต่อ 0.3 วินาที เหมือนเดิม */
    playL(PL[id]);ST.n++;ST.lastId=id;ST.lastK=k||'';mp(CD[id]);return true}catch(e){ST.err++;ST.last=String(e&&e.message||e);return false}};
