@@ -3,9 +3,15 @@
  "doing": "ผู้บงการสั่ง 19:03: เลิกแจ้งเตือนอัตโนมัติใส่บัญชีผู้พัฒนา ให้เซิร์ฟเวอร์จับปัญหาเองได้เท่าที่ผู้พัฒนาเห็นและซ่อมเอง (เริ่มจากเซฟไม่ขึ้น) เป็นกฎเหล็ก",
  "state": "on",
  "files": [
-  "server/deploy/report-live.sh"
+  "server/deploy/report-live.sh",
+  "server/src/watch.js",
+  "server/test/t_watch271.js",
+  "src/game/audio-engine.js",
+  "src/game/game-core.js",
+  "src/game/ui-manager.js",
+  "src/game/update-why.txt"
  ],
- "t": 1798114088757,
+ "t": 1798115096162,
  "branch": "round292",
- "sha": "ad5d77a6f797"
+ "sha": "c5ae73a4f314"
 }
