@@ -32,6 +32,9 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   // ตัวตรวจข้อความค้างในเมนู
   await A.press('F6', 500); await A.ev('(window.__M124.held=900,1)'); const c1 = (await A.chk()).filter(x => /ข้อความในเมนู/.test(x)); t = await now(A); await A.press('esc', 300); await A.play(); const ok7 = await until(async () => (await heard(A, t)).some(x => /ระหว่างเปิดเมนูมีข้อความเหตุการณ์ \d+ ข้อความ/.test(x)), 6000), c2 = (await A.brk('window.__M124.held=3;window.__M124.np=Date.now()-20000')).filter(x => /ข้อความในเมนู/.test(x));
   T('ข1 เปิดเมนูค้างนานจนพักไว้ 900 ข้อความ ไม่ฟ้องเท็จ ปิดเมนูแล้วบอกจำนวน และค้างจริงยังฟ้อง', !c1.length && ok7 && c2.length === 1, { c1, ok7, c2 });
+  // รอบ 294 (B294-13): เมนูที่เปิดปิดเร็วกว่าลูป 700 มิลลิวินาทีระหว่างมีข้อความเข้า ตัวตรวจต้องไม่ฟ้องว่าค้าง (เดิมฟ้องทันที ด่านเต็มตกแบบสุ่ม)
+  const c3 = await A.ev("(()=>{const M=window.__M124,L=()=>CHK.map(f=>{try{return f()}catch(e){return ['พัง '+e.message]}}).flat().filter(x=>/ข้อความในเมนู/.test(String(x))),o=[];for(const np of [0,Date.now()-20000]){M.held=0;M.np=np;mode='menu';M.last=0;sayRaw('ทดสอบข้อความเหตุการณ์');const h=M.held;mode='play';mn=null;o.push([h,L().length]);M.held=0}return o})()");
+  T('ข2 เปิดแล้วปิดเมนูเร็วระหว่างมีข้อความเข้า ตัวตรวจไม่ฟ้องว่าค้าง', JSON.stringify(c3) === '[[1,0],[1,0]]', c3);
   const er = both.flatMap(C => C.errs(/ข้อความในเมนู: ค้าง 3/)); T('ค1 คอนโซลสะอาดทั้งสองเครื่อง', !er.length, er.slice(0, 4));
   await H.close(); process.exit(done('รอบ 299 เสียงอ่านแต้มสงครามสำนัก') ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1) });
