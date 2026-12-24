@@ -4,7 +4,7 @@
 // กฎของร้านหยกทั้งหมดอยู่ที่ docs/rules/jade-shop-r294.md  ห้ามขายของที่ช่วยการเข้าถึง (เสียงนำทาง เรดาร์ เสียงอ่าน) ห้ามกล่องสุ่มที่ต้องจ่ายเงิน
 
 //#region [game 002980] รอบ 294 ร้านหยกชุดใหม่: เคียวหยก พลั่วมังกร เกราะเพชร น้ำทิพย์ เครื่องดื่มขยัน ปุ๋ยทอง ยันต์จดตำแหน่ง ยันต์เรียกสหาย โทรโข่ง พลุ สิทธิ์ใช้ฟรี กระเป๋าเป้ ลูกแก้วเสียง | HOOK.jd
-{const N='ร้านหยก',P=window.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
+{const N='ร้านหยก',P=window.__PRM126,J={err:0,es:'',tk:Date.now()/* รอบ 294 (B294-13): เริ่มนับจากตอนลงทะเบียน เดิมเริ่มที่ 0 ตัวกันถูกถามก่อนลูปเดินครั้งแรกจึงฟ้องว่าลูปหยุดบนทุกเครื่องตอนเปิดเกม */,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
  const er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const F=n=>P.F(n),cnt=id=>P.cntC(id),mwIn=()=>{try{return !!(window.__MW&&window.__MW.inMw)}catch(e){return false}},hit=k=>{J.n[k]=(J.n[k]|0)+1};
  const net=()=>{try{const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser&&!window.__MP_OFF?M:null}catch(e){return null}},myN=()=>String(S.pname||'ผู้ฝึกตน').slice(0,20);

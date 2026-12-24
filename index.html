@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="ร้านหยกมีของใหม่ กล่องของขวัญมีของหายาก และฉายาเทศกาลเพิ่มพลัง">
-<meta name="ipo-build" content="1798135990348">
+<meta name="ipo-why" content="แก้ตัวตรวจของร้านหยกที่เตือนผิดตอนเปิดเกม ของในเกมไม่มีอะไรเปลี่ยน">
+<meta name="ipo-build" content="1798139062541">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -31977,7 +31977,7 @@ const svOn=()=>{try{const m=svNet();if(!m)return 0;m.thaiFix(svFix);SVX.m=m;SVX.
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(SVX.err-SVX.eb<=2||SVX.en>=3)return;SVX.en++;SVX.eb=SVX.err;svOn();fx.push(['srv_err',N+': แก้ไม่สำเร็จซ้ำ เปิดรับคำสั่งใหม่'])}catch(e){}});
  CHK.push(()=>{const o=[];if(SVX.err-SVX.eb>2)o.push(N+': แก้ไม่สำเร็จ '+SVX.err+' ครั้ง '+SVX.last);if(SVX.rej>2)o.push(N+': คำสั่งผิดรูป '+SVX.rej+' ครั้ง '+SVX.last);return o});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const z=[0,0,0,0,0,0,0],id='abc123';if(svBad({k:'mon',id,d:z})||svBad({k:'itm',id,d:{talis:-1,'m.water':2}})||[null,{},{k:'mon',id:'A',d:z},{k:'mon',id,d:[1]},{k:'mon',id,d:[NaN,0,0,0,0,0,0]},{k:'itm',id,d:[]},{k:'itm',id,d:{'a b':1}},{k:'x',id,d:z}].some(x=>!svBad(x)))is.push(N+': แยกคำสั่งผิดรูปไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
-{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
+{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:Date.now()/* รอบ 294 (B294-13): เริ่มนับจากตอนลงทะเบียน เดิมเริ่มที่ 0 ตัวกันถูกถามก่อนลูปเดินครั้งแรกจึงฟ้องว่าลูปหยุดบนทุกเครื่องตอนเปิดเกม */,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
  const er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const F=n=>P.F(n),cnt=id=>P.cntC(id),mwIn=()=>{try{return !!(PV9.__MW&&PV9.__MW.inMw)}catch(e){return false}},hit=k=>{J.n[k]=(J.n[k]|0)+1};
  const net=()=>{try{const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser&&!PV9.__MP_OFF?M:null}catch(e){return null}},myN=()=>String(S.pname||'ผู้ฝึกตน').slice(0,20);
