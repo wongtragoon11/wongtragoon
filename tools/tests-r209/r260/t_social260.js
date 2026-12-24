@@ -62,7 +62,7 @@ const LF = 'window.__MW.sys.life', AU = 'window.__MW.sys.audio', W1 = 'window.__
   T('ข7 นั่งบนทางเท้าคอนกรีต เสียงทรุดตัวเป็นของพื้นคอนกรีต ไม่ใช่หญ้า ไม่มีเสียงพูด', !!s2.sit && s2.sit.st === s2.ix && s2.ix !== s.ix && sd.includes('i:mwzsit#' + ZI[FS[s2.ix]]) && ZI[FS[s2.ix]] !== ZI.m5sgr && cd.includes('mwfd' + s2.ix) && !y.some(t => /นั่ง|ลุก|ยืน|พื้น|ขยับ/.test(t)), { s2, sd, cd, y });
   await key(A, 'KeyZ', 500); await tpA(P.r); y = await hearA(() => key(A, 'KeyZ', 500), 300); s2 = await A.ev(`({sit:${LF}.L.sit})`);
   T('ข8 นั่งบนถนนได้ ไม่มีเสียงพูด', !!s2.sit && !y.some(t => /นั่ง|ลุก|ยืน|พื้น|ขยับ/.test(t)), y);
-  await key(A, 'KeyZ', 500); await tpA(P.g); await A.ev(`(${LF}.L.ex={id:'t',x:S.x,y:S.y,t0:Date.now(),end:Date.now()+60000,gap:9e9,next:9e15,i:0},1)`);
+  await key(A, 'KeyZ', 500); await tpA(P.g); await A.ev(`(${LF}.L.ex={id:${LF}.EX[0].id,x:S.x,y:S.y,t0:Date.now(),end:Date.now()+60000,gap:9e9,next:9e15,i:0},1)`);
   y = await hearA(() => key(A, 'KeyZ', 500), 300); s2 = await A.ev(`({sit:${LF}.L.sit})`); await A.ev(`(${LF}.L.ex=null,1)`);
   T('ข9 กำลังออกกำลังกายอยู่ กด Z นั่งพื้นไม่ได้ เกมบอกเหตุผล', !s2.sit && y.some(t => /^กำลังออกกำลังกายอยู่/.test(t)), y);
   // เสียงผู้เล่นอื่นไม่อับ: B หันหลังให้ A ตัวคำนวณตำแหน่งเสียงของผู้เล่นอื่นไม่ตัดเสียงแหลม ส่วนเสียงอสูรข้างหลังยังตัดเหมือนเดิม

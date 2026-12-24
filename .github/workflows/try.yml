@@ -1,0 +1,40 @@
+# ลองชุดทดสอบที่เพิ่งเขียนหรือเพิ่งแก้ซ้ำบน 10 เครื่องของ GitHub พร้อมกัน ก่อนส่งตรวจเต็ม (รอบ 273 ผู้บงการสั่ง 24 ธ.ค. 2569 11:47 ให้แบ่งงานกับเครื่องของ GitHub และ 12:03 ให้จดเรื่องที่ผิดซ้ำ)
+# เริ่มเมื่อมีคนส่งงานขึ้นสาขาชั่วคราวชื่อ try/รหัสงาน/ชื่อชุด,ชื่อชุด ด้วยคำสั่ง node tools/gate-try.js เท่านั้น ไม่แตะเว็บจริง ไม่แตะเซิร์ฟเวอร์เกม ไม่ใช้ความลับใดๆ
+name: ลองชุดทดสอบซ้ำ
+on:
+  push:
+    branches: ['try/**']
+permissions:
+  contents: read
+concurrency:
+  group: try-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  try:
+    name: ลองครั้งที่ ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    env:
+      TZ: Asia/Bangkok
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: เตรียมเครื่อง
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /home/claude /opt/npm-tools && sudo chown "$USER" /home/claude /opt/npm-tools
+          ln -s "$GITHUB_WORKSPACE" /home/claude/wongtragoon
+          npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
+          npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error
+      - name: รันชุดที่เลือก
+        run: node tools/gate.js --only "${GITHUB_REF_NAME##*/}"
+      - name: พิมพ์รายละเอียดของข้อที่ตก
+        if: failure()
+        run: for f in /tmp/ipo-gate/gate-*.log; do grep -aE '^ *(FAIL|ERR)|วัดได้|วัดใหม่|หยุดนิ่ง|ปุ่มค้างเอง|CRASH' "$f" | cut -c1-1800 | sed 's/^ */@@ /' || true; done
