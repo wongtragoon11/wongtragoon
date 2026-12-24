@@ -13,6 +13,9 @@ const gateText = () => fs.readFileSync(path.join(REPO, 'tools/gate.js'), 'utf8')
 // ALONE = ชุดที่ลองซ้ำแยกไม่ได้ เพราะต้องเทียบกับ main จริงตอนจบด่าน ไม่มีการเปิดเกมหรือจับเวลา
 const ALONE = ['t_base258'], STEADY = path.join(REPO, 'docs/rules/steady.json'), steady = () => { try { const j = JSON.parse(fs.readFileSync(STEADY, 'utf8')); return j && typeof j === 'object' && !Array.isArray(j) ? j : {}; } catch (e) { return {}; } };
 const shaky = ({ gate, blob, tries, done }) => suites(gate).filter(f => !ALONE.includes(name(f))).filter(f => { const b = blob(f); return !b || !(done[name(f)] === b || tries.some(t => t && t.k === name(f) && t.b === b)); });
+// กระดานกลางลบผลลองซ้ำที่เก่ากว่า 14 วัน ผลที่อยู่บนกระดานอย่างเดียวเกิน 7 วันต้องเก็บลงไฟล์ก่อน ไม่งั้นวันหนึ่งทุกแชตส่งตรวจเต็มไม่ได้พร้อมกัน
+const KEEP7 = 7 * 86400000, stale = ({ gate, blob, tries, done, t }) => suites(gate).filter(f => !ALONE.includes(name(f))).filter(f => { const b = blob(f), r = (tries || []).find(x => x && x.k === name(f) && x.b === b); return !!b && done[name(f)] !== b && !!r && t - (+r.t || 0) > KEEP7; });
+const staleNow = tries => stale({ gate: gateText(), blob, tries, done: steady(), t: Date.now() });
 const now = tries => { const g = gateText(), T = tries || []; return [...new Set([...need({ gate: g, changed: git(['diff', '--name-only', 'origin/main...HEAD']).split('\n'), blob, tries: T }), ...shaky({ gate: g, blob, tries: T, done: steady() })])]; };
 const passed = (names, at) => suites(gateText()).filter(f => names.includes(name(f))).map(f => ({ k: name(f), b: git(['rev-parse', (at || 'HEAD') + ':' + f]) })).filter(x => x.b);
-module.exports = { name, suites, need, shaky, steady, STEADY, ALONE, blob, gateText, now, passed };
+module.exports = { name, suites, need, shaky, stale, staleNow, steady, STEADY, ALONE, blob, gateText, now, passed };
