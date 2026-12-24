@@ -1,15 +1,19 @@
 {
  "r": "297",
- "doing": "รอบ 297 เสียงการต่อสู้ทั้งสองฝั่ง อสูรตีผู้เล่นและผู้เล่นตีอสูร ฟังด้วยโมเดลทุกไฟล์ เปลี่ยนที่ห่วย (แตะ audio-engine.js ส่วนเสียงอสูรกับเสียงกระทบ และไฟล์ชุดเสียงใหม่) กฎถาวรห้ามเสียงห่วย",
+ "doing": "เสียงการต่อสู้ใหม่ 62 ชุด 283 ไฟล์ และกฎเหล็กข้อ 35 ต้องฟังเสียงก่อนใส่ทุกชิ้น (tools/soundear.py soundbook.js ทะเบียน tools/soundlib/heard.tsv) ส่วนเกม 003000 ไฟล์ fight-sound.js รวม main 2d7cd77 แล้ว กำลังลองซ้ำ",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/fight-sound.js",
   "src/game/game-core.js",
   "src/game/sect-npc-system.js",
+  "src/game/update-why.txt",
   "src/game/world-system.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/soundbook.js",
   "tools/soundear.py",
   "tools/soundlib/heard.rule",
@@ -118,13 +122,9 @@
   "tools/tests-r209/build297/snd/r_hit_chomp_302.mp3",
   "tools/tests-r209/build297/snd/r_hit_chomp_303.mp3",
   "tools/tests-r209/build297/snd/r_hit_chomp_304.mp3",
-  "tools/tests-r209/build297/snd/r_hit_chomp_305.mp3",
-  "tools/tests-r209/build297/snd/r_hit_chomp_306.mp3",
-  "tools/tests-r209/build297/snd/r_hit_chomp_307.mp3",
-  "tools/tests-r209/build297/snd/r_hit_clash_301.mp3",
-  "tools/tests-r209/build297/snd/r_hit_clash_302.mp3"
+  "tools/tests-r209/build297/snd/r_hit_chomp_305.mp3"
  ],
- "t": 1798139335078,
+ "t": 1798139479611,
  "branch": "round297",
- "sha": "24f291e5117b"
+ "sha": "cd3d88c73b41"
 }
