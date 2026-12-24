@@ -19,8 +19,8 @@ async function build() {
   const LIB = require('./tests-r209/r201/lib'), H = await LIB.mk(path.join(R, 'index.html'), {}), A = LIB.wrap(await H.client('ตารางราคา', 'p278t@test.x', {}));
   for (let i = 0; i < 40 && !(await A.ev("typeof ML==='object'&&ML.on&&!!(window.__MW&&window.__MW.sys.farm&&window.__MW.sys.radio)")); i++) await LIB.sleep(500);
   const T = await A.ev(`(()=>{const f=(o,g)=>{const r={};Object.keys(o).forEach(k=>{const v=g(o[k],k);if(v!==undefined)r[k]=v});return r},n=v=>typeof v==='number'&&Number.isFinite(v)?v:undefined,M=window.__MW.sys;
-    return {I:f(I,a=>{const o={};['p','cp','sp','burn'].forEach(k=>{if(n(a[k])!==undefined)o[k]=a[k]});return Object.keys(o).length?o:{}}),LV:f(LV,n),SELLP:f(SELLP,n),COIN:f(COIN,a=>a),
-     MD:f(MD,a=>{const o={};if(a.lo!==undefined)o.lo=a.lo;if(a.sh)o.sh=a.sh;return o}),BD:f(BOSS_DROP,L=>{const o=(L||[]).filter(r=>r&&r.cur).map(r=>[r.cur,Array.isArray(r.q)?r.q[0]:(r.q||1),Array.isArray(r.q)?r.q[1]:(r.q||1)]);return o.length?o:undefined}),
+    return {I:f(I,a=>{const o={};['p','cp','sp','burn'].forEach(k=>{if(n(a[k])!==undefined)o[k]=a[k]});return Object.keys(o).length?o:{}}),LV:f(LV,n),SELLP:f(SELLP,n),COIN:f(COIN,(a,k)=>/^pwboss_/.test(k)?undefined:a),
+     MD:f(MD,(a,k)=>{if(/^pwboss_/.test(k))return undefined;/* ราชันโลกใบเล็กสร้างตามขั้นของผู้เล่นทดสอบ กติกาคิดจากบอสต้นแบบเอง */const o={};if(a.lo!==undefined)o.lo=a.lo;if(a.sh)o.sh=a.sh;if(BOSSES.includes(k))o.wb=1;return o}),BD:f(BOSS_DROP,(L,k)=>{if(/^pwboss_/.test(k))return undefined;const o=(L||[]).filter(r=>r&&r.cur).map(r=>[r.cur,Array.isArray(r.q)?r.q[0]:(r.q||1),Array.isArray(r.q)?r.q[1]:(r.q||1)]);return o.length?o:undefined}),
      SKT:f(SKT,a=>n(a.pr)),MWP:Object.assign(f(M.shop.PROD,a=>n(a.p)),f(M.market.ITM,a=>n(a.p))),CAFE:f(M.cafe.MI,a=>n(a.p)),PLAN:Object.fromEntries(M.home.PLAN.map(a=>[a.id,a.p])),CAR:M.car.CT.map(a=>a.p),FUEL:f(M.car.FUEL,a=>a[1]),
      FARM:Object.fromEntries(M.farm.FZ.map(a=>[a.id,a.p]).concat([[M.farm.CAN.id,M.farm.CAN.p]])),SEEDS:M.farm.CR.map(a=>a.s),CROP:Object.fromEntries(M.farm.CR.map(a=>[a.o,a.p]))}})()`);
   try { await H.browser.close(); } catch (e) { }
