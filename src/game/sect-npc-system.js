@@ -831,9 +831,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   o.ft={x:T.x,y:T.y,z:T.z,dead:false,hp:1,pv:1};o.fte=now+3000;if(!pick){o.fr=1.5;return true}
   const k=SK[pick],rg=Math.max(PVA172,Number(k.rng)||1.5);o.fr=Math.max(1.5,Math.min(rg,8)-1);if(bd>rg+.5)return true;
   o.cd[pick]=now+Math.max(2,k.cd*1.5)*1000;o.gc=now+1200+Math.random()*400;
-  const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6*dim/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1),dmg=Math.max(1,Math.round(A0*(Number(k.m)||1)*(Number(k.multi)||1)*mul*(.9+Math.random()*.2)));
+  const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6*dim/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1),km=(Number(k.m)||1)*(Number(k.multi)||1),rv=mul*(.9+Math.random()*.2),dmgU=Math.max(1,Math.round(A0*km*rv)),dmgP=Math.max(1,Math.round(pw304Out(A0,km,ns)*rv)),dmg=T.t===''?dmgP:dmgU;/* รอบ 304: เป้าที่เป็นตัวผู้เล่น (t ว่าง) ใช้ตัวคูณวิชาแบบบีบ สูตรเดียวกับเจ้าสำนัก เป้าที่เป็นหน่วยรบใช้ค่าดิบตามเดิม */
   const L2=[T];if(k.aoe){const ar=Number(k.aoe)||0;L.forEach(u=>{if(u!==T&&Math.hypot(u.x-o.x,u.y-o.y)<=ar)L2.push(u)})}/* รอบที่ 66: วิชากลุ่มของผู้ติดตามโดนทุกเป้าในวง (เดิมจำกัด 4) */
-  let ok=0;L2.forEach(u=>{if(HOOK.unitSend&&HOOK.unitSend(u,dmg,'f',o.fn))ok++});if(!ok)return true;FPV.n+=ok;
+  let ok=0;L2.forEach(u=>{if(HOOK.unitSend&&HOOK.unitSend(u,u.t===''?dmgP:dmgU,'f',o.fn))ok++});if(!ok)return true;FPV.n+=ok;
   const el=foEl(pick,k);fAct(o,el);/* รอบ 222 ส่วนที่ 10: เสียงวิชาของศิษย์และผู้อาวุโสเล่นที่ตัวเขาในเครื่องเจ้าเท่านั้น ไม่ส่งเป็นการกระทำของเจ้า (เดิมวิชาหมัดเข้าช่องเสียงดังไกล คนรอบตัวได้ยินดังตึ้มๆ จากตัวเจ้าทั้งที่ยืนอยู่นอกสงครามสำนัก) */
   FSF.msgs.push(o.fn+' ใช้ '+skNm(pick)+' ใส่'+HOOK.unitLbl(T)+' '+dmg+(L2.length>1?' และอีก '+(L2.length-1):''));return true}catch(e){FPV.err++;return false}}
  /* รอบ 163: ศิษย์ที่ถูกตีอยู่ในเขตสู้ได้เสมอไหม คืนเขตและตำแหน่งของศิษย์ / ผลักศิษย์ที่อยู่ในเขตที่กำหนดกลับมาข้างกายเจ้าสำนัก (สงครามสำนักปิด) */
