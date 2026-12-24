@@ -41,7 +41,7 @@ const clean = v => v === undefined ? null : JSON.parse(JSON.stringify(v, (k, x) 
 
 const ST = {
   base: '', wsUrl: '', tokenFn: null, ws: null, up: false, started: false, manualOff: false, closed: true, nid: 1, pend: new Map(), groups: new Map(), byTag: new Map(), tagSeq: 1,
-  off: 0, offKnown: false, infoConn: new Set(), infoOff: new Set(), waiters: [], retry: 0, rtimer: null, hb: null, tokTimer: null, lastTok: '', lastRx: 0, downAt: 0, upAt: 0, reconnects: 0, rx: 0, tx: 0, lastErr: '', gen: 0, WS: null, firstRes: null, firstRej: null, firstTries: 0, sent: new Map(), sameN: 0, resyncN: 0,
+  off: 0, offKnown: false, infoConn: new Set(), infoOff: new Set(), waiters: [], retry: 0, rtimer: null, hb: null, tokTimer: null, lastTok: '', lastRx: 0, downAt: 0, upAt: 0, reconnects: 0, rx: 0, tx: 0, lastErr: '', gen: 0, WS: null, firstRes: null, firstRej: null, firstTries: 0, sent: new Map(), sameN: 0, resyncN: 0, rms: new Map(), rmN: 0,
 };
 const warn = (...a) => { try { console.warn('[thai-db]', ...a); } catch (e) { } };
 const safe = (f, ...a) => { try { return f(...a); } catch (e) { try { console.error(e); } catch (x) { } } };
@@ -84,7 +84,7 @@ function setUp(v) {
   if (v) { ST.upAt = Date.now(); ST.retry = 0; const w = ST.waiters; ST.waiters = []; w.forEach(f => safe(f, true)); } else { ST.downAt = Date.now(); for (const g of ST.groups.values()) g.fresh = false; /* สำเนาอาจเก่าแล้ว จนกว่าจะได้ภาพเต็มใหม่หลังต่อกลับ */ }
   for (const cb of [...ST.infoConn]) safe(cb, mkSnap('.info/connected', v));
 }
-function failPending(msg) { const P = ST.pend; ST.pend = new Map(); ST.sent.clear(); for (const [, r] of P) { clearTimeout(r.t); r.rej(new Error(msg)); } }
+function failPending(msg) { const P = ST.pend; ST.pend = new Map(); ST.sent.clear(); ST.rms.clear(); for (const [, r] of P) { clearTimeout(r.t); r.rej(new Error(msg)); } }
 function sendRaw(o) { ST.tx++; ST.ws.send(JSON.stringify(o)); }
 function rpc(o, ms) {
   return new Promise((res, rej) => {
@@ -95,13 +95,19 @@ function rpc(o, ms) {
     try { sendRaw(o); } catch (e) { ST.pend.delete(i); ST.sent.delete(i); clearTimeout(t); rej(new Error('offline: client is offline')); }
   });
 }
-// คำขอของเกม: ถ้ากำลังต่อใหม่อยู่ รอได้ไม่เกิน 5 วินาที เกินนั้นแจ้งว่าออฟไลน์ (เกมมีทางสำรองของตัวเองอยู่แล้ว)
+// คำขอของเกม: ถ้ากำลังต่อใหม่อยู่ รอได้ไม่เกิน 5 วินาที เกมสั่งตัดสายไว้เองรอ 0.3 วินาที เกินนั้นแจ้งว่าออฟไลน์ (เกมมีทางสำรองของตัวเองอยู่แล้ว)
+// สายกลับมาก่อนหมดเวลา ทุกคำขอที่รออยู่ถูกส่งตามลำดับที่สั่ง ห้ามมีคำขอที่กำลังจะล้มทั้งที่สายกลับมาแล้ว: เดิมแถวเต็มที่สั่งตอนถูกตัดสายล้มช้ากว่าสายกลับ ก้าวถัดไปคิดว่าแถวส่งแล้ว เซิร์ฟเวอร์จึงปฏิเสธ (B284-05)
+// คำขอเขียนที่รอจนหมดเวลา คำขอแก้บางช่อง (upd) ของแถวเดียวกันที่ต่อคิวอยู่หลังต้องล้มตามกัน เพราะแถวที่มันจะแก้ไปไม่ถึง
+const under = (p, q) => p === q || p.startsWith(q + '/');
 function call(o) {
   if (ST.up) return rpc(o);
-  if (ST.closed || ST.manualOff) return new Promise((_, rej) => setTimeout(() => rej(new Error('offline: client is offline')), 300));
+  if (ST.closed) return new Promise((_, rej) => setTimeout(() => rej(new Error('offline: client is offline')), 300));
   return new Promise((res, rej) => {
-    const f = okUp => { clearTimeout(t); okUp ? rpc(o).then(res, rej) : rej(new Error('offline: client is offline')); };
-    const t = setTimeout(() => { const k = ST.waiters.indexOf(f); if (k >= 0) ST.waiters.splice(k, 1); rej(new Error('offline: client is offline')); }, 5000);
+    const f = okUp => { clearTimeout(t); okUp ? rpc(o).then(res, rej) : rej(new Error('offline: client is offline')); }; f.p = norm(o.p || ''); f.w = o.o;
+    const t = setTimeout(() => {
+      const k = ST.waiters.indexOf(f); if (k < 0) return; const L = ST.waiters.splice(k).slice(1); f(false);
+      for (const g of L) if ((f.w === 'set' || f.w === 'upd') && g.w === 'upd' && under(g.p, f.p)) g(false); else ST.waiters.push(g);
+    }, ST.manualOff ? 300 : 5000);
     ST.waiters.push(f);
   });
 }
@@ -199,7 +205,7 @@ export function thaiPing(ms) {
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
   return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
 }
-export function thaiState() { return { same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt }; }
+export function thaiState() { return { rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt }; }
 
 // ---------- ตัวฟัง ----------
 const qEnc = L => { if (!L || !L.length) return null; const q = {}; for (const c of L) { if (c.t === 'orderByChild') { q.ob = 'c'; q.ck = c.k; } else if (c.t === 'orderByKey') q.ob = 'k'; else if (c.t === 'orderByValue') q.ob = 'v'; else if (c.t === 'startAt') q.sa = c.v; else if (c.t === 'endAt') q.ea = c.v; else if (c.t === 'equalTo') q.eq = c.v; else if (c.t === 'limitToFirst') q.lf = c.n; else if (c.t === 'limitToLast') q.ll = c.n; } return q; };
@@ -226,6 +232,7 @@ function resync(g) {
   rpc({ o: 'get', p: g.path, q: g.q || undefined }).then(v => { g.rs = false; if (!g.dead) { delta(g, [['', v === undefined ? null : v]]); g.fresh = true; } }, () => { g.rs = false; });
 }
 function delta(g, pairs) {
+  if (ST.rms.size) for (const [rel, v] of pairs) if (v !== null && v !== undefined) rmOff(norm(g.path + '/' + (rel || '')), v);
   const old = g.cache; let cur = old, whole = false; const tp = new Set();
   for (let [rel, v] of pairs) { if (isObj(v) && own(v, '.same')) { v = sameOf(g, rel, v['.same']); if (v === undefined) { resync(g); continue; } ST.sameN++; } const ks = rel ? String(rel).split('/').filter(Boolean) : []; cur = setIn(cur, ks, 0, v === undefined ? null : v); if (ks.length) tp.add(ks[0]); else whole = true; }
   const first = !g.loaded; g.cache = cur; g.loaded = true;
@@ -283,9 +290,16 @@ export const get = async r => {
   if (path === '.info/serverTimeOffset') return mkSnap(path, ST.off); if (path === '.info/connected') return mkSnap(path, ST.up);
   return mkSnap(path, await call({ o: 'get', p: path, q: q || undefined }), q);
 };
-export const set = (r, val) => { const v = clean(val); return call({ o: 'set', p: r.path, v, k: hasBig(v) ? 1 : undefined }).then(() => undefined); };
-export const update = (r, val) => call({ o: 'upd', p: r.path, v: clean(val) }).then(() => undefined);
-export const remove = r => call({ o: 'rm', p: r.path }).then(() => undefined);
+export const set = (r, val) => { const v = clean(val); rmOff(r.path); return call({ o: 'set', p: r.path, v, k: hasBig(v) ? 1 : undefined }).then(() => undefined); };
+export const update = (r, val) => { rmOff(r.path); return call({ o: 'upd', p: r.path, v: clean(val) }).then(() => undefined); };
+// ลบช่องเดิมซ้ำระหว่างที่คำสั่งลบครั้งก่อนยังรอคำตอบ ใช้คำตอบเดียวกัน ไม่ส่งซ้ำ (B283-05): เกมลบทุกรายการในช่องทุกครั้งที่ช่องนั้นเปลี่ยน (เช่นรายการที่ถูกผู้เล่นอื่นตี)
+// Realtime Database เดิมเอารายการออกจากสำเนาในเครื่องทันทีที่สั่งลบ ตัวเชื่อมนี้รอเซิร์ฟเวอร์ก่อน รายการค้าง n รายการจึงเคยกลายเป็นคำสั่งลบ n คูณ n+1 หาร 2 ครั้ง ค้าง 55 รายการเกินโควตาจนเซิร์ฟเวอร์ตัด
+// ใช้เฉพาะช่องที่เครื่องนี้ฟังอยู่ จึงรู้แน่ว่ามีของใหม่มาหรือไม่ เครื่องนี้เขียนช่องนั้นเอง หรือมีค่าใหม่จากเซิร์ฟเวอร์มาที่ช่องนั้นหลังสั่งลบ (rmOff) คำสั่งลบครั้งถัดไปส่งจริงเสมอ
+function rmOff(path, v) { for (const k of [...ST.rms.keys()]) if (under(path, k) || ((path === '' || under(k, path)) && (v === undefined || dig(v, k.slice(path ? path.length + 1 : 0)) !== null))) ST.rms.delete(k); }
+export const remove = r => {
+  const p = r.path, x = ST.rms.get(p); if (x && [...ST.groups.values()].some(g => !g.dead && g.loaded && (g.path === '' || under(p, g.path)))) { ST.rmN++; return x; }
+  rmOff(p); const q = call({ o: 'rm', p }).then(() => undefined), end = () => { if (ST.rms.get(p) === q) ST.rms.delete(p); }; ST.rms.set(p, q); q.then(end, end); return q;
+};
 const PUSH_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz'; let lastPushT = 0; const lastRand = [];
 function pushId() {
   const now = Date.now() + ST.off, dup = now === lastPushT; lastPushT = now; const ts = new Array(8); let n = now;
@@ -294,7 +308,7 @@ function pushId() {
   let id = ts.join(''); for (let i = 0; i < 12; i++) id += PUSH_CHARS.charAt(lastRand[i]); return id;
 }
 // คืนตัวอ้างอิงที่รอได้ (รอแล้วได้ตัวอ้างอิงธรรมดา ไม่วนรอตัวเอง)
-export const push = (r, val) => { const id = pushId(), plain = mkRef(r.path + '/' + id), nr = mkRef(r.path + '/' + id); const p = (val === undefined ? Promise.resolve() : call({ o: 'set', p: nr.path, v: clean(val) })).then(() => plain); p.catch(() => { }); nr.then = p.then.bind(p); nr.catch = p.catch.bind(p); return nr; };
+export const push = (r, val) => { const id = pushId(), plain = mkRef(r.path + '/' + id), nr = mkRef(r.path + '/' + id); if (val !== undefined) rmOff(nr.path); const p = (val === undefined ? Promise.resolve() : call({ o: 'set', p: nr.path, v: clean(val) })).then(() => plain); p.catch(() => { }); nr.then = p.then.bind(p); nr.catch = p.catch.bind(p); return nr; };
 export const onValue = (r, cb, err, o) => sub('value', r, cb, err, o);
 export const onChildAdded = (r, cb, err, o) => sub('child_added', r, cb, err, o);
 export const onChildChanged = (r, cb, err, o) => sub('child_changed', r, cb, err, o);
@@ -315,7 +329,7 @@ export const increment = n => ({ '.sv': { increment: n } });
 // ธุรกรรม: ถ้าเครื่องนี้ฟังช่องนั้นอยู่และสำเนาตรงกับเซิร์ฟเวอร์ ใช้สำเนาเป็นค่าตั้งต้น (ไม่ต้องโหลดใหม่ เหมือน Realtime Database) แล้วส่งเฉพาะค่าใหม่กับลายนิ้วมือของค่าตั้งต้น
 // เซิร์ฟเวอร์เขียนให้เมื่อค่าปัจจุบันยังตรงกับลายนิ้วมือ ไม่ตรงจะส่งค่าปัจจุบันมาให้คิดใหม่
 export const runTransaction = async (r, fn) => {
-  const path = norm(r.path), okG = () => { const g = ST.groups.get(path + '|'); return g && !g.dead && g.loaded && g.fresh && !g.rs && ST.up ? g : null; };
+  rmOff(norm(r.path)); const path = norm(r.path), okG = () => { const g = ST.groups.get(path + '|'); return g && !g.dead && g.loaded && g.fresh && !g.rs && ST.up ? g : null; };
   let base, have = false; const g0 = okG(); if (g0) { base = g0.cache; have = true; }
   for (let i = 0; i < 25; i++) {
     if (!have) base = await call({ o: 'tx', p: path });

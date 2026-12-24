@@ -1,4 +1,4 @@
-# ด่านตรวจก่อนลงเว็บแบบหลายเครื่อง (รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 11:35) เครื่องของ GitHub 10 เครื่องช่วยกันรันด่านชุดเดียวกับ tools/gate.js พร้อมกัน แชตที่สั่งเป็นคนรวมผล
+# ด่านตรวจก่อนลงเว็บแบบหลายเครื่อง (รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 11:35) เครื่องของ GitHub 16 เครื่องช่วยกันรันด่านชุดเดียวกับ tools/gate.js พร้อมกัน แชตที่สั่งเป็นคนรวมผล
 # เริ่มเมื่อมีคนส่งงานขึ้นสาขาชั่วคราวชื่อ gate/... ด้วยคำสั่ง node tools/gate-cloud.js เท่านั้น สาขาอื่นไม่ทำงาน ไม่แตะเว็บจริง ไม่แตะเซิร์ฟเวอร์เกม ไม่ใช้ความลับใดๆ
 # ผลของแต่ละเครื่องเก็บที่สาขา gate-results โฟลเดอร์ r/รหัสงาน (รหัสคอมมิต) ครบแล้วเครื่องสุดท้ายลบสาขาชั่วคราวให้เอง คลังเปิดสาธารณะ เครื่องแบบมาตรฐานจึงใช้ฟรี รันพร้อมกันได้ 20 งานต่อบัญชี
 name: ด่านหลายเครื่อง
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     env:
       TZ: Asia/Bangkok
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           sudo mkdir -p /home/claude /opt/npm-tools && sudo chown "$USER" /home/claude /opt/npm-tools
           ln -s "$GITHUB_WORKSPACE" /home/claude/wongtragoon
-          node tools/gate.js --part ${{ matrix.part }}/10 --list | tee "$RUNNER_TEMP/list.txt"
+          node tools/gate.js --part ${{ matrix.part }}/16 --list | tee "$RUNNER_TEMP/list.txt"
           npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
           if grep -Eq 'r236/|precheck' "$RUNNER_TEMP/list.txt"; then npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error; fi
           # ffmpeg จาก npm ไม่ใช้ apt: apt เคยค้าง 2090 วินาทีในงาน 6c8b2d6 (แชตรอบ 277 พบและลองแล้ว 24 ธ.ค. 2569 12:45 B279-04)
@@ -44,13 +44,13 @@ jobs:
           google-chrome --version; node --version; nproc; date
           git status --short | head
       - name: รันด่านส่วนนี้
-        run: mkdir -p "$RUNNER_TEMP/out" && node tools/gate.js --part ${{ matrix.part }}/10 --json "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
+        run: mkdir -p "$RUNNER_TEMP/out" && node tools/gate.js --part ${{ matrix.part }}/16 --json "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
       - name: ส่งผลขึ้นสาขา gate-results
         if: always()
         env:
           TOK: ${{ github.token }}
           PART: ${{ matrix.part }}
-          PARTS: 10
+          PARTS: 16
         run: node tools/gate-put.js "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
       - name: เก็บบันทึกเต็มเมื่อไม่ผ่าน
         if: failure()
