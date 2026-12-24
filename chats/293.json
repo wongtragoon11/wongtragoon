@@ -50,11 +50,11 @@
   "tools/tests-r209/r270/t_loop270.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r287/t_duel287.js",
+  "tools/tests-r209/r290/t_vpri290.js",
   "tools/tests-r209/r291/t_dev291.js",
-  "tools/tests-r209/r293/t_srv293.js",
-  "tools/tests-r209/r290/t_vpri290.js"
+  "tools/tests-r209/r293/t_srv293.js"
  ],
- "t": 1798126208734,
+ "t": 1798126424693,
  "branch": "round293",
- "sha": "bf72bddbd352"
+ "sha": "586ba177fa6f"
 }
