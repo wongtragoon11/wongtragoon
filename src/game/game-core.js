@@ -559,11 +559,16 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
  if(!/^https?:$/.test(location.protocol))return;
  const url=()=>location.origin+location.pathname;
  const sigOf=h=>{const lm=h.get('last-modified')||'',et=(h.get('etag')||'').replace(/^W\//,'').replace(/-gzip|"/g,''),cl=h.get('content-length')||'';return lm||et?(lm+'|'+et):(cl?'len'+cl:'')};
- const myB=()=>{try{return +((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||0}catch(e){return 0}};UP.my=myB();
- async function probe(){try{const r=await fetch(url()+'?upchk='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4095'}});if(!(r.ok||r.status===206)||!r.body)return 0;const rd=r.body.getReader(),dec=new TextDecoder();let t='';while(t.length<6000){const x=await rd.read();if(x.done)break;t+=dec.decode(x.value,{stream:true});const m=t.match(/name="ipo-build" content="(\d+)"/);if(m){try{rd.cancel()}catch(e){}return +m[1]}}try{rd.cancel()}catch(e){}return 0}catch(e){return 0}}
- function go(gm){if(UP.on)return;UP.on=true;const end=Date.now()+60000,said={};UP.gm=gm?1:0;
+ const myB=()=>{try{return +((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||0}catch(e){return 0}};UP.my=myB();UP.myW=(()=>{try{return String((document.querySelector('meta[name="ipo-why"]')||{}).content||'').slice(0,90)}catch(e){return ''}})();
+ /* รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 12:10: ตอนประกาศว่าจะรีเซ็ตในอีก 60 วินาที ต้องบอกด้วยว่ารีเซ็ตเพราะอะไร เหตุผลอยู่ที่หัวไฟล์เกมรุ่นใหม่ (ipo-why วางก่อน ipo-build) build.js ใส่ให้จาก src/game/update-why.txt */
+ const whyOf=t=>{const m=/name="ipo-why" content="([^"]*)"/.exec(String(t||''));return m?m[1].replace(/[<>&"\\\x00-\x1f]/g,' ').replace(/\s+/g,' ').trim().slice(0,90):''};
+ const whyT=()=>UP.whyB>UP.my&&typeof UP.why==='string'&&UP.why?' เพราะ'+UP.why:'';
+ async function probe(){try{const r=await fetch(url()+'?upchk='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4095'}});if(!(r.ok||r.status===206)||!r.body)return 0;const rd=r.body.getReader(),dec=new TextDecoder();let t='';while(t.length<6000){const x=await rd.read();if(x.done)break;t+=dec.decode(x.value,{stream:true});const m=t.match(/name="ipo-build" content="(\d+)"/);if(m){try{rd.cancel()}catch(e){}UP.why=whyOf(t);UP.whyB=+m[1];return +m[1]}}try{rd.cancel()}catch(e){}return 0}catch(e){return 0}}
+ /* ผู้ดูแลสั่งรีเซ็ตเอง (gm) ยังไม่รู้เหตุผล จึงอ่านหัวไฟล์บนเว็บก่อน รอไม่เกิน 2.5 วินาที เว็บไม่มีรุ่นใหม่ = บอกว่าผู้ดูแลสั่ง */
+ function go(gm){if(UP.on)return;UP.on=true;UP.gm=gm?1:0;if(!gm)return run();let done9=0;const r9=()=>{if(!done9){done9=1;run()}};probe().then(r9,r9);setTimeout(r9,2500)}
+ function run(){const end=Date.now()+60000,said={},own=UP.gm&&UP.whyB>0&&UP.whyB<=UP.my;
   const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));
-   [60,45,30,20,10,5,4,3,2,1].forEach(n=>{if(left<=n&&!said[n]){said[n]=1;if(left===n||n===60){try{if(n===60&&HOOK.eng2)['r_lnuc_1','r_lncl_1','r_lnus_1'].forEach(x=>HOOK.eng2.want(x));snd18(n===60?'r_lnu6_1':n<=5?'r_lncl_1':'r_lnuc_1',n<=5?.6:.7)}catch(e){}/* รอบ 222 ส่วนที่ 8: นับ 5 ถึง 1 เปลี่ยนเป็นเสียงนาฬิกาเดินที่ผู้บงการเลือก (r_lnu5_1 ยังอยู่ในคลัง) *//* รอบ 222: เสียงที่ผู้บงการเลือกเอง ประกาศ 60 วินาที นับ 45 ถึง 10 และนับ 5 ถึง 1 (เดิม gong และ tap ยังอยู่ในคลัง) ถอดรหัสเสียงที่จะใช้ต่อไว้ตั้งแต่ประกาศแรก */say(n===60?(UP.gm?'ประกาศจากผู้ดูแลเกม ':'ประกาศจากระบบ ')+'มีการอัปเดตเกม รีเซ็ตเองในอีก 60 วินาที เซฟให้แล้ว':'เกมจะรีเซ็ตในอีก '+n+' วินาที',1)}}});
+   [60,45,30,20,10,5,4,3,2,1].forEach(n=>{if(left<=n&&!said[n]){said[n]=1;if(left===n||n===60){try{if(n===60&&HOOK.eng2)['r_lnuc_1','r_lncl_1','r_lnus_1'].forEach(x=>HOOK.eng2.want(x));snd18(n===60?'r_lnu6_1':n<=5?'r_lncl_1':'r_lnuc_1',n<=5?.6:.7)}catch(e){}/* รอบ 222 ส่วนที่ 8: นับ 5 ถึง 1 เปลี่ยนเป็นเสียงนาฬิกาเดินที่ผู้บงการเลือก (r_lnu5_1 ยังอยู่ในคลัง) *//* รอบ 222: เสียงที่ผู้บงการเลือกเอง ประกาศ 60 วินาที นับ 45 ถึง 10 และนับ 5 ถึง 1 (เดิม gong และ tap ยังอยู่ในคลัง) ถอดรหัสเสียงที่จะใช้ต่อไว้ตั้งแต่ประกาศแรก */say(n===60?(own?'เกมจะรีเซ็ตในอีก 60 วินาที เพราะผู้ดูแลเกมสั่งรีเซ็ต เซฟให้แล้ว':(UP.gm?'ประกาศจากผู้ดูแลเกม ':'ประกาศจากระบบ ')+'มีการอัปเดตเกม รีเซ็ตเองในอีก 60 วินาที'+whyT()+' เซฟให้แล้ว'):'เกมจะรีเซ็ตในอีก '+n+' วินาที'+(n===30?whyT():''),1)}}});
    if(left>0)return;clearInterval(UP.iv);(async()=>{try{snd18('r_lnus_1',.7)}catch(e){}/* รอบ 222: เสียงกำลังบันทึกและรีเซ็ตที่ผู้บงการเลือก (เดิมไม่มีเสียง) */try{say('กำลังบันทึกและรีเซ็ตเกม',1);save()}catch(e){}try{if(typeof window.__CLOUD_FLUSH==='function')await Promise.race([window.__CLOUD_FLUSH(),new Promise(r=>setTimeout(r,5000))])}catch(e){}
     try{sessionStorage.setItem('ipo_upd',String(Date.now()))}catch(e){}location.replace(url()+'?v='+Date.now())})()};
   UP.iv=setInterval(tick,250);tick()}
@@ -573,9 +578,10 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
   let last=0;try{last=+sessionStorage.getItem('ipo_upd')||0}catch(e){}
   if(UP.diff>=2&&Date.now()-last>120000)go()}
  setTimeout(check,20000);setInterval(check,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(UP.lc||0)>15000){UP.lc=Date.now();check()}});UP.check=check;UP.go=go;
- CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');return o});
+ CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why)))o.push('รีเซ็ตอัตโนมัติ: เหตุผลที่จะบอกผู้เล่นผิดรูป');if(UP.my&&!UP.myW)o.push('รีเซ็ตอัตโนมัติ: ไฟล์เกมไม่มีเหตุผลของการอัปเดต (ipo-why)');return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why))){UP.why='';fx.push(['upwhy279','เหตุผลของการรีเซ็ตผิดรูป ใช้ข้อความเดิมที่ไม่มีเหตุผลแทน'])}});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-11',c:[C_SYS],h:'เกมรีเซ็ตเองเมื่อมีอัปเดต',t:'ประกาศนับถอยหลัง 60 วินาที แล้วพากลับเข้าเกมเอง',x:[
-  'เมื่อผู้พัฒนาลงไฟล์เกมใหม่ ทุกคนที่ออนไลน์จะได้ยินประกาศว่าเกมจะรีเซ็ตในอีก 60 วินาที มีนับถอยหลัง พอครบเวลาเกมบันทึกให้ แล้วโหลดเกมรุ่นใหม่และพาเข้าเกมเองโดยไม่ต้องทำอะไร',
+  'เมื่อผู้พัฒนาลงไฟล์เกมใหม่ ทุกคนที่ออนไลน์จะได้ยินประกาศว่าเกมจะรีเซ็ตในอีก 60 วินาที เพราะอะไร มีนับถอยหลัง พอครบเวลาเกมบันทึกให้ แล้วโหลดเกมรุ่นใหม่และพาเข้าเกมเองโดยไม่ต้องทำอะไร',
   'ทุกคนจึงได้เล่นรุ่นเดียวกันเสมอ ไม่ต้องรีเฟรชเอง']})}catch(e){}
 })()}catch(e){console.error('R45',e)}
 
