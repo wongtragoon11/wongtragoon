@@ -51,7 +51,13 @@
   "tools/tests-r209/build294/build_audio294.py",
   "tools/tests-r209/build294/inject294.py",
   "tools/tests-r209/build294/snd/meta.json",
+  "tools/tests-r209/build294/snd/r_jdbbk_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdbct_1.mp3",
   "tools/tests-r209/build294/snd/r_jdbel_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdbgt_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdbhn_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdbpt_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdbtv_1.mp3",
   "tools/tests-r209/build294/snd/r_jdbwl_1.mp3",
   "tools/tests-r209/build294/snd/r_jdbxb_1.mp3",
   "tools/tests-r209/build294/snd/r_jdbxs_1.mp3",
@@ -64,7 +70,9 @@
   "tools/tests-r209/build294/snd/r_jdkey_1.mp3",
   "tools/tests-r209/build294/snd/r_jdlck_1.mp3",
   "tools/tests-r209/build294/snd/r_jdlid_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdpik_1.mp3",
   "tools/tests-r209/build294/snd/r_jdppr_1.mp3",
+  "tools/tests-r209/build294/snd/r_jdrkt_1.mp3",
   "tools/tests-r209/build294/snd/r_jdslc_1.mp3",
   "tools/tests-r209/build294/snd/r_jdswh_1.mp3",
   "tools/tests-r209/build294/snd/r_jdzip_1.mp3",
@@ -75,7 +83,7 @@
   "tools/tests-r209/r294/t_jademw294.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798129368406,
+ "t": 1798129917788,
  "branch": "round294",
- "sha": "51e51bcff460"
+ "sha": "ca385291922f"
 }
