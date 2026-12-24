@@ -226,6 +226,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // เลขข้อของกฎและเช็คลิสต์ห้ามซ้ำ (รอบ 276 277 และ 273 ใช้เลข 53 ชนกันตอนรวมงาน)
   const dup = (t, n) => { const L = [...t.matchAll(/^(\d+)\. /gm)].map(m => +m[1]); return L.length < n || L.some((v, i) => i && v <= L[i - 1]) ? L : null; }, i8 = CM.indexOf('## 8. '), d1 = dup(CM.slice(i1, CM.indexOf('## 2. ')), 27), d8 = dup(CM.slice(i8), 52);
   ok('เลขข้อของกฎเหล็กและเช็คลิสต์ใน CLAUDE.md เรียงขึ้นและไม่ซ้ำ', !d1 && !d8, JSON.stringify([d1, d8])); }
+// รอบ 281 อสูรร่วมในโลกใบเล็ก (B281-01 ถึง B281-03): ทุกจุดที่อสูรเสียเลือดเพราะเราต้องนับ m.pws ถิ่นของ m.pws ห้ามเลื่อน และบันทึกการล้มราชันเขียนทันทีที่ล้ม
+{ const A3 = ['combat-system.js', 'sect-npc-system.js', 'world-system.js'].map(f => rd('src/game/' + f)).join('\n'), nt = A3.split('\n').filter(l => /\.hp-=[^\n]*BSH\.note\(/.test(l)), hm = A3.split('\n').filter(l => /m\.home\[0\]=m\.x/.test(l)), bad3 = nt.filter(l => !/\.pws/.test(l) && !/try\{if\(window\.__SM199\)window\.__SM199\.eng\(m\);BSH\.note/.test(l)).concat(hm.filter(l => !/!m\.pws&&/.test(l)));
+  ok('อสูรร่วมในโลกใบเล็ก: ทุกจุดตีนับความเสียหายของเรา ถิ่นไม่เลื่อนตามตัว บันทึกการล้มราชันเขียนทันที และด่านมีชุดรอบ 281 (B281-01 ถึง B281-03)', nt.length >= 4 && hm.length >= 3 && !bad3.length && /KILLH\.push\(m=>\{if\(!m\|\|!m\.pwb\|\|!m\.bid\)return;[^\n]*killRec\(m\.bid/.test(A3) && rd('tools/gate.js').includes('r281/t_boss281.js'), bad3.map(l => l.trim().slice(0, 80)).join(' / ')); }
 // กฎสูงสุด: ทุกแชตเชื่อมถึงกัน ดูกระดานกลางและบอกสถานะของเราทุกครั้งที่รันตัวเช็คเร็ว (ไม่มีเน็ตไม่ขวางงาน)
 if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\nกระดานกลางของทุกแชต\n' + L.join('\n')); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
