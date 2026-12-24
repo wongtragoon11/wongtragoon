@@ -39,9 +39,12 @@
   "tools/realm-tables.js",
   "tools/tests-r209/r293/t_srv293.js",
   "server/src/server.js",
-  "tools/tests-r209/r286/t_rlm286.js"
+  "server/src/truth.js",
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r286/t_rlm286.js",
+  "tools/tests-r209/r298/t_pair298.js"
  ],
- "t": 1798136154652,
+ "t": 1798136855177,
  "branch": "round298",
  "sha": "7d18797d07c6"
 }
