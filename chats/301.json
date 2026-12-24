@@ -3,8 +3,10 @@
  "doing": "ตัวเฝ้าทางเข้าเกมและสายของผู้เล่น (ผู้บงการสั่ง 25 ธ.ค. 02:36 ให้เซิร์ฟเวอร์จับเรื่องที่ยังมองไม่เห็นให้ครบ 5 ข้อ รอบนี้ข้อ 1 กับ 2): คนเปิดเกมไม่ขึ้น ล็อกอินไม่ผ่าน เกมเริ่มไม่สำเร็จ เกมปิดเอง หลุดบ่อย เน็ตช้าคนเดียว",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
   "build.js",
+  "server/README.md",
   "server/deploy/report-live.sh",
   "server/src/link.js",
   "server/src/server.js",
@@ -17,13 +19,11 @@
   "src/game/update-why.txt",
   "tools/build-tests/test-build.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r301/t_enter301.js",
-  "CLAUDE.md",
-  "server/README.md",
-  "tools/precheck.js"
+  "tools/tests-r209/r301/t_enter301.js"
  ],
- "t": 1798144780067,
+ "t": 1798150544935,
  "branch": "round301",
- "sha": "bca55ba5a582"
+ "sha": "b3596052164c"
 }
