@@ -6,10 +6,11 @@
   "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/jade-shop.js",
+  "src/game/update-why.txt",
   "tools/gate.js",
   "tools/precheck.js"
  ],
- "t": 1798139513408,
+ "t": 1798139566093,
  "branch": "round294",
  "sha": "2d7cd77ef4eb"
 }
