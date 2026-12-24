@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="จดของทุกชิ้นที่เข้าออกกระเป๋า ถ้าข้อมูลกระเป๋าเสียคืนของได้ครบ">
-<meta name="ipo-build" content="1798105945673">
+<meta name="ipo-build" content="1798106717006">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <link rel="icon" href="data:,">
@@ -290,7 +290,7 @@ function ilBoot(re){IL.prev=typeof S.itm284==='string'?S.itm284.split('~').filte
    รายการหนึ่งอยู่ในเซฟจนกว่าเซิร์ฟเวอร์ยืนยันรับเซฟแล้วอย่างน้อย 45 วินาที เผื่อเซิร์ฟเวอร์ล้มหลังรับเซฟแต่ก่อนลงบัญชี เซิร์ฟเวอร์อ่านซ้ำได้โดยไม่นับซ้ำ (เลขรอบเปิดเกมกับเลขลำดับไม่ซ้ำกัน)
    รูปของก้อนในเซฟ S.led278: 1|รอบเปิดเกม|รุ่นเกม|ยอดตั้งต้น 7 กระเป๋า|เลขรายการล่าสุด|ยอดหลังรายการล่าสุด|รายการ;รายการ แล้วต่อด้วย ~ ก้อนของรอบก่อนหน้าไม่เกิน 3 ก้อน
    หนึ่งรายการ: เลข:รหัส,ค่า:กระเป๋า+จำนวน_กระเป๋า-จำนวน:จำนวนครั้งที่รวม */
-const MLF=['coin','gold','sm','sh','sx'],MLN=['เหรียญทอง','หินต่ำ','หินกลาง','หินสูง','หินสุดยอด','อีแปะ','บาท'],MLA=new Set(['pkc','pkg','pwkc','pwkg','luck']),MLCAP=150,MLKEEP=45000,MLRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|[^|~"\\]{13,240}\|\d{1,12}\|[^|~"\\]{13,240}\|[^|~"\\]*$/;
+const MLF=['coin','gold','sm','sh','sx'],MLN=['เหรียญทอง','หินต่ำ','หินกลาง','หินสูง','หินสุดยอด','อีแปะ','บาท'],MLA=new Set(['pkc','pkg','bd','pwkc','pwkg','luck']),MLCAP=150,MLKEEP=45000,MLRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|[^|~"\\]{13,240}\|\d{1,12}\|[^|~"\\]{13,240}\|[^|~"\\]*$/;
 const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:'',w:[0,0,0,0,0,0,0]},MLS=[];PV9.__ML278=ML;
 const mlOk=v=>typeof v==='number'&&v>=0&&v<1e300;/* NaN และ Infinity ไม่ผ่าน */
 const mlRd=()=>{const z=(v,i)=>v==null?(ML.w[i]?NaN:0):v,w=(q,i)=>q&&typeof q==='object'&&!Array.isArray(q)?z(q.cash,i):null;return[z(S.coin,0),z(S.gold,1),z(S.sm,2),z(S.sh,3),z(S.sx,4),w(S.rj200,5),w(S.mw,6)]};/* null = ยังไม่มีกระเป๋านั้น / ช่องที่เคยมียอดแล้วหายไป นับเป็นค่าเสีย ไม่ใช่ 0 จะได้คืนยอดเดิม */
@@ -8041,7 +8041,7 @@ try{
  const inR=(r,x,y)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
  const rMinus=(b,a)=>{if(!a||a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3])return[b];const o=[[b[0],b[1],b[2],a[1]-1],[b[0],a[3]+1,b[2],b[3]],[b[0],Math.max(b[1],a[1]),a[0]-1,Math.min(b[3],a[3])],[a[2]+1,Math.max(b[1],a[1]),b[2],Math.min(b[3],a[3])]];return o.filter(r=>r[0]<=r[2]&&r[1]<=r[3])};
  const terrOf=m=>{if(m.pw){const z=Z.find(q=>q.id===m.z);if(!z)return[];let b=[z.r[0]+1,z.r[1]+1,z.r[2]-1,z.r[3]-1];if(m.pws&&Array.isArray(m.home))b=[Math.max(b[0],m.home[0]-20),Math.max(b[1],m.home[1]-20),Math.min(b[2],m.home[0]+20),Math.min(b[3],m.home[1]+20)];const A=PV9.__PWPAB;return rMinus(b,A?[A[0]-1,A[1]-1,A[2]+1,A[3]+1]:null)}/* รอบ 137: อสูรร่วมเดินรอบถิ่น 20 ก้าว ทุกเครื่องได้ยินที่ใกล้กัน ไม่เข้าลานประลอง *//* รอบ 135: อสูรโลกใบเล็กเดินได้ทั้งทุ่ง */if(m.tmp){const h=m.home||[m.x,m.y],R=m.prx?26:10;return[[Math.max(0,h[0]-R),Math.max(0,h[1]-R),h[0]+R,h[1]+R]]}/* รอบ 199: ตัวแทนอสูรร่วม กรอบ 53 x 53 ไล่ได้ 24 ก้าวแล้วถอยกลับก่อนออกนอกเขต *//* อสูรที่ผู้พัฒนาเสกชั่วคราว: อาณาเขตเป็นกรอบ 21 x 21 รอบจุดเสก */if(isBoss(m.k)){const b=MAI.boss[m.z];return b?[b]:[]}const T=MAI.terr[m.z];return(T&&T[m.k])||[]};
- const inTerr=(m,x,y)=>terrOf(m).some(r=>inR(r,x,y));
+ const inTerr=(m,x,y)=>terrOf(m).some(r=>inR(r,x,y)),nearTerr=m=>terrOf(m).some(r=>m.x>=r[0]-2&&m.x<=r[2]+2&&m.y>=r[1]-2&&m.y<=r[3]+2);/* เลยเขตได้ไม่เกิน 2 ช่อง (ข้อ 6 ข้างบน) เกณฑ์เดียวกันทั้งตัวรีเซ็ตและตัวตรวจ */
  const eyeC={};const eyesOf=zid=>eyeC[zid]||(eyeC[zid]=W.filter(w=>w.eye&&w.z===zid));
  const safeCell=(zid,x,y)=>{try{return typeof homeOK9==='function'?!homeOK9(zid,x,y):false}catch(e){return false}};
  const npcCells=()=>{const n=Date.now();if(n-MAI.npcT>10000){MAI.npcT=n;MAI.npcC=new Set(W.filter(w=>w.npc).map(w=>ok2(w.x,w.y)))}return MAI.npcC};
@@ -8163,7 +8163,7 @@ try{
  function resetMon(m,why){occDel(m);const c=freeCell(m,m.home)||m.home;m.x=c[0];m.y=c[1];m.hp=((isBoss(m.k)||m.sbid||m.pws)&&Number.isFinite(m.hp)&&m.hp>0&&((m.myd||0)>0||(m.shr||0)>0))?m.hp:MD[m.k].hp;m.ag=0;m.ai=newAI(m);occSet(m);MAI.resets++;bugLog('อสูร','รีเซ็ต '+MD[m.k].n+' กลับจุดเกิด เพราะ'+why,{z:m.z})}
  function sanity(m,now){const a=m.ai;if(!Number.isFinite(m.x)||!Number.isFinite(m.y)||!Number.isInteger(m.x)||!Number.isInteger(m.y)||!Number.isFinite(m.hp))return resetMon(m,'ค่าตำแหน่งหรือเลือดเสีย'),false;
   const z=zoneAt(m.x,m.y);if(!z||z.id!==m.z)return resetMon(m,'ออกนอกเขตแผนที่'),false;
-  if(!inTerr(m,m.x,m.y)){const R=terrOf(m);const far=!R.some(r=>m.x>=r[0]-2&&m.x<=r[2]+2&&m.y>=r[1]-2&&m.y<=r[3]+2);if(far&&a.st!=='ret')return resetMon(m,'ออกนอกอาณาเขตของตัวเอง'),false}
+  if(a.st!=='ret'&&!nearTerr(m))return resetMon(m,'ออกนอกอาณาเขตของตัวเอง'),false;
   if(a.st==='chase'&&a.chaseT&&now-a.chaseT>45000&&now-(m.at||0)>45000)return resetMon(m,'ไล่นานเกินไปโดยไม่ได้ตี'),false;
   if(a.st==='walk'&&now-Math.max(a.moved||0,a.ws||0)>12000)return resetMon(m,'เดินค้างอยู่กับที่'),false;/* นับจากก้าวล่าสุดหรือตอนเริ่มเดินรอบนี้ ตัวที่ยืนพักนานแล้วเพิ่งเริ่มเดินไม่ถูกรีเซ็ตผิด */
   if(!['idle','walk','turn','chase','ret','flee','dead'].includes(a.st))return resetMon(m,'สถานะไม่ถูกต้อง '+a.st),false;return true}
@@ -8218,7 +8218,7 @@ try{
   MS.forEach(m=>{if(m.dead)return;const k=ok2(m.x,m.y);if(seen.has(k))o.push('AI อสูร: '+m.k+' ยืนทับ '+seen.get(k).k+' ที่ '+k);else seen.set(k,m);
    if(!m.ai){/* รอบ 105: อสูรที่เพิ่งเกิด (เช่นในสุสานจูเชว่) ได้สถานะจากตัวคิดรอบถัดไปภายใน 0.1 วินาที เดิมตัวตรวจฟ้องทันทีถ้าตรวจก่อนตัวคิด ตอนนี้ฟ้องเฉพาะเมื่อยังไม่มีสถานะเกิน 20 รอบ */if(m.ai0==null)m.ai0=MAI.tick;else if(MAI.tick-m.ai0>20)o.push('AI อสูร: '+m.k+' ไม่มีสถานะ')}else if(!['idle','walk','turn','chase','ret','flee','dead'].includes(m.ai.st))o.push('AI อสูร: สถานะผิด '+m.ai.st);
    if(isBoss(m.k)){const B=MAI.boss[m.z];if(B&&!inR(B,m.x,m.y))o.push('บอส '+m.k+' ออกนอกถิ่น 15x15')}
-   else if(m.ai&&m.ai.st!=='ret'&&m.ai.st!=='chase'&&!inTerr(m,m.x,m.y))o.push('AI อสูร: '+m.k+' อยู่นอกอาณาเขตของชนิดตัวเอง');
+   else if(m.ai&&m.ai.st!=='ret'&&m.ai.st!=='chase'&&!nearTerr(m))o.push('AI อสูร: '+m.k+' อยู่นอกอาณาเขตของชนิดตัวเอง');/* รอบ 284: อสูรที่ไล่ออกมาแล้วผู้เล่นย้ายไปไกล ยืนพักเลยเขต 1 ถึง 2 ช่องได้จนเดินกลับรอบถัดไป เดิมตัวตรวจไม่ยอมแม้ช่องเดียวจึงฟ้องเท็จ (B284-09) */
    if(m.ai&&m.ai.st==='walk')walkers++;else stand++});
   ['re','rw','rn','rs'].forEach(id=>{const n=MS.filter(m=>m.z===id&&m.k==='rab'&&!m.prx).length;if(n!==100)o.push('ทุ่ง '+id+' มีกระต่าย '+n+' ตัว ต้องมี 100')});
   if(MAI.err)o.push('AI อสูร: เคยผิดพลาด '+MAI.err+' ครั้ง');if(Date.now()-MAI.last>3000)o.push('AI อสูร: ตัวคิดหยุดทำงาน');

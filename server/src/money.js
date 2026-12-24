@@ -48,7 +48,7 @@ class Money {
   head(s) { return this.parse(s.split('~')[0]); } pack(S) { return S.op; } unpack(S) { return S; } last() { } // สมุดของเก็บยอดฝากนอกกระเป๋าไว้ในช่องยอดตั้งต้น และตรวจปิดท้ายทุกเซฟ (items.js)
   giftSum(L) { const t = [0, 0, 0, 0, 0, 0, 0]; for (const v of L) { t[0] += +v.c || 0; t[1] += (+v.l || 0) * 100; t[2] += +v.m || 0; t[3] += +v.h || 0; t[4] += +v.x || 0; } return t; } giftOver(d, t) { return d.some((v, i) => v > t[i] && !near(v, t[i])); }
   constructor(srv, o) {
-    this.srv = srv; Object.assign(this, SUM.kit(SUM[this.kind])); this.o = Object.assign({ file: null, every: 250, budget: 8, foldMs: 600000, scanMs: 250, scanWait: 60000, ckMs: 20000, auMs: 2000, auRest: 50, auDay: DAY, qcMs: 30000, walMax: 32 * 1048576, qMax: 4000, log: () => { }, now: Date.now, rulesDir: null }, o || {});
+    this.srv = srv; Object.assign(this, SUM.kit(SUM[this.kind])); this.o = Object.assign({ file: null, every: 250, budget: 8, foldMs: 1800000, scanMs: 250, scanWait: 60000, ckMs: 20000, auMs: 2000, auRest: 50, auDay: DAY, qcMs: 30000, walMax: 32 * 1048576, qMax: 4000, bigMb: 1500, log: () => { }, now: Date.now, rulesDir: null }, o || {});
     this.on = 0; this.Q = []; this.lost = 0; this.err = 0; this.bad = 0; this.ms = 0; this.done = 0; this.solo = 0; this.lag = 0; this.scan = { k: '', at: 0, done: 0, n: 0, late: 0 }; this.same = new Map(); this.st = new Map(); this.by = new Map(); this.sampleK = ''; this.sick = ''; this.mendN = new Map(); this.stuck = new Set(); this.t0 = this.o.now(); this.fresh = 1;
     Object.assign(this, this.load()); this.open(); this.on = 1;
   }
@@ -104,7 +104,7 @@ class Money {
   tick() { const t0 = performance.now(); if (this.gq && this.gq.length) { const L = this.gq; this.gq = null; for (const a of L) this.gift(...a); } for (let i = 0; i < 200 && this.Q.length && performance.now() - t0 < this.o.budget; i++) { const one = this.solo > 0; if (one) this.solo--; const r = this.work(this.o.budget, one ? 1 : 0); if (r === -2 || (r < 0 && !one && !(this.solo > 0))) break; } }
   mark(m, k, v) { m.set(k, (m.get(k) || 0) + (v || 1)); }
   get(uid) { let s = this.st.get(uid); if (s) return s; const r = this.q.bal.get(uid); s = r ? { ep: r.ep, n: r.n, op: JSON.parse(r.op), b: JSON.parse(r.b), agg: JSON.parse(r.agg), aggT: r.aggT, st: r.st, h: r.h, first: r.first } : null; if (s) this.unpack(s); if (this.st.size > 2000) this.st.clear(); if (s) this.st.set(uid, s); return s; }
-  row(uid, S, ep, n, w, d, c, r, now) { const ds = this.K.str(d); S.h = rowHash(S.h, now, uid, ep, n, w, ds, c, r); this.q.add.run(now, uid, ep, n, w, ds, c, r, S.h); }
+  row(uid, S, ep, n, w, d, c, r, now) { const ds = this.K.str(d); S.h = rowHash(S.h, now, uid, ep, n, w, ds, c, r); this.rw = (this.rw || 0) + 1; this.q.add.run(now, uid, ep, n, w, ds, c, r, S.h); }
   fold(uid, S, now) { for (const k of Object.keys(S.agg)) { const a = S.agg[k]; this.row(uid, S, S.ep, 0, k, a.d, a.c, a.r || '', now); } S.agg = {}; S.aggT = 0; }
   blocks(s) { return s.split('~').slice(0, 4).map(x => this.parse(x)); }
   // หนึ่งเซฟ: ก้อนของรอบก่อนหน้ามาก่อน (เก่าสุดอยู่ท้าย) แล้วก้อนปัจจุบัน
@@ -114,12 +114,14 @@ class Money {
     if (!S) return; this.last(uid, S, P[0], m, now); if (S.agg && S.aggT && now - S.aggT > this.o.foldMs) this.fold(uid, S, now);
     if (Number.isFinite(x.st)) S.st = x.st; this.keep(uid, S, now);
   }
-  keep(uid, S, now) { this.q.setBal.run(uid, S.ep, S.n, JSON.stringify(this.pack(S)), JSON.stringify(S.b), JSON.stringify(S.agg), S.aggT, S.st, S.h, S.first, now); this.st.set(uid, S); }
+  // ยอดล่าสุดของรอบเปิดเกม รอบปัจจุบันอยู่ในหน่วยความจำแล้ว ไม่อ่านดิสก์ซ้ำ o คือของจริงในหน่วยความจำ ห้ามแก้ ให้คัดลอกก่อน
+  epOf(uid, S, ep) { if (S && S.ep === ep) return { n: S.n, o: S.b }; const r = this.q.ep.get(uid, ep); return r ? { n: r.n, o: JSON.parse(r.b) } : null; }
+  keep(uid, S, now) { this.q.setBal.run(uid, S.ep, S.n, JSON.stringify(this.pack(S)), S.jbOf === S.b ? S.jb : JSON.stringify(S.b), JSON.stringify(S.agg), S.aggT, S.st, S.h, S.first, now); this.st.set(uid, S); }
   block(uid, S, B, x, m, now, past) {
-    const K = this.K, seen = this.q.ep.get(uid, B.ep); let last = seen ? seen.n : 0; if (seen && B.n <= last) return S; // รับแล้ว หรือเซฟเก่ามาทีหลัง
+    const K = this.K, seen = this.epOf(uid, S, B.ep); let last = seen ? seen.n : 0; if (seen && B.n <= last) return S; // รับแล้ว หรือเซฟเก่ามาทีหลัง
     if (!S && !past) { const e = B.L[0], from = e ? e.n - (e.w.startsWith('zc') ? Math.max(1, +e.w.split(',')[1] || 1) : 1) : B.n; if (from > 0) { const u = K.zero(); for (const z of B.L) K.add(u, z.d); B.op = K.diff(B.b, u); last = from; } } // เพิ่งเห็นบัญชีนี้ครั้งแรกตอนเขาเล่นอยู่แล้ว (สมุดเพิ่งเปิดบนเซิร์ฟเวอร์ รายการต้นรอบเซิร์ฟเวอร์รับไปตั้งแต่ก่อนมีสมุด เกมจึงไม่ส่งซ้ำ) เริ่มยอดตั้งต้นจากตรงนี้ ไม่ใช่รายการหาย (B284-07 เครื่องจริงนับผิด 8 คนตอนเปิดครั้งแรก)
     if (!S) { if (past) return S; S = { ep: B.ep, n: 0, op: B.op, b: K.copy(B.op), agg: {}, aggT: 0, st: 0, h: '', first: now }; this.mark(m, 'uid'); this.row(uid, S, B.ep, 0, 'open', B.op, 1, '', now); }
-    const cur = S.ep === B.ep; let base = seen ? JSON.parse(seen.b) : B.op; if (past && !cur) { this.mark(m, 'late'); this.q.setEp.run(uid, B.ep, B.n, JSON.stringify(B.b), now); return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุดแล้ว ยอดของมันอยู่ในยอดตั้งต้นของรอบถัดมาแล้ว
+    const cur = S.ep === B.ep; let base = seen ? seen.o : B.op; if (past && !cur) { this.mark(m, 'late'); this.q.setEp.run(uid, B.ep, B.n, JSON.stringify(B.b), now); return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุดแล้ว ยอดของมันอยู่ในยอดตั้งต้นของรอบถัดมาแล้ว
     if (seen && !past && !cur) { this.fold(uid, S, now); this.row(uid, S, B.ep, 0, 'fork', K.diff(base, S.b), 1, 'fork', now); this.mark(m, 'fork'); S.ep = B.ep; S.n = last; S.op = B.op; S.b = K.copy(base); } // สองเครื่องสลับกันเซฟ: เซฟกลับไปต่อจากสายของเครื่องก่อน จดส่วนต่างไว้ บัญชียังไล่ได้
     if (!seen && !past && !cur) { // เปิดเกมรอบใหม่: ยอดตั้งต้นต้องเท่ากับยอดล่าสุดที่เซิร์ฟเวอร์รู้
       this.fold(uid, S, now); const df = K.diff(B.op, S.b); if (K.some(df)) { const up = K.up(df); this.row(uid, S, B.ep, 0, 'open', df, 1, up ? 'open' : 'opn-', now); this.mark(m, 'bad'); this.mark(m, up ? 'open' : 'opn-'); } S.ep = B.ep; S.n = 0; S.op = B.op; S.b = K.copy(B.op); this.mark(m, 'eps'); base = B.op;
@@ -132,7 +134,7 @@ class Money {
       const rule = this.R[k]; if (rule && rule[2] && rule[2].agg && !r && !past) { const a = S.agg[e.w] || (S.agg[e.w] = { c: 0, d: K.zero() }); a.c += e.c; K.add(a.d, e.d); if (!S.aggT) S.aggT = now; } else this.row(uid, S, B.ep, e.n, e.w, e.d, e.c, r, now);
     }
     if (B.n > want) this.mark(m, 'gap'); const off = K.diff(B.b, t); if (K.some(off)) { this.row(uid, S, B.ep, B.n, 'fixsum', off, 1, 'sum', now); this.mark(m, 'bad'); this.mark(m, 'sum'); } // ยอดไม่ลงตัว จดส่วนต่างแล้วตั้งยอดตามเซฟ บัญชีเดินต่อได้
-    this.q.setEp.run(uid, B.ep, B.n, JSON.stringify(B.b), now); S.n = B.n; S.b = K.copy(B.b); return S;
+    S.n = B.n; S.b = K.copy(B.b); S.jbOf = S.b; S.jb = JSON.stringify(S.b); this.q.setEp.run(uid, B.ep, B.n, S.jb, now); return S; // ข้อความเดียวใช้ทั้งสองตาราง
   }
   // จำนวนครั้งต่อวัน ครั้งเดียวต่อบัญชี และวันที่ที่อ้าง
   limit(uid, k, e, now) {
@@ -179,8 +181,8 @@ class Money {
     G.reg({ id: I + '_sum', sys: N, n: 'ยอดล่าสุดเท่าผลรวมของสมุด และลายนิ้วมือต่อกัน (เธรดแยกไล่ทีละคน)', off, on, chk: () => { if (this.sick) { const m = this.audit(this.sick); if (m && !((this.mendN.get(this.sick) || 0) >= 3)) return m; if (m) this.stuck.add(this.sick); this.sick = ''; } return this.o.file ? '' : this.sample(2); }, fix: () => { if (this.sick) this.mend(this.sick); } });
     G.reg({ id: I + '_scan', sys: N, n: 'ไล่เซฟบนดิสก์ครบทุกวัน ไม่มีเซฟที่ตกบัญชี', off, on, chk: () => { if (!this.srv.store.q) return ''; if (this.lost) return 'คิวล้น ' + this.lost + ' ครั้ง'; const c = this.scan, n = now(); return n - this.t0 > this.o.scanWait + 120000 && !c.done && n - c.at > 60000 ? 'ตัวไล่เซฟหยุดเดิน' : ''; }, fix: () => { this.lost = 0; this.scan.k = ''; this.scan.done = 0; this.scan.at = now(); this.t0 = Math.min(this.t0, now() - this.o.scanWait); clearInterval(this.siv); this.siv = setInterval(() => { try { this.sweep(); } catch (e) { this.err++; } }, this.o.scanMs); this.siv.unref(); } });
   }
-  warn() { const W = []; if (this.err > 20) W.push(this.nm + 'ผิดพลาด ' + this.err + ' ครั้ง'); if (this.stuck.size) W.push(this.nm + 'ซ่อมไม่หาย ' + this.stuck.size + ' บัญชี'); return W; }
-  status() { const g = k => this.by.get(k) || 0, B = [...this.by].filter(x => x[0].startsWith('r:')).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => [x[0].slice(2), x[1]]); return { on: this.on, uid: g('uid'), n: g('n'), bad: g('bad'), sum: g('sum'), open: g('open'), opnL: g('opn-'), fork: g('fork'), late: g('late'), gap: g('gap'), form: g('form'), mend: g('mend'), stk: this.stuck.size, old: this.old || 0, mb: this.mb(), aud: this.auN || 0, broke: this.broke || 0, held: this.held || 0, by: B, q: this.Q.length, lag: this.lag, ms: Math.round(this.ms), max: +(this.maxMs || 0).toFixed(1), done: this.done, scan: [this.scan.n, this.scan.done ? 1 : 0, this.scan.late], err: this.err, drop: this.bad }; }
+  warn() { const W = [], z = this.mb(); if (this.err > 20) W.push(this.nm + 'ผิดพลาด ' + this.err + ' ครั้ง'); if (this.stuck.size) W.push(this.nm + 'ซ่อมไม่หาย ' + this.stuck.size + ' บัญชี'); if (z > this.o.bigMb) W.push(this.nm + 'ใหญ่ ' + Math.round(z) + ' เมกะไบต์ ถึงเวลาตัดเล่ม'); return W; }
+  status() { const g = k => this.by.get(k) || 0, B = [...this.by].filter(x => x[0].startsWith('r:')).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => [x[0].slice(2), x[1]]), T = [...this.by].filter(x => x[0].startsWith('c:')).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => [x[0].slice(2), x[1]]); return { on: this.on, uid: g('uid'), n: g('n'), bad: g('bad'), sum: g('sum'), open: g('open'), opnL: g('opn-'), fork: g('fork'), late: g('late'), gap: g('gap'), form: g('form'), mend: g('mend'), stk: this.stuck.size, old: this.old || 0, mb: this.mb(), aud: this.auN || 0, broke: this.broke || 0, held: this.held || 0, by: B, q: this.Q.length, lag: this.lag, ms: Math.round(this.ms), max: +(this.maxMs || 0).toFixed(1), done: this.done, scan: [this.scan.n, this.scan.done ? 1 : 0, this.scan.late], err: this.err, drop: this.bad, rw: this.rw || 0, top: T }; } // top เหตุที่เกิดบ่อยสุด 8 เหตุ ไว้ดูว่าสมุดโตเพราะอะไร rw จำนวนแถวที่เขียนตั้งแต่เปิดบริการ
 }
 function start(srv, o) { const m = new Money(srv, o); srv.S.money = m; m.start(); return m; }
 module.exports = { Money, start, parse, judge, cut, loadRules, TRIG };
