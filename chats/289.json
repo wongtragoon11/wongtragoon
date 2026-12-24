@@ -36,9 +36,10 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r289/t_rst289.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/tests-r209/r286/t_rlm286.js"
  ],
- "t": 1798116240618,
+ "t": 1798116310059,
  "branch": "round289",
- "sha": "8835e27151c5"
+ "sha": "b075f363169d"
 }
