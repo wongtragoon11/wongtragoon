@@ -14,6 +14,7 @@
   "src/game/world-system.js",
   "tools/__pycache__/soundear.cpython-313.pyc",
   "tools/gate.js",
+  "tools/judgemap.js",
   "tools/precheck.js",
   "tools/soundbook.js",
   "tools/soundear.py",
@@ -121,10 +122,9 @@
   "tools/tests-r209/build297/snd/r_hit_bone_305.mp3",
   "tools/tests-r209/build297/snd/r_hit_chomp_301.mp3",
   "tools/tests-r209/build297/snd/r_hit_chomp_302.mp3",
-  "tools/tests-r209/build297/snd/r_hit_chomp_303.mp3",
-  "tools/tests-r209/build297/snd/r_hit_chomp_304.mp3"
+  "tools/tests-r209/build297/snd/r_hit_chomp_303.mp3"
  ],
- "t": 1798145327863,
+ "t": 1798145520171,
  "branch": "round297",
- "sha": "441f0e7372d9"
+ "sha": "2b92f0a7cc17"
 }
