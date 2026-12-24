@@ -46,9 +46,10 @@
   "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r279/t_why279.js",
   "tools/tests-r209/r281/t_boss281.js",
-  "tools/tests-r209/r281/t_reset281.js"
+  "tools/tests-r209/r281/t_reset281.js",
+  "tools/tests-r209/r236/.gitignore"
  ],
  "doing": "มาช่วยแชตอื่น: รวมงานรอบ 274 276 277 279 เข้าด้วยกันในสาขา round280 หาจุดชนและจับผิดโค้ด (ไม่ส่งเข้า main) และเก็บเรื่องค้างของรอบ 276",
  "state": "on",
- "t": 1798099284568
+ "t": 1798099936761
 }
