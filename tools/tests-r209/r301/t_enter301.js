@@ -6,9 +6,10 @@
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const path = require('path'), { mk, sleep, T, done } = require('../r201/lib'), { formFill } = require('../ffb/harness'), TH = require('../r267/thmode');
 const REPO = path.join(__dirname, '..', '..', '..'), link = require(path.join(REPO, 'server/src/link.js')), watch = require(path.join(REPO, 'server/src/watch.js'));
+const core = t => { try { const a = JSON.parse(t); return [a[0], a[1], a[2], a[4]].join(); } catch (e) { return 'เสีย'; } }; // ยอดสามแบบกับชนิดล่าสุด ไม่รวมช่องนาทีที่ผ่านมา ซึ่งเปลี่ยนเองตามเวลา
 const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = await f(); if (v || Date.now() - t > ms) return v; await sleep(100); } };
 const URL0 = 'https://game.test/index.html', GTAG = '<script type="text/plain" id="game">';
-const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OURS = new RegExp('e301|คนเข้าปกติ|คนเกมเด้ง|คนหลุดบ่อย|แกล้งพัง|test\\.x'); // ข้อความและชื่อของชุดทดสอบเอง ไม่ใช่ข้อความของเกม จึงไม่เขียนเป็นรูปแบบค้นตรงๆ (tools/testwords.js อ่านรูปแบบค้นทุกตัวไปเทียบกับข้อความของเกม)
+const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OURS = new RegExp('e301|คนเข้าปกติ|คนรหัสผิด|คนเกมเด้ง|คนหลุดบ่อย|แกล้งพัง|test\\.x'); // ข้อความและชื่อของชุดทดสอบเอง ไม่ใช่ข้อความของเกม จึงไม่เขียนเป็นรูปแบบค้นตรงๆ (tools/testwords.js อ่านรูปแบบค้นทุกตัวไปเทียบกับข้อความของเกม)
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r301/t_enter301.js ไฟล์เกม'); process.exit(2); }
   const H = await mk(file, {}), S = H.th; let skew = 0;
@@ -21,7 +22,7 @@ const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OUR
   const errs = C => C.errors.filter(e => !/ERR_ABORTED|ERR_FAILED|404|net::/.test(e));
 
   console.log('ก: เข้าเกมปกติ');
-  const A = await H.client('คนเข้าปกติ', 'e301a@test.x', {}), ia = await info(A.page); await until(() => st(ia.p).includes('g'), 8000);
+  const A = await H.client('คนเข้าปกติ', 'e301a@test.x', {}), ia = await info(A.page); await until(() => st(ia.p).includes('g'), 20000); ia.n = (await info(A.page)).n; // อ่านจำนวนที่ส่งหลังขั้นสุดท้ายถึงเซิร์ฟเวอร์แล้ว เครื่องช้าขั้นสุดท้ายมาช้ากว่าตัวเปิดเกมได้
   const run0 = await A.ev('[RUN301.ok,RUN301.key.length,JSON.stringify(RUN301.rep().cr),localStorage.getItem(RUN301.key)!==null,Object.keys(localStorage).filter(k=>k.indexOf("ipo_run_")===0).length]');
   T('ก1 หน้าเกมจริงส่งครบสี่ขั้น เริ่มโหลด ตัวเริ่มเกมทำงาน ผ่านการเข้าสู่ระบบ เข้าเกมได้ ไม่มีขั้นอื่นปน เซิร์ฟเวอร์นับว่าเข้าได้ 1 เครื่อง', st(ia.p).join() === 't,l,a,g' && ia.n === 4 && boot().ok === 1 && !Object.keys(boot().fail).length && boot().user === 0, [st(ia.p), ia.n, boot()]);
   T('ก2 ที่อยู่ของสคริปต์ต้นหน้าเป็นเซิร์ฟเวอร์ทดสอบ รหัสเครื่องเป็นเลขสุ่มของตัวเอง ไม่ใช้และไม่แตะรหัสเครื่องของเกม', ia.u === TH.BASE && /^[a-z0-9]{12}$/.test(ia.d) && ia.bid === ia.d && ia.dev !== ia.d && L.st.bad === 0 && L.st.err === 0, [ia, L.st]);
@@ -29,10 +30,12 @@ const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OUR
   T('ก4 ตัวจดการปิดเกมเริ่มทำงาน มีแถวของหน้านี้แถวเดียว ยอดเริ่มที่ศูนย์ และเกมไม่มีข้อผิดพลาด', Array.isArray(run0) && run0[0] === true && run0[1] > 12 && run0[2] === '[0,0,0,-1,0]' && run0[3] === true && run0[4] === 1 && !errs(A).length, [run0, errs(A).slice(0, 3)]);
 
   console.log('ข: รหัสผ่านผิด');
-  { const R = await H.raw(URL0), i = await info(R.page); await form(R.page, 'คนเข้าปกติ', 'e301a@test.x', 'รหัสผิดแน่นอน99', '#l_in'); const m = await lmsg(R.page, 'ไม่ถูกต้อง'); await until(() => st(i.p).includes('i:cred'), 5000); await R.page.goto('about:blank'); close();
+  { // ใช้บัญชีของตัวเองที่ไม่มีหน้าเกมเปิดอยู่ที่ไหน: เข้าบัญชีเดียวกับเครื่อง ก จากอีกเครื่องจะทำให้เครื่อง ก ถูกแทนที่ แล้วตัวตรวจเดิมของเกมฟ้องเรื่องแท็บที่ถูกแทนที่ลงคอนโซลได้ (ลองซ้ำ 10 เครื่องตก 1 เครื่อง B301-06)
+    const B0 = await H.client('คนรหัสผิด', 'e301b@test.x', {}); await B0.page.close(); await B0.ctx.close();
+    const R = await H.raw(URL0), i = await info(R.page); await form(R.page, 'คนรหัสผิด', 'e301b@test.x', 'รหัสผิดแน่นอน99', '#l_in'); const m = await lmsg(R.page, 'ไม่ถูกต้อง'); await until(() => st(i.p).includes('i:cred'), 5000); await R.page.goto('about:blank'); close();
     T('ข1 รหัสผ่านผิดแล้วเลิก นับเป็นเรื่องของผู้ใช้ ไม่นับว่าเกมเสีย', m && st(i.p).join() === 't,l,i:cred' && boot().user === 1 && !Object.keys(boot().fail).length && !L.warn().length, [m, st(i.p), boot()]);
-    const R2 = await H.raw(URL0, R.ctx), i2 = await info(R2.page); await form(R2.page, 'คนเข้าปกติ', 'e301a@test.x', 'รหัสผิดแน่นอน99', '#l_in'); await lmsg(R2.page, 'ไม่ถูกต้อง'); await until(() => st(i2.p).includes('i:cred'), 5000); await form(R2.page, 'คนเข้าปกติ', 'e301a@test.x', 'pass1234', '#l_in'); await until(() => st(i2.p).includes('g'), 120000);
-    T('ข2 ผิดก่อนแล้วใส่ถูก เข้าเกมได้ เครื่องเดิมไม่ถูกนับว่ามีปัญหาอีก', st(i2.p).join() === 't,l,i:cred,a,g' && i2.d === i.d && boot().user === 0 && boot().ok === 2, [st(i2.p), boot()]); await R2.page.close(); }
+    const R2 = await H.raw(URL0, R.ctx), i2 = await info(R2.page); await form(R2.page, 'คนรหัสผิด', 'e301b@test.x', 'รหัสผิดแน่นอน99', '#l_in'); await lmsg(R2.page, 'ไม่ถูกต้อง'); await until(() => st(i2.p).includes('i:cred'), 5000); await form(R2.page, 'คนรหัสผิด', 'e301b@test.x', 'pass1234', '#l_in'); await until(() => st(i2.p).includes('g'), 120000);
+    T('ข2 ผิดก่อนแล้วใส่ถูก เข้าเกมได้ เครื่องเดิมไม่ถูกนับว่ามีปัญหาอีก', st(i2.p).join() === 't,l,i:cred,a,g' && i2.d === i.d && boot().user === 0 && boot().ok === 3, [st(i2.p), boot()]); await R2.page.close(); }
 
   console.log('ค: ตัวเข้าสู่ระบบโหลดไม่ได้ และต่อเซิร์ฟเวอร์เกมไม่ได้');
   { const ctx = await H.mkCtx(); await ctx.route(/gstatic\.com\/firebasejs\//, r => r.abort()); const R = await H.raw(URL0, ctx), i = await info(R.page); await until(() => st(i.p).includes('f:sdk'), 15000); await form(R.page, 'คนไม่มีตัวล็อกอิน', 'e301c@test.x', 'pass1234', '#l_in'); await until(() => st(i.p).some(x => /^i:/.test(x)), 8000); await R.page.goto('about:blank'); close();
@@ -53,15 +56,16 @@ const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OUR
   const seed = "try{if(!localStorage.getItem('t301seed')){localStorage.setItem('t301seed','1');var n=Date.now();localStorage.setItem('ipo_run_fakehid',JSON.stringify({t:n-200000,v:0}));localStorage.setItem('ipo_run_fakefresh',JSON.stringify({t:n-30000,v:0}));localStorage.setItem('ipo_run_fakeold',JSON.stringify({t:n-8*864e5,v:1}));localStorage.setItem('ipo_run_fakebad','{{{');localStorage.setItem('ipo_run_fakefut',JSON.stringify({t:n+9e6,v:1}))}}catch(e){}";
   const cg = await H.mkCtx(); await cg.addInitScript(seed); const KEYS = 'JSON.stringify(Object.keys(localStorage).filter(k=>k.indexOf("ipo_run_fake")===0).sort())', CR = 'JSON.stringify(RUN301.rep().cr)';
   let G = await H.client('คนเกมเด้ง', 'e301g@test.x', { ctx: cg }); const k1 = await G.ev(KEYS), c1 = await G.ev(CR);
-  T('จ1 แถวค้างของครั้งก่อน: เงียบไปนานตอนพักจอนับ 1 ครั้ง แถวที่ยังสดไม่แตะ แถวเสีย แถวเก่าเกิน 7 วัน และแถวเวลาอนาคตทิ้งโดยไม่นับ', k1 === '["ipo_run_fakefresh"]' && c1 === '[0,1,0,0,2]', [k1, c1]);
+  T('จ1 แถวค้างของครั้งก่อน: เงียบไปนานตอนพักจอนับ 1 ครั้ง แถวที่ยังสดไม่แตะ แถวเสีย แถวเก่าเกิน 7 วัน และแถวเวลาอนาคตทิ้งโดยไม่นับ', k1 === '["ipo_run_fakefresh"]' && core(c1) === '0,1,0,2', [k1, c1]);
   { const cdp = await cg.newCDPSession(G.page), dead = new Promise(r => G.page.once('crash', r)); cdp.send('Page.crash').catch(() => { }); await Promise.race([dead, sleep(8000)]); const tc = Date.now(); await G.page.close().catch(() => { });
     G = await H.client('คนเกมเด้ง', 'e301g@test.x', { ctx: cg }); const early = await G.ev(CR), got = await until(async () => (await G.ev(CR)).startsWith('[1,1,0,'), 45000), c2 = await G.ev(CR), secs = Math.round((Date.now() - tc) / 1000);
     await G.ev('(window.__DEVSEND(true),1)'); await until(() => { W.tick(); return S.status().watch.crash[0] === 1; }, 10000); const wc = S.status().watch.crash, rep = await G.ev('JSON.stringify((window.__DEVREPORT().s||{}).cr)');
-    T('จ2 หน้าเกมถูกทำให้ดับจริงตอนกำลังเล่น เปิดเกมใหม่แล้วนับได้ 1 ครั้ง (รอให้พ้นช่วงที่อาจเป็นอีกแท็บก่อน) รายงานรายเครื่องพาไปถึงเซิร์ฟเวอร์', !!got && /^\[1,1,0,[01],1\]$/.test(c2) && rep === c2 && wc[0] === 1, [early, c2, rep, wc, secs]); console.log('วัดได้ นับการดับได้หลังดับ ' + secs + ' วินาที'); }
+    T('จ2 หน้าเกมถูกทำให้ดับจริงตอนกำลังเล่น เปิดเกมใหม่แล้วนับได้ 1 ครั้ง (รอให้พ้นช่วงที่อาจเป็นอีกแท็บก่อน) รายงานรายเครื่องพาไปถึงเซิร์ฟเวอร์', !!got && core(c2) === '1,1,0,1' && core(rep) === '1,1,0,1' && wc[0] === 1, [early, c2, rep, wc, secs]); console.log('วัดได้ นับการดับได้หลังดับ ' + secs + ' วินาที'); }
+  const gErr = errs(G).slice(); // เก็บก่อนเปิดแท็บที่สอง แท็บแรกจะถูกแทนที่โดยตั้งใจ ข้อผิดพลาดหลังจากนั้นไม่ใช่เรื่องที่ข้อ ซ1 ถาม
   { await G.reload(); const c3 = await G.ev(CR); const P2 = await H.client('คนเกมเด้ง', 'e301g@test.x', { ctx: cg }), c4 = await P2.ev(CR); await sleep(26000); const c5 = await P2.ev(CR), n5 = await P2.ev('Object.keys(localStorage).filter(k=>k.indexOf("ipo_run_")===0&&k.indexOf("fake")<0).length');
-    T('จ3 โหลดหน้าใหม่ตามปกติไม่นับ เปิดสองแท็บพร้อมกันไม่นับ แม้ผ่านรอบดูซ้ำ 25 วินาที', /^\[1,1,0,\d+,1\]$/.test(c3) && /^\[1,1,0,\d+,1\]$/.test(c4) && /^\[1,1,0,\d+,1\]$/.test(c5) && n5 === 2, [c3, c4, c5, n5]); await P2.page.close(); }
+    T('จ3 โหลดหน้าใหม่ตามปกติไม่นับ เปิดสองแท็บพร้อมกันไม่นับ แม้ผ่านรอบดูซ้ำ 25 วินาที', core(c3) === '1,1,0,1' && core(c4) === '1,1,0,1' && core(c5) === '1,1,0,1' && n5 === 2, [c3, c4, c5, n5]); await P2.page.close(); }
   { const ctx = await H.mkCtx(); await ctx.addInitScript("(()=>{const s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(String(k).indexOf('ipo_run')===0||k==='ipo_bid')throw new DOMException('เต็ม','QuotaExceededError');return s.apply(this,arguments)}})()");
-    const Q = await H.client('คนที่เก็บเต็ม', 'e301q@test.x', { ctx }), i = await info(Q.page); await until(() => st(i.p).includes('g'), 8000); const r = await Q.ev('[RUN301.ok,JSON.stringify(RUN301.rep().cr),(()=>{const o=[];CHK.forEach(f=>{try{(f()||[]).forEach(x=>o.push(String(x)))}catch(e){o.push("พัง "+e.message)}});return o.filter(x=>/ปิดเกม/.test(x)).length})()]');
+    const Q = await H.client('คนที่เก็บเต็ม', 'e301q@test.x', { ctx }), i = await info(Q.page); await until(() => st(i.p).includes('g'), 20000); const r = await Q.ev('[RUN301.ok,JSON.stringify(RUN301.rep().cr),(()=>{const o=[];CHK.forEach(f=>{try{(f()||[]).forEach(x=>o.push(String(x)))}catch(e){o.push("พัง "+e.message)}});return o.filter(x=>/ปิดเกม/.test(x)).length})()]');
     T('จ4 ที่เก็บในเครื่องเขียนไม่ได้: เกมเข้าได้ตามปกติ ตัวจดปิดตัวเองเงียบๆ ตัวตรวจไม่ฟ้อง สัญญาณทางเข้ายังส่งครบ', st(i.p).join() === 't,l,a,g' && i.bid === null && Array.isArray(r) && r[0] === false && r[1] === '[0,0,0,-1,0]' && r[2] === 0 && !errs(Q).length, [st(i.p), i.bid, r, errs(Q).slice(0, 3)]); await ctx.close(); }
 
   console.log('ฉ: หลุดบ่อยอยู่คนเดียว');
@@ -86,6 +90,6 @@ const MINE = new RegExp('แกล้งพังตอนเริ่ม'), OUR
     T('ช1 ปิดหน้าไปก่อนตัวเริ่มเกมทำงาน สคริปต์ต้นหน้าส่งสัญญาณออกได้จริงตอนหน้าถูกปิด อยู่รอเกิน 8 วินาทีนับว่าโหลดไม่จบ ปิดทันทีไม่นับ รหัสเครื่องเดิมข้ามการเปิดหน้า', a > 0 && one.map(x => x.s).join() === 't,q' && one[1].ms >= 8000 && one[0].p === one[1].p && two.map(x => x.s).join() === 't,q' && two[1].ms < 8000 && two[0].d === one[0].d && two[0].p !== one[0].p && /^[a-z0-9]{12}$/.test(one[0].d) && one[0].b === '1798000000000' && ct.every(c => /^text\/plain/.test(c)) && kb.fail.load === 1 && K.st.bad === 0 && !er.length, [one, two, ct[0], kb.fail, er.slice(0, 2)]);
     await ctx.close(); srv.close(); fs.rmSync(d, { recursive: true, force: true }); }
   L.tick(); // ตัวเฝ้าของชุดนี้เดินเมื่อชุดทดสอบสั่งเท่านั้น ต้องสั่งหนึ่งรอบก่อนถามตัวกัน ไม่อย่างนั้นตัวกันเห็นว่าหยุดเดินตามจริง
-  T('ซ1 ทุกเครื่องที่เข้าเกมได้ไม่มีข้อผิดพลาดของหน้าเกม และตัวกันของตัวเฝ้าเงียบ', !errs(A).length && !errs(G).length && L.sick() === '', [errs(A).slice(0, 2), errs(G).slice(0, 2), L.sick()]);
+  T('ซ1 ทุกเครื่องที่เข้าเกมได้ไม่มีข้อผิดพลาดของหน้าเกม และตัวกันของตัวเฝ้าเงียบ', !errs(A).length && !gErr.length && L.sick() === '', [errs(A).slice(0, 2), gErr.slice(0, 2), L.sick()]);
   L.stop(); W.stop(); await H.close(); process.exit(done('รอบ 301 ตัวเฝ้าทางเข้าและการปิดเกมโดยไม่ได้ออก') ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
