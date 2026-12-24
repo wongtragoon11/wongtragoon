@@ -5,6 +5,7 @@ process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib'), TM = require('../r267/thmode'), { cut } = require('../../../server/src/money.js');
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await f(); if (v) return v } catch (e) { } await sleep(120) } return null };
+const KNOWN = require('./guardids').known(); // ทุกตัวต้องมาจากโค้ดเกม ไม่มีตัวแปลกปลอม
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r278/t_led278.js ไฟล์เกม'); process.exit(2) }
   const H = await mk(file, {}), M = H.th.money, A = wrap(await H.client('สมุดคอมสองเจ็ดแปด', 'l278a@test.x', {})), P = wrap(await H.client('สมุดมือถือสองเจ็ดแปด', 'l278p@test.x', { ctx: await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }) })); await sleep(5000); await A.play(); await P.play(); await A.focus();
@@ -40,7 +41,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
     const b1 = await bal(A), t1 = await A.ev('window.__ML278.tick'); await sleep(1500); const t2 = await A.ev('window.__ML278.tick'); await A.ev("(mny('cuse',()=>{S.coin-=200;S.gold+=100}),1)"); const back = await saved(A, uA);
     T('ข ' + id + ' แกล้งทำพังแล้ว ฟ้อง ซ่อม เงียบ เงินไม่เปลี่ยนแม้บาทเดียว ตัวนับยังเดิน และรายการถัดไปถึงเซิร์ฟเวอร์', !!r.say && !r.quiet && r.ok === 1 && r.fx === 1 && !r.off && r.on === 1 && eq(b0, b1) && t2 > t1 && back, { r, b0, b1, t1, t2, back });
   }
-  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก', Object.keys(B).every(k => ids.includes(k)) && all.every(k => /^(led|itm|rlm|cpy|fst)_/.test(k)) /* cpy_ สำเนาเซฟในเครื่อง แกล้งทำพังใน server/test/t_copy289.js */, all);
+  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก', Object.keys(B).every(k => ids.includes(k)) && all.every(k => KNOWN.has(k)) /* cpy_ สำเนาเซฟในเครื่อง แกล้งทำพังใน server/test/t_copy289.js */, all);
   // ---------- ค ค่าเงินเสียทุกแบบ ----------
   await A.ev("(S.coin=4321,S.sm=77,S.sh=8,S.sx=3,1)"); await saved(A, uA); const v0 = await bal(A), D = ['S.gold=NaN', 'S.coin=undefined', 'delete S.sm', "S.sh='x'", 'S.sx=Infinity', 'S.gold=null'], out = [];
   for (const d of D) { await A.ev(`(${d.startsWith('delete') ? '(()=>{' + d + ';return 1})()' : d},1)`); const ok = await until(async () => eq(await bal(A), v0), 9000); out.push([d, !!ok]) }
