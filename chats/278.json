@@ -1,7 +1,7 @@
 {
  "r": "278",
  "branch": "round278",
- "sha": "78be1512a4a7",
+ "sha": "f3e79d9c324e",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -86,6 +86,7 @@
   "tools/tests-r209/r274/m_net274.js",
   "tools/tests-r209/r274/t_net274.js",
   "tools/tests-r209/r277/t_name277.js",
+  "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r279/t_why279.js",
   "tools/testwords-allow.json",
@@ -93,5 +94,5 @@
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798091940039
+ "t": 1798092598644
 }
