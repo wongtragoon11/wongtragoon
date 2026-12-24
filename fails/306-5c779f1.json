@@ -1,0 +1,11 @@
+{
+ "t": 1798154947334,
+ "r": "306",
+ "sha": "5c779f1",
+ "list": [
+  {
+   "k": "t_book297",
+   "why": "  FAIL ก1 ฟังครบทุกเสียง ผ่าน {\"ok\":false,\"t\":\"node:fs:440\\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\\n                   ^\\n\\nError: ENOENT: no such file or directory, open '/tmp/ipo-book297-Uz"
+  }
+ ]
+}
