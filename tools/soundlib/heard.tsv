@@ -2861,6 +2861,13 @@ r_mwpop_3	7f756c56f980b5761b2976928cf630cc	เดิม	other		0.72	-19.7	-19.7	
 r_mwpot_1	801f0f320e4a0c17fc74d782aa7ee9fd	เดิม	other		1.00	-11.6	-12.7	9363			297	535795010d
 r_mwpot_2	b0c1c62871e8b49b381e1bb9dbf9f837	เดิม	other		0.62	-11.8	-12.6	7256			297	a1a197999a
 r_mwpour_1	8a7e7e1733077ea6a5d49a8bb1c9a3dc	เดิม	other		3.24	-22.8	-22.8	7462			297	f906279100
+r_mwptcm_1	69943bf9b23abaaeba1eb794385fcddb	ผ่าน	voice	แมวร้องเหมียว	1.37	-8.6	-8.8	3090	Meow / Cat / Domestic animals, pets / Caterwaul / Animal	Meow|Cat	302	2162d91015
+r_mwptcm_2	6683421fb619c9e33fe80a05f87307b1	ผ่าน	voice	แมวร้องเหมียวอีกแบบ	0.75	-9.2	-9.2	6056	Meow / Cat / Domestic animals, pets / Caterwaul / Animal	Meow|Cat	302	6f80b1fdb4
+r_mwptcp_1	3eeab7cecf9cdfa195fcfd2f20fca289	ผ่าน	voice	แมวครางตอนถูกลูบ	2.92	-16.0	-19.8	1702	Purr / Cat / Snoring / Domestic animals, pets / Snort	Purr|Cat	302	b4c480b527
+r_mwptdb_1	e42a43df7bdbf4ce18d188dadaac73ee	ผ่าน	voice	สุนัขเห่า	2.08	-9.0	-9.0	3165	Dog / Bow-wow / Bark / Domestic animals, pets / Yip	Bark|Dog	302	833a772a3a
+r_mwptdb_2	c316fa6a0555b9c50fb7bab985fc4126	ผ่าน	voice	สุนัขเห่าอีกแบบ	0.30	-10.1	-10.1	2688	Bark / Bow-wow / Dog / Yip / Domestic animals, pets	Bark|Dog	302	15a4c576d7
+r_mwptdp_1	1c1247a3a66d5324e310136100489123	ผ่าน	voice	สุนัขหอบตอนถูกลูบ	2.57	-9.9	-15.9	3636	Dog / Pant / Domestic animals, pets / Whimper (dog) / Animal	Pant|Dog	302	9fdcff564d
+r_mwptfd_1	60e1adc6e2f93c09926965834b65f801	ผ่าน	other	เทอาหารเม็ดลงชาม	0.72	-10.8	-10.8	12645	Chink, clink / Glass / Smash, crash / Shatter / Coin (dropping)	Chink|clink|Coin|Dishes|Pour	302	8a55b826bd
 r_mwpump_1	24c7a7b44bdeda365b12543f1f790ac8	เดิม	other		1.02	-12.7	-12.8	7169			297	d8d16070cb
 r_mwpurr_1	1a348f39b614b0399442a7bb47e19501	เดิม	other		2.97	-9.0	-20.9	469			297	6d52ad5f76
 r_mwput_1	fbd1a0227208fddc280dd51680f2124b	เดิม	other		0.44	-22.8	-22.8	10602			297	7d4d6493ac

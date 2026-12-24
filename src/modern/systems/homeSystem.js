@@ -70,16 +70,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const areaK=()=>{try{const z=zNow();if(!z)return '';const W0=WD(),l=S.x-W0.X0,t=S.y-W0.Y0,a=z.ar.find(q=>l>=q[1]&&l<=q[3]&&t>=q[2]&&t<=q[4]);return a?a[0]:''}catch(e){return ''}};
  const isRoom=()=>H.z==='r1'||H.z==='r2';
  const OB=[];
+ /* รอบ 302 สัตว์เลี้ยงในคอนโดของร้านหยก (ผู้บงการสั่ง 25 ธ.ค. 2569 03:07 และ 05:28 ให้ทำก่อน): แมวกับสุนัขเป็นจุดในห้องของเจ้าของ เห็นเฉพาะคนที่ซื้อแล้ว ห้องเป็นห้องส่วนตัว จึงไม่มีข้อมูลออกเครือข่าย
+    ตำแหน่งเป็นช่องพื้นไม้ที่เดินได้ในห้องแต่ละแบบ [โซน ชนิด คอลัมน์ แถว] ความเป็นเจ้าของมาจากบันทึกการซื้อที่เซิร์ฟเวอร์ตรวจ (HOOK.jdHas) ไม่มีช่องเซฟใหม่ */
+ const PETS=[['r1','pcat',428,60],['r1','pdog',427,60],['r2','pcat',434,58],['r2','pdog',433,59]],PETG={pcat:'jp_cat',pdog:'jp_dog'},PETN={pcat:'แมว',pdog:'สุนัข'},PT={T:0,n:0,amb:0,err:0},r2=()=>1+Math.floor(Math.random()*2),pfx=c=>{try{HOOK.jd.fx(c)}catch(e){PT.err++;bad('เสียงสัตว์เลี้ยง',e)}};/* เสียงเล่นผ่านตารางเสียงของร้านหยก (SND ใน topup-system.js) ไฟล์ r_mwpt ไม่อยู่ในชุดเสียงชีวิตในเมืองที่นับจำนวนแยกตามรอบ */
+ const petHas=k=>{try{return !!(PETG[k]&&typeof HOOK!=='undefined'&&HOOK.jdHas&&HOOK.jdHas(PETG[k]))}catch(e){return false}},hid=w=>!!(w&&w.pet&&!petHas(w.ck));
+ const petDo=(k,a)=>{try{const c=k==='pcat';PT.n++;if(a==='pet'){pfx(c?'ptcp':'ptdp');MW.tell('ลูบ'+PETN[k]+'แล้ว')}else if(a==='feed'){pfx(c?'ptcf':'ptdf');MW.tell('ให้อาหาร'+PETN[k]+'แล้ว')}else{pfx((c?'ptcm':'ptdb')+r2());MW.tell('เรียก'+PETN[k]+'แล้ว')}}catch(e){PT.err++;bad('สัตว์เลี้ยงในคอนโด',e)}};
+ const petAmb=now=>{try{if(!H.in||H.busy||(H.z!=='r1'&&H.z!=='r2')){PT.T=0;return}const L=['pcat','pdog'].filter(petHas);if(!L.length){PT.T=0;return}if(!PT.T){PT.T=now+20000+Math.random()*30000;return}if(now<PT.T)return;PT.T=now+25000+Math.random()*35000;const k=L[Math.floor(Math.random()*L.length)];pfx((k==='pcat'?'ptcq':'ptdq')+r2());PT.amb++}catch(e){PT.err++;bad('เสียงสัตว์เลี้ยงในคอนโด',e)}};
  const isU=w=>/^u\d+$/.test(String(w&&w.ck));
  const uNo=w=>H.fl*100+(+String(w.ck).slice(1));
  const mine=w=>isU(w)&&g('hmT')>0&&g('hmN')===uNo(w);
- const oName=w=>isU(w)?'ประตูห้อง '+uNo(w)+(mine(w)?' ห้องของคุณ':''):(w.ck==='door'?ON.door+' ทางออกจากคอนโด':ON[w.ck]||'ของในคอนโด');
+ const oName=w=>w.pet?PETN[w.ck]+'ของคุณ':isU(w)?'ประตูห้อง '+uNo(w)+(mine(w)?' ห้องของคุณ':''):(w.ck==='door'?ON.door+' ทางออกจากคอนโด':ON[w.ck]||'ของในคอนโด');
  const nmOf=w=>String((w&&w.n)||'').replace(/ \(กด.*$/,'');
- const obPut=()=>{let f=0;try{const W0=WD();if(!OB.length)W0.CZ.forEach(z=>z.ob.forEach(o=>OB.push({z:W0.ZID,n:'',x:W0.X0+o[1],y:W0.Y0+o[2],mw:1,fk:1,obj:1,ci:z.id,ck:o[0],px:W0.X0+o[1],py:W0.Y0+o[2]})));
-   OB.forEach(w=>{const n=oName(w)+' (กด Enter)';if(w.n!==n){w.n=n;f++}if(w.x!==w.px||w.y!==w.py||w.z!==W0.ZID){w.x=w.px;w.y=w.py;w.z=W0.ZID;f++}if(!W.includes(w)){W.push(w);f++}})}catch(e){bad('ลงของในคอนโด',e)}return f};
- const obOk=()=>{try{const W0=WD();return OB.length>0&&OB.every(w=>w.x===w.px&&w.y===w.py&&w.z===W0.ZID&&w.n===oName(w)+' (กด Enter)'&&W.includes(w))}catch(e){return false}};
+ const obPut=()=>{let f=0;try{const W0=WD();if(!OB.length)W0.CZ.forEach(z=>z.ob.forEach(o=>OB.push({z:W0.ZID,n:'',x:W0.X0+o[1],y:W0.Y0+o[2],mw:1,fk:1,obj:1,ci:z.id,ck:o[0],px:W0.X0+o[1],py:W0.Y0+o[2]})));if(OB.length&&!OB.some(w=>w.pet))PETS.forEach(p=>OB.push({z:W0.ZID,n:'',x:W0.X0+p[2],y:W0.Y0+p[3],mw:1,fk:1,obj:1,pet:1,ci:p[0],ck:p[1],px:W0.X0+p[2],py:W0.Y0+p[3]}));
+   OB.forEach(w=>{if(hid(w)){const i=W.indexOf(w);if(i>=0){W.splice(i,1);f++}return}const n=oName(w)+' (กด Enter)';if(w.n!==n){w.n=n;f++}if(w.x!==w.px||w.y!==w.py||w.z!==W0.ZID){w.x=w.px;w.y=w.py;w.z=W0.ZID;f++}if(!W.includes(w)){W.push(w);f++}})}catch(e){bad('ลงของในคอนโด',e)}return f};
+ const obOk=()=>{try{const W0=WD();return OB.length>0&&OB.filter(w=>w.pet).length===PETS.length&&OB.every(w=>hid(w)?!W.includes(w):w.x===w.px&&w.y===w.py&&w.z===W0.ZID&&w.n===oName(w)+' (กด Enter)'&&W.includes(w))}catch(e){return false}};
  const dOf=w=>Math.hypot(w.x-S.x,w.y-S.y);
- const zOb=()=>OB.filter(w=>w.ci===H.z).sort((a,b)=>dOf(a)-dOf(b));
+ const zOb=()=>OB.filter(w=>w.ci===H.z&&!hid(w)).sort((a,b)=>dOf(a)-dOf(b));
  /* ของที่ใช้ได้ตอนนี้: ยืนบนช่องของสิ่งไหนพอดี ได้สิ่งนั้นอย่างเดียว ไม่อย่างนั้นได้ทุกอย่างที่อยู่ติดตัว (ห่างไม่เกิน 1 ช่อง) */
  const nearOb=()=>{const L=zOb().filter(w=>Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1),here=L.filter(w=>w.x===S.x&&w.y===S.y);return here.length?here:L};
  const cur=()=>nearOb()[0]||null;
@@ -220,11 +226,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   bath:()=>[{t:'อาบน้ำ ประมาณ 25 วินาที',a:'shower'},{t:'ล้างหน้าที่อ่างล้างหน้า',a:'face'},{t:'เข้าห้องน้ำ',a:'toilet'}],
   kitch:()=>[{t:'เปิดตู้เย็น',a:'fridge'},{t:'ต้มน้ำร้อนด้วยกาต้มน้ำ เติมบะหมี่ถ้วย',a:'kettle'},{t:'อุ่นข้าวกล่องด้วยไมโครเวฟแล้วกิน',a:'micro'}],
   sofa:()=>[{t:sitting()?'ลุกจากโซฟา':'นั่งพักบนโซฟา',a:'sofa'},{t:H.tv?'ปิดโทรทัศน์':'เปิดโทรทัศน์ดูข่าว',a:'tv'}],
+  pcat:()=>[{t:'ลูบแมว',a:'pcpet'},{t:'ให้อาหารแมว',a:'pcfeed'},{t:'เรียกแมว',a:'pccall'}],pdog:()=>[{t:'ลูบสุนัข',a:'pdpet'},{t:'ให้อาหารสุนัข',a:'pdfeed'},{t:'เรียกสุนัข',a:'pdcall'}],
   bed:()=>[{t:sitting()?'ลุกจากเตียง':'นอนหลับบนเตียง',a:'bed'}],balc:()=>[{t:'ยืนรับลมฟังเสียงเมือง',a:'view'}],
   pool:()=>SWIM.map(x=>({t:x.n+' ประมาณ '+Math.round(x.lap*LAPMS/60000*10)/10+' นาที',a:'swim',x})),pshw:()=>[{t:'อาบน้ำล้างตัวที่ฝักบัว',a:'rinse'}],
   gym:()=>{const L9=LF();return (L9&&L9.EX?L9.EX:[]).map(x=>({t:x.n+' ประมาณ '+x.sec+' วินาที',a:'ex',id:x.id}))}};
  const acts=w=>{try{const f=isU(w)?ACT.unit:ACT[w.ck];return f?f(w):[]}catch(e){bad('เมนูของสิ่งของ',e);return []}};
- const DOA={exit,desk:deskMenu,mail,call,liftm:()=>liftMenu(),inroom:inRoom,outroom:outRoom,shower,face,toilet,fridge,kettle,micro:microMenu,sofa,tv,bed,view,rinse};
+ const DOA={exit,desk:deskMenu,mail,call,liftm:()=>liftMenu(),inroom:inRoom,outroom:outRoom,shower,face,toilet,fridge,kettle,micro:microMenu,sofa,tv,bed,view,rinse,pcpet:()=>petDo('pcat','pet'),pcfeed:()=>petDo('pcat','feed'),pccall:()=>petDo('pcat','call'),pdpet:()=>petDo('pdog','pet'),pdfeed:()=>petDo('pdog','feed'),pdcall:()=>petDo('pdog','call')};
  /* กด Enter ในอาคาร (รอบ 266 ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 ปุ่มเดียวก็จบ): ของที่ยืนติดทำได้อย่างเดียว = ทำเลย ทำได้หลายอย่าง = เมนูของสิ่งนั้น กำลังทำอะไรอยู่ = หยุด
     รายการเดินไปและรายการฟังว่าอยู่ตรงไหนเอาออก เพราะปุ่ม M และ Tab เดินไป ปุ่ม R บอกตำแหน่ง ปุ่ม H บอกร่างกาย มีอยู่แล้วทุกอัน */
  const nearIt=()=>{const U=nearOb(),it=[];U.forEach(w=>acts(w).forEach(x=>it.push(U.length>1?Object.assign({},x,{t:nmOf(w)+': '+x.t}):x)));return {U,it}};
@@ -314,12 +321,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ptOk=()=>{try{const W0=MW.sys.world;return !!W0&&W0.PT.some(p=>p.npc==='mwcondo'&&p.x===W0.X0+DOORL[0]&&p.y===W0.Y0+DOORL[1])}catch(e){return false}};
  const surfOk=()=>{try{const A=AUS();return !!A&&typeof A.fsurfOk==='function'&&A.fsurfOk()&&['m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].every(k=>!!A.FS[k])}catch(e){return false}};/* รอบ 226: พื้นในคอนโดแยก 10 พื้นที่ ชุดเสียงเท้าตามที่ผู้บงการเลือก ตรวจผ่านระบบเสียง */
  let tT=0;
- MW.reg('home',{H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
+ MW.reg('home',{PETS,PT,petHas,petDo,petAmb,H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
   inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},
   enter:()=>{put();if(!H.in&&inBd())mvTo(DOORL)},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
-  tick:now=>{watch();if(H.lx==='mwfrdg'&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ตู้เย็น/.test(String(mn.t||''))))loopOff();if(H.busy&&now-H.bt>420000){stop(0);MW.note('ลำดับเหตุการณ์ในคอนโดค้างเกิน 7 นาที หยุดให้')}
+  tick:now=>{watch();petAmb(now);if(H.lx==='mwfrdg'&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ตู้เย็น/.test(String(mn.t||''))))loopOff();if(H.busy&&now-H.bt>420000){stop(0);MW.note('ลำดับเหตุการณ์ในคอนโดค้างเกิน 7 นาที หยุดให้')}
    if(now-tT>=2000){tT=now;gPut11();gPut17();obPut();if(!H.nw&&MW.started){nPut17();H.nw=newsOk17()?1:0}}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน คอนโด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'home'},o||{}));
@@ -328,8 +335,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('hm_pos','อยู่ในคอนโดได้เฉพาะตอนร่างยืนบนช่องของโซนในคอนโด และคนที่ไม่ได้อยู่ในคอนโดไม่ยืนค้างในตัวอาคาร',()=>H.in?(MW.inMw&&!!zNow()):(!MW.inMw||!inBd()),()=>{kickOut()},{g:3000});
  R('hm_sp','โซนและชั้นที่อยู่ในคอนโดตรงกัน',()=>{if(!H.in)return true;sync();return ['lobby','hall','r1','r2','fac','cab'].indexOf(H.z)>=0&&(H.z!=='hall'||(H.fl>=9&&H.fl<=28))&&(H.z!=='fac'||H.fl===8)&&(H.z!=='lobby'||H.fl===1)},()=>{kickOut()});
  R('hm_room','อยู่ในห้องได้เฉพาะห้องชนิดที่เช่า',()=>!H.in||!isRoom()||g('hmT')===(H.z==='r2'?2:1),()=>{kickOut()});
+ R('hm_pet','สัตว์เลี้ยงในคอนโด: ช่องที่สัตว์อยู่เดินถึงได้ และเสียงของสัตว์เล่นได้ไม่มีข้อผิดพลาด',()=>{try{const W0=WD();return PT.err===0&&OB.filter(w=>w.pet).every(w=>!!W0.WK[W0.tileAt(w.px,w.py)])}catch(e){return false}},()=>{PT.err=0;put()},{g:2500});
  R('hm_ob','ของในคอนโดอยู่ครบ ชื่อและตำแหน่งถูก กด Enter ได้',()=>obOk(),()=>{put()},{g:2500});
- R('hm_grid','ผังข้างในคอนโดถูกต้อง ของครบทุกชิ้น',()=>{const W0=WD();return !!W0&&W0.czCheck().length===0&&OB.length===W0.CZ.reduce((a,z)=>a+z.ob.length,0)},null,{s:1});
+ R('hm_grid','ผังข้างในคอนโดถูกต้อง ของครบทุกชิ้น',()=>{const W0=WD();return !!W0&&W0.czCheck().length===0&&OB.filter(w=>!w.pet).length===W0.CZ.reduce((a,z)=>a+z.ob.length,0)},null,{s:1});
  R('hm_surf','พื้นทุกพื้นที่ในคอนโดมีชุดเสียงเท้าตามที่ผู้บงการเลือก (รอบ 226)',()=>surfOk(),()=>{try{AUS().fsFix()}catch(e){}},{g:5000});
  R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||(H.in&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
  R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&isRoom())},()=>{try{LF().L.sit=null}catch(e){}});
