@@ -2699,8 +2699,10 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
  try{const A=AU();if(A.PLA&&A.ACTREG){const R=new Set(A.ACTREG);Object.keys(IT).forEach(k=>{const c=IT[k];A.PLA[c]=[[c,Math.min(1.2,.62*(IG[k]||1)),0]];/* รอบ 192: ความดังไอเทมใกล้เคียงกัน (ig192) */if(!R.has(c)){A.ACTREG.push(c);R.add(c)}})}}catch(e){bugLog('รอบ 189','ลงทะเบียนเสียงไอเทมไม่สำเร็จ: '+e)}
  const Q={t:0,n:0,ctx:0,last:{},rm:null,err:0};
  const cnt9=id=>{try{return (S.inv.find(a=>a.id===id)||{q:0}).q|0}catch(e){return 0}};
- const snd=(id,g)=>{try{const c=IT[id];if(!c||!window.__Q9PLAY)return false;const now=Date.now();if(now-(Q.last[id]||0)<250||now-Q.t<140)return false;Q.t=now;Q.last[id]=now;
-   const ok=window.__Q9PLAY(c,Math.min(1.2,(g==null?.62:g)*(IG[id]||1)));try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}Q.n++;return ok}catch(e){Q.err++;return false}};
+ /* รอบ 278: ป้ายผ่านโลกใบเล็ก (pwp_ ตามด้วยรหัสเจ้าของ รอบ 136) สร้างตอนเล่นตามคนที่มีโลกใบเล็ก จึงไม่มีในตารางเสียงและเงียบมาตลอด ใช้เสียงเดียวกับโลกใบเล็ก pw_1 */
+ const IK=id=>!IT[id]&&/^pwp_[0-9a-f]{10}_[0-9a-z]{1,4}$/.test(String(id))?'pw_1':id;
+ const snd=(id,g)=>{try{const c=IT[IK(id)];if(!c||!window.__Q9PLAY)return false;const now=Date.now();if(now-(Q.last[id]||0)<250||now-Q.t<140)return false;Q.t=now;Q.last[id]=now;
+   const ok=window.__Q9PLAY(c,Math.min(1.2,(g==null?.62:g)*(IG[IK(id)]||1)));try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}Q.n++;return ok}catch(e){Q.err++;return false}};
  window.__Q9ITEM=snd;window.__Q9IQ=Q;
  const snap=()=>{try{return String(S.wpn)+'|'+String(S.arm)}catch(e){return ''}};
  const wrapU=f=>function(id){const b=cnt9(id),s0=snap();Q.ctx++;let r;try{r=f.apply(this,arguments)}finally{Q.ctx--}try{if(cnt9(id)!==b||snap()!==s0)snd(id)}catch(e){}return r};
@@ -2709,7 +2711,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
  {const orn=remN;remN=function(id,n){const r=orn.apply(this,arguments);try{if(!Q.ctx)Q.rm={id,t:Date.now()}}catch(e){}return r}}
  {const os=say;say=function(t){try{const m=Q.rm;if(m&&Date.now()-m.t<400&&/^(ทิ้งแล้ว|ขายแล้ว)/.test(String(t))){Q.rm=null;snd(m.id)}}catch(e){}return os.apply(this,arguments)}}
  /* เสียงของไอเทมในกระเป๋าเตรียมไว้ก่อน (ถอดรหัสทีละเสียง) */
- setInterval(()=>{try{if(!S||!Array.isArray(S.inv)||document.hidden)return;let n=0;for(const a of S.inv){const c=a&&IT[a.id];if(!c)continue;if(window.__Q9WANT)window.__Q9WANT(c);if(++n>=6)break}}catch(e){}},7000);
+ setInterval(()=>{try{if(!S||!Array.isArray(S.inv)||document.hidden)return;let n=0;for(const a of S.inv){const c=a&&IT[IK(a.id)];if(!c)continue;if(window.__Q9WANT)window.__Q9WANT(c);if(++n>=6)break}}catch(e){}},7000);
  const L=['ทุกสถานที่ในเกม 385 แห่ง (ทุกเขต ทุกเกาะ ทุกห้องในบ้าน ทุกห้องในเรือเหาะ ทุกห้องในดินแดนลับ ทุกอาคาร ย่านในเมืองหลวง) มีเสียงบรรยากาศของตัวเอง ไม่ซ้ำกันเลยสักแห่ง เป็นเสียงบันทึกจริงทั้งหมด',
   'ในบ้านเป็นเสียงธรรมชาติเบาๆ ตามชนิดบ้าน ห้องในเรือเหาะได้ยินลมและพายุนอกลำเรือแผ่วๆ ห้องเงียบนั่งสมาธิเงียบที่สุด ห้องปรุงยามีเสียงน้ำเดือด ห้องหลอมมีเสียงเตาไฟ',
   'ไอเทมทุกชิ้น 1,215 ชิ้นมีเสียงของตัวเองไม่ซ้ำกัน ได้ยินตอนได้รับ เก็บ ใช้ กิน สวม ทิ้ง และขาย คนรอบตัวได้ยินเสียงเดียวกัน',
@@ -2728,7 +2730,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
  const chk=()=>{const o=[];try{const A=AU(),K=A.KN||{},q=Q9();
    if(!X.man)o.push('เสียงประจำ: ตัวโหลดไม่ได้อ่านรายการ sfx189 ('+(X.miss||q.miss||'ไม่ทราบสาเหตุ')+')');
    else{if(X.t1&&!X.ok)o.push('เสียงประจำ: โหลด sfx189a.bin ไม่ได้ ('+(X.miss||'')+') ต้องมีไฟล์ข้างไฟล์เกม');
-    const nI=Object.keys(I).filter(k=>!IT[k]);if(nI.length)o.push('เสียงประจำ: ไอเทมไม่มีเสียงของตัวเอง '+nI.length+' ชิ้น เช่น '+nI.slice(0,3).join(' '));
+    const nI=Object.keys(I).filter(k=>!IT[IK(k)]);if(nI.length)o.push('เสียงประจำ: ไอเทมไม่มีเสียงของตัวเอง '+nI.length+' ชิ้น เช่น '+nI.slice(0,3).join(' '));
     const sets=Object.values(IT);if(new Set(sets).size!==sets.length)o.push('เสียงประจำ: ไอเทมใช้เสียงซ้ำกัน');
     if(X.ok){let bad=0;sets.forEach(c=>{const L9=A.knExp?A.knExp(c):[];if(!L9.length)bad++});if(bad)o.push('เสียงประจำ: เสียงไอเทมหาไฟล์ไม่เจอ '+bad+' ชิ้น')}
     const B=M.beds||{},nz=Z.filter(z=>!B[z.id]);if(nz.length)o.push('เสียงประจำ: สถานที่ไม่มีลูปบรรยากาศ '+nz.length+' แห่ง เช่น '+nz.slice(0,3).map(z=>z.id).join(' '));
