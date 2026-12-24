@@ -17,7 +17,9 @@
   "server/src/money-sum.js",
   "server/src/money.js",
   "server/src/realm.js",
+  "server/src/server.js",
   "server/src/settle.js",
+  "server/src/truth.js",
   "server/src/watch.js",
   "server/test/led278.js",
   "server/test/led284.js",
@@ -37,14 +39,12 @@
   "tools/gate.js",
   "tools/money-tables.js",
   "tools/realm-tables.js",
-  "tools/tests-r209/r293/t_srv293.js",
-  "server/src/server.js",
-  "server/src/truth.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r286/t_rlm286.js",
+  "tools/tests-r209/r293/t_srv293.js",
   "tools/tests-r209/r298/t_pair298.js"
  ],
- "t": 1798136855177,
+ "t": 1798136960451,
  "branch": "round298",
- "sha": "7d18797d07c6"
+ "sha": "ceaed1215819"
 }
