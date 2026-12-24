@@ -15,6 +15,7 @@ class Truth {
     try {
       const js = this.srv.store.leaf(['saves', u, 'js']); if (typeof js !== 'string') return out; let o = null; try { o = JSON.parse(js); } catch (e) { } if (!o || typeof o !== 'object') o = null;
       for (const k of BOOKS) { const L = this.srv.S[k], r = L && L.on ? L.truth(u, js, o) : ''; if (!r) continue; out[k] = r; if (this.who[r].size < 500) this.who[r].add(u); L.flag(u, r); } this.n++;
+      const P = this.srv.S.power; if (P && o && !Object.keys(out).some(k => out[k] === 'nol' || out[k] === 'form')) out.power = P.check(u, o); if (!out.power) delete out.power; // รอบ 305 ค่าพลังใช้เซฟที่แกะแล้วก้อนเดียวกัน
     } catch (e) { const s = String(e && e.message || e).slice(0, 160); if (/finalized|not open/.test(s)) this.ask(u); /* ฐานข้อมูลเซฟกำลังปิดหรือเปิดใหม่ (ตัวกัน db_open ดูแล) ตรวจคนนี้ใหม่รอบหน้า */ else { this.err++; this.lastE = s; } } finally { const ms = performance.now() - t0; this.ms += ms; this.max = Math.max(this.max, ms); } return out;
   }
   // ลองตัวเทียบกับเซฟที่รู้คำตอบ ทั้งตรงและไม่ตรงครบทุกแบบ
