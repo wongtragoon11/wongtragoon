@@ -1,6 +1,6 @@
 {
  "r": "306",
- "doing": "306: กฎสูงสุดข้อสาม (ประหยัด) กับตัวล็อก และแผนกับขั้นคิดคู่เงียบๆ ความเสียหายกับเกราะปราณฝั่งคนโดน (server/src ไฟล์ใหม่ ไม่แตะ fight.js ของ 287)",
+ "doing": "306: รวม main b3ab0d2 แล้ว ลองซ้ำผ่าน 10 จาก 10 กำลังส่งตรวจเต็มครั้งเดียว ผ่านแล้วขึ้นเว็บและติดตั้งเซิร์ฟเวอร์เลย",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -20,21 +20,9 @@
   "tools/soundbook.js",
   "tools/soundlib/heard.rule",
   "tools/tests-r209/r287/t_duel287.js",
-  "tools/tests-r209/r297/t_fight297.js",
-  "build.js",
-  "server/deploy/report-live.sh",
-  "server/src/link.js",
-  "server/src/watch.js",
-  "server/test/t_guard278.js",
-  "server/test/t_link301.js",
-  "server/test/t_watch271.js",
-  "src/game/entry-watch.js",
-  "src/game/game-core.js",
-  "tools/build-tests/test-build.js",
-  "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r301/t_enter301.js"
+  "tools/tests-r209/r297/t_fight297.js"
  ],
- "t": 1798153749360,
+ "t": 1798153782682,
  "branch": "round306",
- "sha": "08a2a6e542f5"
+ "sha": "5c779f163792"
 }
