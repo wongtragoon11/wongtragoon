@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232 เพิ่มข้อ 27 ถึง 31 ของช่องส่วนตัวในรอบ 239) ไม่ได้ถูกโหลดโดยตัวเกม
+/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232 เพิ่มข้อ 27 ถึง 31 ของช่องส่วนตัวในรอบ 239 ข้อ 32 ถึง 34 เหตุผลของการอัปเดตในรอบ 279) ไม่ได้ถูกโหลดโดยตัวเกม
    ใช้: node tools/build-tests/test-build.js   (ทำงานในโฟลเดอร์ชั่วคราว ไม่แตะไฟล์จริงในคลัง)
    ทุกข้อคัดลอกไฟล์ที่ต้องใช้ไปโฟลเดอร์ชั่วคราว แก้ตามสถานการณ์ แล้วดูว่า build.js ทำถูกไหม */
 'use strict';
@@ -80,6 +80,14 @@ fresh(); edit('src/game/combat-system.js', SP_A, 'function t239d(){return [...gl
 r = run(); T('30 รูป ...globalThis.__ชื่อ หยุด', r.code === 1 && /ย้ายเข้าช่องส่วนตัวไม่ได้/.test(r.out) && blocks().all === B0.all, r.out);
 fresh(); edit('src/game/combat-system.js', SP_A, 'function t239e(){return [...window["__T239"]]}' + SP_A);
 r = run(); T('31 รูป ...window["__ชื่อ"] หยุด', r.code === 1 && /ย้ายเข้าช่องส่วนตัวไม่ได้/.test(r.out) && blocks().all === B0.all, r.out);
+
+/* รอบ 279 เหตุผลของการอัปเดตที่หัวไฟล์เกม (กฎเหล็กข้อ 26) */
+const headOf = () => fs.readFileSync(P('index.html')).slice(0, 4000).toString('utf8'), WF = 'src/game/update-why.txt', setWhy = t => wr(WF, '# หมายเหตุ\n' + t + '\n');
+fresh(); setWhy('แก้เสียงเครื่องยนต์รถที่ขาดช่วง'); r = run('--check'); const rc0 = r; r = run(); B = blocks(); let hd = headOf();
+T('32 เปลี่ยนเหตุผลอย่างเดียว: ตรวจฟ้องก่อน ประกอบแล้วอยู่บรรทัดก่อนเลขรุ่น มีบรรทัดเดียว โค้ดเกมและเลขรุ่นไม่เปลี่ยน ตรวจซ้ำผ่าน', rc0.code === 1 && /เหตุผลของการอัปเดต/.test(rc0.out) && r.code === 0 && hd.includes('<meta name="ipo-why" content="แก้เสียงเครื่องยนต์รถที่ขาดช่วง">\n<meta name="ipo-build" content="' + B0.build + '">') && hd.split('ipo-why').length === 2 && B.game.equals(B0.game) && B.loader.equals(B0.loader) && B.build === B0.build && run('--check').code === 0, r.out);
+fresh(); let badWhy = []; for (const t of ['', 'สั้น', 'ก'.repeat(81), 'แก้ "เสียง" ของรถทุกคัน', 'แก้เสียง<b>ของรถ</b>', 'fix engine sound', 'เพราะแก้เสียงของรถทุกคัน', 'แก้เสียงรถ\nแก้เสียงเรือ']) { setWhy(t); const q = run(); if (q.code !== 1 || !/update-why\.txt/.test(q.out)) badWhy.push(t); }
+T('33 เหตุผลว่าง สั้นไป ยาวไป มีเครื่องหมายคำพูด มีแท็ก ไม่มีภาษาไทย ขึ้นต้นด้วยเพราะ หรือสองบรรทัด: หยุดทุกแบบ ไม่เขียน index.html', !badWhy.length && blocks().all === B0.all, JSON.stringify(badWhy));
+fresh(); fs.rmSync(P(WF)); r = run(); T('34 ไม่มีไฟล์เหตุผล: หยุด', r.code === 1 && /กฎเหล็กข้อ 26/.test(r.out) && blocks().all === B0.all, r.out);
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log('\nสรุป: ผ่าน ' + pass + ' ข้อ ตก ' + fail + ' ข้อ');
