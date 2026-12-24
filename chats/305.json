@@ -2,8 +2,12 @@
  "r": "305",
  "doing": "สมุดค่าพลังฝั่งเซิร์ฟเวอร์ ระดับหลอม จารึก วิชา กายจิต และแต้มแลก จดอย่างเดียว",
  "state": "on",
- "files": [],
- "t": 1798144823918,
+ "files": [
+  "server/rules/realm-tables.json",
+  "server/src/money.js",
+  "tools/realm-tables.js"
+ ],
+ "t": 1798145109698,
  "branch": "round305",
  "sha": "4c52042f7087"
 }
