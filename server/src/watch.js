@@ -4,7 +4,8 @@
 // และดูตัวเซิร์ฟเวอร์เองด้วย: คำขอที่ถูกปฏิเสธแยกตามเรื่อง เครื่องที่เซฟค้าง ผู้เล่นหายไปพร้อมกัน ความหน่วง ข้อผิดพลาดของโปรแกรม ไฟล์สำรอง และเนื้อที่ดิสก์
 // ผลออก 2 ทาง: หนึ่ง หน้าสถานะ /status ช่อง watch (ทุกคนเปิดดูได้ จึงมีแต่ตัวเลขกับข้อความที่ผ่านตัวกรอง ห้ามใส่ข้อความดิบจากเครื่องผู้เล่น) งานตรวจทุกชั่วโมงอ่านช่อง warn แล้วแจ้งเข้าโทรศัพท์
 //   สอง แถวชื่อ เซิร์ฟเวอร์ ในเมนู ตรวจบั๊กรายเครื่อง ของผู้บงการ (devdiag/{ผู้บงการ}/thaiserver อ่านได้คนเดียว) มีข้อความเต็มเฉพาะเรื่องของเซิร์ฟเวอร์และเรื่องใหม่
-// อ่านอย่างเดียว ไม่แก้ข้อมูลผู้เล่น ไม่อยู่ในทางเขียนของเกม (จดเข้าคิวแล้วค่อยทำทีหลัง) พังเองไม่ทำให้เซิร์ฟเวอร์ล้ม
+// ไม่แก้ข้อมูลผู้เล่น ไม่อยู่ในทางเขียนของเกม (จดเข้าคิวแล้วค่อยทำทีหลัง) พังเองไม่ทำให้เซิร์ฟเวอร์ล้ม
+// รอบ 292 กฎเหล็กข้อ 32 (ผู้บงการสั่ง 24 ธ.ค. 2569 19:03 ให้เซิร์ฟเวอร์จับได้เหมือนผู้พัฒนาและทำเองได้ ไม่ต้องแจ้งเตือนเขา): เซฟไม่ขึ้นจริงเมื่อไร ซ่อมเองด้วยการตัดสายให้เกมต่อใหม่ (cure) ยืนยันด้วยข้อมูลของเซิร์ฟเวอร์เองก่อนเสมอ
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { monitorEventLoopDelay, PerformanceObserver } = require('perf_hooks');
 const { ownerUid } = require('../deploy/fb-announce.js');
@@ -19,8 +20,9 @@ const code = k => crypto.createHash('sha1').update(k).digest('hex').slice(0, 5);
 const JSERR = [/Cannot (?:read|set) propert(?:y|ies)(?: '[\w$#]{1,30}')? of (?:undefined|null)(?: \((?:reading|setting) '[\w$#]{1,30}'\))?/, /[\w$#]{1,30} is not (?:defined|iterable)/, /[\w$#]{1,30}(?:\.[\w$#]{1,30}){0,3} is not a (?:function|constructor)/, /Cannot access '[\w$#]{1,30}' before initialization/, /Assignment to constant variable/, /Maximum call stack size exceeded/, /Invalid array length/, /Failed to fetch/, /Load failed/];
 const plain = s => String(s).replace(/[^ก-๙A-Za-z# ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40).trim();
 function label(m, users) { for (const r of JSERR) { const a = r.exec(m); if (a) return a[0]; } return users >= 2 ? plain(m) : ''; }
-// เซฟค้าง: เกณฑ์เดียวกับตัวแจ้งเตือนผู้พัฒนาในเกม (gmaBad รอบ 177 และ 178)
+// เครื่องนั้นบอกว่าเซฟค้าง (ยังไม่ใช่ข้อสรุป ดู held)
 const stuck = s => !!(s && typeof s === 'object' && (s.lock || s.hl === 'stuck' || (typeof s.bh === 'number' && (s.bh > 600 || s.bh < 0))));
+const SVGAP = 5 * MIN, CGAP = 3 * MIN, CMAX = 3; // ไม่ได้รับเซฟนานเท่านี้จึงถือว่าไม่ขึ้นจริง / ซ่อมซ้ำห่างกันเท่านี้ / ซ่อมไม่เกินกี่ครั้ง (กฎเหล็กข้อ 27)
 const str = v => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''); // รายงานรูปผิดต้องไม่ทำให้พัง
 const NET = /fetch|network|offline|timeout|unavailable|disconnected|Load failed|หมดเวลา|ไม่ตอบ|เชื่อมต่อ|อินเทอร์เน็ต/i; // เน็ตของเครื่องนั้นเอง ไม่ใช่บั๊ก
 // เตือนเมื่อ: ข้อผิดพลาดของโปรแกรมตั้งแต่คนแรก ตัวตรวจในเกมตั้งแต่ 2 คน บันทึกบั๊ก (ส่วนใหญ่คือการซ่อมที่สำเร็จแล้ว) ตั้งแต่ 3 คน เรื่องเน็ตตั้งแต่ 4 คน
@@ -34,6 +36,7 @@ class Watch {
     this.srv = srv; this.o = Object.assign({ every: 5000, learn: 1440 * MIN, file: null, owner: '', tops: [], backupDir: '', diskDir: '', log: () => { }, now: Date.now }, o || {});
     this.P = new Map(); this.D = new Map(); this.den = new Map(); this.Q = []; this.errs = []; this.peak = []; this.lag = []; this.sv = new Map(); this.back = []; this.slow = []; this.tops = new Set(this.o.tops);
     this.st = { n: 0, bad: 0, last: 0, full: 0 }; this.out = null; this.t0 = this.born = this.o.now(); this.pb = null; this.why = []; this.boot = 0; this.bkT = 0; this.bkV = -1; this.base = 0; this.dirty = false; this.savedAt = 0; this.rowAt = 0; this.rowSig = ''; this.h = null;
+    this.svT = new Map(); this.hl = new Map(); this.cu = { n: 0, ok: 0, no: 0 }; this.did = []; // รอบ 292: เวลาที่ได้รับเซฟล่าสุดของแต่ละบัญชี / บัญชีที่กำลังซ่อม / ซ่อมไปกี่ครั้ง หายกี่บัญชี ไม่หายกี่บัญชี / บันทึกการซ่อม
   }
   // ---------- ตัวจด (อยู่ในทางเดินของเกม ต้องเบาที่สุด) ----------
   onWrite(ops) {
@@ -50,6 +53,7 @@ class Watch {
   }
   // เซฟถอยหลัง: ขั้นพลังต่ำกว่าเดิม หรือเซฟเล็กลงเกินครึ่ง (ลบตัวละครแล้วเริ่มใหม่ก็เข้าข้อนี้ จึงเตือนเมื่อเกิดตั้งแต่ 2 คน)
   onSave(uid, st, js) {
+    this.svT.delete(uid); this.svT.set(uid, this.o.now()); if (this.svT.size > 5000) this.svT.delete(this.svT.keys().next().value);
     const a = this.sv.get(uid) || { st: -1, n: 0 }, back = (typeof st === 'number' && st < a.st) || (typeof js === 'string' && a.n > 8000 && js.length < a.n / 2);
     if (typeof st === 'number') a.st = st; if (typeof js === 'string') a.n = js.length; this.sv.delete(uid); this.sv.set(uid, a); if (this.sv.size > 5000) this.sv.delete(this.sv.keys().next().value);
     if (back) { this.back.push({ t: this.o.now(), u: uid }); if (this.back.length > 500) this.back.shift(); }
@@ -86,13 +90,33 @@ class Watch {
     this.errs = this.errs.filter(e => now - e.t < WIN); this.back = this.back.filter(e => now - e.t < WIN); this.slow = this.slow.filter(e => now - e.t < WIN); this.peak = this.peak.filter(e => now - e.t < 40 * MIN); this.lag = this.lag.filter(e => now - e.t < WIN);
   }
   real() { const S = this.srv.S; return S.conns.size - (S.crowd ? S.crowd.C.size : 0); } // เครื่องของผู้เล่นจริง ไม่นับบอททดสอบ (รอบ 276)
+  // ---------- เซฟไม่ขึ้นจริง และซ่อมเอง (รอบ 292) ----------
+  // รายงานจากเครื่องอย่างเดียวเชื่อไม่ได้: เครื่องที่ผู้เล่นย้ายออกไปแล้ว ส่งรายงานครั้งสุดท้ายว่าล็อกอยู่เสมอ (วัดจากเครื่องจริง 24 ธ.ค. 2569 19:09 ฟ้อง 2 เครื่อง ผิดทั้งคู่ เซฟล่าสุดไม่ถึง 1 นาทีจากอีกเครื่อง B292-01)
+  // จึงต้องครบสามอย่าง: เครื่องบอกว่าค้าง บัญชีนั้นยังต่ออยู่ และเซิร์ฟเวอร์เองไม่ได้รับเซฟจากบัญชีนั้นเลยเกิน 5 นาที
+  lastSave(u) { const a = this.svT.get(u); if (a) return a; let v = null; try { v = this.srv.store.get(['saves', u, 't']); } catch (e) { } return typeof v === 'number' && Number.isFinite(v) ? v : 0; }
+  held() {
+    const now = this.o.now(), on = new Set(), R = new Map(); for (const c of this.srv.S.conns) if (c.auth && !c.bot) on.add(c.auth.uid);
+    for (const [id, d] of this.D) { if (!d.s || now - d.t > 15 * MIN) continue; const u = id.slice(0, id.indexOf('/')); if (!on.has(u) || now - this.lastSave(u) <= SVGAP) continue; const a = R.get(u); if (a === undefined || d.s < a) R.set(u, d.s); }
+    return R;
+  }
+  // ซ่อม: ตัดสายของบัญชีนั้น เกมต่อกลับเองในราวครึ่งวินาที (ไม่มีเสียงและข้อความ) ได้เซฟกับเจ้าของเซฟชุดเต็มใหม่ แล้วส่งเซฟที่ค้างขึ้นทันที ไม่แตะเซฟและเจ้าของเซฟบนเซิร์ฟเวอร์ เพราะอาจทำให้เครื่องเก่าเขียนทับเซฟใหม่กว่า
+  cure(R) {
+    const now = this.o.now();
+    for (const [u, h] of this.hl) if (!R.has(u)) { if (this.lastSave(u) >= h.t) { this.cu.ok++; this.did.push({ t: now, m: 'เซฟไม่ขึ้น 1 บัญชี ซ่อมเองหายแล้ว ใช้ ' + h.n + ' ครั้ง' }); } this.hl.delete(u); } // ออกจากเกมไปแล้วไม่นับว่าหาย
+    for (const u of R.keys()) {
+      let h = this.hl.get(u); if (!h) this.hl.set(u, h = { n: 0, t: 0, no: 0 }); if (now - h.t < CGAP) continue;
+      if (h.n >= CMAX) { if (!h.no) { h.no = 1; this.cu.no++; this.did.push({ t: now, m: 'เซฟไม่ขึ้น 1 บัญชี ซ่อมเอง ' + CMAX + ' ครั้งแล้วยังไม่หาย' }); } continue; }
+      h.n++; h.t = now; this.cu.n++; for (const c of [...this.srv.S.conns]) if (c.auth && !c.bot && c.auth.uid === u) try { c.ws.close(4292, 'relink'); } catch (e) { }
+    }
+    if (this.did.length > 50) this.did.splice(0, this.did.length - 50);
+  }
   // ---------- รอบตรวจ ----------
   tick() {
     const now = this.o.now(); if (this.base) for (const [u, d, R] of this.Q.splice(0, 200)) { try { this.take(u, d, R); } catch (e) { this.st.bad++; } }
     this.prune(false); this.peak.push({ t: now, n: this.real(), k: this.srv.S.kicked });
     if (this.h && !this.boot && now - this.t0 >= MIN) { this.boot = Math.max(1, Math.round(this.h.max / 1e6) - 20); this.h.reset(); this.lag.push({ t: now, m: 0, p: 0 }); }
     if (this.h && this.boot && (!this.lag.length || now - this.lag[this.lag.length - 1].t >= 5 * MIN)) { this.lag.push({ t: now, m: Math.max(0, Math.round(this.h.max / 1e6) - 20), p: Math.max(0, Math.round(this.h.percentile(99) / 1e6) - 20) }); this.h.reset(); }
-    this.pb = this.probe(); this.st.last = now; if (this.base && this.dirty && now - this.savedAt > MIN) this.save(); this.out = this.sum(); this.row();
+    if (this.base) this.cure(this.hd = this.held()); this.pb = this.probe(); this.st.last = now; if (this.base && this.dirty && now - this.savedAt > MIN) this.save(); this.out = this.sum(); this.row();
   }
   // จำข้ามการเริ่มบริการใหม่ ไม่อย่างนั้นปัญหาเดิมทุกเรื่องกลายเป็นเรื่องใหม่ทุกครั้งที่อัปเดต
   save() { this.savedAt = this.o.now(); this.dirty = false; if (!this.o.file) return; const L = [...this.P.values()].map(e => [e.k, e.m, e.a, e.z, e.old, e.b, e.d.size]); fs.promises.writeFile(this.o.file + '.tmp', JSON.stringify({ v: 3, at: this.savedAt, born: this.born, why: this.why.slice(-60), L, errs: this.errs.slice(-20) }), { mode: 0o600 }).then(() => fs.promises.rename(this.o.file + '.tmp', this.o.file)).catch(() => { this.st.bad++; }); }
@@ -112,21 +136,21 @@ class Watch {
   free() { if (!this.o.diskDir) return -1; try { const s = fs.statfsSync(this.o.diskDir); return Math.round(s.bavail / s.blocks * 100); } catch (e) { return -1; } }
   sum() {
     const now = this.o.now(), H = this.hot(), den = this.denied(), W = [], live = [...this.D.values()].filter(d => now - d.t <= WIN), nb = live.reduce((a, d) => d.b > a ? d.b : a, '');
-    const sl = live.filter(d => d.s && now - d.t <= 15 * MIN), sk = sl.length, neu = H.filter(h => h.neu), al = H.filter(h => h.al), bk = this.bkAge(), free = this.free(), conns = this.real(), pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
+    const hd = this.hd || new Map(), sk = hd.size, sn = [...this.hl.values()].filter(h => h.no).length, neu = H.filter(h => h.neu), al = H.filter(h => h.al), bk = this.bkAge(), free = this.free(), conns = this.real(), pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
     for (const h of al.slice(0, 3)) { const m = label(h.e.m, h.u); W.push('ปัญหาใหม่ ' + KIND[h.k] + ' ' + h.d + ' เครื่อง' + (m ? ' ' + m : '') + ' รหัส ' + h.c); } if (al.length > 3) W.push('และปัญหาใหม่อีก ' + (al.length - 3) + ' เรื่อง');
-    if (sk >= 2 || sl.some(d => now - d.s >= 30 * MIN)) W.push('เซฟค้าง ' + sk + ' เครื่อง'); if (bu >= 2) W.push('เซฟถอยหลัง ' + bu + ' คน');
+    if (sn) W.push('เซฟไม่ขึ้น ' + sn + ' คน ซ่อมเองแล้วไม่หาย'); if (bu >= 2) W.push('เซฟถอยหลัง ' + bu + ' คน');
     for (const k of Object.keys(den)) { const [n, u] = den[k]; if (CRIT.has(k) ? (u >= 3 || n >= 30) : (u >= 5 || n >= 60)) W.push('คำขอ ' + k + ' ถูกปฏิเสธ ' + n + ' ครั้ง จาก ' + u + ' คน'); }
     if (kick >= 3) { const L = this.srv.S.cutL, e = L && L[L.length - 1]; W.push('เซิร์ฟเวอร์ตัดการเชื่อมต่อ ' + kick + ' เครื่องใน 40 นาที' + (e && e.top[0] ? ' ล่าสุดกำลังส่ง ' + e.top[0][0] : '')); } if (re) W.push('กฎฐานข้อมูลผิดพลาด ' + re + ' ครั้ง');
     if (pk >= 8 && conns <= pk / 4) W.push('ผู้เล่นหายไปพร้อมกัน จาก ' + pk + ' เหลือ ' + conns + ' เครื่อง');
     if (this.errs.length) W.push('โปรแกรมเซิร์ฟเวอร์ผิดพลาด ' + this.errs.length + ' ครั้ง'); if (lp >= 200) W.push('เซิร์ฟเวอร์หน่วง ' + lp + ' มิลลิวินาที');
     if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง'); if (this.srv.S.guards) { this.srv.S.guards.wake(); W.push(...this.srv.S.guards.warn()); } if (this.srv.S.money) W.push(...this.srv.S.money.warn()); if (this.srv.S.items) W.push(...this.srv.S.items.warn()); if (this.srv.S.realm) W.push(...this.srv.S.realm.warn()); // รอบ 278: แกนกลางตัวกันตัวซ่อมกับตัวตรวจเฝ้ากันเอง
-    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, frz: live.filter(d => d.f).length, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, slow: this.slowest(), why: this.whys(), err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
+    return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, cure: [this.cu.n, this.cu.ok, this.cu.no], back: bu, frz: live.filter(d => d.f).length, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, slow: this.slowest(), why: this.whys(), err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
   }
   // หน้าสถานะเปิดได้ทุกคน จึงส่งผลที่คิดไว้แล้วจากรอบล่าสุด ไม่คิดใหม่ทุกครั้งที่มีคนเปิด at คือเวลาที่คิด ถ้าเก่าเกิน 1 นาทีแปลว่าตัวตรวจหยุด
   status() { return this.out ? this.out.o : { ok: 0, at: 0 }; }
   // แถวของเซิร์ฟเวอร์ในเมนูตรวจบั๊กรายเครื่องของผู้บงการ เขียนเมื่อเนื้อหาเปลี่ยน ไม่ถี่กว่า 5 นาที ใช้รูปเดียวกับรายงานของเครื่องอื่น เมนูเดิมอ่านได้เลย
   row() {
-    const now = this.o.now(); if (!this.o.owner || !this.base || !this.out || now - this.rowAt < 5 * MIN) return; const s = this.out, p = s.W.filter(w => !/^(และ)?ปัญหาใหม่/.test(w)).concat(this.srv.S.side ? this.srv.S.side.lines() : [], this.errs.slice(-1).map(e => 'ข้อผิดพลาดล่าสุดของโปรแกรม ' + e.m), s.H.filter(h => h.neu).slice(0, 10).map(h => 'ปัญหาใหม่ ' + h.d + ' เครื่อง ' + KIND[h.k] + ' ' + h.e.m)).map(t => t.slice(0, 140));
+    const now = this.o.now(); if (!this.o.owner || !this.base || !this.out || now - this.rowAt < 5 * MIN) return; const s = this.out, p = s.W.filter(w => !/^(และ)?ปัญหาใหม่/.test(w)).concat(this.srv.S.side ? this.srv.S.side.lines() : [], this.errs.slice(-1).map(e => 'ข้อผิดพลาดล่าสุดของโปรแกรม ' + e.m), this.did.filter(d => now - d.t < WIN).slice(-5).map(d => d.m), s.H.filter(h => h.neu).slice(0, 10).map(h => 'ปัญหาใหม่ ' + h.d + ' เครื่อง ' + KIND[h.k] + ' ' + h.e.m)).map(t => t.slice(0, 140));
     const sig = JSON.stringify(p.map(norm)); if (sig === this.rowSig && now - this.rowAt < 30 * MIN) return; this.rowAt = now; this.rowSig = sig;
     const R = { n: 'เซิร์ฟเวอร์', d: 'thaiserver', t: now, e: { br: 'โปรแกรมเซิร์ฟเวอร์', os: 'เซิร์ฟเวอร์ไทย', mob: 0, sc: '-', mem: 0, cpu: 0, au: '-', tts: 0, ls: 0, b: s.nb || '-' }, s: { on: 1, dup: 0, lock: 0, quota: 0, sf: 0, cf: 0, ce: '', st: 0, z: '-', sz: -1 } }; if (p.length) R.p = p;
     this.srv.engine.write(null, [{ p: ['devdiag', this.o.owner, 'thaiserver'], v: R }], { admin: true });

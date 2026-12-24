@@ -54,7 +54,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
     const k1 = await bag(A), n1 = rows(uA).length; await A.ev("(add('talis',1,'enci,talis'),1)"); const back = await saved(A, uA), nr = rows(uA).slice(n1).concat(agg(uA)).some(x => x.w === 'enci,talis' && !x.r);
     T('ข ' + id + ' แกล้งทำพังแล้ว ฟ้อง ซ่อม เงียบ ของไม่หายไม่เพิ่มแม้ชิ้นเดียว และรายการถัดไปถึงเซิร์ฟเวอร์', !!r.say && !r.quiet && r.ok === 1 && r.fx === 1 && !r.off && r.on === 1 && eq(k0, k1) && back && nr, { r, k0, k1, back, nr });
   }
-  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก และตัวกันทุกตัวเป็นของสมุดเงิน สมุดของ สมุดความก้าวหน้า หรือสำเนาเซฟในเครื่อง', Object.keys(B).every(k => ids.includes(k)) && all.every(k => /^(led|itm|rlm|cpy)_/.test(k)), all);
+  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก และตัวกันทุกตัวเป็นของสมุดเงิน สมุดของ สมุดความก้าวหน้า หรือสำเนาเซฟในเครื่อง', Object.keys(B).every(k => ids.includes(k)) && all.every(k => /^(led|itm|rlm|cpy|fst)_/.test(k)), all);
   const fr = await A.ev("(()=>{const IL=window.__IL284,g=window.__GDL278.find(q=>q.id==='itm_on'),k=IL.fs.slice();IL.fs.push({w:'gath',L:[['herb_sp',0]],t:Date.now()-9000});const F=IL.fs;IL.fs=F.slice(-1);const say=String(g.chk());g.fix();const q=String(g.chk());IL.fs=k;return [say,q]})()"); T('ข2 คำสั่งที่ค้างกลางทาง กรอบรายการไม่ปิด ตัวกันปิดให้เอง', /ค้าง/.test(fr[0]) && fr[1] === '', fr);
   // ---------- ค กระเป๋าเสียทุกแบบ ----------
   await saved(A, uA); const v0 = await bag(A), D = ['S.inv[0].q=NaN', 'S.inv[1].q=undefined', 'S.inv[2]=null', "S.inv[0].q='x'", 'S.inv[1].q=-4', 'S.inv[0].q=Infinity', 'S.inv=null', 'S.inv={}', "S.inv=['เสีย']", 'S.inv[0]={}'], out = [];
