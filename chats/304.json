@@ -12,14 +12,14 @@
   "src/game/lock.json",
   "src/game/sect-npc-system.js",
   "src/game/security-guard.js",
+  "src/game/system-keeper.js",
   "src/game/update-why.txt",
   "tools/gate.js",
   "tools/power-tables.js",
-  "tools/tests-r209/r304/t_pw304.js",
-  "src/game/system-keeper.js",
-  "tools/tests-r209/r283/t_storm283.js"
+  "tools/tests-r209/r283/t_storm283.js",
+  "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798152456721,
+ "t": 1798152749853,
  "branch": "round304",
- "sha": "1a91c2e8ef32"
+ "sha": "83ffa7efd755"
 }
