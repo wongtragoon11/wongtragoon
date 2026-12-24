@@ -1000,7 +1000,7 @@ try{
    if(!m.ai){m.ai=newAI(m);placeFree(m);occSet(m)}
    if(grpOf(m.z)!==g||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70){/* ไกลเกิน 70 ก้าวหรือต่างแผนที่: ไม่คิดทีละก้าว แต่ยังเดินเตร่แบบหยาบ (รอบที่ 13 เดิมหยุดนิ่ง) */
     if(C.roam===true&&!m.tmp&&now>=(m.ai.ft||0)&&!isBoss(m.k)){if(farN<fb){farN++;farSim(m,now)}else MAI.farDue++}continue}
-   proc++;const a=m.ai;a.ft=now+4000;a.fl=now;/* ตัวใกล้ผู้เล่นเลื่อนเวลาคิดหยาบไว้ ถ้าผู้เล่นไปไกลจะเริ่มเดินเตร่แบบหยาบหลังจากนั้น 4 วินาที */if(a.seen&&now-a.seen>1500&&!m.dead){a.st='idle';a.t=now+ri(200,2000);a.tgt=null;a.tele=null;a.moved=now;a.flee=0;m.ag=0}a.seen=now;/* ตื่นจากการหยุดคิด (ผู้เล่นไปไกลหรือต่างแผนที่ หรือแท็บถูกพัก) ล้างสถานะและตัวจับเวลาเก่า กันรีเซ็ตผิด */
+   proc++;const a=m.ai;a.ft=now+4000;a.fl=now;/* ตัวใกล้ผู้เล่นเลื่อนเวลาคิดหยาบไว้ ถ้าผู้เล่นไปไกลจะเริ่มเดินเตร่แบบหยาบหลังจากนั้น 4 วินาที */if(a.seen&&now-a.seen>1500&&!m.dead){a.st='idle';a.t=now+ri(200,2000);a.tgt=null;a.tele=null;a.moved=now;a.flee=0;m.ag=0;a.seen=now;if(!sanity(m,now))continue}a.seen=now;/* ตื่นจากการหยุดคิด (ผู้เล่นไปไกลหรือต่างแผนที่ หรือแท็บถูกพัก) ล้างสถานะและตัวจับเวลาเก่า กันรีเซ็ตผิด รอบ 284: ตัวที่ไล่ค้างอยู่ไกลเขตของมัน พากลับทันที เดิมยืนพักอยู่นอกเขตได้ถึง 2 วินาที (B284-09) */
    if(now<a.t)continue;if(!sanity(m,now))continue;think(m,now)}catch(e){MAI.err++;bugLog('AI อสูร',e.message,{k:m&&m.k})}}
   MAI.proc=proc;MAI.farN=farN;MAI.last=now;
   /* เสียงเท้าอสูรเดินเล่นใกล้ตัว: ได้ยินแค่ 2 ตัวที่ใกล้ที่สุดในระยะ 12 ก้าว ทุ่งจึงมีชีวิตแต่ไม่รก */
