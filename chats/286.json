@@ -52,6 +52,7 @@
   "src/modern/systems/trainSystem.js",
   "tools/board.js",
   "tools/gate-cloud.js",
+  "tools/gate-cover.js",
   "tools/gate.js",
   "tools/golive.js",
   "tools/itemscan-notes.json",
@@ -75,7 +76,7 @@
   "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "t": 1798107622546,
+ "t": 1798108187581,
  "branch": "round286",
- "sha": "b9d70a81b0a5"
+ "sha": "4f19a222bba8"
 }
