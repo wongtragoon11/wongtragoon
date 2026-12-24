@@ -245,7 +245,7 @@ const localSndFail=u=>{try{
  if(!/^sounds\//.test(u)||SNDSEEN[u])return;SNDSEEN[u]=1;
  const m='โหลดไฟล์เสียง '+u+' ไม่ได้ ตรวจว่าโฟลเดอร์ sounds อยู่ข้างไฟล์ index.html บนเว็บและอัปโหลดครบ';
  try{(window.__ERRS=window.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' '+m)}catch(x){}
- if(isGM())say('[ผู้พัฒนา] '+m,1)
+ if(isGM())devNote(m)
 }catch(e){}};
 /* ตรวจครั้งเดียวหลังเข้าเกม (เฉพาะผู้พัฒนา) ว่าไฟล์เสียงใหม่ครบและเซิร์ฟเวอร์ส่งเป็นไฟล์เสียงจริง */
 const sndCheck=async force=>{try{
@@ -255,8 +255,8 @@ const sndCheck=async force=>{try{
   try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});const ct=(r.headers.get('content-type')||'').toLowerCase();
    if(!r.ok)bad.push(u+' (HTTP '+r.status+')');else if(/text\/html/.test(ct)){bad.push(u+' (ได้หน้าเว็บแทนไฟล์เสียง)');html=1}}
   catch(e){bad.push(u+' (เข้าถึงไม่ได้)');netErr=1}}
- if(!bad.length)return say('[ผู้พัฒนา] ตรวจโฟลเดอร์ sounds แล้ว ไฟล์เสียงใหม่ครบทั้ง '+SNDN.length+' ไฟล์ พร้อมใช้งาน',1);
- say('[ผู้พัฒนา] ไฟล์เสียงใหม่มีปัญหา '+bad.length+' ไฟล์: '+bad.slice(0,3).join(', ')+(bad.length>3?' และอื่นๆ':'')+'. '+(html?'เซิร์ฟเวอร์ส่งหน้าเว็บกลับมาแทนไฟล์เสียง ตรวจการตั้ง rewrite ของเว็บ. ':'')+(netErr?'ถ้าเปิดเกมจากไฟล์ในเครื่องโดยตรงจะตรวจไม่ได้ ให้เปิดผ่านเว็บ. ':'')+'โฟลเดอร์ sounds ต้องอยู่ข้างไฟล์ index.html และเปิดลิงก์ '+SLOC('start')+' ในเบราว์เซอร์ได้',1);
+ if(!bad.length){if(force)say('[ผู้พัฒนา] ตรวจโฟลเดอร์ sounds แล้ว ไฟล์เสียงใหม่ครบทั้ง '+SNDN.length+' ไฟล์ พร้อมใช้งาน',1);return}
+ (force?m=>say(m,1):devNote)('[ผู้พัฒนา] ไฟล์เสียงใหม่มีปัญหา '+bad.length+' ไฟล์: '+bad.slice(0,3).join(', ')+(bad.length>3?' และอื่นๆ':'')+'. '+(html?'เซิร์ฟเวอร์ส่งหน้าเว็บกลับมาแทนไฟล์เสียง ตรวจการตั้ง rewrite ของเว็บ. ':'')+(netErr?'ถ้าเปิดเกมจากไฟล์ในเครื่องโดยตรงจะตรวจไม่ได้ ให้เปิดผ่านเว็บ. ':'')+'โฟลเดอร์ sounds ต้องอยู่ข้างไฟล์ index.html และเปิดลิงก์ '+SLOC('start')+' ในเบราว์เซอร์ได้',1);
 }catch(e){}};
 setTimeout(()=>{try{if(window.__AUDIO)window.__AUDIO.sndCheck=sndCheck}catch(e){}},0);
 setTimeout(()=>{sndCheck()},9000);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเทศกาลคริสต์มาสและปีใหม่ มีของขวัญทุกวันและกล่องของขวัญทั่วแผนที่">
-<meta name="ipo-build" content="1798115889810">
+<meta name="ipo-build" content="1798115932885">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -397,7 +397,15 @@ const INVL={m:{},on:false,dupe:0};
 function invSync(){const m={};(Array.isArray(S.inv)?S.inv:[]).forEach(a=>{if(a&&a.id)m[a.id]=(m[a.id]||0)+(Number(a.q)||0)});INVL.m=m}/* HOOK = ฟังก์ชันที่ระบบในบล็อกย่อยฝากไว้ให้ระบบอื่นเรียก (เช่น เมนูทดสอบของผู้พัฒนา) */
 function beep(){}/* เสียงปี๊บสังเคราะห์เดิมเอาออกแล้ว ระบบเสียงจริง (PATCH 13) กำหนดตัวเล่นให้ภายหลัง: หันตัว = ลมวูบ เมนู = เกราะไม้เคาะเบา */
 var lastSay='',lastSayT=0,_sayW=[];let sayCue=()=>{},sayAgg=()=>false;let monVoices=()=>{},spOthers=()=>{},posCue=()=>{};/* ตะขอเสียงเชิงพื้นที่ (กฎเหล็กหมวด 2) ระบบเสียงกำหนดค่าให้ภายหลัง monVoices = เสียงอสูรตามระยะและทิศ spOthers = เสียงผู้เล่นอื่นตามระยะ posCue = เสียงกระแทกและเสียงเท้าอสูรตามตำแหน่ง *//* ตะขอเสียงประกอบข้อความ และตัวสรุปข้อความตอนออโต้ ถูกกำหนดค่าภายหลัง */
-function say(t,sys,nh){try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
+/* รอบ 292 กฎเหล็กข้อ 32 (ผู้บงการสั่ง 24 ธ.ค. 2569 19:03 "ไม่ต้องขึ้นแจ้งเตือนให้ฉันละ ฉันจะได้ฟังเสียงเข้าเกมกับคนอื่นบ้างเหมือนคนอื่นเขาบ้าง")
+   เรื่องที่ระบบตรวจพบเองห้ามพูด ห้ามมีเสียง และห้ามขึ้นบันทึกข้อความของผู้พัฒนา เก็บเงียบไว้ใน DVL ผู้พัฒนาเปิดอ่านเองที่เมนู F8 (รายการ dvl292 ใน game-core.js)
+   ระบบใหม่เรียก devNote(ข้อความ) ตรงๆ ส่วน DVA คือรูปข้อความอัตโนมัติจากไฟล์หวงห้ามที่แก้ต้นทางไม่ได้ คำตอบของคำสั่งที่ผู้พัฒนากดเองไม่เข้ารูปนี้ จึงพูดตามเดิม (ชุด r292/t_quiet292.js กับ tools/precheck.js ตรวจว่าครบทุกข้อความ) */
+const DVA=/^(?:ตรวจระบบ: |ตรวจระบบตอนเริ่ม พบ|ระบบตรวจเบื้องหลังพบ|\[ผู้พัฒนา\] (?:(?:MP1?|TN|SV|sv|gm|gift|summon) [\w ]{2,24}: |ข้อผิดพลาด: |เซฟมีปัญหา: |พลังเกินจริง |โควตา Firestore |กฎฐานข้อมูล presence |ประกาศทัณฑ์ทั่วเกมใช้ไม่ได้ ))/,DVL=PV9.__DVL292={L:[],n:0,bad:0,sv:0,rd:0},DVK='ipo_dvl292';
+const dvlOk=e=>!!e&&typeof e.m==='string'&&Number.isFinite(e.t)&&Number.isInteger(e.n),dvlLoad=()=>{let v=null;try{v=JSON.parse(localStorage.getItem(DVK)||'null')}catch(e){}DVL.L=(Array.isArray(DVL.L)&&DVL.L.length?DVL.L:v&&Array.isArray(v.L)?v.L:[]).filter(dvlOk).slice(-120);if(!(DVL.rd>0))DVL.rd=v&&Number.isFinite(v.rd)?v.rd:0};dvlLoad();
+const dvlSave=()=>{if(DVL.sv)return;DVL.sv=setTimeout(()=>{DVL.sv=0;try{localStorage.setItem(DVK,JSON.stringify({L:DVL.L,rd:DVL.rd}))}catch(e){}},1500)};
+function devNote(m){try{m=String(m).replace(/^\[ผู้พัฒนา\] /,'').trim().slice(0,300);if(!m)return true;const L=DVL.L,i=L.findIndex(e=>e.m===m),n=i<0?1:L[i].n+1;if(i>=0)L.splice(i,1);L.push({t:Date.now(),m,n});if(L.length>120)L.splice(0,L.length-120);DVL.n++;dvlSave()}catch(e){DVL.bad++}return true}
+const devHush=(t,sys)=>!!sys&&typeof t==='string'&&DVA.test(t)&&devNote(t);
+function say(t,sys,nh){if(devHush(t,sys))return;try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
 function sayRaw(t,sys,nh){if(!sys&&t===lastSay&&Date.now()-lastSayT<1500)return;lastSay=t;lastSayT=Date.now();setTimeout(renderMob,0);const _n=Date.now();_sayW=_sayW.filter(x=>_n-x<1000);_sayW.push(_n);const L=$('log');if(sys||_sayW.length<=6||PV9.__NOTTS){const d=document.createElement('div');d.textContent=t;L.appendChild(d);while(L.children.length>60)L.removeChild(L.firstChild);L.scrollTop=L.scrollHeight}
  if(nh!==1&&histKeep(t))histPush(t,0,nh===2?[0]:null);
  if(tts&&window.speechSynthesis&&!PV9.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.speak(u)}}
@@ -2187,9 +2195,9 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 9 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระบบตรวจสอบบักอัตโนมัติตลอดเวลา + ซ่อมแซมข้อมูลเสียอัตโนมัติ (กด Shift+F8 ดูรายงาน) ===== */
 {const ER=PV9.__ERRS=PV9.__ERRS||[];let lastE=0,nE=0,nF=0;const lastFix={};let SELF=[];
- const rec=m=>{ER.push(new Date().toTimeString().slice(0,8)+' '+m);if(ER.length>50)ER.shift();nE++;bugLog('ข้อผิดพลาด',m);if(Date.now()-lastE>20000){lastE=Date.now();(isGM()&&say('[ผู้พัฒนา] ข้อผิดพลาด: '+String(m).slice(0,160)+' (เกมยังเล่นต่อได้ กด Shift+F8 ดูรายงาน)',1))}};
+ const rec=m=>{ER.push(new Date().toTimeString().slice(0,8)+' '+m);if(ER.length>50)ER.shift();nE++;bugLog('ข้อผิดพลาด',m);if(Date.now()-lastE>20000){lastE=Date.now();(isGM()&&devNote('ข้อผิดพลาดในเครื่องนี้: '+String(m).slice(0,160)))}};
  if(window.addEventListener){window.addEventListener('error',e=>rec('error: '+(e&&e.message)));window.addEventListener('unhandledrejection',e=>rec('promise: '+((e&&e.reason&&e.reason.message)||(e&&e.reason))))}
- const fx=(k,m)=>{nF++;if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&say('ตรวจระบบ: '+m+' (แก้ไขอัตโนมัติแล้ว)',1))}};
+ const fx=(k,m)=>{nF++;if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&devNote('ซ่อมเองแล้วในเครื่องนี้: '+m))}};
  const fin=v=>typeof v==='number'&&isFinite(v);
  function watchdog(){
   if(!Number.isInteger(S.step)||S.step<0||S.step>=R.length){const g=xpgGood(0);xpg('zf',()=>{S.step=g===null?Math.max(0,Math.min(R.length-1,Math.floor(+S.step)||0)):g});fx('step','ขั้นพลังผิดปกติ')}/* รอบ 286: ขั้นพลังที่เสีย คืนจากสมุดความก้าวหน้า เดิมกลายเป็นขั้นแรก */
@@ -2264,7 +2272,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
       if(i<G.length){rest();return}
       if(re.length){p1=is.map(nk);is=[];todo=re.slice();setTimeout(step,6000);return}}
     else{do{one(todo.shift())}while(todo.length&&performance.now()-a<50);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
-    PV9.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+    PV9.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())devNote('ตรวจตอนเริ่มเกม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด เรื่องแรก '+SELF[0])}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
  {let c=0;CHK.push(()=>PV9.__SC277||++c<=40?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 40 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  PV9.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});PV9.__WD=watchdog}
 
@@ -3539,7 +3547,7 @@ const localSndFail=u=>{try{
  if(!/^sounds\//.test(u)||SNDSEEN[u])return;SNDSEEN[u]=1;
  const m='โหลดไฟล์เสียง '+u+' ไม่ได้ ตรวจว่าโฟลเดอร์ sounds อยู่ข้างไฟล์ index.html บนเว็บและอัปโหลดครบ';
  try{(PV9.__ERRS=PV9.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' '+m)}catch(x){}
- if(isGM())say('[ผู้พัฒนา] '+m,1)
+ if(isGM())devNote(m)
 }catch(e){}};
 /* ตรวจครั้งเดียวหลังเข้าเกม (เฉพาะผู้พัฒนา) ว่าไฟล์เสียงใหม่ครบและเซิร์ฟเวอร์ส่งเป็นไฟล์เสียงจริง */
 const sndCheck=async force=>{try{
@@ -3549,8 +3557,8 @@ const sndCheck=async force=>{try{
   try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});const ct=(r.headers.get('content-type')||'').toLowerCase();
    if(!r.ok)bad.push(u+' (HTTP '+r.status+')');else if(/text\/html/.test(ct)){bad.push(u+' (ได้หน้าเว็บแทนไฟล์เสียง)');html=1}}
   catch(e){bad.push(u+' (เข้าถึงไม่ได้)');netErr=1}}
- if(!bad.length)return say('[ผู้พัฒนา] ตรวจโฟลเดอร์ sounds แล้ว ไฟล์เสียงใหม่ครบทั้ง '+SNDN.length+' ไฟล์ พร้อมใช้งาน',1);
- say('[ผู้พัฒนา] ไฟล์เสียงใหม่มีปัญหา '+bad.length+' ไฟล์: '+bad.slice(0,3).join(', ')+(bad.length>3?' และอื่นๆ':'')+'. '+(html?'เซิร์ฟเวอร์ส่งหน้าเว็บกลับมาแทนไฟล์เสียง ตรวจการตั้ง rewrite ของเว็บ. ':'')+(netErr?'ถ้าเปิดเกมจากไฟล์ในเครื่องโดยตรงจะตรวจไม่ได้ ให้เปิดผ่านเว็บ. ':'')+'โฟลเดอร์ sounds ต้องอยู่ข้างไฟล์ index.html และเปิดลิงก์ '+SLOC('start')+' ในเบราว์เซอร์ได้',1);
+ if(!bad.length){if(force)say('[ผู้พัฒนา] ตรวจโฟลเดอร์ sounds แล้ว ไฟล์เสียงใหม่ครบทั้ง '+SNDN.length+' ไฟล์ พร้อมใช้งาน',1);return}
+ (force?m=>say(m,1):devNote)('[ผู้พัฒนา] ไฟล์เสียงใหม่มีปัญหา '+bad.length+' ไฟล์: '+bad.slice(0,3).join(', ')+(bad.length>3?' และอื่นๆ':'')+'. '+(html?'เซิร์ฟเวอร์ส่งหน้าเว็บกลับมาแทนไฟล์เสียง ตรวจการตั้ง rewrite ของเว็บ. ':'')+(netErr?'ถ้าเปิดเกมจากไฟล์ในเครื่องโดยตรงจะตรวจไม่ได้ ให้เปิดผ่านเว็บ. ':'')+'โฟลเดอร์ sounds ต้องอยู่ข้างไฟล์ index.html และเปิดลิงก์ '+SLOC('start')+' ในเบราว์เซอร์ได้',1);
 }catch(e){}};
 setTimeout(()=>{try{if(PV9.__AUDIO)PV9.__AUDIO.sndCheck=sndCheck}catch(e){}},0);
 setTimeout(()=>{sndCheck()},9000);
@@ -6021,7 +6029,7 @@ try{
  function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}
   const fresh=[];o.forEach(m0=>{const m=String(m0).replace(/\d[\d,.]*/g,'#');if(!BG.issues[m]){BG.issues[m]={n:0,t:Date.now(),x:String(m0)};fresh.push(String(m0))}BG.issues[m].n++;BG.issues[m].last=Date.now();BG.issues[m].x=String(m0)});
   if(fresh.length){try{(PV9.__ERRS=PV9.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' ตรวจเบื้องหลัง: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1):''));console.error('BG',fresh.slice(0,3).join(' | '))}catch(e){}
-   const now=Date.now();if(!BG.said||now-BG.said>600000){BG.said=now;(isGM()&&say('ระบบตรวจเบื้องหลังพบความผิดปกติใหม่ '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1)+' เรื่อง':'')+' กด Shift+F8 ดูรายงาน',1))}}}
+   const now=Date.now();if(!BG.said||now-BG.said>600000){BG.said=now;(isGM()&&devNote('ตรวจเบื้องหลังในเครื่องนี้: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1)+' เรื่อง':'')))}}}
  BGT.start=()=>{try{clearInterval(BGT.iv)}catch(e){}BGT.iv=setInterval(()=>{try{bgRound()}catch(e){}},250);BGT.last=Date.now()};BGT.start();
  /* รอบ 168: ไม่ตรวจครบรวดเดียวตอนเริ่ม (เดิมหลัง 2.5 วินาที ฟ้องของที่ระบบอื่นกำลังสร้าง และกระตุก) ตัวตรวจทีละช่วงเริ่มหลังเกมโหลดเสร็จ 4.5 วินาที ครบทุกตัวในไม่กี่วินาที */
  /* รายงาน Shift+F8 ต่อท้ายรายงานเดิม */
@@ -11511,7 +11519,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
     else if(k.length===1||/^F\d+$/.test(k)||k==='Enter'||k==='Delete'||k==='Backspace'){e.preventDefault()}}catch(x){LR.err++}});
   LA.addEventListener('focusout',()=>{setTimeout(()=>{try{if(LR.on&&!LA.contains(document.activeElement))LR.on=false}catch(x){}},0)})}
  const _say=say,UIF=PV9.__UIF={n:0};
- say=function(t,sys,nh){try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
+ say=function(t,sys,nh){if(devHush(t,sys))return;/* รอบ 292: ก่อนลงบันทึกข้อความและประวัติ */try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
    const ui=k!=='danger'&&k!=='chat'&&k!=='join'&&!histKeep(t)&&(mode==='menu'||mode==='input'||Date.now()-uIn<700);if(ui)UIF.n++;
    if(ui){RC.push([t,Date.now()]);if(RC.length>60)RC.shift();if(mu){lastSay=t;lastSayT=Date.now();return}return _say.apply(this,arguments)}
    logMark(t);/* ข้อความที่เกมสั่งให้อ่านเสมอ (ชื่อรายการในเมนู ร้านค้า กระเป๋า) ไม่ถูกปิดเสียงตามหมวด แม้ในชื่อจะมีคำว่าฟื้นเลือดหรือได้รับ */
@@ -13732,25 +13740,30 @@ try{(()=>{/* ===== รอบที่ 58 (12 พ.ย. 2569): ตัวตรว�
  const norm=s=>String(s||'').replace(/[\d,.]+/g,'#').replace(/\s+/g,' ').trim().slice(0,90);
  async function loadAll(){const V=mp();if(!V)throw new Error('ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์');const sn=await V.MP.rt.get(V.MP.rt.ref(V.MP.rdb,'devdiag'));const L=[];sn.forEach(us=>{us.forEach(ds=>{const v=ds.val();if(v&&typeof v==='object')L.push(Object.assign({uid:us.key},v))})});return L.sort((a,b)=>(b.t||0)-(a.t||0))}
  const ago=t=>{const m=Math.max(0,Math.round((Date.now()-(+t||0))/60000));return m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชั่วโมงที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
- /* รอบ 177: แจ้งผู้พัฒนาเองเมื่อมีผู้เล่นเซฟไม่ขึ้น (ล็อกอยู่ หรือส่งไม่สำเร็จเกิน 10 นาที) ทุก 3 นาทีตอนผู้พัฒนาอยู่ในเกม เครื่องเดียวกันแจ้งซ้ำได้ทุก 30 นาที */
+ /* รอบ 292 (กฎเหล็กข้อ 32): เซิร์ฟเวอร์เป็นคนตรวจเซฟที่ไม่ขึ้นแล้วซ่อมเอง (server/src/watch.js) ที่นี่เหลือแค่หยิบเรื่องที่เซิร์ฟเวอร์พบแถวเดียว มาเก็บเงียบให้ผู้พัฒนาอ่านเองทุก 3 นาที ไม่พูด
+    เดิม (รอบ 177) เครื่องผู้พัฒนาโหลดรายงานของทุกเครื่องทุก 3 นาทีแล้วพูดว่าเซฟมีปัญหา และฟ้องเท็จทุกครั้งที่ผู้เล่นย้ายไปเล่นอีกเครื่อง เพราะรายงานครั้งสุดท้ายของเครื่องเก่าบอกว่าล็อกเสมอ (B292-01) */
  const GMA={seen:{},n:0,err:0,t:0};PV9.__GMA177=GMA;
- const gmaBad=r=>{const s=r&&r.s;return !!(s&&Date.now()-(+r.t||0)<900000&&(s.lock||s.hl==='stuck'||(typeof s.bh==='number'&&(s.bh>600||s.bh<0))))};/* รอบ 178: ไม่แจ้งเครื่องที่ยืนนิ่งไม่มีอะไรต้องส่ง */
- setInterval(async()=>{try{if(typeof isGM!=='function'||!isGM()||!mp())return;GMA.t=Date.now();const L=await loadAll(),now=Date.now();
-  L.filter(gmaBad).forEach(r=>{const k=r.uid+'|'+r.d;if(now-(GMA.seen[k]||0)<1800000)return;GMA.seen[k]=now;GMA.n++;say('[ผู้พัฒนา] เซฟมีปัญหา: '+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+svLine(r.s||{})+' ดูละเอียดที่ F8 รายงานรายเครื่อง',1)});
-  Object.keys(GMA.seen).forEach(k=>{if(now-GMA.seen[k]>7200000)delete GMA.seen[k]})}catch(e){GMA.err++}},180000);
- CHK.push(()=>{const o=[];try{if(GMA.err>20)o.push('แจ้งเตือนเซฟผู้เล่น: โหลดรายงานพลาด '+GMA.err+' ครั้ง');if(Object.keys(GMA.seen).length>500)o.push('แจ้งเตือนเซฟผู้เล่น: รายการจำยาวเกิน')}catch(e){}return o});
- (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(GMA.err>20){GMA.err=0;fx.push(['gma177','ล้างตัวนับแจ้งเตือนเซฟ'])}if(Object.keys(GMA.seen).length>500){GMA.seen={};fx.push(['gma177b','ล้างรายการแจ้งเตือนเซฟ'])}}catch(e){}});
+ GMA.go=async()=>{try{if(typeof isGM!=='function'||!isGM())return 0;const V=mp();if(!V)return 0;GMA.t=Date.now();const r=(await V.MP.rt.get(V.MP.rt.ref(V.MP.rdb,'devdiag/'+V.MP.auth.currentUser.uid+'/thaiserver'))).val(),now=Date.now();let n=0;
+  if(r&&typeof r==='object'&&now-(+r.t||0)<3600000)Object.values(r.p||{}).slice(0,20).forEach(p=>{const m=String(p).slice(0,140),k=m.replace(/[\d.,]+/g,'#');if(now-(GMA.seen[k]||0)<1800000)return;GMA.seen[k]=now;GMA.n++;n++;devNote('เซิร์ฟเวอร์: '+m)});
+  Object.keys(GMA.seen).forEach(k=>{if(now-GMA.seen[k]>7200000)delete GMA.seen[k]});return n}catch(e){GMA.err++;return 0}};
+ setInterval(()=>{GMA.go()},180000);
+ CHK.push(()=>{const o=[];try{if(GMA.err>20)o.push('เรื่องจากเซิร์ฟเวอร์: อ่านไม่ได้ '+GMA.err+' ครั้ง');if(Object.keys(GMA.seen).length>500)o.push('เรื่องจากเซิร์ฟเวอร์: รายการจำยาวเกิน')}catch(e){}return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(GMA.err>20){GMA.err=0;fx.push(['gma177','ล้างตัวนับเรื่องจากเซิร์ฟเวอร์'])}if(Object.keys(GMA.seen).length>500){GMA.seen={};fx.push(['gma177b','ล้างรายการเรื่องจากเซิร์ฟเวอร์'])}}catch(e){}});
  async function gmDevices(){if(!isGM())return say('เฉพาะผู้พัฒนา');say('กำลังโหลดรายงานทุกเครื่อง');let L;try{L=await loadAll()}catch(e){return say('โหลดรายงานไม่ได้ '+((e&&(e.code||e.message))||e)+' ถ้าเป็น permission denied ต้องเพิ่มกฎ devdiag ใน Realtime Database ก่อน')}
   if(!L.length)return say('ยังไม่มีเครื่องไหนส่งรายงาน');const bad=L.filter(r=>(r.p&&r.p.length)||(r.x&&r.x.length));
   menu('รายงานรายเครื่อง '+L.length+' เครื่อง มีปัญหา '+bad.length+' เครื่อง',[{t:'สรุปการเซฟขึ้นเซิร์ฟเวอร์ทุกเครื่อง เครื่องที่มีปัญหาขึ้นก่อน',svs:1},{t:'สรุปอาการ แต่ละอาการเกิดกับกี่เครื่อง เครื่องไหนบ้าง',sum:1}].concat(L.map(r=>{const e=r.e||{};return{t:(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' ปัญหา '+((r.p||[]).length)+' ข้อผิดพลาด '+((r.x||[]).length)+' ส่งเมื่อ '+ago(r.t),r}})),{ent:x=>{
-   if(x.svs){const R3=L.filter(r=>r.s&&r.s.ok!==undefined&&Date.now()-(+r.t||0)<86400000).sort((a,b)=>svBad(b)-svBad(a));const nb=R3.filter(r=>svBad(r)>0).length;if(!R3.length)return say('ยังไม่มีเครื่องรุ่นใหม่ส่งรายงานการเซฟในวันนี้ รอผู้เล่นเข้าเกมรุ่นใหม่ก่อน');
-    return menu('การเซฟ '+R3.length+' เครื่องที่ส่งรายงานใน 24 ชั่วโมง มีปัญหา '+nb+' เครื่อง',R3.map(r=>{const e=r.e||{};return{t:(svBad(r)>0?'มีปัญหา ':'ปกติ ')+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' '+svLine(r.s||{})+' ส่งรายงาน '+ago(r.t),r}}),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})}
+   if(x.svs){const mv=r=>!!(r.s&&r.s.lock&&L.some(q=>q!==r&&q.uid===r.uid&&q.d!==r.d&&q.s&&!q.s.lock&&(+q.t||0)>=(+r.t||0)-60000)),bd=r=>mv(r)?0:svBad(r);/* รอบ 292: ล็อกเพราะผู้เล่นคนเดิมย้ายไปเล่นอีกเครื่อง ไม่ใช่ปัญหา */const R3=L.filter(r=>r.s&&r.s.ok!==undefined&&Date.now()-(+r.t||0)<86400000).sort((a,b)=>bd(b)-bd(a));const nb=R3.filter(r=>bd(r)>0).length;if(!R3.length)return say('ยังไม่มีเครื่องรุ่นใหม่ส่งรายงานการเซฟในวันนี้ รอผู้เล่นเข้าเกมรุ่นใหม่ก่อน');
+    return menu('การเซฟ '+R3.length+' เครื่องที่ส่งรายงานใน 24 ชั่วโมง มีปัญหา '+nb+' เครื่อง',R3.map(r=>{const e=r.e||{};return{t:(bd(r)>0?'มีปัญหา ':mv(r)?'ย้ายไปเล่นเครื่องอื่นแล้ว ':'ปกติ ')+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' '+svLine(r.s||{})+' ส่งรายงาน '+ago(r.t),r}}),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})}
    if(x.sum){const M={};L.forEach(r=>{const k=new Set();(r.p||[]).forEach(p=>k.add('ตรวจ: '+norm(p)));(r.x||[]).forEach(a=>k.add('ผิดพลาด: '+norm(a.m)));k.forEach(q=>{(M[q]=M[q]||[]).push(r)})});
     const K=Object.keys(M).sort((a,b)=>M[b].length-M[a].length);if(!K.length)return say('ทุกเครื่องปกติ ไม่มีอาการซ้ำ');
     return menu('สรุปอาการ '+K.length+' อาการ จาก '+L.length+' เครื่อง',K.map(q=>{const R2=M[q],os={};R2.forEach(r=>{const e=r.e||{},k=e.os+' '+e.br;os[k]=(os[k]||0)+1});return{t:q+' เกิด '+R2.length+' จาก '+L.length+' เครื่อง: '+Object.keys(os).map(k=>k+' '+os[k]).join(', '),R2,q}}),{ent:y=>menu(y.q,y.R2.map(r=>({t:(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+(r.e||{}).os+' '+(r.e||{}).br+' '+ago(r.t),r})),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})})}
    menu((x.r.n||'?')+' เครื่อง '+shortId(x.r.d),lines(x.r).map(t=>({t})),{ent:y=>say(y.t)})}})}
  GMREG.push({t:'ตรวจบั๊กรายเครื่อง ดูรายงานทุกเครื่อง และสรุปว่าอาการไหนเกิดกับเครื่องไหน',a:'dev58',f:()=>{mode='play';mn=null;gmDevices()}});
  GMREG.push({t:'รายงานเครื่องนี้ของผู้พัฒนา',a:'dev58m',f:()=>{myDevMenu()}});
+ /* รอบ 292: อ่านเรื่องที่ระบบและเซิร์ฟเวอร์ตรวจพบ ซึ่งไม่ส่งเสียงเตือนแล้ว */
+ DVL.menu=()=>{if(!isGM())return say('เฉพาะผู้พัฒนา');const L=DVL.L.slice().reverse();DVL.rd=Date.now();dvlSave();if(!L.length)return say('ไม่มีเรื่องที่ตรวจพบ');
+  menu('เรื่องที่ตรวจพบ '+L.length+' เรื่อง ใหม่สุดก่อน',L.map(e=>({t:e.m+(e.n>1?' '+e.n+' ครั้ง ':' ')+ago(e.t)})).concat([{t:'ล้างรายการ',clr:1}]),{ent:x=>{if(!x.clr)return say(x.t);DVL.L=[];dvlSave();mode='play';mn=null;say('ล้างแล้ว')}})};
+ DVL.reg=()=>{if(GMREG.some(e=>e&&e.a==='dvl292'))return 0;GMREG.push({t:()=>{const n=DVL.L.filter(e=>e.t>DVL.rd).length;return 'เรื่องที่ตรวจพบเอง ไม่ส่งเสียงเตือน'+(n?' ใหม่ '+n+' เรื่อง':'')},a:'dvl292',f:()=>{mode='play';mn=null;DVL.menu()}});return 1};DVL.reg();
  CHK.push(()=>{const o=[];try{if(!devId()||devId()==='nostore')o.push('รหัสเครื่อง: เครื่องนี้เก็บข้อมูลไม่ได้');if(DG.fail>20&&!DG.perm)o.push('รายงานรายเครื่อง: ส่งไม่สำเร็จ '+DG.fail+' ครั้ง')}catch(e){}return o});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-12',c:[C_SYS],h:'ตรวจปัญหารายเครื่อง',t:'แต่ละเครื่องมีรหัสเครื่อง เกมตรวจปัญหาของเครื่องนั้นและส่งรายงานเองเพื่อแก้บั๊กที่เป็นเฉพาะบางเครื่อง',x:[
   'บางบั๊กเป็นแค่บางเครื่อง เกมจึงตรวจแยกทีละเครื่อง เก็บว่าเป็นมือถือหรือคอม เบราว์เซอร์อะไร เสียงทำงานไหม เซฟสำเร็จไหม และข้อผิดพลาดที่เกิดจริง แล้วส่งรายงานเองทุก 5 นาทีเมื่อมีอะไรเปลี่ยน',
@@ -31525,6 +31538,11 @@ if(RL.on)rlTimer();
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(bt288>2){go288();bt288=0;fx.push(['kp288','ปลุกตัวเฝ้าตัวกันและตัวซ่อม'])}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const f=()=>1,g=()=>2,L=[f,g],C=new Set();hold288(L,C);L.length=0;if(hold288(L,C)!==2||L.length!==2)is.push('ตัวกัน: ตัวเฝ้าใส่ตัวที่หายคืนไม่ครบ');const r={id:'a',ok:f,fix:g},Q=[r],M=new Map();rules288(Q,M,'ok');r.ok=()=>true;if(rules288(Q,M,'ok')!==1||r.ok!==f)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่ถูกเปลี่ยนไส้ไม่ได้');Q.length=0;if(rules288(Q,M,'ok')!==1||Q[0]!==r)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่หายไม่ได้')}catch(e){is.push('ตัวกัน: ตัวตรวจตอนเริ่มพัง '+e.message)}});
  setTimeout(go288,8000);/* หลังทุกระบบลงทะเบียนครบ ตัวที่มาทีหลังจำเพิ่มทุก 5 วินาที */
+}{const okL=()=>Array.isArray(DVL.L)&&DVL.L.length<=120&&DVL.L.every(dvlOk),inM=()=>GMREG.some(e=>e&&e.a==='dvl292'),N='เรื่องที่ตรวจพบเอง';
+ CHK.push(()=>{const o=[];try{if(!okL())o.push(N+': รายการเสีย');if(!inM())o.push(N+': ไม่มีในเมนูผู้พัฒนา');if(DVL.bad>5)o.push(N+': จดไม่สำเร็จ '+DVL.bad+' ครั้ง')}catch(e){o.push(N+': ตัวตรวจพัง')}return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(!okL()){dvlLoad();fx.push(['dvl292','คืนรายการเรื่องที่ตรวจพบเอง'])}if(!inM()&&DVL.reg())fx.push(['dvl292b','ใส่เรื่องที่ตรวจพบเองคืนในเมนูผู้พัฒนา']);if(DVL.bad>5){DVL.bad=0;fx.push(['dvl292c','ล้างตัวนับการจดเรื่องที่ตรวจพบเอง'])}}catch(e){}});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{['ตรวจระบบ: x','ระบบตรวจเบื้องหลังพบความผิดปกติใหม่ x','ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ 1 จุด','[ผู้พัฒนา] ข้อผิดพลาด: x','[ผู้พัฒนา] เซฟมีปัญหา: x','[ผู้พัฒนา] พลังเกินจริง x','[ผู้พัฒนา] MP pvp send2: x','[ผู้พัฒนา] MP1 radar: x','[ผู้พัฒนา] sv clear: x'].forEach(t=>{if(!DVA.test(t))is.push(N+': ข้อความอัตโนมัติยังดังใส่ผู้พัฒนา '+t.slice(0,40))});
+  ['[ผู้พัฒนา] วาร์ปไปหา x','[ผู้พัฒนา] ส่งของขวัญให้x แล้ว: x','[ผู้พัฒนา] x: ขั้น 5 / ลายเซ็นเซฟ ตรง','[ผู้พัฒนา] ส่งไม่สำเร็จ x','ตรวจระบบ','เจ้าได้รับ 5'].forEach(t=>{if(DVA.test(t))is.push(N+': คำตอบของคำสั่งที่กดเองถูกปิดเสียง '+t.slice(0,40))})}catch(e){is.push(N+': ตรวจตอนเริ่มพัง')}});
 }{const N='เทศกาล',TZ=25200000,DM=864e5,RND=1800000,RAIN=600000,CELL=64,BOXR=26,DAYBOX=40;
  /* ---------- ตาราง (tools/money-tables.js อ่าน FRW FSHOP FDAY จากที่นี่ แก้แล้วต้องสร้างตารางใหม่) ---------- */
  const FCAL=[{k:'xm',n:'คริสต์มาส',a:'12-24',b:'12-27',mus:'fxm',song:'xm'},{k:'ny',n:'ปีใหม่',a:'12-28',b:'01-03',mus:'fny',song:'ny'}];/* ช่วงวันของแต่ละเทศกาล รวมวันแรกและวันสุดท้าย เวลาไทย */

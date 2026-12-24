@@ -61,7 +61,15 @@ window.__INLOG=e=>{try{const t=e&&e.target;return !!(t&&t.closest&&t.closest('#l
 
 //#region [game 000210] รอบที่ 11: จัดข้อความประวัติเข้าหมวด 5 ระบบ / 6 ผู้เล่น / 7 ของที่ได้ แล้วเก็บซ้ำในห… | lastSay,lastSayT,_sayW sayCue,sayAgg monVoices,spOthers,
 var lastSay='',lastSayT=0,_sayW=[];let sayCue=()=>{},sayAgg=()=>false;let monVoices=()=>{},spOthers=()=>{},posCue=()=>{};/* ตะขอเสียงเชิงพื้นที่ (กฎเหล็กหมวด 2) ระบบเสียงกำหนดค่าให้ภายหลัง monVoices = เสียงอสูรตามระยะและทิศ spOthers = เสียงผู้เล่นอื่นตามระยะ posCue = เสียงกระแทกและเสียงเท้าอสูรตามตำแหน่ง *//* ตะขอเสียงประกอบข้อความ และตัวสรุปข้อความตอนออโต้ ถูกกำหนดค่าภายหลัง */
-function say(t,sys,nh){try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
+/* รอบ 292 กฎเหล็กข้อ 32 (ผู้บงการสั่ง 24 ธ.ค. 2569 19:03 "ไม่ต้องขึ้นแจ้งเตือนให้ฉันละ ฉันจะได้ฟังเสียงเข้าเกมกับคนอื่นบ้างเหมือนคนอื่นเขาบ้าง")
+   เรื่องที่ระบบตรวจพบเองห้ามพูด ห้ามมีเสียง และห้ามขึ้นบันทึกข้อความของผู้พัฒนา เก็บเงียบไว้ใน DVL ผู้พัฒนาเปิดอ่านเองที่เมนู F8 (รายการ dvl292 ใน game-core.js)
+   ระบบใหม่เรียก devNote(ข้อความ) ตรงๆ ส่วน DVA คือรูปข้อความอัตโนมัติจากไฟล์หวงห้ามที่แก้ต้นทางไม่ได้ คำตอบของคำสั่งที่ผู้พัฒนากดเองไม่เข้ารูปนี้ จึงพูดตามเดิม (ชุด r292/t_quiet292.js กับ tools/precheck.js ตรวจว่าครบทุกข้อความ) */
+const DVA=/^(?:ตรวจระบบ: |ตรวจระบบตอนเริ่ม พบ|ระบบตรวจเบื้องหลังพบ|\[ผู้พัฒนา\] (?:(?:MP1?|TN|SV|sv|gm|gift|summon) [\w ]{2,24}: |ข้อผิดพลาด: |เซฟมีปัญหา: |พลังเกินจริง |โควตา Firestore |กฎฐานข้อมูล presence |ประกาศทัณฑ์ทั่วเกมใช้ไม่ได้ ))/,DVL=window.__DVL292={L:[],n:0,bad:0,sv:0,rd:0},DVK='ipo_dvl292';
+const dvlOk=e=>!!e&&typeof e.m==='string'&&Number.isFinite(e.t)&&Number.isInteger(e.n),dvlLoad=()=>{let v=null;try{v=JSON.parse(localStorage.getItem(DVK)||'null')}catch(e){}DVL.L=(Array.isArray(DVL.L)&&DVL.L.length?DVL.L:v&&Array.isArray(v.L)?v.L:[]).filter(dvlOk).slice(-120);if(!(DVL.rd>0))DVL.rd=v&&Number.isFinite(v.rd)?v.rd:0};dvlLoad();
+const dvlSave=()=>{if(DVL.sv)return;DVL.sv=setTimeout(()=>{DVL.sv=0;try{localStorage.setItem(DVK,JSON.stringify({L:DVL.L,rd:DVL.rd}))}catch(e){}},1500)};
+function devNote(m){try{m=String(m).replace(/^\[ผู้พัฒนา\] /,'').trim().slice(0,300);if(!m)return true;const L=DVL.L,i=L.findIndex(e=>e.m===m),n=i<0?1:L[i].n+1;if(i>=0)L.splice(i,1);L.push({t:Date.now(),m,n});if(L.length>120)L.splice(0,L.length-120);DVL.n++;dvlSave()}catch(e){DVL.bad++}return true}
+const devHush=(t,sys)=>!!sys&&typeof t==='string'&&DVA.test(t)&&devNote(t);
+function say(t,sys,nh){if(devHush(t,sys))return;try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
 function sayRaw(t,sys,nh){if(!sys&&t===lastSay&&Date.now()-lastSayT<1500)return;lastSay=t;lastSayT=Date.now();setTimeout(renderMob,0);const _n=Date.now();_sayW=_sayW.filter(x=>_n-x<1000);_sayW.push(_n);const L=$('log');if(sys||_sayW.length<=6||window.__NOTTS){const d=document.createElement('div');d.textContent=t;L.appendChild(d);while(L.children.length>60)L.removeChild(L.firstChild);L.scrollTop=L.scrollHeight}
  if(nh!==1&&histKeep(t))histPush(t,0,nh===2?[0]:null);
  if(tts&&window.speechSynthesis&&!window.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.speak(u)}}
@@ -1004,7 +1012,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
     else if(k.length===1||/^F\d+$/.test(k)||k==='Enter'||k==='Delete'||k==='Backspace'){e.preventDefault()}}catch(x){LR.err++}});
   LA.addEventListener('focusout',()=>{setTimeout(()=>{try{if(LR.on&&!LA.contains(document.activeElement))LR.on=false}catch(x){}},0)})}
  const _say=say,UIF=window.__UIF={n:0};
- say=function(t,sys,nh){try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
+ say=function(t,sys,nh){if(devHush(t,sys))return;/* รอบ 292: ก่อนลงบันทึกข้อความและประวัติ */try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
    const ui=k!=='danger'&&k!=='chat'&&k!=='join'&&!histKeep(t)&&(mode==='menu'||mode==='input'||Date.now()-uIn<700);if(ui)UIF.n++;
    if(ui){RC.push([t,Date.now()]);if(RC.length>60)RC.shift();if(mu){lastSay=t;lastSayT=Date.now();return}return _say.apply(this,arguments)}
    logMark(t);/* ข้อความที่เกมสั่งให้อ่านเสมอ (ชื่อรายการในเมนู ร้านค้า กระเป๋า) ไม่ถูกปิดเสียงตามหมวด แม้ในชื่อจะมีคำว่าฟื้นเลือดหรือได้รับ */
@@ -1556,3 +1564,12 @@ try{(()=>{
 })()}catch(e){console.error('R262',e);try{bugLog('รอบ 262','ตอบกลับแชทตั้งระบบไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002790]
+
+//#region [game 002930] รอบ 292: ตัวกันของรายการเงียบของผู้พัฒนา (กฎเหล็กข้อ 32)
+{const okL=()=>Array.isArray(DVL.L)&&DVL.L.length<=120&&DVL.L.every(dvlOk),inM=()=>GMREG.some(e=>e&&e.a==='dvl292'),N='เรื่องที่ตรวจพบเอง';
+ CHK.push(()=>{const o=[];try{if(!okL())o.push(N+': รายการเสีย');if(!inM())o.push(N+': ไม่มีในเมนูผู้พัฒนา');if(DVL.bad>5)o.push(N+': จดไม่สำเร็จ '+DVL.bad+' ครั้ง')}catch(e){o.push(N+': ตัวตรวจพัง')}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(!okL()){dvlLoad();fx.push(['dvl292','คืนรายการเรื่องที่ตรวจพบเอง'])}if(!inM()&&DVL.reg())fx.push(['dvl292b','ใส่เรื่องที่ตรวจพบเองคืนในเมนูผู้พัฒนา']);if(DVL.bad>5){DVL.bad=0;fx.push(['dvl292c','ล้างตัวนับการจดเรื่องที่ตรวจพบเอง'])}}catch(e){}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{['ตรวจระบบ: x','ระบบตรวจเบื้องหลังพบความผิดปกติใหม่ x','ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ 1 จุด','[ผู้พัฒนา] ข้อผิดพลาด: x','[ผู้พัฒนา] เซฟมีปัญหา: x','[ผู้พัฒนา] พลังเกินจริง x','[ผู้พัฒนา] MP pvp send2: x','[ผู้พัฒนา] MP1 radar: x','[ผู้พัฒนา] sv clear: x'].forEach(t=>{if(!DVA.test(t))is.push(N+': ข้อความอัตโนมัติยังดังใส่ผู้พัฒนา '+t.slice(0,40))});
+  ['[ผู้พัฒนา] วาร์ปไปหา x','[ผู้พัฒนา] ส่งของขวัญให้x แล้ว: x','[ผู้พัฒนา] x: ขั้น 5 / ลายเซ็นเซฟ ตรง','[ผู้พัฒนา] ส่งไม่สำเร็จ x','ตรวจระบบ','เจ้าได้รับ 5'].forEach(t=>{if(DVA.test(t))is.push(N+': คำตอบของคำสั่งที่กดเองถูกปิดเสียง '+t.slice(0,40))})}catch(e){is.push(N+': ตรวจตอนเริ่มพัง')}});
+}
+//#endregion [game 002930]
