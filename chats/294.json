@@ -56,9 +56,12 @@
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
+  "CLAUDE.md",
+  "src/game/item-ledger.js",
+  "tools/itemscan-why.json",
   "tools/money-tables.js"
  ],
- "t": 1798125067323,
+ "t": 1798125777904,
  "branch": "round294",
  "sha": "3d86ecf3c5b3"
 }
