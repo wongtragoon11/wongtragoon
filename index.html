@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เพิ่มสมุดบัญชีกันเงินผิด และป้ายผ่านโลกใบเล็กมีเสียง">
-<meta name="ipo-build" content="1798095737492">
+<meta name="ipo-build" content="1798096295822">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
+<link rel="icon" href="data:,">
 <style>
 :root{--bg:#fff;--fg:#111;--bd:#888;--ac:#075;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#eee;--bd:#666;--ac:#6dc}}
@@ -10658,7 +10659,7 @@ try{(()=>{
   const mk=(t,k)=>{const Zs=huntZ(t);if(!Zs.length)return;const z=Zs[Math.floor(r()*Zs.length)];const ty=r();const id='b'+(n++);
    if(ty<.4){const mk=z.mons[Math.floor(r()*z.mons.length)];if(!MD[mk])return;const q=mk==='rab'?10+Math.floor(r()*11):15+Math.floor(r()*26);L.push({id,ty:'kill',t,k:mk,z:z.id,n:q,m:1+q/40,p:0})}
    else if(ty<.6){const dk=dropsOf(z.mons[0]);if(!dk.length)return mk(t);const it=dk[Math.floor(r()*dk.length)];L.push({id,ty:'give',t,k:it,z:z.id,n:3+Math.floor(r()*6),m:1,p:0})}
-   else if(ty<.75){const lm=W.filter(w=>w.lm&&w.z===z.id&&!w.sh);if(!lm.length)return mk(t);const w=lm[Math.floor(r()*lm.length)];L.push({id,ty:'go',t,k:w.n,z:z.id,x:w.x,y:w.y,n:1,m:.8,p:0})}
+   else if(ty<.75){const lm=W.filter(w=>w.lm&&w.z===z.id&&!w.sh&&!w.pso&&!w.ps);/* รอบ 278: ไม่ส่งไปสำรวจป้ายสำนักของผู้เล่น เจ้าของย้ายหรืออัปเกรดเมื่อไรป้ายก็หายหรือเปลี่ยนชื่อ */if(!lm.length)return mk(t);const w=lm[Math.floor(r()*lm.length)];L.push({id,ty:'go',t,k:w.n,z:z.id,x:w.x,y:w.y,n:1,m:.8,p:0})}
    else if(ty<.87||!z.boss){L.push({id,ty:'med',t,n:180+60*Math.floor(r()*5),m:.7,p:0})}
    else L.push({id,ty:'boss',t,k:z.boss[0],z:z.id,n:1,m:4,p:0})};
   for(let i=0;i<9;i++)mk(T);if(T>0)for(let i=0;i<4;i++)mk(T-1);L.push({id:'b'+(n++),ty:'enh',t:T,n:2,m:1.2,p:0});L.forEach(q=>{q.ss=ESK[Math.floor(r()*ESK.length)]});return L}
@@ -10736,7 +10737,7 @@ try{(()=>{
   setTimeout(()=>{try{if(g&&!goal){say('ภารกิจค่าหัว: '+wayTxt(g,1))}else say('ภารกิจค่าหัวในเขตนี้ '+L.map(q=>tTxt(q,1)).join(' / ')+(g?' '+wayTxt(g,0):''))}catch(e){}},150)}catch(e){}},300);
  CHK.push(()=>{const o=[];try{const B=BQ.get();B.L.forEach(q=>{if(q.got)return;if(!zOk(q))o.push('ภารกิจค่าหัว: '+tTxt(q,1)+' อยู่ในเขตที่ยังเข้าไม่ได้');
    if((q.ty==='kill'||q.ty==='boss')&&!MS.some(m=>m.z===q.z&&m.k===q.k))o.push('ภารกิจค่าหัว: ไม่มี'+(MD[q.k]?MD[q.k].n:q.k)+'ในเขต '+q.z);
-   if(q.ty==='go'){const w=W.find(w=>w.n===q.k&&w.z===q.z),zz=zoneAt(q.x,q.y);if(!w||!zz||zz.id!==q.z)o.push('ภารกิจค่าหัว: จุดสำรวจ '+q.k+' ไม่อยู่ในเขต')}
+   if(q.ty==='go'){const w=W.find(w=>w.n===q.k&&w.z===q.z),zz=zoneAt(q.x,q.y);if((!w&&!/\(ปิดรับแขก\)$/.test(q.k))||!zz||zz.id!==q.z)o.push('ภารกิจค่าหัว: จุดสำรวจ '+q.k+' ไม่อยู่ในเขต')}
    if(q.ty==='give'&&!I[q.k])o.push('ภารกิจค่าหัว: ของ '+q.k+' ไม่มีในเกม')})}catch(e){o.push('ภารกิจค่าหัว: '+e.message)}return o});
  PV9.__BQ=BQ;PV9.__BQW=wayTxt;PV9.__LOC=locXY;
 })()}catch(e){console.error('R22',e);try{bugLog('รอบที่ 22','ระบบอุปกรณ์และภารกิจไม่สำเร็จ: '+e)}catch(x){}}
