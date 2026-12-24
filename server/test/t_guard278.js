@@ -2,7 +2,7 @@
 // ชุดทดสอบตัวกันและตัวซ่อมของเซิร์ฟเวอร์รอบ 278 (กฎเหล็กข้อ 27 ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย")
 // เปิดเซิร์ฟเวอร์ตัวจริงครบทุกระบบ แล้วแกล้งทำพังจริงทีละตัว ต้องเห็นครบสามจังหวะ: ฟ้อง ซ่อม เงียบ และของที่ระบบนั้นดูแลยังใช้ได้จริง
 // รายชื่อมาจากทะเบียนของเซิร์ฟเวอร์เอง เพิ่มตัวกันใหม่แล้วไม่มีข้อที่แกล้งทำพังในไฟล์นี้ = ตก
-// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 60 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 63 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer, pushId } = require('../src/server'), { Guards, base } = require('../src/guards'), money = require('../src/money'), items = require('../src/items'), realm = require('../src/realm'), watch = require('../src/watch'), crowd = require('../src/crowd'), inbox = require('../src/inbox'), WebSocket = require('../vendor/ws'), { device, fresh } = require('./led278');
 const RF = path.join(__dirname, '..', '..', 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-')); let P = 0, F = 0;
@@ -38,13 +38,14 @@ const ok = (c, n, i) => { if (c) P++; else { F++; console.log('ไม่ผ่�
     bot_on: { brk: () => { X.crowd.unarm(); X.crowd.at -= 60000; }, use: () => X.crowd.at > Date.now() - 3000 },
     bot_shut: { brk: () => X.crowd.C.add({ ws: { readyState: 1, close() { this.readyState = 3; }, terminate() { this.readyState = 3; } } }), use: () => X.crowd.C.size === 0 },
     watch_on: { brk: () => { W.unarm(); W.base = W.base || Date.now(); W.st.last = Date.now() - 1e9; }, use: () => W.st.last > Date.now() - 5000 },
-  }, LED = (M, p, hurt, spoil, right) => ({ // สมุดสามเล่ม (เงิน ของ ขั้นพลัง) ใช้แกนเดียวกัน ตัวกัน 7 ตัวเหมือนกัน จึงแกล้งทำพังแบบเดียวกันครบทุกเล่ม
+  }, LED = (M, p, hurt, spoil, right) => ({ // สมุดสามเล่ม (เงิน ของ ขั้นพลัง) ใช้แกนเดียวกัน ตัวกัน 8 ตัวเหมือนกัน จึงแกล้งทำพังแบบเดียวกันครบทุกเล่ม
     [p + '_db']: { brk: () => M.db.close(), use: async () => { const n = M.by.get('n') || 0; await saveOk(); return grow(M, n); } },
     [p + '_ck']: { brk: () => { M.unck(); M.ckT -= 1e6; M.auT -= 1e6; }, use: async () => { const c0 = M.ckT, a0 = M.auT; for (let i = 0; i < 60 && !(M.ckT > c0 && M.auT > a0); i++) await sleep(50); return !!M.ckW && M.ckT > c0 && M.auT > a0; } },
     [p + '_lock']: { brk: () => M.db.exec('DROP TRIGGER led_noupd; DROP TRIGGER led_nodel'), use: () => { let e = 0; for (const q of ["UPDATE led SET w='x'", 'DELETE FROM led']) try { M.db.exec(q); } catch (x) { e++; } return e === 2; } },
     [p + '_beat']: { brk: () => { clearInterval(M.iv); M.beat -= 60000; }, use: async () => { const n = M.by.get('n') || 0; await saveOk(); return grow(M, n); } },
     [p + '_rule']: { brk: () => spoil(M.R), use: () => right(M.R) },
     [p + '_sum']: { brk: async () => { const r = M.q.bal.get('gA'), b = JSON.parse(r.b); hurt(b); M.db.prepare('UPDATE bal SET b=? WHERE uid=?').run(JSON.stringify(b), 'gA'); M.st.clear(); await seen(M); }, use: () => M.audit('gA') === '' },
+    [p + '_fix']: { brk: () => { M.fx.q.put.run('ghost', '{"p":5}'); M.fx.mode = 7; M.fx.at -= 1e6; }, use: async () => { const a0 = M.fx.at; await sleep(1300); return M.fx.mode === 1 && M.fx.q.n.get().n === 0 && M.fx.at > a0 && M.fx.check() === ''; } },
     [p + '_scan']: { brk: () => { clearInterval(M.siv); M.lost = 3; M.scan.done = 0; M.scan.at = 0; }, use: async () => { await sleep(400); return M.lost === 0 && M.scan.done > 0; } },
   });
   Object.assign(B, LED(M, 'mon', b => { b[0] += 777; }, R => { R.cuse = ['x', () => ({ C: [-1, -1] }), {}]; }, R => money.judge(R, { n: 1, w: 'cuse', d: [-200, 100, 0, 0, 0, 0, 0], c: 1 }, { st: 1 }) === ''), LED(I, 'itm', b => { b.talis = (b.talis || 0) + 777; }, R => { R.shop = ['x', () => ({}), {}]; }, R => items.judge(R, { n: 1, w: 'shop,pill_hp,1', d: { pill_hp: 1 }, c: 1 }, {}) === ''), LED(Z, 'rlm', b => { b[0] += 3; }, R => { R.brk = ['x', () => ({ S: [5, 5] }), {}]; }, R => realm.judge(R, Z.T, { n: 1, w: 'brk,20', d: [1, -Z.T.N[20]], c: 1 }, {}, [20, Z.T.N[20]]) === ''));

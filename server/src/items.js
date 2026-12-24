@@ -43,10 +43,11 @@ const inR = (v, r) => (v >= r[0] || near(v, r[0])) && (v <= r[1] || near(v, r[1]
 function judge(R, e, x) {
   const p = e.w.split(','), k = p.shift(); if (k[0] === 'z') return k === 'zc' ? 'cut' : 'ext'; const r = own(R, k) ? R[k] : null; if (!r) return 'unk'; const o = r[2] || {};
   if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; /* อ้างขั้นพลังสูงกว่าจริง แบบเดียวกับสมุดเงิน (รอบ 290) */ let s; try { s = r[1](p, e.c, e.d); } catch (err) { return 'par'; } if (!s || typeof s !== 'object') return 'par';
-  const G = {}; for (const id of Object.keys(s)) { const g = s[id], a = Array.isArray(g) ? g : [g, g]; if (a.length !== 2 || !a.every(v => typeof v === 'number' && !Number.isNaN(v))) return 'par'; G[id] = a; }
+  const G = {}; for (const id of Object.keys(s)) if (id !== '?') { const g = s[id], a = Array.isArray(g) ? g : [g, g]; if (a.length !== 2 || !a.every(v => typeof v === 'number' && !Number.isNaN(v))) return 'par'; G[id] = a; }
   let up = 0; for (const id of Object.keys(e.d)) { const g = own(G, id) ? G[id] : G['*']; if (!g || !inR(e.d[id], g)) return 'amt'; if (e.d[id] > 0) up += e.d[id]; } for (const id of Object.keys(G)) if (id !== '*' && id !== '#' && e.d[id] === undefined && !inR(0, G[id])) return 'amt';
-  return G['#'] && !inR(up, G['#']) ? 'amt' : '';
+  return G['#'] && !inR(up, G['#']) ? 'amt' : s['?'] ? 'half' : '';
 }
+const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'pay', 'src', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
 const sum = (L, from) => { const t = {}; for (const e of L) if (!(e.n <= from)) MAP.add(t, e.d); return t; };
 class Items extends Money {
   constructor(srv, o) { super(srv, o); this.wait = []; }
@@ -54,6 +55,14 @@ class Items extends Money {
   get kind() { return 'MAP'; } get nm() { return 'สมุดของ'; } get idp() { return 'itm'; }
   parse(s) { return parse(s); } judge(e, x) { return judge(this.R, e, x); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); } today() { return Math.floor((this.o.now() + TZ) / DAY); }
   wealth(o, up) { const t = Object.assign({}, bagOf(o.inv)), b = bagOf(o.mw && o.mw.bag); for (const k in b) t['m.' + k] = b[k]; if (up) for (const k of ['wpn', 'arm']) if (typeof o[k] === 'string' && o[k]) t[o[k]] = (t[o[k]] || 0) + 1; return t; } // up ของที่สวมอยู่ในเซฟที่กู้ เกมคืนเข้ากระเป๋าได้อีก 1 ชิ้น
+  // ส่วนที่เกมมีเกิน (รอบ 293 settle.js) ของจากร้านหยก (log) ไม่แก้เอง เพราะเกี่ยวกับเงินจริง
+  over(e, r) {
+    const p = e.w.split(','), k = p.shift(), R = own(this.R, k) ? this.R[k] : null; if (!TAKE.has(r) || (R && R[2] && R[2].log)) return null; const all = MAP.pos(e.d); if (r !== 'amt') return all; let s; try { s = R[1](p, e.c, e.d); } catch (x) { return all; } if (!s || typeof s !== 'object') return all;
+    const G = {}, o = {}; for (const id of Object.keys(s)) if (id !== '?') G[id] = Array.isArray(s[id]) ? s[id] : [s[id], s[id]]; for (const id of Object.keys(e.d)) { const g = own(G, id) ? G[id] : G['*'], v = g ? e.d[id] - g[1] : e.d[id]; if (v > 1e-6) o[id] = v; } for (const id of Object.keys(G)) if (id !== '*' && id !== '#' && e.d[id] === undefined && G[id][1] < 0) o[id] = -G[id][1]; // ของที่ต้องเสียแต่ไม่เสีย
+    if (G['#']) { let q = Object.keys(all).reduce((a, id) => a + all[id] - Math.max(0, o[id] || 0), 0) - G['#'][1]; for (const id of Object.keys(all).sort((a, b) => all[b] - all[a])) { const n = Math.min(all[id] - (o[id] || 0), Math.ceil(q - 1e-6)); if (n > 0) { o[id] = (o[id] || 0) + n; q -= n; } } } return o;
+  }
+  // กระเป๋าสองโลกแก้คนละคำสั่ง เพราะเกมจดเป็นคนละรายการ: โลกผู้ฝึกตนก่อน แล้วโลกปัจจุบัน (ชื่อขึ้นต้น m.)
+  cutFix(d) { const a = {}, b = {}; for (const id in d) (id.startsWith('m.') ? b : a)[id] = d[id]; return MAP.some(a) ? [a, MAP.some(b) ? b : null] : [b, null]; }
   giftSum(L) { const t = {}; for (const v of L) { for (const id of Object.keys(v.it || {})) t[id] = (t[id] || 0) + (+v.it[id] || 0); for (const f of ['enh', 'ins']) for (const id of Object.keys(v[f] || {})) t[id] = (t[id] || 0) + 1; } return t; } giftOver(d, t) { for (const id in d) if (d[id] > (own(t, id) ? t[id] : 0) + 1e-6) return true; return false; }
   // ยอดฝากกับเลขสมุดเงินที่อ่านแล้ว อยู่ในช่อง op ของแถวยอด: c ยอดต่อช่อง ($ จ่ายเงินแล้วรอของ ~ ได้เงินแล้วรอของหาย)  me เลขล่าสุดของสมุดเงินต่อรอบเปิดเกม  m เริ่มจับคู่กับเงินได้แล้ว  s วันที่อ่านยอดฝากจากเซฟจริงล่าสุด (0 = ยังไม่รู้ ยังไม่ตัดสิน)  f รอบเปิดเกมที่กระเป๋าในเซฟไม่ตรงกับสมุด (นับและจดรอบละครั้ง)
   xOf(S) { return S.x || (S.x = { c: {}, me: {}, m: 0, s: 0, f: '' }); } pack(S) { return this.xOf(S); } unpack(S) { if (S.op && S.op.c && S.op.me) S.x = S.op; S.op = {}; return this.xOf(S); }
@@ -82,7 +91,6 @@ class Items extends Money {
   // ตรวจต่อจากจำนวนที่ถูกแล้ว: จำนวนครั้ง (ของเดิมในสมุดเงิน) ต่อวันตามนาฬิกาเซิร์ฟเวอร์ จ่ายเงินแล้วหรือยัง ถอนเกินฝากไหม ซื้อจริงไหม อีกฝ่ายส่งจริงไหม
   limit(uid, k, e, now, S) {
     const X = this.xOf(S), o = (this.R[k] && this.R[k][2]) || {}, p = e.w.split(',').slice(1); if (this.cur && this.cur.mb) { this.paid(S, this.cur.mb, 0); this.cur.mb = null; } let r = super.limit(uid, k, e, now, S);
-    if (o.cap !== undefined) { const d = this.today(), c = (this.q.lim.get(uid, 'cap.' + k, d) || { c: 0 }).c + e.c; this.q.setLim.run(uid, 'cap.' + k, d, c); if (c > o.cap) r = r || 'lim'; }
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + e.w; if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
     if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null) r = 'buy'; }
