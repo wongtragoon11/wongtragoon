@@ -28,9 +28,13 @@
   "tools/golive.js",
   "tools/itemscan-notes.json",
   "tools/tests-r209/r283/t_golive283.js",
-  "tools/tests-r209/r293/t_srv293.js"
+  "tools/tests-r209/r293/t_srv293.js",
+  "server/rules/money-tables.json",
+  "server/rules/realm-rules.js",
+  "src/game/item-ledger.js",
+  "tools/money-tables.js"
  ],
- "t": 1798123499910,
- "branch": "round293m",
- "sha": "a8c89e44a60c"
+ "t": 1798124086581,
+ "branch": "round293",
+ "sha": "5695b787d177"
 }
