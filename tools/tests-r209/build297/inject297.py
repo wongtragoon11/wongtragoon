@@ -64,9 +64,18 @@ for t, K in OFFV.items():
     for k in K:
         if (k, t) in V2: raise SystemExit('หยุด: เสียงนี้เป็นชุดที่ผู้บงการส่งมา ห้ามถอด %s %s' % (k, t))
         if t in M['mv'].get(k, {}): del M['mv'][k][t]; cut += 1
+# หน้าที่เสียง (knb) ที่ยังชี้ไฟล์เก่าของชุดที่เปลี่ยนแล้ว ให้ใช้ไฟล์ใหม่ของชุดเดียวกัน (B297-12 เดิมเปลี่ยนแต่ชุด หน้าที่เสียงยังเล่นไฟล์เก่าด้วยความดังที่ตั้งไว้สำหรับไฟล์ใหม่)
+def OLDF(n):
+    m = re.fullmatch(r'r_(.+)_(\d+)', n); return m.group(1) if m and m.group(1) in SETS and int(m.group(2)) < 300 else ''
+kb = 0
+for r in sorted(M.get('knb', {})):
+    T = {OLDF(n) for n in M['knb'][r]}
+    if T == {''}: continue
+    if '' in T or len(T) != 1: raise SystemExit('หยุด: หน้าที่เสียง %s ปนไฟล์เก่าของชุดที่เปลี่ยนแล้วกับไฟล์อื่น ต้องดูเอง' % r)
+    M['knb'][r] = list(SETS[T.pop()]); kb += 1
 s = s[:i] + W(M) + s[j:]
 if NX.search(s): raise SystemExit('หยุด: มีชื่อเกมอื่นในไฟล์เกม')
 open(pi, 'w', encoding='utf8').write(s)
-print('index.html: ฝังเพิ่ม', add, 'แทน', rep, 'ถอด', len(off), 'ชุดเสียงหลัก', len(P), '| ชุดที่เปลี่ยนไปใช้ไฟล์ใหม่', ch, 'ถอดเสียงประจำที่ผิดตัว', cut)
+print('index.html: ฝังเพิ่ม', add, 'แทน', rep, 'ถอด', len(off), 'ชุดเสียงหลัก', len(P), '| ชุดที่เปลี่ยนไปใช้ไฟล์ใหม่', ch, 'ถอดเสียงประจำที่ผิดตัว', cut, 'หน้าที่เสียงที่เปลี่ยนไปใช้ไฟล์ใหม่', kb)
 if len(P) != tot: raise SystemExit('หยุด: จำนวนเสียงในชุดเสียงหลัก %d ไม่ตรง KN_TOTAL %d' % (len(P), tot))
 print('ตรวจผ่าน')

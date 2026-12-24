@@ -19,14 +19,14 @@ function game() {
   const s = fs.readFileSync(path.join(R, 'index.html'), 'utf8'), G = new Map();
   const js = id => { const t = '<script type="application/json" id="' + id + '">', a = s.indexOf(t); return a < 0 ? null : JSON.parse(s.slice(a + t.length, s.indexOf('</script>', a))); };
   const P = js('sfxpack'); for (const n in P) G.set(n, md5(Buffer.from(P[n].b, 'base64')));
-  let cur = null;
+  let cur = null, knb = {};
   for (const id of ['sfxext', 'sfx189']) {
-    const M = js(id); if (!M) continue; if (M.cur) cur = M.cur;
+    const M = js(id); if (!M) continue; if (M.cur) cur = M.cur; if (M.knb) knb = M.knb;
     const B = M.packs.map(p => fs.readFileSync(path.join(R, Array.isArray(p) ? p[0] : p && p.f || p)));
     for (const e of M.e || []) if (!G.has(e[0])) G.set(e[0], md5(B[e[1]].subarray(e[2], e[2] + e[3])));
     for (const k in M.beds || {}) { const b = M.beds[k]; if (!G.has(b[0])) G.set(b[0], md5(B[b[1]].subarray(b[2], b[2] + b[3]))); }
   }
-  return { G, cur: cur || {} };
+  return { G, cur: cur || {}, knb };
 }
 function book() {
   const L = fs.readFileSync(BOOK, 'utf8').replace(/\n$/, '').split('\n'), T = new Map(), bad = [];
@@ -39,7 +39,7 @@ const FIGHT = (/^FIGHT=(.+)$/m.exec(fs.existsSync(path.join(R, 'tools/soundlib/h
 
 function check() {
   if (!fs.existsSync(BOOK)) return ['ไม่มีทะเบียนเสียง tools/soundlib/heard.tsv'];
-  const { G, cur } = game(), { T, bad } = book(), miss = [], chg = [], sig = [], res = [], old = [...T.values()].filter(c => c[2] === 'เดิม').length;
+  const { G, cur, knb } = game(), { T, bad } = book(), miss = [], chg = [], sig = [], res = [], old = [...T.values()].filter(c => c[2] === 'เดิม').length;
   for (const [n, h] of G) { const c = T.get(n); if (!c) miss.push(n); else if (c[1] !== h) chg.push(n); }
   for (const [n, c] of T) { if (sign(c) !== c[12]) sig.push(n); else if (!OKV.includes(c[2])) res.push(n + ' ' + c[2]); }
   if (miss.length) bad.push('เสียงใหม่ที่ยังไม่ได้ฟัง ' + miss.length + ' ไฟล์: ' + miss.slice(0, 12).join(' '));
@@ -51,6 +51,8 @@ function check() {
     const L = (cur[k] || [...G.keys()].filter(x => new RegExp('^r_' + k + '_\\d+$').test(x))).filter(x => G.has(x)), no = L.filter(x => { const c = T.get(x); return !c || (c[2] !== 'ผ่าน' && c[2] !== 'ผู้บงการเลือก'); });
     if (L.length < n || no.length) bad.push('ชุดเสียงต่อสู้ ' + k + ' มี ' + L.length + ' ไฟล์ ต้องไม่ต่ำกว่า ' + n + (no.length ? ' และมีไฟล์ที่ยังไม่ผ่านการฟัง ' + no.slice(0, 6).join(' ') : ''));
   }
+  // B297-12: หน้าที่เสียงที่ผูกกับชุดเสียงต่อสู้ ต้องเล่นไฟล์ของชุดปัจจุบัน เดิมเปลี่ยนชุดแล้วหน้าที่เสียง 10 หน้าที่ยังเล่นไฟล์เก่า
+  { const F9 = new Set(FIGHT.map(x => x[0])), st = []; for (const r in knb) for (const n of knb[r]) { const m = /^r_(.+)_\d+$/.exec(n); if (m && F9.has(m[1]) && cur[m[1]] && !cur[m[1]].includes(n)) st.push(r + ' ' + n); } if (st.length) bad.push('หน้าที่เสียงยังเล่นไฟล์เก่าของชุดเสียงต่อสู้ที่เปลี่ยนแล้ว ' + st.length + ' จุด: ' + st.slice(0, 8).join(' | ') + ' (รัน python3 -I tools/tests-r209/build297/inject297.py โฟลเดอร์คลัง)'); }
   if (!FIGHT.length || !OLD_MAX) bad.push('ไฟล์กติกา tools/soundlib/heard.rule หายหรือว่าง');
   if (!bad.length) console.log('ผ่าน ทะเบียนเสียงครบ ' + G.size + ' เสียง (ฟังแล้วผ่าน ' + [...T.values()].filter(c => c[2] === 'ผ่าน').length + ' ผู้บงการเลือก ' + [...T.values()].filter(c => c[2] === 'ผู้บงการเลือก').length + ' เสียงเดิมก่อนมีกฎ ' + old + ') ชุดเสียงต่อสู้ ' + FIGHT.length + ' ชุดครบ');
   return bad;
