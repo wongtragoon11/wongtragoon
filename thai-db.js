@@ -192,6 +192,13 @@ export function thaiReauth() {
   Promise.resolve().then(() => ST.tokenFn()).then(tok => { if (!tok) throw new Error('no token'); if (tok !== ST.lastTok && ST.up) return doAuth(); })
     .catch(() => { const ws = ST.ws; if (ws) { try { ws.close(); } catch (e) { } if (ws.onclose) safe(ws.onclose, { code: 'reauth' }); } });
 }
+// รอบ 272 (ปุ่ม F1 เช็คปิง): เวลาไปกลับถึงเซิร์ฟเวอร์จริงหนึ่งครั้ง หน่วยมิลลิวินาที ใช้คำสั่ง ping เดิมที่เซิร์ฟเวอร์ตอบทันที ไม่อ่านและไม่เขียนฐานข้อมูล
+// ไม่ได้ต่ออยู่ = โยนข้อผิดพลาดขึ้นต้นว่า offline ไม่ตอบในเวลาที่กำหนด = ขึ้นต้นว่า timeout
+export function thaiPing(ms) {
+  if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
+  const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
+  return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
+}
 export function thaiState() { return { same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt }; }
 
 // ---------- ตัวฟัง ----------

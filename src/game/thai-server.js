@@ -1,4 +1,4 @@
-// thai-server.js ตัวตรวจ ตัวซ่อม และตัวตรวจตอนเริ่ม ของตัวเลือกเซิร์ฟเวอร์ไทย (รอบ 267 ผู้บงการสั่ง 22 ธ.ค. 2569 17:28 อยากให้เกมมีเซิร์ฟเวอร์ไทยรับคนได้ 200 ถึง 300 คน)
+// thai-server.js ปุ่ม F1 เช็คปิง (รอบ 272) และตัวตรวจ ตัวซ่อม ตัวตรวจตอนเริ่ม ของตัวเลือกเซิร์ฟเวอร์ไทย (รอบ 267 ผู้บงการสั่ง 22 ธ.ค. 2569 17:28 อยากให้เกมมีเซิร์ฟเวอร์ไทยรับคนได้ 200 ถึง 300 คน)
 // ตัวเลือกเซิร์ฟเวอร์อยู่ที่ security-guard.js ส่วน loader 000040 (window.__TH267) ตัวเชื่อมอยู่ที่ thai-db.js โปรแกรมเซิร์ฟเวอร์อยู่ที่ server/
 // ขั้นที่ 3 ส่วนที่ 2ค (ผู้บงการสั่ง 23 ธ.ค. 2569 10:27 "ทุกคนใช้เซิร์ฟเวอร์ไทย ถ้าเซิร์ฟเวอร์ไทยล่มให้เกมหยุดรอแล้วกลับเข้าเกมเอง ไม่เด้งกลับ Firebase"): ไฟล์นี้ไม่มีทางสลับไป Firebase อีกแล้ว
 //   เอาออก 3 อย่างของรุ่นทดลอง: ตัวซ่อมที่จดให้ข้ามเซิร์ฟเวอร์ไทย 10 นาที ตัวสลับไปเซิร์ฟเวอร์สำรองเอง (SW267) และตัวกดสลับในเมนู F6
@@ -24,3 +24,36 @@
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const T=T267();if(!T||typeof T.db!=='function'||typeof T.want!=='function')is.push('รอบ 267: ตัวเลือกเซิร์ฟเวอร์หาย');else if(typeof T.url!=='string'||(T.url&&!/^https:\/\//.test(T.url)))is.push('รอบ 267: ที่อยู่เซิร์ฟเวอร์ไทยผิดรูป');else if(typeof T.fb!=='string'||T.fb!==FBB267)is.push('รอบ 267: ที่อยู่ Firebase ของตัวเลือกเซิร์ฟเวอร์ผิด');if(T&&T.url&&!T.on)is.push('รอบ 267: เริ่มเกมโดยไม่ได้ใช้เซิร์ฟเวอร์ไทย');if(typeof A.th267==='function')is.push('รอบ 267: ยังมีตัวกดสลับเซิร์ฟเวอร์ ทั้งที่ทุกเครื่องต้องใช้เซิร์ฟเวอร์ไทย');if(typeof haltGo!=='function'||typeof window.__HALT!=='function')is.push('รอบ 267: หน้าหยุดเกมหรือทางพากลับเข้าเกมหาย เซิร์ฟเวอร์ล่มแล้วเกมจะหยุดรอและกลับเองไม่ได้')}catch(e){is.push('รอบ 267: ตัวตรวจตอนเริ่มของเซิร์ฟเวอร์ไทยพลาด')}});
 }
 //#endregion [game 002800]
+
+//#region [game 002810] รอบ 272 ปุ่ม F1 เช็คปิงของเซิร์ฟเวอร์ ตัวตรวจ ตัวซ่อม ข่าว F5 และคู่มือ U | PG272 A.ping HOOK.pg272
+/* ผู้บงการสั่ง 24 ธ.ค. 2569 03:55 "ให้กด F1 เป็นเช็คปิงของเซิร์ฟเวอร์ว่าเป็นเท่าไหร่ คู่มือปุ่มไปอ่านในคู่มือก็ได้" (กฎเหล็กข้อ 24 docs/rules/standing-orders-r272.md)
+   ปิง = เวลาไปกลับจริงหนึ่งครั้งที่วัดตอนกด (thaiPing ของ thai-db.js ใช้คำสั่ง ping เดิมที่เซิร์ฟเวอร์ตอบทันที ไม่อ่านไม่เขียนฐานข้อมูล) ไม่มีตัวจับเวลาค้าง ไม่ใช้ค่าเก่า
+   กดรัวระหว่างรอคำตอบ = รอผลเดียวกัน ไม่ส่งซ้อน กดใหม่หลังได้ผลแล้ววัดใหม่ทันที ใช้ได้ตอนเดินเอง ตอนเมนูเปิดอยู่ (เมนูไม่ปิด) และในโลกปัจจุบัน
+   คู่มือปุ่มเดิมอยู่ที่คู่มือ U รายการ คู่มือปุ่มทั้งหมด และ Shift ทับ (A.help ตัวเดิม) */
+{const PG={busy:0,t:0,n:0,ms:-1,why:'',bad:0};HOOK.pg272=PG;
+ const PGWAIT=3000,PGSLOW=700,PGOFF='ไม่ได้เชื่อมต่อเซิร์ฟเวอร์',PGNO='เซิร์ฟเวอร์ไม่ตอบ',PGM='กำลังวัดปิง';
+ const pgTxt=ms=>Number.isFinite(ms)&&ms>=0?'ปิง '+Math.max(1,Math.round(ms)):PGNO;
+ const pgSay=t=>{window.__UIN124=performance.now()+60;say(t,1)};/* คำตอบของปุ่ม อ่านในช่องอ่านด่วนแม้คำตอบมาช้ากว่า 0.45 วินาที */
+ const pgMod=()=>{const T=window.__TH267;return T&&T.on&&T.m&&typeof T.m.thaiPing==='function'?T.m:null};
+ A.ping=function(){if(PG.busy&&Date.now()-PG.t<PGWAIT+1000)return;const m=pgMod();if(!m)return pgSay(PGOFF);
+  const n=++PG.n;PG.busy=1;PG.t=Date.now();PG.why='';const w=setTimeout(()=>{if(PG.busy&&PG.n===n)pgSay(PGM)},PGSLOW),end=t=>{clearTimeout(w);if(PG.n!==n)return;PG.busy=0;pgSay(t)};
+  let p;try{p=m.thaiPing(PGWAIT)}catch(e){p=Promise.reject(e)}
+  p.then(ms=>{PG.ms=Number.isFinite(ms)?ms:-1;end(pgTxt(ms))},e=>{PG.ms=-1;PG.why=String(e&&e.message||e).slice(0,60);end(/^timeout/.test(PG.why)?PGNO:PGOFF)}).catch(e=>{PG.bad++;PG.busy=0;bugLog('F1',e)})};
+ const pgKeys=()=>{(window.__GOPEN=window.__GOPEN||{}).keys=()=>A.help()};pgKeys();
+ /* ข่าว F5 และคู่มือ (คัดลอกแบบรอบ 270 ใน radioSystem.js) ลงหลังข่าวรอบ 270 เรียงเลขให้อยู่บนสุดของรอบเก่า */
+ const TT272='เช็คปิง และผู้ตรวจระบบตอบคำถาม รอบ 272',GL272=['กด F1 ฟังปิงของเซิร์ฟเวอร์ ตัวเลขยิ่งน้อยยิ่งลื่น','พิมพ์ถามเรื่องในเกมในแชทโลกหรือแชทแผนที่ ผู้ตรวจระบบตอบทันที ตลอดเวลา','ถามวิธีทำของ ที่หาของ ที่อยู่อสูร สถานที่ และปุ่ม เช่น กระบี่รอยร้าวนภาทำยังไง','โทรศัพท์ เปิดหมวด เสียง คู่มือ และบัญชี แล้วแตะ เช็คปิงของเซิร์ฟเวอร์','คู่มือปุ่มย้ายไปอยู่ในคู่มือ กด U เลือก คู่มือปุ่มทั้งหมด หรือกด Shift กับปุ่มทับ','กดได้ระหว่างเดิน และระหว่างเปิดเมนู เมนูไม่ปิด','ไม่ได้ยินตัวเลข แปลว่าเครื่องยังไม่ได้ต่อกับเซิร์ฟเวอร์ หรือเซิร์ฟเวอร์ไม่ตอบ'];
+ const nOld272=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<272},nReady=()=>{const M=window.__MW;return !!(M&&M.started)&&typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r270')};
+ const nTop=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&nOld272(n)?n.id:0)),nGet=()=>NEWS.find(n=>n&&n.gd==='r272');
+ const nPut272=()=>{if(!nReady())return 0;const o=nGet(),mx=nTop(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-24',c:[C_SYS],gd:'r272',h:'รอบ 272: กด F1 เช็คปิง และผู้ตรวจระบบตอบคำถามในแชท',b:GL272.slice(0,5)});return 1};
+ const gOpen272=()=>menu('คู่มือ '+TT272,GL272.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
+ const gPut272=()=>{let f=0;const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r272!==gOpen272){G0.r272=gOpen272;f++}const GX=window.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT272)){GX.push([TT272,GL272.slice()]);f++}return f};
+ const pgBad=()=>{const o=[];if(typeof A.ping!=='function')o.push('คำสั่งเช็คปิงหาย');if(KEYS.F1!=='ping')o.push('ปุ่ม F1 ไม่ได้เช็คปิง');if(KEYS['S+/']!=='help'||typeof A.help!=='function'||!(window.__GOPEN&&typeof window.__GOPEN.keys==='function'))o.push('เปิดคู่มือปุ่มไม่ได้');if(!MAIN.some(x=>x&&x[1]==='F1'&&/ปิง/.test(x[0])))o.push('ปุ่มเช็คปิงไม่อยู่ในเมนูโทรศัพท์');return o};
+ CHK.push(()=>{const o=[];try{pgBad().forEach(t=>o.push('รอบ 272: '+t));if(PG.busy&&Date.now()-PG.t>PGWAIT+6000)o.push('รอบ 272: เช็คปิงค้าง');const T=window.__TH267;if(T&&T.on&&T.m&&typeof T.m.thaiPing!=='function')o.push('รอบ 272: ตัวเชื่อมเซิร์ฟเวอร์ไม่มีคำสั่งวัดปิง');
+   if(nReady()&&Date.now()-window.__MW.started>15000){const n=nGet();if(!n||n.id<=nTop(n))o.push('รอบ 272: ข่าวรอบ 272 ไม่อยู่บนสุดของรอบเก่า');if(!window.__GOPEN||window.__GOPEN.r272!==gOpen272)o.push('รอบ 272: คู่มือรอบ 272 หาย')}}catch(e){o.push('รอบ 272: ตัวตรวจเช็คปิงทำงานพลาด')}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(KEYS.F1!=='ping'&&typeof A.ping==='function'){KEYS.F1='ping';fx.push(['pg272k','ปุ่ม F1 เพี้ยน ตั้งกลับเป็นเช็คปิง'])}if(KEYS['S+/']!=='help'){KEYS['S+/']='help';fx.push(['pg272h','ปุ่มคู่มือปุ่มเพี้ยน ตั้งใหม่'])}
+   if(!window.__GOPEN||typeof window.__GOPEN.keys!=='function'){pgKeys();fx.push(['pg272g','ทางเปิดคู่มือปุ่มในคู่มือหาย ใส่คืน'])}if(PG.busy&&Date.now()-PG.t>PGWAIT+2000){PG.busy=0;fx.push(['pg272b','เช็คปิงค้าง ปลดแล้ว'])}
+   nPut272();gPut272()});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{pgBad().forEach(t=>is.push('รอบ 272: '+t));if(pgTxt(34.6)!=='ปิง 35'||pgTxt(0.2)!=='ปิง 1'||pgTxt(NaN)!==PGNO||pgTxt(-5)!==PGNO)is.push('รอบ 272: ข้อความปิงผิด')}catch(e){is.push('รอบ 272: ตัวตรวจตอนเริ่มของเช็คปิงทำงานพลาด')}});
+ setTimeout(()=>{try{nPut272();gPut272()}catch(e){bugLog('ข่าวรอบ 272',e)}},6000);
+}
+//#endregion [game 002810]

@@ -246,7 +246,7 @@
         ".read": "auth != null && (auth.uid === $to || auth.uid === 'S8JVZuZeDTMN9pjXIbksw93gT5h1')",
         ".validate": "$to.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren()",
         "$from": {
-          ".write": "auth != null && ((auth.uid === $from && !root.child('ban/'+auth.uid).exists()) || (auth.uid === $to && !newData.exists()) || auth.uid === 'S8JVZuZeDTMN9pjXIbksw93gT5h1')",
+          ".write": "auth != null && (((auth.uid === $from || ($from.beginsWith(auth.uid + '_') && $from.matches(/_[0-4][0-9]$/))) && !root.child('ban/'+auth.uid).exists()) || (auth.uid === $to && !newData.exists()) || auth.uid === 'S8JVZuZeDTMN9pjXIbksw93gT5h1')",
           ".validate": "$from.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['n','m','t'])",
           "n": {
             ".validate": "newData.isString() && newData.val().length <= 24"

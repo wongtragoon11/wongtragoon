@@ -1,7 +1,7 @@
 {
  "files": {
-  "src/game/security-guard.js": "079aab3e66a188fa2ef963c39be1236364e9afa79d9b9c8c7978083a84252e81",
-  "firebase.rules": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
+  "src/game/security-guard.js": "0dbd8287112003596c3f2c6fbc186f4ecbf6d5871d1e34472748b544cb102bb5",
+  "firebase.rules": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
  "history": [
@@ -100,6 +100,44 @@
      "file": "src/game/security-guard.js",
      "from": "909783fa68b9052a729aa4c5d139d95cdd7487cbfff297f5a79b8d4d66474cbd",
      "to": "079aab3e66a188fa2ef963c39be1236364e9afa79d9b9c8c7978083a84252e81"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T19:19:52.159Z",
+   "reason": "ผู้บงการ 24 ธ.ค. 2569 02:18 ตอบ อนุญาต ต่อคำถาม: อนุญาตให้แก้ไฟล์ security-guard.js เรื่องคิวส่งแชตโลก แชตแผนที่ และข้อความส่วนตัว กับไฟล์ firebase.rules เรื่องช่องเก็บข้อความส่วนตัว (รอบ 271 แก้เฉพาะ security-guard.js ส่วนคิวส่งแชตโลกและแชตแผนที่)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "079aab3e66a188fa2ef963c39be1236364e9afa79d9b9c8c7978083a84252e81",
+     "to": "c2dbbbc15c9c11080f59afa03d6cda1af57923102642e55a9886440679114ed6"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T19:31:41.667Z",
+   "reason": "ผู้บงการ 24 ธ.ค. 2569 02:18 ตอบ อนุญาต ต่อคำถาม: อนุญาตให้แก้ไฟล์ security-guard.js เรื่องคิวส่งแชตโลก แชตแผนที่ และข้อความส่วนตัว กับไฟล์ firebase.rules เรื่องช่องเก็บข้อความส่วนตัว (รอบ 271 ส่วนข้อความส่วนตัว ช่องหมุนเวียน 50 ช่อง)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "c2dbbbc15c9c11080f59afa03d6cda1af57923102642e55a9886440679114ed6",
+     "to": "019246a881feb850be78ebb70a94f2095a9bd759b2758636514cbd7526267e0a"
+    },
+    {
+     "file": "firebase.rules",
+     "from": "05bf21faf6cd6b987f3f41eb5f6d8d3a024270b8a9f8cbf9761e531a03aef903",
+     "to": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T20:11:17.704Z",
+   "reason": "ผู้บงการ 24 ธ.ค. 2569 02:18 ตอบ อนุญาต ต่อคำถาม: อนุญาตให้แก้ไฟล์ security-guard.js เรื่องคิวส่งแชตโลก แชตแผนที่ และข้อความส่วนตัว กับไฟล์ firebase.rules เรื่องช่องเก็บข้อความส่วนตัว (รอบ 271 คิวแชทเต็มให้บอกผู้ส่ง)",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "019246a881feb850be78ebb70a94f2095a9bd759b2758636514cbd7526267e0a",
+     "to": "0dbd8287112003596c3f2c6fbc186f4ecbf6d5871d1e34472748b544cb102bb5"
     }
    ]
   }

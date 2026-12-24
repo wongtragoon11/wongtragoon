@@ -9,8 +9,10 @@ const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
 const { TokenVerifier, AuthError } = require('./auth');
+const inbox = require('./inbox'), watch = require('./watch');
 
 const VERSION = '267.1';
+const DEFAULT_HOT = ['giftall']; // ของขวัญและประกาศถึงทุกคน ราว 5,000 รายการ ทุกเครื่องขอใหม่ทุกครั้งที่เข้าเกมหรือเปิดหน้าจอกลับมา (วัดจริง 24 ธ.ค. 2569: อ่านจากดิสก์ครั้งละ 100 ถึง 296 มิลลิวินาที ระหว่างนั้นทุกคนรอ)
 const DEFAULT_MEM = ['presence', 'online', 'boom', 'bossdmg', 'voice', 'pvp', 'worldchat', 'mapchat'];
 const PUSH_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
 let lastPushT = 0; const lastRand = [];
@@ -32,14 +34,17 @@ function toWire(v) {
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
-    memTops: DEFAULT_MEM, flushMs: 25, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, flushMs: 25, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
     trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now, deflate: false,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
-  const store = new Store({ file: o.dataFile, memTops: o.memTops });
+  const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
   const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false, wIn: 0, wOut: 0 };
+
+  // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
+  const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
 
   // ---------- คิวส่งออกของแต่ละเครื่อง ----------
   // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
@@ -63,7 +68,7 @@ function createServer(opt) {
     };
     return c;
   }
-  const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); for (const c of d) flush(c); }, o.flushMs);
+  const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); }, o.flushMs);
   const beat = setInterval(() => {
     const now = Date.now();
     for (const c of S.conns) {
@@ -90,7 +95,7 @@ function createServer(opt) {
     if (m === null || typeof m !== 'object' || !Number.isInteger(m.i)) { try { c.ws.close(1008, 'bad message'); } catch (e) { } return; }
     if (m.o === 'auth') {
       c.busy = true;
-      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) handle(c, c.wait.shift()); });
+      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) run(c, c.wait.shift()); });
       return;
     }
     if (c.auth && c.authExp + 30000 < o.now()) { c.auth = null; c.push('{"x":"authexp"}', true); }
@@ -118,6 +123,7 @@ function createServer(opt) {
       o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
     }
   }
+  const run = (c, m) => timed(m && m.o, () => handle(c, m), m && m.p);
   function onMsg(c, data, isBinary) {
     if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
     const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
@@ -126,7 +132,7 @@ function createServer(opt) {
     let m; try { m = JSON.parse(data.toString('utf8')); } catch (e) { try { c.ws.close(1007, 'bad json'); } catch (x) { } return; }
     const L = Array.isArray(m) ? m : [m];
     if (L.length > 200) { try { c.ws.close(1008, 'too many'); } catch (e) { } return; }
-    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else handle(c, x); }
+    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else run(c, x); }
   }
 
   // ---------- REST ----------
@@ -172,7 +178,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; }
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -207,7 +213,7 @@ function createServer(opt) {
         if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0;
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); c.out.clear();
-        try { engine.drop(c); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
+        try { timed('drop', () => engine.drop(c)); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
       });
       c.push('{"h":1,"now":' + o.now() + ',"v":' + JSON.stringify(VERSION) + '}', true);
     });
@@ -230,8 +236,8 @@ if (require.main === module) {
   const dataDir = E.TH_DATA_DIR || path.join(__dirname, '..', 'data');
   if (E.TH_TEST_AUTH === '1' && !['127.0.0.1', 'localhost', '::1'].includes(E.TH_HOST || '127.0.0.1')) { console.error('ห้ามเปิดโหมดบัตรทดสอบบนเครื่องที่รับการเชื่อมต่อจากภายนอก'); process.exit(2); }
   if (E.TH_MEMORY_ONLY !== '1') fs.mkdirSync(dataDir, { recursive: true });
-  const log = (...a) => console.log(new Date().toISOString(), ...a);
-  const srv = createServer({
+  let srv = null; const log = (...a) => { console.log(new Date().toISOString(), ...a); if (srv && srv.S.watch && /error|ผิดพลาด|ไม่ได้จับ/.test(String(a[0]))) srv.S.watch.onErr(a.join(' ')); };
+  srv = createServer({
     port: num('TH_PORT', 8080), host: E.TH_HOST || '127.0.0.1', dataFile: E.TH_MEMORY_ONLY === '1' ? null : path.join(dataDir, 'game.db'),
     rulesFile: E.TH_RULES || path.join(__dirname, '..', '..', 'firebase.rules'), projectId: E.TH_PROJECT_ID || 'wongtragoon-6123',
     memTops: E.TH_MEM_TOPS ? E.TH_MEM_TOPS.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_MEM,
@@ -239,6 +245,8 @@ if (require.main === module) {
     trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log, deflate: E.TH_DEFLATE === '1',
   });
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
+  if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
+  if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });

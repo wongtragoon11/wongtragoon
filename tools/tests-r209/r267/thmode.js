@@ -34,10 +34,12 @@ function html(s) { if (!marked(s)) { if (MODE === '2') throw new Error('thmode: 
 function blank(s) { return marked(s) ? s.replace(MARK, "const TH267_URL='';/*ipo-th267*/") : s; }
 // ไฟล์เกมยังมีที่อยู่เครื่องจริงอยู่หรือไม่ (ไม่ว่าง และยังไม่ถูกแทนด้วยที่อยู่ทดสอบ) ตัวเปิดเกมของชุดทดสอบทุกตัวต้องเช็กก่อนเปิด
 const real = s => { const m = /const TH267_URL='([^']*)';\/\*ipo-th267\*\//.exec(String(s)); return !!(m && m[1]); };
+// รอบ 272: หน่วงเน็ตของเครื่องเดียว ทั้งขาไปและขากลับ ขาละ ms มิลลิวินาที (เน็ตจริงมีเวลาเดินทาง เครื่องทดสอบไม่มี) lag(H, ctx, 0) เลิกหน่วง ลำดับข้อความคงเดิม
+function lag(H, ctx, ms) { const c = H.thCut && H.thCut.get(ctx); if (!c) throw new Error('thmode: ไม่รู้จักเครื่องนี้'); c.lag = Math.max(0, +ms || 0); }
 function cut(H, ctx, off) { const c = H.thCut && H.thCut.get(ctx); if (!c) throw new Error('thmode: ไม่รู้จักเครื่องนี้'); c.off = !!off; if (c.off) for (const k of [...c.socks]) k(); }
 async function attach(H, ctx) {
   const port = () => H.th.port, own = ownSel(H.html); // own = ไฟล์เกมมีตัวเลือกเซิร์ฟเวอร์และถูกใส่ที่อยู่เซิร์ฟเวอร์ทดสอบแล้ว ตัวเลือกในเกมทำงานเอง
-  const net = { off: false, socks: new Set() }; (H.thCut = H.thCut || new Map()).set(ctx, net);
+  const net = { off: false, lag: 0, socks: new Set() }; (H.thCut = H.thCut || new Map()).set(ctx, net);
   if (own && process.env.IPO_TH_OPT !== '0') await ctx.addInitScript("try{if(!sessionStorage.getItem('th_t_once')){sessionStorage.setItem('th_t_once','1');localStorage.setItem('ipo_th267','1')}}catch(e){}"); // โหมด 2: เครื่องทดสอบอยู่ในกลุ่มที่เปิดใช้เซิร์ฟเวอร์ไทย (เหมือนผู้เล่นที่เปิดเกมด้วย ?th=1 มาแล้ว)
   await ctx.addInitScript("(()=>{const AU=window.__FFB_AUTH;if(!AU)return;let cu=AU.currentUser;const fix=v=>{if(v)v.getIdToken=async()=>'t.'+v.uid;return v};Object.defineProperty(AU,'currentUser',{configurable:true,get(){return cu},set(v){cu=fix(v)}});fix(cu)})()");
   if (!own) {
@@ -57,15 +59,15 @@ async function attach(H, ctx) {
   await ctx.route(/^https:\/\/th\.test\//, rest);
   if (MODE !== '2') await ctx.route(/^https:\/\/[a-z0-9-]+\.firebaseio\.com\//, rest);
   await ctx.routeWebSocket(/^wss:\/\/th\.test\/ws/, ws => {
-    let up; const q = []; let open = false, dead = false;
+    let up; const q = []; let open = false, dead = false; const dly = f => net.lag > 0 ? void setTimeout(f, net.lag) : f();
     if (net.off) { try { ws.close({ code: 1006 }); } catch (x) { } return; }
     try { up = new WebSocket('ws://127.0.0.1:' + port() + '/ws'); } catch (e) { try { ws.close({ code: 1011 }); } catch (x) { } return; }
     const kill = () => { net.socks.delete(kill); if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } try { up.close(); } catch (x) { } }; net.socks.add(kill);
     up.onopen = () => { open = true; for (const m of q.splice(0)) up.send(m); };
-    up.onmessage = e => { if (!dead) try { ws.send(e.data); } catch (x) { } };
+    up.onmessage = e => dly(() => { if (!dead) try { ws.send(e.data); } catch (x) { } });
     up.onclose = up.onerror = () => { net.socks.delete(kill); if (dead) return; dead = true; try { ws.close({ code: 1006 }); } catch (x) { } };
-    ws.onMessage(m => { if (dead) return; if (open) up.send(m); else q.push(m); });
+    ws.onMessage(m => dly(() => { if (dead) return; if (open) up.send(m); else q.push(m); }));
     ws.onClose(() => { net.socks.delete(kill); dead = true; try { up.close(); } catch (x) { } });
   });
 }
-module.exports = { boot, attach, html, blank, cut, marked, real, ownSel, BASE, MARK, MODE };
+module.exports = { boot, attach, html, blank, cut, lag, marked, real, ownSel, BASE, MARK, MODE };

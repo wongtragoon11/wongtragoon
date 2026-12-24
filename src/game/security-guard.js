@@ -917,20 +917,25 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
  const PM={unsubs:[],failed:false,busy:false,lastSend:0,seen:{},on:false,from:new Map()};/* รอบ 263 (ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องตอบกลับข้อความส่วนตัว 21 ธ.ค. 2569 22:54): from จำรหัสผู้ส่งจริงของข้อความส่วนตัวที่เข้ามา บรรทัดในประวัติแชทต่อ id กับชื่อ ไม่เกิน 100 บรรทัด อ่านผ่าน HOOK.pm28.who ให้ปุ่ม Delete ตอบกลับถึงคนส่งจริง ไม่เดาจากชื่อ */
  const pushPriv=(line,id,n)=>{S.chat[4].push(line);S.chat[0].push(line);if(S.chat[4].length>100)S.chat[4].shift();if(S.chat[0].length>100)S.chat[0].shift();if(id){try{PM.from.delete(line);PM.from.set(line,{id:String(id),n:String(n||'')});while(PM.from.size>100)PM.from.delete(PM.from.keys().next().value)}catch(e){}}};
  const lvTxt=v=>v.lv==null?'ไม่ทราบระดับ':realmName(Math.max(0,Math.min(R.length-1,v.lv)));
+ /* รอบ 271 (B271-03 ผู้บงการอนุญาตแก้ไฟล์นี้และ firebase.rules เรื่องช่องเก็บข้อความส่วนตัว 24 ธ.ค. 2569 02:18): เดิมหนึ่งคู่มีช่องเดียว pm/{ผู้รับ}/{ผู้ส่ง} ข้อความถัดไปทับข้อความที่ยังไม่อ่าน
+    ตอนนี้ข้อความคุยใช้ช่องหมุนเวียน 50 ช่อง pm/{ผู้รับ}/{ผู้ส่ง}_00 ถึง _49 เลขช่องจำในเซฟ S.pmSl ช่องเดิมเหลือไว้ให้ระบบส่งของและคำสั่งสำนัก เซิร์ฟเวอร์ที่ยังใช้กฎเก่าปฏิเสธช่องใหม่ จะถอยไปช่องเดิมเอง */
+ const pmFrom=k=>String(k).replace(/_[0-4][0-9]$/,'');
+ const pmPut=async(toId,v)=>{const rd=MP.rt,u=MP.auth.currentUser.uid,b='pm/'+toId+'/'+u;let k=Number.isInteger(S.pmSl)&&S.pmSl>=0&&S.pmSl<50?S.pmSl:0;S.pmSl=(k+1)%50;
+  try{await rd.set(rd.ref(MP.rdb,b+'_'+String(k).padStart(2,'0')),v);PM.slot=1}catch(e){if(!isPerm(e))throw e;await rd.set(rd.ref(MP.rdb,b),v);PM.slot=0}};
  const sendPM=async(to,text)=>{
-  text=String(text||'').trim().slice(0,2000);if(!text)return say('ยกเลิก');if(text.length>120&&text.charAt(0)!=='\u2063'){const P=chatSplit(text,120);text=P[0];P.slice(1).forEach((p,k)=>setTimeout(()=>{try{sendPM(to,p)}catch(e){}},(k+1)*1200))}
+  text=String(text||'').trim().slice(0,1000);if(!text)return say('ยกเลิก');
   if(PM.failed)return say(DEVM(PERM_PM),1);
   try{
    if(!(await init()))return say('ส่งไม่สำเร็จ ยังเชื่อมต่อเซิร์ฟเวอร์ไม่เสร็จ',1);
-   const u=MP.auth.currentUser;if(!u)return;const rd=MP.rt;
-   await rd.set(rd.ref(MP.rdb,'pm/'+to.id+'/'+u.uid),{n:String(S.pname||'ผู้ฝึกตน').slice(0,20),m:text,t:rd.serverTimestamp()});
+   if(!MP.auth.currentUser)return;
+   for(const p of chatSplit(text,120))await pmPut(to.id,{n:String(S.pname||'ผู้ฝึกตน').slice(0,20),m:p,t:MP.rt.serverTimestamp()});/* ส่งครบทุกท่อนก่อนจึงบอกว่าส่งแล้ว ครั้งเดียว */
    PM.lastSend=Date.now();PM.ok=1;sendBlip();pushPriv('[ส่วนตัว] ถึง '+to.n+': '+text);say('ส่งข้อความส่วนตัวถึง '+to.n+' แล้ว',1);
   }catch(e){
-   if(isPerm(e)&&PM.ok){say('เซิร์ฟเวอร์ยังจำกัดความถี่ข้อความส่วนตัว ข้อความนี้ไม่ถูกส่ง รอสักครู่แล้วส่งใหม่',1)}else if(isPerm(e)){PM.failed=true;say(DEVM(PERM_PM),1)}else say('ส่งข้อความส่วนตัวไม่สำเร็จ ลองใหม่ภายหลัง',1);
+   if(isPerm(e)&&PM.ok){say('ข้อความส่วนตัวไม่ถูกส่ง ลองส่งใหม่',1)}else if(isPerm(e)){PM.failed=true;say(DEVM(PERM_PM),1)}else say('ส่งข้อความส่วนตัวไม่สำเร็จ ลองใหม่ภายหลัง',1);
    devErr('MP pm send',e);
   }};
  const detachPM=()=>{try{PM.unsubs.forEach(f=>f())}catch(e){}PM.unsubs=[];PM.on=false};
-  CHK.push(()=>{const o=[];if(!online()||window.__MP_OFF)return o;
+  CHK.push(()=>{const o=[];if(S.pmSl!==undefined&&!(Number.isInteger(S.pmSl)&&S.pmSl>=0&&S.pmSl<50)){S.pmSl=0;o.push('ข้อความส่วนตัว: เลขช่องผิด ตั้งใหม่แล้ว')}if(!online()||window.__MP_OFF)return o;
    if(PM.unsubs.length>2)o.push('ออนไลน์: ตัวฟังข้อความส่วนตัวซ้อนกัน '+PM.unsubs.length);
    if(PM.on!==(PM.unsubs.length>0))o.push('ออนไลน์: สถานะข้อความส่วนตัวไม่ตรงตัวฟัง');
    if(PM.failed)o.push('ออนไลน์: ข้อความส่วนตัวหยุดทำงาน');
@@ -944,11 +949,13 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    if(PM.on||document.hidden)return;
    const rd=MP.rt,u=MP.auth.currentUser;if(!u)return;
    const r=rd.ref(MP.rdb,'pm/'+u.uid);
-   const h=snap=>{
-    const v=snap.val();if(!v||typeof v.m!=='string'||!v.m||typeof v.t!=='number')return;
-    const id=snap.key;
-    rd.remove(rd.ref(MP.rdb,'pm/'+u.uid+'/'+id)).catch(()=>{});
-    if((PM.seen[id]||0)>=v.t)return;PM.seen[id]=v.t;
+   /* รอบ 271: ข้อความค้างหลายช่องมาพร้อมกัน เก็บ 60 มิลลิวินาทีแล้วเรียงตามเวลาที่ส่ง */
+   let buf=[],bt=0;const h=snap=>{const v=snap.val();if(!v||typeof v.m!=='string'||!v.m||typeof v.t!=='number')return;buf.push([snap.key,v]);
+    if(!bt)bt=setTimeout(()=>{const L=buf;buf=[];bt=0;L.sort((a,b)=>a[1].t-b[1].t);L.forEach(x=>{try{h1(x[0],x[1])}catch(e){devErr('MP pm recv',e)}})},60)};
+   const h1=(key,v)=>{
+    const id=pmFrom(key);
+    rd.remove(rd.ref(MP.rdb,'pm/'+u.uid+'/'+key)).catch(()=>{});
+    if((PM.seen[key]||0)>=v.t)return;PM.seen[key]=v.t;
     try{const xf=window.__XF&&window.__XF.pm;if(xf&&xf(id,v))return}catch(e){bugLog('ส่งของ',(e&&e.message)||String(e))}/* ข้อความระบบส่งของ/ขอเก็บของ ไม่แสดงเป็นแชท (รอบที่ 18: เดิมเรียก XFpm ตรงๆ แต่ XFpm อยู่ในบล็อกแชทแมพ เรียกจากตรงนี้ไม่ถึง ผู้รับจึงไม่เคยได้ของ ตอนนี้เรียกผ่าน window.__XF) */
     if(v.m.charAt(0)==='⁣'&&v.m.charAt(1)==='X')return;/* ข้อความระบบที่ยังจัดการไม่ได้ ไม่อ่านออกเป็นแชท */
     const jm=window.__VMIN?window.__VMIN('p',id,v.n,chatJoin('p',String(v.n||''),v.m),v.t):chatJoin('p',String(v.n||''),v.m);if(jm==null)return;/* รอบ 174: ข้อความเสียง */const age=Math.max(0,srvNow()-v.t),pn=String(v.n||'ผู้ฝึกตน').slice(0,20),base='[ส่วนตัว] '+pn+': '+jm.slice(0,2000);
@@ -975,7 +982,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    if(x.a==='card'){mode='play';return HOOK.tg9?HOOK.tg9.info(v):say('ยังดูข้อมูลไม่ได้')}/* รอบ 159 */
    if(x.a==='pm'){ask('พิมพ์ข้อความส่วนตัวถึง '+v.n,txt=>{mode='play';sendPM(v,txt)});return}
    say(x.t,1)}})};
- HOOK.pm28={send:(to,t)=>sendPM(to,t),fetch:m=>fetchOnline(m),who:s=>{const r=PM.from.get(String(s));return r?{id:r.id,n:r.n}:null}};/* รอบ 196: ให้รายชื่อสหายส่งข้อความส่วนตัวและดูตำแหน่งผ่านของเดิม */
+ HOOK.pm28={put:(id,v)=>pmPut(id,v),send:(to,t)=>sendPM(to,t),fetch:m=>fetchOnline(m),who:s=>{const r=PM.from.get(String(s));return r?{id:r.id,n:r.n}:null}};/* รอบ 196: ให้รายชื่อสหายส่งข้อความส่วนตัวและดูตำแหน่งผ่านของเดิม */
  A.whoOn=async function(){
   if(window.__MP_OFF||!online())return say('ตอนนี้ออฟไลน์ มีเจ้าอยู่คนเดียว');
   try{
@@ -1584,14 +1591,15 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
    }catch(e){detachW();devErr('MP world attach',e);}
    finally{W.busy=false}
   };
-  const sendW=async text=>{
+  const sendW=async(text,q)=>{
    try{
     if(!(await init()))return say('ส่งแชทโลกไม่สำเร็จ ยังเชื่อมต่อเซิร์ฟเวอร์ไม่เสร็จ',1);
     const u=MP.auth.currentUser;if(!u)return;
     const rd=MP.rt,rf=rd.ref(MP.rdb,'worldchat/'+u.uid);
     await rd.set(rf,{n:String(S.pname||'ผู้ฝึกตน').slice(0,20),tt:String((window.__CS100&&window.__CS100.tt&&window.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90),m:text,t:rd.serverTimestamp()});W.ok=1;
-    rd.onDisconnect(rf).remove().catch(()=>{});
+    rd.onDisconnect(rf).remove().catch(()=>{});return true;
    }catch(e){
+    if(q&&isPerm(e)&&W.ok)return 'rate';/* รอบ 271: ส่งผ่านคิว ตัวคิวลองใหม่เอง */
     if(isPerm(e)&&W.ok){say('เซิร์ฟเวอร์ยังจำกัดความถี่แชทโลก ข้อความนี้ไม่ถูกส่ง รอสักครู่แล้วส่งใหม่',1)}else if(isPerm(e)){W.failed=true;say(DEVM(PERM_W),1)}else say('ส่งแชทโลกไม่สำเร็จ ลองใหม่ภายหลัง',1);
     devErr('MP world send',e);
    }
@@ -1601,7 +1609,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
     const rd=MP.rt,rf=rd.ref(MP.rdb,'worldchat/'+u.uid);await rd.set(rf,{n:String(S.pname||'ผู้ฝึกตน').slice(0,20),m:t,t:rd.serverTimestamp()});rd.onDisconnect(rf).remove().catch(()=>{});
     const line='[ประกาศโลก] '+t.slice(ANNP.length);S.chat[1].push(line);S.chat[0].push(line);trimC();HOOK.annN=(HOOK.annN|0)+1;return true}
    catch(e){if(tries<2&&isPerm(e)){await new Promise(r=>setTimeout(r,2000));return HOOK.wAnn(text,tries+1)}HOOK.annErr=(HOOK.annErr|0)+1;return false}};
-  const send=async text=>{
+  const send=async(text,q)=>{
    try{
     if(!(await init()))return say('ส่งแชทแมพไม่สำเร็จ ยังเชื่อมต่อเซิร์ฟเวอร์ไม่เสร็จ',1);
     const u=MP.auth.currentUser;if(!u)return;
@@ -1611,8 +1619,9 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
     const rf=rd.ref(MP.rdb,'mapchat/'+zk+'/'+u.uid);
     await rd.set(rf,{n:String(S.pname||'ผู้ฝึกตน').slice(0,20),tt:String((window.__CS100&&window.__CS100.tt&&window.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90),m:text,t:rd.serverTimestamp()});CM.ok=1;
     rd.onDisconnect(rf).remove().catch(()=>{});
-    CM.sentZ=zk;try{if(window.__FOLCHAT)window.__FOLCHAT(String(S.pname||''),text,z.id)}catch(e){}try{if(window.__NPCCHAT108)window.__NPCCHAT108('map',text,z.id)}catch(e){}
+    CM.sentZ=zk;try{if(window.__FOLCHAT)window.__FOLCHAT(String(S.pname||''),text,z.id)}catch(e){}try{if(window.__NPCCHAT108)window.__NPCCHAT108('map',text,z.id)}catch(e){}return true;
    }catch(e){
+    if(q&&isPerm(e)&&CM.ok)return 'rate';/* รอบ 271 */
     if(isPerm(e)&&CM.ok){say('เซิร์ฟเวอร์ยังจำกัดความถี่แชทแมพ ข้อความนี้ไม่ถูกส่ง รอสักครู่แล้วส่งใหม่',1)}else if(isPerm(e)){CM.failed=true;say(DEVM(PERM_MSG),1)}else say('ส่งแชทแมพไม่สำเร็จ ลองใหม่ภายหลัง',1);
     devErr('MP chat send',e);
    }
@@ -1762,6 +1771,15 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
   HOOK.xfItems=()=>{try{const z=zoneAt(S.x,S.y);if(!z)return[];return Object.keys(XF.rg).map(k=>XF.rg[k]).filter(r=>r&&I[r.id]&&(zoneAt(r.x,r.y)||{}).id===z.id).map(r=>({r,x:r.x,y:r.y,n:'ของตกพื้น '+shortN(r.id)+(r.q>1?' x'+r.q:'')}))}catch(e){return[]}};
   HOOK.xfAlive=r=>{try{return !!(r&&XF.rg[r.k])}catch(e){return false}};
   window.__XF={XF,give:()=>A.give(),pm:XFpm,map:XFmap};
+  /* รอบ 271: คิวส่งแชทโลก (w) และแชทแมพ (m) กฎฐานข้อมูลมีช่องเดียวต่อคน รับข้อความใหม่ได้เมื่อห่างจากข้อความก่อน 1.5 วินาที (โลก) 1 วินาที (แมพ) */
+  const CQ271={w:{q:[],busy:0,last:0,gap:1650,bt:0},m:{q:[],busy:0,last:0,gap:1150,bt:0},sent:0,retry:0,drop:0};window.__CQ271=CQ271;
+  const cq271=k=>{const c=CQ271[k];if(!c||c.busy||!c.q.length)return;c.busy=1;c.bt=Date.now();
+   setTimeout(async()=>{const it=c.q[0];let r=false;try{r=await (k==='w'?sendW:send)(it.p,1)}catch(e){r=false}
+    c.last=Date.now();
+    if(r==='rate'&&it.n<3){it.n++;CQ271.retry++}
+    else{c.q.shift();if(r===true)CQ271.sent++;else{CQ271.drop++;if(r==='rate')say('ข้อความแชทไม่ถูกส่ง ส่งใหม่อีกครั้ง',1)}}
+    c.busy=0;c.bt=0;cq271(k)},Math.max(0,c.last+c.gap-Date.now()))};
+  CHK.push(()=>{const o=[];try{['w','m'].forEach(k=>{const c=CQ271[k];if(!c||!Array.isArray(c.q)||!Number.isFinite(c.last)||!Number.isFinite(c.gap))return o.push('คิวแชท: ข้อมูลคิว '+k+' เสีย');if(c.q.length>30)o.push('คิวแชท: คิว '+k+' ยาวเกิน 30');if(c.busy&&c.bt&&Date.now()-c.bt>45000){c.busy=0;c.bt=0;o.push('คิวแชท: คิว '+k+' ค้างเกิน 45 วินาที ปลดให้แล้ว');try{cq271(k)}catch(e){}}})}catch(e){o.push('คิวแชท: ตัวตรวจพัง '+e.message)}return o});
   const _msg=msg;
   msg=function(c,t){
    if(c!==1&&c!==2)return _msg(c,t);
@@ -1769,7 +1787,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
    const text=String(t).replace(w?/^\[โลก\] คุณ: /:/^\[แผนที่\] คุณ: /,'').slice(0,2000);if(!w){const zz=zoneAt(S.x,S.y),z=zz?zz.id:'';if((z==='ps_in'||/^bd_(sh|hm|hr)/.test(z))){_msg(c,t);trimC();return say('อยู่ในที่ส่วนตัว แชทแผนที่ไม่มีใครได้ยิน ใช้แชทโลก (กด \\) หรือข้อความส่วนตัวแทน',1)}}
    const on=online()&&!window.__MP_OFF&&!st.failed;
    _msg(c,t);trimC();/* รอบ 95: เสียงส่งข้อความเล่นใน msg ตัวหลักแล้ว (chSend) */
-   if(on){st.lastSend=Date.now();chatSplit(text,max).forEach((p,k)=>setTimeout(()=>{try{(w?sendW:send)(p)}catch(e){}},k*1200))}/* ข้อความยาวเกินหนึ่งท่อน ส่งต่อกันเป็นท่อนๆ อัตโนมัติ */
+   if(on){st.lastSend=Date.now();const c9=CQ271[w?'w':'m'];let f9=0;chatSplit(text,max).forEach(p=>{if(c9.q.length<30)c9.q.push({p,n:0});else{CQ271.drop++;f9=1}});cq271(w?'w':'m');if(f9)say('แชทค้างส่งเต็ม ข้อความนี้ส่งไม่ครบ รอสักครู่',1)}/* รอบ 271 (B271-01): เดิมส่งท่อนห่างกัน 1.2 วินาที แต่กฎฐานข้อมูลรับห่างกัน 1.5 วินาที (แชทโลก) ท่อนถัดไปและข้อความที่ส่งติดกันจึงถูกปฏิเสธ ตอนนี้เข้าคิว ส่งทีละข้อความตามลำดับ ถูกปฏิเสธเพราะถี่ลองใหม่ได้ 3 ครั้ง *//* ข้อความยาวเกินหนึ่งท่อน ส่งต่อกันเป็นท่อนๆ อัตโนมัติ */
    else if(st.failed)say(DEVM(w?PERM_W:PERM_MSG),1);
    else say('ออฟไลน์ ข้อความ'+(w?'แชทโลก':'แชทแมพ')+'เห็นเฉพาะตัวเอง',1)
   };
@@ -2867,7 +2885,7 @@ try{(()=>{
  setInterval(()=>{try{if(canChat()){chAttach();if(CH.n===1&&!CH.said&&CH.L.length){CH.said=1;say('มีข้อความถึงผู้ดูแลค้างอยู่ '+CH.L.length+' ข้อความ กด Shift F7 เปิดอ่าน',1)}}else if(CH.sub&&CH.off){try{CH.off()}catch(e){}CH.sub=0;CH.n=0}}catch(e){}},4000);
  const reply=x=>ask('พิมพ์คำตอบถึง '+x.n+' ไม่เกิน 120 ตัวอักษร (ส่งเป็นข้อความส่วนตัว)',async v=>{mode='play';const m=String(v||'').replace(/[<>]/g,'').trim().slice(0,120);if(!m)return say('ยกเลิก');
   try{const M=MPx();if(!M)return say('ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์');const u=M.auth.currentUser.uid;if(x.u===u)return say('ตอบตัวเองไม่ได้');
-   await M.rt.set(M.rt.ref(M.rdb,'pm/'+x.u+'/'+u),{n:('ผู้ดูแลเกม '+(gm()?'':nm24(AD.me&&AD.me.n||S.pname))).trim().slice(0,20),m,t:M.rt.serverTimestamp()});
+   await HOOK.pm28.put(x.u,{n:('ผู้ดูแลเกม '+(gm()?'':nm24(AD.me&&AD.me.n||S.pname))).trim().slice(0,20),m,t:M.rt.serverTimestamp()});
    try{await M.rt.remove(M.rt.ref(M.rdb,'admchat/'+x.u+'/'+x.k))}catch(e){}if(!gm()){try{await logW({},'r'+x.k.slice(-18),{k:'m',to:x.u,tn:x.n,d:('ถาม: '+x.m.slice(0,120)+' ตอบ: '+m).slice(0,300)})}catch(e){}}
    try{const AU=window.__AUDIO;AU&&AU.play&&AU.play('chatp',1)}catch(e){}say('ตอบ '+x.n+' แล้ว',1)}catch(e){er('ตอบ',e);say('ตอบไม่สำเร็จ ลองใหม่')}});
  const inbox=()=>{if(!canChat())return say('เจ้าไม่มีสิทธิ์อ่านข้อความผู้เล่น');chAttach();const L=CH.L;if(!L.length)return say('ไม่มีข้อความจากผู้เล่นค้างอยู่');
