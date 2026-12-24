@@ -18,14 +18,16 @@
   "server/rules/money-rules.js",
   "server/src/items.js",
   "server/src/money.js",
+  "server/test/t_money278.js",
   "src/game/game-core.js",
   "src/game/item-ledger.js",
   "src/game/money-ledger.js",
   "src/game/sect-npc-system.js",
   "tools/itemscan-why.json",
+  "tools/itemscan.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798112319035,
+ "t": 1798112922919,
  "branch": "round289",
  "sha": "e005b68eb03e"
 }
