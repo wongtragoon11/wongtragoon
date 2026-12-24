@@ -1,0 +1,1 @@
+{"part":8,"n":16,"sha":"c627b91bae1d0902ab0bd0e2c6daace17ca11879","node":"v22.24.0","wall":373,"steps":[{"k":"tools/tests-r209/r271/t_chat271.js","ok":true,"sec":58},{"k":"tools/tests-r209/r281/t_reset281.js","ok":true,"sec":214},{"k":"server/test/t_guard278.js","ok":true,"sec":9},{"k":"tools/tests-r209/r278/t_led278.js","ok":true,"sec":92}],"run":"51557897944","t":1798105683196}
