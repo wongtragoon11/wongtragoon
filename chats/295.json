@@ -5,6 +5,7 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/src/money-ck.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/item-economy-system.js",
@@ -16,9 +17,9 @@
   "tools/guards.js",
   "tools/precheck.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "server/src/money-ck.js"
+  "src/game/sect-npc-system.js"
  ],
- "t": 1798127447098,
+ "t": 1798129612562,
  "branch": "round295",
- "sha": "01823aa7bf6f"
+ "sha": "abe18af2b6a2"
 }
