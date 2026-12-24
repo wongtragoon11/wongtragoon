@@ -320,5 +320,16 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
   { const GC = rd('tools/gate-cloud.js'); ok('ก่อนส่งด่านเต็ม ตัวเช็คเร็วต้องผ่านในสภาพเครื่องของ GitHub ที่ไม่มี origin/main ด้วย (B292-05)', /GIT_DIR: d, GIT_WORK_TREE: REPO/.test(GC) && GC.indexOf('GIT_DIR: d') < GC.indexOf("git(['push', '-q', 'origin', 'HEAD:refs/heads/' + tmpRef])")); }
   ok('ชุดตีกันของรอบ 287 เริ่มตีเมื่อเซิร์ฟเวอร์จำตำแหน่งใหม่ของทั้งสองคนแล้ว ไม่ใช่แค่เห็นกัน (B292-07)', /await until\(async \(\) => at\(uA\) && at\(uB\) && /.test(rd('tools/tests-r209/r287/t_duel287.js')));
   ok('กฎเหล็กข้อ 32 อยู่ใน CLAUDE.md และด่านมีชุดของรอบ 292', /^32\. [^\n]*devNote/m.test(rd('CLAUDE.md')) && rd('tools/gate.js').includes('r292/t_quiet292.js') && fs.existsSync(path.join(REPO, 'docs/rules/standing-orders-r292.md'))); }
+// รอบ 291 (B291-13): ย้ายฐานข้อมูลแล้วเพลงในรถอ่านกุญแจไม่ได้ ด่านไม่รู้เพราะชุดทดสอบใส่กุญแจปลอมให้เกมเอง
+{ const F = walk('src').filter(f => /\.js$/.test(f)), b1 = F.filter(f => /\brdb\s*\.\s*(app|options|type|_\w+)\b/.test(rd(f))), TF = walk('tools/tests-r209').filter(f => /\.js$/.test(f)), b2 = TF.filter(f => /\.kx\s*=/.test(rd(f)));
+  ok('ไม่มีที่ไหนอ่านของเฉพาะของ Firebase จากฐานข้อมูล (rdb.app) และชุดทดสอบไม่ใส่กุญแจให้เกมเอง (B291-13)', F.length > 40 && TF.length > 100 && !b1.length && !b2.length, b1.concat(b2).join(' ')); }
+// รอบ 291 สามเรื่องที่เกิดซ้ำ (B291-04 เรื่องเดียวกับ B278-04, B291-07, B291-08)
+{ const F = walk('src').filter(f => /\.js$/.test(f)), T = f => rd(f), AE = rd('src/game/audio-engine.js'), wk = (/const WK=id=>\{[^\n]*/.exec(AE) || [''])[0];
+  const ids = new Set(); for (const f of F) for (const m of T(f).matchAll(/mkSolid\([^;\n]{0,160}?'S',\s*'([a-z]+_)'\s*\+/g)) ids.add(m[1]);
+  const noW = [...ids].filter(k => !wk.includes('^' + k)); ok('อาคารที่สร้างตอนเล่นทุกแบบมีเสียงผนังในตัวเลือก WK (' + [...ids].join(' ') + ') (B278-04 B291-04)', ids.size >= 3 && !noW.length, noW.join(' '));
+  const mv = []; for (const f of F) if (!/combat-system\.js$/.test(f)) for (const m of T(f).matchAll(/MS\.forEach\((\w)=>\{[^\n]{0,400}?\b\1\.[xy]=(?!=)/g)) mv.push(f);
+  const okMv = { 'src/game/game-core.js': 1, 'src/game/security-guard.js': 1 }, cM = {}; mv.forEach(f => cM[f] = (cM[f] || 0) + 1); const nwM = Object.keys(cM).filter(f => cM[f] > (okMv[f] || 0)); // สองจุดเดิม: ตำแหน่งเสียดึงกลับจุดเกิด และคำสั่งรีบอสของผู้พัฒนา
+  ok('ไม่มีโค้ดใหม่ที่เขียนตำแหน่งอสูรเองนอก combat-system.js ให้ใช้ HOOK.aiEvict หรือ HOOK.aiMove (B291-08)', !nwM.length && /HOOK\.aiEvict=aiEvict/.test(rd('src/game/combat-system.js')), nwM.join(' '));
+  const del = F.filter(f => /(?:S\.(?:hm\.box|inv|ps\.fc\.sto)|\.sto)\s*=\s*[\w.]*(?:box|inv|sto)\.filter\([^;\n]{0,80}\bI\[/.test(T(f))); ok('ไม่มีตัวซ่อมที่ลบของในกระเป๋า หีบ หรือคลัง เพราะเกมไม่รู้จักรหัส (B291-07)', !del.length, del.join(' ')); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);

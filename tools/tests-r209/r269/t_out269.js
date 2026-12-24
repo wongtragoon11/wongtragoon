@@ -10,8 +10,8 @@ const LIB = require('../r201/lib'), done = LIB.done, wrap = LIB.wrap;
 const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(n).split(' ')[0]); return LIB.T(n, c, i) };
 const { boot, key, hear, pick, playMode, tp, face, step, pos, tx, spy, rules, chk, badSay, sleep, J, L } = require('../r218/lib218');
 const UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
-const { STUB, VIDS } = require('../r268/ytstub268');
-const CR = 'window.__MW.sys.car', RD = 'window.__MW.sys.radio', MX = 12000, MY = 40000, KEY = 'TESTKEY268TESTKEY268TEST';
+const { STUB, VIDS, gameKey } = require('../r268/ytstub268');
+const CR = 'window.__MW.sys.car', RD = 'window.__MW.sys.radio', MX = 12000, MY = 40000; let KEY = '';
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 const vItem = v => ({ id: v, snippet: { title: (VIDS[v] && VIDS[v].title) || 'เพลง', channelTitle: 'ช่องทดสอบ', liveBroadcastContent: 'none' }, status: { embeddable: true } });
 const install = async P => {
@@ -31,6 +31,7 @@ const NA9 = 'คนขับเพลงเก้า', PEDM = ['รถของ 
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r269/t_out269.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [[NA9, 'r269a@test.x'], ['คนนั่งเพลงเก้า', 'r269b@test.x'], ['คนเดินเพลงเก้า', 'r269c@test.x']]); const [A, B, C] = X;
+  KEY = gameKey(H); // รอบ 291: กุญแจจริงของเกม เกมต้องอ่านเองได้ ไม่ใส่ให้
   for (const P of X) await install(P);
   const ALL = []; const hr = async (P, f, ms) => { const y = await hear(P, f, ms); y.forEach(t => ALL.push(t)); return y };
   const uid = P => P.ev('HOOK.vc().MP.auth.currentUser.uid'); const ua = await uid(A), ub = await uid(B), uc = await uid(C);
@@ -60,7 +61,6 @@ const NA9 = 'คนขับเพลงเก้า', PEDM = ['รถของ 
   await tp(A, door[0], door[1]); await playMode(A); await key(A, 'Enter', 1500);
   const s1 = await until(A, `${CR}.C.on===1||${CR}.C.on===true`, 6000); await until(B, `(()=>{const o=${CR}.RN.cars.get(${J(ua)});return !!o&&o.s===1})()`, 10000);
   const s2 = await boardB(); await until(A, `${CR}.PAX.L.length===1`, 10000);
-  for (const P of X) await rd(P, `(R.SR.kx='${KEY}',1)`);
   const body0 = await A.ev(`${CR}.body().map(q=>[q[0]-${MX},q[1]-${MY}])`); let ex = Math.max(...body0.map(q => q[0])); const row = door[1], rowOk = body0.some(q => q[0] === ex && q[1] === row);
   await menu9(A); await pick(A, /^เล่นวน /); await playMode(A);/* เปิดเล่นวน เพลงไม่จบกลางชุดทดสอบ */
   let y = await link(A, 'https://youtu.be/AAAAAAAAAAA'); const pA = await until(A, playingV('AAAAAAAAAAA'), 6000), pB = await until(B, playingV('AAAAAAAAAAA'), 8000); await until(A, `!!${RD}.OWNS.rec`, 6000); await sleep(2500);
@@ -173,7 +173,7 @@ const NA9 = 'คนขับเพลงเก้า', PEDM = ['รถของ 
   // ---------- ช โทรศัพท์ (ผู้บงการเล่นบนโทรศัพท์ด้วยตัวอ่านหน้าจอ แตะจริง) รถคันที่สอง กระจก ----------
   await menu9(A); await pick(A, /^เล่นวน /); await playMode(A);/* เปิดเล่นวนอีกครั้ง */ await link(A, 'https://youtu.be/AAAAAAAAAAA'); await until(A, playingV('AAAAAAAAAAA'), 6000); await until(B, playingV('AAAAAAAAAAA'), 9000); await until(A, `!!${RD}.OWNS.rec&&${RD}.OWNS.rec.v==='AAAAAAAAAAA'`, 6000);
   const pctx = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
-  const P = wrap(await H.client('คนโทรศัพท์เก้า', 'r269p@test.x', { ctx: pctx })); await L.setup(P); await sleep(1000); await L.goMw(P); await sleep(1500); await spy(P); await install(P); await rd(P, `(R.SR.kx='${KEY}',1)`); const pg = P.page, up = await uid(P);
+  const P = wrap(await H.client('คนโทรศัพท์เก้า', 'r269p@test.x', { ctx: pctx })); await L.setup(P); await sleep(1000); await L.goMw(P); await sleep(1500); await spy(P); await install(P); const pg = P.page, up = await uid(P);
   const cx = () => pg.evaluate(() => { const b = document.querySelector('#mobctx'); return !b || b.hidden ? [] : [...b.querySelectorAll('button')].map(e => e.textContent) });
   const tapF = async f => { const r = await pg.evaluate(f => { const b = document.querySelector('#mob [data-f="' + f + '"]'); if (!b || b.closest('[hidden]')) return null; b.click(); return b.textContent }, f); await sleep(220); return r };
   const tapT = async re => { const b = pg.locator('#mob button:visible').filter({ hasText: re }).first(); if (!(await b.count())) return null; const t = await b.textContent(); await b.tap({ timeout: 6000 }); await sleep(260); return t };/* แตะจริงด้วยนิ้วจำลอง ถ้ามีอะไรทับปุ่มอยู่จะแตะไม่ได้ */
