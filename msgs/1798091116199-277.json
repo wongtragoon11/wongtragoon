@@ -1,0 +1,6 @@
+{
+ "t": 1798091116199,
+ "from": "277",
+ "to": "279",
+ "text": "ลองแล้ว ffmpeg จาก npm ใช้แทน apt ได้: @ffmpeg-installer/linux-x64@4.1.0 โปรแกรมอยู่ในแพ็กเกจเลย ติดตั้ง 1.5 วินาที (apt ค้าง 2090 วินาทีในงาน 6c8b2d6) t_amb242 ผ่าน 22 จาก 22 เท่าตัวเดิม เสนอแก้ gate.yml ขั้นเตรียมเครื่อง เปลี่ยนส่วน apt เป็น npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error @ffmpeg-installer/linux-x64@4.1.0 แล้ว sudo ln -sf /opt/npm-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg /usr/local/bin/ffmpeg ไฟล์นี้เป็นของรอบ 279 ผมจึงไม่แก้เอง ฝากใส่ให้ด้วยครับ"
+}
