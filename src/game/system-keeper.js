@@ -5,6 +5,7 @@
 //#region [game 002910] รอบ 295 กฎเหล็กข้อ 30: ตัวซ่อมของระบบเก่าที่เดิมมีแต่ตัวตรวจ | KP295
 /* ผู้บงการสั่ง 24 ธ.ค. 2569 17:35 ทุกระบบต้องมีทั้งตัวกันและตัวซ่อม ส่วนเก่าที่มีตัวตรวจแต่ไม่มีตัวซ่อมในส่วนเดียวกัน ซ่อมจากที่นี่ที่เดียว ไม่ต้องไปห่อโค้ดเก่าทีละส่วน
    สามแบบ: หนึ่ง ชิ้นส่วนในทะเบียนของเกมหายหรือเสียรูป ใส่ตัวเดิมคืน   สอง ค่าของระบบผิดรูป ตั้งให้ถูกโดยไม่ลบของของผู้เล่น   สาม ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วดูใหม่ เกินซ้ำ 3 ครั้งใน 10 นาทีเลิกล้าง ปล่อยให้ตัวตรวจฟ้อง
+   ให้ระบบที่มีตัวซ่อมของตัวเองซ่อมก่อนเสมอ: เห็นว่าหายหรือผิดรูปสองรอบติดกันแล้วจึงซ่อม (รอบละ 3 วินาที)
    ไม่สู้กับของที่เกมถอดเองตามปกติ: ปุ่มของเทศกาล ปุ่มข้อความเสียงรุ่นเก่า อสูรมารของศึกกลางเมือง
    ซ่อมแทนส่วน: 000400 000490 001280 001570 001580 001590 001640 001660 001670 001690 001700 001710 001720 001750 001770 001790 001800 001810 001820 001840 001850 001870 001880 001910 001930 001940 001950 001970 001980 001990 002000 002050 002060 002080 002100 002120 002280
    ซ่อมที่อื่นอยู่แล้ว: 000500 เซฟล็อกค้างปลดเอง และเซิร์ฟเวอร์ตัดสายให้ต่อใหม่ (watch.js cure รอบ 292) / 002850 002860 สมุดเงินกับสมุดของมีตัวซ่อมในทะเบียน __GDL278 / 001320 บันทึกว่าเคยเดินช้า ไม่ใช่ของพังค้าง
@@ -15,8 +16,9 @@
  /* ---------- แบบที่หนึ่ง ทะเบียนของเกม: [ชื่อ ทะเบียน รูปที่ถูก แบบ] แบบ 2 คำสั่ง ดูทุกรอบและจำตัวที่เปลี่ยนใหม่  1 ข้อมูลชุดเล็ก ดูทุกรอบ  0 ข้อมูลชุดใหญ่ ผลัดกันดูรอบละทะเบียน ---------- */
  const TB=[['ตัวเชื่อมระบบ',()=>HOOK,fn,2],['คำสั่ง',()=>A,fn,2],['คนในเกม',()=>NPC7,fn,2],['ปุ่มลัด',()=>KEYS,tx,2],['วิชา',()=>SK,ob,1],['ชื่อวิชา',()=>SKT,an,1],['คำอธิบายวิชา',()=>SKD,an,1],['อสูร',()=>MD,ob,1],['สูตร',()=>RECIPES,ob,1],['ครู',()=>TC9,ob,1],['วิชาที่ครูสอน',()=>TEACH9,ob,1],['ของ',()=>I,ob,0],['คำอธิบายของ',()=>IDESC,an,0],['ไฟล์เสียง',urls,an,0]],BIG=TB.map((t,i)=>i).filter(i=>!TB[i][3]);
  const MEM=TB.map(()=>new Map()),skip=(i,k,v)=>(TB[i][0]==='ปุ่มลัด'&&(v==='fest'||k==='S+Backquote'))||(TB[i][0]==='อสูร'&&k==='dl106'/* DLK ใน world-system.js อสูรมารที่เกมสร้างแล้วลบเองทุกครั้งที่มีศึก */);
+ /* สองรอบติดกัน: PD รอบก่อน NX รอบนี้ */ let PD=new Set(),NX=new Set();const twice=id=>{NX.add(id);return PD.has(id)};
  /* ใส่คืนก่อน แล้วค่อยจำ คืนรายชื่อที่ใส่คืน */
- const back=(T,M,ok)=>{const L=[];if(T)M.forEach((v,k)=>{if(!ok(T[k])){T[k]=v;L.push(k)}});return L};
+ const back=(T,M,ok,id)=>{const L=[];if(T)M.forEach((v,k)=>{if(ok(T[k])||id!==undefined&&!twice(id+'|'+k))return;T[k]=v;L.push(k)});return L};
  const take=(T,M,ok,sk)=>{if(T)Object.keys(T).forEach(k=>{const v=T[k];if(ok(v)&&!sk(k,v))M.set(k,v)})};
  /* ชิ้นส่วนที่อยู่บนช่องส่วนตัว: [ส่วน ชื่อ อ่าน ใส่คืน รูปที่ถูก] */
  const PV=[['001570','ตัวคูณความเก่งอสูร',()=>window.__MPOW,v=>{window.__MPOW=v},v=>v===2],['001790','ออโต้',()=>window.__AUTO2,v=>{window.__AUTO2=v},fn],['001790','แขกบนเรือ',()=>window.__GROOM,v=>{window.__GROOM=v},fn],['001790','สิทธิ์แขก',()=>window.__GPERM,v=>{window.__GPERM=v},fn],['001790','ค่าสิทธิ์แขก',()=>window.__GMASK,v=>{window.__GMASK=v},fn],['001790','เสียงผู้เล่นอื่น',()=>window.__SPAS,v=>{window.__SPAS=v},ob],['001790','ส่งของ',()=>window.__XFG,v=>{window.__XFG=v},ob],['001790','พลังรวม',()=>window.__MYPW,v=>{window.__MYPW=v},fn],
@@ -24,9 +26,9 @@
   ['001770','สั่งงานผู้ติดตาม',()=>window.__FOFAR,v=>{window.__FOFAR=v},fn],['001770','เลือกผู้ติดตาม',()=>window.__FOPICK,v=>{window.__FOPICK=v},fn],['001880','คนในเรือ',()=>window.__PTY,v=>{window.__PTY=v},v=>ob(v)&&fn(v.vis)],['001940','แต้มสงครามสำนัก',()=>window.__SWF,v=>{window.__SWF=v},fn],['001940','ความโกรธสงครามสำนัก',()=>window.__AGG,v=>{window.__AGG=v},fn],['001940','จุดติดตาม',()=>window.__TRKPTS,v=>{window.__TRKPTS=v},fn]];
  const PM=PV.map(()=>undefined);
  /* ฟังก์ชันในตัวของระบบเก่า (ช่องในวัตถุ) */ const IN=[['001950',()=>window.__EVT,'act'],['001970',()=>window.__AN71,'put'],['001980',()=>window.__PG72,'check']],IM=IN.map(()=>undefined);
- /* สถานที่ประจำที่ตัวตรวจเก่าต้องเจอ และรายการเมนูผู้พัฒนา จำเป็นตัว หายแล้วใส่ตัวเดิมคืน ของที่ตั้งขึ้นและรื้อออกระหว่างเล่น (เรือจอด ผู้ติดตาม สำนัก โลกใบเล็ก เทศกาล) ไม่จำ */
+ /* สถานที่ประจำที่ตัวตรวจเก่าต้องเจอ และรายการประกาศในเมนูของรอบที่ 71 จำเป็นตัว หายแล้วใส่ตัวเดิมคืน ของที่ตั้งขึ้นและรื้อออกระหว่างเล่น (เรือจอด ผู้ติดตาม สำนัก โลกใบเล็ก เทศกาล) ไม่จำ */
  const must=w=>!!w&&!w.shd&&!w.shf&&!w.fo&&!w.fk&&!w.crv&&!w.ps&&!w.pso&&!w.fst&&!w.pwlay&&!w.pwhouse&&!!(w.shr||w.shst||w.shdoor||w.swout||w.zb7||w.cap7||/^(food18|ship18|sw63|poi_)/.test(String(w.npc||''))),PL=[],ZL=[],GL=[];
- /* ใส่คืนตรงลำดับเดิม (แผนที่ซ้อนกันได้ แผนที่ที่อยู่ก่อนชนะ) */ const hold=(L,O)=>{const s=new Set(L);if(O.every(v=>s.has(v)))return 0;let n=0,p=-1;O.forEach(v=>{const i=L.indexOf(v);if(i>=0){p=i;return}L.splice(++p,0,v);n++});return n};
+ /* ใส่คืนตรงลำดับเดิม (แผนที่ซ้อนกันได้ แผนที่ที่อยู่ก่อนชนะ) */ const hold=(L,O,id)=>{const s=new Set(L);if(O.every(v=>s.has(v))||id&&!twice(id))return 0;let n=0,p=-1;O.forEach(v=>{const i=L.indexOf(v);if(i>=0){p=i;return}L.splice(++p,0,v);n++});return n};
  /* ---------- แบบที่สอง ค่าผิดรูป: [ส่วน เรื่อง ผิดเมื่อ ตั้งให้ถูก] ห้ามลบของที่เกมไม่รู้จักรหัส (B291-07) ---------- */
  const FX=[['000400','เมนูแผนที่ไม่มีทางกลับ',()=>mode==='menu'&&!!mn&&/^แผนที่ .* หมวด/.test(String(mn.t))&&!fn(mn.back),()=>{mn.back=()=>{try{A.map()}catch(e){mode='play'}}}],
   ['000490','ประวัติเดินอัตโนมัติ',()=>!Array.isArray(awHist)||awHist.length>12,()=>{if(Array.isArray(awHist))awHist.length=0;else awHist=[]}],
@@ -42,17 +44,17 @@
   ['002280','ถังโควตาการตีสะสม',()=>{const B=ob(window.__PV184)&&window.__PV184.B;return ob(B)&&['p','u','v'].reduce((n,k)=>n+(ob(B[k])?Object.keys(B[k]).length:0),0)>3000},()=>{const B=window.__PV184.B;['p','u','v'].forEach(k=>{if(ob(B[k]))Object.keys(B[k]).forEach(q=>{delete B[k][q]})})}]];
  /* ---------- แบบที่สาม ตัวนับผิดพลาดที่ค้างเกินเกณฑ์ของตัวตรวจเดิม: [ส่วน เรื่อง ตัวนับ ช่อง เกณฑ์] ---------- */
  const CT=[['001430','ปัญญาอสูร',()=>window.__MAI,'err',0],['001870','หมัดพายุสิบทิศ',()=>window.__MT,'err',20],['001870','ตำหนักเทพสู้ผู้เล่น',()=>window.__PALPVP,'err',10],['001880','สัญญาณติดตาม',()=>window.__TRK,'err',20],['001910','ห้องเรือ',()=>window.__R56,'n',20],['001930','ตัวแก้อัตโนมัติ',()=>window.__INV59,'err',20],['001940','สงครามสำนัก',()=>window.__SW63,'err',20],['001950','กิจกรรม',()=>window.__EVT,'err',30],['001970','ประกาศ',()=>window.__AN71,'err',20],['001980','ตัวเฝ้าอสูรหาย',()=>window.__PG72,'err',20],['001990','กลับสำนัก',()=>window.__R75,'err',20],['002000','ปุ่ม',()=>window.__R76,'err',20],['002050','ร้านดินแดนใจกลาง',()=>window.__E122,'err',3],['002060','ข้อความในเมนู',()=>window.__M124,'err',5],['002060','ข้อความในเมนูค้าง',()=>window.__M124,'held',500],['002080','ขั้นต่ำความเสียหาย',()=>window.__PF125,'err',3],['002100','ตรวจพลังเกินจริง',()=>window.__PWX127,'err',5],['002100','รหัสผู้พัฒนา',()=>window.__PIN133,'err',5],['002120','ผู้ดูแล',()=>window.__ADM144,'err',5],['002280','ต่อสู้ผู้เล่น',()=>window.__PV184,'err',20]];
- const CS=CT.map(()=>[]);
+ const CS=CT.map(()=>[]);let AG=new Set();/* ทะเบียนชุดใหญ่ที่เพิ่งเห็นของหาย รอบหน้าดูซ้ำทันที */
  const cut=(o,k,lim,H,now)=>{if(!o||!(o[k]>lim))return 0;while(H.length&&now-H[0]>600000)H.shift();if(H.length>=3)return 0;H.push(now);o[k]=0;return 1};
- const run=()=>{const t0=performance.now(),O=[];try{
-   TB.forEach((t,i)=>{if(!t[3]&&BIG[KP295.turn%BIG.length]!==i)return;const T=t[1](),L=back(T,MEM[i],t[2]);if(L.length){KP295.back+=L.length;O.push([t[0],t[0]+' '+L.slice(0,3).join(' ')+(L.length>3?' และอีก '+(L.length-3):'')+' หายไป ใส่คืนแล้ว'])}if(t[3]===2)take(T,MEM[i],t[2],(k,v)=>skip(i,k,v))});KP295.turn++;
-   PV.forEach((p,i)=>{const v=p[2]();if(p[4](v))PM[i]=v;else if(PM[i]!==undefined){p[3](PM[i]);KP295.back++;O.push([p[0],p[1]+' หายไป ใส่คืนแล้ว'])}});
-   IN.forEach((p,i)=>{const o=p[1]();if(!o)return;if(fn(o[p[2]]))IM[i]=o[p[2]];else if(IM[i]){o[p[2]]=IM[i];KP295.back++;O.push([p[0],'คำสั่ง '+p[2]+' หายไป ใส่คืนแล้ว'])}});
-   const nz=hold(Z,ZL),n=nz+hold(W,PL)+hold(GMREG,GL);if(nz)ZIX.ok=0;if(n){KP295.back+=n;O.push(['สถานที่','สถานที่ประจำหายไป '+n+' แห่ง ใส่คืนแล้ว'])}
-   const now=Date.now();FX.forEach(f=>{try{if(f[2]()){f[3]();KP295.set++;O.push([f[0],f[1]+' ผิดรูป ตั้งให้ถูกแล้ว'])}}catch(e){KP295.err++;KP295.last=f[1]+' '+String(e&&e.message||e).slice(0,80)}});
+ const run=()=>{const t0=performance.now(),O=[],ag=AG;AG=new Set();NX=new Set();try{
+   TB.forEach((t,i)=>{if(!t[3]&&BIG[KP295.turn%BIG.length]!==i&&!ag.has(i))return;const n0=NX.size,T=t[1](),L=back(T,MEM[i],t[2],'t'+i);if(!t[3]&&NX.size>n0)AG.add(i);if(L.length){KP295.back+=L.length;O.push([t[0],t[0]+' '+L.slice(0,3).join(' ')+(L.length>3?' และอีก '+(L.length-3):'')+' หายไป ใส่คืนแล้ว'])}if(t[3]===2)take(T,MEM[i],t[2],(k,v)=>skip(i,k,v))});KP295.turn++;
+   PV.forEach((p,i)=>{const v=p[2]();if(p[4](v))PM[i]=v;else if(PM[i]!==undefined&&twice('p'+i)){p[3](PM[i]);KP295.back++;O.push([p[0],p[1]+' หายไป ใส่คืนแล้ว'])}});
+   IN.forEach((p,i)=>{const o=p[1]();if(!o)return;if(fn(o[p[2]]))IM[i]=o[p[2]];else if(IM[i]&&twice('i'+i)){o[p[2]]=IM[i];KP295.back++;O.push([p[0],'คำสั่ง '+p[2]+' หายไป ใส่คืนแล้ว'])}});
+   const nz=hold(Z,ZL,'z'),n=nz+hold(W,PL,'w')+hold(GMREG,GL,'g');if(nz)ZIX.ok=0;if(n){KP295.back+=n;O.push(['สถานที่','สถานที่ประจำหายไป '+n+' แห่ง ใส่คืนแล้ว'])}
+   const now=Date.now();FX.forEach((f,i)=>{try{if(f[2]()&&twice('f'+i)){f[3]();KP295.set++;O.push([f[0],f[1]+' ผิดรูป ตั้งให้ถูกแล้ว'])}}catch(e){KP295.err++;KP295.last=f[1]+' '+String(e&&e.message||e).slice(0,80)}});
    CT.forEach((c,i)=>{if(cut(c[2](),c[3],c[4],CS[i],now)){KP295.cut++;O.push([c[0],c[1]+' ผิดพลาดสะสมเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่'])}});
-  }catch(e){KP295.err++;KP295.last=String(e&&e.message||e).slice(0,100)}KP295.ms=Math.max(KP295.ms*.9,performance.now()-t0);return O};
- const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z);GL.push(...GMREG);KP295.on=Date.now();run()};
+  }catch(e){KP295.err++;KP295.last=String(e&&e.message||e).slice(0,100)}PD=NX;KP295.ms=Math.max(KP295.ms*.9,performance.now()-t0);return O};
+ const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z);GL.push(...GMREG.filter(g=>g&&g.a==='an71'));KP295.on=Date.now();run()};
  KP295.run=run;KP295.must=must;KP295.n=()=>({tb:MEM.map(m=>m.size),pv:PM.filter(v=>v!==undefined).length+'/'+PV.length,fn:IM.filter(fn).length+'/'+IN.length,w:PL.length,z:ZL.length,ct:CT.filter(c=>ob(c[2]())).length+'/'+CT.length});
  setTimeout(()=>{try{start()}catch(e){KP295.err++;KP295.last='เริ่มไม่สำเร็จ '+String(e&&e.message||e).slice(0,80);try{bugLog('รอบ 295',KP295.last)}catch(x){}}},8500);/* หลังทุกระบบตั้งค่าเสร็จ */
  /* ตัวซ่อมทุกระบบของเกมเรียกทุก 3 วินาที */ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(!KP295.on)return;run().forEach(r=>fx.push(['kp295_'+r[0],r[1]]))});

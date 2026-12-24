@@ -712,13 +712,16 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   if(W.some(w=>w.npc&&w.z===z&&w.x===x&&w.y===y&&w!==(self&&self.w)))return false;try{if(!self&&heightAt(x,y)>0)return false}catch(e){}return true}/* รอบ 291 (B291-09): จุดเริ่มของผู้ติดตามต้องเป็นพื้นราบ แต่ตอนเดินตาม (self) ข้ามเนินได้เหมือนที่เป็นมา เดิมเดินได้เพราะตัวเองทำให้พื้นรอบตัวราบ */
  function near(z,cx,cy,r0,r1,self){const bk=(S.f+4)%8,bx=DX[bk],by=DY[bk];for(let r=r0;r<=r1;r++){const L=[];for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;L.push([dx,dy,-(dx*bx+dy*by)+Math.random()*.5])}
    L.sort((a,b)=>a[2]-b[2]);for(const c of L){if(free(cx+c[0],cy+c[1],z,self))return[cx+c[0],cy+c[1]]}}return null}
+ /* รอบ 295 (B295-05): ที่ยืนแรกของผู้ติดตาม หาพื้นราบก่อน ไม่มีเลยในระยะ 8 ช่อง (เจ้าอยู่กลางเนินหรือบนเขา) จึงยืนบนเนิน เดิมหาแต่พื้นราบ เข้าเกมตอนยืนบนเขาแล้วผู้ติดตามไม่ขึ้นจนกว่าจะเดินลง
+    foCan = วางได้หรือไม่ (เหาะอยู่ หรืออยู่โลกปัจจุบันและดาวเหรินเจียน ผู้ติดตามไม่ตามไป) */
+ const foSpot=z=>near(z,S.x,S.y,2,8,null)||near(z,S.x,S.y,2,8,{}),foCan=()=>!airM()&&!(window.__MW&&window.__MW.hw&&window.__MW.hw());
  const foLabel=(n,p)=>roleT(n)+' '+n.n+' แห่งสำนัก'+p.name+' (ผู้ติดตามของเจ้า กด Enter คุยได้)';
- function foAdd(n,p){const c=n.cmd&&n.cmd.m?n.cmd:null,sv=c&&typeof c.pz==='string'&&free(c.px,c.py,c.pz,null)?[c.px,c.py,c.pz]:null;const z=sv?sv[2]:zid(),t=sv?[sv[0],sv[1]]:near(z,S.x,S.y,2,8,null);if(!t)return null;const w={z,n:foLabel(n,p),x:t[0],y:t[1],npc:'psfol',fo:1};
+ function foAdd(n,p){const c=n.cmd&&n.cmd.m?n.cmd:null,sv=c&&typeof c.pz==='string'&&free(c.px,c.py,c.pz,null)?[c.px,c.py,c.pz]:null;const z=sv?sv[2]:zid(),t=sv?[sv[0],sv[1]]:foSpot(z);if(!t)return null;const w={z,n:foLabel(n,p),x:t[0],y:t[1],npc:'psfol',fo:1};
   const o={fn:n.n,r:n.r,x:t[0],y:t[1],z,w,mt:0,wt:Date.now()+2000+Math.random()*4000,mode:'slot',wx:0,wy:0,wexp:0,stuck:0,mm:0,far:0,px:-1,py:-1,cmd:c};W.push(w);FO.push(o);return o}/* รอบ 134: เดิมไม่พาคำสั่งไปด้วย */
  function foDel(o){const i=W.indexOf(o.w);if(i>=0)W.splice(i,1);const j=FO.indexOf(o);if(j>=0)FO.splice(j,1)}
  function foSync(){const p=S.ps,want=wantFol(),names=want.map(n=>n.n);
   for(let i=FO.length-1;i>=0;i--){if(!names.includes(FO[i].fn))foDel(FO[i])}
-  if(!p)return;want.forEach(n=>{const o=FO.find(a=>a.fn===n.n);if(o){o.r=n.r;o.w.n=foLabel(n,p);o.cmd=n.cmd&&n.cmd.m?n.cmd:null}else if(!airM()&&!(window.__MW&&window.__MW.hw&&window.__MW.hw()))foAdd(n,p)})}
+  if(!p)return;want.forEach(n=>{const o=FO.find(a=>a.fn===n.n);if(o){o.r=n.r;o.w.n=foLabel(n,p);o.cmd=n.cmd&&n.cmd.m?n.cmd:null}else if(foCan())foAdd(n,p)})}
  function foTp(o,snd){const z=zid(),t=near(z,S.x,S.y,2,10,o);if(!t)return false;o.z=z;o.x=t[0];o.y=t[1];o.w.z=z;o.w.x=t[0];o.w.y=t[1];o.mm=0;o.far=0;o.stuck=0;o.mode='slot';try{if(window.__AUDFOL)window.__AUDFOL.act(snd||'tpin',o.x,o.y)}catch(e){}return true}
  function slotFor(o,k,now){const st=(S.ps&&S.ps.fs)|0,mv=now-FS.lm<1500;
   if(mv||st===1){const gap=st===2?6+3*(k%8):3+2*(k%10),tr=FS.tr,t=tr[Math.max(0,tr.length-1-gap)];if(t&&t[2]===o.z)return[t[0],t[1]];return[S.x,S.y]}
@@ -731,7 +734,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   const p=S.ps,now=Date.now();if(!p||!FO.length){FS.mx=null;return}const z=zid();
   if(FS.mz!==z){FS.tr=[];FS.mz=z}if(S.x!==FS.mx||S.y!==FS.my){FS.mx=S.x;FS.my=S.y;FS.lm=now;FS.tr.push([S.x,S.y,z]);if(FS.tr.length>120)FS.tr.shift()}
   FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)freeTick(o,k,now,z)});
-  if(airM()||(window.__MW&&window.__MW.hw&&window.__MW.hw()))return;/* รอบ 206 207: ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ตามเข้าโลกมนุษย์ (โลกปัจจุบันและดาวเหรินเจียน) */const fx=S.x+DX[S.f],fy=S.y+DY[S.f];
+  if(!foCan())return;/* รอบ 206 207: ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ตามเข้าโลกมนุษย์ (โลกปัจจุบันและดาวเหรินเจียน) */const fx=S.x+DX[S.f],fy=S.y+DY[S.f];
   FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)return;
    if(o.z!==z){o.mm+=120;if(o.mm>=900)foTp(o,(window.__DR186&&window.__DR186.fcode(o.z,z))||'door');return}
    const dm=Math.hypot(o.x-S.x,o.y-S.y);o.far=dm>28?o.far+120:0;if(o.far>=1500){foTp(o,'tpin');return}
@@ -1018,7 +1021,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    else{if(p.fc.sto.length>stoCap(p))o.push('สำนักส่วนตัว: คลังเกินช่อง');p.fc.sto.forEach(s=>{if(!I[s.id])o.push('สำนักส่วนตัว: คลังมีของไม่รู้จัก '+s.id)})}
    if(p.npcs.filter(n=>n.f).length>FOLCAP(p.lv))o.push('สำนักส่วนตัว: ผู้ติดตามเกินโควตา');if(p.npcs.some(n=>n.f&&(n.m||!n.n)))o.push('สำนักส่วนตัว: ผู้ติดตามที่ไม่ว่างหรือไม่มีชื่อ');
   }else{if(W.some(w=>w.ps)||SOLID.some(s=>s.ps))o.push('สำนักส่วนตัว: มีสิ่งปลูกสร้างค้างทั้งที่ไม่มีสำนัก')}
-  {const want=wantFol().map(n=>n.n).sort().join('|'),have=FO.map(a=>a.fn).sort().join('|');if(want!==have)o.push('ผู้ติดตาม: รายชื่อในโลก ['+have+'] ไม่ตรงข้อมูล ['+want+']');
+  {const wn=wantFol().map(n=>n.n),want=wn.sort().join('|'),have=FO.map(a=>a.fn).sort().join('|');if(want!==have&&(FO.some(a=>!wn.includes(a.fn))||(foCan()&&foSpot(zid()))))o.push('ผู้ติดตาม: รายชื่อในโลก ['+have+'] ไม่ตรงข้อมูล ['+want+']');/* รอบ 295 (B295-05): ขาดคนโดยที่ยังวางไม่ได้ (เหาะ โลกปัจจุบัน ไม่มีที่ว่างรอบตัว) ไม่ใช่ของเสีย เดิมฟ้องแล้วตัวซ่อมสร้างสำนักใหม่จนครบโควตาแล้วหยุดซ่อม 10 นาที */
    const seen={};FO.forEach(a=>{if(!Number.isInteger(a.x)||!Number.isInteger(a.y)||a.x<0||a.y<0)o.push('ผู้ติดตาม: พิกัดผิด '+a.fn);const q=zoneAt(a.x,a.y);if(!q||q.id!==a.z)o.push('ผู้ติดตาม: '+a.fn+' ตกนอกโซน');else if(solidAt(a.x,a.y))o.push('ผู้ติดตาม: '+a.fn+' ติดในอาคาร');
     if(a.w.x!==a.x||a.w.y!==a.y||a.w.z!==a.z||!W.includes(a.w))o.push('ผู้ติดตาม: จุดของ '+a.fn+' ไม่ตรงข้อมูล');if(seen[a.fn])o.push('ผู้ติดตามซ้ำ '+a.fn);seen[a.fn]=1});
    if(W.filter(w=>w.fo).length!==FO.length)o.push('ผู้ติดตาม: จุดในโลก '+W.filter(w=>w.fo).length+' ไม่ตรง '+FO.length);if(typeof NPC7.psfol!=='function')o.push('ผู้ติดตาม: เมนูหาย');

@@ -41,8 +41,8 @@ const VALS = [
   const e0 = both.flatMap(C => C.errs()); // ก่อนเริ่มทำพัง คอนโซลต้องสะอาด
   for (const [C, nm, no] of [[A, 'คอมพิวเตอร์', 'ก3'], [P, 'โทรศัพท์', 'ก4']]) {
     const zi = await C.ev("Z.findIndex(z=>z.id==='n1')"), said = await C.brk(PARTS.map(p => 'try{' + p[0] + '}catch(e){}').join(';') + ";{const i=Z.findIndex(z=>z.id==='n1');Z.splice(i,1)}"), mute = PARTS.filter(p => !said.some(t => p[1].test(t))).map(p => p[0]);
-    const chk = `[${PARTS.map(p => p[2]).join(',')},Z.findIndex(z=>z.id==='n1')===${zi}]`, ok = await until(async () => (await C.ev(chk)).every(Boolean), 13000), left = (await C.ev(chk)).map((v, i) => (v ? '' : (PARTS[i] || ['แผนที่'])[0])).filter(Boolean), quiet = (await C.ev(ALL)).filter(t => PARTS.some(p => p[1].test(t)) || /ไม่พบโซน/.test(t));
-    T(no + ' ' + nm + ': ถอดชิ้นส่วน ' + (PARTS.length + 1) + ' ชิ้นของระบบเก่าพร้อมกัน ตัวตรวจเดิมฟ้องครบ ตัวซ่อมใส่คืนครบภายใน 13 วินาที แล้วตัวตรวจเงียบ', !mute.length && ok && !quiet.length, { mute, left, quiet: quiet.slice(0, 6) });
+    const chk = `[${PARTS.map(p => p[2]).join(',')},Z.findIndex(z=>z.id==='n1')===${zi}]`, ok = await until(async () => (await C.ev(chk)).every(Boolean), 17000), left = (await C.ev(chk)).map((v, i) => (v ? '' : (PARTS[i] || ['แผนที่'])[0])).filter(Boolean), quiet = (await C.ev(ALL)).filter(t => PARTS.some(p => p[1].test(t)) || /ไม่พบโซน/.test(t));
+    T(no + ' ' + nm + ': ถอดชิ้นส่วน ' + (PARTS.length + 1) + ' ชิ้นของระบบเก่าพร้อมกัน ตัวตรวจเดิมฟ้องครบ ตัวซ่อมใส่คืนครบภายใน 17 วินาที แล้วตัวตรวจเงียบ', !mute.length && ok && !quiet.length, { mute, left, quiet: quiet.slice(0, 6) });
   }
   // ของที่เกมถอดเอง หรือเปลี่ยนตัวใหม่ ต้องไม่ถูกดึงกลับ
   await A.ev("(KEYS['S+Quote']='fest',window.__g295=()=>295,HOOK.t295=window.__g295,A.t295=()=>1,1)"); await sleep(4000); await A.ev("(delete KEYS['S+Quote'],A.t295=window.__g295,1)"); await sleep(7000);
@@ -51,10 +51,10 @@ const VALS = [
 
   // ---------- ข ค่าผิดรูปและตัวนับ ----------
   const v0 = await A.ev('({slots:S.slots.slice(),shpm:S.shpm&&Object.assign({},S.shpm),swu:S.swu&&JSON.parse(JSON.stringify(S.swu)),food:S.food,bfuel:S.bfuel})'); await A.ev('(' + VALS.map(v => `(()=>{${v[1]}})()`).join(',') + ',1)');
-  const vc = `[${VALS.map(v => v[2]).join(',')}]`, vb = await A.ev(vc), vok = await until(async () => (await A.ev(vc)).every(Boolean), 9000), vl = (await A.ev(vc)).map((v, i) => (v ? '' : VALS[i][0])).filter(Boolean);
-  T('ข1 ชุดทดสอบทำให้ค่าผิดจริงทุกเรื่องก่อนซ่อม', vb.every(v => !v), vb.map((v, i) => (v ? VALS[i][0] : '')).filter(Boolean)); T('ข2 ค่าผิดรูป ' + VALS.length + ' เรื่อง ถูกตั้งให้ถูกภายใน 9 วินาที ของที่เกมไม่รู้จักรหัสไม่ถูกลบ', vok, vl);
+  const vc = `[${VALS.map(v => v[2]).join(',')}]`, vb = await A.ev(vc), vok = await until(async () => (await A.ev(vc)).every(Boolean), 10000), vl = (await A.ev(vc)).map((v, i) => (v ? '' : VALS[i][0])).filter(Boolean);
+  T('ข1 ชุดทดสอบทำให้ค่าผิดจริงทุกเรื่องก่อนซ่อม', vb.every(v => !v), vb.map((v, i) => (v ? VALS[i][0] : '')).filter(Boolean)); T('ข2 ค่าผิดรูป ' + VALS.length + ' เรื่อง ถูกตั้งให้ถูกภายใน 10 วินาที ของที่เกมไม่รู้จักรหัสไม่ถูกลบ', vok, vl);
   await A.ev(`(()=>{const v=${JSON.stringify(v0)};S.slots=v.slots;S.shpm=v.shpm||{};S.swu=v.swu||{};if(v.food===undefined)delete S.food;else S.food=v.food;if(v.bfuel===undefined)delete S.bfuel;else S.bfuel=v.bfuel;return 1})()`);
-  await A.ev("(menu('แผนที่ ทดสอบ หมวดทดสอบ',[{t:'ก'}],{ent:()=>{}}),delete mn.back,1)"); const bk = await until(() => A.ev("mode==='menu'&&!!mn&&typeof mn.back==='function'"), 7000); await A.play(); T('ข3 เมนูหมวดของแผนที่ที่ไม่มีทางกลับ ได้ทางกลับคืนระหว่างที่เมนูยังเปิดอยู่', !!bk, bk);
+  await A.ev("(menu('แผนที่ ทดสอบ หมวดทดสอบ',[{t:'ก'}],{ent:()=>{}}),delete mn.back,1)"); const bk = await until(() => A.ev("mode==='menu'&&!!mn&&typeof mn.back==='function'"), 10000); await A.play(); T('ข3 เมนูหมวดของแผนที่ที่ไม่มีทางกลับ ได้ทางกลับคืนระหว่างที่เมนูยังเปิดอยู่', !!bk, bk);
   const ct = []; for (let i = 0; i < 4; i++) { const said = await A.brk('window.__MT.err=21'); const z = await until(() => A.ev('window.__MT.err===0'), 7000); ct.push([said.some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)), !!z]) } const st = (await A.ev(ALL)).some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)); await A.ev('(window.__MT.err=0,1)');
   T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st, { ct, st });
 
