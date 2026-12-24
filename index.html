@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านหยกมีของใหม่ทั้งสองโลก กล่องที่เปิดเองได้ และฉายาเทศกาลเพิ่มพลัง">
-<meta name="ipo-build" content="1798127282537">
+<meta name="ipo-build" content="1798127407939">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -31357,7 +31357,7 @@ try{(()=>{
  const gPut272=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r272!==gOpen272){G0.r272=gOpen272;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT272)){GX.push([TT272,GL272.slice()]);f++}return f};
  const pgBad=()=>{const o=[];if(typeof A.ping!=='function')o.push('คำสั่งเช็คปิงหาย');if(KEYS.F1!=='ping')o.push('ปุ่ม F1 ไม่ได้เช็คปิง');if(KEYS['S+/']!=='help'||typeof A.help!=='function'||!(PV9.__GOPEN&&typeof PV9.__GOPEN.keys==='function'))o.push('เปิดคู่มือปุ่มไม่ได้');if(!MAIN.some(x=>x&&x[1]==='F1'&&/ปิง/.test(x[0])))o.push('ปุ่มเช็คปิงไม่อยู่ในเมนูโทรศัพท์');return o};
  CHK.push(()=>{const o=[];try{pgBad().forEach(t=>o.push('รอบ 272: '+t));if(PG.busy&&Date.now()-PG.t>PGWAIT+6000)o.push('รอบ 272: เช็คปิงค้าง');const T=PV9.__TH267;if(T&&T.on&&T.m&&typeof T.m.thaiPing!=='function')o.push('รอบ 272: ตัวเชื่อมเซิร์ฟเวอร์ไม่มีคำสั่งวัดปิง');
-   if(nReady()&&Date.now()-PV9.__MW.started>15000){const n=nGet();if(!n||n.id<=nTop(n))o.push('รอบ 272: ข่าวรอบ 272 ไม่อยู่บนสุดของรอบเก่า');if(!PV9.__GOPEN||PV9.__GOPEN.r272!==gOpen272)o.push('รอบ 272: คู่มือรอบ 272 หาย')}}catch(e){o.push('รอบ 272: ตัวตรวจเช็คปิงทำงานพลาด')}return o});
+   if(nReady()&&Date.now()-PV9.__MW.started>15000){newsFix();/* เรียงก่อนดู (B294-08) */const n=nGet();if(!n||n.id<=nTop(n))o.push('รอบ 272: ข่าวรอบ 272 ไม่อยู่บนสุดของรอบเก่า');if(!PV9.__GOPEN||PV9.__GOPEN.r272!==gOpen272)o.push('รอบ 272: คู่มือรอบ 272 หาย')}}catch(e){o.push('รอบ 272: ตัวตรวจเช็คปิงทำงานพลาด')}return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(KEYS.F1!=='ping'&&typeof A.ping==='function'){KEYS.F1='ping';fx.push(['pg272k','ปุ่ม F1 เพี้ยน ตั้งกลับเป็นเช็คปิง'])}if(KEYS['S+/']!=='help'){KEYS['S+/']='help';fx.push(['pg272h','ปุ่มคู่มือปุ่มเพี้ยน ตั้งใหม่'])}
    if(!PV9.__GOPEN||typeof PV9.__GOPEN.keys!=='function'){pgKeys();fx.push(['pg272g','ทางเปิดคู่มือปุ่มในคู่มือหาย ใส่คืน'])}if(PG.busy&&Date.now()-PG.t>PGWAIT+2000){PG.busy=0;fx.push(['pg272b','เช็คปิงค้าง ปลดแล้ว'])}
    nPut272();gPut272()});
@@ -31583,7 +31583,7 @@ try{(()=>{
  const nPut273=()=>{if(!rdy())return 0;const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-24',c:[C_SYS],gd:'r273',h:'รอบ 273: เดินเรียลไทม์ ทุกก้าวถึงคนอื่นทันที',b:GL273.slice(0,2)});return 1};
  const gOpen273=()=>menu('คู่มือ '+TT273,GL273.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
  const gPut273=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r273!==gOpen273){G0.r273=gOpen273;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT273)){GX.push([TT273,GL273.slice()]);f++}return f};
- CHK.push(()=>{const o=[];try{const M=mp273();if(M&&typeof HOOK.stepNet!=='function')o.push('ออนไลน์: ตัวส่งก้าวเดินหาย');if(stuck(M))o.push('ออนไลน์: ส่งก้าวเดินค้าง '+M.fly+' ก้าว');if(many(M))o.push('ออนไลน์: ก้าวเดินถูกปฏิเสธบ่อย '+M.stepE+' จาก '+M.stepN);const V=PV9.__MW;if(rdy()&&V&&V.started&&Date.now()-V.started>25000){const n=get();if(!n||n.id<=top(n))o.push('รอบ 273: ข่าวรอบ 273 ไม่อยู่บนสุดของรอบเก่า');if(!PV9.__GOPEN||PV9.__GOPEN.r273!==gOpen273)o.push('รอบ 273: คู่มือรอบ 273 หาย')}}catch(e){o.push('รอบ 273: ตัวตรวจก้าวเดินทำงานพลาด')}return o});
+ CHK.push(()=>{const o=[];try{const M=mp273();if(M&&typeof HOOK.stepNet!=='function')o.push('ออนไลน์: ตัวส่งก้าวเดินหาย');if(stuck(M))o.push('ออนไลน์: ส่งก้าวเดินค้าง '+M.fly+' ก้าว');if(many(M))o.push('ออนไลน์: ก้าวเดินถูกปฏิเสธบ่อย '+M.stepE+' จาก '+M.stepN);const V=PV9.__MW;if(rdy()&&V&&V.started&&Date.now()-V.started>25000){newsFix();const n=get();if(!n||n.id<=top(n))o.push('รอบ 273: ข่าวรอบ 273 ไม่อยู่บนสุดของรอบเก่า');if(!PV9.__GOPEN||PV9.__GOPEN.r273!==gOpen273)o.push('รอบ 273: คู่มือรอบ 273 หาย')}}catch(e){o.push('รอบ 273: ตัวตรวจก้าวเดินทำงานพลาด')}return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const M=mp273();if(stuck(M)){M.fly=0;M.sent=null;M.lastW=0;fx.push(['sp273f','ส่งก้าวเดินค้าง ล้างแล้วส่งตำแหน่งใหม่'])}if(many(M)){M.stepN=0;M.stepE=0;M.sent=null;fx.push(['sp273e','ก้าวเดินถูกปฏิเสธบ่อย กลับไปส่งตำแหน่งเต็มแล้วเริ่มนับใหม่'])}nPut273();gPut273()});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const q={fly:9,stepT:Date.now()-20000,stepN:100,stepE:30};if(!stuck(q)||!many(q)||stuck({fly:9,stepT:Date.now()})||many({stepN:100,stepE:3}))is.push('รอบ 273: ตัวตรวจก้าวเดินตัดสินผิด')}catch(e){is.push('รอบ 273: ตัวตรวจตอนเริ่มทำงานพลาด')}});
  setTimeout(()=>{try{nPut273();gPut273()}catch(e){bugLog('ข่าวรอบ 273',e)}},7000);
