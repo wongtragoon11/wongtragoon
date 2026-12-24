@@ -33,7 +33,7 @@ const inR = (v, r) => Array.isArray(r) && r.length === 2 && r.every(Number.isFin
 /* ตัดสินหนึ่งรายการ คืน '' เมื่อตรงกติกา ไม่อย่างนั้นคืนเหตุ: unk ไม่มีรหัสนี้ ext เงินเปลี่ยนโดยไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt ยอดไม่ตรง step อ้างขั้นเกินจริง */
 function judge(R, e, x, t) {
   const p = e.w.split(','), k = p.shift(); if (k[0] === 'z' && k !== 'zf') return k === 'zc' ? 'cut' : 'ext'; const r = Object.prototype.hasOwnProperty.call(R, k) ? R[k] : null; if (!r) return 'unk'; const o = r[2] || {};
-  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, t || ZERO); } catch (err) { return 'par'; } if (!s) return 'par';
+  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, t || ZERO, x); } catch (err) { return 'par'; } if (!s) return 'par';
   for (const q of Object.keys(s)) if (q !== '?' && (!Array.isArray(s[q]) || !s[q].every(Number.isFinite))) return 'par';
   if (s.V) { const v = e.d[1] / 100 + e.d[2] * 100 + e.d[3] * 1e4 + e.d[4] * 1e6; if (!inR(v, s.V)) return 'amt'; }
   for (let i = 0; i < 7; i++) { if (s.V && i >= 1 && i <= 4) continue; const g = s[WAL[i]]; if (g ? !inR(e.d[i], g) : e.d[i] !== 0) return 'amt'; }

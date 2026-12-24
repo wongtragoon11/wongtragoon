@@ -9,11 +9,11 @@
        day ตำแหน่งของค่าที่เป็นวันที่ คู่กับ max จำนวนครั้งต่อวัน key ตำแหน่งของค่าที่แยกเรื่อง  once ครั้งเดียวต่อบัญชี  cap จำนวนครั้งต่อวันตามนาฬิกาเซิร์ฟเวอร์  mob อสูรต่อครึ่งชั่วโมง (รอบ 298 เหมือนกติกาเงิน)  agg รวมหลายครั้งเป็นรายการเดียวได้
      รอบ 298 เงินที่คู่กับของคนละรหัส อยู่ท้ายไฟล์: GIVE ได้เงินนี้ ของต้องหายด้วยรายการไหน  PAYS จ่ายเงินนี้ มีสิทธิ์ได้ของรายการไหน  BOX เงินที่ซื้อหรือขายของนอกกระเป๋า (เมล็ดที่ปลูก สินค้าสมาคมพ่อค้า)
    s2:1 = รายการที่สุ่มหรือขึ้นกับสภาพในเกม เซิร์ฟเวอร์จะเป็นคนคิดเองในขั้นถัดไป ตอนนี้ตรวจได้แค่ช่วง */
-const fl = Math.floor, ce = Math.ceil, rd = Math.round, { perDay, mobOf, hid, WORLDS } = require('./limit-lib');
+const fl = Math.floor, ce = Math.ceil, rd = Math.round, { perDay, mobOf, hid, tiers, WORLDS } = require('./limit-lib');
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const Q = x => int(x, 1, 1e15), S = x => int(x, 0, 99);
 module.exports = (T, X) => {
-  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), PASS = /^pwp_[0-9a-f]{10}_[0-9a-z]{1,9}$/, has = id => own(T.I, id) || PASS.test(id || ''), mi = id => X.MI.includes(id), tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10)));
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), PASS = /^pwp_[0-9a-f]{10}_[0-9a-z]{1,9}$/, has = id => own(T.I, id) || PASS.test(id || ''), mi = id => X.MI.includes(id);
   const king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && own(X.MR, m[1]) ? m[1] : ''; }, mon = k => own(X.MR, k) || !!king(k), boss = k => X.BO.includes(k) || !!king(k), mt = k => X.MR[king(k) || k], L0 = T.LIM, mob = mobOf(k => X.BO.includes(k)), kills = n => p => mob(p[0], n ? n(king(p[0]) || p[0]) : 1), crops = Object.keys(X.YL) /* ลำดับเดียวกับในเกม */;
   const get = (id, a, b) => (has(id) ? { [id]: [a, b === undefined ? a : b] } : null), lose = (id, n) => (has(id) ? { [id]: [-n, -n] } : null), mget = (id, a, b) => (mi(id) ? { ['m.' + id]: [a, b === undefined ? a : b] } : null);
   const sum = (...L) => { const o = {}; for (const a of L) { if (!a) return null; for (const k of Object.keys(a)) { const v = Array.isArray(a[k]) ? a[k] : [a[k], a[k]]; o[k] = o[k] ? [o[k][0] + v[0], o[k][1] + v[1]] : v; } } return o; }, cost = m => { const o = {}; for (const k of Object.keys(m)) o[k] = -m[k]; return o; };
@@ -33,7 +33,7 @@ module.exports = (T, X) => {
     shop: ['ซื้อของด้วยหินวิญญาณ', p => get(p[0], Q(p[1])), { pay: 1 }], food: ['ซื้ออาหาร', p => get(p[0], int(p[1], 1, 99)), { pay: 1 }], ship: ['ซื้อเรือเหาะ', p => get(p[0], 1), { pay: 1 }], rod: ['ซื้อคันเบ็ด', () => get('rod', 1), { pay: 1 }],
     auc: ['ประมูลได้ของ', p => get(p[0], 1), { pay: 1 }], house: ['ได้โฉนดบ้าน', p => get('hm_' + int(p[0], 1, 5), 1), { pay: 1 }], inn: ['อาหารโรงเตี๊ยม', p => get(p[0], 1), { pay: 1 }], xfer: ['ซื้อหินเคลื่อนย้ายความเข้ม', p => get('xfer22', Q(p[0])), { pay: 1 }],
     psect: ['ตราก่อตั้ง ป้ายย้าย และวัตถุดิบอัปเกรดสำนัก', p => (p[0] === 'seal' ? sum(cost(X.SM.seal), { ps_seal: 1 }) : p[0] === 'mv' ? { ps_move: 1 } : p[0] === 'up' ? cost(X.SM.up[int(p[1], 2, 5)]) : null), { pay: 1 }],
-    forge: ['วัตถุดิบหลอมยกระดับ', p => { const sl = X.SL[p[0]], t = tier(p[0]), L = int(p[1], 1, 60), o = {}; if (!sl) return null; o[stone(sl, t)] = -(1 + fl(L / 2)); if (L % 5 === 0) o['rc' + t] = -1; for (let k = t; k < 5; k++) o['lk' + k] = [-1, 0]; return o; }, { pay: 1 }],
+    forge: ['วัตถุดิบหลอมยกระดับ', (p, c, d, x) => { const sl = X.SL[p[0]], Z = tiers(T, p[0], x && x.st), t = Z.find(k => d && d[stone(sl, k)]) ?? Z[Z.length - 1], L = int(p[1], 1, 60), o = {}; if (!sl) return null; o[stone(sl, t)] = -(1 + fl(L / 2)); if (L % 5 === 0) o['rc' + t] = -1; for (let k = t; k < 5; k++) o['lk' + k] = [-1, 0]; return o; }, { pay: 1 }],
     ins: ['หมึกจารึกอักขระ', p => (X.SL[p[0]] ? { rink: -2 * int(p[1], 1, 9) } : null), { pay: 1 }], pg: ['วัตถุดิบหลอมกายหรือฝึกจิต', p => { const id = { body: 'bblood', mind: 'soulc' }[p[0]]; return id ? { [id]: -2 * int(p[1], 1, 15) } : null; }, { pay: 1 }], pal: ['แก่นหลอมสวรรค์ควบแน่นตำหนักเทพ', p => ({ rc4: -int(p[0], 1, 9) }), { pay: 1 }],
     petup: ['อัปความแข็งแกร่งสัตว์อสูร', p => { const st = int(p[0], 0, 40), m = pet(st); return sum({ pet_pill: -2 * (st + 1) }, { [m[0]]: -2 * m[1] }); }, { pay: 1, sold: 1 }],
     // ---------- ขาย (มีรายการเงินเมื่อไร ของต้องหาย) ----------

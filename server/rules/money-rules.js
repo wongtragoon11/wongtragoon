@@ -8,7 +8,7 @@
      เพดาน (รอบ 298 คิดใน limit ของ server/src/money.js): cap มากสุดต่อวันตามนาฬิกาเซิร์ฟเวอร์ นับเป็นน้ำหนัก wt แยกเรื่องด้วย ck / acc [ตั้งต้น, ต่อวัน] สะสมได้ไม่เกินเวลาที่ผ่านไป / mob อสูรต่อครึ่งชั่วโมง / pre ต้องตามหลังอีกรายการ [ข้อความขึ้นต้น, วินาที]
      ทุกเหตุที่ได้เงินต้องมีเพดานหรือมีของที่เสียไปคู่กัน ชุดทดสอบ t_settle293.js ไล่ทุกแถว
    s2:1 = รายการที่เซิร์ฟเวอร์จะเป็นคนคิดยอดเองทั้งหมดในขั้นถัดไป ต้องทำก่อนเปิดใช้คำตอบของเซิร์ฟเวอร์ */
-const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, hid, WORLDS } = require('./limit-lib');
+const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, hid, tiers, WORLDS } = require('./limit-lib');
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
 const S = x => int(x, 0, 99), Q = x => int(x, 1, 1e9), one = v => [v, v];
@@ -20,11 +20,11 @@ const RKPAY = [null, null, null, null, [60, 2], [120, 4], [240, 8], [600, 20]], 
 const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('.')) { if (!s) return NaN; t += f(s); if (!Number.isFinite(t)) return NaN; } return t; };
 const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
 module.exports = T => {
-  const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k), c = T.COIN[b || k]; return b && c ? [c[0] * 10, c[1] * 10] : c; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
+  const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k), c = T.COIN[b || k]; return b && c ? [c[0] * 10, c[1] * 10] : c; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
   const L = T.LIM, mob = mobOf(k => !!(T.MD[k] && T.MD[k].wb)), kills = n => p => mob(p[0], n), per1 = L.HK / L.FO /* วินาทีต่ออสูรหนึ่งตัวของผู้ติดตามทุกคนรวมกันตอนไม่อยู่ */, amtOf = i => (p, c, d) => d[i], EARN = hid(150000); // EARN เงินมากสุดต่อวันของงานหนึ่งอย่างในดาวเหรินเจียนและโลกปัจจุบัน งานที่เร็วสุดได้ 10 ต่อ 6 วินาที
   const upTo = (t, i, v) => [-1e300, Math.max(0, (v || 0) - ((t && t[i]) || 0))]; // เพิ่มได้ไม่เกินที่ทำให้ยอดเป็น v ของที่เกมซ่อมคืนจากสมุดของมันเองจึงไม่มีวันทำให้ยอดเพิ่ม
   const fw = s => T.FEST.RW[Math.max(0, Math.min(4, fl(S(s) / 10)))]; // หน่วยหินต่ำของเทศกาลตามขั้นใหญ่
-  const buy = n => ({ V: one(-n) }), rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
+  const buy = n => ({ V: one(-n) }), buyT = (id, x, f) => { const L = tiers(T, id, x && x.st).map(f); return { V: [-Math.max(...L), -Math.min(...L)] }; } /* ราคาตามระดับของชิ้น */, rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
   // king: ราชันโลกใบเล็ก ชื่อชนิดคือ pwboss_ ตามด้วยบอสต้นแบบ ของตกคูณตามสูตรเดียวกับ bossKind ใน world-system.js (เหรียญ 10 เท่า หินต่ำ 10 เท่าถ้าต้นแบบเป็นบอสโลก ไม่ใช่ก็ 25 เท่า หินที่บอสทำตก 5 หรือ 10 เท่า)
   const drop = (k, w) => { const b = king(k), m = T.MD[b || k], x = b ? (m.wb ? 10 : 25) : 1; if (!m) return null; let lo = 0, hi = 0; if (w === 'c') { const c = coin(k); if (!c) return null; [lo, hi] = c; } else { if (m.lo !== undefined) { const a = Array.isArray(m.lo) ? m.lo : [m.lo, m.lo]; [lo, hi] = a.map(v => 100 * (b ? rd(v * x) : v)); } else if (m.sh) [lo, hi] = m.sh; else return null; } return [lo, hi]; };
   const topD = w => Math.max(...Object.keys(w === 'c' ? T.COIN : T.MD).flatMap(k => [k, 'pwboss_' + k]).map(k => (drop(k, w) || [0, 0])[1])), TOPC = topD('c'), TOPG = topD('g'), BET = 5e6; // กองที่ไม่มีชื่ออสูร (เซฟเก่าก่อนรอบ 278) ไม่เกินกองใหญ่สุดของทั้งเกม  BET เดิมพันสูงสุดหนึ่งครั้ง คนรวยสุดในเกมมี 6 ล้าน เดิมพันได้หนึ่งในสิบ (วัดจากเกมจริง 24 ธ.ค. 2569)
@@ -45,8 +45,8 @@ module.exports = T => {
     heal: ['ค่ารักษาหรือค่าห้องพัก', p => buy(5 + 2 * S(p[0])), { st: 0 }],
     learn: ['เรียนวิชา', p => { const a = T.SKT[p[0]]; return a > 0 ? buy(p[1] === '1' ? Math.max(1, ce(a / 2)) : a) : null; }],
     seed: ['ซื้อเมล็ดปลูก', p => { const c = { herb_sp: 2, mush_sp: 3, jujube: 12, lingzhi: 60 }[p[0]]; return c ? { G: one(-c * 100) } : null; }],
-    forge: ['ค่าหลอมศาสตรา', p => (T.LV[p[0]] !== undefined || T.I[p[0]] ? buy(FORGE[tier(p[0])] * int(p[1], 1, 60)) : null)],
-    ins: ['ค่าจารึกอักขระ', p => { const L = int(p[1], 1, 9); return T.I[p[0]] ? buy(rd(800 * L * L * Math.pow(3, tier(p[0])))) : null; }],
+    forge: ['ค่าหลอมศาสตรา', (p, c, t, x) => { const L = int(p[1], 1, 60); return T.LV[p[0]] !== undefined || T.I[p[0]] ? buyT(p[0], x, k => FORGE[k] * L) : null; }],
+    ins: ['ค่าจารึกอักขระ', (p, c, t, x) => { const L = int(p[1], 1, 9); return T.I[p[0]] ? buyT(p[0], x, k => rd(800 * L * L * Math.pow(3, k))) : null; }],
     pg: ['ค่าฝึกหลอมกายหรือหลอมจิต', p => { const L = int(p[1], 1, 15); return p[0] === 'body' || p[0] === 'mind' ? buy(rd(500 * Math.pow(L, 3) * (1 + fl(S(p[2]) / 10)))) : null; }, { st: 2 }],
     pal: ['ค่าฝึกตำหนักเทพ', p => buy(30000000 * int(p[0], 1, 9))],
     psect: ['ค่าธรรมเนียมสำนักส่วนตัว ตราก่อตั้ง ป้ายย้าย และอัปเกรด', p => { const L = int(p[1], 1, 5), v = p[0] === 'seal' ? T.SECT.seal : p[0] === 'mv' || p[0] === 'up' ? T.SECT[p[0]][L] : 0; return v > 0 ? buy(v) : null; }],

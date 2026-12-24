@@ -19,4 +19,6 @@ const KING = 12;   // ราชันโลกใบเล็กต่อคร�
 const WORLDS = 40; // โลกใบเล็กที่คนหนึ่งคนไปปราบราชันได้ต่อวัน
 // boss(ชนิด) บอกว่าเป็นบอสไหม  คืนฟังก์ชัน (ชนิดอสูร, รายการต่ออสูรหนึ่งตัว, เรื่องย่อย) => [รายการต่อตัว, ชื่อที่แยกนับ, เพดาน] สำหรับช่อง mob ของกติกา
 const mobOf = boss => (k, n, sub) => { const w = /^pwboss_/.test(k || ''), b = !w && boss(k); return [n > 0 ? n : 1, (w || b ? k : '') + (sub ? '.' + sub : ''), b ? BOSS : hid(w ? KING : ALL)()]; };
-module.exports = { perDay, mobOf, hid, mine, V, MIN, MAX, ALL, BOSS, KING, WORLDS };
+// ระดับวัตถุดิบ (0 ถึง 4) ที่ชิ้นนี้ใช้หลอมและจารึกได้: ของทั่วไปมีระดับเดียวตามตาราง LV  ชุดของร้านหยกเปลี่ยนตามขั้นพลังผู้สวม (ตาราง PT) เผื่อเพิ่งทะลวงขั้นหลังหลอมไม่เกินสามขั้น ไม่รู้ขั้น = ทุกระดับที่เป็นไปได้ (B298-03)
+const tiers = (T, id, st) => { const s = T.PT && Object.prototype.hasOwnProperty.call(T.PT, id) ? T.PT[id] : ''; if (!s) return [Math.max(0, Math.min(4, Math.floor((T.LV[id] || 0) / 10)))]; const b = Number.isFinite(st) ? Math.max(0, Math.min(s.length - 1, st)) : s.length - 1; return [...new Set(s.slice(Number.isFinite(st) ? Math.max(0, b - 3) : 0, b + 1))].map(Number); };
+module.exports = { tiers, perDay, mobOf, hid, mine, V, MIN, MAX, ALL, BOSS, KING, WORLDS };
