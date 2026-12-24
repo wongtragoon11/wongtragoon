@@ -6,7 +6,11 @@
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
+  "server/rules/pvp-in-vectors.json",
+  "server/rules/pvp-in.js",
+  "server/src/hitin.js",
   "server/src/server.js",
+  "server/test/t_hitin306.js",
   "src/game/audio-engine.js",
   "src/game/fight-sound.js",
   "src/game/update-why.txt",
@@ -18,7 +22,7 @@
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r297/t_fight297.js"
  ],
- "t": 1798151292365,
+ "t": 1798153217911,
  "branch": "round306",
- "sha": "2b92f0a7cc17"
+ "sha": "4ef9844ea43b"
 }
