@@ -56,11 +56,9 @@
   "tools/tests-r209/r299/t_war299.js",
   "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "tools/testwords-allow.json",
-  "tools/.gitignore",
-  "tools/__pycache__/soundear.cpython-313.pyc"
+  "tools/testwords-allow.json"
  ],
- "t": 1798155684285,
- "branch": "round308-m",
+ "t": 1798155756616,
+ "branch": "round306-on308",
  "sha": "f0b527da7d5e"
 }
