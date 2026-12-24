@@ -17,9 +17,10 @@
   "tools/gate.js",
   "tools/golive.js",
   "tools/precheck.js",
-  "tools/tests-r209/r283/t_golive283.js"
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/testwords-allow.json"
  ],
- "t": 1798115253307,
+ "t": 1798115324898,
  "branch": "round292",
  "sha": "148d071bbffc"
 }
