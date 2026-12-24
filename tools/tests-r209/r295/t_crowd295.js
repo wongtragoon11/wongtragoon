@@ -47,7 +47,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   const b1 = await until(() => A.ev(`${FOL}==='ศิษย์หนึ่ง|อาวุโสหนึ่ง'`), 7000), b1i = await A.ev(`({fol:${FOL},far:(window.__PSX.fol()||[]).map(o=>Math.max(Math.abs(o.x-S.x),Math.abs(o.y-S.y))),h:heightAt(S.x,S.y),alt:S.alt})`);
   T('ข1 ยืนกลางเขาที่รอบตัวไม่มีพื้นราบเลย ผู้ติดตามขึ้นมาอยู่ข้างตัวครบ', hill[3] === 0 && b1 && b1i.h > 0 && b1i.alt === 0 && b1i.far.every(d => d <= 10), { hill, b1i });
   // ข2 เพิ่มคนที่สามโดยยังไม่ทันขึ้น ตัวตรวจต้องฟ้องทันที แล้วขึ้นมาเองและเงียบ
-  await clear(); const b2 = await A.brk("S.ps.npcs.forEach(n=>{n.f=1})"), b2k = await until(() => A.ev(`${FOL}==='${N3}'`), 4000); await sleep(600); const b2q = await A.ev(SAY);
+  await clear(); const b2 = await A.brk("S.ps.npcs.forEach(n=>{n.f=1})"), b2k = await until(() => A.ev(`${FOL}==='${N3}'`), 4000); await until(async () => !(await A.ev(SAY)).length, 4000); const b2q = await A.ev(SAY); // ห้องในสำนักปรับตามทุก 1.5 วินาที (ในเมนูจริงปรับทันทีที่สั่ง)
   T('ข2 ผู้ติดตามหายไปทั้งที่วางได้ ตัวตรวจฟ้องทันที แล้วขึ้นมาครบและเงียบ', b2.some(t => /ผู้ติดตาม: รายชื่อในโลก/.test(t)) && b2k && !b2q.length, { said: b2.filter(t => /ผู้ติดตาม/.test(t)), b2k, b2q });
   // ข3 เกาะอยู่บนหน้าผา (กด Page Up จริง ที่เนินเขาหินครามในหมู่บ้าน เขตปลอดภัย ไม่มีอสูรทำให้ตก) ผู้ติดตามยังขึ้นไม่ได้ ต้องไม่ฟ้องและไม่สร้างสำนักใหม่ ลงถึงพื้นแล้วขึ้นมาเอง
   const fxp = () => A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((a,b)=>a+(b.n||1),0)"), pf = () => A.ev("(window.__PF291||{}).until>Date.now()");
