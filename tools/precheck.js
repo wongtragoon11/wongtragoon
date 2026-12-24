@@ -209,6 +209,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // เหตุผลเก่าของรุ่นก่อนห้ามติดไปกับไฟล์เกมรุ่นใหม่ ไม่อย่างนั้นผู้เล่นได้ยินเหตุผลผิดเรื่อง
   const sh = a => { const r = cp.spawnSync('git', a, { cwd: REPO, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }); return r.status === 0 ? r.stdout : null; }, one = t => String(t || '').split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#').join('|'), oldW = sh(['show', 'origin/main:src/game/update-why.txt']), g = sh(['diff', '--name-only', 'origin/main', '--', 'src']);
   ok('ไฟล์เกมเปลี่ยนจากบนเว็บ ต้องเขียนเหตุผลของการอัปเดตใหม่ใน src/game/update-why.txt (กฎเหล็กข้อ 26)', oldW === null || !String(g || '').split('\n').some(f => /\.js$/.test(f)) || one(oldW) !== one(rd('src/game/update-why.txt')), 'เหตุผลยังเป็นของรุ่นที่อยู่บนเว็บแล้ว: ' + one(oldW));
+  // คอมมิตรวมที่อ้างรหัสงาน ต้องมีงานนั้นอยู่จริง (B284-10 เคยรวมงานเก่าแล้วเขียนว่ารวมงานใหม่)
+  { const M = String(sh(['log', '--merges', '--format=%h %s', 'origin/main..HEAD']) || '').split('\n').filter(Boolean), no = []; for (const m of M) for (const x of m.slice(8).match(/\b(?=[0-9a-f]*\d)[0-9a-f]{7,12}\b/g) || []) { if (sh(['cat-file', '-t', x]) === null || cp.spawnSync('git', ['merge-base', '--is-ancestor', x, 'HEAD'], { cwd: REPO }).status !== 0) no.push(m.slice(0, 7) + ' อ้าง ' + x); }
+    ok('รหัสงานที่คอมมิตรวมอ้างว่ารวมแล้ว มีอยู่ในงานนี้จริง (B284-10)', !no.length, no.join(' ')); }
   // เลขข้อของกฎและเช็คลิสต์ห้ามซ้ำ (รอบ 276 277 และ 273 ใช้เลข 53 ชนกันตอนรวมงาน)
   const dup = (t, n) => { const L = [...t.matchAll(/^(\d+)\. /gm)].map(m => +m[1]); return L.length < n || L.some((v, i) => i && v <= L[i - 1]) ? L : null; }, i8 = CM.indexOf('## 8. '), d1 = dup(CM.slice(i1, CM.indexOf('## 2. ')), 27), d8 = dup(CM.slice(i8), 52);
   ok('เลขข้อของกฎเหล็กและเช็คลิสต์ใน CLAUDE.md เรียงขึ้นและไม่ซ้ำ', !d1 && !d8, JSON.stringify([d1, d8])); }

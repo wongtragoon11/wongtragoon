@@ -124,7 +124,8 @@ function runStep(i) {
   const lines = ok ? [] : out.split('\n').filter(l => /ไม่ผ่าน|ตก |ผิด|error|Error|CRASH/.test(l)).slice(0, 12).map(l => l.slice(0, 300));
   console.log((ok ? 'ผ่าน    ' : 'ไม่ผ่าน ') + 'ด่าน ' + (i + 1) + ' ' + s[0] + ' ใช้เวลา ' + sec + ' วินาที' + (ok ? '' : ' (' + why + ') ดูผลที่ ' + file));
   if (!ok) console.log(lines.map(l => '     ' + l).join('\n'));
-  return Object.assign({ k: KEYS[i], ok, sec }, ok ? {} : { why, lines, tail: out.slice(-4000) });
+  const cov = out.match(/^วัดได้ เหตุของ(?:เงิน|ของ) .*$/gm); // รอบ 284: เหตุที่เกิดจริงในด่านนี้ รวมดูด้วย tools/gate-cover.js
+  return Object.assign({ k: KEYS[i], ok, sec }, cov ? { cov } : {}, ok ? {} : { why, lines, tail: out.slice(-4000) });
 }
 /* รวมผลของทุกเครื่อง (tools/gate-cloud.js เรียกตอนได้ผลครบ): node tools/gate.js --sum โฟลเดอร์ผล --of 10 --json ไฟล์ */
 if (ARGV.includes('--sum')) {
