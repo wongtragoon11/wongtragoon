@@ -21,9 +21,10 @@
   "tools/precheck.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/gate-cloud.js"
  ],
- "t": 1798116447640,
+ "t": 1798117034703,
  "branch": "round292",
  "sha": "26e91e77dce9"
 }
