@@ -1,7 +1,7 @@
 {
  "r": "278",
  "branch": "round278-m",
- "sha": "65dacf435d2b",
+ "sha": "71e636db9f54",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -14,6 +14,8 @@
   "server/deploy/install.sh",
   "server/deploy/read-report.sh",
   "server/deploy/report-live.sh",
+  "server/deploy/side-live.sh",
+  "server/deploy/side-seal.sh",
   "server/deploy/snap-live.sh",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
@@ -27,6 +29,8 @@
   "server/src/money.js",
   "server/src/rules.js",
   "server/src/server.js",
+  "server/src/side-box.js",
+  "server/src/side.js",
   "server/src/store.js",
   "server/src/watch.js",
   "server/test/led278.js",
@@ -35,6 +39,8 @@
   "server/test/t_guard278.js",
   "server/test/t_keep276.js",
   "server/test/t_money278.js",
+  "server/test/t_seal283.js",
+  "server/test/t_side283.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/game-core.js",
@@ -88,15 +94,9 @@
   "tools/tests-r209/r279/t_why279.js",
   "tools/tests-r209/r281/t_boss281.js",
   "tools/tests-r209/r281/t_reset281.js",
-  "tools/testwords-allow.json",
-  "server/deploy/side-live.sh",
-  "server/deploy/side-seal.sh",
-  "server/src/side-box.js",
-  "server/src/side.js",
-  "server/test/t_seal283.js",
-  "server/test/t_side283.js"
+  "tools/testwords-allow.json"
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798100037135
+ "t": 1798100183266
 }
