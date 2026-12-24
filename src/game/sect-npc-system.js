@@ -603,7 +603,7 @@ try{
   let ei=0,di=0;p.npcs.forEach((n,k)=>{const idx=n.r==='e'?ei++:di++,pos=slots(n,idx);if((n.f&&n.n)||n.m||n.dt>Date.now())return;
    W.push({z:'ps_in',n:(n.r==='e'?'ผู้อาวุโส ':'ศิษย์ ')+(n.n||'ที่ยังไม่มีชื่อ'),x:pos[0],y:pos[1],npc:'psn',pi:k,ps:1})});return true}
  /* ย้ายอสูรและของที่ตกพื้นออกจากรอยเท้าอาคาร */
- function clearFoot(){const p=S.ps;if(!p)return;const R=rect(p.x,p.y,p.lv);MS.forEach(m=>{if(m.z===p.z&&m.x>=R.x0-1&&m.x<=R.x1+1&&m.y>=R.y0-1&&m.y<=R.y1+1){m.y=p.y+4+Math.floor(Math.random()*3);m.x=p.x-3+Math.floor(Math.random()*7);if(m.home)m.home=[m.x,m.y]}});
+ function clearFoot(){const p=S.ps;if(!p)return;const R=rect(p.x,p.y,p.lv);if(HOOK.aiEvict)HOOK.aiEvict(p.z,R.x0-1,R.y0-1,R.x1+1,R.y1+1,[p.x,p.y]);/* รอบ 291 (B291-08) */
   (S.ground||[]).forEach(g=>{if(g&&g.x>=R.x0&&g.x<=R.x1&&g.y>=R.y0&&g.y<=R.y1){g.x=p.x;g.y=p.y+1}});
   if(solidAt(S.x,S.y)&&zoneAt(S.x,S.y)&&zoneAt(S.x,S.y).id===p.z){posAllow();S.x=p.x;S.y=p.y+1;posNote()}}
  /* ผู้เล่นอยู่ในห้องสำนักแต่ไม่มีสำนักแล้ว (ยุบ/เซฟเสีย/ซ่อมข้อมูล) ต้องพาออก ไม่ให้ติดในห้องว่าง */
@@ -709,7 +709,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  const wantFol=()=>{const p=S.ps;if(!p||!validPS(p))return[];normPS(p);return p.npcs.filter(n=>n.f===1&&n.n&&!n.m).slice(0,FOLCAP(p.lv))};
  const airM=()=>!!(S.fl||S.alt>0);
  function free(x,y,z,self){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0)return false;const q=zoneAt(x,y);if(!q||q.id!==z)return false;if(solidAt(x,y))return false;if(x===S.x&&y===S.y)return false;
-  if(W.some(w=>w.npc&&w.z===z&&w.x===x&&w.y===y&&w!==(self&&self.w)))return false;try{if(heightAt(x,y)>0)return false}catch(e){}return true}
+  if(W.some(w=>w.npc&&w.z===z&&w.x===x&&w.y===y&&w!==(self&&self.w)))return false;try{if(!self&&heightAt(x,y)>0)return false}catch(e){}return true}/* รอบ 291 (B291-09): จุดเริ่มของผู้ติดตามต้องเป็นพื้นราบ แต่ตอนเดินตาม (self) ข้ามเนินได้เหมือนที่เป็นมา เดิมเดินได้เพราะตัวเองทำให้พื้นรอบตัวราบ */
  function near(z,cx,cy,r0,r1,self){const bk=(S.f+4)%8,bx=DX[bk],by=DY[bk];for(let r=r0;r<=r1;r++){const L=[];for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;L.push([dx,dy,-(dx*bx+dy*by)+Math.random()*.5])}
    L.sort((a,b)=>a[2]-b[2]);for(const c of L){if(free(cx+c[0],cy+c[1],z,self))return[cx+c[0],cy+c[1]]}}return null}
  const foLabel=(n,p)=>roleT(n)+' '+n.n+' แห่งสำนัก'+p.name+' (ผู้ติดตามของเจ้า กด Enter คุยได้)';
@@ -1059,7 +1059,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    const dw={z:a.z,n:'ป้ายสำนัก'+a.n+' ของ '+a.o+' ระดับ '+a.l+' (ปิดรับแขก)',x:a.x,y:a.y,pso:a.k,
     lm:'ป้ายหน้าประตู'+nm+' เจ้าสำนักคือ '+a.o+' ระดับ '+a.l+' จาก 5 อาคารตัน กว้าง '+P.w+' ยาว '+P.h+' ช่อง ประตูปิด สำนักส่วนตัวไม่รับแขกจากภายนอก'};
    W.push(dw);const sl=mkSolid(nm,dw,P.w,P.h,'S','pso_'+a.k.slice(0,8));sl.pso=a.k;SOLID.push(sl);
-   MS.forEach(m=>{if(m.z===a.z&&m.x>=a.f.x0-1&&m.x<=a.f.x1+1&&m.y>=a.f.y0-1&&m.y<=a.f.y1+1){m.y=a.y+4+Math.floor(Math.random()*3);m.x=a.x-3+Math.floor(Math.random()*7);if(m.home)m.home=[m.x,m.y]}});
+   if(HOOK.aiEvict)HOOK.aiEvict(a.z,a.f.x0-1,a.f.y0-1,a.f.x1+1,a.f.y1+1,[a.x,a.y]);/* รอบ 291 (B291-08) */
    const zp=zoneAt(S.x,S.y);if(zp&&zp.id===a.z&&S.x>=a.f.x0&&S.x<=a.f.x1&&S.y>=a.f.y0&&S.y<=a.f.y1){try{posAllow()}catch(e){}S.x=a.x;S.y=a.y+1;try{posNote()}catch(e){}}});
   fsig=foreignSig();
   if(L.lost&&S.ps&&!S.ps.gm&&!lostMsg){lostMsg=1;const nm=S.ps.name;S.ps=null;add('ps_seal',1,'psbk,ps_seal');mkPS();evict();try{save()}catch(e){}say('สำนักของผู้ฝึกตนอื่นตั้งก่อนที่เดียวกับสำนัก '+nm+' สำนักเจ้าถูกยุบ ได้ตราก่อตั้งคืน ตั้งใหม่ที่อื่นได้',1);setTimeout(()=>{lostMsg=0},5000);mkForeign()}}

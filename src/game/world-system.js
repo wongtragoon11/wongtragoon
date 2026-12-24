@@ -10,9 +10,20 @@ var PWSAFE187=null;
 //#region [game 000160] รอบที่ 77: ดินแดนใจกลาง 62 โซนอยู่ท้ายตาราง Z ไกลจากแผนที่เดิม (x และ y ตั้งแต่ 2900… | zIn zoneAt arenaZone inArenaAt inArena
 /* รอบที่ 77: ดินแดนใจกลาง 62 โซนอยู่ท้ายตาราง Z ไกลจากแผนที่เดิม (x และ y ตั้งแต่ 29000) หาโซนแบบข้ามช่วงนั้นเมื่อจุดอยู่แผนที่เดิม และหาในช่วงนั้นก่อนเมื่อจุดอยู่ไกล ผลเหมือนหาเรียงทั้งตารางทุกประการ (โซนห้ามทับกัน) แต่เร็วขึ้น */
 const zIn=(z,x,y)=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3];
-const zoneAt=(x,y)=>{const N=window.__NLZ;if(!N||!N.length)return Z.find(z=>zIn(z,x,y));const L=N.length;let i0=N.i0;if(Z[i0]!==N[0]||Z[i0+L-1]!==N[L-1]){i0=N.i0=Z.indexOf(N[0]);if(i0<0||Z[i0+L-1]!==N[L-1])return Z.find(z=>zIn(z,x,y))}
+const zoneLin=(x,y)=>{const N=window.__NLZ;if(!N||!N.length)return Z.find(z=>zIn(z,x,y));const L=N.length;let i0=N.i0;if(Z[i0]!==N[0]||Z[i0+L-1]!==N[L-1]){i0=N.i0=Z.indexOf(N[0]);if(i0<0||Z[i0+L-1]!==N[L-1])return Z.find(z=>zIn(z,x,y))}
  if(x>=N.x0&&y>=N.y0)for(let i=0;i<L;i++){if(zIn(N[i],x,y))return N[i]}
  for(let i=0;i<i0;i++){if(zIn(Z[i],x,y))return Z[i]}for(let i=i0+L;i<Z.length;i++){if(zIn(Z[i],x,y))return Z[i]}return undefined};
+/* รอบ 291 (B291-12): หาว่าช่องนี้อยู่แผนที่ไหน ถูกถามหลายพันครั้งต่อวินาที (อสูรทุกตัว ตัวตรวจ เสียง) เดิมไล่ดูทีละแผนที่ 390 แผนที่ทุกครั้ง เป็นส่วนที่กินแรงโทรศัพท์มากที่สุด
+   ตอนนี้แบ่งโลกเป็นตารางช่องใหญ่ 256 x 256 แต่ละช่องจำว่ามีแผนที่ไหนพาดผ่านเรียงตามลำดับเดิม คำตอบเหมือนไล่ทีละแผนที่ทุกประการ (zoneLin) ตัวตรวจสุ่มเทียบให้ตลอด
+   แผนที่เพิ่มหรือลด เห็นทันทีจากจำนวน กรอบแผนที่เปลี่ยน เห็นจากลายเซ็น (zSig) ที่ตรวจทุก 1 วินาที ระหว่างที่ยังไม่นิ่งใช้วิธีเดิม โค้ดที่เปลี่ยนกรอบแผนที่ตอนเล่นต้องสั่ง ZIX.ok=0 */
+const ZIX={ok:0,s:-1,n:0,t:0,m:null,bad:0,bld:0,err:0};window.__ZIX291=ZIX;
+const zSig=()=>{let s=Z.length;for(let i=0;i<Z.length;i++){const r=Z[i].r;s=(s*31+r[0]*3+r[1]*5+r[2]*7+r[3]*11)%1000000007}return s};
+const zBuild=()=>{const m=new Map();for(let i=0;i<Z.length;i++){const z=Z[i],r=z.r,a0=Math.floor(r[0]/256),a1=Math.floor(r[2]/256),b0=Math.floor(r[1]/256),b1=Math.floor(r[3]/256);if(!((a1-a0+1)*(b1-b0+1)<=20000))throw new Error('กรอบแผนที่ '+z.id+' ผิด');
+ for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const k=a*65536+b,L=m.get(k);if(L)L.push(z);else m.set(k,[z])}}ZIX.m=m;ZIX.n=Z.length;ZIX.bld++};
+const zVer=now=>{ZIX.t=now;try{const s=zSig();if(s!==ZIX.s){ZIX.s=s;ZIX.ok=0;return}if(!ZIX.ok){zBuild();ZIX.ok=1}}catch(e){ZIX.ok=0;ZIX.err++}};
+const zoneAt=(x,y)=>{const now=Date.now();if(now-ZIX.t>1000||now<ZIX.t)zVer(now);if(!ZIX.ok||Z.length!==ZIX.n)return zoneLin(x,y);const L=ZIX.m.get(Math.floor(x/256)*65536+Math.floor(y/256));if(L)for(let i=0;i<L.length;i++)if(zIn(L[i],x,y))return L[i];return undefined};
+/* สุ่มเทียบคำตอบสองวิธี n จุดรอบขอบและข้างในของแผนที่ คืนจำนวนที่ไม่ตรง */
+const zTest=n=>{let b=0;const R=k=>Math.floor(Math.random()*k);for(let i=0;i<n;i++){const z=Z[R(Z.length)],r=z.r,x=r[0]-2+R(r[2]-r[0]+5),y=r[1]-2+R(r[3]-r[1]+5);if(zoneAt(x,y)!==zoneLin(x,y))b++}return b};ZIX.test=zTest;
 /* รอบที่ 11: สนามประลองผู้เล่นจริง = ห้องภายในอาคาร ลานประลองยุทธ์ (โซน bd_arena กว้าง 40 ยาว 22 สร้างตอนเริ่มเกมโดยระบบอาคาร) ใครอยู่ในห้องนี้เป็นศัตรูกันหมด */
 const arenaZone=()=>Z.find(z=>z.id==='bd_arena')||null;
 const inArenaAt=(x,y)=>{try{const a=arenaZone();return !!a&&zoneAt(x,y)===a}catch(e){return false}};
@@ -36,7 +47,7 @@ const PEAKS=[{z:'v',n:'เนินเขาหินคราม',x:240,y:232,h
  {z:'m',n:'เขาตะวันตก',x:3283,y:272,h:4,r:9},{z:'m',n:'เขาอสูรบรรพกาล',x:3305,y:264,h:6,r:11},{z:'m',n:'เขาตะวันออก',x:3318,y:278,h:5,r:9}];
 const WALLH=2,ALT_MAX=9;
 function heightAt(x,y){const z=zoneAt(x,y);if(!z||z.inn)return 0;const id=z.id;
- if(W.some(w=>w.z===id&&!w.hill&&Math.abs(w.x-x)<=3&&Math.abs(w.y-y)<=3))return 0;/* w.hill = จุดเชิงเขาสำหรับเดินไปฝึกปีน ไม่ทำให้พื้นรอบตัวราบ */
+ if(W.some(w=>w.z===id&&!w.hill&&Math.abs(w.x-x)<=3&&Math.abs(w.y-y)<=3&&!w.fo))return 0;/* w.hill = จุดเชิงเขาสำหรับเดินไปฝึกปีน ไม่ทำให้พื้นรอบตัวราบ */ /* รอบ 291 (B291-09): ผู้ติดตาม (fo) เดินไปกับผู้เล่น ไม่ใช่สถานที่ เดิมภูเขากลายเป็นพื้นราบทุกครั้งที่ผู้ติดตามยืนใกล้ คนที่มีผู้ติดตามจึงปีนเขาไม่ได้หรือตกลงมา */
  if(z.boss&&Math.hypot(z.boss[1]-x,z.boss[2]-y)<8)return 0;
  let h=0;if(id==='w'&&(x<=z.r[0]+1||x>=z.r[2]-1))h=WALLH;/* รอบที่ 9: หุบเขากว้าง 500 ผาสูงอยู่ริมตะวันตกและตะวันออก ทางเหนือใต้เปิดโล่ง */
  for(const p of PEAKS){if(p.z!==id)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<p.r){const v=Math.floor(p.h*(1-d/p.r)+1e-9);if(v>h)h=v}}
@@ -79,6 +90,10 @@ CHK.push(()=>{const o=[];
  else if(S.alt>0){if(S.fl)o.push('ปีนเขา: ปีนเขาอยู่พร้อมกับขี่กระบี่เหาะ');if(S.alt>heightAt(S.x,S.y))o.push('ปีนเขา: ชั้นที่ปีนสูงกว่าภูเขาตรงนั้น')}
  PEAKS.forEach(p=>{const z=zoneAt(p.x,p.y);if(!z||z.id!==p.z)o.push('ปีนเขา: ยอด'+p.n+' อยู่นอกเขต');else if(heightAt(p.x,p.y)!==p.h)o.push('ปีนเขา: ความสูงยอด'+p.n+' ไม่ตรงกับที่ตั้งไว้')});
  return o});
+/* รอบ 291: ตัวตรวจ ตัวซ่อม และตัวตรวจตอนเริ่ม ของตารางหาแผนที่ (ตัวตารางอยู่กับ zoneAt ส่วน 000160 ซึ่งทำงานก่อนมี CHK) */
+CHK.push(()=>{const o=[];try{if(ZIX.err>3)o.push('ตารางหาแผนที่: สร้างไม่ได้ '+ZIX.err+' ครั้ง ใช้วิธีเดิมแทน');const b=zTest(24);if(b){ZIX.bad++;o.push('ตารางหาแผนที่: คำตอบไม่ตรงกับการไล่ทีละแผนที่')}}catch(e){o.push('ตารางหาแผนที่: ตัวตรวจพัง '+e.message)}return o});
+(window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(ZIX.err>3||zTest(24)){ZIX.ok=0;ZIX.s=-1;ZIX.err=0;fx.push(['zix291','สร้างตารางหาแผนที่ใหม่แล้ว'])}}catch(e){ZIX.ok=0;ZIX.s=-1}});
+(window.__R5DGH=window.__R5DGH||[]).push(is=>{try{zBuild();if(zTest(200))is.push('ตารางหาแผนที่: คำตอบไม่ตรงกับการไล่ทีละแผนที่')}catch(e){is.push('ตารางหาแผนที่: สร้างไม่ได้ '+e.message)}finally{ZIX.ok=0;ZIX.s=-1}});
 
 //#endregion [game 000220]
 
@@ -267,7 +282,7 @@ const ARR_IMM=9,ARR_HOME=12,EYE_IMM=7,EYE_HOME=9;
 function nearB9(x,y,d){const z=zoneAt(x,y);if(!z)return false;return[[d,0],[-d,0],[0,d],[0,-d]].some(([dx,dy])=>{const n=zoneAt(x+dx,y+dy);return n&&n.id!==z.id&&!n.inn&&!(n.open&&z.open)})}
 /* รอบที่ 77: เก็บรายการตาน้ำและจุดมาถึงของแต่ละโซนไว้ (ล้างเมื่อจำนวนจุดเปลี่ยนหรือทุก 2 วินาที) เดิมกรองทั้งตาราง W และ ARR9 ทุกครั้งที่อสูรขยับ ผลเหมือนเดิมแต่เร็วขึ้น */
 const EYC9={n:-1,t:0,m:{}},ARC9={n:-1,t:0,m:{}};
-const eyes9=zid=>{const now=Date.now();if(EYC9.n!==W.length||now-EYC9.t>2000){EYC9.n=W.length;EYC9.t=now;EYC9.m={}}return EYC9.m[zid]||(EYC9.m[zid]=W.filter(w=>w.eye&&w.z===zid))};
+const eyes9=zid=>{const now=Date.now();if(EYC9.n!==W.length||now-EYC9.t>2000){EYC9.n=W.length;EYC9.t=now;const m={};W.forEach(w=>{if(w.eye)(m[w.z]||(m[w.z]=[])).push(w)});EYC9.m=m/* รอบ 291 (B291-12): จัดกลุ่มรอบเดียวได้ทุกแผนที่ เดิมไล่จุดทั้งโลกใหม่ทุกแผนที่ */}return EYC9.m[zid]||(EYC9.m[zid]=[])};
 const arr9=zid=>{const now=Date.now();if(ARC9.n!==ARR9.length||now-ARC9.t>2000){ARC9.n=ARR9.length;ARC9.t=now;ARC9.m={}}return ARC9.m[zid]||(ARC9.m[zid]=ARR9.filter(a=>a.z===zid))};
 // ระยะห่างจากขอบที่จุดเกิดอสูรควรมี เลือกมากที่สุดเท่าที่ยังเหลือพื้นที่อย่างน้อย 40 เปอร์เซ็นต์ของแผนที่
 const ZM9={};
@@ -1167,7 +1182,7 @@ try{(()=>{
   doorW={z:p.z,n:'ประตูขึ้น'+nm+'ของเจ้า (ถึงแล้วกด Enter เพื่อเข้า)',x:p.x,y:p.y,shd:1,shipIn:t};Object.defineProperty(doorW,'go',{enumerable:true,configurable:true,get(){return{x:R.ex[0],y:R.ex[1]-1}},set(v){}});W.push(doorW);
   sol=mkSolid(nm+'ของเจ้าที่จอดอยู่',doorW,s[2],s[3],'S',shipZ(t));sol.shd=1;SOLID.push(sol);
   const ew={z:shipZ(t),n:'ประตูทางออก ลงจากเรือ (ถึงแล้วกด Enter เพื่อออก)',x:R.ex[0],y:R.ex[1],shd:1,shipOut:1};Object.defineProperty(ew,'go',{enumerable:true,configurable:true,get(){const q=doorW?safeNear(doorW.x,doorW.y+1,doorW.z):window.__SHSAFE();return q?{x:q[0],y:q[1]}:{x:SP0[0],y:SP0[1]}},set(v){}});W.push(ew);exitW=[ew];return true}/* รอบที่ 67: ลงจากเรือที่ประตูทางออก ลงพื้นที่ยืนได้ใกล้ประตูเรือเสมอ */
- function clearFoot(){const p=S.shp;if(!p||!sol)return;MS.forEach(m=>{if(m.z===p.z&&m.x>=sol.x0-1&&m.x<=sol.x1+1&&m.y>=sol.y0-1&&m.y<=sol.y1+1){m.y=p.y+3;m.x=p.x;if(m.home)m.home=[m.x,m.y]}})}
+ function clearFoot(){const p=S.shp;if(!p||!sol)return;if(HOOK.aiEvict)HOOK.aiEvict(p.z,sol.x0-1,sol.y0-1,sol.x1+1,sol.y1+1,[p.x,p.y])/* รอบ 291 (B291-08) */}
  function deploy(id,x,y,quiet){const t=tOf(id),e=fitAt(t,x,y);if(e){if(!quiet)say('วางเรือตรงนี้ไม่ได้ '+e+' ลองที่โล่งกว้างๆ');return false}const z=zoneAt(x,y);S.shp={id,x,y,z:z.id};mkShip();clearFoot();try{save()}catch(x){}return true}
  function stow(quiet){if(!S.shp)return false;const z=zoneAt(S.x,S.y),t=tOf(S.shp.id),dk=z&&deckOf(z.id);if((dk&&dk.t===t)||(z&&/^bd_shr\d+$/.test(z.id)&&z.sht===t))out();/* รอบที่ 67: อยู่ในห้องในเรือก็พาลงมาก่อน */S.shp=null;clearShip();try{save()}catch(x){}if(!quiet){sd('creaktree',.6);say('เก็บเรือเหาะเข้ากระเป๋าแล้ว')}return true}
  function out(){const p=shpLast();posAllow(2500);if(CAST.on)castCancel('ลงจากเรือ');const q=p?safeNear(p.x,p.y+1,p.z):null;if(q){S.x=q[0];S.y=q[1]}else{S.x=SP0[0];S.y=SP0[1]}S.f=4;S.med=false;walk=false;target=null;PEND=null;posNote()}
@@ -1312,11 +1327,11 @@ try{(()=>{const SH=window.__SHIP;if(!SH||!SH.DECK)throw new Error('ไม่พ�
  function mkF(){clearF();let c=0;const seen={};FS.L.forEach(o=>{if(c>=40)return;const sb=o.sb,t=sb[0],x=sb[1],y=sb[2],zid=sb[3];
    if(!(t>=1&&t<=4)||!Number.isInteger(t)||!Number.isInteger(x)||!Number.isInteger(y)||typeof zid!=='string')return;const z=Z.find(q=>q.id===zid);if(!z||z.inn||/^(bd_|ps_|pso_)/.test(zid))return;
    const zz=zoneAt(x,y);if(!zz||zz.id!==zid)return;const s=SH.SZ[t],nm=shortN('s18_'+t)+' ของ '+o.n;
-   const dw={z:zid,n:'ประตู'+nm+' (เรือของผู้อื่น ขึ้นได้เฉพาะเจ้าของ)',x,y,shf:o.uid,fn:nm},sl=mkSolid(nm,dw,s[2],s[3],'S','shf_'+o.uid.slice(0,8));sl.shf=o.uid;
+   const dw={z:zid,n:'ประตู'+nm+' (เรือของผู้อื่น ขึ้นได้เฉพาะเจ้าของ)',x,y,shf:o.uid,fn:nm},sl=mkSolid(nm,dw,s[2],s[3],'S','shf_'+o.uid.slice(0,8));sl.shf=o.uid;sl.sht=t;/* รอบ 291 (B291-04): ระดับเรือ ใช้หาเสียงผนังลำเรือ */
    if(![[sl.x0,sl.y0],[sl.x1,sl.y0],[sl.x0,sl.y1],[sl.x1,sl.y1],[x,y+1]].every(q=>{const a=zoneAt(q[0],q[1]);return a&&a.id===zid}))return;
    if(SOLID.some(b=>ovr(sl,b,1)))return;if(W.some(w=>w.z===zid&&!w.shf&&w.x>=sl.x0-1&&w.x<=sl.x1+1&&w.y>=sl.y0-1&&w.y<=sl.y1+1))return;
    dw.eng=sb[4]>0?Math.min(3,sb[4]|0):0;W.push(dw);SOLID.push(sl);c++;seen[o.uid]=1;FS.pos=FS.pos||{};FS.rev=FS.rev||{};FS.pos[o.uid]={x,y,z:zid,nm};{const rv=sb[5]|0,pr=FS.rev[o.uid];FS.rev[o.uid]=rv;if(pr!==undefined&&rv!==pr){window.__FREV=[o.uid,Date.now()];const zq=zoneAt(S.x,S.y);if(!window.__ENG2&&zq&&zq.id===zid&&HOOK.sndAt){HOOK.sndAt('firechg',x,y-2,45,.5);HOOK.sndAt('bellows',x,y-2,45,.7);setTimeout(()=>{try{HOOK.sndAt('bellows',x,y-2,45,.75);HOOK.sndAt('whoosh',x,y-2,45,.5)}catch(e){}},350);setTimeout(()=>{try{HOOK.sndAt('bellows',x,y-2,45,.6)}catch(e){}},750)}}}
-   MS.forEach(m=>{if(m.z===zid&&m.x>=sl.x0-1&&m.x<=sl.x1+1&&m.y>=sl.y0-1&&m.y<=sl.y1+1){m.y=y+3;m.x=x;if(m.home)m.home=[m.x,m.y]}});
+   if(HOOK.aiEvict)HOOK.aiEvict(zid,sl.x0-1,sl.y0-1,sl.x1+1,sl.y1+1,[x,y]);/* รอบ 291 (B291-08) */
    const zp=zoneAt(S.x,S.y);if(zp&&zp.id===zid&&S.x>=sl.x0&&S.x<=sl.x1&&S.y>=sl.y0&&S.y<=sl.y1){try{posAllow(2000)}catch(e){}S.x=x;S.y=y+1;try{posNote()}catch(e){}}
    if(!FS.seen[o.uid]&&zp&&zp.id===zid&&Math.hypot(x-S.x,y-S.y)<=40){try{HOOK.sndAt&&HOOK.sndAt('thud_b',x,y-2,40,.5)}catch(e){}say(nm+' ลงจอดอยู่ใกล้ๆ ทาง'+solidDoorHint(sl))}});
   try{Object.keys(FS.seen).forEach(u=>{if(seen[u])return;const p=FS.pos&&FS.pos[u];if(!p||FS.L.some(o=>o.uid===u))return;const zq=zoneAt(S.x,S.y);if(zq&&zq.id===p.z&&Math.hypot(p.x-S.x,p.y-S.y)<=45){if(HOOK.sndAt&&!window.__ENG2){HOOK.sndAt('bellows',p.x,p.y-2,45,.6);HOOK.sndAt('whoosh',p.x,p.y-2,45,.7)}say(p.nm+' ออกไปจากตรงนี้แล้ว')}delete FS.pos[u];if(FS.rev)delete FS.rev[u]})}catch(e){}
@@ -1739,7 +1754,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  const curL=()=>S.pwg?Math.max(1,Math.min(9,+S.pwg.L||1)):pwLv();
  if(!Z.some(z=>z.id===PWF))Z.push({id:PWF,n:'ทุ่งปราณในโลกใบเล็ก',r:[PCX-150,PCY-150,PCX+150,PCY+150],b:.3,min:0});
  const FZ=()=>Z.find(z=>z.id===PWF);
- const pwSize=L=>{const z=FZ();if(!z)return;const h=pwHalf(L||1);z.r=[PCX-h,PCY-h,PCX+h,PCY+h]};
+ const pwSize=L=>{const z=FZ();if(!z)return;const h=pwHalf(L||1);z.r=[PCX-h,PCY-h,PCX+h,PCY+h];ZIX.ok=0/* รอบ 291: กรอบโลกใบเล็กเปลี่ยนตามขั้น ตารางหาแผนที่ต้องสร้างใหม่ */};
  const pwReg=(x,y)=>Math.hypot(x-PPOND.c[0],y-PPOND.c[1])<=45?'pond':x<PCX-50?'forest':'meadow';PW.reg=pwReg;
  W.push({z:PWF,n:'กระท่อมไม้ไผ่กลางทุ่ง (กด Enter เข้า)',x:PHUT[0],y:PHUT[1],pwhut:1,pw:1,rmd:'กระท่อมไม้ไผ่ ข้างในมีประตูลานชีพจร สวนสมุนไพร ทุ่งเลี้ยงอสูร เรือนรับรองแขก และแกนโลก'});
  W.push({z:PWF,n:'ประตูมิติ ออกจากโลกใบเล็ก (ถึงแล้วกด Enter)',x:PGATE[0],y:PGATE[1],pwout:1,pw:1});
@@ -4567,9 +4582,10 @@ try{(()=>{
  try{['cshead','cstask','csshop','csmed','cslib','palreg','paltreas','paltrib','hlspring','hlaltar','csseal0','csseal1','csseal2','csseal3','cseldero'].forEach(k=>{if(VD['npc_'+k]==null)VD['npc_'+k]=.5})}catch(e){}
  norm();build();build2();fixWild();
  const NPCT=['cshead','cstask','csshop','csmed','cslib'];
- const missing=()=>{const o=[];CS.forEach(c=>{if(!NL.PM[c.z]){o.push('ไม่มีสถานที่ '+c.n);return}NPCT.forEach(k=>{if(!W.some(w=>(w.hz||w.z)===c.z&&w.npc===k&&w.cs===c.id))o.push(c.n+' ขาด '+k)});if(W.filter(w=>isEld(w)&&w.cs===c.id).length<2)o.push(c.n+' ขาดผู้อาวุโส');if(W.filter(w=>w.npc==='cselder'&&w.cs===c.id).length>1)o.push(c.n+' ผู้อาวุโสชนิดคนซ้ำกัน')});
-  ['palreg','paltreas','paltrib'].forEach(k=>{if(!W.some(w=>(w.hz||w.z)==='nlc_palace'&&w.npc===k))o.push('พระราชวังขาด '+k)});['hlspring','hlaltar'].forEach(k=>{if(!W.some(w=>(w.hz||w.z)==='nlc_holy'&&w.npc===k))o.push('แดนศักดิ์สิทธิ์ขาด '+k)});
-  for(let i=0;i<4;i++)if(!W.some(w=>w.z==='nl60'&&w.npc==='csseal'+i&&w.si===i))o.push('ดินแดนปิดผนึกขาด '+SLN[i]);if(W.some(w=>w.npc==='csseal'))o.push('ศิลาผนึกยังใช้ชนิดคนเดิมซ้ำกัน');GR.forEach(g=>{if(NL.PM[g.z]&&!W.some(w=>(w.hz||w.z)===g.z&&w.npc===g.k))o.push('ขาด '+g.n)});Object.keys(CLORD).forEach(z=>{if(NL.PM[z]&&!W.some(w=>w.npc==='citylord'&&w.z===z))o.push('ไม่มีผู้คุมนคร '+z)});if(W.filter(w=>w.vis104).length>3)o.push('ผู้มาเยือนเกิน 3 คน');W.forEach(w=>{if((w.npc==='citylord'||w.vis104||isEld(w))&&!(Number.isInteger(w.st)&&w.st>=0&&w.st<=62))o.push('ขั้นพลัง NPC ผิด '+w.n)});RMS.forEach(d=>{const id='csr_'+d.hz+'_'+d.k;if(!Z.some(z=>z.id===id))o.push('ไม่มีห้อง '+d.n);else{if(!W.some(w=>w.rd104===id))o.push('ไม่มีประตูเข้า '+d.n);if(!W.some(w=>w.rx104===id))o.push('ไม่มีประตูออก '+d.n)}});
+ /* รอบ 291 (B291-12): จัดรายชื่อผู้คนตามที่อยู่รอบเดียว (IX) แล้วถามจากรายชื่อ เดิมไล่จุดทั้งโลก 4,000 จุดใหม่ทุกคำถาม ผลเหมือนเดิม */
+ const missing=()=>{const o=[],IX=new Set(),RD=new Set(),RX=new Set(),ZI=new Set(),EL={};Z.forEach(z=>ZI.add(z.id));W.forEach(w=>{if(w.rd104)RD.add(w.rd104);if(w.rx104)RX.add(w.rx104);if(w.cs!=null&&isEld(w))EL[w.cs]=(EL[w.cs]|0)+1;if(typeof w.npc==='string'){const q=(w.hz||w.z)+'|'+w.npc;IX.add(q);if(w.cs!=null)IX.add(q+'|'+w.cs)}});CS.forEach(c=>{if(!NL.PM[c.z]){o.push('ไม่มีสถานที่ '+c.n);return}NPCT.forEach(k=>{if(!IX.has(c.z+'|'+k+'|'+c.id))o.push(c.n+' ขาด '+k)});if((EL[c.id]|0)<2)o.push(c.n+' ขาดผู้อาวุโส');if(W.filter(w=>w.npc==='cselder'&&w.cs===c.id).length>1)o.push(c.n+' ผู้อาวุโสชนิดคนซ้ำกัน')});
+  ['palreg','paltreas','paltrib'].forEach(k=>{if(!IX.has('nlc_palace|'+k))o.push('พระราชวังขาด '+k)});['hlspring','hlaltar'].forEach(k=>{if(!IX.has('nlc_holy|'+k))o.push('แดนศักดิ์สิทธิ์ขาด '+k)});
+  for(let i=0;i<4;i++)if(!W.some(w=>w.z==='nl60'&&w.npc==='csseal'+i&&w.si===i))o.push('ดินแดนปิดผนึกขาด '+SLN[i]);if(W.some(w=>w.npc==='csseal'))o.push('ศิลาผนึกยังใช้ชนิดคนเดิมซ้ำกัน');GR.forEach(g=>{if(NL.PM[g.z]&&!IX.has(g.z+'|'+g.k))o.push('ขาด '+g.n)});Object.keys(CLORD).forEach(z=>{if(NL.PM[z]&&!W.some(w=>w.npc==='citylord'&&w.z===z))o.push('ไม่มีผู้คุมนคร '+z)});if(W.filter(w=>w.vis104).length>3)o.push('ผู้มาเยือนเกิน 3 คน');W.forEach(w=>{if((w.npc==='citylord'||w.vis104||isEld(w))&&!(Number.isInteger(w.st)&&w.st>=0&&w.st<=62))o.push('ขั้นพลัง NPC ผิด '+w.n)});RMS.forEach(d=>{const id='csr_'+d.hz+'_'+d.k;if(!ZI.has(id))o.push('ไม่มีห้อง '+d.n);else{if(!RD.has(id))o.push('ไม่มีประตูเข้า '+d.n);if(!RX.has(id))o.push('ไม่มีประตูออก '+d.n)}});
   W.forEach(w=>{if(w.cs100){const z=zoneAt(w.x,w.y);if(!z||z.id!==w.z)o.push('จุด '+w.n+' อยู่นอกเขตของตัวเอง')}});return o};
  const badSave=()=>{const o=[],c=S.cs100;if(!c||typeof c!=='object')return ['ไม่มีข้อมูล'];CS.forEach(s=>{['rep','pt'].forEach(k=>{const v=c[k]&&c[k][s.id];if(!(Number.isFinite(v)&&v>=0))o.push(k+' '+s.id+' ผิด')});if(!(c.j&&(c.j[s.id]===0||c.j[s.id]===1)))o.push('j '+s.id+' ผิด')});
   if(c.j&&c.j.cloud&&c.j.blood)o.push('เป็นผู้รับเชิญของสำนักที่เป็นศัตรูกันพร้อมกัน');if(!(Number.isFinite(c.pp)&&c.pp>=0))o.push('แต้มราชสำนักผิด');

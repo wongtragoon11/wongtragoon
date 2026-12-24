@@ -597,9 +597,9 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const stepPlay=()=>{const now=Date.now(),run=FOOT.t>0&&now-FOOT.t<150;/* รอบ 204: เดิม 170 */FOOT.moves++;FOOT.t=now;
   try{const c=waCtx();
    if(S.fl){if(c)footCut(c);FOOT.air++;windKick(now);return}
-   if(!c){FOOT.miss++;return}
+   if(!c){FOOT.miss++;FOOT.missT=now;return}
    const sf=surfOf(),pv=FOOT.surf,P=FSURF[sf]||FSURF.v,set=FT[P.set]||FT.dirt;FOOT.surf=sf;surfNote(sf);let L=set.filter(n=>KN.buf[n]);if(L.length&&L.length<set.length&&EXT188.n&&Math.random()<.6)ext188Want(set);
-   if(!L.length){knWant(set,1);FOOT.miss++;return}/* รอบ 189: ไม่เอาเสียงเท้าพื้นอื่นมาแทน */
+   if(!L.length){knWant(set,1);FOOT.miss++;FOOT.missT=now;return}/* รอบ 189: ไม่เอาเสียงเท้าพื้นอื่นมาแทน */
    if(!L.length){knWant(FT.dirt,1);if(play('steps',.7)){FOOT.html++;FOOT.played++}else FOOT.miss++;return}/* วินาทีแรกที่เสียงยังถอดรหัสไม่เสร็จ เล่นเสียงเท้าจริงจากไฟล์ในหน่วยความจำแทน ทุกก้าวจึงมีเสียง */
    let i=Math.floor(Math.random()*L.length);if(L.length>1&&L[i]===FOOT.lastN)i=(i+1)%L.length;
    const n=L[i],b=KN.buf[n],off=KN.off[n]||0;FOOT.lastN=n;KN.use[n]=now;footCut(c);
@@ -629,7 +629,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* ตัวตรวจเบื้องหลัง CHK ของระบบเสียง (อ่านอย่างเดียว ทำงานผ่าน bgRound ทุก 4 วินาที) */
  CHK.push(()=>{const o=[],D=audDiag();
   if(!(D.miStep>=0&&D.miStep<=100))o.push('เสียงเดิน: ตั้งช่วงห่างเสียงเท้านานเกินจังหวะก้าว');
-  if(D.foot.miss>0)o.push('เสียงเดิน: มีก้าวที่ไม่มีเสียง');
+  if(D.foot.miss>0&&Date.now()-(FOOT.missT||0)<30000)o.push('เสียงเดิน: มีก้าวที่ไม่มีเสียง');/* รอบ 291: ก้าวเดียวตอนเหยียบพื้นใหม่ครั้งแรก (เสียงกำลังถอดรหัส) ฟ้อง 30 วินาทีแล้วจบ ถ้ายังเงียบอยู่ฟ้องต่อ เดิมฟ้องไปจนปิดเกม */
   if(D.foot.err>0)o.push('เสียงเดิน: เคยเล่นผิดพลาด');
   if(D.menuDuck)o.push('เสียง: ดนตรีหรือบรรยากาศถูกหรี่ขณะเปิดเมนู ผิดกฎเหล็กหมวด 2');
   if(D.kn.done&&D.kn.fail.length)o.push('ระบบเสียง: ถอดรหัสชุดเสียงไม่ได้บางเสียง');
@@ -977,8 +977,11 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const stepSim=()=>{let Q=[],e=0,n=0,late=0;const U=[0,150,300,470,600,760,900,905,1200,1350];/* จำลองเดิน 10 ก้าว สัญญาณมาช้าเร็วไม่เท่ากัน ต้องได้ยินครบ 10 และไม่ช้ากว่าตัวจริงเกิน 0.2 วินาที */
   U.forEach((u,i)=>{n+=Q.filter(s=>s.at<=u).length;Q=Q.filter(s=>s.at>u);const P=stepPlan(Q,'a',e,u,1,i?u-U[i-1]:1000);Q=P.Q;e=P.e;late=Math.max(late,P.t-u);Q.push({id:'a',at:P.t})});return n+Q.length===10&&late<=200};
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!stepSim())is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวทำก้าวหายหรือช้า (B264-01)')}catch(e){is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวพัง '+e.message)}});
- CHK.push(()=>{const o=[];if(SPA.sreq>=20&&SPA.sdrop>SPA.sreq*.3)o.push('เสียงเท้าผู้เล่นอื่น: ก้าวถูกทิ้งก่อนดัง '+SPA.sdrop+' จาก '+SPA.sreq+' ก้าว (B264-01)');if(SPA.q.some(s=>!Number.isFinite(s.at)||s.at-Date.now()>15000))o.push('เสียงเท้าผู้เล่นอื่น: เวลาในคิวผิดปกติ');return o});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const now=Date.now(),n=SPA.q.length;SPA.q=SPA.q.filter(s=>Number.isFinite(s.at)&&s.at-now<=15000);if(n!==SPA.q.length)fx.push(['stq264','ล้างเสียงเท้าผู้เล่นอื่นที่เวลาผิดปกติ '+(n-SPA.q.length)+' ก้าว']);Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(o.se&&!(o.se-now<=15000))o.se=0});if(SPA.sreq>=20&&SPA.sdrop>SPA.sreq*.3){SPA.sreq=0;SPA.sdrop=0;fx.push(['stq264b','เริ่มนับเสียงเท้าผู้เล่นอื่นใหม่'])}else if(SPA.sreq>2000){SPA.sreq=0;SPA.sdrop=0}}catch(e){}});
+ /* รอบ 291 (B291-10): เดิมฟ้องเมื่อก้าวที่ทิ้งเกินร้อยละ 30 แต่ตอนเน็ตของเขาสะดุดแล้วก้าวมาถึงเป็นชุด การทิ้งก้าวเก่าคือสิ่งที่ตั้งใจ (เสียงต้องไม่ตามหลังตัวจริง) จึงฟ้องเท็จ
+    ตอนนี้วัดอาการจริงของ B264-01 คือเขาเดินอยู่ (rq ก้าวที่ต้องดังตั้งแต่ก้าวล่าสุดที่ดัง ไม่ต่ำกว่า 8) แต่ไม่มีก้าวไหนดังเลยเกิน 2.5 วินาที (rq0 เวลาที่เริ่มรอ) */
+ const stepMute=()=>{const n=Date.now(),L=[];Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(o&&o.rq>=8&&o.rq0>0&&n-o.rq0>2500)L.push(id)});return L};
+ CHK.push(()=>{const o=[];{const L=stepMute();if(L.length)o.push('เสียงเท้าผู้เล่นอื่น: เดินอยู่ '+L.length+' คนแต่ไม่มีก้าวไหนดังเกิน 2.5 วินาที (B264-01)')}if(SPA.q.some(s=>!Number.isFinite(s.at)||s.at-Date.now()>15000))o.push('เสียงเท้าผู้เล่นอื่น: เวลาในคิวผิดปกติ');return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const now=Date.now(),n=SPA.q.length;SPA.q=SPA.q.filter(s=>Number.isFinite(s.at)&&s.at-now<=15000);if(n!==SPA.q.length)fx.push(['stq264','ล้างเสียงเท้าผู้เล่นอื่นที่เวลาผิดปกติ '+(n-SPA.q.length)+' ก้าว']);Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(o.se&&!(o.se-now<=15000))o.se=0});{const L=stepMute();if(L.length){SPA.q=SPA.q.filter(s=>!L.includes(s.id));L.forEach(id=>{const o=SPA.others[id];o.se=0;o.rq=0;o.rq0=0});fx.push(['stq264b','เสียงเท้าผู้เล่นอื่นเงียบค้าง '+L.length+' คน ล้างคิวให้ก้าวถัดไปดังทันที'])}}if(SPA.sreq>2000){SPA.sreq=0;SPA.sdrop=0}}catch(e){}});
  /* ระบบออนไลน์ส่งรายชื่อคนรอบตัวมาทุกครั้งที่มีใครขยับ (เรียลไทม์) เทียบตำแหน่งเก่ากับใหม่ แล้วเล่นเสียงฝีเท้าไล่ตามเส้นทางนั้นในเวลาเท่ากับที่เขาเดินจริง
     รอบที่ 13: การกระทำของเขา อ่านรหัสใหม่ทุกอย่างตามเลขลำดับ (ไม่เกิน 6 อย่าง เดิม 3) เล่นเรียงกัน ไม่เล่นย้อนหลังที่เก่าเกิน 4.5 วินาที นับรหัสที่ส่งมาไม่ทันใน SPA.lost
     เห็นเขาครั้งแรกแล้วเขาเพิ่งทำอะไรเมื่อครู่ (เวลา q สดไม่เกิน 1.5 วินาที) ก็เล่นเสียงนั้น (เช่นเขาเพิ่งเคลื่อนย้ายมาถึง) เขาลาจากช่องเดิมพร้อมรหัส tpo แล้วโผล่ที่ใหม่ในระยะที่เรามองเห็นได้ เล่นเสียงมาถึง */
@@ -1012,13 +1015,14 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    if(!jump&&st>3&&now-o.jmp<1500)jump=true;
    /* span = เวลาที่เขาใช้เดินช่วงนี้ (ผลต่างเวลาที่เขาส่งตำแหน่ง 2 ครั้งล่าสุด รอบ 263 ส่งทุกก้าว เร็วสุด 0.15 วินาที) เสียงฝีเท้าจึงเร็วช้าเท่าที่เขาเดินจริง */
    if(st>0&&st<=40&&!jump&&!(o.vehT&&now-o.vehT<4000)){/* รอบ 224: เขานั่งรถหรือขี่รถอยู่ (ส่งรหัสรถภายใน 4 วินาที) ตำแหน่งขยับเพราะรถพาไป ไม่ใช่เดิน ไม่เล่นเสียงฝีเท้า (เดิมคนอื่นได้ยินเสียงเท้ารัวตอนเราขับรถผ่าน) */const k=Math.min(st,24),span=Math.max(150,Math.min(1200,(Number.isFinite(v.t)&&Number.isFinite(o.vt))?v.t-o.vt:1000)),gap=Math.max(60,Math.min(330,span/k));
-    const pfly=!!(v.pt&&v.pt[6]===1&&v.pt[8]===1);if(o.st==='F'||pfly){if(now-(o.wT||0)>450){o.wT=now;if(pfly){try{if(window.__PTWING)window.__PTWING(v.x,v.y)}catch(e){}}else plWhoosh(v.x,v.y)}}else if(v.pt&&v.pt[6]===1&&window.__PTPAW){for(let i=1;i<=k;i++){const sx=Math.round(o.x+dx*i/k),sy=Math.round(o.y+dy*i/k),pk=v.pt[0];setTimeout(()=>{try{window.__PTPAW(pk,sx,sy)}catch(e){}},i*gap)}}else{const P=stepPlan(SPA.q,v.id,o.se,now,k,span);SPA.q=P.Q;SPA.sdrop+=P.d;SPA.sreq+=k;o.se=P.e;for(let i=1;i<=k;i++)SPA.q.push({at:P.t+(i-1)*P.gap,x:Math.round(o.x+dx*i/k),y:Math.round(o.y+dy*i/k),id:v.id})}o.cue=now+k*gap+8000}/* เหาะอยู่: เสียงลมผ่าน ไม่มีเสียงเท้า */
+    const pfly=!!(v.pt&&v.pt[6]===1&&v.pt[8]===1);if(o.st==='F'||pfly){if(now-(o.wT||0)>450){o.wT=now;if(pfly){try{if(window.__PTWING)window.__PTWING(v.x,v.y)}catch(e){}}else plWhoosh(v.x,v.y)}}else if(v.pt&&v.pt[6]===1&&window.__PTPAW){for(let i=1;i<=k;i++){const sx=Math.round(o.x+dx*i/k),sy=Math.round(o.y+dy*i/k),pk=v.pt[0];setTimeout(()=>{try{window.__PTPAW(pk,sx,sy)}catch(e){}},i*gap)}}else{const P=stepPlan(SPA.q,v.id,o.se,now,k,span);SPA.q=P.Q;SPA.sdrop+=P.d;SPA.sreq+=k;o.se=P.e;o.rq=(o.rq|0)+k;if(!o.rq0)o.rq0=now;for(let i=1;i<=k;i++)SPA.q.push({at:P.t+(i-1)*P.gap,x:Math.round(o.x+dx*i/k),y:Math.round(o.y+dy*i/k),id:v.id})}o.cue=now+k*gap+8000}/* เหาะอยู่: เสียงลมผ่าน ไม่มีเสียงเท้า */
    o.vt=v.t;o.x=v.x;o.y=v.y});
   Object.keys(SPA.others).forEach(id=>{if(seen[id])return;const g=SPA.others[id];if(now-(g.seenT||0)>3000)delete SPA.others[id];else if(!g.ab)g.ab=now});/* เดินข้ามช่องอาจหายจากรายชื่อชั่วครู่ จำตำแหน่งไว้ 3 วินาที เสียงเท้าจึงต่อเนื่อง และจดเวลาที่เริ่มหาย (ab) ถ้าโผล่กลับมาหลังเกิน 3 วินาทีนับเป็นเห็นครั้งแรก */
   SPA.q=SPA.q.filter(s=>SPA.others[s.id]);if(SPA.q.length>200)SPA.q.splice(0,SPA.q.length-200);
   if(Object.keys(SPA.pq).length>300)SPA.pq={}}catch(e){SPA.err++}};
  setInterval(()=>{try{if(!SPA.q.length&&!Object.keys(SPA.others).length)return;const now=Date.now(),on=ambOn&&!document.hidden;
-  const due=SPA.q.filter(s=>s.at<=now);if(due.length){SPA.q=SPA.q.filter(s=>s.at>now);if(on)due.forEach(s=>{if(now-s.at<1500)plStep(s.x,s.y)})}
+  const due=SPA.q.filter(s=>s.at<=now);if(due.length){SPA.q=SPA.q.filter(s=>s.at>now);if(on)due.forEach(s=>{if(now-s.at<1500){plStep(s.x,s.y);const o=SPA.others[s.id];if(o){o.rq=0;o.rq0=0}}})}
+  if(!on||now-(SPA.tk||now)>1000)Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];o.rq=0;o.rq0=0});SPA.tk=now;/* รอบ 291: ปิดเสียง หน้าจอซ่อน หรือหน้าเกมเพิ่งตื่น ไม่นับว่าเงียบ */
   if(on)Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(now>=o.cue){o.cue=now+12000+Math.random()*8000;plCue(o.x,o.y)}})}catch(e){SPA.err++}},50);
  const spDiag=()=>{const pr=[];Object.keys(MD).forEach(k=>{if(MD[k]&&MD[k].duel)return;/* รอบ 255: คู่ประลองเป็นคน ไม่มีเสียงร้องประจำตัวแบบอสูร */if(!MONR[k])pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีเสียงประจำตัว');else if(!(HEAR[k]>0))pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีระยะได้ยิน')});
   BOSSES.forEach(k=>{if(!(HEAR[k]>=100))pr.push('เสียงเชิงพื้นที่: บอส '+k+' ได้ยินไม่ถึง 100 ก้าว')});
@@ -1536,13 +1540,13 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const ACT_EXEMPT=['button','slotset','open','close','toggle','chat','chatm','chatp','chatt','chatin','chatinm','chatinp','notify','login','register','online','offline','logout','plon','ploff','purge','page','pageflip','bookclose','bagmove','knlib','achv','starting','heartbeat','hurt2','qi','pcloth','whoosh',
   'swoosh','punch','clash','spell','fire','thunder','ice','earth','heal','buff','explosion','gong','bossSpawn','bossnear','bird','owl','cricket','cicada','wind','windh','water','frog','bat','rain'];
  /* actRegistry: ทุกรหัสที่ส่งได้ต้องมีเสียงฝั่งรับ (และไฟล์เสียงจริง ตรวจโดย spDiag) ทุกเสียงฝั่งรับต้องอยู่ในทะเบียน ทุกหน้าที่เสียงของเจ้าต้องถูกจัดว่าส่งหรือไม่ส่ง ไม่มีเสียงตกหล่นเงียบๆ */
- const chkActRegistry=()=>{const o=[];
+ const chkActRegistry=()=>{const o=[],RG=new Set(ACTREG),RX=new Set(ACTRX);/* รอบ 291 (B291-12): ถามจากชุดรายชื่อ ไม่ไล่ทั้งทะเบียนทุกครั้ง ผลเหมือนเดิม */
   ACTREG.forEach(k=>{if(!/^[a-z0-9]{1,10}$/.test(k))o.push('เสียงผู้เล่นอื่น: รหัส '+k+' รูปแบบผิด (ต้อง a-z 0-9 ยาว 1 ถึง 10 ตัว)');else if(!PLA[k])o.push('เสียงผู้เล่นอื่น: รหัสที่ส่งได้ '+k+' ไม่มีเสียงฝั่งรับ')});
-  Object.keys(PLA).forEach(k=>{if(!ACTREG.includes(k)&&!ACTRX.includes(k))o.push('เสียงผู้เล่นอื่น: เสียงฝั่งรับ '+k+' ไม่มีในทะเบียนรหัส')});
+  Object.keys(PLA).forEach(k=>{if(!RG.has(k)&&!RX.has(k))o.push('เสียงผู้เล่นอื่น: เสียงฝั่งรับ '+k+' ไม่มีในทะเบียนรหัส')});
   Object.keys(PLR).forEach(k=>{if(!PLA[k])o.push('เสียงผู้เล่นอื่น: ระยะได้ยินของ '+k+' ไม่มีเสียงรองรับ')});
   Object.keys(PLW).forEach(k=>{if(!PLA[k])o.push('เสียงผู้เล่นอื่น: น้ำหนักของ '+k+' ไม่มีเสียงรองรับ')});
-  Object.keys(ACTMAP).forEach(r=>{if(!ACTREG.includes(ACTMAP[r]))o.push('เสียงผู้เล่นอื่น: หน้าที่เสียง '+r+' ชี้ไปรหัส '+ACTMAP[r]+' ที่ไม่มีในทะเบียน')});
-  Object.keys(EL2PL).forEach(k=>{if(!ACTREG.includes(EL2PL[k]))o.push('เสียงผู้เล่นอื่น: วิชาธาตุ '+k+' ชี้ไปรหัส '+EL2PL[k]+' ที่ไม่มีในทะเบียน')});
+  Object.keys(ACTMAP).forEach(r=>{if(!RG.has(ACTMAP[r]))o.push('เสียงผู้เล่นอื่น: หน้าที่เสียง '+r+' ชี้ไปรหัส '+ACTMAP[r]+' ที่ไม่มีในทะเบียน')});
+  Object.keys(EL2PL).forEach(k=>{if(!RG.has(EL2PL[k]))o.push('เสียงผู้เล่นอื่น: วิชาธาตุ '+k+' ชี้ไปรหัส '+EL2PL[k]+' ที่ไม่มีในทะเบียน')});
   Object.keys(ROLE).forEach(r=>{if(ACT_EXEMPT_RE.test(r)||ACT_EXEMPT.includes(r)||ACTMAP[r])return;o.push('เสียงผู้เล่นอื่น: หน้าที่เสียง '+r+' ยังไม่ได้จัดว่าส่งให้ผู้เล่นอื่นได้ยินหรือไม่ (ใส่ใน ACTMAP หรือ ACT_EXEMPT)')});
   return o};
  /* actLoss (ดูเฉพาะ 60 วินาทีหลังสุด ไม่ใช้ตัวนับสะสมทั้งเกม): ตัวนับเสียงสะสมไม่เคยลดลง ถ้านับทั้งเกมแล้วช่วงคนแน่นชั่วคราวจะฟ้องค้างไปตลอดทั้งที่หมดเรื่องแล้ว
@@ -2735,7 +2739,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
     if(X.ok){let bad=0;sets.forEach(c=>{const L9=A.knExp?A.knExp(c):[];if(!L9.length)bad++});if(bad)o.push('เสียงประจำ: เสียงไอเทมหาไฟล์ไม่เจอ '+bad+' ชิ้น')}
     const B=M.beds||{},nz=Z.filter(z=>!B[z.id]);if(nz.length)o.push('เสียงประจำ: สถานที่ไม่มีลูปบรรยากาศ '+nz.length+' แห่ง เช่น '+nz.slice(0,3).map(z=>z.id).join(' '));
     const bn=Object.values(B).map(b=>b[0]);if(new Set(bn).size!==bn.length)o.push('เสียงประจำ: ลูปบรรยากาศซ้ำกัน');
-    if(A.PLA){const miss=Object.values(IT).filter(c=>!A.PLA[c]||!(A.ACTREG||[]).includes(c));if(miss.length)o.push('เสียงประจำ: รหัสเสียงไอเทมไม่ได้ลงทะเบียนให้คนรอบตัว '+miss.length)}
+    if(A.PLA){const RG9=new Set(A.ACTREG||[]),miss=Object.values(IT).filter(c=>!A.PLA[c]||!RG9.has(c));if(miss.length)o.push('เสียงประจำ: รหัสเสียงไอเทมไม่ได้ลงทะเบียนให้คนรอบตัว '+miss.length)}
     if(q.err)o.push('เสียงประจำ: รวมชุดเสียงพลาด '+q.err+' ครั้ง');if(Q.err)o.push('เสียงประจำ: เล่นเสียงไอเทมพลาด '+Q.err+' ครั้ง')}
    const n=NEWS.find(x=>x&&x.gd==='r189'),p=NEWS.find(x=>x&&x.gd==='r188');if(!n)o.push('รอบ 189: ไม่มีข่าว');else if(p&&n.id<=p.id)o.push('รอบ 189: ข่าวรอบ 189 ไม่ได้อยู่หลังข่าวรอบ 188');
    if(!window.__GOPEN||typeof window.__GOPEN.r189!=='function')o.push('รอบ 189: ไม่มีคู่มือละเอียด')}catch(e){o.push('รอบ 189 ตัวตรวจพัง '+e.message)}return o};
@@ -2847,8 +2851,8 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
  const LT={};
  const mp=c=>{try{if(REG[c]&&HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
  /* รอบ 278: สำนักของผู้เล่นคนอื่นบนแผนที่ (รหัส pso_ ตามด้วยเจ้าของ) เป็นอาคารแบบเดียวกับสำนักส่วนตัว ใช้เสียงผนังเดียวกัน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
- /* รอบ 291 (B291-04): บ้านที่ตั้งในโลกใบเล็ก (รหัส pwh_ ตามด้วยระดับบ้าน) ผนังด้านนอกเป็นผนังเดียวกับโถงข้างใน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
- const WK=id=>{if(PL[id])return id;const s=String(id);if(PL.ps_in&&/^pso_/.test(s))return 'ps_in';const h=/^pwh_([1-6])$/.exec(s);return h&&PL['bd_hm'+h[1]]?'bd_hm'+h[1]:id};
+ /* รอบ 291 (B291-04): บ้านที่ตั้งในโลกใบเล็ก (รหัส pwh_ ตามด้วยระดับบ้าน) ผนังด้านนอกเป็นผนังเดียวกับโถงข้างใน และเรือเหาะของผู้เล่นอื่นที่จอดอยู่ (รหัส shf_) ใช้เสียงลำเรือระดับเดียวกับเรือของเจ้า (bd_sh ตามด้วยระดับ) เดิมสองอย่างนี้ไม่มีในตาราง จึงได้เสียงชนกลางๆ และเครื่องผู้เล่นฟ้องทุกครั้งที่มีคนจอดเรือ */
+ const WK=id=>{if(PL[id])return id;const s=String(id);if(PL.ps_in&&/^pso_/.test(s))return 'ps_in';const h=/^pwh_([1-6])$/.exec(s);if(h&&PL['bd_hm'+h[1]])return 'bd_hm'+h[1];if(/^shf_/.test(s)){const q=SOLID.find(a=>a&&a.id===id),k='bd_sh'+(q&&q.sht);if(PL[k])return k}return id};
  const hit=(id,k,alt)=>{try{id=WK(id);if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
    const now=Date.now();if(now-(LT[id]||0)<300)return true;LT[id]=now;/* ชนรัว: เสียงเดียวต่อ 0.3 วินาที เหมือนเดิม */
    playL(PL[id]);ST.n++;ST.lastId=id;ST.lastK=k||'';mp(CD[id]);return true}catch(e){ST.err++;ST.last=String(e&&e.message||e);return false}};

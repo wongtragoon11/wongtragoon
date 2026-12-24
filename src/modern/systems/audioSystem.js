@@ -259,6 +259,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const lt=S.y-W0.Y0,south=lt>W0.RD.ss1;
   const w={};Object.keys(SCB).forEach(k=>{let v=SCB[k];if(south)v*=.15;if(night)v*=.25;if(morn&&(k==='mwcdoor'||k==='mwlock'))v*=1.5;if(eve)v*=1.4;w[k]=Math.max(.01,Math.round(v*1000)/1000)});return w};/* รอบ 207: เหลือเสียงบ้าน 4 แบบ เสียงรถไปอยู่ตัวจัดตารางรถ */
  const scnSet=()=>{try{const U=AU();if(!U||!U.SCN)return 0;const w=scnW();if(!w)return 0;const L=Object.keys(SCB).map(k=>[k,w[k]]),key=JSON.stringify(L);if(key===AS.scn&&Array.isArray(U.SCN[ZID])&&JSON.stringify(U.SCN[ZID])===key)return 0;U.SCN[ZID]=L;AS.scn=key;AS.scnN++;return 1}catch(e){MW.er('audio','น้ำหนักเสียงชีวิต',e);return 0}};
+ /* รอบ 291 (B291-11): ตั้งรายการเสียงชีวิตของหมู่บ้านไว้ตั้งแต่เริ่มเกม (ตารางตั้งต้นในไฟล์ระบบเสียงเป็นของรอบ 206 มีเสียงรถปนอยู่) เดิมตั้งตอนเข้าโลกปัจจุบันเท่านั้น คนที่อยู่โลกเดิมจึงเห็นตัวซ่อมจดว่าซ่อมข้อนี้ทุกครั้งที่เข้าเกมทั้งที่ไม่มีอะไรเสีย */
+ const scnOk=()=>{const U=AU(),L=U&&U.SCN&&U.SCN[ZID];return Array.isArray(L)&&L.length===4&&L.every(e=>Array.isArray(e)&&!!SCB[e[0]]&&e[1]>0)};
+ const scnDef=()=>{try{const U=AU();if(!U||!U.SCN||scnOk())return 0;AS.scn='';if(!scnSet())U.SCN[ZID]=Object.keys(SCB).map(k=>[k,SCB[k]]);return 1}catch(e){MW.er('audio','รายการเสียงชีวิตตั้งต้น',e);return 0}};
  /* ---------- รอบ 260 (ผู้บงการสั่ง 21 ธ.ค. 2569 11:15): รหัสเสียงให้คนรอบตัวของการนั่งพื้น ลุก ท่าทาง และเสียงพิมพ์ ----------
     รอบ 261: mwfd เลขชุดพื้น = ทรุดลงนั่งบนพื้นชุดนั้น (ไฟล์ทรุดตัวของพื้นตามตาราง ZSIT ไฟล์เดียวกับที่เจ้าของได้ยิน) / mwfu เลขชุดพื้น = ลุกขึ้นยืน / mwzbm = ขยับตัวตอนนั่งแล้วกดลูกศร / mws ท่า เพศ = ท่าทาง (ท่า 01 ถึง 32 เพศ m ผู้ชาย f ผู้หญิง n เสียงเดียว) รหัสสร้างจากชุดเสียง mwso ท่า เพศ ใน GRP9 เอง
     mwtype = กำลังพิมพ์ข้อความ (เสียงกดแป้นพิมพ์จริง 6 แป้น จากไฟล์ r_kbkey ชุดเดียวกับที่เจ้าของได้ยินตอนพิมพ์) ส่งไม่เกินทุก 1.8 วินาที เฉพาะตอนมีคนอยู่ในระยะ 10 ก้าว ช่องรหัสผ่านไม่ส่ง */
@@ -496,8 +499,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   GRP9,FILES9,PLA9,PLR9,F9,FXU,fx,fxi,fxAt,G212,F9R,F11,F12,F18,F19,CTXR,F20,G20,FILES20,G220,BIG,bigF,bigOf,bigOn,bigG,COOL,PKB,coolTick,pkTick,CFA,cfTick,cfIn,F21,F34,F38,pkDep,pkAt,pkA,pkFile,PLT,AIRS,NT,CSH,cash,cashParts,bigTick,plNear,ntOn,night,used20,stAmb,used9,CTX9,ctx9,ctxFiles,want9,setsRdy,
   NCAR,SL,SLG,stLife,slIn,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
   SW,swap,VMAX,EMAX,eMax,RENG,REO,CENG,EO,engR,engF,sedan,/* รอบ 265 */RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
-  init:()=>{fsFix();snap();reg();labels();MW.scnPlay=scnPlay;ty260()},
-  start:()=>{fsFix();snap();reg();labels();ty260();gPut226();nPut226();setTimeout(()=>{reg();labels();gPut226();nPut226()},3000)},
+  init:()=>{fsFix();snap();reg();labels();scnDef();MW.scnPlay=scnPlay;ty260()},
+  start:()=>{fsFix();snap();reg();labels();ty260();scnDef();gPut226();nPut226();setTimeout(()=>{reg();labels();scnDef();gPut226();nPut226()},3000)},
   enter:()=>{bT=0;AS.inT=Date.now();AS.wT=0;swap(1);want(1);scnSet();VV.T=0},
   leave:()=>{bT=0;NT.next=0;AIRS.pv.clear();PLT.pv.clear();try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwcl',null,0);HOOK.bedSet('mwpk',null,0);HOOK.bedSet('mwcf',null,0)}}catch(e){}COOL.on=0;COOL.g=0;CFA.on=0;CFA.g=0;PKB.on='';PKB.g=0;AS.scn='';try{if(typeof HOOK.bedSet==='function'){HOOK.bedSet('mwrd',null,0);HOOK.bedSet('mwst',null,0)}}catch(e){}HUM.on=0;HUM.g=0;F9.amb=0;vehStopAll(.3);swap(0)},
   tick:now=>{beacon(now);vehTick(now);hum(now);stAmb(now);stLife(now);night(now);coolTick(now);cfTick(now);pkTick(now);if(now-(AS.wT||0)>2000){AS.wT=now;gPut226();if(MW.started&&!newsOk226())nPut226();/* รอบ 226: ข่าวและคู่มือ ตรวจทุก 2 วินาที */if(near())want(0);if(MW.inMw){scnSet();want9()}}},
@@ -514,7 +517,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_news226','รอบ 226: ข่าว F5 ของรอบ 226 อยู่บนสุดเหนือข่าวรอบก่อน',()=>!MW.started||typeof NEWS==='undefined'||newsOk226(),()=>{nPut226()},{g:3000});
  R('au_guide226','รอบ 226: คู่มือละเอียดของรอบ 226 อยู่ในคู่มือเกม',()=>!!window.__GOPEN&&window.__GOPEN.r226===gOpen226&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT226&&Array.isArray(x[1])&&x[1].length===NB226.length),()=>{gPut226()},{g:3000});
  R('au_scnx','เสียงชีวิตในย่านทั้ง 6 แบบอยู่ในตาราง (รถสองแบบใช้ค่าระยะและความดังจากตารางนี้ร่วมกับตัวจัดตารางรถ)',()=>{const U=AU();return !!U&&!!U.SCNX&&Object.keys(SCX).every(k=>same(U.SCNX[k],SCX[k]))},()=>{const U=AU();if(U&&U.SCNX)Object.keys(SCX).forEach(k=>{U.SCNX[k]=SCX[k].slice()})});
- R('au_scn','เขตหมู่บ้านรื่นรมย์มีรายการเสียงชีวิตของบ้านครบ 4 แบบ (เสียงรถอยู่ตัวจัดตารางรถ)',()=>{const U=AU();const L=U&&U.SCN&&U.SCN[ZID];return Array.isArray(L)&&L.length===4&&L.every(e=>Array.isArray(e)&&!!SCB[e[0]]&&e[1]>0)},()=>{const U=AU();AS.scn='';if(!scnSet()&&U&&U.SCN)U.SCN[ZID]=Object.keys(SCB).map(k=>[k,SCB[k]])});
+ R('au_scn','เขตหมู่บ้านรื่นรมย์มีรายการเสียงชีวิตของบ้านครบ 4 แบบ (เสียงรถอยู่ตัวจัดตารางรถ)',scnOk,()=>{scnDef()});
  R('au_zbed','ลูปสำรองบรรยากาศของหมู่บ้านรื่นรมย์ (รอบ 207 ดังขึ้น 10 เดซิเบล)',()=>{const U=AU();return !!U&&!!U.ZBED&&same(U.ZBED[ZID],ZB)},()=>{const U=AU();if(U&&U.ZBED)U.ZBED[ZID]=ZB.slice()});
  R('au_pla','รหัสเสียงข้ามประตูมิติให้คนรอบตัวลงทะเบียนครบ',()=>{const U=AU();return !!U&&U.ACTREG.includes('mwtp')&&U.ACTRX.includes('mwtpin')&&Object.keys(PLAX).every(c=>same(U.PLA[c],PLAX[c]))},()=>{reg()});
  R('au_lab','ป้ายหน้าที่ของไฟล์เสียงใหม่ในคลังเสียง',()=>{const U=window.__KNUSE;return Array.isArray(U)&&labHas(U)},()=>{labels()});
