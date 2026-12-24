@@ -13,9 +13,19 @@
   "tools/precheck.js",
   "tools/tests-r209/r201/lib.js",
   "tools/tests-r209/r251/t_reg251.js",
-  "tools/tests-r209/r289/t_lock289.js"
+  "tools/tests-r209/r289/t_lock289.js",
+  "server/rules/item-rules.js",
+  "server/rules/money-rules.js",
+  "server/src/items.js",
+  "server/src/money.js",
+  "src/game/game-core.js",
+  "src/game/item-ledger.js",
+  "src/game/money-ledger.js",
+  "src/game/sect-npc-system.js",
+  "tools/itemscan-why.json",
+  "tools/testwords-allow.json"
  ],
- "t": 1798112233829,
+ "t": 1798112319035,
  "branch": "round289",
- "sha": "ef6e0686379e"
+ "sha": "e005b68eb03e"
 }
