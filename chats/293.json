@@ -32,14 +32,15 @@
   "tools/golive.js",
   "tools/itemscan-notes.json",
   "tools/money-tables.js",
-  "tools/tests-r209/r283/t_golive283.js",
-  "tools/tests-r209/r290/t_vpri290.js",
-  "tools/tests-r209/r293/t_srv293.js",
   "tools/precheck.js",
+  "tools/tests-r209/r278/guardids.js",
   "tools/tests-r209/r278/t_led278.js",
-  "tools/tests-r209/r284/t_itm284.js"
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r290/t_vpri290.js",
+  "tools/tests-r209/r293/t_srv293.js"
  ],
- "t": 1798127357206,
+ "t": 1798127939755,
  "branch": "round293",
- "sha": "586ba177fa6f"
+ "sha": "898426616b15"
 }
