@@ -27,6 +27,7 @@
   "server/test/t_money278.js",
   "src/game/combat-system.js",
   "src/game/game-core.js",
+  "src/game/game-data.js",
   "src/game/item-economy-system.js",
   "src/game/item-ledger.js",
   "src/game/money-ledger.js",
@@ -40,6 +41,7 @@
   "src/modern/systems/goodsSystem.js",
   "src/modern/systems/homeSystem.js",
   "src/modern/systems/lifeSystem.js",
+  "src/modern/systems/marketSystem.js",
   "src/modern/systems/phoneSystem.js",
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
@@ -49,6 +51,7 @@
   "tools/gate-cover.js",
   "tools/gate.js",
   "tools/golive.js",
+  "tools/guards.js",
   "tools/itemscan-notes.json",
   "tools/itemscan-why.json",
   "tools/itemscan.js",
@@ -63,12 +66,12 @@
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r283/t_storm283.js",
   "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r288/t_guards288.js",
+  "tools/tests-r209/r288/t_names288.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js",
-  "src/game/game-data.js",
-  "src/modern/systems/marketSystem.js"
+  "tools/testwords.js"
  ],
- "t": 1798109845135,
+ "t": 1798110216004,
  "branch": "round288",
- "sha": "005734f00123"
+ "sha": "28c467e1bcff"
 }
