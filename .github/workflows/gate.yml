@@ -1,6 +1,6 @@
-# ด่านตรวจก่อนลงเว็บแบบหลายเครื่อง (รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 11:35) เครื่องของ GitHub 10 เครื่องช่วยกันรันด่านชุดเดียวกับ tools/gate.js พร้อมกัน แล้วเครื่องที่ 11 รวมผล
+# ด่านตรวจก่อนลงเว็บแบบหลายเครื่อง (รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 11:35) เครื่องของ GitHub 10 เครื่องช่วยกันรันด่านชุดเดียวกับ tools/gate.js พร้อมกัน แชตที่สั่งเป็นคนรวมผล
 # เริ่มเมื่อมีคนส่งงานขึ้นสาขาชั่วคราวชื่อ gate/... ด้วยคำสั่ง node tools/gate-cloud.js เท่านั้น สาขาอื่นไม่ทำงาน ไม่แตะเว็บจริง ไม่แตะเซิร์ฟเวอร์เกม ไม่ใช้ความลับใดๆ
-# ผลเก็บที่สาขา gate-results ไฟล์ชื่อตามรหัสงาน (รหัสคอมมิต) .json แล้วลบสาขาชั่วคราวให้เอง คลังเปิดสาธารณะ เครื่องแบบมาตรฐานจึงใช้ฟรี รันพร้อมกันได้ 20 งานต่อบัญชี
+# ผลของแต่ละเครื่องเก็บที่สาขา gate-results โฟลเดอร์ r/รหัสงาน (รหัสคอมมิต) ครบแล้วเครื่องสุดท้ายลบสาขาชั่วคราวให้เอง คลังเปิดสาธารณะ เครื่องแบบมาตรฐานจึงใช้ฟรี รันพร้อมกันได้ 20 งานต่อบัญชี
 name: ด่านหลายเครื่อง
 on:
   push:
@@ -15,6 +15,8 @@ jobs:
     name: ส่วนที่ ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -24,6 +26,8 @@ jobs:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -35,19 +39,19 @@ jobs:
           node tools/gate.js --part ${{ matrix.part }}/10 --list | tee "$RUNNER_TEMP/list.txt"
           npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
           if grep -Eq 'r236/|precheck' "$RUNNER_TEMP/list.txt"; then npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error; fi
-          if grep -Eq 't_amb242|precheck' "$RUNNER_TEMP/list.txt"; then command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }; fi
+          # ffmpeg จาก npm ไม่ใช้ apt: apt เคยค้าง 2090 วินาทีในงาน 6c8b2d6 (แชตรอบ 277 พบและลองแล้ว 24 ธ.ค. 2569 12:45 B279-04)
+          if grep -Eq 't_amb242|precheck' "$RUNNER_TEMP/list.txt"; then npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error @ffmpeg-installer/linux-x64@4.1.0; sudo ln -sf /opt/npm-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg /usr/local/bin/ffmpeg; ffmpeg -version | head -n 1; fi
           google-chrome --version; node --version; nproc; date
           git status --short | head
       - name: รันด่านส่วนนี้
         run: mkdir -p "$RUNNER_TEMP/out" && node tools/gate.js --part ${{ matrix.part }}/10 --json "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
-      - name: เก็บผล
+      - name: ส่งผลขึ้นสาขา gate-results
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.part }}
-          path: ${{ runner.temp }}/out/
-          retention-days: 5
-          if-no-files-found: ignore
+        env:
+          TOK: ${{ github.token }}
+          PART: ${{ matrix.part }}
+          PARTS: 10
+        run: node tools/gate-put.js "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
       - name: เก็บบันทึกเต็มเมื่อไม่ผ่าน
         if: failure()
         uses: actions/upload-artifact@v4
@@ -56,49 +60,3 @@ jobs:
           path: /tmp/ipo-gate/*.log
           retention-days: 5
           if-no-files-found: ignore
-  sum:
-    name: รวมผล
-    needs: part
-    if: ${{ always() && !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    env:
-      TZ: Asia/Bangkok
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none
-          sparse-checkout: tools
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: part-*
-          path: ${{ runner.temp }}/parts
-          merge-multiple: true
-      - name: รวมผลทุกเครื่องและตรวจว่าฐานของงานยังเป็นรุ่นล่าสุดของ main
-        id: sum
-        run: node tools/gate.js --sum "$RUNNER_TEMP/parts" --of 10 --json "$RUNNER_TEMP/result.json"
-      - name: จดผลที่สาขา gate-results และลบสาขาชั่วคราว
-        if: always()
-        env:
-          TOK: ${{ github.token }}
-        run: |
-          set -uo pipefail
-          R="https://x-access-token:$TOK@github.com/$GITHUB_REPOSITORY"
-          F="$GITHUB_SHA.json"; D="$RUNNER_TEMP/res"
-          test -s "$RUNNER_TEMP/result.json" || echo '{"ok":false,"sha":"'"$GITHUB_SHA"'","steps":[],"fails":[{"name":"ตัวรวมผล","why":"ไม่ได้ผลรวม ดูบันทึกงานบน GitHub"}],"run":"'"$GITHUB_RUN_ID"'"}' > "$RUNNER_TEMP/result.json"
-          for k in 1 2 3 4 5 6; do
-            rm -rf "$D"; mkdir -p "$D"; cd "$D"; git init -q; git config user.name "gate"; git config user.email "gate@users.noreply.github.com"; git remote add o "$R"
-            if git fetch -q --depth 1 o gate-results 2>/dev/null; then git checkout -q -b r FETCH_HEAD; else git checkout -q --orphan r; fi
-            cp "$RUNNER_TEMP/result.json" "$F"
-            node -e 'const fs=require("fs"),L=fs.readdirSync(".").filter(f=>/^[0-9a-f]{40}\.json$/.test(f)).map(f=>{let t=0;try{t=JSON.parse(fs.readFileSync(f,"utf8")).t||0}catch(e){}return[f,t]}).sort((a,b)=>b[1]-a[1]);L.slice(80).forEach(x=>fs.unlinkSync(x[0]))' # เก็บผลล่าสุด 80 งาน
-            git add -A; git commit -q -m "ผลด่าน $GITHUB_SHA"
-            if git push -q o r:gate-results; then echo "จดผลแล้ว"; break; fi
-            sleep $((k * 3))
-          done
-          git push -q "$R" ":$GITHUB_REF" || true

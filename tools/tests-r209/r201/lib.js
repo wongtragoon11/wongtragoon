@@ -7,7 +7,8 @@ async function mk(file, o) { o = Object.assign({ file }, o || {}); if (!o.shop) 
 function wrap(A) {
   A.press = async (k, gap) => { await A.page.keyboard.press(CODE(k)); await sleep(gap == null ? 120 : gap) };
   A.st = () => A.ev("(()=>{const z=zoneAt(S.x,S.y);return {mode,t:mn?mn.t:null,i:mn?mn.i:null,rj:mn?mn.rj||null:null,items:mn&&mn.items?mn.items.map(x=>x&&x.t):null,x:S.x,y:S.y,z:z?z.id:null,fl:!!S.fl}})()");
-  A.mark = () => A.ev('Date.now()');
+  // B279-01: เครื่องเร็ว ถามตอบไม่ถึง 1 มิลลิวินาที ข้อความของการกดครั้งก่อนเกิดในมิลลิวินาทีเดียวกับตอนเริ่มนับ จึงถูกนับเป็นของครั้งใหม่ด้วย ต้องเริ่มนับหลังข้อความล่าสุดเสมอ (เลื่อนนาฬิกาถอยหลังเกิน 50 ใช้เวลาตามนาฬิกา)
+  A.mark = () => A.ev('(()=>{const n=Date.now(),L=window.__SAYS,l=L&&L.length?+L[L.length-1][0]:0;return n>l||l-n>50?n:l+1})()');
   A.says = t0 => A.ev(`window.__SAYS.filter(x=>x[0]>=${t0}).map(x=>x[1])`);
   A.tp = (x, y) => A.ev(`(tele(${x},${y},'ทดสอบย้ายตำแหน่ง'),mode='play',mn=null,1)`);
   A.rj = () => A.ev("(()=>{const o=S.rj200;return o===undefined?null:JSON.parse(JSON.stringify(o))})()");
