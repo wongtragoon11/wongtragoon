@@ -210,12 +210,40 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     ok(r1 === 0 && (await v2) === 0 && (await v3) === 1 && S.store.get(['presence', '9_9', 'ua']) === null && S.engine.stats.denied === D0, 'ซ7 แถวเต็มไปไม่ถึง ก้าวที่ต่อคิวหลังแถวนั้นล้มตาม ไม่ถูกส่งไปให้ปฏิเสธ คำขอเรื่องอื่นยังไปถึง', [r1, await v2, await v3, S.engine.stats.denied - D0]);
   }
 
+  // B283-06: สลับเน็ตมือถือ สายเก่าของคนเดียวกันค้างอยู่บนเซิร์ฟเวอร์ สายใหม่เขียนแถวเดิมแล้ว สายเก่าปิดทีหลัง (ตัวเชื่อมสองชุด uid เดียวกัน = สายเก่ากับสายใหม่)
+  {
+    const o1 = await client(port, 'uz'), n1 = await client(port, 'uz'), w = await client(port, 'uy'), P = 'presence/6_6/uz', R = x => ({ n: 'แซด', x, y: 1, t: Date.now() }), at = p => S.store.get(p.split('/')); let seen = 0, lost = 0; w.m.onChildRemoved(w.r('presence/6_6'), () => { lost++; }); w.m.onChildAdded(w.r('presence/6_6'), () => { seen++; });
+    await o1.m.set(o1.r(P), R(1)); await o1.m.onDisconnect(o1.r(P)).remove(); await o1.m.set(o1.r('presence/5_5/uz'), R(9)); await o1.m.onDisconnect(o1.r('presence/5_5/uz')).remove(); await o1.m.set(o1.r('online/uz'), { n: 'แซด', t: o1.m.serverTimestamp() }); await o1.m.onDisconnect(o1.r('online/uz')).remove();
+    await n1.m.set(n1.r(P), R(2)); await n1.m.onDisconnect(n1.r(P)).remove(); await n1.m.set(n1.r('online/uz'), { n: 'แซด', t: n1.m.serverTimestamp() }); await n1.m.onDisconnect(n1.r('online/uz')).remove(); const C = [...S.S.conns].filter(c => c.auth && c.auth.uid === 'uz'), D0 = S.engine.stats.denied;
+    const byN = c => [...c.od].some(x => x.p.join('/') === 'presence/5_5/uz'), oldC = C.find(byN); oldC.ws.terminate(); await waitFor(() => !S.S.conns.has(oldC)); await sleep(60); const st = await rejects(n1.m.update(n1.r(P), { x: 3 }));
+    ok(at(P) && at(P).x === 3 && at('online/uz') !== null && st === null && lost === 0 && S.engine.stats.denied === D0, 'ซ8 สายเก่าปิดทีหลัง แถวที่สายใหม่เขียนยังอยู่ คนรอบตัวไม่เห็นหายไป ก้าวถัดไปไม่ถูกปฏิเสธ', { row: at(P), lost, seen, st: st && st.message });
+    ok(at('presence/5_5/uz') === null, 'ซ9 แถวในช่องอื่นที่สายเก่าทิ้งไว้ถูกลบตามปกติ', at('presence/5_5/uz'));
+    for (const c of [...S.S.conns]) if (c.auth && c.auth.uid === 'uz' && c !== oldC) { o1.m.goOffline(); n1.m.goOffline(); } await waitFor(() => at(P) === null && at('online/uz') === null, 3000);
+    ok(at(P) === null && at('online/uz') === null && !S.engine.odBy.has('uz'), 'ซ10 สายใหม่หลุดเองแล้วแถวหายตามปกติ ไม่มีของค้าง', { row: at(P), on: at('online/uz') }); w.m.goOffline();
+  }
+
   console.log('ฌ: กันการถล่มและเครื่องที่รับไม่ทัน');
   {
     const F = await client(port, 'uf'); let closed = false; const raw = new WebSocket('ws://127.0.0.1:' + port + '/ws'); await new Promise(r => { raw.onopen = r; }); raw.onclose = () => { closed = true; };
     for (let i = 0; i < 4000; i++) raw.send('{"i":' + i + ',"o":"ping"}');
     await waitFor(() => closed, 5000); ok(closed, 'ฌ1 เครื่องที่ยิงคำสั่งรัวเกินกำหนดถูกตัดการเชื่อมต่อ');
     ok((await F.m.get(F.r('online/ub/n'))).val() === 'บีใหม่', 'ฌ2 ผู้เล่นคนอื่นไม่ได้รับผลกระทบ');
+    // B283-05: รายการที่ถูกตีค้าง 60 รายการตอนเน็ตหลุด เกมลบทุกรายการที่เห็นทุกครั้งที่ช่องเปลี่ยน (รูปแบบเดียวกับ onSnap ของระบบต่อสู้ผู้เล่น) ต้องส่งคำสั่งลบรายการละครั้ง ไม่ใช่ 1,830 ครั้งจนถูกตัด
+    { const G = await client(port, 'ug'), rows = n => { const v = S.store.get(['pvp', 'ug', 'ua']); return v ? Object.keys(v).length : 0; };
+      S.engine.write(null, [...Array(60)].map((_, i) => ({ p: 'pvp/ug/ua/hit' + i, v: { n: 'เอ', s: 0, d: 1, t: Date.now() } })), { admin: true });
+      const k0 = S.S.kicked, m0 = S.S.msgs; let ev = 0; const un = G.m.onValue(G.r('pvp/ug'), sn => { ev++; const L = []; sn.forEach(f => { f.forEach(h => { L.push(h.ref); }); }); L.forEach(x => G.m.remove(x).catch(() => { })); });
+      await waitFor(() => ev > 0 && rows() === 0, 6000); await sleep(400);
+      ok(rows() === 0 && S.S.kicked === k0 && G.m.thaiState().reconnects === 0 && S.S.msgs - m0 <= 75, 'ฌ14 รายการที่ถูกตีค้าง 60 รายการถูกลบครบ เครื่องผู้เล่นส่งรายการละครั้ง ไม่ถูกตัด', { left: rows(), kick: S.S.kicked - k0, msgs: S.S.msgs - m0, re: G.m.thaiState().reconnects }); un();
+      // ช่องเดิมมีของใหม่จากคนอื่นระหว่างที่คำสั่งลบครั้งก่อนยังรอคำตอบ (ช่องหมุนเวียนของข้อความส่วนตัว) ของใหม่ต้องถูกลบด้วย ไม่ค้าง
+      const got = new Set(), take = sn => { const v = sn.val(); if (v) got.add(v.m); G.m.remove(sn.ref).catch(() => { }); }, u1 = G.m.onChildAdded(G.r('pm/ug'), take), u2 = G.m.onChildChanged(G.r('pm/ug'), take); let last = '';
+      for (let i = 0; i < 300; i++) { last = 'm' + i; S.engine.write(null, [{ p: 'pm/ug/ua_0' + (i % 3), v: { n: 'เอ', m: last, t: Date.now() } }], { admin: true }); if (i % 4 === 3) await sleep(i % 7); else if (i % 4 === 1) await Promise.resolve(); }
+      await waitFor(() => S.store.get(['pm', 'ug']) === null, 5000); await sleep(200);
+      ok(S.store.get(['pm', 'ug']) === null && got.has(last), 'ฌ15 ช่องเดิมมีของใหม่ระหว่างรอคำตอบของคำสั่งลบ ของใหม่ถูกอ่านและถูกลบ ไม่ค้าง', { left: S.store.get(['pm', 'ug']), last, n: got.size }); u1(); u2();
+      // เครื่องนี้เขียนช่องเดิมเองคั่นระหว่างคำสั่งลบสองครั้ง (ทั้งเขียนตรงช่อง เขียนที่แม่ และเขียนหลายช่องจากราก) ผลสุดท้ายต้องตรงกับคำสั่งสุดท้าย
+      const w = G.m.onValue(G.r('presence/7_7'), () => { }), P = 'presence/7_7/ug', R = { n: 'จี', x: 1, y: 1, t: Date.now() }, end = []; await G.m.set(G.r(P), R);
+      const X = [() => G.m.set(G.r(P), R), () => G.m.update(G.r(P), R), () => G.m.update(G.r('presence/7_7/ug'), { n: 'จี', x: 2, y: 2, t: Date.now() }), () => G.m.update(G.r(''), { [P]: R })];
+      for (const f of X) { const a1 = G.m.remove(G.r(P)), a2 = f().catch(() => 0), a3 = G.m.remove(G.r(P)); await Promise.allSettled([a1, a2, a3]); end.push(S.store.get(P.split('/')) === null); const b1 = G.m.remove(G.r(P)), b2 = f().catch(() => 0); await Promise.allSettled([b1, b2]); end.push(S.store.get(P.split('/')) !== null); }
+      ok(end.every(Boolean), 'ฌ16 เขียนช่องเดิมคั่นระหว่างคำสั่งลบสองครั้ง ผลสุดท้ายตรงกับคำสั่งสุดท้ายทุกแบบ', end); w(); G.m.goOffline(); }
     const raw2 = new WebSocket('ws://127.0.0.1:' + port + '/ws'); let c2 = false; await new Promise(r => { raw2.onopen = r; }); raw2.onclose = () => { c2 = true; }; raw2.send('ไม่ใช่ JSON'); await waitFor(() => c2, 3000); ok(c2, 'ฌ3 ข้อความผิดรูปถูกตัดการเชื่อมต่อ');
     const raw3 = new WebSocket('ws://127.0.0.1:' + port + '/ws'); const got = []; await new Promise(r => { raw3.onopen = r; }); raw3.onmessage = e => got.push(...JSON.parse(e.data)); raw3.send('{"i":1,"o":"get","p":"online"}'); raw3.send('{"i":2,"o":"set","p":"online/x","v":{"n":"x","t":1}}'); raw3.send('{"i":3,"o":"on","g":1,"p":"saves/ua"}');
     await waitFor(() => got.filter(m => m.i).length === 3); ok(got.filter(m => m.e === 'permission_denied').length === 3, 'ฌ4 ยังไม่ยืนยันตัว อ่าน เขียน ฟัง ไม่ได้ทั้งหมด', got); raw3.close();

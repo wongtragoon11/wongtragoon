@@ -117,7 +117,7 @@ class Engine {
   constructor(o) {
     this.rules = o.rules; this.store = o.store; this.now = o.now || Date.now;
     this.trie = tnode(); this.nviews = 0;
-    this.coTops = new Set(o.coalesceTops || ['presence']); this.lazyTops = new Set(o.lazyTops || ['online']); this.ix = new Map();
+    this.coTops = new Set(o.coalesceTops || ['presence']); this.lazyTops = new Set(o.lazyTops || ['online']); this.ix = new Map(); this.odBy = new Map(); // uid -> สายที่ตั้งคำสั่งตอนหลุดไว้
     this.stats = { reads: 0, writes: 0, denied: 0, deltas: 0, subs: 0, same: 0, tx: 0, casFull: 0 };
   }
 
@@ -291,7 +291,7 @@ class Engine {
     if (conn.od.length >= 200) throw new BadReq('too_many', 'คำสั่งตอนหลุดมากเกินไป');
     const item = { cmd, p: path, v: cmd === 'remove' ? null : val, auth: conn.auth };
     this.write(conn.auth, this.odOps(item), { dry: true, od: true }); // ตรวจสิทธิ์ตั้งแต่ตอนตั้ง (และตรวจอีกครั้งตอนหลุดจริง) เหมือน Realtime Database ไม่ผ่านให้เครื่องผู้เล่นรู้ทันที
-    conn.od.push(item);
+    conn.od.push(item); const u = conn.auth && conn.auth.uid; if (u) { let L = this.odBy.get(u); if (!L) this.odBy.set(u, L = new Set()); L.add(conn); }
     return true;
   }
   odOps(x) {
@@ -300,10 +300,12 @@ class Engine {
     return Object.keys(x.v).map(k => ({ p: x.p.concat(parsePath(k)), v: x.v[k] }));
   }
   // เครื่องหลุด: เลิกฟังทุกช่อง แล้วทำคำสั่งตอนหลุดตามลำดับ (ใช้สิทธิ์ตอนที่ตั้งคำสั่ง)
+  // สลับเน็ตมือถือ (B283-06): สายเก่าค้างอยู่ได้ถึง 65 วินาที ระหว่างนั้นสายใหม่ของคนเดียวกันเขียนแถวเดิมแล้ว สายเก่าที่ปิดทีหลังห้ามลบแถวที่สายใหม่ตั้งคำสั่งลบตอนหลุดไว้เอง สายใหม่จะลบให้ตอนมันหลุด
   drop(conn) {
     for (const tag of [...conn.subs.keys()]) this.unsubscribe(conn, tag);
-    const od = conn.od; conn.od = [];
-    for (const x of od) { try { this.write(x.auth, this.odOps(x)); } catch (e) { if (!(e instanceof BadReq)) throw e; } }
+    const od = conn.od; conn.od = []; const u = conn.auth && conn.auth.uid, L = u ? this.odBy.get(u) : null; if (L) { L.delete(conn); if (!L.size) this.odBy.delete(u); }
+    const mine = new Set(); if (L) for (const c of L) for (const y of c.od) if (y.cmd === 'remove') mine.add(y.p.join('/'));
+    for (const x of od) { if (x.cmd === 'remove' && mine.has(x.p.join('/'))) continue; try { this.write(x.auth, this.odOps(x)); } catch (e) { if (!(e instanceof BadReq)) throw e; } }
   }
 }
 
