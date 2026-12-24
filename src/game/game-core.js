@@ -373,7 +373,7 @@ try{
 /* ===== boot ===== */
 if(S.med){const el=Math.min(28800,(Date.now()-S.t)/1000),z=zoneAt(S.x,S.y)||Z[0];if(el>5){const g=el*medBase()*.5*(1+z.b);S.exp+=g;say('ระหว่างออฟไลน์ นั่งสมาธิได้แต้ม '+Math.floor(g))}}
 if(!zoneAt(S.x,S.y)){if(Number.isFinite(S.x)&&Number.isFinite(S.y))window.__BOOTP={x:S.x,y:S.y,alt:S.alt||0,f:S.f,t:Date.now()};S.x=SP0[0];S.y=SP0[1]}/* รอบที่ 54: โซนในเรือ บ้าน ดินแดนลับ สร้างทีหลัง จำตำแหน่งไว้แล้วพากลับเมื่อโซนพร้อม (ดูรอบ 54) เซฟระหว่างรอยังเก็บตำแหน่งเดิม */
-say((GMV.online?'':'ออฟไลน์ เซฟในเครื่องนี้เท่านั้น ')+'ยินดีต้อนรับสู่มรรคาเซียนออนไลน์ เจ้าอยู่ที่ '+zoneAt(S.x,S.y).n+' กด F1 ฟังปุ่ม');render();$('app').focus();window.__GAME_OK=1;
+say((GMV.online?'':'ออฟไลน์ เซฟในเครื่องนี้เท่านั้น ')+'ยินดีต้อนรับสู่มรรคาเซียนออนไลน์ เจ้าอยู่ที่ '+zoneAt(S.x,S.y).n+' กด U ฟังคู่มือ');render();$('app').focus();window.__GAME_OK=1;
 
 //#endregion [game 001360]
 

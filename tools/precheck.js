@@ -127,6 +127,20 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
 }
+// รอบ 272 ข่าวใหม่ขึ้นไปอยู่บนสุดเสมอ ชุดทดสอบของรอบเก่าจึงห้ามคาดว่าข่าวตัวเองอยู่บนสุดของทั้งหมด ต้องยอมข่าวรอบใหม่กว่า (B270 แก้ชุดรอบ 269 แล้วเกิดซ้ำเป็น B272-03)
+{ const bad = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /\btop\b[^\n]{0,40}===\s*'r\d{3}'/.test(t) && !/\+m\[1\]\s*(>|<|<=|>=)\s*\d{3}/.test(t) });
+  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
+// รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
+{ const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
+  ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
+  ok('คำตอบของผู้ตรวจระบบขึ้นช่องอ่านด่วนเอง ไม่ผ่านตัวส่งเข้าแชทเดิมที่ไม่อ่านออกเสียง (B272-01)', /__SR\.again\(line\)/.test(IQ) && !/__CHATIN108\s*\(/.test(IQ));
+  ok('ผู้ตรวจระบบไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์และไม่ใช้รูปแบบที่ Safari เก่าอ่านไม่ได้ (B272-02)', !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|__MPX/.test(IQ) && !/\(\?<[=!]/.test(IQ));
+  ok('คลังคำถามจริงของผู้ตรวจระบบไม่ลดลง (ถาม 158 คุยเล่น 96)', Q.ASK.length >= 158 && Q.QUIET.length >= 96); }
+// รอบ 272 กฎเหล็กข้อ 21 ถึง 25: F1 คือเช็คปิงอย่างเดียว คู่มือปุ่มเปิดจากคู่มือ U และ Shift ทับ และกฎชุดเซิร์ฟเวอร์ตัดสินอยู่ครบ (กันแชตอื่นรวมงานแล้วกฎหาย)
+{ const UI = rd('src/game/ui-manager.js'), BD = rd('src/modern/systems/bodySystem.js'), TS = rd('src/game/thai-server.js'), CM = rd('CLAUDE.md'), SO = fs.existsSync(path.join(REPO, 'docs/rules/standing-orders-r272.md')) ? rd('docs/rules/standing-orders-r272.md') : '';
+  ok('ปุ่ม F1 คือเช็คปิงของเซิร์ฟเวอร์ในทุกที่ (คีย์บอร์ด แผงปุ่มสัมผัส เมนูโทรศัพท์ โลกปัจจุบัน) และคู่มือปุ่มเปิดได้จาก Shift ทับ และคู่มือ U (กฎเหล็กข้อ 24)', /[,{]F1:'ping'/.test(UI) && /'S\+\/':'help'/.test(UI) && /\['F1','F1','เช็คปิง/.test(UI) && /\['เช็คปิงของเซิร์ฟเวอร์ \(F1\)','F1'\]/.test(UI) && /F1:'เช็คปิงของเซิร์ฟเวอร์'/.test(UI) && /\{t:'คู่มือปุ่มทั้งหมด',g:'keys'\}/.test(UI) && /kput\('ok','[^']*\bping\b/.test(BD) && /A\.ping=function/.test(TS) && !/กด F1 (ฟังปุ่ม|เลือก|เปิดคู่มือ)/.test(SRC));
+  ok('ปิงที่บอกผู้เล่นวัดจริงตอนกดด้วยคำสั่งของเซิร์ฟเวอร์ ไม่มีค่าประมาณและไม่มีตัวจับเวลาค้าง (กฎเหล็กข้อ 24)', /export function thaiPing\(ms\) \{[\s\S]{0,400}rpc\(\{ o: 'ping' \}/.test(rd('thai-db.js')) && /p=m\.thaiPing\(PGWAIT\)/.test(TS) && !/setInterval/.test(TS.slice(TS.indexOf('[game 002810]'))));
+  ok('กฎเหล็กข้อ 21 ถึง 25 อยู่ใน CLAUDE.md ครบ และฉบับเต็มมีครบทุกข้อ', [21, 22, 23, 24, 25].every(n => new RegExp('^' + n + '\\. .*standing-orders-r272\\.md', 'm').test(CM) && SO.includes('## กฎข้อ ' + n + ' '))); }
 // รอบ 266 กฎเหล็กข้อ 20 (B266-11 เกิดซ้ำเป็น B266-15): ชุดทดสอบในด่านห้ามรอข้อความที่ไม่มีในเกมแล้ว
 { const r = cp.spawnSync(process.execPath, ['tools/testwords.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ชุดทดสอบในด่านไม่รอข้อความที่หายไปจากเกม (กฎเหล็กข้อ 20 B266-15)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 6).join(' / ').slice(0, 600)) }
