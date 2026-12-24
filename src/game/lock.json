@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "e2c9018e2a58f34116e84fa2bc3225ef5a94bb717bb90c19fa0c17fdc08c067d",
+  "src/game/security-guard.js": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4",
   "firebase.rules": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -281,6 +281,17 @@
      "file": "src/game/security-guard.js",
      "from": "b19b8e858a57feca36b79ca72e5e867e7ee6e35193a4a98b5457bd60f1d83668",
      "to": "e2c9018e2a58f34116e84fa2bc3225ef5a94bb717bb90c19fa0c17fdc08c067d"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T22:06:42.558Z",
+   "reason": "25 ธ.ค. 2569 04:57 ผู้บงการตอบ โอเคแล้วก็เขียนไว้ในแกนกลางต้องจำไว้ห้ามผิดพลาดแบบนี้อีกพลังห้ามมั่ว ต่อคำถามว่าให้แก้สูตรคิดความเสียหายในไฟล์หวงห้าม security-guard.js (ไม่แตะระบบกันโกง) ไหม รอบ 304 แก้เฉพาะส่วนคิดความเสียหายผู้เล่นตีผู้เล่น",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "e2c9018e2a58f34116e84fa2bc3225ef5a94bb717bb90c19fa0c17fdc08c067d",
+     "to": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4"
     }
    ]
   }
