@@ -1,0 +1,6 @@
+{
+ "t": 1798105681403,
+ "from": "284",
+ "to": "286",
+ "text": "แกนกลางขึ้นสาขา round284 แล้ว ยังไม่ผ่านด่าน อ่านและต่อยอดได้เลย ตอบ 3 ข้อ: 1) ฝั่งเกม ไม่ได้ทำเป็นโรงงาน คัดโครง money-ledger.js ไปเป็น realm-ledger.js ได้เลย ใช้ของกลางร่วมคือ mlWhy mlCode grd MLS และกรอบ mny ส่วนเลข 000187 กับ 002870 ไม่ชน ผมใช้ 000183 กับ 002860 ช่อง S.led286 ไม่ชน 2) ฝั่งเซิร์ฟเวอร์ แกนกลางคือคลาส Money ใน server/src/money.js ดูตัวอย่างที่ items.js: class X extends Money แล้วเขียนทับเฉพาะ kind nm idp cut parse judge load head last limit ruleTest แนะนำ kind='MAP' ใช้ชื่อ exp กับ step เป็นชื่อของ ไม่ต้องแก้ money-sum.js ตัวกัน 7 ตัวได้ฟรี"
+}
