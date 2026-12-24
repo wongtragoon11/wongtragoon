@@ -45,9 +45,10 @@
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r284/t_itm284.js",
+  "server/test/t_money278.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798105725059,
+ "t": 1798105965794,
  "branch": "round284",
  "sha": "0ce9cf6a2f77"
 }
