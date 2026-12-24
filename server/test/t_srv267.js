@@ -64,6 +64,7 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     for (const c of [...S.S.conns]) if (c.auth && c.auth.uid === 'ub') c.ws.terminate();
     await waitFor(() => removed.length === 1); ok(removed.join() === 'ub', 'ข11 บีหลุด เซิร์ฟเวอร์ลบตำแหน่งให้เอง เอได้เหตุการณ์ลูกหาย', removed);
     await waitFor(() => b.thaiState().up, 8000); ok(b.thaiState().up && b.thaiState().reconnects === 1, 'ข12 บีต่อกลับเองอัตโนมัติ', b.thaiState());
+    b.goOffline(); await sleep(150); b.goOffline(); b.goOnline(); await waitFor(() => b.thaiState().up, 8000); ok(b.thaiState().up && b.thaiState().reconnects === 2, 'ข13 เกมสั่งต่อช่องสดใหม่เอง นับว่าต่อใหม่หนึ่งครั้ง สั่งซ้ำตอนหลุดอยู่ไม่นับเพิ่ม (B284-01)', b.thaiState());
   }
 
   console.log('ค: แชทโลก (คัดตามเวลา) และกฎหน่วงเวลา');

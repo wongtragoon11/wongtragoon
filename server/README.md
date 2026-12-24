@@ -62,9 +62,9 @@
 
 ## ทดสอบ
 
-    node --no-warnings server/test/t_srv267.js        ต้องขึ้น ผ่าน 122 ไม่ผ่าน 0
+    node --no-warnings server/test/t_srv267.js        ต้องขึ้น ผ่าน 123 ไม่ผ่าน 0
     node --no-warnings server/test/t_store267.js      ต้องขึ้น ผ่าน 18019 ไม่ผ่าน 0
-    node --no-warnings tools/tests-r209/r267/t_th267.js index.html    เกมจริง 4 เครื่อง ต้องขึ้น ผ่าน 29 ไม่ผ่าน 0
+    node --no-warnings tools/tests-r209/r267/t_th267.js index.html    เกมจริง 6 เครื่อง ต้องขึ้น ผ่าน 35 ไม่ผ่าน 0
     IPO_TH=1 node tools/tests-r209/ชุดไหนก็ได้ index.html             รันชุดทดสอบเดิมของเกมกับเซิร์ฟเวอร์ไทยและกฎจริง
     node --no-warnings server/test/load267.js 300 15 40               วัดภาระ ผู้เล่นจำลอง 300 คน
 

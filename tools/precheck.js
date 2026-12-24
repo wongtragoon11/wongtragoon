@@ -38,14 +38,14 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 }
 // 2.2 บั๊ก B261-11: เพิ่มข้อในชุดทดสอบแล้วลืมแก้ตัวเลขข้อในเงื่อนไขผ่านของ tools/gate.js
 {
-  const wrong = [];
+  const wrong = []; let seenN = 0;
   for (const l of rd('tools/gate.js').split('\n')) {
-    const m = l.match(/\['(tools\/[^']+\.js)'/), p = l.match(/ผ่าน (\d+) ไม่ผ่าน 0/); if (!m || !p) continue;
+    const m = l.match(/\['(?:--no-warnings', ')?((?:tools|server)\/[^']+\.js)'/), p = l.match(/ผ่าน (\d+)(?: ข้อ)? ไม่ผ่าน 0/); if (!m || !p) continue; seenN++; // B284-04: เดิมข้ามทุกแถวที่ขึ้นต้นด้วย --no-warnings จึงไม่จับตัวเลขที่ลืมแก้
     if (!fs.existsSync(path.join(REPO, m[1]))) { wrong.push(m[1] + ' ไม่มีไฟล์'); continue }
-    const n = (rd(m[1]).match(/(^|[^\w.])T\(\s*['`]/gm) || []).length;
+    const n = new Set([...rd(m[1]).matchAll(/(?:^|[^\w.])T\(\s*['`](\S+)/gm)].map(x => x[1])).size; // นับชื่อข้อที่ไม่ซ้ำ ข้อเดียวกันเขียนไว้สองทางเลือกนับครั้งเดียว
     if (n > +p[1]) wrong.push(m[1] + ' มี ' + n + ' ข้อ แต่ด่านรอ ' + p[1]);
   }
-  ok('จำนวนข้อในเงื่อนไขผ่านของด่านไม่น้อยกว่าจำนวนข้อในชุดทดสอบ (B261-11)', wrong.length === 0, wrong.join(' / '));
+  ok('จำนวนข้อในเงื่อนไขผ่านของด่านไม่น้อยกว่าจำนวนข้อในชุดทดสอบ (B261-11 B284-04)', wrong.length === 0 && seenN >= 30, wrong.join(' / ') || 'อ่านได้ ' + seenN + ' แถว');
 }
 // 2.3 รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 ให้จดเป็นกฎเหล็ก ห้ามผิดพลาดอีก): ข้อตรวจคงที่ของบั๊ก B262-01 ถึง B262-07 อ่านจากไฟล์ย่อยโดยตรง ใครแก้ค่ากลับไปแบบเดิมจะไม่ผ่านทันที
 {
@@ -211,12 +211,18 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // เลขข้อของกฎและเช็คลิสต์ห้ามซ้ำ (รอบ 276 277 และ 273 ใช้เลข 53 ชนกันตอนรวมงาน)
   const dup = (t, n) => { const L = [...t.matchAll(/^(\d+)\. /gm)].map(m => +m[1]); return L.length < n || L.some((v, i) => i && v <= L[i - 1]) ? L : null; }, i8 = CM.indexOf('## 8. '), d1 = dup(CM.slice(i1, CM.indexOf('## 2. ')), 27), d8 = dup(CM.slice(i8), 52);
   ok('เลขข้อของกฎเหล็กและเช็คลิสต์ใน CLAUDE.md เรียงขึ้นและไม่ซ้ำ', !d1 && !d8, JSON.stringify([d1, d8])); }
-// รอบ 278 เงิน: ทุกบาทที่เปลี่ยนต้องจด กติกาครบทุกรหัส ตัวกันทุกตัวมีข้อที่แกล้งทำพัง (กฎเหล็กข้อ 21 และ 27 docs/reports/round278.md)
-{ const run = a => { const r = cp.spawnSync(process.execPath, a, { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }); return [r.status, (r.stdout || '') + (r.stderr || '')]; }, [c1, o1] = run(['tools/moneyscan.js']), TG = rd('server/test/t_guard278.js'), TL = fs.existsSync(path.join(REPO, 'tools/tests-r209/r278/t_led278.js')) ? rd('tools/tests-r209/r278/t_led278.js') : '', GS = rd('server/src/guards.js') + rd('server/src/money.js'), ML = rd('src/game/money-ledger.js'), GX = rd('tools/gate.js'), SV = rd('server/src/server.js');
+// รอบ 278 เงิน และรอบ 284 ของ: ทุกบาทและทุกชิ้นที่เปลี่ยนต้องจด กติกาครบทุกรหัส ตัวกันทุกตัวมีข้อที่แกล้งทำพัง (กฎเหล็กข้อ 21 และ 27 docs/reports/round278.md round284.md)
+{ const run = a => { const r = cp.spawnSync(process.execPath, a, { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }); return [r.status, (r.stdout || '') + (r.stderr || '')]; }, [c1, o1] = run(['tools/moneyscan.js']), [c2, o2] = run(['tools/itemscan.js', '--check']), TG = rd('server/test/t_guard278.js'), GX = rd('tools/gate.js'), SV = rd('server/src/server.js'), SRV = fs.readdirSync(path.join(REPO, 'server/src')).filter(f => /\.js$/.test(f)).map(f => rd('server/src/' + f)), GS = SRV.join('\n'), ML = fs.readdirSync(path.join(REPO, 'src/game')).filter(f => /-ledger\.js$/.test(f)).map(f => rd('src/game/' + f)).join('\n');
+  const TL = [...GX.matchAll(/'(tools\/tests-r209\/r\d+\/t_\w+\.js)'/g)].map(m => m[1]).filter(f => fs.existsSync(path.join(REPO, f))).map(rd).filter(t => t.includes('__GDL278')).join('\n');
   ok('เงินเปลี่ยนตรงไหนต้องจดที่นั่น ไม่มีจุดที่เปลี่ยนเงินนอก mny หรือ why และทุกรหัสมีกติกาที่เซิร์ฟเวอร์ (tools/moneyscan.js)', c1 === 0, o1.split('\n').slice(0, 3).join(' / ').slice(0, 300));
+  ok('ของในกระเป๋าเปลี่ยนตรงไหนต้องบอกเหตุที่นั่น ทุกจุดมีคำอธิบาย และทุกเหตุมีกติกาที่เซิร์ฟเวอร์ (tools/itemscan.js --check)', c2 === 0, o2.split('\n').slice(0, 3).join(' / ').slice(0, 300));
+  /* สมุดทุกเล่มที่ต่อยอดจาก money.js ใช้ตัวกันชุดเดียวกัน รหัส = คำนำหน้าของเล่ม (idp) ต่อด้วยชื่อตัวกัน ต้องแกล้งทำพังครบทุกเล่มด้วย LED(ตัวแปร, 'คำนำหน้า' ใน t_guard278.js */
+  const BK = [...GS.matchAll(/get idp\(\) \{ return '([a-z]+)'; \}/g)].map(m => m[1]), SF = [...GS.matchAll(/G\.reg\(\{ id: I \+ '(_[a-z]+)'/g)].map(m => m[1]), noL = BK.filter(b => !new RegExp("LED\\(\\w+, '" + b + "'").test(TG)).concat(SF.filter(s => !TG.includes("[p + '" + s + "']: {")));
+  ok('สมุดบัญชีทุกเล่มของเซิร์ฟเวอร์ (' + BK.join(' ') + ') มีตัวกันครบ ' + SF.length + ' ตัว และทุกตัวมีข้อที่แกล้งทำพังจริง (กฎเหล็กข้อ 27)', BK.length >= 2 && SF.length >= 7 && !noL.length, noL.join(' '));
   const ids = [...GS.matchAll(/G\.reg\(\{ id: '([a-z_0-9]+)'/g)].map(m => m[1]), cl = [...ML.matchAll(/grd\(\{id:'([a-z_0-9]+)'/g)].map(m => m[1]);
-  ok('ตัวกันทุกตัวมีข้อทดสอบที่แกล้งทำพังจริง ฝั่งเซิร์ฟเวอร์ ' + ids.length + ' ตัว ฝั่งเกม ' + cl.length + ' ตัว (กฎเหล็กข้อ 27)', ids.length >= 16 && cl.length >= 5 && ids.every(i => new RegExp('\\b' + i + ': \\{').test(TG)) && cl.every(i => new RegExp('\\b' + i + ':').test(TL)), ids.filter(i => !new RegExp('\\b' + i + ': \\{').test(TG)).concat(cl.filter(i => !new RegExp('\\b' + i + ':').test(TL))).join(' '));
-  ok('ด่านมีชุดของรอบ 278 ครบ และสมุดบัญชีเงินไม่มีผลกับผู้เล่นในรอบนี้ (ไม่แก้เซฟ ไม่ปฏิเสธ)', ['server/test/t_money278.js', 'server/test/t_guard278.js', 'r278/t_led278.js', 'tools/money-tables.js'].every(f => GX.includes(f)) && !/engine\.write|store\.apply|throw deny/.test(rd('server/src/money.js')) && /TH_MONEY !== '0'/.test(SV)); }
+  ok('ตัวกันทุกตัวมีข้อทดสอบที่แกล้งทำพังจริง ฝั่งเซิร์ฟเวอร์ ' + ids.length + ' ตัว ฝั่งเกม ' + cl.length + ' ตัว (กฎเหล็กข้อ 27)', ids.length >= 9 && cl.length >= 10 && ids.every(i => new RegExp('\\b' + i + ': \\{').test(TG)) && cl.every(i => new RegExp('\\b' + i + ':').test(TL)), ids.filter(i => !new RegExp('\\b' + i + ': \\{').test(TG)).concat(cl.filter(i => !new RegExp('\\b' + i + ':').test(TL))).join(' '));
+  ok('ด่านมีชุดของรอบ 278 ครบ และสมุดบัญชีเงินไม่มีผลกับผู้เล่นในรอบนี้ (ไม่แก้เซฟ ไม่ปฏิเสธ)', ['server/test/t_money278.js', 'server/test/t_guard278.js', 'r278/t_led278.js', 'tools/money-tables.js'].every(f => GX.includes(f)) && !/engine\.write|store\.apply|throw deny/.test(rd('server/src/money.js')) && /TH_MONEY !== '0'/.test(SV));
+  ok('ด่านมีชุดของรอบ 284 ครบ สมุดของไม่มีผลกับผู้เล่นในรอบนี้ (ไม่แก้เซฟ ไม่ปฏิเสธ) และของผิดกติกาในชุดไหนก็ตามทำให้ด่านนั้นตก', ['server/test/t_items284.js', 'r284/t_itm284.js'].every(f => GX.includes(f)) && !/engine\.write|store\.apply|throw deny/.test(rd('server/src/items.js')) && /TH_ITEMS !== '0'/.test(SV) && /สมุด\(\?:เงิน\|ของ\)ผิดกติกา/.test(GX) && /items\(H, th\)/.test(rd('tools/tests-r209/r267/thmode.js'))); }
 // กฎสูงสุด: ทุกแชตเชื่อมถึงกัน ดูกระดานกลางและบอกสถานะของเราทุกครั้งที่รันตัวเช็คเร็ว (ไม่มีเน็ตไม่ขวางงาน)
 if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\nกระดานกลางของทุกแชต\n' + L.join('\n')); }
 // รอบ 278 ตัวจำลองเว็บของชุดทดสอบต้องตอบคำขอ Range เฉพาะช่วงนั้นแบบเว็บจริง (B278-09) ลองกับสูตรจริงในไฟล์: ขอ 4 กิโลไบต์แรก ต้องไม่ได้ทั้งไฟล์
@@ -232,8 +238,10 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
   ok('ตัวส่องคอนโซล p197.js แยกคำเตือนความเร็วเครื่องของอสูรเดินเตร่ออกจากข้อผิดพลาด (B281-08 B263-03)', /ROAM\.test\(m\.text\(\)\) \? 'speedwarn\.' : 'console\.'/.test(P7) && /const ROAM = \/อสูรเดินเตร่: \(ตัวคิดใช้เวลาเกิน/.test(P7)); }
 // รอบ 281 ข้อคอนโซลสะอาดไม่นับข้อความที่ชุดทดสอบทำให้เกิดเองเฉพาะช่วงที่ทำ (B281-09) ตัวตรวจเสียงรถดูว่าเป็นคันเดิมที่ค้างหลังลูปเสียงเดินไปแล้ว 2 รอบ (B281-10)
 { const R1 = rd('tools/tests-r209/r281/t_reset281.js'), AS = rd('src/modern/systems/audioSystem.js');
-  ok('ชุด t_reset281 ไม่นับข้อความที่ข้อ ง1 แกล้งทำให้เกิด เฉพาะช่วงก่อนจบข้อ ง1 (B281-09)', /nBg = A\.errs\(EF\)\.length/.test(R1) && /filter\(\(x, i\) => i >= nBg \|\|/.test(R1));
+  ok('ชุด t_reset281 ไม่นับข้อความของตัวตรวจเบื้องหลังจากหน้าที่ถูกเลื่อนนาฬิกา นับหน้าสุดท้ายที่ไม่ถูกเลื่อนอย่างน้อย 3 รอบ (B281-09)', /const nC = A\.errors\.length; await sleep\(1[2-9]\d{3}\)/.test(R1) && /i >= nC \|\| !\/\^console: BG \//.test(R1));
   ok('ตัวตรวจเสียงรถเทียบสองลูปแบบนับรอบลูปและดูว่าเป็นคันเดิม ไม่ใช่เจอสองครั้งแล้วฟ้อง (B281-10)', /const late=\(o,b\)=>\{[^\n]*VV\.lp/.test(AS) && /VV\.T=now;VV\.lp\+\+/.test(AS) && ['au_veh', 'au_eng265', 'au_engn265'].every(id => (new RegExp("R\\('" + id + "',[^\\n]*").exec(AS) || [''])[0].includes('late(')) && rd('tools/tests-r209/r265/t_car265.js').includes('จ0 ')); }
+// รอบ 281 ตัวตรวจระดับอุปกรณ์เทียบเฉพาะตอนป้ายตามระดับที่คิดล่าสุดทัน (B281-11)
+ok('ตัวตรวจระดับอุปกรณ์ไม่ฟ้องตอนเพิ่งคิดระดับใหม่แต่ยังไม่ถึงรอบติดป้าย แม้จำนวนของเท่าเดิม (B281-11)', (IE => /;GR\.ln=GR\.n\/\*/.test(IE) && /gids\.length!==GR\.cnt\|\|GR\.ln!==GR\.n/.test(IE))(rd('src/game/item-economy-system.js')));
 // รอบ 278 ตัวจำลองเว็บของชุดทดสอบต้องตอบคำขอ Range เฉพาะช่วงนั้นแบบเว็บจริง (B278-09) ลองกับสูตรจริงในไฟล์: ขอ 4 กิโลไบต์แรก ต้องไม่ได้ทั้งไฟล์
 { const HN = rd('tools/tests-r209/ffb/harness.js'), i = HN.indexOf("p === 'index.html'"), sg = HN.slice(i, i + 1600); ok('ตัวจำลองเว็บของชุดทดสอบตอบคำขอเช็กรุ่นใหม่เฉพาะ 4 กิโลไบต์ที่ขอ ไม่ส่งทั้งไฟล์ (B278-09)', i > 0 && /headers\(\)\.range/.test(sg) && /status: 206/.test(sg) && sg.indexOf('status: 206') < sg.indexOf('body: this.html'), sg.slice(0, 200)); }
 // กฎสูงสุด: ทุกแชตเชื่อมถึงกัน ดูกระดานกลางและบอกสถานะของเราทุกครั้งที่รันตัวเช็คเร็ว (ไม่มีเน็ตไม่ขวางงาน)
