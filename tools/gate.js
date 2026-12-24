@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /* ด่านตรวจก่อนลงเว็บ (เริ่มรอบ 239 ผู้บงการสั่ง 18 ธ.ค. 2569 "ของใหม่เข้ามา ระบบเก่าห้ามพัง" และ "ล็อกไว้") ของทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม
-   ใช้: node tools/gate.js            รันทุกด่านตามลำดับกับ index.html ของคลัง ราว 10 นาที
+   ใช้: node tools/gate-cloud.js      ทางหลักตั้งแต่รอบ 279: หลายเครื่องของ GitHub ช่วยกันรันด่านชุดนี้พร้อมกัน เร็วกว่ามาก ไม่ใช้แรงเครื่องนี้
+        node tools/gate.js            รันทุกด่านตามลำดับบนเครื่องนี้เครื่องเดียว ราว 100 นาที ใช้เมื่อ GitHub ใช้ไม่ได้
+        node tools/gate.js --part 3/10 [--json ไฟล์] [--list]   รันเฉพาะส่วนที่ 3 จาก 10 (เครื่องของ GitHub ใช้ ดู .github/workflows/gate.yml)
+        node tools/gate.js --only คำในชื่อไฟล์ชุดทดสอบ,อีกคำ   รันเฉพาะด่านที่เลือก ใช้ระหว่างแก้ ไม่นับเป็นผลของทั้งชุด
    ต้องขึ้นบรรทัดสุดท้ายว่า "ผ่านทุกด่าน" ก่อนส่งเข้าสาขา main ทุกครั้ง ถ้าด่านไหนไม่ผ่าน ห้ามลงเว็บ
    ทุกด่านที่เปิดเกม เปิดแบบเดียวกับที่ผู้เล่นเจอจริง (ช่องส่วนตัวปิด) เพราะบั๊ก B239-01 หลุดไปได้จากการทดสอบแบบเข้ากันได้อย่างเดียว
    เพิ่มระบบเก่าเข้าด่าน: เขียนชุดทดสอบที่ตั้ง process.env.IPO_PRIV='1' เอง แล้วเพิ่มบรรทัดในรายการ STEPS ข้างล่าง */
@@ -12,9 +15,10 @@ const REPO = path.join(__dirname, '..'), LOG = path.join(os.tmpdir(), 'ipo-gate'
 fs.mkdirSync(LOG, { recursive: true });
 /* รอบ 257 (บั๊ก B257-05): ห้ามรันด่านสองชุดซ้อนกันบนเครื่องเดียว ชุดแรกที่ไม่ผ่านยังรันด่านที่เหลือต่อ ถ้าเริ่มชุดใหม่ทับ เครื่อง 2 แกนช้าลง ตัวตรวจความเร็วของอสูรเดินเตร่ฟ้องเท็จ
    ด่านจึงจองล็อกด้วยเลขกระบวนการ ถ้าชุดอื่นยังทำงานอยู่ ไม่รัน บอกเหตุแล้วออก ล็อกของชุดที่ตายไปแล้วถูกแทนได้เอง */
+const ARGV = process.argv.slice(2), argOf = k => { const i = ARGV.indexOf(k); return i < 0 ? null : ARGV[i + 1] || ''; }, LISTING = ARGV.includes('--list') || ARGV.includes('--sum'); // รอบ 279: ดูรายการกับรวมผล ไม่ได้เปิดเกม ไม่ต้องจองล็อก
 const LOCK = path.join(LOG, 'gate.lock');
-try { const o = +fs.readFileSync(LOCK, 'utf8'); if (o > 0 && o !== process.pid) { let live = false; try { process.kill(o, 0); live = true } catch (e) { live = !!(e && e.code === 'EPERM') } if (live) { console.log('ไม่ผ่าน: มีด่านอีกชุดกำลังรันอยู่ (เลขกระบวนการ ' + o + ') ห้ามรันด่านซ้อนกันบนเครื่องเดียว ตัวตรวจความเร็วจะฟ้องเท็จ รอให้ชุดเดิมจบก่อน ห้ามลงเว็บ'); process.exit(3) } } } catch (e) { }
-fs.writeFileSync(LOCK, String(process.pid));
+if (!LISTING) try { const o = +fs.readFileSync(LOCK, 'utf8'); if (o > 0 && o !== process.pid) { let live = false; try { process.kill(o, 0); live = true } catch (e) { live = !!(e && e.code === 'EPERM') } if (live) { console.log('ไม่ผ่าน: มีด่านอีกชุดกำลังรันอยู่ (เลขกระบวนการ ' + o + ') ห้ามรันด่านซ้อนกันบนเครื่องเดียว ตัวตรวจความเร็วจะฟ้องเท็จ รอให้ชุดเดิมจบก่อน ห้ามลงเว็บ'); process.exit(3) } } } catch (e) { }
+if (!LISTING) fs.writeFileSync(LOCK, String(process.pid));
 process.on('exit', () => { try { if (+fs.readFileSync(LOCK, 'utf8') === process.pid) fs.unlinkSync(LOCK) } catch (e) { } });
 ['SIGINT', 'SIGTERM'].forEach(s => process.on(s, () => process.exit(130)));
 /* รอบ 267 ขั้นที่ 3 ส่วนที่ 2ค (เกมรุ่นที่ทุกเครื่องใช้เซิร์ฟเวอร์ไทย): ด่านที่เปิดเกมรันกับเซิร์ฟเวอร์ไทยของชุดทดสอบ (โปรแกรมเซิร์ฟเวอร์ตัวจริง ตัวเชื่อมตัวจริง กฎฐานข้อมูลจริง) ด้วยค่าตั้ง IPO_TH: '1' แบบเดียวกับที่ผู้เล่นเจอจริง
@@ -76,16 +80,44 @@ const STEPS = [
   ['รอบ 267 ขั้นที่ 3 ตัวย้ายข้อมูลเข้าเซิร์ฟเวอร์ไทย: ทุกค่าตรงต้นทาง รายการ ช่องแยกไฟล์ ช่องชั่วคราวไม่ย้าย ผิดไฟล์เดียวไม่เหลือปลายทาง ผลที่พิมพ์ไม่มีรหัสบัญชี เปิดด้วยเซิร์ฟเวอร์และตัวเชื่อมตัวจริง ข้อมูลสุ่ม 150 ชุด ตัวตรวจไฟล์ในโฟลเดอร์พักบนเครื่องปลายทาง และตัวสำรองออกนอกเครื่อง (213 ข้อ server/test/t_mig267.js)', ['--no-warnings', 'server/test/t_mig267.js'], o => /ผ่าน 234 ไม่ผ่าน 0/.test(o), 300],
   ['ฐานของงานเป็นรุ่นล่าสุดของ main ก่อนส่งขึ้นเว็บ ไม่ทับงานของแชตอื่น (r258/t_base258.js ต้องเป็นด่านสุดท้าย)', ['tools/tests-r209/r258/t_base258.js'], o => /^ผ่าน ฐานของงาน/m.test(o), 180, {}],
 ];
-let bad = 0;
-STEPS.forEach((s, i) => {
-  const t0 = Date.now();
+/* รอบ 279: เลือกว่ารอบนี้รันด่านไหน ไม่ใส่อะไร = ครบทุกด่านตามลำดับเหมือนเดิม */
+const GP = require('./gate-parts'), KEYS = GP.keys(STEPS), nodeV = process.version;
+const TIMES = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'gate-times.json'), 'utf8')); } catch (e) { return {}; } })();
+const shaOf = () => { try { return cp.execSync('git rev-parse HEAD', { cwd: REPO, stdio: 'pipe' }).toString().trim(); } catch (e) { return ''; } };
+const die = m => { console.log('ไม่ผ่าน: ' + m); process.exit(1); };
+let pick = STEPS.map((s, i) => i), part = 0, parts = 0, partial = '';
+if (ARGV.includes('--part')) {
+  const m = /^(\d{1,2})\/(\d{1,2})$/.exec(argOf('--part')); if (!m || +m[1] < 1 || +m[1] > +m[2]) die('--part ต้องเป็นรูป 3/10');
+  part = +m[1]; parts = +m[2]; pick = GP.split(STEPS, parts, TIMES)[part - 1].ix; partial = 'ส่วนที่ ' + part + ' จาก ' + parts;
+} else if (ARGV.includes('--only')) {
+  const w = argOf('--only').split(',').filter(Boolean); pick = pick.filter(i => w.some(x => KEYS[i].includes(x))); if (!w.length || !pick.length) die('--only ไม่ตรงกับด่านไหน'); partial = 'เฉพาะที่เลือก';
+}
+if (ARGV.includes('--list')) { pick.forEach(i => console.log((i + 1) + ' ' + KEYS[i])); process.exit(0); }
+function runStep(i) {
+  const s = STEPS[i], t0 = Date.now();
   const r = cp.spawnSync(process.execPath, s[1], { cwd: REPO, encoding: 'utf8', timeout: s[3] * 1000, maxBuffer: 64 * 1024 * 1024, env: Object.assign({}, process.env, { IPO_DIR: REPO }, s[4] || {}) });
   const out = (r.stdout || '') + (r.stderr || ''), file = path.join(LOG, 'gate-' + (i + 1) + '.log');
   fs.writeFileSync(file, out);
   let ok = false; try { ok = r.status === 0 && !r.error && s[2](out) === true; } catch (e) { ok = false; }
-  if (!ok) bad++;
-  console.log((ok ? 'ผ่าน    ' : 'ไม่ผ่าน ') + 'ด่าน ' + (i + 1) + ' ' + s[0] + ' ใช้เวลา ' + Math.round((Date.now() - t0) / 1000) + ' วินาที' + (ok ? '' : ' (รหัสออก ' + r.status + (r.error ? ' ' + r.error.message : '') + ') ดูผลที่ ' + file));
-  if (!ok) console.log(out.split('\n').filter(l => /ไม่ผ่าน|ตก |ผิด|error|Error|CRASH/.test(l)).slice(0, 12).map(l => '     ' + l.slice(0, 300)).join('\n'));
-});
-console.log(bad ? '\nไม่ผ่าน ' + bad + ' ด่าน ห้ามลงเว็บ' : '\nผ่านทุกด่าน (' + STEPS.length + ' ด่าน) ลงเว็บได้เมื่อผู้บงการสั่ง');
+  const why = ok ? '' : 'รหัสออก ' + r.status + (r.error ? ' ' + r.error.message : ''), sec = Math.round((Date.now() - t0) / 1000);
+  const lines = ok ? [] : out.split('\n').filter(l => /ไม่ผ่าน|ตก |ผิด|error|Error|CRASH/.test(l)).slice(0, 12).map(l => l.slice(0, 300));
+  console.log((ok ? 'ผ่าน    ' : 'ไม่ผ่าน ') + 'ด่าน ' + (i + 1) + ' ' + s[0] + ' ใช้เวลา ' + sec + ' วินาที' + (ok ? '' : ' (' + why + ') ดูผลที่ ' + file));
+  if (!ok) console.log(lines.map(l => '     ' + l).join('\n'));
+  return Object.assign({ k: KEYS[i], ok, sec }, ok ? {} : { why, lines, tail: out.slice(-4000) });
+}
+/* รวมผลของทุกเครื่อง (ใช้ใน .github/workflows/gate.yml): node tools/gate.js --sum โฟลเดอร์ผล --of 10 --json ไฟล์ */
+if (ARGV.includes('--sum')) {
+  const dir = argOf('--sum'), n = +argOf('--of'), sha = shaOf(); if (!(n > 0) || !sha) die('--sum ต้องมี --of และต้องอยู่ในคลัง');
+  const P = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /\.json$/.test(f)).map(f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { return null; } }) : [];
+  const R = GP.collect(STEPS, P, n, sha), last = STEPS.length - 1, b = runStep(last); if (!b.ok) R.fails.push({ name: 'ด่าน ' + (last + 1) + ' ' + STEPS[last][0], why: b.why, lines: b.lines });
+  R.steps.push({ i: last + 1, k: KEYS[last], ok: b.ok, sec: b.sec, part: 0 }); R.ok = R.ok && b.ok && !R.fails.length;
+  Object.assign(R, { sha, tree: cp.execSync('git rev-parse HEAD^{tree}', { cwd: REPO }).toString().trim(), n: STEPS.length, parts: n, t: Date.now(), run: process.env.GITHUB_RUN_ID || '', wall: Math.max(0, ...P.map(q => (q && q.wall) || 0)), sum: R.steps.reduce((a, q) => a + (q.sec || 0), 0) });
+  if (argOf('--json')) fs.writeFileSync(argOf('--json'), JSON.stringify(R));
+  R.fails.forEach(f => console.log('ไม่ผ่าน ' + f.name + ' (' + f.why + ')' + (f.lines && f.lines.length ? '\n' + f.lines.map(l => '     ' + l).join('\n') : '')));
+  console.log(R.ok ? '\nผ่านทุกด่าน (' + STEPS.length + ' ด่าน จาก ' + n + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง' : '\nไม่ผ่าน ' + R.fails.length + ' เรื่อง ห้ามลงเว็บ'); process.exit(R.ok ? 0 : 1);
+}
+const T0 = Date.now(), RES = pick.map(runStep), bad = RES.filter(r => !r.ok).length;
+if (argOf('--json')) fs.writeFileSync(argOf('--json'), JSON.stringify({ part, n: parts, sha: shaOf(), node: nodeV, wall: Math.round((Date.now() - T0) / 1000), steps: RES }));
+if (partial) console.log('\n' + partial + ' ผ่าน ' + (RES.length - bad) + ' ไม่ผ่าน ' + bad + ' ด่าน (ยังไม่ใช่ผลของทั้งชุด ใช้ตัดสินลงเว็บไม่ได้)');
+else console.log(bad ? '\nไม่ผ่าน ' + bad + ' ด่าน ห้ามลงเว็บ' : '\nผ่านทุกด่าน (' + STEPS.length + ' ด่าน) ลงเว็บได้เมื่อผู้บงการสั่ง');
 process.exit(bad ? 1 : 0);
