@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบสมุดบัญชีเงินรอบ 278 เกมตัวจริง (money-ledger.js) กับเซิร์ฟเวอร์ตัวจริง (money.js) ครบ 9 แบบของ docs/rules/standing-orders-r272.md
 // ก เล่นปกติยาวๆ ยอดต้องตรงทุกบาท  ข ส่งค่าปลอม  ค ส่งซ้ำ ผิดลำดับ มาช้า หาย  ง เซิร์ฟเวอร์ล้มกลางทาง  จ สองเครื่องบัญชีเดียวกัน  ฉ สมุดแก้และลบไม่ได้  ช ข้อความมั่ว  ซ เซิร์ฟเวอร์จริงผ่านเน็ต  ฌ สมุดบัญชีพัง เซฟต้องไม่กระทบ  ญ กติกาครบทุกรหัสที่เกมใช้
-// ใช้: node --no-warnings server/test/t_money278.js   ต้องขึ้น ผ่าน 43 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_money278.js   ต้องขึ้น ผ่าน 44 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { Money, parse, judge, cut, loadRules } = require('../src/money'), { createServer } = require('../src/server'), { Store } = require('../src/store'), { device, fresh, acts } = require('./led278'), WebSocket = require('../vendor/ws');
 const REPO = path.join(__dirname, '..', '..'), RF = path.join(REPO, 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), near = (a, b) => Math.abs(a - b) < 1e-3;
