@@ -95,13 +95,19 @@ function rpc(o, ms) {
     try { sendRaw(o); } catch (e) { ST.pend.delete(i); ST.sent.delete(i); clearTimeout(t); rej(new Error('offline: client is offline')); }
   });
 }
-// คำขอของเกม: ถ้ากำลังต่อใหม่อยู่ รอได้ไม่เกิน 5 วินาที เกินนั้นแจ้งว่าออฟไลน์ (เกมมีทางสำรองของตัวเองอยู่แล้ว)
+// คำขอของเกม: ถ้ากำลังต่อใหม่อยู่ รอได้ไม่เกิน 5 วินาที เกมสั่งตัดสายไว้เองรอ 0.3 วินาที เกินนั้นแจ้งว่าออฟไลน์ (เกมมีทางสำรองของตัวเองอยู่แล้ว)
+// สายกลับมาก่อนหมดเวลา ทุกคำขอที่รออยู่ถูกส่งตามลำดับที่สั่ง ห้ามมีคำขอที่กำลังจะล้มทั้งที่สายกลับมาแล้ว: เดิมแถวเต็มที่สั่งตอนถูกตัดสายล้มช้ากว่าสายกลับ ก้าวถัดไปคิดว่าแถวส่งแล้ว เซิร์ฟเวอร์จึงปฏิเสธ (B284-05)
+// คำขอเขียนที่รอจนหมดเวลา คำขอแก้บางช่อง (upd) ของแถวเดียวกันที่ต่อคิวอยู่หลังต้องล้มตามกัน เพราะแถวที่มันจะแก้ไปไม่ถึง
+const under = (p, q) => p === q || p.startsWith(q + '/');
 function call(o) {
   if (ST.up) return rpc(o);
-  if (ST.closed || ST.manualOff) return new Promise((_, rej) => setTimeout(() => rej(new Error('offline: client is offline')), 300));
+  if (ST.closed) return new Promise((_, rej) => setTimeout(() => rej(new Error('offline: client is offline')), 300));
   return new Promise((res, rej) => {
-    const f = okUp => { clearTimeout(t); okUp ? rpc(o).then(res, rej) : rej(new Error('offline: client is offline')); };
-    const t = setTimeout(() => { const k = ST.waiters.indexOf(f); if (k >= 0) ST.waiters.splice(k, 1); rej(new Error('offline: client is offline')); }, 5000);
+    const f = okUp => { clearTimeout(t); okUp ? rpc(o).then(res, rej) : rej(new Error('offline: client is offline')); }; f.p = norm(o.p || ''); f.w = o.o;
+    const t = setTimeout(() => {
+      const k = ST.waiters.indexOf(f); if (k < 0) return; const L = ST.waiters.splice(k).slice(1); f(false);
+      for (const g of L) if ((f.w === 'set' || f.w === 'upd') && g.w === 'upd' && under(g.p, f.p)) g(false); else ST.waiters.push(g);
+    }, ST.manualOff ? 300 : 5000);
     ST.waiters.push(f);
   });
 }

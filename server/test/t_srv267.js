@@ -202,6 +202,12 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     ok(con.includes(false) && con[con.length - 1] === true, 'ซ3 เกมได้รับแจ้งหลุดและกลับมา', con);
     a.goOffline(); await sleep(50); const e = await rejects(a.get(A.r('online'))); ok(e && /offline/.test(e.message) && !a.thaiState().up, 'ซ4 สั่งออฟไลน์เอง คำขอถูกปฏิเสธเร็ว');
     a.goOnline(); await waitFor(() => a.thaiState().up, 6000); ok((await a.get(A.r('online/ub/n'))).val() === 'บีใหม่', 'ซ5 สั่งออนไลน์แล้วใช้ได้ต่อ');
+    // B284-05: เกมสั่งตัดสายแล้วต่อใหม่ แถวเต็มที่สั่งระหว่างนั้นกับก้าวถัดไปต้องไปถึงตามลำดับ ไม่ใช่แถวล้มทีหลังแต่ก้าวไปถึงก่อน
+    const row = { n: 'เอ', x: 1, y: 1, t: Date.now() }, D0 = S.engine.stats.denied; a.goOffline(); await sleep(30); const w1 = a.set(A.r('presence/9_9/ua'), row).then(() => 1, () => 0); await sleep(120); a.goOnline(); await waitFor(() => a.thaiState().up, 6000); const w2 = a.update(A.r('presence/9_9/ua'), { x: 2 }).then(() => 1, () => 0);
+    ok((await w1) === 1 && (await w2) === 1 && S.store.get(['presence', '9_9', 'ua', 'x']) === 2 && S.engine.stats.denied === D0, 'ซ6 สั่งส่งทั้งแถวตอนถูกตัดสาย สายกลับก่อนหมดเวลา ทั้งแถวและก้าวถัดไปถึงเซิร์ฟเวอร์ตามลำดับ', [await w1, await w2, S.engine.stats.denied - D0]);
+    // แถวเต็มรอจนหมดเวลาแล้วล้ม ก้าวที่ต่อคิวหลังแถวนั้นต้องล้มตาม ไม่ถูกส่งไปเดี่ยวๆ ตอนสายกลับ คำขอเรื่องอื่นยังไปถึง
+    await a.remove(A.r('presence/9_9/ua')); a.goOffline(); await sleep(30); const v1 = a.set(A.r('presence/9_9/ua'), row).then(() => 1, () => 0); await sleep(220); const v2 = a.update(A.r('presence/9_9/ua'), { x: 3 }).then(() => 1, () => 0), v3 = a.set(A.r('presence/8_8/ua'), row).then(() => 1, () => 0); const r1 = await v1; a.goOnline(); await waitFor(() => a.thaiState().up, 6000);
+    ok(r1 === 0 && (await v2) === 0 && (await v3) === 1 && S.store.get(['presence', '9_9', 'ua']) === null && S.engine.stats.denied === D0, 'ซ7 แถวเต็มไปไม่ถึง ก้าวที่ต่อคิวหลังแถวนั้นล้มตาม ไม่ถูกส่งไปให้ปฏิเสธ คำขอเรื่องอื่นยังไปถึง', [r1, await v2, await v3, S.engine.stats.denied - D0]);
   }
 
   console.log('ฌ: กันการถล่มและเครื่องที่รับไม่ทัน');
