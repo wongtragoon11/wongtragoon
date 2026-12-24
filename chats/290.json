@@ -48,9 +48,10 @@
   "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r284/t_itm284.js",
-  "tools/tests-r209/r290/t_fest290.js"
+  "tools/tests-r209/r290/t_fest290.js",
+  "tools/testwords-allow.json"
  ],
- "t": 1798114723701,
+ "t": 1798114917166,
  "branch": "round290",
  "sha": "33beaca14071"
 }
