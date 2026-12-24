@@ -8,7 +8,8 @@
    ใช้: node tools/itemscan.js            สรุปจำนวนจุดต่อที่เก็บและต่อไฟล์
         node tools/itemscan.js --json     ทุกจุดเป็นข้อมูล (ไฟล์ บรรทัด ฟังก์ชัน ได้หรือเสีย ของอะไร กี่ชิ้น รหัสเงินของรอบ 278 ในฟังก์ชันเดียวกัน ข้อความที่เกมบอก)
         node tools/itemscan.js --md       ตารางสำหรับรายงาน แยกตามกลุ่ม รวมจุดในฟังก์ชันเดียวกันเป็นแถวเดียว พร้อมกติกาเดิมจาก tools/itemscan-notes.json
-        node tools/itemscan.js --check    ทุกจุดต้องมีคำอธิบายกลุ่มและกติกาใน itemscan-notes.json และไม่มีคำอธิบายที่ไม่มีจุดแล้ว (เพิ่มจุดใหม่ต้องอ่านโค้ดจุดนั้นก่อนเขียน) */
+        node tools/itemscan.js --check    ทุกจุดต้องมีคำอธิบายกลุ่มและกติกาใน itemscan-notes.json และไม่มีคำอธิบายที่ไม่มีจุดแล้ว (เพิ่มจุดใหม่ต้องอ่านโค้ดจุดนั้นก่อนเขียน)
+                                          รอบ 284: ทุกจุดที่กระเป๋าเปลี่ยนต้องบอกเหตุ (ช่องสุดท้ายของ add rem remN หรืออยู่ใน mny itx payMenu หรือ why ใน tx) และทุกเหตุต้องมีกติกาใน server/rules/item-rules.js จุดที่บอกเหตุด้วยตัวแปรหรือบอกเองไม่ได้อยู่ใน itemscan-why.json พร้อมเหตุผล */
 'use strict';
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 let acorn, KEYS; try { acorn = require(path.join(__dirname, 'tests-r209/r236/node_modules/acorn')); KEYS = require(path.join(__dirname, 'tests-r209/r236/node_modules/eslint-visitor-keys')).KEYS; } catch (e) { console.log('ไม่ผ่าน: ยังไม่ได้ติดตั้งตัวอ่านโค้ด รัน cd tools/tests-r209/r236 && npm install'); process.exit(2); }
@@ -29,32 +30,35 @@ const rows = [];
 for (const p of parts) {
   const code = '(async function(){' + p.text + '\n})'; let ast; try { ast = acorn.parse(code, { ecmaVersion: 2024, sourceType: 'script', locations: true, allowReturnOutsideFunction: true }); } catch (e) { if (!p.raw) console.error(p.file + ' อ่านโค้ดไม่ได้ ' + e.message); continue; }
   const st = [], src = n => code.slice(n.start, n.end).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
-  const top = p.text.includes('function add(id,q)'); // ส่วนที่ประกาศตัวจริง
+  const top = p.text.includes('function add(id,q'); // ส่วนที่ประกาศตัวจริง
   const local = name => { for (let i = st.length - 1; i > 0; i--) if (isFn(st[i]) && st[i] !== ast.body[0].expression && decl(st[i]).has(name)) return true; return !top && decl(ast.body[0].expression).has(name); };
   const names = () => { const L = []; for (let i = 0; i < st.length; i++) if (isFn(st[i])) { const q = st[i - 1]; L.push((st[i].id && st[i].id.name) || (q && q.type === 'VariableDeclarator' && nm(q.id)) || (q && q.type === 'AssignmentExpression' && nm(q.left)) || (q && q.type === 'Property' && (q.key.name || q.key.value)) || (q && q.type === 'CallExpression' && q.arguments.includes(st[i]) && /^(setInterval|setTimeout|CHK\.push|MW\.rule)$/.test(nm(q.callee)) ? nm(q.callee) : '') || ''); } return L.filter(Boolean); };
   const money = () => { for (let i = st.length - 1; i > 0; i--) { const n = st[i], q = st[i - 1]; if (isFn(n) && q.type === 'CallExpression' && q.arguments.includes(n)) { const c = nm(q.callee); if (/(^|\.)mny$/.test(c)) return lead(q.arguments[0]).split(',')[0]; if (c === 'payMenu' && q.arguments[4]) return lead(q.arguments[4]).split(',')[0]; if (/(^|\.)tx$/.test(c)) { let r = ''; (function w(x) { if (r || !x || typeof x.type !== 'string') return; if (x.type === 'CallExpression' && /(^|\.)why$/.test(nm(x.callee))) { r = lead(x.arguments[0]).split(',')[0]; return; } kids(x, w); })(n); return r; } } } const f = body(); let r = ''; (function w(x) { if (!x || typeof x.type !== 'string') return; if (x.type === 'CallExpression' && /(^|\.)(mny|why)$/.test(nm(x.callee)) && x.arguments.length) { const c = lead(x.arguments[0]).split(',')[0]; if (/^[a-z][a-z0-9]{1,7}$/.test(c) && !r.split(' ').includes(c)) r += (r ? ' ' : '') + c; } if (x.type === 'CallExpression' && nm(x.callee) === 'payMenu' && x.arguments[4]) { const c = lead(x.arguments[4]).split(',')[0]; if (/^[a-z][a-z0-9]{1,7}$/.test(c) && !r.split(' ').includes(c)) r += (r ? ' ' : '') + c; } kids(x, w); })(f); return r; };
+  // เหตุที่สมุดของจะจด: บอกมาเอง หรือได้จากกรอบที่ครอบอยู่ คืนรหัสทุกตัวที่เป็นไปได้ '' = ไม่บอก
+  const lead2 = n => (n && n.type === 'ConditionalExpression' ? lead2(n.consequent).concat(lead2(n.alternate)) : n && isFn(n) ? lead2(n.body) : [lead(n && n.type === 'BinaryExpression' ? first(n) : n).split(',')[0]]), first = n => (n.type === 'BinaryExpression' ? first(n.left) : n);
+  const whyOf = arg => { if (arg) return lead2(arg); for (let i = st.length - 1; i > 0; i--) { const n = st[i], q = st[i - 1]; if (!isFn(n) || q.type !== 'CallExpression' || !q.arguments.includes(n)) continue; const c = nm(q.callee); if (/(^|\.)(mny|itx)$/.test(c)) return lead2(q.arguments[0]); if (c === 'payMenu') return lead2(q.arguments[4]); if (/(^|\.)tx$/.test(c)) { const r = []; (function w(x) { if (!x || typeof x.type !== 'string') return; if (x.type === 'CallExpression' && /(^|\.)why$/.test(nm(x.callee))) r.push(...lead2(x.arguments[0])); kids(x, w); })(n); return r.length ? r : ['']; } } return ['']; };
   const body = () => { for (let i = st.length - 1; i > 0; i--) if (isFn(st[i]) && st[i].end - st[i].start > 160) return st[i]; return st.find(isFn) || st[0]; };
   const said = at => { const f = body(); let best = '', d = 1e9; (function w(x) { if (!x || typeof x.type !== 'string') return; if (x.type === 'CallExpression' && /(^|\.)(say|tell|sysmsg|bugLog|news|note)$/.test(nm(x.callee)) && x.arguments.length) { const t = lead(x.arguments[0]).replace(/…+/g, '…'); if (/[ก-๙]{4}/.test(t)) { const q = x.start >= at ? x.start - at : (at - x.start) * 1.6; if (q < d) { d = q; best = t; } } } kids(x, w); })(f); return best.slice(0, 90); };
-  const put = (n, box, dir, id, q) => { const N = names(); rows.push({ file: p.file, line: p.line0 + n.loc.start.line - 1, reg: p.reg, fn: N.slice(-2).join(' > ') || '(ส่วนหลัก)', box, dir, id: String(id).slice(0, 70), q: String(q).slice(0, 50), code: money(), say: said(n.start) }); };
+  const put = (n, box, dir, id, q, why) => { const N = names(); rows.push({ why: why || [], file: p.file, line: p.line0 + n.loc.start.line - 1, reg: p.reg, fn: N.slice(-2).join(' > ') || '(ส่วนหลัก)', box, dir, id: String(id).slice(0, 70), q: String(q).slice(0, 50), code: money(), say: said(n.start) }); };
   const boxOf = (o, k) => { const s = nm(o); if (/(^|\.)bag$/.test(s) && p.file.startsWith('src/modern/')) return /^r\.bag$/.test(s) ? 'ถุงงานเก็บขยะ' : 'กระเป๋าโลกปัจจุบัน'; if (/(^|\.)fr$/.test(s) && p.file.startsWith('src/modern/')) return 'ตู้เย็นโลกปัจจุบัน'; if (s === 'S.tank') return 'ตู้ปลา S.tank'; if (s === 'S.garden') return 'แปลงสมุนไพร S.garden'; if (/(^|\.)stock$/.test(s) && /audio-engine/.test(p.file)) return 'สต็อกกิจการดาวเหรินเจียน'; if (/^(o|p|o2|D\(\))\.g$/.test(s) && /audio-engine/.test(p.file)) return 'ตะกร้าดาวเหรินเจียน'; return null; };
   (function w(n) {
     if (!n || typeof n.type !== 'string') return; st.push(n); const fnn = names().slice(-1)[0] || '', core = CORE[p.file] && CORE[p.file].has(fnn);
     if (n.type === 'CallExpression' && !core) {
       const c = nm(n.callee), a = n.arguments;
-      if (/^(add|rem|remN)$/.test(c) && !local(c)) put(n, 'กระเป๋า S.inv', c === 'add' ? 'ได้' : 'เสีย', a[0] ? src(a[0]) : '', c === 'rem' ? '1' : a[1] ? src(a[1]) : '');
+      if (/^(add|rem|remN)$/.test(c) && !local(c)) put(n, 'กระเป๋า S.inv', c === 'add' ? 'ได้' : 'เสีย', a[0] ? src(a[0]) : '', c === 'rem' ? '1' : a[1] ? src(a[1]) : '', whyOf(c === 'rem' ? a[1] : a[2]));
       const m = /^(.*)\.(push|splice|unshift|pop|shift)$/.exec(c); if (m && /^(S\.inv|S\.ground|c\.sto|h\.box|.*\.box|S\.whd|S\.whl|slBag\(\))$/.test(m[1]) || (m && m[1] === 'bag' && /item-economy|topup/.test(p.file))) put(n, /^(bag|slBag\(\))$/.test(m[1]) ? 'ถุงวิญญาณอุปกรณ์' : m[1], m[2] === 'push' || m[2] === 'unshift' ? 'ได้' : 'เสีย', a.length ? src(a[0]) : '', a[1] ? src(a[1]) : '');
     }
     if ((n.type === 'AssignmentExpression' || n.type === 'UpdateExpression') && !core) {
       const t = n.type === 'UpdateExpression' ? n.argument : n.left, op = n.type === 'UpdateExpression' ? n.operator : n.operator;
       if (t.type === 'MemberExpression') {
-        const k = t.computed ? '[]' : t.property.name, b = k === '[]' ? boxOf(t.object) : null, dir = op === '+=' || op === '++' ? 'ได้' : op === '-=' || op === '--' ? 'เสีย' : 'ตั้งค่า';
-        if (b) put(n, b, dir, src(t.property), n.type === 'UpdateExpression' ? '1' : src(n.right));
+        const k = t.computed ? '[]' : t.property.name, b = k === '[]' || (/(^|\.)bag$/.test(nm(t.object)) && p.file.startsWith('src/modern/')) ? boxOf(t.object) : null, dir = op === '+=' || op === '++' ? 'ได้' : op === '-=' || op === '--' ? 'เสีย' : 'ตั้งค่า';
+        if (b) put(n, b, dir, t.computed ? src(t.property) : k, n.type === 'UpdateExpression' ? '1' : src(n.right), b === 'กระเป๋าโลกปัจจุบัน' ? whyOf() : null);
         else if ((k === 'wpn' || k === 'arm') && nm(t.object) === 'S') put(n, 'ช่องสวม S.' + k, src(n.right) === 'null' ? 'เสีย' : 'ได้', src(n.right), '1');
         else if (k === 'inv' || k === 'whd' || k === 'whl' || (k === 'bag' && /modern|audio-engine/.test(p.file))) put(n, nm(t), 'แทนทั้งก้อน', '', src(n.right));
         else if (k === 'q' && /^(s|a|g|b|s0|bb|x)$/.test(nm(t.object)) && /item-economy|security-guard|game-core|world-system|sect-npc/.test(p.file)) put(n, nm(t), dir, '', n.type === 'UpdateExpression' ? '1' : src(n.right));
       }
     }
-    if (n.type === 'UnaryExpression' && n.operator === 'delete' && n.argument.type === 'MemberExpression' && n.argument.computed) { const b = boxOf(n.argument.object); if (b) put(n, b, 'เสีย', src(n.argument.property), 'ทั้งหมด'); }
+    if (n.type === 'UnaryExpression' && n.operator === 'delete' && n.argument.type === 'MemberExpression' && n.argument.computed) { const b = boxOf(n.argument.object); if (b) put(n, b, 'เสีย', src(n.argument.property), 'ทั้งหมด', b === 'กระเป๋าโลกปัจจุบัน' ? whyOf() : null); }
     kids(n, w); st.pop();
   })(ast.body[0]);
 }
@@ -64,7 +68,12 @@ if (require.main === module) {
   if (process.argv.includes('--json')) console.log(JSON.stringify(rows, null, 1));
   else if (process.argv.includes('--check')) {
     const N = JSON.parse(fs.readFileSync(path.join(__dirname, 'itemscan-notes.json'), 'utf8')), K = new Set(rows.map(key)), bad = [...K].filter(k => !Array.isArray(N[k]) || !GRP[N[k][0]] || String(N[k][1] || '').length < 6), gone = Object.keys(N).filter(k => !K.has(k));
-    bad.forEach(k => console.log('ยังไม่มีคำอธิบาย ' + k + ' บรรทัด ' + [...new Set(rows.filter(r => key(r) === k).map(r => r.line))].join(' '))); gone.forEach(k => console.log('ไม่มีจุดนี้แล้ว เอาคำอธิบายออก ' + k)); console.log(bad.length + gone.length ? 'ไม่ผ่าน ' + (bad.length + gone.length) + ' จุด' : 'ผ่าน: จุดที่ของเปลี่ยน ' + rows.length + ' จุด ' + K.size + ' แห่ง มีคำอธิบายครบ'); process.exit(bad.length + gone.length ? 1 : 0);
+    bad.forEach(k => console.log('ยังไม่มีคำอธิบาย ' + k + ' บรรทัด ' + [...new Set(rows.filter(r => key(r) === k).map(r => r.line))].join(' '))); gone.forEach(k => console.log('ไม่มีจุดนี้แล้ว เอาคำอธิบายออก ' + k));
+    // เหตุและกติกา (รอบ 284)
+    const J = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), RU = require(path.join(R, 'server/rules/item-rules.js'))(J('server/rules/money-tables.json'), J('server/rules/item-tables.json')), AW = J('tools/itemscan-why.json'), used = new Set(), miss = new Set(), B2 = rows.filter(r => /^กระเป๋า/.test(r.box)), wk = r => r.file.replace('src/game/', '').replace('src/', '') + '|' + r.fn;
+    for (const r of B2) for (const c of r.why) { const a = AW[wk(r)]; if (/^[a-z][a-z0-9]{1,7}$/.test(c)) { used.add(c); if (!RU[c]) miss.add('เหตุ ' + c + ' ไม่มีกติกาใน server/rules/item-rules.js ที่ ' + r.file + ':' + r.line); } else if (!a || String(a.why || '').length < 6) miss.add('ของเปลี่ยนโดยไม่บอกเหตุ ' + wk(r) + ' บรรทัด ' + r.line + ' ' + r.id); else for (const x of a.codes || []) { used.add(x); if (!RU[x]) miss.add('เหตุ ' + x + ' ใน itemscan-why.json ไม่มีกติกา'); } }
+    for (const k of Object.keys(AW)) if (!B2.some(r => wk(r) === k && r.why.some(c => !/^[a-z][a-z0-9]{1,7}$/.test(c)))) miss.add('itemscan-why.json มีจุดที่ไม่มีแล้ว ' + k); const SPC = new Set(['gift', 'dupe', 'fix', 'mwfx', 'mw0', 'rst', 'gm', 'xfso', 'xfin', 'xfbk', 'xfcn']); for (const c of Object.keys(RU)) if (!used.has(c) && !SPC.has(c)) miss.add('กติกา ' + c + ' ไม่มีจุดไหนในเกมใช้แล้ว');
+    [...miss].forEach(x => console.log(x)); const N9 = bad.length + gone.length + miss.size; console.log(N9 ? 'ไม่ผ่าน ' + N9 + ' จุด' : 'ผ่าน: จุดที่ของเปลี่ยน ' + rows.length + ' จุด ' + K.size + ' แห่ง มีคำอธิบายครบ กระเป๋า ' + B2.length + ' จุดบอกเหตุครบ ' + used.size + ' รหัสมีกติกาครบ'); process.exit(N9 ? 1 : 0);
   } else if (process.argv.includes('--md')) {
     const N = JSON.parse(fs.readFileSync(path.join(__dirname, 'itemscan-notes.json'), 'utf8')), G = new Map(), e = s => String(s).replace(/\|/g, '/').replace(/[{}]/g, ' '); rows.forEach(r => { const k = key(r); if (!G.has(k)) G.set(k, []); G.get(k).push(r); });
     // ที่เก็บต่างกันของฟังก์ชันเดียวกันที่กติกาเดียวกัน รวมเป็นแถวเดียว

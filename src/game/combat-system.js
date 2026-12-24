@@ -336,14 +336,16 @@ function bsStep(m,E,me,now,sn,put,del,ld){/* ได้รางวัลเม�
   if(!(v.t>sn-120000))return;const pv=m.bsv[id]<0?0:(m.bsv[id]||0);if(v.d>pv){dmg+=v.d-pv;m.bsv[id]=v.d;(m.lw=m.lw||{})[id]=now}});
  if(dmg>0){m.hp=Math.min(mx,m.hp-dmg);m.shr=(m.shr||0)+dmg}
  if(m.hp<=0){if(share()){if(m.sbid)m.rk=1;kill(m)}else{m.sdie=1;m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';if(target===m)target=null;if(m.sbid)SM199.odie(m)}return true}
- /* 4) ตำแหน่งบอสตรงกัน: ถ้าเราไม่ได้สู้กับบอสเอง แต่มีคนอื่นกำลังตีอยู่ บอสในเครื่องเราย้ายไปอยู่ติดตัวคนที่กำลังสู้ (บอสไล่ตามคนที่ตีมันอยู่แล้ว) ได้ยินและเห็นบอสที่เดียวกัน */
+ /* 4) ตำแหน่งบอสตรงกัน: ถ้าเราไม่ได้สู้กับบอสเอง แต่มีคนอื่นกำลังตีอยู่ บอสในเครื่องเราย้ายไปอยู่ติดตัวคนที่กำลังสู้ (บอสไล่ตามคนที่ตีมันอยู่แล้ว) ได้ยินและเห็นบอสที่เดียวกัน
+    รอบ 284 (B284-11): คนที่สู้ยืนตีจากนอกถิ่นของมันได้ ในเครื่องของเขาอสูรไล่มาได้แค่ขอบถิ่น เครื่องเราจึงวางที่ขอบถิ่นด้านที่ใกล้เขาที่สุด เดิมวางนอกถิ่น ตัวกันดึงกลับ แล้ววางใหม่วนทุกวินาที เสียงอสูรกระโดดไปมา */
  try{
   const mine=now-(m.myT||0)<10000||(m.ag&&Math.hypot(S.x-m.x,S.y-m.y)<15);
   if(!m.sbid&&!mine&&m.lw&&HOOK.liveAll&&Array.isArray(m.home)){/* อสูรร่วมย้ายตามคนที่สู้ด้วย SM199.reloc */let fid=null,ft=now-8000;Object.keys(m.lw).forEach(id=>{if(m.lw[id]>ft){ft=m.lw[id];fid=id}});
    const p=fid&&(HOOK.liveAll()||[]).find(v=>v&&String(v.id).split('~')[0]===fid&&v.z===m.z&&Number.isFinite(v.x)&&Number.isFinite(v.y));
-   if(p&&Math.hypot(p.x-m.x,p.y-m.y)>2.5&&Math.hypot(p.x-m.home[0],p.y-m.home[1])<=30){const O=window.__MAI&&window.__MAI.occ;
-    for(const [dx,dy] of [[0,-1],[1,0],[-1,0],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[0,-2],[2,0],[-2,0],[0,2]]){const x=p.x+dx,y=p.y+dy,z=zoneAt(x,y);
-     if(!z||z.id!==m.z||solidAt(x,y)||(O&&O.has(x+','+y))||(x===S.x&&y===S.y))continue;
+   if(p&&HOOK.aiTerr&&HOOK.aiCanStand&&Math.hypot(p.x-m.home[0],p.y-m.home[1])<=30){const O=window.__MAI&&window.__MAI.occ,TR=HOOK.aiTerr(m),px=Math.round(p.x),py=Math.round(p.y);let gx=px,gy=py,bd=1e9;
+    if(!TR.some(r=>px>=r[0]&&px<=r[2]&&py>=r[1]&&py<=r[3]))TR.forEach(r=>{const x=Math.max(r[0],Math.min(r[2],px)),y=Math.max(r[1],Math.min(r[3],py)),d=Math.hypot(x-px,y-py);if(d<bd){bd=d;gx=x;gy=y}});
+    if(Math.hypot(gx-m.x,gy-m.y)>2.5)for(const [dx,dy] of (bd<1e9?[[0,0]]:[]).concat([[0,-1],[1,0],[-1,0],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[0,-2],[2,0],[-2,0],[0,2]])){const x=gx+dx,y=gy+dy;
+     if(!HOOK.aiCanStand(m,x,y)||solidAt(x,y))continue;
      if(O){const k0=m.x+','+m.y;if(O.get(k0)===m)O.delete(k0);O.set(x+','+y,m)}m.x=x;m.y=y;if(m.ai&&m.ai.st!=='dead'){m.ai.st='idle';m.ai.t=now+900}break}}}}catch(e){}
  return false}
 const BOSSREQ={pboar:2,bsnake:2,king:3,lion:3,king2:3,bsnake2:4,lion2:4,sqn3:3,bkb3:3},NEAR_LO=3,PARTY_R=30,PARTY_CAP=5,BARRIER=.002;
@@ -600,7 +602,7 @@ const DROP_ROLLS=2;
 const dropRolls=(p,qf)=>{p=Number(p);if(!(p>0))return 0;/* โอกาสไม่ใช่จำนวนบวก (ตารางเสีย) ไม่ตกเลย ไม่ใช่ตกทุกครั้ง */if(pcOn('lk'))p=Math.min(1,p*1.5);/* รอบ 158 ธูปดาวโชคลาภ */let n=0;for(let i=0;i<DROP_ROLLS;i++){if(Math.random()>=p)continue;const v=Number(qf());if(Number.isFinite(v)&&v>0)n+=Math.floor(v)}return n};
 function kill(m){if(m&&m.duel&&!m.dead){try{if(window.__DL106&&window.__DL106.clamp){window.__DL106.clamp(m);if(m.hp>0)return}}catch(e){}try{window.__DL106&&window.__DL106.end(m)}catch(e){}return}if(!m||m.dead||!MD[m.k])return;/* กันสังหารซ้ำได้รางวัลซ้ำ (Anti-Dupe) */if(m.sbid&&window.__SM199&&window.__SM199.nrw(m))return;/* รอบ 199: อสูรร่วม ตีไม่ถึง 10% ไม่ได้รางวัล */const d=MD[m.k];m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';S.exp+=d.xp;say('สังหาร '+d.n+(m.rk?' ร่วมกับผู้ฝึกตนคนอื่น':'')+' ได้แต้ม '+d.xp);/* ชุดแก้รอบ 199: ต้องขึ้นต้นด้วย สังหาร เสมอ ระบบเดิม 5 จุดอ่านจากคำขึ้นต้น (ตัวเก็บประวัติ HK หมวดประวัติ histCats ตัวรวมข้อความตอนออโต้ ลำดับการพูด msgKind หมวดปิดเสียง F6) เดิมรอบ 199 ขึ้นต้นว่า ร่วมล้ม จึงไม่ถูกนับเป็นการสังหาร */let sh=0;if(d.sh)sh=d.sh[0]+Math.floor(Math.random()*(d.sh[1]-d.sh[0]+1));
  if(d.lo)sh=100*(Array.isArray(d.lo)?d.lo[0]+Math.floor(Math.random()*(d.lo[1]-d.lo[0]+1)):d.lo);if(sh)S.ground.push({x:S.x,y:S.y,gold:sh,k:m.k});{const cr=COIN[m.k];if(cr)S.ground.push({x:S.x,y:S.y,coin:cr[0]+Math.floor(Math.random()*(cr[1]-cr[0]+1)),k:m.k})}/* รอบ 278: k = ชนิดอสูรที่ทำเงินกองนี้ตก สมุดบัญชีเงินใช้ตรวจว่ายอดอยู่ในช่วงที่อสูรชนิดนั้นให้ได้ */
- d.it.forEach(i=>{const n=i==='wpn_hi'?1:dropRolls(.5,()=>1);if(n>0)S.ground.push({x:S.x,y:S.y,id:i,q:n})});if(m.k==='rab')S.q.k++;target=null;try{posCue('mdie',m.x,m.y,{mon:m,k:m.k})}catch(e){}const nr124=(()=>{try{const z=zoneAt(S.x,S.y);return !!z&&m.z===z.id&&Math.hypot(m.x-S.x,m.y-S.y)<=30}catch(e){return true}})();if(!nr124)window.__FAR124=(window.__FAR124|0)+1;try{if(nr124&&!isBossK(m.k)&&!m.rk&&HOOK.mpAct)HOOK.mpAct('mkill')}catch(e){}autoLoot(m);if(nr124)setTimeout(()=>{try{sfx('pickq')}catch(e){}},700);/* รอบ 124: อสูรที่ผู้ติดตามฆ่าในแผนที่อื่นหรือไกลเกิน 30 ก้าว ไม่มีเสียงเก็บของดังกลางหัว และไม่ส่งเสียงสังหารจากตัวเจ้าให้คนรอบตัว ของยังเข้ากระเป๋าเหมือนเดิม */KILLH.forEach(h=>{try{h(m)}catch(e){bugLog('สังหาร',e.message)}})}/* อสูรตาย: ร้องตายแล้วร่างล้ม ตามด้วยเสียงเก็บของ ไม่ดังทับกัน */
+ d.it.forEach(i=>{const n=i==='wpn_hi'?1:dropRolls(.5,()=>1);if(n>0)S.ground.push({x:S.x,y:S.y,id:i,q:n,k:m.k})});if(m.k==='rab')S.q.k++;target=null;try{posCue('mdie',m.x,m.y,{mon:m,k:m.k})}catch(e){}const nr124=(()=>{try{const z=zoneAt(S.x,S.y);return !!z&&m.z===z.id&&Math.hypot(m.x-S.x,m.y-S.y)<=30}catch(e){return true}})();if(!nr124)window.__FAR124=(window.__FAR124|0)+1;try{if(nr124&&!isBossK(m.k)&&!m.rk&&HOOK.mpAct)HOOK.mpAct('mkill')}catch(e){}autoLoot(m);if(nr124)setTimeout(()=>{try{sfx('pickq')}catch(e){}},700);/* รอบ 124: อสูรที่ผู้ติดตามฆ่าในแผนที่อื่นหรือไกลเกิน 30 ก้าว ไม่มีเสียงเก็บของดังกลางหัว และไม่ส่งเสียงสังหารจากตัวเจ้าให้คนรอบตัว ของยังเข้ากระเป๋าเหมือนเดิม */KILLH.forEach(h=>{try{h(m)}catch(e){bugLog('สังหาร',e.message)}})}/* อสูรตาย: ร้องตายแล้วร่างล้ม ตามด้วยเสียงเก็บของ ไม่ดังทับกัน */
 function uqRun(f){HOOK.uq=(HOOK.uq|0)+1;try{return f()}finally{HOOK.uq=Math.max(0,(HOOK.uq|0)-1)}}function ukill(m){return uqRun(()=>kill(m))}/* รอบ 222 ส่วนที่ 10 (ผู้บงการแจ้ง 12 ธ.ค. 2569 20:24 ถึง 20:26): อสูรที่ศิษย์ ผู้อาวุโส หรือสัตว์อสูรฆ่า ของและแต้มเข้ากระเป๋าเหมือนเดิม แต่ไม่ส่งเสียงใดเป็นการกระทำของเจ้า (เดิมคนรอบตัวได้ยินเสียงร่างอสูรล้มดังปึ๊บๆ จากตัวเจ้าที่ยืนเฉยๆ) */
 
 //#endregion [game 000380]
@@ -727,7 +729,7 @@ function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat
   {n:'ตรวจบอส',d:'ดูสถานะบอสทุกตัว',c:()=>1,
    f:()=>MS.filter(m=>BOSSES.includes(m.k)).forEach(m=>say(MD[m.k].n+(m.dead?' เกิดอีกประมาณ '+Math.max(1,Math.ceil((respMs(m)-(nowT()-m.dead))/60000))+' นาที':' พร้อมท้า')))},
   {n:'ชะตาลิขิต',d:'สุ่มพรจากฟ้า',c:()=>3+S.step,
-   f:()=>{const o=[()=>{add('pill_hp',2);say('ชะตาให้โอสถสมานแผล 2 เม็ด')},
+   f:()=>{const o=[()=>{add('pill_hp',2,'fati');say('ชะตาให้โอสถสมานแผล 2 เม็ด')},
      ()=>{const v=100*(1+S.step);mny('fate,'+S.step,()=>{S.coin+=v});say('ชะตาให้เหรียญทอง '+v)},
      ()=>{const v=200*(1+S.step);S.exp+=v;say('ชะตาให้แต้มฝึกฝน '+v)},
      ()=>say('ฟ้าเงียบ ไม่ได้อะไร')];o[Math.floor(Math.random()*o.length)]()}}];
@@ -838,7 +840,7 @@ try{
  const inR=(r,x,y)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
  const rMinus=(b,a)=>{if(!a||a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3])return[b];const o=[[b[0],b[1],b[2],a[1]-1],[b[0],a[3]+1,b[2],b[3]],[b[0],Math.max(b[1],a[1]),a[0]-1,Math.min(b[3],a[3])],[a[2]+1,Math.max(b[1],a[1]),b[2],Math.min(b[3],a[3])]];return o.filter(r=>r[0]<=r[2]&&r[1]<=r[3])};
  const terrOf=m=>{if(m.pw){const z=Z.find(q=>q.id===m.z);if(!z)return[];let b=[z.r[0]+1,z.r[1]+1,z.r[2]-1,z.r[3]-1];if(m.pws&&Array.isArray(m.home))b=[Math.max(b[0],m.home[0]-20),Math.max(b[1],m.home[1]-20),Math.min(b[2],m.home[0]+20),Math.min(b[3],m.home[1]+20)];const A=window.__PWPAB;return rMinus(b,A?[A[0]-1,A[1]-1,A[2]+1,A[3]+1]:null)}/* รอบ 137: อสูรร่วมเดินรอบถิ่น 20 ก้าว ทุกเครื่องได้ยินที่ใกล้กัน ไม่เข้าลานประลอง *//* รอบ 135: อสูรโลกใบเล็กเดินได้ทั้งทุ่ง */if(m.tmp){const h=m.home||[m.x,m.y],R=m.prx?26:10;return[[Math.max(0,h[0]-R),Math.max(0,h[1]-R),h[0]+R,h[1]+R]]}/* รอบ 199: ตัวแทนอสูรร่วม กรอบ 53 x 53 ไล่ได้ 24 ก้าวแล้วถอยกลับก่อนออกนอกเขต *//* อสูรที่ผู้พัฒนาเสกชั่วคราว: อาณาเขตเป็นกรอบ 21 x 21 รอบจุดเสก */if(isBoss(m.k)){const b=MAI.boss[m.z];return b?[b]:[]}const T=MAI.terr[m.z];return(T&&T[m.k])||[]};
- const inTerr=(m,x,y)=>terrOf(m).some(r=>inR(r,x,y));
+ const inTerr=(m,x,y)=>terrOf(m).some(r=>inR(r,x,y)),nearTerr=m=>terrOf(m).some(r=>m.x>=r[0]-2&&m.x<=r[2]+2&&m.y>=r[1]-2&&m.y<=r[3]+2);/* เลยเขตได้ไม่เกิน 2 ช่อง (ข้อ 6 ข้างบน) เกณฑ์เดียวกันทั้งตัวรีเซ็ตและตัวตรวจ */
  const eyeC={};const eyesOf=zid=>eyeC[zid]||(eyeC[zid]=W.filter(w=>w.eye&&w.z===zid));
  const safeCell=(zid,x,y)=>{try{return typeof homeOK9==='function'?!homeOK9(zid,x,y):false}catch(e){return false}};
  const npcCells=()=>{const n=Date.now();if(n-MAI.npcT>10000){MAI.npcT=n;MAI.npcC=new Set(W.filter(w=>w.npc).map(w=>ok2(w.x,w.y)))}return MAI.npcC};
@@ -960,7 +962,7 @@ try{
  function resetMon(m,why){occDel(m);const c=freeCell(m,m.home)||m.home;m.x=c[0];m.y=c[1];m.hp=((isBoss(m.k)||m.sbid||m.pws)&&Number.isFinite(m.hp)&&m.hp>0&&((m.myd||0)>0||(m.shr||0)>0))?m.hp:MD[m.k].hp;m.ag=0;m.ai=newAI(m);occSet(m);MAI.resets++;bugLog('อสูร','รีเซ็ต '+MD[m.k].n+' กลับจุดเกิด เพราะ'+why,{z:m.z})}
  function sanity(m,now){const a=m.ai;if(!Number.isFinite(m.x)||!Number.isFinite(m.y)||!Number.isInteger(m.x)||!Number.isInteger(m.y)||!Number.isFinite(m.hp))return resetMon(m,'ค่าตำแหน่งหรือเลือดเสีย'),false;
   const z=zoneAt(m.x,m.y);if(!z||z.id!==m.z)return resetMon(m,'ออกนอกเขตแผนที่'),false;
-  if(!inTerr(m,m.x,m.y)){const R=terrOf(m);const far=!R.some(r=>m.x>=r[0]-2&&m.x<=r[2]+2&&m.y>=r[1]-2&&m.y<=r[3]+2);if(far&&a.st!=='ret')return resetMon(m,'ออกนอกอาณาเขตของตัวเอง'),false}
+  if(a.st!=='ret'&&!nearTerr(m))return resetMon(m,'ออกนอกอาณาเขตของตัวเอง'),false;
   if(a.st==='chase'&&a.chaseT&&now-a.chaseT>45000&&now-(m.at||0)>45000)return resetMon(m,'ไล่นานเกินไปโดยไม่ได้ตี'),false;
   if(a.st==='walk'&&now-Math.max(a.moved||0,a.ws||0)>12000)return resetMon(m,'เดินค้างอยู่กับที่'),false;/* นับจากก้าวล่าสุดหรือตอนเริ่มเดินรอบนี้ ตัวที่ยืนพักนานแล้วเพิ่งเริ่มเดินไม่ถูกรีเซ็ตผิด */
   if(!['idle','walk','turn','chase','ret','flee','dead'].includes(a.st))return resetMon(m,'สถานะไม่ถูกต้อง '+a.st),false;return true}
@@ -1000,7 +1002,7 @@ try{
    if(!m.ai){m.ai=newAI(m);placeFree(m);occSet(m)}
    if(grpOf(m.z)!==g||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70){/* ไกลเกิน 70 ก้าวหรือต่างแผนที่: ไม่คิดทีละก้าว แต่ยังเดินเตร่แบบหยาบ (รอบที่ 13 เดิมหยุดนิ่ง) */
     if(C.roam===true&&!m.tmp&&now>=(m.ai.ft||0)&&!isBoss(m.k)){if(farN<fb){farN++;farSim(m,now)}else MAI.farDue++}continue}
-   proc++;const a=m.ai;a.ft=now+4000;a.fl=now;/* ตัวใกล้ผู้เล่นเลื่อนเวลาคิดหยาบไว้ ถ้าผู้เล่นไปไกลจะเริ่มเดินเตร่แบบหยาบหลังจากนั้น 4 วินาที */if(a.seen&&now-a.seen>1500&&!m.dead){a.st='idle';a.t=now+ri(200,2000);a.tgt=null;a.tele=null;a.moved=now;a.flee=0;m.ag=0}a.seen=now;/* ตื่นจากการหยุดคิด (ผู้เล่นไปไกลหรือต่างแผนที่ หรือแท็บถูกพัก) ล้างสถานะและตัวจับเวลาเก่า กันรีเซ็ตผิด */
+   proc++;const a=m.ai;a.ft=now+4000;a.fl=now;/* ตัวใกล้ผู้เล่นเลื่อนเวลาคิดหยาบไว้ ถ้าผู้เล่นไปไกลจะเริ่มเดินเตร่แบบหยาบหลังจากนั้น 4 วินาที */if(a.seen&&now-a.seen>1500&&!m.dead){a.st='idle';a.t=now+ri(200,2000);a.tgt=null;a.tele=null;a.moved=now;a.flee=0;m.ag=0;a.seen=now;if(!sanity(m,now))continue}a.seen=now;/* ตื่นจากการหยุดคิด (ผู้เล่นไปไกลหรือต่างแผนที่ หรือแท็บถูกพัก) ล้างสถานะและตัวจับเวลาเก่า กันรีเซ็ตผิด รอบ 284: ตัวที่ไล่ค้างอยู่ไกลเขตของมัน พากลับทันที เดิมยืนพักอยู่นอกเขตได้ถึง 2 วินาที (B284-09) */
    if(now<a.t)continue;if(!sanity(m,now))continue;think(m,now)}catch(e){MAI.err++;bugLog('AI อสูร',e.message,{k:m&&m.k})}}
   MAI.proc=proc;MAI.farN=farN;MAI.last=now;
   /* เสียงเท้าอสูรเดินเล่นใกล้ตัว: ได้ยินแค่ 2 ตัวที่ใกล้ที่สุดในระยะ 12 ก้าว ทุ่งจึงมีชีวิตแต่ไม่รก */
@@ -1015,7 +1017,7 @@ try{
   MS.forEach(m=>{if(m.dead)return;const k=ok2(m.x,m.y);if(seen.has(k))o.push('AI อสูร: '+m.k+' ยืนทับ '+seen.get(k).k+' ที่ '+k);else seen.set(k,m);
    if(!m.ai){/* รอบ 105: อสูรที่เพิ่งเกิด (เช่นในสุสานจูเชว่) ได้สถานะจากตัวคิดรอบถัดไปภายใน 0.1 วินาที เดิมตัวตรวจฟ้องทันทีถ้าตรวจก่อนตัวคิด ตอนนี้ฟ้องเฉพาะเมื่อยังไม่มีสถานะเกิน 20 รอบ */if(m.ai0==null)m.ai0=MAI.tick;else if(MAI.tick-m.ai0>20)o.push('AI อสูร: '+m.k+' ไม่มีสถานะ')}else if(!['idle','walk','turn','chase','ret','flee','dead'].includes(m.ai.st))o.push('AI อสูร: สถานะผิด '+m.ai.st);
    if(isBoss(m.k)){const B=MAI.boss[m.z];if(B&&!inR(B,m.x,m.y))o.push('บอส '+m.k+' ออกนอกถิ่น 15x15')}
-   else if(m.ai&&m.ai.st!=='ret'&&m.ai.st!=='chase'&&!inTerr(m,m.x,m.y))o.push('AI อสูร: '+m.k+' อยู่นอกอาณาเขตของชนิดตัวเอง');
+   else if(m.ai&&m.ai.st!=='ret'&&m.ai.st!=='chase'&&!nearTerr(m))o.push('AI อสูร: '+m.k+' อยู่นอกอาณาเขตของชนิดตัวเอง');/* รอบ 284: อสูรที่ไล่ออกมาแล้วผู้เล่นย้ายไปไกล ยืนพักเลยเขต 1 ถึง 2 ช่องได้จนเดินกลับรอบถัดไป เดิมตัวตรวจไม่ยอมแม้ช่องเดียวจึงฟ้องเท็จ (B284-09) */
    if(m.ai&&m.ai.st==='walk')walkers++;else stand++});
   ['re','rw','rn','rs'].forEach(id=>{const n=MS.filter(m=>m.z===id&&m.k==='rab'&&!m.prx).length;if(n!==100)o.push('ทุ่ง '+id+' มีกระต่าย '+n+' ตัว ต้องมี 100')});
   if(MAI.err)o.push('AI อสูร: เคยผิดพลาด '+MAI.err+' ครั้ง');if(Date.now()-MAI.last>3000)o.push('AI อสูร: ตัวคิดหยุดทำงาน');
@@ -1272,7 +1274,7 @@ try{(()=>{/* ===== รอบที่ 46 ===== */
   if(k==='forge'){snd('anvil',.5);mp18('craft');return menu('ห้องหลอมศาสตราในเรือเหาะ',[{t:'หลอมยกระดับอุปกรณ์ที่สวมอยู่',a:'up'},{t:'สร้างศาสตราจากวัตถุดิบ',a:'cr'},{t:'ย้ายระดับหลอมจากชิ้นเก่าไปชิ้นใหม่ ใช้หินเคลื่อนย้ายความเข้ม 1 ก้อน',a:'xf'}],{ent:x=>{if(x.a==='xf'&&window.__XFER)return window.__XFER.xfer();if(x.a==='up'&&window.__ENH)return window.__ENH.menu({n:'ห้องหลอมศาสตราในเรือเหาะ'});return craftMenu(RECIPES.shipforge?'shipforge':'forge',{n:'ห้องหลอมศาสตราในเรือเหาะ'})}})}
   if(k==='spring'){if(!gcd('spring',600))return;S.hp=mhp();S.qi=mqi();delete S.poison;if(!S.food||typeof S.food!=='object')S.food={};const until=Date.now()+600000;['rg','rq'].forEach(q=>{const e=S.food[q];S.food[q]={v:Math.max(e&&e.t>Date.now()?e.v:0,2),t:Math.max(e&&e.t>Date.now()?e.t:0,until)}});
    snd('spring',.7);snd('splash',.5,.3);snd('cast_heal',.6,.6);mp18('heal');return say('แช่บ่อน้ำวิญญาณแล้ว เลือดและลมปราณเต็ม ฟื้นต่ออีก 10 นาที')}
-  if(k==='garden'){if(!gcd('garden',1800))return;const L=(typeof NP!=='undefined'&&NP&&(NP.g&&NP.g.length?NP.g:NP.m))||[];const got=[];for(let i=0;i<2+Math.floor(Math.random()*3);i++){const h=L[Math.floor(Math.random()*L.length)];if(h&&I[h]){add(h,1);got.push(shortN(h))}}snd('rustle',.6);snd('pickup',.5,.4);mp18('pick');try{save()}catch(e){}
+  if(k==='garden'){if(!gcd('garden',1800))return;const L=(typeof NP!=='undefined'&&NP&&(NP.g&&NP.g.length?NP.g:NP.m))||[];const got=[];itx('grdn',()=>{for(let i=0;i<2+Math.floor(Math.random()*3);i++){const h=L[Math.floor(Math.random()*L.length)];if(h&&I[h]){add(h,1);got.push(shortN(h))}}});snd('rustle',.6);snd('pickup',.5,.4);mp18('pick');try{save()}catch(e){}
    return say('ได้สมุนไพร '+(got.join(' ')||'ไม่มี')+' เก็บได้อีกในครึ่งชั่วโมง')}
   return say(nm)};
  /* กด Enter ข้างห้องในเรือของผู้อื่น: เดิมไปเปิดห้องของเรือตัวเอง (บั๊ก) ตอนนี้ใช้สิทธิ์แขก */

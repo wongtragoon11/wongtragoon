@@ -64,7 +64,7 @@ try{(()=>{
     แต้มเป็นของปกติแบบเดียวกับที่ได้จากสงครามสำนัก ไม่ผูกกับเจ้า ไม่มีตัวนับ b g u (conTend ไม่แตะ) ห้ามแก้อัตราเองถ้าผู้บงการไม่ได้สั่ง */
  const SWR=50000,SWP=[1,5,10,35,99,199,349,699,1499].map(b=>({i:'swp'+b,b,p:b*10,pt:b*10*SWR}));
  const swHave=()=>{try{const a=Array.isArray(S.inv)?S.inv.find(q=>q&&q.id==='swpt'):null;return a?Math.max(0,Math.floor(+a.q||0)):0}catch(e){return 0}};/* ไม่ใช้ |0 แต้มเกินสองพันล้านได้ */
- const swGive=q=>{const Q9=window.__Q9IQ;if(Q9)Q9.ctx=(+Q9.ctx||0)+1;try{add('swpt',q)}finally{if(Q9)Q9.ctx=Math.max(0,(+Q9.ctx||0)-1)}P.swn=(+P.swn||0)+q};/* ระหว่างส่งแต้มไม่เล่นเสียงเก็บของซ้อนเสียงซื้อ (รอบ 189 เล่นเสียงทุกครั้งที่ add นอกการใช้ของ) P.swn = แต้มที่ส่งแล้วแต่ยังไม่ได้บอกผู้เล่น */
+ const swGive=(q,k,i)=>{const Q9=window.__Q9IQ;if(Q9)Q9.ctx=(+Q9.ctx||0)+1;try{add('swpt',q,'pdlv,'+k+','+i)}finally{if(Q9)Q9.ctx=Math.max(0,(+Q9.ctx||0)-1)}P.swn=(+P.swn||0)+q};/* ระหว่างส่งแต้มไม่เล่นเสียงเก็บของซ้อนเสียงซื้อ (รอบ 189 เล่นเสียงทุกครั้งที่ add นอกการใช้ของ) P.swn = แต้มที่ส่งแล้วแต่ยังไม่ได้บอกผู้เล่น */
  P.swn=0;
  const SHOP=[{i:'mo30',p:990,n:'ตราสมาชิกเซียน 30 วัน',d:'แต้มฝึกฝนทุกทาง +30% เช็คอินรับหยกเซียน 50 หยกทุกวัน (30 วันได้คืน 1,500 หยก) รับหินวิญญาณเท่าชีพจรวังเซียน 2 สายตามขั้นของเจ้า และป้ายผ่านดินแดนลับ 1 ใบทุกวัน อัปสำนักด้วยแต้มสงครามสำนักจ่ายครึ่งราคา ได้ฉายาสมาชิกเซียน (+3%) ซื้อซ้ำต่อเวลา',g:[]},
   {i:'set7',p:6990,n:'ชุดเกราะ'+SN+' ครบชุด 7 ชิ้น',d:'เกราะ มงกุฎ รองเท้า เข็มขัด กำไล แหวน สร้อยคอ ทุกชิ้นแรงกว่าชิ้นดีสุดในขั้นของเจ้า 80% แรงขึ้นเองเมื่อทะลวงขั้น หลอมสำเร็จง่ายขึ้น 10% ย้ายความเข้มเข้าชุดไม่ต้องใช้หิน ถูกกว่าซื้อแยก 940 หยก',g:pSet(1)},
@@ -136,7 +136,7 @@ try{(()=>{
  const claimDaily=async()=>{const w=notReady();if(w)return say(w);const a=dailyAmt();if(!(a.veins>0))return say('ของรายวันได้จากตราสมาชิกเซียนหรือระดับเซียนสะสม ตอนนี้ยังไม่มีทั้งสองอย่าง');
   if(P.busy)return say('กำลังทำรายการก่อนหน้า รอสักครู่');P.busy=1;let j=0;try{j=await checkin()}finally{P.busy=0}const jt=j>0?' และหยกเซียนเช็คอิน 50 หยก':j<0?' (หยกเช็คอินวันนี้รับแล้ว)':'';
   const c=S.prm126||(S.prm126={own:[],mo:0}),d=bkDay();if(c.dd===d){if(j>0){fx('prmcode',1);return say('เช็คอินสมาชิกได้หยกเซียน 50 หยก ของรายวันอื่นรับไปแล้ววันนี้',1)}return say('วันนี้รับของรายวันแล้ว พรุ่งนี้หลังเที่ยงคืนเวลาไทยมารับใหม่')}
-  const v=Math.max(1,Math.round(vein1()*a.veins));c.dd=d;mny('prmd,'+(S.step|0)+','+(a.mo?1:0)+','+a.vl+','+d,()=>{S.gold=(Number(S.gold)||0)+v*100});if(a.pass)add('mjpass',a.pass);fx('prmcode',1);try{save()}catch(e){}
+  const v=Math.max(1,Math.round(vein1()*a.veins));c.dd=d;mny('prmd,'+(S.step|0)+','+(a.mo?1:0)+','+a.vl+','+d,()=>{S.gold=(Number(S.gold)||0)+v*100;if(a.pass)add('mjpass',a.pass)});fx('prmcode',1);try{save()}catch(e){}
   say('รับของรายวันแล้ว หินวิญญาณ '+priceTxt(v)+(a.pass?' ป้ายผ่านดินแดนลับ '+a.pass+' ใบ':'')+jt+(a.mo?' จากตราสมาชิก':'')+(a.vl?' ระดับเซียนสะสม '+a.vl+' เพิ่มให้ '+Math.round(a.vl*20)+'% ของชีพจรหนึ่งสาย':''),1)};
  const vipInfo=()=>{const l=vip(),nx=VIPT[l];menu('ระดับเซียนสะสม ระดับ '+l+' หยกที่เติมสะสม '+F(P.paid),[{t:l?'ตอนนี้ แต้มฝึกฝนทุกทาง +'+(l*2)+'% ถาวร ของรายวันได้หินเพิ่ม '+(l*20)+'% ของชีพจรวังเซียนหนึ่งสาย':'ยังไม่มีระดับ เติมหยกสะสม 350 ขึ้นไปได้ระดับ 1'},{t:nx?'ระดับถัดไปต้องเติมสะสม '+F(nx)+' หยก ขาดอีก '+F(nx-(+P.paid||0)):'ระดับสูงสุดแล้ว'},
    ...VIPT.map((v,i)=>({t:'ระดับ '+(i+1)+' สะสม '+F(v)+' หยก แต้มฝึกฝน +'+((i+1)*2)+'% หินรายวัน '+((i+1)*20)+'% ของชีพจรหนึ่งสาย'+(i===4?' ได้ฉายา เซียนทองคำ':i===9?' ได้ฉายา จักรพรรดิเซียน':'')}))],{ent:x=>say(x.t,1)})};
@@ -150,15 +150,15 @@ try{(()=>{
  /* ---------- ดูแลกระเป๋า: ของที่เป็นเจ้าของต้องอยู่ (คืนให้ถ้าหาย) ของที่ไม่ได้เป็นเจ้าของนำออก (เฉพาะเมื่อเซิร์ฟเวอร์ยืนยันแล้ว) ---------- */
  const has=id=>S.inv.some(a=>a&&a.id===id&&a.q>0),worn=id=>S.wpn===id||S.arm===id||(S.acc&&typeof S.acc==='object'&&Object.keys(S.acc).some(k=>S.acc[k]===id))||feqWorn(id);/* รอบ 165: ผู้อาวุโสหรือศิษย์สวมอยู่ก็นับว่าสวม ไม่คืนชิ้นซ้ำเข้ากระเป๋า *//* รอบ 160: กระบี่ร้านหยกอยู่ช่องอาวุธ */
  const tend=()=>{try{if(!Array.isArray(S.inv))return;recompute();
-   PC.forEach(c=>{const id=c.id;if(P.own.has(id)){const n=(S.inv.find(a=>a&&a.id===id)||{q:0}).q;if(!worn(id)&&n<1){add(id,1);P.heal++}if(n>0&&feqWorn(id)){allow++;try{orm2(id,n)}finally{allow--}FE.fix++}else if(n>1){allow++;try{orm2(id,n-1)}finally{allow--}}return}/* รอบ 165: ศิษย์สวมอยู่แล้ว ชิ้นในกระเป๋าเป็นของซ้ำ นำออก */
+   PC.forEach(c=>{const id=c.id;if(P.own.has(id)){const n=(S.inv.find(a=>a&&a.id===id)||{q:0}).q;if(!worn(id)&&n<1){add(id,1,'phav,'+id);P.heal++}if(n>0&&feqWorn(id)){allow++;try{orm2(id,n)}finally{allow--}FE.fix++}else if(n>1){allow++;try{orm2(id,n-1)}finally{allow--}}return}/* รอบ 165: ศิษย์สวมอยู่แล้ว ชิ้นในกระเป๋าเป็นของซ้ำ นำออก */
     if(!P.ok)return;/* ยังไม่ได้ยืนยันจากเซิร์ฟเวอร์ ไม่แตะ */
     /* รอบ 170: ชิ้นที่ย่อยแล้วแต่ยังไม่ได้วิญญาณ (มีบันทึกย่อย x ที่ยังไม่จดว่าจบ) ไม่นำออกตรงนี้ ให้ตัวตามบันทึกการย่อยมอบวิญญาณและนำออกเอง (เดิมนำออกก่อน ผู้เล่นเสียชุดฟรี) */
     if(has(id)&&P.log&&typeof P.log==='object'){const D=Array.isArray(S.pdisDone)?S.pdisDone:[];if(Object.keys(P.log).some(k=>k[0]==='x'&&P.log[k]&&P.log[k].i===id&&+P.log[k].d===0&&!D.includes(k)))return}
     if(has(id)){allow++;try{orm2(id,999)}finally{allow--}P.strip++;try{bugLog('ระบบเติมเกม','นำของเติมที่ไม่ได้ซื้อออก '+id)}catch(e){}}
     if(S.wpn===id){S.wpn=null;P.strip++}if(S.arm===id){S.arm=null;P.strip++}feNpcs().forEach(n=>{const q=feOf(n);if(q)Object.keys(q).forEach(k=>{if(q[k]===id){delete q[k];P.strip++}})});/* รอบ 165: ไม่ได้เป็นเจ้าของแล้ว (ย่อยไปแล้ว) ศิษย์ถอดออก */if(S.acc&&typeof S.acc==='object')Object.keys(S.acc).forEach(k=>{if(S.acc[k]===id){S.acc[k]=null;P.strip++}})});
-   ['hm_6','pw_1'].forEach(id=>{const n=(S.inv.find(a=>a&&a.id===id)||{q:0}).q;if(P.own.has(id)){if(n<1){add(id,1);P.heal++}if(n>1){allow++;try{orm2(id,n-1)}finally{allow--}}}else if(P.ok&&n>0){allow++;try{orm2(id,999)}finally{allow--}P.strip++;try{bugLog('ระบบเติมเกม','นำ'+(id==='pw_1'?'ประตูมิติโลกใบเล็ก':'โฉนดคฤหาสน์')+'ที่ไม่ได้ซื้อออก')}catch(e){}}});
+   ['hm_6','pw_1'].forEach(id=>{const n=(S.inv.find(a=>a&&a.id===id)||{q:0}).q;if(P.own.has(id)){if(n<1){add(id,1,'phav,'+id);P.heal++}if(n>1){allow++;try{orm2(id,n-1)}finally{allow--}}}else if(P.ok&&n>0){allow++;try{orm2(id,999)}finally{allow--}P.strip++;try{bugLog('ระบบเติมเกม','นำ'+(id==='pw_1'?'ประตูมิติโลกใบเล็ก':'โฉนดคฤหาสน์')+'ที่ไม่ได้ซื้อออก')}catch(e){}}});
    if(P.ok&&!P.own.has('pw_1')&&S.pwg==null){try{const T=window.__PW134T;if(T&&T.inPW())T.pwLeave(1)}catch(e){}}}catch(e){er('ดูแลกระเป๋า',e)}};
- const orm2=(id,n)=>remN(id,n);
+ const orm2=(id,n)=>remN(id,n,'pstr,'+id);
  /* ---------- ตราสมาชิก: แต้มฝึกฝนที่ได้เพิ่มทุกทาง +20% ---------- */
  const XP={st:-1,ex:0};
  const xpTick=()=>{try{const st=S.step|0,ex=+S.exp||0;if(st!==XP.st||!(xrate()>0)){XP.st=st;XP.ex=ex;return}const d=ex-XP.ex;const cap=(R[st]&&R[st][3])||0;
@@ -298,13 +298,13 @@ try{(()=>{
  Object.keys(CB).forEach(id=>{const c=CB[id];I[id]={n:c.n+' (ร้านหยก)',u:'pcon'};LV[id]=0;IDESC[id]=c.d+' ผูกกับเจ้า ขาย ทิ้ง แลก ส่งต่อไม่ได้'});
  const cntC=id=>{try{return (S.inv.find(a=>a&&a.id===id)||{q:0}).q|0}catch(e){return 0}};
  let pAllow=0;{const orm=remN;remN=function(id,n){if(CB[id]&&!pAllow){if(Date.now()-remSaid>1500){remSaid=Date.now();try{say('ของจากร้านหยกเซียนขาย ทิ้ง ฝาก แลก หรือส่งต่อไม่ได้ ผูกกับเจ้าเท่านั้น')}catch(e){}}return 0}return orm.apply(this,arguments)}}
- const useC=id=>{if(!CB[id]||cntC(id)<1)return 0;pAllow++;let r=0;try{r=remN(id,1)}finally{pAllow--}if(r){const o=pc();o.u[id]=(+o.u[id]||0)+1}return r};
+ const useC=id=>{if(!CB[id]||cntC(id)<1)return 0;pAllow++;let r=0;try{r=remN(id,1,'puse,'+id)}finally{pAllow--}if(r){const o=pc();o.u[id]=(+o.u[id]||0)+1}return r};
  const giveC=(id,q,why)=>{q=Math.max(0,Math.floor(+q||0));if(!q||!I[id])return 0;add(id,q);if(CB[id]){const o=pc();o.g[id]=(+o.g[id]||0)+q}try{bugLog('ของใช้ร้านหยก','ได้ '+id+' '+q+' จาก '+(why||''))}catch(e){}return 1};
- const conDeliver=()=>{if(!P.ok)return 0;const o=pc();let n=0;Object.keys(P.log||{}).forEach(k=>{const x=P.log[k];if(!x||k[0]!=='s'||o.dl[k])return;const s=SHI[x.i];if(!s||!(s.con||s.cb||s.swp))return;if(s.swp){if(!(I.swpt&&s.sw>0))return;swGive(s.sw);o.dl[k]=1;n++;return}/* รอบ 197: แพ็กแต้มสงครามสำนัก */o.dl[k]=1;(s.cb||[[s.cn,1]]).forEach(([id,q])=>{const it=(CONI[id]&&CONI[id].it)||id;add(it,q);if(CB[it])o.b[it]=(+o.b[it]||0)+q});n++});if(n){try{save()}catch(e){}}return n};/* รอบ 158: ห่อของ ส่งครบทุกชิ้น */
+ const conDeliver=()=>{if(!P.ok)return 0;const o=pc();let n=0;Object.keys(P.log||{}).forEach(k=>{const x=P.log[k];if(!x||k[0]!=='s'||o.dl[k])return;const s=SHI[x.i];if(!s||!(s.con||s.cb||s.swp))return;if(s.swp){if(!(I.swpt&&s.sw>0))return;swGive(s.sw,k,x.i);o.dl[k]=1;n++;return}/* รอบ 197: แพ็กแต้มสงครามสำนัก */o.dl[k]=1;itx('pdlv,'+k+','+x.i,()=>(s.cb||[[s.cn,1]]).forEach(([id,q])=>{const it=(CONI[id]&&CONI[id].it)||id;add(it,q);if(CB[it])o.b[it]=(+o.b[it]||0)+q}));n++});if(n){try{save()}catch(e){}}return n};/* รอบ 158: ห่อของ ส่งครบทุกชิ้น */
  window.__PCONDL=conDeliver;
  /* ของผูกกับเจ้าในกระเป๋าต้องเท่ากับ ซื้อ + ได้รับ - ใช้ไป (มากเกินนำออก ขาดคืนให้) เฉพาะเมื่อเซิร์ฟเวอร์ยืนยันแล้ว */
  const conTend=()=>{try{if(!P.ok||!Array.isArray(S.inv))return;conDeliver();const o=pc();Object.keys(CB).forEach(id=>{const e=Math.max(0,(+o.b[id]||0)+(+o.g[id]||0)-(+o.u[id]||0)),n=cntC(id);
-   if(n>e){pAllow++;try{remN(id,n-e)}finally{pAllow--}P.strip++;try{bugLog('ระบบเติมเกม','นำของใช้เกินที่ได้มาออก '+id+' '+(n-e))}catch(x){}}else if(n<e){add(id,e-n);P.heal++}})}catch(e){er('ดูแลของใช้',e)}};
+   if(n>e){pAllow++;try{remN(id,n-e,'pfix,'+id)}finally{pAllow--}P.strip++;try{bugLog('ระบบเติมเกม','นำของใช้เกินที่ได้มาออก '+id+' '+(n-e))}catch(x){}}else if(n<e){add(id,e-n,'pfix,'+id);P.heal++}})}catch(e){er('ดูแลของใช้',e)}};
  const x2Left=()=>{const o=pc();return Math.max(0,(+o.x2||0)-srv())};
  /* รอบ 158: ของมีเวลา เก็บเวลาหมดฤทธิ์ใน S.pcon (x2 lk sp hd) ตัวเกมถามผ่าน window.__PCBUF(ชนิด) ได้เวลาที่เหลือ (มิลลิวินาที) จำค่าไว้ครึ่งวินาที เพราะอสูรทุกตัวถามตอนคิดว่าจะไล่ไหม */
  const TBF={x2:{s:'pcx2',u:'กินยาเร่งปราณสองเท่า แต้มฝึกฝนที่ได้ทุกทางเพิ่มอีกเท่าตัว',e:'ยาเร่งปราณสองเท่าหมดฤทธิ์แล้ว'},lk:{s:'pclk',u:'จุดธูปดาวโชคลาภ ควันหอมลอยรอบตัว ของที่อสูรและบอสทิ้งไว้มีโอกาสตกเพิ่มขึ้นครึ่งหนึ่ง',e:'ธูปดาวโชคลาภมอดดับแล้ว ของตกกลับเป็นปกติ'},
@@ -358,7 +358,7 @@ try{(()=>{
  const conBuy=async(s,q)=>{const w=notReady();if(w)return say(w);if(P.busy)return say('กำลังทำรายการก่อนหน้า รอสักครู่');P.busy=1;let got=0,b=null;
   try{const M=MPx();if(!M)return say('หลุดการเชื่อมต่อ ลองใหม่');const u=M.auth.currentUser.uid;const pr=(await M.rt.get(M.rt.ref(M.rdb,'premprice/'+s.i))).val();
    if(!Number.isFinite(+pr)||pr<=0)return say(gm()?'[ผู้พัฒนา] ยังไม่ได้ตั้งราคาร้านบนเซิร์ฟเวอร์ F8 ระบบเติมเกม ตั้งราคาร้าน':'สินค้านี้ยังไม่เปิดขาย');if(+pr!==s.p)return say('ราคาสินค้าเปลี่ยนเป็น '+F(pr)+' หยก เปิดร้านใหม่แล้วลองอีกครั้ง');
-   for(let i=0;i<q;i++){const k=kid();const r=await commit(M,u,k,{d:-pr,i:s.i});if(!r.ok){b=r.b;break}b=r.b;const o=pc();if(!o.dl[k]){o.dl[k]=1;add(s.cn,1);if(CB[s.cn])o.b[s.cn]=(+o.b[s.cn]||0)+1}got++}
+   for(let i=0;i<q;i++){const k=kid();const r=await commit(M,u,k,{d:-pr,i:s.i});if(!r.ok){b=r.b;break}b=r.b;const o=pc();if(!o.dl[k]){o.dl[k]=1;add(s.cn,1,'pdlv,'+k+','+s.i);if(CB[s.cn])o.b[s.cn]=(+o.b[s.cn]||0)+1}got++}
    try{save()}catch(e){}if(!got){fx('prmfail');return say('หยกไม่พอ ยอดหยก '+F(b)+' ต้องใช้ '+F(pr)+' กด F7 เติมหยกก่อน')}
    fx('prmbuy',1);say('ซื้อ '+s.n+' '+got+' ชิ้น'+(got<q?' (หยกไม่พอสำหรับที่เหลือ)':'')+' หยกเหลือ '+F(b)+' ของอยู่ในกระเป๋า มีอยู่ '+cntC(s.cn)+' ชิ้น',1)}
   catch(e){er('ซื้อของใช้',e);fx('prmfail');say((got?'ซื้อได้ '+got+' ชิ้นแล้ว ':'')+(isPerm(e)?'ซื้อไม่สำเร็จ ระบบยังไม่พร้อม':'ซื้อไม่สำเร็จ เน็ตอาจหลุด ลองใหม่'))}finally{P.busy=0}};
@@ -451,9 +451,9 @@ try{(()=>{
  const fePn=id=>P.pname(id)||shortN(id);
  const feErr=(w,e)=>{FE.err++;FE.last=w+': '+String(e&&(e.message||e)).slice(0,80);try{bugLog('ชุดร้านหยกของศิษย์',FE.last)}catch(x){}};
  function feGive(n,id){const c=PCI[id],sl=feSlot(id);if(!c||!FES.includes(sl))return 'ชิ้นนี้ไม่ใช่ชุดร้านหยก';if(!P.own.has(id))return 'ชิ้นนี้ยังไม่ได้เป็นเจ้าของ';if(!has(id))return 'ชิ้นนี้ไม่อยู่ในกระเป๋า ถอดออกจากตัวเจ้าก่อน';if(feqWorn(id))return 'ชิ้นนี้มีคนสวมอยู่แล้ว';
-  if(!n.feq||typeof n.feq!=='object'||Array.isArray(n.feq))n.feq={};let got=0;allow++;try{got=remN(id,1)}finally{allow--}if(got!==1)return 'นำชิ้นนี้ออกจากกระเป๋าไม่สำเร็จ';
-  const old=n.feq[sl];n.feq[sl]=id;if(old&&old!==id&&P.own.has(old))add(old,1);FE.give++;try{save()}catch(e){}return ''}
- function feTake(n,sl){const q=feOf(n);if(!q||!q[sl])return 'ช่องนี้ไม่ได้สวมอะไร';const id=q[sl];delete q[sl];if(P.own.has(id)&&!has(id)&&!worn(id))add(id,1);FE.take++;try{save()}catch(e){}return ''}
+  if(!n.feq||typeof n.feq!=='object'||Array.isArray(n.feq))n.feq={};let got=0;allow++;try{got=remN(id,1,'feq,'+id)}finally{allow--}if(got!==1)return 'นำชิ้นนี้ออกจากกระเป๋าไม่สำเร็จ';
+  const old=n.feq[sl];n.feq[sl]=id;if(old&&old!==id&&P.own.has(old))add(old,1,'feq,'+old);FE.give++;try{save()}catch(e){}return ''}
+ function feTake(n,sl){const q=feOf(n);if(!q||!q[sl])return 'ช่องนี้ไม่ได้สวมอะไร';const id=q[sl];delete q[sl];if(P.own.has(id)&&!has(id)&&!worn(id))add(id,1,'feq,'+id);FE.take++;try{save()}catch(e){}return ''}
  function feqMenu(keep){try{const L=feNpcs();if(!S.ps)return say('เจ้ายังไม่มีสำนักส่วนตัว');if(!L.length)return say('สำนักของเจ้ายังไม่มีผู้อาวุโสหรือศิษย์ที่ตั้งชื่อแล้ว');
    const it=L.map(n=>{const q=feOf(n)||{},c=Object.keys(q).filter(k=>q[k]).length;return{t:feRole(n)+' '+n.n+' '+realmName(feSt(n))+' สวมชุดร้านหยก '+c+' จาก 8 ช่อง '+fePct(n),nn:n.n}});
    slOpen('ชุดร้านหยกของผู้อาวุโสและศิษย์ มอบชุดที่เจ้าไม่ใช้ให้สวม ชิ้นละหนึ่งคน ถอดคืนได้ทุกเมื่อ',it,{ent:x=>{const n=feNpcs().find(q=>q.n===x.nn);if(!n)return say('ไม่พบผู้นี้แล้ว');feSlots(n)},back:()=>{mode='play';mn=null;say('ปิดเมนู')}},keep,arguments[1])}catch(e){feErr('เมนูรายชื่อ',e);mode='play';mn=null}}
@@ -481,7 +481,7 @@ try{(()=>{
   const pdGrant=(k,i)=>{const D=pdDone();if(D.includes(k)||!PCI[i])return 0;D.push(k);if(D.length>400)D.splice(0,D.length-400);delete pdPend()[k];if(P.own.has(i)||worn(i)){FE.pskip=(FE.pskip|0)+1;return 0}
    /* รอบ 170: ย่อยค้างในรุ่นเก่า ตัวกันของเติมนำชุดออกไปก่อนให้วิญญาณ (บันทึกบั๊ก ระบบเติมเกม นำของเติมที่ไม่ได้ซื้อออก) มีหลักฐานนี้หลังเวลาย่อย คืนวิญญาณให้ หลักฐานใช้ได้ครั้งเดียว */
    let ev=null;if(!has(i)){const xt=+((P.log&&P.log[k])||{}).t||0;ev=(Array.isArray(BUGL)?BUGL:[]).find(e=>e&&!e.u170&&e.s==='ระบบเติมเกม'&&e.m==='นำของเติมที่ไม่ได้ซื้อออก '+i&&(+e.t||0)>=xt-60000);if(!ev){FE.pskip=(FE.pskip|0)+1;return 0}ev.u170=1;try{localStorage.setItem(BUGK,JSON.stringify(BUGL))}catch(e){}FE.prec=(FE.prec|0)+1}
-   if(!ev){allow++;try{remN(i,99)}finally{allow--}}const gr=PDG[PCI[i].t],o=slNew(gr,S.step|0);slBag().push(o);const sh=(PDSH[gr]||20)+Math.floor((S.step|0)/5);add('slsh',sh);FE.dis++;try{save()}catch(e){}try{sfx('levelup')}catch(e){}fx('prmbuy');
+   if(!ev){allow++;try{remN(i,99,'pdis,'+i)}finally{allow--}}const gr=PDG[PCI[i].t],o=slNew(gr,S.step|0);slBag().push(o);const sh=(PDSH[gr]||20)+Math.floor((S.step|0)/5);add('slsh',sh,'pdis,'+i);FE.dis++;try{save()}catch(e){}try{sfx('levelup')}catch(e){}fx('prmbuy');
    say('ย่อย'+fePn(i)+' สำเร็จ ได้'+slLine(o)+' และเศษหินล้างวิญญาณ '+sh+' ก้อน อยู่ในกระเป๋าหมวดวิญญาณอุปกรณ์ ฝังได้ที่เมนู C',1);return 1};
   /* ตัวตามบันทึก: ทุก 2 วินาที เทียบบันทึกการย่อยบนเซิร์ฟเวอร์ ชิ้นที่ย่อยค้างจากรอบก่อน (ย่อยแล้วแต่ไม่ได้วิญญาณ ชุดยังอยู่ในกระเป๋า) ได้วิญญาณคืน */
   setInterval(()=>{try{if(!P.ok||!P.log||typeof P.log!=='object')return;const D=pdDone(),pd=pdPend();

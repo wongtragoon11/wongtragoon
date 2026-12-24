@@ -103,7 +103,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fixv=(k,v)=>{const s=SCH[k];if(s.t==='bag')return s.e&&!isObj(v)?{}:bagFix(v);/* รอบ 211: ตู้เย็นที่เสียทั้งก้อนเป็นตู้ว่าง ไม่ใส่โทรศัพท์และกระเป๋าสตางค์ */if(s.t==='int'&&!s.fd&&typeof v==='number'&&Number.isFinite(v))return Math.max(s.min,Math.min(s.max,Math.round(v)));return s.d()};
  /* รอบ 278: เงินสดในเซฟจริงที่เสียจนไม่ใช่ตัวเลขหรือหายไป คืนเป็นยอดล่าสุดที่ถูกต้องจากสมุดบัญชี เดิมคืนเป็นเงินตั้งต้น 15,000 บาททุกกรณี ไม่มียอดนั้นคืน null แล้วใช้ค่าเริ่มต้นตามเดิม */
  const cash9=v=>{if(typeof v==='number'&&Number.isFinite(v))return null;const g=mnyGood(6);return g!==null&&okv('cash',g)?g:null};
- const auditO=(o,fix)=>{if(!isObj(o))return KS.length;let b=0;KS.forEach(k=>{if(!okv(k,o[k])){b++;if(fix){const g9=k==='cash'&&o===S.mw?cash9(o[k]):null;o[k]=g9!==null?g9:fixv(k,o[k])}}});if(fix&&o.first>o.last)o.first=o.last;return b+(o.first>o.last?1:0)};
+ /* รอบ 284: กระเป๋าในเซฟจริงที่เสีย คืนใบล่าสุดที่ถูกต้องจากสมุดของ ตัวซ่อมทุกตัวของเซฟจริงต้องเรียก real9 ที่เดียว เดิมกฎ sv_bag กับ sv_cash เรียก fixv ตรงๆ กระเป๋าจึงกลายเป็นของตั้งต้น โทรศัพท์กับกระเป๋าสตางค์ (B284-06) */
+ const bag9=()=>ilBag9(q=>okv('bag',q)),real9=(k,v)=>{const g=k==='cash'?cash9(v):k==='bag'?bag9():null;return g!==null?g:fixv(k,v)};IL.ok9=q=>okv('bag',q);
+ const auditO=(o,fix)=>{if(!isObj(o))return KS.length;let b=0;KS.forEach(k=>{if(!okv(k,o[k])){b++;if(fix)o[k]=o===S.mw?real9(k,o[k]):fixv(k,o[k])}});if(fix&&o.first>o.last)o.first=o.last;return b+(o.first>o.last?1:0)};
  const ST={SCH,KS,okv,n:0,rej:0,rb:0};
  /* รอบ 278 สมุดบัญชีเงิน: ธุรกรรมที่เงินสดเปลี่ยนต้องบอกรหัสรายการด้วย ST.why('รหัส,ค่า,...') ในฟังก์ชันของธุรกรรมนั้น เงินเปลี่ยนโดยไม่บอกถูกจดเป็น zmw และชุดทดสอบจะตก (กติกาแต่ละรหัสอยู่ที่ server/rules/money-rules.js) */
  let TXY='';ST.why=w=>{TXY=String(w||'')};
@@ -116,12 +118,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  ST.tx=(fn,big)=>{if(!ST.has())return false;let d;try{d=JSON.parse(JSON.stringify(S.mw))}catch(e){MW.er('state','คัดลอกสถานะก่อนทำธุรกรรม',e);return false}
   TXY='';try{if(fn(d)===false){ST.rb++;return false}}catch(e){ST.rb++;MW.er('state','ธุรกรรม',e);return false}
   if(!isObj(d)||auditO(d,false)){ST.rb++;MW.er('state','ธุรกรรมถูกยกเลิกทั้งชุด มีค่าเสีย');return false}
-  {const w9=TXY;TXY='';if(d.cash!==S.mw.cash)mny(w9||'zmw',()=>{S.mw=d});else S.mw=d}ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
+  {const w9=TXY,b9=S.mw.bag;TXY='';if(d.cash!==S.mw.cash)mny(w9||'zmw',()=>{S.mw=d});else S.mw=d;ilMw(b9,d.bag,w9||'zmw')/* รอบ 284: ของในกระเป๋าเปลี่ยนด้วยเหตุเดียวกัน */}ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
  /* มาถึงครั้งแรก: สร้างข้อมูลตามค่าเริ่มต้น / ข้อมูลเสียทั้งก้อน (ไม่ใช่วัตถุ) ซ่อมเป็นค่าเริ่มต้น ไม่มีของผู้เล่นที่ถูกต้องอยู่ในก้อนที่เสียแบบนั้น */
  /* รอบ 207: เซฟที่สร้างก่อนมีช่องใหม่ (ช่องยังไม่มีเลย ไม่ใช่ค่าเสีย) เติมค่าเริ่มต้นให้ช่องนั้น คืนจำนวนช่องที่เติม */
- ST.mig=()=>{if(!ST.has())return 0;let f=0;KS.forEach(k=>{if(S.mw[k]===undefined){if(k==='cash')mny('mw0',()=>{const g9=cash9();S.mw.cash=g9!==null?g9:SCH.cash.d()});else S.mw[k]=SCH[k].d();f++}});if(f){ST.migN=(ST.migN||0)+f;MW.note('เติมช่องใหม่ของข้อมูลโลกปัจจุบันให้เซฟเดิม '+f+' ช่อง')}return f};
- ST.ensure=()=>{if(S.mw===undefined){const o={};KS.forEach(k=>{o[k]=SCH[k].d()});mny('mw0',()=>{S.mw=o});return 1}if(!ST.has()){MW.er('state','ข้อมูลโลกปัจจุบันเสียทั้งก้อน ซ่อมเป็นค่าเริ่มต้น');const o={},g9=cash9();KS.forEach(k=>{o[k]=SCH[k].d()});if(g9!==null)o.cash=g9;/* รอบ 278: เงินสดคืนเป็นยอดล่าสุดที่ถูกต้องจากสมุดบัญชี ไม่ใช่ค่าเริ่มต้น */mny('mw0',()=>{S.mw=o});return 2}ST.mig();return 0};
- ST.audit=fix=>{if(S.mw===undefined)return 0;if(!ST.has()){if(fix)ST.ensure();return KS.length}ST.mig();return auditO(S.mw,fix)};
+ ST.mig=()=>{if(!ST.has())return 0;let f=0;KS.forEach(k=>{if(S.mw[k]===undefined){if(k==='cash')mny('mw0',()=>{const g9=cash9();S.mw.cash=g9!==null?g9:SCH.cash.d()});else{const b9=k==='bag'?bag9():null;S.mw[k]=b9||SCH[k].d();if(k==='bag'&&!b9)ilMw(null,S.mw.bag,'mw0')}f++}});if(f){ST.migN=(ST.migN||0)+f;MW.note('เติมช่องใหม่ของข้อมูลโลกปัจจุบันให้เซฟเดิม '+f+' ช่อง')}return f};
+ ST.ensure=()=>{if(S.mw===undefined){const o={},b9=bag9();KS.forEach(k=>{o[k]=SCH[k].d()});if(b9)o.bag=b9;mny('mw0',()=>{S.mw=o});if(!b9)ilMw(null,o.bag,'mw0');return 1}if(!ST.has()){MW.er('state','ข้อมูลโลกปัจจุบันเสียทั้งก้อน ซ่อมเป็นค่าเริ่มต้น');const o={},g9=cash9();KS.forEach(k=>{o[k]=SCH[k].d()});if(g9!==null)o.cash=g9;{const b9=bag9();if(b9)o.bag=b9}/* รอบ 278: เงินสดคืนเป็นยอดล่าสุดที่ถูกต้องจากสมุดบัญชี ไม่ใช่ค่าเริ่มต้น */mny('mw0',()=>{S.mw=o});ilSync('mw0');return 2}ST.mig();return 0};
+ ST.audit=fix=>{if(S.mw===undefined)return 0;if(!ST.has()){if(fix)ST.ensure();return KS.length}ST.mig();const n9=auditO(S.mw,fix);if(fix&&n9)ilSync('mwfx');return n9};
  /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
  ST.selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
   const def=()=>{const o={};KS.forEach(k=>{o[k]=SCH[k].d()});return o};T(auditO(def(),false)===0,'ค่าเริ่มต้นไม่ผ่านตัวตรวจ');
@@ -147,7 +149,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   dgh:is=>{try{ST.selfT().forEach(w=>is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: '+w));if(KS.some(k=>!SCH[k].n||typeof SCH[k].d!=='function'||!okv(k,SCH[k].d())))is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: สคีมาไม่ครบ')}catch(e){is.push('โลกปัจจุบัน ศูนย์กลางสถานะ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('st_c15','ทุกเซฟที่เคยมาโลกปัจจุบันได้รับเงินตั้งต้นใหม่ 15,000 บาทแล้ว (ครั้งเดียว)',()=>!ST.has()||S.mw.c15===1,()=>{g15()},{sys:'state',g:15000});
  MW.rule('sv_obj','ข้อมูลโลกปัจจุบันในเซฟเป็นก้อนข้อมูลที่ถูกต้อง',()=>S.mw===undefined||ST.has(),()=>{ST.ensure()},{sys:'state'});
- KS.forEach(k=>MW.rule('sv_'+k,'ค่า '+SCH[k].n+' ในเซฟของโลกปัจจุบัน',()=>{if(!ST.has())return true;if(S.mw[k]===undefined)ST.mig();/* รอบ 207: ช่องที่ยังไม่มีในเซฟเดิม เติมค่าเริ่มต้น ไม่นับเป็นค่าเสีย */return okv(k,S.mw[k])},()=>{if(ST.has())S.mw[k]=fixv(k,S.mw[k])},{sys:'state'}));
+ KS.forEach(k=>MW.rule('sv_'+k,'ค่า '+SCH[k].n+' ในเซฟของโลกปัจจุบัน',()=>{if(!ST.has())return true;if(S.mw[k]===undefined)ST.mig();/* รอบ 207: ช่องที่ยังไม่มีในเซฟเดิม เติมค่าเริ่มต้น ไม่นับเป็นค่าเสีย */return okv(k,S.mw[k])},()=>{if(!ST.has())return;S.mw[k]=real9(k,S.mw[k]);if(k==='bag')ilSync('mwfx')},{sys:'state'}));
  MW.rule('sv_order','เวลาที่มาครั้งแรกต้องไม่หลังเวลาที่มาครั้งล่าสุด',()=>!ST.has()||!(S.mw.first>S.mw.last),()=>{if(ST.has())S.mw.first=S.mw.last},{sys:'state'});
  MW.rule('sv_self','ข้อทดสอบตัวเองของศูนย์กลางสถานะ',()=>ST.selfT().length===0,null,{sys:'state',s:1});
 })()}catch(e){console.error('R206 state',e);try{bugLog('รอบ 206','ศูนย์กลางสถานะโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('state','ตั้งไฟล์',e)}catch(x){}}

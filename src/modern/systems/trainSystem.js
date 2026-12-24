@@ -86,7 +86,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ผ่านประตูกั้นแล้ว บันไดไปชานชาลา '+g.brd+' อยู่ทาง'+(g.brd===1?'เหนือ':'ใต้'),1)}catch(e){bad('ประตูกั้นขาเข้า',e)}};
  const gateOut=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(!DS.paidAt(S.x,S.y))return tell('อยู่ด้านนอกแล้ว',1);
    const ST=STM(),g=s.g;let msg='';
-   if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
+   if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;ST.why('mtku,'+TOK);d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
     const d=durOf('mwrslot');fx('mwrslot',0);fx('mwrgate',d>0?d+.05:.4);TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;msg='หยอดเหรียญแล้ว ออกมาด้านนอก'}
    else{/* อยู่ด้านในโดยไม่มีเหรียญ (เหรียญหายหรือข้อมูลผิด): ของจริงพนักงานเก็บค่าโดยสารแล้วเปิดให้ออก ห้ามมีทางตัน */const E=EC(),c=E?E.cash():null;let paid=0;
     if(c!==null&&c>=FARE)paid=ST.tx(d=>{if(!(d.cash>=FARE))return false;ST.why('mtr');d.cash-=FARE;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true)?1:0;

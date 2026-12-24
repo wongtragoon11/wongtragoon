@@ -484,7 +484,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('ph_g245','คู่มือละเอียดของรอบ 245',()=>!!window.__GOPEN&&window.__GOPEN.r245===gOpen245&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT245&&Array.isArray(x[1])&&x[1].length===GD245.length),()=>{gPut245()},{g:5000});
  R('ph_dverr','แอปงานขับรถไม่ผิดพลาด (รอบ 245)',()=>DV.err===0,null);
  R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||(!RD.ph&&!O.on&&!O.off&&!O.acc),()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
- R('ph_have','ร่างในโลกปัจจุบันมีโทรศัพท์มือถือติดตัว (ของติดตัวตั้งต้น ไม่มีระบบไหนเอาออก)',()=>{const ST=STM();return !ST||!ST.has()||hasPhone()},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{if(!d.bag||typeof d.bag!=='object'||Array.isArray(d.bag))d.bag={};if(!(d.bag.phone>0))d.bag.phone=1},true)},{g:3000});
+ R('ph_have','ร่างในโลกปัจจุบันมีโทรศัพท์มือถือติดตัว (ของติดตัวตั้งต้น ไม่มีระบบไหนเอาออก)',()=>{const ST=STM();return !ST||!ST.has()||hasPhone()},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{if(!d.bag||typeof d.bag!=='object'||Array.isArray(d.bag))d.bag={};if(!(d.bag.phone>0)){d.bag.phone=1;ST.why('mwfx')}},true)},{g:3000});
  R('ph_key','ปุ่ม C ในโลกปัจจุบันเปิดโทรศัพท์มือถือ และตัวกั้นคำสั่งถามระบบโทรศัพท์ก่อน',()=>{const B9=MW.sys.body;return !!B9&&B9.KC.equip==='mwx'&&typeof B9.MWR.equip==='function'&&!!B9.MWL.KeyC&&B9.hwKey.toString().includes('MW.sys.phone')},null,{s:1});
  R('ph_ride0','ตัวบอกว่ากำลังนั่งรถ (ปิดเสียงเท้า) รวมตอนนั่งซ้อนท้ายวิน',()=>RD.ph!=='ride'||(typeof window.__MWRIDE==='function'&&window.__MWRIDE()===1),null,{g:2000});
  R('ph_self','ข้อทดสอบตัวเองของโทรศัพท์มือถือ (ค่าโดยสารไม่เกินเพดานของกฎกระทรวง ซุ้มวิน เสียง ข้อความ)',()=>selfT().length===0,null,{s:1});

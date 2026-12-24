@@ -657,7 +657,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ใช้ของหนึ่งครั้ง: ของที่ใช้ได้หลายครั้งนับครั้งที่เหลือไว้ในช่อง us ของเซฟ (ช่องใหม่ของรอบ 218 แยกจากช่อง op ของขวดที่เปิดแล้ว เพราะกฎ l_op ของระบบชีวิตประจำวันลบรหัสที่ไม่ใช่ขวดออกจาก op
     และเกมรุ่นเก่าที่ค้างในแคชไม่แตะช่องที่ไม่รู้จัก ค่าจึงรอดข้ามรุ่น) ครั้งสุดท้ายของหมดจึงหักจากกระเป๋า ทำเป็นธุรกรรมเดียวกับผลของการใช้ */
  const spend=(id,eff)=>{const ST=STM(),c=CAT[id];if(!ST||!ST.has()||!c)return null;let left=0,fresh=0;
-  const ok=ST.tx(d=>{if(!(d.bag[id]>0))return false;if(!d.us||typeof d.us!=='object'||Array.isArray(d.us))d.us={};let n=d.us[id]>0?d.us[id]:0;if(!n){n=c.uses||1;fresh=1}n--;left=n;
+  const ok=ST.tx(d=>{if(!(d.bag[id]>0))return false;ST.why('mgus,'+id);if(!d.us||typeof d.us!=='object'||Array.isArray(d.us))d.us={};let n=d.us[id]>0?d.us[id]:0;if(!n){n=c.uses||1;fresh=1}n--;left=n;
    if(n>0)d.us[id]=n;else{delete d.us[id];d.bag[id]--;if(d.bag[id]===0)delete d.bag[id]}if(eff)eff(d)},true);
   return ok?{left,fresh}:null};
  const eneUp=g=>d=>{d.ene=Math.max(0,Math.min(1000,d.ene+g))};
@@ -793,7 +793,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvCan=id=>{try{return !!CAT[id]||dvIds('old').indexOf(id)>=0}catch(e){return false}};
  const dvAdd=(id,n)=>{try{if(!dvOk()){DV.deny++;return 0}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return 0}
    const M=ST.MWI[id];n=Math.floor(+n||0);if(!M||!dvCan(id)||!(n>=1)){dvSay('เสกไม่สำเร็จ ไม่มีของชิ้นนี้');return 0}let got=0,why='';const cap=dvCap(M);
-   const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋าเต็ม '+ST.BN+' ชนิด';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}d.bag[id]=cur+got},true);
+   const ok=ST.tx(d=>{const cur=d.bag[id]|0;if(!cur&&Object.keys(d.bag).length>=ST.BN){why='กระเป๋าเต็ม '+ST.BN+' ชนิด';return false}got=Math.min(n,cap-cur);if(got<1){why='ถือ'+M.n+'ได้ไม่เกิน '+cap+' '+M.u+' ตอนนี้เต็มแล้ว';return false}ST.why('mgm');d.bag[id]=cur+got},true);
    if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw&&!(isnd(id,'g',0)>0))fx('mwpickp');
    dvSay('เสก'+M.n+' '+got+' '+M.u+' มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
  const dvCash=n=>{try{if(!dvOk()){DV.deny++;return false}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return false}n=Math.floor(+n||0);if(!(n>=1&&n<=1e9)){dvSay('เสกเงินไม่สำเร็จ จำนวนเงินไม่ถูกต้อง');return false}

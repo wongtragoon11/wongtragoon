@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบรอบ 287: เซิร์ฟเวอร์ตัดสินการต่อสู้ระหว่างผู้เล่น เกมจริง 2 เครื่อง (คอมพิวเตอร์ตี โทรศัพท์ถูกตี) กับเซิร์ฟเวอร์ไทยตัวทดสอบที่เปิดผู้ตัดสินแบบตัดสินจริง
-// ก ตีกันด้วยปุ่มจริง ต้องไม่ถูกตัดสินว่าผิดแม้ครั้งเดียว ทั้งเน็ตปกติและเน็ตช้า   ข คนโกงแก้เกมของตัวเอง ส่งค่าแรงเกินและรัวเกิน เซิร์ฟเวอร์กันให้แม้เครื่องคนถูกตีเลิกตรวจเอง
+// ก ตีกันด้วยปุ่มจริง ต้องไม่ถูกตัดสินว่าผิดแม้ครั้งเดียว ทั้งเน็ตปกติและเน็ตช้า   ข ส่งค่าแรงเกินและรัวเกินกติกา เซิร์ฟเวอร์ตัดสินเอง ไม่พึ่งตัวตรวจในเครื่องของผู้เล่น
 // ใช้: node --no-warnings tools/tests-r209/r287/t_duel287.js index.html    ต้องขึ้นว่า ผ่าน N ข้อ ไม่ผ่าน 0 ข้อ
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const path = require('path'); process.env.IPO_DIR = process.env.IPO_DIR || path.join(__dirname, '..', '..', '..');
@@ -18,7 +18,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false;
   await A.focus(); await A.ev(ready); await B.ev(ready); await meet();
   let a = c0(); await fightKeys(30); let b = c0(); T('ก1 ตีด้วยปุ่มจริง เซิร์ฟเวอร์เห็นทุกครั้ง ไม่ตัดสินว่าผิดแม้ครั้งเดียว และคนถูกตีเลือดลดจริง', b.hit - a.hit >= 5 && wrong(a, b) === 0 && got.length === b.hit - a.hit && (await B.ev('S.hp')) < (await B.ev('mhp()')), { a, b, got: got.length, hp: await B.ev('S.hp') });
   THM.lag(H, A.ctx || (A.page && A.page.context()), 300); a = c0(); await fightKeys(18); await sleep(900); b = c0(); T('ก2 คนตีเน็ตช้าไปกลับ 0.6 วินาที ก็ไม่ถูกตัดสินว่าผิด', b.hit - a.hit >= 3 && wrong(a, b) === 0, { a, b }); THM.lag(H, A.ctx || (A.page && A.page.context()), 0);
-  // เครื่องของคนถูกตีถูกแก้ให้เลิกตรวจเอง เครื่องของคนตีถูกแก้ให้ส่งค่าแรงเกินขั้นพันเท่า
+  // ปิดตัวตรวจในเครื่องคนถูกตีก่อน จะได้วัดเฉพาะผลของเซิร์ฟเวอร์
   await A.ev(ready); await B.ev(ready); await meet(); await B.ev("(()=>{const X=window.__PV184;X.gate=()=>'';X.cap=(d,h,att)=>({d,h,att});return 1})()"); got.length = 0; a = c0();
   await A.ev(`(window.ch287=async(n,d,e,ms)=>{const m=HOOK.vc().MP,rt=m.rt,u=m.auth.currentUser.uid;let k=0,f=0;for(let i=0;i<n;i++){rt.set(rt.ref(m.rdb,'pvp/${uB}/'+u+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),Object.assign({n:String(S.pname),s:S.step|0,d,t:rt.serverTimestamp()},e?{e}:{})).then(()=>k++,()=>f++);await new Promise(r=>setTimeout(r,ms))}window.chR=[k,f]},1)`);
   const cheat = async (n, d, e, ms) => { await A.ev(`(window.chR=null,window.ch287(${n},${d},${e},${ms}),1)`); await until(async () => !!(await A.ev('window.chR')), 20000); };
