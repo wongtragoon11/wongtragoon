@@ -2,17 +2,18 @@
 // ผู้แก้ยอด (รอบ 293 กฎเหล็กข้อ 21): สมุดของเซิร์ฟเวอร์ (money.js items.js) เห็นรายการที่ผิดกติกาแล้ว ตัวนี้จำส่วนที่เกมมีเกินหรือขาดจากที่เซิร์ฟเวอร์คิด แล้วสั่งให้เกมแก้ยอดให้ตรง
 //   โหมด 0 ปิด   โหมด 1 คิดและจดอย่างเดียว ไม่ส่งอะไรถึงผู้เล่น (ค่าตั้งต้น)   โหมด 2 แก้จริง ตั้งที่ TH_SETTLE เปิดโหมด 2 ได้เมื่อผู้บงการสั่งเจาะจงในแชตเท่านั้น
 //   เปลี่ยนโหมดเมื่อไร ยอดค้างเดิมถูกล้าง เริ่มนับใหม่ ไม่ย้อนหลัง
+//   โหมด 2 แก้เฉพาะเหตุที่ระบุไว้ในช่อง real ของ settle.json (เช่น *:ext) เหตุอื่นยังคิดและจดอย่างเดียว ไม่ระบุ = ไม่แก้อะไรเลย จึงเปิดทีละเหตุได้เมื่อตัวเลขจริงของเหตุนั้นสะอาดแล้ว
 // ทางของหนึ่งเรื่อง: owe จดส่วนต่างแยกตามเหตุ -> พัก hold -> เหตุเดียวกันเกิดกับหลายคน = กติกาผิด ยกเลิกทั้งเหตุ (cancel) -> ส่งคำสั่งพร้อมเลขที่ใช้ครั้งเดียว -> เกมแก้ยอดแล้วจดเหตุ srv ในสมุดของมันเอง (money-ledger.js svFix) -> ack ตรวจว่าตรงกับที่สั่ง
 // ของที่ค้างและเลขคำสั่งอยู่ในไฟล์เดียวกับสมุด ลงพร้อมกันในธุรกรรมเดียว เซิร์ฟเวอร์เริ่มใหม่แล้วทำต่อได้
 // ค่าที่ใช้บนเครื่องจริงอ่านจากไฟล์ settle.json ข้างฐานข้อมูล ไม่อยู่ในคลัง ตัวเลขในไฟล์นี้เป็นค่าตั้งต้นของชุดทดสอบ  ห้ามเขียนชื่อหรือรหัสผู้เล่นออกหน้าสถานะ
 const { held } = require('./money-sum'), fs = require('fs');
-const DEF = { mode: 1, every: 1000, hold: 180000, again: 20000, rest: 600000, win: 600000, voidMs: 3600000, many: 3, cap: 5, deaf: 6 };
-const KEYS = Object.keys(DEF), fin = Number.isFinite, KX = /^[a-z0-9:]{3,40}$/, ID = /^[a-z0-9]{6,20}$/;
+const DEF = { mode: 1, every: 1000, hold: 180000, again: 20000, rest: 600000, win: 600000, voidMs: 3600000, many: 3, cap: 5, deaf: 6, real: [] };
+const KEYS = Object.keys(DEF), RX = /^[a-z0-9*]{1,12}:[a-z0-9*]{1,12}$/, fin = Number.isFinite, KX = /^[a-z0-9:]{3,40}$/, ID = /^[a-z0-9]{6,20}$/;
 const ents = d => (Array.isArray(d) ? d.map((v, i) => [i, v]) : Object.entries(d || {}));
 // a เกมทำจริง w ที่สั่ง: ทางเดียวกันและไม่เกินที่สั่ง (ทำได้ไม่ครบเพราะยอดไม่พอ ไม่ผิด)
 const within = (a, w) => ents(a).every(([k, v]) => { const x = w[k] || 0; return !v || (Math.sign(v) === Math.sign(x) && Math.abs(v) <= Math.abs(x) * (1 + 1e-9) + 1e-6); });
 class Settle {
-  constructor(M, o) { this.M = M; this.o = Object.assign({}, DEF, o || {}); this.o.mode = this.mode = [0, 1, 2].includes(this.o.mode) ? this.o.mode : 1; this.Q = new Map(); this.seen = new Map(); this.void = new Map(); this.hot = []; this.trip = 0; this.at = M.o.now(); this.err = 0; this.lastE = ''; }
+  constructor(M, o) { this.M = M; this.o = Object.assign({}, DEF, o || {}); this.o.mode = this.mode = [0, 1, 2].includes(this.o.mode) ? this.o.mode : 1; this.only = (Array.isArray(this.o.real) ? this.o.real : []).filter(x => RX.test(x)).map(x => new RegExp('^' + x.replace(/\*/g, '[a-z0-9]*') + '$')); this.Q = new Map(); this.seen = new Map(); this.void = new Map(); this.hot = []; this.trip = 0; this.at = M.o.now(); this.err = 0; this.lastE = ''; }
   // ---------- ที่เก็บ ----------
   setup(db) {
     db.exec(`CREATE TABLE IF NOT EXISTS owe(uid TEXT PRIMARY KEY, j TEXT NOT NULL) WITHOUT ROWID;
@@ -31,6 +32,7 @@ class Settle {
   reload() { try { this.load(); this.dirty = 0; } catch (e) { this.dirty = 1; } } // ลงสมุดล้มทั้งชุด ของในหน่วยความจำต้องกลับไปเท่าในไฟล์
   put(uid, w) { if (w.s || Object.keys(w.p).length) { this.Q.set(uid, w); this.q.put.run(uid, JSON.stringify(w)); } else { this.Q.delete(uid); this.q.del.run(uid); } }
   row(uid) { return this.Q.get(uid) || { p: {}, s: null }; }
+  can(key) { return /^(rest|undo):/.test(key) || this.only.some(r => r.test(key)); } // เหตุที่อนุญาตให้แก้จริง ส่วนที่เหลือและการถอนคืนตามของเดิมที่สั่งไปแล้ว
   log(uid, id, d, key, st, now) { this.q.log.run(now, uid, id, JSON.stringify(d), key, st); this.count(st); if (st !== 'clear') this.count('k:' + key); }
   count(k) { this.M.q.cnt.run('x:' + k, 1); this.M.by.set('x:' + k, (this.M.by.get('x:' + k) || 0) + 1); }
   neg(d) { const K = this.M.K; return K.diff(K.zero(), d); }
@@ -74,8 +76,8 @@ class Settle {
     try {
       for (const [uid, w] of [...this.Q]) {
         if (w.s) { if (this.mode === 2 && !this.trip && now - w.s.at >= this.o.again && this.peers(uid).length) { go(); w.s.at = now; w.s.n++; if (w.s.n === this.o.deaf) this.count('deaf'); this.put(uid, w); out.push([uid, w.s]); } continue; }
-        const key = Object.keys(w.p).find(k => now - w.p[k].t >= this.o.hold); if (!key) continue; const a = w.p[key];
-        if (this.mode === 1) { go(); delete w.p[key]; this.put(uid, w); this.log(uid, '-', this.neg(a.d), key, 'sh', now); continue; }
+        const due = Object.keys(w.p).filter(k => now - w.p[k].t >= this.o.hold), key = due.find(k => this.mode === 1 || !this.can(k)) || due[0]; if (!key) continue; const a = w.p[key];
+        if (this.mode === 1 || !this.can(key)) { go(); delete w.p[key]; this.put(uid, w); this.log(uid, '-', this.neg(a.d), key, 'sh', now); continue; }
         if (this.trip || !this.peers(uid).length) continue; this.hot = this.hot.filter(x => now - x[0] < this.o.win); const un = key.startsWith('undo:');
         if (!un && new Set(this.hot.map(x => x[1])).add(uid).size > this.o.cap) { go(); this.trip = now; this.q.setN.run('x:trip', now); this.M.o.log(this.M.nm, 'ผู้แก้ยอดหยุดเอง แก้หลายคนเกินเพดาน'); continue; }
         go(); const [d, left] = this.M.cutFix(this.neg(a.d)), id = now.toString(36) + Math.random().toString(36).slice(2, 7).padEnd(5, '0'); w.s = { id, d, t: now, n: 1, at: now, x: a.x || 0 }; if (left) a.d = this.neg(left); else delete w.p[key];
@@ -91,10 +93,10 @@ class Settle {
     for (const w of this.Q.values()) { if (!this.okRow(w)) return 'ของค้างรูปเสีย'; if (this.mode === 1 && (w.s || Object.values(w.p).some(a => now - a.t > this.o.hold + 600000))) return 'ของค้างไม่เดิน'; } return this.q.n.get().n === this.Q.size ? '' : 'ของค้างในไฟล์ไม่เท่าในหน่วยความจำ';
   }
   heal() { this.mode = this.o.mode; this.load(); if (this.mode === 1) for (const [u, w] of [...this.Q]) if (w.s) { w.s = null; this.put(u, w); } this.at = 0; this.tick(this.M.o.now()); }
-  warn() { const W = [], n = this.M.nm, now = this.M.o.now(), deaf = this.M.by.get('x:deaf') || 0; if (this.trip) W.push(n + ' ผู้แก้ยอดหยุดเองเพราะแก้หลายคนเกินเพดาน'); for (const [k, t] of this.void) if (t > now) W.push(n + ' กติกาไม่ตรงกับเกม ' + k); if (this.mode === 2 && deaf) W.push(n + ' มีเครื่องไม่ทำตามคำสั่งแก้ยอด ' + deaf); if (this.err > 5) W.push(n + ' ผู้แก้ยอดผิดพลาด ' + this.err + ' ครั้ง'); return W; }
+  warn() { const W = [], n = this.M.nm, now = this.M.o.now(), deaf = this.M.by.get('x:deaf') || 0; if (this.trip) W.push(n + ' ผู้แก้ยอดหยุดเองเพราะแก้หลายคนเกินเพดาน'); for (const [k, t] of this.void) if (t > now) W.push(n + ' กติกาไม่ตรงกับเกม ' + k); if (this.mode === 2 && deaf) W.push(n + ' มีเครื่องไม่ทำตามคำสั่งแก้ยอด ' + deaf); if (this.mode === 2 && this.M.fixes && !this.only.length) W.push(n + ' เปิดแก้จริงแล้วแต่ยังไม่ระบุเหตุที่ให้แก้'); if (this.err > 5) W.push(n + ' ผู้แก้ยอดผิดพลาด ' + this.err + ' ครั้ง'); return W; }
   // หน้าสถานะเปิดได้ทุกคน: มีแต่จำนวนและรหัสเหตุ
-  status() { const g = k => this.M.by.get('x:' + k) || 0; let s = 0; for (const w of this.Q.values()) if (w.s) s++; return { trip: this.trip ? 1 : 0, q: this.Q.size, s, sh: g('sh'), sent: g('sent'), ok: g('ok'), part: g('part'), void: g('void'), undo: g('undo'), deaf: g('deaf'), err: this.err, by: [...this.M.by].filter(x => x[0].startsWith('x:k:')).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => [x[0].slice(4), x[1]]) }; }
+  status() { const g = k => this.M.by.get('x:' + k) || 0; let s = 0; for (const w of this.Q.values()) if (w.s) s++; return { trip: this.trip ? 1 : 0, real: this.mode === 2 ? this.only.length : 0, q: this.Q.size, s, sh: g('sh'), sent: g('sent'), ok: g('ok'), part: g('part'), void: g('void'), undo: g('undo'), deaf: g('deaf'), err: this.err, by: [...this.M.by].filter(x => x[0].startsWith('x:k:')).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => [x[0].slice(4), x[1]]) }; }
 }
 // ค่าจริงจากไฟล์ข้างฐานข้อมูล รับเฉพาะชื่อที่รู้จักและเป็นตัวเลข โหมดมาจาก TH_SETTLE เท่านั้น
-function conf(file, mode) { const o = { mode }; try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); for (const k of KEYS) if (k !== 'mode' && fin(j[k]) && j[k] > 0) o[k] = j[k]; } catch (e) { } return o; }
+function conf(file, mode) { const o = { mode }; try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); for (const k of KEYS) if (k !== 'mode' && k !== 'real' && fin(j[k]) && j[k] > 0) o[k] = j[k]; if (Array.isArray(j.real)) o.real = j.real.filter(x => typeof x === 'string' && RX.test(x)).slice(0, 60); } catch (e) { } return o; }
 module.exports = { Settle, conf, within, DEF };

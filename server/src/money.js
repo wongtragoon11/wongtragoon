@@ -31,26 +31,26 @@ function parse(s) {
 }
 const inR = (v, r) => Array.isArray(r) && r.length === 2 && r.every(Number.isFinite) && (v >= r[0] || near(v, r[0])) && (v <= r[1] || near(v, r[1]));
 /* ตัดสินหนึ่งรายการ คืน '' เมื่อตรงกติกา ไม่อย่างนั้นคืนเหตุ: unk ไม่มีรหัสนี้ ext เงินเปลี่ยนโดยไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt ยอดไม่ตรง step อ้างขั้นเกินจริง */
-function judge(R, e, x) {
+function judge(R, e, x, t) {
   const p = e.w.split(','), k = p.shift(); if (k[0] === 'z' && k !== 'zf') return k === 'zc' ? 'cut' : 'ext'; const r = Object.prototype.hasOwnProperty.call(R, k) ? R[k] : null; if (!r) return 'unk'; const o = r[2] || {};
-  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c); } catch (err) { return 'par'; } if (!s) return 'par';
-  for (const q of Object.keys(s)) if (!Array.isArray(s[q]) || !s[q].every(Number.isFinite)) return 'par';
+  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, t || ZERO); } catch (err) { return 'par'; } if (!s) return 'par';
+  for (const q of Object.keys(s)) if (q !== '?' && (!Array.isArray(s[q]) || !s[q].every(Number.isFinite))) return 'par';
   if (s.V) { const v = e.d[1] / 100 + e.d[2] * 100 + e.d[3] * 1e4 + e.d[4] * 1e6; if (!inR(v, s.V)) return 'amt'; }
   for (let i = 0; i < 7; i++) { if (s.V && i >= 1 && i <= 4) continue; const g = s[WAL[i]]; if (g ? !inR(e.d[i], g) : e.d[i] !== 0) return 'amt'; }
-  if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; return '';
+  if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; return s['?'] ? 'half' : ''; // ช่อง ? = จำนวนอยู่ในเพดานแต่พิสูจน์ที่มาไม่ได้ นับและจดไว้ ไม่แก้ยอด (รอบ 293)
 }
-const UNIT = [0, .01, 100, 1e4, 1e6], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
+const UNIT = [0, .01, 100, 1e4, 1e6], ZERO = [0, 0, 0, 0, 0, 0, 0], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'fix', 'src']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
 const dayNo = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : NaN; };
 const TRIG = { led_noupd: "CREATE TRIGGER led_noupd BEFORE UPDATE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีแก้ไม่ได้'); END", led_nodel: "CREATE TRIGGER led_nodel BEFORE DELETE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีลบไม่ได้'); END" };
 // ส่วนที่สมุดของ (items.js รอบ 284) ต่างจากสมุดเงิน แยกเป็นค่าและฟังก์ชันชุดนี้ ที่เหลือใช้ร่วมกันทั้งหมด
 class Money {
   get kind() { return 'VEC'; } get nm() { return 'สมุดบัญชีเงิน'; } get idp() { return 'mon'; }
-  cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x) { return judge(this.R, e, x); } load() { return loadRules(this.o.rulesDir); }
+  cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x, t) { return judge(this.R, e, x, t); } load() { return loadRules(this.o.rulesDir); }
   head(s) { return this.parse(s.split('~')[0]); } pack(S) { return S.op; } unpack(S) { return S; } last() { } // สมุดของเก็บยอดฝากนอกกระเป๋าไว้ในช่องยอดตั้งต้น และตรวจปิดท้ายทุกเซฟ (items.js)
   // ส่วนที่เกมมีเกินจากรายการที่ผิดกติกาหนึ่งรายการ (รอบ 293 settle.js) ยอดไม่ตรงกติกาคิดเฉพาะส่วนที่เกิน เหตุอื่นคิดส่วนที่ได้มาทั้งหมด คืน null เมื่อเป็นเหตุที่ไม่แก้
   get fixes() { return true; } get opens() { return true; } cutFix(d) { return [d, null]; }
-  over(e, r) {
-    if (!TAKE.has(r)) return null; const all = this.K.pos(e.d); if (r !== 'amt') return all; const p = e.w.split(','), R = this.R[p.shift()]; let s; try { s = R[1](p, e.c); } catch (x) { return all; } if (!s) return all;
+  over(e, r, t) {
+    if (!TAKE.has(r)) return null; const all = this.K.pos(e.d); if (r !== 'amt') return all; const p = e.w.split(','), R = this.R[p.shift()]; let s; try { s = R[1](p, e.c, t || ZERO); } catch (x) { return all; } if (!s) return all;
     const o = e.d.map((v, i) => { const g = s[WAL[i]]; return s.V && i >= 1 && i <= 4 ? 0 : Math.max(0, g ? v - g[1] : v); }); if (!s.V) return o;
     let q = e.d[1] / 100 + e.d[2] * 100 + e.d[3] * 1e4 + e.d[4] * 1e6 - s.V[1]; for (const i of [4, 3, 2]) if (q > 0 && e.d[i] > 0) { const n = Math.min(e.d[i], Math.floor(q / UNIT[i] + 1e-9)); o[i] = n; q -= n * UNIT[i]; } if (q > 1e-6) o[1] = Math.round(q * 100); return o; // มูลค่าหินรวมทุกระดับ หักจากระดับที่เพิ่งได้ก่อน เศษหักเป็นหินต่ำ
   }
@@ -78,7 +78,7 @@ class Money {
       CREATE TABLE IF NOT EXISTS gf(uid TEXT NOT NULL, g TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(uid,g)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS cnt(k TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID;`); db.prepare("INSERT OR IGNORE INTO cnt(k,n) VALUES('born',?)").run(this.o.now());
     for (const k of Object.keys(TRIG)) if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name=?").get(k)) db.exec(TRIG[k]);
-    const P = s => db.prepare(s), q = { add: P('INSERT INTO led(t,uid,ep,n,w,d,c,r,h) VALUES(?,?,?,?,?,?,?,?,?)'), bal: P('SELECT * FROM bal WHERE uid=?'), setBal: P('INSERT OR REPLACE INTO bal(uid,ep,n,op,b,agg,aggT,st,h,first,t) VALUES(?,?,?,?,?,?,?,?,?,?,?)'), ep: P('SELECT n,b FROM eps WHERE uid=? AND ep=?'), setEp: P('INSERT OR REPLACE INTO eps(uid,ep,n,b,t) VALUES(?,?,?,?,?)'), oldEp: P('DELETE FROM eps WHERE t<?'), lim: P('SELECT c FROM lim WHERE uid=? AND k=? AND d=?'), setLim: P('INSERT OR REPLACE INTO lim(uid,k,d,c) VALUES(?,?,?,?)'), oldLim: P('DELETE FROM lim WHERE d>0 AND d<?'), limK: P('SELECT c,d FROM lim WHERE uid=? AND k=? ORDER BY d DESC LIMIT 1'), gf: P('SELECT v FROM gf WHERE uid=? AND g=?'), addGf: P('INSERT OR REPLACE INTO gf(uid,g,v,t) VALUES(?,?,?,?)'), oldGf: P('DELETE FROM gf WHERE t<?'), cnt: P('INSERT INTO cnt(k,n) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET n=n+excluded.n'), cnts: P('SELECT k,n FROM cnt'), trig: P("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='trigger' AND name IN ('led_noupd','led_nodel')"), nextBal: P('SELECT uid FROM bal WHERE uid>? ORDER BY uid LIMIT 1'), rows: P(ROWS) };
+    const P = s => db.prepare(s), q = { add: P('INSERT INTO led(t,uid,ep,n,w,d,c,r,h) VALUES(?,?,?,?,?,?,?,?,?)'), bal: P('SELECT * FROM bal WHERE uid=?'), setBal: P('INSERT OR REPLACE INTO bal(uid,ep,n,op,b,agg,aggT,st,h,first,t) VALUES(?,?,?,?,?,?,?,?,?,?,?)'), ep: P('SELECT n,b FROM eps WHERE uid=? AND ep=?'), setEp: P('INSERT OR REPLACE INTO eps(uid,ep,n,b,t) VALUES(?,?,?,?,?)'), oldEp: P('DELETE FROM eps WHERE t<?'), lim: P('SELECT c FROM lim WHERE uid=? AND k=? AND d=?'), last: P('SELECT t,w,d,r FROM led WHERE uid=? ORDER BY id DESC LIMIT 400'), setLim: P('INSERT OR REPLACE INTO lim(uid,k,d,c) VALUES(?,?,?,?)'), oldLim: P('DELETE FROM lim WHERE d>0 AND d<?'), limK: P('SELECT c,d FROM lim WHERE uid=? AND k=? ORDER BY d DESC LIMIT 1'), gf: P('SELECT v FROM gf WHERE uid=? AND g=?'), addGf: P('INSERT OR REPLACE INTO gf(uid,g,v,t) VALUES(?,?,?,?)'), oldGf: P('DELETE FROM gf WHERE t<?'), cnt: P('INSERT INTO cnt(k,n) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET n=n+excluded.n'), cnts: P('SELECT k,n FROM cnt'), trig: P("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='trigger' AND name IN ('led_noupd','led_nodel')"), nextBal: P('SELECT uid FROM bal WHERE uid>? ORDER BY uid LIMIT 1'), rows: P(ROWS) };
     const by = new Map(q.cnts.all().map(r => [r.k, r.n])); db.prepare('SELECT MAX(id) FROM led').get(); this.db = db; this.q = q; this.by = by; this.st.clear(); this.fx.setup(db); db.exec('PRAGMA busy_timeout=0'); /* ระหว่างเล่นห้ามรอล็อก ถูกจับอยู่ก็ลงบัญชีรอบหน้า ก้าวเดินของผู้เล่นไม่ค้าง */
   }
   // เปิดเล่มเดิมใหม่ ห้ามแตะเธรดแยกถ้าไฟล์ยังเป็นไฟล์เดิม เพราะตอนเธรดแยกปิดตัวไฟล์จะถูกล็อกชั่วครู่
@@ -145,17 +145,24 @@ class Money {
     for (let q = 0; q < L.length; q++) {
       const e = L[q], k = e.w.split(',')[0]; let span = k === 'zc' ? Math.max(1, +e.w.split(',')[1] || 1) : 1; if (k === 'zc' && e.n - span < want) { span = e.n - want; const u = K.copy(t); for (const z of L.slice(q + 1)) K.add(u, z.d); e.d = K.diff(B.b, u); } // รายการที่ถูกรวมตอนเน็ตหลุดนานคร่อมส่วนที่รับไปแล้ว คิดเฉพาะส่วนที่เหลือย้อนจากยอดล่าสุด
       let r = this.judge(e, x, t); if (e.n !== want + span) { this.mark(m, 'gap'); if (e.n > want + span && !r) r = 'gap'; } want = e.n;
-      if (!r && this.R[k] && this.R[k][2] && this.R[k][2].fx) { const fx = this.fixOf(uid, now); r = fx && fx.m === 'max' && fx.id === e.w.split(',')[1] && Object.keys(e.d).every(i => (t[i] || 0) + e.d[i] <= (fx.u[i] || 0) + 1e-3 + Math.abs(fx.u[i] || 0) * 1e-9 || !e.d[i]) ? this.fixUse(uid, m) : 'fix'; } else if (!r && this.R[k] && this.R[k][2] && this.R[k][2].sv) r = this.fx.ack(uid, e.w.split(',')[1], e.d, now); else if (!r) r = this.limit(uid, k, e, now, S); if (!r && this.R[k] && this.R[k][2] && this.R[k][2].un) this.fx.offset(uid, e.d); K.add(t, e.d); this.mark(m, 'n', 1); this.mark(m, 'c:' + (this.R[k] ? k : 'zz')); if (r) { this.mark(m, 'bad'); this.mark(m, 'r:' + (this.R[k] ? k : 'zz') + ':' + r); if (!x.gm) this.fx.owe(uid, (this.R[k] ? k : 'zz') + ':' + r, this.over(e, r), now); }
+      if (!r && this.R[k] && this.R[k][2] && this.R[k][2].fx) { const fx = this.fixOf(uid, now); r = fx && fx.m === 'max' && fx.id === e.w.split(',')[1] && Object.keys(e.d).every(i => (t[i] || 0) + e.d[i] <= (fx.u[i] || 0) + 1e-3 + Math.abs(fx.u[i] || 0) * 1e-9 || !e.d[i]) ? this.fixUse(uid, m) : 'fix'; } else if (!r && this.R[k] && this.R[k][2] && this.R[k][2].sv) r = this.fx.ack(uid, e.w.split(',')[1], e.d, now); else if (!r) r = this.limit(uid, k, e, now, S); if (!r && this.R[k] && this.R[k][2] && this.R[k][2].un) this.fx.offset(uid, e.d); const ov = r && !x.gm ? this.over(e, r, t) : null; K.add(t, e.d); this.mark(m, 'n', 1); this.mark(m, 'c:' + (this.R[k] ? k : 'zz')); if (r) { this.mark(m, 'bad'); this.mark(m, 'r:' + (this.R[k] ? k : 'zz') + ':' + r); if (!x.gm) this.fx.owe(uid, (this.R[k] ? k : 'zz') + ':' + r, ov, now); }
       const rule = this.R[k]; if (rule && rule[2] && rule[2].agg && !r && !past) { const a = S.agg[e.w] || (S.agg[e.w] = { c: 0, d: K.zero() }); a.c += e.c; K.add(a.d, e.d); if (!S.aggT) S.aggT = now; } else this.row(uid, S, B.ep, e.n, e.w, e.d, e.c, r, now);
     }
     if (B.n > want) this.mark(m, 'gap'); const off = K.diff(B.b, t); if (K.some(off)) { this.row(uid, S, B.ep, B.n, 'fixsum', off, 1, 'sum', now); this.mark(m, 'bad'); this.mark(m, 'sum'); if (!x.gm) this.fx.owe(uid, 'fixsum:sum', K.pos(off), now); } // ยอดไม่ลงตัว จดส่วนต่างแล้วตั้งยอดตามเซฟ บัญชีเดินต่อได้
     S.n = B.n; S.b = K.copy(B.b); S.jbOf = S.b; S.jb = JSON.stringify(S.b); this.q.setEp.run(uid, B.ep, B.n, S.jb, now); return S; // ข้อความเดียวใช้ทั้งสองตาราง
   }
-  // จำนวนครั้งต่อวัน ครั้งเดียวต่อบัญชี และวันที่ที่อ้าง
+  // จำนวนครั้งต่อวัน ครั้งเดียวต่อบัญชี วันที่ที่อ้าง เพดานต่อวันตามนาฬิกาเซิร์ฟเวอร์ (cap) และเงินคืนที่ต้องมีรายการจ่ายมาก่อน (back)
   limit(uid, k, e, now) {
-    const r = this.R[k], o = r && r[2]; if (o && o.gift) return this.giftOk(uid, e.w.split(',')[1], e.d); if (!o || (o.once === undefined && o.max === undefined)) return ''; const p = e.w.split(',').slice(1), key = k + (o.key !== undefined ? '.' + p[o.key] : ''); let d = 0;
+    const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = Math.floor((now + TZ) / DAY);
+    if (o.cap !== undefined) { const c = (this.q.lim.get(uid, 'cap.' + k, d) || { c: 0 }).c + e.c; this.q.setLim.run(uid, 'cap.' + k, d, c); if (c > o.cap) no = 'lim'; } if (o.back && !no) no = this.backOk(uid, o, p, e, now); if (o.once === undefined && o.max === undefined) return no; const key = k + (o.key !== undefined ? '.' + p[o.key] : ''); d = 0;
     if (o.max !== undefined) { const v = p[o.day]; d = dayNo(v); if (Number.isFinite(d)) { if (Math.abs(d - Math.floor((now + TZ) / DAY)) > 1) return 'day'; } else { d = Math.floor(Number(v)); if (!(d > 0 && d < 1e9)) return 'par'; } }
-    const c = (this.q.lim.get(uid, key, d) || { c: 0 }).c + (o.add !== undefined ? Number(p[o.add]) || 1 : 1); this.q.setLim.run(uid, key, d, c); return c > (o.max || 1) ? (o.once ? 'once' : 'lim') : '';
+    const c = (this.q.lim.get(uid, key, d) || { c: 0 }).c + (o.add !== undefined ? Number(p[o.add]) || 1 : 1); this.q.setLim.run(uid, key, d, c); return no || (c > (o.max || 1) ? (o.once ? 'once' : 'lim') : '');
+  }
+  // เงินที่คืนต้องมีรายการจ่ายมาก่อน อ่านย้อนจากสมุดเฉพาะตอนมีรายการคืน (เกิดน้อยมาก)  back: 1 = ยกเลิกการจ่ายที่อยู่ก่อนหน้าพอดี (payBack ในเกมคืนทันทีในจังหวะเดียวกัน)  back: รหัส = ไม่เกินที่จ่ายด้วยรหัสนั้น หักที่คืนไปแล้ว
+  // in: คืนได้ภายในกี่วินาทีหลังจ่าย  เจอช่วงที่รายการในสมุดไม่ครบก่อนพบ = ตัดสินไม่ได้ (half) จดไว้ ไม่แก้ยอด
+  backOk(uid, o, p, e, now) {
+    const V = a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]], want = V(e.d), got = [0, 0, 0, 0], one = o.back === 1, code = one ? p[0] : o.back, me = e.w.split(',')[0]; if (!code || code === me) return 'par';
+    for (const x of this.q.last.iterate(uid)) { if (o.in && now - x.t > o.in * 1000) break; const c = x.w.split(',')[0], z = this.K.zero(); if (c === code || (!one && c === me)) { if (x.d) this.K.read(z, x.d); V(z).forEach((v, i) => { got[i] -= v; }); if (want.every((v, i) => !(v > 0) || v <= got[i] + 1e-6 + v * 1e-9)) return ''; if (one) return 'src'; continue; } if (one ? c === 'zc' : c === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return 'half'; if (one) return 'src'; } return 'src';
   }
   isGm(uid) { if (this.owner === undefined) { try { this.owner = require('../deploy/fb-announce.js').ownerUid(this.srv.o.rulesFile); } catch (e) { this.owner = null; } } if (uid === this.owner) return true; try { return this.srv.store.leaf(['admins', uid]) !== null; } catch (e) { return false; } }
   // ---------- ตามเก็บจากเซฟบนดิสก์ ----------
