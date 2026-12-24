@@ -1,0 +1,1 @@
+{"part":2,"n":16,"sha":"c627b91bae1d0902ab0bd0e2c6daace17ca11879","node":"v22.24.0","wall":397,"steps":[{"k":"tools/tests-r209/r259/t_farm259.js","ok":true,"sec":82},{"k":"tools/tests-r209/r267/t_th267.js","ok":true,"sec":297},{"k":"server/test/t_mig267.js","ok":true,"sec":16},{"k":"server/test/t_money278.js","ok":true,"sec":2}],"run":"51557897944","t":1798105707325}
