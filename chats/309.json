@@ -2,8 +2,13 @@
  "r": "309",
  "doing": "กันเซิร์ฟเวอร์ล่ม (ผู้บงการสั่ง 25 ธ.ค. 06:25 ห้ามหลวม เซิร์ฟเวอร์ล่มต้องไม่ตาย): ผู้เฝ้าเครื่องแยกจากโปรแกรมเกม จับค้าง ดับ ฐานข้อมูลเสีย แล้วกู้เอง ตัวเฝ้าจากข้างนอก และเลิกช่วงผ่อนเกณฑ์ของรอบ 301 แตะ server/deploy/install.sh server/src/link.js watch.js server.js workflow ใหม่ ไม่แตะเกม",
  "state": "on",
- "files": [],
- "t": 1798154950420,
+ "files": [
+  "server/src/guards.js",
+  "server/src/link.js",
+  "server/src/server.js",
+  "server/src/watch.js"
+ ],
+ "t": 1798156725110,
  "branch": "round309",
  "sha": "b3ab0d2164c0"
 }
