@@ -1,7 +1,27 @@
 {
  "r": "287",
- "doing": "การต่อสู้และการเดินให้เซิร์ฟเวอร์ตัดสิน (คิดคู่ไปเงียบๆ ก่อน)",
+ "doing": "การต่อสู้และการเดินให้เซิร์ฟเวอร์ตัดสิน เริ่มจากสำรวจโค้ดและคิดคู่ไปเงียบๆ (ผู้บงการสั่ง 16:46)",
  "state": "on",
- "files": [],
- "t": 1798105652910
+ "files": [
+  ".github/workflows/gate.yml",
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/private/host.pub",
+  "server/private/side.sealed",
+  "server/src/inbox.js",
+  "server/test/t_crowd276.js",
+  "tools/board.js",
+  "tools/gate-cloud.js",
+  "tools/gate.js",
+  "tools/golive.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r283/t_storm283.js",
+  "tools/testwords.js"
+ ],
+ "t": 1798106834439,
+ "branch": "round287",
+ "sha": "8c3d23268cba"
 }
