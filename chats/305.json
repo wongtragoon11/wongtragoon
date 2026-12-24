@@ -3,14 +3,20 @@
  "doing": "สมุดค่าพลังฝั่งเซิร์ฟเวอร์ ระดับหลอม จารึก วิชา กายจิต และแต้มแลก จดอย่างเดียว",
  "state": "on",
  "files": [
+  "server/rules/power-rules.js",
   "server/rules/realm-tables.json",
   "server/src/money.js",
+  "server/src/power.js",
   "server/src/server.js",
   "server/src/truth.js",
   "server/src/watch.js",
-  "tools/realm-tables.js"
+  "server/test/t_power305.js",
+  "tools/realm-tables.js",
+  "server/test/t_guard278.js",
+  "tools/gate.js",
+  "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798150851953,
+ "t": 1798154342113,
  "branch": "round305",
- "sha": "4c52042f7087"
+ "sha": "9d4d84a2ae28"
 }
