@@ -20,9 +20,11 @@
   "src/game/game-core.js",
   "src/game/money-ledger.js",
   "thai-db.js",
-  "tools/itemscan-notes.json"
+  "tools/itemscan-notes.json",
+  "FILE_MAP.md",
+  "tools/gate.js"
  ],
- "t": 1798120365054,
+ "t": 1798121002548,
  "branch": "round293",
  "sha": "ae8c12ca894b"
 }
