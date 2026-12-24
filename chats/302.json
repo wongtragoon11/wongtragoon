@@ -1,11 +1,20 @@
 {
  "r": "302",
- "doing": "302 สัตว์เลี้ยงของร้านหยก (สัตว์เลี้ยงในคอนโด คู่หูวิญญาณ) ผู้บงการสั่งทำก่อน 05:28 งานอีก 8 เรื่องวางบนกระดานให้ช่วยหยิบ",
+ "doing": "สัตว์เลี้ยงในคอนโด เขียนเสร็จ bd7015f กำลังลองซ้ำ 10 เครื่อง ต่อไปด่านเต็มแล้วขึ้นเว็บ ใครพร้อมรวมขึ้นด้วยกันบอกได้ (กฎเหล็กข้อ 37)",
  "state": "on",
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "src/game/audio-engine.js",
+  "src/game/jade-shop.js",
+  "src/game/topup-system.js",
+  "src/game/update-why.txt",
+  "src/modern/systems/homeSystem.js",
+  "tools/gate.js",
+  "tools/soundlib/heard.tsv",
   "tools/tests-r209/build302/build_audio302.py",
+  "tools/tests-r209/build302/inject302.py",
+  "tools/tests-r209/build302/plan302.json",
   "tools/tests-r209/build302/snd/meta.json",
   "tools/tests-r209/build302/snd/r_mwptcm_1.mp3",
   "tools/tests-r209/build302/snd/r_mwptcm_2.mp3",
@@ -14,16 +23,10 @@
   "tools/tests-r209/build302/snd/r_mwptdb_2.mp3",
   "tools/tests-r209/build302/snd/r_mwptdp_1.mp3",
   "tools/tests-r209/build302/snd/r_mwptfd_1.mp3",
-  "src/game/audio-engine.js",
-  "src/game/jade-shop.js",
-  "src/game/topup-system.js",
-  "src/game/update-why.txt",
-  "src/modern/systems/homeSystem.js",
-  "tools/gate.js",
-  "tools/soundlib/heard.tsv",
+  "tools/tests-r209/r302/t_pet302.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798152153167,
+ "t": 1798153080945,
  "branch": "round302",
- "sha": "faa0bb1b0be5"
+ "sha": "bd7015fd460b"
 }
