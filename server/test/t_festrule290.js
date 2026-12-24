@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบกติกาเทศกาลรอบ 290 ของสมุดสามเล่มบนเซิร์ฟเวอร์ (เงิน ของ ขั้นพลัง) ตารางอ่านจากเกมจริง src/game/festival-system.js ผ่าน money-tables.json
 // ก ของจริงทุกวันทุกขั้นใหญ่ต้องผ่าน  ข ค่าปลอมต้องจับได้  ค เกินจำนวนต่อวัน  ง วันที่ปลอม  จ ตารางตรงกับเกม
-// ใช้: node --no-warnings server/test/t_fest290.js   ต้องขึ้น ผ่าน 22 ไม่ผ่าน 0   ตัวช่วยคัดลอกจาก t_money278.js t_items284.js t_realm286.js
+// ใช้: node --no-warnings server/test/t_festrule290.js   ต้องขึ้น ผ่าน 22 ไม่ผ่าน 0   ตัวช่วยคัดลอกจาก t_money278.js t_items284.js t_realm286.js
 const fs = require('fs'), os = require('os'), path = require('path');
 const { Money } = require('../src/money'), { Items, loadRules } = require('../src/items'), { Realm, loadRules: loadRealm } = require('../src/realm'), { Store } = require('../src/store'), { device, fresh } = require('./led278');
 const REPO = path.join(__dirname, '..', '..'), RF = path.join(REPO, 'firebase.rules'), J = JSON.stringify;
