@@ -10,3 +10,10 @@ LINE="$(ACT=snap SNAP_DB="$T/offsite-tmp.db" bash "$HERE/snap-live.sh")"
 nice -n 19 gzip -c "$T/offsite-tmp.db" > "$F.tmp"; gzip -t "$F.tmp"; mv "$F.tmp" "$F"
 find "$B" -maxdepth 1 -name 'game-*.db.gz' -mtime +14 -delete
 echo "สำรองบนเครื่องสำเร็จ $(basename "$F") จำนวนแถว ${LINE##* } ขนาด $(du -m "$F" | cut -f1) เมกะไบต์"
+# สมุดบัญชีเงิน (รอบ 278) สำรองคู่กันหลังเซฟของผู้เล่นเสร็จแล้ว ไฟล์นี้ยังไม่มี เสีย หรือถ่ายไม่ได้ ต้องไม่ทำให้การสำรองเซฟล้ม
+M="$(dirname "${LIVE_DB:-/var/lib/ipo-thai/game.db}")/money.db"; G="$B/money-$(date +%Y%m%d).db.gz"
+if [ -f "$M" ]; then
+  if ML="$(ACT=snap LIVE_DB="$M" SNAP_TABLE=led SNAP_DB="$T/offsite-tmp.db" bash "$HERE/snap-live.sh" 2>/dev/null)" && nice -n 19 gzip -c "$T/offsite-tmp.db" > "$G.tmp" && gzip -t "$G.tmp" && mv "$G.tmp" "$G"; then
+    find "$B" -maxdepth 1 -name 'money-*.db.gz' -mtime +14 -delete; echo "สำรองสมุดบัญชีเงินสำเร็จ จำนวนแถว ${ML##* }"
+  else rm -f "$G.tmp"; echo "สำรองสมุดบัญชีเงินไม่สำเร็จ เซฟของผู้เล่นสำรองแล้วครบ"; fi
+fi
