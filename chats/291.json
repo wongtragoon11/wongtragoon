@@ -67,9 +67,10 @@
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r291/t_dev291.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/tests-r209/r288/t_names288.js"
  ],
- "t": 1798119528278,
+ "t": 1798119659208,
  "branch": "round291",
  "sha": "80595014fc19"
 }
