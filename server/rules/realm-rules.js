@@ -10,7 +10,7 @@ const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefin
 const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
 const one = v => [v, v], own = v => (Number.isFinite(v) ? v : NaN);
 module.exports = T => {
-  const top = T.N.length - 1, s0 = x => int(x, 0, top), N = s => own(T.N[s]), m = s => N(s) / (T.MEDH * 3600), clamp = s => Math.max(0, Math.min(top, s)), E = v => ({ E: one(v) }), trib = s => own(T.TR[s]) > 0;
+  const top = T.N.length - 1, s0 = x => int(x, 0, top), N = s => own(T.N[s]), m = s => N(s) / (T.MEDH * 3600), clamp = s => Math.max(0, Math.min(top, s)), E = v => ({ E: one(v) }), E1 = (v, c) => ({ E: [v - (c || 1), v + (c || 1)] }) /* สูตรที่คูณหลายทศนิยมก่อนปัดเศษ ลำดับการคูณต่างกันปัดต่างกันได้หนึ่งแต้มพอดีครึ่ง (B286-07) */, trib = s => own(T.TR[s]) > 0;
   // แต้มของอสูร ราชันโลกใบเล็ก (pwboss_ ตามด้วยบอสต้นแบบ) คิดจากต้นแบบตามสูตรเดียวกับ bossKind ใน world-system.js
   const xp = k => { const b = /^pwboss_(.+)$/.exec(k || ''); return b ? rd(own(T.XP[b[1]]) * (T.WB.includes(b[1]) ? 10 : 25)) : own(T.XP[k]); };
   const pwb = L => 9 + .5 * (int(L, 1, 9) - 1), near = (v, w) => [v - w, v + w], up = s => ({ S: one(1), E: one(-N(s)) }), cut = (s, t) => (s >= 49 ? Math.max(0, fl(t[1] - N(s))) : fl(t[1] * .2)) - t[1];
@@ -32,27 +32,27 @@ module.exports = T => {
     kill: ['แต้มจากอสูร', (p, c) => E(xp(p[0]) * c), { agg: 1 }], kpw: ['แต้มเพิ่มในโลกใบเล็ก', (p, c) => E(Math.max(1, rd(xp(p[0]) * .5)) * c), { agg: 1 }],
     kpet: ['แบ่งให้สัตว์อสูร', (p, c) => E(-fl(xp(p[0]) / 2) * c), { agg: 1 }],
     kfol: ['แบ่งให้ผู้ติดตาม', (p, c) => { const h = fl(xp(p[0]) / 2); return { E: [-(h + 1) * c, -h * c] }; }, { agg: 1 }], kfor: ['ส่วนที่แบ่งไม่ลงตัวคืน', (p, c) => ({ E: [-c, fl(xp(p[0]) / 2) * c] }), { agg: 1 }],
-    offx: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => E(rd(xp(p[0]) * int(p[1], 1, 300) * .5))], pbx: ['ปราบราชันอสูรในโลกใบเล็ก', p => E(Math.max(1, rd(m(s0(p[1])) * (1 + pwb(p[0])) * 3600))), { fr: 1 }],
+    offx: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => E(rd(xp(p[0]) * int(p[1], 1, 300) * .5))], pbx: ['ปราบราชันอสูรในโลกใบเล็ก', p => E1(Math.max(1, rd(m(s0(p[1])) * (1 + pwb(p[0])) * 3600))), { fr: 1 }],
     xpb: ['โบนัสของสมาชิก ระดับสะสม และยาเร่งปราณ', (p, c) => (int(p[0], 1, 1500) ? { E: [c, 1e300] } : null), { agg: 1, bonus: 0 }],
     // ---------- ของกินของใช้ ----------
     absx: ['ดูดซับหินวิญญาณ', p => E(own(T.STN[p[0]]) * int(p[1], 1, 1e15))], eatx: ['กินของที่ให้แต้ม', p => E(own(T.EAT[p[0]]) * int(p[1], 1, 1e9))],
-    pcfx: ['ผลวิญญาณจากร้านหยก', p => E(Math.max(1, rd(N(s0(p[0])) * .15))), { fr: 0 }], pwfx: ['ผลวิญญาณสีทองในโลกใบเล็ก', p => E(Math.max(1, rd(m(s0(p[0])) * 900 * 1.5))), { fr: 0 }],
+    pcfx: ['ผลวิญญาณจากร้านหยก', p => E(Math.max(1, rd(N(s0(p[0])) * .15))), { fr: 0 }], pwfx: ['ผลวิญญาณสีทองในโลกใบเล็ก', p => E1(Math.max(1, rd(m(s0(p[0])) * 900 * 1.5))), { fr: 0 }],
     ftnk: ['ใส่ปลาชนิดใหม่ลงตู้', p => E(own(T.FISH[p[0]]) * 2), { once: 1, key: 0 }], fatx: ['ชะตาลิขิต', p => E(200 * (1 + s0(p[0]))), { fr: 0 }],
     // ---------- รายวันและรายครั้ง ----------
     chkx: ['เช็กอินรายวัน', p => E(30 + 15 * s0(p[0])), { fr: 0, day: 1, max: 1 }], whx: ['วงล้อโชคชะตา', p => E(300 + 50 * s0(p[0])), { fr: 0 }],
-    fwx: ['วงล้อฟรีประจำวัน', p => E(rd(N(clamp(int(p[0], 0, 5) * 10 + 5)) * .03))],
-    bnx: ['ภารกิจค่าหัว', p => { const n = int(p[2], 1, 600), k = { kill: 1 + n / 40, give: 1, go: .8, med: .7, boss: 4, enh: 1.2 }[p[1]]; return k ? E(rd(N(clamp(int(p[0], 0, 5) * 10 + 5)) * .02 * k)) : null; }, { day: 3, max: 20 }],
-    rumx: ['ข่าวลือประจำวัน', p => E(100 + 50 * s0(p[0])), { st: 0, day: 1, max: 3 }], spar: ['ประลองกับคนในสำนัก', p => E(Math.max(1, rd(m(s0(p[1])) * 600 * (1 + .1 * int(p[0], 1, 5))))), { fr: 1, day: 2, max: T.SPAR }],
+    fwx: ['วงล้อฟรีประจำวัน', p => E1(rd(N(clamp(int(p[0], 0, 5) * 10 + 5)) * .03))],
+    bnx: ['ภารกิจค่าหัว', p => { const n = int(p[2], 1, 600), k = { kill: 1 + n / 40, give: 1, go: .8, med: .7, boss: 4, enh: 1.2 }[p[1]]; return k ? E1(rd(N(clamp(int(p[0], 0, 5) * 10 + 5)) * .02 * k)) : null; }, { day: 3, max: 20 }],
+    rumx: ['ข่าวลือประจำวัน', p => E(100 + 50 * s0(p[0])), { st: 0, day: 1, max: 3 }], spar: ['ประลองกับคนในสำนัก', p => E1(Math.max(1, rd(m(s0(p[1])) * 600 * (1 + .1 * int(p[0], 1, 5))))), { fr: 1, day: 2, max: T.SPAR }],
     cmx: ['หอภารกิจเมืองหลวง', p => E(rd(60 * (s0(p[1]) + 1) * own(T.MS7[p[0]]))), { fr: 1, day: 2, max: 1, key: 0 }], rdx: ['ทายปริศนา', p => E(40 * (s0(p[0]) + 1)), { fr: 0, day: 1, max: 1 }], clx: ['หอคัมภีร์เมืองหลวง', p => E(80 * (s0(p[0]) + 1)), { fr: 0, day: 1, max: 1 }],
-    arx: ['ขึ้นอันดับสนามประลอง', p => E(100 * (11 - int(p[0], 1, 10)) * (s0(p[1]) + 1)), { fr: 1 }], hms: ['ตีหุ่นไม้ในคฤหาสน์', (p, c) => { const b = num(p[2], 0, T.MED.home * 1000) / 1000; return p[0] === 'o' || p[0] === 'g' ? E(Math.max(1, rd(m(s0(p[1])) * b * (p[0] === 'g' ? .5 : 1))) * c) : null; }, { fr: 1, agg: 1 }],
-    hml: ['อ่านคัมภีร์ในคฤหาสน์', p => E(Math.max(10, rd(N(s0(p[1])) * .04 * int(p[0], 1, 6) / 5))), { fr: 1, day: 2, max: 1 }],
-    csx: ['ภารกิจสำนักใหญ่', p => E(Math.max(1, rd(N(s0(p[1])) * .01 * num(p[0], 1000, 1800) / 1000))), { fr: 1 }], cmd: ['นั่งสมาธิประจำสำนัก', p => E(Math.max(1, rd(N(s0(p[1])) * num(p[0], 2000, 6600) / 100000))), { fr: 1, day: 2, max: 1, key: 3 }],
+    arx: ['ขึ้นอันดับสนามประลอง', p => E(100 * (11 - int(p[0], 1, 10)) * (s0(p[1]) + 1)), { fr: 1 }], hms: ['ตีหุ่นไม้ในคฤหาสน์', (p, c) => { const b = num(p[2], 0, T.MED.home * 1000) / 1000; return p[0] === 'o' || p[0] === 'g' ? E1(Math.max(1, rd(m(s0(p[1])) * b * (p[0] === 'g' ? .5 : 1))) * c, c) : null; }, { fr: 1, agg: 1 }],
+    hml: ['อ่านคัมภีร์ในคฤหาสน์', p => E1(Math.max(10, rd(N(s0(p[1])) * .04 * int(p[0], 1, 6) / 5))), { fr: 1, day: 2, max: 1 }],
+    csx: ['ภารกิจสำนักใหญ่', p => E1(Math.max(1, rd(N(s0(p[1])) * .01 * num(p[0], 1000, 1800) / 1000))), { fr: 1 }], cmd: ['นั่งสมาธิประจำสำนัก', p => E1(Math.max(1, rd(N(s0(p[1])) * num(p[0], 2000, 6600) / 100000))), { fr: 1, day: 2, max: 1, key: 3 }],
     csp: ['อาบธารเทพ', p => E(Math.max(1, rd(N(s0(p[1])) * .03 * (p[0] === '1' ? 1.5 : 1)))), { fr: 1, day: 2, max: 1 }], audx: ['เข้าเฝ้ารับพระราชทานพร', p => E(Math.max(1, rd(N(s0(p[0])) * .04))), { fr: 0, day: 1, max: 1 }],
-    dux: ['ชนะการประลองกับคนในเกม', p => { const d = s0(p[0]); return d >= s0(p[1]) - 4 ? E(rd(N(d) * .03)) : null; }, { fr: 1 }],
+    dux: ['ชนะการประลองกับคนในเกม', p => { const d = s0(p[0]); return d >= s0(p[1]) - 4 ? E1(rd(N(d) * .03)) : null; }, { fr: 1 }],
     // ---------- สำรวจและความสำเร็จ ----------
     encx: ['เหตุการณ์ระหว่างทาง', p => { const s = s0(p[1]); return T.ENC.includes(int(p[0], 1, 1000)) ? E(Math.max(40 + 30 * s, rd(N(s) * p[0] / 1000))) : null; }, { fr: 1 }], achx: ['ความสำเร็จ', p => { const s = s0(p[1]); return T.ACH.includes(int(p[0], 1, 1000)) ? E(Math.max(40 + 30 * s, rd(N(s) * p[0] / 1000))) : null; }, { fr: 1 }],
-    mja: ['ค้นพบย่านในดินแดนลับ', p => (/^[1-5]_[0-4]$/.test(p[0]) ? E(Math.max(10, rd(N(s0(p[1])) * .01))) : null), { fr: 1, once: 1, key: 0 }], mjh: ['ยึดลานในดินแดนลับ', p => E(Math.max(20, rd(N(s0(p[2])) * .004 * int(p[0], 1, 5) * int(p[1], 1, 5)))), { fr: 2 }],
-    nlq: ['ภารกิจและสำรวจครบแผนที่ดินแดนใจกลาง', p => { const q = /^([0-4])_(.+)$/.exec(p[0]), g = int(p[1], 0, 99); return q && T.PMIN[q[2]] === g ? E(Math.max(0, rd(N(clamp(g)) * T.QR[+q[1]]))) : null; }, { once: 1, key: 0 }],
+    mja: ['ค้นพบย่านในดินแดนลับ', p => (/^[1-5]_[0-4]$/.test(p[0]) ? E(Math.max(10, rd(N(s0(p[1])) * .01))) : null), { fr: 1, once: 1, key: 0 }], mjh: ['ยึดลานในดินแดนลับ', p => E1(Math.max(20, rd(N(s0(p[2])) * .004 * int(p[0], 1, 5) * int(p[1], 1, 5)))), { fr: 2 }],
+    nlq: ['ภารกิจและสำรวจครบแผนที่ดินแดนใจกลาง', p => { const q = /^([0-4])_(.+)$/.exec(p[0]), g = int(p[1], 0, 99); return q && T.PMIN[q[2]] === g ? E1(Math.max(0, rd(N(clamp(g)) * T.QR[+q[1]]))) : null; }, { once: 1, key: 0 }],
     // ---------- ใช้แต้ม ----------
     palx: ['ควบแน่นตำหนักเทพ', p => E(-rd(N(s0(p[1])) * .05 * int(p[0], 1, 9))), { fr: 1 }], vtx: ['ฉีกมิติเดินทาง', p => { const c = ce(N(s0(p[1])) * own(T.VT[p[0]])); return { E: [-c - 1, -c] }; }, { fr: 1 }],
     pay: ['ใช้แต้มฝึกฝน', (p, c, t) => { const k = p[0], q = int(p[k === 'gv' ? 2 : 3], 1, 1e15), s = s0(p[2]); if (k === 'sk' ? s !== t[0] || q !== Math.max(10, ce(N(s) * .02 * (int(p[1], 0, 9) + 1))) : k === 'tp' ? s !== t[0] || q !== Math.max(5, ce(N(s) * .004 * (1 + int(p[1], 0, 99) / 25))) : k !== 'gv' || !(q <= N(s0(p[1])) * 3 + 1)) return null; return { E: [-q - 1, -q] }; }],
