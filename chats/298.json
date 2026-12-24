@@ -38,9 +38,10 @@
   "tools/money-tables.js",
   "tools/realm-tables.js",
   "tools/tests-r209/r293/t_srv293.js",
+  "server/src/server.js",
   "tools/tests-r209/r286/t_rlm286.js"
  ],
- "t": 1798135796525,
+ "t": 1798136154652,
  "branch": "round298",
  "sha": "7d18797d07c6"
 }
