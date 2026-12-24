@@ -27,6 +27,8 @@
   "src/game/update-why.txt",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/homeSystem.js",
+  "tools/.gitignore",
+  "tools/__pycache__/soundear.cpython-313.pyc",
   "tools/board.js",
   "tools/fight-tables.js",
   "tools/gate-cloud.js",
@@ -58,7 +60,7 @@
   "tools/tests-r209/r304/t_pw304.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798155756616,
- "branch": "round306-on308",
- "sha": "f0b527da7d5e"
+ "t": 1798156182126,
+ "branch": "round308-m",
+ "sha": "05293810683b"
 }
