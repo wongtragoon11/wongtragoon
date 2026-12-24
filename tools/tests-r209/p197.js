@@ -60,7 +60,9 @@ const CT = { '.js': 'application/javascript; charset=utf-8', '.html': 'text/html
   });
   if (THX) await TH.attach(THX, ctx);
   const page = await ctx.newPage();
-  page.on('console', m => { const l = m.location() || {}; rec('console.' + m.type(), m.text(), (l.url || '').slice(-50) + ':' + l.lineNumber + ':' + l.columnNumber); });
+  /* รอบ 281 (B281-08 เรื่องเดียวกับ B263-03 B267-05 B268-12): คำเตือนเวลาคิดของอสูรเดินเตร่ขึ้นกับความเร็วเครื่องทดสอบ แยกชนิดเป็น speedwarn ด่านไม่ใช้ตัดสิน ข้อความอื่นนับครบเหมือนเดิม */
+  const ROAM = /อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;
+  page.on('console', m => { const l = m.location() || {}; rec((ROAM.test(m.text()) ? 'speedwarn.' : 'console.') + m.type(), m.text(), (l.url || '').slice(-50) + ':' + l.lineNumber + ':' + l.columnNumber); });
   page.on('pageerror', e => rec('pageerror', e && e.stack || e));
   page.on('requestfailed', r => rec('requestfailed', r.url().slice(0, 200) + ' ' + ((r.failure() || {}).errorText || '')));
   page.on('response', r => { if (r.status() >= 400) rec('http' + r.status(), r.url().slice(0, 200)); });

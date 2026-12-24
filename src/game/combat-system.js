@@ -517,7 +517,7 @@ CHK.push(bossSoloChk);
  if(n)fx.push(['bwarn','ระบบเตือนบอสเมื่อเดินคนเดียวผิดปกติ '+n+' อย่าง ซ่อมแล้ว'])});
 window.__BWN={BWN,bossWarnText,bossSoloTick,bossSoloBad};
 /* ความเสียหายต่ออสูร 1 ตัว = พลังโจมตี x ตัวคูณวิชา x สุ่ม 0.9 ถึง 1.1 x 100/(100+ป้องกันของอสูร) อย่างน้อย 1 */
-function hitMon(m,k,mul){if(!m||m.dead||!(m.hp>0))return 0;const d=Math.max(1,Math.round(atk()*(Number(k.m)||1)*(mul||1)*(.9+Math.random()*.2)*100/(100+monDef(m))*monMul(m)*(window.__TPO?window.__TPO(m):1)));if(!Number.isFinite(d)){bugLog('ต่อสู้','ความเสียหายคำนวณผิด',{k:m.k});return 0}m.hp-=d;if(BOSSREQ[m.k]||BOSSES.includes(m.k)||(window.__SM199&&window.__SM199.eng(m)))BSH.note(m,d);m.ag=1;m.hitT=Date.now();return d}
+function hitMon(m,k,mul){if(!m||m.dead||!(m.hp>0))return 0;const d=Math.max(1,Math.round(atk()*(Number(k.m)||1)*(mul||1)*(.9+Math.random()*.2)*100/(100+monDef(m))*monMul(m)*(window.__TPO?window.__TPO(m):1)));if(!Number.isFinite(d)){bugLog('ต่อสู้','ความเสียหายคำนวณผิด',{k:m.k});return 0}m.hp-=d;if(m.pws||BOSSREQ[m.k]||BOSSES.includes(m.k)||(window.__SM199&&window.__SM199.eng(m)))BSH.note(m,d);/* รอบ 281 (B281-02): อสูรร่วมในโลกใบเล็ก (m.pws) นับความเสียหายของเราด้วย คนช่วยตีจึงได้รางวัลและเลือดลดตรงกันทุกเครื่อง */m.ag=1;m.hitT=Date.now();return d}
 function useSlot(i,quiet){
  if(window.__RJ200&&window.__RJ200.at()){if(!quiet)say('ร่างคนธรรมดาบนดาวเหรินเจียนไม่มีวิชา');return 0}/* รอบ 200 207 */if(window.__MW&&window.__MW.here()){if(!quiet)say('ร่างคนธรรมดาในโลกปัจจุบันไม่มีวิชา');return 0}/* รอบ 206 207 */
  const id=S.slots[i];if(!id){say('ช่อง '+(i+1)+' ว่าง');return 0}
@@ -693,7 +693,7 @@ function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat
    f:()=>{if(noFight9()){say('เขตปลอดภัย ใช้ไม่ได้');return false}
     const c=Math.round(mqi()*.5);if(S.qi<c){say('ปราณไม่พอ ต้องใช้ '+c);return false}
     const t=nearest(10);if(!t){say('ไม่มีอสูรในระยะ 10 ก้าว');return false}
-    S.qi-=c;const d=Math.max(1,Math.round(atk()*4*(.9+Math.random()*.2)*monMul(t)));t.hp-=d;if(BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);t.ag=1;S.med=false;
+    S.qi-=c;const d=Math.max(1,Math.round(atk()*4*(.9+Math.random()*.2)*monMul(t)));t.hp-=d;if(t.pws||BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);t.ag=1;S.med=false;
     say('ฟาดวิญญาณ ใส่ '+MD[t.k].n+' '+d+' เหลือ '+Math.max(0,Math.floor(t.hp)));sfx('cast');if(t.hp<=0)kill(t)}},
   {id:'chaos',n:'กายาจ้าวโกลาหล',d:'เสียปราณ 40% ของปราณสูงสุด พลังโจมตีและป้องกัน +30% นาน 45 วินาที',lv:12,cd:200,
    f:()=>{const c=Math.round(mqi()*.4);if(S.qi<c){say('ปราณไม่พอ ต้องใช้ '+c);return false}
@@ -916,10 +916,10 @@ try{
    if(((a.bk|0)+1)>=3){a.wp=null;a.bk=0}else a.bk=(a.bk|0)+1;
    if(!hit)return;
    occDel(m);m.x=hit[0];m.y=hit[1];occSet(m);a.moved=now;MAI.far++;
-   if(Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}
+   if(!m.pws&&Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}
    return}
   occDel(m);m.x=hit[0];m.y=hit[1];occSet(m);a.moved=now;a.bk=0;MAI.far++;
-  if(Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}
+  if(!m.pws&&Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}/* รอบ 281 (B281-03): ถิ่นของอสูรร่วมในโลกใบเล็กอยู่กับที่ ทุกเครื่องเห็นที่เดียวกัน เดิมถิ่นเลื่อนตามตัว ราชันจึงเดินห่างถ้ำไปเรื่อยๆ */
   if(Math.max(Math.abs(a.wp[0]-m.x),Math.abs(a.wp[1]-m.y))<=2)a.wp=null}
  /* ตัดสินใจใหม่ (ตัวจับเวลาของแต่ละตัว) อสูรทั่วไปเลือกจุดหมายไกลก่อน ประมาณ 3 ใน 4 ของการตัดสินใจ (รอบที่ 13) ที่เหลือเดินเล็ม 1 ถึง 4 ก้าว ยืนพัก หรือหันซ้ายขวาแบบเดิม */
  function decide(m,now){const a=m.ai,boss=isBoss(m.k),r=Math.random(),C=MAI.cfg;a.since=now;
@@ -957,7 +957,7 @@ try{
     if(S.hp<=0)die('เจ้าถูก'+MD[m.k].n+'สังหาร');else say(B.hit+' '+dm+' เหลือ '+Math.floor(S.hp))}
    else say('หลบ'+B.n+'พ้น')}}
  /* รีเซ็ตอสูรที่บั๊กกลับจุดเกิด (State Machine กันค้าง) */
- function resetMon(m,why){occDel(m);const c=freeCell(m,m.home)||m.home;m.x=c[0];m.y=c[1];m.hp=((isBoss(m.k)||m.sbid)&&Number.isFinite(m.hp)&&m.hp>0&&((m.myd||0)>0||(m.shr||0)>0))?m.hp:MD[m.k].hp;m.ag=0;m.ai=newAI(m);occSet(m);MAI.resets++;bugLog('อสูร','รีเซ็ต '+MD[m.k].n+' กลับจุดเกิด เพราะ'+why,{z:m.z})}
+ function resetMon(m,why){occDel(m);const c=freeCell(m,m.home)||m.home;m.x=c[0];m.y=c[1];m.hp=((isBoss(m.k)||m.sbid||m.pws)&&Number.isFinite(m.hp)&&m.hp>0&&((m.myd||0)>0||(m.shr||0)>0))?m.hp:MD[m.k].hp;m.ag=0;m.ai=newAI(m);occSet(m);MAI.resets++;bugLog('อสูร','รีเซ็ต '+MD[m.k].n+' กลับจุดเกิด เพราะ'+why,{z:m.z})}
  function sanity(m,now){const a=m.ai;if(!Number.isFinite(m.x)||!Number.isFinite(m.y)||!Number.isInteger(m.x)||!Number.isInteger(m.y)||!Number.isFinite(m.hp))return resetMon(m,'ค่าตำแหน่งหรือเลือดเสีย'),false;
   const z=zoneAt(m.x,m.y);if(!z||z.id!==m.z)return resetMon(m,'ออกนอกเขตแผนที่'),false;
   if(!inTerr(m,m.x,m.y)){const R=terrOf(m);const far=!R.some(r=>m.x>=r[0]-2&&m.x<=r[2]+2&&m.y>=r[1]-2&&m.y<=r[3]+2);if(far&&a.st!=='ret')return resetMon(m,'ออกนอกอาณาเขตของตัวเอง'),false}
@@ -966,7 +966,7 @@ try{
   if(!['idle','walk','turn','chase','ret','flee','dead'].includes(a.st))return resetMon(m,'สถานะไม่ถูกต้อง '+a.st),false;return true}
  function think(m,now){const a=m.ai,d0=MD[m.k],boss=isBoss(m.k),spd=MSPD[m.k]||500;
   if(m.stun&&now<m.stun){a.t=m.stun;return}
-  if(!boss&&!m.tmp&&a.st!=='chase'&&a.st!=='ret'&&a.st!=='flee'&&Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}/* จุดตั้งหลักตามตัวอสูรที่เดินเตร่ (รอบที่ 13) ไล่ได้ไม่เกิน 24 ก้าวจากจุดที่เริ่มไล่แล้วถอยกลับ เกิดใหม่ใกล้ที่ตาย */
+  if(!boss&&!m.tmp&&!m.pws&&a.st!=='chase'&&a.st!=='ret'&&a.st!=='flee'&&Array.isArray(m.home)){m.home[0]=m.x;m.home[1]=m.y}/* จุดตั้งหลักตามตัวอสูรที่เดินเตร่ (รอบที่ 13) ไล่ได้ไม่เกิน 24 ก้าวจากจุดที่เริ่มไล่แล้วถอยกลับ เกิดใหม่ใกล้ที่ตาย */
   const zp=zoneAt(S.x,S.y),same=zp&&zp.id===m.z&&S.hp>0,d=same?Math.hypot(S.x-m.x,S.y-m.y):1e9;
   /* กระต่าย: ถูกตีแล้วหนี */
   if(passiveMon(m.k)){if(m.hitT&&now-m.hitT<1500&&a.st!=='flee'){a.st='flee';a.flee=ri(3,5)}
@@ -1019,7 +1019,7 @@ try{
    if(m.ai&&m.ai.st==='walk')walkers++;else stand++});
   ['re','rw','rn','rs'].forEach(id=>{const n=MS.filter(m=>m.z===id&&m.k==='rab'&&!m.prx).length;if(n!==100)o.push('ทุ่ง '+id+' มีกระต่าย '+n+' ตัว ต้องมี 100')});
   if(MAI.err)o.push('AI อสูร: เคยผิดพลาด '+MAI.err+' ครั้ง');if(Date.now()-MAI.last>3000)o.push('AI อสูร: ตัวคิดหยุดทำงาน');
-  MS.forEach(m=>{const r=MD[m.k]&&MD[m.k].rng;if(r!=null&&!(r>=1.5&&r<=((BOSSREQ[m.k]||BOSSES.includes(m.k))?30:12)))o.push('AI อสูร: ระยะโจมตีผิดปกติ '+m.k)});
+  MS.forEach(m=>{const r=MD[m.k]&&MD[m.k].rng;if(r!=null&&!(r>=1.5&&r<=((BOSSREQ[m.k]||BOSSES.includes(m.k)||MD[m.k].pwboss)?30:12)))o.push('AI อสูร: ระยะโจมตีผิดปกติ '+m.k)});
   if(S.fear&&S.fear-Date.now()>5000)o.push('หวาดกลัว: ค้างนานผิดปกติ');return o.slice(0,8)});
  /* ===== รอบที่ 13: ตัวตรวจ roamSpread (อสูรเดินเตร่จริง ไม่ค้าง จุดหมายถูกต้อง) กับ roamBudget (ตัวคิดไม่กินเครื่อง ไม่ตกค้างงาน)
     ลงทะเบียนใน CHK (ทุก 4 วินาทีวนทีละตัว), selfCheck และ Shift+F8 ผ่าน __R5DGH, watchdog ผ่าน __R5FXH ===== */
