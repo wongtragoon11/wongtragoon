@@ -143,7 +143,7 @@ class Engine {
   // ---------- เขียน ----------
   // rawOps: [{p: ทางเดิน (ข้อความหรือรายการ), v: ค่า}] ทำพร้อมกันทั้งหมดหรือไม่ทำเลย opt.admin = ข้ามกฎ (ใช้กับการนำเข้าข้อมูลและงานดูแลของเซิร์ฟเวอร์เอง)
   write(auth, rawOps, opt) {
-    const now = this.now(), ops = [];
+    const now = this.now(); let ops = [];
     for (const o of rawOps) { const p = parsePath(o.p); const cur = hasIncr(o.v) ? this.store.get(p) : null; ops.push({ p, v: normVal(o.v, now, cur, p.length) }); }
     for (let i = 0; i < ops.length; i++) for (let j = 0; j < ops.length; j++) if (i !== j && isPrefix(ops[i].p, ops[j].p)) throw new BadReq('invalid_update', 'ทางเดินในคำสั่งเดียวกันซ้อนทับกัน');
     if (!(opt && opt.admin)) {
@@ -152,6 +152,7 @@ class Engine {
       if (bad) { this.stats.denied++; const e = new BadReq('permission_denied', 'ไม่มีสิทธิ์เขียน'); e.at = bad.at.join('/'); e.why = bad.why; if (this.onDeny) this.onDeny(auth, (opt && opt.od ? 'od ' : 'write ') + ops.map(o => o.p.join('/')).join(','), e.at, e.why); throw e; }
     }
     if (opt && opt.dry) return true;
+    if (this.pre && !(opt && (opt.admin || opt.od))) { ops = this.pre(ops, auth); if (!ops.length) return true; } // รอบ 287 ผู้ตัดสิน (fight.js): รับคำสั่งแล้วแต่ไม่เกิดผลเมื่อผิดกติกา
     for (const op of ops) op.o = (op.v !== null && typeof op.v === 'object' && this.upViews(op.p)) ? (opt && opt.prev !== undefined && ops.length === 1 ? opt.prev : this.store.get(op.p)) : undefined; // ค่าเก่า ใช้หาส่วนที่เปลี่ยนจริง (อ่านเฉพาะเมื่อมีเครื่องฟังช่องนั้นหรือช่องแม่)
     this.store.apply(ops);
     this.stats.writes++; if (this.onWrite) this.onWrite(ops, auth);
