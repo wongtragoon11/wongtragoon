@@ -53,10 +53,8 @@ WantedBy=multi-user.target
 EOF
 cat > /etc/cron.daily/ipo-thai-backup <<'EOF'
 #!/bin/sh
-# สำรองฐานข้อมูลเซิร์ฟเวอร์ไทยทุกวัน เก็บ 14 วัน
-f=/var/backups/ipo-thai/game-$(date +%Y%m%d).db
-[ -f /var/lib/ipo-thai/game.db ] && sqlite3 /var/lib/ipo-thai/game.db ".backup '$f'" && gzip -f "$f"
-find /var/backups/ipo-thai -name 'game-*.db.gz' -mtime +14 -delete
+# สำรองฐานข้อมูลเซิร์ฟเวอร์ไทยทุกวัน เก็บ 14 วัน ตัวงานอยู่ในคลัง (รอบ 271)
+exec bash /opt/ipo-thai/repo/server/deploy/backup-daily.sh
 EOF
 chmod 755 /etc/cron.daily/ipo-thai-backup
 systemctl daemon-reload; systemctl enable -q ipo-thai; T0=$(date +%s%N); systemctl restart ipo-thai
@@ -75,3 +73,5 @@ for i in $(seq 1 20); do curl -fsS --max-time 3 http://127.0.0.1:8787/status >/d
 echo "ในเครื่อง: $(curl -fsS --max-time 5 http://127.0.0.1:8787/status | cut -c1-160)"
 ok=0; for i in $(seq 1 30); do if curl -fsS --max-time 8 "https://$HOST/status" >/dev/null 2>&1; then ok=1; break; fi; sleep 4; done
 if [ "$ok" = 1 ]; then echo "ผ่าน: https://$HOST/status ตอบแล้ว"; else echo "ยังไม่ผ่าน: https://$HOST/status ยังไม่ตอบ"; journalctl -u caddy -n 25 --no-pager | cut -c1-220; exit 1; fi
+echo "== 8 ไฟล์สำรองบนเครื่อง"
+if [ -n "$(find /var/backups/ipo-thai -maxdepth 1 -name 'game-*.db.gz' -mmin -1200 -size +1M 2>/dev/null | head -1)" ]; then echo "มีไฟล์สำรองใน 20 ชั่วโมงแล้ว"; else timeout 600 bash /opt/ipo-thai/repo/server/deploy/backup-daily.sh || { echo "ไม่ผ่าน: สำรองบนเครื่องไม่สำเร็จ บริการทำงานตามปกติ"; exit 1; }; fi

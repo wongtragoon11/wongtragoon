@@ -127,6 +127,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
 }
+// รอบ 272 ข่าวใหม่ขึ้นไปอยู่บนสุดเสมอ ชุดทดสอบของรอบเก่าจึงห้ามคาดว่าข่าวตัวเองอยู่บนสุดของทั้งหมด ต้องยอมข่าวรอบใหม่กว่า (B270 แก้ชุดรอบ 269 แล้วเกิดซ้ำเป็น B272-03)
+{ const bad = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /\btop\b[^\n]{0,40}===\s*'r\d{3}'/.test(t) && !/\+m\[1\]\s*(>|<|<=|>=)\s*\d{3}/.test(t) });
+  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
 // รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
 { const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
   ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
@@ -175,5 +178,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   ok('คิวแชทส่งห่างกว่าช่วงที่กฎฐานข้อมูลบังคับอย่างน้อย 0.1 วินาที ทั้งแชทโลกและแชทแมพ และข้อความแชททุกท่อนเข้าคิว (B271-01)', lw > 0 && lm > 0 && gap('w') >= lw + 100 && gap('m') >= lm + 100 && /chatSplit\(text,max\)\.forEach\(p=>\{if\(c9\.q\.length<30\)c9\.q\.push/.test(SG) && !/\(w\?sendW:send\)\(p\)/.test(SG), 'กฎ ' + lw + ' ' + lm + ' คิว ' + gap('w') + ' ' + gap('m'));
   ok('ข้อความส่วนตัวใช้ช่องหมุนเวียน ไม่ใช้ช่องเดียวต่อคู่ กฎรับเฉพาะช่องที่ขึ้นต้นด้วยรหัสของผู้ส่งเอง (B271-03)', /for\(const p of chatSplit\(text,120\)\)await pmPut\(to\.id,/.test(SG) && /const id=pmFrom\(key\);/.test(SG) && RU.pm.$to.$from['.write'].includes("$from.beginsWith(auth.uid + '_') && $from.matches(/_[0-4][0-9]$/)"));
   ok('ประกาศปราบราชันอสูรส่งข้อความเดียวต่อคน (B271-02) และด่านมีชุดรอบ 271', /PB\.ann=\[t\];HOOK\.wAnn\(t\)/.test(WS) && (WS.match(/HOOK\.wAnn\(/g) || []).length === 1 && G1.includes('r271/t_chat271.js')); }
+// รอบ 271 ตัวตรวจบนเซิร์ฟเวอร์และตัวสำรองรายวันบนเครื่อง (server/README.md)
+{ const IN = rd('server/deploy/install.sh'), BD = rd('server/deploy/backup-daily.sh').split('\n').filter(l => !/^\s*#/.test(l)).join('\n'), WA = rd('server/src/watch.js'), SV = rd('server/src/server.js'), G2 = rd('tools/gate.js');
+  ok('ตัวสำรองรายวันบนเครื่องถ่ายสำเนาด้วย snap-live.sh (VACUUM INTO) ห้ามใช้คำสั่ง .backup ของ sqlite3 ที่ไม่มีวันจบเมื่อผู้เล่นเขียนตลอด (B271-04)', /backup-daily\.sh/.test(IN) && !/\.backup /.test(IN) && /snap-live\.sh/.test(BD) && !/\.backup|sqlite3/.test(BD) && /VACUUM INTO/.test(rd('server/deploy/snap-live.sh')));
+  ok('ตัวตรวจบนเซิร์ฟเวอร์: ข้อความที่ออกหน้าสถานะผ่านตัวกรอง label ทุกจุด ไม่มีข้อความดิบ และด่านมีชุดทดสอบ', (WA.match(/label\(h\.e\.m, h\.u\)/g) || []).length === 2 && !/o: \{[^\n]*h\.e\.m[^,)]*[}\]]/.test(WA.replace(/label\(h\.e\.m, h\.u\)/g, '')) && /watch: S\.watch \? S\.watch\.status\(\) : null/.test(SV) && G2.includes('server/test/t_watch271.js')); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);
