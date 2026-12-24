@@ -1886,7 +1886,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
      if(Math.random()<.5){const b=fishRoll();add(b,1,'fcat');t+=' และติดมาอีกตัว '+I[b].n}fx54('pwcatch');try{save()}catch(e){}say(t+' จากบ่อตกปลาวิญญาณ')}catch(e){PA.err++}},4000+Math.floor(Math.random()*4001));return}
   if(k==='ore'){const ck='pwore'+w.ai,l=cdLeft(ck,1200000);if(l)return say(w.n.replace(/ \(.*$/,'')+' เพิ่งขุดไป ขุดได้อีกใน '+tm(l));if(PA.busy)return;PA.busy=1;const x0=S.x,y0=S.y;
    fx54('pwmine');say('เหวี่ยงจอบขุดสายแร่วิญญาณ');setTimeout(()=>{PA.busy=0;try{if(!inFld2()||Math.hypot(S.x-x0,S.y-y0)>3)return say('เจ้าเดินออกจากสายแร่ ขุดไม่เสร็จ');if(cdLeft(ck,1200000))return;cdSet(ck);
-     const t=pwTier(),L=OREQ[t].map(a=>{if(!I[a[0]])return '';const q=Math.round((a[1]+Math.floor(Math.random()*2))*1.5);add(a[0],q,'poro,'+t);return I[a[0]].n+' '+q}).filter(Boolean);
+     const t=pwTier(),L=OREQ[t].map(a=>{if(!I[a[0]])return '';const q=Math.round((a[1]+Math.floor(Math.random()*2))*1.5);add(a[0],q,'poro,'+t);const m2=HOOK.jdB&&HOOK.jdB('mn');if(m2)add(a[0],q,'por2,'+t);/* รอบ 294 พลั่วมังกร */return I[a[0]].n+' '+(m2?q*2:q)}).filter(Boolean);
      let x='';if(Math.random()<.35){const T2=STT[t],n=Math.max(1,Math.round(T2[1]*.45));mny('pore,'+t,()=>{S[T2[0]]=Math.max(0,Math.floor(Number(S[T2[0]])||0))+n});x=' และพบหินวิญญาณดิบ '+n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')}
      try{save()}catch(e){}say('ขุดสายแร่วิญญาณได้ '+L.join(' ')+x)}catch(e){PA.err++}},1500);return}
   if(k==='fruit'){const ck='pwfru'+w.ai,l=cdLeft(ck,1800000);if(l)return say(w.n.replace(/ \(.*$/,'')+' ยังไม่ออกผล เก็บได้อีกใน '+tm(l));cdSet(ck);
@@ -2917,7 +2917,7 @@ try{(()=>{
     say('พบหีบสมบัติ ได้ '+L.join(' ')+' และ '+s+' สมบัติที่นี่ '+tr.length+' จาก '+p.tr.length);if(!p.city)chkDone(p)})})}
  const OREY=[[['rock',2],['ore',2]],[['ore',3],['rock',2]],[['gold_ore',3]],[['gold_ore',5]],[['gold_ore',8]],[['gold_ore',12]]];
  function mine(w){const o=st(),now=Date.now(),last=+o.ore[w.nlore]||0;if(now-last<1200000)return say('เพิ่งขุดไป ขุดได้อีกใน '+Math.ceil((1200000-(now-last))/60000)+' นาที');if(NL.busy)return;NL.busy=1;const p=PM[w.z],t=Math.min(5,Math.floor(p.min/10));
-  fx('nlmine');say('เหวี่ยงจอบขุดสายแร่');T(1500,()=>{NL.busy=0;o.ore[w.nlore]=Date.now();const L=OREY[t].map(a=>{if(I[a[0]]){const q=a[1]+Math.floor(Math.random()*2);add(a[0],q,'nlmn,'+t);return I[a[0]].n+' '+q}return ''}).filter(Boolean);
+  fx('nlmine');say('เหวี่ยงจอบขุดสายแร่');T(1500,()=>{NL.busy=0;o.ore[w.nlore]=Date.now();const L=OREY[t].map(a=>{if(I[a[0]]){const q=a[1]+Math.floor(Math.random()*2);add(a[0],q,'nlmn,'+t);const m2=HOOK.jdB&&HOOK.jdB('mn');if(m2)add(a[0],q,'nlm2,'+t);/* รอบ 294 พลั่วมังกร */return I[a[0]].n+' '+(m2?q*2:q)}return ''}).filter(Boolean);
    let x='';if(Math.random()<.35){x=' และพบหินวิญญาณดิบปนอยู่ ได้ '+giveSt(t,.3)}sv();say('ขุดสายแร่ได้ '+L.join(' ')+x)})}
  /* ---------- Enter: ขุดแร่ ขุดสมบัติ ---------- */
  {const oe=A.enter;A.enter=function(){try{if(!PEND&&mode==='play'&&S.hp>0){const z=zoneAt(S.x,S.y);if(z&&PM[z.id]){const p=PM[z.id];
@@ -3648,7 +3648,7 @@ try{(()=>{
  const txStart=(u,perm)=>{const w=why(u);if(w)return say(fName(u)+' รับทัณฑ์ไม่ได้ '+w);const p=posOf(u),l=U.lv(u),T0=TRIB[l];
   Object.assign(TX,{on:1,u,ph:'prep',i:-1,n:T0.b,x:p.x,y:p.y,z:p.z,T:T0,t1:Date.now()+TR_PREP,rem:0,help:0,heal:0,rd:ready(u),perm:perm?1:0,ox:S.x,oy:S.y});S.trx84={id:U.id(u),d:day(),l};sv();
   txSay((perm?'เจ้าอนุญาตให้':'ความพร้อมเต็ม ')+fName(u)+' เตรียมรับ'+T0.n+' '+T0.b+' สาย อีก 5 นาทีเมฆทัณฑ์จะรวม เขาต้องอยู่ตรงนี้ เจ้าต้องยืนอยู่ไม่เกิน 6 ก้าว ขยับออกไปตอนนี้ทัณฑ์ถูกยกเลิก สายฟ้าไม่ต้องรวมพลัง ฟาดต่อกันทุก 4 วินาที เขาปล่อยพลังสู้สายฟ้าและโคจรปราณรักษาตัวเองได้เอง ระหว่างรอแต่ละสาย ใช้วิชาโจมตีสู้สายฟ้าช่วยเขาได้อีก ลดความแรงสูงสุด 60 เปอร์เซ็นต์ ใช้วิชารักษาฟื้นเลือดให้เขาได้'+(TX.rd<100?' ความพร้อม '+TX.rd+'% สายฟ้าจะแรงกว่าปกติ':''))};
- const pin84=u=>{try{if(!u)return;if(u.pet){const o=window.__PET&&window.__PET.o;if(o&&S.petOut===u.o.id&&!o.hid){o.x=TX.x;o.y=TX.y}}else{const w=W.find(q=>q.npc==='psfol'&&q.fo&&String(q.n).indexOf(' '+u.o.n+' ')>=0);if(w){w.x=TX.x;w.y=TX.y}}}catch(e){}};/* รอบ 96: ผู้รับทัณฑ์ (สัตว์อสูร ผู้อาวุโส ศิษย์) ถูกตรึงไว้ที่จุดรับทัณฑ์ เดินเองไม่ได้ ทัณฑ์จึงไม่ถูกยกเลิกเพราะเขาขยับ */
+ const pin84=u=>{try{if(!u)return;if(u.pet){const o=window.__PET&&window.__PET.o;if(o&&S.petOut===u.o.id&&!o.hid){o.x=TX.x;o.y=TX.y}}else if(window.__PSX&&window.__PSX.pin)window.__PSX.pin(u.o.n,TX.x,TX.y,TX.z)}catch(e){}};/* รอบ 96: ผู้รับทัณฑ์ (สัตว์อสูร ผู้อาวุโส ศิษย์) ถูกตรึงไว้ที่จุดรับทัณฑ์ เดินเองไม่ได้ ทัณฑ์จึงไม่ถูกยกเลิกเพราะเขาขยับ */
  const txCancel=(why2,cd)=>{const u=TX.u;TX.on=0;delete S.trx84;if(u&&cd)u.o.tc84=Date.now()+TR_CD;sv();txSay(fName(u)+' '+why2)};
  const txEnd=ok=>{const u=TX.u,o=u.o,l=U.lv(u),need0=U.need(u);TX.on=0;delete S.trx84;
   if(ok){if(u.pet){o.rm=Math.min(R.length-1,l+1);o.xp=Math.max(0,o.xp-need0)}else{o.st84=Math.min(R.length-1,l+1);o.xp84=Math.max(0,o.xp84-need0)}if(l>=49)o.td84=day();try{setHp(u,uMx(u))}catch(e){}
@@ -4497,8 +4497,8 @@ try{(()=>{
   if(MORT.includes(o.role))return Math.max(b,Math.min(b+4,12));if(o.role==='guard')return Math.max(b,Math.min(b+6,headSt(z)-1));return Math.max(b,Math.min(b+8,headSt(z)-2,58))};
  const RAT=st=>{st=Math.max(0,st|0);if(st<R.length)return R[st];const k=Math.pow(1.6,st-R.length+1);return R[R.length-1].map(v=>v*k)};
  const nStat=(st,eq)=>{const r=RAT(st),q=eq>0&&Number.isFinite(eq)?eq:1;return{atk:r[0]*q,mhp:r[1]*q,mqi:r[2]*q,def:(5+st*3)*q,bm:1+Math.min(2,st/30)}};/* วิชาที่ผู้ฝึกตนขั้นนั้นมักเรียนได้ ตัวคูณขึ้นช้าๆ ถึงสามเท่าที่ขั้น 60 เท่ากับเพดานของผู้เล่น */
- const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi)};
- const myPow=()=>POW123(atk(),defn(),mhp(),mqi());
+ const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi,st)};
+ const myPow=()=>POW123(atk(),defn(),mhp(),mqi(),S.step);
  const RINC={fish:30,trader:60,inn:45,flower:25,courier:20,miner:40,shipw:40,guard:50,elder:70,hunter:55,explorer:50,lore:25,disciple:35,rogue:30};
  const aInc=(o,st)=>(RINC[o.role]||(isEld(o)?120:40))*Math.pow(1+st,1.5);
  const pillP=st=>270*Math.pow(1+st,1.5),healP=st=>45*Math.pow(1+st,1.5);

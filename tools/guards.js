@@ -17,10 +17,13 @@ const bare = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''
 // ---------- นับจากโค้ดจริง ----------
 function scan() {
   const o = new Map(), bad = [];
+  // รอบ 295: ส่วนเก่าที่ซ่อมจากไฟล์ system-keeper.js (หรือซ่อมที่อื่น หรือเป็นข้อมูลคงที่) เลขส่วนอยู่ในคำอธิบายของไฟล์นั้น ส่วนเก่าที่มีตัวตรวจแต่ไม่มีตัวซ่อมต้องอยู่ในรายชื่อครบ
+  const KF = 'src/game/system-keeper.js', cov = new Set(fs.existsSync(path.join(R, KF)) ? [...rd(KF).matchAll(/^ {3}(?:ซ่อมแทนส่วน|ซ่อมที่อื่นอยู่แล้ว|ข้อมูลคงที่[^:\n]*):([^\n]*)$/gm)].flatMap(m => m[1].match(/\b\d{6}\b/g) || []) : []); // ไม่ใส่เป็นชนิดใหม่ในบัญชีล็อก ตัวล็อกที่อยู่บน main ไม่รู้จัก จะฟ้องว่าหาย (B295-06) ถอดเลขส่วนออกจากรายชื่อก็ไม่ผ่านอยู่แล้วที่ข้อ มีตัวตรวจแต่ไม่มีตัวซ่อม
   for (const f of ls('src/game')) for (const m of rd('src/game/' + f).matchAll(/\/\/#region \[game (\d+)\][^\n]*\n([\s\S]*?)\/\/#endregion/g)) {
     const c = bare(m[2]), a = [cnt(c, /\bCHK\.push\(/g), cnt(c, /__R5FXH\b[^;\n]{0,40}?\.push\(/g), cnt(c, /__R5DGH\b[^;\n]{0,40}?\.push\(/g)], msg = cnt(c, /\b(?:o|is|fx)\.push\(/g) + (/function watchdog\(/.test(c) ? cnt(c, /\bfx\(['"]/g) : 0);
     if (a[0] + a[1] + a[2]) o.set('game ' + m[1], [a[0], a[1], a[2], msg]);
     for (const g of c.matchAll(/\bgrd\(\{\s*id:\s*'([a-z0-9_]+)'/g)) o.set('grd ' + g[1], [1]);
+    if (+m[1] <= NEW && a[0] && !a[1] && !/function watchdog\(/.test(c) && !cov.has(m[1])) bad.push('ส่วนเก่าของเกม ' + m[1] + ' (' + f + ') มีตัวตรวจแต่ไม่มีตัวซ่อม เพิ่มตัวซ่อมในส่วนนั้นหรือใน system-keeper.js');
     if (+m[1] > NEW && a.some(n => !n)) bad.push('ส่วนใหม่ของเกม ' + m[1] + ' (' + f + ') ขาด' + ['ตัวตรวจ CHK', 'ตัวซ่อม __R5FXH', 'ตัวตรวจตอนเริ่ม __R5DGH'].filter((x, i) => !a[i]).join(' และ'));
   }
   for (const d of ['core', 'systems']) for (const f of ls('src/modern/' + d)) {

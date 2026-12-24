@@ -33,6 +33,8 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" /home/claude/wongtragoon
           npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
           npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error
+          # ffmpeg เหมือนใน gate.yml ขาดแล้วชุดวัดความดังตกทุกเครื่องทั้งที่เกมไม่เสีย (B294-11)
+          if grep -Eq 't_amb242|precheck' <<< "$GITHUB_REF_NAME"; then npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error @ffmpeg-installer/linux-x64@4.1.0; sudo ln -sf /opt/npm-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg /usr/local/bin/ffmpeg; ffmpeg -version | head -n 1; fi
       - name: รันชุดที่เลือก
         run: node tools/gate.js --only "${GITHUB_REF_NAME##*/}"
       - name: พิมพ์รายละเอียดของข้อที่ตก

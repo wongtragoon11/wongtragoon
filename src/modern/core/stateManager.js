@@ -24,11 +24,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   noodle:{n:'บะหมี่ถ้วย ยังไม่ได้เติมน้ำร้อน',u:'ถ้วย',mx:20},noodleh:{n:'บะหมี่ถ้วย เติมน้ำร้อนแล้ว',u:'ถ้วย',mx:5},bread:{n:'ขนมปังไส้สังขยา',u:'ชิ้น',mx:20},chips:{n:'มันฝรั่งทอดกรอบ',u:'ซอง',mx:20},fruit:{n:'ฝรั่งตัดแต่งพร้อมทาน',u:'ถ้วย',mx:10}};
  /* รอบ 218 (ผู้บงการสั่ง 11 ธ.ค. 2569 "ต้องมีของมาเยอะๆ"): ของชุดใหม่มาจากตารางสินค้ากลาง (systems/goodsSystem.js ลงทะเบียนก่อนไฟล์นี้) ของเดิมข้างบนไม่ถูกแทน รหัสซ้ำกับของเดิมถูกข้ามและตัวตรวจของตารางสินค้าฟ้อง */
  try{const GD=MW.sys.goods;if(GD&&GD.CAT)GD.ORD.forEach(k=>{const c=GD.CAT[k];if(!MWI[k])MWI[k]={n:c.n,u:c.u,mx:c.mx}})}catch(e){MW.er('state','รับของจากตารางสินค้ากลาง',e)}
- const BAG0=()=>({phone:1,wallet:1}),CASH0=15000,/* รอบ 213: ผู้บงการสั่ง 7 ธ.ค. 2569 12:25 เงินตั้งต้น 15,000 บาท (เดิม 1,000) */IDRX=/^[a-z][a-z0-9_]{0,23}$/,BQ=9999,BN=64;
+ const BAG0=()=>({phone:1,wallet:1}),CASH0=15000,/* รอบ 213: ผู้บงการสั่ง 7 ธ.ค. 2569 12:25 เงินตั้งต้น 15,000 บาท (เดิม 1,000) */IDRX=/^[a-z][a-z0-9_]{0,23}$/,BQ=9999,KB0=60,BMX=5,BN=304;/* รอบ 294 กระเป๋าเป้ของร้านหยก: BN และ BMX คือเพดานของข้อมูลที่ถือว่าถูก ใช้ค่าของใบใหญ่สุดเสมอ ขนาดที่ซื้อยังโหลดไม่เสร็จของจึงไม่หาย แค่ใส่เพิ่มไม่ได้ชั่วคราว จำนวนที่ใส่เพิ่มได้จริงดูที่ ST.kmax กับ ST.mxOf */
  const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
- const bagOk=v=>isObj(v)&&Object.keys(v).length<=BN&&Object.keys(v).every(k=>IDRX.test(k)&&Number.isInteger(v[k])&&v[k]>=0&&v[k]<=(MWI[k]?MWI[k].mx:BQ));
+ const mxV=k=>MWI[k]?(MWI[k].mx>=10?MWI[k].mx*BMX:MWI[k].mx):BQ,bagLv9=()=>{try{const n=HOOK.jdBag?HOOK.jdBag():0;return Number.isInteger(n)&&n>0&&n<=4?n:0}catch(e){return 0}};
+ const bagOk=v=>isObj(v)&&Object.keys(v).length<=BN&&Object.keys(v).every(k=>IDRX.test(k)&&Number.isInteger(v[k])&&v[k]>=0&&v[k]<=mxV(k));
  /* ซ่อมกระเป๋า: ไม่ใช่ก้อนข้อมูลเลย ใช้ของตั้งต้น / ก้อนข้อมูลที่ถูกบางส่วน เก็บทุกชนิดที่จำนวนเป็นตัวเลข ปัดให้อยู่ในช่วง ทิ้งเฉพาะรหัสเสียและจำนวนที่ไม่ใช่ตัวเลข (ไม่เติมของตั้งต้นให้กระเป๋าที่ผู้เล่นใช้ของหมดเอง) */
- const bagFix=v=>{if(!isObj(v))return BAG0();const o={};Object.keys(v).filter(k=>IDRX.test(k)).slice(0,BN).forEach(k=>{const q=v[k];if(typeof q!=='number'||!Number.isFinite(q))return;o[k]=Math.max(0,Math.min(MWI[k]?MWI[k].mx:BQ,Math.round(q)))});return o};
+ const bagFix=v=>{if(!isObj(v))return BAG0();const o={};Object.keys(v).filter(k=>IDRX.test(k)).slice(0,BN).forEach(k=>{const q=v[k];if(typeof q!=='number'||!Number.isFinite(q))return;o[k]=Math.max(0,Math.min(mxV(k),Math.round(q)))});return o};
  const SCH={
   v:{t:'int',min:1,max:9,d:()=>1,n:'รุ่นของข้อมูล',fd:1},/* fd = ค่าเสียใช้ค่าเริ่มต้นเสมอ (ไม่ปัดรุ่นขึ้นเป็นรุ่นที่ยังไม่มี) */
   first:{t:'time',d:()=>sNow(),n:'เวลาที่มาถึงครั้งแรก'},
@@ -112,6 +113,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  ST.has=()=>isObj(S.mw);
  ST.get=k=>ST.has()?S.mw[k]:undefined;
  ST.MWI=MWI;ST.CASH0=CASH0;ST.BAG0=BAG0;ST.BN=BN;/* รอบ 218: ร้านถามเพดานจำนวนชนิดของในกระเป๋า */
+ /* รอบ 294: ใส่ของเพิ่มได้กี่ชนิด และชนิดละกี่ชิ้น ตามขนาดกระเป๋าเป้ที่ซื้อ ทุกที่ที่ใส่ของเข้ากระเป๋าต้องถามสองตัวนี้ ห้ามใช้ BN หรือ MWI.mx ตรงๆ */
+ const BG=()=>{try{return HOOK.jdBagT?HOOK.jdBagT():null}catch(e){return null}};
+ ST.kmax=()=>{const g=BG(),n=g?g.K[bagLv9()]:KB0;return Number.isInteger(n)&&n>=KB0&&n<=BN-4?n:KB0};
+ ST.mxOf=k=>{const a=MWI[k];if(!a)return BQ;const g=BG(),m=g?g.M[bagLv9()]:1;return a.mx>=10&&Number.isInteger(m)&&m>=1&&m<=BMX?a.mx*m:a.mx};
  ST.bagList=()=>{const b=ST.has()?S.mw.bag:null;return bagOk(b)?Object.keys(b).filter(k=>b[k]>0).map(k=>[k,b[k]]):[]};/* อ่านอย่างเดียว แก้ของในกระเป๋าต้องผ่าน ST.tx */
  ST.set=(k,v)=>{if(!SCH[k]){ST.rej++;MW.er('state','ตั้งค่าช่องที่ไม่มีในสคีมา '+k);return false}if(!ST.has()){ST.rej++;return false}
   if(!okv(k,v)){ST.rej++;MW.er('state','ปฏิเสธค่าเสีย '+k+' '+String(v).slice(0,24));return false}S.mw[k]=v;return true};
@@ -119,6 +124,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   TXY='';try{if(fn(d)===false){ST.rb++;return false}}catch(e){ST.rb++;MW.er('state','ธุรกรรม',e);return false}
   if(!isObj(d)||auditO(d,false)){ST.rb++;MW.er('state','ธุรกรรมถูกยกเลิกทั้งชุด มีค่าเสีย');return false}
   {const w9=TXY,b9=S.mw.bag;TXY='';if(d.cash!==S.mw.cash)mny(w9||'zmw',()=>{S.mw=d});else S.mw=d;ilMw(b9,d.bag,w9||'zmw')/* รอบ 284: ของในกระเป๋าเปลี่ยนด้วยเหตุเดียวกัน */}ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
+ /* รอบ 294 เครื่องดื่มขยันของร้านหยก: ค่าจ้างก้อนที่สองเท่ากับก้อนแรก เป็นรายการของตัวเองในสมุดเงิน (mwkb) งานที่จ่ายติดกันรวมบอกครั้งเดียว ทุกที่ที่จ่ายค่าจ้างเรียกหลังจ่ายสำเร็จแล้ว */
+ const WG={sum:0,t:0,n:0};ST.WG=WG;
+ ST.wage2=(src,amt)=>{try{amt=Math.floor(+amt||0);src=String(src||'').split(',')[0];if(!(amt>0)||!/^[a-z]{2,8}$/.test(src)||!HOOK.jdB||!HOOK.jdB('wk')||!ST.has())return 0;
+  const ok=ST.tx(d=>{ST.why('mwkb,'+src+','+amt);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt)},true);if(!ok){MW.er('state','จ่ายค่าจ้างก้อนที่สองไม่สำเร็จ '+amt);return 0}
+  WG.n++;WG.sum+=amt;clearTimeout(WG.t);WG.t=setTimeout(()=>{const n=WG.sum;WG.sum=0;WG.t=0;if(n>0)MW.tell('เครื่องดื่มขยัน ได้เพิ่มอีก '+n.toLocaleString('en-US')+' บาท')},1500);return amt}catch(e){MW.er('state','ค่าจ้างก้อนที่สอง',e);return 0}};
  /* มาถึงครั้งแรก: สร้างข้อมูลตามค่าเริ่มต้น / ข้อมูลเสียทั้งก้อน (ไม่ใช่วัตถุ) ซ่อมเป็นค่าเริ่มต้น ไม่มีของผู้เล่นที่ถูกต้องอยู่ในก้อนที่เสียแบบนั้น */
  /* รอบ 207: เซฟที่สร้างก่อนมีช่องใหม่ (ช่องยังไม่มีเลย ไม่ใช่ค่าเสีย) เติมค่าเริ่มต้นให้ช่องนั้น คืนจำนวนช่องที่เติม */
  ST.mig=()=>{if(!ST.has())return 0;let f=0;KS.forEach(k=>{if(S.mw[k]===undefined){if(k==='cash')mny('mw0',()=>{const g9=cash9();S.mw.cash=g9!==null?g9:SCH.cash.d()});else{const b9=k==='bag'?bag9():null;S.mw[k]=b9||SCH[k].d();if(k==='bag'&&!b9)ilMw(null,S.mw.bag,'mw0')}f++}});if(f){ST.migN=(ST.migN||0)+f;MW.note('เติมช่องใหม่ของข้อมูลโลกปัจจุบันให้เซฟเดิม '+f+' ช่อง')}return f};

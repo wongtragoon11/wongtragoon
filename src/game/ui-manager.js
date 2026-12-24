@@ -714,6 +714,9 @@ daily=function(){const k=dayKey();let h=0;for(let i=0;i<DAILY_ANN.length;i++)h=(
 setInterval(()=>{try{if(S.dly&&S.dly!==dayKey())daily()}catch(e){}},30000);
 // ---------- ประกาศล่าสุด: แสดงเฉพาะรายการล่าสุด ส่วนเก่าอยู่ในบันทึกการอัพเดท ----------
 const newsLast=()=>NEWS.reduce((a,b)=>b.id>a.id?b:a);
+/* รอบ 294 (B294-08): เรียงเลขข่าวของทุกรอบตั้งแต่ 272 ที่ที่เดียว ข่าวรอบใหม่ต้องเลขสูงกว่าข่าวทุกข่าวของรอบเก่ากว่า โลกปัจจุบันลงข่าวรอบเก่าตอนผู้เล่นเข้าโลกนั้น จึงต้องเรียงซ้ำได้ตลอด
+   ข่าวที่หายไปใส่ชิ้นเดิมคืน ไม่สร้างใหม่ ตัวกวาดข้อมูลรอบ 201 จำชิ้นเดิมไว้ ได้ชิ้นใหม่มันจะฟ้องว่าข้อมูลเสียไปจนปิดเกม คืนจำนวนข่าวที่แก้ */
+const NWK=new Map(),newsFix=()=>{let mx=0,k=0;const L=[],has=new Set();for(const n of NEWS){if(!n)continue;const m=/^r(\d{3})/.exec(String(n.gd||'')),r=m?+m[1]:0;if(r>=272){L.push([r,n]);has.add(n.gd)}else if(Number.isFinite(n.id)&&n.id>mx)mx=n.id}NWK.forEach((n,g)=>{if(!has.has(g)){NEWS.push(n);L.push([+g.slice(1,4),n]);k++}});L.sort((a,b)=>a[0]-b[0]||(+a[1].id||0)-(+b[1].id||0));for(const x of L){const n=x[1];if(!(n.id>mx)||!Number.isFinite(n.id)){n.id=mx+10;k++}mx=n.id;NWK.set(n.gd,n)}return k};
 showNews=function(all){
  const seen=S.newsSeen||0,last=newsLast(),unread=NEWS.filter(n=>n.id>seen).length;
  if(!all&&!unread)return say('ไม่มีประกาศใหม่');
@@ -962,6 +965,8 @@ const CJB={};function chatJoin(kind,key,m){m=String(m==null?'':m);if(m.charAt(0)
 //#endregion [game 001610]
 
 //#region [game 001740] รอบที่ 37: บันทึกเหตุการณ์ทั้งหมด (ทุกข้อความขึ้นจอ เลื่อนอ่านได้ ไม่ถูกรวมหรือตัดทิ…
+/* รอบ 299 (ผู้เล่นขอ): ข้อความแต้มสงครามสำนักที่มาเองทุกวินาทีตอนล่า เป็นหมวดของตัวเองใน F6 และไม่แทรกตอนเปิดเมนู ข้อความจริงสร้างที่ swMsg ใน sect-npc-system.js */
+const WARMSG299=/^(?:ได้แต้มสงครามสำนัก|ทีมล่าอสูรได้ แต้มสงครามสำนัก) /;
 try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ์ทั้งหมด (ทุกข้อความขึ้นจอ เลื่อนอ่านได้ ไม่ถูกรวมหรือตัดทิ้ง) และ F6 ตั้งค่าปิดเสียงอ่านรายหมวด ปิดแล้วข้อความยังขึ้นในบันทึกเหมือนเดิม */
  const L0=document.getElementById('log');let LA=document.getElementById('logall');
  if(!LA&&L0){const h=document.createElement('div');h.textContent='บันทึกเหตุการณ์ทั้งหมด (เลื่อนอ่านได้ กดปุ่มอัญประกาศเข้าอ่านด้วยลูกศร ตั้งค่าเสียงอ่านกด F6)';h.style.cssText='font-size:.85em;opacity:.8;margin:4px 0 2px';h.setAttribute('aria-hidden','true');
@@ -970,9 +975,10 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
   LA.setAttribute('role','log');LA.setAttribute('aria-label','บันทึกข้อความ เลื่อนอ่านได้ ข้อความใหม่อยู่ล่างสุด');
   /* จอแสดงกล่องข้อความกล่องเดียว (บันทึกทั้งหมด) กล่องเดิมซ่อนจากสายตาแต่ตัวอ่านหน้าจอยังอ่านตามปกติ ข้อความจึงไม่ขึ้นซ้ำสองที่ */
   L0.style.cssText+=';position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;border:0;padding:0;margin:0'}
- const CAT=[['cmb','การโจมตี (เราตีอสูร อสูรตีเรา ทุกครั้ง)'],['loot','ของที่ได้ สังหาร และแต้มฝึกฝน'],['chat','แชท โลก แผนที่ ส่วนตัว สำนัก'],['join','ผู้เล่นเข้า ออก เข้าใกล้'],['fol','ผู้ติดตาม (ผู้ติดตามโจมตี สังหารอสูร ได้ของ ช่วยรักษา)'],['heal','การฟื้นเลือดและฟื้นปราณ (วิชาและโอสถ)'],['amb','เสียงรอบตัว (ได้ยินเสียง มีเสียง)'],['ship','เรือเหาะ (เกียร์ ผ่านสถานที่)']];
+ const CAT=[['cmb','การโจมตี (เราตีอสูร อสูรตีเรา ทุกครั้ง)'],['loot','ของที่ได้ สังหาร และแต้มฝึกฝน'],['war','แต้มสงครามสำนัก (ล่าเอง และทีมล่าอสูร)'],['chat','แชท โลก แผนที่ ส่วนตัว สำนัก'],['join','ผู้เล่นเข้า ออก เข้าใกล้'],['fol','ผู้ติดตาม (ผู้ติดตามโจมตี สังหารอสูร ได้ของ ช่วยรักษา)'],['heal','การฟื้นเลือดและฟื้นปราณ (วิชาและโอสถ)'],['amb','เสียงรอบตัว (ได้ยินเสียง มีเสียง)'],['ship','เรือเหาะ (เกียร์ ผ่านสถานที่)']];
  const kind=t=>{t=String(t||'');
   if(/เลือดเหลือน้อย|^เตือน |^อันตราย|ถูก.*สังหาร|ระบบตรวจพบ/.test(t))return'danger';if(/พลังรวม|^สวม|^ถอด/.test(t))return'sys';/* รอบ 124: ข้อความปุ่ม L ปุ่ม C และสวมถอดอุปกรณ์ มีคำว่า โจมตี ตามด้วยตัวเลข เดิมถูกนับเป็นหมวดต่อสู้ คนที่ปิดเสียงหมวดต่อสู้ใน F6 จึงกด L แล้วเงียบ สวมเกราะแล้วไม่บอกพลังรวม */
+  if(WARMSG299.test(t))return'war';
   if(FK>0||/^ผู้ติดตามโจมตี |^(ผู้อาวุโส|ศิษย์\S*|ผู้ติดตาม\S*) .*(ใช้ |ส่งลมปราณ|สังหาร|ล่า)/.test(t))return'fol';
   if(/^(?:ผู้ฝึกตน|เซียนหญิง) .*(ออนไลน์แล้ว|ออฟไลน์แล้ว|เข้ามาใกล้|ออกจากพื้นที่ใกล้ตัวแล้ว)/.test(t))return'join';
   if(/^\[(โลก|แผนที่|ส่วนตัว|สำนัก|ปาร์ตี้)\]/.test(t))return'chat';
@@ -1156,14 +1162,14 @@ try{(()=>{const G=()=>[{t:'ของใหม่วันที่ 20 พฤศ�
 
 /* รอบ 124 (20 พ.ย. 2569): ข้อความเหตุการณ์ไม่แทรกคิวอ่านระหว่างเปิดเมนู + ข่าว + คู่มือ + ตัวตรวจ */
 try{(()=>{
- const M124={held:0,err:0,last:0};window.__M124=M124;
+ const M124={held:0,err:0,last:0,np:0,ht:0};window.__M124=M124;
  const mark=()=>{M124.last=Date.now()};['keydown','pointerdown','touchstart','click'].forEach(ev=>{try{document.addEventListener(ev,mark,true)}catch(e){}});
  const CRIT=/ตาย|ถูก.*(ฆ่า|สังหาร)|เลือดเหลือน้อย|ทัณฑ์|ผู้พัฒนา|ถูกโจมตีโดยผู้เล่น|ต่อสู้ผู้เล่น/;
  const oRaw=sayRaw;
- sayRaw=function(t,sys,nh){try{if(!sys&&typeof t==='string'&&Date.now()-M124.last<=1200&&/พลังรวม|^สวม|^ถอด|โจมตีรวม/.test(t)){M124.ui=(M124.ui|0)+1;window.__UIN124=performance.now()+60;return oRaw.call(this,t,1,nh)}if(!sys&&typeof t==='string'&&(mode==='menu'||mode==='input'||mode==='confirm')&&Date.now()-M124.last>1200&&!/^\[/.test(t)&&!CRIT.test(t)){M124.held++;try{if(nh!==1&&histKeep(t))histPush(t,0,null)}catch(e){}return}}catch(e){M124.err++}return oRaw.apply(this,arguments)};
+ sayRaw=function(t,sys,nh){try{if(!sys&&typeof t==='string'&&Date.now()-M124.last<=1200&&/พลังรวม|^สวม|^ถอด|โจมตีรวม/.test(t)){M124.ui=(M124.ui|0)+1;window.__UIN124=performance.now()+60;return oRaw.call(this,t,1,nh)}if(!sys&&typeof t==='string'&&(mode==='menu'||mode==='input'||mode==='confirm')&&(Date.now()-M124.last>1200||WARMSG299.test(t))&&!/^\[/.test(t)&&!CRIT.test(t)){M124.held++;M124.ht=Date.now();try{if(nh!==1&&histKeep(t))histPush(t,0,null)}catch(e){}return}}catch(e){M124.err++}return oRaw.apply(this,arguments)};
  /* ปิดเมนูแล้วบอกจำนวนข้อความที่ไม่ได้อ่านระหว่างนั้น */
- setInterval(()=>{try{if(M124.held>0&&mode==='play'){const n=M124.held;M124.held=0;oRaw('ระหว่างเปิดเมนูมีข้อความเหตุการณ์ '+n+' ข้อความ ข้อความสำคัญอ่านย้อนหลังด้วยปุ่มวงเล็บเหลี่ยม',0,1)}}catch(e){M124.err++}},700);
- CHK.push(()=>{const o=[];try{if(M124.err>5)o.push('รอบ 124 ข้อความในเมนู: ผิดพลาด '+M124.err+' ครั้ง');if(M124.held>500)o.push('รอบ 124 ข้อความในเมนู: ค้าง '+M124.held);
+ setInterval(()=>{try{if(mode!=='play')M124.np=Date.now();if(M124.held>0&&mode==='play'){const n=M124.held;M124.held=0;oRaw('ระหว่างเปิดเมนูมีข้อความเหตุการณ์ '+n+' ข้อความ ข้อความสำคัญอ่านย้อนหลังด้วยปุ่มวงเล็บเหลี่ยม',0,1)}}catch(e){M124.err++}},700);
+ CHK.push(()=>{const o=[];try{if(M124.err>5)o.push('รอบ 124 ข้อความในเมนู: ผิดพลาด '+M124.err+' ครั้ง');if(M124.held>0&&mode==='play'&&Date.now()-Math.max(M124.np,M124.ht)>8000)o.push('รอบ 124 ข้อความในเมนู: ค้าง '+M124.held);/* รอบ 299: เดิมฟ้องเมื่อพักไว้เกิน 500 ข้อความ คนที่เปิดเมนูค้างไว้นานตอนผู้ติดตามล่าโดนฟ้องทั้งที่ปกติ ตอนนี้ฟ้องเมื่อกลับมาเล่นเกิน 8 วินาทีแล้วยังไม่บอกจำนวน (np ครั้งล่าสุดที่ลูปเห็นเมนูเปิด ht ครั้งล่าสุดที่พักข้อความ เมนูที่เปิดสั้นกว่ารอบของลูปมีแต่ ht) */
   const K=window.__AUDIO&&window.__AUDIO.KN;['r_bagcl_1','r_eq_cloth_1','r_eq_leather_1'].forEach(n=>{if(!(K&&K.url&&K.url[n]))o.push('รอบ 124: ไม่พบเสียง '+n)})}catch(e){o.push('รอบ 124 ตัวตรวจพัง '+e.message)}return o});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-20',c:[C_FIX],gd:'r124',h:'กด L และสวมเกราะแล้วเงียบ แก้แล้ว นำเสียงซี่ๆ กลางหัวออก ผู้ติดตามล่าที่อื่นไม่มีเสียงที่ตัวเรา เสียงปิดกระเป๋า เสียงสวมเครื่องประดับ และเมนูอ่านทันที รอบ 124',b:[
   'เสียงซี่ๆ เสียงแตกแปลบ สายฟ้า และลมเย็น ที่ดังกลางหัวระหว่างต่อสู้ ตอนโดนตี และตอนผู้ติดตามล่าอยู่ที่อื่น สาเหตุคือเสียงประกอบการปะทะขั้นหลอมความว่างเปล่า ดังทุกครั้งที่มีการตีอสูรตัวใดก็ได้ ไม่ดูว่าอยู่ที่ไหน นำออกแล้ว เสียงตีจริงยังดังตามทิศและระยะ',
