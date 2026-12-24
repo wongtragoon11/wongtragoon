@@ -3,6 +3,11 @@
  "doing": "ผู้บงการสั่ง 19:03: เลิกแจ้งเตือนอัตโนมัติใส่บัญชีผู้พัฒนา ให้เซิร์ฟเวอร์จับปัญหาเองได้เท่าที่ผู้พัฒนาเห็นและซ่อมเอง (เริ่มจากเซฟไม่ขึ้น) เป็นกฎเหล็ก",
  "state": "on",
  "files": [
+  ".github/workflows/deploy-thai.yml",
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/devwords.txt",
   "server/deploy/report-live.sh",
   "server/src/watch.js",
   "server/test/t_watch271.js",
@@ -10,18 +15,15 @@
   "src/game/game-core.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
-  "tools/tests-r209/r292/t_quiet292.js",
-  ".github/workflows/deploy-thai.yml",
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "server/README.md",
   "tools/gate.js",
   "tools/golive.js",
   "tools/precheck.js",
   "tools/tests-r209/r283/t_golive283.js",
-  "tools/testwords-allow.json"
+  "tools/tests-r209/r292/t_quiet292.js",
+  "tools/testwords-allow.json",
+  "tools/gate-try.js"
  ],
- "t": 1798115434180,
+ "t": 1798115829458,
  "branch": "round292",
- "sha": "148d071bbffc"
+ "sha": "7c462ee1f7d2"
 }
