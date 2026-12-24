@@ -25,7 +25,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const hw=()=>{try{if(S.x===HC.x&&S.y===HC.y)return HC.w;HC.x=S.x;HC.y=S.y;HC.w=at(S.x,S.y);HC.n++;return HC.w}catch(e){return ''}};
  /* ---------- ตารางคำสั่ง ---------- */
  const KC={};const kput=(k,L)=>L.split(' ').forEach(a=>{KC[a]=k});
- kput('ok','carcall fwd back left right tl tr snap map nav go radar pradar pos enter del esc help ping guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14 checkin prem126');/* รอบ 208: เช็กอินรายวันและร้านหยกเซียนเป็นของบัญชี ใช้ได้ทุกโลก */
+ kput('ok','carcall fwd back left right tl tr snap map nav go radar pradar pos enter del esc help ping guide news updates msgset tts ambT spd musUp musDn sfxUp sfxDn chatW chatM catN catP catF catL msgN msgP msgNew msgOld logRead vmsg voice logout diag gm adm144 svclear acct193 fr196 joinNote joinHist onCount whoOn ptrack perf dmgMode radCat rj200 mwclock climbUp climbDn trackNear npcrank ach14 checkin prem126 fest');/* รอบ 208: เช็กอินรายวันและร้านหยกเซียนเป็นของบัญชี ใช้ได้ทุกโลก รอบ 290 เมนูเทศกาลด้วย */
  kput('bag','inv');kput('body','hp');kput('who','info');kput('navi','navi');
  kput('x','slot give auto brk hpchk insight wheel secrets rumors forbid divine fate sect15 pet pcap pride home75 nljour xp84 vt85 tgstat sgstat prstat soul mradar mradarB herbMenu tgtCat pvp shipSit');
  /* รอบ 209 (ผู้บงการสั่ง 6 ธ.ค. 2569 "ปุ่มของโลกเซียน กดในโลกมนุษย์แล้วไม่มีเสียง เพราะปุ่มพวกนั้นจะเอาไว้ใส่อะไรต่างๆ ในโลกมนุษย์"):

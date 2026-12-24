@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 34 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 37 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
@@ -26,7 +26,7 @@ const M = 60000;
   const put = (C, d, o) => C.m.set(C.r('devdiag/' + C.uid + '/' + d), rep(d, o));
   await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] }); await put(O, 'thaiserver', { p: ['แถวเก่าของเซิร์ฟเวอร์เอง'] });
   const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, learn: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
-  const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); return S.status().watch; };
+  const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); const w = S.status().watch; if (!Array.isArray(w.cure)) w.cure = [0, 0, 0]; return w; }; // รุ่นก่อนแก้ไม่มีช่อง cure ต้องตกเป็นข้อ ไม่ใช่ล้มทั้งชุด
 
   console.log('ก: รายงานจากเครื่องผู้เล่น');
   let w = run(); ok(w.ok === 1 && w.dev === 1 && !W.P.has('p|แถวเก่าของเซิร์ฟเวอร์เอง') && w.neu === 0 && w.warn.every(x => !/ปัญหาใหม่/.test(x)), 'ก1 ปัญหาที่มีอยู่ก่อนเปิดตัวตรวจ ไม่นับเป็นเรื่องใหม่ และไม่อ่านแถวของเซิร์ฟเวอร์เองเป็นเครื่องผู้เล่น', w);
@@ -48,9 +48,16 @@ const M = 60000;
   const Cc = await client(port, 'uidCCCCCCCCCCCCCCCC');
   await put(Cc, 'devC1', { g: [{ t: Date.now() - 3 * 86400000, s: 'ระบบเก่า', m: 'พังเมื่อสามวันก่อน', n: 1 }, { t: Date.now() - 20000, s: 'ระบบใหม่', m: 'พังเมื่อครู่', n: 1 }] }); w = run();
   ok(w.neu === 1 && W.P.get('g|ระบบเก่า พังเมื่อสามวันก่อน').old === 1 && W.P.get('g|ระบบใหม่ พังเมื่อครู่').old === 0, 'ข1 บันทึกบั๊กเก่าที่ค้างในเครื่องไม่นับเป็นเรื่องใหม่ เรื่องที่เพิ่งเกิดนับ', w);
-  const SK = { s: { on: 1, lock: 0, hl: 'stuck', bh: 700 } }; await put(Cc, 'devC1', SK); w = run(); const s1 = w; T += 31 * M; await put(Cc, 'devC1', SK); w = run(); ok(s1.stuck === 1 && !s1.warn.some(x => /เซฟค้าง/.test(x)) && w.stuck === 1 && w.warn.includes('เซฟค้าง 1 เครื่อง'), 'ข2 เครื่องเดียวเซฟค้างชั่วครู่ นับไว้ ค้างเกิน 30 นาที เตือน', [s1.warn, w.warn]);
-  await put(Cc, 'devC1', { s: { on: 1, lock: 0, hl: '', bh: 0 } }); w = run(); ok(w.stuck === 0, 'ข3 เซฟขึ้นแล้ว เลิกเตือน');
   const sv = (C, st, n) => C.m.set(C.r('saves/' + C.uid), { js: '{"a":"' + 'x'.repeat(n) + '"}', st, sv: 1, t: { '.sv': 'timestamp' } });
+  // รอบ 292 (กฎเหล็กข้อ 32): เซฟไม่ขึ้นต้องยืนยันด้วยข้อมูลของเซิร์ฟเวอร์เอง แล้วซ่อมเอง เดิมเชื่อรายงานจากเครื่องอย่างเดียว ฟ้องเท็จทุกครั้งที่ผู้เล่นย้ายเครื่อง (B292-01)
+  const again = async f => { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i > 30 || !/offline/.test(String(e && e.message))) throw e; await sleep(100); } }; // ถูกตัดสายให้ต่อใหม่ เกมต่อกลับเอง คำขอที่ค้างระหว่างนั้นส่งใหม่
+  const rc = C => C.m.thaiState().reconnects, SK = { s: { on: 1, lock: 0, hl: 'stuck', bh: 700 } }, sk = async (C, d) => { await again(() => put(C, d, SK)); const x = run(); await sleep(60); return x; };
+  const r0 = rc(Cc), s1 = await sk(Cc, 'devC1'); T += 2 * M; const s2 = await sk(Cc, 'devC1'); T += 2 * M; const s3 = await sk(Cc, 'devC1'); T += 4 * M; const s4 = await sk(Cc, 'devC1'); T += 4 * M; const s5 = await sk(Cc, 'devC1'); T += 4 * M; w = await sk(Cc, 'devC1');
+  ok(s1.stuck === 1 && [s1, s2, s3, s4].map(x => x.cure[0]).join() === '1,1,2,3' && ![s1, s2, s3, s4].some(x => x.warn.some(y => /เซฟ/.test(y))) && s5.cure.join() === '3,0,1' && w.cure.join() === '3,0,1' && w.stuck === 1 && w.warn.includes('เซฟไม่ขึ้น 1 คน ซ่อมเองแล้วไม่หาย') && rc(Cc) - r0 === 3, 'ข2 เซฟไม่ขึ้นจริง เซิร์ฟเวอร์ตัดสายให้ต่อใหม่ ห่างกัน 3 นาที ครบ 3 ครั้งไม่หายจึงหยุดและเตือน ไม่วนซ่อม', [s1.cure, s2.cure, s3.cure, s4.cure, s5.cure, w.cure, w.warn, rc(Cc) - r0]);
+  await again(() => sv(Cc, 5, 500)); await put(Cc, 'devC1', { s: { on: 1, lock: 0, hl: '', bh: 0 } }); w = run(); ok(w.stuck === 0 && w.cure.join() === '3,1,1' && !w.warn.some(x => /เซฟ/.test(x)), 'ข3 เซฟขึ้นแล้ว เลิกเตือน', [w.stuck, w.cure, w.warn]);
+  { const PC = { s: { on: 1, lock: 1, lb: 'ow', lw: 'ow', hl: '', bh: 0, ok: 10 } }, a0 = rc(A), L = []; for (let i = 0; i < 4; i++) { await put(A, 'devPC', PC); await sv(A, 12, 9000); L.push(run()); T += 4 * M; } ok(L.every(x => x.stuck === 0 && x.cure.join() === '3,1,1' && !x.warn.some(y => /เซฟ/.test(y))) && rc(A) === a0, 'ข9 ย้ายไปเล่นอีกเครื่อง เครื่องเก่าบอกว่าล็อก แต่เซฟยังขึ้นจากเครื่องใหม่: ไม่นับ ไม่เตือน ไม่ตัดสาย (สภาพเดียวกับเครื่องจริง 24 ธ.ค. 2569)', L.map(x => [x.stuck, x.cure])); W.D.delete(A.uid + '/devPC'); }
+  { T += 6 * M; const b0 = rc(B), x1 = await sk(B, 'devB1'); await again(() => sv(B, 30, 20000)); T += M; await put(B, 'devB1', {}); const x2 = run(); T += 6 * M; run(); const row = S.engine.read({ uid: OWNER }, 'devdiag/' + OWNER + '/thaiserver'); ok(x1.stuck === 1 && x1.cure.join() === '4,1,1' && rc(B) - b0 === 1 && x2.stuck === 0 && x2.cure.join() === '4,2,1' && !x2.warn.some(y => /เซฟ/.test(y)) && Object.values(row.p || {}).some(x => /^เซฟไม่ขึ้น 1 บัญชี ซ่อมเองหายแล้ว/.test(x)), 'ข10 ซ่อมครั้งเดียวหาย ไม่เตือนใคร จดไว้ในแถวของเซิร์ฟเวอร์ให้ผู้พัฒนาเปิดดูเอง', [x1.cure, x2.cure, rc(B) - b0, row.p]); }
+  { W.take('uidNOBODY00000000000', 'devZ', rep('devZ', SK)); w = run(); const X = new watch.Watch(S, {}); ok(w.stuck === 0 && Math.abs(X.lastSave(A.uid) - Date.now()) < 60000 && X.lastSave('uidNOBODY00000000000') === 0, 'ข11 คนที่ออกจากเกมไปแล้วไม่นับ และหลังเริ่มบริการใหม่อ่านเวลาเซฟล่าสุดจากฐานข้อมูลได้', [w.stuck, X.lastSave(A.uid)]); W.D.delete('uidNOBODY00000000000/devZ'); }
   await sv(A, 12, 9000); await sv(B, 30, 20000); await sv(A, 13, 9100); await sv(B, 30, 19000); w = run(); ok(w.back === 0, 'ข4 เซฟปกติ ขั้นเท่าเดิมหรือสูงขึ้น ไม่เตือน', w.back);
   await sv(A, 5, 9000); w = run(); ok(w.back === 1 && !w.warn.some(x => /ถอยหลัง/.test(x)), 'ข5 คนเดียวขั้นต่ำลง (เริ่มตัวละครใหม่ได้) จดแต่ไม่เตือน', w.back);
   await sv(B, 30, 3000); w = run(); ok(w.back === 2 && w.warn.includes('เซฟถอยหลัง 2 คน'), 'ข6 สองคนเซฟถอยหลัง เตือน', w.warn);

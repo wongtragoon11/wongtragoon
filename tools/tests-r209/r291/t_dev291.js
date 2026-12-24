@@ -27,9 +27,9 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   T('ง1 มีสำนักของตัวเองและสังกัดสำนักอื่นด้วย ตัวซ่อมไม่สร้างสำนักใหม่ซ้ำ (เดิมทุก 3 วินาทีไม่จบ) และไม่ฟ้อง', c1 === c0 && !cq.length, { at, c0, c1, cq });
   const br = await A.ev("(()=>{const i=SOLID.findIndex(s=>s.ps&&!s.pso);if(i<0)return 'ไม่มีอาคารสำนัก';SOLID.splice(i,1);return 1})()"); await sleep(5000); const ok2 = await A.ev("!!SOLID.find(s=>s.ps&&!s.pso)");
   T('ง2 อาคารสำนักหายจริง ตัวซ่อมสร้างคืนครั้งเดียวจบ', br === 1 && ok2 && (await A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((n,b)=>n+(b.n||1),0)")) === c1 + 1, { br, ok2 });
-  await A.ev("(S.ps.fc.sto.push({id:'zz_ไม่มีจริง291',q:1}),1)"); await sleep(17000); const pf = await A.ev("(()=>{const q=window.__PF291||{};return {until:(q.until||0)>Date.now(),tot:q.tot,item:S.ps.fc.sto.some(s=>s.id==='zz_ไม่มีจริง291')}})()"), nf = await A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((n,b)=>n+(b.n||1),0)"), pc = (await A.ev(ALL)).filter(t => /ซ่อมไม่หาย 3 ครั้ง/.test(t));
+  await A.ev("(S.ps.fc.sto.push({id:'zz_none291',q:1}),1)"); await sleep(17000); const pf = await A.ev("(()=>{const q=window.__PF291||{};return {until:(q.until||0)>Date.now(),tot:q.tot,item:S.ps.fc.sto.some(s=>s.id==='zz_none291')}})()"), nf = await A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((n,b)=>n+(b.n||1),0)"), pc = (await A.ev(ALL)).filter(t => /ซ่อมไม่หาย 3 ครั้ง/.test(t));
   T('ง3 เรื่องที่ซ่อมไม่หาย ลอง 3 ครั้งแล้วหยุดและแจ้ง ของในคลังไม่ถูกลบ', pf.until && nf - (c1 + 1) === 3 && pf.item && pc.length === 1, { pf, n: nf - c1 - 1, pc });
-  await A.ev("(S.ps.fc.sto=S.ps.fc.sto.filter(s=>s.id!=='zz_ไม่มีจริง291'),window.__PF291&&(window.__PF291.until=0),1)");
+  await A.ev("(S.ps.fc.sto=S.ps.fc.sto.filter(s=>s.id!=='zz_none291'),window.__PF291&&(window.__PF291.until=0),1)");
 
   /* ฉ มีผู้ติดตามอยู่ข้างตัวแล้วปีนเขาได้ */
   await A.tp(240, 236); await A.focus(); await until(() => A.ev("W.some(w=>w.fo&&w.z===zoneAt(S.x,S.y).id)"), 12000);
@@ -39,6 +39,8 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   await A.ev("(clearInterval(window.__t291.iv),1)"); for (let i = 0; i < 4; i++) await key(A, 'PageDown', 350);
   const fw = await A.ev("(()=>{const p=PEAKS.find(q=>/หินคราม/.test(q.n));posAllow();S.x=p.x;S.y=p.y;S.alt=0;posNote();return 1})()"); const near1 = await until(() => A.ev("(()=>{const w=W.find(q=>q.fo);return !!w&&Math.hypot(w.x-S.x,w.y-S.y)<=9})()"), 12000);
   T('ฉ2 เดินข้ามเนินที่พื้นราบ ผู้ติดตามยังตามมาถึงข้างตัว', fw === 1 && near1, near1);
+  const wt = await A.ev("(()=>{const w=W.find(q=>q.fo),AU=window.__AUDIO,D=window.__T11.DEST.find(d=>d.id==='v'),z=Z.find(q=>q.id==='v');if(!w||!D)return {err:'ไม่มีผู้ติดตามหรือวงเวทย์'};let c=null;for(let y=z.r[1];y<=z.r[3]&&!c;y++)for(let x=z.r[0];x<=z.r[2];x++)if(AU.waterSurf(x,y)==='water'&&zoneAt(x,y)===z){c=[x,y];break}if(!c)return {err:'ไม่มีน้ำ'};const f=()=>CHK.map(q=>{try{return q()||[]}catch(e){return []}}).flat().filter(t=>/แหล่งน้ำ: |วงเวทย์ปลายทาง|ผู้คน ซ้อนกัน/.test(t)),s=[w.x,w.y,w.z,w.fo],r={c};const n0=f().length;w.z='v';w.x=c[0];w.y=c[1];r.water=f().length-n0;w.x=D.x;w.y=D.y;r.door=f().length-n0;delete w.fo;r.npcDoor=f().length-n0;w.x=c[0];w.y=c[1];r.npcWater=f().length-n0;w.x=s[0];w.y=s[1];w.z=s[2];w.fo=s[3];return r})()");
+  T('ฉ3 ผู้ติดตามลุยน้ำตื้นหรือเดินผ่านจุดวงเวทย์ ตัวตรวจไม่ฟ้องเท็จ แต่ผู้คนประจำที่ยืนผิดที่ยังฟ้อง', wt.water === 0 && wt.door === 0 && wt.npcDoor >= 1 && wt.npcWater >= 1, wt);
   await A.ev("(S.ps=null,1)"); await sleep(3500);
 
   /* จ อาคารหรือเรือมาตั้งทับที่ที่อสูรยืนอยู่ */
@@ -58,7 +60,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   /* ช เสียงเท้าคนอื่น */
   const spa = C => C.ev('window.__SPAS.steps'), walk = async (C, k, ms) => { await C.page.keyboard.down(k); await sleep(ms); await C.page.keyboard.up(k) };
   await A.ev(`(posAllow(),S.x=${spot[0]},S.y=${spot[1] + 12},posNote(),1)`); await P.ev(`(posAllow(),S.x=${spot[0] + 5},S.y=${spot[1] + 14},S.f=2,posNote(),1)`); await sleep(1500);
-  const p0 = await spa(A); await walk(P, 'ArrowRight', 2500); await walk(P, 'ArrowLeft', 2500); await sleep(700); const p1 = await spa(A), MUTE = /ไม่มีก้าวไหนดัง|ก้าวถูกทิ้งก่อนดัง/, m1 = (await A.ev(ALL)).filter(t => MUTE.test(t));
+  const p0 = await spa(A); await walk(P, 'ArrowRight', 2500); await walk(P, 'ArrowLeft', 2500); await sleep(700); const p1 = await spa(A), MUTE = /^เสียงเท้าผู้เล่นอื่น: /, m1 = (await A.ev(ALL)).filter(t => MUTE.test(t));
   T('ช1 โทรศัพท์เดินด้วยปุ่มจริง 5 วินาที คอมพิวเตอร์ได้ยินเสียงเท้าต่อเนื่อง ตัวตรวจเงียบ', p1 - p0 >= 15 && !m1.length, { d: p1 - p0, m1 });
   const bst = await job(A, `const me='x';for(let b=0;b<4;b++){for(let i=0;i<14;i++)spOthers([{id:'zzburst',x:S.x+3+i+(b%2?14-2*i:0),y:S.y+2,t:HOOK.srvNow()+i*100,a:'G:0',q:0}],me);await new Promise(r=>setTimeout(r,900))}return ${ALL}.filter(t=>${MUTE}.test(t))`);
   T('ช2 เน็ตของเขาสะดุดแล้วก้าวมาถึงเป็นชุด ทิ้งก้าวเก่าตามที่ตั้งใจ ตัวตรวจไม่ฟ้องเท็จ', Array.isArray(bst) && !bst.length, bst);
@@ -72,7 +74,10 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   const hs = await until(() => A.ev('!!SOLID.find(s=>s.pwh)'), 15000); await sleep(1500);
   const wl = await A.ev("(()=>{const B=window.__WB192,s=SOLID.find(q=>q.pwh);if(!s)return {err:'ไม่มีบ้าน'};const u=B.ST.unk,r=B.hit(s.id,'t');return {id:s.id,r,unk:B.ST.unk-u,last:B.ST.lastId}})()"), ck = (await A.ev(ALL)).filter(t => /อาคารตัน|ไม่มีเสียงผนัง|ไม่รู้จัก/.test(t));
   T('ค1 คฤหาสน์ในโลกใบเล็ก เดินชนผนังได้เสียงผนังของบ้านหลังนั้น ตัวตรวจไม่ฟ้องว่าไม่พบประตูหรือไม่มีเสียง', hs && wl.r === true && wl.unk === 0 && wl.last === 'bd_hm6' && !ck.length, { wl, ck });
-  T('ค2 ป้ายผ่านรุ่นเก่าที่เก็บในหีบบ้าน เกมรู้จัก อ่านชื่อได้', await A.ev(`!!I['pwp_${h}_0']&&/ป้ายผ่านโลกใบเล็ก/.test(I['pwp_${h}_0'].n)`), await A.ev(`I['pwp_${h}_0']||null`));
+  await A.ev("(S.hm.box.push({id:'zz_future291',q:2}),add('hm_1',1),1)"); await A.play(); await A.ev('(window.__HM54T.goHome(),1)'); await sleep(4500); // ผ่านรอบของตัวซ่อม 3 วินาทีไปแล้วหนึ่งรอบ
+  const bx = await A.ev("(()=>{const z=zoneAt(S.x,S.y),w=W.find(q=>q.hm&&q.z===z.id&&/หีบเก็บของ/.test(q.n));if(!w)return {err:z&&z.id};posAllow();S.x=w.x;S.y=w.y+1;S.f=0;posNote();mode='play';mn=null;return {z:z.id,n:w.n}})()"); await sleep(300); await key(A, 'Enter', 900); await until(() => A.ev("/^bd_hr1/.test((zoneAt(S.x,S.y)||{}).id)"), 4000);
+  bx.in = await A.ev("(()=>{const z=zoneAt(S.x,S.y),L=W.filter(q=>q.z===z.id),w=L.find(q=>/หีบ/.test(q.n)&&!/ประตู/.test(q.n));if(!w)return {err:z.id,L:L.map(q=>q.n)};posAllow();S.x=w.x;S.y=w.y+1;S.f=0;posNote();mode='play';mn=null;return w.n})()"); await sleep(300); await key(A, 'Enter', 700); const pb = await pick(A, /^ถอน .*โลกใบเล็ก/); if (await until(() => A.page.isVisible('#in'), 3000)) { await A.page.fill('#in', '1'); await key(A, 'Enter', 600) }
+  const ba = await A.ev(`({bag:S.inv.filter(a=>a&&a.id==='pwp_${h}_0').reduce((n,a)=>n+a.q,0),box:S.hm.box.map(b=>b.id+' '+b.q)})`); T('ค2 ป้ายผ่านรุ่นเก่าในหีบบ้านไม่ถูกลบ ถอนออกมาเข้ากระเป๋าด้วยปุ่มจริงได้ และของที่เกมยังไม่รู้จักยังอยู่ในหีบ (เดิมตัวซ่อมลบทั้งสองอย่างใน 3 วินาที)', ba.bag === 1 && ba.box.join() === 'zz_future291 2', { bx, pb, ba }); await A.play(); await A.ev("(S.hm.box=[],remN('hm_1',1),1)"); await A.tp(spot[0], spot[1] + 12);
 
   /* ฌ ตารางหาแผนที่ คำตอบต้องเหมือนไล่ทีละแผนที่ทุกประการ */
   const zx = await job(A, "const X=window.__ZIX291;if(!X)return {err:'ไม่มีตาราง'};const t=Date.now();while(!X.ok&&Date.now()-t<6000){zoneAt(1,1);await new Promise(r=>setTimeout(r,200))}const r={ok:X.ok,bad:X.test(40000)};const z={id:'zz291',n:'ทดสอบ',r:[900000,900000,900100,900100]};Z.push(z);r.add=zoneAt(900050,900050)===z;Z.pop();r.del=zoneAt(900050,900050)===undefined;const w=Z.find(q=>q.id==='bd_hmwf'),o=w.r;const e=[o[2]+30,Math.round((o[1]+o[3])/2)];r.out=zoneAt(e[0],e[1])!==w;w.r=[o[0]-60,o[1]-60,o[2]+60,o[3]+60];X.ok=0;r.grow=zoneAt(e[0],e[1])===w;w.r=o;X.ok=0;r.back=zoneAt(e[0],e[1])!==w;r.nan=zoneAt(NaN,5)===undefined&&zoneAt(-5,-5)===undefined;return r") || {};
@@ -91,12 +96,12 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   const iss = (await P.ev(`Object.values(window.__BG.issues).filter(q=>q.t>=${t0}).map(q=>q.x)`)).filter(t => STOP.test(t)), bg = (await bug(P, '/./', t0)).filter(t => /หยุดทำงานเกิน|หยุดทำงาน เริ่ม|เริ่มลูปเกม|ตกค้าง/.test(t));
   T('ข1 โทรศัพท์หยุดทั้งหน้า 34 วินาทีแล้วตื่น ไม่มีคำเตือนเท็จว่าระบบหยุดทำงาน และไม่จดบั๊กเท็จ', !iss.length && !bg.length, { iss, bg });
   await P.ev('(clearInterval(window.__MW.iv),1)'); const rv = await until(async () => (await bug(P, '/เริ่มลูปเกมของโลกปัจจุบันใหม่/', t0)).length > 0, 14000), tk = await P.ev('Date.now()-window.__MW.tickT'); T('ข2 ระบบหยุดจริงระบบเดียว ตัวซ่อมยังจับได้และเริ่มให้ใหม่', rv && tk < 1500, { rv, tk });
-  await A.ev("(window.__t291.on=1,window.__t291.sw=-1,CHK.push(()=>window.__t291.on?['ทดสอบ เรื่องจริงที่ยังเป็นอยู่']:[],()=>{const s=window.__BGT.sweeps,q=window.__t291;if(q.sw<0)q.sw=s;return q.sw===s?['ทดสอบ เรื่องชั่วพริบตา']:[]}),1)");
-  const live = () => A.ev("window.__BG.live?window.__BG.live():null"), l1 = await until(async () => { const L = await live(); return L && L.some(t => /เรื่องจริงที่ยังเป็นอยู่/.test(t)) && L }, 30000), bl = await A.ev("Object.values(window.__BG.issues).some(q=>/ชั่วพริบตา/.test(q.x))"); await A.ev('(window.__t291.on=0,1)'); const l2 = await until(async () => { const L = await live(); return L && !L.some(t => /ทดสอบ/.test(t)) }, 30000);
-  T('ข3 รายงานที่ส่งเซิร์ฟเวอร์มีเฉพาะเรื่องที่ยังเป็นอยู่จริง เรื่องชั่วพริบตาไม่ส่ง แก้แล้วหายจากรายงาน', !!l1 && !l1.some(t => /ชั่วพริบตา/.test(t)) && bl && l2, { l1, bl, l2 });
+  await A.ev("(window.__t291.on=1,window.__t291.sw=-1,CHK.push(()=>window.__t291.on?['TEST291 real']:[],()=>{const s=window.__BGT.sweeps,q=window.__t291;if(q.sw<0)q.sw=s;return q.sw===s?['TEST291 blink']:[]}),1)");
+  const live = () => A.ev("window.__BG.live?window.__BG.live():null"), l1 = await until(async () => { const L = await live(); return L && L.some(t => /TEST291 real/.test(t)) && L }, 30000), bl = await A.ev("Object.values(window.__BG.issues).some(q=>/TEST291 blink/.test(q.x))"); await A.ev('(window.__t291.on=0,1)'); const l2 = await until(async () => { const L = await live(); return L && !L.some(t => /TEST291/.test(t)) }, 30000);
+  T('ข3 รายงานที่ส่งเซิร์ฟเวอร์มีเฉพาะเรื่องที่ยังเป็นอยู่จริง เรื่องชั่วพริบตาไม่ส่ง แก้แล้วหายจากรายงาน', !!l1 && !l1.some(t => /TEST291 blink/.test(t)) && bl && l2, { l1, bl, l2 });
 
   /* ฎ จบ */
-  const MEANT = /^console: BG (สำนักส่วนตัว|ผู้ติดตาม|ทดสอบ |เสียงเท้าผู้เล่นอื่น|โลกปัจจุบัน: ลูปเกมหยุดทำงาน)/; // ระบบที่ชุดนี้ตั้งใจทำพัง (ข้อ ง ช3 ข2 ข3) ยอมเฉพาะข้อความในคอนโซลของระบบนั้น ผลสุดท้ายของตัวตรวจต้องเงียบทุกตัว
+  const MEANT = /^console: BG (หีบเก็บของ: มีของที่เกมไม่รู้จัก|สำนักส่วนตัว|ผู้ติดตาม|TEST291 |เสียงเท้าผู้เล่นอื่น|โลกปัจจุบัน: ลูปเกมหยุดทำงาน)/; // ระบบที่ชุดนี้ตั้งใจทำพัง (ข้อ ง ค2 ช3 ข2 ข3) ยอมเฉพาะข้อความในคอนโซลของระบบนั้น ผลสุดท้ายของตัวตรวจต้องเงียบทุกตัว
   await sleep(3000); const fin = []; for (const C of both) { fin.push(...await C.chk(), ...await C.dgh(), ...C.errs().filter(t => !MEANT.test(t))) } T('ฎ1 ตัวตรวจทุกตัวเงียบ คอนโซลไม่มีข้อผิดพลาด ทั้งคอมพิวเตอร์และโทรศัพท์', !fin.length, fin.slice(0, 8));
   await H.close(); process.exit(done('รอบ 291 เรื่องที่เครื่องผู้เล่นฟ้อง') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e && e.stack || e); process.exit(2) });

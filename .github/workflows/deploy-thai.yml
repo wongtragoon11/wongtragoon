@@ -45,6 +45,7 @@ jobs:
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           [ -n "$TEXT" ] || TEXT="$(sed -n 's/^เหตุผล: *//p' .github/deploy-thai-now | head -n 1)"
           [ "${#TEXT}" -ge 8 ] || { echo "ต้องบอกเหตุผลที่เริ่มบริการใหม่ในช่อง text หรือบรรทัด เหตุผล: ใน .github/deploy-thai-now (กฎเหล็กข้อ 26)"; exit 1; }
+          if printf %s "$TEXT" | grep -qEf server/deploy/devwords.txt; then echo "ข้อความถึงผู้เล่นห้ามกล่าวถึงเรื่องของผู้พัฒนา (กฎเหล็กข้อ 32)"; exit 1; fi
           sudo apt-get install -y -qq sshpass >/dev/null
           B="$(printf 'เซิร์ฟเวอร์จะเริ่มใหม่ในอีก 60 วินาที เพราะ%s เกมต่อกลับให้เอง' "${TEXT#เพราะ}" | base64 -w0)"
           if sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh; then sleep 60; else echo "ประกาศไม่ได้ เซิร์ฟเวอร์อาจล่มอยู่ ติดตั้งต่อ"; fi
@@ -65,6 +66,7 @@ jobs:
         run: |
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          if printf %s "$TEXT" | grep -qEf server/deploy/devwords.txt; then echo "ข้อความถึงผู้เล่นห้ามกล่าวถึงเรื่องของผู้พัฒนา (กฎเหล็กข้อ 32)"; exit 1; fi
           B="$(printf %s "$TEXT" | base64 -w0)"
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh
       # ส่วนตรวจส่วนตัว (รอบ 283): key สร้างกุญแจของเครื่องแล้วพิมพ์กุญแจสาธารณะ  put ส่งชุดที่ปิดผนึกไว้ในคลัง  off ถอดออก  ไม่เริ่มบริการใหม่ ผู้เล่นไม่หลุด

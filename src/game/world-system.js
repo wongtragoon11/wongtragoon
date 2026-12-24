@@ -2268,6 +2268,8 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const ht6=(()=>{try{return hmOf((zoneAt(S.x,S.y)||{}).id)}catch(e){return 0}})();if(ht6>=6){try{const D=(window.__T11&&Array.isArray(window.__T11.DEST))?window.__T11.DEST:[];D.forEach(d=>{if(!d||d.id==='v'||d.id==='c'||!Number.isInteger(d.x)||!Number.isInteger(d.y)||d.x>=29000)return;tg.push(['วงเวทย์'+d.t+((d.min|0)>0?' ต้องถึง'+realmName(d.min|0):''),()=>((d.min|0)>S.step?null:[d.x,d.y])])})}catch(e){}}
   menu('ค่ายกลเคลื่อนย้าย'+(ht6>=6?'คฤหาสน์เซียน ไม่เสียหิน':'')+' เลือกปลายทาง',tg.map(a=>({t:a[0],f:a[1]})),{ent:x=>{mode='play';mn=null;const p=x.f();if(!p||!zoneAt(p[0],p[1]))return say(/ต้องถึง/.test(x.t)?'ขั้นพลังยังไม่ถึง ปลายทางนี้ยังไปไม่ได้':'ปลายทางนี้ยังไปไม่ได้');const z=zoneAt(p[0],p[1]);if((z.min||0)>S.step)return say('ขั้นพลังยังไม่ถึง'+z.n);fx54('mjin');tele(p[0],p[1]);try{save()}catch(e){}say('ถึง '+z.n+' แล้ว'+hintS('hmtp','ใช้โฉนดในกระเป๋ากลับบ้าน',''))}})}
  const QMAX=1e9,qOk=q=>Number.isInteger(q)&&q>=1&&q<=QMAX;
+ /* รอบ 291 (B291-07): แถวในหีบที่เสียจริงคือไม่มีรหัสหรือจำนวนใช้ไม่ได้เท่านั้น ของที่เกมยังไม่รู้จัก (ป้ายผ่านโลกใบเล็กรุ่นเก่า ของของเกมรุ่นใหม่กว่า) ห้ามลบ เดิมตัวซ่อมลบทิ้งภายใน 3 วินาทีหลังเข้าเกม */
+ const boxOk=b=>!!b&&typeof b.id==='string'&&!!b.id&&Number.isFinite(b.q)&&b.q>0;
  function boxMenu(t){const h=hm(),L=[{t:'ฝากของจากกระเป๋า (หีบใส่ได้ '+boxCap(t)+' ชนิด ตอนนี้มี '+h.box.length+')',a:'in'}];h.box.forEach((b,i)=>{if(b&&I[b.id])L.push({t:'ถอน '+I[b.id].n+' จำนวน '+b.q,i})});
   menu('หีบเก็บของ',L,{ent:x=>{if(x.a==='in'){const S2=S.inv.filter(a=>a&&I[a.id]&&a.q>0&&I[a.id].u!=='home');if(!S2.length){mode='play';return say('กระเป๋าว่าง')}
     return menu('เลือกของที่จะฝาก',S2.map(a=>({t:I[a.id].n+' มี '+a.q,id:a.id})),{ent:y=>{const id=y.id,have=cnt(id);if(!h.box.some(b=>b.id===id)&&h.box.length>=boxCap(t)){mode='play';return say('หีบเต็มแล้ว')}
@@ -2638,11 +2640,11 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const nz=Z.filter(z=>hmOf(z.id)||mjOf(z.id));nz.forEach(a=>Z.forEach(b=>{if(a===b)return;if(a.r[0]<=b.r[2]&&b.r[0]<=a.r[2]&&a.r[1]<=b.r[3]&&b.r[1]<=a.r[3])o.push('โซนใหม่ '+a.id+' ทับ '+b.id)}));
   Object.keys(SND).forEach(c=>{if(!Array.isArray(REG)||!REG.includes(c)||!PLA||!PLA[c])o.push('เสียงรอบ 54: รหัส '+c+' ไม่มีเสียงฝั่งคนรอบตัว')});
   const p=pg();if(!(p.body>=0&&p.body<=15&&p.mind>=0&&p.mind<=15))o.push('เส้นทางฝึก: ค่าผิด');if(S.hm&&S.hm.box&&!Array.isArray(S.hm.box))o.push('หีบเก็บของ: ข้อมูลเสีย');
-  if(S.hm&&Array.isArray(S.hm.box)&&S.hm.box.some(b=>!b||!I[b.id]||!(b.q>0)))o.push('หีบเก็บของ: มีของผิดปกติ');if(S.pen&&(!Array.isArray(S.pen)||S.pen.some(p=>!p||typeof p.id!=='string'||!(PETAPI9&&PETAPI9.ok(p.k)))))o.push('คอกอสูร: ข้อมูลผิด');if(Array.isArray(S.pen)&&Array.isArray(S.pets)&&S.pen.some(p=>p&&S.pets.some(q=>q&&q.id===p.id)))o.push('คอกอสูร: อสูรตัวเดียวอยู่ทั้งในคอกและในแหวน');
+  if(S.hm&&Array.isArray(S.hm.box)){if(S.hm.box.some(b=>!boxOk(b)))o.push('หีบเก็บของ: มีของผิดปกติ');const u=S.hm.box.filter(b=>boxOk(b)&&!I[b.id]).length;if(u)o.push('หีบเก็บของ: มีของที่เกมไม่รู้จัก '+u+' ชนิด เก็บไว้ครบ ไม่ลบ')}if(S.pen&&(!Array.isArray(S.pen)||S.pen.some(p=>!p||typeof p.id!=='string'||!(PETAPI9&&PETAPI9.ok(p.k)))))o.push('คอกอสูร: ข้อมูลผิด');if(Array.isArray(S.pen)&&Array.isArray(S.pets)&&S.pen.some(p=>p&&S.pets.some(q=>q&&q.id===p.id)))o.push('คอกอสูร: อสูรตัวเดียวอยู่ทั้งในคอกและในแหวน');
   if(!Number.isFinite(atk())||!Number.isFinite(mhp())||!Number.isFinite(defn())||!Number.isFinite(mqi()))o.push('ค่าพลังรวมรอบ 54 ผิดปกติ');
   if(ER.n>20)o.push('รอบ 54: ผิดพลาด '+ER.n+' ครั้ง ล่าสุด '+ER.last);if(window.__BOOTP&&Date.now()-window.__BOOTP.t>40000)o.push('กลับตำแหน่งเดิม: ค้าง');
   if(!['home54','mj54'].every(k=>W.some(w=>w.npc===k)))o.push('รอบ 54: ไม่พบผู้ดูแลบ้านหรือผู้เฝ้าประตู')}catch(e){o.push('ตัวตรวจรอบ 54: '+e.message)}return o});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(S.hm&&Array.isArray(S.hm.box)){const n=S.hm.box.length;S.hm.box=S.hm.box.filter(b=>b&&I[b.id]&&Number.isFinite(b.q)&&b.q>0);S.hm.box.forEach(b=>{b.q=Math.floor(b.q)});if(S.hm.box.length!==n)fx.push(['hm54','หีบเก็บของมีของผิดปกติ ล้างแล้ว'])}
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(S.hm&&Array.isArray(S.hm.box)){const n=S.hm.box.length;S.hm.box=S.hm.box.filter(boxOk);S.hm.box.forEach(b=>{b.q=Math.floor(b.q)});if(S.hm.box.length!==n)fx.push(['hm54','หีบเก็บของมีของผิดปกติ ล้างแล้ว'])}
   if(S.ins&&typeof S.ins==='object')Object.keys(S.ins).forEach(id=>{const v=S.ins[id];if(!I[id]||!Number.isInteger(v)||v<0||v>insCap(id)){if(I[id]&&Number.isFinite(v))S.ins[id]=Math.max(0,Math.min(insCap(id),Math.floor(v)));else delete S.ins[id];fx.push(['ins54','ระดับจารึก '+id+' ผิดปกติ ปรับแล้ว'])}});
   if(S.pen!=null){if(!Array.isArray(S.pen)){S.pen=[];fx.push(['pen55','คอกอสูรข้อมูลเสีย ล้างแล้ว'])}else{const P=PETAPI9,n=S.pen.length,seen={};S.pen=S.pen.filter(p=>p&&typeof p.id==='string'&&!seen[p.id]&&(seen[p.id]=1)&&(!P||P.ok(p.k))&&!(Array.isArray(S.pets)&&S.pets.some(q=>q&&q.id===p.id)));S.pen.forEach(p=>{p.rm=Number.isInteger(p.rm)?Math.max(0,Math.min(R.length-1,p.rm)):0;p.xp=Number.isFinite(p.xp)&&p.xp>=0?Math.floor(p.xp):0;p.st=Number.isInteger(p.st)?p.st:0;p.dt=Number.isFinite(p.dt)?p.dt:0});if(S.pen.length!==n)fx.push(['pen55','คอกอสูรมีข้อมูลผิด ปรับแล้ว'])}}
   if(S.pg)pg()}catch(e){}});
@@ -4267,7 +4269,7 @@ try{(()=>{
    let sc=null;if(d.s==='auto'){let b=0;CS.forEach(c=>{const k=rk(c);if(o.j[c.id]&&k>b){b=k;sc=c}})}else if(d.s&&CSM[d.s]&&o.j[d.s]&&rk(CSM[d.s])>0)sc=CSM[d.s];
    if(sc)P.push(RK[rk(sc)][1]+sc.n);
    let ep=null;if(d.e==='auto'){const L=epList();if(L.length)ep=L[L.length-1]}else if(d.e&&epHas(d.e))ep=EPM[d.e];if(ep)P.push('ฉายา'+ep[1]);
-   if(S.title&&typeof S.title==='string')P.push('ฉายา'+S.title.slice(0,20));return P.join(' ').slice(0,90)}catch(e){return ''}};
+   if(S.title&&typeof S.title==='string')P.push('ฉายา'+S.title.slice(0,20));{const f9=HOOK.festTt?HOOK.festTt():'';if(f9)P.push('ฉายา'+f9)}/* รอบ 290 ฉายาเทศกาล */return P.join(' ').slice(0,90)}catch(e){return ''}};
  CSE.tt=titleStr;window.__CS100=CSE;
  /* ----- ภารกิจประจำวัน (3 ข้อ ผู้รับเชิญชั้นในได้ 4 ข้อ ผู้อาวุโสรับเชิญหัวหน้าขึ้นไปได้ 5 ข้อ) ----- */
  const nTask=c=>{const k=rk(c);return 3+(k>=3?1:0)+(k>=5?1:0)};

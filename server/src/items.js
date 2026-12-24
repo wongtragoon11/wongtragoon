@@ -42,7 +42,7 @@ const inR = (v, r) => (v >= r[0] || near(v, r[0])) && (v <= r[1] || near(v, r[1]
    คืน '' เมื่อตรง ไม่อย่างนั้นคืนเหตุแบบเดียวกับสมุดเงิน: unk ไม่มีรหัสนี้ ext ไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt จำนวนไม่ตรง */
 function judge(R, e, x) {
   const p = e.w.split(','), k = p.shift(); if (k[0] === 'z') return k === 'zc' ? 'cut' : 'ext'; const r = own(R, k) ? R[k] : null; if (!r) return 'unk'; const o = r[2] || {};
-  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, e.d); } catch (err) { return 'par'; } if (!s || typeof s !== 'object') return 'par';
+  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; /* อ้างขั้นพลังสูงกว่าจริง แบบเดียวกับสมุดเงิน (รอบ 290) */ let s; try { s = r[1](p, e.c, e.d); } catch (err) { return 'par'; } if (!s || typeof s !== 'object') return 'par';
   const G = {}; for (const id of Object.keys(s)) { const g = s[id], a = Array.isArray(g) ? g : [g, g]; if (a.length !== 2 || !a.every(v => typeof v === 'number' && !Number.isNaN(v))) return 'par'; G[id] = a; }
   let up = 0; for (const id of Object.keys(e.d)) { const g = own(G, id) ? G[id] : G['*']; if (!g || !inR(e.d[id], g)) return 'amt'; if (e.d[id] > 0) up += e.d[id]; } for (const id of Object.keys(G)) if (id !== '*' && id !== '#' && e.d[id] === undefined && !inR(0, G[id])) return 'amt';
   return G['#'] && !inR(up, G['#']) ? 'amt' : '';
@@ -53,6 +53,7 @@ class Items extends Money {
   setup(db) { super.setup(db); this.q.xo = db.prepare("SELECT k,d,c FROM lim WHERE uid=? AND k>='xo:' AND k<'xo;' AND c<0 AND c<>CAST(c AS INTEGER) AND d<?"); }
   get kind() { return 'MAP'; } get nm() { return 'สมุดของ'; } get idp() { return 'itm'; }
   parse(s) { return parse(s); } judge(e, x) { return judge(this.R, e, x); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); } today() { return Math.floor((this.o.now() + TZ) / DAY); }
+  wealth(o, up) { const t = Object.assign({}, bagOf(o.inv)), b = bagOf(o.mw && o.mw.bag); for (const k in b) t['m.' + k] = b[k]; if (up) for (const k of ['wpn', 'arm']) if (typeof o[k] === 'string' && o[k]) t[o[k]] = (t[o[k]] || 0) + 1; return t; } // up ของที่สวมอยู่ในเซฟที่กู้ เกมคืนเข้ากระเป๋าได้อีก 1 ชิ้น
   giftSum(L) { const t = {}; for (const v of L) { for (const id of Object.keys(v.it || {})) t[id] = (t[id] || 0) + (+v.it[id] || 0); for (const f of ['enh', 'ins']) for (const id of Object.keys(v[f] || {})) t[id] = (t[id] || 0) + 1; } return t; } giftOver(d, t) { for (const id in d) if (d[id] > (own(t, id) ? t[id] : 0) + 1e-6) return true; return false; }
   // ยอดฝากกับเลขสมุดเงินที่อ่านแล้ว อยู่ในช่อง op ของแถวยอด: c ยอดต่อช่อง ($ จ่ายเงินแล้วรอของ ~ ได้เงินแล้วรอของหาย)  me เลขล่าสุดของสมุดเงินต่อรอบเปิดเกม  m เริ่มจับคู่กับเงินได้แล้ว  s วันที่อ่านยอดฝากจากเซฟจริงล่าสุด (0 = ยังไม่รู้ ยังไม่ตัดสิน)  f รอบเปิดเกมที่กระเป๋าในเซฟไม่ตรงกับสมุด (นับและจดรอบละครั้ง)
   xOf(S) { return S.x || (S.x = { c: {}, me: {}, m: 0, s: 0, f: '' }); } pack(S) { return this.xOf(S); } unpack(S) { if (S.op && S.op.c && S.op.me) S.x = S.op; S.op = {}; return this.xOf(S); }

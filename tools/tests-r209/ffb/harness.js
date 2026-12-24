@@ -22,6 +22,9 @@ function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'
   const hook = TESTHOOK.replace("window.__T={ev:function(__c){return eval(__c)}}", "window.__T={ev:function(__c){return eval(String(__c).replace(/(^|[^.\\w$])window\\.(__(?!T\\b|SAYS\\b|SPK\\b|FFB|ffb)[A-Za-z0-9_$]+)/g,'$1PV9.$2'))}}").split('window.__SR').join('PV9.__SR');
   if (hook === TESTHOOK) throw new Error('privHtml: แปลงตัวช่วยทดสอบไม่ได้');
   return s.slice(0, b) + hook + (extra || '') + s.slice(b); }
+// รอบ 290: เทศกาลคิดจากวันจริง ชุดทดสอบเรื่องอื่นปิดทั้งระบบทุกครั้งที่หน้าเกมโหลด ผลจึงไม่ขึ้นกับวันที่รัน (เช็คลิสต์ข้อ 29)
+// fest: ไม่ใส่ = ปิด, ตัวเลข = เวลาที่ให้เทศกาลเริ่มเดินทุกครั้งที่โหลดหน้า (เปลี่ยนก่อนโหลดหน้าใหม่ด้วย H.festAt), 'real' = ตามวันจริงแบบผู้เล่น
+const FEST = v => v === 'real' ? '' : '\n;try{if(HOOK.fest)HOOK.fest.set(' + (Number.isFinite(v) ? v : 0) + ')}catch(e){}\n';
 // B267-14: กรอกแบบฟอร์มเข้าสู่ระบบแบบที่ไม่ชนกับตัวเริ่มของหน้าเกม แบบฟอร์มมองเห็นตั้งแต่หน้าเริ่มโหลด แต่ตัวเริ่มของหน้ายังทำงานต่ออีกราวครึ่งวินาที (วัดได้ 381 ถึง 511 มิลลิวินาที) แล้วจึงใส่ชื่อกับอีเมลที่จำไว้ลงช่อง ผูกปุ่ม และย้ายโฟกัสไปช่องชื่อ
 // ถ้ากรอกก่อนตัวเริ่มจบ ตัวอักษรไปลงผิดช่องหรือถูกเขียนทับ เกมตอบว่าชื่อ อีเมล หรือรหัสผ่านไม่ถูกต้อง แล้วไม่เริ่ม (วัดได้ 4 ใน 40 ครั้งหลังเกมโหลดหน้าใหม่เอง) จึงรอให้ปุ่มถูกผูกก่อน รอโฟกัสนิ่ง กรอก แล้วอ่านค่ากลับมาเทียบ ไม่ตรงกรอกใหม่
 async function formFill(p, name, mail, pw, sex) {
@@ -37,7 +40,8 @@ async function formFill(p, name, mail, pw, sex) {
 }
 class Harness {
   constructor(o) { this.o = Object.assign({ file: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/index.html', snd: (process.env.IPO_DIR||'/home/claude/wongtragoon')+'/sounds', dir: (process.env.IPO_DIR||'/home/claude/wongtragoon') }, o || {}); this.hub = new Hub(); this.clients = []; }
-  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, this.o.extra); if (TH) { this.html = TH.html(this.html); this.th = await TH.boot(this); } else this.html = THM.blank(this.html); if (THM.real(this.html)) throw new Error('harness: ไฟล์เกมยังมีที่อยู่เซิร์ฟเวอร์จริง ห้ามเปิดในชุดทดสอบ'); }
+  async start() { this.browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--disable-gpu', '--mute-audio'] }); this.html = gameHtml(this.o.file, FEST(this.o.fest) + (this.o.extra || '')); if (TH) { this.html = TH.html(this.html); this.th = await TH.boot(this); } else this.html = THM.blank(this.html); if (THM.real(this.html)) throw new Error('harness: ไฟล์เกมยังมีที่อยู่เซิร์ฟเวอร์จริง ห้ามเปิดในชุดทดสอบ'); }
+  festAt(ms) { this.html = this.html.replace(/HOOK\.fest\.set\(\d+\)/, 'HOOK.fest.set(' + ms + ')'); }
   async mkCtx(o) {
     const ctx = await this.browser.newContext(Object.assign({ viewport: { width: 1000, height: 800 } }, o || {}));
     const hub = this.hub;

@@ -19,6 +19,7 @@ const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('
 const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
 module.exports = T => {
   const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k), c = T.COIN[b || k]; return b && c ? [c[0] * 10, c[1] * 10] : c; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
+  const fw = s => T.FEST.RW[Math.max(0, Math.min(4, fl(S(s) / 10)))]; // หน่วยหินต่ำของเทศกาลตามขั้นใหญ่
   const buy = n => ({ V: one(-n) }), rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
   // king: ราชันโลกใบเล็ก ชื่อชนิดคือ pwboss_ ตามด้วยบอสต้นแบบ ของตกคูณตามสูตรเดียวกับ bossKind ใน world-system.js (เหรียญ 10 เท่า หินต่ำ 10 เท่าถ้าต้นแบบเป็นบอสโลก ไม่ใช่ก็ 25 เท่า หินที่บอสทำตก 5 หรือ 10 เท่า)
   const drop = (k, w) => { const b = king(k), m = T.MD[b || k], x = b ? (m.wb ? 10 : 25) : 1; if (!m) return null; let lo = 0, hi = 0; if (w === 'c') { const c = coin(k); if (!c) return null; [lo, hi] = c; } else { if (m.lo !== undefined) { const a = Array.isArray(m.lo) ? m.lo : [m.lo, m.lo]; [lo, hi] = a.map(v => 100 * (b ? rd(v * x) : v)); } else if (m.sh) [lo, hi] = m.sh; else return null; } return [lo, hi]; };
@@ -95,6 +96,11 @@ module.exports = T => {
     ttp: ['เบี้ยหวัดยศราชสำนัก', p => { const t = int(p[0], 1, 7); return { M: one(30 * t), H: one(t) }; }, { day: 1, max: 1 }],
     seal: ['เสริมศิลาผนึก', () => ({ H: one(2) }), { day: 0, max: 4 }], aud: ['เข้าเฝ้ารับพระราชทานพร', () => ({ H: one(5) }), { day: 0, max: 1 }],
     duel: ['เงินเดิมพันประลอง', p => { const a = int(p[1], 1, 1e15); return p[0] === 'w' ? { C: one(a) } : p[0] === 'l' ? { C: [-a, 0] } : null; }, { s2: 1 }],
+    // ---------- เทศกาล (รอบ 290 ตาราง FEST มาจาก src/game/festival-system.js) ค่า: ขั้นพลัง วันที่ ชนิด (s หินต่ำ g กล่องทอง m เงินบาท n เงินบาทจากกล่องทอง) ----------
+    fsd: ['ของขวัญรายวันของเทศกาล', p => (p[2] === 'm' ? { B: one(200) } : p[2] === 's' ? { G: one(fw(p[0]) * 600) } : null), { st: 0, day: 1, max: 1, key: 2 }],
+    fsb: ['กล่องของขวัญของเทศกาล', p => { const w = fw(p[0]); return { s: { G: [rd(w * .5) * 100, rd(w * 1.5) * 100] }, g: { G: [rd(w * 3) * 100, rd(w * 6) * 100] }, m: { B: [10, 60] }, n: { B: [150, 300] } }[p[2]] || null; }, { st: 0, day: 1, max: 40, key: 2, s2: 1 }],
+    fss: ['แลกของที่ร้านดาว', p => { const a = T.FEST.SHOP[p[2]]; return p[2] === 'st' ? { G: one(fw(p[0]) * a[3] * 100) } : p[2] === 'bt' ? { B: one(a[3]) } : null; }, { st: 0, day: 1, max: 3, key: 2 }],
+    fsc: ['ของขวัญเที่ยงคืนของเทศกาล', p => (p[2] === 'm' ? { B: one(500) } : p[2] === 's' ? { G: one(fw(p[0]) * 2000) } : null), { st: 0, day: 1, max: 1, key: 2 }],
     // ---------- ดาวเหรินเจียน (อีแปะ) ----------
     rjreg: ['ขึ้นทะเบียนราษฎร์', () => ({ R: one(300) }), { once: 1 }], rjsell: ['ขายของที่หามาได้', p => ({ R: one(sum(p[0], a => pair(a, k => (T.RJ.GN[k] >= 0 ? T.RJ.GN[k] : NaN)))) })],
     rjport: ['ค่าแรงยกลัง', p => ({ R: one(p[0] === '24' ? fl(24 * (1 + .1 * (int(p[1], 1, 10) - 1))) : NaN) })], rjmail: ['ค่าส่งพัสดุ', p => ({ R: one(fl(int(p[0], 8, 60) * (1 + .1 * (int(p[1], 1, 10) - 1)))) }), { s2: 1 }],
@@ -116,7 +122,8 @@ module.exports = T => {
     mfo: ['ส่งใบสั่งซื้อผัก', p => { const c = T.CROP[p[0]], u = int(p[2], 1, 1000); return c && u >= c && u <= c * 2 ? { B: one(int(p[1], 1, 200) * u) } : null; }, { day: 3, max: 1, key: 4 }], mfs: ['ขายผัก', p => ({ B: one(sum(p[0], a => pair(a, k => (T.CROP[k] > 0 ? T.CROP[k] : NaN)))) })],
     // ---------- รหัสพิเศษ ----------
     gift: ['ของขวัญจากผู้พัฒนา', () => ({ C: [0, 1e15], G: [0, 1e17], M: [0, 1e15], H: [0, 1e15], X: [0, 1e15] }), { gift: 1 }], gm: ['คำสั่งผู้พัฒนา', () => null, { gm: 1 }], mgm: ['ผู้พัฒนาเสกเงินสด', () => ({ B: [1, 1e9] }), { gm: 1 }],
-    rst: ['คืนค่าจากเซฟในเครื่องที่ใหม่กว่า', () => ({ C: [0, 1e300], G: [0, 1e300], M: [0, 1e300], H: [0, 1e300], X: [0, 1e300] }), { rst: 1 }], zf: ['ซ่อมยอดที่เสีย', () => ({ C: [-1e300, 1e300], G: [-1e300, 1e300], M: [-1e300, 1e300], H: [-1e300, 1e300], X: [-1e300, 1e300], R: [-1e300, 1e300], B: [-1e300, 1e300] }), { odd: 1 }],
+    zf: ['ซ่อมยอดที่เสีย', () => ({ C: [-1e300, 1e300], G: [-1e300, 1e300], M: [-1e300, 1e300], H: [-1e300, 1e300], X: [-1e300, 1e300], R: [-1e300, 1e300], B: [-1e300, 1e300] }), { odd: 1 }],
+    sfx: ['ผู้ดูแลกู้เซฟให้', p => (/^[a-z0-9]{4,40}$/.test(p[0] || '') ? { C: [0, 1e300], G: [0, 1e300], M: [0, 1e300], H: [0, 1e300], X: [0, 1e300] } : null), { fx: 1 }],
   };
 };
 module.exports.WAL = ['C', 'G', 'M', 'H', 'X', 'R', 'B'];

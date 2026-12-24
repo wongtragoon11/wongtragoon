@@ -14,7 +14,6 @@
 "src/game/realm-ledger.js|rlRec|S[RLK[i]]=g":{"why":"ตัวสมุดเอง คืนค่าที่เสียเป็นค่าล่าสุดที่ถูกต้อง แล้วจดต่อในคำสั่งเดียวกัน"},
 "src/game/realm-ledger.js|rlBoot|S[k]=g":{"why":"ตัวสมุดเอง ตอนเปิด ก่อนเริ่มจด"},
 "src/game/realm-ledger.js|fix|S[k]=0":{"why":"ตัวซ่อม ใช้เฉพาะตอนสมุดปิดอยู่ จดไม่ได้"},
-"src/game/sect-npc-system.js||S[k]=Math.floor(+o[k])":{"why":"ชื่อช่องมีแค่ kills"},
 "src/game/sect-npc-system.js|catchUp|S[c]=(S[c]||0)+cur[c]":{"why":"ชื่อช่องเป็นสกุลเงินที่ผู้ติดตามเก็บได้"},
 "src/game/security-guard.js|ent|S.step=R.length-1":{"why":"ไฟล์หวงห้าม แก้ไม่ได้ เมนูผู้พัฒนา สมุดจดเองเป็น gm"},
 "src/game/security-guard.js|ent|S.exp=0":{"why":"ไฟล์หวงห้าม แก้ไม่ได้ เมนูผู้พัฒนา สมุดจดเองเป็น gm","n":2},

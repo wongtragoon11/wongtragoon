@@ -190,5 +190,9 @@
  "src/game/world-system.js||TX.sh=0": {
   "n": 1,
   "why": "ค่าของฉากและค่ายกล ไม่ใช่หินวิญญาณ"
+ },
+ "src/game/festival-system.js|gBaht|d.cash=Math.min(1e12,d.cash+v)": {
+  "n": 1,
+  "why": "อยู่ในธุรกรรม ST.tx ของโลกปัจจุบันที่บอกเหตุด้วย T.why แล้ว ไฟล์เทศกาลใช้ร่วมกันทุกโลกจึงอยู่นอก src/modern"
  }
 }
