@@ -20,10 +20,10 @@
   "tools/soundbook.js",
   "tools/soundlib/heard.rule",
   "tools/tests-r209/r287/t_duel287.js",
-  "tools/tests-r209/r297/t_fight297.js",
-  "tools/tests-r209/r297/t_book297.js"
+  "tools/tests-r209/r297/t_book297.js",
+  "tools/tests-r209/r297/t_fight297.js"
  ],
- "t": 1798155027684,
+ "t": 1798155221155,
  "branch": "round306",
- "sha": "5c779f163792"
+ "sha": "ececd79bc045"
 }
