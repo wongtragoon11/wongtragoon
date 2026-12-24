@@ -21,6 +21,7 @@
   "src/game/item-ledger.js",
   "src/game/jade-shop.js",
   "src/game/sect-npc-system.js",
+  "src/game/thai-server.js",
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
@@ -45,6 +46,7 @@
   "tools/itemscan-notes.json",
   "tools/itemscan-why.json",
   "tools/money-tables.js",
+  "tools/precheck.js",
   "tools/soak.js",
   "tools/tests-r209/build294/build_audio294.py",
   "tools/tests-r209/build294/inject294.py",
@@ -71,11 +73,9 @@
   "tools/tests-r209/r294/m_jade294.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/testwords-allow.json",
-  "src/game/thai-server.js",
-  "tools/precheck.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798127528152,
+ "t": 1798129368406,
  "branch": "round294",
- "sha": "a3752947cbd5"
+ "sha": "51e51bcff460"
 }
