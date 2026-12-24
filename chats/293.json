@@ -2,8 +2,10 @@
  "r": "293",
  "doing": "แกนให้เซิร์ฟเวอร์แก้ยอดที่ผิดกติกา ปิดไว้ก่อน (server/src/money.js) และหาสาเหตุรายได้วินาทีท้ายๆ หายตอนรีเซ็ต",
  "state": "on",
- "files": [],
- "t": 1798119010246,
- "branch": "round289",
- "sha": "705fae724282"
+ "files": [
+  "server/deploy/report-live.sh"
+ ],
+ "t": 1798119114106,
+ "branch": "round293",
+ "sha": "19fc59138f8d"
 }
