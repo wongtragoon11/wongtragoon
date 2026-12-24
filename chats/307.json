@@ -3,10 +3,15 @@
  "doing": "307: กฎเหล็กข้อ 38 แชตที่ไปได้ไกลที่สุดขึ้นเว็บก่อน ทุกแชตช่วยแชตนั้นก่อนแล้ววนไปแชตถัดไป (ผู้บงการสั่ง 25 ธ.ค. 05:38) และแถวขึ้นเว็บในกระดานกลาง",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
   "tools/board.js",
-  "tools/gate-cloud.js"
+  "tools/gate-cloud.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r279/t_board279.js"
  ],
- "t": 1798152532972,
+ "t": 1798152891728,
  "branch": "round307",
  "sha": "2b92f0a7cc17"
 }
