@@ -839,7 +839,7 @@ try{(()=>{
  /* บัญชีใหม่ที่เลือกเพศตอนสมัคร */
  try{norm();if(window.__NEWACC&&ok(window.__NEWSEX)&&S.sexLk!==1){lock(window.__NEWSEX)}}catch(e){er('เริ่มเกม',e)}
  /* ฟังตัวอย่างเสียงร้อง */
- const demo=(v,d)=>{try{const AU=window.__AUDIO;if(!AU||typeof AU.knPlay!=='function')return false;return !!AU.knPlay(d?(v==='f'?'r_fdie_1':'r_hum_die_1'):(v==='f'?'r_fhurt_1':'r_hum_hurt_3'))}catch(e){return false}};
+ const demo=(v,d)=>{try{const AU=window.__AUDIO;if(!AU||typeof AU.knPlay!=='function')return false;return !!AU.knPlay(d?(v==='f'?'r_fdie_1':'r_hum_die_1'):(v==='f'?'r_fhurt_301':'r_hum_hurt_301'))}catch(e){return false}};
  const pick=v=>{if(S.sexLk===1){mode='play';mn=null;return say('เลือกเพศตัวละครไปแล้ว เป็นเพศ'+NM(S.sex)+' เปลี่ยนอีกไม่ได้')}
   conf('เลือกเพศ'+NM(v)+' เลือกแล้วเปลี่ยนอีกไม่ได้',()=>{try{if(S.sexLk===1)return say('เลือกเพศตัวละครไปแล้ว เป็นเพศ'+NM(S.sex));lock(v);
    say('ตัวละครของเจ้าเป็นเพศ'+NM(v)+'แล้ว เปลี่ยนอีกไม่ได้');setTimeout(()=>demo(v),600)}catch(e){er('เลือกเพศ',e)}})};
@@ -864,7 +864,7 @@ try{(()=>{
   if(S.sex!==undefined&&!ok(S.sex))o.push('เพศตัวละคร: ค่าเพศผิด');if(S.sexLk===1&&!ok(S.sex))o.push('เพศตัวละคร: ล็อกแล้วแต่ไม่มีเพศ');
   if(typeof window.__VXF142!=='function')o.push('เพศตัวละคร: ตัวเลือกเสียงตามเพศหาย');
   const AU=window.__AUDIO;if(AU){if(AU.PLA&&(!AU.PLA.fhurt||!AU.PLA.fdie))o.push('เพศตัวละคร: ไม่มีเสียงฝั่งรับ fhurt หรือ fdie');if(AU.ACTREG&&(!AU.ACTREG.includes('fhurt')||!AU.ACTREG.includes('fdie')))o.push('เพศตัวละคร: รหัส fhurt fdie ไม่อยู่ในทะเบียน');
-   if(AU.KN&&AU.KN.pack&&(!AU.KN.url.r_fhurt_1||!AU.KN.url.r_fdie_1))o.push('เพศตัวละคร: ไม่มีไฟล์เสียงผู้หญิงร้องเจ็บหรือร้องตอนตาย');if(AU.SEQ&&!AU.SEQ.fdie)o.push('เพศตัวละคร: ไม่มีลำดับเสียงตายเพศหญิง')}
+   if(AU.KN&&AU.KN.pack&&(!AU.KN.url.r_fhurt_301||!AU.KN.url.r_fdie_1))o.push('เพศตัวละคร: ไม่มีไฟล์เสียงผู้หญิงร้องเจ็บหรือร้องตอนตาย');if(AU.SEQ&&!AU.SEQ.fdie)o.push('เพศตัวละคร: ไม่มีลำดับเสียงตายเพศหญิง')}
   if(G.err>5)o.push('เพศตัวละคร: ผิดพลาด '+G.err+' '+G.last)}catch(e){o.push('เพศตัวละคร ตัวตรวจพัง '+e.message)}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(norm()){fx.push('เพศตัวละคร: ซ่อมค่าเพศ');try{save()}catch(e){}}}catch(e){}});
  /* คู่มือ และข่าว */

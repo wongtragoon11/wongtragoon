@@ -3121,9 +3121,9 @@ try{(()=>{
  {let n=0;const f=()=>{if(!mixVox()&&++n<40)T(500,f)};f()}
  /* ---------- ดินแดนประจำธาตุ: เสียงพลังธาตุตลอดเวลา และการชุบร่างกาย ---------- */
  const EAMB={thunder:[['thunder',.55],['shockbolt',.3]],wind:[['whoosh',.45],['cast_air2',.3]],ice:[['coldwind',.45],['iceshat',.25]],fire:[['crackle',.45],['firechg',.3]],wood:[['leaves',.45],['r_hit_hack_1',.18]],
-  water:[['imp_water2',.35],['splash',.35]],metal:[['hit_slash',.3],['swish',.3]],earth:[['r_cast_earth2_1',.35],['imp_earth2',.3]],dark:[['swell',.4],['qibolt',.2]]};
- const EIMP={metal:'hit_slash',wood:'leaves',water:'imp_water2',fire:'imp_fire2',earth:'imp_earth2',thunder:'shockbolt',wind:'imp_air2',ice:'iceshat',dark:'swell'};
- try{const LB={};EL9.forEach(e=>{const c='nltp'+e.slice(0,2);ACT[c]=[[EIMP[e],.75,0],['levelup',.45,.45]];LB[c]='ชุบร่างกายธาตุ'+ERN[e]+'ขึ้นขั้น';if(AU.PLA&&AU.ACTREG){AU.PLA[c]=ACT[c];if(!AU.ACTREG.includes(c))AU.ACTREG.push(c)}})}catch(e){err('เสียงชุบร่าง',e)}
+  water:[['imp_water2',.35],['splash',.35]],metal:[['hit_clash',.12],['swish',.3]],earth:[['r_cast_earth2_1',.35],['imp_earth2',.13]],dark:[['swell',.4],['qibolt',.2]]};
+ const EIMP={metal:'ring',wood:'leaves',water:'imp_water2',fire:'imp_fire2',earth:'imp_earth2',thunder:'shockbolt',wind:'imp_air2',ice:'iceshat',dark:'swell'};
+ try{const LB={};EL9.forEach(e=>{const c='nltp'+e.slice(0,2);ACT[c]=[[EIMP[e],e==='earth'?.34:.75,0],['levelup',.45,.45]];LB[c]='ชุบร่างกายธาตุ'+ERN[e]+'ขึ้นขั้น';if(AU.PLA&&AU.ACTREG){AU.PLA[c]=ACT[c];if(!AU.ACTREG.includes(c))AU.ACTREG.push(c)}})}catch(e){err('เสียงชุบร่าง',e)}
  const erHere=()=>{try{if(S.voy77)return null;const z=zoneAt(S.x,S.y);const p=z&&PM[z.id];return p&&p.er?p:null}catch(e){return null}};
  let ambT=0;
  setInterval(()=>{try{if(mode!=='play'&&mode!=='menu')return;const p=erHere();if(!p)return;const now=Date.now();if(now<ambT)return;const L=EAMB[p.er];if(!L)return;
@@ -3206,7 +3206,7 @@ try{(()=>{
   hammer:{s:[['whoosh',.95,0],['thud_m',.3,.18]],e:[['thud_m',.6,0]],u:[['thud_m',.5,0]],p:[['thud_b',.6,0]],t:[['thud_b',.5,0]]},
   axe:{s:[['Chop',.8,0],['swish',.35,.04]],e:[['eq_leather',.65,0]],u:[['BeltHandle2',.6,0]],p:[['impactGeneric_light_002',.6,0]],t:[['impactGeneric_light_000',.45,0]]},
   fan:{s:[['rustle',.7,0],['cast_air',.3,.05]],e:[['Cloth1',.65,0]],u:[['Cloth2',.6,0]],p:[['Cloth3',.6,0]],t:[['Cloth4',.45,0]]},
-  whip:{s:[['swish',.8,0],['hit_leather',.5,.1]],e:[['BeltHandle1',.6,0]],u:[['BeltHandle2',.55,0]],p:[['ClothBelt2',.6,0]],t:[['hit_leather',.4,0]]},
+  whip:{s:[['swish',.8,0],['hit_leather',.3,.1]],e:[['BeltHandle1',.6,0]],u:[['BeltHandle2',.55,0]],p:[['ClothBelt2',.6,0]],t:[['hit_leather',.2,0]]},
   claw:{s:[['KnifeSlice2',.8,0],['swish',.4,.05]],e:[['eq_cloth',.6,0]],u:[['MetalClick',.55,0]],p:[['KnifeSlice1',.5,0]],t:[['MetalClick',.45,0]]},
   flute:{s:[['whistle',.7,0],['swish',.3,.05]],e:[['tap',.55,0]],u:[['tap',.45,0]],p:[['tap',.55,0]],t:[['tap',.4,0]]},
   bell:{s:[['ring',.7,0],['whoosh',.35,.05]],e:[['ring',.4,0]],u:[['ring',.3,0]],p:[['MetalPot1',.55,0]],t:[['MetalPot2',.45,0]]},
@@ -3394,7 +3394,7 @@ try{(()=>{
   bell:['ระฆังศาสตรา ฟาดด้วยตัวระฆัง เสียงระฆังคุ้มกาย','ระฆังคุ้มวิญญาณ','ตลอดเวลาที่ถืออยู่ โดนอสูรตีเบาลง 10 เปอร์เซ็นต์'],
   mirror:['กระจกวิเศษ ใช้แสงเป็นอาวุธ และสะท้อนพลังศัตรู','กระจกสะท้อนพลัง','ตลอดเวลาที่ถืออยู่ อสูรที่ตีเจ้าโดนสะท้อนกลับ 15 เปอร์เซ็นต์ของแรงที่ตี']};
  NL.WEF=WEF;
- const WFX={sword:[['ring',.45,0]],saber:[['thud_m',.45,0]],spear:[['swish',.45,0]],halb:[['twirl',.45,0]],staff:[['thud_s',.5,0]],hammer:[['thud_b',.45,0]],axe:[['Chop',.4,0]],fan:[['cast_air',.35,0]],whip:[['hit_leather',.45,0]],claw:[['KnifeSlice1',.45,0]],flute:[['whistle',.4,0]],bell:[['ring',.3,0]],mirror:[['blink',.4,0]]};
+ const WFX={sword:[['ring',.45,0]],saber:[['thud_m',.45,0]],spear:[['swish',.45,0]],halb:[['twirl',.45,0]],staff:[['thud_s',.5,0]],hammer:[['thud_b',.45,0]],axe:[['Chop',.4,0]],fan:[['cast_air',.35,0]],whip:[['hit_leather',.3,0]],claw:[['KnifeSlice1',.45,0]],flute:[['whistle',.4,0]],bell:[['ring',.3,0]],mirror:[['blink',.4,0]]};
  Object.keys(WFX).forEach(k=>ACTA('wf'+WKC[k],WFX[k],'ทักษะอาวุธ'+WKT[k]));
  const wfT={};const wfx=k=>{const now=Date.now();if(now-(wfT[k]||0)<250)return;wfT[k]=now;fx('wf'+WKC[k])};
  const XS={n:0,ok:0};NL.WXS=XS;
@@ -3753,7 +3753,7 @@ try{(()=>{
  /* รอบ 87 แก้บัค: เดิมแทนที่ปุ่ม A ทั้งหมด ทำให้กด Shift S เปลี่ยนหมวดไม่ได้ ค้างที่หมวดผู้คนแล้วบอกว่าไม่มีอสูร ตอนนี้ใช้ปุ่ม A เดิมทุกอย่าง (หมวดผู้คนและร้านค้า สัตว์อสูรของผู้เล่นอื่น สัตว์อสูรของเจ้า) แค่ขยายรัศมี */
  window.__SENSE85=()=>senseR();
  /* ---------- ฉีกมิติเดินทางเอง (Shift T) ---------- */
- const VTA={vt85c:[['crackle',.55,0],['swell',.45,.15],['crackle',.5,.4]],vt85o:[['crackle',.7,0],['crackle',.65,.12],['portal',.75,.25],['blink',.7,.6],['whoosh',.55,.7]],vt85x:[['hit_slash',.85,0],['crackle',.75,.05],['hit_slash',.8,.18],['crackle',.7,.25],['thud_b',.7,.3]]};
+ const VTA={vt85c:[['crackle',.55,0],['swell',.45,.15],['crackle',.5,.4]],vt85o:[['crackle',.7,0],['crackle',.65,.12],['portal',.75,.25],['blink',.7,.6],['whoosh',.55,.7]],vt85x:[['hit_slash',.55,0],['crackle',.75,.05],['hit_slash',.5,.18],['crackle',.7,.25],['thud_b',.7,.3]]};
  const VTL={vt85c:'รวมพลังฉีกมิติ ขอบรอยแยกสั่นดังแควก',vt85o:'รอยแยกมิติเปิด ก้าวเข้ามิติ',vt85x:'ใบมีดมิติฉีกร่างกลางรอยแยก'};
  try{Object.keys(VTA).forEach(c=>{ACT[c]=VTA[c];if(AU.PLA&&AU.ACTREG){AU.PLA[c]=VTA[c];if(!AU.ACTREG.includes(c))AU.ACTREG.push(c)}if(AU.PLR)AU.PLR[c]=70});const U=window.__KNUSE=window.__KNUSE||[];Object.keys(VTL).forEach(c=>U.push([c,VTL[c]]))}catch(e){err85('เสียงฉีกมิติ',e)}
  const VZ=()=>{let o=S.vz85;if(!o||typeof o!=='object'||Array.isArray(o))o=S.vz85={};return o};
@@ -4636,7 +4636,7 @@ try{(()=>{
   พลังใกล้กันสู้นาน พลังห่างกันจบเร็ว เลือดฝ่ายใดเหลือไม่ถึงหนึ่งในสิบ การประลองจบทันที ไม่มีใครตาย เกิน 3 นาทีตัดสินจากเลือดที่เหลือ หนีออกเกิน 15 ก้าวถือว่าแพ้ */
  const DLK='dl106';const DL={m:null,iv:0};
  /* รอบ 255 (B255-01): คู่ประลองเป็นคนไม่ใช่อสูร ลงทะเบียนเสียงคน (ชักอาวุธ ฟันกระบี่ กระทบตัว หายใจ) ขนาดตัวคน และความเร็วเดินคน ไว้ในตารางเสียงและตารางเดิน ก่อนเกิดตัว */
- const dlReg=()=>{try{const A=window.__AUDIO;if(A&&A.MVOX&&!A.MVOX[DLK])A.MVOX[DLK]={call:'unsheathe',atk:'sw_sword',hurt:'hit_leather',die:'thud_b',br:'breath',r:1,g:.8};const Z=window.__MSIZE;if(Z&&!Z[DLK])Z[DLK]=[1,.2];const M=window.__MAI;if(M&&M.MSPD&&!(M.MSPD[DLK]>0))M.MSPD[DLK]=300}catch(e){}};
+ const dlReg=()=>{try{const A=window.__AUDIO;if(A&&A.MVOX&&!A.MVOX[DLK])A.MVOX[DLK]={call:'unsheathe',atk:'sw_sword',hurt:'hit_leather',die:'hit_fall',br:'breath',r:1,g:.8};const Z=window.__MSIZE;if(Z&&!Z[DLK])Z[DLK]=[1,.2];const M=window.__MAI;if(M&&M.MSPD&&!(M.MSPD[DLK]>0))M.MSPD[DLK]=300}catch(e){}};
  const nSkills=(o,st)=>{const L=life(o),O=L.p5?L.p5[0]:.5,all=Object.keys(SK).filter(id=>{const k=SK[id];return k&&!k.passive&&!k.buff&&!k.heal&&Number.isFinite(k.m)}).sort((a,b)=>SK[a].m-SK[b].m);
   const n=Math.max(1,Math.min(all.length,1+Math.floor(st/6)+(O>.7?1:O<.3?-1:0)));const att=all.slice(0,n).slice(-3),hl=Object.keys(SK).find(id=>SK[id]&&SK[id].heal&&!SK[id].passive);return{att,heal:st>=10&&hl&&O>.25?hl:null}};
  function dlEnd(win,why){const m=DL.m;if(!m)return;const D=m.duel;DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;
