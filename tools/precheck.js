@@ -320,6 +320,7 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
   { const GC = rd('tools/gate-cloud.js'); ok('ก่อนส่งด่านเต็ม ตัวเช็คเร็วต้องผ่านในสภาพเครื่องของ GitHub ที่ไม่มี origin/main ด้วย (B292-05)', /GIT_DIR: d, GIT_WORK_TREE: REPO/.test(GC) && GC.indexOf('GIT_DIR: d') < GC.indexOf("git(['push', '-q', 'origin', 'HEAD:refs/heads/' + tmpRef])")); }
   ok('ชุดตีกันของรอบ 287 เริ่มตีเมื่อเซิร์ฟเวอร์จำตำแหน่งใหม่ของทั้งสองคนแล้ว ไม่ใช่แค่เห็นกัน (B292-07)', /await until\(async \(\) => at\(uA\) && at\(uB\) && /.test(rd('tools/tests-r209/r287/t_duel287.js')));
   ok('กฎเหล็กข้อ 32 อยู่ใน CLAUDE.md และด่านมีชุดของรอบ 292', /^32\. [^\n]*devNote/m.test(rd('CLAUDE.md')) && rd('tools/gate.js').includes('r292/t_quiet292.js') && fs.existsSync(path.join(REPO, 'docs/rules/standing-orders-r292.md'))); }
+ok('เธรดไล่สมุดบนเซิร์ฟเวอร์ลดลำดับของตัวเอง ไม่แย่งเธรดหลัก (B295-03)', /os'\)\.setPriority\(19\)/.test(rd('server/src/money-ck.js')));
 // รอบ 295 (B295-01): พลังรวมของผู้เล่นต้องส่งขั้นจริงไปด้วย ไม่ให้เดาจากเลือดสูงสุด (ไฟล์หวงห้ามมีตัวจำลองกับเพดานของผู้พัฒนาที่ส่งเลือดพื้นฐาน ไม่นับ)
 { const b = walk('src').filter(f => /\.js$/.test(f) && !/security-guard\.js$/.test(f)).filter(f => /POW123\((?:atk\(\)|s\.atk|a),(?:defn\(\)|s\.def|d),(?:mhp\(\)|s\.mhp|h),(?:mqi\(\)|s\.mqi|q)\)/.test(rd(f))); ok('พลังรวมทุกจุดส่งขั้นจริงไปด้วย (B295-01)', !b.length, b.join(' ')); }
 // รอบ 291 (B291-13): ย้ายฐานข้อมูลแล้วเพลงในรถอ่านกุญแจไม่ได้ ด่านไม่รู้เพราะชุดทดสอบใส่กุญแจปลอมให้เกมเอง

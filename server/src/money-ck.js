@@ -4,6 +4,7 @@
 //   au ไล่ยอดและลายนิ้วมือทีละบัญชี จำจุดที่ไล่ถึงแล้วจึงอ่านเฉพาะแถวใหม่ วันละครั้งเริ่มไล่ใหม่ตั้งแต่แถวแรก ใช้เวลาไม่เกินร้อยละ 2 ของเธรดนี้
 // ไม่แก้และไม่ลบอะไรในสมุด ส่งผลให้เธรดหลักตัดสินและซ่อมเอง
 const { workerData: w, parentPort: p } = require('worker_threads'), { DatabaseSync } = require('node:sqlite'), SUM = require('./money-sum'), { ROWS, torn } = SUM, { K, blank, walk, verdict } = SUM.kit(SUM[w.kind || 'VEC']); // kind: VEC เงิน MAP ของ
+try { require('os').setPriority(19); } catch (e) { } // รอบ 295 (B295-03): เครื่องจริงมีหน่วยประมวลผลแกนเดียว งานเบื้องหลังนี้ต้องหลีกให้เธรดหลักที่ส่งก้าวเดินเสมอ คำสั่งนี้มีผลเฉพาะเธรดที่เรียก (บนลินุกซ์) เธรดหลักยังลำดับเดิม
 const DAY = 86400000; let d = null, q = null, V = new Map(), from = '', n = 0, day = Date.now();
 const open = () => { if (!d) { d = new DatabaseSync(w.f); d.exec('PRAGMA busy_timeout=2000'); q = { next: d.prepare('SELECT * FROM bal WHERE uid>? ORDER BY uid LIMIT 1'), rows: d.prepare(ROWS) }; } return d; };
 const drop = e => { try { if (d) d.close(); } catch (x) { } d = q = null; if (torn(e)) p.postMessage({ torn: String(e.message).slice(0, 80) }); };
