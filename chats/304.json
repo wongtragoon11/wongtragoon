@@ -17,9 +17,24 @@
   "tools/gate.js",
   "tools/power-tables.js",
   "tools/tests-r209/r283/t_storm283.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r304/t_pw304.js",
+  "build.js",
+  "server/README.md",
+  "server/deploy/report-live.sh",
+  "server/src/link.js",
+  "server/src/server.js",
+  "server/src/watch.js",
+  "server/test/t_guard278.js",
+  "server/test/t_link301.js",
+  "server/test/t_watch271.js",
+  "src/game/entry-watch.js",
+  "src/game/game-core.js",
+  "tools/build-tests/test-build.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r301/t_enter301.js"
  ],
- "t": 1798152749853,
+ "t": 1798154121638,
  "branch": "round304",
  "sha": "83ffa7efd755"
 }
