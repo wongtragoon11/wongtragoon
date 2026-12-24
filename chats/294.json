@@ -82,9 +82,10 @@
   "tools/tests-r209/r294/m_jade294.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/tests-r209/r272/q272.js"
  ],
- "t": 1798130649688,
+ "t": 1798131957873,
  "branch": "round294",
  "sha": "de4575278096"
 }
