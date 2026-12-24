@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้ปีนเขาพร้อมผู้ติดตาม เสียงชนเรือและบ้าน ป้ายในหีบไม่หาย และเกมเบาลง">
-<meta name="ipo-build" content="1798118687660">
+<meta name="ipo-build" content="1798120080969">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -18076,14 +18076,14 @@ try{(()=>{
  const rankOf=id=>{if(!isG(id))return 0;if(!GR.rk[id])rankAll();return GR.rk[id]||0};
  const want=id=>{const d=I[id],k=rankOf(id);if(!k)return null;const n0=String(d.n||'').replace(RX,'').replace(GX,''),t=' ระดับ'+RKN[k],i=n0.indexOf(' (');return i>0?n0.slice(0,i)+t+n0.slice(i):n0+t};
  /* ติดป้าย: ของร้านหยกระบบเติมเกมเขียนชื่อพร้อมระดับเอง (คิดค่าพลังทุก 3 วินาที) ข้ามไป */
- const label=()=>{let n=0;try{const ids=Object.keys(I).filter(isG);if(ids.length!==GR.cnt)rankAll();ids.forEach(id=>{const d=I[id];if(d.prm)return;const w=want(id);if(w&&d.n!==w){d.n=w;n++}});GR.cnt=ids.length/* จำนวนที่ติดป้ายครบแล้ว ตั้งที่นี่ที่เดียว: ตัวตรวจตอนเริ่มเรียก rankAll ก่อนถึงรอบติดป้าย ตัวตรวจเบื้องหลังจึงฟ้องปลอม 142 ชิ้น (B284-02) */;GR.ln=GR.n/* ป้ายตรงกับระดับที่คิดครั้งที่เท่าไร (B281-11) */}catch(e){er('ติดป้ายระดับ',e)}GR.fix+=n;return n};
+ /* รอบ 291 (B291-11): GR.wr = จำนวนป้ายที่พบว่าผิดทั้งที่ระดับเท่าเดิมและเคยติดครบแล้ว คือมีอะไรมาแก้ชื่อ (เรื่องซ่อมจริง) ส่วนป้ายที่เปลี่ยนตามระดับที่คิดใหม่เป็นงานปกติทุกครั้งที่เข้าเกมราว 142 ชิ้น f = คิดระดับใหม่ด้วย */
+ const label=f=>{let n=0;try{const ids=Object.keys(I).filter(isG),sync=ids.length===GR.cnt&&GR.ln===GR.n,k0=GR.rk;if(!sync||f===1)rankAll();const same=sync&&(k0===GR.rk||ids.every(id=>k0[id]===GR.rk[id]));ids.forEach(id=>{const d=I[id];if(d.prm)return;const w=want(id);if(w&&d.n!==w){d.n=w;n++}});GR.cnt=ids.length/* จำนวนที่ติดป้ายครบแล้ว ตั้งที่นี่ที่เดียว: ตัวตรวจตอนเริ่มเรียก rankAll ก่อนถึงรอบติดป้าย ตัวตรวจเบื้องหลังจึงฟ้องปลอม 142 ชิ้น (B284-02) */;GR.ln=GR.n/* ป้ายตรงกับระดับที่คิดครั้งที่เท่าไร (B281-11) */;if(same)GR.wr=(GR.wr||0)+n}catch(e){er('ติดป้ายระดับ',e)}GR.fix+=n;return n};
  GR.rankOf=rankOf;GR.label=label;GR.rankAll=rankAll;GR.name=k=>RKN[k]||'';HOOK.grank=rankOf;PV9.__GRANK=id=>RKN[rankOf(id)]||'';
- label();setTimeout(label,0);setTimeout(label,3000);setInterval(label,5000);
+ label();setTimeout(()=>label(),0);setTimeout(()=>label(),3000);setInterval(()=>label(),5000);
  /* ตัวตรวจทุก 4 วินาที */
  CHK.push(()=>{const o=[];try{if(GR.err>3)o.push('ระดับอุปกรณ์: ผิดพลาด '+GR.err+' ครั้ง ล่าสุด '+GR.last);let bad=0,first='';const gids=Object.keys(I).filter(isG);if(gids.length!==GR.cnt||GR.ln!==GR.n)return o;/* รอบ 281 (B281-11): เพิ่งคิดระดับใหม่แต่ยังไม่ถึงรอบติดป้าย ไม่ใช่ป้ายผิด จำนวนของเท่าเดิมก็เกิดได้ (วัดจริง 142 ชิ้นเปลี่ยนระดับราว 5 วินาทีหลังเกมเริ่ม) ป้ายตามทันภายใน 5 วินาที *//* รอบ 168: ตารางของเพิ่งเปลี่ยน (ตอนเข้าเกมระบบอื่นเพิ่มของ) ป้ายระดับคิดใหม่ภายใน 5 วินาที ยังไม่ตัดสิน เดิมฟ้องปลอม 142 ชิ้นทุกครั้งที่เข้าเกม */gids.forEach(id=>{const d=I[id],m=String(d.n||'').match(RX)||[],k=GR.rk[id];if(!k)return;
     if(m.length!==1||m[0]!==' ระดับ'+RKN[k]){bad++;if(!first)first=id}});if(bad>5)o.push('ระดับอุปกรณ์: ชื่อไม่บอกระดับหรือระดับผิด '+bad+' ชิ้น เช่น '+first)}catch(e){o.push('ระดับอุปกรณ์ ตัวตรวจพัง '+e.message)}return o});
- /* รอบ 291 (B291-11): ค่าพลังของอุปกรณ์เปลี่ยนแล้วระดับเปลี่ยนตาม ป้ายตามไปเปลี่ยนด้วย เป็นงานปกติทุกครั้งที่เข้าเกม (ราว 142 ชิ้น) ไม่จดว่าเป็นการซ่อม จดเฉพาะตอนที่ระดับเท่าเดิมแต่ป้ายผิด */
- (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{const a=GR.rk;GR.cnt=-1;const n=label(),b=GR.rk,ka=Object.keys(a);GR.rfx=n;if(n&&ka.length===Object.keys(b).length&&ka.every(k=>a[k]===b[k]))fx.push(['grank160','ติดป้ายระดับอุปกรณ์ใหม่ '+n+' ชิ้น'])}catch(e){er('ตัวซ่อม',e)}});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{label(1);const w=(GR.wr||0)-(GR.wr0||0);if(w>0){GR.wr0=GR.wr;fx.push(['grank160','ติดป้ายระดับอุปกรณ์ใหม่ '+w+' ชิ้น'])}}catch(e){er('ตัวซ่อม',e)}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const rk=rankAll(),c=[0,0,0,0,0,0,0];Object.keys(rk).forEach(id=>c[rk[id]]++);[1,2,3].forEach(k=>{if(!c[k])is.push('ระดับอุปกรณ์: ไม่มีของระดับ'+RKN[k]+' ในเกม')});[4,5,6].forEach(k=>{if(c[k]!==8)is.push('ระดับอุปกรณ์: ของร้านหยกระดับ'+RKN[k]+' มี '+c[k]+' ชิ้น ต้องมี 8')});
    const sh=shopIds();Object.keys(rk).forEach(id=>{if(sh.has(id)&&!I[id].prm&&rk[id]!==1)is.push('ระดับอุปกรณ์: ของร้านค้า '+id+' ไม่ใช่ระดับทั่วไป')});
    ['sw_iron','arm_hide'].forEach(id=>{if(I[id]&&!(PV9.__GRANK(id)))is.push('ระดับอุปกรณ์: '+id+' ไม่มีระดับ')})}catch(e){is.push('ระดับอุปกรณ์ ตัวตรวจตอนเริ่มพัง '+e.message)}});

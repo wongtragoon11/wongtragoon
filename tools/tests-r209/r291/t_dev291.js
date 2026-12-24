@@ -21,7 +21,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   T('ก2 ป้ายระดับที่ผิดจริงยังถูกซ่อมและจดไว้', lab && lb && lg.length === 1, { lab, lb, lg });
 
   /* ง สำนักส่วนตัว: สังกัดสำนักอื่นด้วยไม่ใช่ข้อมูลเสีย และตัวซ่อมต้องไม่วนไม่จบ */
-  const at = await A.ev("(()=>{const z=Z.find(q=>!q.inn&&!q.safe&&q.r[2]-q.r[0]>300&&q.r[3]-q.r[1]>300&&!/^(ps_|bd_|mw|sg)/.test(q.id)&&zoneAt(Math.round((q.r[0]+q.r[2])/2),Math.round((q.r[1]+q.r[3])/2))===q);const x=Math.round((z.r[0]+z.r[2])/2),y=Math.round((z.r[1]+z.r[3])/2);S.ps={v:1,x,y,z:z.id,lv:1,name:'สำนักสองเก้า',npcs:[{r:'e',n:'อาวุโสหนึ่ง',f:1},{r:'d',n:'ศิษย์หนึ่ง',f:0}],t:Date.now()};S.sect=Object.keys(SECT)[0];return [z.id,x,y]})()");
+  const at = await A.ev("(()=>{const z=Z.find(q=>!q.inn&&!q.safe&&q.r[2]-q.r[0]>300&&q.r[3]-q.r[1]>300&&!/^(ps_|bd_|mw|sg)/.test(q.id)&&zoneAt(Math.round((q.r[0]+q.r[2])/2),Math.round((q.r[1]+q.r[3])/2))===q);const x=Math.round((z.r[0]+z.r[2])/2),y=Math.round((z.r[1]+z.r[3])/2);S.ps={v:1,x,y,z:z.id,lv:1,name:'สำนักสองเก้า',npcs:[{r:'e',n:'อาวุโสหนึ่ง',f:1},{r:'d',n:'ศิษย์หนึ่ง',f:0}],t:Date.now()};S.sect=Object.keys(SECT)[0];HOOK.sectJoin(S.sect);return [z.id,x,y]})()");
   await sleep(6000); const c0 = await A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((n,b)=>n+(b.n||1),0)"); await sleep(12000);
   const c1 = await A.ev("BUGL.filter(b=>/สร้างสำนักส่วนตัว/.test(b.m)).reduce((n,b)=>n+(b.n||1),0)"), cq = (await A.ev(ALL)).filter(t => /สำนักส่วนตัว|อาคารตัน/.test(t));
   T('ง1 มีสำนักของตัวเองและสังกัดสำนักอื่นด้วย ตัวซ่อมไม่สร้างสำนักใหม่ซ้ำ (เดิมทุก 3 วินาทีไม่จบ) และไม่ฟ้อง', c1 === c0 && !cq.length, { at, c0, c1, cq });
