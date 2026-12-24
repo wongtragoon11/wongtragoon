@@ -93,9 +93,9 @@ class Money {
   wal() { if (!this.o.file) return 0; try { return fs.statSync(this.o.file + '-wal').size; } catch (e) { return 0; } }
   // ---------- รับเซฟ ----------
   onWrite(ops) { for (const op of ops) { if (op.p[0] === 'svfix' && op.p.length === 2 && OBJ(op.v)) this.fixAt(op.p[1], op.v); if (op.p[0] === 'gift' && op.p.length === 3 && OBJ(op.v)) this.gift(op.p[1], op.p[2], op.v); if (op.p[0] !== 'saves' || op.p.length < 2 || op.v === null || isBot(op.p[1])) continue; const js = op.p.length === 2 ? op.v.js : op.p[2] === 'js' ? op.v : null; if (typeof js !== 'string') continue; const s = this.cut(js, op.p[1]); if (!s) { this.old = (this.old || 0) + 1; continue; } this.push(op.p[1], s, op.p.length === 2 ? op.v.st : undefined); } }
-  // เซฟทั้งก้อน (o แกะแล้ว) กับสมุดในเซฟก้อนเดียวกัน ยอดตรงกันหรือไม่ (รอบ 298 truth.js เรียก): nol ไม่มีสมุด  form อ่านไม่ได้  val ยอดไม่ตรง
-  claim(B) { return B.b; } match(js, o) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null, b = B && this.claim(B); return !c ? 'nol' : !B ? 'form' : b && this.K.alike(this.wealth(o), b) ? '' : 'val'; }
-  truth(uid, js, o) { return !this.get(uid) || this.isGm(uid) ? '' : this.match(js, o); }
+  // เซฟทั้งก้อน (o แกะแล้ว) กับสมุดในเซฟก้อนเดียวกัน ยอดตรงกันหรือไม่ (รอบ 298 truth.js เรียก): nol ไม่มีสมุด  form อ่านไม่ได้  val มีมากกว่าที่สมุดอ้าง  low มีน้อยกว่าหรือค่าเสีย (ของหาย ไม่ใช่การโกง)
+  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null, b = B && (this.claim(B) || (S && S.ep === B.ep && S.n === B.n ? S.b : null)); /* ลายนิ้วของกระเป๋าไม่ตรง เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
+  truth(uid, js, o) { const S = this.get(uid); return !S || this.isGm(uid) ? '' : this.match(js, o, S); }
   // จดว่าเซฟของคนนี้ไม่ตรงกับสมุด เหตุละไม่เกินวันละแถว ไฟล์ถูกใช้อยู่ก็ข้าม ตรวจครั้งหน้าจดเอง
   flag(uid, r) {
     const now = this.o.now(), td = Math.floor((now + TZ) / DAY), N = ['bad', 'r:save:' + r]; let tx = 0;
