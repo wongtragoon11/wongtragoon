@@ -1,4 +1,4 @@
-// รอบ 289 ตัวล็อกของกฎเหล็กข้อ 30 (ผู้บงการสั่ง 24 ธ.ค. 2569 18:06 ให้เป็นข้อห้ามเด็ดขาด) ไม่เปิดเกม ไม่ใช้เน็ต
+// รอบ 289 ตัวล็อกของกฎเหล็กข้อ 31 (ผู้บงการสั่ง 24 ธ.ค. 2569 18:06 ให้เป็นข้อห้ามเด็ดขาด) ไม่เปิดเกม ไม่ใช้เน็ต
 // ใช้: node tools/tests-r209/r289/t_lock289.js
 'use strict';
 const cp = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), REPO = path.join(__dirname, '..', '..', '..'), N = require(path.join(REPO, 'tools/gate-need.js'));
@@ -17,5 +17,5 @@ T('ข2 ลองซ้ำผ่านครบ 10 เครื่องเท�
 // ทะเบียนบั๊ก: แถวใหม่ต้องมีหลักฐานต้นเหตุ
 { const row = (c, g) => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'reg-')), 'r.md'); fs.writeFileSync(f, '| B289-99 | 289 | อาการ | ' + c + ' | ห้ามทำซ้ำ | ' + g + ' |\n'); const r = cp.spawnSync(process.execPath, [path.join(REPO, 'tools/tests-r209/r251/t_reg251.js'), f], { encoding: 'utf8' }); return r.status; }, S = 'tools/tests-r209/r251/t_reg251.js';
   T('ค1 แถวใหม่ที่มีหลักฐานต้นเหตุและบอกว่ารุ่นก่อนแก้ตก ผ่าน', row('วัดได้ 90 จาก 109 ครั้ง', S + ' ข้อ ก รุ่นก่อนแก้ตก') === 0); T('ค2 ไม่บอกหลักฐานของต้นเหตุ ไม่ผ่าน', row('น่าจะเพราะเครื่องช้า', S + ' ข้อ ก รุ่นก่อนแก้ตก') === 1); T('ค3 ไม่บอกว่ารุ่นก่อนแก้ตก ไม่ผ่าน', row('วัดได้ 90 จาก 109 ครั้ง', S) === 1); }
-T('ง1 กฎเหล็กข้อ 30 อยู่ใน CLAUDE.md เป็นข้อห้ามเด็ดขาด พร้อมไฟล์ข้อจำกัดของเกม', /^30\. ข้อห้ามเด็ดขาด/m.test(rd('CLAUDE.md')) && /40 ก้าว/.test(rd('docs/rules/game-limits.md')) && /18:06/.test(rd('docs/rules/standing-orders-r289.md')));
+T('ง1 กฎเหล็กข้อ 31 อยู่ใน CLAUDE.md เป็นข้อห้ามเด็ดขาด พร้อมไฟล์ข้อจำกัดของเกม', /^31\. ข้อห้ามเด็ดขาด/m.test(rd('CLAUDE.md')) && /40 ก้าว/.test(rd('docs/rules/game-limits.md')) && /18:06/.test(rd('docs/rules/standing-orders-r289.md')));
 console.log('== รอบ 289 ตัวล็อกดูต้นเหตุก่อนทำ ผ่าน ' + ok + ' ไม่ผ่าน ' + no); process.exit(no ? 1 : 0);

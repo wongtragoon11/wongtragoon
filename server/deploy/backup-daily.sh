@@ -10,8 +10,8 @@ LINE="$(ACT=snap SNAP_DB="$T/offsite-tmp.db" bash "$HERE/snap-live.sh")"
 nice -n 19 gzip -c "$T/offsite-tmp.db" > "$F.tmp"; gzip -t "$F.tmp"; mv "$F.tmp" "$F"
 find "$B" -maxdepth 1 -name 'game-*.db.gz' -mtime +14 -delete
 echo "สำรองบนเครื่องสำเร็จ $(basename "$F") จำนวนแถว ${LINE##* } ขนาด $(du -m "$F" | cut -f1) เมกะไบต์"
-# สมุดบัญชีเงิน (รอบ 278) และสมุดของ (รอบ 284) สำรองคู่กันหลังเซฟของผู้เล่นเสร็จแล้ว ไฟล์ยังไม่มี เสีย หรือถ่ายไม่ได้ ต้องไม่ทำให้การสำรองเซฟล้ม และไม่ทำให้อีกเล่มล้ม
-for N in money:สมุดบัญชีเงิน items:สมุดของ; do
+# สมุดบัญชีเงิน (รอบ 278) สมุดของ (รอบ 284) และสมุดขั้นพลัง (รอบ 286) สำรองคู่กันหลังเซฟของผู้เล่นเสร็จแล้ว ไฟล์ยังไม่มี เสีย หรือถ่ายไม่ได้ ต้องไม่ทำให้การสำรองเซฟล้ม และไม่ทำให้อีกเล่มล้ม
+for N in money:สมุดบัญชีเงิน items:สมุดของ realm:สมุดขั้นพลัง; do
   K="${N%%:*}"; NM="${N#*:}"; M="$(dirname "${LIVE_DB:-/var/lib/ipo-thai/game.db}")/$K.db"; G="$B/$K-$(date +%Y%m%d).db.gz"
   [ -f "$M" ] || continue
   if ML="$(ACT=snap LIVE_DB="$M" SNAP_TABLE=led SNAP_DB="$T/offsite-tmp.db" bash "$HERE/snap-live.sh" 2>/dev/null)" && nice -n 19 gzip -c "$T/offsite-tmp.db" > "$G.tmp" && gzip -t "$G.tmp" && mv "$G.tmp" "$G"; then

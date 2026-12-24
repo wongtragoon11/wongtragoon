@@ -72,7 +72,7 @@ function stoneGo(id,n,ok){const s=id==='$s'?null:STN23.find(q=>q[0]===id);if(id!
  const have=s?Math.floor(Math.max(0,Number(S[s[2]])||0)):Math.floor(Math.max(0,Number(S.gold)||0)/100);n=Math.min(Math.floor(Number(n)),have);
  if(!(n>=1)){invMenu(id);return say('ยกเลิก หรือหินไม่พอ')}if(s&&!stnOk23(s))return say('ระดับยังไม่ถึง ต้องถึงระดับ'+s[5]);
  if(n>=10&&!ok)return conf('ดูดซับ'+nm+' '+n+' ก้อน ได้แต้มฝึกฝน '+(per*n).toLocaleString('en-US')+' ใช่ไหม',()=>stoneGo(id,n,1));
- mny('abs,'+(s?s[2]:'gold')+','+n,()=>{if(s)S[s[2]]=have-n;else S.gold-=100*n});S.exp+=per*n;sfx('levelup');
+ mny('abs,'+(s?s[2]:'gold')+','+n,()=>{if(s)S[s[2]]=have-n;else S.gold-=100*n});xpg('absx,'+(s?s[2]:'gold')+','+n,()=>{S.exp+=per*n});sfx('levelup');
  say('ดูดซับ'+nm+' '+n+' ก้อน ได้แต้มฝึกฝน '+(per*n).toLocaleString('en-US')+' เหลือ '+(s?S[s[2]]:Math.floor(S.gold/100))+' ก้อน');invMenu(id);return n}
 /* กินหรือใช้: ของกินที่มีหลายชิ้นเปิดหน้าต่างเลือกจำนวน (มีตัวเลือก "จนเลือดเต็ม" หรือ "จนลมปราณเต็ม" คำนวณให้) ของอื่นใช้ทีละชิ้นเหมือนเดิม */
 function useAsk(id){const s=S.inv.find(a=>a.id===id),d=I[id];if(!s||!d)return say('ไม่มีของชิ้นนี้แล้ว');
@@ -84,7 +84,7 @@ function useAsk(id){const s=S.inv.find(a=>a.id===id),d=I[id];if(!s||!d)return sa
 /* กินทีละ n ชิ้น: ยาฟื้นเลือดหรือลมปราณหยุดเองเมื่อเต็ม ชิ้นที่เหลือไม่เสีย คืนกระเป๋า / ของเพิ่มแต้มฝึกฝนได้แต้มครบทุกชิ้น (แต้มเกินขั้นเก็บไว้ใช้ทะลวงขั้นถัดไป) */
 function consumeN(id,n){const d=I[id],s=S.inv.find(a=>a.id===id);if(!d||!s)return say('ไม่มีของชิ้นนี้แล้ว'),0;if(!CONS(d))return useItem(id),0;if(!(S.hp>0))return say('ตอนนี้ใช้ของไม่ได้'),0;if(!lvOk(id))return 0;
  n=Math.min(Math.floor(Number(n)),s.q);if(!(n>=1))return say('ยกเลิก จำนวนไม่ถูกต้อง'),0;const nm=shortN(id),u=unitOf(id),v=verbOf(id);
- if(d.u==='xp'){const g=d.v*n;S.exp+=g;remN(id,n,'use,'+id+','+n);say('ดูดซับ '+nm+' '+n+' '+u+' ได้แต้มฝึกฝน '+g.toLocaleString('en-US'));sfx('levelup');return n}
+ if(d.u==='xp'){const g=d.v*n;xpg('eatx,'+id+','+n,()=>{S.exp+=g});remN(id,n,'use,'+id+','+n);say('ดูดซับ '+nm+' '+n+' '+u+' ได้แต้มฝึกฝน '+g.toLocaleString('en-US'));sfx('levelup');return n}
  const H=d.u==='hp',mx=H?mhp():mqi(),w=H?'เลือด':'ลมปราณ';let used=0;
  for(let i=0;i<n;i++){const cur=H?S.hp:S.qi;if(!(cur<mx))break;const nv=Math.min(mx,cur+d.v);if(H)S.hp=nv;else S.qi=nv;used++}
  if(!used){say(w+'เต็มอยู่แล้ว ไม่ต้อง'+v+nm);return 0}remN(id,used,'use,'+id+','+used);
@@ -113,7 +113,7 @@ function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช
 //#endregion [game 000350]
 
 //#region [game 000450] coinUse
-function coinUse(id){if(id==='$c'){if(S.coin>=200){mny('cuse',()=>{S.coin-=200;S.gold+=100});sfx('buy');say('แลกเหรียญทอง 200 เหรียญ เป็นหินวิญญาณระดับต่ำ 1 ก้อน')}else say('เหรียญทองไม่ถึง 200 เหรียญ')}else if(S.gold>=100){mny('abs,gold,1',()=>{S.gold-=100});S.exp+=4;sfx('levelup');say('ดูดซับหินวิญญาณ 1 ก้อน ได้แต้มฝึกฝน 4')}else say('หินวิญญาณไม่ถึง 1 ก้อน')}
+function coinUse(id){if(id==='$c'){if(S.coin>=200){mny('cuse',()=>{S.coin-=200;S.gold+=100});sfx('buy');say('แลกเหรียญทอง 200 เหรียญ เป็นหินวิญญาณระดับต่ำ 1 ก้อน')}else say('เหรียญทองไม่ถึง 200 เหรียญ')}else if(S.gold>=100){mny('abs,gold,1',()=>{S.gold-=100});xpg('absx,gold,1',()=>{S.exp+=4});sfx('levelup');say('ดูดซับหินวิญญาณ 1 ก้อน ได้แต้มฝึกฝน 4')}else say('หินวิญญาณไม่ถึง 1 ก้อน')}
 
 //#endregion [game 000450]
 
@@ -250,8 +250,8 @@ const ACT22=['หลอมรวมลมปราณ','สร้างราก
   o.n=NM[t][i]+' ('+[o.atk?'โจมตี +'+o.atk.toLocaleString('en-US'):'',o.def?'ป้องกัน +'+o.def:''].filter(Boolean).join(' ')+')';I[id]=o;LV[id]=LVA[t];
   IDESC[id]=ACSL[sl]+'ระดับ'+ACT22[t]+' สวมได้หนึ่งชิ้นต่อช่อง กด Enter ในกระเป๋าเพื่อสวม หลอมยกระดับได้สูงสุด +'+ECAP[t]+' ที่ช่างหลอมศาสตรา'});
  [['wpn_d1','กระบี่เทพแปลงกายตัดภพ',40,2400000,60000000],['wpn_d2','ทวนเทพอสนีผ่าฟ้า',44,5000000,150000000],['wpn_d3','กระบี่เทพจักรวาลไร้ขอบ',48,10000000,400000000]].forEach(a=>{I[a[0]]={n:a[1]+' (โจมตี +'+a[3].toLocaleString('en-US')+')',u:'eq',atk:a[3],p:a[4]};LV[a[0]]=a[2];IDESC[a[0]]='ศาสตราขั้นเทพแปลงกาย หลอมยกระดับได้สูงสุด +25'});
- [['arm_d1','เกราะเทพแปลงกายเกล็ดมังกร',40,1500,50000000],['arm_d2','เกราะเทพอสนีพันชั้น',44,1750,120000000],['arm_d3','เกราะเทพจักรวาลอมตะ',48,2000,300000000]].forEach(a=>{I[a[0]]={n:a[1]+' (ป้องกัน +'+a[3]+')',u:'arm',def:a[3],p:a[4]};LV[a[0]]=a[2];IDESC[a[0]]='เกราะขั้นเทพแปลงกาย หลอมยกระดับได้สูงสุด +25'});
- const RFN=['ศิลาหลอมศาสตราปราณ','ศิลาหลอมศาสตรารากฐาน','ศิลาหลอมศาสตราแก่นทอง','ศิลาหลอมศาสตราทารกวิญญาณ','ศิลาหลอมศาสตราเทพแปลงกาย'],RFP=[300,6000,100000,2500000,50000000];
+ [['arm_d1','เกราะเทพแปลงกายเกล็ดมังกร',40,1500,50000000],['arm_d2','เกราะเทพอสนีพันชั้น',44,1750,120000000],['arm_d3','เกราะเทพจักรวาลอมตะ',48,2000,300000000]].forEach(a=>{I[a[0]]={n:a[1]+' (ป้องกัน +'+a[3].toLocaleString('en-US')+')',u:'arm',def:a[3],p:a[4]};LV[a[0]]=a[2];IDESC[a[0]]='เกราะขั้นเทพแปลงกาย หลอมยกระดับได้สูงสุด +25'});
+ const RFN=ACT22.slice(0,5).map(a=>'ศิลาหลอมศาสตราขั้น'+a)/* รอบ 288: เรียกขั้นเหมือนของหลอมอีก 7 ช่อง เดิม ปราณ รากฐาน แก่นทอง ทารกวิญญาณ */,RFP=[300,6000,100000,2500000,50000000];
  for(let t=0;t<5;t++){I['rf'+t]={n:RFN[t],u:'m',p:RFP[t]};LV['rf'+t]=t*10;IDESC['rf'+t]='วัตถุดิบหลอมยกระดับอาวุธระดับ'+ACT22[t]+' ได้จากอสูรและบอสขั้นนี้ หีบสมบัติลับ ภารกิจค่าหัว หรือซื้อจากช่างหลอมศาสตรา';
   ESK.forEach(sl=>{if(sl==='wpn')return;const id='es_'+sl+t;I[id]={n:ESL[sl][0]+'ขั้น'+ACT22[t],u:'m',p:RFP[t]};LV[id]=t*10;IDESC[id]='วัตถุดิบหลอมยกระดับ'+ESL[sl][1]+'ระดับ'+ACT22[t]+' ใช้ได้กับ'+ESL[sl][1]+'เท่านั้น ได้จากอสูรและบอสขั้นนี้ หีบสมบัติลับ ภารกิจค่าหัว หรือซื้อจากช่างหลอมศาสตรา'});
   I['rc'+t]={n:'แก่นหลอมสวรรค์ขั้น'+ACT22[t],u:'m',p:RFP[t]*15};LV['rc'+t]=t*10;IDESC['rc'+t]='แก่นหลอมหายาก ใช้ตอนหลอมขึ้นชั้นที่ 5 10 15 20 25 ได้จากบอสและภารกิจค่าหัว';
@@ -497,7 +497,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
  A.checkin=function(){const t=dayKey();/* รอบ 208 แก้บั๊ก B208-03: เดิมเก็บที่ช่อง ck ของเซฟ ซึ่งชนกับช่องรหัสตรวจเซฟ ถูกลบทุกครั้งที่บันทึก เช็กอินซ้ำได้ไม่จำกัดหลังเปิดเกมใหม่ ย้ายมาเก็บที่ S.ckin */if(!S.ckin||typeof S.ckin!=='object'||Array.isArray(S.ckin)||typeof S.ckin.d!=='string'||!Number.isInteger(S.ckin.s)||S.ckin.s<0)S.ckin={d:'',s:0};const c=S.ckin;
   if(c.d===t)return say('วันนี้เช็กอินแล้ว ต่อเนื่อง '+c.s+' วัน พรุ่งนี้มาใหม่');
   c.s=(c.d===ydKey())?c.s+1:1;c.d=t;
-  const st=3+S.step,xp=30+15*S.step;mny('chkin,'+S.step+','+t,()=>{S.gold+=st*100;if(c.s>=7)add('pill_hp',1);if(c.s>=30)add('pill_xp',1)});S.exp+=xp;
+  const st=3+S.step,xp=30+15*S.step;mny('chkin,'+S.step+','+t,()=>{S.gold+=st*100;if(c.s>=7)add('pill_hp',1);if(c.s>=30)add('pill_xp',1)});xpg('chkx,'+S.step+','+t,()=>{S.exp+=xp});
   let b='';
   if(c.s>=7)b+=' โบนัสต่อเนื่อง 7 วัน ได้โอสถสมานแผล 1 เม็ด';
   if(c.s>=30)b+=' โบนัสครบ 30 วัน ได้โอสถเพิ่มปราณ 1 เม็ด';
@@ -507,7 +507,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
   {n:'เหรียญทอง 200',w:12,f:()=>{mny('whp',()=>{S.coin+=200})}},
   {n:'โอสถสมานแผล 3 เม็ด',w:15,f:t=>add('pill_hp',3,'whi,pill_hp,'+t)},
   {n:'โอสถรวมปราณ 2 เม็ด',w:10,f:t=>add('pill_qi',2,'whi,pill_qi,'+t)},
-  {n:'แต้มฝึกฝน',w:10,f:()=>{S.exp+=300+50*S.step}},
+  {n:'แต้มฝึกฝน',w:10,f:()=>{xpg('whx,'+S.step,()=>{S.exp+=300+50*S.step})}},
   {n:'ฟื้นเลือดและปราณเต็ม',w:8,f:()=>{S.hp=mhp();S.qi=mqi()}},
   {n:'ยันต์หลบหนีฉุกเฉิน',w:6,f:t=>add('talis',1,'whi,talis,'+t)},
   {n:'โอสถเพิ่มปราณ',w:4,f:t=>add('pill_xp',1,'whi,pill_xp,'+t)},
@@ -832,7 +832,7 @@ try{(()=>{
  const rwOf=q=>({l:Math.round(RW[q.t]*q.m),c:Math.round(CW[q.t]*q.m),x:Math.round(R[Math.min(R.length-1,q.t*10+5)][3]*.02*q.m),sid:stoneId(ESL[q.ss]?q.ss:'wpn',q.t),rf:q.ty==='boss'?4:1,rc:q.ty==='boss'?1:0,ch:q.ty==='boss'?1:0});
  const rwTxt=q=>{const w=rwOf(q);return 'รางวัล หินต่ำ '+F(w.l)+' เหรียญทอง '+F(w.c)+' แต้มฝึกฝน '+F(w.x)+' '+I[w.sid].n+' '+w.rf+(w.rc?' '+I['rc'+q.t].n+' 1':'')+(w.ch?' '+I['ch'+q.t].n+' 1':'')};
  const ready=q=>q.ty==='give'?cnt(q.k)>=q.n:q.p>=q.n;
- function claim(q){if(q.got)return say('ส่งภารกิจนี้ไปแล้ว');if(!ready(q))return say('ภารกิจยังไม่เสร็จ '+tTxt(q));const w=rwOf(q);if(!mny('bnty,'+q.t+','+q.ty+','+q.n+','+dayKey()+','+(q.ty==='give'?q.k:'-'),()=>{if(q.ty==='give'&&remN(q.k,q.n)<q.n)return 0;S.gold+=w.l*100;S.coin=(S.coin||0)+w.c;add(w.sid,w.rf);if(w.rc)add('rc'+q.t,1);if(w.ch)add('ch'+q.t,1);return 1}))return say('ของไม่พอ');q.got=1;S.exp+=w.x;sd('questdone',.7);sd('coins',.6,.4);mp18('capdone');try{save()}catch(e){}
+ function claim(q){if(q.got)return say('ส่งภารกิจนี้ไปแล้ว');if(!ready(q))return say('ภารกิจยังไม่เสร็จ '+tTxt(q));const w=rwOf(q);if(!mny('bnty,'+q.t+','+q.ty+','+q.n+','+dayKey()+','+(q.ty==='give'?q.k:'-'),()=>{if(q.ty==='give'&&remN(q.k,q.n)<q.n)return 0;S.gold+=w.l*100;S.coin=(S.coin||0)+w.c;add(w.sid,w.rf);if(w.rc)add('rc'+q.t,1);if(w.ch)add('ch'+q.t,1);return 1}))return say('ของไม่พอ');q.got=1;xpg('bnx,'+q.t+','+q.ty+','+q.n+','+dayKey(),()=>{S.exp+=w.x});sd('questdone',.7);sd('coins',.6,.4);mp18('capdone');try{save()}catch(e){}
   say('ส่งภารกิจสำเร็จ '+tTxt(q,1)+' ได้ '+rwTxt(q).replace(/^รางวัล /,''))}
  window.__BQ54={BQ,tTxt:(q,sh)=>tTxt(q,sh),ready:q=>ready(q)};/* รอบที่ 58: แก้บั๊ก ชื่อ __BQ ถูกระบบภารกิจรอบหลังใช้ทับ สมุดภารกิจจึงไม่เห็นภารกิจค่าหัว *//* รอบที่ 54: สมุดภารกิจบนป้ายผู้ฝึกตนอ่านภารกิจค่าหัว */
  function board(n){const B=BQ.get(),act=B.L.filter(q=>q.acc&&!q.got),open=B.L.filter(q=>!q.acc),done=B.L.filter(q=>q.got).length,rd=act.filter(ready);
@@ -844,7 +844,7 @@ try{(()=>{
    menu('เลือกภารกิจที่จะรับ',open.map(q=>({t:tTxt(q,1)+' ['+TN(q.t)+'] '+rwTxt(q),q})),{ent:y=>{mode='play';mn=null;if(B.L.filter(q=>q.acc&&!q.got).length>=6)return say('รับภารกิจได้พร้อมกันไม่เกิน 6 ภารกิจ ส่งหรือยกเลิกก่อน');
     y.q.acc=1;y.q.p=0;try{sfx('scroll')}catch(e){}try{save()}catch(e){}say('รับภารกิจ '+tTxt(y.q,1)+' '+wayTxt(y.q,1))}})}})}
  /* ----- ของรางวัลสุ่ม: วงล้อโชคชะตาและหีบสมบัติลับ ----- */
- function giveR(L,t,wy){const o=[];L.forEach(([k,v])=>{if(k==='l'){mny(wy+','+t+',l',()=>{S.gold+=v*100});o.push('หินต่ำ '+F(v))}else if(k==='c'){mny(wy+','+t+',c',()=>{S.coin=(S.coin||0)+v});o.push('เหรียญทอง '+F(v))}else if(k==='x'){S.exp+=v;o.push('แต้มฝึกฝน '+F(v))}else if(I[k])o.push(shortN(k)+' '+v)});itx(wy+','+t+',i',()=>L.forEach(([k,v])=>{if(!/^[lcx]$/.test(k)&&I[k])add(k,v)}));try{save()}catch(e){}return o.join(' ')}
+ function giveR(L,t,wy){const o=[];L.forEach(([k,v])=>{if(k==='l'){mny(wy+','+t+',l',()=>{S.gold+=v*100});o.push('หินต่ำ '+F(v))}else if(k==='c'){mny(wy+','+t+',c',()=>{S.coin=(S.coin||0)+v});o.push('เหรียญทอง '+F(v))}else if(k==='x'){xpg('fwx,'+t,()=>{S.exp+=v});o.push('แต้มฝึกฝน '+F(v))}else if(I[k])o.push(shortN(k)+' '+v)});itx(wy+','+t+',i',()=>L.forEach(([k,v])=>{if(!/^[lcx]$/.test(k)&&I[k])add(k,v)}));try{save()}catch(e){}return o.join(' ')}
  function roll(T,tb){let r=Math.random()*tb.reduce((a,b)=>a+b[0],0);for(const e of tb){r-=e[0];if(r<0)return e}return tb[tb.length-1]}
  function wheel(){if(window.__SPIN)return say('วงล้อกำลังหมุนอยู่');if(S.whl===dayKey())return say('วันนี้หมุนวงล้อโชคชะตาไปแล้ว พรุ่งนี้มาใหม่');const t=myT();S.whl=dayKey();
   const e=roll(t,[[30,'วัตถุดิบหลอม',[[rStone(t),2]]],[20,'หินวิญญาณ',[['l',Math.round(RW[t]*.6)]]],[15,'เหรียญทอง',[['c',Math.round(CW[t]*.8)]]],[12,'ยันต์โชค',[['lk'+t,1]]],[10,'หีบสมบัติลับ',[['ch'+t,1]]],[8,'แก่นหลอมสวรรค์',[['rc'+t,1]]],[5,'แต้มฝึกฝน',[['x',Math.round(R[Math.min(R.length-1,t*10+5)][3]*.03)]]],[2,'รางวัลใหญ่',[['ch'+t,3],['rc'+t,2],['lk'+t,2]]]]);
@@ -1273,3 +1273,42 @@ try{(()=>{
 })()}catch(e){console.error('R185',e);try{bugLog('รอบ 185','ล้างวิญญาณไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002300]
+
+//#region [game 002890] รอบ 288 (24 ธ.ค. 2569): ตรวจชื่อของทุกชิ้นว่าอ่านแล้วถูก ข่าว F5 และคู่มือ | NM288
+/* ผู้บงการสั่ง 24 ธ.ค. 2569 17:17 หลังมีผู้เล่นแจ้งว่าชื่อไอเทมผิด (B288-01)
+   ชื่อของส่วนมากเกมต่อคำเอง (ชนิดอาวุธกับชื่อต้นแบบ ชิ้นส่วนกับชื่ออสูร ชุดกับถิ่น) คำจึงชนกันได้ เดิมมี แส้พัดอัสนีทองคำ เศษวิญญาณวิญญาณน้ำแข็งเหมันต์ หมวกทะเลดาวดาวแกร่ง
+   ตรวจทุกชื่อของทั้งสองโลกตอนเริ่มเกม ทุก 5 นาที และทุกครั้งที่จำนวนชนิดของเปลี่ยน: คำเดียวกันติดกันสองครั้ง / อาวุธสองชนิดในชื่อเดียว / ตัวเลขในชื่อไม่ตรงค่าจริง / ชื่อเดียวกันสองชิ้น
+   ตัวซ่อมตัดคำที่ซ้ำ ตัดชนิดอาวุธที่เกิน และเขียนตัวเลขใหม่จากค่าจริง ไม่แตะรหัสของ ค่าพลัง และราคา */
+{const NM288={err:0,k:-1,m:-1,t:0,L:[],fx:0};window.__NM288=NM288;
+ const WW288=['กระบี่','ดาบ','ทวน','ง้าว','กระบอง','ค้อน','ขวาน','พัด','แส้','กรงเล็บ','ขลุ่ย','ระฆัง','กระจก'],OKD288=/เสือดาวดาวตก/g;/* เสือดาวดาวตก คือเสือดาวชนิดดาวตก ไม่ใช่คำซ้ำ */
+ const NUM288=[['โจมตี','atk',['eq','acc']],['ป้องกัน','def',['arm','acc']],['ฟื้นเลือด','v',['hp']],['ฟื้นปราณ','v',['qi']],['เพิ่มแต้มฝึกฝน','v',['xp']]];
+ const base288=n=>String(n).replace(/\s*(ระดับ(ทั่วไป|ดี|หายาก|ยอดเยี่ยม|สวรรค์|ตำนาน)|\(|\[).*$/,'').trim();
+ const numRe=w=>new RegExp('('+w+' \\+?)([\\d,]+)');
+ /* ชื่อเดียว: คืนเหตุที่ผิด '' คือถูก */
+ const why288=d=>{const n=String(d&&d.n||'');if(!n.trim())return 'ไม่มีชื่อ';if(/([ก-๙]{3,})\1/.test(base288(n).replace(OKD288,'')))return 'มีคำซ้ำติดกัน';
+  if(d.u==='eq'){const a=WW288.find(w=>n.startsWith(w));if(a&&WW288.some(w=>n.slice(a.length).startsWith(w)))return 'มีอาวุธสองชนิด'}
+  if(!d.prm)for(const [w,k,U] of NUM288){if(!U.includes(d.u))continue;const m=numRe(w).exec(n);if(m&&+m[2].replace(/,/g,'')!==Math.round(+d[k]||0))return 'บอก'+w+' '+m[2]+' แต่ค่าจริง '+Math.round(+d[k]||0)}return ''};
+ const fix288=d=>{let n=String(d.n||'');if(d.u==='eq'){const a=WW288.find(w=>n.startsWith(w)),b=a&&WW288.find(w=>n.slice(a.length).startsWith(w));if(b)n=a+n.slice(a.length+b.length)}
+  const b0=base288(n),b1=b0.replace(OKD288,'\u0001').replace(/([ก-๙]{3,})\1/g,'$1').replace(/\u0001/g,'เสือดาวดาวตก');if(b1!==b0)n=n.replace(b0,b1);
+  if(!d.prm)for(const [w,k,U] of NUM288)if(U.includes(d.u)&&Number.isFinite(+d[k]))n=n.replace(numRe(w),(m,p)=>p+Math.round(+d[k]).toLocaleString('en-US'));return n};
+ /* ของโลกปัจจุบัน (ตารางของในกระเป๋า และตารางสินค้าของร้านที่ชื่อเดียวกัน) คำซ้ำต้องยาว 4 ตัวขึ้นไป เพราะ ข้าวราดผัดผัก มีสามตัวซ้ำกันตามปกติของภาษา */
+ const mw288=()=>{try{return window.__MW.sys.state.ST.MWI||{}}catch(e){return {}}},whyM288=d=>{const n=String(d&&d.n||'').trim();return !n?'ไม่มีชื่อ':/([ก-๙]{4,})\1/.test(n)?'มีคำซ้ำติดกัน':''};
+ /* แต่ละแถว: รหัส เหตุ ตัวของ และเป็นของโลกปัจจุบันหรือไม่ */
+ const scan288=()=>{const L=[],seen=new Map();Object.keys(I).forEach(id=>{const d=I[id];if(!d)return;const w=why288(d);if(w)L.push([id,w,d,0]);const s=seen.get(d.n);if(s&&!/^pwp_/.test(id))L.push([id,'ชื่อเดียวกับ '+s,d,0]);else seen.set(d.n,id)});const M=mw288();Object.keys(M).forEach(id=>{const w=whyM288(M[id]);if(w)L.push([id,w,M[id],1])});NM288.L=L;NM288.k=Object.keys(I).length;NM288.m=Object.keys(M).length;NM288.t=Date.now();return L};
+ const mend288=([id,,d,m])=>{const o=d&&d.n,n=!d?'':m?String(o||'').replace(/([ก-๙]{4,})\1/g,'$1'):fix288(d);if(!n||n===o)return '';d.n=n;if(m)try{const c=window.__MW.sys.goods.CAT[id];if(c&&c.n===o)c.n=n}catch(e){}return n};
+ NM288.why=why288;NM288.fix=fix288;NM288.scan=scan288;NM288.base=base288;
+ const say288=x=>'ชื่อของ: '+((x[2]&&x[2].n)||x[0])+' '+x[1];
+ const TT288='ชื่อของที่แก้แล้ว รอบ 288',GL288=['ผู้เล่นแจ้งว่าชื่อของผิด จึงตรวจชื่อของทั้งเกม แก้แล้ว 120 ชิ้น','อาวุธที่เคยมีสองชนิดในชื่อเดียว แส้พัดอัสนีทองคำ เปลี่ยนเป็น แส้อัสนีทองคำ','ชิ้นส่วนอสูรที่คำซ้ำ เศษวิญญาณวิญญาณน้ำแข็งเหมันต์ เปลี่ยนเป็น เศษวิญญาณน้ำแข็งเหมันต์','ของร้านดินแดนใจกลาง หมวกทะเลดาวดาวแกร่ง เปลี่ยนเป็น หมวกทะเลดาวแห่งดาวแกร่ง','ศิลาหลอมศาสตราเรียกตามขั้นพลังเหมือนของหลอมชิ้นอื่น เช่น ศิลาหลอมศาสตราขั้นวิญญาณแรกเริ่ม','เปลี่ยนแค่ชื่อ ของในกระเป๋าอยู่ครบ ค่าพลังและราคาเท่าเดิม','ข่าว F5 เปิดแล้วอ่านรายละเอียดครบทุกข่าว เดิมข่าวตั้งแต่ 14 พฤศจิกายน ได้ยินแค่หัวข้อ','ตัวกันบั๊กและตัวซ่อมทุกตัวของเกม ถ้าหายไประหว่างเล่น เกมใส่คืนเองภายใน 5 วินาที','เจอชื่อผิดอีก แจ้งทีมงานได้ตลอด กด Shift F7 หรือ G ป้ายหยก'];
+ const old288=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<288},rdy288=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),get288=()=>NEWS.find(n=>n&&n.gd==='r288'),top288=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old288(n)?n.id:0));
+ const nPut288=()=>{if(!rdy288())return 0;const o=get288(),mx=top288(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-24',c:[C_ITEM],gd:'r288',h:'รอบ 288: แก้ชื่อของที่ผิดทั้งเกม และข่าว F5 อ่านรายละเอียดครบ',b:GL288.slice()});return 1};
+ const gOpen288=()=>menu('คู่มือ '+TT288,GL288.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
+ const gPut288=()=>{let f=0;const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r288!==gOpen288){G0.r288=gOpen288;f++}const GX=window.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT288)){GX.push([TT288,GL288.slice()]);f++}return f};
+ CHK.push(()=>{const o=[];try{if(Object.keys(I).length!==NM288.k||Object.keys(mw288()).length!==NM288.m||Date.now()-NM288.t>300000)scan288();NM288.L.slice(0,3).forEach(x=>o.push(say288(x)));if(NM288.err>5)o.push('ชื่อของ: ตัวตรวจผิดพลาด '+NM288.err+' ครั้ง');
+  const V=window.__MW;if(rdy288()&&V&&V.started&&Date.now()-V.started>25000){const n=get288();if(!n||n.id<=top288(n))o.push('รอบ 288: ข่าวรอบ 288 ไม่อยู่บนสุดของรอบเก่า');if(!newsBody(newsLast()).length)o.push('ข่าว: ข่าวล่าสุดมีแต่หัวข้อ ไม่มีรายละเอียด');if(!window.__GOPEN||window.__GOPEN.r288!==gOpen288)o.push('รอบ 288: คู่มือรอบ 288 หาย')}}catch(e){NM288.err++;o.push('ชื่อของ: ตัวตรวจทำงานพลาด '+e.message)}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{scan288().slice(0,40).forEach(x=>{const n=mend288(x);if(n){NM288.fx++;fx.push(['nm288_'+x[0],'ชื่อของ '+x[0]+' ผิด แก้เป็น '+n])}});if(NM288.L.length)scan288();nPut288();gPut288()}catch(e){NM288.err++}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{scan288().slice(0,8).forEach(x=>is.push(say288(x)));
+  [[{n:'แส้พัดทดสอบ (ศาสตรา)',u:'eq',atk:1},'แส้ทดสอบ (ศาสตรา)'],[{n:'เศษวิญญาณวิญญาณทดสอบ',u:'m'},'เศษวิญญาณทดสอบ'],[{n:'เกราะทดสอบ (ป้องกัน +10)',u:'arm',def:1200},'เกราะทดสอบ (ป้องกัน +1,200)']].forEach(([d,t])=>{if(!why288(d)||fix288(d)!==t)is.push('ชื่อของ: ตัวตรวจชื่อผิดเอง '+d.n)});
+  if(newsBody({h:'ก',b:['ข','ค']}).length!==2||newsBody({h:'ก',x:['ข']}).length!==1)is.push('ข่าว: รายละเอียดข่าวอ่านไม่ครบ');if(why288({n:'หนังเสือดาวดาวตก',u:'m'})||why288({n:'กระบี่ทดสอบ (โจมตี +5)',u:'eq',atk:5}))is.push('ชื่อของ: ตัวตรวจฟ้องชื่อที่ถูก')}catch(e){NM288.err++;is.push('ชื่อของ: ตัวตรวจตอนเริ่มพัง '+e.message)}});
+ setTimeout(()=>{try{nPut288();gPut288()}catch(e){bugLog('ข่าวรอบ 288',e)}},7500);
+}
+//#endregion [game 002890]

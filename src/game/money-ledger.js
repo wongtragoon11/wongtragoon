@@ -51,23 +51,26 @@ function mlBoot(re){const old=typeof S.led278==='string'?S.led278.split('~').fil
 const mlTimer=()=>{try{clearInterval(ML.iv)}catch(e){}ML.tick=Date.now();ML.iv=setInterval(()=>{ML.tick=Date.now();try{mlSync()}catch(e){ML.err++}try{ilSync()}catch(e){IL.err++}},1000)};
 /* ===== รอบ 289: ความคืบหน้าล่าสุดที่อยู่แค่ในเครื่องนี้ =====
    เกมเก็บสำเนาทั้งเซฟไว้ในเครื่องทุก 15 วินาที (คีย์ ipo_ug75 พร้อมลายเซ็น และสมุดที่ปิดยอดตรงกับตอนนั้น) เซฟที่โหลดมาเก่ากว่าสำเนาได้ เช่นเซฟหลักในเครื่องหาย หรือเซฟท้ายๆ ไปไม่ถึงเซิร์ฟเวอร์
-   ใช้สำเนาแทนได้เมื่อพิสูจน์ได้ครบ: ลายเซ็นถูก  สมุดเงินและสมุดของในสำเนาเดินต่อจากสมุดในเซฟที่โหลดมาครบทุกเลขลำดับ  เงินและกระเป๋าของสำเนาเท่ากับเซฟที่โหลดมาบวกรายการเหล่านั้นพอดี
-   ใช้ทั้งก้อนหรือไม่ใช้เลย ไม่เอาสองเซฟมาผสมกัน ของที่จ่ายไปแล้วจึงไม่กลับมา ของที่ได้มาแล้วไม่หาย และเซิร์ฟเวอร์ตรวจรายการที่ขาดไปได้ทุกรายการ (ก้อนของรอบก่อนติดไปกับเซฟแรก)
+   ใช้สำเนาแทนได้เมื่อพิสูจน์ได้ครบ: ลายเซ็นถูก  สมุดเงิน สมุดของ และสมุดขั้นพลังในสำเนาเดินต่อจากสมุดในเซฟที่โหลดมาครบทุกเลขลำดับ  เงิน กระเป๋า ขั้นพลัง และแต้มของสำเนาเท่ากับเซฟที่โหลดมาบวกรายการเหล่านั้นพอดี
+   ใช้ทั้งก้อนหรือไม่ใช้เลย ไม่เอาสองเซฟมาผสมกัน ทุกช่องจึงเป็นของเวลาเดียวกัน และเซิร์ฟเวอร์ตรวจรายการที่ขาดไปได้ทุกรายการ (ก้อนของรอบก่อนติดไปกับเซฟแรก)
    ประกาศแบบ function และไม่ใช้ค่าคงที่ของไฟล์นี้ เพราะ game-core.js เรียกตอนอ่านเซฟ ก่อนส่วนนี้ทำงาน */
 function ledNext(h,t,ni,li){/* ก้อนใน t ต่อจากก้อน h ครบทุกเลขไหม คืนรายการที่เพิ่มมา ไม่ครบคืน null  ni ช่องเลขล่าสุด li ช่องรายการ */
  const H=String(h||'').split('~')[0].split('|'),P=String(t||'').split('~').slice(0,4).map(x=>x.split('|')),j=P.findIndex(p=>p[1]===H[1]),L=[];if(H.length<=li||j<0)return null;
- for(let i=j;i>=0;i--){let n=i===j?+H[ni]:0;if(P[i].length<=li||!(+P[i][ni]>=n))return null;for(const e of P[i][li]?P[i][li].split(';'):[]){const k=parseInt(e);if(i===j&&k<=+H[ni])continue;if(k!==n+1)return null;n=k;L.push(e.split(':'))}if(n!==+P[i][ni])return null}return L}
+ for(let i=j;i>=0;i--){let n=i===j?+H[ni]:0;if(P[i].length<=li||!(+P[i][ni]>=n))return null;for(const e of P[i][li]?P[i][li].split(';'):[]){const a=e.split(':'),k=+a[0],z=/^zc,(\d+)$/.exec(a[1]||'');if(i===j&&k<=+H[ni])continue;if(k!==n+(z?+z[1]:1))return null;/* zc = หลายรายการที่ถูกรวมตอนเน็ตหลุดนาน กินหลายเลข */n=k;L.push(a)}if(n!==+P[i][ni])return null}return L}
 function ledWal(o){const z=v=>v==null?0:+v,w=q=>q&&typeof q==='object'?z(q.cash):0;return[z(o.coin),z(o.gold),z(o.sm),z(o.sh),z(o.sx),w(o.rj200),w(o.mw)]}
 function ledWhy(l,o){/* คืนข้อความว่างเมื่อสำเนา o เดินต่อจากเซฟ l จริง */
- const near=(a,b)=>Math.abs(a-b)<=1e-3+Math.abs(a)*1e-9,M=ledNext(l.led278,o.led278,4,6),T=ledNext(l.itm284,o.itm284,3,5);if(!M)return 'สมุดเงินไม่ต่อกัน';if(!T)return 'สมุดของไม่ต่อกัน';
+ const near=(a,b)=>Math.abs(a-b)<=1e-3+Math.abs(a)*1e-9,M=ledNext(l.led278,o.led278,4,6),T=ledNext(l.itm284,o.itm284,3,5),X=ledNext(l.led286,o.led286,4,6);if(!M)return 'สมุดเงินไม่ต่อกัน';if(!T)return 'สมุดของไม่ต่อกัน';if(!X)return 'สมุดขั้นพลังไม่ต่อกัน';
  const w=ledWal(l),v=ledWal(o),b=String(o.led278).split('|')[5].split(',').map(Number);for(const e of M)for(const x of (e[2]||'').split('_'))w[+x[0]]+=Number(x.slice(1));if(!w.every((q,i)=>near(q,v[i])&&near(q,b[i])))return 'เงินไม่เท่ากับสมุด';
  const g=ilBag(l),h=ilBag(o);for(const e of T)for(const x of e[2]==='-'?[]:e[2].split('/')){const i=x.search(/[+-]/),k=x.slice(0,i);g.set(k,(g.get(k)||0)+Number(x.slice(i)))}for(const k of new Set([...g.keys(),...h.keys()]))if(!near(g.get(k)||0,h.get(k)||0))return 'กระเป๋าไม่เท่ากับสมุด';
- return ilFp(h,false)+','+ilFp(h,true)===String(o.itm284).split('|')[4]?'':'ลายนิ้วกระเป๋าไม่ตรง'}
+ if(ilFp(h,false)+','+ilFp(h,true)!==String(o.itm284).split('|')[4])return 'ลายนิ้วกระเป๋าไม่ตรง';
+ /* ขั้นพลังและแต้มฝึกฝน (รอบ 286): ค่าหลังรายการล่าสุดของเซฟที่โหลดมา + รายการใหม่ + ส่วนที่ยังพักรวมอยู่ในสำเนา (ช่องที่ 8) */
+ const p=String(o.led286).split('~')[0].split('|')[7]||'',r=String(l.led286).split('|')[5].split(',').map(Number);let mx=r[1];for(const e of X.concat(p?p.split(';').map(x=>[0].concat(x.split(':'))):[])){const d=(e[2]||'').split(',').map(Number);r[0]+=d[0];r[1]+=d[1];mx=Math.max(mx,r[1])}
+ return r[0]===Number(o.step)&&Math.abs(r[1]-(+o.exp||0))<=1e-3+mx*1e-9?'':'ขั้นพลังหรือแต้มไม่เท่ากับสมุด'}
 function ledPick(l){const R=window.__LPK289={use:0,why:'',sv:0,to:0};try{const K=window.__KEY||'ipo1',raw=localStorage.getItem('ipo_ug75|'+K);if(!raw)return null;const o=JSON.parse(raw);if(!okSave(o))return null;R.sv=Math.floor(+l.sv||0);R.to=Math.floor(+o.sv||0);if(!(R.to>R.sv))return null;
   const F=q=>Array.isArray(q.fixd)?q.fixd:[];if(F(l).some(id=>!F(o).includes(id)))return null;/* เซฟที่โหลดมาเพิ่งถูกผู้ดูแลกู้ให้ */if(Math.floor(+o.step||0)<Math.floor(+l.step||0)){R.why='ขั้นพลังต่ำกว่า';return null}
   if(sgSt99(raw)!=='ok'){R.why='ลายเซ็นไม่ตรง';return null}R.why=ledWhy(l,o);if(!R.why){R.use=1;return o}try{if(!localStorage.getItem(K+'_bak2'))localStorage.setItem(K+'_bak2',raw)}catch(e){}/* ต่อกันไม่ได้ เก็บไว้ให้ระบบสำรองส่งขึ้นเซิร์ฟเวอร์ ผู้ดูแลกู้ได้ */return null}catch(e){R.why='อ่านสำเนาไม่ได้ '+((e&&e.message)||e);return null}}
 /* เขียนสำเนา: ปิดยอดสมุดให้ตรงกับตอนนี้โดยไม่จดว่าเซิร์ฟเวอร์ได้รับแล้ว (ต่างจาก mnySeal) */
-function ledCopy(){const z={};if(ML.on){mlSync();z.led278=[mlStr()].concat(ML.prev).join('~')}if(IL.on)z.itm284=ilShut();const o=Object.assign({},S,z);delete o.ck;delete o.dev;delete o.chat;delete o.snap;const b=JSON.stringify(o);return b.slice(0,-1)+',"ck":"'+sg99(b)+'"}'}
+function ledCopy(){const z={};if(ML.on){mlSync();z.led278=[mlStr()].concat(ML.prev).join('~')}if(IL.on)z.itm284=ilShut();if(RL.on){rlSync();z.led286=[rlStr()].concat(RL.prev).join('~')}const o=Object.assign({},S,z);delete o.ck;delete o.dev;delete o.chat;delete o.snap;const b=JSON.stringify(o);return b.slice(0,-1)+',"ck":"'+sg99(b)+'"}'}
 /* ===== ทะเบียนตัวกันและตัวซ่อมของระบบที่เซิร์ฟเวอร์ตัดสิน (ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย") =====
    grd({id,n,chk,fix,off}) chk คืนข้อความว่างเมื่อปกติ คืนข้อความเมื่อเสีย / fix ซ่อม แล้วระบบตรวจซ้ำเองว่าหายจริง / off (ไม่มีก็ได้) ปิดระบบนั้นอย่างปลอดภัยเมื่อซ่อมไม่หาย 3 ครั้งติดกัน เกมเล่นต่อได้
    ทุกตัวต้องมีข้อทดสอบที่แกล้งทำให้เสียแล้วดูว่าจับได้และซ่อมหายจริงใน tools/tests-r209/r278/t_led278.js (ชุดทดสอบไล่รายชื่อจากทะเบียนนี้เอง ขาดตัวไหนตก) */
@@ -96,3 +99,21 @@ try{mlBoot(0);mlTimer()}catch(e){ML.err++;ML.on=0;try{bugLog('สมุดบั
  let uk=0,ukT=0;CHK.push(()=>{const o=[];try{const now=Date.now();if(ML.unk>uk){uk=ML.unk;ukT=now}if(ukT&&now-ukT<1800000)o.push(N+': เงินเปลี่ยนโดยไม่บอกที่มา ('+ML.lastX+')');if(ML.err>5)o.push(N+': ผิดพลาดสะสม '+ML.err+' ครั้ง');if(ML.cut>0)o.push(N+': รายการล้นจนต้องรวม')}catch(e){o.push(N+': ตัวตรวจพัง')}return o})}
 
 //#endregion [game 002850]
+
+//#region [game 002880] รอบ 289: สำเนาล่าสุดในเครื่อง เขียนทุก 15 วินาที และตัวกันตัวซ่อม | LCP lcK lcSave lcTimer
+/* สำเนาทั้งเซฟพร้อมลายเซ็นและสมุดที่ปิดยอดตรงกัน ตัวเลือกเซฟตอนโหลด (ledPick) ใช้เมื่อเซฟที่โหลดมาเก่ากว่าและพิสูจน์ได้ว่าเดินต่อจากกัน หยุดเขียนเมื่อเครื่องนี้ไม่ใช่เจ้าของเซฟ เซฟล็อก หรือผู้ดูแลกำลังกู้ให้ */
+const LCP={t:Date.now(),raw:'',err:0,eb:0,en:0,off:0,iv:0};window.__LCP289=LCP;
+const lcK=()=>'ipo_ug75|'+(window.__KEY||'ipo1'),lcHold=()=>!!(LCP.off||window.__DUP||window.__SAVE_LOCK||window.__FIXING);
+function lcSave(){if(lcHold())return;try{const r=ledCopy();localStorage.setItem(lcK(),r);LCP.raw=r;LCP.t=Date.now()}catch(e){LCP.err++}}
+const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTimer();
+{const N='สำเนาเซฟในเครื่อง',P=window.__LPK289,er=()=>LCP.err-LCP.eb;let lastG=Date.now(),wakeT=0;
+ if(P&&(P.use||P.why))setTimeout(()=>{try{bugLog('เซฟเก่ากว่า',P.use?'โหลดเซฟเลขลำดับ '+P.sv+' แต่เครื่องนี้เล่นถึง '+P.to+' และต่อกันครบ ใช้ของเครื่องนี้':'สำเนาในเครื่องใหม่กว่าแต่ใช้ไม่ได้ '+P.why)}catch(e){}if(P.use)say('ใช้ความคืบหน้าล่าสุดในเครื่องนี้แล้ว',1)},4500);
+ /* ทั้งหน้าเกมหยุดไปพร้อมกัน (พับจอ) ไม่ใช่ตัวเขียนเสีย เริ่มนับใหม่จากตอนที่หน้าเกมตื่น (B284-08) */
+ grd({id:'cpy_on',n:N,off:()=>{LCP.off=1;clearInterval(LCP.iv)},chk:()=>{const now=Date.now();if(now-lastG>8000)wakeT=now;lastG=now;if(lcHold()){LCP.t=now;return ''}if(now-Math.max(LCP.t,wakeT)>45000)return 'ไม่ได้เขียนเกิน 45 วินาที';if(!LCP.raw)return '';let r=null;try{r=localStorage.getItem(lcK())}catch(e){}return r===LCP.raw?'':'หายหรือถูกเปลี่ยน'},fix:()=>{lcTimer();lcSave()}});
+ CHK.push(()=>er()>5?[N+': เขียนไม่สำเร็จสะสม '+er()+' ครั้ง']:[]);
+ /* เขียนไม่สำเร็จซ้ำ (ที่เก็บในเครื่องเต็ม): ลบสำเนาเก่าแล้วเขียนใหม่ ไม่เกิน 3 ครั้งต่อการเปิดเกม เกินนั้นตัวตรวจฟ้องค้างไว้ ไม่วนซ่อม เซฟหลักไม่เกี่ยว */
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(er()<=5||LCP.en>=3||lcHold())return;LCP.en++;localStorage.removeItem(lcK());LCP.raw='';LCP.eb=LCP.err;lcSave();fx.push(['cpy_err',N+': ลบสำเนาเก่าแล้วเขียนใหม่'])}catch(e){}});
+ /* ตอนเริ่ม: สำเนาที่เขียนต้องพิสูจน์ตัวเองได้ และสำเนาที่ยอดไม่ลงตัวต้องไม่ผ่าน */
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!ML.on||!IL.on||!RL.on)return;const a=JSON.parse(ledCopy()),w=ledWhy(a,a);if(w)is.push(N+': พิสูจน์ตัวเองไม่ได้ '+w);if(!ledWhy(a,Object.assign({},a,{coin:(+a.coin||0)+5}))||!ledWhy(a,Object.assign({},a,{exp:(+a.exp||0)+5})))is.push(N+': แยกสำเนาที่ยอดไม่ลงตัวไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
+
+//#endregion [game 002880]

@@ -51,7 +51,7 @@ function write(note, fn) {
 }
 // ผลด่านที่ตกของทุกแชต เก็บ 2 วัน ให้แชตอื่นรู้ว่าข้อไหนเคยตกเพราะอะไร ไม่ต้องหาสาเหตุเดิมซ้ำ (ผู้บงการสั่ง 24 ธ.ค. 2569 12:21 ให้ช่วยกันจับผิด)
 function fails(sha, list) { const r = who(); return write('ด่านที่ตกของรอบ ' + r, d => { fs.mkdirSync(path.join(d, 'fails'), { recursive: true }); const f = 'fails/' + r + '-' + sha.slice(0, 7) + '.json'; if (readJ(path.join(d, f))) return false; put(d, f, { t: Date.now(), r, sha: sha.slice(0, 7), list: list.slice(0, 12).map(x => ({ k: String(x.k || '').slice(0, 60), why: String(x.why || '').replace(/[\w.+-]+@[\w.-]+/g, '').slice(0, 220) })) }); }); }
-// ชุดทดสอบที่ลองซ้ำผ่าน 10 จาก 10 เครื่องแล้ว จำด้วยรหัสเนื้อไฟล์ 14 วัน (กฎเหล็กข้อ 30) gate-cloud.js ใช้เป็นตัวล็อก แชตที่รวมงานไปไม่ต้องลองซ้ำ
+// ชุดทดสอบที่ลองซ้ำผ่าน 10 จาก 10 เครื่องแล้ว จำด้วยรหัสเนื้อไฟล์ 14 วัน (กฎเหล็กข้อ 31) gate-cloud.js ใช้เป็นตัวล็อก แชตที่รวมงานไปไม่ต้องลองซ้ำ
 function tried(list, sha) { const r = who(), L = list.filter(x => /^[\w-]{2,60}$/.test(x.k) && /^[0-9a-f]{40}$/.test(x.b)); return !L.length || write('ลองซ้ำผ่านของรอบ ' + r, d => { fs.mkdirSync(path.join(d, 'tries'), { recursive: true }); for (const x of L) put(d, 'tries/' + x.k + '-' + x.b.slice(0, 10) + '.json', { t: Date.now(), r, k: x.k, b: x.b, sha: String(sha || '').slice(0, 12) }); }); }
 const put = (d, f, j) => fs.writeFileSync(path.join(d, f), JSON.stringify(j, null, 1) + '\n');
 const files = () => { const a = tryGit(['diff', '--name-only', 'origin/main...HEAD']) || '', b = tryGit(['diff', '--name-only', 'HEAD']) || ''; return [...new Set(a.split('\n').concat(b.split('\n')))].filter(f => f && !GEN.test(f)).slice(0, 120); };

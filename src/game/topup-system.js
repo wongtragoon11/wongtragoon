@@ -162,7 +162,7 @@ try{(()=>{
  /* ---------- ตราสมาชิก: แต้มฝึกฝนที่ได้เพิ่มทุกทาง +20% ---------- */
  const XP={st:-1,ex:0};
  const xpTick=()=>{try{const st=S.step|0,ex=+S.exp||0;if(st!==XP.st||!(xrate()>0)){XP.st=st;XP.ex=ex;return}const d=ex-XP.ex;const cap=(R[st]&&R[st][3])||0;
-   if(d>0&&(!cap||d<=cap*.5)){const b=Math.round(d*xrate());if(b>0){S.exp=ex+b;P.xp+=b}}XP.ex=+S.exp||0}catch(e){er('ตราสมาชิก',e)}};
+   if(d>0&&(!cap||d<=cap*.5)){const b=Math.round(d*xrate());if(b>0){xpg('xpb,'+Math.round(xrate()*1000),()=>{S.exp=ex+b});P.xp+=b}}XP.ex=+S.exp||0}catch(e){er('ตราสมาชิก',e)}};
  /* ---------- เสียง (เจ้าของและคนรอบตัวได้ยินชุดเดียวกัน) ---------- */
  const SND={prmcode:[['coins',.7,0],['gong',.55,.3],['levelup',.6,.7]],prmbuy:[['coins',.65,0],['ring',.6,.35],['swell',.45,.6]],prmopen:[['ring',.45,0],['swell',.35,.2]],prmfail:[['fizzle',.6,0]]};
  try{const AU=window.__AUDIO||{};if(Array.isArray(AU.ACTREG)&&AU.PLA)Object.keys(SND).forEach(c=>{AU.PLA[c]=SND[c];if(!AU.ACTREG.includes(c))AU.ACTREG.push(c)})}catch(e){er('ลงทะเบียนเสียง',e)}
@@ -318,7 +318,7 @@ try{(()=>{
   if(c.k==='guard')return say(c.n+' มีอยู่ '+cntC(id)+' เม็ด ไม่ต้องกดใช้ ถ้ารับทัณฑ์สายฟ้าจริงแล้วล้มเหลว โอสถแตกออกคุ้มครองเอง แต้มฝึกฝนไม่หาย และท้าใหม่ได้ในวันนั้น');
   if(c.k==='pearl')return say(c.n+' มีอยู่ '+cntC(id)+' เม็ด ไม่ต้องกดใช้ ตอนสายฟ้าสายแรกของทัณฑ์จริงฟาดลงมา ไข่มุกลอยขึ้นเอง สายฟ้าทุกสายในทัณฑ์ครั้งนั้นแรงลดลง 40 เปอร์เซ็นต์');
   if(c.k==='fruit'){if(TB.on)return say('ทัณฑ์สายฟ้ากำลังดำเนินอยู่ กินผลวิญญาณไม่ได้');if(S.step>=stepCap())return say('เจ้าถึงขั้นสูงสุดแล้ว ผลวิญญาณไม่ช่วยอะไร ยังไม่เสียผล');const need=+((R[S.step]||[])[3])||0;if(!(need>0))return say('ขั้นนี้ยังคิดแต้มไม่ได้ ยังไม่เสียผล');
-   if(!useC(id))return say('ไม่มี'+c.n);const g=Math.max(1,Math.round(need*.15));S.exp=(+S.exp||0)+g;fx('pcfruit',1);try{save()}catch(e){}return say('กิน'+c.n+' ปราณบริสุทธิ์ไหลเข้าร่าง ได้แต้มฝึกฝน '+F(g)+' แต้มฝึกฝนตอนนี้ '+F(S.exp)+' จากที่ต้องใช้ '+F(need)+' เหลือผล '+cntC(id))}
+   if(!useC(id))return say('ไม่มี'+c.n);const g=Math.max(1,Math.round(need*.15));xpg('pcfx,'+S.step,()=>{S.exp=(+S.exp||0)+g});fx('pcfruit',1);try{save()}catch(e){}return say('กิน'+c.n+' ปราณบริสุทธิ์ไหลเข้าร่าง ได้แต้มฝึกฝน '+F(g)+' แต้มฝึกฝนตอนนี้ '+F(S.exp)+' จากที่ต้องใช้ '+F(need)+' เหลือผล '+cntC(id))}
   if(c.k==='cure'){const n0=Date.now(),had=!!(S.poison&&+S.poison.until>n0)||+S.fear>n0;if(!had&&S.hp>=mhp())return say('ไม่มีพิษหรือความหวาดกลัวในร่าง และเลือดเต็มอยู่แล้ว ยังไม่เสียยา');if(!useC(id))return say('ไม่มี'+c.n);
    delete S.poison;S.fear=0;S.hp=Math.min(mhp(),(+S.hp||0)+Math.round(mhp()*.3));fx('pccure',1);return say('กิน'+c.n+(had?' พิษและความหวาดกลัวหายหมดแล้ว':'')+' ฟื้นเลือด 30 เปอร์เซ็นต์ เลือดตอนนี้ '+F(S.hp)+' เหลือยา '+cntC(id))}
   if(c.k==='pet'){const A9=PETAPI9;if(!A9||typeof A9.gain!=='function'||typeof A9.need!=='function')return say('ระบบสัตว์อสูรยังไม่พร้อม ยังไม่เสียโอสถ');if(cntC(id)<1)return say('ไม่มี'+c.n);const L=(A9.pets()||[]).filter(p=>p&&typeof p==='object');if(!L.length)return say('ไม่มีสัตว์อสูรในแหวน ยังไม่เสียโอสถ');

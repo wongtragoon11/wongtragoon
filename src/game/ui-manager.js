@@ -167,9 +167,9 @@ info(){const F0=v=>Math.round(+v||0).toLocaleString('en-US');let L=[];const put=
  if(!L.length)return say('อ่านข้อมูลตัวละครไม่ได้ชั่วคราว ลองใหม่อีกครั้ง');menu('ข้อมูลตัวละครของเจ้า',L,{ent:x=>say(x.t,1)})},/* ปุ่ม L รวมเป็นที่เดียว (รอบที่ 5) */
 med(){if(window.__MW&&window.__MW.hw&&window.__MW.hw()){S.med=false;return say(window.__MW.hwTxt('med'))}/* รอบ 206 207: ร่างคนธรรมดาในโลกมนุษย์ทั้งสองใบไม่มีลมปราณ นั่งสมาธิไม่ได้ */if(TB.on&&TB.ph!=='prep')return say('ทัณฑ์สายฟ้ากำลังจะฟาด นั่งสมาธิไม่ได้');if(CAST.on)castCancel('นั่งสมาธิ');S.med=!S.med;say(S.med?'นั่งสมาธิโคจรลมปราณ':'ลุกขึ้นจากการนั่งสมาธิ');if(S.med)sfx('med')},
 brk(){if(TB.on){if(TB.ph==='prep')return conf('ยกเลิกการเตรียมรับทัณฑ์สายฟ้า'+(TB.test?'':' ไม่เสียแต้มฝึกฝน แต่ต้องรอ 30 นาทีจึงจะท้าใหม่ได้ และประกาศจะถูกถอนออก'),()=>{if(TB.on&&TB.ph==='prep')tribEnd('cancel')});return say('ทัณฑ์สายฟ้ากำลังดำเนินอยู่ ทะลวงซ้อนไม่ได้')}const r=R[S.step];if(S.step>=stepCap())return say(devAcct()?'ถึงขั้นสูงสุดของตารางขั้นพลังแล้ว':'เจ้าถึงขั้นสูงสุดของผู้ฝึกตนแล้ว คือ '+realmName(stepCap()));if(S.exp<r[3])return say('แต้มไม่พอ ต้องการ '+r[3]+' มี '+Math.floor(S.exp));if(TRIB[S.step])return tribAsk(TRIB[S.step]);
- if(S.step<9||S.step>=10){S.exp-=r[3];S.step++;S.hp=mhp();S.qi=mqi();try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}return say('ทะลวงสำเร็จ '+realmName(S.step));}
- const has=S.inv.find(a=>a.id==='pill_f');if(has){rem('pill_f','brk,'+S.step);S.exp-=r[3];S.step++;try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}say('ใช้โอสถสร้างรากฐาน ทะลวงสำเร็จ '+realmName(S.step))}
- else if(Math.random()<.3){S.exp-=r[3];S.step++;try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}say('โชคดี ทะลวงสำเร็จโดยไม่ใช้โอสถ '+realmName(S.step))}else{S.exp*=.8;say('ทะลวงล้มเหลว เสียแต้ม 20%')}S.hp=mhp();S.qi=mqi()},
+ if(S.step<9||S.step>=10){xpg('brk,'+S.step,()=>{S.exp-=r[3];S.step++});S.hp=mhp();S.qi=mqi();try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}return say('ทะลวงสำเร็จ '+realmName(S.step));}
+ const has=S.inv.find(a=>a.id==='pill_f');if(has){rem('pill_f','brk,'+S.step);xpg('brkp,'+S.step,()=>{S.exp-=r[3];S.step++});try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}say('ใช้โอสถสร้างรากฐาน ทะลวงสำเร็จ '+realmName(S.step))}
+ else if(Math.random()<.3){xpg('brkr,'+S.step,()=>{S.exp-=r[3];S.step++});try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}say('โชคดี ทะลวงสำเร็จโดยไม่ใช้โอสถ '+realmName(S.step))}else{xpg('brkf,'+S.step,()=>{S.exp*=.8});say('ทะลวงล้มเหลว เสียแต้ม 20%')}S.hp=mhp();S.qi=mqi()},
 talk(){const z=zoneAt(S.x,S.y),n=npcPick(z);/* รอบ 224 ตรวจแก้: ตัวเลือกคนคุยตัวเดียวกับปุ่มคุยบนมือถือ */if(!n)return say('ไม่มีใครอยู่ใกล้ ใช้ปุ่ม A หา');
  if(n.npc==='chief'){if(S.q.k>=3&&!S.q.got){S.q.got=1;mny('chief',()=>{S.coin+=500});say('ผู้ใหญ่บ้านหลี่: เก่งมาก รับรางวัล 500 เหรียญทอง')}else say('ผู้ใหญ่บ้านหลี่: ไปล่ากระต่ายเขาเดียว 3 ตัวที่ทุ่งกระต่าย กด M เลือกทางไป แล้วกลับมาหาข้า');return}
  menu('ร้าน '+n.n+' มีหินวิญญาณ '+Math.floor(S.gold/100)+' ก้อน',SHOP[n.npc].map(id=>({t:I[id].n+' ราคา '+I[id].p+' หินวิญญาณระดับต่ำ'+reqTxt(id),id})),{ent:x=>(lvOk(x.id,1)?ask:()=>0)('ซื้อ '+I[x.id].n+' กี่ชิ้น',v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}const c=q*I[x.id].p*100;if(S.gold<c)say('หินวิญญาณไม่พอ ต้องใช้ '+c/100+' ก้อน มี '+Math.floor(S.gold/100));else{mny('shop,'+x.id+','+q,()=>{S.gold-=c;add(x.id,q)});sfx('buy');say('ซื้อแล้ว '+q+' ชิ้น')}})})},
@@ -708,7 +708,7 @@ showNews=function(all){
  const seen=S.newsSeen||0,last=newsLast(),unread=NEWS.filter(n=>n.id>seen).length;
  if(!all&&!unread)return say('ไม่มีประกาศใหม่');
  purgeLines('ประกาศ ');
- say('ประกาศ '+last.d+' : '+(last.h?last.h+' — ':'')+last.t,1);
+ say('ประกาศ '+last.d+' : '+(last.h&&last.h!==last.t?last.h+' — ':'')+last.t,1);/* รอบ 288 (B288-03): ข่าวที่ไม่ได้เขียนสรุปแยก ไม่อ่านหัวข้อซ้ำสองรอบ */
  say(unread>1&&!all?'ยังไม่ได้อ่านอีก '+(unread-1)+' กด F5':'อ่านย้อนหลังกด F5');
  S.newsSeen=last.id};
 A.news=function(){showDaily();showNews(true)};
@@ -727,8 +727,10 @@ function updList(cat,seen0,catIx,ix){
  const it=[{t:'กลับไปเลือกหมวดหมู่',back:1}].concat(L.map(n=>({t:'อัพเดทที่ '+n.id+' วันที่ '+n.d+(n.id>seen0?' ใหม่':'')+' '+(n.h||n.t.slice(0,50)),n})));
  menu('หมวด '+cat+' '+L.length+' รายการ เรียงจากเก่าสุดถึงใหม่สุด',it,{ent:x=>{if(x.back)return updMenu(seen0,catIx);const i=mn.i;updDetail(x.n,cat,seen0,catIx,i)}});
  if(ix!=null&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}}
+/* รอบ 288 (B288-02): ข่าวรุ่นใหม่เก็บรายละเอียดที่ช่อง b รุ่นเก่าที่ช่อง x เดิมหน้านี้อ่านแค่ x ข่าวตั้งแต่ 14 พ.ย. 2569 จึงมีแต่หัวข้อ 163 ข่าว */
+/* ช่อง x ถูกกรองคำของผู้ดูแลตอนลงข่าวแล้ว ช่อง b กรองตรงนี้เฉพาะบรรทัดเรื่องคำสั่งของผู้ดูแล */ const newsBody=n=>!n?[]:Array.isArray(n.x)&&n.x.length?n.x:(Array.isArray(n.b)?n.b:[]).filter(l=>typeof l==='string'&&l.trim()&&!/GM|แอดมิน|ผู้ทดสอบ|F8|F9|ตรวจสอบบัก|เร่งแต้ม/.test(l));
 function updDetail(n,cat,seen0,catIx,listIx){
- const it=[{t:n.h||('อัพเดทที่ '+n.id)},{t:'วันที่ '+n.d+' หมวด '+catsOf(n).join(' และ ')},{t:'สรุป '+n.t}].concat((n.x||[]).map((s,i)=>({t:(i+1)+'. '+s}))).concat([{t:'จบรายละเอียด กด Enter กลับไปรายการ',back:1}]);
+ const it=[{t:n.h||('อัพเดทที่ '+n.id)},{t:'วันที่ '+n.d+' หมวด '+catsOf(n).join(' และ ')}].concat(n.t&&n.t!==n.h?[{t:'สรุป '+n.t}]:[]).concat(newsBody(n).map((s,i)=>({t:(i+1)+'. '+s}))).concat([{t:'จบรายละเอียด กด Enter กลับไปรายการ',back:1}]);
  menu('รายละเอียดอัพเดทที่ '+n.id,it,{ent:x=>{if(x.back)return updList(cat,seen0,catIx,listIx);say(x.t,1)}})}
 A.updates=function(){updMenu()};
 KEYS.F5='updates';

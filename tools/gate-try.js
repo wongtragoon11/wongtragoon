@@ -2,7 +2,7 @@
 /* ลองชุดทดสอบที่เพิ่งเขียนหรือเพิ่งแก้ซ้ำบน 10 เครื่องของ GitHub พร้อมกัน ก่อนส่งตรวจเต็มด้วย tools/gate-cloud.js (รอบ 273 เช็คลิสต์ข้อ 56)
    ใช้: node tools/gate-try.js t_step273,t_fix255        ส่งงานที่คอมมิตแล้ว รอผลไม่เกิน 9 นาที พิมพ์ว่าแต่ละชุดผ่านกี่เครื่องจาก 10 พร้อมข้อที่ตก
         node tools/gate-try.js t_step273,t_fix255 --wait  รอผลของงานเดิมต่อ ไม่ส่งใหม่
-   ผ่านครบ 10 จาก 10 ทุกชุดจึงส่งตรวจเต็มได้ (กฎเหล็กข้อ 30 จดลงกระดานกลางให้เอง gate-cloud.js ไม่ยอมส่งถ้ายังไม่ผ่าน) ผลนี้ใช้ตัดสินลงเว็บไม่ได้ ไม่แตะ main ไม่แตะเว็บจริง */
+   ผ่านครบ 10 จาก 10 ทุกชุดจึงส่งตรวจเต็มได้ (กฎเหล็กข้อ 31 จดลงกระดานกลางให้เอง gate-cloud.js ไม่ยอมส่งถ้ายังไม่ผ่าน) ผลนี้ใช้ตัดสินลงเว็บไม่ได้ ไม่แตะ main ไม่แตะเว็บจริง */
 'use strict';
 const cp = require('child_process'), path = require('path'), REPO = path.join(__dirname, '..'), SLUG = 'wongtragoon11/wongtragoon';
 const run = (c, a) => cp.execFileSync(c, a, { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000, maxBuffer: 64 * 1024 * 1024 }).trim();

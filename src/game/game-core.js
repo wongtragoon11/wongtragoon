@@ -45,7 +45,7 @@ const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Number.isFinite(Num
  if(l&&typeof l==='object'){l=ledPick(l)||l;/* รอบ 289: สำเนาล่าสุดในเครื่องที่พิสูจน์ได้ว่าเดินต่อจากเซฟนี้ (money-ledger.js) */S=Object.assign(S,l)}
  /* รอบ 182: ประวัติข้อความ (chat) และรายการเนื้อหาเกมที่เคยเห็น (snap) อยู่คีย์แยกในเครื่อง <KEY>_chat <KEY>_snap เซฟรุ่นใหม่ไม่มีสองอย่างนี้ อ่านจากคีย์ในเครื่อง / เซฟรุ่นเก่ามี ใช้ของในเซฟไปก่อน เซฟครั้งถัดไปย้ายไปคีย์แยกเอง */
  try{['chat','snap'].forEach(k=>{if(l&&typeof l==='object'&&Object.prototype.hasOwnProperty.call(l,k))return;const o=JSON.parse(localStorage.getItem((window.__KEY||'ipo1')+'_'+k)||'null');if(o&&o.d!=null&&typeof o.d==='object'){S[k]=o.d;window.__LOCLD182=(window.__LOCLD182||'')+k.charAt(0)}})}catch(e){}}
-const stepFix=()=>{const n=Math.floor(Number(S.step));S.step=Number.isFinite(n)?Math.max(0,Math.min(R.length-1,n)):0};stepFix();/* รอบที่ 8: ขั้นพลังในเซฟเสีย (ติดลบ ข้อความ เกินตาราง) เคยทำให้เกมเริ่มไม่ขึ้น เพราะตารางขั้นอ่านก่อน watchdog ทำงาน ปรับเข้าช่วงที่ถูกต้องตั้งแต่โหลด */
+const stepFix=()=>{const n=S.step==null?NaN:Math.floor(Number(S.step));if(!Number.isFinite(n))window.__STEP286=1;/* รอบ 286: ขั้นในเซฟหายหรือไม่ใช่ตัวเลข สมุดความก้าวหน้าคืนค่าล่าสุดให้ (rlBoot) เดิมกลายเป็นขั้นแรก */S.step=Number.isFinite(n)?Math.max(0,Math.min(R.length-1,n)):0};stepFix();/* รอบที่ 8: ขั้นพลังในเซฟเสีย (ติดลบ ข้อความ เกินตาราง) เคยทำให้เกมเริ่มไม่ขึ้น เพราะตารางขั้นอ่านก่อน watchdog ทำงาน ปรับเข้าช่วงที่ถูกต้องตั้งแต่โหลด */
 if(SAVEH.sigBad)setTimeout(()=>{try{bugLog('บันทึกเซฟ','เซฟในเครื่องลายเซ็นไม่ตรง อาจถูกแก้นอกเกม')}catch(e){}},4000);
 if(SAVEH.recov)setTimeout(()=>{try{bugLog('บันทึกเซฟ',SAVEH.why==='empty'?'เซฟหลักหายหรือว่าง กู้จากเซฟสำรองอัตโนมัติ':'เซฟหลักอ่านไม่ได้ กู้จากเซฟสำรองอัตโนมัติ');say('เซฟหลักอ่านไม่ได้ เกมกู้จากเซฟสำรองอัตโนมัติล่าสุดให้แล้ว',1)}catch(e){}},4000);
 if(S.pvp!==0&&S.pvp!==1)S.pvp=1;/* รอบที่ 11: โหมดสู้ผู้เล่นนอกสนาม 1 = เปิด (เซฟเก่าไม่มีค่านี้ เริ่มต้นเปิด) */
@@ -68,7 +68,7 @@ const CHK=[],HOOK={};
    ตัวตรวจ (ส่วนรอบ 183 ท้ายไฟล์): ระหว่างนั่งสมาธิเทียบแต้มที่เพิ่มจริงใน 60 วินาทีกับที่ตัวคิดบอก ห่างเกิน 10% สามรอบติดกันจดบั๊ก */
 const MED183={P:[],sum:0,by:{},err:0,w:null,bad:0,flag:null,win:0,lastR:null,why:{}};
 function medReg183(k,n,f){try{const o={k:String(k),n,f};const i=MED183.P.findIndex(p=>p.k===o.k);if(i>=0)MED183.P[i]=o;else MED183.P.push(o)}catch(e){MED183.err++}}
-function medAdd183(g,k){g=+g;if(!Number.isFinite(g)||g===0)return;try{if(window.__MW&&window.__MW.hw&&window.__MW.hw()){MED183.hwBlk=(MED183.hwBlk||0)+1;return}}catch(e){}/* รอบ 207: ร่างคนธรรมดาในโลกมนุษย์ไม่ได้แต้มฝึกฝนจากสมาธิ ของของโลกผู้ฝึกตนต้องเท่าเดิมตลอดเวลาที่อยู่ในโลกมนุษย์ (กฎหมวด 34) */S.exp+=g;MED183.sum+=g;MED183.by[k]=(MED183.by[k]||0)+g}
+function medAdd183(g,k){g=+g;if(!Number.isFinite(g)||g===0)return;try{if(window.__MW&&window.__MW.hw&&window.__MW.hw()){MED183.hwBlk=(MED183.hwBlk||0)+1;return}}catch(e){}/* รอบ 207: ร่างคนธรรมดาในโลกมนุษย์ไม่ได้แต้มฝึกฝนจากสมาธิ ของของโลกผู้ฝึกตนต้องเท่าเดิมตลอดเวลาที่อยู่ในโลกมนุษย์ (กฎหมวด 34) */xpg('med,'+k+','+S.step+','+Math.round(g/medBase()*1000),()=>{S.exp+=g});MED183.sum+=g;MED183.by[k]=(MED183.by[k]||0)+g}
 function medZB183(z){const b=z?+z.b:0;return Number.isFinite(b)?b:0}
 function medParts183(nm){const o=[];MED183.P.forEach(p=>{let b=0;try{b=+p.f()||0}catch(e){MED183.err++;b=0}if(!Number.isFinite(b)||b===0)return;let n='';if(nm){try{n=String(typeof p.n==='function'?p.n():p.n)}catch(e){n=p.k}}o.push({k:p.k,n,b})});return o}
 function medF183(v){return Math.round(v*100).toLocaleString('en-US')}
@@ -106,7 +106,7 @@ function loc182(o){['chat','snap'].forEach(k=>{if(!Object.prototype.hasOwnProper
  if(ok){LOC182.w++;LOC182.fail=0;if(k==='snap')LOC182.ref.snap=v;else LOC182.sig.chat=sg}else LOC182.fail++})}
 CHK.push(()=>{const o=[];try{if(LOC182.fail>=3)o.push('ประวัติข้อความ (รอบ 182): เก็บลงเครื่องไม่ได้ '+LOC182.fail+' ครั้ง ('+LOC182.err+')');if(SAVEH.okT&&!window.__SAVE_LOCK&&!window.__DUP&&Date.now()-(LOC182.ck||0)>60000){LOC182.ck=Date.now();try{const o9=JSON.parse(localStorage.getItem(window.__KEY||'ipo1')||'null');LOC182.bad=!!(o9&&typeof o9==='object'&&('chat' in o9||'snap' in o9))}catch(e){}}if(LOC182.bad)o.push('เซฟ (รอบ 182): เซฟในเครื่องยังมีประวัติข้อความหรือรายการเนื้อหาเกมอยู่');if(!Array.isArray(S.chat))o.push('ประวัติข้อความ (รอบ 182): S.chat หาย')}catch(e){o.push('ตัวตรวจรอบ 182 พัง '+e.message)}return o});
 (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(!Array.isArray(S.chat)){S.chat=CATS.map(()=>[]);fx.push(['loc182','ประวัติข้อความหาย สร้างใหม่ให้'])}if(LOC182.fail>=3){LOC182.sig={};LOC182.ref={};try{bakPrune(2)}catch(e){}save();fx.push(['loc182b','เก็บประวัติข้อความลงเครื่องใหม่'])}}catch(e){}});
-function save(){if(window.__DUP||window.__SAVE_LOCK){if(window.__SAVE_LOCK&&!window.__DUP)ulk181(0);return}/* รอบ 181: ล็อกเซฟอยู่ ห้ามเขียนเซฟหลัก แต่เก็บความคืบหน้าแยกไว้ในเครื่อง (ulk181) ให้มีที่กู้ */try{if(window.__MW)window.__MW.preSave()}catch(e){}/* รอบ 206: ตรวจข้อมูลโลกปัจจุบัน (S.mw) ก่อนบันทึกทุกครั้ง ไม่ขวางการบันทึก */S.t=Date.now();if(typeof window.__SESS==='string'&&window.__SESS)S.ows=window.__SESS;/* รอบ 112: รอบเล่นที่สร้างเซฟนี้ ใช้ตัดสินว่ามีเครื่องอื่นเล่นต่อหลังจากนี้หรือไม่ */S.sv=Math.max(Math.floor(+S.sv)||0,Math.floor(+window.__SVFLOOR)||0)+1;/* รอบ 112: เดินต่อจากเลขสูงสุดที่เคยมีบนเซิร์ฟเวอร์และในเครื่อง *//* รอบที่ 68: เลขลำดับเซฟ เพิ่มทุกครั้งที่เซฟ ใช้เลือกเซฟข้ามเครื่องแทนเวลา (นาฬิกาเครื่องเพี้ยนไม่มีผล) */const K=window.__KEY||'ipo1';let js;try{const BP=window.__BOOTP,_led=mnySeal(),o9=BP?Object.assign({},S,{x:BP.x,y:BP.y,alt:BP.alt}):Object.assign({},S);/* รอบ 278: mnySeal ปิดยอดสมุดบัญชีเงินให้ตรงกับเซฟก้อนนี้ก่อนคัดลอก */delete o9.ck;delete o9.dev;loc182(o9);const b9=JSON.stringify(o9);js=b9.length>2&&b9.charAt(b9.length-1)==='}'?b9.slice(0,-1)+',"ck":"'+sg99(b9)+'"}':b9}catch(e){SAVEH.fail++;SAVEH.err='stringify';saveWarn();return}
+function save(){if(window.__DUP||window.__SAVE_LOCK){if(window.__SAVE_LOCK&&!window.__DUP)ulk181(0);return}/* รอบ 181: ล็อกเซฟอยู่ ห้ามเขียนเซฟหลัก แต่เก็บความคืบหน้าแยกไว้ในเครื่อง (ulk181) ให้มีที่กู้ */try{if(window.__MW)window.__MW.preSave()}catch(e){}/* รอบ 206: ตรวจข้อมูลโลกปัจจุบัน (S.mw) ก่อนบันทึกทุกครั้ง ไม่ขวางการบันทึก */S.t=Date.now();if(typeof window.__SESS==='string'&&window.__SESS)S.ows=window.__SESS;/* รอบ 112: รอบเล่นที่สร้างเซฟนี้ ใช้ตัดสินว่ามีเครื่องอื่นเล่นต่อหลังจากนี้หรือไม่ */S.sv=Math.max(Math.floor(+S.sv)||0,Math.floor(+window.__SVFLOOR)||0)+1;/* รอบ 112: เดินต่อจากเลขสูงสุดที่เคยมีบนเซิร์ฟเวอร์และในเครื่อง *//* รอบที่ 68: เลขลำดับเซฟ เพิ่มทุกครั้งที่เซฟ ใช้เลือกเซฟข้ามเครื่องแทนเวลา (นาฬิกาเครื่องเพี้ยนไม่มีผล) */const K=window.__KEY||'ipo1';let js;try{const BP=window.__BOOTP,_led=(mnySeal(),xpgSeal()),o9=BP?Object.assign({},S,{x:BP.x,y:BP.y,alt:BP.alt}):Object.assign({},S);/* รอบ 278 และ 286: ปิดยอดสมุดบัญชีเงินและสมุดความก้าวหน้าให้ตรงกับเซฟก้อนนี้ก่อนคัดลอก */delete o9.ck;delete o9.dev;loc182(o9);const b9=JSON.stringify(o9);js=b9.length>2&&b9.charAt(b9.length-1)==='}'?b9.slice(0,-1)+',"ck":"'+sg99(b9)+'"}':b9}catch(e){SAVEH.fail++;SAVEH.err='stringify';saveWarn();return}
  if(!saveWrite(K,js)){SAVEH.fail++;saveWarn();return}
  SAVEH.fail=0;SAVEH.okT=S.t;if(ULK181.mine)ulkClr181();/* รอบ 181: ล็อกหายแล้ว เซฟหลักมีความคืบหน้าช่วงล็อกครบ ไม่ต้องเก็บแยกอีก */
  if(S.t-SAVEH.bakT>=BAK_GAP&&js.length<1500000){SAVEH.bakT=S.t;try{localStorage.setItem(bakPre()+S.t+'|a',js);bakPrune(BAK_MAX)}catch(e){}}}
@@ -226,8 +226,8 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  const fx=(k,m)=>{nF++;if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&say('ตรวจระบบ: '+m+' (แก้ไขอัตโนมัติแล้ว)',1))}};
  const fin=v=>typeof v==='number'&&isFinite(v);
  function watchdog(){
-  if(!Number.isInteger(S.step)||S.step<0||S.step>=R.length){S.step=Math.max(0,Math.min(R.length-1,Math.floor(+S.step)||0));fx('step','ขั้นพลังผิดปกติ')}
-  ['exp','gold','coin','sm','sh','sx'].forEach(k=>{if(S[k]!=null&&(!fin(S[k])||S[k]<0)){const g=fin(S[k])?null:mnyGood(MLF.indexOf(k)),v=g===null||g===undefined?0:g;mny('zf',()=>{S[k]=v});fx('num'+k,'ค่า '+k+' ผิดปกติ '+(v>0?'คืนเป็นยอดล่าสุดที่ถูกต้อง':'ตั้งเป็น 0'))}});/* รอบ 278: ยอดเงินที่เสียจนไม่ใช่ตัวเลข คืนจากสมุดบัญชีเงิน เดิมตั้งเป็น 0 เงินหายทั้งกระเป๋า */
+  if(!Number.isInteger(S.step)||S.step<0||S.step>=R.length){const g=xpgGood(0);xpg('zf',()=>{S.step=g===null?Math.max(0,Math.min(R.length-1,Math.floor(+S.step)||0)):g});fx('step','ขั้นพลังผิดปกติ')}/* รอบ 286: ขั้นพลังที่เสีย คืนจากสมุดความก้าวหน้า เดิมกลายเป็นขั้นแรก */
+  ['exp','gold','coin','sm','sh','sx'].forEach(k=>{if(S[k]!=null&&(!fin(S[k])||S[k]<0)){const g=fin(S[k])?null:k==='exp'?xpgGood(1):mnyGood(MLF.indexOf(k)),v=g===null||g===undefined?0:g;if(k==='exp')xpg('zf',()=>{S.exp=v});else mny('zf',()=>{S[k]=v});fx('num'+k,'ค่า '+k+' ผิดปกติ '+(v>0?'คืนเป็นยอดล่าสุดที่ถูกต้อง':'ตั้งเป็น 0'))}});/* รอบ 278: ยอดเงินที่เสียจนไม่ใช่ตัวเลข คืนจากสมุดบัญชีเงิน เดิมตั้งเป็น 0 เงินหายทั้งกระเป๋า */
   if(!fin(S.hp)){S.hp=mhp();fx('hp','เลือดผิดปกติ')}else if(S.hp>mhp()){S.hp=mhp()}else if(S.hp<=0&&mode!=='dead'){S.hp=1;fx('hp0','เลือดติดลบ')}
   if(!fin(S.qi)){S.qi=mqi();fx('qi','ปราณผิดปกติ')}else if(S.qi>mqi())S.qi=mqi();else if(S.qi<0)S.qi=0;
   if(!fin(S.x)||!fin(S.y)||!zoneAt(S.x,S.y)){posAllow();S.x=SP0[0];S.y=SP0[1];posNote();S.med=false;walk=false;fx('pos','ตำแหน่งอยู่นอกแผนที่ ย้ายกลับหมู่บ้าน')}
@@ -389,7 +389,7 @@ try{
 
 //#region [game 001360] say() render() $('app').focus() window.__GAME_OK=
 /* ===== boot ===== */
-if(S.med){const el=Math.min(28800,(Date.now()-S.t)/1000),z=zoneAt(S.x,S.y)||Z[0];if(el>5){const g=el*medBase()*.5*(1+z.b);S.exp+=g;say('ระหว่างออฟไลน์ นั่งสมาธิได้แต้ม '+Math.floor(g))}}
+if(S.med){const el=Math.min(28800,(Date.now()-S.t)/1000),z=zoneAt(S.x,S.y)||Z[0];if(el>5){const g=el*medBase()*.5*(1+z.b);xpg('medo,'+S.step+','+Math.floor(el)+','+Math.round((1+z.b)*1000),()=>{S.exp+=g});say('ระหว่างออฟไลน์ นั่งสมาธิได้แต้ม '+Math.floor(g))}}
 if(!zoneAt(S.x,S.y)){if(Number.isFinite(S.x)&&Number.isFinite(S.y))window.__BOOTP={x:S.x,y:S.y,alt:S.alt||0,f:S.f,t:Date.now()};S.x=SP0[0];S.y=SP0[1]}/* รอบที่ 54: โซนในเรือ บ้าน ดินแดนลับ สร้างทีหลัง จำตำแหน่งไว้แล้วพากลับเมื่อโซนพร้อม (ดูรอบ 54) เซฟระหว่างรอยังเก็บตำแหน่งเดิม */
 say((GMV.online?'':'ออฟไลน์ เซฟในเครื่องนี้เท่านั้น ')+'ยินดีต้อนรับสู่มรรคาเซียนออนไลน์ เจ้าอยู่ที่ '+zoneAt(S.x,S.y).n+' กด U ฟังคู่มือ');render();$('app').focus();window.__GAME_OK=1;
 
@@ -753,7 +753,7 @@ try{(()=>{/* ===== รอบที่ 59 (12 พ.ย. 2569): ตัวตรว�
   /* 5) ขั้นพลังลดลงเอง (ไม่มีอะไรในเกมลดขั้น ยกเว้นผู้พัฒนาตั้งเอง) */
   const st=S.step|0;let gm=false;try{gm=isGM()}catch(e){}
   try{if(!gm&&typeof PCAP==='number'&&maxStep>PCAP)maxStep=PCAP}catch(e){}/* เพดานขั้นของผู้เล่นทั่วไปลดขั้นได้ตามกติกา */
-  if(st>maxStep)maxStep=st;else if(st<maxStep){if(gm)maxStep=st;else if(maxStep<R.length&&!window.__SAVE_LOCK&&!window.__DUP){S.step=maxStep;note('step','ขั้นพลังลดลงเองจาก '+maxStep+' เป็น '+st,true)}}
+  if(st>maxStep)maxStep=st;else if(st<maxStep){if(gm)maxStep=st;else if(maxStep<R.length&&!window.__SAVE_LOCK&&!window.__DUP){xpg('back',()=>{S.step=maxStep});note('step','ขั้นพลังลดลงเองจาก '+maxStep+' เป็น '+st,true)}}
   /* 6) ดินแดนลับค้าง */
   try{const M=window.__MJ54;const z=zoneAt(S.x,S.y),inMj=z&&/^(mj[1-5]|bd_mr[1-5]_\d+)$/.test(z.id);if(S.mj&&!inMj&&M&&!M.open()){delete S.mj;note('mjst','สถานะดินแดนลับค้างหลังดินแดนปิด',true)}}catch(e){}
   /* 7) สัตว์อสูรในคอก */
@@ -908,3 +908,25 @@ try{(()=>{/* ===== รอบ 237: ช่องส่วนตัว PV9 =====
  window.__R237={on,leak};
 })()}catch(e){console.error('R237',e);try{bugLog('รอบ 237','ตัวตรวจช่องส่วนตัวเริ่มไม่สำเร็จ: '+e)}catch(x){}}
 //#endregion [game 002780]
+
+//#region [game 002900] รอบ 288 กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมห้ามหายระหว่างเล่น | KP288
+/* ผู้บงการสั่ง 24 ธ.ค. 2569 17:35 ให้เป็นกฎหลักของทุกอย่าง: ต้องกันบั๊ก พังแล้วต้องซ่อม และใครก็ทำอะไรกับสิ่งนี้ไม่ได้
+   จำทุกตัวที่ลงทะเบียนแล้ว: ตัวตรวจ (CHK) ตัวซ่อม (__R5FXH) ตัวตรวจตอนเริ่ม (__R5DGH) กฎของโลกปัจจุบัน (MW.G) และตัวกันของสมุดเงินกับสมุดของ (__GDL278) ทุก 5 วินาทีดูว่าอยู่ครบ
+   ตัวไหนหาย รายชื่อถูกล้าง หรือกฎถูกเปลี่ยนไส้ ใส่คืนทันทีแล้วจดบั๊ก ตัวเฝ้านี้หยุดเมื่อไร ตัวตรวจฟ้องและตัวซ่อมปลุก ฝั่งโค้ดล็อกด้วย tools/guards.js */
+{const KP288={at:Date.now(),back:0,err:0,last:'',iv:0};window.__KP288=KP288;/* เริ่มนับจากตอนโหลด ตัวเฝ้าเริ่มทำงานวินาทีที่ 8 ช่วงก่อนหน้านั้นไม่ใช่หยุดทำงาน (B288-06) */const C288=[new Set(),new Set(),new Set()],G288=new Map(),L288=new Map();
+ const list288=k=>k===0?CHK:k===1?(Array.isArray(window.__R5FXH)?window.__R5FXH:(window.__R5FXH=[])):(Array.isArray(window.__R5DGH)?window.__R5DGH:(window.__R5DGH=[]));
+ /* คืนตัวที่หายก่อน แล้วค่อยจำตัวใหม่ คืนจำนวนที่ใส่คืน */
+ const hold288=(L,C)=>{let n=0;const s=new Set(L);C.forEach(f=>{if(!s.has(f)){L.push(f);n++}});L.forEach(f=>{if(typeof f==='function')C.add(f)});return n};
+ /* a คือชื่อช่องของตัวตรวจในรายชื่อนั้น */ const rules288=(L,M,a)=>{let n=0;const s=new Map(L.map(r=>[r&&r.id,r]));M.forEach((q,id)=>{let r=s.get(id);if(!r){L.push(r=q.r);n++}if(r[a]!==q.chk||r.fix!==q.fix){r[a]=q.chk;r.fix=q.fix;n++}});L.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r[a]==='function'&&!M.has(r.id))M.set(r.id,{r,chk:r[a],fix:r.fix})});return n};
+ const run288=()=>{try{KP288.at=Date.now();let n=0;for(let k=0;k<3;k++)n+=hold288(list288(k),C288[k]);const V=window.__MW;if(V&&Array.isArray(V.G))n+=rules288(V.G,G288,'ok');if(Array.isArray(window.__GDL278))n+=rules288(window.__GDL278,L288,'chk');
+  if(n){KP288.back+=n;KP288.last='ใส่คืน '+n+' ตัว';bugLog('ตัวกัน','ตัวกันหรือตัวซ่อมหายไประหว่างเล่น ใส่คืนแล้ว '+n+' ตัว')}return n}catch(e){KP288.err++;KP288.last=String(e&&e.message||e).slice(0,80);return 0}};
+ const go288=()=>{clearInterval(KP288.iv);KP288.iv=setInterval(run288,5000);run288()};
+ KP288.run=run288;KP288.go=go288;KP288.n=()=>C288.map(c=>c.size).concat(G288.size,L288.size);
+ /* หน้าเกมหลับหรือค้าง ตัวตรวจนี้เองก็ไม่ได้เดิน จึงดูช่วงห่างจากการเรียกครั้งก่อนของตัวเอง เกิน 20 วินาทีไม่ฟ้อง (เช็คลิสต์ข้อ 42) */
+ let seen288=0;const dead288=()=>{const n=Date.now(),a=n-seen288;seen288=n;return a<2000&&n-KP288.at>30000};let bt288=0;setInterval(()=>{bt288=dead288()?bt288+1:0},1000);
+ /* ตัวตรวจกับตัวซ่อมใช้เกณฑ์เดียวกัน (เช็คลิสต์ข้อ 69) */ CHK.push(()=>{const o=[];if(bt288>2)o.push('ตัวกัน: ตัวเฝ้าตัวกันหยุดทำงาน');if(KP288.err>5)o.push('ตัวกัน: ตัวเฝ้าผิดพลาด '+KP288.err+' ครั้ง '+KP288.last);if(CHK.length<C288[0].size)o.push('ตัวกัน: ตัวตรวจหายไป '+(C288[0].size-CHK.length)+' ตัว');return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(bt288>2){go288();bt288=0;fx.push(['kp288','ปลุกตัวเฝ้าตัวกันและตัวซ่อม'])}});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const f=()=>1,g=()=>2,L=[f,g],C=new Set();hold288(L,C);L.length=0;if(hold288(L,C)!==2||L.length!==2)is.push('ตัวกัน: ตัวเฝ้าใส่ตัวที่หายคืนไม่ครบ');const r={id:'a',ok:f,fix:g},Q=[r],M=new Map();rules288(Q,M,'ok');r.ok=()=>true;if(rules288(Q,M,'ok')!==1||r.ok!==f)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่ถูกเปลี่ยนไส้ไม่ได้');Q.length=0;if(rules288(Q,M,'ok')!==1||Q[0]!==r)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่หายไม่ได้')}catch(e){is.push('ตัวกัน: ตัวตรวจตอนเริ่มพัง '+e.message)}});
+ setTimeout(go288,8000);/* หลังทุกระบบลงทะเบียนครบ ตัวที่มาทีหลังจำเพิ่มทุก 5 วินาที */
+}
+//#endregion [game 002900]

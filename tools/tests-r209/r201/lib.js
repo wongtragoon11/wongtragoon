@@ -22,11 +22,11 @@ function wrap(A) {
   A.type = async (txt) => { await A.page.fill('#in', txt); await A.page.keyboard.press('Enter'); await sleep(250) };
   A.idle = async (ms) => { const end = Date.now() + (ms || 15000); while (Date.now() < end) { if (!(await A.ev('window.__RJ200.BZ.busy'))) return true; await sleep(100) } return false };
   A.errs = (re) => A.errors.filter(e => !/404|อสูรเดินเตร่/.test(e) && !(re && re.test(e)));
-  // รอบ 289 (B284-12 กฎเหล็กข้อ 30): ทำข้อมูลเสียแล้วถามตัวตรวจทุกตัวทันที คืนข้อความที่ฟ้อง ใช้เป็นตัวกรองของข้อคอนโซลท้ายชุด ไม่ต้องไล่จดรูปข้อความเอง
+  // รอบ 289 (B284-12 กฎเหล็กข้อ 31): ทำข้อมูลเสียแล้วถามตัวตรวจทุกตัวทันที คืนข้อความที่ฟ้อง ใช้เป็นตัวกรองของข้อคอนโซลท้ายชุด ไม่ต้องไล่จดรูปข้อความเอง
   A.brk = code => A.ev(`(()=>{${code};const bk=[];CHK.forEach(f=>{try{bk.push(...f())}catch(e){}});return bk.map(String)})()`);
   return A;
 }
-// รอบ 289 (B284-13 กฎเหล็กข้อ 30): เรื่องที่สองคนต้องเห็นกัน ให้เรียกก่อนวัดเสมอ ยืนไกลเกินที่เกมรับประกัน หรือยังมองไม่เห็นกัน = หยุดพร้อมบอกว่าชุดทดสอบวางคนผิด ไม่ปล่อยให้ตกเป็นข้ออื่น
+// รอบ 289 (B284-13 กฎเหล็กข้อ 31): เรื่องที่สองคนต้องเห็นกัน ให้เรียกก่อนวัดเสมอ ยืนไกลเกินที่เกมรับประกัน หรือยังมองไม่เห็นกัน = หยุดพร้อมบอกว่าชุดทดสอบวางคนผิด ไม่ปล่อยให้ตกเป็นข้ออื่น
 async function mustSee(A, B, ms) {
   const at = C => C.ev('[S.x,S.y,(zoneAt(S.x,S.y)||{}).id]'), see = (C, p) => C.ev(`(HOOK.liveAll()||[]).some(v=>String(v.id).indexOf('~')<0&&Math.abs(v.x-${p[0]})<=3&&Math.abs(v.y-${p[1]})<=3&&(v.x!==S.x||v.y!==S.y||${p[0]}===S.x&&${p[1]}===S.y))`);
   const a = await at(A), b = await at(B), dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]); if (a[2] !== b[2] || dx > 40 || dy > 40) throw new Error('ชุดทดสอบผิด: สองคนอยู่ ' + a[2] + ' กับ ' + b[2] + ' ห่างกัน ' + dx + ' กับ ' + dy + ' ก้าว เกมรับประกันว่าเห็นกันเมื่ออยู่เขตเดียวกันและห่างแกนละไม่เกิน 40 (docs/rules/game-limits.md)');
