@@ -41,6 +41,10 @@ class Settle {
     const w = this.row(uid), a = w.p[key] || (w.p[key] = { c: 0, t: now, d: K.zero() }); a.c++; K.add(a.d, d); if (own) a.t = now + (x || 0) * this.o.rest - this.o.hold; if (x) a.x = x; if (!K.some(a.d)) delete w.p[key]; this.put(uid, w); if (own) return;
     let m = this.seen.get(key); if (!m) this.seen.set(key, m = new Map()); m.set(uid, now); for (const [u, t] of m) if (now - t > this.o.win) m.delete(u); if (m.size >= this.o.many) this.cancel(key, now);
   }
+  // เกมแก้คืนเองไปแล้ว (ตัวกันเสกของในเกม เหตุ dupe) หักออกจากของค้าง ไม่สั่งแก้ซ้ำ
+  offset(uid, d) {
+    const w = this.Q.get(uid), K = this.M.K; if (!w || Array.isArray(d)) return; let ch = 0; for (const [k, v] of Object.entries(d)) { let q = v < 0 ? -v : 0; for (const key of Object.keys(w.p)) { const x = Math.min(q, Math.max(0, w.p[key].d[k] || 0)); if (!(x > 0)) continue; K.add(w.p[key].d, { [k]: -x }); q -= x; ch = 1; if (!K.some(w.p[key].d)) delete w.p[key]; } } if (ch) this.put(uid, w);
+  }
   // เหตุเดียวกันเกิดกับหลายคนในเวลาใกล้กัน = กติกาไม่ตรงกับเกม ไม่ใช่คนโกง: ทิ้งของค้างเหตุนั้นทุกคน และถอนคืนที่เพิ่งแก้ไปแล้ว
   cancel(key, now) {
     this.void.set(key, now + this.o.voidMs); this.seen.delete(key); this.M.o.log(this.M.nm, 'ผู้แก้ยอดยกเลิกเหตุ', key, 'เพราะเกิดกับหลายคนพร้อมกัน');

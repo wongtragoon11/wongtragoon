@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เซฟท้ายๆ หายแล้วเข้าเกมใหม่ ได้ความคืบหน้าล่าสุดกลับมาครบพอดี">
-<meta name="ipo-build" content="1798120078965">
+<meta name="ipo-build" content="1798120423139">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <link rel="icon" href="data:,">
@@ -31545,10 +31545,10 @@ const SVX=PV9.__SVX293={on:0,n:0,rej:0,err:0,dup:0,last:'',m:null};if(!Array.isA
 function svBad(m){if(!m||typeof m!=='object'||!/^[a-z0-9]{6,20}$/.test(String(m.id||'')))return 'เลขคำสั่ง';const d=m.d,num=v=>typeof v==='number'&&Number.isFinite(v);if(m.k==='mon')return Array.isArray(d)&&d.length===7&&d.every(num)?'':'จำนวนเงิน';if(m.k!=='itm')return 'ชนิดคำสั่ง';const K=d&&typeof d==='object'&&!Array.isArray(d)?Object.keys(d):null;return K&&K.length<=400&&K.every(k=>/^(m\.)?[A-Za-z0-9_]{1,60}$/.test(k)&&num(d[k]))?'':'จำนวนของ'}
 function svFix(m){const why=svBad(m);if(why){SVX.rej++;SVX.last=why;return 0}if(PV9.__DUP||PV9.__HALTED||PV9.__SAVE_LOCK||PV9.__FIXING||!ML.on||!IL.on)return 0;/* เครื่องที่หยุดไว้หรือกำลังกู้เซฟไม่ทำ เซิร์ฟเวอร์ส่งเลขเดิมซ้ำเอง */
  if(!Array.isArray(S.svx))S.svx=[];if(S.svx.includes(m.id)){SVX.dup++;save();return 0}const w='srv,'+m.id,mon=m.k==='mon',d=m.d,T=[],N9=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('en-US'),tell=(n,v)=>{if(v)T.push(n+(v<0?'ลด ':'เพิ่ม ')+N9(v))};
- try{if(mon)mny(w,()=>{const a=mlRd();d.forEach((v,i)=>{if(!v||!mlHas(i)||!mlOk(a[i]))return;const nv=Math.max(0,a[i]+v);if(nv===a[i])return;mlPut(i,nv);tell(MLN[i],(nv-a[i])/(i===1?100:1))})});
+ try{if(mon)mny('srv,'+m.id,()=>{const a=mlRd();d.forEach((v,i)=>{if(!v||!mlHas(i)||!mlOk(a[i]))return;const nv=Math.max(0,a[i]+v);if(nv===a[i])return;mlPut(i,nv);tell(MLN[i],(nv-a[i])/(i===1?100:1))})});
   else{const K=Object.keys(d).filter(k=>d[k]),mw=K.filter(k=>k.startsWith('m.')).map(k=>[k.slice(2),d[k]]),ST=mw.length&&PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.state?PV9.__MW.sys.state.ST:null;
-   if(ST){const o=[];if(ST.tx(x=>{ST.why(w);mw.forEach(([k,v])=>{const a=x.bag[k]>0?x.bag[k]:0,b=Math.max(0,a+Math.round(v));if(b===a||!ST.MWI[k])return;if(b)x.bag[k]=b;else delete x.bag[k];o.push([ST.MWI[k].n,b-a])});return o.length>0}))o.forEach(x=>tell(...x))}
-   else if(!mw.length)mny(w,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v)}else tell(I[k].n,-remN(k,-v))})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
+   if(ST){const o=[];if(ST.tx(x=>{ST.why('srv,'+m.id);mw.forEach(([k,v])=>{const a=x.bag[k]>0?x.bag[k]:0,b=Math.max(0,a+Math.round(v));if(b===a||!ST.MWI[k])return;if(b)x.bag[k]=b;else delete x.bag[k];o.push([ST.MWI[k].n,b-a])});return o.length>0}))o.forEach(x=>tell(...x))}
+   else if(!mw.length)mny('srv,'+m.id,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v)}else tell(I[k].n,-remN(k,-v))})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
  const L=mon?ML:IL,e9=L.q[L.q.length-1];if(!e9||e9.w!==w){L.q.push({n:++L.n,w,d:mon?[[0,0]]:[],c:1,t:Date.now()});if(mon)mlTrim();else ilTrim()}/* ไม่มีอะไรให้แก้แล้ว ตอบว่าแก้ได้ศูนย์ */
  S.svx.push(m.id);if(S.svx.length>40)S.svx.splice(0,S.svx.length-40);SVX.n++;save();if(T.length)say('เซิร์ฟเวอร์ปรับยอดให้ตรง '+T.slice(0,4).join(' ')+(T.length>4?' และอีก '+(T.length-4)+' อย่าง':''));return 1}
 /* บอกเซิร์ฟเวอร์ว่าเกมรุ่นนี้รู้จักคำสั่งแก้ยอด ตัวเชื่อม (thai-db.js) บอกซ้ำเองทุกครั้งที่ต่อสายใหม่ */
