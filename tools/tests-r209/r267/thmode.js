@@ -20,7 +20,7 @@ const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/'
 const MSKIP = /:(gm|ext|open|opn-|fork|cut|step|day|lim|once)$/;
 const codes = M => [...M.by].filter(x => x[0].startsWith('c:')).map(x => x[0].slice(2) + ' ' + x[1]).join(' '); // เหตุที่เกิดจริงในชุดนี้ รวมจากบันทึกของด่านหลายเครื่องแล้วรู้ว่ากติกาไหนยังไม่เคยถูกใช้ในชุดไหนเลย (รอบ 284)
 function money(H, th) {
-  items(H, th);
+  items(H, th); realmL(H, th);
   if (process.env.IPO_MONEY === '0') return; try { th.money = require(path.join(REPO, 'server', 'src', 'money.js')).start(th, { file: null, every: 250, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[เงิน]', ...a); } }); } catch (e) { console.log('สมุดเงินผิดกติกา 1 เปิดไม่ได้ ' + (e && e.message)); return; }
   process.on('exit', () => { try { const M = th.money; if (!M.on) return; for (let i = 0; i < 200 && M.Q.length; i++) M.tick(); const s = M.status(), B = s.by.filter(x => !MSKIP.test(x[0])), n = B.reduce((a, x) => a + x[1], 0) + s.form + s.err; if (s.n) console.log('สมุดเงิน ' + s.uid + ' คน ' + s.n + ' รายการ\nวัดได้ เหตุของเงิน ' + codes(M)); if (n) { const L = M.db.prepare("SELECT w,d,r,c FROM led WHERE r NOT IN ('','gm','ext','open','opn-','fork','cut','step','day','lim','once') LIMIT 12").all(); console.log('สมุดเงินผิดกติกา ' + n + ' ' + JSON.stringify({ B, form: s.form, err: s.err, e: M.lastE, L })); } } catch (e) { console.log('สมุดเงินผิดกติกา 1 สรุปไม่ได้ ' + (e && e.message)); } });
 }
@@ -28,6 +28,11 @@ function money(H, th) {
 function items(H, th) {
   if (process.env.IPO_ITEMS === '0') return; try { th.items = require(path.join(REPO, 'server', 'src', 'items.js')).start(th, { file: null, every: 250, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[ของ]', ...a); } }); } catch (e) { console.log('สมุดของผิดกติกา 1 เปิดไม่ได้ ' + (e && e.message)); return; }
   process.on('exit', () => { try { const M = th.items; if (!M.on) return; for (let i = 0; i < 200 && M.Q.length; i++) M.tick(); const s = M.status(), B = s.by.filter(x => !MSKIP.test(x[0])), n = B.reduce((a, x) => a + x[1], 0) + s.form + s.err; if (s.n) console.log('สมุดของ ' + s.uid + ' คน ' + s.n + ' รายการ\nวัดได้ เหตุของของ ' + codes(M)); if (n) { const L = M.db.prepare("SELECT w,d,r,c FROM led WHERE r NOT IN ('','gm','ext','open','opn-','fork','cut','step','day','lim','once') LIMIT 12").all(); console.log('สมุดของผิดกติกา ' + n + ' ' + JSON.stringify({ B, form: s.form, err: s.err, e: M.lastE, L })); } } catch (e) { console.log('สมุดของผิดกติกา 1 สรุปไม่ได้ ' + (e && e.message)); } });
+}
+// รอบ 286: สมุดขั้นพลังแบบเดียวกัน ผิดกติกา = พิมพ์บรรทัด สมุดขั้นพลังผิดกติกา แล้วด่านตก (ชุดทดสอบเร่งเวลาได้ จึงไม่นับเหตุ time)
+function realmL(H, th) {
+  if (process.env.IPO_REALM === '0') return; try { th.realm = require(path.join(REPO, 'server', 'src', 'realm.js')).start(th, { file: null, every: 250, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[ขั้น]', ...a); } }); } catch (e) { console.log('สมุดขั้นพลังผิดกติกา 1 เปิดไม่ได้ ' + (e && e.message)); return; }
+  process.on('exit', () => { try { const M = th.realm; if (!M.on) return; for (let i = 0; i < 200 && M.Q.length; i++) M.tick(); const s = M.status(), B = s.by.filter(x => !MSKIP.test(x[0]) && !/:(time|gift)$/.test(x[0])), n = B.reduce((a, x) => a + x[1], 0) + s.form + s.err; if (s.n) console.log('สมุดขั้นพลัง ' + s.uid + ' คน ' + s.n + ' รายการ\nวัดได้ เหตุของขั้นพลัง ' + codes(M)); if (n) { const L = M.db.prepare("SELECT w,d,r,c FROM led WHERE r NOT IN ('','gm','ext','open','opn-','fork','cut','step','time','gift','day','lim','once') LIMIT 12").all(); console.log('สมุดขั้นพลังผิดกติกา ' + n + ' ' + JSON.stringify({ B, form: s.form, err: s.err, e: M.lastE, L })); } } catch (e) { console.log('สมุดขั้นพลังผิดกติกา 1 สรุปไม่ได้ ' + (e && e.message)); } });
 }
 async function boot(H) {
   const th = createServer({ port: 0, testAuth: true, dataFile: process.env.IPO_TH_DB || null, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[th]', ...a); } });

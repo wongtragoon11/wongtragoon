@@ -214,13 +214,13 @@ function tribEnd(kind,why){
  if(kind==='ok'){
   if(test){S.hp=mhp();S.qi=mqi();tribSay('ซ้อมทัณฑ์สายฟ้าผ่านครบ '+n+' สาย ไม่มีผลต่อขั้นพลังและแต้มฝึกฝน');return}
   if(!R[from]||!R[from+1]){S.tribPend=0;return tribSay('ทัณฑ์สายฟ้าขัดข้อง ข้อมูลขั้นพลังผิดปกติ ไม่เสียอะไร')}
-  S.exp=Math.max(0,S.exp-R[from][3]);if(from>=49)S.trb83=dayKey();S.step=from+1;S.tribPend=0;S.hp=mhp();S.qi=mqi();try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}
+  xpg('trok,'+from,()=>{S.exp=Math.max(0,S.exp-R[from][3]);S.step=from+1});if(from>=49)S.trb83=dayKey();S.tribPend=0;S.hp=mhp();S.qi=mqi();try{HOOK.mpAct&&HOOK.mpAct('lvl')}catch(e){}
   tribSay('ทะลวงสำเร็จ ผ่านทัณฑ์สายฟ้าครบ '+n+' สาย ร่างกายถูกสายฟ้าหลอมใหม่ เจ้าก้าวสู่'+realmName(S.step)+' เลือดและลมปราณเต็ม');
   try{save()}catch(e){}return}
  if(kind==='fail'){
   if(test){S.hp=Math.max(1,Math.round(mhp()*.5));tribSay('ซ้อมทัณฑ์สายฟ้าล้มเหลว ไม่มีผลต่อขั้นพลังและแต้มฝึกฝน');try{sfx('die')}catch(e){}return}
   let gd=false;try{gd=typeof window.__PCGUARD==='function'&&!!window.__PCGUARD()}catch(e){gd=false}/* รอบ 158 โอสถพิทักษ์รากฐาน: แต้มไม่หาย ท้าใหม่ได้วันเดียวกัน */
-  if(!gd){S.exp=S.step>=49?Math.max(0,Math.floor((+S.exp||0)-((R[S.step]||[0,0,0,0])[3]))):Math.floor((+S.exp||0)*.2);S.tribDay=dayKey()}S.tribPend=0;S.hp=S.step>=49?1:Math.max(1,Math.round(mhp()*.1));S.qi=Math.round(mqi()*.1);
+  if(!gd){xpg('trno,'+S.step,()=>{S.exp=S.step>=49?Math.max(0,Math.floor((+S.exp||0)-((R[S.step]||[0,0,0,0])[3]))):Math.floor((+S.exp||0)*.2)});S.tribDay=dayKey()}S.tribPend=0;S.hp=S.step>=49?1:Math.max(1,Math.round(mhp()*.1));S.qi=Math.round(mqi()*.1);
   if(gd)tribSay('ทะลวงล้มเหลว ทัณฑ์สายฟ้าสลายร่างกาย แต่โอสถพิทักษ์รากฐานแตกออกคุ้มครองรากฐานไว้ แต้มฝึกฝนไม่หายแม้แต่แต้มเดียว เหลือแต้มฝึกฝน '+Math.floor(S.exp)+' พักฟื้นแล้วท้าทัณฑ์ใหม่ได้ในวันนี้');
   else tribSay('ทะลวงล้มเหลว ทัณฑ์สายฟ้าสลายร่างกาย '+(S.step>=49?'แต้มฝึกฝนที่ใช้รับทัณฑ์รอบนี้หายไป เลือดเหลือ 1 ':'แต้มฝึกฝนหายไป 80 เปอร์เซ็นต์ ')+'เหลือแต้มฝึกฝน '+Math.floor(S.exp)+' วันนี้ท้าซ้ำไม่ได้ ต้องรอวันพรุ่งนี้');
   try{sfx('die')}catch(e){}
@@ -600,7 +600,7 @@ const spdMul=()=>(window.__MW&&window.__MW.hw&&window.__MW.hw())?1:/* รอบ 
    ของที่ตก 100% ในตารางอสูรทั่วไป (กระบี่ขนนกเพลิงรุ่นเก่า) ยังได้ชิ้นเดียว กันได้อุปกรณ์ซ้ำโดยไม่ตั้งใจ ตัวตรวจ dropTable ตรวจตารางทั้งหมดและตัวทอยทุก 4 วินาที */
 const DROP_ROLLS=2;
 const dropRolls=(p,qf)=>{p=Number(p);if(!(p>0))return 0;/* โอกาสไม่ใช่จำนวนบวก (ตารางเสีย) ไม่ตกเลย ไม่ใช่ตกทุกครั้ง */if(pcOn('lk'))p=Math.min(1,p*1.5);/* รอบ 158 ธูปดาวโชคลาภ */let n=0;for(let i=0;i<DROP_ROLLS;i++){if(Math.random()>=p)continue;const v=Number(qf());if(Number.isFinite(v)&&v>0)n+=Math.floor(v)}return n};
-function kill(m){if(m&&m.duel&&!m.dead){try{if(window.__DL106&&window.__DL106.clamp){window.__DL106.clamp(m);if(m.hp>0)return}}catch(e){}try{window.__DL106&&window.__DL106.end(m)}catch(e){}return}if(!m||m.dead||!MD[m.k])return;/* กันสังหารซ้ำได้รางวัลซ้ำ (Anti-Dupe) */if(m.sbid&&window.__SM199&&window.__SM199.nrw(m))return;/* รอบ 199: อสูรร่วม ตีไม่ถึง 10% ไม่ได้รางวัล */const d=MD[m.k];m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';S.exp+=d.xp;say('สังหาร '+d.n+(m.rk?' ร่วมกับผู้ฝึกตนคนอื่น':'')+' ได้แต้ม '+d.xp);/* ชุดแก้รอบ 199: ต้องขึ้นต้นด้วย สังหาร เสมอ ระบบเดิม 5 จุดอ่านจากคำขึ้นต้น (ตัวเก็บประวัติ HK หมวดประวัติ histCats ตัวรวมข้อความตอนออโต้ ลำดับการพูด msgKind หมวดปิดเสียง F6) เดิมรอบ 199 ขึ้นต้นว่า ร่วมล้ม จึงไม่ถูกนับเป็นการสังหาร */let sh=0;if(d.sh)sh=d.sh[0]+Math.floor(Math.random()*(d.sh[1]-d.sh[0]+1));
+function kill(m){if(m&&m.duel&&!m.dead){try{if(window.__DL106&&window.__DL106.clamp){window.__DL106.clamp(m);if(m.hp>0)return}}catch(e){}try{window.__DL106&&window.__DL106.end(m)}catch(e){}return}if(!m||m.dead||!MD[m.k])return;/* กันสังหารซ้ำได้รางวัลซ้ำ (Anti-Dupe) */if(m.sbid&&window.__SM199&&window.__SM199.nrw(m))return;/* รอบ 199: อสูรร่วม ตีไม่ถึง 10% ไม่ได้รางวัล */const d=MD[m.k];m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';xpg('kill,'+m.k,()=>{S.exp+=d.xp});say('สังหาร '+d.n+(m.rk?' ร่วมกับผู้ฝึกตนคนอื่น':'')+' ได้แต้ม '+d.xp);/* ชุดแก้รอบ 199: ต้องขึ้นต้นด้วย สังหาร เสมอ ระบบเดิม 5 จุดอ่านจากคำขึ้นต้น (ตัวเก็บประวัติ HK หมวดประวัติ histCats ตัวรวมข้อความตอนออโต้ ลำดับการพูด msgKind หมวดปิดเสียง F6) เดิมรอบ 199 ขึ้นต้นว่า ร่วมล้ม จึงไม่ถูกนับเป็นการสังหาร */let sh=0;if(d.sh)sh=d.sh[0]+Math.floor(Math.random()*(d.sh[1]-d.sh[0]+1));
  if(d.lo)sh=100*(Array.isArray(d.lo)?d.lo[0]+Math.floor(Math.random()*(d.lo[1]-d.lo[0]+1)):d.lo);if(sh)S.ground.push({x:S.x,y:S.y,gold:sh,k:m.k});{const cr=COIN[m.k];if(cr)S.ground.push({x:S.x,y:S.y,coin:cr[0]+Math.floor(Math.random()*(cr[1]-cr[0]+1)),k:m.k})}/* รอบ 278: k = ชนิดอสูรที่ทำเงินกองนี้ตก สมุดบัญชีเงินใช้ตรวจว่ายอดอยู่ในช่วงที่อสูรชนิดนั้นให้ได้ */
  d.it.forEach(i=>{const n=i==='wpn_hi'?1:dropRolls(.5,()=>1);if(n>0)S.ground.push({x:S.x,y:S.y,id:i,q:n,k:m.k})});if(m.k==='rab')S.q.k++;target=null;try{posCue('mdie',m.x,m.y,{mon:m,k:m.k})}catch(e){}const nr124=(()=>{try{const z=zoneAt(S.x,S.y);return !!z&&m.z===z.id&&Math.hypot(m.x-S.x,m.y-S.y)<=30}catch(e){return true}})();if(!nr124)window.__FAR124=(window.__FAR124|0)+1;try{if(nr124&&!isBossK(m.k)&&!m.rk&&HOOK.mpAct)HOOK.mpAct('mkill')}catch(e){}autoLoot(m);if(nr124)setTimeout(()=>{try{sfx('pickq')}catch(e){}},700);/* รอบ 124: อสูรที่ผู้ติดตามฆ่าในแผนที่อื่นหรือไกลเกิน 30 ก้าว ไม่มีเสียงเก็บของดังกลางหัว และไม่ส่งเสียงสังหารจากตัวเจ้าให้คนรอบตัว ของยังเข้ากระเป๋าเหมือนเดิม */KILLH.forEach(h=>{try{h(m)}catch(e){bugLog('สังหาร',e.message)}})}/* อสูรตาย: ร้องตายแล้วร่างล้ม ตามด้วยเสียงเก็บของ ไม่ดังทับกัน */
 function uqRun(f){HOOK.uq=(HOOK.uq|0)+1;try{return f()}finally{HOOK.uq=Math.max(0,(HOOK.uq|0)-1)}}function ukill(m){return uqRun(()=>kill(m))}/* รอบ 222 ส่วนที่ 10 (ผู้บงการแจ้ง 12 ธ.ค. 2569 20:24 ถึง 20:26): อสูรที่ศิษย์ ผู้อาวุโส หรือสัตว์อสูรฆ่า ของและแต้มเข้ากระเป๋าเหมือนเดิม แต่ไม่ส่งเสียงใดเป็นการกระทำของเจ้า (เดิมคนรอบตัวได้ยินเสียงร่างอสูรล้มดังปึ๊บๆ จากตัวเจ้าที่ยืนเฉยๆ) */
@@ -731,7 +731,7 @@ function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat
   {n:'ชะตาลิขิต',d:'สุ่มพรจากฟ้า',c:()=>3+S.step,
    f:()=>{const o=[()=>{add('pill_hp',2,'fati');say('ชะตาให้โอสถสมานแผล 2 เม็ด')},
      ()=>{const v=100*(1+S.step);mny('fate,'+S.step,()=>{S.coin+=v});say('ชะตาให้เหรียญทอง '+v)},
-     ()=>{const v=200*(1+S.step);S.exp+=v;say('ชะตาให้แต้มฝึกฝน '+v)},
+     ()=>{const v=200*(1+S.step);xpg('fatx,'+S.step,()=>{S.exp+=v});say('ชะตาให้แต้มฝึกฝน '+v)},
      ()=>say('ฟ้าเงียบ ไม่ได้อะไร')];o[Math.floor(Math.random()*o.length)]()}}];
  A.divine=function(){
   menu('พยากรณ์ฟ้าลิขิต มีหินต่ำ '+Math.floor(S.gold/100)+' ก้อน',DV.map(x=>({t:x.n+' ราคา '+x.c()+' หินต่ำ '+x.d,x})),
@@ -1083,7 +1083,7 @@ try{
 try{
  /* ปิดเกมหนีทัณฑ์: เซฟค้างสถานะกำลังรับทัณฑ์ = ล้มเหลว (กันปิดเกมแล้วเปิดใหม่เพื่อเลี่ยงบทลงโทษ) */
  if(S.tribPend&&!TB.on){
-  S.exp=S.step>=49?Math.max(0,Math.floor((+S.exp||0)-((R[S.step]||[0,0,0,0])[3]))):Math.floor((+S.exp||0)*.2);S.tribDay=dayKey();S.tribPend=0;S.hp=S.step>=49?1:Math.max(1,Math.round(mhp()*.1));S.qi=Math.round(mqi()*.1);
+  xpg('trex,'+S.step,()=>{S.exp=S.step>=49?Math.max(0,Math.floor((+S.exp||0)-((R[S.step]||[0,0,0,0])[3]))):Math.floor((+S.exp||0)*.2)});S.tribDay=dayKey();S.tribPend=0;S.hp=S.step>=49?1:Math.max(1,Math.round(mhp()*.1));S.qi=Math.round(mqi()*.1);
   setTimeout(()=>{try{tribSay('เจ้าออกจากเกมระหว่างรับทัณฑ์สายฟ้า ถือว่าล้มเหลว '+(S.step>=49?'แต้มฝึกฝนที่ใช้รับทัณฑ์รอบนี้หายไป เลือดเหลือ 1 ':'แต้มฝึกฝนหายไป 80 เปอร์เซ็นต์ ')+'เหลือแต้มฝึกฝน '+Math.floor(S.exp)+' วันนี้ท้าซ้ำไม่ได้ ต้องรอวันพรุ่งนี้')}catch(e){}try{save()}catch(e){}},2500)}
  /* รอบที่ 7: ออกจากเกมระหว่างช่วงเตรียมตัว 5 นาที (ก่อนเมฆดำรวมตัว) = ยกเลิกทัณฑ์เอง ไม่เสียแต้มฝึกฝน แต่ต้องรอ 30 นาทีจึงท้าใหม่ได้ */
  if(S.tribPrep&&!TB.on){const t0=+S.tribPrep||Date.now();S.tribCd=Math.max(+S.tribCd||0,t0+TR_CD);S.tribPrep=0;
@@ -1117,7 +1117,7 @@ try{
    if(TB.on&&(!TB.plan||!TB.T)){TB.on=0;TB.ph='';fx.push(['tribplan','ทัณฑ์สายฟ้าไม่มีแผน ยกเลิกให้แล้ว ไม่เสียอะไร'])}
    if(S.hideLv&&!devAcct()){S.hideLv=false;fx.push(['hidelv','ซ่อนขั้นพลังใช้ได้เฉพาะผู้พัฒนา ปิดให้แล้ว'])}
    /* เพดานขั้นพลัง: ต้องเห็นว่าไม่ใช่ผู้พัฒนาติดต่อกัน 3 รอบ (ราว 9 วินาที) และออนไลน์อยู่ จึงลดลงมาเพดาน กันซ่อมผิดตอนเชื่อมต่อสะดุด */
-   if(GMV.online&&!devAcct()&&Number.isInteger(S.step)&&S.step>PCAP){if(++capN>=3){capN=0;S.step=PCAP;S.exp=0;S.hp=Math.min(S.hp,mhp());S.qi=Math.min(S.qi,mqi());lastStep=S.step;fx.push(['stepcap','ขั้นพลังเกินเพดานของผู้เล่นทั่วไป ปรับลงเป็น'+realmName(PCAP)+'แล้ว'])}}else capN=0});}
+   if(GMV.online&&!devAcct()&&Number.isInteger(S.step)&&S.step>PCAP){if(++capN>=3){capN=0;xpg('cap',()=>{S.step=PCAP;S.exp=0});S.hp=Math.min(S.hp,mhp());S.qi=Math.min(S.qi,mqi());lastStep=S.step;fx.push(['stepcap','ขั้นพลังเกินเพดานของผู้เล่นทั่วไป ปรับลงเป็น'+realmName(PCAP)+'แล้ว'])}}else capN=0});}
  /* ตัวตรวจข้อมูลตอนเริ่มเกมและ Shift+F8 ผ่านทะเบียน __R5DGH */
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{
   if(R.length!==60)is.push('ขั้นพลัง: ตารางขั้นไม่ครบ 60 ขั้น');

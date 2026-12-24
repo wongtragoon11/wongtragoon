@@ -20,12 +20,13 @@
 | 000120 | game-data.js | 23 | 6K | DATA: maps / Z W MD MRM mpw |
 | 000130 | game-core.js | 24 | 192 | DX,DY DN |
 | 000140 | ui-manager.js | 54 | 1K | รอบ 122: ช่องที่ 3 เป็นหมวด ผู้คน คำตอบและบทสนทนาของผู้คนในเกม แยกจากแชทโลกของผู้เล่… / CATS CATV $ window.__INLOG= |
-| 000150 | game-core.js | 30 | 4K | รอบที่ 6: tribDay วันที่ล้มเหลวทัณฑ์สายฟ้าล่าสุด tribPend กำลังรับทัณฑ์ hideLv ผู้พั… / SP0 S SAVEH,BAK_MAX,BAK_GAP bakPre bakKeys |
+| 000150 | game-core.js | 30 | 5K | รอบที่ 6: tribDay วันที่ล้มเหลวทัณฑ์สายฟ้าล่าสุด tribPend กำลังรับทัณฑ์ hideLv ผู้พั… / SP0 S SAVEH,BAK_MAX,BAK_GAP bakPre bakKeys |
 | 000160 | world-system.js | 10 | 1K | รอบที่ 77: ดินแดนใจกลาง 62 โซนอยู่ท้ายตาราง Z ไกลจากแผนที่เดิม (x และ y ตั้งแต่ 2900… / zIn zoneAt arenaZone inArenaAt inArena |
 | 000170 | combat-system.js | 10 | 256 | รอบ 164: + เลือดของวิญญาณที่ฝัง / mhp,mqi,atk |
 | 000180 | game-core.js | 57 | 5K | รอบ 183 (27 พ.ย. 2569): ตัวคูณปราณตอนนั่งสมาธิคิดจากจุดเดียว เดิมแต้มนั่งสมาธิถูกเพิ… / dist CHK,HOOK MED183 medReg183 medAdd183 |
 | 000183 | item-ledger.js | 8 | 10K | รอบ 284: สมุดของในกระเป๋า จดทุกครั้งที่ของเพิ่มหรือลดพร้อมเหตุ / IL ilNote ilPut ilMw itx ilSync ilMend ilSeal ilBoot |
 | 000185 | money-ledger.js | 7 | 9K | รอบ 278: สมุดบัญชีเงิน mny() ทางเดียวที่เงินเปลี่ยนได้ และทะเบียนตัวกันตัวซ่อม grd() / ML MLF MLN mny mnySeal mnyGood mlBoot mlSync GDL grd |
+| 000187 | realm-ledger.js | 7 | 7K | รอบ 286: สมุดความก้าวหน้า xpg() ทางเดียวที่ขั้นพลังและแต้มฝึกฝนเปลี่ยนได้ เปิดทันทีหลังอ่านเซฟ / RL RLN xpg xpgSeal xpgGood rlBoot rlSync |
 | 000190 | security-guard.js | 33 | 1K | กันวาร์ป (Anti-Teleport): PG = ตำแหน่งที่ถูกต้องล่าสุด การเดินปกติบันทึกผ่าน posNote… / PG posNote posAllow mapCheck INVL |
 | 000200 | audio-engine.js | 25 | 144 | เสียงปี๊บสังเคราะห์เดิมเอาออกแล้ว ระบบเสียงจริง (PATCH 13) กำหนดตัวเล่นให้ภายหลัง: ห… / beep |
 | 000210 | ui-manager.js | 62 | 7K | รอบที่ 11: จัดข้อความประวัติเข้าหมวด 5 ระบบ / 6 ผู้เล่น / 7 ของที่ได้ แล้วเก็บซ้ำในห… / lastSay,lastSayT,_sayW sayCue,sayAgg monVoices,spOthers, |
@@ -52,7 +53,7 @@
 | 000420 | game-core.js | 134 | 1K | setInterval() setInterval() setInterval(save) |
 | 000430 | audio-engine.js | 30 | 871 | SOUND ENGINE + AUTOWALK + GATHER / ambOn,walk,lastStep,lastInputT ac later voiceUntil,lastB |
 | 000440 | game-data.js | 69 | 1K | Object.assign(I) PR SHOP.herb.push() SHOP.smith.push() COIN |
-| 000450 | item-economy-system.js | 115 | 365 | coinUse |
+| 000450 | item-economy-system.js | 115 | 390 | coinUse |
 | 000460 | game-core.js | 148 | 144 | if(!S.v2){S.v2=1;S.gold=Math.max(S.gold,10000)}if(typeof S.c |
 | 000470 | ui-manager.js | 216 | 122 | document.addEventListe() |
 | 000480 | game-data.js | 78 | 434 | ND,NP Z.forEach() |
@@ -143,7 +144,7 @@
 | 001330 | ui-manager.js | 767 | 2K | PATCH 23 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ปุ่ม L ไม่อ่านหิน, กระเป๋าแยกหินกลาง สูง สุดยอ… / STN23 stnOk23 MAIN.forEach() NGM24,NBAD24 nseg24 |
 | 001340 | game-core.js | 347 | 8K | PATCH 26 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ซ่อมประตูสถานพยาบาลที่ตกในทุ่งกระต่าย + ตัวตรว… |
 | 001350 | security-guard.js | 215 | 295 | PATCH 27 (เพิ่มต่อท้าย) กฎเหล็ก: ของฝั่งผู้พัฒนา (ตรวจสอบระบบ ตรวจสอบเสียง เร่งแต้มท… / ['diag','spd'].forEach() |
-| 001360 | game-core.js | 390 | 678 | say() render() $('app').focus() window.__GAME_OK= |
+| 001360 | game-core.js | 390 | 752 | say() render() $('app').focus() window.__GAME_OK= |
 | 001370 | security-guard.js | 221 | 15K | PATCH GM FULL - เขียนจากโค้ดจริง ไม่มั่ว |
 | 001380 | security-guard.js | 368 | 209K | PATCH MP1 เรดาร์ผู้เล่นอื่น (กด P) + รายชื่อคนออนไลน์ (Shift+F1) ย้ายมาใช้ Realtime … |
 | 001390 | security-guard.js | 2197 | 744 | PATCH QUOTA แจ้งผู้เล่นเมื่อโควตาเซิร์ฟเวอร์ฟรีเต็ม (ตั้งโดยโค้ดล็อกอินหรือระบบเรดาร… |
@@ -208,7 +209,7 @@
 | 001980 | sect-npc-system.js | 1775 | 5K | รอบที่ 72 (13 พ.ย. 2569): สัตว์อสูรหายหลังรีเซ็ตเกม ตัวเฝ้าสัตว์อสูรห้ามหาย: จำสัตว์… |
 | 001990 | sect-npc-system.js | 1803 | 9K | รอบที่ 75 (14 พ.ย. 2569) 1) ผู้อาวุโสและศิษย์ต้องไม่ค้างในดินแดนลับหรือสงครามสำนักตอ… |
 | 002000 | world-system.js | 2723 | 2K | รอบที่ 76 (14 พ.ย. 2569) 1) แขกบนเรือกด X ลงจากเรือได้ทุกที่บนเรือ (ทุกชั้น ทุกห้อง)… |
-| 002010 | world-system.js | 2736 | 392K | รอบที่ 77 (14 พ.ย. 2569): ดินแดนใจกลาง 60 สถานที่ (ทะเลดาวกระจาย 30 แห่ง ทวีปจูเชว่ … |
+| 002010 | world-system.js | 2736 | 393K | รอบที่ 77 (14 พ.ย. 2569): ดินแดนใจกลาง 60 สถานที่ (ทะเลดาวกระจาย 30 แห่ง ทวีปจูเชว่ … |
 | 002020 | security-guard.js | 2664 | 36K | รอบ 99 (16 พฤศจิกายน 2569): ตรวจเซฟถูกแก้นอกเกม ตัวตรวจ ตัวซ่อม และล้างบันทึกการอัพเ… |
 | 002030 | world-system.js | 4167 | 186K | รอบ 100 (16 พฤศจิกายน 2569): สำนักใหญ่ทวีปจูเชว่ พระราชวังศักดิ์สิทธิ์ แดนศักดิ์สิทธ… |
 | 002040 | sect-npc-system.js | 1862 | 5K | รอบ 104: ผู้ติดตามล่าอสูรต่อตอนเจ้าออฟไลน์ ผู้ติดตามที่ถูกสั่งให้ล่าอสูรในแผนที่ป่า … |
@@ -302,6 +303,7 @@
 | 002840 | thai-server.js | 83 | 2K | รอบ 273 เซิร์ฟเวอร์เริ่มใหม่ ทุกเครื่องได้ยินเสียงกวาดเดียวกับคำสั่งเก็บกวาดทั้งเซิร์ฟเวอร์ (Shift F9) / BT273 |
 | 002850 | money-ledger.js | 64 | 3K | รอบ 278: เปิดสมุดบัญชีเงินหลังเกมตั้งค่าเสร็จ และตัวกันตัวซ่อม 5 ตัวของสมุดบัญชี |
 | 002860 | item-ledger.js | 56 | 2K | รอบ 284: เปิดสมุดของหลังเกมตั้งค่าเสร็จ และตัวกันตัวซ่อม 5 ตัว |
+| 002870 | realm-ledger.js | 56 | 4K | รอบ 286: ตัวจับเวลาของสมุดความก้าวหน้า และตัวกันตัวซ่อม 5 ตัว |
 | 002890 | item-economy-system.js | 1277 | 7K | รอบ 288 (24 ธ.ค. 2569): ตรวจชื่อของทุกชิ้นว่าอ่านแล้วถูก ข่าว F5 และคู่มือ / NM288 |
 | 002900 | game-core.js | 912 | 3K | รอบ 288 กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมห้ามหายระหว่างเล่น / KP288 |
 

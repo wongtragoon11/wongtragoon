@@ -92,7 +92,7 @@ Object.assign(NPC7,{
   S.rum=RT.map(x=>({t:x.t,n:x.n,u:x.u,g:x.g(),p:0,done:0,c:50+30*S.step,x:100+50*S.step}))}
  function rumAdv(t,n){rumGen();
   S.rum.forEach(r=>{if(r.t!==t||r.done)return;r.p=Math.min(r.g,r.p+n);
-   if(r.p>=r.g){r.done=1;mny('rum,'+(r.c-50)/30+','+S.rumD,()=>{S.coin+=r.c});S.exp+=r.x;say('ข่าวลือ '+r.n+' สำเร็จ ได้เหรียญทอง '+r.c+' แต้มฝึกฝน '+r.x);sfx('buyq')}})}
+   if(r.p>=r.g){r.done=1;mny('rum,'+(r.c-50)/30+','+S.rumD,()=>{S.coin+=r.c});xpg('rumx,'+(r.x-100)/50+','+S.rumD,()=>{S.exp+=r.x});say('ข่าวลือ '+r.n+' สำเร็จ ได้เหรียญทอง '+r.c+' แต้มฝึกฝน '+r.x);sfx('buyq')}})}
  HOOK.rumAdv=rumAdv;
  const _add18=add;add=function(id,q,w){_add18(id,q,w);if(q>0&&mode==='play'&&HERBS.includes(id))try{rumAdv('herb',q)}catch(e){}};
  setInterval(()=>{if(S.med&&mode==='play')try{rumAdv('med',1)}catch(e){}},1000);
@@ -971,7 +971,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   menu('ลานประลองยุทธ์ วันนี้ '+c.n+' จาก '+SPAR_MAX+' ครั้ง',L.map(a=>({t:roleT(a)+' '+a.n+' ระดับ '+realmName(npcStep(a)),nm:a.n})).concat([{t:'ปิด',cl:1}]),{ent:x=>{if(x.cl)return closeM();const q=S.ps;if(!q)return closeM();normPS(q);const cc=q.fc.sp,d2=todayKey();if(cc.d!==d2){cc.d=d2;cc.n=0}
    if(TB.on||airM())return say('ตอนนี้ประลองไม่ได้');if(cc.n>=SPAR_MAX)return say('วันนี้ประลองครบ '+SPAR_MAX+' ครั้งแล้ว พรุ่งนี้ค่อยมาใหม่');if(S.hp<mhp()*.5)return say('เลือดต่ำเกินไป ต้องมีเลือดเกินครึ่งจึงประลองได้');
    const n=npcByName(x.nm);if(!n||n.m)return say('คู่ประลองไม่ว่าง');const g=Math.max(1,Math.round(medBase()*600*(1+.1*q.lv)));if(!Number.isFinite(g))return;
-   cc.n++;S.exp+=g;S.hp=Math.max(1,S.hp-Math.round(mhp()*.1));S.med=false;try{save()}catch(e){}sfx('cast');say('ประลองกับ'+roleT(n)+' '+n.n+' ได้ประสบการณ์ '+Math.round(g)+' เหลือ '+(SPAR_MAX-cc.n)+' ครั้ง');closeM()}})};
+   cc.n++;xpg('spar,'+q.lv+','+S.step+','+dayKey(),()=>{S.exp+=g});S.hp=Math.max(1,S.hp-Math.round(mhp()*.1));S.med=false;try{save()}catch(e){}sfx('cast');say('ประลองกับ'+roleT(n)+' '+n.n+' ได้ประสบการณ์ '+Math.round(g)+' เหลือ '+(SPAR_MAX-cc.n)+' ครั้ง');closeM()}})};
  const MATS=['hide','fur','ore','rock','tusk','herb_sp','mush_sp','scale','venom'],MATS4=['gold_ore','leo_fang','ape_bone'];
  NPC7.psmis=()=>{const p=S.ps;if(!p||!validPS(p))return;const e=lockMsg(3);if(e)return say(e);normPS(p);const now=Date.now(),out=p.npcs.filter(a=>a.m>0&&a.mo!==2),ready=out.filter(a=>a.m<=now),going=out.filter(a=>a.m>now),rest=p.npcs.filter(a=>a.mo===2&&a.m>now);
   const it=[{t:'ออกเดินทาง '+going.length+' คน พร้อมรับผล '+ready.length+' คน พักฟื้น '+rest.length+' คน ส่งได้พร้อมกันไม่เกิน '+p.lv+' คน ใช้เวลา 30 นาทีจริง ได้หินต่ำและวัตถุดิบ มีโอกาสกลับมาบาดเจ็บ',i:1}];
@@ -1451,7 +1451,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const pTb=p=>{try{return !!(window.__PTRB84&&window.__PTRB84(p))&&p.rm<pCap()}catch(e){return false}};/* รอบที่ 84: ขั้นที่มีทัณฑ์สายฟ้า สัตว์อสูรต้องรับทัณฑ์ก่อน */const pGain=(p,h)=>{if(!p||!(h>0)||!Number.isFinite(h))return 0;if((p.rm>=pCap()||pTb(p))&&p.xp>=pNeed(p))return 0;p.xp+=Math.floor(h);let up=0;while(p.xp>=pNeed(p)&&p.rm<pCap()&&!pTb(p)){p.xp-=pNeed(p);p.rm++;up++}if(up){PT.n.lv++;p.hp=pMhp(p)}return up};
  PETAPI9={atk:p=>pAtk(p),snd:(k,t,x,y,g)=>{try{return psnd(vx(k,t),x,y,(g==null?.6:g)*(LOUD[BASE[k]]||1.4))}catch(e){return false}},paw:(k,x,y,g)=>{try{paw(k,x,y,g)}catch(e){}},/* รอบ 139: สัตว์อสูรเดินเล่นในโลกใบเล็ก เสียงเฉพาะในเครื่อง (ทุกเครื่องคิดตำแหน่งเดียวกันเอง) */gain:pGain,need:p=>pNeed(p),pets:()=>{norm();return S.pets},out:()=>S.petOut,cap:()=>cap(),ok:k=>capOK(k),put:()=>{if(S.petOut)unsummon(1)},down:()=>{if(PT.ride)dismount(1)},riding:()=>!!PT.ride,vis:()=>!!(S.petOut&&PT.o&&!PT.o.hid),hide:()=>{if(PT.ride)dismount(1);if(PT.o)PT.o.hid=1},/* รอบ 207: ให้ระบบร่างคนธรรมดาลงจากหลังและซ่อนสัตว์อสูรได้โดยไม่เก็บเข้าแหวน */mhp:p=>pMhp(p),sum:p=>summon(p),fx:(p,t,x,y)=>pfx(p,t,x,y,.6)};
  KILLH.push(m=>{try{if(!m||!MD[m.k])return;const h=Math.floor((MD[m.k].xp||0)/2);if(!(h>0))return;const p=outP(),o=PT.o,now=Date.now(),L=[];
-  if(p&&o&&p.hp>0&&(PT.ride||(!o.hid&&o.z===m.z))&&!(p.rm>=pCap()&&p.xp>=pNeed(p))){S.exp=Math.max(0,S.exp-h);if(pGain(p,h))L.push(p)}
+  if(p&&o&&p.hp>0&&(PT.ride||(!o.hid&&o.z===m.z))&&!(p.rm>=pCap()&&p.xp>=pNeed(p))){xpg('kpet,'+m.k,()=>{S.exp=Math.max(0,S.exp-h)});if(pGain(p,h))L.push(p)}
   S.pets.forEach(q=>{if(!q||q.id===S.petOut||q.dt>now)return;if(pGain(q,h))L.push(q)});
   if(L.length){psnd('swell',S.x,S.y,.5);act('plvup');say(L.map(q=>q.n+' เลื่อนระดับเป็น'+realmName(q.rm)).join(' และ ')+' แข็งแกร่งขึ้น เลือดเต็ม')}}catch(e){PT.err++}});
  /* โดนลูกหลงตอนเจ้าถูกผู้เล่นอื่นโจมตี แล้วสัตว์อสูรกระโจนเข้าใส่ผู้โจมตี */
@@ -1843,7 +1843,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
     const sv0=Math.floor(+S.sv||0),svo=o&&Math.floor(+o.sv||0);
     if(o&&okSave(o)&&svo>sv0&&!(Array.isArray(o.fixd)&&Array.isArray(S.fixd)&&S.fixd.some(id=>!o.fixd.includes(id)))){/* เซฟที่โหลดมาเก่ากว่าที่เครื่องนี้เคยเล่น และไม่ใช่เซฟที่เพิ่งถูกกู้คืน */
      let ch=[];try{ch=window.__SB69&&window.__SB69.merge?mny('rst',()=>window.__SB69.merge(o)):[]}catch(e){ch=[]}
-     const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){S.step=st;ch.push('step')}
+     const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){xpg('rst',()=>{S.step=st});ch.push('step')}
      ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});{const op236=Math.min(.1,Math.max(0,+o.permAtk||0));/* รอบ 236: รับจากเซฟอีกชุดไม่เกิน +10% */if(op236>(+S.permAtk||0)){S.permAtk=op236;ch.push('permAtk')}}
      if(Array.isArray(o.sec)){if(!Array.isArray(S.sec))S.sec=[];o.sec.forEach(id=>{if(typeof id==='string'&&!S.sec.includes(id)){S.sec.push(id);ch.push('sec')}})}
      if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('เกมคืนค่าของเจ้าที่ลดลงเพราะโหลดเซฟเก่าให้แล้ว',1)}}}
@@ -1876,7 +1876,7 @@ try{(()=>{
   FC.FO().forEach(o=>{try{if(!o||!o.cmd||o.cmd.m!=='hunt'||typeof o.z!=='string')return;const z=Z.find(q=>q.id===o.z);if(!z||z.safe||z.inn)return;const k=monOf(z);if(!k)return;
    const fs=stepOf(o),mr=mrOf(k),eff=fs>=mr?1:fs>=mr-3?.5:0;if(!eff){res.push(o.fn+' ไปล่า'+MD[k].n+'ใน'+z.n+' แต่สู้ไม่ไหว ขั้นพลังต่ำกว่าอสูรเกิน 3 ขั้น ไม่ได้ของ');return}
    let n=Math.floor(ms/1000/KILLS*eff*.5);n=Math.max(0,Math.min(CAP,n,CAP*2-tk));if(!n)return;tk+=n;
-   const d=MD[k],xp=Math.round((+d.xp||0)*n*.5);S.exp+=xp;const got={},cur={sm:0,sh:0,sx:0};
+   const d=MD[k],xp=Math.round((+d.xp||0)*n*.5);xpg('offx,'+k+','+n,()=>{S.exp+=xp});const got={},cur={sm:0,sh:0,sx:0};
    const BD=(typeof BOSS_DROP!=='undefined'&&BOSS_DROP[k])||null;
    for(let i=0;i<n;i++){if(Array.isArray(BD))BD.forEach(r=>{if(!r||Math.random()>=r.p)return;const q=qOf(r);if(!(q>0))return;if(r.cur){if(cur[r.cur]!=null)cur[r.cur]+=q}else if(r.id&&I[r.id])got[r.id]=(got[r.id]||0)+q});
     else if(Array.isArray(d.it))d.it.forEach(id=>{if(I[id]&&Math.random()<.5)got[id]=(got[id]||0)+1})}

@@ -1,18 +1,18 @@
 'use strict';
-// ตัวช่วยของชุดทดสอบเงินรอบ 278 และของรอบ 284: เปิดสมุดของเกมตัวจริง (src/game/money-ledger.js item-ledger.js และ add rem remN ของ item-economy-system.js) ในโปรแกรมทดสอบโดยไม่ต้องเปิดเบราว์เซอร์ ใช้โค้ดของเกมบรรทัดต่อบรรทัด ไม่ใช่ของเลียนแบบ
+// ตัวช่วยของชุดทดสอบเงินรอบ 278 ของรอบ 284 และขั้นพลังรอบ 286: เปิดสมุดของเกมตัวจริงครบทุกเล่มเหมือนในเกม (src/game/money-ledger.js item-ledger.js realm-ledger.js และ add rem remN ของ item-economy-system.js) ในโปรแกรมทดสอบโดยไม่ต้องเปิดเบราว์เซอร์ ใช้โค้ดของเกมบรรทัดต่อบรรทัด ไม่ใช่ของเลียนแบบ
 const fs = require('fs'), path = require('path');
 const src = f => fs.readFileSync(path.join(__dirname, '..', '..', 'src/game', f), 'utf8');
-const REG = ['money-ledger.js', 'item-ledger.js'].flatMap(f => [...src(f).matchAll(/^\/\/#region \[game (\d{6})\][^\n]*\n([\s\S]*?)\n\/\/#endregion/gm)].map(m => [m[1], m[2]])).sort((a, b) => a[0] - b[0]).map(m => m[1]); // เรียงตามเลขลำดับเหมือนในเกม
+const REG = ['money-ledger.js', 'item-ledger.js', 'realm-ledger.js'].flatMap(f => [...src(f).matchAll(/^\/\/#region \[game (\d{6})\][^\n]*\n([\s\S]*?)\n\/\/#endregion/gm)].map(m => [m[1], m[2]])).sort((a, b) => a[0] - b[0]).map(m => m[1]); // เรียงตามเลขลำดับเหมือนในเกม
 const BAG = src('item-economy-system.js').split('\n').filter(l => /^function (add|rem|remN)\(/.test(l)); if (BAG.length !== 3) throw new Error('หา add rem remN ในเกมไม่ครบ');
-const CODE = BAG.concat(REG).join('\n');
+const CODE = BAG.concat(REG).join('\n'), RT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'rules', 'realm-tables.json'), 'utf8')).N.map(v => [0, 0, 0, v]); // ตารางแต้มต่อขั้นของเกม
 // เครื่องเล่นหนึ่งเครื่อง: S = เซฟในหน่วยความจำ  clock = นาฬิกาจำลอง  save() = เซฟแบบเดียวกับเกม คืนก้อนที่ส่งขึ้นเซิร์ฟเวอร์
 function device(S, clock, gm, I) {
   const INVL = { on: false, m: {}, dupe: 0 }; I = I || new Proxy({}, { get: (t, k) => ({ n: String(k) }) }); // ไม่ส่งตารางของมา ถือว่ารู้จักทุกชื่อ
-  const log = [], win = { __CSYNC: { sv: 0 } }, FD = class extends Date { static now() { return clock.t; } }, doc = { querySelector: () => ({ content: '1798087800372' }) }, CHK = [];
+  const log = [], win = { __CSYNC: { sv: 0 } }, FD = class extends Date { static now() { return clock.t; } }, doc = { querySelector: () => ({ content: '1798087800372' }) }, CHK = [], iv = [];
   let saves = 0; const D = { S, win, log, CHK, saves: 0 };
-  const save = () => { S.sv = (S.sv || 0) + 1; D.X.mnySeal(); saves++; D.saves = saves; D.last = { js: JSON.stringify(S), sv: S.sv, st: S.step }; return D.last; }; D.save = save;
-  D.X = new Function('S', 'I', 'INVL', 'window', 'document', 'bugLog', 'isGM', 'CHK', 'save', 'Date', 'setInterval', 'clearInterval', CODE + '\nreturn {ML,mny,mnySeal,mlBoot,mlSync,mlTimer,GDL,gdRun,grd,mnyGood,mlStr,MLCAP,IL,itx,add,rem,remN,ilSync,ilMend,ilMw,ilStr,ilFp,ilBoot,ILCAP}')(S, I, INVL, win, doc, (a, b) => log.push(a + ': ' + b), () => !!gm, CHK, save, FD, f => { D.tickF = f; return 1; }, () => { });
-  D.mny = D.X.mny; D.ML = D.X.ML; D.IL = D.X.IL; D.INVL = INVL; D.ack = sv => { win.__CSYNC.sv = Math.max(win.__CSYNC.sv, sv); }; D.second = () => { if (D.tickF) D.tickF(); }; return D;
+  const save = () => { S.sv = (S.sv || 0) + 1; D.X.mnySeal(); D.X.xpgSeal(); saves++; D.saves = saves; D.last = { js: JSON.stringify(S), sv: S.sv, st: S.step }; return D.last; }; D.save = save;
+  D.X = new Function('S', 'I', 'INVL', 'window', 'document', 'bugLog', 'isGM', 'CHK', 'save', 'Date', 'setInterval', 'clearInterval', 'setTimeout', 'R', CODE + '\nreturn {RL,xpg,xpgSeal,xpgGood,rlBoot,rlSync,ML,mny,mnySeal,mlBoot,mlSync,mlTimer,GDL,gdRun,grd,mnyGood,mlStr,MLCAP,IL,itx,add,rem,remN,ilSync,ilMend,ilMw,ilStr,ilFp,ilBoot,ILCAP}')(S, I, INVL, win, doc, (a, b) => log.push(a + ': ' + b), () => !!gm, CHK, save, FD, f => { iv.push(f); return iv.length; }, i => { if (i > 0) iv[i - 1] = null; }, f => { f(); return 1; }, RT);
+  D.mny = D.X.mny; D.ML = D.X.ML; D.IL = D.X.IL; D.INVL = INVL; D.ack = sv => { win.__CSYNC.sv = Math.max(win.__CSYNC.sv, sv); }; D.second = () => { for (const f of iv.slice()) if (f) f(); }; D.tickF = D.second; D.xpg = D.X.xpg; D.RL = D.X.RL; return D;
 }
 const fresh = o => Object.assign({ step: 20, coin: 1000, gold: 1000000, sm: 500, sh: 50, sx: 5, sv: 0, inv: [], rj200: { cash: 500 }, mw: { cash: 15000 } }, o || {});
 // รายการจริงของเกม 24 แบบ ใช้สูตรเดียวกับที่เกมคิดเอง (คิดที่นี่ซ้ำด้วยเลขจากตารางของเกม ไม่เรียกกติกา) คืนฟังก์ชันที่เปลี่ยนเงินผ่าน mny
