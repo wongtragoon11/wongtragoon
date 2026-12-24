@@ -38,14 +38,14 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 }
 // 2.2 บั๊ก B261-11: เพิ่มข้อในชุดทดสอบแล้วลืมแก้ตัวเลขข้อในเงื่อนไขผ่านของ tools/gate.js
 {
-  const wrong = [];
+  const wrong = []; let seenN = 0;
   for (const l of rd('tools/gate.js').split('\n')) {
-    const m = l.match(/\['(tools\/[^']+\.js)'/), p = l.match(/ผ่าน (\d+) ไม่ผ่าน 0/); if (!m || !p) continue;
+    const m = l.match(/\['(?:--no-warnings', ')?((?:tools|server)\/[^']+\.js)'/), p = l.match(/ผ่าน (\d+)(?: ข้อ)? ไม่ผ่าน 0/); if (!m || !p) continue; seenN++; // B284-04: เดิมข้ามทุกแถวที่ขึ้นต้นด้วย --no-warnings จึงไม่จับตัวเลขที่ลืมแก้
     if (!fs.existsSync(path.join(REPO, m[1]))) { wrong.push(m[1] + ' ไม่มีไฟล์'); continue }
-    const n = (rd(m[1]).match(/(^|[^\w.])T\(\s*['`]/gm) || []).length;
+    const n = new Set([...rd(m[1]).matchAll(/(?:^|[^\w.])T\(\s*['`](\S+)/gm)].map(x => x[1])).size; // นับชื่อข้อที่ไม่ซ้ำ ข้อเดียวกันเขียนไว้สองทางเลือกนับครั้งเดียว
     if (n > +p[1]) wrong.push(m[1] + ' มี ' + n + ' ข้อ แต่ด่านรอ ' + p[1]);
   }
-  ok('จำนวนข้อในเงื่อนไขผ่านของด่านไม่น้อยกว่าจำนวนข้อในชุดทดสอบ (B261-11)', wrong.length === 0, wrong.join(' / '));
+  ok('จำนวนข้อในเงื่อนไขผ่านของด่านไม่น้อยกว่าจำนวนข้อในชุดทดสอบ (B261-11 B284-04)', wrong.length === 0 && seenN >= 30, wrong.join(' / ') || 'อ่านได้ ' + seenN + ' แถว');
 }
 // 2.3 รอบ 262 (ผู้บงการสั่ง 21 ธ.ค. 2569 ให้จดเป็นกฎเหล็ก ห้ามผิดพลาดอีก): ข้อตรวจคงที่ของบั๊ก B262-01 ถึง B262-07 อ่านจากไฟล์ย่อยโดยตรง ใครแก้ค่ากลับไปแบบเดิมจะไม่ผ่านทันที
 {
