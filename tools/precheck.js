@@ -322,7 +322,7 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
   ok('กฎเหล็กข้อ 32 อยู่ใน CLAUDE.md และด่านมีชุดของรอบ 292', /^32\. [^\n]*devNote/m.test(rd('CLAUDE.md')) && rd('tools/gate.js').includes('r292/t_quiet292.js') && fs.existsSync(path.join(REPO, 'docs/rules/standing-orders-r292.md'))); }
 // รอบ 294 (B294-01 เกิดซ้ำเป็น B294-08): ข่าวเก่าลงทีหลัง ตัวกันข่าวของแต่ละรอบฟ้องเท็จ ต้นเหตุคือทุกรอบคัดลอกตัวเรียงข่าวเอง ตอนนี้เรียงที่ newsFix ที่เดียว
 { const F = walk('src/game').filter(f => /\.js$/.test(f)), b8 = []; for (const f of F) rd(f).split('\n').forEach((l, i) => { if (l.includes('ไม่อยู่บนสุดของรอบเก่า') && !l.includes('newsFix()') && !l.includes('FT.nk')) b8.push(f + ':' + (i + 1)); });
-  ok('ตัวตรวจลำดับข่าวทุกรอบเรียงข่าวด้วย newsFix ก่อนดู และลูปเรียกเองตลอด (B294-08)', !b8.length && /const newsFix=\(\)=>/.test(rd('src/game/ui-manager.js')) && /newsFix\(\)/.test(rd('src/game/jade-shop.js')), b8.join(' ')); }
+  ok('ตัวตรวจลำดับข่าวทุกรอบเรียงข่าวด้วย newsFix ก่อนดู และลูปเรียกเองตลอด (B294-08)', !b8.length && /[ ,]newsFix=\(\)=>\{/.test(rd('src/game/ui-manager.js')) && /newsFix\(\)/.test(rd('src/game/jade-shop.js')), b8.join(' ')); }
 // รอบ 291 (B291-13): ย้ายฐานข้อมูลแล้วเพลงในรถอ่านกุญแจไม่ได้ ด่านไม่รู้เพราะชุดทดสอบใส่กุญแจปลอมให้เกมเอง
 { const F = walk('src').filter(f => /\.js$/.test(f)), b1 = F.filter(f => /\brdb\s*\.\s*(app|options|type|_\w+)\b/.test(rd(f))), TF = walk('tools/tests-r209').filter(f => /\.js$/.test(f)), b2 = TF.filter(f => /\.kx\s*=/.test(rd(f)));
   ok('ไม่มีที่ไหนอ่านของเฉพาะของ Firebase จากฐานข้อมูล (rdb.app) และชุดทดสอบไม่ใส่กุญแจให้เกมเอง (B291-13)', F.length > 40 && TF.length > 100 && !b1.length && !b2.length, b1.concat(b2).join(' ')); }
