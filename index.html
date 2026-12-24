@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้รางวัลราชันอสูรในโลกใบเล็ก และครั้งหน้าอัปเดตจะรอทัณฑ์สายฟ้าจบก่อน">
-<meta name="ipo-build" content="1798097336554">
+<meta name="ipo-build" content="1798098885623">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -17820,11 +17820,11 @@ try{(()=>{
    const base=(g,L)=>{const a=B[g];if(!a)return 0;let lo=0,hi=a.length-1,r=-1;while(lo<=hi){const mid=(lo+hi)>>1;if(a[mid][0]<=L){r=mid;lo=mid+1}else hi=mid-1}return r<0?0:a[r][1]};
    const rk={};ids.forEach(id=>{const d=I[id];if(d.prm){const P9=PRM(),t=P9&&P9.tierOf?P9.tierOf(id):0;rk[id]=t?3+t:4;return}
     const v=stv(d);if(sh.has(id)||!(v>0)){rk[id]=1;return}const b=base(grp(d),lvOf(id));if(!(b>0)){rk[id]=2;return}const r=v/b;rk[id]=r<GR.T1?1:r<GR.T2?2:3});
-   GR.rk=rk;GR.cnt=ids.length;GR.n++;return rk}catch(e){er('คิดระดับ',e);return GR.rk}};
+   GR.rk=rk;GR.n++;return rk}catch(e){er('คิดระดับ',e);return GR.rk}};
  const rankOf=id=>{if(!isG(id))return 0;if(!GR.rk[id])rankAll();return GR.rk[id]||0};
  const want=id=>{const d=I[id],k=rankOf(id);if(!k)return null;const n0=String(d.n||'').replace(RX,'').replace(GX,''),t=' ระดับ'+RKN[k],i=n0.indexOf(' (');return i>0?n0.slice(0,i)+t+n0.slice(i):n0+t};
  /* ติดป้าย: ของร้านหยกระบบเติมเกมเขียนชื่อพร้อมระดับเอง (คิดค่าพลังทุก 3 วินาที) ข้ามไป */
- const label=()=>{let n=0;try{const ids=Object.keys(I).filter(isG);if(ids.length!==GR.cnt)rankAll();ids.forEach(id=>{const d=I[id];if(d.prm)return;const w=want(id);if(w&&d.n!==w){d.n=w;n++}})}catch(e){er('ติดป้ายระดับ',e)}GR.fix+=n;return n};
+ const label=()=>{let n=0;try{const ids=Object.keys(I).filter(isG);if(ids.length!==GR.cnt)rankAll();ids.forEach(id=>{const d=I[id];if(d.prm)return;const w=want(id);if(w&&d.n!==w){d.n=w;n++}});GR.cnt=ids.length/* จำนวนที่ติดป้ายครบแล้ว ตั้งที่นี่ที่เดียว: ตัวตรวจตอนเริ่มเรียก rankAll ก่อนถึงรอบติดป้าย ตัวตรวจเบื้องหลังจึงฟ้องปลอม 142 ชิ้น (B284-02) */}catch(e){er('ติดป้ายระดับ',e)}GR.fix+=n;return n};
  GR.rankOf=rankOf;GR.label=label;GR.rankAll=rankAll;GR.name=k=>RKN[k]||'';HOOK.grank=rankOf;PV9.__GRANK=id=>RKN[rankOf(id)]||'';
  label();setTimeout(label,0);setTimeout(label,3000);setInterval(label,5000);
  /* ตัวตรวจทุก 4 วินาที */
