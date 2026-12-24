@@ -21,7 +21,7 @@ for (const f of walk(R + 'src/modern').concat(walk(R + 'src/game'))) {
   each(ast, n => { if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier' && NOV.test(n.id.name)) return false; if (n.type === 'Literal' && typeof n.value === 'string') corpus += '\n' + n.value; if (n.type === 'TemplateElement') corpus += '\n' + n.value.cooked })
 }
 corpus = norm(corpus);
-const gate = fs.readFileSync(R + 'tools/gate.js', 'utf8'), T = [...new Set([...gate.matchAll(/tools\/tests-r209\/[\w./-]+\.js/g)].map(m => m[0]))].filter(t => fs.existsSync(R + t) && !/r279\/t_board279\.js$/.test(t)); // t_board279 ทดสอบกระดานกลางของแชต ข้อความอยู่ใน tools/board.js ไม่ใช่ในเกม
+const gate = fs.readFileSync(R + 'tools/gate.js', 'utf8'), T = [...new Set([...gate.matchAll(/tools\/tests-r209\/[\w./-]+\.js/g)].map(m => m[0]))].filter(t => fs.existsSync(R + t) && !/(r279\/t_board279|r283\/t_golive283)\.js$/.test(t)); // t_golive283 ทดสอบเครื่องมือขึ้นเว็บ (รอบ 283) และ t_board279 ทดสอบกระดานกลางของแชต ข้อความอยู่ใน tools/board.js ไม่ใช่ในเกม
 const hits = [];
 for (const t of T) {
   let ast; try { ast = acorn.parse(fs.readFileSync(R + t, 'utf8'), { ecmaVersion: 2024, sourceType: 'script', allowHashBang: true, allowReturnOutsideFunction: true, locations: true }) } catch (e) { continue }

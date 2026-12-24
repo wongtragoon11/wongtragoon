@@ -47,7 +47,7 @@ class Realm extends Money {
   put(uid, k, z, c) { this.q.setLim.run(uid, k, z.d, c); return c; }
   // ตรวจทั้งก้อนพร้อมกัน เพราะเรื่องที่เกิดถี่ถูกรวมมาเป็นกลุ่ม ลำดับในกลุ่มจึงไม่ใช่ลำดับจริง เผื่อเวลาส่งช้าไว้มาก เพราะรอบนี้ดูว่ากติกาตรงกับเกมหรือไม่
   block(uid, S, B, x, m, now, past) {
-    const old = this.q.ep.get(uid, B.ep), last = old ? old.n : 0, L = B.L.filter(e => e.n > last), S2 = super.block(uid, S, B, x, m, now, past); if (!L.length || !S2 || S2.ep !== B.ep) return S2;
+    const old = this.epOf(uid, S, B.ep), last = old ? old.n : 0, L = B.L.filter(e => e.n > last), S2 = super.block(uid, S, B, x, m, now, past); if (!L.length || !S2 || S2.ep !== B.ep) return S2;
     const f = this.memo(uid, 'f:' + B.ep, now); if (f.nw) this.put(uid, 'f:' + B.ep, f, f.c = now); const sec = {}; let g = 0, u = 0, big = 0, open = !old && L[0].n > 1; const T = this.T;
     for (const e of L) { const p = e.w.split(','), k = p.shift(), r = this.R[k], o = (r && r[2]) || {}; if (o.sec !== undefined) sec[p[o.sec]] = (sec[p[o.sec]] || 0) + e.c; if (o.trib && T.TR[p[0]]) sec.trib = (sec.trib || 0) + (T.PREP + T.CLOUD + T.GAP * (T.TR[p[0]] - 1)) / 1000; if (o.bonus !== undefined) u += Math.max(0, e.d[1] - .5 * e.c) / (Number(p[o.bonus]) / 1000 || 1e-9); else if (e.d[1] > 0 && k !== 'payb') { if (!r || o.fix || o.odd || o.gm || o.gift) open = true; else g += e.d[1]; } big = Math.max(big, Math.abs(e.d[1])); }
     const no = (k, r) => { this.mark(m, 'bad'); this.mark(m, 'r:' + k + ':' + r); this.row(uid, S2, B.ep, B.n, k + '.' + r, [0, 0], 1, r, now); };

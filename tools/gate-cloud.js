@@ -35,7 +35,7 @@ function show(r) {
     const B = require('./board'), K = f => String((/([\w-]+)\.js\)/.exec(f.name) || [, f.name])[1]).slice(0, 60); B.pull(); const old = B.read().fails.filter(x => x.r !== B.who());
     for (const f of L) for (const x of old) for (const y of x.list) if (y.k === K(f)) console.log('ข้อนี้เคยตกในงานรอบ ' + x.r + ' รหัส ' + x.sha + ': ' + y.why); B.fails(sha, L.map(f => ({ k: K(f), why: (f.lines || []).filter(l => /ตก |FAIL|ไม่ผ่าน/.test(l)).concat(f.why)[0] })));
   } catch (e) { }
-  console.log(r.ok ? 'ผ่านทุกด่าน (' + r.n + ' ด่าน จาก ' + r.parts + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง' : 'ไม่ผ่าน ' + L.length + ' เรื่อง ห้ามลงเว็บ');
+  console.log(r.ok ? 'ผ่านทุกด่าน (' + r.n + ' ด่าน จาก ' + r.parts + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง ด้วย node tools/golive.js (บอกผู้เล่นก่อน กฎเหล็กข้อ 28)' : 'ไม่ผ่าน ' + L.length + ' เรื่อง ห้ามลงเว็บ');
   return r.ok ? 0 : 1;
 }
 const mainOk = () => { if (tryGit(['fetch', '-q', 'origin', 'main']) === null) stop('ดึงรุ่นล่าสุดของ main จาก GitHub ไม่ได้'); return tryGit(['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) !== null; };

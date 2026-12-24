@@ -72,9 +72,9 @@ class Items extends Money {
     X.me[M.ep] = Math.max(n0 || 0, M.n); const E = Object.keys(X.me); if (E.length > 6) delete X.me[E[0]];
   }
   block(uid, S, B, x, m, now, past) {
-    const seen = this.q.ep.get(uid, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
+    const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
     if (late) { const k = uid + ' ' + B.ep, L = this.lateK || (this.lateK = new Set()); if (!L.has(k)) { if (L.size > 5000) L.clear(); L.add(k); if (!seen) this.mark(m, 'late'); } return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุด ผลของมันอยู่ในกระเป๋าตั้งต้นของรอบถัดมาแล้ว
-    if (!B.b) { const t = seen ? JSON.parse(seen.b) : S ? MAP.copy(S.b) : {}; MAP.add(t, sum(B.L, seen ? seen.n : 0)); B.b = t; } // เดินบัญชีต่อจากสมุด แล้วจดไว้ (tam)
+    if (!B.b) { const t = seen ? MAP.copy(seen.o) : S ? MAP.copy(S.b) : {}; MAP.add(t, sum(B.L, seen ? seen.n : 0)); B.b = t; } // เดินบัญชีต่อจากสมุด แล้วจดไว้ (tam)
     if (!B.op) B.op = MAP.diff(B.b, sum(B.L, 0)); if (!seen && (!S || S.ep !== B.ep)) this.db.prepare('DELETE FROM eps WHERE uid=? AND t<(SELECT MIN(t) FROM (SELECT t FROM eps WHERE uid=? ORDER BY t DESC LIMIT 5))').run(uid, uid);
     const odd = () => (m.get('fork') || 0) + (m.get('open') || 0) + (m.get('opn-') || 0), k0 = odd(); this.cur = B; S = super.block(uid, S, B, x, m, now, past); this.cur = null; if (S) { S.op = {}; if (odd() !== k0) { const X = this.xOf(S); X.s = 0; X.m = 0; } if (tam) this.tam(uid, S, B, m, now); } return S; // เซฟคนละสาย ยอดฝากที่จำไว้ใช้ต่อไม่ได้ อ่านใหม่จากเซฟถัดไป
   }
