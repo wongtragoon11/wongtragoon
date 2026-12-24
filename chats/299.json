@@ -19,9 +19,10 @@
   "tools/precheck.js",
   "tools/tests-r209/r295/t_crowd295.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "src/game/ui-manager.js"
+  "src/game/ui-manager.js",
+  "tools/tests-r209/r299/t_war299.js"
  ],
- "t": 1798133770624,
+ "t": 1798133866875,
  "branch": "round299",
  "sha": "58dc23ec1475"
 }
