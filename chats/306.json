@@ -2,8 +2,23 @@
  "r": "306",
  "doing": "306: กฎสูงสุดข้อสาม (ประหยัด) กับตัวล็อก และแผนกับขั้นคิดคู่เงียบๆ ความเสียหายกับเกราะปราณฝั่งคนโดน (server/src ไฟล์ใหม่ ไม่แตะ fight.js ของ 287)",
  "state": "on",
- "files": [],
- "t": 1798149540399,
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/src/server.js",
+  "src/game/audio-engine.js",
+  "src/game/fight-sound.js",
+  "src/game/update-why.txt",
+  "tools/fight-tables.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/soundbook.js",
+  "tools/soundlib/heard.rule",
+  "tools/tests-r209/r287/t_duel287.js",
+  "tools/tests-r209/r297/t_fight297.js"
+ ],
+ "t": 1798151292365,
  "branch": "round306",
  "sha": "2b92f0a7cc17"
 }
