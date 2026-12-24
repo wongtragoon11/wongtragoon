@@ -65,9 +65,10 @@
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r290/t_vpri290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/tests-r209/r287/t_duel287.js"
  ],
- "t": 1798120610684,
+ "t": 1798121887239,
  "branch": "round290",
  "sha": "cb5dd76ece74"
 }
