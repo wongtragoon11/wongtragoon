@@ -89,7 +89,7 @@ class SqlStore {
         this.q.del.run(k); this.q.delRange.run(k + '/', k + '0');
         if (op.v !== null) { for (let i = 1; i < op.p.length; i++) this.q.del.run(op.p.slice(0, i).join('/')); this.put(k, op.v); }
       }
-      this.db.exec('COMMIT');
+      const t = performance.now(); this.db.exec('COMMIT'); const ms = performance.now() - t; if (ms > 50 && this.onSlow) this.onSlow(ms); // ลงดิสก์นาน บอกตัวตรวจ (รอบ 271)
     } catch (e) { try { this.db.exec('ROLLBACK'); } catch (x) { } throw e; }
   }
   count() { return this.q.count.get().n; }
@@ -99,8 +99,12 @@ class SqlStore {
 
 // ตัวแบ่งทาง: ช่องชั้นบนสุดที่อยู่ในรายการ memTops ใช้หน่วยความจำ นอกนั้นลงดิสก์ (ถ้าไม่มีดิสก์ ทุกอย่างอยู่ในหน่วยความจำ ใช้กับการทดสอบ)
 class Store {
-  constructor(o) { o = o || {}; this.m = new MemStore(); this.q = o.file ? new SqlStore(o.file) : null; this.memTops = new Set(o.memTops || []); }
-  pick(path) { return (!this.q || this.memTops.has(path[0])) ? this.m : this.q; }
+  // hotTops (รอบ 271): ช่องที่ทุกคนอ่านทั้งช่องบ่อยแต่เขียนนานๆ ครั้ง เก็บลงดิสก์ทุกครั้งเหมือนเดิม และมีสำเนาในหน่วยความจำไว้อ่าน อ่านจากดิสก์ครั้งเดียวตอนมีคนขอครั้งแรก
+  constructor(o) { o = o || {}; this.m = new MemStore(); this.q = o.file ? new SqlStore(o.file) : null; this.memTops = new Set(o.memTops || []); this.hotTops = new Set(this.q ? (o.hotTops || []).filter(t => !this.memTops.has(t)) : []); this.h = new MemStore(); this.hl = new Set(); }
+  pick(path) {
+    const t = path[0]; if (!this.q || this.memTops.has(t)) return this.m; if (!this.hotTops.has(t)) return this.q;
+    if (!this.hl.has(t)) { const v = this.q.get([t]); if (v !== null) this.h.set([t], v); this.hl.add(t); } return this.h;
+  }
   leaf(path) { if (!path.length) return (this.m.leaf([]) !== null || (this.q && this.q.leaf([]) !== null)) ? OBJ : null; return this.pick(path).leaf(path); }
   get(path) {
     if (path.length) return this.pick(path).get(path);
@@ -118,7 +122,7 @@ class Store {
       for (const k of this.keys([])) if (!(k in v)) (this.memTops.has(k) ? A : B).push({ p: [k], v: null });
       for (const k of Object.keys(v)) (this.memTops.has(k) ? A : B).push({ p: [k], v: v[k] });
     }
-    this.q.apply(B); this.m.apply(A);
+    this.q.apply(B); this.m.apply(A); if (this.hl.size) for (const op of B) if (this.hl.has(op.p[0])) this.h.set(op.p, op.v); // ลงดิสก์สำเร็จก่อน สำเนาจึงตาม
   }
   close() { if (this.q) this.q.close(); }
 }
