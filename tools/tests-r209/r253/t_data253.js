@@ -36,6 +36,10 @@ const { boot, key, hear, playMode, tx, rules, chk, badSay, sleep, spy, sl, pick 
   T('ข3 กินปีกไก่ย่างจากตลาด (ของใหม่) ของหายจากกระเป๋า ได้เสียงเคี้ยวเนื้อ', e.b0 === 1 && e.b1 === 0 && e.s.some(n => /^r_lnichmet_/.test(n)), { b: [e.b0, e.b1], s: e.s.slice(0, 10), y: e.y.slice(0, 3) });
   e = await eatOne(/^น้ำเต้าหู้เย็น/, 'kbtc');
   T('ข4 ดื่มน้ำเต้าหู้เย็นจากตลาด (ของใหม่) ได้เสียงหยิบแก้ว', e.s[0] === 'r_lnicup_1', { s: e.s.slice(0, 8), y: e.y.slice(0, 3) });
+  // รอบ 281 (B281-11) ตัวตรวจตอนเริ่มเกมคิดระดับอุปกรณ์ใหม่ก่อนถึงรอบติดป้าย ไม่ใช่ป้ายผิด ป้ายที่ผิดจริงยังฟ้อง ทำในคำสั่งเดียวจึงไม่แข่งเวลากับตัวซ่อม
+  const gk = await A.ev(`(()=>{const G=window.__GR160,RX=/ ระดับ(ทั่วไป|ดี|หายาก)(?= \\(|$)/,q=/ระดับอุปกรณ์: ชื่อไม่บอกระดับหรือระดับผิด/,f=()=>CHK.map(f=>{try{return f()}catch(e){return []}}).flat().filter(t=>q.test(String(t))).length;
+    G.label();const ids=Object.keys(I).filter(i=>I[i].u==='eq'&&!I[i].prm&&RX.test(I[i].n)).slice(0,9);const a=f();ids.forEach(i=>{I[i].n=I[i].n.replace(RX,(m,k)=>' ระดับ'+(k==='ดี'?'หายาก':'ดี'))});const b=f();G.rankAll();const c=f();G.label();return {n:ids.length,a,b,c,d:f()}})()`);
+  T('ค0 คิดระดับอุปกรณ์ใหม่แล้วยังไม่ถึงรอบติดป้าย ตัวตรวจไม่ฟ้อง ป้ายที่ผิดจริงยังฟ้อง', gk.n === 9 && gk.a === 0 && gk.b === 1 && gk.c === 0 && gk.d === 0, gk);
   // ค กฎของโลกปัจจุบัน ตัวตรวจเบื้องหลัง และข้อความ
   const rr = await rules(A), ck = await chk(A);
   T('ค1 กฎของโลกปัจจุบันผ่านหมด CHK ว่าง ไม่มีข้อความเสีย', rr.bad.length === 0 && ck.length === 0 && badSay(ALL).length === 0, { bad: rr.bad, ck, bs: badSay(ALL).slice(0, 5) });
