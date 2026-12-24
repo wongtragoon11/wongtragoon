@@ -82,6 +82,7 @@
   "tools/tests-r209/build294/snd/r_jdslc_1.mp3",
   "tools/tests-r209/build294/snd/r_jdswh_1.mp3",
   "tools/tests-r209/build294/snd/r_jdzip_1.mp3",
+  "tools/tests-r209/r271/t_chat271.js",
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r290/t_fest290.js",
@@ -91,9 +92,9 @@
   "tools/tests-r209/r295/t_crowd295.js",
   "tools/tests-r209/r295/t_keep295.js",
   "tools/testwords-allow.json",
-  "tools/tests-r209/r271/t_chat271.js"
+  "tools/tests-r209/r299/t_war299.js"
  ],
- "t": 1798135020563,
+ "t": 1798135550468,
  "branch": "round294",
- "sha": "1aa9c9a54cef"
+ "sha": "0a711ae3938f"
 }
