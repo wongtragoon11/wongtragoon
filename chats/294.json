@@ -3,6 +3,7 @@
  "doing": "ร้านหยก: เพิ่มของโลกผู้ฝึกตนและโลกมนุษย์ให้คุ้มและน่าซื้อ ของบางอย่างออกจากกล่องของขวัญตามดวง ตัวกันตัวซ่อมทุกชิ้น และกฎล็อก (ผู้บงการสั่ง 24 ธ.ค. 2569 20:14)",
  "state": "on",
  "files": [
+  ".github/workflows/try.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/rules/fight-tables.json",
@@ -81,10 +82,9 @@
   "tools/tests-r209/r294/m_jade294.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/testwords-allow.json",
-  ".github/workflows/try.yml"
+  "tools/testwords-allow.json"
  ],
- "t": 1798130617587,
+ "t": 1798130649688,
  "branch": "round294",
- "sha": "ca385291922f"
+ "sha": "de4575278096"
 }
