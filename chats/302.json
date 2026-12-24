@@ -11,6 +11,7 @@
   "src/game/update-why.txt",
   "src/modern/systems/homeSystem.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build302/build_audio302.py",
   "tools/tests-r209/build302/inject302.py",
@@ -24,10 +25,9 @@
   "tools/tests-r209/build302/snd/r_mwptdp_1.mp3",
   "tools/tests-r209/build302/snd/r_mwptfd_1.mp3",
   "tools/tests-r209/r302/t_pet302.js",
-  "tools/testwords-allow.json",
-  "tools/precheck.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798155961975,
+ "t": 1798156469956,
  "branch": "round302",
- "sha": "ade260e10220"
+ "sha": "a18ce8c302f2"
 }
