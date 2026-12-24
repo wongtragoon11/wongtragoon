@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านหยกมีของใหม่ทั้งสองโลก กล่องที่เปิดเองได้ และฉายาเทศกาลเพิ่มพลัง">
-<meta name="ipo-build" content="1798129346203">
+<meta name="ipo-build" content="1798129819103">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -290,8 +290,8 @@ const ilXf=p=>{const a=IL.xs||new Map(),b=ilXs(),u=new Set(),L=[],is=(r,id,q)=>r
  p.forEach(([id,d])=>{let k='',w='';if(d<0){if((k=f(b,a,'o',r=>is(r,id,-d))))w='xfso,'+k+','+b.get('o'+k).to;else if((k=f(b,a,'b',r=>r&&r.id===id)))w='xfcn,'+k+','+b.get('b'+k).to}else if((k=f(a,b,'o',r=>is(r,id,d))))w='xfbk,'+k+','+a.get('o'+k).to;else if((k=f(b,a,'c',r=>is(r,id,d)&&r.k!=='claim')))w='xfbk,'+k+','+b.get('c'+k).to;else if((k=f(b,a,'g',()=>1))){const i=k.lastIndexOf(':');w='xfin,'+k.slice(i+1)+','+k.slice(0,i)}if(w)ilPut(w,[[id,d]]);else L.push([id,d])});return L};
 function ilSync(w){if(!IL.on||IL.fs.length)return;if(!w)ilMend();const p=ilXf(IL.pn.splice(0)),d=[];if(p.length)ilPut(ilExt(),p);const m=ilRd();m.forEach((q,id)=>{const o=IL.m.get(id)||0;if(q!==o)d.push([id,q-o])});IL.m.forEach((q,id)=>{if(!m.has(id))d.push([id,-q])});if(!d.length){if(typeof INVL==='object'&&INVL)IL.dp=INVL.dupe|0;ledFx(IL);return}IL.m=m;IL.tot=0;m.forEach(q=>{IL.tot+=q});ilPut(w||ilExt(),d)}
 /* ช่องในกระเป๋าที่เสีย (จำนวนไม่ใช่ตัวเลข ช่องว่าง กระเป๋าหายทั้งใบ) คืนจำนวนล่าสุดที่ถูกต้องจากสมุด ไม่มีในสมุดจึงเอาออก ของที่เกมไม่รู้จักเอาออก กระเป๋าโลกปัจจุบันที่เสียคืนทั้งใบ คืนจำนวนช่องที่เสีย ตัวซ่อมกระเป๋าใน game-core.js เรียกที่นี่ที่เดียว (เดิมลบทั้งช่อง ของผู้เล่นหาย) */
-function ilMend(){let w=0;if(IL.on&&S.mw&&typeof S.mw==='object'&&!Array.isArray(S.mw)&&!ilMwOk(S.mw.bag)){const b=ilBag9(IL.ok9||(()=>true));if(b){S.mw.bag=b;w=1;try{bugLog('สมุดของ','ซ่อมกระเป๋าโลกปัจจุบัน คืนใบล่าสุดจากสมุด')}catch(e){}}}const bad=a=>!a||typeof a.id!=='string'||!I[a.id]||!ilOk(a.q)||a.q!==Math.floor(a.q),L=Array.isArray(S.inv)?S.inv:null;if(L&&!L.some(bad))return w;const g=IL.on&&IL.m instanceof Map?IL.m:new Map(),N=[];let n=0,no=0;
- (L||[...g.keys()].filter(id=>!id.startsWith('m.')).map(id=>({id,q:NaN}))).forEach(a=>{if(!bad(a)){N.push(a);return}n++;if(!a||typeof a.id!=='string'){no++;return}if(!I[a.id])return;const q=ilOk(a.q)?Math.floor(a.q):g.get(a.id);if(q>=1&&!N.some(b=>b.id===a.id)){a.q=q;N.push(a);IL.fix++}});
+function ilMend(){let w=0;if(IL.on&&S.mw&&typeof S.mw==='object'&&!Array.isArray(S.mw)&&!ilMwOk(S.mw.bag)){const b=ilBag9(IL.ok9||(()=>true));if(b){S.mw.bag=b;w=1;try{bugLog('สมุดของ','ซ่อมกระเป๋าโลกปัจจุบัน คืนใบล่าสุดจากสมุด')}catch(e){}}}const bad=a=>!a||typeof a.id!=='string'||!I[a.id]||!ilOk(a.q)||a.q!==Math.floor(a.q),L=Array.isArray(S.inv)?S.inv:null;if(L&&!L.some(bad))return w;const g=IL.on&&IL.m instanceof Map?IL.m:new Map(),N=[],own={};let n=0,no=0;if(L)L.forEach(a=>{if(!bad(a))own[a.id]=(own[a.id]||0)+a.q});/* own ของชนิดเดียวกันที่ยังดีอยู่ในช่องอื่น คืนเฉพาะส่วนที่ขาด (B293-03) */
+ (L||[...g.keys()].filter(id=>!id.startsWith('m.')).map(id=>({id,q:NaN}))).forEach(a=>{if(!bad(a)){N.push(a);return}n++;if(!a||typeof a.id!=='string'){no++;return}if(!I[a.id])return;const q=ilOk(a.q)?Math.floor(a.q):Math.floor((g.get(a.id)||0)-(own[a.id]||0));if(q>=1){a.q=q;own[a.id]=(own[a.id]||0)+q;N.push(a);IL.fix++}});
  if(no)g.forEach((q,id)=>{if(!id.startsWith('m.')&&I[id]&&!N.some(b=>b.id===id)&&!L.some(b=>b&&b.id===id)){N.push({id,q});IL.fix++}});/* ช่องที่ไม่เหลือแม้แต่ชื่อ ของที่อยู่ในสมุดแต่ไม่อยู่ในกระเป๋าคือชิ้นนั้น */
  S.inv=N;try{bugLog('สมุดของ','ซ่อมกระเป๋า '+Math.max(1,n)+' ช่อง')}catch(e){}if(IL.on)try{ilSync('fix')}catch(e){IL.err++}return Math.max(1,n)+w}
 const ilAck=()=>{const C=PV9.__CSYNC,s=C?(+C.sv||0):Infinity;IL.sv.forEach(x=>{if(x[0]<=s){if(x[1]>IL.ak)IL.ak=x[1];if(!IL.pa)IL.pa=Date.now()}})};
@@ -11843,19 +11843,20 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
  const whyT=()=>UP.whyB>UP.my&&typeof UP.why==='string'&&UP.why?' เพราะ'+UP.why:'';
  async function probe(){try{const r=await fetch(url()+'?upchk='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4095'}});if(!(r.ok||r.status===206)||!r.body)return 0;const rd=r.body.getReader(),dec=new TextDecoder();let t='';while(t.length<6000){const x=await rd.read();if(x.done)break;t+=dec.decode(x.value,{stream:true});const m=t.match(/name="ipo-build" content="(\d+)"/);if(m){try{rd.cancel()}catch(e){}UP.why=whyOf(t);UP.whyB=+m[1];return +m[1]}}try{rd.cancel()}catch(e){}return 0}catch(e){return 0}}
  /* ผู้ดูแลสั่งรีเซ็ตเอง (gm) ยังไม่รู้เหตุผล จึงอ่านหัวไฟล์บนเว็บก่อน รอไม่เกิน 2.5 วินาที เว็บไม่มีรุ่นใหม่ = บอกว่าผู้ดูแลสั่ง */
- function go(gm){if(UP.on)return;UP.on=true;UP.gm=gm?1:0;if(!gm)return run();let done9=0;const r9=()=>{if(!done9){done9=1;run()}};probe().then(r9,r9);setTimeout(r9,2500)}
+ /* รอบ 293 (B293-02): เครื่องที่หยุดเกมไว้ เพราะบัญชีนี้กำลังเล่นที่เครื่องหรือแท็บอื่น ห้ามโหลดหน้าใหม่เอง เดิมโหลดแล้วเข้าเกมเอง แย่งเกมจากเครื่องที่กำลังเล่นทุกครั้งที่มีอัปเดต กดเล่นที่เครื่องนี้เมื่อไรหน้าโหลดใหม่ได้รุ่นล่าสุดอยู่แล้ว */
+ function go(gm){if(UP.on||PV9.__HALTED)return;UP.on=true;UP.gm=gm?1:0;if(!gm)return run();let done9=0;const r9=()=>{if(!done9){done9=1;run()}};probe().then(r9,r9);setTimeout(r9,2500)}
  /* รอบ 281 (B281-06): เดิมครบ 60 วินาทีแล้วโหลดใหม่ทันทีแม้ผู้เล่นอยู่กลางทัณฑ์สายฟ้า กลับเข้าเกมจึงถูกนับว่าหนีทัณฑ์ แต้มฝึกฝนหาย 80 ส่วนร้อยและท้าซ้ำวันนั้นไม่ได้ ทั้งที่เกมเป็นคนโหลดเอง
     ตอนนี้ครบเวลาแล้วรอเรื่องที่โหลดใหม่แล้วผู้เล่นเสียของให้จบก่อน (ไม่เกิน 90 วินาที): สายฟ้าของเจ้า สายฟ้าของสัตว์อสูรกับศิษย์ การฉีกมิติ และเรือเหาะที่จ่ายหินแล้ว จบแล้วเว้น 4 วินาทีให้ได้ยินผล / ยังเตรียมรับทัณฑ์อยู่หรือรอครบแล้วยังไม่จบ ยกเลิกทัณฑ์ให้โดยไม่เสียอะไรและไม่ต้องรอ 30 นาที */
  const hold=()=>{try{const N=PV9.__NL77||{},x=N.tx84,v=N.vt85;if(TB.on&&!TB.test&&TB.ph!=='prep'||x&&x.on&&x.ph!=='prep')return 'รอทัณฑ์สายฟ้าจบก่อน';if(v&&v.on)return 'รอฉีกมิติจบก่อน';if(BT18.on)return 'รอเรือเหาะถึงก่อน'}catch(e){UP.he=(UP.he|0)+1}return ''};
  const free=()=>{let f=0;try{if(TB.on&&!TB.test){f=1;tribEnd('abort','ยกเลิกทัณฑ์ให้แล้ว ไม่เสียอะไร')}}catch(e){UP.he=(UP.he|0)+1}try{const x=(PV9.__NL77||{}).tx84;if(x&&x.on){f=1;x.on=0;delete S.trx84}}catch(e){UP.he=(UP.he|0)+1}return f};
  function run(){const end=UP.end=Date.now()+60000,said={},own=UP.gm&&UP.whyB>0&&UP.whyB<=UP.my;UP.hd=0;UP.fxN=0;
-  const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+  const tick=()=>{if(PV9.__HALTED){clearInterval(UP.iv);UP.on=false;UP.hlt=(UP.hlt|0)+1;return}const left=Math.max(0,Math.ceil((end-Date.now())/1000));
    [60,45,30,20,10,5,4,3,2,1].forEach(n=>{if(left<=n&&!said[n]){said[n]=1;if(left===n||n===60){try{if(n===60&&HOOK.eng2)['r_lnuc_1','r_lncl_1','r_lnus_1'].forEach(x=>HOOK.eng2.want(x));snd18(n===60?'r_lnu6_1':n<=5?'r_lncl_1':'r_lnuc_1',n<=5?.6:.7)}catch(e){}/* รอบ 222 ส่วนที่ 8: นับ 5 ถึง 1 เปลี่ยนเป็นเสียงนาฬิกาเดินที่ผู้บงการเลือก (r_lnu5_1 ยังอยู่ในคลัง) *//* รอบ 222: เสียงที่ผู้บงการเลือกเอง ประกาศ 60 วินาที นับ 45 ถึง 10 และนับ 5 ถึง 1 (เดิม gong และ tap ยังอยู่ในคลัง) ถอดรหัสเสียงที่จะใช้ต่อไว้ตั้งแต่ประกาศแรก */say(n===60?(own?'เกมจะรีเซ็ตในอีก 60 วินาที เพราะผู้ดูแลเกมสั่งรีเซ็ต เซฟให้แล้ว':(UP.gm?'ประกาศจากผู้ดูแลเกม ':'ประกาศจากระบบ ')+'มีการอัปเดตเกม รีเซ็ตเองในอีก 60 วินาที'+whyT()+' เซฟให้แล้ว'):'เกมจะรีเซ็ตในอีก '+n+' วินาที'+(n===30?whyT():''),1)}}});
    if(left>0)return;const nw=Date.now(),h=nw-end<90000?hold():'';if(h){UP.hd=nw;if(!said.h){said.h=1;UP.hn=(UP.hn|0)+1;say(h+' แล้วเกมจะรีเซ็ต',1)}return}if(UP.hd&&Math.abs(nw-UP.hd)<4000)return;
    const fr=free();clearInterval(UP.iv);(async()=>{try{snd18('r_lnus_1',.7)}catch(e){}/* รอบ 222: เสียงกำลังบันทึกและรีเซ็ตที่ผู้บงการเลือก (เดิมไม่มีเสียง) */try{say((fr?'ยกเลิกทัณฑ์ให้แล้ว ไม่เสียอะไร ':'')+'กำลังบันทึกและรีเซ็ตเกม',1);save()}catch(e){}try{if(typeof PV9.__CLOUD_FLUSH==='function')await Promise.race([PV9.__CLOUD_FLUSH(),new Promise(r=>setTimeout(r,5000))])}catch(e){}
     try{sessionStorage.setItem('ipo_upd',String(Date.now()))}catch(e){}location.replace(url()+'?v='+Date.now())})()};
   UP.tk=()=>{clearInterval(UP.iv);UP.iv=setInterval(tick,250)};UP.tk();tick()}
- async function check(){if(UP.on||!UP.my)return;const g=await probe();if(!g){UP.fail++;return}UP.fail=0;UP.srv=g;
+ async function check(){if(UP.on||!UP.my||PV9.__HALTED)return;const g=await probe();if(!g){UP.fail++;return}UP.fail=0;UP.srv=g;
   if(g<=UP.my){UP.diff=0;return}/* บนเว็บเป็นรุ่นเดียวกันหรือเก่ากว่า (เซิร์ฟเวอร์บางจุดยังส่งไฟล์เก่า) ไม่รีเซ็ต */
   if(UP.cand===g)UP.diff=(UP.diff||0)+1;else{UP.cand=g;UP.diff=1}
   let last=0;try{last=+sessionStorage.getItem('ipo_upd')||0}catch(e){}
@@ -23791,14 +23792,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(vo&&vo.k!==w[0]){vStop(vo,vo.k==='idle'||vo.k==='mid'?.8:.6);VO.delete(q.id);vo=null}
     if(vo){const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g*bigG(q),p.pan,p.lp);continue}
     if(w[0])C.push({q,w,lp:w[0]==='idle'||w[0]==='mid'?1:0})}
-   /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุด (ถือช่องมาแล้วอย่างน้อย 1 วินาที)
+   /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุดในกลุ่มที่ถือช่องมาแล้วอย่างน้อย 1 วินาที (B293-06)
       เสียงเดินเบาแย่งกันเองเมื่อคันใหม่ใกล้กว่าเกิน 10 ก้าว (ถือช่องมาแล้วอย่างน้อย 2 วินาที) เสียงของรถที่กำลังวิ่งไม่ถูกแย่ง */
    C.sort((a,b)=>a.lp-b.lp||a.q.d-b.q.d);
    for(const c of C){const q=c.q;const nm=KF[c.w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0,q);if(!nm||!fileOk(nm))continue;
     if(!bufOk(nm)){try{HOOK.eng2.want(nm)}catch(e){}VV.miss++;continue}/* ไฟล์ยังถอดรหัสไม่เสร็จ: ขอถอดแล้วข้าม ไม่แย่งช่องของใคร (ข้อตรวจ V210-3) */
-    if(VO.size>=VMAX){let vic=null,vd=-1;VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
+    if(VO.size>=VMAX){let vic=null,vd=-1;const old=Date.now()-(c.lp?2000:1000);VO.forEach((vo,id)=>{if((vo.k!=='idle'&&vo.k!=='mid')||vo.t>old)return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
      if(!vic||vd<=q.d)continue;/* แย่งได้เฉพาะเสียงเดินเบาของรถที่ไกลกว่าคันใหม่ รถที่จอดรอใกล้ตัวไม่ถูกแย่ง (ข้อตรวจ V210-3) */
-     const age=Date.now()-vic[1].t;if(c.lp?(vd<=q.d+10||age<2000):age<1000)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
+     if(c.lp&&vd<=q.d+10)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
     const vo=vStart(nm,{k:c.w[0],id:q.id,off:c.w[1],loop:c.w[0]==='idle'||c.w[0]==='mid'||c.w[0]==='run'});if(!vo)continue;VO.set(q.id,vo);
     const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g*bigG(q),p.pan,p.lp)}
    VV.on=VO.size}catch(e){VV.err++;MW.er('audio','เสียงรถ',e)}};
@@ -31926,7 +31927,31 @@ const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTim
    FSHOP.forEach(r=>{if(!/^(xp|st|bt|ice)$/.test(r[0])&&[0,1,2,3,4].some(t=>!I[r[0]+t]&&!I[r[0]]))is.push(N+': ร้านดาวไม่มีของ '+r[0])});Object.keys(FDAY).forEach(d=>{const a=FDAY[d];if([0,1,2,3,4].some(t=>!I[a[0]+t]&&!I[a[0]]))is.push(N+': ของขวัญวันที่ '+d+' ไม่มีของ '+a[0])});for(let t=ms('2026-12-24');t<ms('2027-01-04');t+=DM)if(!FDAY[ymd(t).slice(5)])is.push(N+': ไม่มีของขวัญวันที่ '+ymd(t));
    Object.keys(FB).forEach(k=>{const b=FB[k];if(b.s.length!==b.d.length||b.L[b.L.length-1]!==b.s.length||b.s.some(i=>!BN[i-1])||b.L.some((n,i)=>i&&n<=b.L[i-1]))is.push(N+': เพลงวงระฆัง '+k+' เสีย')});if(fBad(F0()).length)is.push(N+': ค่าเริ่มต้นของข้อมูลเสีย '+fBad(F0()));HOWT.concat(NL290).forEach(t=>{if(t.length>120)is.push(N+': ข้อความยาวเกิน '+t.slice(0,30))});const lf=document.getElementById('l_fest');if(!lf||lf.dataset.cal!==FCAL.map(c=>c.a+','+c.b+','+c.n).join(';'))is.push(N+': ปฏิทินบนหน้าเข้าสู่ระบบ (l_fest ใน index.html) ไม่ตรงกับ FCAL');if(h5('a')===h5('b')||!/^[0-9a-z]{5}$/.test(h5('x')))is.push(N+': เลขคนถูกปาหิมะเสีย')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+e.message)}});
  try{sPut();urKeep();FT.up=Date.now();tmr();setTimeout(()=>{try{nPut290();gPut290();run()}catch(e){er('ข่าว',e)}},8000)}catch(e){er('เริ่ม',e)}
-}{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
+}/* ===== รอบ 293 (24 ธ.ค. 2569 กฎเหล็กข้อ 21) =====
+   เซิร์ฟเวอร์คิดยอดเงินและของคู่กับเกม ไม่ตรงกันเมื่อไรสั่งให้แก้เป็นรายเรื่อง (server/src/settle.js) ค่าตั้งต้นของเซิร์ฟเวอร์คือคิดและจดอย่างเดียว ยังไม่ส่งคำสั่งนี้ถึงผู้เล่น
+   คำสั่ง {x:'fix',k:'mon' เงิน หรือ 'itm' ของ,id:เลขใช้ครั้งเดียว,d:จำนวนที่ต้องเพิ่มหรือลด} แก้แล้วจดในสมุดด้วยเหตุ srv,เลข เซิร์ฟเวอร์เห็นรายการนี้จึงถือว่าแก้แล้ว ไม่เห็นก็ส่งเลขเดิมซ้ำ
+   S.svx จำเลขที่แก้แล้ว 40 เลขล่าสุด อยู่ในเซฟเดียวกับยอด เซฟย้อนไปก่อนแก้ เลขก็ย้อนด้วย จึงแก้ใหม่ได้ถูก  หักได้ไม่เกินที่มี เหลือเท่าไรเซิร์ฟเวอร์รู้จากรายการในสมุด */
+const SVX=PV9.__SVX293={on:0,n:0,rej:0,err:0,eb:0,en:0,dup:0,last:'',m:null};if(!Array.isArray(S.svx))S.svx=[];
+function svBad(m){if(!m||typeof m!=='object'||!/^[a-z0-9]{6,20}$/.test(String(m.id||'')))return 'เลขคำสั่ง';const d=m.d,num=v=>typeof v==='number'&&Number.isFinite(v);if(m.k==='mon')return Array.isArray(d)&&d.length===7&&d.every(num)?'':'จำนวนเงิน';if(m.k!=='itm')return 'ชนิดคำสั่ง';const K=d&&typeof d==='object'&&!Array.isArray(d)?Object.keys(d):null;return K&&K.length<=400&&K.every(k=>/^(m\.)?[A-Za-z0-9_]{1,60}$/.test(k)&&num(d[k]))?'':'จำนวนของ'}
+function svFix(m){const why=svBad(m);if(why){SVX.rej++;SVX.last=why;return 0}if(PV9.__DUP||PV9.__HALTED||PV9.__SAVE_LOCK||PV9.__FIXING||!ML.on||!IL.on)return 0;/* เครื่องที่หยุดไว้หรือกำลังกู้เซฟไม่ทำ เซิร์ฟเวอร์ส่งเลขเดิมซ้ำเอง */
+ if(!Array.isArray(S.svx))S.svx=[];if(S.svx.includes(m.id)){SVX.dup++;save();return 0}const w='srv,'+m.id,mon=m.k==='mon',d=m.d,T=[],N9=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('en-US'),tell=(n,v)=>{if(v)T.push(n+(v<0?'ลด ':'เพิ่ม ')+N9(v))};
+ try{if(mon)mny('srv,'+m.id,()=>{const a=mlRd();d.forEach((v,i)=>{if(!v||!mlHas(i)||!mlOk(a[i]))return;const nv=Math.max(0,a[i]+v);if(nv===a[i])return;mlPut(i,nv);tell(MLN[i],(nv-a[i])/(i===1?100:1))})});
+  else{const K=Object.keys(d).filter(k=>d[k]),mw=K.filter(k=>k.startsWith('m.')).map(k=>[k.slice(2),d[k]]),ST=mw.length&&PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.state?PV9.__MW.sys.state.ST:null;
+   if(ST){const o=[];if(ST.tx(x=>{ST.why('srv,'+m.id);mw.forEach(([k,v])=>{const a=x.bag[k]>0?x.bag[k]:0,b=Math.max(0,a+Math.round(v));if(b===a||!ST.MWI[k])return;if(b)x.bag[k]=b;else delete x.bag[k];o.push([ST.MWI[k].n,b-a])});return o.length>0}))o.forEach(x=>tell(...x))}
+   else if(!mw.length)mny('srv,'+m.id,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v);return}/* ส่วนที่ตัวกันเสกของ (INVL) ไม่รู้จัก หักก่อน ยอดที่มันจำไว้จึงไม่ลดตาม ไม่อย่างนั้นวินาทีถัดไปมันหักของจริงซ้ำ (B293-05) */const s9=S.inv.find(a=>a.id===k),m0=INVL.m[k]||0,ex=INVL.on&&s9?Math.max(0,s9.q-m0):0,n9=remN(k,-v);if(INVL.on)INVL.m[k]=Math.max(0,m0-Math.max(0,n9-ex));tell(I[k].n,-n9)})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
+ const L=mon?ML:IL,e9=L.q[L.q.length-1];if(!e9||e9.w!==w){L.q.push({n:++L.n,w,d:mon?[[0,0]]:[],c:1,t:Date.now()});if(mon)mlTrim();else ilTrim()}/* ไม่มีอะไรให้แก้แล้ว ตอบว่าแก้ได้ศูนย์ */
+ S.svx.push(m.id);if(S.svx.length>40)S.svx.splice(0,S.svx.length-40);SVX.n++;save();if(T.length)say('เซิร์ฟเวอร์ปรับยอดให้ตรง '+T.slice(0,4).join(' ')+(T.length>4?' และอีก '+(T.length-4)+' อย่าง':''));return 1}
+/* บอกเซิร์ฟเวอร์ว่าเกมรุ่นนี้รู้จักคำสั่งแก้ยอด ตัวเชื่อม (thai-db.js) บอกซ้ำเองทุกครั้งที่ต่อสายใหม่ */
+const svNet=()=>{const T=PV9.__TH267,m=T&&T.on&&T.m;return m&&typeof m.thaiFix==='function'&&typeof m.thaiState==='function'?m:null};
+const svOn=()=>{try{const m=svNet();if(!m)return 0;m.thaiFix(svFix);SVX.m=m;SVX.on=1;return 1}catch(e){SVX.err++;return 0}};svOn();
+{const N='คำสั่งแก้ยอดจากเซิร์ฟเวอร์';
+ grd({id:'srv_on',n:N,chk:()=>{const m=svNet();return !m||(SVX.on&&SVX.m===m&&m.thaiState().fix===1)?'':'ยังไม่ได้เปิดรับ'},fix:svOn});
+ grd({id:'srv_ids',n:N,chk:()=>Array.isArray(S.svx)&&S.svx.length<=40&&S.svx.every(x=>typeof x==='string'&&/^[a-z0-9]{6,20}$/.test(x))?'':'รายการเลขที่แก้แล้วเสีย',fix:()=>{S.svx=(Array.isArray(S.svx)?S.svx:[]).filter(x=>typeof x==='string'&&/^[a-z0-9]{6,20}$/.test(x)).slice(-40)}});
+ /* แก้ไม่สำเร็จซ้ำ: เปิดรับคำสั่งใหม่ เซิร์ฟเวอร์ส่งส่วนที่ยังไม่ได้แก้มาเอง ไม่เกิน 3 ครั้งต่อการเปิดเกม เกินนั้นตัวตรวจฟ้องค้างไว้ */
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(SVX.err-SVX.eb<=2||SVX.en>=3)return;SVX.en++;SVX.eb=SVX.err;svOn();fx.push(['srv_err',N+': แก้ไม่สำเร็จซ้ำ เปิดรับคำสั่งใหม่'])}catch(e){}});
+ CHK.push(()=>{const o=[];if(SVX.err-SVX.eb>2)o.push(N+': แก้ไม่สำเร็จ '+SVX.err+' ครั้ง '+SVX.last);if(SVX.rej>2)o.push(N+': คำสั่งผิดรูป '+SVX.rej+' ครั้ง '+SVX.last);return o});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const z=[0,0,0,0,0,0,0],id='abc123';if(svBad({k:'mon',id,d:z})||svBad({k:'itm',id,d:{talis:-1,'m.water':2}})||[null,{},{k:'mon',id:'A',d:z},{k:'mon',id,d:[1]},{k:'mon',id,d:[NaN,0,0,0,0,0,0]},{k:'itm',id,d:[]},{k:'itm',id,d:{'a b':1}},{k:'x',id,d:z}].some(x=>!svBad(x)))is.push(N+': แยกคำสั่งผิดรูปไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
+{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
  const er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const F=n=>P.F(n),cnt=id=>P.cntC(id),mwIn=()=>{try{return !!(PV9.__MW&&PV9.__MW.inMw)}catch(e){return false}},hit=k=>{J.n[k]=(J.n[k]|0)+1};
  const net=()=>{try{const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser&&!PV9.__MP_OFF?M:null}catch(e){return null}},myN=()=>String(S.pname||'ผู้ฝึกตน').slice(0,20);

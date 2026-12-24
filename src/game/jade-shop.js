@@ -3,7 +3,7 @@
 // ทุกอย่างคิดจากบันทึกการซื้อบนเซิร์ฟเวอร์ (สิทธิ์ กระเป๋าเป้ ลูกแก้ว) และเวลาของเซิร์ฟเวอร์ ไม่มีของที่เสกได้จากเซฟ (กฎเหล็กข้อ 21 และ 23)
 // กฎของร้านหยกทั้งหมดอยู่ที่ docs/rules/jade-shop-r294.md  ห้ามขายของที่ช่วยการเข้าถึง (เสียงนำทาง เรดาร์ เสียงอ่าน) ห้ามกล่องสุ่มที่ต้องจ่ายเงิน
 
-//#region [game 002970] รอบ 294 ร้านหยกชุดใหม่: เคียวหยก พลั่วมังกร เกราะเพชร น้ำทิพย์ เครื่องดื่มขยัน ปุ๋ยทอง ยันต์จดตำแหน่ง ยันต์เรียกสหาย โทรโข่ง พลุ สิทธิ์ใช้ฟรี กระเป๋าเป้ ลูกแก้วเสียง | HOOK.jd
+//#region [game 002980] รอบ 294 ร้านหยกชุดใหม่: เคียวหยก พลั่วมังกร เกราะเพชร น้ำทิพย์ เครื่องดื่มขยัน ปุ๋ยทอง ยันต์จดตำแหน่ง ยันต์เรียกสหาย โทรโข่ง พลุ สิทธิ์ใช้ฟรี กระเป๋าเป้ ลูกแก้วเสียง | HOOK.jd
 {const N='ร้านหยก',P=window.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
  const er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const F=n=>P.F(n),cnt=id=>P.cntC(id),mwIn=()=>{try{return !!(window.__MW&&window.__MW.inMw)}catch(e){return false}},hit=k=>{J.n[k]=(J.n[k]|0)+1};
@@ -118,4 +118,4 @@
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const b=jBad();if(b.length){jFix();fx.push(['jdst','คืนข้อมูลร้านหยกในเซฟช่อง '+b.join(' ')])}}catch(e){}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{NEWI.forEach(i=>{const s=P.SHI[i];if(!s)return is.push('ร้านหยกชุดใหม่: ไม่มีของ '+i);if(!(Number.isInteger(s.p)&&s.p>0))is.push('ร้านหยกชุดใหม่: ราคาผิด '+i);if(/บัตร/.test(s.n+' '+(s.d||'')))is.push('ร้านหยกชุดใหม่: ห้ามใช้คำว่าบัตร '+i)});for(let b=1;b<=4;b++)if(!(P.BGP[b]>P.BGP[b-1]&&P.BGK[b]>P.BGK[b-1]&&P.BGM[b]>=P.BGM[b-1]))is.push('ร้านหยกชุดใหม่: ขนาดหรือราคากระเป๋าไม่ไล่ขึ้น');if(!FRX.test(FMK+'12|34'))is.push('ร้านหยกชุดใหม่: รูปข้อความพลุผิด');if(!Array.isArray(window.__R5FXH))is.push('ร้านหยกชุดใหม่: ไม่มีตัวซ่อม')}catch(e){is.push('ร้านหยกชุดใหม่ ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }
-//#endregion [game 002970]
+//#endregion [game 002980]

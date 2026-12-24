@@ -117,3 +117,31 @@ const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTim
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!ML.on||!IL.on||!RL.on)return;const a=JSON.parse(ledCopy()),w=ledWhy(a,a);if(w)is.push(N+': พิสูจน์ตัวเองไม่ได้ '+w);if(!ledWhy(a,Object.assign({},a,{coin:(+a.coin||0)+5}))||!ledWhy(a,Object.assign({},a,{exp:(+a.exp||0)+5})))is.push(N+': แยกสำเนาที่ยอดไม่ลงตัวไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
 
 //#endregion [game 002880]
+
+//#region [game 002970] รอบ 293: ทำตามคำสั่งแก้ยอดจากเซิร์ฟเวอร์ และตัวกันตัวซ่อม | SVX svBad svFix svOn
+/* ===== รอบ 293 (24 ธ.ค. 2569 กฎเหล็กข้อ 21) =====
+   เซิร์ฟเวอร์คิดยอดเงินและของคู่กับเกม ไม่ตรงกันเมื่อไรสั่งให้แก้เป็นรายเรื่อง (server/src/settle.js) ค่าตั้งต้นของเซิร์ฟเวอร์คือคิดและจดอย่างเดียว ยังไม่ส่งคำสั่งนี้ถึงผู้เล่น
+   คำสั่ง {x:'fix',k:'mon' เงิน หรือ 'itm' ของ,id:เลขใช้ครั้งเดียว,d:จำนวนที่ต้องเพิ่มหรือลด} แก้แล้วจดในสมุดด้วยเหตุ srv,เลข เซิร์ฟเวอร์เห็นรายการนี้จึงถือว่าแก้แล้ว ไม่เห็นก็ส่งเลขเดิมซ้ำ
+   S.svx จำเลขที่แก้แล้ว 40 เลขล่าสุด อยู่ในเซฟเดียวกับยอด เซฟย้อนไปก่อนแก้ เลขก็ย้อนด้วย จึงแก้ใหม่ได้ถูก  หักได้ไม่เกินที่มี เหลือเท่าไรเซิร์ฟเวอร์รู้จากรายการในสมุด */
+const SVX=window.__SVX293={on:0,n:0,rej:0,err:0,eb:0,en:0,dup:0,last:'',m:null};if(!Array.isArray(S.svx))S.svx=[];
+function svBad(m){if(!m||typeof m!=='object'||!/^[a-z0-9]{6,20}$/.test(String(m.id||'')))return 'เลขคำสั่ง';const d=m.d,num=v=>typeof v==='number'&&Number.isFinite(v);if(m.k==='mon')return Array.isArray(d)&&d.length===7&&d.every(num)?'':'จำนวนเงิน';if(m.k!=='itm')return 'ชนิดคำสั่ง';const K=d&&typeof d==='object'&&!Array.isArray(d)?Object.keys(d):null;return K&&K.length<=400&&K.every(k=>/^(m\.)?[A-Za-z0-9_]{1,60}$/.test(k)&&num(d[k]))?'':'จำนวนของ'}
+function svFix(m){const why=svBad(m);if(why){SVX.rej++;SVX.last=why;return 0}if(window.__DUP||window.__HALTED||window.__SAVE_LOCK||window.__FIXING||!ML.on||!IL.on)return 0;/* เครื่องที่หยุดไว้หรือกำลังกู้เซฟไม่ทำ เซิร์ฟเวอร์ส่งเลขเดิมซ้ำเอง */
+ if(!Array.isArray(S.svx))S.svx=[];if(S.svx.includes(m.id)){SVX.dup++;save();return 0}const w='srv,'+m.id,mon=m.k==='mon',d=m.d,T=[],N9=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('en-US'),tell=(n,v)=>{if(v)T.push(n+(v<0?'ลด ':'เพิ่ม ')+N9(v))};
+ try{if(mon)mny('srv,'+m.id,()=>{const a=mlRd();d.forEach((v,i)=>{if(!v||!mlHas(i)||!mlOk(a[i]))return;const nv=Math.max(0,a[i]+v);if(nv===a[i])return;mlPut(i,nv);tell(MLN[i],(nv-a[i])/(i===1?100:1))})});
+  else{const K=Object.keys(d).filter(k=>d[k]),mw=K.filter(k=>k.startsWith('m.')).map(k=>[k.slice(2),d[k]]),ST=mw.length&&window.__MW&&window.__MW.sys&&window.__MW.sys.state?window.__MW.sys.state.ST:null;
+   if(ST){const o=[];if(ST.tx(x=>{ST.why('srv,'+m.id);mw.forEach(([k,v])=>{const a=x.bag[k]>0?x.bag[k]:0,b=Math.max(0,a+Math.round(v));if(b===a||!ST.MWI[k])return;if(b)x.bag[k]=b;else delete x.bag[k];o.push([ST.MWI[k].n,b-a])});return o.length>0}))o.forEach(x=>tell(...x))}
+   else if(!mw.length)mny('srv,'+m.id,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v);return}/* ส่วนที่ตัวกันเสกของ (INVL) ไม่รู้จัก หักก่อน ยอดที่มันจำไว้จึงไม่ลดตาม ไม่อย่างนั้นวินาทีถัดไปมันหักของจริงซ้ำ (B293-05) */const s9=S.inv.find(a=>a.id===k),m0=INVL.m[k]||0,ex=INVL.on&&s9?Math.max(0,s9.q-m0):0,n9=remN(k,-v);if(INVL.on)INVL.m[k]=Math.max(0,m0-Math.max(0,n9-ex));tell(I[k].n,-n9)})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
+ const L=mon?ML:IL,e9=L.q[L.q.length-1];if(!e9||e9.w!==w){L.q.push({n:++L.n,w,d:mon?[[0,0]]:[],c:1,t:Date.now()});if(mon)mlTrim();else ilTrim()}/* ไม่มีอะไรให้แก้แล้ว ตอบว่าแก้ได้ศูนย์ */
+ S.svx.push(m.id);if(S.svx.length>40)S.svx.splice(0,S.svx.length-40);SVX.n++;save();if(T.length)say('เซิร์ฟเวอร์ปรับยอดให้ตรง '+T.slice(0,4).join(' ')+(T.length>4?' และอีก '+(T.length-4)+' อย่าง':''));return 1}
+/* บอกเซิร์ฟเวอร์ว่าเกมรุ่นนี้รู้จักคำสั่งแก้ยอด ตัวเชื่อม (thai-db.js) บอกซ้ำเองทุกครั้งที่ต่อสายใหม่ */
+const svNet=()=>{const T=window.__TH267,m=T&&T.on&&T.m;return m&&typeof m.thaiFix==='function'&&typeof m.thaiState==='function'?m:null};
+const svOn=()=>{try{const m=svNet();if(!m)return 0;m.thaiFix(svFix);SVX.m=m;SVX.on=1;return 1}catch(e){SVX.err++;return 0}};svOn();
+{const N='คำสั่งแก้ยอดจากเซิร์ฟเวอร์';
+ grd({id:'srv_on',n:N,chk:()=>{const m=svNet();return !m||(SVX.on&&SVX.m===m&&m.thaiState().fix===1)?'':'ยังไม่ได้เปิดรับ'},fix:svOn});
+ grd({id:'srv_ids',n:N,chk:()=>Array.isArray(S.svx)&&S.svx.length<=40&&S.svx.every(x=>typeof x==='string'&&/^[a-z0-9]{6,20}$/.test(x))?'':'รายการเลขที่แก้แล้วเสีย',fix:()=>{S.svx=(Array.isArray(S.svx)?S.svx:[]).filter(x=>typeof x==='string'&&/^[a-z0-9]{6,20}$/.test(x)).slice(-40)}});
+ /* แก้ไม่สำเร็จซ้ำ: เปิดรับคำสั่งใหม่ เซิร์ฟเวอร์ส่งส่วนที่ยังไม่ได้แก้มาเอง ไม่เกิน 3 ครั้งต่อการเปิดเกม เกินนั้นตัวตรวจฟ้องค้างไว้ */
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(SVX.err-SVX.eb<=2||SVX.en>=3)return;SVX.en++;SVX.eb=SVX.err;svOn();fx.push(['srv_err',N+': แก้ไม่สำเร็จซ้ำ เปิดรับคำสั่งใหม่'])}catch(e){}});
+ CHK.push(()=>{const o=[];if(SVX.err-SVX.eb>2)o.push(N+': แก้ไม่สำเร็จ '+SVX.err+' ครั้ง '+SVX.last);if(SVX.rej>2)o.push(N+': คำสั่งผิดรูป '+SVX.rej+' ครั้ง '+SVX.last);return o});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const z=[0,0,0,0,0,0,0],id='abc123';if(svBad({k:'mon',id,d:z})||svBad({k:'itm',id,d:{talis:-1,'m.water':2}})||[null,{},{k:'mon',id:'A',d:z},{k:'mon',id,d:[1]},{k:'mon',id,d:[NaN,0,0,0,0,0,0]},{k:'itm',id,d:[]},{k:'itm',id,d:{'a b':1}},{k:'x',id,d:z}].some(x=>!svBad(x)))is.push(N+': แยกคำสั่งผิดรูปไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
+
+//#endregion [game 002970]

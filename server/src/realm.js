@@ -35,6 +35,7 @@ function judge(R, T, e, x, t) {
 }
 class Realm extends Money {
   constructor(srv, o) { super(srv, o); this.seenN = new Map(); }
+  get fixes() { return false; } get opens() { return false; } // รอบ 293 ผู้แก้ยอดยังไม่ทำเรื่องขั้นพลัง
   get kind() { return 'RLM'; } get nm() { return 'สมุดขั้นพลัง'; } get idp() { return 'rlm'; }
   cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x, t) { return judge(this.R, this.T, e, x, t); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); }
   wealth(o) { const s = Number(o.step), e = Number(o.exp), x = Number.isFinite(e) && e > 0 ? e : 0; return [Number.isInteger(s) && s > 0 ? s : 0, x, x]; } // เซฟที่ผู้ดูแลกู้ให้ (รอบ 289 กลไกอยู่ที่ money.js)
