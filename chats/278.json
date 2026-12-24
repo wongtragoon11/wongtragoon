@@ -1,7 +1,7 @@
 {
  "r": "278",
  "branch": "round278",
- "sha": "e3eb1aace78e",
+ "sha": "a31387aa9edd",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -79,5 +79,5 @@
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798097088438
+ "t": 1798097149901
 }
