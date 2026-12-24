@@ -1,6 +1,6 @@
 {
  "r": "290",
- "doing": "อีเวนต์เทศกาลตามเวลาจริง (คริสต์มาสกับปีใหม่) ไฟล์ใหม่ src/game/festival-system.js สาขา round290 ต่อจาก round286",
+ "doing": "เทศกาลตามเวลาจริง คริสต์มาสและปีใหม่ (ผู้บงการสั่ง 17:51) ไฟล์ใหม่ festival-system.js ส่วน 002960 แตะ audio-engine.js world-system.js inspector.js bodySystem.js กติกา fsd fsb fss fsc fsx ใน server/rules และตัวเลือก st ใน judge ของ server/src/items.js รวม fa55926 แล้ว กำลังทดสอบ จะขึ้นก่อนเที่ยงคืนวันนี้ถ้าผ่านครบ",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -84,7 +84,7 @@
   "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "t": 1798113521316,
+ "t": 1798113601452,
  "branch": "round290",
  "sha": "d9a07ef75d65"
 }
