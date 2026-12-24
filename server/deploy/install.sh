@@ -27,6 +27,8 @@ ok=0; for i in $(seq 1 40); do if curl -fsS --max-time 2 http://127.0.0.1:18787/
 pkill -u ipo -f 'server.js ipo-try' 2>/dev/null || true; wait "$TRY" 2>/dev/null || true
 if [ "$ok" != 1 ]; then echo "ไม่ผ่าน: โค้ดใหม่เปิดไม่ได้ คืนโค้ดเดิม บริการจริงไม่ถูกแตะ"; tail -n 5 /tmp/ipo-try.log | cut -c1-300; git -C /opt/ipo-thai/repo checkout -q -B "$BRANCH" "$OLD"; exit 1; fi
 echo "โค้ดใหม่เปิดได้"
+echo "== 3.6 ส่วนตรวจส่วนตัว (รอบ 283) ไม่มีหรือเปิดไม่ได้ ติดตั้งต่อ เกมทำงานเหมือนไม่มี"
+if [ -f /opt/ipo-thai/repo/server/deploy/side-live.sh ]; then ACT=key bash /opt/ipo-thai/repo/server/deploy/side-live.sh || true; if [ -f /opt/ipo-thai/repo/server/private/side.sealed ]; then ACT=put WAIT=0 SEALED=/opt/ipo-thai/repo/server/private/side.sealed bash /opt/ipo-thai/repo/server/deploy/side-live.sh || true; fi; fi
 echo "== 4 บริการ"
 cat > /etc/systemd/system/ipo-thai.service <<EOF
 [Unit]
