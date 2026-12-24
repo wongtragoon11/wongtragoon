@@ -4,12 +4,12 @@
 name: บอททดสอบภาระ
 on:
   push:
-    branches: [round276]
+    branches: [crowd-r273]
     paths: ['.github/crowd-now']
 permissions:
   contents: read
 concurrency:
-  group: crowd
+  group: crowd-r273
   cancel-in-progress: true
 jobs:
   crowd:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       TH_SSH_HOST: 165.101.65.23
       TH_URL: wss://165-101-65-23.sslip.io
@@ -46,5 +46,5 @@ jobs:
           if [ "${OP:-open}" != open ]; then if [ "$PART" = 0 ]; then ask "$OP"; fi; exit 0; fi
           ARG="$(N="$N" MIN="$MIN" WAIT="$WAIT" EVERY="$EVERY" SAY="$SAY" END="$END" node -e 'const E=process.env;console.log(Buffer.from(JSON.stringify({n:+E.N,min:+E.MIN,wait:+E.WAIT,every:+E.EVERY,say:E.SAY,end:E.END})).toString("base64"))')"
           OUT="$(ask open "$ARG")"; read -r BOT_KEY BOT_T0 BOT_EXP BOT_N <<< "$OUT"; echo "::add-mask::$BOT_KEY"
-          export BOT_KEY BOT_T0 BOT_EXP BOT_N BOT_PART="$PART" BOT_PARTS=6 BOT_STAGES="$STAGES" BOT_STEP="$STEP"
+          export BOT_KEY BOT_T0 BOT_EXP BOT_N BOT_PART="$PART" BOT_PARTS=8 BOT_STAGES="$STAGES" BOT_STEP="$STEP"
           node --no-warnings tools/bots/crowd.js "$TH_URL"
