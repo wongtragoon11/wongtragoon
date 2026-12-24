@@ -708,7 +708,7 @@ showNews=function(all){
  const seen=S.newsSeen||0,last=newsLast(),unread=NEWS.filter(n=>n.id>seen).length;
  if(!all&&!unread)return say('ไม่มีประกาศใหม่');
  purgeLines('ประกาศ ');
- say('ประกาศ '+last.d+' : '+(last.h?last.h+' — ':'')+last.t,1);
+ say('ประกาศ '+last.d+' : '+(last.h&&last.h!==last.t?last.h+' — ':'')+last.t,1);/* รอบ 288 (B288-03): ข่าวที่ไม่ได้เขียนสรุปแยก ไม่อ่านหัวข้อซ้ำสองรอบ */
  say(unread>1&&!all?'ยังไม่ได้อ่านอีก '+(unread-1)+' กด F5':'อ่านย้อนหลังกด F5');
  S.newsSeen=last.id};
 A.news=function(){showDaily();showNews(true)};
@@ -727,8 +727,10 @@ function updList(cat,seen0,catIx,ix){
  const it=[{t:'กลับไปเลือกหมวดหมู่',back:1}].concat(L.map(n=>({t:'อัพเดทที่ '+n.id+' วันที่ '+n.d+(n.id>seen0?' ใหม่':'')+' '+(n.h||n.t.slice(0,50)),n})));
  menu('หมวด '+cat+' '+L.length+' รายการ เรียงจากเก่าสุดถึงใหม่สุด',it,{ent:x=>{if(x.back)return updMenu(seen0,catIx);const i=mn.i;updDetail(x.n,cat,seen0,catIx,i)}});
  if(ix!=null&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}}
+/* รอบ 288 (B288-02): ข่าวรุ่นใหม่เก็บรายละเอียดที่ช่อง b รุ่นเก่าที่ช่อง x เดิมหน้านี้อ่านแค่ x ข่าวตั้งแต่ 14 พ.ย. 2569 จึงมีแต่หัวข้อ 163 ข่าว */
+/* ช่อง x ถูกกรองคำของผู้ดูแลตอนลงข่าวแล้ว ช่อง b กรองตรงนี้เฉพาะบรรทัดเรื่องคำสั่งของผู้ดูแล */ const newsBody=n=>!n?[]:Array.isArray(n.x)&&n.x.length?n.x:(Array.isArray(n.b)?n.b:[]).filter(l=>typeof l==='string'&&l.trim()&&!/GM|แอดมิน|ผู้ทดสอบ|F8|F9|ตรวจสอบบัก|เร่งแต้ม/.test(l));
 function updDetail(n,cat,seen0,catIx,listIx){
- const it=[{t:n.h||('อัพเดทที่ '+n.id)},{t:'วันที่ '+n.d+' หมวด '+catsOf(n).join(' และ ')},{t:'สรุป '+n.t}].concat((n.x||[]).map((s,i)=>({t:(i+1)+'. '+s}))).concat([{t:'จบรายละเอียด กด Enter กลับไปรายการ',back:1}]);
+ const it=[{t:n.h||('อัพเดทที่ '+n.id)},{t:'วันที่ '+n.d+' หมวด '+catsOf(n).join(' และ ')}].concat(n.t&&n.t!==n.h?[{t:'สรุป '+n.t}]:[]).concat(newsBody(n).map((s,i)=>({t:(i+1)+'. '+s}))).concat([{t:'จบรายละเอียด กด Enter กลับไปรายการ',back:1}]);
  menu('รายละเอียดอัพเดทที่ '+n.id,it,{ent:x=>{if(x.back)return updList(cat,seen0,catIx,listIx);say(x.t,1)}})}
 A.updates=function(){updMenu()};
 KEYS.F5='updates';
