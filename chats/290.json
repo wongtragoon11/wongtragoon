@@ -74,9 +74,12 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r286/t_rlm286.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "src/game/audio-engine.js",
+  "src/game/inspector.js",
+  "src/modern/systems/bodySystem.js"
  ],
- "t": 1798109818560,
+ "t": 1798111452608,
  "branch": "round290",
  "sha": "892f1ed332e9"
 }
