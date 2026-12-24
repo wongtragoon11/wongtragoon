@@ -26,7 +26,7 @@ const M = 60000;
   const put = (C, d, o) => C.m.set(C.r('devdiag/' + C.uid + '/' + d), rep(d, o));
   await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] }); await put(O, 'thaiserver', { p: ['แถวเก่าของเซิร์ฟเวอร์เอง'] });
   const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, learn: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
-  const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); return S.status().watch; };
+  const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); const w = S.status().watch; if (!Array.isArray(w.cure)) w.cure = [0, 0, 0]; return w; }; // รุ่นก่อนแก้ไม่มีช่อง cure ต้องตกเป็นข้อ ไม่ใช่ล้มทั้งชุด
 
   console.log('ก: รายงานจากเครื่องผู้เล่น');
   let w = run(); ok(w.ok === 1 && w.dev === 1 && !W.P.has('p|แถวเก่าของเซิร์ฟเวอร์เอง') && w.neu === 0 && w.warn.every(x => !/ปัญหาใหม่/.test(x)), 'ก1 ปัญหาที่มีอยู่ก่อนเปิดตัวตรวจ ไม่นับเป็นเรื่องใหม่ และไม่อ่านแถวของเซิร์ฟเวอร์เองเป็นเครื่องผู้เล่น', w);
