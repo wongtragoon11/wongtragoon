@@ -1174,6 +1174,7 @@ reg B298-04 = 1
 reg B299-01 = 1
 reg B299-02 = 1
 reg B299-03 = 1
+reg B302-01 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
