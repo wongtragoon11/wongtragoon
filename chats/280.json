@@ -1,6 +1,6 @@
 {
  "r": "280",
- "branch": "fix280",
+ "branch": "round280",
  "sha": "91c23f587d9c",
  "files": [
   ".github/crowd-now",
@@ -46,9 +46,11 @@
   "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r279/t_why279.js",
   "tools/tests-r209/r281/t_boss281.js",
-  "tools/tests-r209/r281/t_reset281.js"
+  "tools/tests-r209/r281/t_reset281.js",
+  "server/test/t_srv267.js",
+  "tools/tests-r209/r253/t_data253.js"
  ],
  "doing": "มาช่วยแชตอื่น: รวมงานรอบ 274 276 277 279 เข้าด้วยกันในสาขา round280 หาจุดชนและจับผิดโค้ด (ไม่ส่งเข้า main) และเก็บเรื่องค้างของรอบ 276",
  "state": "on",
- "t": 1798100251501
+ "t": 1798100560378
 }
