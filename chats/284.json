@@ -3,8 +3,12 @@
  "doing": "เซิร์ฟเวอร์คิดของในกระเป๋าคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจากเรื่องเงินรอบ 278",
  "state": "on",
  "files": [
+  ".github/workflows/gate.yml",
+  "CLAUDE.md",
   "FILE_MAP.md",
   "server/deploy/backup-daily.sh",
+  "server/private/host.pub",
+  "server/private/side.sealed",
   "server/rules/item-rules.js",
   "server/rules/item-tables.json",
   "server/src/items.js",
@@ -36,6 +40,7 @@
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trainSystem.js",
+  "tools/board.js",
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/itemscan-why.json",
@@ -45,21 +50,12 @@
   "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r278/t_led278.js",
-  "tools/tests-r209/r284/t_itm284.js",
-  "tools/testwords-allow.json",
-  ".github/workflows/gate.yml",
-  "CLAUDE.md",
-  "server/README.md",
-  "server/private/host.pub",
-  "server/private/side.sealed",
-  "server/src/core.js",
-  "server/test/t_srv267.js",
-  "thai-db.js",
-  "tools/board.js",
   "tools/tests-r209/r279/t_board279.js",
-  "tools/tests-r209/r283/t_storm283.js"
+  "tools/tests-r209/r283/t_storm283.js",
+  "tools/tests-r209/r284/t_itm284.js",
+  "tools/testwords-allow.json"
  ],
- "t": 1798106133502,
+ "t": 1798106164696,
  "branch": "round284",
- "sha": "ea828b6d2e68"
+ "sha": "d000fd2ac476"
 }
