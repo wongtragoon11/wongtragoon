@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เสียงเท้าคนข้างๆ ดังครบ ผู้ติดตามไม่หายบนเขา และปิดเสียงอ่านแต้มสงครามแยกได้">
-<meta name="ipo-build" content="1798134367974">
+<meta name="ipo-build" content="1798135540667">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -17138,14 +17138,14 @@ try{(()=>{const G=()=>[{t:'ของใหม่วันที่ 20 พฤศ�
 
 /* รอบ 124 (20 พ.ย. 2569): ข้อความเหตุการณ์ไม่แทรกคิวอ่านระหว่างเปิดเมนู + ข่าว + คู่มือ + ตัวตรวจ */
 try{(()=>{
- const M124={held:0,err:0,last:0,np:0};PV9.__M124=M124;
+ const M124={held:0,err:0,last:0,np:0,ht:0};PV9.__M124=M124;
  const mark=()=>{M124.last=Date.now()};['keydown','pointerdown','touchstart','click'].forEach(ev=>{try{document.addEventListener(ev,mark,true)}catch(e){}});
  const CRIT=/ตาย|ถูก.*(ฆ่า|สังหาร)|เลือดเหลือน้อย|ทัณฑ์|ผู้พัฒนา|ถูกโจมตีโดยผู้เล่น|ต่อสู้ผู้เล่น/;
  const oRaw=sayRaw;
- sayRaw=function(t,sys,nh){try{if(!sys&&typeof t==='string'&&Date.now()-M124.last<=1200&&/พลังรวม|^สวม|^ถอด|โจมตีรวม/.test(t)){M124.ui=(M124.ui|0)+1;PV9.__UIN124=performance.now()+60;return oRaw.call(this,t,1,nh)}if(!sys&&typeof t==='string'&&(mode==='menu'||mode==='input'||mode==='confirm')&&(Date.now()-M124.last>1200||WARMSG299.test(t))&&!/^\[/.test(t)&&!CRIT.test(t)){M124.held++;try{if(nh!==1&&histKeep(t))histPush(t,0,null)}catch(e){}return}}catch(e){M124.err++}return oRaw.apply(this,arguments)};
+ sayRaw=function(t,sys,nh){try{if(!sys&&typeof t==='string'&&Date.now()-M124.last<=1200&&/พลังรวม|^สวม|^ถอด|โจมตีรวม/.test(t)){M124.ui=(M124.ui|0)+1;PV9.__UIN124=performance.now()+60;return oRaw.call(this,t,1,nh)}if(!sys&&typeof t==='string'&&(mode==='menu'||mode==='input'||mode==='confirm')&&(Date.now()-M124.last>1200||WARMSG299.test(t))&&!/^\[/.test(t)&&!CRIT.test(t)){M124.held++;M124.ht=Date.now();try{if(nh!==1&&histKeep(t))histPush(t,0,null)}catch(e){}return}}catch(e){M124.err++}return oRaw.apply(this,arguments)};
  /* ปิดเมนูแล้วบอกจำนวนข้อความที่ไม่ได้อ่านระหว่างนั้น */
  setInterval(()=>{try{if(mode!=='play')M124.np=Date.now();if(M124.held>0&&mode==='play'){const n=M124.held;M124.held=0;oRaw('ระหว่างเปิดเมนูมีข้อความเหตุการณ์ '+n+' ข้อความ ข้อความสำคัญอ่านย้อนหลังด้วยปุ่มวงเล็บเหลี่ยม',0,1)}}catch(e){M124.err++}},700);
- CHK.push(()=>{const o=[];try{if(M124.err>5)o.push('รอบ 124 ข้อความในเมนู: ผิดพลาด '+M124.err+' ครั้ง');if(M124.held>0&&mode==='play'&&Date.now()-M124.np>8000)o.push('รอบ 124 ข้อความในเมนู: ค้าง '+M124.held);/* รอบ 299: เดิมฟ้องเมื่อพักไว้เกิน 500 ข้อความ คนที่เปิดเมนูค้างไว้นานตอนผู้ติดตามล่าโดนฟ้องทั้งที่ปกติ ตอนนี้ฟ้องเมื่อกลับมาเล่นเกิน 8 วินาทีแล้วยังไม่บอกจำนวน */
+ CHK.push(()=>{const o=[];try{if(M124.err>5)o.push('รอบ 124 ข้อความในเมนู: ผิดพลาด '+M124.err+' ครั้ง');if(M124.held>0&&mode==='play'&&Date.now()-Math.max(M124.np,M124.ht)>8000)o.push('รอบ 124 ข้อความในเมนู: ค้าง '+M124.held);/* รอบ 299: เดิมฟ้องเมื่อพักไว้เกิน 500 ข้อความ คนที่เปิดเมนูค้างไว้นานตอนผู้ติดตามล่าโดนฟ้องทั้งที่ปกติ ตอนนี้ฟ้องเมื่อกลับมาเล่นเกิน 8 วินาทีแล้วยังไม่บอกจำนวน (np ครั้งล่าสุดที่ลูปเห็นเมนูเปิด ht ครั้งล่าสุดที่พักข้อความ เมนูที่เปิดสั้นกว่ารอบของลูปมีแต่ ht) */
   const K=PV9.__AUDIO&&PV9.__AUDIO.KN;['r_bagcl_1','r_eq_cloth_1','r_eq_leather_1'].forEach(n=>{if(!(K&&K.url&&K.url[n]))o.push('รอบ 124: ไม่พบเสียง '+n)})}catch(e){o.push('รอบ 124 ตัวตรวจพัง '+e.message)}return o});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-20',c:[C_FIX],gd:'r124',h:'กด L และสวมเกราะแล้วเงียบ แก้แล้ว นำเสียงซี่ๆ กลางหัวออก ผู้ติดตามล่าที่อื่นไม่มีเสียงที่ตัวเรา เสียงปิดกระเป๋า เสียงสวมเครื่องประดับ และเมนูอ่านทันที รอบ 124',b:[
   'เสียงซี่ๆ เสียงแตกแปลบ สายฟ้า และลมเย็น ที่ดังกลางหัวระหว่างต่อสู้ ตอนโดนตี และตอนผู้ติดตามล่าอยู่ที่อื่น สาเหตุคือเสียงประกอบการปะทะขั้นหลอมความว่างเปล่า ดังทุกครั้งที่มีการตีอสูรตัวใดก็ได้ ไม่ดูว่าอยู่ที่ไหน นำออกแล้ว เสียงตีจริงยังดังตามทิศและระยะ',

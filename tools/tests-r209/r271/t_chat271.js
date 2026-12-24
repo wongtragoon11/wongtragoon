@@ -33,9 +33,9 @@ const until=async(f,ms)=>{const t=Date.now();while(Date.now()-t<ms){try{if(await
  const w7=await until(async()=>(await P()).length>=4,10000),p7=(await P()).map(x=>x.split(': ')[1]);
  T('ป1 ส่งข้อความส่วนตัว 4 ข้อความติดกัน ได้ครบตามลำดับ',p7.slice(0,4).join()===W7.join(),{ms:w7,p7});
  // ผู้รับไม่ได้ฟังอยู่ (ซ่อนหน้าเกม) แล้วกลับมา ต้องได้ครบ รวมข้อความยาว
- await B.ev("(Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}),1)");await sleep(4500);
+ /* รอบ 295: ตัวซ่อม KP295 ตั้งให้เกมเห็นว่าจอติดเสมอภายใน 6 วินาที ชุดนี้จึงซ่อนซ้ำทุก 0.1 วินาทีจนถึงตอนที่ให้กลับมา */await B.ev("(window.__h271=setInterval(()=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}),100),Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}),1)");await sleep(4500);
  await A.ev("(async()=>{for(const t of ['ค้างหนึ่ง','ค้างสอง',"+JSON.stringify('ค้างยาว'+'กขคงจฉชซ'.repeat(32))+"])await HOOK.pm28.send("+to+",t);return 1})()");await sleep(800);const n8=(await P()).length;
- await B.ev("(delete document.hidden,1)");
+ await B.ev("(clearInterval(window.__h271),delete document.hidden,1)");
  const w8=await until(async()=>(await P()).length>=n8+3,12000),p8=(await P()).slice(n8).map(x=>x.split(': ')[1]||'');
  T('ป2 ผู้รับไม่ได้ฟังอยู่ กลับมาได้ครบ 3 ข้อความตามลำดับ',n8===p7.length&&W8.every((w,i)=>String(p8[i]||'').startsWith(w)),{ms:w8,n8,p8:p8.map(x=>x.slice(0,10))});
  T('ป3 ข้อความส่วนตัวยาวมาเป็นข้อความเดียวครบทุกตัว',p8.length===3&&String(p8[2]).split(UN).length-1===32,{n:p8.length});
