@@ -11,4 +11,7 @@ if [ "${SIZE:-0}" = 1 ]; then echo "#size"; runuser -u "${TH_USER:-ipo}" -- nice
 const { DatabaseSync } = require("node:sqlite"); const d = new DatabaseSync(process.argv[1], { readOnly: true }); // ขนาดของแต่ละช่องชั้นบนสุด: จำนวนแถว ไบต์ จำนวนลูก
 for (const r of d.prepare("SELECT substr(k,1,instr(k,\x27/\x27)-1) AS t, count(*) AS n, sum(length(v)) AS b, count(DISTINCT substr(k,1,instr(k,\x27/\x27)+instr(substr(k,instr(k,\x27/\x27)+1)||\x27/\x27,\x27/\x27))) AS c FROM kv GROUP BY t ORDER BY b DESC").all()) console.log(r.t || "-", r.n, r.b, r.c);
 d.close();' "$D/game.db" 2>/dev/null || true; fi
+# ผลของส่วนตรวจส่วนตัว (รอบ 283) มีชื่อผู้เล่น SIDE=1 ขอตัวโปรแกรมต้นฉบับด้วย เพื่อให้แชตอื่นแก้ต่อได้
+echo "#side"; cat "$D/side/out/report.json" 2>/dev/null || echo "{}"; echo
+if [ "${SIDE:-0}" = 1 ]; then echo "#sidesrc"; tar -C "$D/side" -cz app $( [ -d "$D/side/dev" ] && echo dev ) 2>/dev/null | base64 -w0 || true; echo; fi
 echo "#machine"; echo "แกน $(nproc)"; vmstat 1 6 2>/dev/null | sed 1d; head -1 /proc/stat; uptime; free -m | sed -n 1,2p; df -h "$D" | tail -1; ls -l --time-style=+%F_%H:%M /var/backups/ipo-thai 2>/dev/null | tail -n 5 || true

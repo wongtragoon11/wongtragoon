@@ -154,7 +154,7 @@ class Engine {
     if (opt && opt.dry) return true;
     for (const op of ops) op.o = (op.v !== null && typeof op.v === 'object' && this.upViews(op.p)) ? (opt && opt.prev !== undefined && ops.length === 1 ? opt.prev : this.store.get(op.p)) : undefined; // ค่าเก่า ใช้หาส่วนที่เปลี่ยนจริง (อ่านเฉพาะเมื่อมีเครื่องฟังช่องนั้นหรือช่องแม่)
     this.store.apply(ops);
-    this.stats.writes++; if (this.onWrite) this.onWrite(ops);
+    this.stats.writes++; if (this.onWrite) this.onWrite(ops, auth);
     this.cur = (opt && opt.origin && typeof opt.oid === 'number' && Number.isFinite(opt.oid) && ops.length === 1) ? opt : null; // เครื่องผู้เขียนที่บอกว่าเก็บสำเนาค่าที่ส่งไว้ (ดู emitPairs)
     try {
       if (ops.length === 1) this.notify(ops[0], null);

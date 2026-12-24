@@ -116,7 +116,7 @@ class Watch {
     for (const h of al.slice(0, 3)) { const m = label(h.e.m, h.u); W.push('ปัญหาใหม่ ' + KIND[h.k] + ' ' + h.d + ' เครื่อง' + (m ? ' ' + m : '') + ' รหัส ' + h.c); } if (al.length > 3) W.push('และปัญหาใหม่อีก ' + (al.length - 3) + ' เรื่อง');
     if (sk >= 2 || sl.some(d => now - d.s >= 30 * MIN)) W.push('เซฟค้าง ' + sk + ' เครื่อง'); if (bu >= 2) W.push('เซฟถอยหลัง ' + bu + ' คน');
     for (const k of Object.keys(den)) { const [n, u] = den[k]; if (CRIT.has(k) ? (u >= 3 || n >= 30) : (u >= 5 || n >= 60)) W.push('คำขอ ' + k + ' ถูกปฏิเสธ ' + n + ' ครั้ง จาก ' + u + ' คน'); }
-    if (kick >= 3) W.push('เซิร์ฟเวอร์ตัดการเชื่อมต่อ ' + kick + ' ครั้งใน 40 นาที'); if (re) W.push('กฎฐานข้อมูลผิดพลาด ' + re + ' ครั้ง');
+    if (kick >= 3) { const L = this.srv.S.cutL, e = L && L[L.length - 1]; W.push('เซิร์ฟเวอร์ตัดการเชื่อมต่อ ' + kick + ' เครื่องใน 40 นาที' + (e && e.top[0] ? ' ล่าสุดกำลังส่ง ' + e.top[0][0] : '')); } if (re) W.push('กฎฐานข้อมูลผิดพลาด ' + re + ' ครั้ง');
     if (pk >= 8 && conns <= pk / 4) W.push('ผู้เล่นหายไปพร้อมกัน จาก ' + pk + ' เหลือ ' + conns + ' เครื่อง');
     if (this.errs.length) W.push('โปรแกรมเซิร์ฟเวอร์ผิดพลาด ' + this.errs.length + ' ครั้ง'); if (lp >= 200) W.push('เซิร์ฟเวอร์หน่วง ' + lp + ' มิลลิวินาที');
     if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง'); if (this.srv.S.guards) { this.srv.S.guards.wake(); W.push(...this.srv.S.guards.warn()); } if (this.srv.S.money) W.push(...this.srv.S.money.warn()); // รอบ 278: แกนกลางตัวกันตัวซ่อมกับตัวตรวจเฝ้ากันเอง
@@ -126,7 +126,7 @@ class Watch {
   status() { return this.out ? this.out.o : { ok: 0, at: 0 }; }
   // แถวของเซิร์ฟเวอร์ในเมนูตรวจบั๊กรายเครื่องของผู้บงการ เขียนเมื่อเนื้อหาเปลี่ยน ไม่ถี่กว่า 5 นาที ใช้รูปเดียวกับรายงานของเครื่องอื่น เมนูเดิมอ่านได้เลย
   row() {
-    const now = this.o.now(); if (!this.o.owner || !this.base || !this.out || now - this.rowAt < 5 * MIN) return; const s = this.out, p = s.W.filter(w => !/^(และ)?ปัญหาใหม่/.test(w)).concat(this.errs.slice(-1).map(e => 'ข้อผิดพลาดล่าสุดของโปรแกรม ' + e.m), s.H.filter(h => h.neu).slice(0, 10).map(h => 'ปัญหาใหม่ ' + h.d + ' เครื่อง ' + KIND[h.k] + ' ' + h.e.m)).map(t => t.slice(0, 140));
+    const now = this.o.now(); if (!this.o.owner || !this.base || !this.out || now - this.rowAt < 5 * MIN) return; const s = this.out, p = s.W.filter(w => !/^(และ)?ปัญหาใหม่/.test(w)).concat(this.srv.S.side ? this.srv.S.side.lines() : [], this.errs.slice(-1).map(e => 'ข้อผิดพลาดล่าสุดของโปรแกรม ' + e.m), s.H.filter(h => h.neu).slice(0, 10).map(h => 'ปัญหาใหม่ ' + h.d + ' เครื่อง ' + KIND[h.k] + ' ' + h.e.m)).map(t => t.slice(0, 140));
     const sig = JSON.stringify(p.map(norm)); if (sig === this.rowSig && now - this.rowAt < 30 * MIN) return; this.rowAt = now; this.rowSig = sig;
     const R = { n: 'เซิร์ฟเวอร์', d: 'thaiserver', t: now, e: { br: 'โปรแกรมเซิร์ฟเวอร์', os: 'เซิร์ฟเวอร์ไทย', mob: 0, sc: '-', mem: 0, cpu: 0, au: '-', tts: 0, ls: 0, b: s.nb || '-' }, s: { on: 1, dup: 0, lock: 0, quota: 0, sf: 0, cf: 0, ce: '', st: 0, z: '-', sz: -1 } }; if (p.length) R.p = p;
     this.srv.engine.write(null, [{ p: ['devdiag', this.o.owner, 'thaiserver'], v: R }], { admin: true });
@@ -134,7 +134,7 @@ class Watch {
 }
 function start(srv, o) {
   const w = new Watch(srv, o), E = srv.engine, ow = E.onWrite, od = E.onDeny;
-  E.onWrite = ops => { if (ow) ow(ops); try { w.onWrite(ops); } catch (e) { w.st.bad++; } };
+  E.onWrite = (ops, a) => { if (ow) ow(ops, a); try { w.onWrite(ops); } catch (e) { w.st.bad++; } };
   E.onDeny = (a, op, at, why) => { if (od) od(a, op, at, why); try { w.onDeny(a, op, at); } catch (e) { w.st.bad++; } };
   try { w.h = monitorEventLoopDelay({ resolution: 20 }); w.h.enable(); } catch (e) { w.h = null; }
   try { w.gc = new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.duration > 50) w.onSlow('gc', '', e.duration); }); w.gc.observe({ entryTypes: ['gc'] }); } catch (e) { w.gc = null; }

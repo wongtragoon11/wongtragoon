@@ -9,7 +9,7 @@ const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
 const { TokenVerifier, AuthError } = require('./auth');
-const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), guards = require('./guards');
+const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), guards = require('./guards'), side = require('./side');
 
 const VERSION = '267.1';
 const DEFAULT_HOT = ['giftall']; // ของขวัญและประกาศถึงทุกคน ราว 5,000 รายการ ทุกเครื่องขอใหม่ทุกครั้งที่เข้าเกมหรือเปิดหน้าจอกลับมา (วัดจริง 24 ธ.ค. 2569: อ่านจากดิสก์ครั้งละ 100 ถึง 296 มิลลิวินาที ระหว่างนั้นทุกคนรอ)
@@ -34,7 +34,7 @@ function toWire(v) {
 // ช่องย่อยของ DEFAULT_MEM ที่เกมใช้เป็นที่เก็บข้ามวัน จึงต้องอยู่ต่อเมื่อเริ่มบริการใหม่ (รอบ 276 B276-06): bossdmg/wb ราชันอสูรโลกใบเล็กของวันนี้ถูกปราบแล้ว  bossdmg/rj ยอดขายของร้านผู้เล่น  mapchat/rjbiz ป้ายร้าน  mapchat/ys1_ ผลค้นเพลงที่ใช้ร่วมกันทั้งเกม 30 วัน (หายแล้วเปลืองโควตาค้นเพลง)
 // เพิ่มช่องใหม่ในเกมที่ใช้ bossdmg หรือ mapchat เก็บของ ต้องตัดสินก่อนว่าหายได้ไหม tools/precheck.js มีรายชื่อที่รู้จักและฟ้องชื่อใหม่
 const DEFAULT_KEEP = { bossdmg: /^(wb|rj)/, mapchat: /^(rjbiz$|ys1_)/ };
-const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth']); // ชื่อคำสั่งที่รู้จัก ใช้ตั้งชื่อในรายการแรงที่ใช้
+const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth']), INNER = new Set(['flush', 'drop']); // ชื่อคำสั่งที่รู้จัก กับงานในตัวเซิร์ฟเวอร์เอง ใช้ตั้งชื่อในรายการแรงที่ใช้
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
@@ -45,14 +45,23 @@ function createServer(opt) {
   const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops, keep: o.keep, now: o.now });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
-  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false, wIn: 0, wOut: 0 };
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, cutL: [], slowN: 0, closed: false, wIn: 0, wOut: 0 };
 
   // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
   const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; spent(o, p, d); if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
   // แรงที่ใช้แยกตามชนิดคำขอ ช่วงละราว 1 นาที (รอบ 276): ไว้ดูจากเครื่องจริงว่าแรงไปอยู่ที่ไหน ไม่ต้องเดาจากเครื่องทดสอบ มีแต่ชื่อคำสั่งกับชื่อช่องชั้นบนสุดที่กฎรู้จัก ไม่มีข้อมูลผู้เล่น
   const topNames = new Set(Object.keys((typeof rules.src === 'object' && rules.src) || {}).filter(k => /^[a-z]+$/i.test(k))), cost = new Map(); let costT = Date.now(), costL = null;
-  const spent = (o, p, d) => { let k = String(o); if (p !== undefined) { const q = String(Array.isArray(p) ? p[0] : p || ''), a = q.charCodeAt(0) === 47 ? 1 : 0, i = q.indexOf('/', a), n = i < 0 ? q.slice(a) : q.slice(a, i); k = (OPS.has(k) ? k : '-') + ' ' + (topNames.has(n) ? n : 'other'); } let c = cost.get(k); if (!c) cost.set(k, c = [0, 0]); c[0]++; c[1] += d; };
+  // ชื่อของคำขอหนึ่งครั้ง ออกหน้าสถานะที่ทุกคนเปิดดูได้ จึงมีได้เฉพาะคำสั่งและช่องที่รู้จัก ทุกที่ที่ต้องใช้ชื่อเรียกฟังก์ชันนี้ (รอบ 283 B283-02)
+  const tag = (o, p) => { const k = OPS.has(o) || INNER.has(o) ? o : '-'; if (p === undefined) return k; const q = String(Array.isArray(p) ? p[0] : p || ''), a = q.charCodeAt(0) === 47 ? 1 : 0, i = q.indexOf('/', a), n = i < 0 ? q.slice(a) : q.slice(a, i); return k + ' ' + (topNames.has(n) ? n : 'other'); };
+  const spent = (o, p, d) => { const k = tag(o, p); let c = cost.get(k); if (!c) cost.set(k, c = [0, 0]); c[0]++; c[1] += d; };
   const costRoll = now => { const s = (now - costT) / 1000; if (s < 55) return; costL = { s: Math.round(s), top: [...cost].sort((a, b) => b[1][1] - a[1][1]).slice(0, 14).map(([k, v]) => [k, v[0], Math.round(v[1])]) }; cost.clear(); costT = now; }; S.costRoll = costRoll;
+
+  // ตัดเครื่องที่ส่งรัวเกินโควตาหรือรับไม่ทัน: นับหนึ่งครั้งต่อหนึ่งการเชื่อมต่อ และจดว่าก่อนถูกตัดกำลังส่งคำขออะไร (รอบ 283 B283-01: เดิมข้อความที่ค้างในสายหลังสั่งตัดแล้วถูกนับซ้ำทุกข้อความ ตัดเครื่องเดียวจึงขึ้นเป็น 34 ครั้ง และไม่มีที่ไหนบอกว่าเพราะอะไร)
+  function cutOff(c, why, end) {
+    if (c.cut) return; c.cut = true; c.wait.length = 0; S.kicked++; const m = {}, now = Date.now(), k = Math.min(c.n, 128); for (let i = 0; i < k; i++) m[c.rk[i]] = (m[c.rk[i]] || 0) + 1;
+    const ms = k ? now - c.rt[c.n > 128 ? c.n & 127 : 0] : 0, top = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 4), e = { t: now, why, n: c.n, s: Math.round((now - c.t0) / 1000), ms, top }; S.cutL.push(e); if (S.cutL.length > 20) S.cutL.shift();
+    o.log('ตัดการเชื่อมต่อ', why, 'บัญชี', c.auth ? c.auth.uid : '-', 'ต่อมาแล้ว', e.s, 'วินาที ส่งมา', c.n, 'คำขอ', k + ' คำขอหลังสุดใช้เวลา', ms, 'มิลลิวินาที', JSON.stringify(top)); try { end(); } catch (x) { }
+  }
 
   // ---------- คิวส่งออกของแต่ละเครื่อง ----------
   // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
@@ -63,7 +72,7 @@ function createServer(opt) {
     if (!c.out.size) return;
     if (c.ws.readyState !== 1) { c.out.clear(); c.slow = false; return; }
     const ba = c.ws.bufferedAmount;
-    if (ba > o.hardBuf || c.out.size > o.qMax) { S.kicked++; try { c.ws.terminate(); } catch (e) { } return; }
+    if (ba > o.hardBuf || c.out.size > o.qMax) { cutOff(c, 'slow', () => c.ws.terminate()); return; }
     if (ba > o.softBuf) { c.out.setSlow(); c.slow = true; S.slowN++; S.dirty.add(c); return; }
     const data = '[' + c.out.take().join(',') + ']'; c.slow = false;
     S.bytesOut += data.length;
@@ -71,7 +80,7 @@ function createServer(opt) {
   }
   function mkConn(ws, ip) {
     const c = {
-      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), lazy: [], slow: false, kick: false, busy: false, wait: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
+      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), lazy: [], slow: false, kick: false, busy: false, wait: [], cut: false, n: 0, rk: [], rt: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
       push(str, urgent, coKey, lazy) {
         if (lazy && !c.slow) { if (c.lazy.push(str) === 1) S.idle.add(c); return; }
         unlazy(c); c.out.push(str, coKey);
@@ -147,14 +156,15 @@ function createServer(opt) {
   }
   const run = (c, m) => timed(m && m.o, () => handle(c, m), m && m.p);
   function onMsg(c, data, isBinary) {
+    if (c.cut) return; // สั่งตัดไปแล้ว ข้อความที่ค้างในสายไม่ทำต่อ เครื่องนั้นรู้เองว่าคำขอที่ไม่ได้คำตอบคือไม่สำเร็จ (thai-db.js failPending)
     if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
     const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
     c.tok = Math.min(o.burst, c.tok + (now - c.tokT) * o.rate / 1000); c.tokT = now; c.tok -= 1 + (data.length >> 14);
-    if (c.tok < 0) { S.kicked++; try { c.ws.close(4008, 'rate'); } catch (e) { } return; }
+    if (c.tok < 0) { cutOff(c, 'rate', () => c.ws.close(4008, 'rate')); return; }
     let m; try { m = JSON.parse(data.toString('utf8')); } catch (e) { try { c.ws.close(1007, 'bad json'); } catch (x) { } return; }
     const L = Array.isArray(m) ? m : [m];
     if (L.length > 200) { try { c.ws.close(1008, 'too many'); } catch (e) { } return; }
-    for (const x of L) { if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { try { c.ws.close(4008, 'backlog'); } catch (e) { } return; } } else run(c, x); }
+    for (const x of L) { const i = c.n++ & 127; c.rk[i] = tag(x && x.o, x ? x.p : undefined); c.rt[i] = now; if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { cutOff(c, 'backlog', () => c.ws.close(4008, 'backlog')); return; } } else run(c, x); }
   }
 
   // ---------- REST ----------
@@ -200,7 +210,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; if (c.sock) { wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; } }
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, side: S.side ? S.side.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -272,8 +282,9 @@ if (require.main === module) {
   if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
   if (E.TH_MEMORY_ONLY !== '1') try { crowd.start(srv, { dir: path.join(dataDir, 'inbox'), tops: watch.fromRules(srv.o.rulesFile).tops, log }); } catch (e) { log('เปิดทางเข้าของบอทไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 276: บอททดสอบภาระ ปกติปิดสนิท
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_MONEY !== '0') try { money.start(srv, { file: path.join(dataDir, 'money.db'), log }); } catch (e) { log('เปิดสมุดบัญชีเงินไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278: คิดเงินคู่ไปเงียบๆ ไม่มีผลกับผู้เล่น ปิดได้ด้วย TH_MONEY=0
-  try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
-  let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); try { if (srv.S.money) srv.S.money.stop(); } catch (e) { } srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
+  if (E.TH_MEMORY_ONLY !== '1' && E.TH_SIDE !== '0') try { side.start(srv, { dir: path.join(dataDir, 'side'), dbFile: srv.o.dataFile, rulesFile: srv.o.rulesFile, log }); } catch (e) { log('เปิดส่วนตรวจส่วนตัวไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 283: เปิดหลังตัวอื่นที่ฟังการเขียน เพราะต้องได้ชื่อบัญชีของผู้เขียน ปิดได้ด้วย TH_SIDE=0
+  try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); if (srv.S.side) srv.S.side.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
+  let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); try { if (srv.S.side) srv.S.side.stop(); } catch (e) { } try { if (srv.S.money) srv.S.money.stop(); } catch (e) { } srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });
   process.on('unhandledRejection', e => { log('คำสัญญาที่ไม่ได้จับ', String(e && e.stack || e)); });

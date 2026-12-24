@@ -256,6 +256,10 @@
   - server/src/guards.js (รอบ 278): แกนกลางตัวกันและตัวซ่อมของเซิร์ฟเวอร์ทุกระบบ ลงทะเบียนด้วย G.reg ต้องมีทั้งตัวตรวจและตัวซ่อม ซ่อมไม่หาย 3 ครั้งปิดเฉพาะระบบนั้น
   - server/rules/money-rules.js และ server/rules/money-tables.json (รอบ 278): กติกาเงินทุกรหัส และตารางราคาที่ tools/money-tables.js ดึงจากเกมจริง ห้ามแก้ json ด้วยมือ
   - server/test/t_money278.js (43 ข้อ) server/test/t_guard278.js (44 ข้อ แกล้งทำพังทุกตัวกัน) และ server/test/led278.js (ตัวช่วยเปิดสมุดของเกมตัวจริงในโปรแกรมทดสอบ) รอบ 278 ในด่าน
+  - server/src/side.js และ server/src/side-box.js (รอบ 283): ส่วนตรวจส่วนตัว ตัวส่งเหตุการณ์ (side.js) กับกล่องแยกโปรแกรมที่เปิดตัวตรวจ (side-box.js) เฝ้าดูอย่างเดียว แก้ข้อมูลเกมไม่ได้ ตัวตรวจเองไม่อยู่ในคลัง อยู่บนเครื่องเซิร์ฟเวอร์
+  - server/private/ (รอบ 283): side.sealed ชุดของตัวตรวจที่ปิดผนึกแล้ว เปิดได้เฉพาะเครื่องเซิร์ฟเวอร์ และ host.pub กุญแจสาธารณะของเครื่องนั้น ห้ามวางไฟล์อื่น (เริ่มมีไฟล์หลังติดตั้งครั้งแรก)
+  - server/deploy/side-seal.sh และ server/deploy/side-live.sh (รอบ 283): ปิดผนึกจากเครื่องของผู้ช่วย และเปิดบนเครื่องเซิร์ฟเวอร์ผ่าน deploy-thai.yml แบบ mode=side (text เป็น key put off) ไม่เริ่มบริการใหม่
+  - server/test/t_side283.js (42 ข้อ) และ server/test/t_seal283.js (19 ข้อ) รอบ 283 ในด่าน ใช้ตัวตรวจปลอม
   - server/deploy/backup-daily.sh (รอบ 271): สำรองฐานข้อมูลรายวันไว้บนเครื่องเซิร์ฟเวอร์ เก็บ 14 วัน เรียกจาก cron.daily และจากตัวติดตั้ง
   - server/deploy/report-live.sh และ server/deploy/read-report.sh (รอบ 271): ขอรายงานฉบับเต็มของตัวตรวจจากเครื่องเซิร์ฟเวอร์ผ่าน deploy-thai.yml แบบ mode=report เข้ารหัสด้วยกุญแจที่สร้างใหม่ทุกครั้ง เปิดได้เฉพาะเครื่องที่สั่ง
   - server/deploy/install.sh: ตัวติดตั้งบนเครื่องเช่า (Node บริการ ipo-thai Caddy ไฟร์วอลล์ สำรองรายวัน) สั่งผ่าน .github/workflows/deploy-thai.yml โดยแก้ไฟล์ .github/deploy-thai-now ใช้ความลับ TH_SSH_PASSWORD ยังไม่ได้ทดสอบกับเครื่องจริง
