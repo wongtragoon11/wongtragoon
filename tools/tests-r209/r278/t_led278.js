@@ -40,7 +40,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
     const b1 = await bal(A), t1 = await A.ev('window.__ML278.tick'); await sleep(1500); const t2 = await A.ev('window.__ML278.tick'); await A.ev("(mny('cuse',()=>{S.coin-=200;S.gold+=100}),1)"); const back = await saved(A, uA);
     T('ข ' + id + ' แกล้งทำพังแล้ว ฟ้อง ซ่อม เงียบ เงินไม่เปลี่ยนแม้บาทเดียว ตัวนับยังเดิน และรายการถัดไปถึงเซิร์ฟเวอร์', !!r.say && !r.quiet && r.ok === 1 && r.fx === 1 && !r.off && r.on === 1 && eq(b0, b1) && t2 > t1 && back, { r, b0, b1, t1, t2, back });
   }
-  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก', Object.keys(B).every(k => ids.includes(k)) && all.every(k => /^(led|itm|rlm)_/.test(k)), all);
+  T('ข จบ ทะเบียนตัวกันฝั่งเกมครบทุกตัวที่ชุดนี้รู้จัก', Object.keys(B).every(k => ids.includes(k)) && all.every(k => /^(led|itm|rlm|fst)_/.test(k)), all);
   // ---------- ค ค่าเงินเสียทุกแบบ ----------
   await A.ev("(S.coin=4321,S.sm=77,S.sh=8,S.sx=3,1)"); await saved(A, uA); const v0 = await bal(A), D = ['S.gold=NaN', 'S.coin=undefined', 'delete S.sm', "S.sh='x'", 'S.sx=Infinity', 'S.gold=null'], out = [];
   for (const d of D) { await A.ev(`(${d.startsWith('delete') ? '(()=>{' + d + ';return 1})()' : d},1)`); const ok = await until(async () => eq(await bal(A), v0), 9000); out.push([d, !!ok]) }

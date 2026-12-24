@@ -4247,7 +4247,7 @@ try{(()=>{
    let sc=null;if(d.s==='auto'){let b=0;CS.forEach(c=>{const k=rk(c);if(o.j[c.id]&&k>b){b=k;sc=c}})}else if(d.s&&CSM[d.s]&&o.j[d.s]&&rk(CSM[d.s])>0)sc=CSM[d.s];
    if(sc)P.push(RK[rk(sc)][1]+sc.n);
    let ep=null;if(d.e==='auto'){const L=epList();if(L.length)ep=L[L.length-1]}else if(d.e&&epHas(d.e))ep=EPM[d.e];if(ep)P.push('ฉายา'+ep[1]);
-   if(S.title&&typeof S.title==='string')P.push('ฉายา'+S.title.slice(0,20));return P.join(' ').slice(0,90)}catch(e){return ''}};
+   if(S.title&&typeof S.title==='string')P.push('ฉายา'+S.title.slice(0,20));{const f9=HOOK.festTt?HOOK.festTt():'';if(f9)P.push('ฉายา'+f9)}/* รอบ 290 ฉายาเทศกาล */return P.join(' ').slice(0,90)}catch(e){return ''}};
  CSE.tt=titleStr;window.__CS100=CSE;
  /* ----- ภารกิจประจำวัน (3 ข้อ ผู้รับเชิญชั้นในได้ 4 ข้อ ผู้อาวุโสรับเชิญหัวหน้าขึ้นไปได้ 5 ข้อ) ----- */
  const nTask=c=>{const k=rk(c);return 3+(k>=3?1:0)+(k>=5?1:0)};
