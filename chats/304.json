@@ -3,21 +3,21 @@
  "doing": "รอบ 304 แก้สูตรพลังต่อสู้ทั้งระบบ (ผู้บงการอนุญาต 25 ธ.ค. 04:57) แตะ security-guard.js ส่วนคิดความเสียหาย combat-system.js mhp อสูร บอส และ server/src/fight.js แชตอื่นที่แตะจุดเหล่านี้บอกกันก่อน",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
   "server/rules/power-tables.json",
+  "server/src/fight.js",
   "server/src/power.js",
   "src/game/combat-system.js",
   "src/game/lock.json",
   "src/game/sect-npc-system.js",
   "src/game/security-guard.js",
-  "tools/power-tables.js",
-  "tools/tests-r209/r304/t_pw304.js",
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "server/src/fight.js",
   "src/game/update-why.txt",
-  "tools/gate.js"
+  "tools/gate.js",
+  "tools/power-tables.js",
+  "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798150637205,
+ "t": 1798150872186,
  "branch": "round304",
- "sha": "f2a4e1fa1167"
+ "sha": "5a7c344cf1e3"
 }
