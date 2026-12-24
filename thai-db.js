@@ -149,7 +149,7 @@ function onMsg(m, gen) {
     doAuth().then(() => {
       if (gen !== ST.gen) return;
       for (const g of ST.groups.values()) listen(g);
-      setUp(true);
+      setUp(true); fixHi();
       if (ST.firstRes) { const f = ST.firstRes; ST.firstRes = ST.firstRej = null; f(true); }
     }).catch(e => {
       if (gen !== ST.gen) return; ST.lastErr = String(e && e.message || e);
@@ -158,7 +158,8 @@ function onMsg(m, gen) {
     });
     return;
   }
-  if (m.x === 'authexp') { doAuth().catch(() => { }); }
+  if (m.x === 'authexp') { doAuth().catch(() => { }); return; }
+  if (m.x === 'fix' && ST.fixCb) safe(ST.fixCb, m); // รอบ 293 เซิร์ฟเวอร์สั่งแก้ยอด (server/src/settle.js) เกมทำที่ money-ledger.js svFix
 }
 function startTimers() {
   stopTimers();
@@ -200,12 +201,15 @@ export function thaiReauth() {
 }
 // รอบ 272 (ปุ่ม F1 เช็คปิง): เวลาไปกลับถึงเซิร์ฟเวอร์จริงหนึ่งครั้ง หน่วยมิลลิวินาที ใช้คำสั่ง ping เดิมที่เซิร์ฟเวอร์ตอบทันที ไม่อ่านและไม่เขียนฐานข้อมูล
 // ไม่ได้ต่ออยู่ = โยนข้อผิดพลาดขึ้นต้นว่า offline ไม่ตอบในเวลาที่กำหนด = ขึ้นต้นว่า timeout
+// รอบ 293: เกมบอกว่ารู้จักคำสั่งแก้ยอด บอกใหม่ทุกครั้งที่ต่อสาย เซิร์ฟเวอร์รุ่นเก่าไม่รู้จักคำสั่งนี้ ตอบว่าไม่รู้จัก ไม่มีผลอะไร
+function fixHi() { if (ST.fixCb && ST.up) rpc({ o: 'fx' }, 15000).catch(() => { }); }
+export function thaiFix(cb) { ST.fixCb = typeof cb === 'function' ? cb : null; fixHi(); }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
   return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
 }
-export function thaiState() { return { rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt }; }
+export function thaiState() { return { rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0 }; }
 
 // ---------- ตัวฟัง ----------
 const qEnc = L => { if (!L || !L.length) return null; const q = {}; for (const c of L) { if (c.t === 'orderByChild') { q.ob = 'c'; q.ck = c.k; } else if (c.t === 'orderByKey') q.ob = 'k'; else if (c.t === 'orderByValue') q.ob = 'v'; else if (c.t === 'startAt') q.sa = c.v; else if (c.t === 'endAt') q.ea = c.v; else if (c.t === 'equalTo') q.eq = c.v; else if (c.t === 'limitToFirst') q.lf = c.n; else if (c.t === 'limitToLast') q.ll = c.n; } return q; };

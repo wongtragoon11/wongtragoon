@@ -9,7 +9,7 @@ const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
 const { TokenVerifier, AuthError } = require('./auth');
-const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), items = require('./items'), realm = require('./realm'), guards = require('./guards'), side = require('./side'), fight = require('./fight');
+const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), items = require('./items'), realm = require('./realm'), guards = require('./guards'), side = require('./side'), fight = require('./fight'), settle = require('./settle');
 
 const VERSION = '267.1';
 const DEFAULT_HOT = ['giftall']; // ของขวัญและประกาศถึงทุกคน ราว 5,000 รายการ ทุกเครื่องขอใหม่ทุกครั้งที่เข้าเกมหรือเปิดหน้าจอกลับมา (วัดจริง 24 ธ.ค. 2569: อ่านจากดิสก์ครั้งละ 100 ถึง 296 มิลลิวินาที ระหว่างนั้นทุกคนรอ)
@@ -133,6 +133,7 @@ function createServer(opt) {
     try {
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
+        case 'fx': c.fx = 1; return ok(c, m.i, '1'); // รอบ 293 เกมรุ่นนี้รู้จักคำสั่งแก้ยอด (settle.js) เครื่องที่ไม่บอกไม่ถูกส่ง
         case 'get': { if (!m.q && S.conns.size >= o.allMin && parsePath(m.p).join('/') === 'presence') return ok(c, m.i, allPos(c.auth)); const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
         case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
         case 'rm': engine.write(c.auth, [{ p: m.p, v: null }]); return ok(c, m.i, 'true');
@@ -281,9 +282,10 @@ if (require.main === module) {
   if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
   if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
   if (E.TH_MEMORY_ONLY !== '1') try { crowd.start(srv, { dir: path.join(dataDir, 'inbox'), tops: watch.fromRules(srv.o.rulesFile).tops, log }); } catch (e) { log('เปิดทางเข้าของบอทไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 276: บอททดสอบภาระ ปกติปิดสนิท
-  if (E.TH_MEMORY_ONLY !== '1' && E.TH_MONEY !== '0') try { money.start(srv, { file: path.join(dataDir, 'money.db'), log }); } catch (e) { log('เปิดสมุดบัญชีเงินไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278: คิดเงินคู่ไปเงียบๆ ไม่มีผลกับผู้เล่น ปิดได้ด้วย TH_MONEY=0
-  if (E.TH_MEMORY_ONLY !== '1' && E.TH_ITEMS !== '0') try { items.start(srv, { file: path.join(dataDir, 'items.db'), scanWait: 1200000, log }); } catch (e) { log('เปิดสมุดของไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 284: คิดของคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_ITEMS=0 ไล่เซฟบนดิสก์หลังสมุดเงินไล่จบ ไม่แย่งแรงกัน
-  if (E.TH_MEMORY_ONLY !== '1' && E.TH_REALM !== '0') try { realm.start(srv, { file: path.join(dataDir, 'realm.db'), scanWait: 2400000, log }); } catch (e) { log('เปิดสมุดขั้นพลังไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 286: คิดขั้นพลังและแต้มฝึกฝนคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_REALM=0
+  const fix = settle.conf(path.join(dataDir, 'settle.json'), E.TH_SETTLE === '2' ? 2 : E.TH_SETTLE === '0' ? 0 : 1); // รอบ 293 ผู้แก้ยอด โหมด 1 คิดและจดอย่างเดียว ตั้ง TH_SETTLE=2 จึงแก้จริง (ผู้บงการสั่งเจาะจงเท่านั้น)
+  if (E.TH_MEMORY_ONLY !== '1' && E.TH_MONEY !== '0') try { money.start(srv, { file: path.join(dataDir, 'money.db'), fix, log }); } catch (e) { log('เปิดสมุดบัญชีเงินไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278: คิดเงินคู่ไปเงียบๆ ไม่มีผลกับผู้เล่น ปิดได้ด้วย TH_MONEY=0
+  if (E.TH_MEMORY_ONLY !== '1' && E.TH_ITEMS !== '0') try { items.start(srv, { file: path.join(dataDir, 'items.db'), scanWait: 1200000, fix, log }); } catch (e) { log('เปิดสมุดของไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 284: คิดของคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_ITEMS=0 ไล่เซฟบนดิสก์หลังสมุดเงินไล่จบ ไม่แย่งแรงกัน
+  if (E.TH_MEMORY_ONLY !== '1' && E.TH_REALM !== '0') try { realm.start(srv, { file: path.join(dataDir, 'realm.db'), scanWait: 2400000, fix, log }); } catch (e) { log('เปิดสมุดขั้นพลังไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 286: คิดขั้นพลังและแต้มฝึกฝนคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_REALM=0
   if (E.TH_FIGHT !== '0') try { fight.start(srv, { mode: E.TH_FIGHT === '2' ? 2 : 1, log }); } catch (e) { log('เปิดผู้ตัดสินการต่อสู้ไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 287: โหมด 1 คิดคู่ไปเงียบๆ ตั้ง TH_FIGHT=2 จึงตัดสินจริง ปิดได้ด้วย TH_FIGHT=0
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_SIDE !== '0') try { side.start(srv, { dir: path.join(dataDir, 'side'), dbFile: srv.o.dataFile, rulesFile: srv.o.rulesFile, log }); } catch (e) { log('เปิดส่วนตรวจส่วนตัวไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 283: เปิดหลังตัวอื่นที่ฟังการเขียน เพราะต้องได้ชื่อบัญชีของผู้เขียน ปิดได้ด้วย TH_SIDE=0
   try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); if (srv.S.items) srv.S.items.guards(G); if (srv.S.realm) srv.S.realm.guards(G); if (srv.S.side) srv.S.side.guards(G); if (srv.S.fight) srv.S.fight.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
