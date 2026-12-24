@@ -94,7 +94,7 @@ Object.assign(NPC7,{
   S.rum.forEach(r=>{if(r.t!==t||r.done)return;r.p=Math.min(r.g,r.p+n);
    if(r.p>=r.g){r.done=1;mny('rum,'+(r.c-50)/30+','+S.rumD,()=>{S.coin+=r.c});S.exp+=r.x;say('ข่าวลือ '+r.n+' สำเร็จ ได้เหรียญทอง '+r.c+' แต้มฝึกฝน '+r.x);sfx('buyq')}})}
  HOOK.rumAdv=rumAdv;
- const _add18=add;add=function(id,q){_add18(id,q);if(q>0&&mode==='play'&&HERBS.includes(id))try{rumAdv('herb',q)}catch(e){}};
+ const _add18=add;add=function(id,q,w){_add18(id,q,w);if(q>0&&mode==='play'&&HERBS.includes(id))try{rumAdv('herb',q)}catch(e){}};
  setInterval(()=>{if(S.med&&mode==='play')try{rumAdv('med',1)}catch(e){}},1000);
  A.rumors=function(){rumGen();
   menu('ข่าวลือยุทธภพ ประจำวัน รีเฟรชวันใหม่',S.rum.map(r=>({t:r.n+' '+r.p+' จาก '+r.g+' '+r.u+' รางวัล เหรียญทอง '+r.c+' แต้มฝึกฝน '+r.x+(r.done?' สำเร็จแล้ว':'')})))};

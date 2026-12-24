@@ -4,10 +4,10 @@
 
 //#region [game 000350] inventory | add rem remN QTY CONS
 /* ===== inventory ===== */
-function add(id,q){if(!I[id]||!(Number.isFinite(q)&&q>0)){bugLog('กระเป๋า','ใส่ของผิดปกติ '+id+' x'+q);return}const s=S.inv.find(a=>a.id===id);if(s)s.q+=q;else S.inv.push({id,q});if(INVL.on)INVL.m[id]=(INVL.m[id]||0)+q}
-function rem(id){return remN(id,1)}
+function add(id,q,w){/* รอบ 284: w = เหตุของการได้ของ อยู่ใน mny ไม่ต้องบอก */if(!I[id]||!(Number.isFinite(q)&&q>0)){bugLog('กระเป๋า','ใส่ของผิดปกติ '+id+' x'+q);return}const s=S.inv.find(a=>a.id===id);if(s)s.q+=q;else S.inv.push({id,q});if(INVL.on)INVL.m[id]=(INVL.m[id]||0)+q;ilNote(id,q,w)}
+function rem(id,w){return remN(id,1,w)}
 /* ลดของ n ชิ้น (ตรวจจำนวน ปรับสมุดบัญชีกันเสกของ) รอบที่ 5 */
-function remN(id,n){const s=S.inv.find(a=>a.id===id);n=Math.floor(Number(n));if(!s||!(n>=1))return 0;if(n>s.q)n=s.q;s.q-=n;if(INVL.on)INVL.m[id]=Math.max(0,(INVL.m[id]||0)-n);if(s.q<=0)S.inv.splice(S.inv.indexOf(s),1);return n}
+function remN(id,n,w){const s=S.inv.find(a=>a.id===id);n=Math.floor(Number(n));if(!s||!(n>=1))return 0;if(n>s.q)n=s.q;s.q-=n;if(INVL.on)INVL.m[id]=Math.max(0,(INVL.m[id]||0)-n);if(s.q<=0)S.inv.splice(S.inv.indexOf(s),1);ilNote(id,-n,w);return n}
 /* ===== กระเป๋า (รอบที่ 5 ยุบรวม กฎหมวด 6): เดิม invMenu ห่อซ้อน 4 ชั้น (ต้นฉบับ + หินกลางและเกราะ + คำอธิบายของ + หินวิญญาณ 3 ระดับ) และ useItem 2 ชั้น เหลือชั้นเดียวที่นี่
    Enter = ใช้หรือกิน (ของกินที่มีหลายชิ้นเปิดหน้าต่างเลือกจำนวน) / Delete = ทิ้ง (ถามจำนวนแล้วยืนยัน) / หินวิญญาณทุกระดับดูดซับทีละหลายก้อนได้ ===== */
 const QTY={buf:'',bi:-1,open:false,t:0,back:null};/* buf ตัวเลขที่พิมพ์ bi ตำแหน่งที่เลือกตอนพิมพ์ back ของที่เลือกในกระเป๋าก่อนเปิดหน้าต่างเลือกจำนวน */
@@ -415,10 +415,10 @@ function payMenu(total,label,onPay,back,why){/* รอบ 278: why = รหั�
  ops.push({t:'ยกเลิก ไม่ซื้อ',cancel:1});
  menu('ชำระค่า '+label+' ราคา '+priceFull(total),ops,{ent:x=>{
   if(x.cancel){say('ยกเลิก');return back()}
-  if(x.mix){const P=mixPlan();if(!P)return say('หินรวมกันไม่พอแล้ว');mny(why||'zpay',()=>{P.use.forEach((u,i)=>{if(u)CUR[ST9[i].k][2](CUR[ST9[i].k][1]()-u)});if(P.chg)giveChange9(P.chg,P.last)});sfx('buy');onPay();return back()}
+  if(x.mix){const P=mixPlan();if(!P)return say('หินรวมกันไม่พอแล้ว');mny(why||'zpay',()=>{P.use.forEach((u,i)=>{if(u)CUR[ST9[i].k][2](CUR[ST9[i].k][1]()-u)});if(P.chg)giveChange9(P.chg,P.last)});sfx('buy');itx(why||'zpay',onPay);/* รอบ 284: ของที่ได้หลังจ่าย ใช้เหตุเดียวกับเงิน */return back()}
   const s=ST9[x.i],have=CUR[s.k][1]();
   if(have<x.need)return say('ไม่พอ ต้องใช้'+s.n+' '+fmt9(x.need)+' ก้อน มี '+fmt9(have));
-  mny(why||'zpay',()=>{CUR[s.k][2](have-x.need);giveChange9(x.need*s.u-total,x.i)});sfx('buy');onPay();back()}})}
+  mny(why||'zpay',()=>{CUR[s.k][2](have-x.need);giveChange9(x.need*s.u-total,x.i)});sfx('buy');itx(why||'zpay',onPay);back()}})}
 const payBack=(fee,why)=>{try{mny('rf,'+why+','+fee,()=>giveChange9(fee,ST9.length))}catch(e){}};/* รอบ 278: คืนค่าใช้จ่ายที่ชำระผ่าน payMenu เมื่อเงื่อนไขเปลี่ยนระหว่างจ่าย */
 // ร้านค้า: แต่ละร้านขายเฉพาะของในขั้นใหญ่ของร้านนั้น
 const SH9={},TC9={};

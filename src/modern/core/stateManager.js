@@ -116,7 +116,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  ST.tx=(fn,big)=>{if(!ST.has())return false;let d;try{d=JSON.parse(JSON.stringify(S.mw))}catch(e){MW.er('state','คัดลอกสถานะก่อนทำธุรกรรม',e);return false}
   TXY='';try{if(fn(d)===false){ST.rb++;return false}}catch(e){ST.rb++;MW.er('state','ธุรกรรม',e);return false}
   if(!isObj(d)||auditO(d,false)){ST.rb++;MW.er('state','ธุรกรรมถูกยกเลิกทั้งชุด มีค่าเสีย');return false}
-  {const w9=TXY;TXY='';if(d.cash!==S.mw.cash)mny(w9||'zmw',()=>{S.mw=d});else S.mw=d}ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
+  {const w9=TXY,b9=S.mw.bag;TXY='';if(d.cash!==S.mw.cash)mny(w9||'zmw',()=>{S.mw=d});else S.mw=d;ilMw(b9,d.bag,w9||'zmw')/* รอบ 284: ของในกระเป๋าเปลี่ยนด้วยเหตุเดียวกัน */}ST.n++;if(big){try{save()}catch(e){MW.er('state','บันทึกหลังธุรกรรมใหญ่',e)}}return true};
  /* มาถึงครั้งแรก: สร้างข้อมูลตามค่าเริ่มต้น / ข้อมูลเสียทั้งก้อน (ไม่ใช่วัตถุ) ซ่อมเป็นค่าเริ่มต้น ไม่มีของผู้เล่นที่ถูกต้องอยู่ในก้อนที่เสียแบบนั้น */
  /* รอบ 207: เซฟที่สร้างก่อนมีช่องใหม่ (ช่องยังไม่มีเลย ไม่ใช่ค่าเสีย) เติมค่าเริ่มต้นให้ช่องนั้น คืนจำนวนช่องที่เติม */
  ST.mig=()=>{if(!ST.has())return 0;let f=0;KS.forEach(k=>{if(S.mw[k]===undefined){if(k==='cash')mny('mw0',()=>{const g9=cash9();S.mw.cash=g9!==null?g9:SCH.cash.d()});else S.mw[k]=SCH[k].d();f++}});if(f){ST.migN=(ST.migN||0)+f;MW.note('เติมช่องใหม่ของข้อมูลโลกปัจจุบันให้เซฟเดิม '+f+' ช่อง')}return f};

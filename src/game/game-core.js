@@ -231,7 +231,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   if(!fin(S.hp)){S.hp=mhp();fx('hp','เลือดผิดปกติ')}else if(S.hp>mhp()){S.hp=mhp()}else if(S.hp<=0&&mode!=='dead'){S.hp=1;fx('hp0','เลือดติดลบ')}
   if(!fin(S.qi)){S.qi=mqi();fx('qi','ปราณผิดปกติ')}else if(S.qi>mqi())S.qi=mqi();else if(S.qi<0)S.qi=0;
   if(!fin(S.x)||!fin(S.y)||!zoneAt(S.x,S.y)){posAllow();S.x=SP0[0];S.y=SP0[1];posNote();S.med=false;walk=false;fx('pos','ตำแหน่งอยู่นอกแผนที่ ย้ายกลับหมู่บ้าน')}
-  if(!Array.isArray(S.inv)){S.inv=[];fx('inv0','กระเป๋าเสีย')}else{const n=S.inv.length;S.inv=S.inv.filter(a=>a&&I[a.id]&&fin(a.q)&&a.q>0);S.inv.forEach(a=>{a.q=Math.floor(a.q)});if(S.inv.length!==n)fx('inv','พบไอเทมผิดปกติในกระเป๋า นำออกแล้ว')}
+  {const n=ilMend();if(n)fx('inv','พบไอเทมผิดปกติในกระเป๋า '+n+' ช่อง ซ่อมแล้ว')}/* รอบ 284: จำนวนที่เสียคืนจากสมุดของ เดิมลบทั้งช่อง */
   if(S.wpn&&!I[S.wpn]){S.wpn=null;fx('wpn','อาวุธที่สวมไม่ถูกต้อง')}if(S.arm&&!I[S.arm]){S.arm=null;fx('arm','เกราะที่สวมไม่ถูกต้อง')}
   if(!Array.isArray(S.known)){S.known=['fist'];fx('kn0','รายการวิชาเสีย')}else{const n=S.known.length;S.known=S.known.filter(k=>SK[k]);if(!S.known.length)S.known=['fist'];if(S.known.length!==n)fx('kn','พบวิชาที่ไม่มีอยู่ นำออกแล้ว')}
   if(!Array.isArray(S.slots)||S.slots.length!==10){S.slots=Array.from({length:10},(_,i)=>(Array.isArray(S.slots)&&S.slots[i])||null);fx('slots0','ช่องทักษะผิดรูปแบบ')}
