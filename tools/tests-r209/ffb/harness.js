@@ -11,7 +11,8 @@ const THM = require('../r267/thmode');
 const TH = process.env.IPO_TH && process.env.IPO_TH !== '0' ? THM : null;
 const MODS = { 'firebase-app.js': 'app', 'firebase-auth.js': 'auth', 'firebase-firestore.js': 'fs', 'firebase-database.js': 'db' };
 function buildModule(page, key) { return page.evaluate(k => Object.keys(window.__FFB[k]), key).then(ks => `const M=window.__FFB.${key};\nexport const {${ks.join(',')}}=M;\nexport default M;`); }
-const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n';
+// รอบ 278 (สมุดบัญชีเงิน): เงินที่ชุดทดสอบตั้งเองผ่าน ev จดเป็นรหัส gm เงินที่เกมเปลี่ยนเองยังจดตามจริง
+const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.__SAYS=[];window.__SPK=[];const __os=say;say=function(t){try{window.__SAYS.push([Date.now(),String(t)]);if(window.__SAYS.length>5000)window.__SAYS.splice(0,1000)}catch(e){}return __os.apply(this,arguments)};setTimeout(function(){try{[[window.__SR.RA,"A"],[window.__SR.RP,"P"]].forEach(function(q){new MutationObserver(function(){try{var t=q[0].textContent;if(t)window.__SPK.push([Date.now(),q[1],t])}catch(e){}}).observe(q[0],{childList:true,subtree:true,characterData:true})})}catch(e){console.error("spk hook",e)}},0)}catch(__e){console.error("TESTHOOK",__e)};\n\n;try{if(typeof mny==="function"){const __e=window.__T.ev;window.__T.ev=function(c){return mny("gm",function(){return __e(c)})}}}catch(e){}\n';
 // รอบ 237 ช่องส่วนตัว PV9: ปกติชุดทดสอบเปิดเกมแบบ "เข้ากันได้" คือให้กล่องส่วนตัวเป็นหน้าต่างเอง ชุดทดสอบเก่าที่เรียก window.__ชื่อ จึงใช้ได้ตามเดิม
 // ตั้ง IPO_PRIV=1 เพื่อเปิดเกมแบบเดียวกับที่ผู้เล่นเจอจริง (กล่องส่วนตัวมองไม่เห็นจากหน้าต่าง) คำสั่งที่ส่งผ่าน ev จะถูกเปลี่ยน window.__ชื่อ เป็น PV9.__ชื่อ ให้เอง
 const PRIV = process.env.IPO_PRIV === '1', PV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/';
@@ -48,7 +49,11 @@ class Harness {
       const u = route.request().url();
       if (u.startsWith('https://game.test/')) {
         const p = u.slice('https://game.test/'.length).split('?')[0].split('#')[0];
-        if (p === '' || p === 'index.html') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
+        if (p === '' || p === 'index.html') {
+          // รอบ 278 (B278-09): เกมเช็กรุ่นใหม่เป็นระยะด้วยคำขอ Range 4 กิโลไบต์แรก ตอบเฉพาะช่วงนั้นแบบเว็บจริง เดิมตอบทั้งไฟล์ 42 เมกะไบต์ โปรแกรมทดสอบ (รวมเซิร์ฟเวอร์ที่อยู่ในตัว) หยุดครั้งละราว 0.4 วินาที ก้าวเดินและเสียงจึงมาช้าเป็นบางครั้งทั้งที่เกมถูก
+          const rg = /^bytes=(\d+)-(\d+)$/.exec(route.request().headers().range || ''); if (rg && +rg[2] < 16384) { if (this.hbOf !== this.html) { this.hbOf = this.html; this.hb = Buffer.from(this.html.slice(0, 20000), 'utf8'); } return route.fulfill({ status: 206, contentType: 'text/html; charset=utf-8', body: this.hb.subarray(+rg[1], +rg[2] + 1) }); }
+          return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
+        }
         if (p.startsWith('sounds/')) { const f = path.join(this.o.snd, decodeURIComponent(p.slice(7))); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'audio/mpeg' }); return route.fulfill({ status: 404, body: '' }); }
         if (/^sfx[0-9a-z]+\.bin$/.test(p)) { for (const d of [this.o.dir2, this.o.dir]) { if (!d) continue; const f = path.join(d, p); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'application/octet-stream' }); } }
         return route.fulfill({ status: 404, body: '' });
