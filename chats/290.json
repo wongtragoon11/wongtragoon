@@ -10,7 +10,7 @@
   "server/rules/money-tables.json",
   "server/rules/realm-rules.js",
   "server/src/items.js",
-  "server/test/t_fest290.js",
+  "server/test/t_festrule290.js",
   "src/game/audio-engine.js",
   "src/game/festival-system.js",
   "src/game/inspector.js",
@@ -51,7 +51,7 @@
   "tools/tests-r209/r290/t_fest290.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798114917166,
+ "t": 1798115894951,
  "branch": "round290",
- "sha": "33beaca14071"
+ "sha": "09bf74fab8e6"
 }
