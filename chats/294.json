@@ -81,9 +81,10 @@
   "tools/tests-r209/r294/m_jade294.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  ".github/workflows/try.yml"
  ],
- "t": 1798129917788,
+ "t": 1798130617587,
  "branch": "round294",
  "sha": "ca385291922f"
 }
