@@ -98,7 +98,7 @@ class Harness {
   async login(C, opt) {
     const p = C.page; opt = opt || {};
     const auto = await p.waitForFunction(G => (window.__T && window.__T.ev(G)) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, GOK, { timeout: 60000 }).then(h => h.jsonValue());
-    if (auto === 'form') { await formFill(p, C.name, C.email, opt.pw || 'pass1234', opt.sex || 'm'); const exists = !!this.hub.users[C.email.toLowerCase()]; await p.click(exists ? '#l_in' : '#l_new'); }
+    if (auto === 'form') { await formFill(p, C.name, C.email, opt.pw || 'pass1234', opt.sex || 'm'); const exists = !!this.hub.users[C.email.toLowerCase()]; await p.click(exists ? '#l_in' : '#l_new', { noWaitAfter: true, timeout: 120000 }); /* B277-04: กดแล้วเกมเริ่มทันที หน้าเกมไม่ตอบหลายสิบวินาทีบนเครื่องช้า ห้ามให้ตัวกดรอจนหมดเวลา รอเหตุการณ์ว่าเกมเริ่มแล้วแทน */ }
     // รอเกมเริ่ม ถ้าไม่เริ่มในเวลา บอกสภาพหน้าเข้าสู่ระบบไว้ในข้อผิดพลาดด้วย (เดิมบอกแค่ว่าหมดเวลา หาสาเหตุไม่ได้ B267-14)
     try { await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 }); }
     catch (e) { const st = await p.evaluate(() => { const g = id => document.getElementById(id), L = g('login'), a = g('app'), h = g('halt'); return { lmsg: g('lmsg') ? String(g('lmsg').textContent) : '', login: !!L && !L.hidden, app: !!a && !a.hidden, halt: !!h && !h.hidden, name: g('l_name') ? g('l_name').value : '', mail: g('l_mail') ? g('l_mail').value : '' } }).catch(x => ({ err: String(x && x.message).slice(0, 120) })); throw new Error('harness.login: เกมไม่เริ่มใน 120 วินาที (' + C.email + ') สภาพหน้า ' + JSON.stringify(st) + ' :: ' + String(e && e.message).slice(0, 120)); }

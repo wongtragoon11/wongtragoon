@@ -178,8 +178,11 @@ const NAMEOK179=n=>typeof n==='string'&&n.trim().length>=2&&n.trim().length<=24&
 function pickName179(sv){try{const src=window.__NAMESRC||'',nw=window.__NAME;if((src==='srv'||src==='new'||src==='local')&&NAMEOK179(nw))return String(nw).trim();if(NAMEOK179(sv))return String(sv).trim();
  try{for(const k of ['ipo_rem','ipo_pre']){const r=JSON.parse(localStorage.getItem(k)||'null');if(r&&String(r.m||'').toLowerCase()===String(window.__EMAIL||'').toLowerCase()&&NAMEOK179(r.n))return String(r.n).trim()}}catch(e){}
  if(NAMEOK179(nw))return String(nw).trim();return String(sv||nw||'ผู้ฝึกตน')}catch(e){return String(sv||window.__NAME||'ผู้ฝึกตน')}}
-CHK.push(()=>{const o=[];try{if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o});
-(window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
+/* รอบ 277: ชื่อบัญชีที่อ่านได้จริง (หรือที่เพิ่งเปลี่ยนด้วยยันต์) คือชื่อจริงเสมอ ชื่อในเกมต้องตรงกัน ไม่ตรงให้ตัวซ่อมคืน (B277-01 B277-02) */
+const accN277=()=>window.__NAMESRC==='srv'&&NAMEOK179(window.__NAME)?String(window.__NAME).trim():'';
+const nmChk277=()=>{const o=[];try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่');else if(a&&S.pname!==a)o.push('ชื่อตัวละคร: ไม่ตรงกับชื่อบัญชี')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o};
+CHK.push(nmChk277);(window.__R5DGH=window.__R5DGH||[]).push(is=>{nmChk277().forEach(m=>is.push(m))});
+(window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))||(a&&S.pname!==a)){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
 
 //#endregion [game 000520]
 
@@ -281,7 +284,15 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  /* รอบ 168: จังหวะตัวซ่อม (__WDT) ให้ตัวตรวจเบื้องหลังเห็น ถ้าหยุดเกิน 15 วินาที ตัวตรวจสั่งเริ่มใหม่ และตัวซ่อมก็เริ่มตัวตรวจใหม่ถ้าตัวตรวจหยุด */
  {const WDT=window.__WDT={last:Date.now(),n:0,iv:0,restart:0};WDT.start=()=>{try{clearInterval(WDT.iv)}catch(e){}WDT.iv=setInterval(()=>{WDT.last=Date.now();WDT.n++;try{watchdog()}catch(e){rec('watchdog: '+e.message)}
    try{const B=window.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}},3000);WDT.last=Date.now()};WDT.start()}
- setTimeout(()=>{try{SELF=selfCheck();if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}},1500);
+ /* รอบ 277 (B277-05): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
+    ตอนนี้ทำทีละส่วน (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH ครั้งละราว 0.05 วินาที) และเริ่มแต่ละส่วนเฉพาะตอนที่ไม่มีข้อความรอพูด (รอได้ไม่เกิน 20 วินาที) ตรวจครบทุกตัวเหมือนเดิม */
+ setTimeout(()=>{const G=window.__R5DGH=window.__R5DGH||[],t0=Date.now();let is=null,i=0;
+  const wait=()=>{try{return Date.now()-t0<20000&&window.__SR.q().length>0}catch(e){return false}};
+  const step=()=>{try{if(wait()){setTimeout(step,150);return}
+    if(!is){const hold=G.splice(0);try{is=selfCheck()}finally{G.unshift(...hold)}}
+    else{const a=performance.now();while(i<G.length&&performance.now()-a<50){const h=G[i++];try{h(is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}}}
+    if(i<G.length){setTimeout(step,60);return}
+    SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
  window.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});window.__WD=watchdog}
 
 //#endregion [game 001040]
