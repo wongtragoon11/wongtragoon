@@ -98,12 +98,14 @@ class Harness {
   async login(C, opt) {
     const p = C.page; opt = opt || {};
     const auto = await p.waitForFunction(G => (window.__T && window.__T.ev(G)) ? 'game' : (document.querySelector('#l_name') && !document.querySelector('#l_name').closest('[hidden]')) ? 'form' : null, GOK, { timeout: 60000 }).then(h => h.jsonValue());
-    if (auto === 'form') { await formFill(p, C.name, C.email, opt.pw || 'pass1234', opt.sex || 'm'); const exists = !!this.hub.users[C.email.toLowerCase()]; await p.click(exists ? '#l_in' : '#l_new'); }
+    if (auto === 'form') { await formFill(p, C.name, C.email, opt.pw || 'pass1234', opt.sex || 'm'); const exists = !!this.hub.users[C.email.toLowerCase()]; await p.click(exists ? '#l_in' : '#l_new', { noWaitAfter: true, timeout: 120000 }); /* B277-04: กดแล้วเกมเริ่มทันที หน้าเกมไม่ตอบหลายสิบวินาทีบนเครื่องช้า ห้ามให้ตัวกดรอจนหมดเวลา รอเหตุการณ์ว่าเกมเริ่มแล้วแทน */ }
     // รอเกมเริ่ม ถ้าไม่เริ่มในเวลา บอกสภาพหน้าเข้าสู่ระบบไว้ในข้อผิดพลาดด้วย (เดิมบอกแค่ว่าหมดเวลา หาสาเหตุไม่ได้ B267-14)
     try { await p.waitForFunction(G => window.__T && window.__T.ev(G), GOK, { timeout: 120000 }); }
     catch (e) { const st = await p.evaluate(() => { const g = id => document.getElementById(id), L = g('login'), a = g('app'), h = g('halt'); return { lmsg: g('lmsg') ? String(g('lmsg').textContent) : '', login: !!L && !L.hidden, app: !!a && !a.hidden, halt: !!h && !h.hidden, name: g('l_name') ? g('l_name').value : '', mail: g('l_mail') ? g('l_mail').value : '' } }).catch(x => ({ err: String(x && x.message).slice(0, 120) })); throw new Error('harness.login: เกมไม่เริ่มใน 120 วินาที (' + C.email + ') สภาพหน้า ' + JSON.stringify(st) + ' :: ' + String(e && e.message).slice(0, 120)); }
     // รอบ 266: อากาศคิดจากเวลาจริง ชุดทดสอบเรื่องอื่นต้องได้ฟ้าใสพื้นแห้งทุกครั้ง (คำสั่งเดียวกับเมนูอากาศทดสอบของผู้ดูแล) ชุดที่ทดสอบฝนส่ง wx: 'real' แล้วสั่งอากาศเอง
     if (opt.wx !== 'real') await p.evaluate(() => { try { window.__T.ev('(window.__MW&&window.__MW.sys.wx?window.__MW.sys.wx.set({I:0,W:0,U:0,th:0}):0)') } catch (e) { } });
+    // B277-08: บัญชีใหม่ได้เมนูเลือกโลกเองราว 16 วินาทีหลังหน้าเกมเริ่มโหลด ชุดทดสอบเรื่องอื่นให้เป็นผู้เล่นที่ตอบเมนูนี้แล้ว ไม่อย่างนั้นเมนูเด้งกลางการทดสอบ ปุ่มเดินไปเลื่อนเมนูแทน (ชุดที่ทดสอบเมนูนี้เองส่ง world: 1)
+    if (!opt.world) await p.evaluate(() => { try { window.__T.ev("(()=>{window.__NEWACC=false;try{if(mode==='menu'&&mn&&mn.rj==='world'){mode='play';mn=null}}catch(e){}return 1})()") } catch (e) { } });
     await p.waitForTimeout(opt.settle || 3000);
   }
   async close() { try { await this.browser.close() } catch (e) {} if (this.th) { try { await this.th.close() } catch (e) {} } }

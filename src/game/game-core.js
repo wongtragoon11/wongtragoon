@@ -178,8 +178,11 @@ const NAMEOK179=n=>typeof n==='string'&&n.trim().length>=2&&n.trim().length<=24&
 function pickName179(sv){try{const src=window.__NAMESRC||'',nw=window.__NAME;if((src==='srv'||src==='new'||src==='local')&&NAMEOK179(nw))return String(nw).trim();if(NAMEOK179(sv))return String(sv).trim();
  try{for(const k of ['ipo_rem','ipo_pre']){const r=JSON.parse(localStorage.getItem(k)||'null');if(r&&String(r.m||'').toLowerCase()===String(window.__EMAIL||'').toLowerCase()&&NAMEOK179(r.n))return String(r.n).trim()}}catch(e){}
  if(NAMEOK179(nw))return String(nw).trim();return String(sv||nw||'ผู้ฝึกตน')}catch(e){return String(sv||window.__NAME||'ผู้ฝึกตน')}}
-CHK.push(()=>{const o=[];try{if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o});
-(window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
+/* รอบ 277: ชื่อบัญชีที่อ่านได้จริง (หรือที่เพิ่งเปลี่ยนด้วยยันต์) คือชื่อจริงเสมอ ชื่อในเกมต้องตรงกัน ไม่ตรงให้ตัวซ่อมคืน (B277-01 B277-02) */
+const accN277=()=>window.__NAMESRC==='srv'&&NAMEOK179(window.__NAME)?String(window.__NAME).trim():'';
+const nmChk277=()=>{const o=[];try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่');else if(a&&S.pname!==a)o.push('ชื่อตัวละคร: ไม่ตรงกับชื่อบัญชี')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o};
+CHK.push(nmChk277);(window.__R5DGH=window.__R5DGH||[]).push(is=>{nmChk277().forEach(m=>is.push(m))});
+(window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))||(a&&S.pname!==a)){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
 
 //#endregion [game 000520]
 
@@ -272,8 +275,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   PEAKS.forEach(p=>{const z=zoneAt(p.x,p.y);if(!z||z.id!==p.z||p.x<0||p.y<0||!(p.h>=1&&p.h<=ALT_MAX)||!(p.r>p.h)||heightAt(p.x,p.y)!==p.h)is.push('ภูเขา '+p.n+' ตั้งค่าผิด')});
   {const kc=k=>{const sh=k.startsWith('S+'),b=sh?k.slice(2):k;return(sh?'S+':'')+(/^[a-z]$/.test(b)?'Key'+b.toUpperCase():/^\d$/.test(b)?'Digit'+b:({'/':'Slash','\\':'Backslash','.':'Period',',':'Comma','[':'BracketLeft',']':'BracketRight',' ':'Space'})[b]||b)};/* ชื่อในตาราง KEYS (เช่น S+a) เป็นรหัสปุ่ม (S+KeyA) */
   ['climbUp','climbDn','musUp','musDn','sfxUp','sfxDn','trackNear','mradarB','herbMenu'].forEach(a=>{if(typeof A[a]!=='function')is.push('ปุ่ม '+a+' ไม่มีคำสั่ง');const k=Object.keys(KEYS).find(x=>KEYS[x]===a);if(!k)is.push('ปุ่ม '+a+' ไม่ได้ผูกคีย์บอร์ด');else{const c=kc(k);if(!MAIN.some(m=>m[1]===c))is.push('ปุ่ม '+a+' ไม่มีในเมนูโทรศัพท์');if(!$('pad').querySelector('[data-code="'+c+'"]'))is.push('ปุ่ม '+a+' ไม่มีในแผงปุ่มสัมผัส')}})}
-  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc);/* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
-  Z.forEach(z=>{const L=mapPlaces(z);if(L.some(w=>w.lm&&!(window.__MPLM&&window.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')});/* เมนู M เฉพาะสถานที่ที่ไปได้ */
+  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc+(w.obj?'|'+w.n:''));/* รอบ 277: สิ่งของ (obj เช่น แปลงผัก ตู้จ่ายน้ำมัน บันได) มีหลายชิ้นในเขตเดียวได้ ฟ้องเมื่อชื่อซ้ำกันเท่านั้น */ /* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
   R.forEach((r,i)=>{if(r.length<4||r.some(v=>!fin(v)))is.push('ตารางพลัง '+i)});
   return is}
  A.diag=function(){SELF=selfCheck();say('ตรวจระบบ: ข้อผิดพลาดที่ดักได้ '+nE+' ครั้ง แก้ข้อมูลอัตโนมัติ '+nF+' ครั้ง ตรวจข้อมูลเกม '+(SELF.length?SELF.length+' จุดผิดปกติ เช่น '+SELF.slice(0,3).join(', '):'ปกติทั้งหมด')+(ER.length?' ล่าสุด '+ER[ER.length-1]:''),1)};
@@ -281,7 +283,20 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  /* รอบ 168: จังหวะตัวซ่อม (__WDT) ให้ตัวตรวจเบื้องหลังเห็น ถ้าหยุดเกิน 15 วินาที ตัวตรวจสั่งเริ่มใหม่ และตัวซ่อมก็เริ่มตัวตรวจใหม่ถ้าตัวตรวจหยุด */
  {const WDT=window.__WDT={last:Date.now(),n:0,iv:0,restart:0};WDT.start=()=>{try{clearInterval(WDT.iv)}catch(e){}WDT.iv=setInterval(()=>{WDT.last=Date.now();WDT.n++;try{watchdog()}catch(e){rec('watchdog: '+e.message)}
    try{const B=window.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}},3000);WDT.last=Date.now()};WDT.start()}
- setTimeout(()=>{try{SELF=selfCheck();if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}},1500);
+ /* เมนู M เฉพาะสถานที่ที่ไปได้ (รอบ 277 ย้ายจากเนื้อของ selfCheck มาเป็นตัวตรวจย่อย 12 ชิ้น ตรวจครบทุกเขตเหมือนเดิม) */
+ for(let k=0;k<12;k++)(window.__R5DGH=window.__R5DGH||[]).push(is=>{Z.forEach((z,i)=>{if(i%12!==k)return;const L=mapPlaces(z);if(L.some(w=>w.lm&&!(window.__MPLM&&window.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!z.cabin&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')})});
+ /* รอบ 277 (B277-05): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
+    ตอนนี้ทำทีละส่วน (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH ครั้งละราว 0.05 วินาที) และเริ่มแต่ละส่วนเฉพาะตอนที่ไม่มีข้อความรอพูด (รอได้ไม่เกิน 20 วินาที) ตรวจครบทุกตัวเหมือนเดิม */
+ setTimeout(()=>{const G=window.__R5DGH=window.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=null,i=0,p1=null;
+  const wait=()=>{try{return Date.now()-t0<20000&&window.__SR.q().length>0}catch(e){return false}};
+  const step=()=>{try{if(wait()){setTimeout(step,150);return}
+    if(!is){const hold=G.splice(0);try{is=selfCheck()}finally{G.unshift(...hold)}}
+    else{const a=performance.now();while(i<G.length&&performance.now()-a<50){const h=G[i++];try{h(is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}}}
+    if(i<G.length){setTimeout(step,60);return}
+    if(is.length&&!p1){p1=is.map(nk);is=null;i=0;setTimeout(step,6000);return}/* พบของผิดปกติ: ตรวจซ้ำอีกรอบหลัง 6 วินาที ฟ้องเฉพาะที่ผิดทั้งสองรอบ ระบบที่ยังเริ่มไม่เสร็จจึงไม่ถูกฟ้องผิด (B277-09) */
+    if(p1)is=is.filter(x=>p1.includes(nk(x)));
+    window.__SC277={n:i,of:G.length,ms:Date.now()-t0,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+ {let c=0;CHK.push(()=>window.__SC277||++c<=20?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 20 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  window.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});window.__WD=watchdog}
 
 //#endregion [game 001040]
