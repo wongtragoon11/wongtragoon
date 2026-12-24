@@ -2,14 +2,8 @@
  "r": "279",
  "branch": "round279",
  "sha": "4d1292c99672",
- "files": [
-  ".github/workflows/gate.yml",
-  "tools/board.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r279/t_board279.js"
- ],
+ "files": [],
  "doing": "ด่านหลายเครื่อง กระดานกลาง ประกาศรีเซ็ตบอกเหตุผล (รอบ 279) และเซิร์ฟเวอร์ตัดสินเรื่องเงิน (รอบ 278)",
  "state": "on",
- "t": 1798094175414
+ "t": 1798097320111
 }
