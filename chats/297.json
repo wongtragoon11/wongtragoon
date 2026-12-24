@@ -42,6 +42,7 @@
   "src/game/sect-npc-system.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "tools/__pycache__/soundear.cpython-313.pyc",
   "tools/gate.js",
   "tools/money-tables.js",
   "tools/precheck.js",
@@ -121,10 +122,9 @@
   "tools/tests-r209/build297/snd/r_drag_hurt_301.mp3",
   "tools/tests-r209/build297/snd/r_drag_hurt_302.mp3",
   "tools/tests-r209/build297/snd/r_drag_hurt_303.mp3",
-  "tools/tests-r209/build297/snd/r_drg_atk_301.mp3",
-  "tools/tests-r209/build297/snd/r_drg_atk_302.mp3"
+  "tools/tests-r209/build297/snd/r_drg_atk_301.mp3"
  ],
- "t": 1798144943300,
+ "t": 1798145028485,
  "branch": "round297",
- "sha": "93bd2e8fde0b"
+ "sha": "b3bb056cb98a"
 }
