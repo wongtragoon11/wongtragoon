@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเทศกาลคริสต์มาสและปีใหม่ มีของขวัญทุกวัน และเซิร์ฟเวอร์ช่วยดูแลเซฟให้">
-<meta name="ipo-build" content="1798120344304">
+<meta name="ipo-build" content="1798125940438">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -23680,14 +23680,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(vo&&vo.k!==w[0]){vStop(vo,vo.k==='idle'||vo.k==='mid'?.8:.6);VO.delete(q.id);vo=null}
     if(vo){const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g*bigG(q),p.pan,p.lp);continue}
     if(w[0])C.push({q,w,lp:w[0]==='idle'||w[0]==='mid'?1:0})}
-   /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุด (ถือช่องมาแล้วอย่างน้อย 1 วินาที)
+   /* ช่องเสียง 6 ช่อง (ข้อตรวจ V210-2 ข้อ 1): รถที่กำลังวิ่ง (ขับผ่าน เร่งออกตัว) ได้ก่อนรถจอดเดินเบา แล้วเรียงตามระยะ ช่องเต็มแล้ว รถวิ่งแย่งช่องจากเสียงเดินเบาที่ไกลที่สุดในกลุ่มที่ถือช่องมาแล้วอย่างน้อย 1 วินาที (B293-06)
       เสียงเดินเบาแย่งกันเองเมื่อคันใหม่ใกล้กว่าเกิน 10 ก้าว (ถือช่องมาแล้วอย่างน้อย 2 วินาที) เสียงของรถที่กำลังวิ่งไม่ถูกแย่ง */
    C.sort((a,b)=>a.lp-b.lp||a.q.d-b.q.d);
    for(const c of C){const q=c.q;const nm=KF[c.w[0]](Number(String(q.id).replace(/\D/g,'').slice(-6))||0,q);if(!nm||!fileOk(nm))continue;
     if(!bufOk(nm)){try{HOOK.eng2.want(nm)}catch(e){}VV.miss++;continue}/* ไฟล์ยังถอดรหัสไม่เสร็จ: ขอถอดแล้วข้าม ไม่แย่งช่องของใคร (ข้อตรวจ V210-3) */
-    if(VO.size>=VMAX){let vic=null,vd=-1;VO.forEach((vo,id)=>{if(vo.k!=='idle'&&vo.k!=='mid')return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
+    if(VO.size>=VMAX){let vic=null,vd=-1;const old=Date.now()-(c.lp?2000:1000);VO.forEach((vo,id)=>{if((vo.k!=='idle'&&vo.k!=='mid')||vo.t>old)return;const qq=byId.get(id),d=qq?qq.d:1e9;if(d>vd){vd=d;vic=[id,vo]}});
      if(!vic||vd<=q.d)continue;/* แย่งได้เฉพาะเสียงเดินเบาของรถที่ไกลกว่าคันใหม่ รถที่จอดรอใกล้ตัวไม่ถูกแย่ง (ข้อตรวจ V210-3) */
-     const age=Date.now()-vic[1].t;if(c.lp?(vd<=q.d+10||age<2000):age<1000)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
+     if(c.lp&&vd<=q.d+10)continue;vStop(vic[1],.3);VO.delete(vic[0]);VV.pre++}
     const vo=vStart(nm,{k:c.w[0],id:q.id,off:c.w[1],loop:c.w[0]==='idle'||c.w[0]==='mid'||c.w[0]==='run'});if(!vo)continue;VO.set(q.id,vo);
     const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g*bigG(q),p.pan,p.lp)}
    VV.on=VO.size}catch(e){VV.err++;MW.er('audio','เสียงรถ',e)}};
