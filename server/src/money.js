@@ -6,8 +6,9 @@
 //   รายการเดิมมาซ้ำไม่นับซ้ำ (บัญชี + รอบเปิดเกม + เลขลำดับ) มาผิดลำดับหรือเซฟเก่ามาทีหลังไม่ย้อนยอด
 // ทางเขียนเซฟเสียเวลาเพิ่มเฉพาะการตัดก้อนข้อความออกมาเข้าคิว ที่เหลือทำทีหลังเป็นชุดละไม่เกินไม่กี่มิลลิวินาที
 // ห้ามเขียนชื่อหรือรหัสผู้เล่นออกหน้าสถานะ ห้ามเขียนตัวเลขที่ใช้จับโกงจริงลงไฟล์นี้ (คลังเปิดสาธารณะ)
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { isBot } = require('./crowd'), { Worker } = require('worker_threads'), { near, alike, rowHash, blank, walk, total, verdict, ROWS, held, torn } = require('./money-sum');
+const finger = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 20);
 const DAY = 86400000, TZ = 25200000, KEY = '"led278":"', WAL = ['C', 'G', 'M', 'H', 'X', 'R', 'B'];
 const HEAD = /^1\|([a-z0-9]{6,16})\|(\d{0,16})\|([^|~]{13,240})\|(\d{1,12})\|([^|~]{13,240})\|([^|~]*)$/;
 const RDIR = path.join(__dirname, '..', 'rules');
@@ -76,7 +77,8 @@ class Money {
   wal() { if (!this.o.file) return 0; try { return fs.statSync(this.o.file + '-wal').size; } catch (e) { return 0; } }
   // ---------- รับเซฟ ----------
   onWrite(ops) { for (const op of ops) { if (op.p[0] !== 'saves' || op.p.length < 2 || op.v === null || isBot(op.p[1])) continue; const js = op.p.length === 2 ? op.v.js : op.p[2] === 'js' ? op.v : null; if (typeof js !== 'string') continue; const s = cut(js); if (!s) { this.old = (this.old || 0) + 1; continue; } this.push(op.p[1], s, op.p.length === 2 ? op.v.st : undefined); } }
-  push(uid, s, st) { if (this.same.get(uid) === s) return; if (this.same.size > 3000) this.same.clear(); this.same.set(uid, s); if (this.Q.length >= this.o.qMax) { this.Q.shift(); this.lost++; } this.Q.push([uid, s, st, this.o.now()]); }
+  // จำลายนิ้วของก้อน ไม่จำตัวข้อความ: ข้อความที่ตัดออกมาผูกอยู่กับเซฟทั้งก้อน จำไว้แล้วเซฟของทุกคนค้างในหน่วยความจำ (B278-13 วัดได้ 103 เมกะไบต์ต่อ 400 คน)
+  push(uid, s, st) { const f = finger(s); if (this.same.get(uid) === f) return; if (this.same.size > 3000) this.same.clear(); this.same.set(uid, f); if (this.Q.length >= this.o.qMax) { this.Q.shift(); this.lost++; } this.Q.push([uid, s, st, this.o.now()]); }
   // ลงบัญชีหนึ่งชุดในธุรกรรมเดียว ล้มกลางทาง = ไม่ลงเลยทั้งชุดแล้วแยกทำทีละคน คนที่ทำให้ล้ม 3 ครั้งถูกข้าม (ตัวไล่เซฟมาเก็บให้ทีหลัง) คนอื่นไม่ค้างตาม
   work(budget, max) {
     if (!this.on || !this.Q.length) return 0; const t0 = performance.now(), B = budget || this.o.budget, M = max || 1e9, mark = new Map(), did = [], now = this.o.now();
