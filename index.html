@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้ชื่อของที่ผิดทั้งเกม และข่าว F5 อ่านรายละเอียดครบทุกข่าว">
-<meta name="ipo-build" content="1798110160186">
+<meta name="ipo-build" content="1798110181202">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <link rel="icon" href="data:,">
@@ -981,14 +981,16 @@ function bsStep(m,E,me,now,sn,put,del,ld){/* ได้รางวัลเม�
   if(!(v.t>sn-120000))return;const pv=m.bsv[id]<0?0:(m.bsv[id]||0);if(v.d>pv){dmg+=v.d-pv;m.bsv[id]=v.d;(m.lw=m.lw||{})[id]=now}});
  if(dmg>0){m.hp=Math.min(mx,m.hp-dmg);m.shr=(m.shr||0)+dmg}
  if(m.hp<=0){if(share()){if(m.sbid)m.rk=1;kill(m)}else{m.sdie=1;m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';if(target===m)target=null;if(m.sbid)SM199.odie(m)}return true}
- /* 4) ตำแหน่งบอสตรงกัน: ถ้าเราไม่ได้สู้กับบอสเอง แต่มีคนอื่นกำลังตีอยู่ บอสในเครื่องเราย้ายไปอยู่ติดตัวคนที่กำลังสู้ (บอสไล่ตามคนที่ตีมันอยู่แล้ว) ได้ยินและเห็นบอสที่เดียวกัน */
+ /* 4) ตำแหน่งบอสตรงกัน: ถ้าเราไม่ได้สู้กับบอสเอง แต่มีคนอื่นกำลังตีอยู่ บอสในเครื่องเราย้ายไปอยู่ติดตัวคนที่กำลังสู้ (บอสไล่ตามคนที่ตีมันอยู่แล้ว) ได้ยินและเห็นบอสที่เดียวกัน
+    รอบ 284 (B284-11): คนที่สู้ยืนตีจากนอกถิ่นของมันได้ ในเครื่องของเขาอสูรไล่มาได้แค่ขอบถิ่น เครื่องเราจึงวางที่ขอบถิ่นด้านที่ใกล้เขาที่สุด เดิมวางนอกถิ่น ตัวกันดึงกลับ แล้ววางใหม่วนทุกวินาที เสียงอสูรกระโดดไปมา */
  try{
   const mine=now-(m.myT||0)<10000||(m.ag&&Math.hypot(S.x-m.x,S.y-m.y)<15);
   if(!m.sbid&&!mine&&m.lw&&HOOK.liveAll&&Array.isArray(m.home)){/* อสูรร่วมย้ายตามคนที่สู้ด้วย SM199.reloc */let fid=null,ft=now-8000;Object.keys(m.lw).forEach(id=>{if(m.lw[id]>ft){ft=m.lw[id];fid=id}});
    const p=fid&&(HOOK.liveAll()||[]).find(v=>v&&String(v.id).split('~')[0]===fid&&v.z===m.z&&Number.isFinite(v.x)&&Number.isFinite(v.y));
-   if(p&&Math.hypot(p.x-m.x,p.y-m.y)>2.5&&Math.hypot(p.x-m.home[0],p.y-m.home[1])<=30){const O=PV9.__MAI&&PV9.__MAI.occ;
-    for(const [dx,dy] of [[0,-1],[1,0],[-1,0],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[0,-2],[2,0],[-2,0],[0,2]]){const x=p.x+dx,y=p.y+dy,z=zoneAt(x,y);
-     if(!z||z.id!==m.z||solidAt(x,y)||(O&&O.has(x+','+y))||(x===S.x&&y===S.y))continue;
+   if(p&&HOOK.aiTerr&&HOOK.aiCanStand&&Math.hypot(p.x-m.home[0],p.y-m.home[1])<=30){const O=PV9.__MAI&&PV9.__MAI.occ,TR=HOOK.aiTerr(m),px=Math.round(p.x),py=Math.round(p.y);let gx=px,gy=py,bd=1e9;
+    if(!TR.some(r=>px>=r[0]&&px<=r[2]&&py>=r[1]&&py<=r[3]))TR.forEach(r=>{const x=Math.max(r[0],Math.min(r[2],px)),y=Math.max(r[1],Math.min(r[3],py)),d=Math.hypot(x-px,y-py);if(d<bd){bd=d;gx=x;gy=y}});
+    if(Math.hypot(gx-m.x,gy-m.y)>2.5)for(const [dx,dy] of (bd<1e9?[[0,0]]:[]).concat([[0,-1],[1,0],[-1,0],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[0,-2],[2,0],[-2,0],[0,2]])){const x=gx+dx,y=gy+dy;
+     if(!HOOK.aiCanStand(m,x,y)||solidAt(x,y))continue;
      if(O){const k0=m.x+','+m.y;if(O.get(k0)===m)O.delete(k0);O.set(x+','+y,m)}m.x=x;m.y=y;if(m.ai&&m.ai.st!=='dead'){m.ai.st='idle';m.ai.t=now+900}break}}}}catch(e){}
  return false}
 const BOSSREQ={pboar:2,bsnake:2,king:3,lion:3,king2:3,bsnake2:4,lion2:4,sqn3:3,bkb3:3},NEAR_LO=3,PARTY_R=30,PARTY_CAP=5,BARRIER=.002;
