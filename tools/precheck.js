@@ -127,6 +127,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const r = cp.spawnSync(process.execPath, ['tools/msglen.js', '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 }), o = (r.stdout || '') + (r.stderr || '');
   ok('ข้อความกระชับ: ไม่มีข้อความใหม่ที่ยาวเกินเพดาน และไม่มีจุดที่อ่านรายการรวดเดียวเป็นข้อความเดียว (B266-06 B266-12)', r.status === 0 && /^ผ่าน /m.test(o), o.split('\n').slice(0, 5).join(' / ').slice(0, 500));
 }
+// รอบ 272 ข่าวใหม่ขึ้นไปอยู่บนสุดเสมอ ชุดทดสอบของรอบเก่าจึงห้ามคาดว่าข่าวตัวเองอยู่บนสุดของทั้งหมด ต้องยอมข่าวรอบใหม่กว่า (B270 แก้ชุดรอบ 269 แล้วเกิดซ้ำเป็น B272-03)
+{ const bad = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /\btop\b[^\n]{0,40}===\s*'r\d{3}'/.test(t) && !/\+m\[1\]\s*(>|<|<=|>=)\s*\d{3}/.test(t) });
+  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
 // รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
 { const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
   ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
