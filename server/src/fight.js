@@ -7,7 +7,7 @@
 // พังเองเมื่อไร ปล่อยการตีผ่านตามเดิม ไม่ทำให้การเขียนล้ม
 const fs = require('fs'), path = require('path');
 const FILE = path.join(__dirname, '..', 'rules', 'fight-tables.json');
-const UX = /^([pfP])\|[^|]{0,24}\|(p|f\d{1,2}|)\|[^|]{0,24}$/, DMAX = 1e7, FRESH = 20000, SAVE = 5000, IDLE = 60000, SAY = 5000;
+const UX = /^([pfP])\|[^|]{0,24}\|(p|f\d{1,2}|)\|[^|]{0,24}$/, DMAX = 1e7, FRESH = 20000, SAVE = 5000, IDLE = 60000, SAY = 5000, LATE = 3000;
 const fin = v => typeof v === 'number' && Number.isFinite(v), num = v => (fin(v) ? v : 0);
 const okT = T => !!T && Array.isArray(T.cap) && T.cap.length > 1 && T.cap.every(r => Array.isArray(r) && r.length === 3 && r.every(v => fin(v) && v > 0)) && T.cap.every((r, i) => !i || r[0] >= T.cap[i - 1][0]) && !!T.lim && ['p', 'u', 'v'].every(k => Array.isArray(T.lim[k]) && T.lim[k].every(v => fin(v) && v > 0)) && fin(T.far) && T.far > 0;
 // ความเสียหายจริงกับรูปที่ส่ง (d คูณสิบกำลัง e) สูตรเดียวกับ encDmg และ decDmg ของเกม
@@ -16,8 +16,8 @@ const enc = x => { let m = x, e = 0; while (m > DMAX && e < 9) { m /= 10; e++; }
 class Fight {
   // o: { store, now?, mode?, tables?, log?, say?(from,to) }
   constructor(o) { this.o = Object.assign({ now: Date.now, log: () => { } }, o); this.T = null; this.mode = 0; this.want = o.mode === undefined ? 1 : o.mode; this.err = 0; this.lastE = ''; this.reset(); this.load(o.tables); }
-  reset() { this.pos = new Map(); this.sv = new Map(); this.tk = new Map(); this.sayT = new Map(); this.sweepT = this.o.now(); }
-  load(t) { let T = t; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!this.cnt) this.cnt = { hit: 0, msg: 0, cap: 0, lv: 0, fast: 0, far: 0, gone: 0 }; this.T = okT(T) ? T : null; this.mode = this.T ? this.want : 0; return !!this.T; }
+  reset() { this.pos = new Map(); this.sv = new Map(); this.tk = new Map(); this.sayT = new Map(); this.aw = new Map(); this.sweepT = this.o.now(); }
+  load(t) { let T = t; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!this.cnt) this.cnt = { hit: 0, msg: 0, cap: 0, lv: 0, fast: 0, far: 0, late: 0, gone: 0 }; this.T = okT(T) ? T : null; this.mode = this.T ? this.want : 0; return !!this.T; }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินการต่อสู้ผิดพลาด', this.lastE); }
   // ตำแหน่งล่าสุดของแต่ละคนจากช่องตำแหน่งที่เกมส่งทุกก้าวอยู่แล้ว
   seen(ops) {
@@ -29,12 +29,15 @@ class Fight {
   }
   step(u, now) { let a = this.sv.get(u); if (a && now - a.t < SAVE) return a.s; const s = this.o.store.leaf(['saves', u, 'st']); a = { s: Number.isInteger(s) && s >= 0 ? s : -1, t: now }; this.sv.set(u, a); return a.s; }
   take(key, L, now) { let q = this.tk.get(key); if (!q) this.tk.set(key, q = { n: L[1], t: now }); else { q.n = Math.min(L[1], q.n + Math.max(0, now - q.t) * L[0] / 1000); q.t = now; } if (q.n < 1) return false; q.n--; return true; }
+  // รอบ 291 (B291-14): การตีครั้งแรกหลังวาร์ปมาเจอกันถึงเซิร์ฟเวอร์ก่อนตำแหน่งใหม่ของคนตีได้ (เครื่องส่งตำแหน่งทีละครั้ง รอคำตอบครั้งก่อนอยู่ เน็ตช้าวัดได้เกือบ 2 วินาที) คนเล่นปกติจึงเคยถูกนับว่าไกล
+  // นับว่าไกลเมื่อยังไกลต่อเนื่องเกิน LATE คนที่เคยถูกนับว่าไกลแล้วต้องตีในระยะจริงให้เห็นก่อนจึงได้เวลาเผื่ออีก ระหว่างนั้นเครื่องของคนถูกตียังตรวจระยะเองตามเดิม
+  away(k, now) { let q = this.aw.get(k); if (!q || (!q.b && now - q.l > IDLE)) this.aw.set(k, q = { t: now, l: now, b: 0 }); q.l = now; if (now - q.t > LATE) q.b = 1; return q.b === 1; }
   // หนึ่งการตี คืน '' = ถูกกติกา หรือเหตุที่ไม่ถูก  w.d = ค่าที่ควรเป็นเมื่อแรงเกิน
   judge(from, to, v, now, w) {
     const x = typeof v.x === 'string' ? v.x : '', m = x ? UX.exec(x) : null; if (v.d === undefined || v.k === 1 || (x && !m)) { this.cnt.msg++; return ''; } // ข้อความตอบกัน (ผลการตี รักษา ประลอง) ไม่ใช่การตี
     this.cnt.hit++; const T = this.T, src = m ? m[1] : '', tg = m ? m[2] : '', mx = T.cap.length - 1, sv = this.step(from, now); let st = Math.max(0, Math.min(mx, Math.floor(num(v.s)))), why = '';
     if (sv >= 0 && st > sv + 1) { this.cnt.lv++; why = 'lv'; st = Math.min(mx, sv + 1); } // เผื่อ 1 ขั้น เพิ่งทะลวงขั้นแล้วเซฟยังไม่ขึ้น
-    const A = this.pos.get(from), B = this.pos.get(to); if (!A || !B || now - A.t > FRESH || now - B.t > FRESH) this.cnt.gone++; else if (!tg && Math.max(Math.abs(A.x - B.x), Math.abs(A.y - B.y)) > T.far + 15) { this.cnt.far++; return 'far'; } // ตีผู้ติดตามที่ไปรบแทนเจ้าของ เจ้าของอยู่ไกลได้ ไม่ดูระยะ
+    const A = this.pos.get(from), B = this.pos.get(to); if (!A || !B || now - A.t > FRESH || now - B.t > FRESH) this.cnt.gone++; else if (!tg) { const k = from + '|' + to; if (Math.max(Math.abs(A.x - B.x), Math.abs(A.y - B.y)) <= T.far + 15) this.aw.delete(k); else if (this.away(k, now)) { this.cnt.far++; return 'far'; } else this.cnt.late++; } // ตีผู้ติดตามที่ไปรบแทนเจ้าของ เจ้าของอยู่ไกลได้ ไม่ดูระยะ
     if (!this.take((tg ? 'v' : src ? 'u' : 'p') + '|' + from + '|' + to + '|' + tg, T.lim[tg ? 'v' : src ? 'u' : 'p'], now)) { this.cnt.fast++; return 'fast'; }
     const c = T.cap[st][src === 'p' ? 2 : src === 'f' ? 1 : 0], d = real(v); if (d > c * 1.000001 + 1) { this.cnt.cap++; w.d = c; return 'cap'; } return why;
   }
@@ -49,12 +52,12 @@ class Fight {
       if (now - this.sweepT > IDLE) this.sweep(now); return out;
     } catch (e) { this.oops(e); return ops; }
   }
-  sweep(now) { this.sweepT = now; for (const [M, ms] of [[this.pos, 10 * IDLE], [this.sv, IDLE], [this.tk, IDLE]]) for (const [k, a] of M) if (now - a.t > ms) M.delete(k); for (const [k, t] of this.sayT) if (now - t > IDLE) this.sayT.delete(k); }
+  sweep(now) { this.sweepT = now; for (const [M, ms] of [[this.pos, 10 * IDLE], [this.sv, IDLE], [this.tk, IDLE]]) for (const [k, a] of M) if (now - a.t > ms) M.delete(k); for (const [k, q] of this.aw) if (now - q.l > (q.b ? 10 : 1) * IDLE) this.aw.delete(k); for (const [k, t] of this.sayT) if (now - t > IDLE) this.sayT.delete(k); }
   // หน้าสถานะเปิดได้ทุกคน: มีแต่จำนวน ไม่มีชื่อหรือรหัสบัญชี
   status() { return Object.assign({ on: this.mode, err: this.err, pl: this.pos.size }, this.cnt); }
   guards(G) {
     G.reg({ id: 'fight_tab', sys: 'ผู้ตัดสินการต่อสู้', n: 'ตารางเพดานจากเกมยังอยู่ครบและอยู่ในโหมดที่ตั้งไว้', chk: () => (!okT(this.T) ? 'ตารางเพดานเสีย' : this.mode !== this.want ? 'โหมดไม่ตรงกับที่ตั้งไว้' : ''), fix: () => { this.load(this.o.tables); }, off: () => { this.mode = 0; }, on: () => { this.load(this.o.tables); } });
-    let e0 = this.err; G.reg({ id: 'fight_mem', sys: 'ผู้ตัดสินการต่อสู้', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => { const n = this.err - e0; if (this.pos.size > 20000 || this.tk.size > 200000 || this.sv.size > 20000) return 'ที่จำไว้โตเกิน'; return n > 20 ? 'ผิดพลาด ' + n + ' ครั้ง ' + this.lastE : ''; }, fix: () => { e0 = this.err; this.reset(); }, off: () => { this.mode = 0; }, on: () => { e0 = this.err; this.reset(); this.load(this.o.tables); } });
+    let e0 = this.err; G.reg({ id: 'fight_mem', sys: 'ผู้ตัดสินการต่อสู้', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => { const n = this.err - e0; if (this.pos.size > 20000 || this.tk.size > 200000 || this.aw.size > 200000 || this.sv.size > 20000) return 'ที่จำไว้โตเกิน'; return n > 20 ? 'ผิดพลาด ' + n + ' ครั้ง ' + this.lastE : ''; }, fix: () => { e0 = this.err; this.reset(); }, off: () => { this.mode = 0; }, on: () => { e0 = this.err; this.reset(); this.load(this.o.tables); } });
   }
 }
 function start(srv, o) {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้ปีนเขาพร้อมผู้ติดตาม เสียงชนเรือและบ้าน ป้ายในหีบไม่หาย และเกมเบาลง">
-<meta name="ipo-build" content="1798121749175">
+<meta name="ipo-build" content="1798121807910">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -30476,12 +30476,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const stepOn=()=>{try{if(typeof HOOK==='undefined')return false;const L=HOOK.stepAu=HOOK.stepAu||[];if(L.indexOf(stepVol)<0)L.push(stepVol);return true}catch(e){return false}};
  const stepOk=()=>{try{return Array.isArray(HOOK.stepAu)&&HOOK.stepAu.indexOf(stepVol)>=0}catch(e){return false}};
  /* ---------- ค้นหาเพลง ---------- */
- const SR={kx:'',cap:0,capT:0,capBusy:0,seq:0,t:0,off:0,n:0,hitDev:0,hitShared:0,putN:0,hits:null,hitsT:0};
+ const SR={cap:0,capT:0,capBusy:0,seq:0,t:0,off:0,n:0,hitDev:0,hitShared:0,putN:0,hits:null,hitsT:0};
  const QC={q:{}};
  const qLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LSQ)||'null'),now=Date.now();if(j&&typeof j==='object'&&j.q&&typeof j.q==='object')Object.keys(j.q).slice(0,QMAX*2).forEach(k=>{const c=j.q[k];if(c&&Number.isFinite(c.t)&&now-c.t<QTTL&&Array.isArray(c.i)){const i=c.i.map(itOk).filter(Boolean).slice(0,10);if(i.length&&k===nq(k))QC.q[k]={t:c.t,i}}})}catch(e){}};
  const qPut=(s,it)=>{try{QC.q[s]={t:Date.now(),i:it.slice(0,10)};const ks=Object.keys(QC.q);if(ks.length>QMAX)ks.sort((a,b)=>QC.q[a].t-QC.q[b].t).slice(0,ks.length-QMAX).forEach(k=>{delete QC.q[k]});localStorage.setItem(LSQ,JSON.stringify(QC))}catch(e){}};
  const itOk=x=>x&&typeof x==='object'&&VRE.test(x.v)?{v:x.v,t:clean(x.t),ch:clean(x.ch).slice(0,40)}:null;
- const keyOf=()=>{try{if(SR.kx)return SR.kx;const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP,k=M&&M.rdb&&M.rdb.app&&M.rdb.app.options?M.rdb.app.options.apiKey:'';return typeof k==='string'&&/^[A-Za-z0-9_-]{20,80}$/.test(k)?k:''}catch(e){return ''}};
+ /* รอบ 291 (B291-13): อ่านจากตัวเข้าสู่ระบบ (auth.app) ไม่ใช่จากฐานข้อมูล ฐานข้อมูลเป็นเซิร์ฟเวอร์ไทยแล้วไม่มีช่อง app ค้นหาเพลงกับเพลงฮิตจึงหายจากเมนูทุกเครื่องตั้งแต่วันย้าย ตัวกัน rd_key291 */
+ const keyOf=()=>{try{const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP,ap=M&&M.auth&&M.auth.app,k=ap&&ap.options?ap.options.apiKey:'';return typeof k==='string'&&/^[A-Za-z0-9_-]{20,80}$/.test(k)?k:''}catch(e){return ''}};
  const keyOk=()=>!!keyOf()&&SR.cap>=0;
  const getJ=(url,ms)=>new Promise(res=>{let done=0,ac=null;const fin=o=>{if(!done){done=1;res(o)}};try{ac=new AbortController()}catch(e){}
    const tm=setTimeout(()=>{try{if(ac)ac.abort()}catch(e){}fin({ok:0,st:0,j:null})},ms||8000);
@@ -30489,7 +30490,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const FLD=encodeURIComponent('items(id,snippet(title,channelTitle,liveBroadcastContent),status(embeddable))');
  /* ถามครั้งเดียวว่าคีย์ของเกมใช้บริการของ YouTube ได้ไหม (1 หน่วยของโควตาก้อนใหญ่) ใช้ไม่ได้ เมนูไม่ขึ้นรายการค้นหา (บทเรียน: ช่องวางลิงก์ที่ใช้ไม่ได้จริงแต่ยังโชว์) */
  const capProbe=()=>{try{const k=keyOf(),now=Date.now();if(!k||SR.capBusy||SR.cap===1||now-SR.capT<(SR.cap===-1?6*3600000:30000))return;SR.capBusy=1;SR.capT=now;
-   getJ(YT3+'videos?part=id&id=M7lc1UVf-VE&fields='+encodeURIComponent('items(id)')+'&key='+encodeURIComponent(k),8000).then(o=>{SR.capBusy=0;SR.capT=Date.now();if(o.ok)SR.cap=1;else if(o.st>=400&&o.st<500)SR.cap=-1})}catch(e){SR.capBusy=0}};
+   getJ(YT3+'videos?part=id&id=M7lc1UVf-VE&fields='+encodeURIComponent('items(id)')+'&key='+encodeURIComponent(k),8000).then(o=>{SR.capBusy=0;SR.capT=Date.now();if(o.ok)SR.cap=1;else if(o.st>=400&&o.st<500&&!isQuota(o.j)){SR.cap=-1;try{bugLog('เพลงในรถ','YouTube ไม่รับการค้นเพลงของเกม ตอบ '+o.st+' '+whyJ(o.j))}catch(e){}}})}catch(e){SR.capBusy=0}};/* รอบ 291: ค้นครบจำนวนของวันไม่ใช่กุญแจใช้ไม่ได้ เมนูต้องอยู่ กดแล้วบอกเหตุ */
+ const whyJ=j=>{try{const e=j&&j.error,r=(e&&Array.isArray(e.errors)&&e.errors[0]&&e.errors[0].reason)||(e&&e.status)||'';return /^[A-Za-z_]{1,40}$/.test(r)?r:''}catch(e){return ''}};
  const isQuota=j=>{try{const e=j&&j.error,s=JSON.stringify(e||{});return /quota|rateLimit|dailyLimit/i.test(s)}catch(e){return false}};
  const mapV=x=>{try{const sn=x&&x.snippet,sr=!!(x&&x.id&&typeof x.id==='object'),v=x&&(sr?x.id.videoId:x.id),un=sr?unent:(q=>String(q==null?'':q));if(!sn||!VRE.test(v))return null;if(sn.liveBroadcastContent&&sn.liveBroadcastContent!=='none')return null;if(x.status&&x.status.embeddable===false)return null;
    const t=clean(un(sn.title));return t?{v,t,ch:clean(un(sn.channelTitle)).slice(0,40)}:null}catch(e){return null}};
@@ -30696,6 +30698,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R9('rd_news269','ข่าวรอบ 269 อยู่ใน F5 เหนือข่าวรอบ 268 และคู่มือของรหัส r269 อยู่ในคู่มือ U (รอบ 269)',()=>!MW.started||Date.now()-MW.started<15000||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd===PREV9)||(newsOk269()&&!!PV9.__GOPEN&&PV9.__GOPEN.r269===gOpen269),()=>{nPut269();gPut269()},{g:2500});
  R9('rd_news270','ข่าวรอบ 270 อยู่ใน F5 เหนือข่าวรอบ 269 และคู่มือของรหัส r270 อยู่ในคู่มือ U (รอบ 270)',()=>!MW.started||Date.now()-MW.started<15000||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd===PREV10)||(newsOk270()&&!!PV9.__GOPEN&&PV9.__GOPEN.r270===gOpen270),()=>{nPut270();gPut270()},{g:2500});
  R9('rd_pl270','เล่นวนทุกเพลง: วิทยุไม่ตั้งวนเพลงเดียวตอนรายการมีหลายเพลง เพลงถัดไปที่รอเริ่มมีเฉพาะตอนเปิดเล่นวน และรายการเพลงไม่เกินเพดาน (รอบ 270)',()=>{const o=OW.on,P=OW.pend;return !(o&&o.lp&&plOn())&&!(P&&P.auto&&!CFG.lp)&&CFG.h.length<=HMAX},()=>{const o=OW.on;if(o&&o.lp&&plOn())o.lp=0;if(OW.pend&&OW.pend.auto&&!CFG.lp)OW.pend=null;cfgFix()},{g:3000});
+ R9('rd_key291','เข้าออนไลน์แล้ว ตัวค้นเพลงอ่านกุญแจของเกมได้ เมนูของคนขับจึงมีค้นหาเพลงกับเพลงฮิตตอนนี้ (รอบ 291)',()=>{const M=net();return !M||!M.auth||!M.auth.currentUser||!!keyOf()},null,{g:5000});
  R9('rd_self','ตัวเข้ารหัสแถวเพลง ตัวอ่านลิงก์ ตัวทำความสะอาดชื่อเพลง และข้อความของเพลงในรถถูกต้อง (รอบ 268)',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R268 radio',e);try{bugLog('รอบ 268','ระบบเพลงในรถตั้งไม่สำเร็จ '+e)}catch(x){}}
 /* ===== รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บงการฟังแล้วเลือกเองทุกเสียงจากหน้าฟังเลือก

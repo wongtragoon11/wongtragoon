@@ -74,6 +74,8 @@ class Harness {
       }
       const m = /gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)/.exec(u);
       if (m && MODS[m[1]]) { const k = MODS[m[1]]; if (!modCache[k]) { const pg = route.request().frame().page(); modCache[k] = await buildModule(pg, k); } return route.fulfill({ status: 200, contentType: 'application/javascript', body: modCache[k], headers: { 'Access-Control-Allow-Origin': '*' } }); }
+      // รอบ 291 (B291-13): บริการข้อมูลของ YouTube ตอบแบบของจริงที่รับกุญแจของเกม ชุดที่ต้องการผลค้นตั้งตัวตอบของตัวเองที่หน้าเกม ซึ่งมาก่อนตัวนี้
+      if (u.startsWith('https://www.googleapis.com/youtube/v3/')) return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ items: /[?&]id=M7lc1UVf-VE(&|$)/.test(u) ? [{ id: 'M7lc1UVf-VE' }] : [] }) });
       if (process.env.DEBUG_ABORT) console.log('ABORTED', u.slice(0, 160));
       return route.abort();
     });

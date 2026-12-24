@@ -90,13 +90,14 @@
     connectDatabaseEmulator: () => {},
   };
   const authListeners = [];
-  const AUTH = { currentUser: null, languageCode: null, authStateReady: () => Promise.resolve(), onAuthStateChanged: cb => { authListeners.push(cb); setTimeout(() => cb(AUTH.currentUser), 0); return () => {} } };
+  const APP0 = { name: '[DEFAULT]', options: {} };
+  const AUTH = { app: APP0, currentUser: null, languageCode: null, authStateReady: () => Promise.resolve(), onAuthStateChanged: cb => { authListeners.push(cb); setTimeout(() => cb(AUTH.currentUser), 0); return () => {} } };
   const mkUser = u => ({ uid: u.uid, email: u.email, emailVerified: true, getIdToken: async () => 'tok', reload: async () => {} });
   const setUser = u => { AUTH.currentUser = u ? mkUser(u) : null; authListeners.forEach(f => { try { f(AUTH.currentUser) } catch (e) {} }); return AUTH.currentUser; };
   const authErr = c => { const e = new Error(c); e.code = c; return e; };
   window.__FFB_AUTH = AUTH; window.__FFB_SETUSER = setUser;
   const auth = {
-    getAuth: () => AUTH,
+    getAuth: a => { AUTH.app = a || APP0; return AUTH; }, // รอบ 291 (B291-13): ของจริงมี auth.app และค่าตั้งของเกมอยู่ใน app.options เดิมตัวจำลองไม่มี ชุดทดสอบเพลงจึงต้องใส่กุญแจปลอมเอง
     createUserWithEmailAndPassword: async (a, email, pw) => { const r = await call('auth.create', { email, pw }); if (r.err) throw authErr(r.err); return { user: setUser(r) }; },
     signInWithEmailAndPassword: async (a, email, pw) => { const r = await call('auth.signin', { email, pw }); if (r.err) throw authErr(r.err); return { user: setUser(r) }; },
     signOut: async () => { setUser(null) },
@@ -130,6 +131,6 @@
     },
     serverTimestamp: () => Date.now(),
   };
-  const app = { initializeApp: c => ({ name: '[DEFAULT]', options: c }), getApp: () => ({ name: '[DEFAULT]' }), getApps: () => [{ name: '[DEFAULT]' }] };
+  const app = { initializeApp: c => { APP0.options = c || {}; return APP0; }, getApp: () => APP0, getApps: () => [APP0] };
   window.__FFB = { db, auth, fs, app };
 })();
