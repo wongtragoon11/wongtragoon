@@ -42,6 +42,7 @@
   "tools/money-tables.js",
   "tools/precheck.js",
   "tools/realm-tables.js",
+  "tools/tests-r209/r266/t_rain266.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r286/t_rlm286.js",
   "tools/tests-r209/r289/t_rst289.js",
@@ -49,7 +50,7 @@
   "tools/tests-r209/r294/t_boot294.js",
   "tools/tests-r209/r298/t_pair298.js"
  ],
- "t": 1798140241109,
+ "t": 1798142224164,
  "branch": "round298",
- "sha": "a8b58f731d17"
+ "sha": "26cf8e7f0ad7"
 }
