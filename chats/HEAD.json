@@ -61,7 +61,8 @@
   "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "state": "done",
- "t": 1798092522451,
- "sha": "a79f0dd3d7fa"
+ "state": "on",
+ "t": 1798092544384,
+ "sha": "a79f0dd3d7fa",
+ "doing": "รอบ 277 เสร็จแล้ว ผ่านครบ 50 ด่าน (c1f9591) รอขึ้นเว็บพร้อมชุดรวมของรอบ 273 / รอบ 274 บีบอัดช่องสด รออยู่ใน round280"
 }
