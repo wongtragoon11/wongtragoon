@@ -12,7 +12,6 @@
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
   "server/src/items.js",
-  "server/src/money-ck.js",
   "server/test/t_jadesrv294.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
@@ -23,7 +22,6 @@
   "src/game/item-ledger.js",
   "src/game/jade-shop.js",
   "src/game/sect-npc-system.js",
-  "src/game/system-keeper.js",
   "src/game/thai-server.js",
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
@@ -46,7 +44,6 @@
   "tools/gate-cloud.js",
   "tools/gate-need.js",
   "tools/gate.js",
-  "tools/guards.js",
   "tools/itemscan-notes.json",
   "tools/itemscan-why.json",
   "tools/money-tables.js",
@@ -89,12 +86,9 @@
   "tools/tests-r209/r294/m_jade294.js",
   "tools/tests-r209/r294/t_jade294.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/tests-r209/r295/t_crowd295.js",
-  "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r299/t_war299.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798136910231,
+ "t": 1798137391860,
  "branch": "round294",
  "sha": "2d7cd77ef4eb"
 }
