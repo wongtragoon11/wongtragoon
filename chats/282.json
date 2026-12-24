@@ -1,7 +1,7 @@
 {
  "r": "282",
  "doing": "เลิกรอบนี้แล้ว รอบ 278 แก้ตัวฟ้องเท็จทั้ง 3 เรื่องไว้ก่อนแล้ว (B278-04 B278-06) ไม่ทำซ้ำ",
- "state": "on",
+ "state": "done",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -40,7 +40,7 @@
   "tools/tests-r209/r281/t_reset281.js",
   "src/game/audio-engine.js"
  ],
- "t": 1798098104676,
+ "t": 1798098108742,
  "branch": "round282",
  "sha": "511d5e571193"
 }
