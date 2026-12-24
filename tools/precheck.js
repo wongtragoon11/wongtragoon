@@ -341,6 +341,9 @@ ok('เธรดไล่สมุดบนเซิร์ฟเวอร์ล�
 // รอบ 294 (B294-11 เรื่องเดียวกับ B279-02): เครื่องลองซ้ำกับเครื่องตรวจเต็มต้องเตรียมโปรแกรมเสริมเหมือนกัน ขาดในไฟล์เดียวแล้วชุดนั้นตกทุกเครื่องทั้งที่เกมไม่เสีย
 { const G = rd('.github/workflows/gate.yml'), Y = rd('.github/workflows/try.yml'), pk = t => [...new Set([...t.matchAll(/(?:^|\s)((?:@[\w-]+\/)?[a-z][\w./-]*@\d+\.\d+\.\d+)/g)].map(m => m[1]))].sort(), a = pk(G), b = pk(Y), miss = a.filter(x => !b.includes(x)).concat(b.filter(x => !a.includes(x)));
   ok('เครื่องลองซ้ำกับเครื่องตรวจเต็มเตรียมโปรแกรมเสริมชุดเดียวกัน (B294-11)', a.length >= 3 && !miss.length && /r236/.test(Y), miss.join(' ')); }
+// รอบ 294 (B294-13 เรื่องเดียวกับ B294-01 B294-08 B291 ตัวกันฟ้องเท็จตอนเปิดเกมบนเครื่องจริง): ต้องมีด่านที่เปิดเกมแล้วดูว่าตัวกันทุกตัวเงียบ และตัวกันที่จับเวลาลูปห้ามเริ่มนับจากศูนย์
+{ const G = rd('tools/gate.js'), B = rd('tools/tests-r209/r294/t_boot294.js'), bad = fs.readdirSync(path.join(REPO, 'src/game')).filter(f => /\.js$/.test(f)).filter(f => { const t = rd('src/game/' + f); return /ลูปหยุดเดิน/.test(t) && /\{[^{}]*\btk:0,[^{}]*\blg:Date\.now\(\)/.test(t); });
+  ok('มีด่านเปิดเกมแล้วตัวกันทุกตัวเงียบ และตัวกันที่จับเวลาลูปไม่เริ่มนับจากศูนย์ (B294-13)', /r294\/t_boot294\.js/.test(G) && /__GDL278/.test(B) && /FIXS/.test(B) && !bad.length, bad.join(' ')); }
 // รอบ 291 (B291-13): ย้ายฐานข้อมูลแล้วเพลงในรถอ่านกุญแจไม่ได้ ด่านไม่รู้เพราะชุดทดสอบใส่กุญแจปลอมให้เกมเอง
 { const F = walk('src').filter(f => /\.js$/.test(f)), b1 = F.filter(f => /\brdb\s*\.\s*(app|options|type|_\w+)\b/.test(rd(f))), TF = walk('tools/tests-r209').filter(f => /\.js$/.test(f)), b2 = TF.filter(f => /\.kx\s*=/.test(rd(f)));
   ok('ไม่มีที่ไหนอ่านของเฉพาะของ Firebase จากฐานข้อมูล (rdb.app) และชุดทดสอบไม่ใส่กุญแจให้เกมเอง (B291-13)', F.length > 40 && TF.length > 100 && !b1.length && !b2.length, b1.concat(b2).join(' ')); }

@@ -1008,7 +1008,7 @@ try{
  const ACHN=ACH.length;
  const rwCoin=rw=>Math.max(20,Math.round(coinOf()*rw.c/10));
  const rwText=rw=>{const o=[];if(rw.c)o.push('เหรียญทอง '+num(rwCoin(rw)));if(rw.g)o.push('หินวิญญาณ '+num(Math.round(goldOf()*rw.g)));if(rw.x)o.push('แต้มฝึกฝน '+num(xpOf(rw.x)));if(rw.i&&I[rw.i[0]])o.push(I[rw.i[0]].n+' '+rw.i[1]);return o.join(' ')||'ไม่มีรางวัล'};
- const rwGive=(rw,id)=>{if(rw.c||rw.g)mny('ach,'+S.step+','+(rw.c||0)+','+(rw.g||0),()=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g))});if(rw.x)xpg('achx,'+Math.round(rw.x*1000)+','+S.step,()=>{S.exp+=xpOf(rw.x)});if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1],'achi,'+(id||''))};
+ const rwGive=(rw,id)=>{if(rw.c||rw.g)mny('ach,'+S.step+','+(rw.c||0)+','+(rw.g||0)+','+(id||''),()=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g))});if(rw.x)xpg('achx,'+Math.round(rw.x*1000)+','+S.step+','+(id||''),()=>{S.exp+=xpOf(rw.x)});if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1],'achi,'+(id||''))};
  const achDone=a=>{try{const p=a.p();return fin(p[0],0)>=p[1]}catch(e){return false}};
  function achScan(){const r=r14(),got=[];
   ACH.forEach(a=>{if(r.ach[a.id])return;if(achDone(a)){r.ach[a.id]=Date.now();try{rwGive(a.r,a.id)}catch(e){bugLog('สมุดจารึก','แจกรางวัล '+a.id+' พลาด: '+e.message)}got.push(a)}});

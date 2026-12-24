@@ -15,7 +15,7 @@ const DAY = 86400000, TZ = 25200000, KEY = '"led278":"', WAL = ['C', 'G', 'M', '
 const HEAD = /^1\|([a-z0-9]{6,16})\|(\d{0,16})\|([^|~]{13,240})\|(\d{1,12})\|([^|~]{13,240})\|([^|~]*)$/;
 const RDIR = path.join(__dirname, '..', 'rules');
 const loadRules = dir => { const f = path.join(dir || RDIR, 'money-rules.js'); delete require.cache[require.resolve(f)]; const T = JSON.parse(fs.readFileSync(path.join(dir || RDIR, 'money-tables.json'), 'utf8')), R = require(f)(T); return { R, T }; };
-const cut = js => { const i = js.indexOf(KEY); if (i < 0) return ''; const j = js.indexOf('"', i + KEY.length); return j < 0 || j - i > 60000 ? '!' : js.slice(i + KEY.length, j); }; // ยาวผิดปกติไม่ข้ามเงียบๆ นับเป็นรูปผิด
+const cutK = (js, K) => { const i = js.indexOf(K); if (i < 0) return ''; const j = js.indexOf('"', i + K.length); return j < 0 || j - i > 60000 ? '!' : js.slice(i + K.length, j); }, cut = js => cutK(js, KEY); // ยาวผิดปกติไม่ข้ามเงียบๆ นับเป็นรูปผิด
 const seven = s => { const a = s.split(','); if (a.length !== 7) return null; const n = a.map(x => (x === '' ? NaN : Number(x))); return n.every(v => Number.isFinite(v) && v >= 0) ? n : null; };
 // อ่านก้อนเดียว คืน null เมื่อรูปผิด (ไม่โยนข้อผิดพลาด ข้อความจากเครื่องผู้เล่นเชื่อไม่ได้)
 function parse(s) {
@@ -33,13 +33,13 @@ const inR = (v, r) => Array.isArray(r) && r.length === 2 && r.every(Number.isFin
 /* ตัดสินหนึ่งรายการ คืน '' เมื่อตรงกติกา ไม่อย่างนั้นคืนเหตุ: unk ไม่มีรหัสนี้ ext เงินเปลี่ยนโดยไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt ยอดไม่ตรง step อ้างขั้นเกินจริง */
 function judge(R, e, x, t) {
   const p = e.w.split(','), k = p.shift(); if (k[0] === 'z' && k !== 'zf') return k === 'zc' ? 'cut' : 'ext'; const r = Object.prototype.hasOwnProperty.call(R, k) ? R[k] : null; if (!r) return 'unk'; const o = r[2] || {};
-  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, t || ZERO); } catch (err) { return 'par'; } if (!s) return 'par';
+  if (e.c > 1 && !o.agg) return 'par'; if (o.gm) return x.gm ? '' : 'gm'; let s; try { s = r[1](p, e.c, t || ZERO, x); } catch (err) { return 'par'; } if (!s) return 'par';
   for (const q of Object.keys(s)) if (q !== '?' && (!Array.isArray(s[q]) || !s[q].every(Number.isFinite))) return 'par';
   if (s.V) { const v = e.d[1] / 100 + e.d[2] * 100 + e.d[3] * 1e4 + e.d[4] * 1e6; if (!inR(v, s.V)) return 'amt'; }
   for (let i = 0; i < 7; i++) { if (s.V && i >= 1 && i <= 4) continue; const g = s[WAL[i]]; if (g ? !inR(e.d[i], g) : e.d[i] !== 0) return 'amt'; }
   if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; return s['?'] ? 'half' : ''; // ช่อง ? = จำนวนอยู่ในเพดานแต่พิสูจน์ที่มาไม่ได้ นับและจดไว้ ไม่แก้ยอด (รอบ 293)
 }
-const UNIT = [0, .01, 100, 1e4, 1e6], ZERO = [0, 0, 0, 0, 0, 0, 0], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'fix', 'src']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
+const UNIT = [0, .01, 100, 1e4, 1e6], ZERO = [0, 0, 0, 0, 0, 0, 0], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'fix', 'src', 'rate']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
 const dayNo = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : NaN; };
 const TRIG = { led_noupd: "CREATE TRIGGER led_noupd BEFORE UPDATE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีแก้ไม่ได้'); END", led_nodel: "CREATE TRIGGER led_nodel BEFORE DELETE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีลบไม่ได้'); END" };
 // ส่วนที่สมุดของ (items.js รอบ 284) ต่างจากสมุดเงิน แยกเป็นค่าและฟังก์ชันชุดนี้ ที่เหลือใช้ร่วมกันทั้งหมด
@@ -50,14 +50,14 @@ class Money {
   // ส่วนที่เกมมีเกินจากรายการที่ผิดกติกาหนึ่งรายการ (รอบ 293 settle.js) ยอดไม่ตรงกติกาคิดเฉพาะส่วนที่เกิน เหตุอื่นคิดส่วนที่ได้มาทั้งหมด คืน null เมื่อเป็นเหตุที่ไม่แก้
   get fixes() { return true; } get opens() { return true; } cutFix(d) { return [d, null]; }
   over(e, r, t) {
-    if (!TAKE.has(r)) return null; const all = this.K.pos(e.d); if (r !== 'amt') return all; const p = e.w.split(','), R = this.R[p.shift()]; let s; try { s = R[1](p, e.c, t || ZERO); } catch (x) { return all; } if (!s) return all;
+    if (!TAKE.has(r)) return null; const all = this.K.pos(e.d); if (r !== 'amt') return e.lim > 0 ? this.K.part(all, 1 - e.lim) : all; const p = e.w.split(','), R = this.R[p.shift()]; let s; try { s = R[1](p, e.c, t || ZERO); } catch (x) { return all; } if (!s) return all;
     const o = e.d.map((v, i) => { const g = s[WAL[i]]; return s.V && i >= 1 && i <= 4 ? 0 : Math.max(0, g ? v - g[1] : v); }); if (!s.V) return o;
     let q = e.d[1] / 100 + e.d[2] * 100 + e.d[3] * 1e4 + e.d[4] * 1e6 - s.V[1]; for (const i of [4, 3, 2]) if (q > 0 && e.d[i] > 0) { const n = Math.min(e.d[i], Math.floor(q / UNIT[i] + 1e-9)); o[i] = n; q -= n * UNIT[i]; } if (q > 1e-6) o[1] = Math.round(q * 100); return o; // มูลค่าหินรวมทุกระดับ หักจากระดับที่เพิ่งได้ก่อน เศษหักเป็นหินต่ำ
   }
   giftSum(L) { const t = [0, 0, 0, 0, 0, 0, 0]; for (const v of L) { t[0] += +v.c || 0; t[1] += (+v.l || 0) * 100; t[2] += +v.m || 0; t[3] += +v.h || 0; t[4] += +v.x || 0; } return t; } giftOver(d, t) { return d.some((v, i) => v > t[i] && !near(v, t[i])); }
   constructor(srv, o) {
     this.srv = srv; Object.assign(this, SUM.kit(SUM[this.kind])); this.o = Object.assign({ file: null, every: 250, budget: 8, foldMs: 1800000, scanMs: 250, scanWait: 60000, ckMs: 20000, auMs: 2000, auRest: 50, auDay: DAY, qcMs: 30000, walMax: 32 * 1048576, qMax: 4000, bigMb: 1500, log: () => { }, now: Date.now, rulesDir: null }, o || {});
-    this.on = 0; this.Q = []; this.lost = 0; this.err = 0; this.bad = 0; this.ms = 0; this.done = 0; this.solo = 0; this.lag = 0; this.scan = { k: '', at: 0, done: 0, n: 0, late: 0 }; this.same = new Map(); this.st = new Map(); this.by = new Map(); this.sampleK = ''; this.sick = ''; this.mendN = new Map(); this.stuck = new Set(); this.t0 = this.o.now(); this.fresh = 1; this.fx = new Settle(this, this.o.fix);
+    this.on = 0; this.Q = []; this.lost = 0; this.err = 0; this.bad = 0; this.ms = 0; this.done = 0; this.solo = 0; this.lag = 0; this.scan = { k: '', at: 0, done: 0, n: 0, late: 0 }; this.same = new Map(); this.st = new Map(); this.by = new Map(); this.sampleK = ''; this.sick = ''; this.mendN = new Map(); this.stuck = new Set(); this.t0 = this.o.now(); this.fresh = 1; this.mobW = new Map(); this.cross = []; this.crossT = []; this.fx = new Settle(this, this.o.fix);
     Object.assign(this, this.load()); this.open(); this.on = 1;
   }
   // ---------- ไฟล์สมุดบัญชี ----------
@@ -93,6 +93,14 @@ class Money {
   wal() { if (!this.o.file) return 0; try { return fs.statSync(this.o.file + '-wal').size; } catch (e) { return 0; } }
   // ---------- รับเซฟ ----------
   onWrite(ops) { for (const op of ops) { if (op.p[0] === 'svfix' && op.p.length === 2 && OBJ(op.v)) this.fixAt(op.p[1], op.v); if (op.p[0] === 'gift' && op.p.length === 3 && OBJ(op.v)) this.gift(op.p[1], op.p[2], op.v); if (op.p[0] !== 'saves' || op.p.length < 2 || op.v === null || isBot(op.p[1])) continue; const js = op.p.length === 2 ? op.v.js : op.p[2] === 'js' ? op.v : null; if (typeof js !== 'string') continue; const s = this.cut(js, op.p[1]); if (!s) { this.old = (this.old || 0) + 1; continue; } this.push(op.p[1], s, op.p.length === 2 ? op.v.st : undefined); } }
+  // เซฟทั้งก้อน (o แกะแล้ว) กับสมุดในเซฟก้อนเดียวกัน ยอดตรงกันหรือไม่ (รอบ 298 truth.js เรียก): nol ไม่มีสมุด  form อ่านไม่ได้  val มีมากกว่าที่สมุดอ้าง  low มีน้อยกว่าหรือค่าเสีย (ของหาย ไม่ใช่การโกง)
+  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null, b = B && (this.claim(B) || (S && S.ep === B.ep && S.n === B.n ? S.b : null)); /* ลายนิ้วของกระเป๋าไม่ตรง เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
+  truth(uid, js, o) { const S = this.get(uid); return !S || this.isGm(uid) ? '' : this.match(js, o, S); }
+  // จดว่าเซฟของคนนี้ไม่ตรงกับสมุด เหตุละไม่เกินวันละแถว ไฟล์ถูกใช้อยู่ก็ข้าม ตรวจครั้งหน้าจดเอง
+  flag(uid, r) {
+    const now = this.o.now(), td = Math.floor((now + TZ) / DAY), N = ['bad', 'r:save:' + r]; let tx = 0;
+    try { if (this.q.lim.get(uid, 'tru.' + r, td)) return; this.db.exec('BEGIN IMMEDIATE'); tx = 1; const S = this.get(uid); this.q.setLim.run(uid, 'tru.' + r, td, 1); this.row(uid, S, S.ep, S.n, 'save.' + r, this.K.zero(), 1, r, now); this.keep(uid, S, S.t || now); for (const k of N) this.q.cnt.run(k, 1); this.db.exec('COMMIT'); for (const k of N) this.by.set(k, (this.by.get(k) || 0) + 1); } catch (e) { if (tx) try { this.db.exec('ROLLBACK'); } catch (x) { } this.st.delete(uid); if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 160); } }
+  }
   // ของขวัญรายคนถูกลบจากเซิร์ฟเวอร์ทันทีที่ผู้รับกดรับ จึงจดสำเนาไว้ตอนที่ผู้พัฒนาส่ง ใช้เทียบว่าผู้รับได้เท่าที่ส่งจริง (รอบ 284)
   gift(uid, g, v) { try { const o = {}; for (const k of ['c', 'l', 'm', 'h', 'x', 'it', 'enh', 'ins', 'step']) if (v[k] !== undefined) o[k] = v[k]; this.q.addGf.run(uid, g, JSON.stringify(o).slice(0, 20000), this.o.now()); } catch (e) { if (held(e)) this.gq = (this.gq || []).concat([[uid, g, v]]).slice(-200); else this.err++; } }
   giftOk(uid, list, d) { const L = []; for (const g of String(list || '').split('.')) { const k = g.slice(2); let v = null; if (g.startsWith('i_')) { const r = this.q.gf.get(uid, k); v = r ? JSON.parse(r.v) : null; } else { try { v = this.srv.store.get(['giftall', k]); } catch (e) { } } if (!OBJ(v)) return keyT(k) < (this.by.get('born') || 0) ? '' : 'gift'; L.push(v); } return this.giftOver(d, this.giftSum(L)) ? 'gift' : ''; }
@@ -107,16 +115,21 @@ class Money {
   push(uid, s, st) { const f = finger(s); if (this.same.get(uid) === f) return; if (this.same.size > 3000) this.same.clear(); this.same.set(uid, f); if (this.Q.length >= this.o.qMax) { this.Q.shift(); this.lost++; } this.Q.push([uid, s, st, this.o.now()]); }
   // ลงบัญชีหนึ่งชุดในธุรกรรมเดียว ล้มกลางทาง = ไม่ลงเลยทั้งชุดแล้วแยกทำทีละคน คนที่ทำให้ล้ม 3 ครั้งถูกข้าม (ตัวไล่เซฟมาเก็บให้ทีหลัง) คนอื่นไม่ค้างตาม
   work(budget, max) {
-    if (!this.on || !this.Q.length) return 0; const t0 = performance.now(), B = budget || this.o.budget, M = max || 1e9, mark = new Map(), did = [], now = this.o.now();
+    if (!this.on || !this.Q.length) return 0; this.crossT = []; const t0 = performance.now(), B = budget || this.o.budget, M = max || 1e9, mark = new Map(), did = [], now = this.o.now();
     try {
       this.db.exec('BEGIN IMMEDIATE'); while (this.Q.length && did.length < M && (!did.length || performance.now() - t0 < B)) { const j = this.Q.shift(); did.push(j); this.take(j[0], j[1], j[2], mark); }
-      for (const [k, v] of mark) this.q.cnt.run(k, v); this.db.exec('COMMIT'); for (const [k, v] of mark) this.by.set(k, (this.by.get(k) || 0) + v); this.done += did.length; this.lag = Math.max(0, now - did[0][3]); return did.length;
+      for (const [k, v] of mark) this.q.cnt.run(k, v); this.db.exec('COMMIT'); for (const [k, v] of mark) this.by.set(k, (this.by.get(k) || 0) + v); this.done += did.length; this.lag = Math.max(0, now - did[0][3]); if (this.crossT.length) { this.cross = this.cross.concat(this.crossT).slice(-500); this.crossT = []; this.hand(); } return did.length;
     } catch (e) {
-      try { this.db.exec('ROLLBACK'); } catch (x) { } this.st.clear(); this.fx.reload(); if (held(e) || torn(e)) { this.Q.unshift(...did); this.held = (this.held || 0) + 1; if (torn(e)) this.torn = String(e.message).slice(0, 80); return -2; } /* ไฟล์ถูกใช้อยู่หรือไฟล์เสีย ไม่ใช่ความผิดของรายการ รายการรออยู่ในคิวครบ */ this.err++; this.lastE = String(e && e.message || e).slice(0, 160); if (this.err < 5) this.o.log(this.nm + 'ลงไม่ได้', this.lastE);
+      try { this.db.exec('ROLLBACK'); } catch (x) { } this.st.clear(); this.mobW.clear(); this.crossT = []; this.fx.reload(); if (held(e) || torn(e)) { this.Q.unshift(...did); this.held = (this.held || 0) + 1; if (torn(e)) this.torn = String(e.message).slice(0, 80); return -2; } /* ไฟล์ถูกใช้อยู่หรือไฟล์เสีย ไม่ใช่ความผิดของรายการ รายการรออยู่ในคิวครบ */ this.err++; this.lastE = String(e && e.message || e).slice(0, 160); if (this.err < 5) this.o.log(this.nm + 'ลงไม่ได้', this.lastE);
       if (did.length === 1) { did[0][4] = (did[0][4] || 0) + 1; if (did[0][4] >= 3) { this.bad++; this.same.delete(did[0][0]); } else this.Q.unshift(did[0]); } else if (did.length) { this.Q.unshift(...did); this.solo = did.length * 3; } return -1;
     } finally { const ms = performance.now() - t0; this.ms += ms; this.maxMs = Math.max(this.maxMs || 0, ms); }
   }
-  tick() { const t0 = performance.now(); if (this.fq && this.fq.length) { const L = this.fq; this.fq = null; for (const a of L) this.fixPut(a); } if (this.gq && this.gq.length) { const L = this.gq; this.gq = null; for (const a of L) this.gift(...a); } for (let i = 0; i < 200 && this.Q.length && performance.now() - t0 < this.o.budget; i++) { const one = this.solo > 0; if (one) this.solo--; const r = this.work(this.o.budget, one ? 1 : 0); if (r === -2 || (r < 0 && !one && !(this.solo > 0))) break; } if (this.on) this.fx.tick(this.o.now()); }
+  // ส่วนที่ต้องแก้ในสมุดเงินแต่พิสูจน์ได้จากสมุดเล่มนี้ (รอบ 298 เช่น ขายแล้วของไม่หาย จึงถอนเงินที่ได้) ส่งหลังสมุดเล่มนี้ลงไฟล์สำเร็จแล้วเท่านั้น ไฟล์สมุดเงินถูกใช้อยู่ก็ลองใหม่รอบหน้า
+  hand() {
+    const M = this.srv.S.money, L = this.cross; if (!L.length) return; if (!M || M === this || !M.on) { this.cross = []; return; } let tx = 0;
+    try { M.db.exec('BEGIN IMMEDIATE'); tx = 1; for (const a of L) M.fx.owe(...a); M.db.exec('COMMIT'); this.cross = []; } catch (e) { if (tx) try { M.db.exec('ROLLBACK'); } catch (x) { } M.fx.reload(); if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 160); this.cross = []; } }
+  }
+  tick() { const t0 = performance.now(); if (this.cross.length) this.hand(); if (this.fq && this.fq.length) { const L = this.fq; this.fq = null; for (const a of L) this.fixPut(a); } if (this.gq && this.gq.length) { const L = this.gq; this.gq = null; for (const a of L) this.gift(...a); } for (let i = 0; i < 200 && this.Q.length && performance.now() - t0 < this.o.budget; i++) { const one = this.solo > 0; if (one) this.solo--; const r = this.work(this.o.budget, one ? 1 : 0); if (r === -2 || (r < 0 && !one && !(this.solo > 0))) break; } if (this.on) this.fx.tick(this.o.now()); }
   mark(m, k, v) { m.set(k, (m.get(k) || 0) + (v || 1)); }
   get(uid) { let s = this.st.get(uid); if (s) return s; const r = this.q.bal.get(uid); s = r ? { ep: r.ep, n: r.n, op: JSON.parse(r.op), b: JSON.parse(r.b), agg: JSON.parse(r.agg), aggT: r.aggT, st: r.st, h: r.h, first: r.first } : null; if (s) this.unpack(s); if (this.st.size > 2000) this.st.clear(); if (s) this.st.set(uid, s); return s; }
   row(uid, S, ep, n, w, d, c, r, now) { const ds = this.K.str(d); S.h = rowHash(S.h, now, uid, ep, n, w, ds, c, r); this.rw = (this.rw || 0) + 1; this.q.add.run(now, uid, ep, n, w, ds, c, r, S.h); }
@@ -151,18 +164,30 @@ class Money {
     if (B.n > want) this.mark(m, 'gap'); const off = K.diff(B.b, t); if (K.some(off)) { this.row(uid, S, B.ep, B.n, 'fixsum', off, 1, 'sum', now); this.mark(m, 'bad'); this.mark(m, 'sum'); if (!x.gm) this.fx.owe(uid, 'fixsum:sum', K.pos(off), now); } // ยอดไม่ลงตัว จดส่วนต่างแล้วตั้งยอดตามเซฟ บัญชีเดินต่อได้
     S.n = B.n; S.b = K.copy(B.b); S.jbOf = S.b; S.jb = JSON.stringify(S.b); this.q.setEp.run(uid, B.ep, B.n, S.jb, now); return S; // ข้อความเดียวใช้ทั้งสองตาราง
   }
-  // จำนวนครั้งต่อวัน ครั้งเดียวต่อบัญชี วันที่ที่อ้าง เพดานต่อวันตามนาฬิกาเซิร์ฟเวอร์ (cap) และเงินคืนที่ต้องมีรายการจ่ายมาก่อน (back)
-  limit(uid, k, e, now) {
-    const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = Math.floor((now + TZ) / DAY);
-    if (o.cap !== undefined) { const c = (this.q.lim.get(uid, 'cap.' + k, d) || { c: 0 }).c + e.c; this.q.setLim.run(uid, 'cap.' + k, d, c); if (c > o.cap) no = 'lim'; } if (o.back && !no) no = this.backOk(uid, o, p, e, now); if (o.once === undefined && o.max === undefined) return no; const key = k + (o.key !== undefined ? '.' + p[o.key] : ''); d = 0;
-    if (o.max !== undefined) { const v = p[o.day]; d = dayNo(v); if (Number.isFinite(d)) { if (Math.abs(d - Math.floor((now + TZ) / DAY)) > 1) return 'day'; } else { d = Math.floor(Number(v)); if (!(d > 0 && d < 1e9)) return 'par'; } }
-    const c = (this.q.lim.get(uid, key, d) || { c: 0 }).c + (o.add !== undefined ? Number(p[o.add]) || 1 : 1); this.q.setLim.run(uid, key, d, c); return no || (c > (o.max || 1) ? (o.once ? 'once' : 'lim') : '');
+  // เกินเพดาน max: จดสัดส่วนที่ยังอยู่ในเพดานไว้ที่ e.lim ผู้แก้ยอดจึงหักเฉพาะส่วนที่เกิน (รอบ 298)  c ยอดรวมหลังรายการนี้  q ของรายการนี้
+  full(e, c, max, q, r) { if (!(c > max + 1e-6)) return ''; e.lim = Math.max(0, 1 - (c - max) / q); return r; }
+  // จำนวนครั้งต่อวันตามวันที่ที่อ้าง (day คู่กับ max) ครั้งเดียวต่อบัญชี (once) มากสุดตลอดชีพ (max ไม่มี day) เงินคืนที่ต้องมีรายการจ่ายมาก่อน (back) รายการที่ต้องตามหลังอีกรายการ (pre)
+  // เพดานที่คนเล่นไม่หยุดทั้งวันทำได้ (รอบ 298): cap ต่อวันตามนาฬิกาเซิร์ฟเวอร์ นับเป็นครั้งหรือน้ำหนัก (wt) แยกเรื่องด้วย ck  acc สะสมได้ไม่เกินเวลาที่ผ่านไป [ตั้งต้น, ต่อวัน]  mob อสูรที่ล้มต่อครึ่งชั่วโมง
+  limit(uid, k, e, now, S) {
+    const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1), td = Math.floor((now + TZ) / DAY), val = (x, ...a) => (typeof x === 'function' ? x(...a) : x); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = 0;
+    const cnt = (key, day, q) => { const c = (this.q.lim.get(uid, key, day) || { c: 0 }).c + q; if (q) this.q.setLim.run(uid, key, day, c); return c; }, q = o.wt ? Math.max(0, +o.wt(p, e.c, e.d) || 0) : e.c;
+    if (o.cap !== undefined) { const m = val(o.cap, p, c => cnt('cap.' + c, td, 0) + cnt('cap.' + c, td - 1, 0)); if (m !== Infinity) no = this.full(e, cnt('cap.' + k + (o.ck ? '.' + o.ck(p) : ''), td, q), m, q, 'lim'); }
+    if (o.acc && !no) no = this.full(e, cnt('acc.' + k, 0, q), o.acc[0] + o.acc[1] * Math.max(0, now - ((S && S.first) || now)) / DAY, q, 'lim'); if (o.mob && !no) no = this.mobs(uid, k, e, o.mob(p), now);
+    if (o.back && !no) no = this.backOk(uid, o, p, e, now); if (o.pre && !no) no = this.preOk(uid, k, o.pre, now); if (o.once === undefined && o.max === undefined) return no; const max = o.max === undefined ? 1 : val(o.max, p); if (max === Infinity) return no;
+    if (o.day !== undefined) { const v = p[o.day]; d = dayNo(v); if (Number.isFinite(d)) { if (Math.abs(d - td) > 1) return 'day'; } else { d = Math.floor(Number(v)); if (!(d > 0 && d < 1e9)) return 'par'; } }
+    const n = o.add !== undefined ? Number(p[o.add]) || 1 : 1, c = cnt(k + (o.key === undefined ? '' : '.' + (typeof o.key === 'function' ? o.key(p) : p[o.key])), d, n); return no || this.full(e, c, max, n, o.once ? 'once' : 'lim');
   }
+  // อสูรที่ล้มได้ในครึ่งชั่วโมง (เท่าเวลาเกิดใหม่ของบอส)  a = [รายการต่ออสูรหนึ่งตัว, ชื่อที่แยกนับ, เพดาน] มาจาก rules/limit-lib.js  นับในหน่วยความจำ ล่าถี่แค่ไหนก็ไม่เขียนดิสก์เพิ่ม เริ่มบริการใหม่นับใหม่
+  mobs(uid, k, e, a, now) {
+    const w = Math.floor(now / 1800000), q = e.c / a[0], key = k + '.' + a[1]; let u = this.mobW.get(uid); if (!u || u.w !== w) { if (this.mobW.size > 3000) this.mobW.clear(); this.mobW.set(uid, u = { w, c: {} }); } u.c[key] = (u.c[key] || 0) + q; return this.full(e, u.c[key], a[2], q, 'rate');
+  }
+  // รายการที่เกิดได้เฉพาะหลังจ่ายเงินอีกรายการ (รอบ 298) a = [ข้อความที่รายการนั้นขึ้นต้น, ภายในกี่วินาที] จ่ายหนึ่งครั้งใช้ได้หนึ่งครั้ง เจอช่วงที่สมุดไม่ครบก่อน = ตัดสินไม่ได้ (half)
+  preOk(uid, k, a, now) { let n = 1; for (const x of this.q.last.iterate(uid)) { if (now - x.t > a[1] * 1000) break; if (x.w.startsWith(a[0])) { if (--n <= 0) return ''; } else if (x.w.split(',')[0] === k) n++; else if (x.w === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return 'half'; } return 'src'; }
   // เงินที่คืนต้องมีรายการจ่ายมาก่อน อ่านย้อนจากสมุดเฉพาะตอนมีรายการคืน (เกิดน้อยมาก)  back: 1 = ยกเลิกการจ่ายที่อยู่ก่อนหน้าพอดี (payBack ในเกมคืนทันทีในจังหวะเดียวกัน)  back: รหัส = ไม่เกินที่จ่ายด้วยรหัสนั้น หักที่คืนไปแล้ว
-  // in: คืนได้ภายในกี่วินาทีหลังจ่าย  เจอช่วงที่รายการในสมุดไม่ครบก่อนพบ = ตัดสินไม่ได้ (half) จดไว้ ไม่แก้ยอด
+  // in: คืนได้ภายในกี่วินาทีหลังจ่าย  same: ต้องอยู่ในรอบเปิดเกมเดียวกัน (รอบ 296)  เจอช่วงที่รายการในสมุดไม่ครบก่อนพบ = ตัดสินไม่ได้ (half) จดไว้ ไม่แก้ยอด
   backOk(uid, o, p, e, now) {
-    const V = a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]], want = V(e.d), got = [0, 0, 0, 0], one = o.back === 1, code = one ? p[0] : o.back, me = e.w.split(',')[0]; if (!code || code === me) return 'par';
-    for (const x of this.q.last.iterate(uid)) { if (o.in && now - x.t > o.in * 1000) break; const c = x.w.split(',')[0], z = this.K.zero(); if (c === code || (!one && c === me)) { if (x.d) this.K.read(z, x.d); V(z).forEach((v, i) => { got[i] -= v; }); if (want.every((v, i) => !(v > 0) || v <= got[i] + 1e-6 + v * 1e-9)) return ''; if (one) return 'src'; continue; } if (one ? c === 'zc' : c === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return 'half'; if (one) return 'src'; } return 'src';
+    const V = this.K.worth, want = V(e.d), got = want.map(() => 0), one = o.back === 1, code = one ? p[0] : o.back, me = e.w.split(',')[0]; if (!code || code === me) return 'par';
+    for (const x of this.q.last.iterate(uid)) { if (o.in && now - x.t > o.in * 1000) break; const c = x.w.split(',')[0], z = this.K.zero(); if (c === code || (!one && c === me)) { if (x.d) this.K.read(z, x.d); V(z).forEach((v, i) => { got[i] -= v; }); if (want.every((v, i) => !(v > 0) || v <= got[i] + 1e-6 + v * 1e-9)) return ''; if (one) return 'src'; continue; } if (one ? c === 'zc' : c === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return o.same && c === 'open' ? 'src' : 'half'; if (one) return 'src'; } return 'src';
   }
   isGm(uid) { if (this.owner === undefined) { try { this.owner = require('../deploy/fb-announce.js').ownerUid(this.srv.o.rulesFile); } catch (e) { this.owner = null; } } if (uid === this.owner) return true; try { return this.srv.store.leaf(['admins', uid]) !== null; } catch (e) { return false; } }
   // ---------- ตามเก็บจากเซฟบนดิสก์ ----------
@@ -171,7 +196,7 @@ class Money {
     const c = this.scan, now = this.o.now(), st = this.srv.store; if (!this.on || !st.q) return; if (c.done && now - c.done < DAY) return; if (c.done) { c.k = ''; c.done = 0; }
     c.at = now; const t0 = performance.now(); if (!this.sq || this.sqDb !== st.q.db) { this.sq = st.q.db.prepare("SELECT k FROM kv WHERE k>? AND k<'saves0' AND k LIKE '%/js' ORDER BY k LIMIT 20"); this.sqDb = st.q.db; }
     const L = this.sq.all(c.k || 'saves/'); if (!L.length) { c.done = now; c.k = ''; this.o.log(this.nm + 'ไล่เซฟครบแล้ว', c.n, 'บัญชี'); this.q.oldEp.run(now - 40 * DAY); this.q.oldGf.run(now - 60 * DAY); this.q.oldLim.run(Math.floor((now + TZ) / DAY) - 40); return; }
-    for (const r of L) { c.k = r.k; const u = r.k.split('/')[1]; if (isBot(u)) continue; c.n++; const js = st.q.leafQ(['saves', u, 'js']); if (typeof js === 'string') { const s = this.cut(js, u); if (s) { const P = this.head(s), e = P && this.q.ep.get(u, P.ep); if (P && (!e || P.n > e.n)) { c.late++; this.Q.push([u, s, st.leaf(['saves', u, 'st']), now]); } } } if (performance.now() - t0 > 8) break; }
+    for (const r of L) { c.k = r.k; const u = r.k.split('/')[1]; if (isBot(u)) continue; c.n++; const js = st.q.leafQ(['saves', u, 'js']); if (typeof js === 'string') { if (this.idp === 'mon' && this.srv.S.truth) this.srv.S.truth.ask(u); const s = this.cut(js, u); if (s) { const P = this.head(s), e = P && this.q.ep.get(u, P.ep); if (P && (!e || P.n > e.n)) { c.late++; this.Q.push([u, s, st.leaf(['saves', u, 'st']), now]); } } } if (performance.now() - t0 > 8) break; }
   }
   start() { const E = this.srv.engine, ow = E.onWrite; E.onWrite = (ops, a) => { if (ow) ow(ops, a); try { this.onWrite(ops); } catch (e) { this.err++; } }; this.arm(); const s = setInterval(() => { if (this.o.now() - this.t0 < this.o.scanWait) return; try { this.sweep(); } catch (e) { this.err++; } }, this.o.scanMs); s.unref(); this.siv = s; this.ck(); }
   arm() { clearInterval(this.iv); this.beat = this.o.now(); this.iv = setInterval(() => { this.beat = this.o.now(); try { this.tick(); } catch (e) { this.err++; } }, this.o.every); this.iv.unref(); }
@@ -208,4 +233,4 @@ class Money {
   status() { const g = k => this.by.get(k) || 0, B = [...this.by].filter(x => x[0].startsWith('r:')).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => [x[0].slice(2), x[1]]), T = [...this.by].filter(x => x[0].startsWith('c:')).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => [x[0].slice(2), x[1]]); return { on: this.on, uid: g('uid'), n: g('n'), bad: g('bad'), sum: g('sum'), open: g('open'), opnL: g('opn-'), fork: g('fork'), late: g('late'), gap: g('gap'), form: g('form'), mend: g('mend'), fixed: g('fixed'), stk: this.stuck.size, old: this.old || 0, mb: this.mb(), aud: this.auN || 0, broke: this.broke || 0, held: this.held || 0, by: B, q: this.Q.length, lag: this.lag, ms: Math.round(this.ms), max: +(this.maxMs || 0).toFixed(1), done: this.done, scan: [this.scan.n, this.scan.done ? 1 : 0, this.scan.late], err: this.err, drop: this.bad, rw: this.rw || 0, top: T, fx: this.fx.status() }; } // top เหตุที่เกิดบ่อยสุด 8 เหตุ ไว้ดูว่าสมุดโตเพราะอะไร rw จำนวนแถวที่เขียนตั้งแต่เปิดบริการ
 }
 function start(srv, o) { const m = new Money(srv, o); srv.S.money = m; m.start(); return m; }
-module.exports = { Money, start, parse, judge, cut, loadRules, TRIG };
+module.exports = { Money, start, parse, judge, cut, cutK, loadRules, TRIG };

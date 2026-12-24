@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 37 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 38 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
@@ -61,6 +61,7 @@ const M = 60000;
   await sv(A, 12, 9000); await sv(B, 30, 20000); await sv(A, 13, 9100); await sv(B, 30, 19000); w = run(); ok(w.back === 0, 'ข4 เซฟปกติ ขั้นเท่าเดิมหรือสูงขึ้น ไม่เตือน', w.back);
   await sv(A, 5, 9000); w = run(); ok(w.back === 1 && !w.warn.some(x => /ถอยหลัง/.test(x)), 'ข5 คนเดียวขั้นต่ำลง (เริ่มตัวละครใหม่ได้) จดแต่ไม่เตือน', w.back);
   await sv(B, 30, 3000); w = run(); ok(w.back === 2 && w.warn.includes('เซฟถอยหลัง 2 คน'), 'ข6 สองคนเซฟถอยหลัง เตือน', w.warn);
+  { const R0 = S.S.realm; S.S.realm = { fx: { recent: u => u === Cc.uid } }; await sv(Cc, 4, 500); S.S.realm = R0; w = run(); const n1 = w.back; await sv(Cc, 3, 500); w = run(); ok(n1 === 2 && w.back === 3, 'ข12 ขั้นลดเพราะเซิร์ฟเวอร์สั่งแก้ยอดเอง ไม่นับเป็นเซฟถอยหลัง ลดเองเมื่อไรยังนับ', [n1, w.back]); } // รอบ 296
 
   await put(A, 'devA1', { p: ['เรื่องที่มีทุกรุ่น'], e: { b: '1797999124051' } }); await put(B, 'devB1', { p: ['เรื่องที่มีทุกรุ่น', 'เรื่องเฉพาะรุ่นใหม่'] }); w = run();
   ok(w.nb === 3 && w.old === 1 && W.P.get('p|เรื่องที่มีทุกรุ่น').b === '1797999124051' && W.P.get('p|เรื่องเฉพาะรุ่นใหม่').b === '1798056677814' && w.top.filter(a => a.k === 'p').length === 3 && w.top.filter(a => a.k === 'p' && !a.nb).length === 1, 'ข7 แยกได้ว่าเรื่องไหนพบเฉพาะเกมรุ่นล่าสุด', [w.nb, w.old, w.top]);

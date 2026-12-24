@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปลี่ยนเสียงการต่อสู้ใหม่ทั้งหมด หนักแน่นขึ้น และฟังออกว่าอสูรตีแบบไหน">
-<meta name="ipo-build" content="1798139889494">
+<meta name="ipo-build" content="1798141604702">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -9066,7 +9066,7 @@ try{
  const ACHN=ACH.length;
  const rwCoin=rw=>Math.max(20,Math.round(coinOf()*rw.c/10));
  const rwText=rw=>{const o=[];if(rw.c)o.push('เหรียญทอง '+num(rwCoin(rw)));if(rw.g)o.push('หินวิญญาณ '+num(Math.round(goldOf()*rw.g)));if(rw.x)o.push('แต้มฝึกฝน '+num(xpOf(rw.x)));if(rw.i&&I[rw.i[0]])o.push(I[rw.i[0]].n+' '+rw.i[1]);return o.join(' ')||'ไม่มีรางวัล'};
- const rwGive=(rw,id)=>{if(rw.c||rw.g)mny('ach,'+S.step+','+(rw.c||0)+','+(rw.g||0),()=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g))});if(rw.x)xpg('achx,'+Math.round(rw.x*1000)+','+S.step,()=>{S.exp+=xpOf(rw.x)});if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1],'achi,'+(id||''))};
+ const rwGive=(rw,id)=>{if(rw.c||rw.g)mny('ach,'+S.step+','+(rw.c||0)+','+(rw.g||0)+','+(id||''),()=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g))});if(rw.x)xpg('achx,'+Math.round(rw.x*1000)+','+S.step+','+(id||''),()=>{S.exp+=xpOf(rw.x)});if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1],'achi,'+(id||''))};
  const achDone=a=>{try{const p=a.p();return fin(p[0],0)>=p[1]}catch(e){return false}};
  function achScan(){const r=r14(),got=[];
   ACH.forEach(a=>{if(r.ach[a.id])return;if(achDone(a)){r.ach[a.id]=Date.now();try{rwGive(a.r,a.id)}catch(e){bugLog('สมุดจารึก','แจกรางวัล '+a.id+' พลาด: '+e.message)}got.push(a)}});
@@ -13897,7 +13897,7 @@ try{(()=>{/* ===== รอบที่ 59 (12 พ.ย. 2569): ตัวตรว�
  const fin=v=>typeof v==='number'&&Number.isFinite(v);
  const note=(k,m,fixed)=>{IV.by[k]=(IV.by[k]||0)+1;if(fixed)IV.fix++;else IV.warn++;IV.last=m;try{bugLog(fixed?'ตัวแก้อัตโนมัติ':'ตัวตรวจค่า',m+(fixed?' แก้ให้แล้ว':''))}catch(e){}};
  const WARN={};const warnOnce=(k,m)=>{const n=Date.now();if(WARN[k]&&n-WARN[k]<600000)return;WARN[k]=n;note(k,m,false)};
- let maxStep=S.step|0;const wealth=()=>{try{let w=0;ST9.forEach(x=>{w+=(Number(CUR[x.k][1]())||0)*x.u});return w+(Number(S.coin)||0)}catch(e){return 0}};let wPrev=wealth(),wT=Date.now();
+ let maxStep=S.step|0;(PV9.__SVLOW296=PV9.__SVLOW296||[]).push(v=>{maxStep=v});/* เซิร์ฟเวอร์สั่งลดขั้น (money-ledger.js svLow) */const wealth=()=>{try{let w=0;ST9.forEach(x=>{w+=(Number(CUR[x.k][1]())||0)*x.u});return w+(Number(S.coin)||0)}catch(e){return 0}};let wPrev=wealth(),wT=Date.now();
  let lastMenuT=0;
  const merge=L=>{if(!Array.isArray(L))return 0;const seen={};let n=0;for(let i=0;i<L.length;i++){const a=L[i];if(!a||!a.id)continue;if(seen[a.id]){seen[a.id].q+=Math.floor(+a.q||0);L.splice(i,1);i--;n++}else seen[a.id]=a}return n};
  function run(){IV.runs++;const now=Date.now();
@@ -31969,18 +31969,22 @@ const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTim
  try{sPut();urKeep();FT.up=Date.now();tmr();setTimeout(()=>{try{nPut290();gPut290();run()}catch(e){er('ข่าว',e)}},8000)}catch(e){er('เริ่ม',e)}
 }/* ===== รอบ 293 (24 ธ.ค. 2569 กฎเหล็กข้อ 21) =====
    เซิร์ฟเวอร์คิดยอดเงินและของคู่กับเกม ไม่ตรงกันเมื่อไรสั่งให้แก้เป็นรายเรื่อง (server/src/settle.js) ค่าตั้งต้นของเซิร์ฟเวอร์คือคิดและจดอย่างเดียว ยังไม่ส่งคำสั่งนี้ถึงผู้เล่น
-   คำสั่ง {x:'fix',k:'mon' เงิน หรือ 'itm' ของ,id:เลขใช้ครั้งเดียว,d:จำนวนที่ต้องเพิ่มหรือลด} แก้แล้วจดในสมุดด้วยเหตุ srv,เลข เซิร์ฟเวอร์เห็นรายการนี้จึงถือว่าแก้แล้ว ไม่เห็นก็ส่งเลขเดิมซ้ำ
+   คำสั่ง {x:'fix',k:'mon' เงิน 'itm' ของ หรือ 'rlm' ขั้นพลังกับแต้มฝึกฝน (รอบ 296),id:เลขใช้ครั้งเดียว,d:จำนวนที่ต้องเพิ่มหรือลด} แก้แล้วจดในสมุดด้วยเหตุ srv,เลข เซิร์ฟเวอร์เห็นรายการนี้จึงถือว่าแก้แล้ว ไม่เห็นก็ส่งเลขเดิมซ้ำ
    S.svx จำเลขที่แก้แล้ว 40 เลขล่าสุด อยู่ในเซฟเดียวกับยอด เซฟย้อนไปก่อนแก้ เลขก็ย้อนด้วย จึงแก้ใหม่ได้ถูก  หักได้ไม่เกินที่มี เหลือเท่าไรเซิร์ฟเวอร์รู้จากรายการในสมุด */
 const SVX=PV9.__SVX293={on:0,n:0,rej:0,err:0,eb:0,en:0,dup:0,last:'',m:null};if(!Array.isArray(S.svx))S.svx=[];
-function svBad(m){if(!m||typeof m!=='object'||!/^[a-z0-9]{6,20}$/.test(String(m.id||'')))return 'เลขคำสั่ง';const d=m.d,num=v=>typeof v==='number'&&Number.isFinite(v);if(m.k==='mon')return Array.isArray(d)&&d.length===7&&d.every(num)?'':'จำนวนเงิน';if(m.k!=='itm')return 'ชนิดคำสั่ง';const K=d&&typeof d==='object'&&!Array.isArray(d)?Object.keys(d):null;return K&&K.length<=400&&K.every(k=>/^(m\.)?[A-Za-z0-9_]{1,60}$/.test(k)&&num(d[k]))?'':'จำนวนของ'}
-function svFix(m){const why=svBad(m);if(why){SVX.rej++;SVX.last=why;return 0}if(PV9.__DUP||PV9.__HALTED||PV9.__SAVE_LOCK||PV9.__FIXING||!ML.on||!IL.on)return 0;/* เครื่องที่หยุดไว้หรือกำลังกู้เซฟไม่ทำ เซิร์ฟเวอร์ส่งเลขเดิมซ้ำเอง */
- if(!Array.isArray(S.svx))S.svx=[];if(S.svx.includes(m.id)){SVX.dup++;save();return 0}const w='srv,'+m.id,mon=m.k==='mon',d=m.d,T=[],N9=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('en-US'),tell=(n,v)=>{if(v)T.push(n+(v<0?'ลด ':'เพิ่ม ')+N9(v))};
+function svBad(m){if(!m||typeof m!=='object'||!/^[a-z0-9]{6,20}$/.test(String(m.id||'')))return 'เลขคำสั่ง';const d=m.d,num=v=>typeof v==='number'&&Number.isFinite(v);if(m.k==='mon')return Array.isArray(d)&&d.length===7&&d.every(num)?'':'จำนวนเงิน';if(m.k==='rlm')return Array.isArray(d)&&d.length===3&&d.every(num)&&Number.isInteger(d[0])?'':'ขั้นหรือแต้ม';if(m.k!=='itm')return 'ชนิดคำสั่ง';const K=d&&typeof d==='object'&&!Array.isArray(d)?Object.keys(d):null;return K&&K.length<=400&&K.every(k=>/^(m\.)?[A-Za-z0-9_]{1,60}$/.test(k)&&num(d[k]))?'':'จำนวนของ'}
+/* กำลังรับทัณฑ์สายฟ้า ขั้นยังไม่นิ่ง รอให้จบก่อน เซิร์ฟเวอร์ส่งซ้ำเอง */const svBusy=()=>{try{return !!(typeof TB!=='undefined'&&TB.on)}catch(e){return false}};
+/* ขั้นพลังลดลงตามคำสั่ง: เลือดและปราณไม่เกินขั้นใหม่ เสียงขึ้นขั้นไม่ดัง และตัวกันขั้นลดเอง (game-core.js maxStep) รู้ว่าลดโดยตั้งใจ ไม่อย่างนั้นมันดันขั้นกลับ */
+const svLow=()=>{try{S.hp=Math.min(S.hp,mhp());S.qi=Math.min(S.qi,mqi())}catch(e){}try{lastStep=S.step}catch(e){}try{PV9.__PRM126.test.recompute()/* ค่าชุดของร้านตามขั้นใหม่ทันที ปกติตัวจับเวลาของร้านคิดให้ทุก 3 วินาที */}catch(e){}(PV9.__SVLOW296||[]).forEach(f=>{try{f(S.step)}catch(e){SVX.err++}})};
+function svFix(m){const why=svBad(m);if(why){SVX.rej++;SVX.last=why;return 0}if(PV9.__DUP||PV9.__HALTED||PV9.__SAVE_LOCK||PV9.__FIXING||!ML.on||!IL.on||(m.k==='rlm'&&(!RL.on||svBusy())))return 0;/* เครื่องที่หยุดไว้หรือกำลังกู้เซฟไม่ทำ เซิร์ฟเวอร์ส่งเลขเดิมซ้ำเอง */
+ if(!Array.isArray(S.svx))S.svx=[];if(S.svx.includes(m.id)){SVX.dup++;save();return 0}const w='srv,'+m.id,mon=m.k==='mon',rl=m.k==='rlm',d=m.d,T=[],N9=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('en-US'),tell=(n,v)=>{if(v)T.push(n+(v<0?'ลด ':'เพิ่ม ')+N9(v))};let low=0;
  try{if(mon)mny('srv,'+m.id,()=>{const a=mlRd();d.forEach((v,i)=>{if(!v||!mlHas(i)||!mlOk(a[i]))return;const nv=Math.max(0,a[i]+v);if(nv===a[i])return;mlPut(i,nv);tell(MLN[i],(nv-a[i])/(i===1?100:1))})});
+  else if(rl){const a=S.step,b=S.exp;xpg('srv,'+m.id,()=>{const s=Math.max(0,Math.min(R.length-1,a+d[0])),x=Math.max(0,b+d[1]);if(s!==a)S.step=s;if(x!==b)S.exp=x});tell(RLN[0],S.step-a);tell(RLN[1],S.exp-b);if(S.step<a){svLow();low=1}}
   else{const K=Object.keys(d).filter(k=>d[k]),mw=K.filter(k=>k.startsWith('m.')).map(k=>[k.slice(2),d[k]]),ST=mw.length&&PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.state?PV9.__MW.sys.state.ST:null;
    if(ST){const o=[];if(ST.tx(x=>{ST.why('srv,'+m.id);mw.forEach(([k,v])=>{const a=x.bag[k]>0?x.bag[k]:0,b=Math.max(0,a+Math.round(v));if(b===a||!ST.MWI[k])return;if(b)x.bag[k]=b;else delete x.bag[k];o.push([ST.MWI[k].n,b-a])});return o.length>0}))o.forEach(x=>tell(...x))}
-   else if(!mw.length)mny('srv,'+m.id,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v);return}/* ส่วนที่ตัวกันเสกของ (INVL) ไม่รู้จัก หักก่อน ยอดที่มันจำไว้จึงไม่ลดตาม ไม่อย่างนั้นวินาทีถัดไปมันหักของจริงซ้ำ (B293-05) */const s9=S.inv.find(a=>a.id===k),m0=INVL.m[k]||0,ex=INVL.on&&s9?Math.max(0,s9.q-m0):0,n9=remN(k,-v);if(INVL.on)INVL.m[k]=Math.max(0,m0-Math.max(0,n9-ex));tell(I[k].n,-n9)})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
- const L=mon?ML:IL,e9=L.q[L.q.length-1];if(!e9||e9.w!==w){L.q.push({n:++L.n,w,d:mon?[[0,0]]:[],c:1,t:Date.now()});if(mon)mlTrim();else ilTrim()}/* ไม่มีอะไรให้แก้แล้ว ตอบว่าแก้ได้ศูนย์ */
- S.svx.push(m.id);if(S.svx.length>40)S.svx.splice(0,S.svx.length-40);SVX.n++;save();if(T.length)say('เซิร์ฟเวอร์ปรับยอดให้ตรง '+T.slice(0,4).join(' ')+(T.length>4?' และอีก '+(T.length-4)+' อย่าง':''));return 1}
+   else if(!mw.length)mny('srv,'+m.id,()=>{K.forEach(k=>{if(!I[k])return;const v=Math.round(d[k]);if(v>0){add(k,v);tell(I[k].n,v);return}/* ส่วนที่ตัวกันเสกของ (INVL) ไม่รู้จัก หักก่อน ยอดที่มันจำไว้จึงไม่ลดตาม ไม่อย่างนั้นวินาทีถัดไปมันหักของจริงซ้ำ (B293-05) */const m0=INVL.m[k]||0,ex=INVL.on?Math.max(0,S.inv.reduce((t,a)=>a&&a.id===k?t+a.q:t,0)-m0):0;let n9=0;for(let g=0,r=1;g<9&&r&&n9<-v;g++){r=remN(k,-v-n9);n9+=r}/* ของชนิดเดียวกันอยู่ได้หลายช่องในกระเป๋าที่ถูกแก้ หักให้ครบทุกช่องในคำสั่งเดียว (B298-01) */if(INVL.on)INVL.m[k]=Math.max(0,m0-Math.max(0,n9-ex));tell(I[k].n,-n9)})})}}catch(e){SVX.err++;SVX.last=String((e&&e.message)||e).slice(0,80)}
+ const L=mon?ML:rl?RL:IL;if(rl)rlFlush();const e9=L.q[L.q.length-1];if(!e9||e9.w!==w){L.q.push({n:++L.n,w,d:mon?[[0,0]]:rl?[0,0]:[],c:1,t:Date.now()});if(mon)mlTrim();else if(rl){RL.c=RL.b.slice();rlTrim()}else ilTrim()}/* ไม่มีอะไรให้แก้แล้ว ตอบว่าแก้ได้ศูนย์ */
+ S.svx.push(m.id);if(S.svx.length>40)S.svx.splice(0,S.svx.length-40);SVX.n++;save();if(low)try{PV9.__CLOUD_FLUSH()/* ขั้นลดแล้ว ส่งเซฟทั้งสองชุดทันที ชุดที่สองปกติเขียนทุก 10 นาที เปิดเกมใหม่ก่อนนั้นเกมเลือกชุดที่ขั้นสูงกว่า ขั้นที่ผิดจะเด้งกลับ (B296-01) */}catch(e){}if(T.length)say('เซิร์ฟเวอร์ปรับยอดให้ตรง '+T.slice(0,4).join(' ')+(T.length>4?' และอีก '+(T.length-4)+' อย่าง':''));return 1}
 /* บอกเซิร์ฟเวอร์ว่าเกมรุ่นนี้รู้จักคำสั่งแก้ยอด ตัวเชื่อม (thai-db.js) บอกซ้ำเองทุกครั้งที่ต่อสายใหม่ */
 const svNet=()=>{const T=PV9.__TH267,m=T&&T.on&&T.m;return m&&typeof m.thaiFix==='function'&&typeof m.thaiState==='function'?m:null};
 const svOn=()=>{try{const m=svNet();if(!m)return 0;m.thaiFix(svFix);SVX.m=m;SVX.on=1;return 1}catch(e){SVX.err++;return 0}};svOn();
@@ -31990,8 +31994,8 @@ const svOn=()=>{try{const m=svNet();if(!m)return 0;m.thaiFix(svFix);SVX.m=m;SVX.
  /* แก้ไม่สำเร็จซ้ำ: เปิดรับคำสั่งใหม่ เซิร์ฟเวอร์ส่งส่วนที่ยังไม่ได้แก้มาเอง ไม่เกิน 3 ครั้งต่อการเปิดเกม เกินนั้นตัวตรวจฟ้องค้างไว้ */
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(SVX.err-SVX.eb<=2||SVX.en>=3)return;SVX.en++;SVX.eb=SVX.err;svOn();fx.push(['srv_err',N+': แก้ไม่สำเร็จซ้ำ เปิดรับคำสั่งใหม่'])}catch(e){}});
  CHK.push(()=>{const o=[];if(SVX.err-SVX.eb>2)o.push(N+': แก้ไม่สำเร็จ '+SVX.err+' ครั้ง '+SVX.last);if(SVX.rej>2)o.push(N+': คำสั่งผิดรูป '+SVX.rej+' ครั้ง '+SVX.last);return o});
- (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const z=[0,0,0,0,0,0,0],id='abc123';if(svBad({k:'mon',id,d:z})||svBad({k:'itm',id,d:{talis:-1,'m.water':2}})||[null,{},{k:'mon',id:'A',d:z},{k:'mon',id,d:[1]},{k:'mon',id,d:[NaN,0,0,0,0,0,0]},{k:'itm',id,d:[]},{k:'itm',id,d:{'a b':1}},{k:'x',id,d:z}].some(x=>!svBad(x)))is.push(N+': แยกคำสั่งผิดรูปไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
-{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:0,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const z=[0,0,0,0,0,0,0],id='abc123';if(svBad({k:'mon',id,d:z})||svBad({k:'itm',id,d:{talis:-1,'m.water':2}})||[null,{},{k:'mon',id:'A',d:z},{k:'mon',id,d:[1]},{k:'mon',id,d:[NaN,0,0,0,0,0,0]},{k:'itm',id,d:[]},{k:'itm',id,d:{'a b':1}},{k:'x',id,d:z},{k:'rlm',id,d:[1,2]},{k:'rlm',id,d:[.5,0,0]}].some(x=>!svBad(x))||svBad({k:'rlm',id,d:[-1,50.5,0]}))is.push(N+': แยกคำสั่งผิดรูปไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
+{const N='ร้านหยก',P=PV9.__PRM126,J={err:0,es:'',tk:Date.now()/* รอบ 294 (B294-13): เริ่มนับจากตอนลงทะเบียน เดิมเริ่มที่ 0 ตัวกันถูกถามก่อนลูปเดินครั้งแรกจึงฟ้องว่าลูปหยุดบนทุกเครื่องตอนเปิดเกม */,lg:Date.now(),wk:0,busy:0,busyT:0,mt:0,ft:0,rg:0,off:0,n:{}};
  const er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const F=n=>P.F(n),cnt=id=>P.cntC(id),mwIn=()=>{try{return !!(PV9.__MW&&PV9.__MW.inMw)}catch(e){return false}},hit=k=>{J.n[k]=(J.n[k]|0)+1};
  const net=()=>{try{const V=HOOK.vc&&HOOK.vc(),M=V&&V.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser&&!PV9.__MP_OFF?M:null}catch(e){return null}},myN=()=>String(S.pname||'ผู้ฝึกตน').slice(0,20);

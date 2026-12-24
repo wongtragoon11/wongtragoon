@@ -17,11 +17,11 @@ function step(D) {
 const sign = (D, o) => { delete o.ck; const b = J(o); return b.slice(0, -1) + ',"ck":"' + D.X.sg99(b) + '"}'; }, KEY = 'ipo_ug75|ipo1';
 // ---------- ก เล่นสุ่ม ----------
 { let n = 0, no = {}, er = '', boots = 0, far = 0; const keep = [];
-  for (let u = 0; u < 8; u++) { let D = device(start({ step: u * 7 }), clock), srv = cp(D.save().js && JSON.parse(D.last.js)), ps = [];
+  for (let u = 0; u < 8; u++) { let D = device(start({ step: u * 7 }), clock), srv = cp(D.save().js && JSON.parse(D.last.js)), ps = [], nb = 0; /* nb เปิดเกมใหม่กี่ครั้งแล้วโดยไม่มีเซฟถึงเซิร์ฟเวอร์ ก้อนของรอบก่อนติดไปได้ 3 รอบ เกินนั้นไล่ต่อไม่ได้ตามที่ออกแบบ */
     for (let i = 0; i < 500; i++) { er = er || step(D); if (rnd(3) === 0) D.second();
-      if (rnd(6) === 0) { const sv = D.save(); if (!rnd(4)) { srv = JSON.parse(sv.js); D.ack(sv.sv); } } // บางเซฟไปไม่ถึงเซิร์ฟเวอร์
+      if (rnd(6) === 0) { const sv = D.save(); if (!rnd(4)) { srv = JSON.parse(sv.js); D.ack(sv.sv); nb = 0; } } // บางเซฟไปไม่ถึงเซิร์ฟเวอร์
       if (rnd(5) === 0) { const c = JSON.parse(D.X.ledCopy()), w = D.X.ledWhy(srv, c); n++; far = Math.max(far, (c.sv || 0) - (srv.sv || 0)); if (w) { const g = [D.ML.q.length, D.IL.q.length, D.RL.q.length].some(v => v > 100) ? 'ไกลเกิน ' : ''; no[g + w] = (no[g + w] || 0) + 1; if (!g) keep.push([w, srv.led286, c.led286]); } }
-      if (rnd(90) === 0) { D = device(JSON.parse(D.save().js), clock); boots++; clock.t += 5000; if (ps.length < 3) ps.push(1); } } } // เปิดเกมใหม่จากเซฟในเครื่องระหว่างที่เซิร์ฟเวอร์ยังมีเซฟเก่ากว่า
+      if (rnd(90) === 0 && nb < 3) { nb++; D = device(JSON.parse(D.save().js), clock); boots++; clock.t += 5000; if (ps.length < 3) ps.push(1); } } } // เปิดเกมใหม่จากเซฟในเครื่องระหว่างที่เซิร์ฟเวอร์ยังมีเซฟเก่ากว่า
   ok(!er && n > 600 && boots > 20 && far > 12, 'ก1 เล่นสุ่ม 8 คน 4,000 ครั้ง ทั้งเงิน ของสองโลก และขั้นพลัง เปิดเกมใหม่กลางทาง ไม่มีข้อผิดพลาด', { er, n, boots, far }); const bad = Object.keys(no).filter(k => !k.startsWith('ไกลเกิน')); ok(!bad.length, 'ก2 สำเนาที่เดินต่อจากเซฟบนเซิร์ฟเวอร์จริง ใช้ได้ทุกครั้ง', { no, n, ex: keep[0] }); console.log('วัดได้ เทียบสำเนา ' + n + ' ครั้ง ห่างจากเซิร์ฟเวอร์ไกลสุด ' + far + ' เซฟ เปิดเกมใหม่ ' + boots + ' ครั้ง'); }
 // ---------- ข แก้สำเนา ----------
 { const D = device(start(), clock); D.save(); const l = JSON.parse(D.last.js); for (let i = 0; i < 40; i++) step(D); D.mny('cuse', () => { D.S.coin -= 200; D.S.gold += 100; }); D.X.add('talis', 2, 'drop,rab'); D.xpg('eatx,jujube,1', () => { D.S.exp += 60; }); const raw = D.X.ledCopy(), base = D.X.ledWhy(l, JSON.parse(raw)), slip = [], NB = [];

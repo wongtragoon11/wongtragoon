@@ -87,6 +87,8 @@ class Settle {
     } catch (e) { if (tx) try { db.exec('ROLLBACK'); } catch (x) { } this.reload(); if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); } return; }
     for (const x of out) this.send(...x); // จดเลขคำสั่งลงไฟล์ก่อนแล้วจึงส่ง
   }
+  // เพิ่งสั่งแก้ให้คนนี้ในช่วงเวลาสั้น (ตัวเฝ้าเซฟถอยหลังใน watch.js ใช้ ไม่นับการลดขั้นที่เซิร์ฟเวอร์สั่งเองเป็นเซฟถอยหลัง)
+  recent(uid) { const now = this.M.o.now(); return this.hot.some(x => x[1] === uid && now - x[0] < this.o.win); }
   // ---------- ตัวกันและตัวซ่อม ----------
   check() {
     const now = this.M.o.now(); if (!this.q) return 'ยังไม่ได้เปิด'; if (this.mode !== this.o.mode) return 'โหมดไม่ตรงกับที่ตั้งไว้'; if (now - this.at > 60 * this.o.every + 5000) return 'ตัวเดินเรื่องหยุดเดิน';
