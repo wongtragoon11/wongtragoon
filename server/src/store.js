@@ -35,7 +35,7 @@ class MemStore {
 class SqlStore {
   constructor(file) {
     const { DatabaseSync } = require('node:sqlite');
-    this.db = new DatabaseSync(file);
+    this.db = new DatabaseSync(file); this.lc = new Map(['ban', 'admins', 'saves'].map(t => [t, new Map()]));
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;');
     const P = s => this.db.prepare(s);
     this.q = {
@@ -54,7 +54,14 @@ class SqlStore {
     };
   }
   // ลูกหลานของ k คือคีย์ที่ขึ้นต้นด้วย k+'/' ซึ่งอยู่ระหว่าง k+'/' กับ k+'0' พอดี (อักขระ 0 อยู่ถัดจาก / ในตาราง) ชื่อช่องห้ามมี / อยู่แล้ว
+  // คำถามที่กฎฐานข้อมูลถามซ้ำทุกก้าวของทุกคน (ถูกแบนไหม เป็นผู้ดูแลไหม ขั้นพลังในเซฟเท่าไร) จำคำตอบไว้ในหน่วยความจำ ช่องของคนนั้นถูกเขียนเมื่อไรลืมของคนนั้นทันที (รอบ 276 วัดจริง: ถามดิสก์ราว 5 ครั้งต่อหนึ่งก้าว)
   leaf(path) {
+    const u = path.length > 1 && path.length < 4 ? this.lc.get(path[0]) : undefined; if (!u) return this.leafQ(path);
+    let m = u.get(path[1]); if (!m) { if (u.size > 5000) u.clear(); u.set(path[1], m = new Map()); }
+    const r = path.length > 2 ? path[2] : ''; let v = m.get(r); if (v === undefined) { v = this.leafQ(path); if (typeof v !== 'string' || v.length < 200) { if (m.size > 40) m.clear(); m.set(r, v); } } return v;
+  }
+  forget(ops) { for (const op of ops) { if (!op.p.length) { for (const u of this.lc.values()) u.clear(); return; } const u = this.lc.get(op.p[0]); if (u) { if (op.p.length < 2) u.clear(); else u.delete(op.p[1]); } } }
+  leafQ(path) {
     if (!path.length) return this.q.anyAll.get() ? OBJ : null;
     const k = path.join('/'), r = this.q.one.get(k);
     if (r) return JSON.parse(r.v);
@@ -81,7 +88,7 @@ class SqlStore {
   put(k, v) { if (v !== null && typeof v === 'object') { const pre = k === '' ? '' : k + '/'; for (const c of Object.keys(v)) this.put(pre + c, v[c]); } else this.q.put.run(k, JSON.stringify(v)); }
   apply(ops) {
     if (!ops.length) return;
-    this.db.exec('BEGIN IMMEDIATE');
+    this.db.exec('BEGIN IMMEDIATE'); this.forget(ops);
     try {
       for (const op of ops) {
         if (!op.p.length) { this.q.delAll.run(); if (op.v !== null && typeof op.v === 'object') this.put('', op.v); continue; }
@@ -100,7 +107,7 @@ class SqlStore {
 // ตัวแบ่งทาง: ช่องชั้นบนสุดที่อยู่ในรายการ memTops ใช้หน่วยความจำ นอกนั้นลงดิสก์ (ถ้าไม่มีดิสก์ ทุกอย่างอยู่ในหน่วยความจำ ใช้กับการทดสอบ)
 class Store {
   // hotTops (รอบ 271): ช่องที่ทุกคนอ่านทั้งช่องบ่อยแต่เขียนนานๆ ครั้ง เก็บลงดิสก์ทุกครั้งเหมือนเดิม และมีสำเนาในหน่วยความจำไว้อ่าน อ่านจากดิสก์ครั้งเดียวตอนมีคนขอครั้งแรก
-  constructor(o) { o = o || {}; this.m = new MemStore(); this.q = o.file ? new SqlStore(o.file) : null; this.memTops = new Set(o.memTops || []); this.hotTops = new Set(this.q ? (o.hotTops || []).filter(t => !this.memTops.has(t)) : []); this.h = new MemStore(); this.hl = new Set(); }
+  constructor(o) { o = o || {}; this.m = new MemStore(); this.q = o.file ? new SqlStore(o.file) : null; this.memTops = new Set(o.memTops || []); this.hotTops = new Set(this.q ? (o.hotTops || []).filter(t => !this.memTops.has(t)) : []); this.h = new MemStore(); this.hl = new Set(); this.ver = 0; }
   pick(path) {
     const t = path[0]; if (!this.q || this.memTops.has(t)) return this.m; if (!this.hotTops.has(t)) return this.q;
     if (!this.hl.has(t)) { const v = this.q.get([t]); if (v !== null) this.h.set([t], v); this.hl.add(t); } return this.h;
@@ -122,7 +129,7 @@ class Store {
       for (const k of this.keys([])) if (!(k in v)) (this.memTops.has(k) ? A : B).push({ p: [k], v: null });
       for (const k of Object.keys(v)) (this.memTops.has(k) ? A : B).push({ p: [k], v: v[k] });
     }
-    this.q.apply(B); this.m.apply(A); if (this.hl.size) for (const op of B) if (this.hl.has(op.p[0])) this.h.set(op.p, op.v); // ลงดิสก์สำเร็จก่อน สำเนาจึงตาม
+    this.q.apply(B); this.m.apply(A); if (this.hl.size) for (const op of B) if (this.hl.has(op.p[0])) { this.h.set(op.p, op.v); this.ver++; } // ลงดิสก์สำเร็จก่อน สำเนาจึงตาม
   }
   close() { if (this.q) this.q.close(); }
 }

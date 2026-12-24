@@ -31,24 +31,32 @@ function toWire(v) {
   const o = {}; for (const k of ks) o[k] = toWire(v[k]); return o;
 }
 
+const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth']); // ชื่อคำสั่งที่รู้จัก ใช้ตั้งชื่อในรายการแรงที่ใช้
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
-    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, flushMs: 25, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, flushMs: 25, lazyMs: 1000, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
     trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
   const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
-  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
 
   // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
-  const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
+  const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; spent(o, p, d); if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
+  // แรงที่ใช้แยกตามชนิดคำขอ ช่วงละราว 1 นาที (รอบ 276): ไว้ดูจากเครื่องจริงว่าแรงไปอยู่ที่ไหน ไม่ต้องเดาจากเครื่องทดสอบ มีแต่ชื่อคำสั่งกับชื่อช่องชั้นบนสุดที่กฎรู้จัก ไม่มีข้อมูลผู้เล่น
+  const topNames = new Set(Object.keys((typeof rules.src === 'object' && rules.src) || {}).filter(k => /^[a-z]+$/i.test(k))), cost = new Map(); let costT = Date.now(), costL = null;
+  const spent = (o, p, d) => { let k = String(o); if (p !== undefined) { const q = String(Array.isArray(p) ? p[0] : p || ''), a = q.charCodeAt(0) === 47 ? 1 : 0, i = q.indexOf('/', a), n = i < 0 ? q.slice(a) : q.slice(a, i); k = (OPS.has(k) ? k : '-') + ' ' + (topNames.has(n) ? n : 'other'); } let c = cost.get(k); if (!c) cost.set(k, c = [0, 0]); c[0]++; c[1] += d; };
+  const costRoll = now => { const s = (now - costT) / 1000; if (s < 55) return; costL = { s: Math.round(s), top: [...cost].sort((a, b) => b[1][1] - a[1][1]).slice(0, 14).map(([k, v]) => [k, v[0], Math.round(v[1])]) }; cost.clear(); costT = now; }; S.costRoll = costRoll;
 
   // ---------- คิวส่งออกของแต่ละเครื่อง ----------
   // คำตอบของคำขอส่งทันที ส่วนการเปลี่ยนแปลงที่กระจายให้คนรอบข้างรวมส่งเป็นชุดทุก flushMs (ลดจำนวนครั้งที่ส่ง) เครื่องที่รับไม่ทันจะได้เฉพาะค่าล่าสุดของแต่ละช่อง ไม่สะสมจนล้น
+  // ของที่ไม่รีบ (รายชื่อออนไลน์ต่อชีพจร) รอไปกับข้อความถัดไปของเครื่องนั้น ไม่มีข้อความอื่นก็ส่งภายใน 1 วินาที ลำดับเหมือนเดิมทุกข้อความ (รอบ 276)
+  const unlazy = c => { if (c.lazy.length) { for (const s of c.lazy) c.out.push(s); c.lazy = []; } };
   function flush(c) {
+    unlazy(c);
     if (!c.out.size) return;
     if (c.ws.readyState !== 1) { c.out.clear(); c.slow = false; return; }
     const ba = c.ws.bufferedAmount;
@@ -60,17 +68,19 @@ function createServer(opt) {
   }
   function mkConn(ws, ip) {
     const c = {
-      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), slow: false, kick: false, busy: false, wait: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
-      push(str, urgent, coKey) {
-        c.out.push(str, coKey);
+      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), lazy: [], slow: false, kick: false, busy: false, wait: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
+      push(str, urgent, coKey, lazy) {
+        if (lazy && !c.slow) { if (c.lazy.push(str) === 1) S.idle.add(c); return; }
+        unlazy(c); c.out.push(str, coKey);
         if (urgent) { if (!c.kick) { c.kick = true; setImmediate(() => { c.kick = false; flush(c); }); } } else S.dirty.add(c);
       },
     };
     return c;
   }
   const tick = setInterval(() => { if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); }, o.flushMs);
+  const lazyT = setInterval(() => { if (!S.idle.size) return; const d = S.idle; S.idle = new Set(); timed('flush', () => { for (const c of d) if (c.lazy.length) flush(c); }); }, o.lazyMs);
   const beat = setInterval(() => {
-    const now = Date.now();
+    const now = Date.now(); costRoll(now);
     for (const c of S.conns) {
       if (now - c.pong > 65000 || (!c.auth && now - c.t0 > 20000)) { try { c.ws.terminate(); } catch (e) { } continue; }
       try { c.ws.ping(); } catch (e) { }
@@ -80,6 +90,9 @@ function createServer(opt) {
   const ok = (c, i, json) => c.push('{"i":' + i + ',"r":' + json + '}', true);
   const fail = (c, i, e) => c.push('{"i":' + i + ',"e":' + JSON.stringify(e.code || 'error') + ',"m":' + JSON.stringify(String(e.message || '')) + '}', true);
 
+  // ตำแหน่งของทุกคนทั้งเกม ทุกเครื่องขอทุก 10 วินาที (วัดจากเกมจริงรอบ 276) คนเยอะแล้วทุกคนใช้คำตอบชุดเดียวกันที่อายุไม่เกิน 0.7 วินาที สิทธิ์อ่านยังตรวจทุกครั้ง
+  let posT = 0, posJ = 'null';
+  function allPos(auth) { const t = Date.now(), v = engine.read(auth, 'presence'); if (t - posT >= o.allMs || t < posT) { posT = t; posJ = v === null ? 'null' : JSON.stringify(v); } return posJ; }
   async function doAuth(c, m) {
     try {
       const a = S.crowd && S.crowd.is(m.t) ? S.crowd.verify(m.t) : await verifier.verify(m.t); // บัตรบอทใช้ได้เฉพาะตอนเปิดทดสอบ (รอบ 276 crowd.js)
@@ -103,7 +116,7 @@ function createServer(opt) {
     try {
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
-        case 'get': { const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
+        case 'get': { if (!m.q && S.conns.size >= o.allMin && parsePath(m.p).join('/') === 'presence') return ok(c, m.i, allPos(c.auth)); const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
         case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
         case 'rm': engine.write(c.auth, [{ p: m.p, v: null }]); return ok(c, m.i, 'true');
         case 'upd': {
@@ -179,7 +192,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, bots: S.crowd ? S.crowd.status() : null, watch: S.watch ? S.watch.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, cost: costL, bots: S.crowd ? S.crowd.status() : null, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -206,7 +219,7 @@ function createServer(opt) {
       ws.on('close', () => {
         if (!S.conns.delete(c)) return; if (c.bot) S.crowd.leave(c);
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
-        S.dirty.delete(c); c.out.clear();
+        S.dirty.delete(c); S.idle.delete(c); c.lazy = []; c.out.clear();
         try { timed('drop', () => engine.drop(c)); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
       });
       c.push('{"h":1,"now":' + o.now() + ',"v":' + JSON.stringify(VERSION) + '}', true);
@@ -216,7 +229,7 @@ function createServer(opt) {
     o, engine, store, rules, verifier, server, status, S,
     listen() { return new Promise((res, rej) => { server.once('error', rej); server.listen(o.port, o.host, () => { server.removeListener('error', rej); res(server.address().port); }); }); },
     close() {
-      S.closed = true; clearInterval(tick); clearInterval(beat);
+      S.closed = true; clearInterval(tick); clearInterval(lazyT); clearInterval(beat);
       return new Promise(res => {
         for (const c of [...S.conns]) { try { c.ws.close(1012, 'restart'); } catch (e) { } }
         setTimeout(() => { for (const c of [...S.conns]) { try { c.ws.terminate(); } catch (e) { } } server.close(() => { try { store.close(); } catch (e) { } res(); }); if (server.closeAllConnections) server.closeAllConnections(); }, 150);
