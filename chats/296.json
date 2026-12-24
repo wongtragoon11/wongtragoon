@@ -3,25 +3,25 @@
  "doing": "เซิร์ฟเวอร์แก้ขั้นพลังและแต้มฝึกฝนที่ผิดกติกาได้ (ต่อจากแกนรอบ 293 ปิดไว้ก่อน) และเพดานจำนวนครั้งของรายได้",
  "state": "on",
  "files": [
-  "server/rules/realm-rules.js",
-  "server/src/realm.js",
-  "server/src/settle.js",
-  "server/src/watch.js",
-  "server/test/t_settle293.js",
-  "src/game/game-core.js",
-  "src/game/money-ledger.js",
-  "tools/gate.js",
-  "tools/tests-r209/r293/t_srv293.js",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
+  "server/rules/realm-rules.js",
   "server/src/money-sum.js",
   "server/src/money.js",
+  "server/src/realm.js",
+  "server/src/settle.js",
+  "server/src/watch.js",
   "server/test/t_realm286.js",
+  "server/test/t_settle293.js",
   "server/test/t_watch271.js",
-  "src/game/update-why.txt"
+  "src/game/game-core.js",
+  "src/game/money-ledger.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/tests-r209/r293/t_srv293.js"
  ],
- "t": 1798131643291,
+ "t": 1798132164948,
  "branch": "round296",
- "sha": "22e66202cbcd"
+ "sha": "280d913479a2"
 }
