@@ -1,16 +1,19 @@
 {
  "r": "278",
  "branch": "round278",
- "sha": "a31387aa9edd",
+ "sha": "fdb05a9db4b5",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
+  ".github/workflows/deploy-thai.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
   "server/deploy/backup-daily.sh",
   "server/deploy/crowd-live.sh",
   "server/deploy/install.sh",
+  "server/deploy/read-report.sh",
+  "server/deploy/report-live.sh",
   "server/deploy/snap-live.sh",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
@@ -75,12 +78,9 @@
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r278/t_pass278.js",
   "tools/tests-r209/r279/t_why279.js",
-  "tools/testwords-allow.json",
-  ".github/workflows/deploy-thai.yml",
-  "server/deploy/read-report.sh",
-  "server/deploy/report-live.sh"
+  "tools/testwords-allow.json"
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798097247981
+ "t": 1798097281543
 }
