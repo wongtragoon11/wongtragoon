@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   ".github/workflows/deploy-thai.yml",
+  ".github/workflows/gate.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
@@ -73,7 +74,7 @@
   "tools/tests-r209/r283/t_storm283.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798103563783,
+ "t": 1798104509549,
  "branch": "round283",
- "sha": "c77ff2632333"
+ "sha": "37a77f83e6f7"
 }
