@@ -86,20 +86,21 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rideMenu=()=>{try{const why=cant();if(why){close();tell(why);return false}const L=dests();if(!L.length){close();tell('ไม่มีที่หมายไกลพอ เดินไปได้เลย');return false}
    menu('เลือกที่หมาย',L.map(w=>({t:lab(w.n)+' อยู่'+dirTxt(w.x,w.y),w})).concat([{t:'ค่าโดยสาร',a:'rate'},{t:'กลับ',a:'back'}]),
     {mw:'phride',ent:x=>{if(!x)return;if(x.a==='rate')return MW.read('ค่าโดยสารวิน',RATE,'phread',rideMenu);if(x.a==='back')return open(1);if(x.w)quote(x.w)}});return true}catch(e){bad('เมนูเรียกวิน',e);return false}};
+ const fre=()=>{try{return !!(HOOK.jdPass&&HOOK.jdPass('trv')>0)}catch(e){return false}};/* รอบ 294 สิทธิ์เดินทางฟรี */
  const quote=w=>{try{const why=cant();if(why){close();tell(why);return false}
    const L=route(S.x,S.y,w.x,w.y);if(!L||!L.length){tell('หาเส้นทางไป'+lab(w.n)+'ไม่ได้ เลือกที่หมายอื่น',1);return false}
    const r=prefix(S.x,S.y,L),rest=L.length-r.n;
    if(r.n<MINRIDE){tell(rest>0?'รถไปไม่ถึง'+lab(w.n)+' เดินไปเอง':lab(w.n)+'อยู่ใกล้แค่ '+r.n+' ก้าว',1);return false}
    const q={w,dn:lab(w.n),path:L.slice(0,r.n),m:r.n,rest,fare:fare(r.n),sx:S.x,sy:S.y};
-   const t='ยืนยัน ไป'+q.dn+' '+q.m+' เมตร '+q.fare+' บาท'+(rest>0?' แล้วเดินต่อ '+rest+' ก้าว':'');
+   const t='ยืนยัน ไป'+q.dn+' '+q.m+' เมตร '+(fre()?'ฟรี':q.fare+' บาท')+(rest>0?' แล้วเดินต่อ '+rest+' ก้าว':'');
    menu('เรียกวิน',[{t,a:'ok'},{t:'ค่าโดยสาร',a:'rate'},{t:'กลับ',a:'back'}],
     {mw:'phok',ent:x=>{if(!x)return;if(x.a==='rate')return MW.read('ค่าโดยสารวิน',RATE,'phread',()=>quote(w));if(x.a==='back')return rideMenu();if(x.a==='ok')book(q)}});return true}catch(e){bad('คิดค่าโดยสาร',e);return false}};
  const book=q=>{try{close();const why=cant();if(why){tell(why);return false}
    if(!q||!Array.isArray(q.path)||q.path.length<MINRIDE||q.sx!==S.x||q.sy!==S.y){tell('คุณขยับที่แล้ว เรียกใหม่อีกครั้ง');return false}
-   const c=cash();if(c===null||c<q.fare){tell('เงินสดไม่พอค่าโดยสาร '+q.fare+' บาท '+cashNow());return false}
+   const c=cash();if(!fre()&&(c===null||c<q.fare)){tell('เงินสดไม่พอค่าโดยสาร '+q.fare+' บาท '+cashNow());return false}
    const now=Date.now();RD=R0();Object.assign(RD,{ph:'find',t0:now,w:q.w,dn:q.dn,path:q.path.slice(),m:q.m,rest:q.rest,fare:q.fare,px:S.x,py:S.y,drv:DRV[Math.floor(Math.random()*DRV.length)],no:1+Math.floor(Math.random()*40),bt:Math.random()<.25?1:0,tF:now+rnd(FINDMS[0],FINDMS[1])});
    P.n++;fx('mwphtap',0,.3);want();warm();
-   tell('เรียกวินไป'+q.dn+'แล้ว '+q.fare+' บาท รออยู่ตรงนี้');return true}catch(e){bad('เรียกวิน',e);return false}};
+   tell('เรียกวินไป'+q.dn+'แล้ว '+(fre()?'ฟรี':q.fare+' บาท')+' รออยู่ตรงนี้');return true}catch(e){bad('เรียกวิน',e);return false}};
  const cancel=why=>{try{const ph=RD.ph;if(!ph||ph==='ride'||ph==='leave')return false;P.canc++;
    if(ph==='come'||ph==='wait'){const back=[];for(let i=RD.ci-1;i>=0&&back.length<40;i--)back.push((RD.cp[i]+4)%8);goLeave(back)}else clear();
    if(why)tell(why);return true}catch(e){bad('ยกเลิกวิน',e);clear();return false}};
@@ -122,13 +123,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(cheb(RD.gx,RD.gy)>2){tell('วินรออยู่'+dirTxt(RD.gx,RD.gy));return false}
    const L9=LF(),bz=L9&&L9.busy?L9.busy():'';if(bz){tell(bz+' ลุกก่อนจึงขึ้นรถได้');return false}
    const b=BKS();if(b&&b.B&&(b.B.on||b.B.has)){cancel('มีรถของบริษัทอยู่แล้ว วินยกเลิก ไม่คิดเงิน');return false}
-   const c=cash();if(c===null||c<RD.fare){cancel('เงินสดไม่พอค่าโดยสาร '+RD.fare+' บาท คนขับจึงยกเลิกเที่ยวนี้');return false}
+   const c=cash();if(!fre()&&(c===null||c<RD.fare)){cancel('เงินสดไม่พอค่าโดยสาร '+RD.fare+' บาท คนขับจึงยกเลิกเที่ยวนี้');return false}
    close();try{posAllow();S.x=RD.px;S.y=RD.py;posNote()}catch(e){bad('ขึ้นซ้อนท้าย',e)}walk=false;
    RD.ph='ride';RD.ri=0;RD.T=Date.now()+1800;RD.w0=0;RD.band=1;RD.gx=S.x;RD.gy=S.y;RD.eT=0;P.escT=0;
    fx('mwstrap');act('mwrdon');
    tell('ขึ้นซ้อนท้ายแล้ว ไป'+RD.dn+' '+RD.m+' เมตร');return true}catch(e){bad('ขึ้นรถ',e);return false}};
  /* ลงจากรถ: amt ค่าโดยสารที่ต้องจ่าย head ประโยคเปิด far บอกทิศของที่หมายที่ยังไปไม่ถึง */
- const finish=(amt,head,far)=>{try{const r=RD,ST=STM();let paid=0,ok=false;amt=Math.max(0,Math.floor(+amt||0));
+ const finish=(amt,head,far)=>{try{const r=RD,ST=STM();let paid=0,ok=false;amt=fre()?0:Math.max(0,Math.floor(+amt||0));
    if(ST&&ST.has())ok=ST.tx(d=>{paid=Math.min(d.cash,amt);ST.why('mride,'+amt);d.cash-=paid;d.rdN=Math.min(1e9,(+d.rdN||0)+1);d.rdB=Math.min(1e12,(+d.rdB||0)+paid)},true);
    if(!ok)paid=0;P.done++;fx('mwstrap',.2);if(paid>0){fx('mwwallet',1.1);cashFx(paid,1.6);act('mwrdpay')}/* รอบ 220: 20 บาทขึ้นไปมีเสียงแบงก์ เศษเป็นเสียงเหรียญ */
    let t=head+(paid>0?' จ่าย '+paid+' บาท'+(paid<amt?' เงินไม่พอ คนขับยอมให้':''):' ไม่คิดเงิน');
@@ -159,7 +160,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ปุ่มตอนวินมาจอดรอ และตอนนั่งซ้อนท้าย (ตัวกั้นคำสั่งของร่างถามก่อน) ---------- */
  const MOVE={fwd:1,back:1,left:1,right:1,go:1,enter:1};
  const key=a=>{try{if(!MW.inMw)return false;const ph=RD.ph;
-   if(ph==='ride'){if(a==='esc'){const now=Date.now();if(P.escT&&now-P.escT<=ESCMS){P.escT=0;stopHere()}else{P.escT=now;tell('กด Esc อีกครั้งเพื่อลงตรงนี้ จ่ายเต็ม '+RD.fare+' บาท')}return true}
+   if(ph==='ride'){if(a==='esc'){const now=Date.now();if(P.escT&&now-P.escT<=ESCMS){P.escT=0;stopHere()}else{P.escT=now;tell('กด Esc อีกครั้งเพื่อลงตรงนี้ '+(fre()?'ฟรี':'จ่ายเต็ม '+RD.fare+' บาท'))}return true}
     if(MOVE[a]){const now=Date.now();if(now-P.sayT>2500){P.sayT=now;tell(rideTxt()+MW.hint('winoff',how9('ขอลงกด Esc 2 ครั้ง','ขอลงแตะปุ่ม ขอลงจากรถตรงนี้')))}return true}return false}
    if(ph==='wait'&&a==='enter'&&!indoor()&&cheb(RD.gx,RD.gy)<=2){board();return true}return false}catch(e){bad('ปุ่มตอนนั่งวิน',e);return false}};
  /* ---------- แอปไรเดอร์ส่งอาหาร ---------- */

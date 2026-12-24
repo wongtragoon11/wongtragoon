@@ -315,6 +315,7 @@ function hard36(m,dm,sk){try{const boss=BOSSES.includes(m.k)||!!BOSSREQ[m.k];let
  if(!boss&&Number.isFinite(mr)&&mr>=(S.step|0)-3){const fl=mhp()*(boss?(sk?.12:.07):.025)*(buff>Date.now()?.5:1)*(.9+Math.random()*.2);if(fl>d)d=fl}
  if(m&&m.duel&&Number.isFinite(d)&&Number.isFinite(m.duel.rr)){const f2=mhp()*Math.min(.45,.07*m.duel.rr)*(.85+Math.random()*.3);if(f2>d)d=f2}/* รอบ 119: ผู้คนที่พลังรวมสูงกว่าตีแรงตามอัตราส่วน */
  if(m&&m.duel&&Number.isFinite(d)){const fl=Math.ceil(mhp()*.1);if(S.hp-d<=fl){d=Math.max(1,Math.min(d,S.hp-fl));m.duel.lose=1}}/* รอบ 107: ประลองไม่เอาชีวิต เลือดเหลือหนึ่งในสิบจบการประลอง */
+ if(!(m&&m.duel)&&HOOK.jdB&&HOOK.jdB('dg'))d*=.75;/* รอบ 294 ยันต์เกราะเพชร: อสูรและบอสตีเบาลงหนึ่งในสี่ */
  return Number.isFinite(d)?Math.max(1,Math.round(d)):dm}catch(e){return dm}}
 function bsStep(m,E,me,now,sn,put,del,ld){/* ได้รางวัลเมื่อคนอื่นล้มบอส ต้องตีเองอย่างน้อย 2% ภายใน 3 นาทีที่ผ่านมา และยังอยู่แผนที่เดียวกับบอส */const share=()=>{try{const z=zoneAt(S.x,S.y);let fol=false;try{const F=window.__FOCMD&&window.__FOCMD.FO,L=typeof F==='function'?F():F;fol=Array.isArray(L)&&L.some(o=>o&&o.z===m.z&&Math.hypot(o.x-m.x,o.y-m.y)<20)}catch(e){}try{const P=window.__PET;if(P&&P.o&&!P.o.hid&&P.o.z===m.z)fol=true}catch(e){}return (m.pws?(m.myd||0)>0:(m.myd||0)>=MD[m.k].hp*(m.sbid?0.1:0.02))&&now-(m.myT||0)<180000&&((!!z&&z.id===m.z)||fol)}catch(e){return false}};const mx=MD[m.k].hp,RM=respMs(m),KS=Math.min(9e8,mx*4),isK=v=>!!v&&v.kill===1;
  /* รอบที่ 35: การตายของบอสเป็นข้อมูลกลาง ทุกคนในเกมใช้เวลาตายเดียวกัน (บันทึกการตายเก็บไว้จนบอสเกิดใหม่) บอสจึงตายและเกิดใหม่พร้อมกันทุกเครื่อง */
@@ -587,7 +588,7 @@ function castRelease(){const c=CAST;if(!c.on)return;c.on=false;clearTimeout(c.tm
  strike(c.id,k,false)}
 function castCancel(why){if(!CAST.on)return;const k=SK[CAST.id];CAST.on=false;clearTimeout(CAST.tm);skFx('cancel',CAST.id,k||{});say('ยกเลิกการรวมพลัง'+(k?' '+k.n:'')+(why?' เพราะ'+why:'')+' ไม่เสียลมปราณ')}
 /* ลมปราณ: นั่งสมาธิฟื้นเร็ว 3% ต่อวินาที (ขั้น 2 ขึ้นไปเร็วขึ้น 20% เป็น 3.6%) ไม่นั่งสมาธิร่างกายดูดซับปราณฟ้าดินเองช้ามาก 0.2% ต่อวินาที ขี่กระบี่อยู่ไม่ฟื้น (ลมปราณถูกใช้ประคองกระบี่) */
-function qiRegen(){if(S.fl)return;const q=mqi();if(!(q>0))return;S.qi=Math.min(q,S.qi+q*(S.med?.03*(S.step>=1?1.2:1):.002))}
+function qiRegen(){if(S.fl)return;const q=mqi();if(!(q>0))return;S.qi=Math.min(q,S.qi+q*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.03*(S.step>=1?1.2:1):.002))}
 /* ความเร็วเดิน: ขั้น 2 ขึ้นไป มีลมปราณหนุนเท้า เดินเร็วขึ้น 10% (กดค้าง และเดินอัตโนมัติ) */
 /* รอบ 158: ของใช้ร้านหยกที่มีเวลา (ธูปดาวโชคลาภ lk ยันต์เทพเหินลม sp ยันต์ซ่อนกลิ่นอาย hd) ร้านหยกเป็นผู้ตอบว่ายังมีฤทธิ์อยู่ไหม */
 const pcOn=k=>{try{const f=window.__PCBUF;return typeof f==='function'&&f(k)>0}catch(e){return false}};

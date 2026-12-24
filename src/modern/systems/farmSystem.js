@@ -47,17 +47,17 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- แปลงผัก: fpN = ชนิดผัก (1 ถึง 9 ศูนย์คือว่าง) + 16 x ปุ๋ย (บิต) + 64 x ครั้งที่รดน้ำ / ftN เวลาหยอดเมล็ด / fwN เวลารดน้ำครั้งล่าสุดที่นับ (เวลาเซิร์ฟเวอร์) ---------- */
  const DAYR=()=>{let r=24;try{const t=MW.sys.time;if(t&&+t.RATE>0)r=+t.RATE}catch(e){}return 86400000/r};/* เวลาจริงต่อหนึ่งวันของนาฬิกาโลกปัจจุบัน */
  const num=k=>{try{const s=ST();const v=s?s.get(k):0;return Number.isFinite(v)?v:0}catch(e){return 0}};
- const cOf=v=>CR[(v&15)-1]||null,fOf=v=>(v>>4)&3,wOf=v=>v>>6,pk=(i,f,w)=>(i+1)+16*f+64*w;
+ const cOf=v=>CR[(v&15)-1]||null,fOf=v=>(v>>4)&3,wOf=v=>(v>>6)&31,gOf=v=>(v>>11)&1,pk=(i,f,w,g)=>(i+1)+16*f+64*w+(g?2048:0);/* รอบ 294: บิต 2048 คือใส่ปุ๋ยทองแล้ว (ไม่ต้องรดน้ำ โตเร็วเท่าตัว ได้ผลสองเท่า) */
  const needOf=c=>Math.ceil(c.d/MOIST);
- const yOf=(c,f,w)=>Math.max(1,Math.round(c.y*(.5+.5*Math.min(1,w/needOf(c)))*(1+(f&1?FZ[0].pc/100:0)+(f&2?FZ[1].pc/100:0))));
+ const yOf=(c,f,w,g)=>Math.max(1,Math.round(c.y*(.5+.5*Math.min(1,(g?needOf(c):w)/needOf(c)))*(1+(f&1?FZ[0].pc/100:0)+(f&2?FZ[1].pc/100:0))))*(g?2:1);
  /* รอบ 266: ฝนรดน้ำให้แปลง (คิดจากเวลา ไม่แก้เซฟ): ดินแห้งแล้วฝนตกเมื่อไร นับเป็นรดหนึ่งครั้ง ณ เวลานั้น ดินชุ่มต่ออีก 3 วัน คืน [ครั้งที่รดรวมฝน เวลารดล่าสุด ครั้งที่ฝนรดให้] */
  const rainW=(k,c,t0,wl,w,need,now)=>{let n=0;try{const X=MW.sys.wx;if(!X||!X.rainFrom||!(t0>0))return [w,wl,0];const D=DAYR(),r=X.rgOf(GDN[Math.floor(k/NP)].z),e=Math.min(now,t0+c.d*D);let a=wl>0?wl+MOIST*D:t0;while(w<need&&a<e){const h=X.rainFrom(r,a,e);if(!(h>0))break;w++;n++;wl=h;a=h+MOIST*D}}catch(x){bad('ฝนรดน้ำแปลง',x)}return [w,wl,n]};
- const plot=(k,now)=>{const v=num('fp'+k),c=cOf(v);if(!c)return null;const D=DAYR(),t0=num('ft'+k),need=needOf(c),rw=rainW(k,c,t0,num('fw'+k),Math.min(wOf(v),need),need,now),w=rw[0],wl=rw[1],age=Math.max(0,(now-t0)/D),f=fOf(v);
-  return {k,c,v,t0,wl,rn:rw[2],age,left:Math.max(0,c.d-age),ready:age>=c.d,need,w,f,moist:wl>0?Math.max(0,wl+MOIST*D-now)/D:0,yld:yOf(c,f,w)}};
+ const plot=(k,now)=>{const v=num('fp'+k),c=cOf(v);if(!c)return null;const D=DAYR(),t0=num('ft'+k),need=needOf(c),g=gOf(v),rw=g?[need,num('fw'+k),0]:rainW(k,c,t0,num('fw'+k),Math.min(wOf(v),need),need,now),w=rw[0],wl=rw[1],age=Math.max(0,(now-t0)/D),f=fOf(v);
+  return {k,c,v,t0,wl,rn:rw[2],age,left:Math.max(0,c.d-age),ready:age>=c.d,need,w,f,g,moist:wl>0?Math.max(0,wl+MOIST*D-now)/D:0,yld:yOf(c,f,w,g)}};
  const stage=p=>{if(p.ready)return 'พร้อมเก็บผลผลิต';const r=p.age/p.c.d;return r<.1?'เพิ่งหยอดเมล็ด รอต้นงอก':r<.4?'เป็นต้นกล้า':r<.8?'กำลังโต':'ใกล้เก็บผลผลิต'};
  const dTxt=d=>{if(!(d>0))return '0 ชั่วโมง';if(d>=1){const n=Math.floor(d),h=Math.floor((d-n)*24);return n+' วัน'+(h?' '+h+' ชั่วโมง':'')}return Math.max(1,Math.ceil(d*24))+' ชั่วโมง'};
  const fzTxt=f=>FZ.filter(z=>f&z.b).map(z=>z.n).join(' และ ');
- const pLine=(k,now)=>{const p=plot(k,now);if(!p)return 'แปลงที่ '+(k%NP+1)+' ว่าง';
+ const pLine=(k,now)=>{const p=plot(k,now);if(!p)return 'แปลงที่ '+(k%NP+1)+' ว่าง';if(p.g&&!p.ready)return 'แปลง '+(k%NP+1)+' '+p.c.n+' อีก '+dTxt(p.left);
   return 'แปลงที่ '+(k%NP+1)+' '+p.c.n+' '+(p.ready?'เก็บได้แล้ว ราว '+p.yld+' กิโลกรัม':'เก็บได้ในอีก '+dTxt(p.left)+(p.moist>0?' ดินชุ่ม':' ดินแห้ง'))};
  /* รอบ 259: สถานะแปลงของสวนที่ g ทุกแปลง แล้วสรุปสวนแห่งอื่นที่มีผักของผู้เล่น */
  /* รอบ 266: เป็นรายการ แปลงละบรรทัด แล้วตามด้วยสวนแห่งอื่น */
@@ -91,7 +91,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(X>=g[0]-25&&X<=g[2]+25&&Y>=g[1]-25&&Y<=g[3]+25)o.push('mwwater','mwtapf','mwsack','mwbag','mwmkcut','mwleaf');
    if(Math.hypot(X-d.F.AG[0],Y-d.F.AG[1])<=35||Math.hypot(X-d.F.BY[0],Y-d.F.BY[1])<=35)o.push('mwbag','mwsack','mwbill','mwcoin');return o}catch(e){return []}};
  /* ---------- ธุรกรรม: ทุกอย่างผ่าน ST.tx ทำไม่สำเร็จ = เหมือนไม่เคยกด ---------- */
- const bagRoom=(st,bg,id,add,mx)=>{const M=MKS(),KM=Math.min((M&&M.KMAX)||60,st.BN||60),have=bg[id]|0;if(have+add>mx)return 'max';if(!(id in bg)&&Object.keys(bg).length>=KM)return 'kinds';return ''};
+ const bagRoom=(st,bg,id,add,mx)=>{const M=MKS(),KM=st.kmax(),have=bg[id]|0;if(have+add>mx)return 'max';if(!(id in bg)&&Object.keys(bg).length>=KM)return 'kinds';return ''};
  const take=(d,id,n)=>{const q=(d.bag[id]|0)-n;if(q<0)return false;if(q===0)delete d.bag[id];else d.bag[id]=q;return true};
  const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NS))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(plot(k,now)){FL.deny++;tell('แปลงที่ '+(k%NP+1)+' มีผักอยู่แล้ว',1);return false}if((bagOf()[c.s]|0)<1){FL.deny++;tell('ไม่มีเมล็ด'+c.n+' ซื้อที่'+AG.n,1);return false}
@@ -100,24 +100,33 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('หยอดเมล็ด'+c.n+'แล้ว อีก '+c.d+' วันเก็บได้'+(hasCan()?'':' ยังไม่มีบัวรดน้ำ'),1);return true}catch(e){bad('หยอดเมล็ด',e);return false}};
  const water=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(p.ready){FL.deny++;tell(p.c.n+'โตแล้ว เก็บได้เลย',1);return false}
+   if(p.g){FL.deny++;tell('ใส่ปุ๋ยทองแล้ว ไม่ต้องรดน้ำ',1);return false}
    if(p.moist>0){FL.deny++;tell('ดินยังชุ่ม รดได้ในอีก '+dTxt(p.moist),1);return false}
    if(!hasCan()){FL.deny++;tell('ไม่มีบัวรดน้ำ ซื้อที่'+AG.n,1);return false}
    if(num('fcn')<1){FL.deny++;tell('บัวว่างแล้ว เติมที่ก๊อกน้ำ',1);return false}
-   if(!st.tx(d=>{if(!((d.fcn|0)>=1)||(d.bag[CAN.id]|0)<1)return false;const v=d['fp'+k]|0,c=cOf(v);if(!c)return false;d.fcn-=1;d['fp'+k]=pk(c.i,fOf(v),Math.min(Math.max(wOf(v),p.w)+1,needOf(c)));d['fw'+k]=now})){tell('รดน้ำไม่สำเร็จ ลองใหม่อีกครั้ง',1);return false}
+   if(!st.tx(d=>{if(!((d.fcn|0)>=1)||(d.bag[CAN.id]|0)<1)return false;const v=d['fp'+k]|0,c=cOf(v);if(!c)return false;d.fcn-=1;d['fp'+k]=pk(c.i,fOf(v),Math.min(Math.max(wOf(v),p.w)+1,needOf(c)),gOf(v));d['fw'+k]=now})){tell('รดน้ำไม่สำเร็จ ลองใหม่อีกครั้ง',1);return false}
    FL.wt++;FL.lk=Date.now()+1300;fx('mwwater',0);const q=plot(k,now);
    tell('รดน้ำแล้ว '+(q?q.w:p.w+1)+' จาก '+p.need+' ครั้ง น้ำเหลือรดได้ '+num('fcn')+' แปลง',1);return true}catch(e){bad('รดน้ำ',e);return false}};
  const fert=(k,b)=>{try{const z=FZ.find(q=>q.b===b),st=ST(),now=srv(),p=plot(k,now);if(!z||!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(p.ready){FL.deny++;tell(p.c.n+'โตแล้ว เก็บได้เลย',1);return false}if(p.f&b){FL.deny++;tell('ใส่'+z.n+'ไปแล้ว',1);return false}
    if((bagOf()[z.id]|0)<1){FL.deny++;tell('ไม่มี'+z.n+' ซื้อที่'+AG.n,1);return false}
-   if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||(fOf(v)&b))return false;st.why('mfpl,'+z.id);if(!take(d,z.id,1))return false;d['fp'+k]=pk(c.i,fOf(v)|b,wOf(v))},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ปุ๋ยยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
+   if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||(fOf(v)&b))return false;st.why('mfpl,'+z.id);if(!take(d,z.id,1))return false;d['fp'+k]=pk(c.i,fOf(v)|b,wOf(v),gOf(v))},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ปุ๋ยยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
    FL.fz++;FL.lk=Date.now()+1200;fx('mwsack',0);const q=plot(k,now);
    tell('ใส่'+z.n+'แล้ว ได้ราว '+(q?q.yld:p.yld)+' กิโลกรัม',1);return true}catch(e){bad('ใส่ปุ๋ย',e);return false}};
  const harvest=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!p.ready){FL.deny++;tell('ยังไม่โต อีก '+dTxt(p.left),1);return false}
    const bg=bagOf(),why=bagRoom(st,bg,p.c.o,p.yld,ITEMS()[p.c.o].mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+ITEMS()[p.c.o].mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
-   const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;st.why('mfhv,'+c.o);d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
+   const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;if(gOf(v))st.why('mfh2,'+c.o);else st.why('mfhv,'+c.o);d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.hv++;FL.lk=Date.now()+1600;fx('mwmkcut',0);fx('mwbag',.9);
    tell('เก็บ'+p.c.n+'ได้ '+n+' กิโลกรัม',1);return true}catch(e){bad('เก็บผลผลิต',e);return false}};
+ /* รอบ 294 ปุ๋ยทองจากร้านหยก: ใส่ครั้งเดียวทุกแปลงของสวนที่ยืนอยู่ เวลาที่เหลือลดครึ่งหนึ่ง (เลื่อนเวลาหยอดเมล็ดเข้ามา) ไม่ต้องรดน้ำอีก และได้ผลสองเท่า */
+ const goldL=k=>{const g0=Math.floor(k/NP)*NP,now=srv(),L=[];for(let j=g0;j<g0+NP;j++){const p=plot(j,now);if(p&&!p.ready&&!p.g)L.push(j)}return L};
+ const gold=k=>{try{const st=ST(),now=srv(),L=st?goldL(k):[],D=DAYR();if(!st||!(HOOK.jd&&HOOK.jd.cnt('cgrow')>0))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
+   if(!L.length){FL.deny++;tell('ไม่มีแปลงที่ใส่ปุ๋ยทองได้ ยังไม่เสียปุ๋ย',1);return false}
+   const t9=L.map(j=>Math.max(1,Math.round(num('ft'+j)-plot(j,now).left*D/2)));
+   if(!st.tx(d=>{L.forEach((j,i)=>{const v=d['fp'+j]|0,c=cOf(v);d['fp'+j]=pk(c.i,fOf(v),wOf(v),1);d['ft'+j]=t9[i]})},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ยังไม่เสียปุ๋ย',1);return false}
+   HOOK.jd.take('cgrow');FL.gd=(FL.gd|0)+1;FL.lk=Date.now()+1200;fx('mwsack',0);
+   tell('ใส่ปุ๋ยทองแล้ว '+L.length+' แปลง เหลือปุ๋ย '+HOOK.jd.cnt('cgrow'),1);return true}catch(e){bad('ใส่ปุ๋ยทอง',e);return false}};
  const clear=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!st.tx(d=>{if(!cOf(d['fp'+k]|0))return false;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0},true)){tell('ถอนไม่สำเร็จ ผักยังอยู่ในแปลง',1);return false}
    FL.cl++;FL.lk=Date.now()+1000;fx('mwleaf',0);tell('ถอน'+p.c.n+'ทิ้งแล้ว',1);return true}catch(e){bad('ถอนผัก',e);return false}};
@@ -168,12 +177,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!p){CR.forEach(c=>{const n=bg[c.s]|0;if(n>0)it.push({t:'หยอดเมล็ด'+c.n+' โตใน '+c.d+' วัน เหลือ '+n+' แปลง',a:'pl',i:c.i})});
     if(!it.length)it.push({t:'ไม่มีเมล็ดพันธุ์ ซื้อที่'+AG.n,a:'no'})}
    else{if(p.ready)it.push({t:'เก็บ'+p.c.n+' '+p.yld+' กิโลกรัม',a:'hv'});
-    else{it.push({t:p.moist>0?'ดินยังชุ่ม รดได้ในอีก '+dTxt(p.moist):'รดน้ำ '+canTxt(),a:'wt'});FZ.forEach(z=>{if(!(p.f&z.b))it.push({t:'ใส่'+z.n+' มี '+(bg[z.id]|0)+' แปลง',a:'fz',b:z.b})})}
+    else{const gn=HOOK.jd?HOOK.jd.cnt('cgrow'):0;if(gn>0&&!p.g)it.push({t:'ใส่ปุ๋ยทองทุกแปลงในสวนนี้ มี '+gn,a:'gd'});if(!p.g)it.push({t:p.moist>0?'ดินยังชุ่ม รดได้ในอีก '+dTxt(p.moist):'รดน้ำ '+canTxt(),a:'wt'});FZ.forEach(z=>{if(!(p.f&z.b))it.push({t:'ใส่'+z.n+' มี '+(bg[z.id]|0)+' แปลง',a:'fz',b:z.b})})}
     it.push({t:'ถอนทิ้ง',a:'cl'})}
    it.push({t:'ทุกแปลงของคุณ',a:'all'},{t:'วิธีปลูกผัก',a:'how'},{t:'ปิดเมนู',a:'x'});
    menu(p?pLine(k,now):'แปลงที่ '+(k%NP+1)+' ว่าง',it,{mw:'fgpl',ent:x=>{if(!x)return;
     if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='all')return MW.read('แปลงของคุณ',allL(Math.floor(k/NP)),'fgread',()=>plotM(w));if(x.a==='how')return MW.read('วิธีปลูกผัก',HOW,'fgread',()=>plotM(w));if(x.a==='no')return tell(x.t,1);
-    if(locked())return;if(x.a==='cl')return clearM(k);shut();if(x.a==='pl')return plant(k,x.i);if(x.a==='wt')return water(k);if(x.a==='fz')return fert(k,x.b);if(x.a==='hv')return harvest(k)}})}catch(e){bad('เมนูแปลงผัก',e)}};
+    if(locked())return;if(x.a==='cl')return clearM(k);shut();if(x.a==='pl')return plant(k,x.i);if(x.a==='gd')return gold(k);if(x.a==='wt')return water(k);if(x.a==='fz')return fert(k,x.b);if(x.a==='hv')return harvest(k)}})}catch(e){bad('เมนูแปลงผัก',e)}};
  const clearM=k=>{try{const p=plot(k,srv());if(!p)return;menu('ถอน'+p.c.n+'ทิ้ง',[{t:'ยกเลิก',a:'n'},{t:'ยืนยัน ถอนทิ้ง ไม่ได้อะไรคืน',a:'y'}],
    {mw:'fgcl',ent:x=>{if(!x)return;shut();if(x.a==='y')return clear(k);tell('ยกเลิก',1)}})}catch(e){bad('เมนูยืนยันถอนผัก',e)}};
  const tapM=()=>{const b=busy();if(b)return tell(b,1);if(locked())return;fill()};

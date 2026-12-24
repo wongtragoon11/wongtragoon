@@ -93,7 +93,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const lvUp=(id,n)=>{const a=done(id),l=lvOf(a);return l>lvOf(Math.max(0,a-(n|0)))?' ขึ้นระดับ '+(l+1)+' '+LVN[l]:''};/* รอบ 266: พูดระดับเฉพาะตอนขึ้นระดับ */
  const pay=(id,amt,n)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));n=Math.max(0,n|0);if(!ST||!ST.has())return false;
    const ok=ST.tx(d=>{ST.why('mcar,'+id+','+amt+','+n);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(n){if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx[id]=Math.min(9999,(d.jx[id]|0)+n)}},true);
-   if(ok)C.paid+=amt;else MW.er('career','จ่ายค่าตอบแทนไม่สำเร็จ '+amt);return ok}catch(e){bad('จ่ายค่าตอบแทน',e);return false}};
+   if(ok){C.paid+=amt;ST.wage2('mcar',amt)/* รอบ 294 เครื่องดื่มขยัน */}else MW.er('career','จ่ายค่าตอบแทนไม่สำเร็จ '+amt);return ok}catch(e){bad('จ่ายค่าตอบแทน',e);return false}};
  const bonus=(id,got)=>{const b=Math.floor(Math.max(0,+got||0)*LVB[lvOf(done(id))]/100);return b>0&&pay(id,b,0)?b:0};
  /* ---------- ของเก่า: ชื่อ ราคารับซื้อต่ำสุดและสูงสุด (สตางค์ต่อกิโลกรัม ช่วงราคาจริง สิงหาคมถึงตุลาคม 2568) น้ำหนักต่อบ้าน (ขีด) เสียงตอนเก็บ ---------- */
  const MAT=[{n:'ขวดพลาสติกใส',lo:900,hi:1050,w:[3,12],s:'mwplast'},{n:'ขวดพลาสติกขุ่น',lo:800,hi:800,w:[3,10],s:'mwbotl'},{n:'กระป๋องอะลูมิเนียม',lo:6000,hi:6700,w:[1,6],s:'mwcans'},

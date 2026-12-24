@@ -67,8 +67,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ลงทางออก '+(w.ex===2?2:1)+'แล้ว ทางเท้าฝั่ง'+(w.ex===2?'ใต้':'เหนือ'),1)}catch(e){bad('ลงบันไดสถานี',e)}};
  /* ---------- ตู้จำหน่ายเหรียญโดยสาร ---------- */
  const buy=s=>{try{const ST=STM(),E=EC();if(!ST||!ST.has()||!E){tell('ตู้จำหน่ายเหรียญโดยสารขัดข้อง ลองใหม่อีกครั้ง',1);return false}if(locked())return false;
+   if(HOOK.jdPass&&HOOK.jdPass('trv')){tell('มีสิทธิ์เดินทางฟรี เดินเข้าประตูได้เลย',1);return false}/* รอบ 294 */
    if(tokN()>=1){tell('มีเหรียญอยู่แล้ว ใช้ที่ประตูกั้นขาเข้า',1);return false}
-   const bg=ST.get('bag')||{};if(!(TOK in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าเต็ม ใส่ได้ '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด',1);return false}
+   const bg=ST.get('bag')||{};if(!(TOK in bg)&&Object.keys(bg).length>=ST.kmax()){tell('กระเป๋าเต็ม ใส่ได้ '+ST.kmax()+' ชนิด',1);return false}
    const c=E.cash();if(c===null||c<FARE){tell('เงินสดไม่พอ ขาดอีก '+(FARE-(c||0))+' บาท เดินทางเดินลอยฟ้าได้',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=FARE)||((d.bag[TOK]|0)>=1))return false;ST.why('mtr');d.cash-=FARE;d.bag[TOK]=1;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
@@ -80,13 +81,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const nextTxt=s=>{const ms=srv(),q=docked(s,ms);if(q&&q.open)return 'รถไป'+oth(s).n+' ชานชาลา '+s.g.brd+' ขึ้นได้ ปิดประตูในอีก '+secTxt(SHUT-q.u);return 'รถไป'+oth(s).n+' ชานชาลา '+s.g.brd+' มาในอีก '+secTxt(waitS(s,ms))};
  /* ---------- ประตูกั้นแขนหมุน ---------- */
  const gateIn=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(DS.paidAt(S.x,S.y))return tell('คุณอยู่ด้านในประตูกั้นแล้ว',1);
-   if(tokN()<1){TR.miss++;return tell('ประตูไม่เปิด ไม่มีเหรียญ ซื้อที่ตู้ '+FARE+' บาท',1)}
+   if(tokN()<1&&!(HOOK.jdPass&&HOOK.jdPass('trv'))){TR.miss++;return tell('ประตูไม่เปิด ไม่มีเหรียญ ซื้อที่ตู้ '+FARE+' บาท',1)}
    const g=s.g,d=durOf('mwrtap');fx('mwrtap',0);fx('mwrgate',d>0?d+.05:.4);
    if(!DS.mvTo(ZR.X0+g.gp[0],ZR.Y0+g.gp[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ',1);TR.in++;TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;
    tell('ผ่านประตูกั้นแล้ว บันไดไปชานชาลา '+g.brd+' อยู่ทาง'+(g.brd===1?'เหนือ':'ใต้'),1)}catch(e){bad('ประตูกั้นขาเข้า',e)}};
  const gateOut=w=>{try{const s=byK(w&&w.rk);if(!s)return;if(locked())return;if(!DS.paidAt(S.x,S.y))return tell('อยู่ด้านนอกแล้ว',1);
    const ST=STM(),g=s.g;let msg='';
-   if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;ST.why('mtku,'+TOK);d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
+   if(HOOK.jdPass&&HOOK.jdPass('trv')){fx('mwrgate',0);TR.jd=(TR.jd|0)+1;TR.lock=Date.now()+900;msg='สิทธิ์เดินทางฟรี ออกมาด้านนอก'}/* รอบ 294 */else if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;ST.why('mtku,'+TOK);d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
     const d=durOf('mwrslot');fx('mwrslot',0);fx('mwrgate',d>0?d+.05:.4);TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;msg='หยอดเหรียญแล้ว ออกมาด้านนอก'}
    else{/* อยู่ด้านในโดยไม่มีเหรียญ (เหรียญหายหรือข้อมูลผิด): ของจริงพนักงานเก็บค่าโดยสารแล้วเปิดให้ออก ห้ามมีทางตัน */const E=EC(),c=E?E.cash():null;let paid=0;
     if(c!==null&&c>=FARE)paid=ST.tx(d=>{if(!(d.cash>=FARE))return false;ST.why('mtr');d.cash-=FARE;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true)?1:0;

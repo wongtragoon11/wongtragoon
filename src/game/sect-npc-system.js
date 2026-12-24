@@ -1158,6 +1158,7 @@ try{(()=>{/* ===== รอบที่ 39: ระบบทีม (หัวหน
  function onCtl(from,fn,ty,pl,age){fn=cn(fn);const p=P(),u=me();
   if(ty==='U'){try{if(window.__PWCTL)window.__PWCTL(from,fn,pl,age)}catch(e){bugLog('แขกโลกใบเล็ก',(e&&e.message)||String(e))}return}/* รอบ 134: แขกโลกใบเล็ก */
   if(ty==='V'){try{if(window.__HGCTL)window.__HGCTL(from,fn,pl,age)}catch(e){bugLog('แขกคฤหาสน์',(e&&e.message)||String(e))}return}/* รอบ 132: แขกคฤหาสน์เซียน */
+  if(ty==='S'){try{if(window.__JDCTL)window.__JDCTL(from,fn,pl,age)}catch(e){bugLog('ยันต์เรียกสหาย',(e&&e.message)||String(e))}return}/* รอบ 294: ยันต์เรียกสหายของร้านหยก */
   if(ty==='W'||ty==='Y'){try{if(p&&p.m.some(a=>a.u===from)&&window.__SWCTL)window.__SWCTL(from,fn,ty,pl,age)}catch(e){bugLog('สงครามสำนัก',(e&&e.message)||String(e))}return}/* รอบที่ 63: W แต้มทีม Y คนที่ทำร้ายทีม */
   if(ty==='I'){if(age>120000)return;if(p&&p.m.length>1)return ctl(from,'N','b');if(p)delete S.pty;/* ทีมที่มีแต่ตัวเอง (เคยกดชวนแล้วไม่มีใครรับ) ไม่นับว่ามีทีม */INV={from,n:fn,t:Date.now()};snd('ring',.6);return say(fn+' ชวนเจ้าเข้าทีม กด T เพื่อตอบรับหรือปฏิเสธ',1)}
   if(ty==='A'){if(!p||!isLead()||!p.inv||!(Date.now()-(p.inv[from]||0)<300000))return ctl(from,'K','');delete p.inv[from];if(p.m.some(a=>a.u===from))return;if(p.m.length>=MAXM)return ctl(from,'K','f');

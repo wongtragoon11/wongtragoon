@@ -559,16 +559,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(C.v>1&&C.g>0&&((p[1]>=RD.w0&&p[1]<=RD.w1&&C.h===6)||(p[1]>=RD.e0&&p[1]<=RD.e1&&C.h===2))&&now-C.wrongT>12000){C.wrongT=now;tell('ขับย้อนศร ฝั่งนี้รถวิ่งไปทาง'+(C.h===6?'ตะวันออก':'ตะวันตก')+' ประเทศไทยขับชิดซ้าย',1)}}catch(e){}};
  /* ---------- เช่า ต่อสัญญา คืนรถ หมดเวลา ---------- */
  const spawn=(t,b)=>{C.t=t;C.x=b[0];C.y=b[1];C.pkT=0;C.h=0;C.tr=[[C.x,C.y,0]];C.g=0;C.v=0;C.on=0;C.eng=0;C.win=0;C.wp=0;C.f=CT[t].tank;C.k=0;C.warn=0;C.ex=0;C.has=1;wantAll(t);ptSync()};
+ /* รอบ 294 สิทธิ์ขับรถฟรีจากร้านหยก: ไม่เสียค่าเช่า สัญญายาวถึงวันหมดสิทธิ์ (ไม่เกิน MAXD วัน) ค่าน้ำมันจ่ายเอง */
+ const fre=()=>{try{const e=HOOK.jdPass?HOOK.jdPass('car'):0;return e>0?Math.min(e,sNow()+MAXD*DAY):0}catch(e){return 0}};
  const rent=t=>{try{const T=CT[t],ST=STM(),E=EC();if(!T||!ST||!ST.has()||!E)return false;if(C.has){tell('คุณเช่า'+TY().n+'อยู่แล้ว เช่าได้ครั้งละ 1 คัน คืนคันเดิมก่อน',1);return false}
-   const cash=E.cash();if(cash===null||cash<T.p){tell('เงินไม่พอ ขาด '+nf(T.p-(cash||0))+' บาท',1);return false}
+   const F9=fre(),P9=F9?0:T.p,cash=E.cash();if(cash===null||cash<P9){tell('เงินไม่พอ ขาด '+nf(T.p-(cash||0))+' บาท',1);return false}
    const bay=freeBay(T);/* รอบ 223 ส่วนที่ 2: ช่องรับรถ 10 ช่อง ใช้ช่องแรกที่ว่าง */
    if(!bay){tell('ช่องรับรถเต็ม ลองใหม่อีกครั้ง',1);return false}
-   const e=Math.round(sNow()+DAY);spawn(t,bay);C.e=e;
-   const ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;ST.why('mcr,'+t);d.cash-=T.p;d.crN=Math.min(1e9,(d.crN|0)+1);d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crT=t+1;d.crE=e;d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=Math.round(T.tank*10);d.crK=0;d.crP=0},true);
+   const e=Math.round(F9||sNow()+DAY);spawn(t,bay);C.e=e;
+   const ok=ST.tx(d=>{if(!(d.cash>=P9))return false;if(P9){ST.why('mcr,'+t);d.cash-=P9}d.crN=Math.min(1e9,(d.crN|0)+1);d.crB=Math.min(1e12,(d.crB|0)+P9);d.crT=t+1;d.crE=e;d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=Math.round(T.tank*10);d.crK=0;d.crP=0},true);
    if(!ok){C.has=0;ptSync();tell('เช่าไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
-   C.rent++;try{const A=AUS();if(A&&A.cash)A.cash(T.p,0)}catch(e){}
-   tell('เช่า'+SN(T)+'แล้ว จ่าย '+nf(T.p)+' บาท รถอยู่'+dirTxt(C.x,C.y),1);return true}catch(e){bad('เช่ารถ',e);return false}};
- const extend=()=>{try{if(!C.has)return false;const T=TY(),ST=STM(),E=EC();const left=C.e-sNow();if(left+DAY>MAXD*DAY){tell('ต่อสัญญารวมได้ไม่เกิน '+MAXD+' วัน',1);return false}
+   C.rent++;try{const A=AUS();if(P9&&A&&A.cash)A.cash(P9,0)}catch(e){}
+   tell('เช่า'+SN(T)+'แล้ว '+(P9?'จ่าย '+nf(P9)+' บาท':'ฟรี')+' รถอยู่'+dirTxt(C.x,C.y),1);return true}catch(e){bad('เช่ารถ',e);return false}};
+ const extend=()=>{try{if(!C.has)return false;const T=TY(),ST=STM(),E=EC(),F9=fre();if(F9){if(C.e>=F9-60000){tell('สัญญาถึงวันหมดสิทธิ์แล้ว',1);return false}const n9=Math.round(F9);if(!ST.tx(d=>{d.crE=n9},true)){tell('ต่อสัญญาไม่สำเร็จ ลองใหม่อีกครั้ง',1);return false}C.e=n9;C.warn=0;C.ex=0;tell('ต่อแล้ว ฟรี '+leftTxt(),1);return true}const left=C.e-sNow();if(left+DAY>MAXD*DAY){tell('ต่อสัญญารวมได้ไม่เกิน '+MAXD+' วัน',1);return false}
    const cash=E&&E.cash();if(cash===null||cash<T.p){tell('เงินสดไม่พอต่อสัญญา วันละ '+nf(T.p)+' บาท',1);return false}
    const ne=Math.round(C.e+DAY),ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;ST.why('mcr,'+C.t);d.cash-=T.p;d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crE=ne},true);if(!ok){tell('ต่อสัญญาไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.e=ne;C.warn=0;C.ex=0;try{const A=AUS();if(A&&A.cash)A.cash(T.p,0)}catch(e){}tell('ต่อสัญญาแล้ว จ่าย '+nf(T.p)+' บาท '+leftTxt(),1);return true}catch(e){bad('ต่อสัญญา',e);return false}};
@@ -589,7 +591,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    menu('ตู้น้ำมัน ลิตรละ '+pr.toFixed(2)+' บาท',it,{mw:'rcfuel',ent:x=>{if(!x)return;if(x.a==='x'){mode='play';mn=null;return tell('ปิดเมนู',1)}if(x.a==='p')return tell('แก๊สโซฮอล์ 95 ลิตรละ 38.19 บาท ดีเซล 39.34 บาท',1);mode='play';mn=null;fill(x.a)}})}catch(e){bad('เมนูน้ำมัน',e)}};
  /* ---------- เมนูเคาน์เตอร์ร้านเช่ารถ ---------- */
  const byPr=()=>CT.map((t,i)=>i).sort((a,b)=>CT[a].p-CT[b].p||a-b);/* รอบ 249: เมนูร้านเรียงจากถูกไปแพง (เลขลำดับคันในตารางคงเดิม) */
- const carLine=(T,i)=>T.n+' วันละ '+nf(T.p)+' บาท '+T.seat+' ที่นั่ง เร็วสุด '+T.V[3];
+ const carLine=(T,i)=>T.n+(fre()?' ฟรี ':' วันละ '+nf(T.p)+' บาท ')+T.seat+' ที่นั่ง เร็วสุด '+T.V[3];
  /* รอบ 266: รายละเอียดรถเป็นรายการสั้นๆ เลื่อนฟังทีละเรื่อง (เดิมอ่านยาวรวดเดียว 485 ตัวอักษร) */
  const carInfo=T=>[T.n,T.sz+' '+T.seat+' ที่นั่ง '+stars(T.lux),'ค่าเช่าวันละ '+nf(T.p)+' บาท','ยาว '+T.L+' เมตร กว้าง '+T.W+' เมตร หนัก '+nf(T.kg)+' กิโลกรัม',
   'เร็วสุด '+T.V[3]+' กิโลเมตรต่อชั่วโมง เกียร์ 1 ถึง 3 ได้ '+T.V[0]+' '+T.V[1]+' '+T.V[2],'ถอยหลังไม่เกิน '+T.R+' กิโลเมตรต่อชั่วโมง','ถึง '+(T.V[3]>=100?'100':'60')+' กิโลเมตรต่อชั่วโมงใน '+t100(T)+' วินาที','เลี้ยว 90 องศาได้ไม่เกิน '+T.tv+' กิโลเมตรต่อชั่วโมง',
@@ -600,7 +602,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    byPr().forEach(i=>it.push({t:carLine(CT[i],i),i}));it.push({t:'เงื่อนไขการเช่า',a:'r'},{t:'วิธีขับรถ',a:'h'},{t:'ที่มาของราคา',a:'s'},{t:'ปิดเมนู',a:'x'});
    menu('เคาน์เตอร์'+((rcB(S.x,S.y)||{}).n||'ร้านเช่ารถ'),it,{mw:'rcrent',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='r')return MW.read('เงื่อนไขการเช่า',RULE,'rcread',rentM);if(x.a==='h')return MW.read('วิธีขับรถ',HOW,'rcread',rentM);if(x.a==='s')return MW.read('ที่มาของราคา',PSRC,'rcread',rentM);
     if(x.a==='i')return dash();if(x.a==='ret'){shut();return giveBack()}if(Number.isInteger(x.i))carM(x.i)}})}catch(e){bad('เมนูร้านเช่ารถ',e)}};
- const carM=i=>{try{const T=CT[i];if(!T)return;menu(T.n+' วันละ '+nf(T.p)+' บาท',[{t:'รายละเอียดรถ',a:'d'},{t:'เช่า 1 วัน จ่ายเงินสด '+nf(T.p)+' บาท',a:'y'},{t:'กลับ',a:'b'}],{mw:'rccar',ent:x=>{if(!x)return;if(x.a==='d')return MW.read(SN(T),carInfo(T),'rcread',()=>carM(i));if(x.a==='b')return rentM();if(x.a==='y'){shut();rent(i)}}})}catch(e){bad('เมนูรถ',e)}};
+ const carM=i=>{try{const T=CT[i];if(!T)return;menu(T.n+(fre()?' ฟรี':' วันละ '+nf(T.p)+' บาท'),[{t:'รายละเอียดรถ',a:'d'},{t:fre()?'เช่า ใช้สิทธิ์ขับรถฟรี':'เช่า 1 วัน จ่ายเงินสด '+nf(T.p)+' บาท',a:'y'},{t:'กลับ',a:'b'}],{mw:'rccar',ent:x=>{if(!x)return;if(x.a==='d')return MW.read(SN(T),carInfo(T),'rcread',()=>carM(i));if(x.a==='b')return rentM();if(x.a==='y'){shut();rent(i)}}})}catch(e){bad('เมนูรถ',e)}};
  const HND={mwrcr:rentM,mwrcf:fuelM,mwrcv:()=>{mount()},mwrco:w=>{remMenu(w&&w.rco)}};/* รอบ 224: รถของผู้เล่นคนอื่น กด Enter เปิดเมนูขึ้นรถเป็นผู้โดยสาร */
  const DO={mwrcr:'เช่ารถ หรือคืนรถที่ร้านเช่ารถ',mwrcf:'เติมน้ำมันรถเช่า',mwrcv:'ขึ้นรถเช่าของคุณ',mwrco:'ขึ้นรถเป็นผู้โดยสาร หรือฟังว่าเป็นรถของใคร'};
  const put=()=>MW.npcPut(HND,DO);

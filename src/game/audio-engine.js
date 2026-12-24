@@ -2537,7 +2537,7 @@ try{(()=>{
  const myUid=()=>{try{const A0=api();return A0?A0.M.auth.currentUser.uid:''}catch(e){return ''}};
  const secT=ms=>Math.max(1,Math.round((+ms||0)/1000))+' วินาที';
  /* ---------- รับ: แปลงข้อความแชทที่มีเครื่องหมายข้อความเสียง ---------- */
- window.__VMIN=(kind,uid,name,txt,sentT)=>{try{if(txt==null)return txt;const t=String(txt),m=RX.exec(t);if(!m)return t;const body=t.slice(0,m.index).trim()||'ส่งข้อความเสียง';
+ window.__VMIN=(kind,uid,name,txt,sentT)=>{try{if(txt==null)return txt;if(HOOK.jd&&HOOK.jd.map){const r9=HOOK.jd.map(kind,uid,name,String(txt),sentT);if(r9!==undefined)return r9}/* รอบ 294 พลุมงคลส่งในช่องแชทแผนที่ ไม่แสดงเป็นแชท */const t=String(txt),m=RX.exec(t);if(!m)return t;const body=t.slice(0,m.index).trim()||'ส่งข้อความเสียง';
    if(typeof uid!=='string'||!/^[A-Za-z0-9_-]{1,40}$/.test(uid))return body;const ch=kind==='w'?'w':kind==='m'?'m':'p';
    if(mute().includes(uid))return body+' (เจ้าปิดรับเสียงจากคนนี้ไว้)';
    const key=uid+'|'+m[1]+'|'+m[2];let q=0;if(!VM.list.some(x=>x.key===key)){const dm=/(\d+)\s*วินาที/.exec(body),it={key,uid,slot:m[1],id:m[2],n:String(name||'ผู้ฝึกตน').slice(0,20),ch,d:dm?+dm[1]*1000:0,at:Date.now()};VM.list.push(it);if(VM.list.length>50)VM.list.splice(0,VM.list.length-50);VM.got++;
@@ -2716,7 +2716,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=window.__SFXX189||{},M=X.man||{},IT=
  const Q={t:0,n:0,ctx:0,last:{},rm:null,err:0};
  const cnt9=id=>{try{return (S.inv.find(a=>a.id===id)||{q:0}).q|0}catch(e){return 0}};
  /* รอบ 278: ป้ายผ่านโลกใบเล็ก (pwp_ ตามด้วยรหัสเจ้าของ รอบ 136) สร้างตอนเล่นตามคนที่มีโลกใบเล็ก จึงไม่มีในตารางเสียงและเงียบมาตลอด ใช้เสียงเดียวกับโลกใบเล็ก pw_1 */
- const IK=id=>!IT[id]&&/^pwp_[0-9a-f]{10}_[0-9a-z]{1,4}$/.test(String(id))?'pw_1':id;
+ const JD9={cmark:'cwarp',csick:'cx2a',cpick:'cfg15',cdia:'cguard',cregn:'cpot',cmega:'cluck1',cfire:'cfgsure',ccall:'crev',cwork:'ccure',cgrow:'cpet'},IK=id=>!IT[id]&&JD9[id]?JD9[id]:!IT[id]&&/^pwp_[0-9a-f]{10}_[0-9a-z]{1,4}$/.test(String(id))?'pw_1':id;
  const snd=(id,g)=>{try{const c=IT[IK(id)];if(!c||!window.__Q9PLAY)return false;const now=Date.now();if(now-(Q.last[id]||0)<250||now-Q.t<140)return false;Q.t=now;Q.last[id]=now;
    const ok=window.__Q9PLAY(c,Math.min(1.2,(g==null?.62:g)*(IG[IK(id)]||1)));try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}Q.n++;return ok}catch(e){Q.err++;return false}};
  window.__Q9ITEM=snd;window.__Q9IQ=Q;

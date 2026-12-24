@@ -48,6 +48,8 @@ function judge(R, e, x) {
   return G['#'] && !inR(up, G['#']) ? 'amt' : '';
 }
 const sum = (L, from) => { const t = {}; for (const e of L) if (!(e.n <= from)) MAP.add(t, e.d); return t; };
+// ของร้านหยกที่มีเวลาหรือใช้ครั้งเดียว: [ฤทธิ์, จำนวนครั้งมากที่สุดต่อหนึ่งชิ้น] เผื่อจากที่ทำได้จริงในหนึ่งชั่วโมงราวสองเท่า (รอบ 294)
+const BU = { csick: ['hb', 3000], cpick: ['mn', 600], cgrow: ['gr', 10] };
 class Items extends Money {
   constructor(srv, o) { super(srv, o); this.wait = []; }
   setup(db) { super.setup(db); this.q.xo = db.prepare("SELECT k,d,c FROM lim WHERE uid=? AND k>='xo:' AND k<'xo;' AND c<0 AND c<>CAST(c AS INTEGER) AND d<?"); }
@@ -82,6 +84,8 @@ class Items extends Money {
   // ตรวจต่อจากจำนวนที่ถูกแล้ว: จำนวนครั้ง (ของเดิมในสมุดเงิน) ต่อวันตามนาฬิกาเซิร์ฟเวอร์ จ่ายเงินแล้วหรือยัง ถอนเกินฝากไหม ซื้อจริงไหม อีกฝ่ายส่งจริงไหม
   limit(uid, k, e, now, S) {
     const X = this.xOf(S), o = (this.R[k] && this.R[k][2]) || {}, p = e.w.split(',').slice(1); if (this.cur && this.cur.mb) { this.paid(S, this.cur.mb, 0); this.cur.mb = null; } let r = super.limit(uid, k, e, now, S);
+    if (BU[p[0]] && k === 'puse' && !r) { const [b, n] = BU[p[0]]; this.q.setLim.run(uid, 'bu.' + b, 0, Math.min(1e6, Math.max(0, (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c) + n * e.c)); } // รอบ 294: ใช้ของร้านหยกหนึ่งชิ้น ได้สิทธิ์เก็บหรือขุดสองเท่าไม่เกินจำนวนครั้งนี้
+    if (o.bu && !r) { const h = 'bu.' + o.bu, c = (this.q.limK.get(uid, h) || { c: 0 }).c - e.c; this.q.setLim.run(uid, h, 0, Math.max(-1, c)); if (c < 0 && !this.fresh1(uid)) r = 'lim'; }
     if (o.cap !== undefined) { const d = this.today(), c = (this.q.lim.get(uid, 'cap.' + k, d) || { c: 0 }).c + e.c; this.q.setLim.run(uid, 'cap.' + k, d, c); if (c > o.cap) r = r || 'lim'; }
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + e.w; if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
