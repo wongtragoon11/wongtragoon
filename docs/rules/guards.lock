@@ -1020,6 +1020,7 @@ reg B289-02 = 1
 reg B289-03 = 1
 reg B289-04 = 1
 reg B289-05 = 1
+reg B289-06 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
