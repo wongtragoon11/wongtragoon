@@ -25,7 +25,7 @@ const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0,
 const readJ = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 const seenF = () => path.resolve(REPO, tryGit(['rev-parse', '--git-common-dir']) || '.git', 'ipo-board-seen.json'), keep = o => { try { fs.writeFileSync(seenF(), JSON.stringify(Object.assign(readJ(seenF()) || {}, o))); } catch (e) { } };
 // เราคือรอบไหน = เลขในชื่อสาขา   สาขาที่ไปช่วยคนอื่น (ลงท้าย -help เลขงาน) ยังนับเป็นรอบเดิมของเรา ไม่ใช่รอบของเจ้าของงาน
-let me9 = ''; const who = () => { if (me9) return me9; const b = tryGit(['rev-parse', '--abbrev-ref', 'HEAD']) || '', m = /(\d{3})/.exec(b), o = readJ(seenF()) || {}; if (/-help\d+$/.test(b) && o.me) return me9 = o.me; me9 = process.env.IPO_ROUND || (m ? m[1] : b.replace(/[^\w-]/g, '').slice(0, 20) || 'ไม่ทราบ'); if (!/-help\d+$/.test(b)) keep({ me: me9 }); return me9; };
+let me9 = ''; const who = () => { if (me9) return me9; const b = tryGit(['rev-parse', '--abbrev-ref', 'HEAD']) || '', m = /(\d{3})/.exec(b), o = readJ(seenF()) || {}; const own = process.env.IPO_ROUND || (/-help\d+$/.test(b) ? '' : m ? m[1] : /^(HEAD|main|master|)$/.test(b) ? '' : b.replace(/[^\w-]/g, '').slice(0, 20)); me9 = own || o.me || 'ผู้มาใหม่'; if (own) keep({ me: own }); return me9; };
 const pull = o => tryGit(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/' + BR + ':refs/remotes/origin/' + BR], o) !== null;
 // อ่านทั้งกระดานจากสำเนาที่ดึงมา ไฟล์เสียหรือรูปผิดข้ามไป
 function read() {
@@ -43,7 +43,7 @@ function write(note, fn) {
       // ไม่มีสาขานี้จริงเท่านั้นจึงเริ่มกระดานใหม่ ดึงไม่ได้เพราะเน็ต = ล้มแล้วลองใหม่ ห้ามเริ่มใหม่ทับของเดิม
       if (G(['ls-remote', '--heads', 'o', BR])) { G(['fetch', '-q', '--depth', '1', 'o', BR]); G(['checkout', '-q', '-b', 'w', 'FETCH_HEAD']); } else G(['checkout', '-q', '--orphan', 'w']);
       for (const x of ['chats', 'msgs']) fs.mkdirSync(path.join(d, x), { recursive: true }); if (fn(d) === false) return true;
-      const me = who(); if (!fs.existsSync(path.join(d, 'chats', me + '.json'))) put(d, 'chats/' + me + '.json', { r: me, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), files: files(), state: 'on', t: Date.now() }); // เขียนอะไรก็ตามครั้งแรก = ขึ้นชื่อบนกระดานด้วย
+      const me = who(); if (/^[\w-]+$/.test(me) && !fs.existsSync(path.join(d, 'chats', me + '.json'))) put(d, 'chats/' + me + '.json', { r: me, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), files: files(), state: 'on', t: Date.now() }); // เขียนอะไรก็ตามครั้งแรก = ขึ้นชื่อบนกระดานด้วย
       for (const [x, day] of [['chats', 14], ['msgs', 7], ['fails', 2], ['tasks', 14]]) if (fs.existsSync(path.join(d, x))) for (const f of fs.readdirSync(path.join(d, x))) { const j = readJ(path.join(d, x, f)); if (!j || Date.now() - j.t > day * DAY) fs.unlinkSync(path.join(d, x, f)); }
       G(['add', '-A']); try { G(['commit', '-q', '-m', note]); } catch (e) { return true; } G(['push', '-q', 'o', 'w:' + BR]); return true;
     } catch (e) { sleep(400 + Math.random() * 900 * (k + 1)); } finally { fs.rmSync(d, { recursive: true, force: true }); }
@@ -54,16 +54,23 @@ function fails(sha, list) { const r = who(); return write('ด่านที่
 const put = (d, f, j) => fs.writeFileSync(path.join(d, f), JSON.stringify(j, null, 1) + '\n');
 const files = () => { const a = tryGit(['diff', '--name-only', 'origin/main...HEAD']) || '', b = tryGit(['diff', '--name-only', 'HEAD']) || ''; return [...new Set(a.split('\n').concat(b.split('\n')))].filter(f => f && !GEN.test(f)).slice(0, 120); };
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? m + ' นาทีก่อน' : m < 2880 ? Math.round(m / 60) + ' ชั่วโมงก่อน' : Math.round(m / 1440) + ' วันก่อน'; };
-function mine(up) { const r = who(), f = files(); return write('รอบ ' + r, d => { const p = path.join(d, 'chats', r + '.json'), o = readJ(p) || {}, n = Object.assign({}, o, { r, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), sha: (tryGit(['rev-parse', 'HEAD']) || '').slice(0, 12), files: f }, up || {}); if (!up && JSON.stringify(Object.assign({}, o, { t: 0 })) === JSON.stringify(Object.assign({}, n, { t: 0 })) && Date.now() - (o.t || 0) < 1800000) return false; n.t = Date.now(); put(d, 'chats/' + r + '.json', n); }); }
+function mine(up) { const r = who(), f = files(); if (!/^[\w-]+$/.test(r)) return true; /* ยังไม่อยู่ในสาขาของรอบไหน ไม่ขึ้นชื่อบนกระดาน */ return write('รอบ ' + r, d => { const p = path.join(d, 'chats', r + '.json'), o = readJ(p) || {}, n = Object.assign({}, o, { r, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), sha: (tryGit(['rev-parse', 'HEAD']) || '').slice(0, 12), files: f }, up || {}); if (!up && JSON.stringify(Object.assign({}, o, { t: 0 })) === JSON.stringify(Object.assign({}, n, { t: 0 })) && Date.now() - (o.t || 0) < 1800000) return false; n.t = Date.now(); put(d, 'chats/' + r + '.json', n); }); }
 // งานย่อยที่แบ่งกันทำ (ผู้บงการสั่ง 24 ธ.ค. 2569 12:30 "แชตไหนทำเสร็จก่อนก็ต้องไปช่วยแชตที่ยังไม่เสร็จ") หยิบแล้วเงียบเกิน 3 ชั่วโมง = ให้คนอื่นหยิบได้
 const HOLD = 3 * 3600000, open = k => !k.done && (!k.by || Date.now() - k.at > HOLD), tline = k => '  งาน ' + k.id + ' ของรอบ ' + k.r + ' ' + k.text;
 function tasks(d) { const D = path.join(d, 'tasks'); fs.mkdirSync(D, { recursive: true }); return fs.readdirSync(D).map(f => readJ(path.join(D, f))).filter(j => j && j.id > 0); }
 const line = m => '  จากรอบ ' + m.from + (m.to === 'all' ? ' ถึงทุกแชต' : '') + ' ' + ago(m.t) + ': ' + String(m.text).slice(0, 700);
+// ไฟล์ที่ชนกันจริง: สองฝั่งแก้ต่างกันจากจุดที่แยกกัน งานที่รวมเข้ามาแล้วหรือเนื้อหาเหมือนกันไม่นับ   ยังไม่มีงานของเขาในเครื่อง = ดึงมาดู ดึงไม่ได้ = เตือนไว้ก่อน
+function clash(c, L) {
+  if (!L.length || !/^[0-9a-f]{12}$/.test(c.sha || '')) return L; const has = () => tryGit(['cat-file', '-e', c.sha + '^{commit}']) !== null;
+  if (!has() && /^[\w./-]+$/.test(c.branch || '')) tryGit(['fetch', '-q', 'origin', '+refs/heads/' + c.branch + ':refs/remotes/origin/' + c.branch], { timeout: 15000 }); if (!has()) return L;
+  if (tryGit(['merge-base', '--is-ancestor', c.sha, 'HEAD']) !== null || tryGit(['merge-base', '--is-ancestor', 'HEAD', c.sha]) !== null) return []; const b = tryGit(['merge-base', 'HEAD', c.sha]); if (!b) return L;
+  const id = (r, f) => tryGit(['rev-parse', r + ':' + f]) || '-'; return L.filter(f => { const t = id(c.sha, f), m = id('HEAD', f), o = id(b, f); return t !== m && t !== o && m !== o; });
+}
 // สรุปสั้นสำหรับแชต: ข้อความใหม่ถึงเรา ไฟล์ที่ชนกัน คิวขึ้นเว็บ (all = แสดงทุกแชตที่ยังทำงานอยู่ด้วย)
 function brief(B, all) {
   const r = who(), out = [], now = Date.now(), live = Object.values(B.chats).filter(c => c.r !== r && now - c.t < 2 * DAY && c.state !== 'done'), my = new Set(files()), S = readJ(seenF()) || {}, seen = +S[r] || 0;
   if (all) out.push(live.length ? 'แชตที่ทำงานอยู่ ' + live.length + ' แชต' : 'ยังไม่มีแชตอื่นบนกระดาน'); if (all) live.sort((a, b) => b.t - a.t).forEach(c => out.push('  รอบ ' + c.r + ' ' + (c.doing || 'ยังไม่บอกว่าทำอะไร') + ' แก้ ' + (c.files || []).length + ' ไฟล์ เห็นล่าสุด ' + ago(c.t)));
-  for (const c of live) { const x = (c.files || []).filter(f => my.has(f)); if (x.length) out.push('ระวัง แก้ไฟล์เดียวกับรอบ ' + c.r + ' ' + x.length + ' ไฟล์ ' + x.slice(0, 6).join(' ') + ' ใครขึ้นเว็บทีหลังต้องรวมงานของอีกฝ่ายก่อน'); }
+  for (const c of live) { const x = clash(c, (c.files || []).filter(f => my.has(f))); if (x.length) out.push('ระวัง แก้ไฟล์เดียวกับรอบ ' + c.r + ' ' + x.length + ' ไฟล์ ' + x.slice(0, 6).join(' ') + ' ใครขึ้นเว็บทีหลังต้องรวมงานของอีกฝ่ายก่อน'); }
   if (B.main && B.main.r !== r && !B.main.done && now - B.main.t < LOCK) out.push('รอบ ' + B.main.r + ' จองคิวขึ้นเว็บอยู่ ตั้งแต่ ' + ago(B.main.t) + ' ห้ามส่งอะไรเข้า main'); if (B.main && B.main.done && B.main.r !== r && B.main.done > seen) out.push('รอบ ' + B.main.r + ' ขึ้นเว็บแล้ว ' + ago(B.main.done) + ' รวม origin/main เข้างานนี้ก่อนตรวจรอบถัดไป');
   const F = B.fails.filter(f => f.t > seen && f.r !== r); F.slice(-3).forEach(f => out.push('งานรอบ ' + f.r + ' ตกด่าน ' + f.list.length + ' ข้อ ' + ago(f.t) + ' ช่วยดูถ้าเกี่ยวกับงานเรา: ' + f.list.slice(0, 4).map(x => x.k + ' ' + x.why.slice(0, 90)).join(' / ')));
   const W = B.tasks.filter(k => open(k) && k.r !== r); if (W.length) { out.push('งานที่รอคนช่วย ' + W.length + ' งาน แชตที่ว่างต้องหยิบด้วย node tools/board.js take'); if (all) W.slice(0, 12).forEach(k => out.push(tline(k))); }
