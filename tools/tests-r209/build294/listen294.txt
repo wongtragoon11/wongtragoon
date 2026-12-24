@@ -1,0 +1,26 @@
+ผลฟังไฟล์ที่ตัดแล้วของร้านหยก ไฟล์ละบรรทัด: ยาววินาที เบาลงบนโทรศัพท์กี่เดซิเบล ป้ายสามอันดับแรกเต็มย่าน และแบบโทรศัพท์
+r_jdbbk_1  0.73 โทรศัพท์เบาลง  0 เต็ม: Squeak 0.23 | Squeal 0.13 | Speech 0.06 โทรศัพท์: Squeak 0.21 | Squeal 0.08 | Crow 0.07
+r_jdbct_1  1.24 โทรศัพท์เบาลง  0 เต็ม: Tearing 0.58 | Crunch 0.10 | Crushing 0.09 โทรศัพท์: Tearing 0.46 | Crushing 0.15 | Crunch 0.10
+r_jdbel_1  2.53 โทรศัพท์เบาลง  0 เต็ม: Bell 0.84 | Music 0.19 | Bicycle bell 0.14 โทรศัพท์: Bell 0.86 | Music 0.20 | Jingle bell 0.14
+r_jdbgt_1  1.14 โทรศัพท์เบาลง  5 เต็ม: Cupboard open or close 0.86 | Door 0.42 | Slam 0.07 โทรศัพท์: Drawer open or close 0.15 | Door 0.13 | Cupboard open or close 0.12
+r_jdbhn_1  0.94 โทรศัพท์เบาลง  0 เต็ม: Rattle (instrument) 0.90 | Rattle 0.57 | Inside, small room 0.35 โทรศัพท์: Rattle (instrument) 0.86 | Rattle 0.42 | Inside, small room 0.30
+r_jdbpt_1  1.41 โทรศัพท์เบาลง 12 เต็ม: Purr 0.86 | Cat 0.60 | Animal 0.51 โทรศัพท์: Purr 0.85 | Cat 0.71 | Domestic animals, pets 0.56
+r_jdbtv_1  1.02 โทรศัพท์เบาลง  3 เต็ม: Zipper (clothing) 1.00 | Rub 0.09 | Whir 0.05 โทรศัพท์: Zipper (clothing) 0.98 | Rub 0.34 | Filing (rasp) 0.12
+r_jdbwl_1  5.03 โทรศัพท์เบาลง  2 เต็ม: Singing bowl 0.70 | Music 0.29 | Gong 0.12 โทรศัพท์: Singing bowl 0.46 | Music 0.32 | Musical instrument 0.16
+r_jdbxb_1  2.09 โทรศัพท์เบาลง  2 เต็ม: Music 0.65 | Thunk 0.39 | Door 0.22 โทรศัพท์: Door 0.22 | Keys jangling 0.10 | Music 0.09
+r_jdbxs_1  1.44 โทรศัพท์เบาลง  2 เต็ม: Mechanisms 0.70 | Gears 0.51 | Ratchet, pawl 0.51 โทรศัพท์: Mechanisms 0.67 | Gears 0.38 | Pulleys 0.33
+r_jdcan_1  0.64 โทรศัพท์เบาลง  0 เต็ม: Spray 0.46 | Hiss 0.34 | Steam 0.20 โทรศัพท์: Spray 0.33 | Hiss 0.24 | Steam 0.14
+r_jdchm_1  3.16 โทรศัพท์เบาลง  0 เต็ม: Music 0.80 | Musical instrument 0.14 | Synthesizer 0.09 โทรศัพท์: Music 0.79 | Musical instrument 0.14 | Synthesizer 0.07
+r_jdcrk_1  0.51 โทรศัพท์เบาลง  0 เต็ม: Chink, clink 0.24 | Glass 0.21 | Dishes, pots, and pans 0.07 โทรศัพท์: Chink, clink 0.17 | Glass 0.16 | Dishes, pots, and pans 0.08
+r_jdglp_1  2.18 โทรศัพท์เบาลง  2 เต็ม: Plop 0.49 | Water 0.08 | Liquid 0.07 โทรศัพท์: Plop 0.42 | Water 0.09 | Squish 0.08
+r_jdgls_1  1.96 โทรศัพท์เบาลง  0 เต็ม: Music 0.25 | Ding 0.23 | Tuning fork 0.10 โทรศัพท์: Music 0.23 | Ding 0.18 | Tuning fork 0.10
+r_jdgng_1  5.03 โทรศัพท์เบาลง  0 เต็ม: Gong 0.74 | Echo 0.13 | Music 0.07 โทรศัพท์: Gong 0.61 | Echo 0.24 | Sound effect 0.07
+r_jdkey_1  1.43 โทรศัพท์เบาลง  0 เต็ม: Keys jangling 0.92 | Car 0.33 | Vehicle 0.24 โทรศัพท์: Keys jangling 0.77 | Car 0.20 | Vehicle 0.15
+r_jdlck_1  1.29 โทรศัพท์เบาลง  0 เต็ม: Mechanisms 0.57 | Gears 0.45 | Ratchet, pawl 0.43 โทรศัพท์: Mechanisms 0.46 | Gears 0.32 | Ratchet, pawl 0.29
+r_jdlid_1  0.52 โทรศัพท์เบาลง  5 เต็ม: Knock 0.64 | Door 0.44 | Sliding door 0.19 โทรศัพท์: Chop 0.12 | Knock 0.11 | Door 0.07
+r_jdpik_1  0.91 โทรศัพท์เบาลง  0 เต็ม: Chink, clink 0.43 | Glass 0.27 | Dishes, pots, and pans 0.10 โทรศัพท์: Chink, clink 0.19 | Cutlery, silverware 0.12 | Dishes, pots, and pans 0.10
+r_jdppr_1  1.03 โทรศัพท์เบาลง  2 เต็ม: Crushing 0.44 | Crack 0.12 | Crumpling, crinkling 0.06 โทรศัพท์: Crushing 0.61 | Crumpling, crinkling 0.12 | Crunch 0.06
+r_jdrkt_1  1.54 โทรศัพท์เบาลง  1 เต็ม: Fireworks 0.80 | Firecracker 0.57 | Speech 0.06 โทรศัพท์: Fireworks 0.70 | Firecracker 0.47 | Crackle 0.05
+r_jdslc_1  0.97 โทรศัพท์เบาลง  0 เต็ม: Crushing 0.47 | Shuffling cards 0.26 | Inside, small room 0.06 โทรศัพท์: Crushing 0.57 | Inside, small room 0.10 | Crumpling, crinkling 0.08
+r_jdswh_1  0.33 โทรศัพท์เบาลง  3 เต็ม: Whoosh, swoosh, swish 0.39 | Whip 0.34 | Plop 0.13 โทรศัพท์: Whoosh, swoosh, swish 0.20 | Whip 0.19 | Animal 0.11
+r_jdzip_1  0.58 โทรศัพท์เบาลง  2 เต็ม: Zipper (clothing) 0.89 | Animal 0.12 | Scrape 0.04 โทรศัพท์: Zipper (clothing) 0.93 | Animal 0.09 | Domestic animals, pets 0.05
