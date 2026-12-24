@@ -18,9 +18,10 @@ const RKPAY = [null, null, null, null, [60, 2], [120, 4], [240, 8], [600, 20]], 
 const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('.')) { if (!s) return NaN; t += f(s); if (!Number.isFinite(t)) return NaN; } return t; };
 const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
 module.exports = T => {
-  const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), coin = k => T.COIN[k], mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
+  const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), king = k => { const m = /^pwboss_([A-Za-z0-9_]+)$/.exec(String(k)); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k); return !b ? T.COIN[k] : T.COIN[b] ? T.COIN[b].map(v => v * 10) : undefined; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
   const buy = n => ({ V: one(-n) }), rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
-  const drop = (k, w) => { const m = T.MD[k]; if (!m) return null; let lo = 0, hi = 0; if (w === 'c') { const c = coin(k); if (!c) return null; [lo, hi] = c; } else { if (m.lo !== undefined) { const a = Array.isArray(m.lo) ? m.lo : [m.lo, m.lo]; lo = 100 * a[0]; hi = 100 * a[1]; } else if (m.sh) [lo, hi] = m.sh; else return null; } return [lo, hi]; };
+  // ราชันอสูรในโลกใบเล็ก รหัสคือ pwboss_ ตามด้วยบอสต้นแบบ สร้างตอนเล่นจึงไม่อยู่ในตาราง: เหรียญและหินต่ำ 10 เท่าของต้นแบบ หินวิญญาณที่ตก 5 เท่า (bossKind ใน world-system.js รอบ 281 พบจากด่าน t_boss281)
+  const drop = (k, w) => { const b = king(k), n = v => (b ? rd(v * 10) : v), m = T.MD[b || k]; if (!m) return null; let lo = 0, hi = 0; if (w === 'c') { const c = coin(k); if (!c) return null; [lo, hi] = c; } else { if (m.lo !== undefined) { const a = Array.isArray(m.lo) ? m.lo : [m.lo, m.lo]; lo = 100 * n(a[0]); hi = 100 * n(a[1]); } else if (m.sh) [lo, hi] = m.sh; else return null; } return [lo, hi]; };
   return {
     // ---------- โลกผู้ฝึกตน: ใช้และแลก ----------
     abs: ['ดูดซับหินวิญญาณ', p => { const n = int(p[1], 1, 1e15); return p[0] === 'gold' ? { G: one(-100 * n) } : p[0] === 'sm' ? { M: one(-n) } : p[0] === 'sh' ? { H: one(-n) } : p[0] === 'sx' ? { X: one(-n) } : null; }],
@@ -63,7 +64,7 @@ module.exports = T => {
     pkg: ['เก็บหินที่อสูรทำตก', (p, c) => { const d = p[0] ? drop(p[0], 'g') : [1, 1e9]; return d ? { G: [d[0] * c, d[1] * c] } : null; }, { agg: 1 }],
     pwkc: ['เหรียญเพิ่มในโลกใบเล็ก', (p, c) => { const d = drop(p[0], 'c'); return d ? { C: [rd(d[0] * .5) * c, rd(d[1] * .5) * c] } : null; }, { agg: 1 }],
     pwkg: ['หินเพิ่มในโลกใบเล็ก', (p, c) => { const d = drop(p[0], 'g'); return d ? { G: [rd(d[0] * .5) * c, rd(d[1] * .5) * c] } : null; }, { agg: 1 }],
-    bd: ['หินวิญญาณที่บอสทำตก', p => { const w = { sm: 'M', sh: 'H', sx: 'X' }[p[1]], L = (T.BD[p[0]] || []).filter(r => r[0] === p[1]); return w && L.length ? { [w]: [Math.min(...L.map(r => r[1])), Math.max(...L.map(r => r[2]))] } : null; }],
+    bd: ['หินวิญญาณที่บอสทำตก', p => { const w = { sm: 'M', sh: 'H', sx: 'X' }[p[1]], b = king(p[0]), n = b ? 5 : 1, L = (T.BD[b || p[0]] || []).filter(r => r[0] === p[1]); return w && L.length ? { [w]: [n * Math.min(...L.map(r => r[1])), n * Math.max(...L.map(r => r[2]))] } : null; }],
     offh: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => { const n = int(p[1], 1, 600), o = {}; if (!T.MD[p[0]] || !n) return null; for (const [a, w] of [['sm', 'M'], ['sh', 'H'], ['sx', 'X']]) { const L = (T.BD[p[0]] || []).filter(r => r[0] === a); if (L.length) o[w] = [0, L.reduce((t, r) => t + r[2], 0) * n]; } return o; }],
     luck: ['พรโชคตอนสังหาร', (p, c) => ({ C: one(20 * (1 + S(p[0])) * c) }), { st: 0, agg: 1 }], fate: ['ชะตาลิขิตให้เหรียญ', p => ({ C: one(100 * (1 + S(p[0]))) }), { st: 0 }],
     chief: ['ภารกิจผู้ใหญ่บ้าน', () => ({ C: one(500) }), { once: 1 }],
