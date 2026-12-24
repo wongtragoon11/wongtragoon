@@ -1,7 +1,7 @@
 {
  "r": "278",
- "branch": "round278",
- "sha": "fdb05a9db4b5",
+ "branch": "round278-m",
+ "sha": "db56431ce7b4",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -46,6 +46,7 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "src/modern/core/stateManager.js",
+  "src/modern/systems/audioSystem.js",
   "src/modern/systems/cafeSystem.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/careerSystem.js",
@@ -71,16 +72,22 @@
   "tools/moneyscan.js",
   "tools/precheck.js",
   "tools/tests-r209/ffb/harness.js",
+  "tools/tests-r209/p197.js",
+  "tools/tests-r209/r236/node_modules",
   "tools/tests-r209/r251/t_reg251.js",
+  "tools/tests-r209/r255/t_fix255.js",
+  "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r274/m_net274.js",
   "tools/tests-r209/r274/t_net274.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r278/t_pass278.js",
   "tools/tests-r209/r279/t_why279.js",
+  "tools/tests-r209/r281/t_boss281.js",
+  "tools/tests-r209/r281/t_reset281.js",
   "tools/testwords-allow.json"
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798097281543
+ "t": 1798098294159
 }
