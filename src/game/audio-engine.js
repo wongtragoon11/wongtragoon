@@ -2846,7 +2846,9 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
   let ok=false;L.forEach(x=>{if(e.env(x[0],{g:Math.min(1.2,x[1]),at:x[2],att:.003,rel:.05,bus:'skill'}))ok=true});return ok};
  const LT={};
  const mp=c=>{try{if(REG[c]&&HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
- const hit=(id,k,alt)=>{try{if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
+ /* รอบ 278: สำนักของผู้เล่นคนอื่นบนแผนที่ (รหัส pso_ ตามด้วยเจ้าของ) เป็นอาคารแบบเดียวกับสำนักส่วนตัว ใช้เสียงผนังเดียวกัน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
+ const WK=id=>!PL[id]&&PL.ps_in&&/^pso_/.test(String(id))?'ps_in':id;
+ const hit=(id,k,alt)=>{try{id=WK(id);if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
    const now=Date.now();if(now-(LT[id]||0)<300)return true;LT[id]=now;/* ชนรัว: เสียงเดียวต่อ 0.3 วินาที เหมือนเดิม */
    playL(PL[id]);ST.n++;ST.lastId=id;ST.lastK=k||'';mp(CD[id]);return true}catch(e){ST.err++;ST.last=String(e&&e.message||e);return false}};
  const cliff=()=>{try{const p=peakAt(S.x,S.y),n=p&&CL[p.n]?p.n:null;if(!n){const z=zoneAt(S.x,S.y);return hit(z&&z.id,'cliff')}const now=Date.now();if(now-(LT['c:'+n]||0)<300)return true;LT['c:'+n]=now;
@@ -2855,7 +2857,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
  const pb=()=>fixed('pbump','pb'),cn=()=>fixed('climbno','cn');
  /* เตรียมถอดรหัสล่วงหน้าทุก 2.5 วินาที (ไม่แซงคิวเสียงที่ต้องใช้ทันที): เขตที่ยืนอยู่ อาคารใกล้ตัว ภูเขาที่กำลังปีน เสียงชนคน เสียงปีนไม่ได้ */
  const prep=()=>{try{if(document.hidden||!window.__GAME_OK)return;const A=AU(),K=KNo();if(!A.knWant||!K.pack)return;const z=zoneAt(S.x,S.y);if(!z)return;const ids=[z.id];
-   try{SOLID.forEach(s=>{if(s&&s.id&&Math.abs(S.x-(s.x0+s.x1)/2)<45&&Math.abs(S.y-(s.y0+s.y1)/2)<35)ids.push(s.id)})}catch(x){}
+   try{SOLID.forEach(s=>{if(s&&s.id&&Math.abs(S.x-(s.x0+s.x1)/2)<45&&Math.abs(S.y-(s.y0+s.y1)/2)<35)ids.push(WK(s.id))})}catch(x){}
    const W=[];ids.forEach(id=>(PL[id]||[]).forEach(x=>W.push(x[0])));
    try{if(altFix()>0){const p=peakAt(S.x,S.y);if(p&&CL[p.n])CL[p.n].forEach(x=>W.push(x[0]))}}catch(x){}
    (EX.pbump||[]).concat(EX.climbno||[]).forEach(x=>W.push(x[0]));W.forEach(n=>{if(K.url[n]&&!K.buf[n])A.knWant(n)})}catch(e){}};
@@ -2888,7 +2890,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
    const sg={};let dup=0;Object.keys(PL).forEach(id=>{if(/^mw\d+_/.test(id))return;const s=PL[id].map(e=>e[0]).sort().join('|');if(sg[s])dup++;sg[s]=1});/* รอบ 226: รหัสเสียงชนตามสิ่งที่ชนในโลกปัจจุบัน (mw1_สิ่งที่ชน) ไม่ใช่สถานที่ สิ่งที่เป็นวัสดุเดียวกันใช้เสียงเดียวกันได้ตามที่ผู้บงการเลือก ตัวตรวจ au_bump26 ของโลกปัจจุบันตรวจแทน */if(dup)o.push('เสียงชนผนัง: ชุดเสียงซ้ำกัน '+dup+' แห่ง');
    const cds=Object.values(CD).concat(Object.values(CC));if(new Set(cds).size!==cds.length)o.push('เสียงชนผนัง: รหัสคนรอบตัวซ้ำกัน');if(cds.some(c=>!/^w[bc][a-z0-9]{6}$/.test(c)))o.push('เสียงชนผนัง: รหัสรูปแบบผิด');
    const np=PEAKS.filter(p=>p&&!CL[p.n]);if(np.length)o.push('เสียงชนผนัง: ภูเขาไม่มีเสียงขอบหน้าผา '+np.length+' ลูก เช่น '+np[0].n);
-   const nsol=SOLID.filter(s=>s&&!PL[s.id]);if(nsol.length)o.push('เสียงชนผนัง: อาคารไม่มีเสียงผนังด้านนอก '+nsol.length+' หลัง');
+   const nsol=SOLID.filter(s=>s&&!PL[WK(s.id)]);if(nsol.length)o.push('เสียงชนผนัง: อาคารไม่มีเสียงผนังด้านนอก '+nsol.length+' หลัง');
    let bad=0;const all=[];Object.keys(PL).forEach(id=>PL[id].forEach(e=>{all.push(e[0]);if(!(e[1]>0&&e[1]<=1.2)||!(e[2]>=0&&e[2]<1))bad++}));Object.keys(CL).forEach(k=>CL[k].forEach(e=>all.push(e[0])));(EX.pbump||[]).concat(EX.climbno||[]).forEach(e=>all.push(e[0]));
    if(bad)o.push('เสียงชนผนัง: ความดังหรือเวลาเริ่มผิด '+bad+' จุด');
    const nosrc=[...new Set(all)].filter(n=>!SRC[n]);if(nosrc.length)o.push('เสียงชนผนัง: ไฟล์ไม่มีบันทึกที่มาของเสียง '+nosrc.length+' ไฟล์');
@@ -2920,7 +2922,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>window.__SFXX1
    if(roleFix())fx.push(['rf192','เปลี่ยนเสียงถึงยอดเขาและลมบนที่สูงเป็นเสียงลมจริง'])}catch(e){}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{ONCE.v=null;chk().forEach(m=>is.push(m));
   try{const src=String(move);if(!/wbHit\(/.test(src)||!/wbCliff\(/.test(src))is.push('เสียงชนผนัง: การเดิน (move) ไม่ได้เรียกเสียงชนผนังประจำสถานที่');if(!/sfx\('pbump'\)/.test(src))is.push('เสียงชนผนัง: ชนคนยังใช้เสียงชนผนัง')}catch(e){is.push('รอบ 192 ตัวตรวจลึกพัง '+e.message)}});
- window.__WB192={hit,cliff,pb,cn,PL,CL,EX,CD,CC,ST,REG,reg,roleFix,prep,chk,once,ROLEFIX,playL};
+ window.__WB192={wk:WK,hit,cliff,pb,cn,PL,CL,EX,CD,CC,ST,REG,reg,roleFix,prep,chk,once,ROLEFIX,playL};
 })()}catch(e){console.error('R192',e);try{bugLog('รอบ 192','เสียงชนผนังไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002370]

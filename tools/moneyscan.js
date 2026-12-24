@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(R + '/src/game').filter(x => x.endsWith('.js'))) 
   while ((m = INC.exec(src))) parts.push({ file: m[3], line0: 1, text: fs.readFileSync(path.join(R, m[3]), 'utf8') });
 }
 const CUR = new Set(['coin', 'gold', 'sm', 'sh', 'sx', 'cash']), nm = n => !n ? '' : n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' ? nm(n.object) + '.' + (n.computed ? '[' + (n.property.type === 'Literal' ? n.property.value : '?') + ']' : n.property.name) : '(' + n.type + ')';
-const bad = [], codes = {}, sites = {}; let sum = 0;
+const bad = [], codes = {}, sites = {}; let sum = 0, pays = 0;
 // รหัสจากข้อความแรกของ mny หรือ why: อ่านได้เฉพาะส่วนหน้าที่เป็นข้อความตรงๆ จนถึงจุลภาค
 const lead = n => { if (!n) return ''; if (n.type === 'Literal') return String(n.value); if (n.type === 'TemplateLiteral') return n.quasis[0].value.cooked; if (n.type === 'BinaryExpression') return lead(n.left); if (n.type === 'ConditionalExpression') return lead(n.consequent) + '\n' + lead(n.alternate); if (n.type === 'LogicalExpression') return lead(n.right); return ''; };
 for (const p of parts) {
@@ -29,6 +29,8 @@ for (const p of parts) {
   (function w(n) {
     if (!n || typeof n.type !== 'string') return; st.push(n);
     if (n.type === 'CallExpression' && /(^|\.)(mny|why)$/.test(nm(n.callee)) && n.arguments.length) { const L = lead(n.arguments[0]).split('\n').map(x => x.split(',')[0]).filter(Boolean); for (const c of L) if (/^[a-z][a-z0-9]{1,7}$/.test(c)) (codes[c] = codes[c] || []).push(p.file + ':' + (p.line0 + n.loc.start.line - 1)); }
+    // ตัวจ่ายและตัวคืนเงินกลาง จดบัญชีอยู่ข้างในแล้ว คนเรียกต้องบอกเหตุเสมอ ไม่บอก = ถูกจดเป็นเงินที่ไม่รู้ที่มา (B278-05 แชตรอบ 277 จับได้ 3 จุด)
+    if (n.type === 'CallExpression' && /(^|\.)(payMenu|payBack)$/.test(nm(n.callee))) { const back = /payBack$/.test(nm(n.callee)), a = n.arguments[back ? 1 : 4], at = p.file + ':' + (p.line0 + n.loc.start.line - 1); pays++; const L = a ? lead(a).split('\n').map(x => x.split(',')[0]).filter(Boolean) : []; if (!a) bad.push((back ? 'payBack' : 'payMenu') + ' ไม่บอกเหตุของเงิน ' + at); else for (const c of L) if (/^[a-z][a-z0-9]{1,7}$/.test(c)) (codes[c] = codes[c] || []).push(at); }
     if (n.type === 'AssignmentExpression' || n.type === 'UpdateExpression') {
       const t = n.type === 'UpdateExpression' ? n.argument : n.left, k = t.type === 'MemberExpression' ? (t.computed ? (t.property.type === 'Literal' ? String(t.property.value) : null) : t.property.name) : null;
       if (k && CUR.has(k)) { sum++; const tx = cb(/(^|\.)tx$/); const good = cb(/(^|\.)mny$/) || (p.file.startsWith('src/modern/') && tx && has(tx, x => x.type === 'CallExpression' && /(^|\.)why$/.test(nm(x.callee)))); if (!good) { const key = p.file + '|' + fnOf() + '|' + code.slice(n.start, n.end).replace(/\s+/g, ' ').slice(0, 90); (sites[key] = sites[key] || []).push(p.line0 + n.loc.start.line - 1); } }
@@ -41,4 +43,4 @@ for (const k of Object.keys(sites)) { const a = A[k]; if (!a || !a.why || String
 const gone = Object.keys(A).filter(k => !sites[k]); for (const c of Object.keys(codes)) if (!rules[c] && c[0] !== 'z') /* รหัสขึ้นต้น z = ตัวรับเงินที่เปลี่ยนโดยไม่บอกที่มา เซิร์ฟเวอร์จับเป็นรายการผิดเอง */ bad.push('รหัส ' + c + ' ไม่มีกติกาใน server/rules/money-rules.js ใช้ที่ ' + codes[c].slice(0, 3).join(' '));
 if (process.argv.includes('--list')) console.log(Object.keys(codes).sort().map(c => c + ' ' + codes[c].length).join('  '));
 if (process.argv.includes('--sites')) console.log(JSON.stringify(sites, null, 1));
-bad.forEach(b => console.log(b)); if (gone.length) console.log('หมายเหตุ: รายการยกเว้นที่ไม่มีแล้ว ' + gone.length + ' รายการ เอาออกได้'); console.log(bad.length ? 'ไม่ผ่าน ' + bad.length + ' จุด' : 'ผ่าน: จุดที่เงินเปลี่ยน ' + sum + ' จุด จดครบ ยกเว้น ' + Object.keys(sites).length + ' แบบที่มีเหตุผล รหัส ' + Object.keys(codes).length + ' ตัวมีกติกาครบ'); process.exit(bad.length ? 1 : 0);
+bad.forEach(b => console.log(b)); if (gone.length) console.log('หมายเหตุ: รายการยกเว้นที่ไม่มีแล้ว ' + gone.length + ' รายการ เอาออกได้'); console.log(bad.length ? 'ไม่ผ่าน ' + bad.length + ' จุด' : 'ผ่าน: จุดที่เงินเปลี่ยน ' + sum + ' จุด จดครบ จุดจ่ายและคืนเงิน ' + pays + ' จุดบอกเหตุครบ ยกเว้น ' + Object.keys(sites).length + ' แบบที่มีเหตุผล รหัส ' + Object.keys(codes).length + ' ตัวมีกติกาครบ'); process.exit(bad.length ? 1 : 0);

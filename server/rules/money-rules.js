@@ -42,6 +42,7 @@ module.exports = T => {
     ins: ['ค่าจารึกอักขระ', p => { const L = int(p[1], 1, 9); return T.I[p[0]] ? buy(rd(800 * L * L * Math.pow(3, tier(p[0])))) : null; }],
     pg: ['ค่าฝึกหลอมกายหรือหลอมจิต', p => { const L = int(p[1], 1, 15); return p[0] === 'body' || p[0] === 'mind' ? buy(rd(500 * Math.pow(L, 3) * (1 + fl(S(p[2]) / 10)))) : null; }, { st: 2 }],
     pal: ['ค่าฝึกตำหนักเทพ', p => buy(30000000 * int(p[0], 1, 9))],
+    psect: ['ค่าธรรมเนียมสำนักส่วนตัว ตราก่อตั้ง ป้ายย้าย และอัปเกรด', p => { const L = int(p[1], 1, 5), v = p[0] === 'seal' ? T.SECT.seal : p[0] === 'mv' || p[0] === 'up' ? T.SECT[p[0]][L] : 0; return v > 0 ? buy(v) : null; }],
     house: ['ซื้อโฉนดบ้าน', p => { const v = T.HOUSE[int(p[0], 1, 5)]; return v > 0 ? buy(v) : null; }],
     xfer: ['ซื้อหินเคลื่อนย้ายความเข้ม', p => ({ G: one(-1e8 * Q(p[0])) })],
     petup: ['ค่าเลี้ยงดูสัตว์อสูร', p => { const a = int(p[0], 0, 40); return { G: one(-100 * rd(200 * (a + 1) * (a + 1) * (1 + S(p[1]) / 5))) }; }],

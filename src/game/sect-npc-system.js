@@ -654,7 +654,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  const mvBuy=()=>{const p=S.ps;if(!p)return say('ต้องมีสำนักส่วนตัวก่อนจึงซื้อป้ายย้ายสำนักได้');if(cnt('ps_move')>0)return say('เจ้ามีป้ายย้ายสำนักอยู่ในกระเป๋าแล้ว');
   const fee=MVFEE[p.lv]||MVFEE[5],fin=()=>{if(!S.ps||cnt('ps_move')>0)return;add('ps_move',1);try{save()}catch(x){}sfx('buy');say('ได้รับป้ายย้ายสำนักแล้ว ยืนตรงที่อยากตั้ง แล้วใช้จากกระเป๋า')};
   if(gm())return conf('ยืนยันรับป้ายย้ายสำนักฟรี (ผู้พัฒนา)',()=>{fin();mode='play';mn=null});
-  payMenu(fee,'ป้ายย้ายสำนัก',fin,()=>{mode='play';mn=null})};
+  payMenu(fee,'ป้ายย้ายสำนัก',fin,()=>{mode='play';mn=null},'psect,mv,'+p.lv)};
  /* ----- กระดานสำนัก ----- */
  function boardMenu(n){const p=S.ps;if(!p)return say('ไม่มีสำนักส่วนตัว');const L=PL[p.lv],nx=PL[p.lv+1],g=gm(),it=[];
   it.push({t:'สถานะสำนัก '+p.name+' ระดับ '+p.lv+' จาก 5 ขนาดอาคาร '+L.w+' x '+L.h+' ผู้อาวุโส '+p.npcs.filter(a=>a.r==='e').length+' ศิษย์ '+p.npcs.filter(a=>a.r==='d').length+' ตั้งอยู่ที่ '+((Z.find(a=>a.id===p.z)||{n:p.z}).n)+(g?' (โหมดผู้พัฒนา ข้ามเงื่อนไขทั้งหมด)':''),say:1});
@@ -671,7 +671,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    const e2=siteErr(q.x,q.y,q.lv+1,true);if(e2)return say('ขยายอาคารไม่ได้ '+e2);
    if(!gm())Object.keys(nx2.m).forEach(k=>remN(k,nx2.m[k]));q.lv++;ensureQuota(q);mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('อัปเกรดสำนักเป็นระดับ '+q.lv+' แล้ว มีคนเพิ่ม ตั้งชื่อให้ครบ');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)};
   if(g||nx.fee<=0){conf('ยืนยันอัปเกรดสำนักเป็นระดับ '+(p.lv+1)+(g?' (ผู้พัฒนา ฟรี)':''),()=>{done();mode='play';mn=null})}
-  else payMenu(nx.fee,'อัปเกรดสำนักเป็นระดับ '+(p.lv+1),done,()=>{mode='play';mn=null})}
+  else payMenu(nx.fee,'อัปเกรดสำนักเป็นระดับ '+(p.lv+1),done,()=>{mode='play';mn=null},'psect,up,'+(p.lv+1))}
  function delMenu(n){conf('ยืนยันยุบสำนัก '+S.ps.name+' อาคารและ NPC ทั้งหมดหายไปถาวร ไม่คืนของและเงิน',()=>{const p=S.ps;if(!p)return;const z=zoneAt(S.x,S.y);if(z&&z.id==='ps_in'){posAllow();S.x=p.x;S.y=p.y+1;posNote()}
    S.ps=null;mkPS();try{save()}catch(x){}sfx('open');say('ยุบสำนักแล้ว');mode='play';mn=null})}
  NPC7.psboard=n=>boardMenu(n);
@@ -689,7 +689,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    const lk=g?[]:lack(SEAL.m);if(lk.length)return say('วัตถุดิบไม่พอ '+lk.join(', '));
    const fin=()=>{if(S.ps||cnt('ps_seal')>0)return;if(!gm()){const l2=lack(SEAL.m);if(l2.length)return say('วัตถุดิบไม่พอ '+l2.join(', '));Object.keys(SEAL.m).forEach(k=>remN(k,SEAL.m[k]))}add('ps_seal',1);sfx('levelup');say('ได้รับตราก่อตั้งสำนักแล้ว นำไปใช้บนที่โล่งนอกเขตปลอดภัย')};
    if(g)return conf('ยืนยันรับตราฟรี (ผู้พัฒนา)',()=>{fin();mode='play';mn=null});
-   payMenu(SEAL.fee,'ตราก่อตั้งสำนัก',fin,()=>{mode='play';mn=null})}})}
+   payMenu(SEAL.fee,'ตราก่อตั้งสำนัก',fin,()=>{mode='play';mn=null},'psect,seal,1')}})}
  NPC7.psreg=n=>regMenu(n);
  const mkReg=()=>{if(!W.some(w=>w.npc==='psreg'))W.push(Object.assign({},REG))};mkReg();
  /* ----- เดินเวลา: ห้องโถงนั่งสมาธิ ซิงก์สิ่งปลูกสร้าง เตือนตั้งชื่อ ----- */

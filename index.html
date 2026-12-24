@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="เข้าเกมเร็วขึ้น ชื่อบัญชีไม่หาย และเพิ่มสมุดบัญชีกันเงินผิด">
-<meta name="ipo-build" content="1798094545524">
+<meta name="ipo-why" content="เพิ่มสมุดบัญชีกันเงินผิด และป้ายผ่านโลกใบเล็กมีเสียง">
+<meta name="ipo-build" content="1798095737492">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -15,7 +15,7 @@ h1{font-size:18px;margin:0 0 6px}#stat{border:1px solid var(--bd);padding:6px;ma
 #pad,#mob{display:flex;flex-wrap:wrap;gap:4px}#pad[hidden],#mob[hidden]{display:none}#mob button{flex:1 1 45%;text-align:left;padding:10px}#mob div{flex:1 1 100%;padding:6px 2px}#pad button,#mob button{min-width:44px;min-height:44px;font-size:15px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
 #login,#pwrs{max-width:420px;margin:0 auto;padding:8px}#login label,#pwrs label{display:block;margin-top:10px}#login input,#pwrs input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin-top:4px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}.lb{display:flex;gap:8px;margin-top:14px}.lb button{flex:1;min-height:44px;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}#login[hidden],#pwrs[hidden],#pr_form[hidden]{display:none}#pwrs input[type=checkbox]{width:auto;margin-right:8px}.sm{font-size:13px}</style></head><body>
 <section id="login" aria-label="เข้าสู่ระบบ"><h1>เข้าสู่ระบบ มรรคาเซียนออนไลน์</h1><p id="lmsg" role="alert"></p>
-<label for="l_name">ชื่อตัวละคร (เข้าสู่ระบบเว้นว่างได้)</label><input id="l_name" autocomplete="nickname" maxlength="20">
+<label for="l_name">ชื่อตัวละคร</label><input id="l_name" autocomplete="nickname" maxlength="20">
 <label for="l_mail">อีเมล</label><input id="l_mail" type="email" autocomplete="email">
 <label for="l_pass">รหัสผ่าน (อย่างน้อย 6 ตัว)</label><input id="l_pass" type="password" autocomplete="current-password">
 <fieldset id="l_sexf" style="margin-top:10px;border:1px solid var(--bd);border-radius:6px"><legend>เพศของตัวละคร (เลือกตอนสร้างบัญชีใหม่ เลือกแล้วเปลี่ยนไม่ได้)</legend><label><input type="radio" name="l_sex" value="m" style="width:auto;margin-right:8px"> ชาย</label><label><input type="radio" name="l_sex" value="f" style="width:auto;margin-right:8px"> หญิง</label></fieldset>
@@ -742,7 +742,7 @@ function die(m){if(DIEH.some(h=>{try{return h(m)===true}catch(e){bugLog('ตา�
 var lastBlockMsg='',lastBlockT=0,moveBlocked=false;function blockSay(t){const n=Date.now();if(t===lastBlockMsg&&n-lastBlockT<1500)return;lastBlockMsg=t;lastBlockT=n;say(t)}
 function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'กำลังเตรียมรับทัณฑ์สายฟ้า ขยับออกจากจุดนี้ไม่ได้ กด B เพื่อยกเลิก':'ทัณฑ์สายฟ้ากำลังจะฟาด หนีไม่ได้');return}if(!Number.isInteger(S.x)||!Number.isInteger(S.y)||!zoneAt(S.x,S.y)){bugLog('เดิน','ตำแหน่งผู้เล่นผิดปกติก่อนเดิน '+S.x+','+S.y);return}moveBlocked=false;if(!PASS)PEND=null;const nx=S.x+DX[f],ny=S.y+DY[f];S.med=false;const z=zoneAt(nx,ny);if(!z){const z0=zoneAt(S.x,S.y);wbHit(z0&&z0.id,'edge');/* รอบ 192: เสียงชนผนังประจำสถานที่ */if(Date.now()-lastBump>1500)say(edgeTxt(f));lastBump=Date.now();moveBlocked=true;return}if(noclip.on&&isGM()){S.x=nx;S.y=ny;posNote();sfx('step');render();return}/* เดินทะลุของผู้พัฒนา: ทะลุคน หน้าผา ประตูเขต แต่ไม่หลุดนอกแผนที่ */
  if(altFix()>0){const nh=heightAt(nx,ny);if(nh<S.alt){walk=false;moveBlocked=true;wbCliff();blockSay('ข้างหน้าเป็นหน้าผา '+(nh?'สูงแค่ชั้น '+nh:'ลงถึงพื้น')+' เจ้าเกาะอยู่ชั้นที่ '+S.alt+' กด Page Down ปีนลงก่อน');return}}/* ปีนเขาอยู่: ช่องข้างหน้าเตี้ยกว่าชั้นที่เกาะ = หน้าผา เดินต่อไม่ได้ */
- {const c9=PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.car?PV9.__MW.sys.car.C:null;if(c9&&c9.on&&walk===true){PV9.__MWWAIT=Date.now();return}}/* รอบ 227: นั่งในรถในโลกปัจจุบัน เดินอัตโนมัติไม่ชนคนหรือสิ่งของข้างรถ รอระบบรถเปลี่ยนเป็นขับอัตโนมัติ */const nb=npcBlk(nx,ny,z);if(nb){walk=false;moveBlocked=true;sfx('pbump');sfx('npc_'+nb.npc,panOf(nb),1.01);blockSay('ชน '+nb.n+' ตรงนี้'+(objPt(nb)?objHint(nb):' กด Enter คุยได้'));return}{const sb=solidAt(nx,ny);if(sb&&!solidAt(S.x,S.y)){walk=false;moveBlocked=true;wbHit(sb.id,'solid',z.id);blockSay('ชนผนัง'+sb.n+' เดินอ้อมไปตามผนัง ประตูอยู่ทาง'+solidDoorHint(sb));return}}{const mb=PV9.__MW?PV9.__MW.blk(nx,ny,S.x,S.y):'';if(mb==='\u0001')return;/* รอบ 212: เดินอัตโนมัติรอรถผ่าน ไม่หยุดเดิน */if(mb){walk=false;moveBlocked=true;wbHit((PV9.__MW.bumpK&&PV9.__MW.bumpK(nx,ny))||z.id,'solid',z.id);blockSay(mb);return/* รอบ 226: เสียงชนตามสิ่งที่ชนในย่านรื่นรมย์ 44 แบบ (ผู้บงการเลือก) ไม่รู้สิ่งที่ชนใช้เสียงชนของเขต */}}/* รอบ 206: โลกปัจจุบันตรวจกริดของเขตก่อนย้าย (ถนน ทางเท้า รั้ว กำแพง อาคาร เกาะกลางถนน) *//* อาคารตัน: ออกจากในผนังได้เสมอ (กันติดถาวรกรณีโหลดเซฟเก่าที่ยืนอยู่ในรอยเท้า) */const oz=zoneAt(S.x,S.y);if(z!==oz&&!PASS&&!(z.open&&oz.open)){PEND={f};walk=false;moveBlocked=true;sfx('open');blockSay('ถึงทางเข้า '+z.n+(z.min>S.step?(z.safe?' (ขั้นยังไม่ถึง เข้าไม่ได้)':' (อันตราย เกินระดับของเจ้า)'):'')+' กด Enter เพื่อเข้า');return}if(z!==oz&&z.min>S.step&&!godOn()){moveBlocked=true;walk=false;wbHit(z.id,'gate',oz&&oz.id);blockSay('ยังเข้า '+z.n+' ไม่ได้ ต้องถึง'+realmName(z.min)+'ก่อน (ตอนนี้ '+realmName(S.step)+')');return}S.x=nx;S.y=ny;posNote();try{const n9=Date.now();if(Array.isArray(HOOK.stepAu)&&n9-(HOOK.stepAuT||0)>=60){HOOK.stepAuT=n9;HOOK.stepAu.forEach(f=>{try{f()}catch(e){}})}}catch(e){}/* รอบ 263 (B263-02): ก้าวแล้วเสียงรอบตัวขยับตามทันที ไม่รอรอบตัวจับเวลา */if(!(PV9.__MWRIDE&&PV9.__MWRIDE()))sfx('step');climbNote(nx-DX[f],ny-DY[f]);const nd0=ND.find(a=>!a.dead&&a.x===nx&&a.y===ny);if(nd0){nd0.dead=Date.now();add(nd0.id,1);say('เก็บ '+I[nd0.id].n+' เข้ากระเป๋า');sfx('pick')}
+ {const c9=PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.car?PV9.__MW.sys.car.C:null;if(c9&&c9.on&&walk===true){PV9.__MWWAIT=Date.now();return}}/* รอบ 227: นั่งในรถในโลกปัจจุบัน เดินอัตโนมัติไม่ชนคนหรือสิ่งของข้างรถ รอระบบรถเปลี่ยนเป็นขับอัตโนมัติ */const nb=npcBlk(nx,ny,z);if(nb){walk=false;moveBlocked=true;sfx('pbump');sfx('npc_'+nb.npc,panOf(nb),1.01);blockSay('ชน '+nb.n+' ตรงนี้'+(objPt(nb)?objHint(nb):' กด Enter คุยได้'));return}{const sb=solidAt(nx,ny);if(sb&&!solidAt(S.x,S.y)){walk=false;moveBlocked=true;wbHit(sb.id,'solid',z.id);blockSay('ชนผนัง'+sb.n+' เดินอ้อมไปตามผนัง ประตูอยู่ทาง'+solidDoorHint(sb));return}}{const mb=PV9.__MW?PV9.__MW.blk(nx,ny,S.x,S.y):'';if(mb==='\u0001')return;/* รอบ 212: เดินอัตโนมัติรอรถผ่าน ไม่หยุดเดิน */if(mb){walk=false;moveBlocked=true;wbHit((PV9.__MW.bumpK&&PV9.__MW.bumpK(nx,ny))||z.id,'solid',z.id);blockSay(mb);return/* รอบ 226: เสียงชนตามสิ่งที่ชนในย่านรื่นรมย์ 44 แบบ (ผู้บงการเลือก) ไม่รู้สิ่งที่ชนใช้เสียงชนของเขต */}}/* รอบ 206: โลกปัจจุบันตรวจกริดของเขตก่อนย้าย (ถนน ทางเท้า รั้ว กำแพง อาคาร เกาะกลางถนน) *//* อาคารตัน: ออกจากในผนังได้เสมอ (กันติดถาวรกรณีโหลดเซฟเก่าที่ยืนอยู่ในรอยเท้า) */const oz=zoneAt(S.x,S.y);if(z!==oz&&!PASS&&!(z.open&&oz.open)){PEND={f};walk=false;moveBlocked=true;sfx('open');blockSay('ถึงทางเข้า '+z.n+(z.min>S.step?(z.safe?' (ขั้นยังไม่ถึง เข้าไม่ได้)':' (อันตราย เกินระดับของเจ้า)'):'')+' กด Enter เพื่อเข้า');return}if(z!==oz&&z.min>S.step&&!godOn()){moveBlocked=true;walk=false;wbHit(z.id,'gate',oz&&oz.id);blockSay('ยังเข้า '+z.n+' ไม่ได้ ต้องถึง'+realmName(z.min)+'ก่อน (ตอนนี้ '+realmName(S.step)+')');return}S.x=nx;S.y=ny;posNote();try{if(typeof HOOK.stepNet==='function')HOOK.stepNet();/* รอบ 273 (กฎเหล็กข้อ 22): ส่งตำแหน่งให้คนอื่นทุกก้าว ไม่จำกัดจังหวะ เครื่องช้าที่เดินชดเชยหลายก้าวในรอบเดียวก็ส่งครบ */const n9=Date.now(),d9=n9-(HOOK.stepAuT||0);if(Array.isArray(HOOK.stepAu)&&(d9>=60||d9<0)){HOOK.stepAuT=n9;HOOK.stepAu.forEach(f=>{try{f()}catch(e){}})}}catch(e){}/* รอบ 263 (B263-02): ก้าวแล้วเสียงรอบตัวขยับตามทันที ไม่รอรอบตัวจับเวลา */if(!(PV9.__MWRIDE&&PV9.__MWRIDE()))sfx('step');climbNote(nx-DX[f],ny-DY[f]);const nd0=ND.find(a=>!a.dead&&a.x===nx&&a.y===ny);if(nd0){nd0.dead=Date.now();add(nd0.id,1);say('เก็บ '+I[nd0.id].n+' เข้ากระเป๋า');sfx('pick')}
  if(z!==oz){say('เข้าสู่ '+z.n+(z.safe?' ไม่มีอสูร':''));if(z.min>S.step&&!godOn())die('แรงกดดันปราณในหุบเขาทำให้เจ้าล้มลงทันที')}}
 let askO=null;/* ตัวเลือกช่องพิมพ์ {num: แป้นตัวเลข, ok: ชื่อปุ่มยืนยันบนโทรศัพท์} */
 function ask(p,cb,o){prevMode=mode;mode='input';cbk=cb;askO=o||null;const i=$('in');i.hidden=false;i.value='';if(askO&&askO.pw){i.type='password';i.setAttribute('autocomplete',askO.pw==='new'?'new-password':askO.pw==='cur'?'current-password':'off')}else if(i.type!=='text'){i.type='text';i.removeAttribute('autocomplete')}/* รอบ 193: ถามรหัสผ่าน (pw: cur รหัสตอนนี้ new รหัสใหม่ gm รหัสผู้พัฒนา) ช่องพิมพ์เป็นช่องรหัสผ่าน ตัวอ่านหน้าจออ่านเป็นดอกจัน */i.setAttribute('aria-label',p);i.inputMode=askO&&askO.num?'numeric':'text';i.focus();say(p)}
@@ -2259,7 +2259,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   else if(!document.hidden&&bg.some(e=>e.k==='hit'&&now-e.at>2*ttlOf(e.k)+2000))o.push('ข้อความ: มีบรรทัดค้างในคิวนานกว่าสองเท่าของอายุทิ้ง');
   if(MQ.badOld>0)o.push('ข้อความ: เคยพูดข้อความที่เก่าเกินอายุทิ้ง '+MQ.badOld+' ครั้ง');
   if(MQ.replayBad>0)o.push('ข้อความ: เคยพูดแชทที่เก่าเกินกำหนดตอนเริ่มฟัง '+MQ.replayBad+' ครั้ง');
-  if(mode!=='input'&&bg.some(e=>e&&e.k!=='hit'&&now-e.at>LAT_MAX+2000))o.push('ข้อความ: มีข้อความรอพูดนานเกิน '+((LAT_MAX+2000)/1000)+' วินาที (ตัวพูดข้อความเบื้องหลังค้าง รอบ 262)');
+  if(mode!=='input'&&bg.filter(e=>e&&e.k!=='hit'&&now-e.at>LAT_MAX+2000).filter(e=>{const c=e.c1;if(!c)e.c1=now;return c&&now-c>=2000}).length)/* รอบ 273 (B273-06): ต้องเห็นบรรทัดเดิมค้างสองรอบตรวจติดกัน หน้าเกมหยุดนิ่งทั้งหน้าแล้วกลับมา ตัวพูดจะพูดก่อนรอบถัดไป จึงไม่ฟ้องเท็จ */o.push('ข้อความ: มีข้อความรอพูดนานเกิน '+((LAT_MAX+2000)/1000)+' วินาที (ตัวพูดข้อความเบื้องหลังค้าง รอบ 262)');
   return o};
  CHK.push(()=>{try{return chkMsg()}catch(e){return['ตัวตรวจข้อความทำงานพลาด: '+e.message]}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{chkMsg().forEach(m=>is.push(m))});
@@ -6122,7 +6122,7 @@ say((GMV.online?'':'ออฟไลน์ เซฟในเครื่อง�
      2) ตัวอ่านทุกตัว (เรดาร์ P รายชื่อ Shift+F1 จำนวน K เลือกผู้รับของขวัญ เสียงฝีเท้า) รวมคนเดียวกันเหลือตำแหน่งที่ใหม่ที่สุดตำแหน่งเดียว (dedupe)
      3) ตำแหน่งเก่าของตัวเองที่ค้างในช่องอื่น ลบทิ้งเอง (ตรวจทั้งโลกครั้งแรกที่ส่งตำแหน่ง และตรวจช่องรอบตัวตลอดเวลา)
      4) บัญชีเดียวกันเปิดอยู่ 2 เครื่อง: เครื่องที่เดินล่าสุดเป็นตัวจริง เครื่องที่ยืนเฉยเกิน 10 วินาทีหยุดแสดงตำแหน่ง (yield) จนกว่าจะเดินอีกครั้ง และแจ้งเตือนผู้เล่น 1 ครั้งทุก 5 นาที */
- const PUSH_MOVE=150,PUSH_FOL=500,PUSH_IDLE=15000,/* รอบ 263 (B263-04 ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องส่งตำแหน่งทุกก้าว 22 ธ.ค. 2569 00:56): กำลังเดินส่งทุกก้าว เร็วสุดทุก 0.15 วินาที (เดิม 0.5 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน ก้าวซ้ายขวาเร็วแล้วหายไป) ก้าวแล้วส่งทันทีผ่าน HOOK.stepAu ผู้ติดตามขยับยังส่งทุก 0.5 วินาทีเท่าเดิม */FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
+ const PUSH_MOVE=150,PUSH_FOL=500,PUSH_IDLE=15000,/* รอบ 263 (B263-04 ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องส่งตำแหน่งทุกก้าว 22 ธ.ค. 2569 00:56): กำลังเดินส่งทุกก้าว เร็วสุดทุก 0.15 วินาที (เดิม 0.5 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน ก้าวซ้ายขวาเร็วแล้วหายไป) ก้าวแล้วส่งทันทีผ่าน HOOK.stepNet (รอบ 273) ผู้ติดตามขยับยังส่งทุก 0.5 วินาทีเท่าเดิม */FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
  /* การกระทำของเจ้าให้ผู้เล่นอื่นได้ยิน (คำสั่งผู้บงการ: ทุกการกระทำต้องมีเสียงให้คนอื่นได้ยิน) ส่งในช่อง a ของตำแหน่งออนไลน์ เช่น G kfire.pick:1a = เดินอยู่ ใช้วิชาไฟ แล้วเก็บของ ลำดับที่ 1a
     สถานะ G เดิน F เหาะ M นั่งสมาธิ C ปีนเขา / ส่งทันทีที่มีการกระทำใหม่ (ไม่เกินทุก 0.15 วินาที) ถ้าเซิร์ฟเวอร์ไม่ยอมรับช่อง a (กฎฐานข้อมูลเข้มงวด) ส่งตำแหน่งต่อแบบเดิมไม่มีช่อง a ตำแหน่งจึงไม่พัง
     รอบที่ 13 (7 พ.ย. 2569) แก้ 4 อย่างให้ผู้เล่นอื่นได้ยินครบทุกการกระทำ:
@@ -6154,44 +6154,65 @@ say((GMV.online?'':'ออฟไลน์ เซฟในเครื่อง�
   if(!(Number.isFinite(ACT.t)&&ACT.t>=0))ACT.t=0;
   fx.push(['actsender','คิวส่งเสียงการกระทำผิดรูป จัดรูปใหม่แล้ว'])});
  PV9.__ACTX={ACT,actStr,actCodes,chkActSender,ACT_MAX,ACT_LEN};
+ /* ===== รอบ 273 (กฎเหล็กข้อ 22 ผู้บงการอนุญาตแก้ไฟล์นี้ 24 ธ.ค. 2569 06:01): ส่งทุกก้าวทันที =====
+    เดิมก้าวเดินส่งห่างกันอย่างน้อย 0.15 วินาที และต้องรอเซิร์ฟเวอร์ตอบก้าวก่อน (MP.busy) วิ่งเร็วหรือปิงสูงจึงถึงคนอื่นไม่ครบทุกก้าว
+    ตอนนี้ก้าวในช่องเรดาร์เดิมและเขตเดิม ส่งเฉพาะช่องที่เปลี่ยนจากครั้งก่อน (ปกติคือตำแหน่งกับเวลา) ทันที ไม่รอคำตอบ ข้อมูลต่อก้าวจึงเล็กกว่าเดิม
+    ข้ามช่อง ข้ามเขต ส่งไม่สำเร็จ หรือค้างส่งเกิน 8 ก้าว กลับไปใช้ตัวส่งเต็ม push ซึ่งเขียนทั้งแถวใหม่ */
+ const folSg=()=>((PV9.__PSX&&typeof PV9.__PSX.folSig==='function')?String(PV9.__PSX.folSig()):'')+(PV9.__PTSIG?'|'+String(PV9.__PTSIG()):'');
+ const mkPl=(z,hide)=>{const nm=String(S.pname||'ผู้ฝึกตน').slice(0,20),ch0=String((PV9.__CS100&&typeof PV9.__CS100.tt==='function'?PV9.__CS100.tt():'')||(S.title?'ฉายา'+S.title:'')).slice(0,90);/* รอบ 100: ยศ ตำแหน่งสำนัก และฉายา */
+   const pl={n:nm,ch:ch0,x:S.x,y:S.y,z:z?String(z.id).slice(0,20):'',t:srvNow()};if(!hide)pl.lv=S.step|0;pl.pv=S.pvp===1?1:0;try{if(PV9.__PGOK===false&&Date.now()-(PV9.__PGOKT||0)>600000)PV9.__PGOK=true;{const g9=S.pwg||S.hgst||S.hwg;if(g9&&typeof g9.o==='string'&&PV9.__PGOK!==false)pl.pg=g9.o.slice(0,40)}/* รอบ 137: แขกคฤหาสน์ก็บอกเจ้าของ รายชื่อผู้เล่นจะบอกว่าอยู่คฤหาสน์ของใคร */}catch(e){}/* รอบ 136: แขกในโลกใบเล็กบอกว่าเป็นแขกของใคร เจ้าของจึงเห็น *//* รอบที่ 11: เปิดโหมดสู้ผู้เล่นหรือไม่ */
+   try{const FP=PV9.__PSX&&typeof PV9.__PSX.folPub==='function'?PV9.__PSX.folPub():null;if(FP&&Array.isArray(FP.fl)&&FP.fl.length){pl.sn=FP.sn;pl.fl=FP.fl}}catch(e){}    try{const SB=PV9.__SHIP&&typeof PV9.__SHIP.pub==='function'?PV9.__SHIP.pub():null,K=PV9.__SHB||{};if(SB&&(K.ok!==false||Date.now()-(K.t||0)>600000))pl.sb=SB}catch(e){}/* รอบที่ 23: เรือเหาะที่จอดอยู่ ผู้เล่นอื่นเห็นได้ ถ้าเซิร์ฟเวอร์ไม่รับช่อง sb ส่งแบบเดิมทันที */
+   return pl};
+ const addPl=pl=>{try{if(PV9.__PEX)PV9.__PEX(pl)}catch(e){}try{const BD=PV9.__BDP?PV9.__BDP():null;if(BD&&(PV9.__BDK!==false||Date.now()-(PV9.__BDKT||0)>600000))pl.bd=BD}catch(e){}return pl};
+ const jmPl=p=>{const J={};Object.keys(p).forEach(k=>{J[k]=JSON.stringify(p[k])});return J};
+ const lnkN=()=>{try{const T=typeof HOOK.th267==='function'?HOOK.th267():null;return T?T.re|0:0}catch(e){return 0}};/* ต่อเซิร์ฟเวอร์ใหม่มากี่ครั้ง: ต่อใหม่แล้วแถวของเราบนเซิร์ฟเวอร์ถูกลบไปแล้ว ต้องส่งทั้งแถวก่อน (B273-04) */
+ const setPl=(rf,p)=>{MP.sent=jmPl(prsSan(p,true));MP.sentN=lnkN();return MP.rt.set(rf,p)};/* จดสิ่งที่ส่งตอนสั่งส่ง ลำดับจึงตรงกับที่เซิร์ฟเวอร์ได้รับ */
+ const ALONE_MS=1000,nobody=()=>{try{if(!LV.k||!(Date.now()-LV.okT<3000)||(PV9.__XLIVE||[]).length)return false;const u=MP.auth&&MP.auth.currentUser;if(!u)return false;let n=0;for(const c in LV.data){n++;for(const id in LV.data[c])if(id!==u.uid&&id.indexOf(u.uid+'~')!==0)return false}return n>=9}catch(e){return false}};/* ไม่มีผู้เล่นอื่นใน 9 ช่องเรดาร์รอบตัว (ไกลกว่าระยะได้ยิน) ไม่มีใครฟังก้าวเราอยู่ ส่งวินาทีละครั้งพอ คนอื่นเข้ามาในระยะเมื่อไรกลับไปส่งทุกก้าวทันที เซิร์ฟเวอร์จึงไม่ทำงานหนักขึ้น (กฎเหล็กข้อ 13) จอดับหรือยังฟังไม่ครบ 9 ช่องถือว่ามีคน */
+ const stepFast=()=>{try{
+   if(!MP.ready||PV9.__MP_OFF||PV9.__DUP||MP.failed||MP.yieldT||!online()||(MP.fly|0)>=8||!MP.sent||MP.sentN!==lnkN()||ACT.ok!==true||(S.hideLv&&devAcct()))return false;
+   const u=MP.auth&&MP.auth.currentUser,cell=cellOf(S.x,S.y),z=zoneAt(S.x,S.y);if(!u||cell!==MP.rcell||(z?z.id:'')!==MP.lz)return false;
+   if((S.x===MP.lx&&S.y===MP.ly)||(Date.now()-MP.lastW<ALONE_MS&&!ACT.dirty&&nobody()))return true;
+   const now=Date.now(),raw=mkPl(z,false),as=actStr(),dq=ACT.dirty;if(PRS.minUntil>now||PRS.noTmUntil>now||PRS.noHlUntil>now)return false;/* ช่วงที่เซิร์ฟเวอร์ปฏิเสธบางช่อง ให้ตัวส่งเต็มจัดการ */raw.a=as;if(ACT.t>0)raw.q=ACT.t;addPl(raw);
+   const pl=prsSan(raw,true),J=jmPl(pl),up={};Object.keys(J).forEach(k=>{if(J[k]!==MP.sent[k])up[k]=pl[k]});Object.keys(MP.sent).forEach(k=>{if(!(k in J))up[k]=null});
+   MP.sent=J;MP.fsig=folSg();ACT.dirty=false;MP.lx=pl.x;MP.ly=pl.y;MP.lastW=now;MP.stepT=now;MP.myT=pl.t;MP.wt[cell]=pl.t;MP.fly=(MP.fly|0)+1;MP.stepN=(MP.stepN|0)+1;
+   MP.rt.update(MP.rt.ref(MP.rdb,'presence/'+cell+'/'+u.uid),up).then(()=>{ACT.sent++;ACT.last=as;PRS.ok++;PRS.okT=Date.now()/* ตัวตรวจ ตำแหน่งไม่ได้ส่งขึ้นเซิร์ฟเวอร์ ดูเวลานี้ */}).catch(e=>{MP.stepE=(MP.stepE|0)+1;MP.sent=null;MP.lastW=0;MP.lx=null;if(dq)ACT.dirty=true;devErr('MP step',e)}).finally(()=>{MP.fly=Math.max(0,(MP.fly|0)-1)});
+   return true}catch(e){MP.sent=null;devErr('MP step',e);return false}};
  const push=async()=>{
   if(MP.busy||PV9.__MP_OFF||PV9.__DUP||MP.failed||!online())return;/* ไม่เช็ก document.hidden แล้ว: หน้าจอดับหรือสลับแอปแต่เกมยังเล่นอยู่ (ออโต้ นั่งสมาธิ) คนอื่นต้องยังเห็นตัวละคร */
   if(MP.yieldT){if(!(actT()>MP.yieldT))return;MP.yieldT=0}/* หยุดแสดงตำแหน่งเพราะอีกเครื่องเล่นอยู่ เดินแล้วกลับมาแสดง */
   const now=Date.now(),moved=S.x!==MP.lx||S.y!==MP.ly,zz=zoneAt(S.x,S.y),zc=(zz?zz.id:'')!==MP.lz,cc=cellOf(S.x,S.y)!==MP.rcell;
   const st=ACT.ok!==false&&(ACT.dirty||actState()!==(ACT.last||'G:').charAt(0))&&now-MP.lastW>=150;
-  const fsg=((PV9.__PSX&&typeof PV9.__PSX.folSig==='function')?String(PV9.__PSX.folSig()):'')+(PV9.__PTSIG?'|'+String(PV9.__PTSIG()):''),fdirty=fsg!==(MP.fsig||'')&&now-MP.lastW>=PUSH_FOL;/* ผู้ติดตามขยับ ส่งตำแหน่งใหม่ด้วย */
-  if(!((moved&&(cc||zc||now-MP.lastW>=PUSH_MOVE))||now-MP.lastW>=PUSH_IDLE||st||fdirty))return;
+  const fsg=folSg(),fdirty=fsg!==(MP.fsig||'')&&now-MP.lastW>=PUSH_FOL;/* ผู้ติดตามขยับ ส่งตำแหน่งใหม่ด้วย */
+  if(!((moved&&(cc||zc||now-MP.lastW>=PUSH_MOVE&&(now-MP.lastW>=ALONE_MS||!nobody())))||now-MP.lastW>=PUSH_IDLE||st||fdirty))return;
   MP.busy=true;
   try{
    if(!(await init()))return;
    const u=MP.auth.currentUser;if(!u)return;if(!MP.pwL)pwLoad(u.uid);
    const z=zoneAt(S.x,S.y),rd=MP.rt;
-   const nm=String(S.pname||'ผู้ฝึกตน').slice(0,20),ch0=String((PV9.__CS100&&typeof PV9.__CS100.tt==='function'?PV9.__CS100.tt():'')||(S.title?'ฉายา'+S.title:'')).slice(0,90);/* รอบ 100: ยศ ตำแหน่งสำนัก และฉายา */
-   const hide=!!(S.hideLv&&devAcct()),pl={n:nm,ch:ch0,x:S.x,y:S.y,z:z?String(z.id).slice(0,20):'',t:srvNow()},cell=cellOf(S.x,S.y),rf=rd.ref(MP.rdb,'presence/'+cell+'/'+u.uid);if(!hide)pl.lv=S.step|0;pl.pv=S.pvp===1?1:0;try{if(PV9.__PGOK===false&&now-(PV9.__PGOKT||0)>600000)PV9.__PGOK=true;{const g9=S.pwg||S.hgst||S.hwg;if(g9&&typeof g9.o==='string'&&PV9.__PGOK!==false)pl.pg=g9.o.slice(0,40)}/* รอบ 137: แขกคฤหาสน์ก็บอกเจ้าของ รายชื่อผู้เล่นจะบอกว่าอยู่คฤหาสน์ของใคร */}catch(e){}/* รอบ 136: แขกในโลกใบเล็กบอกว่าเป็นแขกของใคร เจ้าของจึงเห็น *//* รอบที่ 11: เปิดโหมดสู้ผู้เล่นหรือไม่ */
-   try{const FP=PV9.__PSX&&typeof PV9.__PSX.folPub==='function'?PV9.__PSX.folPub():null;if(FP&&Array.isArray(FP.fl)&&FP.fl.length){pl.sn=FP.sn;pl.fl=FP.fl}MP.fsig=fsg}catch(e){}    try{const SB=PV9.__SHIP&&typeof PV9.__SHIP.pub==='function'?PV9.__SHIP.pub():null,K=PV9.__SHB||{};if(SB&&(K.ok!==false||Date.now()-(K.t||0)>600000))pl.sb=SB}catch(e){}/* รอบที่ 23: เรือเหาะที่จอดอยู่ ผู้เล่นอื่นเห็นได้ ถ้าเซิร์ฟเวอร์ไม่รับช่อง sb ส่งแบบเดิมทันที */
+   const hide=!!(S.hideLv&&devAcct()),pl=mkPl(z,hide),cell=cellOf(S.x,S.y),rf=rd.ref(MP.rdb,'presence/'+cell+'/'+u.uid);MP.fsig=fsg;
    const as=actStr(),dq=ACT.dirty;if(ACT.ok!==false){pl.a=as;if(ACT.t>0)pl.q=ACT.t}ACT.dirty=false;
    if(MP.rcell&&MP.rcell!==cell){const orf=rd.ref(MP.rdb,'presence/'+MP.rcell+'/'+u.uid),fw=(dq&&pl.a&&Number.isFinite(MP.lx)&&Number.isFinite(MP.ly))?Object.assign({},pl,{x:MP.lx,y:MP.ly,z:MP.lz?String(MP.lz).slice(0,20):'',a:actStr(1)}):null;
     MP.left[MP.rcell]=now;if(fw)MP.wt[MP.rcell]=fw.t;/* จำว่าออกจากช่องเดิมเมื่อไรและใบลาที่เขียนลงช่องนั้นมีเวลาเท่าไร ตัวตรวจเครื่องซ้ำใช้แยกบันทึกของเจ้าเองออกจากอีกเครื่อง */
     if(fw){ACT.fw++;rd.set(orf,fw).catch(()=>{})}/* ลาจากช่องเดิม: เขียนตำแหน่งเดิมพร้อมรหัสการกระทำที่ยังไม่ได้ส่งลงช่องเก่าก่อนลบ คนที่ยืนอยู่ตรงนั้นจึงได้ยินเสียงตาย เสียงวาร์ป หรือวิชาที่ใช้ตอนก้าวข้ามเส้น */
     rd.remove(orf).catch(()=>{})}
    MP.myT=pl.t;MP.rcell=cell;MP.wt[cell]=pl.t;delete MP.left[cell];ownPrune(now);pwSave(u.uid,now,cc);
-    try{if(PV9.__PEX)PV9.__PEX(pl)}catch(e){}try{const BD=PV9.__BDP?PV9.__BDP():null;if(BD&&(PV9.__BDK!==false||Date.now()-(PV9.__BDKT||0)>600000))pl.bd=BD}catch(e){}let sent=false;if(pl.sb||pl.bd){try{await rd.set(rf,pl);if(pl.a){ACT.ok=true;ACT.sent++;ACT.last=as}sent=true;if(pl.sb)PV9.__SHB={ok:true};if(pl.bd)PV9.__BDK=true}catch(es){if(!isPerm(es))throw es;if(pl.sb)PV9.__SHB={ok:false,t:Date.now()};if(pl.bd){PV9.__BDK=false;PV9.__BDKT=Date.now()}delete pl.sb;delete pl.bd}}
+    addPl(pl);let sent=false;if(pl.sb||pl.bd){try{await setPl(rf,pl);if(pl.a){ACT.ok=true;ACT.sent++;ACT.last=as}sent=true;if(pl.sb)PV9.__SHB={ok:true};if(pl.bd)PV9.__BDK=true}catch(es){if(!isPerm(es))throw es;if(pl.sb)PV9.__SHB={ok:false,t:Date.now()};if(pl.bd){PV9.__BDK=false;PV9.__BDKT=Date.now()}delete pl.sb;delete pl.bd}}
     if(hide){/* ซ่อนขั้นพลัง: ไม่ส่งช่อง lv ถ้ากฎฐานข้อมูลไม่ยอม ลองไม่ส่งช่อง a ด้วย ถ้ายังไม่ได้ เลิกซ่อนและแจ้งผู้พัฒนา */
-     try{await rd.set(rf,pl);if(pl.a){ACT.ok=true;ACT.sent++;ACT.last=as}sent=true}
+     try{await setPl(rf,pl);if(pl.a){ACT.ok=true;ACT.sent++;ACT.last=as}sent=true}
      catch(eh){if(!isPerm(eh))throw eh;
-      if(pl.a){delete pl.a;delete pl.q;try{await rd.set(rf,pl);ACT.ok=false;ACT.rej++;sent=true}catch(e2){if(!isPerm(e2))throw e2}}
+      if(pl.a){delete pl.a;delete pl.q;try{await setPl(rf,pl);ACT.ok=false;ACT.rej++;sent=true}catch(e2){if(!isPerm(e2))throw e2}}
       if(!sent){S.hideLv=false;pl.lv=S.step|0;say('[ผู้พัฒนา] กฎฐานข้อมูล presence ไม่ยอมให้ส่งตำแหน่งโดยไม่มีช่อง lv จึงเลิกซ่อนขั้นพลังให้ก่อน ให้แก้กฎให้ lv ไม่บังคับ แล้วค่อยสั่งซ่อนใหม่',1)}}}
     if(!sent){/* รอบ 135: เดิมถ้าเซิร์ฟเวอร์ปฏิเสธ (เช่น ขั้นพลังสูงกว่าเซฟบนเซิร์ฟเวอร์เกิน 4 ขั้นเพราะเซฟยังไม่ขึ้น) ระบบออนไลน์ปิดทั้งหมด ผู้เล่นหายจากโลกออนไลน์ ตอนนี้ตัดช่องที่ถูกปฏิเสธทีละชุดแล้วส่งใหม่ และเร่งส่งเซฟขึ้นเซิร์ฟเวอร์ */
      const DR=[[],['a','q'],['a','q','pg'],['a','q','pg','lv']];let okS=false,lastE=null;
      for(const drop of DR){if(drop.length&&!drop.some(k=>k in pl))continue;const p2=Object.assign({},pl);drop.forEach(k=>delete p2[k]);
-      try{await rd.set(rf,p2);okS=true;if(pl.a){if('a' in p2){ACT.ok=true;ACT.sent++;ACT.last=as}else{ACT.ok=false;ACT.rej++}}if(pl.pg&&!('pg' in p2)){PV9.__PGOK=false;PV9.__PGOKT=now}
+      try{await setPl(rf,p2);okS=true;if(pl.a){if('a' in p2){ACT.ok=true;ACT.sent++;ACT.last=as}else{ACT.ok=false;ACT.rej++}}if(pl.pg&&!('pg' in p2)){PV9.__PGOK=false;PV9.__PGOKT=now}
        if(('lv' in pl)&&!('lv' in p2)){MP.lvRej=(MP.lvRej|0)+1;MP.lvRejT=now;try{if(PV9.__CSYNC)PV9.__CSYNC.urgent=Date.now();if(typeof PV9.__CLOUD_FLUSH==='function')PV9.__CLOUD_FLUSH(true)}catch(x){}}break}
       catch(e1){lastE=e1;if(!isPerm(e1))throw e1}}
      if(!okS)throw lastE}/* เซิร์ฟเวอร์ไม่รับช่อง a: ส่งใหม่แบบเดิมทันที ไม่ปิดระบบออนไลน์ */
    if(MP.odc!==cell){MP.odc=cell;rd.onDisconnect(rf).remove().catch(()=>{MP.odc=''})}
-   MP.lastW=now;MP.lx=pl.x;MP.ly=pl.y;MP.lz=z?z.id:'';/* รอบ 199: จดตำแหน่งที่ส่งไปจริง เดิมจด S.x S.y หลังรอเซิร์ฟเวอร์ตอบ ถ้าระหว่างรอผู้เล่นขยับ ตำแหน่งใหม่ไม่ถูกส่ง (คนอื่นเห็นตำแหน่งเก่าได้ถึง 15 วินาที) ช่องเรดาร์กับตำแหน่งที่จดไม่ตรงกัน และใบลาช่องเก่าเขียนตำแหน่งในช่องใหม่ */
+   if(!(MP.stepT>now)){MP.lastW=now;MP.lx=pl.x;MP.ly=pl.y}MP.lz=z?z.id:'';/* รอบ 273: ระหว่างรอคำตอบ ถ้ามีก้าวใหม่ส่งไปแล้ว ไม่จดตำแหน่งเก่าทับ *//* รอบ 199: จดตำแหน่งที่ส่งไปจริง เดิมจด S.x S.y หลังรอเซิร์ฟเวอร์ตอบ ถ้าระหว่างรอผู้เล่นขยับ ตำแหน่งใหม่ไม่ถูกส่ง (คนอื่นเห็นตำแหน่งเก่าได้ถึง 15 วินาที) ช่องเรดาร์กับตำแหน่งที่จดไม่ตรงกัน และใบลาช่องเก่าเขียนตำแหน่งในช่องใหม่ */
    if(!MP.scanT)ownScan(u.uid);
-  }catch(e){
+  }catch(e){MP.sent=null;MP.lx=null;/* รอบ 273: ส่งไม่สำเร็จ ไม่รู้ว่าเซิร์ฟเวอร์มีตำแหน่งไหน รอบหน้าส่งทั้งแถวใหม่ */
    if(isPerm(e)){MP.failed=true;MP.err=e}
    if(!isPerm(e)&&ACT.ok!==false&&ACT.q.length)ACT.dirty=true;/* ส่งไม่สำเร็จชั่วคราว ลองส่งรหัสการกระทำซ้ำในรอบถัดไป ไม่รอจนกว่าจะเดิน */
    devErr('MP1 push',e);
@@ -6199,7 +6220,7 @@ say((GMV.online?'':'ออฟไลน์ เซฟในเครื่อง�
  };
  /* ตรวจตำแหน่งของตัวเองทั้งโลก (ตอนเริ่มและทุก 20 วินาที): ตำแหน่งเก่าที่ค้างในช่องอื่นลบทิ้ง ถ้าเป็นอีกเครื่องที่เล่นอยู่ ใช้กติกาเครื่องที่เดินล่าสุดเป็นตัวจริง (ownSeen) */
  const ownScan=async uid=>{if(MP.scanBusy)return;MP.scanBusy=1;MP.scanT=Date.now();try{const snap=await MP.rt.get(MP.rt.ref(MP.rdb,'presence')),n0=srvNow();let fresh=false;snap.forEach(cs=>{if(cs.key===MP.rcell)return;const v=cs.child(uid).val();if(v){if(typeof v.t==='number'&&v.t>n0-STALE_OWN)fresh=true;ownSeen(uid,cs.key,v,n0)}});if(MP.yieldT&&!fresh&&Date.now()-MP.yieldT>STALE_OWN){MP.yieldT=0;MP.lastW=0}/* หยุดแสดงตำแหน่งเพราะเห็นสำเนาของตัวเองที่อื่น แต่ตอนนี้ไม่เหลือสำเนาสดแล้ว (อีกเครื่องปิดไปหรือเป็นสำเนาค้าง) กลับมาแสดงตำแหน่งเอง ไม่ต้องรอให้ผู้เล่นขยับ */}catch(e){devErr('MP scan',e)}finally{MP.scanBusy=0}};
- setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);(HOOK.stepAu=HOOK.stepAu||[]).push(()=>{try{const d=(MP.lastW||0)+PUSH_MOVE-Date.now();if(d<=0)push();else if(!MP.stT)MP.stT=setTimeout(()=>{MP.stT=0;try{push()}catch(e){}},d)}catch(e){}});
+ setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);HOOK.stepNet=()=>{try{if(stepFast())return;const d=(MP.lastW||0)+PUSH_MOVE-Date.now();if(d<=0)push();else if(!MP.stT)MP.stT=setTimeout(()=>{MP.stT=0;try{push()}catch(e){}},d)}catch(e){}};
  addEventListener('pageshow',e=>{if(e&&e.persisted)MP.lastW=0});
  addEventListener('pagehide',()=>{try{const u=MP.auth&&MP.auth.currentUser;if(u&&MP.pwL)pwSave(u.uid,Date.now(),true)}catch(e){}});
  addEventListener('pagehide',()=>{try{if(MP.ready&&!MP.failed&&!PV9.__MP_OFF&&!PV9.__DUP&&MP.auth.currentUser&&MP.rcell)MP.rt.remove(MP.rt.ref(MP.rdb,'presence/'+MP.rcell+'/'+MP.auth.currentUser.uid)).catch(()=>{})}catch(e){}});
@@ -9678,7 +9699,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  const mvBuy=()=>{const p=S.ps;if(!p)return say('ต้องมีสำนักส่วนตัวก่อนจึงซื้อป้ายย้ายสำนักได้');if(cnt('ps_move')>0)return say('เจ้ามีป้ายย้ายสำนักอยู่ในกระเป๋าแล้ว');
   const fee=MVFEE[p.lv]||MVFEE[5],fin=()=>{if(!S.ps||cnt('ps_move')>0)return;add('ps_move',1);try{save()}catch(x){}sfx('buy');say('ได้รับป้ายย้ายสำนักแล้ว ยืนตรงที่อยากตั้ง แล้วใช้จากกระเป๋า')};
   if(gm())return conf('ยืนยันรับป้ายย้ายสำนักฟรี (ผู้พัฒนา)',()=>{fin();mode='play';mn=null});
-  payMenu(fee,'ป้ายย้ายสำนัก',fin,()=>{mode='play';mn=null})};
+  payMenu(fee,'ป้ายย้ายสำนัก',fin,()=>{mode='play';mn=null},'psect,mv,'+p.lv)};
  /* ----- กระดานสำนัก ----- */
  function boardMenu(n){const p=S.ps;if(!p)return say('ไม่มีสำนักส่วนตัว');const L=PL[p.lv],nx=PL[p.lv+1],g=gm(),it=[];
   it.push({t:'สถานะสำนัก '+p.name+' ระดับ '+p.lv+' จาก 5 ขนาดอาคาร '+L.w+' x '+L.h+' ผู้อาวุโส '+p.npcs.filter(a=>a.r==='e').length+' ศิษย์ '+p.npcs.filter(a=>a.r==='d').length+' ตั้งอยู่ที่ '+((Z.find(a=>a.id===p.z)||{n:p.z}).n)+(g?' (โหมดผู้พัฒนา ข้ามเงื่อนไขทั้งหมด)':''),say:1});
@@ -9695,7 +9716,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    const e2=siteErr(q.x,q.y,q.lv+1,true);if(e2)return say('ขยายอาคารไม่ได้ '+e2);
    if(!gm())Object.keys(nx2.m).forEach(k=>remN(k,nx2.m[k]));q.lv++;ensureQuota(q);mkPS();clearFoot();try{save()}catch(x){}sfx('levelup');say('อัปเกรดสำนักเป็นระดับ '+q.lv+' แล้ว มีคนเพิ่ม ตั้งชื่อให้ครบ');setTimeout(()=>{if(S.ps&&mode==='play')nameNext()},900)};
   if(g||nx.fee<=0){conf('ยืนยันอัปเกรดสำนักเป็นระดับ '+(p.lv+1)+(g?' (ผู้พัฒนา ฟรี)':''),()=>{done();mode='play';mn=null})}
-  else payMenu(nx.fee,'อัปเกรดสำนักเป็นระดับ '+(p.lv+1),done,()=>{mode='play';mn=null})}
+  else payMenu(nx.fee,'อัปเกรดสำนักเป็นระดับ '+(p.lv+1),done,()=>{mode='play';mn=null},'psect,up,'+(p.lv+1))}
  function delMenu(n){conf('ยืนยันยุบสำนัก '+S.ps.name+' อาคารและ NPC ทั้งหมดหายไปถาวร ไม่คืนของและเงิน',()=>{const p=S.ps;if(!p)return;const z=zoneAt(S.x,S.y);if(z&&z.id==='ps_in'){posAllow();S.x=p.x;S.y=p.y+1;posNote()}
    S.ps=null;mkPS();try{save()}catch(x){}sfx('open');say('ยุบสำนักแล้ว');mode='play';mn=null})}
  NPC7.psboard=n=>boardMenu(n);
@@ -9713,7 +9734,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    const lk=g?[]:lack(SEAL.m);if(lk.length)return say('วัตถุดิบไม่พอ '+lk.join(', '));
    const fin=()=>{if(S.ps||cnt('ps_seal')>0)return;if(!gm()){const l2=lack(SEAL.m);if(l2.length)return say('วัตถุดิบไม่พอ '+l2.join(', '));Object.keys(SEAL.m).forEach(k=>remN(k,SEAL.m[k]))}add('ps_seal',1);sfx('levelup');say('ได้รับตราก่อตั้งสำนักแล้ว นำไปใช้บนที่โล่งนอกเขตปลอดภัย')};
    if(g)return conf('ยืนยันรับตราฟรี (ผู้พัฒนา)',()=>{fin();mode='play';mn=null});
-   payMenu(SEAL.fee,'ตราก่อตั้งสำนัก',fin,()=>{mode='play';mn=null})}})}
+   payMenu(SEAL.fee,'ตราก่อตั้งสำนัก',fin,()=>{mode='play';mn=null},'psect,seal,1')}})}
  NPC7.psreg=n=>regMenu(n);
  const mkReg=()=>{if(!W.some(w=>w.npc==='psreg'))W.push(Object.assign({},REG))};mkReg();
  /* ----- เดินเวลา: ห้องโถงนั่งสมาธิ ซิงก์สิ่งปลูกสร้าง เตือนตั้งชื่อ ----- */
@@ -16390,7 +16411,8 @@ try{(()=>{
   const w=W.find(q=>(q.hz||q.z)===zz&&grows(q)&&!ANN106.has(d+'|'+q.n)&&(()=>{const L=LIFE.get(String(q.n));return !!L&&L.d===d&&L.up===d})());if(!w)return;ANN106.add(d+'|'+w.n);
   say(nm0(w)+' ทะลวงสู่ขั้น'+RNX(w.st)+' สำเร็จวันนี้')}
  const lifeAll=()=>{let n=0;W.forEach(w=>{if(grows(w)){const o=w.st;stOf(w);if(w.st!==o)n++}});return n};
- setTimeout(()=>{try{lifeAll()}catch(e){try{bugLog('รอบ 106','คำนวณชีวิตผู้คนไม่สำเร็จ '+e)}catch(x){}}},3000);
+ /* รอบ 278: คำนวณครั้งแรกใครมาก่อนก็ได้ ตัวจับเวลา 3 วินาทีหรือตัวซ่อมรอบแรก ไม่นับเป็นการซ่อม (รอบ 277 ทำให้เปิดเกมเร็วขึ้น ตัวซ่อมจึงมาก่อนและจดว่าซ่อมทุกครั้งที่เปิดเกม 11 เครื่อง) */
+ let LF1=0;const life1=()=>{if(LF1)return;LF1=1;try{lifeAll()}catch(e){try{bugLog('รอบ 106','คำนวณชีวิตผู้คนไม่สำเร็จ '+e)}catch(x){}}};setTimeout(life1,3000);
  setInterval(()=>{try{lifeAll();annUp106()}catch(e){}},60000);
  const lifeBad=()=>{const o=[];let n=0;W.forEach(w=>{if(!grows(w)||n>=4)return;const L=life(w);if(!Number.isInteger(w.st)||w.st<0||w.st>62){o.push('ขั้นพลังผิด '+nm0(w));n++}else if(w.st>L.cap){o.push(nm0(w)+' ขั้นเกินเพดาน');n++}else if(!(L.g>=0)){o.push(nm0(w)+' เงินผิด');n++}
    else if(isEld(w)){const c=CSM[w.cs];if(c&&w.st>=c.ms){o.push(nm0(w)+' ขั้นเท่าหรือเกินเจ้าสำนัก');n++}}});return o};
@@ -16398,7 +16420,7 @@ try{(()=>{
  try{const pd=document.getElementById('pad');if(pd&&!pd.querySelector('[data-code="S+F6"]')){const e=document.createElement('button');e.tabIndex=-1;e.onmousedown=ev=>ev.preventDefault();e.textContent='อันดับ NPC';e.setAttribute('aria-label','ปุ่ม อันดับความแข็งแกร่งของผู้คน NPC ท้าประลองได้');e.setAttribute('data-code','S+F6');e.onclick=()=>{if(mode==='input')return;handle({code:'F6',shiftKey:true});render()};pd.appendChild(e)}}catch(e){}
  CHK.push(()=>{const o=[];try{if(npBad())o.push('ประลองผู้คน: ค่าในเซฟผิด');lifeBad().forEach(t=>o.push('ชีวิตผู้คน: '+t));act7Bad().forEach(t=>o.push('ตัวควบคุมผู้คน: '+t));if(DL.m&&(!MS.includes(DL.m)||!MD[DLK]))o.push('ประลอง: คู่ประลองหายระหว่างประลอง');if(KEYS['S+F6']!=='npcrank'||typeof A.npcrank!=='function')o.push('อันดับผู้คน: ปุ่ม Shift F6 ไม่พร้อม');
    if(!document.querySelector('#pad [data-code="S+F6"]'))o.push('อันดับผู้คน: ไม่มีปุ่มสัมผัส');}catch(e){o.push('ชีวิตผู้คน: ตรวจไม่สำเร็จ '+e)}return o});
- (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(npBad()){NPD();fx.push(['np106','ซ่อมข้อมูลประลองผู้คนในเซฟ'])}if(DL.m&&(!MS.includes(DL.m)||!MD[DLK])){DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;fx.push(['dl107','ยุติการประลองที่ค้าง'])}if(act7Bad().length){W.forEach(w=>{if(grows(w)&&w.ac){const h=homeOf(w);const q=zoneAt(w.x,w.y);if(!(Number.isFinite(w.x)&&Number.isFinite(w.y))||!q||q.id!==w.z||!ACT_N[w.ac.st]||(w.ac.wz&&!NL.PM[w.ac.wz])||(w.ac.tz&&!NL.PM[w.ac.tz])){w.z=h.z;w.x=h.x;w.y=h.y;w.ac={st:'home',since:Date.now(),bk:0,wz:''};OCC.clear()}}});fx.push(['ac107','ส่งผู้คนที่หลงทางกลับบ้าน'])}if(lifeBad().length){LIFE.clear();lifeAll();fx.push(['life106','คำนวณขั้นพลังผู้คนใหม่'])}
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(npBad()){NPD();fx.push(['np106','ซ่อมข้อมูลประลองผู้คนในเซฟ'])}if(DL.m&&(!MS.includes(DL.m)||!MD[DLK])){DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;fx.push(['dl107','ยุติการประลองที่ค้าง'])}if(act7Bad().length){W.forEach(w=>{if(grows(w)&&w.ac){const h=homeOf(w);const q=zoneAt(w.x,w.y);if(!(Number.isFinite(w.x)&&Number.isFinite(w.y))||!q||q.id!==w.z||!ACT_N[w.ac.st]||(w.ac.wz&&!NL.PM[w.ac.wz])||(w.ac.tz&&!NL.PM[w.ac.tz])){w.z=h.z;w.x=h.x;w.y=h.y;w.ac={st:'home',since:Date.now(),bk:0,wz:''};OCC.clear()}}});fx.push(['ac107','ส่งผู้คนที่หลงทางกลับบ้าน'])}if(!LF1)life1();if(lifeBad().length){LIFE.clear();lifeAll();fx.push(['life106','คำนวณขั้นพลังผู้คนใหม่'])}
    if(KEYS['S+F6']!=='npcrank'){KEYS['S+F6']='npcrank';fx.push(['key106','คืนปุ่ม Shift F6'])}}catch(e){}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const L=rankAll();if(L.length<500)is.push('อันดับผู้คน: มีเพียง '+L.length+' คน น้อยเกินไป');if(L.some(e=>!Number.isFinite(e.p)||e.p<=0))is.push('อันดับผู้คน: พลังรวมผิด');
    lifeBad().forEach(t=>is.push('ชีวิตผู้คน: '+t));if(!Number.isFinite(myPow()))is.push('อันดับผู้คน: พลังรวมของเจ้าผิด');[0,30,59,61].forEach(s=>{if(!(nPow(s)>0))is.push('อันดับผู้คน: พลังขั้น '+s+' ผิด')})}catch(e){is.push('อันดับผู้คน: ตรวจไม่สำเร็จ '+e)}});
@@ -19027,7 +19049,9 @@ try{(()=>{const AU=()=>PV9.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>PV9.__SFXX189||{}
   let ok=false;L.forEach(x=>{if(e.env(x[0],{g:Math.min(1.2,x[1]),at:x[2],att:.003,rel:.05,bus:'skill'}))ok=true});return ok};
  const LT={};
  const mp=c=>{try{if(REG[c]&&HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
- const hit=(id,k,alt)=>{try{if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
+ /* รอบ 278: สำนักของผู้เล่นคนอื่นบนแผนที่ (รหัส pso_ ตามด้วยเจ้าของ) เป็นอาคารแบบเดียวกับสำนักส่วนตัว ใช้เสียงผนังเดียวกัน เดิมไม่มีในตาราง จึงได้เสียงชนกลางๆ */
+ const WK=id=>!PL[id]&&PL.ps_in&&/^pso_/.test(String(id))?'ps_in':id;
+ const hit=(id,k,alt)=>{try{id=WK(id);if(!PL[id]&&alt&&PL[alt])id=alt;if(!id||!PL[id]){ST.unk++;ST.last='ไม่มีเสียงชนผนังของ '+id;try{sfx('bump')}catch(x){}return false}/* สถานที่ที่ไม่มีข้อมูล (ตัวตรวจรายงาน) ใช้เสียงชนเดิม */
    const now=Date.now();if(now-(LT[id]||0)<300)return true;LT[id]=now;/* ชนรัว: เสียงเดียวต่อ 0.3 วินาที เหมือนเดิม */
    playL(PL[id]);ST.n++;ST.lastId=id;ST.lastK=k||'';mp(CD[id]);return true}catch(e){ST.err++;ST.last=String(e&&e.message||e);return false}};
  const cliff=()=>{try{const p=peakAt(S.x,S.y),n=p&&CL[p.n]?p.n:null;if(!n){const z=zoneAt(S.x,S.y);return hit(z&&z.id,'cliff')}const now=Date.now();if(now-(LT['c:'+n]||0)<300)return true;LT['c:'+n]=now;
@@ -19036,7 +19060,7 @@ try{(()=>{const AU=()=>PV9.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>PV9.__SFXX189||{}
  const pb=()=>fixed('pbump','pb'),cn=()=>fixed('climbno','cn');
  /* เตรียมถอดรหัสล่วงหน้าทุก 2.5 วินาที (ไม่แซงคิวเสียงที่ต้องใช้ทันที): เขตที่ยืนอยู่ อาคารใกล้ตัว ภูเขาที่กำลังปีน เสียงชนคน เสียงปีนไม่ได้ */
  const prep=()=>{try{if(document.hidden||!PV9.__GAME_OK)return;const A=AU(),K=KNo();if(!A.knWant||!K.pack)return;const z=zoneAt(S.x,S.y);if(!z)return;const ids=[z.id];
-   try{SOLID.forEach(s=>{if(s&&s.id&&Math.abs(S.x-(s.x0+s.x1)/2)<45&&Math.abs(S.y-(s.y0+s.y1)/2)<35)ids.push(s.id)})}catch(x){}
+   try{SOLID.forEach(s=>{if(s&&s.id&&Math.abs(S.x-(s.x0+s.x1)/2)<45&&Math.abs(S.y-(s.y0+s.y1)/2)<35)ids.push(WK(s.id))})}catch(x){}
    const W=[];ids.forEach(id=>(PL[id]||[]).forEach(x=>W.push(x[0])));
    try{if(altFix()>0){const p=peakAt(S.x,S.y);if(p&&CL[p.n])CL[p.n].forEach(x=>W.push(x[0]))}}catch(x){}
    (EX.pbump||[]).concat(EX.climbno||[]).forEach(x=>W.push(x[0]));W.forEach(n=>{if(K.url[n]&&!K.buf[n])A.knWant(n)})}catch(e){}};
@@ -19069,7 +19093,7 @@ try{(()=>{const AU=()=>PV9.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>PV9.__SFXX189||{}
    const sg={};let dup=0;Object.keys(PL).forEach(id=>{if(/^mw\d+_/.test(id))return;const s=PL[id].map(e=>e[0]).sort().join('|');if(sg[s])dup++;sg[s]=1});/* รอบ 226: รหัสเสียงชนตามสิ่งที่ชนในโลกปัจจุบัน (mw1_สิ่งที่ชน) ไม่ใช่สถานที่ สิ่งที่เป็นวัสดุเดียวกันใช้เสียงเดียวกันได้ตามที่ผู้บงการเลือก ตัวตรวจ au_bump26 ของโลกปัจจุบันตรวจแทน */if(dup)o.push('เสียงชนผนัง: ชุดเสียงซ้ำกัน '+dup+' แห่ง');
    const cds=Object.values(CD).concat(Object.values(CC));if(new Set(cds).size!==cds.length)o.push('เสียงชนผนัง: รหัสคนรอบตัวซ้ำกัน');if(cds.some(c=>!/^w[bc][a-z0-9]{6}$/.test(c)))o.push('เสียงชนผนัง: รหัสรูปแบบผิด');
    const np=PEAKS.filter(p=>p&&!CL[p.n]);if(np.length)o.push('เสียงชนผนัง: ภูเขาไม่มีเสียงขอบหน้าผา '+np.length+' ลูก เช่น '+np[0].n);
-   const nsol=SOLID.filter(s=>s&&!PL[s.id]);if(nsol.length)o.push('เสียงชนผนัง: อาคารไม่มีเสียงผนังด้านนอก '+nsol.length+' หลัง');
+   const nsol=SOLID.filter(s=>s&&!PL[WK(s.id)]);if(nsol.length)o.push('เสียงชนผนัง: อาคารไม่มีเสียงผนังด้านนอก '+nsol.length+' หลัง');
    let bad=0;const all=[];Object.keys(PL).forEach(id=>PL[id].forEach(e=>{all.push(e[0]);if(!(e[1]>0&&e[1]<=1.2)||!(e[2]>=0&&e[2]<1))bad++}));Object.keys(CL).forEach(k=>CL[k].forEach(e=>all.push(e[0])));(EX.pbump||[]).concat(EX.climbno||[]).forEach(e=>all.push(e[0]));
    if(bad)o.push('เสียงชนผนัง: ความดังหรือเวลาเริ่มผิด '+bad+' จุด');
    const nosrc=[...new Set(all)].filter(n=>!SRC[n]);if(nosrc.length)o.push('เสียงชนผนัง: ไฟล์ไม่มีบันทึกที่มาของเสียง '+nosrc.length+' ไฟล์');
@@ -19101,7 +19125,7 @@ try{(()=>{const AU=()=>PV9.__AUDIO||{},EN=()=>HOOK.eng2,XX=()=>PV9.__SFXX189||{}
    if(roleFix())fx.push(['rf192','เปลี่ยนเสียงถึงยอดเขาและลมบนที่สูงเป็นเสียงลมจริง'])}catch(e){}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{ONCE.v=null;chk().forEach(m=>is.push(m));
   try{const src=String(move);if(!/wbHit\(/.test(src)||!/wbCliff\(/.test(src))is.push('เสียงชนผนัง: การเดิน (move) ไม่ได้เรียกเสียงชนผนังประจำสถานที่');if(!/sfx\('pbump'\)/.test(src))is.push('เสียงชนผนัง: ชนคนยังใช้เสียงชนผนัง')}catch(e){is.push('รอบ 192 ตัวตรวจลึกพัง '+e.message)}});
- PV9.__WB192={hit,cliff,pb,cn,PL,CL,EX,CD,CC,ST,REG,reg,roleFix,prep,chk,once,ROLEFIX,playL};
+ PV9.__WB192={wk:WK,hit,cliff,pb,cn,PL,CL,EX,CD,CC,ST,REG,reg,roleFix,prep,chk,once,ROLEFIX,playL};
 })()}catch(e){console.error('R192',e);try{bugLog('รอบ 192','เสียงชนผนังไม่สำเร็จ: '+e)}catch(x){}}
 /* ===== รอบ 193 (29 พ.ย. 2569 ผู้บงการสั่ง "ทำให้มันเปลี่ยนรหัสได้ เพราะว่าตอนนี้มีแต่คนรหัสตัวเองลืม" และ "ทำให้ซื้อเหมือนบัตรเปลี่ยนชื่อก็ได้"): เปลี่ยนรหัสผ่าน และลืมรหัสผ่าน
    เลือกแบบฟรี ไม่ทำเป็นของที่ต้องซื้อ: 1) คนที่ลืมรหัสเข้าเกมไม่ได้ จึงซื้อของในเกมไม่ได้ ต้องกู้จากหน้าเข้าสู่ระบบ 2) คนที่ยังเข้าเกมได้ ถ้าต้องซื้อ ก็ออกจากระบบแล้วกดลืมรหัสผ่านได้ฟรีอยู่ดี 3) บัญชีที่มีคนอื่นรู้รหัสต้องเปลี่ยนได้ทันที
@@ -31026,9 +31050,12 @@ try{(()=>{
  const pgTxt=ms=>Number.isFinite(ms)&&ms>=0?'ปิง '+Math.max(1,Math.round(ms)):PGNO;
  const pgSay=t=>{PV9.__UIN124=performance.now()+60;say(t,1)};/* คำตอบของปุ่ม อ่านในช่องอ่านด่วนแม้คำตอบมาช้ากว่า 0.45 วินาที */
  const pgMod=()=>{const T=PV9.__TH267;return T&&T.on&&T.m&&typeof T.m.thaiPing==='function'?T.m:null};
+ /* รอบ 273 (ผู้บงการแจ้ง 24 ธ.ค. 2569 10:55 ตอนมีบอทปิง 10 พอบอทออกปิง 60 ถึง 100 ทั้งที่เซิร์ฟเวอร์ว่าง): ไวไฟและเน็ตมือถือพักตัวเองเมื่อไม่มีข้อมูลวิ่ง ครั้งแรกจึงรวมเวลาตื่น
+    ครั้งแรกได้ 30 ถึง 220 วัดซ้ำทันทีอีก 2 ครั้ง บอกค่าที่มากกว่าของสองครั้งนั้น ซึ่งคือปิงตอนเล่นจริงที่ข้อมูลวิ่งตลอด ทุกค่าเป็นเวลาไปกลับที่วัดจริง ไม่มีค่าประมาณ */
+ const pgMore=async(m,a)=>{PG.v=[a];if(!(a>30&&a<220))return a;try{for(let i=0;i<2;i++)PG.v.push(await m.thaiPing(PGWAIT));return Math.max(PG.v[1],PG.v[2])}catch(e){return a}};
  A.ping=function(){if(PG.busy&&Date.now()-PG.t<PGWAIT+1000)return;const m=pgMod();if(!m)return pgSay(PGOFF);
   const n=++PG.n;PG.busy=1;PG.t=Date.now();PG.why='';const w=setTimeout(()=>{if(PG.busy&&PG.n===n)pgSay(PGM)},PGSLOW),end=t=>{clearTimeout(w);if(PG.n!==n)return;PG.busy=0;pgSay(t)};
-  let p;try{p=m.thaiPing(PGWAIT)}catch(e){p=Promise.reject(e)}
+  let p;try{p=m.thaiPing(PGWAIT).then(a=>pgMore(m,a))}catch(e){p=Promise.reject(e)}
   p.then(ms=>{PG.ms=Number.isFinite(ms)?ms:-1;end(pgTxt(ms))},e=>{PG.ms=-1;PG.why=String(e&&e.message||e).slice(0,60);end(/^timeout/.test(PG.why)?PGNO:PGOFF)}).catch(e=>{PG.bad++;PG.busy=0;bugLog('F1',e)})};
  const pgKeys=()=>{(PV9.__GOPEN=PV9.__GOPEN||{}).keys=()=>A.help()};pgKeys();
  /* ข่าว F5 และคู่มือ (คัดลอกแบบรอบ 270 ใน radioSystem.js) ลงหลังข่าวรอบ 270 เรียงเลขให้อยู่บนสุดของรอบเก่า */
@@ -31252,6 +31279,33 @@ try{(()=>{
  CHK.push(()=>{const o=[];try{if(HOOK.insp!==IQ||typeof IQ.world!=='function'||typeof IQ.map!=='function')o.push('ผู้ตรวจระบบ: ตัวตอบหาย');if(IQ.err>3)o.push('ผู้ตรวจระบบ: ตอบผิดพลาด '+IQ.err+' ครั้ง');if(IQ.ix&&IQ.ix.E.length<1500)o.push('ผู้ตรวจระบบ: ดัชนีชื่อไม่ครบ '+IQ.ix.E.length);if(IQ.st&&IQ.bad.length)o.push('ผู้ตรวจระบบ: ตอบคำถามทดสอบผิด '+IQ.bad[0]);}catch(e){o.push('ผู้ตรวจระบบ: ตัวตรวจทำงานพลาด')}return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(HOOK.insp!==IQ){HOOK.insp=IQ;fx.push(['iq272h','ตัวตอบของผู้ตรวจระบบหาย ใส่คืน'])}if(IQ.ix&&IQ.ix.E.length<1500){IQ.ix=null;IQ.q=null;setTimeout(idle,100);fx.push(['iq272x','ดัชนีชื่อของผู้ตรวจระบบไม่ครบ สร้างใหม่'])}if(IQ.err>3){IQ.err=0;IQ.c.clear();IQ.bad=[];fx.push(['iq272e','ล้างข้อผิดพลาดของผู้ตรวจระบบ'])}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{if(nz('ความว่างป่าว')!==nz('ความว่างเปล่า')||nz('อาวุด')!==nz('อาวุธ')||fz('abc','xxabcxx')!==0||fz('abc','xxabxx')!==1)is.push('ผู้ตรวจระบบ: ตัวแปลงคำผิด '+nz('ความว่างป่าว')+' '+nz('ความว่างเปล่า'));if(typeof HOOK.npcAns!=='function')is.push('ผู้ตรวจระบบ: ไม่พบตัวตอบเรื่องสถานที่')}catch(e){is.push('ผู้ตรวจระบบ: ตัวตรวจตอนเริ่มทำงานพลาด '+e.message)}});
+}/* ตัวส่งก้าว stepFast อยู่ใน security-guard.js (ผู้บงการอนุญาตแก้ 24 ธ.ค. 2569 06:01) ตัวตรวจและตัวซ่อมอยู่ที่นี่ตามข้อบังคับโซนหวงห้ามข้อ 7
+   ตัวเลขที่ดู: MP.fly ก้าวที่ส่งแล้วรอคำตอบ MP.stepT เวลาก้าวล่าสุด MP.stepN จำนวนก้าวที่ส่ง MP.stepE จำนวนที่ถูกปฏิเสธ */
+{const mp273=()=>{try{const V=typeof HOOK.vc==='function'?HOOK.vc():null;return V&&V.MP||null}catch(e){return null}};
+ const stuck=M=>!!M&&(M.fly|0)>=8&&Date.now()-(M.stepT||0)>15000,many=M=>!!M&&(M.stepN|0)>50&&(M.stepE|0)>(M.stepN|0)*.2;
+ /* เน็ตหลุด ภาพคนรอบตัวในเครื่องค้างอยู่ แถวของเราในช่องเรดาร์เก่าจึงยังไม่หายจนกว่าจะต่อกลับ ไม่นับเวลา 5 วินาทีของตัวตรวจ ค้างซ้อน ระหว่างหลุดและ 3 วินาทีแรกหลังต่อกลับ (B273-02) */
+ let dn273=0;setInterval(()=>{try{const M=mp273(),T=typeof HOOK.th267==='function'?HOOK.th267():null,n=Date.now();if(!M||!M.left||!T||!T.on)return;if(!T.up)dn273=n;if(n-dn273<3000)Object.keys(M.left).forEach(c=>{if(Number.isFinite(M.left[c])&&n-M.left[c]<60000)M.left[c]=n})}catch(e){}},1000);
+ const TT273='เดินเรียลไทม์ทุกก้าว รอบ 273',GL273=['ทุกก้าวถึงคนรอบตัวทันที วิ่งสวนกันได้ยินครบทุกก้าว','เซิร์ฟเวอร์เริ่มใหม่เมื่อไร ทุกคนได้ยินเสียงกวาด แล้วเล่นต่อได้เลย','กด F1 เช็คปิง ปิงยิ่งน้อย คนอื่นยิ่งได้ยินก้าวของคุณเร็ว'];
+ const old273=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<273},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r272'),get=()=>NEWS.find(n=>n&&n.gd==='r273'),top=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old273(n)?n.id:0));
+ const nPut273=()=>{if(!rdy())return 0;const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-24',c:[C_SYS],gd:'r273',h:'รอบ 273: เดินเรียลไทม์ ทุกก้าวถึงคนอื่นทันที',b:GL273.slice(0,2)});return 1};
+ const gOpen273=()=>menu('คู่มือ '+TT273,GL273.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
+ const gPut273=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r273!==gOpen273){G0.r273=gOpen273;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT273)){GX.push([TT273,GL273.slice()]);f++}return f};
+ CHK.push(()=>{const o=[];try{const M=mp273();if(M&&typeof HOOK.stepNet!=='function')o.push('ออนไลน์: ตัวส่งก้าวเดินหาย');if(stuck(M))o.push('ออนไลน์: ส่งก้าวเดินค้าง '+M.fly+' ก้าว');if(many(M))o.push('ออนไลน์: ก้าวเดินถูกปฏิเสธบ่อย '+M.stepE+' จาก '+M.stepN);const V=PV9.__MW;if(rdy()&&V&&V.started&&Date.now()-V.started>25000){const n=get();if(!n||n.id<=top(n))o.push('รอบ 273: ข่าวรอบ 273 ไม่อยู่บนสุดของรอบเก่า');if(!PV9.__GOPEN||PV9.__GOPEN.r273!==gOpen273)o.push('รอบ 273: คู่มือรอบ 273 หาย')}}catch(e){o.push('รอบ 273: ตัวตรวจก้าวเดินทำงานพลาด')}return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const M=mp273();if(stuck(M)){M.fly=0;M.sent=null;M.lastW=0;fx.push(['sp273f','ส่งก้าวเดินค้าง ล้างแล้วส่งตำแหน่งใหม่'])}if(many(M)){M.stepN=0;M.stepE=0;M.sent=null;fx.push(['sp273e','ก้าวเดินถูกปฏิเสธบ่อย กลับไปส่งตำแหน่งเต็มแล้วเริ่มนับใหม่'])}nPut273();gPut273()});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const q={fly:9,stepT:Date.now()-20000,stepN:100,stepE:30};if(!stuck(q)||!many(q)||stuck({fly:9,stepT:Date.now()})||many({stepN:100,stepE:3}))is.push('รอบ 273: ตัวตรวจก้าวเดินตัดสินผิด')}catch(e){is.push('รอบ 273: ตัวตรวจตอนเริ่มทำงานพลาด')}});
+ setTimeout(()=>{try{nPut273();gPut273()}catch(e){bugLog('ข่าวรอบ 273',e)}},7000);
+}/* ผู้บงการสั่ง 24 ธ.ค. 2569 10:56 และ 10:57 "ให้มันมีเสียงด้วยสิ เหมือนเสียงฉันกด shift f9" "ตอนคุณ reboot"
+   วิธีรู้: ต่อกลับแล้วอ่านหน้าสถานะของเซิร์ฟเวอร์หนึ่งครั้ง (ราว 3 กิโลไบต์) ถ้าเซิร์ฟเวอร์เปิดหลังจากที่เครื่องนี้หลุด แปลว่าเพิ่งเริ่มใหม่ เน็ตของเครื่องตัวเองหลุดจึงเงียบ
+   เปิดมานานเกิน 90 วินาทีไม่บอก เพราะเป็นเรื่องที่ผ่านไปแล้ว (กฎเหล็กข้อ 15) */
+{const BT={re:-1,ok:0,busy:0,n:0,net:0,err:0,b:0,t:Date.now(),iv:0},BTMAX=90;PV9.__BT273=BT;
+ const btNew=(up,now,ok,b)=>Number.isFinite(up)&&Number.isFinite(now)&&ok>0&&up>=0&&up<BTMAX&&now-up*1000>ok-2500&&!(b&&Math.abs(now-up*1000-b)<3000);/* b = เวลาเริ่มของรอบที่บอกไปแล้ว รอบเดิมไม่บอกซ้ำ แม้เน็ตหลุดทันทีหลังรีบูท (B273-07) */
+ const btAsk=async()=>{if(BT.busy)return;BT.busy=1;const ok=BT.ok;try{const T=PV9.__TH267,b=T&&T.m&&typeof T.m.thaiState==='function'?String(T.m.thaiState().base||''):'';if(!b)return;const r=await fetch(b+'/status',{cache:'no-store'}),d=await r.json();
+  if(btNew(d&&d.up,d&&d.now,ok,BT.b)){BT.n++;BT.b=d.now-d.up*1000;snd18('r_lntr_1',.9);say('เซิร์ฟเวอร์เริ่มใหม่แล้ว')}else BT.net++}catch(e){BT.err++}finally{BT.busy=0}};
+ const btTick=()=>{try{BT.t=Date.now();const T=typeof HOOK.th267==='function'?HOOK.th267():null;if(!T||!T.on||!T.up)return;if(BT.re>=0&&T.re!==BT.re)btAsk();BT.re=T.re;const V=typeof HOOK.vc==='function'?HOOK.vc():null;BT.ok=V&&typeof V.srvNow==='function'?V.srvNow():Date.now()}catch(e){BT.err++}};
+ const btOn=()=>{clearInterval(BT.iv);BT.iv=setInterval(btTick,1000)};btOn();setTimeout(()=>{try{HOOK.eng2.want('r_lntr_1')}catch(e){}},9000);/* ถอดรหัสเสียงไว้ก่อน ถึงเวลาแล้วดังทันที */
+ CHK.push(()=>Date.now()-BT.t>20000&&Date.now()-BT.t<600000?['รอบ 273: ตัวฟังว่าเซิร์ฟเวอร์เริ่มใหม่หยุดทำงาน']:[]);
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(Date.now()-BT.t>20000){btOn();btTick();fx.push(['bt273','ตัวฟังว่าเซิร์ฟเวอร์เริ่มใหม่หยุดทำงาน เปิดใหม่แล้ว'])}});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{if(!btNew(5,1e6,993000)||btNew(5000,1e7,9990000)||btNew(120,1e6,8e5)||btNew(30,1e6,995000)||btNew(NaN,1e6,1)||btNew(5,1e6,0)||btNew(8,1e6,993000,991500)||!btNew(5,1e6,993000,9e5))is.push('รอบ 273: ตัวตัดสินว่าเซิร์ฟเวอร์เริ่มใหม่ตัดสินผิด')});
 }/* ต้องเป็นส่วนท้ายของเกม: ค่าเงินที่ระบบอื่นตั้งตอนเริ่ม (เงินตั้งต้น เติมช่องให้เซฟเก่า) นับเป็นยอดตั้งต้น ไม่ใช่รายการ */
 try{mlBoot(0);mlTimer()}catch(e){ML.err++;ML.on=0;try{bugLog('สมุดบัญชีเงิน','เปิดไม่สำเร็จ '+((e&&e.message)||e))}catch(x){}}
 {const tol=v=>1e-6+Math.abs(v)*1e-9,N='สมุดบัญชีเงิน',off=()=>{ML.on=0;try{clearInterval(ML.iv)}catch(e){}};let lastG=Date.now();
