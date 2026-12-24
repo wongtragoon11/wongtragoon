@@ -11,9 +11,13 @@
   "src/game/security-guard.js",
   "tools/power-tables.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "server/src/fight.js"
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/src/fight.js",
+  "src/game/update-why.txt",
+  "tools/gate.js"
  ],
- "t": 1798150444731,
+ "t": 1798150637205,
  "branch": "round304",
  "sha": "f2a4e1fa1167"
 }
