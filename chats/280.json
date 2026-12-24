@@ -39,9 +39,11 @@
   "tools/tests-r209/r281/t_boss281.js",
   "tools/tests-r209/r281/t_reset281.js",
   "src/modern/systems/audioSystem.js",
-  "tools/tests-r209/r265/t_car265.js"
+  "tools/tests-r209/ffb/harness.js",
+  "tools/tests-r209/r265/t_car265.js",
+  "tools/tests-r209/r279/t_why279.js"
  ],
  "doing": "มาช่วยแชตอื่น: รวมงานรอบ 274 276 277 279 เข้าด้วยกันในสาขา round280 หาจุดชนและจับผิดโค้ด (ไม่ส่งเข้า main) และเก็บเรื่องค้างของรอบ 276",
  "state": "on",
- "t": 1798097620567
+ "t": 1798097687322
 }
