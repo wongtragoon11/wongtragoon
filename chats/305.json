@@ -12,11 +12,13 @@
   "server/src/watch.js",
   "server/test/t_power305.js",
   "tools/realm-tables.js",
+  "server/rules/power-book-rules.js",
+  "server/src/power-book.js",
   "server/test/t_guard278.js",
   "tools/gate.js",
   "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798154450363,
+ "t": 1798156662918,
  "branch": "round305",
  "sha": "9d4d84a2ae28"
 }
