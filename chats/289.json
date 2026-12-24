@@ -2,6 +2,20 @@
  "r": "289",
  "doing": "สมุดเงินและสมุดของ ขั้นถัดไป: เติมกติกาที่ยังตกหล่น และเตรียมให้เซิร์ฟเวอร์ตัดสินจริง (ปิดไว้ก่อน)",
  "state": "on",
- "files": [],
- "t": 1798108373121
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "tools/board.js",
+  "tools/gate-cloud.js",
+  "tools/gate-need.js",
+  "tools/gate-try.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r201/lib.js",
+  "tools/tests-r209/r251/t_reg251.js",
+  "tools/tests-r209/r289/t_lock289.js"
+ ],
+ "t": 1798112233829,
+ "branch": "round289",
+ "sha": "ef6e0686379e"
 }
