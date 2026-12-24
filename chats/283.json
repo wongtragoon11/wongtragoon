@@ -41,6 +41,7 @@
   "server/test/t_money278.js",
   "server/test/t_seal283.js",
   "server/test/t_side283.js",
+  "server/test/t_srv267.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/game-core.js",
@@ -82,6 +83,7 @@
   "tools/tests-r209/p197.js",
   "tools/tests-r209/r236/.gitignore",
   "tools/tests-r209/r251/t_reg251.js",
+  "tools/tests-r209/r253/t_data253.js",
   "tools/tests-r209/r255/t_fix255.js",
   "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r267/thmode.js",
@@ -96,7 +98,7 @@
   "tools/tests-r209/r281/t_reset281.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798100604673,
+ "t": 1798101488147,
  "branch": "round283",
- "sha": "caecbfd933c2"
+ "sha": "136db8073b57"
 }
