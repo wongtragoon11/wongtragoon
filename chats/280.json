@@ -28,9 +28,18 @@
   "tools/precheck.js",
   "tools/tests-r209/r251/t_reg251.js",
   "tools/tests-r209/r274/m_net274.js",
-  "tools/tests-r209/r274/t_net274.js"
+  "tools/tests-r209/r274/t_net274.js",
+  "src/game/combat-system.js",
+  "src/game/game-core.js",
+  "src/game/sect-npc-system.js",
+  "src/game/update-why.txt",
+  "src/game/world-system.js",
+  "tools/tests-r209/p197.js",
+  "tools/tests-r209/r255/t_fix255.js",
+  "tools/tests-r209/r281/t_boss281.js",
+  "tools/tests-r209/r281/t_reset281.js"
  ],
  "doing": "มาช่วยแชตอื่น: รวมงานรอบ 274 276 277 279 เข้าด้วยกันในสาขา round280 หาจุดชนและจับผิดโค้ด (ไม่ส่งเข้า main) และเก็บเรื่องค้างของรอบ 276",
  "state": "on",
- "t": 1798095907303
+ "t": 1798095965736
 }
