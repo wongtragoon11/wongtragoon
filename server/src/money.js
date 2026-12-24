@@ -116,7 +116,8 @@ class Money {
   }
   keep(uid, S, now) { this.q.setBal.run(uid, S.ep, S.n, JSON.stringify(this.pack(S)), JSON.stringify(S.b), JSON.stringify(S.agg), S.aggT, S.st, S.h, S.first, now); this.st.set(uid, S); }
   block(uid, S, B, x, m, now, past) {
-    const K = this.K, seen = this.q.ep.get(uid, B.ep), last = seen ? seen.n : 0; if (seen && B.n <= last) return S; // รับแล้ว หรือเซฟเก่ามาทีหลัง
+    const K = this.K, seen = this.q.ep.get(uid, B.ep); let last = seen ? seen.n : 0; if (seen && B.n <= last) return S; // รับแล้ว หรือเซฟเก่ามาทีหลัง
+    if (!S && !past) { const e = B.L[0], from = e ? e.n - (e.w.startsWith('zc') ? Math.max(1, +e.w.split(',')[1] || 1) : 1) : B.n; if (from > 0) { const u = K.zero(); for (const z of B.L) K.add(u, z.d); B.op = K.diff(B.b, u); last = from; } } // เพิ่งเห็นบัญชีนี้ครั้งแรกตอนเขาเล่นอยู่แล้ว (สมุดเพิ่งเปิดบนเซิร์ฟเวอร์ รายการต้นรอบเซิร์ฟเวอร์รับไปตั้งแต่ก่อนมีสมุด เกมจึงไม่ส่งซ้ำ) เริ่มยอดตั้งต้นจากตรงนี้ ไม่ใช่รายการหาย (B284-07 เครื่องจริงนับผิด 8 คนตอนเปิดครั้งแรก)
     if (!S) { if (past) return S; S = { ep: B.ep, n: 0, op: B.op, b: K.copy(B.op), agg: {}, aggT: 0, st: 0, h: '', first: now }; this.mark(m, 'uid'); this.row(uid, S, B.ep, 0, 'open', B.op, 1, '', now); }
     const cur = S.ep === B.ep; let base = seen ? JSON.parse(seen.b) : B.op; if (past && !cur) { this.mark(m, 'late'); this.q.setEp.run(uid, B.ep, B.n, JSON.stringify(B.b), now); return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุดแล้ว ยอดของมันอยู่ในยอดตั้งต้นของรอบถัดมาแล้ว
     if (seen && !past && !cur) { this.fold(uid, S, now); this.row(uid, S, B.ep, 0, 'fork', K.diff(base, S.b), 1, 'fork', now); this.mark(m, 'fork'); S.ep = B.ep; S.n = last; S.op = B.op; S.b = K.copy(base); } // สองเครื่องสลับกันเซฟ: เซฟกลับไปต่อจากสายของเครื่องก่อน จดส่วนต่างไว้ บัญชียังไล่ได้

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="จดของทุกชิ้นที่เข้าออกกระเป๋า ถ้าข้อมูลกระเป๋าเสียคืนของได้ครบ">
-<meta name="ipo-build" content="1798105592092">
+<meta name="ipo-build" content="1798105945673">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <link rel="icon" href="data:,">
@@ -31371,8 +31371,9 @@ try{(()=>{
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{if(!btNew(5,1e6,993000)||btNew(5000,1e7,9990000)||btNew(120,1e6,8e5)||btNew(30,1e6,995000)||btNew(NaN,1e6,1)||btNew(5,1e6,0)||btNew(8,1e6,993000,991500)||!btNew(5,1e6,993000,9e5))is.push('รอบ 273: ตัวตัดสินว่าเซิร์ฟเวอร์เริ่มใหม่ตัดสินผิด')});
 }/* ต้องเป็นส่วนท้ายของเกม: ค่าเงินที่ระบบอื่นตั้งตอนเริ่ม (เงินตั้งต้น เติมช่องให้เซฟเก่า) นับเป็นยอดตั้งต้น ไม่ใช่รายการ */
 try{mlBoot(0);mlTimer()}catch(e){ML.err++;ML.on=0;try{bugLog('สมุดบัญชีเงิน','เปิดไม่สำเร็จ '+((e&&e.message)||e))}catch(x){}}
-{const tol=v=>1e-6+Math.abs(v)*1e-9,N='สมุดบัญชีเงิน',off=()=>{ML.on=0;try{clearInterval(ML.iv)}catch(e){}};let lastG=Date.now();
- grd({id:'led_on',n:N,off,chk:()=>{const now=Date.now(),gap=now-lastG;lastG=now;if(!ML.on)return 'ไม่ได้เปิด';if(gap>8000)return '';/* ทั้งหน้าเกมหยุดไปพร้อมกัน (เช็คลิสต์ข้อ 42) ไม่ใช่ตัวนับของสมุดบัญชีเสีย */return now-ML.tick>12000?'ตัวนับหยุดเดิน':''},fix:()=>{if(!ML.on)mlBoot(1);mlTimer()}});
+{const tol=v=>1e-6+Math.abs(v)*1e-9,N='สมุดบัญชีเงิน',off=()=>{ML.on=0;try{clearInterval(ML.iv)}catch(e){}};let lastG=Date.now(),wakeT=0;
+ /* ทั้งหน้าเกมหยุดไปพร้อมกัน (เช็คลิสต์ข้อ 42) ไม่ใช่ตัวนับของสมุดบัญชีเสีย พับจอแล้วเบราว์เซอร์ปลุกนาทีละครั้ง ตัวตรวจถูกเรียกหลายครั้งในการปลุกครั้งเดียวก่อนตัวนับได้เดิน จึงเริ่มนับ 12 วินาทีใหม่จากตอนที่หน้าเกมตื่น (B284-08) */
+ grd({id:'led_on',n:N,off,chk:()=>{const now=Date.now();if(now-lastG>8000)wakeT=now;lastG=now;return !ML.on?'ไม่ได้เปิด':now-Math.max(ML.tick,wakeT)>12000?'ตัวนับหยุดเดิน':''},fix:()=>{if(!ML.on)mlBoot(1);mlTimer()}});
  grd({id:'led_form',n:N,off,chk:()=>{const ok7=a=>Array.isArray(a)&&a.length===7&&a.every(mlOk);if(!ML.on)return '';if(typeof ML.ep!=='string'||!/^[a-z0-9]{6,16}$/.test(ML.ep)||!Number.isInteger(ML.n)||ML.n<0||!ok7(ML.op)||!ok7(ML.b)||!Array.isArray(ML.q)||!Array.isArray(ML.prev)||!Array.isArray(ML.sv)||!Array.isArray(ML.s)||ML.s.length!==7)return 'โครงเสีย';
    if(ML.q.length>MLCAP+1)return 'รายการค้างเกินเพดาน';let p=0;for(const e of ML.q){if(!e||!Number.isInteger(e.n)||e.n<=p||e.n>ML.n||typeof e.w!=='string'||!Array.isArray(e.d)||!e.d.every(x=>x&&x[0]>=0&&x[0]<7&&Number.isFinite(x[1])))return 'รายการเสีย';p=e.n}return ''},fix:()=>{if(!Array.isArray(ML.b)||ML.b.length!==7)ML.b=[0,0,0,0,0,0,0];mlBoot(1)}});
  grd({id:'led_sum',n:N,off,chk:()=>{if(!ML.on)return '';const i=ML.b.findIndex((v,k)=>Math.abs(ML.op[k]+ML.s[k]-v)>tol(v)*Math.max(1,ML.rec));return i<0?'':'ยอด'+MLN[i]+'ไม่ลงตัว'},fix:()=>mlBoot(1)});

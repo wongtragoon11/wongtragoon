@@ -19,7 +19,7 @@ for (const f of fs.readdirSync(R + '/src/game').filter(x => x.endsWith('.js'))) 
 const CUR = new Set(['coin', 'gold', 'sm', 'sh', 'sx', 'cash']), nm = n => !n ? '' : n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' ? nm(n.object) + '.' + (n.computed ? '[' + (n.property.type === 'Literal' ? n.property.value : '?') + ']' : n.property.name) : '(' + n.type + ')';
 const bad = [], codes = {}, icodes = {}, sites = {}; let sum = 0, pays = 0;
 // รหัสจากข้อความแรกของ mny หรือ why: อ่านได้เฉพาะส่วนหน้าที่เป็นข้อความตรงๆ จนถึงจุลภาค
-const lead = n => { if (!n) return ''; if (n.type === 'Literal') return String(n.value); if (n.type === 'TemplateLiteral') return n.quasis[0].value.cooked; if (n.type === 'BinaryExpression') return lead(n.left); if (n.type === 'ConditionalExpression') return lead(n.consequent) + '\n' + lead(n.alternate); if (n.type === 'LogicalExpression') return lead(n.right); return ''; };
+const lead = n => { if (!n) return ''; if (n.type === 'Literal') return String(n.value); if (n.type === 'TemplateLiteral') return n.quasis[0].value.cooked; if (n.type === 'BinaryExpression') return lead(n.left); if (n.type === 'ConditionalExpression') return lead(n.consequent) + '\n' + lead(n.alternate); if (n.type === 'LogicalExpression') return lead(n.right); if (n.type === 'ArrowFunctionExpression') return lead(n.body); /* เหตุที่คิดหลังทำเสร็จ เช่น จำนวนที่ขายได้จริง */ return ''; };
 for (const p of parts) {
   const code = '(async function(){' + p.text + '\n})'; let ast; try { ast = acorn.parse(code, { ecmaVersion: 2024, sourceType: 'script', locations: true, allowReturnOutsideFunction: true }); } catch (e) { if (!p.raw) bad.push(p.file + ' อ่านโค้ดไม่ได้ ' + e.message); continue; }
   const st = [], isFn = n => /Function/.test(n.type);
