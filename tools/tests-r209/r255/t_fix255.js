@@ -66,9 +66,9 @@ const { pick, badSay } = require('../r218/lib218');
   let n2 = null, d2 = null; const skip = [n1];
   for (let k = 0; k < 6 && n1; k++) { n2 = await startDuel(skip); if (!n2) break; d2 = await ev("({atk:MD.dl106.atk,def:MD.dl106.def})"); if (d2.atk !== d1.atk || d2.def !== d1.def) break;
     await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);if(m)window.__DL106.end(m);return 1})()"); await sleep(500); await A.play(); skip.push(n2); n2 = null }
-  for (let i = 0; i < 16 && n2; i++) { await full(); await sleep(1000) }
-  const a2 = n2 && await ev("({on:window.__DL106.on(),atk:MD.dl106&&MD.dl106.atk,def:MD.dl106&&MD.dl106.def})");
-  T('ง4 ประลองรอบสองกับคนที่ฝีมือต่างกัน ผ่านไป 16 วินาที ค่ายังเป็นของคนใหม่ ไม่ถูกเปลี่ยนเป็นค่าของคู่ประลองคนแรก', !!n2 && a2 && a2.on && a2.atk === d2.atk && a2.def === d2.def, { n1, n2, d1, d2, a2 });
+  const t0e = await A.mark(); for (let i = 0; i < 16 && n2; i++) { await full(); await sleep(1000) }
+  const a2 = n2 && await ev("({on:window.__DL106.on(),atk:MD.dl106&&MD.dl106.atk,def:MD.dl106&&MD.dl106.def})"); const yt = a2 && a2.on ? [] : (await A.says(t0e)).map(String).slice(-6), po = await ev("(()=>{const m=MS.find(q=>q.k==='dl106');return {x:S.x,y:S.y,z:(zoneAt(S.x,S.y)||{}).id,hp:Math.round(S.hp),mhp:mhp(),m:m?[m.x,m.y,m.z]:null}})()"); /* รอบ 273: จบก่อนเวลาแล้วพิมพ์เหตุ */
+  T('ง4 ประลองรอบสองกับคนที่ฝีมือต่างกัน ผ่านไป 16 วินาที ค่ายังเป็นของคนใหม่ ไม่ถูกเปลี่ยนเป็นค่าของคู่ประลองคนแรก', !!n2 && a2 && a2.on && a2.atk === d2.atk && a2.def === d2.def, { n1, n2, d1, d2, a2, yt, po });
   await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);if(m)window.__DL106.end(m);return 1})()"); await sleep(600); await A.play();
   T('ง5 จบการประลองแล้ว ข้อมูลคู่ประลองถูกลบ ตัวตรวจเบื้องหลังไม่มีคำแจ้ง', await ev("(!window.__DL106.on()&&!MD.dl106&&!MS.some(q=>q.k==='dl106'&&!q.dead))") && (await lines()).length === 0, await lines());
 

@@ -84,14 +84,14 @@
 /* ผู้บงการสั่ง 24 ธ.ค. 2569 10:56 และ 10:57 "ให้มันมีเสียงด้วยสิ เหมือนเสียงฉันกด shift f9" "ตอนคุณ reboot"
    วิธีรู้: ต่อกลับแล้วอ่านหน้าสถานะของเซิร์ฟเวอร์หนึ่งครั้ง (ราว 3 กิโลไบต์) ถ้าเซิร์ฟเวอร์เปิดหลังจากที่เครื่องนี้หลุด แปลว่าเพิ่งเริ่มใหม่ เน็ตของเครื่องตัวเองหลุดจึงเงียบ
    เปิดมานานเกิน 90 วินาทีไม่บอก เพราะเป็นเรื่องที่ผ่านไปแล้ว (กฎเหล็กข้อ 15) */
-{const BT={re:-1,ok:0,busy:0,n:0,net:0,err:0,t:Date.now(),iv:0},BTMAX=90;window.__BT273=BT;
- const btNew=(up,now,ok)=>Number.isFinite(up)&&Number.isFinite(now)&&ok>0&&up>=0&&up<BTMAX&&now-up*1000>ok-2500;
+{const BT={re:-1,ok:0,busy:0,n:0,net:0,err:0,b:0,t:Date.now(),iv:0},BTMAX=90;window.__BT273=BT;
+ const btNew=(up,now,ok,b)=>Number.isFinite(up)&&Number.isFinite(now)&&ok>0&&up>=0&&up<BTMAX&&now-up*1000>ok-2500&&!(b&&Math.abs(now-up*1000-b)<3000);/* b = เวลาเริ่มของรอบที่บอกไปแล้ว รอบเดิมไม่บอกซ้ำ แม้เน็ตหลุดทันทีหลังรีบูท (B273-07) */
  const btAsk=async()=>{if(BT.busy)return;BT.busy=1;const ok=BT.ok;try{const T=window.__TH267,b=T&&T.m&&typeof T.m.thaiState==='function'?String(T.m.thaiState().base||''):'';if(!b)return;const r=await fetch(b+'/status',{cache:'no-store'}),d=await r.json();
-  if(btNew(d&&d.up,d&&d.now,ok)){BT.n++;snd18('r_lntr_1',.9);say('เซิร์ฟเวอร์เริ่มใหม่แล้ว')}else BT.net++}catch(e){BT.err++}finally{BT.busy=0}};
+  if(btNew(d&&d.up,d&&d.now,ok,BT.b)){BT.n++;BT.b=d.now-d.up*1000;snd18('r_lntr_1',.9);say('เซิร์ฟเวอร์เริ่มใหม่แล้ว')}else BT.net++}catch(e){BT.err++}finally{BT.busy=0}};
  const btTick=()=>{try{BT.t=Date.now();const T=typeof HOOK.th267==='function'?HOOK.th267():null;if(!T||!T.on||!T.up)return;if(BT.re>=0&&T.re!==BT.re)btAsk();BT.re=T.re;const V=typeof HOOK.vc==='function'?HOOK.vc():null;BT.ok=V&&typeof V.srvNow==='function'?V.srvNow():Date.now()}catch(e){BT.err++}};
  const btOn=()=>{clearInterval(BT.iv);BT.iv=setInterval(btTick,1000)};btOn();setTimeout(()=>{try{HOOK.eng2.want('r_lntr_1')}catch(e){}},9000);/* ถอดรหัสเสียงไว้ก่อน ถึงเวลาแล้วดังทันที */
  CHK.push(()=>Date.now()-BT.t>20000&&Date.now()-BT.t<600000?['รอบ 273: ตัวฟังว่าเซิร์ฟเวอร์เริ่มใหม่หยุดทำงาน']:[]);
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(Date.now()-BT.t>20000){btOn();btTick();fx.push(['bt273','ตัวฟังว่าเซิร์ฟเวอร์เริ่มใหม่หยุดทำงาน เปิดใหม่แล้ว'])}});
- (window.__R5DGH=window.__R5DGH||[]).push(is=>{if(!btNew(5,1e6,993000)||btNew(5000,1e7,9990000)||btNew(120,1e6,8e5)||btNew(30,1e6,995000)||btNew(NaN,1e6,1)||btNew(5,1e6,0))is.push('รอบ 273: ตัวตัดสินว่าเซิร์ฟเวอร์เริ่มใหม่ตัดสินผิด')});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{if(!btNew(5,1e6,993000)||btNew(5000,1e7,9990000)||btNew(120,1e6,8e5)||btNew(30,1e6,995000)||btNew(NaN,1e6,1)||btNew(5,1e6,0)||btNew(8,1e6,993000,991500)||!btNew(5,1e6,993000,9e5))is.push('รอบ 273: ตัวตัดสินว่าเซิร์ฟเวอร์เริ่มใหม่ตัดสินผิด')});
 }
 //#endregion [game 002840]
