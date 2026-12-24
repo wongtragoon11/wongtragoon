@@ -17,9 +17,10 @@
   "tools/guards.js",
   "tools/precheck.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "src/game/sect-npc-system.js"
+  "src/game/sect-npc-system.js",
+  "tools/tests-r209/r295/t_crowd295.js"
  ],
- "t": 1798129612562,
+ "t": 1798129686704,
  "branch": "round295",
  "sha": "abe18af2b6a2"
 }
