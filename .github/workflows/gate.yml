@@ -33,7 +33,7 @@ jobs:
           sudo mkdir -p /home/claude /opt/npm-tools && sudo chown "$USER" /home/claude /opt/npm-tools
           ln -s "$GITHUB_WORKSPACE" /home/claude/wongtragoon
           node tools/gate.js --part ${{ matrix.part }}/10 --list | tee "$RUNNER_TEMP/list.txt"
-          npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0
+          npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
           if grep -Eq 'r236/|precheck' "$RUNNER_TEMP/list.txt"; then npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error; fi
           if grep -Eq 't_amb242|precheck' "$RUNNER_TEMP/list.txt"; then command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }; fi
           google-chrome --version; node --version; nproc; date
