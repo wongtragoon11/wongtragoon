@@ -221,9 +221,9 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 9 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระบบตรวจสอบบักอัตโนมัติตลอดเวลา + ซ่อมแซมข้อมูลเสียอัตโนมัติ (กด Shift+F8 ดูรายงาน) ===== */
 {const ER=window.__ERRS=window.__ERRS||[];let lastE=0,nE=0,nF=0;const lastFix={};let SELF=[];
- const rec=m=>{ER.push(new Date().toTimeString().slice(0,8)+' '+m);if(ER.length>50)ER.shift();nE++;bugLog('ข้อผิดพลาด',m);if(Date.now()-lastE>20000){lastE=Date.now();(isGM()&&say('[ผู้พัฒนา] ข้อผิดพลาด: '+String(m).slice(0,160)+' (เกมยังเล่นต่อได้ กด Shift+F8 ดูรายงาน)',1))}};
+ const rec=m=>{ER.push(new Date().toTimeString().slice(0,8)+' '+m);if(ER.length>50)ER.shift();nE++;bugLog('ข้อผิดพลาด',m);if(Date.now()-lastE>20000){lastE=Date.now();(isGM()&&devNote('ข้อผิดพลาดในเครื่องนี้: '+String(m).slice(0,160)))}};
  if(window.addEventListener){window.addEventListener('error',e=>rec('error: '+(e&&e.message)));window.addEventListener('unhandledrejection',e=>rec('promise: '+((e&&e.reason&&e.reason.message)||(e&&e.reason))))}
- const fx=(k,m)=>{nF++;if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&say('ตรวจระบบ: '+m+' (แก้ไขอัตโนมัติแล้ว)',1))}};
+ const fx=(k,m)=>{nF++;if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&devNote('ซ่อมเองแล้วในเครื่องนี้: '+m))}};
  const fin=v=>typeof v==='number'&&isFinite(v);
  function watchdog(){
   if(!Number.isInteger(S.step)||S.step<0||S.step>=R.length){const g=xpgGood(0);xpg('zf',()=>{S.step=g===null?Math.max(0,Math.min(R.length-1,Math.floor(+S.step)||0)):g});fx('step','ขั้นพลังผิดปกติ')}/* รอบ 286: ขั้นพลังที่เสีย คืนจากสมุดความก้าวหน้า เดิมกลายเป็นขั้นแรก */
@@ -298,7 +298,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
       if(i<G.length){rest();return}
       if(re.length){p1=is.map(nk);is=[];todo=re.slice();setTimeout(step,6000);return}}
     else{do{one(todo.shift())}while(todo.length&&performance.now()-a<50);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
-    window.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+    window.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())devNote('ตรวจตอนเริ่มเกม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด เรื่องแรก '+SELF[0])}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
  {let c=0;CHK.push(()=>window.__SC277||++c<=40?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 40 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  window.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});window.__WD=watchdog}
 
@@ -376,7 +376,7 @@ try{
  function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}
   const fresh=[];o.forEach(m0=>{const m=String(m0).replace(/\d[\d,.]*/g,'#');if(!BG.issues[m]){BG.issues[m]={n:0,t:Date.now(),x:String(m0)};fresh.push(String(m0))}BG.issues[m].n++;BG.issues[m].last=Date.now();BG.issues[m].x=String(m0)});
   if(fresh.length){try{(window.__ERRS=window.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' ตรวจเบื้องหลัง: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1):''));console.error('BG',fresh.slice(0,3).join(' | '))}catch(e){}
-   const now=Date.now();if(!BG.said||now-BG.said>600000){BG.said=now;(isGM()&&say('ระบบตรวจเบื้องหลังพบความผิดปกติใหม่ '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1)+' เรื่อง':'')+' กด Shift+F8 ดูรายงาน',1))}}}
+   const now=Date.now();if(!BG.said||now-BG.said>600000){BG.said=now;(isGM()&&devNote('ตรวจเบื้องหลังในเครื่องนี้: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1)+' เรื่อง':'')))}}}
  BGT.start=()=>{try{clearInterval(BGT.iv)}catch(e){}BGT.iv=setInterval(()=>{try{bgRound()}catch(e){}},250);BGT.last=Date.now()};BGT.start();
  /* รอบ 168: ไม่ตรวจครบรวดเดียวตอนเริ่ม (เดิมหลัง 2.5 วินาที ฟ้องของที่ระบบอื่นกำลังสร้าง และกระตุก) ตัวตรวจทีละช่วงเริ่มหลังเกมโหลดเสร็จ 4.5 วินาที ครบทุกตัวในไม่กี่วินาที */
  /* รายงาน Shift+F8 ต่อท้ายรายงานเดิม */
@@ -690,25 +690,30 @@ try{(()=>{/* ===== รอบที่ 58 (12 พ.ย. 2569): ตัวตรว�
  const norm=s=>String(s||'').replace(/[\d,.]+/g,'#').replace(/\s+/g,' ').trim().slice(0,90);
  async function loadAll(){const V=mp();if(!V)throw new Error('ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์');const sn=await V.MP.rt.get(V.MP.rt.ref(V.MP.rdb,'devdiag'));const L=[];sn.forEach(us=>{us.forEach(ds=>{const v=ds.val();if(v&&typeof v==='object')L.push(Object.assign({uid:us.key},v))})});return L.sort((a,b)=>(b.t||0)-(a.t||0))}
  const ago=t=>{const m=Math.max(0,Math.round((Date.now()-(+t||0))/60000));return m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชั่วโมงที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
- /* รอบ 177: แจ้งผู้พัฒนาเองเมื่อมีผู้เล่นเซฟไม่ขึ้น (ล็อกอยู่ หรือส่งไม่สำเร็จเกิน 10 นาที) ทุก 3 นาทีตอนผู้พัฒนาอยู่ในเกม เครื่องเดียวกันแจ้งซ้ำได้ทุก 30 นาที */
+ /* รอบ 292 (กฎเหล็กข้อ 32): เซิร์ฟเวอร์เป็นคนตรวจเซฟที่ไม่ขึ้นแล้วซ่อมเอง (server/src/watch.js) ที่นี่เหลือแค่หยิบเรื่องที่เซิร์ฟเวอร์พบแถวเดียว มาเก็บเงียบให้ผู้พัฒนาอ่านเองทุก 3 นาที ไม่พูด
+    เดิม (รอบ 177) เครื่องผู้พัฒนาโหลดรายงานของทุกเครื่องทุก 3 นาทีแล้วพูดว่าเซฟมีปัญหา และฟ้องเท็จทุกครั้งที่ผู้เล่นย้ายไปเล่นอีกเครื่อง เพราะรายงานครั้งสุดท้ายของเครื่องเก่าบอกว่าล็อกเสมอ (B292-01) */
  const GMA={seen:{},n:0,err:0,t:0};window.__GMA177=GMA;
- const gmaBad=r=>{const s=r&&r.s;return !!(s&&Date.now()-(+r.t||0)<900000&&(s.lock||s.hl==='stuck'||(typeof s.bh==='number'&&(s.bh>600||s.bh<0))))};/* รอบ 178: ไม่แจ้งเครื่องที่ยืนนิ่งไม่มีอะไรต้องส่ง */
- setInterval(async()=>{try{if(typeof isGM!=='function'||!isGM()||!mp())return;GMA.t=Date.now();const L=await loadAll(),now=Date.now();
-  L.filter(gmaBad).forEach(r=>{const k=r.uid+'|'+r.d;if(now-(GMA.seen[k]||0)<1800000)return;GMA.seen[k]=now;GMA.n++;say('[ผู้พัฒนา] เซฟมีปัญหา: '+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+svLine(r.s||{})+' ดูละเอียดที่ F8 รายงานรายเครื่อง',1)});
-  Object.keys(GMA.seen).forEach(k=>{if(now-GMA.seen[k]>7200000)delete GMA.seen[k]})}catch(e){GMA.err++}},180000);
- CHK.push(()=>{const o=[];try{if(GMA.err>20)o.push('แจ้งเตือนเซฟผู้เล่น: โหลดรายงานพลาด '+GMA.err+' ครั้ง');if(Object.keys(GMA.seen).length>500)o.push('แจ้งเตือนเซฟผู้เล่น: รายการจำยาวเกิน')}catch(e){}return o});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(GMA.err>20){GMA.err=0;fx.push(['gma177','ล้างตัวนับแจ้งเตือนเซฟ'])}if(Object.keys(GMA.seen).length>500){GMA.seen={};fx.push(['gma177b','ล้างรายการแจ้งเตือนเซฟ'])}}catch(e){}});
+ GMA.go=async()=>{try{if(typeof isGM!=='function'||!isGM())return 0;const V=mp();if(!V)return 0;GMA.t=Date.now();const r=(await V.MP.rt.get(V.MP.rt.ref(V.MP.rdb,'devdiag/'+V.MP.auth.currentUser.uid+'/thaiserver'))).val(),now=Date.now();let n=0;
+  if(r&&typeof r==='object'&&now-(+r.t||0)<3600000)Object.values(r.p||{}).slice(0,20).forEach(p=>{const m=String(p).slice(0,140),k=m.replace(/[\d.,]+/g,'#');if(now-(GMA.seen[k]||0)<1800000)return;GMA.seen[k]=now;GMA.n++;n++;devNote('เซิร์ฟเวอร์: '+m)});
+  Object.keys(GMA.seen).forEach(k=>{if(now-GMA.seen[k]>7200000)delete GMA.seen[k]});return n}catch(e){GMA.err++;return 0}};
+ setInterval(()=>{GMA.go()},180000);
+ CHK.push(()=>{const o=[];try{if(GMA.err>20)o.push('เรื่องจากเซิร์ฟเวอร์: อ่านไม่ได้ '+GMA.err+' ครั้ง');if(Object.keys(GMA.seen).length>500)o.push('เรื่องจากเซิร์ฟเวอร์: รายการจำยาวเกิน')}catch(e){}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(GMA.err>20){GMA.err=0;fx.push(['gma177','ล้างตัวนับเรื่องจากเซิร์ฟเวอร์'])}if(Object.keys(GMA.seen).length>500){GMA.seen={};fx.push(['gma177b','ล้างรายการเรื่องจากเซิร์ฟเวอร์'])}}catch(e){}});
  async function gmDevices(){if(!isGM())return say('เฉพาะผู้พัฒนา');say('กำลังโหลดรายงานทุกเครื่อง');let L;try{L=await loadAll()}catch(e){return say('โหลดรายงานไม่ได้ '+((e&&(e.code||e.message))||e)+' ถ้าเป็น permission denied ต้องเพิ่มกฎ devdiag ใน Realtime Database ก่อน')}
   if(!L.length)return say('ยังไม่มีเครื่องไหนส่งรายงาน');const bad=L.filter(r=>(r.p&&r.p.length)||(r.x&&r.x.length));
   menu('รายงานรายเครื่อง '+L.length+' เครื่อง มีปัญหา '+bad.length+' เครื่อง',[{t:'สรุปการเซฟขึ้นเซิร์ฟเวอร์ทุกเครื่อง เครื่องที่มีปัญหาขึ้นก่อน',svs:1},{t:'สรุปอาการ แต่ละอาการเกิดกับกี่เครื่อง เครื่องไหนบ้าง',sum:1}].concat(L.map(r=>{const e=r.e||{};return{t:(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' ปัญหา '+((r.p||[]).length)+' ข้อผิดพลาด '+((r.x||[]).length)+' ส่งเมื่อ '+ago(r.t),r}})),{ent:x=>{
-   if(x.svs){const R3=L.filter(r=>r.s&&r.s.ok!==undefined&&Date.now()-(+r.t||0)<86400000).sort((a,b)=>svBad(b)-svBad(a));const nb=R3.filter(r=>svBad(r)>0).length;if(!R3.length)return say('ยังไม่มีเครื่องรุ่นใหม่ส่งรายงานการเซฟในวันนี้ รอผู้เล่นเข้าเกมรุ่นใหม่ก่อน');
-    return menu('การเซฟ '+R3.length+' เครื่องที่ส่งรายงานใน 24 ชั่วโมง มีปัญหา '+nb+' เครื่อง',R3.map(r=>{const e=r.e||{};return{t:(svBad(r)>0?'มีปัญหา ':'ปกติ ')+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' '+svLine(r.s||{})+' ส่งรายงาน '+ago(r.t),r}}),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})}
+   if(x.svs){const mv=r=>!!(r.s&&r.s.lock&&L.some(q=>q!==r&&q.uid===r.uid&&q.d!==r.d&&q.s&&!q.s.lock&&(+q.t||0)>=(+r.t||0)-60000)),bd=r=>mv(r)?0:svBad(r);/* รอบ 292: ล็อกเพราะผู้เล่นคนเดิมย้ายไปเล่นอีกเครื่อง ไม่ใช่ปัญหา */const R3=L.filter(r=>r.s&&r.s.ok!==undefined&&Date.now()-(+r.t||0)<86400000).sort((a,b)=>bd(b)-bd(a));const nb=R3.filter(r=>bd(r)>0).length;if(!R3.length)return say('ยังไม่มีเครื่องรุ่นใหม่ส่งรายงานการเซฟในวันนี้ รอผู้เล่นเข้าเกมรุ่นใหม่ก่อน');
+    return menu('การเซฟ '+R3.length+' เครื่องที่ส่งรายงานใน 24 ชั่วโมง มีปัญหา '+nb+' เครื่อง',R3.map(r=>{const e=r.e||{};return{t:(bd(r)>0?'มีปัญหา ':mv(r)?'ย้ายไปเล่นเครื่องอื่นแล้ว ':'ปกติ ')+(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+e.os+(e.mob?' มือถือ ':' ')+e.br+' '+svLine(r.s||{})+' ส่งรายงาน '+ago(r.t),r}}),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})}
    if(x.sum){const M={};L.forEach(r=>{const k=new Set();(r.p||[]).forEach(p=>k.add('ตรวจ: '+norm(p)));(r.x||[]).forEach(a=>k.add('ผิดพลาด: '+norm(a.m)));k.forEach(q=>{(M[q]=M[q]||[]).push(r)})});
     const K=Object.keys(M).sort((a,b)=>M[b].length-M[a].length);if(!K.length)return say('ทุกเครื่องปกติ ไม่มีอาการซ้ำ');
     return menu('สรุปอาการ '+K.length+' อาการ จาก '+L.length+' เครื่อง',K.map(q=>{const R2=M[q],os={};R2.forEach(r=>{const e=r.e||{},k=e.os+' '+e.br;os[k]=(os[k]||0)+1});return{t:q+' เกิด '+R2.length+' จาก '+L.length+' เครื่อง: '+Object.keys(os).map(k=>k+' '+os[k]).join(', '),R2,q}}),{ent:y=>menu(y.q,y.R2.map(r=>({t:(r.n||'?')+' เครื่อง '+shortId(r.d)+' '+(r.e||{}).os+' '+(r.e||{}).br+' '+ago(r.t),r})),{ent:z=>menu('เครื่อง '+shortId(z.r.d),lines(z.r).map(t=>({t})),{ent:w=>say(w.t)})})})}
    menu((x.r.n||'?')+' เครื่อง '+shortId(x.r.d),lines(x.r).map(t=>({t})),{ent:y=>say(y.t)})}})}
  GMREG.push({t:'ตรวจบั๊กรายเครื่อง ดูรายงานทุกเครื่อง และสรุปว่าอาการไหนเกิดกับเครื่องไหน',a:'dev58',f:()=>{mode='play';mn=null;gmDevices()}});
  GMREG.push({t:'รายงานเครื่องนี้ของผู้พัฒนา',a:'dev58m',f:()=>{myDevMenu()}});
+ /* รอบ 292: อ่านเรื่องที่ระบบและเซิร์ฟเวอร์ตรวจพบ ซึ่งไม่ส่งเสียงเตือนแล้ว */
+ DVL.menu=()=>{if(!isGM())return say('เฉพาะผู้พัฒนา');const L=DVL.L.slice().reverse();DVL.rd=Date.now();dvlSave();if(!L.length)return say('ไม่มีเรื่องที่ตรวจพบ');
+  menu('เรื่องที่ตรวจพบ '+L.length+' เรื่อง ใหม่สุดก่อน',L.map(e=>({t:e.m+(e.n>1?' '+e.n+' ครั้ง ':' ')+ago(e.t)})).concat([{t:'ล้างรายการ',clr:1}]),{ent:x=>{if(!x.clr)return say(x.t);DVL.L=[];dvlSave();mode='play';mn=null;say('ล้างแล้ว')}})};
+ DVL.reg=()=>{if(GMREG.some(e=>e&&e.a==='dvl292'))return 0;GMREG.push({t:()=>{const n=DVL.L.filter(e=>e.t>DVL.rd).length;return 'เรื่องที่ตรวจพบเอง ไม่ส่งเสียงเตือน'+(n?' ใหม่ '+n+' เรื่อง':'')},a:'dvl292',f:()=>{mode='play';mn=null;DVL.menu()}});return 1};DVL.reg();
  CHK.push(()=>{const o=[];try{if(!devId()||devId()==='nostore')o.push('รหัสเครื่อง: เครื่องนี้เก็บข้อมูลไม่ได้');if(DG.fail>20&&!DG.perm)o.push('รายงานรายเครื่อง: ส่งไม่สำเร็จ '+DG.fail+' ครั้ง')}catch(e){}return o});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-12',c:[C_SYS],h:'ตรวจปัญหารายเครื่อง',t:'แต่ละเครื่องมีรหัสเครื่อง เกมตรวจปัญหาของเครื่องนั้นและส่งรายงานเองเพื่อแก้บั๊กที่เป็นเฉพาะบางเครื่อง',x:[
   'บางบั๊กเป็นแค่บางเครื่อง เกมจึงตรวจแยกทีละเครื่อง เก็บว่าเป็นมือถือหรือคอม เบราว์เซอร์อะไร เสียงทำงานไหม เซฟสำเร็จไหม และข้อผิดพลาดที่เกิดจริง แล้วส่งรายงานเองทุก 5 นาทีเมื่อมีอะไรเปลี่ยน',
