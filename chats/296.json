@@ -18,9 +18,10 @@
   "server/src/money-sum.js",
   "server/src/money.js",
   "server/test/t_realm286.js",
-  "server/test/t_watch271.js"
+  "server/test/t_watch271.js",
+  "src/game/update-why.txt"
  ],
- "t": 1798131590584,
+ "t": 1798131643291,
  "branch": "round296",
  "sha": "22e66202cbcd"
 }
