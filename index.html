@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเทศกาลคริสต์มาสและปีใหม่ มีของขวัญทุกวัน และเซิร์ฟเวอร์ช่วยดูแลเซฟให้">
-<meta name="ipo-build" content="1798122261175">
+<meta name="ipo-build" content="1798122870078">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -1046,7 +1046,7 @@ function hard36(m,dm,sk){try{const boss=BOSSES.includes(m.k)||!!BOSSREQ[m.k];let
  if(!boss&&Number.isFinite(mr)&&mr>=(S.step|0)-3){const fl=mhp()*(boss?(sk?.12:.07):.025)*(buff>Date.now()?.5:1)*(.9+Math.random()*.2);if(fl>d)d=fl}
  if(m&&m.duel&&Number.isFinite(d)&&Number.isFinite(m.duel.rr)){const f2=mhp()*Math.min(.45,.07*m.duel.rr)*(.85+Math.random()*.3);if(f2>d)d=f2}/* รอบ 119: ผู้คนที่พลังรวมสูงกว่าตีแรงตามอัตราส่วน */
  if(m&&m.duel&&Number.isFinite(d)){const fl=Math.ceil(mhp()*.1);if(S.hp-d<=fl){d=Math.max(1,Math.min(d,S.hp-fl));m.duel.lose=1}}/* รอบ 107: ประลองไม่เอาชีวิต เลือดเหลือหนึ่งในสิบจบการประลอง */
- if(!(m&&m.duel)&&HOOK.jdB&&HOOK.jdB('dg'))d*=.75;/* รอบ 294 ยันต์เกราะเพชร: อสูรและบอสตีเบาลงหนึ่งในสี่ */
+
  return Number.isFinite(d)?Math.max(1,Math.round(d)):dm}catch(e){return dm}}
 function bsStep(m,E,me,now,sn,put,del,ld){/* ได้รางวัลเมื่อคนอื่นล้มบอส ต้องตีเองอย่างน้อย 2% ภายใน 3 นาทีที่ผ่านมา และยังอยู่แผนที่เดียวกับบอส */const share=()=>{try{const z=zoneAt(S.x,S.y);let fol=false;try{const F=PV9.__FOCMD&&PV9.__FOCMD.FO,L=typeof F==='function'?F():F;fol=Array.isArray(L)&&L.some(o=>o&&o.z===m.z&&Math.hypot(o.x-m.x,o.y-m.y)<20)}catch(e){}try{const P=PV9.__PET;if(P&&P.o&&!P.o.hid&&P.o.z===m.z)fol=true}catch(e){}return (m.pws?(m.myd||0)>0:(m.myd||0)>=MD[m.k].hp*(m.sbid?0.1:0.02))&&now-(m.myT||0)<180000&&((!!z&&z.id===m.z)||fol)}catch(e){return false}};const mx=MD[m.k].hp,RM=respMs(m),KS=Math.min(9e8,mx*4),isK=v=>!!v&&v.kill===1;
  /* รอบที่ 35: การตายของบอสเป็นข้อมูลกลาง ทุกคนในเกมใช้เวลาตายเดียวกัน (บันทึกการตายเก็บไว้จนบอสเกิดใหม่) บอสจึงตายและเกิดใหม่พร้อมกันทุกเครื่อง */
@@ -17123,7 +17123,7 @@ try{(()=>{
  /* ยิ่งใกล้ยิ่งแรง: ติดตัว (2 ก้าว) x1.3 ลดลงเป็นเส้นตรงจนสุดระยะ x0.4 ผู้เล่นวิ่งอ้อมรักษาระยะจะโดนเบาลง (ท่าพิเศษที่ตั้งท่าเตือนตกตรงจุดที่ยืน หลบออก 3 ก้าวได้เหมือนเดิม) */
  C.fall=(m)=>{try{const r=(MD[m.k]&&MD[m.k].rng)||15,dd=Math.hypot(S.x-m.x,S.y-m.y);return 1.3-.9*Math.max(0,Math.min(1,(dd-2)/Math.max(1,r-2)))}catch(e){return 1}};
  {const oh=hard36;hard36=function(m){let r=oh.apply(this,arguments);try{if(m&&!m.duel&&!(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&C.LN[m.k]&&Number.isFinite(r)&&r>0){/* รอบ 171: อสูรธรรมดาตีครั้งเดียวไม่เกิน 20% ของเลือดสูงสุด รอดอย่างน้อย 5 ครั้ง */const cp=Math.ceil(mhp()*C.CAPM);if(cp>0&&r>cp){r=cp;C.capM=(C.capM|0)+1}}
-  else if(m&&!m.duel&&(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&Number.isFinite(r)&&r>0){const f=C.fall(m)*(arguments[2]?C.SKB:1);C.lf=Math.round(f*100)/100;r=Math.max(1,Math.round(r*f));/* รอบ 168: ครั้งเดียวไม่เกิน 25% ของเลือดสูงสุด ท่าพิเศษ 40% รอดอย่างน้อย 4 ครั้ง ผู้เล่นที่ฟังเสียงมีเวลาวิ่งหนีหรือรักษา */const cp=Math.ceil(mhp()*(arguments[2]?C.CAPS:C.CAPN));if(cp>0&&r>cp){r=cp;C.capN=(C.capN|0)+1}}}catch(e){C.err++}return r}}
+  else if(m&&!m.duel&&(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&Number.isFinite(r)&&r>0){const f=C.fall(m)*(arguments[2]?C.SKB:1);C.lf=Math.round(f*100)/100;r=Math.max(1,Math.round(r*f));/* รอบ 168: ครั้งเดียวไม่เกิน 25% ของเลือดสูงสุด ท่าพิเศษ 40% รอดอย่างน้อย 4 ครั้ง ผู้เล่นที่ฟังเสียงมีเวลาวิ่งหนีหรือรักษา */const cp=Math.ceil(mhp()*(arguments[2]?C.CAPS:C.CAPN));if(cp>0&&r>cp){r=cp;C.capN=(C.capN|0)+1}}if(r>1&&!(m&&m.duel)&&HOOK.jdB&&HOOK.jdB('dg'))r=Math.max(1,Math.round(r*.75))/* รอบ 294 ยันต์เกราะเพชร: อสูรและบอสตีเบาลงหนึ่งในสี่ คิดหลังเพดาน ตีแรงแค่ไหนก็เห็นผล */}catch(e){C.err++}return r}}
  C.cal=cal;cal();setTimeout(cal,3000);setInterval(cal,15000);/* รอบ 168: คิดใหม่ทั้งหมดหลังเกมโหลดของครบ (ของดินแดนใจกลางและระบบอื่นเพิ่มทีหลัง) ค่าเดิมของบอสเก็บใน def0 atk0 ไม่คิดซ้อน */setTimeout(()=>{try{Object.keys(RM).forEach(k=>delete RM[k]);C.L={};C.LN={};cal();C.ready=1}catch(e){C.err++}},9000);
  /* วัดซ้ำด้วยสูตรเดียวกับที่ใช้ตีจริง: เวลาล้มคนเดียว และเปอร์เซ็นต์ที่บอสตีผู้เล่นอัปเต็มขั้นเดียวกัน */
  C.sim=k=>{const d=MD[k],c=C.L[k];if(!d||!c)return null;const p=ref(c.mr),dps=C.HPS*p.atk*p.m*100/(100+d.def),hit=d.atk*1.6*100/(100+p.def)/p.hp;return{ttk:Math.round(d.hp/dps),hit:Math.round(hit*1000)/10}};
@@ -17403,7 +17403,7 @@ try{(()=>{
  const buy=s=>{const w=notReady();if(w)return say(w);if(P.busy)return say('กำลังทำรายการก่อนหน้า รอสักครู่');
   const got=s.g.filter(id=>P.own.has(id));if(s.g.length&&got.length===s.g.length)return say('เจ้ามี'+s.n+'ครบแล้ว');
   if(s.pwu&&P.pwSrv!=null&&P.pwSrv!==PV9.__PWLV())return say('ระดับโลกใบเล็กบนเซิร์ฟเวอร์ยังไม่ตรงกับบันทึกการซื้อ ติดต่อผู้พัฒนาให้ตรวจที่ F8 ก่อนยกระดับ');if(s.pwu){const lv=PV9.__PWLV();if(!lv)return say('ต้องมีโลกใบเล็กก่อน จึงยกระดับได้');if(lv>=s.pwu)return say('โลกใบเล็กของเจ้าเป็นระดับ '+lv+' แล้ว');if(lv!==s.pwu-1)return say('ต้องยกระดับทีละขั้น ตอนนี้ระดับ '+lv+' ยกเป็นระดับ '+(lv+1)+' ก่อน')}if(s.tt&&(P.ttl||new Set()).has(s.tt))return say('เจ้ามี'+s.n+'แล้ว เลือกใช้ได้ที่ ฉายาของเจ้า');if(s.bg&&s.bg[0]!==bagLv())return say('ขนาดกระเป๋าเปลี่ยนไปแล้ว เปิดร้านใหม่อีกครั้ง');
-  menu('ยืนยันซื้อ '+s.n+' ราคา '+F(s.p)+' หยก ยอดหยกตอนนี้ '+F(bal()),[{t:'ยืนยันซื้อ'+(got.length?' (มีอยู่แล้ว '+got.length+' ชิ้น ชิ้นที่มีแล้วไม่ได้เพิ่ม)':''),a:1},...(s.d?[{t:'ฟังรายละเอียดทั้งหมดของ'+s.n,a:2}]:[]),{t:'ยกเลิก',a:0}],{ent:async x=>{if(x.a===2)return say(s.n+' ราคา '+F(s.p)+' หยก '+s.d+' เลือก ยืนยันซื้อ ในรายการนี้เพื่อซื้อ',1);mode='play';if(!x.a)return say('ยกเลิก');
+  menu('ยืนยันซื้อ '+s.n+' ราคา '+F(s.p)+' หยก ยอดหยกตอนนี้ '+F(bal()),[{t:'ยืนยันซื้อ'+(got.length?' (มีอยู่แล้ว '+got.length+' ชิ้น ชิ้นที่มีแล้วไม่ได้เพิ่ม)':''),a:1},...(s.d?[{t:'ฟังรายละเอียดทั้งหมดของ'+s.n,a:2}]:[]),{t:'ยกเลิก',a:0}],{ent:async x=>{if(x.a===2)return say(s.n+' ราคา '+F(s.p)+' หยก '+s.d+' เลือก ยืนยันซื้อ ในรายการนี้เพื่อซื้อ',1);mode='play';if(!x.a)return say('ยกเลิก');if(P.busy)return;/* รอบ 294: หน้ายืนยันเดิมถูกสั่งซ้ำระหว่างรอเซิร์ฟเวอร์ ไม่หักหยกซ้ำ */
    P.busy=1;try{const M=MPx();if(!M)return say('หลุดการเชื่อมต่อ ลองใหม่');const u=M.auth.currentUser.uid;const ps=await M.rt.get(M.rt.ref(M.rdb,'premprice/'+s.i));const pr=ps.val();
     if(!Number.isFinite(+pr)||pr<=0)return say(gm()?'[ผู้พัฒนา] ยังไม่ได้ตั้งราคาร้านบนเซิร์ฟเวอร์ F8 ระบบเติมเกม ตั้งราคาร้าน':'สินค้านี้ยังไม่เปิดขาย');
     if(+pr!==s.p)return say('ราคาสินค้าเปลี่ยนเป็น '+F(pr)+' หยก เปิดร้านใหม่แล้วลองอีกครั้ง');
@@ -29811,7 +29811,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    tell('ใส่'+z.n+'แล้ว ได้ราว '+(q?q.yld:p.yld)+' กิโลกรัม',1);return true}catch(e){bad('ใส่ปุ๋ย',e);return false}};
  const harvest=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!p.ready){FL.deny++;tell('ยังไม่โต อีก '+dTxt(p.left),1);return false}
-   const bg=bagOf(),why=bagRoom(st,bg,p.c.o,p.yld,ITEMS()[p.c.o].mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+ITEMS()[p.c.o].mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
+   const bg=bagOf(),mx=st.mxOf(p.c.o),why=bagRoom(st,bg,p.c.o,p.yld,mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
    const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;if(gOf(v))st.why('mfh2,'+c.o);else st.why('mfhv,'+c.o);d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.hv++;FL.lk=Date.now()+1600;fx('mwmkcut',0);fx('mwbag',.9);
    tell('เก็บ'+p.c.n+'ได้ '+n+' กิโลกรัม',1);return true}catch(e){bad('เก็บผลผลิต',e);return false}};
@@ -29837,7 +29837,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const AGL=()=>CR.map(c=>({id:c.s,bn:'เมล็ดพันธุ์'+c.n+' 1 ซอง',t:'เมล็ด'+c.n+' '+SEEDP+' บาท หยอดได้ '+PKT+' แปลง โตใน '+c.d+' วัน',p:SEEDP,add:PKT,snd:'mwbag'}))
   .concat(FZ.map(z=>({id:z.id,bn:z.n+' 1 ถุง',t:z.n+' '+z.p+' บาท ใส่ได้ '+z.u+' แปลง ได้ผลเพิ่มร้อยละ '+z.pc,p:z.p,add:z.u,snd:'mwsack'})))
   .concat([{id:CAN.id,bn:CAN.n+' 1 ใบ',t:CAN.n+' '+CAN.p+' บาท รดได้ '+CAN.cap+' แปลง',p:CAN.p,add:1,snd:'mwbag'}]);
- const buy=id=>{try{const x=AGL().find(q=>q.id===id),st=ST(),E=EC(),mx=ITEMS()[id]&&ITEMS()[id].mx;if(!x||!st||!E||!mx)return false;
+ const buy=id=>{try{const x=AGL().find(q=>q.id===id),st=ST(),E=EC(),mx=st&&ITEMS()[id]?st.mxOf(id):0;if(!x||!st||!E||!mx)return false;
    if(!at(near('mwfag'))){FL.deny++;tell('ต้องยืนที่'+AG.n,1);return false}
    if(!isOpen(AG)){FL.deny++;shut();tell(shutTxt(AG),1);return false}
    const now=Date.now();if(now<FL.lk){tell(AG.who+'กำลังหยิบของให้ รอสักครู่',1);return false}

@@ -115,7 +115,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ใส่'+z.n+'แล้ว ได้ราว '+(q?q.yld:p.yld)+' กิโลกรัม',1);return true}catch(e){bad('ใส่ปุ๋ย',e);return false}};
  const harvest=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!p.ready){FL.deny++;tell('ยังไม่โต อีก '+dTxt(p.left),1);return false}
-   const bg=bagOf(),why=bagRoom(st,bg,p.c.o,p.yld,ITEMS()[p.c.o].mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+ITEMS()[p.c.o].mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
+   const bg=bagOf(),mx=st.mxOf(p.c.o),why=bagRoom(st,bg,p.c.o,p.yld,mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
    const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;if(gOf(v))st.why('mfh2,'+c.o);else st.why('mfhv,'+c.o);d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.hv++;FL.lk=Date.now()+1600;fx('mwmkcut',0);fx('mwbag',.9);
    tell('เก็บ'+p.c.n+'ได้ '+n+' กิโลกรัม',1);return true}catch(e){bad('เก็บผลผลิต',e);return false}};
@@ -141,7 +141,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const AGL=()=>CR.map(c=>({id:c.s,bn:'เมล็ดพันธุ์'+c.n+' 1 ซอง',t:'เมล็ด'+c.n+' '+SEEDP+' บาท หยอดได้ '+PKT+' แปลง โตใน '+c.d+' วัน',p:SEEDP,add:PKT,snd:'mwbag'}))
   .concat(FZ.map(z=>({id:z.id,bn:z.n+' 1 ถุง',t:z.n+' '+z.p+' บาท ใส่ได้ '+z.u+' แปลง ได้ผลเพิ่มร้อยละ '+z.pc,p:z.p,add:z.u,snd:'mwsack'})))
   .concat([{id:CAN.id,bn:CAN.n+' 1 ใบ',t:CAN.n+' '+CAN.p+' บาท รดได้ '+CAN.cap+' แปลง',p:CAN.p,add:1,snd:'mwbag'}]);
- const buy=id=>{try{const x=AGL().find(q=>q.id===id),st=ST(),E=EC(),mx=ITEMS()[id]&&ITEMS()[id].mx;if(!x||!st||!E||!mx)return false;
+ const buy=id=>{try{const x=AGL().find(q=>q.id===id),st=ST(),E=EC(),mx=st&&ITEMS()[id]?st.mxOf(id):0;if(!x||!st||!E||!mx)return false;
    if(!at(near('mwfag'))){FL.deny++;tell('ต้องยืนที่'+AG.n,1);return false}
    if(!isOpen(AG)){FL.deny++;shut();tell(shutTxt(AG),1);return false}
    const now=Date.now();if(now<FL.lk){tell(AG.who+'กำลังหยิบของให้ รอสักครู่',1);return false}
