@@ -29,8 +29,8 @@ let me9 = ''; const who = () => { if (me9) return me9; const b = tryGit(['rev-pa
 const pull = o => tryGit(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/' + BR + ':refs/remotes/origin/' + BR], o) !== null;
 // อ่านทั้งกระดานจากสำเนาที่ดึงมา ไฟล์เสียหรือรูปผิดข้ามไป
 function read() {
-  const B = { chats: {}, msgs: [], fails: [], tasks: [], main: null }, L = tryGit(['ls-tree', '-r', '--name-only', 'refs/remotes/origin/' + BR]); if (!L) return B;
-  for (const f of L.split('\n')) { let j = null; try { j = JSON.parse(git(['show', 'refs/remotes/origin/' + BR + ':' + f])); } catch (e) { continue; } if (!j || typeof j !== 'object' || !Number.isFinite(j.t)) continue; if (f === 'main.json') B.main = j; else if (/^chats\/[^/]+\.json$/.test(f)) B.chats[f.slice(6, -5)] = j; else if (/^msgs\//.test(f)) B.msgs.push(Object.assign(j, { f })); else if (/^fails\//.test(f) && Array.isArray(j.list)) B.fails.push(j); else if (/^tasks\//.test(f) && j.id > 0) B.tasks.push(j); }
+  const B = { chats: {}, msgs: [], fails: [], tasks: [], tries: [], main: null }, L = tryGit(['ls-tree', '-r', '--name-only', 'refs/remotes/origin/' + BR]); if (!L) return B;
+  for (const f of L.split('\n')) { let j = null; try { j = JSON.parse(git(['show', 'refs/remotes/origin/' + BR + ':' + f])); } catch (e) { continue; } if (!j || typeof j !== 'object' || !Number.isFinite(j.t)) continue; if (f === 'main.json') B.main = j; else if (/^chats\/[^/]+\.json$/.test(f)) B.chats[f.slice(6, -5)] = j; else if (/^msgs\//.test(f)) B.msgs.push(Object.assign(j, { f })); else if (/^fails\//.test(f) && Array.isArray(j.list)) B.fails.push(j); else if (/^tasks\//.test(f) && j.id > 0) B.tasks.push(j); else if (/^tries\//.test(f) && j.k && j.b) B.tries.push(j); }
   B.msgs.sort((a, b) => a.t - b.t); return B;
 }
 // เขียนกระดาน: fn(โฟลเดอร์) แก้ไฟล์แล้วคืน false เมื่อไม่ต้องเขียน ชนกับแชตอื่นที่เขียนพร้อมกัน = ดึงใหม่แล้วทำซ้ำ ไม่ทับของคนอื่น
@@ -44,13 +44,15 @@ function write(note, fn) {
       if (G(['ls-remote', '--heads', 'o', BR])) { G(['fetch', '-q', '--depth', '1', 'o', BR]); G(['checkout', '-q', '-b', 'w', 'FETCH_HEAD']); } else G(['checkout', '-q', '--orphan', 'w']);
       for (const x of ['chats', 'msgs']) fs.mkdirSync(path.join(d, x), { recursive: true }); if (fn(d) === false) return true;
       const me = who(); if (/^[\w-]+$/.test(me) && !fs.existsSync(path.join(d, 'chats', me + '.json'))) put(d, 'chats/' + me + '.json', { r: me, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), files: files(), state: 'on', t: Date.now() }); // เขียนอะไรก็ตามครั้งแรก = ขึ้นชื่อบนกระดานด้วย
-      for (const [x, day] of [['chats', 14], ['msgs', 7], ['fails', 2], ['tasks', 14]]) if (fs.existsSync(path.join(d, x))) for (const f of fs.readdirSync(path.join(d, x))) { const j = readJ(path.join(d, x, f)); if (!j || Date.now() - j.t > day * DAY) fs.unlinkSync(path.join(d, x, f)); }
+      for (const [x, day] of [['chats', 14], ['msgs', 7], ['fails', 2], ['tasks', 14], ['tries', 14]]) if (fs.existsSync(path.join(d, x))) for (const f of fs.readdirSync(path.join(d, x))) { const j = readJ(path.join(d, x, f)); if (!j || Date.now() - j.t > day * DAY) fs.unlinkSync(path.join(d, x, f)); }
       G(['add', '-A']); try { G(['commit', '-q', '-m', note]); } catch (e) { return true; } G(['push', '-q', 'o', 'w:' + BR]); return true;
     } catch (e) { sleep(400 + Math.random() * 900 * (k + 1)); } finally { fs.rmSync(d, { recursive: true, force: true }); }
   } return false;
 }
 // ผลด่านที่ตกของทุกแชต เก็บ 2 วัน ให้แชตอื่นรู้ว่าข้อไหนเคยตกเพราะอะไร ไม่ต้องหาสาเหตุเดิมซ้ำ (ผู้บงการสั่ง 24 ธ.ค. 2569 12:21 ให้ช่วยกันจับผิด)
 function fails(sha, list) { const r = who(); return write('ด่านที่ตกของรอบ ' + r, d => { fs.mkdirSync(path.join(d, 'fails'), { recursive: true }); const f = 'fails/' + r + '-' + sha.slice(0, 7) + '.json'; if (readJ(path.join(d, f))) return false; put(d, f, { t: Date.now(), r, sha: sha.slice(0, 7), list: list.slice(0, 12).map(x => ({ k: String(x.k || '').slice(0, 60), why: String(x.why || '').replace(/[\w.+-]+@[\w.-]+/g, '').slice(0, 220) })) }); }); }
+// ชุดทดสอบที่ลองซ้ำผ่าน 10 จาก 10 เครื่องแล้ว จำด้วยรหัสเนื้อไฟล์ 14 วัน (กฎเหล็กข้อ 31) gate-cloud.js ใช้เป็นตัวล็อก แชตที่รวมงานไปไม่ต้องลองซ้ำ
+function tried(list, sha) { const r = who(), L = list.filter(x => /^[\w-]{2,60}$/.test(x.k) && /^[0-9a-f]{40}$/.test(x.b)); return !L.length || write('ลองซ้ำผ่านของรอบ ' + r, d => { fs.mkdirSync(path.join(d, 'tries'), { recursive: true }); for (const x of L) put(d, 'tries/' + x.k + '-' + x.b.slice(0, 10) + '.json', { t: Date.now(), r, k: x.k, b: x.b, sha: String(sha || '').slice(0, 12) }); }); }
 const put = (d, f, j) => fs.writeFileSync(path.join(d, f), JSON.stringify(j, null, 1) + '\n');
 const files = () => { const a = tryGit(['diff', '--name-only', 'origin/main...HEAD']) || '', b = tryGit(['diff', '--name-only', 'HEAD']) || ''; return [...new Set(a.split('\n').concat(b.split('\n')))].filter(f => f && !GEN.test(f)).slice(0, 120); };
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? m + ' นาทีก่อน' : m < 2880 ? Math.round(m / 60) + ' ชั่วโมงก่อน' : Math.round(m / 1440) + ' วันก่อน'; };
@@ -112,4 +114,4 @@ if (require.main === module) {
   else if (!c) { if (!pull()) console.log('ยังไม่มีกระดาน หรืออ่านจาก GitHub ไม่ได้'); tryGit(['fetch', '-q', 'origin', 'main']); console.log('เราคือรอบ ' + r); console.log(brief(read(), true).join('\n')); mine(); }
   else bad('ไม่รู้จักคำสั่ง ' + c);
 }
-module.exports = { auto, read, pull, brief, fails, who, BADTXT };
+module.exports = { auto, read, pull, brief, fails, tried, who, BADTXT };
