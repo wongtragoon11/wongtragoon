@@ -109,7 +109,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.ln=Math.min(1e9,(Number.isInteger(q.ln)?q.ln:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
   alight(sv.to,sv.ap,arrTxt(sv))};
  /* นายตรวจตรวจตั๋ว: มีตั๋วตรงชนิด เจาะแล้วเก็บ / มีตั๋วอีกชนิด ใช้แทนได้ (ตั๋วรถธรรมดาขึ้นรถเร็วเก็บส่วนต่าง) / ไม่มีตั๋ว ออกตั๋วบนขบวนราคาเดียวกัน / เงินไม่พอ ให้เดินทางต่อ ไม่มีทางตัน */
- const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
+ const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;ST.why('mtku,'+k);d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
    const pay=n=>{const c=E?E.cash():null;if(c===null||c<n)return false;return !!ST.tx(d=>{if(!(d.cash>=n))return false;ST.why('mrlc,'+n);d.cash-=n;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+n)},true)};
    if(tkN(y.tk)>=1&&use(y.tk))return tell('ตรวจตั๋วแล้ว');
    if(tkN(o.tk)>=1&&use(o.tk)){const df=y.fare-o.fare;if(df<=0)return tell('ตรวจตั๋วแล้ว ไม่คืนส่วนต่าง');

@@ -76,7 +76,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- มุมน้ำร้อน ---------- */
  const fill=()=>{try{const ST=STM(),L9=LF();if(!ST||!ST.has())return false;const b=ST.get('bag')||{};if(!((b.noodle|0)>0)){MW.tell('ไม่มีบะหมี่ถ้วย ซื้อที่ชั้นขนมกลางร้าน');return false}
    const mx=ST.MWI.noodleh.mx;if((b.noodleh|0)>=mx){MW.tell('ถือบะหมี่ที่เติมน้ำแล้วได้ไม่เกิน '+mx+' ถ้วย');return false}
-   const ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;d.bag.noodle--;if(d.bag.noodle===0)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ');return false}
+   const ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;ST.why('mwnd');d.bag.noodle--;if(d.bag.noodle===0)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ');return false}
    SS.nood++;if(L9)L9.L.noodT=Date.now()+NOODMS;fx('mwbox');fx('mwpour',.5);act('mwhot');
    setTimeout(()=>{try{const T2=STM();/* เติมถ้วยใหม่ซ้อนเข้ามาระหว่างรอ เวลาถูกเลื่อนออกไป ตัวจับเวลาของถ้วยก่อนต้องไม่บอกว่าพร้อม (ถ้วยล่าสุดมีตัวจับเวลาของตัวเอง) */if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่พร้อมกินแล้ว')}catch(e){}},NOODMS+500);
    MW.tell('เติมน้ำร้อนแล้ว รอ 3 นาที');return true}catch(e){SS.err++;MW.er('shop','เติมน้ำร้อน',e);return false}};

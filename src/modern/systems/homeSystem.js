@@ -154,10 +154,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const frList=()=>{const f=STM()&&STM().has()?STM().get('fr'):null;return f&&typeof f==='object'?Object.keys(f).filter(k=>f[k]>0).map(k=>[k,f[k]]):[]};
  const canFr=id=>{try{const L9=LF();return id!=='noodleh'&&!!(L9&&(L9.FOOD[id]||id==='noodle'))}catch(e){return false}};
  const frPut=id=>{const ST=ST0();if(!ST)return false;if(!canFr(id)){MW.tell('ของชิ้นนี้เก็บในตู้เย็นไม่ได้');return false}if(frTot()>=FRMAX){MW.tell('ตู้เย็นเต็มแล้ว ใส่ได้ไม่เกิน '+FRMAX+' ชิ้น');return false}{const mx=(ST.MWI&&ST.MWI[id]&&ST.MWI[id].mx)||9999,f0=ST.get('fr')||{};if((f0[id]|0)>=mx){MW.tell('ตู้เย็นใส่'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id));return false}}
-  const ok=ST.tx(d=>{if(!((d.bag[id]|0)>0))return false;if(!d.fr||typeof d.fr!=='object')d.fr={};if(!d.fr[id]&&Object.keys(d.fr).length>=60)return false;d.bag[id]--;if(!d.bag[id])delete d.bag[id];d.fr[id]=(d.fr[id]|0)+1},true);
+  const ok=ST.tx(d=>{if(!((d.bag[id]|0)>0))return false;if(!d.fr||typeof d.fr!=='object')d.fr={};if(!d.fr[id]&&Object.keys(d.fr).length>=60)return false;ST.why('mfrg,in,'+id);d.bag[id]--;if(!d.bag[id])delete d.bag[id];d.fr[id]=(d.fr[id]|0)+1},true);
   if(ok){{const GD=MW.sys.goods,dd=GD&&GD.isnd?GD.isnd(id,'d',0):0;fx('mwput',dd>0?dd:0)}/* รอบ 252: หยิบของออกจากกระเป๋า (เสียงตามวัสดุ) แล้ววางในตู้ */MW.tell('เก็บ'+nm(id)+' 1 '+un(id)+'เข้าตู้เย็น ในตู้มี '+frTot()+' ชิ้น')}else MW.tell('เก็บเข้าตู้เย็นไม่สำเร็จ ของยังอยู่ในกระเป๋า');return ok};
  const frTake=id=>{const ST=ST0();if(!ST)return false;const mx=(ST.MWI&&ST.MWI[id]&&ST.MWI[id].mx)||9999;
-  const ok=ST.tx(d=>{if(!d.fr||!((d.fr[id]|0)>0))return false;if((d.bag[id]|0)>=mx)return false;if(!d.bag[id]&&Object.keys(d.bag).length>=64)return false;d.fr[id]--;if(!d.fr[id])delete d.fr[id];d.bag[id]=(d.bag[id]|0)+1},true);
+  const ok=ST.tx(d=>{if(!d.fr||!((d.fr[id]|0)>0))return false;if((d.bag[id]|0)>=mx)return false;if(!d.bag[id]&&Object.keys(d.bag).length>=64)return false;ST.why('mfrg,out,'+id);d.fr[id]--;if(!d.fr[id])delete d.fr[id];d.bag[id]=(d.bag[id]|0)+1},true);
   if(ok){{const GD=MW.sys.goods;if(!(GD&&GD.isnd&&GD.isnd(id,'g',0)>0))fx('mwpickb')}/* รอบ 252: หยิบจากตู้เย็นเข้ากระเป๋า เสียงตามวัสดุของชิ้นนั้น */MW.tell('หยิบ'+nm(id)+'แล้ว')}else MW.tell('หยิบไม่ได้ กระเป๋าเต็มหรือของหมด');return ok};
  function fridge(){try{loopOn('mwfrdg');const L9=LF(),eb=(L9?L9.edible():[]).filter(a=>canFr(a[0])),fl=frList();
    const it=fl.map(a=>({t:'หยิบ'+nm(a[0])+' ในตู้มี '+a[1]+' '+un(a[0]),a:'tk',id:a[0]})).concat(eb.map(a=>({t:'เก็บ'+nm(a[0])+' เข้าตู้เย็น ในกระเป๋ามี '+a[1]+' '+un(a[0]),a:'pt',id:a[0]})));
@@ -165,7 +165,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    menu('ตู้เย็น'+(frTot()?' มีของ '+frTot()+' ชิ้น':' ว่าง'),it,{mw:'condo',ent:x=>{if(!x){loopOff();return}if(x.a==='i')return MW.tell(x.t,1);if(x.a==='tk'){frTake(x.id);return fridge()}if(x.a==='pt'){frPut(x.id);return fridge()}mode='play';mn=null;loopOff();MW.tell('ปิดตู้เย็น')}})}catch(e){bad('เมนูตู้เย็น',e)}}
  const kettle=()=>{const ST=ST0();if(!ST)return;const b=ST.get('bag')||{},mx=(ST.MWI.noodleh&&ST.MWI.noodleh.mx)||3;if(!((b.noodle|0)>0)){MW.tell('ไม่มีบะหมี่ถ้วย ซื้อที่ร้านสะดวกซื้อ');return}if((b.noodleh|0)>=mx){MW.tell('ถือบะหมี่ที่เติมน้ำแล้วได้ไม่เกิน '+mx+' ถ้วย');return}
   run('ต้มน้ำ',[[4600,()=>fx('mwfill')],[700,()=>fx('mwclick')],[1500,()=>MW.tell('ต้มน้ำแล้ว รอ 40 วินาที')],[38000,null],[900,()=>fx('mwclick')],[1300,()=>fx('mwbox')],[2600,()=>fx('mwpour')]],()=>{
-   const L9=LF(),ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;d.bag.noodle--;if(!d.bag.noodle)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);
+   const L9=LF(),ok=ST.tx(d=>{if(!(d.bag.noodle>0))return false;ST.why('mwnd');d.bag.noodle--;if(!d.bag.noodle)delete d.bag.noodle;d.bag.noodleh=(d.bag.noodleh|0)+1},true);
    if(!ok){MW.tell('เติมน้ำร้อนไม่สำเร็จ บะหมี่ถ้วยยังอยู่ในกระเป๋า');return}if(L9&&L9.L)L9.L.noodT=Date.now()+NOOD;const tk=H.tok;
    MW.tell('น้ำเดือด เทใส่บะหมี่แล้ว รอ 3 นาที');setTimeout(()=>{try{const T2=STM();if(MW.inMw&&T2&&T2.has()&&((T2.get('bag')||{}).noodleh|0)>0&&(!L9||Date.now()>=L9.L.noodT-800))MW.tell('บะหมี่พร้อมกินแล้ว')}catch(e){}},NOOD)})};
  const MEALS=['rice','friedrice'],nm0=id=>nm(id).replace(/ อุ่นแล้ว$/,'');

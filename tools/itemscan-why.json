@@ -1,0 +1,102 @@
+{
+ "item-economy-system.js|giveR": {
+  "why": "รหัสมาจากคนเรียก wy ของวงล้อฟรีและหีบสมบัติลับ",
+  "codes": [
+   "fwhl",
+   "box"
+  ]
+ },
+ "modern/systems/farmSystem.js|take": {
+  "why": "ตัวหักของในสวนผัก เหตุตั้งด้วย why ในธุรกรรมของคนเรียก",
+  "codes": [
+   "mfpl",
+   "mfo"
+  ]
+ },
+ "sect-npc-system.js|mvBuy > fin": {
+  "why": "ทำงานใน payMenu ที่บอกเหตุ psect,mv แล้ว ผู้พัฒนารับฟรีเป็น gm",
+  "codes": [
+   "psect"
+  ]
+ },
+ "sect-npc-system.js|upMenu > done": {
+  "why": "ทำงานใน payMenu ที่บอกเหตุ psect,up แล้ว ผู้พัฒนาไม่เสียของ",
+  "codes": [
+   "psect"
+  ]
+ },
+ "sect-npc-system.js|ent > fin": {
+  "why": "ทำงานใน payMenu ที่บอกเหตุ psect,seal แล้ว ผู้พัฒนารับฟรีเป็น gm",
+  "codes": [
+   "psect"
+  ]
+ },
+ "security-guard.js|A.gm > ent": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ คำสั่งผู้พัฒนา ilExt จดเป็น gm",
+  "codes": [
+   "gm"
+  ]
+ },
+ "security-guard.js|ent > ent": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ คำสั่งผู้พัฒนา ilExt จดเป็น gm",
+  "codes": [
+   "gm"
+  ]
+ },
+ "security-guard.js|claimGift": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilExt ดูช่อง giftSeen แล้วจดเป็น gift พร้อมเลขใบ",
+  "codes": [
+   "gift"
+  ]
+ },
+ "security-guard.js|claimGift > giveIf73": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilExt ดูช่อง giftSeen แล้วจดเป็น gift พร้อมเลขใบ",
+  "codes": [
+   "gift"
+  ]
+ },
+ "security-guard.js|xfAcked": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilXf อ่านกล่องส่งของในเซฟแล้วจดเป็น xfcn",
+  "codes": [
+   "xfcn"
+  ]
+ },
+ "security-guard.js|xfGiveUp": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilXf อ่านกล่องส่งของในเซฟแล้วจดเป็น xfbk",
+  "codes": [
+   "xfbk"
+  ]
+ },
+ "security-guard.js|xfPump": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilXf อ่านกล่องส่งของในเซฟแล้วจดเป็น xfbk",
+  "codes": [
+   "xfbk"
+  ]
+ },
+ "security-guard.js|xfSend": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilXf อ่านกล่องส่งของในเซฟแล้วจดเป็น xfso หรือ xfbk",
+  "codes": [
+   "xfso",
+   "xfbk"
+  ]
+ },
+ "security-guard.js|XFpm": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ ilXf อ่านกล่องส่งของในเซฟแล้วจดเป็น xfin",
+  "codes": [
+   "xfin"
+  ]
+ },
+ "security-guard.js|mergeMax": {
+  "why": "จุดนี้อยู่ในไฟล์หวงห้าม บอกเหตุเองไม่ได้ คนเรียกอยู่ใน mny รหัส rst (sect-npc-system.js)",
+  "codes": [
+   "rst"
+  ]
+ },
+ "topup-system.js|giveC": {
+  "why": "คนเรียกครอบด้วยเหตุแล้ว หีบของขวัญประจำวัน pgift และราชันโลกใบเล็ก pboss",
+  "codes": [
+   "pgift",
+   "pboss"
+  ]
+ }
+}

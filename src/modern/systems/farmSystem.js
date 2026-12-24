@@ -95,7 +95,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const take=(d,id,n)=>{const q=(d.bag[id]|0)-n;if(q<0)return false;if(q===0)delete d.bag[id];else d.bag[id]=q;return true};
  const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NS))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(plot(k,now)){FL.deny++;tell('แปลงที่ '+(k%NP+1)+' มีผักอยู่แล้ว',1);return false}if((bagOf()[c.s]|0)<1){FL.deny++;tell('ไม่มีเมล็ด'+c.n+' ซื้อที่'+AG.n,1);return false}
-   if(!st.tx(d=>{if(!take(d,c.s,1))return false;if((d['fp'+k]|0)!==0)return false;d['fp'+k]=pk(i,0,0);d['ft'+k]=now;d['fw'+k]=0},true)){tell('หยอดเมล็ดไม่สำเร็จ เมล็ดยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
+   if(!st.tx(d=>{st.why('mfpl,'+c.s);if(!take(d,c.s,1))return false;if((d['fp'+k]|0)!==0)return false;d['fp'+k]=pk(i,0,0);d['ft'+k]=now;d['fw'+k]=0},true)){tell('หยอดเมล็ดไม่สำเร็จ เมล็ดยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
    FL.pl++;FL.lk=Date.now()+1300;fx('mwbag',0);
    tell('หยอดเมล็ด'+c.n+'แล้ว อีก '+c.d+' วันเก็บได้'+(hasCan()?'':' ยังไม่มีบัวรดน้ำ'),1);return true}catch(e){bad('หยอดเมล็ด',e);return false}};
  const water=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
@@ -109,13 +109,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fert=(k,b)=>{try{const z=FZ.find(q=>q.b===b),st=ST(),now=srv(),p=plot(k,now);if(!z||!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(p.ready){FL.deny++;tell(p.c.n+'โตแล้ว เก็บได้เลย',1);return false}if(p.f&b){FL.deny++;tell('ใส่'+z.n+'ไปแล้ว',1);return false}
    if((bagOf()[z.id]|0)<1){FL.deny++;tell('ไม่มี'+z.n+' ซื้อที่'+AG.n,1);return false}
-   if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||(fOf(v)&b))return false;if(!take(d,z.id,1))return false;d['fp'+k]=pk(c.i,fOf(v)|b,wOf(v))},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ปุ๋ยยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
+   if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||(fOf(v)&b))return false;st.why('mfpl,'+z.id);if(!take(d,z.id,1))return false;d['fp'+k]=pk(c.i,fOf(v)|b,wOf(v))},true)){tell('ใส่ปุ๋ยไม่สำเร็จ ปุ๋ยยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
    FL.fz++;FL.lk=Date.now()+1200;fx('mwsack',0);const q=plot(k,now);
    tell('ใส่'+z.n+'แล้ว ได้ราว '+(q?q.yld:p.yld)+' กิโลกรัม',1);return true}catch(e){bad('ใส่ปุ๋ย',e);return false}};
  const harvest=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(!p.ready){FL.deny++;tell('ยังไม่โต อีก '+dTxt(p.left),1);return false}
    const bg=bagOf(),why=bagRoom(st,bg,p.c.o,p.yld,ITEMS()[p.c.o].mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+p.c.n+'ได้ไม่เกิน '+ITEMS()[p.c.o].mx+' กิโลกรัม':'กระเป๋าเต็ม',1);return false}
-   const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
+   const n=p.yld;if(!st.tx(d=>{const v=d['fp'+k]|0,c=cOf(v);if(!c||c.i!==p.c.i)return false;st.why('mfhv,'+c.o);d.bag[c.o]=(d.bag[c.o]|0)+n;d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;d.fhv=Math.min(1e9,(d.fhv|0)+1);d.fkg=Math.min(1e9,(d.fkg|0)+n)},true)){tell('เก็บไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.hv++;FL.lk=Date.now()+1600;fx('mwmkcut',0);fx('mwbag',.9);
    tell('เก็บ'+p.c.n+'ได้ '+n+' กิโลกรัม',1);return true}catch(e){bad('เก็บผลผลิต',e);return false}};
  const clear=k=>{try{const st=ST(),now=srv(),p=plot(k,now);if(!st||!p)return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}

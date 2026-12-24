@@ -3,7 +3,7 @@
    อ่านโค้ดเกมจริงทั้งหมด แล้วหาทุกจุดที่เขียนค่าเงิน (coin gold sm sh sx cash)
      โลกผู้ฝึกตนและดาวเหรินเจียน: ต้องอยู่ใน mny('รหัส,ค่า', () => {...}) ของ src/game/money-ledger.js
      โลกปัจจุบัน: ต้องอยู่ใน tx(d => {...}) ที่เรียก why('รหัส,ค่า') ในตัวเดียวกัน
-     รหัสทุกตัวต้องมีกติกาใน server/rules/money-rules.js
+     รหัสทุกตัวต้องมีกติกาใน server/rules/money-rules.js  รหัสในธุรกรรมที่ไม่มีเงินเปลี่ยนเลย (เฉพาะของในกระเป๋า รอบ 284) ต้องมีกติกาใน server/rules/item-rules.js
    จุดที่ไม่ใช่การเปลี่ยนเงินของผู้เล่น (ค่าเริ่มต้น ตัวซ่อม ไฟล์หวงห้าม) อยู่ใน tools/moneyscan-allow.json พร้อมเหตุผล เพิ่มจุดใหม่ต้องอ่านโค้ดจุดนั้นและเขียนเหตุผลเอง
    ใช้: node tools/moneyscan.js          แสดงจุดที่ไม่ผ่าน
         node tools/moneyscan.js --list   แสดงรหัสทั้งหมดที่เกมใช้ และจำนวนจุด */
@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(R + '/src/game').filter(x => x.endsWith('.js'))) 
   while ((m = INC.exec(src))) parts.push({ file: m[3], line0: 1, text: fs.readFileSync(path.join(R, m[3]), 'utf8') });
 }
 const CUR = new Set(['coin', 'gold', 'sm', 'sh', 'sx', 'cash']), nm = n => !n ? '' : n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' ? nm(n.object) + '.' + (n.computed ? '[' + (n.property.type === 'Literal' ? n.property.value : '?') + ']' : n.property.name) : '(' + n.type + ')';
-const bad = [], codes = {}, sites = {}; let sum = 0, pays = 0;
+const bad = [], codes = {}, icodes = {}, sites = {}; let sum = 0, pays = 0;
 // รหัสจากข้อความแรกของ mny หรือ why: อ่านได้เฉพาะส่วนหน้าที่เป็นข้อความตรงๆ จนถึงจุลภาค
 const lead = n => { if (!n) return ''; if (n.type === 'Literal') return String(n.value); if (n.type === 'TemplateLiteral') return n.quasis[0].value.cooked; if (n.type === 'BinaryExpression') return lead(n.left); if (n.type === 'ConditionalExpression') return lead(n.consequent) + '\n' + lead(n.alternate); if (n.type === 'LogicalExpression') return lead(n.right); return ''; };
 for (const p of parts) {
@@ -28,7 +28,7 @@ for (const p of parts) {
   const fnOf = () => { const L = []; for (let i = 0; i < st.length; i++) if (isFn(st[i])) { const q = st[i - 1]; L.push((st[i].id && st[i].id.name) || (q && q.type === 'VariableDeclarator' && nm(q.id)) || (q && q.type === 'AssignmentExpression' && nm(q.left)) || (q && q.type === 'Property' && (q.key.name || q.key.value)) || ''); } return L.filter(Boolean).slice(-1)[0] || ''; };
   (function w(n) {
     if (!n || typeof n.type !== 'string') return; st.push(n);
-    if (n.type === 'CallExpression' && /(^|\.)(mny|why)$/.test(nm(n.callee)) && n.arguments.length) { const L = lead(n.arguments[0]).split('\n').map(x => x.split(',')[0]).filter(Boolean); for (const c of L) if (/^[a-z][a-z0-9]{1,7}$/.test(c)) (codes[c] = codes[c] || []).push(p.file + ':' + (p.line0 + n.loc.start.line - 1)); }
+    if (n.type === 'CallExpression' && /(^|\.)(mny|why)$/.test(nm(n.callee)) && n.arguments.length) { const L = lead(n.arguments[0]).split('\n').map(x => x.split(',')[0]).filter(Boolean); const tx = /(^|\.)why$/.test(nm(n.callee)) && cb(/(^|\.)tx$/), B = tx && !has(tx, x => /^(Assignment|Update)Expression$/.test(x.type) && (t => t.type === 'MemberExpression' && !t.computed && t.property.name === 'cash')(x.type === 'UpdateExpression' ? x.argument : x.left)) ? icodes : codes; for (const c of L) if (/^[a-z][a-z0-9]{1,7}$/.test(c)) (B[c] = B[c] || []).push(p.file + ':' + (p.line0 + n.loc.start.line - 1)); }
     // ตัวจ่ายและตัวคืนเงินกลาง จดบัญชีอยู่ข้างในแล้ว คนเรียกต้องบอกเหตุเสมอ ไม่บอก = ถูกจดเป็นเงินที่ไม่รู้ที่มา (B278-05 แชตรอบ 277 จับได้ 3 จุด)
     if (n.type === 'CallExpression' && /(^|\.)(payMenu|payBack)$/.test(nm(n.callee))) { const back = /payBack$/.test(nm(n.callee)), a = n.arguments[back ? 1 : 4], at = p.file + ':' + (p.line0 + n.loc.start.line - 1); pays++; const L = a ? lead(a).split('\n').map(x => x.split(',')[0]).filter(Boolean) : []; if (!a) bad.push((back ? 'payBack' : 'payMenu') + ' ไม่บอกเหตุของเงิน ' + at); else for (const c of L) if (/^[a-z][a-z0-9]{1,7}$/.test(c)) (codes[c] = codes[c] || []).push(at); }
     if (n.type === 'AssignmentExpression' || n.type === 'UpdateExpression') {
@@ -38,7 +38,8 @@ for (const p of parts) {
     for (const k of KEYS[n.type] || []) { const c = n[k]; Array.isArray(c) ? c.forEach(w) : w(c); } st.pop();
   })(ast.body[0]);
 }
-const AF = path.join(__dirname, 'moneyscan-allow.json'), A = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, 'utf8')) : {}, rules = require(path.join(R, 'server/rules/money-rules.js'))(JSON.parse(fs.readFileSync(path.join(R, 'server/rules/money-tables.json'), 'utf8')));
+const AF = path.join(__dirname, 'moneyscan-allow.json'), A = fs.existsSync(AF) ? JSON.parse(fs.readFileSync(AF, 'utf8')) : {}, T9 = JSON.parse(fs.readFileSync(path.join(R, 'server/rules/money-tables.json'), 'utf8')), rules = require(path.join(R, 'server/rules/money-rules.js'))(T9), irules = require(path.join(R, 'server/rules/item-rules.js'))(T9, JSON.parse(fs.readFileSync(path.join(R, 'server/rules/item-tables.json'), 'utf8')));
+for (const c of Object.keys(icodes)) if (!irules[c]) bad.push('รหัส ' + c + ' ของธุรกรรมที่ไม่มีเงินเปลี่ยน ไม่มีกติกาใน server/rules/item-rules.js ใช้ที่ ' + icodes[c].slice(0, 3).join(' '));
 for (const k of Object.keys(sites)) { const a = A[k]; if (!a || !a.why || String(a.why).length < 6) bad.push('เงินเปลี่ยนโดยไม่จด ' + k.split('|').slice(0, 2).join(' ใน ') + ' บรรทัด ' + sites[k].join(' ') + ' : ' + k.split('|').slice(2).join('|')); else if (sites[k].length > (a.n || 1)) bad.push('จุดที่ยกเว้นไว้มีเพิ่มขึ้น ' + k + ' เดิม ' + (a.n || 1) + ' ตอนนี้ ' + sites[k].length); }
 const gone = Object.keys(A).filter(k => !sites[k]); for (const c of Object.keys(codes)) if (!rules[c] && c[0] !== 'z') /* รหัสขึ้นต้น z = ตัวรับเงินที่เปลี่ยนโดยไม่บอกที่มา เซิร์ฟเวอร์จับเป็นรายการผิดเอง */ bad.push('รหัส ' + c + ' ไม่มีกติกาใน server/rules/money-rules.js ใช้ที่ ' + codes[c].slice(0, 3).join(' '));
 if (process.argv.includes('--list')) console.log(Object.keys(codes).sort().map(c => c + ' ' + codes[c].length).join('  '));
