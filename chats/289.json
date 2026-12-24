@@ -32,13 +32,13 @@
   "tools/realmscan-allow.json",
   "tools/tests-r209/r201/lib.js",
   "tools/tests-r209/r251/t_reg251.js",
+  "tools/tests-r209/r278/t_led278.js",
+  "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r289/t_rst289.js",
-  "tools/testwords-allow.json",
-  "tools/tests-r209/r278/t_led278.js",
-  "tools/tests-r209/r284/t_itm284.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798114756060,
+ "t": 1798115928248,
  "branch": "round289",
- "sha": "a9cc17d4ab84"
+ "sha": "b8cd7f78212a"
 }
