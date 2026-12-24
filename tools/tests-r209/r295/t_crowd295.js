@@ -67,6 +67,10 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   const b5 = await A.ev(`(()=>{const T=window.__t5,o=${ONE};if(!T)return null;clearInterval(T.iv);return {mv:T.mv,bad:T.bad,n:T.n,d:o?Math.round(Math.hypot(o.w.x-S.x,o.w.y-S.y)):-1,on:window.__NL77.tx84.on}})()`), b5s = await A.ev(SAY), b5f = (await fxp()) - n5;
   await A.ev('(window.__NL77.tx84.on=0,delete S.trx84,1)'); const b5k = await until(() => A.ev(`(()=>{const o=${ONE};return !!o&&Math.hypot(o.w.x-S.x,o.w.y-S.y)<=10})()`), 9000);
   T('ข5 ผู้ติดตามรับทัณฑ์ เจ้าของเดินห่างไป เขายืนอยู่กับที่ ไม่ฟ้องและไม่สร้างสำนักใหม่ จบทัณฑ์แล้วกลับมาข้างตัว', !!p5 && !!b5 && b5.on === 1 && b5.n > 60 && b5.mv === 0 && b5.bad === 0 && b5.d > 10 && !b5s.length && b5f === 0 && b5k, { p5, b5, b5s, b5f, b5k });
+  // ---------- ง ตัวตรวจตอนเริ่ม ----------
+  // ผู้มาเยือนของแต่ละวันสุ่มเมืองจากวันที่ บางวันสองคนได้เมืองเดียวกัน (25 ธ.ค. 2569) ไม่ใช่คนซ้ำ แต่คนเดียวกันสองตัวยังต้องฟ้อง
+  const d1 = await A.ev("(()=>{const v=W.find(w=>w.vis104),n0=W.length,D=()=>window.__DIAG().self.filter(t=>/คนซ้ำในเขตเดียวกัน/.test(t));if(!v)return null;try{W.push(Object.assign({},v,{n:'นักพรตทดลอง สองเก้าห้า (ผู้มาเยือน)'}));const a=D();W.push(Object.assign({},v));return {now:a,dup:D()}}finally{W.length=n0}})()");
+  T('ง1 ผู้มาเยือนสองคนในเมืองเดียวกัน และผู้ติดตามสามคนข้างตัว ไม่ถูกฟ้องว่าคนซ้ำ คนเดียวกันสองตัวยังถูกฟ้อง', !!d1 && !d1.now.length && d1.dup.length === 1 && (await A.ev(FOL)) === N3, d1);
   // หลังจากนี้ตัดเฉพาะข้อความของเรื่องที่ชุดนี้ตั้งใจทำพังเอง (ก5 ข2) และจังหวะไม่เกิน 1.5 วินาทีหลังใส่สำนักหรือสั่งผู้ติดตามด้วยมือ (ในเกมจริงสร้างผ่านตราก่อตั้ง) การฟ้องเท็จของจริงดูที่ข้อ ข2 ถึง ข4
   const er = e0.concat(both.flatMap(C => C.errs(/เสียงเท้าผู้เล่นอื่น: เดินอยู่ 1 คน|สำนักส่วนตัว: |ผู้ติดตาม: รายชื่อในโลก/))); T('ค1 คอนโซลสะอาดทั้งสองเครื่อง', !er.length, er.slice(0, 4));
   await H.close(); process.exit(done('รอบ 295 เสียงเท้าในที่คนแน่น และผู้ติดตามบนเนิน') ? 1 : 0);

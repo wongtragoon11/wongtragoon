@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="ปิดเสียงอ่านแต้มสงครามสำนักแยกได้ และแต้มไม่แทรกตอนเปิดเมนู">
-<meta name="ipo-build" content="1798133764247">
+<meta name="ipo-why" content="เสียงเท้าคนข้างๆ ดังครบ ผู้ติดตามไม่หายบนเขา และปิดเสียงอ่านแต้มสงครามแยกได้">
+<meta name="ipo-build" content="1798134367974">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -2298,7 +2298,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   PEAKS.forEach(p=>{const z=zoneAt(p.x,p.y);if(!z||z.id!==p.z||p.x<0||p.y<0||!(p.h>=1&&p.h<=ALT_MAX)||!(p.r>p.h)||heightAt(p.x,p.y)!==p.h)is.push('ภูเขา '+p.n+' ตั้งค่าผิด')});
   {const kc=k=>{const sh=k.startsWith('S+'),b=sh?k.slice(2):k;return(sh?'S+':'')+(/^[a-z]$/.test(b)?'Key'+b.toUpperCase():/^\d$/.test(b)?'Digit'+b:({'/':'Slash','\\':'Backslash','.':'Period',',':'Comma','[':'BracketLeft',']':'BracketRight',' ':'Space'})[b]||b)};/* ชื่อในตาราง KEYS (เช่น S+a) เป็นรหัสปุ่ม (S+KeyA) */
   ['climbUp','climbDn','musUp','musDn','sfxUp','sfxDn','trackNear','mradarB','herbMenu'].forEach(a=>{if(typeof A[a]!=='function')is.push('ปุ่ม '+a+' ไม่มีคำสั่ง');const k=Object.keys(KEYS).find(x=>KEYS[x]===a);if(!k)is.push('ปุ่ม '+a+' ไม่ได้ผูกคีย์บอร์ด');else{const c=kc(k);if(!MAIN.some(m=>m[1]===c))is.push('ปุ่ม '+a+' ไม่มีในเมนูโทรศัพท์');if(!$('pad').querySelector('[data-code="'+c+'"]'))is.push('ปุ่ม '+a+' ไม่มีในแผงปุ่มสัมผัส')}})}
-  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc+(w.obj?'|'+w.n:''));/* รอบ 277: สิ่งของ (obj เช่น แปลงผัก ตู้จ่ายน้ำมัน บันได) มีหลายชิ้นในเขตเดียวได้ ฟ้องเมื่อชื่อซ้ำกันเท่านั้น */ /* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
+  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);if(w.ps||w.fo)return;/* รอบ 295: คนในสำนักส่วนตัวและผู้ติดตามใช้รหัสชนิดเดียวกันทุกคน มีตัวตรวจคนซ้ำของตัวเอง (chkPS) */const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc+(w.obj||w.vis104?'|'+w.n:''));/* รอบ 295 (B295-08): ผู้มาเยือน (vis104) คนละคนสุ่มได้เมืองเดียวกันบางวัน นับคนซ้ำจากชื่อ */ /* รอบ 277: สิ่งของ (obj เช่น แปลงผัก ตู้จ่ายน้ำมัน บันได) มีหลายชิ้นในเขตเดียวได้ ฟ้องเมื่อชื่อซ้ำกันเท่านั้น */ /* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
   R.forEach((r,i)=>{if(r.length<4||r.some(v=>!fin(v)))is.push('ตารางพลัง '+i)});
   return is}
  A.diag=function(){SELF=selfCheck();say('ตรวจระบบ: ข้อผิดพลาดที่ดักได้ '+nE+' ครั้ง แก้ข้อมูลอัตโนมัติ '+nF+' ครั้ง ตรวจข้อมูลเกม '+(SELF.length?SELF.length+' จุดผิดปกติ เช่น '+SELF.slice(0,3).join(', '):'ปกติทั้งหมด')+(ER.length?' ล่าสุด '+ER[ER.length-1]:''),1)};
