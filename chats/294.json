@@ -2,8 +2,14 @@
  "r": "294",
  "doing": "ร้านหยกขึ้นเว็บแล้ว 01:51 (2d7cd77) กำลังเฝ้าหน้าสถานะ 15 นาที ต่อไปชุดที่ 2 ของร้านหยกรอผู้บงการอนุมัติ",
  "state": "on",
- "files": [],
- "t": 1798138309134,
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "src/game/jade-shop.js",
+  "tools/gate.js",
+  "tools/precheck.js"
+ ],
+ "t": 1798139513408,
  "branch": "round294",
  "sha": "2d7cd77ef4eb"
 }
