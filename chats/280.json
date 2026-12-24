@@ -1,7 +1,7 @@
 {
  "r": "280",
  "branch": "round280",
- "sha": "511d5e571193",
+ "sha": "e026d06da2b0",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -26,24 +26,24 @@
   "src/game/sect-npc-system.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "src/modern/systems/audioSystem.js",
   "tools/bots/bench.js",
   "tools/bots/crowd.js",
   "tools/bots/map.json",
   "tools/gate.js",
   "tools/precheck.js",
+  "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/p197.js",
   "tools/tests-r209/r251/t_reg251.js",
   "tools/tests-r209/r255/t_fix255.js",
+  "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r274/m_net274.js",
   "tools/tests-r209/r274/t_net274.js",
+  "tools/tests-r209/r279/t_why279.js",
   "tools/tests-r209/r281/t_boss281.js",
-  "tools/tests-r209/r281/t_reset281.js",
-  "src/modern/systems/audioSystem.js",
-  "tools/tests-r209/ffb/harness.js",
-  "tools/tests-r209/r265/t_car265.js",
-  "tools/tests-r209/r279/t_why279.js"
+  "tools/tests-r209/r281/t_reset281.js"
  ],
  "doing": "มาช่วยแชตอื่น: รวมงานรอบ 274 276 277 279 เข้าด้วยกันในสาขา round280 หาจุดชนและจับผิดโค้ด (ไม่ส่งเข้า main) และเก็บเรื่องค้างของรอบ 276",
  "state": "on",
- "t": 1798097687322
+ "t": 1798097730935
 }
