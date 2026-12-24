@@ -34,19 +34,22 @@
   "server/test/t_settle293.js",
   "server/test/t_watch271.js",
   "src/game/game-core.js",
+  "src/game/jade-shop.js",
   "src/game/money-ledger.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/gate.js",
   "tools/money-tables.js",
+  "tools/precheck.js",
   "tools/realm-tables.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r286/t_rlm286.js",
   "tools/tests-r209/r289/t_rst289.js",
   "tools/tests-r209/r293/t_srv293.js",
+  "tools/tests-r209/r294/t_boot294.js",
   "tools/tests-r209/r298/t_pair298.js"
  ],
- "t": 1798140144825,
+ "t": 1798140241109,
  "branch": "round298",
- "sha": "b5606f1c6fc6"
+ "sha": "a8b58f731d17"
 }
