@@ -10,5 +10,5 @@ const suites = gate => [...new Set([...gate.matchAll(/'((?:tools\/tests-r209|ser
 const need = ({ gate, changed, blob, tries }) => suites(gate).filter(f => changed.includes(f)).filter(f => { const b = blob(f); return !b || !tries.some(t => t && t.k === name(f) && t.b === b); });
 const gateText = () => fs.readFileSync(path.join(REPO, 'tools/gate.js'), 'utf8'), blob = f => git(['rev-parse', 'HEAD:' + f]);
 const now = tries => need({ gate: gateText(), changed: git(['diff', '--name-only', 'origin/main...HEAD']).split('\n'), blob, tries: tries || [] });
-const passed = names => suites(gateText()).filter(f => names.includes(name(f))).map(f => ({ k: name(f), b: blob(f) })).filter(x => x.b);
+const passed = (names, at) => suites(gateText()).filter(f => names.includes(name(f))).map(f => ({ k: name(f), b: git(['rev-parse', (at || 'HEAD') + ':' + f]) })).filter(x => x.b);
 module.exports = { name, suites, need, now, passed };
