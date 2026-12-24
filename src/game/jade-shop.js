@@ -76,15 +76,15 @@
  /* ---------- เมนูของในโลกมนุษย์ ---------- */
  const PSH={car:'เช่ารถได้ทุกคัน',trv:'รถไฟฟ้า รถไฟ เรือ วิน และรถตุ๊กตุ๊ก',rm:'คอนโดทุกห้อง สระ และฟิตเนส'};/* บรรทัดในเมนูไม่เกิน 80 ตัวอักษร รายละเอียดเต็มอยู่ในหน้ายืนยัน */
  const CN=id=>P.CON.find(c=>c.i===id),mwUse=['cwork','cfire','cmega'],mwL=['cwork','cgrow','cfire','cmega'];
- const mwMenu=()=>{const w=P.notReady(),lv=P.bagLv(),it=[];Object.keys(P.PSN).forEach(k=>{const s=P.MWS9.find(a=>a.ps===k);it.push({t:s.n+' '+F(s.p)+' หยก '+(P.pasT(k)?P.pasT(k)+' ':'')+PSH[k],s})});
-  it.push({t:lv?'กระเป๋าเป้'+P.BGN[lv]+' '+P.bgT(lv):'ยังไม่มีกระเป๋าเป้ ตอนนี้ใส่ได้ '+P.BGK[0]+' ชนิด'});P.MWS9.filter(a=>a.bg&&a.bg[0]===lv).forEach(s=>it.push({t:'กระเป๋าเป้'+P.BGN[s.bg[1]]+' '+F(s.p)+' หยก '+P.bgT(s.bg[1]),s}));
-  mwL.forEach(id=>{const c=CN(id);it.push({t:c.n+' '+c.p+' หยก มีอยู่ '+cnt(id)+' '+c.d,c})});it.push({t:'กลับไปหน้าร้าน',b:1});
+ const mwMenu=()=>{const w=P.notReady(),lv=P.bagLv(),it=[];Object.keys(P.PSN).forEach(k=>{const s=P.MWS9.find(a=>a.ps===k);it.push({t:s.n+' '+F(s.p)+' หยก'+(P.pasT(k)?' '+P.pasT(k):'')+(P.soon(s.i)||' '+PSH[k]),s})});
+  it.push({t:lv?'กระเป๋าเป้'+P.BGN[lv]+' '+P.bgT(lv):'ยังไม่มีกระเป๋าเป้ ตอนนี้ใส่ได้ '+P.BGK[0]+' ชนิด'});P.MWS9.filter(a=>a.bg&&a.bg[0]===lv).forEach(s=>it.push({t:'กระเป๋าเป้'+P.BGN[s.bg[1]]+' '+F(s.p)+' หยก'+(P.soon(s.i)||' '+P.bgT(s.bg[1])),s}));
+  mwL.forEach(id=>{const c=CN(id);it.push({t:c.n+' '+c.p+' หยก มีอยู่ '+cnt(id)+(P.soon(id)||' '+c.d),c})});it.push({t:'กลับไปหน้าร้าน',b:1});
   menu('ของในโลกมนุษย์ '+(w||'หยกคงเหลือ '+F(P.bal())),it,{ent:x=>{if(x.b){mode='play';mn=null;return A.prem126()}if(x.s){mode='play';mn=null;return P.buy(x.s)}if(x.c)return mwCon(x.c);say(x.t)}})};
  const mwCon=c=>{const L=[];if(mwUse.includes(c.i)&&cnt(c.i)>0)L.push({t:'ใช้ มี '+cnt(c.i),a:'u'});if(c.i==='cgrow'&&cnt(c.i)>0)L.push({t:'มี '+cnt(c.i)+' ถุง ใส่ได้ที่แปลงผัก',a:'i'});if(!L.length)return P.conAsk(c);L.push({t:'ซื้อเพิ่ม',a:'b'},{t:'กลับ',a:'k'});menu(c.n,L,{ent:x=>{if(x.a==='b')return P.conAsk(c);if(x.a==='k')return mwMenu();if(x.a==='i')return say(x.t);mode='play';mn=null;useItem(c.i)}})};
  /* กล่องที่ซื้อแล้วยังไม่ได้เปิด ขึ้นบรรทัดแรกของร้านทั้งสองโลก ในกระเป๋าของโลกผู้ฝึกตนกด Enter ที่กล่องก็เปิดได้เหมือนของทุกชิ้น */
  const top=()=>P.bxL().map(b=>({t:'เปิด'+b.n+' '+(b.big?'กล่องใหญ่':'กล่องเล็ก')+' มี '+b.q+' กล่อง',jd:()=>{mode='play';mn=null;P.bxOpen(b.id)}}));
  const lines=()=>{const L=[],i=CL.ask&&Date.now()-CL.ask.t<CLT?CL.ask:null;if(i)L.push({t:i.a==='c'?'ไปหา '+i.n+' ที่'+zN(i.z):'ให้ '+i.n+' มาหา',jd:()=>{mode='play';mn=null;ansOk()}},{t:'ไม่ตกลงกับ '+i.n,jd:()=>{mode='play';mn=null;ansNo()}});
-  L.push({t:'ของในโลกมนุษย์ กระเป๋าเป้ สิทธิ์ใช้ฟรี และของใช้',jd:mwMenu});if(orbHas())L.push({t:orbT(),jd:orbMenu});else{const s=P.SHI.jorb;L.push({t:s.n+' '+F(s.p)+' หยก เปิดเสียงฝนหรือคลื่นทะเลฟังได้ตลอด',jd:()=>{mode='play';mn=null;P.buy(s)}})}return L};
+  L.push({t:'ของในโลกมนุษย์ กระเป๋าเป้ สิทธิ์ใช้ฟรี และของใช้',jd:mwMenu});if(orbHas())L.push({t:orbT(),jd:orbMenu});else{const s=P.SHI.jorb;L.push({t:s.n+' '+F(s.p)+' หยก'+(P.soon('jorb')||' เปิดเสียงฝนหรือคลื่นทะเลฟังได้ตลอด'),jd:()=>{mode='play';mn=null;P.buy(s)}})}return L};
  const use=(id,c)=>{if(cnt(id)<1)return say('ไม่มี'+c.n);if(c.k==='mark')return mark(id);if(c.k==='call')return call(id);if(c.k==='mega')return mega(id);if(c.k==='fw')return fire(id);if(c.k==='gr')return say('ปุ๋ยทองใช้ที่แปลงผักในโลกมนุษย์');say(c.n)};
  /* ---------- ต่อเข้ากับเกม ---------- */
  const API={use,cnt,take,lines,top,tick:()=>tick(),fx:c=>P.fx9(c),map,onS,J,CL,ORB,OVG,D,noGo,warpTo,pals,mark,call,mega,fire,show5,mwMenu,orbMenu,orbTick,regen,clSweep,pvpNow,FMK},HK={jd:API,jdB:buf,jdRg:regen,jdPass:k=>P.pasEnd(k),jdLeft:k=>{const e=P.pasEnd(k);return e?Math.max(0,e-P.srv()):0},jdBag:()=>P.bagLv(),jdBagT:()=>({K:P.BGK,M:P.BGM})};
@@ -111,6 +111,8 @@
  grd({id:'jd_snd',...G9(sBad,()=>{Object.keys(SD0).forEach(k=>{if(!P.SND[k])P.SND[k]=JSON.parse(SD0[k])});const K=KNx();if(K)FNS().forEach(n=>{if(!K.url[n]&&UR[n])K.url[n]=UR[n]})})});
  grd({id:'jd_orb',...G9(()=>{const o=orbHas()?orbO():null,B=(window.__AUDIO||{}).BED,L=B&&B.L?B.L.jorb:null;if(!o){J.oT=0;return L&&Date.now()-(L.t||0)>6000?'เสียงลูกแก้วดังทั้งที่ปิด':''}if(!HOOK.eng2||!HOOK.eng2.c()||(L&&L.name===o[2])){J.oT=0;return ''}if(!J.oT)J.oT=Date.now();return Date.now()-J.oT>12000?'เปิดลูกแก้วแล้วแต่ไม่มีเสียง':''},()=>{J.oT=0;const B=(window.__AUDIO||{}).BED;if(!orbHas()||!orbO()){if(B&&B.L&&B.L.jorb){try{B.L.jorb.s.stop()}catch(e){}delete B.L.jorb}}else{wantS([orbO()[2]]);orbTick()}})});
  grd({id:'jd_call',...G9(()=>{const n=Date.now(),b=Object.keys(CL.out).some(u=>!CL.out[u]||!(n-CL.out[u].t<CLT+10000));return b||(CL.ask&&!(n-CL.ask.t<CLT+10000))?'คำชวนของยันต์เรียกสหายค้าง':''},()=>{CL.out={};CL.ask=null})});
+ /* ราคาจากเซิร์ฟเวอร์ (บอกว่าของชิ้นไหนยังไม่เปิดขาย): ต่อบัญชีหยกได้แล้วแต่ราคาไม่มาใน 25 วินาที ฟังใหม่ */
+ grd({id:'jd_prc',...G9(()=>P.ok&&P.PRC.sub&&!P.PRC.v&&Date.now()-P.PRC.at>25000?'ไม่ได้ราคาของร้านจากเซิร์ฟเวอร์':'',()=>P.prcRe())});
  grd({id:'jd_busy',...G9(()=>J.busy&&Date.now()-J.busyT>20000?'ตัวรอผลของโทรโข่งหรือพลุค้าง':'',()=>{J.busy=0})});
  grd({id:'jd_gold',...G9(()=>{const T=window.__MW&&window.__MW.sys.state&&window.__MW.sys.state.ST;if(!T||!T.has())return '';for(let k=0;k<40;k++){const v=T.get('fp'+k)|0;if((v&2048)&&!(v&15))return 'แปลงผักที่ '+(k+1)+' มีปุ๋ยทองแต่ไม่มีผัก'}return ''},()=>{const T=window.__MW.sys.state.ST;T.tx(d=>{for(let k=0;k<40;k++){const v=d['fp'+k]|0;if((v&2048)&&!(v&15))d['fp'+k]=0}},true)})});
  grd({id:'jd_news',...G9(()=>!NEWS.some(n=>n&&n.gd==='r294')?'ข่าวร้านหยกหาย':!(window.__GOPEN&&typeof window.__GOPEN.r294==='function')?'คู่มือร้านหยกหาย':'',()=>{nPut294();gPut294()})});

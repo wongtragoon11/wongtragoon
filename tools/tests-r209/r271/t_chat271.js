@@ -33,11 +33,12 @@ const until=async(f,ms)=>{const t=Date.now();while(Date.now()-t<ms){try{if(await
  const w7=await until(async()=>(await P()).length>=4,10000),p7=(await P()).map(x=>x.split(': ')[1]);
  T('ป1 ส่งข้อความส่วนตัว 4 ข้อความติดกัน ได้ครบตามลำดับ',p7.slice(0,4).join()===W7.join(),{ms:w7,p7});
  // ผู้รับไม่ได้ฟังอยู่ (ซ่อนหน้าเกม) แล้วกลับมา ต้องได้ครบ รวมข้อความยาว
- await B.ev("(Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}),1)");await sleep(4500);
+ /* รอบ 294 (B294-12): เกมเลิกฟังในจังหวะตรวจทุก 3 วินาที เครื่องทดสอบที่งานหนักตรวจช้ากว่า 4.5 วินาทีได้ จึงรอจนเซิร์ฟเวอร์เห็นว่าเครื่องผู้รับเลิกฟังช่องข้อความส่วนตัวจริง ไม่รอเป็นเวลาตายตัว */
+ const lis=()=>H.th.engine.upViews(['pm',idB]),l0=await until(lis,8000);await B.ev("(Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}),1)");const td=await until(()=>!lis(),25000);console.log('วัดได้ ผู้รับเลิกฟังหลังซ่อนหน้าเกม '+td+' มิลลิวินาที');
  await A.ev("(async()=>{for(const t of ['ค้างหนึ่ง','ค้างสอง',"+JSON.stringify('ค้างยาว'+'กขคงจฉชซ'.repeat(32))+"])await HOOK.pm28.send("+to+",t);return 1})()");await sleep(800);const n8=(await P()).length;
  await B.ev("(delete document.hidden,1)");
- const w8=await until(async()=>(await P()).length>=n8+3,12000),p8=(await P()).slice(n8).map(x=>x.split(': ')[1]||'');
- T('ป2 ผู้รับไม่ได้ฟังอยู่ กลับมาได้ครบ 3 ข้อความตามลำดับ',n8===p7.length&&W8.every((w,i)=>String(p8[i]||'').startsWith(w)),{ms:w8,n8,p8:p8.map(x=>x.slice(0,10))});
+ const w8=await until(async()=>(await P()).length>=n8+3,25000),p8=(await P()).slice(n8).map(x=>x.split(': ')[1]||'');
+ T('ป2 ผู้รับไม่ได้ฟังอยู่ กลับมาได้ครบ 3 ข้อความตามลำดับ',l0>0&&td>0&&n8===p7.length&&W8.every((w,i)=>String(p8[i]||'').startsWith(w)),{ms:w8,l0,td,n8,p8:p8.map(x=>x.slice(0,10))});
  T('ป3 ข้อความส่วนตัวยาวมาเป็นข้อความเดียวครบทุกตัว',p8.length===3&&String(p8[2]).split(UN).length-1===32,{n:p8.length});
  const mine=await A.ev("S.chat[4].filter(x=>/ถึง บีสองเจ็ดหนึ่ง: ค้างยาว/.test(x)).length");T('ป4 ผู้ส่งเห็นข้อความยาวเป็นบรรทัดเดียว',mine===1,mine);
  const who=await B.ev("(()=>{const L=S.chat[4].filter(x=>/ค้างสอง/.test(x));const r=HOOK.pm28.who(L[0]);return r&&r.id})()"),uA=((H.hub&&H.hub.users['c271a@test.x'])||{}).uid;
