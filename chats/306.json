@@ -20,9 +20,21 @@
   "tools/soundbook.js",
   "tools/soundlib/heard.rule",
   "tools/tests-r209/r287/t_duel287.js",
-  "tools/tests-r209/r297/t_fight297.js"
+  "tools/tests-r209/r297/t_fight297.js",
+  "build.js",
+  "server/deploy/report-live.sh",
+  "server/src/link.js",
+  "server/src/watch.js",
+  "server/test/t_guard278.js",
+  "server/test/t_link301.js",
+  "server/test/t_watch271.js",
+  "src/game/entry-watch.js",
+  "src/game/game-core.js",
+  "tools/build-tests/test-build.js",
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r301/t_enter301.js"
  ],
- "t": 1798153217911,
+ "t": 1798153749360,
  "branch": "round306",
- "sha": "4ef9844ea43b"
+ "sha": "08a2a6e542f5"
 }
