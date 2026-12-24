@@ -35,16 +35,10 @@
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r289/t_rst289.js",
   "tools/testwords-allow.json",
-  "server/README.md",
-  "server/rules/fight-tables.json",
-  "server/src/core.js",
-  "server/src/fight.js",
-  "server/src/server.js",
-  "server/test/t_fight287.js",
-  "tools/fight-tables.js",
-  "tools/tests-r209/r287/t_duel287.js"
+  "tools/tests-r209/r278/t_led278.js",
+  "tools/tests-r209/r284/t_itm284.js"
  ],
- "t": 1798114374504,
- "branch": "HEAD",
- "sha": "e5775e857f16"
+ "t": 1798114756060,
+ "branch": "round289",
+ "sha": "a9cc17d4ab84"
 }
