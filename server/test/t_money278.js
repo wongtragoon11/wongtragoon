@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบสมุดบัญชีเงินรอบ 278 เกมตัวจริง (money-ledger.js) กับเซิร์ฟเวอร์ตัวจริง (money.js) ครบ 9 แบบของ docs/rules/standing-orders-r272.md
 // ก เล่นปกติยาวๆ ยอดต้องตรงทุกบาท  ข ส่งค่าปลอม  ค ส่งซ้ำ ผิดลำดับ มาช้า หาย  ง เซิร์ฟเวอร์ล้มกลางทาง  จ สองเครื่องบัญชีเดียวกัน  ฉ สมุดแก้และลบไม่ได้  ช ข้อความมั่ว  ซ เซิร์ฟเวอร์จริงผ่านเน็ต  ฌ สมุดบัญชีพัง เซฟต้องไม่กระทบ  ญ กติกาครบทุกรหัสที่เกมใช้
-// ใช้: node --no-warnings server/test/t_money278.js   ต้องขึ้น ผ่าน 43 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_money278.js   ต้องขึ้น ผ่าน 44 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { Money, parse, judge, cut, loadRules } = require('../src/money'), { createServer } = require('../src/server'), { Store } = require('../src/store'), { device, fresh, acts } = require('./led278'), WebSocket = require('../vendor/ws');
 const REPO = path.join(__dirname, '..', '..'), RF = path.join(REPO, 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), near = (a, b) => Math.abs(a - b) < 1e-3;
@@ -62,5 +62,8 @@ const one = (w, d, o) => { const M = mk(srvOf()), uid = 'uX', z = [0, 0, 0, 0, 0
     M.onWrite = () => { throw new Error('พังตั้งใจ'); }; A.mny('mfk', () => { A.S.mw.cash += 15; }); ok((await put(a, 'uAAA', A)) === true, 'ฌ3 ตัวรับของสมุดบัญชีพังเอง เซฟยังสำเร็จ'); a.ws.close(); b.ws.close(); M.stop(); await S.close(); }
   // ---------- ญ กติกาครบ ----------
   { const used = new Set(), walk = d => { for (const f of fs.readdirSync(path.join(REPO, d))) { const p = d + '/' + f; if (fs.statSync(path.join(REPO, p)).isDirectory()) walk(p); else if (/\.js$/.test(f)) { const t = fs.readFileSync(path.join(REPO, p), 'utf8'); for (const m of t.matchAll(/(?:mny\(|why\(|earn\([^()]*?,(?:[^()]*?,)?|payOut\([^()]*?,(?:null,)?(?:[^()]*?,)?|,)'([a-z][a-z0-9]{1,7})(?=['",])/g)) if (R[m[1]]) used.add(m[1]); for (const m of t.matchAll(/(?:[^a-zA-Z_.]mny\(|\.why\()'([a-z][a-z0-9]{1,7})[',]/g)) used.add(m[1]); } } }; walk('src'); const un = [...used].filter(k => !R[k] && !/^z/.test(k)); ok(used.size > 95 && !un.length, 'ญ1 ทุกรหัสที่เกมใช้มีกติกาบนเซิร์ฟเวอร์', { n: used.size, un }); const idle = Object.keys(R).filter(k => !used.has(k) && k !== 'gm'); ok(!idle.length, 'ญ2 ไม่มีกติกาของรหัสที่เกมไม่ใช้แล้ว', idle); }
+  // ---------- ฎ หน่วยความจำ ----------
+  { require('v8').setFlagsFromString('--expose-gc'); const gc = require('vm').runInNewContext('gc'), { Money } = require('../src/money.js'), M = new Money({ engine: {}, store: { leaf: () => null }, S: {}, o: {} }, { file: null }), pad = 'ข้อความในเซฟ'.repeat(9000); gc(); const h0 = process.memoryUsage().heapUsed;
+    for (let i = 0; i < 150; i++) { M.onWrite([{ p: ['saves', 'm' + i], v: { js: '{"n":' + i + ',"t":"' + pad + i + '","led278":"1|abcdef' + i + '|1|0,0,0,0,0,0,0|1|0,0,0,0,0,0,0|' + 'x'.repeat(200) + '"}', st: 1 } }]); M.Q.length = 0; } gc(); const mb = (process.memoryUsage().heapUsed - h0) / 1048576; ok(M.same.size === 150 && mb < 6, 'ฎ1 จำเซฟล่าสุดของ 150 คน (คนละ 108,000 ตัวอักษร) หน่วยความจำค้างไม่ถึง 6 เมกะไบต์ (B278-13)', +mb.toFixed(1)); M.stop(); }
   fs.rmSync(dir, { recursive: true, force: true }); console.log('ผ่าน ' + P + ' ไม่ผ่าน ' + F); process.exit(F ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
