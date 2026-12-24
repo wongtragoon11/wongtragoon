@@ -1,0 +1,50 @@
+'use strict';
+// ชุดทดสอบรอบ 274 การบีบอัดช่องสด: เบราว์เซอร์จริงต่อเซิร์ฟเวอร์จริง ส่งเซฟแบบเดียวกับเกม นับไบต์ที่วิ่งบนสายจริง
+// ใช้: node --no-warnings tools/tests-r209/r274/t_net274.js    ต้องขึ้นว่า ผ่าน N ข้อ ไม่ผ่าน 0 ข้อ
+const path = require('path'), http = require('http'), zlib = require('zlib'), net = require('net'), crypto = require('crypto');
+const REPO = path.join(__dirname, '..', '..', '..'), { createServer } = require(path.join(REPO, 'server/src/server.js'));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ok = 0, bad = 0; const T = (n, c, i) => { if (c) ok++; else bad++; console.log((c ? 'ผ่าน ' : 'ไม่ผ่าน ') + n + (i !== undefined ? ' | ' + JSON.stringify(i).slice(0, 400) : '')); };
+(async () => {
+  const { chromium } = require('/opt/npm-tools/node_modules/playwright'); // ตัวเดียวกับ ffb/harness.js
+  const ids = Array.from({ length: 700 }, (_, i) => 'item' + (i * 7919 % 9973).toString(36)), mk = i => JSON.stringify({ step: 35, exp: 1000 + i * 7, hp: 5000 - i, inv: ids.map(id => ({ id, q: 1 + id.length % 9 })), pname: 'ผู้วัดสาย', x: 100 + i, y: 50, sv: i, t: 1798000000000 + i * 4000 });
+  const page0 = http.createServer((q, r) => { r.setHeader('Content-Type', 'text/html'); r.end('<title>t</title>'); }); await new Promise(r => page0.listen(0, '127.0.0.1', r));
+  const br = await chromium.launch({ executablePath: process.env.IPO_CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] }), pg = await br.newPage(); await pg.goto('http://127.0.0.1:' + page0.address().port + '/');
+  const run = async deflate => {
+    const S = createServer({ port: 0, testAuth: true, deflate, flushMs: 5 }), port = await S.listen(), saves = Array.from({ length: 20 }, (_, i) => mk(i));
+    const r = await pg.evaluate(async ({ port, saves }) => {
+      const ws = new WebSocket('ws://127.0.0.1:' + port + '/ws'), W = new Map(); let id = 0; await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; });
+      ws.onmessage = e => { for (const m of [].concat(JSON.parse(e.data))) if (m.i && W.has(m.i)) { W.get(m.i)(m); W.delete(m.i); } }; const rq = m => new Promise(res => { m.i = ++id; W.set(m.i, res); ws.send(JSON.stringify(m)); });
+      const a = await rq({ o: 'auth', t: 't.uz' }), out = []; for (let i = 0; i < saves.length; i++) { const x = await rq({ o: 'set', p: 'saves/uz', v: { js: saves[i], sv: i, st: 35, dv: 'd', ow: 'o', t: { '.sv': 'timestamp' } } }); out.push(x.e || 'ok'); }
+      for (let i = 0; i < 50; i++) await rq({ o: 'set', p: 'online/uz', v: { n: 'ผู้วัดสาย', t: Date.now(), lv: 35 } });
+      const back = await rq({ o: 'get', p: 'saves/uz/js' }); ws.close(); return { ext: ws.extensions, auth: !a.e, out, same: back.r === saves[saves.length - 1] };
+    }, { port, saves }); await sleep(400);
+    const s = S.status(), js = S.store.get(['saves', 'uz', 'js']); await S.close(); return { r, s, same: js === saves[saves.length - 1], raw: saves.reduce((a, x) => a + Buffer.byteLength(x), 0) };
+  };
+  const A = await run(false), B = await run(true);
+  T('ก1 ไม่เปิดบีบอัด ทำงานเหมือนรอบ 267', A.r.ext === '' && A.r.auth && A.r.out.every(x => x === 'ok') && A.same && A.r.same && A.s.z === false, [A.r.ext, A.s.wIn]);
+  T('ก2 เปิดบีบอัด เบราว์เซอร์ตกลงใช้เองโดยไม่ต้องแก้เกม', /permessage-deflate/.test(B.r.ext), B.r.ext);
+  T('ก3 เซฟ 20 ก้อนถึงเซิร์ฟเวอร์ครบและตรงทุกตัวอักษร อ่านกลับก็ตรง', B.r.auth && B.r.out.every(x => x === 'ok') && B.same && B.r.same);
+  T('ก4 ไบต์บนสายขาขึ้นเหลือไม่ถึงหนึ่งในสิบ', B.s.wIn * 10 < A.s.wIn, { ไม่บีบ: A.s.wIn, บีบ: B.s.wIn, เท่า: +(A.s.wIn / B.s.wIn).toFixed(1) });
+  T('ก5 ยอดข้อมูลที่โปรแกรมเห็น (หลังคลาย) เท่ากันทั้งสองแบบ', Math.abs(A.s.bIn - B.s.bIn) < 2000, [A.s.bIn, B.s.bIn]);
+  { // iPhone และ Safari รุ่นเก่าที่มีบั๊กกับการบีบอัด ต้องได้แบบไม่บีบ
+    const S = createServer({ port: 0, testAuth: true, deflate: true }), port = await S.listen(), hs = ua => new Promise(res => { const k = net.connect(port, '127.0.0.1'); let d = ''; k.on('data', x => { d += x.toString('latin1'); if (d.includes('\r\n\r\n')) { k.destroy(); res(/^HTTP\/1\.1 101/.test(d) ? /permessage-deflate/i.test(d) : null); } }); k.on('error', () => res(null)); k.write('GET /ws HTTP/1.1\r\nHost: x\r\nUser-Agent: ' + ua + '\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ' + crypto.randomBytes(16).toString('base64') + '\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Extensions: permessage-deflate\r\n\r\n'); });
+    const R = []; for (const u of ['Mozilla/5.0 (iPhone; CPU iPhone OS 15_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.2 Mobile/15E148 Safari/604.1', 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/96.0 Mobile/15E148 Safari/604.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.1 Safari/605.1.15', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36', 'Mozilla/5.0 (Linux; Android 13; SM-A155F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36']) R.push(await hs(u));
+    T('ก6 iPhone และ Safari รุ่น 15 ลงไปไม่บีบ เครื่องอื่นบีบ', JSON.stringify(R) === '[false,false,false,true,true,true]', R);
+    const { WebSocket: WS } = require(path.join(REPO, 'server/vendor/ws')); const down = async ua => { S.engine.write(null, [{ p: 'saves/uz', v: { js: mk(1), sv: 1, st: 35 } }], { admin: true }); const o0 = S.status().wOut, w = new WS('ws://127.0.0.1:' + port + '/ws', { perMessageDeflate: true, headers: { 'User-Agent': ua } }); await new Promise((a, b) => { w.on('open', a); w.on('error', b); }); const got = new Promise(res => w.on('message', d => { for (const m of [].concat(JSON.parse(String(d)))) if (m.i === 2) res(m.r); })); w.send('{"i":1,"o":"auth","t":"t.uz"}'); w.send('{"i":2,"o":"get","p":"saves/uz/js"}'); const v = await got; await sleep(100); const n = S.status().wOut - o0; w.close(); await sleep(50); return [v === mk(1), n]; };
+    const an = await down('Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'), ip = await down('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1');
+    T('ก7 ขาลงบีบให้ Android ไม่บีบให้ iPhone ทุกรุ่น ได้ข้อมูลตรงทั้งคู่', an[0] && ip[0] && an[1] < 8000 && ip[1] > 18000, { Android: an[1], iPhone: ip[1] }); await S.close();
+  }
+  { // ระเบิดบีบอัด: ข้อความ 60 เมกะไบต์บีบเหลือนิดเดียว เซิร์ฟเวอร์ต้องตัดสายโดยไม่คลายจนล้น
+    const body = Buffer.from(zlib.deflateRawSync(Buffer.alloc(60 * 1024 * 1024, 0x20), { finishFlush: zlib.constants.Z_SYNC_FLUSH }).subarray(0, -4)); // เตรียมก่อนวัดหน่วยความจำ
+    const S = createServer({ port: 0, testAuth: true, deflate: true }), port = await S.listen(), m0 = process.memoryUsage().rss;
+    const closed = await new Promise(res => { const k = net.connect(port, '127.0.0.1'), t = setTimeout(() => { k.destroy(); res(false); }, 8000); let up = false; k.on('data', d => { if (!up && /101/.test(d.toString('latin1'))) { up = true; const mask = crypto.randomBytes(4), P = Buffer.from(body); for (let i = 0; i < P.length; i++) P[i] ^= mask[i & 3]; const h = P.length < 65536 ? Buffer.from([0xC1, 0x80 | 126, P.length >> 8, P.length & 255]) : (() => { const b = Buffer.alloc(10); b[0] = 0xC1; b[1] = 0x80 | 127; b.writeBigUInt64BE(BigInt(P.length), 2); return b; })(); k.write(Buffer.concat([h, mask, P])); } }); k.on('close', () => { clearTimeout(t); res(up); }); k.on('error', () => { }); k.write('GET /ws HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ' + crypto.randomBytes(16).toString('base64') + '\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Extensions: permessage-deflate\r\n\r\n'); });
+    const grew = Math.round((process.memoryUsage().rss - m0) / 1048576); T('ข1 ข้อความที่บีบมาหลอก 60 เมกะไบต์ ถูกตัดสาย หน่วยความจำไม่พุ่ง', closed && grew < 40, { ตัดสาย: closed, หน่วยความจำเพิ่มเมกะไบต์: grew }); T('ข2 เซิร์ฟเวอร์ยังทำงานต่อ', S.status().ok === true); await S.close();
+  }
+  { // ต่อพร้อมกัน 200 สาย ส่งเซฟพร้อมกัน วัดหน่วยความจำและเวลา
+    const S = createServer({ port: 0, testAuth: true, deflate: true, maxPerIp: 500 }), port = await S.listen(); if (global.gc) global.gc(); const m0 = process.memoryUsage().rss;
+    const r = await pg.evaluate(async ({ port, saves }) => { const L = []; for (let k = 0; k < 200; k++) L.push((async () => { const ws = new WebSocket('ws://127.0.0.1:' + port + '/ws'), W = new Map(); let id = 0; await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; }); ws.onmessage = e => { for (const m of [].concat(JSON.parse(e.data))) if (m.i && W.has(m.i)) { W.get(m.i)(m); W.delete(m.i); } }; const rq = m => new Promise(res => { m.i = ++id; W.set(m.i, res); ws.send(JSON.stringify(m)); }); await rq({ o: 'auth', t: 't.u' + k }); let e = 0; for (let i = 0; i < 5; i++) { const x = await rq({ o: 'set', p: 'saves/u' + k, v: { js: saves[i], sv: i, st: 35, dv: 'd', ow: 'o', t: { '.sv': 'timestamp' } } }); if (x.e) e++; } return [ws, e]; })()); const t0 = performance.now(), R = await Promise.all(L), ms = performance.now() - t0; const e = R.reduce((a, x) => a + x[1], 0); window.__L = R; return { ms: Math.round(ms), e }; }, { port, saves: Array.from({ length: 5 }, (_, i) => mk(i)) });
+    const mb = Math.round((process.memoryUsage().rss - m0) / 1048576), s = S.status(); T('ค1 200 คนต่อพร้อมกัน ส่งเซฟคนละ 5 ก้อน สำเร็จทุกก้อน', r.e === 0 && s.conns === 200, r); T('ค2 หน่วยความจำเพิ่มไม่เกิน 200 เมกะไบต์', mb < 200, { เพิ่มเมกะไบต์: mb, วินาที: r.ms / 1000, ขาขึ้นกิโลไบต์: Math.round(s.wIn / 1024), คลายแล้วกิโลไบต์: Math.round(s.bIn / 1024) }); await S.close();
+  }
+  await br.close(); page0.close(); console.log('ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

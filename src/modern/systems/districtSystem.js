@@ -237,7 +237,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   pt(z,'ทางเดินริมทางรถไฟ ทางเหนือของสถานี จุดฟังขบวนวิ่งผ่าน',417,100);pt(z,'ทางเดินริมทางรถไฟ ทางใต้ของสถานี จุดฟังขบวนวิ่งผ่าน',417,500)}
  const COACH=['ขบวนรถธรรมดา จาก'+CST+'ไป'+AYU,'ขบวนรถธรรมดา จาก'+AYU+'ไป'+CST,'ขบวนรถเร็ว จาก'+CST+'ไป'+AYU,'ขบวนรถเร็ว จาก'+AYU+'ไป'+CST];
  const ZT=zone('mwt1','ตู้โดยสารรถไฟทางไกล โลกปัจจุบัน',17000,40000,30,22,'m6rs_coach',['r_mwlin_1',.02,0],T.WALL,'cw',0);
- {const z=ZT;area(z,'cw',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});
+ {const z=ZT;z.cabin=1;area(z,'cw',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});
   COACH.forEach((n,i)=>{area(z,'c'+i,{n:'ตู้โดยสารชั้น 3 '+n,sf:'m6rs_coach'});R(z,2,1+5*i,27,3+5*i,T.FLOOR,'c'+i)});
   seal(z);z.arr=[4,2];z.seeds=COACH.map((n,i)=>[4,2+5*i])}
  const RAIL={AYU,CST,YST,RLEN,COACH,C:{k:'C',n:CST,z:'mws1',ax:'x',cen:108,tk:[0,19,26],pf:[0,16,23],hd:1,door:[150,3]},Y:{k:'Y',n:YST,z:'mw3',ax:'y',cen:300,tk:[0,421,433],pf:[0,417,427],hd:-1,xg:[[0,0],[418,310],[424,310]]},seat:(i,dn)=>[4+8*Math.max(0,Math.min(2,(dn|0)-1)),2+5*i]};/* hd ทิศที่ขบวนออกไปตามแกน (สถานีรถไฟกลาง ออกไปทางตะวันออก บวก / อยุธยา ขบวนจากกรุงเทพมหานครวิ่งขึ้นเหนือ ลบ) */
@@ -300,9 +300,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     R(z,x0+40,40,x0+109,154,T.FLOOR,'v');R(z,x0+55,45,x0+94,70,T.BLDG,'va')}});
   seal(z);z.arr=[80,148];z.seeds=YC.map((c,k)=>[5+155*k+75,148])}
  const ZF=zone('mwf1','บนเรือข้ามฟาก'+PSK+' โลกปัจจุบัน',20000,40000,14,8,'m6is_deck',['r_mwfeng_1',.102,0],T.WALL,'fw',0);
- {const z=ZF;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
+ {const z=ZF;z.cabin=1;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
  const ZK=zone('mwk1','ในรถตุ๊กตุ๊ก โลกปัจจุบัน',20100,40000,12,26,'m6is_tuk',['r_mwkeng_1',.0891,0],T.WALL,'kw',0);
- {const z=ZK;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
+ {const z=ZK;z.cabin=1;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
 
  /* ---------- รอบ 249 ส่วนที่ 2 (ผู้บงการสั่ง 19 ธ.ค. 2569 19:48 "รถยก ... ไม่มีโกดังก็สร้างขึ้นมาสิ"): โกดังสินค้าถนนโรจนะ บนเกาะเมืองอยุธยา เป็นอาคารภายใน (ไม่ต้องกว้าง 500 ช่อง) ประตูอยู่ทางเท้าฝั่งเหนือของถนนโรจนะ
     ผัง 44 x 30 ช่อง: ชั้นวางพาเลทสูง 4 แถว ลานจอดรถยกมุมตะวันตกเฉียงใต้ ลานขึ้นของหน้าประตูโกดัง งานขับรถยกอยู่ท้ายไฟล์นี้ (fkM fkTick) ---------- */
@@ -503,7 +503,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   &&(!o||(o.n>=1&&o.n<=3&&o.left>=1&&o.left<=o.n&&Number.isFinite(o.due)&&typeof o.g==='string'&&o.g.length>0))&&(FK.st<0||(FK.st<=3&&!!o))};
  const HND={mwdsign:sign,mwhin:whIn,mwhout:whOut,mwhsg:whSign,mwhfk:fkStart},DO={mwdsign:'ฟังว่าย่าน'+SUN+'มีอะไร',mwhin:'เข้าโกดังสินค้า',mwhout:'ออกจากโกดังไปถนนโรจนะ',mwhsg:'ฟังป้ายโกดังสินค้า',mwhfk:'เริ่มกะขับรถยก หรือยกพาเลทขึ้นรถบรรทุก'};
  /* ---------- ลงทะเบียนเขต จุด และพื้นตั้งต้น ---------- */
- const zo=z=>({id:z.id,n:z.n,r:[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],b:0,safe:1,min:0,mw:1});
+ const zo=z=>Object.assign({id:z.id,n:z.n,r:[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],b:0,safe:1,min:0,mw:1},z.cabin?{cabin:1}:null);/* cabin (รอบ 277) = ห้องในยานพาหนะ ไม่มีสถานที่ให้ล็อกเป้าโดยตั้งใจ */
  const ZO={};ZS.forEach(z=>{ZO[z.id]=zo(z)});
  const zPut=()=>{let f=0;ZS.forEach(z=>{const o=ZO[z.id],q=Z.find(a=>a.id===z.id);if(!q){Z.push(o);f++;return}if(q.mw!==1){q.mw=1;f++}if(q.safe!==1){q.safe=1;f++}if(q.b!==0){q.b=0;f++}if(q.min!==0){q.min=0;f++}if(q.n!==o.n){q.n=o.n;f++}if(!Array.isArray(q.r)||q.r.length!==4||q.r.some((v,i)=>v!==o.r[i])){q.r=o.r.slice();f++}});return f};
  const zOk=()=>ZS.every(z=>{const o=ZO[z.id],q=Z.find(a=>a.id===z.id);return !!q&&q.mw===1&&q.safe===1&&q.b===0&&q.min===0&&q.n===o.n&&Array.isArray(q.r)&&q.r.length===4&&q.r.every((v,i)=>v===o.r[i])&&Z.filter(a=>a.id===z.id).length===1});

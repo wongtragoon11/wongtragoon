@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="เพิ่มสมุดบัญชีเงิน กันเงินหายและกันเงินผิด">
-<meta name="ipo-build" content="1798091608988">
+<meta name="ipo-why" content="เข้าเกมเร็วขึ้น ชื่อบัญชีไม่หาย และเพิ่มสมุดบัญชีกันเงินผิด">
+<meta name="ipo-build" content="1798091629561">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -15,7 +15,7 @@ h1{font-size:18px;margin:0 0 6px}#stat{border:1px solid var(--bd);padding:6px;ma
 #pad,#mob{display:flex;flex-wrap:wrap;gap:4px}#pad[hidden],#mob[hidden]{display:none}#mob button{flex:1 1 45%;text-align:left;padding:10px}#mob div{flex:1 1 100%;padding:6px 2px}#pad button,#mob button{min-width:44px;min-height:44px;font-size:15px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}
 #login,#pwrs{max-width:420px;margin:0 auto;padding:8px}#login label,#pwrs label{display:block;margin-top:10px}#login input,#pwrs input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin-top:4px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}.lb{display:flex;gap:8px;margin-top:14px}.lb button{flex:1;min-height:44px;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px}#login[hidden],#pwrs[hidden],#pr_form[hidden]{display:none}#pwrs input[type=checkbox]{width:auto;margin-right:8px}.sm{font-size:13px}</style></head><body>
 <section id="login" aria-label="เข้าสู่ระบบ"><h1>เข้าสู่ระบบ มรรคาเซียนออนไลน์</h1><p id="lmsg" role="alert"></p>
-<label for="l_name">ชื่อตัวละคร</label><input id="l_name" autocomplete="nickname" maxlength="20">
+<label for="l_name">ชื่อตัวละคร (เข้าสู่ระบบเว้นว่างได้)</label><input id="l_name" autocomplete="nickname" maxlength="20">
 <label for="l_mail">อีเมล</label><input id="l_mail" type="email" autocomplete="email">
 <label for="l_pass">รหัสผ่าน (อย่างน้อย 6 ตัว)</label><input id="l_pass" type="password" autocomplete="current-password">
 <fieldset id="l_sexf" style="margin-top:10px;border:1px solid var(--bd);border-radius:6px"><legend>เพศของตัวละคร (เลือกตอนสร้างบัญชีใหม่ เลือกแล้วเปลี่ยนไม่ได้)</legend><label><input type="radio" name="l_sex" value="m" style="width:auto;margin-right:8px"> ชาย</label><label><input type="radio" name="l_sex" value="f" style="width:auto;margin-right:8px"> หญิง</label></fieldset>
@@ -1528,8 +1528,11 @@ const NAMEOK179=n=>typeof n==='string'&&n.trim().length>=2&&n.trim().length<=24&
 function pickName179(sv){try{const src=PV9.__NAMESRC||'',nw=PV9.__NAME;if((src==='srv'||src==='new'||src==='local')&&NAMEOK179(nw))return String(nw).trim();if(NAMEOK179(sv))return String(sv).trim();
  try{for(const k of ['ipo_rem','ipo_pre']){const r=JSON.parse(localStorage.getItem(k)||'null');if(r&&String(r.m||'').toLowerCase()===String(PV9.__EMAIL||'').toLowerCase()&&NAMEOK179(r.n))return String(r.n).trim()}}catch(e){}
  if(NAMEOK179(nw))return String(nw).trim();return String(sv||nw||'ผู้ฝึกตน')}catch(e){return String(sv||PV9.__NAME||'ผู้ฝึกตน')}}
-CHK.push(()=>{const o=[];try{if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o});
-(PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
+/* รอบ 277: ชื่อบัญชีที่อ่านได้จริง (หรือที่เพิ่งเปลี่ยนด้วยยันต์) คือชื่อจริงเสมอ ชื่อในเกมต้องตรงกัน ไม่ตรงให้ตัวซ่อมคืน (B277-01 B277-02) */
+const accN277=()=>PV9.__NAMESRC==='srv'&&NAMEOK179(PV9.__NAME)?String(PV9.__NAME).trim():'';
+const nmChk277=()=>{const o=[];try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2)o.push('ชื่อตัวละคร: ชื่อว่างหรือผิดรูป');else if(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))o.push('ชื่อตัวละคร: เป็นชื่อตั้งต้น ทั้งที่มีชื่อจริงอยู่');else if(a&&S.pname!==a)o.push('ชื่อตัวละคร: ไม่ตรงกับชื่อบัญชี')}catch(e){o.push('ชื่อตัวละคร ตัวตรวจพัง '+e.message)}return o};
+CHK.push(nmChk277);(PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{nmChk277().forEach(m=>is.push(m))});
+(PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{const a=accN277();if(typeof S.pname!=='string'||S.pname.trim().length<2||(S.pname==='ผู้ฝึกตน'&&NAMEOK179(pickName179('')))||(a&&S.pname!==a)){const n=pickName179(NAMEOK179(S.pname)?S.pname:'');if(n&&n!==S.pname){S.pname=n;try{save()}catch(e){}fx.push(['name179','คืนชื่อตัวละคร '+n])}}}catch(e){}});
 /* ===== PATCH 2 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ===== */
 const GM_ALLOW=[];/* เพิ่มบัญชีทดสอบอื่นที่นี่ */
 S.acct=PV9.__ACC||'';S.email=PV9.__EMAIL||'';S.pname=pickName179(S.pname);if(S.god==null)S.god=true;
@@ -1707,7 +1710,7 @@ Object.assign(KEYS,{o:'mradar','S+o':'mradarB','S+m':'herbMenu',u:'guide',F4:'ne
 {const r=MAIN.find(x=>x[1]==='KeyA');if(r)r[0]='เช็คคนรอบตัว (A)';MAIN.push(['เรดาร์สมุนไพร (O)','KeyO'],['เช็คอสูร บอสก่อน (Shift+O)','S+KeyO'],['เมนูสมุนไพรและของที่เก็บได้ (Shift+M)','S+KeyM'],['คู่มือเกม (U)','KeyU'],['ประกาศ (F4)','F4'],['ออกจากระบบ (F10)','F10']);
 [['O','KeyO'],['U','KeyU'],['F4','F4'],['F10','F10']].forEach(([l,c])=>{const b=document.createElement('button');b.tabIndex=-1;b.onmousedown=e=>e.preventDefault();b.textContent=l;b.setAttribute('aria-label','ปุ่ม '+l);b.onclick=()=>{if(mode==='input')return;handle({code:c,shiftKey:false});render()};$('pad').appendChild(b)})}
 renderMob();
-setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+' กด U อ่านคู่มือ');autoNew();showNews(false);S.dly=dayKey();showDaily();save()},900);
+setTimeout(()=>{const n9=String(S.pname||'ผู้ฝึกตน'),y9=String(PV9.__NMTY||'');say((y9&&y9.toLowerCase()!==n9.toLowerCase()?'ชื่อที่ถูกคือ ':'สวัสดี ')+n9+' กด U อ่านคู่มือ');/* รอบ 277: พิมพ์ชื่อผิดตอนเข้าสู่ระบบ คำทักบอกชื่อที่ถูก (B277-03) */autoNew();showNews(false);S.dly=dayKey();showDaily();save()},900);
 /* ===== PATCH 6 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระดับสร้างรากฐาน ขั้น 1 ถึงขั้นสูงสุด ===== */
 Object.assign(I,{pill_hp5:{n:'โอสถคืนชีพบรรพกาล (ฟื้นเลือด 40,000)',u:'hp',v:40000,p:2500},pill_qi5:{n:'โอสถรวมปราณบรรพกาล (ฟื้นปราณ 6,000)',u:'qi',v:6000,p:1200},pill_xp5:{n:'โอสถเพิ่มปราณบรรพกาล (เพิ่มแต้มฝึกฝน 120,000)',u:'xp',v:120000,p:25000},
 sw_thunder:{n:'กระบี่สายฟ้าฟาด (ศาสตราวิญญาณเกรดสูง)',u:'eq',atk:600,p:60000},sw_lion:{n:'กระบี่ราชสีห์เพลิงสวรรค์ (ศาสตราวิญญาณเกรดสุดยอด)',u:'eq',atk:1000},
@@ -2141,8 +2144,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   PEAKS.forEach(p=>{const z=zoneAt(p.x,p.y);if(!z||z.id!==p.z||p.x<0||p.y<0||!(p.h>=1&&p.h<=ALT_MAX)||!(p.r>p.h)||heightAt(p.x,p.y)!==p.h)is.push('ภูเขา '+p.n+' ตั้งค่าผิด')});
   {const kc=k=>{const sh=k.startsWith('S+'),b=sh?k.slice(2):k;return(sh?'S+':'')+(/^[a-z]$/.test(b)?'Key'+b.toUpperCase():/^\d$/.test(b)?'Digit'+b:({'/':'Slash','\\':'Backslash','.':'Period',',':'Comma','[':'BracketLeft',']':'BracketRight',' ':'Space'})[b]||b)};/* ชื่อในตาราง KEYS (เช่น S+a) เป็นรหัสปุ่ม (S+KeyA) */
   ['climbUp','climbDn','musUp','musDn','sfxUp','sfxDn','trackNear','mradarB','herbMenu'].forEach(a=>{if(typeof A[a]!=='function')is.push('ปุ่ม '+a+' ไม่มีคำสั่ง');const k=Object.keys(KEYS).find(x=>KEYS[x]===a);if(!k)is.push('ปุ่ม '+a+' ไม่ได้ผูกคีย์บอร์ด');else{const c=kc(k);if(!MAIN.some(m=>m[1]===c))is.push('ปุ่ม '+a+' ไม่มีในเมนูโทรศัพท์');if(!$('pad').querySelector('[data-code="'+c+'"]'))is.push('ปุ่ม '+a+' ไม่มีในแผงปุ่มสัมผัส')}})}
-  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc);/* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
-  Z.forEach(z=>{const L=mapPlaces(z);if(L.some(w=>w.lm&&!(PV9.__MPLM&&PV9.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')});/* เมนู M เฉพาะสถานที่ที่ไปได้ */
+  {const T1=['smith_1','armor_1','herb_1','talman_1','tgroup_1','healer_1'],cnt={};W.forEach(w=>{if(!w.npc)return;if(w.z==='v'&&(/_[1-9]$/.test(w.npc)||T1.includes(w.npc)))is.push('หมู่บ้านเริ่มต้นมีร้านหรือครูระดับสูง '+w.n);const k=w.z+'|'+(w.fk&&w.fid!=null?'fid'+w.fid:w.npc+(w.obj?'|'+w.n:''));/* รอบ 277: สิ่งของ (obj เช่น แปลงผัก ตู้จ่ายน้ำมัน บันได) มีหลายชิ้นในเขตเดียวได้ ฟ้องเมื่อชื่อซ้ำกันเท่านั้น */ /* รอบ 159: ชาวนครที่ออกไปเดินนอกเมืองมีรหัสชนิดซ้ำกันข้ามเมืองได้ ให้นับคนซ้ำจากรหัสตัวคน fid แทน */cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)is.push('คนซ้ำในเขตเดียวกัน '+w.n)})}/* กฎเหล็กหมวด 7 ข้อ 4 และ 5 */
   R.forEach((r,i)=>{if(r.length<4||r.some(v=>!fin(v)))is.push('ตารางพลัง '+i)});
   return is}
  A.diag=function(){SELF=selfCheck();say('ตรวจระบบ: ข้อผิดพลาดที่ดักได้ '+nE+' ครั้ง แก้ข้อมูลอัตโนมัติ '+nF+' ครั้ง ตรวจข้อมูลเกม '+(SELF.length?SELF.length+' จุดผิดปกติ เช่น '+SELF.slice(0,3).join(', '):'ปกติทั้งหมด')+(ER.length?' ล่าสุด '+ER[ER.length-1]:''),1)};
@@ -2150,7 +2152,23 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  /* รอบ 168: จังหวะตัวซ่อม (__WDT) ให้ตัวตรวจเบื้องหลังเห็น ถ้าหยุดเกิน 15 วินาที ตัวตรวจสั่งเริ่มใหม่ และตัวซ่อมก็เริ่มตัวตรวจใหม่ถ้าตัวตรวจหยุด */
  {const WDT=PV9.__WDT={last:Date.now(),n:0,iv:0,restart:0};WDT.start=()=>{try{clearInterval(WDT.iv)}catch(e){}WDT.iv=setInterval(()=>{WDT.last=Date.now();WDT.n++;try{watchdog()}catch(e){rec('watchdog: '+e.message)}
    try{const B=PV9.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}},3000);WDT.last=Date.now()};WDT.start()}
- setTimeout(()=>{try{SELF=selfCheck();if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}},1500);
+ /* เมนู M เฉพาะสถานที่ที่ไปได้ (รอบ 277 ย้ายจากเนื้อของ selfCheck มาเป็นตัวตรวจย่อย 12 ชิ้น ตรวจครบทุกเขตเหมือนเดิม) */
+ for(let k=0;k<12;k++)(PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{Z.forEach((z,i)=>{if(i%12!==k)return;const L=mapPlaces(z);if(L.some(w=>w.lm&&!(PV9.__MPLM&&PV9.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!z.cabin&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')})});
+ /* รอบ 277 (B277-05 B277-09): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
+    ตอนนี้ทำทีละชิ้น (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH) ตรวจครบทุกชิ้นเหมือนเดิม
+    ทำเฉพาะตอนไม่มีข้อความรอพูดและผู้เล่นไม่ได้กดปุ่มใน 1.2 วินาทีล่าสุด (รอได้ไม่เกิน 40 วินาที) ทำครั้งละราว 0.05 วินาทีแล้วพักอย่างน้อย 4 เท่าของเวลาที่เพิ่งใช้
+    ชิ้นไหนพบของผิดปกติ ตรวจชิ้นนั้นซ้ำหลัง 6 วินาที ฟ้องเฉพาะที่ผิดทั้งสองรอบ ระบบที่ยังเริ่มไม่เสร็จจึงไม่ถูกฟ้องผิด */
+ setTimeout(()=>{const G=PV9.__R5DGH=PV9.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=[],i=-1,re=[],p1=null,todo=null;
+  const wait=()=>{try{return Date.now()-t0<40000&&(PV9.__SR.q().length>0||Date.now()-lastInputT<1200)}catch(e){return false}};
+  const one=k=>{const n=is.length;if(k<0){const hold=G.splice(0);try{selfCheck().forEach(x=>is.push(x))}finally{G.unshift(...hold)}}else try{G[k](is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}return is.length>n};
+  const step=()=>{try{if(wait()){setTimeout(step,150);return}
+    const a=performance.now(),rest=()=>setTimeout(step,Math.max(60,Math.min(2000,4*(performance.now()-a))));
+    if(!todo){do{if(one(i))re.push(i);i++}while(i<G.length&&performance.now()-a<50);
+      if(i<G.length){rest();return}
+      if(re.length){p1=is.map(nk);is=[];todo=re.slice();setTimeout(step,6000);return}}
+    else{do{one(todo.shift())}while(todo.length&&performance.now()-a<50);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
+    PV9.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())say('ตรวจระบบตอนเริ่ม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด กด Shift+F8 ดูรายงาน',1)}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+ {let c=0;CHK.push(()=>PV9.__SC277||++c<=40?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 40 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  PV9.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});PV9.__WD=watchdog}
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 10 แก้ข้อความท่วมสำหรับผู้เล่นตาบอด: แยกข้อความตอบสนองปุ่ม (RA อ่านทันที) ออกจากข้อความเบื้องหลัง (RP รวมสรุป ไม่บัง)
@@ -10282,14 +10300,14 @@ try{
 }catch(e){console.error('R16 เสียงคุย',e);try{bugLog('รอบที่ 16','ใส่ระบบเสียงคุยไม่สำเร็จ: '+e)}catch(x){}}
 
 /* ===== รอบที่ 17: ยันต์เปลี่ยนชื่อ (ราคา 10,000 หินวิญญาณต่ำ ทุกคนซื้อและใช้ได้ที่ร้านของชำทุกเมือง) =====
-   ใช้ยันต์ 1 แผ่น เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่)
+   ใช้ยันต์ 1 แผ่น เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ชื่อใหม่ถูกบันทึกลงบัญชี (เข้าสู่ระบบใช้แค่อีเมลกับรหัสผ่าน รอบ 277)
    ถ้าบันทึกชื่อขึ้นเซิร์ฟเวอร์ไม่สำเร็จ ยันต์ไม่หาย */
 try{
 {
  const RN_RE=/^[\u0E00-\u0E7Fa-zA-Z0-9 ]{2,20}$/;
  const RN={busy:0};
  I.rename_card={n:'ยันต์เปลี่ยนชื่อ',u:'rn',p:10000};
- IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วยันต์หมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น ครั้งหน้าเข้าสู่ระบบด้วยชื่อใหม่';
+ IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วยันต์หมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น';
  try{if(Array.isArray(SHOP.gen)&&!SHOP.gen.includes('rename_card'))SHOP.gen.push('rename_card')}catch(e){}
  try{if(SH9.gen&&Array.isArray(SH9.gen.list)&&!SH9.gen.list.includes('rename_card'))SH9.gen.list.push('rename_card')}catch(e){}
  const rnErr=n=>{
@@ -10305,7 +10323,7 @@ try{
    ask('เปลี่ยนชื่อตัวละคร ชื่อตอนนี้ '+(S.pname||'ผู้ฝึกตน')+' พิมพ์ชื่อใหม่ 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข เว้นวรรค แล้วกด Enter (กด Escape เพื่อยกเลิก)',v=>{
     const nm=String(v==null?'':v).replace(/\s+/g,' ').trim();
     const er=rnErr(nm);if(er){say(er);return A.renameCard(id)}
-    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' ยันต์จะถูกใช้หมด ครั้งหน้าต้องเข้าสู่ระบบด้วยชื่อใหม่',async()=>{
+    conf('ยืนยันเปลี่ยนชื่อจาก '+(S.pname||'ผู้ฝึกตน')+' เป็น '+nm+' ยันต์จะถูกใช้หมด',async()=>{
      try{
       if(RN.busy)return;
       if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
@@ -10315,7 +10333,7 @@ try{
       if(e2)return say(e2+' ยันต์ยังอยู่ในกระเป๋า');
       const old=S.pname||'ผู้ฝึกตน';rem('rename_card');S.pname=nm;try{save()}catch(x){}
       try{sfx('levelup')}catch(x){}
-      say('เปลี่ยนชื่อสำเร็จ เป็น '+nm+' ครั้งหน้าเข้าสู่ระบบด้วยชื่อนี้');
+      say('เปลี่ยนชื่อสำเร็จ เป็น '+nm);
       try{if(mode==='menu'&&mn&&(mn.bag||mn.t==='กระเป๋า'))invMenu(true)}catch(x){}
      }catch(x){RN.busy=0;try{bugLog('ยันต์เปลี่ยนชื่อ','ผิดพลาด '+(x&&x.message))}catch(y){}say('เปลี่ยนชื่อไม่สำเร็จ ยันต์ยังอยู่ในกระเป๋า')}
     })})
@@ -14774,7 +14792,10 @@ try{(()=>{
  NL.goods=goods;NL.nlKey=nlKey;
  /* ---------- รอบที่ 80 ส่วนที่ 3: ช่างหลอมศาสตรา (หลอม ย้ายความเข้ม ขายคืน) ทุกนคร ชาวนครมีชีวิต นครละ 80 คน คู่มือดินแดนใจกลาง ---------- */
  const used=new Set();W.forEach(w=>{if(w&&w.z&&/^nlc_/.test(w.z))used.add(w.x+','+w.y)});
- const freeNear=(z,x,y)=>{for(let r=0;r<40;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const X=x+dx,Y=y+dy,k=X+','+Y;if(used.has(k)||used.has((X+1)+','+Y)||used.has((X-1)+','+Y)||used.has(X+','+(Y+1))||used.has(X+','+(Y-1)))continue;const q=zoneAt(X,Y);if(!q||q.id!==z)continue;used.add(k);return[X,Y]}return null};
+ /* รอบ 277 (B277-07): หาที่ว่างใกล้จุดที่อยากวาง เดินเฉพาะช่องขอบของแต่ละวงตามลำดับเดิม และข้ามช่องนอกกรอบของเมืองก่อนถาม zoneAt (ช่องนอกกรอบไม่มีทางเป็นเมืองนั้น) ผลเหมือนเดิมทุกช่อง
+    เดิมจุดที่ตกนอกเมืองไล่ถามทุกเขตของโลก 6,241 ช่องต่อจุด หน้าเกมค้างตอนเปิดเกมราว 20 วินาทีบนเครื่องทดสอบ */
+ let q277=0;const freeNear=(z,x,y)=>{const B=Z.filter(a=>a&&a.id===z);if(!B.some(a=>x+39>=a.r[0]&&x-39<=a.r[2]&&y+39>=a.r[1]&&y-39<=a.r[3]))return null;
+  for(let r=0;r<40;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy+=(Math.abs(dx)===r||!r)?1:2*r){const X=x+dx,Y=y+dy;if(!B.some(a=>zIn(a,X,Y)))continue;const k=X+','+Y;if(used.has(k)||used.has((X+1)+','+Y)||used.has((X-1)+','+Y)||used.has(X+','+(Y+1))||used.has(X+','+(Y-1)))continue;q277++;const q=zoneAt(X,Y);if(!q||q.id!==z)continue;used.add(k);return[X,Y]}return null};
  CITIES.forEach(p=>{if(W.some(w=>w.z===p.id&&w.npc==='forge22'))return;const a=arrOf(p),q=freeNear(p.id,a[0]+40,a[1]+30);if(q)npc({z:p.id,n:'ช่างหลอมศาสตรา'+p.n+' (หลอมยกระดับ ย้ายความเข้ม ขายคืนของ)',x:q[0],y:q[1],npc:'forge22'})});
  /* ชาวนคร: เดินไปมาตามหน้าที่ของตัวเอง เดินมาทักทายเมื่อเจ้าเข้าใกล้ แล้วกลับไปทำงานต่อ ตำแหน่งคิดจากเวลาและรหัสคน ทุกเครื่องเห็นตรงกัน */
  const FOLK=[['นักเล่าตำนาน','lore'],['ยามประจำนคร','guard'],['ชาวประมงดาว','fish'],['พ่อค้าเร่','trader'],['ผู้ฝึกตนอิสระ','rogue'],['นักพรตชรา','elder'],['คนส่งสาร','courier'],['หมอเร่','doctor'],['ช่างซ่อมเรือเหาะ','shipw'],['นักสำรวจ','explorer'],['เด็กรับใช้โรงเตี๊ยม','inn'],['คนงานเหมืองวิญญาณ','miner'],['นักล่าสมบัติ','hunter'],['บัณฑิตหอคัมภีร์','scholar'],['แม่ค้าดอกไม้วิญญาณ','flower'],['ศิษย์สำนักพเนจร','disciple']];
@@ -14789,6 +14810,7 @@ try{(()=>{
  CITIES.forEach((p,ci)=>{const have=W.filter(w=>w.z===p.id&&w.npc).length-(PV9.__BLD82||[]).filter(b=>'nlc_'+b[0]===p.id).length;const a=arrOf(p);let need=Math.max(0,80-have),k=0;
   while(need>0&&k<200){const r=hsh(ci,k*3),r2=hsh(ci,k*3+1),r3=hsh(ci,k*3+2);k++;const ang=r*Math.PI*2,rad=40+r2*90;/* รอบ 83: เว้นลานจอดเรือรัศมี 30 ก้าวรอบจุดเทียบท่า ไม่ให้ชาวนครขวางเรือจอด */const q=freeNear(p.id,Math.round(a[0]+Math.cos(ang)*rad),Math.round(a[1]+Math.sin(ang)*rad));if(!q)continue;
    const FL=FOLKC[p.id]||FOLK,f=FL[(ci*5+k)%FL.length];let nm='';const s0=Math.floor(r3*FN.length*GN.length);for(let j=0;j<FN.length*GN.length;j++){const q=(s0+j*37)%(FN.length*GN.length),c=FN[q%FN.length]+GN[Math.floor(q/FN.length)];if(!FNU.has(c)){FNU.add(c);nm=c;break}}if(!nm){/* รอบ 100: เมืองเพิ่มเป็น 17 แห่ง ชื่อชุดเดิมหมด ใช้ชื่อเดิมต่อท้ายคำเรียกให้ไม่ซ้ำ */for(const sf of [' ผู้น้อง',' ผู้พี่',' ผู้เฒ่า',' ผู้มาใหม่']){for(let j=0;j<FN.length*GN.length&&!nm;j++){const q=(s0+j*37)%(FN.length*GN.length),c=FN[q%FN.length]+GN[Math.floor(q/FN.length)]+sf;if(!FNU.has(c)){FNU.add(c);nm=c}}if(nm)break}}if(!nm)continue;const o=npc({z:p.id,n:f[0]+' '+nm,x:q[0],y:q[1],npc:'nlf'+FOLKS.filter(q=>q.z===p.id).length,fk:1,ax:a[0],ay:a[1],role:f[1],hx:q[0],hy:q[1],fid:ci*1000+k});FOLKS.push(o);need--}});
+ PV9.__PL277=q277;/* จำนวนครั้งที่ถามเขตตอนวางผู้คน ใช้เฝ้าว่าการเปิดเกมไม่กลับไปช้าเหมือนเดิม */(PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{if(!(PV9.__PL277>0&&PV9.__PL277<=100000))is.push('เปิดเกม: การวางผู้คนถามเขตมากผิดปกติ '+PV9.__PL277+' ครั้ง')});
  NL.FOLKS=FOLKS;const FTY=[...new Set(FOLKS.map(o=>o.npc))];try{FTY.forEach(t=>{NPCDO[t]='ชาวนคร เดินไปมาทำงานของตัวเอง เดินมาทักทาย กด Enter คุย';VD['npc_'+t]=VD['npc_'+t]||.5})}catch(e){}
  const SLOT=40000,WR=14;
  const folkPos=(o,now)=>{const i=Math.floor(now/SLOT),ph=(now%SLOT)/SLOT,wp=j=>{const a=hsh(o.fid,j)*Math.PI*2,r=hsh(o.fid,j+7777)*WR;return[o.hx+Math.round(Math.cos(a)*r),o.hy+Math.round(Math.sin(a)*r)]};const A=wp(i),B=wp(i+1);const f=Math.min(1,ph*2);return[Math.round(A[0]+(B[0]-A[0])*f),Math.round(A[1]+(B[1]-A[1])*f)]};
@@ -20583,7 +20605,7 @@ try{(()=>{
     const o=D();if(o.w)return say('เจ้าเลือกโลกเริ่มต้นไปแล้ว');o.w=x.a==='m'?1:2;try{save()}catch(e){}
     if(x.a==='m')cross(ARR[0],ARR[1],'เจ้าเริ่มต้นชีวิตที่'+CN+' '+PN+' ไปที่ศาลาทะเบียนราษฎร์ทางเหนือของลานนี้เพื่อขึ้นทะเบียนและรับทุนตั้งตัว กด Mเลือกสถานที่แล้วเดินไปได้');else say('เจ้าเริ่มต้นที่หมู่บ้านลำธารใส โลกผู้ฝึกตน')}})}catch(e){er('เลือกโลก',e)}};
  Q.pickWorld=pickWorld;
- {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!PV9.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||PV9.__HALTED)return;if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
+ {const T0=Date.now();let asked=0;const iv=setInterval(()=>{try{if(asked||!PV9.__NEWACC||!Q.OPEN||S.rj200!==undefined||Date.now()-T0>600000){clearInterval(iv);return}if(Date.now()-T0<16000||mode!=='play'||at()||walk||auto||PV9.__HALTED)return;if(Date.now()-lastInputT<3000)return;/* รอบ 277 (B277-08): ผู้เล่นกำลังกดปุ่มอยู่ รอให้หยุด 3 วินาทีก่อน เมนูจึงไม่เด้งแย่งปุ่มเดิน */if(window.speechSynthesis&&speechSynthesis.speaking)return;asked=1;clearInterval(iv);pickWorld(0)}catch(e){clearInterval(iv);er('ถามเลือกโลก',e)}},2000)}
 
  /* ---------- คู่มือ ข่าว ---------- */
  const TT='ดาวเหรินเจียน โลกของคนธรรมดา รอบ 200 ถึง 202';
@@ -21192,7 +21214,8 @@ try{(()=>{
  /* ทะเบียนตัวกัน */
  MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',bad:0,nf:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
  const good=r=>{try{return !!r.ok()}catch(e){return false}};
- MW.run=m=>{const now=Date.now(),out=[];for(const r of MW.G){if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
+ /* รอบ 277: k K = รันเฉพาะกฎชิ้นที่ k จาก K ชิ้น ใช้กับตัวตรวจตอนเริ่มที่ทำทีละชิ้น ไม่ใส่ = ทุกข้อเหมือนเดิม */
+ MW.run=(m,k,K)=>{const now=Date.now(),out=[];for(let i=0;i<MW.G.length;i++){if(K&&i%K!==k)continue;const r=MW.G[i];if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
    if(m==='all'){out.push(r);continue}if(now-r.bad<r.g)continue;
    if(m==='fix'){if(!r.fix)continue;try{r.fix();r.nf++;MW.fix++;MW.note('ซ่อม '+r.w);out.push(r)}catch(e){MW.er(r.sys,'ตัวซ่อม '+r.id,e)}}else out.push(r)}return out};
  /* ลูปเกม: ตรวจการเข้าออกโลกปัจจุบัน แล้วเรียก tick ของทุกระบบ */
@@ -21214,12 +21237,14 @@ try{(()=>{
    if(MW.started&&!document.hidden&&Date.now()-MW.tickT>5000){loop();MW.fix++;fx.push(['mw206l','เริ่มลูปเกมของโลกปัจจุบันใหม่'])}
    if(PV9.__MW!==MW){PV9.__MW=MW;MW.fix++;fx.push(['mw206w','คืนแกนกลางของโลกปัจจุบัน'])}
    MW.run('fix').forEach(r=>fx.push(['mw206_'+r.id,'โลกปัจจุบัน: '+r.w]))}catch(e){MW.er('engine','ตัวซ่อม',e)}});
- (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{
+ /* รอบ 277 (B277-05): ตัวตรวจตอนเริ่มของโลกปัจจุบันแบ่งเป็นชิ้น (โครงทะเบียน กฎ 24 ชิ้น และของแต่ละระบบ) เดิมก้อนเดียวราว 1.1 วินาที หน้าเกมค้าง ตรวจครบทุกข้อเหมือนเดิม */
+ {const D=PV9.__R5DGH=PV9.__R5DGH||[],pc=f=>D.push(is=>{try{f(is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+  pc(is=>{
    NEED.forEach(n=>{if(!MW.sys[n])is.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน')});
    const ids=MW.G.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('โลกปัจจุบัน: รหัสกฎในทะเบียนตัวกันซ้ำกัน');
-   MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')});
-   MW.run('all').forEach(r=>is.push('โลกปัจจุบัน: '+r.w));
-   each('dgh',is)}catch(e){is.push('รอบ 206 ตัวตรวจตอนเริ่มพัง '+e.message)}});
+   MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')})});
+  for(let k=0;k<24;k++)pc(is=>MW.run('all',k,24).forEach(r=>is.push('โลกปัจจุบัน: '+r.w)));
+  NEED.forEach(n=>pc(is=>{const s=MW.sys[n];if(s&&typeof s.dgh==='function'){try{s.dgh(is)}catch(e){MW.er(n,'dgh',e)}}}))}
  MW.reg('engine',{});
  MW.rule('e_loop','ลูปเกมของโลกปัจจุบันทำงาน',()=>!MW.started||!!MW.iv,()=>loop(),{sys:'engine'});
  MW.rule('e_tell','ข้อความของชีวิตในเมืองไม่มีค่าเสีย',()=>MW.tellBad===0,null,{sys:'engine'});
@@ -24901,7 +24926,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- สถานะของตัวจำลอง (ตัวจริงหนึ่งชุด ตัวอุ่นถนนในหน่วยความจำแยกได้หลายชุด) ---------- */
  const mkS=()=>({V:[],by:{},simT:0,lastK:0,pend:[],z:{},peds:[],ev:[],idn:0,live:0,stepN:0});
  let LS=mkS();
- const TF={steps:0,ms:0,msMax:0,tickN:0,err:0,born:0,gone:0,yieldN:0,hornN:0,skidN:0,emergN:0,warm:0,reset:0,warnN:0,sayN:0,lcN:0,parkN:0,outN:0,inN:0,lastT:0,warmMs:0,warmMax:0,msSum:0,msN:0,avg:0,drop:0,trim:0,fixN:0,pedOut:0,dangerN:0,dangerDrop:0};
+ const TF={steps:0,ms:0,msMax:0,tickN:0,err:0,born:0,gone:0,yieldN:0,hornN:0,skidN:0,emergN:0,warm:0,reset:0,warnN:0,sayN:0,lcN:0,parkN:0,outN:0,inN:0,lastT:0,warmMs:0,warmMax:0,warmMid:0,msSum:0,msN:0,avg:0,drop:0,trim:0,fixN:0,pedOut:0,dangerN:0,dangerDrop:0};
  const WL=[];/* เวลาอุ่นถนน 5 ครั้งล่าสุด (ข้อตรวจ V210-2 ข้อ 13: ค่าสูงสุดตลอดเซสชันทำให้ตัวตรวจฟ้องไม่รู้จบ) */
  const HOMES=[];/* อาร์เรย์คงที่ (เติมในที่) ระบบอื่นและชุดทดสอบถือตัวเดียวกันได้ */
  const keepIf=(A,f)=>{let j=0;for(let i=0;i<A.length;i++){if(f(A[i]))A[j++]=A[i]}const n=A.length-j;A.length=j;return n};
@@ -25132,14 +25157,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const clear=st=>{st.V.length=0;st.pend.length=0;st.by={};st.ev.length=0;st.z={}};
  /* อุ่นถนน: คิดย้อนหลัง WARM วินาทีด้วยก้าว 0.25 วินาที (ไม่มีคน) */
  const warm=(st,t)=>{const t0=performance.now();clear(st);st.simT=t-WARM*1000;st.lastK=Math.floor(st.simT/1000);const lv=st.live;st.live=0;const n=Math.round(WARM/WDT);for(let i=0;i<n;i++)step(st,WDT,[]);st.live=lv;st.simT=Math.max(st.simT,t-50);const ms=performance.now()-t0;return ms};
- const warmNote=ms=>{TF.warmMs=ms;TF.warm++;WL.push(ms);if(WL.length>5)WL.shift();TF.warmMax=Math.max(...WL)};
+ const warmNote=ms=>{TF.warmMs=ms;TF.warm++;WL.push(ms);if(WL.length>5)WL.shift();TF.warmMax=Math.max(...WL);TF.warmMid=WL.length<3?0:[...WL].sort((a,b)=>a-b)[WL.length>>1]};/* รอบ 277 (B277-06): ตัดสินว่าช้าด้วยค่ากลางของ 3 ถึง 5 ครั้งล่าสุด ครั้งเดียวที่สะดุดไม่นับ */
  /* หน้าเกมซ่อน: เกมรอบ 49 ถือว่าหน้าเกมเปิดอยู่เสมอ (document.hidden เป็นเท็จตลอด เกมเล่นต่อตอนจอดับ) จราจรจึงเดินต่อและมีเสียงต่อเหมือนเสียงอื่น ถ้าเบราว์เซอร์หยุดตัวจับเวลาจริง ทางเวลาห่างเกิน 5 วินาทีสร้างถนนใหม่ */
  const tick=now=>{if(!MW.in1||document.hidden){if(LS.V.length||LS.pend.length)clear(LS);LS.simT=0;LS.live=0;dqClear();return}
   const t0=performance.now();let wd=0;try{if(!HOMES.length)mkHomes();const T=srv();LS.live=1;
    if(!LS.simT||T-LS.simT>LAG||LS.simT-T>1000){if(LS.simT)TF.reset++;warmNote(warm(LS,T));wd=1}/* เวลาเซิร์ฟเวอร์ถอยเกิน 1 วินาที = สร้างใหม่ ไม่ค้างรอ (ข้อตรวจ V210-2 ข้อ 21) */
    LS.peds=pedsNow();if(wd)pedClear(LS,LS.peds);zebra(LS,LS.peds);let n=0;while(LS.simT+DT*1000<=T&&n<16){step(LS,DT,LS.peds);n++;TF.steps++}
    place(LS);index(LS);warn(LS);dqFlush();if(LS.V.length>CAP)trim(LS)}catch(e){TF.err++;MW.er('traffic','ตัวจำลอง',e)}
-  const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<=5?0:TF.avg*.95+ms*.05;/* รอบ 265 (B265-02): 5 รอบแรกตอนเพิ่งเปิดโลกช้าเป็นปกติ ไม่เอามาตั้งต้นค่าเฉลี่ย (เดิมรอบเดียวที่ช้าทำให้ฟ้องว่าช้าอยู่หลายวินาที) เครื่องที่ช้าจริงยังฟ้องภายในราว 6 วินาที */if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
+  const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<=5?0:TF.avg*.95+Math.min(ms,20)*.05;/* รอบ 277 (B277-06): หนึ่งรอบที่สะดุดดันค่าเฉลี่ยได้ไม่เกิน 1 มิลลิวินาที เครื่องที่ช้าต่อเนื่องยังฟ้อง *//* รอบ 265 (B265-02): 5 รอบแรกตอนเพิ่งเปิดโลกช้าเป็นปกติ ไม่เอามาตั้งต้นค่าเฉลี่ย (เดิมรอบเดียวที่ช้าทำให้ฟ้องว่าช้าอยู่หลายวินาที) เครื่องที่ช้าจริงยังฟ้องภายในราว 6 วินาที */if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
  const trim=st=>{const W0=Wd();if(!W0)return;st.V.sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y));const n=st.V.length-TRIM;if(n>0){st.V.length=TRIM;TF.trim+=n}index(st)};
  /* ---------- ช่องให้ระบบอื่น (สัญญาข้อ 7) ---------- */
  const near=(x,y,R)=>{const o=[];for(const u of LS.V){const d=Math.hypot(u.x-x,u.y-y);if(d<=R)o.push({id:u.id,t:u.t,th:u.P.th,snd:u.P.snd,big:u.P.big||'',x:u.x,y:u.y,hx:u.hx,hy:u.hy,v:u.v,a:u.a,st:u.st,why:u.why,ln:u.ln,d,len:u.P.len,gp:Number.isFinite(u.gp)?u.gp:999,ls:u.ls||0,mv:u.stopT?0:LS.simT-(u.goT||-1e9),pm:u.pm||0})}o.sort((a,b)=>a.d-b.d);return o};
@@ -25246,7 +25271,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R('tf_core','แกนกลางช่องทางของถนนเลียบเมืองไม่ทับกัน แถวรอยต่อ 293 และ 302 ไม่เป็นของช่องไหน รอบ 227',()=>{try{const q=t=>coreLanes(200,t).join(',');return q(293)===''&&q(302)===''&&q(290)==='mE0'&&q(292)==='mE0'&&q(294)==='mE1'&&q(296)==='mE1'&&q(299)==='mW1'&&q(301)==='mW1'&&q(303)==='mW0'&&q(305)==='mW0'}catch(e){return false}},null,{s:1});
  R('tf_cap','จำนวนรถในตัวจำลองไม่เกิน '+CAP+' คัน',()=>LS.V.length<=CAP,()=>{TF.fixN++;trim(LS)});
  R('tf_err','ตัวจำลองจราจรไม่ผิดพลาด',()=>TF.err===0,null);
- R('tf_ms','ตัวจำลองจราจรใช้เวลาเฉลี่ยต่อรอบลูปไม่เกิน 4 มิลลิวินาที (งบ 1.5 เผื่อเครื่องช้า) และอุ่นถนนไม่เกิน 150 มิลลิวินาที',()=>TF.avg<=4&&TF.warmMax<=150,null);/* ค่าสูงสุดรายรอบ (TF.msMax) ขึ้นกับการเก็บขยะของเบราว์เซอร์ จึงเก็บเป็นสถิติ ไม่ใช้ฟ้อง */
+ R('tf_ms','ตัวจำลองจราจรใช้เวลาเฉลี่ยต่อรอบลูปไม่เกิน 4 มิลลิวินาที (งบ 1.5 เผื่อเครื่องช้า) และอุ่นถนนไม่เกิน 150 มิลลิวินาที',()=>TF.avg<=4&&TF.warmMid<=150,null);/* ค่าสูงสุดรายรอบ (TF.msMax) ขึ้นกับการเก็บขยะของเบราว์เซอร์ จึงเก็บเป็นสถิติ ไม่ใช้ฟ้อง */
  R('tf_txt','ข้อความของจราจรไม่มีคำต้องห้ามและค่าเสีย',()=>ALLT().every(t=>typeof t==='string'&&!!t.trim()&&!BAD.test(t)&&!MW.txtBad(t)),null,{s:1});
  R('tf_pad','แผงปุ่มสัมผัสมีปุ่ม ฟังรถ เฉพาะตอนอยู่ในโลกปัจจุบัน (นอกนั้นซ่อน)',padOk,()=>{padPut()},{g:1500});
  /* รอบ 220: ไม่มีรถจอดที่ป้ายรถเมล์นานเกินเวลาจอดสูงสุดบวก 10 วินาที (ตัวซ่อม: ให้ออกตัว) */
@@ -28335,7 +28360,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   pt(z,'ทางเดินริมทางรถไฟ ทางเหนือของสถานี จุดฟังขบวนวิ่งผ่าน',417,100);pt(z,'ทางเดินริมทางรถไฟ ทางใต้ของสถานี จุดฟังขบวนวิ่งผ่าน',417,500)}
  const COACH=['ขบวนรถธรรมดา จาก'+CST+'ไป'+AYU,'ขบวนรถธรรมดา จาก'+AYU+'ไป'+CST,'ขบวนรถเร็ว จาก'+CST+'ไป'+AYU,'ขบวนรถเร็ว จาก'+AYU+'ไป'+CST];
  const ZT=zone('mwt1','ตู้โดยสารรถไฟทางไกล โลกปัจจุบัน',17000,40000,30,22,'m6rs_coach',['r_mwlin_1',.02,0],T.WALL,'cw',0);
- {const z=ZT;area(z,'cw',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});
+ {const z=ZT;z.cabin=1;area(z,'cw',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});
   COACH.forEach((n,i)=>{area(z,'c'+i,{n:'ตู้โดยสารชั้น 3 '+n,sf:'m6rs_coach'});R(z,2,1+5*i,27,3+5*i,T.FLOOR,'c'+i)});
   seal(z);z.arr=[4,2];z.seeds=COACH.map((n,i)=>[4,2+5*i])}
  const RAIL={AYU,CST,YST,RLEN,COACH,C:{k:'C',n:CST,z:'mws1',ax:'x',cen:108,tk:[0,19,26],pf:[0,16,23],hd:1,door:[150,3]},Y:{k:'Y',n:YST,z:'mw3',ax:'y',cen:300,tk:[0,421,433],pf:[0,417,427],hd:-1,xg:[[0,0],[418,310],[424,310]]},seat:(i,dn)=>[4+8*Math.max(0,Math.min(2,(dn|0)-1)),2+5*i]};/* hd ทิศที่ขบวนออกไปตามแกน (สถานีรถไฟกลาง ออกไปทางตะวันออก บวก / อยุธยา ขบวนจากกรุงเทพมหานครวิ่งขึ้นเหนือ ลบ) */
@@ -28398,9 +28423,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     R(z,x0+40,40,x0+109,154,T.FLOOR,'v');R(z,x0+55,45,x0+94,70,T.BLDG,'va')}});
   seal(z);z.arr=[80,148];z.seeds=YC.map((c,k)=>[5+155*k+75,148])}
  const ZF=zone('mwf1','บนเรือข้ามฟาก'+PSK+' โลกปัจจุบัน',20000,40000,14,8,'m6is_deck',['r_mwfeng_1',.102,0],T.WALL,'fw',0);
- {const z=ZF;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
+ {const z=ZF;z.cabin=1;area(z,'fw',{bk:'balcony_rail',bt:'ชนกราบเรือ ข้างนอกเป็น'+PSK});area(z,'fd',{n:'บนเรือข้ามฟาก'+PSK,sf:'m6is_deck'});R(z,2,2,11,5,T.FLOOR,'fd');seal(z);z.arr=[6,3]}
  const ZK=zone('mwk1','ในรถตุ๊กตุ๊ก โลกปัจจุบัน',20100,40000,12,26,'m6is_tuk',['r_mwkeng_1',.0891,0],T.WALL,'kw',0);
- {const z=ZK;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
+ {const z=ZK;z.cabin=1;area(z,'kw',{bk:'cab_wall',bt:'ชนโครงหลังคารถตุ๊กตุ๊ก'});area(z,'kd',{n:'บนเบาะหลังรถตุ๊กตุ๊ก',sf:'m6is_tuk'});for(let i=0;i<8;i++)R(z,2,1+3*i,9,2+3*i,T.FLOOR,'kd');seal(z);z.arr=[4,1];z.seeds=[...Array(8)].map((v,i)=>[4,1+3*i])}
 
  /* ---------- รอบ 249 ส่วนที่ 2 (ผู้บงการสั่ง 19 ธ.ค. 2569 19:48 "รถยก ... ไม่มีโกดังก็สร้างขึ้นมาสิ"): โกดังสินค้าถนนโรจนะ บนเกาะเมืองอยุธยา เป็นอาคารภายใน (ไม่ต้องกว้าง 500 ช่อง) ประตูอยู่ทางเท้าฝั่งเหนือของถนนโรจนะ
     ผัง 44 x 30 ช่อง: ชั้นวางพาเลทสูง 4 แถว ลานจอดรถยกมุมตะวันตกเฉียงใต้ ลานขึ้นของหน้าประตูโกดัง งานขับรถยกอยู่ท้ายไฟล์นี้ (fkM fkTick) ---------- */
@@ -28601,7 +28626,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   &&(!o||(o.n>=1&&o.n<=3&&o.left>=1&&o.left<=o.n&&Number.isFinite(o.due)&&typeof o.g==='string'&&o.g.length>0))&&(FK.st<0||(FK.st<=3&&!!o))};
  const HND={mwdsign:sign,mwhin:whIn,mwhout:whOut,mwhsg:whSign,mwhfk:fkStart},DO={mwdsign:'ฟังว่าย่าน'+SUN+'มีอะไร',mwhin:'เข้าโกดังสินค้า',mwhout:'ออกจากโกดังไปถนนโรจนะ',mwhsg:'ฟังป้ายโกดังสินค้า',mwhfk:'เริ่มกะขับรถยก หรือยกพาเลทขึ้นรถบรรทุก'};
  /* ---------- ลงทะเบียนเขต จุด และพื้นตั้งต้น ---------- */
- const zo=z=>({id:z.id,n:z.n,r:[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],b:0,safe:1,min:0,mw:1});
+ const zo=z=>Object.assign({id:z.id,n:z.n,r:[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],b:0,safe:1,min:0,mw:1},z.cabin?{cabin:1}:null);/* cabin (รอบ 277) = ห้องในยานพาหนะ ไม่มีสถานที่ให้ล็อกเป้าโดยตั้งใจ */
  const ZO={};ZS.forEach(z=>{ZO[z.id]=zo(z)});
  const zPut=()=>{let f=0;ZS.forEach(z=>{const o=ZO[z.id],q=Z.find(a=>a.id===z.id);if(!q){Z.push(o);f++;return}if(q.mw!==1){q.mw=1;f++}if(q.safe!==1){q.safe=1;f++}if(q.b!==0){q.b=0;f++}if(q.min!==0){q.min=0;f++}if(q.n!==o.n){q.n=o.n;f++}if(!Array.isArray(q.r)||q.r.length!==4||q.r.some((v,i)=>v!==o.r[i])){q.r=o.r.slice();f++}});return f};
  const zOk=()=>ZS.every(z=>{const o=ZO[z.id],q=Z.find(a=>a.id===z.id);return !!q&&q.mw===1&&q.safe===1&&q.b===0&&q.min===0&&q.n===o.n&&Array.isArray(q.r)&&q.r.length===4&&q.r.every((v,i)=>v===o.r[i])&&Z.filter(a=>a.id===z.id).length===1});
@@ -31165,7 +31190,7 @@ try{(()=>{
   ['เกมค้าง|ค้าง(ทำ|บ่อย)|เข้าเกมไม่ได้|หลุดบ่อย|เด้งออก','รีเฟรชหน้าเกมหนึ่งครั้งแล้วเข้าใหม่ เกมบันทึกให้เองแล้ว ถ้ายังเป็นอยู่ กด Shift F7 ส่งถึงทีมงาน'],
   ['กระตุก|เสียงแตก|แลค|หน่วง|เกมช้า|ดีเลย์','กด F1 เช็คปิงของเซิร์ฟเวอร์ ถ้าเสียงกระตุกกด Shift L เปิดโหมดลื่น แล้วรีเฟรชหน้าเกมหนึ่งครั้ง'],
   ['(เช็ค|เช็ก|ค่า|ดู)ปิง|ปิง(เท่าไ|สูง|กี่|คือ)|\\bping\\b','กด F1 ฟังปิงของเซิร์ฟเวอร์ ตัวเลขยิ่งน้อยยิ่งลื่น'],
-  ['เปลี่ยนชื่อ','ใช้ยันต์เปลี่ยนชื่อ ซื้อที่ร้านของชำป้าหลี่ หมู่บ้านลำธารใส ราคา 1 หินสูง ครั้งหน้าเข้าเกมด้วยชื่อใหม่'],
+  ['เปลี่ยนชื่อ','ใช้ยันต์เปลี่ยนชื่อ ซื้อที่ร้านของชำป้าหลี่ หมู่บ้านลำธารใส ราคา 1 หินสูง'],
   ['เปลี่ยนเพศ|เลือกเพศ','เลือกเพศได้ครั้งเดียว เลือกแล้วเปลี่ยนไม่ได้ ถ้ายังไม่เคยเลือก กด G เปิดป้ายหยกประจำตัวผู้ฝึกตน'],
   ['เซฟ|บันทึกเกม|บันทึกตัวละคร|เปลี่ยนเครื่อง','เกมบันทึกให้เอง และสำรองขึ้นเซิร์ฟเวอร์ทุกชั่วโมง เปลี่ยนเครื่องแล้วเข้าด้วยชื่อเดิมเล่นต่อได้เลย'],
   ['ฉายา','ฉายาได้จากการทำสิ่งเดิมซ้ำจนครบ เช่น ส่งภารกิจครบ 100 ครั้งได้ ผู้ผ่านร้อยภารกิจ ผลทำงานทันที'],
@@ -31347,6 +31372,11 @@ try{if(CLOUD){const ps=document.querySelectorAll('#login p.sm');ps[ps.length-1].
 if(!CLOUD)msg('โหมดเก็บในเครื่อง (ยังไม่ได้ตั้งค่า Firebase) เซฟไม่ข้ามเครื่อง และปิดสิทธิ์ GM');
 try{const p=JSON.parse(localStorage.getItem('ipo_pre')||'null');if(p){E('l_name').value=p.n||'';E('l_mail').value=p.m||''}}catch(e){}
 /* ===== ซิงก์เซฟกับเซิร์ฟเวอร์ (ไม่แตะโค้ดเกม: ดักเฉพาะการเขียน localStorage ของเซฟตัวเอง) ===== */
+/* รอบ 277 (ผู้บงการอนุญาต 24 ธ.ค. 2569 05:04): ชื่อบัญชีเปลี่ยนได้ 2 ทางเท่านั้น คือตอนสร้างบัญชี กับยันต์เปลี่ยนชื่อ การเซฟห้ามเขียนชื่อทับ
+   เดิมทุกครั้งที่เซฟขึ้นระบบบัญชี (ทุก 10 นาที) เขียนชื่อที่ได้ตอนเริ่มเข้าเกมทับไปด้วย ระบบบัญชีตอบช้าตอนเข้าเกม ชื่อจริงจึงกลายเป็นชื่อสำรอง ผู้ฝึกตน และคนที่ใช้ยันต์เปลี่ยนชื่อได้ชื่อเก่ากลับมา (B277-01 B277-02)
+   nmOk9 = ชื่อจริง (สูตรเดียวกับ NAMEOK179 ในตัวเกม precheck เทียบให้) locN9 = ชื่อจริงของอีเมลนี้ที่เครื่องนี้จำไว้ */
+const nmOk9=n=>typeof n==='string'&&n.trim().length>=2&&n.trim().length<=24&&n.trim()!=='ผู้ฝึกตน';
+const locN9=m=>{try{for(const k of ['ipo_rem','ipo_pre']){const r=JSON.parse(localStorage.getItem(k)||'null');if(r&&String(r.m||'').toLowerCase()===String(m||'').toLowerCase()&&nmOk9(r.n))return r.n.trim()}}catch(e){}return ''};
 async function cloudStart(email,name){
  const u=FB.auth.currentUser;if(!u)throw new Error('ยังไม่ได้เข้าสู่ระบบ');
  const ref=FB.fs.doc(FB.db,'users',u.uid),KEY='ipo1_'+email;
@@ -31370,7 +31400,10 @@ async function cloudStart(email,name){
     const sv0=+((await TOh(R9.m.get(R9.m.child(R9.ref,'sv')),5000)).val())||0;await TOh(R9.m.update(R9.ref,{hand:SESS,t:R9.m.serverTimestamp()}),6000);
     const end=Date.now()+9000;let got=0;while(Date.now()<end){await new Promise(r=>setTimeout(r,800));let v=0;try{v=+((await TOh(R9.m.get(R9.m.child(R9.ref,'sv')),3000)).val())||0}catch(e){}if(v>sv0){got=1;break}}
     if(got){const sn=await TOh(R9.m.get(R9.ref),8000),v=sn.val();if(v&&typeof v.js==='string'&&v.js.length>2){rsv=v.js;R9.ow0=typeof v.ow==='string'?v.ow:'';R9.t0=+v.t||0}}PV9.__HAND={age,got,sv0};try{msg(got?'ได้ความคืบหน้าล่าสุดจากอีกเครื่องแล้ว กำลังเข้าเกม':'อีกเครื่องไม่ได้เปิดเกมอยู่ ใช้เซฟล่าสุดบนเซิร์ฟเวอร์')}catch(e){}}}}catch(e){PV9.__HAND={err:String(e&&e.message||e).slice(0,40)}}
- let cd=null,qf=false;try{const sn=await Promise.race([FB.fs.getDoc(ref),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),12000))]);cd=sn.exists()?sn.data():null}catch(e){if(quotaErr(e)||String(e&&e.message)==='timeout')qf=true;else if(!rsv){const e9=new Error('โหลดข้อมูลจากเซิร์ฟเวอร์ไม่ได้');e9.retry=1;throw e9}}
+ let cd=null,rdA9=false,qf=false;try{const sn=await Promise.race([FB.fs.getDoc(ref),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),12000))]);cd=sn.exists()?sn.data():null;rdA9=true}catch(e){if(quotaErr(e)||String(e&&e.message)==='timeout')qf=true;else if(!rsv){const e9=new Error('โหลดข้อมูลจากเซิร์ฟเวอร์ไม่ได้');e9.retry=1;throw e9}}
+ /* รอบ 277: อ่านชื่อบัญชีได้แล้ว ใช้ชื่อนั้นแทนชื่อสำรองหรือชื่อที่พิมพ์ / nmW9 = ชื่อที่ให้เขียนไปกับเซฟ ให้เฉพาะบัญชีที่อ่านได้จริงว่ายังไม่มีชื่อจริง (ว่าง หรือเคยถูกชื่อสำรองทับ) ใช้ชื่อในเซฟ เขียนครั้งเดียวต่อการเข้าเกม นอกนั้นไม่เขียนชื่อ */
+ if(cd&&nmOk9(cd.name)){PV9.__NAME=cd.name.trim();PV9.__NAMESRC='srv'}
+ let nmD9=!rdA9||!!(cd&&nmOk9(cd.name));const nmW9=js=>{if(nmD9||(PV9.__NAMESRC==='srv'&&nmOk9(PV9.__NAME)))return {};let n='';try{n=(JSON.parse(js)||{}).pname}catch(e){}if(!nmOk9(n))return {};n=n.trim();nmD9=true;PV9.__NAME=n;PV9.__NAMESRC='srv';/* ตั้งแต่นี้เป็นชื่อของบัญชี ตัวตรวจและตัวซ่อมชื่อใช้เทียบได้ */return {name:n}};
  const st9=x=>{try{const n=Math.floor(Number((JSON.parse(x)||{}).step));return Number.isFinite(n)?n:-1}catch(e){return -1}},sv9=x=>{try{const n=Math.floor(Number((JSON.parse(x)||{}).sv));return Number.isFinite(n)&&n>0?n:0}catch(e){return 0}},t9=x=>{try{return +(JSON.parse(x)||{}).t||0}catch(e){return 0}};
  const owsJ0=x=>{try{const q=(JSON.parse(x||'{}')||{}).ows;return typeof q==='string'?q:''}catch(e){return ''}};/* รอบ 118: เซฟใน Firestore ที่เจ้าของเซฟคนเดิมเขียนตอน Realtime Database หลุด และใหม่กว่า ใช้ชุดนั้น */
  const newer9=(a,b)=>{if(!a)return b;if(!b)return a;const sa=st9(a),sb=st9(b);if(sa!==sb)return sa>sb?a:b;if(R9&&R9.ow0&&b===rsv){if(a===fss&&owsJ0(a)===R9.ow0&&sv9(a)>sv9(b))return a;return b}/* รอบ 112: เซฟบน Realtime Database ที่มีเจ้าของเซฟแล้วเป็นของจริงล่าสุดเสมอ Firestore เขียนตามหลังเท่านั้น */const va=sv9(a),vb=sv9(b);if(va!==vb)return va>vb?a:b;return t9(a)>=t9(b)?a:b};
@@ -31407,7 +31440,7 @@ async function cloudStart(email,name){
  /* รอบ 118: ทางสำรองเมื่อต่อ Realtime Database ไม่ได้ (รหัส offline disconnect) เช่น เซิร์ฟเวอร์ฟรีรับคนต่อพร้อมกันได้จำกัด หรือโทรศัพท์ตัดการเชื่อมต่อตอนพักหน้าจอ
     เครื่องที่เป็นเจ้าของเซฟอยู่แล้วเขียนเซฟเข้า Firestore แทน แบบธุรกรรม อ่านเซฟใน Firestore ก่อน ถ้าเป็นของรอบเล่นอื่น หรือเลขลำดับสูงกว่า ไม่เขียน และล็อกเครื่องนี้ เครื่องเก่าที่หลุดเน็ตจึงเขียนทับไม่ได้ */
  const owsJ9=x=>{try{const q=(JSON.parse(x||'{}')||{}).ows;return typeof q==='string'?q:''}catch(e){return ''}};
- const fsFb9=async(js,now)=>{if(PV9.__QUOTA_FULL&&now-PV9.__QUOTA_FULL<600000)throw new Error('fsquota');const W={name:name,email:email,save:js,t:now};
+ const fsFb9=async(js,now)=>{if(PV9.__QUOTA_FULL&&now-PV9.__QUOTA_FULL<600000)throw new Error('fsquota');const W=Object.assign({email:email,save:js,t:now},nmW9(js));
   const body9=async get=>{const d=await get();const cur=d&&d.exists()?d.data():null,cs0=cur&&typeof cur.save==='string'?cur.save:null;if(cs0){const o=owsJ9(cs0);if((o&&o!==SESS&&!mineS9(o))||sv9(cs0)>sv9(js)){lose9('fs:'+String(o).slice(0,6));throw new Error('not-owner')}}/* รอบ 135: เซฟใน Firestore เขียนทุก 10 นาที ช่วงแรกหลังรีเฟรชยังเป็นรอบเล่นก่อนหน้าของเครื่องนี้เอง เดิมนับเป็นเครื่องอื่น มือถือที่เน็ตหลุดตอนพักจอจึงล็อกเซฟตัวเองผิดๆ */};
   if(typeof FB.fs.runTransaction==='function')return TO9(FB.fs.runTransaction(FB.db,async tx=>{await body9(()=>tx.get(ref));tx.set(ref,W,{merge:true})}),15000,'fb-timeout');
   await TO9(body9(()=>FB.fs.getDoc(ref)),10000,'fb-timeout');return TO9(FB.fs.setDoc(ref,W,{merge:true}),15000,'fb-timeout')};
@@ -31438,7 +31471,7 @@ async function cloudStart(email,name){
  try{R9&&R9.m.onValue(R9.m.ref(R9.db,'.info/connected'),sn=>{if(sn.val()===true){R9.offT=0;R9.reK=0}},()=>{})}catch(e){}
  const push=async(s,claim)=>{if(PV9.__SAVE_LOCK&&!PV9.__FIXPUSH)return;if(R9&&R9.lost&&!PV9.__FIXPUSH)throw new Error('not-owner');claim=!!(claim||PV9.__FIXPUSH);const js=withDev(s),now=Date.now(),pr=[];let rdDone=false,fbDone=false;
   if(rdOK()){const sv=sv9(s);R9.mySv=sv;R9.mine.add(sv);if(R9.mine.size>600)R9.mine.delete(R9.mine.values().next().value);if(sv>R9.maxMine)R9.maxMine=sv;await rdW9({js,sv,st:Math.max(0,st9(s)),dv:DEV,ow:SESS,t:R9.m.serverTimestamp()},claim).then(()=>{R9.okT=Date.now();R9.err='';R9.n++;R9.owned=1;rdDone=true;if(sv>(R9.hiSv|0))R9.hiSv=sv}).catch(e=>{R9.err=String((e&&(e.code||e.message))||e).slice(0,60);if(permE9(e)){R9.perm=1;R9.permT=Date.now();R9.permE=R9.err;return}if(String(e&&e.message)==='not-owner'||R9.lost)throw e;if(R9.con&&/^(timeout|set-timeout)$/.test(String(e&&e.message)))recon9('stall');/* รอบ 182 */return restW9({js,sv:sv9(s),st:Math.max(0,st9(s)),dv:DEV,ow:SESS},claim).then(()=>{R9.okT=Date.now();R9.err='';R9.n++;R9.owned=1;rdDone=true},e1=>{R9.restE=String((e1&&(e1.code||e1.message))||e1).slice(0,40);if(String(e1&&e1.message)==='not-owner')throw e1;if(permE9(e1)){R9.perm=1;R9.permT=Date.now();R9.permE=R9.restE;return}if(!R9.owned)throw e;return fsFb9(js,now).then(()=>{rdDone=true;fbDone=true;R9.fbN=(R9.fbN||0)+1;R9.fbT=Date.now()},e2=>{R9.fbE=String((e2&&(e2.code||e2.message))||e2).slice(0,40);throw e})})})}/* รอบ 112: เขียน Realtime Database ให้สำเร็จก่อน แล้วจึงเขียน Firestore เดิมเขียนพร้อมกัน เครื่องที่ไม่ใช่เจ้าของถูกปฏิเสธที่ Realtime Database แต่ Firestore ยังรับเซฟเก่าไป แล้วตอนเข้าเกมเซฟเก่านั้นชนะ */
-  const fsDue=!fbDone&&(!rdOK()||PV9.__FIXPUSH||now-(R9.lastFs||0)>600000);if(fsDue&&!(PV9.__QUOTA_FULL&&now-PV9.__QUOTA_FULL<1800000)&&!(rdOK()&&PV9.__FS_QUOTA&&now-PV9.__FS_QUOTA<1800000)){if(R9)R9.lastFs=now;pr.push(TO9(FB.fs.setDoc(ref,{name:name,email:email,save:js,t:now},{merge:true}),15000,'fs-timeout').catch(e=>{if(rdOK())PV9.__FS_QUOTA=Date.now();throw e}))}/* รอบ 115: Firestore โควตาเต็มแล้วค้างไม่ตอบ (ตัวเชื่อมพยายามส่งซ้ำเอง) รอได้ไม่เกิน 15 วินาที แล้วพัก Firestore 30 นาที */
+  const fsDue=!fbDone&&(!rdOK()||PV9.__FIXPUSH||now-(R9.lastFs||0)>600000);if(fsDue&&!(PV9.__QUOTA_FULL&&now-PV9.__QUOTA_FULL<1800000)&&!(rdOK()&&PV9.__FS_QUOTA&&now-PV9.__FS_QUOTA<1800000)){if(R9)R9.lastFs=now;pr.push(TO9(FB.fs.setDoc(ref,Object.assign({email:email,save:js,t:now},nmW9(js)),{merge:true}),15000,'fs-timeout').catch(e=>{if(rdOK())PV9.__FS_QUOTA=Date.now();throw e}))}/* รอบ 115: Firestore โควตาเต็มแล้วค้างไม่ตอบ (ตัวเชื่อมพยายามส่งซ้ำเอง) รอได้ไม่เกิน 15 วินาที แล้วพัก Firestore 30 นาที */
   if(!pr.length)return;
   return Promise.allSettled(pr).then(rs=>{const bad=rs.filter(r=>r.status==='rejected');bad.forEach(r=>{if(quotaErr(r.reason)){if(rdOK())PV9.__FS_QUOTA=Date.now();else PV9.__QUOTA_FULL=Date.now()}});/* Firestore เต็มแต่ Realtime Database ใช้ได้ = ไม่นับว่าเซิร์ฟเวอร์เต็ม ผู้เล่นไม่ต้องได้ยินคำเตือน */if(bad.length===rs.length&&!rdDone)throw bad[bad.length-1].reason})};/* รอบ 115: เซฟเข้า Realtime Database สำเร็จแล้ว Firestore ล้มไม่นับว่าส่งไม่สำเร็จ เดิมนับ ผู้เล่นจึงได้ยินเตือนว่าเซฟขึ้นไม่สำเร็จทั้งที่เซฟขึ้นแล้ว *//* สำเร็จที่ใดที่หนึ่งถือว่าส่งแล้ว Firestore เต็มไม่ทำให้การส่งเข้า Realtime Database ล้ม */
  const stepOf=s=>{try{const n=Math.floor(Number((JSON.parse(s)||{}).step));return Number.isFinite(n)?n:-1}catch(e){return -1}};
@@ -31564,7 +31597,7 @@ if(b>a||wb>wa+.5||invN(lo)>invN(wi)||nw181){/* รอบที่ 72: ของ�
  Storage.prototype.setItem=function(k,v){let er=null;try{orig.call(this,k,v)}catch(e){er=e}/* เขียนในเครื่องล้มเหลว (พื้นที่เต็ม) ยังต้องส่งขึ้นเซิร์ฟเวอร์ แล้วค่อยโยนข้อผิดพลาดต่อให้เกมรู้ */if(this===localStorage&&k===KEY){latest=v;try{const n9=Date.now();if(n9-(C.scT||0)>2500){C.scT=n9;const sc9=monoSc(v)+itemSc(v)+wOf(v)/1e6;if(C.sc0!=null&&sc9>C.sc0+.5)C.urgent=n9;C.sc0=sc9}}catch(e){}arm()}/* รอบ 96: วิชา ระดับหลอม จารึก หลอมกาย หรือทรัพย์สินก้อนใหญ่เพิ่มขึ้น ส่งเซฟขึ้นเซิร์ฟเวอร์ภายใน 1.5 วินาที ไม่รอ 30 วินาที */if(er)throw er};
  addEventListener('pagehide',exitFlush);addEventListener('beforeunload',exitFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)exitFlush()});
 }
-async function start(email,name){/* กันเกมเริ่มซ้อนสองรอบในหน้าเดียว (เข้าระบบอัตโนมัติกำลังทำงานอยู่ แล้วผู้เล่นกดเข้าสู่ระบบซ้ำ) เดิมทำให้มีเกมสองชุด เสียงพูดซ้อน แชทขึ้นสองครั้ง และขึ้นว่าบัญชีเล่นอยู่เครื่องอื่น */if(PV9.__STARTING&&Date.now()-PV9.__STARTING<20000){try{msg('กำลังเข้าสู่ระบบอยู่ รอสักครู่')}catch(e){}return}PV9.__STARTING=Date.now();const myStart=PV9.__STARTID=(PV9.__STARTID||0)+1;try{curMail=String(email||'').trim().toLowerCase();PV9.__ACC=email;PV9.__EMAIL=email;PV9.__NAME=name;PV9.__NAMESRC=String(PV9.__NAMESRC0||'typed');PV9.__NAMESRC0='';PV9.__KEY='ipo1_'+email;try{sessionStorage.setItem('ipo_sess',email)}catch(e){}try{const rm=E('l_rem');if(!rm||rm.checked)localStorage.setItem('ipo_rem',JSON.stringify({m:email,n:name}));else localStorage.removeItem('ipo_rem');localStorage.setItem('ipo_pre',JSON.stringify({m:email,n:name}))}catch(e){}
+async function start(email,name){/* กันเกมเริ่มซ้อนสองรอบในหน้าเดียว (เข้าระบบอัตโนมัติกำลังทำงานอยู่ แล้วผู้เล่นกดเข้าสู่ระบบซ้ำ) เดิมทำให้มีเกมสองชุด เสียงพูดซ้อน แชทขึ้นสองครั้ง และขึ้นว่าบัญชีเล่นอยู่เครื่องอื่น */if(PV9.__STARTING&&Date.now()-PV9.__STARTING<20000){try{msg('กำลังเข้าสู่ระบบอยู่ รอสักครู่')}catch(e){}return}PV9.__STARTING=Date.now();const myStart=PV9.__STARTID=(PV9.__STARTID||0)+1;try{curMail=String(email||'').trim().toLowerCase();PV9.__ACC=email;PV9.__EMAIL=email;PV9.__NAME=name;PV9.__NAMESRC=String(PV9.__NAMESRC0||'typed');PV9.__NAMESRC0='';PV9.__KEY='ipo1_'+email;try{sessionStorage.setItem('ipo_sess',email)}catch(e){}try{const rm=E('l_rem'),kn9=/^(srv|new|local)$/.test(PV9.__NAMESRC)&&nmOk9(name)?name:locN9(email)||name;/* รอบ 277: ชื่อสำรองหรือชื่อที่พิมพ์โดยยังไม่ได้เทียบกับบัญชี ห้ามทับชื่อจริงที่เครื่องนี้จำไว้ */if(!rm||rm.checked)localStorage.setItem('ipo_rem',JSON.stringify({m:email,n:kn9}));else localStorage.removeItem('ipo_rem');localStorage.setItem('ipo_pre',JSON.stringify({m:email,n:kn9}))}catch(e){}
  if(CLOUD)await cloudStart(email,name);if(PV9.__STARTID!==myStart)return;/* มีการกดเข้าสู่ระบบใหม่ระหว่างรอ รอบเก่าเลิก ไม่เปิดเกมซ้อน */if(PV9.__GAME_OK)return;
  try{const X=PV9.__SFXX;if(X&&!X.t1){const t9=Date.now();let said=0;while(!X.t1&&Date.now()-t9<5000){if(!said&&Date.now()-t9>400){said=1;try{msg('กำลังเตรียมชุดเสียงจริงใหม่ รอสักครู่')}catch(e){}}await new Promise(r=>setTimeout(r,100))}}}catch(e){}if(PV9.__STARTID!==myStart||PV9.__GAME_OK)return;/* รอบ 188: รอชุดเสียงเสริมไม่เกิน 5 วินาที */try{const X=PV9.__SFXX189;if(X&&!X.t1){const t9=Date.now();let lt=0;while(!X.t1&&Date.now()-t9<45000){if(Date.now()-lt>4000){lt=Date.now();try{msg('กำลังเตรียมเสียงประจำการกระทำและไอเทม '+(X.pc|0)+' เปอร์เซ็นต์ รอสักครู่')}catch(e){}}await new Promise(r=>setTimeout(r,120))}}}catch(e){}if(PV9.__STARTID!==myStart||PV9.__GAME_OK)return;/* รอบ 189: รอชุดเสียงประจำ (กฎหมวด 30) ไม่เกิน 45 วินาที ครั้งต่อไปอ่านจากเครื่อง */
 
@@ -31573,15 +31606,21 @@ async function start(email,name){/* กันเกมเริ่มซ้อ�
  if(e&&e.retry&&!PV9.__GAME_OK){const n9=PV9.__RETRY9=(PV9.__RETRY9|0)+1,d9=[3,5,10,15,20,30][Math.min(5,n9-1)];msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ เกมจะลองใหม่ให้เองใน '+d9+' วินาที ครั้งที่ '+n9+' หรือกดเข้าสู่ระบบเองก็ได้');clearTimeout(PV9.__RETRY9T);PV9.__RETRY9T=setTimeout(()=>{try{if(!PV9.__GAME_OK&&!(PV9.__STARTING&&Date.now()-PV9.__STARTING<20000))start(email,name)}catch(x){}},d9*1000);return}
  msg('เริ่มเกมไม่สำเร็จ '+e.message)}}
 const vals=()=>({name:E('l_name').value.trim(),mail:E('l_mail').value.trim().toLowerCase(),pw:E('l_pass').value});
-const errTh=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return 'อีเมลนี้มีบัญชีแล้ว กดเข้าสู่ระบบ';if(c==='auth/weak-password')return 'รหัสผ่านต้องมีอย่างน้อย 6 ตัว';if(c==='auth/invalid-email')return 'อีเมลไม่ถูกต้อง';if(c==='auth/network-request-failed')return 'ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';if(c==='auth/operation-not-allowed')return 'เซิร์ฟเวอร์ยังไม่เปิดการล็อกอินด้วยอีเมลและรหัสผ่าน';if(c==='auth/too-many-requests')return 'ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่';if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return 'ชื่อ อีเมล หรือรหัสผ่านไม่ถูกต้อง';return 'เกิดข้อผิดพลาด '+(c||(e&&e.message)||'')};
+const errTh=e=>{const c=(e&&e.code)||'';if(c==='auth/email-already-in-use')return 'อีเมลนี้มีบัญชีแล้ว กดเข้าสู่ระบบ';if(c==='auth/weak-password')return 'รหัสผ่านต้องมีอย่างน้อย 6 ตัว';if(c==='auth/invalid-email')return 'อีเมลไม่ถูกต้อง';if(c==='auth/network-request-failed')return 'ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';if(c==='auth/operation-not-allowed')return 'เซิร์ฟเวอร์ยังไม่เปิดการล็อกอินด้วยอีเมลและรหัสผ่าน';if(c==='auth/too-many-requests')return 'ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่';if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';return 'เกิดข้อผิดพลาด '+(c||(e&&e.message)||'')};
 E('l_new').onclick=async()=>{const v=vals();if(v.name.length<2)return msg('กรุณาใส่ชื่อตัวละคร อย่างน้อย 2 ตัวอักษร');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail))return msg('อีเมลไม่ถูกต้อง');if(v.pw.length<6)return msg('รหัสผ่านต้องมีอย่างน้อย '+6+' ตัว');
  {const sx9=document.querySelector('input[name="l_sex"]:checked');if(!sx9||(sx9.value!=='m'&&sx9.value!=='f'))return msg('กรุณาเลือกเพศของตัวละคร ชายหรือหญิง');PV9.__NEWSEX=sx9.value}/* รอบ 142: เพศตัวละคร */
  if(CLOUD){if(!FB)return msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า');try{const cr=await FB.au.createUserWithEmailAndPassword(FB.auth,v.mail,v.pw);await FB.fs.setDoc(FB.fs.doc(FB.db,'users',cr.user.uid),{name:v.name,email:v.mail,t:0},{merge:true});msg('สร้างบัญชีสำเร็จ');PV9.__NEWACC=1;pwAuthed=true;PV9.__NAMESRC0='new';start(v.mail,v.name)}catch(e){msg(errTh(e))}return}
  const a=accs();if(a[v.mail])return msg('อีเมลนี้มีบัญชีแล้ว กดเข้าสู่ระบบ');const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);a[v.mail]={name:v.name,salt,hash:await hs(v.pw,salt)};if(!put(a))return msg('บันทึกบัญชีไม่ได้ เบราว์เซอร์ปิดการเก็บข้อมูล');msg('สร้างบัญชีสำเร็จ');PV9.__NEWACC=1;pwAuthed=true;PV9.__NAMESRC0='new';start(v.mail,v.name)};
-E('l_in').onclick=async()=>{const v=vals();if(!v.name||!v.mail||!v.pw)return msg('กรุณาใส่ชื่อ อีเมล และรหัสผ่านให้ครบ');
- if(CLOUD){if(!FB)return msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า');try{const cr=await TO(FB.au.signInWithEmailAndPassword(FB.auth,v.mail,v.pw),15000);let nm=null;try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',cr.user.uid)),6000);nm=sn.exists()?sn.data().name:null}catch(e){}
-  if(nm&&nm.toLowerCase()!==v.name.toLowerCase()){try{await FB.au.signOut(FB.auth)}catch(e){}return msg('ชื่อ อีเมล หรือรหัสผ่านไม่ถูกต้อง')}msg('');pwAuthed=true;PV9.__NAMESRC0=nm?'srv':'typed';start(v.mail,nm||v.name)}catch(e){msg(errTh(e))}return}
- const ac=accs()[v.mail];if(!ac||ac.name.toLowerCase()!==v.name.toLowerCase()||!(await pwOk(ac,v.mail,v.pw)))return msg('ชื่อ อีเมล หรือรหัสผ่านไม่ถูกต้อง');msg('');pwAuthed=true;PV9.__NAMESRC0='local';start(v.mail,ac.name)};
+/* รอบ 277 (ผู้บงการอนุญาต 24 ธ.ค. 2569 05:04): อีเมลกับรหัสผ่านถูก = เข้าเกมได้ ชื่อเว้นว่างหรือพิมพ์ผิดก็เข้าได้ เกมใช้ชื่อจริงของบัญชีแล้วบอกชื่อที่ถูก
+   เดิมชื่อผิดตัวเดียวก็ถูกปฏิเสธ และข้อความไม่บอกว่าผิดที่ชื่อ (B277-03) บัญชีที่ไม่มีชื่อจริง: ใช้ชื่อในเซฟ แล้วชื่อที่พิมพ์ ไม่มีชื่อที่ไหนเลยจึงขอชื่อ */
+const enter9=(v,nm,src)=>{try{E('l_name').value=nm}catch(e){}msg(v.name&&nmOk9(nm)&&nm.toLowerCase()!==v.name.toLowerCase()?'ชื่อที่ถูกคือ '+nm+' กำลังเข้าเกม':'');PV9.__NMTY=v.name;/* คำทักตอนเข้าเกมใช้บอกชื่อที่ถูก เพราะข้อความหน้านี้ถูกแทนหรือถูกซ่อนก่อนอ่านจบ */pwAuthed=true;PV9.__NAMESRC0=src;start(v.mail,nm)};
+E('l_in').onclick=async()=>{const v=vals();if(!v.mail||!v.pw)return msg('กรุณาใส่อีเมลและรหัสผ่านให้ครบ');
+ if(CLOUD){if(!FB)return msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า');try{const cr=await TO(FB.au.signInWithEmailAndPassword(FB.auth,v.mail,v.pw),15000);let d=null,rd=0;try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',cr.user.uid)),6000);d=sn.exists()?sn.data():null;rd=1}catch(e){}
+  if(d&&nmOk9(d.name))return enter9(v,d.name.trim(),'srv');
+  let sn9='';try{sn9=d&&typeof d.save==='string'?(JSON.parse(d.save)||{}).pname:''}catch(e){}if(nmOk9(sn9))return enter9(v,sn9.trim(),'typed');if(v.name.length>=2)return enter9(v,v.name,'typed');
+  const an9=d&&typeof d.name==='string'?d.name.trim():'';if(!rd||an9.length>=2)return enter9(v,an9||'ผู้ฝึกตน','none');
+  try{await FB.au.signOut(FB.auth)}catch(e){}try{E('l_name').focus()}catch(e){}return msg('บัญชีนี้ยังไม่มีชื่อ ใส่ชื่อตัวละคร 2 ตัวอักษรขึ้นไป แล้วกดเข้าสู่ระบบ')}catch(e){msg(errTh(e))}return}
+ const ac=accs()[v.mail];if(!ac||!(await pwOk(ac,v.mail,v.pw)))return msg('อีเมลหรือรหัสผ่านไม่ถูกต้อง');enter9(v,String(ac.name||v.name||'ผู้ฝึกตน'),'local')};
 PV9.__RENAME=async nm=>{try{nm=String(nm||'').trim();if(nm.length<2)return 'ชื่อสั้นเกินไป';
  if(CLOUD){const u=FB&&FB.auth&&FB.auth.currentUser;if(!u)return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง';await FB.fs.setDoc(FB.fs.doc(FB.db,'users',u.uid),{name:nm},{merge:true})}
  else{const a=accs(),k=curMail;if(!a[k])return 'ไม่พบบัญชีในเครื่องนี้';a[k].name=nm;if(!put(a))return 'บันทึกไม่ได้ เบราว์เซอร์ปิดการเก็บข้อมูล'}
