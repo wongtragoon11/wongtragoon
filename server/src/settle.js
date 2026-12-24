@@ -22,7 +22,7 @@ class Settle {
     const num = k => { const r = this.q.num.get(k); return r ? r.n : -1; }; if (num('x:mode') !== this.mode) { this.q.clr.run(); this.q.setN.run('x:mode', this.mode); this.q.setN.run('x:trip', 0); } this.trip = Math.max(0, num('x:trip')); this.load();
   }
   // อ่านของค้างจากไฟล์ แถวที่รูปเสียเอาออก  เหตุที่ถูกยกเลิก คนที่เพิ่งแก้ และคนที่เจอเหตุเดียวกัน คิดคืนจากบันทึกในไฟล์ เริ่มบริการใหม่แล้วยังจำได้
-  okRow(w) { const now = this.M.o.now(), D = d => !!d && typeof d === 'object' && Array.isArray(d) === Array.isArray(this.M.K.zero()) && ents(d).every(x => fin(x[1])); return !!w && typeof w === 'object' && !!w.p && typeof w.p === 'object' && Object.keys(w.p).every(k => KX.test(k) && !!w.p[k] && D(w.p[k].d) && w.p[k].t > 0 && w.p[k].t < now + 2 * 86400000 && w.p[k].c > 0) && (w.s === null || (!!w.s && ID.test(w.s.id || '') && D(w.s.d) && w.s.t > 0 && w.s.n >= 0)); }
+  okRow(w) { const now = this.M.o.now(), D = d => !!d && typeof d === 'object' && Array.isArray(d) === Array.isArray(this.M.K.zero()) && ents(d).every(x => fin(x[1])); return !!w && typeof w === 'object' && !!w.p && typeof w.p === 'object' && Object.keys(w.p).every(k => KX.test(k) && !!w.p[k] && D(w.p[k].d) && w.p[k].t > 0 && w.p[k].t < now + 2 * 86400000 && w.p[k].c > 0) && (w.s === null || (!!w.s && ID.test(w.s.id || '') && D(w.s.d) && (w.s.o === undefined || D(w.s.o)) && w.s.t > 0 && w.s.n >= 0)); }
   load() {
     const now = this.M.o.now(), Q = new Map(), bad = []; for (const r of this.q.all.all()) { let w = null; try { w = JSON.parse(r.j); } catch (e) { } if (this.okRow(w)) Q.set(r.uid, w); else bad.push(r.uid); } for (const u of bad) this.q.del.run(u); this.Q = Q; this.seen = new Map(); this.void = new Map(); this.hot = [];
     const see = (k, u, t) => { if (/^(rest|undo):/.test(k) || now - t > this.o.win) return; let m = this.seen.get(k); if (!m) this.seen.set(k, m = new Map()); m.set(u, Math.max(t, m.get(u) || 0)); };
@@ -43,9 +43,9 @@ class Settle {
     const w = this.row(uid), a = w.p[key] || (w.p[key] = { c: 0, t: now, d: K.zero() }); a.c++; K.add(a.d, d); if (own) a.t = now + (x || 0) * this.o.rest - this.o.hold; if (x) a.x = x; if (!K.some(a.d)) delete w.p[key]; this.put(uid, w); if (own) return;
     let m = this.seen.get(key); if (!m) this.seen.set(key, m = new Map()); m.set(uid, now); for (const [u, t] of m) if (now - t > this.o.win) m.delete(u); if (m.size >= this.o.many) this.cancel(key, now);
   }
-  // เกมแก้คืนเองไปแล้ว (ตัวกันเสกของในเกม เหตุ dupe) หักออกจากของค้าง ไม่สั่งแก้ซ้ำ
+  // เกมแก้คืนเองไปแล้ว (ตัวกันเสกของในเกม เหตุ dupe) หักออกจากของค้าง ไม่สั่งแก้ซ้ำ  คำสั่งที่ส่งไปแล้วเรียกกลับไม่ได้ จดไว้ที่ s.o แล้วคืนส่วนที่หักซ้ำตอนเกมตอบ (ack)
   offset(uid, d) {
-    const w = this.Q.get(uid), K = this.M.K; if (!w || Array.isArray(d)) return; let ch = 0; for (const [k, v] of Object.entries(d)) { let q = v < 0 ? -v : 0; for (const key of Object.keys(w.p)) { const x = Math.min(q, Math.max(0, w.p[key].d[k] || 0)); if (!(x > 0)) continue; K.add(w.p[key].d, { [k]: -x }); q -= x; ch = 1; if (!K.some(w.p[key].d)) delete w.p[key]; } } if (ch) this.put(uid, w);
+    const w = this.Q.get(uid), K = this.M.K; if (!w || Array.isArray(d)) return; let ch = 0; for (const [k, v] of Object.entries(d)) { let q = v < 0 ? -v : 0; for (const key of Object.keys(w.p)) { const x = Math.min(q, Math.max(0, w.p[key].d[k] || 0)); if (!(x > 0)) continue; K.add(w.p[key].d, { [k]: -x }); q -= x; ch = 1; if (!K.some(w.p[key].d)) delete w.p[key]; } const s = w.s, x = s && s.d[k] < 0 ? Math.min(q, -s.d[k] - ((s.o || {})[k] || 0)) : 0; if (x > 0) { K.add(s.o || (s.o = K.zero()), { [k]: x }); ch = 1; } } if (ch) this.put(uid, w);
   }
   // เหตุเดียวกันเกิดกับหลายคนในเวลาใกล้กัน = กติกาไม่ตรงกับเกม ไม่ใช่คนโกง: ทิ้งของค้างเหตุนั้นทุกคน และถอนคืนที่เพิ่งแก้ไปแล้ว
   cancel(key, now) {
@@ -58,9 +58,9 @@ class Settle {
   // คืนข้อความว่างเมื่อรายการ srv ตรงกับคำสั่งที่เซิร์ฟเวอร์ส่งจริง ไม่ตรงคืน fix (ถือว่าผิดกติกา) คำสั่งหนึ่งใช้ได้ครั้งเดียว
   ack(uid, id, d, now) {
     const K = this.M.K, r = this.q.of.get(uid, String(id || '')); if (!r || !['sent', 'undo'].includes(r.st)) return 'fix'; const want = JSON.parse(r.d); if (!within(d, want)) return 'fix';
-    const w = this.row(uid), x = w.s && w.s.id === r.fid ? w.s.x || 0 : 0, base = r.w.replace(/^(rest|undo):/, ''); if (w.s && w.s.id === r.fid) { w.s = null; this.put(uid, w); }
+    const w = this.row(uid), x = w.s && w.s.id === r.fid ? w.s.x || 0 : 0, base = r.w.replace(/^(rest|undo):/, ''), o = w.s && w.s.id === r.fid && w.s.o; if (w.s && w.s.id === r.fid) { w.s = null; this.put(uid, w); }
     if (r.st === 'undo') { this.q.st.run('undone', JSON.stringify(d), r.id); this.owe(uid, 'undo:' + base, d, now); return ''; } // ถอนคำสั่งไปแล้วแต่เกมทำไปก่อน คืนส่วนที่ทำ
-    const rest = K.diff(want, d), part = K.some(rest); this.q.st.run(part ? 'part' : 'ok', JSON.stringify(d), r.id); this.count(part ? 'part' : 'ok'); if (part) this.owe(uid, 'rest:' + base, this.neg(rest), now, Math.min(144, Math.max(1, x * 2))); return '';
+    if (o) K.add(want, o); /* ส่วนที่ตัวกันของเกมหักไปเองระหว่างที่คำสั่งเดินทาง */ const more = K.zero(), back = K.zero(); for (const [k, v] of ents(K.diff(want, d))) if (v) (v < 0 || (want[k] || 0) > 1e-9 ? more : back)[k] = -v; const part = K.some(more); /* more ยังทำไม่ครบ ค่อยทำใหม่ทีหลัง  back หักเกินไป คืนทันที */ this.q.st.run(part ? 'part' : 'ok', JSON.stringify(d), r.id); this.count(part ? 'part' : 'ok'); if (K.some(back)) this.owe(uid, 'undo:' + base, back, now); if (part) this.owe(uid, 'rest:' + base, more, now, Math.min(144, Math.max(1, x * 2))); return '';
   }
   // ถอนคืนคำสั่งหนึ่งเรื่อง (ผู้ดูแลสั่ง หรือ cancel) คืน true เมื่อทำได้
   undo(uid, id, now) {
