@@ -74,9 +74,14 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r286/t_rlm286.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "src/game/game-data.js",
+  "src/modern/systems/marketSystem.js",
+  "tools/guards.js",
+  "tools/tests-r209/r288/t_guards288.js",
+  "tools/tests-r209/r288/t_names288.js"
  ],
- "t": 1798110595716,
+ "t": 1798110665105,
  "branch": "round286",
- "sha": "c348e15040cf"
+ "sha": "746ad637b8db"
 }
