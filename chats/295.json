@@ -12,15 +12,18 @@
   "src/game/sect-npc-system.js",
   "src/game/system-keeper.js",
   "src/game/topup-system.js",
+  "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/gate.js",
   "tools/guards.js",
   "tools/precheck.js",
   "tools/tests-r209/r295/t_crowd295.js",
-  "tools/tests-r209/r295/t_keep295.js"
+  "tools/tests-r209/r295/t_keep295.js",
+  "tools/tests-r209/r299/t_war299.js",
+  "src/game/game-core.js"
  ],
- "t": 1798133264729,
+ "t": 1798134504027,
  "branch": "round295",
- "sha": "58dc23ec1475"
+ "sha": "f4a86c68f498"
 }
