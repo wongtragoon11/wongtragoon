@@ -6,8 +6,8 @@ process.env.IPO_PRIV = '1';
 const LIB = require('../r201/lib'), done = LIB.done;
 const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(n).split(' ')[0]); return LIB.T(n, c, i) };
 const { boot, key, hear, pick, playMode, tp, face, pos, tx, rules, chk, badSay, sleep, J } = require('../r218/lib218');
-const { STUB, VIDS } = require('../r268/ytstub268');
-const CR = 'window.__MW.sys.car', RD = 'window.__MW.sys.radio', MX = 12000, MY = 40000, KEY = 'TESTKEY268TESTKEY268TEST';
+const { STUB, VIDS, gameKey } = require('../r268/ytstub268');
+const CR = 'window.__MW.sys.car', RD = 'window.__MW.sys.radio', MX = 12000, MY = 40000; let KEY = '';
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 const install = async P => {
   await P.page.route('https://www.youtube.com/iframe_api', r => r.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: STUB }));
@@ -23,6 +23,7 @@ const sung = L => L.filter(t => /กำลังเปิด|เล่นวน|
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r270/t_loop270.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['คนขับวนเจ็ดศูนย์', 'r270a@test.x'], ['คนนั่งวนเจ็ดศูนย์', 'r270b@test.x'], ['คนเดินวนเจ็ดศูนย์', 'r270c@test.x']]); const [A, B, C] = X;
+  KEY = gameKey(H); // รอบ 291: กุญแจจริงของเกม เกมต้องอ่านเองได้ ไม่ใส่ให้
   for (const P of X) await install(P);
   const ALL = []; const hr = async (P, f, ms) => { const y = await hear(P, f, ms); y.forEach(t => ALL.push(t)); return y };
   const uid = P => P.ev('HOOK.vc().MP.auth.currentUser.uid'); const ua = await uid(A);
@@ -55,7 +56,6 @@ const sung = L => L.filter(t => /กำลังเปิด|เล่นวน|
   const sitA = async () => { await tp(A, door[0], door[1]); await playMode(A); await key(A, 'Enter', 1500); return until(A, `!!${CR}.C.on`, 6000) };
   const s1 = await sitA(); await until(B, `(()=>{const o=${CR}.RN.cars.get(${J(ua)});return !!o&&o.s===1})()`, 10000);
   const side = await B.ev(`(()=>{const o=${CR}.RN.cars.get(${J(ua)});const q=o&&${CR}.exitCell(o);return q?[q[0]-${MX},q[1]-${MY}]:null})()`); await tp(B, side[0], side[1]); await sleep(250); await playMode(B); await key(B, 'Enter', 600); await pick(B, /^ขึ้นรถ/); const s2 = await until(B, `${CR}.RD.on===1`, 8000); await until(A, `${CR}.PAX.L.length===1`, 10000);
-  for (const P of X) await rd(P, `(R.SR.kx='${KEY}',1)`);
   const body0 = await A.ev(`${CR}.body().map(q=>[q[0]-${MX},q[1]-${MY}])`), ex = Math.max(...body0.map(q => q[0])), row = door[1];
   await tp(C, ex + 5, row); await face(C, -1, 0);
   // ---------- ข เพลงเดียววนซ้ำ หลายเพลงเล่นเรียงแล้ววนกลับเพลงแรก ----------

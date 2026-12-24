@@ -857,6 +857,15 @@ try{
  /* รอบ 183: อสูรที่เพิ่งเกิด (spawn) หรือถูกย้ายที่ ถ้าช่องนั้นมีอสูรตัวอื่นยืนอยู่ ย้ายไปช่องว่างใกล้ที่สุด เดิมโลกใบเล็กเกิดทับกัน (ช่องเกิดซ้ำ และย้ายอสูรโดยไม่แก้ตารางช่อง) ตัวตรวจฟ้อง ยืนทับ */
  const placeFree=m=>{const o=MAI.occ.get(ok2(m.x,m.y));if(o&&o!==m&&!o.dead&&o.x===m.x&&o.y===m.y){const c=freeCell(m,[m.x,m.y]);if(c){m.x=c[0];m.y=c[1];MAI.unstack=(MAI.unstack||0)+1}}};
  const aiMove=(m,x,y)=>{try{occDel(m);m.x=x;m.y=y;if(!m.dead&&m.ai){placeFree(m);occSet(m)}}catch(e){MAI.err++}};
+ /* รอบ 291 (B291-08): อาคารหรือเรือมาตั้งทับที่ที่อสูรยืนอยู่ ดันทีละตัวไปช่องว่างที่ใกล้ตัวมันที่สุดนอกกำแพง อยู่ในอาณาเขตของชนิดนั้น ไม่ทับกัน และไม่กองหน้าประตู (เว้นรอบประตู 3 ช่อง)
+    เดิมระบบสำนักและเรือ 4 จุดเขียนตำแหน่งเอง ทุกตัวไปอยู่ช่องเดียวกันหรือกองเดียวกันหน้าประตู บางตัวพ้นอาณาเขต และตารางช่อง (occ) ไม่รู้ ตัวซ่อมจึงดึงอสูรที่ผู้เล่นกำลังสู้กลับจุดเกิด
+    x0 y0 x1 y1 = กรอบกำแพงรวมขอบ dr = [x,y] ประตู คืนจำนวนตัวที่ย้าย */
+ const aiEvict=(zid,x0,y0,x1,y1,dr)=>{let n=0;try{const hit=(x,y)=>x>=x0&&x<=x1&&y>=y0&&y<=y1,bad=(x,y)=>hit(x,y)||(Array.isArray(dr)&&Math.max(Math.abs(x-dr[0]),Math.abs(y-dr[1]))<=3)||!!solidAt(x,y);
+  MS.forEach(m=>{if(!m||m.z!==zid||m.pwoff||!Number.isInteger(m.x)||!Number.isInteger(m.y))return;const inM=hit(m.x,m.y);if(!inM&&!(Array.isArray(m.home)&&hit(m.home[0],m.home[1])))return;
+   let c=null;for(let r=1;r<=45&&!c;r++)for(let a=-r;a<=r&&!c;a++)for(let b=-r;b<=r;b+=Math.abs(a)===r?1:2*r){const x=m.x+a,y=m.y+b;if(!bad(x,y)&&canStand(m,x,y)){c=[x,y];break}}
+   for(let t=0;t<30&&!c;t++){const q=freeCell(m,null);if(q&&!bad(q[0],q[1]))c=q}
+   if(!c)return;if(Array.isArray(m.home))m.home=[c[0],c[1]];if(!inM)return;
+   aiMove(m,c[0],c[1]);if(m.ai&&!m.dead){m.ai.wp=null;m.ai.tgt=null;m.ai.moved=Date.now()}n++})}catch(e){MAI.err++}MAI.evict=(MAI.evict||0)+n;return n};
  const newAI=m=>({st:'idle',t:Date.now()+ri(200,4000),tgt:null,left:0,f:ri(0,7),since:Date.now(),moved:Date.now(),chaseT:0,flee:0,wp:null,bk:0,ft:Date.now()+ri(500,6000),fl:0,acc:0});
  /* จัดที่อสูรทุกตัวใหม่ตามอาณาเขต (ตอนเริ่มเกม) ไม่ทับกัน ห่างเขตปลอดภัย บอสอยู่กลางถิ่นตัวเอง */
  function placeAll(){MAI.occ.clear();let fails=0;
@@ -900,7 +909,11 @@ try{
   return null}
  /* เดินเตร่แบบหยาบของอสูรที่อยู่ไกลผู้เล่น (นอกระยะ 70 ก้าวหรือต่างแผนที่): ทุก 4 ถึง 8 วินาที (คูณ MAI.cfg.slow) กระโดดตามเส้นตรงไปทางจุดหมายครั้งละไม่เกิน 40 ก้าว
     จำนวนก้าวคิดจากเวลาที่ผ่านไปจริงตามความเร็วของชนิดนั้นคูณสัดส่วนเวลาที่เดินจริง (duty) ตรวจเฉพาะช่องปลายทาง (ไม่ทับตัวอื่น ไม่เข้าเขตปลอดภัย ไม่ลงน้ำ ไม่ออกนอกอาณาเขต ไม่ใช่ช่องผู้เล่น) ถอยหลังได้ไม่เกิน 3 ก้าว */
- function farSim(m,now){const a=m.ai,C=MAI.cfg,spd=MSPD[m.k]||500,sl=Math.min(4,Math.max(1,Number(C.slow)||1));
+ /* รอบ 291 (B291-12): เครื่องผู้เล่น 15 จาก 19 เครื่องฟ้องว่าตัวคิดอสูรหนักเกิน เพราะคิดอสูรทั้งโลกราว 7,400 ตัวทุก 0.1 วินาที ทั้งที่แผนที่อื่นไม่มีใครเห็นหรือได้ยิน
+    ตอนนี้อสูรในแผนที่ที่ผู้เล่นไม่ได้อยู่ ผลัดกันคิดวินาทีละรอบ (OZ9 = 10 กลุ่ม) และเดินหยาบทุก 16 ถึง 32 วินาทีด้วยจำนวนก้าวเท่าเดิมต่อเวลา ไปไหนได้ไกลเท่าเดิม ในแผนที่ที่ผู้เล่นอยู่ทุกอย่างเหมือนเดิม
+    away(m) = อยู่คนละแผนที่กับผู้เล่น MAI.g = กลุ่มแผนที่ของผู้เล่น MAI.gT = เวลาที่เพิ่งย้ายแผนที่ */
+ const OZ9=10,away=m=>MAI.g!=null&&grpOf(m.z)!==MAI.g;
+ function farSim(m,now){const a=m.ai,C=MAI.cfg,spd=MSPD[m.k]||500,sl=Math.min(4,Math.max(away(m)?4:1,Number(C.slow)||1));
   a.ft=now+Math.round(ri(Number(C.farMin)||4000,Number(C.farMax)||8000)*sl);
   const dt=Math.min(60000,Math.max(0,now-(a.fl||now-4000)));a.fl=now;
   a.st='idle';a.tgt=null;a.tele=null;a.flee=0;if(m.ag)m.ag=0;/* อยู่ไกลแล้ว เลิกไล่ เลิกหนี เลิกเดินทีละก้าว */
@@ -997,8 +1010,9 @@ try{
   m.dead=0;m.hp=MD[m.k].hp;m.ag=0;m.stun=0;m.hitT=0;m.x=c[0];m.y=c[1];m.ai=newAI(m);occSet(m);try{if(window.__SM199)window.__SM199.clr(m)}catch(e){}if(isBoss(m.k)&&zp&&zp.id===m.z)say(MD[m.k].n+' เกิดใหม่แล้ว')}
  CHK.push(()=>{const o=[],now=Date.now();try{MS.forEach(m=>{if(m&&m.dead&&isBoss(m.k)&&now-m.dead>respMs(m)+180000)o.push('บอส: '+((MD[m.k]&&MD[m.k].n)||m.k)+' ถึงเวลาเกิดแล้วแต่ยังไม่เกิด')})}catch(e){o.push('ตัวตรวจบอสเกิดทำงานพลาด: '+e.message)}return o.slice(0,5)});
  function aiTick(){const t0=performance.now(),now=Date.now(),C=MAI.cfg,fb=Math.max(10,Number(C.farBudget)||150);MAI.tick++;MAI.nearSteps=[];MAI.farDue=0;let proc=0,farN=0;
-  const zp=zoneAt(S.x,S.y),g=zp?grpOf(zp.id):'';
+  const zp=zoneAt(S.x,S.y),g=zp?grpOf(zp.id):'';if(MAI.g!==g){MAI.g=g;MAI.gT=now}let oi=0;const os=MAI.tick%OZ9,fmx=(Number(C.farMax)||8000)*Math.max(1,Number(C.slow)||1);
   for(const m of MS){try{
+   if(grpOf(m.z)!==g){if(oi++%OZ9!==os)continue}else if(m.ai&&m.ai.ft-now>fmx)m.ai.ft=now;/* รอบ 291: เพิ่งเข้าแผนที่นี้ ตัวที่นัดคิดไว้นานแบบแผนที่อื่น คิดเลย */
    if(m.dead){const k=ok2(m.x,m.y);if(MAI.occ.get(k)===m)MAI.occ.delete(k);respawn(m,now);continue}
    if(!m.ai){m.ai=newAI(m);placeFree(m);occSet(m)}
    if(grpOf(m.z)!==g||Math.abs(m.x-S.x)>70||Math.abs(m.y-S.y)>70){/* ไกลเกิน 70 ก้าวหรือต่างแผนที่: ไม่คิดทีละก้าว แต่ยังเดินเตร่แบบหยาบ (รอบที่ 13 เดิมหยุดนิ่ง) */
@@ -1028,7 +1042,9 @@ try{
     ลงทะเบียนใน CHK (ทุก 4 วินาทีวนทีละตัว), selfCheck และ Shift+F8 ผ่าน __R5DGH, watchdog ผ่าน __R5FXH ===== */
  const roamEligible=m=>!m.dead&&m.ai&&!isBoss(m.k)&&!m.tmp;
  const ROAM_DEF={roam:true,min:20,max:140,rabMax:70,duty:.55,farMin:4000,farMax:8000,farBudget:150,hop:40,slow:1};
- const roamStuck=(m,t)=>{const a=m.ai;return MAI.cfg.roam===true&&!['chase','ret','flee'].includes(a.st)&&!(m.stun&&m.stun>t)&&t-(Number(a.moved)||0)>60000};
+ /* รอบ 291: เวลาที่ถือว่าค้างยืดตามคาบคิด แผนที่อื่น 4 นาที แผนที่ที่อยู่ 1 นาทีคูณค่ายืดของเครื่องช้า เพิ่งย้ายแผนที่ให้เวลา 20 วินาที */
+ const roamLim=m=>away(m)?240000:60000*Math.max(1,Number(MAI.cfg.slow)||1);
+ const roamStuck=(m,t)=>{const a=m.ai;return MAI.cfg.roam===true&&t-(MAI.gT||0)>20000&&!['chase','ret','flee'].includes(a.st)&&!(m.stun&&m.stun>t)&&t-(Number(a.moved)||0)>roamLim(m)};
  const wpBad=a=>!!a.wp&&!(Array.isArray(a.wp)&&a.wp.length===2&&Number.isInteger(a.wp[0])&&Number.isInteger(a.wp[1]));
  const cfgBad=()=>{const C=MAI.cfg,b=[];
   if(typeof C.roam!=='boolean')b.push('roam');
@@ -1036,7 +1052,7 @@ try{
   if(Number.isFinite(C.farMin)&&Number.isFinite(C.farMax)&&C.farMin>C.farMax)b.push('farMin>farMax');return b};
  /* roamSpread: ไม่ค้างกับที่เกิน 60 วินาที (ไม่นับตอนไล่ ถอย หนี มึนงง) จุดหมายถูกรูปและอยู่ในอาณาเขต ค่าตั้งถูกต้อง */
  const chkRoamSpread=()=>{const o=[],t=MAI.last||Date.now();let stuck=0,wb=0,wo=0;
-  MS.forEach(m=>{if(!roamEligible(m))return;const a=m.ai;if(roamStuck(m,t)&&t-(Number(a.moved)||0)>120000)stuck++;/* รอบ 105: ตัวซ่อมปลุกอสูรที่ค้างเกิน 60 วินาทีอยู่แล้ว ตัวตรวจฟ้องเฉพาะตัวที่ค้างเกิน 120 วินาที คือตัวซ่อมช่วยไม่สำเร็จจริง เดิมฟ้องก่อนตัวซ่อมทำงาน เกิดข้อความผิดพลาดในคอนโซลระหว่างเล่นปกติ */if(wpBad(a))wb++;else if(a.wp&&!inTerr(m,a.wp[0],a.wp[1]))wo++});
+  MS.forEach(m=>{if(!roamEligible(m))return;const a=m.ai;if(roamStuck(m,t)&&t-(Number(a.moved)||0)>2*roamLim(m))stuck++;/* รอบ 105: ตัวซ่อมปลุกอสูรที่ค้างเกิน 60 วินาทีอยู่แล้ว ตัวตรวจฟ้องเฉพาะตัวที่ค้างเกิน 120 วินาที คือตัวซ่อมช่วยไม่สำเร็จจริง เดิมฟ้องก่อนตัวซ่อมทำงาน เกิดข้อความผิดพลาดในคอนโซลระหว่างเล่นปกติ */if(wpBad(a))wb++;else if(a.wp&&!inTerr(m,a.wp[0],a.wp[1]))wo++});
   const cb=cfgBad();if(cb.length)o.push('อสูรเดินเตร่: ค่าตั้งผิดรูป '+cb.join(', '));
   if(stuck)o.push('อสูรเดินเตร่: '+stuck+' ตัวไม่ขยับเกิน 60 วินาที');
   if(wb)o.push('อสูรเดินเตร่: จุดหมายผิดรูป '+wb+' ตัว');
@@ -1063,7 +1079,7 @@ try{
   MS.forEach(m=>{if(!roamEligible(m))return;const a=m.ai;
    if(wpBad(a)||(a.wp&&!inTerr(m,a.wp[0],a.wp[1]))){a.wp=null;a.tgt=null;a.st='idle';a.t=0;nw++}
    if(roamStuck(m,t)){if((a.fix|0)>=1){HOOK.aiReset&&HOOK.aiReset(m,'ไม่ขยับเกิน 60 วินาที (ตัวซ่อม)');nr++}
-    else{a.fix=(a.fix|0)+1;a.wp=null;a.tgt=null;a.st='idle';a.t=0;a.ft=0;a.acc=0;a.moved=t-45000;ns++}}/* ครั้งแรกปลุกให้เลือกทางใหม่และให้เวลา 15 วินาที ถ้ายังไม่ขยับค่อยย้ายกลับจุดตั้งหลัก */
+    else{a.fix=(a.fix|0)+1;a.wp=null;a.tgt=null;a.st='idle';a.t=0;a.ft=0;a.acc=0;a.moved=t-roamLim(m)+15000;ns++}}/* ครั้งแรกปลุกให้เลือกทางใหม่และให้เวลา 15 วินาที ถ้ายังไม่ขยับค่อยย้ายกลับจุดตั้งหลัก */
    else if(a.fix&&t-(Number(a.moved)||0)<5000)a.fix=0});
   if(nw)fx.push(['roamwp','ล้างจุดหมายเดินเตร่ที่ผิด '+nw+' ตัวแล้ว']);
   if(ns)fx.push(['roamstuck','ปลุกอสูร '+ns+' ตัวที่ไม่ขยับเกิน 60 วินาทีให้เลือกทางเดินใหม่แล้ว']);
@@ -1073,7 +1089,7 @@ try{
   const p=latP95();if(latWarm()&&p>6&&MAI.cfg.slow<4){MAI.cfg.slow=Math.min(4,MAI.cfg.slow*2);MAI.cfg.farBudget=Math.max(40,Math.round(MAI.cfg.farBudget*.7));MAI.lat.length=0;MAI.latI=0;fx.push(['roamslow','ตัวคิดอสูรหนักเกิน (p95 '+(Math.round(p*10)/10)+' มิลลิวินาที) ยืดคาบคิดหยาบของอสูรไกลเป็น '+MAI.cfg.slow+' เท่าแล้ว'])}
   const f=farOverdue();if(f.od>Math.max(20,f.tot*.1)){MAI.cfg.farBudget=Math.min(600,Math.round(MAI.cfg.farBudget*1.5));MS.forEach(m=>{if(roamEligible(m)&&t-(Number(m.ai.ft)||0)>20000)m.ai.ft=t+ri(0,4000)});fx.push(['roamdue','อสูรไกลผู้เล่นตกค้างงานคิดหยาบ '+f.od+' ตัว เพิ่มงบต่อรอบและจัดคิวใหม่แล้ว'])}});
  MAI.aiTick=aiTick;MAI.farSim=farSim;MAI.roamPick=roamPick;MAI.think=think;MAI.decide=decide;MAI.isBoss=isBoss;MAI.inTerr=inTerr;MAI.chkSpread=chkRoamSpread;MAI.chkBudget=chkRoamBudget;MAI.latP95=latP95;MAI.def=ROAM_DEF;
- HOOK.MAI=MAI;HOOK.aiMove=aiMove;HOOK.aiReset=resetMon;HOOK.aiCanStand=canStand;HOOK.aiTerr=terrOf;HOOK.aiGrp=grpOf;
+ HOOK.MAI=MAI;HOOK.aiMove=aiMove;HOOK.aiEvict=aiEvict;HOOK.aiReset=resetMon;HOOK.aiCanStand=canStand;HOOK.aiTerr=terrOf;HOOK.aiGrp=grpOf;
  window.__MAI=MAI;
 }catch(e){console.error('MAI',e);try{bugLog('AI อสูร','เริ่มระบบไม่สำเร็จ '+e.message)}catch(x){}}
 
@@ -1576,9 +1592,9 @@ try{(()=>{
     ไม่มีค่าหรือค่าเสีย = ใช้ค่าของรอบ 195 (5 และ 200) ไม่ใช้ค่าที่ต่ำกว่า เพดานต่ำเกินจะตัดการตีของคนที่อัปจริง */
  const SWM=()=>{try{const U=window.__SWUP,m=1+(+U.PER)*(+U.MAX);return Number.isFinite(m)&&m>=3?m:5}catch(e){return 5}},SWX=()=>{try{const v=Math.floor(+window.__SWUP.MAX);return Number.isFinite(v)&&v>=100?v:200}catch(e){return 200}};X.swm=SWM;X.swx=SWX;
  const SBM={
-  atk:st=>1.21*1.11*1.1*1.5*(1+.03*pgOf(st))*1.2*1.17*SWM()*1.98*1.1*1.1,/* สำนักกระบี่ตำแหน่งสูงสุด ใจยุทธ์ ฝืนลิขิตฟ้า เผาโลหิต จิตสัมผัส ชุดสมบูรณ์ ตาน้ำบ้าน 6 สงครามสำนัก ชุบร่าง ฉายา คฤหาสน์ */
-  def:st=>1.35*1.1*1.3*(1+.03*pgOf(st))*1.2*1.2*SWM()*1.63*1.1,
-  hp:st=>1.28*1.08*(1+.04*pgOf(st))*SWM()*1.68*1.1,
+  atk:st=>1.21*1.11*1.1*1.5*(1+.03*pgOf(st))*1.2*1.17*SWM()*1.98*1.13*1.1,/* สำนักกระบี่ตำแหน่งสูงสุด ใจยุทธ์ ฝืนลิขิตฟ้า เผาโลหิต จิตสัมผัส ชุดสมบูรณ์ ตาน้ำบ้าน 6 สงครามสำนัก ชุบร่าง ฉายา (ร้านหยก .10 บวกเทศกาล .03 รอบ 294) คฤหาสน์ */
+  def:st=>1.35*1.1*1.3*(1+.03*pgOf(st))*1.2*1.2*SWM()*1.63*1.13,
+  hp:st=>1.28*1.08*(1+.04*pgOf(st))*SWM()*1.68*1.13,
   qi:st=>1.28*1.05*(1+.03*pgOf(st))*1.68};
  const DBF=[3,10,25,50,90];
  const skAll=()=>{let m=0,ma=0;const by={};Object.keys(SK).forEach(id=>{const k=SK[id];if(!k||k.sp||k.passive||k.buff||k.heal)return;const v=(+k.m||1)*(+k.multi||1);if(v>ma)ma=v;const lv=SKT[id]?(+SKT[id].lv||0):0;by[id]=[lv,v]});return{ma,by}};

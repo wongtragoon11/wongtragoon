@@ -45,4 +45,6 @@ const STUB = `(function(){
  window.YT={__stub:1,Player:Player,PlayerState:{UNSTARTED:-1,ENDED:0,PLAYING:1,PAUSED:2,BUFFERING:3,CUED:5},loaded:1,ready:function(f){f()}};
  setTimeout(function(){try{if(typeof window.onYouTubeIframeAPIReady==='function')window.onYouTubeIframeAPIReady()}catch(e){}},0);
 })();`;
-module.exports = { STUB, VIDS };
+// รอบ 291 (B291-13): กุญแจที่เกมใช้จริงอ่านจากไฟล์เกม ห้ามใส่กุญแจปลอมให้เกม เพราะบังเรื่องที่เกมอ่านกุญแจไม่ได้ (ค้นหาเพลงกับเพลงฮิตหายจากทุกเครื่องหลายชั่วโมงโดยด่านไม่รู้)
+const gameKey = H => { const m = /apiKey:"([A-Za-z0-9_-]{20,80})"/.exec(H.html || ''); if (!m) throw new Error('ไม่พบกุญแจในไฟล์เกม'); return m[1]; };
+module.exports = { STUB, VIDS, gameKey };

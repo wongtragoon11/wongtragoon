@@ -23,6 +23,13 @@ def norm_peak(y, path, lo=0.80, hi=0.93, tgt=0.87):
         if lo <= pz <= hi: return gt
         k = tgt / max(pz, 1e-9); y = y * k; gt *= k
     raise SystemExit('หยุด: ปรับยอดไม่เข้าช่วง ' + path)
+# เสียงแกะกล่องมียอดแหลมสั้นๆ สูงกว่าตัวเสียงราว 20 เดซิเบล ลดเฉพาะยอด (ลิมิตเตอร์มองล่วงหน้า 3 มิลลิวินาที คืนตัว 60 มิลลิวินาที) ตัวเสียงไม่ถูกดัด
+LIM = {'r_jdbxs_1': 9.0, 'r_jdbxb_1': 7.0}
+def limit(y, db):
+    thr = float(np.abs(y).max()) * 10 ** (-db / 20); k = max(1, int(.003 * SR)); a = np.abs(y); pad = np.concatenate([a, np.zeros(k)]); pk = np.max(np.lib.stride_tricks.sliding_window_view(pad, k + 1), axis=1)[:len(y)]
+    want = np.minimum(1, thr / np.maximum(pk, 1e-12)); g = np.empty_like(want); c = 1.0; r = np.exp(-1 / (.06 * SR))
+    for i, w in enumerate(want): c = w if w < c else 1 - (1 - c) * r if 1 - (1 - c) * r < w else w; g[i] = c
+    w = np.hanning(2 * k + 1); w /= w.sum(); return y * np.convolve(np.pad(g, k, mode='edge'), w, 'valid')
 def loop_xf(x, a, L_lo, L_hi, cf):
     s = int(a * SR); c = int(cf * SR); ref = x[s:s + c]; lo = s + int(L_lo * SR); hi = s + int(L_hi * SR) + c; g = x[lo:hi]
     if len(ref) < c or len(g) < int((L_hi - L_lo) * SR) + c: raise SystemExit('หยุด: ไฟล์สั้นเกินช่วงลูป')
@@ -53,12 +60,16 @@ LIST = [
  ('r_jdswh_1', '60009', 'swosh-22.flac', 'qubodup', 'CC0', 'เสียงเหวี่ยงของเคียวหยก', 0, .3, .05, 'เสียงเหวี่ยงไม้ไผ่ตามคำอธิบายของผู้บันทึก'),
  ('r_jdslc_1', '418527', 'slice.wav', '14FPanskaKremenakova_Marie', 'CC0', 'เสียงคมมีดตัดของเคียวหยก', 5.3, 5.6, .06, 'Rub 0.61 Filing 0.28'),
  ('r_jdchm_1', '44164', 'chimes 3sec gliss up.wav', 'Stickinthemud', 'CC BY 3.0', 'เสียงระฆังลมไล่ขึ้นของปุ๋ยทอง', 0, 3.3, 1.0, 'Music 0.79'),
+ ('r_jdbxs_1', '412550', 'deck of cards.wav', 'hmilleo', 'CC0', 'เสียงแกะกล่องเล็ก', .15, 2.1, .12, 'แกะกล่องไพ่กระดาษตามคำอธิบายของผู้บันทึก'),
+ ('r_jdbxb_1', '423828', 'Key unlocks a squeaky door, the door opens and gets closed 2', 'crazymonke9', 'CC BY 3.0', 'เสียงไขกุญแจและฝาไม้ลั่นของกล่องใหญ่', .3, 2.35, .15, 'Thunk 0.35 Door 0.29'),
+ ('r_jdlid_1', '403146', 'Horsewagon door.wav', 'lefthandwinnie', 'CC BY 3.0', 'เสียงฝาไม้หนักของกล่องใหญ่', .1, .75, .2, 'Thunk 0.35 Door 0.21'),
  ('r_jdppr_1', '398897', 'paper - crumple 02.wav', 'Anthousai', 'CC0', 'เสียงคลี่กระดาษของยันต์จดตำแหน่ง', 0, 1.0, .2, 'Crumpling 0.23 Crushing 0.29'),
 ]
 for name, n, title, by, lic, role, a, b, fo, tag in LIST:
     x = dec(os.path.join(SRC, n + '.wav')); hop = 441; e = np.array([np.sqrt((x[j:j + hop] ** 2).mean()) for j in range(0, len(x) - hop, hop)]); e = 20 * np.log10(e + 1e-9)
     lo = int(a * 100); hi = int(b * 100) if b else len(e); q = e[lo:hi]; act = np.nonzero(q > q.max() - (34 if b == 0 else 46))[0]
     s = max(0, (lo + act[0]) * hop - int(.006 * SR)); t = min(len(x), (lo + act[-1] + 1) * hop + int(.03 * SR)); y = fade(x[s:t], .003, fo)
+    if name in LIM: y = limit(y, LIM[name])
     if len(y) < int(.21 * SR): y = np.concatenate([y, np.zeros(int(.22 * SR) - len(y))])
     p = os.path.join(OUT, name + '.mp3'); g = norm_peak(y, p); z = dec(p); r = r50(z)
     put(name, p, len(y) / SR, None, CR % (n, title, by, 'CC0 สาธารณสมบัติ' if lic == 'CC0' else lic, role, s / SR, t / SR), dict(src=n + '.wav', gain_db=round(20 * np.log10(g), 1), top50=round(float(r.max()), 1), at=round(float(r.argmax() * .05), 2), tag=tag))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# รอบ 294: ฝังเสียงของในร้านหยก 14 ไฟล์ (โฟลเดอร์ snd ข้างไฟล์นี้ สร้างโดย build_audio294.py) ลงในชุดเสียงหลัก sfxpack
+# รอบ 294: ฝังเสียงของในร้านหยก 17 ไฟล์ (โฟลเดอร์ snd ข้างไฟล์นี้ สร้างโดย build_audio294.py) ลงในชุดเสียงหลัก sfxpack
 # และเพิ่มที่มาของเสียง (KNBY) กับจำนวนเสียง (KN_TOTAL) ในไฟล์ย่อย src/game/audio-engine.js แบบแทนข้อความเฉพาะจุด (คัดลอกจาก build290/inject290.py)
 # ใช้: python3 -I tools/tests-r209/build294/inject294.py โฟลเดอร์คลัง   แล้วรัน node build.js   รันซ้ำได้
 import sys, os, re, json, base64
@@ -8,7 +8,7 @@ J = json.load(open(os.path.join(D, 'snd', 'meta.json'), encoding='utf8')); META 
 if not NAMES or set(NAMES) != set(CRED): raise SystemExit('หยุด: รายการเสียงกับที่มาไม่ตรงกัน')
 NX = re.compile(''.join(['li', r'fe\s*in\s*na', 'ture|aud', r'io\s*wan', 'der|ca', r'fe\s*ty', 'coon|sur', r'vive\s*the\s*wi', 'ld']), re.I)
 for k in NAMES:
-    if NX.search(CRED[k]) or not re.fullmatch(r'r_jd(gng|bel|bwl|gls|crk|glp|can|zip|key|lck|swh|slc|chm|ppr)_1', k) or not CRED[k].startswith('Freesound เลขเสียง ') or not re.search(r' ใบอนุญาต (CC0 สาธารณสมบัติ|CC BY 3\.0) ', CRED[k]) or not CRED[k].endswith('รอบ 294'): raise SystemExit('หยุด: ชื่อหรือที่มาผิดรูป ' + k)
+    if NX.search(CRED[k]) or not re.fullmatch(r'r_jd(gng|bel|bwl|gls|crk|glp|can|zip|key|lck|swh|slc|chm|ppr|bxs|bxb|lid)_1', k) or not CRED[k].startswith('Freesound เลขเสียง ') or not re.search(r' ใบอนุญาต (CC0 สาธารณสมบัติ|CC BY 3\.0) ', CRED[k]) or not CRED[k].endswith('รอบ 294'): raise SystemExit('หยุด: ชื่อหรือที่มาผิดรูป ' + k)
 pa = os.path.join(ROOT, 'src', 'game', 'audio-engine.js'); a = open(pa, encoding='utf8').read(); mt = re.findall(r'const KN_TOTAL=(\d+),', a)
 if len(mt) != 1 or a.count('const KNBY={') != 1: raise SystemExit('หยุด: ไม่พบ KN_TOTAL หรือ KNBY หนึ่งที่')
 tot = int(mt[0]); new = []; chg = []

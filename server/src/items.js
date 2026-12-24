@@ -49,7 +49,10 @@ function judge(R, e, x) {
 }
 const sum = (L, from) => { const t = {}; for (const e of L) if (!(e.n <= from)) MAP.add(t, e.d); return t; };
 // ของร้านหยกที่มีเวลาหรือใช้ครั้งเดียว: [ฤทธิ์, จำนวนครั้งมากที่สุดต่อหนึ่งชิ้น] เผื่อจากที่ทำได้จริงในหนึ่งชั่วโมงราวสองเท่า (รอบ 294)
-const BU = { csick: ['hb', 3000], cpick: ['mn', 600], cgrow: ['gr', 10] };
+const BU = { csick: ['hb', 3000], cpick: ['mn', 600], cgrow: ['gr', 10] }, BUN = Object.fromEntries(Object.values(BU));
+// ดวงของกล่องของขวัญ (รอบ 294) สูตรเดียวกับ hs jTier jWin ใน src/game/festival-system.js ตาราง JO JL มาจากไฟล์นั้น ข้อทดสอบเทียบสองฝั่งทุกครั้ง (server/test/t_jadesrv294.js)
+const hsh = (...a) => { let h = 2166136261; for (const x of a) { const s = String(x) + '|'; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return h >>> 0; };
+const luck = (F, u, d, n, w) => { const h = hsh('jd', u, d, n), t = h % F.JO[2] === 0 ? 2 : h % F.JO[1] === 1 ? 1 : h % F.JO[0] === 2 ? 0 : -1, L = t < 0 ? null : (F.JL[w] || [])[t]; return L ? L[hsh('ji', u, d, n) % L.length] : ''; };
 class Items extends Money {
   constructor(srv, o) { super(srv, o); this.wait = []; }
   setup(db) { super.setup(db); this.q.xo = db.prepare("SELECT k,d,c FROM lim WHERE uid=? AND k>='xo:' AND k<'xo;' AND c<0 AND c<>CAST(c AS INTEGER) AND d<?"); }
@@ -78,6 +81,7 @@ class Items extends Money {
     const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
     if (late) { const k = uid + ' ' + B.ep, L = this.lateK || (this.lateK = new Set()); if (!L.has(k)) { if (L.size > 5000) L.clear(); L.add(k); if (!seen) this.mark(m, 'late'); } return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุด ผลของมันอยู่ในกระเป๋าตั้งต้นของรอบถัดมาแล้ว
     if (!B.b) { const t = seen ? MAP.copy(seen.o) : S ? MAP.copy(S.b) : {}; MAP.add(t, sum(B.L, seen ? seen.n : 0)); B.b = t; } // เดินบัญชีต่อจากสมุด แล้วจดไว้ (tam)
+    if (B.L.some(e => e.w.startsWith('zc') && !(seen && e.n <= seen.n))) for (const b of Object.keys(BUN)) this.q.setLim.run(uid, 'bu.' + b, 0, Math.max(BUN[b], (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c)); // รายการที่ถูกรวมตอนเน็ตหลุดนานบอกไม่ได้ว่ามีการใช้ของร้านหยกอยู่ในนั้นไหม ถือว่ามี (รอบ 294)
     if (!B.op) B.op = MAP.diff(B.b, sum(B.L, 0)); if (!seen && (!S || S.ep !== B.ep)) this.db.prepare('DELETE FROM eps WHERE uid=? AND t<(SELECT MIN(t) FROM (SELECT t FROM eps WHERE uid=? ORDER BY t DESC LIMIT 5))').run(uid, uid);
     const odd = () => (m.get('fork') || 0) + (m.get('open') || 0) + (m.get('opn-') || 0), k0 = odd(); this.cur = B; S = super.block(uid, S, B, x, m, now, past); this.cur = null; if (S) { S.op = {}; if (odd() !== k0) { const X = this.xOf(S); X.s = 0; X.m = 0; } if (tam) this.tam(uid, S, B, m, now); } return S; // เซฟคนละสาย ยอดฝากที่จำไว้ใช้ต่อไม่ได้ อ่านใหม่จากเซฟถัดไป
   }
@@ -85,7 +89,8 @@ class Items extends Money {
   limit(uid, k, e, now, S) {
     const X = this.xOf(S), o = (this.R[k] && this.R[k][2]) || {}, p = e.w.split(',').slice(1); if (this.cur && this.cur.mb) { this.paid(S, this.cur.mb, 0); this.cur.mb = null; } let r = super.limit(uid, k, e, now, S);
     if (BU[p[0]] && k === 'puse' && !r) { const [b, n] = BU[p[0]]; this.q.setLim.run(uid, 'bu.' + b, 0, Math.min(1e6, Math.max(0, (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c) + n * e.c)); } // รอบ 294: ใช้ของร้านหยกหนึ่งชิ้น ได้สิทธิ์เก็บหรือขุดสองเท่าไม่เกินจำนวนครั้งนี้
-    if (o.bu && !r) { const h = 'bu.' + o.bu, c = (this.q.limK.get(uid, h) || { c: 0 }).c - e.c; this.q.setLim.run(uid, h, 0, Math.max(-1, c)); if (c < 0 && !this.fresh1(uid)) r = 'lim'; }
+    if (o.bu && !r) { const h = 'bu.' + o.bu; let c = (this.q.limK.get(uid, h) || { c: 0 }).c - e.c; if (c < 0) { if (this.fresh1(uid)) c = BUN[o.bu]; else { r = 'lim'; c = 0; } } this.q.setLim.run(uid, h, 0, c); } // ยังไม่รู้ว่าก่อนหน้านี้ใช้ของไปแล้วหรือไม่ (สมุดเพิ่งเปิด เซฟคนละสาย) ถือว่าใช้ไปแล้วหนึ่งชิ้น ไม่ฟ้องเท็จ
+    if (o.lk && !r && luck(this.T.FEST, uid, p[1], p[3], p[4]) !== p[2]) r = 'luk'; // รอบ 294: กล่องนั้นไม่ได้ของชิ้นนี้
     if (o.cap !== undefined) { const d = this.today(), c = (this.q.lim.get(uid, 'cap.' + k, d) || { c: 0 }).c + e.c; this.q.setLim.run(uid, 'cap.' + k, d, c); if (c > o.cap) r = r || 'lim'; }
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + e.w; if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
@@ -127,4 +132,4 @@ class Items extends Money {
   status() { const s = super.status(); s.fp = this.by.get('fp') || 0; s.wait = this.wait.length; return s; }
 }
 function start(srv, o) { const m = new Items(srv, o); srv.S.items = m; m.start(); return m; }
-module.exports = { Items, start, parse, judge, cut, fp, stores, loadRules };
+module.exports = { Items, start, parse, judge, cut, fp, stores, loadRules, luck };

@@ -93,10 +93,11 @@
   ]
  },
  "topup-system.js|giveC": {
-  "why": "คนเรียกครอบด้วยเหตุแล้ว หีบของขวัญประจำวัน pgift และราชันโลกใบเล็ก pboss",
+  "why": "คนเรียกครอบด้วยเหตุแล้ว หีบของขวัญประจำวัน pgift ราชันโลกใบเล็ก pboss และของในกล่องของขวัญของเทศกาล fsj",
   "codes": [
    "pgift",
-   "pboss"
+   "pboss",
+   "fsj"
   ]
  },
  "festival-system.js|gItem": {

@@ -11,7 +11,7 @@ const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(
 const { boot, key, hear, pick, playMode, tp, tx, spy, rules, chk, badSay, sleep, J, L } = require('../r218/lib218');
 const UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 const LONGT = 'เพลงยาวมาก ศิลปินตัวอย่าง - ชื่อเพลงที่ยาวเกินไปสำหรับอ่านในเมนู [Official Music Video] เวอร์ชันเต็ม ไม่ตัดต่อ ความละเอียดสูงสุด';
-const { STUB, VIDS } = require('./ytstub268');
+const { STUB, VIDS, gameKey } = require('./ytstub268'); let KEY = '';
 const CR = 'window.__MW.sys.car', RD = 'window.__MW.sys.radio', MX = 12000, MY = 40000;
 const MRE = /^y1\|([A-Za-z0-9_-]{11})\|(\d{13})\|(\d{1,9})\|([01])\|(\d{1,10})\|(\d{1,6})$/;
 const NET = { search: 0, videos: 0, info: 0, oembed: 0, probe: 0, chart: 0, quota: 0, q: [] };
@@ -24,7 +24,7 @@ const install = async P => {
     if (v === 'GONEGONEGON') return r.fulfill({ status: 404, headers: CORS, contentType: 'text/plain', body: 'Not Found' });
     return r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify({ title: (VIDS[v] && VIDS[v].title) || 'เพลงจากลิงก์', author_name: 'ช่องทดสอบ' }) }) });
   await P.page.route(/^https:\/\/www\.googleapis\.com\/youtube\/v3\//, r => { const u = new URL(r.request().url()), ep = u.pathname.split('/').pop(), ok = b => r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(b) });
-    if (u.searchParams.get('key') !== 'TESTKEY268TESTKEY268TEST') return r.fulfill({ status: 403, headers: CORS, contentType: 'application/json', body: JSON.stringify({ error: { code: 403, status: 'PERMISSION_DENIED' } }) });
+    if (u.searchParams.get('key') !== KEY) return r.fulfill({ status: 403, headers: CORS, contentType: 'application/json', body: JSON.stringify({ error: { code: 403, status: 'PERMISSION_DENIED' } }) });
     if (ep === 'search') { NET.search++; NET.q.push(u.searchParams.get('q')); if (NET.quota) return r.fulfill({ status: 403, headers: CORS, contentType: 'application/json', body: JSON.stringify({ error: { code: 403, errors: [{ reason: 'quotaExceeded' }] } }) });
       if (/ยาว/.test(u.searchParams.get('q') || '')) return ok({ items: [{ id: { videoId: 'DDDDDDDDDDD' }, snippet: { title: LONGT, channelTitle: 'ช่องที่ชื่อยาวเกินกว่าจะอ่านจบในเมนูเดียว', liveBroadcastContent: 'none' } }] });
       return ok({ items: [{ id: { videoId: 'BBBBBBBBBBB' }, snippet: { title: 'เพลงทดสอบสอง', channelTitle: 'ช่องทดสอบ', liveBroadcastContent: 'none' } }, { id: { videoId: 'LIVELIVE111' }, snippet: { title: 'ถ่ายทอดสดอยู่', channelTitle: 'ช่องสด', liveBroadcastContent: 'live' } }, { id: { videoId: 'CCCCCCCCCCC' }, snippet: { title: 'เพลงทดสอบสาม', channelTitle: 'ช่องทดสอบ', liveBroadcastContent: 'none' } }, { id: { videoId: 'HITHITHIT02' }, snippet: { title: 'Tom &amp; Jerry &#39;เพลง&#39; undefined', channelTitle: 'ช่อง &quot;พิเศษ&quot;', liveBroadcastContent: 'none' } }] }) }
@@ -37,6 +37,7 @@ const install = async P => {
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r268/t_radio268.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['คนขับเพลงหนึ่ง', 'r268a@test.x'], ['คนนั่งเพลงสอง', 'r268b@test.x'], ['คนนอกเพลงสาม', 'r268c@test.x']]); const [A, B, C] = X;
+  KEY = gameKey(H); // รอบ 291: กุญแจจริงของเกม เกมต้องอ่านเองได้ ไม่ใส่ให้
   for (const P of X) await install(P);
   const ALL = []; const hr = async (P, f, ms) => { const y = await hear(P, f, ms); y.forEach(t => ALL.push(t)); return y };
   const uid = P => P.ev('HOOK.vc().MP.auth.currentUser.uid'); const ua = await uid(A), ub = await uid(B), uc = await uid(C);
@@ -71,7 +72,6 @@ const install = async P => {
   await tp(A, door[0], door[1]); await playMode(A); await key(A, 'Enter', 1500);
   const s1 = await until(A, `${CR}.C.on===1||${CR}.C.on===true`, 6000); await until(B, `(()=>{const o=${CR}.RN.cars.get(${J(ua)});return !!o&&o.s===1})()`, 10000);
   const s2 = await boardB(); await until(A, `${CR}.PAX.L.length===1`, 10000);
-  for (const P of X) await rd(P, "(R.SR.kx='TESTKEY268TESTKEY268TEST',1)");
   const bgm0 = await A.ev("(S.bgmLv=5,1)"); await sleep(400); const w0 = await A.ev('window.__AUDIO.musDiag().want');
   // ---------- ข เมนู วางลิงก์ แถวข้อมูล ----------
   let m = await menu9(A);
@@ -164,7 +164,7 @@ const install = async P => {
   T('จ8 มีแถวข้อมูลเพลงของรถคันอื่น (เจ้าของคนอื่น) เพลงนั้นไม่ดังในรถของ A ทั้งสองเครื่อง และ C ที่ไม่ได้นั่งรถไม่มีตัวเล่น ไม่โหลดอะไร ไม่ฟังข้อมูลของใคร (บทเรียน บ14 บ28 เพลงไปดังในรถคันอื่น)', ia.v === 'AAAAAAAAAAA' && ib.v === 'AAAAAAAAAAA' && ia.loads.length === la && ib.loads.length === lb && !cC.box && cC.yt === 'undefined' && cC.w === null && !cC.sub, { cC, la: ia.loads.length, lb: ib.loads.length });
   await C.ev(`(()=>{const M=HOOK.vc().MP;M.rt.remove(M.rt.ref(M.rdb,'mapchat/mwradio/'+${J(uc)}));return 1})()`);
   // เริ่มเกมใหม่กลางเพลง (โหลดหน้าใหม่จริง): คนขับกลับที่นั่งเดิม เพลงกลับมาต่อจากท่อนจริง นาฬิกาเพลงเดิม
-  const mR0 = rec(ua).m, tR0 = (await yt(A)).t; await A.ev('(save(),1)'); await sleep(1500); await A.reload(); wrap(A); await A.focus(); await rd(A, "(R.SR.kx='TESTKEY268TESTKEY268TEST',1)");
+  const mR0 = rec(ua).m, tR0 = (await yt(A)).t; await A.ev('(save(),1)'); await sleep(1500); await A.reload(); wrap(A); await A.focus();
   let sb = await until(A, `!!${CR}.C.on`, 6000); if (!sb) { await playMode(A); await key(A, 'Enter', 1500); sb = await until(A, `!!${CR}.C.on`, 6000) }/* เซฟที่จดว่านั่งที่คนขับอยู่ เกมพากลับที่นั่งเอง ถ้าเซฟยังไม่ทันจด ผู้เล่นยืนที่รถ กด Enter ขึ้นรถเอง */ const p11 = await until(A, playingV(A, 'AAAAAAAAAAA'), 10000); ia = await yt(A); const mR1 = rec(ua) ? rec(ua).m : null;
   T('จ9 คนขับเริ่มเกมใหม่กลางเพลง (โหลดหน้าเว็บใหม่จริง) กลับขึ้นนั่งที่คนขับแล้วเพลงกลับมาเองต่อจากท่อนจริง ไม่เริ่มจากต้น และนาฬิกาเพลงเดิม (บทเรียน บ10 รีสตาร์ตแล้ววิทยุหาย บ29 เพลงเงียบหลังต่อใหม่)', sb && p11 && ia.loads.length === 1 && ia.loads[0][1] > tR0 && mR1 === mR0, { sb, p11, ia, tR0, same: mR1 === mR0 });
   if (!(await B.ev(`${CR}.RD.on`))) { await sleep(2500); await boardB() } await until(B, playingV(B, 'AAAAAAAAAAA'), 10000);
@@ -194,7 +194,7 @@ const install = async P => {
   T('จ15 รถหมดสัญญาเช่ากลางเพลง วิทยุดับ แถวข้อมูลถูกลบ เพลงหยุดทั้งเครื่องเจ้าของและเครื่องผู้โดยสาร ไม่มีเพลงผีตามคน (บทเรียน บ9)', hadR && !hasA && g1 && g2 && g3 && !rG, { hadR, hasA, g1, g2, g3, rG });
   // ---------- ซ โทรศัพท์ (ผู้บงการเล่นบนโทรศัพท์ด้วยตัวอ่านหน้าจอ): ปุ่มเพลงในรถ เมนู วางลิงก์ ความดัง แถบเครื่องเล่นไม่ทับปุ่ม (เครื่องและการแตะคัดลอกจาก r266/t_one266.js) ----------
   const pctx = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
-  const P = wrap(await H.client('คนโทรศัพท์เพลงสี่', 'r268p@test.x', { ctx: pctx })); await L.setup(P); await sleep(1000); await L.goMw(P); await sleep(1500); await spy(P); await install(P); await rd(P, "(R.SR.kx='TESTKEY268TESTKEY268TEST',1)"); const pg = P.page;
+  const P = wrap(await H.client('คนโทรศัพท์เพลงสี่', 'r268p@test.x', { ctx: pctx })); await L.setup(P); await sleep(1000); await L.goMw(P); await sleep(1500); await spy(P); await install(P); const pg = P.page;
   const cx = () => pg.evaluate(() => { const b = document.querySelector('#mobctx'); return !b || b.hidden ? [] : [...b.querySelectorAll('button')].map(e => e.textContent) });
   const tapF = async f => { const r = await pg.evaluate(f => { const b = document.querySelector('#mob [data-f="' + f + '"]'); if (!b || b.closest('[hidden]')) return null; b.click(); return b.textContent }, f); await sleep(220); return r };
   const tapT = async re => { const b = pg.locator('#mob button:visible').filter({ hasText: re }).first(); if (!(await b.count())) return null; const t = await b.textContent(); await b.tap({ timeout: 6000 }); await sleep(260); return t };/* แตะจริงด้วยนิ้วจำลอง ถ้ามีอะไรทับปุ่มอยู่จะแตะไม่ได้ */
