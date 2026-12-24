@@ -39,7 +39,7 @@ function judge(R, e, x) {
   for (let i = 0; i < 7; i++) { if (s.V && i >= 1 && i <= 4) continue; const g = s[WAL[i]]; if (g ? !inR(e.d[i], g) : e.d[i] !== 0) return 'amt'; }
   if (o.st !== undefined && Number.isFinite(x.st) && !(+p[o.st] <= x.st)) return 'step'; return '';
 }
-const UNIT = [0, .01, 100, 1e4, 1e6], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'once', 'lim', 'day', 'gift', 'step', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
+const UNIT = [0, .01, 100, 1e4, 1e6], TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
 const dayNo = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY) : NaN; };
 const TRIG = { led_noupd: "CREATE TRIGGER led_noupd BEFORE UPDATE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีแก้ไม่ได้'); END", led_nodel: "CREATE TRIGGER led_nodel BEFORE DELETE ON led BEGIN SELECT RAISE(ABORT,'สมุดบัญชีลบไม่ได้'); END" };
 // ส่วนที่สมุดของ (items.js รอบ 284) ต่างจากสมุดเงิน แยกเป็นค่าและฟังก์ชันชุดนี้ ที่เหลือใช้ร่วมกันทั้งหมด

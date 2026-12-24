@@ -47,7 +47,7 @@ function judge(R, e, x) {
   let up = 0; for (const id of Object.keys(e.d)) { const g = own(G, id) ? G[id] : G['*']; if (!g || !inR(e.d[id], g)) return 'amt'; if (e.d[id] > 0) up += e.d[id]; } for (const id of Object.keys(G)) if (id !== '*' && id !== '#' && e.d[id] === undefined && !inR(0, G[id])) return 'amt';
   return G['#'] && !inR(up, G['#']) ? 'amt' : '';
 }
-const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'once', 'lim', 'day', 'gift', 'step', 'pay', 'src', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
+const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'pay', 'src', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 293) เหตุอื่นนับอย่างเดียว
 const sum = (L, from) => { const t = {}; for (const e of L) if (!(e.n <= from)) MAP.add(t, e.d); return t; };
 class Items extends Money {
   constructor(srv, o) { super(srv, o); this.wait = []; }
