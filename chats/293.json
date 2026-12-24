@@ -25,9 +25,12 @@
   "tools/golive.js",
   "tools/itemscan-notes.json",
   "tools/tests-r209/r283/t_golive283.js",
-  "tools/tests-r209/r293/t_srv293.js"
+  "tools/tests-r209/r293/t_srv293.js",
+  "CLAUDE.md",
+  "server/README.md",
+  "src/game/update-why.txt"
  ],
- "t": 1798121411987,
+ "t": 1798121553971,
  "branch": "round293",
  "sha": "10b214adffc6"
 }
