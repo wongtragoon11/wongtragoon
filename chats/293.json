@@ -3,6 +3,7 @@
  "doing": "แกนให้เซิร์ฟเวอร์แก้ยอดที่ผิดกติกา ปิดไว้ก่อน (server/src/money.js) และหาสาเหตุรายได้วินาทีท้ายๆ หายตอนรีเซ็ต",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
   "server/deploy/report-live.sh",
   "server/rules/item-rules.js",
   "server/rules/money-rules.js",
@@ -20,11 +21,13 @@
   "src/game/game-core.js",
   "src/game/money-ledger.js",
   "thai-db.js",
+  "tools/gate.js",
+  "tools/golive.js",
   "tools/itemscan-notes.json",
-  "FILE_MAP.md",
-  "tools/gate.js"
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r293/t_srv293.js"
  ],
- "t": 1798121002548,
+ "t": 1798121411987,
  "branch": "round293",
- "sha": "ae8c12ca894b"
+ "sha": "10b214adffc6"
 }
