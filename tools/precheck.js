@@ -129,10 +129,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 }
 // รอบ 272 ข่าวใหม่ขึ้นไปอยู่บนสุดเสมอ ชุดทดสอบของรอบเก่าจึงห้ามคาดว่าข่าวตัวเองอยู่บนสุดของทั้งหมด ต้องยอมข่าวรอบใหม่กว่า (B270 แก้ชุดรอบ 269 แล้วเกิดซ้ำเป็น B272-03)
 { const bad = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /\btop\b[^\n]{0,40}===\s*'r\d{3}'/.test(t) && !/\+m\[1\]\s*(>|<|<=|>=)\s*\d{3}/.test(t) });
-  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' '));
-  // B290-12 เรื่องเดียวกันอีกทาง: showNews(true) ประกาศข่าวล่าสุดของทั้งเกม ชุดที่สั่งต้องอ่านข่าวล่าสุดจากเกม (newsLast) หรือยกข่าวของตัวเองขึ้นบนสุดก่อน
-  const say9 = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /showNews\(true\)/.test(t) && !/newsLast\(\)|n\.id=Math\.max\(\.\.\.NEWS/.test(t); });
-  ok('ชุดทดสอบในด่านที่ฟังประกาศข่าวล่าสุด ไม่คาดว่าเป็นข่าวของรอบตัวเอง (B290-12)', say9.length === 0, say9.join(' ')); }
+  const sn = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /showNews\(|A\.news\(|newsLast\(/.test(t) && !/NEWS\.reduce\(/.test(t); });
+  ok('ชุดทดสอบในด่านที่ฟังประกาศข่าวล่าสุด อ่านหัวข้อจากข่าวบนสุดจริง ไม่จำข้อความของรอบตัวเอง (B292-06)', sn.length === 0, sn.join(' '));
+  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
 // รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
 { const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
   ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
@@ -248,7 +247,8 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
 // รอบ 281 ข้อคอนโซลสะอาดไม่นับข้อความที่ชุดทดสอบทำให้เกิดเองเฉพาะช่วงที่ทำ (B281-09) ตัวตรวจเสียงรถดูว่าเป็นคันเดิมที่ค้างหลังลูปเสียงเดินไปแล้ว 2 รอบ (B281-10)
 { const R1 = rd('tools/tests-r209/r281/t_reset281.js'), AS = rd('src/modern/systems/audioSystem.js');
   ok('ชุด t_reset281 ไม่นับข้อความของตัวตรวจเบื้องหลังจากหน้าที่ถูกเลื่อนนาฬิกา นับหน้าสุดท้ายที่ไม่ถูกเลื่อนอย่างน้อย 3 รอบ (B281-09)', /const nC = A\.errors\.length; await sleep\(1[2-9]\d{3}\)/.test(R1) && /i >= nC \|\| !\/\^console: BG \//.test(R1));
-  ok('ตัวตรวจเสียงรถเทียบสองลูปแบบนับรอบลูปและดูว่าเป็นคันเดิม ไม่ใช่เจอสองครั้งแล้วฟ้อง (B281-10)', /const late=\(o,b\)=>\{[^\n]*VV\.lp/.test(AS) && /VV\.T=now;VV\.lp\+\+/.test(AS) && ['au_veh', 'au_eng265', 'au_engn265'].every(id => (new RegExp("R\\('" + id + "',[^\\n]*").exec(AS) || [''])[0].includes('late(')) && rd('tools/tests-r209/r265/t_car265.js').includes('จ0 ')); }
+  ok('ตัวตรวจเสียงรถเทียบสองลูปแบบนับรอบลูปและดูว่าเป็นคันเดิม ไม่ใช่เจอสองครั้งแล้วฟ้อง (B281-10)', /const late=\(o,b\)=>\{[^\n]*VV\.lp/.test(AS) && /VV\.T=now;VV\.lp\+\+/.test(AS) && ['au_veh', 'au_eng265', 'au_engn265'].every(id => (new RegExp("R\\('" + id + "',[^\\n]*").exec(AS) || [''])[0].includes('late(')) && rd('tools/tests-r209/r265/t_car265.js').includes('จ0 '));
+  ok('ตัวตรวจลำดับช่องเสียงรถ au_vpri ดูคันเดิมหลังลูปเสียงเดิน 2 รอบ และด่านมีชุด t_vpri290 (B290-13)', /const vPri=\(\)=>\{const old=VP0;VP0=\{\};[^\n]*\n[^\n]*\n[^\n]*late\(o,true\)/.test(AS) && rd('tools/gate.js').includes('r290/t_vpri290.js')); }
 // รอบ 281 ตัวตรวจระดับอุปกรณ์เทียบเฉพาะตอนป้ายตามระดับที่คิดล่าสุดทัน (B281-11)
 ok('ตัวตรวจระดับอุปกรณ์ไม่ฟ้องตอนเพิ่งคิดระดับใหม่แต่ยังไม่ถึงรอบติดป้าย แม้จำนวนของเท่าเดิม (B281-11)', (IE => /;GR\.ln=GR\.n\/\*/.test(IE) && /gids\.length!==GR\.cnt\|\|GR\.ln!==GR\.n/.test(IE))(rd('src/game/item-economy-system.js')));
 // รอบ 278 ตัวจำลองเว็บของชุดทดสอบต้องตอบคำขอ Range เฉพาะช่วงนั้นแบบเว็บจริง (B278-09) ลองกับสูตรจริงในไฟล์: ขอ 4 กิโลไบต์แรก ต้องไม่ได้ทั้งไฟล์

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้ปีนเขาพร้อมผู้ติดตาม เสียงชนเรือและบ้าน ป้ายในหีบไม่หาย และเกมเบาลง">
-<meta name="ipo-build" content="1798120080969">
+<meta name="ipo-build" content="1798121749175">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -23750,10 +23750,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     const vo=vStart(nm,{k:c.w[0],id:q.id,off:c.w[1],loop:c.w[0]==='idle'||c.w[0]==='mid'||c.w[0]==='run'});if(!vo)continue;VO.set(q.id,vo);
     const p=posOf(q.x,q.y,ROFF+5);if(!p){vStop(vo,.4);VO.delete(q.id);continue}vSet(vo,VG[vo.k]*p.g*bigG(q),p.pan,p.lp)}
    VV.on=VO.size}catch(e){VV.err++;MW.er('audio','เสียงรถ',e)}};
- /* ตัวตรวจลำดับช่องเสียง: ช่องเต็ม มีรถวิ่งที่ต้องการเสียงในระยะ 30 ก้าวแต่ไม่ได้ช่อง ขณะเสียงเดินเบาที่ไกลกว่าถือช่องเกิน 1.5 วินาที = ผิด */
- const vPri=()=>{try{if(!MW.inMw||!ambOn||VO.size<VMAX)return true;const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return true;const L=T.near(S.x,S.y,ROFF+5),m=new Map(L.map(q=>[q.id,q]));let fi=-1;
+ /* ตัวตรวจลำดับช่องเสียง: ช่องเต็ม มีรถวิ่งที่ต้องการเสียงในระยะ 30 ก้าวแต่ไม่ได้ช่อง ขณะเสียงเดินเบาที่ไกลกว่าถือช่องเกิน 1.5 วินาที = ผิด
+    รอบ 290 (B290-13): รถที่เพิ่งเริ่มต้องการเสียงได้ช่องในลูปเสียงรอบถัดไป (วัดจริงชั่วโมงเร่งด่วน นาน 0.25 วินาที หนึ่งรอบลูป ทุกครั้ง) เดิมตัวตรวจบังเอิญเจอช่วงนั้นสองครั้งติดกันแม้เป็นรถคนละคันก็ฟ้อง เรื่องเดียวกับ B281-10 ที่แก้ไว้แค่สามกฎ ตอนนี้ฟ้องเมื่อเป็นคันเดิมที่ยังไม่ได้ช่องหลังลูปเสียงเดินไปอีก 2 รอบ */
+ let VP0={};
+ const vPri=()=>{const old=VP0;VP0={};try{if(!MW.inMw||!ambOn||VO.size<VMAX)return true;const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return true;const L=T.near(S.x,S.y,ROFF+5),m=new Map(L.map(q=>[q.id,q]));let fi=-1;
    VO.forEach((vo,id)=>{if((vo.k==='idle'||vo.k==='mid')&&Date.now()-vo.t>1500){const q=m.get(id);fi=Math.max(fi,q?q.d:1e9)}});if(fi<0)return true;
-   return !L.some(q=>{if(!(q.d<=30&&q.d<fi)||VO.has(q.id))return false;const k=kindOf(q,null)[0];if(!k||k==='idle'||k==='mid')return false;const nm=KF[k](Number(String(q.id).replace(/\D/g,'').slice(-6))||0,q);return !!nm&&fileOk(nm)&&bufOk(nm)})}catch(e){return true}};
+   let ok=true;L.forEach(q=>{if(!(q.d<=30&&q.d<fi)||VO.has(q.id))return;const k=kindOf(q,null)[0];if(!k||k==='idle'||k==='mid')return;const nm=KF[k](Number(String(q.id).replace(/\D/g,'').slice(-6))||0,q);if(!nm||!fileOk(nm)||!bufOk(nm))return;const o=VP0[q.id]=old[q.id]||{};if(late(o,true))ok=false});return ok}catch(e){return true}};
  const vehList=()=>{const o=[],P=(vo,id)=>o.push({id,f:vo.name,k:vo.k,g:vo.gv||0,t:vo.t});VO.forEach(P);EO.forEach(P);return o};/* รอบ 265: รวมเสียงเครื่องของรถเก๋ง (k = eng) */
  /* เสียงบ้าน: ประตูรถและล็อกรถที่ประตูรั้ว ประตูมุ้งลวดที่หน้าตัวบ้าน ของบ้านที่อยู่ห่าง 10 ถึง 40 ก้าว */
  const houseAt=(ev)=>{const W0=MW.sys.world;if(!W0)return null;const lx=S.x-W0.X0,ly=S.y-W0.Y0,L=[];
