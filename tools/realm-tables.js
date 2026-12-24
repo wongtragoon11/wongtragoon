@@ -4,7 +4,7 @@
         node --no-warnings tools/realm-tables.js --check   เทียบอย่างเดียว ไม่ตรง = เปลี่ยนแต้มหรือเพิ่มอสูรแล้วลืมสร้างตารางใหม่ เซิร์ฟเวอร์จะคิดผิด (อยู่ในด่าน) */
 'use strict';
 process.env.IPO_PRIV = '1';
-const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'server/rules/realm-tables.json'), { lit } = require('./money-tables');
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'server/rules/realm-tables.json'), { lit, lims } = require('./money-tables');
 const sort = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]])), text = T => '{\n' + Object.keys(T).map(k => JSON.stringify(k) + ':' + JSON.stringify(T[k])).join(',\n') + '\n}\n', uniq = L => [...new Set(L)].sort((a, b) => a - b);
 async function build() {
   const LIB = require('./tests-r209/r201/lib'), H = await LIB.mk(path.join(R, 'index.html'), {}), A = LIB.wrap(await H.client('ตารางแต้ม', 'p286t@test.x', {}));
@@ -20,6 +20,7 @@ async function build() {
   const reg = uniq([].concat(...fs.readdirSync(path.join(R, 'src/game')).filter(f => f.endsWith('.js')).map(f => [...fs.readFileSync(path.join(R, 'src/game', f), 'utf8').matchAll(/[^\w.]medReg183\('(\w+)'/g)].map(m => m[1])))), miss = reg.filter(k => !(k in T.MED)); if (miss.length) throw new Error('ที่นั่งสมาธิใหม่ยังไม่มีตัวคูณสูงสุดในตาราง ' + miss.join(' '));
   T.STN = Object.assign({ gold: 4 }, Object.fromEntries(lit('src/game/ui-manager.js', 'STN23').map(a => [a[2], a[4]]))); T.FISH = Object.fromEntries(lit(W, 'FISH').map(f => [f.id, f.sell])); T.SPAR = lit('src/game/sect-npc-system.js', 'SPAR_MAX');
   T.MS7 = Object.fromEntries(lit(W, 'MS7').map(a => [a.id, a.k])); T.ENC = uniq([...w.matchAll(/gXp\((\.\d+)\)/g)].map(m => Math.round(+m[1] * 1000))); T.ACH = uniq(lit(W, 'ACH').map(a => a.r && a.r.x).filter(Boolean).map(x => Math.round(x * 1000)));
+  T.LIM = lims(); T.ACHR = Object.fromEntries(lit(W, 'ACH').filter(a => a.r && a.r.x).map(a => [a.id, Math.round(a.r.x * 1000)])); // รอบ 298 เพดานต่อวัน (ตัวอ่านเดียวกับกติกาเงิน) และรางวัลแต้มของความสำเร็จแต่ละเรื่อง
   T.QR = lit(W, 'QR').map(a => a[0]).concat([.5]); { const K = lit(W, 'K', {}, '{near:'); T.VT = Object.fromEntries(Object.keys(K).map(k => [k, K[k].xp])); }
   ['XP', 'EAT', 'PMIN'].forEach(k => { T[k] = sort(T[k]); }); return T;
 }

@@ -3,16 +3,17 @@
 // ใช้กลไกของสมุดเงินทุกอย่าง (money.js: ลงบัญชีเป็นชุด สมุดแก้และลบไม่ได้ เธรดแยก ตัวกันตัวซ่อม 7 ตัว ไล่เซฟบนดิสก์) ยอดคือ [ขั้นพลัง, แต้มฝึกฝน] (RLM ใน money-sum.js)
 //   เกมจดไว้ในเซฟ S.led286 (src/game/realm-ledger.js) กติกาอยู่ที่ rules/realm-rules.js กับ rules/realm-tables.json เซิร์ฟเวอร์คิดเองทุกรายการ
 //   ตรวจ: ยอดตรงสูตร  ขั้นที่อ้างตรงกับขั้นตอนนั้น  แต้มพอก่อนทะลวงขั้น ไม่ติดลบ  รายวันและครั้งเดียวไม่เกิน  ขั้นและแต้มในเซฟเท่ากับสมุด
+//   คู่กัน (รอบ 298): ดูดซับหิน กินของ และรางวัลที่ต้องส่งของ ต้องมีเงินหรือของที่เสียไปในเซฟก้อนเดียวกัน (by ใน realm-rules.js) อ่านสมุดเงินกับสมุดของเฉพาะเซฟที่มีรายการแบบนี้
 //   เวลา: วินาทีที่นั่งสมาธิและที่ใช้รับทัณฑ์สายฟ้าไม่เกินเวลาจริง สมาธิตอนไม่อยู่ไม่เกินเวลาที่หายไป โบนัสสมาชิกมีแต้มที่ได้จริงรองรับ
 // ห้ามเขียนชื่อหรือรหัสผู้เล่นออกหน้าสถานะ ห้ามเขียนตัวเลขที่ใช้จับโกงจริงลงไฟล์นี้ (คลังเปิดสาธารณะ)
-const fs = require('fs'), path = require('path'), { Money } = require('./money'), { RLM, near } = require('./money-sum');
+const fs = require('fs'), path = require('path'), { Money, parse: mparse, cutK } = require('./money'), { parse: iparse } = require('./items'), { RLM, near } = require('./money-sum');
 const KEY = '"led286":"', RDIR = path.join(__dirname, '..', 'rules'), DAY = 86400000, TZ = 25200000;
 const HEAD = /^1\|([a-z0-9]{6,16})\|(\d{0,16})\|([^|~]{3,60})\|(\d{1,12})\|([^|~]{3,60})\|([^|~]*)\|([^|~]*)$/, CODE = /^[a-z][a-z0-9]{1,7}(,[A-Za-z0-9_.@#+-]*)*$/;
-const loadRules = dir => { const d = dir || RDIR, f = path.join(d, 'realm-rules.js'); delete require.cache[require.resolve(f)]; const T = JSON.parse(fs.readFileSync(path.join(d, 'realm-tables.json'), 'utf8')); return { R: require(f)(T), T }; };
+const loadRules = dir => { const d = dir || RDIR, f = path.join(d, 'realm-rules.js'); delete require.cache[require.resolve(f)]; const T = JSON.parse(fs.readFileSync(path.join(d, 'realm-tables.json'), 'utf8')); const M = require(f); return { R: M(T), T, G: M.CRED }; };
 // ค่าขั้นและแต้มของเซฟก้อนเดียวกัน อ่านจากสองช่องแรกที่ชื่อตรง (ช่องระดับบนของเซฟอยู่ก่อนกลุ่มข้อมูลข้างในเสมอ) อ่านไม่ได้ = ไม่เทียบ
 const seen = js => { const h = js.slice(0, 6000), a = /"step":(\d{1,3})[,}]/.exec(h), b = /"exp":(\d+(?:\.\d+)?(?:e[+-]?\d+)?)[,}]/.exec(h); return a && b ? a[1] + ',' + b[1] : ''; };
-// สองบรรทัด: สมุด  ขั้นและแต้มจริงในเซฟ
-const cut = js => { const i = js.indexOf(KEY); if (i < 0) return ''; const j = js.indexOf('"', i + KEY.length); return j < 0 || j - i > 60000 ? '!' : js.slice(i + KEY.length, j) + '\n' + seen(js); };
+// สี่บรรทัด: สมุด  ขั้นและแต้มจริงในเซฟ  สมุดเงิน  สมุดของ (สองบรรทัดท้ายไว้จับคู่ รอบ 298)
+const cut = js => { const s = cutK(js, KEY); return !s || s === '!' ? s : [s, seen(js), cutK(js, '"led278":"'), cutK(js, '"itm284":"')].join('\n'); };
 const two = s => { const a = s.split(',').map(x => (x === '' ? NaN : Number(x))); return a.length === 2 && a.every(v => Number.isFinite(v) && v >= 0) && Number.isInteger(a[0]) ? [a[0], a[1], a[1]] : null; };
 // อ่านก้อนเดียว คืน null เมื่อรูปผิด (ข้อความจากเครื่องผู้เล่นเชื่อไม่ได้) L รายการที่มีเลขลำดับ P ส่วนที่เกมยังพักรวมอยู่
 function parse(s) {
@@ -23,7 +24,7 @@ function parse(s) {
   if (m[7]) for (const e of m[7].split(';')) { const x = one(e.split(':'), 0); if (!x || P.length > 100) return null; P.push(x); }
   return { ep: m[1], bld: m[2], op, n, b, L, P };
 }
-const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'need', 'neg', 'fix', 'src', 'time']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 296) ค่าในเซฟไม่ตรงสมุดกับเวลาของทัณฑ์สายฟ้า นับอย่างเดียว
+const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'need', 'neg', 'fix', 'src', 'time', 'rate']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 296) ค่าในเซฟไม่ตรงสมุดกับเวลาของทัณฑ์สายฟ้า นับอย่างเดียว
 const inR = (v, r, w) => (v >= r[0] - w || near(v, r[0])) && (v <= r[1] + w || near(v, r[1]));
 /* ตัดสินหนึ่งรายการ t = [ขั้น, แต้ม] ก่อนรายการนี้ คืน '' เมื่อตรงกติกา ไม่อย่างนั้นคืนเหตุ: unk ไม่มีรหัสนี้ ext เปลี่ยนโดยไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt ยอดไม่ตรง step ขั้นไม่ตรง need แต้มไม่พอ neg ติดลบ */
 function judge(R, T, e, x, t) {
@@ -38,16 +39,25 @@ class Realm extends Money {
   constructor(srv, o) { super(srv, o); this.seenN = new Map(); }
   // ส่วนที่เกมมีเกิน (รอบ 296 settle.js): รายการที่ขั้นขึ้น ขั้นกับแต้มมาคู่กันเสมอ (ขึ้นขั้นแล้วแต้มลด) ไม่ถูกกติกาจึงถอนทั้งรายการ ได้แต้มที่จ่ายคืน  รายการที่ได้แต้มอย่างเดียว ยอดเกินคิดเฉพาะส่วนที่เกิน เหตุอื่นคิดทั้งหมด  เกินเวลาจริงคิดเฉพาะส่วนของเวลาที่เกิน (e.lim สัดส่วนที่ได้จริง)
   over(e, r, t) {
-    if (!TAKE.has(r)) return null; const [s, x] = e.d; if (s > 0) return [s, x, 0]; if (!(x > 0)) return null; if (r === 'time') return [0, x * (1 - (e.lim || 0)), 0]; if (r !== 'amt') return [0, x, 0]; let g; try { g = this.R[e.w.split(',')[0]][1](e.w.split(',').slice(1), e.c, t); } catch (err) { return [0, x, 0]; } return [0, Math.max(0, x - (g && g.E ? Math.max(0, g.E[1]) : 0)), 0];
+    if (!TAKE.has(r)) return null; const [s, x] = e.d; if (s > 0) return [s, x, 0]; if (!(x > 0)) return null; if (r !== 'amt') return [0, x * (1 - (e.lim || 0)), 0]; let g; try { g = this.R[e.w.split(',')[0]][1](e.w.split(',').slice(1), e.c, t); } catch (err) { return [0, x, 0]; } return [0, Math.max(0, x - (g && g.E ? Math.max(0, g.E[1]) : 0)), 0];
   }
   get kind() { return 'RLM'; } get nm() { return 'สมุดขั้นพลัง'; } get idp() { return 'rlm'; }
   cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x, t) { return judge(this.R, this.T, e, x, t); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); }
   wealth(o) { const s = Number(o.step), e = Number(o.exp), x = Number.isFinite(e) && e > 0 ? e : 0; return [Number.isInteger(s) && s > 0 ? s : 0, x, x]; } // เซฟที่ผู้ดูแลกู้ให้ (รอบ 289 กลไกอยู่ที่ money.js)
   giftSum(L) { return Math.max(0, ...L.map(v => +v.step || 0)); } giftOver(d, t) { return d[0] > t || d[1] !== 0; }
-  blocks(s) { const a = s.split('\n'), P = a[0].split('~').slice(0, 4).map(parse); if (P[0]) { const v = (a[1] || '').split(','); P[0].v = v.length === 2 ? v.map(Number) : null; } return P; }
+  blocks(s) { const a = s.split('\n'), P = a[0].split('~').slice(0, 4).map(parse); if (P[0]) { const v = (a[1] || '').split(','); P[0].v = v.length === 2 ? v.map(Number) : null; } this.pair = [a[2] || '', a[3] || '']; return P; }
+  // สิทธิ์ที่ได้จากสมุดเงินและสมุดของ อยู่ในช่อง op ของแถวยอด: c จำนวนต่อชื่อสิทธิ์  me เลขล่าสุดที่อ่านแล้วต่อรอบเปิดเกมของแต่ละสมุด
+  pack(S) { return this.xOf(S); } unpack(S) { const x = S.op; S.x = x && x.c && x.me ? x : null; S.op = [0, 0, 0]; this.xOf(S); return S; } xOf(S) { return S.x || (S.x = { c: {}, me: {} }); }
+  take(uid, s, st, m) { this.half = 0; super.take(uid, s, st, m); this.pair = null; }
   // ส่วนที่พักรวมอยู่เปลี่ยนทุกวินาทีตอนนั่งสมาธิ แต่ยังไม่มีเลขลำดับ จึงไม่ต้องลงบัญชีทุกเซฟ ลงเมื่อมีรายการใหม่ หรือครบหนึ่งนาที (เทียบค่าในเซฟ)
   push(uid, s, st) { const h = /^1\|([a-z0-9]+)\|\d*\|[^|~]*\|(\d+)\|/.exec(s), now = this.o.now(); if (h) { const k = h[1] + '.' + h[2], o = this.seenN.get(uid); if (o && o[0] === k && now - o[1] < 60000) return; if (this.seenN.size > 3000) this.seenN.clear(); this.seenN.set(uid, [k, now]); } super.push(uid, s, st); }
   get(uid) { const S = super.get(uid); if (S && S.t === undefined) { const r = this.q.bal.get(uid); S.t = r ? r.t : 0; } return S; }
+  // อ่านรายการใหม่ของสมุดเงินและสมุดของในเซฟก้อนเดียวกันเป็นสิทธิ์ (ทุกรอบเปิดเกมที่ติดมา) เกมจดสองรายการที่คู่กันในจังหวะเดียว สิทธิ์จึงใช้ได้เฉพาะในเซฟนี้ ไม่สะสม  รายการที่ถูกรวม (zc) หรืออ่านไม่ได้ = รู้ไม่ครบ (half)
+  cred(S) {
+    const X = this.xOf(S), P = this.pair; this.pair = null; if (!P) return; X.c = {}; [['m', mparse], ['i', iparse]].forEach(([t, f], i) => {
+      const L = P[i] ? P[i].split('~').slice(0, 4).map(f) : []; if (!L[0]) { this.half = 1; return; } for (const B of L.reverse()) { if (!B) continue; const k = t + B.ep, n0 = X.me[k] || 0; for (const e of B.L) { if (e.n <= n0) continue; const p = e.w.split(','), g = this.G[t][p.shift()], z = g && g(p, e.c); if (e.w.startsWith('zc')) this.half = 1; if (z && z[1] > 0) X.c[z[0]] = (X.c[z[0]] || 0) + z[1]; } X.me[k] = Math.max(n0, B.n); }
+    }); const E = Object.keys(X.me); if (E.length > 12) E.slice(0, E.length - 12).forEach(k => delete X.me[k]);
+  }
   // ตัวเลขที่จำต่อรอบเปิดเกม (ตาราง lim เก็บ 40 วัน) เริ่มบริการใหม่แล้วนับต่อ
   memo(uid, k, now) { return this.q.limK.get(uid, k) || { d: Math.floor((now + TZ) / DAY), c: 0, nw: 1 }; }
   put(uid, k, z, c) { this.q.setLim.run(uid, k, z.d, c); return c; }
@@ -65,11 +75,11 @@ class Realm extends Money {
   limit(uid, k, e, now, S) {
     const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1);
     if (o.away !== undefined && S && S.t) { const a = Number(p[o.away]), max = (now - S.t) / 1000 + 600; if (a > max) { e.lim = Math.max(0, max) / a; return 'time'; } }
-    return super.limit(uid, k, e, now, S);
+    const no = super.limit(uid, k, e, now, S); if (no || !o.by) return no; this.cred(S); const [b, q] = o.by(p), X = this.xOf(S), h = X.c[b] || 0; if (h - q > 1e-6) X.c[b] = h - q; else delete X.c[b]; if (h + 1e-6 >= q) return ''; if (this.half) return 'half'; e.lim = h / q; return 'src';
   }
   // ปิดท้ายทุกเซฟที่ลงบัญชี: ขั้นและแต้มจริงในเซฟต้องเท่ากับยอดในสมุดบวกส่วนที่พักอยู่
   last(uid, S, P0, m, now) {
-    S.t = now; const v = P0.v; if (!v || !v.every(Number.isFinite) || P0.ep !== S.ep || P0.n !== S.n) return; this.mark(m, 'sv'); const t = P0.b.slice(); for (const e of P0.P) RLM.add(t, e.d);
+    S.t = now; this.cred(S); const v = P0.v; if (!v || !v.every(Number.isFinite) || P0.ep !== S.ep || P0.n !== S.n) return; this.mark(m, 'sv'); const t = P0.b.slice(); for (const e of P0.P) RLM.add(t, e.d);
     if (!RLM.alike(t, [v[0], v[1], v[1]])) { this.mark(m, 'bad'); this.mark(m, 'r:save:val'); this.row(uid, S, S.ep, S.n, 'save.val', [0, 0], 1, 'val', now); }
   }
   ruleTest() {

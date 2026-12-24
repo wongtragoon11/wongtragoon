@@ -6,13 +6,13 @@ const near = (a, b) => Math.abs(a - b) <= 1e-6 + 1e-9 * Math.max(Math.abs(a), Ma
 const alike = (a, b) => a.every((v, i) => near(v, b[i]) || Math.abs(v - b[i]) <= 1e-3);
 const rowHash = (h, t, uid, ep, n, w, d, c, r) => crypto.createHash('sha1').update(h + '|' + t + '|' + uid + '|' + ep + '|' + n + '|' + w + '|' + d + '|' + c + '|' + r).digest('hex').slice(0, 16);
 const VEC = {
-  zero: () => [0, 0, 0, 0, 0, 0, 0], worth: a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]] /* หินทุกระดับรวมเป็นหินต่ำ */, pos: d => d.map(v => (v > 0 ? v : 0)), copy: a => a.slice(), alike, some: d => d.some(v => v), up: d => d.some(v => v > 0), diff: (a, b) => a.map((v, i) => (near(v, b[i]) ? 0 : v - b[i])), add(t, d) { d.forEach((v, i) => { t[i] += v; }); },
+  zero: () => [0, 0, 0, 0, 0, 0, 0], worth: a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]] /* หินทุกระดับรวมเป็นหินต่ำ */, pos: d => d.map(v => (v > 0 ? v : 0)), part: (d, f) => d.map(v => Math.floor(v * f * (1 + 1e-12) + 1e-6)) /* บางส่วนของจำนวนที่ได้ ปัดลง (รอบ 298) */, copy: a => a.slice(), alike, some: d => d.some(v => v), up: d => d.some(v => v > 0), diff: (a, b) => a.map((v, i) => (near(v, b[i]) ? 0 : v - b[i])), add(t, d) { d.forEach((v, i) => { t[i] += v; }); },
   str: d => d.map((v, i) => (v ? i + (v < 0 ? '' : '+') + v : '')).filter(Boolean).join('_'), read(t, s) { for (const x of s.split('_')) t[+x[0]] += Number(x.slice(1)); },
 };
 // ชื่อของไม่มีเครื่องหมายบวกลบและทับ จึงใช้คั่นได้ จำนวนที่กลายเป็นศูนย์เอาชื่อออก
 const cutAt = x => { const i = x.search(/[+-]/); return i < 1 ? null : [x.slice(0, i), Number(x.slice(i))]; };
 const MAP = {
-  zero: () => ({}), pos: d => { const o = {}; for (const k in d) if (d[k] > 0) o[k] = d[k]; return o; }, copy: a => Object.assign({}, a), alike: (a, b) => { for (const k in a) if (Math.abs(a[k] - (b[k] || 0)) > 1e-3 && !near(a[k], b[k] || 0)) return false; for (const k in b) if (a[k] === undefined && Math.abs(b[k]) > 1e-3) return false; return true; },
+  zero: () => ({}), pos: d => { const o = {}; for (const k in d) if (d[k] > 0) o[k] = d[k]; return o; }, part: (d, f) => { const o = {}; for (const k in d) { const v = Math.floor(d[k] * f * (1 + 1e-12) + 1e-6); if (v > 0) o[k] = v; } return o; }, copy: a => Object.assign({}, a), alike: (a, b) => { for (const k in a) if (Math.abs(a[k] - (b[k] || 0)) > 1e-3 && !near(a[k], b[k] || 0)) return false; for (const k in b) if (a[k] === undefined && Math.abs(b[k]) > 1e-3) return false; return true; },
   some: d => { for (const k in d) if (d[k]) return true; return false; }, up: d => { for (const k in d) if (d[k] > 0) return true; return false; },
   diff: (a, b) => { const o = {}; for (const k in a) { const v = a[k] - (b[k] || 0); if (!near(a[k], b[k] || 0)) o[k] = v; } for (const k in b) if (a[k] === undefined && b[k]) o[k] = -b[k]; return o; },
   add(t, d) { for (const k in d) { const v = (t[k] || 0) + d[k]; if (near(v, 0)) delete t[k]; else t[k] = v; } },

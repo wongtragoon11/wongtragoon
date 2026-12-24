@@ -3,7 +3,7 @@
 // ก เล่นปกติยาวๆ ยอดต้องตรงทุกบาท  ข ส่งค่าปลอม  ค ส่งซ้ำ ผิดลำดับ มาช้า หาย  ง เซิร์ฟเวอร์ล้มกลางทาง  จ สองเครื่องบัญชีเดียวกัน  ฉ สมุดแก้และลบไม่ได้  ช ข้อความมั่ว  ซ เซิร์ฟเวอร์จริงผ่านเน็ต  ฌ สมุดบัญชีพัง เซฟต้องไม่กระทบ  ญ กติกาครบทุกรหัสที่เกมใช้  ฐ ผู้ดูแลกู้เซฟให้
 // ใช้: node --no-warnings server/test/t_money278.js   ต้องขึ้น ผ่าน 55 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
-const { Money, parse, judge, cut, loadRules } = require('../src/money'), { createServer } = require('../src/server'), { Store } = require('../src/store'), { device, fresh, acts } = require('./led278'), WebSocket = require('../vendor/ws');
+const { Money, parse, judge, cut, loadRules } = require('../src/money'), { createServer } = require('../src/server'), { Store } = require('../src/store'), { device, fresh, acts, stock } = require('./led278'), WebSocket = require('../vendor/ws');
 const REPO = path.join(__dirname, '..', '..'), RF = path.join(REPO, 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), near = (a, b) => Math.abs(a - b) < 1e-3;
 let P = 0, F = 0; const ok = (c, n, i) => { if (c) P++; else { F++; console.log('ไม่ผ่าน', n, i === undefined ? '' : JSON.stringify(i).slice(0, 700)); } };
 let sd = 2781224; const rnd = n => { sd = (Math.imul(sd, 1103515245) + 12345) & 0x7fffffff; return Math.floor(sd / 0x80000000 * n); };
@@ -17,7 +17,7 @@ const one = (w, d, o) => { const M = mk(srvOf()), uid = 'uX', z = [0, 0, 0, 0, 0
 (async () => {
   // ---------- ก เล่นปกติ ----------
   { const srv = srvOf('a.db'), M = mk(srv, 'a-m.db'), Ds = {}; let n = 0, worst = null;
-    for (let u = 0; u < 6; u++) { const uid = 'user' + u; let S = fresh({ step: 5 + u * 9 }), D = device(S, clock); Ds[uid] = D; const late = [];
+    for (let u = 0; u < 6; u++) { const uid = 'user' + u; let S = fresh({ step: 5 + u * 9, inv: stock(T) }), D = device(S, clock); Ds[uid] = D; const late = [];
       for (let i = 0; i < 700; i++) { const A = acts(D, T, rnd, DAYS()); try { A[rnd(A.length)](); } catch (e) { worst = worst || String(e.stack); } n++; clock.t += rnd(3000);
         if (rnd(4) === 0) { const sv = D.save(); late.push([sv, clock.t + [0, 30, 80, 150, 900, 6000][rnd(6)]]); } while (late.length && (late[0][1] <= clock.t || late.length > 4)) { const [sv] = late.shift(); feed(M, uid, sv); if (rnd(10)) D.ack(sv.sv); }
         if (rnd(120) === 0) { const sv = D.save(); while (late.length) feed(M, uid, late.shift()[0]); if (rnd(3)) feed(M, uid, sv); S = JSON.parse(sv.js); D = device(S, clock); Ds[uid] = D; } // เปิดเกมใหม่จากเซฟ บางครั้งเซฟสุดท้ายยังไม่ถึงเซิร์ฟเวอร์

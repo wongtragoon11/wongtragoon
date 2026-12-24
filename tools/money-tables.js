@@ -14,6 +14,14 @@ function lit(f, name, ctx, head) {
   let e = acorn.parseExpressionAt(s, m.index + m[0].length, { ecmaVersion: 2024 }); if (e.type === 'SequenceExpression') e = e.expressions[0]; const k = Object.keys(ctx || {}); return Function(...k, 'return (' + s.slice(e.start, e.end) + ')')(...k.map(q => ctx[q]));
 }
 const sort = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+/* ตัวเลขที่ใช้คิดเพดานต่อวันของกติกา (รอบ 298) อ่านจากโค้ดเกม เปลี่ยนในเกมเมื่อไร ขั้น --check ของด่านตก สร้างตารางใหม่แล้วเพดานขยับตามเอง ใช้ทั้งกติกาเงิน ของ และแต้ม
+   ENC วินาทีระหว่างเหตุการณ์ระหว่างทาง  FO ผู้ติดตามที่ส่งไปล่าได้มากสุด  HK วินาทีต่ออสูรหนึ่งตัวตอนไม่อยู่  VEIN TREE [จำนวนสายแร่ ต้นผลวิญญาณ, วินาทีที่ต้องรอ]  MIS [คนที่ออกภารกิจพร้อมกัน, วินาทีต่อเที่ยว]  FISH วินาทีต่อการตกปลาหนึ่งครั้ง  BOSS วินาทีที่บอสเกิดใหม่
+   NLN [แผนที่ดินแดนใจกลาง, จุดสมบัติทั้งหมด] และ CSN จำนวนสำนักใหญ่ อ่านจากเกมที่เปิดอยู่ */
+function lims() {
+  const W = 'src/game/world-system.js', C = 'src/game/sect-npc-system.js', w = src(W), c = src(C), one = (s, rx, n) => { const L = [...s.matchAll(rx)]; if (L.length !== 1) throw new Error('พบ ' + n + ' ' + L.length + ' จุด ต้องพบจุดเดียว'); return +L[0][1]; }, P = { PCX: 0, PCY: 0 };
+  return { ENC: lit(W, 'CDMS') / 1000, FO: one(c, /FOLCAP=lv=>(\d+)/g, 'FOLCAP'), HK: lit(C, 'KILLS') / .5, VEIN: [lit(W, 'AVEIN', P).length, one(w, /ck='pwore'\+w\.ai,l=cdLeft\(ck,(\d+)\)/g, 'เวลารอของสายแร่') / 1000], TREE: [lit(W, 'ATREE', P).length, one(w, /ck='pwfru'\+w\.ai,l=cdLeft\(ck,(\d+)\)/g, 'เวลารอของต้นผลวิญญาณ') / 1000],
+    MIS: [lit(C, 'PL', {}, '[null,').length - 1, lit(C, 'MIS_MS') / 1000], FISH: one(w, /ได้ปลา '\+f\.n\+' เข้ากระเป๋า'\)\},rnd\((\d+),/g, 'เวลาตกปลา') / 1000, BOSS: lit('src/game/combat-system.js', 'BOSS_MS') / 1000 };
+}
 const text = T => '{\n' + Object.keys(T).map(k => JSON.stringify(k) + ':' + JSON.stringify(T[k])).join(',\n') + '\n}\n';
 // ---------- ตารางของกติกาของในกระเป๋า (รอบ 284 server/rules/item-rules.js) ----------
 /* อ่านจากเกมที่เปิดอยู่: SL ช่องสวมของอุปกรณ์  DR ของที่บอสทำตกต่อการสุ่มหนึ่งครั้ง DN จำนวนครั้งที่สุ่ม  IT ของที่อสูรทำตกบนพื้น  MR ขั้นของอสูร BO บอส  RC สูตรสร้างของ  NP สมุนไพรในสวนเรือเหาะ
@@ -40,7 +48,7 @@ async function build() {
   const LIB = require('./tests-r209/r201/lib'), H = await LIB.mk(path.join(R, 'index.html'), {}), A = LIB.wrap(await H.client('ตารางราคา', 'p278t@test.x', {}));
   for (let i = 0; i < 40 && !(await A.ev("typeof ML==='object'&&ML.on&&!!(window.__MW&&window.__MW.sys.farm&&window.__MW.sys.radio)")); i++) await LIB.sleep(500);
   const T = await A.ev(`(()=>{const f=(o,g)=>{const r={};Object.keys(o).forEach(k=>{const v=g(o[k],k);if(v!==undefined)r[k]=v});return r},n=v=>typeof v==='number'&&Number.isFinite(v)?v:undefined,M=window.__MW.sys;
-    return {I:f(I,a=>{const o={};['p','cp','sp','burn'].forEach(k=>{if(n(a[k])!==undefined)o[k]=a[k]});return Object.keys(o).length?o:{}}),LV:f(LV,n),SELLP:f(SELLP,n),COIN:f(COIN,(a,k)=>/^pwboss_/.test(k)?undefined:a),
+    return {NLN:(P=>[P.filter(p=>!p.city).length,P.reduce((a,p)=>a+p.tr.length,0)])(window.__NL77.P),CSN:window.__CS100.CS.length,I:f(I,a=>{const o={};['p','cp','sp','burn'].forEach(k=>{if(n(a[k])!==undefined)o[k]=a[k]});return Object.keys(o).length?o:{}}),LV:f(LV,n),SELLP:f(SELLP,n),COIN:f(COIN,(a,k)=>/^pwboss_/.test(k)?undefined:a),
      MD:f(MD,(a,k)=>{if(/^pwboss_/.test(k))return undefined;/* ราชันโลกใบเล็กสร้างตามขั้นของผู้เล่นทดสอบ กติกาคิดจากบอสต้นแบบเอง */const o={};if(a.lo!==undefined)o.lo=a.lo;if(a.sh)o.sh=a.sh;if(BOSSES.includes(k))o.wb=1;return o}),BD:f(BOSS_DROP,(L,k)=>{if(/^pwboss_/.test(k))return undefined;const o=(L||[]).filter(r=>r&&r.cur).map(r=>[r.cur,Array.isArray(r.q)?r.q[0]:(r.q||1),Array.isArray(r.q)?r.q[1]:(r.q||1)]);return o.length?o:undefined}),
      SKT:f(SKT,a=>n(a.pr)),MWP:Object.assign(f(M.shop.PROD,a=>n(a.p)),f(M.market.ITM,a=>n(a.p))),CAFE:f(M.cafe.MI,a=>n(a.p)),PLAN:Object.fromEntries(M.home.PLAN.map(a=>[a.id,a.p])),CAR:M.car.CT.map(a=>a.p),FUEL:f(M.car.FUEL,a=>a[1]),
      FARM:Object.fromEntries(M.farm.FZ.map(a=>[a.id,a.p]).concat([[M.farm.CAN.id,M.farm.CAN.p]])),SEEDS:M.farm.CR.map(a=>a.s),CROP:Object.fromEntries(M.farm.CR.map(a=>[a.o,a.p]))}})()`);
@@ -48,6 +56,7 @@ async function build() {
   const W = 'src/game/world-system.js', E = 'src/game/audio-engine.js', sp = lit('src/modern/systems/farmSystem.js', 'SEEDP'); T.SEEDS.forEach(s => { T.FARM[s] = sp; }); delete T.SEEDS;
   T.PASS = lit('src/modern/systems/homeSystem.js', 'PASS'); T.CASH0 = lit('src/modern/core/stateManager.js', 'CASH0'); T.MS7 = Object.fromEntries(lit(W, 'MS7').map(a => [a.id, a.k])); T.HOUSE = lit(W, 'HT', {}, '[null,').map(a => (a && a.p) || 0); { const C = 'src/game/sect-npc-system.js'; T.SECT = { seal: lit(C, 'SEAL').fee, mv: lit(C, 'MVFEE'), up: lit(C, 'PL', {}, '[null,').map(a => (a && a.fee) || 0) }; } { const K = lit(W, 'K', {}, '{near:'); T.VT = Object.fromEntries(Object.keys(K).map(k => [k, K[k].sh])); }
   { const Q = 'src/game/festival-system.js'; T.FEST = { RW: lit(Q, 'FRW'), SHOP: Object.fromEntries(lit(Q, 'FSHOP').map(a => [a[0], a.slice(1)])), DAY: lit(Q, 'FDAY') }; } // รอบ 290 เทศกาล
+  T.LIM = lims(); T.ACH = Object.fromEntries(lit(W, 'ACH').map(a => [a.id, [(a.r && a.r.c) || 0, (a.r && a.r.g) || 0]])); // รอบ 298 เพดานต่อวัน และรางวัลเงินของความสำเร็จแต่ละเรื่อง
   T.TGM = Object.fromEntries(lit(W, 'TGG').map(a => [a[0], a[2]])); T.TGR = lit(W, 'TGR').map(a => a[3]);
   const GN = lit(E, 'GN', {}, '{leaf:'), RC = lit(E, 'REC', {}, '{lj:'); T.RJ = { GN: Object.fromEntries(Object.keys(GN).map(k => [k, GN[k][2]])), PACK: lit(E, 'PACK', {}, '{lj:'), REC: Object.fromEntries(Object.keys(RC).map(k => [k, [RC[k].p, RC[k].c]])), UPG: lit(E, 'UPG').map(a => a[0]), COLM: lit(E, 'COLM', { COLK: { length: 0 } }).map(a => a[1]) };
   ['I', 'LV', 'SELLP', 'COIN', 'MD', 'BD', 'SKT', 'MWP', 'CAFE', 'FARM', 'CROP'].forEach(k => { T[k] = sort(T[k]); }); return [T, itemsSrc(X, T)];
@@ -58,4 +67,4 @@ if (require.main === module) build().then(L => {
   if (ts.every((t, i) => t === olds[i])) { console.log('ผ่าน ตารางของกติกาเงินและกติกาของตรงกับเกมจริง ' + L.reduce((a, T) => a + Object.keys(T).length, 0) + ' ตาราง'); process.exit(0); }
   L.forEach((T, i) => { let o = {}; try { o = JSON.parse(olds[i]); } catch (e) { } Object.keys(T).forEach(k => { if (JSON.stringify(T[k]) !== JSON.stringify(o[k])) console.log('ตก ตาราง ' + k + ' ไม่ตรงกับเกมจริง'); }); }); console.log('ตก สร้างใหม่ด้วย node --no-warnings tools/money-tables.js'); process.exit(1);
 }).catch(e => { console.error('ตก ' + (e && e.stack || e)); process.exit(1); });
-module.exports = { lit };
+module.exports = { lit, lims };
