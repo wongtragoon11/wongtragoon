@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบทางเข้าของบอททดสอบภาระ (รอบ 276 server/src/crowd.js) ใช้โปรแกรมเซิร์ฟเวอร์ตัวจริง กฎฐานข้อมูลจริง เก็บลงดิสก์จริง สั่งด้วยไฟล์คำสั่งแบบเดียวกับเครื่องจริง
-// ใช้: node --no-warnings server/test/t_crowd276.js   ต้องขึ้น ผ่าน 30 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_crowd276.js   ต้องขึ้น ผ่าน 32 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer, pushId } = require('../src/server'), crowd = require('../src/crowd'), inbox = require('../src/inbox'), watch = require('../src/watch'), WebSocket = require('../vendor/ws'), { ownerUid } = require('../deploy/fb-announce.js');
 const ROOT = path.join(__dirname, '..', '..'), RF = path.join(ROOT, 'firebase.rules'), OWNER = ownerUid(RF), { tokenOf, uidOf, OUT, WORD } = crowd, TOPS = watch.fromRules(RF).tops, sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -17,6 +17,8 @@ function conn(port, tok) {
 }
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crowd-')), ib = path.join(dir, 'inbox'), S = createServer({ port: 0, testAuth: true, rulesFile: RF, dataFile: path.join(dir, 'game.db'), maxPerIp: 1000 }), port = await S.listen();
+  // B283-09: ก่อนบริการเปิด มีคำเตือนเริ่มใหม่ค้างอยู่ 2 ฉบับ (เริ่มใหม่ไปแล้ว)
+  for (const [k, m] of [['soon1', inbox.SOON + ' 60 วินาที เพราะแก้เสียง เกมต่อกลับให้เอง'], ['soon2', inbox.SOON + ' 60 วินาที เพราะแก้เงิน เกมต่อกลับให้เอง'], ['news0', inbox.NEWS + 'ฉบับก่อน'], ['mine0', 'ผู้พัฒนาพิมพ์เอง เรื่อง' + inbox.SOON]]) S.engine.write(null, [{ p: 'giftall/' + k, v: { an: 1, msg: m, by: OWNER, f: 'ผู้พัฒนา', t: 1 } }], { admin: true });
   const I = inbox.start(S, ib, RF, pushId, { every: 40 }), logs = [], w = crowd.start(S, { dir: ib, tops: TOPS, every: 40, win: 300, boot: 60, endMs: 500, log: (...a) => logs.push(a.join(' ')) }), T = watch.start(S, Object.assign(watch.fromRules(RF), { every: 1e6, wait: 0 }));
   let seq = 0; const cmd = async j => { const f = path.join(ib, 'crowd-c' + (++seq) + 'xxx.json'), o = f.replace('.json', '.out'); fs.writeFileSync(f + '.t', typeof j === 'string' ? j : JSON.stringify(Object.assign({ at: Date.now() }, j))); fs.renameSync(f + '.t', f); await until(() => fs.existsSync(o), 3000); await sleep(10); try { return JSON.parse(fs.readFileSync(o, 'utf8')); } catch (e) { return { err: 'noout' }; } };
   const anns = () => Object.values(S.store.get(['giftall']) || {}).filter(v => v.an === 1).map(v => v.msg), adm = (p, v) => S.engine.write(null, [{ p, v }], { admin: true });
@@ -25,7 +27,11 @@ function conn(port, tok) {
 
   // ก ปกติปิดสนิท
   await until(() => S.store.leaf(['saves', 'simbot0007']) === null, 6000); ok(S.store.leaf(['saves', 'simbot0007']) === null && S.store.get(['saves', 'uREALPLAYER1']).js === 'เซฟจริง', 'ก1 เริ่มบริการใหม่ เซฟบอทที่ค้างบนดิสก์ถูกลบเอง เซฟผู้เล่นอยู่ครบ');
-  ok(anns().join() === 'ประกาศเรื่องอื่น' && !!S.store.get(['giftall', 'gift1']), 'ก2 เริ่มบริการใหม่ ประกาศเรื่องบอทที่ค้างถูกลบ ประกาศเรื่องอื่นและของขวัญอยู่ครบ', anns());
+  ok(anns().filter(m => !m.startsWith(inbox.NEWS) && !m.includes(inbox.SOON)).join() === 'ประกาศเรื่องอื่น' && !!S.store.get(['giftall', 'gift1']), 'ก2 เริ่มบริการใหม่ ประกาศเรื่องบอทที่ค้างถูกลบ ประกาศเรื่องอื่นและของขวัญอยู่ครบ', anns());
+  { const all = () => Object.keys(S.store.get(['giftall']) || {}); ok(!all().includes('soon1') && !all().includes('soon2') && all().includes('news0') && all().includes('mine0'), 'ก2ข บริการเปิดแล้ว คำเตือนว่าจะเริ่มใหม่ถูกลบ คนที่เข้าเกมทีหลังไม่ได้ยินเรื่องที่จบแล้ว ประกาศที่ผู้พัฒนาพิมพ์เองไม่ถูกแตะ', all());
+    const say = async (id, msg) => { fs.writeFileSync(path.join(ib, 'announce.json'), JSON.stringify({ id, at: Date.now(), msg })); await until(() => { try { return JSON.parse(fs.readFileSync(path.join(ib, 'announce.out'), 'utf8')).id === id; } catch (e) { return false; } }); }; await say('news-1', inbox.NEWS + 'ฉบับที่หนึ่ง'); await say('news-2', inbox.NEWS + 'ฉบับที่สอง'); await say('other-1', 'ประกาศธรรมดา');
+    const n = anns().filter(m => m.startsWith(inbox.NEWS)); ok(n.length === 1 && n[0] === inbox.NEWS + 'ฉบับที่สอง' && anns().includes('ประกาศธรรมดา') && anns().includes('ประกาศเรื่องอื่น') && !!S.store.get(['giftall', 'gift1']), 'ก2ค ข่าวก่อนขึ้นของใหม่เหลือฉบับล่าสุดฉบับเดียว ประกาศอื่นและของขวัญอยู่ครบ', anns());
+    for (const k of all()) if (k !== 'ann2' && k !== 'gift1') adm('giftall/' + k, null); }
   const x1 = await conn(port, tokenOf(Buffer.alloc(32), 1)); ok(x1.auth.e === 'auth_invalid' && S.status().bots.open === 0, 'ก3 ยังไม่สั่งเปิด บัตรบอทใช้ไม่ได้', x1.auth); x1.ws.terminate();
   await until(() => !w.cleaning);
   const bad = [await cmd({ id: 'run-1', op: 'open', n: 501, min: 5 }), await cmd({ id: 'run-1', op: 'open', n: 10, min: 999 }), await cmd({ id: '../x', op: 'open', n: 10, min: 5 }), await cmd({ id: 'run-1', op: 'open', n: 10, min: 5, at: Date.now() - 121000 }), await cmd({ id: 'run-1', op: 'zzz' }), await cmd('{เสีย')].map(r => r.err);
