@@ -31,15 +31,18 @@ function toWire(v) {
   const o = {}; for (const k of ks) o[k] = toWire(v[k]); return o;
 }
 
+// ช่องย่อยของ DEFAULT_MEM ที่เกมใช้เป็นที่เก็บข้ามวัน จึงต้องอยู่ต่อเมื่อเริ่มบริการใหม่ (รอบ 276 B276-06): bossdmg/wb ราชันอสูรโลกใบเล็กของวันนี้ถูกปราบแล้ว  bossdmg/rj ยอดขายของร้านผู้เล่น  mapchat/rjbiz ป้ายร้าน  mapchat/ys1_ ผลค้นเพลงที่ใช้ร่วมกันทั้งเกม 30 วัน (หายแล้วเปลืองโควตาค้นเพลง)
+// เพิ่มช่องใหม่ในเกมที่ใช้ bossdmg หรือ mapchat เก็บของ ต้องตัดสินก่อนว่าหายได้ไหม tools/precheck.js มีรายชื่อที่รู้จักและฟ้องชื่อใหม่
+const DEFAULT_KEEP = { bossdmg: /^(wb|rj)/, mapchat: /^(rjbiz$|ys1_)/ };
 const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth']); // ชื่อคำสั่งที่รู้จัก ใช้ตั้งชื่อในรายการแรงที่ใช้
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
-    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, flushMs: 25, lazyMs: 1000, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, keep: DEFAULT_KEEP, flushMs: 25, lazyMs: 1000, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
     trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
-  const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops });
+  const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops, keep: o.keep, now: o.now });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
   const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, slowN: 0, closed: false };
@@ -192,7 +195,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0; for (const c of S.conns) if (c.auth) authed++;
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, cost: costL, bots: S.crowd ? S.crowd.status() : null, watch: S.watch ? S.watch.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, watch: S.watch ? S.watch.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -251,6 +254,7 @@ if (require.main === module) {
     maxConns: num('TH_MAX_CONNS', 1500), maxPerIp: num('TH_MAX_PER_IP', 80), rate: num('TH_RATE', 200), burst: num('TH_BURST', 1500), flushMs: num('TH_FLUSH_MS', 25),
     trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log,
   });
+  if (E.TH_MEMORY_ONLY !== '1') try { const n = require('./carry').carryIn(srv, path.join(dataDir, 'inbox')); if (n !== -1) log('ข้อมูลที่พาข้ามการเริ่มบริการใหม่', n === -2 ? 'ไฟล์เก่าหรือเสีย ไม่ใช้' : n + ' แถว'); } catch (e) { log('รับข้อมูลที่พาข้ามมาไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 276 ก่อนรับผู้เล่น
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
   if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
   if (E.TH_MEMORY_ONLY !== '1') try { watch.start(srv, Object.assign(watch.fromRules(srv.o.rulesFile), { file: path.join(dataDir, 'watch.json'), backupDir: E.TH_BACKUP_DIR || '/var/backups/ipo-thai', diskDir: dataDir, log })); } catch (e) { log('เปิดตัวตรวจไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ตัวตรวจบนเซิร์ฟเวอร์
@@ -262,4 +266,4 @@ if (require.main === module) {
   setInterval(() => { const s = srv.status(); log('สถานะ', JSON.stringify({ conns: s.conns, authed: s.authed, views: s.views, writes: s.writes, denied: s.denied, rssMb: s.rssMb, ruleErrs: s.ruleErrs })); }, 300000).unref();
 }
 
-module.exports = { createServer, pushId, toWire, VERSION, DEFAULT_MEM };
+module.exports = { createServer, pushId, toWire, VERSION, DEFAULT_MEM, DEFAULT_KEEP };
