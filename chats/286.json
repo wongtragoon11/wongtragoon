@@ -19,7 +19,6 @@
   "server/test/t_realm286.js",
   "src/game/combat-system.js",
   "src/game/game-core.js",
-  "src/game/game-data.js",
   "src/game/item-economy-system.js",
   "src/game/realm-ledger.js",
   "src/game/sect-npc-system.js",
@@ -27,11 +26,8 @@
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
-  "src/modern/systems/marketSystem.js",
   "tools/gate-cover.js",
   "tools/gate.js",
-  "tools/golive.js",
-  "tools/guards.js",
   "tools/precheck.js",
   "tools/realm-tables.js",
   "tools/realmscan-allow.json",
@@ -40,16 +36,10 @@
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r269/t_out269.js",
   "tools/tests-r209/r278/t_led278.js",
-  "tools/tests-r209/r281/t_boss281.js",
-  "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r284/t_itm284.js",
-  "tools/tests-r209/r286/t_rlm286.js",
-  "tools/tests-r209/r288/t_guards288.js",
-  "tools/tests-r209/r288/t_names288.js",
-  "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/tests-r209/r286/t_rlm286.js"
  ],
- "t": 1798112186794,
+ "t": 1798113069912,
  "branch": "round286",
  "sha": "fa5592644736"
 }
