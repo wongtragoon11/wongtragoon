@@ -47,6 +47,7 @@
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r290/t_fest290.js",
+  "CLAUDE.md",
   "server/README.md",
   "server/rules/fight-tables.json",
   "server/src/core.js",
@@ -57,7 +58,7 @@
   "tools/precheck.js",
   "tools/tests-r209/r287/t_duel287.js"
  ],
- "t": 1798114411686,
+ "t": 1798114456621,
  "branch": "round290",
  "sha": "e6790c4f1772"
 }
