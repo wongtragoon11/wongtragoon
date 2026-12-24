@@ -18,12 +18,12 @@ const mk = (o, withFight) => {
   return { S, H, adm, who, card, act, hit, rep, c: () => Object.assign({}, H.cnt) };
 };
 const wrong = c => c.shx + c.low + c.high + c.mid, ME = (st, def, mhp, pw, atk) => ({ step: st, def, mhp, pw, atk });
-// ผลที่เครื่องของคนเล่นปกติคิดได้: สูตรเดียวกับเกม ค่าสุ่มในช่วงของเกม
+// ผลที่เครื่องของคนเล่นปกติคิดได้: สูตรเดียวกับเกม (รอบ 304 PW304 ไม่มีค่าสุ่มฝั่งคนโดนแล้ว)
 const honest = (d, s, apw, me, bf) => P.dmgIn(Math.min(d, T.cap[Math.min(59, s)][0]), s, { pw: apw }, Object.assign({}, me, { bf }), .9 + rnd() * .2);
 (async () => {
   // ก สูตรและตาราง
   ok(hitin.okV(V) && V.vec.length === 240 && hitin.same(V), 'ก1 สูตรของเซิร์ฟเวอร์ตรงกับค่าที่อ่านจากสูตรในเกมจริงครบ 240 แถว ทั้งค่าสุ่มต่ำสุด กลาง และสูงสุด');
-  ok(V.vec.filter(r => r[9] !== r[11]).length >= 60 && V.vec.filter(r => r[8] === .5).length >= 40 && V.vec.filter(r => r[1] > r[3]).length >= 40 && V.vec.filter(r => r[1] < r[3]).length >= 40, 'ก2 ค่าตัวอย่างครอบทุกทางของสูตร: มีค่าสุ่ม มีเกราะปราณ คนตีขั้นสูงกว่าและต่ำกว่า');
+  ok(V.vec.every(r => r[9] === r[10] && r[10] === r[11]) && new Set(V.vec.map(r => r[10])).size >= 150 && V.vec.filter(r => r[8] === .5).length >= 40 && V.vec.filter(r => r[1] > r[3]).length >= 40 && V.vec.filter(r => r[1] < r[3]).length >= 40, 'ก2 ค่าตัวอย่างครอบทุกทางของสูตร: ไม่มีค่าสุ่มฝั่งคนโดน (สูตรรอบ 304) ผลต่างกันจริง มีเกราะปราณ คนตีขั้นสูงกว่าและต่ำกว่า');
   ok(V.sh.kbuff >= 90 && V.sh.talw >= 15 && V.sh.kbuff <= 600 && V.sh.talw <= 600, 'ก3 ระยะเวลาเกราะปราณสูงสุดอ่านจากวิชาและยันต์ในเกม', V.sh);
   { const bad = JSON.parse(JSON.stringify(V)); bad.vec[17][10] += 1; const X = mk({ vectors: bad }); X.who('ua', 5, 500); X.who('ub', 5, 500, ME(5, 50, 9000, 500, 80)); let thrown = 0; try { X.hit('ua', 'ub', 300, 5); X.rep('ub', 'ua', 1, 5); } catch (e) { thrown = 1; }
     ok(X.H.mode === 0 && !thrown && X.H.cnt.hit === 0, 'ก4 สูตรไม่ตรงกับเกมแม้แถวเดียว ผู้คิดปิดตัวเอง ไม่นับใคร และการเขียนยังสำเร็จ'); }

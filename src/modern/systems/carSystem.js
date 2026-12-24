@@ -438,6 +438,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      for(const c of bodyOf(x,y,h,[[x,y,h]],T)){const p=W0.loc(c[0],c[1]);if(!p||!W0.carL(p[0],p[1])){v=false;break}const k=W0.tileL(p[0],p[1]);if(k===T9.SIDE||k===T9.CROSS||PN.has(p[1]*N+p[0])||PT.some(q=>Math.max(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]))<=4)){v=false;break}
       let dr=false;for(let b=-2;b<=2&&!dr;b++)for(let a=-2;a<=2;a++){if(DOORK(W0.tileL(p[0]+a,p[1]+b))){dr=true;break}}if(dr){v=false;break}}
      pkC.set(key,v);return v};
+   /* รอบ 308 (B308-03): ที่หมายเป็นตู้จ่ายน้ำมัน ต้องจบที่ช่องที่เติมได้จริง หน้ารถห่างตู้ไม่เกิน 3 ช่อง เกณฑ์เดียวกับ pumpNear เดิมเลือกจากต้นทุนอย่างเดียว บางจุดเริ่มรถจอดห่าง 4 ช่อง เติมไม่ได้  ไม่มีช่องแบบนั้นเลยจึงใช้ช่องที่ใกล้ที่สุดตามเดิม */
+   const PMP=(()=>{const B=rcB(gx,gy);return !!B&&B.R.pump.some(p=>B.ox+p[0]===gx&&B.oy+p[1]===gy)})(),pmpOk=(cell,d)=>{if(!PMP)return true;const l=cell%N,t=(cell-l)/N,h=DD[d];for(let i=0;i<=T.fr;i++)for(let j=0;j<T.W;j++)if(Math.max(Math.abs(W0.X0+l+DXF[h]*i-RX9(h)*j-gx),Math.abs(W0.Y0+t+DYF[h]*i-RY9(h)*j-gy))<=3)return true;return false};
    const cand=cell=>{const l=cell%N,t=(cell-l)/N;return Math.max(Math.abs(l-pg[0]),Math.abs(t-pg[1]))<=30&&ok(l,t)},term=cell=>{const l=cell%N,t=(cell-l)/N;return 5*Math.hypot(l-pg[0],t-pg[1])};
    const si=p0[1]*N+p0[0],D=new Map(),P=new Map(),H=[];
    const push=(k,c)=>{H.push([c,k]);let i=H.length-1;while(i>0){const q=(i-1)>>1;if(H[q][0]<=H[i][0])break;[H[q],H[i]]=[H[i],H[q]];i=q}};
@@ -453,7 +455,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const rotOK=(l,t,h)=>{for(let i=0;i<=T.fr;i++)for(let j=0;j<T.W;j++){const a=l+DXF[h]*i-RX9(h)*j,b=t+DYF[h]*i-RY9(h)*j;if(!gL(a,b)||PB.has(b*N+a))return false}return true};
    while(H.length&&n<600000){const q=pop();n++;const k=q[1];if(k<0){hit=-k-1;break}/* ช่องปิดท้าย (จอดได้) ถูกที่สุดแล้ว */const c=D.get(k);if(c===undefined||q[0]!==c+hh(k))continue;const cell=k>>2,d=k&3;{const cx0=cell%N,dz=Math.hypot(cx0-pg[0],(cell-cx0)/N-pg[1]);if(dz<fzd){fzd=dz;fz=k}}/* รอบ 227: ช่องที่ไปถึงได้ใกล้ที่หมายที่สุด (ที่หมายอยู่ในอาคารหรือหลังรั้ว รถไปจอดใกล้สุดได้เสมอ ไปได้ทุกที่) */
     if(fb>=0&&q[0]>fbv+150)break;/* ไม่มีที่จอดที่ลงได้ในราคาใกล้เคียง ใช้ช่องที่ใกล้ที่สุด */
-    {const f=P.get(k);if(!(f>=0&&(f>>2)===cell)&&cand(cell)){const tv=c+term(cell);if(parkOk(cell,d))push(-k-1,tv);else if(tv<fbv){fbv=tv;fb=k}}}/* หมุนอยู่กับที่ช่องสุดท้ายรถไม่ได้หมุนจริง นับเฉพาะทิศที่ขับมาถึง */
+    {const f=P.get(k);if(!(f>=0&&(f>>2)===cell)&&cand(cell)){const tv=c+term(cell);if(pmpOk(cell,d)&&parkOk(cell,d))push(-k-1,tv);else if(tv<fbv){fbv=tv;fb=k}}}/* หมุนอยู่กับที่ช่องสุดท้ายรถไม่ได้หมุนจริง นับเฉพาะทิศที่ขับมาถึง */
     const cx=cell%N,cy=(cell-cx)/N,h=DD[d];
     if(!((cy>=RD.w0&&cy<=RD.w1&&h===6)||(cy>=RD.e0&&cy<=RD.e1&&h===2))){const nx=cx+DXF[h],ny=cy+DYF[h];if(nx>=0&&ny>=0&&nx<N&&ny<N){const ni=ny*N+nx;if(ok(nx,ny)||(cell===si&&gL(nx,ny)))rel(ni*4+d,c+stepB(nx,ny,h),k)}}
     if(rotOK(cx,cy,DD[(d+1)&3]))rel(cell*4+((d+1)&3),c+TURN,k);if(rotOK(cx,cy,DD[(d+3)&3]))rel(cell*4+((d+3)&3),c+TURN,k)}
