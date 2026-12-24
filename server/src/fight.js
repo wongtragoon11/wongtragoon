@@ -5,7 +5,7 @@
 // โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว ไม่แตะค่าใด   โหมด 2 ตัดสินจริง   โหมด 0 ปิด (ตั้งที่ TH_FIGHT)
 // ตารางเพดานมาจากสูตรของเกมจริง server/rules/fight-tables.json สร้างด้วย tools/fight-tables.js (--check อยู่ในด่าน) ตัวเลขพวกนี้อยู่ในตัวเกมที่ทุกคนเปิดอ่านได้อยู่แล้ว ไม่ใช่เกณฑ์ลับของตัวตรวจ
 // พังเองเมื่อไร ปล่อยการตีผ่านตามเดิม ไม่ทำให้การเขียนล้ม
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), POWER = require('./power');
 const FILE = path.join(__dirname, '..', 'rules', 'fight-tables.json');
 const UX = /^([pfP])\|[^|]{0,24}\|(p|f\d{1,2}|)\|[^|]{0,24}$/, DMAX = 1e7, FRESH = 20000, SAVE = 5000, IDLE = 60000, SAY = 5000, LATE = 3000;
 const fin = v => typeof v === 'number' && Number.isFinite(v), num = v => (fin(v) ? v : 0);
@@ -17,7 +17,7 @@ class Fight {
   // o: { store, now?, mode?, tables?, log?, say?(from,to) }
   constructor(o) { this.o = Object.assign({ now: Date.now, log: () => { } }, o); this.T = null; this.mode = 0; this.want = o.mode === undefined ? 1 : o.mode; this.err = 0; this.lastE = ''; this.reset(); this.load(o.tables); }
   reset() { this.pos = new Map(); this.sv = new Map(); this.tk = new Map(); this.sayT = new Map(); this.aw = new Map(); this.awU = new Map(); this.sweepT = this.o.now(); }
-  load(t) { let T = t; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!this.cnt) this.cnt = { hit: 0, msg: 0, cap: 0, lv: 0, fast: 0, far: 0, late: 0, gone: 0 }; this.T = okT(T) ? T : null; this.mode = this.T ? this.want : 0; return !!this.T; }
+  load(t) { let T = t; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!this.cnt) this.cnt = { hit: 0, msg: 0, cap: 0, lv: 0, fast: 0, far: 0, late: 0, gone: 0, pw: 0 }; try { this.P = POWER.load(this.o.power); } catch (e) { this.P = null; } this.T = okT(T) ? T : null; this.mode = this.T ? this.want : 0; return !!this.T; }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินการต่อสู้ผิดพลาด', this.lastE); }
   // ตำแหน่งล่าสุดของแต่ละคนจากช่องตำแหน่งที่เกมส่งทุกก้าวอยู่แล้ว
   seen(ops) {
@@ -45,7 +45,8 @@ class Fight {
     if (sv >= 0 && st > sv + 1) { this.cnt.lv++; why = 'lv'; st = Math.min(mx, sv + 1); } // เผื่อ 1 ขั้น เพิ่งทะลวงขั้นแล้วเซฟยังไม่ขึ้น
     const A = this.pos.get(from), B = this.pos.get(to); if (!A || !B || now - A.t > FRESH || now - B.t > FRESH) this.cnt.gone++; else if (!tg && !this.near(from, to)) { if (this.away(from, to, now)) { this.cnt.far++; return 'far'; } this.cnt.late++; } // ตีผู้ติดตามที่ไปรบแทนเจ้าของ เจ้าของอยู่ไกลได้ ไม่ดูระยะ
     if (!this.take((tg ? 'v' : src ? 'u' : 'p') + '|' + from + '|' + to + '|' + tg, T.lim[tg ? 'v' : src ? 'u' : 'p'], now)) { this.cnt.fast++; return 'fast'; }
-    const c = T.cap[st][src === 'p' ? 2 : src === 'f' ? 1 : 0], d = real(v); if (d > c * 1.000001 + 1) { this.cnt.cap++; w.d = c; return 'cap'; } return why;
+    const c = T.cap[st][src === 'p' ? 2 : src === 'f' ? 1 : 0], d = real(v); if (!x && this.P && d > this.P.cap(st) * 1.000001 + 1) this.cnt.pw++; // รอบ 304 คิดคู่ไปเงียบๆ: ผู้เล่นตีผู้เล่นส่งเกินที่สูตรใหม่ให้ส่งได้ (เกมรุ่นเก่ายังส่งค่าไม่บีบ) นับอย่างเดียว เครื่องผู้ถูกตีตัดให้อยู่แล้ว
+    if (d > c * 1.000001 + 1) { this.cnt.cap++; w.d = c; return 'cap'; } return why;
   }
   // เรียกหลังกฎฐานข้อมูลรับแล้ว ก่อนเขียนจริง คืนคำสั่งที่เหลือ (โหมด 2 เท่านั้นที่เปลี่ยนอะไร)
   pre(ops, auth) {

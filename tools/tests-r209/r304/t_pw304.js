@@ -32,7 +32,7 @@ if (SV) { let d = 0, ex = ''; for (let i = 0; i < 20000; i++) { const sa = Math.
 if (FAST) { console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่านครบ (ข้อ ก ข)'); process.exit(fail ? 1 : 0); }
 // ค
 (async () => {
-  const LIB = require('../r201/lib'), H = await LIB.mk(path.join(ROOT, 'index.html'), {}), A = LIB.wrap(await H.client('พลัง304', 'p304c@test.x', {})); let rdy = false;
+  const LIB = require('../r201/lib'), H = await LIB.mk(process.env.PW304_HTML || path.join(ROOT, 'index.html'), {}) /* PW304_HTML = ไฟล์เกมรุ่นอื่น ใช้ยืนยันว่ารุ่นก่อนแก้ตก */, A = LIB.wrap(await H.client('พลัง304', 'p304c@test.x', {})); let rdy = false;
   for (let i = 0; i < 80 && !rdy; i++) { await LIB.sleep(500); try { rdy = await A.ev("!!(window.__BC125&&window.__BC125.ready&&window.__PV184&&window.__PVP161&&window.__PW304&&window.__SWUP&&window.__PRM126)"); } catch (e) { } }
   ok(rdy, 'ค0 เกมเปิดและมีสูตรรอบ 304');
   if (rdy) {
@@ -66,7 +66,7 @@ if (FAST) { console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่าน�
     ok(r.gone[0] === 'undefined', 'ค17 สูตรขั้นต่ำรอบ 125 ถูกลบออกแล้ว ไม่เหลือสูตรซ้อน', r.gone);
     await LIB.sleep(9000); const c2 = await A.ev("(()=>{const o=[];CHK.forEach(f=>{try{(f()||[]).forEach(m=>o.push(String(m)))}catch(e){o.push('พัง '+e.message)}});return o.filter(m=>/304|ประลองจำลอง|ต่อสู้ผู้เล่น|สู้ผู้เล่น/.test(m))})()");
     ok(c2.length === 0, 'ค18 ตัวตรวจเบื้องหลังของเกม (CHK) เรื่องการต่อสู้เงียบ', c2);
-    const all = A.errs(), er = all.filter(m => !/^console: BG เสียง/.test(m)); ok(er.length === 0, 'ค19 ไม่มีข้อผิดพลาดในคอนโซล (ไม่นับรายงานไฟล์เสียงของเครื่องทดสอบ ' + (all.length - er.length) + ' บรรทัด ซึ่งเป็นเรื่องของชุดเสียง)', er.slice(0, 3));
+    const all = A.errs(), er = all.filter(m => !/ไม่มีไฟล์|ชี้ไฟล์ที่ไม่มี/.test(m)); ok(er.length === 0, 'ค19 ไม่มีข้อผิดพลาดในคอนโซล (ไม่นับรายงานไฟล์เสียงของเครื่องทดสอบ ' + (all.length - er.length) + ' บรรทัด ซึ่งเป็นเรื่องของชุดเสียง)', er.slice(0, 3));
     console.log('   คนของเท่ากัน [ขั้น ระดับของ ตีธรรมดา วิชาแรงสุด] ' + r.eq.filter(q => [9, 29, 49, 59].includes(q[0])).map(q => q.join(':')).join(' '));
   }
   try { await H.browser.close(); } catch (e) { } console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่านครบ'); process.exit(fail ? 1 : 0);
