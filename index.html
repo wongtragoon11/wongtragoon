@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเทศกาลคริสต์มาสและปีใหม่ มีของขวัญทุกวัน และเซิร์ฟเวอร์ช่วยดูแลเซฟให้">
-<meta name="ipo-build" content="1798115932885">
+<meta name="ipo-build" content="1798116640057">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -31670,7 +31670,7 @@ if(RL.on)rlTimer();
  /* ---------- วงระฆัง: ฟังแล้วกดเลขระฆังตามลำดับ เพลงยาวขึ้นทุกด่าน ---------- */
  const BL={id:0,s:null,st:0,p:0,life:3,end:0,tm:0};
  const blOn=()=>!!(BL.id&&mode==='menu'&&mn&&mn.fs==='bl'&&mn.fid===BL.id),blStop=()=>{clearTimeout(BL.tm);BL.tm=0;BL.id=0};
- const blPlay=(wait)=>{clearTimeout(BL.tm);const id=BL.id;BL.p=0;BL.end=Date.now()+wait+400;BL.tm=setTimeout(()=>{if(!blOn()||BL.id!==id)return;const q=BL.s,n=q.L[BL.st];let t=0;for(let i=0;i<n;i++){note('yq',BN[q.s[i]-1],t,.8,0);t+=q.d[i]*.19}BL.end=Date.now()+t*1000-q.d[n-1]*120},wait)};
+ const blPlay=(wait)=>{clearTimeout(BL.tm);const id=BL.id;BL.p=0;BL.end=Date.now()+1e6;/* ยังไม่รับคำตอบจนกว่าทำนองจะเริ่มจริง เครื่องช้าตัวจับเวลามาช้าได้ */BL.tm=setTimeout(()=>{if(!blOn()||BL.id!==id)return;const q=BL.s,n=q.L[BL.st];let t=0;for(let i=0;i<n;i++){note('yq',BN[q.s[i]-1],t,.8,0);t+=q.d[i]*.19}BL.end=Date.now()+t*1000-q.d[n-1]*120},wait)};
  const blWin=()=>{const f=roll(),q=BL.s;f.bl=Math.min(9999,f.bl+1);const b=cnt('bw')?0:5;add1(f.c,'bw');BL.end=Date.now()+1e6;say('จบเพลง'+q.n+(b?' '+star(b):''),1);me9(SND9.chr,.7,0);act('fscr');try{const c=chapAt(now());if(c)AU().MUS.force={st:c.c.mus,until:Date.now()+26000}}catch(e){}if(f.bl>=3)ttGive('bel');fKeep();BL.tm=setTimeout(()=>{if(blOn()){blStop();main('bl')}},2500)};
  const blHit=i=>{if(!blOn())return;const q=BL.s;if(!(i>=1&&i<=5))return;note('yq',BN[i-1],0,.95,0);if(Date.now()<BL.end){if(Date.now()-(BL.w|0)>1500){BL.w=Date.now();say('ฟังให้จบก่อน',1)}return}if(i===q.s[BL.p]){BL.p++;if(BL.p<q.L[BL.st])return;BL.st++;const s=cnt('bs')<12?' '+star(1):'',q0=F().qd,w=BL.st>=q.L.length;if(!w)say('ผ่าน'+s+' ด่าน '+(BL.st+1),1);bump('bs');if(w)blWin();else blPlay(F().qd!==q0?4000:1500);/* มีข้อความภารกิจคั่น รออ่านจบก่อนเล่นทำนอง */return}
   BL.life--;if(BL.life<=0){say('พลาด จบเกม ผ่าน '+BL.st+' ด่าน',1);fKeep();blStop();return main('bl')}say('พลาด เหลือ '+BL.life+' ครั้ง ฟังใหม่',1);blPlay(1500)};
@@ -31726,8 +31726,8 @@ if(RL.on)rlTimer();
  /* ---------- ตัวกันและตัวซ่อม 14 ตัว (กฎเหล็กข้อ 27): ฟ้องแล้วซ่อม แล้วตรวจซ้ำ ซ่อมไม่หาย 3 ครั้งปิดเฉพาะเทศกาล เกมเล่นต่อได้ ดาวและของที่ได้แล้วอยู่ในเซฟครบ ---------- */
  const off=()=>{FT.off=1;FT.st='';run()},live=()=>!FT.off,W9=(chk,fix,any)=>({n:N,off,chk:()=>live()&&(FT.ok||any)?chk():'',fix});/* เขียนรหัสเต็มทุกตัว ตัวล็อก tools/guards.js นับจากโค้ด (กฎเหล็กข้อ 30) */
  grd({id:'fst_state',...W9(()=>{if(!S.fest)return '';const b=fBad(S.fest);if(b.length)return 'ข้อมูลเทศกาลเสีย ช่อง '+b.join(' ');const a=fAhead(S.fest);return a.length?'วันที่ในข้อมูลเทศกาลล้ำหน้า ช่อง '+a.join(' '):''},fFix)});
- let lastG=Date.now(),wakeT=0;/* ทั้งหน้าเกมหยุดไปพร้อมกันไม่ใช่ลูปของเทศกาลเสีย เริ่มนับ 12 วินาทีใหม่จากตอนที่หน้าเกมตื่น (เช็คลิสต์ข้อ 42 และ 69 แบบเดียวกับสมุดบัญชีเงิน) */
- grd({id:'fst_tick',...W9(()=>{const n=Date.now();if(n-lastG>8000)wakeT=n;lastG=n;return n-Math.max(FT.tk,wakeT)>12000?'ลูปหยุดเดิน':!Array.isArray(HOOK.stepAu)||!HOOK.stepAu.includes(step)?'ตัวตามก้าวหาย':''},()=>{tmr();run()},1)});
+ FT.lg=Date.now();FT.wk=0;/* ทั้งหน้าเกมหยุดไปพร้อมกันไม่ใช่ลูปของเทศกาลเสีย เริ่มนับ 12 วินาทีใหม่จากตอนที่หน้าเกมตื่น (เช็คลิสต์ข้อ 42 และ 69 แบบเดียวกับสมุดบัญชีเงิน) */
+ grd({id:'fst_tick',...W9(()=>{const n=Date.now();if(n-FT.lg>8000)FT.wk=n;FT.lg=n;return n-Math.max(FT.tk,FT.wk)>12000?'ลูปหยุดเดิน':!Array.isArray(HOOK.stepAu)||!HOOK.stepAu.includes(step)?'ตัวตามก้าวหาย':''},()=>{tmr();run()},1)});
  grd({id:'fst_snd',...W9(sBad,sPut)});grd({id:'fst_key',...W9(kBad,kPut)});grd({id:'fst_tree',...W9(tBad,tPut)});grd({id:'fst_news',...W9(nBad,()=>{nPut290();gPut290()})});
  grd({id:'fst_file',...W9(()=>{const K=AU().KN;if(!K||!K.pack)return '';const m=sndAll().find(n=>!K.url[n]);return m?'ที่อยู่ไฟล์เสียง '+m+' หาย':''},()=>{const K=AU().KN;sndAll().forEach(n=>{if(!K.url[n]&&UR[n])K.url[n]=UR[n]})})});
  grd({id:'fst_box',...W9(()=>{if(!(BX.m instanceof Map))return 'ตารางกล่องเสีย';for(const L of BX.m.values()){if(!Array.isArray(L)||L.length>5)return 'กล่องเกินจำนวน';for(const b of L)if(!b||!isI(b.k,0,1e9)||!isI(b.x,0,1e6)||!isI(b.y,0,1e6)||solidAt(b.x,b.y))return 'กล่องอยู่ผิดที่'}return ''},()=>{BX.m=new Map();BX.r=-1;blk()})});

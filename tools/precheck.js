@@ -256,6 +256,8 @@ ok('ตัวตรวจระดับอุปกรณ์ไม่ฟ้อ�
   ok('ปฏิทินเทศกาลบนหน้าเข้าสู่ระบบ (data-cal ใน index.html) ตรงกับ FCAL ใน festival-system.js', !!cal && cal === fc, cal + ' / ' + fc);
   ok('ชุดทดสอบเรื่องอื่นไม่เห็นเทศกาล ผลจึงไม่ขึ้นกับวันที่รัน (เช็คลิสต์ข้อ 29) และด่านมีชุดของรอบ 290 ครบ', /FEST\(this\.o\.fest\)/.test(HN) && /Number\.isFinite\(v\) \? v : 0/.test(HN) && ['server/test/t_festrule290.js', 'r290/t_fest290.js'].every(x => G9.includes(x)));
   const RSV = /[\w$\])]\.(?:map|filter|sort|find|forEach|reduce|join|slice|some|every|fill|flat|shift|splice|concat|includes|indexOf)=(?![=>(])/, bad = [...walk('src')].filter(f => !/security-guard\.js$/.test(f)).flatMap(f => rd(f).split('\n').map((l, i) => [f + ':' + (i + 1), l.replace(/\/\*.*?\*\//g, '')]).filter(x => RSV.test(x[1])).map(x => x[0]));
+  const stp = [...G9.matchAll(/'(tools\/tests-r209\/r(\d+)\/t_\w+\.js)'/g)].filter(m => +m[2] >= 286).flatMap(m => rd(m[1]).split('\n').flatMap((l, i) => [...l.matchAll(/[(,;{]\s*S\.step=(?:\$\{|[1-9])/g)].filter(x => !l.slice(Math.max(0, x.index - 160), x.index).includes('qiblast')).map(() => m[1].slice(17) + ':' + (i + 1))));
+  ok('ชุดทดสอบที่ตั้งขั้นพลังตรงๆ ให้วิชาของขั้นในคำสั่งเดียวกัน (B286-08 เกิดซ้ำเป็น B290-09)', !stp.length, stp.slice(0, 5).join(' '));
   ok('ไม่มีที่ไหนเก็บข้อมูลในช่องชื่อเดียวกับคำสั่งของรายการ เช่น map (B290-07 เพลงเงียบเพราะเรื่องนี้)', !bad.length, bad.slice(0, 5).join(' ')); }
 // กฎสูงสุด: ทุกแชตเชื่อมถึงกัน ดูกระดานกลางและบอกสถานะของเราทุกครั้งที่รันตัวเช็คเร็ว (ไม่มีเน็ตไม่ขวางงาน)
 if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\nกระดานกลางของทุกแชต\n' + L.join('\n')); }
