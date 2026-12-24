@@ -1,6 +1,6 @@
 {
  "r": "290",
- "doing": "อีเวนต์เทศกาลตามเวลาจริง เริ่มคริสต์มาสกับปีใหม่ (ผู้บงการสั่ง 17:51) ระบบใหม่แยกไฟล์ของตัวเอง",
+ "doing": "อีเวนต์เทศกาลตามเวลาจริง (คริสต์มาสกับปีใหม่) ไฟล์ใหม่ src/game/festival-system.js สาขา round290 ต่อจาก round286",
  "state": "on",
  "files": [
   ".github/workflows/gate.yml",
@@ -76,7 +76,7 @@
   "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "t": 1798109779589,
+ "t": 1798109818560,
  "branch": "round290",
  "sha": "892f1ed332e9"
 }
