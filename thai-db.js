@@ -329,7 +329,8 @@ export const runTransaction = async (r, fn) => {
   }
   throw new Error('transaction failed: maxretry');
 };
-export const goOffline = () => { if (!ST.started || ST.closed) return; ST.manualOff = true; clearTimeout(ST.rtimer); ST.rtimer = null; ST.gen++; const ws = ST.ws; ST.ws = null; if (ws) { try { ws.onmessage = ws.onclose = ws.onerror = null; ws.close(); } catch (e) { } } setUp(false); failPending('offline: client is offline'); const w = ST.waiters; ST.waiters = []; w.forEach(f => safe(f, false)); };
+// เกมสั่งตัดแล้วต่อใหม่เองก็นับเป็นการต่อใหม่ 1 ครั้งเหมือนเน็ตหลุด: เซิร์ฟเวอร์ลบแถวสดของเครื่องนี้ไปแล้ว ตัวส่งก้าวดูตัวเลขนี้เพื่อส่งทั้งแถวก่อน (B284-01)
+export const goOffline = () => { if (!ST.started || ST.closed) return; if (ST.up) ST.reconnects++; ST.manualOff = true; clearTimeout(ST.rtimer); ST.rtimer = null; ST.gen++; const ws = ST.ws; ST.ws = null; if (ws) { try { ws.onmessage = ws.onclose = ws.onerror = null; ws.close(); } catch (e) { } } setUp(false); failPending('offline: client is offline'); const w = ST.waiters; ST.waiters = []; w.forEach(f => safe(f, false)); };
 export const goOnline = () => { if (!ST.started || ST.closed || !ST.manualOff) return; ST.manualOff = false; ST.retry = 0; open(); };
 export const connectDatabaseEmulator = () => { };
 export const enableLogging = () => { };
