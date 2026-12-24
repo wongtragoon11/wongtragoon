@@ -151,9 +151,21 @@ if (lockDiff.length) {
 /* ---------- 5) FILE_MAP.md ต้องรู้จักทุกไฟล์ ---------- */
 if (!fs.existsSync(abs(MAP))) die(1, 'ไม่พบ ' + MAP + ' ที่หน้าแรกของคลัง');
 const mapText = fs.readFileSync(abs(MAP), 'utf8');
-const mustList = partFiles.map(f => f).concat(includeFiles.map(f => path.basename(f)), LOCKED.map(f => path.basename(f)), ['build.js', 'CLAUDE.md']);
+const mustList = partFiles.map(f => f).concat(includeFiles.map(f => path.basename(f)), LOCKED.map(f => path.basename(f)), ['build.js', 'CLAUDE.md', 'update-why.txt']);
 const missing = [...new Set(mustList)].filter(n => !mapText.includes(n));
 if (missing.length) die(1, MAP + ' ยังไม่มีชื่อไฟล์: ' + missing.join(', ') + ' (กฎเหล็ก: เพิ่มหรือเปลี่ยนชื่อไฟล์ต้องอัปเดต FILE_MAP.md ทุกครั้ง)');
+
+/* ---------- 5ข) เหตุผลของการอัปเดต (รอบ 279 กฎเหล็กข้อ 26) ----------
+   อยู่ที่ src/game/update-why.txt ใส่ที่หัว index.html บรรทัดก่อน ipo-build เกมที่ผู้เล่นเปิดค้างอยู่อ่านจากตรงนี้ตอนเจอรุ่นใหม่ แล้วบอกตอนนับถอยหลังว่ารีเซ็ตเพราะอะไร */
+const WHYF = PARTS_DIR + '/update-why.txt';
+const why = (() => {
+  if (!fs.existsSync(abs(WHYF))) die(1, 'ไม่พบ ' + WHYF + ' ต้องบอกเหตุผลของการอัปเดตทุกครั้ง (กฎเหล็กข้อ 26)');
+  const L = fs.readFileSync(abs(WHYF), 'utf8').split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#');
+  if (L.length !== 1) die(1, WHYF + ' ต้องมีเหตุผลบรรทัดเดียว ตอนนี้มี ' + L.length + ' บรรทัด');
+  if (L[0].length < 8 || L[0].length > 80 || /[<>&"'\\]/.test(L[0]) || !/[\u0e01-\u0e2e]/.test(L[0]) || /^เพราะ/.test(L[0])) die(1, WHYF + ' เหตุผลต้องเป็นภาษาไทย 8 ถึง 80 ตัวอักษร ไม่มีเครื่องหมายคำพูดหรือวงเล็บแหลม และไม่ต้องขึ้นต้นด้วยคำว่า เพราะ');
+  return L[0];
+})();
+const whyIn = () => { const m = /<meta name="ipo-why" content="([^"]*)">\n<meta name="ipo-build" /.exec(html.slice(0, 4000).toString('utf8')); return m ? m[1] : null; };
 
 /* ---------- 6) เทียบกับ index.html ---------- */
 let html = fs.readFileSync(abs(INDEX));
@@ -197,6 +209,7 @@ if (CHECK) {
     else ok('บล็อก ' + b + ' ใน index.html ตรงกับไฟล์ย่อยทุกไบต์ (' + info(b) + ')');
     if (state && state[b] && state[b].sha256 !== sha(cur[b])) { bad++; console.error('ไม่ตรง: บล็อก ' + b + ' ใน index.html ไม่ใช่ผลของการประกอบร่างครั้งล่าสุด (มีคนแก้ index.html ตรงๆ หรือยังไม่ได้รัน node build.js)'); }
   }
+  if (whyIn() !== why) { bad++; console.error('ไม่ตรง: เหตุผลของการอัปเดตที่หัว index.html ไม่ตรงกับ ' + WHYF + ' รัน node build.js'); } else ok('เหตุผลของการอัปเดต: ' + why);
   if (!state) { bad++; console.error('ไม่พบ ' + STATE); }
   if (fs.existsSync(abs(TOC)) && fs.readFileSync(abs(TOC), 'utf8') !== tocText()) console.log('หมายเหตุ: ' + TOC + ' ยังไม่ตรงกับไฟล์ย่อย รัน node build.js เพื่อสร้างใหม่');
   ok('ไฟล์หวงห้าม ' + LOCKED.length + ' ไฟล์ ลายนิ้วมือตรง / FILE_MAP.md มีชื่อไฟล์ครบ ' + new Set(mustList).size + ' ไฟล์ / ไวยากรณ์ทุกส่วนถูกต้อง');
@@ -226,6 +239,12 @@ if (changed.length) {
   const tmp = abs(INDEX + '.tmp-build'); fs.writeFileSync(tmp, html); fs.renameSync(tmp, abs(INDEX));
   console.log('ประกอบร่างแล้ว: เขียน index.html ใหม่ ' + html.length + ' ไบต์ บล็อกที่เปลี่ยน: ' + changed.join(', ') + (bump ? ' / ipo-build ใหม่ ' + bump : ' / ไม่เปลี่ยน ipo-build'));
 } else console.log('index.html ตรงกับไฟล์ย่อยอยู่แล้ว ไม่ต้องเขียนใหม่');
+if (whyIn() !== why) { // เหตุผลใหม่: เอาบรรทัดเดิมออกแล้วใส่บรรทัดใหม่ก่อนเลขรุ่น
+  let h = html.slice(0, 4000).toString('latin1'); const old = /<meta name="ipo-why" [^>]*>\n?/.exec(h); if (old) html = Buffer.concat([html.slice(0, old.index), html.slice(old.index + old[0].length)]);
+  h = html.slice(0, 4000).toString('latin1'); const at = h.indexOf('<meta name="ipo-build" '); if (at < 0) die(1, 'หา meta ipo-build ใน index.html ไม่เจอ');
+  html = Buffer.concat([html.slice(0, at), Buffer.from('<meta name="ipo-why" content="' + why + '">\n', 'utf8'), html.slice(at)]); if (whyIn() !== why) die(1, 'ใส่เหตุผลของการอัปเดตไม่สำเร็จ ไม่ได้เขียนไฟล์');
+  const tmp = abs(INDEX + '.tmp-build'); fs.writeFileSync(tmp, html); fs.renameSync(tmp, abs(INDEX)); console.log('ใส่เหตุผลของการอัปเดตแล้ว: ' + why);
+}
 const st2 = { _note: 'สถานะการประกอบร่างครั้งล่าสุด สร้างโดย build.js ห้ามแก้ด้วยมือ ใช้กันการแก้ index.html ตรงๆ แล้วถูกเขียนทับ', ipoBuild: meta() };
 for (const b of BLOCKS) st2[b] = { sha256: sha(neu[b]), bytes: neu[b].length, chars: built[b].text.length, parts: built[b].list.length };
 if (writeIfChanged(STATE, JSON.stringify(st2, null, 1) + '\n')) console.log('บันทึก ' + STATE);
