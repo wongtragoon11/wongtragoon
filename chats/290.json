@@ -24,6 +24,7 @@
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "src/modern/systems/audioSystem.js",
   "src/modern/systems/bodySystem.js",
   "tools/gate-cloud.js",
   "tools/gate-try.js",
@@ -62,11 +63,11 @@
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r290/t_fest290.js",
+  "tools/tests-r209/r290/t_vpri290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json",
-  "src/modern/systems/audioSystem.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798120453035,
+ "t": 1798120610684,
  "branch": "round290",
- "sha": "41f55a2ae1da"
+ "sha": "cb5dd76ece74"
 }
