@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+/* ส่งงานไปรันด่านบนหลายเครื่องของ GitHub (รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 11:35 "จัดทำเลย ฉันคิดว่ามันจะเร็วขึ้น" และให้ทุกแชตปฏิบัติ) ของทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม
+   ใช้: node tools/gate-cloud.js                 ตรวจงานล่าสุดที่คอมมิตแล้ว: รันตัวเช็คเร็ว ส่งขึ้นสาขาชั่วคราว gate/... รอผลไม่เกิน 9 นาที แล้วพิมพ์สรุปสั้น
+        node tools/gate-cloud.js --wait          รอผลของงานล่าสุดต่อ (ไม่ส่งใหม่) ใช้เมื่อครั้งก่อนขึ้นว่ายังไม่เสร็จ
+        node tools/gate-cloud.js --check         ดูว่างานล่าสุดมีผลผ่านแล้วหรือยัง และ main ยังไม่เดินหน้าไป ใช้ก่อนส่งเข้า main ทุกครั้ง ไม่ส่งอะไร ไม่รอ
+        node tools/gate-cloud.js --times         เก็บเวลาจริงของแต่ละด่านจากผลล่าสุดลง tools/gate-times.json ให้แบ่งงานรอบหน้าเท่ากันขึ้น
+   ผ่านแล้วขึ้นบรรทัดสุดท้ายว่า ผ่านทุกด่าน เหมือน node tools/gate.js ผลผูกกับรหัสคอมมิต แก้ไฟล์แล้วคอมมิตใหม่ต้องตรวจใหม่เสมอ
+   ไม่แตะ main ไม่แตะเว็บจริง ไม่แตะเซิร์ฟเวอร์เกม */
+'use strict';
+const cp = require('child_process'), path = require('path'), fs = require('fs');
+const REPO = path.join(__dirname, '..'), ARG = process.argv.slice(2), MAXW = 9 * 60000;
+const git = (a, o) => cp.execFileSync('git', a, Object.assign({ cwd: REPO, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', timeout: 240000, maxBuffer: 64 * 1024 * 1024 }, o || {})).trim();
+const tryGit = a => { try { return git(a); } catch (e) { return null; } };
+const stop = m => { console.log('ไม่ผ่าน: ' + m); process.exit(1); };
+const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const sha = git(['rev-parse', 'HEAD']), tmpRef = 'gate/' + sha.slice(0, 12);
+function result() { if (tryGit(['fetch', '-q', 'origin', '+refs/heads/gate-results:refs/remotes/origin/gate-results']) === null) return null; const t = tryGit(['show', 'refs/remotes/origin/gate-results:' + sha + '.json']); if (!t) return null; try { const r = JSON.parse(t); return r && r.sha === sha ? r : null; } catch (e) { return null; } }
+const mn = s => (s >= 90 ? Math.round(s / 60) + ' นาที' : Math.round(s) + ' วินาที');
+function show(r) {
+  const L = r.fails || [];
+  L.slice(0, 12).forEach(f => { console.log('ไม่ผ่าน ' + String(f.name).slice(0, 160) + ' (' + f.why + ')'); (f.lines || []).slice(0, 8).forEach(l => console.log('     ' + l.slice(0, 220))); });
+  if (L.length > 12) console.log('และอีก ' + (L.length - 12) + ' เรื่อง');
+  console.log('รหัสงาน ' + sha.slice(0, 7) + ' เครื่องที่ใช้นานสุด ' + mn(r.wall || 0) + ' ถ้ารันเครื่องเดียวต้องใช้ ' + mn(r.sum || 0) + (r.run ? ' บันทึกงานเลขที่ ' + r.run : ''));
+  console.log(r.ok ? 'ผ่านทุกด่าน (' + r.n + ' ด่าน จาก ' + r.parts + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง' : 'ไม่ผ่าน ' + L.length + ' เรื่อง ห้ามลงเว็บ');
+  return r.ok ? 0 : 1;
+}
+const mainOk = () => { if (tryGit(['fetch', '-q', 'origin', 'main']) === null) stop('ดึงรุ่นล่าสุดของ main จาก GitHub ไม่ได้'); return tryGit(['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) !== null; };
+const dirty = () => git(['status', '--porcelain', '--untracked-files=no']);
+if (ARG.includes('--times')) {
+  const r = result(); if (!r || !Array.isArray(r.steps) || !r.steps.length) stop('ยังไม่มีผลของงานนี้');
+  const f = path.join(__dirname, 'gate-times.json'), o = (() => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return {}; } })();
+  r.steps.forEach(s => { if (s.ok && s.sec >= 0 && s.part) o[s.k] = Math.max(1, s.sec); }); fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries(o).sort()), null, 1) + '\n'); console.log('เก็บเวลาของ ' + r.steps.length + ' ด่านแล้ว'); process.exit(0);
+}
+if (ARG.includes('--check')) {
+  if (dirty()) stop('มีไฟล์ที่แก้แล้วยังไม่ได้คอมมิต ผลที่มีจึงไม่ใช่ผลของไฟล์ตอนนี้');
+  const r = result(); if (!r) stop('งาน ' + sha.slice(0, 7) + ' ยังไม่มีผลด่าน รัน node tools/gate-cloud.js ก่อน'); if (!mainOk()) stop('main เดินหน้าไปแล้วหลังตรวจ ต้องรวมงานล่าสุดเข้ามาแล้วตรวจใหม่'); process.exit(show(r));
+}
+if (!ARG.includes('--wait')) {
+  if (dirty()) stop('มีไฟล์ที่แก้แล้วยังไม่ได้คอมมิต คอมมิตก่อน เพราะเครื่องของ GitHub เห็นเฉพาะงานที่คอมมิตแล้ว');
+  if (!fs.existsSync(path.join(REPO, '.github/workflows/gate.yml'))) stop('สาขานี้ยังไม่มี .github/workflows/gate.yml รวมงานรอบ 279 เข้ามาก่อน');
+  if (!mainOk()) stop('main เดินหน้าไปแล้ว รวม origin/main เข้ามาก่อนแล้วค่อยตรวจ ไม่อย่างนั้นด่านสุดท้ายตกแน่');
+  const old = result(); if (old && !ARG.includes('--again')) { console.log('งานนี้เคยตรวจแล้ว'); process.exit(show(old)); }
+  const pc = cp.spawnSync(process.execPath, ['tools/precheck.js'], { cwd: REPO, encoding: 'utf8', timeout: 300000, maxBuffer: 64 * 1024 * 1024 }); if (pc.status !== 0) { console.log(((pc.stdout || '') + (pc.stderr || '')).split('\n').filter(l => /ตก|ไม่ผ่าน|rror/.test(l)).slice(0, 12).map(l => l.slice(0, 260)).join('\n')); stop('ตัวเช็คเร็ว precheck.js ไม่ผ่าน แก้ก่อน (กฎเหล็กข้อ 14)'); }
+  try { git(['push', '-q', 'origin', 'HEAD:refs/heads/' + tmpRef]); } catch (e) { stop('ส่งงานขึ้น GitHub ไม่ได้ ' + String((e && e.stderr) || e).split('\n')[0].slice(0, 200)); }
+  console.log('ส่งแล้ว รหัสงาน ' + sha.slice(0, 7)); if (ARG.includes('--go')) process.exit(0);
+}
+const t0 = Date.now(), had = ARG.includes('--again') ? (result() || {}).run : null;
+for (;;) { const r = result(); if (r && !(had && r.run === had)) process.exit(show(r)); if (Date.now() - t0 > MAXW) break; sleep(20000); }
+console.log('ยังไม่เสร็จ รัน node tools/gate-cloud.js --wait เพื่อรอต่อ'); process.exit(2);
