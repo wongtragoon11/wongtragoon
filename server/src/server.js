@@ -80,19 +80,20 @@ function createServer(opt) {
     };
     return c;
   }
-  let tick, lazyT; S.tickT = Date.now(); // tickT รอบ 278: เวลาที่ตัวส่งเป็นชุดเดินล่าสุด ตัวกัน send_on ดู หยุดเมื่อไรเรียก rearm ตั้งใหม่
+  let tick, lazyT, beat; // tickT beatT รอบ 278: เวลาที่ตัวส่งเป็นชุดและตัวตรวจว่าเครื่องผู้เล่นยังอยู่เดินล่าสุด ตัวกัน send_on ดู หยุดเมื่อไรเรียก rearm ตั้งใหม่
+  S.unarm = () => { clearInterval(tick); clearInterval(lazyT); clearInterval(beat); };
   S.rearm = () => {
-    clearInterval(tick); clearInterval(lazyT); S.tickT = Date.now();
+    S.unarm(); S.tickT = S.beatT = Date.now();
     tick = setInterval(() => { S.tickT = Date.now(); if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); }, o.flushMs);
     lazyT = setInterval(() => { if (!S.idle.size) return; const d = S.idle; S.idle = new Set(); timed('flush', () => { for (const c of d) if (c.lazy.length) flush(c); }); }, o.lazyMs);
+    beat = setInterval(() => {
+      const now = Date.now(); S.beatT = now; costRoll(now);
+      for (const c of S.conns) {
+        if (now - c.pong > 65000 || (!c.auth && now - c.t0 > 20000)) { try { c.ws.terminate(); } catch (e) { } continue; }
+        try { c.ws.ping(); } catch (e) { }
+      }
+    }, 20000);
   }; S.rearm();
-  const beat = setInterval(() => {
-    const now = Date.now(); costRoll(now);
-    for (const c of S.conns) {
-      if (now - c.pong > 65000 || (!c.auth && now - c.t0 > 20000)) { try { c.ws.terminate(); } catch (e) { } continue; }
-      try { c.ws.ping(); } catch (e) { }
-    }
-  }, 20000);
 
   const ok = (c, i, json) => c.push('{"i":' + i + ',"r":' + json + '}', true);
   const fail = (c, i, e) => c.push('{"i":' + i + ',"e":' + JSON.stringify(e.code || 'error') + ',"m":' + JSON.stringify(String(e.message || '')) + '}', true);
@@ -236,7 +237,7 @@ function createServer(opt) {
     o, engine, store, rules, verifier, server, status, S,
     listen() { return new Promise((res, rej) => { server.once('error', rej); server.listen(o.port, o.host, () => { server.removeListener('error', rej); res(server.address().port); }); }); },
     close() {
-      S.closed = true; clearInterval(tick); clearInterval(lazyT); clearInterval(beat);
+      S.closed = true; S.unarm();
       return new Promise(res => {
         for (const c of [...S.conns]) { try { c.ws.close(1012, 'restart'); } catch (e) { } }
         setTimeout(() => { for (const c of [...S.conns]) { try { c.ws.terminate(); } catch (e) { } } server.close(() => { try { store.close(); } catch (e) { } res(); }); if (server.closeAllConnections) server.closeAllConnections(); }, 150);

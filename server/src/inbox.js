@@ -30,7 +30,7 @@ function start(srv, dir, rulesFile, pushId, o) {
     try { fs.writeFileSync(OUT + '.tmp', JSON.stringify(r)); fs.renameSync(OUT + '.tmp', OUT); } catch (e) { }
     opt.log('ประกาศจากเครื่องเซิร์ฟเวอร์', err || 'ส่งแล้ว', 'เครื่องที่ต่ออยู่', r.conns);
   };
-  const iv = setInterval(() => { try { tick(); } catch (e) { opt.log('ช่องประกาศผิดพลาด', String(e && e.message || e)); } }, opt.every); iv.unref();
-  srv.S.inbox = st; return { stop: () => clearInterval(iv), tick, st };
+  let iv; st.every = opt.every; st.unarm = () => clearInterval(iv); st.arm = () => { clearInterval(iv); st.at = Date.now(); iv = setInterval(() => { st.at = Date.now(); try { tick(); } catch (e) { opt.log('ช่องประกาศผิดพลาด', String(e && e.message || e)); } }, opt.every); iv.unref(); }; st.arm(); // รอบ 278: ตัวกัน say_on เรียก arm เมื่อหยุดเดิน
+  srv.S.inbox = st; return { stop: st.unarm, tick, st };
 }
 module.exports = { start, check, OLD };

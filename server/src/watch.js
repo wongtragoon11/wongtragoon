@@ -140,7 +140,7 @@ function start(srv, o) {
   try { w.gc = new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.duration > 50) w.onSlow('gc', '', e.duration); }); w.gc.observe({ entryTypes: ['gc'] }); } catch (e) { w.gc = null; }
   if (srv.store.q) srv.store.q.onSlow = ms => { try { w.onSlow('commit', '', ms); } catch (e) { w.st.bad++; } };
   srv.S.watch = w; w.ready = new Promise(r => setTimeout(() => w.baseline().catch(e => { w.st.bad++; w.o.log('ตัวตรวจอ่านรายงานเดิมไม่ได้', String(e && e.message || e)); w.base = w.o.now(); }).finally(r), w.o.wait === undefined ? 3000 : w.o.wait).unref());
-  let iv; w.rearm = () => { clearInterval(iv); w.st.last = w.o.now(); iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref(); }; w.rearm(); // รอบ 278: ตัวกัน watch_on เรียกตั้งใหม่เมื่อหยุดเดิน
+  let iv; w.unarm = () => clearInterval(iv); w.rearm = () => { clearInterval(iv); w.st.last = w.o.now(); iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref(); }; w.rearm(); // รอบ 278: ตัวกัน watch_on เรียกตั้งใหม่เมื่อหยุดเดิน
   w.stop = () => { clearInterval(iv); if (w.h) w.h.disable(); if (w.gc) w.gc.disconnect(); }; return w;
 }
 // ค่าที่อ่านจากไฟล์กฎ: ใครคือผู้บงการ และมีช่องอะไรบ้าง

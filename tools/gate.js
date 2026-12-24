@@ -103,7 +103,8 @@ function runStep(i) {
   const out = (r.stdout || '') + (r.stderr || ''), file = path.join(LOG, 'gate-' + (i + 1) + '.log');
   fs.writeFileSync(file, out);
   let ok = false; try { ok = r.status === 0 && !r.error && s[2](out) === true; } catch (e) { ok = false; }
-  const why = ok ? '' : 'รหัสออก ' + r.status + (r.error ? ' ' + r.error.message : ''), sec = Math.round((Date.now() - t0) / 1000);
+  const mon = /^สมุดเงินผิดกติกา [^\n]*/m.exec(out); if (mon) ok = false; // รอบ 278: เงินที่เกมเปลี่ยนจริงระหว่างชุดทดสอบไหนก็ตาม ไม่ตรงกับที่เซิร์ฟเวอร์คิด = ด่านนั้นไม่ผ่าน
+  const why = ok ? '' : (mon ? mon[0].slice(0, 240) + ' ' : '') + 'รหัสออก ' + r.status + (r.error ? ' ' + r.error.message : ''), sec = Math.round((Date.now() - t0) / 1000);
   const lines = ok ? [] : out.split('\n').filter(l => /ไม่ผ่าน|ตก |ผิด|error|Error|CRASH/.test(l)).slice(0, 12).map(l => l.slice(0, 300));
   console.log((ok ? 'ผ่าน    ' : 'ไม่ผ่าน ') + 'ด่าน ' + (i + 1) + ' ' + s[0] + ' ใช้เวลา ' + sec + ' วินาที' + (ok ? '' : ' (' + why + ') ดูผลที่ ' + file));
   if (!ok) console.log(lines.map(l => '     ' + l).join('\n'));

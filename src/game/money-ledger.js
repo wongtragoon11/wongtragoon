@@ -12,14 +12,15 @@
    รูปของก้อนในเซฟ S.led278: 1|รอบเปิดเกม|รุ่นเกม|ยอดตั้งต้น 7 กระเป๋า|เลขรายการล่าสุด|ยอดหลังรายการล่าสุด|รายการ;รายการ แล้วต่อด้วย ~ ก้อนของรอบก่อนหน้าไม่เกิน 3 ก้อน
    หนึ่งรายการ: เลข:รหัส,ค่า:กระเป๋า+จำนวน_กระเป๋า-จำนวน:จำนวนครั้งที่รวม */
 const MLF=['coin','gold','sm','sh','sx'],MLN=['เหรียญทอง','หินต่ำ','หินกลาง','หินสูง','หินสุดยอด','อีแปะ','บาท'],MLA=new Set(['pkc','pkg','pwkc','pwkg','luck']),MLCAP=150,MLKEEP=45000,MLRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|[^|~"\\]{13,240}\|\d{1,12}\|[^|~"\\]{13,240}\|[^|~"\\]*$/;
-const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:''},MLS=[];window.__ML278=ML;
+const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:'',w:[0,0,0,0,0,0,0]},MLS=[];window.__ML278=ML;
 const mlOk=v=>typeof v==='number'&&v>=0&&v<1e300;/* NaN และ Infinity ไม่ผ่าน */
 const mlRd=()=>{const z=v=>v==null?0:v,o=S.rj200,m=S.mw,w=q=>q&&typeof q==='object'&&!Array.isArray(q)?z(q.cash):null;return[z(S.coin),z(S.gold),z(S.sm),z(S.sh),z(S.sx),w(o),w(m)]};/* null = ยังไม่มีกระเป๋านั้น */
+const mlHas=i=>{const o=i<5?S:i===5?S.rj200:S.mw;return !!o&&typeof o==='object'&&mlOk(o[i<5?MLF[i]:'cash'])};/* กระเป๋านี้มียอดจริงอยู่ในเซฟ ไม่ใช่ช่องว่างที่นับเป็น 0 */
 const mlPut=(i,v)=>{if(i<5)S[MLF[i]]=v;else{const o=i===5?S.rj200:S.mw;if(o&&typeof o==='object')o.cash=v}};
 const mlWhy=w=>{let t='';try{t=String(typeof w==='function'?w():w)}catch(e){ML.err++}t=t.replace(/[^A-Za-z0-9_.,@#+-]/g,'').slice(0,220);return /^[a-z][a-z0-9]{1,7}(,|$)/.test(t)?t:'zz'};
 const mlCode=w=>w.split(',')[0];
 /* จดหนึ่งรายการจากส่วนต่างของยอดก่อนและหลัง คืนจำนวนกระเป๋าที่เปลี่ยน */
-function mlRec(why){const a=mlRd(),d=[];let w='';for(let i=0;i<7;i++){let v=a[i];if(v===null||v===ML.b[i])continue;
+function mlRec(why){const a=mlRd(),d=[];let w='';for(let i=0;i<7;i++){let v=a[i];if(!ML.w[i]&&mlHas(i))ML.w[i]=1;if(v===null||v===ML.b[i])continue;
   if(!mlOk(v)){const neg=typeof v==='number'&&v<0&&v>-1e300,g=neg?0:ML.b[i];w=w||mlWhy(why);mlPut(i,g);ML.fix++;try{bugLog('สมุดบัญชีเงิน','ยอด'+MLN[i]+(neg?'ติดลบ ปรับเป็น 0':'เสีย คืนเป็นยอดล่าสุดที่ถูกต้อง')+' รายการ '+mlCode(w))}catch(e){}v=g;if(v===ML.b[i])continue}
   d.push([i,v-ML.b[i]]);ML.b[i]=v}
  if(!d.length)return 0;w=w||mlWhy(why);d.forEach(x=>{ML.s[x[0]]+=x[1]});ML.rec++;ML.last=w;if(w==='zz'){ML.unk++;ML.lastX=d.map(x=>MLN[x[0]]).join(' ')}
@@ -29,7 +30,7 @@ function mlRec(why){const a=mlRd(),d=[];let w='';for(let i=0;i<7;i++){let v=a[i]
 const mlExt=()=>{const g=S.giftSeen,L=g&&typeof g==='object'?Object.keys(g):[],nw=ML.seen?L.filter(k=>!ML.seen.has(k)):[];ML.seen=new Set(L);if(nw.length)return 'gift,'+nw.slice(-8).join('.');try{if(isGM())return 'gm'}catch(e){}return 'zz'};
 function mlSync(){if(ML.on)mlRec(MLS.length?MLS[MLS.length-1]:mlExt)}
 function mny(why,fn){if(!ML.on)return fn();try{mlSync()}catch(e){ML.err++}MLS.push(why);try{return fn()}finally{MLS.pop();try{mlRec(why)}catch(e){ML.err++}}}
-const mnyGood=i=>ML.on&&mlOk(ML.b[i])?ML.b[i]:null;/* ยอดล่าสุดที่ถูกต้องของกระเป๋าที่ i ใช้กู้ค่าเสีย สมุดบัญชียังไม่เปิดคืน null */
+const mnyGood=i=>ML.on&&ML.w[i]&&mlOk(ML.b[i])?ML.b[i]:null;/* ยอดล่าสุดที่ถูกต้องของกระเป๋าที่ i ใช้กู้ค่าเสีย สมุดบัญชียังไม่เปิด หรือไม่เคยเห็นยอดจริงของกระเป๋านี้ คืน null */
 /* เซิร์ฟเวอร์ยืนยันรับเซฟเลขไหนแล้ว (__CSYNC.sv) = ได้รับทุกรายการที่ติดไปกับเซฟนั้น ไม่มีตัวซิงก์ (เล่นไม่ออนไลน์) ถือว่ารับแล้ว */
 const mlAck=()=>{const C=window.__CSYNC,s=C?(+C.sv||0):Infinity;ML.sv.forEach(x=>{if(x[0]<=s){if(x[1]>ML.ak)ML.ak=x[1];if(!ML.pa)ML.pa=Date.now()}})};
 function mlTrim(){mlAck();const now=Date.now(),Q=ML.q;if(ML.prev.length&&ML.pa&&now-ML.pa>MLKEEP)ML.prev=[];while(Q.length>1&&Q[0].n<=ML.ak&&(now-Q[0].t>MLKEEP||Q.length>MLCAP))Q.shift();
@@ -43,7 +44,7 @@ function mlBoot(re){const old=typeof S.led278==='string'?S.led278.split('~').fil
  const raw=[S.coin,S.gold,S.sm,S.sh,S.sx];raw.forEach((v,i)=>{if(mlOk(v))return;const g=re&&mlOk(ML.b[i])?ML.b[i]:lb&&lb.length===7&&mlOk(lb[i])?lb[i]:0;S[MLF[i]]=g;if(g>0){ML.fix++;try{bugLog('สมุดบัญชีเงิน','เปิดเกมแล้วยอด'+MLN[i]+'เสีย คืนจากยอดล่าสุดในสมุดบัญชี')}catch(e){}}});
  try{ML.bld=String(+((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||'')}catch(e){ML.bld=''}
  const a=mlRd().map((v,i)=>v===null?0:mlOk(v)?v:(re&&mlOk(ML.b[i])?ML.b[i]:0));
- ML.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');ML.op=a.slice();ML.b=a.slice();ML.s=[0,0,0,0,0,0,0];ML.n=0;ML.sl=0;ML.q=[];ML.sv=[];ML.ak=0;ML.pa=0;ML.prev=old;ML.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);ML.on=1;ML.t0=Date.now();if(re)ML.re++}
+ ML.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');ML.op=a.slice();ML.b=a.slice();ML.s=[0,0,0,0,0,0,0];ML.n=0;ML.sl=0;ML.q=[];ML.sv=[];ML.ak=0;ML.pa=0;ML.prev=old;ML.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);ML.on=1;ML.t0=Date.now();if(re)ML.re++;for(let i=0;i<7;i++)if(mlHas(i))ML.w[i]=1}
 const mlTimer=()=>{try{clearInterval(ML.iv)}catch(e){}ML.tick=Date.now();ML.iv=setInterval(()=>{ML.tick=Date.now();try{mlSync()}catch(e){ML.err++}},1000)};
 /* ===== ทะเบียนตัวกันและตัวซ่อมของระบบที่เซิร์ฟเวอร์ตัดสิน (ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย") =====
    grd({id,n,chk,fix,off}) chk คืนข้อความว่างเมื่อปกติ คืนข้อความเมื่อเสีย / fix ซ่อม แล้วระบบตรวจซ้ำเองว่าหายจริง / off (ไม่มีก็ได้) ปิดระบบนั้นอย่างปลอดภัยเมื่อซ่อมไม่หาย 3 ครั้งติดกัน เกมเล่นต่อได้
@@ -59,7 +60,7 @@ CHK.push(()=>{const o=[];try{if(GDL.badReg)o.push('ตัวกันตัว�
 
 //#endregion [game 000185]
 
-//#region [game 002830] รอบ 278: เปิดสมุดบัญชีเงินหลังเกมตั้งค่าเสร็จ และตัวกันตัวซ่อม 5 ตัวของสมุดบัญชี
+//#region [game 002850] รอบ 278: เปิดสมุดบัญชีเงินหลังเกมตั้งค่าเสร็จ และตัวกันตัวซ่อม 5 ตัวของสมุดบัญชี
 /* ต้องเป็นส่วนท้ายของเกม: ค่าเงินที่ระบบอื่นตั้งตอนเริ่ม (เงินตั้งต้น เติมช่องให้เซฟเก่า) นับเป็นยอดตั้งต้น ไม่ใช่รายการ */
 try{mlBoot(0);mlTimer()}catch(e){ML.err++;ML.on=0;try{bugLog('สมุดบัญชีเงิน','เปิดไม่สำเร็จ '+((e&&e.message)||e))}catch(x){}}
 {const tol=v=>1e-6+Math.abs(v)*1e-9,N='สมุดบัญชีเงิน',off=()=>{ML.on=0;try{clearInterval(ML.iv)}catch(e){}};let lastG=Date.now();
@@ -71,4 +72,4 @@ try{mlBoot(0);mlTimer()}catch(e){ML.err++;ML.on=0;try{bugLog('สมุดบั
  grd({id:'led_wal',n:N,chk:()=>{const a=mlRd(),i=a.findIndex(v=>v!==null&&!mlOk(v));return i<0?'':'ยอด'+MLN[i]+'ไม่ใช่ตัวเลขที่ถูกต้อง'},fix:()=>{if(ML.on)mlRec('zf');else mlRd().forEach((v,i)=>{if(v!==null&&!mlOk(v))mlPut(i,0)})}});
  let uk=0,ukT=0;CHK.push(()=>{const o=[];try{const now=Date.now();if(ML.unk>uk){uk=ML.unk;ukT=now}if(ukT&&now-ukT<1800000)o.push(N+': เงินเปลี่ยนโดยไม่บอกที่มา ('+ML.lastX+')');if(ML.err>5)o.push(N+': ผิดพลาดสะสม '+ML.err+' ครั้ง');if(ML.cut>0)o.push(N+': รายการล้นจนต้องรวม')}catch(e){o.push(N+': ตัวตรวจพัง')}return o})}
 
-//#endregion [game 002830]
+//#endregion [game 002850]

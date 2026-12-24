@@ -15,18 +15,25 @@ const BASE = 'https://th.test', MODE = process.env.IPO_TH || '';
 const MARK = /const TH267_URL='[^']*';\/\*ipo-th267\*\//; // จุดตั้งที่อยู่เซิร์ฟเวอร์ไทยในไฟล์เกม (ว่าง หรือที่อยู่จริง) ชุดทดสอบแทนด้วยที่อยู่เซิร์ฟเวอร์ทดสอบเสมอ ไม่แตะเซิร์ฟเวอร์จริง
 const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/');
 
+// รอบ 278: เปิดสมุดบัญชีเงินของเซิร์ฟเวอร์ในทุกชุดทดสอบ เกมจริงเล่นจริงเปลี่ยนเงินเมื่อไร เซิร์ฟเวอร์คิดเทียบทุกรายการ ผิดกติกา = พิมพ์บรรทัด สมุดเงินผิดกติกา แล้วด่านตก (tools/gate.js)
+// ไม่นับ: gm เงินที่ชุดทดสอบตั้งเอง ext เงินที่เปลี่ยนนอก ev  open fork cut late ชุดทดสอบสลับเซฟ  step day lim once ชุดทดสอบตั้งขั้น เลื่อนนาฬิกา หรือล้างของรายวันเอง
+const MSKIP = /:(gm|ext|open|opn-|fork|cut|step|day|lim|once)$/;
+function money(H, th) {
+  if (process.env.IPO_MONEY === '0') return; try { th.money = require(path.join(REPO, 'server', 'src', 'money.js')).start(th, { file: null, every: 250, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[เงิน]', ...a); } }); } catch (e) { console.log('สมุดเงินผิดกติกา 1 เปิดไม่ได้ ' + (e && e.message)); return; }
+  process.on('exit', () => { try { const M = th.money; if (!M.on) return; for (let i = 0; i < 200 && M.Q.length; i++) M.tick(); const s = M.status(), B = s.by.filter(x => !MSKIP.test(x[0])), n = B.reduce((a, x) => a + x[1], 0) + s.form + s.err; if (s.n) console.log('สมุดเงิน ' + s.uid + ' คน ' + s.n + ' รายการ'); if (n) { const L = M.db.prepare("SELECT w,d,r,c FROM led WHERE r NOT IN ('','gm','ext','open','opn-','fork','cut','step','day','lim','once') LIMIT 12").all(); console.log('สมุดเงินผิดกติกา ' + n + ' ' + JSON.stringify({ B, form: s.form, err: s.err, e: M.lastE, L })); } } catch (e) { console.log('สมุดเงินผิดกติกา 1 สรุปไม่ได้ ' + (e && e.message)); } });
+}
 async function boot(H) {
   const th = createServer({ port: 0, testAuth: true, dataFile: process.env.IPO_TH_DB || null, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[th]', ...a); } });
   th.port = await th.listen(); th.denials = [];
   const hub = H.hub;
   th.engine.onDeny = (auth, what, at, why) => { th.denials.push({ uid: auth && auth.uid, what, at, why }); if (th.denials.length > 500) th.denials.shift(); if (process.env.IPO_TH_LOG) console.log('[th] ปฏิเสธ', what, at, why || '', auth && auth.uid); };
-  if (MODE === '2') return th; // โหมด 2: ฐานข้อมูลจำลองของ Firebase ยังเป็นของจริงสำหรับเครื่องที่ไม่ได้ใช้เซิร์ฟเวอร์ไทย (ทางสำรอง) จึงไม่ต่อสายข้าม
+  if (MODE === '2') { money(H, th); return th; } // โหมด 2: ฐานข้อมูลจำลองของ Firebase ยังเป็นของจริงสำหรับเครื่องที่ไม่ได้ใช้เซิร์ฟเวอร์ไทย (ทางสำรอง) จึงไม่ต่อสายข้าม
   // โหมด 1: ชุดทดสอบเดิมบางชุดอ่านหรือเขียนฐานข้อมูลจำลองตรงๆ: ต่อไปที่เซิร์ฟเวอร์ไทยแทน (เขียนแบบผู้ดูแลระบบ ไม่ผ่านกฎ เหมือนตัวจำลองเดิม)
   hub.getAt = p => { const v = H.th.store.get(parsePath(norm(p))); return v === null ? null : JSON.parse(JSON.stringify(v)); };
   hub.write = (ops, page) => { H.th.engine.write(null, ops.map(o => ({ p: norm(o[0]), v: o[1] })), { admin: true }); hub.writes++; };
   Object.defineProperty(hub, 'root', { configurable: true, get() { return H.th.store.get([]) || {}; }, set() { } });
   th.engine.onWrite = ops => { const t = Date.now(); for (const op of ops) hub.wlog.push([t, op.p.join('/')]); if (hub.wlog.length > 20000) hub.wlog.splice(0, 5000); };
-  return th;
+  money(H, th); return th;
 }
 const marked = s => s.split(MARK).length === 2, SET = 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/', ownSel = s => typeof s === 'string' && s.includes(SET);
 function html(s) { if (!marked(s)) { if (MODE === '2') throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s; } return s.replace(MARK, SET); }

@@ -107,7 +107,7 @@ class Crowd {
 }
 function start(srv, o) {
   const w = new Crowd(srv, o); srv.S.crowd = w; if (w.o.dir) fs.mkdirSync(w.o.dir, { recursive: true, mode: 0o700 });
-  const iv = setInterval(() => { try { w.tick(); } catch (e) { w.o.log('ทางเข้าของบอทผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref();
+  let iv; w.unarm = () => clearInterval(iv); w.arm = () => { clearInterval(iv); w.at = Date.now(); iv = setInterval(() => { w.at = Date.now(); try { w.tick(); } catch (e) { w.o.log('ทางเข้าของบอทผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref(); }; w.arm(); // รอบ 278: ตัวกัน bot_on เรียก arm เมื่อหยุดเดิน (หยุดระหว่างมีบอท = ไม่มีใครเอาบอทออกตอนผู้เล่นหน่วง)
   // บริการเริ่มใหม่ระหว่างที่บอทอยู่: เซฟของบอทค้างบนดิสก์ เก็บกวาดให้ตอนเปิด
   const t = setTimeout(() => { if (!w.p && srv.S.inbox && srv.S.inbox.drop) srv.S.inbox.drop(WORD); if (!w.p && !w.cleaning) w.cleaning = w.count().then(n => (n ? w.clean().then(k => w.o.log('ลบข้อมูลของบอทที่ค้างจากก่อนเริ่มบริการใหม่', k, 'รายการ')) : 0)).catch(() => { }).finally(() => { w.cleaning = null; }); }, w.o.boot === undefined ? 20000 : w.o.boot); t.unref();
   w.stop = () => { clearInterval(iv); clearTimeout(t); w.stopMeter(); }; return w;
