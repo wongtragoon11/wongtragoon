@@ -61,14 +61,14 @@
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r290/t_vpri290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json",
-  "tools/tests-r209/r287/t_duel287.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798122183294,
+ "t": 1798122366865,
  "branch": "round292",
- "sha": "cb5dd76ece74"
+ "sha": "2c513fcb260a"
 }
