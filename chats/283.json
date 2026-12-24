@@ -33,6 +33,7 @@
   "server/test/t_money278.js",
   "server/test/t_seal283.js",
   "server/test/t_side283.js",
+  "server/test/t_srv267.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/game-core.js",
@@ -58,6 +59,7 @@
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trainSystem.js",
+  "thai-db.js",
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/itemscan.js",
@@ -68,11 +70,10 @@
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r278/t_pass278.js",
-  "tools/testwords-allow.json",
-  "server/test/t_srv267.js",
-  "thai-db.js"
+  "tools/tests-r209/r283/t_storm283.js",
+  "tools/testwords-allow.json"
  ],
- "t": 1798103428086,
+ "t": 1798103563783,
  "branch": "round283",
- "sha": "7ddb16538359"
+ "sha": "c77ff2632333"
 }
