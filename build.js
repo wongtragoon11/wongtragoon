@@ -166,6 +166,10 @@ const why = (() => {
   return L[0];
 })();
 const whyIn = () => { const m = /<meta name="ipo-why" content="([^"]*)">\n<meta name="ipo-build" /.exec(html.slice(0, 4000).toString('utf8')); return m ? m[1] : null; };
+/* รอบ 301: ที่อยู่เซิร์ฟเวอร์ที่หัว index.html (บรรทัดถัดจากเลขรุ่น) สคริปต์ต้นหน้าใช้ส่งสัญญาณว่าหน้านี้เริ่มโหลดแล้ว ก่อนที่ตัวเริ่มเกมท้ายไฟล์จะโหลดถึง
+   คัดจากจุดตั้งเดียวในตัวเริ่มเกม (บรรทัดที่ลงท้ายด้วยเครื่องหมาย ipo-th267) ห้ามแก้ที่ index.html ตรงๆ ไม่ตรงกัน --check ไม่ผ่าน ตัวเริ่มเกมไม่มีจุดตั้ง (ไฟล์ทดสอบของตัวประกอบร่าง) = ไม่ทำอะไร */
+const thSrc = () => { const m = /const TH267_URL='([A-Za-z0-9:\/.-]*)';\/\*ipo-th267\*\//.exec(built.loader ? built.loader.text : ''); return m ? m[1] : null; };
+const thIn = () => { const m = /<meta name="ipo-build" content="\d+">\n<meta name="ipo-th" content="([^"]*)">/.exec(html.slice(0, 4000).toString('latin1')); return m ? m[1] : null; };
 
 /* ---------- 6) เทียบกับ index.html ---------- */
 let html = fs.readFileSync(abs(INDEX));
@@ -210,6 +214,7 @@ if (CHECK) {
     if (state && state[b] && state[b].sha256 !== sha(cur[b])) { bad++; console.error('ไม่ตรง: บล็อก ' + b + ' ใน index.html ไม่ใช่ผลของการประกอบร่างครั้งล่าสุด (มีคนแก้ index.html ตรงๆ หรือยังไม่ได้รัน node build.js)'); }
   }
   if (whyIn() !== why) { bad++; console.error('ไม่ตรง: เหตุผลของการอัปเดตที่หัว index.html ไม่ตรงกับ ' + WHYF + ' รัน node build.js'); } else ok('เหตุผลของการอัปเดต: ' + why);
+  if (thSrc() !== null) { if (thIn() !== thSrc()) { bad++; console.error('ไม่ตรง: ที่อยู่เซิร์ฟเวอร์ที่หัว index.html ไม่ตรงกับจุดตั้งในตัวเริ่มเกม รัน node build.js'); } else ok('ที่อยู่เซิร์ฟเวอร์ที่หัว index.html ตรงกับจุดตั้งในตัวเริ่มเกม'); }
   if (!state) { bad++; console.error('ไม่พบ ' + STATE); }
   if (fs.existsSync(abs(TOC)) && fs.readFileSync(abs(TOC), 'utf8') !== tocText()) console.log('หมายเหตุ: ' + TOC + ' ยังไม่ตรงกับไฟล์ย่อย รัน node build.js เพื่อสร้างใหม่');
   ok('ไฟล์หวงห้าม ' + LOCKED.length + ' ไฟล์ ลายนิ้วมือตรง / FILE_MAP.md มีชื่อไฟล์ครบ ' + new Set(mustList).size + ' ไฟล์ / ไวยากรณ์ทุกส่วนถูกต้อง');
@@ -244,6 +249,12 @@ if (whyIn() !== why) { // เหตุผลใหม่: เอาบรรท�
   h = html.slice(0, 4000).toString('latin1'); const at = h.indexOf('<meta name="ipo-build" '); if (at < 0) die(1, 'หา meta ipo-build ใน index.html ไม่เจอ');
   html = Buffer.concat([html.slice(0, at), Buffer.from('<meta name="ipo-why" content="' + why + '">\n', 'utf8'), html.slice(at)]); if (whyIn() !== why) die(1, 'ใส่เหตุผลของการอัปเดตไม่สำเร็จ ไม่ได้เขียนไฟล์');
   const tmp = abs(INDEX + '.tmp-build'); fs.writeFileSync(tmp, html); fs.renameSync(tmp, abs(INDEX)); console.log('ใส่เหตุผลของการอัปเดตแล้ว: ' + why);
+}
+if (thSrc() !== null && thIn() !== thSrc()) { // รอบ 301: เอาบรรทัดเดิมออกแล้วใส่บรรทัดใหม่ถัดจากเลขรุ่น
+  let h = html.slice(0, 4000).toString('latin1'); const old = /<meta name="ipo-th" [^>]*>\n?/.exec(h); if (old) html = Buffer.concat([html.slice(0, old.index), html.slice(old.index + old[0].length)]);
+  h = html.slice(0, 4000).toString('latin1'); const m = /<meta name="ipo-build" content="\d+">\n/.exec(h); if (!m) die(1, 'หา meta ipo-build ใน index.html ไม่เจอ');
+  html = Buffer.concat([html.slice(0, m.index + m[0].length), Buffer.from('<meta name="ipo-th" content="' + thSrc() + '">\n'), html.slice(m.index + m[0].length)]); if (thIn() !== thSrc()) die(1, 'ใส่ที่อยู่เซิร์ฟเวอร์ที่หัว index.html ไม่สำเร็จ ไม่ได้เขียนไฟล์');
+  const tmp = abs(INDEX + '.tmp-build'); fs.writeFileSync(tmp, html); fs.renameSync(tmp, abs(INDEX)); console.log('ใส่ที่อยู่เซิร์ฟเวอร์ที่หัว index.html แล้ว');
 }
 const st2 = { _note: 'สถานะการประกอบร่างครั้งล่าสุด สร้างโดย build.js ห้ามแก้ด้วยมือ ใช้กันการแก้ index.html ตรงๆ แล้วถูกเขียนทับ', ipoBuild: meta() };
 for (const b of BLOCKS) st2[b] = { sha256: sha(neu[b]), bytes: neu[b].length, chars: built[b].text.length, parts: built[b].list.length };

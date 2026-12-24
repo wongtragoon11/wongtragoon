@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232 เพิ่มข้อ 27 ถึง 31 ของช่องส่วนตัวในรอบ 239 ข้อ 32 ถึง 34 เหตุผลของการอัปเดตในรอบ 279) ไม่ได้ถูกโหลดโดยตัวเกม
+/* ชุดทดสอบของไฟล์หลักประกอบร่าง build.js (รอบ 232 เพิ่มข้อ 27 ถึง 31 ของช่องส่วนตัวในรอบ 239 ข้อ 32 ถึง 34 เหตุผลของการอัปเดตในรอบ 279 ข้อ 35 กับ 36 ที่อยู่เซิร์ฟเวอร์ที่หัวไฟล์ในรอบ 301) ไม่ได้ถูกโหลดโดยตัวเกม
    ใช้: node tools/build-tests/test-build.js   (ทำงานในโฟลเดอร์ชั่วคราว ไม่แตะไฟล์จริงในคลัง)
    ทุกข้อคัดลอกไฟล์ที่ต้องใช้ไปโฟลเดอร์ชั่วคราว แก้ตามสถานการณ์ แล้วดูว่า build.js ทำถูกไหม */
 'use strict';
@@ -88,6 +88,13 @@ T('32 เปลี่ยนเหตุผลอย่างเดียว: ต
 fresh(); let badWhy = []; for (const t of ['', 'สั้น', 'ก'.repeat(81), 'แก้ "เสียง" ของรถทุกคัน', 'แก้เสียง<b>ของรถ</b>', 'fix engine sound', 'เพราะแก้เสียงของรถทุกคัน', 'แก้เสียงรถ\nแก้เสียงเรือ']) { setWhy(t); const q = run(); if (q.code !== 1 || !/update-why\.txt/.test(q.out)) badWhy.push(t); }
 T('33 เหตุผลว่าง สั้นไป ยาวไป มีเครื่องหมายคำพูด มีแท็ก ไม่มีภาษาไทย ขึ้นต้นด้วยเพราะ หรือสองบรรทัด: หยุดทุกแบบ ไม่เขียน index.html', !badWhy.length && blocks().all === B0.all, JSON.stringify(badWhy));
 fresh(); fs.rmSync(P(WF)); r = run(); T('34 ไม่มีไฟล์เหตุผล: หยุด', r.code === 1 && /กฎเหล็กข้อ 26/.test(r.out) && blocks().all === B0.all, r.out);
+
+/* รอบ 301 ที่อยู่เซิร์ฟเวอร์ที่หัวไฟล์เกม (สคริปต์ต้นหน้าใช้) คัดจากจุดตั้งเดียวในตัวเริ่มเกม */
+{ const all0 = B0.all, TH = /<meta name="ipo-th" content="([^"]*)">\n/, src = (/const TH267_URL='([^']*)';\/\*ipo-th267\*\//.exec(B0.loader.toString()) || [])[1], cut = f => { const h = fs.readFileSync(P('index.html')), t = h.slice(0, 4000).toString('latin1'), m = TH.exec(t); fs.writeFileSync(P('index.html'), Buffer.concat([h.slice(0, m.index), Buffer.from(f(m[0])), h.slice(m.index + m[0].length)])); };
+  fresh(); cut(() => ''); const c1 = run('--check'); r = run(); hd = headOf(); const c2 = run('--check');
+  T('35 บรรทัดที่อยู่เซิร์ฟเวอร์หายจากหัวไฟล์: ตรวจฟ้อง ประกอบแล้วใส่คืนถัดจากเลขรุ่น ตรงกับจุดตั้งในตัวเริ่มเกม ไบต์อื่นไม่เปลี่ยน', !!src && c1.code === 1 && /ที่อยู่เซิร์ฟเวอร์ที่หัว index\.html ไม่ตรง/.test(c1.out) && r.code === 0 && new RegExp('<meta name="ipo-build" content="\\d{13}">\n<meta name="ipo-th" content="' + src.replace(/[.]/g, '\\.') + '">\n<meta name="viewport"').test(hd) && c2.code === 0 && blocks().all === all0, c1.out + r.out);
+  fresh(); cut(() => '<meta name="ipo-th" content="https://example.invalid">\n'); const c3 = run('--check'); r = run(); hd = headOf();
+  T('36 ที่อยู่ที่หัวไฟล์ถูกแก้ให้ต่างจากจุดตั้ง: ตรวจฟ้อง ประกอบแล้วกลับเป็นค่าจากจุดตั้ง มีบรรทัดเดียว', c3.code === 1 && r.code === 0 && hd.split('name="ipo-th"').length === 2 && !hd.includes('example.invalid') && blocks().all === all0 && /^<!DOCTYPE html>\n<html lang="th"><head><meta charset="utf-8">\n<meta name="ipo-why" content="[^"]+">\n<meta name="ipo-build" content="\d{13}">\n<meta name="ipo-th" /.test(hd), c3.out + r.out); }
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log('\nสรุป: ผ่าน ' + pass + ' ข้อ ตก ' + fail + ' ข้อ');
