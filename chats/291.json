@@ -2,6 +2,17 @@
  "r": "291",
  "doing": "ซ่อมทุกเรื่องที่ตัวตรวจฟ้องจากเครื่องผู้เล่นจริง (ผู้ติดตามยืนในน้ำ คฤหาสน์ไม่มีประตู สำนักซ้อน อาคารไม่มีเสียงผนัง ของที่ผู้เล่นสร้างไม่มีเสียง อสูรทับกัน คำเตือนเท็จตอนพับจอ) และตัวซ่อมของระบบเก่า 46 ส่วน ตามกฎเหล็กข้อ 30",
  "state": "on",
- "files": [],
- "t": 1798112665180
+ "files": [
+  "src/game/audio-engine.js",
+  "src/game/game-core.js",
+  "src/game/sect-npc-system.js",
+  "src/game/world-system.js",
+  "src/game/combat-system.js",
+  "src/game/item-economy-system.js",
+  "src/game/ui-manager.js",
+  "src/modern/systems/audioSystem.js"
+ ],
+ "t": 1798118362943,
+ "branch": "round291",
+ "sha": "cf46b0fb16cc"
 }
