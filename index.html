@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เข้าเกมเร็วขึ้น ชื่อบัญชีไม่หาย และเพิ่มสมุดบัญชีกันเงินผิด">
-<meta name="ipo-build" content="1798091629561">
+<meta name="ipo-build" content="1798091971754">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <style>
@@ -248,7 +248,7 @@ let bugSaveT=0;function bugLog(sys,msg,data){try{const e={t:Date.now(),s:String(
 const MLF=['coin','gold','sm','sh','sx'],MLN=['เหรียญทอง','หินต่ำ','หินกลาง','หินสูง','หินสุดยอด','อีแปะ','บาท'],MLA=new Set(['pkc','pkg','pwkc','pwkg','luck']),MLCAP=150,MLKEEP=45000,MLRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|[^|~"\\]{13,240}\|\d{1,12}\|[^|~"\\]{13,240}\|[^|~"\\]*$/;
 const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:'',w:[0,0,0,0,0,0,0]},MLS=[];PV9.__ML278=ML;
 const mlOk=v=>typeof v==='number'&&v>=0&&v<1e300;/* NaN และ Infinity ไม่ผ่าน */
-const mlRd=()=>{const z=v=>v==null?0:v,o=S.rj200,m=S.mw,w=q=>q&&typeof q==='object'&&!Array.isArray(q)?z(q.cash):null;return[z(S.coin),z(S.gold),z(S.sm),z(S.sh),z(S.sx),w(o),w(m)]};/* null = ยังไม่มีกระเป๋านั้น */
+const mlRd=()=>{const z=(v,i)=>v==null?(ML.w[i]?NaN:0):v,w=(q,i)=>q&&typeof q==='object'&&!Array.isArray(q)?z(q.cash,i):null;return[z(S.coin,0),z(S.gold,1),z(S.sm,2),z(S.sh,3),z(S.sx,4),w(S.rj200,5),w(S.mw,6)]};/* null = ยังไม่มีกระเป๋านั้น / ช่องที่เคยมียอดแล้วหายไป นับเป็นค่าเสีย ไม่ใช่ 0 จะได้คืนยอดเดิม */
 const mlHas=i=>{const o=i<5?S:i===5?S.rj200:S.mw;return !!o&&typeof o==='object'&&mlOk(o[i<5?MLF[i]:'cash'])};/* กระเป๋านี้มียอดจริงอยู่ในเซฟ ไม่ใช่ช่องว่างที่นับเป็น 0 */
 const mlPut=(i,v)=>{if(i<5)S[MLF[i]]=v;else{const o=i===5?S.rj200:S.mw;if(o&&typeof o==='object')o.cash=v}};
 const mlWhy=w=>{let t='';try{t=String(typeof w==='function'?w():w)}catch(e){ML.err++}t=t.replace(/[^A-Za-z0-9_.,@#+-]/g,'').slice(0,220);return /^[a-z][a-z0-9]{1,7}(,|$)/.test(t)?t:'zz'};
