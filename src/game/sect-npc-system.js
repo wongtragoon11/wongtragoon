@@ -733,9 +733,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  function foTick(){try{
   const p=S.ps,now=Date.now();if(!p||!FO.length){FS.mx=null;return}const z=zid();
   if(FS.mz!==z){FS.tr=[];FS.mz=z}if(S.x!==FS.mx||S.y!==FS.my){FS.mx=S.x;FS.my=S.y;FS.lm=now;FS.tr.push([S.x,S.y,z]);if(FS.tr.length>120)FS.tr.shift()}
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)freeTick(o,k,now,z)});
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m&&!(o.pin>now))freeTick(o,k,now,z)});
   if(!foCan())return;/* รอบ 206 207: ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ตามเข้าโลกมนุษย์ (โลกปัจจุบันและดาวเหรินเจียน) */const fx=S.x+DX[S.f],fy=S.y+DY[S.f];
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)return;
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m||o.pin>now)return;/* รอบ 295: pin = กำลังรับทัณฑ์ ยืนอยู่กับที่ */
    if(o.z!==z){o.mm+=120;if(o.mm>=900)foTp(o,(window.__DR186&&window.__DR186.fcode(o.z,z))||'door');return}
    const dm=Math.hypot(o.x-S.x,o.y-S.y);o.far=dm>28?o.far+120:0;if(o.far>=1500){foTp(o,'tpin');return}
    if(o.x===fx&&o.y===fy){const t=near(z,o.x,o.y,1,2,o);if(t&&!(t[0]===fx&&t[1]===fy)){o.px=o.x;o.py=o.y;o.x=t[0];o.y=t[1];o.w.x=t[0];o.w.y=t[1];try{if(window.__AUDFOL)window.__AUDFOL.step(o.x,o.y)}catch(e){}}return}/* หลบทางให้เจ้าสำนัก */
@@ -1074,7 +1074,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  Object.assign(window.__PSX,{master:()=>{if(FS.skip)return false;try{return masterMenu()}catch(e){return false}},
   talk:()=>{try{if(!FO.length||npcNear())return false;const z=zid(),o=FO.find(a=>a.z===z&&Math.hypot(a.x-S.x,a.y-S.y)<=4);if(!o)return false;NPC7.psfol(o.w);return true}catch(e){return false}},
   folPub:()=>{try{const p=S.ps;if(!p||!FO.length)return null;const z=zid(),fl=FO.slice(0,12).map(o=>{const n=npcByName(o.fn);return[o.fn,o.r,o.x,o.y,n?npcStep(n):0,String(o.z||z).slice(0,20),o.cmd&&o.cmd.m?String(o.cmd.m).slice(0,6):'fol']});return fl.length?{sn:p.name,fl}:null}catch(e){return null}},
-  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS});
+  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS,
+  /* รอบ 295 (B295-07): ตรึงผู้ติดตามชื่อ nm ไว้ที่จุดรับทัณฑ์ ต้องเรียกซ้ำภายใน 2.5 วินาทีไม่อย่างนั้นปล่อยเอง ย้ายทั้งข้อมูลและจุดในโลกพร้อมกัน เดิมย้ายแต่จุดในโลก ตัวตรวจจึงฟ้องว่าไม่ตรงข้อมูลแล้วสร้างสำนักใหม่ทุก 3 วินาทีตลอดทัณฑ์ */
+  pin:(nm,x,y,z)=>{const o=FO.find(a=>a.fn===nm);if(!o||!Number.isInteger(x)||!Number.isInteger(y))return false;o.pin=Date.now()+2500;o.x=o.w.x=x;o.y=o.w.y=y;if(z)o.z=o.w.z=z;o.far=0;o.mm=0;return true}});
  const chkForeign=()=>{const o=[],fs=SOLID.filter(s=>s.pso),ws=W.filter(w=>w.pso);
   if(fs.length>150)o.push('สำนักผู้อื่น: มี '+fs.length+' หลัง เกินกำหนด 150');if(fs.length!==ws.length)o.push('สำนักผู้อื่น: อาคาร '+fs.length+' ไม่ตรงป้าย '+ws.length);
   fs.forEach(s=>{if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0<0||s.y0<0)o.push('สำนักผู้อื่น: ขนาดผิดปกติ');const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('สำนักผู้อื่น: คร่อมหลายเขต '+s.n);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เสียงเท้าคนข้างๆ ดังครบทุกก้าว ผู้ติดตามไม่หายบนเขา และพลังรวมไม่ลดผิดๆ">
-<meta name="ipo-build" content="1798130050037">
+<meta name="ipo-build" content="1798132968368">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -9980,9 +9980,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  function foTick(){try{
   const p=S.ps,now=Date.now();if(!p||!FO.length){FS.mx=null;return}const z=zid();
   if(FS.mz!==z){FS.tr=[];FS.mz=z}if(S.x!==FS.mx||S.y!==FS.my){FS.mx=S.x;FS.my=S.y;FS.lm=now;FS.tr.push([S.x,S.y,z]);if(FS.tr.length>120)FS.tr.shift()}
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)freeTick(o,k,now,z)});
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m&&!(o.pin>now))freeTick(o,k,now,z)});
   if(!foCan())return;/* รอบ 206 207: ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ตามเข้าโลกมนุษย์ (โลกปัจจุบันและดาวเหรินเจียน) */const fx=S.x+DX[S.f],fy=S.y+DY[S.f];
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)return;
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m||o.pin>now)return;/* รอบ 295: pin = กำลังรับทัณฑ์ ยืนอยู่กับที่ */
    if(o.z!==z){o.mm+=120;if(o.mm>=900)foTp(o,(PV9.__DR186&&PV9.__DR186.fcode(o.z,z))||'door');return}
    const dm=Math.hypot(o.x-S.x,o.y-S.y);o.far=dm>28?o.far+120:0;if(o.far>=1500){foTp(o,'tpin');return}
    if(o.x===fx&&o.y===fy){const t=near(z,o.x,o.y,1,2,o);if(t&&!(t[0]===fx&&t[1]===fy)){o.px=o.x;o.py=o.y;o.x=t[0];o.y=t[1];o.w.x=t[0];o.w.y=t[1];try{if(PV9.__AUDFOL)PV9.__AUDFOL.step(o.x,o.y)}catch(e){}}return}/* หลบทางให้เจ้าสำนัก */
@@ -10321,7 +10321,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  Object.assign(PV9.__PSX,{master:()=>{if(FS.skip)return false;try{return masterMenu()}catch(e){return false}},
   talk:()=>{try{if(!FO.length||npcNear())return false;const z=zid(),o=FO.find(a=>a.z===z&&Math.hypot(a.x-S.x,a.y-S.y)<=4);if(!o)return false;NPC7.psfol(o.w);return true}catch(e){return false}},
   folPub:()=>{try{const p=S.ps;if(!p||!FO.length)return null;const z=zid(),fl=FO.slice(0,12).map(o=>{const n=npcByName(o.fn);return[o.fn,o.r,o.x,o.y,n?npcStep(n):0,String(o.z||z).slice(0,20),o.cmd&&o.cmd.m?String(o.cmd.m).slice(0,6):'fol']});return fl.length?{sn:p.name,fl}:null}catch(e){return null}},
-  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS});
+  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS,
+  /* รอบ 295 (B295-07): ตรึงผู้ติดตามชื่อ nm ไว้ที่จุดรับทัณฑ์ ต้องเรียกซ้ำภายใน 2.5 วินาทีไม่อย่างนั้นปล่อยเอง ย้ายทั้งข้อมูลและจุดในโลกพร้อมกัน เดิมย้ายแต่จุดในโลก ตัวตรวจจึงฟ้องว่าไม่ตรงข้อมูลแล้วสร้างสำนักใหม่ทุก 3 วินาทีตลอดทัณฑ์ */
+  pin:(nm,x,y,z)=>{const o=FO.find(a=>a.fn===nm);if(!o||!Number.isInteger(x)||!Number.isInteger(y))return false;o.pin=Date.now()+2500;o.x=o.w.x=x;o.y=o.w.y=y;if(z)o.z=o.w.z=z;o.far=0;o.mm=0;return true}});
  const chkForeign=()=>{const o=[],fs=SOLID.filter(s=>s.pso),ws=W.filter(w=>w.pso);
   if(fs.length>150)o.push('สำนักผู้อื่น: มี '+fs.length+' หลัง เกินกำหนด 150');if(fs.length!==ws.length)o.push('สำนักผู้อื่น: อาคาร '+fs.length+' ไม่ตรงป้าย '+ws.length);
   fs.forEach(s=>{if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0<0||s.y0<0)o.push('สำนักผู้อื่น: ขนาดผิดปกติ');const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('สำนักผู้อื่น: คร่อมหลายเขต '+s.n);
@@ -15423,7 +15425,7 @@ try{(()=>{
  const txStart=(u,perm)=>{const w=why(u);if(w)return say(fName(u)+' รับทัณฑ์ไม่ได้ '+w);const p=posOf(u),l=U.lv(u),T0=TRIB[l];
   Object.assign(TX,{on:1,u,ph:'prep',i:-1,n:T0.b,x:p.x,y:p.y,z:p.z,T:T0,t1:Date.now()+TR_PREP,rem:0,help:0,heal:0,rd:ready(u),perm:perm?1:0,ox:S.x,oy:S.y});S.trx84={id:U.id(u),d:day(),l};sv();
   txSay((perm?'เจ้าอนุญาตให้':'ความพร้อมเต็ม ')+fName(u)+' เตรียมรับ'+T0.n+' '+T0.b+' สาย อีก 5 นาทีเมฆทัณฑ์จะรวม เขาต้องอยู่ตรงนี้ เจ้าต้องยืนอยู่ไม่เกิน 6 ก้าว ขยับออกไปตอนนี้ทัณฑ์ถูกยกเลิก สายฟ้าไม่ต้องรวมพลัง ฟาดต่อกันทุก 4 วินาที เขาปล่อยพลังสู้สายฟ้าและโคจรปราณรักษาตัวเองได้เอง ระหว่างรอแต่ละสาย ใช้วิชาโจมตีสู้สายฟ้าช่วยเขาได้อีก ลดความแรงสูงสุด 60 เปอร์เซ็นต์ ใช้วิชารักษาฟื้นเลือดให้เขาได้'+(TX.rd<100?' ความพร้อม '+TX.rd+'% สายฟ้าจะแรงกว่าปกติ':''))};
- const pin84=u=>{try{if(!u)return;if(u.pet){const o=PV9.__PET&&PV9.__PET.o;if(o&&S.petOut===u.o.id&&!o.hid){o.x=TX.x;o.y=TX.y}}else{const w=W.find(q=>q.npc==='psfol'&&q.fo&&String(q.n).indexOf(' '+u.o.n+' ')>=0);if(w){w.x=TX.x;w.y=TX.y}}}catch(e){}};/* รอบ 96: ผู้รับทัณฑ์ (สัตว์อสูร ผู้อาวุโส ศิษย์) ถูกตรึงไว้ที่จุดรับทัณฑ์ เดินเองไม่ได้ ทัณฑ์จึงไม่ถูกยกเลิกเพราะเขาขยับ */
+ const pin84=u=>{try{if(!u)return;if(u.pet){const o=PV9.__PET&&PV9.__PET.o;if(o&&S.petOut===u.o.id&&!o.hid){o.x=TX.x;o.y=TX.y}}else if(PV9.__PSX&&PV9.__PSX.pin)PV9.__PSX.pin(u.o.n,TX.x,TX.y,TX.z)}catch(e){}};/* รอบ 96: ผู้รับทัณฑ์ (สัตว์อสูร ผู้อาวุโส ศิษย์) ถูกตรึงไว้ที่จุดรับทัณฑ์ เดินเองไม่ได้ ทัณฑ์จึงไม่ถูกยกเลิกเพราะเขาขยับ */
  const txCancel=(why2,cd)=>{const u=TX.u;TX.on=0;delete S.trx84;if(u&&cd)u.o.tc84=Date.now()+TR_CD;sv();txSay(fName(u)+' '+why2)};
  const txEnd=ok=>{const u=TX.u,o=u.o,l=U.lv(u),need0=U.need(u);TX.on=0;delete S.trx84;
   if(ok){if(u.pet){o.rm=Math.min(R.length-1,l+1);o.xp=Math.max(0,o.xp-need0)}else{o.st84=Math.min(R.length-1,l+1);o.xp84=Math.max(0,o.xp84-need0)}if(l>=49)o.td84=day();try{setHp(u,uMx(u))}catch(e){}
@@ -31622,7 +31624,7 @@ const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTim
  const gPut288=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r288!==gOpen288){G0.r288=gOpen288;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT288)){GX.push([TT288,GL288.slice()]);f++}return f};
  /* ข่าวและคู่มือของรอบ 291 เป็นต้นมา เพิ่มรอบใหม่ = เพิ่มแถวเดียว [รอบ วันที่ หัวข้อคู่มือ หัวข้อข่าว รายละเอียด] ตัวตรวจกับตัวซ่อมใช้ร่วมกับรอบ 288 ข้างล่าง */
  const RN291=[[291,'2026-12-24','ค้นหาเพลงในรถ ปีนเขา เสียงชน และเกมเบาลง รอบ 291','รอบ 291: ค้นหาเพลงในรถกลับมา ปีนเขาพร้อมผู้ติดตามได้ และเกมเบาลง',['ค้นหาเพลงกับเพลงฮิตในเมนูเพลงในรถกลับมาแล้ว หายไปตั้งแต่ย้ายเซิร์ฟเวอร์ ผู้เล่นแจ้งเข้ามาจึงรู้ ขอบคุณมาก','มีผู้ติดตามอยู่ข้างตัวก็ปีนเขาได้แล้ว เดิมกด Page Up แล้วขึ้นไม่ได้','เดินชนเรือเหาะของคนอื่น หรือชนบ้านในโลกใบเล็ก ได้ยินเสียงผนังของสิ่งนั้น เดิมเป็นเสียงชนกลางๆ','ป้ายผ่านโลกใบเล็กที่ฝากในหีบบ้านไม่หายแล้ว หยิบออกมาใช้ได้','มีเรือหรือสำนักมาตั้ง อสูรตรงนั้นถูกดันออกไปรอบๆ ไม่กองทับกันหน้าประตู ไม่หายไปกลางการสู้','เป็นสมาชิกสำนักอื่นพร้อมมีสำนักของตัวเองได้ตามปกติ เกมไม่สร้างสำนักของเจ้าใหม่ซ้ำๆ อีก','เกมใช้แรงโทรศัพท์น้อยลง ส่วนที่คิดการเดินของอสูรเบาลงราวสองในสาม อสูรยังเดินไปทั่วเหมือนเดิม','เรื่องพวกนี้เกมเจอเองจากเครื่องของผู้เล่น ใครพบอะไรแปลกๆ แจ้งได้ตลอด']],
-  [295,'2026-12-24','เสียงเท้าคนข้างๆ ครบทุกก้าว ผู้ติดตามบนเขา และพลังรวม รอบ 295','รอบ 295: เสียงเท้าคนข้างๆ ครบทุกก้าว ผู้ติดตามไม่หายบนเขา พลังรวมไม่ลดผิดๆ',['ได้ยินเสียงเท้าของผู้เล่นที่เดินอยู่ข้างๆ ครบทุกก้าวแล้ว เดิมพอผู้ติดตามของคนทั้งเกมขยับพร้อมกัน เสียงเท้าของคนใกล้ตัวหายเป็นช่วงๆ','ยืนอยู่บนเขาก็มีผู้ติดตามมาอยู่ข้างตัวแล้ว เดิมถ้าเข้าเกมตอนยืนบนเขา ผู้ติดตามไม่ขึ้นมาจนกว่าจะเดินลงเขา','พลังรวมไม่ลดลงแล้วเมื่อเลือดสูงสุดเพิ่ม เดิมฝังวิญญาณที่เพิ่มเลือด หรือได้เลือดจากสำนัก บางครั้งพลังรวมกลับลดลงได้ถึงหนึ่งในสิบ','พลังรวมคิดจากขั้นพลังจริงของเจ้าทุกที่ ทั้งเมนูอุปกรณ์ อันดับ และการประลอง คนที่เลือดสูงกว่าขั้นของตัวเองจะเห็นพลังรวมสูงขึ้นบ้าง','ส่วนของเกมที่หายหรือค่าเพี้ยนระหว่างเล่น เกมใส่คืนเองภายในไม่กี่วินาที ไม่ต้องรีเฟรช','เดินอัตโนมัติแล้วจุดหมายหายไป เกมหยุดเดินแล้วบอก','พบอะไรแปลกๆ แจ้งได้ตลอด']]];
+  [295,'2026-12-24','เสียงเท้าคนข้างๆ ครบทุกก้าว ผู้ติดตามบนเขา และพลังรวม รอบ 295','รอบ 295: เสียงเท้าคนข้างๆ ครบทุกก้าว ผู้ติดตามไม่หายบนเขา พลังรวมไม่ลดผิดๆ',['ได้ยินเสียงเท้าของผู้เล่นที่เดินอยู่ข้างๆ ครบทุกก้าวแล้ว เดิมพอผู้ติดตามของคนทั้งเกมขยับพร้อมกัน เสียงเท้าของคนใกล้ตัวหายเป็นช่วงๆ','ยืนอยู่บนเขาก็มีผู้ติดตามมาอยู่ข้างตัวแล้ว เดิมถ้าเข้าเกมตอนยืนบนเขา ผู้ติดตามไม่ขึ้นมาจนกว่าจะเดินลงเขา','ศิษย์หรือผู้อาวุโสที่กำลังรับทัณฑ์ยืนอยู่ที่จุดรับทัณฑ์จนจบ ไม่ถูกดึงไปมาตอนเจ้าเดินห่าง จบแล้วกลับมาข้างตัวเอง','พลังรวมไม่ลดลงแล้วเมื่อเลือดสูงสุดเพิ่ม เดิมฝังวิญญาณที่เพิ่มเลือด หรือได้เลือดจากสำนัก บางครั้งพลังรวมกลับลดลงได้ถึงหนึ่งในสิบ','พลังรวมคิดจากขั้นพลังจริงของเจ้าทุกที่ ทั้งเมนูอุปกรณ์ อันดับ และการประลอง คนที่เลือดสูงกว่าขั้นของตัวเองจะเห็นพลังรวมสูงขึ้นบ้าง','ส่วนของเกมที่หายหรือค่าเพี้ยนระหว่างเล่น เกมใส่คืนเองภายในไม่กี่วินาที ไม่ต้องรีเฟรช','เดินอัตโนมัติแล้วจุดหมายหายไป เกมหยุดเดินแล้วบอก','พบอะไรแปลกๆ แจ้งได้ตลอด']]];
  const old291=(n,r)=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<r},get291=r=>NEWS.find(n=>n&&n.gd==='r'+r),top291=(o,r)=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old291(n,r)?n.id:0)),OP291={};
  const nPut291=()=>{if(!rdy288())return 0;let f=0;RN291.forEach(([r,d,tt,h,L])=>{const o=get291(r),mx=top291(o,r);if(o){if(o.id>mx)return;o.id=mx+10}else NEWS.push({id:mx+10,d,c:[C_FIX],gd:'r'+r,h,b:L.slice()});f=1});return f};
  RN291.forEach(([r,d,tt,h,L])=>{OP291[r]=()=>menu('คู่มือ '+tt,L.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)})});

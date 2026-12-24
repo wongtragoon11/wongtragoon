@@ -59,6 +59,14 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   await A.ev("(S.ps.npcs.forEach(n=>{n.f=0}),1)"); await until(() => A.ev(`${FOL}===''`), 3000); await A.tp(CX, TY0); await sleep(1500); const hw = await A.ev('!!(window.__MW&&window.__MW.hw&&window.__MW.hw())'); await A.ev("(S.ps.npcs.forEach(n=>{n.f=1}),1)"); await sleep(2500); const n4 = await fxp(); await sleep(9000);
   const b4 = { hw, fol: await A.ev(FOL), say: await A.ev(SAY), fix: (await fxp()) - n4, stop: await pf() }; await A.tp(at[0], at[1]); const b4k = await until(() => A.ev(`${FOL}==='${N3}'`), 5000);
   T('ข4 อยู่โลกปัจจุบัน ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ฟ้องเท็จและตัวซ่อมไม่ทำงาน กลับมาแล้วมาครบ', hw && b4.fol === '' && !b4.say.length && b4.fix === 0 && !b4.stop && b4k, { b4, b4k });
+  // ข5 ผู้ติดตามรับทัณฑ์ (เตรียม 5 นาที) เจ้าของเดินไปไหนก็ได้ เขาต้องอยู่กับที่ ตัวตรวจไม่ฟ้องและไม่สร้างสำนักใหม่ จบแล้วกลับมาข้างตัว
+  await sleep(1500); const ONE = "(window.__PSX.fol()||[]).find(q=>q.n==='ศิษย์หนึ่ง')", n5 = await fxp(), p5 = await A.ev(`(()=>{const o=${ONE},X=window.__NL77&&window.__NL77.tx84;if(!o||!X)return null;
+   Object.assign(X,{on:1,u:{o:S.ps.npcs[1]},ph:'prep',i:-1,n:1,x:o.x,y:o.y,z:o.z,T:{n:'ทัณฑ์ทดลอง',b:1,r:1},t1:Date.now()+300000,rem:9,help:0,heal:0,rd:100,perm:0,miss:0});
+   const T=window.__t5={mv:0,bad:0,n:0};setTimeout(()=>{T.iv=setInterval(()=>{const q=${ONE};if(!q)return;T.n++;if(q.w.x!==X.x||q.w.y!==X.y)T.mv++;if(q.w.x!==q.x||q.w.y!==q.y)T.bad++},60)},900);return [o.x,o.y]})()`);
+  await A.focus(); await A.page.keyboard.down('ArrowRight'); await sleep(3500); await A.page.keyboard.up('ArrowRight'); await sleep(6500);
+  const b5 = await A.ev(`(()=>{const T=window.__t5,o=${ONE};if(!T)return null;clearInterval(T.iv);return {mv:T.mv,bad:T.bad,n:T.n,d:o?Math.round(Math.hypot(o.w.x-S.x,o.w.y-S.y)):-1,on:window.__NL77.tx84.on}})()`), b5s = await A.ev(SAY), b5f = (await fxp()) - n5;
+  await A.ev('(window.__NL77.tx84.on=0,delete S.trx84,1)'); const b5k = await until(() => A.ev(`(()=>{const o=${ONE};return !!o&&Math.hypot(o.w.x-S.x,o.w.y-S.y)<=10})()`), 9000);
+  T('ข5 ผู้ติดตามรับทัณฑ์ เจ้าของเดินห่างไป เขายืนอยู่กับที่ ไม่ฟ้องและไม่สร้างสำนักใหม่ จบทัณฑ์แล้วกลับมาข้างตัว', !!p5 && !!b5 && b5.on === 1 && b5.n > 60 && b5.mv === 0 && b5.bad === 0 && b5.d > 10 && !b5s.length && b5f === 0 && b5k, { p5, b5, b5s, b5f, b5k });
   // หลังจากนี้ตัดเฉพาะข้อความของเรื่องที่ชุดนี้ตั้งใจทำพังเอง (ก5 ข2) และจังหวะไม่เกิน 1.5 วินาทีหลังใส่สำนักหรือสั่งผู้ติดตามด้วยมือ (ในเกมจริงสร้างผ่านตราก่อตั้ง) การฟ้องเท็จของจริงดูที่ข้อ ข2 ถึง ข4
   const er = e0.concat(both.flatMap(C => C.errs(/เสียงเท้าผู้เล่นอื่น: เดินอยู่ 1 คน|สำนักส่วนตัว: |ผู้ติดตาม: รายชื่อในโลก/))); T('ค1 คอนโซลสะอาดทั้งสองเครื่อง', !er.length, er.slice(0, 4));
   await H.close(); process.exit(done('รอบ 295 เสียงเท้าในที่คนแน่น และผู้ติดตามบนเนิน') ? 1 : 0);
