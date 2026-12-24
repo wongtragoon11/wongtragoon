@@ -35,3 +35,6 @@ jobs:
           npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error
       - name: รันชุดที่เลือก
         run: node tools/gate.js --only "${GITHUB_REF_NAME##*/}"
+      - name: พิมพ์รายละเอียดของข้อที่ตก
+        if: failure()
+        run: for f in /tmp/ipo-gate/gate-*.log; do grep -aE '^ *(FAIL|ERR)|วัดได้|วัดใหม่|หยุดนิ่ง|ปุ่มค้างเอง|CRASH' "$f" | cut -c1-1800 | sed 's/^ */@@ /' || true; done

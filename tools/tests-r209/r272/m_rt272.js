@@ -14,14 +14,14 @@ const one = async (H, A, B, ln, uA, how, o) => {
   await put(A, ln[0], ln[1]); await put(B, ln[0] + 16, ln[1] + 2); await sleep(5000);
   await A.ev("(()=>{const L=window.__MA=[];let q='';clearInterval(window.__MAT);window.__MAT=setInterval(()=>{const s=S.x+','+S.y;if(s!==q){q=s;L.push([Date.now(),S.x])}},4);return 1})()");
   await B.ev(`(()=>{const L=window.__MB=[],F=window.__MF=[];let q='',n=window.__AUDIO.SPA.steps;clearInterval(window.__MBT);window.__MBT=setInterval(()=>{const v=(HOOK.liveAll()||[]).find(o=>o&&o.id===${JSON.stringify(uA)}),t=Date.now();if(v){const s=v.x+','+v.y;if(s!==q){q=s;L.push([t,v.x])}}const k=window.__AUDIO.SPA.steps;if(k!==n){for(let i=n;i<k;i++)F.push(t);n=k}},4);return 1})()`);
-  await sleep(300); const w0 = H.th.engine.stats.writes;
+  await sleep(300); const PW = { n: 0 }, ow = H.th.engine.write; H.th.engine.write = function (au, L) { if (Array.isArray(L) && L.some(q => q.p && q.p[0] === 'presence' && q.p[2] === uA && q.v !== null)) PW.n++; return ow.apply(this, arguments) }; /* นับเฉพาะการเขียนตำแหน่งของคนเดิน ไม่นับเซฟและรายชื่อออนไลน์ */
   if (how === 'ค้าง') { await A.page.keyboard.down('ArrowRight'); await sleep(secs * 1000); await A.page.keyboard.up('ArrowRight') } else { const t0 = Date.now(); for (let i = 0; i < 20; i++) { const w = t0 + i * 160 - Date.now(); if (w > 0) await sleep(w); await A.page.keyboard.press('ArrowRight') } }
-  await sleep(1500);
+  await sleep(1500); H.th.engine.write = ow;
   const a = await A.ev('(clearInterval(window.__MAT),window.__MA)'), b = await B.ev('(clearInterval(window.__MBT),window.__MB)'), f = await B.ev('window.__MF');
   const at = {}; a.slice(1).forEach(q => { if (at[q[1]] === undefined) at[q[1]] = q[0] });
   const pos = b.slice(1).filter(q => at[q[1]] !== undefined).map(q => q[0] - at[q[1]]), st = a.slice(1).map(q => q[0]), snd = f.map((t, i) => st[i] === undefined ? null : t - st[i]).filter(v => v !== null);
   const jump = b.slice(1).map((q, i) => Math.abs(q[1] - b[i][1])), gap = b.slice(2).map((q, i) => q[0] - b[i + 1][0]);
-  return { เดินแบบ: how, ก้าวจริง: st.length, ก้าวต่อวินาที: +((st.length - 1) / ((st[st.length - 1] - st[0]) / 1000)).toFixed(1), เห็นตำแหน่งใหม่กี่ครั้ง: pos.length, ตำแหน่งช้ากลาง: med(pos), ตำแหน่งช้าร้อยละ95: pc(pos, .95), ห่างกันกลาง: med(gap), ขยับทีละกี่ช่อง: +(jump.reduce((x, y) => x + y, 0) / Math.max(1, jump.length)).toFixed(2), เสียงเท้าดัง: f.length, เสียงช้ากลาง: med(snd), เสียงช้าร้อยละ95: pc(snd, .95), ขยับมากสุด: Math.max(0, ...jump), เขียนเซิร์ฟเวอร์: H.th.engine.stats.writes - w0, จบที่: a.length ? a[a.length - 1][1] : null, อีกเครื่องเห็นจบที่: b.length ? b[b.length - 1][1] : null };
+  return { เดินแบบ: how, ก้าวจริง: st.length, ก้าวต่อวินาที: +((st.length - 1) / ((st[st.length - 1] - st[0]) / 1000)).toFixed(1), เห็นตำแหน่งใหม่กี่ครั้ง: pos.length, ตำแหน่งช้ากลาง: med(pos), ตำแหน่งช้าร้อยละ95: pc(pos, .95), ห่างกันกลาง: med(gap), ขยับทีละกี่ช่อง: +(jump.reduce((x, y) => x + y, 0) / Math.max(1, jump.length)).toFixed(2), เสียงเท้าดัง: f.length, เสียงช้ากลาง: med(snd), เสียงช้าร้อยละ95: pc(snd, .95), ขยับมากสุด: Math.max(0, ...jump), เขียนเซิร์ฟเวอร์: PW.n, จบที่: a.length ? a[a.length - 1][1] : null, อีกเครื่องเห็นจบที่: b.length ? b[b.length - 1][1] : null };
 };
 const main = async () => {
   const H = await mk(process.argv[2], {}), A = wrap(await H.client('เดินสองเจ็ดสอง', 'm272a@test.x', {})), B = wrap(await H.client('ฟังสองเจ็ดสอง', 'm272b@test.x', {})); await sleep(9000);
