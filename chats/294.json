@@ -53,7 +53,9 @@
   "tools/precheck.js",
   "tools/soak.js",
   "tools/tests-r209/build294/build_audio294.py",
+  "tools/tests-r209/build294/hear294.py",
   "tools/tests-r209/build294/inject294.py",
+  "tools/tests-r209/build294/listen294.txt",
   "tools/tests-r209/build294/snd/meta.json",
   "tools/tests-r209/build294/snd/r_jdbbk_1.mp3",
   "tools/tests-r209/build294/snd/r_jdbct_1.mp3",
@@ -90,7 +92,7 @@
   "tools/tests-r209/r295/t_keep295.js",
   "tools/testwords-allow.json"
  ],
- "t": 1798132705594,
+ "t": 1798134042075,
  "branch": "round294",
- "sha": "ac5bdb866226"
+ "sha": "1aa9c9a54cef"
 }
