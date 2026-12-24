@@ -36,4 +36,6 @@ for (const f of ["money", "items", "realm"]) { let d; try { d = new DatabaseSync
 # ผลของส่วนตรวจส่วนตัว (รอบ 283) มีชื่อผู้เล่น SIDE=1 ขอตัวโปรแกรมต้นฉบับด้วย เพื่อให้แชตอื่นแก้ต่อได้
 echo "#side"; cat "$D/side/out/report.json" 2>/dev/null || echo "{}"; echo
 if [ "${SIDE:-0}" = 1 ]; then echo "#sidesrc"; tar -C "$D/side" -cz app $( [ -d "$D/side/dev" ] && echo dev ) 2>/dev/null | base64 -w0 || true; echo; fi
+# ตัวเฝ้าทางเข้าและสายของผู้เล่น (รอบ 301): เครื่องที่เข้าเกมไม่ได้พร้อมเหตุและชนิดเครื่อง คนที่หลุดบ่อยหรือเน็ตช้าอยู่คนเดียว รหัสเครื่องและรหัสบัญชีถูกย่อเหลือ 6 ตัว (ตัวย่อของบัญชีตรงกับช่อง u ของหัวข้อ #stuck) ไม่มีชื่อและที่อยู่
+echo "#link"; cat "$D/link.json" 2>/dev/null || echo "{}"; echo
 echo "#machine"; echo "แกน $(nproc)"; vmstat 1 6 2>/dev/null | sed 1d; head -1 /proc/stat; uptime; free -m | sed -n 1,2p; df -h "$D" | tail -1; ls -l --time-style=+%F_%H:%M /var/backups/ipo-thai 2>/dev/null | tail -n 5 || true
