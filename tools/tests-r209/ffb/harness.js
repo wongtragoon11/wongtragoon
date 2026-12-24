@@ -49,7 +49,11 @@ class Harness {
       const u = route.request().url();
       if (u.startsWith('https://game.test/')) {
         const p = u.slice('https://game.test/'.length).split('?')[0].split('#')[0];
-        if (p === '' || p === 'index.html') return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
+        if (p === '' || p === 'index.html') {
+          // รอบ 278 (B278-09): เกมเช็กรุ่นใหม่เป็นระยะด้วยคำขอ Range 4 กิโลไบต์แรก ตอบเฉพาะช่วงนั้นแบบเว็บจริง เดิมตอบทั้งไฟล์ 42 เมกะไบต์ โปรแกรมทดสอบ (รวมเซิร์ฟเวอร์ที่อยู่ในตัว) หยุดครั้งละราว 0.4 วินาที ก้าวเดินและเสียงจึงมาช้าเป็นบางครั้งทั้งที่เกมถูก
+          const rg = /^bytes=(\d+)-(\d+)$/.exec(route.request().headers().range || ''); if (rg && +rg[2] < 16384) { if (this.hbOf !== this.html) { this.hbOf = this.html; this.hb = Buffer.from(this.html.slice(0, 20000), 'utf8'); } return route.fulfill({ status: 206, contentType: 'text/html; charset=utf-8', body: this.hb.subarray(+rg[1], +rg[2] + 1) }); }
+          return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
+        }
         if (p.startsWith('sounds/')) { const f = path.join(this.o.snd, decodeURIComponent(p.slice(7))); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'audio/mpeg' }); return route.fulfill({ status: 404, body: '' }); }
         if (/^sfx[0-9a-z]+\.bin$/.test(p)) { for (const d of [this.o.dir2, this.o.dir]) { if (!d) continue; const f = path.join(d, p); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'application/octet-stream' }); } }
         return route.fulfill({ status: 404, body: '' });
