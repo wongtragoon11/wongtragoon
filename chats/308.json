@@ -25,6 +25,7 @@
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
+  "src/modern/systems/carSystem.js",
   "src/modern/systems/homeSystem.js",
   "tools/board.js",
   "tools/fight-tables.js",
@@ -46,6 +47,7 @@
   "tools/tests-r209/build302/snd/r_mwptdb_2.mp3",
   "tools/tests-r209/build302/snd/r_mwptdp_1.mp3",
   "tools/tests-r209/build302/snd/r_mwptfd_1.mp3",
+  "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r283/t_storm283.js",
   "tools/tests-r209/r287/t_duel287.js",
@@ -54,11 +56,9 @@
   "tools/tests-r209/r299/t_war299.js",
   "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "tools/testwords-allow.json",
-  "src/modern/systems/carSystem.js",
-  "tools/tests-r209/r246/t_car246.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798155543238,
- "branch": "round308-m",
- "sha": "750bb0e1fe7a"
+ "t": 1798155675021,
+ "branch": "round306-on308",
+ "sha": "f0b527da7d5e"
 }
