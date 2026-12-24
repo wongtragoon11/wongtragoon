@@ -60,6 +60,8 @@ if (!ARG.includes('--wait')) {
       r = cp.spawnSync(process.execPath, ['tools/precheck.js', '--only-new'], { cwd: REPO, env: Object.assign({}, process.env, { GIT_DIR: d, GIT_WORK_TREE: REPO }), encoding: 'utf8', timeout: 300000, maxBuffer: 64 * 1024 * 1024 }); } catch (e) { r = { status: 1, stdout: String(e && e.message || e) }; } finally { fs.rmSync(d, { recursive: true, force: true }); }
     if (r.status !== 0) { console.log(((r.stdout || '') + (r.stderr || '')).split('\n').filter(l => /^ *(ตก|ไม่ผ่าน)|rror/.test(l)).slice(0, 12).map(l => l.slice(0, 260)).join('\n')); stop('ตัวเช็คเร็วไม่ผ่านในสภาพเครื่องของ GitHub (ไม่มี origin/main ไม่มีประวัติเก่า) แก้ก่อน'); } }
   const pc = cp.spawnSync(process.execPath, ['tools/precheck.js'], { cwd: REPO, encoding: 'utf8', timeout: 300000, maxBuffer: 64 * 1024 * 1024 }); if (pc.status !== 0) { console.log(((pc.stdout || '') + (pc.stderr || '')).split('\n').filter(l => /ตก|ไม่ผ่าน|rror/.test(l)).slice(0, 12).map(l => l.slice(0, 260)).join('\n')); stop('ตัวเช็คเร็ว precheck.js ไม่ผ่าน แก้ก่อน (กฎเหล็กข้อ 14)'); }
+  // กฎเหล็กข้อ 31 (ข้อห้ามเด็ดขาด ผู้บงการสั่ง 24 ธ.ค. 2569 18:06): ห้ามใช้การตรวจเต็มหาว่าชุดทดสอบใหม่เสียตรงไหน
+  { const B = require('./board'); B.pull(); const N = require('./gate-need').now(B.read().tries); if (N.length) stop('ห้ามส่ง (กฎเหล็กข้อ 31) ชุดที่เขียนใหม่หรือแก้ยังไม่ผ่านการลองซ้ำ 10 จาก 10 เครื่อง สั่งก่อน: node tools/gate-try.js ' + N.map(require('./gate-need').name).join(',')); }
   try { git(['push', '-q', 'origin', 'HEAD:refs/heads/' + tmpRef]); } catch (e) { stop('ส่งงานขึ้น GitHub ไม่ได้ ' + String((e && e.stderr) || e).split('\n')[0].slice(0, 200)); }
   console.log('ส่งแล้ว รหัสงาน ' + sha.slice(0, 7)); if (ARG.includes('--go')) process.exit(0);
 }

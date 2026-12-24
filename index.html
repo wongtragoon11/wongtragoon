@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเทศกาลคริสต์มาสและปีใหม่ มีของขวัญทุกวัน และเซิร์ฟเวอร์ช่วยดูแลเซฟให้">
-<meta name="ipo-build" content="1798116640057">
+<meta name="ipo-build" content="1798117657085">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -197,9 +197,9 @@ const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Number.isFinite(Num
 {let l=null,bad=false,raw='';try{raw=localStorage.getItem(PV9.__KEY||'ipo1')||'';l=JSON.parse(raw||'null')}catch(e){bad=true}
  /* รอบ 168: เซฟหลักหายหรือว่างแต่มีเซฟสำรองของบัญชีนี้ = กู้สำรอง (เดิมเริ่มตัวละครใหม่ ของหายหมด) / เซฟหลักลายเซ็นไม่ตรง: จดบันทึกบั๊กอย่างเดียว ไม่สลับไปเซฟสำรองที่เก่ากว่า (กันเสียความคืบหน้า) โหมดออนไลน์ตัวเลือกเซฟเลือกชุดที่ลายเซ็นตรงบนเซิร์ฟเวอร์ให้แล้ว */
  const sgBad=!bad&&l&&typeof l==='object'&&!Array.isArray(l)&&(()=>{try{return sgSt99(raw)==='bad'}catch(e){return false}})();
- if(sgBad)SAVEH.sigBad=Date.now();if(bad||(l!=null&&typeof l!=='object')||Array.isArray(l)||l==null){l=null;
+ if(sgBad&&!(PV9.__SAVEPICK&&PV9.__SAVEPICK.fix))SAVEH.sigBad=Date.now();/* รอบ 289: เซฟที่ผู้ดูแลเพิ่งกู้ให้ ลายเซ็นเป็นของเซฟก่อนกู้ ไม่ใช่ถูกแก้นอกเกม เซฟครั้งแรกเซ็นใหม่เอง (B289-04) */if(bad||(l!=null&&typeof l!=='object')||Array.isArray(l)||l==null){l=null;
   const ks=bakKeys().reverse();for(let i=0;i<ks.length;i++){try{const t=localStorage.getItem(ks[i])||'';const o=JSON.parse(t||'null');if(okSave(o)){l=o;SAVEH.recov=Date.now();SAVEH.why=raw?'bad':'empty';break}}catch(e){}}}
- if(l&&typeof l==='object')S=Object.assign(S,l);
+ if(l&&typeof l==='object'){l=ledPick(l)||l;/* รอบ 289: สำเนาล่าสุดในเครื่องที่พิสูจน์ได้ว่าเดินต่อจากเซฟนี้ (money-ledger.js) */S=Object.assign(S,l)}
  /* รอบ 182: ประวัติข้อความ (chat) และรายการเนื้อหาเกมที่เคยเห็น (snap) อยู่คีย์แยกในเครื่อง <KEY>_chat <KEY>_snap เซฟรุ่นใหม่ไม่มีสองอย่างนี้ อ่านจากคีย์ในเครื่อง / เซฟรุ่นเก่ามี ใช้ของในเซฟไปก่อน เซฟครั้งถัดไปย้ายไปคีย์แยกเอง */
  try{['chat','snap'].forEach(k=>{if(l&&typeof l==='object'&&Object.prototype.hasOwnProperty.call(l,k))return;const o=JSON.parse(localStorage.getItem((PV9.__KEY||'ipo1')+'_'+k)||'null');if(o&&o.d!=null&&typeof o.d==='object'){S[k]=o.d;PV9.__LOCLD182=(PV9.__LOCLD182||'')+k.charAt(0)}})}catch(e){}}
 const stepFix=()=>{const n=S.step==null?NaN:Math.floor(Number(S.step));if(!Number.isFinite(n))PV9.__STEP286=1;/* รอบ 286: ขั้นในเซฟหายหรือไม่ใช่ตัวเลข สมุดความก้าวหน้าคืนค่าล่าสุดให้ (rlBoot) เดิมกลายเป็นขั้นแรก */S.step=Number.isFinite(n)?Math.max(0,Math.min(R.length-1,n)):0};stepFix();/* รอบที่ 8: ขั้นพลังในเซฟเสีย (ติดลบ ข้อความ เกินตาราง) เคยทำให้เกมเริ่มไม่ขึ้น เพราะตารางขั้นอ่านก่อน watchdog ทำงาน ปรับเข้าช่วงที่ถูกต้องตั้งแต่โหลด */
@@ -247,12 +247,15 @@ let bugSaveT=0;function bugLog(sys,msg,data){try{const e={t:Date.now(),s:String(
 /* รูปของก้อนในเซฟ S.itm284: 1|รอบเปิดเกม|รุ่นเกม|เลขรายการล่าสุด|ลายนิ้วของกระเป๋าสองโลก|รายการ;รายการ ต่อด้วย ~ ก้อนของรอบก่อนไม่เกิน 3 ก้อน
    หนึ่งรายการ: เลข:รหัส,ค่า:ชื่อของ+จำนวน/ชื่อของ-จำนวน:จำนวนครั้งที่รวม  ของในกระเป๋าโลกปัจจุบันขึ้นต้นด้วย m.
    ลายนิ้วของกระเป๋า = จำนวนชนิด.ผลรวมของ FNV-1a(ชื่อ:จำนวน) ทุกชนิด ลำดับในกระเป๋าไม่มีผล เซิร์ฟเวอร์ใช้หาว่ากระเป๋าอยู่ตรงไหนของเซฟและตรงกับสมุดไหม จำนวนของไม่ต้องส่งซ้ำ */
-const IL={on:0,ep:'',n:0,sl:0,m:new Map(),q:[],prev:[],sv:[],ak:0,pa:0,fix:0,err:0,unk:0,cut:0,rec:0,re:0,last:'',lastX:'',bld:'',tot:0,fs:[],pn:[],seen:null,xs:null,dp:0,ix:new Map()};PV9.__IL284=IL;
+const IL={on:0,ep:'',n:0,sl:0,m:new Map(),q:[],prev:[],sv:[],ak:0,pa:0,fix:0,err:0,unk:0,cut:0,rec:0,re:0,last:'',lastX:'',bld:'',tot:0,fs:[],pn:[],seen:null,xs:null,dp:0,fd:'',ix:new Map()};PV9.__IL284=IL;
 const ILCAP=150,ILKEEP=45000,ILRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|\d{1,12}\|\d{1,5}\.[a-z0-9]{1,7},\d{1,5}\.[a-z0-9]{1,7}\|[^|~"\\]*$/;
 const ILA=new Set(['drop','pick','gath','fcat','kmon','mjk','pwki','use','nose','swk']);/* เรื่องที่เกิดถี่ รวมเป็นรายการเดียวเมื่อเหตุเหมือนกันทุกตัวอักษรและยังไม่ได้เซฟ (ศิษย์และสัตว์อสูรล่าพร้อมกันหลายตัว ของตกหลายสิบชิ้นต่อวินาที) IL.ix จำรายการล่าสุดของแต่ละเหตุ */
 /* กระเป๋าจริงตอนนี้ทั้งสองโลก ชนิดเดียวกันหลายช่องรวมกัน ช่องที่ข้อมูลเสียไม่นับ ใบของโลกปัจจุบันที่เสียหรือหายทั้งใบ ถือตามสมุดไว้ก่อนจนกว่าจะซ่อม (ilMend) ห้ามจดว่าของหาย ไม่อย่างนั้นสมุดลืมของไปพร้อมกับกระเป๋า แล้วซ่อมคืนไม่ได้ (B284-06) */
-const ilOk=q=>typeof q==='number'&&q>0&&q<1e300,ilMwOk=b=>!!b&&typeof b==='object'&&!Array.isArray(b)&&Object.values(b).every(q=>q===0||ilOk(q)),ilRd=()=>{const m=new Map();(Array.isArray(S.inv)?S.inv:[]).forEach(a=>{if(a&&typeof a.id==='string'&&ilOk(a.q))m.set(a.id,(m.get(a.id)||0)+a.q)});const b=S.mw&&typeof S.mw==='object'?S.mw.bag:null;if(ilMwOk(b))Object.keys(b).forEach(k=>{if(b[k])m.set('m.'+k,b[k])});else if(IL.m instanceof Map)IL.m.forEach((q,id)=>{if(id.startsWith('m.')&&ilOk(q))m.set(id,q)});return m};
-const ilFp=(m,w)=>{let t=0,n=0;m.forEach((q,id)=>{const mw=id.startsWith('m.');if(mw!==w)return;n++;const s=(mw?id.slice(2):id)+':'+q;let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}t=(t+(h>>>0))%4294967296});return n+'.'+t.toString(36)};
+function ilOk(q){return typeof q==='number'&&q>0&&q<1e300}
+function ilMwOk(b){return !!b&&typeof b==='object'&&!Array.isArray(b)&&Object.values(b).every(q=>q===0||ilOk(q))}
+function ilBag(o){const m=new Map();(Array.isArray(o.inv)?o.inv:[]).forEach(a=>{if(a&&typeof a.id==='string'&&ilOk(a.q))m.set(a.id,(m.get(a.id)||0)+a.q)});const b=o.mw&&typeof o.mw==='object'?o.mw.bag:null;if(ilMwOk(b))Object.keys(b).forEach(k=>{if(b[k])m.set('m.'+k,b[k])});return m}/* กระเป๋าของเซฟก้อนไหนก็ได้ (รอบ 289 ใช้ตอนเลือกเซฟด้วย จึงเป็น function ทั้งชุด) */
+const ilRd=()=>{const m=ilBag(S);if(!ilMwOk(S.mw&&typeof S.mw==='object'?S.mw.bag:null)&&IL.m instanceof Map)IL.m.forEach((q,id)=>{if(id.startsWith('m.')&&ilOk(q))m.set(id,q)});return m};
+function ilFp(m,w){let t=0,n=0;m.forEach((q,id)=>{const mw=id.startsWith('m.');if(mw!==w)return;n++;const s=(mw?id.slice(2):id)+':'+q;let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}t=(t+(h>>>0))%4294967296});return n+'.'+t.toString(36)}
 /* จดหนึ่งเหตุการณ์ L = [[ชื่อของ,จำนวนที่เปลี่ยน],...] ของชนิดเดียวกันรวมกัน หักล้างกันหมดไม่จด */
 function ilPut(why,L){const d=[];L.forEach(x=>{const y=d.find(z=>z[0]===x[0]);if(y)y[1]+=x[1];else d.push([x[0],x[1]])});const D=d.filter(x=>x[1]);if(!D.length)return 0;const w=mlWhy(why),Q=IL.q;IL.rec++;IL.last=w;
  if(w==='zz'){IL.unk++;IL.lastX=D.slice(0,3).map(x=>x[0]+(x[1]<0?'':'+')+x[1]).join(' ')}
@@ -268,13 +271,13 @@ function ilMw(a,b,why){if(!IL.on)return;try{const A=a&&typeof a==='object'?a:{},
 /* กระเป๋าโลกปัจจุบันเสียทั้งใบหรือบางช่อง คืนใบล่าสุดที่ถูกต้องจากสมุด (เดิมช่องที่เสียถูกทิ้ง) ok = ตัวตรวจของ stateManager.js ใบในสมุดไม่ผ่านตัวตรวจ หรือสมุดยังไม่เปิด คืน null ให้ใช้ตัวซ่อมเดิม */
 function ilBag9(ok){if(!IL.on||!(IL.m instanceof Map))return null;const o={};let n=0;IL.m.forEach((q,id)=>{if(id.startsWith('m.')){o[id.slice(2)]=q;n++}});return n&&ok(o)?(IL.fix++,o):null}
 /* ของเปลี่ยนโดยไม่บอกเหตุ หรือไม่ผ่านทางเข้าออก: ของขวัญจากผู้พัฒนา ตัวกันเสกของ (INVL ใน security-guard.js หักของที่เกินสมุดออก) คำสั่งผู้พัฒนา นอกนั้นเป็น zz */
-const ilExt=()=>{const g=S.giftSeen,L=g&&typeof g==='object'?Object.keys(g):[],nw=IL.seen?L.filter(k=>!IL.seen.has(k)):[];IL.seen=new Set(L);if(nw.length)return 'gift,'+nw.slice(-8).join('.');const dp=typeof INVL==='object'&&INVL?INVL.dupe|0:0;if(dp!==IL.dp){IL.dp=dp;return 'dupe'}try{if(isGM())return 'gm'}catch(e){}return 'zz'};
+const ilExt=()=>{const g=S.giftSeen,L=g&&typeof g==='object'?Object.keys(g):[],nw=IL.seen?L.filter(k=>!IL.seen.has(k)):[];IL.seen=new Set(L);if(nw.length)return 'gift,'+nw.slice(-8).join('.');const fx=ledFx(IL);if(fx)return fx;const dp=typeof INVL==='object'&&INVL?INVL.dupe|0:0;if(dp!==IL.dp){IL.dp=dp;return 'dupe'}try{if(isGM())return 'gm'}catch(e){}return 'zz'};
 /* ส่งของระหว่างผู้เล่น โค้ดอยู่ในไฟล์หวงห้ามจึงบอกเหตุเองไม่ได้ อ่านจากกล่องของมันในเซฟแทน: xfOut รอส่ง xfGot รับแล้ว (ผู้ส่ง:เลขส่ง) xfCan คืนแล้ว
    xfso ส่งออก  xfin รับเข้า  xfbk ส่งไม่ถึง ของคืน  xfcn คืนแล้วแต่ผู้รับได้จริง หักออก  ต่อท้ายด้วยเลขส่งและรหัสอีกฝ่าย เซิร์ฟเวอร์จึงจับคู่สองฝั่งได้ */
 const ilXs=()=>{const g=k=>S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k])?S[k]:{},O=g('xfOut'),G=g('xfGot'),C=g('xfCan'),m=new Map();Object.keys(O).forEach(k=>m.set('o'+k,O[k]&&O[k].k!=='claim'?O[k]:0));Object.keys(G).forEach(k=>m.set('g'+k,1));Object.keys(C).forEach(k=>{m.set('c'+k,C[k]);if(C[k]&&C[k].back)m.set('b'+k,C[k])});return m};
 const ilXf=p=>{const a=IL.xs||new Map(),b=ilXs(),u=new Set(),L=[],is=(r,id,q)=>r&&r.id===id&&+r.q===q,f=(M,N,t,ok)=>{for(const [k,r] of M)if(k[0]===t&&!N.has(k)&&!u.has(k)&&ok(r)){u.add(k);return k.slice(1)}return ''};IL.xs=b;
  p.forEach(([id,d])=>{let k='',w='';if(d<0){if((k=f(b,a,'o',r=>is(r,id,-d))))w='xfso,'+k+','+b.get('o'+k).to;else if((k=f(b,a,'b',r=>r&&r.id===id)))w='xfcn,'+k+','+b.get('b'+k).to}else if((k=f(a,b,'o',r=>is(r,id,d))))w='xfbk,'+k+','+a.get('o'+k).to;else if((k=f(b,a,'c',r=>is(r,id,d)&&r.k!=='claim')))w='xfbk,'+k+','+b.get('c'+k).to;else if((k=f(b,a,'g',()=>1))){const i=k.lastIndexOf(':');w='xfin,'+k.slice(i+1)+','+k.slice(0,i)}if(w)ilPut(w,[[id,d]]);else L.push([id,d])});return L};
-function ilSync(w){if(!IL.on||IL.fs.length)return;if(!w)ilMend();const p=ilXf(IL.pn.splice(0)),d=[];if(p.length)ilPut(ilExt(),p);const m=ilRd();m.forEach((q,id)=>{const o=IL.m.get(id)||0;if(q!==o)d.push([id,q-o])});IL.m.forEach((q,id)=>{if(!m.has(id))d.push([id,-q])});if(!d.length){if(typeof INVL==='object'&&INVL)IL.dp=INVL.dupe|0;return}IL.m=m;IL.tot=0;m.forEach(q=>{IL.tot+=q});ilPut(w||ilExt(),d)}
+function ilSync(w){if(!IL.on||IL.fs.length)return;if(!w)ilMend();const p=ilXf(IL.pn.splice(0)),d=[];if(p.length)ilPut(ilExt(),p);const m=ilRd();m.forEach((q,id)=>{const o=IL.m.get(id)||0;if(q!==o)d.push([id,q-o])});IL.m.forEach((q,id)=>{if(!m.has(id))d.push([id,-q])});if(!d.length){if(typeof INVL==='object'&&INVL)IL.dp=INVL.dupe|0;ledFx(IL);return}IL.m=m;IL.tot=0;m.forEach(q=>{IL.tot+=q});ilPut(w||ilExt(),d)}
 /* ช่องในกระเป๋าที่เสีย (จำนวนไม่ใช่ตัวเลข ช่องว่าง กระเป๋าหายทั้งใบ) คืนจำนวนล่าสุดที่ถูกต้องจากสมุด ไม่มีในสมุดจึงเอาออก ของที่เกมไม่รู้จักเอาออก กระเป๋าโลกปัจจุบันที่เสียคืนทั้งใบ คืนจำนวนช่องที่เสีย ตัวซ่อมกระเป๋าใน game-core.js เรียกที่นี่ที่เดียว (เดิมลบทั้งช่อง ของผู้เล่นหาย) */
 function ilMend(){let w=0;if(IL.on&&S.mw&&typeof S.mw==='object'&&!Array.isArray(S.mw)&&!ilMwOk(S.mw.bag)){const b=ilBag9(IL.ok9||(()=>true));if(b){S.mw.bag=b;w=1;try{bugLog('สมุดของ','ซ่อมกระเป๋าโลกปัจจุบัน คืนใบล่าสุดจากสมุด')}catch(e){}}}const bad=a=>!a||typeof a.id!=='string'||!I[a.id]||!ilOk(a.q)||a.q!==Math.floor(a.q),L=Array.isArray(S.inv)?S.inv:null;if(L&&!L.some(bad))return w;const g=IL.on&&IL.m instanceof Map?IL.m:new Map(),N=[];let n=0,no=0;
  (L||[...g.keys()].filter(id=>!id.startsWith('m.')).map(id=>({id,q:NaN}))).forEach(a=>{if(!bad(a)){N.push(a);return}n++;if(!a||typeof a.id!=='string'){no++;return}if(!I[a.id])return;const q=ilOk(a.q)?Math.floor(a.q):g.get(a.id);if(q>=1&&!N.some(b=>b.id===a.id)){a.q=q;N.push(a);IL.fix++}});
@@ -285,9 +288,11 @@ function ilTrim(){ilAck();const now=Date.now(),Q=IL.q;if(IL.prev.length&&IL.pa&&
  while(Q.length>ILCAP){const a=Q.shift(),b=Q[0],k=(a.k||1)+(b.k||1);b.k=k;b.w='zc,'+k;b.c=1;a.d.forEach(x=>{const y=b.d.find(z=>z[0]===x[0]);if(y)y[1]+=x[1];else b.d.push(x)});IL.cut++}}
 const ilE=e=>e.n+':'+e.w+':'+(e.d.filter(x=>x[1]).map(x=>x[0]+(x[1]<0?'':'+')+x[1]).join('/')||'-')+(e.c>1?':'+e.c:'');
 const ilStr=()=>['1',IL.ep,IL.bld,IL.n,ilFp(IL.m,false)+','+ilFp(IL.m,true),IL.q.map(ilE).join(';')].join('|');
-/* เรียกจาก mnySeal ทุกครั้งที่เซฟ: ปิดยอดให้ตรงกับกระเป๋าในเซฟก้อนนี้ เซฟถูกสั่งกลางกรอบ จดส่วนที่เกิดแล้วก่อน */
-function ilSeal(){if(!IL.on)return;try{const fs=IL.fs;fs.forEach(F=>{if(F.L.length)ilPut(F.w,F.L.splice(0))});IL.fs=[];try{ilSync()}finally{IL.fs=fs}IL.sl=IL.n;IL.sv.push([+S.sv||0,IL.n]);if(IL.sv.length>60)IL.sv.shift();S.itm284=[ilStr()].concat(IL.prev).join('~')}catch(e){IL.err++}}
-function ilBoot(re){IL.prev=typeof S.itm284==='string'?S.itm284.split('~').filter(x=>x.length<20000&&ILRX.test(x)).slice(0,3):[];IL.m=ilRd();IL.tot=0;IL.m.forEach(q=>{IL.tot+=q});IL.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');IL.bld=ML.bld;IL.n=0;IL.sl=0;IL.q=[];IL.sv=[];IL.ak=0;IL.pa=0;IL.fs=[];IL.pn=[];IL.ix=new Map();IL.dp=typeof INVL==='object'&&INVL?INVL.dupe|0:0;IL.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);IL.xs=ilXs();IL.on=1;if(re)IL.re++}
+/* ปิดยอดให้ตรงกับกระเป๋าตอนนี้แล้วคืนก้อน ถูกสั่งกลางกรอบ จดส่วนที่เกิดแล้วก่อน ก้อนที่ได้จึงตรงกับกระเป๋าเสมอ (ใช้ทั้งตอนเซฟและตอนเขียนสำเนา B289-02) */
+function ilShut(){const fs=IL.fs;fs.forEach(F=>{if(F.L.length)ilPut(F.w,F.L.splice(0))});IL.fs=[];try{ilSync()}finally{IL.fs=fs}return [ilStr()].concat(IL.prev).join('~')}
+/* เรียกจาก mnySeal ทุกครั้งที่เซฟ */
+function ilSeal(){if(!IL.on)return;try{const s=ilShut();IL.sl=IL.n;IL.sv.push([+S.sv||0,IL.n]);if(IL.sv.length>60)IL.sv.shift();S.itm284=s}catch(e){IL.err++}}
+function ilBoot(re){IL.prev=typeof S.itm284==='string'?S.itm284.split('~').filter(x=>x.length<20000&&ILRX.test(x)).slice(0,3):[];IL.m=ilRd();IL.tot=0;IL.m.forEach(q=>{IL.tot+=q});IL.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');IL.bld=ML.bld;IL.n=0;IL.sl=0;IL.q=[];IL.sv=[];IL.ak=0;IL.pa=0;IL.fs=[];IL.pn=[];IL.ix=new Map();IL.dp=typeof INVL==='object'&&INVL?INVL.dupe|0:0;IL.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);IL.xs=ilXs();ledFx(IL);IL.on=1;if(re)IL.re++}
 /* ===== รอบ 278 (24 ธ.ค. 2569 ผู้บงการสั่งให้เซิร์ฟเวอร์ตัดสินทุกอย่างตามกฎเหล็กข้อ 21 เริ่มจากเงิน และทุกระบบต้องมีตัวกันและตัวซ่อมที่ใช้ได้จริง) =====
    ใช้: mny('รหัส,ค่า,ค่า',()=>{บรรทัดที่เปลี่ยนเงิน}) ห้ามเปลี่ยนเงินนอก mny (tools/moneyscan.js ตรวจทั้งเกมทุกครั้งก่อนลงเว็บ)
    ยอดเงินคิดที่เดิมทุกบาท สมุดบัญชีดูยอดก่อนและหลังแล้วจดส่วนต่าง จึงไม่มีทางทำให้ยอดเปลี่ยน ยกเว้นค่าเสีย (ไม่ใช่ตัวเลข) ซึ่งคืนเป็นยอดล่าสุดที่ถูกต้อง เดิมเงินทั้งกระเป๋ากลายเป็น 0
@@ -295,7 +300,7 @@ function ilBoot(re){IL.prev=typeof S.itm284==='string'?S.itm284.split('~').filte
    รูปของก้อนในเซฟ S.led278: 1|รอบเปิดเกม|รุ่นเกม|ยอดตั้งต้น 7 กระเป๋า|เลขรายการล่าสุด|ยอดหลังรายการล่าสุด|รายการ;รายการ แล้วต่อด้วย ~ ก้อนของรอบก่อนหน้าไม่เกิน 3 ก้อน
    หนึ่งรายการ: เลข:รหัส,ค่า:กระเป๋า+จำนวน_กระเป๋า-จำนวน:จำนวนครั้งที่รวม */
 const MLF=['coin','gold','sm','sh','sx'],MLN=['เหรียญทอง','หินต่ำ','หินกลาง','หินสูง','หินสุดยอด','อีแปะ','บาท'],MLA=new Set(['pkc','pkg','pwkc','pwkg','luck']),MLCAP=150,MLKEEP=45000,MLRX=/^1\|[a-z0-9]{6,16}\|\d{0,16}\|[^|~"\\]{13,240}\|\d{1,12}\|[^|~"\\]{13,240}\|[^|~"\\]*$/;
-const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:'',w:[0,0,0,0,0,0,0]},MLS=[];PV9.__ML278=ML;
+const ML={on:0,ep:'',n:0,op:[0,0,0,0,0,0,0],b:[0,0,0,0,0,0,0],s:[0,0,0,0,0,0,0],q:[],prev:[],pa:0,sl:0,sv:[],ak:0,seen:null,tick:0,iv:0,fix:0,err:0,unk:0,cut:0,re:0,rec:0,last:'',lastX:'',bld:'',fd:'',w:[0,0,0,0,0,0,0]},MLS=[];PV9.__ML278=ML;
 const mlOk=v=>typeof v==='number'&&v>=0&&v<1e300;/* NaN และ Infinity ไม่ผ่าน */
 const mlRd=()=>{const z=(v,i)=>v==null?(ML.w[i]?NaN:0):v,w=(q,i)=>q&&typeof q==='object'&&!Array.isArray(q)?z(q.cash,i):null;return[z(S.coin,0),z(S.gold,1),z(S.sm,2),z(S.sh,3),z(S.sx,4),w(S.rj200,5),w(S.mw,6)]};/* null = ยังไม่มีกระเป๋านั้น / ช่องที่เคยมียอดแล้วหายไป นับเป็นค่าเสีย ไม่ใช่ 0 จะได้คืนยอดเดิม */
 const mlHas=i=>{const o=i<5?S:i===5?S.rj200:S.mw;return !!o&&typeof o==='object'&&mlOk(o[i<5?MLF[i]:'cash'])};/* กระเป๋านี้มียอดจริงอยู่ในเซฟ ไม่ใช่ช่องว่างที่นับเป็น 0 */
@@ -310,8 +315,10 @@ function mlRec(why){const a=mlRd(),d=[];let w='';for(let i=0;i<7;i++){let v=a[i]
  const Q=ML.q;if(MLA.has(mlCode(w)))for(let i=Q.length-1,j=0;i>=0&&j<8&&Q[i].n>ML.sl;i--,j++){const e=Q[i];if(e.w!==w)continue;d.forEach(x=>{const y=e.d.find(z=>z[0]===x[0]);if(y)y[1]+=x[1];else e.d.push(x)});e.c++;return d.length}
  Q.push({n:++ML.n,w,d,c:1,t:Date.now()});mlTrim();return d.length}
 /* เงินเปลี่ยนโดยไม่ผ่าน mny: ของขวัญจากผู้พัฒนา (ช่อง S.giftSeen บอกว่าเพิ่งรับใบไหน) คำสั่งผู้พัฒนา นอกนั้นจดเป็น zz และนับไว้ให้ตัวตรวจฟ้อง */
-const mlExt=()=>{const g=S.giftSeen,L=g&&typeof g==='object'?Object.keys(g):[],nw=ML.seen?L.filter(k=>!ML.seen.has(k)):[];ML.seen=new Set(L);if(nw.length)return 'gift,'+nw.slice(-8).join('.');try{if(isGM())return 'gm'}catch(e){}return 'zz'};
-function mlSync(){if(ML.on)mlRec(MLS.length?MLS[MLS.length-1]:mlExt)}
+const mlExt=()=>{const g=S.giftSeen,L=g&&typeof g==='object'?Object.keys(g):[],nw=ML.seen?L.filter(k=>!ML.seen.has(k)):[];ML.seen=new Set(L);if(nw.length)return 'gift,'+nw.slice(-8).join('.');const fx=ledFx(ML);if(fx)return fx;try{if(isGM())return 'gm'}catch(e){}return 'zz'};
+/* ผู้ดูแลกู้เซฟให้ (รอบ 289): เกมจดรหัสคำสั่งกู้ไว้ท้ายช่อง S.fixd ทันทีหลังคืนค่า รหัสใหม่ = เงินหรือของที่เพิ่งเปลี่ยนมาจากคำสั่งนั้น เซิร์ฟเวอร์จดไว้ตอนผู้ดูแลสั่งว่าคืนได้ไม่เกินเท่าไร (rules เหตุ sfx) L คือ ML หรือ IL */
+function ledFx(L){const a=Array.isArray(S.fixd)?S.fixd:[],k=a.length?String(a[a.length-1]):'',o=L.fd;L.fd=k;return k&&k!==o?'sfx,'+k:''}
+function mlSync(){if(ML.on&&!mlRec(MLS.length?MLS[MLS.length-1]:mlExt))ledFx(ML)}
 /* รอบ 284: ของที่เข้าออกกระเป๋าระหว่างคำสั่งนี้ จดเป็นรายการเดียวด้วยเหตุเดียวกับเงิน (กรอบ ilOpen ilClose ใน item-ledger.js) */
 function mny(why,fn){const F=ilOpen(why);if(ML.on)try{mlSync()}catch(e){ML.err++}MLS.push(why);try{return fn()}finally{MLS.pop();if(ML.on)try{mlRec(why)}catch(e){ML.err++}try{ilClose(F)}catch(e){IL.err++}}}
 const mnyGood=i=>ML.on&&ML.w[i]&&mlOk(ML.b[i])?ML.b[i]:null;/* ยอดล่าสุดที่ถูกต้องของกระเป๋าที่ i ใช้กู้ค่าเสีย สมุดบัญชียังไม่เปิด หรือไม่เคยเห็นยอดจริงของกระเป๋านี้ คืน null */
@@ -328,8 +335,30 @@ function mlBoot(re){const old=typeof S.led278==='string'?S.led278.split('~').fil
  const raw=[S.coin,S.gold,S.sm,S.sh,S.sx];raw.forEach((v,i)=>{if(mlOk(v))return;const g=re&&mlOk(ML.b[i])?ML.b[i]:lb&&lb.length===7&&mlOk(lb[i])?lb[i]:0;S[MLF[i]]=g;if(g>0){ML.fix++;try{bugLog('สมุดบัญชีเงิน','เปิดเกมแล้วยอด'+MLN[i]+'เสีย คืนจากยอดล่าสุดในสมุดบัญชี')}catch(e){}}});
  try{ML.bld=String(+((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||'')}catch(e){ML.bld=''}
  const a=mlRd().map((v,i)=>v===null?0:mlOk(v)?v:(re&&mlOk(ML.b[i])?ML.b[i]:0));
- ML.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');ML.op=a.slice();ML.b=a.slice();ML.s=[0,0,0,0,0,0,0];ML.n=0;ML.sl=0;ML.q=[];ML.sv=[];ML.ak=0;ML.pa=0;ML.prev=old;ML.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);ML.on=1;ML.t0=Date.now();if(re)ML.re++;for(let i=0;i<7;i++)if(mlHas(i))ML.w[i]=1}
+ ML.ep=Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0');ML.op=a.slice();ML.b=a.slice();ML.s=[0,0,0,0,0,0,0];ML.n=0;ML.sl=0;ML.q=[];ML.sv=[];ML.ak=0;ML.pa=0;ML.prev=old;ML.seen=new Set(S.giftSeen&&typeof S.giftSeen==='object'?Object.keys(S.giftSeen):[]);ledFx(ML);ML.on=1;ML.t0=Date.now();if(re)ML.re++;for(let i=0;i<7;i++)if(mlHas(i))ML.w[i]=1}
 const mlTimer=()=>{try{clearInterval(ML.iv)}catch(e){}ML.tick=Date.now();ML.iv=setInterval(()=>{ML.tick=Date.now();try{mlSync()}catch(e){ML.err++}try{ilSync()}catch(e){IL.err++}},1000)};
+/* ===== รอบ 289: ความคืบหน้าล่าสุดที่อยู่แค่ในเครื่องนี้ =====
+   เกมเก็บสำเนาทั้งเซฟไว้ในเครื่องทุก 15 วินาที (คีย์ ipo_ug75 พร้อมลายเซ็น และสมุดที่ปิดยอดตรงกับตอนนั้น) เซฟที่โหลดมาเก่ากว่าสำเนาได้ เช่นเซฟหลักในเครื่องหาย หรือเซฟท้ายๆ ไปไม่ถึงเซิร์ฟเวอร์
+   ใช้สำเนาแทนได้เมื่อพิสูจน์ได้ครบ: ลายเซ็นถูก  สมุดเงิน สมุดของ และสมุดขั้นพลังในสำเนาเดินต่อจากสมุดในเซฟที่โหลดมาครบทุกเลขลำดับ  เงิน กระเป๋า ขั้นพลัง และแต้มของสำเนาเท่ากับเซฟที่โหลดมาบวกรายการเหล่านั้นพอดี
+   ใช้ทั้งก้อนหรือไม่ใช้เลย ไม่เอาสองเซฟมาผสมกัน ทุกช่องจึงเป็นของเวลาเดียวกัน และเซิร์ฟเวอร์ตรวจรายการที่ขาดไปได้ทุกรายการ (ก้อนของรอบก่อนติดไปกับเซฟแรก)
+   ประกาศแบบ function และไม่ใช้ค่าคงที่ของไฟล์นี้ เพราะ game-core.js เรียกตอนอ่านเซฟ ก่อนส่วนนี้ทำงาน */
+function ledNext(h,t,ni,li){/* ก้อนใน t ต่อจากก้อน h ครบทุกเลขไหม คืนรายการที่เพิ่มมา ไม่ครบคืน null  ni ช่องเลขล่าสุด li ช่องรายการ */
+ const H=String(h||'').split('~')[0].split('|'),P=String(t||'').split('~').slice(0,4).map(x=>x.split('|')),j=P.findIndex(p=>p[1]===H[1]),L=[];if(H.length<=li||j<0)return null;
+ for(let i=j;i>=0;i--){let n=i===j?+H[ni]:0;if(P[i].length<=li||!(+P[i][ni]>=n))return null;for(const e of P[i][li]?P[i][li].split(';'):[]){const a=e.split(':'),k=+a[0],z=/^zc,(\d+)$/.exec(a[1]||'');if(i===j&&k<=+H[ni])continue;if(k!==n+(z?+z[1]:1))return null;/* zc = หลายรายการที่ถูกรวมตอนเน็ตหลุดนาน กินหลายเลข */n=k;L.push(a)}if(n!==+P[i][ni])return null}return L}
+function ledWal(o){const z=v=>v==null?0:+v,w=q=>q&&typeof q==='object'?z(q.cash):0;return[z(o.coin),z(o.gold),z(o.sm),z(o.sh),z(o.sx),w(o.rj200),w(o.mw)]}
+function ledWhy(l,o){/* คืนข้อความว่างเมื่อสำเนา o เดินต่อจากเซฟ l จริง */
+ const near=(a,b)=>Math.abs(a-b)<=1e-3+Math.abs(a)*1e-9,M=ledNext(l.led278,o.led278,4,6),T=ledNext(l.itm284,o.itm284,3,5),X=ledNext(l.led286,o.led286,4,6);if(!M)return 'สมุดเงินไม่ต่อกัน';if(!T)return 'สมุดของไม่ต่อกัน';if(!X)return 'สมุดขั้นพลังไม่ต่อกัน';
+ const w=ledWal(l),v=ledWal(o),b=String(o.led278).split('|')[5].split(',').map(Number);for(const e of M)for(const x of (e[2]||'').split('_'))w[+x[0]]+=Number(x.slice(1));if(!w.every((q,i)=>near(q,v[i])&&near(q,b[i])))return 'เงินไม่เท่ากับสมุด';
+ const g=ilBag(l),h=ilBag(o);for(const e of T)for(const x of e[2]==='-'?[]:e[2].split('/')){const i=x.search(/[+-]/),k=x.slice(0,i);g.set(k,(g.get(k)||0)+Number(x.slice(i)))}for(const k of new Set([...g.keys(),...h.keys()]))if(!near(g.get(k)||0,h.get(k)||0))return 'กระเป๋าไม่เท่ากับสมุด';
+ if(ilFp(h,false)+','+ilFp(h,true)!==String(o.itm284).split('|')[4])return 'ลายนิ้วกระเป๋าไม่ตรง';
+ /* ขั้นพลังและแต้มฝึกฝน (รอบ 286): ค่าหลังรายการล่าสุดของเซฟที่โหลดมา + รายการใหม่ + ส่วนที่ยังพักรวมอยู่ในสำเนา (ช่องที่ 8) */
+ const p=String(o.led286).split('~')[0].split('|')[7]||'',r=String(l.led286).split('|')[5].split(',').map(Number);let mx=r[1];for(const e of X.concat(p?p.split(';').map(x=>[0].concat(x.split(':'))):[])){const d=(e[2]||'').split(',').map(Number);r[0]+=d[0];r[1]+=d[1];mx=Math.max(mx,r[1])}
+ return r[0]===Number(o.step)&&Math.abs(r[1]-(+o.exp||0))<=1e-3+mx*1e-9?'':'ขั้นพลังหรือแต้มไม่เท่ากับสมุด'}
+function ledPick(l){const R=PV9.__LPK289={use:0,why:'',sv:0,to:0};try{const K=PV9.__KEY||'ipo1',raw=localStorage.getItem('ipo_ug75|'+K);if(!raw)return null;const o=JSON.parse(raw);if(!okSave(o))return null;R.sv=Math.floor(+l.sv||0);R.to=Math.floor(+o.sv||0);if(!(R.to>R.sv))return null;
+  const F=q=>Array.isArray(q.fixd)?q.fixd:[];if(F(l).some(id=>!F(o).includes(id)))return null;/* เซฟที่โหลดมาเพิ่งถูกผู้ดูแลกู้ให้ */if(Math.floor(+o.step||0)<Math.floor(+l.step||0)){R.why='ขั้นพลังต่ำกว่า';return null}
+  if(sgSt99(raw)!=='ok'){R.why='ลายเซ็นไม่ตรง';return null}R.why=ledWhy(l,o);if(!R.why){R.use=1;return o}try{if(!localStorage.getItem(K+'_bak2'))localStorage.setItem(K+'_bak2',raw)}catch(e){}/* ต่อกันไม่ได้ เก็บไว้ให้ระบบสำรองส่งขึ้นเซิร์ฟเวอร์ ผู้ดูแลกู้ได้ */return null}catch(e){R.why='อ่านสำเนาไม่ได้ '+((e&&e.message)||e);return null}}
+/* เขียนสำเนา: ปิดยอดสมุดให้ตรงกับตอนนี้โดยไม่จดว่าเซิร์ฟเวอร์ได้รับแล้ว (ต่างจาก mnySeal) */
+function ledCopy(){const z={};if(ML.on){mlSync();z.led278=[mlStr()].concat(ML.prev).join('~')}if(IL.on)z.itm284=ilShut();if(RL.on){rlSync();z.led286=[rlStr()].concat(RL.prev).join('~')}const o=Object.assign({},S,z);delete o.ck;delete o.dev;delete o.chat;delete o.snap;const b=JSON.stringify(o);return b.slice(0,-1)+',"ck":"'+sg99(b)+'"}'}
 /* ===== ทะเบียนตัวกันและตัวซ่อมของระบบที่เซิร์ฟเวอร์ตัดสิน (ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย") =====
    grd({id,n,chk,fix,off}) chk คืนข้อความว่างเมื่อปกติ คืนข้อความเมื่อเสีย / fix ซ่อม แล้วระบบตรวจซ้ำเองว่าหายจริง / off (ไม่มีก็ได้) ปิดระบบนั้นอย่างปลอดภัยเมื่อซ่อมไม่หาย 3 ครั้งติดกัน เกมเล่นต่อได้
    ทุกตัวต้องมีข้อทดสอบที่แกล้งทำให้เสียแล้วดูว่าจับได้และซ่อมหายจริงใน tools/tests-r209/r278/t_led278.js (ชุดทดสอบไล่รายชื่อจากทะเบียนนี้เอง ขาดตัวไหนตก) */
@@ -14421,18 +14450,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
    if(Array.isArray(UG.sec)&&UG.sec.length){if(!Array.isArray(S.sec))S.sec=[];const miss=UG.sec.filter(id=>!S.sec.includes(id));if(miss.length){miss.forEach(id=>S.sec.push(id));fix('ตำราลับ','ตำราลับที่ปลดล็อกหาย '+miss.join(' '))}}
    [...(Array.isArray(S.pets)?S.pets:[]),...(Array.isArray(S.pen)?S.pen:[])].forEach(q=>{if(!q||typeof q.id!=='string')return;const w=UG.pst[q.id];if(Number.isInteger(w)&&Number.isInteger(q.st)&&q.st<w&&w<=20){fix('สัตว์อสูร','ความแข็งแกร่ง'+(q.n||'')+' ลดจาก '+w+' เป็น '+q.st);q.st=w}});
    ugSnap()}catch(e){R75.err++}},3000)},7000);
- /* 3b) ข้ามการโหลดเกม: สำเนาในเครื่องพร้อมเลขลำดับเซฟ */
- const LKK=()=>'ipo_ug75|'+(PV9.__KEY||'ipo1');
- setTimeout(()=>{try{const raw=localStorage.getItem(LKK());if(raw&&!(typeof isGM==='function'&&isGM())){let o=null;try{o=JSON.parse(raw)}catch(e){o=null}
-    const sv0=Math.floor(+S.sv||0),svo=o&&Math.floor(+o.sv||0);
-    if(o&&okSave(o)&&svo>sv0&&!(Array.isArray(o.fixd)&&Array.isArray(S.fixd)&&S.fixd.some(id=>!o.fixd.includes(id)))){/* เซฟที่โหลดมาเก่ากว่าที่เครื่องนี้เคยเล่น และไม่ใช่เซฟที่เพิ่งถูกกู้คืน */
-     let ch=[];try{ch=PV9.__SB69&&PV9.__SB69.merge?mny('rst',()=>PV9.__SB69.merge(o)):[]}catch(e){ch=[]}
-     const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){xpg('rst',()=>{S.step=st});ch.push('step')}
-     ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});{const op236=Math.min(.1,Math.max(0,+o.permAtk||0));/* รอบ 236: รับจากเซฟอีกชุดไม่เกิน +10% */if(op236>(+S.permAtk||0)){S.permAtk=op236;ch.push('permAtk')}}
-     if(Array.isArray(o.sec)){if(!Array.isArray(S.sec))S.sec=[];o.sec.forEach(id=>{if(typeof id==='string'&&!S.sec.includes(id)){S.sec.push(id);ch.push('sec')}})}
-     if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('เกมคืนค่าของเจ้าที่ลดลงเพราะโหลดเซฟเก่าให้แล้ว',1)}}}
-   }catch(e){R75.err++}
-  setInterval(()=>{try{if(PV9.__DUP||PV9.__SAVE_LOCK||PV9.__FIXING)return;localStorage.setItem(LKK(),JSON.stringify(S))}catch(e){}},15000)},9000);
+ /* 3b) สำเนาทั้งเซฟในเครื่อง ย้ายไปอยู่กับตัวเลือกเซฟใน money-ledger.js ส่วน 002880 (รอบ 289) */
  /* 4) เสียงให้ทั้งเกมฟัง */
  PV9.__SND75={send:async n=>{if(!(typeof isGM==='function'&&isGM()))return;const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;if(!M||!M.ready||!M.auth||!M.auth.currentUser)return say('[ผู้พัฒนา] ยังไม่ต่อเซิร์ฟเวอร์ เสียงนี้เจ้าได้ยินคนเดียว',1);
    try{await M.rt.set(M.rt.push(M.rt.ref(M.rdb,'giftall')),{snd:1,n:String(n).slice(0,80),by:M.auth.currentUser.uid,t:M.rt.serverTimestamp()});R75.snd++}catch(e){say('[ผู้พัฒนา] ส่งเสียงให้ทั้งเกมไม่สำเร็จ '+String((e&&(e.code||e.message))||e).slice(0,60),1)}},
@@ -31485,6 +31503,20 @@ if(RL.on)rlTimer();
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(!RL.on||erN()<=5||en>=3)return;en++;xpgSeal();rlBoot(1);rlTimer();eb=RL.err;fx.push(['rlm_err',N+': ผิดพลาดสะสม เปิดสมุดรอบใหม่แล้ว'])}catch(e){}});
  /* ตอนเริ่ม: ก้อนที่จะส่งต้องอ่านกลับได้ ส่วนที่พักของรอบก่อนต้องปิดยอดได้ ค่าเสียต้องไม่ผ่าน */
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const t='1|abcdef12|1|3,100|2|3,160|1:gm:3,0;2:eatx,jujube,1:0,60|med,z,3,60:0,5:2',c=rlClose(t),f=c.split('|');if(!RLRX.test(t)||!RLRX.test(c)||f[4]!=='3'||f[5]!=='3,165'||f[7]!=='')is.push(N+': ปิดยอดก้อนของรอบก่อนไม่ได้');if(rlOk(NaN,1)||rlOk(-1,0)||rlOk(R.length,0)||rlOk(1.5,0)||!rlOk(0,0)||!rlOk(0.5,1))is.push(N+': แยกค่าเสียไม่ถูก');if(RL.on&&!RLRX.test(rlStr()))is.push(N+': ก้อนที่จะส่งเสียรูป')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
+/* สำเนาทั้งเซฟพร้อมลายเซ็นและสมุดที่ปิดยอดตรงกัน ตัวเลือกเซฟตอนโหลด (ledPick) ใช้เมื่อเซฟที่โหลดมาเก่ากว่าและพิสูจน์ได้ว่าเดินต่อจากกัน หยุดเขียนเมื่อเครื่องนี้ไม่ใช่เจ้าของเซฟ เซฟล็อก หรือผู้ดูแลกำลังกู้ให้ */
+const LCP={t:Date.now(),raw:'',err:0,eb:0,en:0,off:0,iv:0};PV9.__LCP289=LCP;
+const lcK=()=>'ipo_ug75|'+(PV9.__KEY||'ipo1'),lcHold=()=>!!(LCP.off||PV9.__DUP||PV9.__SAVE_LOCK||PV9.__FIXING);
+function lcSave(){if(lcHold())return;try{const r=ledCopy();localStorage.setItem(lcK(),r);LCP.raw=r;LCP.t=Date.now()}catch(e){LCP.err++}}
+const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTimer();
+{const N='สำเนาเซฟในเครื่อง',P=PV9.__LPK289,er=()=>LCP.err-LCP.eb;let lastG=Date.now(),wakeT=0;
+ if(P&&(P.use||P.why))setTimeout(()=>{try{bugLog('เซฟเก่ากว่า',P.use?'โหลดเซฟเลขลำดับ '+P.sv+' แต่เครื่องนี้เล่นถึง '+P.to+' และต่อกันครบ ใช้ของเครื่องนี้':'สำเนาในเครื่องใหม่กว่าแต่ใช้ไม่ได้ '+P.why)}catch(e){}if(P.use)say('ใช้ความคืบหน้าล่าสุดในเครื่องนี้แล้ว',1)},4500);
+ /* ทั้งหน้าเกมหยุดไปพร้อมกัน (พับจอ) ไม่ใช่ตัวเขียนเสีย เริ่มนับใหม่จากตอนที่หน้าเกมตื่น (B284-08) */
+ grd({id:'cpy_on',n:N,off:()=>{LCP.off=1;clearInterval(LCP.iv)},chk:()=>{const now=Date.now();if(now-lastG>8000)wakeT=now;lastG=now;if(lcHold()){LCP.t=now;return ''}if(now-Math.max(LCP.t,wakeT)>45000)return 'ไม่ได้เขียนเกิน 45 วินาที';if(!LCP.raw)return '';let r=null;try{r=localStorage.getItem(lcK())}catch(e){}return r===LCP.raw?'':'หายหรือถูกเปลี่ยน'},fix:()=>{lcTimer();lcSave()}});
+ CHK.push(()=>er()>5?[N+': เขียนไม่สำเร็จสะสม '+er()+' ครั้ง']:[]);
+ /* เขียนไม่สำเร็จซ้ำ (ที่เก็บในเครื่องเต็ม): ลบสำเนาเก่าแล้วเขียนใหม่ ไม่เกิน 3 ครั้งต่อการเปิดเกม เกินนั้นตัวตรวจฟ้องค้างไว้ ไม่วนซ่อม เซฟหลักไม่เกี่ยว */
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(er()<=5||LCP.en>=3||lcHold())return;LCP.en++;localStorage.removeItem(lcK());LCP.raw='';LCP.eb=LCP.err;lcSave();fx.push(['cpy_err',N+': ลบสำเนาเก่าแล้วเขียนใหม่'])}catch(e){}});
+ /* ตอนเริ่ม: สำเนาที่เขียนต้องพิสูจน์ตัวเองได้ และสำเนาที่ยอดไม่ลงตัวต้องไม่ผ่าน */
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{if(!ML.on||!IL.on||!RL.on)return;const a=JSON.parse(ledCopy()),w=ledWhy(a,a);if(w)is.push(N+': พิสูจน์ตัวเองไม่ได้ '+w);if(!ledWhy(a,Object.assign({},a,{coin:(+a.coin||0)+5}))||!ledWhy(a,Object.assign({},a,{exp:(+a.exp||0)+5})))is.push(N+': แยกสำเนาที่ยอดไม่ลงตัวไม่ได้')}catch(e){is.push(N+': ตรวจตอนเริ่มพัง '+((e&&e.message)||e))}})}
 /* ผู้บงการสั่ง 24 ธ.ค. 2569 17:17 หลังมีผู้เล่นแจ้งว่าชื่อไอเทมผิด (B288-01)
    ชื่อของส่วนมากเกมต่อคำเอง (ชนิดอาวุธกับชื่อต้นแบบ ชิ้นส่วนกับชื่ออสูร ชุดกับถิ่น) คำจึงชนกันได้ เดิมมี แส้พัดอัสนีทองคำ เศษวิญญาณวิญญาณน้ำแข็งเหมันต์ หมวกทะเลดาวดาวแกร่ง
    ตรวจทุกชื่อของทั้งสองโลกตอนเริ่มเกม ทุก 5 นาที และทุกครั้งที่จำนวนชนิดของเปลี่ยน: คำเดียวกันติดกันสองครั้ง / อาวุธสองชนิดในชื่อเดียว / ตัวเลขในชื่อไม่ตรงค่าจริง / ชื่อเดียวกันสองชิ้น

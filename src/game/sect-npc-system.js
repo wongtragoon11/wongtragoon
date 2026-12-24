@@ -1837,18 +1837,7 @@ try{(()=>{/* ===== รอบที่ 75 (14 พ.ย. 2569) =====
    if(Array.isArray(UG.sec)&&UG.sec.length){if(!Array.isArray(S.sec))S.sec=[];const miss=UG.sec.filter(id=>!S.sec.includes(id));if(miss.length){miss.forEach(id=>S.sec.push(id));fix('ตำราลับ','ตำราลับที่ปลดล็อกหาย '+miss.join(' '))}}
    [...(Array.isArray(S.pets)?S.pets:[]),...(Array.isArray(S.pen)?S.pen:[])].forEach(q=>{if(!q||typeof q.id!=='string')return;const w=UG.pst[q.id];if(Number.isInteger(w)&&Number.isInteger(q.st)&&q.st<w&&w<=20){fix('สัตว์อสูร','ความแข็งแกร่ง'+(q.n||'')+' ลดจาก '+w+' เป็น '+q.st);q.st=w}});
    ugSnap()}catch(e){R75.err++}},3000)},7000);
- /* 3b) ข้ามการโหลดเกม: สำเนาในเครื่องพร้อมเลขลำดับเซฟ */
- const LKK=()=>'ipo_ug75|'+(window.__KEY||'ipo1');
- setTimeout(()=>{try{const raw=localStorage.getItem(LKK());if(raw&&!(typeof isGM==='function'&&isGM())){let o=null;try{o=JSON.parse(raw)}catch(e){o=null}
-    const sv0=Math.floor(+S.sv||0),svo=o&&Math.floor(+o.sv||0);
-    if(o&&okSave(o)&&svo>sv0&&!(Array.isArray(o.fixd)&&Array.isArray(S.fixd)&&S.fixd.some(id=>!o.fixd.includes(id)))){/* เซฟที่โหลดมาเก่ากว่าที่เครื่องนี้เคยเล่น และไม่ใช่เซฟที่เพิ่งถูกกู้คืน */
-     let ch=[];try{ch=window.__SB69&&window.__SB69.merge?mny('rst',()=>window.__SB69.merge(o)):[]}catch(e){ch=[]}
-     const st=Math.floor(+o.step||0);if(Number.isInteger(st)&&st>Math.floor(+S.step||0)&&st<R.length){xpg('rst',()=>{S.step=st});ch.push('step')}
-     ['kills'].forEach(k=>{if(Math.floor(+o[k]||0)>Math.floor(+S[k]||0)){S[k]=Math.floor(+o[k]);ch.push(k)}});{const op236=Math.min(.1,Math.max(0,+o.permAtk||0));/* รอบ 236: รับจากเซฟอีกชุดไม่เกิน +10% */if(op236>(+S.permAtk||0)){S.permAtk=op236;ch.push('permAtk')}}
-     if(Array.isArray(o.sec)){if(!Array.isArray(S.sec))S.sec=[];o.sec.forEach(id=>{if(typeof id==='string'&&!S.sec.includes(id)){S.sec.push(id);ch.push('sec')}})}
-     if(ch.length){R75.ug++;try{bugLog('เซฟเก่ากว่า','โหลดเซฟเลขลำดับ '+sv0+' แต่เครื่องนี้เคยเล่นถึง '+svo+' คืนค่าที่ลดลง: '+[...new Set(ch)].join(' '))}catch(e){}try{save()}catch(e){}say('เกมคืนค่าของเจ้าที่ลดลงเพราะโหลดเซฟเก่าให้แล้ว',1)}}}
-   }catch(e){R75.err++}
-  setInterval(()=>{try{if(window.__DUP||window.__SAVE_LOCK||window.__FIXING)return;localStorage.setItem(LKK(),JSON.stringify(S))}catch(e){}},15000)},9000);
+ /* 3b) สำเนาทั้งเซฟในเครื่อง ย้ายไปอยู่กับตัวเลือกเซฟใน money-ledger.js ส่วน 002880 (รอบ 289) */
  /* 4) เสียงให้ทั้งเกมฟัง */
  window.__SND75={send:async n=>{if(!(typeof isGM==='function'&&isGM()))return;const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;if(!M||!M.ready||!M.auth||!M.auth.currentUser)return say('[ผู้พัฒนา] ยังไม่ต่อเซิร์ฟเวอร์ เสียงนี้เจ้าได้ยินคนเดียว',1);
    try{await M.rt.set(M.rt.push(M.rt.ref(M.rdb,'giftall')),{snd:1,n:String(n).slice(0,80),by:M.auth.currentUser.uid,t:M.rt.serverTimestamp()});R75.snd++}catch(e){say('[ผู้พัฒนา] ส่งเสียงให้ทั้งเกมไม่สำเร็จ '+String((e&&(e.code||e.message))||e).slice(0,60),1)}},

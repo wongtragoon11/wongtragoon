@@ -37,6 +37,7 @@ class Realm extends Money {
   constructor(srv, o) { super(srv, o); this.seenN = new Map(); }
   get kind() { return 'RLM'; } get nm() { return 'สมุดขั้นพลัง'; } get idp() { return 'rlm'; }
   cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x, t) { return judge(this.R, this.T, e, x, t); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); }
+  wealth(o) { const s = Number(o.step), e = Number(o.exp), x = Number.isFinite(e) && e > 0 ? e : 0; return [Number.isInteger(s) && s > 0 ? s : 0, x, x]; } // เซฟที่ผู้ดูแลกู้ให้ (รอบ 289 กลไกอยู่ที่ money.js)
   giftSum(L) { return Math.max(0, ...L.map(v => +v.step || 0)); } giftOver(d, t) { return d[0] > t || d[1] !== 0; }
   blocks(s) { const a = s.split('\n'), P = a[0].split('~').slice(0, 4).map(parse); if (P[0]) { const v = (a[1] || '').split(','); P[0].v = v.length === 2 ? v.map(Number) : null; } return P; }
   // ส่วนที่พักรวมอยู่เปลี่ยนทุกวินาทีตอนนั่งสมาธิ แต่ยังไม่มีเลขลำดับ จึงไม่ต้องลงบัญชีทุกเซฟ ลงเมื่อมีรายการใหม่ หรือครบหนึ่งนาที (เทียบค่าในเซฟ)
