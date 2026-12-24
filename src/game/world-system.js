@@ -4497,8 +4497,8 @@ try{(()=>{
   if(MORT.includes(o.role))return Math.max(b,Math.min(b+4,12));if(o.role==='guard')return Math.max(b,Math.min(b+6,headSt(z)-1));return Math.max(b,Math.min(b+8,headSt(z)-2,58))};
  const RAT=st=>{st=Math.max(0,st|0);if(st<R.length)return R[st];const k=Math.pow(1.6,st-R.length+1);return R[R.length-1].map(v=>v*k)};
  const nStat=(st,eq)=>{const r=RAT(st),q=eq>0&&Number.isFinite(eq)?eq:1;return{atk:r[0]*q,mhp:r[1]*q,mqi:r[2]*q,def:(5+st*3)*q,bm:1+Math.min(2,st/30)}};/* วิชาที่ผู้ฝึกตนขั้นนั้นมักเรียนได้ ตัวคูณขึ้นช้าๆ ถึงสามเท่าที่ขั้น 60 เท่ากับเพดานของผู้เล่น */
- const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi)};
- const myPow=()=>POW123(atk(),defn(),mhp(),mqi());
+ const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi,st)};
+ const myPow=()=>POW123(atk(),defn(),mhp(),mqi(),S.step);
  const RINC={fish:30,trader:60,inn:45,flower:25,courier:20,miner:40,shipw:40,guard:50,elder:70,hunter:55,explorer:50,lore:25,disciple:35,rogue:30};
  const aInc=(o,st)=>(RINC[o.role]||(isEld(o)?120:40))*Math.pow(1+st,1.5);
  const pillP=st=>270*Math.pow(1+st,1.5),healP=st=>45*Math.pow(1+st,1.5);

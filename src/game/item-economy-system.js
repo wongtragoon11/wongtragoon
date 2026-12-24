@@ -231,7 +231,7 @@ function myEq(){const o=[];const p=(s,id)=>{if(id&&I[id])o.push(s+':'+id+':'+enh
 function eqLines(eq){const m={};String(eq||'').split('|').forEach(s=>{const a=s.split(':');if(a.length>=2&&a[0]&&a[1])m[a[0]]=[a[1],Math.max(0,Math.floor(+a[2]||0))]});
  return EQSL.map(([k,l])=>{const e=m[k];if(!e)return{t:l+' ไม่ได้สวม'};let n=I[e[0]]&&I[e[0]].n?String(I[e[0]].n):'ของที่เกมรุ่นนี้ไม่รู้จัก';try{const P9=window.__PRM126;if(I[e[0]]&&I[e[0]].prm&&P9&&P9.pname&&P9.pname(e[0]))n=P9.pname(e[0])}catch(x){}/* รอบ 160: ของร้านหยกบอกชื่อและระดับ ไม่ใช้ค่าพลังตามขั้นของคนดู */return{t:l+' '+n+(e[1]?' หลอมแล้ว +'+e[1]:'')}})}
 function selfCard(){const c={n:String(S.pname||'ผู้ฝึกตน').slice(0,24)||'ผู้ฝึกตน',st:Math.max(0,S.step|0),hp:Math.max(0,Math.floor(+S.hp||0)),mh:Math.max(1,Math.floor(+mhp()||1)),at:Math.max(0,Math.floor(+atk()||0)),df:Math.max(0,Math.floor(+defn()||0)),pw:0,eq:myEq(),ti:'',ch:''};
- try{c.pw=Math.max(0,Math.floor(+POW123(atk(),defn(),mhp(),mqi())||0))}catch(e){}try{const P=window.__PRM126;c.ti=String((P&&P.curTitle&&P.curTitle())||'').slice(0,40)}catch(e){}try{c.ch=String((window.__CS100&&window.__CS100.tt&&window.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90)}catch(e){}return c}
+ try{c.pw=Math.max(0,Math.floor(+POW123(atk(),defn(),mhp(),mqi(),S.step)||0))}catch(e){}try{const P=window.__PRM126;c.ti=String((P&&P.curTitle&&P.curTitle())||'').slice(0,40)}catch(e){}try{c.ch=String((window.__CS100&&window.__CS100.tt&&window.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90)}catch(e){}return c}
 function cardLines(c,self){c=c||{};const F=n=>Math.round(+n||0).toLocaleString('en-US'),L=[],put=f=>{try{const t=f();if(t)L.push({t:String(t)})}catch(e){}};
  put(()=>String(c.n||'ผู้ฝึกตน')+(self?' (ตัวเจ้าเอง)':''));/* รอบ 159: บรรทัดแรกคือชื่อเสมอ ฉายาที่เติมแยกไว้บรรทัดถัดไป */put(()=>c.ti?'ฉายาที่เติม '+String(c.ti):'');put(()=>'ขั้นพลัง '+realmName(Math.max(0,Math.min(R.length-1,+c.st|0))));put(()=>'พลังรวม '+F(c.pw));
  put(()=>+c.mh>0?'เลือด '+F(c.hp)+' จาก '+F(c.mh)+' ('+Math.max(0,Math.min(100,Math.round(100*(+c.hp||0)/(+c.mh))))+' เปอร์เซ็นต์)':'');put(()=>'พลังโจมตี '+F(c.at));put(()=>'ป้องกัน '+F(c.df));
@@ -320,11 +320,11 @@ function slReAsk(o,done){const f=slFind(o&&o.u);if(!f)return say('ไม่พ�
    done(true);say((fu?'ล้างแล้ว ได้ค่าเต็มทั้งสามค่า เดิม ':'ล้างแล้ว เดิม ')+was.replace(/^วิญญาณ\S+ ของ.*? โจมตี/,'โจมตี')+' ตอนนี้ '+slInfo(o),1)},back:()=>(done(false),say('ไม่ล้าง')),backT:'↩ ไม่ล้าง กลับ'})}
 function slEmbed(k,u){const f=slFind(u),bag=slBag();if(!f||f.w!=='bag')return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const o=f.o;if(!slK().includes(k))return say('ช่องนี้ฝังวิญญาณไม่ได้');
  if(!slId(k))return say('ต้องสวม'+slN(k)+'ก่อนจึงฝังวิญญาณได้');if(S.step<o.st)return say('วิญญาณดวงนี้ต้องถึง'+realmName(o.st)+'ก่อน');
- const i=bag.indexOf(o);if(i<0)return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const pw0=POW123(atk(),defn(),mhp(),mqi());bag.splice(i,1);const K=slSock(),old=K[k];K[k]=o;if(old&&typeof old==='object')bag.push(old);SLST.emb++;
- try{sfx('soulset')}catch(e){}/* รอบ 192: ฝังวิญญาณ = เสียงกลอนโลหะลงช่อง รอบ 222 ส่วนที่ 8: แยกจากเสียงติดตั้งวิชาลงปุ่ม */try{save()}catch(e){}const pw1=POW123(atk(),defn(),mhp(),mqi());
+ const i=bag.indexOf(o);if(i<0)return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const pw0=POW123(atk(),defn(),mhp(),mqi(),S.step);bag.splice(i,1);const K=slSock(),old=K[k];K[k]=o;if(old&&typeof old==='object')bag.push(old);SLST.emb++;
+ try{sfx('soulset')}catch(e){}/* รอบ 192: ฝังวิญญาณ = เสียงกลอนโลหะลงช่อง รอบ 222 ส่วนที่ 8: แยกจากเสียงติดตั้งวิชาลงปุ่ม */try{save()}catch(e){}const pw1=POW123(atk(),defn(),mhp(),mqi(),S.step);
  say('ฝัง'+slLine(o)+' ใน'+slN(k)+'แล้ว'+(old?' ดวงเดิมกลับเข้ากระเป๋า':'')+' พลังรวม '+slF(pw0)+' เป็น '+slF(pw1),1)}
 function slOut(k){const K=slSock(),o=K[k];if(!o)return say('ช่องนี้ไม่มีวิญญาณ');if(slBag().length>=SLMAX)return say('วิญญาณในกระเป๋าเต็ม '+SLMAX+' ดวง สลายดวงที่ไม่ใช้ก่อน');
- delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' แล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp(),mqi())),1)}
+ delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' แล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp(),mqi(),S.step)),1)}
 function slDissolve(u){const bag=slBag(),i=bag.findIndex(o=>o&&o.u===u);if(i<0)return 0;const o=bag[i],n=slDsOf(o);bag.splice(i,1);add('slsh',n,'slds,'+(o.g|0)+','+Math.floor(Math.max(0,+o.st||0)));try{sfx('buy')}catch(e){}try{save()}catch(e){}return n}
 /* ย่อยอุปกรณ์: ของในกระเป๋าเท่านั้น (ชิ้นที่สวมอยู่ไม่อยู่ในกระเป๋า) ของร้านหยกย่อยไม่ได้ (ระบบร้านหยกคืนของที่หายตามบันทึกการซื้อ ย่อยได้ = เสกวิญญาณได้ไม่จำกัด) */
 function slCanDis(id){const d=I[id];return !!d&&(d.u==='eq'||d.u==='arm'||d.u==='acc')&&!d.prm&&slCnt(id)>0}
@@ -762,7 +762,7 @@ try{(()=>{
  /* ----- เมนูอุปกรณ์ (C) ครบ 8 ช่อง ----- */
  const SLOTS=[['wpn','อาวุธ'],['arm','เกราะ']].concat(ACSK.map(k=>[k,ACSL[k]]));
  const slotId=k=>k==='wpn'||k==='arm'?(S[k]&&I[S[k]]?S[k]:null):accOf(k);
- A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp(),mqi()))+' โจมตี '+F(atk())+' ป้องกัน '+F(defn()),SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):''),k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
+ A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp(),mqi(),S.step))+' โจมตี '+F(atk())+' ป้องกัน '+F(defn()),SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):''),k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
  /* รอบ 164: ถอดของในช่อง (เดิมอยู่ใน Enter ของเมนู C ตอนนี้เป็นรายการแรกของเมนูช่อง) */
  const unequip22=k=>{const id=slotId(k);mode='play';mn=null;if(!id)return say('ช่องนี้ว่าง');const P0=window.__EQP121?window.__EQP121():null;
    add(id,1,'eqp,-,'+id);if(k==='wpn'||k==='arm')S[k]=null;else delete S.acc[k];try{save()}catch(e){}say('ถอด'+I[id].n+'เข้ากระเป๋าแล้ว'+(P0&&window.__EQD121?' '+window.__EQD121(P0):'')+(slSock()[k]?' วิญญาณยังอยู่ในช่องนี้':''))};HOOK.unequip22=unequip22;/* รอบ 121: บอกค่าก่อนและหลังถอด */
@@ -976,7 +976,7 @@ try{(()=>{/* รอบที่ 38: หินเคลื่อนย้าย�
    ทดสอบอุปกรณ์ทุกชิ้น 508 ชิ้นแล้วค่าขึ้นทุกชิ้น ตัวตรวจนี้ไว้จับกรณีที่เกิดเฉพาะบางคน */
 try{(()=>{const EQ121={n:0,bad:0,last:'',lastT:0};window.__EQ121=EQ121;let dep=0;
  const cur=d=>d.u==='eq'?S.wpn:d.u==='arm'?S.arm:(S.acc&&typeof S.acc==='object'?S.acc[d.slot]:null);
- const F121=v=>Math.round(v).toLocaleString('en-US'),pw0=()=>({a:atk(),d:defn(),p:POW123(atk(),defn(),mhp(),mqi())});
+ const F121=v=>Math.round(v).toLocaleString('en-US'),pw0=()=>({a:atk(),d:defn(),p:POW123(atk(),defn(),mhp(),mqi(),S.step)});
  const dl=P0=>{const P1=pw0(),f=(n,a,b)=>n+' '+F121(a)+(b===a?' เท่าเดิม':' เป็น '+F121(b)+(b>a?' เพิ่ม ':' ลด ')+F121(Math.abs(b-a)));const rc=d=>Math.round(1000000/(100+Math.max(0,d)))/100;return [f('โจมตีรวม',P0.a,P1.a),f('ป้องกันรวม',P0.d,P1.d),f('พลังรวม',P0.p,P1.p)].join(' ')+(P1.d!==P0.d?' โดนโจมตีแล้วรับความเสียหาย '+rc(P0.d)+' เปอร์เซ็นต์ เป็น '+rc(P1.d)+' เปอร์เซ็นต์':'')};window.__EQP121=pw0;window.__EQD121=dl;
  const st=(id,k)=>{try{return id&&I[id]&&I[id][k]?Math.round(eStat(id,k)*(k==='atk'?hvMulOf(id):1)):0}catch(e){return 0}};/* รอบ 168: นับตัวคูณอาวุธหนัก เดิมเทียบค่าดิบ เปลี่ยนจากอาวุธหนักเป็นอาวุธเบาที่ค่าดิบสูงกว่าเล็กน้อย จดบั๊กปลอม */
  const chk=(id,f,self,args)=>{const d=I[id];if(dep||!d||!['eq','arm','acc'].includes(d.u))return f.apply(self,args);dep++;let r;
@@ -1095,7 +1095,7 @@ try{(()=>{
    Object.keys(K).forEach(k=>{if(!slK().includes(k))o.push('วิญญาณอุปกรณ์: ช่องฝังไม่รู้จัก '+k)});
    const sa=slSum('a'),sd=slSum('d'),sh=slSum('h');if(![sa,sd,sh].every(Number.isFinite))o.push('วิญญาณอุปกรณ์: ผลรวมค่าวิญญาณไม่ใช่ตัวเลข');
    const ex=Math.round((R[S.step][1]+sh)*sectB('hp'));if(Math.abs(mhp()-ex)>1)o.push('วิญญาณอุปกรณ์: เลือดสูงสุดไม่รวมเลือดของวิญญาณ');
-   if(!Number.isFinite(POW123(atk(),defn(),mhp(),mqi())))o.push('วิญญาณอุปกรณ์: พลังรวมไม่ใช่ตัวเลข');
+   if(!Number.isFinite(POW123(atk(),defn(),mhp(),mqi(),S.step)))o.push('วิญญาณอุปกรณ์: พลังรวมไม่ใช่ตัวเลข');
    if(SLST.err>5)o.push('วิญญาณอุปกรณ์: ผิดพลาด '+SLST.err+' ครั้ง ล่าสุด '+SLST.last)}catch(e){o.push('วิญญาณอุปกรณ์ ตัวตรวจพัง '+e.message)}
   return o};
  CHK.push(()=>{try{return bad164()}catch(e){return['วิญญาณอุปกรณ์ ตัวตรวจพัง '+e.message]}});
@@ -1154,7 +1154,7 @@ try{(()=>{
  put();setTimeout(put,3500);
  /* ตัวเฝ้าพลังรวมบนเครื่องผู้เล่นจริง (ผู้บงการแจ้ง: ย้ายความเข้มมาชุดตำนาน โจมตีและป้องกันขึ้น แต่พลังรวมลด ทดสอบในเครื่องทดสอบแล้วไม่เกิด จึงเฝ้าบนเครื่องจริง)
     ทุก 2 วินาที ถ้าโจมตี ป้องกัน เลือด ลมปราณ ไม่ลดเลย แต่พลังรวมลด = บั๊ก จดค่าทุกตัวและอุปกรณ์ที่สวมลงบันทึกบั๊ก (F8) และขึ้นในตัวตรวจ CHK 10 นาที */
- const PWM={n:0,bad:0,last:'',lastT:0,prev:null,f:()=>{const a=atk(),d=defn(),h=mhp(),q=mqi();return [a,d,h,q,POW123(a,d,h,q)]}};window.__PWM167=PWM;
+ const PWM={n:0,bad:0,last:'',lastT:0,prev:null,f:()=>{const a=atk(),d=defn(),h=mhp(),q=mqi();return [a,d,h,q,POW123(a,d,h,q,S.step)]}};window.__PWM167=PWM;
  const gearNow=()=>{try{return [S.wpn,S.arm].concat(ACSK.map(k=>accOf(k))).map(id=>id?id+'+'+enh(id):'-').join(',')}catch(e){return '?'}};
  setInterval(()=>{try{const v=PWM.f();if(!v.every(Number.isFinite))return;const p=PWM.prev;PWM.n++;
    if(p&&v[0]>=p[0]&&v[1]>=p[1]&&v[2]>=p[2]&&v[3]>=p[3]&&v[4]<p[4]-1){PWM.bad++;PWM.lastT=Date.now();PWM.last='โจมตี '+F(p[0])+' เป็น '+F(v[0])+' ป้องกัน '+F(p[1])+' เป็น '+F(v[1])+' เลือด '+F(p[2])+' เป็น '+F(v[2])+' แต่พลังรวม '+F(p[4])+' เป็น '+F(v[4])+' ขั้น '+S.step+' อุปกรณ์ '+gearNow();try{bugLog('พลังรวม','ค่าขึ้นแต่พลังรวมลด '+PWM.last,{p,v,st:S.step,g:gearNow()})}catch(e){}}
