@@ -107,6 +107,8 @@ class OutQ {
   clear() { this.q = []; this.cq = null; this.slow = false; }
 }
 
+// รายชื่อลูกที่อยู่ในเงื่อนไขของตัวฟังแบบคัดเรียง: ตัวฟังที่ถามเหมือนกันใช้รายชื่อตั้งต้นร่วมกัน จดเฉพาะส่วนที่ต่างของตัวเอง (รอบ 276 เดิมทุกเครื่องเก็บรายชื่อประกาศราว 5,000 รายการของตัวเองสองชุด)
+class Inc { constructor(base) { this.b = base; this.a = new Set(); this.d = new Set(); } has(k) { return this.a.has(k) || (this.b.has(k) && !this.d.has(k)); } add(k) { this.d.delete(k); if (!this.b.has(k)) this.a.add(k); } delete(k) { this.a.delete(k); if (this.b.has(k)) this.d.add(k); } }
 class View { constructor(path, q, qk) { this.path = path; this.q = q; this.qk = qk; this.subs = new Map(); this.inc = q ? new Set() : null; } }
 const tnode = () => ({ v: null, k: null });
 
@@ -115,7 +117,7 @@ class Engine {
   constructor(o) {
     this.rules = o.rules; this.store = o.store; this.now = o.now || Date.now;
     this.trie = tnode(); this.nviews = 0;
-    this.coTops = new Set(o.coalesceTops || ['presence']);
+    this.coTops = new Set(o.coalesceTops || ['presence']); this.lazyTops = new Set(o.lazyTops || ['online']); this.ix = new Map();
     this.stats = { reads: 0, writes: 0, denied: 0, deltas: 0, subs: 0, same: 0, tx: 0, casFull: 0 };
   }
 
@@ -130,6 +132,14 @@ class Engine {
   }
   qPick(q, v) { const ks = qKeys(q, v); if (!ks.length) return { val: null, ks }; const o = mk(); for (const k of ks) o[k] = v[k]; return { val: o, ks }; }
 
+  // ช่องที่มีสำเนาในหน่วยความจำ (ประกาศและของขวัญ) ถามแบบ ตั้งแต่เวลานี้เป็นต้นไป: ทุกเครื่องถามตอนเข้าเกม คำตอบแทบเหมือนกันหมด จึงเรียงและแปลงเป็นข้อความไว้ครั้งเดียว ใช้จนกว่าช่องนั้นจะถูกเขียน (รอบ 276)
+  fromTime(path, q) {
+    const st = this.store; if (!q || path.length !== 1 || !st.hl || !st.hl.has(path[0]) || q.ob !== 'c' || q.ck.length !== 1 || typeof q.sa !== 'number' || q.ea !== undefined || q.eq !== undefined || q.lf || q.ll) return null;
+    const id = path[0] + '/' + q.ck[0]; let x = this.ix.get(id);
+    if (!x || x.ver !== st.ver) { const v = st.get(path) || {}, K = qKeys(Object.assign({}, q, { sa: undefined }), v); x = { ver: st.ver, K, V: K.map(k => ordVal(q, k, v[k])), J: K.map(k => JSON.stringify(k) + ':' + JSON.stringify(v[k])), C: new Map() }; this.ix.set(id, x); }
+    let a = 0, b = x.K.length; while (a < b) { const m = (a + b) >> 1; if (valCmp(x.V[m], q.sa) < 0) a = m + 1; else b = m; }
+    let c = x.C.get(a); if (!c) { if (x.C.size > 20) x.C.clear(); x.C.set(a, c = { json: a < x.K.length ? '{' + x.J.slice(a).join(',') + '}' : 'null', set: new Set(x.K.slice(a)) }); } return c;
+  }
   // ---------- เขียน ----------
   // rawOps: [{p: ทางเดิน (ข้อความหรือรายการ), v: ค่า}] ทำพร้อมกันทั้งหมดหรือไม่ทำเลย opt.admin = ข้ามกฎ (ใช้กับการนำเข้าข้อมูลและงานดูแลของเซิร์ฟเวอร์เอง)
   write(auth, rawOps, opt) {
@@ -142,7 +152,7 @@ class Engine {
       if (bad) { this.stats.denied++; const e = new BadReq('permission_denied', 'ไม่มีสิทธิ์เขียน'); e.at = bad.at.join('/'); e.why = bad.why; if (this.onDeny) this.onDeny(auth, (opt && opt.od ? 'od ' : 'write ') + ops.map(o => o.p.join('/')).join(','), e.at, e.why); throw e; }
     }
     if (opt && opt.dry) return true;
-    for (const op of ops) op.o = (op.v !== null && typeof op.v === 'object' && this.upViews(op.p)) ? this.store.get(op.p) : undefined; // ค่าเก่า ใช้หาส่วนที่เปลี่ยนจริง (อ่านเฉพาะเมื่อมีเครื่องฟังช่องนั้นหรือช่องแม่)
+    for (const op of ops) op.o = (op.v !== null && typeof op.v === 'object' && this.upViews(op.p)) ? (opt && opt.prev !== undefined && ops.length === 1 ? opt.prev : this.store.get(op.p)) : undefined; // ค่าเก่า ใช้หาส่วนที่เปลี่ยนจริง (อ่านเฉพาะเมื่อมีเครื่องฟังช่องนั้นหรือช่องแม่)
     this.store.apply(ops);
     this.stats.writes++; if (this.onWrite) this.onWrite(ops);
     this.cur = (opt && opt.origin && typeof opt.oid === 'number' && Number.isFinite(opt.oid) && ops.length === 1) ? opt : null; // เครื่องผู้เขียนที่บอกว่าเก็บสำเนาค่าที่ส่งไว้ (ดู emitPairs)
@@ -160,7 +170,7 @@ class Engine {
     const cur = this.store.get(path);
     if (base && typeof base.h === 'string') { if (hashVal(cur) !== base.h) return { ok: false, val: cur }; }
     else if (++this.stats.casFull && !deepEq(cur, normVal(base ? base.b : null, now, null, path.length))) return { ok: false, val: cur };
-    this.write(auth, [{ p: path, v: val }], opt);
+    this.write(auth, [{ p: path, v: val }], Object.assign({}, opt, { prev: cur })); // ค่าเดิมเพิ่งอ่านมาแล้ว ไม่อ่านเซฟทั้งก้อนซ้ำ
     return (opt && opt.rv === false) ? { ok: true } : { ok: true, val: this.store.get(path) };
   }
 
@@ -189,6 +199,7 @@ class Engine {
     if (conn.subs.size >= (conn.maxSubs || 2000)) throw new BadReq('too_many', 'ฟังพร้อมกันมากเกินไป');
     const view = this.viewAt(path, q, true);
     view.subs.set(conn, tag); conn.subs.set(tag, view); this.stats.subs++;
+    const ft = this.fromTime(path, q); if (ft) { view.inc = new Inc(ft.set); conn.push('{"g":' + tag + ',"p":"","v":' + ft.json + ',"n":1}', true); return true; }
     let v = this.store.get(path);
     if (q) { const r = this.qPick(q, v); v = r.val; view.inc = new Set(r.ks); }
     conn.push('{"g":' + tag + ',"p":"","v":' + (v === null ? 'null' : JSON.stringify(v)) + ',"n":1}', true);
@@ -213,7 +224,7 @@ class Engine {
     let n = this.trie;
     for (let d = 0; ; d++) {
       if (n.v) for (const view of n.v.values()) {
-        if (!view.q) { const pre = d === P.length ? '' : P.slice(d).join('/'), pr = PR(); if (pr === null) this.emit(view, pre, J(), batch); else if (pr.length) this.emitPairs(view, pre, pr, J(), batch); /* ไม่มีอะไรเปลี่ยน ไม่ส่ง */ }
+        if (!view.q) { const pre = d === P.length ? '' : P.slice(d).join('/'), pr = PR(); if (pr === null) this.emit(view, pre, J(), batch); else if (pr.length) this.emitPairs(view, pre, pr, J, batch); /* ไม่มีอะไรเปลี่ยน ไม่ส่ง */ }
         else if (d === P.length || view.q.lf || view.q.ll) this.recompute(view, batch);
         else this.childDelta(view, P[d], batch);
       }
@@ -244,22 +255,22 @@ class Engine {
   emit(view, rel, json, batch) {
     if (batch) { this.bOf(batch, view).L.push([rel, json]); return; }
     const body = ',"p":' + (rel === '' ? '""' : JSON.stringify(rel)) + ',"v":' + json + '}';
-    const co = this.coTops.has(view.path[0]);
-    for (const [conn, tag] of view.subs) { conn.push('{"g":' + tag + body, false, co ? tag + '\n' + rel : null); this.stats.deltas++; }
+    const co = this.coTops.has(view.path[0]), lz = this.lazyTops.has(view.path[0]);
+    for (const [conn, tag] of view.subs) { conn.push('{"g":' + tag + body, false, co ? tag + '\n' + rel : null, lz); this.stats.deltas++; }
   }
   // ส่งเฉพาะช่องที่เปลี่ยนของบันทึกหนึ่งตัว เครื่องที่รับไม่ทันได้บันทึกเต็มฉบับล่าสุดแทน (รวมทับฉบับเก่าได้โดยไม่เสียข้อมูล)
-  emitPairs(view, pre, pairs, fullJson, batch) {
+  emitPairs(view, pre, pairs, fullJson, batch) { // fullJson เป็นตัวคิด เรียกเฉพาะเมื่อมีเครื่องที่รับไม่ทัน
     const at = rel => pre === '' ? rel : pre + '/' + rel;
     if (batch) { const b = this.bOf(batch, view); for (const x of pairs) b.L.push([at(x[0]), x[1] === null ? 'null' : JSON.stringify(x[1])]); return; }
     const mk = vj => pairs.length === 1 ? ',"p":' + JSON.stringify(at(pairs[0][0])) + ',"v":' + vj(pairs[0][1]) + '}' : ',"m":[' + pairs.map(x => '[' + JSON.stringify(at(x[0])) + ',' + vj(x[1]) + ']').join(',') + ']}';
-    const body = mk(v => v === null ? 'null' : JSON.stringify(v));
+    let bd = null; const body = () => bd === null ? (bd = mk(v => v === null ? 'null' : JSON.stringify(v))) : bd; // คิดเมื่อมีเครื่องอื่นฟังอยู่จริง
     // เครื่องผู้เขียนเอง: ข้อความยาวที่เพิ่งส่งมาไม่ส่งย้อนกลับ ส่งเครื่องหมาย {".same":เลขคำขอ} ให้เครื่องนั้นหยิบจากสำเนาที่เก็บไว้ (เซฟก้อนใหญ่วิ่งเที่ยวเดียว)
     const cur = this.cur, isBig = v => typeof v === 'string' && v.length >= BIG; let mine = null;
-    const co = this.coTops.has(view.path[0]); let full = null;
+    const co = this.coTops.has(view.path[0]), lz = this.lazyTops.has(view.path[0]); let full = null;
     for (const [conn, tag] of view.subs) {
-      if (co && conn.slow) { if (full === null) full = ',"p":' + (pre === '' ? '""' : JSON.stringify(pre)) + ',"v":' + fullJson + '}'; conn.push('{"g":' + tag + full, false, tag + '\n' + pre); }
-      else if (cur && conn === cur.origin && (mine !== null || pairs.some(x => isBig(x[1])))) { if (mine === null) { const sm = '{".same":' + cur.oid + '}'; mine = mk(v => v === null ? 'null' : isBig(v) ? sm : JSON.stringify(v)); } conn.push('{"g":' + tag + mine, false, null); this.stats.same++; }
-      else conn.push('{"g":' + tag + body, false, null);
+      if (co && conn.slow) { if (full === null) full = ',"p":' + (pre === '' ? '""' : JSON.stringify(pre)) + ',"v":' + fullJson() + '}'; conn.push('{"g":' + tag + full, false, tag + '\n' + pre); }
+      else if (cur && conn === cur.origin && (mine !== null || pairs.some(x => isBig(x[1])))) { if (mine === null) { const sm = '{".same":' + cur.oid + '}'; mine = mk(v => v === null ? 'null' : isBig(v) ? sm : JSON.stringify(v)); } conn.push('{"g":' + tag + mine, false, null, lz); this.stats.same++; }
+      else conn.push('{"g":' + tag + body(), false, null, lz);
       this.stats.deltas++;
     }
   }
@@ -268,7 +279,7 @@ class Engine {
       if (!b.L.length) continue;
       if (b.L.length === 1) { this.emit(view, b.L[0][0], b.L[0][1], null); continue; }
       const body = ',"m":[' + b.L.map(x => '[' + JSON.stringify(x[0]) + ',' + x[1] + ']').join(',') + ']}';
-      for (const [conn, tag] of view.subs) { conn.push('{"g":' + tag + body, false, null); this.stats.deltas++; }
+      const lz = this.lazyTops.has(view.path[0]); for (const [conn, tag] of view.subs) { conn.push('{"g":' + tag + body, false, null, lz); this.stats.deltas++; }
     }
   }
 

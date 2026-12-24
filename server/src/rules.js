@@ -186,7 +186,7 @@ class Rules {
   constructor(json) {
     const j = typeof json === 'string' ? JSON.parse(json) : json;
     if (!j || !j.rules) throw new Error('ไฟล์กฎต้องมี rules');
-    this.root = compileTree(j.rules, '');
+    this.root = compileTree(j.rules, ''); this.src = j.rules;
     this.errs = 0; // ข้อผิดพลาดที่ไม่ใช่เรื่องชนิดข้อมูล (บั๊กของตัวประเมิน) นับไว้ให้ตัวตรวจดู
   }
   test(f, c) { try { return f(c) === true; } catch (e) { if (!(e instanceof RuleError)) { this.errs++; this.lastErr = String(e && e.stack || e); } return false; } }

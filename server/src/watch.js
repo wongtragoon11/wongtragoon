@@ -8,6 +8,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { monitorEventLoopDelay, PerformanceObserver } = require('perf_hooks');
 const { ownerUid } = require('../deploy/fb-announce.js');
+const { isBot } = require('./crowd');
 const MIN = 60000, WIN = 65 * MIN; // ช่วงที่ดูย้อนหลัง ยาวกว่ารอบของงานตรวจทุกชั่วโมงเล็กน้อย เรื่องใหม่จึงไม่หลุดระหว่างรอบ
 const PMAX = 3000; // จำนวนเรื่องที่จำได้
 const CRIT = new Set(['saves', 'svmeta', 'svbak', 'svidx', 'svfix']);
@@ -37,13 +38,13 @@ class Watch {
   // ---------- ตัวจด (อยู่ในทางเดินของเกม ต้องเบาที่สุด) ----------
   onWrite(ops) {
     for (const op of ops) {
-      const p = op.p, v = op.v; if (v === null) continue;
+      const p = op.p, v = op.v; if (v === null || isBot(p[1])) continue;
       if (p[0] === 'saves') { if (p.length === 2 && typeof v === 'object') this.onSave(p[1], v.st, v.js); else if (p.length === 3 && (p[2] === 'st' || p[2] === 'js')) this.onSave(p[1], p[2] === 'st' ? v : undefined, p[2] === 'js' ? v : undefined); }
       else if (p[0] === 'devdiag' && p.length === 3 && p[2] !== 'thaiserver' && typeof v === 'object') { if (this.Q.length < 2000) this.Q.push([p[1], p[2], v]); else this.st.full++; }
     }
   }
   onDeny(auth, op, at) {
-    const i = op.indexOf(' '), a = i < 0 ? op : op.slice(0, i); if (a === 'od') return; // ตั้งตัวลบตอนหลุดแล้วถูกปฏิเสธ เกมทำซ้ำหลังส่งแชททุกครั้ง ไม่มีผลกับผู้เล่น
+    const i = op.indexOf(' '), a = i < 0 ? op : op.slice(0, i); if (a === 'od' || isBot(auth && auth.uid)) return; // ตั้งตัวลบตอนหลุดแล้วถูกปฏิเสธ เกมทำซ้ำหลังส่งแชททุกครั้ง ไม่มีผลกับผู้เล่น
     const q = String(i < 0 ? at : op.slice(i + 1)).split(/[/,]/)[0], top = this.tops.has(q) ? q : 'other', b = Math.floor(this.o.now() / (5 * MIN));
     let m = this.den.get(b); if (!m) this.den.set(b, m = new Map()); let e = m.get(top); if (!e) m.set(top, e = { n: 0, u: new Set() }); e.n++; if (e.u.size < 200) e.u.add(auth && auth.uid || '-');
   }
@@ -84,10 +85,11 @@ class Watch {
     const b0 = Math.floor((now - WIN) / (5 * MIN)); for (const b of this.den.keys()) if (b < b0) this.den.delete(b);
     this.errs = this.errs.filter(e => now - e.t < WIN); this.back = this.back.filter(e => now - e.t < WIN); this.slow = this.slow.filter(e => now - e.t < WIN); this.peak = this.peak.filter(e => now - e.t < 40 * MIN); this.lag = this.lag.filter(e => now - e.t < WIN);
   }
+  real() { const S = this.srv.S; return S.conns.size - (S.crowd ? S.crowd.C.size : 0); } // เครื่องของผู้เล่นจริง ไม่นับบอททดสอบ (รอบ 276)
   // ---------- รอบตรวจ ----------
   tick() {
     const now = this.o.now(); if (this.base) for (const [u, d, R] of this.Q.splice(0, 200)) { try { this.take(u, d, R); } catch (e) { this.st.bad++; } }
-    this.prune(false); this.peak.push({ t: now, n: this.srv.S.conns.size, k: this.srv.S.kicked });
+    this.prune(false); this.peak.push({ t: now, n: this.real(), k: this.srv.S.kicked });
     if (this.h && !this.boot && now - this.t0 >= MIN) { this.boot = Math.max(1, Math.round(this.h.max / 1e6) - 20); this.h.reset(); this.lag.push({ t: now, m: 0, p: 0 }); }
     if (this.h && this.boot && (!this.lag.length || now - this.lag[this.lag.length - 1].t >= 5 * MIN)) { this.lag.push({ t: now, m: Math.max(0, Math.round(this.h.max / 1e6) - 20), p: Math.max(0, Math.round(this.h.percentile(99) / 1e6) - 20) }); this.h.reset(); }
     this.pb = this.probe(); this.st.last = now; if (this.base && this.dirty && now - this.savedAt > MIN) this.save(); this.out = this.sum(); this.row();
@@ -110,7 +112,7 @@ class Watch {
   free() { if (!this.o.diskDir) return -1; try { const s = fs.statfsSync(this.o.diskDir); return Math.round(s.bavail / s.blocks * 100); } catch (e) { return -1; } }
   sum() {
     const now = this.o.now(), H = this.hot(), den = this.denied(), W = [], live = [...this.D.values()].filter(d => now - d.t <= WIN), nb = live.reduce((a, d) => d.b > a ? d.b : a, '');
-    const sl = live.filter(d => d.s && now - d.t <= 15 * MIN), sk = sl.length, neu = H.filter(h => h.neu), al = H.filter(h => h.al), bk = this.bkAge(), free = this.free(), conns = this.srv.S.conns.size, pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
+    const sl = live.filter(d => d.s && now - d.t <= 15 * MIN), sk = sl.length, neu = H.filter(h => h.neu), al = H.filter(h => h.al), bk = this.bkAge(), free = this.free(), conns = this.real(), pk = this.peak.reduce((a, e) => Math.max(a, e.n), 0), lm = this.lag.reduce((a, e) => Math.max(a, e.m), 0), lp = this.lag.reduce((a, e) => Math.max(a, e.p), 0), kick = this.peak.length ? this.srv.S.kicked - this.peak[0].k : 0, re = this.srv.rules.errs, bu = new Set(this.back.map(e => e.u)).size;
     for (const h of al.slice(0, 3)) { const m = label(h.e.m, h.u); W.push('ปัญหาใหม่ ' + KIND[h.k] + ' ' + h.d + ' เครื่อง' + (m ? ' ' + m : '') + ' รหัส ' + h.c); } if (al.length > 3) W.push('และปัญหาใหม่อีก ' + (al.length - 3) + ' เรื่อง');
     if (sk >= 2 || sl.some(d => now - d.s >= 30 * MIN)) W.push('เซฟค้าง ' + sk + ' เครื่อง'); if (bu >= 2) W.push('เซฟถอยหลัง ' + bu + ' คน');
     for (const k of Object.keys(den)) { const [n, u] = den[k]; if (CRIT.has(k) ? (u >= 3 || n >= 30) : (u >= 5 || n >= 60)) W.push('คำขอ ' + k + ' ถูกปฏิเสธ ' + n + ' ครั้ง จาก ' + u + ' คน'); }

@@ -1,0 +1,50 @@
+# บอททดสอบภาระ (รอบ 276 ผู้บงการสั่ง 24 ธ.ค. 2569 06:04) ส่งบอทเข้าเซิร์ฟเวอร์ไทยจาก 6 เครื่องของ GitHub เครื่องละราว 67 ตัว (เซิร์ฟเวอร์รับไม่เกิน 80 สายต่อที่อยู่อินเทอร์เน็ต ค่านี้ไม่ถูกเปลี่ยน)
+# เริ่มเมื่อแก้ไฟล์ .github/crowd-now ในสาขา round276 (ค่าตั้งอยู่ในไฟล์นั้น) สั่งเฉพาะเมื่อผู้บงการสั่ง และต้องประกาศบอกผู้เล่นก่อน   หยุดกลางทาง: ใส่ OP=close ในไฟล์เดียวกันแล้วส่งขึ้น
+# กุญแจของบอทสุ่มใหม่ทุกรอบบนเครื่องเซิร์ฟเวอร์ ถูกปิดบังในบันทึกงาน และใช้ไม่ได้เมื่อครบเวลา
+name: บอททดสอบภาระ
+on:
+  push:
+    branches: [round276]
+    paths: ['.github/crowd-now']
+permissions:
+  contents: read
+concurrency:
+  group: crowd
+  cancel-in-progress: true
+jobs:
+  crowd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    env:
+      TH_SSH_HOST: 165.101.65.23
+      TH_URL: wss://165-101-65-23.sslip.io
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            server
+            tools/bots
+            .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: เปิดทางเข้าแล้วส่งบอท
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+          PART: ${{ matrix.part }}
+          RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          . .github/crowd-now
+          ask() { sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "OP='$1' CID='r$RUN' RID='$1-$RUN-$PART' ARG_B64='${2:-}' bash -s" < server/deploy/crowd-live.sh; }
+          if [ "${OP:-open}" != open ]; then if [ "$PART" = 0 ]; then ask "$OP"; fi; exit 0; fi
+          ARG="$(N="$N" MIN="$MIN" WAIT="$WAIT" EVERY="$EVERY" SAY="$SAY" END="$END" node -e 'const E=process.env;console.log(Buffer.from(JSON.stringify({n:+E.N,min:+E.MIN,wait:+E.WAIT,every:+E.EVERY,say:E.SAY,end:E.END})).toString("base64"))')"
+          OUT="$(ask open "$ARG")"; read -r BOT_KEY BOT_T0 BOT_EXP BOT_N <<< "$OUT"; echo "::add-mask::$BOT_KEY"
+          export BOT_KEY BOT_T0 BOT_EXP BOT_N BOT_PART="$PART" BOT_PARTS=6 BOT_STAGES="$STAGES" BOT_STEP="$STEP"
+          node --no-warnings tools/bots/crowd.js "$TH_URL"

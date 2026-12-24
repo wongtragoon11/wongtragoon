@@ -57,7 +57,9 @@ cat > /etc/cron.daily/ipo-thai-backup <<'EOF'
 exec bash /opt/ipo-thai/repo/server/deploy/backup-daily.sh
 EOF
 chmod 755 /etc/cron.daily/ipo-thai-backup
-systemctl daemon-reload; systemctl enable -q ipo-thai; T0=$(date +%s%N); systemctl restart ipo-thai
+systemctl daemon-reload; systemctl enable -q ipo-thai
+echo "ข้อมูลที่ต้องอยู่ข้ามการเริ่มใหม่ (รอบ 276): $(timeout 30 runuser -u ipo -- env TH_DATA_DIR=/var/lib/ipo-thai /opt/node22/bin/node --no-warnings /opt/ipo-thai/repo/server/src/carry.js 2>&1 | tail -n 1 | cut -c1-200 || true)"
+T0=$(date +%s%N); systemctl restart ipo-thai
 for i in $(seq 1 240); do curl -fsS --max-time 2 http://127.0.0.1:8787/status >/dev/null 2>&1 && break; sleep 0.25; done; echo "บริการหยุดและกลับมาใน $(( ($(date +%s%N) - T0) / 1000000 )) มิลลิวินาที"
 echo "== 5 Caddy ($HOST)"
 cat > /tmp/Caddyfile.new <<EOF
