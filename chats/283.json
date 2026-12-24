@@ -16,9 +16,10 @@
   "server/src/inbox.js",
   "server/test/t_crowd276.js",
   "tools/gate-cloud.js",
-  "tools/precheck.js"
+  "tools/precheck.js",
+  "tools/testwords.js"
  ],
- "t": 1798106453606,
+ "t": 1798106515702,
  "branch": "round283",
  "sha": "c315cab5e29e"
 }
