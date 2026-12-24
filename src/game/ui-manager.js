@@ -563,7 +563,7 @@ setTimeout(()=>{say('สวัสดี '+(S.pname||'ผู้ฝึกตน')+
   else if(!document.hidden&&bg.some(e=>e.k==='hit'&&now-e.at>2*ttlOf(e.k)+2000))o.push('ข้อความ: มีบรรทัดค้างในคิวนานกว่าสองเท่าของอายุทิ้ง');
   if(MQ.badOld>0)o.push('ข้อความ: เคยพูดข้อความที่เก่าเกินอายุทิ้ง '+MQ.badOld+' ครั้ง');
   if(MQ.replayBad>0)o.push('ข้อความ: เคยพูดแชทที่เก่าเกินกำหนดตอนเริ่มฟัง '+MQ.replayBad+' ครั้ง');
-  if(mode!=='input'&&bg.some(e=>e&&e.k!=='hit'&&now-e.at>LAT_MAX+2000))o.push('ข้อความ: มีข้อความรอพูดนานเกิน '+((LAT_MAX+2000)/1000)+' วินาที (ตัวพูดข้อความเบื้องหลังค้าง รอบ 262)');
+  if(mode!=='input'&&bg.filter(e=>e&&e.k!=='hit'&&now-e.at>LAT_MAX+2000).filter(e=>{const c=e.c1;if(!c)e.c1=now;return c&&now-c>=2000}).length)/* รอบ 273 (B273-06): ต้องเห็นบรรทัดเดิมค้างสองรอบตรวจติดกัน หน้าเกมหยุดนิ่งทั้งหน้าแล้วกลับมา ตัวพูดจะพูดก่อนรอบถัดไป จึงไม่ฟ้องเท็จ */o.push('ข้อความ: มีข้อความรอพูดนานเกิน '+((LAT_MAX+2000)/1000)+' วินาที (ตัวพูดข้อความเบื้องหลังค้าง รอบ 262)');
   return o};
  CHK.push(()=>{try{return chkMsg()}catch(e){return['ตัวตรวจข้อความทำงานพลาด: '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{chkMsg().forEach(m=>is.push(m))});

@@ -27,6 +27,9 @@ const PRE = /^ปิง \d+$/, OFF = 'ไม่ได้เชื่อมต่
   T('ก4 ปิงสูง 600 คำตอบมาช้ากว่าครึ่งวินาที ยังอ่านในช่องอ่านด่วน ไม่ใช่คิวเบื้องหลัง', r.n >= 599 && ra2.some(t => /ปิง \d+/.test(t)), { r, ra2 });
   TM.lag(H, cA, 500); await sleep(2500); r = await ask(A, f1(A));
   T('ก5 ปิงสูงมาก 1000 บอกว่ากำลังวัดก่อน แล้วบอกตัวเลข ไม่เงียบ', r.y[0] === MID && r.n >= 999 && r.y.length === 2, r); TM.lag(H, cA, 0); await sleep(2500);
+  // เน็ตพักตัว: ครั้งแรกช้า ครั้งถัดไปเร็ว ต้องบอกค่าตอนข้อมูลวิ่ง (รอบ 273 ผู้บงการแจ้ง 24 ธ.ค. 2569 10:55)
+  await A.ev("(()=>{const T=window.__TH267,o=T.m;window.TM273=o;let n=0;T.m=Object.assign({},o,{thaiPing:()=>{const v=n++?[11,9][n%2]:88;window.TN273=n;return new Promise(r=>setTimeout(()=>r(v),v))}});return 1})()"); r = await ask(A, f1(A)); const cold = await A.ev("(()=>{window.__TH267.m=window.TM273;return {n:window.TN273,v:HOOK.pg272.v}})()");
+  T('ก6 เน็ตพักตัว ครั้งแรก 88 ครั้งถัดไป 11 และ 9 เกมบอก 11 ข้อความเดียว', r.y.length === 1 && r.n === 11 && cold.n === 3, { r, cold });
   // ---------- ข กดรัว กดในเมนู กดตอนเดิน ----------
   TM.lag(H, cA, 100); await sleep(900); const s0 = await stat(), t1 = await A.mark(); for (let i = 0; i < 12; i++) { await A.page.keyboard.press('F1'); await sleep(15) } await sleep(900); const s1 = await stat(), y1 = await mine(A, t1);
   T('ข1 กดรัว 12 ครั้ง ไม่ส่งคำขอซ้อน พูดเท่าจำนวนครั้งที่วัด ไม่ค้าง', s1.n - s0.n >= 1 && s1.n - s0.n <= 3 && y1.length === s1.n - s0.n && y1.every(t => PRE.test(t)) && !s1.b, { s0, s1, y1 }); TM.lag(H, cA, 0); await sleep(500);

@@ -42,6 +42,7 @@ class Harness {
     const hub = this.hub;
     await ctx.exposeBinding('__ffb', (src, op, a) => hub.handle(src.page, op, a));
     await ctx.addInitScript(CLIENT);
+    if (process.env.IPO_GAP) await ctx.addInitScript("(()=>{let l=performance.now();setInterval(()=>{const n=performance.now();if(n-l>800)console.info('GAP '+Math.round(n-l)+' '+Math.round(n));l=n},100)})()"); // รอบ 273: IPO_GAP=1 พิมพ์ช่วงที่หน้าเกมหยุดนิ่งเกิน 0.8 วินาที ใช้หาว่าตัวตรวจฟ้องเพราะหน้าเกมค้างจริงไหม (เช็คลิสต์ข้อ 42)
     const modCache = {};
     await ctx.route('**/*', async route => {
       const u = route.request().url();
@@ -73,9 +74,9 @@ class Harness {
   async raw(url, ctx) {
     ctx = ctx || await this.mkCtx();
     const page = await ctx.newPage();
-    const R = { ctx, page, errors: [], cons: [] };
+    const R = { ctx, page, errors: [], cons: [], no: (this.gapN = (this.gapN | 0) + 1) };
     page.on('pageerror', e => R.errors.push(String(e && e.stack || e).slice(0, 600)));
-    page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/404/.test(t)) R.errors.push('console: ' + t.slice(0, 400)); R.cons.push(t.slice(0, 300)); });
+    page.on('console', m => { const t = m.text(); if (process.env.IPO_GAP && t.startsWith('GAP ')) console.log('[หยุดนิ่ง] เครื่องที่', R.no, t); if (m.type() === 'error' && !/404/.test(t)) R.errors.push('console: ' + t.slice(0, 400)); R.cons.push(t.slice(0, 300)); });
     page.on('close', () => this.hub.disconnect(page));
     await page.goto(url || 'https://game.test/index.html');
     return R;

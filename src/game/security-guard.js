@@ -425,7 +425,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
      2) ตัวอ่านทุกตัว (เรดาร์ P รายชื่อ Shift+F1 จำนวน K เลือกผู้รับของขวัญ เสียงฝีเท้า) รวมคนเดียวกันเหลือตำแหน่งที่ใหม่ที่สุดตำแหน่งเดียว (dedupe)
      3) ตำแหน่งเก่าของตัวเองที่ค้างในช่องอื่น ลบทิ้งเอง (ตรวจทั้งโลกครั้งแรกที่ส่งตำแหน่ง และตรวจช่องรอบตัวตลอดเวลา)
      4) บัญชีเดียวกันเปิดอยู่ 2 เครื่อง: เครื่องที่เดินล่าสุดเป็นตัวจริง เครื่องที่ยืนเฉยเกิน 10 วินาทีหยุดแสดงตำแหน่ง (yield) จนกว่าจะเดินอีกครั้ง และแจ้งเตือนผู้เล่น 1 ครั้งทุก 5 นาที */
- const PUSH_MOVE=150,PUSH_FOL=500,PUSH_IDLE=15000,/* รอบ 263 (B263-04 ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องส่งตำแหน่งทุกก้าว 22 ธ.ค. 2569 00:56): กำลังเดินส่งทุกก้าว เร็วสุดทุก 0.15 วินาที (เดิม 0.5 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน ก้าวซ้ายขวาเร็วแล้วหายไป) ก้าวแล้วส่งทันทีผ่าน HOOK.stepAu ผู้ติดตามขยับยังส่งทุก 0.5 วินาทีเท่าเดิม */FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
+ const PUSH_MOVE=150,PUSH_FOL=500,PUSH_IDLE=15000,/* รอบ 263 (B263-04 ผู้บงการอนุญาตแก้ไฟล์นี้เรื่องส่งตำแหน่งทุกก้าว 22 ธ.ค. 2569 00:56): กำลังเดินส่งทุกก้าว เร็วสุดทุก 0.15 วินาที (เดิม 0.5 วินาที คนอื่นได้ยินเราเดินเหมือนสโลว์โมชัน ก้าวซ้ายขวาเร็วแล้วหายไป) ก้าวแล้วส่งทันทีผ่าน HOOK.stepNet (รอบ 273) ผู้ติดตามขยับยังส่งทุก 0.5 วินาทีเท่าเดิม */FRESH=75000,STALE_OWN=20000;/* FRESH 75 วินาที (เดิม 45) กันตัวจับเวลาของหน้าที่ถูกซ่อนช้าลงจนคนอื่นเห็นว่าหลุด */
  /* การกระทำของเจ้าให้ผู้เล่นอื่นได้ยิน (คำสั่งผู้บงการ: ทุกการกระทำต้องมีเสียงให้คนอื่นได้ยิน) ส่งในช่อง a ของตำแหน่งออนไลน์ เช่น G kfire.pick:1a = เดินอยู่ ใช้วิชาไฟ แล้วเก็บของ ลำดับที่ 1a
     สถานะ G เดิน F เหาะ M นั่งสมาธิ C ปีนเขา / ส่งทันทีที่มีการกระทำใหม่ (ไม่เกินทุก 0.15 วินาที) ถ้าเซิร์ฟเวอร์ไม่ยอมรับช่อง a (กฎฐานข้อมูลเข้มงวด) ส่งตำแหน่งต่อแบบเดิมไม่มีช่อง a ตำแหน่งจึงไม่พัง
     รอบที่ 13 (7 พ.ย. 2569) แก้ 4 อย่างให้ผู้เล่นอื่นได้ยินครบทุกการกระทำ:
@@ -468,15 +468,17 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    return pl};
  const addPl=pl=>{try{if(window.__PEX)window.__PEX(pl)}catch(e){}try{const BD=window.__BDP?window.__BDP():null;if(BD&&(window.__BDK!==false||Date.now()-(window.__BDKT||0)>600000))pl.bd=BD}catch(e){}return pl};
  const jmPl=p=>{const J={};Object.keys(p).forEach(k=>{J[k]=JSON.stringify(p[k])});return J};
- const setPl=(rf,p)=>{MP.sent=jmPl(p);return MP.rt.set(rf,p)};/* จดสิ่งที่ส่งตอนสั่งส่ง ลำดับจึงตรงกับที่เซิร์ฟเวอร์ได้รับ */
+ const lnkN=()=>{try{const T=typeof HOOK.th267==='function'?HOOK.th267():null;return T?T.re|0:0}catch(e){return 0}};/* ต่อเซิร์ฟเวอร์ใหม่มากี่ครั้ง: ต่อใหม่แล้วแถวของเราบนเซิร์ฟเวอร์ถูกลบไปแล้ว ต้องส่งทั้งแถวก่อน (B273-04) */
+ const setPl=(rf,p)=>{MP.sent=jmPl(prsSan(p,true));MP.sentN=lnkN();return MP.rt.set(rf,p)};/* จดสิ่งที่ส่งตอนสั่งส่ง ลำดับจึงตรงกับที่เซิร์ฟเวอร์ได้รับ */
+ const ALONE_MS=1000,nobody=()=>{try{if(!LV.k||!(Date.now()-LV.okT<3000)||(window.__XLIVE||[]).length)return false;const u=MP.auth&&MP.auth.currentUser;if(!u)return false;let n=0;for(const c in LV.data){n++;for(const id in LV.data[c])if(id!==u.uid&&id.indexOf(u.uid+'~')!==0)return false}return n>=9}catch(e){return false}};/* ไม่มีผู้เล่นอื่นใน 9 ช่องเรดาร์รอบตัว (ไกลกว่าระยะได้ยิน) ไม่มีใครฟังก้าวเราอยู่ ส่งวินาทีละครั้งพอ คนอื่นเข้ามาในระยะเมื่อไรกลับไปส่งทุกก้าวทันที เซิร์ฟเวอร์จึงไม่ทำงานหนักขึ้น (กฎเหล็กข้อ 13) จอดับหรือยังฟังไม่ครบ 9 ช่องถือว่ามีคน */
  const stepFast=()=>{try{
-   if(!MP.ready||window.__MP_OFF||window.__DUP||MP.failed||MP.yieldT||!online()||(MP.fly|0)>=8||!MP.sent||ACT.ok!==true||(S.hideLv&&devAcct()))return false;
+   if(!MP.ready||window.__MP_OFF||window.__DUP||MP.failed||MP.yieldT||!online()||(MP.fly|0)>=8||!MP.sent||MP.sentN!==lnkN()||ACT.ok!==true||(S.hideLv&&devAcct()))return false;
    const u=MP.auth&&MP.auth.currentUser,cell=cellOf(S.x,S.y),z=zoneAt(S.x,S.y);if(!u||cell!==MP.rcell||(z?z.id:'')!==MP.lz)return false;
-   if(S.x===MP.lx&&S.y===MP.ly)return true;
-   const now=Date.now(),pl=mkPl(z,false),as=actStr(),dq=ACT.dirty;pl.a=as;if(ACT.t>0)pl.q=ACT.t;addPl(pl);
-   const J=jmPl(pl),up={};Object.keys(J).forEach(k=>{if(J[k]!==MP.sent[k])up[k]=pl[k]});Object.keys(MP.sent).forEach(k=>{if(!(k in J))up[k]=null});
+   if((S.x===MP.lx&&S.y===MP.ly)||(Date.now()-MP.lastW<ALONE_MS&&!ACT.dirty&&nobody()))return true;
+   const now=Date.now(),raw=mkPl(z,false),as=actStr(),dq=ACT.dirty;if(PRS.minUntil>now||PRS.noTmUntil>now||PRS.noHlUntil>now)return false;/* ช่วงที่เซิร์ฟเวอร์ปฏิเสธบางช่อง ให้ตัวส่งเต็มจัดการ */raw.a=as;if(ACT.t>0)raw.q=ACT.t;addPl(raw);
+   const pl=prsSan(raw,true),J=jmPl(pl),up={};Object.keys(J).forEach(k=>{if(J[k]!==MP.sent[k])up[k]=pl[k]});Object.keys(MP.sent).forEach(k=>{if(!(k in J))up[k]=null});
    MP.sent=J;MP.fsig=folSg();ACT.dirty=false;MP.lx=pl.x;MP.ly=pl.y;MP.lastW=now;MP.stepT=now;MP.myT=pl.t;MP.wt[cell]=pl.t;MP.fly=(MP.fly|0)+1;MP.stepN=(MP.stepN|0)+1;
-   MP.rt.update(MP.rt.ref(MP.rdb,'presence/'+cell+'/'+u.uid),up).then(()=>{ACT.sent++;ACT.last=as}).catch(e=>{MP.stepE=(MP.stepE|0)+1;MP.sent=null;MP.lastW=0;MP.lx=NaN;if(dq)ACT.dirty=true;devErr('MP step',e)}).finally(()=>{MP.fly=Math.max(0,(MP.fly|0)-1)});
+   MP.rt.update(MP.rt.ref(MP.rdb,'presence/'+cell+'/'+u.uid),up).then(()=>{ACT.sent++;ACT.last=as;PRS.ok++;PRS.okT=Date.now()/* ตัวตรวจ ตำแหน่งไม่ได้ส่งขึ้นเซิร์ฟเวอร์ ดูเวลานี้ */}).catch(e=>{MP.stepE=(MP.stepE|0)+1;MP.sent=null;MP.lastW=0;MP.lx=null;if(dq)ACT.dirty=true;devErr('MP step',e)}).finally(()=>{MP.fly=Math.max(0,(MP.fly|0)-1)});
    return true}catch(e){MP.sent=null;devErr('MP step',e);return false}};
  const push=async()=>{
   if(MP.busy||window.__MP_OFF||window.__DUP||MP.failed||!online())return;/* ไม่เช็ก document.hidden แล้ว: หน้าจอดับหรือสลับแอปแต่เกมยังเล่นอยู่ (ออโต้ นั่งสมาธิ) คนอื่นต้องยังเห็นตัวละคร */
@@ -484,7 +486,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
   const now=Date.now(),moved=S.x!==MP.lx||S.y!==MP.ly,zz=zoneAt(S.x,S.y),zc=(zz?zz.id:'')!==MP.lz,cc=cellOf(S.x,S.y)!==MP.rcell;
   const st=ACT.ok!==false&&(ACT.dirty||actState()!==(ACT.last||'G:').charAt(0))&&now-MP.lastW>=150;
   const fsg=folSg(),fdirty=fsg!==(MP.fsig||'')&&now-MP.lastW>=PUSH_FOL;/* ผู้ติดตามขยับ ส่งตำแหน่งใหม่ด้วย */
-  if(!((moved&&(cc||zc||now-MP.lastW>=PUSH_MOVE))||now-MP.lastW>=PUSH_IDLE||st||fdirty))return;
+  if(!((moved&&(cc||zc||now-MP.lastW>=PUSH_MOVE&&(now-MP.lastW>=ALONE_MS||!nobody())))||now-MP.lastW>=PUSH_IDLE||st||fdirty))return;
   MP.busy=true;
   try{
    if(!(await init()))return;
@@ -513,7 +515,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    if(MP.odc!==cell){MP.odc=cell;rd.onDisconnect(rf).remove().catch(()=>{MP.odc=''})}
    if(!(MP.stepT>now)){MP.lastW=now;MP.lx=pl.x;MP.ly=pl.y}MP.lz=z?z.id:'';/* รอบ 273: ระหว่างรอคำตอบ ถ้ามีก้าวใหม่ส่งไปแล้ว ไม่จดตำแหน่งเก่าทับ *//* รอบ 199: จดตำแหน่งที่ส่งไปจริง เดิมจด S.x S.y หลังรอเซิร์ฟเวอร์ตอบ ถ้าระหว่างรอผู้เล่นขยับ ตำแหน่งใหม่ไม่ถูกส่ง (คนอื่นเห็นตำแหน่งเก่าได้ถึง 15 วินาที) ช่องเรดาร์กับตำแหน่งที่จดไม่ตรงกัน และใบลาช่องเก่าเขียนตำแหน่งในช่องใหม่ */
    if(!MP.scanT)ownScan(u.uid);
-  }catch(e){MP.sent=null;
+  }catch(e){MP.sent=null;MP.lx=null;/* รอบ 273: ส่งไม่สำเร็จ ไม่รู้ว่าเซิร์ฟเวอร์มีตำแหน่งไหน รอบหน้าส่งทั้งแถวใหม่ */
    if(isPerm(e)){MP.failed=true;MP.err=e}
    if(!isPerm(e)&&ACT.ok!==false&&ACT.q.length)ACT.dirty=true;/* ส่งไม่สำเร็จชั่วคราว ลองส่งรหัสการกระทำซ้ำในรอบถัดไป ไม่รอจนกว่าจะเดิน */
    devErr('MP1 push',e);
@@ -521,7 +523,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
  };
  /* ตรวจตำแหน่งของตัวเองทั้งโลก (ตอนเริ่มและทุก 20 วินาที): ตำแหน่งเก่าที่ค้างในช่องอื่นลบทิ้ง ถ้าเป็นอีกเครื่องที่เล่นอยู่ ใช้กติกาเครื่องที่เดินล่าสุดเป็นตัวจริง (ownSeen) */
  const ownScan=async uid=>{if(MP.scanBusy)return;MP.scanBusy=1;MP.scanT=Date.now();try{const snap=await MP.rt.get(MP.rt.ref(MP.rdb,'presence')),n0=srvNow();let fresh=false;snap.forEach(cs=>{if(cs.key===MP.rcell)return;const v=cs.child(uid).val();if(v){if(typeof v.t==='number'&&v.t>n0-STALE_OWN)fresh=true;ownSeen(uid,cs.key,v,n0)}});if(MP.yieldT&&!fresh&&Date.now()-MP.yieldT>STALE_OWN){MP.yieldT=0;MP.lastW=0}/* หยุดแสดงตำแหน่งเพราะเห็นสำเนาของตัวเองที่อื่น แต่ตอนนี้ไม่เหลือสำเนาสดแล้ว (อีกเครื่องปิดไปหรือเป็นสำเนาค้าง) กลับมาแสดงตำแหน่งเอง ไม่ต้องรอให้ผู้เล่นขยับ */}catch(e){devErr('MP scan',e)}finally{MP.scanBusy=0}};
- setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);(HOOK.stepAu=HOOK.stepAu||[]).push(()=>{try{if(stepFast())return;const d=(MP.lastW||0)+PUSH_MOVE-Date.now();if(d<=0)push();else if(!MP.stT)MP.stT=setTimeout(()=>{MP.stT=0;try{push()}catch(e){}},d)}catch(e){}});
+ setTimeout(push,3000);setInterval(()=>{push();liveTick()},250);HOOK.stepNet=()=>{try{if(stepFast())return;const d=(MP.lastW||0)+PUSH_MOVE-Date.now();if(d<=0)push();else if(!MP.stT)MP.stT=setTimeout(()=>{MP.stT=0;try{push()}catch(e){}},d)}catch(e){}};
  addEventListener('pageshow',e=>{if(e&&e.persisted)MP.lastW=0});
  addEventListener('pagehide',()=>{try{const u=MP.auth&&MP.auth.currentUser;if(u&&MP.pwL)pwSave(u.uid,Date.now(),true)}catch(e){}});
  addEventListener('pagehide',()=>{try{if(MP.ready&&!MP.failed&&!window.__MP_OFF&&!window.__DUP&&MP.auth.currentUser&&MP.rcell)MP.rt.remove(MP.rt.ref(MP.rdb,'presence/'+MP.rcell+'/'+MP.auth.currentUser.uid)).catch(()=>{})}catch(e){}});
@@ -1053,7 +1055,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
  try{const AU=window.__AUDIO;if(AU&&AU.ROLE){const RO=AU.ROLE;RO.chat.vol=1;RO.chat.cap=2.5;if(RO.chatin)RO.chatin.cap=2.5;/* รอบ 222 ส่วนที่ 9: ความดังแชทโลกเข้าอยู่ในตาราง ROLE (0.7 ผู้บงการสั่งให้เบาลงนิดหนึ่ง) */if(RO.rare)RO.rare.vol=1}}catch(e){}/* หน้าที่เสียง chatin อยู่ในตารางหลักแล้ว ผูกเสียงจริงในส่วน KN */
  const TOAST=(()=>{const st=document.createElement('style');st.textContent='#toast{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;padding:12px;border-radius:8px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);font-size:17px;font-weight:bold;box-shadow:0 2px 10px rgba(0,0,0,.4)}#toast[hidden]{display:none}';document.head.appendChild(st);const d=document.createElement('div');d.id='toast';d.hidden=true;document.body.appendChild(d);return d})();
  let toastT=null;
- window.__CHATIN108=(k,line,quiet)=>{try{const ix=k==='npc'?3:k==='world'?1:2;if(!Array.isArray(S.chat[ix]))S.chat[ix]=[];S.chat[ix].push(line);S.chat[0].push(line);[ix,0].forEach(i=>{if(S.chat[i].length>100)S.chat[i].splice(0,S.chat[i].length-100)});/* รอบ 273 (B272-01 ผู้บงการอนุญาต 24 ธ.ค. 2569 06:01): เดิมเรียก trimC ซึ่งอยู่อีกบล็อก มองไม่เห็น จึงหยุดก่อนอ่านออกเสียง */if(!quiet)alertIn(k==='npc'?'npc':k==='world'?'world':'map',line,0)}catch(e){}};/* รอบ 108: ข้อความตอบของผู้คน ขึ้นช่องแชทเหมือนแชทจริง */
+ window.__CHATIN108=(k,line,quiet)=>{try{const ix=k==='npc'?3:k==='world'?1:2;if(!Array.isArray(S.chat[ix]))S.chat[ix]=[];S.chat[ix].push(line);S.chat[0].push(line);trimC();if(S.chat[3]&&S.chat[3].length>100)S.chat[3].splice(0,S.chat[3].length-100);if(!quiet)alertIn(k==='npc'?'npc':k==='world'?'world':'map',line,0)}catch(e){}};/* รอบ 108: ข้อความตอบของผู้คน ขึ้นช่องแชทเหมือนแชทจริง */
   const alertIn=(kind,line,age)=>{
   if((kind==='world'||kind==='map')&&age>CHAT_FRESH+500)MQ.replayBad++;/* ตัวนับกันถอยหลัง: แชทที่เก่าเกินกำหนดต้องไม่ถึงตรงนี้ */
   try{TOAST.textContent=line;TOAST.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{TOAST.hidden=true},kind==='gift'?9000:7000)}catch(e){}
