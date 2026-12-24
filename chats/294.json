@@ -90,9 +90,10 @@
   "tools/tests-r209/r294/t_jademw294.js",
   "tools/tests-r209/r295/t_crowd295.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "tools/tests-r209/r271/t_chat271.js"
  ],
- "t": 1798134042075,
+ "t": 1798135020563,
  "branch": "round294",
  "sha": "1aa9c9a54cef"
 }
