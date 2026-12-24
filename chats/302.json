@@ -17,9 +17,12 @@
   "src/game/audio-engine.js",
   "src/game/jade-shop.js",
   "src/game/topup-system.js",
-  "src/modern/systems/homeSystem.js"
+  "src/game/update-why.txt",
+  "src/modern/systems/homeSystem.js",
+  "tools/gate.js",
+  "tools/soundlib/heard.tsv"
  ],
- "t": 1798151958793,
+ "t": 1798152033790,
  "branch": "round302",
  "sha": "faa0bb1b0be5"
 }
