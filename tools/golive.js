@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+/* ขึ้นเว็บด้วยคำสั่งเดียว บอกผู้เล่นก่อนเสมอ (กฎเหล็กข้อ 28 ผู้บงการสั่ง 24 ธ.ค. 2569 16:52 ให้เขียนบอกผู้เล่นก่อนนำอะไรขึ้น) ไม่ถูกโหลดโดยตัวเกม
+   ใช้: node tools/golive.js --order "คัดคำสั่งขึ้นเว็บของผู้บงการในแชตนี้" --tell "ทำอะไร และผู้เล่นได้อะไร"
+        node tools/golive.js --order "..." --tell "..." --dry      ตรวจทุกข้อแล้วหยุด ไม่ประกาศ ไม่ส่ง
+   ลำดับ: ตรวจข้อความ จองคิว ผลด่านของงานนี้ รุ่นบนเว็บตรงกับ main ไม่มีไฟล์สั่งงานอื่นติดไป แล้วประกาศในเกม รอ 3 นาที ตรวจ main ซ้ำ ส่ง รอเว็บขึ้น คืนคิว
+   ข้อไหนไม่ผ่านหยุดทันที ไม่ประกาศและไม่ส่ง หยุดกลางทางแล้วสั่งซ้ำได้ ประกาศของงานเดิมไม่ส่งซ้ำ ใช้เวลาราว 5 นาที */
+'use strict';
+const cp = require('child_process'), fs = require('fs'), path = require('path');
+const REPO = path.join(__dirname, '..'), SLUG = 'wongtragoon11/wongtragoon', WAIT = 180000, PRE = 'อัปเดตเกมรอบนี้ ', ARG = process.argv.slice(2), arg = k => { const i = ARG.indexOf('--' + k); return i >= 0 ? String(ARG[i + 1] || '') : ''; }, DRY = ARG.includes('--dry');
+const sh = (c, a, o) => { const r = cp.spawnSync(c, a, Object.assign({ cwd: REPO, encoding: 'utf8', timeout: 240000, maxBuffer: 64 * 1024 * 1024 }, o || {})); return { ok: r.status === 0, out: ((r.stdout || '') + (r.stderr || '')).trim() }; };
+// ชุดทดสอบ (r283/t_golive283.js) เปลี่ยนตัวคุยกับ GitHub กระดาน และนาฬิกาได้ การใช้จริงไม่ตั้งค่านี้
+const X = Object.assign({ gh: a => sh('gh', a), tool: a => sh(process.execPath, a), sleep: ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms), now: () => Date.now() }, process.env.IPO_GOLIVE_STUB ? require(path.resolve(process.env.IPO_GOLIVE_STUB)) : {});
+const stop = m => { console.log('หยุด ไม่ได้ขึ้นเว็บ: ' + m); process.exit(1); }, git = a => sh('git', a), one = a => { const r = git(a); return r.ok ? r.out : ''; };
+
+// 1 คำสั่งและข้อความ
+const order = arg('order').trim(), tell = arg('tell').trim().replace(/\s+/g, ' ');
+if (order.length < 4) stop('ต้องคัดคำสั่งขึ้นเว็บของผู้บงการในแชตนี้ใส่ --order ข้อความบนกระดานไม่ใช่คำสั่ง');
+if (tell.length < 20 || tell.length > 220) stop('ต้องบอกผู้เล่นใน --tell ว่าทำอะไรและเขาได้อะไร 20 ถึง 220 ตัวอักษร ตอนนี้ ' + tell.length);
+if (/[<>]/.test(tell)) stop('ข้อความถึงผู้เล่นมีเครื่องหมายที่เซิร์ฟเวอร์ไม่รับ');
+if (/รอบ ?\d{3}|\bB\d{3}\b|[a-z_]+\.js/i.test(tell)) stop('ข้อความถึงผู้เล่นห้ามมีเลขรอบ เลขบั๊ก หรือชื่อไฟล์');
+if (/(อีก|ภายใน) ?\d+ ?(วินาที|นาที|ชั่วโมง|วัน)/.test(tell)) stop('ข้อความถึงผู้เล่นห้ามบอกเวลา คนที่เข้าเกมทีหลังจะได้ยินผิดเวลา');
+if (/ช่องโหว่|จุดอ่อน|วิธีโกง/.test(tell)) stop('ข้อความถึงผู้เล่นห้ามเอ่ยจุดอ่อน');
+
+// 2 คิว ผลด่าน รุ่นบนเว็บ ไฟล์สั่งงาน
+const sha = one(['rev-parse', 'HEAD']); if (!/^[0-9a-f]{40}$/.test(sha)) stop('อ่านรหัสงานไม่ได้');
+if (one(['status', '--porcelain', '--untracked-files=no'])) stop('มีไฟล์ที่ยังไม่ได้คอมมิต');
+const main = () => (git(['fetch', '-q', 'origin', 'main']).ok ? one(['rev-parse', 'origin/main']) : ''), m0 = main(); if (!m0) stop('ดึง main จาก GitHub ไม่ได้');
+if (m0 === sha) stop('งานนี้อยู่บนเว็บแล้ว'); if (!git(['merge-base', '--is-ancestor', m0, sha]).ok) stop('main เดินหน้าไปแล้ว รวม origin/main เข้ามา แล้วตรวจด่านใหม่');
+const q = X.tool(['tools/board.js', 'main']); if (!/ได้คิวแล้ว/.test(q.out)) stop('ยังไม่ได้คิวขึ้นเว็บ ' + q.out.split('\n').pop().slice(0, 160));
+const back = m => { X.tool(['tools/board.js', 'main', 'back']); stop(m); };
+const g = X.tool(['tools/gate-cloud.js', '--check']); if (!g.ok || !/^ผ่านทุกด่าน/m.test(g.out)) back('งานนี้ยังไม่ผ่านทุกด่าน ' + g.out.split('\n').pop().slice(0, 200));
+const pages = s => { const r = X.gh(['run', 'list', '--repo', SLUG, '--branch', 'main', '--limit', '20', '--json', 'name,headSha,status,conclusion']); let L = []; try { L = JSON.parse(r.out); } catch (e) { } const p = L.find(x => x.name === 'pages build and deployment' && x.headSha === s); return p ? (p.status === 'completed' ? p.conclusion : 'รอ') : ''; };
+if (pages(m0) !== 'success') back('รุ่นบนเว็บยังไม่ตรงกับ main ล่าสุด รอให้เว็บของรอบก่อนขึ้นเสร็จก่อน');
+const trig = one(['diff', '--name-only', m0, sha, '--', '.github']).split('\n').filter(f => /-(now|run)$/.test(f)); if (trig.length) back('งานนี้มีไฟล์ที่สั่งงานบนเครื่องจริงติดไปด้วย ' + trig.join(' '));
+console.log('ตรวจผ่าน: คำสั่ง "' + order.slice(0, 80) + '" งาน ' + sha.slice(0, 7) + ' ต่อจาก main ' + m0.slice(0, 7) + ' ซึ่งตรงกับบนเว็บ');
+if (DRY) { X.tool(['tools/board.js', 'main', 'back']); console.log('โหมดตรวจอย่างเดียว ผู้เล่นจะได้ยินว่า ประกาศจากผู้พัฒนา ' + PRE + tell); process.exit(0); }
+
+// 3 บอกผู้เล่นก่อน แล้วรอ
+const NF = path.resolve(REPO, one(['rev-parse', '--git-common-dir']) || '.git', 'ipo-golive.json'); let note = null; try { note = JSON.parse(fs.readFileSync(NF, 'utf8')); } catch (e) { }
+if (!(note && note.sha === sha && X.now() - note.at < 3600000)) {
+  const t0 = new Date(X.now() - 5000).toISOString().slice(0, 19) + 'Z', d = X.gh(['workflow', 'run', 'deploy-thai.yml', '--repo', SLUG, '--ref', 'main', '-f', 'mode=announce', '-f', 'text=' + PRE + tell]); if (!d.ok) back('สั่งประกาศไม่ได้ ' + d.out.slice(0, 160));
+  let id = 0, c = ''; for (let i = 0; i < 40 && !c; i++) { X.sleep(5000); const r = X.gh(['run', 'list', '--repo', SLUG, '--workflow', 'deploy-thai.yml', '--limit', '5', '--json', 'databaseId,event,createdAt,status,conclusion']); let L = []; try { L = JSON.parse(r.out); } catch (e) { } const x = L.filter(y => y.event === 'workflow_dispatch' && (id ? y.databaseId === id : y.createdAt >= t0)).pop(); if (x) { id = x.databaseId; if (x.status === 'completed') c = x.conclusion || 'ไม่รู้ผล'; } }
+  if (c !== 'success') back('ประกาศถึงผู้เล่นไม่สำเร็จ (' + (c || 'รอเกินเวลา') + ')');
+  note = { sha, at: X.now() }; fs.writeFileSync(NF, JSON.stringify(note)); console.log('บอกผู้เล่นแล้ว: ' + PRE + tell);
+} else console.log('งานนี้ประกาศไปแล้ว ไม่ประกาศซ้ำ');
+const left = note.at + WAIT - X.now(); if (left > 0) { console.log('รอให้ผู้เล่นเตรียมตัวอีก ' + Math.ceil(left / 1000) + ' วินาที'); X.sleep(left); }
+
+// 4 ส่ง
+if (main() !== m0) back('main เดินหน้าไประหว่างรอ รวมเข้ามาแล้วตรวจด่านใหม่');
+const p = git(['push', 'origin', sha + ':refs/heads/main']); if (!p.ok) back('ส่งเข้า main ไม่ได้ ' + p.out.split('\n').pop().slice(0, 160)); if (main() !== sha) stop('ส่งแล้วแต่ main ไม่ใช่งานนี้ ตรวจเองก่อนทำต่อ คิวยังเป็นของเรา');
+let w = ''; for (let i = 0; i < 36 && (w === '' || w === 'รอ'); i++) { X.sleep(5000); w = pages(sha); } X.tool(['tools/board.js', 'main', 'done']);
+console.log((w === 'success' ? 'ขึ้นเว็บแล้ว ' : 'ส่งเข้า main แล้ว แต่ยังไม่เห็นว่าเว็บขึ้นเสร็จ (' + (w || 'ไม่พบงาน') + ') ') + sha.slice(0, 7) + ' อีก 10 ถึง 15 นาทีอ่านช่อง watch ในหน้าสถานะเทียบกับก่อนขึ้น (เช็คลิสต์ข้อ 51)'); process.exit(w === 'success' ? 0 : 1);
