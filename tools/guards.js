@@ -17,10 +17,13 @@ const bare = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''
 // ---------- นับจากโค้ดจริง ----------
 function scan() {
   const o = new Map(), bad = [];
+  // รอบ 295: ส่วนเก่าที่ซ่อมจากไฟล์ system-keeper.js (หรือซ่อมที่อื่น หรือเป็นข้อมูลคงที่) เลขส่วนอยู่ในคำอธิบายของไฟล์นั้น ส่วนเก่าที่มีตัวตรวจแต่ไม่มีตัวซ่อมต้องอยู่ในรายชื่อครบ
+  const KF = 'src/game/system-keeper.js', cov = new Set(fs.existsSync(path.join(R, KF)) ? [...rd(KF).matchAll(/^ {3}(?:ซ่อมแทนส่วน|ซ่อมที่อื่นอยู่แล้ว|ข้อมูลคงที่[^:\n]*):([^\n]*)$/gm)].flatMap(m => m[1].match(/\b\d{6}\b/g) || []) : []); for (const k of cov) o.set('cov ' + k, [1]);
   for (const f of ls('src/game')) for (const m of rd('src/game/' + f).matchAll(/\/\/#region \[game (\d+)\][^\n]*\n([\s\S]*?)\/\/#endregion/g)) {
     const c = bare(m[2]), a = [cnt(c, /\bCHK\.push\(/g), cnt(c, /__R5FXH\b[^;\n]{0,40}?\.push\(/g), cnt(c, /__R5DGH\b[^;\n]{0,40}?\.push\(/g)], msg = cnt(c, /\b(?:o|is|fx)\.push\(/g) + (/function watchdog\(/.test(c) ? cnt(c, /\bfx\(['"]/g) : 0);
     if (a[0] + a[1] + a[2]) o.set('game ' + m[1], [a[0], a[1], a[2], msg]);
     for (const g of c.matchAll(/\bgrd\(\{\s*id:\s*'([a-z0-9_]+)'/g)) o.set('grd ' + g[1], [1]);
+    if (+m[1] <= NEW && a[0] && !a[1] && !/function watchdog\(/.test(c) && !cov.has(m[1])) bad.push('ส่วนเก่าของเกม ' + m[1] + ' (' + f + ') มีตัวตรวจแต่ไม่มีตัวซ่อม เพิ่มตัวซ่อมในส่วนนั้นหรือใน system-keeper.js');
     if (+m[1] > NEW && a.some(n => !n)) bad.push('ส่วนใหม่ของเกม ' + m[1] + ' (' + f + ') ขาด' + ['ตัวตรวจ CHK', 'ตัวซ่อม __R5FXH', 'ตัวตรวจตอนเริ่ม __R5DGH'].filter((x, i) => !a[i]).join(' และ'));
   }
   for (const d of ['core', 'systems']) for (const f of ls('src/modern/' + d)) {
@@ -40,7 +43,7 @@ function scan() {
 
 // ---------- บัญชีล็อก ----------
 const parse = t => { const o = new Map(), gone = []; for (const l of String(t || '').split('\n')) { if (!l.trim() || l[0] === '#') continue; if (/^gone /.test(l)) { gone.push(l.slice(5)); continue; } const m = /^(.+?) = ([\d ]+)$/.exec(l); if (m) { const v = m[2].trim().split(/\s+/).map(Number), w = o.get(m[1]); o.set(m[1], w ? v.map((n, i) => Math.max(n, w[i] || 0)) : v); } } return { o, gone: [...new Set(gone)] }; }; // สองสาขาชนกันในไฟล์นี้: สั่ง --write ได้เลย เอาค่ามากกว่าของทั้งสองฝั่ง
-const NM = { game: 'ตัวกันของเกม ส่วน', mw: 'กฎของโลกปัจจุบัน', mwf: 'จำนวนกฎในไฟล์', srv: 'ตัวกันของเซิร์ฟเวอร์', grd: 'ตัวกันของสมุดที่เซิร์ฟเวอร์ตัดสิน', job: 'งานตามเวลา', gate: 'ด่าน', pre: 'จำนวน', reg: 'แถวทะเบียนบั๊ก', rule: 'กฎเหล็กข้อ', list: 'เช็คลิสต์ข้อ' }, PN = ['ตัวตรวจ', 'ตัวซ่อม', 'ตัวตรวจตอนเริ่ม', 'อาการที่รู้จัก'];
+const NM = { cov: 'ตัวซ่อมแทนส่วนเก่า', game: 'ตัวกันของเกม ส่วน', mw: 'กฎของโลกปัจจุบัน', mwf: 'จำนวนกฎในไฟล์', srv: 'ตัวกันของเซิร์ฟเวอร์', grd: 'ตัวกันของสมุดที่เซิร์ฟเวอร์ตัดสิน', job: 'งานตามเวลา', gate: 'ด่าน', pre: 'จำนวน', reg: 'แถวทะเบียนบั๊ก', rule: 'กฎเหล็กข้อ', list: 'เช็คลิสต์ข้อ' }, PN = ['ตัวตรวจ', 'ตัวซ่อม', 'ตัวตรวจตอนเริ่ม', 'อาการที่รู้จัก'];
 const nm = k => { const i = k.indexOf(' '); return (NM[k.slice(0, i)] || k.slice(0, i)) + ' ' + k.slice(i + 1); };
 // ของใน a ที่หายหรือลดลงใน b
 const lost = (a, b) => { const L = []; for (const [k, v] of a) { const w = b.get(k); if (!w) { if (v.some(n => n)) L.push([k, nm(k) + ' หายไปทั้งตัว']); continue; } v.forEach((n, i) => { if ((w[i] || 0) < n) L.push([k, nm(k) + (v.length > 1 ? ' ' + PN[i] : '') + ' เหลือ ' + (w[i] || 0) + ' จาก ' + n]); }); } return L; };

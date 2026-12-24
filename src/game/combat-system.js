@@ -1243,7 +1243,7 @@ try{(()=>{CHK.push(()=>{const o=[];if(typeof bsStep!=='function')o.push('บอ�
 try{(()=>{/* ===== รอบที่ 46 ===== */
  const snd=(k,g,at)=>{try{return snd18(k,g,at)}catch(e){return false}};
  /* ---------- พลังรบ ---------- */
- const myPw=()=>{try{return Math.max(0,POW123(atk(),defn(),mhp(),mqi()))}catch(e){return 0}};window.__MYPW=myPw;/* รอบ 135: ใช้สูตรเดียวกับปุ่ม L และ C (POW123) เดิม โจมตี+ป้องกันx3+เลือด/20 อันดับ F6 จึงต่ำกว่าที่ L และ C บอก */
+ const myPw=()=>{try{return Math.max(0,POW123(atk(),defn(),mhp(),mqi(),S.step))}catch(e){return 0}};window.__MYPW=myPw;/* รอบ 135: ใช้สูตรเดียวกับปุ่ม L และ C (POW123) เดิม โจมตี+ป้องกันx3+เลือด/20 อันดับ F6 จึงต่ำกว่าที่ L และ C บอก */
  {const op=window.__PEX;window.__PEX=pl=>{try{if(op)op(pl)}catch(e){}pl.pw=myPw();try{const t=typeof window.__PTYID==='function'?String(window.__PTYID()||''):'';if(t)pl.tm=t.slice(0,40)}catch(e){}}}
  A.rank=async function(){say('กำลังดูอันดับพลังรบ');try{const V=HOOK.vc(),M=V.MP;if(!M||!M.rt||!M.ready)return say('ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ ดูอันดับไม่ได้');const n0=V.srvNow(),u=M.auth.currentUser?M.auth.currentUser.uid:'',F={};
    const snap=await M.rt.get(M.rt.ref(M.rdb,'presence'));snap.forEach(cs=>{cs.forEach(us=>{const v=us.val();if(!v||typeof v.t!=='number'||v.t<n0-120000)return;const o=F[us.key];if(o&&o.t>=v.t)return;F[us.key]={n:String(v.n||'ผู้ฝึกตน').slice(0,20),lv:typeof v.lv==='number'?v.lv:-1,pw:typeof v.pw==='number'?v.pw:0,t:v.t}})});
@@ -1302,7 +1302,7 @@ try{(()=>{/* ===== รอบที่ 46 ===== */
  CHK.push(()=>{const o=[];
   if(typeof window.__AUTO2!=='function')o.push('ออโต้: ระบบใช้ทักษะทุกช่องไม่พร้อม');
   if(typeof A.rank!=='function')o.push('อันดับพลังรบ: เมนูไม่พร้อม');
-  if(!(myPw()>=0))o.push('อันดับพลังรบ: คำนวณพลังรบผิด');try{if(myPw()!==Math.max(0,POW123(atk(),defn(),mhp(),mqi())))o.push('อันดับพลังรวม: ค่าใน F6 ไม่ตรงกับปุ่ม L และ C')}catch(e){}
+  if(!(myPw()>=0))o.push('อันดับพลังรบ: คำนวณพลังรบผิด');try{if(myPw()!==Math.max(0,POW123(atk(),defn(),mhp(),mqi(),S.step)))o.push('อันดับพลังรวม: ค่าใน F6 ไม่ตรงกับปุ่ม L และ C')}catch(e){}
   if(typeof window.__GROOM!=='function'||typeof window.__GPERM!=='function')o.push('เรือเหาะ: ระบบสิทธิ์แขกไม่พร้อม');
   if(!window.__SPAS)o.push('เสียงผู้เล่นอื่น: ตัวนับเสียงไม่พร้อม');
   const mk=window.__GMASK?window.__GMASK():0;if(!(Number.isInteger(mk)&&mk>=0&&mk<=255))o.push('เรือเหาะ: ค่าสิทธิ์แขกผิด '+mk);

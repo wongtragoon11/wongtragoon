@@ -894,7 +894,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     นั่งสมาธิอยู่: เสียงรอบตัวทั้งหมดค่อยๆ จางหาย (medCur) ลุกขึ้นแล้วค่อยๆ กลับมา
     ทิศซ้ายขวาและเสียงทึบด้านหลังทำงานกับเสียงที่ถอดรหัสไว้แล้ว (ชุดเสียงที่ฝังในไฟล์ และลิงก์ที่เว็บต้นทางอนุญาต) ลิงก์อื่นยังเบาลงตามระยะเหมือนกัน */
  const HEAR={rab:20,fox:30,boar:32,snake:28,wolf:45,bear:45,leo:45,ape:45,phx:49,pboar:100,bsnake:110,king:120,lion:140},PL_R=45;Object.keys(GV).forEach(k=>{HEAR[k]=GV[k].hear});
- const SPA={mon:0,steps:0,cue:0,imp:0,mstep:0,chg:0,br:0,act:0,err:0,lastMon:0,others:{},q:[],chN:0,lost:0,stale:0,capped:0,ded:0,vdrop:0,sreq:0,sdrop:0,wait:0,nobuf:0,first:0,nw:0,susp:0,pq:{},alog:[],lw:[]};const ACT_RING=6,SPA_STALE=4500;window.__SPAS=SPA;/* ACT_RING = จำนวนรหัสสูงสุดที่รับต่อครั้ง SPA_STALE = การกระทำที่เก่ากว่านี้ (มิลลิวินาที) ไม่เล่นย้อน */const ACT_M=1679616;/* ACT_M = รอบของลำดับการกระทำ (36 ยกกำลัง 4) ต้องตรงกับส่วน MP */
+ const SPA={mon:0,steps:0,cue:0,imp:0,mstep:0,chg:0,br:0,act:0,err:0,lastMon:0,others:{},q:[],chN:0,lost:0,stale:0,capped:0,ded:0,vdrop:0,sreq:0,sdrop:0,scut:0,wait:0,nobuf:0,first:0,nw:0,susp:0,pq:{},alog:[],lw:[]};const ACT_RING=6,SPA_STALE=4500;window.__SPAS=SPA;/* ACT_RING = จำนวนรหัสสูงสุดที่รับต่อครั้ง SPA_STALE = การกระทำที่เก่ากว่านี้ (มิลลิวินาที) ไม่เล่นย้อน */const ACT_M=1679616;/* ACT_M = รอบของลำดับการกระทำ (36 ยกกำลัง 4) ต้องตรงกับส่วน MP */
  /* ตำแหน่งเสียงเทียบกับผู้เล่น: d ระยะ, g ความดัง 0 ถึง 1, pan ซ้าย (-) ขวา (+), lp ความถี่ตัดเสียงแหลม (0 = ไม่ตัด) คืน null ถ้าพ้นระยะได้ยิน */
  /* รอบที่ 5 (กฎหมวด 9.5): ความดังตามระยะใช้โมเดล inverse ของ Web Audio (PannerNode distanceModel inverse) refDistance 10 maxDistance 100 rolloffFactor 1
     ความดัง = 10 / (10 + (ระยะ - 10)) ใกล้กว่า 10 ก้าวดังเต็มที่ 20 ก้าว 0.5 50 ก้าว 0.2 100 ก้าว 0.1 แล้ว 20% สุดท้ายของระยะได้ยินค่อยๆ จางจนเงียบ (ไม่ตัดฉับ)
@@ -941,7 +941,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const plStep=(x,y)=>{const p=spOf(x,y,PL_R,1);if(!p||p.g*medCur<.03)return;const c=waCtx();if(!c)return;const P=FSURF[surfAt(x,y)]||FSURF.v,set=FT[P.set]||FT.dirt;
   let L=set.filter(n=>KN.buf[n]);if(!L.length){knWant(set);L=FT.dirt.filter(n=>KN.buf[n])}if(!L.length)return;
   const n=L[Math.floor(Math.random()*L.length)],s=c.createBufferSource(),g=c.createGain();s.buffer=KN.buf[n];s.playbackRate.value=P.pr||1;g.gain.value=.42*p.g*medCur;
-  spNode(c,s,g,p,'pl');s.start(0,KN.off[n]||0);SPA.steps++;if(P.set==='water'&&Math.random()<.5)knSp(FT.wade,.2*p.g*medCur,p,1,.05)};/* เขาลุยน้ำ บางก้าวมีน้ำกระเซ็น */
+  spNode(c,s,g,p,'pl');s.start(0,KN.off[n]||0);SPA.steps++;if(P.set==='water'&&Math.random()<.5)knSp(FT.wade,.2*p.g*medCur,p,1,.05);return 1};/* เขาลุยน้ำ บางก้าวมีน้ำกระเซ็น คืน 1 เมื่อก้าวนี้ดังจริง */
  /* การกระทำของผู้เล่นอื่น (ช่อง a ในตำแหน่งออนไลน์: สถานะ G เดิน F เหาะ M นั่งสมาธิ C ปีนเขา ตามด้วยรหัสการกระทำล่าสุดและลำดับ) เล่นเสียงจริงที่ตำแหน่งของเขา */
  const PLA={kfire:[['cast_fire',.5,0],['fireball',.8,.13]],kearth:[['cast_earth',.5,0],['stoneshot',.8,.13]],kair:[['cast_air',.5,0],['shockbolt',.8,.13]],kwater:[['cast_water',.5,0],['waterbolt',.8,.13]],
   ksword:[['sw_sword',.85,0]],kfist:[['sw_punch',.9,0],[['impactSoft_heavy_000','impactSoft_heavy_001','impactSoft_heavy_002','impactSoft_heavy_003','impactSoft_heavy_004'],1,.12],['thud_b',.85,.14]],/* รอบ 99: หมัดของผู้เล่นอื่นกระแทกหนักแน่นดังสนั่นเหมือนของเจ้า */kqi:[['qibolt',.8,0]],kheal:[['cast_heal',.7,0]],kbuff:[['ward',.7,0]],fly:[['sw_staff',.7,0],['cast_air2',.4,.1]],land:[['thud_s',.6,0]],
@@ -992,7 +992,14 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const stepPlan=(Q,id,e,now,k,span)=>{const gap=Math.max(90,Math.min(330,span/k));let t=Math.max(now,(e||0)+90),d=0;if(t-now>600){const n0=Q.length;Q=Q.filter(s=>s.id!==id);d=n0-Q.length;t=now}return{Q,gap,t,d,e:t+(k-1)*gap}};
  const stepSim=()=>{let Q=[],e=0,n=0,late=0;const U=[0,150,300,470,600,760,900,905,1200,1350];/* จำลองเดิน 10 ก้าว สัญญาณมาช้าเร็วไม่เท่ากัน ต้องได้ยินครบ 10 และไม่ช้ากว่าตัวจริงเกิน 0.2 วินาที */
   U.forEach((u,i)=>{n+=Q.filter(s=>s.at<=u).length;Q=Q.filter(s=>s.at>u);const P=stepPlan(Q,'a',e,u,1,i?u-U[i-1]:1000);Q=P.Q;e=P.e;late=Math.max(late,P.t-u);Q.push({id:'a',at:P.t})});return n+Q.length===10&&late<=200};
- (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!stepSim())is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวทำก้าวหายหรือช้า (B264-01)')}catch(e){is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวพัง '+e.message)}});
+ /* รอบ 295 (B295-04): คิวเสียงเท้ารับได้ STQ ก้าว เดิมเต็มแล้วตัดจากหัวแถว ซึ่งเป็นผู้เล่นจริงที่อยู่ใกล้ (อยู่ต้นรายชื่อ) ตรงที่มีผู้ติดตามเดินพร้อมกันหลายสิบคนจึงไม่ได้ยินคนที่เดินอยู่ข้างๆ
+    ตอนนี้เก็บผู้เล่นจริงก่อนผู้ติดตาม (รหัสมี ~) แล้วเก็บคนใกล้ก่อนคนไกล ทิ้งทั้งคน D(id) = ระยะห่างของเขา คืนรายชื่อคนที่ทิ้งใน cut */
+ const STQ=200,stepCap=(Q,D)=>{const W={},cut=[],keep={};let n=0;if(Q.length<=STQ)return{Q,cut};Q.forEach(s=>{W[s.id]=(W[s.id]|0)+1});
+  Object.keys(W).map(id=>[id,id.includes('~')?1:0,D(id)]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).forEach(r=>{if(n+W[r[0]]<=STQ){n+=W[r[0]];keep[r[0]]=1}else cut.push(r[0])});return{Q:Q.filter(s=>keep[s.id]),cut}};
+ /* ตัดคิวที่เกินเพดาน ที่เดียว (ตอนรับตำแหน่งใหม่ และตัวซ่อม) คนที่ทิ้งโดยตั้งใจไม่นับว่าเงียบค้าง คืนจำนวนก้าวที่ทิ้ง */
+ const spTrim=()=>{const n=SPA.q.length;if(n<=STQ)return 0;const C=stepCap(SPA.q,id=>{const o=SPA.others[id];return o?Math.max(Math.abs(o.x-S.x),Math.abs(o.y-S.y)):1e9});SPA.q=C.Q;C.cut.forEach(id=>{const o=SPA.others[id];if(o){o.rq=0;o.rq0=0;o.se=0}});SPA.scut+=n-C.Q.length;return n-C.Q.length};
+ const capSim=()=>{const Q=[];for(let i=0;i<41;i++)for(let j=0;j<12;j++)Q.push({id:i?'a~'+i:'p',at:j});const C=stepCap(Q,id=>id==='p'?30:+id.slice(2)),n=id=>C.Q.filter(s=>s.id===id).length;return C.Q.length<=STQ&&n('p')===12&&n('a~1')===12&&n('a~40')===0&&C.cut.includes('a~40')&&!C.cut.includes('p')};
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!stepSim())is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวทำก้าวหายหรือช้า (B264-01)');if(!capSim())is.push('เสียงเท้าผู้เล่นอื่น: คิวเต็มแล้วทิ้งผู้เล่นจริงก่อนผู้ติดตาม (B295-04)')}catch(e){is.push('เสียงเท้าผู้เล่นอื่น: ตัวจัดคิวพัง '+e.message)}});
  /* รอบ 291 (B291-10): เดิมฟ้องเมื่อก้าวที่ทิ้งเกินร้อยละ 30 แต่ตอนเน็ตของเขาสะดุดแล้วก้าวมาถึงเป็นชุด การทิ้งก้าวเก่าคือสิ่งที่ตั้งใจ (เสียงต้องไม่ตามหลังตัวจริง) จึงฟ้องเท็จ
     ตอนนี้วัดอาการจริงของ B264-01 คือเขาเดินอยู่ (rq ก้าวที่ต้องดังตั้งแต่ก้าวล่าสุดที่ดัง ไม่ต่ำกว่า 8) แต่ไม่มีก้าวไหนดังเลยเกิน 2.5 วินาที (rq0 เวลาที่เริ่มรอ) */
  const stepMute=()=>{const n=Date.now(),L=[];Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(o&&o.rq>=8&&o.rq0>0&&n-o.rq0>2500)L.push(id)});return L};
@@ -1031,21 +1038,21 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    if(!jump&&st>3&&now-o.jmp<1500)jump=true;
    /* span = เวลาที่เขาใช้เดินช่วงนี้ (ผลต่างเวลาที่เขาส่งตำแหน่ง 2 ครั้งล่าสุด รอบ 263 ส่งทุกก้าว เร็วสุด 0.15 วินาที) เสียงฝีเท้าจึงเร็วช้าเท่าที่เขาเดินจริง */
    if(st>0&&st<=40&&!jump&&!(o.vehT&&now-o.vehT<4000)){/* รอบ 224: เขานั่งรถหรือขี่รถอยู่ (ส่งรหัสรถภายใน 4 วินาที) ตำแหน่งขยับเพราะรถพาไป ไม่ใช่เดิน ไม่เล่นเสียงฝีเท้า (เดิมคนอื่นได้ยินเสียงเท้ารัวตอนเราขับรถผ่าน) */const k=Math.min(st,24),span=Math.max(150,Math.min(1200,(Number.isFinite(v.t)&&Number.isFinite(o.vt))?v.t-o.vt:1000)),gap=Math.max(60,Math.min(330,span/k));
-    const pfly=!!(v.pt&&v.pt[6]===1&&v.pt[8]===1);if(o.st==='F'||pfly){if(now-(o.wT||0)>450){o.wT=now;if(pfly){try{if(window.__PTWING)window.__PTWING(v.x,v.y)}catch(e){}}else plWhoosh(v.x,v.y)}}else if(v.pt&&v.pt[6]===1&&window.__PTPAW){for(let i=1;i<=k;i++){const sx=Math.round(o.x+dx*i/k),sy=Math.round(o.y+dy*i/k),pk=v.pt[0];setTimeout(()=>{try{window.__PTPAW(pk,sx,sy)}catch(e){}},i*gap)}}else{const P=stepPlan(SPA.q,v.id,o.se,now,k,span);SPA.q=P.Q;SPA.sdrop+=P.d;SPA.sreq+=k;o.se=P.e;o.rq=(o.rq|0)+k;if(!o.rq0)o.rq0=now;for(let i=1;i<=k;i++)SPA.q.push({at:P.t+(i-1)*P.gap,x:Math.round(o.x+dx*i/k),y:Math.round(o.y+dy*i/k),id:v.id})}o.cue=now+k*gap+8000}/* เหาะอยู่: เสียงลมผ่าน ไม่มีเสียงเท้า */
+    const pfly=!!(v.pt&&v.pt[6]===1&&v.pt[8]===1);if(o.st==='F'||pfly){if(now-(o.wT||0)>450){o.wT=now;if(pfly){try{if(window.__PTWING)window.__PTWING(v.x,v.y)}catch(e){}}else plWhoosh(v.x,v.y)}}else if(v.pt&&v.pt[6]===1&&window.__PTPAW){for(let i=1;i<=k;i++){const sx=Math.round(o.x+dx*i/k),sy=Math.round(o.y+dy*i/k),pk=v.pt[0];setTimeout(()=>{try{window.__PTPAW(pk,sx,sy)}catch(e){}},i*gap)}}else{const P=stepPlan(SPA.q,v.id,o.se,now,k,span);let c=0;SPA.q=P.Q;SPA.sdrop+=P.d;for(let i=1;i<=k;i++){const sx=Math.round(o.x+dx*i/k),sy=Math.round(o.y+dy*i/k);if(Math.max(Math.abs(sx-S.x),Math.abs(sy-S.y))>PL_R+12)continue;c++;SPA.q.push({at:P.t+(i-1)*P.gap,x:sx,y:sy,id:v.id})}/* รอบ 295: ก้าวที่ไกลเกินได้ยิน (เผื่อ 12 ช่องสำหรับตอนที่เราหรือเขาเดินเข้าหากัน) ไม่เข้าคิว */o.se=c?P.e:0;SPA.sreq+=c;if(c){o.rq=(o.rq|0)+c;if(!o.rq0)o.rq0=now}}o.cue=now+k*gap+8000}/* เหาะอยู่: เสียงลมผ่าน ไม่มีเสียงเท้า */
    o.vt=v.t;o.x=v.x;o.y=v.y});
   Object.keys(SPA.others).forEach(id=>{if(seen[id])return;const g=SPA.others[id];if(now-(g.seenT||0)>3000)delete SPA.others[id];else if(!g.ab)g.ab=now});/* เดินข้ามช่องอาจหายจากรายชื่อชั่วครู่ จำตำแหน่งไว้ 3 วินาที เสียงเท้าจึงต่อเนื่อง และจดเวลาที่เริ่มหาย (ab) ถ้าโผล่กลับมาหลังเกิน 3 วินาทีนับเป็นเห็นครั้งแรก */
-  SPA.q=SPA.q.filter(s=>SPA.others[s.id]);if(SPA.q.length>200)SPA.q.splice(0,SPA.q.length-200);
+  SPA.q=SPA.q.filter(s=>SPA.others[s.id]);spTrim();
   if(Object.keys(SPA.pq).length>300)SPA.pq={}}catch(e){SPA.err++}};
  setInterval(()=>{try{if(!SPA.q.length&&!Object.keys(SPA.others).length)return;const now=Date.now(),on=ambOn&&!document.hidden;
-  const due=SPA.q.filter(s=>s.at<=now);if(due.length){SPA.q=SPA.q.filter(s=>s.at>now);if(on)due.forEach(s=>{if(now-s.at<1500){plStep(s.x,s.y);const o=SPA.others[s.id];if(o){o.rq=0;o.rq0=0}}})}
+  const due=SPA.q.filter(s=>s.at<=now);if(due.length){SPA.q=SPA.q.filter(s=>s.at>now);if(on)due.forEach(s=>{if(now-s.at<1500){const h=plStep(s.x,s.y),o=SPA.others[s.id];if(o){o.rq=0;o.rq0=0;if(h)o.hs=(o.hs|0)+1}}})}
   if(!on||now-(SPA.tk||now)>1000)Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];o.rq=0;o.rq0=0});SPA.tk=now;/* รอบ 291: ปิดเสียง หน้าจอซ่อน หรือหน้าเกมเพิ่งตื่น ไม่นับว่าเงียบ */
   if(on)Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(now>=o.cue){o.cue=now+12000+Math.random()*8000;plCue(o.x,o.y)}})}catch(e){SPA.err++}},50);
  const spDiag=()=>{const pr=[];Object.keys(MD).forEach(k=>{if(MD[k]&&MD[k].duel)return;/* รอบ 255: คู่ประลองเป็นคน ไม่มีเสียงร้องประจำตัวแบบอสูร */if(!MONR[k])pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีเสียงประจำตัว');else if(!(HEAR[k]>0))pr.push('เสียงเชิงพื้นที่: อสูร '+k+' ไม่มีระยะได้ยิน')});
   BOSSES.forEach(k=>{if(!(HEAR[k]>=100))pr.push('เสียงเชิงพื้นที่: บอส '+k+' ได้ยินไม่ถึง 100 ก้าว')});
   if(!(PL_R>=30&&PL_R<=49))pr.push('เสียงเชิงพื้นที่: ระยะได้ยินผู้เล่นอื่นต้องอยู่ระหว่าง 30 ถึง 49 ก้าว');
   Object.keys(PLA).forEach(k=>PLA[k].forEach(a=>{if(KN.pack&&!plN(a[0]).length)pr.push('เสียงผู้เล่นอื่น: การกระทำ '+k+' ไม่มีไฟล์ '+a[0])}));
-  return{mon:SPA.mon,others:Object.keys(SPA.others).length,steps:SPA.steps,cue:SPA.cue,imp:SPA.imp,mstep:SPA.mstep,act:SPA.act,q:SPA.q.length,err:SPA.err,lost:SPA.lost,stale:SPA.stale,capped:SPA.capped,ded:SPA.ded,vdrop:SPA.vdrop,first:SPA.first,nw:SPA.nw,susp:SPA.susp,evict:VM.evict,problems:pr}};
- const spRepair=()=>{const fx=[];if(SPA.q.length>200){SPA.q.splice(0,SPA.q.length-200);fx.push(['spq','คิวเสียงฝีเท้าผู้เล่นอื่นยาวเกิน ตัดให้สั้นลงแล้ว'])}
+  return{mon:SPA.mon,others:Object.keys(SPA.others).length,steps:SPA.steps,cue:SPA.cue,imp:SPA.imp,mstep:SPA.mstep,act:SPA.act,q:SPA.q.length,err:SPA.err,lost:SPA.lost,stale:SPA.stale,capped:SPA.capped,ded:SPA.ded,vdrop:SPA.vdrop,scut:SPA.scut,first:SPA.first,nw:SPA.nw,susp:SPA.susp,evict:VM.evict,problems:pr}};
+ const spRepair=()=>{const fx=[];if(spTrim()){fx.push(['spq','คิวเสียงฝีเท้าผู้เล่นอื่นยาวเกิน ตัดให้สั้นลงแล้ว'])}
   Object.keys(SPA.others).forEach(id=>{const o=SPA.others[id];if(!o||!Number.isFinite(o.x)||!Number.isFinite(o.y)||!Number.isFinite(o.cue)||!o.lc||!Array.isArray(o.w)||!Array.isArray(o.lg)){delete SPA.others[id];fx.push(['spo','ข้อมูลตำแหน่งเสียงผู้เล่นอื่นเสีย ลบออกแล้ว'])}});
   MS.forEach(m=>{if(m.sv!=null&&!Number.isFinite(m.sv))m.sv=0});return fx};
  /* ตัวตรวจเบื้องหลัง CHK ของเสียงเชิงพื้นที่ */
@@ -2497,7 +2504,7 @@ try{(()=>{
    else{if(!(p0<=p1&&p1<p2&&p2<p3))o.push('รอบ 162: พลังรวมไม่ขึ้นตามป้องกัน');if(p1<old(r)||Math.abs(p1-old(r))>old(r)*.02)o.push('รอบ 162: ชุดดีที่สุดของขั้นพลังรวมไม่เท่าเดิม');[0,r,r*2,r*3.5].forEach(d=>{if(POW123(aa,d,h,q,st)<old(d))o.push('รอบ 162: พลังรวมต่ำกว่าสูตรเดิม')});
 }
    {const s4=Math.min(40,R.length-1),r4=pw162Ref(s4),R4=R[s4],q4=d=>POW123(R4[0],d,R4[1],R4[2],s4);if(!(r4>0&&q4(r4*3.5)>=q4(r4)*1.15))o.push('รอบ 162: ชุดตำนานพลังรวมขึ้นไม่ชัด (ขั้น 40)')}/* รอบ 167: ส่วนเกินอ้างอิงเป็นรากที่สอง เกณฑ์ 1.15 เท่า (วัดได้ราว 1.2) */
-   if(window.__MYPW&&Math.abs(window.__MYPW()-POW123(atk(),defn(),mhp(),mqi()))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
+   if(window.__MYPW&&Math.abs(window.__MYPW()-POW123(atk(),defn(),mhp(),mqi(),S.step))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
   return o};
  CHK.push(()=>{try{return bad162()}catch(e){return['รอบ 162 ตัวตรวจพัง '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{bad162().forEach(m=>is.push(m))}catch(e){is.push('รอบ 162 ตัวตรวจตอนเริ่มพัง '+e.message)}});
@@ -3977,7 +3984,7 @@ try{(()=>{
  /* ตัวกวาดข้อมูลทั้งเกม: จำสภาพตอนเริ่ม แล้วเดินตรวจทีละ 500 รายการต่อรอบ */
  const nameOk2=n=>typeof n==='string'&&n.trim().length>0&&!/undefined|NaN|\[object/.test(n);
  const numsOk=o=>{for(const k in o){const v=o[k];if(typeof v==='number'&&!Number.isFinite(v))return false}return true};
- const SW={cats:[],ci:0,i:0,base:{},bad:{},n:0,pass:0,per:0,ready:0};
+ const SW={cats:[],ci:0,i:0,base:{},bad:{},at:{},n:0,pass:0,per:0,ready:0};
  const swInit=()=>{try{const Z0=Z.slice(),ZI={};Z0.forEach(z=>{ZI[z.id]=z});const IK=Object.keys(I),SKK=Object.keys(SK),MDK=Object.keys(MD),KK=Object.keys(KEYS),N0=NEWS.slice(),M0=MAIN.slice(),R0=R.slice();
    const DYN=/^(sh|shplan|shr|shdoor|shst|rmd|ai|hm|pw)/;const W0=W.filter(w=>w&&!Object.keys(w).some(k=>DYN.test(k)));
    SW.cats=[
@@ -3993,7 +4000,7 @@ try{(()=>{
    SW.n=0;SW.per=0;SW.cats.forEach(c=>{SW.n+=c.len*c.c;SW.per+=c.len;c.b=new Set();for(let i=0;i<c.len;i++){let g=false;try{g=!!c.ok(i)}catch(e){}if(!g)c.b.add(i)}SW.base[c.n]=c.b.size});
    SW.ready=1}catch(e){er('ตัวกวาดข้อมูล',e)}};
  const swStep=n=>{if(!SW.ready)return;for(let k=0;k<n;k++){const c=SW.cats[SW.ci];if(!c){SW.ci=0;SW.i=0;return}if(SW.i>=c.len){SW.ci++;SW.i=0;if(SW.ci>=SW.cats.length){SW.ci=0;SW.pass++}continue}const i=SW.i++;if(c.b.has(i))continue;let g=false;try{g=!!c.ok(i)}catch(e){}
-   if(!g){let id='';try{id=String(c.id(i))}catch(e){}const key=c.n+' '+id;if(!SW.bad[key]){SW.bad[key]=Date.now();try{bugLog('รอบ 201','ข้อมูลเกมเสียระหว่างเล่น: '+key)}catch(e){}}}}};
+   if(!g){let id='';try{id=String(c.id(i))}catch(e){}const key=c.n+' '+id;if(!SW.bad[key]){SW.bad[key]=Date.now();SW.at[key]=[c,i];try{bugLog('รอบ 201','ข้อมูลเกมเสียระหว่างเล่น: '+key)}catch(e){}}}}};
  /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
  const selfT=()=>{const F=[];let n=0;const T=(c,w)=>{n++;if(!c)F.push(w)};try{
    const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
@@ -4061,7 +4068,7 @@ try{(()=>{
    {const o=DEF(),now=1e12;o.seenT=now-36e5;o.hire='';T(hireCalc(o,now)===0&&o.wage===0,'ไม่ได้ฝากตัวต้องไม่ได้ค่าแรง');o.hire='leaf';o.xp.leaf=0;T(hireCalc(o,now)===0,'ฝีมือขั้น 1 ต้องไม่ได้ค่าแรง');o.xp.leaf=30;T(hireCalc(o,now)===16,'ฝากตัวหนึ่งชั่วโมงที่ฝีมือขั้น 2 ต้องได้ 16');o.seenT=now+5000;T(hireCalc(o,now)===0,'นาฬิกาถอยหลังต้องไม่ได้ค่าแรง');o.seenT=now-HMIN+1;T(hireCalc(o,now)===0,'ไม่อยู่ไม่ถึงสิบนาทีต้องไม่ได้ค่าแรง');o.hire='trade';o.seenT=now-36e5;T(hireCalc(o,now)===0,'อาชีพที่ฝากตัวไม่ได้ต้องไม่ได้ค่าแรง')}
   }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}Q.selfN=n;Q.selfF=F.length;return F};
  let chkN=0;
- CHK.push(()=>{const o=[];try{chkN++;const b=grRun(false,chkN%15===1);if(b.length)o.push('ตัวกันรอบ 201: ผิด '+b.length+' ข้อ เช่น '+b.slice(0,3).map(r=>r.w).join(' / '));swStep(500);const sb=Object.keys(SW.bad);if(sb.length)o.push('ข้อมูลเกมเสียระหว่างเล่น '+sb.length+' รายการ เช่น '+sb.slice(0,3).join(' / '))}catch(e){o.push('รอบ 201 ตัวตรวจพัง '+e.message)}return o});
+ CHK.push(()=>{const o=[];try{chkN++;const b=grRun(false,chkN%15===1);if(b.length)o.push('ตัวกันรอบ 201: ผิด '+b.length+' ข้อ เช่น '+b.slice(0,3).map(r=>r.w).join(' / '));swStep(500);/* รอบ 295: ของที่ถูกซ่อมกลับมาดีแล้ว เลิกฟ้อง เดิมค้างจนกว่าจะรีเฟรช */Object.keys(SW.bad).forEach(k=>{const q=SW.at[k];try{if(q&&q[0].ok(q[1])){delete SW.bad[k];delete SW.at[k]}}catch(e){}});const sb=Object.keys(SW.bad);if(sb.length)o.push('ข้อมูลเกมเสียระหว่างเล่น '+sb.length+' รายการ เช่น '+sb.slice(0,3).join(' / '))}catch(e){o.push('รอบ 201 ตัวตรวจพัง '+e.message)}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const b=grRun(true,false);if(b.length)fx.push(['r201a','ตัวกันรอบ 201 ซ่อม '+b.length+' ข้อ: '+b.slice(0,3).map(r=>r.w).join(' / ')])}catch(e){er('ตัวซ่อมรอบ 201',e)}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{grRun(false,true).forEach(r=>is.push('ตัวกันรอบ 201: '+r.w));selfT().forEach(t=>is.push('ข้อทดสอบตัวเองรอบ 201: '+t));if(!SW.ready)swInit();Object.keys(SW.base).forEach(k=>{if(SW.base[k])is.push('ข้อมูลเกมผิดตั้งแต่เริ่ม: '+k+' '+SW.base[k]+' รายการ')});Object.keys(SW.bad).forEach(k=>is.push('ข้อมูลเกมเสียระหว่างเล่น: '+k));
    const ids=GR.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('ตัวกันรอบ 201: รหัสกฎซ้ำกัน')}catch(e){is.push('รอบ 201 ตัวตรวจตอนเริ่มพัง '+e.message)}});
