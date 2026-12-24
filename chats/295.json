@@ -21,9 +21,10 @@
   "tools/precheck.js",
   "tools/tests-r209/r295/t_crowd295.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r299/t_war299.js"
+  "tools/tests-r209/r299/t_war299.js",
+  "tools/tests-r209/r271/t_chat271.js"
  ],
- "t": 1798134896397,
+ "t": 1798135692635,
  "branch": "round295",
  "sha": "9f36740f9ab4"
 }
