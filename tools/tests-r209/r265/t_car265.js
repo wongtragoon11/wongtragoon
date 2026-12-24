@@ -57,8 +57,18 @@ const hour = async (P, h) => { const p = await P.ev('(()=>{const p=window.__MW.s
     AU.CENG.forEach(f=>{const b=U.KN.buf[f[0]],x=b.getChannelData(0),a=[];for(let p=0;p+N<x.length&&a.length<8;p+=N)a.push(lev(x,p,b.sampleRate,1.46));o.eng.push([f[0],+(a.reduce((q,v)=>q+v,0)/a.length+20*Math.log10(f[1])).toFixed(1)])});return o})().then(o=>{window.__LV265=o}).catch(e=>{window.__LV265={err:String(e)}});return 1})()`); let lv = null; for (let i = 0; i < 80 && !lv; i++) { await sleep(300); lv = await A.ev('window.__LV265') } lv = lv || {};
   const pm = (lv.pass || []).slice().sort((a, b) => a - b)[3];
   T('ง1 เสียงเครื่องทุกไฟล์ตอนวิ่งเบากว่าจังหวะดังสุดของเสียงขับผ่านอย่างน้อย 2 เดซิเบล และทุกไฟล์ดังเท่ากัน (ต่างกันไม่เกิน 3 เดซิเบล) วัดแบบถ่วงตามหูคน', lv.miss && lv.miss.length === 0 && lv.eng.length >= 2 && lv.eng.every(e => e[1] <= pm - 2 && e[1] >= pm - 12) && Math.max(...lv.eng.map(e => e[1])) - Math.min(...lv.eng.map(e => e[1])) <= 3, { pm, lv });
+  // ---------- รอบ 281 (B281-10) รถคนละคันที่เพิ่งออกจากถนนหรือเพิ่งโผล่ ตรงจังหวะที่ตัวตรวจมาดูสองครั้งติดกัน ไม่ใช่เสียงค้าง ----------
+  // เดินเวลาและลูปเสียงเองในคำสั่งเดียว ผลจึงไม่ขึ้นกับความเร็วเครื่อง
+  const two = await A.ev(`(()=>{const M=window.__MW,AU=${AU},T=${TR},G=id=>M.G.find(r=>r.id===id),o=Date.now,b0=o(),near=T.near,out={};let off=0,zz='';
+    const R=id=>M.run('chk').some(r=>r.id===id)?1:0,gh=()=>({k:'eng',name:'zz281',t:b0}),lp=()=>{off+=300;AU.vehTick(Date.now())},E='au_eng265',N='au_engn265';Date.now=()=>b0+off;
+    T.near=(x,y,r)=>{const L=near(x,y,r);if(r===40&&zz)L.push({id:zz,t:'car',snd:'car',big:'',x:S.x+6,y:S.y,hx:1,hy:0,v:8,d:6});return L};
+    try{AU.vehTick(b0+300);off=600;G(E).bad=0;G(N).bad=0;
+      AU.EO.set('zz1',gh());zz='zz901';out.e1=R(E);out.n1=R(N);zz='';lp();lp();out.left=AU.EO.has('zz1');off+=3400;AU.EO.set('zz2',gh());zz='zz902';out.e2=R(E);out.n2=R(N);zz='';lp();lp();
+      off+=4000;out.e3=R(E);out.n3=R(N);AU.EO.set('zz3',gh());zz='zz903';R(E);AU.VV.lp+=2;off+=4000;R(E);off+=4000;out.e4=R(E);out.n4=R(N);G(E).fix();zz='';out.sz=AU.EO.has('zz3');out.e5=R(E);out.n5=R(N)}
+    finally{Date.now=o;T.near=near;['zz1','zz2','zz3'].forEach(i=>AU.EO.delete(i));AU.VV.T=0;M.G.forEach(r=>{r.bad=0})}return out})()`);
+  T('จ0 รถคนละคันหายหรือโผล่ตรงจังหวะตรวจสองครั้งติดกัน ตัวตรวจไม่ฟ้อง เสียงที่ค้างจริงและรถที่เงียบจริงยังฟ้อง ตัวซ่อมแก้ได้', two.e1 === 0 && two.n1 === 0 && two.left === false && two.e2 === 0 && two.n2 === 0 && two.e3 === 0 && two.n3 === 0 && two.e4 === 1 && two.n4 === 1 && two.sz === false && two.e5 === 0 && two.n5 === 0, two);
   // ---------- จ สุขภาพรวม ----------
   await sleep(3000); const r = await rules(A), c = (await chk(A)).filter(t => !ROAM.test(String(t))), er = (A.errors || []).filter(e => !/404|Failed to load|ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(e)) && !ROAM.test(String(e)));
   T('จ1 ตัวตรวจว่าง (รวมกฎ au_eng265 au_engn265 au_engt265) ไม่มีข้อผิดพลาดในคอนโซล', r.bad.length === 0 && r.err === 0 && c.length === 0 && er.length === 0, { bad: r.bad, err: r.err, E: r.E, c, er: er.slice(0, 4) });
-  await H.close(); process.exit(done('รอบ 265 เสียงรถเก๋งวิ่งผ่านต่อเนื่อง 8 ข้อ') ? 1 : 0);
+  await H.close(); process.exit(done('รอบ 265 เสียงรถเก๋งวิ่งผ่านต่อเนื่อง 9 ข้อ') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(2) });
