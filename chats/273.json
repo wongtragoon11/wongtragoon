@@ -33,9 +33,20 @@
   "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r279/t_why279.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "src/game/audio-engine.js",
+  "src/game/inspector.js",
+  "src/game/item-economy-system.js",
+  "src/game/world-system.js",
+  "src/modern/core/engine.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/trafficSystem.js",
+  "tools/tests-r209/r201/t_misc.js",
+  "tools/tests-r209/r203/t_phone.js",
+  "tools/tests-r209/r260/t_social260.js",
+  "tools/tests-r209/r277/t_name277.js"
  ],
  "doing": "รอบ 273 เดินเรียลไทม์ทุกก้าว (stepFast ใน security-guard.js ผู้บงการอนุญาต 06:01) เดินคนเดียวส่งวินาทีละครั้ง เสียงกวาดตอนเซิร์ฟเวอร์เริ่มใหม่ F1 วัดซ้ำตอนเน็ตเพิ่งตื่น สาขา round273 คอมมิต 22d7b82 กำลังรันด่านเต็ม",
  "state": "on",
- "t": 1798092434315
+ "t": 1798092529640
 }
