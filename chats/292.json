@@ -60,12 +60,12 @@
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json",
-  "tools/tests-r209/r288/t_names288.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798119314448,
+ "t": 1798119542170,
  "branch": "round292",
- "sha": "1211ab37ddac"
+ "sha": "09dc52a04a6c"
 }
