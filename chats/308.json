@@ -56,10 +56,9 @@
   "tools/tests-r209/r304/t_pw304.js",
   "tools/testwords-allow.json",
   "src/modern/systems/carSystem.js",
-  "tools/__pycache__/soundear.cpython-313.pyc",
   "tools/tests-r209/r246/t_car246.js"
  ],
- "t": 1798155448672,
+ "t": 1798155543238,
  "branch": "round308-m",
  "sha": "750bb0e1fe7a"
 }
