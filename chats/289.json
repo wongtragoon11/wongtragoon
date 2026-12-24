@@ -34,12 +34,12 @@
   "tools/tests-r209/r251/t_reg251.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r286/t_rlm286.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r289/t_rst289.js",
-  "tools/testwords-allow.json",
-  "tools/tests-r209/r286/t_rlm286.js"
+  "tools/testwords-allow.json"
  ],
- "t": 1798116310059,
+ "t": 1798116615299,
  "branch": "round289",
- "sha": "b075f363169d"
+ "sha": "705fae724282"
 }
