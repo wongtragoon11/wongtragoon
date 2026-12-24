@@ -1305,7 +1305,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   if(/fist|palm|vajra|diamond|iron|trap/.test(s))return{el:'fist',ch:null,rel:'sw_punch',imp:(k.m||1)>=2?'hit_crush':'hit_punch'};
   if((k.rng||0)>2)return{el:'qi',ch:null,rel:'qibolt',imp:'hit_pierce'};
   return{el:'fist',ch:null,rel:'sw_punch',imp:'hit_punch'}};
- const skWant=(id,k)=>{const C=SKC(id,k);[C.ch,C.rel,C.imp].forEach(x=>{if(x)knWant(rs(x))});if(C.th)knWant(rs('thunder'))};
+ const skWant=(id,k)=>{const C=SKC(id,k);[C.ch,C.rel,C.imp].forEach(x=>{if(x)knWant(rs(x))});if(C.el==='sword'&&S.wpn&&window.__WKOF){const w9=FGW[window.__WKOF(S.wpn)];if(w9)knWant(rs(w9))}/* รอบ 297: เสียงกระทบของศาสตราที่ถืออยู่ */if(C.th)knWant(rs('thunder'))};
  /* รอบ 99: ตั้งแต่ขั้นหลอมความว่างเปล่า (S.step 50 ขึ้นไป) เสียงต่อสู้ของเจ้าดังสนั่น เสียงปล่อยวิชา เสียงกระทบร่าง และเสียงโดนตี ดังขึ้น 1.3 เท่า ขั้นละ 0.022 เพิ่มจนถึง 1.5 เท่า ต่ำกว่านั้นเท่าเดิม */
  const MGT=()=>{const s9=Math.floor(+S.step)||0;return s9>=50?Math.min(1.5,1.3+(s9-50)*.022):1};
  const skPlay3=(id,k,tp,au)=>{const c=waCtx();if(!c)return false;const C=SKC(id,k),gg=(au?.45:1)*MGT();
@@ -1318,7 +1318,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   if(kind==='hit'||kind==='cast'){const p=spOf(x,y,60)||{d:0,g:1,pan:0,lp:0},m=o.mon,C=SKC(o.id,SK[o.id]),dl=o.dl!=null?o.dl:SK_CHG+(kind==='cast'?Math.min(.45,.05+.035*p.d):.07),heavy=(o.m||((SK[o.id]||{}).m)||1)>=2.5;/* จังหวะที่ 3 โดนเป้า */
    let i9=C.imp;if(C.el==='sword'&&S.wpn&&window.__WKOF){const w9=FGW[window.__WKOF(S.wpn)];if(w9&&rs(w9).length)i9=w9}/* รอบ 297: เสียงกระทบตามศาสตราที่ถือ */let L=rs(i9);if(HARDMON.test(o.k||'')&&/^hit_(slash|pierce|claw)$/.test(i9))L=rs('hit_clash');
    const big99=!!(MSTEP[o.k||'']||/บอส/.test((MD[o.k]&&MD[o.k].n)||'')),mg99=MGT();
-   if(!o.noImp&&knSp(L,(heavy?.74:.64)*mg99*(big99?Math.max(.9,p.g)*1.15:Math.max(.35,p.g)),p,1,dl,{pri:1,bus:'skill'}))SPA.imp++;
+   const gi9=(heavy?.74:.64)*mg99*(big99?Math.max(.9,p.g)*1.15:Math.max(.35,p.g));if(!o.noImp&&(knSp(L,gi9,p,1,dl,{pri:1,bus:'skill'})||i9!==C.imp&&knSp(rs(C.imp),gi9,p,1,dl,{pri:1,bus:'skill'})))SPA.imp++;/* รอบ 297: เสียงของศาสตรายังถอดรหัสไม่เสร็จ ใช้เสียงกระทบหลักไปก่อน ครั้งแรกไม่เงียบ */
    const fist99=C.el==='fist';if(!o.noImp&&fist99){knSp(rs(i9==='hit_crush'?'hit_punch':'hit_crush'),Math.min(.8,(heavy?.55:.45)*mg99*Math.max(.55,p.g)),p,1,dl+.01,{pri:1,bus:'skill'});knSp(rs('thud_b'),Math.min(1.2,(heavy?.95:.8)*mg99*Math.max(.5,p.g)),p,1,dl+.02,{pri:1,bus:'skill'})}/* รอบ 99: หมัดกระแทกหนักแน่นดังสนั่น เสียงกระแทกร่างหนัก (Kenney impactSoft_heavy เสียงจริงที่ดังที่สุดในชุด) ซ้อนเสียงกระแทกทุ้มก้อง (thud_b) ทุกขั้น ขั้นหลอมความว่างเปล่าขึ้นไปดังขึ้นอีกตาม MGT */
    if(!o.noImp&&!big99&&!fist99&&mg99>1)knSp(rs('hit_crush'),.42*Math.max(.5,p.g),p,1,dl+.02,{pri:1,bus:'skill'});/* รอบ 99: ขั้นหลอมความว่างเปล่าขึ้นไป ตีอสูรทั่วไปมีเสียงกระทบตัวหนักแน่นซ้อน (บอสมีเสียงเหล็กปะทะซ้อนอยู่แล้ว) */
    if(!o.noImp&&(MSTEP[o.k||'']||/บอส/.test((MD[o.k]&&MD[o.k].n)||'')))knSp(rs('bossclang'),.5*mg99*Math.max(.4,p.g),p,1,dl+.03,{pri:1,bus:'skill'});/* รอบ 96: วิชาโดนอสูรตัวใหญ่และบอส มีเสียงเหล็กปะทะเหล็กหนักซ้อน */;

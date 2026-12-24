@@ -4,9 +4,10 @@
 const fs = require('fs');
 const INIT = `(()=>{const oc=AudioNode.prototype.connect,RC=window.__REC297={on:false,L:[],R:[],log:[],sr:0};
 AudioNode.prototype.connect=function(d,...a){const r=oc.call(this,d,...a);try{const c=this.context;if(d===c.destination&&!c.__rec297){c.__rec297=1;const sp=c.createScriptProcessor(16384,2,2);RC.sr=c.sampleRate;sp.onaudioprocess=e=>{if(!RC.on)return;RC.L.push(e.inputBuffer.getChannelData(0).slice());RC.R.push(e.inputBuffer.getChannelData(1).slice())};oc.call(this,sp);const g=c.createGain();g.gain.value=0;oc.call(sp,g);oc.call(g,c.destination);RC.keep=sp}}catch(x){RC.err=String(x)}return r};
-const os=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(w){try{RC.log.push([Math.max(+w||0,this.context.currentTime),this.buffer,this.context.currentTime]);if(RC.log.length>6000)RC.log.splice(0,3000)}catch(x){}return os.apply(this,arguments)}})()`;
-const now = C => C.ev('HOOK.eng2.c()?HOOK.eng2.c().currentTime:0');
-const names = (C, t, t2) => C.ev(`(()=>{const K=window.__AUDIO.KN.buf,M=new Map();Object.keys(K).forEach(n=>{if(!M.has(K[n]))M.set(K[n],n)});return globalThis['__REC'+'297'].log.filter(a=>a[2]>=${t}&&a[2]<${t2 || 1e9}).map(a=>M.get(a[1])||'?')})()`);
+const os=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(w){try{RC.log.push([Math.max(+w||0,this.context.currentTime),this.buffer,this.context.currentTime,RC.res?RC.res(this.buffer):'']);if(RC.log.length>6000)RC.log.splice(0,3000)}catch(x){}return os.apply(this,arguments)}})()`;
+// หาชื่อเสียงตั้งแต่ตอนเริ่มเล่น เกมคืนหน่วยความจำของเสียงที่ไม่ใช้แล้วได้ทุกเมื่อ หาทีหลังจึงไม่รู้ชื่อ
+const now = C => C.ev("(()=>{const R=globalThis['__REC'+'297'];if(!R.res)R.res=b=>{const K=window.__AUDIO.KN.buf;for(const n in K)if(K[n]===b)return n;return ''};return HOOK.eng2.c()?HOOK.eng2.c().currentTime:0})()");
+const names = (C, t, t2) => C.ev(`(()=>{const K=window.__AUDIO.KN.buf,M=new Map();Object.keys(K).forEach(n=>{if(!M.has(K[n]))M.set(K[n],n)});return globalThis['__REC'+'297'].log.filter(a=>a[2]>=${t}&&a[2]<${t2 || 1e9}).map(a=>a[3]||M.get(a[1])||'?')})()`);
 const start = C => C.page.evaluate(() => { const R = window.__REC297; R.L = []; R.R = []; R.on = true });
 async function take(C, file) {
   const r = await C.page.evaluate(() => { const R = window.__REC297; R.on = false; const j = A => { const o = new Float32Array(A.length * 16384); A.forEach((x, i) => o.set(x, i * 16384)); const u = new Uint8Array(o.buffer); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s) }; const o = { l: j(R.L), r: j(R.R), sr: R.sr, err: R.err || '' }; R.L = []; R.R = []; return o });
