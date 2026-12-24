@@ -72,13 +72,14 @@ jobs:
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           PUB: ${{ inputs.pub }}
+          SIZE: ${{ inputs.text == 'size' && '1' || '0' }}
         run: |
           set -euo pipefail
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           printf %s "$PUB" | base64 -d > /tmp/pub.pem; openssl pkey -pubin -in /tmp/pub.pem -noout || { echo "กุญแจสาธารณะใช้ไม่ได้"; exit 1; }
           command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           K="$(openssl rand -hex 32)"; echo "::add-mask::$K"; export K; mkdir -p out
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "bash -s" < server/deploy/report-live.sh | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "SIZE=$SIZE bash -s" < server/deploy/report-live.sh | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
           printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out out/key.enc
           echo "ขนาดรายงานที่เข้ารหัสแล้ว $(stat -c %s out/report.enc) ไบต์"
       - name: เก็บรายงานที่เข้ารหัสแล้ว 1 วัน

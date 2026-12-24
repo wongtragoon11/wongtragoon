@@ -221,6 +221,7 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\nกระดานกลางของทุกแชต\n' + L.join('\n')); }
 // รอบ 278 ตัวจำลองเว็บของชุดทดสอบต้องตอบคำขอ Range เฉพาะช่วงนั้นแบบเว็บจริง (B278-09) ลองกับสูตรจริงในไฟล์: ขอ 4 กิโลไบต์แรก ต้องไม่ได้ทั้งไฟล์
 { const HN = rd('tools/tests-r209/ffb/harness.js'), i = HN.indexOf("p === 'index.html'"), sg = HN.slice(i, i + 1600); ok('ตัวจำลองเว็บของชุดทดสอบตอบคำขอเช็กรุ่นใหม่เฉพาะ 4 กิโลไบต์ที่ขอ ไม่ส่งทั้งไฟล์ (B278-09)', i > 0 && /headers\(\)\.range/.test(sg) && /status: 206/.test(sg) && sg.indexOf('status: 206') < sg.indexOf('body: this.html'), sg.slice(0, 200)); }
+{ const RL = rd('server/deploy/report-live.sh'), i = RL.indexOf('GROUP BY t'); ok('ตัวอ่านรายงานจากเครื่องจริงไม่ไล่ทั้งฐานข้อมูลเอง ทำเฉพาะเมื่อขอด้วย SIZE=1 (B278-10)', i > 0 && /if \[ "\$\{SIZE:-0\}" = 1 \]; then echo "#size"/.test(RL.slice(0, i)) && /SIZE=\$SIZE bash -s/.test(rd('.github/workflows/deploy-thai.yml'))); }
 // รอบ 277 ชื่อบัญชี (B277-01 ถึง B277-03 เรื่องเดียวกับรอบ 179 ที่เกิดซ้ำ จึงเป็นข้อตรวจอัตโนมัติตามกฎเหล็กข้อ 14)
 { const SG = rd('src/game/security-guard.js'), GC = rd('src/game/game-core.js'), UI = rd('src/game/ui-manager.js'), G3 = rd('tools/gate.js');
   const wr = (SG.match(/\b(?:setDoc|updateDoc|tx\.set)\([^\n]*?\{[^{}]*\bname:[\w.]+/g) || []).map(x => /\bname:([\w.]+)$/.exec(x)[1]).sort().join(' '); // ใครเขียนช่องชื่อของบัญชี: nm = ยันต์เปลี่ยนชื่อ v.name = สร้างบัญชี
