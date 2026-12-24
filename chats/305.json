@@ -5,9 +5,10 @@
  "files": [
   "server/rules/realm-tables.json",
   "server/src/money.js",
+  "server/src/truth.js",
   "tools/realm-tables.js"
  ],
- "t": 1798145109698,
+ "t": 1798145151648,
  "branch": "round305",
  "sha": "4c52042f7087"
 }
