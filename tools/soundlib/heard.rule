@@ -1,0 +1,5 @@
+# กติกาของทะเบียนเสียง heard.tsv (รอบ 297 กฎเหล็กข้อ 35) อ่านโดย tools/soundbook.js
+# OLD_MAX = จำนวนเสียงที่อยู่ในเกมก่อนมีกฎ ลดได้อย่างเดียว ห้ามเพิ่ม (เพิ่มแปลว่ามีเสียงใหม่ที่ไม่ได้ฟังแบบเต็ม)
+OLD_MAX=6530
+# FIGHT = ชุดเสียงต่อสู้และเสียงร้องของอสูรที่รอบ 297 เปลี่ยนใหม่ทั้งชุด:จำนวนไฟล์อย่างน้อย ทุกไฟล์ในชุดต้องได้ผลว่า ผ่าน หรือ ผู้บงการเลือก
+FIGHT=hit_leather:7,hit_punch:8,hit_crush:7,hit_slash:8,hit_pierce:6,hit_clash:8,hit_block:6,bossclang:5,hit_wood:7,hit_nip:5,hit_bite:7,hit_chomp:7,hit_claw:6,hit_maul:7,hit_ram:7,hit_fang:6,hit_talon:6,hit_bone:5,hit_fall:6,imp_earth:6,sw_sword:7,sw_punch:5,sw_staff:5,hum_hurt:6,fhurt:6,cat_atk:5,cat_hurt:3,lion_atk:5,drag_hurt:3,wolf_atk:6,wolf_hurt:3,boar_atk:5,boar_hurt:3,snake_atk:5,snake_hurt:3,bear_atk:5,bear_hurt:3,troll_atk:5,bird_atk:4,boss_roar:4,drg_atk:5,drag_die:3,dem_atk:4,dem_hurt:3,dem_die:2,zom_atk:5,zom_hurt:3,zom_die:2,croc_hurt:3,troll_hurt:3,troll_die:2,bear_die:2,wolf_die:2,cat_die:2,boar_die:2,snake_die:2,rat_atk:3,rat_hurt:3,rat_die:1,bird_hurt:3,bird_die:3,imp_earth2:4
