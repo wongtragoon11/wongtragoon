@@ -69,7 +69,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
   T('จ2 หลังเซิร์ฟเวอร์เริ่มใหม่ ก้าวแรกถึงอีกเครื่อง ไม่มีก้าวที่เซิร์ฟเวอร์ปฏิเสธ', !!z0 && dnP().length === 0, { z0: !!z0, dn: dnP() });
   TM.cut(H, cA, true); await sleep(2000); TM.cut(H, cA, false); await until(async () => (await bt(A)).net > jA.net, 15000); await sleep(1200); const jC = await bt(A), jD = await bt(B);
   T('จ3 เน็ตของเครื่องตัวเองหลุดแล้วกลับมา ไม่มีเสียงเซิร์ฟเวอร์เริ่มใหม่', jC.n === 1 && jC.s === 1 && jC.net > jA.net && jD.n === 1 && jD.s === 1, { jC, jD });
-  const c1 = (await A.chk()).concat(await B.chk(), await A.dgh()).filter(t => /ออนไลน์|ก้าวเดิน|ตำแหน่ง/.test(String(t))), erZ = errs(), er = erA.concat(erZ.slice(erC.length), erC.slice(erA.length)));
+  const c1 = (await A.chk()).concat(await B.chk(), await A.dgh()).filter(t => /ออนไลน์|ก้าวเดิน|ตำแหน่ง/.test(String(t))), erZ = errs(), er = erA.concat(erZ.slice(erC.length), erC.slice(erA.length));
   T('ง2 จบชุดแล้วตัวตรวจเบื้องหลังเงียบ ไม่มีข้อผิดพลาดในหน้าเกม', c1.length === 0 && er.length === 0, { c1, er });
   console.log('วัดได้', JSON.stringify([r0, r30, r100, rk])); console.log('เดินคนเดียว 3 วินาทีเขียน', pw1, 'ครั้ง อีกคนเข้ามาแล้วเห็นตรงใน', jms, 'มิลลิวินาที เขียนใน 1.2 วินาที', pw2, 'ครั้ง 3 ก้าวในรอบเดียวถึงใน', JSON.stringify(cz.map(c => c[1]))); console.log('วัดใหม่เพราะเครื่องหยุดนิ่ง', JSON.stringify(redo)); console.log('ระหว่างเน็ตหลุด', JSON.stringify(erC.slice(erA.length)));
   const n = done('รอบ 273 ส่งทุกก้าวทันที'); process.exit(n ? 1 : 0);
