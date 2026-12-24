@@ -733,9 +733,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  function foTick(){try{
   const p=S.ps,now=Date.now();if(!p||!FO.length){FS.mx=null;return}const z=zid();
   if(FS.mz!==z){FS.tr=[];FS.mz=z}if(S.x!==FS.mx||S.y!==FS.my){FS.mx=S.x;FS.my=S.y;FS.lm=now;FS.tr.push([S.x,S.y,z]);if(FS.tr.length>120)FS.tr.shift()}
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)freeTick(o,k,now,z)});
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m&&!(o.pin>now))freeTick(o,k,now,z)});
   if(!foCan())return;/* รอบ 206 207: ผู้ติดตามรออยู่โลกผู้ฝึกตน ไม่ตามเข้าโลกมนุษย์ (โลกปัจจุบันและดาวเหรินเจียน) */const fx=S.x+DX[S.f],fy=S.y+DY[S.f];
-  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m)return;
+  FO.forEach((o,k)=>{if(o.cmd&&o.cmd.m||o.pin>now)return;/* รอบ 295: pin = กำลังรับทัณฑ์ ยืนอยู่กับที่ */
    if(o.z!==z){o.mm+=120;if(o.mm>=900)foTp(o,(window.__DR186&&window.__DR186.fcode(o.z,z))||'door');return}
    const dm=Math.hypot(o.x-S.x,o.y-S.y);o.far=dm>28?o.far+120:0;if(o.far>=1500){foTp(o,'tpin');return}
    if(o.x===fx&&o.y===fy){const t=near(z,o.x,o.y,1,2,o);if(t&&!(t[0]===fx&&t[1]===fy)){o.px=o.x;o.py=o.y;o.x=t[0];o.y=t[1];o.w.x=t[0];o.w.y=t[1];try{if(window.__AUDFOL)window.__AUDFOL.step(o.x,o.y)}catch(e){}}return}/* หลบทางให้เจ้าสำนัก */
@@ -1074,7 +1074,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  Object.assign(window.__PSX,{master:()=>{if(FS.skip)return false;try{return masterMenu()}catch(e){return false}},
   talk:()=>{try{if(!FO.length||npcNear())return false;const z=zid(),o=FO.find(a=>a.z===z&&Math.hypot(a.x-S.x,a.y-S.y)<=4);if(!o)return false;NPC7.psfol(o.w);return true}catch(e){return false}},
   folPub:()=>{try{const p=S.ps;if(!p||!FO.length)return null;const z=zid(),fl=FO.slice(0,12).map(o=>{const n=npcByName(o.fn);return[o.fn,o.r,o.x,o.y,n?npcStep(n):0,String(o.z||z).slice(0,20),o.cmd&&o.cmd.m?String(o.cmd.m).slice(0,6):'fol']});return fl.length?{sn:p.name,fl}:null}catch(e){return null}},
-  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS});
+  folSig:()=>{try{return FO.map(o=>o.fn+o.x+','+o.y+o.z).join(';')}catch(e){return ''}},fol:()=>FO.map(o=>({n:o.fn,r:o.r,x:o.x,y:o.y,z:o.z,w:o.w})),sync:()=>foSync(),norm:normPS,fs:FS,
+  /* รอบ 295 (B295-07): ตรึงผู้ติดตามชื่อ nm ไว้ที่จุดรับทัณฑ์ ต้องเรียกซ้ำภายใน 2.5 วินาทีไม่อย่างนั้นปล่อยเอง ย้ายทั้งข้อมูลและจุดในโลกพร้อมกัน เดิมย้ายแต่จุดในโลก ตัวตรวจจึงฟ้องว่าไม่ตรงข้อมูลแล้วสร้างสำนักใหม่ทุก 3 วินาทีตลอดทัณฑ์ */
+  pin:(nm,x,y,z)=>{const o=FO.find(a=>a.fn===nm);if(!o||!Number.isInteger(x)||!Number.isInteger(y))return false;o.pin=Date.now()+2500;o.x=o.w.x=x;o.y=o.w.y=y;if(z)o.z=o.w.z=z;o.far=0;o.mm=0;return true}});
  const chkForeign=()=>{const o=[],fs=SOLID.filter(s=>s.pso),ws=W.filter(w=>w.pso);
   if(fs.length>150)o.push('สำนักผู้อื่น: มี '+fs.length+' หลัง เกินกำหนด 150');if(fs.length!==ws.length)o.push('สำนักผู้อื่น: อาคาร '+fs.length+' ไม่ตรงป้าย '+ws.length);
   fs.forEach(s=>{if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0<0||s.y0<0)o.push('สำนักผู้อื่น: ขนาดผิดปกติ');const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('สำนักผู้อื่น: คร่อมหลายเขต '+s.n);
@@ -1688,6 +1690,9 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
   menu(n.n+' '+swStat(),it,{ent:x=>{if(x.info)return say(x.t);if(x.pt)return say(x.t+hintS('swpt1','อัปพลังได้ในสำนักส่วนตัว กด Shift U',''));if(x.rule)return readL('กติกาสงครามสำนัก',RULE);mode='play';mn=null;try{const z0=zoneAt(S.x,S.y);if(!swIn()){if(z0&&z0.nl77)S.swb={x:S.x,y:S.y};else delete S.swb}}catch(e){}/* รอบที่ 78: เข้าจากดินแดนใจกลาง ออกมากลับที่เดิม */swEnter(x.fl)}})}
  {const ot=A.talk;A.talk=function(){try{if(mode==='play'){const n=npcNear();if(n&&n.npc==='sw63')return gateMenu(n)}}catch(e){err('ประตูสงครามสำนัก',e);return}return ot.apply(this,arguments)}}
  {const oe=A.enter;A.enter=function(){try{if(mode==='play'&&swIn()){const z=zoneAt(S.x,S.y),w=W.find(q=>q.swout&&q.z===z.id&&dist(S,q)<=2);if(w)return swLeave()}}catch(e){err('ออกสงครามสำนัก',e);return}return oe.apply(this,arguments)}}
+ /* ข้อความแต้ม a 0 ล่าเอง 1 ทีมล่าอสูร รอบ 299: ขึ้นต้นต้องตรงกับ WARMSG299 (หมวดเสียงอ่านใน F6) ตัวตรวจตอนเปิดเกมเทียบให้ */
+ const swMsg=(a,q)=>(a?'ทีมล่าอสูรได้ ':'ได้')+'แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt'));
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(![0,1].every(a=>WARMSG299.test(swMsg(a,1))))is.push('สงครามสำนัก: ข้อความแต้มไม่เข้าหมวดเสียงอ่านใน F6')}catch(e){is.push('สงครามสำนัก: ตรวจข้อความแต้มไม่ได้ '+e.message)}});
  /* ---------- ประกาศ เปิด ปิด ---------- */
  setTimeout(()=>{try{if(swOpen())say('ประกาศ '+swStat()+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P')}catch(e){}},11000);
  setInterval(()=>{try{const o=swOpen(),d=swDay();if(SW.was===null)SW.was=o;
@@ -1696,8 +1701,8 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
    if(!o){const nx=swNext(),k=nx<=60000?'1':nx<=300000?'5':nx<=600000?'10':'';const wk='o'+Math.round((Date.now()+nx)/60000)+k;if(k&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('ประกาศ สงครามสำนักจะเปิดในอีก '+Math.max(1,Math.ceil(nx/60000))+' นาที',1)}}
    else{const l=swLeft(),k=l<=60000?'1':l<=300000?'5':'';const wk='c'+Math.round((Date.now()+l)/60000)+k;if(k&&swIn()&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('อีก '+Math.max(1,Math.ceil(l/60000))+' นาที สงครามสำนักจะปิด',1)}}
    if(swIn()&&mode!=='input'){if(!o){if(mode==='menu'){mode='play';mn=null}swLeave('หมดเวลา สงครามสำนักปิดลง ม่านค่ายกลผลักเจ้าออกมา')}}
-   if(SW.pend>0){const q=SW.pend;SW.pend=0;fx('swpt');say('ได้แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
-   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say('ทีมล่าอสูรได้ แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
+   if(SW.pend>0){const q=SW.pend;SW.pend=0;fx('swpt');say(swMsg(0,q))}
+   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say(swMsg(1,q))}
   }catch(e){SW.err++;err('สงครามสำนัก',e)}},1000);
  /* ---------- ฆ่าอสูรได้แต้ม ทีมชั้นเดียวกันได้เต็มทุกคน ---------- */
  const SHQ={};
