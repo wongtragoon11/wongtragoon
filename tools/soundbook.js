@@ -58,8 +58,8 @@ function check() {
 if (require.main === module) {
   if (has('list')) { const { G } = game(), { T } = book(); console.log([...G].filter(([n, h]) => !T.has(n) || T.get(n)[1] !== h).map(x => x[0]).join('\n') || 'ไม่มี ฟังครบทุกเสียงแล้ว'); process.exit(0); }
   if (has('weak')) {
-    const { G } = game(), { T } = book(), S = new Map(); // เกณฑ์เดียวกับ RULE ใน soundear.py แบบหยาบ: เบามาก โทรศัพท์ไม่ได้ยิน หรืออับ
-    for (const [n, c] of T) { if (!G.has(n) || c[2] !== 'เดิม') continue; const r = +c[6], p = +c[7], h = +c[8], w = []; if (r < -30) w.push('เบา'); if (p < -36) w.push('โทรศัพท์ไม่ได้ยิน'); if (h < 900) w.push('อับ'); if (!w.length) continue; const k = n.replace(/^r_/, '').replace(/_\d+$/, ''); (S.get(k) || S.set(k, []).get(k)).push(n + ' ' + w.join(' ') + ' ' + r + ' ' + p + ' ' + h); }
+    const { G } = game(), { T } = book(), S = new Map(); // เกณฑ์หยาบกว่า RULE ใน soundear.py: เบามาก โทรศัพท์ไม่ได้ยิน อับ หรือเสียงกระทบที่ได้ยินเป็นเสียงติ๊ก
+    for (const [n, c] of T) { if (!G.has(n) || c[2] !== 'เดิม') continue; const r = +c[6], p = +c[7], h = +c[8], w = []; if (r < -30) w.push('เบา'); if (p < -36) w.push('โทรศัพท์ไม่ได้ยิน'); if (h < 900) w.push('อับ'); if (c[3] === 'hit' && /^(Tick|Tick-tock|Clicking|Mouse|Computer keyboard|Typing|Finger snapping|Scissors|Camera|Drum machine|Music|Scratch|Noise|Static|Hum|Silence|Clock|Fart)\b/.test(c[9])) w.push('เสียงกระทบที่ได้ยินเป็น ' + c[9].split(' / ')[0]); if (!w.length) continue; const k = n.replace(/^r_/, '').replace(/_\d+$/, ''); (S.get(k) || S.set(k, []).get(k)).push(n + ' ' + w.join(' ') + ' ' + r + ' ' + p + ' ' + h); }
     for (const [k, L] of [...S].sort((a, b) => b[1].length - a[1].length)) console.log(k + ' ' + L.length + ' ไฟล์: ' + L.slice(0, 3).join(' | ')); process.exit(0);
   }
   const b = check(); if (b.length) { console.log('ไม่ผ่าน ทะเบียนเสียง\n' + b.map(x => '  ' + x).join('\n') + '\n  วิธีแก้: ฟังด้วย python3 -I tools/soundear.py (วิธีใช้ที่หัวไฟล์) ห้ามแก้ทะเบียนเอง'); process.exit(1); }

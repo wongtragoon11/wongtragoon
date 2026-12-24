@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="ร้านหยกมีของใหม่ กล่องของขวัญมีของหายาก และฉายาเทศกาลเพิ่มพลัง">
-<meta name="ipo-build" content="1798138471497">
+<meta name="ipo-why" content="เปลี่ยนเสียงการต่อสู้ใหม่ทั้งหมด หนักแน่นขึ้น และฟังออกว่าอสูรตีแบบไหน">
+<meta name="ipo-build" content="1798139325971">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
 <meta name="description" content="เกมออนไลน์โลกเซียนที่เล่นได้ด้วยเสียงทั้งเกม ออกแบบให้ผู้เล่นตาบอดเล่นได้ครบกับ TalkBack และ NVDA เล่นบนหน้าเว็บได้ทันทีทั้งโทรศัพท์และคอมพิวเตอร์">
@@ -32196,11 +32196,11 @@ try{(()=>{const N='เสียงการต่อสู้',F={on:0,up:Date.n
  const TT='เสียงการต่อสู้ใหม่ รอบ 297',GL=['อสูรแต่ละแบบตีไม่เหมือนกันแล้ว ฟังออกว่าโดนอะไร','หมาป่ากัด เสือดาวข่วน หมีกับราชสีห์ตะปบ หมูป่าขวิด งูกับแมงมุมฉก นกใช้กรงเล็บตะครุบ','วานรกับหุ่นศิลาทุบ มังกร จระเข้ และราชาหมาป่างับ ทหารวิญญาณฟัน','ตัวใหญ่และบอสมีแรงกระแทกซ้อน ยิ่งตัวใหญ่ยิ่งหนัก','อสูรธาตุมีเสียงกระทบตัวทุกครั้ง เดิมได้ยินแต่เสียงธาตุ','อสูรธาตุน้ำ ทอง ไม้ 10 ชนิดเคยตีแล้วเงียบ ตอนนี้มีเสียงแล้ว','เจ้าตีโดน เสียงตามศาสตราที่ถือ กระบี่กับดาบฟัน ทวนแทง กระบองฟาด ค้อนทุบ กรงเล็บข่วน','เสียงอสูรร้องจู่โจม ร้องเจ็บ และร้องตอนตาย ชัดและดังเท่ากันทุกชนิด','เปิดเกราะปราณแล้วโดนตี ได้ยินเสียงโลหะกันไว้ได้','คนรอบตัวได้ยินชนิดการตีเดียวกับเจ้า'];
  const NL=['อสูรตีและเจ้าตีได้ยินเสียงใหม่ทั้งหมด หนักแน่นและชัดกว่าเดิม','ฟังออกว่าโดนกัด ข่วน ตะปบ ขวิด ฉก ตะครุบ งับ ทุบ หรือฟัน','อสูรธาตุน้ำ ทอง ไม้ ที่เคยตีแล้วเงียบ มีเสียงแล้ว','เสียงกระทบเปลี่ยนตามศาสตราที่เจ้าถือ','รายละเอียดอยู่ในคู่มือเกม'];
  const old=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<297},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),get=()=>NEWS.find(n=>n&&n.gd==='r297'),top=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old(n)?n.id:0));
- const nPut=()=>{if(!rdy())return 0;const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-25',c:[C_SYS],gd:'r297',h:'รอบ 297: เสียงการต่อสู้ใหม่ อสูรแต่ละแบบตีไม่เหมือนกัน',b:NL.slice()});return 1};
+ const nPut=()=>{if(!rdy())return 0;newsFix();/* ใส่ชิ้นเดิมคืนและเรียงก่อนเสมอ (B294-08) */const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-25',c:[C_SYS],gd:'r297',h:'รอบ 297: เสียงการต่อสู้ใหม่ อสูรแต่ละแบบตีไม่เหมือนกัน',b:NL.slice()});return 1};
  const gOpen=()=>menu('คู่มือ '+TT,GL.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
  const gPut=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r297!==gOpen){G0.r297=gOpen;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT)){GX.push([TT,GL.slice()]);f++}return f};
  gPut();setTimeout(()=>{try{nPut();gPut()}catch(e){F.err++}},9000);F.nPut=nPut;F.gPut=gPut;F.gOpen=gOpen;
- const nBad=()=>{if(!rdy()||Date.now()-F.up<20000)return '';const n=get();if(!n||n.id<=top(n))return 'ข่าวหายหรือไม่อยู่บนสุดของรอบเก่า';return !PV9.__GOPEN||PV9.__GOPEN.r297!==gOpen?'คู่มือหาย':''};F.nBad=nBad;
+ const nBad=()=>{if(!rdy()||Date.now()-F.up<20000)return '';newsFix();const n=get();if(!n||n.id<=top(n))return 'ข่าวหายหรือไม่อยู่บนสุดของรอบเก่า';return !PV9.__GOPEN||PV9.__GOPEN.r297!==gOpen?'คู่มือหาย':''};F.nBad=nBad;
  CHK.push(()=>{try{const m=nBad();return m?[N+': '+m]:[]}catch(e){return[N+': ตัวตรวจข่าวพัง']}});
  PV9.__R5FXH.push(fx=>{try{if(Date.now()-F.up<12000)return;if(nPut())fx.push(['fs_news',N+': ใส่ข่าวคืน']);if(gPut())fx.push(['fs_guide',N+': ใส่คู่มือคืน'])}catch(e){F.err++}});
 })()}catch(e){console.error('FS297',e);try{bugLog('รอบ 297','ตัวกันเสียงการต่อสู้ไม่สำเร็จ '+(e&&e.message))}catch(x){}}</script>
