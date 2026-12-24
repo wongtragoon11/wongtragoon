@@ -64,13 +64,13 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   T('ช1 โทรศัพท์เดินด้วยปุ่มจริง 5 วินาที คอมพิวเตอร์ได้ยินเสียงเท้าต่อเนื่อง ตัวตรวจเงียบ', p1 - p0 >= 15 && !m1.length, { d: p1 - p0, m1 });
   const bst = await job(A, `const me='x';for(let b=0;b<4;b++){for(let i=0;i<14;i++)spOthers([{id:'zzburst',x:S.x+3+i+(b%2?14-2*i:0),y:S.y+2,t:HOOK.srvNow()+i*100,a:'G:0',q:0}],me);await new Promise(r=>setTimeout(r,900))}return ${ALL}.filter(t=>${MUTE}.test(t))`);
   T('ช2 เน็ตของเขาสะดุดแล้วก้าวมาถึงเป็นชุด ทิ้งก้าวเก่าตามที่ตั้งใจ ตัวตรวจไม่ฟ้องเท็จ', Array.isArray(bst) && !bst.length, bst);
-  await A.ev("(Object.defineProperty(window.__SPAS,'q',{get:()=>[],set:()=>{},configurable:true}),1)"); const w2 = walk(P, 'ArrowRight', 5200), t2 = Date.now(); const mt = await until(async () => { const r = (await A.ev(ALL)).filter(t => /ไม่มีก้าวไหนดัง/.test(t)); return r.length && r }, 5000); await w2;
+  await A.ev("(Object.defineProperty(window.__SPAS,'q',{get:()=>[],set:()=>{},configurable:true}),1)"); const g2 = await A.ev('Date.now()'), w2 = walk(P, 'ArrowRight', 5200), t2 = Date.now(); const mt = await until(async () => { const r = (await A.ev(ALL)).filter(t => /ไม่มีก้าวไหนดัง/.test(t)); if (r.length) return r; const f = await bug(A, '/เสียงเท้าผู้เล่นอื่นเงียบค้าง/', g2); return f.length && f }, 5500); await w2; // ตัวซ่อมของเกม (ทุก 3 วินาที) อาจซ่อมก่อนที่ชุดนี้จะถามตัวตรวจ ดูจากบันทึกการซ่อมด้วย
   await A.ev("(Object.defineProperty(window.__SPAS,'q',{value:[],writable:true,configurable:true,enumerable:true}),1)"); const p2 = await spa(A); await walk(P, 'ArrowLeft', 2500); await sleep(500); const p3 = await spa(A);
   T('ช3 ทำให้คิวเสียงเท้าพังจริงแบบบั๊กรอบ 263 ตัวตรวจจับได้ใน 5 วินาที เลิกพังแล้วได้ยินต่อเอง', !!mt && p3 - p2 >= 7, { mt, ms: Date.now() - t2, d: p3 - p2 });
 
   /* ค บ้านในโลกใบเล็ก และป้ายที่เก็บในหีบ */
   const uid = await A.ev('HOOK.vc().MP.auth.currentUser.uid'), h = crypto.createHash('sha256').update('pw|' + uid).digest('hex').slice(0, 10), pw = await A.ev("Z.find(q=>q.id==='bd_hmwf').r"), cx = Math.round((pw[0] + pw[2]) / 2), cy = Math.round((pw[1] + pw[3]) / 2);
-  await A.ev(`(S.hm={box:[{id:'pwp_${h}_0',q:1}],cd:{}},1)`); H.th.engine.write(null, [{ p: 'pwpass/' + h, v: { u: uid, n: 'เครื่องผู้เล่นคอมสองเก้าหนึ่ง', r: 2, t: 1, s: 30, hx: cx + 40, hy: cy + 30, ht: 6, hc: 1 } }], { admin: true });
+  await A.ev(`(()=>{const id='pwp_${h}_0';add(id,1);const q=remN(id,1,'hbox,in,'+id);S.hm={box:q>0?[{id,q}]:[],cd:{}};delete I[id];return 1})()`); /* ฝากด้วยคำสั่งเดียวกับเมนูหีบ สมุดของรู้ที่มา แล้วให้เกมลืมป้ายแบบตอนเปิดเกมใหม่ */ H.th.engine.write(null, [{ p: 'pwpass/' + h, v: { u: uid, n: 'เครื่องผู้เล่นคอมสองเก้าหนึ่ง', r: 2, t: 1, s: 30, hx: cx + 40, hy: cy + 30, ht: 6, hc: 1 } }], { admin: true });
   const hs = await until(() => A.ev('!!SOLID.find(s=>s.pwh)'), 15000); await sleep(1500);
   const wl = await A.ev("(()=>{const B=window.__WB192,s=SOLID.find(q=>q.pwh);if(!s)return {err:'ไม่มีบ้าน'};const u=B.ST.unk,r=B.hit(s.id,'t');return {id:s.id,r,unk:B.ST.unk-u,last:B.ST.lastId}})()"), ck = (await A.ev(ALL)).filter(t => /อาคารตัน|ไม่มีเสียงผนัง|ไม่รู้จัก/.test(t));
   T('ค1 คฤหาสน์ในโลกใบเล็ก เดินชนผนังได้เสียงผนังของบ้านหลังนั้น ตัวตรวจไม่ฟ้องว่าไม่พบประตูหรือไม่มีเสียง', hs && wl.r === true && wl.unk === 0 && wl.last === 'bd_hm6' && !ck.length, { wl, ck });
@@ -101,7 +101,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
   T('ข3 รายงานที่ส่งเซิร์ฟเวอร์มีเฉพาะเรื่องที่ยังเป็นอยู่จริง เรื่องชั่วพริบตาไม่ส่ง แก้แล้วหายจากรายงาน', !!l1 && !l1.some(t => /TEST291 blink/.test(t)) && bl && l2, { l1, bl, l2 });
 
   /* ฎ จบ */
-  const MEANT = /^console: BG (หีบเก็บของ: มีของที่เกมไม่รู้จัก|สำนักส่วนตัว|ผู้ติดตาม|TEST291 |เสียงเท้าผู้เล่นอื่น|โลกปัจจุบัน: ลูปเกมหยุดทำงาน)/; // ระบบที่ชุดนี้ตั้งใจทำพัง (ข้อ ง ค2 ช3 ข2 ข3) ยอมเฉพาะข้อความในคอนโซลของระบบนั้น ผลสุดท้ายของตัวตรวจต้องเงียบทุกตัว
+  const MEANT = /^console: BG (หีบเก็บของ: มีของที่เกมไม่รู้จัก|ป้ายผ่านโลกใบเล็ก: เกมไม่รู้จัก|สำนักส่วนตัว|ผู้ติดตาม|TEST291 |เสียงเท้าผู้เล่นอื่น|โลกปัจจุบัน: ลูปเกมหยุดทำงาน)/; // ระบบที่ชุดนี้ตั้งใจทำพัง (ข้อ ง ค2 ช3 ข2 ข3) ยอมเฉพาะข้อความในคอนโซลของระบบนั้น ผลสุดท้ายของตัวตรวจต้องเงียบทุกตัว
   await sleep(3000); const fin = []; for (const C of both) { fin.push(...await C.chk(), ...await C.dgh(), ...C.errs().filter(t => !MEANT.test(t))) } T('ฎ1 ตัวตรวจทุกตัวเงียบ คอนโซลไม่มีข้อผิดพลาด ทั้งคอมพิวเตอร์และโทรศัพท์', !fin.length, fin.slice(0, 8));
   await H.close(); process.exit(done('รอบ 291 เรื่องที่เครื่องผู้เล่นฟ้อง') ? 1 : 0);
 })().catch(e => { console.error('CRASH', e && e.stack || e); process.exit(2) });
