@@ -56,7 +56,7 @@ class Watch {
     this.svT.delete(uid); this.svT.set(uid, this.o.now()); if (this.svT.size > 5000) this.svT.delete(this.svT.keys().next().value);
     const a = this.sv.get(uid) || { st: -1, n: 0 }, back = (typeof st === 'number' && st < a.st) || (typeof js === 'string' && a.n > 8000 && js.length < a.n / 2);
     if (typeof st === 'number') a.st = st; if (typeof js === 'string') a.n = js.length; this.sv.delete(uid); this.sv.set(uid, a); if (this.sv.size > 5000) this.sv.delete(this.sv.keys().next().value);
-    if (back) { this.back.push({ t: this.o.now(), u: uid }); if (this.back.length > 500) this.back.shift(); }
+    const Rl = this.srv.S.realm; if (back && !(Rl && Rl.fx && Rl.fx.recent(uid))) { this.back.push({ t: this.o.now(), u: uid }); if (this.back.length > 500) this.back.shift(); }
   }
   // เครื่องเซิร์ฟเวอร์มีหน่วยประมวลผลแกนเดียว จึงต้องแยกให้ได้ว่าจังหวะที่สะดุดมาจากใคร: run โปรแกรมเราทำงานเอง wait โปรแกรมอื่นในเครื่องแย่ง steal เครื่องเช่าถูกแย่งจากภายนอก ที่เหลือคือรอดิสก์ (มิลลิวินาที)
   probe() { try { const a = fs.readFileSync('/proc/self/schedstat', 'utf8').split(' '), c = fs.readFileSync('/proc/stat', 'utf8').split('\n', 1)[0].split(/\s+/); return { t: performance.now(), run: a[0] / 1e6, wait: a[1] / 1e6, steal: c[8] * 10 }; } catch (e) { return null; } }

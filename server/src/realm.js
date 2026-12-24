@@ -23,6 +23,7 @@ function parse(s) {
   if (m[7]) for (const e of m[7].split(';')) { const x = one(e.split(':'), 0); if (!x || P.length > 100) return null; P.push(x); }
   return { ep: m[1], bld: m[2], op, n, b, L, P };
 }
+const TAKE = new Set(['amt', 'unk', 'ext', 'par', 'gm', 'once', 'lim', 'day', 'gift', 'step', 'need', 'neg', 'fix']); // เหตุที่ผู้แก้ยอดแก้ได้ (รอบ 296) เวลา โบนัส และค่าในเซฟไม่ตรงสมุด นับอย่างเดียว
 const inR = (v, r, w) => (v >= r[0] - w || near(v, r[0])) && (v <= r[1] + w || near(v, r[1]));
 /* ตัดสินหนึ่งรายการ t = [ขั้น, แต้ม] ก่อนรายการนี้ คืน '' เมื่อตรงกติกา ไม่อย่างนั้นคืนเหตุ: unk ไม่มีรหัสนี้ ext เปลี่ยนโดยไม่บอกที่มา par ค่าที่ส่งมาใช้คิดไม่ได้ amt ยอดไม่ตรง step ขั้นไม่ตรง need แต้มไม่พอ neg ติดลบ */
 function judge(R, T, e, x, t) {
@@ -35,7 +36,10 @@ function judge(R, T, e, x, t) {
 }
 class Realm extends Money {
   constructor(srv, o) { super(srv, o); this.seenN = new Map(); }
-  get fixes() { return false; } get opens() { return false; } // รอบ 293 ผู้แก้ยอดยังไม่ทำเรื่องขั้นพลัง
+  // ส่วนที่เกมมีเกิน (รอบ 296 settle.js): รายการที่ขั้นขึ้น ขั้นกับแต้มมาคู่กันเสมอ (ขึ้นขั้นแล้วแต้มลด) ไม่ถูกกติกาจึงถอนทั้งรายการ ได้แต้มที่จ่ายคืน  รายการที่ได้แต้มอย่างเดียว ยอดเกินคิดเฉพาะส่วนที่เกิน เหตุอื่นคิดทั้งหมด
+  over(e, r, t) {
+    if (!TAKE.has(r)) return null; const [s, x] = e.d; if (s > 0) return [s, x, 0]; if (!(x > 0)) return null; if (r !== 'amt') return [0, x, 0]; let g; try { g = this.R[e.w.split(',')[0]][1](e.w.split(',').slice(1), e.c, t); } catch (err) { return [0, x, 0]; } return [0, Math.max(0, x - (g && g.E ? Math.max(0, g.E[1]) : 0)), 0];
+  }
   get kind() { return 'RLM'; } get nm() { return 'สมุดขั้นพลัง'; } get idp() { return 'rlm'; }
   cut(js) { return cut(js); } parse(s) { return parse(s); } judge(e, x, t) { return judge(this.R, this.T, e, x, t); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); }
   wealth(o) { const s = Number(o.step), e = Number(o.exp), x = Number.isFinite(e) && e > 0 ? e : 0; return [Number.isInteger(s) && s > 0 ? s : 0, x, x]; } // เซฟที่ผู้ดูแลกู้ให้ (รอบ 289 กลไกอยู่ที่ money.js)

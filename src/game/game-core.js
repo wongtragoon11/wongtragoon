@@ -742,7 +742,7 @@ try{(()=>{/* ===== รอบที่ 59 (12 พ.ย. 2569): ตัวตรว�
  const fin=v=>typeof v==='number'&&Number.isFinite(v);
  const note=(k,m,fixed)=>{IV.by[k]=(IV.by[k]||0)+1;if(fixed)IV.fix++;else IV.warn++;IV.last=m;try{bugLog(fixed?'ตัวแก้อัตโนมัติ':'ตัวตรวจค่า',m+(fixed?' แก้ให้แล้ว':''))}catch(e){}};
  const WARN={};const warnOnce=(k,m)=>{const n=Date.now();if(WARN[k]&&n-WARN[k]<600000)return;WARN[k]=n;note(k,m,false)};
- let maxStep=S.step|0;const wealth=()=>{try{let w=0;ST9.forEach(x=>{w+=(Number(CUR[x.k][1]())||0)*x.u});return w+(Number(S.coin)||0)}catch(e){return 0}};let wPrev=wealth(),wT=Date.now();
+ let maxStep=S.step|0;(window.__SVLOW296=window.__SVLOW296||[]).push(v=>{maxStep=v});/* เซิร์ฟเวอร์สั่งลดขั้น (money-ledger.js svLow) */const wealth=()=>{try{let w=0;ST9.forEach(x=>{w+=(Number(CUR[x.k][1]())||0)*x.u});return w+(Number(S.coin)||0)}catch(e){return 0}};let wPrev=wealth(),wT=Date.now();
  let lastMenuT=0;
  const merge=L=>{if(!Array.isArray(L))return 0;const seen={};let n=0;for(let i=0;i<L.length;i++){const a=L[i];if(!a||!a.id)continue;if(seen[a.id]){seen[a.id].q+=Math.floor(+a.q||0);L.splice(i,1);i--;n++}else seen[a.id]=a}return n};
  function run(){IV.runs++;const now=Date.now();
