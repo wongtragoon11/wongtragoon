@@ -19,9 +19,11 @@
   "tools/gate.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r301/t_enter301.js",
+  "CLAUDE.md",
+  "server/README.md",
   "tools/precheck.js"
  ],
- "t": 1798144603027,
+ "t": 1798144780067,
  "branch": "round301",
  "sha": "bca55ba5a582"
 }
