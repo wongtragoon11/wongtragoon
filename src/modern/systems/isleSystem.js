@@ -39,9 +39,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return w===0?'เรือจอดอยู่ ออกในอีก '+secTxt(f.left):'เรือยังไม่มา อีก '+secTxt(w)};
  const ferry=w=>{try{const sd=w&&w.sd;if(sd!=='Y'&&sd!=='I')return;if(IL.on)return;if(locked())return;const b=busy();if(b)return tell(b,1);
    if(!fOpen())return tell(fInfo(sd),1);const ms=srv(),f=fAt(ms);if(f.st!==sd||f.left<=2)return tell(fInfo(sd),1);
-   if(!pay(FARE,'ifsp'))return tell(lack(FARE),1);cashFx(FARE);
+   const fr=HOOK.jdPass&&HOOK.jdPass('trv');/* รอบ 294 สิทธิ์เดินทางฟรี */if(!fr){if(!pay(FARE,'ifsp'))return tell(lack(FARE),1);cashFx(FARE)}
    Object.assign(IL,{on:1,md:'f',to:sd==='Y'?'I':'Y',dep:ms+Math.round(f.left*1000),go:0,bx:S.x,by:S.y});IL.arr=IL.dep+FRN*1000;
-   if(!mv(ZF,6,3)){IL.on=0;return}tell('ลงเรือแล้ว จ่าย '+FARE+' บาท ออกในอีก '+secTxt(f.left)+MW.hint('boat','ขึ้นจากเรือกด Esc ก่อนเรือออก','ขึ้นจากเรือก่อนเรือออกได้'),1)}catch(e){bad('ลงเรือ',e)}};
+   if(!mv(ZF,6,3)){IL.on=0;return}tell((fr?'ลงเรือแล้ว ฟรี':'ลงเรือแล้ว จ่าย '+FARE+' บาท')+' ออกในอีก '+secTxt(f.left)+MW.hint('boat','ขึ้นจากเรือกด Esc ก่อนเรือออก','ขึ้นจากเรือก่อนเรือออกได้'),1)}catch(e){bad('ลงเรือ',e)}};
  const fLand=()=>{const to=IL.to,p=to==='Y'?IS.LAND.Y:IS.LAND.I;IL.on=0;IL.fy++;addN('ify',1);mv(to==='Y'?Z3:Z4,p[0],p[1]);
   tell(to==='I'?'ถึงฝั่ง'+ISN+'แล้ว':'ถึงฝั่งสถานีรถไฟแล้ว',1)};
  /* ---------- รถตุ๊กตุ๊ก ---------- */
@@ -52,9 +52,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!kOn())return menu('จุดจอดรถตุ๊กตุ๊ก '+KT[k][3],[{t:'เหมา 1 ชั่วโมง '+KH+' บาท',a:'hire'},{t:'วิธีใช้',a:'how'}],{mw:'iktk',ent:x=>{if(!x)return;if(x.a==='how')return lines('รถตุ๊กตุ๊ก',KHOW,'iyhow',()=>kMenu(w));mode='play';mn=null;hire(k)}});
    const it=Object.keys(KT).filter(q=>q!==k).map(q=>({t:'ไป'+KT[q][3],a:q}));
    menu('รถที่เหมาไว้ เหลือ '+secTxt(kLeft()/1000),it.concat([{t:'เหมาต่อ 1 ชั่วโมง '+KH+' บาท',a:'more'},{t:'เลิกเหมา ไม่คืนเงิน',a:'end'}]),{mw:'iktk',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='more')return hire(k);if(x.a==='end'){endHire('เลิกเหมาแล้ว');return}ride(k,x.a)}})}catch(e){bad('จุดจอดรถตุ๊กตุ๊ก',e)}};
- const hire=k=>{try{if(locked())return;if(!pay(KH,''))return tell(lack(KH),1);cashFx(KH);
+ const hire=k=>{try{if(locked())return;const fr=HOOK.jdPass&&HOOK.jdPass('trv');if(!fr){if(!pay(KH,''))return tell(lack(KH),1);cashFx(KH)}
    const s=ST(),n=Math.max(srv(),num('ikx'))+KHR;if(s)s.tx(d=>{d.ikx=n;d.itk=Math.min(1e9,(Number.isInteger(d.itk)?d.itk:0)+1)},true);IL.kend=0;IL.lock=Date.now()+800;
-   tell('เหมารถแล้ว 1 ชั่วโมง จ่าย '+KH+' บาท'+MW.hint('tuk','กด Enter ที่จุดจอดเพื่อเลือกที่หมาย','แตะปุ่ม โต้ตอบ ที่จุดจอดเพื่อเลือกที่หมาย'),1)}catch(e){bad('เหมารถตุ๊กตุ๊ก',e)}};
+   tell((fr?'เหมารถแล้ว 1 ชั่วโมง ฟรี':'เหมารถแล้ว 1 ชั่วโมง จ่าย '+KH+' บาท')+MW.hint('tuk','กด Enter ที่จุดจอดเพื่อเลือกที่หมาย','แตะปุ่ม โต้ตอบ ที่จุดจอดเพื่อเลือกที่หมาย'),1)}catch(e){bad('เหมารถตุ๊กตุ๊ก',e)}};
  const endHire=t=>{try{const s=ST();if(s)s.tx(d=>{d.ikx=0},true);IL.kend=1;if(t)tell(t,1)}catch(e){bad('จบการเหมา',e)}};
  const kDur=(a,b)=>{const p=KT[a],q=KT[b];if(p[0]!==q[0])return 30;return Math.max(6,Math.min(25,Math.round(Math.hypot(p[1]-q[1],p[2]-q[2])/14)))};
  const ride=(from,to)=>{try{if(!KT[to]||!KT[from])return;if(!kOn())return tell('ครบเวลาเหมาแล้ว เหมาใหม่ได้ที่จุดจอดรถตุ๊กตุ๊ก',1);if(locked())return;const ms=srv(),d=kDur(from,to);
@@ -174,7 +174,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!cpAt(k)){IL.cpd++;tell('ต้องยืนที่'+s.n,1);return false}
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'ปิดแล้ว '+M.hrTxt(s),1);return false}
    const now=Date.now();if(now<IL.cpl){tell(s.who+'กำลังหยิบของให้ รอสักครู่',1);return false}
-   const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.MWI[id].mx:c.mx,KM=Math.min(M.KMAX||60,st.BN||M.KMAX||60);
+   const bg=st.get('bag')||{},have=bg[id]|0,mx=st.MWI&&st.MWI[id]?st.mxOf(id):c.mx,KM=st.kmax();
    if(have+1>mx){tell('ถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u,1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าเต็ม ใส่ได้ '+KM+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}

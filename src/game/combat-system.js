@@ -315,6 +315,7 @@ function hard36(m,dm,sk){try{const boss=BOSSES.includes(m.k)||!!BOSSREQ[m.k];let
  if(!boss&&Number.isFinite(mr)&&mr>=(S.step|0)-3){const fl=mhp()*(boss?(sk?.12:.07):.025)*(buff>Date.now()?.5:1)*(.9+Math.random()*.2);if(fl>d)d=fl}
  if(m&&m.duel&&Number.isFinite(d)&&Number.isFinite(m.duel.rr)){const f2=mhp()*Math.min(.45,.07*m.duel.rr)*(.85+Math.random()*.3);if(f2>d)d=f2}/* รอบ 119: ผู้คนที่พลังรวมสูงกว่าตีแรงตามอัตราส่วน */
  if(m&&m.duel&&Number.isFinite(d)){const fl=Math.ceil(mhp()*.1);if(S.hp-d<=fl){d=Math.max(1,Math.min(d,S.hp-fl));m.duel.lose=1}}/* รอบ 107: ประลองไม่เอาชีวิต เลือดเหลือหนึ่งในสิบจบการประลอง */
+
  return Number.isFinite(d)?Math.max(1,Math.round(d)):dm}catch(e){return dm}}
 function bsStep(m,E,me,now,sn,put,del,ld){/* ได้รางวัลเมื่อคนอื่นล้มบอส ต้องตีเองอย่างน้อย 2% ภายใน 3 นาทีที่ผ่านมา และยังอยู่แผนที่เดียวกับบอส */const share=()=>{try{const z=zoneAt(S.x,S.y);let fol=false;try{const F=window.__FOCMD&&window.__FOCMD.FO,L=typeof F==='function'?F():F;fol=Array.isArray(L)&&L.some(o=>o&&o.z===m.z&&Math.hypot(o.x-m.x,o.y-m.y)<20)}catch(e){}try{const P=window.__PET;if(P&&P.o&&!P.o.hid&&P.o.z===m.z)fol=true}catch(e){}return (m.pws?(m.myd||0)>0:(m.myd||0)>=MD[m.k].hp*(m.sbid?0.1:0.02))&&now-(m.myT||0)<180000&&((!!z&&z.id===m.z)||fol)}catch(e){return false}};const mx=MD[m.k].hp,RM=respMs(m),KS=Math.min(9e8,mx*4),isK=v=>!!v&&v.kill===1;
  /* รอบที่ 35: การตายของบอสเป็นข้อมูลกลาง ทุกคนในเกมใช้เวลาตายเดียวกัน (บันทึกการตายเก็บไว้จนบอสเกิดใหม่) บอสจึงตายและเกิดใหม่พร้อมกันทุกเครื่อง */
@@ -587,7 +588,7 @@ function castRelease(){const c=CAST;if(!c.on)return;c.on=false;clearTimeout(c.tm
  strike(c.id,k,false)}
 function castCancel(why){if(!CAST.on)return;const k=SK[CAST.id];CAST.on=false;clearTimeout(CAST.tm);skFx('cancel',CAST.id,k||{});say('ยกเลิกการรวมพลัง'+(k?' '+k.n:'')+(why?' เพราะ'+why:'')+' ไม่เสียลมปราณ')}
 /* ลมปราณ: นั่งสมาธิฟื้นเร็ว 3% ต่อวินาที (ขั้น 2 ขึ้นไปเร็วขึ้น 20% เป็น 3.6%) ไม่นั่งสมาธิร่างกายดูดซับปราณฟ้าดินเองช้ามาก 0.2% ต่อวินาที ขี่กระบี่อยู่ไม่ฟื้น (ลมปราณถูกใช้ประคองกระบี่) */
-function qiRegen(){if(S.fl)return;const q=mqi();if(!(q>0))return;S.qi=Math.min(q,S.qi+q*(S.med?.03*(S.step>=1?1.2:1):.002))}
+function qiRegen(){if(S.fl)return;const q=mqi();if(!(q>0))return;S.qi=Math.min(q,S.qi+q*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.03*(S.step>=1?1.2:1):.002))}
 /* ความเร็วเดิน: ขั้น 2 ขึ้นไป มีลมปราณหนุนเท้า เดินเร็วขึ้น 10% (กดค้าง และเดินอัตโนมัติ) */
 /* รอบ 158: ของใช้ร้านหยกที่มีเวลา (ธูปดาวโชคลาภ lk ยันต์เทพเหินลม sp ยันต์ซ่อนกลิ่นอาย hd) ร้านหยกเป็นผู้ตอบว่ายังมีฤทธิ์อยู่ไหม */
 const pcOn=k=>{try{const f=window.__PCBUF;return typeof f==='function'&&f(k)>0}catch(e){return false}};
@@ -1422,7 +1423,7 @@ try{(()=>{
  /* ยิ่งใกล้ยิ่งแรง: ติดตัว (2 ก้าว) x1.3 ลดลงเป็นเส้นตรงจนสุดระยะ x0.4 ผู้เล่นวิ่งอ้อมรักษาระยะจะโดนเบาลง (ท่าพิเศษที่ตั้งท่าเตือนตกตรงจุดที่ยืน หลบออก 3 ก้าวได้เหมือนเดิม) */
  C.fall=(m)=>{try{const r=(MD[m.k]&&MD[m.k].rng)||15,dd=Math.hypot(S.x-m.x,S.y-m.y);return 1.3-.9*Math.max(0,Math.min(1,(dd-2)/Math.max(1,r-2)))}catch(e){return 1}};
  {const oh=hard36;hard36=function(m){let r=oh.apply(this,arguments);try{if(m&&!m.duel&&!(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&C.LN[m.k]&&Number.isFinite(r)&&r>0){/* รอบ 171: อสูรธรรมดาตีครั้งเดียวไม่เกิน 20% ของเลือดสูงสุด รอดอย่างน้อย 5 ครั้ง */const cp=Math.ceil(mhp()*C.CAPM);if(cp>0&&r>cp){r=cp;C.capM=(C.capM|0)+1}}
-  else if(m&&!m.duel&&(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&Number.isFinite(r)&&r>0){const f=C.fall(m)*(arguments[2]?C.SKB:1);C.lf=Math.round(f*100)/100;r=Math.max(1,Math.round(r*f));/* รอบ 168: ครั้งเดียวไม่เกิน 25% ของเลือดสูงสุด ท่าพิเศษ 40% รอดอย่างน้อย 4 ครั้ง ผู้เล่นที่ฟังเสียงมีเวลาวิ่งหนีหรือรักษา */const cp=Math.ceil(mhp()*(arguments[2]?C.CAPS:C.CAPN));if(cp>0&&r>cp){r=cp;C.capN=(C.capN|0)+1}}}catch(e){C.err++}return r}}
+  else if(m&&!m.duel&&(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&Number.isFinite(r)&&r>0){const f=C.fall(m)*(arguments[2]?C.SKB:1);C.lf=Math.round(f*100)/100;r=Math.max(1,Math.round(r*f));/* รอบ 168: ครั้งเดียวไม่เกิน 25% ของเลือดสูงสุด ท่าพิเศษ 40% รอดอย่างน้อย 4 ครั้ง ผู้เล่นที่ฟังเสียงมีเวลาวิ่งหนีหรือรักษา */const cp=Math.ceil(mhp()*(arguments[2]?C.CAPS:C.CAPN));if(cp>0&&r>cp){r=cp;C.capN=(C.capN|0)+1}}if(r>1&&!(m&&m.duel)&&HOOK.jdB&&HOOK.jdB('dg'))r=Math.max(1,Math.round(r*.75))/* รอบ 294 ยันต์เกราะเพชร: อสูรและบอสตีเบาลงหนึ่งในสี่ คิดหลังเพดาน ตีแรงแค่ไหนก็เห็นผล */}catch(e){C.err++}return r}}
  C.cal=cal;cal();setTimeout(cal,3000);setInterval(cal,15000);/* รอบ 168: คิดใหม่ทั้งหมดหลังเกมโหลดของครบ (ของดินแดนใจกลางและระบบอื่นเพิ่มทีหลัง) ค่าเดิมของบอสเก็บใน def0 atk0 ไม่คิดซ้อน */setTimeout(()=>{try{Object.keys(RM).forEach(k=>delete RM[k]);C.L={};C.LN={};cal();C.ready=1}catch(e){C.err++}},9000);
  /* วัดซ้ำด้วยสูตรเดียวกับที่ใช้ตีจริง: เวลาล้มคนเดียว และเปอร์เซ็นต์ที่บอสตีผู้เล่นอัปเต็มขั้นเดียวกัน */
  C.sim=k=>{const d=MD[k],c=C.L[k];if(!d||!c)return null;const p=ref(c.mr),dps=C.HPS*p.atk*p.m*100/(100+d.def),hit=d.atk*1.6*100/(100+p.def)/p.hp;return{ttk:Math.round(d.hp/dps),hit:Math.round(hit*1000)/10}};
@@ -1591,9 +1592,9 @@ try{(()=>{
     ไม่มีค่าหรือค่าเสีย = ใช้ค่าของรอบ 195 (5 และ 200) ไม่ใช้ค่าที่ต่ำกว่า เพดานต่ำเกินจะตัดการตีของคนที่อัปจริง */
  const SWM=()=>{try{const U=window.__SWUP,m=1+(+U.PER)*(+U.MAX);return Number.isFinite(m)&&m>=3?m:5}catch(e){return 5}},SWX=()=>{try{const v=Math.floor(+window.__SWUP.MAX);return Number.isFinite(v)&&v>=100?v:200}catch(e){return 200}};X.swm=SWM;X.swx=SWX;
  const SBM={
-  atk:st=>1.21*1.11*1.1*1.5*(1+.03*pgOf(st))*1.2*1.17*SWM()*1.98*1.1*1.1,/* สำนักกระบี่ตำแหน่งสูงสุด ใจยุทธ์ ฝืนลิขิตฟ้า เผาโลหิต จิตสัมผัส ชุดสมบูรณ์ ตาน้ำบ้าน 6 สงครามสำนัก ชุบร่าง ฉายา คฤหาสน์ */
-  def:st=>1.35*1.1*1.3*(1+.03*pgOf(st))*1.2*1.2*SWM()*1.63*1.1,
-  hp:st=>1.28*1.08*(1+.04*pgOf(st))*SWM()*1.68*1.1,
+  atk:st=>1.21*1.11*1.1*1.5*(1+.03*pgOf(st))*1.2*1.17*SWM()*1.98*1.13*1.1,/* สำนักกระบี่ตำแหน่งสูงสุด ใจยุทธ์ ฝืนลิขิตฟ้า เผาโลหิต จิตสัมผัส ชุดสมบูรณ์ ตาน้ำบ้าน 6 สงครามสำนัก ชุบร่าง ฉายา (ร้านหยก .10 บวกเทศกาล .03 รอบ 294) คฤหาสน์ */
+  def:st=>1.35*1.1*1.3*(1+.03*pgOf(st))*1.2*1.2*SWM()*1.63*1.13,
+  hp:st=>1.28*1.08*(1+.04*pgOf(st))*SWM()*1.68*1.13,
   qi:st=>1.28*1.05*(1+.03*pgOf(st))*1.68};
  const DBF=[3,10,25,50,90];
  const skAll=()=>{let m=0,ma=0;const by={};Object.keys(SK).forEach(id=>{const k=SK[id];if(!k||k.sp||k.passive||k.buff||k.heal)return;const v=(+k.m||1)*(+k.multi||1);if(v>ma)ma=v;const lv=SKT[id]?(+SKT[id].lv||0):0;by[id]=[lv,v]});return{ma,by}};

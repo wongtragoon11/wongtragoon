@@ -331,6 +331,12 @@ ok('เธรดไล่สมุดบนเซิร์ฟเวอร์ล�
   { const b = walk('src').filter(f => /\.js$/.test(f) && !/sect-npc-system\.js$/.test(f)).filter(f => /npc===?'psfol'[^\n]{0,160}?\bw\.[xyz]=[^=]/.test(rd(f))); ok('ย้ายผู้ติดตามผ่านตัวจัดการผู้ติดตามที่เดียว ไม่แก้จุดในโลกตรงๆ (B295-07)', !b.length, b.join(' ')); } }
 // รอบ 295 (B295-01): พลังรวมของผู้เล่นต้องส่งขั้นจริงไปด้วย ไม่ให้เดาจากเลือดสูงสุด (ไฟล์หวงห้ามมีตัวจำลองกับเพดานของผู้พัฒนาที่ส่งเลือดพื้นฐาน ไม่นับ)
 { const b = walk('src').filter(f => /\.js$/.test(f) && !/security-guard\.js$/.test(f)).filter(f => /POW123\((?:atk\(\)|s\.atk|a),(?:defn\(\)|s\.def|d),(?:mhp\(\)|s\.mhp|h),(?:mqi\(\)|s\.mqi|q)\)/.test(rd(f))); ok('พลังรวมทุกจุดส่งขั้นจริงไปด้วย (B295-01)', !b.length, b.join(' ')); }
+// รอบ 294 (B294-01 เกิดซ้ำเป็น B294-08): ข่าวเก่าลงทีหลัง ตัวกันข่าวของแต่ละรอบฟ้องเท็จ ต้นเหตุคือทุกรอบคัดลอกตัวเรียงข่าวเอง ตอนนี้เรียงที่ newsFix ที่เดียว
+{ const F = walk('src/game').filter(f => /\.js$/.test(f)), b8 = []; for (const f of F) rd(f).split('\n').forEach((l, i) => { if (l.includes('ไม่อยู่บนสุดของรอบเก่า') && !l.includes('newsFix()') && !l.includes('FT.nk')) b8.push(f + ':' + (i + 1)); });
+  ok('ตัวตรวจลำดับข่าวทุกรอบเรียงข่าวด้วย newsFix ก่อนดู และลูปเรียกเองตลอด (B294-08)', !b8.length && /[ ,]newsFix=\(\)=>\{/.test(rd('src/game/ui-manager.js')) && /newsFix\(\)/.test(rd('src/game/jade-shop.js')), b8.join(' ')); }
+// รอบ 294 (B294-11 เรื่องเดียวกับ B279-02): เครื่องลองซ้ำกับเครื่องตรวจเต็มต้องเตรียมโปรแกรมเสริมเหมือนกัน ขาดในไฟล์เดียวแล้วชุดนั้นตกทุกเครื่องทั้งที่เกมไม่เสีย
+{ const G = rd('.github/workflows/gate.yml'), Y = rd('.github/workflows/try.yml'), pk = t => [...new Set([...t.matchAll(/(?:^|\s)((?:@[\w-]+\/)?[a-z][\w./-]*@\d+\.\d+\.\d+)/g)].map(m => m[1]))].sort(), a = pk(G), b = pk(Y), miss = a.filter(x => !b.includes(x)).concat(b.filter(x => !a.includes(x)));
+  ok('เครื่องลองซ้ำกับเครื่องตรวจเต็มเตรียมโปรแกรมเสริมชุดเดียวกัน (B294-11)', a.length >= 3 && !miss.length && /r236/.test(Y), miss.join(' ')); }
 // รอบ 291 (B291-13): ย้ายฐานข้อมูลแล้วเพลงในรถอ่านกุญแจไม่ได้ ด่านไม่รู้เพราะชุดทดสอบใส่กุญแจปลอมให้เกมเอง
 { const F = walk('src').filter(f => /\.js$/.test(f)), b1 = F.filter(f => /\brdb\s*\.\s*(app|options|type|_\w+)\b/.test(rd(f))), TF = walk('tools/tests-r209').filter(f => /\.js$/.test(f)), b2 = TF.filter(f => /\.kx\s*=/.test(rd(f)));
   ok('ไม่มีที่ไหนอ่านของเฉพาะของ Firebase จากฐานข้อมูล (rdb.app) และชุดทดสอบไม่ใส่กุญแจให้เกมเอง (B291-13)', F.length > 40 && TF.length > 100 && !b1.length && !b2.length, b1.concat(b2).join(' ')); }

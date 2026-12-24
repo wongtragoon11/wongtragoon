@@ -71,9 +71,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(B.on){tell('กำลังทำกะอยู่ เลิกกะก่อน',1);return false}
    if(!inCafe()||!atOrd()){tell('ต้องยืนที่เคาน์เตอร์สั่งเครื่องดื่มใน'+cfN()+'ก่อน',1);return false}
    const now=Date.now();if(now<CF.mkT){tell('พนักงานกำลังชงแก้วก่อนหน้า รอสักครู่',1);return false}
-   const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:5;
+   const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.mxOf(id):5,KM=ST.kmax();
    if(have+1>mx){tell('ถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว',1);return false}
-   if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าเต็ม ใส่ได้ '+KMAX+' ชนิด',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าเต็ม ใส่ได้ '+KM+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ ขาดอีก '+(m.p-(cash||0))+' บาท',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;ST.why('mcafe,'+id);d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
    if(!ok){tell('สั่งไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
@@ -173,7 +173,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const base=WAGE+tip+xtra,lb=LVB[lvOf(done())],bon=Math.floor(base*lb/100),amt=base+bon;
    const ok=!!ST&&ST.has()&&ST.tx(d=>{ST.why('mbar,'+st);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);d.cfn=Math.min(1e9,(d.cfn|0)+1)},true);
    fx('mwput',dl);let t=dl+.6;try{const A9=AUS();t+=A9&&A9.cash?A9.cash(m.p,t):0}catch(e){}if(tip+xtra>0)fx('mwcoin',t+.2);act('mwcfsv');try{const L9=LF();if(L9)L9.add({hun:0,thi:-2,ene:-2})}catch(e){}
-   if(ok){B.served++;B.got+=amt;B.tip+=tip+xtra}else MW.er('cafe','จ่ายค่าแรงบาริสต้าไม่สำเร็จ '+amt);
+   if(ok){B.served++;B.got+=amt;B.tip+=tip+xtra;ST.wage2('mbar',amt)/* รอบ 294 เครื่องดื่มขยัน */}else MW.er('cafe','จ่ายค่าแรงบาริสต้าไม่สำเร็จ '+amt);
    tell(c.w[0]+'ให้ '+st+' ดาว '+(ok?'ได้ '+amt+' บาท'+(tip+xtra?' รวมทิป '+(tip+xtra)+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ'),1);return ok}catch(e){bad('เสิร์ฟ',e);return false}};
  function postM(){try{if(B.on)return jobMenu();const C9=CRS(),J9=JB();if((C9&&C9.on&&C9.on())||(J9&&J9.J&&J9.J.k))return tell(BUSY,1);
    menu('ที่ทำงานบาริสต้า',[{t:'เริ่มกะบาริสต้า แก้วละ '+WAGE+' บาท บวกทิป',a:'go'},{t:'วิธีทำงาน',a:'i'},{t:'สูตรทั้งร้าน',a:'book'},{t:'ปิดเมนู',a:'x'}],

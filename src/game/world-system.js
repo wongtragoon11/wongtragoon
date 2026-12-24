@@ -1886,7 +1886,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
      if(Math.random()<.5){const b=fishRoll();add(b,1,'fcat');t+=' และติดมาอีกตัว '+I[b].n}fx54('pwcatch');try{save()}catch(e){}say(t+' จากบ่อตกปลาวิญญาณ')}catch(e){PA.err++}},4000+Math.floor(Math.random()*4001));return}
   if(k==='ore'){const ck='pwore'+w.ai,l=cdLeft(ck,1200000);if(l)return say(w.n.replace(/ \(.*$/,'')+' เพิ่งขุดไป ขุดได้อีกใน '+tm(l));if(PA.busy)return;PA.busy=1;const x0=S.x,y0=S.y;
    fx54('pwmine');say('เหวี่ยงจอบขุดสายแร่วิญญาณ');setTimeout(()=>{PA.busy=0;try{if(!inFld2()||Math.hypot(S.x-x0,S.y-y0)>3)return say('เจ้าเดินออกจากสายแร่ ขุดไม่เสร็จ');if(cdLeft(ck,1200000))return;cdSet(ck);
-     const t=pwTier(),L=OREQ[t].map(a=>{if(!I[a[0]])return '';const q=Math.round((a[1]+Math.floor(Math.random()*2))*1.5);add(a[0],q,'poro,'+t);return I[a[0]].n+' '+q}).filter(Boolean);
+     const t=pwTier(),L=OREQ[t].map(a=>{if(!I[a[0]])return '';const q=Math.round((a[1]+Math.floor(Math.random()*2))*1.5);add(a[0],q,'poro,'+t);const m2=HOOK.jdB&&HOOK.jdB('mn');if(m2)add(a[0],q,'por2,'+t);/* รอบ 294 พลั่วมังกร */return I[a[0]].n+' '+(m2?q*2:q)}).filter(Boolean);
      let x='';if(Math.random()<.35){const T2=STT[t],n=Math.max(1,Math.round(T2[1]*.45));mny('pore,'+t,()=>{S[T2[0]]=Math.max(0,Math.floor(Number(S[T2[0]])||0))+n});x=' และพบหินวิญญาณดิบ '+n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')}
      try{save()}catch(e){}say('ขุดสายแร่วิญญาณได้ '+L.join(' ')+x)}catch(e){PA.err++}},1500);return}
   if(k==='fruit'){const ck='pwfru'+w.ai,l=cdLeft(ck,1800000);if(l)return say(w.n.replace(/ \(.*$/,'')+' ยังไม่ออกผล เก็บได้อีกใน '+tm(l));cdSet(ck);
@@ -2917,7 +2917,7 @@ try{(()=>{
     say('พบหีบสมบัติ ได้ '+L.join(' ')+' และ '+s+' สมบัติที่นี่ '+tr.length+' จาก '+p.tr.length);if(!p.city)chkDone(p)})})}
  const OREY=[[['rock',2],['ore',2]],[['ore',3],['rock',2]],[['gold_ore',3]],[['gold_ore',5]],[['gold_ore',8]],[['gold_ore',12]]];
  function mine(w){const o=st(),now=Date.now(),last=+o.ore[w.nlore]||0;if(now-last<1200000)return say('เพิ่งขุดไป ขุดได้อีกใน '+Math.ceil((1200000-(now-last))/60000)+' นาที');if(NL.busy)return;NL.busy=1;const p=PM[w.z],t=Math.min(5,Math.floor(p.min/10));
-  fx('nlmine');say('เหวี่ยงจอบขุดสายแร่');T(1500,()=>{NL.busy=0;o.ore[w.nlore]=Date.now();const L=OREY[t].map(a=>{if(I[a[0]]){const q=a[1]+Math.floor(Math.random()*2);add(a[0],q,'nlmn,'+t);return I[a[0]].n+' '+q}return ''}).filter(Boolean);
+  fx('nlmine');say('เหวี่ยงจอบขุดสายแร่');T(1500,()=>{NL.busy=0;o.ore[w.nlore]=Date.now();const L=OREY[t].map(a=>{if(I[a[0]]){const q=a[1]+Math.floor(Math.random()*2);add(a[0],q,'nlmn,'+t);const m2=HOOK.jdB&&HOOK.jdB('mn');if(m2)add(a[0],q,'nlm2,'+t);/* รอบ 294 พลั่วมังกร */return I[a[0]].n+' '+(m2?q*2:q)}return ''}).filter(Boolean);
    let x='';if(Math.random()<.35){x=' และพบหินวิญญาณดิบปนอยู่ ได้ '+giveSt(t,.3)}sv();say('ขุดสายแร่ได้ '+L.join(' ')+x)})}
  /* ---------- Enter: ขุดแร่ ขุดสมบัติ ---------- */
  {const oe=A.enter;A.enter=function(){try{if(!PEND&&mode==='play'&&S.hp>0){const z=zoneAt(S.x,S.y);if(z&&PM[z.id]){const p=PM[z.id];

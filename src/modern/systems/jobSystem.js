@@ -24,7 +24,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rnd=(a,b)=>a+Math.random()*(b-a);
  const active=()=>!!J.k||crOn();
  const canWork=()=>{const L9=LF();if(!L9)return '';const b=L9.busy();if(b)return b;return L9.canDo()};
- const payOut=(amt,key,n,wy)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));if(!ST||!ST.has())return false;const ok=ST.tx(d=>{ST.why(wy);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(key)d[key]=Math.min(1e9,d[key]+(n||0))},true);if(ok)J.paid+=amt;else MW.er('job','จ่ายค่าจ้างไม่สำเร็จ '+amt);return ok}catch(e){J.err++;MW.er('job','จ่ายค่าจ้าง',e);return false}};
+ const payOut=(amt,key,n,wy)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));if(!ST||!ST.has())return false;const ok=ST.tx(d=>{ST.why(wy);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(key)d[key]=Math.min(1e9,d[key]+(n||0))},true);if(ok){J.paid+=amt;ST.wage2(wy,amt)/* รอบ 294 เครื่องดื่มขยัน */}else MW.er('job','จ่ายค่าจ้างไม่สำเร็จ '+amt);return ok}catch(e){J.err++;MW.er('job','จ่ายค่าจ้าง',e);return false}};
  const cashNow=()=>{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''};
  const dirTxt=(x,y)=>{const W0=Wd(),dx=x-S.x,dy=y-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'อยู่ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'};
  const tod=()=>{try{const p=MW.sys.time.parts(),h=p.h;return (h>=11&&h<13)||(h>=17&&h<20)?'peak':(h>=6&&h<22)?'day':'night'}catch(e){return 'day'}};

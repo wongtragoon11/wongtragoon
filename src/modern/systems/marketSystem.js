@@ -137,9 +137,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!atSt(k)){MK.deny++;tell('ต้องยืนที่'+stName(k)+' '+dirOf(k),1);return false}
    const p=tNow();if(!isOpen(s,p)){MK.deny++;closeM();tell(stName(k)+'ปิดแล้ว '+hrTxt(s),1);return false}
    const now=Date.now();if(now<MK.lock){tell(s.who+'กำลังหยิบของให้ รอสักครู่',1);return false}
-   const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.MWI[id].mx:c.mx;
+   const bg=ST.get('bag')||{},have=bg[id]|0,mx=ST.MWI&&ST.MWI[id]?ST.mxOf(id):c.mx,KM=ST.kmax();
    if(have+1>mx){tell('ถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u,1);return false}
-   if(!(id in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าเต็ม ใส่ได้ '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด',1);return false}
+   if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าเต็ม ใส่ได้ '+KM+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;ST.why('mmkt,'+id);d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}

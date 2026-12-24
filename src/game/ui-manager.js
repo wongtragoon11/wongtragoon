@@ -714,6 +714,9 @@ daily=function(){const k=dayKey();let h=0;for(let i=0;i<DAILY_ANN.length;i++)h=(
 setInterval(()=>{try{if(S.dly&&S.dly!==dayKey())daily()}catch(e){}},30000);
 // ---------- ประกาศล่าสุด: แสดงเฉพาะรายการล่าสุด ส่วนเก่าอยู่ในบันทึกการอัพเดท ----------
 const newsLast=()=>NEWS.reduce((a,b)=>b.id>a.id?b:a);
+/* รอบ 294 (B294-08): เรียงเลขข่าวของทุกรอบตั้งแต่ 272 ที่ที่เดียว ข่าวรอบใหม่ต้องเลขสูงกว่าข่าวทุกข่าวของรอบเก่ากว่า โลกปัจจุบันลงข่าวรอบเก่าตอนผู้เล่นเข้าโลกนั้น จึงต้องเรียงซ้ำได้ตลอด
+   ข่าวที่หายไปใส่ชิ้นเดิมคืน ไม่สร้างใหม่ ตัวกวาดข้อมูลรอบ 201 จำชิ้นเดิมไว้ ได้ชิ้นใหม่มันจะฟ้องว่าข้อมูลเสียไปจนปิดเกม คืนจำนวนข่าวที่แก้ */
+const NWK=new Map(),newsFix=()=>{let mx=0,k=0;const L=[],has=new Set();for(const n of NEWS){if(!n)continue;const m=/^r(\d{3})/.exec(String(n.gd||'')),r=m?+m[1]:0;if(r>=272){L.push([r,n]);has.add(n.gd)}else if(Number.isFinite(n.id)&&n.id>mx)mx=n.id}NWK.forEach((n,g)=>{if(!has.has(g)){NEWS.push(n);L.push([+g.slice(1,4),n]);k++}});L.sort((a,b)=>a[0]-b[0]||(+a[1].id||0)-(+b[1].id||0));for(const x of L){const n=x[1];if(!(n.id>mx)||!Number.isFinite(n.id)){n.id=mx+10;k++}mx=n.id;NWK.set(n.gd,n)}return k};
 showNews=function(all){
  const seen=S.newsSeen||0,last=newsLast(),unread=NEWS.filter(n=>n.id>seen).length;
  if(!all&&!unread)return say('ไม่มีประกาศใหม่');

@@ -66,8 +66,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ออกจาก'+G.CST+'แล้ว',1)}catch(e){bad('ออกจากสถานีรถไฟกลาง',e)}};
  /* ---------- ช่องขายตั๋ว และป้ายบอกเวลาขบวน ---------- */
  const buy=(k,t)=>{try{const ST=STM(),E=EC(),y=TY[t];if(!ST||!ST.has()||!E||!y){tell('ช่องขายตั๋วขัดข้อง ลองใหม่อีกครั้ง',1);return false}if(locked())return false;
+   if(HOOK.jdPass&&HOOK.jdPass('trv')){tell('มีสิทธิ์เดินทางฟรี ขึ้นรถได้เลย',1);return false}/* รอบ 294 */
    if(tkN(y.tk)>=TKMX){tell('มี'+y.tn+'อยู่แล้ว '+TKMX+' '+TKU,1);return false}
-   const bg=ST.get('bag')||{},mxk=Math.min(KMAX,ST.BN||KMAX);if(!(y.tk in bg)&&Object.keys(bg).length>=mxk){tell('กระเป๋าเต็ม ใส่ได้ '+mxk+' ชนิด ซื้อตั๋วบนรถได้',1);return false}
+   const bg=ST.get('bag')||{},mxk=ST.kmax();if(!(y.tk in bg)&&Object.keys(bg).length>=mxk){tell('กระเป๋าเต็ม ใส่ได้ '+mxk+' ชนิด ซื้อตั๋วบนรถได้',1);return false}
    const c=E.cash();if(c===null||c<y.fare){tell('เงินสดไม่พอ ขาดอีก '+(y.fare-(c||0))+' บาท ขึ้นรถไปก่อนได้',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=y.fare)||((d.bag[y.tk]|0)>=TKMX))return false;ST.why('mrl,'+y.ty);d.cash-=y.fare;d.bag[y.tk]=(d.bag[y.tk]|0)+1;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+y.fare)},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
@@ -100,7 +101,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const p=G.seat(sv.i,w.dn),dep=ms+Math.round(q.left*1000);
    Object.assign(RL,{on:1,sv:sv.i,dep,arr:dep+sv.run*1000,cl:q.o.b1,dn:Math.max(1,Math.min(3,w.dn|0))||2,bx:S.x,by:S.y,pre:0,go:0,tkd:0,stp:0,fin:0,hz:-1,sayT:0,ckE:0});RL.brd++;
    if(!DS.mvTo(ZT.X0+p[0],ZT.Y0+p[1])){RL.on=0;return tell('ขึ้นรถไม่สำเร็จ ลองใหม่อีกครั้ง',1)}
-   tell('ขึ้น'+y.n+'แล้ว ออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1?'':' ยังไม่มีตั๋ว นายตรวจคิด '+y.fare+' บาท'),1)}catch(e){bad('ขึ้นรถไฟ',e)}};
+   tell('ขึ้น'+y.n+'แล้ว ออกในอีก '+secTxt(q.left)+(tkN(y.tk)>=1||(HOOK.jdPass&&HOOK.jdPass('trv'))?'':' ยังไม่มีตั๋ว นายตรวจคิด '+y.fare+' บาท'),1)}catch(e){bad('ขึ้นรถไฟ',e)}};
  const landAt=(k,pf,dn)=>{const s=G[k],z=ZOF[k],o=(Math.max(1,Math.min(3,dn|0))-2);return k==='C'?[z.X0+s.cen+o*48,z.Y0+s.pf[pf]]:[z.X0+s.pf[pf],z.Y0+s.cen+o*40]};
  const alight=(k,pf,msg)=>{const p=landAt(k,pf,RL.dn);RL.on=0;RL.pre=0;DS.mvTo(p[0],p[1]);if(msg)tell(msg,1)};
  const stepOff=()=>{const sv=SV[RL.sv];RL.on=0;if(Number.isFinite(RL.bx)&&DS.walkAt(RL.bx,RL.by))DS.mvTo(RL.bx,RL.by);else if(sv)alight(sv.fr,sv.pf,'');tell('ลงจากรถแล้ว',1)};
@@ -109,7 +110,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   try{const ST=STM();if(ST&&ST.has())ST.tx(q=>{q.ln=Math.min(1e9,(Number.isInteger(q.ln)?q.ln:0)+1)},true)}catch(e){bad('บันทึกจำนวนเที่ยว',e)}
   alight(sv.to,sv.ap,arrTxt(sv))};
  /* นายตรวจตรวจตั๋ว: มีตั๋วตรงชนิด เจาะแล้วเก็บ / มีตั๋วอีกชนิด ใช้แทนได้ (ตั๋วรถธรรมดาขึ้นรถเร็วเก็บส่วนต่าง) / ไม่มีตั๋ว ออกตั๋วบนขบวนราคาเดียวกัน / เงินไม่พอ ให้เดินทางต่อ ไม่มีทางตัน */
- const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;ST.why('mtku,'+k);d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
+ const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;if(HOOK.jdPass&&HOOK.jdPass('trv')){RL.jd=(RL.jd|0)+1;return tell('สิทธิ์เดินทางฟรี นายตรวจให้ผ่าน')}/* รอบ 294 */const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;ST.why('mtku,'+k);d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
    const pay=n=>{const c=E?E.cash():null;if(c===null||c<n)return false;return !!ST.tx(d=>{if(!(d.cash>=n))return false;ST.why('mrlc,'+n);d.cash-=n;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+n)},true)};
    if(tkN(y.tk)>=1&&use(y.tk))return tell('ตรวจตั๋วแล้ว');
    if(tkN(o.tk)>=1&&use(o.tk)){const df=y.fare-o.fare;if(df<=0)return tell('ตรวจตั๋วแล้ว ไม่คืนส่วนต่าง');

@@ -41,8 +41,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pickTxt=(id,P)=>{try{const GD=GDS(),sec=GD&&GD.SEC[P.c];if(sec&&Array.isArray(sec.pk))return sec.pk[0]+nm(id)+sec.pk[1]+(GD.CAT[id]&&GD.CAT[id].toast?' พนักงานอบร้อนให้':'')+' '}catch(e){}return nm(id)};
  const pickOne=id=>{try{const P=PROD[id],ST=STM();if(!P||!ST||!ST.has())return false;if(!inStore()){MW.tell('ต้องอยู่ในร้าน');return false}total();
    if(B.n>=MAXB){MW.tell('ตะกร้าเต็ม '+MAXB+' ชิ้น');return false}
-   const have=(ST.get('bag')||{})[id]|0,mx=ST.MWI[id]?ST.MWI[id].mx:99;if(have+(B.it[id]|0)+1>mx){MW.tell('ถือ'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id));return false}
-   {const bg=ST.get('bag')||{},ks=Object.keys(bg).concat(Object.keys(B.it).filter(k=>!(k in bg)));if(ks.indexOf(id)<0&&ks.length>=KMAX){MW.tell('กระเป๋าเต็ม ใส่ได้ '+KMAX+' ชนิด');return false}}
+   const have=(ST.get('bag')||{})[id]|0,mx=ST.MWI[id]?ST.mxOf(id):99;if(have+(B.it[id]|0)+1>mx){MW.tell('ถือ'+nm(id)+'ได้ไม่เกิน '+mx+' '+un(id));return false}
+   {const bg=ST.get('bag')||{},ks=Object.keys(bg).concat(Object.keys(B.it).filter(k=>!(k in bg)));if(ks.indexOf(id)<0&&ks.length>=ST.kmax()){MW.tell('กระเป๋าเต็ม ใส่ได้ '+ST.kmax()+' ชนิด');return false}}
    B.it[id]=(B.it[id]|0)+1;total();pickSnd(id,P);act('mwpick');
    MW.tell(pickTxt(id,P)+' '+P.p+' บาท รวม '+B.n+' ชิ้น '+B.sum+' บาท');return true}catch(e){SS.err++;MW.er('shop','หยิบของ',e);return false}};
  const cnt=c=>Object.keys(PROD).filter(k=>PROD[k].c===c).length;
