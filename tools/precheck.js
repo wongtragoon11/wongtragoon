@@ -129,7 +129,10 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 }
 // รอบ 272 ข่าวใหม่ขึ้นไปอยู่บนสุดเสมอ ชุดทดสอบของรอบเก่าจึงห้ามคาดว่าข่าวตัวเองอยู่บนสุดของทั้งหมด ต้องยอมข่าวรอบใหม่กว่า (B270 แก้ชุดรอบ 269 แล้วเกิดซ้ำเป็น B272-03)
 { const bad = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /\btop\b[^\n]{0,40}===\s*'r\d{3}'/.test(t) && !/\+m\[1\]\s*(>|<|<=|>=)\s*\d{3}/.test(t) });
-  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
+  ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' '));
+  // B290-12 เรื่องเดียวกันอีกทาง: showNews(true) ประกาศข่าวล่าสุดของทั้งเกม ชุดที่สั่งต้องอ่านข่าวล่าสุดจากเกม (newsLast) หรือยกข่าวของตัวเองขึ้นบนสุดก่อน
+  const say9 = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /showNews\(true\)/.test(t) && !/newsLast\(\)|n\.id=Math\.max\(\.\.\.NEWS/.test(t); });
+  ok('ชุดทดสอบในด่านที่ฟังประกาศข่าวล่าสุด ไม่คาดว่าเป็นข่าวของรอบตัวเอง (B290-12)', say9.length === 0, say9.join(' ')); }
 // รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
 { const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
   ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
