@@ -64,7 +64,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!inStore()){clear();MW.tell('ต้องจ่ายเงินที่เคาน์เตอร์ในร้าน');return false}
    const cash=E.cash();if(cash===null||cash<B.sum){MW.tell('เงินสดไม่พอ ขาดอีก '+(B.sum-(cash||0))+' บาท');return false}
    const it=Object.assign({},B.it),sum=B.sum,n=B.n,heat=Object.keys(it).some(k=>PROD[k].heat);
-   const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;ST.why('mshop,'+Object.keys(it).map(k=>k+'-'+it[k]).join('.'));d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
    if(!ok){MW.tell('คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า');return false}
    clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
    MW.tell('ซื้อแล้ว '+n+' ชิ้น '+sum+' บาท'+(heat?' อุ่นให้แล้ว':''));return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};

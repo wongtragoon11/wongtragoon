@@ -33,8 +33,11 @@ class MemStore {
 }
 
 class SqlStore {
-  constructor(file) {
-    const { DatabaseSync } = require('node:sqlite');
+  constructor(file) { this.file = file; this.open(); }
+  // เปิดใหม่เมื่อฐานข้อมูลใช้ไม่ได้ (ตัวซ่อม db_open รอบ 278) ข้อมูลบนดิสก์ไม่ถูกแตะ
+  reopen() { try { this.db.close(); } catch (e) { } this.open(); }
+  open() {
+    const { DatabaseSync } = require('node:sqlite'), file = this.file;
     this.db = new DatabaseSync(file); this.lc = new Map(['ban', 'admins', 'saves'].map(t => [t, new Map()]));
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;');
     const P = s => this.db.prepare(s);

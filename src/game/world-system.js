@@ -132,7 +132,7 @@ function boatUse(id){const d=I[id];if(!d)return;if(!(S.boat===id&&S.fl)&&window.
 
 //#region [game 001000] tele warpTo
 const tele=(x,y,msg)=>{posAllow();if(CAST.on)castCancel();S.x=x;S.y=y;posNote();S.alt=0;S.med=false;walk=false;PEND=null;mode='play';sfx('cast');say(msg)};
-const warpTo=(label,x,y,cost,minStep)=>({t:label+(cost?' ค่าตั๋ว '+cost+' หินกลาง':' (ฟรี)'),f:()=>{if(TB.on)return say('กำลังรับทัณฑ์สายฟ้า เคลื่อนย้ายไม่ได้');if(S.step<minStep)return say('ระดับยังไม่ถึง ต้องถึง '+realmName(minStep));const go=()=>{const _d=(zoneAt(x,y)||!window.__SH16)?[0,0]:window.__SH16(x,y),X=x+_d[0],Y=y+_d[1];tele(X,Y,'เคลื่อนย้ายสู่ '+(zoneAt(X,Y)||{n:''}).n)};if(!cost)return go();const pv=mn;payMenu(cost*100,'ตั๋วเคลื่อนย้าย',go,()=>{if(mode==='menu'&&pv){mn=pv;say(pv.t+' '+pv.items[pv.i].t,1)}})}});
+const warpTo=(label,x,y,cost,minStep)=>({t:label+(cost?' ค่าตั๋ว '+cost+' หินกลาง':' (ฟรี)'),f:()=>{if(TB.on)return say('กำลังรับทัณฑ์สายฟ้า เคลื่อนย้ายไม่ได้');if(S.step<minStep)return say('ระดับยังไม่ถึง ต้องถึง '+realmName(minStep));const go=()=>{const _d=(zoneAt(x,y)||!window.__SH16)?[0,0]:window.__SH16(x,y),X=x+_d[0],Y=y+_d[1];tele(X,Y,'เคลื่อนย้ายสู่ '+(zoneAt(X,Y)||{n:''}).n)};if(!cost)return go();const pv=mn;payMenu(cost*100,'ตั๋วเคลื่อนย้าย',go,()=>{if(mode==='menu'&&pv){mn=pv;say(pv.t+' '+pv.items[pv.i].t,1)}},'warp,'+cost)}});
 
 //#endregion [game 001000]
 
@@ -161,9 +161,9 @@ function npcSafe(){const t=Date.now();if(t-nsT>300){nsT=t;const z=zoneAt(S.x,S.y
  W.push({z:'f',n:'ทางไปเมืองหลวงเมฆาคราม (ต้องถึงหลอมรวมขั้น 5)',x:54,y:63},{z:'c',n:'ทางไปสำนักกระบี่ชิงหยุน',x:17,y:89},{z:'c',n:'ทางไปอารามวัชระกายา',x:90,y:89},
   {z:'k1',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:17,y:91},{z:'k2',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:54,y:91},{z:'k3',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:90,y:91});
  /* 4) หอการค้า = ซื้อของทั่วไป + รับซื้อของจากกระเป๋า */
- const buyCb=id=>v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}const ix=mn.i,nn=npcNear()||W.find(w=>w.npc==='trade');payMenu(q*I[id].p,I[id].n+' '+q+' ชิ้น',()=>{add(id,q);say('ซื้อแล้ว '+q+' ชิ้น')},()=>{NPC7.trade(nn);mn.i=ix;say(mn.items[ix].t,1)})};
+ const buyCb=id=>v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}const ix=mn.i,nn=npcNear()||W.find(w=>w.npc==='trade');payMenu(q*I[id].p,I[id].n+' '+q+' ชิ้น',()=>{add(id,q);say('ซื้อแล้ว '+q+' ชิ้น')},()=>{NPC7.trade(nn);mn.i=ix;say(mn.items[ix].t,1)},'shop,'+id+','+q)};
  const tradeSell=()=>{const L=S.inv.filter(a=>I[a.id]&&typeof I[a.id].p==='number'&&I[a.id].p>0&&I[a.id].u!=='m').map(a=>({t:I[a.id].n+' มี '+a.q+' ชิ้น รับชิ้นละ '+I[a.id].p*.5+' หินต่ำ',id:a.id}));if(!L.length)return say('ไม่มีของที่ขายได้ในกระเป๋า วัตถุดิบขายที่ผู้แลกเงิน');
-  menu('ขายของ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const q=parseInt(v),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(q>0)||q>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}for(let i=0;i<q;i++)rem(y.id);S.gold+=Math.floor(q*I[y.id].p*50);sfx('buy');say('ขายแล้ว '+q+' ชิ้น ได้ '+q*I[y.id].p*.5+' หินต่ำ');mode='play'})})};
+  menu('ขายของ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const q=parseInt(v),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(q>0)||q>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}for(let i=0;i<q;i++)rem(y.id);mny('sell,'+y.id+','+q,()=>{S.gold+=Math.floor(q*I[y.id].p*50)});sfx('buy');say('ขายแล้ว '+q+' ชิ้น ได้ '+q*I[y.id].p*.5+' หินต่ำ');mode='play'})})};
  NPC7.trade=n=>menu(n.n+' (มี '+wallet9()+')',[{t:'แลกเงินตรา เหรียญทองกับหินวิญญาณทุกระดับ',ex:1},{t:'ขายของจากกระเป๋า รับ 50 เปอร์เซ็นต์ของราคาซื้อ',sell:1}].concat(SHOP.trade.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+reqNP9(id),id}))),{ent:x=>{if(x.ex)return exchMenu();if(x.sell)return tradeSell();if(lvOk(x.id,1))ask('ซื้อ '+I[x.id].n+' กี่ชิ้น',buyCb(x.id))}});
  /* 5) โรงประมูลจริง: ของหายาก 5 ล็อต เปลี่ยนทุก 30 นาที ต้องเสนอราคาชนะผู้ประมูลคนอื่น เสนอได้ล็อตละ 3 ครั้ง */
  const AUCP=1800000,AUCI=['pill_xp3','pill_xp4','pill_xp5','pill_hp4','pill_hp5','pill_qi3','pill_qi5','sw_wind','sw_flame','sw_dragon','sw_thunder','arm_jade','arm_scale','sc_flysword','sc_firetal','sc_trap','sc_wshield','sc_fly'];
@@ -174,7 +174,7 @@ function npcSafe(){const t=Date.now();if(t-nsT>300){nsT=t;const z=zoneAt(S.x,S.y
   menu(n.n+' หมดเวลาใน '+mins+' นาที มี '+wallet9(),L.map(l=>({t:I[l.id].n+' ราคาเริ่มต้น '+priceTxt(l.res)+' ราคาตลาด '+priceTxt(I[l.id].p)+(S.aucS[l.k]?' (ประมูลได้แล้ว)':(S.aucT[l.k]||0)>=3?' (ปิดรับเจ้าแล้ว)':' เสนอราคาได้อีก '+(3-(S.aucT[l.k]||0))+' ครั้ง')+(LV[l.id]?' ต้องถึง'+realmName(LV[l.id]):''),l})),{ent:x=>{const l=x.l,ix=mn.i;
    if(S.aucS[l.k])return say('ล็อตนี้ประมูลได้แล้ว');if((S.aucT[l.k]||0)>=3)return say('ล็อตนี้ปิดรับเจ้าแล้ว');if(!lvOk(l.id,1))return;
    ask('ให้ราคา '+I[l.id].n+' กี่หินต่ำ ขั้นต่ำ '+l.res,v=>{const b=parseInt(v);if(!(b>0)){mode='menu';return say('ยกเลิก')}if(b<l.res){mode='menu';return say('ต่ำกว่าราคาเริ่มต้น '+l.res+' หินต่ำ')}if(totalLow9()<b){mode='menu';return say('หินวิญญาณไม่พอ มีรวม '+fmt9(totalLow9())+' หินต่ำ')}
-    S.aucT[l.k]=(S.aucT[l.k]||0)+1;if(b>=l.riv){payMenu(b,'ประมูล '+I[l.id].n,()=>{add(l.id,1);S.aucS[l.k]=1;say('ประมูลสำเร็จ ได้ '+I[l.id].n+' จ่าย '+priceTxt(b))},()=>aucMenu(n,ix));return}
+    S.aucT[l.k]=(S.aucT[l.k]||0)+1;if(b>=l.riv){payMenu(b,'ประมูล '+I[l.id].n,()=>{add(l.id,1);S.aucS[l.k]=1;say('ประมูลสำเร็จ ได้ '+I[l.id].n+' จ่าย '+priceTxt(b))},()=>aucMenu(n,ix),'auc,'+l.id+','+b);return}
     say('มีผู้ให้ราคาสูงกว่า เจ้ายังไม่เสียเงิน');aucMenu(n,ix)})}});
   if(keep!=null&&mn&&mn.items[keep]){mn.i=keep;say(mn.items[keep].t,1)}};
  NPC7.auction=n=>aucMenu(n);
@@ -235,12 +235,12 @@ function npcSafe(){const t=Date.now();if(t-nsT>300){nsT=t;const z=zoneAt(S.x,S.y
   say('ทิ้งเบ็ดลงน้ำ รอปลากิน อย่าเดินห่างเกิน 6 ก้าว');sfx('cast');castT=setTimeout(()=>{castT=null;const z=zoneAt(S.x,S.y);if(!z||z.id!==n.z||dist(S,n)>6)return say('เจ้าเดินห่างเกินไป เบ็ดหลุด ไม่ได้ปลา');const f=fishRoll();add(f.id,1);sfx('pick');say('ได้ปลา '+f.n+' เข้ากระเป๋า')},rnd(4000,8000))};
  NPC7.fisher=n=>menu(n.n,[{t:'ตกปลา ทิ้งเบ็ดรอประมาณ 4 ถึง 8 วินาที ต้องมีคันเบ็ด (มี '+has12('rod')+' คัน)',a:'cast'},{t:'ซื้อคันเบ็ดไม้ไผ่หยก ราคา 10 หินต่ำ',a:'rod'},{t:'ขายปลาทั้งหมดในกระเป๋าเป็นเหรียญทอง',a:'sell'},{t:'คำแนะนำ: ขั้นสูงขึ้นตกปลาหายากได้บ่อยขึ้น นำปลาไปใส่ตู้ปลาเพื่อรับรางวัล',a:'tip'}],{ent:x=>{
   if(x.a==='cast'){mode='play';return cast(n)}
-  if(x.a==='rod'){const ix=mn.i;return payMenu(10,'คันเบ็ดไม้ไผ่หยก',()=>{add('rod',1);say('ซื้อคันเบ็ดแล้ว')},()=>{NPC7.fisher(n);mn.i=ix;say(mn.items[ix].t,1)})}
-  if(x.a==='sell'){let c=0,k=0;FISH.forEach(f=>{const q=has12(f.id);for(let i=0;i<q;i++)rem(f.id);c+=q*f.sell;k+=q});if(!k)return say('ไม่มีปลาในกระเป๋า');S.coin+=c;sfx('buy');return say('ขายปลา '+k+' ตัว ได้ '+c+' เหรียญทอง')}
+  if(x.a==='rod'){const ix=mn.i;return payMenu(10,'คันเบ็ดไม้ไผ่หยก',()=>{add('rod',1);say('ซื้อคันเบ็ดแล้ว')},()=>{NPC7.fisher(n);mn.i=ix;say(mn.items[ix].t,1)},'rod')}
+  if(x.a==='sell'){let c=0,k=0;const wy=[];FISH.forEach(f=>{const q=has12(f.id);for(let i=0;i<q;i++)rem(f.id);c+=q*f.sell;k+=q;wy.push(q)});if(!k)return say('ไม่มีปลาในกระเป๋า');mny('fish,'+wy.join('.'),()=>{S.coin+=c});sfx('buy');return say('ขายปลา '+k+' ตัว ได้ '+c+' เหรียญทอง')}
   say('ตกปลาครั้งละตัว ปลาทั้งหมด '+FISH.length+' ชนิด ปลามังกรเมฆาหายากที่สุด')}});
  NPC7.tank=n=>{const got=FISH.filter(f=>S.tank[f.id]).length;
   menu(n.n+' ตู้ปลามี '+got+' จาก '+FISH.length+' ชนิด',FISH.map(f=>({t:f.n+(S.tank[f.id]?' (อยู่ในตู้แล้ว)':' ในกระเป๋า '+has12(f.id)+' ตัว กดเพื่อใส่ตู้ รับแต้มฝึกฝน '+f.sell*2),f})).concat([{t:'รับค่าชมตู้ปลาประจำวัน เหรียญทองตามปลาในตู้ วันละครั้ง',a:'daily'}]),{ent:x=>{const ix=mn.i;
-   if(x.a==='daily'){const key=new Date().toISOString().slice(0,10),sum=Math.round(FISH.filter(f=>S.tank[f.id]).reduce((a,f)=>a+f.sell,0)*.1);if(S.tankDay===key)return say('วันนี้รับค่าชมตู้ปลาไปแล้ว');if(!sum)return say('ยังไม่มีปลาในตู้');S.tankDay=key;S.coin+=sum;sfx('buy');return say('รับค่าชมตู้ปลา '+sum+' เหรียญทอง')}
+   if(x.a==='daily'){const key=new Date().toISOString().slice(0,10),sum=Math.round(FISH.filter(f=>S.tank[f.id]).reduce((a,f)=>a+f.sell,0)*.1);if(S.tankDay===key)return say('วันนี้รับค่าชมตู้ปลาไปแล้ว');if(!sum)return say('ยังไม่มีปลาในตู้');S.tankDay=key;mny('tank,'+FISH.map(f=>S.tank[f.id]?1:0).join('')+','+key,()=>{S.coin+=sum});sfx('buy');return say('รับค่าชมตู้ปลา '+sum+' เหรียญทอง')}
    const f=x.f;if(S.tank[f.id])return say('ปลาชนิดนี้อยู่ในตู้แล้ว');if(!has12(f.id))return say('ไม่มี '+f.n+' ในกระเป๋า');rem(f.id);S.tank[f.id]=1;S.exp+=f.sell*2;sfx('levelup');say('ใส่ '+f.n+' ลงตู้ปลา ได้แต้มฝึกฝน '+f.sell*2);
    if(FISH.every(g=>S.tank[g.id])&&!S.tankDone){S.tankDone=1;add('pill_xp3',1);say('ตู้ปลาครบทุกชนิด รับรางวัลโอสถเพิ่มปราณระดับสูง 1 เม็ด')}
    NPC7.tank(n);if(mn&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}}})};
@@ -478,19 +478,19 @@ try{
      if(s.done[m.id])return say('ภารกิจนี้ส่งแล้ว รอพรุ่งนี้');
      say(m.s);const b=has7(m.i);if(b<m.q)return say('ยังขาด '+I[m.i].n+' อีก '+(m.q-b)+' ชิ้น');
      remN(m.i,m.q);if(b-has7(m.i)<m.q)return say('ส่งของไม่สำเร็จ ลองใหม่');
-     const c=Math.round(40*(S.step+1)*m.k),e=Math.round(60*(S.step+1)*m.k);s.done[m.id]=1;S.coin=(S.coin||0)+c;S.exp+=e;sfx('capdone');say('ส่งภารกิจสำเร็จ ได้ '+c+' เหรียญทอง และแต้มฝึกฝน '+e);re7(NPC7.cmis,n,ix)}})};
+     const c=Math.round(40*(S.step+1)*m.k),e=Math.round(60*(S.step+1)*m.k);s.done[m.id]=1;mny('cmis,'+m.id+','+S.step+','+d,()=>{S.coin=(S.coin||0)+c});S.exp+=e;sfx('capdone');say('ส่งภารกิจสำเร็จ ได้ '+c+' เหรียญทอง และแต้มฝึกฝน '+e);re7(NPC7.cmis,n,ix)}})};
    /* กิจกรรม 2: โรงเตี๊ยม พักฟื้นและฟังเรื่องเล่า */
    NPC7.cinn=n=>menu(n.n+' (มี '+wallet9()+')',[{t:'พักห้องชั้นดี ฟื้นเลือดและปราณจนเต็ม ราคา '+priceFull(fee7()),a:'rest'},{t:'ฟังเรื่องเล่าของนักเดินทาง ฟรี',a:'tale'}],{ent:x=>{const ix=mn.i;
-    if(x.a==='rest')return payMenu(fee7(),'พักห้องชั้นดี',()=>{S.hp=mhp();S.qi=mqi();sfx('capinn');say('หลับสบายตลอดคืน เลือดและปราณเต็มแล้ว')},()=>re7(NPC7.cinn,n,ix));
+    if(x.a==='rest')return payMenu(fee7(),'พักห้องชั้นดี',()=>{S.hp=mhp();S.qi=mqi();sfx('capinn');say('หลับสบายตลอดคืน เลือดและปราณเต็มแล้ว')},()=>re7(NPC7.cinn,n,ix),'heal,'+S.step);
     say(pk(TALE7))}});
    /* กิจกรรม 3: ร้านน้ำชา ข่าวลือ ปริศนารายวัน ชาฟื้นปราณ */
    NPC7.ctea=n=>{const s=st7();menu(n.n,[{t:'ฟังข่าวลือยุทธภพ ฟรี',a:'rum'},{t:'ทายปริศนาประจำวัน ถูกได้รางวัล'+(s.rid?' (วันนี้ทายแล้ว)':''),a:'rid'},{t:'ดื่มชาหอมลมปราณ ฟื้นปราณ 30 เปอร์เซ็นต์ ราคา 5 หินต่ำ',a:'tea'}],{ent:x=>{const ix=mn.i;
      if(x.a==='rum')return say(pk(RUM7));
-     if(x.a==='tea')return payMenu(5,'ชาหอมลมปราณ',()=>{S.qi=Math.min(mqi(),S.qi+Math.round(mqi()*.3));sfx('captea');say('ชาอุ่นกลิ่นหอม ลมปราณฟื้นขึ้น')},()=>re7(NPC7.ctea,n,ix));
+     if(x.a==='tea')return payMenu(5,'ชาหอมลมปราณ',()=>{S.qi=Math.min(mqi(),S.qi+Math.round(mqi()*.3));sfx('captea');say('ชาอุ่นกลิ่นหอม ลมปราณฟื้นขึ้น')},()=>re7(NPC7.ctea,n,ix),'tea');
      if(s.rid)return say('วันนี้ทายปริศนาไปแล้ว พรุ่งนี้มาใหม่');
      const q=RID7[dn()%RID7.length];
      menu('ปริศนา '+q.q,q.o.map((t,i)=>({t,ok:i===q.a})),{ent:y=>{s.rid=1;
-      if(y.ok){const c=10*(S.step+1),e=40*(S.step+1);S.coin=(S.coin||0)+c;S.exp+=e;sfx('capwin');say('ตอบถูก ได้ '+c+' เหรียญทอง และแต้มฝึกฝน '+e)}else{sfx('caplose');say('ตอบผิด เสี่ยวเอ้อร์ยิ้มแล้วบอกให้มาลองใหม่พรุ่งนี้')}
+      if(y.ok){const c=10*(S.step+1),e=40*(S.step+1);mny('ridl,'+S.step+','+dayKey(),()=>{S.coin=(S.coin||0)+c});S.exp+=e;sfx('capwin');say('ตอบถูก ได้ '+c+' เหรียญทอง และแต้มฝึกฝน '+e)}else{sfx('caplose');say('ตอบผิด เสี่ยวเอ้อร์ยิ้มแล้วบอกให้มาลองใหม่พรุ่งนี้')}
       NPC7.ctea(n)}})}})};
    /* กิจกรรม 4: หอคัมภีร์ อ่านตำรารายวัน */
    NPC7.clib=n=>{const s=st7();menu(n.n,[{t:'อ่านคัมภีร์ประจำวัน รับแต้มฝึกฝน '+80*(S.step+1)+(s.lib?' (วันนี้อ่านแล้ว)':''),a:'rd'},{t:'ขอคำแนะนำเรื่องการฝึกตน ฟรี',a:'tp'}],{ent:x=>{const ix=mn.i;
@@ -500,7 +500,7 @@ try{
    /* กิจกรรม 5: แผงลอยตลาดเซียน ขายโอสถพื้นฐาน (เคารพขั้นที่ต้องถึงของของเดิม) */
    NPC7.cstall=n=>{const L=SP7.filter(id=>I[id]&&I[id].p>0);menu(n.n+' (มี '+wallet9()+')',L.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p),id})),{ent:x=>{const ix=mn.i;
      if(typeof lvOk==='function'&&!lvOk(x.id,1))return;
-     payMenu(I[x.id].p,I[x.id].n,()=>{add(x.id,1);sfx('capshop');say('ซื้อ '+I[x.id].n+' 1 เม็ด')},()=>re7(NPC7.cstall,n,ix))}})};
+     payMenu(I[x.id].p,I[x.id].n,()=>{add(x.id,1);sfx('capshop');say('ซื้อ '+I[x.id].n+' 1 เม็ด')},()=>re7(NPC7.cstall,n,ix),'shop,'+x.id+',1')}})};
    addW({n:'ผู้ดูแลหอภารกิจหลัวเฟิง',x:200,y:122,npc:'cmis'});
    addW({n:'เถ้าแก่เนี้ยหลิวชุนเหม่ย แห่งโรงเตี๊ยมเมฆาพักใจ',x:32,y:62,npc:'cinn'});
    addW({n:'เสี่ยวเอ้อร์จางไป๋ แห่งร้านน้ำชาลมฟ้า',x:82,y:72,npc:'ctea'});
@@ -537,7 +537,7 @@ try{
     window.__ADDWATER({id:'cgcanal',n:'คลองเล็กชมจันทร์',t:'stream',w:1.2,mud:1.5,pts:[[X+312,Y+150],[X+345,Y+140],[X+380,Y+144],[X+420,Y+151],[X+488,Y+148]],bridge:[[X+340,Y+138,X+340,Y+145]],loop:'r_lp_stream_1',R:42,g:.4})}}catch(e){console.error('CAP7 น้ำ',e)}
    const dir7=()=>{const L=W.filter(w=>w.cap7&&w.npc&&!/^poi_/.test(w.npc));menu('ถามทางในเมืองหลวง',L.map(w=>({t:w.n+' อยู่ '+rel(w.x-S.x,w.y-S.y)+' ประมาณ '+Math.round(dist(S,w))+' ก้าว',w})),{ent:x=>{goal=x.w;mode='play';say('เดินไป'+nmS(x.w.n));walk=true}})};
    const sell7=(p,n)=>{const L=Object.keys(SELLP).map(id=>({id,q:has7(id)})).filter(a=>a.q>0&&I[a.id]);if(!L.length)return say('ยังไม่มีวัตถุดิบจะขาย');
-    menu('ขายวัตถุดิบให้พ่อค้าตลาดนัด บวก 10%',L.map(a=>({t:I[a.id].n+' '+a.q+' ชิ้น ขายรวม '+Math.round(a.q*SELLP[a.id]*1.1)+' เหรียญทอง',a})),{ent:x=>{const id=x.a.id,b=has7(id);if(b<1)return say('ไม่มีของนี้แล้ว');remN(id,b);if(has7(id)>=b)return say('ขายไม่สำเร็จ');const g=Math.round(b*SELLP[id]*1.1);S.coin=(S.coin||0)+g;sfx('capshop');say('ขาย '+I[id].n+' '+b+' ชิ้น ได้ '+g+' เหรียญทอง');sell7(p,n)}})};
+    menu('ขายวัตถุดิบให้พ่อค้าตลาดนัด บวก 10%',L.map(a=>({t:I[a.id].n+' '+a.q+' ชิ้น ขายรวม '+Math.round(a.q*SELLP[a.id]*1.1)+' เหรียญทอง',a})),{ent:x=>{const id=x.a.id,b=has7(id);if(b<1)return say('ไม่มีของนี้แล้ว');remN(id,b);if(has7(id)>=b)return say('ขายไม่สำเร็จ');const g=Math.round(b*SELLP[id]*1.1);mny('sell7,'+id+','+b,()=>{S.coin=(S.coin||0)+g});sfx('capshop');say('ขาย '+I[id].n+' '+b+' ชิ้น ได้ '+g+' เหรียญทอง');sell7(p,n)}})};
    const prog7=()=>{const nm=typeof realmName==='function'?realmName(S.step):'ขั้น '+(S.step+1),need=R[S.step]?R[S.step][3]:0;say('ขั้นพลัง '+nm+' แต้มฝึกฝน '+Math.floor(S.exp)+' จาก '+need+(S.exp>=need?' พอแล้ว กด B ทะลวงขั้น':' ขาด '+Math.ceil(need-S.exp)))};
    const rest7=(p)=>{const s=st7();s.rest=s.rest&&typeof s.rest==='object'?s.rest:{};const c=s.rest[p.k]|0;if(c>=3)return say('วันนี้ใช้ที่นี่ครบ 3 ครั้งแล้ว พรุ่งนี้มาใหม่');
     const h0=S.hp,q0=S.qi;S.hp=Math.min(mhp(),S.hp+Math.round(mhp()*(p.e.h||0)));S.qi=Math.min(mqi(),S.qi+Math.round(mqi()*(p.e.q||0)));
@@ -591,11 +591,11 @@ try{
     items:()=>{const a=ast(),tr=a.r-1,f=tr>=1?AR7[10-tr]:null,cost=Math.round(mqi()*.1);return[{t:'ป้ายอันดับลานประลอง ฟังผู้ครองอันดับ 1 ถึง 10',a7:'board'},f?{t:'ท้าชิงอันดับ '+tr+' กับ '+f[0]+' เทียบเท่าขั้น '+(f[1]+1)+' ใช้ลมปราณ '+cost+' วันนี้ท้าแล้ว '+a.n+' จาก 5 ครั้ง',a7:'fight'}:{t:'เจ้าครองอันดับ 1 แล้ว ไม่มีผู้ใดให้ท้าชิง',a7:'none'},{t:'รับเงินรางวัลประจำวันตามอันดับ'+(a.r<=10?' (เจ้าอยู่อันดับ '+a.r+')':' (ยังไม่มีอันดับ ต้องชนะอันดับ 10 ก่อน)'),a7:'claim'}]},
     act:(c)=>{const a=ast(),td=new Date().toISOString().slice(0,10);
      if(c==='board'){const L=[];for(let rk=1;rk<=10;rk++){const f=AR7[10-rk];L.push({t:'อันดับ '+rk+' '+f[0]+' เทียบเท่าขั้น '+(f[1]+1)+(a.r===rk?' (เจ้าครองอันดับนี้)':'')})}L.push({t:a.r<=10?'เจ้าอยู่อันดับ '+a.r+' ชนะ '+(a.w|0)+' แพ้ '+(a.l|0):'เจ้ายังไม่มีอันดับ ชนะอันดับ 10 ก่อน'});menu('ป้ายอันดับลานประลอง',L);return}
-     if(c==='claim'){if(a.r>10)return say('เจ้ายังไม่มีอันดับ ต้องชนะผู้ครองอันดับ 10 ก่อน');if(a.c===td)return say('วันนี้รับเงินรางวัลไปแล้ว');const g=20*(11-a.r)*(S.step+1);a.c=td;S.coin=(S.coin||0)+g;sfx('capshop');say('รับเงินรางวัลประจำวันของอันดับ '+a.r+' ได้ '+g+' เหรียญทอง');return}
+     if(c==='claim'){if(a.r>10)return say('เจ้ายังไม่มีอันดับ ต้องชนะผู้ครองอันดับ 10 ก่อน');if(a.c===td)return say('วันนี้รับเงินรางวัลไปแล้ว');const g=20*(11-a.r)*(S.step+1);a.c=td;mny('arnd,'+a.r+','+S.step+','+dayKey(),()=>{S.coin=(S.coin||0)+g});sfx('capshop');say('รับเงินรางวัลประจำวันของอันดับ '+a.r+' ได้ '+g+' เหรียญทอง');return}
      if(c!=='fight'||a.r<=1)return;if(busy7)return;const tr=a.r-1,f=AR7[10-tr],cost=Math.round(mqi()*.1);
      if(a.n>=5)return say('วันนี้ท้าชิงครบ 5 ครั้งแล้ว พรุ่งนี้มาใหม่');if(S.hp<mhp()*.5)return say('ร่างกายยังไม่พร้อมประลอง เลือดต้องเกินครึ่ง');if(S.qi<cost)return say('ลมปราณไม่พอ ต้องใช้ '+cost);
      S.qi-=cost;a.n++;busy7=1;mode='play';sfx('caparena');say('ลานประลอง ขึ้นเวทีสู้กับ '+f[0]+' ขั้น '+(f[1]+1));
-     const r=duel7(f[1]);setTimeout(()=>{try{if(r.win){a.w=(a.w|0)+1;const first=tr<a.r;a.r=Math.min(a.r,tr);sfx('capwin');if(first){const g=100*(11-tr),e=100*(11-tr)*(S.step+1);S.coin=(S.coin||0)+g;S.exp+=e;say('เจ้าชนะ '+f[0]+' ใน '+r.rd+' ยก ขึ้นอันดับ '+tr+' ได้ '+g+' เหรียญทอง แต้มฝึกฝน '+e)}else say('เจ้าชนะ '+f[0]+' ในศึก '+r.rd+' ยก')}
+     const r=duel7(f[1]);setTimeout(()=>{try{if(r.win){a.w=(a.w|0)+1;const first=tr<a.r;a.r=Math.min(a.r,tr);sfx('capwin');if(first){const g=100*(11-tr),e=100*(11-tr)*(S.step+1);mny('arnw,'+tr,()=>{S.coin=(S.coin||0)+g});S.exp+=e;say('เจ้าชนะ '+f[0]+' ใน '+r.rd+' ยก ขึ้นอันดับ '+tr+' ได้ '+g+' เหรียญทอง แต้มฝึกฝน '+e)}else say('เจ้าชนะ '+f[0]+' ในศึก '+r.rd+' ยก')}
       else{a.l=(a.l|0)+1;sfx('caplose');say('เจ้าพ่ายแพ้ให้ '+f[0]+' ใน '+r.rd+' ยก ไม่บาดเจ็บ ฝึกแล้วกลับมาท้าใหม่ได้')}}catch(e){console.error('ARENA7',e)}busy7=0},2600)}};
    CHK.push(()=>{const o=[];if(!cap.poi7)return o;PO7.forEach(p=>{const w=W.find(a=>a.npc==='poi_'+p[0]);if(!w)o.push('จุดติดต่อหาย '+p[1]);else if(typeof NPC7['poi_'+p[0]]!=='function')o.push('จุดติดต่อไม่มีบทพูด '+p[1])});
     if(!window.__SURF||typeof window.__SURF.now!=='function')o.push('ตัวบอกพื้นที่เหยียบหาย');if(!ARENA79)o.push('ลานประลองท้าชิงหาย');else{try{ast()}catch(e){S.arena={};o.push('สถานะลานประลองเสีย ซ่อมแล้ว')}}
@@ -824,8 +824,8 @@ try{
  const xpOf=p=>Math.max(40+30*S.step,Math.round(needExp()*p));
  const coinOf=()=>30+10*S.step,goldOf=()=>(2+S.step)*60;
  const gXp=p=>{const v=xpOf(p);S.exp+=v;return 'แต้มฝึกฝน '+num(v)};
- const gCoin=m=>{const v=Math.max(1,Math.round(coinOf()*m));S.coin+=v;return 'เหรียญทอง '+num(v)};
- const gGold=m=>{const v=Math.max(1,Math.round(goldOf()*m));S.gold+=v;return 'หินวิญญาณ '+num(v)};
+ const gCoin=m=>{const v=Math.max(1,Math.round(coinOf()*m));mny('enc,c,'+S.step,()=>{S.coin+=v});return 'เหรียญทอง '+num(v)};
+ const gGold=m=>{const v=Math.max(1,Math.round(goldOf()*m));mny('enc,g,'+S.step,()=>{S.gold+=v});return 'หินวิญญาณ '+num(v)};
  const gIt=(id,q)=>{if(!I[id])return gCoin(1);add(id,q);return I[id].n+' '+q};
  const nameIt=id=>I[id]?I[id].n:id;
  const have=(id,q)=>!!I[id]&&(S.inv.find(a=>a.id===id)||{q:0}).q>=(q||1);
@@ -854,7 +854,7 @@ try{
   {id:'old',n:'ผู้เฒ่าพเนจร',init:()=>({}),mk:d=>{const ch=[];const f=FOODS.find(x=>have(x,1));
     if(f)ch.push({t:'มอบ'+nameIt(f)+' 1 ชิ้นให้ท่านผู้เฒ่า',f:()=>{if(!have(f,1))return'ของในกระเป๋าหายไปแล้ว ผู้เฒ่าได้แต่ยิ้ม';remN(f,1);merit(3);
       if(luck(.65)){return'ผู้เฒ่ารับไว้ด้วยรอยยิ้ม สอนวิธีหายใจให้ลมปราณไหลเรียบ ได้ '+gXp(.022)+' และ '+gIt('pill_qi',1)}return'ผู้เฒ่าขอบคุณและเล่าเรื่องเก่า ได้ '+gXp(.012)}});
-    if(S.coin>=coinOf())ch.push({t:'ให้ค่าเดินทางเหรียญทอง '+num(coinOf()),f:()=>{if(S.coin<coinOf())return'เหรียญทองไม่พอแล้ว';S.coin-=coinOf();merit(2);return'ผู้เฒ่าประคองมือขอบคุณ ได้ '+gXp(.012)}});
+    if(S.coin>=coinOf())ch.push({t:'ให้ค่าเดินทางเหรียญทอง '+num(coinOf()),f:()=>{if(S.coin<coinOf())return'เหรียญทองไม่พอแล้ว';mny('encp,o,'+S.step,()=>{S.coin-=coinOf()});merit(2);return'ผู้เฒ่าประคองมือขอบคุณ ได้ '+gXp(.012)}});
     ch.push({t:'ประคองผู้เฒ่าไปพักใต้ร่มไม้',f:()=>{merit(1);return'ผู้เฒ่าพักจนมีแรง ขอบคุณเจ้ามาก ได้ '+gXp(.006)}});
     ch.push({t:'เดินผ่านไป',f:()=>'เจ้าเดินผ่านไป ผู้เฒ่าถอนหายใจเบาๆ'});
     return{s:'ผู้เฒ่าพเนจรนั่งพิงต้นไม้ริมทาง ใบหน้าซีดเซียว ร้องขอน้ำและอาหารพอประทังชีวิต',ch}}},
@@ -873,7 +873,7 @@ try{
     ch.push({t:'ทำความเคารพแล้วจากไป',f:()=>{merit(2);return'เจ้าคารวะศิลาจารึกโบราณ รู้สึกใจสงบ'}});
     return{s:'ศิลาจารึกโบราณโผล่พ้นดิน ลายอักษรเลือนรางแต่ยังมีไอปราณจางๆ',ch}}},
   {id:'ped',n:'พ่อค้าเร่ลึกลับ',init:()=>({}),mk:()=>{const cost=Math.max(10,coinOf()*3);const ch=[];
-    const buy=(price)=>{if(S.coin<price)return'เหรียญทองไม่พอ พ่อค้าเก็บถุงแล้วจากไป';S.coin-=price;
+    const buy=(price)=>{if(S.coin<price)return'เหรียญทองไม่พอ พ่อค้าเก็บถุงแล้วจากไป';mny('encp,p,'+S.step,()=>{S.coin-=price});
       const pool=['pill_hp','pill_qi','herb_sp','mush_sp','ginseng','lotus','lingzhi','pill_xp','talis'];if(luck(.12))pool.push('pill_hp2','pill_qi2');
       if(Math.random()<.08)return'เปิดถุงออกมาเป็นก้อนหินธรรมดา พ่อค้าหัวเราะแล้วหายไป ได้ '+gIt('rock',1);
       return'เปิดถุงออกมา ได้ '+gIt(pickOf(pool),1)};
@@ -920,7 +920,7 @@ try{
     if(qiOk(.15))ch.push({t:'ตั้งสติ ท่องใจมรรคา ใช้ปราณ 15 เปอร์เซ็นต์',f:()=>{if(!qiOk(.15))return'ปราณไม่พอ';const u=useQi(.15);merit(2);return u+' เสียงกระซิบจางหายไป จิตใสสว่าง ได้ '+gXp(.03)}});
     ch.push({t:'หัวเราะรับแล้วเดินต่อ',f:()=>'เจ้าหัวเราะแล้วเดินต่อ เสียงนั้นเงียบลง ได้ '+gXp(.01)});
     ch.push({t:'นั่งพักปล่อยวาง',f:()=>healHp(.1)+' ใจเบาลง'});
-    if(S.coin>=Math.ceil(coinOf()/2))ch.push({t:'ฟังเสียงนั้นแล้วยอมตาม',f:()=>{const v=Math.ceil(coinOf()/2);if(S.coin<v)return'เสียงนั้นหายไปเอง';S.coin-=v;merit(-1);return'เจ้าหลงเชื่อจนทำเหรียญทองหล่นหาย '+num(v)+' เหรียญ'}});
+    if(S.coin>=Math.ceil(coinOf()/2))ch.push({t:'ฟังเสียงนั้นแล้วยอมตาม',f:()=>{const v=Math.ceil(coinOf()/2);if(S.coin<v)return'เสียงนั้นหายไปเอง';mny('encp,d,'+S.step,()=>{S.coin-=v});merit(-1);return'เจ้าหลงเชื่อจนทำเหรียญทองหล่นหาย '+num(v)+' เหรียญ'}});
     return{s:'เสียงกระซิบในใจดังขึ้นว่า ฝึกไปทำไมให้เหนื่อย ล้มเหลวมาแล้วกี่ครั้ง',ch}}},
   {id:'chest',n:'หีบสมบัติฝังดิน',init:()=>({}),mk:()=>{const ch=[];
     if(have('talis',1))ch.push({t:'แกะผนึกด้วยยันต์ 1 ใบ',f:()=>{if(!have('talis',1))return'ยันต์หายไปจากกระเป๋าแล้ว';remN('talis',1);return'ผนึกคลายออกอย่างนุ่มนวล ได้ '+gGold(3)+' และ '+gIt(luck(.5)?'lingzhi':'pill_hp2',1)}});
@@ -993,7 +993,7 @@ try{
  const ACHN=ACH.length;
  const rwCoin=rw=>Math.max(20,Math.round(coinOf()*rw.c/10));
  const rwText=rw=>{const o=[];if(rw.c)o.push('เหรียญทอง '+num(rwCoin(rw)));if(rw.g)o.push('หินวิญญาณ '+num(Math.round(goldOf()*rw.g)));if(rw.x)o.push('แต้มฝึกฝน '+num(xpOf(rw.x)));if(rw.i&&I[rw.i[0]])o.push(I[rw.i[0]].n+' '+rw.i[1]);return o.join(' ')||'ไม่มีรางวัล'};
- const rwGive=rw=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g));if(rw.x)S.exp+=xpOf(rw.x);if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1])};
+ const rwGive=rw=>{if(rw.c||rw.g)mny('ach,'+S.step+','+(rw.c||0)+','+(rw.g||0),()=>{if(rw.c)S.coin+=rwCoin(rw);if(rw.g)S.gold+=Math.max(1,Math.round(goldOf()*rw.g))});if(rw.x)S.exp+=xpOf(rw.x);if(rw.i&&I[rw.i[0]])add(rw.i[0],rw.i[1])};
  const achDone=a=>{try{const p=a.p();return fin(p[0],0)>=p[1]}catch(e){return false}};
  function achScan(){const r=r14(),got=[];
   ACH.forEach(a=>{if(r.ach[a.id])return;if(achDone(a)){r.ach[a.id]=Date.now();try{rwGive(a.r)}catch(e){bugLog('สมุดจารึก','แจกรางวัล '+a.id+' พลาด: '+e.message)}got.push(a)}});
@@ -1378,9 +1378,9 @@ try{(()=>{
    if(x.a==='i'){mode='play';mn=null;return say(info)}if(p>=9){mode='play';mn=null;return say('ตำหนักเทพครบ 9 หลังแล้ว')}
    if(cnt('rc4')<N){mode='play';mn=null;return say('แก่นหลอมสวรรค์ขั้นเทพแปลงกายไม่พอ มี '+cnt('rc4')+' ต้องใช้ '+N)}
    if(S.exp<ex){mode='play';mn=null;return say('แต้มฝึกฝนไม่พอ ต้องใช้ '+F(ex)+' มี '+F(S.exp))}
-   payMenu(fee,'ค่าฝึกตำหนักเทพ',()=>{mode='play';mn=null;if(cnt('rc4')<N||S.exp<ex||Math.floor(Number(S.pal)||0)!==p){try{giveChange9(fee,ST9.length)}catch(e){}return say('เงื่อนไขเปลี่ยนไป ยกเลิก คืนค่าครูแล้ว')}
+   payMenu(fee,'ค่าฝึกตำหนักเทพ',()=>{mode='play';mn=null;if(cnt('rc4')<N||S.exp<ex||Math.floor(Number(S.pal)||0)!==p){payBack(fee,'pal');return say('เงื่อนไขเปลี่ยนไป ยกเลิก คืนค่าครูแล้ว')}
     remN('rc4',N);S.exp-=ex;S.pal=N;try{save()}catch(e){}sd('swell',.6);T(500,()=>sd('portal',.5));T(1100,()=>sd('gong',.8));T(1400,()=>sd('levelup',.6));mp18('capdone');
-    say('ได้ตำหนักเทพหลังที่ '+N+palTxt()+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn())},()=>{mode='play';mn=null})}})}
+    say('ได้ตำหนักเทพหลังที่ '+N+palTxt()+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn())},()=>{mode='play';mn=null},'pal,'+N)}})}
  const c=Z.find(z=>z.id==='c');if(c&&!W.some(w=>w.npc==='pal28'))pushNpc9({z:'c',n:'ผู้เฒ่าเฝ้าตำหนักเทพ ท่านเสวียน (ฝึกตำหนักเทพ ขั้นเทพแปลงกาย)',x:c.r[0]+130,y:c.r[1]+30,npc:'pal28'});
  NPCDO.pal28='ฝึกควบแน่นตำหนักเทพ สำหรับขั้นเทพแปลงกาย (กด Enter คุย)';VD.npc_pal28=.5;
  const _talk28=A.talk;A.talk=function(){const n=npcNear();if(n&&n.npc==='pal28')return palNpc(n);return _talk28.apply(this,arguments)};
@@ -1567,7 +1567,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    const got={};for(let k2=1;k2<=t;k2++)(HERBT[k2]||[]).forEach(a=>{if(k2<t-1&&Math.random()<.5)return;const q=a[1]+Math.floor(Math.random()*(t+1))+(k2===t?t:0);got[a[0]]=(got[a[0]]||0)+q});Object.keys(got).forEach(id=>{add(id,got[id]);o.push(shortN(id)+' '+got[id])});
    cdSet(k);fx54('hmharv');try{save()}catch(e){}return say('เก็บ'+n+' ได้ '+o.join(' '))}
   if(b==='vein'){const k='vein'+no,h=hm();if(!h.vd||typeof h.vd!=='object')h.vd={};if(h.vd[k]===dayKey())return say(n+' วันนี้เก็บแล้ว พรุ่งนี้มาเก็บใหม่');
-   const v=Math.round(20000*Math.pow(2.2,Math.floor(S.step/5))*(.5+.25*t));h.vd[k]=dayKey();S.gold+=v*100;fx54('hmvein');try{save()}catch(e){}
+   const v=Math.round(20000*Math.pow(2.2,Math.floor(S.step/5))*(.5+.25*t));h.vd[k]=dayKey();mny('hvein,'+S.step+','+t+','+no+','+h.vd[k],()=>{S.gold+=v*100});fx54('hmvein');try{save()}catch(e){}
    const left=HT[t].rooms.filter(q=>rmBase(q)==='vein'&&h.vd[q]!==dayKey()).length;return say('เก็บหินวิญญาณจาก'+n+' ได้ '+priceTxt(v)+(left?' เหลืออีก '+left+' สาย':' ครบทุกสายของวันนี้แล้ว'))}
   if(b==='pen')return penMenu(t);
   if(b==='alch')return alchMenu(t);
@@ -1625,7 +1625,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const info=typeof skInfo==='function'?skInfo:()=>'';const D=window.__HMDISC||(v=>v);
   const it=[{t:n+' เรียนวิชาได้ทุกวิชาของครูในเกม จ่ายครึ่งราคา วิชาทุกวิชาแรงขึ้น 10 เปอร์เซ็นต์ ยังไม่ได้เรียน '+open.length+' วิชา เรียนได้ตอนนี้ '+ok.length+' วิชา',info:1}].concat(open.map(x=>{const K=SKT[x.id],pr=D(K.pr);return{t:SK[x.id].n+' — '+info(x.id)+' ราคา '+priceFull(pr)+' (ลดครึ่งจาก '+priceFull(K.pr)+')'+(S.step<K.lv?' ต้องถึง '+realmName(K.lv):' เรียนได้')+(x.need?' วิชาของสำนักเจ้า':''),id:x.id}}));
   menu(n+' เลือกวิชา มี '+wallet9(),it,{ent:x=>{if(x.info)return say(x.t,1);const id=x.id,K=SKT[id];if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');if(S.step<K.lv)return say('ต้องถึง '+realmName(K.lv)+' จึงเรียนได้');
-   const ix=mn.i;payMenu(D(K.pr),'เรียน '+SK[id].n+' ที่หอคัมภีร์เซียน (ครึ่งราคา)',()=>{if(!S.known.includes(id))S.known.push(id);fx54('hmlib');try{save()}catch(e){}say('อ่านคัมภีร์เซียนจนเข้าใจ เรียน '+SK[id].n+' สำเร็จ กด S ติดตั้งที่ปุ่มตัวเลข')},()=>{scrollMenu(n,1);if(mn&&mn.items&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}})}})}
+   const ix=mn.i;payMenu(D(K.pr),'เรียน '+SK[id].n+' ที่หอคัมภีร์เซียน (ครึ่งราคา)',()=>{if(!S.known.includes(id))S.known.push(id);fx54('hmlib');try{save()}catch(e){}say('อ่านคัมภีร์เซียนจนเข้าใจ เรียน '+SK[id].n+' สำเร็จ กด S ติดตั้งที่ปุ่มตัวเลข')},()=>{scrollMenu(n,1);if(mn&&mn.items&&mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}},'learn,'+id+','+(D(K.pr)<K.pr?1:0))}})}
 
  /* ---------- รอบ 134: โลกใบเล็ก (ร้านหยกเซียน 14,990 หยก อัประดับละ 990 หยก ระดับ 1 ถึง 9) ผู้พัฒนาเลือก:
     แรงกว่าคฤหาสน์ตั้งแต่ระดับ 1 / นั่งสมาธิตรงไหนก็ได้ในโลกใบเล็ก +700% ทุกระดับ +50% ระดับ 9 +1,100% / ชีพจรวิญญาณ 8 สาย สวน 8 แปลง ทุกระดับ +1 (ระดับ 9 = 16)
@@ -1683,7 +1683,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   if(S.pwg){if(r==='pcore')return say(a[1]+' โลกใบเล็กของ '+S.pwg.n+' ระดับ '+S.pwg.L+' แขกนั่งสมาธิได้แต้มเพิ่ม '+Math.round(PWB(S.pwg.L)*50)+'%');return say(a[1]+' ใช้ได้เฉพาะเจ้าของโลกใบเล็ก')}
   const L=pwLv();if(!L)return say('ที่นี่ไม่ใช่โลกใบเล็กของเจ้า');
   if(r==='pvein'){const h=hm(),dk=dayKey();if(!h.pwv||typeof h.pwv!=='object'||h.pwv.d!==dk)h.pwv={d:dk,n:0};const n=PWV(L),left=n-(Math.floor(+h.pwv.n)||0);if(left<=0)return say(a[1]+' วันนี้เก็บครบ '+n+' สายแล้ว');
-   const v1=Math.round(20000*Math.pow(2.2,Math.floor((S.step|0)/5))*2),v=v1*left;h.pwv.n=n;S.gold=(Number(S.gold)||0)+v*100;fx54('pwvein');try{save()}catch(e){}return say('เก็บหินวิญญาณ '+left+' สาย รวม '+priceTxt(v))}
+   const v1=Math.round(20000*Math.pow(2.2,Math.floor((S.step|0)/5))*2),v=v1*left;h.pwv.n=n;mny('pvein,'+(S.step|0)+','+left+','+dk,()=>{S.gold=(Number(S.gold)||0)+v*100});fx54('pwvein');try{save()}catch(e){}return say('เก็บหินวิญญาณ '+left+' สาย รวม '+priceTxt(v))}
   if(r==='pgard'){const l=cdLeft('pwgard',1800000);if(l)return say(a[1]+' สมุนไพรยังไม่โต เก็บได้อีกใน '+tm(l));const n=PWN(L),got={};
    for(let q=0;q<n;q++)for(let k2=1;k2<=6;k2++)(HERBT[k2]||[]).forEach(b=>{if(k2<5&&Math.random()<.5)return;const c=b[1]+Math.floor(Math.random()*7)+(k2===6?6:0);got[b[0]]=(got[b[0]]||0)+c});
    const lh=localHerbs(),lg={};for(let i=0;i<PWLH(L)&&lh.length;i++){const id=lh[Math.floor(Math.random()*lh.length)];lg[id]=(lg[id]||0)+1}
@@ -1806,8 +1806,8 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  /* รอบ 146 (ผู้บงการแจ้งว่าเดินไปตรงไหนก็มีแต่เหรียญทอง): เดิมของส่วนเพิ่มวางลงพื้นใต้เท้าเจ้า หลังจากตัวเก็บของอัตโนมัติ (autoLoot ใน kill) ทำงานไปแล้ว
     จึงค้างเป็นกองทุกครั้งที่มีอสูรตาย รวมถึงตัวที่สัตว์อสูรเดินเล่น ศิษย์ และผู้อาวุโสฆ่าที่ไหนก็ได้ในทุ่ง แก้: ส่วนเพิ่มเข้าตัวเจ้าโดยตรง จำนวนเท่าเดิม ไม่วางลงพื้นอีก */
  KILLH.push(m=>{if(!m||!m.pw||!MD[m.k])return;const d=MD[m.k],rr=a=>a[0]+Math.floor(Math.random()*(a[1]-a[0]+1)),okN=v=>Number.isFinite(v)&&v>0&&v<1e12;
-  const bx=Math.max(1,Math.round((+d.xp||0)*.5));S.exp+=bx;let sh=0;if(d.sh)sh=rr(d.sh);if(d.lo)sh=100*(Array.isArray(d.lo)?rr(d.lo):d.lo);sh=Math.round(sh*.5);if(okN(sh))S.gold=(Number(S.gold)||0)+sh;
-  const cr=COIN[m.k];if(cr){const c=Math.round(rr(cr)*.5);if(okN(c))S.coin=(Number(S.coin)||0)+c}(d.it||[]).forEach(i=>{if(I[i]&&Math.random()<.5)add(i,1)});PW.kb=(PW.kb|0)+1;PW.kx=(PW.kx|0)+bx});
+  const bx=Math.max(1,Math.round((+d.xp||0)*.5));S.exp+=bx;let sh=0;if(d.sh)sh=rr(d.sh);if(d.lo)sh=100*(Array.isArray(d.lo)?rr(d.lo):d.lo);sh=Math.round(sh*.5);if(okN(sh))mny('pwkg,'+m.k,()=>{S.gold=(Number(S.gold)||0)+sh});
+  const cr=COIN[m.k];if(cr){const c=Math.round(rr(cr)*.5);if(okN(c))mny('pwkc,'+m.k,()=>{S.coin=(Number(S.coin)||0)+c})}(d.it||[]).forEach(i=>{if(I[i]&&Math.random()<.5)add(i,1)});PW.kb=(PW.kb|0)+1;PW.kx=(PW.kx|0)+bx});
  /* รอบ 146: ตัวซ่อม กองของที่ค้างบนพื้นในโลกใบเล็กจากเซฟเก่า (ไม่ใช่ของที่เจ้าทิ้งเอง) เก็บเข้าตัวให้ครั้งเดียว ตรวจของด้วย takeGround เดิม ของเสียทิ้งพร้อมบันทึกบั๊ก */
  const pwLeft=()=>Array.isArray(S.ground)?S.ground.filter(a=>{if(!a||a.mine||!Number.isFinite(a.x)||!Number.isFinite(a.y))return false;const z=zoneAt(a.x,a.y);return !!z&&pwZ(z.id)}):[];PW.gleft=pwLeft;
  const pwSweep=()=>{try{PW.gswT=Date.now();if(!(S.hp>0))return 0;const L=pwLeft();if(!L.length)return 0;const c0=Number(S.coin)||0,g0=Number(S.gold)||0,o=[];let n=0,it=0;
@@ -1872,7 +1872,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   if(k==='ore'){const ck='pwore'+w.ai,l=cdLeft(ck,1200000);if(l)return say(w.n.replace(/ \(.*$/,'')+' เพิ่งขุดไป ขุดได้อีกใน '+tm(l));if(PA.busy)return;PA.busy=1;const x0=S.x,y0=S.y;
    fx54('pwmine');say('เหวี่ยงจอบขุดสายแร่วิญญาณ');setTimeout(()=>{PA.busy=0;try{if(!inFld2()||Math.hypot(S.x-x0,S.y-y0)>3)return say('เจ้าเดินออกจากสายแร่ ขุดไม่เสร็จ');if(cdLeft(ck,1200000))return;cdSet(ck);
      const t=pwTier(),L=OREQ[t].map(a=>{if(!I[a[0]])return '';const q=Math.round((a[1]+Math.floor(Math.random()*2))*1.5);add(a[0],q);return I[a[0]].n+' '+q}).filter(Boolean);
-     let x='';if(Math.random()<.35){const T2=STT[t],n=Math.max(1,Math.round(T2[1]*.45));S[T2[0]]=Math.max(0,Math.floor(Number(S[T2[0]])||0))+n;x=' และพบหินวิญญาณดิบ '+n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')}
+     let x='';if(Math.random()<.35){const T2=STT[t],n=Math.max(1,Math.round(T2[1]*.45));mny('pore,'+t,()=>{S[T2[0]]=Math.max(0,Math.floor(Number(S[T2[0]])||0))+n});x=' และพบหินวิญญาณดิบ '+n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')}
      try{save()}catch(e){}say('ขุดสายแร่วิญญาณได้ '+L.join(' ')+x)}catch(e){PA.err++}},1500);return}
   if(k==='fruit'){const ck='pwfru'+w.ai,l=cdLeft(ck,1800000);if(l)return say(w.n.replace(/ \(.*$/,'')+' ยังไม่ออกผล เก็บได้อีกใน '+tm(l));cdSet(ck);
    const v=Math.max(1,Math.round(medBase()*900*1.5));S.exp+=v;fx54('pwfruit');try{save()}catch(e){}return say('เด็ดผลวิญญาณสีทองกินทันที หวานชุ่มคอ ได้แต้มฝึกฝน '+F(v))}
@@ -1896,7 +1896,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  const gGive=(L,why)=>{const out=[];L.forEach(([id,q])=>{if(!(q>0))return;let ok=0;try{ok=typeof HOOK.pconGift==='function'?HOOK.pconGift(id,q,why):0}catch(e){PB.err++}if(ok&&I[id])out.push(I[id].n+' '+q)});return out};
  const giftOpen=()=>{if(S.pwg)return say('หีบของขวัญประจำวัน เจ้าของโลกใบเล็กเท่านั้นที่รับได้');const L=pwLv();if(!L)return say('ที่นี่ไม่ใช่โลกใบเล็กของเจ้า');const h=hm(),dk=dayKey();
    if(h.pwgift===dk)return say('วันนี้รับของขวัญประจำวันแล้ว พรุ่งนี้มารับใหม่');if(!window.__PCON)return say('ระบบของใช้ยังไม่พร้อม ลองใหม่อีกครั้ง');h.pwgift=dk;
-   const v=veinV()*2;S.gold=(Number(S.gold)||0)+v*100;const g=gGive([['cx2a',1],['cpot',2],['cfg15',1],['cfgsafe',L>=5?1:0],['crev',L>=9?1:0]],'gift');fx54('pwgift');try{save()}catch(e){}
+   const v=veinV()*2;mny('pgift,'+(S.step|0)+','+dk,()=>{S.gold=(Number(S.gold)||0)+v*100});const g=gGive([['cx2a',1],['cpot',2],['cfg15',1],['cfgsafe',L>=5?1:0],['crev',L>=9?1:0]],'gift');fx54('pwgift');try{save()}catch(e){}
    say('เปิดหีบของขวัญแล้ว ได้หินวิญญาณ '+priceTxt(v)+(g.length?' และ '+g.join(' '):''))};
  /* ราชันอสูร */
  /* รอบ 151 (ผู้บงการสั่ง): ราชันต้องเก่งกว่าบอสขั้นเดียวกับเจ้าของโลก ต้องระดมคนมาตี และได้ของเพียบ
@@ -1945,7 +1945,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    if(Object.keys(v).some(u=>v[u]&&+v[u].d>=8e8)){PB.done=bid;try{const ks=Object.keys(v).filter(u=>v[u]&&+v[u].d>=8e8),me=myUid();PB.doneBid=bid;PB.doneT=Math.min(...ks.map(u=>+v[u].t).filter(Number.isFinite))||null;PB.doneBy=ks.includes(me)?'เจ้า (ก่อนหน้านี้วันนี้)':'ผู้ฝึกตนคนอื่นในโลกนี้'}catch(e){PB.err++}bossHide(b);return}/* รอบ 150: จำเวลาและผู้ปราบจากบันทึกบนเซิร์ฟเวอร์ */
    if(!PB.chk){PB.chk=1;if(b.pwoff){b.pwoff=0;b.dead=Date.now()-3600000;b.hp=0;if(b.ai)b.ai.st='dead'}}}catch(e){PB.err++}};PB.tick=bossTick;
  setInterval(bossTick,2000);
- KILLH.push(m=>{try{if(!m||!m.pwb)return;PB.done=m.bid||PB.done;PB.doneT=Date.now();PB.doneBy='เจ้าและผู้ร่วมปราบ';const v=veinV()*3;S.gold=(Number(S.gold)||0)+v*100;const xe=Math.max(1,Math.round(medBase()*(1+PWB(curL()||1))*3600));S.exp+=xe;PB.xe=xe;
+ KILLH.push(m=>{try{if(!m||!m.pwb)return;PB.done=m.bid||PB.done;PB.doneT=Date.now();PB.doneBy='เจ้าและผู้ร่วมปราบ';const v=veinV()*3;mny('pboss,'+(S.step|0)+','+thDay(),()=>{S.gold=(Number(S.gold)||0)+v*100});const xe=Math.max(1,Math.round(medBase()*(1+PWB(curL()||1))*3600));S.exp+=xe;PB.xe=xe;
    {const bid=m.bid;setTimeout(async()=>{let j=0;try{if(window.__PRMBOSSJ)j=(await window.__PRMBOSSJ(bid))|0}catch(e){PB.err++}annKill(m,xe,v,g,j)},2500)}/* รอบ 147: รับหยกก่อน แล้วประกาศทั่วโลกพร้อมของที่ได้จริง */
    const g=gGive([['cx2a',1],['cfg15',1],['cpot',2],['crev',Math.random()<.25?1:0],['cfgsure',Math.random()<.1?1:0]],'boss');fx54('pwboss');try{save()}catch(e){}
    say('ปราบราชันอสูรแห่งโลกใบเล็กสำเร็จ ได้แต้มฝึกฝน '+F(xe)+' หินวิญญาณ '+priceTxt(v)+(g.length?' และ '+g.join(' '):'')+' ตัวใหม่มาพรุ่งนี้')}catch(e){PB.err++}});
@@ -2267,8 +2267,8 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  function pgMenu(k){const v=pg()[k],cp=pgCap(),N=PGN[k];if(v>=15)return say(N[0]+' ถึงชั้นสูงสุด 15 แล้ว');if(v>=cp)return say(N[0]+' ชั้น '+v+' ถึงเพดานแล้ว ทะลวงขั้นใหญ่ก่อนจึงฝึกต่อได้');
   const L=v+1,c=pgCost(L);menu(N[0]+' ชั้น '+v+' ไปชั้น '+L+' ใช้'+I[N[2]].n+' '+c.m+' ชิ้น มี '+cnt(N[2])+' ค่าใช้จ่าย '+priceTxt(c.fee),[{t:'เริ่มฝึก',a:1},{t:'ยกเลิก'}],{ent:x=>{if(!x.a){mode='play';return say('ยกเลิก')}
    if(cnt(N[2])<c.m){mode='play';return say(I[N[2]].n+'ไม่พอ ต้องใช้ '+c.m+' มี '+cnt(N[2]))}
-   payMenu(c.fee,N[0]+' ชั้น '+L,()=>{mode='play';mn=null;if(pg()[k]!==v||cnt(N[2])<c.m){try{giveChange9(c.fee,ST9.length)}catch(e){}return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าใช้จ่ายแล้ว')}
-    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+F(mhp())+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null})}})}
+   payMenu(c.fee,N[0]+' ชั้น '+L,()=>{mode='play';mn=null;if(pg()[k]!==v||cnt(N[2])<c.m){payBack(c.fee,'pg');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าใช้จ่ายแล้ว')}
+    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+F(mhp())+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null},'pg,'+k+','+L+','+S.step)}})}
  const ins=()=>{if(!S.ins||typeof S.ins!=='object'||Array.isArray(S.ins))S.ins={};return S.ins};
  const insCap=id=>5+etier(id),insLv=id=>{const v=Math.floor(+ins()[id]||0);return I[id]?Math.max(0,Math.min(insCap(id),v)):0};
  function insMenu(){const SL=[['wpn','อาวุธ',S.wpn],['arm','เกราะ',S.arm]].concat(ACSK.map(k=>[k,ACSL[k],accOf(k)])).filter(a=>a[2]&&I[a[2]]);
@@ -2276,9 +2276,9 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   menu('จารึกอักขระ เลือกอุปกรณ์ที่สวมอยู่',SL.map(a=>({t:a[1]+': '+shortN(a[2])+' อักขระชั้น '+insLv(a[2])+' จาก '+insCap(a[2]),id:a[2]})),{ent:x=>{const id=x.id,v=insLv(id);if(v>=insCap(id)){mode='play';return say(shortN(id)+' จารึกเต็มแล้ว')}
    const L=v+1,need=L*2,fee=Math.round(800*L*L*Math.pow(3,etier(id))),ch=Math.max(30,100-(L-1)*9);
    menu('จารึกชั้น '+L+' ลงบน '+shortN(id)+' ใช้หมึก '+need+' มี '+cnt('rink')+' ค่าจารึก '+priceTxt(fee)+' โอกาส '+ch+'% พลาดเสียหมึกและค่าจารึก',[{t:'เริ่มจารึก',a:1},{t:'ยกเลิก'}],{ent:y=>{if(!y.a){mode='play';return say('ยกเลิก')}if(cnt('rink')<need){mode='play';return say('หมึกอักขระวิญญาณไม่พอ')}
-    payMenu(fee,'ค่าจารึกอักขระ',()=>{mode='play';mn=null;if(insLv(id)!==v||cnt('rink')<need){try{giveChange9(fee,ST9.length)}catch(e){}return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าจารึกแล้ว')}remN('rink',need);
+    payMenu(fee,'ค่าจารึกอักขระ',()=>{mode='play';mn=null;if(insLv(id)!==v||cnt('rink')<need){payBack(fee,'ins');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าจารึกแล้ว')}remN('rink',need);
      if(Math.random()*100<ch){ins()[id]=L;try{save()}catch(e){}fx54('hmins');say('จารึกสำเร็จ '+shortN(id)+' อักขระชั้น '+L+' '+stTxt(id)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+defn())}
-     else{try{save()}catch(e){}fx54('hmfail');say('อักขระแตกกระจาย จารึกล้มเหลว '+shortN(id)+' ยังเป็นชั้น '+v)}},()=>{mode='play';mn=null})}})}})}
+     else{try{save()}catch(e){}fx54('hmfail');say('อักขระแตกกระจาย จารึกล้มเหลว '+shortN(id)+' ยังเป็นชั้น '+v)}},()=>{mode='play';mn=null},'ins,'+id+','+L)}})}})}
  /* ค่าพลัง: จารึกคูณค่าของชิ้นนั้น หลอมกายและจิตสัมผัสคูณค่ารวม ชุดสมบูรณ์ 8 ช่องหลอมถึงเกณฑ์ได้โบนัสชุด */
  /* รอบที่ 55: ค่าต้องเพิ่มขึ้นจริงเมื่ออัป จารึกแต่ละชั้นเพิ่มอย่างน้อย 60% ของค่าขั้นต่ำต่อชั้นของการหลอม (ของเกรดต่ำ 4% แทบไม่ขึ้น)
     หลอมกาย ชุดสมบูรณ์ ตาน้ำวิญญาณ และค่ายกลพิทักษ์ บวกป้องกันแบบตรง (fdB) ตามขั้นใหญ่ ทุกค่าเข้าไปในการคำนวณความเสียหายจริง (atk() และ defn() ที่ใช้ตอนตีและตอนโดนตี) */
@@ -2314,9 +2314,9 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  Object.assign(NPCDO,{home54:'ซื้อบ้านและถ้ำพำนัก ซื้อวัตถุดิบหลอมกาย ฝึกจิต และหมึกอักขระ (กด Enter คุย)',mj54:'พาเข้าดินแดนลับ ขายป้ายผ่านดินแดนลับ (กด Enter คุย)'});try{VD.npc_home54=.5;VD.npc_mj54=.5}catch(e){}
  function homeNpc(n){const t=hmT();menu(n.n,[{t:t?'เข้าบ้านของเจ้า '+HT[t].n:'ยังไม่มีบ้าน',a:'go'},{t:'ซื้อบ้านและถ้ำพำนัก 5 แบบ',a:'buy'},{t:'ซื้อวัตถุดิบหลอมกาย ฝึกจิต และหมึกอักขระ',a:'mat'},{t:'ฟังเส้นทางฝึกเพิ่มพลังของเจ้า',a:'pg'}],{ent:x=>{
   if(x.a==='go'){mode='play';mn=null;return goHome()}if(x.a==='pg'){mode='play';mn=null;return say(pgInfo())}
-  if(x.a==='mat')return menu('วัตถุดิบ',['bblood','soulc','rink','mjpass'].map(id=>({t:I[id].n+' ชิ้นละ '+priceTxt(I[id].p)+' มี '+cnt(id),id})),{ent:y=>ask('ซื้อ'+I[y.id].n+'กี่ชิ้น พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));if(!qOk(q)){mode='play';return say('ยกเลิก')}payMenu(I[y.id].p*q,I[y.id].n+' '+q+' ชิ้น',()=>{mode='play';mn=null;add(y.id,q);fx54('hmbuy');try{save()}catch(e){}say('ซื้อ'+I[y.id].n+' '+q+' ชิ้นแล้ว')},()=>{mode='play';mn=null})},{num:1})});
+  if(x.a==='mat')return menu('วัตถุดิบ',['bblood','soulc','rink','mjpass'].map(id=>({t:I[id].n+' ชิ้นละ '+priceTxt(I[id].p)+' มี '+cnt(id),id})),{ent:y=>ask('ซื้อ'+I[y.id].n+'กี่ชิ้น พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));if(!qOk(q)){mode='play';return say('ยกเลิก')}payMenu(I[y.id].p*q,I[y.id].n+' '+q+' ชิ้น',()=>{mode='play';mn=null;add(y.id,q);fx54('hmbuy');try{save()}catch(e){}say('ซื้อ'+I[y.id].n+' '+q+' ชิ้นแล้ว')},()=>{mode='play';mn=null},'shop,'+y.id+','+q)},{num:1})});
   menu('บ้านและถ้ำพำนัก',[1,2,3,4,5].map(k=>({t:HT[k].n+(cnt('hm_'+k)?' (มีแล้ว)':' ราคา '+priceTxt(HT[k].p))+' — '+HT[k].d+' ห้อง: '+HT[k].rooms.map(rmName).join(' '),k}))/* รอบที่ 62: ห้องมีเลขแปลงต่อท้าย (garden2 vein3) เดิมอ่าน RMN[r] ตรงๆ แล้วพัง เมนูซื้อบ้านเปิดไม่ขึ้น */,{ent:y=>{if(cnt('hm_'+y.k)){mode='play';return say('มี'+HT[y.k].n+'แล้ว')}
-   payMenu(HT[y.k].p,'โฉนด'+HT[y.k].n,()=>{mode='play';mn=null;if(cnt('hm_'+y.k)){try{giveChange9(HT[y.k].p,ST9.length)}catch(e){}return say('มีบ้านหลังนี้แล้ว คืนเงินแล้ว')}add('hm_'+y.k,1);fx54('hmbuy');try{save()}catch(e){}say('ได้รับโฉนด'+HT[y.k].n+'แล้ว ใช้จากกระเป๋าเพื่อเข้าบ้าน')},()=>{mode='play';mn=null})}})}})}
+   payMenu(HT[y.k].p,'โฉนด'+HT[y.k].n,()=>{mode='play';mn=null;if(cnt('hm_'+y.k)){payBack(HT[y.k].p,'house');return say('มีบ้านหลังนี้แล้ว คืนเงินแล้ว')}add('hm_'+y.k,1);fx54('hmbuy');try{save()}catch(e){}say('ได้รับโฉนด'+HT[y.k].n+'แล้ว ใช้จากกระเป๋าเพื่อเข้าบ้าน')},()=>{mode='play';mn=null},'house,'+y.k)}})}})}
  /* ---------- ดินแดนลับ (รอบที่ 55: เปิดทุก 5 ชั่วโมง นาน 1 ชั่วโมง ประกาศเสียงดังสนั่น ข้างในสู้ผู้เล่นได้เสมอ ปิดไม่ได้ ตายแล้วกลับเข้าใหม่ได้ฟรีจนกว่าจะปิด
     แต่ละแห่งมี 5 ย่านให้สำรวจ (เข้าย่านครั้งแรกของรอบได้แต้ม) จุดสมบัติ 15 จุด และแก่นดินแดนกลางดินแดน ของแต่ละแห่งต่างกัน) ---------- */
  const MJ=[null,
@@ -2394,7 +2394,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   else if(room){const gr=w.mjg2;P.forEach(l=>{o=o.concat(lootOne(t,l[0],gr+1))});o=o.concat(lootOne(t,'herb',gr));o=o.concat(lootOne(t,'pill',gr));if(gr>=3||Math.random()<.3*gr){add(MJ[t].u[0],gr>=3?2:1);o.push(shortN(MJ[t].u[0])+' '+(gr>=3?2:1))}if(gr>=2)try{if(Math.random()<.5*gr){add('ch'+(t-1),1);o.push(shortN('ch'+(t-1))+' 1')}}catch(e){}if(gr>=3&&Math.random()<.4)try{add('rc'+(t-1),1);o.push(shortN('rc'+(t-1))+' 1')}catch(e){}}
   else{P.forEach(l=>{o=o.concat(lootOne(t,l[0],1))});o=o.concat(lootOne(t,'herb',1));if(Math.random()<.25){add(MJ[t].u[0],1);o.push(shortN(MJ[t].u[0])+' 1')}}
   fx54(core?'mjcore':'mjgot');try{save()}catch(e){}const n=Object.keys(g.got).length;say((core?'เก็บแก่นดินแดนสำเร็จ ':'เก็บสมบัติ ')+'ได้ '+o.join(' ')+' เก็บแล้ว '+n+' จาก '+(16+MJR(t).length*2)+' จุด')}
- const bigBuy=(id,cap)=>ask('ซื้อ'+I[id].n+'กี่ชิ้น พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));if(!qOk(q)){mode='play';return say('ยกเลิก')}payMenu(I[id].p*q,I[id].n+' '+q+' ชิ้น',()=>{mode='play';mn=null;add(id,q);fx54('hmbuy');try{save()}catch(e){}say('ได้'+I[id].n+' '+q+' ชิ้นแล้ว')},()=>{mode='play';mn=null})},{num:1});
+ const bigBuy=(id,cap)=>ask('ซื้อ'+I[id].n+'กี่ชิ้น พิมพ์จำนวนเท่าไรก็ได้',v=>{const q=Math.floor(numIn(v));if(!qOk(q)){mode='play';return say('ยกเลิก')}payMenu(I[id].p*q,I[id].n+' '+q+' ชิ้น',()=>{mode='play';mn=null;add(id,q);fx54('hmbuy');try{save()}catch(e){}say('ได้'+I[id].n+' '+q+' ชิ้นแล้ว')},()=>{mode='play';mn=null},'shop,'+id+','+q)},{num:1});
  function mjNpc(n){menu(n.n+' '+mjStat(),[1,2,3,4,5].map(t=>({t:MJ[t].n+' ('+realmName(MJ[t].lo)+' ถึง'+realmName(MJ[t].hi)+') '+MJ[t].d+' ย่าน: '+MJ[t].ar.map(a=>a[0]).join(' ')+' สมบัติประจำดินแดน: '+MJ[t].u[1],tr:t})).concat([{t:'ซื้อป้ายผ่านดินแดนลับ แผ่นละ '+priceTxt(I.mjpass.p)+' มี '+cnt('mjpass'),buy:1},{t:'ฟังกติกาดินแดนลับ',rule:1}]),{ent:x=>{
   if(x.buy)return bigBuy('mjpass');if(x.rule)return readL('กติกาดินแดนลับ',[mjStat(),'เปิดทุก 5 ชั่วโมง ครั้งละ 1 ชั่วโมง มีเสียงประกาศทั้งเกม','ใช้ป้ายผ่าน 1 แผ่นต่อดินแดนต่อรอบ ตายแล้วกลับเข้าได้ฟรีจนกว่าจะปิด','ข้างในสู้กับผู้เล่นอื่นได้เสมอ','เข้าย่านใหม่ครั้งแรกได้แต้มสำรวจ จุดสมบัติเก็บได้จุดละครั้งต่อรอบ','แก่นดินแดนให้สมบัติมากที่สุด หมดเวลาถูกผลักออก']);
   mode='play';mn=null;mjEnter(x.tr)}})}/* รอบที่ 62: เดิมคีย์ t ซ้ำ ชื่อดินแดนลับกลายเป็นเลข 1 ถึง 5 */
@@ -2870,7 +2870,7 @@ try{(()=>{
  const st=()=>{let o=S.nl77;if(!o||typeof o!=='object'||Array.isArray(o))o=S.nl77={};['seen','v','q','tr','ore','done'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});return o};
  const sv=()=>{try{save()}catch(e){}};
  const R3=m=>R[Math.max(0,Math.min(R.length-1,m))][3];
- const giveSt=(t,mul)=>{const T2=[['sm',10],['sm',60],['sh',3],['sh',15],['sh',60],['sh',240]][Math.max(0,Math.min(5,t))];const n=Math.max(1,Math.round(T2[1]*mul));S[T2[0]]=(S[T2[0]]||0)+n;return n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')};
+ const giveSt=(t,mul)=>{const T2=[['sm',10],['sm',60],['sh',3],['sh',15],['sh',60],['sh',240]][Math.max(0,Math.min(5,t))];const n=Math.max(1,Math.round(T2[1]*mul));mny('gst,'+Math.max(0,Math.min(5,t))+','+mul,()=>{S[T2[0]]=(S[T2[0]]||0)+n});return n+' '+(T2[0]==='sm'?'หินกลาง':'หินสูง')};
  const gainXp=v=>{v=Math.max(0,Math.round(v));S.exp+=v;return F(v)};
  /* ---------- เข้าสถานที่ครั้งแรก จุดชมวิว และสมบัติซ่อน ---------- */
  let lastZ='';
@@ -2933,7 +2933,7 @@ try{(()=>{
  NPC7.nlquest=n=>questMenu(n);
  NPC7.nlinn=n=>{const L=(typeof FOODS18!=='undefined'?FOODS18:[]).filter(id=>I[id]&&I[id].cp).map(id=>({t:'สั่ง'+I[id].n+' ราคา '+F(I[id].cp)+' เหรียญทอง',id}));L.push({t:'พักฟื้นในห้องพัก ฟื้นเลือดและลมปราณเต็ม ราคา 200 เหรียญทอง',rest:1});
   menu(n.n+' (มีเหรียญทอง '+F(Math.floor(+S.coin||0))+')',L,{ent:x=>{mode='play';mn=null;const c=x.rest?200:I[x.id].cp;if(Math.floor(+S.coin||0)<c)return say('เหรียญทองไม่พอ ต้องใช้ '+F(c));
-   S.coin-=c;fx('nlinn');if(x.rest){S.hp=mhp();S.qi=mqi();sv();return say('พักในห้องพักโรงเตี๊ยม เลือดและลมปราณเต็มแล้ว')}T(1200,()=>{add(x.id,1);try{eatFood(x.id)}catch(e){}})}})};
+   mny('inn,'+(x.rest?'rest':x.id),()=>{S.coin-=c});fx('nlinn');if(x.rest){S.hp=mhp();S.qi=mqi();sv();return say('พักในห้องพักโรงเตี๊ยม เลือดและลมปราณเต็มแล้ว')}T(1200,()=>{add(x.id,1);try{eatFood(x.id)}catch(e){}})}})};
  /* ---------- เรือเหาะ: เดินทางไกลข้ามทะเลและฉีกมิติ ----------
     เวลา (เรือระดับสูงสุด): ทวีปรอบนอกกับดินแดนใจกลาง 5 นาที ระหว่างสถานที่ในดินแดนใจกลาง 2 ถึง 5 นาทีตามระยะ เรือระดับสูง กลาง ต่ำ ช้าลงเป็น 6/5 8/5 และ 10/5 เท่า
     เผาหินวิญญาณในเรือตามเวลาเดินทางจริง (อัตรา burn ต่อวินาที) ฉีกมิติจ่าย 10 หินสุดยอดต่อครั้ง สุดยอด 4 ครั้งถึง สูง 7 กลาง 13 ต่ำ 25 โอกาสพลาด 0 10 25 40 เปอร์เซ็นต์ */
@@ -2973,7 +2973,7 @@ try{(()=>{
   if(r<.18){c=sea?'nlwave':'nlstorm';v.end+=20000;m=sea?'น้ำวนยักษ์ก่อตัวกลางทะเลข้างหน้า คลื่นสูงซัดกราบเรือ เรือต้องอ้อมไกล ช้าลง 20 วินาที':'พายุฟ้าคะนองขวางทาง สายฟ้าแลบรอบเรือ เรือต้องลดเพดานบิน ช้าลง 20 วินาที'}
   else if(r<.34){c=sea?'nlquake':'nlstorm';v.end+=15000;m=sea?'ภูเขาไฟใต้ทะเลระเบิด น้ำเดือดพลุ่งขึ้นเป็นภูเขาน้ำ เรือต้องเลี่ยง ช้าลง 15 วินาที':'ลมกรรโชกปะทะหัวเรือ เรือต้องฝ่าลม ช้าลง 15 วินาที'}
   else if(r<.56){c='nlram';const w=v.t>=2;if(!w)hurt(.1);m=sea?'อสูรทะเลขนาดใหญ่พุ่งชนท้องเรือ':'อสูรนกตัวใหญ่โฉบชนกราบเรือ';m+=w?' ค่ายกลป้องกันเรือรับแรงไว้ได้ เรือสั่นแต่ไม่เป็นไร':' เรือลำนี้ไม่มีค่ายกลป้องกัน เจ้าล้มกระแทกพื้นเรือ เสียเลือด 10 เปอร์เซ็นต์'}
-  else if(r<.78){c='nlpir';hurt(.12);const ck='nlm'+String(Math.min(59,S.step|0)).padStart(2,'0'),cc=COIN[ck]||[50,100],g=Math.max(20,Math.round((cc[0]+cc[1])*1.5));S.coin=Math.floor(+S.coin||0)+g;m='เรือโจรเซียนเทียบกราบ โจรกระโดดขึ้นดาดฟ้าตะโกนลั่น ดาบฟันโดนเกราะของเจ้า เสียเลือด 12 เปอร์เซ็นต์ เจ้าเตะโจรตกเรือไปทีละคน ได้ถุงเงินที่โจรทำตก '+F(g)+' เหรียญทอง'}
+  else if(r<.78){c='nlpir';hurt(.12);const ck='nlm'+String(Math.min(59,S.step|0)).padStart(2,'0'),cc=COIN[ck]||[50,100],g=Math.max(20,Math.round((cc[0]+cc[1])*1.5));mny('pir,'+Math.min(59,S.step|0),()=>{S.coin=Math.floor(+S.coin||0)+g});m='เรือโจรเซียนเทียบกราบ โจรกระโดดขึ้นดาดฟ้าตะโกนลั่น ดาบฟันโดนเกราะของเจ้า เสียเลือด 12 เปอร์เซ็นต์ เจ้าเตะโจรตกเรือไปทีละคน ได้ถุงเงินที่โจรทำตก '+F(g)+' เหรียญทอง'}
   else{c='nlwreck';const s=giveSt(Math.min(5,Math.floor(S.step/10)),.2);m=(sea?'พบเศษเรืออับปางลอยน้ำ ':'พบซากเรือเหาะลอยค้างกลางเมฆ ')+'เกี่ยวหีบเล็กขึ้นมาได้ ข้างในมี '+s}
   fx(c);say(m)}
  setInterval(()=>{try{const v=S.voy77;if(!v)return;const now=Date.now();if(!Number.isFinite(v.end)||!I[v.id]){delete S.voy77;try{window.__SHTRVSET&&window.__SHTRVSET(0)}catch(e){}return}
@@ -2987,7 +2987,7 @@ try{(()=>{
  function tear(){const v=S.voy77;if(!v)return;if(NL.busy)return say('กำลังฉีกมิติอยู่');const pv=mn;
   payMenu(TEARC,'ค่าฉีกมิติ',()=>{mode='play';mn=null;const w=S.voy77;if(!w)return;NL.busy=1;NL.tear++;const ok=Math.random()>=TEARF[w.t];fx(ok?'nltear':'nltearx');say('ฉีกมิติข้างหน้าแล้ว');
    T(1600,()=>{NL.busy=0;const u=S.voy77;if(!u)return;if(!ok)return say('ฉีกมิติไม่ติด เสียหินสุดยอดเปล่า โอกาสพลาด '+Math.round(TEARF[u.t]*100)+'%');
-    u.end-=Math.round(u.tot/TEARN[u.t]*1000);const left=Math.ceil((u.end-Date.now())/1000);sv();if(left<=3){say('เรือพุ่งผ่านรอยฉีกมิติ โผล่เหนือ '+u.to.n);return T(800,arrive)}say('เรือพุ่งผ่านรอยฉีกมิติ ย่นทางไปได้ อีก '+tvT(left)+' ถึง '+u.to.n)})},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null})}
+    u.end-=Math.round(u.tot/TEARN[u.t]*1000);const left=Math.ceil((u.end-Date.now())/1000);sv();if(left<=3){say('เรือพุ่งผ่านรอยฉีกมิติ โผล่เหนือ '+u.to.n);return T(800,arrive)}say('เรือพุ่งผ่านรอยฉีกมิติ ย่นทางไปได้ อีก '+tvT(left)+' ถึง '+u.to.n)})},()=>{if(mode==='menu'&&mn&&/^ชำระค่า/.test(mn.t))return;mode='play';mn=null},'tear')}
  function useTal(id){const u=S.voy77;if(!u)return say('ใช้ได้เฉพาะตอนเรือเดินทางไกล');if(!remN(id,1))return say('ไม่มียันต์แผ่นนี้แล้ว');const pc=id==='nltal2'?.25:.1;u.end-=Math.round(u.tot*pc*1000);sv();const left=Math.ceil((u.end-Date.now())/1000);
   if(left<=3){say('ยันต์ทำงาน ลมปราณห่อเรือพุ่งไปข้างหน้า โผล่เหนือ '+u.to.n);return T(800,arrive)}say('ยันต์ทำงาน ย่นทางไป '+Math.round(pc*100)+'% อีก '+tvT(left)+' ถึง '+u.to.n)}
  NL.voyMenu=voyMenu;NL.tear=tear;NL.useTal=useTal;/* รอบ 236: ไม่เปิด voyEvent ออกหน้าต่างแล้ว (เรียกจากคอนโซลซ้ำๆ เพื่อเก็บเหรียญจากเหตุการณ์กลางทางได้) ใช้ภายในบล็อกนี้ที่เดียว */
@@ -3041,7 +3041,7 @@ try{(()=>{
   menu(n.n,L,{ent:x=>{if(cnt9('nlcore'+x.g)<5)return say('แก่นอสูรขั้นที่ '+x.g+' ไม่พอ ต้องใช้ 5 ก้อน มี '+cnt9('nlcore'+x.g));if(!remN('nlcore'+x.g,5))return say('แก่นอสูรไม่พอ');add('nlcore'+(x.g+1),1);sv();say('สร้าง แก่นอสูรขั้นที่ '+(x.g+1)+' สำเร็จ เหลือแก่นอสูรขั้นที่ '+x.g+' '+cnt9('nlcore'+x.g)+' ก้อน')}})};
  NPC7.nlbuy=n=>{const L=[];for(let m=0;m<60;m++){const id='nlt'+String(m).padStart(2,'0');const q=cnt9(id);if(q>0){const pr=TRP[Math.floor(m/10)];L.push({t:'ขาย'+I[id].n+' 1 ชิ้น ได้ '+pr[1]+' '+STN[pr[0]]+' (มี '+q+' ชิ้น)',id,pr})}}
   if(!L.length){mode='play';mn=null;return say(n.n+' รับซื้อของวิเศษจากบอสประจำถิ่น เจ้ายังไม่มี')}
-  menu(n.n,L,{ent:x=>{if(!remN(x.id,1))return say('ไม่มีชิ้นนี้แล้ว');S[x.pr[0]]=(S[x.pr[0]]||0)+x.pr[1];sv();say('ขายแล้ว '+I[x.id].n+' ได้ '+x.pr[1]+' '+STN[x.pr[0]]+' เหลือ '+cnt9(x.id)+' ชิ้น')}})};
+  menu(n.n,L,{ent:x=>{if(!remN(x.id,1))return say('ไม่มีชิ้นนี้แล้ว');mny('strp,'+x.id,()=>{S[x.pr[0]]=(S[x.pr[0]]||0)+x.pr[1]});sv();say('ขายแล้ว '+I[x.id].n+' ได้ '+x.pr[1]+' '+STN[x.pr[0]]+' เหลือ '+cnt9(x.id)+' ชิ้น')}})};
  Object.assign(NPCDO,{nlrefine:'หลอมแก่นอสูร 5 ก้อนเป็นขั้นสูงขึ้น 1 ก้อน',nlbuy:'รับซื้อของวิเศษจากบอสประจำถิ่น จ่ายเป็นหินวิญญาณ'});VD.npc_nlrefine=.5;VD.npc_nlbuy=.5;
  {const so=PM.nlc_soul,de=PM.nlc_devil;if(so){const a=arrOf(so);npc({z:so.id,n:'โรงหลอมวิญญาณ เตาหลอมแก่นอสูรเมืองวิญญาณหลอม',x:a[0]+48,y:a[1]+16,npc:'nlrefine'})}if(de){const a=arrOf(de);npc({z:de.id,n:'ร้านรับซื้อของวิเศษ ตลาดมืดเมืองกบฏมาร',x:a[0]+48,y:a[1]+16,npc:'nlbuy'})}}
  /* ประตูดินแดนลับและสงครามสำนักในทุกเมือง (เข้าได้จากดินแดนใจกลางเลย ออกมากลับมาที่เดิม) */
@@ -3748,8 +3748,8 @@ try{(()=>{
    conf('ฉีกมิติไป'+d.t.split(' ')[0]+' '+c.n+' ใช้แต้มฝึกฝน '+F(xp)+' หินวิญญาณ '+priceFull(c.sh*10000)+' และปราณ 60 เปอร์เซ็นต์ ยืนนิ่ง '+c.w+' วินาที ขยับแล้วรอยแยกปิด ปราณที่ใช้ไปเสียเปล่า หลังฉีก 10 นาทีปราณฟื้นช้าลงเหลือหนึ่งในสี่ '+(k==='far'?'เสี่ยงใบมีดมิติ '+Math.round(blade(k,grpP())*100)+'% ยิ่งพลังรวมสูงยิ่งปลอดภัย':'เสี่ยงใบมีดมิติ '+Math.round(c.bl*100)+'%')+' ใบมีดมิติฉีกเลือด 25 ถึง 80 เปอร์เซ็นต์ เลือดไม่พอร่างขาดตาย',()=>vtPay(d,k))}})};
  /* รอบ 86 แก้บัค: เดิมเช็กหินด้วย S.sh|0 คนที่มีหินสูงเกิน 2 พันล้านก้อนกลายเป็นติดลบ และจ่ายได้แค่หินสูง แก้ให้จ่ายผ่านเมนูชำระเงินของเกม เลือกหินระดับไหนก็ได้หรือรวมหลายระดับ มีทอน */
  const chk=(k)=>{const w=why();if(w)return w;const xp=xpC(k);if(!(S.qi>=mqi()*.6))return 'ปราณไม่พอ ฉีกมิติต้องใช้ปราณ 60 เปอร์เซ็นต์ ตอนนี้ '+Math.round(S.qi/mqi()*100)+'%';if((+S.exp||0)<xp)return 'แต้มฝึกฝนไม่พอ ต้องใช้ '+F(xp);if(k==='far'&&grpP().p<PTH)return 'พลังโจมตีรวมยังไม่ถึง 1,000 ล้าน';return ''};
- const vtPay=(d,k)=>{const w=chk(k);if(w)return say(w);payMenu(K[k].sh*10000,'ฉีกมิติไป'+d.t.split(' ')[0],()=>vtStart(d,k,1),()=>{if(mode==='menu'){mode='play';mn=null}})};
- const vtStart=(d,k,paid)=>{const w=chk(k);if(w){if(paid){try{giveChange9(K[k].sh*10000,ST9.length)}catch(e){}}return say(w+(paid?' คืนหินวิญญาณให้แล้ว':''))}const c=K[k],xp=xpC(k);
+ const vtPay=(d,k)=>{const w=chk(k);if(w)return say(w);payMenu(K[k].sh*10000,'ฉีกมิติไป'+d.t.split(' ')[0],()=>vtStart(d,k,1),()=>{if(mode==='menu'){mode='play';mn=null}},'vt,'+k)};
+ const vtStart=(d,k,paid)=>{const w=chk(k);if(w){if(paid)payBack(K[k].sh*10000,'vt');return say(w+(paid?' คืนหินวิญญาณให้แล้ว':''))}const c=K[k],xp=xpC(k);
   S.exp=Math.floor(+S.exp-xp);S.qi=Math.max(0,S.qi-mqi()*.6);S.vt85q=Date.now()+600000;sv();const z=zoneAt(S.x,S.y);
   Object.assign(VT,{on:1,t1:Date.now()+c.w*1000,d,k,x:S.x,y:S.y,z:z.id,nx:0,g:1});VT.n++;fx('vt85c');
   say('ฉีกมิติไป'+d.t.split(' ')[0]+' ยืนนิ่ง '+c.w+' วินาที'+(k==='far'?' ผู้ร่วมฉีกต้องยืนใกล้':''))};
@@ -4290,7 +4290,7 @@ try{(()=>{
   menu(c.n,it,{ent:x=>{if(x.cl)return close();if(x.i)return say(x.t);if(x.sp||x.bt)return typeof duel106==='function'?(x.sp?duel106(n):betMenu106(n)):say('ตอนนี้ยังประลองไม่ได้');if(x.bf)return benefitMenu(()=>headMenu(n));
    if(x.hp)return readL('ผู้รับเชิญทำอะไรได้บ้าง',['รับภารกิจที่หอภารกิจวันละ 3 ถึง 5 ข้อตามตำแหน่ง ได้ชื่อเสียงและแต้มสำนัก','แลกแต้มที่คลังสมบัติสำนัก โอสถ ศาสตรา เกราะ เครื่องประดับ วัตถุดิบ ของหายาก','นั่งสมาธิที่'+c.med+'ได้วันละครั้ง','ผู้อาวุโสรับเชิญขึ้นไปรับเบี้ยหวัดได้ทุกวัน','อ่านเรื่องของสำนักที่หอคัมภีร์','ชื่อเสียงจากทุกสำนักรวมกันได้ยศที่พระราชวังศักดิ์สิทธิ์จูเชว่']);
    const q=norm();
-   if(x.pay){const k2=rk(c),p=RKPAY[k2];if(!q.j[c.id]||!p)return say('ตำแหน่งนี้ยังไม่มีเบี้ยหวัด');if(q.hs[c.id]===dayKey())return say('วันนี้รับเบี้ยหวัดของ'+c.n+'แล้ว');q.hs[c.id]=dayKey();S.sm=(S.sm||0)+p[0];S.sh=(S.sh||0)+p[1];sv();sfx('buy');say('รับเบี้ยหวัด'+RK[k2][1]+' หินกลาง '+p[0]+' หินสูง '+p[1]);return close()}
+   if(x.pay){const k2=rk(c),p=RKPAY[k2];if(!q.j[c.id]||!p)return say('ตำแหน่งนี้ยังไม่มีเบี้ยหวัด');if(q.hs[c.id]===dayKey())return say('วันนี้รับเบี้ยหวัดของ'+c.n+'แล้ว');q.hs[c.id]=dayKey();mny('rkp,'+k2+','+c.id+','+q.hs[c.id],()=>{S.sm=(S.sm||0)+p[0];S.sh=(S.sh||0)+p[1]});sv();sfx('buy');say('รับเบี้ยหวัด'+RK[k2][1]+' หินกลาง '+p[0]+' หินสูง '+p[1]);return close()}
    if(x.jn){if(q.j[c.id])return say('เจ้าเป็นผู้รับเชิญอยู่แล้ว');if(c.foe&&q.j[c.foe])return say(c.hd+' เจ้าเป็นผู้รับเชิญของ'+CSM[c.foe].n+'อยู่ ต้องสละที่นั่นก่อน');
     return conf('ยืนยันเป็นผู้รับเชิญของ'+c.n,()=>{const q2=norm();if(q2.j[c.id])return;if(c.foe&&q2.j[c.foe])return say('ต้องสละตำแหน่งที่'+CSM[c.foe].n+'ก่อน');q2.j[c.id]=1;sv();sfx('levelup');say('เป็นผู้รับเชิญของ'+c.n+'แล้ว รับภารกิจได้ที่หอภารกิจ');close()})}
    if(x.lv)return conf('ยืนยันสละตำแหน่งผู้รับเชิญของ'+c.n,()=>{norm().j[c.id]=0;sv();say('สละตำแหน่งผู้รับเชิญของ'+c.n+'แล้ว');close()})}})}
@@ -4300,7 +4300,7 @@ try{(()=>{
   menu('หอภารกิจ'+c.n+' ส่งแล้ว '+t.done.length+' จาก '+t.L.length+' รางวัลคูณ '+mul.toFixed(2),it,{ent:x=>{if(x.cl)return close();if(x.x)return say(x.t);
    const t2=tasksOf(c),q=t2.L[x.i];if(!q)return say('ภารกิจนี้หมดอายุแล้ว เปิดหอภารกิจใหม่');if(t2.done.includes(x.i))return say('ส่งภารกิจนี้ไปแล้ววันนี้');
    if(cnt(q.id)<q.q)return say('ของไม่พอ ต้องมี'+I[q.id].n+' '+q.q+' ชิ้น ตอนนี้มี '+cnt(q.id));
-   const m=taskMul(c),r=Math.round(q.r*m);remN(q.id,q.q);t2.done.push(x.i);const up=gainRep(c,r),xp=rwXp(.01*m),sm=Math.round((10+step())*m);S.exp+=xp;S.sm=(S.sm||0)+sm;bump('tn');sv();sfx('buy');
+   const m=taskMul(c),r=Math.round(q.r*m);remN(q.id,q.q);t2.done.push(x.i);const up=gainRep(c,r),xp=rwXp(.01*m),sm=Math.round((10+step())*m);S.exp+=xp;mny('cst,'+step()+','+Math.round(m*1000),()=>{S.sm=(S.sm||0)+sm});bump('tn');sv();sfx('buy');
    say('ส่งภารกิจแล้ว ได้ชื่อเสียงและแต้มสำนัก '+r+' แต้มฝึกฝน '+F(xp)+' หินกลาง '+sm+up);close()}})}
  const costOf=(c,a)=>Math.max(1,Math.round(a[1]*(100-DISC[rk(c)])/100));
  function shopMenu(n){const c=CSM[n.cs];if(!c||needGuest(c))return;const C=stock(c),o=norm(),k=rk(c);
@@ -4336,7 +4336,7 @@ try{(()=>{
   menu('ทะเบียนยศราชสำนัก',it,{ent:x=>{if(x.cl)return close();if(x.i)return say(x.t);if(x.ds)return dspMenu();if(x.bf)return benefitMenu(()=>palReg(n));
    if(x.ep){const q=norm();return menu('ฉายาทั้งหมด',EP.map(e=>({t:(epHas(e[0])?'ได้แล้ว ':'ยังไม่ได้ ')+e[1]+(e[0]==='g4'?'':' ทำแล้ว '+q.c[e[2]]+' จาก '+e[3])+' ผล '+e[4]})).concat([{t:'กลับ',bk:1}]),{ent:y=>{if(y.bk)return palReg(n);say(y.t)}})}
    const q=norm(),t2=titleOf();if(!t2)return say('ยังไม่มียศ สร้างชื่อเสียงกับสำนักใหญ่ก่อน');if(q.st===dayKey())return say('วันนี้รับเบี้ยหวัดแล้ว');
-   q.st=dayKey();S.sm=(S.sm||0)+30*t2;S.sh=(S.sh||0)+t2;sv();sfx('buy');say('รับเบี้ยหวัดยศ'+TT[t2][1]+' หินกลาง '+(30*t2)+' หินสูง '+t2);close()}})}
+   q.st=dayKey();mny('ttp,'+t2+','+q.st,()=>{S.sm=(S.sm||0)+30*t2;S.sh=(S.sh||0)+t2});sv();sfx('buy');say('รับเบี้ยหวัดยศ'+TT[t2][1]+' หินกลาง '+(30*t2)+' หินสูง '+t2);close()}})}
  const PCAT={pill:'โอสถ',arm:'ชุดเกราะ',acc:'เครื่องประดับ',rare:'ของหายาก'};
  function palTreas(n){const C=pstock(),o=norm(),t=titleOf();const it=Object.keys(C).filter(k=>C[k].length).map(k=>({t:'หมวด'+PCAT[k]+' '+C[k].length+' อย่าง',cat:k}));it.push({t:'ปิด',cl:1});
   menu('หอสมบัติราชวงศ์ แต้มราชสำนัก '+F(o.pp)+' ยศ '+(TT[t][1]||'ยังไม่มียศ')+(t?' ลดราคาร้อยละ '+3*t:''),it,{ent:x=>{if(x.cl)return close();palCat(n,x.cat)}})}
@@ -4359,7 +4359,7 @@ try{(()=>{
  function seal(n){const o=norm(),d=dayKey();if(o.sl.d!==d)o.sl={d,i:[]};const i=n.si|0;if(o.sl.i.includes(i))return say(SLN[i]+' เจ้าเสริมแล้ววันนี้ เสริมแล้ว '+o.sl.i.length+' จาก 4 ศิลา');
   if(!has('nlcore10'))return say('ศิลาผนึกยังรับแก่นอสูรไม่ได้');if(cnt('nlcore10')<2)return say('ต้องใช้'+I.nlcore10.n+' 2 ชิ้น ถ่ายปราณเข้าศิลาผนึก มี '+cnt('nlcore10'));const pg=epHas('sl')?22:15;
   conf('ใช้'+I.nlcore10.n+' 2 ชิ้น เสริม'+SLN[i]+' ได้แต้มราชสำนัก '+pg+' ชื่อเสียง 20 กับทุกสำนักที่เป็นผู้รับเชิญ และหินสูง 2',()=>{const q=norm();if(q.sl.d!==dayKey())q.sl={d:dayKey(),i:[]};if(q.sl.i.includes(i)||cnt('nlcore10')<2)return;
-   remN('nlcore10',2);q.sl.i.push(i);q.pp=Math.min(1e9,q.pp+(epHas('sl')?22:15));guests().forEach(c=>gainRep(c,20));S.sh=(S.sh||0)+2;bump('sl');sv();sfx('levelup');say('เสริม'+SLN[i]+'แล้ว วันนี้ '+q.sl.i.length+' จาก 4 ศิลา รวมทั้งหมด '+q.c.sl+' ครั้ง');close()})}
+   remN('nlcore10',2);q.sl.i.push(i);q.pp=Math.min(1e9,q.pp+(epHas('sl')?22:15));guests().forEach(c=>gainRep(c,20));mny('seal,'+q.sl.d,()=>{S.sh=(S.sh||0)+2});bump('sl');sv();sfx('levelup');say('เสริม'+SLN[i]+'แล้ว วันนี้ '+q.sl.i.length+' จาก 4 ศิลา รวมทั้งหมด '+q.c.sl+' ครั้ง');close()})}
  /* ----- ร้านโอสถประจำถิ่นในแผนที่ป่า: ขายโอสถดินแดนใจกลางที่ตรงกับระดับของถิ่น (เดิมขายโอสถทวีปรอบนอกซึ่งใช้ไม่ได้จริงในขั้นสูง) ----- */
  const MJ=(typeof MAJOR!=='undefined'&&Array.isArray(MAJOR))?MAJOR:['หลอมรวมลมปราณ','สร้างรากฐาน','แก่นทองคำ','วิญญาณแรกเริ่ม','เทพแปลงกาย','หลอมความว่างเปล่า'];
  const wildShop=p=>{const tz=Math.max(0,Math.min(5,Math.floor((p.min-4)/10))),L=[];[tz,tz-1].forEach(t=>{if(t>=0)['nlhp'+t,'nlqp'+t].forEach(id=>{if(has(id))L.push(id)})});return{key:'nlz_'+p.id,tier:Math.max(0,Math.min(5,Math.floor(p.min/10))),list:L}};
@@ -4391,7 +4391,7 @@ try{(()=>{
   it.push({t:'ขอประลองฝีมือ (ไม่เอาชีวิต)',sp:1},{t:'ท้าศึกเดิมพันเงิน',bt:1},{t:'ปิด',cl:1});/* รอบ 111: ผู้ยิ่งใหญ่ประลองได้ ผู้ปกครองดาวรับคำท้าเฉพาะผู้มียศท่านโหวขึ้นไป */
   menu(g.n.replace(/ \(.*\)$/,''),it,{ent:x=>{if(x.cl)return close();if(x.i)return say(x.t);
    if(x.sp||x.bt){if(g.k==='palking'&&titleOf()<5)return say('ผู้มียศต่ำกว่าท่านโหวขอประลองกับผู้ปกครองดาวไม่ได้');return typeof duel106==='function'?(x.sp?duel106(n):betMenu106(n)):say('ตอนนี้ยังประลองไม่ได้')}
-   if(x.au){const q=norm(),t=titleOf();if(t<5)return say('ต้องมียศท่านโหวขึ้นไป');if(q.au===dayKey())return say('วันนี้เจ้าเข้าเฝ้าแล้ว');q.au=dayKey();const xp=rwXp(.04);S.exp+=xp;S.sh=(S.sh||0)+5;sv();sfx('levelup');say('จูเชว่ผู้ปกครองดาวพระราชทานพร ได้แต้มฝึกฝน '+F(xp)+' และหินสูง 5');return close()}}})}
+   if(x.au){const q=norm(),t=titleOf();if(t<5)return say('ต้องมียศท่านโหวขึ้นไป');if(q.au===dayKey())return say('วันนี้เจ้าเข้าเฝ้าแล้ว');q.au=dayKey();const xp=rwXp(.04);S.exp+=xp;mny('aud,'+q.au,()=>{S.sh=(S.sh||0)+5});sv();sfx('levelup');say('จูเชว่ผู้ปกครองดาวพระราชทานพร ได้แต้มฝึกฝน '+F(xp)+' และหินสูง 5');return close()}}})}
  GR.forEach(g=>{NPC7[g.k]=grMenu;try{NPCDO[g.k]='ฟังเรื่องของสถานที่และผู้ยิ่งใหญ่ที่นี่';if(VD['npc_'+g.k]==null)VD['npc_'+g.k]=.5}catch(e){}});
  const build2=()=>{let n=buildLords();GR.forEach(g=>{if(!NL.PM[g.z])return;if(!W.some(w=>(w.hz||w.z)===g.z&&w.npc===g.k)){const R0=rmOf(g.z,g.k);const p=R0?[R0.X+20,R0.Y+4]:PT(g.z,g.i,g.z==='nl60'?-40:-24);put({z:R0?R0.id:g.z,hz:g.z,n:g.n,x:p[0],y:p[1],npc:g.k,cs100:1});n++}});return n+buildEld()};
  /* ----- รอบ 103: คู่มือทุกระบบใหม่ (เมนูคู่มือ กด U) ----- */
@@ -4609,10 +4609,10 @@ try{(()=>{
  function dlEnd(win,why){const m=DL.m;if(!m)return;const D=m.duel;DL.m=null;clearInterval(DL.iv);DL.iv=0;DB106=0;
   try{m.dead=Date.now();const i=MS.indexOf(m);if(i>=0)MS.splice(i,1)}catch(e){}try{delete MD[DLK];delete MRM[DLK]}catch(e){}try{if(target===m)target=null}catch(e){}
   const P=NPD(),N=D.N,amt=D.amt,k=D.k,sec=Math.round((Date.now()-D.t0)/1000);
-  if(win){P.w++;let t='เจ้าชนะ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){S.coin=Math.floor(+S.coin||0)+amt;P.g[k]=(P.g[k]||0)+amt;t+=' ได้เงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
+  if(win){P.w++;let t='เจ้าชนะ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){mny('duel,w,'+amt,()=>{S.coin=Math.floor(+S.coin||0)+amt});P.g[k]=(P.g[k]||0)+amt;t+=' ได้เงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
    if(D.st>=step()-4){const xp=Math.round(RAT(Math.min(R.length-1,D.st))[3]*.03);if(xp>0){S.exp+=xp;t+=' ได้แต้มฝึกฝน '+F106(xp)}}else t+=' ฝีมือเขาต่ำกว่าเจ้ามาก เจ้าไม่ได้เรียนรู้อะไรเพิ่ม';
    const A0=D.p5[2],N0=D.p5[3];try{sfx('capwin')}catch(e){}say(t+' '+N+(N0>.7?' กำหมัดแน่น ครั้งหน้าข้าไม่แพ้แน่':A0>.6?' ประสานมือยอมรับ ฝีมือท่านยอดเยี่ยมจริง':' ถอนหายใจ ยอมรับความพ่ายแพ้'))}
-  else{P.l++;let t='เจ้าแพ้ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){S.coin=Math.max(0,Math.floor(+S.coin||0)-amt);P.g[k]=(P.g[k]||0)-amt;t+=' เสียเงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
+  else{P.l++;let t='เจ้าแพ้ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){mny('duel,l,'+amt,()=>{S.coin=Math.max(0,Math.floor(+S.coin||0)-amt)});P.g[k]=(P.g[k]||0)-amt;t+=' เสียเงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
    try{sfx('caplose')}catch(e){}say(t+' '+N+' เจ้าเหลือเลือด '+F106(S.hp))}
   try{save()}catch(e){}}
  /* รอบ 119: ประลองตามพลังรวมจริงทั้งสองฝ่าย เดิมความเสียหายของผู้เล่นคูณวิชา อุปกรณ์ และผลพิเศษอาวุธ แต่เลือดของผู้คนคิดจากตารางขั้นเท่านั้น ผู้เล่นพลังสามพันล้านจึงชนะผู้คนพลังหมื่นล้านในสองท่า
@@ -4811,10 +4811,10 @@ try{(()=>{
  function buy8(n,c){const L=TGG.filter(g=>TGC[c][0].includes(g[0])||TGC[c][1].includes(g[0])===false);menu('ซื้อสินค้า บรรทุกได้อีก '+(cap8()-load8())+' หน่วย',L.map(g=>({t:g[1]+' หน่วยละ '+F106(price8(c,g[0],'buy'))+' เหรียญทอง'+(TGC[c][0].includes(g[0])?' (ของเมืองนี้ ราคาถูก)':''),g:g[0]})).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return tgPost(n);
    const room=cap8()-load8();if(room<=0)return say('บรรทุกเต็มแล้ว ขายของก่อน');const pr=price8(c,x.g,'buy'),mx=Math.min(room,Math.floor(Math.floor(+S.coin||0)/pr));if(mx<1)return say('เหรียญทองไม่พอ หน่วยละ '+F106(pr));
    const q=[1,5,10,mx].filter((v,i,a)=>v>=1&&v<=mx&&a.indexOf(v)===i);menu('ซื้อ'+TGM[x.g][1]+' กี่หน่วย หน่วยละ '+F106(pr),q.map(v=>({t:v+' หน่วย รวม '+F106(v*pr)+' เหรียญทอง',v})).concat([{t:'กลับ',bk:1}]),{ent:y=>{if(y.bk)return buy8(n,c);const o=TGN(),p2=price8(c,x.g,'buy'),v=Math.min(y.v,cap8()-load8()),cost=v*p2;if(v<1||Math.floor(+S.coin||0)<cost)return say('ซื้อไม่ได้ เงินหรือที่บรรทุกไม่พอ');
-     S.coin=Math.floor(+S.coin||0)-cost;const e=o.cg[x.g]||[0,0];o.cg[x.g]=[e[0]+v,Math.round((e[0]*e[1]+cost)/(e[0]+v))];o.v[c+'|'+x.g]=(o.v[c+'|'+x.g]||0)+v;try{sfx('buy')}catch(e){}try{save()}catch(e){}say('ซื้อ'+TGM[x.g][1]+' '+v+' หน่วย จ่าย '+F106(cost)+' เหรียญทอง บรรทุก '+load8()+' จาก '+cap8());buy8(n,c)}})}})}
+     mny('tgb,'+c+','+x.g+','+v+','+p2,()=>{S.coin=Math.floor(+S.coin||0)-cost});const e=o.cg[x.g]||[0,0];o.cg[x.g]=[e[0]+v,Math.round((e[0]*e[1]+cost)/(e[0]+v))];o.v[c+'|'+x.g]=(o.v[c+'|'+x.g]||0)+v;try{sfx('buy')}catch(e){}try{save()}catch(e){}say('ซื้อ'+TGM[x.g][1]+' '+v+' หน่วย จ่าย '+F106(cost)+' เหรียญทอง บรรทุก '+load8()+' จาก '+cap8());buy8(n,c)}})}})}
  function sell8(n,c){const o=TGN(),K=Object.keys(o.cg);if(!K.length)return say('เจ้ายังไม่ได้บรรทุกสินค้า');menu('ขายสินค้า ภาษีสมาคม '+Math.round(TGR[rk8()][3]*100)+' เปอร์เซ็นต์',K.map(k=>{const pr=price8(c,k,'sell'),e=o.cg[k];return{t:TGM[k][1]+' มี '+e[0]+' หน่วย ทุนเฉลี่ย '+F106(e[1])+' ที่นี่รับซื้อ '+F106(pr)+(pr>e[1]?' กำไร':' ขาดทุน'),k}}).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return tgPost(n);
-   const o=TGN(),e=o.cg[x.k];if(!e)return sell8(n,c);const pr=price8(c,x.k,'sell'),v=e[0],gross=v*pr,tax=Math.round(gross*TGR[rk8()][3]),net=gross-tax,pf=net-v*e[1];S.coin=Math.floor(+S.coin||0)+net;delete o.cg[x.k];o.v[c+'|'+x.k]=(o.v[c+'|'+x.k]||0)-v;o.pf+=pf;
-   let gain=pf>0?Math.max(1,Math.round(v*TGM[x.k][2]/1000*(pf/Math.max(1,v*e[1])+.2))):0;let ct='';if(o.ct&&!o.ct.done&&o.ct.g===x.k&&o.ct.c===c){o.ct.h+=v;if(o.ct.h>=o.ct.n){o.ct.done=1;const rw=Math.round(o.ct.n*TGM[x.k][2]*.5);S.coin+=rw;gain+=100;ct=' ทำสัญญาส่งของสำเร็จ ได้รางวัล '+F106(rw)+' เหรียญทอง และแต้มสมาคม 100'}}
+   const o=TGN(),e=o.cg[x.k];if(!e)return sell8(n,c);const pr=price8(c,x.k,'sell'),v=e[0],gross=v*pr,tax=Math.round(gross*TGR[rk8()][3]),net=gross-tax,pf=net-v*e[1];mny('tgs,'+c+','+x.k+','+v+','+pr+','+rk8(),()=>{S.coin=Math.floor(+S.coin||0)+net});delete o.cg[x.k];o.v[c+'|'+x.k]=(o.v[c+'|'+x.k]||0)-v;o.pf+=pf;
+   let gain=pf>0?Math.max(1,Math.round(v*TGM[x.k][2]/1000*(pf/Math.max(1,v*e[1])+.2))):0;let ct='';if(o.ct&&!o.ct.done&&o.ct.g===x.k&&o.ct.c===c){o.ct.h+=v;if(o.ct.h>=o.ct.n){o.ct.done=1;const rw=Math.round(o.ct.n*TGM[x.k][2]*.5);mny('tgc,'+x.k+','+o.ct.n+','+o.d,()=>{S.coin+=rw});gain+=100;ct=' ทำสัญญาส่งของสำเร็จ ได้รางวัล '+F106(rw)+' เหรียญทอง และแต้มสมาคม 100'}}
    const r0=rk8();o.tp+=gain;const r1=rk8();try{sfx('coinpour')}catch(e){}try{save()}catch(e){}say('ขาย'+TGM[x.k][1]+' '+v+' หน่วย ได้ '+F106(net)+' เหรียญทอง หลังหักภาษี'+(pf>=0?' กำไร ':' ขาดทุน ')+F106(Math.abs(pf))+(gain?' แต้มสมาคม '+gain:'')+ct+(r1>r0?' เลื่อนตำแหน่งเป็น'+TGR[r1][0]+' บรรทุกได้ '+TGR[r1][2]+' หน่วย':''));sell8(n,c)}})}
  function tgReg(n){const o=TGN(),N=nm0(n);const mem=W.filter(w=>w.role==='trader'&&grows(w)).map(w=>({w,g:nGold(w)})).sort((a,b)=>b.g-a.g).slice(0,5);
   const it=o.j?[{t:'ตำแหน่ง '+TGR[rk8()][0]+' แต้ม '+F106(o.tp)+' กำไรสะสม '+F106(o.pf)+' เหรียญทอง',i:1},{t:'รับสัญญาส่งของประจำวัน',c:1},{t:'ฟังลำดับตำแหน่งและสิทธิ์',r:1},{t:'ฟังรายชื่อพ่อค้าคนสำคัญในสมาคม',m:1},{t:'ปิด',x:1}]
@@ -4822,7 +4822,7 @@ try{(()=>{
   menu(N+' หอทะเบียนสมาคมพ่อค้าสี่ธาตุ',it,{ent:x=>{if(x.x){mode='play';mn=null;return say('ปิดหอทะเบียน')}if(x.i)return say(x.t);
    if(x.r)return say(TGR.map((r,i)=>r[0]+' แต้ม '+F106(r[1])+' บรรทุก '+r[2]+' หน่วย ภาษี '+Math.round(r[3]*100)+' เปอร์เซ็นต์').join(' / ')+' แต้มได้จากการขายได้กำไรและทำสัญญาส่งของ');
    if(x.m)return say(mem.length?'พ่อค้าคนสำคัญ '+mem.map(e=>nm0(e.w)+' แห่ง'+((NL.PM[(e.w.hm7&&e.w.hm7.hz)||e.w.z]||{}).n||'')+' ฐานะ'+wealthOf(e.w)).join(' / '):'ยังไม่มีรายชื่อ');
-   if(x.j){const o=TGN();if(o.j)return say('เจ้าเป็นสมาชิกอยู่แล้ว');if(Math.floor(+S.coin||0)<TGFEE)return say('เหรียญทองไม่พอ ค่าสมัคร '+F106(TGFEE));S.coin-=TGFEE;o.j=1;try{sfx('capdone')}catch(e){}try{save()}catch(e){}say('เป็นสมาชิกสมาคมพ่อค้าสี่ธาตุแล้ว ตำแหน่ง'+TGR[0][0]+' บรรทุกได้ '+TGR[0][2]+' หน่วย');return tgReg(n)}
+   if(x.j){const o=TGN();if(o.j)return say('เจ้าเป็นสมาชิกอยู่แล้ว');if(Math.floor(+S.coin||0)<TGFEE)return say('เหรียญทองไม่พอ ค่าสมัคร '+F106(TGFEE));mny('tgj',()=>{S.coin-=TGFEE});o.j=1;try{sfx('capdone')}catch(e){}try{save()}catch(e){}say('เป็นสมาชิกสมาคมพ่อค้าสี่ธาตุแล้ว ตำแหน่ง'+TGR[0][0]+' บรรทุกได้ '+TGR[0][2]+' หน่วย');return tgReg(n)}
    if(x.c){const o=TGN();if(o.ct)return say(o.ct.done?'วันนี้ทำสัญญาเสร็จแล้ว พรุ่งนี้มาใหม่':'สัญญาวันนี้ ขาย'+TGM[o.ct.g][1]+' ที่'+NL.PM[o.ct.c].n+' ให้ครบ '+o.ct.n+' หน่วย ขายแล้ว '+o.ct.h+' หน่วย');
     const Cs=Object.keys(TGC).filter(c=>NL.PM[c]),h=strH(dayKey()+S.pname),c=Cs[Math.abs(h)%Cs.length],g=TGC[c][1][Math.abs(h>>4)%2],nn=Math.min(cap8(),5+rk8()*5);o.ct={g,c,n:nn,h:0};try{save()}catch(e){}return say('สัญญาวันนี้ ขาย'+TGM[g][1]+' '+nn+' หน่วยที่'+NL.PM[c].n+' ซื้อถูกที่'+Object.keys(TGC).filter(q=>TGC[q][0].includes(g)&&NL.PM[q]).map(q=>NL.PM[q].n).join(' หรือ '))}}})}
  function buildTG(){let n=0;Object.keys(TGC).forEach((c,i)=>{const p=NL.PM[c];if(!p||W.some(w=>w.npc==='tgpost'&&w.z===c))return;const pt=PT(c,13,-80);put({z:c,n:'จุดค้าขายสมาคมพ่อค้าสี่ธาตุ '+p.n+' (ซื้อขายสินค้าข้ามเมือง)',x:pt[0],y:pt[1],npc:'tgpost',cs100:1});n++});
@@ -4877,7 +4877,7 @@ try{(()=>{
  function paxOut(){for(let i=W.length-1;i>=0;i--)if(W[i].npc==='sgpass')W.splice(i,1)}
  NPC7.sgpass=n=>talk100(n,()=>say(nm0(n)+' '+['ข้าจะไปค้าขายที่ปลายทาง ได้ยินว่าที่นั่นราคาดี','ข้านั่งเรือลำนี้ทุกเดือน ลูกเรือใจดี','ข้าไม่ชอบขึ้นเรือเลย แต่เดินไปไกลเกิน','ข้ากำลังจะไปเยี่ยมญาติ','เรือชั้นนี้นั่งสบายกว่าที่คิด'][Math.abs(strH(n.n))%5]));
  NPC7.sgdoor=n=>{const o=SGN8(),tk=o.tk;if(!tk)return say('ประตูห้องโดยสาร เจ้าไม่มีตั๋ว');if(Date.now()>=tk.dep)return say('เรือออกแล้ว ลงไม่ได้จนกว่าจะถึง'+NL.PM[tk.to].n+' อีก '+Math.max(1,Math.ceil((tk.arr-Date.now())/1000))+' วินาที');
-  menu('ลงจากเรือแล้ว ได้ค่าโดยสารคืน '+F106(tk.f)+' เหรียญทอง',[{t:'ลงเรือ',y:1},{t:'อยู่บนเรือต่อ',x:1}],{ent:x=>{mode='play';mn=null;if(!x.y)return say('อยู่บนเรือต่อ');const o=SGN8(),t2=o.tk;if(!t2||Date.now()>=t2.dep)return say('เรือออกแล้ว ลงไม่ได้');S.coin=Math.floor(+S.coin||0)+t2.f;o.tk=null;{const zc9=zoneAt(S.x,S.y);if(zc9&&/^sgcab/.test(zc9.id))drP(zc9.id)}land8(t2.from,'ลงจากเรือ ได้เงินคืน '+F106(t2.f)+' เหรียญทอง')}})};
+  menu('ลงจากเรือแล้ว ได้ค่าโดยสารคืน '+F106(tk.f)+' เหรียญทอง',[{t:'ลงเรือ',y:1},{t:'อยู่บนเรือต่อ',x:1}],{ent:x=>{mode='play';mn=null;if(!x.y)return say('อยู่บนเรือต่อ');const o=SGN8(),t2=o.tk;if(!t2||Date.now()>=t2.dep)return say('เรือออกแล้ว ลงไม่ได้');mny('sgr,'+t2.f,()=>{S.coin=Math.floor(+S.coin||0)+t2.f});o.tk=null;{const zc9=zoneAt(S.x,S.y);if(zc9&&/^sgcab/.test(zc9.id))drP(zc9.id)}land8(t2.from,'ลงจากเรือ ได้เงินคืน '+F106(t2.f)+' เหรียญทอง')}})};
  function land8(c,msg){const p=cen8(c);let x=Math.round(p.x),y=Math.round(p.y)+2;const q=zoneAt(x,y);if(!q||q.id!==c){const r=NL.PM[c].r;x=r[0]+12;y=r[1]+1000}try{if(typeof posAllow==='function')posAllow()}catch(e){}S.x=x;S.y=y;S.fl=0;try{S.alt=0}catch(e){}paxOut();try{save()}catch(e){}const pn=NL.PM[c].n;say(msg+' ตอนนี้อยู่ที่'+(/^ท่าเรือ/.test(pn)?pn:'ท่าเรือ'+pn))}
  function sgDock(n){const c=n.z,o=SGN8(),T=nowS(),N=nm0(n);if(o.tk)return say('เจ้ามีตั๋วเรืออยู่แล้ว');
   const L=FLEET.map(s=>({s,a:shipAt(s,T)})).filter(e=>e.a.dock===c&&e.a.dep>8).sort((a,b)=>a.a.dep-b.a.dep).slice(0,12);
@@ -4887,10 +4887,10 @@ try{(()=>{
   menu(N,it,{ent:x=>{if(x.x){mode='play';mn=null;return say('ปิดท่าเรือ')}if(x.i)return say(x.t);
    if(x.r)return say(SGR.slice(1).map(r=>r[0]+' เดินทาง '+r[1]+' เที่ยว ลด '+Math.round(r[2]*100)+' เปอร์เซ็นต์').join(' / '));
    if(x.nx){const U=FLEET.map(s=>({s,a:shipAt(s,T)})).filter(e=>e.a.sail&&e.a.to===c).sort((a,b)=>a.a.arr-b.a.arr).slice(0,5);return say(U.length?'เรือที่กำลังจะมาถึง '+U.map(e=>e.s.n+' จาก'+NL.PM[e.a.from].n+' อีก '+e.a.arr+' วินาที').join(' / '):'ยังไม่มีเรือกำลังมา')}
-   if(x.j){const o=SGN8();if(o.j)return say('เจ้าเป็นสมาชิกแล้ว');if(Math.floor(+S.coin||0)<SGFEE)return say('เหรียญทองไม่พอ ค่าสมัคร '+F106(SGFEE));S.coin-=SGFEE;o.j=1;try{save()}catch(e){}try{sfx('capdone')}catch(e){}say('เป็นสมาชิกสมาคมเรือเหาะแล้ว ลดค่าโดยสารร้อยละ 20');return sgDock(n)}
+   if(x.j){const o=SGN8();if(o.j)return say('เจ้าเป็นสมาชิกแล้ว');if(Math.floor(+S.coin||0)<SGFEE)return say('เหรียญทองไม่พอ ค่าสมัคร '+F106(SGFEE));mny('sgj',()=>{S.coin-=SGFEE});o.j=1;try{save()}catch(e){}try{sfx('capdone')}catch(e){}say('เป็นสมาชิกสมาคมเรือเหาะแล้ว ลดค่าโดยสารร้อยละ 20');return sgDock(n)}
    if(x.e)return board8(n,x.e.s)}})}
  function board8(n,s){const c=n.z,o=SGN8(),T=nowS(),a=shipAt(s,T);if(o.tk)return say('เจ้ามีตั๋วเรืออยู่แล้ว');if(a.dock!==c||a.dep<=5)return say(s.n+' ออกจากท่าไปแล้ว');const f=fare8(c,a.next,s.t);if(Math.floor(+S.coin||0)<f)return say('เหรียญทองไม่พอ ค่าโดยสาร '+F106(f));
-  const z=cabOf(s.t);if(!z)return say('ห้องโดยสารยังไม่พร้อม');S.coin=Math.floor(+S.coin||0)-f;const now=Date.now();o.tk={i:s.i,from:c,to:a.next,dep:now+a.dep*1000,arr:now+(a.dep+a.leg)*1000,f,ann:0,dp:0};
+  const z=cabOf(s.t);if(!z)return say('ห้องโดยสารยังไม่พร้อม');mny('sgt,'+f,()=>{S.coin=Math.floor(+S.coin||0)-f});const now=Date.now();o.tk={i:s.i,from:c,to:a.next,dep:now+a.dep*1000,arr:now+(a.dep+a.leg)*1000,f,ann:0,dp:0};
   try{if(typeof posAllow==='function')posAllow()}catch(e){}S.x=z.r[0]+20;S.y=z.r[1]+10;S.fl=0;mode='play';mn=null;paxIn(o.tk);try{save()}catch(e){}if(!drP('sgcab'+s.t)){try{const SP=window.__SPOT8;if(SP)SP('shipdoor',S.x,S.y,.5,20)}catch(e){}}
   say('จ่าย '+F106(f)+' ขึ้น'+s.n+' แล้ว ห้องโดยสาร'+SGT[s.t][0]+' ออกในอีก '+a.dep+' วินาที ถึง'+NL.PM[a.next].n+'ราว '+Math.ceil((a.dep+a.leg)/60)+' นาที')}
  const SGS={err:0,lastSnd:0,lastSay:0,prev:{},land:0};

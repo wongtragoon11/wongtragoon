@@ -1,0 +1,120 @@
+'use strict';
+/* กติกาเงินชุดเดียวของทั้งเกม (รอบ 278 ผู้บงการสั่งให้เซิร์ฟเวอร์ตัดสินทุกอย่าง กฎเหล็กข้อ 21 เริ่มจากเงิน)
+   เกมจดทุกครั้งที่เงินเปลี่ยนเป็น รหัส,ค่า,... (mny ใน src/game/money-ledger.js) เซิร์ฟเวอร์คิดยอดเองจากกติกาในไฟล์นี้แล้วเทียบ (server/src/money.js)
+   รหัสใหม่ทุกตัวต้องมีแถวที่นี่ ไม่มีแถว = ถูกนับว่า ไม่รู้จัก และด่านจะตก ราคาของและค่าต่อชนิดมาจาก money-tables.json ที่สร้างจากเกมจริงด้วย tools/money-tables.js ห้ามแก้ตารางด้วยมือ
+   แถว: รหัส: [ชื่อ, ฟังก์ชันคิดยอด(p ค่าที่ส่งมา, c จำนวนครั้งที่รวม), เงื่อนไขเพิ่ม]
+     ยอด: C เหรียญทอง G หินต่ำในกระเป๋าหินต่ำ (หน่วยร้อย) M หินกลาง H หินสูง X หินสุดยอด R อีแปะ B บาท / V มูลค่าหินทุกระดับรวมกันเป็นหน่วยหินต่ำ (จ่ายด้วยหินระดับไหนก็ได้) แต่ละตัวเป็น [ต่ำสุด, สูงสุด]
+     เงื่อนไข: st ตำแหน่งของค่าที่เป็นขั้นพลัง (ต้องไม่เกินขั้นในเซฟ) / day ตำแหน่งของค่าที่เป็นวันที่ และ max จำนวนครั้งต่อวันต่อเรื่อง key ตำแหน่งของค่าที่แยกเรื่อง / once ครั้งเดียวต่อบัญชี
+   ช่วงกว้างที่ยังตรวจได้ไม่แคบพอ ใส่ wide:1 ไว้ รอบที่เปิดใช้คำตอบของเซิร์ฟเวอร์ต้องทำให้แคบก่อน */
+const rd = Math.round, fl = Math.floor, ce = Math.ceil;
+const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
+const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
+const S = x => int(x, 0, 99), Q = x => int(x, 1, 1e9), one = v => [v, v];
+const vein = (s, k) => rd(20000 * Math.pow(2.2, fl(s / 5)) * k);
+const RW = [60, 1000, 20000, 500000, 10000000], CW = [100, 600, 3000, 15000, 80000], FORGE = [100, 2000, 40000, 1000000, 20000000];
+const STT = [['M', 10], ['M', 60], ['H', 3], ['H', 15], ['H', 60], ['H', 240]], TRP = [['M', 8], ['M', 60], ['H', 3], ['H', 15], ['H', 60], ['H', 240]];
+const EX = [['C', -100, 'G', 100], ['G', -100, 'C', 80], ['G', -10000, 'M', 1], ['M', -1, 'G', 9500], ['M', -100, 'H', 1], ['H', -1, 'M', 95], ['H', -100, 'X', 1], ['X', -1, 'H', 95]];
+const RKPAY = [null, null, null, null, [60, 2], [120, 4], [240, 8], [600, 20]], SPAY = [0, 0, 0, 0, 2, 5], FISHP = [5, 15, 60, 250, 900, 4000];
+const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('.')) { if (!s) return NaN; t += f(s); if (!Number.isFinite(t)) return NaN; } return t; };
+const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
+module.exports = T => {
+  const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, tier = id => Math.max(0, Math.min(4, fl((T.LV[id] || 0) / 10))), coin = k => T.COIN[k], mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
+  const buy = n => ({ V: one(-n) }), rng = (a, b) => [Math.min(a, b), Math.max(a, b)], coinOf = s => 30 + 10 * s, goldOf = s => (2 + s) * 60;
+  const drop = (k, w) => { const m = T.MD[k]; if (!m) return null; let lo = 0, hi = 0; if (w === 'c') { const c = coin(k); if (!c) return null; [lo, hi] = c; } else { if (m.lo !== undefined) { const a = Array.isArray(m.lo) ? m.lo : [m.lo, m.lo]; lo = 100 * a[0]; hi = 100 * a[1]; } else if (m.sh) [lo, hi] = m.sh; else return null; } return [lo, hi]; };
+  return {
+    // ---------- โลกผู้ฝึกตน: ใช้และแลก ----------
+    abs: ['ดูดซับหินวิญญาณ', p => { const n = int(p[1], 1, 1e15); return p[0] === 'gold' ? { G: one(-100 * n) } : p[0] === 'sm' ? { M: one(-n) } : p[0] === 'sh' ? { H: one(-n) } : p[0] === 'sx' ? { X: one(-n) } : null; }],
+    cuse: ['ใช้เหรียญทองแลกหินต่ำจากกระเป๋า', () => ({ C: one(-200), G: one(100) })],
+    ex: ['ผู้แลกเงิน', p => { const e = EX[int(p[0], 0, 7)], n = int(p[1], 1, 1e15); return e ? { [e[0]]: one(e[1] * n), [e[2]]: one(e[3] * n) } : null; }],
+    smat: ['ขายวัตถุดิบเป็นเหรียญทอง', p => ({ C: one(T.SELLP[p[0]] * Q(p[1])) })],
+    sell7: ['ขายวัตถุดิบในห้องค้าขาย', p => ({ C: one(rd(Q(p[1]) * T.SELLP[p[0]] * 1.1)) })],
+    sell: ['ขายของที่พ่อค้า', p => ({ G: one(fl(Q(p[1]) * price(p[0]) * 50)) })],
+    recy: ['ขายคืนครึ่งราคา', p => ({ G: one(fl(price(p[0]) * .5) * Q(p[1]) * 100) })],
+    shop: ['ซื้อของด้วยหินวิญญาณ', p => buy(price(p[0]) * Q(p[1]))],
+    ship: ['ซื้อเรือเหาะ', p => { const a = T.I[p[0]]; return a && a.sp > 0 ? buy(a.sp) : null; }],
+    bfuel: ['เติมหินใส่เรือเหาะ', p => { const a = T.I[p[0]], v = Q(p[1]); return a && a.burn > 0 && [600, 1800, 3600, 10800, 36000].some(s => s * a.burn === v) ? buy(v) : null; }],
+    food: ['ซื้ออาหาร', p => { const a = T.I[p[0]]; return a && a.cp > 0 ? { C: one(-a.cp * int(p[1], 1, 99)) } : null; }],
+    inn: ['โรงเตี๊ยมดินแดนใจกลาง', p => { const a = T.I[p[0]]; return p[0] === 'rest' ? { C: one(-200) } : a && a.cp > 0 ? { C: one(-a.cp) } : null; }],
+    heal: ['ค่ารักษาหรือค่าห้องพัก', p => buy(5 + 2 * S(p[0])), { st: 0 }],
+    learn: ['เรียนวิชา', p => { const a = T.SKT[p[0]]; return a > 0 ? buy(p[1] === '1' ? Math.max(1, ce(a / 2)) : a) : null; }],
+    seed: ['ซื้อเมล็ดปลูก', p => { const c = { herb_sp: 2, mush_sp: 3, jujube: 12, lingzhi: 60 }[p[0]]; return c ? { G: one(-c * 100) } : null; }],
+    forge: ['ค่าหลอมศาสตรา', p => (T.LV[p[0]] !== undefined || T.I[p[0]] ? buy(FORGE[tier(p[0])] * int(p[1], 1, 60)) : null)],
+    ins: ['ค่าจารึกอักขระ', p => { const L = int(p[1], 1, 9); return T.I[p[0]] ? buy(rd(800 * L * L * Math.pow(3, tier(p[0])))) : null; }],
+    pg: ['ค่าฝึกหลอมกายหรือหลอมจิต', p => { const L = int(p[1], 1, 15); return p[0] === 'body' || p[0] === 'mind' ? buy(rd(500 * Math.pow(L, 3) * (1 + fl(S(p[2]) / 10)))) : null; }, { st: 2 }],
+    pal: ['ค่าฝึกตำหนักเทพ', p => buy(30000000 * int(p[0], 1, 9))],
+    house: ['ซื้อโฉนดบ้าน', p => { const v = T.HOUSE[int(p[0], 1, 5)]; return v > 0 ? buy(v) : null; }],
+    xfer: ['ซื้อหินเคลื่อนย้ายความเข้ม', p => ({ G: one(-1e8 * Q(p[0])) })],
+    petup: ['ค่าเลี้ยงดูสัตว์อสูร', p => { const a = int(p[0], 0, 40); return { G: one(-100 * rd(200 * (a + 1) * (a + 1) * (1 + S(p[1]) / 5))) }; }],
+    warp: ['ค่าวงแหวนเคลื่อนย้าย', p => buy(int(p[0], 1, 3000) * 100), { wide: 1 }],
+    auc: ['ประมูล', p => { const v = Q(p[1]); return v >= ce(price(p[0]) * .85) ? buy(v) : null; }],
+    rod: ['ซื้อคันเบ็ด', () => buy(10)], tea: ['ชาหอมลมปราณ', () => buy(5)], tear: ['ค่าฉีกมิติเรือเหาะ', () => buy(10000000)],
+    vt: ['ฉีกมิติเดินทาง', p => { const v = T.VT[p[0]]; return v > 0 ? buy(v * 10000) : null; }],
+    div: ['ค่าพยากรณ์', p => { const s = S(p[1]), c = [2 + s, 1, 1, 3 + s][int(p[0], 0, 3)]; return { G: one(-100 * c) }; }, { st: 1 }],
+    don: ['บริจาคหินให้สำนัก', p => ({ M: one(-int(p[0], 1, 20)) }), { day: 1, max: 20, add: 0 }],
+    rf: ['คืนค่าใช้จ่ายเมื่อเงื่อนไขเปลี่ยน', p => ({ V: one(num(p[1], 1, 1e15)) }), { back: 1 }],
+    tgj: ['สมัครสมาคมพ่อค้า', () => ({ C: one(-50000) })], sgj: ['สมัครสมาคมเรือโดยสาร', () => ({ C: one(-20000) })],
+    tgb: ['ซื้อสินค้าสมาคมพ่อค้า', p => { const g = T.TGM[p[1]], v = int(p[2], 1, 9999), u = Q(p[3]); return g && u >= fl(g * .6 * .85) - 1 && u <= ce(g * 1.55 * 1.15 * 101) ? { C: one(-v * u) } : null; }, { wide: 1 }],
+    tgs: ['ขายสินค้าสมาคมพ่อค้า', p => { const g = T.TGM[p[1]], v = int(p[2], 1, 9999), u = Q(p[3]), t = T.TGR[int(p[4], 0, 9)]; return g && t !== undefined && u >= fl(g * .6 * .85 * .5) - 1 && u <= ce(g * 1.55 * 1.15) + 1 ? { C: one(v * u - rd(v * u * t)) } : null; }, { wide: 1 }],
+    tgc: ['รางวัลสัญญาส่งของ', p => ({ C: one(rd(int(p[1], 1, 500) * T.TGM[p[0]] * .5)) }), { day: 2, max: 1 }],
+    sgt: ['ตั๋วเรือโดยสาร', p => ({ C: one(-num(p[0], 1, 1e7)) }), { wide: 1 }], sgr: ['คืนตั๋วเรือโดยสาร', p => ({ C: one(num(p[0], 1, 1e7)) }), { wide: 1, back: 'sgt' }],
+    // ---------- โลกผู้ฝึกตน: รายได้ ----------
+    pkc: ['เก็บเหรียญที่อสูรทำตก', (p, c) => { const d = p[0] ? drop(p[0], 'c') : [1, 200000]; return d ? { C: [d[0] * c, d[1] * c] } : null; }, { agg: 1 }],
+    pkg: ['เก็บหินที่อสูรทำตก', (p, c) => { const d = p[0] ? drop(p[0], 'g') : [1, 1e9]; return d ? { G: [d[0] * c, d[1] * c] } : null; }, { agg: 1 }],
+    pwkc: ['เหรียญเพิ่มในโลกใบเล็ก', (p, c) => { const d = drop(p[0], 'c'); return d ? { C: [rd(d[0] * .5) * c, rd(d[1] * .5) * c] } : null; }, { agg: 1 }],
+    pwkg: ['หินเพิ่มในโลกใบเล็ก', (p, c) => { const d = drop(p[0], 'g'); return d ? { G: [rd(d[0] * .5) * c, rd(d[1] * .5) * c] } : null; }, { agg: 1 }],
+    bd: ['หินวิญญาณที่บอสทำตก', p => { const w = { sm: 'M', sh: 'H', sx: 'X' }[p[1]], L = (T.BD[p[0]] || []).filter(r => r[0] === p[1]); return w && L.length ? { [w]: [Math.min(...L.map(r => r[1])), Math.max(...L.map(r => r[2]))] } : null; }],
+    offh: ['ผู้ติดตามล่าอสูรตอนไม่อยู่', p => { const n = int(p[1], 1, 600), o = {}; if (!T.MD[p[0]] || !n) return null; for (const [a, w] of [['sm', 'M'], ['sh', 'H'], ['sx', 'X']]) { const L = (T.BD[p[0]] || []).filter(r => r[0] === a); if (L.length) o[w] = [0, L.reduce((t, r) => t + r[2], 0) * n]; } return o; }],
+    luck: ['พรโชคตอนสังหาร', (p, c) => ({ C: one(20 * (1 + S(p[0])) * c) }), { st: 0, agg: 1 }], fate: ['ชะตาลิขิตให้เหรียญ', p => ({ C: one(100 * (1 + S(p[0]))) }), { st: 0 }],
+    chief: ['ภารกิจผู้ใหญ่บ้าน', () => ({ C: one(500) }), { once: 1 }],
+    rum: ['ข่าวลือประจำวัน', p => ({ C: one(50 + 30 * S(p[0])) }), { st: 0, day: 1, max: 3 }],
+    chkin: ['เช็กอินรายวัน', p => ({ G: one((3 + S(p[0])) * 100) }), { st: 0, day: 1, max: 1 }],
+    whc: ['ค่าหมุนวงล้อ', p => ({ C: one(-(30 + 5 * S(p[0]))) }), { st: 0, day: 1, max: 1 }], whp: ['รางวัลวงล้อเหรียญทอง', () => ({ C: [50, 200] })],
+    fwhl: ['วงล้อฟรีประจำวัน', p => { const t = int(p[0], 0, 4); return p[1] === 'l' ? { G: one(rd(RW[t] * .6) * 100) } : { C: one(rd(CW[t] * .8)) }; }],
+    box: ['หีบสมบัติลับ', p => { const t = int(p[0], 0, 4); return p[1] === 'l' ? { G: [rd(RW[t] * 1.5) * 100, rd(RW[t] * 4) * 100] } : { C: one(rd(CW[t] * 1.2)) }; }],
+    bnty: ['ภารกิจค่าหัว', p => { const t = int(p[0], 0, 4), n = int(p[2], 1, 600), m = { kill: 1 + n / 40, give: 1, go: .8, med: .7, boss: 4, enh: 1.2 }[p[1]]; return m ? { G: one(rd(RW[t] * m) * 100), C: one(rd(CW[t] * m)) } : null; }, { day: 3, max: 20 }],
+    spay: ['เบี้ยหวัดสำนัก', p => ({ M: one(SPAY[int(p[0], 4, 5)]) }), { day: 1, max: 1 }], gpay: ['เบี้ยหวัดผู้รับเชิญ', () => ({ M: one(4) }), { day: 0, max: 1 }],
+    mis: ['ผลภารกิจของคนในสำนัก', p => ({ G: one(100 * sum(p[0], a => { const m = /^([es])(\d{1,2})$/.exec(a); return m ? rd(300 * (1 + +m[2]) * (m[1] === 'e' ? 1.5 : 1)) : NaN; })) })],
+    prmd: ['ของรายวันของสมาชิก', p => ({ G: one(100 * Math.max(1, rd(vein(S(p[0]), 1.75) * ((p[1] === '1' ? 2 : 0) + .2 * int(p[2], 0, 10))))) }), { st: 0, day: 3, max: 1 }],
+    fish: ['ขายปลา', p => { let i = 0; return { C: one(sum(p[0], a => int(a, 0, 1e7) * (FISHP[i++] || NaN))) }; }], tank: ['ค่าชมตู้ปลา', p => (/^[01]{6}$/.test(p[0]) ? { C: one(rd([...p[0]].reduce((a, x, i) => a + (x === '1' ? FISHP[i] : 0), 0) * .1)) } : null), { day: 1, max: 1 }],
+    cmis: ['หอภารกิจเมืองหลวง', p => ({ C: one(rd(40 * (S(p[1]) + 1) * T.MS7[p[0]])) }), { st: 1, day: 2, max: 1, key: 0 }], ridl: ['ทายปริศนา', p => ({ C: one(10 * (S(p[0]) + 1)) }), { st: 0, day: 1, max: 1 }],
+    arnd: ['เงินรางวัลประจำวันของสนามประลอง', p => ({ C: one(20 * (11 - int(p[0], 1, 10)) * (S(p[1]) + 1)) }), { st: 1, day: 2, max: 1 }], arnw: ['ขึ้นอันดับสนามประลอง', p => ({ C: one(100 * (11 - int(p[0], 1, 10))) })],
+    enc: ['เหตุการณ์ระหว่างทาง', p => { const s = S(p[1]); return p[0] === 'c' ? { C: [Math.max(1, rd(coinOf(s) * .5)), rd(coinOf(s) * 5)] } : p[0] === 'g' ? { G: [Math.max(1, rd(goldOf(s) * .5)), rd(goldOf(s) * 5)] } : null; }, { st: 1 }],
+    encp: ['จ่ายในเหตุการณ์ระหว่างทาง', p => { const s = S(p[1]), c = coinOf(s); return p[0] === 'o' ? { C: one(-c) } : p[0] === 'p' ? { C: [-Math.max(10, c * 3), -Math.max(1, fl(Math.max(10, c * 3) / 2))] } : p[0] === 'd' ? { C: one(-ce(c / 2)) } : null; }, { st: 1 }],
+    ach: ['รางวัลความสำเร็จ', p => { const s = S(p[0]), c = num(p[1], 0, 1000), g = num(p[2], 0, 1000), o = {}; if (c) o.C = one(Math.max(20, rd(coinOf(s) * c / 10))); if (g) o.G = one(Math.max(1, rd(goldOf(s) * g))); return Number.isFinite(c + g) ? o : null; }, { st: 0 }],
+    hvein: ['ชีพจรวิญญาณในบ้าน', p => ({ G: one(100 * vein(S(p[0]), .5 + .25 * int(p[1], 1, 6))) }), { st: 0, day: 3, max: 1, key: 2 }],
+    pvein: ['ชีพจรวิญญาณในโลกใบเล็ก', p => ({ G: one(100 * vein(S(p[0]), 2) * int(p[1], 1, 40)) }), { st: 0, day: 2, max: 40, add: 1 }],
+    pore: ['หินดิบจากสายแร่ในโลกใบเล็ก', p => { const a = STT[int(p[0], 0, 5)]; return a ? { [a[0]]: one(Math.max(1, rd(a[1] * .45))) } : null; }],
+    pgift: ['หีบของขวัญในโลกใบเล็ก', p => ({ G: one(100 * vein(S(p[0]), 2) * 2) }), { st: 0, day: 1, max: 1 }], pboss: ['ปราบราชันอสูร', p => ({ G: one(100 * vein(S(p[0]), 2) * 3) }), { st: 0 }],
+    gst: ['หินวิญญาณจากสมบัติและภารกิจดินแดนใจกลาง', p => { const a = STT[int(p[0], 0, 5)], m = num(p[1], .2, 3); return a && [.2, .3, .6, 1, 1.5, 2, 3].includes(m) ? { [a[0]]: one(Math.max(1, rd(a[1] * m))) } : null; }],
+    pir: ['ปล้นโจรเรือเหาะ', p => { const c = coin('nlm' + String(p[0]).padStart(2, '0')) || [50, 100]; return { C: one(Math.max(20, rd((c[0] + c[1]) * 1.5))) }; }, { st: 0 }],
+    strp: ['ขายของวิเศษจากบอสประจำถิ่น', p => { const m = /^nlt(\d\d)$/.exec(p[0]), a = m && TRP[fl(+m[1] / 10)]; return a ? { [a[0]]: one(a[1]) } : null; }],
+    rkp: ['เบี้ยหวัดสำนักใหญ่', p => { const a = RKPAY[int(p[0], 0, 7)]; return a ? { M: one(a[0]), H: one(a[1]) } : null; }, { day: 2, max: 1, key: 1 }],
+    cst: ['ภารกิจสำนักใหญ่', p => { const m = int(p[1], 1000, 2000) / 1000; return { M: one(rd((10 + S(p[0])) * m)) }; }, { st: 0 }],
+    ttp: ['เบี้ยหวัดยศราชสำนัก', p => { const t = int(p[0], 1, 7); return { M: one(30 * t), H: one(t) }; }, { day: 1, max: 1 }],
+    seal: ['เสริมศิลาผนึก', () => ({ H: one(2) }), { day: 0, max: 4 }], aud: ['เข้าเฝ้ารับพระราชทานพร', () => ({ H: one(5) }), { day: 0, max: 1 }],
+    duel: ['เงินเดิมพันประลอง', p => { const a = int(p[1], 1, 1e15); return p[0] === 'w' ? { C: one(a) } : p[0] === 'l' ? { C: [-a, 0] } : null; }, { wide: 1 }],
+    // ---------- ดาวเหรินเจียน (อีแปะ) ----------
+    rjreg: ['ขึ้นทะเบียนราษฎร์', () => ({ R: one(300) }), { once: 1 }], rjsell: ['ขายของที่หามาได้', p => ({ R: one(sum(p[0], a => pair(a, k => (T.RJ.GN[k] >= 0 ? T.RJ.GN[k] : NaN)))) })],
+    rjport: ['ค่าแรงยกลัง', p => ({ R: one(p[0] === '24' ? fl(24 * (1 + .1 * (int(p[1], 1, 10) - 1))) : NaN) })], rjmail: ['ค่าส่งพัสดุ', p => ({ R: one(fl(int(p[0], 8, 60) * (1 + .1 * (int(p[1], 1, 10) - 1)))) }), { wide: 1 }],
+    rjtea: ['ขายชา', p => { const a = T.RJ.REC[p[0]]; return a ? { R: [ce(a[0] / 2), a[0] + ce((ce(a[0] * .3) + 5 * ce(a[0] * .1)) * 1.8)] } : null; }], rjcol: ['รางวัลสมุดสะสม', p => ({ R: one(T.RJ.COLM[int(p[0], 0, 2)]) }), { once: 1, key: 0 }],
+    rjbiz: ['ยอดขายหน้าร้านของตัวเอง', p => { const n = int(p[1], 1, 9999) * int(p[2], 1, 9999); return { R: one(n - fl(n * 5 / 100)) }; }, { wide: 1 }], rjwage: ['ค่าแรงงานฝากทำ', () => ({ R: [1, 1e6] }), { wide: 1 }],
+    rjbuy: ['ซื้อของเข้าแผงชา', p => { const a = T.RJ.PACK[p[0]]; return a ? { R: one(-a[1]) } : null; }], rjneed: ['สั่งของที่ขาดมาส่ง', p => ({ R: one(-sum(p[0], a => { const i = a.lastIndexOf('-'), k = T.RJ.PACK[a.slice(0, i)], n = int(a.slice(i + 1), 1, 999); return k ? ce(n * k[1] * 1.2) : NaN; })) })],
+    rjup: ['ขยายแผงชา', p => ({ R: one(-T.RJ.UPG[int(p[0], 0, 2)]) })], rjrent: ['ค่าเช่าแผงชา', p => ({ R: one(-(20 + 2 * fl(int(p[0], 0, 100) / 10) + 8 * int(p[1], 0, 3))) })],
+    rjrec: ['เรียนสูตรชา', p => { const a = T.RJ.REC[p[0]]; return a ? { R: one(-a[1]) } : null; }], rjpend: ['จ่ายของที่ค้างซื้อ', p => ({ R: [-int(p[1], 1, 9999), 0] })], rjnpc: ['ซื้อของในร้าน', p => ({ R: one(-int(p[1], 1, 9999)) }), { wide: 1 }], rjfee: ['ค่าจดทะเบียนกิจการ', () => ({ R: one(-150) })],
+    // ---------- โลกปัจจุบัน (บาท) ----------
+    mw0: ['มาถึงโลกปัจจุบันครั้งแรก', () => ({ B: [0, 1e12] }), { first: 6 }], m15: ['เงินตั้งต้น 15,000 บาท', () => ({ B: [1, 15000] }), { once: 1 }],
+    mshop: ['ซื้อของในร้านสะดวกซื้อ', p => ({ B: one(-sum(p[0], a => pair(a, mw))) })], mcafe: ['ซื้อเครื่องดื่มร้านกาแฟ', p => ({ B: one(-T.CAFE[p[0]]) })], mmkt: ['ซื้อของกินในตลาด', p => ({ B: one(-mw(p[0])) })],
+    mdel: ['ค่าส่งของ', p => ({ B: one(int(p[0], 1, 2000)) }), { wide: 1 }], mcsh: ['ค่าจ้างแคชเชียร์', () => ({ B: one(10) })], mchk: ['ค่าจ้างตามเวลา', p => ({ B: one(int(p[1], 1, 500)) }), { wide: 1 }], mprk: ['เศษค่าจ้างเก็บขยะ', p => ({ B: one(fl(int(p[0], 1, 600) * 50 / 60)) })], mfk: ['งานขับรถยก', () => ({ B: one(15) })],
+    mdrv: ['งานขับรถ', p => ({ B: one(int(p[0], 1, 20000)) }), { wide: 1 }], mride: ['ค่าวินมอเตอร์ไซค์', p => ({ B: [-int(p[0], 0, 2000), 0] })], mcar: ['ค่าจ้างงานในย่าน', p => ({ B: one(int(p[1], 1, 5000)) }), { wide: 1 }],
+    mvend: ['ขายเครื่องดื่มเดินขาย', p => { const a = mw(p[0]); return { B: one(a + Math.max(3, rd(a * .4))) }; }], mbar: ['ค่าจ้างบาริสต้า', p => ({ B: [int(p[0], 1, 5) * 0 + 1, 60] }), { wide: 1 }],
+    mrent: ['ค่าเช่าห้อง', p => ({ B: one(-T.PLAN[p[0]]) })], mpass: ['สิทธิ์ใช้สระว่ายน้ำ', () => ({ B: one(-T.PASS) })], mcr: ['ค่าเช่ารถ', p => ({ B: one(-T.CAR[int(p[0], 0, 9)]) })],
+    mfuel: ['เติมน้ำมัน', p => (T.FUEL[p[0]] ? { B: one(-int(p[1], 1, 6000)) } : null), { wide: 1 }], mfcall: ['เรียกรถเติมน้ำมัน', p => { const c = int(p[1], 301, 300 + ce(20 * T.FUEL[p[0]])); return { B: one(-c) }; }],
+    mtr: ['ค่ารถไฟฟ้า', () => ({ B: one(-17) })], mrl: ['ตั๋วรถไฟ', p => ({ B: one(-({ 1: 15, 2: 20 }[p[0]])) })], mrlc: ['จ่ายค่าตั๋วกับนายตรวจ', p => ([5, 15, 20].includes(+p[0]) ? { B: one(-p[0]) } : null)],
+    misl: ['ค่าใช้จ่ายบนเกาะเมือง', p => ({ B: one(-int(p[1], 1, 100000)) }), { wide: 1 }], mfb: ['ซื้อของทำสวน', p => ({ B: one(-T.FARM[p[0]]) })],
+    mfo: ['ส่งใบสั่งซื้อผัก', p => { const c = T.CROP[p[0]], u = int(p[2], 1, 1000); return c && u >= c && u <= c * 2 ? { B: one(int(p[1], 1, 200) * u) } : null; }, { day: 3, max: 1, key: 4 }], mfs: ['ขายผัก', p => ({ B: one(sum(p[0], a => pair(a, k => (T.CROP[k] > 0 ? T.CROP[k] : NaN)))) })],
+    // ---------- รหัสพิเศษ ----------
+    gift: ['ของขวัญจากผู้พัฒนา', () => ({ C: [0, 1e15], G: [0, 1e17], M: [0, 1e15], H: [0, 1e15], X: [0, 1e15] }), { gift: 1 }], gm: ['คำสั่งผู้พัฒนา', () => null, { gm: 1 }], mgm: ['ผู้พัฒนาเสกเงินสด', () => ({ B: [1, 1e9] }), { gm: 1 }],
+    rst: ['คืนค่าจากเซฟในเครื่องที่ใหม่กว่า', () => ({ C: [0, 1e300], G: [0, 1e300], M: [0, 1e300], H: [0, 1e300], X: [0, 1e300] }), { rst: 1 }], zf: ['ซ่อมยอดที่เสีย', () => ({ C: [-1e300, 1e300], G: [-1e300, 1e300], M: [-1e300, 1e300], H: [-1e300, 1e300], X: [-1e300, 1e300], R: [-1e300, 1e300], B: [-1e300, 1e300] }), { odd: 1 }],
+  };
+};
+module.exports.WAL = ['C', 'G', 'M', 'H', 'X', 'R', 'B'];

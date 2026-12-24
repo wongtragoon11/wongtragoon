@@ -139,7 +139,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const bg=bagOf(),name=ITEMS()[id].n;if(id===CAN.id&&(bg[id]|0)>=1){FL.deny++;tell('มี'+CAN.n+'อยู่แล้ว',1);return false}
    const why=bagRoom(st,bg,id,x.add,mx);if(why){FL.deny++;tell(why==='max'?'ถือ'+name+'ได้ไม่เกิน '+mx+' '+ITEMS()[id].u:'กระเป๋าเต็ม',1);return false}
    const cash=E.cash();if(cash===null||cash<x.p){FL.deny++;tell('เงินสดไม่พอ ขาดอีก '+(x.p-(cash||0))+' บาท',1);return false}
-   if(!st.tx(d=>{if(!(d.cash>=x.p))return false;d.cash-=x.p;d.bag[id]=(d.bag[id]|0)+x.add},true)){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
+   if(!st.tx(d=>{if(!(d.cash>=x.p))return false;st.why('mfb,'+id);d.cash-=x.p;d.bag[id]=(d.bag[id]|0)+x.add},true)){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    FL.buy++;let t=0;try{const A9=AUS();t=A9&&A9.cash?+A9.cash(x.p,0)||0:0}catch(e){}fx(x.snd,t+.2);FL.lk=now+Math.min(3900,Math.round(t*1000)+900);
    tell('ซื้อ'+x.bn+' จ่าย '+x.p+' บาท'+(id===CAN.id?' เติมน้ำที่ก๊อกน้ำก่อนใช้':''),1);return true}catch(e){bad('ซื้อของที่แผงเมล็ดพันธุ์',e);return false}};
  /* ใบสั่งซื้อประจำวัน: สุ่มจากวันที่ของนาฬิกาโลกปัจจุบัน ทุกคนเห็นใบเดียวกันในวันเดียวกัน ส่งแล้วจดในบิต fom ของวัน fod */
@@ -152,14 +152,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!at(near('mwfby'))){FL.deny++;tell('ต้องยืนที่'+BY.n,1);return false}if(!isOpen(BY)){FL.deny++;shut();tell(shutTxt(BY),1);return false}
    if(locked())return false;if(doneMask(day)&(1<<n)){FL.deny++;tell('ใบนี้ส่งแล้ว ใบใหม่มาพรุ่งนี้',1);return false}
    const have=bagOf()[o.c.o]|0;if(have<o.q){FL.deny++;tell('ขาด'+o.c.n+'อีก '+(o.q-have)+' กิโลกรัม',1);return false}
-   const pay=o.q*o.pp;if(!st.tx(d=>{const m=(d.fod===day?(d.fom|0):0);if(m&(1<<n))return false;if(!take(d,o.c.o,o.q))return false;d.cash+=pay;d.fod=day;d.fom=m|(1<<n);d.fen=Math.min(1e12,(d.fen|0)+pay)},true)){tell('ส่งไม่สำเร็จ ผักยังอยู่',1);return false}
+   const pay=o.q*o.pp;if(!st.tx(d=>{const m=(d.fod===day?(d.fom|0):0);if(m&(1<<n))return false;if(!take(d,o.c.o,o.q))return false;st.why('mfo,'+o.c.o+','+o.q+','+o.pp+','+day+','+n);d.cash+=pay;d.fod=day;d.fom=m|(1<<n);d.fen=Math.min(1e12,(d.fen|0)+pay)},true)){tell('ส่งไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.ord++;let t=0;try{const A9=AUS();fx('mwbag',0);t=A9&&A9.cash?+A9.cash(pay,.6)||0:0}catch(e){}FL.lk=Date.now()+Math.min(3900,Math.round(t*1000)+1200);shut();
    tell('ส่ง'+o.c.n+'แล้ว ได้ '+pay+' บาท',1);return true}catch(e){bad('ส่งใบสั่งซื้อ',e);return false}};
  const sellL=()=>{const bg=bagOf();return CR.filter(c=>(bg[c.o]|0)>0).map(c=>({c,q:bg[c.o]|0,v:(bg[c.o]|0)*c.p}))};
  const sell=i=>{try{const st=ST();if(!st)return false;if(!at(near('mwfby'))){FL.deny++;tell('ต้องยืนที่'+BY.n,1);return false}if(!isOpen(BY)){FL.deny++;shut();tell(shutTxt(BY),1);return false}
    if(locked())return false;const L=sellL().filter(x=>i<0||x.c.i===i);if(!L.length){FL.deny++;tell('ไม่มีผักให้ขาย',1);return false}
    const pay=L.reduce((a,x)=>a+x.v,0),kg=L.reduce((a,x)=>a+x.q,0);
-   if(!st.tx(d=>{for(const x of L){if((d.bag[x.c.o]|0)!==x.q)return false;delete d.bag[x.c.o]}d.cash+=pay;d.fen=Math.min(1e12,(d.fen|0)+pay)},true)){tell('ขายไม่สำเร็จ ผักยังอยู่',1);return false}
+   if(!st.tx(d=>{for(const x of L){if((d.bag[x.c.o]|0)!==x.q)return false;delete d.bag[x.c.o]}st.why('mfs,'+L.map(x=>x.c.o+'-'+x.q).join('.'));d.cash+=pay;d.fen=Math.min(1e12,(d.fen|0)+pay)},true)){tell('ขายไม่สำเร็จ ผักยังอยู่',1);return false}
    FL.sell++;let t=0;try{const A9=AUS();fx('mwbag',0);t=A9&&A9.cash?+A9.cash(pay,.6)||0:0}catch(e){}FL.lk=Date.now()+Math.min(3900,Math.round(t*1000)+1200);shut();
    tell('ขายผัก '+kg+' กิโลกรัม ได้ '+pay+' บาท',1);return true}catch(e){bad('ขายผัก',e);return false}};
  /* ---------- เมนู ---------- */

@@ -1,0 +1,28 @@
+'use strict';
+// ตัวช่วยของชุดทดสอบเงินรอบ 278: เปิดสมุดบัญชีเงินของเกมตัวจริง (src/game/money-ledger.js) ในโปรแกรมทดสอบโดยไม่ต้องเปิดเบราว์เซอร์ ใช้โค้ดของเกมบรรทัดต่อบรรทัด ไม่ใช่ของเลียนแบบ
+const fs = require('fs'), path = require('path');
+const SRC = fs.readFileSync(path.join(__dirname, '..', '..', 'src/game/money-ledger.js'), 'utf8');
+const CODE = [...SRC.matchAll(/^\/\/#region \[game \d{6}\][^\n]*\n([\s\S]*?)\n\/\/#endregion/gm)].map(m => m[1]).join('\n');
+// เครื่องเล่นหนึ่งเครื่อง: S = เซฟในหน่วยความจำ  clock = นาฬิกาจำลอง  save() = เซฟแบบเดียวกับเกม คืนก้อนที่ส่งขึ้นเซิร์ฟเวอร์
+function device(S, clock, gm) {
+  const log = [], win = { __CSYNC: { sv: 0 } }, FD = class extends Date { static now() { return clock.t; } }, doc = { querySelector: () => ({ content: '1798087800372' }) }, CHK = [];
+  let saves = 0; const D = { S, win, log, CHK, saves: 0 };
+  const save = () => { S.sv = (S.sv || 0) + 1; D.X.mnySeal(); saves++; D.saves = saves; D.last = { js: JSON.stringify(S), sv: S.sv, st: S.step }; return D.last; }; D.save = save;
+  D.X = new Function('S', 'window', 'document', 'bugLog', 'isGM', 'CHK', 'save', 'Date', 'setInterval', 'clearInterval', CODE + '\nreturn {ML,mny,mnySeal,mlBoot,mlSync,mlTimer,GDL,gdRun,grd,mnyGood,mlStr,MLCAP}')(S, win, doc, (a, b) => log.push(a + ': ' + b), () => !!gm, CHK, save, FD, f => { D.tickF = f; return 1; }, () => { });
+  D.mny = D.X.mny; D.ML = D.X.ML; D.ack = sv => { win.__CSYNC.sv = Math.max(win.__CSYNC.sv, sv); }; D.second = () => { if (D.tickF) D.tickF(); }; return D;
+}
+const fresh = o => Object.assign({ step: 20, coin: 1000, gold: 1000000, sm: 500, sh: 50, sx: 5, sv: 0, inv: [], rj200: { cash: 500 }, mw: { cash: 15000 } }, o || {});
+// รายการจริงของเกม 24 แบบ ใช้สูตรเดียวกับที่เกมคิดเอง (คิดที่นี่ซ้ำด้วยเลขจากตารางของเกม ไม่เรียกกติกา) คืนฟังก์ชันที่เปลี่ยนเงินผ่าน mny
+function acts(D, T, rnd, day) {
+  const S = D.S, m = D.mny, ids = ['pill_hp', 'pill_qi', 'herb_sp', 'talis'].filter(i => T.I[i] && T.I[i].p > 0), it = ids[rnd(ids.length)], q = 1 + rnd(9), sel = Object.keys(T.SELLP), sl = sel[rnd(sel.length)], mk = Object.keys(T.MD).filter(k => T.COIN[k] && (T.MD[k].lo !== undefined || T.MD[k].sh)), k = mk[rnd(mk.length)], c = T.COIN[k], md = T.MD[k], sp = Object.keys(T.MWP), w1 = sp[rnd(sp.length)], w2 = sp[rnd(sp.length)];
+  return [
+    () => m('shop,' + it + ',' + q, () => { S.gold -= q * T.I[it].p * 100; }), () => m('heal,' + S.step, () => { S.gold -= (5 + 2 * S.step) * 100; }), () => m('smat,' + sl + ',' + q, () => { S.coin += q * T.SELLP[sl]; }),
+    () => m('sell,' + it + ',' + q, () => { S.gold += Math.floor(q * T.I[it].p * 50); }), () => m('recy,' + it + ',' + q, () => { S.gold += Math.floor(T.I[it].p * .5) * q * 100; }), () => { if (S.coin >= 200) m('cuse', () => { S.coin -= 200; S.gold += 100; }); },
+    () => { const n = 1 + rnd(3); if (S.gold >= 10000 * n) m('ex,2,' + n, () => { S.gold -= 10000 * n; S.sm += n; }); }, () => { if (S.sm >= 1) m('ex,3,1', () => { S.sm -= 1; S.gold += 9500; }); },
+    () => m('pkc,' + k, () => { S.coin += c[0] + rnd(c[1] - c[0] + 1); }), () => m('pkc,' + k, () => { S.coin += c[0] + rnd(c[1] - c[0] + 1); }), () => { const a = md.lo !== undefined ? (Array.isArray(md.lo) ? md.lo.map(v => v * 100) : [md.lo * 100, md.lo * 100]) : md.sh; m('pkg,' + k, () => { S.gold += a[0] + rnd(a[1] - a[0] + 1); }); },
+    () => m('luck,' + S.step, () => { S.coin += 20 * (1 + S.step); }), () => m('fwhl,2,l', () => { S.gold += Math.round(20000 * .6) * 100; }), () => m('box,1,c', () => { S.coin += Math.round(600 * 1.2); }), () => { if (S.bqN === day + '|14') return; S.bqN = day + '|' + (S.bqN && S.bqN.startsWith(day) ? +S.bqN.split('|')[1] + 1 : 1); m('bnty,1,kill,20,' + day, () => { S.gold += 150000; S.coin += 900; }); },
+    () => m('enc,c,' + S.step, () => { S.coin += Math.round((30 + 10 * S.step) * 2); }), () => { if (S.sh >= 1) m('forge,' + it + ',3', () => { S.sh -= 1; S.sm += 97; }); }, () => m('mis,e12.s8', () => { S.gold += 100 * (Math.round(300 * 13 * 1.5) + Math.round(300 * 9)); }),
+    () => { S.rj200.cash >= 30 && m('rjbuy,lj', () => { S.rj200.cash -= 30; }); }, () => m('rjsell,leaf-3.fish-2', () => { S.rj200.cash += 24; }), () => { const v = T.MWP[w1] * 2 + T.MWP[w2]; if (w1 !== w2 && S.mw.cash >= v) m('mshop,' + w1 + '-2.' + w2 + '-1', () => { S.mw = Object.assign({}, S.mw, { cash: S.mw.cash - v }); }); },
+    () => m('mcsh', () => { S.mw.cash += 10; }), () => m('mfk', () => { S.mw.cash += 15; }), () => { if (S.mw.cash >= 17) m('mtr', () => { S.mw.cash -= 17; }); }];
+}
+module.exports = { device, fresh, acts, CODE };

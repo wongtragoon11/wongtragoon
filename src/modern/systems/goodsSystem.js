@@ -797,7 +797,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!ok){dvSay('เสกไม่สำเร็จ '+(why||'บันทึกไม่ได้ ลองใหม่อีกครั้ง'));return 0}DV.n++;if(MW.inMw&&!(isnd(id,'g',0)>0))fx('mwpickp');
    dvSay('เสก'+M.n+' '+got+' '+M.u+' มี '+have(id)+' '+M.u+(got<n?' ถือได้ไม่เกิน '+cap:''));return got}catch(e){G.err++;MW.er('goods','เสกของ',e);return 0}};
  const dvCash=n=>{try{if(!dvOk()){DV.deny++;return false}const ST=STM();if(!ST||!ST.has()){dvSay(DVNO);return false}n=Math.floor(+n||0);if(!(n>=1&&n<=1e9)){dvSay('เสกเงินไม่สำเร็จ จำนวนเงินไม่ถูกต้อง');return false}
-   const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+n)},true);if(!ok){dvSay('เสกเงินไม่สำเร็จ บันทึกไม่ได้ ลองใหม่อีกครั้ง');return false}DV.cash++;if(MW.inMw)fx('mwbag');
+   const ok=ST.tx(d=>{ST.why('mgm');d.cash=Math.min(1e12,d.cash+n)},true);if(!ok){dvSay('เสกเงินไม่สำเร็จ บันทึกไม่ได้ ลองใหม่อีกครั้ง');return false}DV.cash++;if(MW.inMw)fx('mwbag');
    let c='';try{const E=MW.sys.econ;c=E&&E.cashTxt?String(E.cashTxt()||''):''}catch(e){}dvSay('เสกเงินสด '+n+' บาทแล้ว '+c);return true}catch(e){G.err++;MW.er('goods','เสกเงินสด',e);return false}};
  const dvMenu=()=>{try{if(!dvOk()){DV.deny++;return}const ST=STM();if(!ST||!ST.has()){mode='play';mn=null;return dvSay(DVNO)}
    const it=Object.keys(SEC).map(s=>({t:SEC[s].n+' '+secIds(s).length+' อย่าง',s}));it.push({t:'สินค้าชุดแรกของร้าน '+dvIds('old').length+' อย่าง',s:'old'});

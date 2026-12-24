@@ -92,7 +92,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const lvTxt=id=>{const n=done(id),l=lvOf(n);return 'ระดับ '+(l+1)+' '+LVN[l]+(LVB[l]?' โบนัสร้อยละ '+LVB[l]:'')+(l<LV.length-1?' อีก '+(LV[l+1]-n)+' ครั้งขึ้นระดับ':' สูงสุดแล้ว')};
  const lvUp=(id,n)=>{const a=done(id),l=lvOf(a);return l>lvOf(Math.max(0,a-(n|0)))?' ขึ้นระดับ '+(l+1)+' '+LVN[l]:''};/* รอบ 266: พูดระดับเฉพาะตอนขึ้นระดับ */
  const pay=(id,amt,n)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));n=Math.max(0,n|0);if(!ST||!ST.has())return false;
-   const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(n){if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx[id]=Math.min(9999,(d.jx[id]|0)+n)}},true);
+   const ok=ST.tx(d=>{ST.why('mcar,'+id+','+amt+','+n);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(n){if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx[id]=Math.min(9999,(d.jx[id]|0)+n)}},true);
    if(ok)C.paid+=amt;else MW.er('career','จ่ายค่าตอบแทนไม่สำเร็จ '+amt);return ok}catch(e){bad('จ่ายค่าตอบแทน',e);return false}};
  const bonus=(id,got)=>{const b=Math.floor(Math.max(0,+got||0)*LVB[lvOf(done(id))]/100);return b>0&&pay(id,b,0)?b:0};
  /* ---------- ของเก่า: ชื่อ ราคารับซื้อต่ำสุดและสูงสุด (สตางค์ต่อกิโลกรัม ช่วงราคาจริง สิงหาคมถึงตุลาคม 2568) น้ำหนักต่อบ้าน (ขีด) เสียงตอนเก็บ ---------- */
@@ -222,7 +222,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(now>=s.next){const c=mkCust(j);if(!c){s.next=now+5000;return}c.due=now+SWAIT;s.cust=c;try{if(j.kind==='cafe'||j.kind==='hot'){const A9=AUS(),W0=Wd();if(A9&&W0)A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55)}}catch(e){}MW.tell(c.t)}return}
   if(now>u.due){s.cust=null;s.miss++;s.next=now+sGap(j);closeOrd();if(s.miss>=SMISS)return shiftEnd(GONE[j.kind]+' '+MISS3[j.kind]);MW.tell(GONE[j.kind]+' พลาดได้อีก '+(SMISS-s.miss)+' ครั้ง')}};
  const vendSell=id=>{const s=C.s,j=JM.jvend,ST=STM(),S9=SH(),P=S9&&S9.PROD[id];if(!s||!s.cust||!ST||!ST.has()||!P||vcat(id)!==s.cust.cat){MW.tell('ขายไม่สำเร็จ เลือกใหม่');return false}const sp=vprice(id),gain=sp-P.p,now=Date.now();
-  const ok=ST.tx(d=>{const op=d.op&&d.op[id]>0?1:0;if(!((d.bag[id]|0)-op>=1))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];d.cash=Math.min(1e12,d.cash+sp);d.earn=Math.min(1e12,d.earn+gain);if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx.jvend=Math.min(9999,(d.jx.jvend|0)+1)},true);
+  const ok=ST.tx(d=>{const op=d.op&&d.op[id]>0?1:0;if(!((d.bag[id]|0)-op>=1))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];ST.why('mvend,'+id);d.cash=Math.min(1e12,d.cash+sp);d.earn=Math.min(1e12,d.earn+gain);if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx.jvend=Math.min(9999,(d.jx.jvend|0)+1)},true);
   if(!ok){MW.tell('ไม่มี'+vname(id)+'แล้ว เลือกใหม่');return false}
   s.cust=null;s.next=now+sGap(j);s.served++;s.got+=sp;s.profit+=gain;C.paid+=gain;fx('mwice');fx('mwpickb',.7);act(j.ac);cost(j.life);
   MW.tell('ขาย'+vname(id)+' '+sp+' บาท กำไร '+gain+' บาท');return true};

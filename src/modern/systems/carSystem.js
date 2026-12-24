@@ -564,13 +564,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const bay=freeBay(T);/* รอบ 223 ส่วนที่ 2: ช่องรับรถ 10 ช่อง ใช้ช่องแรกที่ว่าง */
    if(!bay){tell('ช่องรับรถเต็ม ลองใหม่อีกครั้ง',1);return false}
    const e=Math.round(sNow()+DAY);spawn(t,bay);C.e=e;
-   const ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;d.cash-=T.p;d.crN=Math.min(1e9,(d.crN|0)+1);d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crT=t+1;d.crE=e;d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=Math.round(T.tank*10);d.crK=0;d.crP=0},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;ST.why('mcr,'+t);d.cash-=T.p;d.crN=Math.min(1e9,(d.crN|0)+1);d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crT=t+1;d.crE=e;d.crX=C.x;d.crY=C.y;d.crD=C.h;d.crF=Math.round(T.tank*10);d.crK=0;d.crP=0},true);
    if(!ok){C.has=0;ptSync();tell('เช่าไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    C.rent++;try{const A=AUS();if(A&&A.cash)A.cash(T.p,0)}catch(e){}
    tell('เช่า'+SN(T)+'แล้ว จ่าย '+nf(T.p)+' บาท รถอยู่'+dirTxt(C.x,C.y),1);return true}catch(e){bad('เช่ารถ',e);return false}};
  const extend=()=>{try{if(!C.has)return false;const T=TY(),ST=STM(),E=EC();const left=C.e-sNow();if(left+DAY>MAXD*DAY){tell('ต่อสัญญารวมได้ไม่เกิน '+MAXD+' วัน',1);return false}
    const cash=E&&E.cash();if(cash===null||cash<T.p){tell('เงินสดไม่พอต่อสัญญา วันละ '+nf(T.p)+' บาท',1);return false}
-   const ne=Math.round(C.e+DAY),ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;d.cash-=T.p;d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crE=ne},true);if(!ok){tell('ต่อสัญญาไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
+   const ne=Math.round(C.e+DAY),ok=ST.tx(d=>{if(!(d.cash>=T.p))return false;ST.why('mcr,'+C.t);d.cash-=T.p;d.crB=Math.min(1e12,(d.crB|0)+T.p);d.crE=ne},true);if(!ok){tell('ต่อสัญญาไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.e=ne;C.warn=0;C.ex=0;try{const A=AUS();if(A&&A.cash)A.cash(T.p,0)}catch(e){}tell('ต่อสัญญาแล้ว จ่าย '+nf(T.p)+' บาท '+leftTxt(),1);return true}catch(e){bad('ต่อสัญญา',e);return false}};
  const drop=()=>{if(C.on){C.on=0;cabSet(1)}C.has=0;C.eng=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.v=0;vClose(1);if(EV.sent){EV.sent=0;mp('crx')}ptSync();svPut(1,1)};
  const giveBack=()=>{try{if(!C.has)return false;if(C.on){tell('ลงจากรถก่อน',1);return false}if(PAX.L.length){tell('มีผู้โดยสารในรถ '+PAX.L.length+' คน ให้ลงก่อน',1);return false}/* รอบ 224 */if(!inLot()){tell('จอดรถในลานของร้านก่อน',1);return false}
@@ -581,7 +581,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fill=(baht)=>{try{if(!C.has){tell('คุณยังไม่มีรถเช่า',1);return false}if(!pumpNear()){tell('จอดรถติดตู้น้ำมันก่อน',1);return false}if(C.eng){tell('ดับเครื่องก่อน',1);return false}if(C.v>.1){tell('หยุดรถก่อน',1);return false}
    const T=TY(),pr=FUEL[T.fu][1],room=Math.max(0,T.tank-C.f);if(room<.1){tell('น้ำมันเต็มถังแล้ว',1);return false}
    let L=baht?Math.min(room,baht/pr):room;let cost=Math.ceil(L*pr);if(baht&&cost>baht)cost=baht;const E=EC(),ST=STM(),cash=E&&E.cash();if(cash===null||cash<cost){tell('เงินสดไม่พอ ต้องจ่าย '+nf(cost)+' บาท',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=cost))return false;d.cash-=cost;d.crQ=Math.min(1e12,(d.crQ|0)+cost)},true);if(!ok){tell('เติมไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
+   const ok=ST.tx(d=>{if(!(d.cash>=cost))return false;ST.why('mfuel,'+T.fu+','+cost);d.cash-=cost;d.crQ=Math.min(1e12,(d.crQ|0)+cost)},true);if(!ok){tell('เติมไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.f=Math.min(T.tank,C.f+L);C.lowT=0;C.fuelN++;svPut(1);plAt('r_lncrf_1',.55,20);mp('mwrcfu');try{const A=AUS();if(A&&A.cash)A.cash(cost,0)}catch(e){}
    tell('เติม '+L.toFixed(1)+' ลิตร '+nf(cost)+' บาท น้ำมัน '+fuelPct()+' เปอร์เซ็นต์',1);return true}catch(e){bad('เติมน้ำมัน',e);return false}};
  const fuelM=()=>{try{if(!C.has)return tell('เติมได้เฉพาะรถเช่า',1);const T=TY(),pr=FUEL[T.fu][1],room=Math.max(0,T.tank-C.f);
@@ -650,7 +650,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* น้ำมันหมดกลางทาง: บริการเติมน้ำมันถึงที่ (มีจริงในไทยผ่านแอปและปั๊มบางแห่ง) ค่าบริการ 300 บาท เติม 20 ลิตร */
  const callFuel=()=>{try{if(!C.has)return false;if(C.on&&C.v>.1){tell('หยุดรถก่อน',1);return false}if(C.eng){tell('ดับเครื่องก่อนเติมน้ำมัน',1);return false}const T=TY(),pr=FUEL[T.fu][1],L=Math.min(20,Math.max(0,T.tank-C.f));if(L<1){tell('น้ำมันยังเหลือมาก ไม่ต้องเรียก',1);return false}
    const cost=300+Math.ceil(L*pr),E=EC(),ST=STM(),cash=E&&E.cash();if(cash===null||cash<cost){tell('เงินสดไม่พอ ต้องจ่าย '+nf(cost)+' บาท',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=cost))return false;d.cash-=cost;d.crQ=Math.min(1e12,(d.crQ|0)+cost)},true);if(!ok){tell('เรียกไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
+   const ok=ST.tx(d=>{if(!(d.cash>=cost))return false;ST.why('mfcall,'+T.fu+','+cost);d.cash-=cost;d.crQ=Math.min(1e12,(d.crQ|0)+cost)},true);if(!ok){tell('เรียกไม่สำเร็จ เงินยังไม่ถูกหัก',1);return false}
    C.f=Math.min(T.tank,C.f+L);C.fuelN++;svPut(1);plAt('r_lncrf_1',.55,20);mp('mwrcfu');try{const A=AUS();if(A&&A.cash)A.cash(cost,0)}catch(e){}tell('เติม '+L.toFixed(1)+' ลิตร รวมค่าบริการ '+nf(cost)+' บาท',1);return true}catch(e){bad('เรียกเติมน้ำมัน',e);return false}};
   /* ---------- รอบ 224 (ผู้บงการสั่ง 13 ธ.ค. 2569 00:42 "ทำเหมือนเขา ไปได้ทุกที่ คนขึ้นได้ตามจำนวนเบาะนั่งของรถ" และ 00:44 "ศึกษาเกม ln ทุกอย่างให้ละเอียด") ----------
     ผู้โดยสาร: ผู้เล่นคนอื่นขึ้นรถเช่าของเจ้าได้ตามจำนวนเบาะจริงของรถคันนั้น (ตาราง CT ช่อง seat รวมคนขับ) แบบเกมต้นแบบ ที่รถมีที่นั่งตามรุ่น

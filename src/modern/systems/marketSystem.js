@@ -141,7 +141,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(have+1>mx){tell('ถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u,1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าเต็ม ใส่ได้ '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;ST.why('mmkt,'+id);d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0;{const GD=MW.sys.goods,dg=GD&&GD.isnd?GD.isnd(id,'g',t0+t+.2):0;if(dg>0)t+=dg+.2}/* รอบ 252: รับของจากคนขายแล้วเก็บเข้ากระเป๋า เสียงตามวัสดุ ต่อท้ายเสียงเงิน ไม่ทับกัน */}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);
    tell('ซื้อ'+c.n+'แล้ว จ่าย '+c.p+' บาท มี '+(have+1)+' '+c.u,1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};

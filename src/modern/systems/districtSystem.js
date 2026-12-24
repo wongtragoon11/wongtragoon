@@ -486,7 +486,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(FK.st===0){whPl('r_mwcfkf_1',.55);whAct('mwfkf');FK.st=1;return}
   if(FK.st===1&&dt>=FKSEQ[1]){whPl('r_mwcfkr_1',.5);whAct('mwfkr');FK.st=2;return}
   if(FK.st===2&&dt>=FKSEQ[2]){whPl('r_mwcfkd_1',.5);whAct('mwfkd');whFx('mwcrate',.6);FK.st=3;return}
-  if(FK.st!==3||dt<FKDUR)return;FK.st=-1;o.left--;FK.n++;let ok=false;try{const J9=MW.sys.job;ok=!!(J9&&J9.payOut&&J9.payOut(FKP,null,0))}catch(e){}if(ok)FK.got+=FKP;const pd=ok?'ได้ '+FKP+' บาท ':'แต่บันทึกค่าจ้างไม่สำเร็จ ';
+  if(FK.st!==3||dt<FKDUR)return;FK.st=-1;o.left--;FK.n++;let ok=false;try{const J9=MW.sys.job;ok=!!(J9&&J9.payOut&&J9.payOut(FKP,null,0,'mfk'))}catch(e){}if(ok)FK.got+=FKP;const pd=ok?'ได้ '+FKP+' บาท ':'แต่บันทึกค่าจ้างไม่สำเร็จ ';
   if(o.left>0){MW.tell('วางแล้ว '+pd+'เหลือ '+o.left+' พาเลท');return}
   FK.ord=null;FK.next=now+fkGap();try{const L9=MW.sys.life;if(L9&&L9.add)L9.add({thi:-3,ene:-3})}catch(e){}
   MW.tell('ครบแล้ว '+pd+'กะนี้ยก '+FK.n+' พาเลท ได้ '+FK.got+' บาท')};

@@ -75,7 +75,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(have+1>mx){tell('ถือ'+nm(id)+'ได้ไม่เกิน '+mx+' แก้ว',1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KMAX){tell('กระเป๋าเต็ม ใส่ได้ '+KMAX+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<m.p){tell('เงินสดไม่พอ ขาดอีก '+(m.p-(cash||0))+' บาท',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=m.p))return false;ST.why('mcafe,'+id);d.cash-=m.p;d.bag[id]=(d.bag[id]|0)+1;d.cfb=Math.min(1e9,(d.cfb|0)+1)},true);
    if(!ok){tell('สั่งไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
@@ -171,7 +171,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(B.miss>=SMISS)return shiftEnd(t+' พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ');return tell(t+' พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง',1)}
    const st=stars(c),m=MI[c.d],ST=STM();let tip=TIPS[st],xtra=0;if(st===5){B.streak++;if(B.streak>=3){xtra=STREAKB;B.streak=0}}else B.streak=0;
    const base=WAGE+tip+xtra,lb=LVB[lvOf(done())],bon=Math.floor(base*lb/100),amt=base+bon;
-   const ok=!!ST&&ST.has()&&ST.tx(d=>{d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);d.cfn=Math.min(1e9,(d.cfn|0)+1)},true);
+   const ok=!!ST&&ST.has()&&ST.tx(d=>{ST.why('mbar,'+st);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);d.cfn=Math.min(1e9,(d.cfn|0)+1)},true);
    fx('mwput',dl);let t=dl+.6;try{const A9=AUS();t+=A9&&A9.cash?A9.cash(m.p,t):0}catch(e){}if(tip+xtra>0)fx('mwcoin',t+.2);act('mwcfsv');try{const L9=LF();if(L9)L9.add({hun:0,thi:-2,ene:-2})}catch(e){}
    if(ok){B.served++;B.got+=amt;B.tip+=tip+xtra}else MW.er('cafe','จ่ายค่าแรงบาริสต้าไม่สำเร็จ '+amt);
    tell(c.w[0]+'ให้ '+st+' ดาว '+(ok?'ได้ '+amt+' บาท'+(tip+xtra?' รวมทิป '+(tip+xtra)+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ'),1);return ok}catch(e){bad('เสิร์ฟ',e);return false}};

@@ -119,7 +119,7 @@ class Watch {
     if (kick >= 3) W.push('เซิร์ฟเวอร์ตัดการเชื่อมต่อ ' + kick + ' ครั้งใน 40 นาที'); if (re) W.push('กฎฐานข้อมูลผิดพลาด ' + re + ' ครั้ง');
     if (pk >= 8 && conns <= pk / 4) W.push('ผู้เล่นหายไปพร้อมกัน จาก ' + pk + ' เหลือ ' + conns + ' เครื่อง');
     if (this.errs.length) W.push('โปรแกรมเซิร์ฟเวอร์ผิดพลาด ' + this.errs.length + ' ครั้ง'); if (lp >= 200) W.push('เซิร์ฟเวอร์หน่วง ' + lp + ' มิลลิวินาที');
-    if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง');
+    if (bk > 30) W.push(bk === 9999 ? 'ยังไม่มีไฟล์สำรองบนเครื่อง' : 'ไฟล์สำรองล่าสุดเก่า ' + Math.round(bk) + ' ชั่วโมง'); if (free >= 0 && free < 15) W.push('ดิสก์เหลือ ' + free + ' เปอร์เซ็นต์'); if (this.st.bad > 20) W.push('ตัวตรวจอ่านรายงานไม่ได้ ' + this.st.bad + ' ครั้ง'); if (this.srv.S.guards) { this.srv.S.guards.wake(); W.push(...this.srv.S.guards.warn()); } if (this.srv.S.money) W.push(...this.srv.S.money.warn()); // รอบ 278: แกนกลางตัวกันตัวซ่อมกับตัวตรวจเฝ้ากันเอง
     return { W, H, den, live, nb, o: { ok: this.base ? 1 : 0, at: now, rep: this.st.n, dev: live.length, bad: live.filter(d => d.p).length, old: live.filter(d => d.b !== nb).length, stuck: sk, back: bu, frz: live.filter(d => d.f).length, now: H.length, neu: neu.length, den, lag: [lp, lm], boot: this.boot, slow: this.slowest(), why: this.whys(), err: this.errs.length, bk, free, full: this.st.full, warn: W, nb: H.filter(h => nb && h.e.b === nb).length, top: H.slice(0, 10).map(h => ({ c: h.c, k: h.k, d: h.d, neu: h.neu, nb: nb && h.e.b === nb ? 1 : 0, m: label(h.e.m, h.u) })) } };
   }
   // หน้าสถานะเปิดได้ทุกคน จึงส่งผลที่คิดไว้แล้วจากรอบล่าสุด ไม่คิดใหม่ทุกครั้งที่มีคนเปิด at คือเวลาที่คิด ถ้าเก่าเกิน 1 นาทีแปลว่าตัวตรวจหยุด
@@ -140,7 +140,7 @@ function start(srv, o) {
   try { w.gc = new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.duration > 50) w.onSlow('gc', '', e.duration); }); w.gc.observe({ entryTypes: ['gc'] }); } catch (e) { w.gc = null; }
   if (srv.store.q) srv.store.q.onSlow = ms => { try { w.onSlow('commit', '', ms); } catch (e) { w.st.bad++; } };
   srv.S.watch = w; w.ready = new Promise(r => setTimeout(() => w.baseline().catch(e => { w.st.bad++; w.o.log('ตัวตรวจอ่านรายงานเดิมไม่ได้', String(e && e.message || e)); w.base = w.o.now(); }).finally(r), w.o.wait === undefined ? 3000 : w.o.wait).unref());
-  const iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref();
+  let iv; w.rearm = () => { clearInterval(iv); w.st.last = w.o.now(); iv = setInterval(() => { try { w.tick(); } catch (e) { w.st.bad++; if (w.st.bad < 5) w.o.log('ตัวตรวจผิดพลาด', String(e && e.message || e)); } }, w.o.every); iv.unref(); }; w.rearm(); // รอบ 278: ตัวกัน watch_on เรียกตั้งใหม่เมื่อหยุดเดิน
   w.stop = () => { clearInterval(iv); if (w.h) w.h.disable(); if (w.gc) w.gc.disconnect(); }; return w;
 }
 // ค่าที่อ่านจากไฟล์กฎ: ใครคือผู้บงการ และมีช่องอะไรบ้าง

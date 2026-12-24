@@ -129,7 +129,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    tell('ขึ้นซ้อนท้ายแล้ว ไป'+RD.dn+' '+RD.m+' เมตร');return true}catch(e){bad('ขึ้นรถ',e);return false}};
  /* ลงจากรถ: amt ค่าโดยสารที่ต้องจ่าย head ประโยคเปิด far บอกทิศของที่หมายที่ยังไปไม่ถึง */
  const finish=(amt,head,far)=>{try{const r=RD,ST=STM();let paid=0,ok=false;amt=Math.max(0,Math.floor(+amt||0));
-   if(ST&&ST.has())ok=ST.tx(d=>{paid=Math.min(d.cash,amt);d.cash-=paid;d.rdN=Math.min(1e9,(+d.rdN||0)+1);d.rdB=Math.min(1e12,(+d.rdB||0)+paid)},true);
+   if(ST&&ST.has())ok=ST.tx(d=>{paid=Math.min(d.cash,amt);ST.why('mride,'+amt);d.cash-=paid;d.rdN=Math.min(1e9,(+d.rdN||0)+1);d.rdB=Math.min(1e12,(+d.rdB||0)+paid)},true);
    if(!ok)paid=0;P.done++;fx('mwstrap',.2);if(paid>0){fx('mwwallet',1.1);cashFx(paid,1.6);act('mwrdpay')}/* รอบ 220: 20 บาทขึ้นไปมีเสียงแบงก์ เศษเป็นเสียงเหรียญ */
    let t=head+(paid>0?' จ่าย '+paid+' บาท'+(paid<amt?' เงินไม่พอ คนขับยอมให้':''):' ไม่คิดเงิน');
    if(far&&r.w&&cheb(r.w.x,r.w.y)>1)t+=' '+r.dn+'อยู่'+dirTxt(r.w.x,r.w.y);
@@ -299,7 +299,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(kd==='cargo'){const pk=T.k==='pkp',q=rPick(pk?CARGOP:CARGO);j.g=q[0];j.fare=fareGood(q[1],pk?25:50,m)}else if(kd==='parcel'){const q=rPick(PARC);j.g=q[0];j.fare=fareGood(q[1],10,m)}
     else{j.fare=fareCar(T.k,m);if(kd==='grp'){const bs=T.k==='bus',lo=bs?8:2,mx=Math.min(bs?29:7,dvSeat());if(mx<lo)return null;j.np=lo+Math.floor(Math.random()*(mx-lo+1));j.pn=j.pn+'กับเพื่อนอีก '+(j.np-1)+' คน'}}
     return j}return null}catch(e){dvBad('สุ่มงานขับรถ',e);return null}};
- const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
+ const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0,'mdrv,'+j.fare))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
  const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
    if(j.kd==='cargo'){dvLift(2);tell('ขนของขึ้นครบแล้ว ไปส่ง'+j.dl+' '+dirTxt(j.d.x,j.d.y)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}

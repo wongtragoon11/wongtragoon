@@ -599,7 +599,7 @@ const spdMul=()=>(window.__MW&&window.__MW.hw&&window.__MW.hw())?1:/* รอบ 
 const DROP_ROLLS=2;
 const dropRolls=(p,qf)=>{p=Number(p);if(!(p>0))return 0;/* โอกาสไม่ใช่จำนวนบวก (ตารางเสีย) ไม่ตกเลย ไม่ใช่ตกทุกครั้ง */if(pcOn('lk'))p=Math.min(1,p*1.5);/* รอบ 158 ธูปดาวโชคลาภ */let n=0;for(let i=0;i<DROP_ROLLS;i++){if(Math.random()>=p)continue;const v=Number(qf());if(Number.isFinite(v)&&v>0)n+=Math.floor(v)}return n};
 function kill(m){if(m&&m.duel&&!m.dead){try{if(window.__DL106&&window.__DL106.clamp){window.__DL106.clamp(m);if(m.hp>0)return}}catch(e){}try{window.__DL106&&window.__DL106.end(m)}catch(e){}return}if(!m||m.dead||!MD[m.k])return;/* กันสังหารซ้ำได้รางวัลซ้ำ (Anti-Dupe) */if(m.sbid&&window.__SM199&&window.__SM199.nrw(m))return;/* รอบ 199: อสูรร่วม ตีไม่ถึง 10% ไม่ได้รางวัล */const d=MD[m.k];m.dead=Date.now();m.hp=0;if(m.ai)m.ai.st='dead';S.exp+=d.xp;say('สังหาร '+d.n+(m.rk?' ร่วมกับผู้ฝึกตนคนอื่น':'')+' ได้แต้ม '+d.xp);/* ชุดแก้รอบ 199: ต้องขึ้นต้นด้วย สังหาร เสมอ ระบบเดิม 5 จุดอ่านจากคำขึ้นต้น (ตัวเก็บประวัติ HK หมวดประวัติ histCats ตัวรวมข้อความตอนออโต้ ลำดับการพูด msgKind หมวดปิดเสียง F6) เดิมรอบ 199 ขึ้นต้นว่า ร่วมล้ม จึงไม่ถูกนับเป็นการสังหาร */let sh=0;if(d.sh)sh=d.sh[0]+Math.floor(Math.random()*(d.sh[1]-d.sh[0]+1));
- if(d.lo)sh=100*(Array.isArray(d.lo)?d.lo[0]+Math.floor(Math.random()*(d.lo[1]-d.lo[0]+1)):d.lo);if(sh)S.ground.push({x:S.x,y:S.y,gold:sh});{const cr=COIN[m.k];if(cr)S.ground.push({x:S.x,y:S.y,coin:cr[0]+Math.floor(Math.random()*(cr[1]-cr[0]+1))})}
+ if(d.lo)sh=100*(Array.isArray(d.lo)?d.lo[0]+Math.floor(Math.random()*(d.lo[1]-d.lo[0]+1)):d.lo);if(sh)S.ground.push({x:S.x,y:S.y,gold:sh,k:m.k});{const cr=COIN[m.k];if(cr)S.ground.push({x:S.x,y:S.y,coin:cr[0]+Math.floor(Math.random()*(cr[1]-cr[0]+1)),k:m.k})}/* รอบ 278: k = ชนิดอสูรที่ทำเงินกองนี้ตก สมุดบัญชีเงินใช้ตรวจว่ายอดอยู่ในช่วงที่อสูรชนิดนั้นให้ได้ */
  d.it.forEach(i=>{const n=i==='wpn_hi'?1:dropRolls(.5,()=>1);if(n>0)S.ground.push({x:S.x,y:S.y,id:i,q:n})});if(m.k==='rab')S.q.k++;target=null;try{posCue('mdie',m.x,m.y,{mon:m,k:m.k})}catch(e){}const nr124=(()=>{try{const z=zoneAt(S.x,S.y);return !!z&&m.z===z.id&&Math.hypot(m.x-S.x,m.y-S.y)<=30}catch(e){return true}})();if(!nr124)window.__FAR124=(window.__FAR124|0)+1;try{if(nr124&&!isBossK(m.k)&&!m.rk&&HOOK.mpAct)HOOK.mpAct('mkill')}catch(e){}autoLoot(m);if(nr124)setTimeout(()=>{try{sfx('pickq')}catch(e){}},700);/* รอบ 124: อสูรที่ผู้ติดตามฆ่าในแผนที่อื่นหรือไกลเกิน 30 ก้าว ไม่มีเสียงเก็บของดังกลางหัว และไม่ส่งเสียงสังหารจากตัวเจ้าให้คนรอบตัว ของยังเข้ากระเป๋าเหมือนเดิม */KILLH.forEach(h=>{try{h(m)}catch(e){bugLog('สังหาร',e.message)}})}/* อสูรตาย: ร้องตายแล้วร่างล้ม ตามด้วยเสียงเก็บของ ไม่ดังทับกัน */
 function uqRun(f){HOOK.uq=(HOOK.uq|0)+1;try{return f()}finally{HOOK.uq=Math.max(0,(HOOK.uq|0)-1)}}function ukill(m){return uqRun(()=>kill(m))}/* รอบ 222 ส่วนที่ 10 (ผู้บงการแจ้ง 12 ธ.ค. 2569 20:24 ถึง 20:26): อสูรที่ศิษย์ ผู้อาวุโส หรือสัตว์อสูรฆ่า ของและแต้มเข้ากระเป๋าเหมือนเดิม แต่ไม่ส่งเสียงใดเป็นการกระทำของเจ้า (เดิมคนรอบตัวได้ยินเสียงร่างอสูรล้มดังปึ๊บๆ จากตัวเจ้าที่ยืนเฉยๆ) */
 
@@ -671,7 +671,7 @@ const skInfo=id=>{const k=SK[id];if(k.sp)return spInfo(k);if(k.passive)return '�
 /* ระยะของวิชาบอกชัดเจน: ระยะตอนนี้ตามขั้นพลัง และระยะสูงสุดของวิชา */
 function rngTxt(k){const r=effRng(k),T=REACH_BIG.find(t=>stepCap()>=t[0]),top=T?T[1]:15,mul=T?T[2]:1,mx=k.basic?top:Math.min(Math.round((Number(k.rng)||1.5)*mul*10)/10,top);return 'ไกล '+r+' ก้าว'+(r<mx?' (สูงสุด '+mx+' ก้าวเมื่อขั้นพลังสูงพอ)':'')}
 function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat(ids.map(id=>({t:SK[id].n+' — '+skInfo(id)+' ราคา '+SKT[id].pr+' หินต่ำ ต้องถึง '+realmName(SKT[id].lv)+(S.known.includes(id)?' (เรียนแล้ว)':'')+skDesc(id),id})));
- menu(n.n+' (มีหินวิญญาณ '+Math.floor(S.gold/100)+' ก้อน)',it,{ent:x=>{if(x.s)return x.s.f();const id=x.id,T=SKT[id];if(need&&S.sect!==need)return say('ศิษย์ของสำนักนี้เท่านั้นที่เรียนวิชานี้ได้');if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');if(S.step<T.lv)return say('ต้องถึง '+realmName(T.lv)+' จึงเรียนได้');const T9=window.__HMDISC?window.__HMDISC(T.pr):T.pr,c=T9*100;if(S.gold<c)return say('หินวิญญาณไม่พอ ต้องใช้ '+T9+' ก้อน มี '+Math.floor(S.gold/100));S.gold-=c;S.known.push(id);sfx('buy');say('เรียน '+SK[id].n+' สำเร็จ กด S เพื่อติดตั้งที่ปุ่มตัวเลข');const ix=mn.i;teachMenu(n,ids,svc,need);mn.i=ix;say(mn.items[ix].t,1)}})}
+ menu(n.n+' (มีหินวิญญาณ '+Math.floor(S.gold/100)+' ก้อน)',it,{ent:x=>{if(x.s)return x.s.f();const id=x.id,T=SKT[id];if(need&&S.sect!==need)return say('ศิษย์ของสำนักนี้เท่านั้นที่เรียนวิชานี้ได้');if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');if(S.step<T.lv)return say('ต้องถึง '+realmName(T.lv)+' จึงเรียนได้');const T9=window.__HMDISC?window.__HMDISC(T.pr):T.pr,c=T9*100;if(S.gold<c)return say('หินวิญญาณไม่พอ ต้องใช้ '+T9+' ก้อน มี '+Math.floor(S.gold/100));mny('learn,'+id+','+(T9<T.pr?1:0),()=>{S.gold-=c});S.known.push(id);sfx('buy');say('เรียน '+SK[id].n+' สำเร็จ กด S เพื่อติดตั้งที่ปุ่มตัวเลข');const ix=mn.i;teachMenu(n,ids,svc,need);mn.i=ix;say(mn.items[ix].t,1)}})}
 
 //#endregion [game 000930]
 
@@ -728,14 +728,14 @@ function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat
    f:()=>MS.filter(m=>BOSSES.includes(m.k)).forEach(m=>say(MD[m.k].n+(m.dead?' เกิดอีกประมาณ '+Math.max(1,Math.ceil((respMs(m)-(nowT()-m.dead))/60000))+' นาที':' พร้อมท้า')))},
   {n:'ชะตาลิขิต',d:'สุ่มพรจากฟ้า',c:()=>3+S.step,
    f:()=>{const o=[()=>{add('pill_hp',2);say('ชะตาให้โอสถสมานแผล 2 เม็ด')},
-     ()=>{const v=100*(1+S.step);S.coin+=v;say('ชะตาให้เหรียญทอง '+v)},
+     ()=>{const v=100*(1+S.step);mny('fate,'+S.step,()=>{S.coin+=v});say('ชะตาให้เหรียญทอง '+v)},
      ()=>{const v=200*(1+S.step);S.exp+=v;say('ชะตาให้แต้มฝึกฝน '+v)},
      ()=>say('ฟ้าเงียบ ไม่ได้อะไร')];o[Math.floor(Math.random()*o.length)]()}}];
  A.divine=function(){
   menu('พยากรณ์ฟ้าลิขิต มีหินต่ำ '+Math.floor(S.gold/100)+' ก้อน',DV.map(x=>({t:x.n+' ราคา '+x.c()+' หินต่ำ '+x.d,x})),
    {ent:y=>{const c=y.x.c();if(S.gold<c*100)return say('หินวิญญาณไม่พอ ต้องใช้ '+c+' ก้อน');
-    S.gold-=c*100;mode='play';sfx('cast');y.x.f()}})};
- KILLH.push(m=>{if((S.luck||0)>0){S.luck--;const v=20*(1+S.step);S.coin+=v;say('พรโชค ได้เหรียญทองเพิ่ม '+v+' เหลืออีก '+S.luck+' ตัว')}});/* พรโชค: ตะขอหลังสังหาร (เดิมห่อ kill) */
+    mny('div,'+DV.indexOf(y.x)+','+S.step,()=>{S.gold-=c*100});mode='play';sfx('cast');y.x.f()}})};
+ KILLH.push(m=>{if((S.luck||0)>0){S.luck--;const v=20*(1+S.step);mny('luck,'+S.step,()=>{S.coin+=v});say('พรโชค ได้เหรียญทองเพิ่ม '+v+' เหลืออีก '+S.luck+' ตัว')}});/* พรโชค: ตะขอหลังสังหาร (เดิมห่อ kill) */
  Object.assign(KEYS,{'S+f':'forbid','S+d':'divine'});
  MAIN.push(['ศาสตร์ต้องห้าม (Shift+F)','S+KeyF'],['พยากรณ์ฟ้าลิขิต (Shift+D)','S+KeyD']);
  [['ต้องห้าม','KeyF','ปุ่ม ศาสตร์ต้องห้าม'],['พยากรณ์','KeyD','ปุ่ม พยากรณ์ฟ้าลิขิต']].forEach(([l,c,a])=>{

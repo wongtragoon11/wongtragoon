@@ -24,7 +24,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rnd=(a,b)=>a+Math.random()*(b-a);
  const active=()=>!!J.k||crOn();
  const canWork=()=>{const L9=LF();if(!L9)return '';const b=L9.busy();if(b)return b;return L9.canDo()};
- const payOut=(amt,key,n)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));if(!ST||!ST.has())return false;const ok=ST.tx(d=>{d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(key)d[key]=Math.min(1e9,d[key]+(n||0))},true);if(ok)J.paid+=amt;else MW.er('job','จ่ายค่าจ้างไม่สำเร็จ '+amt);return ok}catch(e){J.err++;MW.er('job','จ่ายค่าจ้าง',e);return false}};
+ const payOut=(amt,key,n,wy)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));if(!ST||!ST.has())return false;const ok=ST.tx(d=>{ST.why(wy);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(key)d[key]=Math.min(1e9,d[key]+(n||0))},true);if(ok)J.paid+=amt;else MW.er('job','จ่ายค่าจ้างไม่สำเร็จ '+amt);return ok}catch(e){J.err++;MW.er('job','จ่ายค่าจ้าง',e);return false}};
  const cashNow=()=>{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''};
  const dirTxt=(x,y)=>{const W0=Wd(),dx=x-S.x,dy=y-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'อยู่ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'};
  const tod=()=>{try{const p=MW.sys.time.parts(),h=p.h;return (h>=11&&h<13)||(h>=17&&h<20)?'peak':(h>=6&&h<22)?'day':'night'}catch(e){return 'day'}};
@@ -54,7 +54,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const delDone=()=>{try{const d=J.del;if(!d||J.k!=='del'){MW.tell('ไม่มีของที่ต้องส่งที่นี่');return false}if(Math.hypot(S.x-d.w.x,S.y-d.w.y)>2.6){MW.tell('ยังไม่ถึง '+dirTxt(d.w.x,d.w.y));return false}
    const now=Date.now(),late=now>d.due;let tip=0;if(!late){const r=Math.random();for(const a of DTIP){if(r<a[0]){tip=a[1];break}}}const tot=d.pay+tip;
    fx('mwknock');act('mwknock');try{const A9=AUS();if(A9)A9.play('r_mwscro_'+(1+Math.floor(Math.random()*2)),{g:.5,bus:'sfx',att:.01,rel:.1,at:1.3})}catch(e){}fx('mwbag',2);fx('mwrcpt',2.7);
-   const lab=d.lab;delClear();J.nextOrd=now+delGap();const ok=payOut(tot,'jd',1);try{const L9=LF();if(L9)L9.add({hun:-5,thi:-10,ene:-8})}catch(e){}
+   const lab=d.lab;delClear();J.nextOrd=now+delGap();const ok=payOut(tot,'jd',1,'mdel,'+tot);try{const L9=LF();if(L9)L9.add({hun:-5,thi:-10,ene:-8})}catch(e){}
    MW.tell(ok?'ส่งแล้ว ได้ '+tot+' บาท'+(tip?' รวมทิป '+tip+' บาท':'')+(late?' ส่งช้า':''):'ส่งแล้ว แต่บันทึกค่าส่งไม่สำเร็จ');return ok}catch(e){J.err++;MW.er('job','ส่งของ',e);return false}};
  const delCancel=why=>{if(J.k!=='del')return;delClear();J.canc++;J.nextOrd=Date.now()+delGap();if(why)MW.tell(why)};
  /* ---------- 2) งานแคชเชียร์ ---------- */
@@ -65,12 +65,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    MW.tell('เริ่มกะแคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท'+MW.hint('jcash','ลูกค้ามา กด Enter สแกนทีละชิ้น','ลูกค้ามา แตะปุ่ม โต้ตอบ สแกนทีละชิ้น'));return true}catch(e){J.err++;MW.er('job','เริ่มกะแคชเชียร์',e);return false}};
  const cashScan=()=>{const c=J.cash;if(!c)return false;const u=c.cust;if(!u){MW.tell('ยังไม่มีลูกค้า');return false}
   fx('mwbeep');u.left--;if(u.left>0){MW.tell('เหลือ '+u.left+' ชิ้น',1);return true}
-  billFx(1,.05);fx('mwcoin',.6);/* รอบ 220: รับแบงก์จากลูกค้า แล้วทอนเหรียญ */fx('mwrcpt',.95);fx('mwbag',1.6);act('mwpay');c.cust=null;c.served++;c.next=Date.now()+cGap();const ok=payOut(CPAY,'jc',1);if(ok)c.got+=CPAY;try{const L9=LF();if(L9)L9.add({thi:-3,ene:-3})}catch(e){}
+  billFx(1,.05);fx('mwcoin',.6);/* รอบ 220: รับแบงก์จากลูกค้า แล้วทอนเหรียญ */fx('mwrcpt',.95);fx('mwbag',1.6);act('mwpay');c.cust=null;c.served++;c.next=Date.now()+cGap();const ok=payOut(CPAY,'jc',1,'mcsh');if(ok)c.got+=CPAY;try{const L9=LF();if(L9)L9.add({thi:-3,ene:-3})}catch(e){}
   MW.tell('ลูกค้าไปแล้ว '+(ok?'ได้ '+CPAY+' บาท':'แต่บันทึกเงินไม่สำเร็จ'));return true};
  const cashEnd=why=>{const c=J.cash;if(J.k!=='cash'||!c)return;J.k='';J.cash=null;
   MW.tell((why?why+' ':'')+'เลิกกะแล้ว '+c.served+' คน ได้ '+c.got+' บาท')};
  /* จ่ายค่าจ้างเป็นงวด: s = สถานะกะ (t0 เวลาเริ่ม pm นาทีที่จ่ายแล้ว got เงินที่ได้แล้ว pt เวลาที่ลองจ่ายล่าสุด) CH = [นาทีต่องวด บาทต่องวด] upto = เวลาสิ้นสุดที่นับได้ */
- const chunkPay=(s,CH,upto,now)=>{const min=Math.floor((upto-s.t0)/60000);if(min-s.pm<CH[0]||now-s.pt<5000)return 0;s.pt=now;if(!payOut(CH[1]))return 0;s.pm+=CH[0];s.got+=CH[1];MW.tell('ครบ '+CH[0]+' นาที ได้ '+CH[1]+' บาท');return CH[1]};
+ const chunkPay=(s,CH,upto,now)=>{const min=Math.floor((upto-s.t0)/60000);if(min-s.pm<CH[0]||now-s.pt<5000)return 0;s.pt=now;if(!payOut(CH[1],null,0,'mchk,'+CH[0]+','+CH[1]))return 0;s.pm+=CH[0];s.got+=CH[1];MW.tell('ครบ '+CH[0]+' นาที ได้ '+CH[1]+' บาท');return CH[1]};
  const cashTick=now=>{const c=J.cash;if(!c)return;if(!atStaff())return cashEnd('ออกจากหลังเคาน์เตอร์');const u=c.cust;
   if(!u){if(now>=c.next){const n=1+Math.floor(Math.random()*4);c.cust={n,left:n,t:now,due:now+CWAIT};try{const A9=AUS(),W0=Wd();if(A9){A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55);for(let i=0;i<n;i++)A9.fx('mwput',1.4+i*.35,.6)}}catch(e){}
     MW.tell('ลูกค้ามา '+n+' ชิ้น')}return}
@@ -92,7 +92,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    fx('mwrustle');act('mwlitp');wRm(w);J.lit.splice(J.lit.indexOf(w),1);p.picked++;p.last=Date.now();try{const ST=STM();ST.set('jl',Math.min(1e9,(ST.get('jl')||0)+1));const L9=LF();if(L9)L9.add({thi:-4,ene:-3})}catch(e){}
    J.litT=Date.now()+1500;MW.tell('เก็บแล้ว '+p.picked+' ชิ้น '+litTxt());return true}catch(e){J.err++;MW.er('job','เก็บขยะ',e);return false}};
  const parkUpto=p=>p.picked>0?Math.min(Date.now(),p.last+60000):p.t0;/* นับเวลาถึง 1 นาทีหลังเก็บขยะชิ้นล่าสุด (ยืนเฉยๆ ไม่ได้ค่าจ้าง) */
- const parkEnd=why=>{const p=J.park;if(J.k!=='park'||!p)return;J.k='';J.park=null;litClear();const min=Math.max(0,Math.floor((parkUpto(p)-p.t0)/60000)),pay=Math.floor(Math.max(0,min-p.pm)*PWAGE/60);let ok=true;if(pay>0)ok=payOut(pay);const tot=p.got+(ok?pay:0);
+ const parkEnd=why=>{const p=J.park;if(J.k!=='park'||!p)return;J.k='';J.park=null;litClear();const min=Math.max(0,Math.floor((parkUpto(p)-p.t0)/60000)),pay=Math.floor(Math.max(0,min-p.pm)*PWAGE/60);let ok=true;if(pay>0)ok=payOut(pay,null,0,'mprk,'+(min-p.pm));const tot=p.got+(ok?pay:0);
   MW.tell((why?why+' ':'')+'เลิกงานแล้ว เก็บได้ '+p.picked+' ชิ้น ได้ '+tot+' บาท'+(ok?'':' งวดสุดท้ายบันทึกไม่สำเร็จ'))};
  const parkTick=now=>{const p=J.park;if(!p)return;if(!inPark())return parkEnd('ออกจากสวนแล้ว');if(now-p.last>LIDLE)return parkEnd('ไม่ได้เก็บขยะเกิน 5 นาที');chunkPay(p,PCH,parkUpto(p),now);
   if(J.lit.length<LMAX&&now>=J.litT){litSpawn();J.litT=now+2500}

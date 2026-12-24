@@ -24,7 +24,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fx=(g,dl)=>{try{const A9=AUS();return A9&&A9.fx?A9.fx(g,dl||0):false}catch(e){return false}};
  const cashFx=n=>{try{const A9=AUS();return A9&&A9.cash?+A9.cash(n,0)||0:0}catch(e){return 0}};
  /* จ่ายเงินสด n บาท และบวกช่องสถิติ k (ทำในธุรกรรมเดียว เงินไม่พอไม่หัก) */
- const pay=(n,k)=>{try{const s=ST(),E=EC();if(!s||!E)return false;const c=E.cash();if(c===null||c<n)return false;return !!s.tx(d=>{if(!(d.cash>=n))return false;d.cash-=n;if(k)d[k]=Math.min(1e12,(Number.isInteger(d[k])?d[k]:0)+n)},true)}catch(e){bad('จ่ายเงิน',e);return false}};
+ const pay=(n,k)=>{try{const s=ST(),E=EC();if(!s||!E)return false;const c=E.cash();if(c===null||c<n)return false;return !!s.tx(d=>{if(!(d.cash>=n))return false;s.why('misl,'+(k||'tuk')+','+n);d.cash-=n;if(k)d[k]=Math.min(1e12,(Number.isInteger(d[k])?d[k]:0)+n)},true)}catch(e){bad('จ่ายเงิน',e);return false}};
  const addN=(k,n,mx)=>{try{const s=ST();if(s)s.tx(d=>{d[k]=Math.min(mx||1e9,(Number.isInteger(d[k])?d[k]:0)+n)},true)}catch(e){bad('บันทึกสถิติ',e)}};
  const lack=n=>{let c=0;try{c=EC().cash()||0}catch(e){}return 'เงินสดไม่พอ ต้องใช้ '+n+' บาท มี '+c+' บาท'};
  const mv=(z,l,t)=>{if(!DS.mvTo(z.X0+l,z.Y0+t)){tell('ไปไม่สำเร็จ ลองใหม่อีกครั้ง',1);return false}IL.lock=Date.now()+600;return true};
@@ -178,7 +178,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(have+1>mx){tell('ถือ'+c.n+'ได้ไม่เกิน '+mx+' '+c.u,1);return false}
    if(!(id in bg)&&Object.keys(bg).length>=KM){tell('กระเป๋าเต็ม ใส่ได้ '+KM+' ชนิด',1);return false}
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
-   if(!st.tx(d=>{if(!(d.cash>=c.p))return false;d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
+   if(!st.tx(d=>{if(!(d.cash>=c.p))return false;st.why('mmkt,'+id);d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true)){tell('ซื้อไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    IL.cpb++;let t0=0,t=0;try{const A9=AUS(),g=M.ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=+M.CKD[g]||0}t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0}catch(e){}
    IL.cpl=now+Math.min(3900,Math.round((t0+t)*1000)+150);
    tell('ซื้อ'+c.n+'แล้ว จ่าย '+c.p+' บาท มี '+(have+1)+' '+c.u,1);return true}catch(e){bad('ซื้อของในตลาดเจ้าพรหม',e);return false}};

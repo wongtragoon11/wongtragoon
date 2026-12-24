@@ -70,7 +70,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(tokN()>=1){tell('มีเหรียญอยู่แล้ว ใช้ที่ประตูกั้นขาเข้า',1);return false}
    const bg=ST.get('bag')||{};if(!(TOK in bg)&&Object.keys(bg).length>=Math.min(KMAX,ST.BN||KMAX)){tell('กระเป๋าเต็ม ใส่ได้ '+Math.min(KMAX,ST.BN||KMAX)+' ชนิด',1);return false}
    const c=E.cash();if(c===null||c<FARE){tell('เงินสดไม่พอ ขาดอีก '+(FARE-(c||0))+' บาท เดินทางเดินลอยฟ้าได้',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=FARE)||((d.bag[TOK]|0)>=1))return false;d.cash-=FARE;d.bag[TOK]=1;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=FARE)||((d.bag[TOK]|0)>=1))return false;ST.why('mtr');d.cash-=FARE;d.bag[TOK]=1;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    let t=0;try{const A9=AUS();t=A9&&A9.cash?+A9.cash(FARE,0)||0:0}catch(e){}TR.buy++;TR.lock=Date.now()+Math.min(3500,Math.round(t*1000)+200);
    tell('ได้เหรียญแล้ว จ่าย '+FARE+' บาท',1);return true}catch(e){bad('ซื้อเหรียญโดยสาร',e);return false}};
@@ -89,7 +89,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(tokN()>=1){const ok=ST.tx(d=>{if(!((d.bag[TOK]|0)>=1))return false;d.bag[TOK]=(d.bag[TOK]|0)-1;if(d.bag[TOK]<=0)delete d.bag[TOK]},true);if(!ok)return tell('หยอดเหรียญไม่สำเร็จ',1);
     const d=durOf('mwrslot');fx('mwrslot',0);fx('mwrgate',d>0?d+.05:.4);TR.lock=Date.now()+Math.round((d>0?d:.4)*1000)+700;msg='หยอดเหรียญแล้ว ออกมาด้านนอก'}
    else{/* อยู่ด้านในโดยไม่มีเหรียญ (เหรียญหายหรือข้อมูลผิด): ของจริงพนักงานเก็บค่าโดยสารแล้วเปิดให้ออก ห้ามมีทางตัน */const E=EC(),c=E?E.cash():null;let paid=0;
-    if(c!==null&&c>=FARE)paid=ST.tx(d=>{if(!(d.cash>=FARE))return false;d.cash-=FARE;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true)?1:0;
+    if(c!==null&&c>=FARE)paid=ST.tx(d=>{if(!(d.cash>=FARE))return false;ST.why('mtr');d.cash-=FARE;d.rsp=Math.min(1e12,(Number.isInteger(d.rsp)?d.rsp:0)+FARE)},true)?1:0;
     fx('mwrgate',0);TR.free++;TR.lock=Date.now()+900;msg='ไม่มีเหรียญ '+(paid?'จ่าย '+FARE+' บาท':'พนักงานให้ออก')+' ออกมาด้านนอก'}
    if(!DS.mvTo(ZR.X0+g.gu[0],ZR.Y0+g.gu[1]))return tell('ผ่านประตูกั้นไม่สำเร็จ',1);TR.out++;
    tell(msg,1)}catch(e){bad('ประตูกั้นขาออก',e)}};

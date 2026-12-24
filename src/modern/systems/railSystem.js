@@ -69,7 +69,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(tkN(y.tk)>=TKMX){tell('มี'+y.tn+'อยู่แล้ว '+TKMX+' '+TKU,1);return false}
    const bg=ST.get('bag')||{},mxk=Math.min(KMAX,ST.BN||KMAX);if(!(y.tk in bg)&&Object.keys(bg).length>=mxk){tell('กระเป๋าเต็ม ใส่ได้ '+mxk+' ชนิด ซื้อตั๋วบนรถได้',1);return false}
    const c=E.cash();if(c===null||c<y.fare){tell('เงินสดไม่พอ ขาดอีก '+(y.fare-(c||0))+' บาท ขึ้นรถไปก่อนได้',1);return false}
-   const ok=ST.tx(d=>{if(!(d.cash>=y.fare)||((d.bag[y.tk]|0)>=TKMX))return false;d.cash-=y.fare;d.bag[y.tk]=(d.bag[y.tk]|0)+1;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+y.fare)},true);
+   const ok=ST.tx(d=>{if(!(d.cash>=y.fare)||((d.bag[y.tk]|0)>=TKMX))return false;ST.why('mrl,'+y.ty);d.cash-=y.fare;d.bag[y.tk]=(d.bag[y.tk]|0)+1;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+y.fare)},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
    let tt=0;try{const A9=AUS();tt=A9&&A9.cash?+A9.cash(y.fare,0)||0:0}catch(e){}RL.buy++;RL.lock=Date.now()+Math.min(3500,Math.round(tt*1000)+200);
    tell('ซื้อ'+y.tn+'แล้ว จ่าย '+y.fare+' บาท',1);return true}catch(e){bad('ซื้อตั๋วรถไฟ',e);return false}};
@@ -110,7 +110,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   alight(sv.to,sv.ap,arrTxt(sv))};
  /* นายตรวจตรวจตั๋ว: มีตั๋วตรงชนิด เจาะแล้วเก็บ / มีตั๋วอีกชนิด ใช้แทนได้ (ตั๋วรถธรรมดาขึ้นรถเร็วเก็บส่วนต่าง) / ไม่มีตั๋ว ออกตั๋วบนขบวนราคาเดียวกัน / เงินไม่พอ ให้เดินทางต่อ ไม่มีทางตัน */
  const conduct=()=>{RL.tkd=1;try{const ST=STM(),E=EC(),sv=SV[RL.sv],y=TY[sv.ty],o=TY[sv.ty===1?2:1];if(!ST||!ST.has())return;const use=k=>ST.tx(d=>{if(!((d.bag[k]|0)>=1))return false;d.bag[k]=(d.bag[k]|0)-1;if(d.bag[k]<=0)delete d.bag[k]},true);
-   const pay=n=>{const c=E?E.cash():null;if(c===null||c<n)return false;return !!ST.tx(d=>{if(!(d.cash>=n))return false;d.cash-=n;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+n)},true)};
+   const pay=n=>{const c=E?E.cash():null;if(c===null||c<n)return false;return !!ST.tx(d=>{if(!(d.cash>=n))return false;ST.why('mrlc,'+n);d.cash-=n;d.lsp=Math.min(1e12,(Number.isInteger(d.lsp)?d.lsp:0)+n)},true)};
    if(tkN(y.tk)>=1&&use(y.tk))return tell('ตรวจตั๋วแล้ว');
    if(tkN(o.tk)>=1&&use(o.tk)){const df=y.fare-o.fare;if(df<=0)return tell('ตรวจตั๋วแล้ว ไม่คืนส่วนต่าง');
     if(pay(df)){RL.pay++;return tell('ตรวจตั๋วแล้ว จ่ายส่วนต่าง '+df+' บาท')}RL.free++;return tell('ตรวจตั๋วแล้ว ขาดส่วนต่าง '+df+' บาท นายตรวจให้ไปต่อ')}
