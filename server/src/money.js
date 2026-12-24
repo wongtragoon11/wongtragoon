@@ -159,10 +159,10 @@ class Money {
     const c = (this.q.lim.get(uid, key, d) || { c: 0 }).c + (o.add !== undefined ? Number(p[o.add]) || 1 : 1); this.q.setLim.run(uid, key, d, c); return no || (c > (o.max || 1) ? (o.once ? 'once' : 'lim') : '');
   }
   // เงินที่คืนต้องมีรายการจ่ายมาก่อน อ่านย้อนจากสมุดเฉพาะตอนมีรายการคืน (เกิดน้อยมาก)  back: 1 = ยกเลิกการจ่ายที่อยู่ก่อนหน้าพอดี (payBack ในเกมคืนทันทีในจังหวะเดียวกัน)  back: รหัส = ไม่เกินที่จ่ายด้วยรหัสนั้น หักที่คืนไปแล้ว
-  // in: คืนได้ภายในกี่วินาทีหลังจ่าย  เจอช่วงที่รายการในสมุดไม่ครบก่อนพบ = ตัดสินไม่ได้ (half) จดไว้ ไม่แก้ยอด
+  // in: คืนได้ภายในกี่วินาทีหลังจ่าย  same: ต้องอยู่ในรอบเปิดเกมเดียวกัน (รอบ 296)  เจอช่วงที่รายการในสมุดไม่ครบก่อนพบ = ตัดสินไม่ได้ (half) จดไว้ ไม่แก้ยอด
   backOk(uid, o, p, e, now) {
-    const V = a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]], want = V(e.d), got = [0, 0, 0, 0], one = o.back === 1, code = one ? p[0] : o.back, me = e.w.split(',')[0]; if (!code || code === me) return 'par';
-    for (const x of this.q.last.iterate(uid)) { if (o.in && now - x.t > o.in * 1000) break; const c = x.w.split(',')[0], z = this.K.zero(); if (c === code || (!one && c === me)) { if (x.d) this.K.read(z, x.d); V(z).forEach((v, i) => { got[i] -= v; }); if (want.every((v, i) => !(v > 0) || v <= got[i] + 1e-6 + v * 1e-9)) return ''; if (one) return 'src'; continue; } if (one ? c === 'zc' : c === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return 'half'; if (one) return 'src'; } return 'src';
+    const V = this.K.worth, want = V(e.d), got = want.map(() => 0), one = o.back === 1, code = one ? p[0] : o.back, me = e.w.split(',')[0]; if (!code || code === me) return 'par';
+    for (const x of this.q.last.iterate(uid)) { if (o.in && now - x.t > o.in * 1000) break; const c = x.w.split(',')[0], z = this.K.zero(); if (c === code || (!one && c === me)) { if (x.d) this.K.read(z, x.d); V(z).forEach((v, i) => { got[i] -= v; }); if (want.every((v, i) => !(v > 0) || v <= got[i] + 1e-6 + v * 1e-9)) return ''; if (one) return 'src'; continue; } if (one ? c === 'zc' : c === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return o.same && c === 'open' ? 'src' : 'half'; if (one) return 'src'; } return 'src';
   }
   isGm(uid) { if (this.owner === undefined) { try { this.owner = require('../deploy/fb-announce.js').ownerUid(this.srv.o.rulesFile); } catch (e) { this.owner = null; } } if (uid === this.owner) return true; try { return this.srv.store.leaf(['admins', uid]) !== null; } catch (e) { return false; } }
   // ---------- ตามเก็บจากเซฟบนดิสก์ ----------

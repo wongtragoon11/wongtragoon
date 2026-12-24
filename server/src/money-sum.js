@@ -6,7 +6,7 @@ const near = (a, b) => Math.abs(a - b) <= 1e-6 + 1e-9 * Math.max(Math.abs(a), Ma
 const alike = (a, b) => a.every((v, i) => near(v, b[i]) || Math.abs(v - b[i]) <= 1e-3);
 const rowHash = (h, t, uid, ep, n, w, d, c, r) => crypto.createHash('sha1').update(h + '|' + t + '|' + uid + '|' + ep + '|' + n + '|' + w + '|' + d + '|' + c + '|' + r).digest('hex').slice(0, 16);
 const VEC = {
-  zero: () => [0, 0, 0, 0, 0, 0, 0], pos: d => d.map(v => (v > 0 ? v : 0)), copy: a => a.slice(), alike, some: d => d.some(v => v), up: d => d.some(v => v > 0), diff: (a, b) => a.map((v, i) => (near(v, b[i]) ? 0 : v - b[i])), add(t, d) { d.forEach((v, i) => { t[i] += v; }); },
+  zero: () => [0, 0, 0, 0, 0, 0, 0], worth: a => [a[0], a[1] / 100 + a[2] * 100 + a[3] * 1e4 + a[4] * 1e6, a[5], a[6]] /* หินทุกระดับรวมเป็นหินต่ำ */, pos: d => d.map(v => (v > 0 ? v : 0)), copy: a => a.slice(), alike, some: d => d.some(v => v), up: d => d.some(v => v > 0), diff: (a, b) => a.map((v, i) => (near(v, b[i]) ? 0 : v - b[i])), add(t, d) { d.forEach((v, i) => { t[i] += v; }); },
   str: d => d.map((v, i) => (v ? i + (v < 0 ? '' : '+') + v : '')).filter(Boolean).join('_'), read(t, s) { for (const x of s.split('_')) t[+x[0]] += Number(x.slice(1)); },
 };
 // ชื่อของไม่มีเครื่องหมายบวกลบและทับ จึงใช้คั่นได้ จำนวนที่กลายเป็นศูนย์เอาชื่อออก
@@ -21,7 +21,7 @@ const MAP = {
 // รอบ 286: สมุดขั้นพลัง [ขั้นพลัง, แต้มฝึกฝน, แต้มสูงสุดที่เคยผ่าน] เศษทศนิยมจากการบวกลบโตตามช่องที่สาม ไม่ใช่ตามยอดตอนนี้ เพราะแต้มขึ้นถึงล้านล้านแล้วกลับมาใกล้ศูนย์ทุกครั้งที่ทะลวงขั้น
 const eqX = (a, b) => near(a[1], b[1]) || Math.abs(a[1] - b[1]) <= Math.max(1e-3, 1e-11 * Math.max(a[2] || 0, b[2] || 0));
 const RLM = {
-  zero: () => [0, 0, 0], pos: d => [Math.max(0, d[0]), Math.max(0, d[1]), 0], copy: a => a.slice(), alike: (a, b) => a[0] === b[0] && eqX(a, b), some: d => !!(d[0] || d[1]), up: d => d[0] > 0 || d[1] > 0, diff: (a, b) => [a[0] - b[0], eqX(a, b) ? 0 : a[1] - b[1], 0],
+  zero: () => [0, 0, 0], worth: a => [a[0], a[1]], pos: d => [Math.max(0, d[0]), Math.max(0, d[1]), 0], copy: a => a.slice(), alike: (a, b) => a[0] === b[0] && eqX(a, b), some: d => !!(d[0] || d[1]), up: d => d[0] > 0 || d[1] > 0, diff: (a, b) => [a[0] - b[0], eqX(a, b) ? 0 : a[1] - b[1], 0],
   add(t, d) { t[0] += d[0]; t[1] += d[1]; t[2] = Math.max(t[2] || 0, Math.abs(t[1])); }, str: d => VEC.str(d.slice(0, 2)), read(t, s) { const d = [0, 0]; for (const x of s.split('_')) d[+x[0]] += Number(x.slice(1)); RLM.add(t, d); },
 };
 const kit = K => {
