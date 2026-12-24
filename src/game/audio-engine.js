@@ -3974,7 +3974,7 @@ try{(()=>{
  /* ตัวกวาดข้อมูลทั้งเกม: จำสภาพตอนเริ่ม แล้วเดินตรวจทีละ 500 รายการต่อรอบ */
  const nameOk2=n=>typeof n==='string'&&n.trim().length>0&&!/undefined|NaN|\[object/.test(n);
  const numsOk=o=>{for(const k in o){const v=o[k];if(typeof v==='number'&&!Number.isFinite(v))return false}return true};
- const SW={cats:[],ci:0,i:0,base:{},bad:{},n:0,pass:0,per:0,ready:0};
+ const SW={cats:[],ci:0,i:0,base:{},bad:{},at:{},n:0,pass:0,per:0,ready:0};
  const swInit=()=>{try{const Z0=Z.slice(),ZI={};Z0.forEach(z=>{ZI[z.id]=z});const IK=Object.keys(I),SKK=Object.keys(SK),MDK=Object.keys(MD),KK=Object.keys(KEYS),N0=NEWS.slice(),M0=MAIN.slice(),R0=R.slice();
    const DYN=/^(sh|shplan|shr|shdoor|shst|rmd|ai|hm|pw)/;const W0=W.filter(w=>w&&!Object.keys(w).some(k=>DYN.test(k)));
    SW.cats=[
@@ -3990,7 +3990,7 @@ try{(()=>{
    SW.n=0;SW.per=0;SW.cats.forEach(c=>{SW.n+=c.len*c.c;SW.per+=c.len;c.b=new Set();for(let i=0;i<c.len;i++){let g=false;try{g=!!c.ok(i)}catch(e){}if(!g)c.b.add(i)}SW.base[c.n]=c.b.size});
    SW.ready=1}catch(e){er('ตัวกวาดข้อมูล',e)}};
  const swStep=n=>{if(!SW.ready)return;for(let k=0;k<n;k++){const c=SW.cats[SW.ci];if(!c){SW.ci=0;SW.i=0;return}if(SW.i>=c.len){SW.ci++;SW.i=0;if(SW.ci>=SW.cats.length){SW.ci=0;SW.pass++}continue}const i=SW.i++;if(c.b.has(i))continue;let g=false;try{g=!!c.ok(i)}catch(e){}
-   if(!g){let id='';try{id=String(c.id(i))}catch(e){}const key=c.n+' '+id;if(!SW.bad[key]){SW.bad[key]=Date.now();try{bugLog('รอบ 201','ข้อมูลเกมเสียระหว่างเล่น: '+key)}catch(e){}}}}};
+   if(!g){let id='';try{id=String(c.id(i))}catch(e){}const key=c.n+' '+id;if(!SW.bad[key]){SW.bad[key]=Date.now();SW.at[key]=[c,i];try{bugLog('รอบ 201','ข้อมูลเกมเสียระหว่างเล่น: '+key)}catch(e){}}}}};
  /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
  const selfT=()=>{const F=[];let n=0;const T=(c,w)=>{n++;if(!c)F.push(w)};try{
    const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
@@ -4058,7 +4058,7 @@ try{(()=>{
    {const o=DEF(),now=1e12;o.seenT=now-36e5;o.hire='';T(hireCalc(o,now)===0&&o.wage===0,'ไม่ได้ฝากตัวต้องไม่ได้ค่าแรง');o.hire='leaf';o.xp.leaf=0;T(hireCalc(o,now)===0,'ฝีมือขั้น 1 ต้องไม่ได้ค่าแรง');o.xp.leaf=30;T(hireCalc(o,now)===16,'ฝากตัวหนึ่งชั่วโมงที่ฝีมือขั้น 2 ต้องได้ 16');o.seenT=now+5000;T(hireCalc(o,now)===0,'นาฬิกาถอยหลังต้องไม่ได้ค่าแรง');o.seenT=now-HMIN+1;T(hireCalc(o,now)===0,'ไม่อยู่ไม่ถึงสิบนาทีต้องไม่ได้ค่าแรง');o.hire='trade';o.seenT=now-36e5;T(hireCalc(o,now)===0,'อาชีพที่ฝากตัวไม่ได้ต้องไม่ได้ค่าแรง')}
   }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}Q.selfN=n;Q.selfF=F.length;return F};
  let chkN=0;
- CHK.push(()=>{const o=[];try{chkN++;const b=grRun(false,chkN%15===1);if(b.length)o.push('ตัวกันรอบ 201: ผิด '+b.length+' ข้อ เช่น '+b.slice(0,3).map(r=>r.w).join(' / '));swStep(500);const sb=Object.keys(SW.bad);if(sb.length)o.push('ข้อมูลเกมเสียระหว่างเล่น '+sb.length+' รายการ เช่น '+sb.slice(0,3).join(' / '))}catch(e){o.push('รอบ 201 ตัวตรวจพัง '+e.message)}return o});
+ CHK.push(()=>{const o=[];try{chkN++;const b=grRun(false,chkN%15===1);if(b.length)o.push('ตัวกันรอบ 201: ผิด '+b.length+' ข้อ เช่น '+b.slice(0,3).map(r=>r.w).join(' / '));swStep(500);/* รอบ 295: ของที่ถูกซ่อมกลับมาดีแล้ว เลิกฟ้อง เดิมค้างจนกว่าจะรีเฟรช */Object.keys(SW.bad).forEach(k=>{const q=SW.at[k];try{if(q&&q[0].ok(q[1])){delete SW.bad[k];delete SW.at[k]}}catch(e){}});const sb=Object.keys(SW.bad);if(sb.length)o.push('ข้อมูลเกมเสียระหว่างเล่น '+sb.length+' รายการ เช่น '+sb.slice(0,3).join(' / '))}catch(e){o.push('รอบ 201 ตัวตรวจพัง '+e.message)}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const b=grRun(true,false);if(b.length)fx.push(['r201a','ตัวกันรอบ 201 ซ่อม '+b.length+' ข้อ: '+b.slice(0,3).map(r=>r.w).join(' / ')])}catch(e){er('ตัวซ่อมรอบ 201',e)}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{grRun(false,true).forEach(r=>is.push('ตัวกันรอบ 201: '+r.w));selfT().forEach(t=>is.push('ข้อทดสอบตัวเองรอบ 201: '+t));if(!SW.ready)swInit();Object.keys(SW.base).forEach(k=>{if(SW.base[k])is.push('ข้อมูลเกมผิดตั้งแต่เริ่ม: '+k+' '+SW.base[k]+' รายการ')});Object.keys(SW.bad).forEach(k=>is.push('ข้อมูลเกมเสียระหว่างเล่น: '+k));
    const ids=GR.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('ตัวกันรอบ 201: รหัสกฎซ้ำกัน')}catch(e){is.push('รอบ 201 ตัวตรวจตอนเริ่มพัง '+e.message)}});

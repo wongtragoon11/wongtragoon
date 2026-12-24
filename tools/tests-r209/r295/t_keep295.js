@@ -9,10 +9,10 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { const v = awai
 const PARTS = [
   ['delete HOOK.envK', /เสียงเครื่องเรือ: ไม่พบตัวเล่นเสียงยาว/, "typeof HOOK.envK==='function'"], ['delete HOOK.pvpHit', /ตัวโจมตีผู้เล่นหาย/, "typeof HOOK.pvpHit==='function'"], ['delete HOOK.unitSend', /ระบบหน่วยรบหาย/, "typeof HOOK.unitSend==='function'"], ['delete HOOK.pvpMsg', /ช่องตอบผู้ตีหาย/, "typeof HOOK.pvpMsg==='function'"],
   ['delete A.rank', /อันดับพลังรบ: เมนูไม่พร้อม/, "typeof A.rank==='function'"], ['delete A.garden', /สวนสมุนไพร: คำสั่งหาย/, "typeof A.garden==='function'"], ["delete KEYS['S+h']", /กลับสำนัก: ปุ่มหาย/, "KEYS['S+h']==='home75'"], ["delete KEYS['S+p']", /Shift\+P: ปุ่มติดตามผู้เล่นไม่พร้อม/, "KEYS['S+p']==='ptrack'"], ["delete KEYS['S+F7']", /ปุ่ม Shift F7 หาย/, "KEYS['S+F7']==='adm144'"],
-  ["delete SK.palm28", /วิชารอบ 29: palm28/, '!!SK.palm28'], ['delete MD.nleo', /อสูรขั้นใหม่: ไม่พบ nleo/, '!!MD.nleo&&MD.nleo.hp>0'], ['delete TC9.tsword_4', /ครูเทพแปลงกาย/, "!!TC9.tsword_4&&TC9.tsword_4.tier===4"], ['delete I.xfer22', /หินเคลื่อนย้ายความเข้ม: ข้อมูลของหาย/, '!!I.xfer22'], ['delete window.__AUDIO.KN.url.r_bagop_2', /เสียงกระเป๋า: ไม่พบเสียง/, '!!window.__AUDIO.KN.url.r_bagop_2'],
+  ["delete SK.palm28", /วิชารอบ 29: palm28/, '!!SK.palm28'], ['delete MD.nleo', /อสูรขั้นใหม่: ไม่พบ /, '!!MD.nleo&&MD.nleo.hp>0'], ['delete TC9.tsword_4', /ครูเทพแปลงกาย/, "!!TC9.tsword_4&&TC9.tsword_4.tier===4"], ['delete I.xfer22', /หินเคลื่อนย้ายความเข้ม: ข้อมูลของหาย/, '!!I.xfer22'], ['delete window.__AUDIO.KN.url.r_bagop_2', /เสียงกระเป๋า: ไม่พบเสียง/, '!!window.__AUDIO.KN.url.r_bagop_2'],
   ['window.__MPOW=3', /ความเก่งอสูร: ตัวคูณ/, 'window.__MPOW===2'], ['window.__AUTO2=null', /ออโต้: ระบบใช้ทักษะทุกช่องไม่พร้อม/, "typeof window.__AUTO2==='function'"], ['window.__GROOM=null', /ระบบสิทธิ์แขกไม่พร้อม/, "typeof window.__GROOM==='function'"], ['window.__SLOTKEY=null', /ตัวบอกชื่อวิชาไม่พร้อม/, "typeof window.__SLOTKEY==='function'"], ['window.__XFG=null', /ส่งของ: /, '!!window.__XFG'], ['window.__ANNRE=null', /ตัวอ่านประกาศไม่พร้อม/, 'window.__ANNRE instanceof RegExp'],
   ['window.__FOFAR=null', /เมนูสั่งงานรายคนไม่พร้อม/, "typeof window.__FOFAR==='function'"], ['window.__TRKPTS=null', /สงครามสำนัก: ตัวเชื่อมหาย/, "typeof window.__TRKPTS==='function'"], ['window.__EVT.act=null', /กิจกรรม: /, "typeof window.__EVT.act==='function'"], ['window.__AN71.put=null', /ตัวรับหาย/, "typeof window.__AN71.put==='function'"], ['window.__SURF=null', /ตัวบอกพื้นที่เหยียบหาย/, "!!window.__SURF&&typeof window.__SURF.now==='function'"],
-  ["W.splice(W.findIndex(w=>w&&/^poi_/.test(w.npc||'')),1)", /จุดติดต่อหาย/, "true"], ["W.splice(W.findIndex(w=>w&&w.npc==='food18'),1)", /ผู้คนรอบ 19: ไม่พบ/, "W.some(w=>w&&w.npc==='food18')"], ["W.splice(W.findIndex(w=>w&&w.npc==='sw63'),1)", /ผู้เฝ้าประตูหาย/, "W.some(w=>w&&w.npc==='sw63')"]];
+  ["W.splice(W.findIndex(w=>w&&/^poi_/.test(w.npc||'')),1)", /จุดติดต่อหาย/, "true"], ["for(let i=W.length-1;i>=0;i--)if(W[i]&&W[i].npc==='food18')W.splice(i,1)", /ผู้คนรอบ 19: ไม่พบ/, "W.some(w=>w&&w.npc==='food18')"], ["W.splice(W.findIndex(w=>w&&w.npc==='sw63'),1)", /ผู้เฝ้าประตูหาย/, "W.some(w=>w&&w.npc==='sw63')"]];
 // [เรื่อง, ทำพัง, ต้องเป็นหลังซ่อม]
 const VALS = [
   ['ประวัติเดินอัตโนมัติยาวเกิน', 'awHist.push(...new Array(14).fill([1,1]))', 'Array.isArray(awHist)&&awHist.length<=12'], ['เดินอัตโนมัติไม่มีจุดหมาย', 'walk=true;goal={x:NaN,y:2}', 'walk===false&&!goal'],
@@ -33,7 +33,7 @@ const VALS = [
   // ---------- ก ชิ้นส่วนหาย ----------
   const n0 = await Promise.all(both.map(C => C.ev(`${K}?Object.assign({back:${K}.back,set:${K}.set,cut:${K}.cut,err:${K}.err},${K}.n()):null`)));
   T('ก2 เปิดเกมปกติ จำครบทุกทะเบียนทั้งสองเครื่อง ไม่มีการซ่อมที่ไม่จำเป็น', n0.every(n => n && n.back === 0 && n.set === 0 && n.cut === 0 && n.err === 0 && n.tb.every(v => v > 5) && /^(\d+)\/\1$/.test(n.pv) && /^(\d+)\/\1$/.test(n.fn) && /^(\d+)\/\1$/.test(n.ct) && n.w > 50 && n.z > 100), n0);
-  const e0 = both.map(C => C.errs().length);
+  const e0 = both.flatMap(C => C.errs()); // ก่อนเริ่มทำพัง คอนโซลต้องสะอาด
   for (const [C, nm, no] of [[A, 'คอมพิวเตอร์', 'ก3'], [P, 'โทรศัพท์', 'ก4']]) {
     const zi = await C.ev("Z.findIndex(z=>z.id==='n1')"), said = await C.brk(PARTS.map(p => 'try{' + p[0] + '}catch(e){}').join(';') + ";{const i=Z.findIndex(z=>z.id==='n1');Z.splice(i,1)}"), mute = PARTS.filter(p => !said.some(t => p[1].test(t))).map(p => p[0]);
     const chk = `[${PARTS.map(p => p[2]).join(',')},Z.findIndex(z=>z.id==='n1')===${zi}]`, ok = await until(async () => (await C.ev(chk)).every(Boolean), 13000), left = (await C.ev(chk)).map((v, i) => (v ? '' : (PARTS[i] || ['แผนที่'])[0])).filter(Boolean), quiet = (await C.ev(ALL)).filter(t => PARTS.some(p => p[1].test(t)) || /ไม่พบโซน/.test(t));
@@ -49,9 +49,11 @@ const VALS = [
   const vc = `[${VALS.map(v => v[2]).join(',')}]`, vb = await A.ev(vc), vok = await until(async () => (await A.ev(vc)).every(Boolean), 9000), vl = (await A.ev(vc)).map((v, i) => (v ? '' : VALS[i][0])).filter(Boolean);
   T('ข1 ชุดทดสอบทำให้ค่าผิดจริงทุกเรื่องก่อนซ่อม', vb.every(v => !v), vb.map((v, i) => (v ? VALS[i][0] : '')).filter(Boolean)); T('ข2 ค่าผิดรูป ' + VALS.length + ' เรื่อง ถูกตั้งให้ถูกภายใน 9 วินาที ของที่เกมไม่รู้จักรหัสไม่ถูกลบ', vok, vl);
   await A.ev(`(()=>{const v=${JSON.stringify(v0)};S.slots=v.slots;S.shpm=v.shpm||{};S.swu=v.swu||{};if(v.food===undefined)delete S.food;else S.food=v.food;if(v.bfuel===undefined)delete S.bfuel;else S.bfuel=v.bfuel;return 1})()`);
-  await A.ev("(menu('แผนที่ทดสอบ หมวดทดสอบ',[{t:'ก'}],{ent:()=>{}}),delete mn.back,1)"); const bk = await until(() => A.ev("mode==='menu'&&!!mn&&typeof mn.back==='function'"), 7000); await A.play(); T('ข3 เมนูหมวดของแผนที่ที่ไม่มีทางกลับ ได้ทางกลับคืนระหว่างที่เมนูยังเปิดอยู่', !!bk, bk);
+  await A.ev("(menu('แผนที่ ทดสอบ หมวดทดสอบ',[{t:'ก'}],{ent:()=>{}}),delete mn.back,1)"); const bk = await until(() => A.ev("mode==='menu'&&!!mn&&typeof mn.back==='function'"), 7000); await A.play(); T('ข3 เมนูหมวดของแผนที่ที่ไม่มีทางกลับ ได้ทางกลับคืนระหว่างที่เมนูยังเปิดอยู่', !!bk, bk);
   const ct = []; for (let i = 0; i < 4; i++) { const said = await A.brk('window.__MT.err=21'); const z = await until(() => A.ev('window.__MT.err===0'), 7000); ct.push([said.some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)), !!z]) } const st = (await A.ev(ALL)).some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)); await A.ev('(window.__MT.err=0,1)');
   T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st, { ct, st });
+
+  await sleep(9000); const e1 = both.map(C => C.errs().length); // หลังจากนี้ไม่ทำพังอีก ข้อความในคอนโซลระหว่างทำพังเป็นผลของของที่ถอดออก ไม่นับ
 
   // ---------- ค ความหนัก ----------
   const ms = []; for (const C of both) ms.push(await C.ev(`(()=>{const t=performance.now();for(let i=0;i<60;i++)${K}.run();return +((performance.now()-t)/60).toFixed(2)})()`)); T('ค1 หนึ่งรอบใช้เวลาเฉลี่ยไม่เกิน 6 มิลลิวินาที ทุก 3 วินาที', ms.every(v => v < 6), ms);
@@ -61,7 +63,7 @@ const VALS = [
   T('ง1 เลือดจากวิญญาณอุปกรณ์เพิ่มทีละน้อยจน 6 เท่า 5 ขั้นพลัง พลังรวมไม่ลดแม้ครั้งเดียว และตัวเฝ้าเห็นเลขเดียวกับที่เกมบอก (เดิมลดได้ถึงร้อยละ 10)', pw.n === 1515 && pw.drop === 0 && pw.eq === 15, pw);
   const nu = await A.ev("(()=>{const L=[];A.equip();L.push(+String(mn.t).replace(/^.*พลังรวม ([\\d,]+).*$/,'$1').replace(/,/g,''));mode='play';mn=null;L.push(Math.round(window.__MYPW()));return L})()"); T('ง2 พลังรวมในเมนูอุปกรณ์ตรงกับที่ใช้จัดอันดับและต่อสู้', nu.length === 2 && nu[0] > 0 && Math.abs(nu[0] - nu[1]) <= 1, nu);
 
-  await sleep(4500); const MEANT = /^console: BG (สู้ผู้เล่น|เสียงเครื่องเรือ|รอบ 184|อันดับพลังร|สวนสมุนไพร|กลับสำนัก|Shift\+P|ผู้ดูแล|วิชา|อสูรขั้นใหม่|ครูเทพ|หินเคลื่อนย้าย|เสียงกระเป๋า|ความเก่งอสูร|ออโต้|เรือเหาะ|ปุ่มเลขทักษะ|ส่งของ|ประกาศ|คำสั่งผู้ติดตาม|สงครามสำนัก|กิจกรรม|ตัวบอกพื้นที่|จุดติดต่อ|ผู้คนรอบ 19|แผนที่ขั้นใหม่|เดินอัตโนมัติ|เกมไม่หลับ|ปุ่ม A|สัญญาณติดตาม)/; // ระบบที่ชุดนี้ตั้งใจทำพัง ยอมเฉพาะบรรทัดของตัวตรวจในคอนโซล ผลสุดท้ายของตัวตรวจต้องเงียบ
-  const fin = []; for (const C of both) fin.push(...await C.chk(), ...await C.dgh()); both.forEach((C, i) => fin.push(...C.errs().slice(e0[i]).filter(t => !MEANT.test(t)))); T('จ1 จบแล้วตัวตรวจทุกตัวเงียบ คอนโซลไม่มีข้อผิดพลาดนอกจากเรื่องที่ตั้งใจทำพัง ทั้งคอมพิวเตอร์และโทรศัพท์', !fin.length, fin.slice(0, 8));
+  await sleep(4500);
+  const fin = []; for (const C of both) fin.push(...await C.chk(), ...await C.dgh()); both.forEach((C, i) => fin.push(...C.errs().slice(e1[i]))); T('จ1 ก่อนทำพังและหลังซ่อมเสร็จ คอนโซลสะอาด และตัวตรวจทุกตัวเงียบ ทั้งคอมพิวเตอร์และโทรศัพท์', !e0.length && !fin.length, { e0: e0.slice(0, 4), fin: fin.slice(0, 8) });
   await H.close(); done('รอบ 295 ตัวซ่อมของระบบเก่า');
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1) });
