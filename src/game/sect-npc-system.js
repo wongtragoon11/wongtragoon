@@ -1689,6 +1689,9 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
   menu(n.n+' '+swStat(),it,{ent:x=>{if(x.info)return say(x.t);if(x.pt)return say(x.t+hintS('swpt1','อัปพลังได้ในสำนักส่วนตัว กด Shift U',''));if(x.rule)return readL('กติกาสงครามสำนัก',RULE);mode='play';mn=null;try{const z0=zoneAt(S.x,S.y);if(!swIn()){if(z0&&z0.nl77)S.swb={x:S.x,y:S.y};else delete S.swb}}catch(e){}/* รอบที่ 78: เข้าจากดินแดนใจกลาง ออกมากลับที่เดิม */swEnter(x.fl)}})}
  {const ot=A.talk;A.talk=function(){try{if(mode==='play'){const n=npcNear();if(n&&n.npc==='sw63')return gateMenu(n)}}catch(e){err('ประตูสงครามสำนัก',e);return}return ot.apply(this,arguments)}}
  {const oe=A.enter;A.enter=function(){try{if(mode==='play'&&swIn()){const z=zoneAt(S.x,S.y),w=W.find(q=>q.swout&&q.z===z.id&&dist(S,q)<=2);if(w)return swLeave()}}catch(e){err('ออกสงครามสำนัก',e);return}return oe.apply(this,arguments)}}
+ /* ข้อความแต้ม a 0 ล่าเอง 1 ทีมล่าอสูร รอบ 299: ขึ้นต้นต้องตรงกับ WARMSG299 (หมวดเสียงอ่านใน F6) ตัวตรวจตอนเปิดเกมเทียบให้ */
+ const swMsg=(a,q)=>(a?'ทีมล่าอสูรได้ ':'ได้')+'แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt'));
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(![0,1].every(a=>WARMSG299.test(swMsg(a,1))))is.push('สงครามสำนัก: ข้อความแต้มไม่เข้าหมวดเสียงอ่านใน F6')}catch(e){is.push('สงครามสำนัก: ตรวจข้อความแต้มไม่ได้ '+e.message)}});
  /* ---------- ประกาศ เปิด ปิด ---------- */
  setTimeout(()=>{try{if(swOpen())say('ประกาศ '+swStat()+' ประตูอยู่ทิศตะวันออกของหมู่บ้านลำธารใส กด Shift P')}catch(e){}},11000);
  setInterval(()=>{try{const o=swOpen(),d=swDay();if(SW.was===null)SW.was=o;
@@ -1697,8 +1700,8 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
    if(!o){const nx=swNext(),k=nx<=60000?'1':nx<=300000?'5':nx<=600000?'10':'';const wk='o'+Math.round((Date.now()+nx)/60000)+k;if(k&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('ประกาศ สงครามสำนักจะเปิดในอีก '+Math.max(1,Math.ceil(nx/60000))+' นาที',1)}}
    else{const l=swLeft(),k=l<=60000?'1':l<=300000?'5':'';const wk='c'+Math.round((Date.now()+l)/60000)+k;if(k&&swIn()&&SW.warn!==wk){SW.warn=wk;fxL('swwarn');say('อีก '+Math.max(1,Math.ceil(l/60000))+' นาที สงครามสำนักจะปิด',1)}}
    if(swIn()&&mode!=='input'){if(!o){if(mode==='menu'){mode='play';mn=null}swLeave('หมดเวลา สงครามสำนักปิดลง ม่านค่ายกลผลักเจ้าออกมา')}}
-   if(SW.pend>0){const q=SW.pend;SW.pend=0;fx('swpt');say('ได้แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
-   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say('ทีมล่าอสูรได้ แต้มสงครามสำนัก '+Fm(q)+' แต้ม รวม '+Fm(cnt('swpt')))}
+   if(SW.pend>0){const q=SW.pend;SW.pend=0;fx('swpt');say(swMsg(0,q))}
+   if(SW.tpend>0){const q=SW.tpend;SW.tpend=0;say(swMsg(1,q))}
   }catch(e){SW.err++;err('สงครามสำนัก',e)}},1000);
  /* ---------- ฆ่าอสูรได้แต้ม ทีมชั้นเดียวกันได้เต็มทุกคน ---------- */
  const SHQ={};
