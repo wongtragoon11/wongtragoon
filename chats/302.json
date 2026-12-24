@@ -2,8 +2,24 @@
  "r": "302",
  "doing": "302 สัตว์เลี้ยงของร้านหยก (สัตว์เลี้ยงในคอนโด คู่หูวิญญาณ) ผู้บงการสั่งทำก่อน 05:28 งานอีก 8 เรื่องวางบนกระดานให้ช่วยหยิบ",
  "state": "on",
- "files": [],
- "t": 1798151345707,
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "tools/tests-r209/build302/build_audio302.py",
+  "tools/tests-r209/build302/snd/meta.json",
+  "tools/tests-r209/build302/snd/r_mwptcm_1.mp3",
+  "tools/tests-r209/build302/snd/r_mwptcm_2.mp3",
+  "tools/tests-r209/build302/snd/r_mwptcp_1.mp3",
+  "tools/tests-r209/build302/snd/r_mwptdb_1.mp3",
+  "tools/tests-r209/build302/snd/r_mwptdb_2.mp3",
+  "tools/tests-r209/build302/snd/r_mwptdp_1.mp3",
+  "tools/tests-r209/build302/snd/r_mwptfd_1.mp3",
+  "src/game/audio-engine.js",
+  "src/game/jade-shop.js",
+  "src/game/topup-system.js",
+  "src/modern/systems/homeSystem.js"
+ ],
+ "t": 1798151958793,
  "branch": "round302",
- "sha": "2b92f0a7cc17"
+ "sha": "faa0bb1b0be5"
 }
