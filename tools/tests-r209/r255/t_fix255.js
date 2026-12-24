@@ -48,8 +48,10 @@ const { pick, badSay } = require('../r218/lib218');
       const o = await ev(`(()=>{const N=window.__NL77,F=(N&&N.FOLKS)||[];const L=F.filter(o=>o&&o.n&&!${JSON.stringify(skip)}.includes(o.n)&&Number.isFinite(o.x)&&!solidAt(o.x+1,o.y)&&zoneAt(o.x+1,o.y)&&zoneAt(o.x+1,o.y).id===o.z);const o=L[${i}];if(!o)return null;tele(o.x+1,o.y,'ทดสอบ');mode='play';mn=null;S.hp=mhp();S.qi=mqi();return o.n})()`);
       if (!o) return null; await sleep(500);
       await ev(`(()=>{const o=window.__NL77.FOLKS.find(q=>q.n===${JSON.stringify(o)});window.__NL77.talk100(o,()=>0);return 1})()`); await sleep(300);
-      const r = await pick(A, /^ขอประลองฝีมือ/); await sleep(400);
-      if (!r.err && await ev('window.__DL106.on()')) { await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);if(m){m.stun=Date.now()+60000;m.duel.nx=Date.now()+60000}return 1})()"); return o } await A.play() } return null };
+      const r = await pick(A, /^ขอประลองฝีมือ/);
+      /* รอบ 281 (B281-07): คู่ประลองตีครั้งแรก 1.0 ถึง 2.7 วินาทีหลังเริ่ม ตีทีเดียวผู้เล่นทดสอบแพ้ เครื่องงานหนักตรึงไม่ทันจึงตกข้อ ง3 ง4 บางครั้ง: ตรึงในคำสั่งเดียวกับที่ดูว่ายังไม่โดนตี (1) โดนตีไปแล้วไม่นับ รอจบแล้วไปคนถัดไป (2) */
+      let s = 0; for (let k = 0; k < 12 && !s && !r.err; k++) { s = await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);if(!m||!m.duel||!window.__DL106.on())return 0;if(m.duel.lose||S.hp<mhp()*.95)return 2;m.stun=Date.now()+60000;m.duel.nx=Date.now()+60000;return 1})()"); if (!s) await sleep(40) }
+      if (s === 1) { await sleep(300); return o } if (s === 2) await sleep(1000); await A.play() } return null };
   const n1 = await startDuel([]);
   const d1 = n1 && await ev("(()=>{const m=MS.find(q=>q.k==='dl106'&&!q.dead);const AU=window.__AUDIO;return {z:m&&m.z,duel:MD.dl106&&MD.dl106.duel,atk:MD.dl106&&MD.dl106.atk,def:MD.dl106&&MD.dl106.def,v:!!(AU.MVOX.dl106),sz:!!window.__MSIZE.dl106,sp:window.__MAI.MSPD.dl106}})()");
   T('ง1 กด Enter เลือก ขอประลองฝีมือ ได้คู่ประลอง มีเสียงคน ขนาดตัว และความเร็วเดิน 300', !!n1 && d1 && d1.duel === 1 && d1.v && d1.sz && d1.sp === 300, { n1, d1 });

@@ -78,7 +78,7 @@ Object.assign(NPC7,{
      if(S.frag[x.id]>=x.need){S.sec.push(x.id);say('ปลดล็อกตำราลับ '+x.n+' '+x.d);sfx('levelup')}}}
    rumAdv('kill',1);
   }catch(e){}});/* ตำราลับ: ตะขอหลังสังหาร (เดิมห่อ kill) */
- HOOK.secHit=t=>{if(hasSec('dbl')&&Math.random()<.15&&t&&!t.dead&&t.hp>0){const d=Math.max(1,Math.round(atk()*.7*100/(100+monDef(t))*monMul(t)));t.hp-=d;if(BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);dmgSay(d,'ฟันซ้ำ โจมตีเพิ่ม '+d);if(t.hp<=0)kill(t)}};/* ตำราลับฟันซ้ำ: useSlot ต้นฉบับเรียกหลังตีโดน (เดิมห่อ useSlot) */
+ HOOK.secHit=t=>{if(hasSec('dbl')&&Math.random()<.15&&t&&!t.dead&&t.hp>0){const d=Math.max(1,Math.round(atk()*.7*100/(100+monDef(t))*monMul(t)));t.hp-=d;if(t.pws||BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);dmgSay(d,'ฟันซ้ำ โจมตีเพิ่ม '+d);if(t.hp<=0)kill(t)}};/* ตำราลับฟันซ้ำ: useSlot ต้นฉบับเรียกหลังตีโดน (เดิมห่อ useSlot) */
  DIEH.push(m=>{if(typeof m==='string'&&m.indexOf('เจ้าถูก')===0&&hasSec('deathres')&&Math.random()<.2){S.hp=1;S.med=false;say('กายาอมตะ ช่วยให้รอดตายด้วยเลือด 1');return true}return false});/* ตำรากายาอมตะ: ตะขอก่อนตาย (เดิมห่อ die) */
  A.secrets=function(){
   menu('ตำราลับ ปลดล็อกแล้ว '+S.sec.length+' จาก '+SEC.length,SEC.map(x=>({t:x.n+' '+x.d+' '+(hasSec(x.id)?'ปลดล็อกแล้ว':'เศษคัมภีร์ '+Math.min(S.frag[x.id]||0,x.need)+' จาก '+x.need)})))};
