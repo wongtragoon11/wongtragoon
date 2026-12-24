@@ -1,7 +1,7 @@
 {
  "r": "278",
  "branch": "round278-m",
- "sha": "9e4bcbab525f",
+ "sha": "64b83fb2dd9c",
  "files": [
   ".github/crowd-now",
   ".github/workflows/crowd.yml",
@@ -61,6 +61,7 @@
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trainSystem.js",
+  "thai-db.js",
   "tools/bots/bench.js",
   "tools/bots/crowd.js",
   "tools/bots/map.json",
@@ -78,19 +79,18 @@
   "tools/tests-r209/r255/t_fix255.js",
   "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r273/t_step273.js",
   "tools/tests-r209/r274/m_net274.js",
   "tools/tests-r209/r274/t_net274.js",
+  "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r278/t_led278.js",
   "tools/tests-r209/r278/t_pass278.js",
   "tools/tests-r209/r279/t_why279.js",
   "tools/tests-r209/r281/t_boss281.js",
   "tools/tests-r209/r281/t_reset281.js",
-  "tools/testwords-allow.json",
-  "thai-db.js",
-  "tools/tests-r209/r273/t_step273.js",
-  "tools/tests-r209/r277/t_name277.js"
+  "tools/testwords-allow.json"
  ],
  "doing": "เซิร์ฟเวอร์คิดเงินคู่ไปเงียบๆ (ขั้น 1 ถึง 3) ต่อจาก round280 แล้ว",
  "state": "on",
- "t": 1798099827995
+ "t": 1798099880436
 }
