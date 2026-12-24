@@ -17,7 +17,7 @@ for (const l of rows) {
   const r = +id.slice(1, 4); if (String(r) !== c[1]) bad.push(id + ' เลขรอบไม่ตรงกับช่องรอบ ' + c[1]);
   if (r < 251) continue; // แถวก่อนรอบ 251 คัดจากรายงานเก่า บางแถวยังไม่มีตัวกันในด่าน (บอกไว้ในช่องตัวกัน)
   if (!/^ห้าม/.test(c[4])) bad.push(id + ' ข้อห้ามต้องขึ้นต้นด้วยคำว่า ห้าม');
-  const F = c[5].match(/tools\/[A-Za-z0-9_./-]+\.js/g) || [];
+  const F = c[5].match(/(?:tools|server\/test)\/[A-Za-z0-9_./-]+\.js/g) || []; // รอบ 274: ชุดทดสอบเซิร์ฟเวอร์ (server/test) ที่อยู่ในด่านก็เป็นตัวกันจริง และถูกตรวจว่ามีไฟล์และอยู่ในด่านเหมือนกัน
   const miss = F.filter(f => !fs.existsSync(path.join(REPO, f)) || !GATE.includes(f));
   if (miss.length) bad.push(id + ' ตัวกันไม่มีไฟล์หรือไม่อยู่ในด่าน: ' + miss.join(' '));
   if (!(F.length > miss.length) && !/\bCHK\b/.test(c[5]) && !/สาขา bots:/.test(c[5])) bad.push(id + ' ไม่มีตัวกันจริง (ชุดทดสอบในด่าน หรือ CHK หรือขั้นตรวจในสาขา bots)');
