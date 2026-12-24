@@ -63,9 +63,10 @@
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r292/t_quiet292.js",
-  "tools/testwords-allow.json"
+  "tools/testwords-allow.json",
+  "src/modern/systems/audioSystem.js"
  ],
- "t": 1798119311220,
+ "t": 1798120453035,
  "branch": "round290",
- "sha": "cbb059012a35"
+ "sha": "41f55a2ae1da"
 }
