@@ -24,9 +24,10 @@
   "server/test/t_seal283.js",
   "server/test/t_settle293.js",
   "tools/gate.js",
-  "tools/tests-r209/r293/t_srv293.js"
+  "tools/tests-r209/r293/t_srv293.js",
+  "tools/tests-r209/r298/t_pair298.js"
  ],
- "t": 1798177429671,
+ "t": 1798178610709,
  "branch": "round315",
  "sha": "c6b040ee056d"
 }
