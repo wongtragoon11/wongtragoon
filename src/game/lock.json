@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4",
+  "src/game/security-guard.js": "905048f369d30b03aca2f6caed5209d03df77c6c5d02423ee8e99a9fb83212ad",
   "firebase.rules": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -303,6 +303,17 @@
      "file": "firebase.rules",
      "from": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
      "to": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T03:30:01.800Z",
+   "reason": "ผู้บงการตอบในแชตรอบ 313 วันที่ 25 ธ.ค. 2569 10:23 ว่า ก็บอกหลายรอบแล้วมันไม่ต้องถามอนุญาต ต่อคำถามว่า อนุญาตให้ผมแก้ตัวตรวจเลือดบอส 1 บรรทัดใน security-guard.js ไหม",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4",
+     "to": "905048f369d30b03aca2f6caed5209d03df77c6c5d02423ee8e99a9fb83212ad"
     }
    ]
   }

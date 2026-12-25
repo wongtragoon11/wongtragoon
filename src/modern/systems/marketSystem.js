@@ -208,9 +208,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT233='ตลาดนัดรื่นรมย์ รอบ 233',GD233=NB233.slice(0,NB233.length-1);
  const old233=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<233};
  const nPut233=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r230'))return 0;/* รอข่าวรอบ 230 ลงก่อน ลำดับข่าวจะไม่สลับ (รอบ 231 และ 232 ไม่มีข่าว) */
-   const o=NEWS.find(n=>n&&n.gd==='r233'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old233(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r233'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old233(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-18',c:[C_MAP,C_ITEM],gd:'r233',h:H233,b:NB233.slice()});return 1}catch(e){bad('ข่าวรอบ 233',e)}return 0};
- const newsOk233=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r233');return !!n&&!NEWS.some(x=>x&&x!==n&&(old233(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const newsOk233=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r233');return !!n&&!NEWS.some(x=>x&&x!==n&&(old233(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
  const gOpen233=()=>{try{menu('คู่มือ '+TT233,GD233.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 233',e)}};
  const gPut233=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r233!==gOpen233){G0.r233=gOpen233;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT233);if(!e){G.push([TT233,GD233.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD233.length||e[1].some((t,i)=>t!==GD233[i])){e[1]=GD233.slice();f++}}}catch(e){}return f};
@@ -224,9 +224,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old234=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<234};
  const nPut234=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r233'))return 0;/* รอข่าวรอบ 233 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const o=NEWS.find(n=>n&&n.gd==='r234'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old234(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r234'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old234(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-18',c:[C_MAP,C_FIX],gd:'r234',h:H234,b:NB234.slice()});return 1}catch(e){bad('ข่าวรอบ 234',e)}return 0};
- const newsOk234=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r234');return !!n&&!NEWS.some(x=>x&&x!==n&&(old234(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const newsOk234=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r234');return !!n&&!NEWS.some(x=>x&&x!==n&&(old234(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
  const TT234='เสียงของตลาดนัดรื่นรมย์ รอบ 234',GD234=NB234.slice(0,NB234.length-1);
  const gOpen234=()=>{try{menu('คู่มือ '+TT234,GD234.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 234',e)}};
  const gPut234=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r234!==gOpen234){G0.r234=gOpen234;f++}}catch(e){}

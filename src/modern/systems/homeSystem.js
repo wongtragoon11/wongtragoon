@@ -294,7 +294,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old17=x=>{const m=/^r(2\d\d)$/.exec(String((x&&x.gd)||''));return !!m&&+m[1]<217};
  const nPut17=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r216'))return 0;
-   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r217'&&Number.isFinite(n.id)&&(old17(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r217');if(o){if(o.id<=mx&&NEWS.some(n=>old17(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r217'&&Number.isFinite(n.id)&&(old17(n)||!/^r[2-9]\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r217');if(o){if(o.id<=mx&&NEWS.some(n=>old17(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r217',h:H17,b:NB17.slice()});return 1}catch(e){bad('ข่าวรอบ 217',e)}return 0};
  const newsOk17=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r217');return !!n&&!NEWS.some(x=>x&&x!==n&&old17(x)&&x.id>=n.id)};
  const TT17='คอนโดเดินเองได้ รอบ 217',G17=NB17.slice(0,6).map(t=>/^ยืนติดของแล้วกด Enter/.test(t)?'ยืนติดของแล้วกด Enter ใช้สิ่งนั้นเลย ของที่ทำได้หลายอย่างขึ้นเมนูให้เลือก อยากเดินไปที่ของชิ้นอื่น กด Tab หรือ M เลือก':t);/* รอบ 266 */

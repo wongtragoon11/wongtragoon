@@ -64,7 +64,55 @@ if (FAST) { console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่าน�
     ok(r.weird[0] === 0 && r.weird[1] === 0 && r.weird[2] >= 1 && r.weird[3] >= 1 && r.weird.every(Number.isFinite), 'ค15 ค่าแปลกไม่ทำให้ได้ค่าที่ไม่ใช่ตัวเลข', r.weird);
     ok(r.chk.length === 0 && r.sim.length === 0 && r.err[0] === 0 && r.err[1] === true, 'ค16 ตัวตรวจในเกม 2,000 คู่และบอทประลองจำลอง 40 รอบ ไม่พบข้อผิด', [r.chk, r.sim, r.err]);
     ok(r.gone[0] === 'undefined', 'ค17 สูตรขั้นต่ำรอบ 125 ถูกลบออกแล้ว ไม่เหลือสูตรซ้อน', r.gone);
-    await LIB.sleep(9000); const c2 = await A.ev("(()=>{const o=[];CHK.forEach(f=>{try{(f()||[]).forEach(m=>o.push(String(m)))}catch(e){o.push('พัง '+e.message)}});return o.filter(m=>/304|ประลองจำลอง|ต่อสู้ผู้เล่น|สู้ผู้เล่น/.test(m))})()");
+    // ---------- ง (รอบ 313 ส่วนที่ 3) อสูร บอส ฟาดวิญญาณ ใช้หลักเดียวกับสูตรกลาง ----------
+    const g = await A.ev(`(()=>{const C=window.__BC125,W=window.__PW304,X=window.__PV184,o={},s0=S.step,T=W.T;try{
+     const mk=k=>({k,z:'t313',x:S.x,y:S.y,hp:MD[k].hp,dead:0}),avg=(k,m)=>{const q=mk(k);let t=0;for(let i=0;i<60;i++){q.hp=MD[k].hp;t+=hitMon(q,{m:m||1,n:'ทดสอบ'},1)}return t/60};
+     const old=(k,c)=>{const d=MD[k],p=C.ref(c.mr),raw=8*p.atk*p.m,h0=d.hp0||d.hp,d0=c.d0;return {p,raw,h0,d0}};
+     /* ง1 ตีธรรมดาขั้นเดียวกัน เข้ากี่ส่วนของพลังโจมตี */
+     o.rt=[];Object.keys(C.L).concat(Object.keys(C.LN)).forEach(k=>{const c=C.L[k]||C.LN[k];if(c.mr<30)return;S.step=c.mr;o.rt.push([k,Math.round(avg(k)/atk()*1000)/1000])});
+     /* ง2 สู้บอสจริงด้วยวิชาจริงในเกม เลือกวิชาแรงสุดที่ลมปราณที่เหลือพอใช้ต่อครั้งที่เหลือ ตีวินาทีละ 8 ครั้ง ผู้เล่นอัปครบขั้นเดียวกัน (ปรับเลือดบอสตามพลังโจมตีของตัวทดสอบ) */
+     const fight=(k,t9)=>{const c=C.L[k],st=c.mr,F=C.ref(st),q0=R[st][2]*(1+.09*(Math.min(4,Math.floor(st/10))+1));S.step=st;const L=Object.keys(SK).map(i=>[i,SK[i]]).filter(([i,x])=>x&&!x.sp&&!x.passive&&!x.buff&&!x.heal&&!(x.ct>0)&&(SKT[i]?+SKT[i].lv||0:0)<=st).map(([i,x])=>({c:qiCost(x),m:(+x.m||1)*(+x.multi||1)})).sort((a,b)=>b.m-a.m);
+       const b=mk(k);b.hp=MD[k].hp*atk()/F.atk;let q=q0,n=0;while(b.hp>0&&n<80000){const lf=Math.max(8,(t9-n/8)*8),bg=(q+.002*q0*lf/8)/lf;const x=L.find(y=>y.c<=bg&&y.c<=q)||null;n++;q=Math.min(q0,q+.002*q0/8);if(!x)continue;q-=x.c;hitMon(b,{m:x.m,n:'ทดสอบ'},1)}return Math.round(n/8)};
+     o.top=fight('nlb59',360);o.mid=['nlb30','nlb40','nlb50','sr5cb'].map(k=>[k,C.L[k].t2||360,fight(k,C.L[k].t2||360)]);
+     /* ง3 อสูรทั่วไปล้มในจำนวนครั้งเท่าก่อนแก้ (คิดความเหนียวแบบเดิมซ้ำจากค่าตั้งต้น)  บอสไม่เหนียวน้อยกว่าเดิม */
+     o.n3=[];Object.keys(C.LN).forEach(k=>{const c=C.LN[k],e=old(k,c),w=Math.max(0,Math.min(1,(c.mr-C.W0)/(C.W1-C.W0))),dT=Math.max(e.d0,100*C.TN*e.raw/e.h0-100),df=Math.max(e.d0,Math.round(Math.pow(100+e.d0,1-w)*Math.pow(100+dT,w)-100)),r=MD[k].hp/W.PW.thr(MD[k].def,c.mr)/(e.h0*(100+df)/100);if(!(Math.abs(r-1)<.02))o.n3.push([k,r])});o.nn=Object.keys(C.LN).length;
+     o.b3=[];Object.keys(C.L).forEach(k=>{const c=C.L[k],e=old(k,c),r=MD[k].hp/W.PW.thr(MD[k].def,c.mr)/(c.tg*e.raw);if(!(r>.998))o.b3.push([k,r])});o.nb=Object.keys(C.L).length;
+     /* ง4 บอสตีผู้เล่นอัปครบ และเต็มเพดาน เป็นส่วนของเลือด */
+     o.hit=Object.keys(C.L).filter(k=>C.L[k].mr>=20).map(k=>{const c=C.L[k],m=X.calc(c.mr),f=C.ref(c.mr);return [k,W.PW.hit(MD[k].atk*1.6,c.mr,c.mr,f.def,1,0)/f.hp,W.PW.hit(MD[k].atk*1.6,c.mr,c.mr,m.def,1,0)/m.hp]});
+     /* ง5 อสูรที่มีชีวิตอยู่เลือดเต็มตามค่าใหม่ */
+     o.live=[MS.filter(m=>!m.dead).length,MS.filter(m=>!m.dead&&!(m.hp<=MD[m.k].hp&&m.hp>0)).length,MS.filter(m=>!m.dead&&m.hp===MD[m.k].hp).length];
+     /* ง6 ราชันโลกใบเล็กแกร่งกว่าบอสต้นแบบ */
+     o.pw=null;const P9=window.__PW134&&window.__PW134.boss;if(P9&&P9.kind){const k=P9.kind(59),b=String(k).replace(/^pwboss_/,'');o.pw=[k,MD[k].hp/MD[b].hp,MD[k].atk/MD[b].atk,MD[k].def/MD[b].def]}
+     o.pet=[(MD.nlb59.atkp||MD.nlb59.atk)===Math.max(MD.nlb59.atk0,Math.round(.022*C.ref(59).hp*(100+C.ref(59).def)/100/1.6))];
+     o.ns=typeof nShort==='function'?[0,999999,1e6,999999999,35218456123,1e12,2.12e15,1.2e17,NaN].map(v=>nShort(v)):[];
+     }catch(e){o.e=String(e&&e.stack||e).slice(0,300)}finally{S.step=s0}return o})()`);
+    ok(!g.e && !g.__err, 'ง0 เรียกตัวตีอสูรจริงได้', g.e || g.__err);
+    if (!g.e && !g.__err) {
+      const rb = g.rt.filter(q => !(q[1] >= .5 && q[1] <= .75)); ok(g.rt.length > 80 && rb.length === 0, 'ง1 ตีธรรมดาใส่อสูรและบอสขั้นเดียวกัน เข้าราว 60 ส่วนร้อยของพลังโจมตีทุกตัว (' + g.rt.length + ' ชนิด เดิมบอสเข้า 1 ใน 888)', rb.slice(0, 5));
+      ok(g.top >= 324 && g.top <= 432, 'ง2 คนอัปครบสู้บอสขั้นสูงสุดคนเดียวด้วยวิชาจริง ล้มใน ' + g.top + ' วินาที (เป้า 360)', g.top);
+      ok(g.mid.every(q => q[2] >= q[1] * .9 && q[2] <= q[1] * 1.35), 'ง3 บอสขั้นอื่นล้มใกล้เป้า ' + g.mid.map(q => q.join(':')).join(' '), g.mid);
+      ok(g.nn > 90 && g.n3.length === 0, 'ง4 อสูรทั่วไป ' + g.nn + ' ชนิดล้มในจำนวนครั้งเท่าก่อนแก้', g.n3.slice(0, 5)); ok(g.nb > 60 && g.b3.length === 0, 'ง5 บอส ' + g.nb + ' ตัวไม่มีตัวไหนเหนียวน้อยกว่าเดิม', g.b3.slice(0, 5));
+      const h1 = g.hit.filter(q => !(q[1] >= .039 && q[1] <= .09)), h2 = g.hit.filter(q => !(q[2] >= .0005 && q[2] < q[1])); ok(h1.length === 0 && h2.length === 0, 'ง6 บอสตีคนอัปครบราว 4 ส่วนร้อย คนเต็มเพดานโดนน้อยกว่าแต่ไม่เป็นศูนย์ (เดิม 0.003 ส่วนร้อย)', [h1.slice(0, 3), h2.slice(0, 3)]);
+      ok(g.live[0] > 5000 && g.live[1] === 0 && g.live[2] > g.live[0] * .99, 'ง7 อสูรที่มีชีวิตอยู่ ' + g.live[0] + ' ตัว เลือดปรับตามค่าใหม่ครบ', g.live);
+      ok(!!g.pw && Math.abs(g.pw[1] - 10) < .01 && Math.abs(g.pw[2] - 1.5) < .01 && g.pw[3] === 1, 'ง8 ราชันโลกใบเล็กเลือด 10 เท่าและตีแรง 1.5 เท่าของบอสต้นแบบ', g.pw); ok(g.pet[0], 'ง9 บอสตีสัตว์อสูรของผู้เล่นแรงเท่าเดิม');
+      ok(g.ns.join('|') === '0|999999|1 ล้าน|999 ล้าน|35.2 พันล้าน|1 ล้านล้าน|2.12 พันล้านล้าน|120 พันล้านล้าน|0', 'ง10 อ่านเลขย่อถูกทุกหลัก', g.ns);
+      // ง11 ถึง ง14 เล่นจริง: ยืนในทุ่ง กดปุ่มวิชาใส่อสูร กด F ถามเลือด ใช้ฟาดวิญญาณจากเมนู แล้วให้บอสตีตอนใส่เกราะหนาเท่าเต็มเพดาน
+      const sp = await A.ev(`(()=>{const m=MS.find(q=>q&&!q.dead&&q.z==='re');if(!m)return 0;tele(m.home[0],m.home[1],'ทดสอบ');S.known.includes('qiblast')||S.known.push('qiblast');S.step=59;S.hp=mhp();S.qi=mqi();S.slots[0]='fist';S.dmgN=1;const z=zoneAt(S.x,S.y);MS.forEach(q=>{if(q.z===z.id&&!q.dead&&Math.hypot(q.x-S.x,q.y-S.y)<30){q.hp=0;q.dead=Date.now()+6e5}});spawn(z,'nlm59',S.x+1,S.y);const n=MS[MS.length-1];n.tmp=1;n.stun=Date.now()+6e5;target=n;window.__T313=n;mode='play';mn=null;return z.id})()`);
+      const t1 = await A.mark(); await A.focus(); await A.press('1', 700); const y1 = (await A.says(t1)).filter(t => /^[\d.]+ (พัน)?(ล้าน)+$/.test(t)), d1 = await A.ev('(MD.nlm59.hp-window.__T313.hp)/atk()');
+      ok(sp && y1.length >= 1 && d1 >= .5 && d1 <= .7, 'ง11 กดวิชาจริง ได้ยินตัวเลขย่อ ' + y1[0] + ' เท่ากับ ' + Math.round(d1 * 100) + ' ส่วนร้อยของพลังโจมตี', [sp, await A.says(t1), d1]);
+      const t2 = await A.mark(); await A.press('f', 500); const y2 = (await A.says(t2)).find(t => / เลือด /.test(t)) || ''; ok(/ เลือด [\d.]+ (พัน)?(ล้าน)+ จาก [\d.]+ (พัน)?(ล้าน)+ \(\d+%\)/.test(y2), 'ง12 กด F บอกเลือดอสูรเป็นเลขย่อ', y2 || await A.says(t2));
+      const h0 = await A.ev('(S.fbCd={},S.fbDone=S.fbDone||{},S.qi=mqi(),target=window.__T313,A.forbid(),window.__T313.hp)'), im = (await A.st()).items || [], ix = im.findIndex(t => /^ฟาดวิญญาณ/.test(t || '')); for (let i = 0; i < ix; i++) await A.press('ArrowDown', 90);
+      const t3 = await A.mark(); await A.press('Enter', 250); for (let i = 0; i < 3 && (await A.st()).mode !== 'play'; i++) await A.press('Enter', 250); const d3 = await A.ev(`(${h0}-window.__T313.hp)/(4*atk())`), y3 = (await A.says(t3)).find(t => /^ฟาดวิญญาณ ใส่/.test(t)) || '';
+      ok(ix >= 0 && d3 >= .5 && d3 <= .7 && y3.split(' เหลือ ').length === 2 && y3.split(' เหลือ ').every(t => /(ล้าน)$/.test(t)), 'ง13 ฟาดวิญญาณคิดป้องกันของเป้า เข้า ' + Math.round(d3 * 100) + ' ส่วนร้อยของสี่เท่าพลังโจมตี (เดิม 100)', [ix, d3, y3 || await A.says(t3)]);
+      const b4 = await A.ev(`(()=>{const z=zoneAt(S.x,S.y);window.__T313.hp=0;window.__T313.dead=Date.now()+6e5;target=null;const L=Object.keys(I).filter(i=>I[i]&&I[i].u==='arm'&&I[i].def>0&&(+LV[i]||0)<=59).sort((a,b)=>I[b].def-I[a].def);S.arm=L[0];spawn(z,'nlb59',S.x+1,S.y);const b=MS[MS.length-1];b.tmp=1;window.__T313=b;S.hp=mhp();const h=mhp();return {arm:I[S.arm].n,def:defn(),x:window.__PW304.PW.hit(MD.nlb59.atk,59,59,defn(),1,0)/h,hp:h}})()`), t4 = await A.mark(); let hs = [];
+      for (let i = 0; i < 80 && hs.length < 2; i++) { await LIB.sleep(300); await A.ev('(S.hp=mhp(),S.fear=0,1)'); hs = (await A.says(t4)).map(t => / (\d{4,}) เหลือ \d+$/.exec(t)).filter(Boolean).map(m => +m[1] / b4.hp); }
+      const y4 = await A.says(t4); await A.ev('(S.arm=null,window.__T313.hp=0,window.__T313.dead=Date.now()+6e5,S.hp=mhp(),1)'); /* ไม่ลดขั้นกลับ: ลดขั้นแล้วตัวตรวจเซฟกับของร้านฟ้องถูกต้องว่าขั้นถอย */
+      ok(hs.length >= 2 && hs.every(v => v >= b4.x * .75 && v <= b4.x * 2.6 && v <= .2501), 'ง14 บอสตีจริงตอนใส่ ' + b4.arm + ' เข้า ' + hs.map(v => (v * 100).toFixed(1)).join(' ') + ' ส่วนร้อยของเลือด ตรงกับสูตรกลาง ' + (b4.x * 100).toFixed(1), [b4, hs, y4.slice(0, 8)]);
+      // ง15 แกล้งทำพัง: เลือดบอสกับเลือดอสูรถูกเปลี่ยนกลับ ทีละอย่าง ตัวตรวจฟ้อง ตัวซ่อมตั้งคืน แล้วเงียบ
+      const br = await A.ev(`(()=>{const f=k=>{const o=[];CHK.forEach(x=>{try{o.push(...x())}catch(e){}});return o.map(String).filter(t=>t.indexOf(k)>=0).length>0},one=(k,v,id)=>{const a=MD[k].hp;MD[k].hp=v;const n1=f(k),fx=[];(window.__R5FXH||[]).forEach(x=>{try{x(fx)}catch(e){}});return [n1,fx.some(x=>x[0]===id),f(k),MD[k].hp===a]};const m=MS.find(q=>q&&!q.dead&&q.z==='re'),fr=()=>{const fx=[];(window.__R5FXH||[]).forEach(x=>{try{x(fx)}catch(e){}});return fx.map(x=>x[0])},g=k=>f(k);m.hp=1e30;const a1=g('รอบ 313: อสูรเลือดเกิน'),a2=fr().includes('mb313'),a3=g('รอบ 313: อสูรเลือดเกิน');window.__MB313.up=0;const G0=window.__GOPEN.r313;delete window.__GOPEN.r313;const b1=g('รอบ 313: คู่มือหาย'),b2=fr().includes('mb_guide'),b3=g('รอบ 313');return [one('nlb59',MD.nlb59.hp0,'bc313'),one('nlm59',1,'mn171'),[a1,a2,a3,m.hp===MD[m.k].hp],[NEWS.some(n=>n&&n.gd==='r313')&&typeof G0==='function',b1,b2,b3]]})()`);
+      ok(JSON.stringify(br) === '[[true,true,false,true],[true,true,false,true],[true,true,false,true],[true,true,true,false]]', 'ง15 เลือดบอสและอสูรถูกเปลี่ยนกลับ อสูรเลือดเกิน คู่มือหาย ตัวตรวจฟ้อง ตัวซ่อมตั้งคืน แล้วเงียบ', br);
+    }
+    await LIB.sleep(9000); const c2 = await A.ev("(()=>{const o=[];CHK.forEach(f=>{try{(f()||[]).forEach(m=>o.push(String(m)))}catch(e){o.push('พัง '+e.message)}});return o.filter(m=>/304|313|ประลองจำลอง|ต่อสู้ผู้เล่น|สู้ผู้เล่น|รอบ 125 บอส|รอบ 168 บอส|รอบ 171 อสูร|ราชัน/.test(m))})()");
     ok(c2.length === 0, 'ค18 ตัวตรวจเบื้องหลังของเกม (CHK) เรื่องการต่อสู้เงียบ', c2);
     const all = A.errs(), er = all.filter(m => !/ไม่มีไฟล์|ชี้ไฟล์ที่ไม่มี/.test(m)); ok(er.length === 0, 'ค19 ไม่มีข้อผิดพลาดในคอนโซล (ไม่นับรายงานไฟล์เสียงของเครื่องทดสอบ ' + (all.length - er.length) + ' บรรทัด ซึ่งเป็นเรื่องของชุดเสียง)', er.slice(0, 3));
     console.log('   คนของเท่ากัน [ขั้น ระดับของ ตีธรรมดา วิชาแรงสุด] ' + r.eq.filter(q => [9, 29, 49, 59].includes(q[0])).map(q => q.join(':')).join(' '));

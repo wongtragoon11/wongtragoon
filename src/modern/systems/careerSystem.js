@@ -290,7 +290,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old18=x=>{const m=/^r(2\d\d)$/.exec(String((x&&x.gd)||''));return !!m&&+m[1]<218};
  const nPut18=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r217'))return 0;
-   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r218'&&Number.isFinite(n.id)&&(old18(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r218');if(o){if(o.id<=mx&&NEWS.some(n=>old18(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r218'&&Number.isFinite(n.id)&&(old18(n)||!/^r[2-9]\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r218');if(o){if(o.id<=mx&&NEWS.some(n=>old18(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r218',h:H18,b:NB18.slice()});return 1}catch(e){bad('ข่าวรอบ 218',e)}return 0};
  const newsOk18=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r218');return !!n&&!NEWS.some(x=>x&&x!==n&&old18(x)&&x.id>=n.id)};
  const TT18='แผนที่ในอาคาร สินค้า และอาชีพใหม่ รอบ 218',G18=NB18.slice(0,7);

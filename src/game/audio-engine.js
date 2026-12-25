@@ -4294,7 +4294,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};const EXP={"plon": "r_lnon_1", "ploff"
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222!==gOpen){G0.r222=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
  /* ข่าว F5 อยู่บนสุด: ข่าวของโลกปัจจุบันลงทีหลังได้ จึงเลื่อนข่าวรอบ 222 ขึ้นเองเงียบๆ ทุก 3 วินาที ไม่นับเป็นการซ่อม (ข่าวรอบใหม่กว่าที่ขึ้นต้น r222 อยู่เหนือได้) */
- const NEWER=g=>/^r222[a-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[a-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4335,7 +4335,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{},X=()=>window.__SFXX189||{};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222b!==gOpen){G0.r222b=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
  /* ข่าว F5 อยู่บนสุดเสมอ: ข่าวของโลกปัจจุบันลงทีหลังได้ (รอบ 200 ถึง 221 คิดเลขข่าวของตัวเองเมื่อเริ่มโลกปัจจุบัน) จึงเลื่อนข่าวรอบ 222 ขึ้นเองเงียบๆ ทุก 3 วินาที ไม่นับเป็นการซ่อม */
- const NEWER=g=>/^r222[c-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ *//* ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้ */
+ const NEWER=g=>/^r222[c-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ *//* ข่าวส่วนถัดไปของรอบ 222 อยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222b');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222b'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222b',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4374,7 +4374,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};const BO='r_lnbo_1',BC='r_lnbc_1';
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงเปิดปิดกระเป๋า',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222c!==gOpen){G0.r222c=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[d-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[d-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222c');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222c'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222c',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4413,7 +4413,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงเมนู กระเป๋า เงิน และแจ้งเตือน',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222d!==gOpen){G0.r222d=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[e-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[e-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222d');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222d'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222d',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4449,7 +4449,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงอัปเดตเกม คู่มือ และระบบ',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222e!==gOpen){G0.r222e=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[f-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[f-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222e');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222e'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222e',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4485,7 +4485,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงอาวุธ เครื่องแต่งกาย โอสถ และเข้าเกม',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222f!==gOpen){G0.r222f=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[g-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[g-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222f');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222f'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222f',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4525,7 +4525,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงล้างขยะ เรียกตัว เคลื่อนย้าย และตกปลา',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222g!==gOpen){G0.r222g=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[h-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[h-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222g');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222g'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222g',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4584,7 +4584,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงวิชา ของกิน ตกปลา ปีนเขา อุปกรณ์ และเมนู',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222h!==gOpen){G0.r222h=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[i-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[i-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222h');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222h'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222h',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4652,7 +4652,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงการกระทำที่คนรอบตัวได้ยิน',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222i!==gOpen){G0.r222i=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[j-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[j-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222i');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222i'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222i',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
@@ -4711,7 +4711,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const gOpen=()=>{try{menu('คู่มือรอบ 222 เสียงของศิษย์และสัตว์อสูร และเสียงประกาศ',GL().concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();say(x.t,1)}})}catch(e){}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r222j!==gOpen){G0.r222j=gOpen;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT)){G.unshift([TT,L.slice()]);f++}}catch(e){}return f};
- const NEWER=g=>/^r222[k-z]$/.test(String(g||''))||/^r2(2[3-9]|[3-9]\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
+ const NEWER=g=>/^r222[k-z]$/.test(String(g||''))||/^r(2(2[3-9]|[3-9]\d)|[3-9]\d\d)/.test(String(g||''));/* รอบ 223: ข่าวรอบที่ใหม่กว่าอยู่เหนือได้ */
  const nOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const o=NEWS.find(n=>n&&n.gd==='r222j');return !!o&&!NEWS.some(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)&&n.id>=o.id)};
  const nPut=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return 0;const o=NEWS.find(n=>n&&n.gd==='r222j'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&!NEWER(n.gd)&&Number.isFinite(n.id)?n.id:0));
    if(!o){NEWS.push({id:mx+1,d:'2026-12-12',c:[C_SYS],gd:'r222j',h:H22,b:L.slice()});return 'add'}if(!(o.id>mx)){o.id=mx+1;return 'up'}return 0}catch(e){return 0}};
