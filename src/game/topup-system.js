@@ -142,7 +142,7 @@ try{(()=>{
    const bestOf=(u,sl,k)=>{const key=u+'|'+(sl||'')+'|'+k;if(BB[key])return BB[key];let best=0,bl=0;Object.keys(I).forEach(x=>{const o=I[x];if(!o||o.prm||isP(x)||o.u!==u||(sl&&o.slot!==sl))return;const L=LV[x]||0;if(L>st)return;const v=+o[k]||0;if(v>best){best=v;bl=L}});return BB[key]={best,bl}};
    PC.forEach(c=>{const d=I[c.id],T=PTR[c.t];let lv=0;c.k.forEach(k=>{const b=bestOf(c.u,c.slot,k);
      const own=P.own.has(c.id);c.pot=c.pot||{};c.pot[k]=Math.round(b.best*T.m);/* รอบ 130 ยอดเยี่ยม 80% / รอบ 160 สวรรค์ 150% ตำนาน 250% */d[k]=own?c.pot[k]:0;if(b.bl>lv)lv=b.bl});LV[c.id]=Math.min(st,lv);
-    d.n=c.n+' ระดับ'+T.n+' ('+c.k.map(k=>KN[k]+' +'+F(c.pot[k])).join(' ')+')'+(P.own.has(c.id)?'':' ยังไม่ได้เป็นเจ้าของ');if(c.u==='eq'&&!/^กระบี่ระดับ/.test(String(IDESC[c.id]||'')))IDESC[c.id]=pdesc(c)/* ตัวเขียนคำอธิบายอาวุธรอบ 82 เขียนทับตอนเริ่มเกม */})}catch(e){er('คิดค่าชุด',e)}};
+    d.n=c.n+' ระดับ'+T.n+' ('+c.k.map(k=>KN[k]+' +'+(k==='def'?dfN(c.pot[k]):F(c.pot[k]))).join(' ')+')'+(P.own.has(c.id)?'':' ยังไม่ได้เป็นเจ้าของ');if(c.u==='eq'&&!/^กระบี่ระดับ/.test(String(IDESC[c.id]||'')))IDESC[c.id]=pdesc(c)/* ตัวเขียนคำอธิบายอาวุธรอบ 82 เขียนทับตอนเริ่มเกม */})}catch(e){er('คิดค่าชุด',e)}};
  P.tierOf=id=>PCI[id]?PCI[id].t:0;P.pname=id=>PCI[id]?PCI[id].n+' ระดับ'+PTR[PCI[id].t].n:'';
  window.__PRMFG=id=>{try{return PCI[id]&&P.own.has(id)?PTR[PCI[id].t].fg:0}catch(e){return 0}};/* รอบ 160: หลอมสำเร็จง่ายขึ้นตามระดับ 10 15 20 */
  recompute();/* ชื่อมีระดับตั้งแต่เริ่ม ไม่รอตัวจับเวลา */
