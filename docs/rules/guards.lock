@@ -1234,6 +1234,7 @@ reg B311-04 = 1
 reg B311-05 = 1
 reg B311-06 = 1
 reg B311-07 = 1
+reg B311-08 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
