@@ -20,9 +20,11 @@
   "tools/msglen-allow.json",
   "tools/power-tables.js",
   "tools/tests-r209/r287/t_duel287.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r304/t_pw304.js",
+  "CLAUDE.md",
+  "FILE_MAP.md"
  ],
- "t": 1798200686542,
+ "t": 1798200872933,
  "branch": "round320",
  "sha": "3d04dd876335"
 }
