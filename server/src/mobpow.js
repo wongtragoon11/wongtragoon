@@ -11,7 +11,7 @@
 //   เซิร์ฟเวอร์จึงจำจากตำแหน่งที่เกมส่งอยู่แล้ว ว่าบัญชีไหนอยู่ในโลกใบเล็กของใครช่วงไหน (seen)   รายการที่เกินกำลังของตัวเองผ่านได้เมื่อ ช่วงที่เซฟนี้ครอบคลุม บัญชีนั้นอยู่ในโลกใบเล็กที่อสูรชนิดนั้นเกิดได้ และมีอีกบัญชีหนึ่งที่ล้มอสูรนั้นได้ทันทีอยู่ในโลกเดียวกันช่วงเดียวกัน (helped)
 //   ช่วงที่เซฟครอบคลุม = ตั้งแต่เซฟที่มาถึงก่อนหน้าสามครั้ง (เซฟที่ค้างในเครื่องที่หลับมาถึงช้าได้) ยังเห็นเซฟไม่ครบสามครั้งหลังเริ่มบริการ หรือที่จำไว้ของช่วงนั้นถูกล้างแล้ว = ไม่รู้ ไม่ตัดสิน (cold)
 //   บัญชีที่อยู่ในโลกใบเล็กแต่ไม่พบคนช่วย = ไม่แน่ ไม่มีวันเป็นผิดแน่ ผู้ตัดสินจึงไม่ขึ้นขั้นเองจนกว่าจะมีคนดูว่าเพราะอะไร
-// บอสและราชันยังไม่ตัดสินที่นี่ (ไม่รู้ว่าต้องตีเองเท่าไรจึงได้รางวัล) ผู้ดูแลไม่ถูกตรวจ ไม่รู้ขั้นหรือไม่รู้จักอสูร = ไม่ตัดสิน   พังเองเมื่อไร ปล่อยผ่านตามเดิม   หน้าสถานะมีแต่จำนวน
+// บอสส่งต่อให้ผู้ถือเลือดบอส (bosshp.js รอบ 329) ราชันโลกใบเล็กอยู่ที่ bossjade.js ผู้ดูแลไม่ถูกตรวจ ไม่รู้ขั้นหรือไม่รู้จักอสูร = ไม่ตัดสิน   พังเองเมื่อไร ปล่อยผ่านตามเดิม   หน้าสถานะมีแต่จำนวน
 const fs = require('fs'), path = require('path'), { Stage } = require('./stage'), POWER = require('./power');
 const FILE = path.join(__dirname, '..', 'rules', 'mob-tables.json'), FT = path.join(__dirname, '..', 'rules', 'fight-tables.json'), KEEP = 'nmreg';
 const WIN = 1800 /* วินาทีต่อช่วงนับ เท่าช่วงของเพดานจำนวน */, SHARE = .1 /* อสูรร่วมได้รางวัลเมื่อตีเองถึง 1 ใน 10 */, SLACK = 100 /* ส่วนเผื่อของทางที่เกมกดตามขั้น: ธาตุข่ม เกราะแตก ผลของอาวุธ เลือดไหล และเพื่อนร่วมตี */, PSL = 3 /* ส่วนเผื่อของสัตว์อสูรที่ปล่อยเดิน */, SURE = 1000, FREE = .01 /* ต่อตัวไม่ถึงเสี้ยวนี้ของวินาที = ล้มได้ทันที ไม่กินงบเวลาและไม่มีวันถูกนับว่าเกิน (อสูรที่ขั้นใหญ่เท่ากันหรือต่ำกว่าหนึ่งขั้นใหญ่อยู่ต่ำกว่านี้ทุกตัว ชุดทดสอบล็อก) */, DAY = 86400000;
@@ -22,7 +22,7 @@ const okM = M => !!M && typeof M === 'object' && fin(M.near) && M.near >= 0 && !
 const okF = T => !!T && Array.isArray(T.cap) && T.cap.length > 1 && T.cap.every(r => Array.isArray(r) && r.length === 3 && r.every(v => fin(v) && v > 0)) && !!T.lim && ['p', 'u'].every(k => Array.isArray(T.lim[k]) && fin(T.lim[k][0]) && T.lim[k][0] > 0);
 class MobPow {
   // o: { now, log, want (0 1 2 หรือ null = ขึ้นเองตามหลักฐาน), file (judge.json), every, day, need, tables, fight, power }
-  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ now: Date.now, log: () => { }, want: null, file: '', every: 60000, day: 3 * DAY, need: 20000 }, o || {}); this.err = 0; this.lastE = ''; this.off = 0; this.cnt = { n: 0, over: 0, sure: 0, cut: 0, nost: 0, unk: 0, boss: 0, help: 0, cold: 0, vis: 0 }; this.at = this.o.now(); this.load(); }
+  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ now: Date.now, log: () => { }, want: null, file: '', every: 60000, day: 3 * DAY, need: 20000 }, o || {}); this.err = 0; this.lastE = ''; this.off = 0; this.cnt = { n: 0, over: 0, sure: 0, cut: 0, nost: 0, unk: 0, non: 0, boss: 0, help: 0, cold: 0, vis: 0 }; this.at = this.o.now(); this.load(); }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินการล้มอสูรผิดพลาด', this.lastE); }
   load() {
     let M = this.o.tables, F = this.o.fight; if (!M) try { M = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { M = null; } if (!F) try { F = JSON.parse(fs.readFileSync(FT, 'utf8')); } catch (e) { F = null; }
@@ -73,7 +73,7 @@ class MobPow {
   see(M, uid, mk, n, S, u, e) {
     const mode = this.off ? 0 : this.S.mode; if (!mode || !this.ok || !(n > 0)) return '';
     try {
-      const m = own(this.M.mob, mk) ? this.M.mob[mk] : null; if (!m) { this.cnt.unk++; return ''; } if (m[3]) { this.cnt.boss++; return ''; }
+      const m = own(this.M.mob, mk) ? this.M.mob[mk] : null; if (!m) { if (!mk || /^(\d+$|pwboss_)/.test(mk)) this.cnt.non++; else this.cnt.unk++; return ''; } /* non = เกมตั้งใจไม่บอกชนิด ไม่ใช่ตารางไม่ครบ (รอบ 329) */ if (m[3]) { this.cnt.boss++; const B = this.srv && this.srv.S && this.srv.S.bosshp; return B ? B.paid(M, uid, mk, n, e) : ''; }
       const st = this.stepOf(M, uid, S); if (!fin(st)) { this.cnt.nost++; return ''; } if (M.isGm(uid)) return '';
       const c1 = this.cost(mk, st), q = c1 * n; if (!(q > 0) || !fin(q)) return ''; if (!this.S.t0) { this.S.t0 = this.S.since = this.o.now(); this.S.c = 0; } /* เริ่มนับหลักฐานตอนได้ตัดสินครั้งแรก ตัวเดินนาทีละครั้งเป็นคนเขียนลงดิสก์ ไม่เขียนระหว่างที่สมุดลงรายการ */ this.cnt.n++; const used = u.pw || 0; if (c1 < FREE || used + q <= WIN + 1e-6) { if (c1 >= FREE) u.pw = used + q; this.S.hit(uid); return ''; }
       // เกินงบเวลา: นับให้เท่าที่งบเหลือ (สัดส่วน lim) แล้วงบของช่วงนี้หมด รายการที่ล้มได้ทันทีหลังจากนี้ยังผ่านตามปกติ คนโกงจึงได้เท่าคนซื่อสัตย์ที่ล้มจำนวนเท่าที่ทำได้จริง
