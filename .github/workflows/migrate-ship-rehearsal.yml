@@ -36,6 +36,5 @@ jobs:
       - name: ซ้อมย้ายและซ้อมส่ง
         env:
           GH_TOKEN: ${{ github.token }}
-          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
           SHIP: '1'
         run: bash server/deploy/rehearse-migrate.sh

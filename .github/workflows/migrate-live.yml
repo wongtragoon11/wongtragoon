@@ -4,7 +4,7 @@
 #   rehearse ซ้อม: ดึงข้อมูลล่าสุดจาก Firebase ย้าย ส่งขึ้นโฟลเดอร์พัก ตรวจ แล้วลบ ไม่หยุดบริการ ไม่สลับไฟล์ ไม่แตะกฎบน Firebase
 #   คำอื่น หรือ live นอกสาขา main = ไม่ทำอะไร   ทุกคำสั่งหยุดเองถ้าย้ายไปแล้ว (กฎเขียนบน Firebase ปิดอยู่)
 # ก่อนส่งคำสั่ง live เข้า main ต้องปิดงานอื่นของกลุ่มคิว deploy-thai ไว้ก่อน (gh workflow disable) ถ้าการส่งครั้งเดียวกันเพิ่มหรือแก้ไฟล์สั่งงานของงานอื่นด้วย กลุ่มคิวนี้รอได้ทีละงาน งานที่มาทีหลังจะยกเลิกงานที่รออยู่
-# ใช้ความลับ FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว ผลที่พิมพ์มีแต่ตัวเลข ลำดับและทางถอยอยู่ในหัวไฟล์ server/deploy/migrate-live.sh
+# ใช้ความลับ FIREBASE_DB_SECRET และกุญแจที่คิดจาก BACKUP_PASSWORD กับ TH_SSH_PASSWORD ที่ผู้บงการใส่ไว้แล้ว ผลที่พิมพ์มีแต่ตัวเลข ลำดับและทางถอยอยู่ในหัวไฟล์ server/deploy/migrate-live.sh
 name: ย้ายข้อมูลขึ้นเซิร์ฟเวอร์ไทย
 on:
   push:
@@ -39,7 +39,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
-          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: |
           L="$(head -n 1 .github/migrate-live-now | tr -d '[:space:]')"
           MODE=""
@@ -52,6 +51,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: migrate-${{ steps.m.outputs.mode }}-${{ github.run_id }}
-          path: out/*.enc
+          path: out/*.v2.enc
           retention-days: 30
           if-no-files-found: ignore
