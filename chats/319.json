@@ -44,9 +44,21 @@
   "tools/voice/thaiear.py",
   "tools/voice/tpage.cjs",
   "tools/voice/vb.py",
-  "tools/voice/vx.py"
+  "tools/voice/vx.py",
+  "CLAUDE.md",
+  "server/README.md",
+  "server/rules/mob-tables.json",
+  "server/src/mobpow.js",
+  "server/src/money.js",
+  "server/src/server.js",
+  "server/src/watch.js",
+  "server/test/t_mobpow321.js",
+  "tools/allways.js",
+  "tools/fight-tables.js",
+  "tools/tests-r209/r321/t_ways321.js",
+  "tools/testwords.js"
  ],
- "t": 1798200289405,
+ "t": 1798200363754,
  "branch": "round319",
  "sha": "5037a4a77dcb"
 }
