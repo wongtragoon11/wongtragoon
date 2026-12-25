@@ -1,12 +1,12 @@
 {
  "r": "333",
- "doing": "เลิกงานนี้แล้วตามคำสั่งผู้บงการ 26 ธ.ค. 02:56 ยังไม่ได้ขึ้นเว็บ carSystem.js ว่างให้แชตอื่นแตะได้",
- "state": "done",
+ "doing": "ด่วน ผู้บงการสั่งต่อ 26 ธ.ค. 02:58: ย้ายรถที่ขวางประตูมิติ และให้ผู้บงการย้ายรถคนอื่นได้ แตะ src/modern/systems/carSystem.js กับชุด r324/t_car324.js",
+ "state": "on",
  "files": [
   "src/game/update-why.txt",
   "src/modern/systems/carSystem.js"
  ],
- "t": 1798228598942,
+ "t": 1798228753416,
  "branch": "round333",
  "sha": "ed4a01797725"
 }
