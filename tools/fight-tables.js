@@ -2,6 +2,7 @@
 /* สร้างตารางเพดานการต่อสู้ server/rules/fight-tables.json จากเกมจริง (รอบ 287) ของทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม
    ใช้: node --no-warnings tools/fight-tables.js           เปิดเกมหนึ่งเครื่อง อ่านเพดานของทุกขั้นจากสูตรในเกม (รอบ 184 combat-system.js) แล้วเขียนไฟล์
         node --no-warnings tools/fight-tables.js --check   เทียบอย่างเดียว ไม่ตรง = เปลี่ยนอาวุธ วิชา หรือสูตรแล้วลืมสร้างตารางใหม่ เซิร์ฟเวอร์จะตัดการตีของคนที่แรงจริง (อยู่ในด่าน)
+   card[ขั้น] = เพดานบนบัตรผู้เล่น [โจมตี ป้องกัน เลือดสูงสุดก่อนคูณ hpU พลังรวม เลือดพื้นฐานของขั้น] (รอบ 317 ใช้ใน server/src/card.js)
    cap[ขั้น] = [ผู้เล่นตีเอง ศิษย์ตี สัตว์อสูรตี] ต่อครั้ง   lim = [ครั้งต่อวินาที สะสม] ของ p ผู้เล่นตีผู้เล่น u หน่วยรบตีผู้เล่น v ตีหน่วยรบ   far = ระยะที่การตีมีผล */
 'use strict';
 process.env.IPO_PRIV = '1';
@@ -17,7 +18,7 @@ function inputs(mx) {
 const text2 = V => '{\n"sh":' + JSON.stringify(V.sh) + ',\n"vec":[\n' + V.vec.map(r => JSON.stringify(r)).join(',\n') + '\n]\n}\n';
 async function build() {
   const LIB = require('./tests-r209/r201/lib'), H = await LIB.mk(path.join(R, 'index.html'), {}), A = LIB.wrap(await H.client('ตารางต่อสู้', 'p287t@test.x', {})); let T = null;
-  for (let i = 0; i < 60 && !T; i++) { await LIB.sleep(500); try { T = await A.ev("(()=>{const X=window.__PV184;if(!X||typeof X.calc!=='function'||!window.__SWUP||!window.__PRM126)return null;return{cap:R.map((_,s)=>{const c=X.calc(s);return[c.capD,c.capF,c.capP].map(Math.ceil)}),lim:{p:X.LIM.p,u:X.LIM.u,v:X.LIM.v}}})()"); } catch (e) { T = null; } }
+  for (let i = 0; i < 60 && !T; i++) { await LIB.sleep(500); try { T = await A.ev("(()=>{const X=window.__PV184;if(!X||typeof X.calc!=='function'||!window.__SWUP||!window.__PRM126)return null;return{cap:R.map((_,s)=>{const c=X.calc(s);return[c.capD,c.capF,c.capP].map(Math.ceil)}),card:R.map((r,s)=>{const c=X.calc(s);return[c.atk,c.def,c.hp,c.pw,r[1]].map(Math.ceil)}),lim:{p:X.LIM.p,u:X.LIM.u,v:X.LIM.v}}})()"); } catch (e) { T = null; } }
   // รอบ 306: ค่าตัวอย่างของสูตรความเสียหายฝั่งคนโดน (pvpDmgIn ตัวจริงในเกม) และระยะเวลาสูงสุดของเกราะปราณต่อรหัสการกระทำ ให้เซิร์ฟเวอร์เทียบสูตรของตัวเอง (server/rules/pvp-in.js)
   let V = null; if (T) { const IN = inputs(T.cap.length - 1); try { V = await A.ev("(()=>{const P=window.__PVP161;if(!P||typeof P.pvpDmgIn!=='function')return null;const I=" + JSON.stringify(IN) + ",r0=Math.random,vec=[];try{for(const q of I){const f=u=>{Math.random=()=>u;return P.pvpDmgIn(q[0],{s:q[1]},{pw:q[2]},{step:q[3],def:q[4],mhp:q[5],pw:q[6],atk:q[7],bf:q[8]})};vec.push(q.concat([f(0),f(.5),f(1)]))}}finally{Math.random=r0}const sk=Object.keys(SK).filter(id=>SK[id]&&(SK[id].buff||SK[id].sp==='domain')).map(id=>+SK[id].dur||10);return{kb:Math.max(90,...sk),n:sk.length,vec}})()"); } catch (e) { V = null; } }
   try { await H.browser.close(); } catch (e) { } if (!T) throw new Error('อ่านเพดานจากเกมไม่ได้');
@@ -26,7 +27,7 @@ async function build() {
   T.V = { sh: { kbuff: V.kb, talw: Math.max(...tw) }, vec: V.vec };
   const m = [...fs.readFileSync(path.join(R, 'src/game/security-guard.js'), 'utf8').matchAll(/PVP_ACC_R=(\d+)[;,]/g)]; if (m.length !== 1) throw new Error('พบระยะตี PVP_ACC_R ' + m.length + ' ที่ ต้องพบที่เดียว'); T.far = +m[0][1]; if (!okT(T)) throw new Error('ตารางที่อ่านได้ผิดรูป'); return T;
 }
-const text = T => '{\n"cap":[\n' + T.cap.map(r => JSON.stringify(r)).join(',\n') + '\n],\n"lim":' + JSON.stringify(T.lim) + ',\n"far":' + T.far + '\n}\n';
+const text = T => '{\n"cap":[\n' + T.cap.map(r => JSON.stringify(r)).join(',\n') + '\n],\n"card":[\n' + T.card.map(r => JSON.stringify(r)).join(',\n') + '\n],\n"lim":' + JSON.stringify(T.lim) + ',\n"far":' + T.far + '\n}\n';
 build().then(T => {
   const t = text(T), old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '', t2 = text2(T.V), old2 = fs.existsSync(OUT2) ? fs.readFileSync(OUT2, 'utf8') : '';
   if (!process.argv.includes('--check')) { fs.writeFileSync(OUT, t); fs.writeFileSync(OUT2, t2); console.log('เขียนแล้ว ' + T.cap.length + ' ขั้น ' + t.length + ' ตัวอักษร และค่าตัวอย่างสูตรฝั่งคนโดน ' + T.V.vec.length + ' แถว'); process.exit(0); }
