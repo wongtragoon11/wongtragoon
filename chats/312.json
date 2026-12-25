@@ -70,9 +70,10 @@
   "tools/tests-r209/build312/snd/r_jgswb_1.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_2.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
-  "tools/tests-r209/r267/thmode.js"
+  "tools/tests-r209/r267/thmode.js",
+  "server/test/t_gearsrv312.js"
  ],
- "t": 1798171664341,
+ "t": 1798171996617,
  "branch": "round312",
  "sha": "6a5d6375c0a0"
 }
