@@ -104,7 +104,7 @@ jobs:
           set -euo pipefail
           printf %s "$PUB" | base64 -d > /tmp/pub.pem; openssl pkey -pubin -in /tmp/pub.pem -noout || { echo "กุญแจสาธารณะใช้ไม่ได้"; exit 1; }
           K="$(openssl rand -hex 32)"; echo "::add-mask::$K"; export K; mkdir -p out
-          { bash server/deploy/door-ssh.sh "SIDE=$SIDE SIZE=$SIZE bash -s" < server/deploy/report-live.sh; if [ "$DOOR" = 1 ]; then echo "#door"; bash server/deploy/door-ssh.sh "bash -s look" < server/deploy/door.sh; fi; } | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
+          { bash server/deploy/door-ssh.sh "SIDE=$SIDE SIZE=$SIZE bash -s" < server/deploy/report-live.sh; if [ "$DOOR" = 1 ]; then echo "#door"; bash server/deploy/door-ssh.sh "bash -s look" < server/deploy/door.sh; echo "#secrets"; cat "$RUNNER_TEMP/ipo-door/k.str"; fi; } | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
           printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out out/key.enc
           echo "ขนาดรายงานที่เข้ารหัสแล้ว $(stat -c %s out/report.enc) ไบต์"
       - name: เก็บรายงานที่เข้ารหัสแล้ว 1 วัน
