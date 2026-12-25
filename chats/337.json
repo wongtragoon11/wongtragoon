@@ -4,21 +4,25 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
-  "tools/voice/ref337.npz",
-  "tools/voice/wel.py",
-  "tools/voice/welf.py",
-  "tools/voice/welhear.py",
-  "tools/voice/welpage.py",
   "src/game/audio-engine.js",
   "src/game/game-core.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
+  "tools/gate.js",
   "tools/precheck.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/r277/t_name277.js",
-  "tools/tests-r209/r319/t_vox319.js"
+  "tools/tests-r209/r319/t_vox319.js",
+  "tools/voice/ref337.npz",
+  "tools/voice/shipwel.py",
+  "tools/voice/wel.py",
+  "tools/voice/welf.py",
+  "tools/voice/welfin.py",
+  "tools/voice/welfinhear.py",
+  "tools/voice/welhear.py",
+  "tools/voice/welpage.py"
  ],
- "t": 1798236989482,
+ "t": 1798238222518,
  "branch": "round337",
- "sha": "44c7f780dc2b"
+ "sha": "66166b65e58c"
 }
