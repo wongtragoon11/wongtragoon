@@ -4,19 +4,10 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
-  "src/game/inspector.js",
-  "src/game/ui-manager.js",
-  "src/game/update-why.txt",
-  "tools/msglen-allow.json",
-  "tools/tests-r209/r262/t_r262.js",
-  "tools/tests-r209/r272/q272.js",
-  "tools/tests-r209/r277/t_name277.js",
-  "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r304/m_site304.js",
-  "tools/tests-r209/r304/t_pw304.js",
-  "tools/tests-r209/r322/live322.js"
+  "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798222461656,
+ "t": 1798222958576,
  "branch": "HEAD",
  "sha": "166dfa70988d"
 }
