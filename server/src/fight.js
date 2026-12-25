@@ -2,14 +2,14 @@
 // ผู้ตัดสินการต่อสู้ระหว่างผู้เล่น (รอบ 287 ผู้บงการสั่ง 24 ธ.ค. 2569 16:46 ให้เซิร์ฟเวอร์ตัดสินได้ทุกอย่าง เป็นตัวกลาง)
 // ใช้กติกาชุดเดียวกัน ตัวเลขเดียวกัน กับตัวตรวจรอบ 184 ใน combat-system.js มาคิดที่เซิร์ฟเวอร์ (กฎเหล็กข้อ 21):
 //   แรงเกินที่ขั้นนั้นทำได้ = นับเท่าเพดานของขั้น   ถี่เกิน = ครั้งที่เกินไม่โดน และบอกคนตี   อ้างขั้นสูงกว่าเซฟ = คิดด้วยขั้นจริง   อยู่ไกลเกินระยะ = ไม่โดน
-// โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว ไม่แตะค่าใด   โหมด 2 ตัดสินจริง   โหมด 0 ปิด (ตั้งที่ TH_FIGHT)
+// โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว ไม่แตะค่าใด   โหมด 2 ตัดสินจริง   โหมด 0 ปิด (ตั้งที่ TH_FIGHT ไม่ตั้ง = เริ่มที่ 1 แล้วเลื่อนเป็น 2 เองเมื่อหลักฐานครบ tally.js รอบ 317)
 // ตารางเพดานมาจากสูตรของเกมจริง server/rules/fight-tables.json สร้างด้วย tools/fight-tables.js (--check อยู่ในด่าน) ตัวเลขพวกนี้อยู่ในตัวเกมที่ทุกคนเปิดอ่านได้อยู่แล้ว ไม่ใช่เกณฑ์ลับของตัวตรวจ
 // พังเองเมื่อไร ปล่อยการตีผ่านตามเดิม ไม่ทำให้การเขียนล้ม
 const fs = require('fs'), path = require('path'), POWER = require('./power');
 const FILE = path.join(__dirname, '..', 'rules', 'fight-tables.json');
 const UX = /^([pfP])\|[^|]{0,24}\|(p|f\d{1,2}|)\|[^|]{0,24}$/, DMAX = 1e7, FRESH = 20000, SAVE = 5000, IDLE = 60000, SAY = 5000, LATE = 3000;
 const fin = v => typeof v === 'number' && Number.isFinite(v), num = v => (fin(v) ? v : 0);
-const okT = T => !!T && Array.isArray(T.cap) && T.cap.length > 1 && T.cap.every(r => Array.isArray(r) && r.length === 3 && r.every(v => fin(v) && v > 0)) && T.cap.every((r, i) => !i || r[0] >= T.cap[i - 1][0]) && !!T.lim && ['p', 'u', 'v'].every(k => Array.isArray(T.lim[k]) && T.lim[k].every(v => fin(v) && v > 0)) && fin(T.far) && T.far > 0;
+const okT = T => !!T && Array.isArray(T.cap) && T.cap.length > 1 && T.cap.every(r => Array.isArray(r) && r.length === 3 && r.every(v => fin(v) && v > 0)) && T.cap.every((r, i) => !i || r[0] >= T.cap[i - 1][0]) && !!T.lim && ['p', 'u', 'v'].every(k => Array.isArray(T.lim[k]) && T.lim[k].every(v => fin(v) && v > 0)) && fin(T.far) && T.far > 0 && (T.card === undefined || (Array.isArray(T.card) && T.card.length === T.cap.length && T.card.every(r => Array.isArray(r) && r.length === 5 && r.every(v => fin(v) && v > 0))));
 // ความเสียหายจริงกับรูปที่ส่ง (d คูณสิบกำลัง e) สูตรเดียวกับ encDmg และ decDmg ของเกม
 const real = v => num(v.d) * Math.pow(10, Number.isInteger(v.e) && v.e >= 0 && v.e <= 9 ? v.e : 0);
 const enc = x => { let m = x, e = 0; while (m > DMAX && e < 9) { m /= 10; e++; } m = Math.max(1, Math.floor(m)); return e ? { d: m, e } : { d: m }; };
@@ -19,6 +19,7 @@ class Fight {
   reset() { this.pos = new Map(); this.sv = new Map(); this.tk = new Map(); this.sayT = new Map(); this.aw = new Map(); this.awU = new Map(); this.sweepT = this.o.now(); }
   load(t) { let T = t; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!this.cnt) this.cnt = { hit: 0, msg: 0, cap: 0, lv: 0, fast: 0, far: 0, late: 0, gone: 0, pw: 0 }; try { this.P = POWER.load(this.o.power); } catch (e) { this.P = null; } this.T = okT(T) ? T : null; this.mode = this.T ? this.want : 0; return !!this.T; }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินการต่อสู้ผิดพลาด', this.lastE); }
+  tune(m) { this.want = m; if (this.mode) this.mode = m; } // รอบ 317: เลื่อนหรือถอยโหมดระหว่างทำงาน (tally.js) ปิดอยู่เพราะตารางเสียไม่เปิดให้
   // ตำแหน่งล่าสุดของแต่ละคนจากช่องตำแหน่งที่เกมส่งทุกก้าวอยู่แล้ว
   seen(ops) {
     const now = this.o.now(); for (const op of ops) {
@@ -53,7 +54,7 @@ class Fight {
     if (!this.mode) return ops; try {
       const now = this.o.now(); let out = ops; for (const op of ops) {
         const p = op.p; if (p[0] !== 'pvp' || p.length !== 4 || op.v === null || typeof op.v !== 'object' || !auth || auth.uid !== p[2]) continue;
-        const w = {}, why = this.judge(p[2], p[1], op.v, now, w); if (!why || this.mode !== 2) continue;
+        const w = {}, n0 = this.cnt.hit, why = this.judge(p[2], p[1], op.v, now, w); if (this.tap && this.cnt.hit > n0) this.tap(why ? 1 : 0, p[2], why || 'hit'); /* รอบ 317 สมุดนับผลเทียบ */ if (!why || this.mode !== 2) continue;
         if (why === 'cap') { const n = enc(w.d); op.v = Object.assign({}, op.v, n); if (n.e === undefined) delete op.v.e; } else if (why === 'fast' || why === 'far') { if (out === ops) out = ops.slice(); out.splice(out.indexOf(op), 1); if (why === 'fast' && this.o.say && now - (this.sayT.get(p[2]) || 0) >= SAY) { this.sayT.set(p[2], now); setImmediate(() => { try { this.o.say(p[2], p[1]); } catch (e) { this.oops(e); } }); } }
       }
       if (now - this.sweepT > IDLE) this.sweep(now); return out;
