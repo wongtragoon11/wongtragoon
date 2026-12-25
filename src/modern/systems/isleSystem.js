@@ -152,9 +152,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT242=ISN+' เรือข้ามฟาก วัด สมุดสะสม รถตุ๊กตุ๊ก รอบ 242',GD242=NB242.slice(0,NB242.length-1);
  const old242=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<242};
  const nPut242=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r241'))return 0;
-   const o=NEWS.find(n=>n&&n.gd==='r242'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old242(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r242'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old242(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-19',c:[C_MAP,C_ITEM],gd:'r242',h:H242,b:NB242.slice()});return 1}catch(e){bad('ข่าวรอบ 242',e);return 0}};
- const newsOk242=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r242');return !!n&&!NEWS.some(x=>x&&x!==n&&(old242(x)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const newsOk242=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r242');return !!n&&!NEWS.some(x=>x&&x!==n&&(old242(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
  const gOpen242=()=>{try{menu('คู่มือ '+TT242,GD242.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'iyguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 242',e)}};
  const gPut242=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r242!==gOpen242){G0.r242=gOpen242;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT242);if(!e){GX.push([TT242,GD242.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD242.length){e[1]=GD242.slice();f++}}}catch(e){}return f};
@@ -196,9 +196,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT243='ตลาดเจ้าพรหม แผงขายของกิน 7 แผง รอบ 243',GD243=NB243.slice(0,NB243.length-1);
  const old243=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<243};
  const nPut243=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r242'))return 0;
-   const o=NEWS.find(n=>n&&n.gd==='r243'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old243(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r243'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old243(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-19',c:[C_MAP,C_ITEM],gd:'r243',h:H243,b:NB243.slice()});return 1}catch(e){bad('ข่าวรอบ 243',e);return 0}};
- const newsOk243=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r243');return !!n&&!NEWS.some(x=>x&&x!==n&&(old243(x)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const newsOk243=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r243');return !!n&&!NEWS.some(x=>x&&x!==n&&(old243(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
  const gOpen243=()=>{try{menu('คู่มือ '+TT243,GD243.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'iyguide3',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 243',e)}};
  const gPut243=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r243!==gOpen243){G0.r243=gOpen243;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT243);if(!e){GX.push([TT243,GD243.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD243.length){e[1]=GD243.slice();f++}}}catch(e){}return f};

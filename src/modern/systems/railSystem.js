@@ -210,9 +210,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT241='รถไฟทางไกลและย่านสถานีรถไฟอยุธยา รอบ 241',GD241=NB241.slice(0,NB241.length-1);
  const old241=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<241};
  const nPut241=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r238'))return 0;/* รอข่าวรอบ 238 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const o=NEWS.find(n=>n&&n.gd==='r241'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old241(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r241'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old241(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-18',c:[C_MAP,C_ITEM],gd:'r241',h:H241,b:NB241.slice()});return 1}catch(e){bad('ข่าวรอบ 241',e)}return 0};
- const newsOk241=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r241');return !!n&&!NEWS.some(x=>x&&x!==n&&(old241(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const newsOk241=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r241');return !!n&&!NEWS.some(x=>x&&x!==n&&(old241(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
  const gOpen241=()=>{try{menu('คู่มือ '+TT241,GD241.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rlguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 241',e)}};
  const gPut241=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r241!==gOpen241){G0.r241=gOpen241;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT241);if(!e){GX.push([TT241,GD241.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD241.length||e[1].some((t,i)=>t!==GD241[i])){e[1]=GD241.slice();f++}}}catch(e){}return f};

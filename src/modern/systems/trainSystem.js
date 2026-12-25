@@ -160,9 +160,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT238='ย่านแสงตะวันและรถไฟฟ้า รอบ 238',GD238=NB238.slice(0,NB238.length-1);
  const old238=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<238};
  const nPut238=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r234'))return 0;/* รอข่าวรอบ 234 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const o=NEWS.find(n=>n&&n.gd==='r238'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old238(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r238'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old238(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-18',c:[C_MAP,C_ITEM],gd:'r238',h:H238,b:NB238.slice()});return 1}catch(e){bad('ข่าวรอบ 238',e)}return 0};
- const newsOk238=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r238');return !!n&&!NEWS.some(x=>x&&x!==n&&(old238(x)||!/^r2\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
+ const newsOk238=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r238');return !!n&&!NEWS.some(x=>x&&x!==n&&(old238(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&x.id>=n.id)};
  const gOpen238=()=>{try{menu('คู่มือ '+TT238,GD238.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rtguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 238',e)}};
  const gPut238=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r238!==gOpen238){G0.r238=gOpen238;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT238);if(!e){G.push([TT238,GD238.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD238.length||e[1].some((t,i)=>t!==GD238[i])){e[1]=GD238.slice();f++}}}catch(e){}return f};

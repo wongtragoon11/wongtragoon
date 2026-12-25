@@ -211,10 +211,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT257='สวนผักชุมชนทุกย่าน รอบ 257 และ 259',GD257=HOW.concat([...CTXT(),'ใบสั่งซื้อประจำวัน: '+BY.n+'มีใบสั่งซื้อจากร้านอาหารวันละ 3 ใบ ส่งครบตามจำนวนได้เงินเพิ่มร้อยละ '+OPCT+' ใบชุดใหม่มาทุกวันตามนาฬิกาของโลกปัจจุบัน']);
  const oldR=(n,r)=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<r};
  const NWS=[[257,H257,NB257],[259,H259,NB259]];/* รอบ 259: ตัววางข่าวเดิมของรอบ 257 รับเลขรอบเป็นพารามิเตอร์ ใช้ร่วมกันสองรอบ */
- const nPut1=(r,h,b)=>{const gd='r'+r,o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,r)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+ const nPut1=(r,h,b)=>{const gd='r'+r,o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,r)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
   if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-20',c:[C_MAP,C_ITEM],gd,h,b:b.slice()});return 1};
  const nPut=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r243'))return 0;return NWS.reduce((f,a)=>f+nPut1(a[0],a[1],a[2]),0)}catch(e){bad('ข่าวรอบ 257 และ 259',e);return 0}};
- const newsOk1=r=>{const n=NEWS.find(x=>x&&x.gd==='r'+r);return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,r)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const newsOk1=r=>{const n=NEWS.find(x=>x&&x.gd==='r'+r);return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,r)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
  const newsOk=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;return NWS.every(a=>newsOk1(a[0]))};
  const gOpen=()=>{try{menu('คู่มือ '+TT257,GD257.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'fgguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 257',e)}};
  const gPut=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r257!==gOpen){G0.r257=gOpen;f++}if(G0.r259!==gOpen){G0.r259=gOpen;f++}/* รอบ 259: ข่าวทุกข่าวต้องมีคู่มือละเอียดตามรหัส gd (B259-01) */}catch(e){}

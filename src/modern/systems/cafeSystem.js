@@ -200,7 +200,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old21=x=>{const m=/^r(2\d\d)$/.exec(String((x&&x.gd)||''));return !!m&&+m[1]<221};
  const nPut21=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r220'))return 0;/* รอข่าวรอบ 220 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r221'&&Number.isFinite(n.id)&&(old21(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r221');if(o){if(o.id<=mx&&NEWS.some(n=>old21(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r221'&&Number.isFinite(n.id)&&(old21(n)||!/^r[2-9]\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r221');if(o){if(o.id<=mx&&NEWS.some(n=>old21(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r221',h:H21,b:NB21.slice()});return 1}catch(e){bad('ข่าวรอบ 221',e)}return 0};
  const newsOk21=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r221');return !!n&&!NEWS.some(x=>x&&x!==n&&old21(x)&&x.id>=n.id)};
  const TT21='ร้านกาแฟรื่นรมย์ รอบ 221',GD21=NB21.slice(0,6).map(t=>t.replace('แก้วเข้ากระเป๋า กด V เพื่อดื่ม','แก้วเข้ากระเป๋า กด I เลือกแล้วดื่มได้'));/* รอบ 266: คู่มือบอกวิธีปัจจุบัน ข่าวรอบ 221 คงเดิม */
