@@ -11,6 +11,7 @@
   ".github/workflows/migrate-ship-rehearsal.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/README.md",
   "server/deploy/backup-offsite.sh",
   "server/deploy/door-do.sh",
   "server/deploy/door-key.js",
@@ -32,15 +33,14 @@
   "server/test/t_door316.js",
   "server/test/t_names316.js",
   "src/game/item-economy-system.js",
+  "src/game/update-why.txt",
   "tools/drill.js",
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r316/t_name316.js",
-  "tools/worldclass.js",
-  "server/README.md",
-  "src/game/update-why.txt"
+  "tools/worldclass.js"
  ],
- "t": 1798179713669,
+ "t": 1798179972684,
  "branch": "round316",
- "sha": "15c91dee691a"
+ "sha": "8f5843076b4c"
 }
