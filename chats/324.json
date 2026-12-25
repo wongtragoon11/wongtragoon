@@ -70,9 +70,10 @@
   "tools/tests-r209/r322/ttstub322.js",
   "tools/tests-r209/r323/t_clip323.js",
   "tools/tests-r209/r324/t_car324.js",
-  "tools/tests-r209/r325/t_slow325.js"
+  "tools/tests-r209/r325/t_slow325.js",
+  "tools/tests-r209/r319/t_vox319.js"
  ],
- "t": 1798211346417,
+ "t": 1798211422710,
  "branch": "round324",
  "sha": "5e0ece7d3888"
 }
