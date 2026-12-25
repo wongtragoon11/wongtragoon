@@ -7,6 +7,7 @@
   ".github/workflows/crowd.yml",
   ".github/workflows/deploy-thai.yml",
   ".github/workflows/drill.yml",
+  ".github/workflows/gate.yml",
   ".github/workflows/migrate-live.yml",
   ".github/workflows/migrate-ship-rehearsal.yml",
   "CLAUDE.md",
@@ -37,13 +38,17 @@
   "src/game/topup-system.js",
   "src/game/update-why.txt",
   "tools/drill.js",
+  "tools/gate-cloud.js",
+  "tools/gate-parts.js",
+  "tools/gate-same.js",
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r281/t_boss281.js",
+  "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r316/t_name316.js",
   "tools/worldclass.js"
  ],
- "t": 1798183606997,
+ "t": 1798183675993,
  "branch": "round316",
- "sha": "6ed3017b7409"
+ "sha": "032e2a286210"
 }
