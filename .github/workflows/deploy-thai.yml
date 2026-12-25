@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่อง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)'
+        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่อง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)   patch = ลงอัปเดตความปลอดภัยของเครื่องทันที ไม่เริ่มบริการใหม่ (รอบ 316)'
         default: install
       text:
         description: 'announce = ข้อความประกาศ ไม่เกิน 300 ตัวอักษร   install = เหตุผลที่เริ่มบริการใหม่ ไม่เกิน 200 ตัวอักษร ต้องใส่ทุกครั้ง (อ่านต่อท้ายคำว่า เพราะ)'
@@ -79,6 +79,9 @@ jobs:
         run: |
           command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           bash server/deploy/door-do.sh "$ACT"
+      - name: ลงอัปเดตความปลอดภัยของเครื่อง
+        if: ${{ inputs.mode == 'patch' }}
+        run: bash server/deploy/door-ssh.sh "bash -s now" < server/deploy/patch.sh
       # ส่วนตรวจส่วนตัว (รอบ 283): key สร้างกุญแจของเครื่องแล้วพิมพ์กุญแจสาธารณะ  put ส่งชุดที่ปิดผนึกไว้ในคลัง  off ถอดออก  ไม่เริ่มบริการใหม่ ผู้เล่นไม่หลุด
       - name: ส่วนตรวจส่วนตัว
         if: ${{ inputs.mode == 'side' }}

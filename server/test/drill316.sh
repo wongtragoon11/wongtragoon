@@ -8,6 +8,7 @@ D() { bash "$H/door-do.sh" "$@" 2>&1; }
 way() { ssh -F /dev/null -p 2222 -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=none -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o LogLevel=ERROR root@127.0.0.1 true 2>&1 | sed -n 's/.*Permission denied (\([a-z,-]*\)).*/\1/p'; }
 pw() { if sshpass -e ssh -F /dev/null -p 2222 -o PubkeyAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o LogLevel=ERROR root@127.0.0.1 true 2>/dev/null; then echo เข้าได้; else echo เข้าไม่ได้; fi; }
 adm() { ssh vm 'sed -n "s/.*\"adm\":\([-0-9]*\).*/\1/p" /run/ipo-keeper/state.json'; }; waitadm() { local i v=""; for i in $(seq 1 40); do v="$(adm)"; [ "$v" != "$1" ] || break; sleep 2; done; echo "$v"; }
+pat() { ssh vm 'sed -n "s/.*\"pat\":\([-0-9]*\).*/\1/p" /run/ipo-keeper/state.json'; }
 if [ "${1:-}" = check ]; then ok "$(D check | grep -c '^ผ่าน')" 2 "ฎ1 หลังเครื่องดับและเปิดใหม่ทุกแบบ ยังเข้าได้ด้วยกุญแจเท่านั้น"; ok "$(pw)" เข้าไม่ได้ "ฎ2 รหัสผ่านจริงเข้าไม่ได้"; exit $F; fi
 
 # ให้เหมือนเครื่องจริงก่อนรอบนี้: root เข้าด้วยรหัสผ่านได้
@@ -27,4 +28,24 @@ ok "$(D undo | grep -c '^ผ่าน') $(pw)" "1 เข้าได้" "ณ3 �
 N="$(ssh vm 'ip netns add out; ip link add o0 type veth peer name o1; ip link set o1 netns out; ip addr add 198.51.100.1/24 dev o0; ip link set o0 up; ip netns exec out ip addr add 198.51.100.2/24 dev o1; ip netns exec out ip link set o1 up; sleep 2; n=0; for i in $(seq 1 14); do if ip netns exec out timeout 2 bash -c "exec 3<>/dev/tcp/198.51.100.1/22; read -r l <&3; [[ \$l == SSH-* ]]" 2>/dev/null; then n=$((n + 1)); fi; done; ip netns del out; echo $n')"; ok "$([ "$N" -ge 3 ] && [ "$N" -le 6 ] && echo กั้น)" กั้น "ด1 คนเดียวต่อ 14 ครั้งรวด ถึงโปรแกรมแค่ $N ครั้ง ที่เหลือไฟร์วอลล์กั้น"
 ssh-keygen -q -t ed25519 -N '' -f /tmp/fake <<< y >/dev/null; echo "[127.0.0.1]:2222 $(cut -d' ' -f1,2 /tmp/fake.pub)" > /tmp/known2; ok "$(DOOR_NEW=1 DOOR_KNOWN=/tmp/known2 bash "$H/door-ssh.sh" 'echo เข้าได้' 2>&1 | grep -c 'verification failed')" 1 "ด2 เครื่องปลอมที่ลายนิ้วมือไม่ตรง ไม่ต่อ"
 ok "$(grep -c 'AAAA' /tmp/key.log)" 1 "ด3 กุญแจสาธารณะอยู่ในคำสั่งปิดบังบรรทัดเดียว ไม่พิมพ์ที่อื่น"
+# อัปเดตความปลอดภัยของเครื่อง: ลงจริงระหว่างที่มีคนถามเกมทุก 0.1 วินาที แล้วลงแพ็กเกจใหญ่ทับอีกชุดให้เครื่องทำงานหนักเท่าเครื่องที่ค้างมานาน
+cat > /tmp/load.sh <<'L'
+set -u; cat > /root/probe.py <<'Y'
+import time,urllib.request,sys
+w=0;n=0;b=0;e=time.time()+float(sys.argv[1])
+while time.time()<e:
+    t=time.time()
+    try: urllib.request.urlopen('http://127.0.0.1:8787/healthz',timeout=5).read()
+    except Exception: b+=1
+    d=time.time()-t; w=max(w,d); n+=1; time.sleep(.1)
+    try: open('/root/stop'); break
+    except OSError: pass
+print(int(w*1000),n,b)
+Y
+rm -f /root/stop; python3 /root/probe.py 900 > /root/probe.out & A="$(systemctl show ipo-thai caddy ipo-keeper -p MainPID --value | tr '\n' ' ')"; R="$(bash /usr/local/lib/ipo-keeper/patch.sh now)"
+systemd-run --quiet --wait --collect -p Nice=19 -p CPUWeight=5 -p IOWeight=5 -p IOSchedulingClass=idle -p Environment=DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --reinstall libc6 libc-bin locales perl perl-base perl-modules-5.38 libperl5.38t64 python3.12 python3.12-minimal libpython3.12-stdlib vim-runtime vim openssh-server openssh-client sudo tzdata util-linux rsyslog >/dev/null 2>&1; C=$?
+B="$(systemctl show ipo-thai caddy ipo-keeper -p MainPID --value | tr '\n' ' ')"; touch /root/stop; wait; [ "$A" = "$B" ] && S=เดิม || S=เปลี่ยน; read -r W N X < /root/probe.out; echo "$R|$C|$S|$W|$N|$X"
+L
+O="$(ssh vm 'bash -s' < /tmp/load.sh | tail -n 1)"; IFS='|' read -r R C S WW N X <<< "$O"; ok "$(grep -c '^ผ่าน' <<< "$R") $C $S $X" "1 0 เดิม 0" "ต1 ลงอัปเดตจริงและแพ็กเกจใหญ่ 17 ตัวทับ เกม ทางเข้าเว็บ ผู้เฝ้าเครื่องไม่ถูกเริ่มใหม่ เกมตอบครบทุกครั้ง ($R)"; ok "$([ "${WW:-99999}" -lt 1500 ] && echo ลื่น)" ลื่น "ต2 ระหว่างลง เกมตอบช้าสุด $WW มิลลิวินาที จาก $N ครั้ง"
+ssh vm 'rm -f /etc/apt/apt.conf.d/99ipo-auto; systemctl disable -q --now apt-daily-upgrade.timer; systemctl restart ipo-keeper'; for _ in $(seq 1 40); do V="$(pat)"; [ "$V" != 2 ] || break; sleep 2; done; ok "$V $(ssh vm 'systemctl is-enabled apt-daily-upgrade.timer; apt-config dump | grep -c "Unattended-Upgrade \"1\""' | tr '\n' ' ')" "2 enabled 1 " "ต3 ตัวอัปเดตถูกปิด ผู้เฝ้าเครื่องเปิดคืนเอง"; ok "$(D check | grep -c '^ผ่าน')" 2 "ต4 ลงอัปเดตแล้วทางเข้าของผู้ดูแลยังเหมือนเดิม"
 echo "รายละเอียดที่ look อ่านได้ $(bash "$H/door-ssh.sh" 'bash -s look' < "$H/door.sh" | wc -l) บรรทัด"; echo "ทางเข้าของผู้ดูแล ผ่าน $P ไม่ผ่าน $F"; [ "$F" = 0 ]
