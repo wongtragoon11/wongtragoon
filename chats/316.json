@@ -34,16 +34,22 @@
   "server/test/t_names316.js",
   "server/test/t_seal283.js",
   "src/game/item-economy-system.js",
+  "src/game/topup-system.js",
   "src/game/update-why.txt",
   "tools/drill.js",
   "tools/gate.js",
   "tools/precheck.js",
+  "tools/tests-r209/r281/t_boss281.js",
   "tools/tests-r209/r316/t_name316.js",
   "tools/worldclass.js",
-  "src/game/topup-system.js",
-  "tools/tests-r209/r281/t_boss281.js"
+  ".github/workflows/backup.yml",
+  ".github/workflows/firebase-writes-open.yml",
+  ".github/workflows/migrate-rehearsal.yml",
+  "server/deploy/rehearse-migrate.sh",
+  "server/test/t_mig267.js",
+  "tools/backup.sh"
  ],
- "t": 1798181756800,
+ "t": 1798182244881,
  "branch": "round316",
- "sha": "858bdc5814ad"
+ "sha": "ce83b2ee3218"
 }
