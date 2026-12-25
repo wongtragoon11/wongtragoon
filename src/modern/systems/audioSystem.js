@@ -127,7 +127,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PKB={on:'',g:0,n:0,err:0,T:0,G:.32,E:15};/* เสียงในสวน: ดังขึ้นตามระยะที่เดินเข้าไปในสวน เต็มที่เมื่อลึก 15 ก้าว เริ่มได้ยินจากนอกรั้ว 12 ก้าว */
  const PLT={x:226,R:70,n:0,miss:0,err:0,pv:new Map(),last:0};/* แผ่นเหล็กขวางถนนเลียบเมืองทั้งสองฝั่งที่คอลัมน์ 226 (ระหว่างทางม้าลายฝั่งตะวันตกกับประตูหมู่บ้าน) ได้ยินในระยะ 70 ก้าว pv = คอลัมน์รอบก่อนของรถแต่ละคัน */
  const AIRS={n:0,err:0,pv:new Map(),R:70};/* เบรกลม: ความเร็วล่าสุดตอนยังวิ่งของรถใหญ่แต่ละคัน */
- const NT={n:0,none:0,err:0,next:0,last:null,R:60,G:.55,GAP:[70000,160000]};/* ตุ๊กแก: 19 นาฬิกาถึงก่อนตี 5 ร้องห่างกัน 70 ถึง 160 วินาที จากหน้าตัวบ้านของบ้านที่ประตูรั้วห่าง 10 ถึง 40 ก้าว ได้ยินในระยะ 60 ก้าว (ตุ๊กแกร้องดัง) */
+ const NT={n:0,none:0,err:0,next:0,last:null,R:60,G:.55,GAP:[70000,160000],on:0};/* ตุ๊กแก: 19 นาฬิกาถึงก่อนตี 5 ร้องห่างกัน 70 ถึง 160 วินาที จากหน้าตัวบ้านของบ้านที่ประตูรั้วห่าง 10 ถึง 40 ก้าว ได้ยินในระยะ 60 ก้าว (ตุ๊กแกร้องดัง) */
  const CSH={n:0,err:0,last:null};
  /* ไฟล์เสียงรถทั้งหมดที่ต้องพร้อมเล่นขณะอยู่ในโลกปัจจุบัน (แตะเวลาใช้ทุก 2 วินาที กันตัวทิ้งเสียงของเกมทิ้ง) */
  const VEHF=()=>{const o=['r_mwmoto_1','r_mwroad_1'];for(let i=1;i<=7;i++)o.push('r_mwcar_'+i);FILES10.forEach(n=>o.push(n));FILES20.forEach(n=>{if(/^r_mw(bus|truck|air)/.test(n))o.push(n)});return o};
@@ -404,7 +404,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    AIRS.pv.forEach((v,id)=>{if(!ids.has(id))AIRS.pv.delete(id)});PLT.pv.forEach((v,id)=>{if(!ids.has(id))PLT.pv.delete(id)})}catch(e){AIRS.err++;MW.er('audio','เสียงรถใหญ่และแผ่นเหล็ก',e)}};
  /* ตุ๊กแก: ร้องเฉพาะกลางคืน จากหน้าตัวบ้านจริงที่ห่าง 10 ถึง 40 ก้าว (ตุ๊กแกเกาะผนังบ้าน) อยู่ในร้านหรือในคอนโดไม่ได้ยิน ไม่มีบ้านในระยะ = ไม่ร้อง ไม่สุ่มลอยกลางอากาศ */
  const ntOn=()=>{try{if(!MW.inMw||!ambOn||document.hidden||inSto())return false;const T0=MW.sys.time;if(!T0)return false;const h=T0.parts().h;return h>=19||h<5}catch(e){return false}};
- const night=now=>{try{if(!ntOn()){NT.next=0;return}if(!NT.next){NT.next=now+NT.GAP[0]*(.3+Math.random()*.7);return}if(now<NT.next)return;
+ const night=now=>{try{if(!ntOn()){NT.next=0;return}NT.on=Date.now();if(!NT.next){NT.next=now+NT.GAP[0]*(.3+Math.random()*.7);return}if(now<NT.next)return;
    const p=houseAt('mwscro');if(!p){NT.none++;NT.next=now+20000;return}NT.next=now+NT.GAP[0]+Math.random()*(NT.GAP[1]-NT.GAP[0]);
    if(HOOK.sndAt('r_mwtokay_1',p[0],p[1],NT.R,NT.G)){NT.n++;NT.last=[p[0],p[1],now]}else NT.none++}catch(e){NT.err++;MW.er('audio','ตุ๊กแกร้อง',e)}};
  /* รอบ 220 ส่วนที่ 3: ลูปตู้แช่ในร้านสะดวกซื้อ (ชั้นเสียง mwcl) ดังตามระยะจากแถวตู้แช่ ซ้ายขวาตามทิศของตู้ / ลูปเสียงในสวนสาธารณะ (ชั้นเสียง mwpk) นกร้อง 5 ถึงก่อน 19 นาฬิกา จิ้งหรีด 19 ถึงก่อนตี 5 ตามเวลาของเกม
@@ -570,6 +570,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('au_files21','เสียงร้านกาแฟของรอบ 221 ครบ 14 ไฟล์ (กระดิ่งประตู เครื่องบด เครื่องชงเอสเปรสโซ ก้านสตีมนม เครื่องปั่น ช้อนคน หัวปั๊มน้ำเชื่อม เทนม รินน้ำร้อน ฝาแก้ว เททิ้ง บรรยากาศในร้าน) ฝังในชุดเสียงหลัก มีที่มา ใบอนุญาต (CC0 หรือ CC BY 3.0 พร้อมชื่อผู้บันทึก) และป้ายรอบ 221 ทุกไฟล์ ความยาวรวมไม่เกิน 70 วินาที',()=>{const U=AU(),L=F21();return !!U&&L.length===14&&L.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/ผู้บันทึก .* ใบอนุญาต (CC0|CC BY 3\.0) .* รอบ 221$/.test(String(U.KNBY[n]||'')))&&L.reduce((a,n)=>a+(+U.KN.dur[n]||0),0)<=70},null,{s:1});
  R('au_cool','ลูปตู้แช่ดังเฉพาะตอนอยู่ในร้านสะดวกซื้อในโลกปัจจุบัน',()=>!COOL.on||!!(MW.inMw&&MW.sys.shop&&MW.sys.shop.inStore&&MW.sys.shop.inStore()),()=>{try{HOOK.bedSet('mwcl',null,0)}catch(e){}COOL.on=0;COOL.g=0},{g:3000});
  R('au_park','ลูปเสียงธรรมชาติดังเฉพาะตอนอยู่ในสวนสาธารณะหรือที่ดินว่าง หรือใกล้รั้วของสองที่นี้ในโลกปัจจุบัน และเป็นไฟล์ตามช่วงเวลา (นกกลางวัน จิ้งหรีดกลางคืน)',()=>!PKB.on||(MW.inMw&&pkDep()>-14&&PKB.on===pkFile()),()=>{try{HOOK.bedSet('mwpk',null,0)}catch(e){}PKB.on='';PKB.g=0},{g:3000});
- R('au_night','ตุ๊กแกร้องเฉพาะกลางคืนในโลกปัจจุบัน (19 นาฬิกาถึงก่อนตี 5) ตัวตั้งเวลาไม่ค้างตอนกลางวัน ตอนอยู่ในอาคาร หรือนอกโลกปัจจุบัน',()=>ntOn()||NT.next===0,()=>{NT.next=0},{g:3000});
+ R('au_night','ตุ๊กแกร้องเฉพาะกลางคืนในโลกปัจจุบัน (19 นาฬิกาถึงก่อนตี 5) ตัวตั้งเวลาไม่ค้างตอนกลางวัน ตอนอยู่ในอาคาร หรือนอกโลกปัจจุบัน',()=>ntOn()||NT.next===0||(Date.now()-NT.on>=0&&Date.now()-NT.on<2500)/* เพิ่งพ้นกลางคืนหรือเพิ่งเข้าอาคาร ลูปเสียงยังไม่ทันล้างตัวตั้งเวลา (B323-08) */,()=>{NT.next=0},{g:3000});
  R('au_cash','ตัวเล่นเสียงเงินสด เสียงรถใหญ่ แผ่นเหล็ก และตุ๊กแก ไม่ผิดพลาด และตัวแบ่งแบงก์กับเหรียญคิดถูก',()=>CSH.err===0&&AIRS.err===0&&PLT.err===0&&NT.err===0&&COOL.err===0&&PKB.err===0&&same(cashParts(25),{n:1,c:5})&&same(cashParts(10),{n:0,c:10})&&same(cashParts(4500),{n:5,c:0})&&same(cashParts(0),{n:0,c:0})&&same(cashParts(-5),{n:0,c:0})&&same(cashParts(NaN),{n:0,c:0}),null);
 })()}catch(e){console.error('R206 audio',e);try{bugLog('รอบ 206','เสียงโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('audio','ตั้งไฟล์',e)}catch(x){}}
