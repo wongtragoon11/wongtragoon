@@ -8,9 +8,10 @@
   "tools/tests-r209/r304/t_pw304.js",
   "server/src/fight.js",
   "server/src/server.js",
-  "tools/gate.js"
+  "tools/gate.js",
+  "tools/precheck.js"
  ],
- "t": 1798228177109,
+ "t": 1798228290358,
  "branch": "round332",
  "sha": "7330724aecb5"
 }
