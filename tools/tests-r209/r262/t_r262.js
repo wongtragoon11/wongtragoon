@@ -137,7 +137,7 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   const notB = await B.ev(`!(S.chat||[]).some(L=>(L||[]).some(t=>String(t).indexOf(${J(wantP)})>=0))&&!(S.chat[1]||[]).some(t=>/ทดสอบส่วนตัวสองหกสาม/.test(String(t)))`);
   T('ซ5 เลือกตอบกลับแล้ว Enter พิมพ์ข้อความแล้ว Enter เครื่อง A ได้ข้อความส่วนตัวจาก C ว่า ตอบกลับ ชื่อ พร้อมข้อความเดิม ไม่หลุดไปแชทโลกหรือเครื่อง B', mp.mode === 'input' && gotPA && notB, { mode: mp.mode, notB, a: await A.ev('(S.chat[4]||[]).slice(-2)') });
   await playMode(C); y = await hr(C, () => key(C, 'F4', 600), 400);
-  T('ซ3 กด F4 ข้อความประจำวันเป็นเรื่องอัปเดตรอบ 262 ไม่มีข้อความประจำวันเดิม', y.some(t => /อัปเดตรอบ 262/.test(t) && /ตอบกลับแชทได้แล้ว/.test(t) && !/เรือเหาะส่วนตัวเดินทางไกลข้ามทะเล/.test(t)), y.map(t => t.slice(0, 80)));
+  T('ซ3 กด F4 ข้อความประจำวันบอกวิธีเปิด TikTok ชวนวางลิงก์ บอกสิ่งที่ทำได้และยังทำไม่ได้ กับสิ่งที่ทำไปแล้ว ไม่มีข้อความประจำวันเดิม (รอบ 322)', y.some(t => /เปิด TikTok ในรถได้แล้ว/.test(t) && /เลือก วางลิงก์ TikTok/.test(t) && /ที่ยังทำไม่ได้คือ/.test(t) && /สิ่งที่ทำไปแล้วในเดือนนี้/.test(t) && !/เรือเหาะส่วนตัวเดินทางไกลข้ามทะเล/.test(t) && !t.includes('อัปเดต' + 'รอบ 262')), y.map(t => t.slice(0, 80)));
   // ---------- ช ข่าว คู่มือ สุขภาพรวม ----------
   const nw = await C.ev("(()=>{const n=NEWS.find(x=>/^รอบ 262/.test(String(x.h||'')));return {n:!!n,gd:n?n.gd:'',g:!!(n&&n.gd&&window.__GOPEN&&window.__GOPEN[n.gd])}})()");
   T('ช1 ข่าว F5 รอบ 262 มีคู่มือละเอียดของรหัสเดียวกัน', nw.n && nw.g, nw);

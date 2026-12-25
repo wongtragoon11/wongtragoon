@@ -1547,7 +1547,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(m&&!monOK(m,z.id)){pre=selGone(m,z.id);PT.sel=null;m=null}
   if(!m){const t=typeof target!=='undefined'?target:null;m=monOK(t,z.id)?t:(monList(z.id)[0]||null)}
   if(!m)return say(pre+'ไม่มีอสูรในระยะ '+HPR+' ก้าว',1);say(pre+monHp(m),1)}catch(e){PT.err++}};
- const tgtStep=d=>{try{if(mode!=='play')return;if(PT.cat&&PT.cat!=='mon'&&HOOK.tg9)return HOOK.tg9.step(PT.cat,d);/* รอบ 159 */const z=zoneAt(S.x,S.y);if(!z)return;const L=monList(z.id);if(!L.length){PT.sel=null;return}/* รอบ 173: ไม่มีอสูร กด Tab แล้วเงียบ */
+ const tgtStep=d=>{try{if(mode!=='play')return;if(PT.cat&&PT.cat!=='mon'&&HOOK.tg9)return HOOK.tg9.step(PT.cat,d);/* รอบ 159 */const z=zoneAt(S.x,S.y);if(!z)return;const L=monList(z.id);if(!L.length){PT.sel=null;try{const C9=window.__MW&&window.__MW.sys.car;if(C9&&C9.owTab)C9.owTab(d)}catch(e){}return}/* รอบ 173: ไม่มีอสูร กด Tab แล้วเงียบ รอบ 324: มีรถใกล้ตัว บอกรถ */
   let i=L.indexOf(PT.sel);i=i<0?0:(i+d+L.length)%L.length;const m=L[i];PT.sel=m;say('ตัวที่ '+(i+1)+' จาก '+L.length+' '+MD[m.k].n+' อยู่ทาง'+dirTo(m.x,m.y),1)}catch(e){PT.err++}};
  A.tgtN=function(){tgtStep(1)};A.tgtP=function(){tgtStep(-1)};
  /* รอบ 159: ปุ่ม ` (เหนือปุ่ม Tab) สลับหมวดเลือกเป้า อสูร > ผู้เล่น > ศิษย์และผู้ติดตาม Tab Shift+Tab เลื่อนในหมวด F เช็กเลือดตัวที่เลือกในหมวดนั้น */

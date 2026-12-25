@@ -1,0 +1,452 @@
+{
+"r_dkakick_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ กลองใหญ่ 22 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkakick_2": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ กลองใหญ่ 22 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhped_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhped_2": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkasnare_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ สแนร์ใบที่หนึ่ง ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkasnare_2": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ สแนร์ใบที่หนึ่ง ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkaside_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ สแนร์ใบที่หนึ่ง เคาะขอบ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkasnare2_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ สแนร์ใบที่สอง ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkatom1_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ทอม 10 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkatom2_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ทอม 12 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkatom3_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ทอม 13 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkatom4_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฟลอร์ทอม 14 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkatom5_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฟลอร์ทอม 16 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhtight_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท ปิดแน่น",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhtight_2": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท ปิดแน่น",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhclosed_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท ปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhclosed_2": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท ปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhhalf_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท เปิดครึ่ง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkahhopen_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ไฮแฮท เปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkacrash1_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบแครช ใบซ้าย",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkacrash2_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบแครช ใบขวา",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkacrash1b_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบแครช ใบซ้าย ตีกระเปาะกลาง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkacrash2b_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบแครช ใบขวา ตีกระเปาะกลาง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkaride_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบไรด์",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkabell_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบไรด์ ตีกระเปาะกลาง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkasplash1_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบสแปลช เสียงสั้น",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkasplash2_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบสแปลช เสียงยาว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkachina1_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบจีน ใบซ้าย",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkachina2_1": {
+"kind": "music",
+"as": "กลองชุดสตูดิโอ ฉาบจีน ใบขวา",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbkick_1": {
+"kind": "music",
+"as": "กลองชุดร็อก กลองใหญ่ 24 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbkick_2": {
+"kind": "music",
+"as": "กลองชุดร็อก กลองใหญ่ 24 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhped_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhped_2": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhspl_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท เหยียบแล้วปล่อย",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbsnare_1": {
+"kind": "music",
+"as": "กลองชุดร็อก สแนร์ 14 นิ้ว ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbsnare_2": {
+"kind": "music",
+"as": "กลองชุดร็อก สแนร์ 14 นิ้ว ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbrim_1": {
+"kind": "music",
+"as": "กลองชุดร็อก สแนร์ 14 นิ้ว ตีหน้ากับขอบพร้อมกัน",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbside_1": {
+"kind": "music",
+"as": "กลองชุดร็อก สแนร์ 14 นิ้ว เคาะขอบ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbtom1_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ทอม 14 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbtom2_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ทอม 15 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbtom4_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฟลอร์ทอม 18 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbtom5_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฟลอร์ทอม 22 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhtight_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท ปิดแน่น",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhtight_2": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท ปิดแน่น",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhclosed_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท ปิดหลวม",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhclosed_2": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท ปิดหลวม",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhhalf_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท เปิดครึ่ง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbhhopen_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ไฮแฮท เปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbcrash1_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบแครช 17 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbcrash2_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบแครชติดหมุด 17 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbride_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบไรด์ 22 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbbell_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบไรด์ 22 นิ้ว ตีกระเปาะกลาง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbrides_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบไรด์ติดหมุด 19 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbchina1_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบจีน 18 นิ้ว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkbstack_1": {
+"kind": "music",
+"as": "กลองชุดร็อก ฉาบซ้อนสามใบ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkckick_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส กลองใหญ่",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhped_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhped_2": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท เหยียบปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhspl_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท เหยียบแล้วปล่อย",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcsnare_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcsnare_2": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ ตีกลางหน้า",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcrim_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ ตีหน้ากับขอบพร้อมกัน",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcside_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ เคาะขอบ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcflam_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ ตีสองไม้เหลื่อมกัน",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcroll_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส สแนร์ รัว",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkctom1_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ทอมใบสูง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkctom5_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฟลอร์ทอม",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhclosed_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท ปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhclosed_2": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท ปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhhalf_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท เปิดครึ่ง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkchhopen_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ไฮแฮท เปิด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkccrash1_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฉาบแครช",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkccrash2_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฉาบแครชติดหมุด",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcride_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฉาบไรด์",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcbell_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฉาบไรด์ ตีกระเปาะกลาง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkcflat_1": {
+"kind": "music",
+"as": "กลองชุดแจ๊ส ฉาบไรด์แบบแบน",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dknsit_1": {
+"kind": "other",
+"as": "กลองชุด นั่งลงบนเก้าอี้กลอง",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dknturn_1": {
+"kind": "other",
+"as": "กลองชุด หมุนตัวบนเก้าอี้กลอง",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dknkpd_1": {
+"kind": "other",
+"as": "กลองชุด วางเท้าบนกระเดื่องกลองใหญ่",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dknkpu_1": {
+"kind": "other",
+"as": "กลองชุด ยกเท้าออกจากกระเดื่องกลองใหญ่",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dknhpd_1": {
+"kind": "other",
+"as": "กลองชุด วางเท้าบนกระเดื่องไฮแฮท",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dknhpu_1": {
+"kind": "other",
+"as": "กลองชุด ยกเท้าออกจากกระเดื่องไฮแฮท",
+"want": "Mechanisms|Sliding door|Drawer open or close|Printer|Mouse|Tick|Whoosh|Rustle|Zipper|Ping|Squeak|Creak|Spray|Snake|Air brake|Hiss|Snort|Clicking"
+},
+"r_dkpcow_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม คาวเบลล์",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkpwbh_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม วูดบล็อก ใบสูง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkpwbl_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม วูดบล็อก ใบต่ำ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkptamb_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม แทมบูรีน",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkptree_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม ระฆังราว ไล่เสียง",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkptri_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม สามเหลี่ยม",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkpvib_1": {
+"kind": "music",
+"as": "เครื่องเคาะเสริม ไวบราสแลป",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock"
+},
+"r_dkpstk_1": {
+"kind": "ui",
+"as": "เครื่องเคาะเสริม เคาะไม้กลองให้สัญญาณ",
+"want": "Drum|Percussion|Cymbal|Hi-hat|Snare|Bass drum|Tom|Drum kit|Crash|Rimshot|Wood block|Cowbell|Tambourine|Triangle|Chime|Bell|Maraca|Rattle|Tap|Knock|Tick"
+}
+}

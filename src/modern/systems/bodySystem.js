@@ -70,11 +70,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gUse=k=>{const G=GDS(),c=G&&G.CAT&&G.CAT[k];return c&&c.use?c:null};
  const mwCat=k=>{const L9=LIF(),F=L9&&L9.FOOD&&L9.FOOD[k];if(F)return F.d?'drink':'food';if(k==='noodle')return 'food';if(gUse(k))return 'use';if(k==='phone'||k==='wallet')return 'carry';return 'etc'};
  const mwLine=(k,q)=>{const T=ST(),d=T&&T.MWI[k],c=gUse(k),G=GDS();{const L9=LIF();if(L9&&L9.foodLine){const f9=L9.foodLine(k,q);if(f9)return f9}}/* รอบ 266: ของกินบอกผลของการกินในบรรทัดเดียว กด Enter กินเลย */let t=(d?d.n:k)+' '+q+' '+(d?d.u:'ชิ้น');try{const X9=MW.IU&&MW.IU[k];if(X9&&X9.line)t+=X9.line();if(c&&(c.uses||1)>1&&G.leftOf)t+=' ชิ้นที่เปิดอยู่ใช้ได้อีก '+G.leftOf(k)+' ครั้ง'}catch(e){}return t};
+ const jade9=w=>{try{return HOOK.jbag?HOOK.jbag.all(w).map(o=>Object.assign(o,{c:'jade'})):[]}catch(e){MW.er('body','อ่านของร้านหยก',e);return []}};/* รอบ 326: ของร้านหยกตามไปทุกโลก (jade-bag.js) */
  const PVM={w:'mw',t:'กระเป๋าของ'+TX.body('mw'),empty:TX.emptyBag,
-  cats:[['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
+  cats:[['jade','ของร้านหยก'],['food','อาหาร'],['drink','เครื่องดื่ม'],['use','ของใช้'],['carry','ของติดตัว'],['etc','ของอื่นๆ']],
   money:()=>{const E=MW.sys.econ,c=E&&E.cashTxt();return c?{t:c}:null},
-  all:()=>{const T=ST();if(!T||!T.has())return [];const L=T.bagList(),L9=LIF();try{if(L9&&L9.edible)L9.edible().forEach(a=>{if(!L.some(b=>b[0]===a[0]))L.push(a)})}catch(e){}/* รอบ 266: ขวดที่เปิดแล้วยังดื่มไม่หมดอยู่ในกระเป๋าด้วย แม้ขวดใหม่หมด (เดิมเห็นเฉพาะเมนูปุ่ม V) */return L.map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}})},
-  acts:x=>{const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
+  all:()=>{const T=ST(),J9=jade9('mw');if(!T||!T.has())return J9;const L=T.bagList(),L9=LIF();try{if(L9&&L9.edible)L9.edible().forEach(a=>{if(!L.some(b=>b[0]===a[0]))L.push(a)})}catch(e){}/* รอบ 266: ขวดที่เปิดแล้วยังดื่มไม่หมดอยู่ในกระเป๋าด้วย แม้ขวดใหม่หมด (เดิมเห็นเฉพาะเมนูปุ่ม V) */return L.map(([k,q])=>{const d=T.MWI[k];return {id:k,n:d?d.n:k,t:mwLine(k,q),c:mwCat(k)}}).concat(J9)},
+  acts:x=>{if(x.id.indexOf('$j')===0)return HOOK.jbag?HOOK.jbag.acts('mw',x.id):[];const k=x.id,L9=LIF(),c=gUse(k),E=MW.sys.econ;
    if(x.c==='food'||x.c==='drink'){const F=L9&&L9.FOOD&&L9.FOOD[k];return [{t:F&&F.d?'ดื่ม':'กิน',u:1,f:()=>{if(L9)L9.eat(k)}}]}
    {const X9=MW.IU&&MW.IU[k];if(X9&&typeof X9.acts==='function'){const A9=X9.acts(x);if(Array.isArray(A9)&&A9.length)return A9}}/* รอบ 266: ของที่ระบบอื่นดูแลเอง (เช่น ร่ม) ลงทะเบียนที่ MW.IU[รหัสของ]={acts snd line} */
    if(c){const v=GVB[c.use]||'ใช้';return [{t:v,u:1,f:()=>{const G=GDS();if(G)G.use(k)}},{t:'ฟังรายละเอียด',stay:1,f:()=>say(x.t+' ใช้เพื่อ'+v,1)}]}
@@ -82,10 +83,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    return [{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]}};
  const rjB=()=>{const R0=RJ();try{return R0&&typeof R0.bagL==='function'?R0.bagL():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e);return null}};
  const PVR={w:'rj',t:'กระเป๋าของ'+TX.body('rj'),empty:TX.emptyBag,
-  cats:[['raw','ของที่เก็บหาได้'],['made','ของที่ทำขึ้น'],['shop','ของในร้านน้ำชา'],['wear','เสื้อผ้าที่สวมอยู่']],
+  cats:[['jade','ของร้านหยก'],['raw','ของที่เก็บหาได้'],['made','ของที่ทำขึ้น'],['shop','ของในร้านน้ำชา'],['wear','เสื้อผ้าที่สวมอยู่']],
   money:()=>{const B=rjB();return B&&B.cash?{t:B.cash}:null},
-  all:()=>{const B=rjB();return B&&Array.isArray(B.L)?B.L:[]},
-  acts:x=>[{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]};
+  all:()=>{const B=rjB();return (B&&Array.isArray(B.L)?B.L:[]).concat(jade9('rj'))},
+  acts:x=>x.id.indexOf('$j')===0?HOOK.jbag?HOOK.jbag.acts('rj',x.id):[]:[{t:'ฟังรายละเอียด',f:()=>say(x.t,1)}]};
  const bagOpen=(P,old)=>{const U=window.__BAGU;if(U&&typeof U.open==='function'){try{return U.open(P)}catch(e){MW.er('body','เปิดกระเป๋ากลาง',e)}}BS.bfb++;return old()};
  const bagMw0=()=>{const T=ST();if(!T||!T.has())return say(TX.emptyBag);const it=bagIt();if(!it.length)return say(TX.emptyBag);menu('กระเป๋าของ'+TX.body('mw'),it,{mw:'bag',ent:x=>{if(x)say(x.t,1)}})};
  const bagRj0=()=>{const R0=RJ();let L=null;try{L=R0&&typeof R0.bag==='function'?R0.bag():null}catch(e){MW.er('body','อ่านกระเป๋าดาวเหรินเจียน',e)}
