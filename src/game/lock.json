@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "50a618098c6355aca458e3eb4e39d87f70d1f867504b8d0de790db963bc3992c",
+  "src/game/security-guard.js": "72dbc2389b681a88c59847db3e5cc8b1f671b560005710af53f43fe940b90607",
   "firebase.rules": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -358,6 +358,17 @@
      "file": "src/game/security-guard.js",
      "from": "bf1e67588c8dc9e454445741a74370a085d16e3d025e2a3b97a62630641fb4d6",
      "to": "50a618098c6355aca458e3eb4e39d87f70d1f867504b8d0de790db963bc3992c"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T19:33:51.838Z",
+   "reason": "ผู้บงการ 25 ธ.ค. 2569 03:10 \"อนุญาตทั้ง 3 อย่าง\" และ 26 ธ.ค. 2569 02:28 \"โอเคคุณทำอันนี้แล้วก็ลงเว็บเลย\" ตอบคำถามว่าให้แก้ security-guard.js เฉพาะเรื่องตัวซ่อมให้ทำทีละส่วนแล้วนำขึ้นเว็บไหม",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "50a618098c6355aca458e3eb4e39d87f70d1f867504b8d0de790db963bc3992c",
+     "to": "72dbc2389b681a88c59847db3e5cc8b1f671b560005710af53f43fe940b90607"
     }
    ]
   }

@@ -45,6 +45,7 @@ class Fight {
     this.cnt.hit++; const T = this.T, src = m ? m[1] : '', tg = m ? m[2] : '', mx = T.cap.length - 1, sv = this.step(from, now); let st = Math.max(0, Math.min(mx, Math.floor(num(v.s)))), why = '';
     if (sv >= 0 && st > sv + 1) { this.cnt.lv++; why = 'lv'; st = Math.min(mx, sv + 1); } // เผื่อ 1 ขั้น เพิ่งทะลวงขั้นแล้วเซฟยังไม่ขึ้น
     const A = this.pos.get(from), B = this.pos.get(to); if (!A || !B || now - A.t > FRESH || now - B.t > FRESH) this.cnt.gone++; else if (!tg && !this.near(from, to)) { if (this.away(from, to, now)) { this.cnt.far++; return 'far'; } this.cnt.late++; } // ตีผู้ติดตามที่ไปรบแทนเจ้าของ เจ้าของอยู่ไกลได้ ไม่ดูระยะ
+    if (!tg && this.walk && this.walk(from)) return 'run'; // รอบ 332: คนตีเพิ่งไปมาเร็วกว่าที่คนทำได้ เซิร์ฟเวอร์ยังไม่เชื่อตำแหน่งนั้น (walk.js เป็นจริงเฉพาะเมื่อตัดสินจริงแล้ว)
     if (!this.take((tg ? 'v' : src ? 'u' : 'p') + '|' + from + '|' + to + '|' + tg, T.lim[tg ? 'v' : src ? 'u' : 'p'], now)) { this.cnt.fast++; return 'fast'; }
     const c = T.cap[st][src === 'p' ? 2 : src === 'f' ? 1 : 0], d = real(v); if (!x && this.P && d > this.P.cap(st) * 1.000001 + 1) this.cnt.pw++; // รอบ 304 คิดคู่ไปเงียบๆ: ผู้เล่นตีผู้เล่นส่งเกินที่สูตรใหม่ให้ส่งได้ (เกมรุ่นเก่ายังส่งค่าไม่บีบ) นับอย่างเดียว เครื่องผู้ถูกตีตัดให้อยู่แล้ว
     if (d > c * 1.000001 + 1) { this.cnt.cap++; w.d = c; return 'cap'; } return why;
@@ -54,8 +55,8 @@ class Fight {
     if (!this.mode) return ops; try {
       const now = this.o.now(); let out = ops; for (const op of ops) {
         const p = op.p; if (p[0] !== 'pvp' || p.length !== 4 || op.v === null || typeof op.v !== 'object' || !auth || auth.uid !== p[2]) continue;
-        const w = {}, n0 = this.cnt.hit, why = this.judge(p[2], p[1], op.v, now, w); if (this.tap && this.cnt.hit > n0) this.tap(why ? 1 : 0, p[2], why || 'hit'); /* รอบ 317 สมุดนับผลเทียบ */ if (!why || this.mode !== 2) continue;
-        if (why === 'cap') { const n = enc(w.d); op.v = Object.assign({}, op.v, n); if (n.e === undefined) delete op.v.e; } else if (why === 'fast' || why === 'far') { if (out === ops) out = ops.slice(); out.splice(out.indexOf(op), 1); if (why === 'fast' && this.o.say && now - (this.sayT.get(p[2]) || 0) >= SAY) { this.sayT.set(p[2], now); setImmediate(() => { try { this.o.say(p[2], p[1]); } catch (e) { this.oops(e); } }); } }
+        const w = {}, n0 = this.cnt.hit, why = this.judge(p[2], p[1], op.v, now, w); if (this.tap && this.cnt.hit > n0 && why !== 'run') this.tap(why ? 1 : 0, p[2], why || 'hit'); /* รอบ 317 สมุดนับผลเทียบ */ if (!why || this.mode !== 2) continue;
+        if (why === 'cap') { const n = enc(w.d); op.v = Object.assign({}, op.v, n); if (n.e === undefined) delete op.v.e; } else if (why === 'fast' || why === 'far' || why === 'run') { if (out === ops) out = ops.slice(); out.splice(out.indexOf(op), 1); if (why === 'fast' && this.o.say && now - (this.sayT.get(p[2]) || 0) >= SAY) { this.sayT.set(p[2], now); setImmediate(() => { try { this.o.say(p[2], p[1]); } catch (e) { this.oops(e); } }); } }
       }
       if (now - this.sweepT > IDLE) this.sweep(now); return out;
     } catch (e) { this.oops(e); return ops; }
