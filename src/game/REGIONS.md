@@ -291,7 +291,8 @@
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
-| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 88K | ดึงไฟล์ src/modern/systems/radioSystem.js |
+| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 94K | ดึงไฟล์ src/modern/systems/radioSystem.js |
+| 002748 | src/modern/systems/clipLibSystem.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/systems/clipLibSystem.js |
 | 002750 | audio-engine.js | 4301 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 | 002760 | combat-system.js | 1780 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
 | 002770 | game-core.js | 886 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |

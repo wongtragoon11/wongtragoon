@@ -48,6 +48,7 @@ async function boot(H) {
   const th = createServer({ port: 0, testAuth: true, dataFile: process.env.IPO_TH_DB || null, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[th]', ...a); } });
   th.port = await th.listen(); th.denials = [];
   const hub = H.hub; try { th.friends = require(path.join(REPO, 'server', 'src', 'friends.js')).start(th, {}); } catch (e) { console.log('ระบบเพื่อนของชุดทดสอบเปิดไม่ได้ ' + (e && e.message)); } // รอบ 318: เครื่องจริงมีระบบเพื่อนเสมอ
+  if (global.__CLIP323) try { th.clips = require(path.join(REPO, 'server', 'src', 'clips.js')).start(th, global.__CLIP323); await th.clips.load(); } catch (e) { console.log('คลังเพลงของชุดทดสอบเปิดไม่ได้ ' + (e && e.message)); } // รอบ 323: ชุดที่ทดสอบคลังเพลงใส่รายการและตัวจำลองข้างนอกของตัวเอง ชุดอื่นไม่มีคลัง เกมจึงใช้ทางเดิมของเพลงในรถ
   th.engine.onDeny = (auth, what, at, why) => { th.denials.push({ uid: auth && auth.uid, what, at, why }); if (th.denials.length > 500) th.denials.shift(); if (process.env.IPO_TH_LOG) console.log('[th] ปฏิเสธ', what, at, why || '', auth && auth.uid); };
   if (MODE === '2') { money(H, th); gearL(th); return th; } // โหมด 2: ฐานข้อมูลจำลองของ Firebase ยังเป็นของจริงสำหรับเครื่องที่ไม่ได้ใช้เซิร์ฟเวอร์ไทย (ทางสำรอง) จึงไม่ต่อสายข้าม
   // โหมด 1: ชุดทดสอบเดิมบางชุดอ่านหรือเขียนฐานข้อมูลจำลองตรงๆ: ต่อไปที่เซิร์ฟเวอร์ไทยแทน (เขียนแบบผู้ดูแลระบบ ไม่ผ่านกฎ เหมือนตัวจำลองเดิม)
