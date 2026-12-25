@@ -94,8 +94,8 @@ class Money {
   // ---------- รับเซฟ ----------
   onWrite(ops) { for (const op of ops) { if (op.p[0] === 'svfix' && op.p.length === 2 && OBJ(op.v)) this.fixAt(op.p[1], op.v); if (op.p[0] === 'gift' && op.p.length === 3 && OBJ(op.v)) this.gift(op.p[1], op.p[2], op.v); if (op.p[0] !== 'saves' || op.p.length < 2 || op.v === null || isBot(op.p[1])) continue; const js = op.p.length === 2 ? op.v.js : op.p[2] === 'js' ? op.v : null; if (typeof js !== 'string') continue; const s = this.cut(js, op.p[1]); if (!s) { this.old = (this.old || 0) + 1; continue; } this.push(op.p[1], s, op.p.length === 2 ? op.v.st : undefined); } }
   // เซฟทั้งก้อน (o แกะแล้ว) กับสมุดในเซฟก้อนเดียวกัน ยอดตรงกันหรือไม่ (รอบ 298 truth.js เรียก): nol ไม่มีสมุด  form อ่านไม่ได้  val มีมากกว่าที่สมุดอ้าง  low มีน้อยกว่าหรือค่าเสีย (ของหาย ไม่ใช่การโกง)
-  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null, b = B && (this.claim(B) || (S && S.ep === B.ep && S.n === B.n ? S.b : null)); /* ลายนิ้วของกระเป๋าไม่ตรง เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
-  truth(uid, js, o) { const S = this.get(uid); return !S || this.isGm(uid) ? '' : this.match(js, o, S); }
+  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null; this.hd = B ? [B.ep, B.n] : null; /* รอบ 305 หัวสมุดของเซฟก้อนที่เพิ่งเทียบ [ชุด, เลขแถวล่าสุด] สมุดค่าพลังใช้ดูว่าสมุดลงถึงเซฟก้อนนี้หรือยัง */ const b = B && (this.claim(B) || (S && S.ep === B.ep && S.n === B.n ? S.b : null)); /* ลายนิ้วของกระเป๋าไม่ตรง เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
+  truth(uid, js, o) { const S = this.get(uid); this.hd = null; return !S || this.isGm(uid) ? '' : this.match(js, o, S); }
   // จดว่าเซฟของคนนี้ไม่ตรงกับสมุด เหตุละไม่เกินวันละแถว ไฟล์ถูกใช้อยู่ก็ข้าม ตรวจครั้งหน้าจดเอง
   flag(uid, r) {
     const now = this.o.now(), td = Math.floor((now + TZ) / DAY), N = ['bad', 'r:save:' + r]; let tx = 0;
@@ -107,7 +107,7 @@ class Money {
   // ผู้ดูแลกู้เซฟให้ผู้เล่น (ช่อง svfix ผู้ดูแลเขียนได้คนเดียว) จดยอดในเซฟที่กู้ไว้ 60 วัน ใช้ได้ครั้งเดียว (รอบ 289)
   //   กู้ทั้งเซฟ: ยอดตั้งต้นของรอบถัดไปต้องเท่ากับเซฟที่กู้พอดี (w)   คืนเฉพาะค่าที่ลดลง: เกมจดเหตุ sfx พร้อมรหัสคำสั่ง หลังคืนแล้วต้องไม่เกินเซฟที่กู้ (u)
   wealth(o) { const n = v => (Number.isFinite(+v) && +v > 0 ? +v : 0); return [n(o.coin), n(o.gold), n(o.sm), n(o.sh), n(o.sx), n(o.rj200 && o.rj200.cash), n(o.mw && o.mw.cash)]; }
-  fixAt(uid, x) { let v; try { const o = JSON.parse(x.js); v = JSON.stringify({ t: this.o.now(), id: String(x.id || ''), m: String(x.mode || ''), w: this.wealth(o), u: this.wealth(o, 1) }); if (this.idp === 'mon' && this.srv.S.power) this.srv.S.power.fixed(uid, o); } catch (e) { return; } this.fixPut([uid, v]); }
+  fixAt(uid, x) { let v; try { const o = JSON.parse(x.js); v = JSON.stringify({ t: this.o.now(), id: String(x.id || ''), m: String(x.mode || ''), w: this.wealth(o), u: this.wealth(o, 1) }); if (this.idp === 'mon' && this.srv.S.pbook) this.srv.S.pbook.fixed(uid, o, String(x.mode || '')); } catch (e) { return; } this.fixPut([uid, v]); }
   fixPut(a) { try { this.q.addGf.run(a[0], 'svfix', a[1], this.o.now()); } catch (e) { if (held(e)) this.fq = (this.fq || []).concat([a]).slice(-50); else this.err++; } }
   fixOf(uid, now) { const r = this.q.gf.get(uid, 'svfix'); if (!r) return null; const v = JSON.parse(r.v); return v.w && now - v.t < 60 * DAY ? v : null; }
   fixUse(uid, m) { this.fixPut([uid, '{"t":0}']); this.mark(m, 'fixed'); return ''; }
