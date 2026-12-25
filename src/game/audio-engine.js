@@ -1305,12 +1305,12 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const mvWant=k=>{const v=MVOX[k];if(v)MVT.forEach(t=>{if(v[t])knWant(rs(v[t]))});{const q9=window.__Q9MV&&window.__Q9MV[k];if(q9)MVT.forEach(t=>{if(q9[t])knWant(rs(q9[t]))})}/* รอบ 190: เตรียมเสียงประจำอสูรชนิดนี้ไว้ก่อนด้วย เดิมเตรียมแค่ชุดเดิม เสียงประจำครั้งแรกจึงเงียบ */if(MSTEP[k])knWant(rs(MSTEP[k]));if(MSTEP[k]||/บอส/.test((MD[k]&&MD[k].n)||'')){knWant(rs('bossclang'));knWant(rs('bossimp'));if(BLAY[k])knWant(rs(BLAY[k]))}/* รอบ 297: เสียงตีและเสียงธาตุของมันพร้อมก่อนถูกตีครั้งแรก */knWant(rs(FGS[fgOf(k)]));const d9=MD[k];if(d9)[d9.el,d9.el2].forEach(e=>{const E=e&&MEFX[e];if(E){E.imp.forEach(a=>knWant(rs(a[0])));knWant(rs(E.rel));knWant(rs(E.cast))}})};
  const DG={t:0,n:0};/* ฆ่าหลายตัวพร้อมกัน (วิชากลุ่ม) เสียงร้องตายพร้อมกันไม่เกิน 2 ตัว ตัวอื่นเหลือเสียงร่างล้มเบาๆ */
  const mvPlay=(m,t,p,delay)=>{try{const v=MVOX[m.k];if(!v||!p||!v[t])return false;const q9=window.__Q9MV&&window.__Q9MV[m.k];let s9=v[t];if(q9&&q9[t]){const L9=rs(q9[t]);if(L9.length){if(L9.some(n=>KN.buf[n]))s9=q9[t];else{knWant(L9,1);SPA.q9fb=(SPA.q9fb|0)+1}}}/* รอบ 189: เสียงประจำอสูรชนิดนี้ รอบ 190: ถ้ายังถอดรหัสไม่เสร็จ ใช้เสียงเดิมของอสูรไปก่อน ไม่เงียบ */const now=Date.now();
-   if(t!=='die'&&now<(m.vt||0))return false;
+   if(t!=='die'&&now<(m.vt||0)&&!(t==='hurt'&&(m.vk==='call'||m.vk==='br')))return false;/* รอบ 318 (B318-07): ถูกตีตอนกำลังหอนหรือหายใจ ร้องเจ็บทันที เสียงเดิมถูกตัด เดิมเงียบได้ถึง 1.8 วินาที */
    if(t==='die'){if(now-DG.t>400){DG.t=now;DG.n=0}if(++DG.n>2)return false}
    const big9=t!=='br'&&!!(MSTEP[m.k]||/บอส/.test((MD[m.k]&&MD[m.k].n)||'')),g=Math.min(1.4,v.g*(big9?Math.max(p.g,.65)*1.5:p.g))*medCur*(t==='br'?.42:t==='call'?1:.9);if(g<.02)return false;/* รอบ 98: บอสและอสูรตัวใหญ่ คำราม ร้องเจ็บ จู่โจม ร้องตาย ดังสนั่น แม้อยู่ไกลในระยะได้ยินก็ยังดัง */
    if(Number.isFinite(p.x)&&Number.isFinite(p.y)){p=Object.assign({},p,{o:p.o||m,fo:p.fo||2});if(big9)p.fl=Math.max(p.fl||0,.65)}/* รอบ 262: เสียงอสูรตามตัวอสูรที่ขยับ บอสดังไม่ต่ำกว่าเดิม */
    const ok=knSp(rs(s9),g,p,1,delay||0,{ch:'mv'+mid(m),pri:t==='die'||t==='hurt',bus:'mon',rt:v.nl?v.r:0});if(ok&&v.nl&&v.mx&&v.mx[t])knSp(rs(v.mx[t]),g*(v.mg||.45),p,1,(delay||0)+.02,{bus:'mon',rt:v.mr});
-   if(ok){m.vt=now+(delay||0)*1000+(t==='call'?1800:t==='br'?900:650);SPA.mon++}return ok}catch(e){SPA.err++;return false}};
+   if(ok){m.vk=t;m.vt=now+(delay||0)*1000+(t==='call'?1800:t==='br'?900:650);SPA.mon++}return ok}catch(e){SPA.err++;return false}};
  /* ===== วิชา: รวมพลัง ปล่อยพลัง โดนเป้า แยกตามธาตุและชนิดวิชา ===== */
  const SK_CHG=.13;
  const SKC=(id,k)=>{const s=String(id||'');k=k||{};
