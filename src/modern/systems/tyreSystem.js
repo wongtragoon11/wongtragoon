@@ -53,7 +53,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    g={k:b,c,w,p,f,id:f==='st'&&b==='m5road_main'?x:((x>>1)*65536+(y>>1)),lo,cc:c==='rd'&&/^m[56]road/.test(b)};GC.set(key,g);return g};
  /* ---------- เส้นทางของรถหนึ่งคัน ---------- */
  const TR=new Map(),MAXT=6,NHIT=14,NLP=18,NLO=12;let HN=[];/* NLP ลูปทั้งหมด NLO ของรถที่เราไม่ได้นั่ง รถที่เรานั่งจึงมีช่องว่างเสมอ */
- const mk=(id,k,T,o)=>Object.assign({id,k,T,Q:CAR[k]||CAR.mid,p:[],g:[null,null],v:0,x:NaN,y:NaN,h:0,lt:0,dt:200,sk:0,skV:0,pk:0,vo:new Map(),ht:{},in:0,wp:0,own:0,seen:Date.now(),o:null},o||{});
+ const mk=(id,k,T,o)=>Object.assign({id,k,T,Q:CAR[k]||CAR.mid,p:[],g:[null,null],v:0,x:NaN,y:NaN,h:0,lt:0,dt:200,hw:[],sk:0,skV:0,pk:0,vo:new Map(),ht:{},in:0,wp:0,own:0,seen:Date.now(),o:null},o||{});
  const axf=T=>T.fr,axr=T=>Math.max(1,T.L-T.fr-1-(T.L>=7?2:1));/* ช่องของเพลาหน้าและเพลาหลังนับจากที่นั่งคนขับ */
  const cab=(tr,q)=>{const c=tr.T.cab,o=cl(+tr.wp||0,0,1);return {g:c[0]+(1-c[0])*o*.9,lp:o>=.98?0:Math.round(c[1]+(14000-c[1])*o*o)}};
  /* เสียงหนึ่งครั้ง: ในรถ = ตรงหู ซ้ายขวาตามล้อ ทึบตามตัวรถ / นอกรถ = ที่ตำแหน่งของล้อ */
@@ -118,8 +118,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const kill=(id,q)=>{const t=TR.get(id);if(!t)return;t.vo.forEach(o=>vStop(o,q));t.vo.clear();TR.delete(id)};
  const all=()=>{Array.from(TR.keys()).forEach(k=>kill(k,1))};
  /* ---------- เบรกแรง: เริ่มลาก (sk) จนหยุดหรือปล่อยเบรก หยุดสนิทแล้วโช้คโยก ---------- */
- const skid=(tr,v0)=>{if(!tr)return false;const H=E2();if(!H||!H.buf(SQ)||!H.buf(GB)){if(H){H.want(SQ);H.want(GB)}return false}tr.skV=Math.max(tr.sk?tr.skV:0,v0||0,tr.v,4);if(!tr.sk){TY.sk++;note(tr,{kd:'sk',v:tr.skV})}tr.sk=Date.now();tr.skm=99;return true};
- const skEnd=(tr,now,br)=>{if(!tr.sk)return;const mx=tr.skV/Math.max(3,tr.T.ab)*1000+(br===undefined?1600:500);tr.skm=Math.min(tr.skm||99,tr.v);if(tr.v>tr.skm*1.3+1.5){tr.sk=0;return}/* ปล่อยเบรกแล้วเร่งต่อ */if(tr.v<=.6){const s=cl(tr.skV/16,.35,1);tr.sk=0;hit(tr,'rk',0,0,s,.02,tr.x+DXF[tr.h]*axf(tr.T),tr.y+DYF[tr.h]*axf(tr.T),null);return}if(br===0||(br===undefined&&now-tr.sk>mx))tr.sk=0};
+ const skid=(tr,v0)=>{if(!tr)return false;const H=E2();if(!H||!H.buf(SQ)||!H.buf(GB)){if(H){H.want(SQ);H.want(GB)}return false}tr.skV=Math.max(tr.sk?tr.skV:0,v0||0,tr.v,4);if(!tr.sk){TY.sk++;note(tr,{kd:'sk',v:tr.skV})}tr.sk=Date.now();tr.skm=99;tr.skR=0;return true};
+ const RLM=7,RLT=300;/* รถคนอื่น: เร็วกว่าที่รถรุ่นนั้นควรเหลือถ้ายังเบรกอยู่กี่เมตรต่อวินาที นานกี่มิลลิวินาที จึงถือว่าปล่อยเบรกแล้ว */
+ const skEnd=(tr,now,br)=>{if(!tr.sk)return;if(br===undefined&&now-tr.sk<500&&tr.v>tr.skV)tr.skV=tr.v;const mx=tr.skV/Math.max(3,tr.T.ab)*1000+(br===undefined?2300:500);tr.skm=Math.min(tr.skm||99,tr.v);if(br===undefined?tr.v>Math.max(0,tr.skV-tr.T.ab*(now-tr.sk)/1000)+RLM:tr.v>tr.skm*1.3+1.5){if(!tr.skR)tr.skR=now;if(br!==undefined||now-tr.skR>RLT){tr.sk=0;tr.skR=0;return}}else tr.skR=0;/* ปล่อยเบรกแล้วเร่งต่อ (ตำแหน่งของรถคนอื่นมาเป็นก้อน ความเร็วที่วัดได้กระโดดชั่วครู่ ต้องเร็วขึ้นจริงต่อเนื่อง) */if(tr.v<=.6){const s=cl(tr.skV/16,.35,1);tr.sk=0;hit(tr,'rk',0,0,s,.02,tr.x+DXF[tr.h]*axf(tr.T),tr.y+DYF[tr.h]*axf(tr.T),null);return}if(br===0||(br===undefined&&now-tr.sk>mx)){tr.sk=0;tr.skR=0}};
  /* ---------- รถที่เราขับ: carSystem.js เรียกทุกช่องที่รถเลื่อน (ownStep) และทุก 50 มิลลิวินาที (ownTick) ---------- */
  const own=()=>{const C9=CS(),C=C9&&C9.C;if(!C||!C.has||!C.on)return null;const T=C9.TY();let t=TR.get('own');if(t&&t.k!==T.k){kill('own',1);t=null}if(!t){t=mk('own',T.k,T,{own:1,in:1});TR.set('own',t)}return t};
  const ownStep=(rear,i)=>{try{const t=own();if(!t)return;const C=CS().C;t.v=C.v;step(t,C.x,C.y,C.h,rear,C.v>0?i/C.v:0)}catch(e){bad('ล้อรถของเรา',e)}};
@@ -127,9 +128,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ownSkid=v=>{const t=own();return t?skid(t,v):false};
  /* ---------- รถของคนอื่น และรถที่เรานั่งเป็นผู้โดยสาร: คิดจากตำแหน่งที่ส่งมาอยู่แล้ว ก้าวระหว่างสองตำแหน่งกระจายตามเวลา ล้อจึงถึงแผ่นเหล็กทีละเพลาเหมือนเครื่องคนขับ ---------- */
  const follow=(t,x,y,now)=>{if(!Number.isFinite(x)||!Number.isFinite(y))return;x=Math.round(x);y=Math.round(y);t.seen=now;if(!Number.isFinite(t.x)){t.x=x;t.y=y;t.lt=now;return}
-   let dx=x-t.x,dy=y-t.y;const n=Math.max(Math.abs(dx),Math.abs(dy)),m=Math.min(Math.abs(dx),Math.abs(dy));if(!n){if(now-t.lt>Math.max(420,t.dt*2.4)){t.v*=.72;if(t.v<.5)t.v=0}return}
-   const gap=cl(now-t.lt,45,1600);t.lt=now;if(n>90){t.x=x;t.y=y;t.p=[];t.g=[null,null];t.v=0;return}/* เรียกรถหรือเคลื่อนย้าย ไม่ใช่วิ่ง */
-   t.dt=t.dt*.6+gap*.4;const ve=Math.min(72,n/gap*1000);t.v=t.v>0?t.v+(ve-t.v)*.55:ve*.8;
+   let dx=x-t.x,dy=y-t.y;const n=Math.max(Math.abs(dx),Math.abs(dy)),m=Math.min(Math.abs(dx),Math.abs(dy));if(!n){const id=now-t.lt;if(t.sk){if(id>1100||id>330&&t.skV-t.T.ab*(now-t.sk)/1000<=.6){t.v=0;t.hw.length=0}}else if(id>Math.max(420,t.dt*2.4)){t.v*=.72;t.hw.length=0;if(t.v<.5)t.v=0}return}/* กำลังลากอยู่: ตำแหน่งขาดช่วงไม่ใช่รถหยุด ถือว่าหยุดเมื่อถึงเวลาที่รถรุ่นนั้นเบรกจากความเร็วนั้นจนหยุดได้ */
+   const gap=cl(now-t.lt,45,1600);t.lt=now;if(n>90){t.x=x;t.y=y;t.p=[];t.g=[null,null];t.v=0;t.hw.length=0;return}/* เรียกรถหรือเคลื่อนย้าย ไม่ใช่วิ่ง */
+   t.dt=t.dt*.6+gap*.4;{const W=t.hw;if(!W.length)W.push([now-gap,0]);W.push([now,W[W.length-1][1]+n]);while(W.length>2&&now-W[1][0]>=450)W.shift();const z=W[0],q=W[W.length-1],ve=Math.min(72,(q[1]-z[1])/Math.max(200,now-z[0])*1000);t.v=t.v>0?t.v+(ve-t.v)*.65:ve*.8}/* ความเร็วเฉลี่ยราวครึ่งวินาที ตำแหน่งมาเป็นก้อนได้ ห้ามคิดจากระยะห่างของสองตำแหน่งล่าสุด */
    const L=[],hx=()=>dx>0?2:6,hy=()=>dy>0?4:0,go=(ax,d)=>{L.push([ax==='x'||d?Math.sign(dx):0,ax==='y'||d?Math.sign(dy):0,ax==='x'?hx():hy()]);const q=L[L.length-1];dx-=q[0];dy-=q[1]};
    if(m>0&&m<=2)while(dx&&dy)go(Math.abs(dx)>=Math.abs(dy)?'x':'y',1);/* เปลี่ยนเลน */
    const f=t.h===2||t.h===6?'x':'y',o=f==='x'?'y':'x';while(f==='x'?dx:dy)go(f);while(o==='x'?dx:dy)go(o);/* เลี้ยว: วิ่งต่อทิศเดิมให้สุดก่อนแล้วจึงหัน */
@@ -166,7 +167,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
       T(m({},'rd',0,0,0).size===0,'รถจอดนิ่งยังมีเสียงล้อ');T(m({in:1},'rd',0,0,15).has(IN[CAR[t.k].in-1])&&!m({},'rd',0,0,15).has(IN[CAR[t.k].in-1]),'ในรถกับนอกรถไม่ต่างกัน '+t.k);T(m({},'rd',1,0,15).has(WT)&&!m({},'rd',0,0,15).has(WT),'ถนนเปียกไม่มีเสียงน้ำ '+t.k);T((m({},'rd',1,1,15).get(MD)||{g:0}).g>(m({},'rd',1,.3,15).get(MD)||{g:0}).g,'น้ำลึกไม่ดังกว่าน้ำตื้น '+t.k);
       T(m({sk:1},'rd',0,0,15).has(SQ)&&m({sk:1},'gv',0,0,15).has(GB)&&!m({sk:1},'gv',0,0,15).has(SQ),'ยางลากไม่ตามพื้น '+t.k)});
     T(NB335.concat(G335,[H335]).every(t=>!MW.txtBad(t)&&t.length<=130),'ข้อความเสียหรือยาวเกิน')}catch(e){L.push('ทดสอบเสียงล้อพัง '+e.message)}return L};
- MW.reg('tyre',{TY,CAR,GR,TR,FILES,EXT,LAB,clsOf,ground,step,axle,hit,mix,follow,mk,voices,NLP,NLO,axf,axr,ownStep,ownTick,ownSkid,rxBrk,skid,tick,all,kill,nLp,selfT,clr:()=>{HN=[]},put,sndOk,H335,NB335,G335,gOpen335,nPut335,gPut335,newsOk335,low,
+ MW.reg('tyre',{TY,CAR,GR,TR,FILES,EXT,LAB,clsOf,ground,step,axle,hit,mix,follow,mk,voices,skEnd,NLP,NLO,axf,axr,ownStep,ownTick,ownSkid,rxBrk,skid,tick,all,kill,nLp,selfT,clr:()=>{HN=[]},put,sndOk,H335,NB335,G335,gOpen335,nPut335,gPut335,newsOk335,low,
   init:()=>{put()},start:()=>{put();setTimeout(put,3000)},leave:()=>{GC.clear()},enter:()=>{GC.clear()},dgh:is=>{selfT().slice(0,4).forEach(w=>is.push('เสียงล้อรถ: '+w))}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'tyre'},o||{}));
  R('ty_self','ข้อทดสอบตัวเองของเสียงล้อรถ',()=>selfT().length===0,null,{s:1});

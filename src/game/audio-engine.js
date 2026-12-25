@@ -565,7 +565,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const onsetOf=b=>{try{const d=b.getChannelData(0),n=Math.min(d.length,Math.floor(b.sampleRate*.6));let pk=0;for(let i=0;i<n;i++){const a=d[i]<0?-d[i]:d[i];if(a>pk)pk=a}if(!(pk>0))return 0;const th=pk*.05;
    for(let i=0;i<n;i++){if((d[i]<0?-d[i]:d[i])>th)return Math.min(.08,Math.max(0,i/b.sampleRate-.002))}}catch(e){}return 0};
  /* คิวถอดรหัสเสียง: q รายชื่อที่รอถอด (ทีละเสียง ไม่แย่งเครื่อง) fail จำนวนครั้งที่ถอดไม่ได้ (เกิน 3 ครั้งเลิกลอง) t เวลาที่คิวทำงานล่าสุด sec ความยาวรวมของเสียงนอกชุดหลักที่ถอดไว้ ev จำนวนเสียงที่คืนหน่วยความจำแล้ว */
- const KQ={q:[],busy:false,fail:{},t:0,n:0,ev:0,sec:0,max:240,eager:[],eagerSet:new Set()};
+ const KQ={q:[],busy:false,fail:{},t:0,n:0,ev:0,evT:0,sec:0,max:240,eager:[],eagerSet:new Set()};
  const knDec1=async(c,n)=>{const w=WAB.get(KN.url[n]);let b=null;
    if(w&&w.s==='ok')b=w.b;else{const src=KN.bytes[n];let ab=null;if(src)ab=src.slice().buffer;else if((EXT188.has[n]||(window.__Q9X&&window.__Q9X.has[n]))&&KN.url[n])ab=await knData(KN.url[n]);/* รอบ 188: เสียงเสริมอ่านจากก้อนข้อมูลของชุด (รอบ 328 อ่านตรง ไม่ผ่านที่อยู่) */if(!ab)throw new Error('no data');b=await new Promise((ok,no)=>{const p=c.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});WAMEM+=b.length*b.numberOfChannels*4}
    const off=KN.lp[n]?0:onsetOf(b),rec={s:'ok',b,off};rec.p=Promise.resolve(rec);WAB.set(KN.url[n],rec);KN.buf[n]=b;KN.off[n]=off;KN.ok++;if(!KQ.eagerSet.has(n))KQ.sec+=b.duration;
@@ -597,7 +597,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* คืนหน่วยความจำ: เสียงนอกชุดหลักที่ไม่ได้ใช้นานเกิน 6 นาที หรือถอดไว้รวมกันเกิน KQ.max วินาที (เสียงที่ไม่ได้ใช้นานที่สุดออกก่อน) เสียงที่กำลังเล่นอยู่ยังเล่นต่อจนจบ */
  const knEvict=()=>{try{if(!KQ.eagerSet.size)return;const now=Date.now();let s=0;const L=Object.keys(KN.buf).filter(n=>!KQ.eagerSet.has(n));L.forEach(n=>{s+=KN.buf[n].duration});
    L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>KQ.max&&age>8000)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=s}catch(e){}};
- setInterval(knEvict,10000);
+ setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
  /* ===== เสียงเดิน (FOOT): เดิน 1 ก้าว = เสียงเท้า 1 ครั้ง ดังทันที เป็นเสียงบันทึกจริงของพื้นที่เหยียบจริง =====
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: เดินบนหญ้าต้องเป็นเสียงหญ้าจริง เหยียบน้ำต้องเป็นเสียงน้ำจริง ห้ามเสียงสังเคราะห์ เอาชั้นเสียงสังเคราะห์เดิมออกหมดแล้ว)
     FT = ชุดเสียงเท้าบันทึกจริง (รองเท้าบู๊ตเดินบนพื้นจริง โดย Nox_Sound จาก freesound ใบอนุญาต CC0) พื้นละ 4 ถึง 9 แบบ สุ่มไม่ซ้ำก้าวก่อน
