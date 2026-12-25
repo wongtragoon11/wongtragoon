@@ -3,18 +3,21 @@
  "doing": "ด่วน ลำดับถัดไปต่อจาก 312 (ผู้บงการสั่ง 25 ธ.ค. 18:23): TikTok กับคลังเพลงคลิปในรถ งานรวม 322 และ 323 ขึ้นเว็บครั้งเดียว ผมเขียนคลังฝั่งเซิร์ฟเวอร์ ตัวค้น และรายการเพลง",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
   "server/rules/clip-channels.json",
   "server/rules/clip-seed.tsv",
   "server/src/clip-rules.js",
   "server/src/clips.js",
   "server/src/server.js",
-  "thai-db.js",
-  "tools/cliplib.js",
+  "server/test/t_clips323.js",
   "src/game/modern-world.js",
   "src/modern/core/engine.js",
-  "src/modern/systems/radioSystem.js"
+  "src/modern/systems/clipLibSystem.js",
+  "src/modern/systems/radioSystem.js",
+  "thai-db.js",
+  "tools/cliplib.js"
  ],
- "t": 1798198862150,
+ "t": 1798199457958,
  "branch": "round323",
- "sha": "43697cefb70f"
+ "sha": "2da83c56d247"
 }
