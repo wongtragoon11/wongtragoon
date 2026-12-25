@@ -1,6 +1,6 @@
 {
  "r": "325",
- "doing": "ด่วน ผู้บงการสั่ง 25 ธ.ค. 19:35: เสียงหายทั้งรอบเมื่อเน็ตช้า แก้และทดสอบในเครื่องผ่านครบ 24 ข้อแล้ว กำลังจดแล้วลองซ้ำ 10 เครื่อง (แตะ audio-engine.js ตัวโหลดกับช่วง KN world-system.js 3 จุด fight-sound.js ไฟล์ใหม่ sound-late.js)",
+ "doing": "งานรอบ 325 เสร็จและลองซ้ำครบแล้วที่ c1661543 รอขึ้นพร้อมกลุ่มที่ 322 พาขึ้น",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -63,15 +63,15 @@
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r304/t_pw304.js",
   "tools/tests-r209/r312/t_gear312.js",
+  "tools/tests-r209/r319/t_vox319.js",
   "tools/tests-r209/r322/live322.js",
   "tools/tests-r209/r322/t_tik322.js",
   "tools/tests-r209/r322/ttstub322.js",
   "tools/tests-r209/r323/t_clip323.js",
   "tools/tests-r209/r324/t_car324.js",
-  "tools/tests-r209/r325/t_slow325.js",
-  "tools/tests-r209/r319/t_vox319.js"
+  "tools/tests-r209/r325/t_slow325.js"
  ],
- "t": 1798210136444,
+ "t": 1798210555481,
  "branch": "round325",
- "sha": "711c0fa9121d"
+ "sha": "c1661543e3b1"
 }
