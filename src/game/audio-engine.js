@@ -1350,7 +1350,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* รอบที่ 5: ส่งเสียงเท้าบนพื้นหินหรือไม้เข้าห้องก้องของช่องเสียงรวม (Freeverb) แทนห้องก้องเดิมที่สร้างจากสัญญาณสุ่ม */
  const revSend=(c,g,amt)=>{try{const M=mixInit(c);if(!M.rv)return;const sg=c.createGain();sg.gain.value=amt*2;g.connect(sg);sg.connect(M.rv.in);setTimeout(()=>{try{sg.disconnect()}catch(e){}},1500)}catch(e){}};
  /* ===== ลมบนฟ้า (WIND): ลมจริงบนภูเขาวนต่อเนื่อง ยิ่งเหาะเร็ว (กดเดินค้าง) ลมยิ่งแรงและสว่างขึ้น ลงพื้นแล้วค่อยๆ หาย เกาะภูเขาอยู่มีลมภูเขาเบาๆ ===== */
- const WIND={on:false,lvl:0,err:0,steps:[]};
+ const WIND={on:false,lvl:0,err:0,steps:[],gT:0,fT:0};
  const windKick=t=>{WIND.steps.push(t);if(WIND.steps.length>30)WIND.steps.shift()};
  const windTick=()=>{try{const now=Date.now(),vis=ambOn&&!document.hidden;WIND.steps=WIND.steps.filter(t=>now-t<1200);const sp=Math.min(1,WIND.steps.length/12);
   let g=0,lp=1800,rate=1;if(vis&&S.fl){g=.22+.36*sp;lp=1800+6000*sp}else if(vis&&S.alt>0){g=(.06+.025*Math.min(6,S.alt))*medCur;lp=1600}
@@ -1492,7 +1492,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   if(KN.pack)Object.keys(ROLE).forEach(r=>{const R=ROLE[r];if(!R.kn&&!R.knf&&!KN_SILENT[r])pr.push('หน้าที่เสียง '+r+' ไม่มีเสียงจริง')});
   if(SYN.n)pr.push('ระบบเสียง: มีเหตุการณ์ที่หาเสียงจริงไม่ได้ '+SYN.n+' ครั้ง ล่าสุด '+SYN.last);
   return{wind:WIND.on,windLvl:WIND.lvl,windErr:WIND.err,imp:SPA.imp,mstep:SPA.mstep,chg:SPA.chg,br:SPA.br,seq:SPA.seq||0,scn:SCNT.n,scnLast:SCNT.last,vm:{n:VM.n,peak:VM.peak,drop:VM.drop},kq:{q:KQ.q.length,busy:KQ.busy,n:KQ.n,ev:KQ.ev,sec:Math.round(KQ.sec),fail:Object.keys(KQ.fail).length},syn:SYN.n,problems:pr.concat(waterDiag())}};
- CHK.push(()=>{const o=[],D=fxDiag();if(D.windErr)o.push('ลมบนฟ้า: ตัวเล่นเสียงลมเคยผิดพลาด');if(S.fl&&ambOn&&!document.hidden&&waCtx()&&KN.buf['r_lp_windhigh_1']&&!WIND.on)o.push('ลมบนฟ้า: ขี่กระบี่อยู่แต่ไม่มีเสียงลม');
+ CHK.push(()=>{const o=[],D=fxDiag();if(D.windErr)o.push('ลมบนฟ้า: ตัวเล่นเสียงลมเคยผิดพลาด');if(S.fl&&ambOn&&!document.hidden&&waCtx()&&KN.buf['r_lp_windhigh_1']&&!WIND.on){if(!WIND.fT)WIND.fT=Date.now();else if(Date.now()-WIND.fT>1500)o.push('ลมบนฟ้า: ขี่กระบี่อยู่แต่ไม่มีเสียงลม')}else WIND.fT=0;/* รอบ 312 (B312-08): ขาขึ้นฟ้าเหมือนขาลงข้างล่าง ลมเริ่มช้ากว่าการขึ้นฟ้าได้ถึง 150 มิลลิวินาที ฟ้องเมื่อเห็นค้างสองรอบติดกันเท่านั้น */
   if(!S.fl&&!(S.alt>0)&&WIND.lvl>0){if(!WIND.gT)WIND.gT=Date.now();else if(Date.now()-WIND.gT>1500)o.push('ลมบนฟ้า: ลงพื้นแล้วแต่เสียงลมยังตั้งค่าดังอยู่')}else WIND.gT=0;/* รอบ 202 (B202-01): ตัวตั้งเสียงลมเดินทุก 150 มิลลิวินาที ตัวตรวจที่มาตรงช่วงสั้นๆ หลังลงพื้นจึงเคยฟ้องผิด ตอนนี้ฟ้องเมื่อเห็นค้างสองรอบติดกันเท่านั้น */const c=waCtx();if(c&&vmCount(c)>48)o.push('เสียงซ้อน: เสียงเล่นพร้อมกันเกิน 48 เสียง');/* รอบ 105: เพดานจริงของเสียงซ้อนคือ 48 (ฝนกระบี่หลายเล่ม) ตัวตรวจเดิมใช้ 32 ไม่ตรงกับเพดานที่ออกแบบ */
   if(AC&&KQ.q.length&&!KQ.busy&&Date.now()-KQ.t>8000)o.push('ระบบเสียง: คิวถอดรหัสเสียงค้าง '+KQ.q.length+' เสียง');if(KQ.sec>KQ.max*3)o.push('ระบบเสียง: ถอดรหัสเสียงค้างไว้มากเกินไป หน่วยความจำอาจเต็ม');return o.concat(D.problems)});
  /* ---------- 6) ปิดเสียงสังเคราะห์เดิมทั้งหมด (Oscillator / noise / beep) ---------- */
