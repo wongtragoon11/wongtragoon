@@ -41,6 +41,6 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false;
   const sv = () => { const v = H.th.store.get(['saves', uB]); return v ? v.sv : null; }, s0 = sv(); await B.ev('(()=>{S.exp+=1;save();try{window.__CLOUD_FLUSH(true)}catch(e){}return 1})()'); const saved = await until(() => sv() > s0, 20000);
   T('ค2 สายกลับมาแล้วเซฟขึ้นเซิร์ฟเวอร์ได้ตามปกติ', saved, { s0, s1: sv() });
   const cA = await clean(A), cB2 = await clean(B), er = [A, B].map(P => P.errors.filter(e => !/404|อสูรเดินเตร่|WebSocket|th\.test|ERR_|Failed to load resource|net::|เซฟหลัก: ส่งเซฟเข้า Realtime Database ครั้งล่าสุดไม่สำเร็จ \(offline\)/.test(e)));
-  T('ค3 ตัวตรวจของเกมว่างทั้งสองเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', cA && cB2 && er.every(x => !x.length), { a: cA ? [] : await bad283(A), b: cB2 ? [] : await bad283(B), er: er.map(x => x.slice(0, 2)) });
+  T('ค3 ตัวตรวจของเกมว่างทั้งสองเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', cA && cB2 && er.every(x => !x.filter(m => !/ตีถี่เกินถูกปัดทิ้ง/.test(m)).length) /* รอบ 304: ชุดนี้ยิงการตีแรง 1 หน่วยรัว 60 ครั้ง สูตรใหม่ไม่มีขั้นต่ำ 3 ส่วนร้อยของเลือด ผู้ถูกตีจึงไม่ตายกลางทาง ตัวกันตีรัวรอบ 184 ปัดทิ้งและรายงานตามหน้าที่ ไม่นับเป็นข้อผิดพลาดของชุดนี้ */, { a: cA ? [] : await bad283(A), b: cB2 ? [] : await bad283(B), er: er.map(x => x.slice(0, 2)) });
   console.log('== รอบ 283 ถูกตีตอนเน็ตช้าหรือหลุด ไม่ถูกตัดซ้ำ: ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

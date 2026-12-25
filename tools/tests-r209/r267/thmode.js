@@ -13,6 +13,7 @@ const { createServer } = require(path.join(REPO, 'server', 'src', 'server.js'));
 const { parsePath } = require(path.join(REPO, 'server', 'src', 'core.js'));
 const BASE = 'https://th.test', MODE = process.env.IPO_TH || '';
 const MARK = /const TH267_URL='[^']*';\/\*ipo-th267\*\//; // จุดตั้งที่อยู่เซิร์ฟเวอร์ไทยในไฟล์เกม (ว่าง หรือที่อยู่จริง) ชุดทดสอบแทนด้วยที่อยู่เซิร์ฟเวอร์ทดสอบเสมอ ไม่แตะเซิร์ฟเวอร์จริง
+const META = /<meta name="ipo-th" content="[^"]*">/, mset = (s, u) => { const h = s.slice(0, 4000); return META.test(h) ? h.replace(META, '<meta name="ipo-th" content="' + u + '">') + s.slice(4000) : s; }; // รอบ 301: ที่อยู่เดียวกันที่หัวหน้าเว็บ (build.js คัดจากจุดตั้ง) สคริปต์ต้นหน้าใช้ส่งสัญญาณก่อนตัวเริ่มเกมโหลดถึง ต้องแทนคู่กับจุดตั้งเสมอ
 const norm = p => String(p == null ? '' : p).split('/').filter(Boolean).join('/');
 
 // รอบ 278: เปิดสมุดบัญชีเงินของเซิร์ฟเวอร์ในทุกชุดทดสอบ เกมจริงเล่นจริงเปลี่ยนเงินเมื่อไร เซิร์ฟเวอร์คิดเทียบทุกรายการ ผิดกติกา = พิมพ์บรรทัด สมุดเงินผิดกติกา แล้วด่านตก (tools/gate.js)
@@ -53,11 +54,11 @@ async function boot(H) {
   money(H, th); return th;
 }
 const marked = s => s.split(MARK).length === 2, SET = 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/', ownSel = s => typeof s === 'string' && s.includes(SET);
-function html(s) { if (!marked(s)) { if (MODE === '2') throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s; } return s.replace(MARK, SET); }
+function html(s) { if (!marked(s)) { if (MODE === '2') throw new Error('thmode: ไฟล์เกมไม่มีจุดตั้งที่อยู่เซิร์ฟเวอร์ไทย (ต้องเป็นไฟล์เกมตั้งแต่รอบ 267)'); return s; } return mset(s.replace(MARK, SET), BASE); }
 // โหมดเดิม (IPO_TH=0): ที่อยู่ว่าง เกมใช้ฐานข้อมูลจำลองของ Firebase เหมือนก่อนรอบ 267 ไม่แตะเครื่องจริงเช่นกัน
-function blank(s) { return marked(s) ? s.replace(MARK, "const TH267_URL='';/*ipo-th267*/") : s; }
+function blank(s) { return marked(s) ? mset(s.replace(MARK, "const TH267_URL='';/*ipo-th267*/"), '') : s; }
 // ไฟล์เกมยังมีที่อยู่เครื่องจริงอยู่หรือไม่ (ไม่ว่าง และยังไม่ถูกแทนด้วยที่อยู่ทดสอบ) ตัวเปิดเกมของชุดทดสอบทุกตัวต้องเช็กก่อนเปิด
-const real = s => { const m = /const TH267_URL='([^']*)';\/\*ipo-th267\*\//.exec(String(s)); return !!(m && m[1]); };
+const real = s => { s = String(s); const m = /const TH267_URL='([^']*)';\/\*ipo-th267\*\//.exec(s), t = /<meta name="ipo-th" content="([^"]*)">/.exec(s.slice(0, 4000)); return !!((m && m[1]) || (t && t[1] && t[1] !== BASE)); };
 // รอบ 272: หน่วงเน็ตของเครื่องเดียว ทั้งขาไปและขากลับ ขาละ ms มิลลิวินาที (เน็ตจริงมีเวลาเดินทาง เครื่องทดสอบไม่มี) lag(H, ctx, 0) เลิกหน่วง ลำดับข้อความคงเดิม
 function lag(H, ctx, ms) { const c = H.thCut && H.thCut.get(ctx); if (!c) throw new Error('thmode: ไม่รู้จักเครื่องนี้'); c.lag = Math.max(0, +ms || 0); }
 function cut(H, ctx, off) { const c = H.thCut && H.thCut.get(ctx); if (!c) throw new Error('thmode: ไม่รู้จักเครื่องนี้'); c.off = !!off; if (c.off) for (const k of [...c.socks]) k(); }

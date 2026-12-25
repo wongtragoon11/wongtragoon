@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบตัวตรวจบนเซิร์ฟเวอร์ (รอบ 271): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง ฐานข้อมูลบนดิสก์จริง ตัวเชื่อม thai-db.js ตัวเดียวกับที่เกมใช้ นาฬิกาของตัวตรวจเลื่อนได้
-// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 38 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_watch271.js   ต้องขึ้นว่า ผ่าน 40 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const zlib = require('zlib'), { execFile } = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const { pathToFileURL } = require('url');
@@ -106,6 +106,15 @@ const M = 60000;
     const r = await new Promise(res => execFile('bash', [path.join(ROOT, 'server/deploy/backup-daily.sh')], { timeout: 60000, env: Object.assign({}, process.env, { BK_DIR: out, LIVE_DB: path.join(dir, 'game.db'), NODE_BIN: process.execPath, RUN_USER: '' }) }, (e, so, se) => res({ e: e ? String(e.code || e.signal) : '', so, se }))); clearInterval(wr);
     const f = fs.readdirSync(out); let back = null; try { fs.writeFileSync(path.join(dir, 'back.db'), zlib.gunzipSync(fs.readFileSync(path.join(out, f[0])))); const d = new DatabaseSync(path.join(dir, 'back.db')); back = [Object.values(d.prepare('PRAGMA integrity_check').get())[0], d.prepare('SELECT count(*) AS n FROM kv').get().n]; d.close(); } catch (e) { back = String(e); }
     ok(!r.e && n > 20 && f.length === 1 && /^game-\d{8}\.db\.gz$/.test(f[0]) && back[0] === 'ok' && back[1] >= 10000, 'ช1 สำรองจบได้ขณะผู้เล่นเขียนตลอด เปิดกลับสมบูรณ์ ไม่เหลือไฟล์ชั่วคราว ลบไฟล์เก่าเกิน 14 วัน', [r, n, f, back]); }
+  console.log('ซ: เกมปิดไปโดยไม่ได้ออก และคำเตือนของตัวเฝ้าทางเข้า (รอบ 301)');
+  { const cr = (u, a) => W2.take('uCR' + u, 'devcr' + u, rep('devcr' + u, { s: { on: 1, lock: 0, hl: '', bh: 0, ok: 3, cr: a } }), false), see = () => { W2.tick(); return S.status().watch.crash.join(); }, b0 = W2.st.bad;
+    cr(1, [2, 5, 0, 300, 1]); cr(2, [0, 0, 0, -1, 0]); const c0 = see(); // เห็นเครื่องครั้งแรก เรื่องเก่า 5 ชั่วโมงก่อน ไม่นับ
+    cr(1, { 0: 3, 1: 5, 2: 0, 3: 1, 4: 1 }); cr(1, [3, 5, 0, 2, 1]); cr(2, { 0: 0, 1: 1, 2: 1, 3: 0, 4: 3 }); const c1 = see(); // เพิ่มจากรายงานครั้งก่อน นับครั้งเดียวแม้รายงานซ้ำ
+    cr(3, [1, 0, 0, 3, 1]); const c2 = see(), w2 = S.status().watch.warn.filter(x => /ปิดเอง/.test(x)).length; cr(4, [7, 0, 0, 4, 1]); const c3 = see(), w3 = S.status().watch.warn.filter(x => /ปิดเอง/.test(x)); // เครื่องใหม่ที่เพิ่งปิดเองเมื่อ 3 นาทีก่อน นับ
+    for (const bad of ['x', [1, 2], [1e9, 0, 0, 0, 1], [1.5, 0, 0, 0, 1], [-5, 0, 0, 0, 1], { 0: 9 }, { 0: 1, 1: 0, 2: 0, 3: 0, 4: 'x' }, null]) cr(5, bad); cr(1, [0, 0, 0, -1, 0]); cr(1, [1, 0, 0, 0, 1]); const c4 = see(); // รูปผิดไม่นับ ตัวนับของเครื่องถูกล้างไม่ติดลบ แล้วนับต่อได้
+    ok(c0 === '0,0,0' && c1 === '1,1,1' && c2 === '2,1,1' && w2 === 0 && c3 === '3,1,1' && w3.length === 1 && w3[0] === 'เกมปิดเองตอนกำลังเล่น 3 เครื่อง' && c4 === '3,1,1' && W2.st.bad === b0 && W2.crash.length === 5, 'ซ1 เกมปิดเองตอนกำลังเล่น นับเฉพาะครั้งที่เพิ่มขึ้น นับเป็นเครื่อง เตือนเมื่อถึง 3 เครื่อง ตอนพักจอนับแยก', [c0, c1, c2, w2, c3, w3, c4, W2.crash.length]);
+    S.S.link = { warn: () => ['หลุดบ่อย 9 คน'], notes: () => ['เน็ตช้าอยู่คนเดียว 1 คน มากสุด 950 มิลลิวินาที'], status: () => null }; W2.rowAt = 0; W2.rowSig = ''; W2.tick(); const wl = S.status().watch.warn.includes('หลุดบ่อย 9 คน'), pr = Object.values(S.store.get(['devdiag', OWNER, 'thaiserver', 'p']) || {}); delete S.S.link; W2.tick();
+    ok(wl && pr.includes('เน็ตช้าอยู่คนเดียว 1 คน มากสุด 950 มิลลิวินาที') && pr.includes('เกมปิดเองตอนกำลังเล่น 3 เครื่องในวันนี้') && pr.includes('หลุดบ่อย 9 คน') && !S.status().watch.warn.includes('หลุดบ่อย 9 คน'), 'ซ2 คำเตือนของตัวเฝ้าทางเข้าขึ้นหน้าสถานะ เรื่องรายคนไปที่แถวของเซิร์ฟเวอร์ให้ผู้บงการอ่านเอง', [wl, pr]); }
   W2.stop(); D.m.thaiClose(); O.m.thaiClose(); await S.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });

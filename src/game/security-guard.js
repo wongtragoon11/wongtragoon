@@ -1831,7 +1831,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
   const PERM_PV='Realtime Database ยังไม่อนุญาตการต่อสู้ระหว่างผู้เล่น ต้องเพิ่มกฎ pvp ในหน้า Realtime Database > Rules ของ Firebase ก่อน (ดู reports/rtdb-rules.json)';
   const PVP={in:false,sub:null,busy:false,failed:false,failT:0,seen:{},hits:[],win:0,lose:0,sent:0,got:0,big:0,clamp:0,bad:0,why:{},tip:0};
   const meU=()=>MP.auth&&MP.auth.currentUser;
-  const pvpMul=(as,ts)=>{as=Math.max(0,Math.floor(Number(as))||0);ts=Math.max(0,Math.floor(Number(ts))||0);const mg=majorOf(ts)-majorOf(as);if(mg>0)return Math.pow(.01,mg);const g=ts-as;return g<=NEAR_LO?1:Math.max(.02,Math.pow(.6,g-NEAR_LO))};
+  const pvpMul=(as,ts)=>PW304.rlm(as,ts);/* รอบ 304: ตัวคูณความต่างขั้นเป็นเส้นเรียบ 4 ยกกำลัง (ขั้นผู้ตี - ขั้นผู้ถูกตี)/10 ไม่มีขอบกระโดดตรงขั้นใหญ่ (เดิม 0.01 ต่อขั้นใหญ่) */
   /* ===== รอบที่ 13 (7 พ.ย. 2569): ผู้ขั้นสูงกว่าตีผู้ขั้นต่ำกว่าต้องตายได้ =====
      สาเหตุที่ยืนยันจากโค้ดและตัวเลข: 1) พลังโจมตีดิบเกิน 10,000,000 ตั้งแต่ขั้น 30 (วิชาแรงสุด) และขั้น 40 (โจมตีปกติ) หรือเร็วกว่านั้นเมื่อถืออาวุธชั้นสูง ซึ่งกฎ Realtime Database ปฏิเสธ
         พอถูกปฏิเสธ ระบบสู้ผู้เล่นปิดตัวเอง 5 นาที (PVP.failed) ผู้ตีเลยไม่มีเป้า 2) ผู้ตีไม่ตรวจเขตปลอดภัยของเป้า (เขตรอบประตู จุดมาถึง ตาน้ำ) แต่ฝั่งผู้ถูกตีตรวจ จึงตีแล้วไม่เป็นอะไร
@@ -1847,28 +1847,10 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
   /* ถอดรหัสฝั่งผู้ถูกตี: คืนดาเมจจริง หรือ 0 ถ้าข้อมูลผิดรูป (ฝั่งเก่าที่ไม่ส่ง e ก็ถอดได้เป็น d เดิม) */
   const decDmg=h=>{const d=Number(h&&h.d);if(!Number.isFinite(d)||d<=0||d>PVP_DMAX)return 0;const e=h.e==null?0:Number(h.e);if(!Number.isInteger(e)||e<0||e>PVP_EMAX)return 0;
    const r=d*Math.pow(10,e);return Number.isFinite(r)&&r>0?r:0};
-  /* รอบ 125 (20 พ.ย. 2569): ผู้เล่นพลังรวม 4 หมื่นล้าน ตี 5 หมื่นล้าน (และกลับกัน) ไม่ลด ยืนคุยกันได้สบาย
-     สาเหตุ: ความเสียหายดิบ (โจมตี x ตัวคูณวิชา) ถูกลดด้วยป้องกันแบบ 100/(100+ป้องกัน) ป้องกันระดับพันเหลือราว 2-3% แล้วผู้ที่พลังรบต่ำกว่าโดนคูณอีก (สัดส่วนพลังรบ)^3
-        เลือดระดับแสนล้านกับโจมตีระดับหมื่นล้าน ตีหนึ่งครั้งได้ไม่ถึง 0.2% ของเลือด น้อยกว่าเลือดฟื้นเอง 0.4% ต่อวินาที จึงไม่มีวันตาย
-        ขั้นต่ำ 3% ของเลือดต่อครั้ง (รอบ 46) ใช้เฉพาะผู้ตีที่พลังรบเท่าหรือสูงกว่า และขั้นเท่าหรือสูงกว่าเท่านั้น คนพลังสูงกว่าแต่ขั้นย่อยต่ำกว่าจึงตีไม่เข้าเหมือนกัน
-     แก้: ทุกการตีผู้เล่น ความเสียหายจริง = ค่าที่มากกว่าระหว่างสูตรเดิม กับ ขั้นต่ำตามพลังรบ
-        ขั้นต่ำ = เลือดสูงสุดของผู้ถูกตี x 3% (ผู้ติดตาม/สัตว์อสูร 1%) x ตัวคูณพลังรบ x ความแรงของวิชา x เกราะปราณ
-        ตัวคูณพลังรบ: สูงกว่า (สัดส่วน)^2 สูงสุด 4 เท่า / ต่ำกว่า (สัดส่วน)^3 ต่ำสุด 0.5% (กฎ: สูงกว่าได้เปรียบชัด ต่ำกว่าเบาลงตามสัดส่วน)
-        ความแรงของวิชา = ความเสียหายดิบที่ส่งมา เทียบกับโจมตีที่ประมาณจากพลังรบของผู้ตี (0.3 ถึง 4 เท่า) วิชาแรงจึงยังแรงกว่าตีธรรมดา
-        ผู้ตีขั้นใหญ่ต่ำกว่า: x 0.01 ต่อขั้นใหญ่ (เหมือนเดิม) */
-  const PF125={n:0,err:0,last:null};window.__PF125=PF125;
-  const pvpFloor125=(d,att,as,base,bf,me)=>{try{const ap=+(att&&att.pw)||0,mp=me?+me.pw||0:(window.__MYPW?+window.__MYPW():0),pr=ap>0&&mp>0?ap/mp:1;/* รอบ 161: me = ค่าของผู้ถูกตีที่บอทจำลองส่งมา (ไม่ใส่ = ตัวเจ้าตอนนี้ เหมือนเดิม) */
-    const pf=pr>=1?Math.min(4,pr*pr):Math.max(.005,pr*pr*pr),mg=majorOf(me?me.step:S.step)-majorOf(Math.max(0,Number(as)|0)),sf=mg>0?Math.pow(.01,mg):1;
-    let sk=1;const my=me?+me.atk||0:atk();if(ap>0&&mp>0&&my>0){const ae=ap*my/mp;if(ae>0)sk=Math.min(4,Math.max(.3,(+d||0)/ae))}
-    const v=(me?+me.mhp||0:mhp())*base*pf*sf*sk*(bf||1)*(.9+Math.random()*.2);PF125.n++;PF125.last={pr:Math.round(pr*1000)/1000,pf,sf,sk:Math.round(sk*100)/100,v:Math.round(v)};return Number.isFinite(v)&&v>0?v:0}catch(e){PF125.err++;return 0}};
-  /* รอบ 161: สูตรความเสียหายที่ผู้ถูกตีคิดเอง ย้ายออกจาก applyHit มาเป็นฟังก์ชันเดียว (สูตรเดิมทุกขั้นตอน ลำดับการสุ่มเดิม) ให้บอทประลองจำลองในตัวตรวจ CHK เรียกสูตรเดียวกับของจริง
-     รอบที่ 57: แก้บั๊กพลังรบสูงตายให้คนพลังรบต่ำ ดูพลังรบก่อน ผู้ตีพลังรบต่ำกว่า: ไม่ได้ตัวคูณขั้น และแรงลดตามกำลังสามของสัดส่วนพลังรบ (ต่ำสุด 0.5%) / ผู้ตีพลังรบเท่าหรือสูงกว่า: ตัวคูณขั้นและขั้นต่ำความเสียหาย / รอบ 125 ขั้นต่ำตามพลังรบ (pvpFloor125)
-     me = ค่าของผู้ถูกตี {step def mhp pw atk bf} ไม่ใส่ = ตัวเจ้าตอนนี้ */
-  const pvpDmgIn=(d,h,att,me)=>{const live=!me;if(live)me={step:S.step,def:defn(),mhp:mhp(),pw:window.__MYPW?window.__MYPW():0,atk:atk(),bf:(buff&&Date.now()<buff)?.5:1};
-   const bf=me.bf,st=me.step,M=live?undefined:me,as=Math.max(0,h.s|0),ag=Math.max(0,as-st),mg=majorOf(as)-majorOf(st);let v=d*pvpMul(h.s,st)*100/(100+me.def)*bf;
-   let ap=0,mp=0;try{ap=+att.pw||0;mp=me.pw}catch(e){}const pr=(ap>0&&mp>0)?ap/mp:1;
-   if(pr<1){v*=Math.max(.005,pr*pr*pr);return Math.max(1,Math.round(Math.max(v,pvpFloor125(d,att,as,.03,bf,M))))}
-   let up=1;if(mg>0)up=Math.min(1000,Math.pow(10,mg));else if(ag>0)up=Math.min(40,Math.pow(1.35,ag));if(pr>1)up*=Math.min(5,Math.sqrt(pr));v*=up;if(as>=st){const fr=Math.min(.45,.03+.025*ag+(mg>0?.2*mg:0));v=Math.max(v,me.mhp*fr*bf*(.9+Math.random()*.2))}return Math.max(1,Math.round(Math.max(v,pvpFloor125(d,att,as,.03,bf,M))))};
+  /* รอบ 304 (25 ธ.ค. 2569 ผู้บงการอนุญาตแก้ส่วนคิดความเสียหาย): ความเสียหายที่ผู้ถูกตีได้รับ ใช้สูตรเดียว PW304 ในระบบต่อสู้ (combat-system.js ส่วน 003020) แทนสูตรเก่าทั้งหมดที่ซ้อนกัน
+     ลบแล้ว: ป้องกันแบบ 100/(100+ป้องกัน) ตัวคูณขั้นแบบขั้นบันได (รอบ 13 46 57) ขั้นต่ำ 3% ของเลือดและตัวคูณพลังรวม pvpFloor125 (รอบ 125) เพราะทำให้เก่งขึ้นแต่ตีเบาลง เพิ่มเลือดแล้วตายเร็วขึ้น และค่ากระโดดตรงขอบขั้นใหญ่
+     me = ค่าของผู้ถูกตี {step def bf} ไม่ใส่ = ตัวเจ้าตอนนี้ (บอทประลองจำลองส่ง me มา) คืน 0 = สูตรใช้ไม่ได้ ไม่นับการตีนี้ (ตัวตรวจรอบ 304 รายงาน) */
+  const pvpDmgIn=(d,h,att,me)=>pw304In(d,h&&h.s,me||{step:S.step,def:defn(),bf:(buff&&Date.now()<buff)?.5:1},1);
   /* ตำแหน่ง (x,y) ใช้วิชาโจมตีใส่กันไม่ได้ไหม: เงื่อนไขเดียวกับ noFightAt ของฝั่งผู้ถูกตี (เขตปลอดภัย และเขตรอบประตู จุดมาถึง ตาน้ำ ของแผนที่อสูร) แต่ใช้กับตำแหน่งของเป้า */
   const noFightXY=(x,y)=>{try{const z=zoneAt(x,y);if(!z)return true;return typeof safeAt9==='function'&&!!safeAt9(x,y)}catch(e){return true}};
   /* เหตุผลที่ตีผู้เล่น v ไม่ได้ ('' = ตีได้) ใช้ร่วมกันทั้งตัวเลือกเป้า (hostile) และตัวพูดเหตุผล (HOOK.pvpWhy)
@@ -1928,13 +1910,13 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
     :'ตี '+n+' ไม่ได้ เพราะขั้นพลังของ '+n+' ต่ำกว่าเจ้ามากเกินไป'};
   /* โจมตีผู้เล่น: วิชากลุ่ม (aoe) โดนศัตรูรอบเป้าด้วย */
   /* รอบที่ 66: วิชากลุ่มโดนทั้งหมดในวง คนละเต็มแรง (ผู้เล่นศัตรู ผู้ติดตามและสัตว์อสูรของศัตรู และอสูร) ใครเลือดหรือป้องกันไม่พอก็ตาย ของตัวเองและพวกเดียวกันตามโหมดสู้ไม่โดน */
-  HOOK.pvpAoe=(x,y,r,id,k,ex,zid,noMon)=>{let n=0;try{const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2)));
-    hostiles().forEach(o=>{if(o.id===ex||Math.hypot(o.x-x,o.y-y)>r)return;const b=encDmg(dmg());if(!b){PVP.bad++;return}if(b.e)PVP.big++;sendTo(o.id,b);n++});
+  HOOK.pvpAoe=(x,y,r,id,k,ex,zid,noMon)=>{let n=0;try{const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2))),dmgP=()=>Math.max(1,Math.round(pw304Out(atk(),Number(k.m)||1,S.step)*(.9+Math.random()*.2)));/* รอบ 304: dmgP = ค่าที่ส่งให้ผู้เล่น (ตัวคูณวิชาแบบบีบ) dmg = ค่าดิบ ใช้กับหน่วยรบและอสูรตามเดิม */
+    hostiles().forEach(o=>{if(o.id===ex||Math.hypot(o.x-x,o.y-y)>r)return;const b=encDmg(dmgP());if(!b){PVP.bad++;return}if(b.e)PVP.big++;sendTo(o.id,b);n++});
     if(HOOK.pvpUnits)HOOK.pvpUnits().forEach(T=>{if(!T||T.t==='')return;if('u:'+T.uid+':'+T.t===ex||Math.hypot(T.x-x,T.y-y)>r)return;if(HOOK.unitSend(T,dmg(),'P',S.pname||'ผู้ฝึกตน'))n++});
     if(!noMon){const z=zid||((zoneAt(x,y)||{}).id),dead=[];MS.forEach(o=>{if(!o.dead&&o.z===z&&Math.hypot(o.x-x,o.y-y)<=r&&hitMon(o,k,1)>0){n++;if(o.hp<=0)dead.push(o)}});dead.forEach(o=>{try{kill(o)}catch(e){}})}}catch(e){PVP.ue=(PVP.ue|0)+1}return n};
   HOOK.pvpHit=(v,id,k)=>{
-   const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2)));skFx('air',id,k,{x:v.x,y:v.y});
-   let sent=false;if(v&&v.unit)HOOK.unitSend(v.unit,dmg(),'P',S.pname||'ผู้ฝึกตน');else{const b=encDmg(dmg());if(b){if(b.e)PVP.big++;sendTo(v.id,b);sent=true}else PVP.bad++}
+   const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2))),dmgP=()=>Math.max(1,Math.round(pw304Out(atk(),Number(k.m)||1,S.step)*(.9+Math.random()*.2)));skFx('air',id,k,{x:v.x,y:v.y});
+   let sent=false;if(v&&v.unit)HOOK.unitSend(v.unit,dmg(),'P',S.pname||'ผู้ฝึกตน');else{const b=encDmg(dmgP());if(b){if(b.e)PVP.big++;sendTo(v.id,b);sent=true}else PVP.bad++}
    const ex=k.aoe?HOOK.pvpAoe(S.x,S.y,aoeR(k),id,k,v.unit?'u:'+v.unit.uid+':'+v.unit.t:v.id,v.z||((zoneAt(S.x,S.y)||{}).id)):0;
    const ln=k.n+' โจมตี '+(v.unit?HOOK.unitLbl(v.unit):v.n)+(ex>0?' และโดนอีก '+ex+' เป้า':'')+' ห่าง '+Math.round(v.d)+' ก้าว';
    /* รอบ 161: ตีผู้เล่น รอผลจริงจากเครื่องผู้ถูกตี (ความเสียหายและเลือดที่เหลือ) แล้วอ่านตามแบบที่เลือก (Shift Z) ไม่ได้ผลใน 1.5 วินาที (เครื่องเขายังเป็นรุ่นเก่า) อ่านข้อความเดิม / ตีสัตว์อสูรหรือผู้ติดตามอ่านข้อความเดิม */
@@ -2004,7 +1986,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
    const src=(m[1]==='P'?'ผู้เล่น '+nm:(m[1]==='p'?'สัตว์อสูร ':'ผู้ติดตาม ')+m[2]+' ของ '+nm),tg=m[3];
    /* รอบที่ 64: คนที่ฆ่าคือเจ้าของหน่วยรบเสมอ บอกว่าถูกใครฆ่า และถ้าบริวารเป็นคนลงมือ บอกว่าโดยศิษย์ ผู้อาวุโส หรือสัตว์อสูรตัวไหนของเขา */
    const urk=m[1]!=='f'?'':(()=>{try{const f=(HOOK.liveAll?HOOK.liveAll():[]).find(q=>q&&q.npc&&String(q.id).split('~')[0]===from&&q.n===m[2]);return f&&f.rk==='e'?'ผู้อาวุโส':'ศิษย์'}catch(e){return 'ศิษย์'}})(),how=m[1]==='P'?'':' โดย'+(m[1]==='p'?'สัตว์อสูร ':urk+'ในสำนัก ')+m[2]+' ของเขา',nmT=ttl(from,nm),kt='ถูก '+nmT+' ฆ่า'+how;PVP.ug=(PVP.ug|0)+1;
-   if(tg===''){if(!(S.hp>0))return;const bf=(buff&&Date.now()<buff)?.5:1;let pr=1;try{const ap=+att.pw||0,mp=window.__MYPW?window.__MYPW():0;if(ap>0&&mp>0)pr=ap/mp}catch(e){}const dm=Math.max(1,Math.round(Math.max(d*100/(100+defn())*bf*(pr<1?Math.max(.005,pr*pr*pr):1),pvpFloor125(d,att,h.s,.01,bf))));/* รอบที่ 57: สัตว์อสูรและผู้ติดตามของคนพลังรบต่ำกว่าตีเบาลงตามสัดส่วนพลังรบ */if(!Number.isFinite(dm))return;
+   if(tg===''){if(!(S.hp>0))return;const bf=(buff&&Date.now()<buff)?.5:1;const dm=pw304In(d,h.s,{step:S.step,def:defn(),bf},0);/* รอบ 304: ศิษย์ ผู้อาวุโส และสัตว์อสูรของผู้เล่นอื่นใช้สูตรเดียวกับผู้เล่นตีผู้เล่น (เดิมสูตรแยก มีขั้นต่ำ 1% ของเลือด) */if(!(dm>=1))return;
     PVP.got++;if(!godOn())S.hp-=dm;medCut183();sfx('hurt');try{if(window.__PTPVP)window.__PTPVP(from,att,dm,src)}catch(e){}try{oppNote(from,nm,att)}catch(e){TRK.err++}
     if(S.hp>0){const k='u'+from;if(!PVP.why[k]||Date.now()-PVP.why[k]>1500){PVP.why[k]=Date.now();say(src+' โจมตีเจ้า '+dm+' เหลือ '+Math.floor(S.hp)+' จาก '+mhp())}return}
     PVP.kby={id:from,t:Date.now()};sendTo(from,{k:1,x:'K|'+String(S.pname||'ผู้ฝึกตน').replace(/\|/g,'').slice(0,20)+'||'+m[2]});
@@ -2034,7 +2016,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
    else if(ia){if(!inArenaAt(att.x,att.y))return}
    else if(inArenaAt(att.x,att.y)||S.pvp!==1||att.pv!==1||noFightAt())return;
    let d184=d,att184=att,h184=h;{const G=window.__PV184;if(G){try{const gr=G.gate('p',from,'',Date.now());if(gr){if(gr==='r')G.reply(from);return}const c=G.cap(d,h,att,'');d184=c.d;att184=c.att;h184=c.h||h}catch(e){G.err++}}}/* รอบ 184: ถังโควตารายผู้ตี และเพดานตามสูตรเกม */if(!ia&&pq!=='')try{window.__AGG&&window.__AGG(from)}catch(e){}/* รอบที่ 63: จำคนที่ทำร้ายเรา (โหมดทีม) */
-   const dm=pvpDmgIn(d184,h184,att184);/* รอบที่ 46: ขั้นหรือพลังห่างกันมาก ผู้ที่ต่ำกว่าโดนหนักจนฟื้นเลือดไม่ทัน */if(!Number.isFinite(dm))return;try{window.__PVPCHK&&window.__PVPCHK(dm,att184,h184)}catch(e){}
+   const dm=pvpDmgIn(d184,h184,att184);/* รอบที่ 46: ขั้นหรือพลังห่างกันมาก ผู้ที่ต่ำกว่าโดนหนักจนฟื้นเลือดไม่ทัน */if(!(dm>=1))return;try{window.__PVPCHK&&window.__PVPCHK(dm,att184,h184)}catch(e){}
    PVP.got++;if(!godOn())S.hp-=dm;medCut183();/* ถูกตีแล้วไม่ตัดเดินอัตโนมัติและไม่ตัดการรวมพลัง */sfx('hurt');try{if(window.__PTPVP)window.__PTPVP(from,att,dm,nm)}catch(e){}
    try{repSend(from,dm);oppNote(from,nm,att)}catch(e){REP.err++}/* รอบ 161 */
    if(S.hp>0)return say(nm+' โจมตีเจ้า '+dm+' เหลือ '+Math.floor(S.hp)+' จาก '+mhp()+(PVP.tip++?'':' ถ้าไม่ต้องการสู้กับผู้เล่น กด Shift F3 เลือกโหมดสันติภาพ (ในดินแดนลับและสงครามสำนักใช้ไม่ได้)'));
@@ -2098,11 +2080,11 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
    const P=(a,d,h,q)=>{try{return typeof POW123==='function'?POW123(a,d,h,q):a+d*2+h/10}catch(e){return a+d*2+h/10}};
    const fA=Math.max(100,pw162Ref(as)),fD=Math.max(100,pw162Ref(ad)),aA=ra[0]*mul,aD=fA*mul,aH=ra[1]*mul,dA=rd[0],dD=fD,dH=rd[1],pwA=P(aA,aD,aH,ra[2]*mul),pwD=P(dA,dD,dH,rd[2]);/* รอบ 162: ป้องกันของบอทเท่าชุดดีที่สุดในร้านของขั้น (เดิม 0.4 เท่าของโจมตี สูงเกินจริงมาก) */
    const me={step:ad,def:dD,mhp:dH,pw:pwD,atk:dA,bf:1};let hp=dH,n=0;SIM.duel++;
-   while(hp>0&&n<400){const d=Math.max(1,Math.round(aA*(.9+Math.random()*.2))),dm=pvpDmgIn(d,{s:as},{pw:pwA},me);if(!Number.isFinite(dm)||dm<1)return{bad:'ความเสียหายผิด '+dm};hp-=dm;n++}
+   while(hp>0&&n<800){const d=Math.max(1,Math.round(aA*(.9+Math.random()*.2))),dm=pvpDmgIn(d,{s:as},{pw:pwA},me);if(!Number.isFinite(dm)||dm<1)return{bad:'ความเสียหายผิด '+dm};hp-=dm;n++}
    return{n,dead:hp<=0}};
   const simBot=k=>{const o=[];for(let i=0;i<(k||2);i++){const s=Math.floor(Math.random()*R.length),eq=simDuel(s,s,1),st=simDuel(s,s,3),wk=simDuel(s,s,.3);SIM.n++;
     [eq,st,wk].forEach(r=>{if(r.bad)o.push('บอทประลองจำลอง ขั้น '+s+': '+r.bad)});if(eq.bad||st.bad||wk.bad)continue;
-    if(!eq.dead)o.push('บอทประลองจำลอง ขั้น '+s+': พลังเท่ากันตี 400 ครั้งยังไม่ตาย ประลองไม่มีวันจบ');
+    if(!eq.dead)o.push('บอทประลองจำลอง ขั้น '+s+': พลังเท่ากันตี 800 ครั้งยังไม่ตาย ประลองไม่มีวันจบ');
     else if(st.n>eq.n*1.25+2)o.push('บอทประลองจำลอง ขั้น '+s+': ผู้ที่แข็งแกร่งกว่า 3 เท่าฆ่าช้ากว่าคนพลังเท่ากัน ('+st.n+' กับ '+eq.n+' ครั้ง)');
     if(eq.dead&&wk.dead&&wk.n<eq.n*.8)o.push('บอทประลองจำลอง ขั้น '+s+': ผู้ที่อ่อนกว่าฆ่าได้เร็วกว่าคนพลังเท่ากัน ('+wk.n+' กับ '+eq.n+' ครั้ง)')}
    if(o.length){SIM.bad++;SIM.last=o[0]}return o};
@@ -2158,7 +2140,7 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
   /* pvpDirection: สุ่ม 20 คู่ (ผู้ตี a เป้า b) ผู้ตีสูงกว่าหรือเท่าต้องได้ตัวคูณ 1.0 ผู้ตีต่ำกว่าต้องไม่เกิน 1.0 และไม่ลดลงเมื่อผู้ตีสูงขึ้น ไม่เพิ่มขึ้นเมื่อเป้าสูงขึ้น (monotonic) */
   const chkPvpDir=mulF=>{const o=[],n=R.length,mul=typeof mulF==='function'?mulF:pvpMul;let bad=0;
    for(let i=0;i<20;i++){const a=Math.floor(Math.random()*n),b=Math.floor(Math.random()*n),m=mul(a,b);
-    if(!Number.isFinite(m)||m<=0||m>1||(a>=b&&m!==1)||(a<b&&m>1)){bad++;continue}
+    if(!Number.isFinite(m)||m<=0||m>16||(a===b&&m!==1)||(a>b&&m<1)||(a<b&&m>1)){bad++;continue}
     if(a+1<n&&mul(a+1,b)<m-1e-12)bad++;
     if(b+1<n&&mul(a,b+1)>m+1e-12)bad++}
    if(bad)o.push('ต่อสู้ผู้เล่น: ตัวคูณส่วนต่างขั้นผิดทิศหรือไม่เป็นลำดับ '+bad+' จุดจาก 20 คู่');

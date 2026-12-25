@@ -4,10 +4,10 @@
 // ใช้: node --no-warnings tools/tests-r209/r287/t_duel287.js index.html    ต้องขึ้นว่า ผ่าน N ข้อ ไม่ผ่าน 0 ข้อ
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const path = require('path'); process.env.IPO_DIR = process.env.IPO_DIR || path.join(__dirname, '..', '..', '..');
-const { mk, wrap, sleep } = require('../r201/lib'), THM = require('../r267/thmode'), fight = require('../../../server/src/fight');
+const { mk, wrap, sleep } = require('../r201/lib'), THM = require('../r267/thmode'), fight = require('../../../server/src/fight'), hitin = require('../../../server/src/hitin');
 const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false; try { v = await f(); } catch (e) { } if (v) return v; if (Date.now() - t > ms) return false; await sleep(150); } };
 (async () => {
-  const H = await mk(process.argv[2] || 'index.html', {}), F = fight.start(H.th, { mode: 2 }), CAP = F.T.cap; let ok = 0, bad = 0;
+  const H = await mk(process.argv[2] || 'index.html', {}), F = fight.start(H.th, { mode: 2 }), HI = hitin.start(H.th, {}), CAP = F.T.cap; let ok = 0, bad = 0;
   const T = (n, c, i) => { if (c) ok++; else bad++; console.log((c ? 'ผ่าน ' : 'ไม่ผ่าน ') + n + (i !== undefined ? ' | ' + JSON.stringify(i).slice(0, 420) : '')); };
   const cB = await H.mkCtx({ userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36', viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   const A = wrap(await H.client('ผู้ตีสองแปดเจ็ด', 's287a@test.x', {})), B = wrap(await H.client('ผู้ถูกตีสองแปดเจ็ด', 's287b@test.x', { ctx: cB })), uid = P => P.ev('HOOK.vc().MP.auth.currentUser.uid'), uA = await uid(A), uB = await uid(B);
@@ -18,8 +18,12 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false;
   const meet = async () => { for (const [P, d] of [[A, 0], [B, 1]]) await P.ev(`(tele(${spot[0] + d},${spot[1]},''),1)`); await until(async () => at(uA) && at(uB) && (await A.ev('(HOOK.liveAll()||[]).some(v=>v&&v.id===' + JSON.stringify(uB) + ')')) && (await B.ev('(HOOK.liveAll()||[]).some(v=>v&&v.id===' + JSON.stringify(uA) + ')')), 15000); };
   const fightKeys = async n => { for (let i = 0; i < n; i++) { if (i % 6 === 0) { await A.ev(ready); await B.ev(ready); } await A.press('1', 160); } await sleep(1200); };
   await A.focus(); await A.ev(ready); await B.ev(ready); await meet();
+  // รอบ 306: เซิร์ฟเวอร์คิดความเสียหายฝั่งคนโดนคู่ไปเงียบๆ (server/src/hitin.js) เทียบกับที่เครื่องคนโดนรายงานจริง  HI.t0 ย้อนไป = เซิร์ฟเวอร์เปิดมานานแล้ว รู้ว่าใครกางเกราะปราณ
+  HI.t0 = Date.now() - 6e5; const hc = () => Object.assign({}, HI.cnt), hw = (x, y) => ['shx', 'low', 'high', 'mid'].reduce((n, k) => n + y[k] - x[k], 0), calm = () => until(() => !HI.hold.length, 9000);
+  await until(() => H.th.store.leaf(['pcard', uB, 'mh']) > 0 && HI.pl.has(uA) && HI.pl.get(uA).pw >= 0, 20000); const h0 = hc();
   let a = c0(); await fightKeys(30); let b = c0(); T('ก1 ตีด้วยปุ่มจริง เซิร์ฟเวอร์เห็นทุกครั้ง ไม่ตัดสินว่าผิดแม้ครั้งเดียว และคนถูกตีเลือดลดจริง', b.hit - a.hit >= 5 && wrong(a, b) === 0 && got.length === b.hit - a.hit && (await B.ev('S.hp')) < (await B.ev('mhp()')), { a, b, got: got.length, hp: await B.ev('S.hp') });
-  THM.lag(H, A.ctx || (A.page && A.page.context()), 300); a = c0(); await fightKeys(18); await sleep(900); b = c0(); T('ก2 คนตีเน็ตช้าไปกลับ 0.6 วินาที ก็ไม่ถูกตัดสินว่าผิด', b.hit - a.hit >= 3 && wrong(a, b) === 0, { a, b }); THM.lag(H, A.ctx || (A.page && A.page.context()), 0);
+  THM.lag(H, A.ctx || (A.page && A.page.context()), 300); a = c0(); await fightKeys(18); await sleep(900); b = c0(); await calm(); const h1 = hc(); T('ก2 คนตีเน็ตช้าไปกลับ 0.6 วินาที ก็ไม่ถูกตัดสินว่าผิด', b.hit - a.hit >= 3 && wrong(a, b) === 0, { a, b }); THM.lag(H, A.ctx || (A.page && A.page.context()), 0);
+  T('ก2ข เซิร์ฟเวอร์คิดความเสียหายฝั่งคนโดนเอง ตรงกับที่เครื่องคนโดนคิดทุกครั้ง ทั้งเน็ตปกติและเน็ตช้า ไม่มีใครถูกนับว่าผิด', h1.rep - h0.rep >= 6 && h1.eq - h0.eq >= 6 && h1.sh === h0.sh && hw(h0, h1) === 0 && ['eq', 'nocard', 'nopw', 'orph'].reduce((n, k) => n + h1[k] - h0[k], 0) === h1.rep - h0.rep, { h0, h1 });
   // รอบ 291 (B291-14): วาร์ปมาเจอกันแล้วตีทันที ขณะที่เครื่องคนตียังรอคำตอบของตำแหน่งครั้งก่อน (MP.busy แบบที่เกิดจริงตอนเน็ตช้า) การตีจึงถึงเซิร์ฟเวอร์ก่อนตำแหน่งใหม่ของคนตี
   { const zr = await A.ev("Z.find(q=>q.id==='rs').r"), X3 = [Math.round(zr[0]) + 8, Math.round(zr[2]) - 8]; a = c0(); for (let k = 0; k < 4; k++) { const x = X3[k % 2]; await A.ev(ready); await B.ev(ready); await until(() => A.ev('!HOOK.vc().MP.busy'), 6000);
       await A.ev(`(()=>{const M=HOOK.vc().MP;M.busy=true;setTimeout(()=>{M.busy=false},1500);tele(${x},${spot[1]},'');return 1})()`); await B.ev(`(tele(${x + 1},${spot[1]},''),1)`); await until(() => A.ev(`(()=>{const v=(HOOK.liveAll()||[]).find(v=>v&&v.id===${JSON.stringify(uB)});return !!v&&Math.abs(v.x-${x + 1})<3})()`), 9000); for (let i = 0; i < 3; i++) await A.press('1', 120); await sleep(2200); }
@@ -34,6 +38,11 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false;
   await A.ev(ready); await B.ev(ready); await meet(); await B.ev("(window.hp287=setInterval(()=>{S.hp=mhp();S.dead=0},20),1)"); await sleep(4000); got.length = 0; a = c0(); const m = await A.mark(); await cheat(80, 1, 0, 25); await sleep(1200); b = c0(); const R = await A.ev('window.chR'), says = (await A.says(m)).join(' ');
   T('ข2 คนโกงรัว 80 ครั้ง โดนเท่าที่กติกาให้ ที่เหลือไม่ถึงคนถูกตี', got.length >= 20 && got.length <= 60 && b.fast - a.fast >= 20 && got.length + b.fast - a.fast === 80 && b.far === a.far, { got: got.length, a, b, R }); await B.ev('(clearInterval(window.hp287),1)'); T('ข3 คนตีได้ยินว่าตีถี่เกินกำหนด ด้วยข้อความเดิมของเกม', /ส่งถี่เกินกำหนด/.test(says), says.slice(0, 200));
   await A.ev(ready); await B.ev(ready); await meet(); await sleep(3000); a = c0(); await fightKeys(12); b = c0(); T('ข4 เลิกโกงแล้วตีได้ตามปกติทันที ไม่มีใครถูกล็อก', b.hit - a.hit >= 2 && wrong(a, b) === 0, { a, b });
-  const er = [A, B].map(P => P.errors.filter(e => !/404|อสูรเดินเตร่/.test(e))); T('ค1 ไม่มีข้อผิดพลาดในคอนโซล ผู้ตัดสินไม่ผิดพลาดเอง', er.every(x => !x.length) && F.err === 0, { er: er.map(x => x.slice(0, 2)), e: F.lastE });
+  // รอบ 306 ง: เกราะปราณ ตั้งค่าเกราะเองโดยไม่ได้กาง (เซิร์ฟเวอร์ต้องเห็นว่าไม่ได้กาง) แล้วใช้ยันต์โล่ปราณจริง (เซิร์ฟเวอร์ต้องเห็นว่ากางและคิดลดครึ่งตรงกัน)
+  { await calm(); const s0 = hc(); await B.ev('(buff=Date.now()+60000,1)'); await fightKeys(12); await calm(); const s1 = hc(); await B.ev('(buff=0,1)');
+    T('ง1 เครื่องคนโดนลดความเสียหายครึ่งหนึ่งทั้งที่ไม่ได้กางเกราะปราณ เซิร์ฟเวอร์นับได้ทุกครั้ง', s1.sh - s0.sh >= 2 && s1.shx - s0.shx === s1.sh - s0.sh && s1.shok === s0.shok && s1.eq === s0.eq, { s0, s1 });
+    await A.ev(ready); await B.ev(ready); await meet(); await sleep(1500); const s2 = hc(), used = await B.ev("(()=>{itx('gm',()=>add('tl_ward1',1));useItem('tl_ward1');return buff>Date.now()})()"); const sawT = await until(() => (HI.sh.get(uB) || 0) > Date.now(), 8000); await fightKeys(12); await calm(); const s3 = hc();
+    T('ง2 คนโดนใช้ยันต์โล่ปราณจริง เซิร์ฟเวอร์เห็นว่ากาง และคิดลดครึ่งตรงกับเครื่องคนโดนทุกครั้ง', used === true && !!sawT && s3.sh - s2.sh >= 2 && s3.shok - s2.shok === s3.sh - s2.sh && hw(s2, s3) === 0, { used, sawT: !!sawT, s2, s3 }); await B.ev('(buff=0,1)'); }
+  const er = [A, B].map(P => P.errors.filter(e => !/404|อสูรเดินเตร่/.test(e))); T('ค1 ไม่มีข้อผิดพลาดในคอนโซล ผู้ตัดสินไม่ผิดพลาดเอง', er.every(x => !x.length) && F.err === 0 && HI.err === 0, { er: er.map(x => x.slice(0, 2)), e: F.lastE, h: HI.lastE });
   console.log('== รอบ 287 เซิร์ฟเวอร์ตัดสินการต่อสู้: ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
