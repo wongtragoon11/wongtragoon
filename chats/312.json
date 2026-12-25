@@ -65,28 +65,9 @@
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/tests-r209/r312/t_gear312.js",
-  "server/rules/fight-tables.json",
-  "server/rules/pvp-in-vectors.json",
-  "server/rules/pvp-in.js",
-  "server/src/card.js",
-  "server/src/fight.js",
-  "server/src/hitin.js",
-  "server/src/power.js",
-  "server/src/tally.js",
-  "server/test/t_card317.js",
-  "server/test/t_hitin306.js",
-  "src/game/combat-system.js",
-  "src/game/game-core.js",
-  "src/game/item-economy-system.js",
-  "src/game/sect-npc-system.js",
-  "src/game/ui-manager.js",
-  "src/game/world-system.js",
-  "tools/fight-tables.js",
-  "tools/tests-r209/r287/t_duel287.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798184211484,
+ "t": 1798184585008,
  "branch": "round312",
- "sha": "1051a73616bf"
+ "sha": "2549abf1dbce"
 }
