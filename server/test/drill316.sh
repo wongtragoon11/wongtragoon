@@ -4,7 +4,7 @@
 set -u; H="$(cd "$(dirname "${BASH_SOURCE[0]}")/../deploy" && pwd)"; export TH_SSH_HOST=127.0.0.1 TH_SSH_PORT=2222 DOOR_KNOWN="$HOME/vm/known" TH_SSH_PASSWORD=Drill-Only-316 SSHPASS=Drill-Only-316 BACKUP_PASSWORD=Drill-Backup-316 GAP=1; P=0; F=0
 if [ "$(ssh vm 'grep -c "tls internal" /etc/caddy/Caddyfile' 2>/dev/null)" != 1 ]; then echo "ไม่ใช่เครื่องซ้อม ไม่ทำ"; exit 2; fi
 ok() { if [ "$1" = "$2" ]; then P=$((P + 1)); echo "ผ่าน $3"; else F=$((F + 1)); echo "FAIL $3 ได้ $(tr '\n' ' ' <<< "$1" | cut -c1-500) ต้องการ $2"; fi; }
-D() { bash "$H/door-do.sh" "$@" 2>&1; }
+D() { echo "== $*" >> /tmp/do.log; bash "$H/door-do.sh" "$@" 2>&1 | tee -a /tmp/do.log; } # ผลเต็มของทุกคำสั่งพิมพ์ท้ายงานเมื่อมีข้อไม่ผ่าน
 way() { ssh -F /dev/null -p 2222 -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=none -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o LogLevel=ERROR root@127.0.0.1 true 2>&1 | sed -n 's/.*Permission denied (\([a-z,-]*\)).*/\1/p'; }
 pw() { if sshpass -e ssh -F /dev/null -p 2222 -o PubkeyAuthentication=no -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o LogLevel=ERROR root@127.0.0.1 true 2>/dev/null; then echo เข้าได้; else echo เข้าไม่ได้; fi; }
 adm() { ssh vm 'sed -n "s/.*\"adm\":\([-0-9]*\).*/\1/p" /run/ipo-keeper/state.json'; }; waitadm() { local i v=""; for i in $(seq 1 40); do v="$(adm)"; [ "$v" != "$1" ] || break; sleep 2; done; echo "$v"; }
@@ -48,4 +48,4 @@ B="$(systemctl show ipo-thai caddy ipo-keeper -p MainPID --value | tr '\n' ' ')"
 L
 O="$(ssh vm 'bash -s' < /tmp/load.sh | tail -n 1)"; IFS='|' read -r R C S WW N X <<< "$O"; ok "$(grep -c '^ผ่าน' <<< "$R") $C $S $X" "1 0 เดิม 0" "ต1 ลงอัปเดตจริงและแพ็กเกจใหญ่ 17 ตัวทับ เกม ทางเข้าเว็บ ผู้เฝ้าเครื่องไม่ถูกเริ่มใหม่ เกมตอบครบทุกครั้ง ($R)"; ok "$([ "${WW:-99999}" -lt 1500 ] && echo ลื่น)" ลื่น "ต2 ระหว่างลง เกมตอบช้าสุด $WW มิลลิวินาที จาก $N ครั้ง"
 ssh vm 'rm -f /etc/apt/apt.conf.d/99ipo-auto; systemctl disable -q --now apt-daily-upgrade.timer; systemctl restart ipo-keeper'; for _ in $(seq 1 40); do V="$(pat)"; [ "$V" != 2 ] || break; sleep 2; done; ok "$V $(ssh vm 'systemctl is-enabled apt-daily-upgrade.timer; apt-config dump | grep -c "Unattended-Upgrade \"1\""' | tr '\n' ' ')" "2 enabled 1 " "ต3 ตัวอัปเดตถูกปิด ผู้เฝ้าเครื่องเปิดคืนเอง"; ok "$(D check | grep -c '^ผ่าน')" 2 "ต4 ลงอัปเดตแล้วทางเข้าของผู้ดูแลยังเหมือนเดิม"
-echo "รายละเอียดที่ look อ่านได้ $(bash "$H/door-ssh.sh" 'bash -s look' < "$H/door.sh" | wc -l) บรรทัด"; echo "ทางเข้าของผู้ดูแล ผ่าน $P ไม่ผ่าน $F"; [ "$F" = 0 ]
+echo "รายละเอียดที่ look อ่านได้ $(bash "$H/door-ssh.sh" 'bash -s look' < "$H/door.sh" | wc -l) บรรทัด"; echo "ทางเข้าของผู้ดูแล ผ่าน $P ไม่ผ่าน $F"; [ "$F" = 0 ] || { sed -E "s/AAAA[^ ]*/KEY/g" /tmp/do.log | cut -c1-300 | sed "s/^/  | /"; exit 1; }
