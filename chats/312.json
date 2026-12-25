@@ -9,7 +9,7 @@
   "server/src/gear.js",
   "server/src/server.js",
   "server/src/watch.js",
-  "server/test/t_gear312.js",
+  "server/test/t_gearsrv312.js",
   "server/test/t_jadesrv294.js",
   "src/game/audio-engine.js",
   "src/game/festival-system.js",
@@ -71,9 +71,9 @@
   "tools/tests-r209/build312/snd/r_jgswb_2.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
   "tools/tests-r209/r267/thmode.js",
-  "server/test/t_gearsrv312.js"
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798171996617,
+ "t": 1798172125735,
  "branch": "round312",
- "sha": "6a5d6375c0a0"
+ "sha": "90464b722643"
 }
