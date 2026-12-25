@@ -6,9 +6,10 @@
 const DEF = 120;
 // รหัสของด่าน = ไฟล์ชุดทดสอบ (ไฟล์เดียวใช้สองด่านได้ ด่านหลังต่อท้ายด้วยเลขครั้ง)
 function keys(steps) { const seen = {}; return steps.map(s => { const f = s[1].find(x => /\.js$/.test(x)) || s[1].join(' '); seen[f] = (seen[f] || 0) + 1; return seen[f] > 1 ? f + '#' + seen[f] : f; }); }
-function split(steps, n, times) {
+// skip ลำดับด่านที่ใช้ผลเดิมได้ (รอบ 315 gate-same.js) ไม่แบ่งให้เครื่องไหน
+function split(steps, n, times, skip) {
   const K = keys(steps), T = times || {}, L = [];
-  for (let i = 0; i < steps.length - 1; i++) L.push([i, T[K[i]] > 0 ? T[K[i]] : DEF]);
+  for (let i = 0; i < steps.length - 1; i++) if (!skip || !skip.has(i)) L.push([i, T[K[i]] > 0 ? T[K[i]] : DEF]);
   L.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
   const P = Array.from({ length: n }, () => ({ sec: 0, ix: [] }));
   for (const [i, w] of L) { let m = 0; for (let k = 1; k < n; k++) if (P[k].sec < P[m].sec) m = k; P[m].sec += w; P[m].ix.push(i); }

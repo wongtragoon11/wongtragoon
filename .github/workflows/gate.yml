@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           sudo mkdir -p /home/claude /opt/npm-tools && sudo chown "$USER" /home/claude /opt/npm-tools
           ln -s "$GITHUB_WORKSPACE" /home/claude/wongtragoon
-          node tools/gate.js --part ${{ matrix.part }}/16 --list | tee "$RUNNER_TEMP/list.txt"
+          node tools/gate.js --part ${{ matrix.part }}/16 --from "$GITHUB_REF_NAME" --list | tee "$RUNNER_TEMP/list.txt"
           npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0 acorn@8.18.0
           if grep -Eq 'r236/|precheck|t_items284' "$RUNNER_TEMP/list.txt"; then npm i --prefix tools/tests-r209/r236 --no-audit --no-fund --no-package-lock --loglevel=error; fi
           # ffmpeg จาก npm ไม่ใช้ apt: apt เคยค้าง 2090 วินาทีในงาน 6c8b2d6 (แชตรอบ 277 พบและลองแล้ว 24 ธ.ค. 2569 12:45 B279-04)
@@ -44,7 +44,7 @@ jobs:
           google-chrome --version; node --version; nproc; date
           git status --short | head
       - name: รันด่านส่วนนี้
-        run: mkdir -p "$RUNNER_TEMP/out" && node tools/gate.js --part ${{ matrix.part }}/16 --json "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
+        run: mkdir -p "$RUNNER_TEMP/out" && node tools/gate.js --part ${{ matrix.part }}/16 --from "$GITHUB_REF_NAME" --json "$RUNNER_TEMP/out/part-${{ matrix.part }}.json"
       - name: ส่งผลขึ้นสาขา gate-results
         if: always()
         env:
