@@ -35,21 +35,22 @@ LIST = [
  ('r_mwtycon_1', '160684', 'Fast Traffic on the Highway', 'antique98', 'CC0', 'ลูปล้อรถบนถนนคอนกรีตและถนนแห้ง', 1.0, 6.6, 120, .02, .02, (.7, 6.5, .6), 0),
  ('r_mwtywet_1', '396489', 'Cars driving on a wet road (2).MP3', 'macdaddyno1', 'CC0', 'ลูปล้อรถบนถนนเปียก', 2.0, 6.6, 150, .02, .02, (.7, 6.5, .6), 0),
  ('r_mwtygvl_1', '97605', 'gravel drive.wav', 'cognito perceptu', 'CC0', 'ลูปล้อรถบดกรวด', 4.0, 6.6, 150, .02, .02, (.7, 6.5, .6), 0),
- ('r_mwtystn_1', '103326', 'mini truck on cobbled road210810.mp3', 'miastodzwiekow', 'BY3', 'ลูปล้อรถบนพื้นปูหิน', 5.0, 5.6, 150, .02, .02, (.7, 5.5, .6), 0),
- ('r_mwtydrt_1', '218301', 'Bike tire on dirt road.wav', 'SpliceSound', 'CC0', 'ลูปล้อบนทางดิน', 5.0, 6.6, 200, .02, .02, (.7, 6.5, .6), 1),
- ('r_mwtygra_1', '140776', 'Grass sounds', 'RyanPounders12', 'CC0', 'ลูปหญ้าถูกล้อรถบดและเสียดใต้ท้องรถ', 3.0, 5.6, 250, .02, .02, (.7, 5.5, .6), 1),
- ('r_mwtymud_1', '336847', 'Car_Driveby_Ford Fiesta_Puddles-Mud-Gravel.wav', 'omnisounddesign', 'BY3', 'ลูปล้อรถลุยโคลนและน้ำตื้น', 6.3, 5.4, 280, .02, .02, (.7, 5.3, .6), 1),
+ ('r_mwtystn_1', '103326', 'mini truck on cobbled road210810.mp3', 'miastodzwiekow', 'BY3', 'ลูปล้อรถบนพื้นปูหิน', 8.4, 5.6, 150, .02, .02, (.7, 5.5, .6), .2),
+ ('r_mwtydrt_1', '218301', 'Bike tire on dirt road.wav', 'SpliceSound', 'CC0', 'ลูปล้อบนทางดิน', 5.0, 6.6, 200, .02, .02, (.7, 6.5, .6), .3),
+ # หญ้าใช้วินาทีที่ 3 ถึง 8.6 เท่านั้น ช่วงที่ 16 เรียบกว่าแต่มีเสียงหมาเห่า (ฟังเจอตอนรอบ 334)
+ ('r_mwtygra_1', '140776', 'Grass sounds', 'RyanPounders12', 'CC0', 'ลูปหญ้าถูกล้อรถบดและเสียดใต้ท้องรถ', 3.0, 5.6, 250, .02, .02, (.7, 5.5, .6), .15),
+ ('r_mwtymud_1', '336847', 'Car_Driveby_Ford Fiesta_Puddles-Mud-Gravel.wav', 'omnisounddesign', 'BY3', 'ลูปล้อรถลุยโคลนและน้ำตื้น', 6.3, 5.4, 280, .02, .02, (.7, 5.3, .6), .3),
  ('r_mwtypud_1', '115364', 'splash.wav', 'tm1000', 'BY3', 'ล้อรถลงแอ่งน้ำ น้ำกระจาย', .13, 1.05, 120, .004, .35, None, 0),
  ('r_mwtypud_2', '336847', 'Car_Driveby_Ford Fiesta_Puddles-Mud-Gravel.wav', 'omnisounddesign', 'BY3', 'ล้อรถลงแอ่งน้ำตื้น', 8.0, 1.0, 280, .03, .4, None, 0),
  ('r_mwtysus_1', '50910', 'In Car Driving.aif', 'RutgerMuller', 'CC0', 'โช้ครถยุบตอนล้อข้ามพื้นต่างระดับ ฟังจากในรถ', 34.8, .55, 70, .01, .3, None, 0),
 ]
 db = lambda q: 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-12); PH = butter(4, 300, 'hp', fs=SR, output='sos'); ph = lambda q: db(sosfilt(PH, q))
-def level(x):  # ความดังช้าๆ (หน้าต่างครึ่งวินาที) ให้เท่ากัน ไม่แตะจังหวะเสียงสั้นๆ
-    n = int(.5 * SR); p = np.convolve(np.pad(x ** 2, (n, n), 'reflect'), np.hanning(2 * n) / np.hanning(2 * n).sum(), 'same')[n:-n]; e = np.sqrt(p) + 1e-6; return x * np.clip(np.median(e) / e, .35, 2.8)
+def level(x, w):  # ความดังช้าๆ (หน้าต่าง w วินาที) ให้เท่ากัน ไม่แตะจังหวะเสียงสั้นๆ ลูปที่แกว่งมากฟังเป็นรอบซ้ำ (336 วัดพบหญ้าแกว่ง 16 dB)
+    n = int(w * SR); p = np.convolve(np.pad(x ** 2, (n, n), 'reflect'), np.hanning(2 * n) / np.hanning(2 * n).sum(), 'same')[n:-n]; e = np.sqrt(p) + 1e-6; return x * np.clip(np.median(e) / e, .35, 2.8)
 META = {}; CRED = {}
 for name, sid, title, by, lic, use, a, d, hp, f0, f1, lp, lv in LIST:
     p = os.path.join(SRC, sid + '.wav'); x = dec(p, a, d, hp); l9 = None; note = ''
-    if lv: x = level(x); note += ' ปรับความดังช้าๆ ให้เท่ากันตลอดช่วง'
+    if lv: x = level(x, lv); note += ' ปรับความดังช้าๆ ให้เท่ากันตลอดช่วง'
     if lp:
         A, B, cf = lp; x = loop_in(x, A, B, cf); x = np.concatenate([x[:int(B * SR)], x[int(A * SR):int((A + PAD) * SR)]]); l9 = [round(A, 5), round(B, 5)]; note += ' ทำลูปเฟดไขว้ในไฟล์เดียวกัน %.1f วินาที' % cf; x[:int(f0 * SR)] *= np.linspace(0, 1, int(f0 * SR))
     else: x = fade(x, f0, f1)
