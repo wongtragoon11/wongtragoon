@@ -34,6 +34,9 @@ const SPOT = [['v', 253, 250], ['re', 440, 250], ['tf', 2416, 513], ['tw', 3356,
   /* A ขึ้นนั่งที่คนขับด้วยปุ่มจริง: รถจอดที่ช่องนั้น เดินมาที่ประตู กด Enter (แถวรถของ A บอกทันทีว่าเจ้าของนั่งอยู่ เพื่อนขึ้นได้เลย) */
   const sit = async (x, y, h) => { if (await A.ev(`${CR}.C.on`)) { await playMode(A); await key(A, 'Escape', 900) } await at(A, x + 6, y + 6); await put(x, y, h || 0, 0, 0); await sleep(300); const d = await A.ev(`${CR}.doorCell()`); if (d) await at(A, d[0], d[1]); await key(A, 'Enter', 900); return until(A, `${CR}.C.on===1`, 5000) };
   const calm = P => P.ev("(()=>{try{S.hp=mhp()}catch(e){}return 1})()");/* อสูรในแผนที่เปิดตีผู้เล่นใหม่ได้ระหว่างรอ ชุดนี้ไม่ได้ทดสอบการต่อสู้ */
+  /* จดเมื่อผู้โดยสารไม่อยู่ที่ตำแหน่งรถนานเกิน 0.7 วินาที พร้อมสภาพตอนนั้น (ลองซ้ำบนเครื่องของ GitHub 25 ธ.ค. 2569 ตัวตรวจ ผู้โดยสารอยู่ที่ตำแหน่งรถ ฟ้อง 2 จาก 10 เครื่อง) */
+  const HN = [], hunt = P => P.ev(`(()=>{if(window.__HN)return 1;window.__HN=[];let t9=0;setInterval(()=>{const R=${CR}.RD,o=${CR}.RN.cars.get(R.o);if(R.on&&Math.max(Math.abs(S.x-R.x),Math.abs(S.y-R.y))>1){if(!t9)t9=Date.now();else if(Date.now()-t9>700&&window.__HN.length<8){window.__HN.push({ms:Date.now()-t9,S:[S.x,S.y],R:[R.x,R.y,R.sx,R.sy],o:o?o.s+':'+o.x+':'+o.y:'ไม่มี',miss:R.miss?Date.now()-R.miss:0,since:Date.now()-R.since,hp:S.hp,mode,busy:${CR}.owBusy()||'',cut:R.cutN,rst:R.restN|0});t9=Date.now()}}else t9=0},60);return 1})()`), hget = async P => { const h = await P.ev('window.__HN||[]'); if (Array.isArray(h) && h.length) HN.push([P.name, h]) };
+  for (const P of [B, C]) await hunt(P);
   await sleep(1500);
 
   // ---------- ก เสียงชนรถ ----------
@@ -60,7 +63,7 @@ const SPOT = [['v', 253, 250], ['re', 440, 250], ['tf', 2416, 513], ['tw', 3356,
   await playMode(C); const pc = await side(C); let t0 = await A.mark(); await key(C, 'Enter', 600); const mC = await C.st(), yC = await hr(C, () => pick(C, /^ขึ้นรถ/), 1200), rC = await rd(C), aC = await C.ev("window.__AT.slice(-4)");
   const paxC = await until(A, `${CR}.PAX.L.length===1`, 10000), yA = (await A.says(t0)).map(String);
   T('ค1 C ไม่เคยเข้าโลกปัจจุบัน ยืนข้างรถกด Enter ขึ้นรถเป็นผู้โดยสารได้ คนขับรู้ว่าใครขึ้น เสียงประตูดังที่รถคันนั้น', !st0.mw && st0.rn && st0.rw && !!pc && mC.mode === 'menu' && rC.on === 1 && rC.o === ua && !rC.mw && paxC && yA.some(t => t.includes(NC)) && aC.some(q => /^r_mwcd|^r_/.test(q[0]) && q[3]), { st0, pc, mC, yC, rC, aC, paxC, yA: yA.slice(-3) });
-  await playMode(B); const pb = await side(B); await B.ev('(render(),1)'); await sleep(900); const mb0 = await mobs(), b1 = await tap(/^ขึ้น.*เป็นผู้โดยสาร/), b2 = await tap(/^ขึ้นรถ/); await until(B, `${CR}.RD.on===1`, 6000); const rB = await rd(B), RIDE = J(H.hub.getAt('mapchat/mwride/' + ub) || '').length, paxB = await until(A, `${CR}.PAX.L.length===2`, 10000); await sleep(1800); const mb1 = await mobs();
+  await playMode(B); const pb = await side(B); await B.ev('(render(),1)'); await sleep(900); const mb0 = await mobs(), b1 = await tap(/^ขึ้น.*เป็นผู้โดยสาร/), b2 = await tap(/^ขึ้นรถ/); await until(B, `${CR}.RD.on===1`, 6000); const rB = await rd(B), paxB = await until(A, `${CR}.PAX.L.length===2`, 10000), RIDE = Buffer.byteLength(J(H.hub.getAt('mapchat/mwride/' + ub) || '')); await sleep(1800); const mb1 = await mobs();
   T('ค2 B บนโทรศัพท์แตะปุ่ม ขึ้นรถ แล้วเลือกขึ้นรถ ได้นั่งคนละเบาะกับ C ปุ่มของผู้โดยสารขึ้นครบ (ฟังว่าอยู่ที่ไหน กระจก ในรถมีใคร ลงจากรถ)', !!pb && !!b1 && !!b2 && rB.on === 1 && rB.seat !== rC.seat && paxB && [/^ฟังว่าอยู่ที่ไหน/, /^เปิดกระจก/, /^ฟังว่าในรถมีใคร/, /^ลงจากรถ/].every(re => mb1.some(t => re.test(t))), { pb, b1, b2, rB, seat, mb0: mb0.slice(0, 12), mb1: mb1.slice(0, 16) });
 
   // ---------- ง นั่งไปด้วยกัน ----------
@@ -95,7 +98,7 @@ const SPOT = [['v', 253, 250], ['re', 440, 250], ['tf', 2416, 513], ['tw', 3356,
   T('ฉ1 โทรศัพท์แตะลงจากรถได้ คนขับขับข้ามเส้นเขตที่ขั้นพลังของ B ยังไม่ถึง B ลงจากรถเองที่ฝั่งเดิมก่อนถึงเส้น เกมบอกเหตุผล C ที่เข้าได้นั่งต่อไปด้วย', !!bx && offB && pre[0].on === 1 && pre[1].on === 1 && pA[2] === 'fb' && outB && lB.z === 'rs' && lB.y >= 490 && lB.y <= 500 && yB.some(t => new RegExp('^ขั้นพลังยังไม่ถึง' + 'ป่าหมูป่าชายหมู่บ้านใต้' + ' ลงจากรถแล้ว').test(t)) && lC.on === 1 && lC.z === 'fb', { bx, offB, pre, pA, outB, lB, lC, yB: yB.slice(-4) });
 
   // ---------- ช หลุดแล้วกลับที่นั่ง ----------
-  await calm(C); await calm(A); await sleep(3000); const pC = await A.ev(`[${CR}.C.x,${CR}.C.y]`), cSeat = (await rd(C)).seat; await C.reload(); await C.ev('(window.__NEWACC=false,1)'); const bk = await until(C, `${CR}.RD.on===1`, 25000); await sleep(600); const rc2 = await rd(C), cb2 = await cab(C);
+  await calm(C); await calm(A); await sleep(3000); const pC = await A.ev(`[${CR}.C.x,${CR}.C.y]`), cSeat = (await rd(C)).seat; await hget(C); await C.reload(); await C.ev('(window.__NEWACC=false,1)'); await hunt(C); const bk = await until(C, `${CR}.RD.on===1`, 25000); await sleep(600); const rc2 = await rd(C), cb2 = await cab(C);
   T('ช1 C ปิดแล้วเปิดเกมใหม่ตอนนั่งอยู่ในรถในโลกผู้ฝึกตน กลับมานั่งเบาะเดิม อยู่ในห้องโดยสารเหมือนเดิม', bk && rc2.seat === cSeat && !rc2.mw && Math.max(Math.abs(rc2.x - pC[0]), Math.abs(rc2.y - pC[1])) <= 1 && cb2.on === 1, { bk, cSeat, rc2, pC, cb2 });
   await playMode(C); await key(C, 'Escape', 1200); await until(A, `${CR}.PAX.L.length===0`, 9000); await sit(vx, vy);
 
@@ -111,8 +114,9 @@ const SPOT = [['v', 253, 250], ['re', 440, 250], ['tf', 2416, 513], ['tw', 3356,
   T('ฌ1 ตัวกัน 3 ตัวของรอบนี้ (ฟังรถและผู้โดยสารทุกโลก เสียงชนรถ เพลงจากรถใน F6) แกล้งทำพังแล้วฟ้อง ซ่อมเอง แล้วเงียบ ซ่อมแล้วเสียงชนรถถูกจริง', g1 && g2 && g3 && bmp.ok, { GD, bmp });
 
   // ---------- ญ ตัวตรวจ ----------
+  for (const P of [B, C]) await hget(P);
   const HL = []; for (const P of ALL3) { await playMode(P); await until(P, "window.__MW.run('all').length===0", 9000); const r = await rules(P), c = (await chk(P)).filter(t => !/ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(t))), e = P.errs(/ช่องการชน ตัวหาเส้นทาง พื้น|หมวดเสียงของเมนูตั้งค่า F6 มีเพลงจากรถ/);/* กรองเฉพาะสองข้อความที่ฟ้องเพราะข้อ ฌ1 ถอดของนั้นเอง */ HL.push({ n: P.name, bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
-  T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล ข้อความที่เกมพูดไม่มีคำเสีย', HL.every(h => h.ok) && badSay(HEARD).length === 0 && off9, { HL, bad: badSay(HEARD).slice(0, 4), off9 });
+  T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล ข้อความที่เกมพูดไม่มีคำเสีย', HL.every(h => h.ok) && badSay(HEARD).length === 0 && off9, { HL: HL.filter(h => !h.ok), HN, bad: badSay(HEARD).slice(0, 4), off9 });
   if (RIDE) console.log('วัดได้ แถวผู้โดยสาร ' + RIDE + ' ไบต์ เขียนตลอดชุด ' + H.hub.wlog.filter(w => /^mapchat\/mwride\//.test(w[1])).length + ' ครั้ง');
   await H.close(); done('r324');
 })().catch(e => { console.error('ERR', e); process.exit(1) });
