@@ -6,6 +6,8 @@
 const { OBJ } = require('./rules');
 
 const mk = () => Object.create(null);
+// ทุกแถวบนดิสก์เป็น JSON ที่โปรแกรมเขียนเอง อ่านแล้วไม่ใช่ JSON เท่ากับไฟล์เสีย บอกด้วยรหัส 11 แบบเดียวกับ SQLite ให้ผู้เฝ้าเครื่องกู้ (รอบ 309)
+const rowV = s => { try { return JSON.parse(s); } catch (e) { e.errcode = 11; throw e; } };
 const isEmpty = o => { for (const _ in o) return false; return true; };
 
 class MemStore {
@@ -35,7 +37,13 @@ class MemStore {
 class SqlStore {
   constructor(file) { this.file = file; this.open(); }
   // เปิดใหม่เมื่อฐานข้อมูลใช้ไม่ได้ (ตัวซ่อม db_open รอบ 278) ข้อมูลบนดิสก์ไม่ถูกแตะ
-  reopen() { try { this.db.close(); } catch (e) { } this.open(); }
+  reopen() { try { this.db.close(); } catch (e) { } this.open(); if (this.ckW) this.db.exec('PRAGMA wal_autocheckpoint=0'); }
+  // รอบ 309 (B309-12): เธรดแยก store-ck.js เป็นคนรอดิสก์ เธรดหลักเลิกย้ายไฟล์พักเองเมื่อเธรดแยกทำสำเร็จครั้งแรกแล้วเท่านั้น เธรดแยกหยุดเมื่อไรกลับไปทำเองแบบเดิมทันที ไฟล์พักจึงไม่มีทางบวมไม่จบ
+  ckOn(every) {
+    this.ckOff(); const W = require('worker_threads').Worker; this.ckEv = every || this.ckEv || 10000; this.ckT = Date.now(); this.ckMs = 0;
+    try { const w = new W(require('path').join(__dirname, 'store-ck.js'), { workerData: { f: this.file, every: this.ckEv }, resourceLimits: { maxOldGenerationSizeMb: 32 } }), gone = () => { if (this.ckW === w) this.ckOff(); }; w.on('message', m => { if (this.ckW !== w || m.err) return; this.ckT = Date.now(); this.ckMs = Math.max(this.ckMs, m.ms); if (!this.ckOk) { this.ckOk = 1; try { this.db.exec('PRAGMA wal_autocheckpoint=0'); } catch (e) { } } }); w.on('error', gone); w.on('exit', gone); w.unref(); this.ckW = w; } catch (e) { }
+  }
+  ckOff() { const w = this.ckW; this.ckW = null; this.ckOk = 0; try { this.db.exec('PRAGMA wal_autocheckpoint=1000'); } catch (e) { } if (w) try { w.terminate(); } catch (e) { } }
   open() {
     const { DatabaseSync } = require('node:sqlite'), file = this.file;
     this.db = new DatabaseSync(file); this.lc = new Map(['ban', 'admins', 'saves'].map(t => [t, new Map()]));
@@ -67,16 +75,16 @@ class SqlStore {
   leafQ(path) {
     if (!path.length) return this.q.anyAll.get() ? OBJ : null;
     const k = path.join('/'), r = this.q.one.get(k);
-    if (r) return JSON.parse(r.v);
+    if (r) return rowV(r.v);
     return this.q.any.get(k + '/', k + '0') ? OBJ : null;
   }
   get(path) {
     let rows, cut;
     if (!path.length) { rows = this.q.all.all(); cut = 0; }
-    else { const k = path.join('/'), r = this.q.one.get(k); if (r) return JSON.parse(r.v); rows = this.q.range.all(k + '/', k + '0'); cut = k.length + 1; }
+    else { const k = path.join('/'), r = this.q.one.get(k); if (r) return rowV(r.v); rows = this.q.range.all(k + '/', k + '0'); cut = k.length + 1; }
     if (!rows.length) return null;
     const out = mk();
-    for (const r of rows) { const ks = r.k.slice(cut).split('/'); let n = out; for (let i = 0; i < ks.length - 1; i++) n = n[ks[i]] || (n[ks[i]] = mk()); n[ks[ks.length - 1]] = JSON.parse(r.v); }
+    for (const r of rows) { const ks = r.k.slice(cut).split('/'); let n = out; for (let i = 0; i < ks.length - 1; i++) n = n[ks[i]] || (n[ks[i]] = mk()); n[ks[ks.length - 1]] = rowV(r.v); }
     return out;
   }
   keys(path) {
@@ -104,7 +112,7 @@ class SqlStore {
   }
   count() { return this.q.count.get().n; }
   backup(file) { this.db.exec("VACUUM INTO '" + String(file).replace(/'/g, "''") + "'"); }
-  close() { try { this.db.close(); } catch (e) { } }
+  close() { if (this.ckW) this.ckOff(); try { this.db.close(); } catch (e) { } }
 }
 
 // อายุของช่องย่อยที่เก็บข้ามการเริ่มใหม่ (วัน) เก่ากว่านี้ไม่มีใครใช้แล้ว ลบตอนเปิดบริการ: ราชันอสูรของวัน 3 วัน ผลค้นเพลงที่ใช้ร่วมกัน 30 วัน (ค่าเดียวกับ STTL ในเกม) ช่องอื่นเช่นยอดขายของร้านไม่ลบ

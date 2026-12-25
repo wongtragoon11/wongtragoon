@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบทางเข้าของบอททดสอบภาระ (รอบ 276 server/src/crowd.js) ใช้โปรแกรมเซิร์ฟเวอร์ตัวจริง กฎฐานข้อมูลจริง เก็บลงดิสก์จริง สั่งด้วยไฟล์คำสั่งแบบเดียวกับเครื่องจริง
-// ใช้: node --no-warnings server/test/t_crowd276.js   ต้องขึ้น ผ่าน 32 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_crowd276.js   ต้องขึ้น ผ่าน 33 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer, pushId } = require('../src/server'), crowd = require('../src/crowd'), inbox = require('../src/inbox'), watch = require('../src/watch'), WebSocket = require('../vendor/ws'), { ownerUid } = require('../deploy/fb-announce.js');
 const ROOT = path.join(__dirname, '..', '..'), RF = path.join(ROOT, 'firebase.rules'), OWNER = ownerUid(RF), { tokenOf, uidOf, OUT, WORD } = crowd, TOPS = watch.fromRules(RF).tops, sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -72,5 +72,6 @@ function conn(port, tok) {
   const z = await conn(port, tokenOf(key, 1)); ok(z.auth.e === 'auth_invalid', 'จ6 ปิดแล้วบัตรเดิมใช้ไม่ได้', z.auth); z.ws.terminate(); const o4 = await cmd({ id: 'run-3', op: 'open', n: 5, min: 5 }), D = await conn(port, tokenOf(Buffer.from(o4.key, 'hex'), 1)); w.p.exp = Date.now() + 100; ok(o4.key !== o1.key && await until(() => D.code === OUT && !w.p, 4000) && w.why === 'ครบเวลา', 'จ7 เปิดรอบใหม่ได้กุญแจใหม่ ครบเวลาแล้วปิดเอง', [D.code, w.why]);
   const st = await until(() => !w.cleaning && w.count().then(n => n === 0), 5000), r = await L.rq({ o: 'get', p: 'online' }); ok(st && !r.e, 'จ8 ผู้เล่นจริงไม่ถูกตัดตลอดการทดสอบ', r);
   w.stop(); I.stop(); T.stop(); L.ws.terminate(); await S.close(); fs.rmSync(dir, { recursive: true, force: true });
+  { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')), st = { store: { get: p => p[0] === 'worldchat' ? { u1: { n: 'ก', m: 'ทำยากไหม', t: 2 }, u2: { n: 'ข', m: 'สวัสดี', t: 1 }, u3: 5 } : null }, S: { conns: new Set() }, o: { now: Date.now }, engine: { write() { } } }, ib = inbox.start(st, d, path.join(__dirname, '../../firebase.rules'), () => 'x', { every: 1e6 }); ib.tick(); const none = !fs.existsSync(path.join(d, 'chat.out')); fs.writeFileSync(path.join(d, 'chat.json'), ''); ib.tick(); const r = JSON.parse(fs.readFileSync(path.join(d, 'chat.out'), 'utf8')); ib.stop(); ok(none && r.length === 2 && r[1].m === 'ทำยากไหม' && !/u1|u2/.test(JSON.stringify(r)) && !fs.existsSync(path.join(d, 'chat.json')), 'แชทโลกอ่านได้เมื่อขอเท่านั้น ไม่มีรหัสบัญชี', r); } // รอบ 310
   console.log('ผ่าน ' + P + ' ไม่ผ่าน ' + F); process.exit(F ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

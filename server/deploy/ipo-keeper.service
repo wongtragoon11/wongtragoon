@@ -1,0 +1,16 @@
+# ผู้เฝ้าเครื่องเซิร์ฟเวอร์ไทย (รอบ 309) install.sh วางให้ เงียบเกิน 30 วินาทีระบบฆ่าแล้วเปิดใหม่
+[Unit]
+Description=IPO Thai keeper
+After=network.target
+StartLimitIntervalSec=0
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStart=/usr/local/lib/ipo-keeper/keeper.sh
+Restart=always
+RestartSec=2
+WatchdogSec=30
+TimeoutStopSec=5
+OOMScoreAdjust=-900
+[Install]
+WantedBy=multi-user.target

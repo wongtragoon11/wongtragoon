@@ -1,7 +1,7 @@
 {
  "files": {
   "src/game/security-guard.js": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4",
-  "firebase.rules": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
+  "firebase.rules": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
  "history": [
@@ -292,6 +292,17 @@
      "file": "src/game/security-guard.js",
      "from": "e2c9018e2a58f34116e84fa2bc3225ef5a94bb717bb90c19fa0c17fdc08c067d",
      "to": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T01:56:03.579Z",
+   "reason": "ผู้บงการสั่ง 25 ธ.ค. 2569 08:54 ทำทั้งสองอย่างเลยเร็วๆเลย ตอบคำถามว่าอนุญาตให้แก้ firebase.rules เฉพาะเงื่อนไขเติมครั้งแรก แล้วแจกคนละ 150 หยกตามนี้ไหม",
+   "changed": [
+    {
+     "file": "firebase.rules",
+     "from": "1e09fa9d70958ae90dca07829f3055084a6bcd059e113a58c8975d5006b47a79",
+     "to": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6"
     }
    ]
   }

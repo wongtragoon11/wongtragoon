@@ -25,7 +25,7 @@ const M = 60000;
   const A = await client(port, 'uidAAAAAAAAAAAAAAAA'), B = await client(port, 'uidBBBBBBBBBBBBBBBB'), O = await client(port, OWNER);
   const put = (C, d, o) => C.m.set(C.r('devdiag/' + C.uid + '/' + d), rep(d, o));
   await put(A, 'devA1', { p: ['ปัญหาเดิม ค้าง 12 รายการ'] }); await put(O, 'thaiserver', { p: ['แถวเก่าของเซิร์ฟเวอร์เอง'] });
-  const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, learn: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
+  const opt = Object.assign(watch.fromRules(RULES), { every: 1e9, wait: 0, file, backupDir: bk, diskDir: dir, now, log: (...a) => logs.push(a.join(' ')) });
   const W = watch.start(S, opt); await W.ready; const run = () => { W.tick(); const w = S.status().watch; if (!Array.isArray(w.cure)) w.cure = [0, 0, 0]; return w; }; // รุ่นก่อนแก้ไม่มีช่อง cure ต้องตกเป็นข้อ ไม่ใช่ล้มทั้งชุด
 
   console.log('ก: รายงานจากเครื่องผู้เล่น');
@@ -90,8 +90,8 @@ const M = 60000;
   ok(sn && sn.n === 'เซิร์ฟเวอร์' && sn.e.os === 'เซิร์ฟเวอร์ไทย' && sn.s.sf === 0 && sn.s.st === 0 && sn.p.some(x => /สำรอง/.test(x)) && sn.p.some(x => /ล่าสุดของโปรแกรม op error/.test(x)), 'จ1 ผู้บงการเปิดเมนูเดิมแล้วเห็นแถวของเซิร์ฟเวอร์', sn);
   const D = await client(port, 'uidDDDDDDDDDDDDDDDD'); ok(!!(await rejects(D.m.get(D.r('devdiag/' + OWNER + '/thaiserver')))) && W.D.size === 3, 'จ2 คนอื่นอ่านแถวนี้ไม่ได้ และแถวนี้ไม่ถูกนับเป็นเครื่องผู้เล่น', W.D.size);
   W.save(); for (let i = 0; i < 40 && !fs.existsSync(file); i++) await sleep(25); await sleep(60); W.stop(); S.engine.onWrite = S.engine.onDeny = null;
-  { const X = watch.start(S, Object.assign({}, opt, { file: path.join(dir, 'w2.json'), learn: 1440 * M })); await X.ready; for (const u of ['q1', 'q2', 'q3', 'q4']) X.take(u, 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.tick(); const a = X.status(); X.take('q5', 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.take('q1', 'dq2', rep('dq2', { x: [{ t: 1, m: 'zz is not defined', n: 1 }] })); X.tick(); const b = X.status(); X.stop(); S.engine.onWrite = S.engine.onDeny = null;
-    ok(a.neu === 1 && !a.warn.some(x => /ปัญหาใหม่/.test(x)) && b.warn.filter(x => /ปัญหาใหม่/.test(x)).length === 2, 'จ3 24 ชั่วโมงแรกเตือนเฉพาะข้อผิดพลาดของโปรแกรม กับเรื่องที่เกิดตั้งแต่ 5 คน', [a.warn, b.warn]); }
+  { const X = watch.start(S, Object.assign({}, opt, { file: path.join(dir, 'w2.json') })); await X.ready; for (const u of ['q1']) X.take(u, 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.tick(); const a = X.status(); X.take('q2', 'dq', rep('dq', { p: ['เรื่องที่นานๆ เกิดที'] })); X.take('q1', 'dq2', rep('dq2', { x: [{ t: 1, m: 'zz is not defined', n: 1 }] })); X.tick(); const b = X.status(); X.stop(); S.engine.onWrite = S.engine.onDeny = null;
+    ok(a.neu === 1 && !a.warn.some(x => /ปัญหาใหม่/.test(x)) && b.warn.filter(x => /ปัญหาใหม่/.test(x)).length === 2, 'จ3 ไม่มีช่วงผ่อน เปิดตัวตรวจแล้วเตือนที่ 2 คนทันที และข้อผิดพลาดของโปรแกรมตั้งแต่คนแรก (รอบ 309 ผู้บงการสั่งห้ามหลวม)', [a.warn, b.warn]); }
   const W2 = watch.start(S, opt); await W2.ready; await put(D, 'devD1', { p: ['ประตูบ้านของผู้เล่น เปิดไม่ได้ 7 บาน', 'หลังคารั่ว 2 จุด'] }); W2.tick(); w = S.status().watch;
   ok(w.neu === 1 && w.now === 2, 'จ4 เริ่มบริการใหม่แล้วยังจำเรื่องเดิมได้ เตือนเฉพาะเรื่องใหม่จริง', w);
 

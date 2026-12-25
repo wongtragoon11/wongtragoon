@@ -1,0 +1,8 @@
+# ลบป้ายปลุกแล้วเริ่มผู้เฝ้าเครื่องใหม่ (รอบ 309)
+[Unit]
+Description=IPO Thai keeper wake
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+ExecStart=/bin/rm -f /var/lib/ipo-thai/inbox/wake-keeper
+ExecStart=/bin/systemctl restart ipo-keeper
