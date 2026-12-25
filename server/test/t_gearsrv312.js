@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบผู้ตัดสินของแต่งจากร้านหยก (รอบ 312 server/src/gear.js): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง สายจริงสองเครื่อง
 // ก รหัสไหนต้องเป็นเจ้าของชิ้นไหน  ข สายจริง ไม่ซื้อถูกตัด ซื้อแล้วผ่านทันที ตำแหน่งเดินต่อได้  ค ป้ายทะเบียน  ง โน้ตรัว  จ โหมด ทำงานต่อจากผู้ตัดสินการต่อสู้  ฉ ตัวกันตัวซ่อม
-// รัน: node --no-warnings server/test/t_gear312.js   ต้องขึ้น ผ่าน 24 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_gearsrv312.js   ต้องขึ้น ผ่าน 24 ไม่ผ่าน 0
 const path = require('path'), fs = require('fs'), { createServer } = require('../src/server'), gear = require('../src/gear'), fight = require('../src/fight'), { Guards } = require('../src/guards'), WebSocket = require('../vendor/ws');
 let pass = 0, fail = 0; const fails = [], ok = (c, name, x) => { if (c) pass++; else { fail++; fails.push(name); console.log('  FAIL ' + name + (x !== undefined ? ' :: ' + JSON.stringify(x).slice(0, 700) : '')); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms)), until = async (f, ms) => { for (let i = 0; i < (ms || 3000) / 10; i++) { if (f()) return true; await sleep(10); } return !!f(); };
