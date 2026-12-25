@@ -17,6 +17,7 @@
   "server/deploy/door-key.js",
   "server/deploy/migrate-live.sh",
   "server/deploy/rehearse-migrate.sh",
+  "server/deploy/restore-drill.sh",
   "server/src/names.js",
   "server/test/t_door316.js",
   "server/test/t_mig267.js",
@@ -25,7 +26,7 @@
   "tools/gate.js",
   "tools/precheck.js"
  ],
- "t": 1798195809737,
+ "t": 1798196454812,
  "branch": "round316",
- "sha": "36f41e532181"
+ "sha": "549f5e0784fe"
 }
