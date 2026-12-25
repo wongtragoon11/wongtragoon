@@ -5,9 +5,14 @@
  "files": [
   "src/modern/core/engine.js",
   "tools/gate.js",
-  "tools/tests-r209/r294/t_boot294.js"
+  "tools/tests-r209/r294/t_boot294.js",
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/src/hitin.js",
+  "server/test/t_hitin306.js",
+  "tools/tests-r209/r287/t_duel287.js"
  ],
- "t": 1798213835116,
+ "t": 1798215531217,
  "branch": "round320",
  "sha": "647e64544f21"
 }
