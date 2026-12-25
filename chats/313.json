@@ -33,9 +33,10 @@
   "tools/precheck.js",
   "tools/tests-r209/r250/t_bag250.js",
   "tools/tests-r209/r272/t_ping272.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r304/t_pw304.js",
+  "src/game/topup-system.js"
  ],
- "t": 1798171565400,
+ "t": 1798172157142,
  "branch": "round313",
- "sha": "e3bc3c1d7b65"
+ "sha": "28e8d7c89775"
 }
