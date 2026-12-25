@@ -479,5 +479,7 @@ if (!process.env.IPO_PRE8) {
     const r = cp.spawnSync(process.execPath, ['--no-warnings', f, 'index.html'], { cwd: REPO, encoding: 'utf8', timeout: 240000, maxBuffer: 32 * 1024 * 1024, env: Object.assign({}, process.env, { IPO_PRE8: '1' }) }); ran.push(path.basename(f, '.js')); if (r.status !== 0) no.push(path.basename(f) + ' ' + String(r.stdout || r.stderr || '').trim().split('\n').slice(-1)[0].slice(0, 160)); }
   ok('ชุดทดสอบของเครื่องมือที่แก้รอบนี้ผ่านครบ' + (ran.length ? ' (' + ran.join(' ') + ')' : '') + ' (B306-03)', !no.length, no.join(' | '));
 }
+// รอบ 331 (B331-04): ตัวซ่อมของทุกระบบห้ามกลับไปทำรวดเดียวทุก 3 วินาที โทรศัพท์ช้าค้างครั้งละเกือบ 0.3 วินาที และเวลาในรอบต้องใช้นาฬิกาที่เดินหน้าอย่างเดียว
+{ const C = rd('src/game/game-core.js'), G = rd('src/game/security-guard.js'); ok('ตัวซ่อมทำทีละส่วนตามเวลาที่ผ่านไปจริง ไม่ทำรวดเดียว (B331-04)', /WDT\.part\(list\(\),WDT,\(p-WDT\.t0\)\/2500,out\)/.test(C) && /try\{watchdog\(1\)\}/.test(C) && /if\(one===1\)return fx;/.test(G) && !/setInterval\([^\n]{0,400}watchdog\(\)/.test(C)); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
 process.exit(bad.length ? 1 : 0);
