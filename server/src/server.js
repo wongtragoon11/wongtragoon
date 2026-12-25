@@ -89,6 +89,8 @@ function createServer(opt) {
     };
     return c;
   }
+  // รอบ 309: รหัส 11 กับ 26 คือไฟล์ฐานข้อมูลเสียจริง (เช็คลิสต์ข้อ 62) พบ 2 ครั้งใน 1 นาทีเรียก onDbBad ให้ปิดตัวเอง ผู้เฝ้าเครื่องจะกู้แล้วเปิดคืน ปล่อยไว้เซฟของผู้เล่นจะลงบ้างไม่ลงบ้างโดยไม่มีใครรู้
+  S.dbe = []; S.dbErr = e => { const c = e && e.errcode & 255; if (c !== 11 && c !== 26) return; const t = Date.now(); S.dbe = S.dbe.filter(x => t - x < 60000).concat(t); if (S.dbe.length >= 2 && S.onDbBad) { const f = S.onDbBad; S.onDbBad = null; f(); } };
   let tick, lazyT, beat; // tickT beatT รอบ 278: เวลาที่ตัวส่งเป็นชุดและตัวตรวจว่าเครื่องผู้เล่นยังอยู่เดินล่าสุด ตัวกัน send_on ดู หยุดเมื่อไรเรียก rearm ตั้งใหม่
   S.unarm = () => { clearInterval(tick); clearInterval(lazyT); clearInterval(beat); };
   S.rearm = () => {
@@ -153,7 +155,7 @@ function createServer(opt) {
       }
     } catch (e) {
       if (e instanceof BadReq) return fail(c, m.i, e);
-      o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
+      S.dbErr(e); o.log('op error', m.o, String(e && e.stack || e)); fail(c, m.i, { code: 'internal', message: 'เซิร์ฟเวอร์ผิดพลาด' });
     }
   }
   const run = (c, m) => timed(m && m.o, () => handle(c, m), m && m.p);
@@ -207,19 +209,19 @@ function createServer(opt) {
       if (e instanceof AuthError) return send(res, 401, JSON.stringify({ error: 'Auth token is invalid' }));
       if (e instanceof BadReq) return send(res, e.code === 'permission_denied' ? 401 : e.code === 'too_large' ? 413 : 400, JSON.stringify({ error: e.code === 'permission_denied' ? 'Permission denied' : e.code }));
       if (e instanceof URIError) return send(res, 400, '{"error":"invalid_path"}');
-      o.log('rest error', String(e && e.stack || e)); return send(res, 500, '{"error":"internal"}');
+      S.dbErr(e); o.log('rest error', String(e && e.stack || e)); return send(res, 500, '{"error":"internal"}');
     }
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; if (c.sock) { wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; } }
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, fight: S.fight ? S.fight.status() : null, truth: S.truth ? S.truth.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, fight: S.fight ? S.fight.status() : null, truth: S.truth ? S.truth.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null, keeper: S.kept ? S.kept.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
     if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
     if (u.pathname === '/status') return send(res, 200, JSON.stringify(status()));
     if (u.pathname === '/boot') { if (req.method === 'POST' && S.link) return void S.link.http(req, res, ipOf(req), CORS); req.resume(); res.writeHead(204, CORS); return res.end(); } // รอบ 301: สัญญาณจากหน้าเว็บก่อนเข้าเกม ตอบ 204 เสมอ
-    if (u.pathname === '/' || u.pathname === '/healthz') return send(res, 200, '{"ok":true}');
+    if (u.pathname === '/' || u.pathname === '/healthz') { const g = S.guards && S.guards.L.find(x => x.id === 'db_open'), ok = !g || g.bad < 4; return send(res, ok ? 200 : 503, '{"ok":' + ok + '}'); } // รอบ 309: ที่เก็บเซฟใช้ไม่ได้ติดกัน 1 นาทีเท่ากับล่ม ผู้เฝ้าเครื่องเห็นแล้วกู้
     if (u.pathname.endsWith('.json') && u.pathname.length > 6) return void rest(req, res, u);
     return send(res, 404, '{"error":"not found"}');
   };
@@ -248,7 +250,7 @@ function createServer(opt) {
         if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0; if (S.link) S.link.closed(c, code); if (c.bot) S.crowd.leave(c);
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); S.idle.delete(c); c.lazy = []; c.out.clear();
-        try { timed('drop', () => engine.drop(c)); } catch (e) { o.log('drop error', String(e && e.stack || e)); }
+        try { timed('drop', () => engine.drop(c)); } catch (e) { S.dbErr(e); o.log('drop error', String(e && e.stack || e)); }
       });
       c.push('{"h":1,"now":' + o.now() + ',"v":' + JSON.stringify(VERSION) + '}', true);
     });
@@ -271,14 +273,17 @@ if (require.main === module) {
   const dataDir = E.TH_DATA_DIR || path.join(__dirname, '..', 'data');
   if (E.TH_TEST_AUTH === '1' && !['127.0.0.1', 'localhost', '::1'].includes(E.TH_HOST || '127.0.0.1')) { console.error('ห้ามเปิดโหมดบัตรทดสอบบนเครื่องที่รับการเชื่อมต่อจากภายนอก'); process.exit(2); }
   if (E.TH_MEMORY_ONLY !== '1') fs.mkdirSync(dataDir, { recursive: true });
+  // รอบ 309: เปิดไม่ขึ้นเพราะที่เก็บเซฟ ออกด้วยรหัสที่บอกเหตุ ผู้เฝ้าเครื่อง (server/deploy/keeper.sh) อ่านแล้วกู้ให้ตรงจุด 91 ไฟล์เสีย 92 ไฟล์หายหรือว่างทั้งที่เคยมีข้อมูล 93 ดิสก์เต็ม 94 สิทธิ์ไฟล์
+  const MARK = path.join(dataDir, 'game.mark'), dbCode = e => { const c = e && e.errcode & 255; return c === 11 || c === 26 ? 91 : c === 13 ? 93 : c === 3 || c === 8 || c === 14 ? 94 : 1; };
   let srv = null; const log = (...a) => { console.log(new Date().toISOString(), ...a); if (srv && srv.S.watch && /error|ผิดพลาด|ไม่ได้จับ/.test(String(a[0]))) srv.S.watch.onErr(a.join(' ')); };
-  srv = createServer({
+  try { srv = createServer({
     port: num('TH_PORT', 8080), host: E.TH_HOST || '127.0.0.1', dataFile: E.TH_MEMORY_ONLY === '1' ? null : path.join(dataDir, 'game.db'),
     rulesFile: E.TH_RULES || path.join(__dirname, '..', '..', 'firebase.rules'), projectId: E.TH_PROJECT_ID || 'wongtragoon-6123',
     memTops: E.TH_MEM_TOPS ? E.TH_MEM_TOPS.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_MEM,
     maxConns: num('TH_MAX_CONNS', 1500), maxPerIp: num('TH_MAX_PER_IP', 80), rate: num('TH_RATE', 200), burst: num('TH_BURST', 1500), flushMs: num('TH_FLUSH_MS', 25),
     trustProxy: E.TH_TRUST_PROXY === '1', testAuth: E.TH_TEST_AUTH === '1', tlsCert: E.TH_TLS_CERT || null, tlsKey: E.TH_TLS_KEY || null, log, deflate: E.TH_DEFLATE === '1',
-  });
+  }); } catch (e) { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(dbCode(e)); }
+  if (srv.store.q) { let any = null; try { any = srv.store.q.q.anyAll.get(); } catch (e) { console.error('อ่านฐานข้อมูลไม่ได้', e); process.exit(dbCode(e)); } if (!any && fs.existsSync(MARK)) { console.error('ฐานข้อมูลว่างเปล่าทั้งที่เคยมีข้อมูล ไม่เปิดให้ผู้เล่นเข้า รอผู้เฝ้าเครื่องกู้'); process.exit(92); } if (any) try { fs.closeSync(fs.openSync(MARK, 'a')); } catch (e) { } }
   if (E.TH_MEMORY_ONLY !== '1') try { const n = require('./carry').carryIn(srv, path.join(dataDir, 'inbox')); if (n !== -1) log('ข้อมูลที่พาข้ามการเริ่มบริการใหม่', n === -2 ? 'ไฟล์เก่าหรือเสีย ไม่ใช้' : n + ' แถว'); } catch (e) { log('รับข้อมูลที่พาข้ามมาไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 276 ก่อนรับผู้เล่น
   srv.listen().then(p => log('เซิร์ฟเวอร์ไทย รุ่น', VERSION, 'พร้อมที่', (E.TH_HOST || '127.0.0.1') + ':' + p, 'เก็บลงดิสก์:', E.TH_MEMORY_ONLY === '1' ? 'ไม่' : dataDir)).catch(e => { console.error('เปิดเซิร์ฟเวอร์ไม่ได้', e); process.exit(1); });
   if (E.TH_MEMORY_ONLY !== '1') try { inbox.start(srv, path.join(dataDir, 'inbox'), srv.o.rulesFile, pushId, { log }); } catch (e) { log('เปิดช่องประกาศไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 271: ประกาศถึงผู้เล่นจากเครื่องเซิร์ฟเวอร์
@@ -293,7 +298,8 @@ if (require.main === module) {
   if (E.TH_FIGHT !== '0') try { fight.start(srv, { mode: E.TH_FIGHT === '2' ? 2 : 1, log }); } catch (e) { log('เปิดผู้ตัดสินการต่อสู้ไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 287: โหมด 1 คิดคู่ไปเงียบๆ ตั้ง TH_FIGHT=2 จึงตัดสินจริง ปิดได้ด้วย TH_FIGHT=0
   if (E.TH_LINK !== '0') try { link.start(srv, { file: E.TH_MEMORY_ONLY === '1' ? null : path.join(dataDir, 'link.json'), log }); } catch (e) { log('เปิดตัวเฝ้าทางเข้าและสายไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 301: ดูและนับอย่างเดียว ไม่มีผลกับผู้เล่น ปิดได้ด้วย TH_LINK=0 เปิดก่อนส่วนตรวจส่วนตัวซึ่งต้องเป็นตัวฟังการเขียนตัวสุดท้าย
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_SIDE !== '0') try { side.start(srv, { dir: path.join(dataDir, 'side'), dbFile: srv.o.dataFile, rulesFile: srv.o.rulesFile, log }); } catch (e) { log('เปิดส่วนตรวจส่วนตัวไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 283: เปิดหลังตัวอื่นที่ฟังการเขียน เพราะต้องได้ชื่อบัญชีของผู้เขียน ปิดได้ด้วย TH_SIDE=0
-  try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); if (srv.S.items) srv.S.items.guards(G); if (srv.S.realm) srv.S.realm.guards(G); if (srv.S.side) srv.S.side.guards(G); if (srv.S.fight) srv.S.fight.guards(G); if (srv.S.truth) srv.S.truth.guards(G); if (srv.S.link) srv.S.link.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
+  if (E.TH_KEEPER) try { require('./kept').start(srv, { file: E.TH_KEEPER, wake: path.join(dataDir, 'inbox', 'wake-keeper'), log }); srv.S.onDbBad = () => { log('ฐานข้อมูลเสียระหว่างทำงาน ปิดตัวเองให้ผู้เฝ้าเครื่องกู้'); setTimeout(() => process.exit(91), 50); }; } catch (e) { log('เปิดตัวดูผู้เฝ้าเครื่องไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 309: ผู้เฝ้าเครื่องเป็นโปรแกรมแยก ตั้ง TH_KEEPER เป็นที่อยู่ไฟล์ชีพจรของมัน
+  try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); if (srv.S.items) srv.S.items.guards(G); if (srv.S.realm) srv.S.realm.guards(G); if (srv.S.side) srv.S.side.guards(G); if (srv.S.fight) srv.S.fight.guards(G); if (srv.S.truth) srv.S.truth.guards(G); if (srv.S.link) srv.S.link.guards(G); if (srv.S.kept) srv.S.kept.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); try { if (srv.S.side) srv.S.side.stop(); } catch (e) { } try { if (srv.S.link) { srv.S.link.save(); srv.S.link.stop(); } } catch (e) { } try { if (srv.S.truth) srv.S.truth.stop(); } catch (e) { } try { if (srv.S.money) srv.S.money.stop(); } catch (e) { } try { if (srv.S.items) srv.S.items.stop(); } catch (e) { } try { if (srv.S.realm) srv.S.realm.stop(); } catch (e) { } srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });

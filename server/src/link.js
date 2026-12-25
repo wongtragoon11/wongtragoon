@@ -6,7 +6,7 @@
 //   สอง สัญญาณจากหน้าเว็บก่อนเข้าเกม (POST /boot จากสคริปต์ต้นหน้าและตัวเฝ้าในตัวเริ่มเกม src/game/entry-watch.js) ใครก็ส่งได้ จึงเชื่อได้ไม่เต็ม ใช้นับและเตือนเมื่อมาจากหลายที่อยู่เท่านั้น ไม่ใช้ตัดสินใคร
 // ไม่อยู่ในทางตัดสินของเกม: ไม่ปฏิเสธคำขอ ไม่ตัดสาย ไม่เขียนฐานข้อมูล ทุกจุดที่ถูกเรียกจากทางเดินของเกมจับข้อผิดพลาดไว้เอง พังเองไม่ทำให้การต่อสายหรือการเขียนล้ม
 // หน้าสถานะเปิดได้ทุกคน: มีแต่ตัวเลขกับรหัสเหตุที่กำหนดไว้ ไม่มีชื่อ รหัสบัญชี ที่อยู่ หรือข้อความดิบจากเครื่องผู้เล่น รายละเอียดอยู่ในไฟล์ link.json ข้างฐานข้อมูล อ่านผ่านรายงานเข้ารหัส หัวข้อ #link (รหัสบัญชีถูกย่อเป็น 6 ตัวแบบเดียวกับหัวข้อ #stuck)
-// 24 ชั่วโมงแรกหลังเปิดใช้ยังไม่รู้ค่าปกติของเครื่องจริง จึงเตือนเฉพาะกรณีชัด (เกณฑ์สูงกว่า) ตัวเลขในหน้าสถานะขึ้นตามจริงตั้งแต่นาทีแรก
+// เกณฑ์เตือนเต็มที่ตั้งแต่นาทีแรก ไม่มีช่วงผ่อน (รอบ 309 ผู้บงการสั่ง 25 ธ.ค. 2569 06:25 ห้ามหลวม) อ่านจากเครื่องจริงแล้ว ค่าปกติของทุกเรื่องที่เตือนคือศูนย์
 const fs = require('fs'), crypto = require('crypto');
 const { isBot } = require('./crowd'), { label, norm } = require('./watch');
 const MIN = 60000, WIN = 65 * MIN, DAY = 1440 * MIN;
@@ -25,7 +25,7 @@ const push = (L, v, max) => { L.push(v); if (L.length > max) L.splice(0, L.lengt
 
 class Link {
   constructor(srv, o) {
-    this.srv = srv; this.o = Object.assign({ every: 5000, file: null, learn: DAY, bodyMax: 600, ipBurst: 60, ipPerSec: 1, perSec: 200, devMax: 5000, evMax: 2000, quit: 4 * MIN, grace: 180000, minLive: 5000, reGap: 120000, flakyN: 4, flakyWin: 30 * MIN, massWin: 10000, slowMs: 400, slowTicks: 12, log: () => { }, now: Date.now }, o || {});
+    this.srv = srv; this.o = Object.assign({ every: 5000, file: null, bodyMax: 600, ipBurst: 60, ipPerSec: 1, perSec: 200, devMax: 5000, evMax: 2000, quit: 4 * MIN, grace: 180000, minLive: 5000, reGap: 120000, flakyN: 4, flakyWin: 30 * MIN, massWin: 10000, slowMs: 400, slowTicks: 12, log: () => { }, now: Date.now }, o || {});
     this.reset(); this.born = this.o.now(); this.at = Date.now(); this.iv = null; this.paused = false; this.stopped = false; this.err0 = 0; this.savedAt = 0; this.dirty = false;
     if (this.o.file) this.load();
   }
@@ -35,7 +35,6 @@ class Link {
     this.cn = { open: 0, auth: 0, in: 0, by: {} }; this.pend = new Set(); this.gone = new Map(); this.drops = []; this.cyc = []; this.miss = []; this.mass = []; this.et = []; this.rt = { p50: 0, p90: 0, max: 0, n: 0, slow: 0, hot: 0, hotT: 0 }; this.flaky = new Map(); this.slowU = new Map();
   }
   oops(e) { this.st.err++; this.st.lastE = String(e && e.message || e).slice(0, 120); }
-  young() { return this.o.now() - this.born < this.o.learn; }
 
   // ---------- หนึ่ง สัญญาณจากหน้าเว็บก่อนเข้าเกม ----------
   // คำขอ POST /boot ตอบ 204 เสมอ ไม่บอกผู้ส่งว่ารับหรือทิ้ง
@@ -147,9 +146,9 @@ class Link {
   newest() { let k = ''; for (const [b, B] of this.builds) if (B.ip.size >= 2 && b > k) k = b; return k ? Object.assign({ b: k }, this.builds.get(k)) : null; }
   missing(win) { const now = this.o.now(), U = new Map(); for (const x of this.miss) if (now - x.t <= win) U.set(x.u, x); for (const u of [...U.keys()]) if (this.live(u)) U.delete(u); return U; } // เข้าได้แล้วในภายหลังไม่นับ
   warn() {
-    const W = [], y = this.young(), now = this.o.now(); if (this.paused || this.stopped) return W;
-    const F = this.failing(WIN), need = y ? 5 : 3; for (const k of Object.keys(F.by)) { const b = F.by[k]; if (b.d.size >= need && b.ip.size >= 2) W.push('เข้าเกมไม่ได้ ' + b.d.size + ' เครื่อง ' + (WHY[k] || WHY.other)); }
-    const N = this.newest(); if (N && now - N.t0 >= 5 * MIN && N.bad.size >= (y ? 6 : 4) && N.ok.size <= (N.ok.size + N.bad.size) * .25) W.push('รุ่นใหม่เข้าเกมไม่ได้ ' + N.bad.size + ' เครื่อง เข้าได้ ' + N.ok.size + ' เครื่อง');
+    const W = [], now = this.o.now(); if (this.paused || this.stopped) return W;
+    const F = this.failing(WIN), need = 3; for (const k of Object.keys(F.by)) { const b = F.by[k]; if (b.d.size >= need && b.ip.size >= 2) W.push('เข้าเกมไม่ได้ ' + b.d.size + ' เครื่อง ' + (WHY[k] || WHY.other)); }
+    const N = this.newest(); if (N && now - N.t0 >= 5 * MIN && N.bad.size >= 4 && N.ok.size <= (N.ok.size + N.bad.size) * .25) W.push('รุ่นใหม่เข้าเกมไม่ได้ ' + N.bad.size + ' เครื่อง เข้าได้ ' + N.ok.size + ' เครื่อง');
     const M = this.missing(WIN); if (M.size >= need) W.push('ต่อเซิร์ฟเวอร์แล้วเข้าเกมไม่ถึง ' + M.size + ' คน');
     if (this.flaky.size >= need) W.push('หลุดบ่อย ' + this.flaky.size + ' คน'); const ms = this.mass.filter(x => now - x.t <= WIN); if (ms.length) W.push('ผู้เล่นหลุดพร้อมกัน ' + ms.length + ' ครั้ง มากสุด ' + ms.reduce((a, x) => Math.max(a, x.n), 0) + ' คน');
     if (this.rt.hot) W.push('ผู้เล่นส่วนใหญ่หน่วง ' + this.rt.p50 + ' มิลลิวินาที'); return W;
@@ -165,7 +164,7 @@ class Link {
     const now = this.o.now(), F = this.failing(WIN), fail = {}; for (const k of Object.keys(F.by)) fail[own(WHY, k) ? k : 'other'] = (fail[own(WHY, k) ? k : 'other'] || 0) + F.by[k].d.size;
     const inW = L => L.reduce((a, x) => a + (now - x.t <= WIN ? 1 : 0), 0), s = a => +(a / 1000).toFixed(1), X = new Map(); for (const x of this.xs) if (now - x.t <= WIN) { const e = X.get(x.m) || X.set(x.m, new Set()).get(x.m); e.add(x.ip); }
     const N = this.newest(), by = {}; for (const k of Object.keys(this.cn.by)) if (/^[a-z]{2,8}$/.test(k)) by[k] = this.cn.by[k];
-    return { on: this.paused || this.stopped ? 0 : 1, at: this.at, young: this.young() ? 1 : 0, err: this.st.err,
+    return { on: this.paused || this.stopped ? 0 : 1, at: this.at, err: this.st.err,
       boot: { n: this.st.n, bad: this.st.bad, lim: this.st.lim, big: this.st.big, dev: [...this.dev.values()].reduce((a, D) => a + (now - Math.max(D.whyT, D.okT, D.at ? D.at.z : 0) <= WIN ? 1 : 0), 0), ok: new Set(this.oks.filter(x => now - x.t <= WIN).map(x => x.d)).size, fail, user: F.user, ld: [s(med(this.ld)), s(pct(this.ld, .9))], en: [s(med(this.en)), s(pct(this.en, .9))], nb: N ? [N.bad.size, N.ok.size] : [0, 0], x: [...X].map(([m, e]) => [label(m, e.size), e.size]).filter(a => a[0]).sort((a, b) => b[1] - a[1]).slice(0, 3) },
       conn: { open: this.cn.open, auth: this.cn.auth, in: this.cn.in, live: this.cn.liveNow || 0, wait: this.pend.size, miss: this.missing(WIN).size, drop: inW(this.drops), re: inW(this.cyc), flaky: this.flaky.size, mass: inW(this.mass), by, et: [s(med(this.et)), s(pct(this.et, .9))], rtt: [this.rt.p50, this.rt.p90, this.rt.max, this.rt.n], slow: this.rt.slow } };
   }
