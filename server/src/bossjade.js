@@ -3,9 +3,9 @@
 // กฎฐานข้อมูลดูแล้วว่าวันละครั้ง จำนวนตรง และยอดหยกบวกถูก   ตัวนี้ดูต่อว่าคนที่ขอได้สู้จริง จากสิ่งที่เซิร์ฟเวอร์เห็นเองระหว่างการสู้ ไม่ใช่จากคำบอกตอนขอ:
 //   world โลกนั้นมีจริง ราชันเป็นตัวของวันนี้ และระดับตรงกับเจ้าของโลก   zone ผู้ขออยู่ในโลกใบเล็กของเจ้าของโลกคนนั้นช่วงที่ผ่านมา
 //   hit ตำแหน่งที่เครื่องส่งระหว่างสู้บอกว่าตีราชันตัวนี้โดน   sum แรงของทุกคนที่ร่วมตีรวมกันมากพอให้ราชันล้ม
-// โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว   โหมด 2 ไม่ครบไม่จ่าย ผู้เล่นขอใหม่ได้   ขึ้นโหมด 2 เองเมื่อครบ 72 ชั่วโมงและตรวจครบ 20 ครั้งโดยไม่มีใครไม่ครบเลย (stage.js) สั่งเองด้วย TH_BOSSJ หรือช่อง bossj ใน judge.json
+// โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว   โหมด 2 ไม่ครบไม่จ่าย ผู้เล่นขอใหม่ได้   ขึ้นโหมด 2 เองเมื่อครบ 72 ชั่วโมงและตรวจครบ 20 ครั้งโดยไม่มีคนเล่นปกติไม่ครบเลย (stage.js) ไม่มีร่องรอยว่าได้สู้เลย = ผิดแน่ มีร่องรอยบ้างแต่ไม่ครบ = ไม่แน่ สั่งเองด้วย TH_BOSSJ หรือช่อง bossj ใน judge.json
 // พังเองเมื่อไร ปล่อยผ่านตามกฎเดิม   หน้าสถานะมีแต่จำนวน
-const { Stage } = require('./stage'), { BadReq } = require('./core'), KEEP = 'nmreg', FOREST = 'bd_hmwf', NEAR = 15 * 60000, DAY = 86400000, ENOUGH = 0.5e8, TH = 7 * 3600000;
+const { Stage } = require('./stage'), { BadReq } = require('./core'), KEEP = 'nmreg', FOREST = 'bd_hmwf', NEAR = 15 * 60000, DAY = 86400000, ENOUGH = 0.5e8, NONE = 0.1e8 /* แรงรวมต่ำกว่าหนึ่งในสิบ คนที่ล้มราชันจริงไม่มีทางเหลือร่องรอยแค่นี้ */, TH = 7 * 3600000;
 const BID = /^wb([0-9a-f]{8})_(\d{5})_(\d{1,3})$/, num = v => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 class BossJade {
   constructor(srv, o) { this.srv = srv; this.o = Object.assign({ now: Date.now, log: () => { }, want: null, file: '', every: 60000, day: 3 * DAY, need: 20 }, o || {}); this.err = 0; this.lastE = ''; this.off = 0; this.cnt = { ask: 0, ok: 0, world: 0, zone: 0, hit: 0, sum: 0, no: 0 }; this.load(); }
@@ -23,6 +23,8 @@ class BossJade {
     }
   }
   dmg(bid, u, d, now) { let f = this.F.get(bid); if (!f) this.F.set(bid, f = { t: now, d: new Map() }); f.t = now; if (d > (f.d.get(u) || 0)) f.d.set(u, d); }
+  // ไม่มีร่องรอยว่าได้สู้เลย: โลกนั้นไม่มีจริง หรือไม่เคยตีราชันตัวนี้โดนเลย หรือแรงของทุกคนรวมกันแทบไม่มี
+  sure(u, w) { const m = BID.exec(w), f = this.F.get(w); if (!m || !this.srv.store.keys(['pwpass']).some(k => k.slice(0, 8) === m[1])) return true; if (!f || !(f.d.get(u) > 0)) return true; let s = 0; for (const x of f.d.values()) s += x; return s < NONE; }
   // คืนข้อความว่าง = ครบ หรือชื่อข้อแรกที่ไม่ครบ
   why(u, w, now) {
     const m = BID.exec(w), st = this.srv.store; if (!m) return 'world'; const today = Math.floor((now + TH) / DAY), d = +m[2]; if (d !== today && !(d === today - 1 && (now + TH) % DAY < NEAR)) return 'world';
@@ -32,12 +34,12 @@ class BossJade {
   }
   pre(ops, auth) {
     const mode = this.off ? 0 : this.S.mode; if (!mode || !auth) return ops; let why = '', op = null; try { op = ops.find(x => x.p[0] === 'premlog' && x.p.length === 3 && x.p[1] === auth.uid && x.p[2][0] === 'b' && x.v && typeof x.v.w === 'string'); if (!op) return ops; this.cnt.ask++; if (this.o.now() - this.t0 < NEAR) return ops; this.S.hit(); /* เพิ่งเริ่มบริการใหม่ ที่จำไว้หายหมด ยังตัดสินไม่ได้ */ why = this.why(auth.uid, op.v.w, this.o.now()); } catch (e) { this.oops(e); return ops; }
-    if (!why) { this.cnt.ok++; return ops; } this.cnt[why]++; this.S.bad(); if (mode !== 2) return ops; this.cnt.no++; throw new BadReq('permission_denied', 'ยังไม่พบว่าได้สู้กับราชันตัวนี้');
+    if (!why) { this.cnt.ok++; return ops; } this.cnt[why]++; this.S.bad(auth.uid, this.sure(auth.uid, op.v.w)); if (mode !== 2) return ops; this.cnt.no++; throw new BadReq('permission_denied', 'ยังไม่พบว่าได้สู้กับราชันตัวนี้');
   }
   tick() { this.at = this.o.now(); this.S.tick(); for (const [k, a] of this.U) if (this.at - a.n > 2 * NEAR) this.U.delete(k); for (const [k, f] of this.F) if (this.at - f.t > DAY) this.F.delete(k); }
   arm() { clearInterval(this.iv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); }
   stop() { clearInterval(this.iv); }
-  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, clean: this.S.hours(), err: this.err }, this.cnt); }
+  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, clean: this.S.hours(), day: this.S.days(), err: this.err }, this.cnt); }
   guards(G) {
     G.reg({ id: 'bossj_on', sys: 'ผู้ตัดสินรางวัลราชัน', n: 'ตัวเดินนาทีละครั้งยังเดินอยู่', chk: () => (this.o.now() - this.at > 5 * this.o.every + 5000 ? 'ตัวเดินหยุด' : ''), fix: () => { this.arm(); this.tick(); } });
     let e0 = this.err; G.reg({ id: 'bossj_mem', sys: 'ผู้ตัดสินรางวัลราชัน', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => (this.err - e0 > 20 ? 'ผิดพลาด ' + (this.err - e0) + ' ครั้ง ' + this.lastE : this.U.size > 20000 || this.F.size > 20000 ? 'ที่จำไว้โตเกิน' : ''), fix: () => { e0 = this.err; this.load(); }, off: () => { this.off = 1; }, on: () => { e0 = this.err; this.off = 0; this.load(); } });

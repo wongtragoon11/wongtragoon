@@ -4,9 +4,9 @@
 //   บัญชีที่มีอยู่ก่อนวันเริ่ม ใช้ชื่อเดิมทุกคนแม้ซ้ำกัน   บัญชีใหม่หรือคนเปลี่ยนชื่อ ถ้าซ้ำหรือฟังเหมือนชื่อของคนอื่น ได้เลขต่อท้าย เช่น สมชาย 2 เล่นต่อได้ตามปกติ
 //   เปลี่ยนชื่อ: เซฟของบัญชีนั้นเปลี่ยนชื่อเมื่อไร ทะเบียนเปลี่ยนตาม ก่อนเซฟขึ้นยังเป็นชื่อเดิม
 // โหมด 1 คิดคู่ไปเงียบๆ นับอย่างเดียว   โหมด 2 ตัดสินจริง ชื่อที่ไม่ตรงถูกเปลี่ยนเป็นชื่อในทะเบียนก่อนส่งถึงคนอื่น   โหมด 0 ปิด
-//   ไม่ตั้งอะไร = เริ่มที่โหมด 1 แล้วขึ้นโหมด 2 เองเมื่อครบ 24 ชั่วโมงและตรวจครบ 2,000 ครั้งโดยไม่มีใครถูกนับว่าผิดเลย (stage.js) สั่งเองได้ด้วย TH_NAMES หรือช่อง names ใน judge.json
+//   ไม่ตั้งอะไร = เริ่มที่โหมด 1 แล้วขึ้นโหมด 2 เองเมื่อครบ 24 ชั่วโมงและตรวจครบ 2,000 ครั้งโดยไม่มีคนเล่นปกติถูกนับว่าผิดเลย (stage.js) ใช้ชื่อของคนอื่น = ผิดแน่ ชื่อไม่ตรงเซฟเฉยๆ = ไม่แน่ จนครบ 7 วัน สั่งเองได้ด้วย TH_NAMES หรือช่อง names ใน judge.json
 // พังเองเมื่อไร ปล่อยชื่อผ่านตามเดิม ไม่ทำให้การเขียนล้ม   หน้าสถานะมีแต่จำนวน ไม่มีชื่อหรือรหัสบัญชี
-const { Stage } = require('./stage'), REG = 'nmreg', LATE = 180000, SAVE = 3000, MAX = 24;
+const { Stage } = require('./stage'), REG = 'nmreg', LATE = 180000, SAVE = 3000, MAX = 24, WEEK = 7 * 86400000;
 // ชื่อที่ฟังเหมือนกันถือว่าซ้ำ: ตัวพิมพ์ใหญ่เล็ก ช่องว่าง เครื่องหมาย ตัวอักษรที่มองไม่เห็น เลขไทย สระแอที่พิมพ์เป็นสระเอสองตัว และลำดับวรรณยุกต์
 const norm = n => { const s = String(n === null || n === undefined ? '' : n).normalize('NFKC').toLowerCase().replace(/[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').replace(/เเ/g, 'แ').replace(/[๐-๙]/g, d => String(d.charCodeAt(0) - 0xe50)).replace(/[ัิ-ฺ็-๎]{2,}/g, m => [...m].sort().join('')); return s.replace(/[\s\p{P}\p{S}]+/gu, '') || s.trim(); };
 const NONE = new Set(['ผู้ฝึกตน', 'ชาวเมือง', 'ไม่มีชื่อ', 'ผู้เล่น', 'คน', ''].map(norm)), RES = /^(ผู้พัฒนา|ผู้ดูแล|ผู้ตรวจระบบ|แอดมิน|เซิร์ฟเวอร์|ระบบ|admin|gm$|system|server|developer)/, RESN = [...'ผู้พัฒนา ผู้ดูแล ผู้ตรวจระบบ'.split(' ')].map(norm);
@@ -37,7 +37,7 @@ class Names {
   staff(u) { return this.srv.store.leaf(['admins', u]) !== null; }
   saveName(u, now) { let a = this.sv.get(u); if (a && now - a.t < SAVE) return a.n; let n = ''; const v = this.srv.store.leaf(['saves', u, 'sv']); if (a && a.v === v && v !== null) n = a.n; else { const js = this.srv.store.leaf(['saves', u, 'js']); if (typeof js === 'string') try { const p = JSON.parse(js).pname; if (okName(p)) n = p.trim(); } catch (e) { } } this.sv.set(u, { t: now, n, v }); return n; }
   same(r, v, nn) { return nn === r.nn || nn === r.dn || norm(r.n.slice(0, 20)) === nn || norm(r.d.slice(0, 20)) === nn; }
-  flag(u, why, v) { this.cnt[why]++; this.S.bad(); let a = this.bad.get(u); if (!a) { this.bad.set(u, a = { n: 0 }); if (this.bad.size > 500) this.bad.delete(this.bad.keys().next().value); } a.n++; a.why = why; a.v = String(v).slice(0, 24); a.d = this.R.get(u).d; a.t = this.o.now(); }
+  flag(u, why, v) { this.cnt[why]++; this.S.bad(u, why === 'clash' || (this.S.t0 > 0 && this.o.now() - this.S.t0 > WEEK)); let a = this.bad.get(u); if (!a) { this.bad.set(u, a = { n: 0 }); if (this.bad.size > 500) this.bad.delete(this.bad.keys().next().value); } a.n++; a.why = why; a.v = String(v).slice(0, 24); a.d = this.R.get(u).d; a.t = this.o.now(); }
   // ชื่อที่ควรติดไปกับข้อความของบัญชี u ซึ่งเครื่องส่งมาว่า v
   judge(u, v) {
     const now = this.o.now(), nn = norm(v); this.cnt.chk++; this.S.hit(); let r = this.R.get(u); if (!r) { const s = this.saveName(u, now); if (!s && (NONE.has(nn) || this.q.length)) return v; r = this.put(u, s || v, this.q.length > 0); }
@@ -60,7 +60,7 @@ class Names {
   tick() { this.at = this.o.now(); if (this.q.length) return; this.S.tick(); for (const [u, a] of this.sv) if (this.at - a.t > 600000) this.sv.delete(u); if (this.bad.size) this.o.out([...this.bad].slice(-60)); }
   fill() { const now = this.o.now(); for (let i = 0; i < 5 && this.q.length; i++) { const u = this.q.shift(); if (this.R.has(u)) continue; const n = this.saveName(u, now); this.sv.delete(u); if (n) this.put(u, n, 1); } if (!this.q.length && !this.S.t0) this.S.first(); }
   arm() { clearInterval(this.iv); clearInterval(this.fv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); if (this.q.length) { this.fv = setInterval(() => { try { this.fill(); if (!this.q.length) clearInterval(this.fv); } catch (e) { this.oops(e); } }, 250); this.fv.unref(); } }
-  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, n: this.R.size, wait: this.q.length, bad: this.bad.size, clean: this.S.hours(), err: this.err }, this.cnt); }
+  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, n: this.R.size, wait: this.q.length, bad: this.bad.size, clean: this.S.hours(), day: this.S.days(), err: this.err }, this.cnt); }
   guards(G) {
     G.reg({ id: 'name_on', sys: 'ผู้ตัดสินชื่อ', n: 'ตัวเดินนาทีละครั้งยังเดินอยู่', chk: () => (this.o.now() - this.at > 5 * this.o.every + 5000 ? 'ตัวเดินหยุด' : ''), fix: () => { this.arm(); this.tick(); } });
     const st = this.srv.store, n9 = () => st.keys([REG]).filter(u => u[0] !== '_').length;
