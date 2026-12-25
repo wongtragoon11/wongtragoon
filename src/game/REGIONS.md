@@ -289,7 +289,7 @@
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
-| 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
+| 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 29K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
 | 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 110K | ดึงไฟล์ src/modern/systems/radioSystem.js |
