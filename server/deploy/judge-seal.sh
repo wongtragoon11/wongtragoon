@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ปิดผนึกคำสั่งของสวิตช์ตัดสินจริง (รอบ 315 ดู server/src/judge.js) เปิดได้เครื่องเดียวคือเครื่องเซิร์ฟเวอร์ รันในเครื่องของผู้ช่วย
 # ใช้: bash server/deploy/judge-seal.sh คำสั่ง.json   ได้ข้อความบรรทัดเดียว ส่งด้วย gh workflow run deploy-thai.yml --ref main -f mode=judge -f text="ข้อความนั้น"
-# คำสั่ง.json: {"on":1,"real":{"mon":[...],"itm":[...],"rlm":[...]},"proof":{...}} ห้ามอยู่ในคลัง เพราะบอกได้ว่าเหตุไหนยังไม่ถูกแก้จริง (คลังเปิดสาธารณะ) ฉบับที่ใช้อยู่อ่านได้จากรายงานเข้ารหัส bash server/deploy/read-report.sh หัวข้อ #judge
+# คำสั่ง.json: {"on":1,"real":{"mon":[...],"itm":[...],"rlm":[...],"jad":[...]},"proof":{...}} ห้ามอยู่ในคลัง เพราะบอกได้ว่าเหตุไหนยังไม่ถูกแก้จริง (คลังเปิดสาธารณะ) ฉบับที่ใช้อยู่อ่านได้จากรายงานเข้ารหัส bash server/deploy/read-report.sh หัวข้อ #judge
 set -euo pipefail; umask 077
 IN="$(cd "$(dirname "${1:?ต้องบอกไฟล์คำสั่ง}")" && pwd)/$(basename "$1")"; HERE="$(cd "$(dirname "$0")/../.." && pwd)"; PUB="${PUB:-$HERE/server/private/host.pub}"
 case "$IN" in "$HERE"/*) echo "ไม่ผ่าน: ไฟล์คำสั่งอยู่ในคลัง ย้ายออกก่อน" >&2; exit 1;; esac

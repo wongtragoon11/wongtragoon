@@ -2,7 +2,7 @@
 // ชุดทดสอบตัวกันและตัวซ่อมของเซิร์ฟเวอร์รอบ 278 (กฎเหล็กข้อ 27 ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย")
 // เปิดเซิร์ฟเวอร์ตัวจริงครบทุกระบบ แล้วแกล้งทำพังจริงทีละตัว ต้องเห็นครบสามจังหวะ: ฟ้อง ซ่อม เงียบ และของที่ระบบนั้นดูแลยังใช้ได้จริง
 // รายชื่อมาจากทะเบียนของเซิร์ฟเวอร์เอง เพิ่มตัวกันใหม่แล้วไม่มีข้อที่แกล้งทำพังในไฟล์นี้ = ตก
-// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 74 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 78 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer, pushId } = require('../src/server'), { Guards, base } = require('../src/guards'), money = require('../src/money'), items = require('../src/items'), realm = require('../src/realm'), truth = require('../src/truth'), link = require('../src/link'), watch = require('../src/watch'), crowd = require('../src/crowd'), inbox = require('../src/inbox'), WebSocket = require('../vendor/ws'), { device, fresh } = require('./led278');
 const RF = path.join(__dirname, '..', '..', 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-')); let P = 0, F = 0;
