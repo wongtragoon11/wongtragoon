@@ -66,14 +66,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cashScan=()=>{const c=J.cash;if(!c)return false;const u=c.cust;if(!u){MW.tell('ยังไม่มีลูกค้า');return false}
   fx('mwbeep');u.left--;if(u.left>0){MW.tell('เหลือ '+u.left+' ชิ้น',1);return true}
   billFx(1,.05);fx('mwcoin',.6);/* รอบ 220: รับแบงก์จากลูกค้า แล้วทอนเหรียญ */fx('mwrcpt',.95);fx('mwbag',1.6);act('mwpay');c.cust=null;c.served++;c.next=Date.now()+cGap();const ok=payOut(CPAY,'jc',1,'mcsh');if(ok)c.got+=CPAY;try{const L9=LF();if(L9)L9.add({thi:-3,ene:-3})}catch(e){}
-  MW.tell('ลูกค้าไปแล้ว '+(ok?'ได้ '+CPAY+' บาท':'แต่บันทึกเงินไม่สำเร็จ'));return true};
+  MW.tell('ลูกค้าไปแล้ว '+(ok?'ได้ '+CPAY+' บาท':'แต่บันทึกเงินไม่สำเร็จ'));MW.vo('jcd');return true};
  const cashEnd=why=>{const c=J.cash;if(J.k!=='cash'||!c)return;J.k='';J.cash=null;
   MW.tell((why?why+' ':'')+'เลิกกะแล้ว '+c.served+' คน ได้ '+c.got+' บาท')};
  /* จ่ายค่าจ้างเป็นงวด: s = สถานะกะ (t0 เวลาเริ่ม pm นาทีที่จ่ายแล้ว got เงินที่ได้แล้ว pt เวลาที่ลองจ่ายล่าสุด) CH = [นาทีต่องวด บาทต่องวด] upto = เวลาสิ้นสุดที่นับได้ */
  const chunkPay=(s,CH,upto,now)=>{const min=Math.floor((upto-s.t0)/60000);if(min-s.pm<CH[0]||now-s.pt<5000)return 0;s.pt=now;if(!payOut(CH[1],null,0,'mchk,'+CH[0]+','+CH[1]))return 0;s.pm+=CH[0];s.got+=CH[1];MW.tell('ครบ '+CH[0]+' นาที ได้ '+CH[1]+' บาท');return CH[1]};
  const cashTick=now=>{const c=J.cash;if(!c)return;if(!atStaff())return cashEnd('ออกจากหลังเคาน์เตอร์');const u=c.cust;
   if(!u){if(now>=c.next){const n=1+Math.floor(Math.random()*4);c.cust={n,left:n,t:now,due:now+CWAIT};try{const A9=AUS(),W0=Wd();if(A9){A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55);for(let i=0;i<n;i++)A9.fx('mwput',1.4+i*.35,.6)}}catch(e){}
-    MW.tell('ลูกค้ามา '+n+' ชิ้น')}return}
+    MW.tell('ลูกค้ามา '+n+' ชิ้น');MW.vo('jc')}return}
   if(now>u.due){c.cust=null;c.miss++;c.next=now+cGap();if(c.miss>=CMISS)return cashEnd('ลูกค้าเดินออก '+CMISS+' คนแล้ว ผู้จัดการให้พักกะ');MW.tell('ลูกค้ารอนานเกินไป เดินออกไปแล้ว')}};
  /* ---------- 3) งานเก็บขยะในสวน ---------- */
  const inPark=(x,y)=>{try{const W0=Wd(),l=(x==null?S.x:x)-W0.X0,t=(y==null?S.y:y)-W0.Y0;return MW.in1&&l>=2&&l<=287&&t>=310&&t<=598}catch(e){return false}};

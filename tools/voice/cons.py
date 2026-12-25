@@ -10,7 +10,7 @@ def first(k): # เสียงแรกของคนนั้น ไม่ม
     return load(f)
 K=sorted({i['key'] for i in IT}); E={k:emb(*first(k)) for k in K}; bad=0
 for i in IT:
-    y,sr=load('%s/%s.wav'%(NEW,i['id'])); e=emb(y,sr); s=float(e@E[i['key']]); o=max((float(e@E[k]),k) for k in K if k!=i['key']); h=[H._z.hear(r,y,sr) for r in (H._z.Z,H._z.Y)]; T=pick._n(i['text']); c=[round(pick._lev(T,pick._n(x))/len(T),2) for x in h]
+    y,sr=load('%s/%s.wav'%(NEW,i['id'])); e=emb(y,sr); s=float(e@E[i['key']]); o=max([(float(e@E[k]),k) for k in K if k!=i['key']],default=(0.,'-')); h=[H._z.hear(r,y,sr) for r in (H._z.Z,H._z.Y)]; T=pick._n(i['text']); c=[round(pick._lev(T,pick._n(x))/len(T),2) for x in h]
     p=H.parselmouth.Sound(y.astype('float64'),sr).to_pitch_ac(time_step=.01,pitch_floor=70,pitch_ceiling=750).selected_array['frequency']; p=p[p>0]; ok=s>o[0] and s>.45 and min(c)<=.1; bad+=not ok
     print('ผ่าน' if ok else 'ไม่ผ่าน',i['id'],'เหมือนคนเดิม %.2f'%s,'เหมือนคนอื่นสุด %.2f %s'%o,'สูงต่ำ %d'%np.median(p),'%.1f วิ'%(len(y)/sr),c,'|',i['text'],'|',h[1])
 print('รวม',len(IT),'ไม่ผ่าน',bad)
