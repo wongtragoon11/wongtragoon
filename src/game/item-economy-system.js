@@ -42,7 +42,7 @@ function invEnt(x){if(!x)return;const id=x.id;QTY.back={id,i:mn?mn.i:0};
  if(id==='$a')return say(S.arm&&I[S.arm]?'สวมอยู่ '+I[S.arm].n+' — '+descOf(S.arm)+' ถอดได้ที่เมนูอุปกรณ์ กด C':'ไม่ได้สวมเกราะ');/* เดิมกด Enter ที่บรรทัดนี้แล้วหินวิญญาณหายไป 1 ก้อน (บั๊ก) */
  if(!I[id]||!S.inv.some(a=>a.id===id))return say('ไม่มีของชิ้นนี้แล้ว');
  useAsk(id)}
-function invDel(x){if(!x)return;const id=x.id;QTY.back={id,i:mn?mn.i:0};if(id==='$a')return say('ถอดเกราะที่เมนูอุปกรณ์ กด C ก่อน จึงจะทิ้งได้');if(slBagOk({id}))return slDisAsk(id);/* รอบ 164: Delete ที่วิญญาณ = สลายได้เศษหินคืน */if(id[0]==='$')return say('ทิ้งเงินไม่ได้');dropAsk(id)}
+function invDel(x){if(!x)return;const id=x.id;QTY.back={id,i:mn?mn.i:0};if(id==='$a')return say('ถอดเกราะที่เมนูอุปกรณ์ กด C ก่อน จึงจะทิ้งได้');if(slBagOk({id}))return slDisAsk(id);/* รอบ 164: Delete ที่วิญญาณ = สลายได้เศษหินคืน */if(id.indexOf('$j')===0)return say('ของร้านหยกทิ้งไม่ได้');/* รอบ 326 */if(id[0]==='$')return say('ทิ้งเงินไม่ได้');dropAsk(id)}
 /* หน้าต่างเลือกจำนวน: 1 / ตัวเลือกพิเศษ (เช่น จนเลือดเต็ม) / 5 / 10 / 50 / ครึ่งหนึ่ง / ทั้งหมด / พิมพ์จำนวนเอง
    กดตัวเลข 0 ถึง 9 ใส่จำนวนได้ทันที Delete ลบตัวเลขทีละตัว Enter ยืนยัน Esc กลับเข้ากระเป๋า ตรวจจำนวนทุกครั้ง (เป็นตัวเลข 1 ขึ้นไป ไม่เกินที่มี) */
 function qtyOpts(have,extra){const L=[],seen=new Set(),push=(n,t)=>{n=Math.floor(n);if(!(n>=1&&n<=have)||seen.has(n))return;seen.add(n);L.push({n,t})};

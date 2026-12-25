@@ -6,7 +6,7 @@
 /* ตัวกัน: ชุดเสียงมาแล้วแต่เกมไม่ผูก / ตัวโหลดหยุดทั้งที่ยังขาด / ตารางเสียงไม่ครบหลังชุดเสียงมา / ข่าวและคู่มือหาย ซ่อมด้วยการผูกใหม่ เริ่มรอบเก็บตกใหม่ คิดตารางใหม่ ใส่คืน
    ขาดชุดหลักนานเกิน 10 นาทีฟ้องอย่างเดียว (เน็ตของผู้เล่นซ่อมแทนไม่ได้ ตัวโหลดลองเองอยู่แล้ว) ระหว่างรอไม่ถึง 10 นาที ตัวตรวจไฟล์เสียงของระบบอื่นเงียบ (HOOK.sndWait) */
 try{(()=>{const N='ชุดเสียง',F={up:Date.now(),told:0,err:0};window.__SL325=F;
- const AU=()=>window.__AUDIO||{},X9=()=>window.__SFXX189||{},X8=()=>window.__SFXX||{},PK=()=>window.__PK325||{G:[]},dead=q=>q.ok||q.bad>=3||q.nf>=5;let lastG=Date.now(),wakeT=0;
+ const AU=()=>window.__AUDIO||{},X9=()=>window.__SFXX189||{},X8=()=>window.__SFXX||{},PK=()=>window.__PK325||{G:[]},dead=q=>q.lz||q.ok||q.bad>=3||q.nf>=5;/* รอบ 326 lz = ชุดที่โหลดเมื่อต้องใช้ ไม่นับว่าขาด */let lastG=Date.now(),wakeT=0;
  const wk=()=>{const n=Date.now();if(n-lastG>8000)wakeT=n;lastG=n;return n};
  /* ชื่อเสียงตัวแรกกับลูปตัวแรกของแต่ละชุด มีครบ = เกมผูกชุดนั้นแล้ว */
  const S9={},nm=i=>S9[i]||(S9[i]=(()=>{const M=X9().man||{},e=(M.e||[]).find(a=>a[1]===i),b=Object.values(M.beds||{}).find(a=>a[1]===i);return [e&&e[0],b&&b[0]].filter(Boolean)})());
