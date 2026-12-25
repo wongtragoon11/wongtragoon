@@ -134,6 +134,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   const sn = [...new Set((rd('tools/gate.js').match(/tools\/tests-r209\/[A-Za-z0-9_./-]+\.js/g) || []))].filter(f => fs.existsSync(path.join(REPO, f))).filter(f => { const t = rd(f); return /showNews\(|A\.news\(|newsLast\(/.test(t) && !/NEWS\.reduce\(/.test(t); });
   ok('ชุดทดสอบในด่านที่ฟังประกาศข่าวล่าสุด อ่านหัวข้อจากข่าวบนสุดจริง ไม่จำข้อความของรอบตัวเอง (B292-06)', sn.length === 0, sn.join(' '));
   ok('ชุดทดสอบในด่านไม่คาดว่าข่าวรอบตัวเองอยู่บนสุดของ F5 โดยไม่ยอมข่าวรอบใหม่กว่า (B272-03)', bad.length === 0, bad.join(' ')); }
+// รอบ 326 (B326-06 เรื่องเดียวกับ B272-03 และเช็คลิสต์ข้อ 52): ข้อทดสอบที่นับตำแหน่งข่าวจากท้ายรายการแก่ตัวเอง รอบอื่นเพิ่มข่าวครบจำนวนแล้วตกทั้งที่เกมไม่เสีย ให้เทียบกับข่าวเพื่อนบ้านแทน
+{ const bad = []; for (const f of [...new Set([...rd('tools/gate.js').matchAll(/tools\/tests-r209\/[\w.\/-]+\.js/g)].map(m => m[0]))]) { if (!fs.existsSync(path.join(REPO, f))) continue; rd(f).split('\n').forEach((l, i) => { if (/ข่าว|NEWS/.test(l) && /length ?- ?\d+(?!\])/.test(l.replace(/length ?- ?1\b/g, ''))) bad.push(f + ':' + (i + 1)); }); }
+  ok('ชุดทดสอบในด่านไม่นับตำแหน่งข่าว F5 จากท้ายรายการ (B326-06)', !bad.length, bad.join(' ')); }
 // รอบ 272 ผู้ตรวจระบบตอบเองในเกม: อยู่ครบทุกจุดที่เรียก อ่านออกเสียงจริง ไม่ส่งข้อมูลเพิ่ม คลังคำถามเพิ่มได้อย่างเดียว (B272-01 B272-02)
 { const IQ = rd('src/game/inspector.js'), WS = rd('src/game/world-system.js'), AE = rd('src/game/audio-engine.js'), U2 = rd('src/game/ui-manager.js'), Q = require(path.join(REPO, 'tools/tests-r209/r272/q272.js'));
   ok('ผู้ตรวจระบบถูกเรียกจากแชทโลก แชทแผนที่ และข้อความถึงทีมงานครบ', /HOOK\.insp\.world\(fr,msg\)/.test(WS) && /HOOK\.insp\.map\(/.test(AE) && /HOOK\.insp\.priv\(/.test(U2) && /HOOK\.npcAns=/.test(WS));
