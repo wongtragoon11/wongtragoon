@@ -1,7 +1,32 @@
 {
  "r": "334",
  "doing": "ไปช่วยแชตเสียงรถเหยียบพื้นแต่ละแบบ (ผู้บงการสั่ง 26 ธ.ค. 04:04 ให้ช่วยกันเขียนแล้วขึ้นเว็บ) ยังไม่แตะไฟล์ รอแบ่งงานกับแชตหลัก",
- "state": "on",
- "files": [],
- "t": 1798232818587
+ "state": "done",
+ "files": [
+  "FILE_MAP.md",
+  "src/game/audio-engine.js",
+  "src/game/update-why.txt",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/bikeSystem.js",
+  "tools/gate.js",
+  "tools/soundlib/heard.tsv",
+  "tools/tests-r209/build334/build_audio334.py",
+  "tools/tests-r209/build334/inject334.py",
+  "tools/tests-r209/build334/plan334.json",
+  "tools/tests-r209/build334/snd/meta.json",
+  "tools/tests-r209/build334/snd/r_mwtycon_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtydrt_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtygra_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtygvl_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtymud_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtypud_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtypud_2.mp3",
+  "tools/tests-r209/build334/snd/r_mwtystn_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtysus_1.mp3",
+  "tools/tests-r209/build334/snd/r_mwtywet_1.mp3",
+  "tools/tests-r209/r265/t_car265.js"
+ ],
+ "t": 1798239365447,
+ "branch": "round334",
+ "sha": "963ab7c4118d"
 }
