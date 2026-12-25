@@ -209,6 +209,8 @@ export function thaiFix(cb, v) { ST.fixCb = typeof cb === 'function' ? cb : null
 // รอบ 318: เพื่อนและส่องกล้อง เกมส่งได้แค่สิ่งที่อยากทำ เซิร์ฟเวอร์ตัดสินและตอบผล {ok:1,...} หรือ {w:เหตุ} เรื่องที่เกิดเองส่งมาทางตัวรับ cb
 export function thaiFr(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: m && m.o === 'cam' ? 'cam' : 'fr' }), ms || 8000); }
 export function thaiFrOn(cb) { ST.frCb = typeof cb === 'function' ? cb : null; }
+// รอบ 323: คลังเพลงและคลิปในรถ (server/src/clips.js) เกมส่งได้แค่ ขอดู ขอค้น บอกรหัสคลิป เซิร์ฟเวอร์ตอบ {ok:1,...} หรือ {w:เหตุ} เรื่องที่เซิร์ฟเวอร์ต้องไปถามข้างนอกตอบช้าได้ถึง 25 วินาที
+export function thaiClip(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'clip' }), ms || 25000); }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
