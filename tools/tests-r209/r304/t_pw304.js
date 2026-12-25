@@ -82,7 +82,7 @@ if (FAST) { console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่าน�
      /* ง5 อสูรที่มีชีวิตอยู่เลือดเต็มตามค่าใหม่ */
      o.live=[MS.filter(m=>!m.dead).length,MS.filter(m=>!m.dead&&!(m.hp<=MD[m.k].hp&&m.hp>0)).length,MS.filter(m=>!m.dead&&m.hp===MD[m.k].hp).length];
      /* ง6 ราชันโลกใบเล็กแกร่งกว่าบอสต้นแบบ */
-     o.pw=null;const P9=window.__PW134&&window.__PW134.boss;if(P9&&P9.kind){const k=P9.kind(59),b=String(k).replace(/^pwboss_/,'');o.pw=[k,MD[k].hp/MD[b].hp,MD[k].atk/MD[b].atk,MD[k].def/MD[b].def]}
+     o.pw=null;const P9=window.__PW134&&window.__PW134.boss;if(P9&&P9.kind){const k=P9.kind(59),b=String(k).replace(/^pwboss_/,'');const c=C.L[b],e=old(b,c);o.pw=[k,MD[k].hp/MD[b].hp,MD[k].atk/MD[b].atk,MD[k].def/MD[b].def,MD[k].hp/W.PW.thr(MD[k].def,c.mr)/(10*c.tg*e.raw)];o.pwl=Object.keys(C.L).map(q=>[q,C.L[q].hk/C.L[q].hp]).filter(q=>!(q[1]>=1.999&&q[1]<=10.01))}
      o.pet=[(MD.nlb59.atkp||MD.nlb59.atk)===Math.max(MD.nlb59.atk0,Math.round(.022*C.ref(59).hp*(100+C.ref(59).def)/100/1.6))];
      o.ns=typeof nShort==='function'?[0,999999,1e6,999999999,35218456123,1e12,2.12e15,1.2e17,NaN].map(v=>nShort(v)):[];
      }catch(e){o.e=String(e&&e.stack||e).slice(0,300)}finally{S.step=s0}return o})()`);
@@ -94,7 +94,7 @@ if (FAST) { console.log(fail ? 'ตก ' + fail + ' ข้อ' : 'ผ่าน�
       ok(g.nn > 90 && g.n3.length === 0, 'ง4 อสูรทั่วไป ' + g.nn + ' ชนิดล้มในจำนวนครั้งเท่าก่อนแก้', g.n3.slice(0, 5)); ok(g.nb > 60 && g.b3.length === 0, 'ง5 บอส ' + g.nb + ' ตัวไม่มีตัวไหนเหนียวน้อยกว่าเดิม', g.b3.slice(0, 5));
       const h1 = g.hit.filter(q => !(q[1] >= .039 && q[1] <= .09)), h2 = g.hit.filter(q => !(q[2] >= .0005 && q[2] < q[1])); ok(h1.length === 0 && h2.length === 0, 'ง6 บอสตีคนอัปครบราว 4 ส่วนร้อย คนเต็มเพดานโดนน้อยกว่าแต่ไม่เป็นศูนย์ (เดิม 0.003 ส่วนร้อย)', [h1.slice(0, 3), h2.slice(0, 3)]);
       ok(g.live[0] > 5000 && g.live[1] === 0 && g.live[2] > g.live[0] * .99, 'ง7 อสูรที่มีชีวิตอยู่ ' + g.live[0] + ' ตัว เลือดปรับตามค่าใหม่ครบ', g.live);
-      ok(!!g.pw && Math.abs(g.pw[1] - 10) < .01 && Math.abs(g.pw[2] - 1.5) < .01 && g.pw[3] === 1, 'ง8 ราชันโลกใบเล็กเลือด 10 เท่าและตีแรง 1.5 เท่าของบอสต้นแบบ', g.pw); ok(g.pet[0], 'ง9 บอสตีสัตว์อสูรของผู้เล่นแรงเท่าเดิม');
+      ok(!!g.pw && g.pw[1] >= 1.999 && Math.abs(g.pw[2] - 1) < .001 && g.pw[3] === 1 && g.pw[4] >= .998 && g.pw[4] < 1.02 && g.pwl.length === 0, 'ง8 ราชันโลกใบเล็กเหนียวเท่าก่อนแก้ทุกครั้งที่ตี และเหนียวกว่าบอสต้นแบบ 2 ถึง 10 เท่า (ตัวนี้ ' + (g.pw || [])[1].toFixed(2) + ' เท่า คนอัปครบราว ' + Math.round(g.top * (g.pw || [])[1] / 60) + ' นาที)', [g.pw, g.pwl.slice(0, 4)]); ok(g.pet[0], 'ง9 บอสตีสัตว์อสูรของผู้เล่นแรงเท่าเดิม');
       ok(g.ns.join('|') === '0|999999|1 ล้าน|999 ล้าน|35.2 พันล้าน|1 ล้านล้าน|2.12 พันล้านล้าน|120 พันล้านล้าน|0', 'ง10 อ่านเลขย่อถูกทุกหลัก', g.ns);
       // ง11 ถึง ง14 เล่นจริง: ยืนในทุ่ง กดปุ่มวิชาใส่อสูร กด F ถามเลือด ใช้ฟาดวิญญาณจากเมนู แล้วให้บอสตีตอนใส่เกราะหนาเท่าเต็มเพดาน
       const sp = await A.ev(`(()=>{const m=MS.find(q=>q&&!q.dead&&q.z==='re');if(!m)return 0;tele(m.home[0],m.home[1],'ทดสอบ');S.known.includes('qiblast')||S.known.push('qiblast');S.step=59;S.hp=mhp();S.qi=mqi();S.slots[0]='fist';S.dmgN=1;const z=zoneAt(S.x,S.y);MS.forEach(q=>{if(q.z===z.id&&!q.dead&&Math.hypot(q.x-S.x,q.y-S.y)<30){q.hp=0;q.dead=Date.now()+6e5}});spawn(z,'nlm59',S.x+1,S.y);const n=MS[MS.length-1];n.tmp=1;n.stun=Date.now()+6e5;target=n;window.__T313=n;mode='play';mn=null;return z.id})()`);
