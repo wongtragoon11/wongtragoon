@@ -44,7 +44,7 @@ class Names {
   flag(u, why, v) { this.cnt[why]++; this.S.bad(u, why === 'clash' || (this.S.t0 > 0 && this.o.now() - this.S.t0 > WEEK)); let a = this.bad.get(u); if (!a) { this.bad.set(u, a = { n: 0 }); if (this.bad.size > 500) this.bad.delete(this.bad.keys().next().value); } a.n++; a.why = why; a.v = String(v).slice(0, 24); a.d = this.R.get(u).d; a.t = this.o.now(); }
   // ชื่อที่ควรติดไปกับข้อความของบัญชี u ซึ่งเครื่องส่งมาว่า v
   judge(u, v) {
-    const now = this.o.now(), nn = norm(v); this.cnt.chk++; this.S.hit(); let r = this.R.get(u); if (!r) { const s = this.saveName(u, now); if (!s && (NONE.has(nn) || this.q.length)) return v; r = this.put(u, s || v, this.q.length > 0); }
+    const now = this.o.now(), nn = norm(v); this.cnt.chk++; this.S.hit(u); let r = this.R.get(u); if (!r) { const s = this.saveName(u, now); if (!s && (NONE.has(nn) || this.q.length)) return v; r = this.put(u, s || v, this.q.length > 0); }
     if (r.k && !r.s && this.S.mode === 2 && !this.off) this.tell(u, r); if (this.same(r, v, nn)) { r.m0 = 0; return r.d; } if (NONE.has(nn)) return r.d; // เกมส่งชื่อกลางเมื่อยังไม่รู้ชื่อตัวเอง
     const s = this.saveName(u, now); if (s && !this.same(r, s, norm(s))) { r = this.put(u, s, 0); this.cnt.ren++; if (this.same(r, v, nn)) return r.d; }
     if (!r.m0) r.m0 = now; this.cnt.mis++; if (this.taken(nn, u) || reserved(nn)) this.flag(u, 'clash', v); else if (now - r.m0 > LATE) this.flag(u, 'late', v); return r.d;
@@ -65,7 +65,7 @@ class Names {
   fill() { const now = this.o.now(); for (let i = 0; i < 5 && this.q.length; i++) { const u = this.q.shift(); if (this.R.has(u)) continue; const n = this.saveName(u, now); this.sv.delete(u); if (n) this.put(u, n, 1); } if (!this.q.length && !this.S.t0) this.S.first(); }
   arm() { clearInterval(this.iv); clearInterval(this.fv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); if (this.q.length) this.drip(); }
   drip() { clearInterval(this.fv); this.fv = setInterval(() => { try { this.fill(); if (!this.q.length) clearInterval(this.fv); } catch (e) { this.oops(e); } }, 250); this.fv.unref(); }
-  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, n: this.R.size, wait: this.q.length, bad: this.bad.size, clean: this.S.hours(), day: this.S.days(), err: this.err }, this.cnt); }
+  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, n: this.R.size, wait: this.q.length, bad: this.bad.size, clean: this.S.hours(), day: this.S.days(), back: this.S.back, err: this.err }, this.cnt); }
   guards(G) {
     G.reg({ id: 'name_on', sys: 'ผู้ตัดสินชื่อ', n: 'ตัวเดินนาทีละครั้งยังเดินอยู่', chk: () => (this.o.now() - this.at > 5 * this.o.every + 5000 ? 'ตัวเดินหยุด' : ''), fix: () => { this.arm(); this.tick(); } });
     const st = this.srv.store, n9 = () => st.keys([REG]).filter(u => u[0] !== '_').length;

@@ -10,7 +10,7 @@ const BID = /^wb([0-9a-f]{8})_(\d{5})_(\d{1,3})$/, num = v => (typeof v === 'num
 class BossJade {
   constructor(srv, o) { this.srv = srv; this.o = Object.assign({ now: Date.now, log: () => { }, want: null, file: '', every: 60000, day: 3 * DAY, need: 20 }, o || {}); this.err = 0; this.lastE = ''; this.off = 0; this.cnt = { ask: 0, ok: 0, world: 0, zone: 0, hit: 0, sum: 0, no: 0 }; this.load(); }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินรางวัลราชันผิดพลาด', this.lastE); }
-  load() { this.t0 = this.o.now(); this.U = new Map(); this.F = new Map(); const st = this.srv.store; this.S = new Stage({ now: this.o.now, log: this.o.log, nm: 'ผู้ตัดสินรางวัลราชัน', key: 'bossj', file: this.o.file, want: this.o.want, day: this.o.day, need: this.o.need, get: () => st.get([KEEP, '_boss']), put: v => this.srv.engine.write(null, [{ p: [KEEP, '_boss'], v }], { admin: true }) }); }
+  load() { this.t0 = this.o.now(); this.U = new Map(); this.F = new Map(); const st = this.srv.store; this.S = new Stage({ now: this.o.now, log: this.o.log, nm: 'ผู้ตัดสินรางวัลราชัน', key: 'bossj', file: this.o.file, want: this.o.want, day: this.o.day, need: this.o.need, last: 6, most: 5, get: () => st.get([KEEP, '_boss']), put: v => this.srv.engine.write(null, [{ p: [KEEP, '_boss'], v }], { admin: true }) }); }
   // จำจากตำแหน่งที่เกมส่งอยู่แล้ว: อยู่ในป่าของโลกใบเล็กของใครครั้งล่าสุดเมื่อไร และแรงสะสมต่อราชันแต่ละตัว (1e8 = เลือดเต็มหนึ่งหลอด)
   seen(ops, auth) {
     if (!auth) return; const now = this.o.now(); for (const op of ops) {
@@ -33,13 +33,13 @@ class BossJade {
     let s = 0; for (const x of f.d.values()) s += x; return s < ENOUGH ? 'sum' : '';
   }
   pre(ops, auth) {
-    const mode = this.off ? 0 : this.S.mode; if (!mode || !auth) return ops; let why = '', op = null; try { op = ops.find(x => x.p[0] === 'premlog' && x.p.length === 3 && x.p[1] === auth.uid && x.p[2][0] === 'b' && x.v && typeof x.v.w === 'string'); if (!op) return ops; if (!this.S.t0) this.S.first(); this.cnt.ask++; if (this.o.now() - this.t0 < NEAR) return ops; this.S.hit(); /* เพิ่งเริ่มบริการใหม่ ที่จำไว้หายหมด ยังตัดสินไม่ได้ */ why = this.why(auth.uid, op.v.w, this.o.now()); } catch (e) { this.oops(e); return ops; }
+    const mode = this.off ? 0 : this.S.mode; if (!mode || !auth) return ops; let why = '', op = null; try { op = ops.find(x => x.p[0] === 'premlog' && x.p.length === 3 && x.p[1] === auth.uid && x.p[2][0] === 'b' && x.v && typeof x.v.w === 'string'); if (!op) return ops; if (!this.S.t0) this.S.first(); this.cnt.ask++; if (this.o.now() - this.t0 < NEAR) return ops; this.S.hit(auth.uid); /* เพิ่งเริ่มบริการใหม่ ที่จำไว้หายหมด ยังตัดสินไม่ได้ */ why = this.why(auth.uid, op.v.w, this.o.now()); } catch (e) { this.oops(e); return ops; }
     if (!why) { this.cnt.ok++; return ops; } this.cnt[why]++; this.S.bad(auth.uid, this.sure(auth.uid, op.v.w)); if (mode !== 2) return ops; this.cnt.no++; throw new BadReq('permission_denied', 'ยังไม่พบว่าได้สู้กับราชันตัวนี้');
   }
   tick() { this.at = this.o.now(); if (!this.S.t0) this.S.first(); /* ไม่เขียนตอนเปิดโปรแกรม (B316-08) */ this.S.tick(); for (const [k, a] of this.U) if (this.at - a.n > 2 * NEAR) this.U.delete(k); for (const [k, f] of this.F) if (this.at - f.t > DAY) this.F.delete(k); }
   arm() { clearInterval(this.iv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); }
   stop() { clearInterval(this.iv); }
-  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, clean: this.S.hours(), day: this.S.days(), err: this.err }, this.cnt); }
+  status() { return Object.assign({ on: this.off ? 0 : this.S.mode, clean: this.S.hours(), day: this.S.days(), back: this.S.back, err: this.err }, this.cnt); }
   guards(G) {
     G.reg({ id: 'bossj_on', sys: 'ผู้ตัดสินรางวัลราชัน', n: 'ตัวเดินนาทีละครั้งยังเดินอยู่', chk: () => (this.o.now() - this.at > 5 * this.o.every + 5000 ? 'ตัวเดินหยุด' : ''), fix: () => { this.arm(); this.tick(); } });
     let e0 = this.err; G.reg({ id: 'bossj_mem', sys: 'ผู้ตัดสินรางวัลราชัน', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => (this.err - e0 > 20 ? 'ผิดพลาด ' + (this.err - e0) + ' ครั้ง ' + this.lastE : this.U.size > 20000 || this.F.size > 20000 ? 'ที่จำไว้โตเกิน' : ''), fix: () => { e0 = this.err; this.load(); }, off: () => { this.off = 1; }, on: () => { e0 = this.err; this.off = 0; this.load(); } });
