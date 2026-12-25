@@ -6,9 +6,13 @@
   "src/modern/systems/radioSystem.js",
   "tools/gate.js",
   "tools/tests-r209/r268/ytstub268.js",
-  "tools/tests-r209/r324/t_car324.js"
+  "tools/tests-r209/r324/live324.js",
+  "tools/tests-r209/r324/t_car324.js",
+  "CLAUDE.md",
+  "src/game/update-why.txt",
+  "src/modern/systems/carSystem.js"
  ],
- "t": 1798218589123,
+ "t": 1798218724805,
  "branch": "round324",
- "sha": "c8ea7d672817"
+ "sha": "503793864dbd"
 }
