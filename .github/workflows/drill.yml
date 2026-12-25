@@ -23,10 +23,14 @@ jobs:
           for i in $(seq 1 60); do ssh vm true 2>/dev/null && break; sleep 3; done; ssh vm 'cloud-init status --wait >/dev/null; systemctl disable -q --now unattended-upgrades apt-daily.timer apt-daily-upgrade.timer 2>/dev/null; uname -r; nproc; free -m | sed -n 2p'
       - name: ติดตั้งด้วยตัวติดตั้งจริง
         run: ssh vm "BRANCH='${{ github.ref_name }}' PUBLIC_IP=127.0.0.1 DRILL=1 bash -s" < server/deploy/install.sh
+      # ทางเข้าของผู้ดูแลเครื่อง (รอบ 316) ล็อกค้างไว้ให้ข้อเครื่องดับข้างล่างเจอเครื่องที่ล็อกแล้วเหมือนเครื่องจริง   สาขา drill/door-* ซ้อมเฉพาะส่วนนี้ (node tools/drill.js --door)
+      - name: ทางเข้าของผู้ดูแล
+        run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null; bash server/test/drill316.sh
       - name: ทำพังทุกแบบ
+        if: ${{ !startsWith(github.ref_name, 'drill/door-') }}
         run: ssh vm "cd /opt/ipo-thai/repo && cp server/test/drill309.js /root/ && DRILL=1 BRANCH='${{ github.ref_name }}' /opt/node22/bin/node --no-warnings /root/drill309.js"
       - name: เครื่องดับทั้งเครื่องแล้วกลับมาเอง
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !startsWith(github.ref_name, 'drill/door-') }}
         run: |
           H=127-0-0-1.sslip.io; ok() { curl -fsSk -o /dev/null -m 3 --resolve "$H:4443:127.0.0.1" "https://$H:4443/healthz" 2>/dev/null; }; BAD=0
           go() { local t0 e="" d; for i in $(seq 1 60); do ok && break; sleep 1; done; sleep 65; t0=$(date +%s); eval "$2" || true; sleep 3; for i in $(seq 1 240); do if ok && [ "$(ssh vm 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null)" != "$B" ]; then break; fi; sleep 1; done; d=$(($(date +%s) - t0)); sleep 25
@@ -38,6 +42,9 @@ jobs:
           b; go 'ช3 ระบบของเครื่องล้ม (kernel panic)' "timeout 4 ssh vm 'echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger'"
           b; go 'ช4 เกมเปิดไม่ขึ้นทุกทาง ผู้เฝ้าเครื่องสั่งเปิดเครื่องใหม่เอง' "ssh vm 'echo KEEP_MINUP=30 >> /etc/ipo-keeper.conf; rm -f /var/lib/ipo-keeper/reboot.at; mkdir -p /run/systemd/system/ipo-thai.service.d; printf \"[Service]\nExecStart=\nExecStart=/bin/false\n\" > /run/systemd/system/ipo-thai.service.d/x.conf; systemctl daemon-reload; systemctl restart ipo-keeper; sleep 6; systemctl restart ipo-thai'"
           exit $BAD
+      - name: ทางเข้าของผู้ดูแลหลังเครื่องดับ
+        if: ${{ !cancelled() }}
+        run: bash server/test/drill316.sh check
       - name: บันทึกของเครื่องจำลองเมื่อไม่ผ่าน
         if: failure()
-        run: ssh vm 'journalctl -u ipo-keeper -n 120 --no-pager -o short-monotonic | cut -c1-260; journalctl -u ipo-thai -n 30 --no-pager -o cat | cut -c1-200' || tail -c 3000 ~/vm/serial.log
+        run: ssh vm 'sshd -T 2>&1 | grep -E "^(password|kbd|permitroot|authenticationm)"; ls -l /etc/ssh/sshd_config.d /var/lib/ipo-door; journalctl -u ssh -n 40 --no-pager -o cat | cut -c1-160; journalctl -u ipo-keeper -n 120 --no-pager -o short-monotonic | cut -c1-260; journalctl -u ipo-thai -n 30 --no-pager -o cat | cut -c1-200' || tail -c 3000 ~/vm/serial.log

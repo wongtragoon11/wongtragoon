@@ -27,13 +27,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว ไม่มีขั้นไหนใช้รหัสผ่าน (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - name: ซ้อมย้ายและซ้อมส่ง
         env:
           GH_TOKEN: ${{ github.token }}
           BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           SHIP: '1'
-        run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          sudo apt-get install -y -qq sshpass >/dev/null
-          bash server/deploy/rehearse-migrate.sh
+        run: bash server/deploy/rehearse-migrate.sh

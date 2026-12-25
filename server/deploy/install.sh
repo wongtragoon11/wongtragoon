@@ -101,7 +101,8 @@ $TLS
 EOF
 sed -i '/^$/d' /tmp/Caddyfile.new
 if cmp -s /tmp/Caddyfile.new /etc/caddy/Caddyfile && systemctl is-active -q caddy; then echo "ค่าตั้งเดิม ไม่เริ่มใหม่ (ผู้เล่นไม่หลุดซ้ำ)"; else install -m 644 /tmp/Caddyfile.new /etc/caddy/Caddyfile; systemctl enable -q caddy; systemctl restart caddy; if [ -n "$TLS" ]; then sleep 3; caddy trust >/dev/null 2>&1 || true; fi; fi
-step "6 ไฟร์วอลล์"; ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null
+# ทางเข้าของผู้ดูแล (22) กั้นที่อยู่ที่ต่อเกิน 5 ครั้งใน 30 วินาที (รอบ 316 door.sh)   เครื่องซ้อมสั่งงานถี่กว่านั้นจากที่อยู่เดียว จึงยกเว้นให้เฉพาะเครื่องซ้อม
+step "6 ไฟร์วอลล์"; if [ "${DRILL:-0}" = 1 ]; then ufw allow from 10.0.2.2 to any port 22 proto tcp >/dev/null; fi; ufw limit 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null
 step "7 ตรวจ"
 for i in $(seq 1 20); do curl -fsS --max-time 3 http://127.0.0.1:8787/status >/dev/null 2>&1 && break; sleep 1; done
 echo "ในเครื่อง: $(curl -fsS --max-time 5 http://127.0.0.1:8787/status | cut -c1-160)"
@@ -110,7 +111,7 @@ if [ "$ok" = 1 ]; then echo "ผ่าน: https://$HOST/status ตอบแล�
 step "7.5 ผู้เฝ้าเครื่อง (รอบ 309)"
 cp /etc/caddy/Caddyfile "$KD/Caddyfile" # เว็บตอบแล้ว ค่าตั้งชุดนี้ใช้ได้
 printf 'kernel.panic=10\nkernel.panic_on_oops=1\n' > /etc/sysctl.d/60-ipo.conf; sysctl -q -p /etc/sysctl.d/60-ipo.conf || true # เครื่องล้มแล้วเปิดใหม่เองใน 10 วินาที
-mkdir -p "$KL"; for i in deploy/keeper.sh deploy/hangwhy.js src/heal.js; do install -m 755 "$R/server/$i" "$KL/$(basename "$i").new"; mv -f "$KL/$(basename "$i").new" "$KL/$(basename "$i")"; done # เปลี่ยนชื่อทับ ตัวที่กำลังทำงานอ่านไฟล์เดิมต่อได้
+mkdir -p "$KL"; for i in deploy/keeper.sh deploy/door.sh deploy/hangwhy.js src/heal.js; do install -m 755 "$R/server/$i" "$KL/$(basename "$i").new"; mv -f "$KL/$(basename "$i").new" "$KL/$(basename "$i")"; done # เปลี่ยนชื่อทับ ตัวที่กำลังทำงานอ่านไฟล์เดิมต่อได้
 { grep -v '^KEEP_HOST=' /etc/ipo-keeper.conf 2>/dev/null || true; echo "KEEP_HOST=$HOST"; } > /tmp/ipo-keeper.conf; install -m 644 /tmp/ipo-keeper.conf /etc/ipo-keeper.conf
 for i in ipo-keeper.service ipo-keeper-wake.path ipo-keeper-wake.service; do install -m 644 "$R/server/deploy/$i" "/etc/systemd/system/$i"; done
 rm -f /var/lib/ipo-thai/inbox/wake-keeper "$KR/hold"; systemctl daemon-reload; systemctl enable -q ipo-keeper ipo-keeper-wake.path; systemctl restart ipo-keeper ipo-keeper-wake.path

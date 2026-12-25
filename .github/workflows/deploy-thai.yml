@@ -1,11 +1,11 @@
 # ติดตั้งหรืออัปเดตเซิร์ฟเวอร์ไทย (รอบ 267 ขั้นที่ 2) ทำงานเมื่อแก้ไฟล์ .github/deploy-thai-now ในสาขา round267 หรือ main หรือกดรันเอง
-# ใช้ความลับของคลัง TH_SSH_PASSWORD (รหัสผ่าน root ของเครื่อง ผู้บงการใส่เอง ไม่อยู่ในคลัง) และตัวแปร TH_SSH_HOST ในไฟล์นี้ (เลข IP ไม่ใช่ความลับ)
+# เข้าเครื่องด้วยกุญแจที่คิดขึ้นใหม่ทุกงานจากความลับสองตัวของคลัง TH_SSH_PASSWORD และ BACKUP_PASSWORD (ผู้บงการใส่เอง ไม่อยู่ในคลัง รอบ 316) และตัวแปร TH_SSH_HOST ในไฟล์นี้ (เลข IP ไม่ใช่ความลับ)
 name: ติดตั้งเซิร์ฟเวอร์ไทย
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)'
+        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่อง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)'
         default: install
       text:
         description: 'announce = ข้อความประกาศ ไม่เกิน 300 ตัวอักษร   install = เหตุผลที่เริ่มบริการใหม่ ไม่เกิน 200 ตัวอักษร ต้องใส่ทุกครั้ง (อ่านต่อท้ายคำว่า เพราะ)'
@@ -34,79 +34,74 @@ jobs:
             server/deploy
             server/private
             .github
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว ไม่มีขั้นไหนใช้รหัสผ่าน (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       # กฎเหล็กข้อ 26 (ผู้บงการสั่ง 24 ธ.ค. 2569 12:10): เริ่มบริการใหม่ทุกครั้งต้องบอกผู้เล่นก่อน 60 วินาทีว่าเพราะอะไร ไม่มีเหตุผล = งานหยุด ประกาศไม่ได้เพราะเซิร์ฟเวอร์ล่มอยู่แล้ว = ติดตั้งต่อ
       - name: บอกเหตุผลแล้วรอ 60 วินาที
-        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' && inputs.mode != 'rescue' }}
+        if: ${{ github.event_name == 'push' || inputs.mode == 'install' }}
         env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           TEXT: ${{ inputs.text }}
           RID: r${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           [ -n "$TEXT" ] || TEXT="$(sed -n 's/^เหตุผล: *//p' .github/deploy-thai-now | head -n 1)"
           [ "${#TEXT}" -ge 8 ] || { echo "ต้องบอกเหตุผลที่เริ่มบริการใหม่ในช่อง text หรือบรรทัด เหตุผล: ใน .github/deploy-thai-now (กฎเหล็กข้อ 26)"; exit 1; }
           if printf %s "$TEXT" | grep -qEf server/deploy/devwords.txt; then echo "ข้อความถึงผู้เล่นห้ามกล่าวถึงเรื่องของผู้พัฒนา (กฎเหล็กข้อ 32)"; exit 1; fi
-          sudo apt-get install -y -qq sshpass >/dev/null
           B="$(printf 'เซิร์ฟเวอร์จะเริ่มใหม่ในอีก 60 วินาที เพราะ%s เกมต่อกลับให้เอง' "${TEXT#เพราะ}" | base64 -w0)"
-          if sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh; then sleep 60; else echo "ประกาศไม่ได้ เซิร์ฟเวอร์อาจล่มอยู่ ติดตั้งต่อ"; fi
+          if bash server/deploy/door-ssh.sh "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh; then sleep 60; else echo "ประกาศไม่ได้ เซิร์ฟเวอร์อาจล่มอยู่ ติดตั้งต่อ"; fi
       - name: ติดตั้ง
-        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' && inputs.mode != 'rescue' }}
-        env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
-        run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          sudo apt-get install -y -qq sshpass >/dev/null
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
+        if: ${{ github.event_name == 'push' || inputs.mode == 'install' }}
+        run: bash server/deploy/door-ssh.sh "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
       # เซิร์ฟเวอร์ไม่ตอบจากข้างนอก (รอบ 309): สั่งผู้เฝ้าเครื่องบนเครื่องให้กู้ แล้วถามหน้าสถานะจากเครื่องของ GitHub อีกครั้ง   เซิร์ฟเวอร์ปกติอยู่ สั่งแล้วผู้เล่นไม่หลุด
       - name: กู้เซิร์ฟเวอร์
         if: ${{ inputs.mode == 'rescue' }}
-        env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 root@"$TH_SSH_HOST" "bash -s" < server/deploy/rescue.sh
+          bash server/deploy/door-ssh.sh "bash -s" < server/deploy/rescue.sh
           for i in 1 2 3 4 5; do curl -fsS -o /dev/null -m 10 "https://$(echo "$TH_SSH_HOST" | tr . -).sslip.io/healthz" && { echo "ผ่าน: ตอบจากข้างนอกแล้ว"; exit 0; }; sleep 5; done; echo "ไม่ผ่าน: ในเครื่องตอบแต่จากข้างนอกยังเข้าไม่ได้"; exit 1
       - name: ประกาศถึงผู้เล่น
         if: ${{ inputs.text != '' && inputs.mode == 'announce' }}
         env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           TEXT: ${{ inputs.text }}
           RID: r${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           if printf %s "$TEXT" | grep -qEf server/deploy/devwords.txt; then echo "ข้อความถึงผู้เล่นห้ามกล่าวถึงเรื่องของผู้พัฒนา (กฎเหล็กข้อ 32)"; exit 1; fi
           B="$(printf %s "$TEXT" | base64 -w0)"
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh
-      # ส่วนตรวจส่วนตัว (รอบ 283): key สร้างกุญแจของเครื่องแล้วพิมพ์กุญแจสาธารณะ  put ส่งชุดที่ปิดผนึกไว้ในคลัง  off ถอดออก  ไม่เริ่มบริการใหม่ ผู้เล่นไม่หลุด
-      - name: ส่วนตรวจส่วนตัว
-        if: ${{ inputs.mode == 'side' }}
+          bash server/deploy/door-ssh.sh "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh
+      # ทางเข้าของผู้ดูแลเครื่อง (รอบ 316) ขั้นเดียวที่ใช้รหัสผ่าน: ใส่กุญแจครั้งแรก และลองว่ารหัสผ่านเข้าไม่ได้แล้วจริง  ผลที่พิมพ์มีแต่ผ่านหรือไม่ผ่าน
+      - name: ทางเข้าของผู้ดูแลเครื่อง
+        if: ${{ inputs.mode == 'door' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           ACT: ${{ inputs.text }}
         run: |
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          bash server/deploy/door-do.sh "$ACT"
+      # ส่วนตรวจส่วนตัว (รอบ 283): key สร้างกุญแจของเครื่องแล้วพิมพ์กุญแจสาธารณะ  put ส่งชุดที่ปิดผนึกไว้ในคลัง  off ถอดออก  ไม่เริ่มบริการใหม่ ผู้เล่นไม่หลุด
+      - name: ส่วนตรวจส่วนตัว
+        if: ${{ inputs.mode == 'side' }}
+        env:
+          ACT: ${{ inputs.text }}
+        run: |
           set -euo pipefail
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           case "$ACT" in key|put|off) ;; *) echo "text ต้องเป็น key put หรือ off"; exit 1;; esac
           B=""; if [ "$ACT" = put ]; then B="$(base64 -w0 server/private/side.sealed)"; fi
-          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "ACT='$ACT' SEALED_B64='$B' bash -s" < server/deploy/side-live.sh
+          bash server/deploy/door-ssh.sh "ACT='$ACT' SEALED_B64='$B' bash -s" < server/deploy/side-live.sh
       # คลังเป็นสาธารณะ บันทึกงานและไฟล์แนบใครก็เปิดได้ รายงานฉบับเต็มจึงถูกเข้ารหัสด้วยกุญแจของคนที่สั่งก่อนออกจากเครื่องของ GitHub เสมอ (รอบ 271)
       - name: อ่านรายงานตัวตรวจ (เข้ารหัส)
         if: ${{ inputs.mode == 'report' }}
         env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           PUB: ${{ inputs.pub }}
+          DOOR: ${{ inputs.text == 'door' && '1' || '0' }}
           SIZE: ${{ inputs.text == 'size' && '1' || '0' }}
           SIDE: ${{ inputs.text == 'side' && '1' || '0' }}
         run: |
           set -euo pipefail
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           printf %s "$PUB" | base64 -d > /tmp/pub.pem; openssl pkey -pubin -in /tmp/pub.pem -noout || { echo "กุญแจสาธารณะใช้ไม่ได้"; exit 1; }
-          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           K="$(openssl rand -hex 32)"; echo "::add-mask::$K"; export K; mkdir -p out
-          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "SIDE=$SIDE SIZE=$SIZE bash -s" < server/deploy/report-live.sh | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
+          { bash server/deploy/door-ssh.sh "SIDE=$SIDE SIZE=$SIZE bash -s" < server/deploy/report-live.sh; if [ "$DOOR" = 1 ]; then echo "#door"; bash server/deploy/door-ssh.sh "bash -s look" < server/deploy/door.sh; fi; } | gzip -9 | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -out out/report.enc
           printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out out/key.enc
           echo "ขนาดรายงานที่เข้ารหัสแล้ว $(stat -c %s out/report.enc) ไบต์"
       - name: เก็บรายงานที่เข้ารหัสแล้ว 1 วัน

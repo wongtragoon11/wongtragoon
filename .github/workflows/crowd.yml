@@ -32,17 +32,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว ไม่มีขั้นไหนใช้รหัสผ่าน (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - name: เปิดทางเข้าแล้วส่งบอท
         env:
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           PART: ${{ matrix.part }}
           RUN: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           . .github/crowd-now
-          ask() { sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o LogLevel=ERROR root@"$TH_SSH_HOST" "OP='$1' CID='r$RUN' RID='$1-$RUN-$PART' ARG_B64='${2:-}' bash -s" < server/deploy/crowd-live.sh; }
+          ask() { bash server/deploy/door-ssh.sh "OP='$1' CID='r$RUN' RID='$1-$RUN-$PART' ARG_B64='${2:-}' bash -s" < server/deploy/crowd-live.sh; }
           if [ "${OP:-open}" != open ]; then if [ "$PART" = 0 ]; then ask "$OP"; fi; exit 0; fi
           ARG="$(N="$N" MIN="$MIN" WAIT="$WAIT" EVERY="$EVERY" SAY="$SAY" END="$END" node -e 'const E=process.env;console.log(Buffer.from(JSON.stringify({n:+E.N,min:+E.MIN,wait:+E.WAIT,every:+E.EVERY,say:E.SAY,end:E.END})).toString("base64"))')"
           OUT="$(ask open "$ARG")"; read -r BOT_KEY BOT_T0 BOT_EXP BOT_N <<< "$OUT"; echo "::add-mask::$BOT_KEY"
