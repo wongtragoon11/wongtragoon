@@ -21,9 +21,19 @@
   "tools/voice/thaiear.py",
   "tools/voice/tpage.cjs",
   "tools/voice/vb.py",
-  "tools/voice/vx.py"
+  "tools/voice/vx.py",
+  "src/game/audio-engine.js",
+  "src/game/ui-manager.js",
+  "src/modern/core/engine.js",
+  "src/modern/systems/cafeSystem.js",
+  "src/modern/systems/citizenSystem.js",
+  "src/modern/systems/homeSystem.js",
+  "src/modern/systems/jobSystem.js",
+  "src/modern/systems/marketSystem.js",
+  "src/modern/systems/phoneSystem.js",
+  "src/modern/systems/shopSystem.js"
  ],
- "t": 1798194619976,
+ "t": 1798196053763,
  "branch": "round319",
  "sha": "4d1756fa1231"
 }
