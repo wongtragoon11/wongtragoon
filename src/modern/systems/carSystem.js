@@ -92,6 +92,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const indoor=()=>{try{if(!MW.inMw){const z=typeof zoneAt==='function'?zoneAt(S.x,S.y):null;return !!(z&&z.inn)}/* รอบ 230 */const w=Wd();return !!(w&&w.indoorNow&&w.indoorNow())}catch(e){return false}};
  /* ---------- เล่นเสียง: ในรถเล่นตรงหู (ช่องเสียง skill ไม่ผ่านตัวกรองห้องโดยสาร) นอกรถเล่นที่ตำแหน่งรถ ---------- */
  const pl=(f,g)=>{try{const A=AUS();if(f&&A&&A.play)A.play(f,{g:Math.max(0,Math.min(1,g)),bus:'sfx'})}catch(e){}};
+ /* รอบ 322: ไฟเลี้ยวเสียงใหม่ที่ผู้บงการเลือก ยาว 2.3 วินาที (ดันก้านแล้วติ๊กต่อเนื่อง) เลี้ยวติดกันตัดเสียงเก่าแล้วเริ่มใหม่ทันที ไม่ดังซ้อน (เช็คลิสต์ข้อ 13) */
+ let blkH=null;const blk=g=>{try{const h=HOOK.envK('r_lncbl_1',{g,bus:'sfx',att:.004,rel:.06});if(!h)return pl('r_lncbl_1',g);const o=blkH;blkH=h;if(o&&o.s&&o.g){const T=o.g.context.currentTime;if(o.end>T){o.g.gain.cancelScheduledValues(T);o.g.gain.setTargetAtTime(0,T,.012);o.s.stop(T+.08)}}}catch(e){}};
  const plAt=(f,g,R)=>{try{if(!f||typeof HOOK==='undefined'||!HOOK.sndAt)return false;return HOOK.sndAt(f,C.x,C.y,R||30,g)}catch(e){return false}};
  const plXY=(f,x,y,g,R)=>{try{return !!(f&&typeof HOOK!=='undefined'&&HOOK.sndAt)&&HOOK.sndAt(f,x,y,R||30,g)}catch(e){return false}};/* รอบ 324 (B324-05): เสียงประตูของรถคนอื่นดังที่รถคันนั้น */
  const snd=(f,g,R)=>{if(C.on)pl(f,g);else plAt(f,g,R)};
@@ -408,13 +410,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     (หันเหนืออยู่ ถอยเลี้ยวซ้าย ท้ายรถหันไปทางตะวันตก ถอยต่อแล้วหัวรถหันไปทางตะวันออก) ส่วนท้ายของรถต้องมีที่ว่าง ติดรถในจราจร รถคันนั้นหลบให้ (เดิมบอกว่าถอยแล้วเลี้ยวไม่ได้) */
  const rvTr=d=>{const T=TY(),rd=(C.h+(d>0?2:6))%8,nh=(rd+4)%8,o=[[C.x,C.y,C.h]];for(let k=1;k<T.L-T.fr;k++)o.push([C.x-DXF[nh]*k,C.y-DYF[nh]*k,nh]);return {rd,nh,tr:o}};
  const rvTurn=d=>{const T=TY(),q=rvTr(d),nb=bodyOf(C.x,C.y,C.h,q.tr,T);let w=fitWhy(nb),yh='';for(let i9=0;i9<3&&w&&FU;i9++){const u9=FU;if(!yNow(u9,nb,1))break;yh=yTh(u9)+'หลบให้ ';w=fitWhy(nb)}
-  if(w){tell('เลี้ยว'+(d>0?'ขวา':'ซ้าย')+'ไม่ได้ ท้ายติด'+w,1);return}C.tr=q.tr;C.turnN++;C.rvTN=(C.rvTN|0)+1;pl('r_lncbl_1',.45);tell(yh+'ถอยเลี้ยว'+(d>0?'ขวา':'ซ้าย')+' หัวรถหันไปทาง'+DIRN[q.nh],1);ptSync()};
+  if(w){tell('เลี้ยว'+(d>0?'ขวา':'ซ้าย')+'ไม่ได้ ท้ายติด'+w,1);return}C.tr=q.tr;C.turnN++;C.rvTN=(C.rvTN|0)+1;blk(.75);tell(yh+'ถอยเลี้ยว'+(d>0?'ขวา':'ซ้าย')+' หัวรถหันไปทาง'+DIRN[q.nh],1);ptSync()};
  const turn=d=>{if(!C.on||busy())return;const T=TY();if(C.g<0)return rvTurn(d);
   if(C.v*KMH>T.tv)return lane(d);let r=turnOk(d),yh='';for(let i9=0;i9<3&&r[1]&&FU;i9++){const u9=FU;if(!yNow(u9,bodyOf(C.x,C.y,r[0],C.tr,T),1))break;yh=yTh(u9)+'หลบให้ ';r=turnOk(d)}/* รอบ 227: เลี้ยวติดรถในจราจร รถคันนั้นหลบให้ทันที */if(r[1]){tell('เลี้ยว'+(d>0?'ขวา':'ซ้าย')+'ไม่ได้ ติด'+r[1],1);return}
-  C.h=r[0];if(C.tr.length)C.tr[0]=[C.x,C.y,C.h];S.f=C.h;C.turnN++;pl('r_lncbl_1',.45);tell(yh+'เลี้ยว'+(d>0?'ขวา':'ซ้าย')+' หันไปทาง'+DIRN[C.h],1);ptSync()};
+  C.h=r[0];if(C.tr.length)C.tr[0]=[C.x,C.y,C.h];S.f=C.h;C.turnN++;blk(.75);tell(yh+'เลี้ยว'+(d>0?'ขวา':'ซ้าย')+' หันไปทาง'+DIRN[C.h],1);ptSync()};
  const lane=d=>{if(!C.on||busy())return;if(C.v<.8){tell('เปลี่ยนเลนได้ตอนรถวิ่งอยู่ ตอนจอดใช้ซ้ายขวาเลี้ยว',1);return}
   const s=d>0?1:-1,dx=RX9(C.h)*s,dy=RY9(C.h)*s,ntr=C.tr.map(q=>[q[0]+dx,q[1]+dy,q[2]]);const nb=bodyOf(C.x+dx,C.y+dy,C.h,ntr,TY());let w=fitWhy(nb),yh='';for(let i9=0;i9<3&&w&&FU;i9++){const u9=FU;if(!yNow(u9,nb,1))break;yh=yTh(u9)+'หลบให้ ';w=fitWhy(nb)}/* รอบ 227: เปลี่ยนเลนติดรถในจราจร รถคันนั้นหลบให้ทันที */
-  if(w){tell('เปลี่ยนเลนไป'+(d>0?'ขวา':'ซ้าย')+'ไม่ได้ ติด'+w,1);return}posAllow();C.x+=dx;C.y+=dy;C.tr=ntr;S.x=C.x;S.y=C.y;posNote();C.laneN++;pl('r_lncbl_1',.4);tell(yh+'เปลี่ยนเลนไป'+(d>0?'ขวา':'ซ้าย')+' 1 ช่อง',1)};
+  if(w){tell('เปลี่ยนเลนไป'+(d>0?'ขวา':'ซ้าย')+'ไม่ได้ ติด'+w,1);return}posAllow();C.x+=dx;C.y+=dy;C.tr=ntr;S.x=C.x;S.y=C.y;posNote();C.laneN++;blk(.68);tell(yh+'เปลี่ยนเลนไป'+(d>0?'ขวา':'ซ้าย')+' 1 ช่อง',1)};
  /* ---------- ฟิสิกส์ ---------- */
  const Vg=g=>{const T=TY();return g<0?T.R/KMH:g>0?T.V[g-1]/KMH:0};
  /* แรงขับ: เกียร์ต่ำแรงบิดคูณมาก (ลดตามอัตราทด V1 ต่อ Vg) จำกัดด้วยกำลังเครื่อง (P ÷ มวล ÷ ความเร็ว) ลบแรงต้านล้อและลม ถึงความเร็วสูงสุดของเกียร์แล้วตัดรอบ เร่งต่อไม่ได้ */
@@ -491,7 +493,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const left=P.length-C.pi;
   let vT=T.V[3]/KMH;/* รอบ 230: ขับอัตโนมัติไม่จำกัดความเร็ว ชะลอก่อนเลี้ยวและก่อนถึงตามแรงเบรกจริง */const vt=Math.min(T.tv,15)/KMH;
   if(st<left)vT=Math.min(vT,Math.sqrt(vt*vt+2*2.5*Math.max(0,st-1)));vT=Math.min(vT,Math.sqrt(2*2.5*Math.max(0,left-1))+.6);
-  if(d!==C.h){if(C.v*KMH<=T.tv+.5&&C.v<=vt+.3){const nb9=bodyOf(C.x,C.y,d,C.tr,T),r=fitWhy(nb9);if(!r){C.h=d;if(C.tr.length)C.tr[0]=[C.x,C.y,d];S.f=d;pl('r_lncbl_1',.35);C.w0=0}else{C.th=0;C.br=1;if(!C.w0)C.w0=now;if(FU)yAsk(FU,nb9,now);else aBlk(now,nb9)}}/* รอบ 227: เลี้ยวสำเร็จล้างนาฬิการอ (เดิมค้างไว้ ขับอัตโนมัติหยุดเองใน 20 วินาทีทั้งที่วิ่งได้) ติดรถในจราจรขอให้หลบ ติดอย่างอื่นหาทางอ้อม */else{C.th=0;C.acc=-3}return}
+  if(d!==C.h){if(C.v*KMH<=T.tv+.5&&C.v<=vt+.3){const nb9=bodyOf(C.x,C.y,d,C.tr,T),r=fitWhy(nb9);if(!r){C.h=d;if(C.tr.length)C.tr[0]=[C.x,C.y,d];S.f=d;blk(.6);C.w0=0}else{C.th=0;C.br=1;if(!C.w0)C.w0=now;if(FU)yAsk(FU,nb9,now);else aBlk(now,nb9)}}/* รอบ 227: เลี้ยวสำเร็จล้างนาฬิการอ (เดิมค้างไว้ ขับอัตโนมัติหยุดเองใน 20 วินาทีทั้งที่วิ่งได้) ติดรถในจราจรขอให้หลบ ติดอย่างอื่นหาทางอ้อม */else{C.th=0;C.acc=-3}return}
   let g=4;for(let i=1;i<=4;i++){if(T.V[i-1]/KMH*.92>=vT){g=i;break}}if(C.g!==g&&!(g<C.g&&C.v*KMH>T.V[g-1]))C.g=g;
   if(C.v<vT-.3){C.th=1;C.br=0}else if(C.v>vT+.4){C.th=0;C.acc=-Math.min(6,(C.v-vT)*2+1)}else C.th=0;
   if(C.w0&&now-C.w0>20000){C.auto=0;C.path=null;C.br=1;C.w0=0;tell('ทางไม่ว่าง จอดรถแล้ว',1)}};

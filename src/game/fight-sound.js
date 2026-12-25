@@ -10,6 +10,7 @@ try{(()=>{const N='เสียงการต่อสู้',F={on:0,up:Date.n
  const core=()=>[...new Set(EXTRA.concat(Object.values(F.T.S||{}),Object.values(F.T.W||{})))],vox=()=>{const V=window.__MVOX||{},o=[];Object.keys(V).forEach(k=>['atk','hurt','die'].forEach(t=>{if(V[k]&&V[k][t])o.push(V[k][t])}));return o},sets=()=>[...new Set(core().concat(vox()))];
  /* จำค่าที่ถูกตอนเปิดเกม (ชุดเสียงตีและชุดเสียงร้องจู่โจม ร้องเจ็บ ร้องตอนตายของอสูรทุกชนิด) */
  const learn=()=>{const f=FS(),K=AU().KN;if(!f||!K||!K.pack)return 0;TB.forEach(t=>{F.T[t]=Object.assign({},f[t])});sets().forEach(k=>{const A=AU().rs(k);if(A.length)F.M[k]=A.slice()});F.B={};Object.keys(AU().BLK||{}).forEach(c=>{F.B[c]=AU().BLK[c].map(a=>a.slice())});/* รอบ 306: เสียงตีโดนเกราะปราณตามขนาดตัว */F.on=Date.now();return 1};
+ F.late=()=>{if(F.on)sets().forEach(k=>{const A=AU().rs(k);if(A.length)F.M[k]=A.slice()})};/* รอบ 325: ชุดเสียงมาหลังเกมเริ่ม (knLate ใน audio-engine.js) จำรายชื่อไฟล์ของแต่ละชุดใหม่ ตารางชนิดการตียังเป็นของตอนเปิดเกม */
  /* ไฟล์ที่ถอดรหัสแล้วใช้ได้ไหม ดูครั้งเดียวต่อหนึ่งบัฟเฟอร์ */
  const good=(n,b)=>{let v=F.seen.get(b);if(v!==undefined)return v;v=1;try{if(!(b.duration>=.1))v=0;else{const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i+=7){const a=d[i]<0?-d[i]:d[i];if(a>pk)pk=a}if(!(pk>.08))v=0}}catch(e){v=0}F.seen.set(b,v);return v};
  /* รายการที่เสีย: [รหัสเรื่อง, ข้อความ, วิธีซ่อม] */

@@ -1909,11 +1909,11 @@ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-10-29',c:[C_SYS],h:'�
   /* รอบที่ 66: วิชากลุ่มโดนทั้งหมดในวง คนละเต็มแรง (ผู้เล่นศัตรู ผู้ติดตามและสัตว์อสูรของศัตรู และอสูร) ใครเลือดหรือป้องกันไม่พอก็ตาย ของตัวเองและพวกเดียวกันตามโหมดสู้ไม่โดน */
   HOOK.pvpAoe=(x,y,r,id,k,ex,zid,noMon)=>{let n=0;try{const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2))),dmgP=()=>Math.max(1,Math.round(pw304Out(atk(),Number(k.m)||1,S.step)*(.9+Math.random()*.2)));/* รอบ 304: dmgP = ค่าที่ส่งให้ผู้เล่น (ตัวคูณวิชาแบบบีบ) dmg = ค่าดิบ ใช้กับหน่วยรบและอสูรตามเดิม */
     hostiles().forEach(o=>{if(o.id===ex||Math.hypot(o.x-x,o.y-y)>r)return;const b=encDmg(dmgP());if(!b){PVP.bad++;return}if(b.e)PVP.big++;sendTo(o.id,b);n++});
-    if(HOOK.pvpUnits)HOOK.pvpUnits().forEach(T=>{if(!T||T.t==='')return;if('u:'+T.uid+':'+T.t===ex||Math.hypot(T.x-x,T.y-y)>r)return;if(HOOK.unitSend(T,dmg(),'P',S.pname||'ผู้ฝึกตน'))n++});
+    if(HOOK.pvpUnits)HOOK.pvpUnits().forEach(T=>{if(!T||T.t==='')return;if('u:'+T.uid+':'+T.t===ex||Math.hypot(T.x-x,T.y-y)>r)return;if(HOOK.unitSend(T,T.t==='p'?dmg():dmgP()/* รอบ 320: ศิษย์และผู้อาวุโสได้ตัวคูณวิชาแบบบีบเหมือนผู้เล่น สัตว์อสูรได้ค่าดิบเหมือนอสูร */,'P',S.pname||'ผู้ฝึกตน'))n++});
     if(!noMon){const z=zid||((zoneAt(x,y)||{}).id),dead=[];MS.forEach(o=>{if(!o.dead&&o.z===z&&Math.hypot(o.x-x,o.y-y)<=r&&hitMon(o,k,1)>0){n++;if(o.hp<=0)dead.push(o)}});dead.forEach(o=>{try{kill(o)}catch(e){}})}}catch(e){PVP.ue=(PVP.ue|0)+1}return n};
   HOOK.pvpHit=(v,id,k)=>{
    const dmg=()=>Math.max(1,Math.round(atk()*(Number(k.m)||1)*(.9+Math.random()*.2))),dmgP=()=>Math.max(1,Math.round(pw304Out(atk(),Number(k.m)||1,S.step)*(.9+Math.random()*.2)));skFx('air',id,k,{x:v.x,y:v.y});
-   let sent=false;if(v&&v.unit)HOOK.unitSend(v.unit,dmg(),'P',S.pname||'ผู้ฝึกตน');else{const b=encDmg(dmgP());if(b){if(b.e)PVP.big++;sendTo(v.id,b);sent=true}else PVP.bad++}
+   let sent=false;if(v&&v.unit)HOOK.unitSend(v.unit,v.unit.t==='p'?dmg():dmgP()/* รอบ 320 เหมือนวิชากลุ่มข้างบน */,'P',S.pname||'ผู้ฝึกตน');else{const b=encDmg(dmgP());if(b){if(b.e)PVP.big++;sendTo(v.id,b);sent=true}else PVP.bad++}
    const ex=k.aoe?HOOK.pvpAoe(S.x,S.y,aoeR(k),id,k,v.unit?'u:'+v.unit.uid+':'+v.unit.t:v.id,v.z||((zoneAt(S.x,S.y)||{}).id)):0;
    const ln=k.n+' โจมตี '+(v.unit?HOOK.unitLbl(v.unit):v.n)+(ex>0?' และโดนอีก '+ex+' เป้า':'')+' ห่าง '+Math.round(v.d)+' ก้าว';
    /* รอบ 161: ตีผู้เล่น รอผลจริงจากเครื่องผู้ถูกตี (ความเสียหายและเลือดที่เหลือ) แล้วอ่านตามแบบที่เลือก (Shift Z) ไม่ได้ผลใน 1.5 วินาที (เครื่องเขายังเป็นรุ่นเก่า) อ่านข้อความเดิม / ตีสัตว์อสูรหรือผู้ติดตามอ่านข้อความเดิม */

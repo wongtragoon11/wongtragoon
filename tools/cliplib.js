@@ -33,8 +33,8 @@ function make() {
   // เพลงเดียวกันหลายฉบับ (ชื่อและช่องตรงกันหลังตัดป้าย) เก็บฉบับที่คนดูมากสุด
   const D = new Map(); for (const [k, a] of out) { const q = R.bare(a.t) + '|' + a.c + '|' + a.g[0], o = D.get(q); if (!o || a.w > o[1].w) D.set(q, [k, a]); } const L = [...D.values()].sort((a, b) => b[1].w - a[1].w), ch = [], ci = new Map(), N = {};
   const it = L.map(([k, a]) => { if (!ci.has(a.c)) { ci.set(a.c, ch.length); ch.push(a.c); } a.g.forEach(g => { N[g] = (N[g] || 0) + 1; }); return [k, a.t, ci.get(a.c), a.d, a.g.join(','), a.w, a.p]; });
-  // TikTok: รหัสที่ถามที่มาแล้วว่ามีจริง (tt.json ในโฟลเดอร์งาน [[รหัส, ชื่อ, ช่อง]]) ไม่มีไฟล์ = ใช้ของเดิมในรายการ
-  let tt = rd('tt.json'); if (!tt) try { const o = load(); tt = o.it.filter(r => r[0][0] === 't').map(r => [r[0].slice(1), r[1], o.ch[r[2]]]); } catch (e) { tt = []; } for (const [v, t, c] of tt) { if (!R.ID.t.test(v) || R.nasty(t)) continue; const cc = R.safe(c, 40); if (!ci.has(cc)) { ci.set(cc, ch.length); ch.push(cc); } it.push(['t' + v, R.title(t) || 'คลิปของ ' + cc, ci.get(cc), 0, 'tt', 0, 0]); N.tt = (N.tt || 0) + 1; }
+  // TikTok: รหัสที่ลองกับตัวเล่นจริงแล้วว่าเปิดได้ (node tools/tests-r209/r322/live322.js ids รหัส รหัส) เก็บใน tt.json ในโฟลเดอร์งาน [[รหัส, ชื่อ, ช่อง, วินาที]] ไม่มีไฟล์ = ใช้ของเดิมในรายการ
+  let tt = rd('tt.json'); if (!tt) try { const o = load(); tt = o.it.filter(r => r[0][0] === 't').map(r => [r[0].slice(1), r[1], o.ch[r[2]], r[3]]); } catch (e) { tt = []; } for (const [v, t, c, d] of tt) { if (!R.ID.t.test(v) || R.nasty(t)) continue; const cc = R.safe(c, 40); if (!ci.has(cc)) { ci.set(cc, ch.length); ch.push(cc); } it.push(['t' + v, R.title(t) || 'คลิปของ ' + cc, ci.get(cc), Number.isInteger(d) && d > 0 ? d : 0, 'tt', 0, 0]); N.tt = (N.tt || 0) + 1; }
   fs.writeFileSync(SF, JSON.stringify({ at, ch }) + '\n' + it.map(r => r.join('\t')).join('\n') + '\n'); console.log('เขียน', it.length, 'คลิป', fs.statSync(SF).size, 'ไบต์', JSON.stringify(N)); console.log('ไม่เอา', JSON.stringify(why));
 }
 // บรรทัดแรก {at เวลาที่อ่านจาก YouTube, ch ชื่อช่อง} บรรทัดต่อไป รหัส ชื่อ ช่อง วินาที หมวด ยอดดู วันที่ลง คั่นด้วยแท็บ เรียงยอดดูมากไปน้อย

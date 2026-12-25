@@ -50,7 +50,7 @@ Object.assign(NPC7,{
  alch:n=>craftMenu('herb',n),forge:n=>craftMenu('smith',n),royalarm:n=>craftMenu('tailor',n),
  vwarp:n=>menu(n.n+' (มีหินกลาง '+S.sm+' ก้อน)',[warpTo('เคลื่อนย้ายไปเมืองหลวงเมฆาคราม (ต้องถึงหลอมรวมขั้น 5)',54,70,5,4)].map(s=>({t:s.t,s})),{ent:x=>x.s.f()}),
  warp:n=>menu(n.n+' (มีหินกลาง '+S.sm+' ก้อน)',[warpTo('กลับหมู่บ้านลำธารใส',27,46,0,0),warpTo('ไปสำนักกระบี่ชิงหยุน',17,96,0,4),warpTo('ไปหุบเขาโอสถพฤกษา',54,96,0,4),warpTo('ไปอารามวัชระกายา',90,96,0,4),warpTo('ไปเทือกเขาอสูรบรรพกาล (ต้องถึงสร้างรากฐาน)',110,20,10,10)].map(s=>({t:s.t,s})),{ent:x=>x.s.f()}),
- arena:n=>{const L=S.known.filter(id=>SK[id]&&!SK[id].passive&&!SK[id].heal&&!SK[id].buff&&SK[id].m).map(id=>({t:SK[id].n+' ดาเมจโดยประมาณ '+Math.round(atk()*SK[id].m)+(SK[id].aoe?' ต่อตัว (กลุ่ม)':'')}));L.unshift({t:'ไปยืนประจำตำแหน่งเผชิญหน้าผู้เล่นจริงในสนามประลอง เข้าได้ไม่จำกัดรอบ ไม่เสียลมปราณ แพ้ในสนามไม่เสียอะไร',pva:1},{t:'ออกจากสนามประลองไปที่เมืองหลวง',pvx:1},{t:'ลานประลองยุทธ์: พลังโจมตีพื้นฐานของเจ้า '+atk()+' ป้องกัน '+defn()+' รายการด้านล่างคือท้าประลองคู่ต่อสู้จำลอง'});menu(n.n,L.concat(ARENA79?ARENA79.items():[]),{ent:x=>{if(x.pva)return HOOK.arenaEnter?HOOK.arenaEnter():0;if(x.pvx)return HOOK.arenaExit?HOOK.arenaExit():0;if(x.a7&&ARENA79)ARENA79.act(x.a7,n)}})},
+ arena:n=>{const L=S.known.filter(id=>SK[id]&&!SK[id].passive&&!SK[id].heal&&!SK[id].buff&&SK[id].m).map(id=>({t:SK[id].n+' ดาเมจโดยประมาณ '+Math.round(atk()*SK[id].m)+(SK[id].aoe?' ต่อตัว (กลุ่ม)':'')}));L.unshift({t:'ไปยืนประจำตำแหน่งเผชิญหน้าผู้เล่นจริงในสนามประลอง เข้าได้ไม่จำกัดรอบ ไม่เสียลมปราณ แพ้ในสนามไม่เสียอะไร',pva:1},{t:'ออกจากสนามประลองไปที่เมืองหลวง',pvx:1},{t:'ลานประลองยุทธ์: พลังโจมตีพื้นฐานของเจ้า '+atk()+' ป้องกัน '+dfN(defn())+' รายการด้านล่างคือท้าประลองคู่ต่อสู้จำลอง'});menu(n.n,L.concat(ARENA79?ARENA79.items():[]),{ent:x=>{if(x.pva)return HOOK.arenaEnter?HOOK.arenaEnter():0;if(x.pvx)return HOOK.arenaExit?HOOK.arenaExit():0;if(x.a7&&ARENA79)ARENA79.act(x.a7,n)}})},
  guide:n=>menu(n.n,[{t:'ผู้ตรวจการ: เข้าสำนักได้เมื่อถึงหลอมรวมขั้น 5 เลือกได้ 1 สำนัก ห้องโถงชีพจรปราณให้นั่งสมาธิ +100% เฉพาะศิษย์'},{t:'ผู้ตรวจการ: ใช้แท่นเคลื่อนย้ายไปสำนัก เทือกเขาอสูร (ต้องถึงสร้างรากฐาน) หรือกลับหมู่บ้าน'},{t:'ผู้ตรวจการ: ร้านค้า สมาคมปรุงยา สมาคมหลอมอาวุธ ร้านเกราะหลวง และโรงประมูลอยู่ในเมืองนี้'}]),
  elder1:sectElder('k1',['sw_wave','sw_thrust']),elder2:sectElder('k2',['heal_s','mist']),elder3:sectElder('k3',['iron_body','vajra']),elder4:sectElder('k4',['dm_fire','dm_fist'])});
 
@@ -810,8 +810,8 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  const foPow=n=>{const ns=Math.min(npcStep(n),R.length-1);const v=POW123(foAtk(n),fDef(n),fMx(n),R[ns][2]||0,ns);return Number.isFinite(v)?v:0};window.__FOPOW=foPow;
  const foCard=n=>{const F=v=>Math.round(+v||0).toLocaleString('en-US'),ns=npcStep(n),mx=fMx(n),hp=n.dt>Date.now()?0:fHp(n),pc=v=>Math.round((v-1)*100),now=Date.now();
   const L=[{t:roleT(n)+' '+n.n},{t:'ขั้นพลัง '+realmName(ns)},{t:'พลังรวม '+F(foPow(n))},
-   {t:n.dt>now?'ตายอยู่ ฟื้นที่สำนักในอีก '+fmtMs(n.dt-now):'เลือด '+F(hp)+' จาก '+F(mx)+' ('+Math.max(0,Math.min(100,Math.round(100*hp/Math.max(1,mx))))+' เปอร์เซ็นต์)'},
-   {t:'โจมตี '+F(foAtk(n))+' ต่อการตีปกติ วิชาแรงคูณตามวิชา โจมตีของศิษย์ไม่เกินหกส่วนสิบของโจมตีเจ้าสำนัก'},{t:'ป้องกัน '+F(fDef(n))},
+   {t:n.dt>now?'ตายอยู่ ฟื้นที่สำนักในอีก '+fmtMs(n.dt-now):'เลือด '+nShort(hp*hpU(ns),1)+' จาก '+nShort(mx*hpU(ns),1)+' ('+Math.max(0,Math.min(100,Math.round(100*hp/Math.max(1,mx))))+' เปอร์เซ็นต์)'},
+   {t:'โจมตี '+F(foAtk(n))+' ต่อการตีปกติ วิชาแรงคูณตามวิชา โจมตีของศิษย์ไม่เกินหกส่วนสิบของโจมตีเจ้าสำนัก'},{t:'ป้องกัน '+dfN(fDef(n),ns)},
    {t:'สถานะ '+(n.dt>now?'ตายรอฟื้น':n.m?(n.mo===2?'พักฟื้นบาดเจ็บ':'ออกทำภารกิจ'):n.f?'ตามเจ้าอยู่':'อยู่ในสำนัก')}];
   try{const ids=skUse(n);L.push({t:ids.length?'วิชาที่ใช้ '+ids.map(skNm).join(' '):'ยังไม่มีวิชาที่ใช้ได้'})}catch(e){}
   const pa=PFM(n,'a'),pd=PFM(n,'d'),ph=PFM(n,'h');if(pa>1||pd>1||ph>1)L.push({t:'ชุดร้านหยกเพิ่ม โจมตี '+pc(pa)+' ป้องกัน '+pc(pd)+' เลือด '+pc(ph)+' เปอร์เซ็นต์'});
@@ -821,7 +821,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  const foInfo=(n,back)=>{try{menu('ข้อมูล'+roleT(n)+' '+n.n,foCard(n).concat([{t:'กลับ',bk:1}]),{ent:x=>{if(x.bk)return back?back():masterMenu();say(x.t,1)}})}catch(e){FPV.err++;say('เปิดข้อมูลไม่สำเร็จ ลองใหม่')}};
  window.__FOINFO=(nm,back)=>{const n=npcByName(nm);if(!n)return false;foInfo(n,back);return true};
  /* รอบ 173: ค่าจริงของศิษย์ที่ออกมาข้างกาย ส่งไปกับบัตรข้อมูลผู้ฝึกตน (ช่อง eq รายการ fo:ชื่อ:ขั้น:เลือด:เลือดสูงสุด:โจมตี:ป้องกัน:พลังรวม ตัวเลขฐาน 36) ผู้อื่นกด Enter ดูได้ เกมทุกรุ่นอ่านเฉพาะช่องอุปกรณ์ที่รู้จัก รายการนี้จึงไม่กวน */
- window.__FOPUB=()=>{const o=[];try{FO.forEach(f=>{const n=npcByName(f.fn);if(!n||!/^[^:|]{1,16}$/.test(n.n))return;const v=[npcStep(n),n.dt>Date.now()?0:fHp(n),fMx(n),foAtk(n),fDef(n),foPow(n)].map(x=>Math.max(0,Math.round(+x||0)).toString(36));o.push('fo:'+n.n+':'+v.join(':'))})}catch(e){FPV.err++}return o};
+ window.__FOPUB=()=>{const o=[];try{FO.forEach(f=>{const n=npcByName(f.fn);if(!n||!/^[^:|]{1,16}$/.test(n.n))return;const v=[npcStep(n),n.dt>Date.now()?0:Math.max(1,fHp(n)),fMx(n),foAtk(n),fDef(n),foPow(n)].map(x=>Math.max(0,Math.round(+x||0)).toString(36));o.push('fo:'+n.n+':'+v.join(':'))})}catch(e){FPV.err++}return o};
  /* รอบ 172 (ผู้บงการ: รักษาให้ศิษย์ สัตว์อสูร และเพื่อนร่วมทีมได้): วิชารักษาของเจ้าฟื้นเลือดผู้อาวุโสและศิษย์ที่อยู่ข้างกายในระยะ 10 ก้าว ตามสัดส่วนเดียวกับวิชา คนที่ตายรอฟื้นรักษาไม่ได้ */
  window.__FOHEAL=(fr,r)=>{const out=[];try{fr=Math.max(0,Math.min(.5,+fr||0));if(!(fr>0))return out;const z=zid();FO.forEach(o=>{if(o.z!==z||Math.hypot(o.x-S.x,o.y-S.y)>(r||10))return;const n=npcByName(o.fn);if(!n||n.dt>Date.now())return;const mx=fMx(n),h=fHp(n);if(h>=mx)return;n.hp=Math.min(mx,h+Math.max(1,Math.round(mx*fr)));out.push(roleT(n)+' '+n.n+' '+Math.round(100*n.hp/mx)+'%')})}catch(e){FPV.err++}return out};
  function foInfoList(){const p=S.ps;if(!p||!validPS(p))return;normPS(p);const L=p.npcs.filter(n=>n&&n.n);if(!L.length)return say('ยังไม่มีผู้อาวุโสหรือศิษย์ที่ตั้งชื่อ');
@@ -831,16 +831,17 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   o.ft={x:T.x,y:T.y,z:T.z,dead:false,hp:1,pv:1};o.fte=now+3000;if(!pick){o.fr=1.5;return true}
   const k=SK[pick],rg=Math.max(PVA172,Number(k.rng)||1.5);o.fr=Math.max(1.5,Math.min(rg,8)-1);if(bd>rg+.5)return true;
   o.cd[pick]=now+Math.max(2,k.cd*1.5)*1000;o.gc=now+1200+Math.random()*400;
-  const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6*dim/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1),km=(Number(k.m)||1)*(Number(k.multi)||1),rv=mul*(.9+Math.random()*.2),dmgU=Math.max(1,Math.round(A0*km*rv)),dmgP=Math.max(1,Math.round(pw304Out(A0,km,ns)*rv)),dmg=T.t===''?dmgP:dmgU;/* รอบ 304: เป้าที่เป็นตัวผู้เล่น (t ว่าง) ใช้ตัวคูณวิชาแบบบีบ สูตรเดียวกับเจ้าสำนัก เป้าที่เป็นหน่วยรบใช้ค่าดิบตามเดิม */
+  const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6*dim/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1),km=(Number(k.m)||1)*(Number(k.multi)||1),rv=mul*(.9+Math.random()*.2),dmgU=Math.max(1,Math.round(A0*km*rv)),dmgP=Math.max(1,Math.round(pw304Out(A0,km,ns)*rv)),dmg=T.t!=='p'?dmgP:dmgU;/* รอบ 304: เป้าที่เป็นตัวผู้เล่น (t ว่าง) ใช้ตัวคูณวิชาแบบบีบ สูตรเดียวกับเจ้าสำนัก รอบ 320: ศิษย์และผู้อาวุโสด้วย สัตว์อสูรใช้ค่าดิบเหมือนตีอสูร */
   const L2=[T];if(k.aoe){const ar=Number(k.aoe)||0;L.forEach(u=>{if(u!==T&&Math.hypot(u.x-o.x,u.y-o.y)<=ar)L2.push(u)})}/* รอบที่ 66: วิชากลุ่มของผู้ติดตามโดนทุกเป้าในวง (เดิมจำกัด 4) */
-  let ok=0;L2.forEach(u=>{if(HOOK.unitSend&&HOOK.unitSend(u,u.t===''?dmgP:dmgU,'f',o.fn))ok++});if(!ok)return true;FPV.n+=ok;
+  let ok=0;L2.forEach(u=>{if(HOOK.unitSend&&HOOK.unitSend(u,u.t!=='p'?dmgP:dmgU,'f',o.fn))ok++});if(!ok)return true;FPV.n+=ok;
   const el=foEl(pick,k);fAct(o,el);/* รอบ 222 ส่วนที่ 10: เสียงวิชาของศิษย์และผู้อาวุโสเล่นที่ตัวเขาในเครื่องเจ้าเท่านั้น ไม่ส่งเป็นการกระทำของเจ้า (เดิมวิชาหมัดเข้าช่องเสียงดังไกล คนรอบตัวได้ยินดังตึ้มๆ จากตัวเจ้าทั้งที่ยืนอยู่นอกสงครามสำนัก) */
-  FSF.msgs.push(o.fn+' ใช้ '+skNm(pick)+' ใส่'+HOOK.unitLbl(T)+' '+dmg+(L2.length>1?' และอีก '+(L2.length-1):''));return true}catch(e){FPV.err++;return false}}
+  FSF.msgs.push(o.fn+' ใช้ '+skNm(pick)+' ใส่'+HOOK.unitLbl(T)+' '+nShort(dmg,1)+(L2.length>1?' และอีก '+(L2.length-1):''));return true}catch(e){FPV.err++;return false}}
  /* รอบ 163: ศิษย์ที่ถูกตีอยู่ในเขตสู้ได้เสมอไหม คืนเขตและตำแหน่งของศิษย์ / ผลักศิษย์ที่อยู่ในเขตที่กำหนดกลับมาข้างกายเจ้าสำนัก (สงครามสำนักปิด) */
  HOOK.folFZ=(j,nm)=>{try{let o=FO.find(a=>a.fn===nm);if(!o&&Number.isInteger(j))o=FO[j];if(!o)return null;const n=npcByName(o.fn);if(!n||(n.dt&&n.dt>Date.now()))return null;const z=String(o.z||zid());return /^(mj[1-5]|bd_mr[1-5]_\d+|sw[1-4]|sr[1-6][abc])$/.test(z)&&Number.isFinite(o.x)&&Number.isFinite(o.y)?{z,x:o.x,y:o.y,n:o.fn}:null}catch(e){return null}};
  window.__FOLHIT=(j,nm,d,src,from,kt)=>{try{const p=S.ps;if(!p||!(d>0))return null;let o=FO.find(a=>a.fn===nm);if(!o&&Number.isInteger(j))o=FO[j];if(!o)return null;const n=npcByName(o.fn);if(!n)return null;
-   const mx=fMx(n),dm=Math.max(1,Math.round(d*100/(100+fDef(n))));n.hp=Math.max(0,fHp(n)-dm);n.ht=Date.now();FPV.hit++;
-   if(n.hp>0){fAct(o,n.sx==='f'?'fhurt':'hurt');FSF.msgs.push(src+' โจมตี'+roleT(n)+' '+o.fn+' '+dm+' เหลือ '+n.hp+' จาก '+mx);return{dead:false,n:o.fn}}
+   /* รอบ 320: สูตรกลางเดียวกับผู้เล่น n.hp ยังเก็บหน่วยก่อนคูณ เลขที่อ่านคูณตัวคูณขั้นของเขา เหลือไม่ถึง 1 = ตาย */
+   const mx=fMx(n),st=npcStep(n),u=hpU(st),dm=pw304Unit(d,from,'f'+(Number.isInteger(j)?j:0),{step:st,def:fDef(n)});if(!(dm>=1))return null;n.hp=hpCut(fHp(n),dm,u);n.ht=Date.now();FPV.hit++;pw304RepV(100*n.hp/mx);
+   if(n.hp>0){fAct(o,n.sx==='f'?'fhurt':'hurt');FSF.msgs.push(src+' โจมตี'+roleT(n)+' '+o.fn+' '+nShort(dm,1)+' เหลือ '+nShort(n.hp*u,1)+' จาก '+nShort(mx*u,1));return{dead:false,n:o.fn}}
    FPV.die++;try{HOOK.sndAt&&HOOK.sndAt('die',o.x,o.y,30,.75)}catch(e){}fAct(o,n.sx==='f'?'fdie':'die');/* รอบ 222 ส่วนที่ 10: ศิษย์ตายไม่ส่งเสียงตายของเจ้าให้คนรอบตัว รอบ 230: ร้องตามเพศของผู้อาวุโสหรือศิษย์คนนั้น */
    n.hp=0;n.dt=Date.now()+FREV;n.f=0;delete n.cmd;foSync();try{mkPS()}catch(e){}try{save()}catch(e){}
    /* รอบ 230 (ผู้บงการแจ้ง 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ไม่เล่นเสียงตายของเจ้าตอนศิษย์ตายแล้ว เดิมเป็นเสียงตายตามเพศของเจ้า ศิษย์หญิงจึงได้เสียงผู้ชาย และดังทับเสียงร้องของศิษย์ เหลือเสียงร้องตอนตายที่ตัวศิษย์ตามเพศของเขา */say(roleT(n)+' '+o.fn+' ของเจ้าตายแล้ว '+(kt||('ถูก'+src+' ฆ่า'))+' ฟื้นในอีก 5 นาที',1);return{dead:true,n:o.fn}}catch(e){FPV.err++;return null}};
@@ -1008,7 +1009,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    if(dw.length!==1)o.push('สำนักส่วนตัว: ประตูเข้ามี '+dw.length+' (ต้อง 1)');if(sl.length!==1)o.push('สำนักส่วนตัว: อาคารตันมี '+sl.length+' (ต้อง 1)');if(ex.length!==1)o.push('สำนักส่วนตัว: ประตูออกมี '+ex.length+' (ต้อง 1)');
    if(sl.length===1){const s=sl[0],L=PL[p.lv];if(s.w!==L.w||s.h!==L.h)o.push('สำนักส่วนตัว: ขนาดอาคารไม่ตรงระดับ');SOLID.forEach(b=>{if(b!==s&&b.x0<=s.x1&&b.x1>=s.x0&&b.y0<=s.y1&&b.y1>=s.y0)o.push('สำนักส่วนตัว: อาคารทับ '+b.n)});
     W.forEach(w=>{if(!w.ps&&w.z===p.z&&w.x>=s.x0&&w.x<=s.x1&&w.y>=s.y0&&w.y<=s.y1)o.push('สำนักส่วนตัว: จุด '+String(w.n).slice(0,24)+' อยู่ในตัวอาคาร')})}
-   const pn=W.filter(w=>w.ps&&w.npc==='psn'),pe=p.npcs.filter(n=>!((n.f&&n.n)||n.m)).length;if(pn.length!==pe)o.push('สำนักส่วนตัว: NPC ในห้อง '+pn.length+' ไม่ตรงข้อมูล '+pe);
+   const dn=Date.now(),pn=W.filter(w=>w.ps&&w.npc==='psn'),pe=p.npcs.filter(n=>!((n.f&&n.n)||n.m||n.dt>dn)).length;/* รอบ 320 (B320-04): คนที่ตายรอฟื้นไม่ได้ยืนอยู่ในห้อง เงื่อนไขเดียวกับ mkPS เพิ่งครบเวลาฟื้นแต่ยังไม่ถึงรอบคืนชีพ (ทุก 2 วินาที) ข้ามรอบนี้ */if(pn.length!==pe&&!p.npcs.some(n=>n.dt&&n.dt<=dn))o.push('สำนักส่วนตัว: NPC ในห้อง '+pn.length+' ไม่ตรงข้อมูล '+pe);
    if(!W.some(w=>w.ps&&w.npc==='psboard')||!W.some(w=>w.ps&&w.hall==='ps'))o.push('สำนักส่วนตัว: กระดานหรือห้องโถงหาย');
    W.filter(w=>w.ps&&w.z==='ps_in').forEach(w=>{const q2=zoneAt(w.x,w.y);if(!q2||q2.id!=='ps_in')o.push('สำนักส่วนตัว: จุดภายในตกนอกโซน')});
    const seen={};W.filter(w=>w.ps&&w.npc==='psn').forEach(w=>{const k=w.x+','+w.y;if(seen[k])o.push('สำนักส่วนตัว: NPC ซ้อนกัน');seen[k]=1});
@@ -1313,6 +1314,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const pAtk=p=>Math.max(1,Math.round((+(MD[p.k].atk0||MD[p.k].atk)||R[p.rm][0])*gro(p,0)*sc(p)));
  const pMhp=p=>Math.max(10,Math.round((+(MD[p.k].hp0||MD[p.k].hp)||R[p.rm][1])*gro(p,1)*sc(p)));
  const pDef=p=>Math.round((20+12*p.rm)*sc(p));
+ const pHpT=p=>nShort(p.hp*hpU(p.rm),1)+' จาก '+nShort(pMhp(p)*hpU(p.rm),1);/* รอบ 320: เลือดที่อ่านให้ฟัง p.hp ในเซฟเป็นหน่วยก่อนคูณ */
  const pNeed=p=>R[p.rm][3]*3;/* สัตว์อสูรโตช้ากว่าผู้เล่น 3 เท่า */
  const pPow=p=>Math.max(0,Math.round(pAtk(p)+pDef(p)*3+pMhp(p)/20));
  const fol=p=>Math.max(70,Math.round(((HOOK.MAI&&HOOK.MAI.MSPD&&HOOK.MAI.MSPD[p.k])||300)*.55/spOf(p.k).v*(1-.015*(p.st|0))*(1-.003*p.rm)));
@@ -1357,7 +1359,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(PT.ride)dismount(1);if(S.petOut&&S.petOut!==p.id)unsummon(1);
   const o={id:p.id,x:S.x,y:S.y,z:zid(),mt:0,at:0,hid:0,ft:null,px:-1,py:-1,stT:0};if(!placeO(o,0)){return say('รอบตัวแคบเกินไป ไม่มีที่ให้'+p.n+'ออกมา')}
   PT.o=o;S.petOut=p.id;psnd('ring',S.x,S.y,.55);act('psum');setTimeout(()=>{try{if(PT.o===o&&!o.hid)pfx(p,'call',o.x,o.y,.75)}catch(e){}},250);
-  say('เรียก'+p.n+'ออกจากแหวน '+realmName(p.rm)+' +'+p.st+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+(o.hid?' เจ้าอยู่บนฟ้า มันจะออกมาเมื่อลงถึงพื้น':' อยู่ทาง'+dirTo(o.x,o.y)+(canRide(p)?' ขี่ได้ กด Shift+E':'')));try{save()}catch(e){}}
+  say('เรียก'+p.n+'ออกจากแหวน '+realmName(p.rm)+' +'+p.st+' เลือด '+pHpT(p)+(o.hid?' เจ้าอยู่บนฟ้า มันจะออกมาเมื่อลงถึงพื้น':' อยู่ทาง'+dirTo(o.x,o.y)+(canRide(p)?' ขี่ได้ กด Shift+E':'')));try{save()}catch(e){}}
  function unsummon(q){const p=outP();if(PT.ride)dismount(1);if(PT.o&&p&&!PT.o.hid){psnd('ring',PT.o.x,PT.o.y,.5);act('pret')}PT.o=null;S.petOut=null;if(!q&&p)say('เก็บ'+p.n+'เข้าแหวนแล้ว');try{save()}catch(e){}}
  const dirTo=(x,y)=>{const dx=x-S.x,dy=y-S.y;if(!dx&&!dy)return'ที่เดียวกับเจ้า';const a=Math.atan2(dx,-dy)*180/Math.PI,i=((Math.round(a/45)%8)+8)%8;return DN[i]+' '+Math.round(Math.hypot(dx,dy))+' ก้าว'};
  /* ---------- จับอสูร ---------- */
@@ -1418,16 +1420,17 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  function idleLife(p,o,now,x,y,rd){try{if(!(p.hp>0))return;const fly=canFly(p);
   if(fly&&now-(PT.wingT||0)>1150&&now-(o.stT||0)>900){PT.wingT=now;PT.n.wing=(PT.n.wing|0)+1;psnd(rd?'wingbeat':'smallwings',x,y,rd?.45:.38)}
   if(!PT.vT)PT.vT=now+5000+Math.random()*6000;if(now>=PT.vT){PT.vT=now+5000+Math.random()*6000;PT.n.voc=(PT.n.voc|0)+1;pfx(p,'call',x,y,rd?.5:.6,1)}}catch(e){PT.err++}}
- function petHurt(p,o,dm,who,how){if(!(p.hp>0))return;p.hp=Math.max(0,p.hp-dm);PT.hitT=Date.now();const x=o&&!o.hid?o.x:S.x,y=o&&!o.hid?o.y:S.y;pfx(p,'hurt',x,y,.7);
+ /* รอบ 320: dm เป็นหน่วยเดียวกับเลือดที่อ่านให้ฟัง */
+ function petHurt(p,o,dm,who,how){if(!(p.hp>0))return;p.hp=hpCut(p.hp,dm,hpU(p.rm));PT.hitT=Date.now();const x=o&&!o.hid?o.x:S.x,y=o&&!o.hid?o.y:S.y;pfx(p,'hurt',x,y,.7);
   if(p.hp<=0){p.dt=Date.now()+REVIVE;p.hp=0;PT.n.die++;pfx(p,'die',x,y,.85);if(PT.ride)dismount(1);PT.o=null;S.petOut=null;say(p.n+' ของเจ้าถูก'+who+'ฆ่า'+(how||'')+' ฟื้นในแหวนอีก 5 นาที');try{save()}catch(e){}}
-  else if(p.hp<pMhp(p)*.3&&Date.now()-(PT.lowT||0)>8000){PT.lowT=Date.now();say('เตือน '+p.n+' เลือดเหลือน้อย '+F(p.hp)+' จาก '+F(pMhp(p)))}}
+  else if(p.hp<pMhp(p)*.3&&Date.now()-(PT.lowT||0)>8000){PT.lowT=Date.now();say('เตือน '+p.n+' เลือดเหลือน้อย '+pHpT(p))}}
  window.__PETHEAL=(fr,r)=>{try{fr=Math.max(0,Math.min(.5,+fr||0));const p=outP(),o=PT.o;if(!(fr>0)||!p||!o||o.hid||p.dt>Date.now()||!(p.hp>0)||o.z!==zid()||Math.hypot(o.x-S.x,o.y-S.y)>(r||10))return '';const mx=pMhp(p);if(p.hp>=mx)return '';p.hp=Math.min(mx,p.hp+Math.max(1,Math.round(mx*fr)));return 'สัตว์อสูร '+p.n+' '+Math.round(100*p.hp/mx)+'%'}catch(e){PT.err++;return ''}};/* รอบ 172: วิชารักษาของเจ้าฟื้นเลือดสัตว์อสูรที่ปล่อยออกมาในระยะ 10 ก้าว */
  function foPetFight(p,o,now,z){/* ชื่อขึ้นต้น fo: ข้อความสังหารจากสัตว์อสูรนับเป็นหมวดผู้ติดตามในการตั้งค่า F6 */
   if(S.petAgg===0||(o.hid&&!PT.ride))return false;const zo=zoneAt(S.x,S.y);/* รอบ 173: ขี่อยู่ก็สู้ ปล่อยพลังจากใต้ตัวเจ้า */if(!zo||(window.__SAFE9&&window.__SAFE9.safeAt9(S.x,S.y)))return false;
   try{const U=HOOK.pvpUnits?HOOK.pvpUnits():[];if(U.length){const pref=PT.pvp&&now<PT.pvp.until?PT.pvp.id:'';let T=null,bd=1e9;U.forEach(u=>{if(u.z!==o.z||Math.hypot(u.x-S.x,u.y-S.y)>39)return;const d=Math.hypot(u.x-o.x,u.y-o.y)-(u.uid===pref?3:0);if(d<bd){bd=d;T=u}});
     if(T){const rg=30,ox=PT.ride?S.x:o.x,oy=PT.ride?S.y:o.y,d=Math.hypot(T.x-ox,T.y-oy);/* รอบ 172: สู้ผู้เล่น สัตว์อสูรช่วยในระยะ 39 ก้าว ปล่อยพลังใส่ได้ไกล 30 ก้าว */if(d>rg){if(PT.ride)return false;stepTo(o,p,T.x,T.y);o.mt=now+Math.round(fol(p)*.9);return true}
      if(now<o.at){o.mt=now+80;return true}o.at=now+Math.round(1400*(1-.01*p.st));o.mt=now+150;const dm=Math.max(1,Math.round(pAtk(p)*(.9+Math.random()*.2)));
-     if(HOOK.unitSend&&HOOK.unitSend(T,dm,'p',p.n)){PT.n.pv=(PT.n.pv|0)+1;pfx(p,'atk',ox,oy,.85);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+HOOK.unitLbl(T)+' '+F(dm))}return true}}}catch(e){PT.err++}
+     if(HOOK.unitSend&&HOOK.unitSend(T,dm,'p',p.n)){PT.n.pv=(PT.n.pv|0)+1;pfx(p,'atk',ox,oy,.85);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+HOOK.unitLbl(T)+' '+nShort(dm,1))}return true}}}catch(e){PT.err++}
   let tg=o.ft&&!o.ft.dead&&o.ft.hp>0&&o.ft.z===z&&dist(S,o.ft)<=39?o.ft:null;
   if(!tg){const t0=typeof target!=='undefined'?target:null;if(t0&&!t0.dead&&t0.hp>0&&t0.z===z&&MD[t0.k]&&dist(S,t0)<=39)tg=t0}
   /* รอบ 173 (ผู้บงการ): อสูรที่จ้องเล่นงานเจ้า (ยั่วแล้ว หรือไล่ตามเจ้า) ในระยะ 39 ก้าว สัตว์อสูรตีทันที ปล่อยพลังได้ไกล 30 ก้าว ขี่อยู่ก็ตี */
@@ -1438,7 +1441,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   const A0=Math.max(1,atk()),dm=hitMon(tg,{m:1,n:p.n},pAtk(p)/A0);tg.ptT=now;if(!(dm>0))return true;pfx(p,'atk',ox,oy,.8);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+nm0(tg.k)+' '+nShort(dm,1));
   if(tg.hp<=0){PT.n.kill++;ukill(tg);o.ft=null}return true}
  function monOnPet(p,o,now){if(o.hid||PT.ride)return;MS.forEach(m=>{if(m.dead||!(m.hp>0)||!m.ptT||now-m.ptT>8000||!MD[m.k])return;const d=Math.hypot(m.x-o.x,m.y-o.y);if(d>2.5||Math.hypot(m.x-S.x,m.y-S.y)<=1.6)return;const asp=MD[m.k].aspd||2000;if(now-(m.pat||0)<asp)return;m.pat=now;
-   const dm=Math.max(1,Math.round(((BOSSES.includes(m.k)||BOSSREQ[m.k])?(MD[m.k].atkp||MD[m.k].atk):(MD[m.k].atk0||MD[m.k].atk))*(.8+Math.random()*.4)*100/(100+pDef(p))));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,nm0(m.k))})}
+   const dm=Math.max(1,Math.round(((BOSSES.includes(m.k)||BOSSREQ[m.k])?(MD[m.k].atkp||MD[m.k].atk):(MD[m.k].atk0||MD[m.k].atk))*(.8+Math.random()*.4)*100/(100+pDef(p))*hpU(p.rm)));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน รอบ 320: คูณเป็นหน่วยเดียวกับเลือดที่อ่าน เสียเลือดเป็นส่วนเท่าเดิม */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+nShort(dm,1));petHurt(p,o,dm,nm0(m.k))})}
  setInterval(()=>{try{const p=outP(),now=Date.now();
   S.pets.forEach(q=>{if(q.dt&&now>=q.dt){q.dt=0;q.hp=pMhp(q);if(q===p||!S.petOut)say(q.n+' ฟื้นจากอาการบาดเจ็บแล้ว เรียกออกมาได้')}else if(!q.dt&&q.hp<pMhp(q)&&q!==p&&now%1000<60)q.hp=Math.min(pMhp(q),q.hp+pMhp(q)*.03)});
   if(PT.msgs.length&&now-PT.lastFx>=3000){PT.lastFx=now;const m=PT.msgs.splice(0);say(m.slice(0,2).join(' และ ')+(m.length>2?' และอีก '+(m.length-2)+' ครั้ง':''))}
@@ -1463,16 +1466,18 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   S.pets.forEach(q=>{if(!q||q.id===S.petOut||q.dt>now)return;if(pGain(q,h))L.push(q)});
   if(L.length){psnd('swell',S.x,S.y,.5);act('plvup');say(L.map(q=>q.n+' เลื่อนระดับเป็น'+realmName(q.rm)).join(' และ ')+' แข็งแกร่งขึ้น เลือดเต็ม')}}catch(e){PT.err++}});
  /* โดนลูกหลงตอนเจ้าถูกผู้เล่นอื่นโจมตี แล้วสัตว์อสูรกระโจนเข้าใส่ผู้โจมตี */
- window.__PETHIT=(d,src,from,kn,how)=>{try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0)||!(d>0))return null;const dm=Math.max(1,Math.round(d*100/(100+pDef(p))));PT.pvp={id:from,until:Date.now()+12000};PT.n.pvh=(PT.n.pvh|0)+1;PT.msgs.push(src+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,kn?' '+kn+' ':src+' ',how);return{dead:!(p.hp>0),n:p.n}}catch(e){PT.err++;return null}};
- window.__PTPVP=(from,att,dm,nm)=>{window.__PVPHT=Date.now();pw304Rep(from,dm);try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm/hpU()*.3)),/* รอบ 317: เลือดของสัตว์อสูรยังเป็นหน่วยเดิม */String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
+ window.__PETHIT=(d,src,from,kn,how)=>{try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0)||!(d>0))return null;const dm=pw304Unit(d,from,'p',{step:p.rm,def:pDef(p)});if(!(dm>=1))return null;PT.pvp={id:from,until:Date.now()+12000};PT.n.pvh=(PT.n.pvh|0)+1;PT.msgs.push(src+' โจมตีสัตว์อสูร'+p.n+' '+nShort(dm,1));petHurt(p,o,dm,kn?' '+kn+' ':src+' ',how);pw304RepV(100*p.hp/pMhp(p));return{dead:!(p.hp>0),n:p.n}}catch(e){PT.err++;return null}};
+ window.__PTPVP=(from,att,dm,nm)=>{window.__PVPHT=Date.now();pw304Rep(from,dm);try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm/hpU()*.3*hpU(p.rm))),/* ลูกหลงสามในสิบของที่เจ้าโดน คิดในหน่วยก่อนคูณตัวคูณเลือด (เท่าเดิม) แล้วแปลงเป็นหน่วยเลือดของสัตว์อสูร */String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
  /* ---------- ข้อมูลตำแหน่งให้ผู้เล่นอื่น ---------- */
  /* รอบ 173: ข้อมูลสัตว์อสูรของผู้อื่นครบ ขั้น ความแข็งแกร่ง พลังรวม เลือด โจมตี ป้องกัน (คิดจากชนิด ขั้น ความแข็งแกร่ง สูตรเดียวกับเจ้าของ) */
  window.__MYPETV=()=>{try{const t=ptPub();return t&&t[6]!==1?{id:'pt:me',n:String(S.pname||'เจ้า'),pt:t,me:1}:null}catch(e){return null}};/* รอบ 173: สัตว์อสูรของเจ้าในหมวดเลือกเป้าสัตว์อสูร */
+ /* รอบ 320: เลือดของสัตว์อสูรคนอื่นจากช่อง pt (หน่วยก่อนคูณ) ช่องนี้รับได้ไม่เกินหนึ่งล้านล้าน ตัวส่งตัดไว้ที่นั่น บอสขั้นสูงที่จับมาเลี้ยงเลือดเกิน จึงคิดเลือดเต็มเองจากชนิด ขั้น และความแข็งแกร่ง แล้วใช้เปอร์เซ็นต์ (B320-03) */
+ HOOK.ptHp=t=>{const k=String(t&&t[0]||''),rm=Math.max(0,Math.min(R.length-1,(t&&t[4])|0)),u=hpU(rm);let h=+(t&&t[11]),m=+(t&&t[12]);if(!(m>0)||!Number.isFinite(h))return '';if(m>=1e12&&MD[k]){m=Math.max(m,pMhp({k,rm,st:cl(t[9]|0,0,STMAX)}));h=m*cl(+t[5]||0,0,100)/100}return nShort(h*u,1)+' จาก '+nShort(m*u,1)+' '};
  const PETLN173=v=>{const t=Array.isArray(v&&v.pt)?v.pt:[],k=String(t[0]||''),rm=Math.max(0,Math.min(R.length-1,t[4]|0)),st=Math.max(0,t[9]|0),L=[{t:String(t[1]||'สัตว์อสูร')},{t:'ชนิด '+(MD[k]?nm0(k):'ไม่ทราบชนิด')+' สัตว์อสูรของ '+String(v.n||'ผู้ฝึกตน')},{t:'ขั้นพลัง '+realmName(rm)},{t:'ความแข็งแกร่ง +'+st},{t:'พลังรวม '+F(+t[10]||0)},
-   {t:'เลือด '+(Number.isFinite(+t[11])&&+t[12]>0?F(+t[11])+' จาก '+F(+t[12])+' ':'')+'('+Math.max(0,Math.min(100,t[5]|0))+' เปอร์เซ็นต์)'}];
-  if(MD[k]){try{const q={k,rm,st};L.push({t:'โจมตี '+F(pAtk(q))},{t:'ป้องกัน '+F(pDef(q))})}catch(e){}}
+   {t:'เลือด '+HOOK.ptHp(t)+'('+Math.max(0,Math.min(100,t[5]|0))+' เปอร์เซ็นต์)'}];
+  if(MD[k]){try{const q={k,rm,st};L.push({t:'โจมตี '+F(pAtk(q))},{t:'ป้องกัน '+dfN(pDef(q),rm)})}catch(e){}}
   L.push({t:t[6]===1?'เจ้าของกำลังขี่อยู่':'เจ้าของไม่ได้ขี่'});if(Number.isFinite(+t[2]))L.push({t:'อยู่'+dirTo(+t[2],+t[3])});return L.filter(x=>!/undefined|NaN|\[object/.test(x.t))};window.__PETLN173=PETLN173;
- const ptPub=()=>{const p=outP(),o=PT.o;if(!p||!o||(o.hid&&!PT.ride))return null;return[p.k,p.n,PT.ride?S.x:o.x,PT.ride?S.y:o.y,p.rm,Math.round(100*p.hp/pMhp(p)),PT.ride?1:0,String(PT.ride?zid():o.z).slice(0,20),canFly(p)?1:0,p.st,pPow(p),Math.round(p.hp),pMhp(p)]};
+ const ptPub=()=>{const p=outP(),o=PT.o;if(!p||!o||(o.hid&&!PT.ride))return null;return[p.k,p.n,PT.ride?S.x:o.x,PT.ride?S.y:o.y,p.rm,/* รอบ 320 (B320-02): ยังไม่ตายส่งอย่างน้อย 1 เดิมปัดเป็น 0 คนอื่นเลือกเป็นเป้าไม่ได้ สัตว์อสูรที่ใกล้ตายจึงตีไม่ได้ */p.hp>0?Math.max(1,Math.round(100*p.hp/pMhp(p))):0,PT.ride?1:0,String(PT.ride?zid():o.z).slice(0,20),canFly(p)?1:0,p.st,pPow(p),p.hp>0?Math.max(1,Math.round(p.hp)):0,pMhp(p)]};/* เลือดที่ส่งเป็นหน่วยก่อนคูณ คนอ่านคูณเอง (เหมือนบัตรผู้เล่นรอบ 317) */
  window.__PTSIG=()=>{const t=ptPub();return t?t[2]+','+t[3]+','+t[6]+','+Math.round(t[5]/10):''};
  {const op=window.__PEX;window.__PEX=pl=>{try{if(op)op(pl)}catch(e){}try{const t=ptPub();if(t)pl.pt=t}catch(e){}}}
  /* ---------- ฝั่งรับ: สัตว์อสูรของผู้เล่นอื่น ---------- */
@@ -1491,13 +1496,13 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const matOf=st=>{for(const m of MATS){if(st<m[1])return[m[0],Math.max(1,st+m[2])]}return MATS[MATS.length-1].slice(0,1).concat([3])};
  const upCost=p=>{const m=matOf(p.st);return{pill:2*(p.st+1),mat:m[0],mq:m[1]*2,fee:Math.round(200*(p.st+1)*(p.st+1)*(1+p.rm/5))}};
  const cntI=id=>{const s=S.inv.find(a=>a.id===id);return s?s.q:0};
- const pLine=p=>{const now=Date.now(),st=p.dt>now?'บาดเจ็บ ฟื้นในอีก '+tm(p.dt-now):p.id===S.petOut?(PT.ride?'กำลังขี่อยู่':PT.o&&!PT.o.hid?'ออกมาอยู่ด้วย อยู่ทาง'+dirTo(PT.o.x,PT.o.y):'ออกมาอยู่ด้วย รออยู่ในแหวนจนกว่าเจ้าลงถึงพื้น'):'อยู่ในแหวน';return p.n+' '+realmName(p.rm)+' +'+p.st+' ค่าพลัง '+F(pPow(p))+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+' '+st+(canRide(p)?(canFly(p)?' ขี่บินได้':' ขี่ได้'):'')};
- const infoL=p=>{const c=upCost(p);/* รอบ 159: ข้อมูลสัตว์อสูรเป็นรายบรรทัด บรรทัดแรกคือชื่อเสมอ */return [{t:String(p.n)},{t:'ชนิด '+nm0(p.k)},{t:'ขั้นพลัง '+realmName(p.rm)},{t:'ค่าพลัง '+F(pPow(p))},{t:'ความแข็งแกร่ง +'+p.st+' จาก '+STMAX},{t:'พลังโจมตี '+F(pAtk(p))},{t:'เลือด '+F(p.hp)+' จาก '+F(pMhp(p))},{t:'ป้องกัน '+F(pDef(p))},{t:'แต้มฝึกฝน '+F(p.xp)+' จาก '+F(pNeed(p))+' (ได้ครึ่งหนึ่งจากอสูรที่สังหารตอนออกมาอยู่ด้วย ระดับสูงสุดเท่าเจ้า)'},{t:canRide(p)?'ความเร็วตอนขี่ '+Math.round(1000/rideMs(p)*10)/10+' ก้าวต่อวินาที'+(canFly(p)?' บินได้':''):'ขี่ไม่ได้'},{t:p.st<STMAX?'อัปขั้นถัดไปใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด '+I[c.mat].n+' '+c.mq+' ชิ้น และค่าเลี้ยงดู '+priceFull(c.fee):'ความแข็งแกร่งเต็มแล้ว'}]}; const info=p=>infoL(p).map(x=>x.t).join(' ');
+ const pLine=p=>{const now=Date.now(),st=p.dt>now?'บาดเจ็บ ฟื้นในอีก '+tm(p.dt-now):p.id===S.petOut?(PT.ride?'กำลังขี่อยู่':PT.o&&!PT.o.hid?'ออกมาอยู่ด้วย อยู่ทาง'+dirTo(PT.o.x,PT.o.y):'ออกมาอยู่ด้วย รออยู่ในแหวนจนกว่าเจ้าลงถึงพื้น'):'อยู่ในแหวน';return p.n+' '+realmName(p.rm)+' +'+p.st+' ค่าพลัง '+F(pPow(p))+' เลือด '+pHpT(p)+' '+st+(canRide(p)?(canFly(p)?' ขี่บินได้':' ขี่ได้'):'')};
+ const infoL=p=>{const c=upCost(p);/* รอบ 159: ข้อมูลสัตว์อสูรเป็นรายบรรทัด บรรทัดแรกคือชื่อเสมอ */return [{t:String(p.n)},{t:'ชนิด '+nm0(p.k)},{t:'ขั้นพลัง '+realmName(p.rm)},{t:'ค่าพลัง '+F(pPow(p))},{t:'ความแข็งแกร่ง +'+p.st+' จาก '+STMAX},{t:'พลังโจมตี '+F(pAtk(p))},{t:'เลือด '+pHpT(p)},{t:'ป้องกัน '+dfN(pDef(p),p.rm)},{t:'แต้มฝึกฝน '+F(p.xp)+' จาก '+F(pNeed(p))+' (ได้ครึ่งหนึ่งจากอสูรที่สังหารตอนออกมาอยู่ด้วย ระดับสูงสุดเท่าเจ้า)'},{t:canRide(p)?'ความเร็วตอนขี่ '+Math.round(1000/rideMs(p)*10)/10+' ก้าวต่อวินาที'+(canFly(p)?' บินได้':''):'ขี่ไม่ได้'},{t:p.st<STMAX?'อัปขั้นถัดไปใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด '+I[c.mat].n+' '+c.mq+' ชิ้น และค่าเลี้ยงดู '+priceFull(c.fee):'ความแข็งแกร่งเต็มแล้ว'}]}; const info=p=>infoL(p).map(x=>x.t).join(' ');
  function upgrade(p){if(p.st>=STMAX)return say(p.n+' ความแข็งแกร่งเต็ม +'+STMAX+' แล้ว');const c=upCost(p),hp=cntI('pet_pill'),hm=cntI(c.mat);
   if(hp<c.pill||hm<c.mq||S.gold<c.fee*100)return say('ของไม่พอ อัป'+p.n+'เป็น +'+(p.st+1)+' ใช้โอสถเลี้ยงอสูร '+c.pill+' เม็ด มี '+hp+' '+I[c.mat].n+' '+c.mq+' ชิ้น มี '+hm+' ค่าเลี้ยงดู '+priceFull(c.fee));
   if(!mny('petup,'+p.st+','+p.rm,()=>{if(remN('pet_pill',c.pill)!==c.pill||remN(c.mat,c.mq)!==c.mq)return 0;S.gold-=c.fee*100;return 1}))return say('ใช้ของไม่สำเร็จ');/* จำนวนของตรวจครบแล้วก่อนหน้านี้ในจังหวะเดียวกัน */try{sfx('buy')}catch(e){}
   const f=pMhp(p);p.st++;p.hp=Math.min(pMhp(p),p.hp+(pMhp(p)-f));PT.n.up++;const o=PT.o;psnd('swell',o&&!o.hid&&p.id===S.petOut?o.x:S.x,o&&!o.hid&&p.id===S.petOut?o.y:S.y,.55);act('plvup');try{sfx('levelup')}catch(e){}
-  say(p.n+' เพิ่มเป็น +'+p.st+' โจมตี '+F(pAtk(p))+' เลือดสูงสุด '+F(pMhp(p)));try{save()}catch(e){}}
+  say(p.n+' เพิ่มเป็น +'+p.st+' โจมตี '+F(pAtk(p))+' เลือดสูงสุด '+nShort(pMhp(p)*hpU(p.rm),1));try{save()}catch(e){}}
  function petMenu(p){const out=p.id===S.petOut,now=Date.now(),it=[];
   if(out)it.push({t:'เก็บเข้าแหวน',a:'in'});else it.push({t:p.dt>now?'เรียกออกมา (ยังบาดเจ็บ ฟื้นในอีก '+tm(p.dt-now)+')':'เรียกออกมา',a:'out'});
   if(out&&canRide(p))it.push({t:PT.ride?'ลงจากหลัง (Escape)':'ขึ้นขี่ (Shift+E)',a:'ride'});
@@ -1520,7 +1525,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  A.radar=function(){try{const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเขตที่ยืนอยู่');const R0=(window.__SENSE85&&window.__SENSE85())||39,L=[],seen={},c=RCAT[rcat()];
    if(c[0]==='npc')W.forEach(w=>{if(!w||!w.npc||w.z!==z.id||!Number.isFinite(w.x)||!Number.isFinite(w.y))return;const d=dist(S,w);if(!(d<=R0))return;if(!!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(w.x,w.y)>0)))return;/* รอบ 216 */const k=w.n+'@'+w.x+','+w.y;if(seen[k])return;seen[k]=1;L.push([d,nmS(w.n)+' '+rel(w.x-S.x,w.y-S.y)])});
    if(c[0]==='mpet'){const p=outP(),o=PT.o;if(!p)return say('ยังไม่ได้เรียกสัตว์อสูรออกมา');if(o&&o.hid&&!PT.ride)L.push([0,p.n+' รอในแหวน ที่ตรงนี้แคบเกินไป']);
-    if(o&&(PT.ride||!o.hid)){const d=PT.ride?0:Math.hypot(o.x-S.x,o.y-S.y);L.push([d,p.n+' สัตว์อสูรของเจ้า '+realmName(p.rm)+' +'+p.st+' ค่าพลัง '+F(pPow(p))+' เลือด '+F(p.hp)+' จาก '+F(pMhp(p))+(PT.ride?' เจ้ากำลังขี่อยู่':' '+rel(o.x-S.x,o.y-S.y))])}}
+    if(o&&(PT.ride||!o.hid)){const d=PT.ride?0:Math.hypot(o.x-S.x,o.y-S.y);L.push([d,p.n+' สัตว์อสูรของเจ้า '+realmName(p.rm)+' +'+p.st+' ค่าพลัง '+F(pPow(p))+' เลือด '+pHpT(p)+(PT.ride?' เจ้ากำลังขี่อยู่':' '+rel(o.x-S.x,o.y-S.y))])}}
    if(c[0]==='opet')others().forEach(v=>{const t=v.pt;if(String(t[7]||'')!==z.id)return;const d=Math.hypot(t[2]-S.x,t[3]-S.y);if(!(d<=R0))return;if(!!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(+t[2],+t[3],1)>0)))return;/* รอบ 216 */L.push([d,String(t[1])+' สัตว์อสูรของ '+v.n+' '+realmName(Math.max(0,Math.min(R.length-1,t[4]|0)))+' +'+(t[9]|0)+' ค่าพลัง '+F(+t[10]||0)+' เลือด '+(t[5]|0)+'%'+(t[6]===1?' เจ้าของกำลังขี่อยู่':' '+rel(t[2]-S.x,t[3]-S.y))])});
    L.sort((a,b)=>a[0]-b[0]);PT.rad.n++;PT.rad.last=L.length;
    if(!L.length)return say(c[0]==='npc'?'ไม่มีอะไรรอบตัว':'ไม่มี'+c[1]+'รอบตัว');
@@ -1732,7 +1737,7 @@ try{(()=>{/* ===== รอบที่ 63 (13 พ.ย. 2569): สงคราม�
   menu('อัป'+GN[g]+' ด้วยแต้มสงครามสำนัก',it,{ent:x=>{if(x.info)return say(x.t);if(!inMyPS())return say('ต้องอยู่ในสำนักส่วนตัวของเจ้าก่อนจึงอัปได้');const U=UP(),c=U[g][x.k];if(c>=MAXLV)return say(KN[x.k]+'ของ'+GN[g]+' เต็ม '+MAXLV+' ขั้นแล้ว');const nx=cost(c+1);if(cnt('swpt')<nx)return say('แต้มไม่พอ ขั้นต่อไปใช้ '+Fm(nx)+' แต้ม มี '+Fm(cnt('swpt'))+' แต้ม');
     if(remN('swpt',nx,'swu,'+nx)<nx)return say('หักแต้มไม่สำเร็จ');U[g][x.k]=c+1;try{hwSnap()}catch(e){SW.err++}/* รอบ 195: จำขั้นสูงสุดก่อนเซฟ */SW.up++;fx('swup');try{save()}catch(e){}const i=mn?mn.i:0;upMenu(g,i);say('อัป'+KN[x.k]+'ของ'+GN[g]+' เป็นขั้น '+(c+1)+' +'+Math.round((c+1)*PER*100)+'% ใช้ '+Fm(nx)+' แต้ม เหลือ '+Fm(cnt('swpt')))}});
   if(keep!=null&&mn&&mn.items&&mn.items[keep])mn.i=keep}
- function powMenu(){const L=[];try{L.push({t:'ตัวเจ้า พลังรบ '+Fm(window.__MYPW?window.__MYPW():0)});(S.ps&&Array.isArray(S.ps.npcs)?S.ps.npcs:[]).forEach(n=>{if(!n||!n.n)return;const s=window.__FOSTAT(n);L.push({t:(n.r==='e'?'ผู้อาวุโส ':'ศิษย์ ')+n.n+' '+realmName(s.st)+' พลังรบ '+Fm(foPow(n))+' เลือด '+Fm(s.hp)+' จาก '+Fm(s.mx)+' ป้องกัน '+Fm(s.df)+(n.dt>Date.now()?' บาดเจ็บสาหัส ฟื้นในอีก '+tm(n.dt-Date.now()):'')})})}catch(e){SW.err++}
+ function powMenu(){const L=[];try{L.push({t:'ตัวเจ้า พลังรบ '+Fm(window.__MYPW?window.__MYPW():0)});(S.ps&&Array.isArray(S.ps.npcs)?S.ps.npcs:[]).forEach(n=>{if(!n||!n.n)return;const s=window.__FOSTAT(n);L.push({t:(n.r==='e'?'ผู้อาวุโส ':'ศิษย์ ')+n.n+' '+realmName(s.st)+' พลังรบ '+Fm(foPow(n))+' เลือด '+nShort(s.hp*hpU(s.st),1)+' จาก '+nShort(s.mx*hpU(s.st),1)+' ป้องกัน '+dfN(s.df,s.st)+(n.dt>Date.now()?' บาดเจ็บสาหัส ฟื้นในอีก '+tm(n.dt-Date.now()):'')})})}catch(e){SW.err++}
   menu('ค่าพลังของเจ้า ผู้อาวุโส และศิษย์',L,{ent:x=>say(x.t)})}
  function swUpMain(){const u=UP(),s=g=>KN.a.split(' ')[0]+' '+u[g].a+' เลือด '+u[g].h+' ป้องกัน '+u[g].d;
   if(!S.ps)return say('มี '+Fm(cnt('swpt'))+' แต้ม ต้องมีสำนักส่วนตัวก่อนจึงอัปได้');

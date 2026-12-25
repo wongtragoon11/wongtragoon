@@ -2112,7 +2112,7 @@ r_lnc5i_1	97b823dc3ba79dc96f4e88555dbee7f4	เดิม	other		2.79	-9.3	-22.9	7
 r_lnc5o_1	8162130e455731f0ba854120e6134820	เดิม	other		1.64	-11.2	-12.9	6987			297	e0e56f3cf3
 r_lnc5s_1	1bc93f859f67dffbfc5b928f14f9aa39	เดิม	other		3.95	-7.1	-15.9	697			297	9f7403f2c4
 r_lnc5t_1	4f6b7b1e7abfaa36e46986f86e1b6c6d	เดิม	other		3.97	-10.5	-11.9	4028			297	41348cd910
-r_lncbl_1	8641785dca102d5214f833dab320f358	เดิม	other		0.58	-11.5	-11.6	6717			297	a8010c8afa
+r_lncbl_1	5a37560f31320e88fc831a59b213f9b5	ผ่าน	item	ไฟเลี้ยวของรถ	2.10	-16.3	-16.4	7207	Tick-tock / Clock / Power windows, electric windows / Tick / Keys jangling	Tick-tock|Tick|Clock	322	6aabe19875
 r_lncd_1	8d31a345f227f6d907781c29626702af	เดิม	other		0.34	-13.7	-16.3	5258			297	f92b252c52
 r_lncdc_1	ee0aa93fe76e8dd3293f01204bf22317	เดิม	other		0.21	-9.5	-19.4	1989			297	88189468b3
 r_lncdo_1	90ad18d654c7b0c1e21ed0d11d4cec22	เดิม	other		0.55	-12.4	-14.3	4889			297	6ef892a131
@@ -2746,7 +2746,7 @@ r_mwcfkd_1	96b9b6e6dc0268b805aae02fd005b7d4	เดิม	other		3.15	-9.4	-17.9	
 r_mwcfkf_1	68bfc2865178a5a8d974f1dfbc6de87e	เดิม	other		4.51	-10.6	-19.3	8717			297	1055fd83ca
 r_mwcfkr_1	d334474be04a4b597759791e2aef7833	เดิม	other		5.98	-9.4	-10.3	5222			297	0273814701
 r_mwcfks_1	89670f6041beacf0edc087065a30aade	เดิม	other		2.46	-13.7	-13.7	12931			297	88ec1afced
-r_mwchime_1	508f724435d5629e35b67971df9f198c	เดิม	other		1.30	-22.0	-22.0	3277			297	7f2bebbae8
+r_mwchime_1	f3c626516e2f6aa6ab02cd4596f770f8	ผ่าน	ui	กริ่งประตูร้านสะดวกซื้อ	2.54	-17.2	-17.2	2703	Doorbell / Ding-dong / Bell / Alarm / Alarm clock	Doorbell|Ding-dong|Bell|Chime	322	177c131950
 r_mwchips_1	979d7032d1f9d2492ec61c3f19bc7cca	เดิม	other		1.03	-23.3	-23.4	12249			297	8a3e8a1150
 r_mwchips_2	1f86c01ba4d624221bc6faad09c5d5e4	เดิม	other		0.87	-23.2	-23.3	12686			297	fff426f52a
 r_mwclick_1	00c26f209c1b59226001d6ccad075172	เดิม	other		0.05	-18.6	-18.7	16128			297	6f7ac11a75
@@ -2908,13 +2908,17 @@ r_mwpump_1	24c7a7b44bdeda365b12543f1f790ac8	เดิม	other		1.02	-12.7	-12.8
 r_mwpurr_1	1a348f39b614b0399442a7bb47e19501	เดิม	other		2.97	-9.0	-20.9	469			297	6d52ad5f76
 r_mwput_1	fbd1a0227208fddc280dd51680f2124b	เดิม	other		0.44	-22.8	-22.8	10602			297	7d4d6493ac
 r_mwput_2	8a9218cd50c2ec6accf0de9251686d5f	เดิม	other		0.18	-23.0	-28.0	2360			297	bd1fb9b829
+r_mwrarr_1	8bcdae51dfedd8caa56d8f303b65fd78	ผ่าน	amb	รถไฟฟ้าเข้าสถานี	15.89	-11.2	-12.2	7130	Subway, metro, underground / Train / Rail transport / Railroad car, train wagon / Train wheels squealing	Subway, metro, underground|Train|Rail transport	322	c1031cd21e
 r_mwrcpt_1	633cd9092981f2639d2549712f24a903	เดิม	other		1.02	-23.3	-23.3	12753			297	e2c0c03caa
-r_mwrdcl_1	e5443616b5657fe5adcf6c5a24ecdf91	เดิม	other		0.62	-10.3	-15.4	2269			297	070edd2a7a
+r_mwrdcl_1	36fa8e732efda89260da51ad38ece2d7	ผ่าน	amb	เสียงเตือนแล้วประตูรถไฟฟ้าปิด	5.04	-11.7	-12.2	6126	Smoke detector, smoke alarm / Microwave oven / Subway, metro, underground / Inside, public space / Beep, bleep	Beep, bleep|Smoke detector, smoke alarm|Subway, metro, underground	322	bf83b68f1f
 r_mwrdop_1	73ab9bb55c1dea463d21c0ff9237d8f1	เดิม	other		1.57	-13.7	-14.8	11581			297	e528cddc9b
 r_mwrevb_1	81c5419c542e48d42a87937a681388d0	เดิม	other		0.59	-8.7	-8.7	5594			297	9d7a3ab83b
 r_mwrgate_1	4bd95369ea4d7721e0267cf317657817	เดิม	other		0.84	-17.8	-17.9	11697			297	07d8abf805
 r_mwrhd_1	ac5450145737159156919d3ffea90575	เดิม	other		9.62	-10.3	-17.8	2816			297	76ede11024
+r_mwrin_1	5d7d5db4e7f2ff9a7e0c06b14f3b353a	ผ่าน	amb	ในตู้รถไฟฟ้าตอนวิ่ง	11.20	-12.1	-14.4	1151	Subway, metro, underground / Boat, Water vehicle / Microwave oven / Bus / Accelerating, revving, vroom	Subway, metro, underground|Train|Rail transport	322	f43361dd66
 r_mwrise_1	ea333f6fa0236f137356145f15f7f2dc	เดิม	other		1.34	-11.9	-15.0	9043			297	92dd9927dd
+r_mwrlvi_1	8abf4735257344c2e86f08f31c1f0bfb	ผ่าน	amb	รถไฟฟ้าออกจากสถานี คนที่นั่งข้างในได้ยิน	13.34	-11.1	-11.7	3322	Train / Subway, metro, underground / Rail transport / Railroad car, train wagon / Train wheels squealing	Subway, metro, underground|Train|Rail transport	322	9ba9fe3e88
+r_mwrlvo_1	db23c5487b5dd7cca7e18a105ae8ce79	ผ่าน	amb	รถไฟฟ้าออกจากสถานี คนข้างนอกได้ยิน	15.14	-9.9	-10.0	1063	Train / Subway, metro, underground / Railroad car, train wagon / Rail transport / Civil defense siren	Subway, metro, underground|Train|Rail transport	322	17ad609c3a
 r_mwroad_1	47e95eb992fa28cb2e654bd9b0e5c07c	เดิม	other		16.20	-23.9	-36.2	3681			297	0027f7163d
 r_mwrslot_1	7eaeea27509d86e6c80465e2696a2755	เดิม	other		1.52	-20.1	-20.1	13257			297	85f8d2ec09
 r_mwrsta_1	921a88538622f0e648386492bfbce5e2	เดิม	other		11.92	-9.0	-17.6	2012			297	362150dfef
@@ -2933,7 +2937,7 @@ r_mwscrc_1	da2c8286433a945a73a490612805c158	เดิม	other		0.64	-23.4	-23.4
 r_mwscrc_2	be8a59797c73b939263734d4a8583700	เดิม	other		0.68	-23.4	-23.5	12351			297	c554af8c00
 r_mwscro_1	77c70ee76406f9453e388dc27d167451	เดิม	other		0.37	-23.1	-23.2	13513			297	b22e6c715c
 r_mwscro_2	27d491c8343e35a55429aba334f0068a	เดิม	other		1.36	-23.2	-23.2	11645			297	82fdfe981c
-r_mwsdoor_1	601d11ea81d4345eb40e740c5b550885	เดิม	other		2.01	-20.8	-24.6	5405			297	c35f5c9725
+r_mwsdoor_1	052a02fe7efcf807b9394aae9add5bce	ผ่าน	item	ประตูเลื่อนอัตโนมัติของร้านสะดวกซื้อ	2.82	-18.0	-18.4	13496	Air brake / Sliding door / Printer / Power windows, electric windows / Smash, crash	Sliding door|Door	322	748786991a
 r_mwsdoor_2	f928884482b11b8ecf8c1de1e39bd2a3	เดิม	other		1.89	-21.0	-23.6	6149			297	bfbfedc71f
 r_mwsemi_1	b82c85154d0ad2039d629260bb6731e7	เดิม	other		5.83	-10.8	-14.6	3917			297	a356a9167c
 r_mwsemiid_1	9cb3d23b516db24f77d61511c8b2f041	เดิม	other		1.19	-12.8	-13.0	5228			297	14f009ca80

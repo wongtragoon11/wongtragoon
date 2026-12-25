@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "r_mwrarr_1": {
+   "d": 16.0,
+   "l": null,
+   "bytes": 128566,
+   "info": {
+    "src": "341204.ogg",
+    "url": "https://freesound.org/people/Yoyodaman234/sounds/341204/",
+    "gain_db": 10.7,
+    "rms_db": -18.1,
+    "md5": "8bcdae51dfedd8caa56d8f303b65fd78"
+   }
+  },
+  "r_mwrlvo_1": {
+   "d": 15.16,
+   "l": [
+    12.0,
+    15.1
+   ],
+   "bytes": 121879,
+   "info": {
+    "src": "87317.ogg",
+    "url": "https://freesound.org/people/Sailor55/sounds/87317/",
+    "gain_db": 1.0,
+    "rms_db": -18.4,
+    "md5": "db23c5487b5dd7cca7e18a105ae8ce79",
+    "seam_db": 1.0,
+    "seam_step": 0.0466
+   }
+  },
+  "r_mwrlvi_1": {
+   "d": 14.0,
+   "l": null,
+   "bytes": 112475,
+   "info": {
+    "src": "38732.wav",
+    "url": "https://freesound.org/s/38732/",
+    "gain_db": -1.1,
+    "rms_db": -17.4,
+    "md5": "8abf4735257344c2e86f08f31c1f0bfb"
+   }
+  },
+  "r_mwrdcl_1": {
+   "d": 5.15,
+   "l": null,
+   "bytes": 41839,
+   "info": {
+    "src": "221268.ogg",
+    "url": "https://freesound.org/people/tonant/sounds/221268/",
+    "gain_db": 11.5,
+    "rms_db": -17.9,
+    "md5": "36fa8e732efda89260da51ad38ece2d7"
+   }
+  },
+  "r_mwrin_1": {
+   "d": 11.2,
+   "l": [
+    1.1,
+    11.1
+   ],
+   "bytes": 90114,
+   "info": {
+    "src": "221268.ogg",
+    "url": "https://freesound.org/people/tonant/sounds/221268/",
+    "gain_db": 13.6,
+    "rms_db": -16.1,
+    "md5": "5d7d5db4e7f2ff9a7e0c06b14f3b353a",
+    "seam_db": 0.9,
+    "seam_step": 0.0218
+   }
+  },
+  "r_mwchime_1": {
+   "d": 2.95,
+   "l": null,
+   "bytes": 24076,
+   "info": {
+    "src": "212114.ogg",
+    "url": "https://freesound.org/people/Taira%20Komori/sounds/212114/",
+    "gain_db": -10.5,
+    "rms_db": -24.9,
+    "md5": "f3c626516e2f6aa6ab02cd4596f770f8"
+   }
+  },
+  "r_mwsdoor_1": {
+   "d": 2.945,
+   "l": null,
+   "bytes": 24076,
+   "info": {
+    "src": "419466.ogg",
+    "url": "https://freesound.org/people/14G_Panska_Vagnerova_Adela/sounds/419466/",
+    "gain_db": 16.1,
+    "rms_db": -22.6,
+    "md5": "052a02fe7efcf807b9394aae9add5bce"
+   }
+  },
+  "r_lncbl_1": {
+   "d": 2.28,
+   "l": null,
+   "bytes": 18852,
+   "info": {
+    "src": "195994.ogg",
+    "url": "https://freesound.org/people/ProductionNow/sounds/195994/",
+    "gain_db": -1.2,
+    "rms_db": -32.0,
+    "md5": "5a37560f31320e88fc831a59b213f9b5"
+   }
+  }
+ },
+ "cred": {
+  "r_mwrarr_1": "Freesound เลขเสียง 341204 ชื่อ train arrive fast 1 ผู้บันทึก Yoyodaman234 ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นเสียงรถไฟฟ้าเข้าสถานี คนที่สถานีได้ยิน รถหยุดสนิทที่วินาที 15.2 ของไฟล์ ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 16.00 ถึง 32.00 ปรับระดับ +10.7 dB รอบ 322",
+  "r_mwrlvo_1": "Freesound เลขเสียง 87317 ชื่อ Skytrain Acceleration FS.wav ผู้บันทึก Sailor55 ใบอนุญาต CC BY 4.0 เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นเสียงรถไฟฟ้าออกจากสถานี คนข้างนอกได้ยิน ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 7.00 ถึง 22.60 ทำลูปเฟดไขว้ในไฟล์เดียวกัน 0.6 วินาที ปรับระดับ +1.0 dB รอบ 322",
+  "r_mwrlvi_1": "Freesound เลขเสียง 38732 ชื่อ bart departure.wav ผู้บันทึก shimsewn (ชื่อเดิม metamorphmuses) ใบอนุญาต CC BY 4.0 เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นเสียงรถไฟฟ้าออกจากสถานี คนที่นั่งข้างในได้ยิน ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 4.60 ถึง 18.60 ปรับระดับ -1.1 dB รอบ 322",
+  "r_mwrdcl_1": "Freesound เลขเสียง 221268 ชื่อ Bangkok Skytrain BTS ผู้บันทึก tonant ใบอนุญาต CC BY 4.0 เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นเสียงเตือนแล้วประตูรถไฟฟ้าปิด ประตูปิดสนิทที่วินาที 4.8 ของไฟล์ ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 120.60 ถึง 125.75 ปรับระดับ +11.5 dB รอบ 322",
+  "r_mwrin_1": "Freesound เลขเสียง 221268 ชื่อ Bangkok Skytrain BTS ผู้บันทึก tonant ใบอนุญาต CC BY 4.0 เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นลูปเสียงในตู้รถไฟฟ้าตอนวิ่ง ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 252.00 ถึง 263.20 ทำลูปเฟดไขว้ในไฟล์เดียวกัน 1.0 วินาที ปรับระดับ +13.6 dB รอบ 322",
+  "r_mwchime_1": "Freesound เลขเสียง 212114 ชื่อ door_chime.mp3 ผู้บันทึก Taira Komori ใบอนุญาต CC BY 4.0 เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นกริ่งประตูร้านสะดวกซื้อตอนมีคนเดินเข้า ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 0.04 ถึง 2.99 ปรับระดับ -10.5 dB รอบ 322",
+  "r_mwsdoor_1": "Freesound เลขเสียง 419466 ชื่อ 10 - automatic door.wav ผู้บันทึก 14G_Panska_Vagnerova_Adela ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นประตูกระจกอัตโนมัติของร้านสะดวกซื้อเลื่อนเปิด ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 0.72 ถึง 3.67 ปรับระดับ +16.1 dB รอบ 322",
+  "r_lncbl_1": "Freesound เลขเสียง 195994 ชื่อ Car Turn Signal Blinker Left and Right.wav ผู้บันทึก ProductionNow ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง ดึงไฟล์ฟังตัวอย่างคุณภาพสูงจาก cdn.freesound.org ใช้เป็นไฟเลี้ยวตอนเลี้ยวรถและเปลี่ยนเลน ผู้บงการฟังแล้วเลือกเอง 25 ธ.ค. 2569 ตัดช่วงวินาที 0.32 ถึง 2.59 ปรับระดับ -1.2 dB รอบ 322"
+ }
+}
