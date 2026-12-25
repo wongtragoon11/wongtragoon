@@ -154,7 +154,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(now>=RD.lT){const k=Math.min(RD.lp.length,Math.floor((now-RD.lT)/FAST));while(RD.li<k){const d=RD.lp[RD.li++];RD.gx+=DX[d];RD.gy+=DY[d]}}
   if(now-RD.lT>LEAVEMS)clear()};
  const drive=()=>{try{const now=Date.now();
-   if(P.scr&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ph/.test(String(mn.mw||'')))){P.scr=0;if(MW.inMw)fx('mwphlk')}/* เมนูโทรศัพท์ปิดแล้ว (ไม่ว่าปิดทางไหน) = ล็อกหน้าจอ */
+   if(P.scr&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ph/.test(String(mn.mw||'')))&&!(MW.sys.tiktok&&MW.sys.tiktok.busy())){P.scr=0;if(MW.inMw)fx('mwphlk')}/* เมนูโทรศัพท์ปิดแล้ว (ไม่ว่าปิดทางไหน) = ล็อกหน้าจอ */
    const ph=RD.ph;if(!ph)return;if(!MW.in1){clear();return}/* รอบ 238: วินอยู่ในย่านรื่นรมย์เท่านั้น */
    if(ph==='find')findTick(now);else if(ph==='come')comeTick(now);else if(ph==='wait')waitTick(now);else if(ph==='ride')rideTick(now);else if(ph==='leave')leaveTick(now);else clear()}catch(e){bad('ลูปวิน',e);try{clear()}catch(x){}}};
  /* ---------- ปุ่มตอนวินมาจอดรอ และตอนนั่งซ้อนท้าย (ตัวกั้นคำสั่งของร่างถามก่อน) ---------- */
@@ -374,17 +374,19 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(DV.off&&DV.off.j)it.push({t:'มีงานขับรถรอกดรับ '+dvJob(DV.off.j),a:'dacc',cx:'mwdvok'},{t:'ไม่รับงานขับรถนี้',a:'ddec',cx:'mwdvno'});
   if(DV.acc)it.push({t:DV.acc.ph==='ride'?'นำทางไปส่ง'+dvW(DV.acc.j)+'ที่'+DV.acc.j.dl:'นำทางไปจุดรับ'+dvW(DV.acc.j)+'ที่'+DV.acc.j.pl,a:'dnav',cx:'mwdvnav'});/* รอบ 245 */
   if(O.acc&&!inStore())it.push({t:'เดินไปรับของที่ร้านสะดวกซื้อ',a:'ogo',cx:'mwodgo'});
+  const TK9=MW.sys.tiktok,inC=TK9&&TK9.own9();if(inC)it.push(TK9.phT());/* รอบ 322 (ผู้บงการสั่ง 25 ธ.ค. 2569 17:47 เปิด TikTok ในรถจากโทรศัพท์): นั่งที่คนขับอยู่ขึ้นบนสุดต่อจากงาน ไม่ได้ขับอยู่ไปรวมกับแอปอื่น */
   if(!busyR())it.push({t:'เรียกวินมอเตอร์ไซค์ เริ่ม '+FARE[0][1]+' บาท',a:'ride'});
   else{it.push({t:rideTxt(),a:'rst'});if(r.ph!=='ride')it.push({t:'ยกเลิกการเรียกวิน ไม่คิดเงิน',a:'rx',cx:'mwrdx'})}/* รอบ 266: ขึ้นรถด้วย Enter ขอลงด้วย Esc 2 ครั้ง (มือถือมีปุ่มตามสถานการณ์) ไม่มีรายการซ้ำในโทรศัพท์ */
   {const CR9=MW.sys.car;if(CR9&&CR9.phIt)CR9.phIt().forEach(x=>it.push(x))}/* รอบ 266: รถเช่า ต่อสัญญาและเรียกน้ำมันจากโทรศัพท์ */
   /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55): งาน (G) ร่างกาย (H) นาฬิกา (Shift เท่ากับ) แผนที่ (M) มีปุ่มของตัวเองอยู่แล้ว เอาออกจากโทรศัพท์ ห้ามใส่กลับ (precheck ตรวจ) */
   {const X=MW.sys.wx,w=X&&X.nowTxt?X.nowTxt():'';if(w)it.push({t:'อากาศ '+w,a:'wx'})}/* รอบ 266: พยากรณ์อากาศ */
-  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
+  it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'});if(TK9&&!inC)it.push(TK9.phT());it.push({t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
    {t:'เสียงเรียกเข้า '+rgT(rgNow()),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
  const reItems=()=>{try{if(mode==='menu'&&mn&&mn.mw==='phone'){const i=mn.i|0,L=items();mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}catch(e){}};
- function open(q){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
+ function open(q,at){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
    if(!q&&!P.scr){P.opn++;fx('mwphun');act('mwphone')}P.scr=1;want();/* หน้าจอเปิดอยู่แล้ว (กด C ซ้ำ) ไม่เล่นเสียงปลดล็อกซ้ำ */
-   menu('โทรศัพท์มือถือ',items(),{mw:'phone',ent:x=>{if(!x)return;const a=x.a;
+   const I0=items();menu('โทรศัพท์มือถือ',I0,{mw:'phone',i:Math.max(0,I0.findIndex(x=>!!at&&x.a===at)),ent:x=>{if(!x)return;const a=x.a;
+     if(a==='tt'&&MW.sys.tiktok)return MW.sys.tiktok.openP();/* รอบ 322 */
      if(a==='ride')return rideMenu();if(a==='rd')return rdMenu();if(a==='dv')return dvMenu();
      if(a==='rst')return tell(rideTxt()||'ไม่มีรถที่เรียกไว้',1);if(a==='money')return tell(moneyTxt(),1);if(a==='wx')return MW.sys.wx&&MW.sys.wx.fore(()=>open(1));if(a==='how')return MW.read('วิธีใช้โทรศัพท์',HOW,'phread',()=>open(1));
      if(a==='stb'){try{const I9=MW.sys.isle;if(I9&&I9.book)return I9.book()}catch(e){}return tell('เปิดสมุดสะสมไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}/* รอบ 242 */

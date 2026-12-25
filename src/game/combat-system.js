@@ -1915,7 +1915,7 @@ try{window.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ต
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(!hqOk()){hqFix();if(hqOk()){Q.fx++;fx.push(['hq317',N+': ใส่เครื่องหมายหน่วยเลือดในเซฟคืน'])}}if(HPN317.u===hpU()&&nmBad()){hpNames();if(!nmBad()){Q.fx++;fx.push(['hpn317',N+': เขียนตัวเลขในชื่อยาใหม่ให้ตรง'])}}if(Q.err+HPS317.err+HPN317.err>3&&!why()&&hqOk()){Q.err=0;HPS317.err=0;HPN317.err=0}if(Date.now()-Q.up<12000)return;if(nPut())fx.push(['hp_news',N+': ใส่ข่าวคืน']);if(gPut())fx.push(['hp_guide',N+': ใส่คู่มือคืน'])}catch(e){Q.err++}});
 }
 //#endregion [game 003050]
-//#region [game 003070] รอบ 320: เลขป้องกันหลักเดียวกับโจมตี เลือดและสูตรของศิษย์ ผู้อาวุโส สัตว์อสูร ตัวกันและตัวซ่อม | window.__DF320
+//#region [game 003130] รอบ 320: เลขป้องกันหลักเดียวกับโจมตี เลือดและสูตรของศิษย์ ผู้อาวุโส สัตว์อสูร ตัวกันและตัวซ่อม | window.__DF320
 /* รอบ 320 (ส่วนที่ 2 ของรอบ 304 กฎเหล็กข้อ 36): ตารางตัวคูณ DFT320 กับ dfU dfN hpCut อยู่ที่ส่วน 000170 ชื่อของที่ item-economy-system.js (dfName hpNames) สูตรของหน่วยรบ pw304Unit ที่ส่วน 003020 ข่าวและคู่มืออยู่ในตาราง RN291 ส่วน 002890
    ตัวกันดูสี่เรื่อง: ตารางตัวคูณถูกรูป / คนอัปครบของขั้นได้ยินป้องกันราวเท่าโจมตี / เลือดของศิษย์กับความเสียหายเป็นหน่วยเดียวกัน / เลขป้องกันในชื่อของตรงกับที่ได้จริง และเลือดของสัตว์อสูรที่ส่งให้คนอื่นยังเป็นหน่วยก่อนคูณ (ส่งเลขที่คูณแล้ว คนอื่นจะคูณซ้ำ) */
 {const Q=window.__DF320={err:0,fx:0},N='รอบ 320';Object.freeze(DFT320);
@@ -1929,4 +1929,4 @@ try{window.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ต
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!tabOk())is.push(N+': ตารางตัวคูณเลขป้องกันเสีย');for(let st=0;st<R.length;st++){const w=bad(st);if(w){is.push(N+': '+w);break}}if(hpCut(100,50,2)!==75||hpCut(1,1e9,2)!==0||hpCut(1,1.5,2)!==0)is.push(N+': ตัวหักเลือดของหน่วยรบผิด')}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+(e&&e.message))}});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(HPN317.s===S.step&&nmBad()){hpNames();if(!nmBad()){Q.fx++;fx.push(['dfn320',N+': เขียนเลขป้องกันในชื่อของใหม่ให้ตรง'])}}if(Q.err>3&&!why())Q.err=0}catch(e){Q.err++}});
 }
-//#endregion [game 003070]
+//#endregion [game 003130]

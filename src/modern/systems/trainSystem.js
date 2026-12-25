@@ -21,10 +21,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const DOCK=20,RUN=75,ARRD=15,TURN=30,CYC=2*(DOCK+RUN+ARRD+TURN),HEAD=CYC/2,OPEN0=2,SHUT=17,AOPEN=1.5,ASHUT=13,TURNX=95;
  const DIST=SB.bx-SA.bx,cen=s=>s.bx+50,oth=s=>s===SA?SB:SA,byK=k=>STN.find(s=>s.k===k)||null,HALF=TLEN/2;
  const SX=W1.X0+300-cen(SA),SY=W1.Y0+297,HGT=12;/* รางอยู่เหนือเกาะกลางถนนเลียบเมือง: คอลัมน์ c ของชั้นสถานี ตรงกับพิกัดโลก SX + c บนถนน (ใช้ได้ทั้งสองย่านเพราะย่านอยู่ติดกัน) สูงจากถนน 12 เมตร */
- const SG=.5,SR9=260,DR9=60,NEAR=40,GP=1.3,SGIN=.2;/* รอบ 240: ได้ยินขบวนไกล 260 ก้าว (เดิม 140) ความดังลดตามระยะช้าลง (ยกกำลัง GP เดิม 1.6) เสียงล้อกระทบรางดังตั้งแต่หัวขบวนเข้ามาใกล้ NEAR ก้าวจนท้ายขบวนห่างออกไป NEAR ก้าว (เดิมเฉพาะตอนตัวขบวนคร่อมผู้ฟัง) SGIN ความดังของเสียงในตู้ (เดิม .35) *//* ความดังสูงสุดของเสียงขบวน ระยะได้ยินขบวน (ก้าว ไกลกว่าเสียงคนและรถยนต์) ระยะได้ยินเสียงประตูรถ */
+ const SG=.5,SR9=260,DR9=60,NEAR=40,GP=1.3,SGIN=.2;/* รอบ 322: ในตู้ใช้เสียงที่บันทึกในตู้จริง (r_mwrin_1) วัดความดังแล้ว .2 ดังเท่าลูปหัวขบวนแบบทึบของเดิม (ลำโพงโทรศัพท์ -35.8 กับ -36.2 เดซิเบล) ในตู้จึงยังเบาตามที่ผู้บงการสั่งรอบ 240 *//* รอบ 240: ได้ยินขบวนไกล 260 ก้าว (เดิม 140) ความดังลดตามระยะช้าลง (ยกกำลัง GP เดิม 1.6) เสียงล้อกระทบรางดังตั้งแต่หัวขบวนเข้ามาใกล้ NEAR ก้าวจนท้ายขบวนห่างออกไป NEAR ก้าว (เดิมเฉพาะตอนตัวขบวนคร่อมผู้ฟัง) SGIN ความดังของเสียงในตู้ (เดิม .35) *//* ความดังสูงสุดของเสียงขบวน ระยะได้ยินขบวน (ก้าว ไกลกว่าเสียงคนและรถยนต์) ระยะได้ยินเสียงประตูรถ */
  /* เสียงของขบวนแยกตามส่วนของขบวน (ผู้บงการสั่ง 18 ธ.ค. 2569 15:05 ต้องมีเสียงเปิดประตู เสียงตรงข้างหน้า ตรงกลาง และตรงท้าย): head หัวขบวนกำลังวิ่งเข้ามา mid ตัวขบวนอยู่ข้างตัวหรือเหนือหัว tail ท้ายขบวนวิ่งห่างออกไป in ในตู้ตอนนั่ง dop ประตูรถเปิด dcl ประตูรถปิด
     ชุดไหนยังไม่มีไฟล์ในตารางเสียง (audioSystem.js GRP9) ส่วนของขบวนใช้ชุด mid แทน (เสียงขบวนเดียวกัน) ส่วนประตูไม่มีเสียง บอกด้วยข้อความ ไม่ใช้เสียงอื่นมาแทน เพิ่มชุดในตารางเสียงแล้วใช้ได้ทันที ไม่ต้องแก้ไฟล์นี้ */
- const SND={mid:'mwrtrn',head:'mwrhd',tail:'mwrtl',in:'mwrin',dop:'mwrdop',dcl:'mwrdcl'};
+ const SND={mid:'mwrtrn',head:'mwrhd',tail:'mwrtl',in:'mwrin',dop:'mwrdop',dcl:'mwrdcl',arr:'mwrarr',lvo:'mwrlvo',lvi:'mwrlvi'};
+ /* รอบ 322 (ผู้บงการฟังแล้วเลือกเสียงเอง 25 ธ.ค. 2569 18:30 "รถไฟฟ้าออกให้มีฟังเสียงข้างนอกด้วย ให้มีคนข้างนอกได้ยินเสียงไปตอนไหน ... เวลานั่งข้างในก็ได้ยินเสียงออก"): เสียงเข้าและออกจากสถานี
+      arr รถเข้าสถานี คนที่สถานีได้ยิน รถหยุดสนิทที่วินาที ARRS ของไฟล์ ตรงกับเวลาที่ขบวนจอดพอดี
+      lvo รถออกจากสถานี คนข้างนอกได้ยิน ท้ายไฟล์วนต่อเองแล้วเบาลงตามระยะจริงของขบวนจนพ้น ER ก้าว   lvi รถออกจากสถานี คนที่นั่งข้างในได้ยิน แล้วต่อด้วยลูปในตู้ (in)
+      dcl เสียงเตือนแล้วประตูปิด เริ่มดังก่อนประตูปิด DCLS วินาที คนที่กำลังจะขึ้นรถจึงรู้ตัวก่อน ประตูปิดสนิทตรงกับเวลาที่ขึ้นรถไม่ได้แล้ว
+      ทุกเหตุการณ์คิดจากเวลาเซิร์ฟเวอร์ คนที่เดินมาถึงกลางเสียงได้ยินท่อนเดียวกับคนที่ยืนอยู่ก่อน ในระยะ NST ก้าวจากกลางสถานีใช้เสียงชุดนี้ ไกลกว่านั้น (ทางเดินลอยฟ้า ถนน) ใช้ลูป head mid tail แบบเดิม ไม่ดังซ้อนกัน */
+ const ARRS=15.2,ARRE=16,DCLS=4.8,DCLE=5.1,LVID=14,NST=80,ER=150,SGO=.75,EG={arr:.55,lvo:.5,lvi:.45,dcl:.6};
  const hasG=g=>{try{const A9=MW.sys.audio;return !!(A9&&A9.GRP9&&A9.GRP9[g])}catch(e){return false}};
  const fileOf=r=>{const g=[SND[r],r==='in'?SND.head:'',SND.mid].find(k=>k&&hasG(k));return g?'r_'+g+'_1':''};/* ในตู้ยังไม่มีเสียงของตัวเอง ใช้เสียงหัวขบวน (เสียงครืนทุ้ม) แบบทึบ */
  const TR={on:0,fr:'',to:'',dep:0,arr:0,off:0,row:0,pre:0,n:0,err:0,lock:0,sayT:0,sndT:0,sg:0,sp:0,sk:-1,sd:-1,sr:'',sf:'',op:[-1,-1],dn:0,rec:0,buy:0,in:0,out:0,free:0,brd:0,miss:0,nw:0,tT:0};
@@ -126,23 +132,51 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- เสียงขบวนวิ่ง: ลูปเดียว ดังตามระยะจากตัวขบวนทั้งขบวน (ไม่ใช่จุดเดียว) และตามความเร็ว ผู้ฟังบนชั้นสถานี บนทางเดินลอยฟ้า และบนถนนใต้ราง ได้ยินขบวนวิ่งผ่าน ---------- */
  const lis=()=>{const z=DS.here();if(z===ZR)return{c:S.x-ZR.X0,t:S.y-ZR.Y0,h:0};const mz=MW.zone(S.x,S.y);if(!mz||(mz.id!==W1.ZID&&mz.id!=='mw2'))return null;return{c:S.x-SX,t:null,h:HGT,dy:S.y-SY}};
  /* รอบ 240: ขอเสียงของขบวนทุกช่วง (หัว กลาง ท้าย ในตู้) ไว้ล่วงหน้าตอนอยู่ในที่ที่ได้ยินขบวน เดิมขอทีละไฟล์ตอนถึงช่วงนั้น ครั้งแรกที่ขบวนผ่านเสียงจึงขาดเป็นช่วงระหว่างรอถอดไฟล์ */
- const preload=U=>{try{if(!U||!U.KN||!U.knWant)return 0;let n=0;['head','mid','tail','in'].forEach(r=>{const F0=fileOf(r);if(F0&&U.KN.url[F0]&&!U.KN.buf[F0]){U.knWant(F0,1);n++}});return n}catch(e){return 0}};
+ const preload=U=>{try{if(!U||!U.KN||!U.knWant)return 0;let n=0;['arr','lvo','lvi','dcl','head','mid','tail','in'].forEach(r=>{const F0=fileOf(r);if(F0&&U.KN.url[F0]&&!U.KN.buf[F0]){U.knWant(F0,1);n++}});return n}catch(e){return 0}};
  /* รอบ 240: ตัวคูณเสียงข้างนอกตอนอยู่ในตู้ (ระบบแผนที่ใช้กับลูปบรรยากาศประจำเขต) ไม่ได้นั่งรถ 1 / ยืนในตู้ตอนประตูยังเปิด .5 / ประตูปิดแล้ว .05 ตู้ปรับอากาศปิดสนิท เสียงถนนข้างล่างแทบไม่เข้า */
  const cabF=()=>{try{return TR.on?.05:1}catch(e){return 1}};/* รอบ 242 (ผู้บงการสั่ง 19 ธ.ค. 2569 02:51): เข้าไปในตู้แล้ว แม้ประตูยังไม่ปิด เสียงข้างนอกต้องหายไป จึงเหลือ .05 ตลอดเวลาที่อยู่ในตู้ (เดิมประตูเปิด .5) */
- const sndOff=()=>{try{if(TR.sg>0&&typeof HOOK!=='undefined'&&typeof HOOK.bedSet==='function')HOOK.bedSet('mwrt',null,0)}catch(e){}TR.sg=0;TR.sk=-1;TR.sd=-1;TR.sr='';TR.sf=''};
+ const bedOff=()=>{try{if(TR.sg>0&&typeof HOOK!=='undefined'&&typeof HOOK.bedSet==='function')HOOK.bedSet('mwrt',null,0)}catch(e){}TR.sg=0;TR.sk=-1;TR.sd=-1;TR.sr='';TR.sf=''};
+ /* ---------- รอบ 322 เสียงเข้าออกสถานีและประตูปิด: evAt บอกว่าตอนนี้ต้องมีเสียงอะไร ท่อนไหน ดังเท่าไร (คำนวณอย่างเดียว) evTick ทำให้ตรงกับที่ evAt บอก (เริ่ม ปรับ จาง) ---------- */
+ const EV={m:new Map(),n:0,err:0,rs:0,log:[]};
+ const nxS=i=>i===1||i===3?SB:i===5||i===7?SA:null,prS=i=>i===1||i===7?SA:i===3||i===5?SB:null;
+ const stNear=L=>L?STN.find(s=>Math.abs(L.c-cen(s))<=NST)||null:null;
+ const gE=(q,L)=>{const a=Math.max(q.c-HALF,Math.min(q.c+HALF,L.c)),dx=a-L.c,dy=L.t===null?-L.dy:q.row-L.t,d=Math.hypot(dx,dy,L.h);return{d,dx,dy,g:d<ER?Math.pow(1-d/ER,GP)*(L.h?SGO:1):0}};
+ const evAt=(ms,L)=>{const o=[],id=(k,t)=>k+Math.round(t/1000);
+   if(TR.on){const t=(ms-TR.dep)/1000,c=t+DOCK-SHUT+DCLS;if(t>=0&&t<LVID)o.push({id:id('i',TR.dep),r:'lvi',t,g:EG.lvi,dx:0,dy:0,lp:0});if(c>=0&&c<DCLE)o.push({id:id('c',TR.dep),r:'dcl',t:c,g:EG.dcl,dx:0,dy:0,lp:0});return o}
+   const s=stNear(L);if(!s)return o;
+   for(let k=0;k<2;k++){const q=stAt(k,ms),i=q.seg,u=q.u,p=gE(q,L),put=(a,r,t)=>o.push({id:id(a,ms-u*1000+(r==='arr'&&!q.dock?SEG[i][0]*1000:0))+k,r,t,g:EG[r]*p.g,dx:p.dx,dy:p.dy,lp:L.h?5000:0});
+     if(q.dock){if(q.dock!==s)continue;if(u<ARRE-ARRS)put('a','arr',ARRS+u);const c=u-(q.board?SHUT:ASHUT)+DCLS;if(c>=0&&c<DCLE)put('d','dcl',c)}
+     else if(nxS(i)===s&&q.left<=ARRS)put('a','arr',ARRS-q.left);
+     else if(prS(i)===s)put('l','lvo',u)}
+   return o};
+ const panOf=(dx,dy)=>{const q=Math.hypot(dx,dy);if(!(q>.5))return 0;const a=DX[S.f],b=DY[S.f],l=Math.hypot(a,b)||1,p=(dx*-(b/l)+dy*(a/l))/q*.8*Math.min(1,q/6);return Number.isFinite(p)?Math.max(-.8,Math.min(.8,p)):0};
+ const evKill=(id,sec)=>{const e=EV.m.get(id);if(!e)return;EV.m.delete(id);try{const T=e.c.currentTime;e.g.gain.cancelScheduledValues(T);e.g.gain.setTargetAtTime(0,T,sec/4);e.s.stop(T+sec)}catch(x){}};
+ const evOff=()=>{Array.from(EV.m.keys()).forEach(id=>evKill(id,.6))};
+ const evMk=(w,F)=>{const E=HOOK.eng2,c=E&&E.c();if(!c)return null;const b=E.buf(F);if(!b){E.want(F);return null}const lr=E.lp(F),lo=w.r==='lvo'&&lr&&lr[1]>lr[0]&&lr[1]<=b.duration;let t=Math.max(0,w.t);if(lo&&t>lr[1])t=lr[0]+(t-lr[0])%(lr[1]-lr[0]);if(!lo&&t>=b.duration-.06)return null;
+   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),e={id:w.id,r:w.r,F,c,s,f,g,pn:null,gv:0,t0:Date.now(),at:Date.now(),nw:1,p0:t,ct:c.currentTime,le:lo?lr[0]:0};s.buffer=b;if(lo){s.loop=true;s.loopStart=lr[0];s.loopEnd=lr[1]}f.type='lowpass';f.frequency.value=w.lp||20000;g.gain.value=0;s.connect(f);f.connect(g);let nd=g;
+   if(c.createStereoPanner){e.pn=c.createStereoPanner();e.pn.pan.value=panOf(w.dx,w.dy);g.connect(e.pn);nd=e.pn}nd.connect(E.bus(c,'amb'));s.onended=()=>{try{f.disconnect();g.disconnect();if(e.pn)e.pn.disconnect()}catch(x){}if(EV.m.get(w.id)===e)EV.m.delete(w.id)};s.start(c.currentTime,t);
+   EV.n++;EV.log.push([w.r,Math.round(w.t*10)/10,Date.now()]);if(EV.log.length>12)EV.log.shift();if(w.r==='dcl')TR.dn++;return e};
+ /* เสียงที่กำลังดังไม่ตรงท่อนกับเวลาเซิร์ฟเวอร์เกิน .6 วินาที (นาฬิกาเซิร์ฟเวอร์เพิ่งตั้งใหม่ หรือเครื่องพักเสียงไว้) ช่วงที่วนท้ายไฟล์ไม่ต้องตรงท่อน */
+ const evPos=(e,T)=>e.p0+(T-e.ct),evOut=(e,w,T)=>!(e.le>0&&w.t>e.le)&&T-e.ct>.8&&Math.abs(evPos(e,T)-w.t)>.6;
+ const evTick=(ms,L,U)=>{try{let f=1;if(!TR.on)try{f=typeof MW.ambF==='function'?+MW.ambF():1}catch(e){f=1}
+   const seen=new Set(),M=U.med?U.med():1;(!TR.on&&f<1?[]:evAt(ms,L)).forEach(w=>{const F='r_'+SND[w.r]+'_1',g=w.g*M;if(!hasG(SND[w.r])||!U.KN.url[F]||!(g>.004))return;seen.add(w.id);let e=EV.m.get(w.id);if(!e){e=evMk(w,F);if(!e)return;EV.m.set(w.id,e)}
+     const T=e.c.currentTime;if(!e.nw&&evOut(e,w,T)){EV.rs++;evKill(w.id,.15);return}/* รอบหน้าเริ่มใหม่ตรงท่อน */e.at=Date.now();e.gv=g;e.g.gain.setTargetAtTime(g,T,e.nw?(w.t<.6?.012:.15):.06);e.nw=0;if(e.pn)e.pn.pan.setTargetAtTime(panOf(w.dx,w.dy),T,.03);e.f.frequency.setTargetAtTime(w.lp||20000,T,.1);if(U.KN.use)U.KN.use[F]=Date.now()});
+   EV.m.forEach((e,id)=>{if(!seen.has(id))evKill(id,e.r==='lvo'?1.2:.5)})}catch(e){EV.err++;bad('เสียงเข้าออกสถานี',e)}};
+ const sndOff=()=>{bedOff();evOff()};
+ const stepSnd=()=>{if(!EV.m.size&&!(TR.sg>0))return;TR.sndT=0;sndTick(Date.now())};/* ก้าวแล้วเสียงขบวนขยับทันที (เช็คลิสต์ข้อ 16) */
  const gainAt=(q,L)=>{const dx=Math.max(0,Math.abs(L.c-q.c)-HALF),dy=L.t===null?L.dy:L.t-q.row,d=Math.hypot(dx,dy,L.h),sp=Math.min(1,Math.abs(q.v)/8);const ah=(L.c-q.c)*(q.v<0?-1:1);/* ผู้ฟังอยู่หน้าขบวน (บวก) หรือหลังขบวน (ลบ) ตามทิศที่ขบวนวิ่ง */return{d,g:d<SR9?Math.pow(1-d/SR9,GP)*sp:0,dx:q.c-L.c,dy:L.t===null?-L.dy:q.row-L.t,r:ah>HALF+NEAR?'head':ah<-(HALF+NEAR)?'tail':'mid'}};
  const sndTick=now=>{try{if(now-TR.sndT<250)return;TR.sndT=now;if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;
    if(!MW.inMw||typeof ambOn==='undefined'||!ambOn||document.hidden)return sndOff();const U=AUD();if(!U||!U.KN)return sndOff();
-   const ms=srv();doorTick(ms);
-   if(TR.on||lis())preload(U);
-   if(TR.on){const F=fileOf('in');if(!F||!U.KN.url[F])return sndOff();const q=Math.min(1,Math.max(0,(ms-TR.dep)/(RUN*1000))),v=ms<TR.dep?0:DIST*dsm(q)/RUN,g=SGIN*Math.min(1,v/8)*(U.med?U.med():1);if(!(g>.003))return sndOff();if(!U.KN.buf[F]){if(U.knWant)U.knWant(F,1);return}HOOK.bedSet('mwrt',F,g,0,hasG(SND.in)?20000:1100,1,.5);/* ยังไม่มีเสียงในตู้ของตัวเอง ใช้เสียงขบวนเดียวกันแบบทึบ (ฟังจากในตู้) */TR.sg=g;TR.sk=9;TR.sd=0;TR.sr='in';TR.sf=F;return}
-   const L=lis();if(!L)return sndOff();let best=null,bk=-1;for(let k=0;k<2;k++){const r=gainAt(stAt(k,ms),L);if(!best||r.g>best.g){best=r;bk=k}}
+   const ms=srv(),L=TR.on?null:lis();doorTick(ms);
+   if(TR.on||L)preload(U);evTick(ms,L,U);
+   if(TR.on){const F=fileOf('in');if(!F||!U.KN.url[F])return bedOff();const q=Math.min(1,Math.max(0,(ms-TR.dep)/(RUN*1000))),v=ms<TR.dep?0:DIST*dsm(q)/RUN,g=SGIN*Math.min(1,v/8)*Math.max(0,Math.min(1,((ms-TR.dep)/1000-LVID+5.5)/4.5))*(U.med?U.med():1);/* รอบ 322: ลูปในตู้ค่อยๆ ดังขึ้นต่อจากเสียงออกตัว */if(!(g>.003))return bedOff();if(!U.KN.buf[F]){if(U.knWant)U.knWant(F,1);return}HOOK.bedSet('mwrt',F,g,0,hasG(SND.in)?20000:1100,1,.5);/* ยังไม่มีเสียงในตู้ของตัวเอง ใช้เสียงขบวนเดียวกันแบบทึบ (ฟังจากในตู้) */TR.sg=g;TR.sk=9;TR.sd=0;TR.sr='in';TR.sf=F;return}
+   if(!L||stNear(L))return bedOff();let best=null,bk=-1;for(let k=0;k<2;k++){const r=gainAt(stAt(k,ms),L);if(!best||r.g>best.g){best=r;bk=k}}
    let f=1;try{f=typeof MW.ambF==='function'?+MW.ambF():1}catch(e){f=1}if(!(f>=0&&f<=1))f=1;
-   const F=fileOf(best.r),g=SG*best.g*(L.h?.6:1)*(f<1?0:1)*(U.med?U.med():1);/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): อยู่ในอาคาร (ร้าน คอนโด บ้าน ร้านกาแฟ) ไม่ได้ยินเสียงขบวน เดิมลอดเข้ามา 15 เปอร์เซ็นต์ */if(!F||!U.KN.url[F]||!(g>.003))return sndOff();if(!U.KN.buf[F]){if(U.knWant)U.knWant(F,1);return}
-   let pan=0;const q=Math.hypot(best.dx,best.dy);if(q>.5){const fx0=DX[S.f],fy0=DY[S.f],fl=Math.hypot(fx0,fy0)||1;pan=(best.dx*-(fy0/fl)+best.dy*(fx0/fl))/q*.8*Math.min(1,q/6);if(!Number.isFinite(pan))pan=0;pan=Math.max(-.8,Math.min(.8,pan))}
+   const F=fileOf(best.r),g=SG*best.g*(L.h?.6:1)*(f<1?0:1)*(U.med?U.med():1);/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): อยู่ในอาคาร (ร้าน คอนโด บ้าน ร้านกาแฟ) ไม่ได้ยินเสียงขบวน เดิมลอดเข้ามา 15 เปอร์เซ็นต์ */if(!F||!U.KN.url[F]||!(g>.003))return bedOff();if(!U.KN.buf[F]){if(U.knWant)U.knWant(F,1);return}
+   const pan=panOf(best.dx,best.dy);
    HOOK.bedSet('mwrt',F,g,pan,L.h||f<1?2500:20000,1,.4);TR.sg=g;TR.sk=bk;TR.sd=best.d;TR.sr=best.r;TR.sf=F}catch(e){bad('เสียงขบวนรถไฟฟ้า',e)}};
  /* เสียงประตูรถตอนเปิดและปิด: ดังจากจุดของขบวนที่ใกล้ผู้ฟังที่สุด ได้ยินในระยะ DR9 ก้าวบนชั้นสถานี คนในตู้ได้ยินเต็ม ยังไม่มีไฟล์ก็ไม่มีเสียง */
- const doorTick=ms=>{for(let k=0;k<2;k++){const q=stAt(k,ms),o=q.dock&&q.open?1:0,p=TR.op[k];if(p===o)continue;TR.op[k]=o;if(p<0||!q.dock)continue;const g=o?SND.dop:SND.dcl;if(!hasG(g))continue;
+ const doorTick=ms=>{for(let k=0;k<2;k++){const q=stAt(k,ms),o=q.dock&&q.open?1:0,p=TR.op[k];if(p===o)continue;TR.op[k]=o;if(p<0||!q.dock||!o)continue;const g=SND.dop;if(!hasG(g))continue;/* รอบ 322: ประตูปิดเริ่มที่เสียงเตือน evAt เป็นคนเล่น */
    try{const A9=AUS();if(TR.on&&q.row===TR.row&&Math.abs(q.c+TR.off-(S.x-ZR.X0))<3){if(A9.fx(g,0))TR.dn++;continue}if(DS.here()!==ZR)continue;
     const x=ZR.X0+Math.round(Math.max(q.c-HALF,Math.min(q.c+HALF,S.x-ZR.X0))),y=ZR.Y0+(q.row===TK1?5:27);if(Math.hypot(S.x-x,S.y-y)<=DR9&&A9.fxAt(g,x,y,DR9,.6))TR.dn++}catch(e){bad('เสียงประตูรถไฟฟ้า',e)}}};
  /* ---------- ข่าว F5 และคู่มือ U ของรอบ 238 ---------- */
@@ -166,6 +200,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen238=()=>{try{menu('คู่มือ '+TT238,GD238.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'rtguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 238',e)}};
  const gPut238=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r238!==gOpen238){G0.r238=gOpen238;f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT238);if(!e){G.push([TT238,GD238.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD238.length||e[1].some((t,i)=>t!==GD238[i])){e[1]=GD238.slice();f++}}}catch(e){}return f};
+ const stepOn=()=>{try{const L=HOOK.stepAu=HOOK.stepAu||[];if(L.indexOf(stepSnd)<0)L.push(stepSnd)}catch(e){}},stepIn=()=>{try{return Array.isArray(HOOK.stepAu)&&HOOK.stepAu.indexOf(stepSnd)>=0}catch(e){return false}};
  /* ---------- จุดที่กด Enter ได้ ข้อทดสอบตัวเอง การลงทะเบียน และตัวกัน ---------- */
  const HND={mwrup:up,mwrdn:down,mwrtm:machine,mwrgi:gateIn,mwrgo:gateOut,mwrbd:board};
  const DO={mwrup:'ขึ้นบันไดไปสถานีรถไฟฟ้า',mwrdn:'ลงบันไดไปทางเท้า',mwrtm:'ซื้อเหรียญโดยสารรถไฟฟ้า',mwrgi:'แตะเหรียญโดยสารแล้วผ่านประตูกั้นเข้าไป',mwrgo:'หยอดเหรียญโดยสารคืนแล้วผ่านประตูกั้นออกมา',mwrbd:'ขึ้นรถไฟฟ้าเมื่อประตูเปิด'};
@@ -181,18 +216,23 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    {const L0={c:cen(SA)+DIST/2,t:16,h:0},q0=stAt(0,(DOCK+RUN/2)*1000),g0=gainAt(q0,L0),gh=gainAt(Object.assign({},q0,{c:q0.c-HALF-NEAR-5}),L0),gt=gainAt(Object.assign({},q0,{c:q0.c+HALF+NEAR+5}),L0),gf=gainAt(Object.assign({},q0,{c:q0.c-HALF-SR9-5}),L0);
     T(g0.r==='mid'&&g0.g>.9&&gh.r==='head'&&gh.g>.6&&gt.r==='tail'&&gt.g>.6&&gf.g===0&&SR9>=200&&NEAR>=20&&cabF()>0&&cabF()<=1,'เสียงขบวนวิ่งผ่านไม่ยาวตามที่ตั้ง (หัว กลาง ท้าย)')}
    for(let ms=0;ms<CYC*1000;ms+=500){const q0=stAt(0,ms),q1=stAt(0,ms+500);if(!Number.isFinite(q0.c)||!Number.isFinite(q0.v)||!(q0.row===TK1||q0.row===TK2)||(q0.row===q1.row&&Math.abs(q1.c-q0.c)>12)){F.push('ตำแหน่งขบวนกระโดดหรือเสีย ที่วินาที '+ms/1000);break}}
+   /* รอบ 322: เสียงเข้าออกสถานี ตลอดหนึ่งรอบของขบวน แต่ละสถานีต้องได้ยินเข้า 4 ออก 4 ประตูปิด 4 เหตุการณ์ (2 ขบวน ขบวนละ 2 ครั้ง) ท่อนเดินหน้าตามเวลา ไม่มีเสียงเข้ากับออกของขบวนเดียวกันพร้อมกัน */
+   if(!TR.on)STN.forEach(st=>{const L1={c:cen(st),t:16,h:0},seen={},cnt={arr:0,lvo:0,dcl:0},last={};let bad9='';for(let ms=0;ms<CYC*1000&&!bad9;ms+=250){const W=evAt(ms,L1),ks={};W.forEach(w=>{if(!Number.isFinite(w.t)||w.t<0||!(w.g>=0&&w.g<=1))bad9='ค่าเสีย '+w.r;const kk=w.id.slice(-1);if(w.r!=='dcl'){if(ks[kk])bad9='เข้ากับออกซ้อนกัน';ks[kk]=1}if(!seen[w.id]){seen[w.id]=1;cnt[w.r]++}else if(Math.abs(w.t-last[w.id]-.25)>.02)bad9='ท่อนกระโดด '+w.r;last[w.id]=w.t})}
+     const n0=evAt(0,L1).filter(w=>w.r==='arr').length?1:0;T(!bad9&&cnt.arr>=4&&cnt.arr<=4+n0&&cnt.lvo===4&&cnt.dcl===4,'เสียงเข้าออกสถานี'+st.n+'ผิด '+(bad9||JSON.stringify(cnt)));
+     T(evAt(0,{c:cen(st)+DIST/2,t:16,h:0}).length===0&&NST+HALF<DIST/2,'เสียงของสถานีดังกลางทาง')});
    T(ALLT().every(t=>!MW.txtBad(t)),'มีข้อความเสีย');T(MW.npcOk(HND,DO),'จุดของรถไฟฟ้าไม่ได้ลงทะเบียน');T(tokOk(),'เหรียญโดยสารไม่อยู่ในรายการของในกระเป๋า');
    T(DS.PTL.filter(w=>w.npc&&HND[w.npc]).every(w=>!!byK(w.rk)),'จุดของรถไฟฟ้าไม่รู้สถานี');
    T(STN.every(s=>{const g2=s.g;return DS.walkAt(ZR.X0+g2.up1[0],ZR.Y0+g2.up1[1])&&DS.walkAt(ZR.X0+g2.up2[0],ZR.Y0+g2.up2[1])&&DS.paidAt(ZR.X0+g2.gp[0],ZR.Y0+g2.gp[1])&&!DS.paidAt(ZR.X0+g2.gu[0],ZR.Y0+g2.gu[1])&&DS.walkAt(ZR.X0+cen(s),ZR.Y0+platY(1))&&DS.walkAt(ZR.X0+cen(s),ZR.Y0+platY(2))&&!DS.walkAt(ZR.X0+cen(s),ZR.Y0+TK1)&&!DS.walkAt(ZR.X0+cen(s),ZR.Y0+TK2)}),'ผังสถานีไม่ตรงกับระบบรถไฟฟ้า');
    T(STN.every(s=>{const z=DS.ZM[s.zs];return z?DS.walkAt(z.X0+s.a1[0],z.Y0+s.a1[1])&&DS.walkAt(z.X0+s.a2[0],z.Y0+s.a2[1]):W1.tileL(s.a1[0],s.a1[1])===W1.T.SIDE&&W1.tileL(s.a2[0],s.a2[1])===W1.T.SIDE}),'ช่องที่ลงบันไดมาถึงไม่อยู่บนพื้นที่เดินได้');
-   const A9=AUS();if(A9&&A9.GRP9)T(['mwrtrn','mwrhd','mwrtl','mwrdop','mwrdcl','mwrgate','mwrtap','mwrslot'].every(k=>!!A9.GRP9[k]&&A9.GRP9[k][0]===1)&&fileOf('head')==='r_mwrhd_1'&&fileOf('mid')==='r_mwrtrn_1'&&fileOf('tail')==='r_mwrtl_1'&&fileOf('in')==='r_mwrhd_1','ชุดเสียงของรถไฟฟ้าไม่ครบในตารางเสียง');
+   const A9=AUS();if(A9&&A9.GRP9)T(['mwrtrn','mwrhd','mwrtl','mwrdop','mwrdcl','mwrgate','mwrtap','mwrslot','mwrarr','mwrlvo','mwrlvi','mwrin'].every(k=>!!A9.GRP9[k]&&A9.GRP9[k][0]===1)&&fileOf('head')==='r_mwrhd_1'&&fileOf('mid')==='r_mwrtrn_1'&&fileOf('tail')==='r_mwrtl_1'&&fileOf('in')==='r_mwrin_1','ชุดเสียงของรถไฟฟ้าไม่ครบในตารางเสียง');
    const ST=STM();if(ST&&ST.SCH)T(!!ST.SCH.rn&&!!ST.SCH.rsp,'ช่องเซฟของรถไฟฟ้าไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('train',{TR,FARE,TOK,TOKN,DOCK,RUN,ARRD,TURN,CYC,HEAD,OPEN0,SHUT,AOPEN,ASHUT,DIST,SX,SY,HGT,SND,hasG,fileOf,doorTick,SG,SR9,DR9,NEAR,GP,SGIN,TURNX,preload,cabF,SEG,SEG0,HOW,PSRC,H238,NB238,TT238,GD238,HND,DO,ALLT,srv,stAt,docked,waitS,secTxt,nextTxt,tokReg,tokOk,tokN,busy,up,down,buy,machine,gateIn,gateOut,board,stepOff,arrive,alight,rideTxt,whereTxt,rideTick,onTrack,recover,key,lis,gainAt,sndTick,sndOff,nPut238,newsOk238,gOpen238,gPut238,selfT,on:()=>TR.on===1,
-  init:()=>{tokReg();MW.npcPut(HND,DO);gPut238()},
+ MW.reg('train',{TR,FARE,TOK,TOKN,DOCK,RUN,ARRD,TURN,CYC,HEAD,OPEN0,SHUT,AOPEN,ASHUT,DIST,SX,SY,HGT,SND,hasG,fileOf,doorTick,SG,SR9,DR9,NEAR,GP,SGIN,TURNX,preload,cabF,SEG,SEG0,HOW,PSRC,H238,NB238,TT238,GD238,HND,DO,ALLT,srv,stAt,docked,waitS,secTxt,nextTxt,tokReg,tokOk,tokN,busy,up,down,buy,machine,gateIn,gateOut,board,stepOff,arrive,alight,rideTxt,whereTxt,rideTick,onTrack,recover,key,lis,gainAt,sndTick,sndOff,EV,evAt,evTick,evOff,evPos,evOut,stNear,ARRS,DCLS,LVID,NST,ER,EG,stepSnd,nPut238,newsOk238,gOpen238,gPut238,selfT,on:()=>TR.on===1,
+  init:()=>{tokReg();MW.npcPut(HND,DO);gPut238();stepOn()},
   ear:now=>sndTick(now),/* รอบ 318 */tick:now=>{try{if(TR.on)rideTick();else if(MW.inMw&&onTrack())recover();if(!EAR.on)sndTick(now);if(now-TR.tT>=2000){TR.tT=now;gPut238();if(MW.started){nPut238();if(newsOk238())TR.nw=1}}/* ดูแลลำดับข่าวทุก 2 วินาที ไม่ใช่ครั้งเดียว: ระบบอื่นลงข่าวทีหลังได้ ถ้ารอให้ตัวซ่อมจัดลำดับ ตัวตรวจเบื้องหลังจะฟ้องก่อน (บั๊ก B238-04 ชุดทดสอบอาชีพรอบ 218 จับได้) */}catch(e){bad('ลูปรถไฟฟ้า',e)}},
   leave:()=>{TR.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('รถไฟฟ้า: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'train'},o||{}));
+ R9('t_ev322','เสียงรถไฟฟ้าเข้าและออกจากสถานีไม่ค้าง ไม่ซ้อนเกินที่ควร และปรับตามก้าวทันที (รอบ 322)',()=>{if(!stepIn())return false;if(EV.m.size>4)return false;if(!EV.m.size)return true;if(!MW.inMw)return false;const n=Date.now();let ok=true;EV.m.forEach(e=>{if(n-e.at>4000&&n-TR.sndT<1500)ok=false});return ok},()=>{evOff();stepOn()},{g:2000,e:1});
  R9('t_npc','บันได ตู้จำหน่ายเหรียญโดยสาร ประตูกั้น และประตูขึ้นรถไฟฟ้า กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{MW.npcPut(HND,DO)});
  R9('t_tok','เหรียญโดยสารรถไฟฟ้าอยู่ในรายการของในกระเป๋า ถือได้ 1 เหรียญ',tokOk,()=>{tokReg()});
  R9('t_ride','คนที่นั่งรถไฟฟ้าอยู่ต้องอยู่ในชั้นสถานีและมีเวลาถึงที่ถูกต้อง',()=>!TR.on||(DS.here()===ZR&&!!byK(TR.fr)&&!!byK(TR.to)&&TR.arr-TR.dep===RUN*1000&&srv()<TR.arr+30000),()=>{if(DS.here()===ZR&&byK(TR.to))arrive();else TR.on=0},{g:1500});
