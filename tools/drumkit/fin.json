@@ -1,0 +1,2193 @@
+{
+"y_kick": {
+"k": "y",
+"c": "kick",
+"th": "กลองใหญ่ 22 นิ้ว",
+"gr": "เท้า",
+"pos": "ตรงกลาง ข้างหน้า",
+"lvl": 0.86,
+"sec": 1.6,
+"on": 0.5,
+"lr": -0.0,
+"b": [
+-0.5,
+-11.3,
+-22.7,
+-17.3,
+-32.4
+],
+"src": [
+"-Bottom_Black_D2_50_one-V4WI.flac",
+"-TopOne_Black_D2_50_one-6FQE.flac",
+"-OH_Black_D2_50_one-Q5Q2.flac",
+"-CloseRoom_Black_D2_50_one-5AX8.flac",
+"-FarRooms_Black_D2_50_one-RSQM.flac",
+"-MS_Black_D2_50_one-HAQM.flac"
+],
+"mics": 6
+},
+"y_kick.2": {
+"k": "y",
+"c": "kick",
+"th": "กลองใหญ่ 22 นิ้ว",
+"gr": "เท้า",
+"pos": "ตรงกลาง ข้างหน้า",
+"lvl": 0.86,
+"sec": 1.6,
+"on": 0.6,
+"lr": -0.0,
+"b": [
+-0.4,
+-11.3,
+-22.6,
+-17.8,
+-32.1
+],
+"src": [
+"-Bottom_Black_D2_50_two-LN2C.flac",
+"-TopOne_Black_D2_50_two-R6DM.flac",
+"-OH_Black_D2_50_two-338Q.flac",
+"-CloseRoom_Black_D2_50_two-2V3Q.flac",
+"-FarRooms_Black_D2_50_two-ZYUK.flac",
+"-MS_Black_D2_50_two-59PP.flac"
+],
+"mics": 6
+},
+"y_hhped": {
+"k": "y",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.69,
+"on": 1.4,
+"lr": -8.0,
+"b": [
+-28.4,
+-6.0,
+-10.7,
+-5.4,
+-4.3
+],
+"src": [
+"HatMic_E2_10_one-3DLM.flac",
+"OH_E2_10_one-TCLW.flac",
+"CloseRoom_E2_10_one-FQT9.flac",
+"FarRooms_E2_10_one-7Y84.flac",
+"MidSide_E2_10_one-UJ0J.flac",
+"China_Mics_E2_10_one-94NX.flac"
+],
+"mics": 6
+},
+"y_hhped.2": {
+"k": "y",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.69,
+"on": 1.0,
+"lr": -8.0,
+"b": [
+-25.5,
+-5.1,
+-10.4,
+-7.1,
+-4.0
+],
+"src": [
+"HatMic_E2_10_two-GHNL.flac",
+"OH_E2_10_two-8NXR.flac",
+"CloseRoom_E2_10_two-ANEL.flac",
+"FarRooms_E2_10_two-0210.flac",
+"MidSide_E2_10_two-YG0R.flac",
+"China_Mics_E2_10_two-FJHZ.flac"
+],
+"mics": 6
+},
+"y_snare": {
+"k": "y",
+"c": "snare",
+"th": "สแนร์ใบที่หนึ่ง ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.86,
+"sec": 1.1,
+"on": 0.5,
+"lr": -1.5,
+"b": [
+-20.7,
+-1.7,
+-6.7,
+-10.7,
+-18.8
+],
+"src": [
+"-TopOne_Black_D2_50_one-TPAQ.flac",
+"-TopTwo_Black_D2_50_one-VYUZ.flac",
+"-Bottom_Black_D2_50_one-S0K8.flac",
+"-OH_Black_D2_50_one-QGEQ.flac",
+"-CloseRoom_Black_D2_50_one-8FHS.flac",
+"-FarRooms_Black_D2_50_one-819H.flac",
+"-MS_Black_D2_50_one-MZZ3.flac"
+],
+"mics": 7
+},
+"y_snare.2": {
+"k": "y",
+"c": "snare",
+"th": "สแนร์ใบที่หนึ่ง ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.86,
+"sec": 1.05,
+"on": 0.8,
+"lr": -1.5,
+"b": [
+-23.0,
+-1.0,
+-9.0,
+-12.1,
+-19.4
+],
+"src": [
+"-TopOne_Black_D2_50_two-JA3U.flac",
+"-TopTwo_Black_D2_50_two-UL5O.flac",
+"-Bottom_Black_D2_50_two-KPMM.flac",
+"-OH_Black_D2_50_two-J3TL.flac",
+"-CloseRoom_Black_D2_50_two-DLMC.flac",
+"-FarRooms_Black_D2_50_two-EZJT.flac",
+"-MS_Black_D2_50_two-1T3M.flac"
+],
+"mics": 7
+},
+"y_side": {
+"k": "y",
+"c": "side",
+"th": "สแนร์ใบที่หนึ่ง เคาะขอบ",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.5,
+"sec": 0.8,
+"on": 0.6,
+"lr": -1.5,
+"b": [
+-16.8,
+-6.6,
+-2.5,
+-7.5,
+-16.9
+],
+"src": [
+"TopOne_Black_D2_50_one-94P3.flac",
+"TopTwo_Black_D2_50_one-8HC4.flac",
+"Bottom_Black_D2_50_one-T8E0.flac",
+"OH_Black_D2_50_one-GMS9.flac",
+"CloseRoom_Black_D2_50_one-Y5TO.flac",
+"FarRooms_Black_D2_50_one-VJPM.flac",
+"MS_Black_D2_50_one-KDIQ.flac"
+],
+"mics": 7
+},
+"y_snare2": {
+"k": "y",
+"c": "snare2",
+"th": "สแนร์ใบที่สอง ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ซ้ายมือ ถัดจากไฮแฮทออกไป",
+"lvl": 0.84,
+"sec": 1.1,
+"on": 1.0,
+"lr": -9.5,
+"b": [
+-23.9,
+-0.5,
+-12.3,
+-13.6,
+-19.7
+],
+"src": [
+"-TopOne_Black_D2_50_one-19ON.flac",
+"-TopTwo_Black_D2_50_one-K0QA.flac",
+"-Bottom_Black_D2_50_one-8BQQ.flac",
+"-OH_Black_D2_50_one-8VZB.flac",
+"-CloseRoom_Black_D2_50_one-GJ6U.flac",
+"-FarRooms_Black_D2_50_one-YQ06.flac",
+"-MS_Black_D2_50_one-27SL.flac"
+],
+"mics": 7
+},
+"y_tom1": {
+"k": "y",
+"c": "tom1",
+"th": "ทอม 10 นิ้ว",
+"gr": "กลอง",
+"pos": "ข้างหน้า ซ้าย",
+"lvl": 0.72,
+"sec": 1.7,
+"on": 0.9,
+"lr": -6.0,
+"b": [
+-7.2,
+-2.0,
+-12.0,
+-9.5,
+-26.5
+],
+"src": [
+"-TopOne_D3_30_one-XPRP.flac",
+"-OH_D3_30_one-E1OL.flac",
+"-CloseRoom_D3_30_one-1PQO.flac",
+"-FarRooms_D3_30_one-S7F4.flac",
+"-MidSide_D3_30_one-O992.flac"
+],
+"mics": 5
+},
+"y_tom2": {
+"k": "y",
+"c": "tom2",
+"th": "ทอม 12 นิ้ว",
+"gr": "กลอง",
+"pos": "ข้างหน้า ค่อนซ้าย",
+"lvl": 0.74,
+"sec": 1.8,
+"on": 1.1,
+"lr": -2.5,
+"b": [
+-3.5,
+-3.4,
+-15.6,
+-12.0,
+-24.4
+],
+"src": [
+"-TopOne_D3_30_one-LMST.flac",
+"-OH_D3_30_one-G8NW.flac",
+"-CloseRoom_D3_30_one-JL9H.flac",
+"-FarRooms_D3_30_one-5UON.flac",
+"-MidSide_D3_30_one-JDCQ.flac"
+],
+"mics": 5
+},
+"y_tom3": {
+"k": "y",
+"c": "tom3",
+"th": "ทอม 13 นิ้ว",
+"gr": "กลอง",
+"pos": "ข้างหน้า ค่อนขวา",
+"lvl": 0.76,
+"sec": 2.2,
+"on": 1.4,
+"lr": 2.5,
+"b": [
+-3.3,
+-3.3,
+-16.4,
+-13.3,
+-27.5
+],
+"src": [
+"-TopOne_D3_30_one-9BS2.flac",
+"-OH_D3_30_one-AATE.flac",
+"-CloseRoom_D3_30_one-LV8W.flac",
+"-FarRooms_D3_30_one-VWU8.flac",
+"-MidSide_D3_30_one-XE64.flac"
+],
+"mics": 5
+},
+"y_tom4": {
+"k": "y",
+"c": "tom4",
+"th": "ฟลอร์ทอม 14 นิ้ว",
+"gr": "กลอง",
+"pos": "ขวามือ",
+"lvl": 0.78,
+"sec": 2.3,
+"on": 1.4,
+"lr": 6.0,
+"b": [
+-2.1,
+-5.6,
+-15.0,
+-11.6,
+-26.5
+],
+"src": [
+"-TopOne_D3_30_one-A4DQ.flac",
+"-OH_D3_30_one-AW1C.flac",
+"-CloseRoom_D3_30_one-RHC9.flac",
+"-FarRooms_D3_30_one-JDYS.flac",
+"-MidSide_D3_30_one-QL8N.flac"
+],
+"mics": 5
+},
+"y_tom5": {
+"k": "y",
+"c": "tom5",
+"th": "ฟลอร์ทอม 16 นิ้ว",
+"gr": "กลอง",
+"pos": "ขวามือ ไกลออกไป",
+"lvl": 0.8,
+"sec": 2.4,
+"on": 1.2,
+"lr": 9.0,
+"b": [
+-3.0,
+-3.7,
+-17.4,
+-13.5,
+-27.5
+],
+"src": [
+"-TopOne_D3_30_one-6AWO.flac",
+"-OH_D3_30_one-ZWA5.flac",
+"-CloseRoom_D3_30_one-H8HX.flac",
+"-FarRooms_D3_30_one-FZY5.flac",
+"-MidSide_D3_30_one-93JT.flac"
+],
+"mics": 5
+},
+"y_hhtight": {
+"k": "y",
+"c": "hhtight",
+"th": "ไฮแฮท ปิดแน่น",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.8,
+"on": 2.5,
+"lr": -8.0,
+"b": [
+-39.9,
+-13.6,
+-14.3,
+-5.4,
+-2.0
+],
+"src": [
+"HatMic_D2_30_one-QZ60.flac",
+"OH_D2_30_one-AB2U.flac",
+"CloseRoom_D2_30_one-1M2K.flac",
+"FarRooms_D2_30_one-PGAZ.flac",
+"MidSide_D2_30_one-KWIX.flac",
+"China_Mics_D2_30_one-GO8Z.flac"
+],
+"mics": 6
+},
+"y_hhtight.2": {
+"k": "y",
+"c": "hhtight",
+"th": "ไฮแฮท ปิดแน่น",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.8,
+"on": 1.5,
+"lr": -8.0,
+"b": [
+-39.3,
+-12.8,
+-13.2,
+-5.0,
+-2.4
+],
+"src": [
+"HatMic_D2_30_two-NI2D.flac",
+"OH_D2_30_two-N0T0.flac",
+"CloseRoom_D2_30_two-BN1L.flac",
+"FarRooms_D2_30_two-DOL5.flac",
+"MidSide_D2_30_two-OD6P.flac",
+"China_Mics_D2_30_two-QRO8.flac"
+],
+"mics": 6
+},
+"y_hhclosed": {
+"k": "y",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 0.74,
+"on": 2.0,
+"lr": -8.0,
+"b": [
+-37.3,
+-14.5,
+-12.9,
+-4.6,
+-2.5
+],
+"src": [
+"HatMic_A2_30_one-G62L.flac",
+"OH_A2_30_one-PF2U.flac",
+"CloseRoom_A2_30_one-OEEK.flac",
+"FarRooms_A2_30_one-F3PV.flac",
+"MidSide_A2_30_one-BYBD.flac",
+"China_Mics_A2_30_one-DUTK.flac"
+],
+"mics": 6
+},
+"y_hhclosed.2": {
+"k": "y",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 0.72,
+"on": 2.0,
+"lr": -8.0,
+"b": [
+-38.8,
+-12.5,
+-12.4,
+-4.9,
+-2.5
+],
+"src": [
+"HatMic_A2_30_two-EQGU.flac",
+"OH_A2_30_two-LX20.flac",
+"CloseRoom_A2_30_two-A7FW.flac",
+"FarRooms_A2_30_two-TNRU.flac",
+"MidSide_A2_30_two-4PJD.flac",
+"China_Mics_A2_30_two-I2IV.flac"
+],
+"mics": 6
+},
+"y_hhhalf": {
+"k": "y",
+"c": "hhhalf",
+"th": "ไฮแฮท เปิดครึ่ง",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 1.8,
+"on": 2.4,
+"lr": -8.0,
+"b": [
+-42.5,
+-14.6,
+-10.3,
+-4.2,
+-3.1
+],
+"src": [
+"HatMic_G2_30_one-12YE.flac",
+"OH_G2_30_one-H357.flac",
+"CloseRoom_G2_30_one-58XX.flac",
+"FarRooms_G2_30_one-OIF8.flac",
+"MidSide_G2_30_one-QA3F.flac",
+"China_Mics_G2_30_one-APL9.flac"
+],
+"mics": 6
+},
+"y_hhopen": {
+"k": "y",
+"c": "hhopen",
+"th": "ไฮแฮท เปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 2.8,
+"on": 3.0,
+"lr": -8.0,
+"b": [
+-48.0,
+-13.3,
+-10.0,
+-3.8,
+-3.6
+],
+"src": [
+"HatMic_F2_30_one-343P.flac",
+"OH_F2_30_one-KL3V.flac",
+"CloseRoom_F2_30_one-E41T.flac",
+"FarRooms_F2_30_one-9CEG.flac",
+"MidSide_F2_30_one-CMPW.flac",
+"China_Mics_F2_30_one-B9MO.flac"
+],
+"mics": 6
+},
+"y_crash1": {
+"k": "y",
+"c": "crash1",
+"th": "ฉาบแครช ใบซ้าย",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าซ้าย สูงระดับหัว",
+"lvl": 0.46,
+"sec": 4.09,
+"on": 2.0,
+"lr": -6.0,
+"b": [
+-49.9,
+-21.8,
+-13.5,
+-1.1,
+-7.6
+],
+"src": [
+"OH_D3_30_one-W5TF.flac",
+"CloseRoom_D3_30_one-32EV.flac",
+"FarRooms_D3_30_one-VH0P.flac",
+"MidSide_D3_30_one-FB04.flac",
+"TopOne_D3_30_one-42I3.flac"
+],
+"mics": 5
+},
+"y_crash2": {
+"k": "y",
+"c": "crash2",
+"th": "ฉาบแครช ใบขวา",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าขวา สูงระดับหัว",
+"lvl": 0.46,
+"sec": 4.15,
+"on": 2.0,
+"lr": 6.0,
+"b": [
+-51.9,
+-18.0,
+-10.5,
+-0.9,
+-11.1
+],
+"src": [
+"OH_D3_30_one-2TAZ.flac",
+"CloseRoom_D3_30_one-XG4E.flac",
+"FarRooms_D3_30_one-Z5F8.flac",
+"MidSide_D3_30_one-4CA9.flac",
+"TopOne_D3_30_one-61WQ.flac"
+],
+"mics": 5
+},
+"y_crash1b": {
+"k": "y",
+"c": "crash1b",
+"th": "ฉาบแครช ใบซ้าย ตีกระเปาะกลาง",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าซ้าย สูงระดับหัว",
+"lvl": 0.34,
+"sec": 3.6,
+"on": 0.6,
+"lr": -6.0,
+"b": [
+-45.2,
+-16.9,
+-10.3,
+-1.2,
+-8.8
+],
+"src": [
+"OH_E3_10_one-Y9XF.flac",
+"CloseRoom_E3_10_one-QH8G.flac",
+"FarRooms_E3_10_one-643V.flac",
+"MidSide_E3_10_one-JTG6.flac",
+"TopOne_E3_10_one-1RIN.flac"
+],
+"mics": 5
+},
+"y_crash2b": {
+"k": "y",
+"c": "crash2b",
+"th": "ฉาบแครช ใบขวา ตีกระเปาะกลาง",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าขวา สูงระดับหัว",
+"lvl": 0.34,
+"sec": 3.6,
+"on": 0.7,
+"lr": 6.0,
+"b": [
+-47.8,
+-15.5,
+-6.8,
+-1.7,
+-10.3
+],
+"src": [
+"OH_E3_10_one-M8OD.flac",
+"CloseRoom_E3_10_one-L80G.flac",
+"FarRooms_E3_10_one-JXUJ.flac",
+"MidSide_E3_10_one-Q6D0.flac",
+"TopOne_E3_10_one-G845.flac"
+],
+"mics": 5
+},
+"y_ride": {
+"k": "y",
+"c": "ride",
+"th": "ฉาบไรด์",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.32,
+"sec": 4.8,
+"on": 0.7,
+"lr": 8.0,
+"b": [
+-43.4,
+-15.7,
+-13.6,
+-4.5,
+-2.4
+],
+"src": [
+"RideMic_D3_30_one-KDE4.flac",
+"OH_D3_30_one-2HUY.flac",
+"CloseRoom_D3_30_one-NXZO.flac",
+"FarRooms_D3_30_one-F5DY.flac",
+"MidSide_D3_30_one-WXES.flac",
+"TopOne_D3_30_one-3M05.flac"
+],
+"mics": 6
+},
+"y_bell": {
+"k": "y",
+"c": "bell",
+"th": "ฉาบไรด์ ตีกระเปาะกลาง",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.34,
+"sec": 4.8,
+"on": 0.8,
+"lr": 8.0,
+"b": [
+-53.9,
+-19.7,
+-13.7,
+-0.7,
+-10.3
+],
+"src": [
+"RideMic_E3_10_one-A5YV.flac",
+"OH_E3_10_one-DJ89.flac",
+"CloseRoom_E3_10_one-1XK0.flac",
+"FarRooms_E3_10_one-13ZX.flac",
+"MidSide_E3_10_one-0EFB.flac",
+"TopOne_E3_10_one-2U9N.flac"
+],
+"mics": 6
+},
+"y_splash1": {
+"k": "y",
+"c": "splash1",
+"th": "ฉาบสแปลช เสียงสั้น",
+"gr": "ฉาบ",
+"pos": "ข้างหน้า ตรงกลาง",
+"lvl": 0.44,
+"sec": 1.7,
+"on": 1.3,
+"lr": -1.0,
+"b": [
+-49.3,
+-25.7,
+-11.1,
+-1.9,
+-5.7
+],
+"src": [
+"OH_D3_30_one-BN9R.flac",
+"CloseRoom_D3_30_one-07G1.flac",
+"FarRooms_D3_30_one-KPF6.flac",
+"MidSide_D3_30_one-XYGD.flac",
+"TopOne_D3_30_one-PS46.flac"
+],
+"mics": 5
+},
+"y_splash2": {
+"k": "y",
+"c": "splash2",
+"th": "ฉาบสแปลช เสียงยาว",
+"gr": "ฉาบ",
+"pos": "ข้างหน้า ค่อนขวา",
+"lvl": 0.44,
+"sec": 2.97,
+"on": 2.7,
+"lr": 3.0,
+"b": [
+-44.2,
+-23.4,
+-11.1,
+-1.9,
+-5.7
+],
+"src": [
+"OH_D3_30_one-LHYV.flac",
+"CloseRoom_D3_30_one-7MS6.flac",
+"FarRooms_D3_30_one-T6KP.flac",
+"MidSide_D3_30_one-RL0G.flac",
+"TopOne_D3_30_one-W0GD.flac"
+],
+"mics": 5
+},
+"y_china1": {
+"k": "y",
+"c": "china1",
+"th": "ฉาบจีน ใบซ้าย",
+"gr": "ฉาบ",
+"pos": "ซ้ายสุด",
+"lvl": 0.44,
+"sec": 3.8,
+"on": 2.0,
+"lr": -11.0,
+"b": [
+-43.0,
+-22.8,
+-6.3,
+-1.9,
+-9.6
+],
+"src": [
+"OH_D3_30_one-DYXB.flac",
+"CloseRoom_D3_30_one-EL4U.flac",
+"FarRooms_D3_30_one-UEZC.flac",
+"MidSide_D3_30_one-IVJZ.flac",
+"TopOne_D3_30_one-4JH6.flac"
+],
+"mics": 5
+},
+"y_china2": {
+"k": "y",
+"c": "china2",
+"th": "ฉาบจีน ใบขวา",
+"gr": "ฉาบ",
+"pos": "ขวาสุด",
+"lvl": 0.44,
+"sec": 3.8,
+"on": 2.0,
+"lr": 11.0,
+"b": [
+-31.5,
+-26.5,
+-5.2,
+-2.3,
+-9.9
+],
+"src": [
+"OH_D3_30_one-IDJL.flac",
+"CloseRoom_D3_30_one-0SWJ.flac",
+"FarRooms_D3_30_one-6XY7.flac",
+"MidSide_D3_30_one-67VG.flac",
+"TopOne_D3_30_one-A8AP.flac"
+],
+"mics": 5
+},
+"b_kick": {
+"k": "b",
+"c": "kick",
+"th": "กลองใหญ่ 24 นิ้ว",
+"gr": "เท้า",
+"pos": "ตรงกลาง ข้างหน้า",
+"lvl": 0.86,
+"sec": 1.6,
+"on": 2.8,
+"lr": 0.0,
+"b": [
+-0.6,
+-10.3,
+-17.3,
+-19.0,
+-38.6
+],
+"src": [
+"kick_24_nodamp/kick/kick/k_nodamp_vl5_rr1.flac",
+"kick_24_nodamp/kick/oh/k_nodamp_vl5_rr1.flac",
+"kick_24_nodamp/kick/sn/k_nodamp_vl5_rr1.flac"
+],
+"mics": 3
+},
+"b_kick.2": {
+"k": "b",
+"c": "kick",
+"th": "กลองใหญ่ 24 นิ้ว",
+"gr": "เท้า",
+"pos": "ตรงกลาง ข้างหน้า",
+"lvl": 0.86,
+"sec": 1.6,
+"on": 2.8,
+"lr": 0.0,
+"b": [
+-0.6,
+-10.1,
+-17.4,
+-19.6,
+-38.9
+],
+"src": [
+"kick_24_nodamp/kick/kick/k_nodamp_vl5_rr2.flac",
+"kick_24_nodamp/kick/oh/k_nodamp_vl5_rr2.flac",
+"kick_24_nodamp/kick/sn/k_nodamp_vl5_rr2.flac"
+],
+"mics": 3
+},
+"b_hhped": {
+"k": "b",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.59,
+"on": 2.1,
+"lr": -8.0,
+"b": [
+-29.4,
+-10.1,
+-12.8,
+-6.6,
+-2.9
+],
+"src": [
+"ht_chik_vl5_rr1.flac",
+"ht_chik_vl5_rr1.flac"
+],
+"mics": 2
+},
+"b_hhped.2": {
+"k": "b",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.62,
+"on": 2.9,
+"lr": -8.0,
+"b": [
+-28.5,
+-10.9,
+-13.5,
+-6.0,
+-2.8
+],
+"src": [
+"ht_chik_vl5_rr2.flac",
+"ht_chik_vl5_rr2.flac"
+],
+"mics": 2
+},
+"b_hhspl": {
+"k": "b",
+"c": "hhspl",
+"th": "ไฮแฮท เหยียบแล้วปล่อย",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 2.4,
+"on": 1.9,
+"lr": -8.0,
+"b": [
+-37.5,
+-12.8,
+-10.9,
+-3.8,
+-3.7
+],
+"src": [
+"ht_footspl_vl4_rr1.flac",
+"ht_footspl_vl4_rr1.flac"
+],
+"mics": 2
+},
+"b_snare": {
+"k": "b",
+"c": "snare",
+"th": "สแนร์ 14 นิ้ว ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.86,
+"sec": 0.55,
+"on": 2.7,
+"lr": -1.5,
+"b": [
+-8.7,
+-1.4,
+-14.4,
+-10.2,
+-21.3
+],
+"src": [
+"sn_center_vl10_rr1.flac",
+"sn_center_vl10_rr1.flac",
+"sn_center_vl10_rr1.flac"
+],
+"mics": 3
+},
+"b_snare.2": {
+"k": "b",
+"c": "snare",
+"th": "สแนร์ 14 นิ้ว ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.86,
+"sec": 0.54,
+"on": 2.7,
+"lr": -1.5,
+"b": [
+-7.6,
+-1.7,
+-14.7,
+-9.8,
+-21.6
+],
+"src": [
+"sn_center_vl10_rr2.flac",
+"sn_center_vl10_rr2.flac",
+"sn_center_vl10_rr2.flac"
+],
+"mics": 3
+},
+"b_rim": {
+"k": "b",
+"c": "rim",
+"th": "สแนร์ 14 นิ้ว ตีหน้ากับขอบพร้อมกัน",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.88,
+"sec": 0.7,
+"on": 2.7,
+"lr": -1.5,
+"b": [
+-16.3,
+-1.5,
+-7.3,
+-11.2,
+-23.7
+],
+"src": [
+"sn_rims_vl6_rr1.flac",
+"sn_rims_vl6_rr1.flac",
+"sn_rims_vl6_rr1.flac"
+],
+"mics": 3
+},
+"b_side": {
+"k": "b",
+"c": "side",
+"th": "สแนร์ 14 นิ้ว เคาะขอบ",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.5,
+"sec": 0.67,
+"on": 3.0,
+"lr": -1.5,
+"b": [
+-21.0,
+-3.4,
+-4.3,
+-7.8,
+-22.0
+],
+"src": [
+"sn_ss_vl4_rr1.flac",
+"sn_ss_vl4_rr1.flac",
+"sn_ss_vl4_rr1.flac"
+],
+"mics": 3
+},
+"b_tom1": {
+"k": "b",
+"c": "tom1",
+"th": "ทอม 14 นิ้ว",
+"gr": "กลอง",
+"pos": "ข้างหน้า ค่อนซ้าย",
+"lvl": 0.74,
+"sec": 1.51,
+"on": 0.9,
+"lr": -4.5,
+"b": [
+-2.3,
+-6.2,
+-9.0,
+-13.1,
+-38.1
+],
+"src": [
+"t14_vl6_rr1.flac",
+"t14_vl6_rr1.flac"
+],
+"mics": 2
+},
+"b_tom2": {
+"k": "b",
+"c": "tom2",
+"th": "ทอม 15 นิ้ว",
+"gr": "กลอง",
+"pos": "ข้างหน้า ค่อนขวา",
+"lvl": 0.76,
+"sec": 1.32,
+"on": 1.5,
+"lr": 1.5,
+"b": [
+-1.5,
+-6.9,
+-12.2,
+-15.9,
+-42.7
+],
+"src": [
+"t15_vl7_rr1.flac",
+"t15_vl7_rr1.flac"
+],
+"mics": 2
+},
+"b_tom4": {
+"k": "b",
+"c": "tom4",
+"th": "ฟลอร์ทอม 18 นิ้ว",
+"gr": "กลอง",
+"pos": "ขวามือ",
+"lvl": 0.78,
+"sec": 1.27,
+"on": 1.0,
+"lr": 6.0,
+"b": [
+-0.9,
+-8.3,
+-15.0,
+-19.2,
+-46.0
+],
+"src": [
+"t18_vl8_rr1.flac",
+"t18_vl8_rr1.flac"
+],
+"mics": 2
+},
+"b_tom5": {
+"k": "b",
+"c": "tom5",
+"th": "ฟลอร์ทอม 22 นิ้ว",
+"gr": "กลอง",
+"pos": "ขวามือ ไกลออกไป",
+"lvl": 0.8,
+"sec": 2.36,
+"on": 0.9,
+"lr": 9.0,
+"b": [
+-0.8,
+-8.8,
+-16.3,
+-19.2,
+-45.5
+],
+"src": [
+"t22_vl7_rr1.flac",
+"t22_vl7_rr1.flac"
+],
+"mics": 2
+},
+"b_hhtight": {
+"k": "b",
+"c": "hhtight",
+"th": "ไฮแฮท ปิดแน่น",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.6,
+"on": 1.0,
+"lr": -8.0,
+"b": [
+-36.2,
+-14.8,
+-13.0,
+-4.0,
+-3.2
+],
+"src": [
+"ht_tc_vl8_rr1.flac",
+"ht_tc_vl8_rr1.flac"
+],
+"mics": 2
+},
+"b_hhtight.2": {
+"k": "b",
+"c": "hhtight",
+"th": "ไฮแฮท ปิดแน่น",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.6,
+"on": 1.0,
+"lr": -8.0,
+"b": [
+-36.9,
+-15.1,
+-12.7,
+-3.7,
+-3.5
+],
+"src": [
+"ht_tc_vl8_rr2.flac",
+"ht_tc_vl8_rr2.flac"
+],
+"mics": 2
+},
+"b_hhclosed": {
+"k": "b",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิดหลวม",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 1.0,
+"on": 0.8,
+"lr": -8.0,
+"b": [
+-47.4,
+-12.1,
+-12.1,
+-2.9,
+-4.6
+],
+"src": [
+"ht_lc_vl6_rr1.flac",
+"ht_lc_vl6_rr1.flac"
+],
+"mics": 2
+},
+"b_hhclosed.2": {
+"k": "b",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิดหลวม",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 1.0,
+"on": 0.8,
+"lr": -8.0,
+"b": [
+-44.1,
+-12.8,
+-10.9,
+-2.8,
+-4.8
+],
+"src": [
+"ht_lc_vl6_rr2.flac",
+"ht_lc_vl6_rr2.flac"
+],
+"mics": 2
+},
+"b_hhhalf": {
+"k": "b",
+"c": "hhhalf",
+"th": "ไฮแฮท เปิดครึ่ง",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 1.9,
+"on": 0.9,
+"lr": -8.0,
+"b": [
+-48.4,
+-12.6,
+-4.7,
+-4.4,
+-6.0
+],
+"src": [
+"ht_ho_vl4_rr1.flac",
+"ht_ho_vl4_rr1.flac"
+],
+"mics": 2
+},
+"b_hhopen": {
+"k": "b",
+"c": "hhopen",
+"th": "ไฮแฮท เปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 2.8,
+"on": 0.9,
+"lr": -8.0,
+"b": [
+-42.9,
+-12.6,
+-4.5,
+-4.2,
+-6.8
+],
+"src": [
+"ht_open_vl6_rr1.flac",
+"ht_open_vl6_rr1.flac"
+],
+"mics": 2
+},
+"b_crash1": {
+"k": "b",
+"c": "crash1",
+"th": "ฉาบแครช 17 นิ้ว",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าซ้าย สูงระดับหัว",
+"lvl": 0.46,
+"sec": 4.2,
+"on": 1.1,
+"lr": -6.0,
+"b": [
+-45.2,
+-8.2,
+-8.9,
+-3.4,
+-5.9
+],
+"src": [
+"cr_vl5_rr1.flac",
+"cr_vl5_rr1.flac"
+],
+"mics": 2
+},
+"b_crash2": {
+"k": "b",
+"c": "crash2",
+"th": "ฉาบแครชติดหมุด 17 นิ้ว",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าขวา สูงระดับหัว",
+"lvl": 0.46,
+"sec": 4.4,
+"on": 2.0,
+"lr": 6.0,
+"b": [
+-40.5,
+-6.0,
+-7.1,
+-5.5,
+-5.7
+],
+"src": [
+"crs_vl6_rr1.flac",
+"crs_vl6_rr1.flac"
+],
+"mics": 2
+},
+"b_ride": {
+"k": "b",
+"c": "ride",
+"th": "ฉาบไรด์ 22 นิ้ว",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.32,
+"sec": 4.8,
+"on": 0.7,
+"lr": 8.0,
+"b": [
+-47.5,
+-12.5,
+-11.1,
+-2.1,
+-6.0
+],
+"src": [
+"rd_vl10_rr1.flac",
+"rd_vl10_rr1.flac"
+],
+"mics": 2
+},
+"b_bell": {
+"k": "b",
+"c": "bell",
+"th": "ฉาบไรด์ 22 นิ้ว ตีกระเปาะกลาง",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.34,
+"sec": 4.8,
+"on": 0.8,
+"lr": 8.0,
+"b": [
+-47.3,
+-20.5,
+-13.2,
+-0.8,
+-9.2
+],
+"src": [
+"rd_bl_vl4_rr1.flac",
+"rd_bl_vl4_rr1.flac"
+],
+"mics": 2
+},
+"b_rides": {
+"k": "b",
+"c": "rides",
+"th": "ฉาบไรด์ติดหมุด 19 นิ้ว",
+"gr": "ฉาบ",
+"pos": "ข้างหน้า ค่อนขวา",
+"lvl": 0.32,
+"sec": 4.8,
+"on": 1.2,
+"lr": 3.5,
+"b": [
+-45.5,
+-15.0,
+-11.0,
+-5.9,
+-2.1
+],
+"src": [
+"rds_vl10_rr1.flac",
+"rds_vl10_rr1.flac"
+],
+"mics": 2
+},
+"b_china1": {
+"k": "b",
+"c": "china1",
+"th": "ฉาบจีน 18 นิ้ว",
+"gr": "ฉาบ",
+"pos": "ขวาสุด",
+"lvl": 0.44,
+"sec": 3.8,
+"on": 0.9,
+"lr": 11.0,
+"b": [
+-49.3,
+-19.6,
+-2.5,
+-3.9,
+-19.2
+],
+"src": [
+"cn_vl5_rr1.flac",
+"cn_vl5_rr1.flac"
+],
+"mics": 2
+},
+"b_stack": {
+"k": "b",
+"c": "stack",
+"th": "ฉาบซ้อนสามใบ",
+"gr": "ฉาบ",
+"pos": "ข้างหน้า ตรงกลาง",
+"lvl": 0.4,
+"sec": 1.13,
+"on": 1.5,
+"lr": -1.0,
+"b": [
+-52.7,
+-16.3,
+-4.6,
+-4.4,
+-5.9
+],
+"src": [
+"st_mid_vl6_rr1.flac",
+"st_mid_vl6_rr1.flac"
+],
+"mics": 2
+},
+"v_kick": {
+"k": "v",
+"c": "kick",
+"th": "กลองใหญ่",
+"gr": "เท้า",
+"pos": "ตรงกลาง ข้างหน้า",
+"lvl": 0.8,
+"sec": 1.6,
+"on": 2.0,
+"lr": -0.0,
+"b": [
+-0.3,
+-12.8,
+-17.4,
+-23.3,
+-42.8
+],
+"src": [
+"kickmic/kick/kickmic_kick_snon_vl4_rr1.flac",
+"oh/kick/oh_kick_snon_vl4_rr1.flac",
+"snaremic/kick/snaremic_kick_snon_vl4_rr1.flac",
+"room/kick/room_kick_snon_vl4_rr1.flac",
+"lofi/kick/lofi_kick_snon_vl4_rr1.flac"
+],
+"mics": 5
+},
+"v_hhped": {
+"k": "v",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.78,
+"on": 2.0,
+"lr": -8.0,
+"b": [
+-25.7,
+-1.0,
+-13.7,
+-10.5,
+-12.1
+],
+"src": [
+"kickmic_hh_pedal_vl3_rr1.flac",
+"snaremic_hh_pedal_vl3_rr1.flac",
+"oh_hh_pedal_vl3_rr1.flac"
+],
+"mics": 3
+},
+"v_hhped.2": {
+"k": "v",
+"c": "hhped",
+"th": "ไฮแฮท เหยียบปิด",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 0.77,
+"on": 2.0,
+"lr": -8.0,
+"b": [
+-20.2,
+-1.7,
+-11.5,
+-7.9,
+-10.7
+],
+"src": [
+"kickmic_hh_pedal_vl3_rr2.flac",
+"snaremic_hh_pedal_vl3_rr2.flac",
+"oh_hh_pedal_vl3_rr2.flac"
+],
+"mics": 3
+},
+"v_hhspl": {
+"k": "v",
+"c": "hhspl",
+"th": "ไฮแฮท เหยียบแล้วปล่อย",
+"gr": "เท้า",
+"pos": "ซ้ายมือ",
+"lvl": 0.3,
+"sec": 2.38,
+"on": 2.0,
+"lr": -8.0,
+"b": [
+-24.5,
+-9.2,
+-11.7,
+-2.9,
+-5.4
+],
+"src": [
+"kickmic_hh_splash_rr1.flac",
+"snaremic_hh_splash_rr1.flac",
+"oh_hh_splash_rr1.flac"
+],
+"mics": 3
+},
+"v_snare": {
+"k": "v",
+"c": "snare",
+"th": "สแนร์ ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.84,
+"sec": 0.89,
+"on": 1.8,
+"lr": -1.5,
+"b": [
+-25.2,
+-0.6,
+-11.3,
+-13.0,
+-20.1
+],
+"src": [
+"kickmic_snare_center_vl35.flac",
+"snaremic_snare_center_vl35.flac",
+"oh_snare_center_vl35.flac"
+],
+"mics": 3
+},
+"v_snare.2": {
+"k": "v",
+"c": "snare",
+"th": "สแนร์ ตีกลางหน้า",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.84,
+"sec": 0.89,
+"on": 1.8,
+"lr": -1.5,
+"b": [
+-25.2,
+-0.6,
+-11.3,
+-13.0,
+-20.1
+],
+"src": [
+"kickmic_snare_center_vl35.flac",
+"snaremic_snare_center_vl35.flac",
+"oh_snare_center_vl35.flac"
+],
+"mics": 3
+},
+"v_rim": {
+"k": "v",
+"c": "rim",
+"th": "สแนร์ ตีหน้ากับขอบพร้อมกัน",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.86,
+"sec": 0.82,
+"on": 1.8,
+"lr": -1.5,
+"b": [
+-35.9,
+-2.9,
+-3.9,
+-11.5,
+-24.7
+],
+"src": [
+"kickmic_snare_rimshot_vl12.flac",
+"snaremic_snare_rimshot_vl12.flac",
+"oh_snare_rimshot_vl12.flac"
+],
+"mics": 3
+},
+"v_side": {
+"k": "v",
+"c": "side",
+"th": "สแนร์ เคาะขอบ",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.5,
+"sec": 0.8,
+"on": 1.6,
+"lr": -1.5,
+"b": [
+-19.5,
+-10.1,
+-2.2,
+-5.8,
+-17.2
+],
+"src": [
+"kickmic_snare_crossstick_vl16.flac",
+"snaremic_snare_crossstick_vl16.flac",
+"oh_snare_crossstick_vl16.flac"
+],
+"mics": 3
+},
+"v_flam": {
+"k": "v",
+"c": "flam",
+"th": "สแนร์ ตีสองไม้เหลื่อมกัน",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.84,
+"sec": 0.96,
+"on": 45.9,
+"lr": -1.5,
+"b": [
+-24.4,
+-0.8,
+-10.2,
+-11.9,
+-19.6
+],
+"src": [
+"kickmic_snare_flam_vl12.flac",
+"snaremic_snare_flam_vl12.flac",
+"oh_snare_flam_vl12.flac"
+],
+"mics": 3
+},
+"v_roll": {
+"k": "v",
+"c": "roll",
+"th": "สแนร์ รัว",
+"gr": "กลอง",
+"pos": "ตรงหน้าตัก ค่อนซ้ายนิดเดียว",
+"lvl": 0.6,
+"sec": 3.2,
+"on": 1.0,
+"lr": -1.5,
+"b": [
+-21.3,
+-1.3,
+-7.7,
+-11.1,
+-18.7
+],
+"src": [
+"kickmic_snare_roll_vl4.wav",
+"snaremic_snare_roll_vl4.wav",
+"oh_snare_roll_vl4.wav"
+],
+"mics": 3
+},
+"v_tom1": {
+"k": "v",
+"c": "tom1",
+"th": "ทอมใบสูง",
+"gr": "กลอง",
+"pos": "ข้างหน้า ค่อนซ้าย",
+"lvl": 0.72,
+"sec": 1.69,
+"on": 1.9,
+"lr": -3.0,
+"b": [
+-25.6,
+-0.4,
+-11.1,
+-17.4,
+-39.0
+],
+"src": [
+"kickmic_htom_center_vl16.flac",
+"snaremic_htom_center_vl16.flac",
+"oh_htom_center_vl16.flac"
+],
+"mics": 3
+},
+"v_tom5": {
+"k": "v",
+"c": "tom5",
+"th": "ฟลอร์ทอม",
+"gr": "กลอง",
+"pos": "ขวามือ",
+"lvl": 0.78,
+"sec": 2.13,
+"on": 1.6,
+"lr": 7.0,
+"b": [
+-3.7,
+-3.1,
+-12.8,
+-15.7,
+-40.3
+],
+"src": [
+"kickmic_ltom_center_vl16.flac",
+"snaremic_ltom_center_vl16.flac",
+"oh_ltom_center_vl16.flac"
+],
+"mics": 3
+},
+"v_hhclosed": {
+"k": "v",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 0.69,
+"on": 1.3,
+"lr": -8.0,
+"b": [
+-33.1,
+-10.7,
+-12.2,
+-3.3,
+-4.2
+],
+"src": [
+"kickmic_hh_closed_vl4_rr1.flac",
+"snaremic_hh_closed_vl4_rr1.flac",
+"oh_hh_closed_vl4_rr1.flac"
+],
+"mics": 3
+},
+"v_hhclosed.2": {
+"k": "v",
+"c": "hhclosed",
+"th": "ไฮแฮท ปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.32,
+"sec": 0.71,
+"on": 1.9,
+"lr": -8.0,
+"b": [
+-37.0,
+-12.2,
+-12.7,
+-2.9,
+-4.4
+],
+"src": [
+"kickmic_hh_closed_vl4_rr2.flac",
+"snaremic_hh_closed_vl4_rr2.flac",
+"oh_hh_closed_vl4_rr2.flac"
+],
+"mics": 3
+},
+"v_hhhalf": {
+"k": "v",
+"c": "hhhalf",
+"th": "ไฮแฮท เปิดครึ่ง",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 1.57,
+"on": 1.7,
+"lr": -8.0,
+"b": [
+-37.9,
+-6.3,
+-12.3,
+-3.5,
+-5.8
+],
+"src": [
+"kickmic_hh_half_vl4_rr1.flac",
+"snaremic_hh_half_vl4_rr1.flac",
+"oh_hh_half_vl4_rr1.flac"
+],
+"mics": 3
+},
+"v_hhopen": {
+"k": "v",
+"c": "hhopen",
+"th": "ไฮแฮท เปิด",
+"gr": "ฉาบ",
+"pos": "ซ้ายมือ",
+"lvl": 0.36,
+"sec": 2.8,
+"on": 1.8,
+"lr": -8.0,
+"b": [
+-40.0,
+-9.8,
+-10.6,
+-2.0,
+-7.7
+],
+"src": [
+"kickmic_hh_open_vl4_rr1.flac",
+"snaremic_hh_open_vl4_rr1.flac",
+"oh_hh_open_vl4_rr1.flac"
+],
+"mics": 3
+},
+"v_crash1": {
+"k": "v",
+"c": "crash1",
+"th": "ฉาบแครช",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าขวา",
+"lvl": 0.46,
+"sec": 4.19,
+"on": 2.0,
+"lr": 6.0,
+"b": [
+-41.3,
+-14.5,
+-8.5,
+-0.9,
+-18.1
+],
+"src": [
+"kickmic_crash_crash_vl3_rr1.flac",
+"snaremic_crash_crash_vl3_rr1.flac",
+"oh_crash_crash_vl3_rr1.flac"
+],
+"mics": 3
+},
+"v_crash2": {
+"k": "v",
+"c": "crash2",
+"th": "ฉาบแครชติดหมุด",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าขวา",
+"lvl": 0.44,
+"sec": 4.59,
+"on": 2.0,
+"lr": 6.0,
+"b": [
+-41.1,
+-14.6,
+-8.5,
+-1.0,
+-16.5
+],
+"src": [
+"kickmic_crash_sizzle_vl3_rr1.flac",
+"snaremic_crash_sizzle_vl3_rr1.flac",
+"oh_crash_sizzle_vl3_rr1.flac"
+],
+"mics": 3
+},
+"v_ride": {
+"k": "v",
+"c": "ride",
+"th": "ฉาบไรด์",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.32,
+"sec": 4.8,
+"on": 1.0,
+"lr": 8.0,
+"b": [
+-33.6,
+-14.1,
+-7.9,
+-3.9,
+-4.1
+],
+"src": [
+"kickmic_ride_ride_vl3_rr1.flac",
+"snaremic_ride_ride_vl3_rr1.flac",
+"oh_ride_ride_vl3_rr1.flac"
+],
+"mics": 3
+},
+"v_bell": {
+"k": "v",
+"c": "bell",
+"th": "ฉาบไรด์ ตีกระเปาะกลาง",
+"gr": "ฉาบ",
+"pos": "ขวามือ",
+"lvl": 0.34,
+"sec": 4.8,
+"on": 1.1,
+"lr": 8.0,
+"b": [
+-44.9,
+-14.5,
+-7.7,
+-1.5,
+-10.6
+],
+"src": [
+"kickmic_ride_bell_vl3_rr1.flac",
+"snaremic_ride_bell_vl3_rr1.flac",
+"oh_ride_bell_vl3_rr1.flac"
+],
+"mics": 3
+},
+"v_flat": {
+"k": "v",
+"c": "flat",
+"th": "ฉาบไรด์แบบแบน",
+"gr": "ฉาบ",
+"pos": "ข้างหน้าซ้าย",
+"lvl": 0.32,
+"sec": 4.4,
+"on": 1.4,
+"lr": -6.0,
+"b": [
+-33.4,
+-11.5,
+-14.5,
+-5.0,
+-2.4
+],
+"src": [
+"kickmic_flatride_ride_vl3_rr1.flac",
+"snaremic_flatride_ride_vl3_rr1.flac",
+"oh_flatride_ride_vl3_rr1.flac"
+],
+"mics": 3
+},
+"n_sit": {
+"k": "n",
+"c": "sit",
+"th": "นั่งลงบนเก้าอี้กลอง",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.5,
+"sec": 2.1,
+"on": 0.6,
+"lr": -3.7,
+"b": [
+-12.4,
+-11.2,
+-9.7,
+-4.0,
+-4.5
+],
+"src": [
+"ns/cl/rr3/stool_sit_rr3.flac"
+],
+"mics": 1
+},
+"n_turn": {
+"k": "n",
+"c": "turn",
+"th": "หมุนตัวบนเก้าอี้กลอง",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.45,
+"sec": 1.74,
+"on": 130.0,
+"lr": 0.8,
+"b": [
+-14.8,
+-8.9,
+-3.2,
+-5.1,
+-13.2
+],
+"src": [
+"ns/cl/rr3/stool_turn_rr3.flac"
+],
+"mics": 1
+},
+"n_kpd": {
+"k": "n",
+"c": "kpd",
+"th": "วางเท้าบนกระเดื่องกลองใหญ่",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.34,
+"sec": 0.96,
+"on": 16.3,
+"lr": -0.1,
+"b": [
+-13.7,
+-7.7,
+-8.9,
+-2.6,
+-9.5
+],
+"src": [
+"ns/cl/rr2/kick_pedal_down_rr2.flac"
+],
+"mics": 1
+},
+"n_kpu": {
+"k": "n",
+"c": "kpu",
+"th": "ยกเท้าออกจากกระเดื่องกลองใหญ่",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.34,
+"sec": 1.0,
+"on": 6.3,
+"lr": -1.0,
+"b": [
+-14.1,
+-14.1,
+-11.7,
+-2.6,
+-5.2
+],
+"src": [
+"ns/cl/rr2/kick_pedal_up_rr2.flac"
+],
+"mics": 1
+},
+"n_hpd": {
+"k": "n",
+"c": "hpd",
+"th": "วางเท้าบนกระเดื่องไฮแฮท",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.34,
+"sec": 0.95,
+"on": 6.0,
+"lr": 2.4,
+"b": [
+-14.3,
+-4.8,
+-5.8,
+-4.8,
+-14.7
+],
+"src": [
+"ns/cl/rr3/hh_pedal_down_rr3.flac"
+],
+"mics": 1
+},
+"n_hpu": {
+"k": "n",
+"c": "hpu",
+"th": "ยกเท้าออกจากกระเดื่องไฮแฮท",
+"gr": "นั่ง",
+"pos": "",
+"lvl": 0.34,
+"sec": 0.98,
+"on": 1.7,
+"lr": 1.3,
+"b": [
+-10.9,
+-5.0,
+-7.6,
+-5.2,
+-9.2
+],
+"src": [
+"ns/cl/rr1/hh_pedal_up_rr1.flac"
+],
+"mics": 1
+},
+"p_cow": {
+"k": "p",
+"c": "cow",
+"th": "คาวเบลล์",
+"gr": "เสริม",
+"pos": "เหนือกลองใหญ่ ตรงกลาง",
+"lvl": 0.55,
+"sec": 0.41,
+"on": 1.0,
+"lr": -0.0,
+"b": [
+-47.9,
+-19.4,
+-0.2,
+-14.1,
+-24.0
+],
+"src": [
+"Cowbell1_Normal_v3_rr1_Close.wav",
+"Cowbell1_Normal_v3_rr1_Overhead.wav"
+],
+"mics": 2
+},
+"p_wbh": {
+"k": "p",
+"c": "wbh",
+"th": "วูดบล็อก ใบสูง",
+"gr": "เสริม",
+"pos": "เหนือกลองใหญ่ ค่อนซ้าย",
+"lvl": 0.5,
+"sec": 0.6,
+"on": 1.1,
+"lr": -3.0,
+"b": [
+-26.7,
+-25.3,
+-2.1,
+-4.4,
+-19.7
+],
+"src": [
+"woodblock_hi_vl6_rr1.wav"
+],
+"mics": 1
+},
+"p_wbl": {
+"k": "p",
+"c": "wbl",
+"th": "วูดบล็อก ใบต่ำ",
+"gr": "เสริม",
+"pos": "เหนือกลองใหญ่ ค่อนขวา",
+"lvl": 0.5,
+"sec": 0.6,
+"on": 1.1,
+"lr": 3.0,
+"b": [
+-23.5,
+-23.7,
+-2.1,
+-4.4,
+-23.8
+],
+"src": [
+"woodblock_lo_vl6_rr1.wav"
+],
+"mics": 1
+},
+"p_tamb": {
+"k": "p",
+"c": "tamb",
+"th": "แทมบูรีน",
+"gr": "เสริม",
+"pos": "ซ้ายมือ เหนือไฮแฮท",
+"lvl": 0.4,
+"sec": 0.45,
+"on": 2.0,
+"lr": -6.0,
+"b": [
+-44.2,
+-53.1,
+-30.8,
+-1.8,
+-5.0
+],
+"src": [
+"Tamb1_Shake_rr1_Close.wav",
+"Tamb1_Shake_rr1_Overhead.wav"
+],
+"mics": 2
+},
+"p_tree": {
+"k": "p",
+"c": "tree",
+"th": "ระฆังราว ไล่เสียง",
+"gr": "เสริม",
+"pos": "ซ้ายมือ ไกลออกไป",
+"lvl": 0.4,
+"sec": 3.46,
+"on": 386.3,
+"lr": -10.0,
+"b": [
+-36.6,
+-36.3,
+-18.8,
+-0.5,
+-10.1
+],
+"src": [
+"BellTree_Stroke_rr1_Close.wav",
+"BellTree_Stroke_rr1_Overhead.wav"
+],
+"mics": 2
+},
+"p_tri": {
+"k": "p",
+"c": "tri",
+"th": "สามเหลี่ยม",
+"gr": "เสริม",
+"pos": "ขวามือ",
+"lvl": 0.35,
+"sec": 3.0,
+"on": 0.8,
+"lr": 5.0,
+"b": [
+-57.2,
+-50.1,
+-28.3,
+-0.7,
+-9.1
+],
+"src": [
+"Triangle1_Hit_v2_rr1_Close.wav",
+"Triangle1_Hit_v2_rr1_Overhead.wav"
+],
+"mics": 2
+},
+"p_vib": {
+"k": "p",
+"c": "vib",
+"th": "ไวบราสแลป",
+"gr": "เสริม",
+"pos": "ขวามือ",
+"lvl": 0.45,
+"sec": 1.13,
+"on": 1.1,
+"lr": 7.0,
+"b": [
+-48.4,
+-36.1,
+-8.5,
+-1.3,
+-9.0
+],
+"src": [
+"Vibraslap1_1_Hit_71_127_rr1_Close.wav",
+"Vibraslap1_1_Hit_71_127_rr1_Overhead.wav"
+],
+"mics": 2
+},
+"p_stk": {
+"k": "p",
+"c": "stk",
+"th": "เคาะไม้กลองให้สัญญาณ",
+"gr": "เสริม",
+"pos": "ในมือ",
+"lvl": 0.5,
+"sec": 0.35,
+"on": 1.0,
+"lr": 0,
+"b": [],
+"src": [
+"110549 Noisehag CC0"
+],
+"mics": 1
+}
+}
