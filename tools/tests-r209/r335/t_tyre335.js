@@ -57,7 +57,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
 
   // ---------- จ เบรก ----------
   await at(B, PX - 30, g.y + g.s - 1);
-  const brk = async (W, gear, v) => { await wx(W); await put(PX - 60, RY, 2, gear); await A.ev(`(${CR}.C.skT=0,1)`); await sleep(500); await log0(); await A.ev(`(${CR}.C.v=${v},1)`); await sleep(500); await key(A, 'ArrowDown', 10); const t0 = Date.now(), S9 = []; let te = 0; while (Date.now() - t0 < 12000) { const L = await Promise.all(ALL.map(loops)); S9.push([Date.now() - t0, L]); const o = L[0].find(t => t.k === 'own'); if (o && !o.sk && o.v === 0 && Date.now() - t0 > 400) { te = Date.now() - t0; break } await sleep(40) } await sleep(700); return { S9, te, L: await Promise.all(ALL.map(log)) } };
+  const brk = async (W, gear, v) => { await wx(W); await put(PX - 60, RY, 2, gear); await A.ev(`(${CR}.C.skT=0,1)`); await sleep(500); await log0(); await A.ev(`(${CR}.C.v=${v},1)`); await sleep(500); await key(A, 'ArrowDown', 10); const t0 = Date.now(), S9 = []; let te = 0; while (Date.now() - t0 < 12000) { const L = await Promise.all(ALL.map(loops)); S9.push([Date.now() - t0, L]); const o = L[0].find(t => t.k === 'own'); if (o && !o.sk && o.v === 0 && Date.now() - t0 > 400) { te = Date.now() - t0; break } await sleep(40) } const tw = Date.now(); await sleep(700); /* B336-01: คนนั่งข้างและคนข้างถนนรู้ว่ารถหยุดช้ากว่าคนขับตามเน็ต รอจนโยกครบทุกเครื่อง ไม่เกิน 2.5 วินาที */ while (Date.now() - tw < 2500 && !(await Promise.all(ALL.map(log))).every(l => l.some(e => e.kd === 'rk'))) await sleep(100); return { S9, te, L: await Promise.all(ALL.map(log)) } };
   const fz = { I: 0, th: 0, W: 0, U: 0 }, d1 = await brk(fz, 2, 12), d2 = await brk(fz, 3, 26), w1 = await brk({ I: 0, th: 0, W: 1, U: 0 }, 3, 22);
   const mxf = (S, i, k, re) => Math.max(0, ...S.map(q => sum((q[1][i].find(t => t.k === k) || { f: [] }).f, re))), hv = (d, i, kd) => d.L[i].some(e => e.kd === kd);
   T('จ1 เบรกแรงบนถนนแห้ง ยางลากดังทั้งสามเครื่อง หยุดแล้วโช้คโยก', [['own', 0], ['other', 1], ['ride', 2]].every(q => mxf(d2.S9, q[1], q[0], /tysq/) > .03 && hv(d2, q[1], 'sk') && hv(d2, q[1], 'rk')), { m: [mxf(d2.S9, 0, 'own', /tysq/), mxf(d2.S9, 1, 'other', /tysq/), mxf(d2.S9, 2, 'ride', /tysq/)], L: d2.L.map(L => L.filter(e => /sk|rk/.test(e.kd)).map(e => e.kd)) });
@@ -78,6 +78,17 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   { const E = await A.ev(`${CR}.CT.map(t=>[t.k,t.g[0]])`), q = E.map(e => [e[0], Math.round(Math.max(...by(e[0]).i.map(p => p[1])) / e[1] * 100) / 100]); T('ช4 เสียงตกหลุมในรถดังพอไม่ถูกเสียงเครื่องของรุ่นนั้นกลบ', q.every(e => e[1] >= 1.3) && q.find(e => e[0] === 'eco')[1] >= 2.2, q) }
   await model(3); await put(PX - 50, RY, 2, 2); await sleep(600); await log0(); await run(3, p => p[0] > PX + 16); await stopNow(); { const L = await Promise.all(ALL.map(log)), s = L.map(q => q.filter(e => e.kd === 'st' && Math.abs(e.x - PX) < 1)), w = await A.ev(`(()=>{const T=${CR}.CT[3];return ${TY}.axf(T)+${TY}.axr(T)})()`); T('ช3 รถบรรทุกช่วงล้อยาวกว่า ล้อหลังตามมาช้ากว่ารถเก๋ง', w > wb && s[0].length === 2 && s[0][0].ax === 0 && (s[0][1].at - s[0][0].at) * s[0][0].v > ge[0].ms * ge[0].v * 1.3, { w, wb, s: s.map(q => q.map(e => [e.ax, e.at % 100000, e.v, e.k])), eco: ge[0] }) }
 
+  // ---------- ซฌ จอดับและรถเยอะ (สองจุดที่แชตรอบ 334 อ่านเจอ) ----------
+  await until(A, "(()=>{const H=HOOK.eng2,L=['r_tyrd_1','r_tywt_1','r_mwtymud_1','r_tyin_1','r_tyin_2'];L.forEach(f=>H.buf(f)||H.want(f));return L.every(f=>!!H.buf(f))})()", 8000);
+  { const r = await A.ev(`(()=>{const Y=${TY},C9=${CR},C=C9.C,n=()=>{const t=Y.TR.get('own');return t?[...t.vo.keys()].length:-1},o={},v=t=>{let s=0;Y.TR.forEach(q=>{if(!q.in)s+=q.vo.size});return s};
+    Y.kill('own',1);C.v=15;Object.defineProperty(document,'hidden',{value:true,configurable:true});Y.ownTick(Date.now(),0);o.hid=n();delete document.hidden;o.back=document.hidden;Y.kill('own',1);C.v=0;
+    const W={c:'rd',w:.5,p:.9,f:'',id:1,lo:0},F=[],now=Date.now(),add=(x,i)=>{const q={id:'ฝูง'+i+'~1',x,y:S.y};F.push(q);C9.RV.set(q,{T:C9.CT[0],x:q.x,y:q.y})},go=()=>{Y.tick(now);F.forEach(q=>{const t=Y.TR.get(q);if(t){t.v=15;t.g=[[W,W],[W,W]];t.lt=now}});Y.tick(now)};
+    for(let i=0;i<8;i++)add(S.x+30,i);go();o.far=v();o.cars=Y.TR.size;add(S.x+1,99);go();const t=Y.TR.get(F[8]);o.near=t?t.vo.size:0;
+    C.v=15;Y.ownTick(now,0);const w=Y.TR.get('own');w.g=[[W,W],[W,W]];Y.ownTick(now,0);o.own=[...w.vo.keys()];o.all=Y.nLp();
+    C.v=0;Y.ownTick(now,0);F.forEach(q=>{C9.RV.delete(q);Y.kill(q,1)});Y.kill('own',1);o.end=Y.TR.size;return o})()`);
+    T('ฌ4 จอดับแล้วเสียงล้อรถเรายังดังเหมือนเสียงเครื่อง', r.hid >= 2 && r.back === false, r);
+    T('ฌ5 ฝนตกและรถรอบตัวเต็ม รถที่เรานั่งยังได้เสียงล้อครบ และคันที่ใกล้ได้เสียงก่อนคันไกล', r.far >= 10 && r.near >= 2 && r.own.length === 4 && r.end === 0, r) }
+
   // ---------- ฌ เสียงไม่ค้าง ตัวกัน ตัวซ่อม ----------
   await sleep(1500); { const L = await Promise.all(ALL.map(loops)); T('ฌ1 รถจอดแล้วไม่มีเสียงล้อค้างสักเครื่อง', L.every(q => q.every(t => t.f.length === 0)), L) }
   await C.ev(`(${CR}.C.on?0:key9=0,1)`).catch(() => 0); await playMode(C); await until(C, `Date.now()-${CR}.RD.since>1300&&!${CR}.RD.moving`, 6000); await key(C, 'Escape', 1200); await playMode(A); await key(A, 'Escape', 1200);
@@ -91,7 +102,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   await A.ev(`(${CR}.C.v=0,1)`); await key(A, 'Escape', 1000);
 
   // ---------- ญ ตัวตรวจ ----------
-  await wx(null); await sleep(4500); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
+  await wx(null); await sleep(4500); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = ((P.errs ? P.errs() : []) || []).filter(x => !/ถอดรหัสเสียงค้างไว้มากเกินไป/.test(String(x)))/* B260-01 ชุดทดสอบย้ายสองโลกติดกัน เสียงของสองโลกค้างพร้อมกัน ไม่ใช่เสียงล้อ (เพิ่ม 7 วินาทีจากราว 700) */; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
   T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', HL.every(h => h.ok), HL.filter(h => !h.ok));
   const dec = await A.ev("(()=>{const K=window.__AUDIO.KN;let s=0;Object.values(K.buf).forEach(b=>{s+=b?b.duration:0});return Math.round(s)})()"); console.log('วัดได้ เสียงที่ถอดรหัสค้างไว้ ' + dec + ' วินาที');
   await H.close(); done('r335');
