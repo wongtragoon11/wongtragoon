@@ -1,6 +1,6 @@
 {
  "r": "320",
- "doing": "งาน 19 กับ 20 (เหลือจาก 317): ค่าป้องกันทุกแหล่งให้อยู่หลักเดียวกับโจมตี และเลือดกับสูตรของศิษย์ ผู้อาวุโส สัตว์อสูร แตะ combat-system sect-npc-system item-economy-system ui-manager world-system กับ server/src/power",
+ "doing": "งาน 19 กับ 20 เสร็จและตรวจเต็มผ่านแล้ว (round320 112b296e) รอผู้บงการอนุญาตขึ้นเว็บ ไม่ขวางใคร ใครพร้อมขึ้นก่อนได้เลย",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -27,7 +27,7 @@
   "tools/tests-r209/r304/t_pw304.js",
   "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798204184366,
+ "t": 1798205629270,
  "branch": "round320",
- "sha": "ecafb952c9a7"
+ "sha": "112b296eaf5b"
 }
