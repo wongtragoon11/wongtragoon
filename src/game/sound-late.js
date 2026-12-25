@@ -39,10 +39,10 @@ try{(()=>{const N='ชุดเสียง',F={up:Date.now(),told:0,err:0};wind
 
 //#region [game 003150] รอบ 328: เข้าเกมแล้วขยับได้ทันที ตัวกันและตัวซ่อมของทะเบียนเสียง ข่าว และคู่มือ | window.__EN328
 /* ตอนเริ่มเกมห้ามขอที่อยู่จริงของเสียงจากเบราว์เซอร์ทีละไฟล์ทั้งคลัง (KN.src ใน audio-engine.js) เสียงแรกที่ดังตอนเข้าเกมขอได้ เกิน 20 ตัวตรวจตอนเริ่มฟ้อง ขอครบทุกไฟล์รวดเดียวแล้วหน้าเกมค้างหลายวินาทีถึงหลายสิบวินาที (B328-01)
-   ตัวกัน: ป้ายเสียงไม่รู้ว่าข้อมูลอยู่ที่ไหน / ที่อยู่จริงค้างเกิน 200 หรือขอไม่ได้ / ข่าวและคู่มือหาย  ตัวซ่อม: เสียงที่ฝังในไฟล์เกมลงทะเบียนคืนจากข้อมูลเดิม เสียงของชุดที่โหลดมาเอาชื่อออก แล้วตัวซ่อม snl_pack ผูกทั้งชุดคืน */
+   ตัวกัน: ป้ายเสียงไม่รู้ว่าข้อมูลอยู่ที่ไหน / ที่อยู่จริงค้างเกิน 200 หรือขอไม่ได้ / ข่าวและคู่มือหาย  ตัวซ่อม: หาว่าเสียงอยู่ในแหล่งไหนแล้วลงทะเบียนคืนทันที (KN.src.mend) ไม่โหลดใหม่ และไม่เอาชื่อเสียงออก เพราะตัวซ่อมของระบบเก่าใส่ชื่อคืนเอง สองตัวจะแย่งกันซ่อมไม่จบ (B328-02) */
 try{(()=>{const N='เข้าเกม',E=window.__EN328={err:0,at:Date.now()},K=()=>(window.__AUDIO||{}).KN||null;{const k=K();if(k&&k.src)k.src.mk0=k.src.mk}
  const lost=()=>{const k=K();if(!k||!k.pack||!k.src||k.src.at.size>=k.src.n)return [];return Object.keys(k.url).filter(n=>/^kn:/.test(k.url[n])&&!k.src.at.has(k.url[n]))};
- const back=()=>{const k=K();if(!k||!k.src)return;const L=lost();L.forEach(n=>{const b=k.url[n].slice(3);if(k.bytes[b])k.src.put(b,[k.bytes[b]]);else delete k.url[n]});if(!lost().length&&!L.some(n=>!k.url[n]))k.src.n=k.src.at.size};
+ const back=()=>{const k=K();if(k&&k.src)new Set(lost().map(n=>k.url[n].slice(3))).forEach(b=>k.src.mend(b))};
  const heap=()=>{const k=K();return k&&k.src?(k.src.real.size>200?'ที่อยู่จริงของเสียงค้าง '+k.src.real.size:k.src.err?'ขอที่อยู่จริงของเสียงไม่ได้ '+k.src.err+' ครั้ง':''):''};
  grd({id:'en_src',n:N,chk:()=>{const L=lost();return L.length?'เสียง '+L.length+' ชื่อไม่รู้ว่าข้อมูลอยู่ที่ไหน เช่น '+L[0]:''},fix:back});
  CHK.push(()=>{const m=heap();return m?[N+': '+m]:[]});

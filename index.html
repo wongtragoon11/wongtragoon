@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เข้าเกมแล้วขยับได้เร็วขึ้น ไม่ค้างนานตอนเริ่ม">
-<meta name="ipo-build" content="1798228055608">
+<meta name="ipo-build" content="1798228921551">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -3984,7 +3984,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* รอบ 328 (B328-01): KN.url[n] คือป้ายชื่อของเสียง (kn: ตามด้วยชื่อ) ไม่ใช่ที่อยู่จริงของเบราว์เซอร์ KNS.at บอกว่าป้ายนั้นอยู่ที่ไหน: [ก้อนข้อมูลของทั้งชุด จุดเริ่ม ความยาว] หรือ [ข้อมูลเสียงที่ฝังในไฟล์เกม]
     เดิมขอที่อยู่จริงให้ครบทุกเสียงตอนเริ่มเกม ราว 7,100 ครั้งรวดเดียว แต่ละครั้งหน้าเกมต้องหยุดรอเบราว์เซอร์ตอบ ผู้เล่นเข้าเกมมาแล้วขยับไม่ได้หลายวินาทีถึงหลายสิบวินาทีบนโทรศัพท์
     ตอนนี้ถอดรหัสเสียงอ่านจากก้อนข้อมูลตรงๆ (knData) ที่อยู่จริงขอเฉพาะเสียงที่ต้องเล่นก่อนถอดรหัสเสร็จ (knSrc) ห้ามเรียก URL.createObjectURL ตอนลงทะเบียนเสียงอีก */
- const KNS=KN.src={at:new Map(),real:new Map(),n:0,mk:0,mk0:0,err:0},knPut=KNS.put=(n,a)=>{const t='kn:'+n;KNS.at.set(t,a);KNS.n=Math.max(KNS.n,KNS.at.size);return t},/* n ป้ายที่เคยลงทะเบียนมากสุด mk ขอที่อยู่จริงไปแล้วกี่ครั้ง mk0 จำนวนนั้นตอนโค้ดเกมทำงานจบรอบแรก ต้องไม่เกิน 20 */
+ const KNS=KN.src={at:new Map(),real:new Map(),n:0,mk:0,mk0:0,err:0,fnd:[n=>KN.bytes[n]?[KN.bytes[n]]:null]/* ถามว่าเสียงชื่อนี้อยู่ในแหล่งไหน ใช้ตอนซ่อม */,mend:n=>{for(const f of KNS.fnd){const a=f(n);if(a){knPut(n,a);return true}}return false}},knPut=KNS.put=(n,a)=>{const t='kn:'+n;KNS.at.set(t,a);KNS.n=Math.max(KNS.n,KNS.at.size);return t},/* n ป้ายที่เคยลงทะเบียนมากสุด mk ขอที่อยู่จริงไปแล้วกี่ครั้ง mk0 จำนวนนั้นตอนโค้ดเกมทำงานจบรอบแรก ต้องไม่เกิน 20 */
   knBlob=t=>{const a=KNS.at.get(t);return !a?null:a.length===1?new Blob([a[0]],{type:'audio/mpeg'}):a[0].slice(a[1],a[1]+a[2],'audio/mpeg')},
   /* ที่อยู่จริงของป้าย ใช้กับตัวเล่นสำรอง (new Audio) เท่านั้น จำไว้ใช้ซ้ำ เกิน 200 เสียงคืนของเก่าสุด ไม่ใช่ป้าย = คืนค่าเดิม */
   knSrc=t=>{if(!KNS.at.has(t))return t;let u=KNS.real.get(t);if(u)return u;try{u=URL.createObjectURL(knBlob(t));KNS.mk++;KNS.real.set(t,u);if(KNS.real.size>200){const k=KNS.real.keys().next().value;URL.revokeObjectURL(KNS.real.get(k));KNS.real.delete(k)}return u}catch(e){KNS.err++;return t}},
@@ -3995,7 +3995,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
      KN.url[n]=knPut(n,[u8]);KN.n++}catch(e){KN.bad.push('ข้อมูลเสียง '+n+' อ่านไม่ได้')}});Object.keys(P).forEach(rkPut);
    /* รอบ 188: รวมชุดเสียงเสริม (เสียงบันทึกจริง FilmCow ชุด Recorded) ที่ตัวโหลดอ่านจากไฟล์ sfx188*.bin ไว้ก่อนเริ่มเกม ชื่อต่อจากชุดเดิม จึงเข้าชุดเดิมเองทุกที่ ข้อมูลดิบไม่เก็บไว้ (คืนหน่วยความจำ) */try{const X=PV9.__SFXX,M=X&&X.man;EXT188.t=Date.now();if(M&&Array.isArray(M.packs)&&Array.isArray(M.e)){EXT188.packs=M.packs.length;EXT188.by=String(M.by||'');const SR=Array.isArray(M.src)?M.src:[];
      /* รอบ 325 (B325-02): ผูกได้ทุกเวลา on = เลขชุดที่ผูกในรอบนี้ เดิมชุดที่มาหลังเกมเริ่มถูกทิ้ง รอเข้าเกมครั้งหน้า */
-     const add8=on=>{let c=0;const B=on.map(i=>{const b=Array.isArray(X.buf)?X.buf[i]:null;return b&&b.byteLength>0?{n:b.byteLength,b:new Blob([b])}:null});if(!B.some(Boolean))return 0;/* รอบ 328: ก้อนเดียวทั้งชุด เสียงแต่ละเสียงจำแค่จุดเริ่มกับความยาว */on.forEach((i,q)=>{if(B[q])EXT188.pk[i]=1});EXT188.loaded=Object.keys(EXT188.pk).length;
+     const B8=[];KNS.fnd.push(n=>{const e=M.e.find(a=>a[0]===n&&B8[a[1]]);return e?[B8[e[1]],e[2]|0,e[3]|0]:null});const add8=on=>{let c=0;const B=on.map(i=>{const b=Array.isArray(X.buf)?X.buf[i]:null;return b&&b.byteLength>0?{n:b.byteLength,b:new Blob([b])}:null});if(!B.some(Boolean))return 0;/* รอบ 328: ก้อนเดียวทั้งชุด เสียงแต่ละเสียงจำแค่จุดเริ่มกับความยาว */on.forEach((i,q)=>{if(B[q]){EXT188.pk[i]=1;B8[i]=B[q].b}});EXT188.loaded=Object.keys(EXT188.pk).length;
        M.e.forEach(e=>{try{const q=on.indexOf(e[1]),n=e[0],b=q<0?null:B[q];if(!b||typeof n!=='string'||!/^r_[a-z0-9_]+_\d+$/.test(n)||KN.url[n])return;const o=e[2]|0,l=e[3]|0;if(!(l>0)||o<0||o+l>b.n)return;KN.url[n]=knPut(n,[b.b,o,l]);KN.dur[n]=+e[4]||.5;KN.lp[n]=null;KN.nu.push(n);c++;if(EXT188.has[n])return;EXT188.has[n]=1;EXT188.n++;KN.n++;const k=n.slice(2).replace(/_\d+$/,'');EXT188.sets[k]=(EXT188.sets[k]|0)+1;if(SR[e[5]]!=null)EXT188.src[n]=String(SR[e[5]]).replace(/^.*\//,'')}catch(x){}});on.forEach((i,q)=>{if(B[q])X.buf[i]=1});return c};
      M.e.forEach(e=>rkPut(e[0]));add8(M.packs.map((p,i)=>i));X.onPack=pi=>{EXT188.late+=add8([pi]);if(EXT188.loaded>=EXT188.packs)EXT188.miss='';try{if(PV9.__Q9AL)PV9.__Q9AL()}catch(e){}/* ชื่อแฝงของไอเทมและอสูร 717 ชื่อชี้มาที่ชุดเสริม */if(KN.nu.length)knLate()};
      if(EXT188.loaded<EXT188.packs)EXT188.miss=String(X.miss||'')||(X.t1?'โหลดไม่ครบ':'ยังโหลดไม่เสร็จตอนเข้าเกม');X.late=X.t1?0:1;X.man={v:M.v,n:M.e.length,packs:M.packs}}else EXT188.miss=X?String(X.miss||'ไม่มีรายการเสียงเสริม'):'ตัวโหลดไม่ได้อ่านชุดเสียงเสริม'}catch(e){EXT188.miss='รวมชุดเสียงเสริมไม่สำเร็จ '+(e&&e.message)}
@@ -4005,7 +4005,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     if(M&&Array.isArray(M.e)){const put=(n,u,d,lp)=>{KN.url[n]=u;KN.dur[n]=d;KN.lp[n]=lp||null;KN.nu.push(n);if(!Q.has[n]){Q.has[n]=1;Q.n++;KN.n++}};
      /* รอบ 192: ทุกชุดใช้ตัวรับเดียวกันตามเลขชุดใน e และ beds (ชุด 1 = sfx192a.bin เสียงชนผนังและเสียงไอเทมใหม่ ลูปบรรยากาศอยู่ชุด 2 และ 3)
         ชื่อแฝงที่ไฟล์จริงยังไม่มา (alp) รอไฟล์ของตัวเอง ไม่ยืมเสียงอื่นมาแทน (ข้อ 2) ชุดเสียงมาถึงจึงผูกทันที แล้วเรียกรายการ onPackH ของรอบถัดไป */
-     const add9=pi=>{try{const B=X.blob&&X.blob[pi];if(!B)return 0;let c=0;
+     KNS.fnd.push(n=>{const e=M.e.find(a=>a[0]===n)||Object.values(M.beds||{}).find(b=>b[0]===n),B=e&&X.blob&&X.blob[e[1]];return B?[B,e[2],e[3]]:null});const add9=pi=>{try{const B=X.blob&&X.blob[pi];if(!B)return 0;let c=0;
        M.e.forEach(e=>{if(e[1]!==pi||KN.url[e[0]])return;put(e[0],knPut(e[0],[B,e[2],e[3]]),+e[4]||.5,null);c++});
        Object.keys(M.beds||{}).forEach(k=>{const b=M.beds[k];if(b[1]!==pi||KN.url[b[0]])return;put(b[0],knPut(b[0],[B,b[2],b[3]]),b[4]+2*b[5],[b[5],b[5]+b[4]]);Q.beds++;c++});
        return c}catch(e){Q.err++;return 0}};
@@ -33618,10 +33618,10 @@ try{(()=>{const N='ชุดเสียง',F={up:Date.now(),told:0,err:0};PV9.
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(HOOK.jbag!==API){put();fx.push(['jbag',N+' ใส่ตัวเชื่อมคืน'])}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const no=Object.keys(P.SHI).filter(i=>!where(i)&&!SVC[i]);if(no.length)is.push(N+': ซื้อแล้วไม่มีในกระเป๋าโลกไหนเลย '+no.slice(0,5).join(' ')+' เพิ่มแถวใน TB ของ jade-bag.js');TB.forEach(r=>{if(r.w!==ALL&&!r.why)is.push(N+': '+r.id+' ใช้ได้ไม่ครบทุกโลกแต่ไม่ได้บอกเหตุ');if(!/^\$j[a-z0-9]{1,18}$/.test(r.id))is.push(N+': รหัสแถวผิดรูป '+r.id)});if(new Set(TB.map(r=>r.id)).size!==TB.length)is.push(N+': รหัสแถวซ้ำ')}catch(e){is.push(N+' ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }/* ตอนเริ่มเกมห้ามขอที่อยู่จริงของเสียงจากเบราว์เซอร์ทีละไฟล์ทั้งคลัง (KN.src ใน audio-engine.js) เสียงแรกที่ดังตอนเข้าเกมขอได้ เกิน 20 ตัวตรวจตอนเริ่มฟ้อง ขอครบทุกไฟล์รวดเดียวแล้วหน้าเกมค้างหลายวินาทีถึงหลายสิบวินาที (B328-01)
-   ตัวกัน: ป้ายเสียงไม่รู้ว่าข้อมูลอยู่ที่ไหน / ที่อยู่จริงค้างเกิน 200 หรือขอไม่ได้ / ข่าวและคู่มือหาย  ตัวซ่อม: เสียงที่ฝังในไฟล์เกมลงทะเบียนคืนจากข้อมูลเดิม เสียงของชุดที่โหลดมาเอาชื่อออก แล้วตัวซ่อม snl_pack ผูกทั้งชุดคืน */
+   ตัวกัน: ป้ายเสียงไม่รู้ว่าข้อมูลอยู่ที่ไหน / ที่อยู่จริงค้างเกิน 200 หรือขอไม่ได้ / ข่าวและคู่มือหาย  ตัวซ่อม: หาว่าเสียงอยู่ในแหล่งไหนแล้วลงทะเบียนคืนทันที (KN.src.mend) ไม่โหลดใหม่ และไม่เอาชื่อเสียงออก เพราะตัวซ่อมของระบบเก่าใส่ชื่อคืนเอง สองตัวจะแย่งกันซ่อมไม่จบ (B328-02) */
 try{(()=>{const N='เข้าเกม',E=PV9.__EN328={err:0,at:Date.now()},K=()=>(PV9.__AUDIO||{}).KN||null;{const k=K();if(k&&k.src)k.src.mk0=k.src.mk}
  const lost=()=>{const k=K();if(!k||!k.pack||!k.src||k.src.at.size>=k.src.n)return [];return Object.keys(k.url).filter(n=>/^kn:/.test(k.url[n])&&!k.src.at.has(k.url[n]))};
- const back=()=>{const k=K();if(!k||!k.src)return;const L=lost();L.forEach(n=>{const b=k.url[n].slice(3);if(k.bytes[b])k.src.put(b,[k.bytes[b]]);else delete k.url[n]});if(!lost().length&&!L.some(n=>!k.url[n]))k.src.n=k.src.at.size};
+ const back=()=>{const k=K();if(k&&k.src)new Set(lost().map(n=>k.url[n].slice(3))).forEach(b=>k.src.mend(b))};
  const heap=()=>{const k=K();return k&&k.src?(k.src.real.size>200?'ที่อยู่จริงของเสียงค้าง '+k.src.real.size:k.src.err?'ขอที่อยู่จริงของเสียงไม่ได้ '+k.src.err+' ครั้ง':''):''};
  grd({id:'en_src',n:N,chk:()=>{const L=lost();return L.length?'เสียง '+L.length+' ชื่อไม่รู้ว่าข้อมูลอยู่ที่ไหน เช่น '+L[0]:''},fix:back});
  CHK.push(()=>{const m=heap();return m?[N+': '+m]:[]});
