@@ -20,10 +20,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const LIM={t:0,n:0};/* TikTok บอกว่าเปิดถี่ไป: พักคลิป TikTok OFFMS คลังข้ามไปคลิปอื่นเอง */
  const lim=()=>Date.now()<LIM.t,CAN={noV:0};
  const TEXT={1001:'คลิปนี้ไม่มีแล้ว',1002:'คลิปนี้เจ้าของไม่ให้เปิดนอก TikTok',2001:'TikTok ขัดข้อง ลองคลิปอื่น',2005:'TikTok ให้พักก่อน ลองใหม่อีก 10 นาที',3001:'คลิปนี้เปิดในเครื่องนี้ไม่ได้',3002:'คลิปนี้เปิดในเครื่องนี้ไม่ได้',9001:'เปิด TikTok ไม่ได้ ตรวจอินเทอร์เน็ต'};
- const mkPl=(host,ev)=>{ev=ev||{};R.mk++;const now=()=>Date.now(),P={f:null,id:'',st:-1,sT:0,em:0,t:0,tT:0,d:0,v:100,wv:-1,av:-1,vT:0,mu:1,rdy:0,ss:0,lt:0,want:0,dead:0,er:0,eT:0};/* v ระดับที่ต้องการ wv ที่สั่งไปล่าสุด av ที่ตัวเล่นตอบว่าใช้อยู่ */
+ const mkPl=(host,ev)=>{ev=ev||{};R.mk++;const now=()=>Date.now(),P={f:null,id:'',st:-1,sT:0,em:0,t:0,tT:0,d:0,v:100,wv:-1,av:-1,vT:0,mu:1,rdy:0,ss:0,lt:0,want:0,dead:0,er:0,eT:0,o:0};/* o 1 = เครื่องนี้ฟังจากข้างนอกรถ  v ระดับที่ต้องการ wv ที่สั่งไปล่าสุด av ที่ตัวเล่นตอบว่าใช้อยู่ */
   const say9=(type,value)=>{try{const w=P.rdy&&P.f&&P.f.contentWindow;if(!w)return false;const m={'x-tiktok-player':true,type};if(value!==undefined)m.value=value;w.postMessage(m,ORG);return true}catch(e){return false}};
   const call=(k,d)=>{try{if(!P.dead&&typeof ev[k]==='function')ev[k]({data:d,target:api})}catch(e){bad('ส่งสถานะตัวเล่น TikTok',e)}};
-  const vol9=()=>Math.max(0,Math.min(100,Math.round(P.v))),pushV=()=>{if(!P.rdy)return;const v=vol9();if(v!==P.av&&(v!==P.wv||now()-P.vT>1000)){P.vT=now();P.wv=v;say9('setVolume',v)}if(P.mu&&(v===P.av||CAN.noV))say9('unMute')};/* เปิดเสียงเมื่อระดับถูกแล้วเท่านั้น */
+  const vol9=()=>Math.max(0,Math.min(100,Math.round(P.v))),pushV=()=>{if(!P.rdy)return;const v=vol9();if(v!==P.av&&(v!==P.wv||now()-P.vT>1000)){P.vT=now();P.wv=v;say9('setVolume',v)}if(P.mu&&(v===P.av||(CAN.noV&&!P.o)))say9('unMute')};/* เปิดเสียงเมื่อระดับถูกแล้วเท่านั้น ปรับระดับไม่ได้ เปิดให้เฉพาะคนในรถ */
   const drop=()=>{const f=P.f;P.f=null;P.rdy=0;if(f){try{f.src='about:blank'}catch(e){}try{f.remove()}catch(e){}}};
   const fail=c=>{if(P.er||!P.id)return;P.er=c;P.want=0;R.fail++;if(c===2005){LIM.t=now()+OFFMS;LIM.n++;R.lim++}drop();P.st=-1;call('onError',c)};
   /* TikTok บอกว่าเล่นก่อนบอกความยาว: รอความยาวไม่เกิน DURMS แล้วจึงบอกว่าเล่นแล้ว นาฬิกาเพลงและคลังจึงได้ความยาวจริง */
@@ -41,7 +41,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      const f=document.createElement('iframe');f.width='200';f.height='200';f.setAttribute('allow','autoplay; encrypted-media');f.setAttribute('tabindex','-1');f.setAttribute('title','เครื่องเล่น TikTok');f.style.cssText='border:0;width:200px;height:200px;display:block';f.src=PURL+id+PARM;host.appendChild(f);P.f=f},
    playVideo:()=>{P.want=1;say9('play')},pauseVideo:()=>{P.want=0;say9('pause')},stopVideo:()=>{P.want=0;P.id='';P.st=-1;P.em=0;drop()},
    seekTo:t=>{t=Math.max(0,+t||0);if(!P.rdy){P.ss=t;return}if(say9('seekTo',Math.round(t))){P.t=t;P.tT=now()}},
-   setVolume:v=>{v=Math.max(0,Math.min(100,+v||0));P.v=v;pushV()},getVolume:()=>P.v,isMuted:()=>!!(P.rdy&&P.mu),unMute:()=>{pushV()},mute:()=>{say9('mute')},
+   setOut:o=>{P.o=o?1:0},setVolume:v=>{v=Math.max(0,Math.min(100,+v||0));P.v=v;pushV()},getVolume:()=>P.v,isMuted:()=>!!(P.rdy&&P.mu),unMute:()=>{pushV()},mute:()=>{say9('mute')},
    getPlayerState:()=>{const n=now();if(P.id&&!P.rdy&&!P.er&&n-P.lt>RDYMS)fail(9001);if(P.eT&&!P.er&&n-P.eT>ERRMS)fail(2001);play1();if(P.st===1&&P.wv>=0&&P.wv!==P.av&&n-P.vT>VOLMS&&n-P.sT>VOLMS&&!CAN.noV){CAN.noV=1;pushV()}return P.st===1&&!P.em?3:P.st},
    getCurrentTime:()=>{const c=P.st===1?P.t+(now()-P.tT)/1000:P.t;return P.d>0?Math.min(c,P.d):c},getDuration:()=>P.d,getVideoData:()=>({video_id:P.id,title:'',isLive:false}),
    getIframe:()=>P.f||host,destroy:()=>{P.dead=1;window.removeEventListener('message',onMsg);drop()}};
@@ -50,7 +50,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const linkOf=s=>{try{const L=String(s==null?'':s).split(/[\s<>"']+/);for(let i=0;i<L.length&&i<40;i++){let x=L[i].replace(/^[(\[{]+/,'').replace(/[)\]}.,;!?]+$/,'');if(!/^(?:https?:\/\/)?(?:[a-z]{1,4}\.)?tiktok\.com\//i.test(x))continue;if(!/^https?:\/\//i.test(x))x='https://'+x;
     let u;try{u=new URL(x)}catch(e){continue}const h=u.hostname.toLowerCase(),p=u.pathname;let m=/^\/@([A-Za-z0-9._]{1,30})\/(?:video|photo)\/(\d{15,22})(?:\/|$)/.exec(p);if(m)return{v:m[2],c:m[1]};
     m=/^\/(?:v|video|embed|embed\/v2|player\/v1)\/(\d{15,22})(?:\.html|\/|$)/.exec(p);if(m)return{v:m[1],c:''};m=/^\/(?:t\/)?([A-Za-z0-9]{6,16})\/?$/.exec(p);if(m&&(h==='vt.tiktok.com'||h==='vm.tiktok.com'||/^\/t\//.test(p)))return{u:(h==='vt.tiktok.com'||h==='vm.tiktok.com'?h+'/':'www.tiktok.com/t/')+m[1]}}return null}catch(e){return null}};
- const nameT=c=>CRE.test(String(c||''))?'TikTok ของ '+c:'คลิป TikTok';
+ /* ชื่อที่พูดและขึ้นเมนู: ชื่อบัญชีจากลิงก์ ลิงก์ที่ไม่บอกชื่อใช้เดือนที่ลงคลิป (อยู่ในรหัสของ TikTok เอง 32 บิตบนเป็นวินาที) ตรงกับที่เซิร์ฟเวอร์ตั้งให้ในคลัง (tkNm ของ server/src/clips.js) */
+ const TMON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+ const nameT=(c,v)=>{if(CRE.test(String(c||'')))return 'TikTok ของ '+c;const t=TRE.test(String(v||''))?Math.floor(+v/4294967296)*1000:0;if(!(t>1451606400000&&t<Date.now()+86400000*2))return 'คลิป TikTok';const d=new Date(t+7*3600000);return 'คลิป TikTok '+TMON[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
  /* ---------- คลิปถัดไปและก่อนหน้า ---------- H คลิปที่ฟังไปแล้ว i ตำแหน่งที่ฟังอยู่ g หมวด nm ชื่อหมวด Q ผลค้นที่เหลือ (ฟังต่อจากคลิปที่เลือก) qn ชื่อของผลค้น mi ลำดับในหมวดรวม off หมวดที่ยังว่าง (ลองใหม่ทุก 5 นาที)
     n เลขคำสั่งล่าสุด (คำตอบที่มาช้าทิ้ง) row คลิปที่เปิดไม่ได้ติดกัน v on คลิปที่หน้านี้เปิดยังเล่นอยู่ rd เข้าหน้านี้จากเมนูเพลงในรถ (โลกที่ไม่มีโทรศัพท์) hold โทรศัพท์ยังเปิดอยู่ระหว่างรอผล ---------- */
  const PG={g:'mix',nm:MIXN,Q:[],qn:'',H:[],i:-1,mi:0,off:{},n:0,row:0,dir:1,v:'',on:0,rd:0,hold:0};
@@ -74,14 +76,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const onFail=v=>{try{const back=PG.dir<0;let at=PG.i;PG.H=PG.H.filter((x,i)=>{if(x.v!==v)return true;if(i<=PG.i)at--;return false});PG.i=Math.min(at,PG.H.length-1);if(++PG.row>FMAX){PG.row=0;PG.on=0;return false}
    if(back&&PG.i>=0){const x=PG.H[PG.i];if(start(x,PG.g,1)){tell(cut(x.t,60));return true}}go(1);return true}catch(e){bad('ข้ามคลิป',e);return false}};
  /* เครื่องของเจ้าของได้ยินคลิปจริงแล้ว (ownCommit เรียก) ทุกคลิปที่เล่นเข้ารายการ กดก่อนหน้าจึงถอยได้เสมอ รวมคลิปที่เกมต่อให้เองและเพลงที่เปิดจากเมนูเพลงในรถ */
- const onPlay=(v,t,auto)=>{try{PG.row=0;const mine=v===PG.v;if(!mine&&!auto)PG.on=0;PG.v=v;const r=RD();if(r)put({s:r.kdOf(v),v,t:t||nameT('')})}catch(e){bad('จดคลิปที่ฟัง',e)}};
+ const onPlay=(v,t,auto)=>{try{PG.row=0;const mine=v===PG.v;if(!mine&&!auto)PG.on=0;PG.v=v;const r=RD();if(r)put({s:r.kdOf(v),v,t:t||nameT('',v)})}catch(e){bad('จดคลิปที่ฟัง',e)}};
  /* ---------- หน้า TikTok ---------- */
  const live9=()=>{const r=RD();return !!(PG.on&&r&&(r.OW.pend||r.OW.on))};
  const setG=(g,nm)=>{PG.g=g;PG.nm=nm||MIXN;PG.Q=[]};
  const busy=()=>{try{return (PG.hold===1&&mode==='input')||PG.hold>Date.now()}catch(e){return false}};/* โทรศัพท์ในเกมยังไม่ล็อกจอ ระหว่างพิมพ์และรอผลของหน้านี้ */
  const cats=()=>{const C=CL();if(!C){tell(MNO,1);return}PG.hold=Date.now()+9000;
    C.openCats({title:'เลือกหมวด',ph:1,can:own9,back:()=>openP({q:1,a:'g'}),top:[{t:MIXN,f:()=>{setG('mix',MIXN);openP({q:1});go(1,1)}}],pick:(x,g,name)=>{setG(g,name);put(x);const k=start(x,g,1);openP({q:1});if(k)tell(cut(x.t,60))},go:(g,name)=>{setG(g,name);openP({q:1});go(1,1)}},PG.g)};
- const playL=(v,c)=>{const x={s:'t',v,t:nameT(c),c:c||'',d:0};put(x);const k=start(x,PG.g,0);if(k&&free()){openP({q:1});tell('กำลังเปิด '+x.t)}};
+ const playL=(v,c)=>{const x={s:'t',v,t:nameT(c,v),c:c||'',d:0};put(x);const k=start(x,PG.g,0);if(k&&free()){openP({q:1});tell('กำลังเปิด '+x.t)}};
  /* l จาก linkOf: ลิงก์เต็มเปิดเลย ลิงก์สั้นให้เซิร์ฟเวอร์หาก่อนว่าชี้ไปคลิปไหน */
  const openL=l=>{try{if(!l||!own9())return;R.link++;if(l.v){playL(l.v,l.c);return}const C=CL(),id=++PG.n;if(!C){tell(MNO,1);return}tell('กำลังเปิด',1);PG.hold=Date.now()+9000;
    C.call({a:'link',u:l.u},9000).then(o=>{if(id!==PG.n||!own9()||!free())return;if(o&&o.ok===1&&TRE.test(String(o.v))){playL(o.v,CRE.test(String(o.c||''))?o.c:'');return}openP({q:1,a:'l'});tell(o&&(o.w==='bad'||o.w==='gone')?'ลิงก์นี้ไม่ใช่คลิป หรือคลิปถูกลบแล้ว':o&&(o.w==='slow'||o.w==='off')?C.msgOf(o.w):'เปิดลิงก์ไม่ได้ตอนนี้ ลองใหม่')}).catch(e=>bad('เปิดลิงก์สั้น',e))}catch(e){bad('เปิดลิงก์',e)}};
@@ -117,7 +119,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T(e('https://www.tiktok.com/@some.user_1/video/'+V+'?is_from_webapp=1',V,'some.user_1')&&e('ดูนี่ https://m.tiktok.com/@a/photo/'+V+' สนุก',V,'a')&&e('https://www.tiktok.com/player/v1/'+V,V,'')&&e('tiktok.com/@b/video/'+V,V,'b')&&e('https://m.tiktok.com/v/'+V+'.html',V,''),'อ่านลิงก์เต็มของ TikTok ผิด');
    T(e('https://vt.tiktok.com/ZSabc1234/','','','vt.tiktok.com/ZSabc1234')&&e('https://vm.tiktok.com/ZMabc1234','','','vm.tiktok.com/ZMabc1234')&&e('https://www.tiktok.com/t/ZTabc1234/','','','www.tiktok.com/t/ZTabc1234'),'อ่านลิงก์สั้นของ TikTok ผิด');
    T(linkOf('https://eviltiktok.com/@a/video/'+V)===null&&linkOf('https://tiktok.com.evil.com/@a/video/'+V)===null&&linkOf('https://www.tiktok.com/foryou')===null&&linkOf('https://www.tiktok.com/@a/video/12')===null&&linkOf('')===null&&linkOf(null)===null&&linkOf('https://youtu.be/dQw4w9WgXcQ')===null,'รับลิงก์ที่ไม่ใช่ TikTok');
-   T(nameT('abc.d')==='TikTok ของ abc.d'&&nameT('<b>')==='คลิป TikTok'&&nameT('')==='คลิป TikTok','ชื่อคลิปที่วางลิงก์ผิด');T(Object.keys(TEXT).every(k=>TEXT[k]&&TEXT[k].length<=60)&&rows().every(x=>x.t&&x.t.length<=80),'ข้อความของ TikTok ว่างหรือยาวเกิน');
+   T(nameT('abc.d')==='TikTok ของ abc.d'&&nameT('<b>')==='คลิป TikTok'&&nameT('')==='คลิป TikTok'&&nameT('','7324662138297994505')==='คลิป TikTok ม.ค. 2567'&&nameT('','123456789012345')==='คลิป TikTok','ชื่อคลิปที่วางลิงก์ผิด');T(Object.keys(TEXT).every(k=>TEXT[k]&&TEXT[k].length<=60)&&rows().every(x=>x.t&&x.t.length<=80),'ข้อความของ TikTok ว่างหรือยาวเกิน');
    T([TT322,H322].concat(NB322,GD322).every(t=>t&&t.length<=120&&!/undefined|NaN|ผู้พัฒนา/.test(t)),'ข้อความข่าวหรือคู่มือรอบ 322 ผิด')}catch(e){o.push('ตัวตรวจพัง '+e.message)}return o};
  const pgOk=()=>{const r=RD();return Array.isArray(PG.H)&&PG.H.length<=HMAX&&Number.isInteger(PG.i)&&PG.i>=-1&&(PG.H.length?PG.i<PG.H.length:PG.i===-1)&&Array.isArray(PG.Q)&&PG.Q.length<=60&&PG.H.concat(PG.Q).every(x=>x&&typeof x.t==='string'&&!!x.t&&(!r||r.vOk(x.v)))&&/^[a-z0-9]{2,5}$/.test(PG.g)&&!!PG.nm};
  const oneF=()=>{try{const L=document.querySelectorAll('iframe[src^="'+PURL+'"]');return L.length<=1&&Array.from(L).every(f=>f.getAttribute('tabindex')==='-1'&&!!f.getAttribute('title')&&!!f.closest('#carsong268'))}catch(e){return true}};

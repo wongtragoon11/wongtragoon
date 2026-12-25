@@ -266,7 +266,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const labOf=()=>RX.kd==='t'?'เครื่องเล่นเพลงในรถ จาก TikTok':BOXLAB;
  /* ความดังที่ตัวเล่นควรเป็นตอนนี้: เพลงในรถ = ระดับที่ตั้งไว้ เพลงของรถรอบตัว = ระดับที่ตั้งไว้ x ความดังตามระยะ ต่ำสุด 1 (ยังอยู่ในระยะ ไม่เงียบสนิท) (รอบ 269) */
  const volNow=()=>{const w=RX.w;return w&&w.out?Math.max(1,Math.min(CFG.v,Math.round(CFG.v*(+w.g||0)))):CFG.v};
- const volSet=()=>{try{if(!RX.p||!RX.rdy)return false;const v=volNow();RX.p.setVolume(v);if(typeof RX.p.isMuted==='function'&&RX.p.isMuted())RX.p.unMute();if(RX.vol!==v)RX.volT=Date.now();RX.vol=v;return true}catch(e){return false}};
+ const volSet=()=>{try{if(!RX.p||!RX.rdy)return false;const v=volNow();if(typeof RX.p.setOut==='function')RX.p.setOut(!!(RX.w&&RX.w.out));RX.p.setVolume(v);if(typeof RX.p.isMuted==='function'&&RX.p.isMuted())RX.p.unMute();if(RX.vol!==v)RX.volT=Date.now();RX.vol=v;return true}catch(e){return false}};
  const onRdy=()=>{try{RX.rdy=1;acc();volSet()}catch(e){bad('ตัวเล่นพร้อม',e)}};
  const onSt=e=>{try{const s=e&&Number.isInteger(e.data)?e.data:-9,now=Date.now(),prev=RX.st;RX.st=s;RX.stT=now;RX.stN++;
    if(s!==1&&prev===1)RX.gapT=now;
