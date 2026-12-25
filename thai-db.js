@@ -202,8 +202,9 @@ export function thaiReauth() {
 // รอบ 272 (ปุ่ม F1 เช็คปิง): เวลาไปกลับถึงเซิร์ฟเวอร์จริงหนึ่งครั้ง หน่วยมิลลิวินาที ใช้คำสั่ง ping เดิมที่เซิร์ฟเวอร์ตอบทันที ไม่อ่านและไม่เขียนฐานข้อมูล
 // ไม่ได้ต่ออยู่ = โยนข้อผิดพลาดขึ้นต้นว่า offline ไม่ตอบในเวลาที่กำหนด = ขึ้นต้นว่า timeout
 // รอบ 293: เกมบอกว่ารู้จักคำสั่งแก้ยอด บอกใหม่ทุกครั้งที่ต่อสาย เซิร์ฟเวอร์รุ่นเก่าไม่รู้จักคำสั่งนี้ ตอบว่าไม่รู้จัก ไม่มีผลอะไร
-function fixHi() { if (ST.fixCb && ST.up) rpc({ o: 'fx' }, 15000).catch(() => { }); }
-export function thaiFix(cb) { ST.fixCb = typeof cb === 'function' ? cb : null; fixHi(); }
+// v รุ่นของคำสั่งที่เกมรู้จัก: 2 = รู้จักจำนวนที่ควรมี c ของของใช้ร้านหยก (รอบ 314)
+function fixHi() { if (ST.fixCb && ST.up) rpc({ o: 'fx', v: ST.fixV || 1 }, 15000).catch(() => { }); }
+export function thaiFix(cb, v) { ST.fixCb = typeof cb === 'function' ? cb : null; ST.fixV = v === 2 ? 2 : 1; fixHi(); }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
