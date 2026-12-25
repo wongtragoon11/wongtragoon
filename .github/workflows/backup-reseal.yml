@@ -1,0 +1,121 @@
+# ใช้ครั้งเดียว อยู่ที่สาขานี้เท่านั้น ไม่เข้า main (รอบ 316 server/deploy/backup-reseal.sh)
+# ส่งสาขา reseal/seal-อะไรก็ได้ = ทำคู่ของไฟล์แนบเดิมที่ยังไม่มีคู่ ไม่ลบอะไร   reseal/check-อะไรก็ได้ = ตรวจจากที่เก็บจริง ไม่ลบอะไร
+# reseal/drop-อะไรก็ได้ = ตรวจครบทุกตัวก่อนแล้วลบของเดิม ลบแล้วเอาคืนไม่ได้ ทำเมื่อผู้บงการอนุญาตในแชตเท่านั้น
+name: ปิดผนึกไฟล์สำรองใหม่ (ใช้ครั้งเดียว)
+on:
+  push:
+    branches: ['reseal/**']
+permissions:
+  contents: read
+concurrency:
+  group: backup-reseal
+  cancel-in-progress: false
+jobs:
+  list:
+    if: ${{ startsWith(github.ref_name, 'reseal/seal') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      m: ${{ steps.l.outputs.m }}
+      n: ${{ steps.l.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - id: l
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash server/deploy/backup-reseal.sh list > "$RUNNER_TEMP/l"
+          cat "$RUNNER_TEMP/l" >> "$GITHUB_OUTPUT"; tail -n 1 "$RUNNER_TEMP/l"
+  seal:
+    needs: list
+    if: ${{ needs.list.outputs.n != '0' }}
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.list.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - name: เปิดของเดิม ปิดผนึกใหม่ เปิดกลับเทียบ
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+          ID: ${{ matrix.id }}
+          NAME: ${{ matrix.name }}
+        run: bash server/deploy/backup-reseal.sh seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}-v2
+          path: out
+          retention-days: ${{ matrix.days }}
+          compression-level: 0
+          if-no-files-found: error
+  check:
+    if: ${{ startsWith(github.ref_name, 'reseal/check') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - name: ตรวจจากที่เก็บจริง
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/backup-reseal.sh check
+  drop:
+    if: ${{ startsWith(github.ref_name, 'reseal/drop') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - name: ตรวจครบทุกตัวแล้วลบของเดิม
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/backup-reseal.sh drop
