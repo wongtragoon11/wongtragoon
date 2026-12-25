@@ -20,9 +20,10 @@
   "tools/cliplib.js",
   "tools/gate.js",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r323/t_clip323.js"
+  "tools/tests-r209/r323/t_clip323.js",
+  "tools/precheck.js"
  ],
- "t": 1798200354403,
+ "t": 1798200434722,
  "branch": "HEAD",
  "sha": "63c989c0e1f5"
 }
