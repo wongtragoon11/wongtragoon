@@ -8,7 +8,7 @@
    คัดลอกจากของเดิม (กฎเหล็กข้อ 10): ข่าวและคู่มือจาก clipLibSystem.js รอบ 323  ที่นั่ง ตัวเริ่มเพลง และตัวต่อเพลงเรียกของ radioSystem.js  หมวดและการค้นเรียกของคลังรอบ 323 ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const ORG='https://www.tiktok.com',PURL=ORG+'/player/v1/',PARM='?autoplay=1&loop=0&rel=0',TRE=/^\d{15,22}$/,CRE=/^[A-Za-z0-9._]{1,30}$/;
- const RDYMS=25000,DURMS=2500,VOLMS=4000,ERRMS=500,OFFMS=600000,MIX=['sh','hit','tt','sh','fun','hit'],HMAX=60,FMAX=5,MIXN='รวมคลิปฮิต',MIXG='all';/* ชื่อหมวดรวมของหน้านี้ ห้ามซ้ำกับหมวดในคลัง (CATS ของ server/src/clip-rules.js) เคยใช้ mix ซึ่งเป็นหมวด รวมเพลงยาว เล่นต่อเองจึงได้คลิปสั้นแทน (B323-07) */
+ const RDYMS=25000,DURMS=2500,VOLMS=4000,ERRMS=500,OFFMS=600000,MIX=['sh','hit','tt','sh','fun','hit'],HMAX=60,FMAX=5,MIXN='รวมคลิปฮิต',MIXG='all';/* MIXG ชื่อของหมวดรวมหลายหมวดในหน้านี้ ห้ามซ้ำกับหมวดจริงของคลัง (CATS ใน server/src/clip-rules.js) เดิมใช้ mix ซึ่งคือหมวด รวมเพลงยาว (B322-07) */
  const R={err:0,mk:0,load:0,msg:0,open:0,nx:0,pv:0,fail:0,link:0,lim:0};
  const bad=(w,e)=>{R.err++;MW.er('tiktok',w,e)};
  const tell=(t,f)=>{try{return MW.tell(t,f)}catch(e){return false}};
@@ -57,7 +57,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     n เลขคำสั่งล่าสุด (คำตอบที่มาช้าทิ้ง) row คลิปที่เปิดไม่ได้ติดกัน v on คลิปที่หน้านี้เปิดยังเล่นอยู่ rd เข้าหน้านี้จากเมนูเพลงในรถ (โลกที่ไม่มีโทรศัพท์) hold โทรศัพท์ยังเปิดอยู่ระหว่างรอผล ---------- */
  const PG={g:MIXG,nm:MIXN,Q:[],qn:'',H:[],i:-1,mi:0,off:{},n:0,row:0,dir:1,v:'',on:0,rd:0,hold:0};
  const MNO='คลังคลิปยังไม่พร้อม ลองใหม่อีกครั้ง',MSEAT='ต้องนั่งที่คนขับในรถของคุณก่อน';
- const free=()=>{try{return typeof mode==='undefined'||mode==='play'}catch(e){return true}};
+ /* ผู้เล่นยังอยู่ที่เดิม: เดินอยู่ หรือยังอยู่ในหน้าของ TikTok (ปิดช่องพิมพ์แล้วเกมกลับไปที่เมนูเดิม ไม่ใช่โหมดเดิน จึงห้ามดูแค่โหมดเดิน B322-05) เปิดเมนูอื่นไปแล้วคำตอบที่มาช้าทิ้ง */
+ const free=()=>{try{return typeof mode==='undefined'||mode==='play'||inPage()}catch(e){return true}};
  const isM=()=>{try{return typeof isMob!=='undefined'&&!!isMob}catch(e){return false}};
  const usable=x=>{const r=RD();return !!r&&r.okS(x)};
  const nextOf=async g=>{const C=CL();if(g===MIXG&&PG.Q.length)return PG.Q.shift();if(!C)return null;if(g!==MIXG){for(let k=0;k<8;k++){const x=await C.next(g,1);if(!x||usable(x))return x}return null}
@@ -79,7 +80,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const onPlay=(v,t,auto)=>{try{PG.row=0;const mine=v===PG.v;if(!mine&&!auto)PG.on=0;PG.v=v;const r=RD();if(r)put({s:r.kdOf(v),v,t:t||nameT('',v)})}catch(e){bad('จดคลิปที่ฟัง',e)}};
  /* ---------- หน้า TikTok ---------- */
  const live9=()=>{const r=RD();return !!(PG.on&&r&&(r.OW.pend||r.OW.on))};
- const setG=(g,nm)=>{PG.g=g;PG.nm=nm||MIXN;PG.Q=[]};
+ const setG=(g,nm)=>{PG.g=g;PG.nm=nm||MIXN;PG.Q=[];PG.H=PG.H.slice(0,PG.i+1)};/* ถอยหลังอยู่แล้วเลือกหมวดใหม่ คลิปถัดไปต้องเป็นของหมวดใหม่ ไม่ใช่คลิปเก่าที่ถอยผ่านมา (B322-06) */
  const busy=()=>{try{return (PG.hold===1&&mode==='input')||PG.hold>Date.now()}catch(e){return false}};/* โทรศัพท์ในเกมยังไม่ล็อกจอ ระหว่างพิมพ์และรอผลของหน้านี้ */
  const cats=()=>{const C=CL();if(!C){tell(MNO,1);return}PG.hold=Date.now()+9000;
    C.openCats({title:'เลือกหมวด',ph:1,can:own9,back:()=>openP({q:1,a:'g'}),top:[{t:MIXN,f:()=>{setG(MIXG,MIXN);openP({q:1});go(1,1)}}],pick:(x,g,name)=>{setG(g,name);put(x);const k=start(x,g,1);openP({q:1});if(k)tell(cut(x.t,60))},go:(g,name)=>{setG(g,name);openP({q:1});go(1,1)}},PG.g)};
@@ -107,7 +108,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ข่าวและคู่มือ (คัดลอกแบบรอบ 323) ---------- */
  const TT322='TikTok ในรถ และเสียงใหม่ รอบ 322',H322='รอบ 322: เปิด TikTok ในรถจากโทรศัพท์ และเสียงรถไฟฟ้าของจริง';
  const NB322=['นั่งที่คนขับในรถของคุณ เปิดโทรศัพท์ กด C แล้วเลือก TikTok คลิปเล่นทันที','กด Enter ที่ คลิปถัดไป ไปเรื่อยๆ หรือกดลูกศรขวา ลูกศรซ้ายถอยกลับ','คลิปจบแล้วเล่นคลิปต่อไปให้เอง มีทั้งคลิปสั้น เพลงเต็มเพลง ตลก และเรื่องผี','คนในรถได้ยินคลิปเดียวกัน คนที่ยืนข้างรถก็ได้ยิน ดังเบาตามระยะ','เจอคลิปดีใน TikTok กดคัดลอกลิงก์ แล้ววางในเกม คลิปนั้นเข้าคลังให้ทุกคนฟังด้วย','รถไฟฟ้ามีเสียงของจริง ได้ยินรถเข้าสถานี เสียงเตือนก่อนประตูปิด และตอนรถออก คนข้างในกับคนข้างนอกได้ยินคนละแบบ','ประตูร้านสะดวกซื้อ กริ่งหน้าร้าน และไฟเลี้ยวรถ เปลี่ยนเป็นเสียงใหม่','ประกาศโดย รักษ์ขนม'];
- const GD322=['ขึ้นรถของคุณ นั่งที่คนขับ เปิดโทรศัพท์ แล้วเลือก TikTok','คลิปถัดไป คลิปก่อนหน้า อยู่บนสุด กดซ้ำได้เรื่อยๆ','คอมพิวเตอร์กดลูกศรขวาไปคลิปถัดไป ลูกศรซ้ายถอยกลับ ในหน้า TikTok','ค้นหา พิมพ์ชื่อเพลงหรือชื่อคลิป ไม่มีในคลังเกมหาข้างนอกให้','เลือกหมวด มีคลิปสั้น เพลงฮิต ลูกทุ่ง ตลก เรื่องผี และอีกหลายหมวด','วางลิงก์ ในแอป TikTok กดแชร์ เลือกคัดลอกลิงก์ แล้ววางในช่องของเกม','ปรับเสียงและอื่นๆ เปิดเมนูเพลงในรถ เบาลง ดังขึ้น แจ้งคลิปไม่เหมาะ','ปิดเมนูแล้วคลิปยังเล่นต่อ ขับรถไปฟังไปได้','คลิปส่วนใหญ่ในคลังมาจาก YouTube คลิปของ TikTok มาจากลิงก์ที่ผู้เล่นวาง','ผู้โดยสารได้ยินคลิปเดียวกัน แต่คนขับเป็นคนเลือก','ปิด TikTok เลือก หยุดเล่น'];
+ const GD322=['ขึ้นรถของคุณ นั่งที่คนขับ เปิดโทรศัพท์ แล้วเลือก TikTok','คลิปถัดไป คลิปก่อนหน้า อยู่บนสุด กดซ้ำได้เรื่อยๆ','คอมพิวเตอร์กดลูกศรขวาไปคลิปถัดไป ลูกศรซ้ายถอยกลับ ในหน้า TikTok','ค้นหา พิมพ์ชื่อเพลงหรือชื่อคลิป ไม่มีในคลังเกมหาข้างนอกให้','เลือกหมวด มีคลิปสั้น เพลงฮิต ลูกทุ่ง ตลก เรื่องผี และอีกหลายหมวด','วางลิงก์ ในแอป TikTok กดแชร์ เลือกคัดลอกลิงก์ แล้ววางในช่องของเกม','ปรับเสียงและอื่นๆ เปิดเมนูเพลงในรถ เบาลง ดังขึ้น แจ้งคลิปไม่เหมาะ','ปิดเมนูแล้วคลิปยังเล่นต่อ ขับรถไปฟังไปได้','คลิปส่วนใหญ่ในคลังมาจาก YouTube คลิปของ TikTok มาจากลิงก์ที่ผู้เล่นวาง','ผู้โดยสารได้ยินคลิปเดียวกัน แต่คนขับเป็นคนเลือก','คนข้างรถได้ยินดังเบาตามระยะ เครื่อง iPhone และ iPad ได้ยินเฉพาะตอนนั่งในรถ','ปิด TikTok เลือก หยุดเล่น'];
  const old=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<322},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),nGet=()=>NEWS.find(n=>n&&n.gd==='r322'),nTop=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old(n)?n.id:0));
  const nPut=()=>{if(!rdy())return 0;newsFix();const o=nGet(),mx=nTop(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-25',c:[C_SYS],gd:'r322',h:H322,b:NB322.slice()});return 1};
  const gOpen=()=>menu('คู่มือ '+TT322,GD322.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'ttguide',ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
