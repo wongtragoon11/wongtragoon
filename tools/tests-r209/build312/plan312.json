@@ -1,0 +1,162 @@
+{
+"r_jgrga_1": {
+"kind": "other",
+"as": "เสียงเรียกเข้า กระดิ่งโทรศัพท์บ้าน",
+"want": "Telephone|Ringtone"
+},
+"r_jgrgb_1": {
+"kind": "music",
+"as": "เสียงเรียกเข้า พิณสวรรค์",
+"want": "Harp|Zither|Plucked"
+},
+"r_jgrgc_1": {
+"kind": "music",
+"as": "เสียงเรียกเข้า ระฆังเทศกาล",
+"want": "Jingle|Bell|Tambourine"
+},
+"r_jghna_1": {
+"kind": "motor",
+"as": "แตรรถ แตรลูกยาง",
+"want": "horn|Toot|Honk"
+},
+"r_jghnb_1": {
+"kind": "motor",
+"as": "แตรรถ แตรเรือ",
+"want": "Foghorn|horn|Boat|Ship"
+},
+"r_jghnc_1": {
+"kind": "motor",
+"as": "แตรรถ หวูดรถไฟ",
+"want": "Train|whistle|horn"
+},
+"r_jgema_1": {
+"kind": "item",
+"as": "ท่าทาง ปรบมือ",
+"want": "Clapping|Hands|Applause"
+},
+"r_jgemb_1": {
+"kind": "voice",
+"as": "ท่าทาง โห่ดีใจ",
+"want": "Cheer|Whoop|Shout|Yell"
+},
+"r_jgemc_1": {
+"kind": "music",
+"as": "ท่าทาง รัวกลองลุ้น",
+"want": "Drum|Snare|Cymbal"
+},
+"r_jgemd_1": {
+"kind": "music",
+"as": "ท่าทาง ตีกลองรับมุก แล้วเงียบจนได้ยินจิ้งหรีด",
+"want": "Drum|Snare|Rimshot|Cricket"
+},
+"r_jgeme_1": {
+"kind": "music",
+"as": "ท่าทาง เป่าแตรแต่นแต๊น",
+"want": "Brass|Trumpet|Music"
+},
+"r_jgfta_1": {
+"kind": "other",
+"as": "เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 1",
+"want": "bell|Jingle|Tambourine"
+},
+"r_jgfta_2": {
+"kind": "other",
+"as": "เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 2",
+"want": "bell|Jingle|Tambourine"
+},
+"r_jgfta_3": {
+"kind": "other",
+"as": "เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 3",
+"want": "bell|Jingle|Tambourine"
+},
+"r_jgftb_1": {
+"kind": "music",
+"as": "เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 1",
+"want": "Glockenspiel|Marimba|Ding|bell|Chime"
+},
+"r_jgftb_2": {
+"kind": "music",
+"as": "เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 2",
+"want": "Glockenspiel|Marimba|Ding|bell|Chime"
+},
+"r_jgftb_3": {
+"kind": "music",
+"as": "เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 3",
+"want": "Glockenspiel|Marimba|Ding|bell|Chime"
+},
+"r_jgftb_4": {
+"kind": "music",
+"as": "เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 4",
+"want": "Glockenspiel|Marimba|Ding|bell|Chime"
+},
+"r_jgftb_5": {
+"kind": "music",
+"as": "เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 5",
+"want": "Glockenspiel|Marimba|Ding|bell|Chime"
+},
+"r_jgftc_1": {
+"kind": "swing",
+"as": "เสียงก้าวเท้าเสริม สายลม แบบ 1",
+"want": "Whoosh|Swoosh|Whip|Arrow"
+},
+"r_jgftc_2": {
+"kind": "swing",
+"as": "เสียงก้าวเท้าเสริม สายลม แบบ 2",
+"want": "Whoosh|Swoosh|Whip|Arrow"
+},
+"r_jgftc_3": {
+"kind": "swing",
+"as": "เสียงก้าวเท้าเสริม สายลม แบบ 3",
+"want": "Whoosh|Swoosh|Whip|Arrow"
+},
+"r_jgswa_1": {
+"kind": "voice",
+"as": "เสียงเหาะ มังกรคำรามตอนขึ้นฟ้า",
+"want": "Roar|Growl"
+},
+"r_jgswa_2": {
+"kind": "voice",
+"as": "เสียงเหาะ มังกรคำรามเบาระหว่างบิน แบบ 1",
+"want": "Roar|Growl"
+},
+"r_jgswa_3": {
+"kind": "voice",
+"as": "เสียงเหาะ มังกรคำรามเบาระหว่างบิน แบบ 2",
+"want": "Roar|Growl"
+},
+"r_jgswb_1": {
+"kind": "other",
+"as": "เสียงเหาะ ฟ้าผ่าตอนขึ้นฟ้า",
+"want": "Thunder|Explosion"
+},
+"r_jgswb_2": {
+"kind": "amb",
+"as": "เสียงเหาะ ลมพายุระหว่างบิน แบบ 1",
+"want": "Wind|Waves|Ocean"
+},
+"r_jgswb_3": {
+"kind": "amb",
+"as": "เสียงเหาะ ลมพายุระหว่างบิน แบบ 2",
+"want": "Wind|Waves|Ocean"
+},
+"r_jgmpa_1": {
+"kind": "item",
+"as": "แผนที่สมบัติ คลี่แผนที่กระดาษ",
+"want": "Crumpl|Tear|Crunch|Paper|Crush"
+},
+"r_jgmpb_1": {
+"kind": "music",
+"as": "แผนที่สมบัติ เสียงนำทางไปหีบ",
+"want": "chime|Glocken|bell"
+},
+"r_jgmpc_1": {
+"kind": "music",
+"as": "แผนที่สมบัติ ได้ของในหีบ",
+"want": "Harp|Zither|Harpsichord|Keyboard"
+},
+"r_jgpla_1": {
+"kind": "item",
+"as": "ป้ายทะเบียน ขันน็อตติดป้าย",
+"want": "Ratchet|Tools|Pulley|Mechan"
+}
+}

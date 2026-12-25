@@ -10,11 +10,11 @@
 # ตัวกันรันซ้ำ: ทุกโหมดหยุดทันทีถ้ากฎเขียนบน Firebase ปิดหมดแล้ว (แปลว่าย้ายไปแล้ว) เพราะการย้ายซ้ำจะเอาข้อมูลเก่าของ Firebase ไปทับข้อมูลใหม่ของเซิร์ฟเวอร์ไทย และโหมดเตรียมจะไปหยุดบริการที่ผู้เล่นใช้อยู่
 # ผิดพลาดก่อนขั้น 8 สำเร็จ: บริการเซิร์ฟเวอร์ไทยยังหยุดอยู่ ผู้เล่นรออยู่ที่หน้าเข้าสู่ระบบ ข้อมูลบน Firebase ครบและยังเขียนได้ แก้แล้วสั่งโหมด live ซ้ำได้ (ทุกขั้นเริ่มใหม่จากต้น) หรือลงเกมรุ่นก่อนกลับ (ห้ามเปิดบริการด้วยฐานข้อมูลช่วงทดลอง)
 # ห้ามให้การส่งเข้า main ครั้งเดียวกันไปปลุกงานอื่นในกลุ่มคิว deploy-thai (กลุ่มนี้รอได้ทีละงาน งานที่มาทีหลังจะยกเลิกงานที่รออยู่): ก่อนส่งต้องปิดงานอื่นของกลุ่มไว้ก่อน
-# ต้องมี FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_HOST และกุญแจที่ door-ssh.sh key เตรียมไว้  ห้ามพิมพ์ชื่อไฟล์ลูก รหัสบัญชี หรือค่าใดๆ บันทึกของคลังสาธารณะเปิดอ่านได้ทุกคน
+# ต้องมี FIREBASE_DB_SECRET TH_SSH_HOST และกุญแจที่ door-ssh.sh key เตรียมไว้  ห้ามพิมพ์ชื่อไฟล์ลูก รหัสบัญชี หรือค่าใดๆ บันทึกของคลังสาธารณะเปิดอ่านได้ทุกคน
 set -euo pipefail
 MODE="${MODE:-rehearse}"; case "$MODE" in rehearse|prep|live) ;; *) echo "::error::MODE ต้องเป็น rehearse prep หรือ live"; exit 1;; esac
-: "${FIREBASE_DB_SECRET:?}" "${BACKUP_PASSWORD:?}" "${TH_SSH_HOST:?}"
-echo "::add-mask::${FIREBASE_DB_SECRET}"; echo "::add-mask::${BACKUP_PASSWORD}"
+: "${FIREBASE_DB_SECRET:?}" "${TH_SSH_HOST:?}"
+echo "::add-mask::${FIREBASE_DB_SECRET}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"; OUT="${OUT:-out}"; mkdir -p "$OUT"
 DB_URL="${DB_URL:-https://wongtragoon-6123-default-rtdb.firebaseio.com}"; PUB="${TH_PUBLIC_URL:-}"; SITE="${SITE_URL:-https://wongtragoon11.github.io/wongtragoon/}"
 WAIT_SITE="${WAIT_SITE:-900}"; WAIT_OLD="${WAIT_OLD:-360}"
@@ -109,8 +109,8 @@ swap swap "$SHA" "$ROWS"; SWAPPED=1
 if [ -n "$PUB" ]; then ok=0; for _ in $(seq 1 30); do if curl -fsS --max-time 8 "$PUB/status" 2>/dev/null | grep -q '"ok":true'; then ok=1; break; fi; sleep 2; done; [ "$ok" = 1 ] || { echo "::error::บริการเปิดแล้วแต่ที่อยู่สาธารณะยังไม่ตอบ"; exit 1; }; fi
 say "ขั้น 8 สลับไฟล์และเปิดบริการแล้ว ผู้เล่นเข้าเกมได้ รวมเวลาตั้งแต่เริ่ม $(( $(date +%s) - T00 )) วินาที"
 node --no-warnings "$HERE/fb-writes.js" close "$WORK/rules-before.json"
-openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSWORD -in "$WORK/rules-before.json" -out "$OUT/firebase-rules-before-close.json.enc"
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$OUT/firebase-rules-before-close.json.enc" | cmp -s - "$WORK/rules-before.json" || { echo "::error::เก็บกฎเดิมแบบเข้ารหัสแล้วเปิดกลับมาไม่ตรง"; exit 1; }
+bash "$HERE/backup-seal.sh" enc "$WORK/rules-before.json" "$OUT/firebase-rules-before-close.json.v2.enc"
+bash "$HERE/backup-seal.sh" dec "$OUT/firebase-rules-before-close.json.v2.enc" - | cmp -s - "$WORK/rules-before.json" || { echo "::error::เก็บกฎเดิมแบบเข้ารหัสแล้วเปิดกลับมาไม่ตรง"; exit 1; }
 say "ขั้น 9 ปิดการเขียนที่ Firebase แล้ว เก็บกฎเดิมไว้ในไฟล์แนบของรอบนี้"
 OUT="$OUT" GITHUB_OUTPUT=/dev/null bash "$HERE/backup-offsite.sh"
 say "ขั้น 10 สำรองฐานข้อมูลใหม่ออกนอกเครื่องแล้ว ย้ายเสร็จ ใช้เวลารวม $(( $(date +%s) - T00 )) วินาที"

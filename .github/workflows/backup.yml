@@ -20,18 +20,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools
+          sparse-checkout: |
+            tools
+            server/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัว ขั้นถัดไปใช้กุญแจของไฟล์สำรองที่คิดไว้แล้ว (รอบ 316 server/deploy/backup-seal.sh)
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - id: b
         name: สำรองและเข้ารหัส
         env:
           FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
-          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: bash tools/backup.sh
       - name: เก็บไฟล์สำรอง 30 วัน
         if: ${{ always() && steps.b.outputs.name != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.b.outputs.name }}
-          path: out/*.enc
+          path: out/*.v2.enc
           retention-days: 30
           if-no-files-found: error
