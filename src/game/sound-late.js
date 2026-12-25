@@ -8,12 +8,14 @@
 try{(()=>{const N='ชุดเสียง',F={up:Date.now(),told:0,err:0};window.__SL325=F;
  const AU=()=>window.__AUDIO||{},X9=()=>window.__SFXX189||{},X8=()=>window.__SFXX||{},PK=()=>window.__PK325||{G:[]},dead=q=>q.ok||q.bad>=3||q.nf>=5;let lastG=Date.now(),wakeT=0;
  const wk=()=>{const n=Date.now();if(n-lastG>8000)wakeT=n;lastG=n;return n};
- /* ชื่อเสียงตัวแรกกับลูปตัวแรกของแต่ละชุด มีครบ = เกมผูกชุดนั้นแล้ว */
- const S9={},nm=i=>S9[i]||(S9[i]=(()=>{const M=X9().man||{},e=(M.e||[]).find(a=>a[1]===i),b=Object.values(M.beds||{}).find(a=>a[1]===i);return [e&&e[0],b&&b[0]].filter(Boolean)})());
- const loose=()=>{const K=AU().KN;if(!K||!K.pack)return [];return PK().G.filter(q=>q.ok&&(q.X===X8()?!!(X8().buf&&X8().buf[q.i]&&X8().buf[q.i].byteLength>0):nm(q.i).some(n=>!K.url[n])))};
- /* ชุดที่คัดไว้ในรายการเสียงต้องมีไฟล์ครบทุกไฟล์ที่มาแล้ว ตามลำดับเดียวกัน ทั้งสองตาราง */
- const thin=()=>{const M=X9().man,A=AU(),K=A.KN;if(!M||!M.cur||!K||!K.pack||!A.rs)return [];return Object.keys(M.cur).filter(k=>{const W=M.cur[k].filter(n=>K.url[n]);if(!W.length)return false;const R=A.rs(k),Q=A.knExp(k);return R.length!==W.length||Q.length!==W.length||W.some((n,i)=>R[i]!==n||Q[i]!==n)})};
- grd({id:'snl_pack',n:N,chk:()=>{const L=loose();return L.length?L[0].p.f+' มาแล้วแต่เกมยังไม่ผูก':''},fix:()=>loose().forEach(q=>{if(q.X.onPack)q.X.onPack(q.i)})});
+ /* ชื่อเสียงและลูปทุกตัวของชุดประจำแต่ละชุด มีที่อยู่ไฟล์ครบ = เกมผูกชุดนั้นแล้ว */
+ const S9={},nm=i=>S9[i]||(S9[i]=(()=>{const M=X9().man||{};return (M.e||[]).filter(a=>a[1]===i).concat(Object.values(M.beds||{}).filter(a=>a[1]===i)).map(a=>a[0])})());
+ const loose=()=>{const K=AU().KN;if(!K||!K.pack)return [];const x8=Object.keys(EXT188.has).some(n=>!K.url[n]);return PK().G.filter(q=>q.ok&&(q.X===X8()?x8||!!(X8().buf&&X8().buf[q.i]&&X8().buf[q.i].byteLength>0):nm(q.i).some(n=>!K.url[n])))};
+ /* ผูกใหม่: ชุดประจำมีเนื้อไฟล์อยู่แล้ว ชุดเสริมคืนเนื้อไฟล์ไปแล้ว อ่านจากที่เก็บในเครื่องใหม่ */
+ const tie=()=>{loose().forEach(q=>{if(q.X===X9()||(X8().buf&&X8().buf[q.i]&&X8().buf[q.i].byteLength>0)){if(q.X.onPack)q.X.onPack(q.i)}else{q.ok=0;q.c=0;q.at=0;q.k=0}});PK().go()};
+ /* ชุดที่คัดไว้ในรายการเสียงต้องมีไฟล์ครบทุกไฟล์ที่มาแล้ว ตามลำดับเดียวกัน ทั้งสองตาราง ชุดของการต่อสู้มีตัวกันของรอบ 297 ดูอยู่แล้ว (เรื่องเดียวกันมีตัวซ่อมตัวเดียว) ที่อยู่ไฟล์หายเป็นเรื่องของตัวกันข้อแรก */
+ const thin=()=>{const M=X9().man,A=AU(),K=A.KN;if(!M||!M.cur||!K||!K.pack||!A.rs||loose().length)return [];const FM=(window.__FS297&&window.__FS297.M)||{};return Object.keys(M.cur).filter(k=>{if(FM[k])return false;const W=M.cur[k].filter(n=>K.url[n]);if(!W.length)return false;const R=A.rs(k),Q=A.knExp(k);return R.length!==W.length||Q.length!==W.length||W.some((n,i)=>R[i]!==n||Q[i]!==n)})};
+ grd({id:'snl_pack',n:N,chk:()=>{const L=loose();return L.length?L[0].p.f+' มาแล้วแต่เกมยังไม่ผูก':''},fix:tie});
  grd({id:'snl_go',n:N,chk:()=>{const n=wk(),P=PK(),L=P.G.filter(q=>!dead(q));if(!L.length)return '';if(!P.bz)return 'ตัวโหลดหยุดทั้งที่ยังขาด '+L[0].p.f;return P.nx&&n-Math.max(P.nx,wakeT)>90000?'ตัวโหลดไม่ตื่นมาลองใหม่':''},fix:()=>{const P=PK();if(P.bz){if(P.wake)P.wake()}else P.go()}});
  grd({id:'snl_tab',n:N,chk:()=>{const L=thin();return L.length?'ตารางเสียงไม่ครบ '+L.length+' ชุด เช่น '+L[0]:''},fix:()=>AU().sndAgain()});
  CHK.push(()=>{const o=[];try{const L=PK().G.filter(q=>!q.ok&&(q.i===0||q.X===X8()));if(L.length&&Date.now()-F.up>600000&&HOOK.sndWait())o.push(N+': ขาด '+L.map(q=>q.p.f).join(' ')+' เกิน 10 นาที '+L[0].m);const T=AU().KN&&AU().KN.late;if((T&&T.err)||F.err||PK().err)o.push(N+': ผิดพลาด '+((T&&T.last)||PK().last||'ตัวบอกผู้เล่น'))}catch(e){o.push(N+': ตัวตรวจพัง '+(e&&e.message))}return o});

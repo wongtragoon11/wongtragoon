@@ -291,7 +291,7 @@
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
-| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 108K | ดึงไฟล์ src/modern/systems/radioSystem.js |
+| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 109K | ดึงไฟล์ src/modern/systems/radioSystem.js |
 | 002748 | src/modern/systems/clipLibSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/clipLibSystem.js |
 | 002749 | src/modern/systems/tiktokSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/tiktokSystem.js |
 | 002750 | audio-engine.js | 4324 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
@@ -322,7 +322,7 @@
 | 003040 | jade-gear.js | 6 | 29K | รอบ 312 ของแต่งร้านหยก: เสียงเรียกเข้า แตรรถ ท่าทางพิเศษ ป้ายทะเบียน เสียงก้าว เสียงเหาะ ขลุ่ยไผ่ พิณกู่เจิง แผนที่สมบัติ / HOOK.jg |
 | 003050 | combat-system.js | 1895 | 5K | รอบ 317: เลือดผู้เล่นใหญ่ขึ้นตามขั้น ตัวเลขที่โดนใหญ่เท่าพลังโจมตี ตัวกัน ตัวซ่อม ข่าว และคู่มือ / window.__HP317 |
 | 003060 | friend-system.js | 8 | 19K | รอบ 318: ส่องกล้องดูเพื่อน / window.__CM318 HOOK.cam318 HOOK.camL |
-| 003070 | sound-late.js | 5 | 5K | รอบ 325: ชุดเสียงที่มาหลังเกมเริ่ม ตัวกัน ตัวซ่อม ข่าว และคู่มือ / window.__SL325 |
+| 003070 | sound-late.js | 5 | 6K | รอบ 325: ชุดเสียงที่มาหลังเกมเริ่ม ตัวกัน ตัวซ่อม ข่าว และคู่มือ / window.__SL325 |
 | 003130 | combat-system.js | 1918 | 2K | รอบ 320: เลขป้องกันหลักเดียวกับโจมตี เลือดและสูตรของศิษย์ ผู้อาวุโส สัตว์อสูร ตัวกันและตัวซ่อม / window.__DF320 |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
