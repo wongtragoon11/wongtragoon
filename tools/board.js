@@ -117,12 +117,17 @@ function brief(B, all) {
 }
 // เรียกจาก precheck.js และ gate-cloud.js: ไม่มีเน็ตหรือกระดานเสีย ห้ามขวางงาน และไม่ทำบนเครื่องของ GitHub
 function auto() { if (process.env.GITHUB_ACTIONS || process.env.IPO_NOBOARD) return []; try { if (!pull({ timeout: 12000 })) return []; const L = brief(read()); mine(); return L; } catch (e) { return []; } }
+// รอบ 336 (B336-02): บอกว่า precheck ผ่าน ต้องผ่านจริง และไม่มีไฟล์ของงานถูกแก้หลังผ่าน ผลจดโดย precheck.js เอง   คืนเหตุที่ห้ามส่ง หรือค่าว่าง
+const preF = () => path.resolve(REPO, tryGit(['rev-parse', '--git-dir']) || '.git', 'ipo-precheck.json');
+function preSave(ok) { fs.writeFileSync(preF(), JSON.stringify({ ok: !!ok, t: Date.now() })); }
+function preBad(t) { if (!/(precheck|ตัวเช็คเร็ว|ตรวจเร็ว)[^/]{0,40}ผ่าน/i.test(t) || /(precheck|ตัวเช็คเร็ว|ตรวจเร็ว)[^/]{0,40}(ไม่|ยังไม่|ถ้า|ต้อง|ให้)\s*ผ่าน/i.test(t)) return ''; const j = readJ(preF()); if (!j) return 'ยังไม่ได้รัน node tools/precheck.js ในสำเนานี้'; if (!j.ok) return 'precheck ครั้งล่าสุดไม่ผ่าน';
+  const f = files().find(x => { try { return fs.statSync(path.join(REPO, x)).mtimeMs > j.t; } catch (e) { return false; } }); return f ? 'แก้ ' + f + ' หลัง precheck ผ่าน รันใหม่ก่อน' : ''; }
 if (require.main === module) {
   const [c, a, b] = process.argv.slice(2), r = who(), bad = m => { console.log('ไม่สำเร็จ: ' + m); process.exit(1); };
   const clean = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) bad('ไม่มีข้อความ'); if (t.length > 700) bad('ข้อความยาวเกิน 700 ตัวอักษร'); if (BADTXT.some(x => x.test(t))) bad('ข้อความมีอีเมล รหัส หรือกุญแจ คลังนี้เปิดสาธารณะ ห้ามเขียน'); return t; };
   if (c === 'doing') { const t = clean(a); if (!mine({ doing: t, state: 'on' })) bad('เขียนกระดานไม่ได้'); console.log('บอกทุกแชตแล้วว่ารอบ ' + r + ' ทำ ' + t); }
   // ชื่อไฟล์ของข้อความคือเวลาเป็นมิลลิวินาทีกับเลขรอบ ฝากสองข้อความในมิลลิวินาทีเดียวกัน ข้อความหลังเคยทับข้อความแรก (B283-08) ชื่อซ้ำจึงต่อเลขท้าย
-  else if (c === 'say') { const to = a === 'all' ? 'all' : /^\d{3}$/.test(a || '') ? a : bad('บอกรอบของผู้รับเป็นเลข 3 หลัก หรือ all'), t = clean(b), at = Date.now(); if (!write('ข้อความจากรอบ ' + r, d => { let f, k = 0; while (fs.existsSync(path.join(d, f = 'msgs/' + at + '-' + r + (k ? '-' + k : '') + '.json'))) { const o = readJ(path.join(d, f)); if (o && o.text === t && o.to === to) return false; /* ครั้งก่อนส่งถึงแล้วแต่ไม่ได้คำตอบ ไม่ฝากซ้ำ */ k++; } put(d, f, { t: at, from: r, to, text: t }); })) bad('เขียนกระดานไม่ได้'); console.log('ฝากข้อความถึง ' + (to === 'all' ? 'ทุกแชต' : 'รอบ ' + to) + ' แล้ว จะเห็นตอนเขารันเครื่องมือครั้งถัดไป'); }
+  else if (c === 'say') { const to = a === 'all' ? 'all' : /^\d{3}$/.test(a || '') ? a : bad('บอกรอบของผู้รับเป็นเลข 3 หลัก หรือ all'), t = clean(b), at = Date.now(), pb = preBad(t); if (pb) bad('ห้ามบอกว่า precheck ผ่าน: ' + pb); if (!write('ข้อความจากรอบ ' + r, d => { let f, k = 0; while (fs.existsSync(path.join(d, f = 'msgs/' + at + '-' + r + (k ? '-' + k : '') + '.json'))) { const o = readJ(path.join(d, f)); if (o && o.text === t && o.to === to) return false; /* ครั้งก่อนส่งถึงแล้วแต่ไม่ได้คำตอบ ไม่ฝากซ้ำ */ k++; } put(d, f, { t: at, from: r, to, text: t }); })) bad('เขียนกระดานไม่ได้'); console.log('ฝากข้อความถึง ' + (to === 'all' ? 'ทุกแชต' : 'รอบ ' + to) + ' แล้ว จะเห็นตอนเขารันเครื่องมือครั้งถัดไป'); }
   else if (c === 'help') {
     pull(); const B = read(), a = process.argv[3] || (line9(B).find(x => x.r !== r) || {}).r; if (!/^\d{3}$/.test(a || '')) bad('ใส่เลขรอบของแชตที่จะช่วยดู'); const C = B.chats[a]; if (!C) bad('ไม่มีรอบ ' + a + ' บนกระดาน'); const br = C.branch || 'round' + a; tryGit(['fetch', '-q', 'origin', 'main', '+refs/heads/' + br + ':refs/remotes/origin/' + br]);
     const L = (tryGit(['diff', '--stat=110', 'origin/main...origin/' + br, '--', '.', ':!index.html', ':!src/game/REGIONS.md', ':!src/game/build-state.json']) || '').split('\n'); console.log('รอบ ' + a + ' ' + (C.doing || '') + '\n' + (L[0] ? L.slice(0, 40).join('\n') : 'ยังไม่ส่งงานขึ้น GitHub หรือไม่มีไฟล์ต่างจาก main') + '\nดูทีละไฟล์: git diff origin/main...origin/' + br + ' -- ชื่อไฟล์\nสิ่งที่ต้องจับผิด: ค่าว่างหรือ NaN กดรัว เซฟเก่า ข้อความที่ชุดทดสอบเก่ารออยู่ ไฟล์ที่ชนกับงานเรา ข้อตรวจและตัวซ่อมที่ขาด ข้อห้ามในทะเบียนบั๊ก\nเจอแล้วสั่ง node tools/board.js say ' + a + ' "เจออะไร ไฟล์ไหน บรรทัดไหน"');
@@ -154,4 +159,4 @@ if (require.main === module) {
   }
   else bad('ไม่รู้จักคำสั่ง ' + c);
 }
-module.exports = { auto, read, pull, brief, fails, tried, who, rank, ahead, frozen, BADTXT };
+module.exports = { preSave, preBad, auto, read, pull, brief, fails, tried, who, rank, ahead, frozen, BADTXT };

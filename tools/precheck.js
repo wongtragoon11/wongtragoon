@@ -487,4 +487,6 @@ if (!process.env.IPO_PRE8) {
 // รอบ 331 (B331-04): ตัวซ่อมของทุกระบบห้ามกลับไปทำรวดเดียวทุก 3 วินาที โทรศัพท์ช้าค้างครั้งละเกือบ 0.3 วินาที และเวลาในรอบต้องใช้นาฬิกาที่เดินหน้าอย่างเดียว
 { const C = rd('src/game/game-core.js'), G = rd('src/game/security-guard.js'); ok('ตัวซ่อมทำทีละส่วนตามเวลาที่ผ่านไปจริง ไม่ทำรวดเดียว (B331-04)', /WDT\.part\(list\(\),WDT,\(p-WDT\.t0\)\/2500,out\)/.test(C) && /try\{watchdog\(1\)\}/.test(C) && /if\(one===1\)return fx;/.test(G) && !/setInterval\([^\n]{0,400}watchdog\(\)/.test(C)); }
 console.log(bad.length ? '\nไม่ผ่าน ' + bad.length + ' ข้อ ห้ามรันด่านเต็มและห้ามลงเว็บ\n' + bad.map(b => '  ' + b).join('\n') : '\nผ่านทุกข้อ');
+// รอบ 336 (B336-02): จดผลจริงไว้ให้กระดานกลางเทียบ บอกแชตอื่นว่า precheck ผ่านไม่ได้ถ้าไม่ได้ผ่านจริง
+try { require('./board').preSave(!bad.length); } catch (e) { }
 process.exit(bad.length ? 1 : 0);

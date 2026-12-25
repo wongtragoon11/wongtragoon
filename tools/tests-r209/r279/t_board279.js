@@ -25,6 +25,10 @@ let ok = 0, bad = 0; const T = (n, c, i) => { c ? ok++ : bad++; console.log((c ?
     b = run('903'); const h = [1, 2, 3, 4].map(i => b.out.split('มิลลิวินาทีเดียวกัน' + i).length - 1); T('ข1ก ฝากสี่ข้อความในมิลลิวินาทีเดียวกัน ถึงครบทุกข้อความ ข้อความละครั้งเดียว', Q.every(x => x.code === 0) && h.join() === '1,1,1,1', { h, q: Q.filter(x => x.code) }); run('902'); run('901'); }
   run('903', 'say', '901', 'ถึงเก้าศูนย์หนึ่งคนเดียว'); a = run('901'); b = run('902'); const a2 = run('901');
   T('ข2 ข้อความถึงแชตเดียว แชตอื่นไม่เห็น แสดงครั้งเดียว แล้วบอกว่ามีข้อความเดิมอ่านซ้ำได้', /ถึงเก้าศูนย์หนึ่งคนเดียว/.test(a.out) && !/ถึงเก้าศูนย์หนึ่งคนเดียว/.test(b.out) && !/ถึงเก้าศูนย์หนึ่งคนเดียว/.test(a2.out) && /อ่านซ้ำด้วย/.test(a2.out) && /ถึงเก้าศูนย์หนึ่งคนเดียว/.test(run('901', 'read').out), { a, b, a2 });
+  { // B336-02 บอกว่า precheck ผ่านได้ต่อเมื่อผ่านจริงและไม่มีไฟล์ถูกแก้หลังจากนั้น
+    const D = P('901'), jf = path.join(D, '.git/ipo-precheck.json'), put = o => fs.writeFileSync(jf, JSON.stringify(o)), sy = t => run('901', 'say', 'all', t).code; try { fs.unlinkSync(jf); } catch (e) { }
+    const c = [sy('precheck ผ่านทุกข้อ ก')]; put({ ok: false, t: Date.now() }); c.push(sy('precheck ผ่านทุกข้อ ข')); c.push(sy('precheck ไม่ผ่าน 1 ข้อ')); put({ ok: true, t: Date.now() + 5000 }); c.push(sy('precheck ผ่านทุกข้อ ค')); fs.writeFileSync(path.join(D, 'zz336.txt'), 'x'); cp.spawnSync('git', ['add', 'zz336.txt'], { cwd: D }); put({ ok: true, t: Date.now() - 60000 }); c.push(sy('precheck ผ่านทุกข้อ ง')); c.push(sy('ชุดเสียงผ่าน 5 ข้อ'));
+    T('ช5 บอกว่า precheck ผ่านไม่ได้เมื่อยังไม่รัน รันแล้วตก หรือแก้ไฟล์หลังผ่าน ข้อความอื่นส่งได้ปกติ (B336-02)', c.map(x => x ? 1 : 0).join('') === '110010', c); }
   const S = [['รหัสผ่านคือ abc123'], ['ส่งที่ me@example.com'], ['token=zzz9'], [''], ['ก'.repeat(701)]].map(([t]) => run('901', 'say', 'all', t).code);
   T('ข3 รหัสผ่าน อีเมล กุญแจ ข้อความว่าง และข้อความยาวเกิน ถูกปฏิเสธทุกแบบ', S.every(c => c === 1), S);
   a = await par([['901', 'main'], ['902', 'main'], ['903', 'main']]); const win = a.filter(x => x.code === 0).length; const wi = a.findIndex(x => x.code === 0), lo = R[(wi + 1) % 3];
