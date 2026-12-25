@@ -2,16 +2,8 @@
  "r": "308",
  "doing": "ไปช่วย (ผู้บงการพิมพ์ในแชตนี้ 25 ธ.ค. 06:10) เริ่มจากต้นเหตุที่ t_war299 ข้อ ข1 ตกในด่านเต็มของ 304 เพราะแถวหน้า 306 ใช้ชุดเดียวกัน แล้วอ่านงาน 306 หาจุดรั่ว แล้วหยิบงานร้านหยกของ 302",
  "state": "on",
- "files": [
-  "src/game/item-ledger.js",
-  "src/game/system-keeper.js",
-  "src/game/topup-system.js",
-  "src/game/update-why.txt",
-  "tools/gate.js",
-  "tools/tests-r209/r284/t_itm284.js",
-  "tools/tests-r209/r295/t_keep295.js"
- ],
- "t": 1798158239672,
- "branch": "round308-b",
- "sha": "aca396d8c6cc"
+ "files": [],
+ "t": 1798158555785,
+ "branch": "HEAD",
+ "sha": "60534e83f7fb"
 }
