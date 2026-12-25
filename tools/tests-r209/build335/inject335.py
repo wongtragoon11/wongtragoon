@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# รอบ 335: ฝังเสียงล้อรถ 26 ไฟล์ (โฟลเดอร์ snd ข้างไฟล์นี้ สร้างโดย build_audio335.py) ลงในชุดเสียงหลัก sfxpack
+# รอบ 335: ฝังเสียงล้อรถ 22 ไฟล์ (โฟลเดอร์ snd ข้างไฟล์นี้ สร้างโดย build_audio335.py) ลงในชุดเสียงหลัก sfxpack
 # และเพิ่มที่มาของเสียง (KNBY) กับจำนวนเสียง (KN_TOTAL) ในไฟล์ย่อย src/game/audio-engine.js แบบแทนข้อความเฉพาะจุด (คัดลอกจาก build322/inject322.py)
 # ใช้: python3 -I tools/tests-r209/build335/inject335.py โฟลเดอร์คลัง   แล้วรัน node build.js   รันซ้ำได้ (หลังรวมสาขาให้รันซ้ำทุกครั้ง)
 import sys, os, re, json, base64
 ROOT = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__))
 J = json.load(open(os.path.join(D, 'snd', 'meta.json'), encoding='utf8')); META = J['meta']; CRED = J['cred']; NAMES = sorted(META)
-if len(NAMES) != 26 or set(NAMES) != set(CRED): raise SystemExit('หยุด: รายการเสียงกับที่มาไม่ตรงกัน')
+if len(NAMES) != 22 or set(NAMES) != set(CRED): raise SystemExit('หยุด: รายการเสียงกับที่มาไม่ตรงกัน')
 for k in NAMES:
-    if not re.fullmatch(r'r_ty(rd|wt|gv|dt|cb|md|gb|sq|in|bp|bx|hv|sk|pl|mh|sp)_[1-3]', k) or not re.fullmatch(r'Freesound เลขเสียง \d+ ชื่อ .+ ผู้บันทึก .+ ใบอนุญาต (CC0|CC BY 3\.0) .* รอบ 335', CRED[k]): raise SystemExit('หยุด: ชื่อหรือที่มาผิดรูป ' + k)
+    if not re.fullmatch(r'r_ty(rd|wt|cb|gb|sq|in|bp|bx|hv|sk|pl|mh|sp)_[1-3]', k) or not re.fullmatch(r'Freesound เลขเสียง \d+ ชื่อ .+ ผู้บันทึก .+ ใบอนุญาต (CC0|CC BY 3\.0) .* รอบ 335', CRED[k]): raise SystemExit('หยุด: ชื่อหรือที่มาผิดรูป ' + k)
 pa = os.path.join(ROOT, 'src', 'game', 'audio-engine.js'); a = open(pa, encoding='utf8').read(); mt = re.findall(r'const KN_TOTAL=(\d+),', a)
 if len(mt) != 1 or a.count('const KNBY={') != 1: raise SystemExit('หยุด: ไม่พบ KN_TOTAL หรือ KNBY หนึ่งที่')
 tot = int(mt[0]); new = []; chg = []

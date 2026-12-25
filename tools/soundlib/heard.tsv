@@ -3142,6 +3142,16 @@ r_mwtwoid_1	c2ae648f6e91a9f03652b67a0e2c4d49	เดิม	other		1.13	-9.9	-16.0
 r_mwtwomv_1	de70bd73451ce7ab7f94103d7b7b2591	เดิม	other		0.67	-8.4	-9.1	4182			297	70a3d3fe92
 r_mwtworv_1	becec143322f7ae727433a455d6b079f	เดิม	other		0.61	-11.5	-11.6	4138			297	83696dc9b9
 r_mwtwost_1	717851611ee974182271864d0a03982d	เดิม	other		3.57	-9.5	-16.5	9303			297	18bf7aacc3
+r_mwtycon_1	b61adb71dd1ae72c8383c0240ce52fb2	ผ่าน	loop	ล้อรถบนถนนแห้ง	6.60	-16.1	-16.8	2528	Car alarm / Reversing beeps / Truck / Field recording / Car	Truck|Car|Vehicle|Motor vehicle (road)|Field recording	334	d09f541623
+r_mwtydrt_1	25a5d8089e87881eba9b190c02b405f2	ผ่าน	loop	ล้อบนทางดิน	6.60	-15.7	-15.8	10002	Rain on surface / Rain / Raindrop / Thunderstorm / Crackle	Rain on surface|Raindrop|Crackle	334	92aa4f52a4
+r_mwtygra_1	b0783e1af3413f8d7a2b996e1be9b2a2	ผ่าน	loop	หญ้าถูกล้อรถบด	5.60	-16.8	-16.8	15070	Spray / Hiss / Steam / Gush / Sizzle	Rustling leaves|Hiss|Sizzle|Spray	334	4ac203dc19
+r_mwtygvl_1	67fd25bfacfea5b5ef7b02689c81d013	ผ่าน	loop	ล้อรถบดกรวด	6.60	-12.8	-13.2	6551	Thunderstorm / Rain on surface / Crackle / Thunder / Rain	Crackle|Rain on surface|Crunch	334	2f254753e7
+r_mwtymud_1	8553496e32c50ec6bbd55e7bddaba9bf	ผ่าน	loop	ล้อรถลุยโคลนและน้ำตื้น	5.40	-14.2	-14.3	10931	Boat, Water vehicle / Pump (liquid) / Rowboat, canoe, kayak / Water / Sailboat, sailing ship	Water|Slosh|Pump (liquid)|Boat, Water vehicle	334	57b0488469
+r_mwtypud_1	da9ceea1bf8f4c0fe0ecf493ff86e5c5	ผ่าน	item	ล้อรถลงแอ่งน้ำ	0.82	-10.2	-10.2	13485	Splash, splatter / Slosh / Rowboat, canoe, kayak / Water / Trickle, dribble	Splash, splatter|Slosh|Water	334	40c372a8f5
+r_mwtypud_2	c33dea68a6ba2cb36dc9d2aacb2bb517	ผ่าน	item	ล้อรถลงแอ่งน้ำ	0.94	-12.1	-12.4	10432	Pump (liquid) / Water / Slosh / Splash, splatter / Rowboat, canoe, kayak	Splash, splatter|Slosh|Water	334	f82b727419
+r_mwtystn_1	cae53a81e5ade6f62dbc1f7081b0eef4	ผ่าน	loop	ล้อรถบนพื้นปูหิน	5.60	-16.5	-16.5	6350	Clickety-clack / Outside, urban or manmade / Heavy engine (low frequency) / Outside, rural or natural / Engine	Clickety-clack|Rattle|Railroad car, train wagon	334	a6b2e91db6
+r_mwtysus_1	0bc95607652ffe04193b69a793c884a3	ผ่าน	item	โช้ครถยุบ ฟังจากในรถ	0.50	-8.5	-11.5	2166	Power windows, electric windows / Air brake / Thump, thud / Whack, thwack / Sliding door	Thump, thud|Whack, thwack|Slam	334	eeeafddede
+r_mwtywet_1	b9fa6ec92d253e261409c177a8473611	ผ่าน	loop	ล้อรถบนถนนเปียก	6.60	-17.7	-17.8	10784	Waterfall / White noise / Rain on surface / Gush / Rain	White noise|Rain on surface|Waterfall|Gush	334	a1809aea21
 r_mwvaunt01_1	c438338e1b5bdc6f928b84785fe7e101	ผ่าน	voice	คุณป้าพูดว่า ขอสั่งเครื่องดื่มหน่อยจ้ะ	1.32	-12.9	-13.1	2637	Female speech, woman speaking / Speech synthesizer / Speech / Groan / Narration, monologue	Speech|Conversation|Narration	319	7fbed6cca6
 r_mwvaunt02_1	f4a36285f05dc5cf892321b5afa0ab6a	ผ่าน	voice	คุณป้าพูดว่า ขอบใจจ้ะ หอมเชียว	1.28	-11.3	-11.6	7667	Female speech, woman speaking / Speech synthesizer / Speech / Zipper (clothing) / Trickle, dribble	Speech|Conversation|Narration	319	efa3684dd4
 r_mwvaunt03_1	9ea3d3abb0efa8d7b546e3409be23c49	ผ่าน	voice	คุณป้าพูดว่า นานจังเลยจ้ะ	1.13	-12.4	-12.4	2982	Female speech, woman speaking / Speech / Speech synthesizer / Zipper (clothing) / Narration, monologue	Speech|Conversation|Narration	319	6168016ba6
@@ -6375,6 +6385,28 @@ r_twirl_6	6211097a1a746b45ecba6f3fd594433b	เดิม	swing		2.01	-24.7	-35.6	
 r_twirls_1	c386ea4dd0e424be4b887556911c27f7	เดิม	swing		0.66	-19.0	-19.3	8444			297	6391658ae8
 r_twirls_2	f5ee6dbe3c8068570c7b4a128d60478f	เดิม	swing		0.69	-16.6	-16.7	5959			297	486a886118
 r_twirls_3	d2b10c69aface6f91e6f218f7bd35812	เดิม	swing		1.14	-19.8	-19.8	8426			297	715aec47b0
+r_tybp_1	e6dd702d66c199f99691c4be068aeac5	ผ่าน	item	โช้ครับแรงกระแทก	0.48	-12.1	-19.3	6227	Thump, thud / Power windows, electric windows / Slam / Walk, footsteps / Thunk	Thump, thud|Knock|Slam	335	284804a131
+r_tybp_2	ddf89f33130a419442123f12b50072b0	ผ่าน	item	โช้ครับแรงกระแทก	0.43	-11.3	-15.1	1522	Thump, thud / Slam / Door / Hammer / Knock	Thump, thud|Knock|Slam	335	84a5bee95c
+r_tybp_3	1175b7f92dccba5f0e5a95e992417a0c	ผ่าน	motor	โช้ครับแรงกระแทก	0.41	-9.4	-10.7	1286	Sound effect / Knock / Chink, clink / Musical instrument / Boing	Thump, thud|Knock|Slam	335	092bea27fb
+r_tybx_1	6132abc0162a3d65fd6c234fc31cb144	ผ่าน	item	ล้อกระแทกหลุม	0.36	-11.4	-19.3	2749	Tabla / Wood block / Drum / Percussion / Musical instrument	Wood block|Drum|Knock|Thunk	335	494e02a0a3
+r_tybx_2	322ef6b858ceef84127e159552af133b	ผ่าน	item	ล้อกระแทกหลุม	0.40	-11.3	-19.0	3718	Drum / Percussion / Wood block / Tabla / Bass drum	Wood block|Drum|Knock|Thunk	335	b6c8a71a90
+r_tycb_1	97782085720a50052ecbf4df57e63651	ผ่าน	motor	ล้อรถบดหินปู	2.15	-12.9	-13.5	2397	Helicopter / Boiling / Propeller, airscrew / White noise / Eruption	White noise|Helicopter|Boiling|Vehicle	335	1b61721195
+r_tygb_1	dd19e0d34781eb770ca13c01b7f459c8	ผ่าน	motor	ล้อครูดกรวดตอนเบรก	2.00	-12.4	-12.8	7746	White noise / Waves, surf / Hubbub, speech noise, speech babble / Static / Wind noise (microphone)	White noise|Waves, surf|Static	335	db6f62be71
+r_tyhv_1	dc9f40b80e7467ff071412808b77945c	ผ่าน	item	โครงรถใหญ่กระแทก	0.43	-14.6	-20.4	4060	Thump, thud / Slam / Whack, thwack / Thunk / Sound effect	Thump, thud|Smash, crash|Slam	335	2b7bf95b01
+r_tyhv_2	d7a0167cc983fb669780c753262e26ac	ผ่าน	item	โครงรถใหญ่กระแทก	0.91	-13.2	-13.5	5305	Smash, crash / Splinter / Mechanisms / Shatter / Gears	Thump, thud|Smash, crash|Slam	335	6588e13e84
+r_tyin_1	dae011395f22b033a0256001a30d7d6a	ผ่าน	motor	เสียงล้อในห้องโดยสาร	6.85	-11.2	-15.4	758	Field recording / Car / Vehicle / Rumble / Engine	Car|Vehicle	335	64092d7142
+r_tyin_2	8b71d8c35b13366e81dda3e10172b218	ผ่าน	motor	เสียงล้อในห้องโดยสาร	6.85	-12.1	-17.6	1376	Car / Propeller, airscrew / Motor vehicle (road) / Vehicle / Medium engine (mid frequency)	Car|Vehicle	335	be3022a12c
+r_tymh_1	9827680eeacdf1d489d2b22fd125702d	ผ่าน	item	ล้อทับฝาท่อ	0.25	-12.3	-14.1	2707	Cupboard open or close / Door / Knock / Slam / Tap	Door|Knock|Slam	335	e6952cb99c
+r_tymh_2	de54e8eb25f623170b30f10ab34d984e	ผ่าน	item	ล้อทับฝาท่อ	0.28	-11.4	-12.2	2059	Cupboard open or close / Door / Knock / Drawer open or close / Slam	Door|Knock|Slam	335	328729a6d4
+r_typl_1	9eda49da1a617673a5419be0866e7211	ผ่าน	item	ล้อทับแผ่นเหล็ก	0.22	-12.2	-12.2	11331	Slap, smack / Cap gun / Gunshot, gunfire / Clapping / Clang	Clang|Slap, smack|Hammer	335	625b931ef9
+r_typl_2	ebc864570a41caf87b6117c9ab5281aa	ผ่าน	item	ล้อทับแผ่นเหล็ก	0.25	-13.0	-13.0	11178	Hammer / Cap gun / Slap, smack / Clang / Gunshot, gunfire	Clang|Slap, smack|Hammer	335	c660c06b6a
+r_tyrd_1	e2ae1f551dd2a5e658f30f24910aa82a	ผ่าน	motor	ล้อรถบดถนนแห้ง	2.75	-12.8	-13.6	8325	Outside, urban or manmade / Subway, metro, underground / Fixed-wing aircraft, airplane / Heavy engine (low frequency) / Car	Car|Vehicle|Motor vehicle (road)|Outside, urban or manmade|Subway, metro, underground|Field recording	335	20b6ad17da
+r_tysk_1	4d0968f11baea88bacb75575ee306dfa	ผ่าน	item	ช่วงล่างร้องเอี๊ยด	0.49	-10.7	-10.7	14686	Zipper (clothing) / Squeal / Squeak / Scrape / Rodents, rats, mice	Squeak|Squeal	335	28d27d1b51
+r_tysk_2	774d1ecc378b86ed39850ada1b8428dd	ผ่าน	item	ช่วงล่างร้องเอี๊ยด	0.74	-10.1	-10.1	12592	Zipper (clothing) / Squeak / Squeal / Scratch / Scrape	Squeak|Squeal	335	19d4a34f82
+r_tysp_1	329623584b9209932805716d99f7f6b7	ผ่าน	item	ล้อเหยียบแอ่งน้ำ	0.58	-18.6	-20.1	8638	Slosh / Rowboat, canoe, kayak / Splash, splatter / Rustle / Whoosh, swoosh, swish	Splash, splatter|Slosh|Water	335	9e6bdba966
+r_tysp_2	e728d4980671426146d6ccbe9b74761c	ผ่าน	item	ล้อเหยียบแอ่งน้ำ	0.70	-14.1	-14.2	8873	Rowboat, canoe, kayak / Water / Liquid / Splash, splatter / Slosh	Splash, splatter|Slosh|Water	335	cff1ed3502
+r_tysq_1	bc2902b674dd8fde4102f49a726105f0	ผ่าน	motor	ยางลาก	3.75	-13.2	-13.2	3930	Tire squeal / Skidding / Race car, auto racing / Car / Air brake	Tire squeal|Skidding	335	381e963288
+r_tywt_1	52a0ccbc5f0db707e4919af9bab36de2	ผ่าน	motor	ล้อรถบดถนนเปียก	2.45	-12.5	-13.5	5252	White noise / Explosion / Fire / Burst, pop / Static	White noise|Static|Gush|Rain on surface	335	c33897f41b
 r_unlock_1	80b2ac249197642726738ceacb94f65f	เดิม	other		0.72	-23.5	-23.5	2114			297	4116939849
 r_unsheathe_1	db29c86426d1926400fe9fba3fe24826	เดิม	other		0.77	-22.3	-22.3	12954			297	8dc232619c
 r_unsheathe_10	9249e6de60cf4ea7037f89981d87b896	เดิม	other		0.25	-23.8	-23.8	10889			297	ffb988b087

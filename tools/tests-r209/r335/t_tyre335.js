@@ -30,7 +30,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   await until(C, `(()=>{const o=${CR}.RN.cars.get(${J(ua)});return !!o&&o.s===1})()`, 15000);
   for (let i = 0; i < 3 && !(await C.ev(`${CR}.RD.on`)); i++) { await playMode(C); const p = await C.ev(`(()=>{const o=${CR}.RN.cars.get(${J(ua)});return o?${CR}.exitCell(o):null})()`); if (p) await at(C, p[0], p[1]); await sleep(300); await key(C, 'Enter', 700); await pick(C, /^ขึ้นรถ/); await until(C, `${CR}.RD.on===1`, 4000) }
   const rd = await C.ev(`${CR}.RD.on`); T('ก0 C ขึ้นรถของ A เป็นผู้โดยสาร', rd === 1, { rd, seat });
-  await until(A, `${TY}.FILES.every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000); await until(B, `${TY}.FILES.every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000); await until(C, `${TY}.FILES.every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000);
+  await until(A, `${TY}.FILES.concat(${TY}.EXT).every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000); await until(B, `${TY}.FILES.concat(${TY}.EXT).every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000); await until(C, `${TY}.FILES.concat(${TY}.EXT).every(f=>HOOK.eng2.buf(f)||(HOOK.eng2.want(f),false))`, 20000);
   // ขับด้วยปุ่มจริง: เหยียบคันเร่งจนพ้นที่หมาย แล้วเบรกหรือปล่อย
   const run = async (gear, stop, br) => { await A.ev(`(${CR}.C.g=${gear},1)`); await playMode(A); await A.page.keyboard.down('ArrowUp'); const t0 = Date.now(), S9 = []; while (Date.now() - t0 < 25000) { const p = await A.ev('[S.x,S.y]'); if (stop(p)) break; const L = await Promise.all(ALL.map(loops)); S9.push(L); await sleep(90) } await A.page.keyboard.up('ArrowUp'); if (br) await key(A, 'ArrowDown', 60); return S9 };
   const stopNow = async () => { await A.ev(`(${CR}.C.th=0,${CR}.C.br=1,1)`); await until(A, `${CR}.C.v===0`, 15000); await sleep(900) };
@@ -53,7 +53,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   const wk = L => [...new Set(L.map(e => e.ax + ':' + e.x))], cm = wk(wa[0]).filter(q => wk(wa[2]).includes(q)).length;
   T('ง1 ฝนหนัก ล้อเหยียบแอ่งน้ำจุดเดียวกันทั้งในรถและข้างถนน ล้อหน้าและล้อหลัง', wa[0].length >= 6 && [0, 1].every(a => wa[0].some(e => e.ax === a)) && cm >= wk(wa[0]).length * .7 && wa[1].length >= 3, { n: wa.map(q => q.length), cm, k: wk(wa[0]).length });
   { const w = pk(S2, 0, 'own'), b = pk(S2, 1, 'other'); T('ง2 ถนนเปียกมีเสียงน้ำใต้ล้อทั้งในรถและนอกรถ ถนนแห้งไม่มี', w.some(t => sum(t.f, /tywt/) > .02) && b.some(t => sum(t.f, /tywt/) > .02) && !a9.some(t => sum(t.f, /tywt/) > 0) && !b9.some(t => sum(t.f, /tywt/) > 0), { w: w.slice(-1), b: b.slice(0, 1) }) }
-  { const d = await A.ev(`(()=>{const T9=${CR}.CT[0],f=(s,v)=>{const t=${TY}.mk('q'+s+v,'eco',T9,{in:0,v,own:1,x:S.x,y:S.y}),P=[],o=HOOK.eng2.env,sp=HOOK.spAt;HOOK.eng2.env=(n,q)=>{if(/tysp/.test(n))P.push([n,Math.round(q.g*1000)/1000]);return {}};HOOK.spAt=()=>({g:1,pan:0});try{${TY}.hit(t,'wa',0,0,s,0,S.x,S.y,null)}finally{HOOK.eng2.env=o;HOOK.spAt=sp}return P[0]};return [f(.2,4),f(1,4),f(.2,20),f(1,20)]})()`); T('ง3 น้ำลึกดังกว่าน้ำตื้น ขับเร็วกระเด็นแรงกว่าขับช้า', d[1][1] > d[0][1] && d[2][1] > d[0][1] && d[3][1] > d[2][1] && d[3][0] === 'r_tysp_3' && d[0][0] === 'r_tysp_1', d) }
+  { const d = await A.ev(`(()=>{const T9=${CR}.CT[0],f=(s,v)=>{const t=${TY}.mk('q'+s+v,'eco',T9,{in:0,v,own:1,x:S.x,y:S.y}),P=[],o=HOOK.eng2.env,sp=HOOK.spAt;HOOK.eng2.env=(n,q)=>{if(/tysp|typud/.test(n))P.push([n,Math.round(q.g*1000)/1000]);return {}};HOOK.spAt=()=>({g:1,pan:0});try{${TY}.hit(t,'wa',0,0,s,0,S.x,S.y,null)}finally{HOOK.eng2.env=o;HOOK.spAt=sp}return P[0]};return [f(.2,4),f(1,4),f(.2,20),f(1,20)]})()`); T('ง3 น้ำลึกดังกว่าน้ำตื้น ขับเร็วกระเด็นแรงกว่าขับช้า', d[1][1] > d[0][1] && d[2][1] > d[0][1] && d[3][1] > d[2][1] && d[3][0] === 'r_mwtypud_1' && d[0][0] === 'r_tysp_1', d) }
 
   // ---------- จ เบรก ----------
   await at(B, PX - 30, g.y + g.s - 1);
@@ -67,7 +67,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   { const n = await C.ev(`[${CR}.RD.on,${TY}.TY.rxN|0]`), m = await B.ev(`${TY}.TY.rxN|0`); T('จ4 เบรก 3 ครั้งถึงเครื่องผู้โดยสารและคนข้างถนนครบ', n[0] === 1 && n[1] >= 3 && m >= 3, { n, m }) }
 
   // ---------- ฉ เปลี่ยนพื้นทีละเพลา: ถนนขึ้นทางเท้า ----------
-  await wx(fz); { const q = await A.ev(`(()=>{const W0=window.__MW.sys.world,x=W0.X0+190;for(let y=W0.Y0+W0.RD.w1;y>W0.Y0+W0.RD.sn0;y--){if(${TY}.ground(x,y).c==='rd'&&${TY}.ground(x,y-1).c==='cb')return [x,y]}return null})()`);
+  await wx(fz); { const q = await A.ev(`(()=>{const W0=window.__MW.sys.world,x=W0.X0+190;for(let y=W0.Y0+W0.RD.w1;y>W0.Y0+W0.RD.sn0;y--){if(${TY}.ground(x,y).c==='rd'&&${TY}.ground(x,y-1).c==='sl')return [x,y]}return null})()`);
     await put(q[0], q[1] + 5, 0, 1); await sleep(400); await log0(); await run(1, p => p[1] <= q[1] - 5); await A.ev(`(${CR}.C.v=0,${CR}.C.th=0,${CR}.C.br=0,1)`); await sleep(500); const L = (await log(A)).filter(e => e.kd === 'kb' && Math.abs(e.y - (q[1] - 1)) < 1.6); T('ฉ1 ขึ้นทางเท้า ล้อหน้าสะดุดขอบก่อน แล้วล้อหลังตามมา', L.length >= 2 && L[0].ax === 0 && L.some(e => e.ax === 1 && e.at > L[0].at), { q, L }) }
 
   // ---------- ช รถ 9 รุ่น เสียงที่สั่งเล่นจริงไม่ซ้ำกัน ----------
@@ -75,6 +75,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   const by = k => M.find(q => q.k === k), pw = P => P.reduce((a, q) => a + q[1], 0);
   T('ช1 รถ 9 รุ่นตกหลุมเดียวกัน เสียงไม่เหมือนกันสักคู่ ในรถไม่เหมือนนอกรถ', M.length === 9 && new Set(M.map(q => J(q.e))).size === 9 && new Set(M.map(q => J(q.i))).size === 9 && M.every(q => J(q.e) !== J(q.i) && q.e.length >= 2 && q.i.length >= 2), M.map(q => [q.k, q.e.length, q.i.length]));
   T('ช2 คันใหญ่หนักและทุ้มกว่าคันเล็ก รถหรูนุ่มสุดในรถ มีโช้คโยกคืนทุกคัน', pw(by('trk').e) > pw(by('eco').e) * 1.4 && by('trk').e[0][2] < by('eco').e[0][2] && by('trk').le[0][2] < by('eco').le[0][2] && M.every(q => q.k === 'lux' || pw(q.i) > pw(by('lux').i)) && M.every(q => q.i.some(p => p[4] >= 80)), { trk: by('trk').e, eco: by('eco').e, lux: by('lux').i });
+  { const E = await A.ev(`${CR}.CT.map(t=>[t.k,t.g[0]])`), q = E.map(e => [e[0], Math.round(Math.max(...by(e[0]).i.map(p => p[1])) / e[1] * 100) / 100]); T('ช4 เสียงตกหลุมในรถดังพอไม่ถูกเสียงเครื่องของรุ่นนั้นกลบ', q.every(e => e[1] >= 1.3) && q.find(e => e[0] === 'eco')[1] >= 2.2, q) }
   await model(3); await put(PX - 50, RY, 2, 2); await sleep(600); await log0(); await run(3, p => p[0] > PX + 16); await stopNow(); { const L = await Promise.all(ALL.map(log)), s = L.map(q => q.filter(e => e.kd === 'st' && Math.abs(e.x - PX) < 1)), w = await A.ev(`(()=>{const T=${CR}.CT[3];return ${TY}.axf(T)+${TY}.axr(T)})()`); T('ช3 รถบรรทุกช่วงล้อยาวกว่า ล้อหลังตามมาช้ากว่ารถเก๋ง', w > wb && s[0].length === 2 && s[0][0].ax === 0 && (s[0][1].at - s[0][0].at) * s[0][0].v > ge[0].ms * ge[0].v * 1.3, { w, wb, s: s.map(q => q.map(e => [e.ax, e.at % 100000, e.v, e.k])), eco: ge[0] }) }
 
   // ---------- ฌ เสียงไม่ค้าง ตัวกัน ตัวซ่อม ----------

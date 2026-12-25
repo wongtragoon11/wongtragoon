@@ -1,0 +1,52 @@
+{
+ "r_mwtycon_1": {
+  "kind": "loop",
+  "as": "ล้อรถบนถนนแห้ง",
+  "want": "Truck|Car|Vehicle|Motor vehicle (road)|Field recording"
+ },
+ "r_mwtywet_1": {
+  "kind": "loop",
+  "as": "ล้อรถบนถนนเปียก",
+  "want": "White noise|Rain on surface|Waterfall|Gush"
+ },
+ "r_mwtygvl_1": {
+  "kind": "loop",
+  "as": "ล้อรถบดกรวด",
+  "want": "Crackle|Rain on surface|Crunch"
+ },
+ "r_mwtystn_1": {
+  "kind": "loop",
+  "as": "ล้อรถบนพื้นปูหิน",
+  "want": "Clickety-clack|Rattle|Railroad car, train wagon"
+ },
+ "r_mwtydrt_1": {
+  "kind": "loop",
+  "as": "ล้อบนทางดิน",
+  "want": "Rain on surface|Raindrop|Crackle"
+ },
+ "r_mwtygra_1": {
+  "kind": "loop",
+  "as": "หญ้าถูกล้อรถบด",
+  "want": "Rustling leaves|Hiss|Sizzle|Spray"
+ },
+ "r_mwtymud_1": {
+  "kind": "loop",
+  "as": "ล้อรถลุยโคลนและน้ำตื้น",
+  "want": "Water|Slosh|Pump (liquid)|Boat, Water vehicle"
+ },
+ "r_mwtypud_1": {
+  "kind": "item",
+  "as": "ล้อรถลงแอ่งน้ำ",
+  "want": "Splash, splatter|Slosh|Water"
+ },
+ "r_mwtypud_2": {
+  "kind": "item",
+  "as": "ล้อรถลงแอ่งน้ำ",
+  "want": "Splash, splatter|Slosh|Water"
+ },
+ "r_mwtysus_1": {
+  "kind": "item",
+  "as": "โช้ครถยุบ ฟังจากในรถ",
+  "want": "Thump, thud|Whack, thwack|Slam"
+ }
+}
