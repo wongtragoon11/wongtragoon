@@ -1,27 +1,9 @@
 {
  "r": "324",
  "doing": "ด่วน บั๊กรถร้ายแรงในโลกเซียน (ผู้บงการสั่ง 25 ธ.ค. 18:36) แก้ carSystem.js กับ worldSystem.js (blk) และชุดทดสอบในโลกเซียน อยู่กลุ่มเดียวกับ 322 323 319 ส่งให้ 323 รวมขึ้นครั้งเดียว",
- "state": "on",
- "files": [
-  "CLAUDE.md",
-  "src/game/inspector.js",
-  "src/game/ui-manager.js",
-  "src/game/update-why.txt",
-  "src/modern/systems/carSystem.js",
-  "src/modern/systems/radioSystem.js",
-  "tools/gate.js",
-  "tools/msglen-allow.json",
-  "tools/tests-r209/r262/t_r262.js",
-  "tools/tests-r209/r268/ytstub268.js",
-  "tools/tests-r209/r272/q272.js",
-  "tools/tests-r209/r277/t_name277.js",
-  "tools/tests-r209/r302/t_pet302.js",
-  "tools/tests-r209/r322/live322.js",
-  "tools/tests-r209/r323/t_clip323.js",
-  "tools/tests-r209/r324/live324.js",
-  "tools/tests-r209/r324/t_car324.js"
- ],
- "t": 1798221130298,
+ "state": "done",
+ "files": [],
+ "t": 1798223400271,
  "branch": "round324",
  "sha": "d9490973648c"
 }
