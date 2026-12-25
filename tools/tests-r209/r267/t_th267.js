@@ -105,7 +105,7 @@ const GAME = 'https://game.test/index.html', NN = 'คนเดิมสอง�
   await mark(N); const fN = await N.ev("(()=>{window.__TH267.on=false;return CHK.map(f=>{try{return f()}catch(e){return []}}).flat().filter(t=>/รอบ 267/.test(String(t)))})()");
   const hN = await until(async () => (await halted(N)) === 'net', 15000), goneN = await until(() => gone(N), 30000); if (goneN) await rejoin(N); const sN = goneN ? await th(N) : null;
   T('ค4 เกมเปิดอยู่แต่ไม่ได้ใช้เซิร์ฟเวอร์ไทย ตัวตรวจแจ้ง ตัวซ่อมตัดออกไม่ให้เล่นต่อ เกมเข้าใหม่เองและกลับมาใช้เซิร์ฟเวอร์ไทย ตัวละครเดิมมาครบ ตัวตรวจว่าง', fN.some(t => /เกมเปิดอยู่แต่ไม่ได้ใช้เซิร์ฟเวอร์ไทย/.test(t)) && hN === true && goneN === true && !!sN && sN.on === true && sN.up === true && (await N.ev('S.pname')) === NN && (await halted(N)) === '' && (await clean(N)) && fbClean(), { fN, hN, goneN, sN, c: goneN ? await chk(N) : null });
-  const eN = errs(N, true).filter(e => !/เกมเปิดอยู่แต่ไม่ได้ใช้เซิร์ฟเวอร์ไทย/.test(e)); try { await N.page.close() } catch (e) { } // ข้อความของตัวตรวจที่ข้อ ค4 ตั้งใจให้แจ้งไม่นับ // เครื่อง N จบงานแล้ว ปิดหน้า เครื่องที่อยู่ต่อในช่วงเซิร์ฟเวอร์ล่มมีแต่เครื่องที่ข้อทดสอบดูอยู่
+  const eN = errs(N, true).filter(e => !/เกมเปิดอยู่แต่ไม่ได้ใช้เซิร์ฟเวอร์ไทย|แท็บที่ถูกแทนที่ยังฟังตำแหน่งอยู่/.test(e)); /* รอบ 335 (B335-09): เครื่อง N ถูกตัดออกในข้อ ค4 จึงมีข้อความชั่วขณะแบบ B267-13 ได้ด้วย */ try { await N.page.close() } catch (e) { } // ข้อความของตัวตรวจที่ข้อ ค4 ตั้งใจให้แจ้งไม่นับ // เครื่อง N จบงานแล้ว ปิดหน้า เครื่องที่อยู่ต่อในช่วงเซิร์ฟเวอร์ล่มมีแต่เครื่องที่ข้อทดสอบดูอยู่
 
   // ---------- ง ล่มสั้นกลางเกม (ไม่ถึง 20 วินาที) ----------
   const svA = thSave(ua).sv; await CTL.down(H);

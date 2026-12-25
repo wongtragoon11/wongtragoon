@@ -1,0 +1,112 @@
+{
+ "r_tybp_1": {
+  "kind": "motor",
+  "as": "โช้ครับแรงกระแทก",
+  "want": "Thump, thud|Knock|Slam"
+ },
+ "r_tybp_2": {
+  "kind": "motor",
+  "as": "โช้ครับแรงกระแทก",
+  "want": "Thump, thud|Knock|Slam"
+ },
+ "r_tybp_3": {
+  "kind": "motor",
+  "as": "โช้ครับแรงกระแทก",
+  "want": "Thump, thud|Knock|Slam"
+ },
+ "r_tybx_1": {
+  "kind": "item",
+  "as": "ล้อกระแทกหลุม",
+  "want": "Wood block|Drum|Knock|Thunk"
+ },
+ "r_tybx_2": {
+  "kind": "item",
+  "as": "ล้อกระแทกหลุม",
+  "want": "Wood block|Drum|Knock|Thunk"
+ },
+ "r_tycb_1": {
+  "kind": "motor",
+  "as": "ล้อรถบดหินปู",
+  "want": "White noise|Helicopter|Boiling|Vehicle"
+ },
+ "r_tygb_1": {
+  "kind": "motor",
+  "as": "ล้อครูดกรวดตอนเบรก",
+  "want": "White noise|Waves, surf|Static"
+ },
+ "r_tyhv_1": {
+  "kind": "item",
+  "as": "โครงรถใหญ่กระแทก",
+  "want": "Thump, thud|Smash, crash|Slam"
+ },
+ "r_tyhv_2": {
+  "kind": "item",
+  "as": "โครงรถใหญ่กระแทก",
+  "want": "Thump, thud|Smash, crash|Slam"
+ },
+ "r_tyin_1": {
+  "kind": "motor",
+  "as": "เสียงล้อในห้องโดยสาร",
+  "want": "Car|Vehicle"
+ },
+ "r_tyin_2": {
+  "kind": "motor",
+  "as": "เสียงล้อในห้องโดยสาร",
+  "want": "Car|Vehicle"
+ },
+ "r_tymh_1": {
+  "kind": "item",
+  "as": "ล้อทับฝาท่อ",
+  "want": "Door|Knock|Slam"
+ },
+ "r_tymh_2": {
+  "kind": "item",
+  "as": "ล้อทับฝาท่อ",
+  "want": "Door|Knock|Slam"
+ },
+ "r_typl_1": {
+  "kind": "item",
+  "as": "ล้อทับแผ่นเหล็ก",
+  "want": "Clang|Slap, smack|Hammer"
+ },
+ "r_typl_2": {
+  "kind": "item",
+  "as": "ล้อทับแผ่นเหล็ก",
+  "want": "Clang|Slap, smack|Hammer"
+ },
+ "r_tyrd_1": {
+  "kind": "motor",
+  "as": "ล้อรถบดถนนแห้ง",
+  "want": "Car|Vehicle|Motor vehicle (road)|Outside, urban or manmade|Subway, metro, underground|Field recording"
+ },
+ "r_tysk_1": {
+  "kind": "item",
+  "as": "ช่วงล่างร้องเอี๊ยด",
+  "want": "Squeak|Squeal"
+ },
+ "r_tysk_2": {
+  "kind": "item",
+  "as": "ช่วงล่างร้องเอี๊ยด",
+  "want": "Squeak|Squeal"
+ },
+ "r_tysp_1": {
+  "kind": "item",
+  "as": "ล้อเหยียบแอ่งน้ำ",
+  "want": "Splash, splatter|Slosh|Water"
+ },
+ "r_tysp_2": {
+  "kind": "item",
+  "as": "ล้อเหยียบแอ่งน้ำ",
+  "want": "Splash, splatter|Slosh|Water"
+ },
+ "r_tysq_1": {
+  "kind": "motor",
+  "as": "ยางลาก",
+  "want": "Tire squeal|Skidding"
+ },
+ "r_tywt_1": {
+  "kind": "motor",
+  "as": "ล้อรถบดถนนเปียก",
+  "want": "White noise|Static|Gush|Rain on surface"
+ }
+}
