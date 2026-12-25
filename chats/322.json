@@ -11,9 +11,10 @@
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r302/t_pet302.js",
-  "tools/tests-r209/r322/live322.js"
+  "tools/tests-r209/r322/live322.js",
+  "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798220034282,
+ "t": 1798221519482,
  "branch": "HEAD",
  "sha": "f02ff2e24c08"
 }
