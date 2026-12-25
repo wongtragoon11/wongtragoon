@@ -1,27 +1,9 @@
 {
  "r": "310",
  "doing": "ด่วน แจกหยกตามคำสั่งผู้บงการ 08:54 (แจกได้เฉพาะวันนี้) กำลังลองซ้ำแล้วตรวจเต็ม",
- "state": "on",
- "files": [
-  "FILE_MAP.md",
-  "firebase.rules",
-  "server/README.md",
-  "server/deploy/report-live.sh",
-  "server/src/heal.js",
-  "server/src/inbox.js",
-  "server/src/jade-gift.js",
-  "server/src/server.js",
-  "server/test/t_crowd276.js",
-  "server/test/t_guard278.js",
-  "server/test/t_jadegift310.js",
-  "src/game/lock.json",
-  "src/game/topup-system.js",
-  "src/game/update-why.txt",
-  "tools/gate.js",
-  "tools/tests-r209/r272/t_ping272.js",
-  "tools/tests-r209/r294/t_jade294.js"
- ],
- "t": 1798166389763,
+ "state": "done",
+ "files": [],
+ "t": 1798167851148,
  "branch": "round310",
  "sha": "b13b05244562"
 }
