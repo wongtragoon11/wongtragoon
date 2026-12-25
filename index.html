@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เพิ่มระบบเพื่อนแบบส่งคำขอ ส่องกล้องดูเพื่อน และเมนูตั้งค่าแบบแบ่งหมวด">
-<meta name="ipo-build" content="1798181569477">
+<meta name="ipo-build" content="1798185788420">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -4670,12 +4670,12 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const mvWant=k=>{const v=MVOX[k];if(v)MVT.forEach(t=>{if(v[t])knWant(rs(v[t]))});{const q9=PV9.__Q9MV&&PV9.__Q9MV[k];if(q9)MVT.forEach(t=>{if(q9[t])knWant(rs(q9[t]))})}/* รอบ 190: เตรียมเสียงประจำอสูรชนิดนี้ไว้ก่อนด้วย เดิมเตรียมแค่ชุดเดิม เสียงประจำครั้งแรกจึงเงียบ */if(MSTEP[k])knWant(rs(MSTEP[k]));if(MSTEP[k]||/บอส/.test((MD[k]&&MD[k].n)||'')){knWant(rs('bossclang'));knWant(rs('bossimp'));if(BLAY[k])knWant(rs(BLAY[k]))}/* รอบ 297: เสียงตีและเสียงธาตุของมันพร้อมก่อนถูกตีครั้งแรก */knWant(rs(FGS[fgOf(k)]));const d9=MD[k];if(d9)[d9.el,d9.el2].forEach(e=>{const E=e&&MEFX[e];if(E){E.imp.forEach(a=>knWant(rs(a[0])));knWant(rs(E.rel));knWant(rs(E.cast))}})};
  const DG={t:0,n:0};/* ฆ่าหลายตัวพร้อมกัน (วิชากลุ่ม) เสียงร้องตายพร้อมกันไม่เกิน 2 ตัว ตัวอื่นเหลือเสียงร่างล้มเบาๆ */
  const mvPlay=(m,t,p,delay)=>{try{const v=MVOX[m.k];if(!v||!p||!v[t])return false;const q9=PV9.__Q9MV&&PV9.__Q9MV[m.k];let s9=v[t];if(q9&&q9[t]){const L9=rs(q9[t]);if(L9.length){if(L9.some(n=>KN.buf[n]))s9=q9[t];else{knWant(L9,1);SPA.q9fb=(SPA.q9fb|0)+1}}}/* รอบ 189: เสียงประจำอสูรชนิดนี้ รอบ 190: ถ้ายังถอดรหัสไม่เสร็จ ใช้เสียงเดิมของอสูรไปก่อน ไม่เงียบ */const now=Date.now();
-   if(t!=='die'&&now<(m.vt||0))return false;
+   if(t!=='die'&&now<(m.vt||0)&&!(t==='hurt'&&(m.vk==='call'||m.vk==='br')))return false;/* รอบ 318 (B318-07): ถูกตีตอนกำลังหอนหรือหายใจ ร้องเจ็บทันที เสียงเดิมถูกตัด เดิมเงียบได้ถึง 1.8 วินาที */
    if(t==='die'){if(now-DG.t>400){DG.t=now;DG.n=0}if(++DG.n>2)return false}
    const big9=t!=='br'&&!!(MSTEP[m.k]||/บอส/.test((MD[m.k]&&MD[m.k].n)||'')),g=Math.min(1.4,v.g*(big9?Math.max(p.g,.65)*1.5:p.g))*medCur*(t==='br'?.42:t==='call'?1:.9);if(g<.02)return false;/* รอบ 98: บอสและอสูรตัวใหญ่ คำราม ร้องเจ็บ จู่โจม ร้องตาย ดังสนั่น แม้อยู่ไกลในระยะได้ยินก็ยังดัง */
    if(Number.isFinite(p.x)&&Number.isFinite(p.y)){p=Object.assign({},p,{o:p.o||m,fo:p.fo||2});if(big9)p.fl=Math.max(p.fl||0,.65)}/* รอบ 262: เสียงอสูรตามตัวอสูรที่ขยับ บอสดังไม่ต่ำกว่าเดิม */
    const ok=knSp(rs(s9),g,p,1,delay||0,{ch:'mv'+mid(m),pri:t==='die'||t==='hurt',bus:'mon',rt:v.nl?v.r:0});if(ok&&v.nl&&v.mx&&v.mx[t])knSp(rs(v.mx[t]),g*(v.mg||.45),p,1,(delay||0)+.02,{bus:'mon',rt:v.mr});
-   if(ok){m.vt=now+(delay||0)*1000+(t==='call'?1800:t==='br'?900:650);SPA.mon++}return ok}catch(e){SPA.err++;return false}};
+   if(ok){m.vk=t;m.vt=now+(delay||0)*1000+(t==='call'?1800:t==='br'?900:650);SPA.mon++}return ok}catch(e){SPA.err++;return false}};
  /* ===== วิชา: รวมพลัง ปล่อยพลัง โดนเป้า แยกตามธาตุและชนิดวิชา ===== */
  const SK_CHG=.13;
  const SKC=(id,k)=>{const s=String(id||'');k=k||{};
@@ -31608,7 +31608,7 @@ try{(()=>{
   ['หา(เงิน|หิน|ตัง)|(หินต่ำ|หินกลาง|หินสูง|หินวิญญาณ|เหรียญทอง).{0,12}(หา|ได้|เอา)|ทำเงิน|รวยเร็ว|อยากรวย|ขาย(ของ|ไอเทม|วัตถุดิบ|ปลา)(ที่|ได้|ยังไง|ตรง)','ล่าอสูรแล้วขายวัตถุดิบที่ผู้แลกเงินเศรษฐีเฉียน ปลาขายให้ลุงผู้ตกปลา โลกปัจจุบันรับงานในแอปไรเดอร์ส่งอาหาร'],
   ['(ส่ง|ให้|โอน|แลกเปลี่ยน)ของ|เทรด','กด I เปิดกระเป๋า เลือกของ แล้วกด Shift Enter ส่งให้ผู้เล่นที่ยืนอยู่ภายใน 5 ก้าว'],
   ['ตั้งทีม|เข้าทีม|ชวนทีม|สร้างทีม|ออกจากทีม|ปาร์ตี้|(ตั้ง|เข้า|ชวน|รวม)ตี้','กด T เปิดเมนูทีม ชวนคน เรียกลูกทีม และให้กุญแจเรือ'],
-  ['ส่องกล้อง|(เปิด|ดู)กล้อง','เป็นเพื่อนกันก่อน แล้วกด F6 หมวดเพื่อน เลือกชื่อ เลือก ส่องกล้อง กด Esc หยุดดู ปิดไม่ให้ใครส่องได้ที่ ตั้งค่าเพื่อน'],
+  ['ส่องกล้อง','เป็นเพื่อนกันก่อน แล้วกด F6 หมวดเพื่อน เลือกชื่อ เลือก ส่องกล้อง กด Esc หยุดดู ปิดไม่ให้ใครส่องได้ที่ ตั้งค่าเพื่อน',0,/ส่อง\s*กล้อง|กล้อง\s*ส่อง|(ดู|เปิด)\s*กล้อง\s*(เพื่อน|เขา|คนอื่น)/],/* รอบ 318: ช่องที่ 4 = เทียบกับข้อความที่ยังมีวรรณยุกต์ ตัดวรรณยุกต์แล้ว กล้อง กับ กล่อง เขียนเหมือนกัน */
   ['(เพิ่ม|แอด|หา|ลบ|ขอเป็น|เลิกเป็น)(เพื่อน|สหาย)|คำขอเพื่อน|(ปุ่ม|เมนู|ระบบ)(เพื่อน|สหาย)|สหายร่วมมรรคา','กด Shift F1 เลือกชื่อ เลือก ขอเป็นเพื่อน เขารับแล้วจึงเป็นเพื่อนกัน ดูรายชื่อและตอบคำขอที่ F6 หมวดเพื่อน มีได้ 50 คน'],
   ['(ข้อความ|แชท|แชต|ทัก|คุย)ส่วนตัว|กระซิบ','กด Shift F1 ดูรายชื่อคนออนไลน์ กด Enter ที่ชื่อ แล้วเลือก ส่งข้อความส่วนตัว เพื่อนที่ออฟไลน์ฝากข้อความได้ที่ F6 หมวดเพื่อน'],
   ['สู้(กับ)?(ผู้เล่น|คน)|ตี(ผู้เล่น|คน)|โหมด(สันติ|สู้)|pvp|พีวีพี','กด Shift F3 เลือกโหมด สันติภาพ ตีใครไม่ได้และใครก็ตีคุณไม่ได้ แบบทั้งหมดไม่ตีทีม หรือแบบทีม'],
@@ -31650,25 +31650,25 @@ try{(()=>{
   ['แจ้ง(บั๊ก|บัก|ปัญหา)|ติดต่อ(ทีมงาน|แอดมิน|ผู้ดูแล|ผู้พัฒนา|ใคร|เจ้าของ)|แอดมิน|ทีมงาน|ใคร(สร้าง|ทำ)เกม|เจ้าของเกม|ผู้พัฒนา','กด Shift F7 ส่งข้อความถึงทีมงาน ทีมงานตอบกลับเป็นข้อความส่วนตัว'],
   ['(เริ่ม|หัด)(เล่น|ต้น)|เล่น(เกม)?(นี้)?(ยังไง|ไง|อย่างไร)|มือใหม่|ผู้เล่นใหม่|ควรทำอะไร|ทำอะไร(ต่อ|ก่อน)','กด Shift K ผู้ชี้ทางบอกว่าควรทำอะไรต่อ กด U ฟังคู่มือเกม กด M เลือกที่หมายแล้วกด Shift N เดินไปเอง'],
   ['กี่โมง|เวลาเท่าไ|วันนี้วันที่','กด Shift เท่ากับ ฟังเวลาและวันที่',1]
- ].map(x=>[X(x[0]),x[1],x[2]|0]);IQ.faq=FAQ;
- const faqA=(u,m)=>{const x=FAQ.find(q=>(m||!q[2])&&q[0].test(u));return x?x[1]:''};
+ ].map(x=>[X(x[0]),x[1],x[2]|0,x[3]||null]);IQ.faq=FAQ;
+ const faqA=(u,m,t)=>{const x=FAQ.find(q=>(m||!q[2])&&(q[3]?q[3].test(t):q[0].test(u)));return x?x[1]:''};
  const intOf=u=>(INT.find(x=>x[1].test(u))||[''])[0];
  const entA=(e,it,u)=>e.k==='i'?itemA(e.id,it==='where'||it==='drop'?'src':it,u):e.k==='g'?goodA(e.id):e.k==='m'?monA(e.id,it==='craft'||it==='src'?'where':it):e.k==='z'?zoA(e.id):e.k==='s'?skA(e.id,it):npA(e);
  const adm=u=>X('ลืมรหัส').test(u)?'ที่หน้าเข้าสู่ระบบ กดปุ่ม ลืมรหัสผ่าน ระบบส่งลิงก์ไปทางอีเมล ห้ามบอกรหัสให้ใคร':X('รหัส').test(u)?'กด Shift ขีดกลาง เปิดบัญชีและเปลี่ยนรหัสผ่าน ห้ามบอกรหัสให้ใคร':X('เติม|ซื้อหยก').test(u)?'กด F7 เปิดร้านหยกเซียน มีปัญหาเรื่องเงินส่งถึงทีมงาน กด Shift F7':'เรื่องนี้ทีมงานเป็นคนตรวจและตัดสิน กด Shift F7 ส่งถึงทีมงาน';
  /* ---------- ตัวตอบ: คืน {k ชนิด a ข้อความ} หรือ null ถ้าไม่ควรตอบ ลำดับ: เรื่องของทีมงาน ปุ่ม ชื่อเต็มที่พิมพ์ถูก ชนิดกับขั้น เรื่องที่ถามบ่อย ที่ล่า ชื่อที่พิมพ์เพี้ยน เรื่องต่อเนื่อง ชื่อไม่ครบ คู่มือ ---------- */
  const answer=(raw,o)=>{o=o||{};let t=String(raw||'').slice(0,240).replace(/\s+/g,' ').trim(),qt='',m=!!(o.p||o.m);const rp=/^ตอบกลับ (.{1,24}?) \(\1 พูดว่า ([\s\S]*?)\) ?([\s\S]*)$/.exec(t);if(rp){if(rp[1]===IQN||/ตวดระบบ/.test(rp[1]))m=true;qt=rp[2];t=rp[3]}
   if(/ผู?\s*ตรวจ\s*ระบบ|ผูตรวจ|ตวดระบบ|ตรวดระบบ/.test(tl(t)))m=true;t=t.replace(/(ผู้?|พู่?)?\s*(ตรวจ|ตวด|ตรวด)\s*ระบบ|ผู้ตรวจ/g,' ').replace(/\s+/g,' ').trim();const u=tl(t),q=QRE.test(u);if(!q&&!m)return null;const how=m||HOW.test(u);
-  if(ADM.test(u))return{k:'adm',a:adm(u)};const it=intOf(u);if(it==='key'){const f=faqA(u,m);if(f)return{k:'faq',a:f};const a=keyA(t);if(a)return{k:'key',a}}
+  if(ADM.test(u))return{k:'adm',a:adm(u)};const it=intOf(u);if(it==='key'){const f=faqA(u,m,t);if(f)return{k:'faq',a:f};const a=keyA(t);if(a)return{k:'key',a}}
   if(m&&X('(เป็น|คือ|นี่)?\\s*(คน(จริง)?|บอท|บอต|\\bai\\b|เอไอ|หุ่นยนต์|ระบบ|อัตโนมัติ)\\s*(ไหม|มั้ย|หรือ|รึ|ใช่|หรอ|เหรอ)').test(u))return{k:'ai',a:'ผมเป็นระบบตอบอัตโนมัติของเกม ไม่ใช่คน เรื่องที่ผมตอบไม่ได้ ส่งถึงทีมงาน กด Shift F7'};
   const F=find(t),e0=F[0];if(!m&&CAS.test(u)&&!(e0&&e0.ex&&e0.e.q.length>=8))return null;const R=(e,i)=>{IQ.ctx[o.f||'']={e,t:Date.now()};return{k:e.k,a:entA(e,i||(e.k==='i'?'craft':'where'),u),id:e.id}};if(e0&&e0.ex&&e0.e.q.length>=4&&(it||m||(e0.e.k==='i'&&isBx(e0.e.id))))return R(e0.e,it||'what');
   const T1=tier(t);if(T1)return{k:'tier',a:T1};
   if(HOOK.npcAns&&(REC.test(u)||/ล่า.{0,14}(ไหน)/.test(t)||(GO.test(u)&&(m||realmQ(t))))){const a=huntA(t);if(a)return{k:'rec',a}}
-  if(how&&(q||!BUG.test(u))){const a=faqA(u,m);if(a)return{k:'faq',a}}
+  if(how&&(q||!BUG.test(u))){const a=faqA(u,m,t);if(a)return{k:'faq',a}}
   if(e0&&(it||m))return R(e0.e,it);
   for(const[k,re]of POP)if(re.test(u)&&HOOK.npcAns){const a=HOOK.npcAns(k,t);if(a)return{k,a}}
   if((it&&it!=='key')||(m&&!BUG.test(u))){let c=null;if(qt)c=(find(qt)[0]||{}).e||null;const p=IQ.ctx[o.f||''];if(!c&&p&&Date.now()-p.t<180000&&(m||X('^\\s*(แล้ว|ละ|แล้วก็|มัน|อันนี้|ตัวนี้)').test(u)))c=p.e;const L=c?[]:part(t,m,it);if(c)return R(c,it);if(L.length){if(L[0].k==='g'&&it==='price'){const w=GD.m[L[0].id].l[0][1],G=[...new Set(L.filter(e=>e.k==='g').map(e=>e.id))].map(i=>GD.m[i]).filter(g=>g.l[0][1]===w).slice(0,3);return{k:'g',a:G.map(g=>g.n+' '+g.l[0][0]+' บาท').join(' ')+' ขายที่'+w+'ในโลกปัจจุบัน',id:L[0].id}};return R(L[0],it)}}
   if(it==='craft'||it==='src'||it==='price'){const w=KW.find(w=>u.includes(X(w).source));if(w||X('อาวุธ|ศาสตรา').test(u))return{k:'ask',a:'บอกขั้นพลังมาด้วย เช่น '+(w||'กระบี่')+'ขั้นสร้างรากฐานทำยังไง'}}
-  if(q&&(m||HT.test(u))){const a=guideA(t,m);if(a)return{k:'guide',a}}
+  if(q&&(HT.test(u)||(m&&!BUG.test(u)))){const a=guideA(t,m);if(a)return{k:'guide',a}}/* รอบ 318: แจ้งว่าของเสียโดยไม่ได้ถามวิธี ไม่เอาข่าวเก่ามาตอบ ให้ส่งถึงทีมงาน */
   if(!m)return ASK.test(u)&&words(t).some(w=>w.length>=3&&!WEAK.has(w))?{k:'un',a:'เรื่องนี้ผมยังไม่รู้ ส่งถามทีมงานได้ กด Shift F7'}:null;if(X('สวัสดี|หวัดดี|ดีครับ|ดีคับ|ดีค่ะ|ฮัลโหล|hello|^hi\\b').test(u))return{k:'hi',a:'สวัสดี มีอะไรสงสัยเรื่องในเกม ถามได้เลย'};if(X('ขอบคุณ|ขอบใจ|thank').test(u))return{k:'thx',a:'ยินดี ถามได้ตลอด'};if(!t)return{k:'hi',a:'มีอะไรถามได้เลย บอกชื่อของ อสูร หรือสถานที่มาด้วย'};
   if(BUG.test(u))return{k:'no',a:'ขอบคุณที่บอก กด Shift F7 ส่งรายละเอียดถึงทีมงาน บอกว่าอยู่ที่ไหนและกดอะไรก่อนเกิด'};if(!q)return X('เก่ง|เยี่ยม|สุดยอด|ดีมาก|น่ารัก|เจ๋ง|เทพ').test(u)?{k:'thx',a:'ขอบคุณ ถามได้ตลอด'}:{k:'no',a:'ถามเรื่องในเกมได้เลย ถ้าจะแจ้งปัญหา กด Shift F7 ส่งถึงทีมงาน'};
   return{k:'no',a:'เรื่องนี้ผมยังไม่รู้ ลองบอกชื่อของ อสูร หรือสถานที่ให้เต็ม หรือส่งถึงทีมงาน กด Shift F7'}};
