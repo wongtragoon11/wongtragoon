@@ -11,9 +11,10 @@ const FIXS = 'ซ่อม' + 'อัตโนมัติ: '; // หัวข�
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 // ตัวซ่อมที่วัดความหนักของเครื่องทำงานได้จริงบนเครื่องที่ถูกหน่วง ไม่ใช่การฟ้องเท็จ จึงไม่นับ (ข้อความของตัวซ่อมพวกนี้มีคำว่า หนักเกิน หรือ ใช้เวลาเกิน)
 const SLOW = /หนักเกิน|ใช้เวลาเกิน/, ROAM = /^อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน)/, WAIT = 21000; // ตัวกันที่จับเวลาใช้เกณฑ์ 12 วินาที จึงยืนรอให้เกินเกณฑ์ก่อนอ่านผล
+// ถามตัวตรวจเบื้องหลังก่อนตัวตรวจตอนเริ่มเสมอ ตัวตรวจตอนเริ่มทำรวดเดียวหน้าเกมค้าง 1 ถึง 3 วินาที เสียงที่จบระหว่างนั้นยังไม่ถูกเก็บ ตัวตรวจเสียงจึงฟ้องเท็จ (B328-03)
 const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof BUGL!=='undefined'&&Array.isArray(BUGL))?BUGL:null,dg=[];
-  (window.__R5DGH||[]).forEach(f=>{try{f(dg)}catch(e){dg.push('ตัวตรวจตอนเริ่มพัง '+e.message)}});
   const ck=[];CHK.forEach(f=>{try{(f()||[]).forEach(x=>ck.push(String(x)))}catch(e){ck.push('ตัวตรวจพัง '+e.message)}});
+  (window.__R5DGH||[]).forEach(f=>{try{f(dg)}catch(e){dg.push('ตัวตรวจตอนเริ่มพัง '+e.message)}});
   return {n:G.length,ids:G.map(g=>g.id),hit:G.filter(g=>g.hit||g.ok||g.bad||g.offT).map(g=>[g.id,g.n,g.hit|0,g.ok|0,g.bad|0,String(g.lastM||'')]),
    kp:K?[K.back|0,K.set|0,K.cut|0,K.err|0,String(K.last||'')]:null,log:B?B.map(e=>String(e.s)+': '+String(e.m)):null,dg:dg.map(String),ck,mode:String(mode)}})()`;
 (async () => {
