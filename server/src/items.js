@@ -107,7 +107,8 @@ class Items extends Money {
     if (o.lk && !r && luck(this.T.FEST, uid, p[1], p[3], p[4]) !== p[2]) r = 'luk'; // รอบ 294: กล่องนั้นไม่ได้ของชิ้นนี้
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + (o.sold === 1 ? e.w : o.sold(p)); if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
-    if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null) r = 'buy'; }
+    if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null && !(k === 'pfix' && (e.d[p[0]] || 0) <= this.gotJ(uid, p[0]) + 1e-6)) r = 'buy'; }
+    if (!r && k !== 'pfix') for (const id in e.d) if (e.d[id] > 0 && this.X.CON.includes(id)) this.q.setLim.run(uid, 'gj.' + id, 0, this.gotJ(uid, id) + e.d[id]);
     if (o.xf && !r) { const id = Object.keys(e.d)[0]; r = this.xfer(uid, o.xf, p[0], p[1], id, Math.abs(e.d[id]), now); } return r;
   }
   // ส่งของระหว่างผู้เล่น ช่อง xo: ของผู้ส่ง บวก = ส่งแล้วรอผู้รับ ลบ = ผู้รับได้แล้ว มีเศษครึ่ง = คืนผู้ส่งแล้ว (จำนวนของเป็นจำนวนเต็มเสมอ) ลบและมีเศษ = ได้ทั้งสองฝั่ง ต้องมีรายการหักคืนตามมา ข้ามวันแล้วยังไม่มีจึงฟ้อง
@@ -116,6 +117,8 @@ class Items extends Money {
     if (dir === 'in') { const r = this.pairOf(other, did, id, q, now); if (r === 'dup' && this.fresh1(uid)) return ''; /* เซฟของผู้รับย้อนไปก่อนได้ของ ผู้ส่งส่งซ้ำให้ */ if (r !== 'wait') return r; if (this.wait.length < 2000) this.wait.push({ uid, from: other, did, id, q, t: now }); return ''; }
     const r = this.q.limK.get(uid, key), h = r ? Math.floor(Math.abs(r.c)) : 0; if (dir === 'cn') { if (r && r.c % 1 && q === h) set(r.d, r.c < 0 ? -h : h); return ''; } if (!r || r.c % 1) return this.fresh1(uid) ? '' : 'src'; if (q !== h) return 'amt'; set(r.d, r.c + (r.c < 0 ? -.5 : .5)); return '';
   }
+  // รอบ 311 (B311-05): ของใช้ร้านหยกที่เข้ากระเป๋าคนนี้โดยถูกกติกามาแล้วรวมกี่ชิ้น (ของขวัญของผู้พัฒนา กล่องของขวัญ หีบประจำวัน) กระเป๋าเสียแล้วเกมคืนให้ (pfix) ไม่เกินนี้ถือว่าถูก แม้ไม่เคยซื้ออะไรด้วยหยก
+  gotJ(uid, id) { const g = this.q.limK.get(uid, 'gj.' + id); return g ? g.c : 0; }
   fresh1(uid) { const S = this.get(uid); return !S || !S.x || !S.x.s; }
   pairOf(from, did, id, q, now) {
     const key = 'xo:' + did + ':' + id, r = this.q.limK.get(from, key); if (r && r.c < 0) return 'dup'; if (r) { if (Math.floor(r.c) !== q) return 'amt'; this.q.setLim.run(from, key, r.d, -r.c); return ''; }
