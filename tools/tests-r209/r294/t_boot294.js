@@ -3,23 +3,26 @@
 // ทำไมต้องมี: ตัวกันใหม่ของร้านหยกฟ้องว่าลูปหยุดเดินบนเครื่องผู้เล่นจริง 11 เครื่องทันทีที่ขึ้นเว็บ (25 ธ.ค. 2569 01:56) ทั้งที่ลูปไม่ได้หยุด
 // ชุดทดสอบเดิมล้างตัวนับของตัวกันก่อนแกล้งทำพัง จึงไม่มีข้อไหนดูว่าตอนเปิดเกมปกติมีตัวกันฟ้องหรือเปล่า ชุดนี้ดูทุกตัวของทุกระบบ ไม่ใช่เฉพาะร้านหยก
 // เครื่อง ก คอมพิวเตอร์ความเร็วปกติ   เครื่อง ข โทรศัพท์ หน่วงหน่วยประมวลผล 4 เท่า (เครื่องจริงช้ากว่าเครื่องทดสอบ ลำดับของตัวจับเวลาตอนเปิดเกมจึงต่างกัน)
-// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 9 ไม่ผ่าน 0    ราว 1 นาที
+// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 13 ไม่ผ่าน 0    ราว 1 นาที
+// ข้อ ง1 ถึง ง4 เพิ่มรอบ 328 (B328-01 เข้าเกมแล้วขยับไม่ได้นาน): นับจำนวนครั้ง ไม่จับเวลา ผลจึงไม่ขึ้นกับความเร็วเครื่อง เกมรุ่นก่อนแก้ตกข้อ ง1 ด้วยเลขราว 7,000 ครั้ง
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FIXS = 'ซ่อม' + 'อัตโนมัติ: '; // หัวข้อของบันทึกบั๊กที่ตัวซ่อมเขียน
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 // ตัวซ่อมที่วัดความหนักของเครื่องทำงานได้จริงบนเครื่องที่ถูกหน่วง ไม่ใช่การฟ้องเท็จ จึงไม่นับ (ข้อความของตัวซ่อมพวกนี้มีคำว่า หนักเกิน หรือ ใช้เวลาเกิน)
 const SLOW = /หนักเกิน|ใช้เวลาเกิน/, ROAM = /^อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน)/, WAIT = 21000; // ตัวกันที่จับเวลาใช้เกณฑ์ 12 วินาที จึงยืนรอให้เกินเกณฑ์ก่อนอ่านผล
+// ถามตัวตรวจเบื้องหลังก่อนตัวตรวจตอนเริ่มเสมอ ตัวตรวจตอนเริ่มทำรวดเดียวหน้าเกมค้าง 1 ถึง 3 วินาที เสียงที่จบระหว่างนั้นยังไม่ถูกเก็บ ตัวตรวจเสียงจึงฟ้องเท็จ (B328-03)
 const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof BUGL!=='undefined'&&Array.isArray(BUGL))?BUGL:null,dg=[];
-  (window.__R5DGH||[]).forEach(f=>{try{f(dg)}catch(e){dg.push('ตัวตรวจตอนเริ่มพัง '+e.message)}});
   const ck=[];CHK.forEach(f=>{try{(f()||[]).forEach(x=>ck.push(String(x)))}catch(e){ck.push('ตัวตรวจพัง '+e.message)}});
+  (window.__R5DGH||[]).forEach(f=>{try{f(dg)}catch(e){dg.push('ตัวตรวจตอนเริ่มพัง '+e.message)}});
   return {n:G.length,ids:G.map(g=>g.id),hit:G.filter(g=>g.hit||g.ok||g.bad||g.offT).map(g=>[g.id,g.n,g.hit|0,g.ok|0,g.bad|0,String(g.lastM||'')]),
    kp:K?[K.back|0,K.set|0,K.cut|0,K.err|0,String(K.last||'')]:null,log:B?B.map(e=>String(e.s)+': '+String(e.m)):null,dg:dg.map(String),ck,mode:String(mode)}})()`;
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r294/t_boot294.js ไฟล์เกม'); process.exit(2); }
   const H = await mk(file, {}), slow = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   slow.on('page', async p => { try { const c = await slow.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); } catch (e) { console.log('วัดได้ หน่วงเครื่อง ข ไม่ได้ ' + e.message); } });
-  const A = wrap(await H.client('คนยืนเฉยคอม', 'b294a@test.x', {})), tA = Date.now(), B = wrap(await H.client('คนยืนเฉยมือถือ', 'b294b@test.x', { ctx: slow })), tB = Date.now();
+  const fast = await H.mkCtx({}); await fast.addInitScript(() => { let n = 0; const f = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { n++; return f(b); }; window.urlCount328 = () => n; }); // นับการขอที่อยู่จริงของไฟล์ตั้งแต่เปิดหน้าเว็บ
+  const A = wrap(await H.client('คนยืนเฉยคอม', 'b294a@test.x', { ctx: fast, settle: 10 })), u0 = await A.page.evaluate(() => window.urlCount328()), tA = Date.now(), B = wrap(await H.client('คนยืนเฉยมือถือ', 'b294b@test.x', { ctx: slow })), tB = Date.now();
   for (const [nm, C, t0] of [['ก คอมพิวเตอร์', A, tA], ['ข โทรศัพท์เครื่องช้า', B, tB]]) {
     const left = t0 + WAIT - Date.now(); if (left > 0) await sleep(left); const r = await C.ev(READ), k = nm[0];
     const fix = (r.log || []).filter(x => x.startsWith(FIXS) && !SLOW.test(x));
@@ -34,5 +37,23 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
   // ค1 รอบ 320 (B320-08): ข่าวเก่าลงทีหลังแล้วลำดับสลับ ตัวกันต้องเรียงเองเงียบๆ ไม่ฟ้องและไม่นับเป็นการซ่อม แต่ถ้าแย่งกันเรียงไม่จบต้องฟ้อง
   const n5 = await A.ev(`(()=>{const M=window.__MW,r=M.G.find(x=>x.id==='rc_news'),a=NEWS.find(n=>n&&n.gd==='r223'),b=NEWS.find(n=>n&&/^r222/.test(String(n.gd||''))),f0=M.fix,q0=r.nq|0,mix=()=>{b.id=a.id+50;r.bad=Date.now()-1e5;return !r.ok()},hit=()=>M.run('chk').some(x=>x.id==='rc_news'),o={};o.a=mix();o.b=hit();o.c=!!r.ok();o.d=M.fix-f0;o.e=(r.nq|0)-q0;r.nq=99;o.f=mix();o.g=hit();r.nq=q0;r.fix();o.h=hit();return o})()`);
   T('ค1 ข่าวเก่าลงทีหลัง ลำดับสลับ ตัวกันเรียงเองก่อน ไม่ฟ้อง ไม่นับเป็นการซ่อม และยังฟ้องเมื่อแย่งกันเรียงไม่จบ', JSON.stringify(n5) === '{"a":true,"b":false,"c":true,"d":0,"e":1,"f":true,"g":true,"h":false}', n5);
+  // ---------- ง เข้าเกมแล้วขยับได้ทันที (รอบ 328) ----------
+  const d0 = await A.ev("(()=>{const K=window.__AUDIO.KN;return {n:Object.keys(K.url).length,at:K.src?K.src.at.size:-1,mk0:K.src?K.src.mk0:-1,emb:Object.keys(K.bytes).length}})()"); console.log('วัดได้ ชื่อเสียง ' + d0.n + ' ขอที่อยู่จริงตอนเข้าเกม ' + u0 + ' ครั้ง');
+  T('ง1 เข้าเกมโดยไม่ขอที่อยู่จริงของเสียงทีละไฟล์ (เดิมราว 7,000 ครั้งรวดเดียว หน้าเกมค้าง) เสียงยังลงทะเบียนครบ', d0.n > 8000 && d0.at > 6500 && d0.mk0 >= 0 && d0.mk0 <= 20 && u0 <= 20, { d0, u0 });
+  // เสียงทุกแหล่งต้องถอดรหัสได้จริง: ฝังในไฟล์ ชุดเสริม ชุดประจำ 3 ชุด ลูปบรรยากาศ และชื่อแฝง ความยาวตรงกับทะเบียน
+  const PICK = "(()=>{const K=window.__AUDIO.KN,M=window.__SFXX189.man,B=Object.values(M.beds),q=(L,f)=>L.filter(n=>K.url[n]&&!K.buf[n]&&(!f||f(n))).slice(0,3);return {emb:q(Object.keys(K.bytes),n=>/^r_/.test(n)),ext:q(Object.keys(EXT188.has)),p0:q(M.e.filter(e=>e[1]===0).map(e=>e[0])),p1:q(M.e.filter(e=>e[1]===1).map(e=>e[0])),p6:q(M.e.filter(e=>e[1]===6).map(e=>e[0])),bed:q(B.map(b=>b[0])),al:q(Object.keys(M.al))}})()";
+  const hear = async L => { let r = []; for (let i = 0; i < 40; i++) { r = await A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,L=${JSON.stringify(L)};L.filter(n=>!K.buf[n]).forEach(n=>U.knWant(n,1));return L.map(n=>[n,K.buf[n]?K.buf[n].duration:0,K.dur[n],U.KQ.fail[n]|0])})()`); if (r.every(x => x[1] > 0)) break; await sleep(250); } return r; };
+  await A.press('right'); const pk = await A.ev(PICK), hv = await hear([].concat(...Object.values(pk))), off = hv.filter(x => !(x[1] > 0) || Math.abs(x[1] - x[2]) > .35 || x[3]);
+  T('ง2 เสียงจากทุกแหล่งถอดรหัสได้จริง ความยาวตรงกับทะเบียน (ฝังในไฟล์ ชุดเสริม ชุดประจำ ลูปบรรยากาศ ชื่อแฝง)', Object.values(pk).every(L => L.length > 0) && off.length === 0, { n: Object.values(pk).map(L => L.length), off: off.slice(0, 5) });
+  // เสียงที่ยังไม่ถอดรหัสต้องดังได้ทันทีจากตัวเล่นสำรอง และขอที่อยู่จริงเฉพาะเสียงนั้น
+  const pl = await A.ev("(()=>{const U=window.__AUDIO,K=U.KN,m0=K.src.mk,r=Object.keys(U.ROLE).find(r=>{const R=U.ROLE[r];return R.bus!=='bgm'&&!R.ins&&!R.loop&&R.kn&&R.kn.length&&R.kn.every(e=>!K.buf[e.kn])});if(!r)return {r:''};const e=U.play(r,.3);window.pl328=e&&e.a;return {r,src:e&&e.a?String(e.a.src).slice(0,5):'',mk:K.src.mk-m0}})()");
+  await sleep(700); const p2 = await A.page.evaluate(() => 1) && await A.ev("(()=>{const a=window.pl328;return a?[a.error?a.error.code:0,a.readyState,a.currentTime>0||a.ended]:null})()");
+  T('ง3 เสียงที่ยังไม่ถอดรหัสดังได้จากตัวเล่นสำรอง ขอที่อยู่จริงครั้งเดียว', pl.src === 'blob:' && pl.mk === 1 && !!p2 && p2[0] === 0 && p2[1] >= 2 && p2[2] === true, { pl, p2 });
+  // แกล้งทำทะเบียนหาย ทั้งเสียงที่ฝังในไฟล์และเสียงของชุดที่โหลดมา ต้องฟ้อง ซ่อมเอง แล้วเงียบ และเสียงกลับมาถอดได้
+  const LOST = "(window.__GDL278||[]).filter(g=>/^(en_|snl_)/.test(g.id)).map(g=>[g.id,String(g.chk()||'')]).filter(x=>x[1])", FIX = "(()=>{const fx=[];(window.__R5FXH||[]).forEach(h=>{try{h(fx)}catch(e){fx.push(['X',e.message])}});return fx.map(x=>x[0])})()";
+  const br = await A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,M=window.__SFXX189.man,L=[Object.keys(K.bytes).find(n=>/^r_/.test(n)&&!K.buf[n]),Object.keys(EXT188.has).find(n=>!K.buf[n]),M.e.find(e=>e[1]===0&&!K.buf[e[0]])[0],Object.values(M.beds).find(b=>K.url[b[0]]&&!K.buf[b[0]])[0]];L.forEach(n=>K.src.at.delete('kn:'+n));return {L,bad:${LOST}}})()`);
+  await A.ev(FIX); const after = await A.ev(`(()=>{const K=window.__AUDIO.KN;return {bad:${LOST},in:${JSON.stringify(br.L)}.map(n=>K.src.at.has(K.url[n])),size:K.src.at.size===K.src.n}})()`); /* ซ่อมครั้งเดียวต้องหาย (B328-02) */ const hb = await hear(br.L);
+  const rl = await A.ev(`(()=>{const q=window.__AUDIO.KN.src,H=()=>CHK.map(f=>{try{return f()}catch(e){return []}}).flat().filter(t=>/^เข้าเกม: .*ที่อยู่จริง/.test(String(t))).length,o=[];for(let i=0;i<230;i++)q.real.set('t328'+i,'blob:x'+i);q.err=2;o.push(H());const f=${FIX};o.push(f.includes('en_real'),q.real.size<=200,q.err,H());[...q.real.keys()].filter(k=>/^t328/.test(k)).forEach(k=>q.real.delete(k));return o})()`);
+  T('ง4 ทะเบียนเสียงหาย 4 เสียงจาก 4 แหล่ง และที่อยู่จริงค้างเกินเพดาน ตัวกันฟ้อง ซ่อมคืนเอง แล้วเงียบ เสียงกลับมาถอดรหัสได้', br.bad.some(x => x[0] === 'en_src') && after.bad.length === 0 && after.in.every(Boolean) && after.size && hb.every(x => x[1] > 0) && JSON.stringify(rl) === '[1,true,true,0,0]', { br, after, hb, rl });
   await H.close(); process.exit(done('รอบ 294 เปิดเกมแล้วทุกตัวกันเงียบ') ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

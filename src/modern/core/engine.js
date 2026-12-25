@@ -65,7 +65,7 @@ try{(()=>{
    earRun(now);each('tick',now)}catch(e){MW.er('engine','ลูปเกม',e)}finally{MW.busy=0}};
  MW.tick=tick;
  const loop=()=>{try{if(MW.iv)clearInterval(MW.iv)}catch(e){}MW.busy=0;MW.iv=setInterval(tick,250);tick()};/* เริ่มหรือเริ่มใหม่แล้วทำงานหนึ่งรอบทันที เวลารอบล่าสุดจึงสดตั้งแต่ตอนซ่อม (บทเรียนรอบ 206: เดิมตัวตรวจเบื้องหลังเห็นเวลาเก่าค้างได้อีก 0.25 วินาทีหลังซ่อม) */
- MW.start=()=>{try{if(MW.started)return;MW.started=Date.now();each('start');loop();const b=MW.run('all');if(b.length)MW.note('ตัวกันไม่ผ่านตอนเริ่ม '+b.map(r=>r.id).join(' '))}catch(e){MW.er('engine','เริ่มระบบ',e)}};
+ MW.start=()=>{try{if(MW.started)return;MW.started=Date.now();each('start');loop()}catch(e){MW.er('engine','เริ่มระบบ',e)}};
  const chk=()=>{const o=[];try{
    NEED.forEach(n=>{const s=MW.sys[n];if(!s)o.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน');else if(s.fail)o.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ตั้งไม่สำเร็จ')});
    if(MW.started&&!document.hidden&&Date.now()-MW.tickT>5000)o.push('โลกปัจจุบัน: ลูปเกมหยุดทำงาน');
@@ -83,7 +83,8 @@ try{(()=>{
    NEED.forEach(n=>{if(!MW.sys[n])is.push('โลกปัจจุบัน: ระบบ'+TH[n]+' ไม่ได้ลงทะเบียน')});
    const ids=MW.G.map(r=>r.id);if(new Set(ids).size!==ids.length)is.push('โลกปัจจุบัน: รหัสกฎในทะเบียนตัวกันซ้ำกัน');
    MW.G.forEach(r=>{if(typeof r.ok!=='function'||typeof r.w!=='string'||!r.w)is.push('โลกปัจจุบัน: กฎ '+r.id+' ไม่ครบ')})});
-  for(let k=0;k<24;k++)pc(is=>MW.run('all',k,24).forEach(r=>is.push('โลกปัจจุบัน: '+r.w)));
+  /* รอบ 328 (B328-01): เดิมตอนเริ่มเกมรันกฎครบทุกข้อรวดเดียวอีกรอบ (MW.start) หน้าเกมค้างซ้ำทันทีที่เข้าเกม 0.3 วินาทีบนคอมพิวเตอร์ 1.2 วินาทีขึ้นไปบนโทรศัพท์ ทั้งที่ตัวตรวจตอนเริ่มทำครบอยู่แล้วทีละชิ้น จึงให้รอบที่แบ่งชิ้นนี้จดผลแทน */
+  let b0=[];for(let k=0;k<24;k++)pc(is=>{const b=MW.run('all',k,24);b.forEach(r=>is.push('โลกปัจจุบัน: '+r.w));if(!b0)return;b.forEach(r=>b0.push(r.id));if(k===23){if(b0.length)MW.note('ตัวกันไม่ผ่านตอนเริ่ม '+b0.join(' '));b0=null}});
   NEED.forEach(n=>pc(is=>{const s=MW.sys[n];if(s&&typeof s.dgh==='function'){try{s.dgh(is)}catch(e){MW.er(n,'dgh',e)}}}))}
  MW.reg('engine',{});
  MW.rule('e_loop','ลูปเกมของโลกปัจจุบันทำงาน',()=>!MW.started||!!MW.iv,()=>loop(),{sys:'engine'});

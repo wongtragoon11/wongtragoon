@@ -30,7 +30,7 @@ const EXP0 = { plon: 'r_lnon_1', ploff: 'r_lnoff_1', chat: 'r_lnsw_1', chatin: '
   await sleep(400);
   const pl = {};
   for (const r of Object.keys(EXP)) {
-    pl[r] = await A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,f='${EXP[r]}',x=U.play('${r}',1);if(!x||!x.a)return 'ไม่เล่น';const a=x.a,ok=(a.src&&a.src===K.url[f])||(a.buffer&&a.buffer===K.buf[f]);try{a.pause&&a.pause()}catch(e){}try{a.stop&&a.stop()}catch(e){}return ok?1:'ไฟล์อื่น'})()`);
+    pl[r] = await A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,f='${EXP[r]}',x=U.play('${r}',1);if(!x||!x.a)return 'ไม่เล่น';const a=x.a,ok=(a.src&&a.src===(K.src.real.get(K.url[f])||K.url[f]))||(a.buffer&&a.buffer===K.buf[f]);try{a.pause&&a.pause()}catch(e){}try{a.stop&&a.stop()}catch(e){}return ok?1:'ไฟล์อื่น'})()`);
     await sleep(250);
   }
   T('ข3 เล่นจริงทั้ง 9 หน้าที่ ได้ยินเสียงที่เลือก', Object.values(pl).every(v => v === 1), pl);

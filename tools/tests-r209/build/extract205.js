@@ -12,7 +12,7 @@ const { mk, wrap, sleep } = require('../r201/lib');
     const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s) };
     for (const nm of names) {
       const L = KN.url[nm] ? [nm] : U.rs(nm); out[nm] = [];
-      for (const n of L) { let u8 = KN.bytes[n]; if (!u8 && KN.url[n]) { try { u8 = new Uint8Array(await (await fetch(KN.url[n])).arrayBuffer()) } catch (e) { u8 = null } } out[nm].push([n, u8 ? b64(u8) : null, KN.dur[n] || 0]) }
+      for (const n of L) { let u8 = KN.bytes[n]; if (!u8 && KN.url[n]) { try { u8 = new Uint8Array(await KN.src.data(KN.url[n])) } catch (e) { u8 = null } } out[nm].push([n, u8 ? b64(u8) : null, KN.dur[n] || 0]) }
     }
     return out;
   }, names);

@@ -17,7 +17,7 @@ const SQOLD = { eat: ['r_eat_1'], sip: ['r_sipw_1', 'r_ahh_1'], brew: ['r_pourw_
   // จดเสียงที่เริ่มเล่นจริงทุกเสียง (ดักที่ตัวเล่นเสียงของเบราว์เซอร์ในหน้าทดสอบเท่านั้น ไม่แตะตัวเกม)
   await A.ev(`(()=>{if(window.__T222I)return 1;const L=window.__T222I=[];const S0=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){try{L.push({b:this.buffer,t:Date.now()})}catch(e){}return S0.apply(this,a)};const P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...a){try{L.push({u:this.src,t:Date.now()})}catch(e){}return P0.apply(this,a)};return 1})()`);
   const now = () => A.ev('Date.now()');
-  const got = (L, t0) => A.ev(`(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222I.some(x=>x.t>=t0&&((x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===K.url[f]))))})()`);
+  const got = (L, t0) => A.ev(`(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222I.some(x=>x.t>=t0&&((x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===(K.src.real.get(K.url[f])||K.url[f])))))})()`);
   const heard = async (f, t0) => (await got([f], t0)).length === 1;
   const st0 = await A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,P=${JSON.stringify(P)},o={};Object.keys(P).forEach(r=>{o[r]=(U.ROLE[r].kn||[]).map(e=>e.kn).join(',')});const M=window.__SFXX189&&window.__SFXX189.man,X=M&&M.i222||{},old=X.old||{};
     const sq={};${JSON.stringify(Object.keys(SQ))}.forEach(k=>{sq[k]=JSON.stringify(U.SEQ[k])});const ins={};${JSON.stringify(NOINS)}.forEach(r=>{ins[r]=U.ROLE[r]&&U.ROLE[r].ins||''});
@@ -30,7 +30,7 @@ const SQOLD = { eat: ['r_eat_1'], sip: ['r_sipw_1', 'r_ahh_1'], brew: ['r_pourw_
   // ผู้เล่นคนที่สองยืนข้างกัน ได้ยินการกระทำของผู้เล่นคนแรกจริง (กฎผู้บงการ: ผู้เล่นคนอื่นต้องได้ยินการกระทำของคนอื่น)
   const B = wrap(await H.client('t222ib', 't222ib@x.th', {})); await sleep(4000);
   await B.ev(`(()=>{if(window.__T222I)return 1;const L=window.__T222I=[];const S0=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){try{L.push({b:this.buffer,t:Date.now()})}catch(e){}return S0.apply(this,a)};const P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...a){try{L.push({u:this.src,t:Date.now()})}catch(e){}return P0.apply(this,a)};return 1})()`);
-  const gotB = (L, t0) => B.ev(`(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222I.some(x=>x.t>=t0&&((x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===K.url[f]))))})()`);
+  const gotB = (L, t0) => B.ev(`(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222I.some(x=>x.t>=t0&&((x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===(K.src.real.get(K.url[f])||K.url[f])))))})()`);
   await A.play(); await B.play();
   const pA = await A.ev('({x:S.x,y:S.y})'); await B.tp(pA.x + 2, pA.y); await sleep(3000); await B.play();
   const hb = {};
