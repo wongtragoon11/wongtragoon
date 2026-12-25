@@ -1,7 +1,29 @@
 {
  "r": "319",
- "doing": "หาเสียงพูดของผู้คนในโลกปัจจุบัน (สาวเซเว่น เด็ก บาริสต้า แม่ค้า ฯลฯ) ทำหน้าฟังเลือกให้ผู้บงการ ไม่แตะโค้ดเกม",
+ "doing": "หน้าฟังเลือกเสียงพูดของผู้คนโลกปัจจุบัน ชุดที่ 13 ถึง 16 เสร็จแล้ว รอผู้บงการเลือก ยังไม่แตะเกม เครื่องมืออยู่ tools/voice สาขา round319 (เอกสารอย่างเดียว พ่วงขึ้น main กับงานใส่เสียงลงเกม)",
  "state": "on",
- "files": [],
- "t": 1798180651451
+ "files": [
+  "FILE_MAP.md",
+  "tools/voice/base.py",
+  "tools/voice/bn.py",
+  "tools/voice/choices319.tsv",
+  "tools/voice/cons.py",
+  "tools/voice/dec.py",
+  "tools/voice/gen.py",
+  "tools/voice/hear.py",
+  "tools/voice/pack.py",
+  "tools/voice/page.css",
+  "tools/voice/page.py",
+  "tools/voice/pick.py",
+  "tools/voice/ref319.npz",
+  "tools/voice/roles.py",
+  "tools/voice/say.py",
+  "tools/voice/thaiear.py",
+  "tools/voice/tpage.cjs",
+  "tools/voice/vb.py",
+  "tools/voice/vx.py"
+ ],
+ "t": 1798185406522,
+ "branch": "round319",
+ "sha": "4869fcc0d5b3"
 }
