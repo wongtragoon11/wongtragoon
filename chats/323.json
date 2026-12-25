@@ -5,6 +5,7 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/rules/clip-seed.tsv",
   "server/src/clips.js",
   "server/test/t_clips323.js",
   "src/game/audio-engine.js",
@@ -20,6 +21,7 @@
   "src/modern/systems/tiktokSystem.js",
   "src/modern/systems/trainSystem.js",
   "src/modern/systems/worldSystem.js",
+  "tools/cliplib.js",
   "tools/gate.js",
   "tools/precheck.js",
   "tools/songlib/channels322.json",
@@ -43,11 +45,9 @@
   "tools/tests-r209/r322/live322.js",
   "tools/tests-r209/r322/t_tik322.js",
   "tools/tests-r209/r322/ttstub322.js",
-  "tools/tests-r209/r324/t_car324.js",
-  "server/rules/clip-seed.tsv",
-  "tools/cliplib.js"
+  "tools/tests-r209/r324/t_car324.js"
  ],
- "t": 1798204988386,
+ "t": 1798205112283,
  "branch": "HEAD",
- "sha": "fdc8ea03a8f4"
+ "sha": "ca2e3efc67de"
 }
