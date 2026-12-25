@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ออกแล้วเข้ารถไม่มีโฆษณาซ้ำ รถเหมือนกันทุกโลก เพื่อนที่นั่งอยู่ไม่หลุดจากรถ">
-<meta name="ipo-build" content="1798210028610">
+<meta name="ipo-build" content="1798210302373">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -30916,7 +30916,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(Sb.tk!==tk){try{if(typeof un==='function')un()}catch(e){}return false}Sb.un=typeof un==='function'?un:null;if(!Sb.un){Sb.tk=null;Sb.u=''}return !!Sb.un}catch(e){Sb.un=null;Sb.tk=null;Sb.u='';bad('ฟังข้อมูลเพลงในรถ',e);return false}};
  /* ---------- รอบ 269 รถรอบตัว: NR.L รถของผู้เล่นคนอื่นในระยะ RHOLD เรียงใกล้ไปไกล (u เจ้าของ x y ช่องของตัวรถที่ใกล้เราที่สุด d ระยะ e หมดสัญญาเป็นวินาที n ชื่อเจ้าของ) NR.own รถของเราเองตอนเราไม่ได้นั่งอยู่
     NR.in เวลาที่รถแต่ละคันเข้าระยะ NR.sub ตัวฟังแถวเพลงของรถรอบตัว (รหัสเจ้าของ ไป ตัวฟัง) NR.cur รถคันที่เครื่องนี้เลือกฟังอยู่ NR.subs NR.loads เวลาที่เริ่มฟังและโหลดเพลงในนาทีล่าสุด (งบ) ---------- */
- const NR={t:0,L:[],own:null,in:new Map(),sub:new Map(),cur:'',swK:'',swT:0,subs:[],loads:[],said:'',scanN:0,stepN:0,pickN:0,budN:0,subN:0,loadN:0,err:0};
+ const NR={t:0,L:[],own:null,in:new Map(),sub:new Map(),cur:'',swK:'',swT:0,setT:0,subs:[],loads:[],said:'',scanN:0,stepN:0,pickN:0,budN:0,subN:0,loadN:0,err:0};
  /* รอบ 324 (B324-03 ผู้บงการแจ้ง 25 ธ.ค. 2569 18:36 เพลงไม่ออกนอกรถในโลกผู้ฝึกตน): เพลงจากรถได้ยินนอกรถทุกโลกที่รถเข้าได้ ถามระบบรถ ห้ามถาม MW.inMw อย่างเดียว ของใหม่ที่เล่นในรถใช้ outW ตัวเดียวกัน */
  const outW=()=>{try{if(MW.inMw===true)return true;const c=CARS();return !!(c&&c.inDrv&&c.inDrv())}catch(e){return false}};
  const outOk=()=>{try{return outW()&&!DEV.ios&&!CFG.xo}catch(e){return false}};
@@ -31005,7 +31005,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    NR.L.forEach(a=>{if(st&&!st.own&&a.u===st.u)return;const r=nrec(a.u);if(!r||r.e!==a.e||sNow()-r.t>STALE)return;add(a,r,0)});
    if(!L.length){NR.cur='';return null}
    L.sort((p,q)=>q.g-p.g);let b=L[0];const c0=L.find(x=>x.a.u===NR.cur)||L.find(x=>x.cur);if(c0&&c0!==b){if(b.g<c0.g*1.5)b=c0;else if(c0.cur&&!b.cur){if(NR.swK!==b.lv.k){NR.swK=b.lv.k;NR.swT=now}if(now-NR.swT<SWGAP)b=c0}}else NR.swK='';/* รอบ 324 (B324-11): เพลงที่ตัวเล่นถืออยู่ได้ก่อน อีกคันต้องดังกว่าต่อเนื่อง SWGAP จึงเปลี่ยน เดิมลงจากรถที่จอดติดกันสองคัน หรือเดินผ่าน เพลงสลับไปมา โหลดใหม่ทุกครั้ง */
-   if(!b.cur){if(!b.own&&(now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<(RX.hold&&RX.cur&&RX.cur.ok?HDEB:NDEB)||(b.lv.pos>=0&&b.lv.pos<SETS&&!(NR.cur===b.a.u&&endish()))))return null;NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
+   if(!b.cur){if(!b.own&&b.lv.pos>=0&&b.lv.pos<SETS&&!(NR.cur===b.a.u&&endish())){if(NR.cur===b.a.u)NR.setT=now;return null}/* รอเพลงใหม่ของรถคันเดิมไม่กี่วินาที ดนตรีของเกมยังไม่กลับมาคั่น (carSong) */if(!b.own&&now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<(RX.hold&&RX.cur&&RX.cur.ok?HDEB:NDEB))return null;NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
    if(NR.cur!==b.a.u){NR.cur=b.a.u;NR.pickN++}const w=b.lv;w.g=Math.min(OUTK,b.g);w.out=1;w.src=b.a.u;w.n=b.a.n;return w}catch(e){NR.err++;bad('เพลงของรถรอบตัว',e);return null}};
  const want=now=>{now=now||Date.now();const st=seat();RX.seat=st;scan(now);const w=st?inWant(st):null;if(w){w.g=1;w.out=0;NR.cur='';return w}return outWant(st,now)};
  /* ---------- ตัวเล่น YouTube ---------- */
@@ -31351,7 +31351,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    else if(CFG.off&&!RX.offSaid){const r=RIDE.rec;if(r&&RIDE.u===st.u&&r.e===st.e&&sNow()-r.t<=STALE&&live(r,0)){RX.offSaid=1;tell('เพลงในรถปิดอยู่ในเครื่องนี้'+MW.hint('rdoff268','กด 9 เพื่อเปิด','แตะ เพลงในรถ เพื่อเปิด'))}}};
  /* ตัวเฝ้าแยกจากลูปเกม: เกมหยุด (ถูกเตะ ออกจากระบบ) หรือลูปเกมค้าง เพลงต้องหยุด ไม่ค้างดังเป็นเพลงผี */
  const guard=()=>{try{const n=Date.now(),g0=R.gdT;R.gdT=n;if(!(RX.cur||RX.vis))return;if(halted()){hardStop();return}if(n-R.tickT>6000&&n-g0<4000){if(RX.cur)hold(n);boxSet(0)}}catch(e){}};/* รอบ 324 (B324-11): ตัวเฝ้าเองก็เพิ่งตื่น = ทั้งหน้าเกมหยุดไป (จอดับ เครื่องค้าง) รอลูปเกมก่อน เดิมทิ้งเพลงแล้วโหลดใหม่ ได้โฆษณาอีกรอบทุกครั้งที่หน้าเกมค้างเกิน 6 วินาที ลูปเกมหยุดจริง = พักเพลง ไม่ทิ้ง */
- const carSong=()=>{try{return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3||((RX.st===0||RX.st===-1)&&Date.now()-RX.stT<6000))&&Date.now()-R.tickT<3000)}catch(e){return false}};/* รอบ 270: ช่วงต่อระหว่างเพลง (จบแล้ว หรือยังไม่เริ่ม ไม่เกิน 6 วินาที และยังมีเพลงที่ควรเล่น) ดนตรีประกอบของเกมยังไม่กลับมา จะได้ไม่โผล่คั่นทุกเพลง */
+ const carSong=()=>{try{const n9=Date.now();if(n9-NR.setT<1200&&n9-R.tickT<3000)return true;return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3||((RX.st===0||RX.st===-1)&&Date.now()-RX.stT<6000))&&Date.now()-R.tickT<3000)}catch(e){return false}};/* รอบ 270: ช่วงต่อระหว่างเพลง (จบแล้ว หรือยังไม่เริ่ม ไม่เกิน 6 วินาที และยังมีเพลงที่ควรเล่น) ดนตรีประกอบของเกมยังไม่กลับมา จะได้ไม่โผล่คั่นทุกเพลง */
  MW.reg('radio',{R,CFG,RX,OW,OWNS,RIDE,PB,SR,QC,CH,SCH,seat,want,live,enc,dec,kOf,vidOf,clean,unent,nq,qKey,cfgOk,cfgFix,cfgLoad,cfgSave,histAdd,ownStart,ownStop,ownCommit,openM,find,hits,keyOf,keyOk,volStep,lpTog,offTog,plKill,hardStop,carSong,ctx,bind,cut,nm,DEV,isIos,padOk,padFix,selfT,ALLT,H268,NB268,TT268,GD268,GL268,nPut268,newsOk268,gOpen268,gPut268,
   /* รอบ 269 */guard,NDEB,HDEB,SWGAP,LANDGAP,LANDMAX,ANCWIN,isSong,landTry,anchor,loopGo,NR,ROUT,RHOLD,OUTK,NSMAX,NPOOL,outOk,spG,scan,nearTick,nearOff,nrec,inWant,outWant,cabK,outW,ped9,setSong,songT,endish,HOLDMAX,hold,back,again,idleHold,idleStop,idleLoud,AD,ADT,adRow,adGo,adBack,adTick,volNow,stepVol,stepOn,stepOk,xoTog,xoTxt,outRow,pedOn,pedM,ctxOut,H269,TT269,NB269,GD269,GL269,nPut269,newsOk269,gOpen269,gPut269,
   /* รอบ 322 */vOk,kdOf,okS,KP,TK,plUse,plDrop,kBox,idleQ,openY,errTx,GAP,ACKGAP,BUD,NLBUD,SETS,
