@@ -1,0 +1,42 @@
+# ซ้อมทำเซิร์ฟเวอร์พัง (รอบ 309) บนเครื่องจำลอง Ubuntu 24.04 ขนาดเท่าเครื่องจริง (1 แกน 3 กิกะไบต์) ในเครื่องของ GitHub ไม่แตะเครื่องเซิร์ฟเวอร์จริง ไม่ใช้ความลับ สั่งด้วย node tools/drill.js
+name: ซ้อมทำเซิร์ฟเวอร์พัง
+on:
+  push:
+    branches: ['drill/**']
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - name: เปิดเครื่องจำลอง
+        run: |
+          set -eu; sudo chmod 666 /dev/kvm; sudo apt-get update -qq; sudo apt-get install -y -qq qemu-system-x86 qemu-utils cloud-image-utils >/dev/null
+          mkdir -p ~/vm; cd ~/vm; curl -fsSLo base.img https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img; qemu-img create -q -f qcow2 -b base.img -F qcow2 disk.img 30G; ssh-keygen -q -t ed25519 -N '' -f key
+          printf '#cloud-config\ndisable_root: false\nusers:\n  - name: root\n    ssh_authorized_keys: ["%s"]\n' "$(cat key.pub)" > user; echo 'instance-id: d1' > meta; cloud-localds seed.img user meta
+          nohup qemu-system-x86_64 -enable-kvm -cpu host -smp 1 -m 3072 -drive file=disk.img,if=virtio,cache=none -drive file=seed.img,if=virtio,format=raw -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:4443-:443 -display none -serial file:serial.log -monitor unix:mon,server,nowait > qemu.log 2>&1 &
+          printf 'Host vm\n HostName 127.0.0.1\n Port 2222\n User root\n IdentityFile ~/vm/key\n StrictHostKeyChecking no\n UserKnownHostsFile /dev/null\n LogLevel ERROR\n ConnectTimeout 5\n ServerAliveInterval 15\n' >> ~/.ssh/config
+          for i in $(seq 1 60); do ssh vm true 2>/dev/null && break; sleep 3; done; ssh vm 'cloud-init status --wait >/dev/null; systemctl disable -q --now unattended-upgrades apt-daily.timer apt-daily-upgrade.timer 2>/dev/null; uname -r; nproc; free -m | sed -n 2p'
+      - name: ติดตั้งด้วยตัวติดตั้งจริง
+        run: ssh vm "BRANCH='${{ github.ref_name }}' PUBLIC_IP=127.0.0.1 DRILL=1 bash -s" < server/deploy/install.sh
+      - name: ทำพังทุกแบบ
+        run: ssh vm "cd /opt/ipo-thai/repo && cp server/test/drill309.js /root/ && DRILL=1 BRANCH='${{ github.ref_name }}' /opt/node22/bin/node --no-warnings /root/drill309.js"
+      - name: เครื่องดับทั้งเครื่องแล้วกลับมาเอง
+        run: |
+          H=127-0-0-1.sslip.io; ok() { curl -fsSk -o /dev/null -m 3 --resolve "$H:4443:127.0.0.1" "https://$H:4443/healthz" 2>/dev/null; }; BAD=0
+          go() { local t0 e="" d; for i in $(seq 1 60); do ok && break; sleep 1; done; sleep 65; t0=$(date +%s); eval "$2" || true; sleep 3; for i in $(seq 1 240); do if ok && [ "$(ssh vm 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null)" != "$B" ]; then break; fi; sleep 1; done; d=$(($(date +%s) - t0)); sleep 25
+            e="$(ssh vm 'systemctl is-active ipo-thai caddy ipo-keeper ipo-keeper-wake.path | sort -u | tr "\n" " "; tail -n 1 /var/lib/ipo-keeper/events.log | cut -d" " -f2-; runuser -u ipo -- /opt/node22/bin/node --no-warnings -e "const{DatabaseSync:D}=require(\"node:sqlite\");const d=new D(\"/var/lib/ipo-thai/game.db\",{readOnly:true});console.log(d.prepare(\"SELECT count(*) n FROM kv\").get().n,Object.values(d.prepare(\"PRAGMA quick_check(1)\").get())[0])"' | tr '\n' ' ')"
+            case "$e" in 'active '*boot*ok*) echo "ผ่าน $1 กลับมาเองใน $d วินาที ($e)";; *) echo "FAIL $1 $d ($e)"; BAD=1;; esac; }
+          b() { B="$(ssh vm 'cat /proc/sys/kernel/random/boot_id')"; }
+          b; go 'ช1 สั่งเปิดเครื่องใหม่' "ssh vm 'systemctl reboot'"
+          b; go 'ช2 ไฟดับกะทันหัน' "echo system_reset | sudo nc -U -q 1 ~/vm/mon >/dev/null"
+          b; go 'ช3 ระบบของเครื่องล้ม (kernel panic)' "timeout 4 ssh vm 'echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger'"
+          b; go 'ช4 เกมเปิดไม่ขึ้นทุกทาง ผู้เฝ้าเครื่องสั่งเปิดเครื่องใหม่เอง' "ssh vm 'echo KEEP_MINUP=30 >> /etc/ipo-keeper.conf; rm -f /var/lib/ipo-keeper/reboot.at; mkdir -p /run/systemd/system/ipo-thai.service.d; printf \"[Service]\nExecStart=\nExecStart=/bin/false\n\" > /run/systemd/system/ipo-thai.service.d/x.conf; systemctl daemon-reload; systemctl restart ipo-keeper; sleep 6; systemctl restart ipo-thai'"
+          exit $BAD
+      - name: บันทึกของเครื่องจำลองเมื่อไม่ผ่าน
+        if: failure()
+        run: ssh vm 'journalctl -u ipo-keeper -n 120 --no-pager -o short-monotonic | cut -c1-260; journalctl -u ipo-thai -n 30 --no-pager -o cat | cut -c1-200' || tail -c 3000 ~/vm/serial.log

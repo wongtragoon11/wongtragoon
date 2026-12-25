@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)'
+        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)'
         default: install
       text:
         description: 'announce = ข้อความประกาศ ไม่เกิน 300 ตัวอักษร   install = เหตุผลที่เริ่มบริการใหม่ ไม่เกิน 200 ตัวอักษร ต้องใส่ทุกครั้ง (อ่านต่อท้ายคำว่า เพราะ)'
@@ -36,7 +36,7 @@ jobs:
             .github
       # กฎเหล็กข้อ 26 (ผู้บงการสั่ง 24 ธ.ค. 2569 12:10): เริ่มบริการใหม่ทุกครั้งต้องบอกผู้เล่นก่อน 60 วินาทีว่าเพราะอะไร ไม่มีเหตุผล = งานหยุด ประกาศไม่ได้เพราะเซิร์ฟเวอร์ล่มอยู่แล้ว = ติดตั้งต่อ
       - name: บอกเหตุผลแล้วรอ 60 วินาที
-        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' }}
+        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' && inputs.mode != 'rescue' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
           TEXT: ${{ inputs.text }}
@@ -50,13 +50,23 @@ jobs:
           B="$(printf 'เซิร์ฟเวอร์จะเริ่มใหม่ในอีก 60 วินาที เพราะ%s เกมต่อกลับให้เอง' "${TEXT#เพราะ}" | base64 -w0)"
           if sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "MSG_B64='$B' ID='$RID' bash -s" < server/deploy/announce-live.sh; then sleep 60; else echo "ประกาศไม่ได้ เซิร์ฟเวอร์อาจล่มอยู่ ติดตั้งต่อ"; fi
       - name: ติดตั้ง
-        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' }}
+        if: ${{ inputs.mode != 'announce' && inputs.mode != 'report' && inputs.mode != 'side' && inputs.mode != 'rescue' }}
         env:
           SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
           test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           sudo apt-get install -y -qq sshpass >/dev/null
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 root@"$TH_SSH_HOST" "BRANCH='${{ github.ref_name }}' PUBLIC_IP='$TH_SSH_HOST' bash -s" < server/deploy/install.sh
+      # เซิร์ฟเวอร์ไม่ตอบจากข้างนอก (รอบ 309): สั่งผู้เฝ้าเครื่องบนเครื่องให้กู้ แล้วถามหน้าสถานะจากเครื่องของ GitHub อีกครั้ง   เซิร์ฟเวอร์ปกติอยู่ สั่งแล้วผู้เล่นไม่หลุด
+      - name: กู้เซิร์ฟเวอร์
+        if: ${{ inputs.mode == 'rescue' }}
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+        run: |
+          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 root@"$TH_SSH_HOST" "bash -s" < server/deploy/rescue.sh
+          for i in 1 2 3 4 5; do curl -fsS -o /dev/null -m 10 "https://$(echo "$TH_SSH_HOST" | tr . -).sslip.io/healthz" && { echo "ผ่าน: ตอบจากข้างนอกแล้ว"; exit 0; }; sleep 5; done; echo "ไม่ผ่าน: ในเครื่องตอบแต่จากข้างนอกยังเข้าไม่ได้"; exit 1
       - name: ประกาศถึงผู้เล่น
         if: ${{ inputs.text != '' && inputs.mode == 'announce' }}
         env:

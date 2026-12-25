@@ -1,0 +1,7 @@
+# เซิร์ฟเวอร์เกมเห็นว่าผู้เฝ้าเครื่องเงียบ วางไฟล์นี้เพื่อปลุก (รอบ 309 server/src/kept.js)
+[Unit]
+Description=IPO Thai keeper wake
+[Path]
+PathExists=/var/lib/ipo-thai/inbox/wake-keeper
+[Install]
+WantedBy=multi-user.target
