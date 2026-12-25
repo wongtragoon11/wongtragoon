@@ -15,9 +15,10 @@
   "src/modern/systems/clipLibSystem.js",
   "src/modern/systems/radioSystem.js",
   "thai-db.js",
-  "tools/cliplib.js"
+  "tools/cliplib.js",
+  "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798199457958,
+ "t": 1798200190871,
  "branch": "round323",
  "sha": "2da83c56d247"
 }
