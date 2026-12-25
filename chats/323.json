@@ -28,7 +28,6 @@
   "tools/cliplib.js",
   "tools/gate.js",
   "tools/precheck.js",
-  "tools/songlib/channels322.json",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build322/build_audio322.py",
   "tools/tests-r209/build322/inject322.py",
@@ -54,7 +53,7 @@
   "tools/tests-r209/r324/t_car324.js",
   "tools/tests-r209/r325/t_slow325.js"
  ],
- "t": 1798206389944,
+ "t": 1798206483718,
  "branch": "HEAD",
- "sha": "c3e0588171f5"
+ "sha": "43cdf22cb1f5"
 }
