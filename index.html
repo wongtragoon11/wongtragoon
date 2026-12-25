@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ล้อรถมีเสียงตามพื้นที่วิ่งจริง ถนนแห้ง ถนนเปียก กรวด ดิน หญ้า">
-<meta name="ipo-build" content="1798234424092">
+<meta name="ipo-build" content="1798234955086">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -26509,7 +26509,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)return;
  /* ---------- รอบ 336 (ผู้บงการ 26 ธ.ค. 2569 04:05 เสียงรถเหยียบพื้นถนนต่างๆ): เสียงล้อตามพื้นจริง ใช้ตัวกลางของ audioSystem.js (tyre) ตัวเดียวกับรถทุกชนิด ----------
     ของเรา: ความเร็วจากจังหวะก้าวจริงของเกียร์และรอบเครื่อง ดังเฉพาะตอนรถเคลื่อนที่ ดับเครื่องหรือจอดแล้วเงียบ / ของคนอื่น: ความเร็ววัดจากตำแหน่งที่เขาขยับจริงบนเครื่องเรา ไม่ส่งข้อมูลเพิ่ม */
  const TYV={o:null,k:'',v:0,W:.8},TYR=()=>{try{const A=MW.sys.audio;return A&&A.tyre?A.tyre:null}catch(e){return null}},srf=(x,y)=>{try{const q=PV9.__SURF;return q&&q.at?q.at(Math.round(x),Math.round(y)):''}catch(e){return ''}};
- const tyOwn=(now,go)=>{const v=go?Math.min(30,1000/Math.max(20,SPD(B.g)*spdK())):0;TYV.v=v;if(!v&&!TYV.o)return;const A=TYR();if(!A)return;if(!TYV.o)TYV.o=A.mk({id:'bk',w:TYV.W,hold:0});TYV.k=TYV.o.set(srf(S.x,S.y),v,{g:1,pan:0,lp:20000},now);if(!v){TYV.o.stop();TYV.o=null}};
+ const tyOwn=(now,go)=>{const v=go?Math.min(30,1000/Math.max(20,SPD(B.g)*spdK())):0;TYV.v=v;if(!v&&!TYV.o)return;const A=TYR();if(!A)return;if(!TYV.o)TYV.o=A.mk({id:'bk',w:TYV.W,hold:0});{const H=H2();TYV.k=TYV.o.set(srf(S.x,S.y),v,{g:H?H.med():1,pan:0,lp:20000},now)}/* ความดังตามแถบเสียงของผู้เล่น เท่าเสียงเครื่อง */;if(!v){TYV.o.stop();TYV.o=null}};
  const tyRx=(r,o,p,now)=>{const x=o&&Number.isFinite(o.x)?o.x:r.x,y=o&&Number.isFinite(o.y)?o.y:r.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;if(r.tx===undefined){r.tx=x;r.ty=y;r.tt=now;r.tv=0}
    const d=Math.hypot(x-r.tx,y-r.ty),dt=(now-r.tt)/1000;if(d>=1&&dt>=.2){const q=d>25?0:Math.min(30,d/dt);r.tv=r.tv>0?r.tv+(q-r.tv)*.5:q;r.tx=x;r.ty=y;r.tt=now}else if(dt>.9)r.tv=0;/* ย้ายที่ไกลเกิน 25 ก้าว (วาร์ป) ไม่ใช่การวิ่ง */
    const A=TYR();if(!A)return;if(!r.tz)r.tz=A.mk({id:'bkr',w:TYV.W,hold:0,bus:'pl'});r.tz.set(srf(x,y),r.tv,p?{g:p.g*.9,pan:p.pan||0,lp:20000}:null,now)};
