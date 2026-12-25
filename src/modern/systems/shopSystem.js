@@ -67,12 +67,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ok=ST.tx(d=>{if(!(d.cash>=sum))return false;ST.why('mshop,'+Object.keys(it).map(k=>k+'-'+it[k]).join('.'));d.cash-=sum;Object.keys(it).forEach(k=>{d.bag[k]=(d.bag[k]|0)+it[k]})},true);
    if(!ok){MW.tell('คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า');return false}
    clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
-   MW.tell('ซื้อแล้ว '+n+' ชิ้น '+sum+' บาท'+(heat?' อุ่นให้แล้ว':''));return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
+   MW.tell('ซื้อแล้ว '+n+' ชิ้น '+sum+' บาท'+(heat?' อุ่นให้แล้ว':''));MW.vo('spay',{heat,t:t+.9});return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
  const ret=()=>{total();const n=B.n;clear();if(n){SS.ret+=n;fx('mwput')}return n};
  function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const it=B.n?[{t:'จ่าย '+B.sum+' บาท '+B.n+' ชิ้น',a:'pay'},{t:'ของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด',a:'ret'},{t:'ราคาสินค้า',a:'pl'},{t:'ปิดเมนู',a:'x'}]
     :[{t:'ตะกร้าว่าง หยิบของจากตู้หรือชั้นก่อน',a:'i'},{t:'ราคาสินค้า',a:'pl'},{t:'ปิดเมนู',a:'x'}];
    menu('เคาน์เตอร์คิดเงิน',it,{mw:'cash',ent:x=>{if(!x)return;if(x.a==='bk')return MW.tell(basketTxt(),1);if(x.a==='pl')return MW.read('ราคาสินค้า',priceList(),'shread',cashM);if(x.a==='i')return MW.tell(x.t,1);mode='play';mn=null;
-    if(x.a==='pay')pay();else if(x.a==='ret'){const n=ret();MW.tell(n?'วางของคืน '+n+' ชิ้นแล้ว':'ตะกร้าว่าง')}else MW.tell('ปิดเมนู')}})}catch(e){SS.err++;MW.er('shop','เมนูเคาน์เตอร์',e)}}
+    if(x.a==='pay')pay();else if(x.a==='ret'){const n=ret();MW.tell(n?'วางของคืน '+n+' ชิ้นแล้ว':'ตะกร้าว่าง')}else MW.tell('ปิดเมนู')}});if(B.n)MW.vo('scnt')}catch(e){SS.err++;MW.er('shop','เมนูเคาน์เตอร์',e)}}
  /* ---------- มุมน้ำร้อน ---------- */
  const fill=()=>{try{const ST=STM(),L9=LF();if(!ST||!ST.has())return false;const b=ST.get('bag')||{};if(!((b.noodle|0)>0)){MW.tell('ไม่มีบะหมี่ถ้วย ซื้อที่ชั้นขนมกลางร้าน');return false}
    const mx=ST.MWI.noodleh.mx;if((b.noodleh|0)>=mx){MW.tell('ถือบะหมี่ที่เติมน้ำแล้วได้ไม่เกิน '+mx+' ถ้วย');return false}
@@ -88,7 +88,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 "ประตูเลื่อนก็มีแต่เสียงเลื่อน ไม่มีเสียงปิด"): ประตูเลื่อนปิดเองหลังคนเดินผ่าน 2.6 วินาที เสียงปิดเป็นไฟล์บันทึกจริงของประตูบานเดียวกับเสียงเปิด (FilmCow sliding door large close 2 และ 3 ที่มีในเกมแล้ว r_s5close_1 r_s5close_2) */
    try{const A9=MW.sys.audio;if(A9&&A9.play)A9.play('r_s5close_'+(1+Math.floor(Math.random()*2)),{g:.6,bus:'sfx',att:.005,rel:.08,at:2.6})}catch(e){}}
   const W0=Wd();
-  if(s){SS.ent++;MW.tell('เข้า'+W0.bn(S.x,S.y).s+'แล้ว')}
+  if(s){SS.ent++;MW.tell('เข้า'+W0.bn(S.x,S.y).s+'แล้ว');MW.vo('sin')}
   else{SS.out++;const n=ret();MW.tell('ออกจากร้านแล้ว'+(n?' วางของ '+n+' ชิ้นคืนแล้ว':''))}};
  const HND={mwcash:cashM,mwcool:coolM,mwmeal:mealM,mwshelf:shelfM,mwhot:hotM};
  const DO={mwcash:'จ่ายเงินที่เคาน์เตอร์',mwcool:'เลือกเครื่องดื่มจากตู้แช่',mwmeal:'เลือกข้าวกล่องจากตู้แช่',mwshelf:'เลือกของจากชั้นวาง',mwhot:'เติมน้ำร้อนใส่บะหมี่ถ้วย'};

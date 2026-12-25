@@ -62,6 +62,8 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
   // B262-04 กดตัวอักษรได้ทุกเมนู: ตัวเปิดใช้ต้องไม่จำกัดเฉพาะกระเป๋า
   const bj = (/const bjOn=\(\)=>([^;]*);/.exec(UI) || [])[1] || '';
   ok('กดตัวอักษรกระโดดได้ทุกเมนู ไม่จำกัดเฉพาะกระเป๋า หน้าต่างพิมพ์ตัวเลขไม่ถูกแย่ง (B262-04)', !!bj && !/mn\.bag|กระเป๋า/.test(bj) && /if\(mn\.dig&&\/\^\(Digit\|Numpad\)\//.test(UI), bj);
+  // B319-02 ชุดทดสอบห้ามกระจายรายการด้วย ... หน้า window.__ ตัวแปลงชื่อของชุดทดสอบไม่รู้จัก ได้ค่าว่างเงียบๆ ข้อทดสอบจึงรอเก้อหรือวัดของว่าง
+  { const T0 = path.join(REPO, 'tools/tests-r209'), bad = [], go = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { if (e.name === 'node_modules') return; const f = path.join(d, e.name); if (e.isDirectory()) return go(f); if (/^[tm]_.*\.js$/.test(e.name)) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => { if (/\.\.\.\s*window\.__/.test(l.replace(/^\s*\/\/.*$/, '').replace(/ \/\/ [^'"`]*$/, ''))) bad.push(e.name + ':' + (i + 1)); }); }); go(T0); ok('ชุดทดสอบไม่ใช้ ... หน้า window.__ (ตัวแปลงชื่อไม่รู้จัก ได้ค่าว่างเงียบๆ) (B319-02)', !bad.length, bad.slice(0, 6).join(' ')); }
   // B262-05 ท่าทางกดซ้ำได้ทันที ห้ามมีคำสั่งให้รอ
   ok('ท่าทางกดซ้ำรัวได้ ไม่มีคำว่ารอสักครู่ค่อยทำท่าต่อไป ใช้ตัวเล่นที่ตัดเสียงก่อนหน้า (B262-05)', !/รอสักครู่ค่อยทำท่าต่อไป/.test(LFS) && /A9\.fxc\?A9\.fxc\(g,'emo'\)/.test(LFS), '');
   // B263-02 ก้าวซ้ายขวาเร็วแล้วเสียงรอบตัวเหมือนสโลว์โมชัน (ผู้บงการสั่งจดเป็นข้อผิดพลาดซ้ำ 21 ธ.ค. 2569 23:23)

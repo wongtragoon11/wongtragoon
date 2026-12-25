@@ -79,8 +79,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!ok){tell('สั่งไม่สำเร็จ เงินยังไม่ถูกหัก ลองใหม่อีกครั้ง',1);return false}
    CF.buy++;CF.spent+=m.p;let t=0;try{const A9=AUS();t=A9&&A9.cash?A9.cash(m.p,0):0}catch(e){}act('mwcfsh');
    const end=npcMake(id,sw,t+.3);CF.mkT=now+Math.round(end*1000)+400;CF.ready={id,sw,t:CF.mkT};
-   tell('สั่ง'+nm(id)+' '+SW[sw]+' จ่าย '+m.p+' บาท',1);return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
- const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('ได้'+nm(r.id)+' '+SW[r.sw]+'แล้ว อยู่ในกระเป๋า')};
+   tell('สั่ง'+nm(id)+' '+SW[sw]+' จ่าย '+m.p+' บาท',1);MW.vo('cbuy');return true}catch(e){bad('สั่งเครื่องดื่ม',e);return false}};
+ const readyTick=now=>{const r=CF.ready;if(!r||now<r.t)return;CF.ready=null;CF.mkT=0;if(!MW.inMw)return;if(inCafe())try{const GD=MW.sys.goods;if(GD&&GD.isnd)GD.isnd(r.id,'g',0)}catch(e){}/* รอบ 252: รับแก้วจากพนักงาน */tell('ได้'+nm(r.id)+' '+SW[r.sw]+'แล้ว อยู่ในกระเป๋า');MW.vo('crdy')};
  const priceList=()=>[].concat(...KAT.map((k,i)=>MN.filter(r=>r[4]===i).map(r=>nm(r[0])+' '+r[1]+' บาท')));
  const HOWO=['ยืนที่เคาน์เตอร์ กด Enter เลือกหมวด เมนู และความหวาน','จ่ายเงินสด พนักงานชงให้','แก้วเข้ากระเป๋าทันที กด I เลือกแล้วดื่ม'];
  function ordM(){try{if(B.on)return tell('กำลังทำกะอยู่ เลิกกะก่อน',1);
@@ -102,8 +102,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(MI[d].f==='es')put('cila',sw);
    let g=0;while(o.length<4&&g++<60){const r=MN[ri(0,MN.length-1)];put(r[0],r[2]===MI[d].t?sw:ri(0,3))}
    return shuf(o)};
- const mkCust=now=>{const i=wpick(MN.map(r=>r[7])),r=MN[i],sw=wpick(SWW[r[5]]||SWD),w=WHO[ri(0,WHO.length-1)];B.sid++;
-   return {id:B.sid,w,d:r[0],sw,t:SAYF[ri(0,SAYF.length-1)](nm(r[0]),SW[sw],w[1]),t0:now,warn:0,st:'w',nd:'',nsw:0,op:opts(r[0],sw),c:null}};
+ const mkCust=now=>{const i=wpick(MN.map(r=>r[7])),r=MN[i],sw=wpick(SWW[r[5]]||SWD);B.sid++;
+   let wi=ri(0,WHO.length-1),f=ri(0,SAYF.length-1),vo=-1;try{const C9=MW.sys.citizen,o=C9&&C9.ord?C9.ord(r[0],sw):[];if(o.length){const q=o[ri(0,o.length-1)];wi=q.wi;f=q.f;vo=q.i}}catch(e){}/* รอบ 319: ทุกเครื่องดื่มทุกความหวานมีเสียงคนสั่ง เลือกคนจากเสียงที่มี (vo เลขประโยค) ข้อความตรงกับที่พูดทุกตัว */const w=WHO[wi];
+   return {id:B.sid,w,wi,vo,d:r[0],sw,t:SAYF[f](nm(r[0]),SW[sw],w[1]),t0:now,warn:0,st:'w',nd:'',nsw:0,op:opts(r[0],sw),c:null}};
  const nW=()=>B.q.filter(c=>c.st==='w').length,nO=()=>B.q.filter(c=>c.st==='o'&&!(c.c&&c.c.done)).length,nR=()=>B.q.filter(c=>c.c&&c.c.done).length;
  const stars=c=>Math.max(1,5-(c.c?c.c.mis:0)-(c.warn?1:0));
  const progTxt=c=>!c.c?'ยังไม่ได้ชง':c.c.done?'พร้อมเสิร์ฟ':'ทำแล้ว '+c.c.p+' จาก '+c.c.seq.length+' ขั้น';
@@ -125,10 +126,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const barTick=now=>{if(!B.on)return;if(!inCafe())return shiftEnd('คุณเดินออกจากร้าน');if(now-B.last>IDLE)return shiftEnd('คุณไม่ได้ทำงานต่อนานเกิน 5 นาที ผู้จัดการร้านให้เลิกกะ');
    if(B.lock&&now>=B.lock){B.lock=0;B.lockN=''}
    if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.5)}catch(e){}
-     if(!(cfMenu()&&mn.mw==='cfstep'))tell('ลูกค้าเข้าร้าน รอสั่ง '+nW()+' คน')}}
+     if(!(cfMenu()&&mn.mw==='cfstep'))tell('ลูกค้าเข้าร้าน รอสั่ง '+nW()+' คน');MW.vo('cq',c)}}
    for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.45)}catch(e){}
      if(B.miss>=SMISS)return shiftEnd(c.w[0]+'รอนานเกินไป พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ');tell(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง');continue}
-    if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง')}}};
+    if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง');MW.vo('cwt',c)}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
  const jobMenu=()=>{try{if(!B.on)return postM();B.last=Date.now();
    const it=[{t:'1 รับออเดอร์ '+(nW()?'รอสั่ง '+nW()+' คน':'ไม่มี'),a:'take',cx:'mwcfod'},{t:'2 ชง '+(nO()?nO()+' แก้ว':'ไม่มี'),a:'make'},
@@ -140,8 +141,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bookM=()=>{try{menu('สูตรทั้งร้าน',MN.map(r=>({t:bookTxt(r[0])})).concat([{t:'น้ำเชื่อม ไม่หวาน 0 ครั้ง หวานน้อย 1 ปกติ 2 หวานมาก 3'},{t:'กลับ',a:'back'}]),
    {mw:'cfbook',ent:x=>{if(!x)return;if(x.a==='back')return B.on?jobMenu():postM();tell(x.t,1)}})}catch(e){bad('สูตรเครื่องดื่ม',e)}};
  const takeM=()=>{try{const c=B.q.find(x=>x.st==='w');if(!c)return tell('ยังไม่มีลูกค้ารอสั่ง',1);
-   const it=[{t:c.w[0]+'พูดว่า '+c.t,a:'re'}].concat(c.op.map(o=>({t:nm(o[0])+' '+SW[o[1]],o})),[{t:'ยังไม่จด ปิดเมนู',a:'x'}]);
-   menu('รับออเดอร์',it,{mw:'cftake',ent:x=>{if(!x)return;if(x.a==='re')return tell(c.w[0]+'พูดว่า '+c.t,1);shut();if(x.a==='x')return tell('ปิดเมนู ลูกค้ายังรออยู่',1);note(c,x.o)}})}catch(e){bad('รับออเดอร์',e)}};
+   /* รอบ 319: ลูกค้าสั่งด้วยเสียงคน (เริ่มหลังอ่านหัวเมนูจบ) ฟังซ้ำได้ และเลือกอ่านเป็นข้อความได้ ปิดเสียงผู้คนไว้หรือเสียงยังมาไม่ถึง ใช้ข้อความแบบเดิม */
+   const rd=()=>tell(c.w[0]+'พูดว่า '+c.t,1),vs=now=>MW.vo('co',{c,now,ms:1900,ok:()=>!!B.on&&B.q.includes(c)&&c.st==='w',no:rd}),v=vs(0);
+   const it=(v?[{t:'ฟังออเดอร์อีกครั้ง',a:'rv'},{t:'อ่านออเดอร์เป็นข้อความ',a:'re'}]:[{t:c.w[0]+'พูดว่า '+c.t,a:'re'}]).concat(c.op.map(o=>({t:nm(o[0])+' '+SW[o[1]],o})),[{t:'ยังไม่จด ปิดเมนู',a:'x'}]);
+   menu('รับออเดอร์'+(v?' '+c.w[0]:''),it,{mw:'cftake',ent:x=>{if(!x)return;if(x.a==='rv'){if(!vs(1))rd();return}if(x.a==='re')return rd();shut();if(x.a==='x')return tell('ปิดเมนู ลูกค้ายังรออยู่',1);note(c,x.o)}})}catch(e){bad('รับออเดอร์',e)}};
  const note=(c,o)=>{try{if(!B.on||!B.q.includes(c)||c.st!=='w'||!o||!MI[o[0]])return tell('ลูกค้าคนนี้ไม่อยู่แล้ว',1);B.last=Date.now();
    c.st='o';c.nd=o[0];c.nsw=o[1]|0;c.c={p:0,seq:expand(c.nd,c.nsw),mis:0,done:0,pump:0};fx('mwpen');act('mwjpen');stepM(c,'จดแล้ว ')}catch(e){bad('จดออเดอร์',e)}};
  const makeM=()=>{try{const L=B.q.filter(c=>c.st==='o'&&c.c&&!c.c.done);if(!L.length)return tell(nW()?'รับออเดอร์ก่อน':'ยังไม่มีออเดอร์ที่ต้องชง',1);if(L.length===1)return stepM(L[0],'');
@@ -174,7 +177,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ok=!!ST&&ST.has()&&ST.tx(d=>{ST.why('mbar,'+st);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);d.cfn=Math.min(1e9,(d.cfn|0)+1)},true);
    fx('mwput',dl);let t=dl+.6;try{const A9=AUS();t+=A9&&A9.cash?A9.cash(m.p,t):0}catch(e){}if(tip+xtra>0)fx('mwcoin',t+.2);act('mwcfsv');try{const L9=LF();if(L9)L9.add({hun:0,thi:-2,ene:-2})}catch(e){}
    if(ok){B.served++;B.got+=amt;B.tip+=tip+xtra;ST.wage2('mbar',amt)/* รอบ 294 เครื่องดื่มขยัน */}else MW.er('cafe','จ่ายค่าแรงบาริสต้าไม่สำเร็จ '+amt);
-   tell(c.w[0]+'ให้ '+st+' ดาว '+(ok?'ได้ '+amt+' บาท'+(tip+xtra?' รวมทิป '+(tip+xtra)+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ'),1);return ok}catch(e){bad('เสิร์ฟ',e);return false}};
+   tell(c.w[0]+'ให้ '+st+' ดาว '+(ok?'ได้ '+amt+' บาท'+(tip+xtra?' รวมทิป '+(tip+xtra)+' บาท':''):'แต่บันทึกค่าแรงไม่สำเร็จ'),1);if(st>=4)MW.vo('cty',c);return ok}catch(e){bad('เสิร์ฟ',e);return false}};
  function postM(){try{if(B.on)return jobMenu();const C9=CRS(),J9=JB();if((C9&&C9.on&&C9.on())||(J9&&J9.J&&J9.J.k))return tell(BUSY,1);
    menu('ที่ทำงานบาริสต้า',[{t:'เริ่มกะบาริสต้า แก้วละ '+WAGE+' บาท บวกทิป',a:'go'},{t:'วิธีทำงาน',a:'i'},{t:'สูตรทั้งร้าน',a:'book'},{t:'ปิดเมนู',a:'x'}],
     {mw:'cfpost',ent:x=>{if(!x)return;if(x.a==='i')return MW.read('วิธีทำงาน',HOWB,'cfread',postM);if(x.a==='book')return bookM();shut();if(x.a==='go')shiftStart();else tell('ปิดเมนู',1)}});return true}catch(e){bad('ที่ทำงานบาริสต้า',e);return false}}
@@ -184,7 +187,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
  const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
-   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เข้า'+n9+'แล้ว'+(first?' เคาน์เตอร์สั่ง'+dirTxt(C9.ord[0],C9.ord[1]):''))}
+   if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เข้า'+n9+'แล้ว'+(first?' เคาน์เตอร์สั่ง'+dirTxt(C9.ord[0],C9.ord[1]):''));MW.vo('cin')}
    else tell('ออกจาก'+n9+'แล้ว')};
  const HND={mwcfo:ordM,mwcfj:postM};
  const DO={mwcfo:'สั่งเครื่องดื่มที่ร้านกาแฟ',mwcfj:'เริ่มกะบาริสต้า หรือเปิดเมนูงานบาริสต้า'};
@@ -231,7 +234,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
  const okQ=()=>{if(!B.on)return B.q.length===0&&B.lock===0;return Array.isArray(B.q)&&B.q.length<=QMAX&&B.q.every(c=>!!c&&!!MI[c.d]&&c.sw>=0&&c.sw<=3&&Array.isArray(c.w)&&(c.st==='w'?!c.c:(c.st==='o'&&!!MI[c.nd]&&c.nsw>=0&&c.nsw<=3&&!!c.c&&Array.isArray(c.c.seq)&&c.c.seq.length>0&&c.c.p>=0&&c.c.p<=c.c.seq.length&&c.c.mis>=0&&c.c.mis<3&&(!c.c.done||c.c.p===c.c.seq.length))))};
  MW.reg('cafe',{CF,B,MN,MI,KAT,SW,STEP,WHO,TIPS,WAGE,LV,LVN,LVB,QMAX,PAT,WARN,SMISS,IDLE,GAP,PSRC21,HOWO,HOWB,H21,NB21,TT21,GD21,
-  on:()=>!!B.on,inCafe,atBar,atOrd,buy,npcSeq,npcMake,ordM,katM,swM,shiftStart,shiftEnd,jobMenu,postM,takeM,note,makeM,stepM,doStep,dump,serveM,serve,bookM,expand,opts,mkCust,stars,recTxt,bookTxt,sName,sSnd,lvTxt,lvOf,done,shortTxt,detTxt,ctx,sndNeed,doorTick,readyTick,barTick,
+  on:()=>!!B.on,SAYF,nm,inCafe,atBar,atOrd,buy,npcSeq,npcMake,ordM,katM,swM,shiftStart,shiftEnd,jobMenu,postM,takeM,note,makeM,stepM,doStep,dump,serveM,serve,bookM,expand,opts,mkCust,stars,recTxt,bookTxt,sName,sSnd,lvTxt,lvOf,done,shortTxt,detTxt,ctx,sndNeed,doorTick,readyTick,barTick,
   selfT,ALLT,okQ,HND,DO,put,nPut21,newsOk21,gOpen21,gPut21,
   init:()=>{put();gPut21()},
   start:()=>{put();gPut21();setTimeout(()=>{gPut21()},4000)},
