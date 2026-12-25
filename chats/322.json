@@ -20,9 +20,10 @@
   "tools/tests-r209/r269/t_out269.js",
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r294/t_boot294.js",
-  "tools/tests-r209/r324/t_car324.js"
+  "tools/tests-r209/r324/t_car324.js",
+  "tools/tests-r209/r322/live322.js"
  ],
- "t": 1798214457220,
+ "t": 1798214519783,
  "branch": "HEAD",
- "sha": "5acc3aa7192f"
+ "sha": "9fa9174b19e6"
 }
