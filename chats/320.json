@@ -25,9 +25,11 @@
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "tools/tests-r209/r312/t_gear312.js"
+  "tools/tests-r209/r312/t_gear312.js",
+  "src/game/lock.json",
+  "src/game/security-guard.js"
  ],
- "t": 1798206841141,
+ "t": 1798207202511,
  "branch": "round320",
  "sha": "112b296eaf5b"
 }
