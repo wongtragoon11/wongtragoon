@@ -9,6 +9,7 @@
         node tools/board.js take                   หยิบงานที่รอคนช่วยไปทำ เมื่อผู้บงการสั่งเท่านั้น (ของแชตที่ไปได้ไกลที่สุดก่อน เท่ากันเอาแชตที่ค้างเยอะ) ระบุเลขได้ take 12
         node tools/board.js gave 12 "ผล"            ส่งงานที่ไปช่วยคืนเจ้าของ บอกสาขาและรหัสคอมมิต   ทำไม่ไหวสั่ง back 12
         node tools/board.js main                   จองคิวขึ้นเว็บก่อนส่งเข้า main (มีคนจองอยู่ = ห้ามส่ง)   ขึ้นเสร็จแล้วสั่ง node tools/board.js main done   ไม่ขึ้นแล้วสั่ง main back   tools/golive.js ทำให้เองทั้งหมด
+        node tools/board.js lock "ในชุดมีอะไร"      ล็อกชุดที่จะขึ้นเว็บ (กฎเหล็กข้อ 44) หลังจากนี้ห้ามรวมงานของแชตอื่นเพิ่ม ไม่สั่งเอง ตัวส่งตรวจเต็มล็อกให้ตอนส่งครั้งแรก ขึ้นเว็บแล้วเลิกล็อกเอง
         node tools/board.js read                   อ่านข้อความถึงเราซ้ำ 10 ข้อความล่าสุด
         node tools/board.js new "เรื่อง"             ขอเลขรอบใหม่ที่ไม่ซ้ำกับแชตอื่น (เคยใช้เลข 276 ซ้ำกันสองแชต)
         node tools/board.js done                   งานของเราจบแล้ว ขึ้นรายการงานของแชตอื่นที่ยังไม่เสร็จให้ไปช่วยต่อทันที
@@ -30,8 +31,8 @@ let me9 = ''; const who = () => { if (me9) return me9; const b = tryGit(['rev-pa
 const pull = o => tryGit(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/' + BR + ':refs/remotes/origin/' + BR], o) !== null;
 // อ่านทั้งกระดานจากสำเนาที่ดึงมา ไฟล์เสียหรือรูปผิดข้ามไป
 function read() {
-  const B = { chats: {}, msgs: [], fails: [], tasks: [], tries: [], main: null }, L = tryGit(['ls-tree', '-r', '--name-only', 'refs/remotes/origin/' + BR]); if (!L) return B;
-  for (const f of L.split('\n')) { let j = null; try { j = JSON.parse(git(['show', 'refs/remotes/origin/' + BR + ':' + f])); } catch (e) { continue; } if (!j || typeof j !== 'object' || !Number.isFinite(j.t)) continue; if (f === 'main.json') B.main = j; else if (/^chats\/[^/]+\.json$/.test(f)) B.chats[f.slice(6, -5)] = j; else if (/^msgs\//.test(f)) B.msgs.push(Object.assign(j, { f })); else if (/^fails\//.test(f) && Array.isArray(j.list)) B.fails.push(j); else if (/^tasks\//.test(f) && j.id > 0) B.tasks.push(j); else if (/^tries\//.test(f) && j.k && j.b) B.tries.push(j); }
+  const B = { chats: {}, msgs: [], fails: [], tasks: [], tries: [], locks: {}, main: null }, L = tryGit(['ls-tree', '-r', '--name-only', 'refs/remotes/origin/' + BR]); if (!L) return B;
+  for (const f of L.split('\n')) { let j = null; try { j = JSON.parse(git(['show', 'refs/remotes/origin/' + BR + ':' + f])); } catch (e) { continue; } if (!j || typeof j !== 'object' || !Number.isFinite(j.t)) continue; if (f === 'main.json') B.main = j; else if (/^chats\/[^/]+\.json$/.test(f)) B.chats[f.slice(6, -5)] = j; else if (/^msgs\//.test(f)) B.msgs.push(Object.assign(j, { f })); else if (/^fails\//.test(f) && Array.isArray(j.list)) B.fails.push(j); else if (/^tasks\//.test(f) && j.id > 0) B.tasks.push(j); else if (/^tries\//.test(f) && j.k && j.b) B.tries.push(j); else if (/^locks\//.test(f) && j.r && j.sha) B.locks[j.r] = j; }
   B.msgs.sort((a, b) => a.t - b.t); return B;
 }
 // เขียนกระดาน: fn(โฟลเดอร์) แก้ไฟล์แล้วคืน false เมื่อไม่ต้องเขียน ชนกับแชตอื่นที่เขียนพร้อมกัน = ดึงใหม่แล้วทำซ้ำ ไม่ทับของคนอื่น
@@ -45,7 +46,7 @@ function write(note, fn) {
       if (G(['ls-remote', '--heads', 'o', BR])) { G(['fetch', '-q', '--depth', '1', 'o', BR]); G(['checkout', '-q', '-b', 'w', 'FETCH_HEAD']); } else G(['checkout', '-q', '--orphan', 'w']);
       for (const x of ['chats', 'msgs']) fs.mkdirSync(path.join(d, x), { recursive: true }); if (fn(d) === false) return true;
       const me = who(); if (/^[\w-]+$/.test(me) && !fs.existsSync(path.join(d, 'chats', me + '.json'))) put(d, 'chats/' + me + '.json', { r: me, branch: tryGit(['rev-parse', '--abbrev-ref', 'HEAD']), files: files(), state: 'on', t: Date.now() }); // เขียนอะไรก็ตามครั้งแรก = ขึ้นชื่อบนกระดานด้วย
-      for (const [x, day] of [['chats', 14], ['msgs', 7], ['fails', 2], ['tasks', 14], ['tries', 14]]) if (fs.existsSync(path.join(d, x))) for (const f of fs.readdirSync(path.join(d, x))) { const j = readJ(path.join(d, x, f)); if (!j || Date.now() - j.t > day * DAY) fs.unlinkSync(path.join(d, x, f)); }
+      for (const [x, day] of [['chats', 14], ['msgs', 7], ['fails', 2], ['tasks', 14], ['tries', 14], ['locks', 2]]) if (fs.existsSync(path.join(d, x))) for (const f of fs.readdirSync(path.join(d, x))) { const j = readJ(path.join(d, x, f)); if (!j || Date.now() - j.t > day * DAY) fs.unlinkSync(path.join(d, x, f)); }
       G(['add', '-A']); try { G(['commit', '-q', '-m', note]); } catch (e) { return true; } G(['push', '-q', 'o', 'w:' + BR]); return true;
     } catch (e) { sleep(400 + Math.random() * 900 * (k + 1)); } finally { fs.rmSync(d, { recursive: true, force: true }); }
   } return false;
@@ -93,6 +94,11 @@ function rank(B, F, now, on, has) {
 const inside = (a, b) => !!a && tryGit(['merge-base', '--is-ancestor', a, b]) !== null, line9 = B => { try { return rank(B, facts(B), Date.now(), s => inside(s, MAIN), s => inside(MAIN, s)); } catch (e) { return []; } };
 // ก่อนส่งตรวจเต็ม (gate-cloud.js): แชตที่อยู่หน้าเราและใช้ทางขึ้นเว็บอยู่ รวมงานของเขาเข้ามาแล้ว = ไปด้วยกันได้   อ่านกระดานหรือ GitHub ไม่ได้ = ไม่ขวาง
 function ahead() { try { if (process.env.GITHUB_ACTIONS || process.env.IPO_NOBOARD || !pull({ timeout: 12000 })) return null; const r = who(), L = line9(read()), i = L.findIndex(x => x.r === r); if (i >= 0 && L[i].fast) return null; return (i < 0 ? L : L.slice(0, i)).find(x => x.hold && !inside(x.sha, 'HEAD')) || null; } catch (e) { return null; } }
+// กฎเหล็กข้อ 44 (ผู้บงการ 25 ธ.ค. 2569 22:03 และ 23:00): ล็อกชุดก่อนตรวจเต็ม ล็อกแล้วห้ามพ่วงงานเพิ่ม งานที่ไม่ทันไปรอบหน้า  ชุดที่ถึง main แล้วหรือเก่าเกิน 6 ชั่วโมง = เลิกล็อกเอง
+const FRZ = 6 * 3600000, livek = k => !!k && /^[0-9a-f]{40}$/.test(k.sha) && Date.now() - k.t < FRZ && !inside(k.sha, MAIN), lock = (sha, say) => { const r = who(); return write('ล็อกชุดของรอบ ' + r, d => { fs.mkdirSync(path.join(d, 'locks'), { recursive: true }); put(d, 'locks/' + r + '.json', { r, sha, say, t: Date.now() }); }); };
+// งานที่พ่วงเข้ามาหลังล็อก: คอมมิตรวมที่มีสายงานอื่น (ไม่ใช่ main ที่เดินหน้า) หรือคอมมิตที่ขึ้นต้นด้วยเลขรอบของแชตอื่น  เอาการแก้ของแชตอื่นมาใช้ ให้คอมมิตเป็นเลขรอบของเรา  [] = ส่งได้  ยังไม่ได้ล็อก = ล็อกที่งานนี้ให้เลย  อ่านกระดานไม่ได้ไม่ขวาง
+const added = (k, sha) => (tryGit(['log', '--format=%P%x09%s', k.sha + '..' + sha, '--not', MAIN]) || '').split('\n').filter(Boolean).map(l => l.split('\t')).filter(([p, s]) => { const P = p.split(' '), m = /^รอบ (\d{3}):/.exec(s); return P.length > 1 ? P.some(q => !inside(k.sha, q) && !inside(q, k.sha) && !inside(q, MAIN)) : !!m && m[1] !== k.r; }).map(x => x[1].slice(0, 90));
+function frozen(sha) { try { if (process.env.GITHUB_ACTIONS || process.env.IPO_NOBOARD || !pull({ timeout: 12000 })) return []; tryGit(['fetch', '-q', 'origin', 'main']); const k = read().locks[who()]; if (livek(k) && inside(k.sha, sha)) return added(k, sha); lock(sha, 'ล็อกให้ตอนส่งตรวจเต็ม'); return []; } catch (e) { return []; } }
 // สรุปสั้นสำหรับแชต: ข้อความใหม่ถึงเรา ไฟล์ที่ชนกัน คิวขึ้นเว็บ (all = แสดงทุกแชตที่ยังทำงานอยู่ด้วย)
 function brief(B, all) {
   const r = who(), out = [], now = Date.now(), live = Object.values(B.chats).filter(c => c.r !== r && now - c.t < 2 * DAY && c.state !== 'done'), my = new Set(files()), S = readJ(seenF()) || {}, seen = +S[r] || 0;
@@ -100,6 +106,7 @@ function brief(B, all) {
   if (all) { out.push(live.length ? 'แถวขึ้นเว็บ ' + Q.length + ' แชต ไปได้ไกลสุดอยู่บนสุด ให้แชตบนสุดขึ้นก่อน (กฎเหล็กข้อ 38)' : 'ยังไม่มีแชตอื่นบนกระดาน'); Q.forEach((x, i) => out.push('  ' + (i + 1) + ' รอบ ' + x.r + ' ' + x.doing.slice(0, 160) + (x.r === r ? ' (เรา)' : '') + ' / ' + x.say + ' / แก้ ' + x.n + ' ไฟล์ เห็นล่าสุด ' + ago(x.t))); const z = live.filter(c => !Q.some(x => x.r === c.r)).length; if (z) out.push('  อีก ' + z + ' แชตขึ้นเว็บไปแล้วหรือเงียบเกิน 3 ชั่วโมง'); }
   else if (o1 && o1.st > 0) out.push('แถวขึ้นเว็บ: ' + Q.slice(0, 4).map((x, i) => (i + 1) + ' รอบ ' + x.r + (x.r === r ? ' (เรา) ' : ' ') + x.say).join(' / ') + (me > 4 ? ' / เราอยู่ที่ ' + me : '') + (me === 1 ? ' เราอยู่บนสุดของแถว' : ' ให้รอบ ' + Q[0].r + ' ขึ้นก่อน (กฎเหล็กข้อ 38)'));
   for (const c of live) { const x = clash(c, (c.files || []).filter(f => my.has(f))); if (x.length) out.push('ระวัง แก้ไฟล์เดียวกับรอบ ' + c.r + ' ' + x.length + ' ไฟล์ ' + x.slice(0, 6).join(' ') + ' ใครขึ้นเว็บทีหลังต้องรวมงานของอีกฝ่ายก่อน'); }
+  Object.values(B.locks).filter(livek).forEach(k => out.push('ชุดที่ล็อกแล้ว รอบ ' + k.r + (k.r === r ? ' (เรา)' : '') + ' ' + k.sha.slice(0, 7) + ' ' + ago(k.t) + ' ' + String(k.say || '').slice(0, 120) + ' ห้ามพ่วงงานเพิ่ม งานที่ไม่ทันไปรอบหน้า (กฎเหล็กข้อ 44)'));
   if (B.main && B.main.r !== r && !B.main.done && now - B.main.t < LOCK) out.push('รอบ ' + B.main.r + ' จองคิวขึ้นเว็บอยู่ ตั้งแต่ ' + ago(B.main.t) + ' ห้ามส่งอะไรเข้า main'); if (B.main && B.main.done && B.main.r !== r && B.main.done > seen) out.push('รอบ ' + B.main.r + ' ขึ้นเว็บแล้ว ' + ago(B.main.done) + ' รวม origin/main เข้างานนี้ก่อนตรวจรอบถัดไป');
   const F = B.fails.filter(f => f.t > seen && f.r !== r); F.slice(-3).forEach(f => out.push('งานรอบ ' + f.r + ' ตกด่าน ' + f.list.length + ' ข้อ ' + ago(f.t) + ' ช่วยดูถ้าเกี่ยวกับงานเรา: ' + f.list.slice(0, 4).map(x => x.k + ' ' + x.why.slice(0, 90)).join(' / ')));
   const W = B.tasks.filter(k => open(k) && k.r !== r); if (W.length) { out.push('งานที่รอคนช่วย ' + W.length + ' งาน หยิบได้เมื่อผู้บงการสั่งในแชตนั้นเท่านั้น (กฎสูงสุดข้อ 5 และ 7)'); if (all) W.slice(0, 12).forEach(k => out.push(tline(k))); }
@@ -140,6 +147,11 @@ if (require.main === module) {
     const C = read().chats[k.r] || {}; console.log(c === 'take' ? 'เราหยิบงาน ' + k.id + ' ของรอบ ' + k.r + ': ' + k.text + '\nต่อจากสาขา ' + (C.branch || 'round' + k.r) + ' แตกสาขา round' + k.r + '-help' + k.id + ' ทำเฉพาะงานนี้ ทดสอบ คอมมิต ส่งขึ้นสาขานั้น แล้วสั่ง node tools/board.js gave ' + k.id + ' "สาขา รหัสคอมมิต ทดสอบอะไรแล้ว"' : c === 'gave' ? 'ส่งงาน ' + k.id + ' คืนรอบ ' + k.r + ' แล้ว หยิบงานต่อไปด้วย node tools/board.js take' : 'คืนงาน ' + k.id + ' แล้ว');
   }
   else if (!c) { if (!pull()) console.log('ยังไม่มีกระดาน หรืออ่านจาก GitHub ไม่ได้'); tryGit(['fetch', '-q', 'origin', 'main']); console.log('เราคือรอบ ' + r); console.log(brief(read(), true).join('\n')); mine(); }
+  else if (c === 'lock') {
+    const t = clean(a), h = git(['rev-parse', 'HEAD']); if (tryGit(['status', '--porcelain', '--untracked-files=no'])) bad('มีไฟล์ที่ยังไม่ได้คอมมิต คอมมิตก่อนล็อก'); pull(); tryGit(['fetch', '-q', 'origin', 'main']); const k = read().locks[r], had = livek(k) && inside(k.sha, h), x = had ? added(k, h) : [];
+    if (x.length) bad('ล็อกไว้แล้วที่ ' + k.sha.slice(0, 7) + ' แต่มีงานพ่วงเพิ่ม: ' + x.slice(0, 5).join(' / ')); if (!had && !lock(h, t)) bad('เขียนกระดานไม่ได้');
+    console.log((had ? 'ล็อกไว้แล้ว ' + k.sha.slice(0, 7) : 'ล็อกชุดแล้ว ' + h.slice(0, 7)) + ' ห้ามพ่วงงานเพิ่ม เพิ่มได้แค่การแก้สิ่งที่ทำให้ชุดนี้ตก (กฎเหล็กข้อ 44)\nส่งตรวจเต็มได้เลย: node tools/gate-cloud.js');
+  }
   else bad('ไม่รู้จักคำสั่ง ' + c);
 }
-module.exports = { auto, read, pull, brief, fails, tried, who, rank, ahead, BADTXT };
+module.exports = { auto, read, pull, brief, fails, tried, who, rank, ahead, frozen, BADTXT };
