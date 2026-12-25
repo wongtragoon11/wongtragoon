@@ -1,6 +1,6 @@
 {
  "r": "310",
- "doing": "ผู้บงการสั่ง 25 ธ.ค. 08:54 แจกหยก 150 ให้คนออนไลน์และคนเข้าเกมวันนี้ โดยไม่เสียสิทธิ์เติมครั้งแรกสองเท่า แตะ firebase.rules เฉพาะเงื่อนไขเติมครั้งแรก topup-system.js และ server",
+ "doing": "ด่วน แจกหยกตามคำสั่งผู้บงการ 08:54 (แจกได้เฉพาะวันนี้) กำลังลองซ้ำแล้วตรวจเต็ม",
  "state": "on",
  "files": [
   "FILE_MAP.md",
@@ -9,16 +9,18 @@
   "server/deploy/report-live.sh",
   "server/src/heal.js",
   "server/src/inbox.js",
+  "server/src/jade-gift.js",
   "server/src/server.js",
   "server/test/t_crowd276.js",
   "server/test/t_guard278.js",
+  "server/test/t_jadegift310.js",
   "src/game/lock.json",
   "src/game/topup-system.js",
   "src/game/update-why.txt",
   "tools/gate.js",
   "tools/tests-r209/r294/t_jade294.js"
  ],
- "t": 1798164060763,
+ "t": 1798164147911,
  "branch": "round310",
- "sha": "14f691a2b26d"
+ "sha": "5398395a496d"
 }
