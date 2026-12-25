@@ -228,7 +228,9 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  CHK.push(()=>{const n=Date.now(),o=[];Object.keys(RP291.bad).forEach(k=>{if(n-RP291.bad[k].t<120000)o.push('ตัวซ่อม: ซ่อมเรื่องเดิมซ้ำไม่จบ '+RP291.bad[k].m)});return o});
  const fx=(k,m)=>{nF++;rep291(k,m);if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&devNote('ซ่อมเองแล้วในเครื่องนี้: '+m))}};
  const fin=v=>typeof v==='number'&&isFinite(v);
- function watchdog(){
+ const told=m=>{fx('r5_'+m[0],m[1]);bugLog('ซ่อมอัตโนมัติ',m[1])};
+ /* one=1 ทำแค่ส่วนหลัก ตัวซ่อมย่อยของทุกระบบให้ตัวแบ่งงาน WDT ข้างล่างทำต่อทีละส่วน (รอบ 331) เรียกเปล่าทำครบทุกตัวทันที */
+ function watchdog(one){
   if(!Number.isInteger(S.step)||S.step<0||S.step>=R.length){const g=xpgGood(0);xpg('zf',()=>{S.step=g===null?Math.max(0,Math.min(R.length-1,Math.floor(+S.step)||0)):g});fx('step','ขั้นพลังผิดปกติ')}/* รอบ 286: ขั้นพลังที่เสีย คืนจากสมุดความก้าวหน้า เดิมกลายเป็นขั้นแรก */
   ['exp','gold','coin','sm','sh','sx'].forEach(k=>{if(S[k]!=null&&(!fin(S[k])||S[k]<0)){const g=fin(S[k])?null:k==='exp'?xpgGood(1):mnyGood(MLF.indexOf(k)),v=g===null||g===undefined?0:g;if(k==='exp')xpg('zf',()=>{S.exp=v});else mny('zf',()=>{S[k]=v});fx('num'+k,'ค่า '+k+' ผิดปกติ '+(v>0?'คืนเป็นยอดล่าสุดที่ถูกต้อง':'ตั้งเป็น 0'))}});/* รอบ 278: ยอดเงินที่เสียจนไม่ใช่ตัวเลข คืนจากสมุดบัญชีเงิน เดิมตั้งเป็น 0 เงินหายทั้งกระเป๋า */
   if(!fin(S.hp)){S.hp=mhp();fx('hp','เลือดผิดปกติ')}else if(S.hp>mhp()){S.hp=mhp()}else if(S.hp<=0&&mode!=='dead'){S.hp=1;fx('hp0','เลือดติดลบ')}
@@ -259,7 +261,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   else if(S.alt>0&&(S.fl||S.alt>heightAt(S.x,S.y))){S.alt=S.fl?0:heightAt(S.x,S.y);fx('alt2','ชั้นที่ปีนไม่ตรงกับภูเขาตรงนั้น ปรับให้ตรงแล้ว')}/* กฎเหล็กหมวด 3: อยู่สูงจากพื้นได้เฉพาะตอนเกาะภูเขาที่สูงพอจริง */
   try{const AU=window.__AUDIO;if(AU&&typeof AU.repair==='function')AU.repair().forEach(m=>fx('aud_'+m[0],m[1]))}catch(e){rec('watchdog เสียง: '+e.message)}
   try{if(typeof window.__MPFIX==='function')window.__MPFIX().forEach(m=>fx('mp_'+m[0],m[1]))}catch(e){rec('watchdog ออนไลน์: '+e.message)}
-  try{if(typeof window.__R5FIX==='function')window.__R5FIX().forEach(m=>{fx('r5_'+m[0],m[1]);bugLog('ซ่อมอัตโนมัติ',m[1])})}catch(e){rec('watchdog รอบที่ 5: '+e.message)}/* รอบที่ 5: อสูรค้างหรือออกนอกเขต รีเซ็ตกลับจุดเกิด / รวมพลังค้าง / หวาดกลัวค้าง / ช่องเสียงเสีย / ตัวเฝ้ากันวาร์ปและกันเสกของ *//* ระบบตำแหน่งเรียลไทม์: แท็บซ้อน การฟังช่องรอบตัว *//* ระบบเสียง: ช่วงห่างเสียงเท้า ดนตรีค้างเสียงเบา ชุดเสียงที่ถอดรหัสไม่ครบ */
+  try{if(typeof window.__R5FIX==='function')window.__R5FIX(one).forEach(told)}catch(e){rec('watchdog รอบที่ 5: '+e.message)}/* รอบที่ 5: อสูรค้างหรือออกนอกเขต รีเซ็ตกลับจุดเกิด / รวมพลังค้าง / หวาดกลัวค้าง / ช่องเสียงเสีย / ตัวเฝ้ากันวาร์ปและกันเสกของ *//* ระบบตำแหน่งเรียลไทม์: แท็บซ้อน การฟังช่องรอบตัว *//* ระบบเสียง: ช่วงห่างเสียงเท้า ดนตรีค้างเสียงเบา ชุดเสียงที่ถอดรหัสไม่ครบ */
  }
  function selfCheck(){const is=[];
   Object.keys(SHOP).forEach(k=>SHOP[k].forEach(id=>{if(!I[id]||typeof I[id].p!=='number')is.push('ร้าน '+k+' ไอเทม '+id)}));
@@ -285,8 +287,25 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  KEYS['S+F8']='diag';/* ลบความจำการเข้าสู่ระบบตอนออก ยุบรวมไว้ใน A.logout ต้นฉบับแล้ว */
  /* รอบ 168: จังหวะตัวซ่อม (__WDT) ให้ตัวตรวจเบื้องหลังเห็น ถ้าหยุดเกิน 15 วินาที ตัวตรวจสั่งเริ่มใหม่ และตัวซ่อมก็เริ่มตัวตรวจใหม่ถ้าตัวตรวจหยุด */
  /* รอบ 291 (B291-01): ทั้งหน้าเกมหยุดไปเกิน 9 วินาทีแล้วตื่น (โทรศัพท์พับจอ เครื่องค้าง) ตัวจับเวลาทุกตัวเพิ่งได้เดินพร้อมกัน ให้ระบบอื่นเดินก่อน 8 วินาทีจึงซ่อม ไม่อย่างนั้นเห็นทุกระบบเป็นหยุดทำงาน */
- {const WDT=window.__WDT={last:Date.now(),n:0,iv:0,restart:0,hold:0};WDT.start=()=>{try{clearInterval(WDT.iv)}catch(e){}WDT.iv=setInterval(()=>{const n9=Date.now();if(n9-WDT.last>9000)WDT.hold=n9+8000;WDT.last=n9;WDT.n++;if(n9<WDT.hold)return;try{watchdog()}catch(e){rec('watchdog: '+e.message)}
-   try{const B=window.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}},3000);WDT.last=Date.now()};WDT.start()}
+ /* รอบ 331 (ผู้บงการอนุญาต 25 ธ.ค. 2569 03:10): ตัวซ่อมย่อยของทุกระบบราว 140 ตัว เดิมทำรวดเดียวทุก 3 วินาที โทรศัพท์ช้าค้างครั้งละเกือบ 0.3 วินาที ตอนนี้ดูทุก 0.25 วินาที ทำต่อกันทีละส่วน ครบทุกตัวใน 3 วินาทีเท่าเดิม
+    ส่วนที่ต้องทำคิดจากเวลาที่ผ่านไปจริง (จอดับ ตัวจับเวลาเหลือวินาทีละครั้ง ก็ยังครบใน 3 วินาที) และจากน้ำหนักของแต่ละตัวที่วัดได้รอบก่อน (C) ตัวหนักจึงไม่กองอยู่ก้อนเดียวกัน
+    เวลาในรอบ (t0 done hold) ใช้นาฬิกาที่เดินหน้าอย่างเดียว ผู้เล่นตั้งนาฬิกาเครื่องย้อนหลังตัวซ่อมจึงไม่หยุด last ใช้เวลาจริง เพราะต้องรู้ว่าหน้าเกมหลับไปนานแค่ไหน และตัวตรวจอื่นอ่านอยู่
+    i ตัวที่จะทำต่อ (-1 รอรอบใหม่) did ทำไปแล้วกี่หน่วยจาก all / ms เวลารวม top ก้อนที่นานที่สุด ของรอบล่าสุด หน่วยมิลลิวินาที */
+ {const pn=()=>performance.now(),WDT=window.__WDT={last:Date.now(),n:0,iv:0,restart:0,hold:0,i:-1,t0:0,done:0,C:[],did:0,all:0,ms:0,top:0,mx:0,sum:0};
+  /* ทำตัวซ่อมในรายชื่อ F ต่อจากตัวที่ w.i จนถึงส่วน q ของรอบ (1 ขึ้นไปคือทำให้หมด) ตัวหนักที่เกินโควตาที่เหลือไปมาก เลื่อนไปทำคนเดียวครั้งหน้า ขยับไปตัวถัดไปก่อนเรียกเสมอ ตัวที่พังจึงไม่ขวางตัวอื่น คืนว่าครบหรือยัง */
+  const part=(F,w,q,out)=>{for(const s=w.i;w.i<F.length;){const k=w.i,c=w.C[k]||.3,to=w.all*q-w.did;if(q<1&&(!(to>0)||k>s&&c>2*to))break;w.i++;w.did+=c;const a=pn();try{F[k](out)}catch(e){out.push(['hook','ตัวซ่อมย่อยพัง '+e.message])}w.C[k]=(c+pn()-a+.2)/2}return w.i>=F.length};
+  const cost=a=>{const d=pn()-a;WDT.sum+=d;if(d>WDT.mx)WDT.mx=d},list=()=>Array.isArray(window.__R5FXH)?window.__R5FXH:[];
+  const tick=()=>{const n=Date.now(),p=pn();if(n-WDT.last>9000){WDT.hold=p+8000;WDT.i=-1;WDT.t0=p-3000}WDT.last=n;if(p<WDT.hold)return;
+   if(WDT.i>=0){const out=[];if(WDT.part(list(),WDT,(p-WDT.t0)/2500,out)){WDT.i=-1;WDT.done=p}out.forEach(told);cost(p)}
+   if(WDT.i>=0||p-WDT.t0<2900)return;
+   const a=pn();WDT.ms=WDT.sum;WDT.top=WDT.mx;WDT.sum=WDT.mx=WDT.did=WDT.i=0;WDT.t0=p;WDT.n++;WDT.all=list().reduce((v,f,k)=>v+(WDT.C[k]||.3),0);
+   try{watchdog(1)}catch(e){rec('watchdog: '+e.message)}cost(a);
+   try{const B=window.__BGT;if(B&&!document.hidden&&Date.now()-B.last>15000&&typeof B.start==='function'){B.start();B.restart++;bugLog('ตัวตรวจเบื้องหลัง','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}};
+  WDT.start=()=>{try{clearInterval(WDT.iv)}catch(e){}WDT.part=part;WDT.C=[];WDT.i=-1;WDT.t0=WDT.done=pn();WDT.last=Date.now();WDT.iv=setInterval(()=>{try{tick()}catch(e){rec('watchdog: '+e.message);WDT.start()}},250)};WDT.start();
+  /* ทำไม่ครบรอบนาน s วินาที ทั้งที่ตัวจับเวลายังเดิน (หน้าเกมไม่ได้หลับ) ตัวตรวจฟ้องที่ 15 ตัวตรวจเบื้องหลังเริ่มให้ใหม่ที่ 20 */
+  WDT.late=s=>{const p=pn();return Date.now()-WDT.last<5000&&p-WDT.hold>s*1000&&p-WDT.done>s*1000};
+  CHK.push(()=>WDT.late(15)?['ตัวซ่อม: ทำไม่ครบทุกตัวเกิน 15 วินาที']:[]);
+  (window.__R5DGH=window.__R5DGH||[]).push(is=>{const L=[],o=[],w={i:0,C:[],did:0,all:3},F=Array.from({length:10},(_,k)=>()=>{L.push(k);if(k===4)throw new Error('ทดสอบ')});const a=WDT.part(F,w,.5,o),h=L.length,b=WDT.part(F,w,1,o);if(a||!b||h<4||h>6||L.join('')!=='0123456789'||o.length!==1)is.push('ตัวซ่อม: ตัวแบ่งงานทำไม่ครบทุกตัว')})}
  /* เมนู M เฉพาะสถานที่ที่ไปได้ (รอบ 277 ย้ายจากเนื้อของ selfCheck มาเป็นตัวตรวจย่อย 12 ชิ้น ตรวจครบทุกเขตเหมือนเดิม) */
  for(let k=0;k<12;k++)(window.__R5DGH=window.__R5DGH||[]).push(is=>{Z.forEach((z,i)=>{if(i%12!==k)return;const L=mapPlaces(z);if(L.some(w=>w.lm&&!(window.__MPLM&&window.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!z.cabin&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')})});
  /* รอบ 277 (B277-05 B277-09): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
@@ -376,7 +395,7 @@ try{
     BGT จดจังหวะ (ครบกี่รอบ รอบล่าสุดใช้กี่วินาที) ตัวซ่อม (watchdog) กับตัวตรวจเฝ้ากันและกัน ตัวไหนหยุดเกิน 15 วินาที อีกตัวสั่งเริ่มใหม่ */
  window.__BG=BG;const BGT=window.__BGT={t0:Date.now(),sweeps:0,sweepT:Date.now(),lastSweepMs:0,last:Date.now(),iv:0,restart:0,n:0};
  function bgRound(){const n9=Date.now();if(!BGT.go)BGT.go=n9;/* รอบ 291 (B291-01): ตัวตรวจเองไม่ได้เดินเกิน 5 วินาที แปลว่าทั้งหน้าเกมหยุดไป ไม่ใช่ระบบใดระบบหนึ่งเสีย รอให้ทุกระบบเดินก่อน 8 วินาที และไม่นับเวลาที่หยุดเป็นเวลาตรวจครบรอบ */if(n9-BGT.last>5000){BGT.wake=n9;BGT.sweepT=n9;BGT.wakeN=(BGT.wakeN||0)+1}if(n9-BGT.go<4500||n9-(BGT.wake||0)<8000){BGT.last=n9;return}/* รอบ 236: ช่วงรอ 4.5 วินาทีแรกก็ถือว่าตัวตรวจยังทำงานอยู่ เดิมจังหวะล่าสุดถูกจดไว้ตั้งแต่ตอนเริ่มโหลดเกม เครื่องที่โหลดเกมนานเกิน 10 วินาที (โทรศัพท์) จึงถูกฟ้องผิดว่า ตัวตรวจเบื้องหลังหยุดทำงานเกิน 15 วินาที ทุกครั้งที่เข้าเกม *//* รอให้ทุกระบบเริ่มเสร็จก่อน (ตัวซ่อมรอบแรก 3 วินาที) ไม่ฟ้องของที่กำลังสร้างตอนเข้าเกม */const bud=(window.__PERF&&window.__PERF.low)?4:8,t0=performance.now();let k=0;do{bgOne();k++}while(k<CHK.length&&performance.now()-t0<bud);BGT.last=Date.now();BGT.n+=k;
-  try{const W=window.__WDT;if(W&&!document.hidden&&Date.now()-W.last>15000&&typeof W.start==='function'){W.start();W.restart++;bugLog('ตัวซ่อมอัตโนมัติ','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}}
+  try{const W=window.__WDT;if(W&&!document.hidden&&typeof W.start==='function'&&(Date.now()-W.last>15000||W.late(20)/* รอบ 331: ตัวจับเวลาเดินแต่ทำไม่ครบรอบ */)){W.start();W.restart++;bugLog('ตัวซ่อมอัตโนมัติ','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}}
  function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}
   const fresh=[],sw=BGT.sweeps;o.forEach(m0=>{const m=String(m0).replace(/\d[\d,.]*/g,'#');if(!BG.issues[m]){BG.issues[m]={n:0,t:Date.now(),x:String(m0)};fresh.push(String(m0))}const q9=BG.issues[m];if(q9.s!==sw){q9.k=q9.s===sw-1?(q9.k||1)+1:1;q9.s=sw}/* รอบ 291: เห็นติดกันกี่รอบตรวจแล้ว */BG.issues[m].n++;BG.issues[m].last=Date.now();BG.issues[m].x=String(m0)});
   if(fresh.length){try{(window.__ERRS=window.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' ตรวจเบื้องหลัง: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1):''));console.error('BG',fresh.slice(0,3).join(' | '))}catch(e){}

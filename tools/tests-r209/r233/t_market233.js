@@ -45,12 +45,12 @@ const MK = 'window.__MW.sys.market', W0 = 'window.__MW.sys.world', LF = 'window.
   await playMode(A); await gclock(12, 2); await at('mwmka');
   y = await hearA(async () => { m = await menuAt(A) }, 500);
   T('ข6 เที่ยงวัน แผงหมูปิ้งปิดแล้ว กด Enter ไม่มีเมนู เกมบอกเวลาเปิด เวลาตอนนี้ อีกกี่นาทีจริงจะเปิด และแผงที่เปิดอยู่พร้อมทิศ', m.mode !== 'menu' && y.some(t => /^แผงหมูปิ้งและข้าวเหนียวยังไม่เปิด เปิดตั้งแต่ 5 นาฬิกา ถึง 10 นาฬิกา ตอนนี้เวลา 12 นาฬิกา \d+ นาที ตามนาฬิกาของโลกปัจจุบัน จะเปิดในอีกประมาณ 4[23] นาทีตามเวลาจริง แผงที่เปิดอยู่ตอนนี้ 9 แผง/.test(t) && /ร้านข้าวแกง ทางทิศใต้ ห่างประมาณ 10 ก้าว/.test(t)) && badSay(y).length === 0, y);
-  await at('mwmki'); await sl(A); m = await menuAt(A); y = await hearA(async () => { r = await pick(A, /^ชาไทยเย็น แก้วละ 25 บาท/) }, 900); s = await sl(A);
+  await at('mwmki'); await sl(A); m = await menuAt(A); y = await hearA(async () => { r = await pick(A, /^ชาไทยโบราณเย็น แก้วละ 25 บาท/) }, 900); s = await sl(A);
   const need = await A.ev(`${MK}.sndNeed()`);
-  T('ข7 แผงน้ำชง ซื้อชาไทยเย็น 25 บาท ได้ยินเสียงแบงก์และเหรียญ ระบบเสียงได้รับคำขอถอดรหัสเสียงแก้วน้ำแข็งและเสียงเงิน', !r.err && await bag('kict') === 1 && await g(A, 'cash') === 445 && s.some(n => /^i:mwbill#/.test(n)) && s.includes('g:mwcoin') && ['mwice', 'mwstraw', 'mwslurp', 'mwbill', 'mwcoin'].every(q => need.includes(q)), { y, s, need, m: m.t });
+  T('ข7 แผงน้ำชง ซื้อชาไทยโบราณเย็น 25 บาท ได้ยินเสียงแบงก์และเหรียญ ระบบเสียงได้รับคำขอถอดรหัสเสียงแก้วน้ำแข็งและเสียงเงิน', !r.err && await bag('kict') === 1 && await g(A, 'cash') === 445 && s.some(n => /^i:mwbill#/.test(n)) && s.includes('g:mwcoin') && ['mwice', 'mwstraw', 'mwslurp', 'mwbill', 'mwcoin'].every(q => need.includes(q)), { y, s, need, m: m.t });
   await unlock(); await key(A, 'Escape', 400); await sleep(2500); await sl(A);
-  y = await hearA(async () => { await key(A, 'v', 500); r = await pick(A, /^ชาไทยเย็น 1 แก้ว/) }, 5600); s = await sl(A);
-  T('ข8 ดื่มชาไทยเย็นด้วยปุ่ม V ดับกระหาย 17 คะแนน ได้ยินน้ำแข็งกระทบแก้ว เสียบหลอด ดูด และดูดก้นแก้ว', !r.err && await bag('kict') === 0 && near(await g(A, 'thi'), 470) && near(await g(A, 'hun'), 450) && y.some(t => /^เจ้าดื่มชาไทยเย็น/.test(t)) && ['g:mwice', 'g:mwstraw', 'g:mwsip', 'g:mwslurp'].every(q => s.includes(q)), { y, s, t: await g(A, 'thi'), h: await g(A, 'hun') });
+  y = await hearA(async () => { await key(A, 'v', 500); r = await pick(A, /^ชาไทยโบราณเย็น 1 แก้ว/) }, 5600); s = await sl(A);
+  T('ข8 ดื่มชาไทยโบราณเย็นด้วยปุ่ม V ดับกระหาย 17 คะแนน ได้ยินน้ำแข็งกระทบแก้ว เสียบหลอด ดูด และดูดก้นแก้ว', !r.err && await bag('kict') === 0 && near(await g(A, 'thi'), 470) && near(await g(A, 'hun'), 450) && y.some(t => /^เจ้าดื่มชาไทยโบราณเย็น/.test(t)) && ['g:mwice', 'g:mwstraw', 'g:mwsip', 'g:mwslurp'].every(q => s.includes(q)), { y, s, t: await g(A, 'thi'), h: await g(A, 'hun') });
   await playMode(A); await gclock(4, 2); await at('mwmkn');
   y = await hearA(async () => { m = await menuAt(A) }, 500);
   T('ข9 ตี 4 ปิดทุกแผง ร้านข้าวต้มโต้รุ่งบอกว่ายังไม่เปิด และบอกว่าแผงแรกเปิด 5 นาฬิกาในอีกกี่นาทีจริง', m.mode !== 'menu' && y.some(t => /^ร้านข้าวต้มโต้รุ่งยังไม่เปิด เปิดตั้งแต่ 18 นาฬิกา ถึง 4 นาฬิกาของวันถัดไป ตอนนี้เวลา 4 นาฬิกา \d+ นาที ตามนาฬิกาของโลกปัจจุบัน จะเปิดในอีกประมาณ 3[45] นาทีตามเวลาจริง ตอนนี้ปิดทุกแผง แผงแรกของเช้าวันใหม่เปิด 5 นาฬิกา จะเปิดในอีกประมาณ [23] นาทีตามเวลาจริง$/.test(t)), y);
@@ -64,8 +64,8 @@ const MK = 'window.__MW.sys.market', W0 = 'window.__MW.sys.world', LF = 'window.
   await playMode(A); await setv(A, 'cash', 30); m = await menuAt(A); y = await hearA(async () => { r = await pick(A, /^ข้าวต้มปลา ถ้วยละ 60 บาท/) }, 500);
   T('ค1 เงินสดไม่พอ ไม่ได้ของ ไม่ถูกหักเงิน เกมบอกว่าขาดอีกเท่าไร', await g(A, 'cash') === 30 && await bag('knkp') === 0 && y.some(t => /^เงินสดไม่พอ ข้าวต้มปลา ราคา 60 บาท เจ้ามีเงินสด 30 บาท ขาดอีก 30 บาท/.test(t)), y);
   await playMode(A); await gclock(12, 2); await setv(A, 'cash', 500); await tx(A, 'd.bag=Object.assign(window.__MW.sys.state.ST.BAG0(),{kict:5})'); await at('mwmki'); m = await menuAt(A);
-  y = await hearA(async () => { r = await pick(A, /^ชาไทยเย็น แก้วละ/) }, 500);
-  T('ค2 ถือชาไทยเย็นครบ 5 แก้วแล้ว ซื้อเพิ่มไม่ได้ ไม่ถูกหักเงิน', await g(A, 'cash') === 500 && await bag('kict') === 5 && y.some(t => /^เจ้าถือชาไทยเย็นได้ไม่เกิน 5 แก้ว ในกระเป๋ามีอยู่แล้ว 5 แก้ว ดื่มก่อนแล้วค่อยซื้อเพิ่ม กด V/.test(t)), y);
+  y = await hearA(async () => { r = await pick(A, /^ชาไทยโบราณเย็น แก้วละ/) }, 500);
+  T('ค2 ถือชาไทยโบราณเย็นครบ 5 แก้วแล้ว ซื้อเพิ่มไม่ได้ ไม่ถูกหักเงิน', await g(A, 'cash') === 500 && await bag('kict') === 5 && y.some(t => /^เจ้าถือชาไทยโบราณเย็นได้ไม่เกิน 5 แก้ว ในกระเป๋ามีอยู่แล้ว 5 แก้ว ดื่มก่อนแล้วค่อยซื้อเพิ่ม กด V/.test(t)), y);
   await tx(A, `const b=${STQ}.BAG0();Object.keys(${STQ}.MWI).filter(k=>!/^k[a-n]/.test(k)).forEach(k=>{if(Object.keys(b).length<60&&!(k in b))b[k]=1});d.bag=b`);
   y = await hearA(async () => { r = await pick(A, /^โอเลี้ยง แก้วละ/) }, 500);
   T('ค3 กระเป๋ามีของครบ 60 ชนิด ซื้อของชนิดใหม่ไม่ได้ ไม่ถูกหักเงิน', Object.keys(await g(A, 'bag')).length === 60 && await g(A, 'cash') === 500 && y.some(t => /^กระเป๋าของเจ้าใส่ของได้ไม่เกิน 60 ชนิด/.test(t)), y);

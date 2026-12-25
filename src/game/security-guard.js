@@ -2210,8 +2210,8 @@ try{
    const bad=[];Object.keys(cur).forEach(id=>{const L=INVL.m[id]||0;if(cur[id]>L)bad.push([id,cur[id]-L])});
    Object.keys(INVL.m).forEach(id=>{if((cur[id]||0)<INVL.m[id])INVL.m[id]=cur[id]||0});
    if(bad.length){INVL.dupe++;bad.forEach(([id,n])=>{const s=S.inv.find(a=>a.id===id);if(s){s.q-=n;if(s.q<=0)S.inv.splice(S.inv.indexOf(s),1)}});bugLog('กันเสกของ','ของเพิ่มขึ้นโดยไม่ผ่านระบบ ย้อนกลับแล้ว',bad)}}catch(e){bugLog('กันเสกของ',e.message)}},1000);
- /* 4) ตัวซ่อมรอบที่ 5: watchdog เรียกทุก 3 วินาที */
- window.__R5FIX=()=>{const fx=[],now=Date.now();
+ /* 4) ตัวซ่อมรอบที่ 5: watchdog เรียกทุก 3 วินาที รอบ 331 (ผู้บงการอนุญาต 25 ธ.ค. 2569 03:10): ส่ง 1 มา ทำแค่ส่วนหลักข้างล่างนี้ ตัวซ่อมย่อยให้ตัวแบ่งงานใน game-core.js ทำต่อทีละส่วน เรียกเปล่าทำครบทุกตัวรวดเดียวเหมือนเดิม */
+ window.__R5FIX=one=>{const fx=[],now=Date.now();
   if(CAST.on&&now>CAST.t1+3000){CAST.on=false;clearTimeout(CAST.tm);fx.push(['cast','การรวมพลังค้างเกินเวลา ยกเลิกให้แล้ว'])}
   if(S.fear!=null&&(!Number.isFinite(S.fear)||S.fear>now+10000)){S.fear=0;fx.push(['fear','สถานะหวาดกลัวผิดปกติ ล้างให้แล้ว'])}
   if(S.poison&&(!Number.isFinite(S.poison.until)||S.poison.until>now+20000||!Number.isFinite(S.poison.dmg)||S.poison.dmg<0)){delete S.poison;fx.push(['poison','สถานะพิษผิดปกติ ล้างให้แล้ว'])}
@@ -2221,6 +2221,7 @@ try{
   if(!INVL.on){invSync();INVL.on=true;fx.push(['invl','สมุดบัญชีกระเป๋าหยุด เปิดใหม่แล้ว'])}
   try{const seen=new Map();MS.forEach(m=>{if(m.dead)return;if(!Number.isFinite(m.x)||!Number.isFinite(m.y)||!Number.isFinite(m.hp)){if(HOOK.aiReset)HOOK.aiReset(m,'ค่าตำแหน่งเสีย (ตัวซ่อม)');fx.push(['mon','อสูรค่าเสีย รีเซ็ตกลับจุดเกิดแล้ว']);return}
    const k=m.x+','+m.y;if(seen.has(k)){if(HOOK.aiReset)HOOK.aiReset(m,'ยืนทับตัวอื่น (ตัวซ่อม)');fx.push(['monov','อสูรยืนทับกัน ย้ายแยกแล้ว'])}else seen.set(k,m)})}catch(e){}
+  if(one===1)return fx;
   (window.__R5FXH||[]).forEach(h=>{try{h(fx)}catch(e){fx.push(['hook','ตัวซ่อมย่อยพัง '+e.message])}});/* ตัวซ่อมของระบบที่เพิ่มทีหลัง ลงทะเบียนในอาร์เรย์ __R5FXH (ไม่ห่อฟังก์ชันซ้อน) */
   return fx};
  /* 5) ตัวตรวจข้อมูลรอบที่ 5 (selfCheck ตอนเริ่มเกม และ Shift+F8) */
