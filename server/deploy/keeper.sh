@@ -20,7 +20,7 @@ if [ -n "${KEEP_DOPT+x}" ]; then read -r -a DOPT <<< "$KEEP_DOPT"; else DOPT=(--
 AS=(); if [ -n "$USR" ] && [ "$(id -u)" = 0 ]; then AS=(runuser -u "$USR" --); fi; GP="${GURL#*://}"; GP="${GP%%/*}"; GHOST="${GP%:*}"; GPORT="${GP##*:}"
 mkdir -p "$RUN" "$DIR"; chmod 755 "$RUN" "$DIR"; exec 9> "$RUN/lock"; flock -n 9 || { echo "ผู้เฝ้าเครื่องทำงานอยู่แล้ว"; exit 0; }
 exec 8<> <(:) # ช่องเปล่าไว้รอเวลา (nap) โดยไม่ต้องเปิดโปรแกรม sleep ทุกรอบ
-NOW=0; MS=0; BEAT=0; BAD=0; BAD0=0; BNR=0; OK0=0; ROUND=0; FAILS=0; CODE=0; GRC=0; DBAD=0; DBAD0=0; DNEXT=0; DRC=0; DFAILS=0; NETBAD=0; NR=0; BLIP=0; MARKED=0; CERT=-1; CW=0; DNS=-1; ENA=-1; EVJ=""; L=0; BOOT0=0; HOLD=0; ROOMT=0
+NOW=0; MS=0; BEAT=0; BAD=0; BAD0=0; BNR=0; OK0=0; ROUND=0; FAILS=0; CODE=0; GRC=0; DBAD=0; DBAD0=0; DNEXT=0; DRC=0; DFAILS=0; NETBAD=0; NR=0; BLIP=0; MARKED=0; CERT=-1; CW=0; DNS=-1; ENA=-1; ADM=-1; PAT=-1; EVJ=""; L=0; BOOT0=0; HOLD=0; ROOMT=0
 CK=""; ROUTE=""; USE=0; IT=0; IC=0; IS=0; CT=0; CS=0; ST=""; SUB=""; XS=0; PID=0; NRE=0; T1=0; T2=0
 
 now() { NOW="${EPOCHREALTIME/[^0-9]/}"; NOW=$((NOW / 1000)); } # เวลานาฬิกา ใช้จดว่าเกิดเมื่อไรเท่านั้น
@@ -44,7 +44,7 @@ load_ev() { EVJ="$(tail -n 8 "$DIR/events.log" 2>/dev/null | awk 'NF==3{printf "
 ev() { now; printf '%s %s %s\n' "$NOW" "$1" "$2" >> "$DIR/events.log"; if [ "$(wc -l < "$DIR/events.log")" -gt 400 ]; then tail -n 200 "$DIR/events.log" > "$DIR/events.tmp" && mv -f "$DIR/events.tmp" "$DIR/events.log"; fi; load_ev; say "กู้แล้ว $1 ผู้เล่นเข้าไม่ได้ $2 วินาที"; }
 beat() {
   local up=0 good=0 old=0; now; mono; BEAT=$MS; [ "$OK0" = 0 ] || up=$(((MS - OK0) / 1000)); [ ! -d "$DIR/good/server" ] || good=1; [ ! -f "$DIR/rolled" ] || old=1
-  printf '{"v":309,"at":%s,"up":%s,"box":%s,"door":%s,"cert":%s,"cw":%s,"dns":%s,"net":%s,"good":%s,"old":%s,"bad":%s,"hold":%s,"on":%s,"ev":[%s]}\n' "$NOW" "$up" "$((MS / 1000))" "$((DBAD > 0 ? 0 : 1))" "$CERT" "$CW" "$DNS" "$((NETBAD > 0 ? 0 : 1))" "$good" "$old" "$((FAILS > DFAILS ? FAILS : DFAILS))" "$HOLD" "$ENA" "$EVJ" > "$RUN/state.tmp" && mv -f "$RUN/state.tmp" "$RUN/state.json"; pet WATCHDOG=1
+  printf '{"v":309,"at":%s,"up":%s,"box":%s,"door":%s,"cert":%s,"cw":%s,"dns":%s,"net":%s,"good":%s,"old":%s,"bad":%s,"hold":%s,"on":%s,"adm":%s,"pat":%s,"ev":[%s]}\n' "$NOW" "$up" "$((MS / 1000))" "$((DBAD > 0 ? 0 : 1))" "$CERT" "$CW" "$DNS" "$((NETBAD > 0 ? 0 : 1))" "$good" "$old" "$((FAILS > DFAILS ? FAILS : DFAILS))" "$HOLD" "$ENA" "$ADM" "$PAT" "$EVJ" > "$RUN/state.tmp" && mv -f "$RUN/state.tmp" "$RUN/state.json"; pet WATCHDOG=1
 }
 tick() { mono; [ $((MS - BEAT)) -lt 4000 ] || beat; }
 # คำสั่งที่อาจนาน: ชีพจรต้องเดินต่อระหว่างรอ ไม่อย่างนั้นถูกเริ่มใหม่กลางการกู้แล้ววนอยู่ขั้นแรกไม่จบ (B309-09)
@@ -139,7 +139,7 @@ heal_net() {
   local k i r; say "เครื่องไม่มีทางออกอินเทอร์เน็ต"; r="$(cat "$DIR/route" 2>/dev/null)"; for k in ${r:+"ip route replace $r"} "systemctl restart systemd-networkd" "netplan apply"; do long 60 $k >/dev/null 2>&1; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do if net_ok; then ev net $((NETBAD * EVERY * 3)); NETBAD=0; return 0; fi; nap 1; tick; done; done
   NETBAD=1; FAILS=$((FAILS + 1)); [ "$FAILS" -lt 5 ] || reboot_box; return 1
 }
-# งานช้าทุก 1 นาที: โปรแกรมปิดตัวแล้วระบบเปิดคืนเอง พื้นที่ดิสก์ เก็บรุ่นที่ดี   ทุกชั่วโมง: ใบรับรอง ชื่อเว็บ ตั้งให้เปิดเองหลังเครื่องเปิดใหม่ นาฬิกา ไฟร์วอลล์
+# งานช้าทุก 1 นาที: โปรแกรมปิดตัวแล้วระบบเปิดคืนเอง พื้นที่ดิสก์ เก็บรุ่นที่ดี   ทุกชั่วโมง: ใบรับรอง ชื่อเว็บ ตั้งให้เปิดเองหลังเครื่องเปิดใหม่ นาฬิกา ไฟร์วอลล์ ทางเข้าของผู้ดูแลกับอัปเดตความปลอดภัยของเครื่อง (รอบ 316 door.sh patch.sh ตรวจแล้วซ่อมเอง ตอบเป็นตัวเลขเดียว ความหมายอยู่หัวไฟล์นั้น)
 slow() {
   local u d a b h; props; if [ "$NRE" -gt "$NR" ]; then ev crash "$BLIP"; BLIP=0; fi; NR="$NRE"; mono; if [ "$(freepct)" -lt 12 ] && { [ "$ROOMT" = 0 ] || [ $((MS - ROOMT)) -ge 1800000 ]; }; then ROOMT=$MS; room; fi; now; echo "$NOW" > "$DIR/alive"
   if net_ok; then d="$(ip -4 route show default 2>/dev/null | head -n 1)"; if [ -n "$d" ] && [ "$d" != "$ROUTE" ]; then ROUTE="$d"; echo "$d" > "$DIR/route"; fi; fi # เส้นทางหลักที่ใช้ได้ล่าสุด ใส่คืนได้ทันทีเมื่อหาย
@@ -154,6 +154,7 @@ slow() {
     fi
     [ "$(timeout 10 timedatectl show -p NTPSynchronized --value 2>/dev/null)" != no ] || timeout 20 systemctl restart systemd-timesyncd >/dev/null 2>&1
     d="$(timeout 10 ufw status 2>/dev/null)"; case "$d" in *"Status: active"*) case "$d" in *443/tcp*ALLOW*) ;; *) say "ไฟร์วอลล์ไม่เปิดช่อง 443 เปิดให้"; ufw allow 443/tcp >/dev/null 2>&1; ufw allow 80/tcp >/dev/null 2>&1;; esac;; esac
+    for u in door patch; do [ -f "$LIB/$u.sh" ] || continue; long 40 bash "$LIB/$u.sh" guard > "$RUN/$u.out" 2>/dev/null; d="$(tail -n 1 "$RUN/$u.out" 2>/dev/null)"; case "$d" in [0-5]) ;; *) d=-1;; esac; if [ "$u" = door ]; then ADM=$d; else PAT=$d; fi; [ "$d" != 2 ] || say "ค่าตั้งของเครื่อง ($u) ถูกเปลี่ยน ตั้งคืนแล้ว"; done
   fi
 }
 # เพิ่งเริ่มไม่ถึง 20 วินาทีให้โอกาสก่อน แต่ถ้าดับรวมเกิน 45 วินาที หรือเปิดแล้วล้มวนเกิน 3 ครั้ง ไม่รอ

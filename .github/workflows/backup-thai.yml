@@ -27,15 +27,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว ไม่มีขั้นไหนใช้รหัสผ่าน (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - id: b
         name: สำรองและเข้ารหัส
         env:
           BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
-        run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
-          sudo apt-get install -y -qq sshpass >/dev/null
-          bash server/deploy/backup-offsite.sh
+        run: bash server/deploy/backup-offsite.sh
       - name: เก็บไฟล์สำรอง 30 วัน
         if: ${{ always() && steps.b.outputs.name != '' }}
         uses: actions/upload-artifact@v4
@@ -44,3 +46,11 @@ jobs:
           path: out/*.enc
           retention-days: 30
           if-no-files-found: error
+      # ดูทางเข้าของผู้ดูแลจากข้างนอกทุกวัน: กุญแจเข้าได้ รหัสผ่านเข้าไม่ได้ พบว่าเปิดคืนไปแล้ว (door.sh ชั้นที่สาม) ล็อกใหม่ให้เอง (รอบ 316)
+      - name: ตรวจทางเข้าของผู้ดูแล
+        if: ${{ !cancelled() }}
+        env:
+          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
+        run: |
+          command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
+          bash server/deploy/door-do.sh daily

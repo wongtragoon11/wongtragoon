@@ -2,7 +2,7 @@
 # สำรองฐานข้อมูลของเซิร์ฟเวอร์ไทยออกนอกเครื่อง (รอบ 267 ขั้นที่ 3 ส่วนที่ 2ข) รันใน GitHub Actions ผ่าน .github/workflows/backup-thai.yml
 # ถ่ายสำเนาบนเครื่องเซิร์ฟเวอร์ด้วย snap-live.sh (ไม่หยุดบริการ) ดึงมาเครื่องของ GitHub ตรวจลายนิ้วมือ ความสมบูรณ์ จำนวนแถว เข้ารหัสแบบเดียวกับ tools/backup.sh แล้วลองถอดรหัสกลับ
 # ไฟล์ที่ได้: out/thai-db-วันเวลา.db.gz.enc เปิดด้วย: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in ไฟล์ | gunzip > game.db
-# ต้องมี BACKUP_PASSWORD และ TH_SSH_HOST กับ SSHPASS (หรือ LOCAL_DB สำหรับทดสอบสคริปต์ในเครื่องพัฒนา) พิมพ์แต่ตัวเลข
+# ต้องมี BACKUP_PASSWORD และ TH_SSH_HOST กับกุญแจที่ door-ssh.sh key เตรียมไว้ (หรือ LOCAL_DB สำหรับทดสอบสคริปต์ในเครื่องพัฒนา) พิมพ์แต่ตัวเลข
 set -euo pipefail
 if [ -z "${BACKUP_PASSWORD:-}" ]; then echo "::error::ยังไม่ได้ตั้ง BACKUP_PASSWORD ใน GitHub Secrets"; exit 1; fi
 echo "::add-mask::${BACKUP_PASSWORD}"
@@ -13,8 +13,7 @@ if [ -n "${LOCAL_DB:-}" ]; then
   pull() { gzip -1 -c "$WORK/r/offsite-tmp.db"; }
   mkdir -p "$WORK/r"
 else
-  HOST="${TH_SSH_HOST:?}"; : "${SSHPASS:?}"
-  SSH=(sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 -o LogLevel=ERROR "root@$HOST")
+  : "${TH_SSH_HOST:?}"; SSH=(bash "$HERE/door-ssh.sh")
   remote() { "${SSH[@]}" "ACT='$1' bash -s" < "$HERE/snap-live.sh"; }
   pull() { "${SSH[@]}" "nice -n 19 gzip -1 -c /var/backups/ipo-thai/offsite-tmp.db"; }
 fi

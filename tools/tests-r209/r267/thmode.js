@@ -47,14 +47,14 @@ function gearL(th) { try { th.gear = require(path.join(REPO, 'server', 'src', 'g
 async function boot(H) {
   const th = createServer({ port: 0, testAuth: true, dataFile: process.env.IPO_TH_DB || null, log: (...a) => { if (process.env.IPO_TH_LOG) console.log('[th]', ...a); } });
   th.port = await th.listen(); th.denials = [];
-  const hub = H.hub;
+  const hub = H.hub; try { th.friends = require(path.join(REPO, 'server', 'src', 'friends.js')).start(th, {}); } catch (e) { console.log('ระบบเพื่อนของชุดทดสอบเปิดไม่ได้ ' + (e && e.message)); } // รอบ 318: เครื่องจริงมีระบบเพื่อนเสมอ
   th.engine.onDeny = (auth, what, at, why) => { th.denials.push({ uid: auth && auth.uid, what, at, why }); if (th.denials.length > 500) th.denials.shift(); if (process.env.IPO_TH_LOG) console.log('[th] ปฏิเสธ', what, at, why || '', auth && auth.uid); };
   if (MODE === '2') { money(H, th); gearL(th); return th; } // โหมด 2: ฐานข้อมูลจำลองของ Firebase ยังเป็นของจริงสำหรับเครื่องที่ไม่ได้ใช้เซิร์ฟเวอร์ไทย (ทางสำรอง) จึงไม่ต่อสายข้าม
   // โหมด 1: ชุดทดสอบเดิมบางชุดอ่านหรือเขียนฐานข้อมูลจำลองตรงๆ: ต่อไปที่เซิร์ฟเวอร์ไทยแทน (เขียนแบบผู้ดูแลระบบ ไม่ผ่านกฎ เหมือนตัวจำลองเดิม)
   hub.getAt = p => { const v = H.th.store.get(parsePath(norm(p))); return v === null ? null : JSON.parse(JSON.stringify(v)); };
   hub.write = (ops, page) => { H.th.engine.write(null, ops.map(o => ({ p: norm(o[0]), v: o[1] })), { admin: true }); hub.writes++; };
   Object.defineProperty(hub, 'root', { configurable: true, get() { return H.th.store.get([]) || {}; }, set() { } });
-  th.engine.onWrite = ops => { const t = Date.now(); for (const op of ops) hub.wlog.push([t, op.p.join('/')]); if (hub.wlog.length > 20000) hub.wlog.splice(0, 5000); };
+  const w318 = th.engine.onWrite; th.engine.onWrite = (ops, auth) => { const t = Date.now(); for (const op of ops) hub.wlog.push([t, op.p.join('/')]); if (hub.wlog.length > 20000) hub.wlog.splice(0, 5000); if (w318) w318(ops, auth); };
   money(H, th); gearL(th); return th;
 }
 const marked = s => s.split(MARK).length === 2, SET = 'const TH267_URL=' + JSON.stringify(BASE) + ';/*ipo-th267*/', ownSel = s => typeof s === 'string' && s.includes(SET);

@@ -28,21 +28,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว ไม่มีขั้นไหนใช้รหัสผ่าน (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - id: m
         name: ย้ายหรือซ้อม
         env:
           GH_TOKEN: ${{ github.token }}
           FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
           BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
-          SSHPASS: ${{ secrets.TH_SSH_PASSWORD }}
         run: |
-          test -n "$SSHPASS" || { echo "ยังไม่ได้ใส่ความลับ TH_SSH_PASSWORD"; exit 1; }
           L="$(head -n 1 .github/migrate-live-now | tr -d '[:space:]')"
           MODE=""
           if [ "$L" = "live" ] && [ "$GITHUB_REF_NAME" = "main" ]; then MODE=live; elif [ "$L" = "prep" ] || [ "$L" = "rehearse" ]; then MODE="$L"; fi
           echo "mode=${MODE:-none}" >> "$GITHUB_OUTPUT"
           if [ -z "$MODE" ]; then echo "บรรทัดแรกของไฟล์สั่งงานไม่ใช่คำสั่งของสาขานี้ ไม่ทำอะไร"; exit 0; fi
-          sudo apt-get install -y -qq sshpass >/dev/null
           ANNOUNCE="$(sed -n 2p .github/migrate-live-now)" ANNOUNCE2="$(sed -n 3p .github/migrate-live-now)" ANNOUNCE3="$(sed -n 4p .github/migrate-live-now)" MODE="$MODE" OUT=out bash server/deploy/migrate-live.sh
       - name: เก็บสำเนา Firebase ก่อนย้ายและกฎเดิม 30 วัน
         if: ${{ always() }}

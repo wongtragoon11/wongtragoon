@@ -131,7 +131,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   if(r==='err'){brake(1);say('ขับต่อไม่ได้ จอดรถแล้ว');return}
   if(!B.w0){B.w0=now;B.wN++;B.n=0;if(B.g!==1)B.g=1;say('รอทางว่าง'+(r!=='blk'?' '+r:''))}
   else if(now-B.w0>20000){B.auto=0;B.goal=null;B.w0=0;B.g=0;say('ทางไม่ว่าง จอดรถแล้ว')}};
- const drive=()=>{try{const now=Date.now();rpmTick(now);if(now-(B.rxT||0)>=250){B.rxT=now;rxTick(now)}if(!B.on)return;if(!MW.inMw||indoor()){off(1);return}
+ const drive=()=>{try{const now=Date.now();rpmTick(now);if(now-(B.rxT||0)>=250){B.rxT=now;EAR.at(rxTick,now)}if(!B.on)return;if(!MW.inMw||indoor()){off(1);return}
   if(walk&&goal){const g=goal;walk=false;if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y))return;B.goal=g;B.auto=1;B.mv=0;B.n=0;B.w0=0;B.T=now;
    if(!B.eng){B.eng=1;B.stU=now+(TY().st?3300:0);if(TY().st)pl(TY().st,.8);EV.rpm=TY().id*1.6;knw()}if(B.g<=0)B.g=1;say('ขับไป'+(g.n?String(g.n).replace(/ \(.*$/,''):'ที่หมาย'));return}
   if(typeof mode!=='undefined'&&mode!=='play')return;
@@ -251,7 +251,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  R('bk_job','มีรถของบริษัทได้เฉพาะตอนเป็นไรเดอร์ส่งของ เลิกงานต้องคืนรถ',()=>!B.has||riderOk(),()=>{ret()},{g:3000});
  R('bk_snd','เสียงเครื่องยนต์มอเตอร์ไซค์มีตัวเดียว ดังเฉพาะตอนเครื่องติด (เครื่องติดแล้วต้องมีเสียง ดับแล้วต้องเงียบ)',()=>!B.eng?!EV.v:(!!EV.v||!canV()),()=>{if(!B.eng)vClose();else rpmTick(Date.now())},{g:3000});
  R('bk_rpm','รอบเครื่องจำลองเป็นตัวเลขในช่วงจริง (0 ถึงรอบสูงสุดของรถ) ระดับเสียงอยู่ในช่วง 0.8 ถึง 2.6 เท่า',()=>!B.eng||(Number.isFinite(EV.rpm)&&EV.rpm>=0&&EV.rpm<=TY().mx*1.05),()=>{EV.rpm=TY().id});
- R('bk_rx','ตัวรับเสียงรถของผู้เล่นอื่นพร้อม เสียงรถคนอื่นไม่เกิน 6 คัน และไม่ค้างตอนอยู่ในอาคารหรือนอกโลกปัจจุบัน',()=>window.__MWBKRX===rxEng&&RV.size<=RXMAX&&(RV.size===0||(MW.inMw&&!indoor())),()=>{window.__MWBKRX=rxEng;if(!MW.inMw||indoor()||RV.size>RXMAX)rxAll()},{g:2000});
+ R('bk_rx','ตัวรับเสียงรถของผู้เล่นอื่นพร้อม เสียงรถคนอื่นไม่เกิน 6 คัน และไม่ค้างตอนอยู่ในอาคารหรือนอกโลกปัจจุบัน',()=>window.__MWBKRX===rxEng&&RV.size<=RXMAX&&(RV.size===0||(MW.inMw&&!indoor())),()=>{window.__MWBKRX=rxEng;if(!MW.inMw||indoor()||RV.size>RXMAX)rxAll()},{g:2000,e:1});
  R('bk_one','เสียงเครื่องที่เล่นอยู่เป็นไฟล์ของรถคันที่ใช้อยู่',()=>!EV.v||EV.v.n===TY().E,()=>{if(EV.v&&EV.v.n!==TY().E)vClose(1)});
  R('bk_ride','ตัวบอกว่ากำลังขี่รถ (ปิดเสียงเท้าตอนขี่) พร้อมใช้',()=>typeof window.__MWRIDE==='function',()=>{window.__MWRIDE=ride});
  R('bk_news16','ข่าวรอบ 216 อยู่ในข่าวและอยู่เหนือข่าวรอบ 200 ถึง 215',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r215')||newsOk16(),()=>{nPut16()},{g:2500});

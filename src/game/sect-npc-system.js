@@ -2097,22 +2097,20 @@ try{(()=>{
 
 //#region [game 002410] รอบ 196 (30 พ.ย. 2569 ผู้บงการถาม "ฉันควรเพิ่มอะไรเข้าไปอีก เช็คดูดีๆ ไปศึกษามาดีๆ ถ…
 
-/* ===== รอบ 196 (30 พ.ย. 2569 ผู้บงการถาม "ฉันควรเพิ่มอะไรเข้าไปอีก เช็คดูดีๆ ไปศึกษามาดีๆ ถ้าเพิ่มห้ามมีบัค ห้ามทำให้ตัวอื่นที่ดีอยู่แล้วเป็นบั๊ก")
-   ตรวจรายการค้างกับโค้ดจริงแล้ว เลือกสองเรื่องที่ยังไม่มีในเกม และไม่ต้องรื้อระบบที่นิ่งแล้ว (เหตุผลและที่ศึกษาอยู่ใน reports/round196.md)
-   1) หมูป่าเขี้ยวทองคำ (บอส pboar) กลับมาที่ป่าหมูป่าชายหมู่บ้านใต้ (เขต fb) งานค้าง "ป่าหมูป่า" ในกฎโลก
-      ข้อมูลบอสมีครบตั้งแต่ต้น (MD BOSS_DROP COIN เสียงร้อง ท่าพุ่งชน) แต่เขตเดิม f ถูกลบตั้งแต่รอบที่ 9 บอสจึงไม่มีตัวในแผนที่
+/* ===== รอบ 196 (30 พ.ย. 2569) เพื่อน และหมูป่าเขี้ยวทองคำ / รอบ 318 (ผู้บงการสั่ง 25 ธ.ค. 2569 12:13): เลิกเรียกสหาย เรียกว่า เพื่อน เลิกใช้ปุ่มเท่ากับ ย้ายไปหมวดเพื่อนใน F6 เป็นเพื่อนกันต้องส่งคำขอแล้วอีกฝ่ายรับ
+   1) หมูป่าเขี้ยวทองคำ (บอส pboar) ที่ป่าหมูป่าชายหมู่บ้านใต้ (เขต fb) เขตเดิมถูกลบตั้งแต่รอบที่ 9 บอสจึงไม่มีตัวในแผนที่
       แก้ที่ต้นฉบับ PATCH 33: fb.boss ถิ่นลึกทางใต้ เกิดตอนสร้างเขต (เวลาตายจาก S.bd) จุดถิ่นในเมนู M คำบรรยายเขต ป้ายบอกเขตบอกชื่อบอส ตัวตรวจอสูรปนชนิดไม่นับบอสประจำเขต
       ระบบเดิมรับบอสต่อเองทั้งหมด: เลือดบอสร่วม bossdmg (fb_pboar) เกิดใหม่ 30 นาที AI ถิ่นบอส คำเตือนเข้าใกล้บอส Shift O ค่าหัว คนในเมืองตอบเรื่องบอส
-   2) สหายร่วมมรรคา (ระบบสหาย) ปุ่มเท่ากับ (Equal) เมนูโทรศัพท์หมวด แชทและผู้เล่นออนไลน์ ปุ่ม สหาย ในแผงปุ่มสัมผัส
-      ศึกษาแล้ว: ผู้บำเพ็ญเรียกกันว่าสหายร่วมมรรคา (道友) ฝากข่าวถึงกันด้วยยันต์ส่งเสียง / เกมออนไลน์ระดับโลกมีรายชื่อเพื่อน บอกออนไลน์ ขั้น ที่อยู่ บันทึก ออนไลน์ล่าสุด และแจ้งเมื่อเพื่อนเข้าเกม
-      เซฟ S.fr196 = {L:[{u รหัสผู้เล่น, n ชื่อ, a เวลาที่เพิ่ม, s ออนไลน์ล่าสุดที่รู้ (เวลาเซิร์ฟเวอร์), m บันทึก}], n แจ้งเตือน 1 หรือ 0, o เวลาที่เจ้าออนไลน์ล่าสุด} สูงสุด 50 คน เซฟเก่าไม่มี = ค่าเริ่มต้น
-      ไม่มีช่องใหม่ในฐานข้อมูล ไม่ต้องวางกฎใหม่ ใช้ของเดิม online/{uid} presence pcard/{uid} pm และเป็นการจดฝ่ายเดียว อีกฝ่ายไม่รู้ว่าถูกจด
-      แก้ที่ต้นฉบับ: ระบบแจ้งเข้าออก (รอบที่ 8) รู้จักสหาย / Shift F1 เลือกชื่อแล้วเพิ่มหรือลบสหาย / MOBG / คู่มือปุ่ม F1 / ปุ่มสลับเมนู / ตัวเชื่อม HOOK.pm28 HOOK.tg9.card TRK.start
-   บล็อกนี้: ระบบสหาย ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ข่าว F5 คู่มือ U (เสียงทั้งหมดเป็นเสียงเดิมของเกม เสียงเรื่องสหายได้ยินเฉพาะเจ้าของ) ===== */
+   2) เพื่อน: เซิร์ฟเวอร์เก็บและตัดสินคนเดียว (server/src/friends.js) ใครเป็นเพื่อนใคร คำขอ การกันคน และสิทธิ์ส่องกล้อง เครื่องนี้ส่งได้แค่สิ่งที่อยากทำ ผ่าน thaiFr ของ thai-db.js
+      เซฟ S.fr196 = {L:[{u รหัสผู้เล่น, n ชื่อ, a เวลาที่เพิ่ม, s ออนไลน์ล่าสุดที่รู้ (เวลาเซิร์ฟเวอร์), m บันทึก, f 1 = เซิร์ฟเวอร์ยืนยันว่าเป็นเพื่อน}], n แจ้งเตือน 1 หรือ 0, o เวลาที่ออนไลน์ล่าสุด, h 1 = บอกเรื่องคนที่เคยจดแล้ว}
+      แถวที่ไม่มี f คือสหายที่เคยจดไว้ฝ่ายเดียวก่อนรอบ 318 ยังไม่เป็นเพื่อน (คู่มือเดิมสัญญาว่าเขาไม่รู้ตัว จึงไม่ส่งคำขอแทนให้เอง) ส่งคำขอได้ทีละคนหรือทุกคน
+      ใช้ของเดิม: online/{uid} บอกว่าใครออนไลน์ / pm ส่งข้อความ / HOOK.tg9 ข้อมูลผู้เล่น / TRK ส่งเสียงนำทาง / ระบบแจ้งเข้าออก (รอบที่ 8) รู้จักเพื่อนผ่าน __FR196
+      ส่องกล้องอยู่ที่ friend-system.js (HOOK.cam318)
+   บล็อกนี้: ระบบเพื่อน ตัวตรวจ CHK ตัวซ่อม __R5FXH ตัวตรวจตอนเริ่ม __R5DGH ข่าว F5 คู่มือ U ===== */
 try{(()=>{
- const Q=window.__R196={err:0,last:'',fix:0,add:0,rm:0,memo:0,sum:0,away:0,rd:0,tg:0,where:0,open:0,sync:0,pmLong:0};
+ const Q=window.__R196={err:0,last:'',fix:0,memo:0,sum:0,away:0,tg:0,where:0,open:0,sync:0,pmLong:0,call:0,rx:0,pull:0};
  const er=(w,e)=>{Q.err++;Q.last=w+': '+String(e&&(e.message||e)).slice(0,90);try{bugLog('รอบ 196',Q.last)}catch(x){}};
- const MAXF=50,ACT='fr196',CODE='Equal',UIDRE=/^[A-Za-z0-9_-]{6,40}$/,TITLE='สหายร่วมมรรคา',TT='สหายร่วมมรรคา และหมูป่าเขี้ยวทองคำ รอบ 196',LAIR='ถิ่นหมูป่าเขี้ยวทองคำ (บอส)',PMAX=120;
+ const MAXF=50,MAXL=100,ACT='fr196',UIDRE=/^[A-Za-z0-9_-]{6,40}$/,TT='เพื่อน และหมูป่าเขี้ยวทองคำ รอบ 196',LAIR='ถิ่นหมูป่าเขี้ยวทองคำ (บอส)',PMAX=120;/* MAXF เพื่อน (เท่ากับเซิร์ฟเวอร์) MAXL รวมคนที่เคยจดไว้ */
  const clean=(t,k)=>String(t==null?'':t).replace(/[\t\n\r\u000b\u000c]/g,' ').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,k).trim();/* ขึ้นบรรทัดใหม่และแท็บเป็นช่องว่าง อักขระควบคุมอื่นและ < > ตัดทิ้ง */
  const MPx=()=>{try{const vc=HOOK.vc&&HOOK.vc(),M=vc&&vc.MP;return M&&M.ready&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser?M:null}catch(e){return null}};
  const myU=()=>{const M=MPx();return M?String(M.auth.currentUser.uid||''):''};
@@ -2120,159 +2118,150 @@ try{(()=>{
  const onl=()=>!window.__MP_OFF&&!!MPx();
  const ONLc=()=>{try{const O=window.__ONL93;return O&&O.cur&&typeof O.cur==='object'?O.cur:null}catch(e){return null}};
  const banned=u=>{try{return !!(window.__BAN93&&window.__BAN93[u])}catch(e){return false}};
+ const FW=()=>isMob?'ปุ่ม ตั้งค่าและเพื่อน':' F6 หมวดเพื่อน',snd=(k,g)=>{try{return HOOK.snd18?HOOK.snd18(k,g||.8):false}catch(e){return false}};
  /* ---------- ข้อมูลในเซฟ ---------- */
- const okEnt=e=>!!e&&typeof e==='object'&&!Array.isArray(e)&&typeof e.u==='string'&&UIDRE.test(e.u)&&typeof e.n==='string'&&e.n.length>=1&&clean(e.n,20)===e.n&&Number.isFinite(e.a)&&e.a>0&&Number.isFinite(e.s)&&e.s>=0&&(e.m===undefined||(typeof e.m==='string'&&e.m.length>=1&&clean(e.m,60)===e.m))&&Object.keys(e).every(k=>k==='u'||k==='n'||k==='a'||k==='s'||k==='m');
+ const okEnt=e=>!!e&&typeof e==='object'&&!Array.isArray(e)&&typeof e.u==='string'&&UIDRE.test(e.u)&&typeof e.n==='string'&&e.n.length>=1&&clean(e.n,20)===e.n&&Number.isFinite(e.a)&&e.a>0&&Number.isFinite(e.s)&&e.s>=0&&(e.m===undefined||(typeof e.m==='string'&&e.m.length>=1&&clean(e.m,60)===e.m))&&(e.f===undefined||e.f===1)&&Object.keys(e).every(k=>k==='u'||k==='n'||k==='a'||k==='s'||k==='m'||k==='f');
  const fixFR=()=>{let ch=0;const o=S.fr196;
   if(!o||typeof o!=='object'||Array.isArray(o)){S.fr196={L:[],n:1,o:0};return 1}
   const L0=Array.isArray(o.L)?o.L:(ch++,[]),seen={},m0=myU(),out=[];
   L0.forEach(e=>{if(okEnt(e)&&!seen[e.u]&&e.u!==m0){seen[e.u]=1;out.push(e);return}
    ch++;if(!e||typeof e!=='object')return;
-   const x={u:String(e.u||''),n:clean(e.n,20),a:Number.isFinite(+e.a)&&+e.a>0?+e.a:Date.now(),s:Number.isFinite(+e.s)&&+e.s>=0?+e.s:0},m=clean(e.m,60);if(m)x.m=m;
+   const x={u:String(e.u||''),n:clean(e.n,20),a:Number.isFinite(+e.a)&&+e.a>0?+e.a:Date.now(),s:Number.isFinite(+e.s)&&+e.s>=0?+e.s:0},m=clean(e.m,60);if(m)x.m=m;if(e.f===1)x.f=1;
    if(!UIDRE.test(x.u)||!x.n||seen[x.u]||x.u===m0)return;seen[x.u]=1;out.push(x)});
-  if(out.length>MAXF){out.length=MAXF;ch++}
+  while(out.length>MAXL){let i=out.length-1;while(i>0&&out[i].f===1)i--;out.splice(i,1);ch++}/* เต็มแล้วตัดคนที่เคยจดไว้ก่อน เพื่อนจริงอยู่ครบ (เซิร์ฟเวอร์จำกัด 50 คน) */
   if(ch)o.L=out;
   if(o.n!==0&&o.n!==1){o.n=1;ch++}
   if(!Number.isFinite(o.o)||o.o<0){o.o=0;ch++}
-  Object.keys(o).forEach(k=>{if(k!=='L'&&k!=='n'&&k!=='o'){delete o[k];ch++}});
+  Object.keys(o).forEach(k=>{if(k!=='L'&&k!=='n'&&k!=='o'&&!(k==='h'&&o.h===1)){delete o[k];ch++}});
   return ch};
- const prevO=(()=>{try{fixFR();return +S.fr196.o||0}catch(e){return 0}})();/* เวลาที่ออนไลน์ล่าสุดของรอบเล่นก่อน ใช้บอกว่าสหายคนไหนออนไลน์ระหว่างที่เจ้าไม่อยู่ */
+ const prevO=(()=>{try{fixFR();return +S.fr196.o||0}catch(e){return 0}})();/* เวลาที่ออนไลน์ล่าสุดของรอบเล่นก่อน ใช้บอกว่าเพื่อนคนไหนเข้าเกมระหว่างที่ไม่อยู่ */
  const LST=()=>{try{return S.fr196&&Array.isArray(S.fr196.L)?S.fr196.L:[]}catch(e){return []}};
  const find=u=>LST().find(e=>e&&e.u===u)||null;
- const isFr=u=>typeof u==='string'&&!!find(u);
+ const isFr=u=>{const e=typeof u==='string'?find(u):null;return !!e&&e.f===1};
+ const pals=()=>LST().filter(e=>e&&e.f===1),noted=()=>LST().filter(e=>e&&e.f!==1);
  const noteOn=()=>!!(S.fr196&&S.fr196.n===1);
+ /* ---------- คุยกับเซิร์ฟเวอร์: SV = สิ่งที่เซิร์ฟเวอร์บอกล่าสุด i คำขอถึงเรา o คำขอที่ส่งไป b คนที่กันไว้ w คนที่กำลังส่องดูเรา c ให้เพื่อนส่องได้ q รับคำขอ ---------- */
+ const SV={ok:0,old:0,t:0,up:0,try:0,busy:0,p:null,m:null,i:[],o:[],b:[],w:[],c:1,q:1};
+ const T3=()=>{try{const T=window.__TH267,m=T&&T.on&&T.m;return m&&typeof m.thaiFr==='function'&&typeof m.thaiFrOn==='function'&&typeof m.thaiState==='function'?m:null}catch(e){return null}};
+ const call=async m=>{const n=T3();Q.call++;if(!n||!onl())return{w:'off'};try{const r=await n.thaiFr(m);return r&&typeof r==='object'?r:{w:'err'}}catch(e){const c=String(e&&(e.code||''))+' '+String(e&&e.message||'');return{w:/invalid_op/.test(c)?'old':/offline|timeout/.test(c)?'off':'err'}}};
+ const WHY={self:()=>'เลือกตัวเองไม่ได้',who:()=>'ไม่พบผู้เล่นคนนี้',ban:()=>'บัญชีนี้ถูกระงับ',is:n=>n+' เป็นเพื่อนอยู่แล้ว',dup:n=>'ส่งคำขอถึง '+n+' ไปแล้ว รอเขาตอบ',full:()=>'เพื่อนเต็ม '+MAXF+' คนแล้ว',full2:n=>'เพื่อนของ '+n+' เต็มแล้ว',shut:n=>n+' ปิดรับคำขอเพื่อน',
+  wait:n=>n+' เพิ่งไม่รับ ขอใหม่ได้พรุ่งนี้',many:()=>'คำขอที่รอตอบเต็ม 30 คนแล้ว',many2:n=>'คำขอของ '+n+' เต็มแล้ว',slow:()=>'กดถี่เกินไป รอสักครู่',slow2:n=>'เพิ่งขอ '+n+' ไป รอ 10 นาที',no:()=>'ไม่มีรายการนี้แล้ว',bfull:()=>'รายชื่อที่กันไว้เต็มแล้ว',fr:n=>'ยังไม่ได้เป็นเพื่อนกับ '+n,perm:n=>n+' ปิดไม่ให้ส่องกล้อง',
+  gone:n=>n+' ไม่ได้ออนไลน์อยู่',priv:n=>n+' อยู่ในที่ส่วนตัว',busy:n=>'มีคนส่องดู '+n+' เต็มแล้ว',off:()=>'ใช้ได้เฉพาะตอนออนไลน์',old:()=>'ระบบเพื่อนยังไม่พร้อม ลองใหม่ภายหลัง'};
+ const wtx=(w,n)=>{const f=WHY[w];return f?f(clean(n,20)||'เขา'):'ทำรายการไม่สำเร็จ ลองใหม่'};
+ const rows=L=>(Array.isArray(L)?L:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&UIDRE.test(a[0])).slice(0,120).map(a=>({u:a[0],n:clean(a[1],20)||'ผู้เล่น',t:Number.isFinite(+a[2])?+a[2]:0,s:Number.isFinite(+a[3])&&+a[3]>0?+a[3]:0}));
+ /* รายชื่อจากเซิร์ฟเวอร์คือความจริง เซฟเก็บสำเนาไว้ให้ดูตอนเน็ตหลุด และเก็บบันทึกที่จดเอง */
+ const take=(r,dry)=>{fixFR();SV.i=rows(r.i);SV.o=rows(r.o);SV.b=rows(r.b);SV.w=rows(r.w);SV.c=r.c===0?0:1;SV.q=r.q===0?0:1;if(!dry)try{if(HOOK.cam318)HOOK.cam318.syncW(SV.w)}catch(e){}const L=S.fr196.L,has={};let ch=0;
+  rows(r.f).forEach(x=>{has[x.u]=1;let e=find(x.u);if(!e){e={u:x.u,n:x.n,a:x.t>0?x.t:Date.now(),s:x.s};L.push(e);ch++}if(e.f!==1){e.f=1;ch++}if(x.n!==e.n&&x.n!=='ผู้เล่น'){e.n=x.n;ch++}if(x.s>e.s&&x.s<sNow()+600000)e.s=x.s});
+  for(let i=L.length-1;i>=0;i--)if(L[i]&&L[i].f===1&&!has[L[i].u]){L.splice(i,1);ch++}
+  fixFR();SV.ok=1;SV.old=0;SV.t=Date.now();if(ch&&!dry)try{save()}catch(e){}return ch};/* dry = ตัวตรวจตอนเริ่มลองกับข้อมูลชั่วคราว ไม่เซฟ */
+ const pull=()=>{if(SV.busy)return SV.p;SV.busy=1;SV.try=Date.now();Q.pull++;SV.p=(async()=>{try{const r=await call({a:'list'});if(r.ok!==1){SV.ok=0;SV.old=r.w==='old'?1:0;return false}take(r);return true}catch(e){er('รับรายชื่อเพื่อน',e);return false}finally{SV.busy=0}})();return SV.p};
+ let pT=0;const pullSoon=()=>{clearTimeout(pT);pT=setTimeout(()=>{pull()},250)};
+ /* เรื่องที่เกิดเอง: มีคนขอ เขารับ เขาไม่รับ รายชื่อเปลี่ยน (cam ส่งต่อให้ตัวส่องกล้อง) */
+ const rx=m=>{try{if(!m||typeof m!=='object')return;Q.rx++;const n=clean(m.n,20)||'ผู้เล่น';if(m.x==='cam'){if(m.k==='on'||m.k==='off')pullSoon();return void(HOOK.cam318&&HOOK.cam318.rx(m,n))}
+   if(m.k==='ask'){snd('r_frask_1');say(n+' ขอเป็นเพื่อน ตอบที่'+FW())}else if(m.k==='yes'){snd('r_fryes_1');say(n+' เป็นเพื่อนแล้ว')}else if(m.k==='no')say(n+' ไม่รับคำขอเพื่อน');if(typeof m.u==='string'&&UIDRE.test(m.u)){if(m.k==='ask'&&!SV.i.some(e=>e.u===m.u))SV.i=SV.i.concat([{u:m.u,n,t:0,s:0}]);if(m.k==='no'||m.k==='yes')SV.o=SV.o.filter(e=>e.u!==m.u)}/* เมนูตรงกับเรื่องที่เพิ่งได้ยินทันที ไม่รอรายชื่อเต็มที่กำลังมา */pullSoon()}catch(e){er('รับเรื่องเพื่อน',e)}};
+ const link=()=>{try{const n=T3();if(!n||!onl())return;const st=n.thaiState();if(SV.m!==n||st.fr!==1){SV.m=n;n.thaiFrOn(rx)}if(!st.up)return;const now=Date.now();if(SV.up!==st.upAt||(!SV.ok&&now-SV.try>(SV.old?600000:20000))||(SV.ok&&now-SV.t>900000)){SV.up=st.upAt;pull()}}catch(e){er('ต่อระบบเพื่อน',e)}};/* ต่อสายใหม่เมื่อไรขอรายชื่อใหม่ครั้งหนึ่ง นอกนั้นเซิร์ฟเวอร์บอกเองเมื่อมีอะไรเปลี่ยน */
+ setInterval(link,2000);
  /* ---------- ข้อความ ---------- */
- const lvT=lv=>{const n=+lv;return lv!=null&&lv!==''&&Number.isFinite(n)&&n>=0?realmName(Math.max(0,Math.min(R.length-1,Math.floor(n)))):''};
- const dirT=v=>{const dx=Math.round(+v.x-S.x),dy=Math.round(+v.y-S.y);if(!dx&&!dy)return 'ยืนอยู่ที่เดียวกับเจ้า';const i=((Math.round(Math.atan2(dx,-dy)*180/Math.PI/45)%8)+8)%8;return 'อยู่ใกล้เจ้า ทาง'+DN[i]+' ห่าง '+Math.max(1,Math.round(Math.hypot(dx,dy)))+' ก้าว'};
+ const dirT=v=>{const dx=Math.round(+v.x-S.x),dy=Math.round(+v.y-S.y);if(!dx&&!dy)return 'ที่เดียวกัน';const i=((Math.round(Math.atan2(dx,-dy)*180/Math.PI/45)%8)+8)%8;return 'ทาง'+DN[i]+' '+Math.max(1,Math.round(Math.hypot(dx,dy)))+' ก้าว'};
  const agoAt=t=>{const d=sNow()-t;return ' '+agoTxt(d>0?d:0)};
  const nmList=a=>a.length<=3?a.join(' '):a.slice(0,3).join(' ')+' และอีก '+(a.length-3)+' คน';
  const nearMap=()=>{const m={};try{const u0=myU(),z=zoneAt(S.x,S.y);((HOOK.liveAll&&HOOK.liveAll())||[]).forEach(v=>{if(!v||typeof v.id!=='string'||v.npc||v.np||v.id.indexOf('~')>=0||v.id===u0||!Number.isFinite(+v.x)||!Number.isFinite(+v.y))return;const q=zoneAt(+v.x,+v.y);if(!z||!q||q.id!==z.id||Math.hypot(v.x-S.x,v.y-S.y)>60)return;m[v.id]=v})}catch(e){}return m};
- const line=(e,c,nm)=>{const v=c&&c[e.u],on=!!v&&!banned(e.u);let t;
-  if(!c)t=e.n+' ยังไม่ทราบว่าออนไลน์ไหม'+(e.s>0?' ออนไลน์ล่าสุดที่รู้'+agoAt(e.s):'');
-  else if(on){t=e.n+' ออนไลน์';const lv=lvT(v.lv);if(lv)t+=' '+lv;const p=nm&&nm[e.u];if(p)t+=' '+dirT(p)}
-  else t=e.n+' ออฟไลน์'+(e.s>0?' ออนไลน์ล่าสุด'+agoAt(e.s):' ยังไม่เห็นออนไลน์ตั้งแต่เพิ่มเป็นสหาย');
-  if(e.m)t+=' บันทึก: '+e.m;return t};
- const noteTxt=()=>'แจ้งเตือนเมื่อสหายเข้าหรือออกเกม '+(noteOn()?'เปิดอยู่ กด Enter เพื่อปิด':'ปิดอยู่ กด Enter เพื่อเปิด');
- /* ---------- เพิ่ม ลบ ---------- */
- const addFr=(u,n)=>{fixFR();const nm=clean(n,20)||'ผู้ฝึกตน',m0=myU();
-  if(typeof u!=='string'||!UIDRE.test(u))return{ok:0,t:'เพิ่มสหายไม่ได้ ไม่พบรหัสของผู้เล่นคนนี้'};
-  if(m0&&u===m0)return{ok:0,t:'เพิ่มตัวเจ้าเองเป็นสหายไม่ได้'};
-  if(banned(u))return{ok:0,t:nm+' ถูกระงับการเล่นออนไลน์ เพิ่มเป็นสหายไม่ได้'};
-  if(isFr(u))return{ok:0,t:nm+' เป็นสหายร่วมมรรคาของเจ้าอยู่แล้ว'};
-  if(LST().length>=MAXF)return{ok:0,t:'รายชื่อสหายเต็ม '+MAXF+' คนแล้ว ลบคนที่ไม่ได้คบหาออกก่อน'};
-  const c=ONLc(),on=!!(c&&c[u]);S.fr196.L.push({u,n:nm,a:Date.now(),s:on?sNow():0});Q.add++;try{sfx('scroll')}catch(e){}try{save()}catch(e){}
-  return{ok:1,t:'เพิ่ม '+nm+' เป็นสหายร่วมมรรคาแล้ว ตอนนี้มีสหาย '+LST().length+' คน'+(noteOn()?' เขาเข้าหรือออกเกมเมื่อไร เกมจะบอกเจ้า':'')}};
- const rmF=u=>{try{const o=S.fr196;if(!o||!Array.isArray(o.L))return;const i=o.L.findIndex(e=>e&&e.u===u);if(i<0)return say('ไม่พบสหายคนนี้ในรายชื่อแล้ว',1);const n=o.L[i].n;o.L.splice(i,1);Q.rm++;try{sfx('tap')}catch(e){}try{save()}catch(e){}say('ลบ '+n+' ออกจากรายชื่อสหายร่วมมรรคาแล้ว',1)}catch(e){er('ลบสหาย',e);say('ลบสหายไม่สำเร็จ ลองใหม่',1)}};
- const cardT=async u=>{try{const T=HOOK.tg9;if(!T||typeof T.card!=='function'||!onl())return 0;Q.rd++;const c=await T.card(u);const t=c?+c.t:0;return Number.isFinite(t)&&t>0&&t<sNow()+600000?t:0}catch(e){return 0}};
- /* ---------- เมนู ---------- */
- const back=()=>openMain();
- const openMain=()=>{try{
-   if(mode==='input'||mode==='confirm')return;
-   fixFR();Q.open++;
-   const c=onl()?ONLc():null,nm=c?nearMap():{},L=LST().slice(),onF=e=>!!(c&&c[e.u])&&!banned(e.u);
-   L.sort((a,b)=>{const x=onF(a),y=onF(b);if(x!==y)return x?-1:1;if(!x&&(b.s||0)!==(a.s||0))return (b.s||0)-(a.s||0);return String(a.n).localeCompare(String(b.n),'th')});
-   const it=L.map(e=>({t:line(e,c,nm),fu:e.u}));
-   if(!it.length)it.push({t:'ยังไม่มีสหาย',a:'none'});
-   it.push({t:'เพิ่มสหายจากผู้เล่นรอบตัว ในระยะ 39 ก้าว',a:'addN'},{t:'เพิ่มสหายจากรายชื่อผู้เล่นที่ออนไลน์อยู่',a:'addO'},{t:noteTxt(),a:'note'},{t:'วิธีใช้สหายร่วมมรรคา',a:'help'});
-   const ttl=TITLE+' '+L.length+' คน'+(c?' ออนไลน์ '+L.filter(onF).length+' คน':onl()?' กำลังโหลด':' เล่นออฟไลน์อยู่');
-   menu(ttl,it,{ent:x=>{try{
-     if(x.fu)return openFriend(x.fu);
-     if(x.a==='addN')return openAddN();
-     if(x.a==='addO')return openAddO();
-     if(x.a==='note'){S.fr196.n=noteOn()?0:1;x.t=noteTxt();try{sfx('toggle')}catch(e){}try{save()}catch(e){}return say(noteOn()?'เปิดแจ้งเตือนสหายเข้าออกเกมแล้ว':'ปิดแจ้งเตือนสหายเข้าออกเกมแล้ว',1)}
-     if(x.a==='help')return openHelp();
-     say(x.t,1)}catch(e){er('เมนูสหาย',e);try{mode='play';mn=null}catch(x9){}say('ทำรายการไม่สำเร็จ ลองใหม่อีกครั้ง',1)}}})
-  }catch(e){er('เปิดรายชื่อสหาย',e);try{mode='play';mn=null}catch(x){}say('เปิดรายชื่อสหายไม่สำเร็จ ลองใหม่อีกครั้ง',1)}};
  const onNow=u=>{const c=onl()?ONLc():null;return !!(c&&c[u])&&!banned(u)};
- const openFriend=u=>{try{const e=find(u);if(!e){say('ไม่พบสหายคนนี้ในรายชื่อแล้ว',1);return openMain()}
-   const c=onl()?ONLc():null,nm=c?nearMap():{},on=!!(c&&c[u])&&!banned(u),p=nm[u];
-   const it=[{t:line(e,c,nm),a:'st'},
-    {t:'ส่งข้อความส่วนตัวหา '+e.n+(on?'':' ฝากไว้ไม่เกิน '+PMAX+' ตัวอักษร เขาจะได้อ่านตอนเข้าเกม'),a:'pm'},
-    {t:'ดูข้อมูลผู้ฝึกตน '+e.n+' ขั้นพลัง ค่าพลัง อุปกรณ์ และฉายา',a:'card'},
-    {t:'ฟังว่า '+e.n+' อยู่ที่ไหน และออนไลน์ล่าสุดเมื่อไร',a:'where'}];
-   if(p)it.push({t:'ส่งสัญญาณเสียงติดตาม '+e.n+' '+dirT(p),a:'trk'});
-   it.push({t:e.m?'แก้บันทึกถึง '+e.n+' ตอนนี้จดว่า '+e.m:'จดบันทึกสั้นๆ ถึง '+e.n+' เช่น รู้จักกันจากที่ไหน',a:'memo'},{t:'ลบ '+e.n+' ออกจากรายชื่อสหาย',a:'rm'},{t:'กลับไปรายชื่อสหาย',a:'back'});
-   menu(TITLE+': '+e.n,it,{back,ent:x=>{try{
-     if(x.a==='back')return openMain();
-     if(x.a==='st')return say(x.t,1);
-     if(x.a==='pm'){const P=HOOK.pm28;if(!onl()||!P||typeof P.send!=='function')return say('ส่งข้อความส่วนตัวได้เฉพาะตอนออนไลน์',1);
-      return ask(onNow(u)?'พิมพ์ข้อความส่วนตัวถึง '+e.n:'พิมพ์ข้อความฝากถึง '+e.n+' ไม่เกิน '+PMAX+' ตัวอักษร',txt=>{mode='play';mn=null;try{const s0=String(txt==null?'':txt).trim();
-        if(s0.length>PMAX&&!onNow(u)){Q.pmLong++;return say('ฝากข้อความได้ไม่เกิน '+PMAX+' ตัวอักษร ข้อความนี้ยาว '+s0.length+' ยังไม่ได้ส่ง',1)}
-        P.send({id:e.u,n:e.n},s0)}catch(e2){er('ส่งข้อความหาสหาย',e2);say('ส่งข้อความไม่สำเร็จ ลองใหม่',1)}})}
-     if(x.a==='card'){const T=HOOK.tg9;if(!onl()||!T||typeof T.info!=='function')return say('ดูข้อมูลผู้ฝึกตนได้เฉพาะตอนออนไลน์',1);mode='play';mn=null;const q=nearMap()[u];return T.info(Object.assign({id:e.u,n:e.n},q?{x:+q.x,y:+q.y,lv:q.lv}:{np:1}))}
-     if(x.a==='where')return where(u);
-     if(x.a==='trk'){const q=nearMap()[u],T=window.__TRK;if(!q||!T||typeof T.start!=='function')return say(e.n+' ไม่ได้อยู่ใกล้เจ้าแล้ว เลือก ฟังว่าอยู่ที่ไหน แทน',1);mode='play';mn=null;Q.tg++;return T.start(Object.assign({},q,{d:Math.hypot(q.x-S.x,q.y-S.y)}))}
-     if(x.a==='memo')return ask('พิมพ์บันทึกสั้นๆ ถึง '+e.n+' ไม่เกิน 60 ตัวอักษร ถ้ากด Enter โดยไม่พิมพ์ บันทึกเดิมจะถูกลบ',txt=>{mode='play';mn=null;const f=find(u);if(!f)return say('ไม่พบสหายคนนี้ในรายชื่อแล้ว',1);const m=clean(txt,60);if(m)f.m=m;else delete f.m;Q.memo++;try{sfx('scroll')}catch(e2){}try{save()}catch(e2){}say(m?'จดบันทึกถึง '+f.n+' แล้ว':'ลบบันทึกถึง '+f.n+' แล้ว',1)});
-     if(x.a==='rm')return conf('ลบ '+e.n+' ออกจากรายชื่อสหายร่วมมรรคา',()=>{mn=null;rmF(u)});
-     say(x.t,1)}catch(e2){er('เมนูสหายรายคน',e2);try{mode='play';mn=null}catch(x9){}say('ทำรายการไม่สำเร็จ ลองใหม่อีกครั้ง',1)}}})
-  }catch(e2){er('เปิดเมนูสหาย',e2);try{mode='play';mn=null}catch(x){}say('เปิดเมนูสหายไม่สำเร็จ ลองใหม่อีกครั้ง',1)}};
- const where=async u=>{try{Q.where++;const e=find(u);if(!e)return say('ไม่พบสหายคนนี้ในรายชื่อแล้ว',1);if(!onl())return say('ฟังที่อยู่สหายได้เฉพาะตอนออนไลน์',1);
-   if(onNow(u)){const p=nearMap()[u];if(p)return say(e.n+' ออนไลน์ '+dirT(p),1);
-    say('กำลังดูว่า '+e.n+' อยู่ที่ไหน',1);
-    let L=null;try{const P=HOOK.pm28;L=P&&typeof P.fetch==='function'?await Promise.race([P.fetch(10000),new Promise(r=>setTimeout(()=>r(null),6000))]):null}catch(x){L=null}
-    const v=Array.isArray(L)?L.find(q=>q&&q.id===u):null;
-    if(v&&!v.np&&Number.isFinite(+v.x)&&Number.isFinite(+v.y)&&typeof HOOK.whereOf==='function'){const w=HOOK.whereOf(v,L);return say(e.n+' ออนไลน์อยู่ที่ '+(w&&w.t?w.t:'ที่อื่น'),1)}
-    return say(e.n+' ออนไลน์อยู่ แต่อยู่ในที่ส่วนตัว ไม่ทราบตำแหน่ง',1)}
-   say('กำลังดูว่า '+e.n+' ออนไลน์ล่าสุดเมื่อไร',1);
-   const t=await cardT(u),f=find(u);if(f&&t>f.s)f.s=t;
-   const s=Math.max(t,f?f.s:0);
-   say(e.n+' ออฟไลน์อยู่'+(s>0?' ออนไลน์ล่าสุด'+agoAt(s):''),1)
-  }catch(x){er('ฟังที่อยู่สหาย',x);say('ดูที่อยู่สหายไม่สำเร็จ ลองใหม่',1)}};
- const addMenu=(ttl,it)=>{it.push({t:'กลับไปรายชื่อสหาย',a:'back'});
-  menu(ttl,it,{back,ent:x=>{try{if(x.a==='back')return openMain();const r=addFr(x.v.u,x.v.n);if(r.ok&&!/ เป็นสหายแล้ว$/.test(x.t))x.t+=' เป็นสหายแล้ว';say(r.t,1)}catch(e){er('เพิ่มสหาย',e);say('เพิ่มสหายไม่สำเร็จ ลองใหม่',1)}}})};
- const openAddN=()=>{try{if(!onl())return say('เพิ่มสหายได้เฉพาะตอนออนไลน์',1);const T=HOOK.tg9;const L=T&&typeof T.list==='function'?(T.list('ply')||[]):[];
-   const it=L.filter(v=>v&&typeof v.id==='string'&&UIDRE.test(v.id)&&v.id!==myU()).slice(0,30).map(v=>{const n=clean(v.n,20)||'ผู้ฝึกตน',lv=lvT(v.lv);return{t:n+' '+(lv||'ไม่ทราบขั้นพลัง')+' '+dirT(v)+(isFr(v.id)?' เป็นสหายแล้ว':''),v:{u:v.id,n}}});
-   if(!it.length)return say('ไม่มีผู้เล่นคนอื่นในระยะ 39 ก้าว',1);
-   addMenu(TITLE+': เพิ่มจากผู้เล่นรอบตัว '+it.length+' คน กด Enter ที่ชื่อเพื่อเพิ่ม',it)}catch(e){er('เพิ่มสหายรอบตัว',e);say('เปิดรายชื่อผู้เล่นรอบตัวไม่สำเร็จ',1)}};
- const openAddO=()=>{try{if(!onl())return say('เพิ่มสหายได้เฉพาะตอนออนไลน์',1);const c=ONLc();if(!c)return say('ยังโหลดรายชื่อผู้เล่นที่ออนไลน์ไม่เสร็จ รอสักครู่แล้วลองใหม่',1);
-   const m0=myU(),L=Object.keys(c).filter(u=>u!==m0&&UIDRE.test(u)&&!banned(u)&&c[u]&&typeof c[u].n==='string').map(u=>({u,n:clean(c[u].n,20)||'ผู้ฝึกตน',lv:c[u].lv})).sort((a,b)=>a.n.localeCompare(b.n,'th')).slice(0,150);
-   if(!L.length)return say('ตอนนี้ไม่มีผู้เล่นคนอื่นออนไลน์',1);
-   addMenu(TITLE+': เพิ่มจากผู้เล่นที่ออนไลน์ '+L.length+' คน กด Enter ที่ชื่อเพื่อเพิ่ม',L.map(v=>{const lv=lvT(v.lv);return{t:v.n+' '+(lv||'ไม่ทราบขั้นพลัง')+(isFr(v.u)?' เป็นสหายแล้ว':''),v:{u:v.u,n:v.n}}}))}catch(e){er('เพิ่มสหายออนไลน์',e);say('เปิดรายชื่อผู้เล่นที่ออนไลน์ไม่สำเร็จ',1)}};
+ const line=(e,c)=>e.n+(!c?'':c[e.u]&&!banned(e.u)?' ออนไลน์':' ออฟไลน์'+(e.s>0?agoAt(e.s):''));
+ /* ชื่อที่อยู่ของจุดใดจุดหนึ่ง ละเอียดเท่าที่ผู้เล่นได้ยินจากปุ่ม R อยู่ในที่เดียวกับเราบอกทิศและระยะด้วย */
+ const place=(x,y,u)=>{try{const z=zoneAt(x,y),me=zoneAt(S.x,S.y);let t='';if(z&&z.mw&&window.__MW&&typeof window.__MW.where==='function')t=String(window.__MW.where(x,y)||'');if(!t){const w=typeof HOOK.whereOf==='function'?HOOK.whereOf({id:u||'',x,y},[]):null;t=w&&w.t?w.t:z?z.n:'ที่อื่น'}t=clean(t,70);return (/^อยู่/.test(t)?t:'อยู่ที่ '+t)+(z&&me&&z.id===me.id?' '+dirT({x,y}):'')}catch(e){return 'อยู่ที่อื่น'}};
+ const onOff=v=>v?'เปิดอยู่':'ปิดอยู่';
+ /* ---------- คำสั่ง (ผลบอกสั้นๆ แล้วเปิดเมนูเดิมต่อ re = เปิดเมนูเดิม) ---------- */
+ const done=(t,re,h)=>{try{if(re&&(h?mode==='menu'&&mn===h:mode==='play'&&!walk))re()}catch(e){er('เปิดเมนูเดิม',e)}say(t,1)};/* h = เมนูที่เปิดอยู่ตอนสั่ง คำตอบกลับมาช้าแล้วผู้เล่นไปทำอย่างอื่นแล้ว บอกผลอย่างเดียว ไม่เปิดเมนูขึ้นมาขวาง */
+ const askFr=async(u,n,re)=>{const h=mn,r=await call({a:'ask',u});if(r.ok===1){await pull();if(r.r==='yes')snd('r_fryes_1');else try{sfx('scroll')}catch(e){}return done(r.r==='yes'?n+' เป็นเพื่อนแล้ว':'ส่งคำขอถึง '+n+' แล้ว รอเขาตอบ',re,h)}if(r.w==='is'||r.w==='dup')pull();done(wtx(r.w,n),re,h)};
+ const answer=async(u,n,yes,blk,re)=>{const h=mn,r=await call(yes?{a:'yes',u}:{a:'no',u,b:blk?1:0});await pull();if(r.ok===1){if(yes)snd('r_fryes_1');else try{sfx('tap')}catch(e){}return done(yes?n+' เป็นเพื่อนแล้ว':blk?'กัน '+n+' ไว้แล้ว ขออีกไม่ได้':'ไม่รับคำขอของ '+n+' แล้ว',re,h)}done(wtx(r.w,n),re,h)};
+ const undo=async(u,n,re)=>{const h=mn,r=await call({a:'undo',u});await pull();done(r.ok===1?'ถอนคำขอถึง '+n+' แล้ว':wtx(r.w,n),re,h)};
+ const cutF=(u,n,re)=>conf('เลิกเป็นเพื่อนกับ '+n,async()=>{mn=null;const r=await call({a:'cut',u});await pull();done(r.ok===1?'เลิกเป็นเพื่อนกับ '+n+' แล้ว':wtx(r.w,n),re)});
+ const where=async(u,n)=>{try{Q.where++;const r=await call({o:'cam',a:'where',u});if(r.ok!==1)return say(wtx(r.w,n),1);if(!Number.isFinite(r.x)||!Number.isFinite(r.y))return say('ไม่ทราบที่อยู่ของ '+n,1);say(n+' '+place(r.x,r.y,u),1)}catch(e){er('ถามที่อยู่เพื่อน',e);say('ดูที่อยู่ไม่สำเร็จ ลองใหม่',1)}};
+ const watch=(u,n,re)=>{const C=HOOK.cam318;if(!C||typeof C.start!=='function')return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);C.start(u,n,re)};/* re = เมนูที่กลับไปเมื่อกดหยุดดู */
+ /* ---------- เมนู: เข้าจาก F6 หมวดเพื่อน (A.fr196) Esc หรือปุ่ม กลับ บนโทรศัพท์ ถอยทีละชั้น ---------- */
+ const guard=(w,f)=>x=>{try{const r=f(x);if(r&&typeof r.catch==='function')r.catch(e=>bad9(w,e));return r}catch(e){bad9(w,e)}},bad9=(w,e)=>{er(w,e);try{if(mode==='menu'){mode='play';mn=null}}catch(x9){}say('ทำรายการไม่สำเร็จ ลองใหม่',1)};
+ const M9=(w,t,it,bk,ent,ix)=>menu(t,it,{i:ix|0,back:bk,backT:'กลับ',ent:guard(w,ent)});
+ const toSet=()=>{const f=A.msgset;if(typeof f==='function')return f('fr');mode='play';mn=null;say('ปิดเมนู')};
+ const openMain=ix=>{try{
+   if(mode==='input'||mode==='confirm')return;
+   fixFR();Q.open++;const c=onl()?ONLc():null,L=pals(),N=noted(),onF=e=>!!(c&&c[e.u])&&!banned(e.u);
+   L.sort((a,b)=>{const x=onF(a),y=onF(b);if(x!==y)return x?-1:1;if(!x&&(b.s||0)!==(a.s||0))return (b.s||0)-(a.s||0);return String(a.n).localeCompare(String(b.n),'th')});
+   const it=[];if(SV.i.length)it.push({t:'คำขอเป็นเพื่อน '+SV.i.length+' คน',a:'req'});if(SV.w.length)it.push({t:'กำลังส่องกล้องดูอยู่ '+nmList(SV.w.map(e=>e.n)),a:'w'});
+   L.forEach(e=>it.push({t:line(e,c),fu:e.u}));it.push({t:'ขอเพื่อนใหม่ จากผู้เล่นออนไลน์',a:'add'});if(SV.o.length)it.push({t:'คำขอที่ส่งไป รอตอบ '+SV.o.length+' คน',a:'out'});if(N.length)it.push({t:'เคยจดไว้ ยังไม่เป็นเพื่อน '+N.length+' คน',a:'old'});
+   it.push({t:'ตั้งค่าเพื่อน',a:'set'},{t:'วิธีใช้',a:'help'});
+   M9('เมนูเพื่อน',!L.length?'ยังไม่มีเพื่อน':c?'เพื่อนออนไลน์ '+L.filter(onF).length+' จาก '+L.length+' คน':'เพื่อน '+L.length+' คน'+(onl()?'':' เล่นออฟไลน์อยู่'),it,toSet,x=>{const i=mn?mn.i:0,re=()=>openMain(i);
+     if(x.fu)return openFriend(x.fu,re);if(x.a==='req')return openReq();if(x.a==='add')return A.whoOn();if(x.a==='out')return openOut();if(x.a==='old')return openOld();if(x.a==='set')return openSet(0);if(x.a==='help')return openHelp();
+     say('หยุดได้ที่ ตั้งค่าเพื่อน ปิดให้เพื่อนส่องกล้องดู',1)},ix);
+   if(onl()&&Date.now()-SV.t>60000)pull()
+  }catch(e){bad9('เปิดรายชื่อเพื่อน',e)}};
+ const openFriend=(u,re,ix)=>{try{const e=find(u),bk=typeof re==='function'?re:()=>openMain(0);if(!e||e.f!==1){bk();return say('คนนี้ไม่ได้เป็นเพื่อนแล้ว',1)}
+   const on=onNow(u),p=on?nearMap()[u]:null;
+   const it=[...(on?[{t:'ส่องกล้อง',a:'cam'},{t:'อยู่ที่ไหน',a:'where'}]:[]),{t:on?'ส่งข้อความส่วนตัว':'ฝากข้อความ',a:'pm'},{t:'ดูข้อมูล',a:'card'},...(p&&(p.x!==S.x||p.y!==S.y)?[{t:'ส่งเสียงนำทางไปหา '+dirT(p),a:'trk'}]:[]),{t:e.m?'แก้บันทึก '+e.m:'จดบันทึกถึงเขา',a:'memo'},{t:'เลิกเป็นเพื่อน',a:'cut'}];
+   M9('เมนูเพื่อนรายคน',line(e,onl()?ONLc():null),it,bk,x=>{const i=mn?mn.i:0,self=()=>openFriend(u,re,i);
+     if(x.a==='cam')return watch(u,e.n,self);if(x.a==='where')return where(u,e.n);
+     if(x.a==='pm')return pmTo(e);
+     if(x.a==='card')return card(e,self).f();
+     if(x.a==='trk'){const q=nearMap()[u],T=window.__TRK;if(!q||!T||typeof T.start!=='function')return say(e.n+' ไม่ได้อยู่ใกล้แล้ว',1);mode='play';mn=null;Q.tg++;return T.start(Object.assign({},q,{d:Math.hypot(q.x-S.x,q.y-S.y)}))}
+     if(x.a==='memo')return ask('พิมพ์บันทึกถึง '+e.n+' ไม่เกิน 60 ตัวอักษร ไม่พิมพ์แล้วกด Enter คือลบบันทึก',txt=>{mode='play';mn=null;const f=find(u);if(!f)return say('คนนี้ไม่ได้เป็นเพื่อนแล้ว',1);const m=clean(txt,60);if(m)f.m=m;else delete f.m;Q.memo++;try{sfx('scroll')}catch(e2){}try{save()}catch(e2){}say(m?'จดบันทึกถึง '+f.n+' แล้ว':'ลบบันทึกถึง '+f.n+' แล้ว',1)});
+     cutF(u,e.n,bk)},ix)
+  }catch(e2){bad9('เปิดเมนูเพื่อนรายคน',e2)}};
+ /* ส่งหรือฝากข้อความส่วนตัว ทางเดียวกับ Shift F1 (ส่องกล้องอยู่ก็ใช้ทางนี้ aft = ทำต่อหลังพิมพ์เสร็จหรือยกเลิก) */
+ const pmTo=e=>{const P=HOOK.pm28,u=e.u;if(!onl()||!P||typeof P.send!=='function')return say(wtx('off'),1);
+   ask(onNow(u)?'พิมพ์ข้อความถึง '+e.n:'พิมพ์ข้อความฝากถึง '+e.n+' ไม่เกิน '+PMAX+' ตัวอักษร',txt=>{mode='play';mn=null;try{const s0=String(txt==null?'':txt).trim();
+     if(s0.length>PMAX&&!onNow(u)){Q.pmLong++;return say('ฝากได้ไม่เกิน '+PMAX+' ตัวอักษร ข้อความนี้ยาว '+s0.length+' ยังไม่ได้ส่ง',1)}
+     P.send({id:u,n:e.n},s0)}catch(e2){er('ส่งข้อความหาเพื่อน',e2);say('ส่งข้อความไม่สำเร็จ ลองใหม่',1)}})};
+ const card=(e,bk)=>({t:'ดูข้อมูล',f:()=>{const T=HOOK.tg9;if(!onl()||!T||typeof T.info!=='function')return say(wtx('off'),1);const q=nearMap()[e.u];mode='play';mn=null;T.info(Object.assign({id:e.u,n:e.n},q?{x:+q.x,y:+q.y,lv:q.lv}:{np:1}),bk)}});
+ /* คำขอถึงเรา คำขอที่ส่งไป คนที่เคยจด คนที่กันไว้: รายชื่อแบบเดียวกันหมด ต่างที่เมนูของแต่ละชื่อ */
+ const listM=(ttl,L,ix,open,more,none,up)=>{const bk=up||(()=>openMain(0));if(!L.length){bk();return ix===undefined?say(none,1):undefined}/* กลับมาหลังตอบคนสุดท้าย ผลของคำตอบพูดอยู่แล้ว */M9('รายชื่อ'+ttl,ttl,(more||[]).concat(L.map(e=>({t:e.n,e}))),bk,x=>x.f?x.f():open(x.e,mn?mn.i:0),ix)};
+ const pick=(n,it,bk)=>M9('เลือกคำสั่งของชื่อ',n,it,bk,x=>x.f());
+ const openReq=ix=>listM('คำขอเป็นเพื่อน',SV.i.slice(),ix,(e,i)=>{const re=()=>openReq(i);pick(e.n,[{t:'รับเป็นเพื่อน',f:()=>answer(e.u,e.n,1,0,re)},{t:'ไม่รับ',f:()=>answer(e.u,e.n,0,0,re)},card(e,re),{t:'ไม่รับ และไม่ให้ขออีก',f:()=>answer(e.u,e.n,0,1,re)}],re)},null,'ไม่มีคำขอแล้ว');
+ const openOut=ix=>listM('คำขอที่ส่งไป',SV.o.slice(),ix,(e,i)=>{const re=()=>openOut(i);pick(e.n,[{t:'ถอนคำขอ',f:()=>undo(e.u,e.n,re)},card(e,re)],re)},null,'ไม่มีคำขอที่รอตอบ');
+ const openBlk=ix=>listM('คนที่กันไว้',SV.b.slice(),ix,(e,i)=>{const re=()=>openBlk(i);pick(e.n,[{t:'เลิกกัน ให้ขอเป็นเพื่อนได้',f:async()=>{const h=mn,r=await call({a:'free',u:e.u});await pull();done(r.ok===1?'เลิกกัน '+e.n+' แล้ว':wtx(r.w,e.n),re,h)}}],re)},null,'ไม่มีคนที่กันไว้',()=>openSet(0));
+ const askAll=async()=>{const h=mn,L=noted().filter(e=>!SV.o.some(q=>q.u===e.u));let n=0,left=0;if(!L.length)return say('ส่งคำขอครบทุกคนแล้ว รอเขาตอบ',1);say('กำลังส่งคำขอ',1);for(let i=0;i<L.length;i++){const r=await call({a:'ask',u:L[i].u});if(r.ok===1)n++;else if(r.w==='slow'||r.w==='off'||r.w==='old'||r.w==='err'){left=L.length-i;break}await new Promise(q=>setTimeout(q,120))}await pull();done('ส่งคำขอแล้ว '+n+' คน'+(left?' เหลือ '+left+' คน ส่งต่อได้ในอีก 1 นาที':''),()=>openOld(0),h)};
+ const openOld=ix=>listM('เคยจดไว้',noted(),ix,(e,i)=>{const re=()=>openOld(i),out=SV.o.some(q=>q.u===e.u);pick(e.n+(out?' ส่งคำขอแล้ว':''),[out?{t:'ถอนคำขอ',f:()=>undo(e.u,e.n,re)}:{t:'ขอเป็นเพื่อน',f:()=>askFr(e.u,e.n,re)},card(e,re),{t:'ลบชื่อที่จดไว้',f:()=>{const k=LST().indexOf(find(e.u));if(k>=0&&LST()[k].f!==1){LST().splice(k,1);try{save()}catch(e2){}}done('ลบชื่อ '+e.n+' แล้ว',re,mn)}}],re)},[{t:'ส่งคำขอทุกคน',f:askAll}],'ไม่มีชื่อที่เคยจดไว้แล้ว');
+ const openSet=ix=>M9('ตั้งค่าเพื่อน','ตั้งค่าเพื่อน',[{t:'ให้เพื่อนส่องกล้องดู '+onOff(SV.c),k:'c'},{t:'รับคำขอเป็นเพื่อน '+onOff(SV.q),k:'q'},{t:'แจ้งเมื่อเพื่อนเข้าออกเกม '+onOff(noteOn()),k:'n'},...(SV.b.length?[{t:'คนที่กันไว้ '+SV.b.length+' คน',k:'b'}]:[])],()=>openMain(0),async x=>{const i=mn?mn.i:0;
+   if(x.k==='b')return openBlk();if(x.k==='n'){S.fr196.n=noteOn()?0:1;try{sfx('toggle')}catch(e){}try{save()}catch(e){}openSet(i);return say(noteOn()?'เปิดแจ้งเพื่อนเข้าออกแล้ว':'ปิดแจ้งเพื่อนเข้าออกแล้ว',1)}
+   const h=mn,v=SV[x.k]?0:1,r=await call({a:'set',[x.k]:v});if(r.ok!==1)return say(wtx(r.w),1);SV.c=r.c;SV.q=r.q;try{sfx('toggle')}catch(e){}done((v?'เปิด':'ปิด')+(x.k==='c'?'ให้เพื่อนส่องกล้องดูแล้ว':'รับคำขอเป็นเพื่อนแล้ว'),()=>openSet(i),h)},ix);
  /* ---------- คู่มือ ---------- */
- const LF=['สหายร่วมมรรคา คือรายชื่อผู้ฝึกตนที่เจ้าจดไว้เป็นสหาย กดปุ่มเท่ากับ ซึ่งอยู่ขวาของปุ่มขีดกลาง บนแป้นไทยคือปุ่ม ช บนโทรศัพท์อยู่ในหมวด แชทและผู้เล่นออนไลน์ หรือกดปุ่ม สหาย ในแผงปุ่มสัมผัส',
-  'รายชื่อบอกว่าใครออนไลน์ ขั้นพลัง และถ้าอยู่ใกล้ บอกทิศและระยะ คนที่ออฟไลน์บอกว่าออนไลน์ล่าสุดเมื่อไร เรียงคนที่ออนไลน์ก่อน ตามด้วยคนที่เพิ่งออฟไลน์',
-  'เพิ่มสหายได้สามทาง เพิ่มจากผู้เล่นรอบตัวในระยะ 39 ก้าว เพิ่มจากรายชื่อผู้เล่นที่ออนไลน์อยู่ หรือกด Shift F1 เลือกชื่อ แล้วเลือก เพิ่มเป็นสหายร่วมมรรคา จดได้สูงสุด 50 คน',
-  'กด Enter ที่ชื่อสหาย เลือก ส่งข้อความส่วนตัว ถ้าเขาออฟไลน์ ข้อความจะรอให้เขาอ่านตอนเข้าเกม ข้อความฝากยาวได้ไม่เกิน 120 ตัวอักษร และถ้าฝากซ้ำก่อนเขาอ่าน ข้อความใหม่จะแทนข้อความเดิม',
-  'นอกจากนั้นเลือก ดูข้อมูลผู้ฝึกตน ฟังว่าอยู่ที่ไหนและออนไลน์ล่าสุดเมื่อไร ส่งสัญญาณเสียงติดตามเมื่อเขาอยู่ใกล้ จดบันทึกสั้นๆ ถึงเขา และลบออกจากรายชื่อ ซึ่งเกมถามยืนยันก่อน',
-  'สหายเข้าหรือออกเกม เกมบอกชื่อตามด้วยคำว่า สหายของเจ้า ออนไลน์แล้ว หรือ ออฟไลน์แล้ว แม้ปิดแจ้งคนเข้าออกด้วย Shift F2 ไว้ ปิดเฉพาะเรื่องสหายได้ที่รายการ แจ้งเตือนเมื่อสหายเข้าหรือออกเกม ท้ายรายชื่อสหาย อ่านย้อนหลังได้ด้วย Shift F4',
-  'ตอนเข้าเกม เกมบอกว่าสหายคนไหนออนไลน์อยู่ และสหายคนไหนออนไลน์ระหว่างที่เจ้าไม่อยู่',
-  'การจดสหายเป็นของเจ้าคนเดียว อีกฝ่ายไม่รู้ว่าถูกจด ถ้าอยากให้เขาจดเจ้าด้วย ส่งข้อความส่วนตัวบอกเขา รายชื่อสหายบันทึกในเซฟ เปลี่ยนเครื่องก็อยู่ครบ',
+ const LF=['เพื่อนอยู่ในปุ่ม F6 หมวดแรก บนโทรศัพท์คือปุ่ม ตั้งค่าและเพื่อน ในหมวด พูดคุยและผู้เล่น',
+  'ขอเป็นเพื่อน: กด Shift F1 เลือกชื่อ แล้วเลือก ขอเป็นเพื่อน เขาได้ยินเสียงแล้วเลือกรับหรือไม่รับ รับแล้วจึงเป็นเพื่อนกันทั้งสองฝั่ง มีเพื่อนได้ 50 คน',
+  'มีคนขอมา เกมบอกชื่อทันที ตอบที่ F6 หมวดเพื่อน รายการ คำขอเป็นเพื่อน ไม่อยากให้เขาขออีก เลือก ไม่รับ และไม่ให้ขออีก',
+  'กด Enter ที่ชื่อเพื่อน แล้วเลือก ส่องกล้อง จะได้ยินเสียงรอบตัวเขาเหมือนยืนอยู่ตรงนั้น ตัวเองยังยืนอยู่ที่เดิม กด Esc เพื่อหยุดดู',
+  'เพื่อนที่ถูกส่องได้ยินเสียงและรู้ชื่อคนส่องทุกครั้ง ไม่อยากให้ใครส่อง ปิดได้ที่ ตั้งค่าเพื่อน เพื่อนที่อยู่ในที่ส่วนตัวส่องไม่ได้',
+  'ระหว่างส่อง ถ้าตัวเองถูกโจมตีหรือมีอสูรเข้ามาใกล้ เกมหยุดส่องให้เองทันที',
+  'เพื่อนออฟไลน์ก็ฝากข้อความได้ ยาวไม่เกิน 120 ตัวอักษร เขาได้อ่านตอนเข้าเกม จดบันทึกถึงเพื่อนแต่ละคนได้ด้วย',
+  'เพื่อนเข้าหรือออกเกม เกมบอกชื่อให้ แม้ปิดแจ้งคนเข้าออกด้วย Shift F2 ไว้ ปิดเฉพาะเรื่องเพื่อนได้ที่ ตั้งค่าเพื่อน',
+  'สหายที่เคยจดไว้ก่อนหน้านี้ยังอยู่ครบในรายการ เคยจดไว้ ยังไม่เป็นเพื่อน ส่งคำขอได้ทีละคนหรือทุกคนพร้อมกัน',
   'ป่าหมูป่าชายหมู่บ้านใต้มีบอสประจำป่าแล้ว คือหมูป่าเขี้ยวทองคำ ถิ่นของมันอยู่ลึกทางใต้ของป่า กด M เลือก ถิ่นหมูป่าเขี้ยวทองคำ แล้วกด Shift N เดินไปได้',
   'หมูป่าเขี้ยวทองคำแรงกว่าหมูป่าทั่วไปมาก ก่อนพุ่งชน เกมบอกว่า หมูป่าเขี้ยวทองตะกุยดิน ให้หลบออกไป 3 ก้าว ล้มแล้วได้เขี้ยวหมูป่า หนังสัตว์ โอสถสมานแผล และอาจได้เขี้ยวทองคำ ขายได้ชิ้นละ 400 เหรียญทอง เกิดใหม่ทุก 30 นาที',
   'ผู้เล่นทุกคนเห็นเลือดบอสร่วมกัน ช่วยตีอย่างน้อย 2 เปอร์เซ็นต์ของเลือดบอส ภายใน 3 นาทีก่อนบอสล้ม และอยู่แผนที่เดียวกัน ก็ได้รางวัล สู้คนเดียวได้ถ้าแกร่งพอ รวมทีมล้มได้เร็วกว่า',
-  'ตำนานถิ่น: หมูป่าตัวนี้ขุดกินรากไม้ที่ดูดแร่ทองใต้ดินของป่ามานาน เขี้ยวจึงกลายเป็นสีทองและแข็งยิ่งกว่าเหล็ก ฝูงหมูป่าทั้งป่ายอมให้มันนำ'];
- const openHelp=()=>{try{menu('คู่มือสหายร่วมมรรคา และหมูป่าเขี้ยวทองคำ',LF.map(t=>({t})).concat([{t:'กลับไปรายชื่อสหาย',a:'back'}]),{back,ent:x=>{if(x.a==='back')return openMain();say(x.t,1)}})}catch(e){er('คู่มือสหาย',e)}};
- /* ---------- ตัวเชื่อมให้ระบบอื่น (ไม่คืนค่าในเซฟตัวจริง) ---------- */
- const itemTxt=v=>{try{const u=v&&typeof v.id==='string'?v.id:'';if(!UIDRE.test(u))return null;const m0=myU();if(m0&&u===m0)return null;const n=clean(v.n,20)||'ผู้ฝึกตน';return isFr(u)?'ลบ '+n+' ออกจากรายชื่อสหายร่วมมรรคา':'เพิ่ม '+n+' เป็นสหายร่วมมรรคา'}catch(e){return null}};
- const actV=v=>{try{const u=v&&typeof v.id==='string'?v.id:'',n=clean(v&&v.n,20)||'ผู้ฝึกตน';if(isFr(u)){conf('ลบ '+n+' ออกจากรายชื่อสหายร่วมมรรคา',()=>{mn=null;rmF(u)});return null}const r=addFr(u,n);say(r.t,1);return r.ok?{t:itemTxt(v)}:null}catch(e){er('สหายจากรายชื่อออนไลน์',e);say('ทำรายการสหายไม่สำเร็จ',1);return null}};
- const API=()=>Object.freeze({is:u=>isFr(u),note:()=>noteOn(),item:itemTxt,act:actV,count:()=>LST().length,open:()=>openMain()});
- window.__FR196=API();
- /* ---------- ปุ่ม: คีย์บอร์ด เมนูโทรศัพท์ (หมวด แชทและผู้เล่นออนไลน์ ใส่ไว้ที่ต้นฉบับ MOBG แล้ว) แผงปุ่มสัมผัส ---------- */
- A[ACT]=function(){try{openMain()}catch(e){er('ปุ่มสหาย',e)}};
- if(KEYS[CODE]&&KEYS[CODE]!==ACT)bugLog('รอบ 196','ปุ่มเท่ากับ ชนกับ '+KEYS[CODE]);else KEYS[CODE]=ACT;
- const MI=['สหายร่วมมรรคา รายชื่อสหาย ใครออนไลน์ ฝากข้อความ (ปุ่มเท่ากับ)',CODE];
- if(!MAIN.some(m=>m&&m[1]===CODE))MAIN.push(MI);
- const addPad=()=>{const P=$('pad');if(!P||P.querySelector('[data-code="'+CODE+'"]'))return 0;const b=document.createElement('button');b.tabIndex=-1;b.dataset.code=CODE;b.onmousedown=e=>e.preventDefault();b.textContent='สหาย';b.setAttribute('aria-label','ปุ่ม สหายร่วมมรรคา รายชื่อสหาย ใครออนไลน์ ฝากข้อความ ปุ่มเท่ากับ');b.onclick=()=>{if(mode==='input')return;handle({code:CODE,shiftKey:false});render()};P.appendChild(b);return 1};
- addPad();try{renderMob()}catch(e){}
- /* ---------- สถานะสหาย: ออนไลน์ล่าสุด ชื่อใหม่ เวลาออนไลน์ของเจ้า (ทุก 5 วินาที) ---------- */
- const seenOn={};/* เวลาล่าสุดที่เห็นสหายออนไลน์ (ในหน่วยความจำ) สหายออฟไลน์เมื่อไร จดเวลานี้เป็นออนไลน์ล่าสุด แม่นภายใน 5 วินาที */
+  'ตำนานถิ่น: หมูป่าตัวนี้ขุดกินรากไม้ที่ดูดแร่ทองใต้ดินของป่ามานาน เขี้ยวจึงกลายเป็นสีทองและแข็งยิ่งกว่าเหล็ก ฝูงหมูป่าทั้งป่ายอมให้มันนำ'],LFN=9;/* LFN จำนวนบรรทัดแรกที่เป็นเรื่องเพื่อน */
+ const openHelp=()=>{try{M9('คู่มือเพื่อน','วิธีใช้เพื่อน',LF.slice(0,LFN).map(t=>({t})),()=>openMain(0),x=>say(x.t,1))}catch(e){er('คู่มือเพื่อน',e)}};
+ /* ---------- ตัวเชื่อมให้ระบบอื่น (ไม่คืนค่าในเซฟตัวจริง) items และ act คือรายการเรื่องเพื่อนในเมนูของผู้เล่นคนหนึ่ง (Shift F1) ---------- */
+ const itemsOf=v=>{try{const u=v&&typeof v.id==='string'?v.id:'';if(!UIDRE.test(u)||u===myU())return [];if(isFr(u))return [{t:'ส่องกล้อง',fr:'cam'},{t:'อยู่ที่ไหน',fr:'where'},{t:'เลิกเป็นเพื่อน',fr:'cut'}];if(SV.i.some(e=>e.u===u))return [{t:'รับเป็นเพื่อน',fr:'yes'},{t:'ไม่รับเป็นเพื่อน',fr:'no'}];if(SV.o.some(e=>e.u===u))return [{t:'ถอนคำขอเป็นเพื่อน',fr:'undo'}];return [{t:'ขอเป็นเพื่อน',fr:'ask'}]}catch(e){return []}};
+ const actOf=(v,k,re)=>{const u=v&&typeof v.id==='string'?v.id:'',n=clean(v&&v.n,20)||'ผู้เล่น';if(!UIDRE.test(u))return say(wtx('who'),1);if(k==='ask')return askFr(u,n,re);if(k==='yes'||k==='no')return answer(u,n,k==='yes',0,re);if(k==='undo')return undo(u,n,re);if(k==='cut')return cutF(u,n,re);if(k==='cam')return watch(u,n,re);if(k==='where')return where(u,n)};
+ const API=()=>Object.freeze({is:u=>isFr(u),note:()=>noteOn(),items:itemsOf,act:actOf,count:()=>pals().length,ask:()=>SV.i.length,open:()=>openMain(0)});
+ window.__FR196=API();HOOK.fr318={call,wtx,find,isFr,place,clean,onNow,back:u=>find(u)&&isFr(u)?openFriend(u):openMain(0),SV,rx,pull};
+ A[ACT]=function(){try{openMain(0)}catch(e){er('หมวดเพื่อน',e)}};
+ /* หมวดในเมนูตั้งค่า F6 (ui-manager.js) เลิกใช้ปุ่มเท่ากับแล้ว ปุ่มว่างไว้ให้เรื่องที่ต้องกดบ่อยจริงๆ */
+ const setPut=()=>{try{return HOOK.setCat?HOOK.setCat('fr',()=>'เพื่อน'+(SV.i.length?' มีคำขอ '+SV.i.length+' คน':''),()=>openMain(0),10):0}catch(e){er('ใส่หมวดเพื่อน',e);return 0}};setPut();
+ /* ---------- ออนไลน์ล่าสุด ชื่อใหม่ และเวลาออนไลน์ของตัวเอง (ทุก 5 วินาที) ---------- */
+ const seenOn={};/* เวลาล่าสุดที่เห็นเขาออนไลน์ (ในหน่วยความจำ) ออฟไลน์เมื่อไร จดเวลานี้เป็นออนไลน์ล่าสุด แม่นภายใน 5 วินาที */
  const sync=()=>{try{if(!onl())return;const c=ONLc();if(!c)return;const t=sNow();let ch=0;
    LST().forEach(e=>{const v=c[e.u];
     if(v&&!banned(e.u)){seenOn[e.u]=t;if(t-(e.s||0)>55000){e.s=t;ch++}const n=clean(v.n,20);if(n&&n!==e.n){e.n=n;ch++}}
     else if(seenOn[e.u]){if(seenOn[e.u]>(e.s||0)){e.s=seenOn[e.u];ch++}delete seenOn[e.u]}});
-   if(S.fr196&&t-(+S.fr196.o||0)>55000){S.fr196.o=t;ch++}if(ch)Q.sync++}catch(e){er('ซิงก์สถานะสหาย',e)}};
+   if(S.fr196&&t-(+S.fr196.o||0)>55000){S.fr196.o=t;ch++}if(ch)Q.sync++}catch(e){er('ซิงก์สถานะเพื่อน',e)}};
  setInterval(sync,5000);
- /* ---------- ตอนเข้าเกม: สหายที่ออนไลน์อยู่ และสหายที่ออนไลน์ระหว่างที่เจ้าไม่อยู่ (พูดครั้งเดียว รอให้ปิดประกาศหรือเมนูก่อน) ---------- */
+ /* ---------- ตอนเข้าเกม: คำขอที่รอตอบ เพื่อนที่ออนไลน์อยู่ และเพื่อนที่เข้าเกมระหว่างที่ไม่อยู่ (พูดครั้งเดียว รอให้ปิดประกาศหรือเมนูก่อน) ---------- */
  let sumDone=0,sumAt=0;
- const sumTick=async()=>{try{if(sumDone||!onl())return;const O=window.__ONL93;if(!O||!O.known)return;
-   if(!sumAt){sumAt=Date.now()+5000;return}if(Date.now()<sumAt||mode!=='play'||document.hidden)return;
-   sumDone=1;fixFR();const L=LST().slice();if(!L.length)return;
-   const c=ONLc()||{},onL=L.filter(e=>c[e.u]&&!banned(e.u)),away=[];
-   if(prevO>0){for(const e of L.filter(q=>!c[q.u]).slice(0,MAXF)){const t=await cardT(e.u),f=find(e.u);if(t>0&&f&&t>f.s)f.s=t;if(t>prevO+60000)away.push({n:e.n,t});await new Promise(r=>setTimeout(r,150))}}
-   Q.sum++;Q.away=away.length;if(!noteOn())return;
-   const P=[];if(onL.length)P.push('สหายร่วมมรรคาที่ออนไลน์อยู่ตอนนี้ '+onL.length+' คน '+nmList(onL.map(e=>e.n)));
-   if(away.length){away.sort((a,b)=>b.t-a.t);P.push('ระหว่างที่เจ้าไม่อยู่ มีสหายออนไลน์ '+away.length+' คน '+away.slice(0,5).map(a=>a.n+' ออนไลน์ล่าสุด'+agoAt(a.t)).join(' ')+(away.length>5?' และอีก '+(away.length-5)+' คน':''))}
-   if(P.length)say(P.join('. ')+'. กดปุ่มเท่ากับเปิดรายชื่อสหาย');/* ไม่ลงประวัติ: ประวัติเก็บเฉพาะเรื่องสำคัญตาม HK และหมวดผู้เล่นรับเฉพาะบรรทัดเข้าออกรายคน ดูซ้ำได้ที่รายชื่อสหาย */
-  }catch(e){er('สรุปสหายตอนเข้าเกม',e)}};
+ const sumTxt=(rq,on,away,old)=>{const P=[];if(rq)P.push('มีคำขอเป็นเพื่อน '+rq+' คน ตอบที่'+FW());if(on.length)P.push('เพื่อนออนไลน์ '+on.length+' คน '+nmList(on));if(away.length)P.push('ตอนไม่อยู่ เพื่อนเข้าเกม '+away.length+' คน '+nmList(away));if(old)P.push('สหายที่เคยจดไว้ '+old+' คน ส่งคำขอเป็นเพื่อนได้ที่'+FW());return P.join('. ')};
+ const sumTick=()=>{try{if(sumDone||!onl())return;const O=window.__ONL93;if(!O||!O.known)return;const now=Date.now();
+   if(!sumAt){sumAt=now+5000;return}if(now<sumAt||mode!=='play'||document.hidden)return;if(!SV.ok&&now-sumAt<20000)return;/* รอรายชื่อจากเซิร์ฟเวอร์ได้อีก 20 วินาที */
+   sumDone=1;fixFR();const c=ONLc()||{},L=pals(),on=L.filter(e=>c[e.u]&&!banned(e.u)).map(e=>e.n),away=prevO>0?L.filter(e=>!c[e.u]&&e.s>prevO+60000).sort((a,b)=>b.s-a.s).map(e=>e.n):[],old=SV.ok&&S.fr196.h!==1?noted().length:0;
+   Q.sum++;Q.away=away.length;if(SV.ok&&S.fr196.h!==1){S.fr196.h=1;try{save()}catch(e){}}const t=sumTxt(SV.i.length,noteOn()?on:[],noteOn()?away:[],old);if(SV.i.length)snd('r_frask_1');if(t)say(t)
+  }catch(e){er('สรุปเพื่อนตอนเข้าเกม',e)}};
  setInterval(()=>{sumTick()},2000);
  /* ---------- ตัวตรวจ (CHK ทุก 4 วินาที) ---------- */
  const bossChk=()=>{const o=[];const zb=Z.find(z=>z&&z.id==='fb');
@@ -2284,20 +2273,23 @@ try{(()=>{
   return o};
  const chk=()=>{const o=[];try{
    const fo=S.fr196;
-   if(!fo||typeof fo!=='object'||Array.isArray(fo))o.push('สหายร่วมมรรคา: ข้อมูลในเซฟเสีย');
-   else{if(!Array.isArray(fo.L))o.push('สหายร่วมมรรคา: รายชื่อในเซฟเสีย');
-    else{if(fo.L.length>MAXF)o.push('สหายร่วมมรรคา: รายชื่อเกิน '+MAXF+' คน');const seen={},m0=myU();
-     fo.L.forEach((e,i)=>{if(!okEnt(e)){o.push('สหายร่วมมรรคา: รายชื่อคนที่ '+(i+1)+' ข้อมูลผิด');return}if(seen[e.u])o.push('สหายร่วมมรรคา: มีชื่อซ้ำ '+e.n);seen[e.u]=1;if(m0&&e.u===m0)o.push('สหายร่วมมรรคา: มีตัวเจ้าเองอยู่ในรายชื่อ')})}
-    if(fo.n!==0&&fo.n!==1)o.push('สหายร่วมมรรคา: ค่าการแจ้งเตือนผิด');if(!Number.isFinite(fo.o)||fo.o<0)o.push('สหายร่วมมรรคา: เวลาออนไลน์ล่าสุดผิด')}
-   if(KEYS[CODE]!==ACT)o.push('สหายร่วมมรรคา: ปุ่มเท่ากับ ไม่ได้ผูกกับรายชื่อสหาย');
-   if(typeof A[ACT]!=='function')o.push('สหายร่วมมรรคา: ไม่มีคำสั่งเปิดรายชื่อสหาย');
-   if(!MAIN.some(m=>m&&m[1]===CODE))o.push('สหายร่วมมรรคา: เมนูโทรศัพท์ไม่มีปุ่มสหาย');else{const g=MOBG.find(x=>x&&x[0]==='chat');if(!g||!Array.isArray(g[2])||!g[2].includes(CODE))o.push('สหายร่วมมรรคา: ปุ่มสหายไม่อยู่ในหมวด แชทและผู้เล่นออนไลน์ ของเมนูโทรศัพท์')}
-   {const P=$('pad');if(P&&!P.querySelector('[data-code="'+CODE+'"]'))o.push('สหายร่วมมรรคา: แผงปุ่มสัมผัสไม่มีปุ่มสหาย')}
-   if(!window.__FR196||typeof window.__FR196.is!=='function'||typeof window.__FR196.note!=='function'||typeof window.__FR196.act!=='function')o.push('สหายร่วมมรรคา: ตัวเชื่อมหาย');
-   if(window.__JN196!==1||typeof HOOK.jn196!=='function')o.push('สหายร่วมมรรคา: ระบบแจ้งเข้าออกไม่รู้จักสหาย');
-   if(!HOOK.pm28||typeof HOOK.pm28.send!=='function'||typeof HOOK.pm28.fetch!=='function')o.push('สหายร่วมมรรคา: ตัวส่งข้อความส่วนตัวหาย');
-   if(HOOK.tg9&&typeof HOOK.tg9.card!=='function')o.push('สหายร่วมมรรคา: ตัวอ่านข้อมูลผู้ฝึกตนหาย');
-   if(!window.__TRK||typeof window.__TRK.start!=='function')o.push('สหายร่วมมรรคา: ตัวส่งสัญญาณติดตามหาย');
+   if(!fo||typeof fo!=='object'||Array.isArray(fo))o.push('เพื่อน: ข้อมูลในเซฟเสีย');
+   else{if(!Array.isArray(fo.L))o.push('เพื่อน: รายชื่อในเซฟเสีย');
+    else{if(fo.L.length>MAXL)o.push('เพื่อน: รายชื่อเกิน '+MAXL+' คน');const seen={},m0=myU();
+     fo.L.forEach((e,i)=>{if(!okEnt(e)){o.push('เพื่อน: รายชื่อคนที่ '+(i+1)+' ข้อมูลผิด');return}if(seen[e.u])o.push('เพื่อน: มีชื่อซ้ำ '+e.n);seen[e.u]=1;if(m0&&e.u===m0)o.push('เพื่อน: มีตัวเองอยู่ในรายชื่อ')})}
+    if(fo.n!==0&&fo.n!==1)o.push('เพื่อน: ค่าการแจ้งเตือนผิด');if(!Number.isFinite(fo.o)||fo.o<0)o.push('เพื่อน: เวลาออนไลน์ล่าสุดผิด')}
+   if(Object.keys(KEYS).some(k=>KEYS[k]===ACT))o.push('เพื่อน: ยังมีปุ่มของตัวเอง ทั้งที่ย้ายไปหมวดใน F6 แล้ว');
+   if(typeof A[ACT]!=='function')o.push('เพื่อน: ไม่มีคำสั่งเปิดรายชื่อเพื่อน');
+   if(!HOOK.setCat||!HOOK.setCat.has('fr'))o.push('เพื่อน: เมนูตั้งค่า F6 ไม่มีหมวดเพื่อน');
+   if(MAIN.some(m=>m&&m[1]==='Equal'))o.push('เพื่อน: เมนูโทรศัพท์ยังมีปุ่มเก่า');
+   {const P=$('pad');if(P&&P.querySelector('[data-code="Equal"]'))o.push('เพื่อน: แผงปุ่มสัมผัสยังมีปุ่มเก่า')}
+   if(!window.__FR196||typeof window.__FR196.is!=='function'||typeof window.__FR196.note!=='function'||typeof window.__FR196.items!=='function'||typeof window.__FR196.act!=='function')o.push('เพื่อน: ตัวเชื่อมหาย');
+   if(!HOOK.fr318||typeof HOOK.fr318.call!=='function')o.push('เพื่อน: ตัวเชื่อมของการส่องกล้องหาย');
+   if(window.__JN196!==1||typeof HOOK.jn196!=='function')o.push('เพื่อน: ระบบแจ้งเข้าออกไม่รู้จักเพื่อน');
+   if(!HOOK.pm28||typeof HOOK.pm28.send!=='function'||typeof HOOK.pm28.fetch!=='function')o.push('เพื่อน: ตัวส่งข้อความส่วนตัวหาย');
+   if(HOOK.tg9&&typeof HOOK.tg9.info!=='function')o.push('เพื่อน: ตัวดูข้อมูลผู้เล่นหาย');
+   if(!window.__TRK||typeof window.__TRK.start!=='function')o.push('เพื่อน: ตัวส่งเสียงนำทางหาย');
+   {const n=T3(),st=n&&onl()?n.thaiState():null;if(st&&st.up&&Date.now()-st.upAt>30000){if(st.fr!==1)o.push('เพื่อน: ไม่มีตัวรับเรื่องเพื่อนจากเซิร์ฟเวอร์');if(!SV.ok&&!SV.old&&Date.now()-SV.try>60000)o.push('เพื่อน: ไม่ได้รายชื่อจากเซิร์ฟเวอร์เกิน 1 นาที');if(SV.busy&&Date.now()-SV.try>30000)o.push('เพื่อน: ขอรายชื่อค้าง')}}
    if(Q.err>5)o.push('รอบ 196: ผิดพลาด '+Q.err+' ครั้ง '+Q.last);
    bossChk().forEach(m=>o.push(m));
    const n2=NEWS.find(x=>x&&x.gd==='r196'),p2=NEWS.find(x=>x&&x.gd==='r195');if(!n2)o.push('รอบ 196: ไม่มีข่าว');else if(p2&&n2.id<=p2.id)o.push('รอบ 196: ข่าวรอบ 196 ไม่ได้อยู่หลังข่าวรอบ 195');
@@ -2307,28 +2299,26 @@ try{(()=>{
   }catch(e){o.push('รอบ 196 ตัวตรวจพัง '+e.message)}return o};
  CHK.push(()=>{try{return chk()}catch(e){return['รอบ 196 ตัวตรวจพัง '+e.message]}});
  /* ---------- ข่าว คู่มือ ---------- */
- const L=['สหายร่วมมรรคา ระบบสหายของผู้ฝึกตน กดปุ่มเท่ากับ ซึ่งอยู่ขวาของปุ่มขีดกลาง บนแป้นไทยคือปุ่ม ช บนโทรศัพท์อยู่ในหมวด แชทและผู้เล่นออนไลน์ หรือปุ่ม สหาย ในแผงปุ่มสัมผัส',
-  'รายชื่อบอกว่าสหายคนไหนออนไลน์ ขั้นพลัง ถ้าอยู่ใกล้บอกทิศและระยะ คนที่ออฟไลน์บอกว่าออนไลน์ล่าสุดเมื่อไร',
-  'เพิ่มสหายจากผู้เล่นรอบตัว จากรายชื่อผู้เล่นที่ออนไลน์อยู่ หรือกด Shift F1 เลือกชื่อ แล้วเลือก เพิ่มเป็นสหายร่วมมรรคา จดได้ 50 คน',
-  'กด Enter ที่ชื่อสหาย ส่งข้อความส่วนตัวได้ แม้เขาออฟไลน์ ข้อความจะรอให้อ่านตอนเข้าเกม ดูข้อมูลผู้ฝึกตน ฟังว่าอยู่ที่ไหน ส่งสัญญาณเสียงติดตามเมื่ออยู่ใกล้ จดบันทึก และลบออก',
-  'สหายเข้าหรือออกเกม เกมบอกชื่อตามด้วยคำว่า สหายของเจ้า ทันที แม้ปิดแจ้งคนเข้าออกด้วย Shift F2 ไว้ ตอนเข้าเกมบอกว่าสหายคนไหนออนไลน์อยู่ และใครออนไลน์ระหว่างที่เจ้าไม่อยู่',
+ const L=['เพื่อน (เดิมเรียกสหาย) อยู่ในปุ่ม F6 หมวดเพื่อน ขอเป็นเพื่อนแล้วอีกฝ่ายรับ จึงเป็นเพื่อนกัน รายละเอียดอยู่ในข่าวรอบ 318',
+  'กด Enter ที่ชื่อเพื่อน ส่งข้อความส่วนตัวได้ แม้เขาออฟไลน์ ข้อความจะรอให้อ่านตอนเข้าเกม ดูข้อมูล ถามว่าอยู่ที่ไหน จดบันทึก และเลิกเป็นเพื่อน',
+  'เพื่อนเข้าหรือออกเกม เกมบอกชื่อทันที แม้ปิดแจ้งคนเข้าออกด้วย Shift F2 ไว้ ตอนเข้าเกมบอกว่าเพื่อนคนไหนออนไลน์อยู่ และใครเข้าเกมระหว่างที่ไม่อยู่',
   'หมูป่าเขี้ยวทองคำ บอสประจำป่าหมูป่าชายหมู่บ้านใต้กลับมาแล้ว ถิ่นอยู่ลึกทางใต้ของป่า กด M เลือก ถิ่นหมูป่าเขี้ยวทองคำ แล้วกด Shift N เดินไป',
   'ล้มแล้วได้เขี้ยวหมูป่า หนังสัตว์ โอสถสมานแผล และอาจได้เขี้ยวทองคำ เกิดใหม่ทุก 30 นาที ผู้เล่นทุกคนเห็นเลือดบอสร่วมกัน เมื่อเกมบอกว่าหมูป่าเขี้ยวทองตะกุยดิน ให้หลบออกไป 3 ก้าว'];
  const GL=()=>L.map(t=>({t}));
  try{GUIDE.r196=GL}catch(e){}
- const openG=()=>{try{menu('คู่มือรอบ 196 สหายร่วมมรรคา และหมูป่าเขี้ยวทองคำ',LF.map(t=>({t})).concat([{t:'เปิดรายชื่อสหายร่วมมรรคา',fr:1},{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();if(x.fr){mode='play';mn=null;return openMain()}say(x.t,1)}})}catch(e){er('คู่มือรอบ 196',e)}};
+ const openG=()=>{try{menu('คู่มือ '+TT,LF.map(t=>({t})).concat([{t:'เปิดรายชื่อเพื่อน',fr:1},{t:'กลับคู่มือเกม',back:1}]),{ent:x=>{if(x.back)return A.guide();if(x.fr)return openMain(0);say(x.t,1)}})}catch(e){er('คู่มือรอบ 196',e)}};
  try{(window.__GOPEN=window.__GOPEN||{}).r196=openG}catch(e){}
- try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-30',c:[C_SYS,C_MAP],gd:'r196',h:'สหายร่วมมรรคา (ปุ่มเท่ากับ) และหมูป่าเขี้ยวทองคำกลับมาที่ป่าหมูป่า รอบ 196',b:L.slice()})}catch(e){}
+ try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-30',c:[C_SYS,C_MAP],gd:'r196',h:'เพื่อน (F6 หมวดเพื่อน) และหมูป่าเขี้ยวทองคำกลับมาที่ป่าหมูป่า รอบ 196',b:L.slice()})}catch(e){}
  const put=()=>{try{const G=window.__GDX;if(!Array.isArray(G)||G.some(x=>x&&x[0]===TT))return 0;G.unshift([TT,LF.slice()]);return 1}catch(e){return 0}};put();setTimeout(put,4000);
- try{TIPS.push('กดปุ่มเท่ากับ เปิดรายชื่อสหายร่วมมรรคา รู้ว่าสหายคนไหนออนไลน์ ฝากข้อความถึงสหายที่ออฟไลน์ได้ และเกมบอกเมื่อสหายเข้าเกม','ป่าหมูป่าชายหมู่บ้านใต้มีบอสหมูป่าเขี้ยวทองคำ ถิ่นอยู่ลึกทางใต้ กด M เลือกถิ่นแล้วกด Shift N เดินไป')}catch(e){}
+ try{TIPS.push('กด F6 หมวดเพื่อน ดูว่าเพื่อนคนไหนออนไลน์ ส่องกล้องดูเขาได้ และฝากข้อความถึงเพื่อนที่ออฟไลน์ได้','ป่าหมูป่าชายหมู่บ้านใต้มีบอสหมูป่าเขี้ยวทองคำ ถิ่นอยู่ลึกทางใต้ กด M เลือกถิ่นแล้วกด Shift N เดินไป')}catch(e){}
  /* ---------- ตัวซ่อม (watchdog ทุก 3 วินาที) ---------- */
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{
-   const n=fixFR();if(n){Q.fix++;fx.push(['fr196','ซ่อมรายชื่อสหายในเซฟ'])}
-   if(!KEYS[CODE]){KEYS[CODE]=ACT;fx.push(['fr196k','ผูกปุ่มเท่ากับกับรายชื่อสหายคืน'])}
-   if(typeof A[ACT]!=='function'){A[ACT]=function(){try{openMain()}catch(e){er('ปุ่มสหาย',e)}};fx.push(['fr196a','ใส่คำสั่งเปิดรายชื่อสหายคืน'])}
-   {let m=0;if(!MAIN.some(q=>q&&q[1]===CODE)){MAIN.push(MI);m=1}const g=MOBG.find(x=>x&&x[0]==='chat');if(g&&Array.isArray(g[2])&&!g[2].includes(CODE)){g[2].push(CODE);m=1}if(m){try{renderMob()}catch(e){}fx.push(['fr196m','ใส่ปุ่มสหายในเมนูโทรศัพท์คืน'])}}
-   if(addPad())fx.push(['fr196p','ใส่ปุ่มสหายในแผงปุ่มสัมผัสคืน']);
-   if(!window.__FR196||typeof window.__FR196.is!=='function'||typeof window.__FR196.act!=='function'){window.__FR196=API();fx.push(['fr196w','ใส่ตัวเชื่อมระบบสหายคืน'])}
+   const n=fixFR();if(n){Q.fix++;fx.push(['fr196','ซ่อมรายชื่อเพื่อนในเซฟ'])}
+   Object.keys(KEYS).forEach(k=>{if(KEYS[k]===ACT){delete KEYS[k];fx.push(['fr196k','ถอดปุ่มเก่าของรายชื่อเพื่อน'])}});
+   if(typeof A[ACT]!=='function'){A[ACT]=function(){try{openMain(0)}catch(e){er('หมวดเพื่อน',e)}};fx.push(['fr196a','ใส่คำสั่งเปิดรายชื่อเพื่อนคืน'])}
+   if(HOOK.setCat&&!HOOK.setCat.has('fr')&&setPut())fx.push(['fr196m','ใส่หมวดเพื่อนในเมนูตั้งค่าคืน']);
+   if(!window.__FR196||typeof window.__FR196.is!=='function'||typeof window.__FR196.items!=='function'||typeof window.__FR196.act!=='function'){window.__FR196=API();fx.push(['fr196w','ใส่ตัวเชื่อมระบบเพื่อนคืน'])}
+   if(SV.busy&&Date.now()-SV.try>30000){SV.busy=0;SV.ok=0;fx.push(['fr196p','ขอรายชื่อเพื่อนค้าง เริ่มขอใหม่'])}
    const zb=Z.find(z=>z&&z.id==='fb'),B7=window.__BOAR7;
    if(zb&&B7&&Array.isArray(B7.lair)&&B7.lair.length===2&&B7.lair.every(Number.isFinite)){
     if(!Array.isArray(zb.boss)||zb.boss[0]!=='pboar'){zb.boss=['pboar',B7.lair[0],B7.lair[1]];fx.push(['boar196z','ใส่บอสประจำป่าหมูป่าคืน'])}
@@ -2336,26 +2326,30 @@ try{(()=>{
     if(!W.some(w=>w&&w.z==='fb'&&w.n===LAIR)){W.push({for7:1,z:'fb',n:LAIR,x:zb.boss[1],y:zb.boss[2]});fx.push(['boar196w','ใส่จุดถิ่นหมูป่าเขี้ยวทองคำในเมนู M คืน'])}}
    if(!window.__GOPEN||typeof window.__GOPEN.r196!=='function'){(window.__GOPEN=window.__GOPEN||{}).r196=openG;fx.push(['go196','ใส่คู่มือละเอียดรอบ 196 คืน'])}
    if(put())fx.push(['gd196','ใส่เรื่องรอบ 196 ในคู่มือละเอียดคืน'])}catch(e){er('ตัวซ่อม',e)}});
- /* ---------- ตัวตรวจตอนเริ่ม: ทุกข้อของ CHK + ข้อมูลบอสครบ + ทดลองระบบสหายกับข้อมูลชั่วคราว (สลับ S.fr196 ในจังหวะเดียวแล้วคืนทันที ไม่เซฟ) ---------- */
+ /* ---------- ตัวตรวจตอนเริ่ม: ทุกข้อของ CHK + ข้อมูลบอสครบ + ทดลองระบบเพื่อนกับข้อมูลชั่วคราว (สลับ S.fr196 กับ SV ในจังหวะเดียวแล้วคืนทันที ไม่เซฟ) ---------- */
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{chk().forEach(m=>is.push(m));
   try{const d=MD.pboar;if(!d||!(d.hp>0)||!(d.atk>0)||!BOSSES.includes('pboar'))is.push('ป่าหมูป่า: ข้อมูลหมูป่าเขี้ยวทองคำไม่ครบ');
    (BOSS_DROP.pboar||[]).forEach(r=>{if(!r||!I[r.id])is.push('ป่าหมูป่า: ของตกของบอสไม่มีในตารางไอเทม '+(r&&r.id))});
    const M=window.__MAI;if(M&&M.boss&&!M.boss.fb)is.push('ป่าหมูป่า: AI อสูรไม่รู้จักถิ่นบอส');
    const zb=Z.find(z=>z&&z.id==='fb');if(zb&&zb.boss){const x=zb.boss[1],y=zb.boss[2];let s='';try{s=window.__SURF?window.__SURF.at(x,y):''}catch(e){}if(['water','mud','sand','bridge'].includes(s))is.push('ป่าหมูป่า: ถิ่นบอสอยู่บนพื้น '+s);try{if(typeof solidAt==='function'&&solidAt(x,y))is.push('ป่าหมูป่า: ถิ่นบอสทับสิ่งก่อสร้าง')}catch(e){}}
   }catch(e){is.push('รอบ 196 ตัวตรวจบอสพัง '+e.message)}
-  try{const keep=S.fr196;let r=[];
-   try{S.fr196={L:[{u:'abcdefgh12',n:'ทดสอบ',a:1,s:0},{u:'bad id!',n:'x',a:1,s:0},{u:'abcdefgh12',n:'ซ้ำ',a:1,s:0},{u:'zzzzzzzz34',n:'มี\u0007อักษรเสีย',a:'x',s:-1,m:''}],n:5,o:-3,junk:1};
-    const n=fixFR();const f=S.fr196;r=[n>0,f.L.length===2,f.L[0].u==='abcdefgh12',f.L[1].n==='มีอักษรเสีย',f.L[1].a>0,f.L[1].s===0,f.L[1].m===undefined,f.n===1,f.o===0,!('junk' in f),f.L.every(okEnt)];
-    const c0={abcdefgh12:{n:'ทดสอบ',lv:3}};const t1=line(f.L[0],c0,{}),t2=line(f.L[1],c0,{}),t3=line(f.L[0],null,{});r.push([t1,t2,t3].every(t=>typeof t==='string'&&t.length>5&&!/undefined|NaN|\[object/.test(t)));
-    r.push(itemTxt({id:'abcdefgh12',n:'ทดสอบ'})==='ลบ ทดสอบ ออกจากรายชื่อสหายร่วมมรรคา',itemTxt({id:'qqqqqqqq99',n:'คนใหม่'})==='เพิ่ม คนใหม่ เป็นสหายร่วมมรรคา',itemTxt({id:'x',n:'ผิด'})===null,isFr('abcdefgh12'),!isFr('qqqqqqqq99'),clean(clean('  ก  ข'.repeat(9),20),20)===clean('  ก  ข'.repeat(9),20))}
-   finally{S.fr196=keep}
-   if(r.some(v=>v!==true))is.push('สหายร่วมมรรคา: ทดลองจัดการรายชื่อผิด '+JSON.stringify(r));
+  try{const keep=S.fr196,k2=Object.assign({},SV);let r=[];
+   try{S.fr196={L:[{u:'abcdefgh12',n:'ทดสอบ',a:1,s:0,f:1},{u:'bad id!',n:'x',a:1,s:0},{u:'abcdefgh12',n:'ซ้ำ',a:1,s:0},{u:'zzzzzzzz34',n:'มี\u0007อักษรเสีย',a:'x',s:-1,m:'',f:7}],n:5,o:-3,junk:1};
+    const n=fixFR();const f=S.fr196;r=[n>0,f.L.length===2,f.L[0].u==='abcdefgh12'&&f.L[0].f===1,f.L[1].n==='มีอักษรเสีย'&&f.L[1].f===undefined,f.L[1].a>0,f.L[1].s===0,f.L[1].m===undefined,f.n===1,f.o===0,!('junk' in f),f.L.every(okEnt)];
+    const c0={abcdefgh12:{n:'ทดสอบ',lv:3}};const t1=line(f.L[0],c0),t2=line(f.L[1],c0),t3=line(f.L[0],null);r.push(t1==='ทดสอบ ออนไลน์'&&t2==='มีอักษรเสีย ออฟไลน์'&&t3==='ทดสอบ');
+    SV.i=[{u:'iiiiiiii11',n:'ก'}];SV.o=[{u:'oooooooo22',n:'ข'}];const k=u=>itemsOf({id:u,n:'x'}).map(x=>x.fr).join();
+    r.push(k('abcdefgh12')==='cam,where,cut'&&k('iiiiiiii11')==='yes,no'&&k('oooooooo22')==='undo'&&k('qqqqqqqq99')==='ask'&&k('x')==='',isFr('abcdefgh12'),!isFr('zzzzzzzz34'),!isFr('qqqqqqqq99'),clean(clean('  ก  ข'.repeat(9),20),20)===clean('  ก  ข'.repeat(9),20));
+    {const ch=take({f:[['nnnnnnnn55','เพื่อนใหม่',5,0,0,1],['zzzzzzzz34','ชื่อใหม่',9,0,0,1],[7],null],i:[['x']],o:'เสีย',b:null,w:undefined,c:0},1);r.push(ch>0&&S.fr196.L.map(e=>e.u+(e.f||0)).sort().join()==='nnnnnnnn551,zzzzzzzz341'&&find('zzzzzzzz34').n==='ชื่อใหม่'&&!SV.i.length&&!SV.o.length&&SV.c===0&&SV.q===1)}
+    r.push(Object.keys(WHY).every(w=>{const t=wtx(w,'ก'.repeat(20));return typeof t==='string'&&t.length>3&&t.length<=60&&!/undefined|NaN/.test(t)})&&wtx('ไม่รู้จัก')==='ทำรายการไม่สำเร็จ ลองใหม่');
+    {const t=sumTxt(3,['ก','ข','ค','ง'],['จ'],2);r.push(/^มีคำขอเป็นเพื่อน 3 คน/.test(t)&&/ก ข ค และอีก 1 คน/.test(t)&&sumTxt(0,[],[],0)==='')}}
+   finally{S.fr196=keep;Object.assign(SV,k2)}
+   if(r.some(v=>v!==true))is.push('เพื่อน: ทดลองจัดการรายชื่อผิด '+JSON.stringify(r));
    const J=HOOK.jn196;if(typeof J==='function'){const a=J('on','ทดสอบ',{fr:1}),b=J('off','ทดสอบ',{fr:1,sx:'f'});
-    if(a!=='ผู้ฝึกตน ทดสอบ สหายของเจ้า ออนไลน์แล้ว'||b!=='เซียนหญิง ทดสอบ สหายของเจ้า ออฟไลน์แล้ว'||J('on','ทดสอบ',{sx:'f'})!=='เซียนหญิง ทดสอบ ออนไลน์แล้ว'||J('on','ทดสอบ',null)!=='ผู้ฝึกตน ทดสอบ ออนไลน์แล้ว')is.push('สหายร่วมมรรคา: ข้อความแจ้งเข้าออกผิด');
-    /* บรรทัดของสหายต้องผ่านตัวเก็บประวัติ ตัวจัดหมวด และรูปแบบที่ตัวตรวจประวัติผู้เล่นรับ เหมือนบรรทัดเดิม */
-    [a,b].forEach(t=>{if(!histKeep(t)||JSON.stringify(histCats(t))!=='[6]'||!/^(?:ผู้ฝึกตน|เซียนหญิง) .+ (ออนไลน์แล้ว|ออฟไลน์แล้ว)/.test(t))is.push('สหายร่วมมรรคา: บรรทัดแจ้งเข้าออกของสหายไม่ผ่านตัวเก็บประวัติเดิม '+t)})}
+    if(a!=='ผู้ฝึกตน ทดสอบ เพื่อน ออนไลน์แล้ว'||b!=='เซียนหญิง ทดสอบ เพื่อน ออฟไลน์แล้ว'||J('on','ทดสอบ',{sx:'f'})!=='เซียนหญิง ทดสอบ ออนไลน์แล้ว'||J('on','ทดสอบ',null)!=='ผู้ฝึกตน ทดสอบ ออนไลน์แล้ว')is.push('เพื่อน: ข้อความแจ้งเข้าออกผิด');
+    /* บรรทัดของเพื่อนต้องผ่านตัวเก็บประวัติ ตัวจัดหมวด และรูปแบบที่ตัวตรวจประวัติผู้เล่นรับ เหมือนบรรทัดเดิม */
+    [a,b].forEach(t=>{if(!histKeep(t)||JSON.stringify(histCats(t))!=='[6]'||!/^(?:ผู้ฝึกตน|เซียนหญิง) .+ (ออนไลน์แล้ว|ออฟไลน์แล้ว)/.test(t))is.push('เพื่อน: บรรทัดแจ้งเข้าออกของเพื่อนไม่ผ่านตัวเก็บประวัติเดิม '+t)})}
   }catch(e){is.push('รอบ 196 ตัวตรวจลึกพัง '+e.message)}});
  window.__SWF196={chk,bossChk,LF,L};
-})()}catch(e){console.error('R196',e);try{bugLog('รอบ 196','ระบบสหายร่วมมรรคาและบอสป่าหมูป่าไม่สำเร็จ: '+e)}catch(x){}}
+})()}catch(e){console.error('R196',e);try{bugLog('รอบ 196','ระบบเพื่อนและบอสป่าหมูป่าไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002410]

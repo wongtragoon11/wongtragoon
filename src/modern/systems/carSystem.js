@@ -486,7 +486,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(C.w0&&now-C.w0>20000){C.auto=0;C.path=null;C.br=1;C.w0=0;tell('ทางไม่ว่าง จอดรถแล้ว',1)}};
  /* ---------- ลูปหลัก ทุก 50 มิลลิวินาที ---------- */
  const drive=()=>{try{const now=Date.now(),dt=C.T?Math.min(.25,Math.max(0,(now-C.T)/1000)):.05;C.T=now;rTick(now);/* รอบ 224: ผู้โดยสาร */
-   if(!C.has){sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;rxTick(now)}return}
+   if(!C.has){sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;EAR.at(rxTick,now)}return}
    winTick(now);
    if(C.on&&(!inDrv()||indoor())){C.v=0;getOff(1);if(C.on){C.on=0;cabSet(1);pkSet();ptSync()}}
    if(C.on&&owCar()&&(S.x!==C.x||S.y!==C.y||!!owBusy())){C.v=0;C.on=0;C.th=0;C.auto=0;C.path=null;cabSet(1);pkSet();ptSync();svPut(1)}/* รอบ 230: นอกโลกปัจจุบัน เจ้าถูกพาออกจากที่นั่ง (ตาย เคลื่อนย้าย เหาะ ทัณฑ์) รถจอดอยู่ที่เดิม ไม่ดึงเจ้ากลับมาที่รถ */
@@ -524,7 +524,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(n)ptSync()}else C.prog=0;    brkAir(now,vB9,T);/* รอบ 228 */
    /* รอบเครื่อง */
    const tg=rpmTg(now);C.rpm+=(tg-C.rpm)*(1-Math.exp(-(tg>C.rpm?(C.g===0?4.5:6):3)*dt));if(!Number.isFinite(C.rpm))C.rpm=T.id;
-   sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;rxTick(now)}
+   sndTick(now);if(now-(C.rxT||0)>=250){C.rxT=now;EAR.at(rxTick,now)}
    if(C.on){cabSet();warnTick(now);surfTick(now);aheadTick(now);if(C.v>0||C.th)svPut(0);if(C.v>.05||C.th||C.auto){C.stopT=0;C.sit0=0}else if(!C.stopT)C.stopT=now}}catch(e){bad('ขับรถ',e)}};
  const fxB=()=>{C.skT=Date.now();C.skN=(C.skN|0)+1;try{const A=AUS();if(A&&A.fx)A.fx('mwtbrk',0,.55)}catch(e){}mp('mwrcbk')};/* รอบ 228: คนรอบตัวได้ยินยางลากด้วย (รหัส mwrcbk ระยะ 90 ก้าว เท่ายางลากของรถในจราจร) */
  /* ---------- รอบ 228 (ผู้บงการสั่ง 13 ธ.ค. 2569 12:03 "ให้มีเสียงไฟถอย" "เสียงเบรคทั้ง 3 อย่างนี้ให้คนอื่นได้ยินด้วย") ---------- */
@@ -1122,7 +1122,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('rc_rpm','รอบเครื่องจำลองอยู่ในช่วงจริงของรถคันนั้น',()=>!C.eng||(Number.isFinite(C.rpm)&&C.rpm>=0&&C.rpm<=TY().rd*1.06),()=>{C.rpm=TY().id});
  R('rc_cab','ตัวกรองห้องโดยสารเปิดเฉพาะตอนนั่งในรถ',cabOk,()=>{cabSet(1)},{g:2000});
  R('rc_pt','จุดรถเช่าในแผนที่มีเฉพาะตอนมีรถและไม่ได้นั่งอยู่ ตำแหน่งตรงข้างรถ',()=>{const i=Array.isArray(W)?W.indexOf(C.ptw):-1;if(!ptWant())return i<0;return i>=0},()=>{ptSync()},{g:2500});
- R('rc_rx','ตัวรับเสียงรถยนต์ของผู้เล่นอื่นพร้อม ไม่เกิน 6 คัน ไม่ค้างนอกโลกปัจจุบัน',()=>window.__MWCRRX===rxEng&&RV.size<=RXMAX&&(RV.size===0||(inAny()&&!indoor())),()=>{window.__MWCRRX=rxEng;if(!inAny()||indoor()||RV.size>RXMAX)rxAll()},{g:2000});
+ R('rc_rx','ตัวรับเสียงรถยนต์ของผู้เล่นอื่นพร้อม ไม่เกิน 6 คัน ไม่ค้างนอกโลกปัจจุบัน',()=>window.__MWCRRX===rxEng&&RV.size<=RXMAX&&(RV.size===0||(inAny()&&!indoor())),()=>{window.__MWCRRX=rxEng;if(!inAny()||indoor()||RV.size>RXMAX)rxAll()},{g:2000,e:1});
  R('rc_npc','เคาน์เตอร์ร้านเช่ารถ ตู้จ่ายน้ำมัน และรถเช่า กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('rc_save','ข้อมูลรถเช่าในเซฟตรงกับรถจริง',()=>{try{const ST=STM();if(!ST||!ST.has()||!MW.inMw)return true;const t=ST.get('crT')|0;return C.has?t===C.t+1:t===0||(+ST.get('crE')||0)>sNow()}catch(e){return true}},()=>{svPut(1)},{g:5000});
  R('rc_news','ข่าว F5 ของรอบ 223 อยู่และอยู่เหนือข่าวรอบก่อน',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&/^r222/.test(String(n.gd||'')))||newsOk23(),()=>{nPut23()},{g:2500});

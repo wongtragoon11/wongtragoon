@@ -189,7 +189,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ST=STM();if(ST&&ST.SCH)T(!!ST.SCH.rn&&!!ST.SCH.rsp,'ช่องเซฟของรถไฟฟ้าไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
  MW.reg('train',{TR,FARE,TOK,TOKN,DOCK,RUN,ARRD,TURN,CYC,HEAD,OPEN0,SHUT,AOPEN,ASHUT,DIST,SX,SY,HGT,SND,hasG,fileOf,doorTick,SG,SR9,DR9,NEAR,GP,SGIN,TURNX,preload,cabF,SEG,SEG0,HOW,PSRC,H238,NB238,TT238,GD238,HND,DO,ALLT,srv,stAt,docked,waitS,secTxt,nextTxt,tokReg,tokOk,tokN,busy,up,down,buy,machine,gateIn,gateOut,board,stepOff,arrive,alight,rideTxt,whereTxt,rideTick,onTrack,recover,key,lis,gainAt,sndTick,sndOff,nPut238,newsOk238,gOpen238,gPut238,selfT,on:()=>TR.on===1,
   init:()=>{tokReg();MW.npcPut(HND,DO);gPut238()},
-  tick:now=>{try{if(TR.on)rideTick();else if(MW.inMw&&onTrack())recover();sndTick(now);if(now-TR.tT>=2000){TR.tT=now;gPut238();if(MW.started){nPut238();if(newsOk238())TR.nw=1}}/* ดูแลลำดับข่าวทุก 2 วินาที ไม่ใช่ครั้งเดียว: ระบบอื่นลงข่าวทีหลังได้ ถ้ารอให้ตัวซ่อมจัดลำดับ ตัวตรวจเบื้องหลังจะฟ้องก่อน (บั๊ก B238-04 ชุดทดสอบอาชีพรอบ 218 จับได้) */}catch(e){bad('ลูปรถไฟฟ้า',e)}},
+  ear:now=>sndTick(now),/* รอบ 318 */tick:now=>{try{if(TR.on)rideTick();else if(MW.inMw&&onTrack())recover();if(!EAR.on)sndTick(now);if(now-TR.tT>=2000){TR.tT=now;gPut238();if(MW.started){nPut238();if(newsOk238())TR.nw=1}}/* ดูแลลำดับข่าวทุก 2 วินาที ไม่ใช่ครั้งเดียว: ระบบอื่นลงข่าวทีหลังได้ ถ้ารอให้ตัวซ่อมจัดลำดับ ตัวตรวจเบื้องหลังจะฟ้องก่อน (บั๊ก B238-04 ชุดทดสอบอาชีพรอบ 218 จับได้) */}catch(e){bad('ลูปรถไฟฟ้า',e)}},
   leave:()=>{TR.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('รถไฟฟ้า: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'train'},o||{}));
@@ -198,6 +198,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('t_ride','คนที่นั่งรถไฟฟ้าอยู่ต้องอยู่ในชั้นสถานีและมีเวลาถึงที่ถูกต้อง',()=>!TR.on||(DS.here()===ZR&&!!byK(TR.fr)&&!!byK(TR.to)&&TR.arr-TR.dep===RUN*1000&&srv()<TR.arr+30000),()=>{if(DS.here()===ZR&&byK(TR.to))arrive();else TR.on=0},{g:1500});
  R9('t_trk','ไม่มีคนยืนบนรางโดยไม่ได้นั่งรถไฟฟ้า',()=>!MW.inMw||!onTrack(),()=>{recover()},{g:1500});
  R9('t_news','ข่าวและคู่มือของรอบ 238 อยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!TR.nw||(newsOk238()&&!!window.__GOPEN&&window.__GOPEN.r238===gOpen238),()=>{nPut238();gPut238()},{g:4000});
- R9('t_snd','เสียงขบวนรถไฟฟ้าไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||TR.sg===0,()=>{sndOff()},{g:1500});
+ R9('t_snd','เสียงขบวนรถไฟฟ้าไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||TR.sg===0,()=>{sndOff()},{g:1500,e:1});
  R9('t_time','ตารางเวลาของขบวนถูกต้อง ตำแหน่งขบวนไม่กระโดด ข้อความไม่เสีย',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R238 train',e);try{bugLog('รอบ 238','ระบบรถไฟฟ้าตั้งไม่สำเร็จ '+e)}catch(x){}}

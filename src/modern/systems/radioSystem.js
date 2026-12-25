@@ -495,7 +495,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    nearTick(now);/* รอบ 269: ตัวฟังแถวเพลงของรถรอบตัว */
    pubTick(now);
    {const w=RX.w;/* รอบ 269: คนเดินเท้าได้ยินเพลงของรถรอบตัวจริงแล้ว บอกปุ่มเฉพาะ 3 ครั้งแรกของเครื่อง (MW.hint) หลังจากนั้นเสียงเพลงบอกเอง ไม่พูดอีก */
-    if(w&&w.out&&RX.cur&&RX.cur.k===w.k&&RX.st===1){if(NR.said!==w.src){NR.said=w.src;if(!RX.seat){const h=MW.hint('rdout269','กด 9 เพื่อปรับหรือปิด','แตะ เพลงในรถ เพื่อปรับหรือปิด');if(h)tell('เพลงจากรถใกล้ๆ'+h)}}}else if(!w||!w.out)NR.said=''}
+    if(w&&w.out&&RX.cur&&RX.cur.k===w.k&&RX.st===1){if(NR.said!==w.src){NR.said=w.src;if(!RX.seat&&!EAR.on){const h=MW.hint('rdout269','กด 9 เพื่อปรับหรือปิด','แตะ เพลงในรถ เพื่อปรับหรือปิด');if(h)tell('เพลงจากรถใกล้ๆ'+h)}}}else if(!w||!w.out)NR.said=''}
    const st=RX.seat;if(!st)RX.offSaid=0;else if(st.own){if(SR.cap===0)capProbe()}
    else if(CFG.off&&!RX.offSaid){const r=RIDE.rec;if(r&&RIDE.u===st.u&&r.e===st.e&&sNow()-r.t<=STALE&&live(r,0)){RX.offSaid=1;tell('เพลงในรถปิดอยู่ในเครื่องนี้'+MW.hint('rdoff268','กด 9 เพื่อเปิด','แตะ เพลงในรถ เพื่อเปิด'))}}};
  /* ตัวเฝ้าแยกจากลูปเกม: เกมหยุด (ถูกเตะ ออกจากระบบ) หรือลูปเกมค้าง เพลงต้องหยุด ไม่ค้างดังเป็นเพลงผี */
@@ -507,10 +507,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   init:()=>{cfgLoad();qLoad();bind();gPut268();gPut269();gPut270();stepOn();try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},
   start:()=>{bind();gPut268();gPut269();gPut270();stepOn();setTimeout(()=>{bind();gPut268();gPut269();gPut270();stepOn()},4000)},
   leave:()=>{},
-  tick,
+  ear:tick,tick:now=>{if(!EAR.on)tick(now)},/* รอบ 318: ส่องกล้องดูเพื่อนที่เปิดเพลงในรถ ได้ยินเพลงของเขา (ตอนส่องตัวเองไม่ได้นั่งรถ) */
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน เพลงในรถ: '+w))}catch(e){is.push('โลกปัจจุบัน เพลงในรถ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  /* ---------- ตัวกัน (หนึ่งค่า หนึ่งกฎ หนึ่งตัวซ่อม) ข้อห้ามของแต่ละข้ออยู่ใน docs/rules/modern-world-add-r268.md ---------- */
- const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'radio'},o||{}));
+ const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'radio',e:1},o||{}));
  R9('rd_cfg','ค่าเพลงในรถของเครื่อง (ความดัง 10 ถึง 100 ปิดเพลงเครื่องนี้ เล่นวน ปิดเพลงจากรถรอบตัว เพลงที่เคยเปิด) ถูกรูป (รอบ 268 เพิ่มรอบ 269)',cfgOk,()=>{cfgFix();cfgSave();volSet()});
  R9('rd_bind','ปุ่ม 9 ของเพลงในรถผูกครบ คีย์บอร์ด และแผงปุ่มสัมผัส (รอบ 268)',()=>{try{return R.kdk===1&&(!document.getElementById('pad')||R.pdk===1)}catch(e){return false}},()=>{bind()},{g:5000});
  R9('rd_one','ตัวเล่นเพลงในรถมีกรอบเดียว ตัวเล่นเดียว (ข้อกำหนดของ YouTube เล่นได้ทีละตัว) (รอบ 268)',()=>{try{return document.querySelectorAll('#carsong268').length<=1&&document.querySelectorAll('#carsong268 iframe').length<=1&&(!RX.box||RX.box.isConnected)}catch(e){return false}},()=>{plKill();try{document.querySelectorAll('#carsong268').forEach(b=>b.remove())}catch(e){}RX.box=null;RX.wrap=null;RX.capEl=null;RX.vis=0;padFix()},{g:2000});

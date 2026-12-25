@@ -243,7 +243,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const ST=STM();if(ST&&ST.SCH)T(!!ST.SCH.ln&&!!ST.SCH.lsp,'ช่องเซฟของรถไฟทางไกลไม่อยู่ในทะเบียนสถานะ')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
  MW.reg('rail',{RL,EG,egRate,thOut,thRide,hornAt,G,SV,OB,TY,AX,CAX,CYC,ACC,JL,DW,TKT,LOCO,CAR,NCAR,TLEN,SND,FILES,LOOK,SGL,SGR,SGC,SGI,SGIN,BP,BT,svOfY,bellAt,ring,need,ckG,seatAt,ckIn,RLO,RRO,RCK,RRV,HOW,PSRC,H241,NB241,TT241,GD241,HND,DO,ALLT,SIGN,srv,cyc,obAt,docked,segT,rideAt,stopsOf,nextOf,nextTxt,secTxt,tkReg,tkOk,tkN,busy,goIn,goOut,buy,ticket,board,xBlock,cross,sign,getOn,landAt,stepOff,arrive,conduct,rideTxt,whereTxt,rideTick,inCoach,recover,key,lis,panOf,hearAt,crossings,preload,sndTick,sndOff,evTick,filesOk,nPut241,newsOk241,gOpen241,gPut241,selfT,on:()=>RL.on===1,
   init:()=>{tkReg();MW.npcPut(HND,DO);gPut241()},
-  tick:now=>{try{if(RL.on)rideTick();else if(MW.inMw&&inCoach())recover();sndTick(now);if(now-RL.tT>=2000){RL.tT=now;gPut241();if(MW.started){nPut241();if(newsOk241())RL.nw=1}}}catch(e){bad('ลูปรถไฟทางไกล',e)}},
+  ear:now=>sndTick(now),/* รอบ 318 */tick:now=>{try{if(RL.on)rideTick();else if(MW.inMw&&inCoach())recover();if(!EAR.on)sndTick(now);if(now-RL.tT>=2000){RL.tT=now;gPut241();if(MW.started){nPut241();if(newsOk241())RL.nw=1}}}catch(e){bad('ลูปรถไฟทางไกล',e)}},
   leave:()=>{RL.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('รถไฟทางไกล: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'rail'},o||{}));
@@ -252,7 +252,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('rl_ride','คนที่นั่งรถไฟทางไกลอยู่ต้องอยู่ในเขตตู้โดยสาร และมีเวลาถึงที่ถูกต้อง',()=>!RL.on||(DS.here()===ZT&&!!SV[RL.sv]&&RL.arr-RL.dep===SV[RL.sv].run*1000&&srv()<RL.arr+30000),()=>{if(DS.here()===ZT&&SV[RL.sv])arrive();else RL.on=0},{g:1500});
  R9('rl_coach','ไม่มีคนค้างอยู่ในเขตตู้โดยสารโดยไม่ได้นั่งรถไฟ',()=>!MW.inMw||!inCoach(),()=>{recover()},{g:1500});
  R9('rl_news','ข่าวและคู่มือของรอบ 241 อยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!RL.nw||(newsOk241()&&!!window.__GOPEN&&window.__GOPEN.r241===gOpen241),()=>{nPut241();gPut241()},{g:4000});
- R9('rl_snd','เสียงขบวนรถไฟทางไกลและเสียงแม่น้ำไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||(RL.gl===0&&RL.gr===0&&RL.gv===0&&RL.gi===0),()=>{sndOff()},{g:1500});
+ R9('rl_snd','เสียงขบวนรถไฟทางไกลและเสียงแม่น้ำไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||(RL.gl===0&&RL.gr===0&&RL.gv===0&&RL.gi===0),()=>{sndOff()},{g:1500,e:1});
  R9('rl_files','เสียงของรถไฟทางไกลรอบ 241 ครบ 9 ไฟล์ ฝังในชุดเสียงหลัก มีที่มาและใบอนุญาตทุกไฟล์',filesOk,null,{g:8000});
  R9('rl_time','ตารางขบวนถูกต้อง ตำแหน่งขบวนไม่กระโดด เสียงล้อกระทบรางดังทีละตู้ตามตำแหน่งเพลา ข้อความไม่เสีย',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R241 rail',e);try{bugLog('รอบ 241','ระบบรถไฟทางไกลตั้งไม่สำเร็จ '+e)}catch(x){}}
