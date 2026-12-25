@@ -1217,6 +1217,7 @@ reg B309-10 = 1
 reg B309-11 = 1
 reg B309-12 = 1
 reg B310-01 = 1
+reg B310-02 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
