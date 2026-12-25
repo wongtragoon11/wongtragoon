@@ -17,12 +17,13 @@
   "tools/precheck.js",
   "tools/tests-r209/r233/t_market233.js",
   "tools/tests-r209/r234/t_marketsnd234.js",
+  "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r304/m_site304.js",
   "tools/tests-r209/r304/t_pw304.js",
   "tools/tests-r209/r331/t_fix331.js",
   "tools/tests-r209/r331/t_item331.js"
  ],
- "t": 1798228183524,
+ "t": 1798230722634,
  "branch": "round331",
- "sha": "3f178db1bcc6"
+ "sha": "99f7aaef9068"
 }
