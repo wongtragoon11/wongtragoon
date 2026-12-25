@@ -25,5 +25,5 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
   // ง ถามเซิร์ฟเวอร์ไม่ได้ ยันต์ยังใช้ได้ และตัวกันของยันต์
   await A.ev("(window.f316=window.fetch,window.fetch=(u,o)=>String(u).includes('/name?')?Promise.reject(new Error('เน็ตหลุด')):window.f316(u,o),1)"); await card(W.a); const r4 = await until(async () => (await A.ev('S.pname')) === W.a, 15000); await A.ev('(window.fetch=window.f316,1)'); T('ง1 ถามว่าชื่อว่างไหมไม่ได้เพราะเน็ตสะดุด ยังเปลี่ยนชื่อได้ตามเดิม', !!r4);
   const c1 = (await A.chk()).filter(x => /ยันต์เปลี่ยนชื่อ/.test(x)); T('ง2 ตัวกันของยันต์เปลี่ยนชื่อเงียบเมื่อปกติ', !c1.length, c1); const er = [...A.errs(), ...B.errs()]; T('ง3 ไม่มีข้อผิดพลาดในคอนโซลทั้งสองเครื่อง', !er.length, er.slice(0, 3)); T('ง4 ผู้ตัดสินชื่อไม่ผิดพลาดเอง', N.err === 0, N.lastE);
-  N.stop(); console.log('ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.stop(); process.exit(bad ? 1 : 0);
+  N.stop(); console.log('ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
