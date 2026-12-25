@@ -136,7 +136,7 @@ function createServer(opt) {
     try {
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
-        case 'fx': c.fx = 1; return ok(c, m.i, '1'); // รอบ 293 เกมรุ่นนี้รู้จักคำสั่งแก้ยอด (settle.js) เครื่องที่ไม่บอกไม่ถูกส่ง
+        case 'fx': c.fx = m.v === 2 ? 2 : 1; return ok(c, m.i, '1'); // รอบ 293 เกมรุ่นนี้รู้จักคำสั่งแก้ยอด (settle.js) เครื่องที่ไม่บอกไม่ถูกส่ง  2 = รู้จักจำนวนที่ควรมีของของใช้ร้านหยก (รอบ 314)
         case 'get': { if (!m.q && S.conns.size >= o.allMin && parsePath(m.p).join('/') === 'presence') return ok(c, m.i, allPos(c.auth)); const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
         case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
         case 'rm': engine.write(c.auth, [{ p: m.p, v: null }]); return ok(c, m.i, 'true');
@@ -292,7 +292,7 @@ if (require.main === module) {
   if (E.TH_MEMORY_ONLY !== '1') try { require('../rules/limit-lib').mine(path.join(dataDir, 'limit.json'), log); } catch (e) { log('อ่านเลขเพดานของเครื่องไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 298 ต้องมาก่อนสมุดทั้งสามเล่ม
   const fix = settle.conf(path.join(dataDir, 'settle.json'), E.TH_SETTLE === '2' ? 2 : E.TH_SETTLE === '0' ? 0 : 1); // รอบ 293 ผู้แก้ยอด โหมด 1 คิดและจดอย่างเดียว ตั้ง TH_SETTLE=2 จึงแก้จริง (ผู้บงการสั่งเจาะจงเท่านั้น)
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_MONEY !== '0') try { money.start(srv, { file: path.join(dataDir, 'money.db'), fix, log }); } catch (e) { log('เปิดสมุดบัญชีเงินไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278: คิดเงินคู่ไปเงียบๆ ไม่มีผลกับผู้เล่น ปิดได้ด้วย TH_MONEY=0
-  if (E.TH_MEMORY_ONLY !== '1' && E.TH_ITEMS !== '0') try { items.start(srv, { file: path.join(dataDir, 'items.db'), scanWait: 1200000, fix, log }); } catch (e) { log('เปิดสมุดของไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 284: คิดของคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_ITEMS=0 ไล่เซฟบนดิสก์หลังสมุดเงินไล่จบ ไม่แย่งแรงกัน
+  if (E.TH_MEMORY_ONLY !== '1' && E.TH_ITEMS !== '0') try { items.start(srv, { file: path.join(dataDir, 'items.db'), scanWait: 1200000, fix, jade: settle.conf(path.join(dataDir, 'settle.json'), E.TH_JBOOK === '2' ? 2 : E.TH_JBOOK === '0' ? 0 : 1, 'jade'), log }); } catch (e) { log('เปิดสมุดของไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 284: คิดของคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_ITEMS=0 ไล่เซฟบนดิสก์หลังสมุดเงินไล่จบ ไม่แย่งแรงกัน
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_REALM !== '0') try { realm.start(srv, { file: path.join(dataDir, 'realm.db'), scanWait: 2400000, fix, log }); } catch (e) { log('เปิดสมุดขั้นพลังไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 286: คิดขั้นพลังและแต้มฝึกฝนคู่ไปเงียบๆ แบบเดียวกับเงิน ปิดได้ด้วย TH_REALM=0
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_PBOOK !== '0') try { require('./power-book').start(srv, { log }); } catch (e) { log('เปิดสมุดค่าพลังไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 305: ค่าพลังที่เพิ่มต้องมีรายการจ่าย จดอย่างเดียว ใช้เซฟที่ truth.js เปิด ปิดได้ด้วย TH_PBOOK=0
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_MONEY !== '0' && E.TH_TRUTH !== '0') try { require('./truth').start(srv, { log }); } catch (e) { log('เปิดตัวเทียบยอดจริงในเซฟไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 298: เทียบอย่างเดียว ไม่แตะเซฟ ปิดได้ด้วย TH_TRUTH=0
