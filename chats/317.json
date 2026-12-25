@@ -20,10 +20,12 @@
   "src/game/ui-manager.js",
   "src/game/world-system.js",
   "tools/fight-tables.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798177611051,
+ "t": 1798178301834,
  "branch": "round317",
  "sha": "5ee5968c8e88"
 }
