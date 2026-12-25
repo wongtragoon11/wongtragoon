@@ -3,14 +3,11 @@
  "doing": "งาน 320 พร้อมและผู้บงการอนุญาตแล้ว ขึ้นพร้อมกลุ่ม 322 ที่ 129206da รอดูผลหลังขึ้น",
  "state": "on",
  "files": [
-  "CLAUDE.md",
-  "src/game/combat-system.js",
   "src/modern/core/engine.js",
   "tools/gate.js",
-  "tools/tests-r209/r294/t_boot294.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798213560614,
- "branch": "round320up",
- "sha": "6b633ef44b05"
+ "t": 1798213835116,
+ "branch": "round320",
+ "sha": "647e64544f21"
 }
