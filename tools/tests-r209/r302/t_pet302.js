@@ -53,7 +53,7 @@ const P9 = 'window.__PRM126', SY = k => 'window.__MW.sys.' + k, HM = SY('home'),
   await jump('r2'); const q0 = await rules(A); /* ทำพังกับอ่านตัวกันในคำสั่งเดียว เกมวางของในห้องคืนเองทุก 2 วินาที อ่านทีหลังบนเครื่องเร็วจะไม่เห็นว่าพัง (B302-01) */ const q1 = await A.ev(`(()=>{const w=W.find(w=>w&&w.pet);W.splice(W.indexOf(w),1);${HM}.PT.err=2;return {bad:window.__MW.run('all').map(r=>r.id)}})()`); await sleep(2800); await A.ev("(window.__MW.run('fix'),1)"); await sleep(300); const q2 = await rules(A); p = await pets();
   T('ฉ1 จุดของสัตว์หายจากโลกและเสียงสัตว์มีข้อผิดพลาด ตัวกันฟ้อง ซ่อมคืน แล้วเงียบ', !q0.bad.includes('hm_ob') && !q0.bad.includes('hm_pet') && q1.bad.includes('hm_ob') && q1.bad.includes('hm_pet') && !q2.bad.includes('hm_ob') && !q2.bad.includes('hm_pet') && p.inW === 4 && p.PT.err === 0, { q0: q0.bad, q1: q1.bad, q2: q2.bad, p });
   // ---------- ช สิทธิ์หาย ----------
-  await drop(); await own('psrm'); await A.ev(`(${HM}.obPut(),1)`); p = await pets(); const c = await chk(A), bs = badSay(ALL);
+  await drop(); await own('psrm'); await A.ev(`(${HM}.obPut(),1)`); p = await pets(); for (let i = 0; i < 30 && await A.ev('window.__AUDIO.KQ.sec>window.__AUDIO.KQ.max*3'); i++) await sleep(700); /* ชุดนี้ข้ามโลกแล้วเข้าคอนโดเร็วกว่าคนจริง เสียงของที่เดิมยังไม่ถูกคืน เกมคืนเองทุก 10 วินาที ไม่คืนใน 20 วินาทีถือว่าเสียจริง (B326-08) */ const c = await chk(A), bs = badSay(ALL);
   T('ช1 บันทึกการซื้อหาย สัตว์หายจากห้อง ไม่มีจุดค้างในโลก', p.L.length === 0 && p.inW === 0, { p });
   T('ช2 ตัวตรวจเบื้องหลังว่าง ไม่มีข้อความเสีย', c.length === 0 && bs.length === 0, { c, bs });
   console.log('== รอบ 302 สัตว์เลี้ยงในคอนโด ผ่าน ' + ok + ' ข้อ ไม่ผ่าน ' + bad + ' ข้อ'); await H.close(); process.exit(bad ? 1 : 0);

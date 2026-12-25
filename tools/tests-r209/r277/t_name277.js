@@ -30,6 +30,7 @@ const GOK = "typeof PV9!=='undefined'?PV9.__GAME_OK:window.__GAME_OK", GAME = 'h
     const lm = () => p.evaluate(() => window.lm277 || []); if (no) { await until(async () => (await lm()).length > 0, 60000); await sleep(1500); } else await until(async () => (await gok(P)) || (await lm()).some(t => /ไม่ถูกต้อง|ให้ครบ|ยังไม่มีชื่อ/.test(t)), 150000); // ถูกปฏิเสธแล้วไม่ต้องรอต่อ
     const inn = await gok(P), W2 = wrap(P); if (inn) await until(async () => !!(await hi(W2)), 20000); return { P: W2, inn, m: await lm(), app: await p.evaluate(() => !document.getElementById('app').hidden) };
   };
+  const why = P => P.ev("(()=>{const C=window.__CSYNC||{},n=Date.now();let r=null;try{r=C.rd()}catch(e){}if(r){r.okT=n-r.okT;r.lastFs=n-r.lastFs}return {r,err:C.err||'',fail:C.fail||0,pend:C.pend?1:0,inF:C.inF?n-(C.inFT||0):0,stuck:C.inStuck||0,again:C.again||'',lock:window.__SAVE_LOCK?1:0,by:window.__LOCKBY||'',dup:window.__DUP?1:0,halt:window.__HALTED?1:0,fq:window.__FS_QUOTA?n-window.__FS_QUOTA:0,mode:mode}})()").catch(e => String(e)); // รอบ 326: เซฟไม่ขึ้นระบบบัญชีเมื่อไร บอกว่าเพราะอะไร
   const RT = 'ชื่อที่ถูกคือ ', HI = 'สวัสดี ';
 
   console.log('ก ชื่อบัญชีไม่ถูกทับ');
@@ -37,10 +38,10 @@ const GOK = "typeof PV9!=='undefined'?PV9.__GAME_OK:window.__GAME_OK", GAME = 'h
   T('ก1 สมัครใหม่ ชื่อบัญชีและชื่อในเกมตรงกับที่พิมพ์', nameOf(MA) === W.a && (await pn(A)) === W.a, [nameOf(MA), await pn(A)]);
   { // ใช้ยันต์เปลี่ยนชื่อจริงในกระเป๋า พิมพ์ชื่อใหม่ กด Enter แล้วยืนยัน จากนั้นเล่นต่อจนเกมเซฟขึ้นระบบบัญชีรอบถัดไป (ทุก 10 นาที)
     await A.ev("(add('rename_card',1),mode='play',mn=null,useItem('rename_card'),1)"); await sleep(700); await A.type(W.n2); await sleep(500); await A.press('enter'); const r1 = await until(async () => nameOf(MA) === W.n2 && (await pn(A)) === W.n2, 8000), left = await A.ev("S.inv.some(a=>a.id==='rename_card')"), n = wr.length, sv = await fsSave(A, 1);
-    T('ก2 ใช้ยันต์เปลี่ยนชื่อ แล้วเล่นต่อจนเซฟรอบถัดไป ชื่อบัญชียังเป็นชื่อใหม่ ไม่กลับเป็นชื่อเก่า', r1 && left === false && sv && wr.length > n && nameOf(MA) === W.n2 && (await pn(A)) === W.n2, [r1, left, sv, nameOf(MA), await pn(A)]); }
+    T('ก2 ใช้ยันต์เปลี่ยนชื่อ แล้วเล่นต่อจนเซฟรอบถัดไป ชื่อบัญชียังเป็นชื่อใหม่ ไม่กลับเป็นชื่อเก่า', r1 && left === false && sv && wr.length > n && nameOf(MA) === W.n2 && (await pn(A)) === W.n2, [r1, left, sv, nameOf(MA), await pn(A), sv ? 0 : await why(A), wr.slice(-6)]); }
   { // เซิร์ฟเวอร์เกมหลุด เกมใช้ระบบบัญชีเก็บเซฟแทน (ทางสำรองรอบ 118)
     const n = wr.length; THM.cut(H, ctxA, true); await until(async () => { await A.ev("(()=>{try{S.exp+=1;save();window.__CLOUD_FLUSH(true)}catch(e){}return 1})()"); await sleep(1500); return wr.length > n; }, 60000);
-    T('ก3 เซิร์ฟเวอร์เกมหลุด เซฟไปทางสำรองที่ระบบบัญชี ชื่อบัญชียังเป็นชื่อใหม่', wr.length > n && nameOf(MA) === W.n2 && wr.slice(n).every(w => w.k.includes('save') && (w.n === undefined || w.n === W.n2)), [nameOf(MA), wr.length - n]); THM.cut(H, ctxA, false); await sleep(1500); }
+    T('ก3 เซิร์ฟเวอร์เกมหลุด เซฟไปทางสำรองที่ระบบบัญชี ชื่อบัญชียังเป็นชื่อใหม่', wr.length > n && nameOf(MA) === W.n2 && wr.slice(n).every(w => w.k.includes('save') && (w.n === undefined || w.n === W.n2)), [nameOf(MA), wr.length - n, wr.length > n ? 0 : await why(A)]); THM.cut(H, ctxA, false); await sleep(1500); }
   await ctxA.addInitScript("(()=>{try{const A=window.__FFB_AUTH;if(A&&!A.currentUser)A.currentUser={uid:'" + uidOf(MA) + "',email:'" + MA + "',emailVerified:true,getIdToken:async()=>'t." + uidOf(MA) + "',reload:async()=>{}}}catch(e){}})()"); // เครื่องนี้จำการเข้าสู่ระบบไว้
   const nA = wr.length; slow = 7000; await A.page.reload(); const auto = await until(() => gok(A), 90000); await sleep(1500); slow = 0; await A.ev("(()=>{S.exp+=1;save();try{window.__CLOUD_FLUSH(true)}catch(e){}return 1})()"); const svA = await until(() => wr.length > nA, 20000);
   T('ก4 เปิดเกมใหม่ เข้าเกมเองตอนระบบบัญชีตอบช้า 7 วินาที แล้วเซฟ ชื่อบัญชีไม่ถูกชื่อสำรองทับ', auto && svA && nameOf(MA) === W.n2 && (await pn(A)) === W.n2, [auto, svA, nameOf(MA), await pn(A)]);
