@@ -39,9 +39,11 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r316/t_name316.js",
-  "tools/worldclass.js"
+  "tools/worldclass.js",
+  "src/game/topup-system.js",
+  "tools/tests-r209/r281/t_boss281.js"
  ],
- "t": 1798181066555,
+ "t": 1798181756800,
  "branch": "round316",
  "sha": "858bdc5814ad"
 }
