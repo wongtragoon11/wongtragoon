@@ -1,0 +1,7 @@
+{"r_mwptcm_1":{"kind":"voice","as":"แมวร้องเหมียว","want":"Meow|Cat"},
+"r_mwptcm_2":{"kind":"voice","as":"แมวร้องเหมียวอีกแบบ","want":"Meow|Cat"},
+"r_mwptcp_1":{"kind":"voice","as":"แมวครางตอนถูกลูบ","want":"Purr|Cat"},
+"r_mwptdb_1":{"kind":"voice","as":"สุนัขเห่า","want":"Bark|Dog"},
+"r_mwptdb_2":{"kind":"voice","as":"สุนัขเห่าอีกแบบ","want":"Bark|Dog"},
+"r_mwptdp_1":{"kind":"voice","as":"สุนัขหอบตอนถูกลูบ","want":"Pant|Dog"},
+"r_mwptfd_1":{"kind":"other","as":"เทอาหารเม็ดลงชาม","want":"Chink|clink|Coin|Dishes|Pour"}}
