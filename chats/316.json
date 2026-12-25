@@ -2,16 +2,8 @@
  "r": "316",
  "doing": "ทางเข้าดูแลเครื่องเซิร์ฟเวอร์ (แตะ .github/workflows ทุกไฟล์ที่เข้าเครื่องจริง server/deploy install.sh keeper.sh drill309.js) กฎใหม่ในแกนกลาง (CLAUDE.md world-class.tsv worldclass.js) และให้เซิร์ฟเวอร์ตรวจชื่อผู้ส่งกับรางวัลบอสประจำวัน (ไฟล์ใหม่ใน server/src) ไม่แตะงานของ 314 315",
  "state": "on",
- "files": [
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "server/src/server.js",
-  "server/test/t_names316.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r281/t_boss281.js"
- ],
- "t": 1798190335536,
+ "files": [],
+ "t": 1798193099145,
  "branch": "round316",
  "sha": "38d45af1c9eb"
 }
