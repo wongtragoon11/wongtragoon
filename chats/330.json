@@ -12,9 +12,10 @@
   "server/src/tally.js",
   "server/src/watch.js",
   "server/test/t_card317.js",
-  "tools/gate.js"
+  "tools/gate.js",
+  "tools/precheck.js"
  ],
- "t": 1798227927395,
+ "t": 1798228023784,
  "branch": "round330",
  "sha": "7330724aecb5"
 }
