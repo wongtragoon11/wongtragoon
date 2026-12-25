@@ -64,10 +64,10 @@
   "tools/tests-r209/build312/snd/r_jgswb_2.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r312/t_gear312.js",
-  "tools/tests-r209/r294/t_jademw294.js"
+  "tools/tests-r209/r294/t_jademw294.js",
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798178712002,
+ "t": 1798178941597,
  "branch": "round312",
- "sha": "1e1c52e15f29"
+ "sha": "2ce30d52c319"
 }
