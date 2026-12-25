@@ -126,7 +126,7 @@
 | 001140 | game-data.js | 736 | 4K | วิชาใหม่ทุกขั้น (สร้างด้วย sk7 ต้นฉบับ) + คำอธิบายวิชาทุกวิชา (SKD) หลักสมดุล: ขั้นส… / R12SK sk12 |
 | 001150 | game-data.js | 791 | 8K | คำอธิบายวิชาทุกวิชา (ตัวเลขพลัง ระยะ ปราณ คูลดาวน์ มาจาก skInfo อัตโนมัติ ที่นี่บอกล… / Object.assign(SKD) |
 | 001160 | item-economy-system.js | 411 | 12K | PATCH 9 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ร้านแยกตามระดับขั้นใหญ่ + จ่ายด้วยหินวิญญาณหลาย… / MAJOR itemTier,skillTier ST9 fmt9 priceTxt |
-| 001170 | ui-manager.js | 595 | 20K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
+| 001170 | ui-manager.js | 595 | 21K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
 | 001180 | world-system.js | 275 | 4K | PATCH 11 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) เขตปลอดภัยหน้าประตูแผนที่ จุดมาถึงของวงเวทย์เค… / ARR9 ARR_IMM,ARR_HOME,EYE_IMM,EYE_HOME nearB9 EYC9,ARC9 |
 | 001190 | ui-manager.js | 758 | 1K | TIPS.push() NEWS.push() |
 | 001200 | audio-engine.js | 67 | 690K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
