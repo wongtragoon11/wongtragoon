@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เพิ่มระบบเพื่อน ส่องกล้องดูเพื่อน เมนูตั้งค่าแบ่งหมวด และของใหม่ในร้านหยก">
-<meta name="ipo-build" content="1798183478443">
+<meta name="ipo-build" content="1798184134536">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -235,7 +235,80 @@ const zTest=n=>{let b=0;const R=k=>Math.floor(Math.random()*k);for(let i=0;i<n;i
 const arenaZone=()=>Z.find(z=>z.id==='bd_arena')||null;
 const inArenaAt=(x,y)=>{try{const a=arenaZone();return !!a&&zoneAt(x,y)===a}catch(e){return false}};
 const inArena=()=>inArenaAt(S.x,S.y);
-const mhp=()=>Math.round((R[S.step][1]+(typeof slSum==='function'?slSum('h'):0))*sectB('hp')),/* รอบ 164: + เลือดของวิญญาณที่ฝัง */mqi=()=>Math.round(R[S.step][2]*sectB('qi')),atk=()=>Math.round((R[S.step][0]+gearAtk()+fdB('atk'))*sectB('atk')*palB(.08));
+/* รอบ 317 (ส่วนที่ 2 ของรอบ 304 กฎเหล็กข้อ 36): เลือดของผู้เล่นใหญ่ขึ้นตามขั้น ตัวเลขที่โดนตีจึงใหญ่เท่าพลังโจมตี (เดิมเอาตัวหารนี้ไปหารความเสียหาย เลขที่เข้าจึงเล็กกว่าโจมตีราว 40 เท่า) ผลแพ้ชนะเท่าเดิม
+   hpU(ขั้น) = ตัวคูณเลือด (ช่องแรกของตาราง PWT304)   mhp0() = เลือดสูงสุดก่อนคูณ ใช้กับพลังรวม POW123 และการเทียบกับตารางขั้นเท่านั้น   mhp() = เลือดสูงสุดจริง หน่วยเดียวกับ S.hp
+   ทุกอย่างที่ลดหรือเพิ่มเลือดผู้เล่นเป็นตัวเลขตรง ไม่ใช่ส่วนของ mhp() ต้องคูณ hpU() (อสูรทั่วไป ผู้คนที่ประลอง ลูกหลงทัณฑ์ ยา) สูตรกลาง PW304.hit คืนค่าหน่วยใหม่อยู่แล้ว ห้ามคูณซ้ำ
+   ตารางอยู่ต้นไฟล์เพราะ mhp ถูกเรียกตั้งแต่เปิดเกม สร้างด้วย node --no-warnings tools/power-tables.js ห้ามแก้ด้วยมือ คำอธิบายช่องอยู่ที่ส่วน 003020 */
+/*PW304-TABLE-BEGIN*/const PWT304=[
+[1.998,63,25911,32970,14.28],
+[2.775,100,26245,33596,14.28],
+[3.2111,137,28338,37603,14.28],
+[3.4965,175,44580,81257,14.28],
+[3.6327,250,54486,105880,14.28],
+[3.7296,294,56049,113893,14.28],
+[3.7962,338,65537,129084,14.96],
+[3.8423,382,65537,147364,14.96],
+[3.8423,426,81918,181627,14.96],
+[3.8423,471,81918,184966,14.96],
+[3.8423,515,123045,372510,14.96],
+[3.8423,583,123045,382179,14.96],
+[3.8528,666,145824,394649,15.64],
+[4.0772,775,197906,502358,15.64],
+[4.4019,1028,287992,641016,15.64],
+[4.6602,1154,287992,775879,15.64],
+[4.9651,1286,287992,791963,15.64],
+[5.2829,1425,287992,809674,15.64],
+[5.6009,1581,297115,829011,16.32],
+[5.9462,1733,297115,851149,16.32],
+[6.1392,2128,437916,6467077,16.32],
+[6.5171,2339,437916,6717890,16.32],
+[6.9173,2577,445720,7495713,16.32],
+[7.3417,3120,520502,9295074,16.32],
+[8.2584,4253,764196,13810882,17],
+[8.8035,4675,764196,14330063,17],
+[9.3831,5123,764196,15812479,17],
+[10.001,5644,775868,17207270,17],
+[10.661,6415,836897,21316175,17],
+[11.362,6989,836897,22173842,17],
+[11.447,9331,1183787,222667927,17.68],
+[12.167,10220,1183787,230179632,17.68],
+[12.932,11168,1183787,238813073,20.28],
+[13.745,12615,1194267,369107275,20.28],
+[15.961,17863,1608883,507664737,20.28],
+[17.028,19549,1608883,520773562,20.28],
+[18.165,21352,1608883,633992455,21.6],
+[19.378,23277,1608883,651308077,21.6],
+[20.673,26904,1727683,705853856,25.65],
+[22.054,29291,1727683,896166349,25.65],
+[22.054,60791,3391080,9503487636,25.65],
+[22.054,60791,3391080,9889188152,40.5],
+[22.054,60791,3391080,10332493005,50.96],
+[22.054,62849,3391080,13943593904,50.96],
+[24.043,88741,4892329,24201746447,50.96],
+[24.043,88741,4892329,24874811672,50.96],
+[24.043,88741,4892329,25648400019,50.96],
+[24.043,88741,4892329,26537523620,50.96],
+[24.043,94692,5260510,36706991817,52.78],
+[24.043,94692,5260510,37881526764,52.78],
+[24.043,94692,5260510,101153744887,65.25],
+[24.043,94692,5260510,111953352648,65.25],
+[24.043,94692,5260510,124365871921,79.17],
+[24.043,94692,5260510,138632192357,79.17],
+[24.043,135310,7797831,547004282463,81.9],
+[24.043,135310,7797831,565850143128,81.9],
+[24.043,135310,7797831,587510618571,81.9],
+[24.043,135310,7797831,612406068318,97.5],
+[24.043,145612,8434880,828814957269,97.5],
+[24.043,145612,8434880,861701937118,97.5]];/*PW304-TABLE-END*/
+const hpU=st=>{const r=PWT304[Math.max(0,Math.min(PWT304.length-1,Math.floor(st==null?+S.step:+st)||0))],u=r?+r[0]:1;return u>0&&u<1e6?u:1};
+/* รอบ 313: อ่านเลขใหญ่แบบย่อ ต่ำกว่าหนึ่งล้านอ่านเต็ม (cm = ใส่จุลภาคคั่นหลัก) ตั้งแต่หนึ่งล้านเหลือสามหลักสำคัญ ปัดลง เช่น 35.2 พันล้าน 2.12 พันล้านล้าน */
+const NSU=['ล้าน','พันล้าน','ล้านล้าน','พันล้านล้าน','ล้านล้านล้าน','พันล้านล้านล้าน'],nShort=(v,cm)=>{v=Math.round(+v);if(!Number.isFinite(v))return '0';if(Math.abs(v)<1e6)return cm?v.toLocaleString('en-US'):String(v);const a=Math.abs(v);let i=0;while(i<NSU.length-1&&a>=Math.pow(10,9+3*i))i++;const q=a/Math.pow(10,6+3*i),p=q>=100?1:q>=10?10:100;return (v<0?'ลบ ':'')+Math.floor(q*p+1e-9)/p+' '+NSU[i]};
+const mhp0=()=>Math.round((R[S.step][1]+(typeof slSum==='function'?slSum('h'):0))*sectB('hp')),/* รอบ 164: + เลือดของวิญญาณที่ฝัง */mhp=()=>Math.round(mhp0()*hpU()),mqi=()=>Math.round(R[S.step][2]*sectB('qi')),atk=()=>Math.round((R[S.step][0]+gearAtk()+fdB('atk'))*sectB('atk')*palB(.08));
+/* เลือดตอนนี้ (hpN) และเลือดสูงสุด (hpX) แบบอ่านย่อ ใช้ในทุกข้อความที่บอกเลือดผู้เล่น */
+const hpN=()=>nShort(Math.floor(S.hp)),hpX=()=>nShort(mhp());
+/* เซฟก่อนรอบ 317 เก็บเลือดหน่วยเดิม คูณครั้งเดียวตอนโหลด S.hq = สำเนาของ S.hp ที่ตามกันเสมอ เซฟที่ hq ไม่เท่า hp หรือไม่มี hq คือเซฟที่เกมรุ่นเก่าเขียน (เปิดสองเครื่องคนละรุ่นก็ไม่คูณซ้ำและไม่ขาด) */
+const HPS317=PV9.__HPS317={cv:0,un:hpU(),err:0};
+try{if(typeof S.hp==='number'&&isFinite(S.hp)&&S.hq!==S.hp){S.hp*=HPS317.un;HPS317.cv=1}delete S.hq;Object.defineProperty(S,'hq',{enumerable:true,configurable:true,get:()=>S.hp,set(){}})}catch(e){HPS317.err++}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 /* CHK = รายชื่อตัวตรวจเบื้องหลัง (กฎเหล็กหมวด 1) ทุกระบบเพิ่มตัวตรวจของตัวเองด้วย CHK.push(()=>[ข้อความปัญหา]) ถ้าปกติให้คืนรายการว่าง
    ตัวหมุนตรวจ bgRound (ส่วนตัวตรวจเบื้องหลัง) เรียกทีละชุดทุก 4 วินาที กด Shift+F8 ฟังรายงาน
@@ -454,7 +527,10 @@ const dvlOk=e=>!!e&&typeof e.m==='string'&&Number.isFinite(e.t)&&Number.isIntege
 const dvlSave=()=>{if(DVL.sv)return;DVL.sv=setTimeout(()=>{DVL.sv=0;try{localStorage.setItem(DVK,JSON.stringify({L:DVL.L,rd:DVL.rd}))}catch(e){}},1500)};
 function devNote(m){try{m=String(m).replace(/^\[ผู้พัฒนา\] /,'').trim().slice(0,300);if(!m)return true;const L=DVL.L,i=L.findIndex(e=>e.m===m),n=i<0?1:L[i].n+1;if(i>=0)L.splice(i,1);L.push({t:Date.now(),m,n});if(L.length>120)L.splice(0,L.length-120);DVL.n++;dvlSave()}catch(e){DVL.bad++}return true}
 const devHush=(t,sys)=>!!sys&&typeof t==='string'&&DVA.test(t)&&devNote(t);
-function say(t,sys,nh){if(devHush(t,sys))return;try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
+/* รอบ 317: ข้อความสู้ผู้เล่นและเพื่อนรักษาสร้างในไฟล์หวงห้ามด้วยเลขเต็มทุกหลัก ย่อเลขที่นี่ที่เดียวก่อนอ่าน ลงบันทึก และลงประวัติ เฉพาะสี่รูปนี้ (โดนตี ผลที่เราตี เลขล้วน เพื่อนรักษา) ข้อความอื่นไม่แตะ */
+const numSay=t=>{if(typeof t!=='string'||!/\d{7}|\d,\d{3},\d{3}/.test(t))return t;const f=v=>nShort(+String(v).replace(/,/g,''));if(/^\d{7,}$/.test(t))return f(t);
+ return t.replace(/( โจมตีเจ้า )(\d+)( เหลือ )(\d+)( จาก )(\d+)/,(m,a,b,c,d,e,g)=>a+f(b)+c+f(d)+e+f(g)).replace(/ (\d{7,})( เลือดเหลือ \d+ เปอร์เซ็นต์)/,(m,a,b)=>' '+f(a)+b).replace(/(ใช้วิชารักษาให้เจ้า ฟื้นเลือด )([\d,]+)/,(m,a,b)=>a+f(b))};
+function say(t,sys,nh){if(devHush(t,sys))return;t=numSay(t);try{sayCue(t,sys)}catch(e){}let ag=false;try{ag=sayAgg(t,sys)}catch(e){}if(ag)return;return sayRaw(t,sys,nh)}
 function sayRaw(t,sys,nh){if(!sys&&t===lastSay&&Date.now()-lastSayT<1500)return;lastSay=t;lastSayT=Date.now();setTimeout(renderMob,0);const _n=Date.now();_sayW=_sayW.filter(x=>_n-x<1000);_sayW.push(_n);const L=$('log');if(sys||_sayW.length<=6||PV9.__NOTTS){const d=document.createElement('div');d.textContent=t;L.appendChild(d);while(L.children.length>60)L.removeChild(L.firstChild);L.scrollTop=L.scrollHeight}
  if(nh!==1&&histKeep(t))histPush(t,0,nh===2?[0]:null);
  if(tts&&window.speechSynthesis&&!PV9.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.speak(u)}}
@@ -553,7 +629,7 @@ CHK.push(()=>{const o=[];
 CHK.push(()=>{const o=[];try{if(ZIX.err>3)o.push('ตารางหาแผนที่: สร้างไม่ได้ '+ZIX.err+' ครั้ง ใช้วิธีเดิมแทน');const b=zTest(24);if(b){ZIX.bad++;o.push('ตารางหาแผนที่: คำตอบไม่ตรงกับการไล่ทีละแผนที่')}}catch(e){o.push('ตารางหาแผนที่: ตัวตรวจพัง '+e.message)}return o});
 (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(ZIX.err>3||zTest(24)){ZIX.ok=0;ZIX.s=-1;ZIX.err=0;fx.push(['zix291','สร้างตารางหาแผนที่ใหม่แล้ว'])}}catch(e){ZIX.ok=0;ZIX.s=-1}});
 (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{zBuild();if(zTest(200))is.push('ตารางหาแผนที่: คำตอบไม่ตรงกับการไล่ทีละแผนที่')}catch(e){is.push('ตารางหาแผนที่: สร้างไม่ได้ '+e.message)}finally{ZIX.ok=0;ZIX.s=-1}});
-function render(){altFix();const z=zoneAt(S.x,S.y);$('stat').textContent=(mode==='play'?'':'[เปิดเมนู '+((mode==='menu'||mode==='slot')&&mn?mn.t:mode)+' กด Esc เพื่อปิด] ')+realmName(S.step)+' | HP '+Math.floor(S.hp)+'/'+mhp()+' | ปราณ '+Math.floor(S.qi)+'/'+mqi()+' | แต้ม '+Math.floor(S.exp)+'/'+R[S.step][3]+' | พิกัด '+locTxt(S.x,S.y,1)+' | หัน'+DN[S.f]+' | '+(z?z.n:'')+(S.med?' | นั่งสมาธิ':'')+(S.alt>0?' | ปีนเขาชั้น '+S.alt:'')+(S.fl?' | ขี่กระบี่เหาะ':'')+(CAST.on?' | รวมพลัง':'')+(S.fear>Date.now()?' | หวาดกลัว':'')+(auto?' | ออโต้':'')}
+function render(){altFix();const z=zoneAt(S.x,S.y);$('stat').textContent=(mode==='play'?'':'[เปิดเมนู '+((mode==='menu'||mode==='slot')&&mn?mn.t:mode)+' กด Esc เพื่อปิด] ')+realmName(S.step)+' | HP '+hpN()+'/'+hpX()+' | ปราณ '+Math.floor(S.qi)+'/'+mqi()+' | แต้ม '+Math.floor(S.exp)+'/'+R[S.step][3]+' | พิกัด '+locTxt(S.x,S.y,1)+' | หัน'+DN[S.f]+' | '+(z?z.n:'')+(S.med?' | นั่งสมาธิ':'')+(S.alt>0?' | ปีนเขาชั้น '+S.alt:'')+(S.fl?' | ขี่กระบี่เหาะ':'')+(CAST.on?' | รวมพลัง':'')+(S.fear>Date.now()?' | หวาดกลัว':'')+(auto?' | ออโต้':'')}
 /* บันทึกเซฟ (รอบที่ 8): ตรวจผลการเขียนจริง ล้มเหลวติดกัน 3 ครั้งแจ้งผู้เล่นและบันทึกบั๊ก พื้นที่เต็มจะล้างเซฟสำรองอัตโนมัติแล้วเขียนซ้ำ 1 ครั้ง และสำรองอัตโนมัติทุก 20 นาที เก็บ 5 ชุดล่าสุดต่อบัญชี (คีย์ ipo_bak2|บัญชี|เวลา|a หรือ m) ใช้ร่วมกับเมนูกู้คืนในเมนูผู้พัฒนา */
 function saveWarn(){if(SAVEH.fail<3||Date.now()-SAVEH.warnT<90000)return;SAVEH.warnT=Date.now();try{bugLog('บันทึกเซฟ','เขียนเซฟในเครื่องล้มเหลวติดกัน '+SAVEH.fail+' ครั้ง '+SAVEH.err)}catch(e){}try{say('เตือน บันทึกเซฟในเครื่องไม่สำเร็จ '+SAVEH.fail+' ครั้ง พื้นที่เก็บข้อมูลอาจเต็ม',1)}catch(e){}}
 function saveWrite(K,js){try{localStorage.setItem(K,js);return true}catch(e){SAVEH.err=String((e&&e.name)||e).slice(0,40)}
@@ -744,6 +820,8 @@ function trDark(){try{
 function tribHit(f,guard){const sh=(buff&&Date.now()<buff)?.5:1,ar=100/(100+defn()/3),g=1-Math.max(0,Math.min(TR_FIGHT_CAP,+guard||0));let rm=1;try{const z=zoneAt(S.x,S.y);if(z&&PV9.__HMROOM&&PV9.__HMROOM(z.id)==='trib')rm=.7}catch(e){}/* รอบ 131: ห้องทะลวงขั้นคฤหาสน์เซียน -30% */const pe=TB.pearl?.6:1;/* รอบ 158 ไข่มุกหลบอัสนี -40% */return{dm:Math.max(1,Math.round(mhp()*f*sh*ar*g*rm*pe)),sh,g,rm,pe}}
 /* ผลของสายฟ้าลูกหลง 1 สาย ต่ออสูรและผู้เล่นคนนี้ (own = ทัณฑ์ของตัวเอง ไม่ทำร้ายตัวเอง)
    ev = {x,y,r,f,mh,n,k} จุดกลาง รัศมี ความแรง เลือดสูงสุดของผู้รับทัณฑ์ ชื่อ ชนิดทัณฑ์ (ค่าจากคนอื่นต้องตรวจขอบเขตก่อนเข้าฟังก์ชันนี้) */
+/* รอบ 317: เลือดก่อนคูณของผู้รับทัณฑ์ที่ประกาศมา (เพดาน 4e8 ของกฎฐานข้อมูล ชนเพดานแล้วใช้เลือดของคนอัปครบขั้นนั้นแทน) k = ชื่อทัณฑ์ */
+const trMh0=ev=>{const v=+ev.mh||1000;try{const q=Object.keys(TRIB).find(k=>TRIB[k]===ev.k||TRIB[k].n===ev.k);if(q==null)return v;const u=hpU(+q);return v>=4e8?Math.min(4e8,Math.max(v/u,+PV9.__BC125.ref(+q).hp||0)):v/u}catch(e){return v}};
 function tribApply(ev,own){
  let km=0,kb=0,hurt=0,died=0;const dd=[];
  try{MS.forEach(m=>{if(m.dead||!(m.hp>0)||!MD[m.k])return;if(Math.hypot(m.x-ev.x,m.y-ev.y)>ev.r)return;
@@ -755,9 +833,9 @@ function tribApply(ev,own){
   const d=Math.hypot(S.x-ev.x,S.y-ev.y);
   if(d<=ev.r&&!safeXY(S.x,S.y)){
    const kf=TR_STRAY[0]-(TR_STRAY[0]-TR_STRAY[1])*Math.min(1,d/ev.r),sh=(buff&&Date.now()<buff)?.5:1,ar=100/(100+defn()/3);
-   const dm=Math.max(1,Math.round((+ev.mh||1000)*ev.f*kf*sh*ar));hurt=dm;trFlash();
+   const dm=Math.max(1,Math.round(trMh0(ev)*ev.f*kf*sh*ar*hpU()));hurt=dm;trFlash();
    if(dm>=S.hp){died=1;die('ร่างระเบิดตายเพราะสายฟ้าลูกหลงจากทัณฑ์สายฟ้าของ '+ev.n)}
-   else{S.hp-=dm;tribSay('สายฟ้าลูกหลงจากทัณฑ์ของ '+ev.n+' ฟาดโดนเจ้า เสียเลือด '+dm+' เลือดเหลือ '+Math.floor(S.hp)+' จาก '+mhp()+' รีบหนีออกจากรัศมี')}}}
+   else{S.hp-=dm;tribSay('สายฟ้าลูกหลงจากทัณฑ์ของ '+ev.n+' ฟาดโดนเจ้า เสียเลือด '+nShort(dm)+' เลือดเหลือ '+hpN()+' จาก '+hpX()+' รีบหนีออกจากรัศมี')}}}
  return{km,kb,hurt,died}}
 /* ถามยืนยันก่อนรับทัณฑ์ (ตรวจเงื่อนไขทั้งหมดก่อน) */
 function tribAsk(T){
@@ -768,7 +846,7 @@ function tribAsk(T){
  if(z.inn)return say('รับทัณฑ์สายฟ้าในอาคารไม่ได้ ออกไปที่โล่งแจ้งก่อน');
  if(z.safe||noFightAt())return say('รับทัณฑ์สายฟ้าในเขตปลอดภัยไม่ได้ ออกไปที่โล่งก่อน');
  if(S.fl||S.alt>0)return say('ต้องยืนบนพื้นก่อนรับทัณฑ์สายฟ้า ลงจากฟ้าหรือปีนลงมาก่อน');
- if(S.hp<mhp()*.9)return say('เลือดต้องถึง 90 เปอร์เซ็นต์ก่อน ตอนนี้ '+Math.floor(S.hp)+' จาก '+mhp());
+ if(S.hp<mhp()*.9)return say('เลือดต้องถึง 90 เปอร์เซ็นต์ก่อน ตอนนี้ '+hpN()+' จาก '+hpX());
  if(MS.some(m=>!m.dead&&m.k!=='rab'&&dist(S,m)<=15))return say('มีอสูรใกล้เกินไป ต้องห่างอย่างน้อย 15 ก้าว');
  const from=S.step,w=S.wpn&&I[S.wpn],a=S.arm&&I[S.arm];
  conf(T.n+' ฟาดลงมา '+T.b+' สาย สายละราว '+Math.round(T.lo*100)+' ถึง '+Math.round(T.hi*100)+' เปอร์เซ็นต์ของเลือดสูงสุดถ้าไม่ป้องกัน สายท้ายแรงที่สุด '
@@ -843,7 +921,7 @@ function tribStrike(){
  const st=tribApply({x:TB.x,y:TB.y,r:T.r,f,mh:mhp(),n:S.pname||'ผู้ฝึกตน',k:T.n},true);TB.sk+=st.km;
  try{if(TB.net&&HOOK.tribPub)HOOK.tribPub('strike',{f,i})}catch(e){}
  if(S.hp<=0){tribEnd('fail');return}
- tribSay('สายฟ้าสายที่ '+(i+1)+' จาก '+n+' ฟาดลงมา เสียเลือด '+h.dm+(h.sh<1?' โล่ปราณช่วยลดไปครึ่งหนึ่ง':'')+(TB.guard>0?' ที่สู้ไว้ลดไป '+Math.round(TB.guard*100)+' เปอร์เซ็นต์':'')+gear+' เลือดเหลือ '+Math.floor(S.hp)+' จาก '+mhp()+(st.km?' อสูรรอบตัวตาย '+st.km+' ตัว':'')+(S.hp<mhp()*.35&&i+1<n?' อันตราย เลือดเหลือน้อย รีบกินโอสถฟื้นเลือด':'')+(i+1<n?' สายที่ '+(i+2)+' ฟาดในอีก '+Math.round(TR_GAP/1000)+' วินาที ใช้วิชาโจมตีสู้ลดความแรงได้':''));
+ tribSay('สายฟ้าสายที่ '+(i+1)+' จาก '+n+' ฟาดลงมา เสียเลือด '+nShort(h.dm)+(h.sh<1?' โล่ปราณช่วยลดไปครึ่งหนึ่ง':'')+(TB.guard>0?' ที่สู้ไว้ลดไป '+Math.round(TB.guard*100)+' เปอร์เซ็นต์':'')+gear+' เลือดเหลือ '+hpN()+' จาก '+hpX()+(st.km?' อสูรรอบตัวตาย '+st.km+' ตัว':'')+(S.hp<mhp()*.35&&i+1<n?' อันตราย เลือดเหลือน้อย รีบกินโอสถฟื้นเลือด':'')+(i+1<n?' สายที่ '+(i+2)+' ฟาดในอีก '+Math.round(TR_GAP/1000)+' วินาที ใช้วิชาโจมตีสู้ลดความแรงได้':''));
  TB.ph='after';TB.t1=Date.now()+TR_GAP;TB.guard=0}
 /* จบทัณฑ์: ok = ผ่าน, fail = ล้มเหลว, cancel = ยกเลิกช่วงเตรียมตัว (ไม่เสียแต้ม แต่รอ 30 นาที), abort = ยกเลิกเพราะระบบขัดข้อง (ไม่ลงโทษผู้เล่น) */
 function tribEnd(kind,why){
@@ -915,6 +993,12 @@ function remN(id,n,w){const s=S.inv.find(a=>a.id===id);n=Math.floor(Number(n));i
    Enter = ใช้หรือกิน (ของกินที่มีหลายชิ้นเปิดหน้าต่างเลือกจำนวน) / Delete = ทิ้ง (ถามจำนวนแล้วยืนยัน) / หินวิญญาณทุกระดับดูดซับทีละหลายก้อนได้ ===== */
 const QTY={buf:'',bi:-1,open:false,t:0,back:null};/* buf ตัวเลขที่พิมพ์ bi ตำแหน่งที่เลือกตอนพิมพ์ back ของที่เลือกในกระเป๋าก่อนเปิดหน้าต่างเลือกจำนวน */
 const CONS=d=>!!d&&(d.u==='hp'||d.u==='qi'||d.u==='xp');/* ของกินได้ ใช้ทีละหลายชิ้นได้ */
+/* รอบ 317: ยาและอาหารฟื้นเลือดตามขั้นของผู้กิน (d.v ในตารางเป็นหน่วยก่อนคูณ) เลือดสูงสุดใหญ่ขึ้นตามขั้นด้วยตัวคูณเดียวกัน กินหนึ่งเม็ดจึงฟื้นเป็นส่วนของเลือดสูงสุดเท่าเดิม ปัดเหลือสามหลักให้ฟังง่าย
+   hpNames เขียนตัวเลขในชื่อยา (ฟื้นเลือด N) ให้ตรงกับที่เจ้าได้จริง ทำใหม่เองเมื่อขั้นเปลี่ยน ตัวตรวจชื่อ NM288 ใช้ค่าเดียวกัน */
+const hpv=d=>{const v=(+(d&&d.v)||0)*hpU();return v>0&&Number.isFinite(v)?Math.max(1,Math.round(+v.toPrecision(3))):1};
+const HPNR=/(ฟื้นเลือด \+?)(\d[\d,.]*(?: (?:พัน)?(?:ล้าน)+)?)/,HPN317=PV9.__HPN317={u:0,n:0,err:0};
+const hpName=d=>String(d&&d.n||'').replace(HPNR,(m,a)=>a+nShort(hpv(d),1));
+function hpNames(){try{Object.keys(I).forEach(id=>{const d=I[id];if(!d||d.u!=='hp')return;const n=hpName(d);if(n!==d.n){d.n=n;HPN317.n++}});HPN317.u=hpU()}catch(e){HPN317.err++}}
 const shortN=id=>String((I[id]&&I[id].n)||id).replace(/ \(.*\)$/,'');
 const unitOf=id=>/^pill_/.test(id)?'เม็ด':'ชิ้น';
 const verbOf=id=>id==='dew'?'ดื่ม':'กิน';
@@ -982,16 +1066,16 @@ function useAsk(id){const s=S.inv.find(a=>a.id===id),d=I[id];if(!s||!d)return sa
  if(!CONS(d)||s.q<2){useItem(id);if((mode==='menu'&&mn&&!mn.bag&&mn.t!=='กระเป๋า')||mode==='input'||mode==='confirm')return;return invMenu(id)}/* รอบ 225: หน้ากระเป๋าทุกหน้ามีธง mn.bag *//* รอบที่ 22: ของที่เปิดเมนูของตัวเอง (เรือเหาะ ตราสำนัก บัตร) ห้ามเปิดกระเป๋าทับ เดิมกด Enter ที่เรือเหาะแล้วเมนูวางเรือโดนกระเป๋าทับทันที วางเรือไม่ได้ */
  if(!lvOk(id))return;const nm=shortN(id),u=unitOf(id),v=verbOf(id),ex=[];
  if(d.u==='hp'||d.u==='qi'){const H=d.u==='hp',cur=H?S.hp:S.qi,mx=H?mhp():mqi(),w=H?'เลือด':'ลมปราณ';if(!(cur<mx))return say(w+'เต็มอยู่แล้ว ไม่ต้อง'+v+nm);
-  const need=Math.ceil((mx-cur)/d.v);if(need>=2&&need<s.q)ex.push({n:need,t:'จน'+w+'เต็ม '+need})}
+  const need=Math.ceil((mx-cur)/(H?hpv(d):d.v));if(need>=2&&need<s.q)ex.push({n:need,t:'จน'+w+'เต็ม '+need})}
  qtyMenu(v+nm+' กี่'+u+' มี '+s.q+' '+u+' กดตัวเลขใส่จำนวนได้',s.q,u,ex,n=>{consumeN(id,n);invMenu(id)})}
 /* กินทีละ n ชิ้น: ยาฟื้นเลือดหรือลมปราณหยุดเองเมื่อเต็ม ชิ้นที่เหลือไม่เสีย คืนกระเป๋า / ของเพิ่มแต้มฝึกฝนได้แต้มครบทุกชิ้น (แต้มเกินขั้นเก็บไว้ใช้ทะลวงขั้นถัดไป) */
 function consumeN(id,n){const d=I[id],s=S.inv.find(a=>a.id===id);if(!d||!s)return say('ไม่มีของชิ้นนี้แล้ว'),0;if(!CONS(d))return useItem(id),0;if(!(S.hp>0))return say('ตอนนี้ใช้ของไม่ได้'),0;if(!lvOk(id))return 0;
  n=Math.min(Math.floor(Number(n)),s.q);if(!(n>=1))return say('ยกเลิก จำนวนไม่ถูกต้อง'),0;const nm=shortN(id),u=unitOf(id),v=verbOf(id);
  if(d.u==='xp'){const g=d.v*n;xpg('eatx,'+id+','+n,()=>{S.exp+=g});remN(id,n,'use,'+id+','+n);say('ดูดซับ '+nm+' '+n+' '+u+' ได้แต้มฝึกฝน '+g.toLocaleString('en-US'));sfx('levelup');return n}
- const H=d.u==='hp',mx=H?mhp():mqi(),w=H?'เลือด':'ลมปราณ';let used=0;
- for(let i=0;i<n;i++){const cur=H?S.hp:S.qi;if(!(cur<mx))break;const nv=Math.min(mx,cur+d.v);if(H)S.hp=nv;else S.qi=nv;used++}
+ const H=d.u==='hp',mx=H?mhp():mqi(),w=H?'เลือด':'ลมปราณ',dv=H?hpv(d):d.v;let used=0;
+ for(let i=0;i<n;i++){const cur=H?S.hp:S.qi;if(!(cur<mx))break;const nv=Math.min(mx,cur+dv);if(H)S.hp=nv;else S.qi=nv;used++}
  if(!used){say(w+'เต็มอยู่แล้ว ไม่ต้อง'+v+nm);return 0}remN(id,used,'use,'+id+','+used);
- say(v+nm+' '+used+' '+u+' '+w+' '+Math.floor(H?S.hp:S.qi)+' จาก '+mx+(used<n?' เต็มแล้ว เหลือ '+(n-used)+' '+u:''));return used}
+ say(v+nm+' '+used+' '+u+' '+w+' '+nShort(Math.floor(H?S.hp:S.qi))+' จาก '+nShort(mx)+(used<n?' เต็มแล้ว เหลือ '+(n-used)+' '+u:''));return used}
 /* ใช้ของ 1 ชิ้น (ยุบตัวห่อเกราะและวัตถุดิบเข้าแล้ว) ของกินส่งต่อ consumeN ข้อความขึ้นต้น กินโอสถ / กิน / ดื่ม / ดูดซับ ให้เสียงจริงตรงกับของ */
 function useItem(id){const d=I[id];if(!d){bugLog('กระเป๋า','ใช้ของที่ไม่มีอยู่จริง '+id);return say('ไม่มีของชิ้นนี้')}if(!S.inv.some(a=>a.id===id))return say('ไม่มี'+shortN(id)+'ในกระเป๋าแล้ว');
  if(d.u==='m')return say(d.n+': '+(IDESC[id]||MUSE[id]||'วัตถุดิบ'));
@@ -1290,7 +1374,7 @@ function useSlot(i,quiet){
   try{if(PV9.__FOHEAL)ex=ex.concat(PV9.__FOHEAL(fr))}catch(e){}try{if(PV9.__PETHEAL){const t=PV9.__PETHEAL(fr);if(t)ex.push(t)}}catch(e){}let al=[];try{if(HOOK.allyHeal)al=HOOK.allyHeal(fr)}catch(e){}
   if(!self&&!ex.length&&!al.length){if(!quiet)say('เลือดเต็มอยู่แล้ว ไม่มีใครข้างกายบาดเจ็บ');return 0}
   S.qi-=cost;cd[id]=now+k.cd*1000;const h=Math.round(mhp()*k.heal);const b=S.hp;S.hp=Math.min(mhp(),S.hp+h);
-  say(k.n+(self?' ฟื้นเลือด '+Math.round(S.hp-b)+' เหลือ '+Math.floor(S.hp)+' จาก '+mhp():' เลือดเต็มอยู่แล้ว')+(ex.length?' รักษา '+ex.join(' '):'')+(al.length?' รักษาเพื่อน '+al.join(' '):''));skFx('cast',id,k);return 1}
+  say(k.n+(self?' ฟื้นเลือด '+nShort(S.hp-b)+' เหลือ '+Math.round(100*S.hp/mhp())+'%':' เลือดเต็มอยู่แล้ว')+(ex.length?' รักษา '+ex.join(' '):'')+(al.length?' รักษาเพื่อน '+al.join(' '):''));skFx('cast',id,k);return 1}
  if(k.buff){S.qi-=cost;cd[id]=now+k.cd*1000;const dur=k.dur||10;buff=Math.max(buff,now+dur*1000);say(k.n.replace(/ \(.*$/,'')+' ลดความเสียหาย 50% นาน '+dur+' วินาที');skFx('cast',id,k);return 1}
  if(TB.on&&TB.ph!=='prep')return tribFightGate(id,k,quiet);/* รอบที่ 7: ระหว่างทัณฑ์ วิชาโจมตีใช้สู้สายฟ้า */
  warned=0;S.med=false;
@@ -1307,8 +1391,6 @@ function useSlot(i,quiet){
 const dmgMode=()=>S.dmgN===0||S.dmgN===2?S.dmgN:1;
 const DMGM=['แบบเดิม บอกชื่อวิชา เป้า ความเสียหาย และเลือดที่เหลือ','ตัวเลขล้วน อ่านแค่ตัวเลขความเสียหาย','ปิด ไม่อ่านความเสียหายที่เจ้าตี'];
 const DMGN={n:0,err:0,last:''};
-/* รอบ 313: อ่านเลขใหญ่แบบย่อ ต่ำกว่าหนึ่งล้านอ่านเต็ม (cm = ใส่จุลภาคคั่นหลัก) ตั้งแต่หนึ่งล้านเหลือสามหลักสำคัญ ปัดลง เช่น 35.2 พันล้าน 2.12 พันล้านล้าน */
-const NSU=['ล้าน','พันล้าน','ล้านล้าน','พันล้านล้าน','ล้านล้านล้าน','พันล้านล้านล้าน'],nShort=(v,cm)=>{v=Math.round(+v);if(!Number.isFinite(v))return '0';if(Math.abs(v)<1e6)return cm?v.toLocaleString('en-US'):String(v);const a=Math.abs(v);let i=0;while(i<NSU.length-1&&a>=Math.pow(10,9+3*i))i++;const q=a/Math.pow(10,6+3*i),p=q>=100?1:q>=10?10:100;return (v<0?'ลบ ':'')+Math.floor(q*p+1e-9)/p+' '+NSU[i]};
 function dmgSay(d,full,q){try{const m=dmgMode();if(m===2)return;if(m===1&&!(q&&auto)){const v=Math.round(+d);if(!Number.isFinite(v)||v<0){DMGN.err++;DMGN.last=String(d);return}DMGN.n++;const s=nShort(v);try{PV9.__LOGSWAP161&&PV9.__LOGSWAP161(s,full)}catch(e){}PV9.__UIN124=performance.now()+60;return say(s,1,1)}return say(full)}catch(e){DMGN.err++;DMGN.last=String(e&&e.message||e)}}
 const ATKCD=120;/* รอบที่ 51: วิชาโจมตีไม่มีเวลารอ */
 function strike(id,k,quiet){const now=Date.now(),z=zoneAt(S.x,S.y);if(!z||!k)return 0;const cost=qiCost(k);
@@ -1397,7 +1479,7 @@ enter(){if(PEND){const p=PEND;PEND=null;PASS=1;try{move(p.f)}finally{PASS=0}retu
 del(){try{if(PV9.__CHATACT262&&PV9.__CHATACT262())return}catch(e){}/* รอบ 262: เพิ่งอ่านแชทด้วยปุ่มวงเล็บเหลี่ยม กด Delete เลือกสิ่งที่จะทำกับข้อความนั้น (ตอบกลับ) */say('Delete ใช้ในกระเป๋าหรือหลังอ่านแชท')},
 auto(){if(auto){auto=false;return say('ปิดการใช้ทักษะอัตโนมัติ')}if(lastSlot<0)return say('กดทักษะเลข 1 ถึง 0 ก่อน แล้วค่อยกด Space');auto=true;warned=0;say('เปิดการใช้ทักษะอัตโนมัติ ช่อง '+(lastSlot+1))},
 skills(){menu('ทักษะ',S.known.map(k=>({t:SK[k].n+(S.slots.includes(k)?' ติดตั้งช่อง '+(S.slots.indexOf(k)+1):''),k})),{ent:x=>{mode='slot';mn.pick=x.k;say('ติดตั้ง '+SK[x.k].n+' ที่ปุ่มหมายเลขใด 1 ถึง 0')}})},
-hp(){const n=Date.now();say('พลังชีวิต '+Math.floor(S.hp)+' จาก '+mhp()+' ลมปราณ '+Math.floor(S.qi)+' จาก '+mqi()+(S.fear>n?' หวาดกลัวอีก '+Math.ceil((S.fear-n)/1000)+' วินาที':'')+(S.poison&&S.poison.until>n?' ติดพิษอีก '+Math.ceil((S.poison.until-n)/1000)+' วินาที':'')+(CAST.on?' กำลังรวมพลัง':''))},
+hp(){const n=Date.now();say('พลังชีวิต '+hpN()+' จาก '+hpX()+' ลมปราณ '+nShort(Math.floor(S.qi))+' จาก '+nShort(mqi())+(S.fear>n?' หวาดกลัวอีก '+Math.ceil((S.fear-n)/1000)+' วินาที':'')+(S.poison&&S.poison.until>n?' ติดพิษอีก '+Math.ceil((S.poison.until-n)/1000)+' วินาที':'')+(CAST.on?' กำลังรวมพลัง':''))},
 info(){const F0=v=>Math.round(+v||0).toLocaleString('en-US');let L=[];const put=f=>{try{const t=f();if(t)L.push({t:String(t)})}catch(e){}};
  try{L=cardLines(selfCard(),1)}catch(e){put(()=>String(S.pname||'')+' '+realmName(S.step))}/* รอบ 159: ปุ่ม L เปิดเมนู เลื่อนอ่านทีละบรรทัด แบบเดียวกับดูข้อมูลผู้เล่นอื่น (ยุบตัวกันพังของรอบ 76 เข้ามาแล้ว ทุกบรรทัดคิดแยกกัน บรรทัดไหนพังที่เหลือยังอ่านได้) */
  put(()=>{const r=R[S.step];return 'แต้มฝึกฝน '+F0(S.exp)+' จาก '+F0(r[3])+(S.step<stepCap()&&S.exp>=r[3]?' พอแล้ว กด B ทะลวงขั้น':S.step<stepCap()?' ขาดอีก '+F0(r[3]-S.exp):'')});
@@ -1449,7 +1531,7 @@ $('in').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e
 /* touch pad */
 [['↑','ArrowUp'],['↓','ArrowDown'],['←','ArrowLeft'],['→','ArrowRight'],['Q','KeyQ'],['W','KeyW'],['E','KeyE'],['M','KeyM'],['N','KeyN'],['A','KeyA'],['P','KeyP'],['I','KeyI'],['Enter','Enter'],['Del','Delete'],['Space','Space'],['S','KeyS'],['H','KeyH'],['L','KeyL'],['Z','KeyZ'],['B','KeyB'],['F','KeyF'],['X','KeyX'],['C','KeyC'],['G','KeyG'],['R','KeyR'],['Esc','Escape'],['F1','F1','เช็คปิงของเซิร์ฟเวอร์ F1'],['F2','F2'],['แชทโลก','Backslash'],['แชทแผนที่','Slash'],['หมวด+','Period'],['หมวด-','Comma'],['อ่านใหม่','BracketRight'],['อ่านเก่า','BracketLeft'],['1','Digit1'],['2','Digit2'],['3','Digit3'],['4','Digit4'],['5','Digit5'],['6','Digit6'],['7','Digit7'],['8','Digit8'],['9','Digit9'],['0','Digit0'],['PgUp','PageUp','ปีนขึ้นเขา Page Up'],['PgDn','PageDown','ปีนลงเขา Page Down'],['ดนตรี+','S+PageUp','เพิ่มเสียงดนตรี Shift Page Up'],['ดนตรี-','S+PageDown','ลดเสียงดนตรี Shift Page Down'],['เสียงรอบ+','S+Home','เพิ่มเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ Shift Home'],['เสียงรอบ-','S+End','ลดเสียงบรรยากาศ สัตว์ อาวุธ เอฟเฟกต์ Shift End'],['ติดตาม','S+KeyA','ติดตามอสูรที่ใกล้ที่สุด Shift A'],['F3','F3','ดนตรีและเสียงบรรยากาศ เปิดปิด F3'],['อสูร','S+KeyO','เช็คอสูร บอสก่อน Shift O'],['หาของ','S+KeyM','เมนูสมุนไพรและของที่เก็บได้ Shift M']].forEach(([l,c,al])=>{const b=document.createElement('button'),sh=c.startsWith('S+'),cc=sh?c.slice(2):c;b.tabIndex=-1;b.onmousedown=e=>e.preventDefault();b.textContent=l;b.dataset.code=c;b.setAttribute('aria-label','ปุ่ม '+(al||l));b.onclick=()=>{if(mode==='input')return;handle({code:cc,shiftKey:sh});render()};$('pad').appendChild(b)});/* ปุ่มที่ขึ้นต้น S+ = กด Shift ค้าง */
 /* ===== ticks ===== */
-setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();
+setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU())hpNames();/* รอบ 317: ขั้นเปลี่ยน เลขในชื่อยาเปลี่ยนตาม */
  S.hp=Math.min(mhp(),S.hp+mhp()*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.015:.004));/* รอบ 294 น้ำทิพย์ฟื้นฟู: ฟื้นเท่าตอนนั่งสมาธิ */qiRegen();if(S.med)medAdd183(medBase()*(1+medZB183(z))*spd,'z');
  monVoices(z);/* เสียงอสูรตามระยะได้ยินของแต่ละชนิดและทิศรอบตัว (กฎเหล็กหมวด 2) */ND.forEach(n=>{if(n.dead&&now-n.dead>60000)n.dead=0});if(S.step>lastStep)sfx('levelup');lastStep=S.step;if(buff&&now>buff){buff=0;say('เกราะปราณสลายไป')}
  /* การเดิน การไล่ การโจมตี และการเกิดใหม่ของอสูร ย้ายไปที่ระบบ AI อสูร (MAI) ส่วนรอบที่ 5 ท้ายไฟล์ */
@@ -1568,7 +1650,7 @@ A.trackNear=function(){const z=zoneAt(S.x,S.y);if(!z||z.safe)return say('ใน�
 const MOBT={m:null};const CTXG={};
 /* เลือกโอสถที่เหมาะที่สุด: เม็ดเล็กที่สุดที่เติมได้เต็ม ถ้าไม่มีเม็ดไหนเติมเต็ม ใช้เม็ดใหญ่ที่สุด (เฉพาะเม็ดที่ขั้นพลังถึงแล้ว) */
 const bestPill=u=>{let b=null;const need=u==='hp'?mhp()-S.hp:mqi()-S.qi;S.inv.forEach(a=>{const d=I[a.id];if(!d||d.u!==u||!(a.q>0)||(LV[a.id]||0)>S.step)return;
- if(!b){b=a.id;return}const bv=I[b].v||0,v=d.v||0;if((v>=need&&(bv<need||v<bv))||(bv<need&&v>bv))b=a.id});return b};
+ if(!b){b=a.id;return}const bv=u==='hp'?hpv(I[b]):I[b].v||0,v=u==='hp'?hpv(d):d.v||0;/* รอบ 317: ยาฟื้นเลือดคิดตามขั้นของผู้กิน */if((v>=need&&(bv<need||v<bv))||(bv<need&&v>bv))b=a.id});return b};
 /* รายการปุ่มตามสถานการณ์ [ข้อความ, คำสั่ง, รหัสปุ่ม, มีเสียงคลิกเมื่อขึ้นใหม่] เงื่อนไขที่เพิ่งเลิกเป็นจริงยังแสดงต่ออีก 2 วินาที (keep) */
 /* ===== รอบ 224 ตรวจแก้ (ผู้บงการแจ้ง 13 ธ.ค. 2569 ร้านในเมือง เมนูโทรศัพท์เด้งไปเด้งมา ขายของไม่ได้): ตัวเลือกคนที่จะคุยด้วย ใช้ตัวเดียวทุกที่ (ปุ่ม Enter คุย ปุ่มคุยบนมือถือ npcNear ของระบบอื่น เมนูเลือกสิ่งที่ทำตรงนี้)
    เดิมทุกที่ใช้คนแรกในตาราง W ที่อยู่ใน 2.5 ก้าว ไม่ใช่คนที่ใกล้ที่สุด ศิษย์และผู้อาวุโสที่เดินตามผู้เล่น (fo) อยู่ใกล้ตลอด แย่งที่เจ้าของร้าน พอขยับเข้าออกระยะ ปุ่มคุยบนมือถือก็สลับคนไปมา กดแล้วไปคุยกับคนที่ไม่ได้ขายของ
@@ -1824,7 +1906,7 @@ const NEWS=[/* เพิ่มประกาศใหม่: push {id:เลข
 {id:3,d:'2026-10-24',t:'ของจากอสูรเข้ากระเป๋าอัตโนมัติ เพิ่มเกราะ ระบบสร้างของ (กด Enter คุย) ผู้แลกเงิน หินวิญญาณหลายระดับ และวิชาเหาะ (X)'},
 {id:4,d:'2026-10-24',t:'กด A เช็คคนรอบตัว ไกล 39 ก้าว กด O เช็คอสูร ไกล 29 ก้าว ทุกคนมีเสียงประจำตัวและเดินชนได้ กด U อ่านคู่มือ'}];
 const TIPS=['ล่ากระต่ายที่ทุ่งกระต่ายรอบหมู่บ้านก่อน','กด Page Up ปีนเขา Page Down ปีนลง ลองที่เนินเขาหินครามหลังหมู่บ้าน','เก็บหนังสัตว์และขนไปสร้างเกราะที่ร้านช่างหนัง (กด Enter คุย)','บอสเกิดใหม่ทุก 30 นาที ตายแล้วต้องรอ','กด Z นั่งสมาธิสะสมแต้ม ตอนอยู่เขตปลอดภัย','พกโอสถสมานแผลไว้เสมอก่อนเข้าหุบเขาหมาป่า','หินวิญญาณ 100 ก้อนแลกเป็นระดับถัดไปได้ที่ผู้แลกเงิน','ขั้นสร้างรากฐานขึ้นไปเหาะได้ด้วยปุ่ม X'];
-function descOf(id,noPrice){const d=I[id],f=v=>Number(v).toLocaleString('en-US');let s='';if(d.u==='hp')s='ฟื้นเลือด '+f(d.v);else if(d.u==='qi')s='ฟื้นปราณ '+f(d.v);else if(d.u==='xp')s='เพิ่มแต้มฝึกฝน '+f(d.v);else if(d.u==='eq')s='อาวุธ โจมตี +'+f(d.atk);else if(d.u==='arm')s='เกราะ ป้องกัน +'+f(d.def);else if(d.u==='sk')s='คัมภีร์ เรียนวิชา '+SK[d.k].n;else if(d.u==='pf')s='ใช้ทะลวงขั้น 9 ไปสร้างรากฐาน';else if(d.u==='esc')s='ส่งกลับหมู่บ้านทันที';
+function descOf(id,noPrice){const d=I[id],f=v=>Number(v).toLocaleString('en-US');let s='';if(d.u==='hp')s='ฟื้นเลือด '+nShort(hpv(d),1);else if(d.u==='qi')s='ฟื้นปราณ '+f(d.v);else if(d.u==='xp')s='เพิ่มแต้มฝึกฝน '+f(d.v);else if(d.u==='eq')s='อาวุธ โจมตี +'+f(d.atk);else if(d.u==='arm')s='เกราะ ป้องกัน +'+f(d.def);else if(d.u==='sk')s='คัมภีร์ เรียนวิชา '+SK[d.k].n;else if(d.u==='pf')s='ใช้ทะลวงขั้น 9 ไปสร้างรากฐาน';else if(d.u==='esc')s='ส่งกลับหมู่บ้านทันที';
  s=s?s+(IDESC[id]?' — '+IDESC[id]:''):(IDESC[id]||MUSE[id]||'วัตถุดิบ');if(d.p&&!noPrice)s+=' ราคา '+priceTxt(d.p);if(SELLP[id])s+=' ขายได้ '+f(SELLP[id])+' เหรียญ';return s}
 const NPCDO={chief:'รับเควสต์ล่ากระต่ายและรางวัล',smith:'ซื้ออาวุธและคัมภีร์ สร้างกระบี่ (กด Enter คุย)',herb:'ซื้อน้ำยาและโอสถ สร้างน้ำยา (กด Enter คุย)',tailor:'สร้างเกราะ (กด Enter คุย)',exch:'แลกเหรียญและหินวิญญาณ ขายวัตถุดิบ'};
 const zn=id=>Z.find(z=>z.id===id).n,names=a=>a.map(k=>I[k].n).join(', ');
@@ -2134,14 +2216,14 @@ const SPF18={
  levit:(id,k,now)=>{if(S.fl)return say('บินอยู่บนฟ้าแล้ว'),false;if(altFix()>0)return say('เกาะหน้าผาอยู่ ใช้วิชาลอยตัวไม่ได้'),false;LEV18=now+k.dur*1000;snd18('levit',.9);snd18('whoosh',.45,.05);mp18('fly');
   say('ลอยตัวขึ้นเหนือพื้น '+k.dur+' วินาที อสูรประชิดตีไม่ถึง');setTimeout(()=>{if(Date.now()>=LEV18-60){snd18('whoosh',.35);mp18('land');say('ลงถึงพื้นแล้ว')}},k.dur*1000);return true},
  cleanse:(id,k)=>{const had=!!S.poison||S.fear>Date.now();delete S.poison;S.fear=0;const h=Math.round(mhp()*k.hp);S.hp=Math.min(mhp(),S.hp+h);snd18('cast_heal',.8);snd18('imp_heal',.5,.25);mp18('kheal');
-  say((had?'ขับพิษออกจากร่างแล้ว ':'ไม่มีพิษในร่าง ')+'ฟื้นเลือด '+h+' เหลือ '+Math.floor(S.hp));return true},
+  say((had?'ขับพิษออกจากร่างแล้ว ':'ไม่มีพิษในร่าง ')+'ฟื้นเลือด '+nShort(h)+' เหลือ '+hpN());return true},
  dash:(id,k)=>{if(altFix()>0)return say('เกาะหน้าผาอยู่ พุ่งตัวไม่ได้'),false;posAllow(1500);let n=0;for(let i=0;i<k.len;i++){const x0=S.x,y0=S.y;move(S.f);if((S.x===x0&&S.y===y0)||!(S.hp>0))break;n++}
   if(!n)return false;snd18('whoosh',.9);snd18('swish',.5,.05);mp18('kfist');say('ก้าวลมพุ่งไปข้างหน้า '+n+' ก้าว');return true},
  regen:(id,k,now)=>{SPT18.rg={until:now+k.dur*1000,v:k.v};snd18('cast_heal',.7);snd18('buff',.4,.2);mp18('kheal');say('ปราณฟื้นฟู ฟื้นเลือดต่อเนื่อง '+k.dur+' วินาที');return true},
  awe:(id,k,now)=>{const z=zoneAt(S.x,S.y);let n=0;MS.forEach(m=>{if(m.dead||!z||m.z!==z.id||Math.hypot(m.x-S.x,m.y-S.y)>k.r)return;m.stun=now+(BOSSES.includes(m.k)?1500:k.st*1000);n++});
   if(!n)return say('ไม่มีอสูรในรัศมี '+k.r+' ก้าว'),false;snd18('gong',.7);snd18('throll',.6,.1);mp18('kbuff');say('ปล่อยแรงกดดัน อสูร '+n+' ตัวขยับไม่ได้');return true},
  qifill:(id,k)=>{const mq=mqi(),mh=mhp();if(S.qi>=mq-1&&(!k.h||S.hp>=mh))return say('ลมปราณเต็มอยู่แล้ว'),false;S.qi=Math.min(mq,S.qi+mq*k.q+qiCost(k));if(k.h)S.hp=Math.min(mh,S.hp+mh*k.h);snd18('swell',.7);snd18('buff',.55,.3);mp18('kbuff');
-  say('ลมปราณ '+Math.floor(S.qi)+' จาก '+mq+(k.h?' เลือด '+Math.floor(S.hp)+' จาก '+mh:''));return true},
+  say('ลมปราณ '+nShort(Math.floor(S.qi))+' จาก '+nShort(mq)+(k.h?' เลือด '+hpN()+' จาก '+nShort(mh):''));return true},
  blink:(id,k)=>{if(altFix()>0&&!S.fl)return say('เกาะหน้าผาอยู่ เคลื่อนย้ายไม่ได้'),false;const z=zoneAt(S.x,S.y);let p=null;
   for(let d=k.len;d>=2&&!p;d--){const nx=S.x+DX[S.f]*d,ny=S.y+DY[S.f]*d;if(zoneAt(nx,ny)===z&&!npcBlk(nx,ny,z)&&!solidAt(nx,ny)&&(S.fl||heightAt(nx,ny)===0))p=[nx,ny,d]}
   if(!p)return say('ข้างหน้าไม่มีที่ว่างให้เคลื่อนย้าย'),false;posAllow(2000);S.x=p[0];S.y=p[1];walk=false;PEND=null;posNote();snd18('blink',.9);mp18('tp');say('ทารกวิญญาณพาร่างเคลื่อนย้ายพริบตาไปข้างหน้า '+p[2]+' ก้าว');return true},
@@ -2216,7 +2298,7 @@ function rngTxt(k){const r=effRng(k),T=REACH_BIG.find(t=>stepCap()>=t[0]),top=T?
 function teachMenu(n,ids,svc,need){const it=(svc||[]).map(s=>({t:s.t,s})).concat(ids.map(id=>({t:SK[id].n+' — '+skInfo(id)+' ราคา '+SKT[id].pr+' หินต่ำ ต้องถึง '+realmName(SKT[id].lv)+(S.known.includes(id)?' (เรียนแล้ว)':'')+skDesc(id),id})));
  menu(n.n+' (มีหินวิญญาณ '+Math.floor(S.gold/100)+' ก้อน)',it,{ent:x=>{if(x.s)return x.s.f();const id=x.id,T=SKT[id];if(need&&S.sect!==need)return say('ศิษย์ของสำนักนี้เท่านั้นที่เรียนวิชานี้ได้');if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');if(S.step<T.lv)return say('ต้องถึง '+realmName(T.lv)+' จึงเรียนได้');const T9=PV9.__HMDISC?PV9.__HMDISC(T.pr):T.pr,c=T9*100;if(S.gold<c)return say('หินวิญญาณไม่พอ ต้องใช้ '+T9+' ก้อน มี '+Math.floor(S.gold/100));mny('learn,'+id+','+(T9<T.pr?1:0),()=>{S.gold-=c});S.known.push(id);sfx('buy');say('เรียน '+SK[id].n+' สำเร็จ กด S เพื่อติดตั้งที่ปุ่มตัวเลข');const ix=mn.i;teachMenu(n,ids,svc,need);mn.i=ix;say(mn.items[ix].t,1)}})}
 const hfee=()=>5+2*S.step;
-function healSvc(w){const f=hfee()*100;if(S.gold<f)return say('หินวิญญาณไม่พอ ต้องใช้ '+hfee()+' ก้อน');mny('heal,'+S.step,()=>{S.gold-=f});if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+Math.floor(S.hp)+' ปราณ '+Math.floor(S.qi))}
+function healSvc(w){const f=hfee()*100;if(S.gold<f)return say('หินวิญญาณไม่พอ ต้องใช้ '+hfee()+' ก้อน');mny('heal,'+S.step,()=>{S.gold-=f});if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+hpN()+' ปราณ '+nShort(Math.floor(S.qi)))}
 const NPC7={tsword:n=>teachMenu(n,['qpalm','qifist','thpalm']),tdef:n=>teachMenu(n,['qbarrier','diamond']),tgroup:n=>teachMenu(n,['windslash','rockfall','swordrain1','blizzard','firestorm','thunderfall','swordstorm']),
  healer:n=>teachMenu(n,['heal1','heal2','groupheal','heal3','heal4'],[{t:'รักษาเลือดจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('hp')},{t:'ฟื้นปราณจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('qi')},{t:'รักษาเลือดและปราณจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('both')}])};
 const _talk7=A.talk;A.talk=function(){const n=npcNear();if(n&&NPC7[n.npc])return NPC7[n.npc](n);return _talk7()};
@@ -2227,10 +2309,10 @@ W.push({z:'v',n:'ครูฝึกวิชาต่อสู้เดี่ย
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 8 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ลดข้อความท่วมตอนออโต้ + เมืองหลวงเมฆาคราม + 3 สำนักเซียน ===== */
 {const _say8=sayRaw;let ag={h:0,m:0,k:0,xp:0},aT=Date.now();
- const isC=t=>/^สังหาร |^ได้รับ: /.test(t)||/ โจมตี .*\d.* เหลือ \d[\d.]*( (พัน)?(ล้าน)+)?$/.test(t)||/โจมตีกลุ่มเพิ่มอีก/.test(t)||/ฟื้นเลือด \d+ เหลือ/.test(t);
- function flush8(){const p=[];if(ag.h)p.push('ตี '+ag.h+' ครั้ง');if(ag.k)p.push('สังหาร '+ag.k+' ตัว ได้แต้ม '+ag.xp);if(ag.m)p.push('ถูกโจมตี '+ag.m+' ครั้ง');if(p.length)_say8('ออโต้: '+p.join(' | ')+' | เลือด '+Math.floor(S.hp)+'/'+mhp(),1);ag={h:0,m:0,k:0,xp:0}}
- sayAgg=function(t,sys){if(typeof t==='string'){if(/^ปิดการใช้ทักษะอัตโนมัติ/.test(t))flush8();else if(auto&&!sys&&isC(t)){let r;if(r=/^สังหาร .* ได้แต้ม (\d+)/.exec(t)){ag.k++;ag.xp+=+r[1]}else if(/โจมตี \d+ เหลือ \d+$/.test(t))ag.m++;else if(/^ได้รับ: |ฟื้นเลือด/.test(t)){}else ag.h++;return true}}return false};
- setInterval(()=>{if(Date.now()-aT>=4000){aT=Date.now();flush8();if(auto&&S.hp<mhp()*.3)_say8('เตือน เลือดเหลือน้อย '+Math.floor(S.hp)+' จาก '+mhp(),1)}},1000)}
+ const isC=t=>/^สังหาร |^ได้รับ: /.test(t)||/ โจมตี .*\d.* เหลือ \d[\d.]*( (พัน)?(ล้าน)+)?$/.test(t)||/โจมตีกลุ่มเพิ่มอีก/.test(t)||/ฟื้นเลือด \d[\d.]*( (พัน)?(ล้าน)+)? เหลือ/.test(t);
+ function flush8(){const p=[];if(ag.h)p.push('ตี '+ag.h+' ครั้ง');if(ag.k)p.push('สังหาร '+ag.k+' ตัว ได้แต้ม '+ag.xp);if(ag.m)p.push('ถูกโจมตี '+ag.m+' ครั้ง');if(p.length)_say8('ออโต้: '+p.join(' | ')+' | เลือด '+hpN()+'/'+hpX(),1);ag={h:0,m:0,k:0,xp:0}}
+ sayAgg=function(t,sys){if(typeof t==='string'){if(/^ปิดการใช้ทักษะอัตโนมัติ/.test(t))flush8();else if(auto&&!sys&&isC(t)){let r;if(r=/^สังหาร .* ได้แต้ม (\d+)/.exec(t)){ag.k++;ag.xp+=+r[1]}else if(/โจมตี \d[\d.]*( (พัน)?(ล้าน)+)? เหลือ \d[\d.]*( (พัน)?(ล้าน)+)?$/.test(t))ag.m++;else if(/^ได้รับ: |ฟื้นเลือด/.test(t)){}else ag.h++;return true}}return false};
+ setInterval(()=>{if(Date.now()-aT>=4000){aT=Date.now();flush8();if(auto&&S.hp<mhp()*.3)_say8('เตือน เลือดเหลือน้อย '+hpN()+' จาก '+hpX(),1)}},1000)}
 function sectB(k){const b={k1:{atk:1.15},k2:{qi:1.2},k3:{hp:1.2,def:1.25},k4:{atk:1.1,hp:1.1}}[S.sect];let v=(b&&b[k])||1;const rk=S.r15&&Number.isFinite(S.r15.rank)?Math.min(5,Math.max(0,Math.floor(S.r15.rank))):0;if(v>1&&rk>1)v=1+(v-1)*(1+.1*(rk-1));return v}/* รอบที่ 15: ตำแหน่งสำนักเพิ่มโบนัสเดิมอีก 10 เปอร์เซ็นต์ของโบนัสต่อขั้นตำแหน่งที่สูงกว่าศิษย์นอก (สูงสุดตำแหน่งผู้พิทักษ์ +40 เปอร์เซ็นต์ของโบนัสเดิม) */
 const SECT={k1:{n:'สำนักกระบี่ชิงหยุน',d:'โจมตี +15% เน้นดาเมจและวิชากระบี่'},k2:{n:'หุบเขาโอสถพฤกษา',d:'ปราณสูงสุด +20% เน้นรักษาและพิษ'},k3:{n:'อารามวัชระกายา',d:'เลือดสูงสุด +20% ป้องกัน +25% เน้นประชิดและทนทาน'},k4:{n:'สำนักมารเงาโลหิต',d:'โจมตี +10% เลือดสูงสุด +10% เน้นสู้ติดพันและไม่ยอมตาย (สำนักมารเข้าได้เมื่อถึงสร้างรากฐานขั้น 1)'}};
 Z.push({id:'c',n:'เมืองหลวงเมฆาคราม',r:[0,65,108,90],b:.3,safe:1,min:4},{id:'k1',n:'สำนักกระบี่ชิงหยุน',r:[0,91,35,110],b:.5,safe:1,min:4},{id:'k2',n:'หุบเขาโอสถพฤกษา',r:[36,91,72,110],b:.5,safe:1,min:4},{id:'k3',n:'อารามวัชระกายา',r:[73,91,108,110],b:.5,safe:1,min:4});
@@ -2385,11 +2467,11 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   while(n>RPQMAX){let w=-1,wp=-1;for(let i=0;i<bg.length;i++){const e=bg[i];if(e.k==='hit')continue;const p=MSGPRI.indexOf(e.k);if(w<0||p>wp||(p===wp&&e.at<bg[w].at)){wp=p;w=i}}
    if(w<0)break;bg.splice(w,1);n--;MQ.over++;MQ.ps++}}
  function flushUser(){uPend=false;if(!uq.length)return;
-  try{const now=Date.now();if(now-lastHitSum>=3000&&Array.isArray(bg)){let n=0;bg=bg.filter(e=>{if(e&&e.k==='hit'){n+=e.c||1;return false}return true});if(n){lastHitSum=now;uq.push('โดนตี '+n+' ครั้ง เลือด '+Math.floor(S.hp)+' จาก '+mhp());MQ.hsum=(MQ.hsum|0)+1}}}catch(e){MQ.cerr=(MQ.cerr|0)+1}/* รอบ 161 */
+  try{const now=Date.now();if(now-lastHitSum>=3000&&Array.isArray(bg)){let n=0;bg=bg.filter(e=>{if(e&&e.k==='hit'){n+=e.c||1;return false}return true});if(n){lastHitSum=now;uq.push('โดนตี '+n+' ครั้ง เลือด '+hpN()+' จาก '+hpX());MQ.hsum=(MQ.hsum|0)+1}}}catch(e){MQ.cerr=(MQ.cerr|0)+1}/* รอบ 161 */
   const t=uq.splice(0).join('. ');lastUser=Date.now();put(RA,t);ttsSay(t,true)}
  const ANNRE=/^(ประกาศจากผู้ดูแลเกม มีการอัปเดตเกม|ประกาศจากระบบ มีการอัปเดตเกม|เกมจะรีเซ็ตในอีก|กำลังบันทึกและรีเซ็ตเกม)/;PV9.__ANNRE=ANNRE;PV9.__ANNN=0;
   function onMsg(t){if(!t)return;if(ANNRE.test(t)){lastUser=Date.now();PV9.__ANNN++;put(RA,t);try{const T=window.speechSynthesis;if(T){T.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(tts||PV9.__ANNTTS)T.speak(u)}}catch(e){}return}const crit161=CRITNOW.test(t);if(crit161){MQ.crit=(MQ.crit|0)+1;if(/พ่ายแพ้|ถูก.*(ฆ่า|สังหาร)|ฟื้นที่ลานเกิด|ร่างระเบิดตาย/.test(t)){bg=bg.filter(e=>!e||e.k!=='hit');lastHitSum=Date.now()}}/* แพ้หรือตายแล้ว การโดนตีที่ค้างอยู่ไม่ต้องพูด */if(performance.now()-uT<450||PV9.__UIN124>performance.now()||crit161){uq.push(t);if(!uPend){uPend=true;setTimeout(flushUser,0)}}else{if(S.quiet&&!urgent(t))return;
-  const hit=/ โจมตี \d+ เหลือ \d+$| โจมตีเจ้า \d+ เหลือ \d+ จาก \d+/.test(t),now=Date.now();/* รอบ 161: ผู้เล่นและบริวารของเขาตีเจ้า นับรวมเป็นการโดนตี */
+  const hit=/ โจมตี \d[\d.]*( (พัน)?(ล้าน)+)? เหลือ \d[\d.]*( (พัน)?(ล้าน)+)?$| โจมตีเจ้า \d[\d.]*( (พัน)?(ล้าน)+)? เหลือ \d[\d.]*( (พัน)?(ล้าน)+)? จาก \d/.test(t),now=Date.now();/* รอบ 161: ผู้เล่นและบริวารของเขาตีเจ้า นับรวมเป็นการโดนตี */
   if(!hit){const o=bg.find(e=>e.t===t);if(o){o.c=(o.c||1)+1;o.at=now;return}}/* ข้อความซ้ำกันในคิว รวมเป็นบรรทัดเดียวมีจำนวน */
   bg.push({t,k:hit?'hit':msgKind(t),at:now,c:1});if(bg.length>RPQMAX+20){bg.shift();MQ.over++}capQ()}}
  const raw=Node.prototype.appendChild;
@@ -2408,7 +2490,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
   q.forEach(e=>{if(e.k==='hit')hit++;else if(/^ออโต้: /.test(e.t))autoLine=e.t;else{const o=rest.find(r=>r.t===e.t);if(o){o.c+=e.c||1;if(e.at>o.at)o.at=e.at}else rest.push({t:e.t,k:e.k,at:e.at,c:e.c||1})}});
   rest.sort((a,b)=>MSGPRI.indexOf(a.k)-MSGPRI.indexOf(b.k)||b.at-a.at);
   const out=[];let used=0;
-  if(hit){const s=(S.hp<mhp()*.3?'อันตราย ':'')+'ถูกโจมตี '+hit+' ครั้ง เลือด '+Math.floor(S.hp)+' จาก '+mhp();out.push(s);used+=s.length}
+  if(hit){const s=(S.hp<mhp()*.3?'อันตราย ':'')+'ถูกโจมตี '+hit+' ครั้ง เลือด '+hpN()+' จาก '+hpX();out.push(s);used+=s.length}
   if(autoLine){out.push(autoLine);used+=autoLine.length}
   const pick=[];
   for(const e of rest){const s=e.c>1?e.t+' รวม '+e.c+' ครั้ง':e.t;pick.push({e,s});used+=s.length}
@@ -2596,11 +2678,13 @@ const EQSL=[['w','อาวุธ'],['a','เกราะ']].concat(ACSK.map(k=>
 function myEq(){const o=[];const p=(s,id)=>{if(id&&I[id])o.push(s+':'+id+':'+enh(id))};p('w',S.wpn);p('a',S.arm);ACSK.forEach(k=>p(k,accOf(k)));let t=o.join('|').slice(0,900);try{if(PV9.__FOPUB)PV9.__FOPUB().forEach(f=>{if(t.length+1+f.length<=900)t+=(t?'|':'')+f})}catch(e){}return t}/* รอบ 173: ต่อท้ายค่าจริงของศิษย์ข้างกาย ไม่เกิน 900 ตัวอักษร */
 function eqLines(eq){const m={};String(eq||'').split('|').forEach(s=>{const a=s.split(':');if(a.length>=2&&a[0]&&a[1])m[a[0]]=[a[1],Math.max(0,Math.floor(+a[2]||0))]});
  return EQSL.map(([k,l])=>{const e=m[k];if(!e)return{t:l+' ไม่ได้สวม'};let n=I[e[0]]&&I[e[0]].n?String(I[e[0]].n):'ของที่เกมรุ่นนี้ไม่รู้จัก';try{const P9=PV9.__PRM126;if(I[e[0]]&&I[e[0]].prm&&P9&&P9.pname&&P9.pname(e[0]))n=P9.pname(e[0])}catch(x){}/* รอบ 160: ของร้านหยกบอกชื่อและระดับ ไม่ใช้ค่าพลังตามขั้นของคนดู */return{t:l+' '+n+(e[1]?' หลอมแล้ว +'+e[1]:'')}})}
-function selfCard(){const c={n:String(S.pname||'ผู้ฝึกตน').slice(0,24)||'ผู้ฝึกตน',st:Math.max(0,S.step|0),hp:Math.max(0,Math.floor(+S.hp||0)),mh:Math.max(1,Math.floor(+mhp()||1)),at:Math.max(0,Math.floor(+atk()||0)),df:Math.max(0,Math.floor(+defn()||0)),pw:0,eq:myEq(),ti:'',ch:''};
- try{c.pw=Math.max(0,Math.floor(+POW123(atk(),defn(),mhp(),mqi(),S.step)||0))}catch(e){}try{const P=PV9.__PRM126;c.ti=String((P&&P.curTitle&&P.curTitle())||'').slice(0,40)}catch(e){}try{c.ch=String((PV9.__CS100&&PV9.__CS100.tt&&PV9.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90)}catch(e){}return c}
+/* รอบ 317: เลือดบนบัตรเป็นหน่วยก่อนคูณ (mhp0) เหมือนทุกรุ่นที่ผ่านมา เกมรุ่นเก่ากับรุ่นใหม่และผู้ตรวจบนเซิร์ฟเวอร์จึงอ่านเลขเดียวกัน คนที่เอาไปอ่านออกเสียงคูณตัวคูณของขั้นบนบัตรเองที่ cardHpT ห้ามส่งเลขที่คูณแล้วขึ้นบัตร */
+function cardHpT(c){const u=hpU(c.st),h=+c.hp||0,m=+c.mh||0;return 'เลือด '+nShort(h*u,1)+' จาก '+nShort(m*u,1)+' ('+Math.max(0,Math.min(100,Math.round(100*h/(m||1))))+' เปอร์เซ็นต์)'}
+function selfCard(){const c={n:String(S.pname||'ผู้ฝึกตน').slice(0,24)||'ผู้ฝึกตน',st:Math.max(0,S.step|0),hp:S.hp>0?Math.max(1,Math.round(S.hp/hpU())):0,mh:Math.max(1,Math.floor(+mhp0()||1)),at:Math.max(0,Math.floor(+atk()||0)),df:Math.max(0,Math.floor(+defn()||0)),pw:0,eq:myEq(),ti:'',ch:''};
+ try{c.pw=Math.max(0,Math.floor(+POW123(atk(),defn(),mhp0(),mqi(),S.step)||0))}catch(e){}try{const P=PV9.__PRM126;c.ti=String((P&&P.curTitle&&P.curTitle())||'').slice(0,40)}catch(e){}try{c.ch=String((PV9.__CS100&&PV9.__CS100.tt&&PV9.__CS100.tt())||(S.title?'ฉายา'+S.title:'')).slice(0,90)}catch(e){}return c}
 function cardLines(c,self){c=c||{};const F=n=>Math.round(+n||0).toLocaleString('en-US'),L=[],put=f=>{try{const t=f();if(t)L.push({t:String(t)})}catch(e){}};
  put(()=>String(c.n||'ผู้ฝึกตน')+(self?' (ตัวเจ้าเอง)':''));/* รอบ 159: บรรทัดแรกคือชื่อเสมอ ฉายาที่เติมแยกไว้บรรทัดถัดไป */put(()=>c.ti?'ฉายาที่เติม '+String(c.ti):'');put(()=>'ขั้นพลัง '+realmName(Math.max(0,Math.min(R.length-1,+c.st|0))));put(()=>'พลังรวม '+F(c.pw));
- put(()=>+c.mh>0?'เลือด '+F(c.hp)+' จาก '+F(c.mh)+' ('+Math.max(0,Math.min(100,Math.round(100*(+c.hp||0)/(+c.mh))))+' เปอร์เซ็นต์)':'');put(()=>'พลังโจมตี '+F(c.at));put(()=>'ป้องกัน '+F(c.df));
+ put(()=>+c.mh>0?cardHpT(c):'');put(()=>'พลังโจมตี '+F(c.at));put(()=>'ป้องกัน '+F(c.df));
  try{eqLines(c.eq).forEach(x=>L.push(x))}catch(e){}put(()=>{const t=String(c.ch||'').trim();return t?'ฉายาและตำแหน่งทั้งหมด '+t:'ไม่มีฉายาและตำแหน่ง'});return L}
 const ESL={wpn:['ศิลาหลอมศาสตรา','อาวุธ'],arm:['เกล็ดเหล็กหลอมเกราะ','เกราะ'],head:['ผลึกหลอมมงกุฎ','หมวก'],feet:['ขนวิหคหลอมรองเท้า','รองเท้า'],belt:['เอ็นอสูรหลอมเข็มขัด','เข็มขัด'],wrist:['หยกหลอมกำไล','กำไล'],ring:['ผลึกดาราหลอมแหวน','แหวน'],neck:['ไข่มุกหลอมสร้อยคอ','สร้อยคอ']},ESK=Object.keys(ESL);
 const stoneId=(sl,t)=>sl==='wpn'?'rf'+t:'es_'+sl+t,slotOfId=id=>{const d=I[id];return !d?null:d.u==='eq'?'wpn':d.u==='arm'?'arm':(d.slot||null)},rStone=t=>stoneId(ESK[Math.floor(Math.random()*ESK.length)],t);
@@ -2672,9 +2756,11 @@ function slAll(){const L=slBag().filter(o=>o&&typeof o==='object').map(o=>({o,w:
 function slFind(u){return slAll().find(x=>x.o.u===u)||null}
 function slNew(gr,st){let u='';for(let i=0;i<20;i++){u='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);if(!slFind(u))break}return slRoll({u,g:Math.max(1,Math.min(6,gr|0)),st:Math.max(0,Math.min(R.length-1,st|0))})}
 function slOk(o){return !!o&&typeof o==='object'&&typeof o.u==='string'&&SLRX.test(o.u)&&Number.isInteger(o.g)&&o.g>=1&&o.g<=6&&Number.isInteger(o.st)&&o.st>=0&&o.st<R.length&&['a','d','h'].every(k=>Number.isFinite(o[k])&&o[k]>=1)}
-function slLine(o){return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+slF(o.a)+' ป้องกัน '+slF(o.d)+' เลือด '+slF(o.h)}
+/* รอบ 317: เลือดของวิญญาณเก็บเป็นหน่วยก่อนคูณ (o.h) ตัวเลขที่อ่านคือเลือดที่เจ้าได้จริงตามขั้นตอนนี้ (st ใส่ได้เมื่ออ่านของขั้นอื่น) */
+function slH(v,st){return nShort(v*hpU(st),1)}
+function slLine(o){return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+slF(o.a)+' ป้องกัน '+slF(o.d)+' เลือด '+slH(o.h)}
 function slPct(v,r){return r[1]>r[0]?Math.round(100*(v-r[0])/(r[1]-r[0])):100}
-function slInfo(o){const r=slRng(o.st,o.g),q=k=>slF(o[k])+' จากช่วง '+slF(r[k][0])+' ถึง '+slF(r[k][1])+' ได้ '+slPct(o[k],r[k])+' ส่วนร้อยของช่วง';
+function slInfo(o){const r=slRng(o.st,o.g),q=k=>{const f=k==='h'?slH:slF;return f(o[k])+' จากช่วง '+f(r[k][0])+' ถึง '+f(r[k][1])+' ได้ '+slPct(o[k],r[k])+' ส่วนร้อยของช่วง'};
  return 'วิญญาณ'+SLG[o.g]+' ของ'+realmName(o.st)+' โจมตี '+q('a')+' ป้องกัน '+q('d')+' เลือด '+q('h')+(S.step<o.st?' ต้องถึง'+realmName(o.st)+'จึงฝังได้':'')+(slFull(o)?' ค่าเต็มทั้งสามค่าแล้ว':'')+(slFull(o)?'':' หินล้างมี '+slF(slCnt('slst'))+hintS('slwash','กดลูกศรซ้ายล้างค่าใหม่',''))}/* รอบ 185 */
 function slCnt(id){const a=S.inv.find(q=>q&&q.id===id);return a?Math.max(0,Math.floor(+a.q||0)):0}
 function slOpen(t,items,o,keep,quiet){if(!items.length)return say(t+' ว่างเปล่า');if(!quiet)return (menu(t,items,o),keep!=null&&mn&&mn.items[keep]?(mn.i=keep):0);mode='menu';mn=Object.assign({t,items,i:Math.max(0,Math.min(items.length-1,keep|0))},o||{})}
@@ -2686,11 +2772,11 @@ function slReAsk(o,done){const f=slFind(o&&o.u);if(!f)return say('ไม่พ�
    done(true);say((fu?'ล้างแล้ว ได้ค่าเต็มทั้งสามค่า เดิม ':'ล้างแล้ว เดิม ')+was.replace(/^วิญญาณ\S+ ของ.*? โจมตี/,'โจมตี')+' ตอนนี้ '+slInfo(o),1)},back:()=>(done(false),say('ไม่ล้าง')),backT:'↩ ไม่ล้าง กลับ'})}
 function slEmbed(k,u){const f=slFind(u),bag=slBag();if(!f||f.w!=='bag')return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const o=f.o;if(!slK().includes(k))return say('ช่องนี้ฝังวิญญาณไม่ได้');
  if(!slId(k))return say('ต้องสวม'+slN(k)+'ก่อนจึงฝังวิญญาณได้');if(S.step<o.st)return say('วิญญาณดวงนี้ต้องถึง'+realmName(o.st)+'ก่อน');
- const i=bag.indexOf(o);if(i<0)return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const pw0=POW123(atk(),defn(),mhp(),mqi(),S.step);bag.splice(i,1);const K=slSock(),old=K[k];K[k]=o;if(old&&typeof old==='object')bag.push(old);SLST.emb++;
- try{sfx('soulset')}catch(e){}/* รอบ 192: ฝังวิญญาณ = เสียงกลอนโลหะลงช่อง รอบ 222 ส่วนที่ 8: แยกจากเสียงติดตั้งวิชาลงปุ่ม */try{save()}catch(e){}const pw1=POW123(atk(),defn(),mhp(),mqi(),S.step);
+ const i=bag.indexOf(o);if(i<0)return say('ไม่พบวิญญาณดวงนี้ในกระเป๋า');const pw0=POW123(atk(),defn(),mhp0(),mqi(),S.step);bag.splice(i,1);const K=slSock(),old=K[k];K[k]=o;if(old&&typeof old==='object')bag.push(old);SLST.emb++;
+ try{sfx('soulset')}catch(e){}/* รอบ 192: ฝังวิญญาณ = เสียงกลอนโลหะลงช่อง รอบ 222 ส่วนที่ 8: แยกจากเสียงติดตั้งวิชาลงปุ่ม */try{save()}catch(e){}const pw1=POW123(atk(),defn(),mhp0(),mqi(),S.step);
  say('ฝัง'+slLine(o)+' ใน'+slN(k)+'แล้ว'+(old?' ดวงเดิมกลับเข้ากระเป๋า':'')+' พลังรวม '+slF(pw0)+' เป็น '+slF(pw1),1)}
 function slOut(k){const K=slSock(),o=K[k];if(!o)return say('ช่องนี้ไม่มีวิญญาณ');if(slBag().length>=SLMAX)return say('วิญญาณในกระเป๋าเต็ม '+SLMAX+' ดวง สลายดวงที่ไม่ใช้ก่อน');
- delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' แล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp(),mqi(),S.step)),1)}
+ delete K[k];slBag().push(o);try{sfx('stow')}catch(e){}try{save()}catch(e){}say('ถอด'+slLine(o)+' แล้ว พลังรวม '+slF(POW123(atk(),defn(),mhp0(),mqi(),S.step)),1)}
 function slDissolve(u){const bag=slBag(),i=bag.findIndex(o=>o&&o.u===u);if(i<0)return 0;const o=bag[i],n=slDsOf(o);bag.splice(i,1);add('slsh',n,'slds,'+(o.g|0)+','+Math.floor(Math.max(0,+o.st||0)));try{sfx('buy')}catch(e){}try{save()}catch(e){}return n}
 /* ย่อยอุปกรณ์: ของในกระเป๋าเท่านั้น (ชิ้นที่สวมอยู่ไม่อยู่ในกระเป๋า) ของร้านหยกย่อยไม่ได้ (ระบบร้านหยกคืนของที่หายตามบันทึกการซื้อ ย่อยได้ = เสกวิญญาณได้ไม่จำกัด) */
 function slCanDis(id){const d=I[id];return !!d&&(d.u==='eq'||d.u==='arm'||d.u==='acc')&&!d.prm&&slCnt(id)>0}
@@ -3193,7 +3279,7 @@ function shop9(n,key){const T=SH9[key];
 // ครูสอนวิชาและหมอ: ราคาวิชากับค่ารักษาจ่ายด้วยหินหลายระดับเช่นเดียวกัน
 function teach9(n,key){const T=TC9[key];
  const back=ix=>()=>{teach9(n,key);if(mn.items[ix]){mn.i=ix;say(mn.items[ix].t,1)}};
- const svc=(T.svc?T.svc():[]).concat(T.heal?[['hp','รักษาเลือดจนเต็ม'],['qi','ฟื้นปราณจนเต็ม'],['both','รักษาเลือดและปราณจนเต็ม']].map(([w,t])=>({t:t+' ราคา '+priceFull(hfee()),f:()=>{const ix=mn.i;payMenu(hfee(),t,()=>{if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+Math.floor(S.hp)+' ปราณ '+Math.floor(S.qi))},back(ix),'heal,'+S.step)}})):[]);
+ const svc=(T.svc?T.svc():[]).concat(T.heal?[['hp','รักษาเลือดจนเต็ม'],['qi','ฟื้นปราณจนเต็ม'],['both','รักษาเลือดและปราณจนเต็ม']].map(([w,t])=>({t:t+' ราคา '+priceFull(hfee()),f:()=>{const ix=mn.i;payMenu(hfee(),t,()=>{if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+hpN()+' ปราณ '+nShort(Math.floor(S.qi)))},back(ix),'heal,'+S.step)}})):[]);
  const it=svc.map(s=>({t:s.t,s})).concat(T.ids.map(id=>({t:SK[id].n+' — '+skInfo(id)+' ราคา '+priceFull(SKT[id].pr)+' ต้องถึง '+realmName(SKT[id].lv)+(S.known.includes(id)?' (เรียนแล้ว)':'')+skDesc(id),id})));
  menu(n.n+(T.tier!=null?' สอนวิชาระดับ'+MAJOR[T.tier]:' สอนวิชา')+' มี '+wallet9(),it,{ent:x=>{
   if(x.s)return x.s.f();const id=x.id,K=SKT[id];
@@ -5386,7 +5472,7 @@ renderMob();
  KILLH.push(m=>{
   try{
    const d=MD[m.k];
-   if(hasSec('rec')){const h=Math.round(mhp()*.15);S.hp=Math.min(mhp(),S.hp+h);say('วิถีฟื้นไว ฟื้นเลือด '+h)}
+   if(hasSec('rec')){const h=Math.round(mhp()*.15);S.hp=Math.min(mhp(),S.hp+h);say('วิถีฟื้นไว ฟื้นเลือด '+nShort(h))}
    if(hasSec('sense')&&d&&d.it&&d.it.length&&Math.random()<.15){const id=d.it[0];add(id,1,'nose,'+m.k);say('จมูกหาสมบัติ ได้ '+I[id].n+' เพิ่ม 1 ชิ้น')}
    if(Math.random()<.12){const pool=SEC.filter(x=>!hasSec(x.id));
     if(pool.length){const x=pool[Math.floor(Math.random()*pool.length)];S.frag[x.id]=(S.frag[x.id]||0)+1;
@@ -5436,7 +5522,7 @@ renderMob();
  const FB=[
   {id:'burn',n:'เผาโลหิต',d:'เสียเลือด 20% ของเลือดที่มี พลังโจมตี +50% นาน 60 วินาที ต้องมีเลือดเกิน 30%',lv:4,cd:300,
    f:()=>{if(S.hp<=mhp()*.3){say('เลือดน้อยเกินไป ใช้ไม่ได้');return false}
-    S.hp-=Math.floor(S.hp*.2);S.fbA=nowT()+60000;S.fbAm=1.5;say('เผาโลหิต พลังโจมตี +50% นาน 60 วินาที เลือดเหลือ '+Math.floor(S.hp))}},
+    S.hp-=Math.floor(S.hp*.2);S.fbA=nowT()+60000;S.fbAm=1.5;say('เผาโลหิต พลังโจมตี +50% นาน 60 วินาที เลือดเหลือ '+hpN())}},
   {id:'soul',n:'ฟาดวิญญาณ',d:'เสียปราณ 50% ของปราณสูงสุด โจมตีอสูรที่ใกล้ที่สุดในระยะ 10 ก้าว ดาเมจ 4 เท่าของพลังโจมตี',lv:8,cd:120,
    f:()=>{if(noFight9()){say('เขตปลอดภัย ใช้ไม่ได้');return false}
     const c=Math.round(mqi()*.5);if(S.qi<c){say('ปราณไม่พอ ต้องใช้ '+c);return false}
@@ -5825,7 +5911,7 @@ try{
    const AR7=[['หลี่เสี่ยวหู่',4],['จางเถี่ยจู้',7],['เฉินหรูเยว่',10],['อู๋จิ้นหลง',13],['ซุนหมิงเจ๋อ',17],['หลิวซิ่วอิง',21],['หวงเทียนปา',26],['เซียวหลิงเฟิง',31],['เจียงอวี๋เซียน',36],['จวินหวู่จี๋ ราชันกระบี่ไร้เงา',39]];/* ลำดับที่ 0 คืออันดับ 10 ลำดับที่ 9 คืออันดับ 1 ตัวเลขคือขั้นพลังที่เทียบเท่า */
    const ast=()=>{if(!S.arena||typeof S.arena!=='object')S.arena={};const a=S.arena,k=new Date().toISOString().slice(0,10);a.r=Number.isFinite(a.r)&&a.r>=1&&a.r<=11?a.r:11;a.n=a.n|0;a.c=typeof a.c==='string'?a.c:'';if(a.d!==k){a.d=k;a.n=0}return a};
    const RR7=i=>R[Math.max(0,Math.min(R.length-1,i|0))];
-   const duel7=L=>{const F=RR7(L),fa=F[0]*1.15,fd=5+L*3;let ph=Math.max(1,S.hp),fh=F[1],bm=1,rd=0;(S.known||[]).forEach(id=>{const k=SK[id];if(k&&!k.passive&&!k.heal&&!k.buff&&k.m>bm)bm=k.m});bm=Math.min(bm,3);
+   const duel7=L=>{const F=RR7(L),fa=F[0]*1.15,fd=5+L*3;let ph=Math.max(1,S.hp/hpU()),fh=F[1],bm=1,rd=0;/* รอบ 317: คู่ต่อสู้จำลองใช้เลือดตามตารางขั้น */(S.known||[]).forEach(id=>{const k=SK[id];if(k&&!k.passive&&!k.heal&&!k.buff&&k.m>bm)bm=k.m});bm=Math.min(bm,3);
     const pa=atk()*(1+(bm-1)*.5),pd=defn();while(ph>0&&fh>0&&rd<40){rd++;fh-=pa*(.8+Math.random()*.4)*100/(100+fd/3);if(fh<=0)break;ph-=fa*(.8+Math.random()*.4)*100/(100+pd/3)}return{win:fh<=0&&ph>0,rd}};
    let busy7=0;
    ARENA79={
@@ -8330,10 +8416,10 @@ try{
  /* รอบ 313: บอสตีผู้เล่นด้วยสูตรกลาง PW304 ตัวเดียวกับผู้เล่นตีผู้เล่น ป้องกันสูงแค่ไหนก็กันได้ไม่หมด (เดิมคนเต็มเพดานโดน 0.003% ของเลือด) อสูรทั่วไปยังตีเท่าเดิม x = ความแรงของท่า bf = เกราะปราณ */
  const bossHit=(m,x,bf)=>PW304.hit(MD[m.k].atk*x,MRM[m.k]!=null?MRM[m.k]:Math.max(0,(MD[m.k].lv||1)-1),S.step,defn(),bf,0),isBz=k=>!!(BOSSREQ[k]||BOSSES.includes(k)||(MD[k]&&MD[k].pwboss));
  function monAttack(m,now){const d0=MD[m.k],bz=!!(BOSSREQ[m.k]||BOSSES.includes(m.k)),asp=bz?(m.asj||3500):(d0.aspd||2000);if(now-(m.at||0)<asp)return;m.at=now;if(bz)m.asj=3000+Math.round(Math.random()*1000);/* รอบ 125: บอสตีเป็นจังหวะ 3 ถึง 4 วินาทีต่อครั้ง ตีแรงกว่าเดิม */if(gateSafe()){MAI.safeHit=(MAI.safeHit|0)+1;return}/* รอบ 187: ด่านสุดท้าย คนยืนในเขตปลอดภัย (จุดเกิด บ่อแช่น้ำวิญญาณ) อสูรทำความเสียหายไม่ได้ ปกติ think กันไว้ก่อนแล้ว ตัวนับ safeHit ต้องเป็นศูนย์ */MAI.atk++;try{if(PV9.__SM199)PV9.__SM199.eng(m)}catch(e){}/* รอบ 199: อสูรตีเรา = กำลังสู้กับเรา คนรอบตัวเห็นตัวนี้ */
-  const dm=hard36(m,isBz(m.k)?bossHit(m,.8+Math.random()*.4,buff>Date.now()?.5:1):Math.max(1,Math.round(d0.atk*(.8+Math.random()*.4)*(buff>Date.now()?.5:1)*100/(100+defn()))),0);if(!godOn())S.hp-=dm;medCut183();/* ถูกตีแล้วไม่ตัดเดินอัตโนมัติและไม่ตัดการรวมพลัง */try{const c='pa'+m.k,AU0=PV9.__AUDIO;if(HOOK.mpAct&&AU0&&Array.isArray(AU0.ACTREG)&&AU0.ACTREG.includes(c))HOOK.mpAct(c)}catch(e){}/* รอบ 173 (ผู้บงการ: คนยืนเฉยๆ เหมือนโดนอะไรกัด): อสูรอยู่เฉพาะในเครื่องของแต่ละคน คนรอบตัวได้ยินแค่เสียงเจ็บ ตอนนี้ส่งเสียงโจมตีของอสูรชนิดนั้นก่อน คนรอบตัวรู้ว่าโดนอสูรอะไรตี รอบ 297: รหัสโดนตีหรือเกราะปราณกันไว้ได้ ส่งจาก posCue mhit ซึ่งรู้ว่าเกราะเปิดอยู่ไหม */
+  const dm=hard36(m,isBz(m.k)?bossHit(m,.8+Math.random()*.4,buff>Date.now()?.5:1):Math.max(1,Math.round(d0.atk*(.8+Math.random()*.4)*(buff>Date.now()?.5:1)*100/(100+defn())*hpU())),0);if(!godOn())S.hp-=dm;medCut183();/* ถูกตีแล้วไม่ตัดเดินอัตโนมัติและไม่ตัดการรวมพลัง */try{const c='pa'+m.k,AU0=PV9.__AUDIO;if(HOOK.mpAct&&AU0&&Array.isArray(AU0.ACTREG)&&AU0.ACTREG.includes(c))HOOK.mpAct(c)}catch(e){}/* รอบ 173 (ผู้บงการ: คนยืนเฉยๆ เหมือนโดนอะไรกัด): อสูรอยู่เฉพาะในเครื่องของแต่ละคน คนรอบตัวได้ยินแค่เสียงเจ็บ ตอนนี้ส่งเสียงโจมตีของอสูรชนิดนั้นก่อน คนรอบตัวรู้ว่าโดนอสูรอะไรตี รอบ 297: รหัสโดนตีหรือเกราะปราณกันไว้ได้ ส่งจาก posCue mhit ซึ่งรู้ว่าเกราะเปิดอยู่ไหม */
   const rg=monRng(m)>1.5,el=d0.el2&&Math.floor(Date.now()/4000)%2?d0.el2:d0.el;/* รอบที่ 18: อสูรธาตุ เสียงพลังธาตุกระทบตัวเจ้า แบบเดียวกับตอนผู้เล่นใช้วิชาใส่กัน รอบ 297: อสูรสองธาตุใช้ธาตุเดียวกับที่คิดความเสียหาย (elOf ใน world-system.js) เดิมส่งธาตุหลักเสมอ ธาตุรองจึงไม่เคยมีเสียง */
   if(el&&HOOK.monFx){try{HOOK.monFx(rg?'shot':'melee',m,{el,buff:buff>Date.now(),boss:isBoss(m.k)})}catch(e){}}posCue('mhit',m.x,m.y,{k:m.k,buff:buff>Date.now(),mon:m,el:el||'',rg,me:1});/* รอบ 297: อสูรธาตุก็มีเสียงกระทบตัวทุกครั้ง เดิมมีแต่เสียงธาตุ */
-  if(S.hp<=0)die('เจ้าถูก'+d0.n+'สังหาร');else say(d0.n+(rg?' '+(MELTH[el]||'โจมตีระยะไกล')+' ':el?' '+(MELTM[el]||'โจมตี')+' ':' โจมตี ')+dm+' เหลือ '+Math.floor(S.hp))}
+  if(S.hp<=0)die('เจ้าถูก'+d0.n+'สังหาร');else say(d0.n+(rg?' '+(MELTH[el]||'โจมตีระยะไกล')+' ':el?' '+(MELTM[el]||'โจมตี')+' ':' โจมตี ')+nShort(dm)+' เหลือ '+hpN())}
  const MELTH={thunder:'ปล่อยสายฟ้าใส่เจ้า',fire:'พ่นเพลิงใส่เจ้า',ice:'ยิงหอกน้ำแข็งใส่เจ้า',earth:'ซัดศิลาใส่เจ้า',poison:'พ่นพิษใส่เจ้า',wind:'ปล่อยคมลมใส่เจ้า',dark:'ปล่อยปราณมืดใส่เจ้า'};
  const MELTM={thunder:'ตะปบสายฟ้า',fire:'ฟาดเพลิง',ice:'ตบน้ำแข็ง',earth:'ทุบศิลา',poison:'ฉกพิษ',wind:'ฟันคมลม',dark:'ฟาดปราณมืด'};
  /* ทักษะบอส: คำราม (หวาดกลัว) และท่าไม้ตายที่ตั้งท่าเตือนก่อน */
@@ -8350,7 +8436,7 @@ try{
   if(a.tele&&now>=a.tele.t){const T=a.tele;a.tele=null;const dd=Math.hypot(S.x-T.x,S.y-T.y),z=zoneAt(S.x,S.y),sf187=dd<=2.5&&gateSafe(),hp0=!!(dd<=2.5&&z&&z.id===m.z&&playerHittable(m)&&!sf187);if(sf187)MAI.safeHit=(MAI.safeHit|0)+1;bossFx('slam',m,{x:T.x,y:T.y,hit:hp0});
    if(hp0){const dm=hard36(m,bossHit(m,B.m,buff>Date.now()?.5:1),1);if(!godOn())S.hp-=dm;medCut183();posCue('mhit',m.x,m.y,{k:m.k,buff:buff>Date.now(),mon:m,slam:1,me:1});/* รอบ 297: ท่าไม้ตายฟาดโดนเกราะปราณ ได้ยินเสียงกันไว้ได้ โดนตัวได้ยินเจ้าร้อง คนรอบตัวได้ยินเหมือนกัน *//* ถูกตีแล้วไม่ตัดเดินอัตโนมัติและไม่ตัดการรวมพลัง */
     if(B.poison)S.poison={until:now+5000,dmg:Math.max(1,bossHit(m,.08,1)),src:MD[m.k].n};
-    if(S.hp<=0)die('เจ้าถูก'+MD[m.k].n+'สังหาร');else say(B.hit+' '+dm+' เหลือ '+Math.floor(S.hp))}
+    if(S.hp<=0)die('เจ้าถูก'+MD[m.k].n+'สังหาร');else say(B.hit+' '+nShort(dm)+' เหลือ '+hpN())}
    else say('หลบ'+B.n+'พ้น')}}
  /* รีเซ็ตอสูรที่บั๊กกลับจุดเกิด (State Machine กันค้าง) */
  function resetMon(m,why){occDel(m);const c=freeCell(m,m.home)||m.home;m.x=c[0];m.y=c[1];m.hp=((isBoss(m.k)||m.sbid||m.pws)&&Number.isFinite(m.hp)&&m.hp>0&&((m.myd||0)>0||(m.shr||0)>0))?m.hp:MD[m.k].hp;m.ag=0;m.ai=newAI(m);occSet(m);MAI.resets++;bugLog('อสูร','รีเซ็ต '+MD[m.k].n+' กลับจุดเกิด เพราะ'+why,{z:m.z})}
@@ -8927,8 +9013,8 @@ try{
  const merit=n=>{const r=r14();r.merit=clampN(r.merit+n,0,999,0)};
  const luckP=p=>Math.min(.95,p+Math.min(.2,r14().merit*.002));
  const luck=p=>Math.random()<luckP(p);
- const hurt=f=>{const b=S.hp,v=Math.max(1,Math.round(mhp()*f));S.hp=Math.max(1,b-v);return 'เสียเลือด '+num(Math.max(0,Math.round(b-S.hp)))};
- const healHp=f=>{const b=S.hp;S.hp=Math.min(mhp(),S.hp+Math.round(mhp()*f));return 'ฟื้นเลือด '+num(Math.max(0,Math.round(S.hp-b)))};
+ const hurt=f=>{const b=S.hp,v=Math.max(1,Math.round(mhp()*f));S.hp=Math.max(1,b-v);return 'เสียเลือด '+nShort(Math.max(0,b-S.hp),1)};
+ const healHp=f=>{const b=S.hp;S.hp=Math.min(mhp(),S.hp+Math.round(mhp()*f));return 'ฟื้นเลือด '+nShort(Math.max(0,S.hp-b),1)};
  const healQi=f=>{const b=S.qi;S.qi=Math.min(mqi(),S.qi+Math.round(mqi()*f));return 'ฟื้นปราณ '+num(Math.max(0,Math.round(S.qi-b)))};
  const useQi=f=>{const v=Math.round(mqi()*f);S.qi=Math.max(0,S.qi-v);return 'ใช้ปราณ '+num(v)};
  const qiOk=f=>S.qi>=Math.round(mqi()*f);
@@ -10082,7 +10168,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   if(FSF.msgs.length&&now-FSF.lt>=3000){FSF.lt=now;const m=FSF.msgs.splice(0);say('ผู้ติดตามโจมตี '+m.slice(0,2).join(' และ ')+(m.length>2?' และอีก '+(m.length-2)+' ครั้ง':''))}
   /* ผู้อาวุโสที่ใช้วิชารักษาได้ ช่วยเมื่อเจ้าเลือดต่ำ */
   if(S.hp<mhp()*.55&&now>=FS.sk.heal){for(const o of FO){if(o.z!==z||Math.hypot(o.x-S.x,o.y-S.y)>10)continue;const n=npcByName(o.fn);if(!n)continue;o.cd=o.cd||{};const hid=skUse(n).find(id=>SK[id]&&SK[id].heal&&(o.cd[id]||0)<=now);if(!hid)continue;
-    const k=SK[hid],h=Math.max(1,Math.round(mhp()*(Number(k.heal)||.1)*.8));o.cd[hid]=now+Math.max(15,k.cd*1.5)*1000;FS.sk.heal=now+12000;S.hp=Math.min(mhp(),S.hp+h);try{PV9.__AUDFOL.act('kheal',o.x,o.y)}catch(e){}say(roleT(n)+' '+o.fn+' ใช้ '+skNm(hid)+' ให้เจ้า ฟื้นเลือด '+h);break}}
+    const k=SK[hid],h=Math.max(1,Math.round(mhp()*(Number(k.heal)||.1)*.8));o.cd[hid]=now+Math.max(15,k.cd*1.5)*1000;FS.sk.heal=now+12000;S.hp=Math.min(mhp(),S.hp+h);try{PV9.__AUDFOL.act('kheal',o.x,o.y)}catch(e){}say(roleT(n)+' '+o.fn+' ใช้ '+skNm(hid)+' ให้เจ้า ฟื้นเลือด '+nShort(h));break}}
  }catch(e){FSF.err++}}
 
  /* รอบที่ 53: ผู้ติดตามสู้กับผู้เล่น สัตว์อสูร และผู้ติดตามของศัตรู ใช้ทักษะของแต่ละคน ถูกตีมีเลือดลด ตายแล้วไปฟื้นที่สำนักใน 5 นาที */
@@ -10434,12 +10520,12 @@ try{
  const eatList=()=>{const L=[];(Array.isArray(S.inv)?S.inv:[]).forEach(s=>{const d=s&&I[s.id];if(!d||!(s.q>0)||(d.u!=='hp'&&d.u!=='qi')||(LV[s.id]||0)>S.step)return;L.push({id:s.id,q:s.q,d})});
   const g=x=>[x.d.u==='hp'?0:1,/^pill_/.test(x.id)?0:1,Number(x.d.v)||0];
   L.sort((a,b)=>{const p=g(a),q=g(b);return p[0]-q[0]||p[1]-q[1]||p[2]-q[2]});return L};
- const eatItem=(x,i)=>({id:x.id,t:(i<9?String(i+1)+' ':i===9?'0 ':'')+shortN(x.id)+' ฟื้น'+(x.d.u==='hp'?'เลือด':'ปราณ')+((Number(x.d.v)||0)?' '+Number(x.d.v).toLocaleString('en-US'):'')+' มี '+x.q+' '+unitOf(x.id)});
+ const eatItem=(x,i)=>({id:x.id,t:(i<9?String(i+1)+' ':i===9?'0 ':'')+shortN(x.id)+' ฟื้น'+(x.d.u==='hp'?'เลือด':'ปราณ')+((Number(x.d.v)||0)?' '+(x.d.u==='hp'?nShort(hpv(x.d),1):Number(x.d.v).toLocaleString('en-US')):'')+' มี '+x.q+' '+unitOf(x.id)});
  const eatGo=x=>{if(!x)return;const n=consumeN(x.id,1);if(n>0){eatLast=x.id;mode='play'}};/* กินสำเร็จ ปิดเมนูทันที (ถ้ากินไม่ได้ เช่น เลือดเต็ม เมนูยังเปิดอยู่ให้เลือกชิ้นอื่น) */
  A.eatMenu=function(){
   if(!(S.hp>0))return say('ตอนนี้ใช้ของไม่ได้');
   const L=eatList();if(!L.length)return say('ไม่มียาหรือสมุนไพรฟื้นเลือดหรือปราณที่กินได้ในกระเป๋า');
-  const it=L.map(eatItem),i0=Math.max(0,it.findIndex(x=>x.id===eatLast)),title='กินยา เลือด '+Math.floor(S.hp)+' จาก '+mhp()+' ปราณ '+Math.floor(S.qi)+' จาก '+mqi();
+  const it=L.map(eatItem),i0=Math.max(0,it.findIndex(x=>x.id===eatLast)),title='กินยา เลือด '+hpN()+' จาก '+hpX()+' ปราณ '+nShort(Math.floor(S.qi))+' จาก '+nShort(mqi());
   try{sfx('open')}catch(e){}
   mode='menu';mn={t:title,items:it,i:i0,ent:eatGo,dig:d=>{const k=d==='0'?9:+d-1;if(!it[k])return say('ไม่มียาหมายเลข '+d);mn.i=k;eatGo(it[k])}};
   say(title+' '+it.length+' รายการ '+it[i0].t)};
@@ -10658,7 +10744,7 @@ try{
   S.sfT=now+k.rcd*1000;S.hp=Math.max(1,Math.round(mhp()*k.hp));delete S.poison;S.fear=0;S.med=false;LEV18=now+4000;let mv=0;
   try{const z0=zoneAt(S.x,S.y);if(z0&&!S.fl&&!(altFix()>0))for(let a=0;a<30&&!mv;a++){const ang=Math.random()*6.283,r=10-Math.floor(a/5),x=Math.round(S.x+Math.cos(ang)*r),y=Math.round(S.y+Math.sin(ang)*r),zz=zoneAt(x,y);if(r<3)break;if(zz&&zz.id===z0.id&&!solidAt(x,y)&&!(heightAt(x,y)>0)&&!(PV9.__AUDIO&&PV9.__AUDIO.waterSurf&&PV9.__AUDIO.waterSurf(x,y))&&!MS.some(m=>!m.dead&&m.x===x&&m.y===y)){mv=Math.round(Math.hypot(x-S.x,y-S.y));mp18('tpo');posAllow(2500);S.x=x;S.y=y;posNote()}}}catch(e){}
   snd18('bossimp',.6);snd18('levit',.7,.25);snd18('portal',.8,.5);snd18('tp_in',.6,1.1);setTimeout(()=>mp18('rev'),400);
-  say('ร่างกายถูกทำลาย ทารกวิญญาณสร้างร่างใหม่ รอดตาย เลือด '+Math.floor(S.hp)+' ใช้ได้อีกใน '+Math.round(k.rcd/60)+' นาที');return true}catch(e){return false}});
+  say('ร่างกายถูกทำลาย ทารกวิญญาณสร้างร่างใหม่ รอดตาย เลือด '+hpN()+' ใช้ได้อีกใน '+Math.round(k.rcd/60)+' นาที');return true}catch(e){return false}});
  /* โหลดเสียงที่ระบบใหม่ใช้ไว้ล่วงหน้า */
  setTimeout(()=>{try{const AU=PV9.__AUDIO;if(AU&&AU.knWant&&AU.rs)['levit','blink','portal','whoosh','cast_heal','imp_heal','ward','buff','gong','throll','swell','swish','eat','drink','creaktree','coins','tp_in'].forEach(k=>{const L=AU.rs(k);if(L.length)AU.knWant(L)})}catch(e){}},4000);
  CHK.push(()=>{const o=[];
@@ -10850,7 +10936,7 @@ try{(()=>{
  /* ----- เมนูอุปกรณ์ (C) ครบ 8 ช่อง ----- */
  const SLOTS=[['wpn','อาวุธ'],['arm','เกราะ']].concat(ACSK.map(k=>[k,ACSL[k]]));
  const slotId=k=>k==='wpn'||k==='arm'?(S[k]&&I[S[k]]?S[k]:null):accOf(k);
- A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp(),mqi(),S.step))+' โจมตี '+F(atk())+' ป้องกัน '+F(defn()),SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):''),k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
+ A.equip=function(){menu('อุปกรณ์ พลังรวม '+F(POW123(atk(),defn(),mhp0(),mqi(),S.step))+' โจมตี '+F(atk())+' ป้องกัน '+F(defn()),SLOTS.map(([k,n])=>{const id=slotId(k);return{t:n+': '+(id?shortN(id)+enTxt(id)+' ตอนนี้ '+stTxt(id)+' (หลอมได้ถึง +'+ecap(id)+')':'ไม่ได้สวม')+(slSock()[k]?' วิญญาณ '+slLine(slSock()[k]).replace(/^วิญญาณ/,'')+(id?'':' ยังไม่ทำงาน'):''),k}}),{ent:x=>slSlotMenu(x.k,null,unequip22)})};
  /* รอบ 164: ถอดของในช่อง (เดิมอยู่ใน Enter ของเมนู C ตอนนี้เป็นรายการแรกของเมนูช่อง) */
  const unequip22=k=>{const id=slotId(k);mode='play';mn=null;if(!id)return say('ช่องนี้ว่าง');const P0=PV9.__EQP121?PV9.__EQP121():null;
    add(id,1,'eqp,-,'+id);if(k==='wpn'||k==='arm')S[k]=null;else delete S.acc[k];try{save()}catch(e){}say('ถอด'+I[id].n+'เข้ากระเป๋าแล้ว'+(P0&&PV9.__EQD121?' '+PV9.__EQD121(P0):'')+(slSock()[k]?' วิญญาณยังอยู่ในช่องนี้':''))};HOOK.unequip22=unequip22;/* รอบ 121: บอกค่าก่อนและหลังถอด */
@@ -11614,7 +11700,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
   if(/ฟื้นเลือด [\d,]+|ฟื้นปราณ [\d,]+|ฟื้นลมปราณ [\d,]+/.test(t))return'heal';
   if(/^(ได้ยินเสียง|มีเสียง|ลมพัด)/.test(t))return'amb';
   if(/^(เกียร์ \d|ผ่าน.* ทาง)/.test(t))return'ship';
-  if(/ เหลือ [\d,.]+( (พัน)?(ล้าน)+)?( จาก [\d,]+)?$|โจมตี.*\d|^หลบ.*พ้น|ฟันซ้ำ|โจมตีกลุ่ม|^ตี \d+ ครั้ง|พ่นพิษใส่|ใส่เจ้า \d/.test(t))return'cmb';
+  if(/ เหลือ [\d,.]+( (พัน)?(ล้าน)+)?( จาก [\d,.]+( (พัน)?(ล้าน)+)?)?$|โจมตี.*\d|^หลบ.*พ้น|ฟันซ้ำ|โจมตีกลุ่ม|^ตี \d+ ครั้ง|พ่นพิษใส่|ใส่เจ้า \d/.test(t))return'cmb';
   return'sys'};
  const M=()=>{if(!S.mute||typeof S.mute!=='object')S.mute={};return S.mute};
  /* ผู้ติดตามสังหารอสูร: ข้อความสังหารและของที่ได้ระหว่างนั้นนับเป็นหมวดผู้ติดตาม */
@@ -11626,7 +11712,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
  /* ข้อความที่ระบบอื่นใส่ลงกล่องเดิมโดยตรง (เช่น แชท) ให้ขึ้นในบันทึกทั้งหมดด้วย ไม่ซ้ำกับที่บันทึกไปแล้ว */
  const RC=[];const seenRecently=t=>{const n=Date.now();while(RC.length&&n-RC[0][1]>1500)RC.shift();const i=RC.findIndex(e=>e[0]===t);if(i>=0){RC.splice(i,1);return true}return false};
  const logAll0=logAll,logMark=t=>{RC.push([t,Date.now()]);if(RC.length>60)RC.shift();logAll0(t)};
- PV9.__LOGSWAP161=(shown,full)=>{try{RC.push([String(shown),Date.now()]);if(RC.length>60)RC.shift();logAll0(String(full))}catch(e){}};/* รอบ 161: โหมดตัวเลขพูดแค่ตัวเลข แต่บันทึกเก็บข้อความเต็ม อ่านย้อนแล้วรู้ว่าตีใครด้วยวิชาอะไร */
+ PV9.__LOGSWAP161=(shown,full)=>{try{RC.push([numSay(String(shown)),Date.now()]);if(RC.length>60)RC.shift();logAll0(numSay(String(full)))}catch(e){}};/* รอบ 161: โหมดตัวเลขพูดแค่ตัวเลข แต่บันทึกเก็บข้อความเต็ม อ่านย้อนแล้วรู้ว่าตีใครด้วยวิชาอะไร */
  try{if(L0&&window.MutationObserver)new MutationObserver(ms=>{try{ms.forEach(m=>m.addedNodes&&m.addedNodes.forEach(nd=>{const t=nd&&nd.textContent;if(!t||seenRecently(t))return;logAll0(t)}))}catch(e){}}).observe(L0,{childList:true})}catch(e){}
 
  /* รอบ 161 (ผู้บงการสั่ง ศึกษาเกมระดับโลก): บันทึกข้อความเลื่อนอ่านได้ตรงๆ ไม่ต้องเข้าโหมดอ่านย้อนหลัง
@@ -11648,7 +11734,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
     else if(k.length===1||/^F\d+$/.test(k)||k==='Enter'||k==='Delete'||k==='Backspace'){e.preventDefault()}}catch(x){LR.err++}});
   LA.addEventListener('focusout',()=>{setTimeout(()=>{try{if(LR.on&&!LA.contains(document.activeElement))LR.on=false}catch(x){}},0)})}
  const _say=say,UIF=PV9.__UIF={n:0};
- say=function(t,sys,nh){if(devHush(t,sys))return;/* รอบ 292: ก่อนลงบันทึกข้อความและประวัติ */try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
+ say=function(t,sys,nh){if(devHush(t,sys))return;t=arguments[0]=numSay(t);/* รอบ 317 *//* รอบ 292: ก่อนลงบันทึกข้อความและประวัติ */try{if(typeof t==='string'&&t&&nh!==1){const k=kind(t),mu=!sys&&muted(k,sys);/* รอบที่ 70: ข้อความตอบปุ่มที่เพิ่งกด (เปิดเมนู เปิดกระเป๋า เลื่อนรายการ ร้านค้า ตั้งค่า เช็กต่างๆ) ยังอ่านออกเสียงตามปกติ แต่ไม่ขึ้นบันทึกเหตุการณ์และไม่เก็บในประวัติ ไม่ให้รก ยกเว้นเรื่องสำคัญ (histKeep) อันตราย แชท และผู้เล่นเข้าออก */
    const ui=k!=='danger'&&k!=='chat'&&k!=='join'&&!histKeep(t)&&(mode==='menu'||mode==='input'||Date.now()-uIn<700);if(ui)UIF.n++;
    if(ui){RC.push([t,Date.now()]);if(RC.length>60)RC.shift();if(mu){lastSay=t;lastSayT=Date.now();return}return _say.apply(this,arguments)}
    logMark(t);/* ข้อความที่เกมสั่งให้อ่านเสมอ (ชื่อรายการในเมนู ร้านค้า กระเป๋า) ไม่ถูกปิดเสียงตามหมวด แม้ในชื่อจะมีคำว่าฟื้นเลือดหรือได้รับ */
@@ -11936,7 +12022,7 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
 try{(()=>{/* ===== รอบที่ 46 ===== */
  const snd=(k,g,at)=>{try{return snd18(k,g,at)}catch(e){return false}};
  /* ---------- พลังรบ ---------- */
- const myPw=()=>{try{return Math.max(0,POW123(atk(),defn(),mhp(),mqi(),S.step))}catch(e){return 0}};PV9.__MYPW=myPw;/* รอบ 135: ใช้สูตรเดียวกับปุ่ม L และ C (POW123) เดิม โจมตี+ป้องกันx3+เลือด/20 อันดับ F6 จึงต่ำกว่าที่ L และ C บอก */
+ const myPw=()=>{try{return Math.max(0,POW123(atk(),defn(),mhp0(),mqi(),S.step))}catch(e){return 0}};PV9.__MYPW=myPw;/* รอบ 135: ใช้สูตรเดียวกับปุ่ม L และ C (POW123) เดิม โจมตี+ป้องกันx3+เลือด/20 อันดับ F6 จึงต่ำกว่าที่ L และ C บอก */
  {const op=PV9.__PEX;PV9.__PEX=pl=>{try{if(op)op(pl)}catch(e){}pl.pw=myPw();try{const t=typeof PV9.__PTYID==='function'?String(PV9.__PTYID()||''):'';if(t)pl.tm=t.slice(0,40)}catch(e){}}}
  A.rank=async function(){say('กำลังดูอันดับพลังรบ');try{const V=HOOK.vc(),M=V.MP;if(!M||!M.rt||!M.ready)return say('ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ ดูอันดับไม่ได้');const n0=V.srvNow(),u=M.auth.currentUser?M.auth.currentUser.uid:'',F={};
    const snap=await M.rt.get(M.rt.ref(M.rdb,'presence'));snap.forEach(cs=>{cs.forEach(us=>{const v=us.val();if(!v||typeof v.t!=='number'||v.t<n0-120000)return;const o=F[us.key];if(o&&o.t>=v.t)return;F[us.key]={n:String(v.n||'ผู้ฝึกตน').slice(0,20),lv:typeof v.lv==='number'?v.lv:-1,pw:typeof v.pw==='number'?v.pw:0,t:v.t}})});
@@ -11995,7 +12081,7 @@ try{(()=>{/* ===== รอบที่ 46 ===== */
  CHK.push(()=>{const o=[];
   if(typeof PV9.__AUTO2!=='function')o.push('ออโต้: ระบบใช้ทักษะทุกช่องไม่พร้อม');
   if(typeof A.rank!=='function')o.push('อันดับพลังรบ: เมนูไม่พร้อม');
-  if(!(myPw()>=0))o.push('อันดับพลังรบ: คำนวณพลังรบผิด');try{if(myPw()!==Math.max(0,POW123(atk(),defn(),mhp(),mqi(),S.step)))o.push('อันดับพลังรวม: ค่าใน F6 ไม่ตรงกับปุ่ม L และ C')}catch(e){}
+  if(!(myPw()>=0))o.push('อันดับพลังรบ: คำนวณพลังรบผิด');try{if(myPw()!==Math.max(0,POW123(atk(),defn(),mhp0(),mqi(),S.step)))o.push('อันดับพลังรวม: ค่าใน F6 ไม่ตรงกับปุ่ม L และ C')}catch(e){}
   if(typeof PV9.__GROOM!=='function'||typeof PV9.__GPERM!=='function')o.push('เรือเหาะ: ระบบสิทธิ์แขกไม่พร้อม');
   if(!PV9.__SPAS)o.push('เสียงผู้เล่นอื่น: ตัวนับเสียงไม่พร้อม');
   const mk=PV9.__GMASK?PV9.__GMASK():0;if(!(Number.isInteger(mk)&&mk>=0&&mk<=255))o.push('เรือเหาะ: ค่าสิทธิ์แขกผิด '+mk);
@@ -12249,7 +12335,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(L.length){psnd('swell',S.x,S.y,.5);act('plvup');say(L.map(q=>q.n+' เลื่อนระดับเป็น'+realmName(q.rm)).join(' และ ')+' แข็งแกร่งขึ้น เลือดเต็ม')}}catch(e){PT.err++}});
  /* โดนลูกหลงตอนเจ้าถูกผู้เล่นอื่นโจมตี แล้วสัตว์อสูรกระโจนเข้าใส่ผู้โจมตี */
  PV9.__PETHIT=(d,src,from,kn,how)=>{try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0)||!(d>0))return null;const dm=Math.max(1,Math.round(d*100/(100+pDef(p))));PT.pvp={id:from,until:Date.now()+12000};PT.n.pvh=(PT.n.pvh|0)+1;PT.msgs.push(src+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,kn?' '+kn+' ':src+' ',how);return{dead:!(p.hp>0),n:p.n}}catch(e){PT.err++;return null}};
- PV9.__PTPVP=(from,att,dm,nm)=>{PV9.__PVPHT=Date.now();try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm*.3)),String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
+ PV9.__PTPVP=(from,att,dm,nm)=>{PV9.__PVPHT=Date.now();pw304Rep(from,dm);try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm/hpU()*.3)),/* รอบ 317: เลือดของสัตว์อสูรยังเป็นหน่วยเดิม */String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
  /* ---------- ข้อมูลตำแหน่งให้ผู้เล่นอื่น ---------- */
  /* รอบ 173: ข้อมูลสัตว์อสูรของผู้อื่นครบ ขั้น ความแข็งแกร่ง พลังรวม เลือด โจมตี ป้องกัน (คิดจากชนิด ขั้น ความแข็งแกร่ง สูตรเดียวกับเจ้าของ) */
  PV9.__MYPETV=()=>{try{const t=ptPub();return t&&t[6]!==1?{id:'pt:me',n:String(S.pname||'เจ้า'),pt:t,me:1}:null}catch(e){return null}};/* รอบ 173: สัตว์อสูรของเจ้าในหมวดเลือกเป้าสัตว์อสูร */
@@ -13397,7 +13483,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const L=v+1,c=pgCost(L);menu(N[0]+' ชั้น '+v+' ไปชั้น '+L+' ใช้'+I[N[2]].n+' '+c.m+' ชิ้น มี '+cnt(N[2])+' ค่าใช้จ่าย '+priceTxt(c.fee),[{t:'เริ่มฝึก',a:1},{t:'ยกเลิก'}],{ent:x=>{if(!x.a){mode='play';return say('ยกเลิก')}
    if(cnt(N[2])<c.m){mode='play';return say(I[N[2]].n+'ไม่พอ ต้องใช้ '+c.m+' มี '+cnt(N[2]))}
    payMenu(c.fee,N[0]+' ชั้น '+L,()=>{mode='play';mn=null;if(pg()[k]!==v||cnt(N[2])<c.m){payBack(c.fee,'pg');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าใช้จ่ายแล้ว')}
-    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+F(mhp())+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null},'pg,'+k+','+L+','+S.step)}})}
+    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+hpX()+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null},'pg,'+k+','+L+','+S.step)}})}
  const ins=()=>{if(!S.ins||typeof S.ins!=='object'||Array.isArray(S.ins))S.ins={};return S.ins};
  const insCap=id=>5+etier(id),insLv=id=>{const v=Math.floor(+ins()[id]||0);return I[id]?Math.max(0,Math.min(insCap(id),v)):0};
  function insMenu(){const SL=[['wpn','อาวุธ',S.wpn],['arm','เกราะ',S.arm]].concat(ACSK.map(k=>[k,ACSL[k],accOf(k)])).filter(a=>a[2]&&I[a[2]]);
@@ -13963,7 +14049,7 @@ try{(()=>{/* ===== รอบที่ 59 (12 พ.ย. 2569): ตัวตรว�
   /* 7) สัตว์อสูรในคอก */
   try{const P=PETAPI9;if(P&&Array.isArray(S.pen))S.pen.forEach(p=>{if(!p||!P.ok(p.k))return;const mx=P.mhp(p);if(!fin(p.hp)||p.hp>mx+1||p.hp<0){p.hp=Math.max(0,Math.min(mx,fin(p.hp)?p.hp:mx));note('penhp','เลือดอสูรในคอกผิดปกติ',true)}})}catch(e){}
   /* 8) ค่าพลังต้องไม่ต่ำกว่าค่าพื้นฐานของขั้น (จดอย่างเดียว) */
-  try{const r=R[S.step];if(r){const a=atk(),h=mhp(),q=mqi(),d=defn();if(!(fin(a)&&a>=r[0]*.999))warnOnce('atkbase','พลังโจมตี '+a+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[0]);if(!(fin(h)&&h>=r[1]*.999))warnOnce('hpbase','เลือดสูงสุด '+h+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[1]);if(!(fin(q)&&q>=r[2]*.999))warnOnce('qibase','ลมปราณสูงสุด '+q+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[2]);if(!(fin(d)&&d>=5))warnOnce('defbase','ป้องกัน '+d+' ต่ำกว่า 5')}}catch(e){IV.err++}
+  try{const r=R[S.step];if(r){const a=atk(),h=mhp0(),q=mqi(),d=defn();if(!(fin(a)&&a>=r[0]*.999))warnOnce('atkbase','พลังโจมตี '+a+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[0]);if(!(fin(h)&&h>=r[1]*.999))warnOnce('hpbase','เลือดสูงสุด '+h+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[1]);if(!(fin(q)&&q>=r[2]*.999))warnOnce('qibase','ลมปราณสูงสุด '+q+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[2]);if(!(fin(d)&&d>=5))warnOnce('defbase','ป้องกัน '+d+' ต่ำกว่า 5')}}catch(e){IV.err++}
   /* 9) หลอมเพิ่มชั้นแล้วค่าต้องขึ้น (ตรวจอุปกรณ์ที่สวมอยู่ทีละชิ้น จดอย่างเดียว) */
   try{const ids=[S.wpn,S.arm].concat(ACSK.map(k=>accOf(k))).filter(id=>id&&I[id]);ids.forEach(id=>{['atk','def'].forEach(k=>{if(!I[id][k])return;const L=enh(id),c=ecap(id);const v0=eStat(id,k,L),v1=L<c?eStat(id,k,L+1):v0;if(!fin(v0)||v0<(+I[id][k]||0))warnOnce('es_'+id+k,'ค่า '+k+' ของ '+id+' ต่ำกว่าค่าเดิมของชิ้น');if(L<c&&!(v1>v0))warnOnce('eu_'+id+k,'หลอม '+id+' เพิ่มชั้นแล้วค่า '+k+' ไม่ขึ้น')})})}catch(e){IV.err++}
   /* 10) ทรัพย์สินลดฮวบโดยไม่ได้อยู่ในเมนูซื้อขาย (จดอย่างเดียว) */
@@ -15144,7 +15230,7 @@ try{(()=>{
   if(o.role==='shipw'){return say2('เรือยอดเยี่ยมข้ามทะเลสู่ทวีปรอบนอก 5 นาที เรือชั้นรองช้ากว่า ฉีกมิติก้อนละ 10 หินสุดยอด ยันต์ย่นทางซื้อหลอมได้ที่เมืองโหวเฟิน เรือแล่นอยู่ลงเรือไม่ได้ กด R บนเรือฟังพิกัดเรือ')}
   if(o.role==='miner'){return say2('ทุกสถานที่ป่าเขามีสายแร่วิญญาณหกจุด กด Enter ขุด ขุดซ้ำได้ทุก 20 นาที ได้แก่นอสูรตามขั้นของที่นั้น'+(()=>{const w=W.find(q=>q.npc==='nlrefine'&&PM[(q.hz||q.z)]);return w?' '+String(w.n).replace(/ \(.*\)$/,'')+' ที่'+PM[w.hz||w.z].n+' รวมห้าก้อนเป็นขั้นถัดไป':''})())}
   if(o.role==='hunter'){return say2('สมบัติซ่อนมีที่ละสองจุด บางจุดต้องขุด บางจุดต้องฟันเถาวัลย์ บางจุดเป็นถ้ำพำนัก สมบัติประจำถิ่นของบอสซื้อไม่ได้ ต้องล่าเอง'+(()=>{const w=W.find(q=>q.npc==='nlbuy'&&PM[(q.hz||q.z)]);return w?' คนรับซื้ออยู่ที่'+PM[w.hz||w.z].n+' ให้หินวิญญาณ':''})())}
-  if(o.role==='doctor'){return say2('เลือดเจ้าตอนนี้ '+Math.floor(S.hp).toLocaleString('en-US')+' จาก '+Math.floor(mhp()).toLocaleString('en-US')+' โอสถโลหิตวิหคชาดขายที่ร้านโอสถของดินแดนนี้ ฟื้นมากกว่าโอสถทวีปรอบนอก')}
+  if(o.role==='doctor'){return say2('เลือดเจ้าตอนนี้ '+hpN()+' จาก '+hpX()+' โอสถโลหิตวิหคชาดขายที่ร้านโอสถของดินแดนนี้ ฟื้นมากกว่าโอสถทวีปรอบนอก')}
   if(o.role==='inn'){const e=W.filter(w=>w.z===o.z&&w.bld==='inn').map(w=>({w,d:Math.hypot(w.x-S.x,w.y-S.y)}))[0];return say2(e?'โรงเตี๊ยมอยู่ทาง'+dirW(e.w)+' '+Math.round(e.d)+' ก้าว พักฟื้นเลือดและปราณได้':'นครนี้ไม่มีโรงเตี๊ยม ไปพักที่เมืองดาวสวรรค์ได้')}
   if(o.role==='fish'){return say2('ระหว่างแล่นเรือมีคลื่น แผ่นดินไหว พายุ เรือชน โจรสลัด และซากเรือ อย่างหลังมีของให้เก็บ อย่ากลัวเลย ไม่ทำให้ตาย')}
   if(o.role==='elder'){return say2('ผู้ที่มาจากทวีปรอบนอก จงชุบร่างกายในดินแดนประจำธาตุให้ครบเก้าธาตุ แล้วร่างกายจะแกร่งพอรับปราณที่นี่')}
@@ -15627,7 +15713,7 @@ try{(()=>{
  const vtGo=()=>{const d=VT.d,k=VT.k;VT.on=0;const G=grpP();if(k==='far'&&G.p<PTH)return vtCancel('พลังรวมไม่พอค้ำรอยแยกข้ามทวีป ผู้ร่วมฉีกไม่อยู่ครบ');const g=G.n;VT.g=g;
   const ch=blade(k,G),now=Date.now();let msg='';
   if(Math.random()<ch){VT.blade++;fx('vt85x');const rs=Math.min(.3,lvOf('metal')*ERS/100),dm=Math.round(mhp()*(.25+Math.random()*.55)*(1-rs));
-   if(!godOn()&&S.hp<=dm){VT.die++;sv();return die('ใบมีดมิติฉีกร่างเจ้าขาดกลางรอยแยก')}if(!godOn())S.hp=Math.max(1,S.hp-dm);msg=' กลางรอยแยกเจอใบมีดมิติ ฉีกร่างเสียเลือด '+F(dm)+(rs>0?' ชุบร่างธาตุทองต้านไว้ '+Math.round(rs*100)+'%':'')}
+   if(!godOn()&&S.hp<=dm){VT.die++;sv();return die('ใบมีดมิติฉีกร่างเจ้าขาดกลางรอยแยก')}if(!godOn())S.hp=Math.max(1,S.hp-dm);msg=' กลางรอยแยกเจอใบมีดมิติ ฉีกร่างเสียเลือด '+nShort(dm)+(rs>0?' ชุบร่างธาตุทองต้านไว้ '+Math.round(rs*100)+'%':'')}
   posAllow(3000);S.x=d.x;S.y=d.y;S.med=false;posNote();try{render()}catch(e){}fx('vt85o');sv();
   say('ถึง'+(((zoneAt(S.x,S.y)||{}).n)||d.t)+msg+(k==='far'&&g>1?' พร้อมผู้ร่วมฉีก '+(g-1)+' คน':'')+' ปราณฟื้นช้าไปอีก 10 นาที')};
  setInterval(()=>{try{if(!VT.on)return;const now=Date.now();if(S.x!==VT.x||S.y!==VT.y)return vtCancel('ขยับตัวระหว่างรวมพลัง');if(!(S.hp>0))return vtCancel('บาดเจ็บหนัก');if(TB&&TB.on)return vtCancel('ทัณฑ์สายฟ้าเริ่ม');
@@ -16433,7 +16519,7 @@ try{(()=>{
  const RAT=st=>{st=Math.max(0,st|0);if(st<R.length)return R[st];const k=Math.pow(1.6,st-R.length+1);return R[R.length-1].map(v=>v*k)};
  const nStat=(st,eq)=>{const r=RAT(st),q=eq>0&&Number.isFinite(eq)?eq:1;return{atk:r[0]*q,mhp:r[1]*q,mqi:r[2]*q,def:(5+st*3)*q,bm:1+Math.min(2,st/30)}};/* วิชาที่ผู้ฝึกตนขั้นนั้นมักเรียนได้ ตัวคูณขึ้นช้าๆ ถึงสามเท่าที่ขั้น 60 เท่ากับเพดานของผู้เล่น */
  const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi,st)};
- const myPow=()=>POW123(atk(),defn(),mhp(),mqi(),S.step);
+ const myPow=()=>POW123(atk(),defn(),mhp0(),mqi(),S.step);
  const RINC={fish:30,trader:60,inn:45,flower:25,courier:20,miner:40,shipw:40,guard:50,elder:70,hunter:55,explorer:50,lore:25,disciple:35,rogue:30};
  const aInc=(o,st)=>(RINC[o.role]||(isEld(o)?120:40))*Math.pow(1+st,1.5);
  const pillP=st=>270*Math.pow(1+st,1.5),healP=st=>45*Math.pow(1+st,1.5);
@@ -16581,7 +16667,7 @@ try{(()=>{
    if(D.st>=step()-4){const xp=Math.round(RAT(Math.min(R.length-1,D.st))[3]*.03);if(xp>0){xpg('dux,'+Math.min(R.length-1,D.st)+','+step(),()=>{S.exp+=xp});t+=' ได้แต้มฝึกฝน '+F106(xp)}}else t+=' ฝีมือเขาต่ำกว่าเจ้ามาก เจ้าไม่ได้เรียนรู้อะไรเพิ่ม';
    const A0=D.p5[2],N0=D.p5[3];try{sfx('capwin')}catch(e){}say(t+' '+N+(N0>.7?' กำหมัดแน่น ครั้งหน้าข้าไม่แพ้แน่':A0>.6?' ประสานมือยอมรับ ฝีมือท่านยอดเยี่ยมจริง':' ถอนหายใจ ยอมรับความพ่ายแพ้'))}
   else{P.l++;let t='เจ้าแพ้ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){mny('duel,l,'+amt,()=>{S.coin=Math.max(0,Math.floor(+S.coin||0)-amt)});P.g[k]=(P.g[k]||0)-amt;t+=' เสียเงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
-   try{sfx('caplose')}catch(e){}say(t+' '+N+' เจ้าเหลือเลือด '+F106(S.hp))}
+   try{sfx('caplose')}catch(e){}say(t+' '+N+' เจ้าเหลือเลือด '+hpN())}
   try{save()}catch(e){}}
  /* รอบ 119: ประลองตามพลังรวมจริงทั้งสองฝ่าย เดิมความเสียหายของผู้เล่นคูณวิชา อุปกรณ์ และผลพิเศษอาวุธ แต่เลือดของผู้คนคิดจากตารางขั้นเท่านั้น ผู้เล่นพลังสามพันล้านจึงชนะผู้คนพลังหมื่นล้านในสองท่า
     ตอนนี้ความเสียหายที่ผู้คนรับได้ต่อวินาทีจำกัดตามอัตราส่วนพลังรวม (พลังเท่ากันราวร้อยละ 6 ต่อวินาที ผู้เล่นแข็งกว่าสามเท่าราวร้อยละ 18) และความเสียหายที่ผู้เล่นได้รับอย่างน้อยตามอัตราส่วนเดียวกัน ใครพลังรวมสูงกว่าชนะจริง */
@@ -16593,8 +16679,8 @@ try{(()=>{
    D.qi=Math.min(D.mq,D.qi+D.mq*.01*.3);if(now<D.nx)return;D.nx=now+2200+Math.random()*2600;const d=Math.hypot(S.x-m.x,S.y-m.y);
    if(D.sk.heal&&m.hp<MD[DLK].hp*.35&&D.qi>=D.mq*.15&&now-(D.ht||0)>12000){D.qi-=D.mq*.15;D.ht=now;const h=Math.round(MD[DLK].hp*.12);m.hp=Math.min(MD[DLK].hp,m.hp+h);try{sfx('cast')}catch(e){}return say(D.N+' ใช้'+SK[D.sk.heal].n+' ฟื้นเลือด '+F106(h))}
    const L=D.sk.att.filter(id=>(SK[id].rng||1.5)>=d&&D.qi>=D.mq*.05);if(!L.length)return;const id=L[Math.floor(Math.random()*L.length)],k=SK[id];D.qi-=D.mq*.05;
-   let dm=Math.max(1,Math.round(MD[DLK].atk*k.m*(.8+Math.random()*.4)*100/(100+defn())));dm=hard36(m,dm,1);if(!godOn())S.hp-=dm;medCut183();try{sfx('cast')}catch(e){}
-   say(D.N+' ใช้'+k.n+' ใส่เจ้า เสียเลือด '+F106(dm)+' เหลือ '+F106(S.hp));if(D.lose)return dlEnd(false,'')}catch(e){try{bugLog('รอบ 107','ประลองผิดพลาด '+e)}catch(x){}dlEnd(false,'การประลองถูกยุติ')}}
+   let dm=Math.max(1,Math.round(MD[DLK].atk*k.m*(.8+Math.random()*.4)*100/(100+defn())*hpU()));dm=hard36(m,dm,1);if(!godOn())S.hp-=dm;medCut183();try{sfx('cast')}catch(e){}
+   say(D.N+' ใช้'+k.n+' ใส่เจ้า เสียเลือด '+nShort(dm)+' เหลือ '+hpN());if(D.lose)return dlEnd(false,'')}catch(e){try{bugLog('รอบ 107','ประลองผิดพลาด '+e)}catch(x){}dlEnd(false,'การประลองถูกยุติ')}}
  function duel106(o,amt){const N=nm0(o),st=stOf(o),P=NPD(),k=String(o.n),L=life(o),why=why106(o);if(why)return say(why);if(DL.m)return say('การประลองครั้งก่อนยังไม่จบ');
   const cost=Math.round(mqi()*.1);
   if(amt){amt=Math.floor(+amt||0);if(!(amt>=1))return say('เงินเดิมพันไม่ถูกต้อง');if(Math.floor(+S.coin||0)<amt)return say('เจ้ามีเหรียญทองไม่พอเดิมพัน');if(nGold(o)<amt)return say(N+' ส่ายหน้า เงินข้าไม่พอเดิมพันขนาดนั้น')}
@@ -17137,7 +17223,7 @@ try{(()=>{
    ทดสอบอุปกรณ์ทุกชิ้น 508 ชิ้นแล้วค่าขึ้นทุกชิ้น ตัวตรวจนี้ไว้จับกรณีที่เกิดเฉพาะบางคน */
 try{(()=>{const EQ121={n:0,bad:0,last:'',lastT:0};PV9.__EQ121=EQ121;let dep=0;
  const cur=d=>d.u==='eq'?S.wpn:d.u==='arm'?S.arm:(S.acc&&typeof S.acc==='object'?S.acc[d.slot]:null);
- const F121=v=>Math.round(v).toLocaleString('en-US'),pw0=()=>({a:atk(),d:defn(),p:POW123(atk(),defn(),mhp(),mqi(),S.step)});
+ const F121=v=>Math.round(v).toLocaleString('en-US'),pw0=()=>({a:atk(),d:defn(),p:POW123(atk(),defn(),mhp0(),mqi(),S.step)});
  const dl=P0=>{const P1=pw0(),f=(n,a,b)=>n+' '+F121(a)+(b===a?' เท่าเดิม':' เป็น '+F121(b)+(b>a?' เพิ่ม ':' ลด ')+F121(Math.abs(b-a)));const rc=d=>Math.round(1000000/(100+Math.max(0,d)))/100;return [f('โจมตีรวม',P0.a,P1.a),f('ป้องกันรวม',P0.d,P1.d),f('พลังรวม',P0.p,P1.p)].join(' ')+(P1.d!==P0.d?' โดนโจมตีแล้วรับความเสียหาย '+rc(P0.d)+' เปอร์เซ็นต์ เป็น '+rc(P1.d)+' เปอร์เซ็นต์':'')};PV9.__EQP121=pw0;PV9.__EQD121=dl;
  const st=(id,k)=>{try{return id&&I[id]&&I[id][k]?Math.round(eStat(id,k)*(k==='atk'?hvMulOf(id):1)):0}catch(e){return 0}};/* รอบ 168: นับตัวคูณอาวุธหนัก เดิมเทียบค่าดิบ เปลี่ยนจากอาวุธหนักเป็นอาวุธเบาที่ค่าดิบสูงกว่าเล็กน้อย จดบั๊กปลอม */
  const chk=(id,f,self,args)=>{const d=I[id];if(dep||!d||!['eq','arm','acc'].includes(d.u))return f.apply(self,args);dep++;let r;
@@ -17277,7 +17363,7 @@ try{(()=>{
   else if(m&&!m.duel&&(BOSSREQ[m.k]||BOSSES.includes(m.k)||(MD[m.k]&&MD[m.k].pwboss))&&Number.isFinite(r)&&r>0){const f=C.fall(m)*(arguments[2]?C.SKB:1);C.lf=Math.round(f*100)/100;r=Math.max(1,Math.round(r*f));/* รอบ 168: ครั้งเดียวไม่เกิน 25% ของเลือดสูงสุด ท่าพิเศษ 40% รอดอย่างน้อย 4 ครั้ง ผู้เล่นที่ฟังเสียงมีเวลาวิ่งหนีหรือรักษา */const cp=Math.ceil(mhp()*(arguments[2]?C.CAPS:C.CAPN));if(cp>0&&r>cp){r=cp;C.capN=(C.capN|0)+1}}if(r>1&&!(m&&m.duel)&&HOOK.jdB&&HOOK.jdB('dg'))r=Math.max(1,Math.round(r*.75))/* รอบ 294 ยันต์เกราะเพชร: อสูรและบอสตีเบาลงหนึ่งในสี่ คิดหลังเพดาน ตีแรงแค่ไหนก็เห็นผล */}catch(e){C.err++}return r}}
  C.cal=cal;/* คิดครั้งแรกท้ายส่วน 003020 หลังสูตรกลางพร้อม */setTimeout(cal,3000);setInterval(cal,15000);/* รอบ 168: คิดใหม่ทั้งหมดหลังเกมโหลดของครบ (ของดินแดนใจกลางและระบบอื่นเพิ่มทีหลัง) ค่าเดิมของบอสเก็บใน def0 atk0 ไม่คิดซ้อน */setTimeout(()=>{try{Object.keys(RM).forEach(k=>delete RM[k]);C.L={};C.LN={};cal();C.ready=1}catch(e){C.err++}},9000);
  /* วัดซ้ำด้วยสูตรเดียวกับที่ใช้ตีจริง: เวลาล้มคนเดียว และเปอร์เซ็นต์ที่บอสตีผู้เล่นอัปเต็มขั้นเดียวกัน */
- C.sim=k=>{const d=MD[k],c=C.L[k];if(!d||!c)return null;const p=ref(c.mr),dps=p.atk*Math.max(C.HPS*p.m,mps(c.mr,c.t2))*PW304.thr(d.def,c.mr),hit=PW304.hit(d.atk*1.6,c.mr,c.mr,p.def,1,0)/p.hp;return{ttk:Math.round(d.hp/dps),hit:Math.round(hit*1000)/10}};
+ C.sim=k=>{const d=MD[k],c=C.L[k];if(!d||!c)return null;const p=ref(c.mr),dps=p.atk*Math.max(C.HPS*p.m,mps(c.mr,c.t2))*PW304.thr(d.def,c.mr),hit=PW304.hit(d.atk*1.6,c.mr,c.mr,p.def,1,0)/(p.hp*hpU(c.mr));return{ttk:Math.round(d.hp/dps),hit:Math.round(hit*1000)/10}};
  C.simN=k=>{const d=MD[k],c=C.LN[k];if(!d||!c)return null;const p=ref(c.mr),dps=C.HPS*p.atk*p.m*PW304.thr(d.def,c.mr),hit=d.atk*100/(100+p.def)/p.hp;return{ttk:Math.round(d.hp/dps*10)/10,hit:Math.round(hit*10000)/100,w:c.w}};
  /* รอบ 171: ตัวตรวจอสูรธรรมดา ค่าต่ำกว่าเดิม ถูกเปลี่ยนกลับ ไม่ใช่ตัวเลข / ตัวซ่อม คิดใหม่ */
  const badN=()=>{const o=[];try{if(!(C.TN>=5&&C.FRN>=.012))o.push('รอบ 171 อสูร: เป้าความโหดถูกลดลง');if(!(C.CAPM>0&&C.CAPM<=.34))o.push('รอบ 171 อสูร: เพดานต่อครั้งผิด');
@@ -17291,7 +17377,7 @@ try{(()=>{
 })()}catch(e){console.error('R125B',e);try{bugLog('รอบ 125 บอส','ไม่สำเร็จ: '+e)}catch(x){}}
 /* รอบ 125 (20 พ.ย. 2569): ผู้เล่นพลังใกล้กันตีกันไม่ตาย (ตัวคำนวณอยู่ที่ pvpFloor125 ในระบบต่อสู้ผู้เล่น) ข่าว คู่มือ ตัวตรวจ */
 try{(()=>{
- CHK.push(()=>{const o=[];try{/* รอบ 304: ขั้นต่ำความเสียหายรอบ 125 (pvpFloor125) ถูกแทนด้วยสูตรเดียว PW304 ส่วน 003020 ตัวตรวจนี้เฝ้าเรื่องเดิม: ผู้เล่นพลังเท่ากันต้องตีกันตายได้ */const t=PWT304[Math.min(S.step|0,PWT304.length-1)];if(typeof pw304In!=='function'||!t)o.push('รอบ 125: ตัวคิดความเสียหายสู้ผู้เล่นหาย');else{const v=PW304.hit(mhp()*t[0]/33.3/.6,S.step,S.step,t[1],1,0);if(!(v>=mhp()*.005))o.push('รอบ 125: ผู้เล่นพลังเท่ากันตีกันแทบไม่ลด '+v)}}catch(e){o.push('รอบ 125 ตัวตรวจพัง '+e.message)}return o});
+ CHK.push(()=>{const o=[];try{/* รอบ 304: ขั้นต่ำความเสียหายรอบ 125 (pvpFloor125) ถูกแทนด้วยสูตรเดียว PW304 ส่วน 003020 ตัวตรวจนี้เฝ้าเรื่องเดิม: ผู้เล่นพลังเท่ากันต้องตีกันตายได้ */const t=PWT304[Math.min(S.step|0,PWT304.length-1)];if(typeof pw304In!=='function'||!t)o.push('รอบ 125: ตัวคิดความเสียหายสู้ผู้เล่นหาย');else{const v=PW304.hit(mhp()/33.3/.6,S.step,S.step,t[1],1,0);if(!(v>=mhp()*.005))o.push('รอบ 125: ผู้เล่นพลังเท่ากันตีกันแทบไม่ลด '+v)}}catch(e){o.push('รอบ 125 ตัวตรวจพัง '+e.message)}return o});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-20',c:[C_FIX],gd:'r125',h:'สู้ผู้เล่น พลังใกล้กันตีกันตายได้จริงแล้ว ผู้ที่พลังสูงกว่าได้เปรียบชัด รอบ 125',b:[
   'เดิมผู้ฝึกตนพลังรวมหลายหมื่นล้านตีกันแทบไม่ลด เพราะความเสียหายถูกป้องกันหักเหลือไม่กี่ส่วนร้อย แล้วผู้ที่พลังต่ำกว่าถูกหักอีกชั้น ตีหนึ่งครั้งได้น้อยกว่าเลือดที่ฟื้นเอง จึงยืนคุยกันได้สบาย',
   'ตอนนี้ทุกการตีผู้เล่นมีขั้นต่ำตามเลือดสูงสุดของผู้ถูกตี พลังเท่ากัน ตีธรรมดาครั้งละราว 3 ส่วนร้อยของเลือด วิชาแรงได้มากกว่าตามความแรงของวิชา สูงสุด 4 เท่า',
@@ -17484,7 +17570,7 @@ try{(()=>{
  const vipInfo=()=>{const l=vip(),nx=VIPT[l];menu('ระดับเซียนสะสม ระดับ '+l+' หยกที่เติมสะสม '+F(P.paid),[{t:l?'ตอนนี้ แต้มฝึกฝนทุกทาง +'+(l*2)+'% ถาวร ของรายวันได้หินเพิ่ม '+(l*20)+'% ของชีพจรวังเซียนหนึ่งสาย':'ยังไม่มีระดับ เติมหยกสะสม 350 ขึ้นไปได้ระดับ 1'},{t:nx?'ระดับถัดไปต้องเติมสะสม '+F(nx)+' หยก ขาดอีก '+F(nx-(+P.paid||0)):'ระดับสูงสุดแล้ว'},
    ...VIPT.map((v,i)=>({t:'ระดับ '+(i+1)+' สะสม '+F(v)+' หยก แต้มฝึกฝน +'+((i+1)*2)+'% หินรายวัน '+((i+1)*20)+'% ของชีพจรหนึ่งสาย'+(i===4?' ได้ฉายา เซียนทองคำ':i===9?' ได้ฉายา จักรพรรดิเซียน':'')}))],{ent:x=>say(x.t,1)})};
  const titleMenu=()=>{const L=titles(),c=S.prm126||(S.prm126={own:[],mo:0}),fe=HOOK.fest&&HOOK.fest.ttOff?HOOK.fest.ttOff():null;if(!L.length&&!fe)return say('ยังไม่มีฉายาจากร้านหยกเซียน ซื้อฉายาในร้าน หรือได้จากตราสมาชิกและระดับเซียนสะสม');
-  menu('ฉายาของเจ้า ใช้อยู่ '+(curTitle()||'ไม่มี')+' ใช้ได้ทีละฉายา',L.map(t=>({t:(t===curTitle()?'ใช้อยู่ ':'')+'ฉายา '+t+' โจมตี เลือด ป้องกัน +'+Math.round(tpw(t)*100)+'%',v:t})).concat(L.length?[{t:'ไม่ใช้ฉายาจากร้าน',v:''}]:[],fe?[{t:fe.t,fe:1}]:[]),{ent:x=>{mode='play';if(x.fe)return fe.f();const p0=POW123(atk(),defn(),mhp(),mqi(),S.step);c.ts=x.v;ctC.t=0;fx('prmopen',1);try{save()}catch(e){}const p1=POW123(atk(),defn(),mhp(),mqi(),S.step);say((x.v?'ใช้ฉายา '+x.v+' แล้ว ผู้อื่นได้ยินในแชทและรายชื่อผู้เล่น':'เลิกใช้ฉายาจากร้านแล้ว')+' พลังรวม '+F(p0)+' เป็น '+F(p1))}})};
+  menu('ฉายาของเจ้า ใช้อยู่ '+(curTitle()||'ไม่มี')+' ใช้ได้ทีละฉายา',L.map(t=>({t:(t===curTitle()?'ใช้อยู่ ':'')+'ฉายา '+t+' โจมตี เลือด ป้องกัน +'+Math.round(tpw(t)*100)+'%',v:t})).concat(L.length?[{t:'ไม่ใช้ฉายาจากร้าน',v:''}]:[],fe?[{t:fe.t,fe:1}]:[]),{ent:x=>{mode='play';if(x.fe)return fe.f();const p0=POW123(atk(),defn(),mhp0(),mqi(),S.step);c.ts=x.v;ctC.t=0;fx('prmopen',1);try{save()}catch(e){}const p1=POW123(atk(),defn(),mhp0(),mqi(),S.step);say((x.v?'ใช้ฉายา '+x.v+' แล้ว ผู้อื่นได้ยินในแชทและรายชื่อผู้เล่น':'เลิกใช้ฉายาจากร้านแล้ว')+' พลังรวม '+F(p0)+' เป็น '+F(p1))}})};
  setTimeout(()=>{try{const C=PV9.__CS100;if(C&&typeof C.tt==='function'&&!C.tt._p128){const ot=C.tt;const f=function(){let b='';try{b=ot.apply(this,arguments)||''}catch(e){}const t=curTitle();return String((t?'ฉายา'+t+(b?' ':''):'')+b).slice(0,90)};f._p128=1;C.tt=f}}catch(e){er('ฉายา',e)}},2000);
  /* ---------- ฟังบัญชีบนเซิร์ฟเวอร์ ---------- */
  const attach=()=>{try{const M=MPx();if(!M){fromCache();return}if(P.perm&&Date.now()-P.perm<120000&&!P.sub)return;const u=M.auth.currentUser.uid;if(P.sub&&P.uid===u)return;P.sub=1;P.uid=u;let a=0,b=0;
@@ -17675,7 +17761,7 @@ try{(()=>{
   if(c.k==='fruit'){if(TB.on)return say('ทัณฑ์สายฟ้ากำลังดำเนินอยู่ กินผลวิญญาณไม่ได้');if(S.step>=stepCap())return say('เจ้าถึงขั้นสูงสุดแล้ว ผลวิญญาณไม่ช่วยอะไร ยังไม่เสียผล');const need=+((R[S.step]||[])[3])||0;if(!(need>0))return say('ขั้นนี้ยังคิดแต้มไม่ได้ ยังไม่เสียผล');
    if(!useC(id))return say('ไม่มี'+c.n);const g=Math.max(1,Math.round(need*.15));xpg('pcfx,'+S.step,()=>{S.exp=(+S.exp||0)+g});fx('pcfruit',1);try{save()}catch(e){}return say('กิน'+c.n+' ปราณบริสุทธิ์ไหลเข้าร่าง ได้แต้มฝึกฝน '+F(g)+' แต้มฝึกฝนตอนนี้ '+F(S.exp)+' จากที่ต้องใช้ '+F(need)+' เหลือผล '+cntC(id))}
   if(c.k==='cure'){const n0=Date.now(),had=!!(S.poison&&+S.poison.until>n0)||+S.fear>n0;if(!had&&S.hp>=mhp())return say('ไม่มีพิษหรือความหวาดกลัวในร่าง และเลือดเต็มอยู่แล้ว ยังไม่เสียยา');if(!useC(id))return say('ไม่มี'+c.n);
-   delete S.poison;S.fear=0;S.hp=Math.min(mhp(),(+S.hp||0)+Math.round(mhp()*.3));fx('pccure',1);return say('กิน'+c.n+(had?' พิษและความหวาดกลัวหายหมดแล้ว':'')+' ฟื้นเลือด 30 เปอร์เซ็นต์ เลือดตอนนี้ '+F(S.hp)+' เหลือยา '+cntC(id))}
+   delete S.poison;S.fear=0;S.hp=Math.min(mhp(),(+S.hp||0)+Math.round(mhp()*.3));fx('pccure',1);return say('กิน'+c.n+(had?' พิษและความหวาดกลัวหายหมดแล้ว':'')+' ฟื้นเลือด 30 เปอร์เซ็นต์ เลือดตอนนี้ '+hpN()+' เหลือยา '+cntC(id))}
   if(c.k==='pet'){const A9=PETAPI9;if(!A9||typeof A9.gain!=='function'||typeof A9.need!=='function')return say('ระบบสัตว์อสูรยังไม่พร้อม ยังไม่เสียโอสถ');if(cntC(id)<1)return say('ไม่มี'+c.n);const L=(A9.pets()||[]).filter(p=>p&&typeof p==='object');if(!L.length)return say('ไม่มีสัตว์อสูรในแหวน ยังไม่เสียโอสถ');
    const bf=L.map(p=>({xp:p.xp,rm:p.rm,hp:p.hp}));let up=0;L.forEach(p=>{try{const nd=+A9.need(p)||0;if(nd>0)up+=A9.gain(p,Math.max(1,Math.round(nd*.25)))|0}catch(e){}});const fed=L.filter((p,i)=>p.xp!==bf[i].xp||p.rm!==bf[i].rm).length;
    if(!fed)return say('สัตว์อสูรทุกตัวในแหวนติดทัณฑ์หรือถึงขั้นสูงสุดแล้ว ยังไม่เสียโอสถ');if(!useC(id)){L.forEach((p,i)=>Object.assign(p,bf[i]));return say('ไม่มี'+c.n)}
@@ -18159,7 +18245,7 @@ try{(()=>{/* ===== รอบ 159 (22 พ.ย. 2569 ผู้บงการส�
    if(cat==='pet'){const t=v.v.pt;return say(nameOf(cat,v)+' เลือด '+(Number.isFinite(+t[11])&&+t[12]>0?F(t[11])+' จาก '+F(t[12])+' ':'')+'('+Math.max(0,Math.min(100,t[5]|0))+' เปอร์เซ็นต์) อยู่'+dirT(v.x,v.y),1)}
    if(cat==='fol'){const q=await foReal(v);if(!q)return say(fName(v)+' '+lvT(v)+' อยู่'+dirT(+v.x,+v.y)+' ยังไม่มีข้อมูลเลือด',1);const [,h1,m1]=q;return say(fName(v)+(h1>0?' เลือด '+F(h1)+' จาก '+F(m1)+' ('+Math.max(0,Math.min(100,Math.round(100*h1/Math.max(1,m1))))+' เปอร์เซ็นต์)':' ตายอยู่ รอฟื้น')+' อยู่'+dirT(+v.x,+v.y),1)}/* รอบ 173: F เช็กเลือดศิษย์ได้เหมือนอสูร */
    const c=await getCard(v.id);if(!c||!(+c.mh>0))return say(pName(v)+' '+lvT(v)+' อยู่'+dirT(+v.x,+v.y)+' ยังไม่มีข้อมูลเลือด',1);
-   say(pName(v)+' เลือด '+F(c.hp)+' จาก '+F(c.mh)+' ('+Math.max(0,Math.min(100,Math.round(100*(+c.hp||0)/(+c.mh))))+' เปอร์เซ็นต์) อยู่'+dirT(+v.x,+v.y)+ago(c),1)}catch(e){er('เช็กเลือดผู้เล่น',e)}};
+   say(pName(v)+' '+cardHpT(c)+' อยู่'+dirT(+v.x,+v.y)+ago(c),1)}catch(e){er('เช็กเลือดผู้เล่น',e)}};
  const info=async(v,bk)=>{try{if(!v||typeof v.id!=='string')return say('ไม่พบผู้เล่นคนนี้แล้ว');if(!on())return say(offTxt,1);say('กำลังเปิดข้อมูล '+String(v.n||''),1);const c=await getCard(v.id);
    let L;if(c){L=cardLines(c,0)}else{const tn=pName(v),nn=String(v.n||'ผู้ฝึกตน');L=[{t:nn},...(tn!==nn?[{t:'ฉายาที่เติม '+tn.replace(nn,'').trim().replace(/^ฉายา/,'')}]:[]),{t:'ขั้นพลัง '+lvT(v)},...(+v.pw>0?[{t:'พลังรวม '+F(v.pw)}]:[]),{t:'ยังไม่มีข้อมูลเลือด โจมตี ป้องกัน และอุปกรณ์ เกมของผู้เล่นคนนี้อาจเป็นรุ่นเก่า'}]}
    {const q=((HOOK.liveAll&&HOOK.liveAll())||[]).find(o=>o&&o.id===v.id),z=q&&zoneAt(+q.x,+q.y),mz=zoneAt(S.x,S.y);if(z&&mz&&z.id===mz.id&&Math.hypot(q.x-S.x,q.y-S.y)<=R9)L.push({t:'อยู่'+dirT(+q.x,+q.y)})}/* รอบ 318 (ผู้บงการสั่ง): ไม่บอกที่อยู่ของผู้เล่นที่ไม่ได้อยู่ใกล้ เป็นเพื่อนกันแล้วถามได้ที่เมนูเพื่อน ดูจากคนรอบตัวตอนนี้ ไม่ใช้ตำแหน่งในรายชื่อที่เก่าได้ถึง 10 วินาที */
@@ -18172,7 +18258,7 @@ try{(()=>{/* ===== รอบ 159 (22 พ.ย. 2569 ผู้บงการส�
  const folInfo=async v=>{try{const u=me(),id0=String(v.id||'');if(u&&id0.indexOf(u+'~')===0&&PV9.__FOINFO&&PV9.__FOINFO(String(v.n||'')))return}catch(e){}
   try{/* รอบ 173: ศิษย์ของผู้อื่น ค่าจริงจากบัตรข้อมูลของเจ้าของ (fo:ชื่อ:...) เกมของเจ้าของรุ่นเก่ายังไม่ส่ง จึงบอกค่าพื้นฐานตามขั้นแทน */let bs=[];say('กำลังเปิดข้อมูล '+String(v.n||''),1);const real=await foReal(v);
   if(real){const [st,hp,mh,at,df,pw]=real;bs=[{t:'ขั้นพลัง '+realmName(Math.max(0,Math.min(R.length-1,st)))},{t:'พลังรวม '+F(pw)},{t:hp>0?'เลือด '+F(hp)+' จาก '+F(mh)+' ('+Math.max(0,Math.min(100,Math.round(100*hp/Math.max(1,mh))))+' เปอร์เซ็นต์)':'ตายอยู่ รอฟื้นที่สำนัก'},{t:'โจมตี '+F(at)},{t:'ป้องกัน '+F(df)}]}
-  else{const st=Number.isFinite(+v.lv)?Math.max(0,Math.min(R.length-1,+v.lv|0)):-1;if(st>=0)bs=[{t:'ขั้นพลัง '+lvT(v)},{t:'เลือดพื้นฐานตามขั้น '+F(R[st][1])},{t:'โจมตีพื้นฐานตามขั้น '+F(R[st][0]*.6)},{t:'ป้องกันพื้นฐานตามขั้น '+F(20+12*st)},{t:'เกมของเจ้าสำนักยังเป็นรุ่นเก่า ยังไม่ส่งค่าจริงมา'}]}
+  else{const st=Number.isFinite(+v.lv)?Math.max(0,Math.min(R.length-1,+v.lv|0)):-1;if(st>=0)bs=[{t:'ขั้นพลัง '+lvT(v)},{t:'เลือดพื้นฐานตามขั้น '+nShort(R[st][1]*hpU(st),1)},{t:'โจมตีพื้นฐานตามขั้น '+F(R[st][0]*.6)},{t:'ป้องกันพื้นฐานตามขั้น '+F(20+12*st)},{t:'เกมของเจ้าสำนักยังเป็นรุ่นเก่า ยังไม่ส่งค่าจริงมา'}]}
   if(mode!=='play'&&mode!=='menu')return;
   menu('ข้อมูล '+String(v.n||'ผู้ติดตาม')+' เลื่อนลงอ่านทีละบรรทัด',[{t:String(v.n||'ผู้ติดตาม')},{t:v.rk==='e'?'ผู้อาวุโสของสำนัก':'ศิษย์ของสำนัก'},...(v.sn?[{t:'สำนัก'+v.sn}]:[]),...(v.ow?[{t:'เจ้าสำนัก '+v.ow}]:[]),...(bs.length?bs:[{t:'ขั้นพลัง '+lvT(v)}]),{t:'อยู่'+dirT(+v.x,+v.y)}],{ent:x=>say(x.t,1)})}catch(e){er('ดูข้อมูลศิษย์',e)}};
  /* Enter: คนที่อยู่ใกล้ (ไม่เกิน 3 ก้าว) และคนที่เลือกไว้ด้วย Tab */
@@ -18318,7 +18404,7 @@ try{(()=>{
    else{if(!(p0<=p1&&p1<p2&&p2<p3))o.push('รอบ 162: พลังรวมไม่ขึ้นตามป้องกัน');if(p1<old(r)||Math.abs(p1-old(r))>old(r)*.02)o.push('รอบ 162: ชุดดีที่สุดของขั้นพลังรวมไม่เท่าเดิม');[0,r,r*2,r*3.5].forEach(d=>{if(POW123(aa,d,h,q,st)<old(d))o.push('รอบ 162: พลังรวมต่ำกว่าสูตรเดิม')});
 }
    {const s4=Math.min(40,R.length-1),r4=pw162Ref(s4),R4=R[s4],q4=d=>POW123(R4[0],d,R4[1],R4[2],s4);if(!(r4>0&&q4(r4*3.5)>=q4(r4)*1.15))o.push('รอบ 162: ชุดตำนานพลังรวมขึ้นไม่ชัด (ขั้น 40)')}/* รอบ 167: ส่วนเกินอ้างอิงเป็นรากที่สอง เกณฑ์ 1.15 เท่า (วัดได้ราว 1.2) */
-   if(PV9.__MYPW&&Math.abs(PV9.__MYPW()-POW123(atk(),defn(),mhp(),mqi(),S.step))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
+   if(PV9.__MYPW&&Math.abs(PV9.__MYPW()-POW123(atk(),defn(),mhp0(),mqi(),S.step))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
   return o};
  CHK.push(()=>{try{return bad162()}catch(e){return['รอบ 162 ตัวตรวจพัง '+e.message]}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{bad162().forEach(m=>is.push(m))}catch(e){is.push('รอบ 162 ตัวตรวจตอนเริ่มพัง '+e.message)}});
@@ -18389,8 +18475,8 @@ try{(()=>{
    if(bad)o.push('วิญญาณอุปกรณ์: ข้อมูลวิญญาณเสีย '+bad+' ดวง');if(dup)o.push('วิญญาณอุปกรณ์: วิญญาณซ้ำ '+dup+' ดวง');if(over)o.push('วิญญาณอุปกรณ์: ค่าวิญญาณเกินเพดาน '+over+' ค่า');
    Object.keys(K).forEach(k=>{if(!slK().includes(k))o.push('วิญญาณอุปกรณ์: ช่องฝังไม่รู้จัก '+k)});
    const sa=slSum('a'),sd=slSum('d'),sh=slSum('h');if(![sa,sd,sh].every(Number.isFinite))o.push('วิญญาณอุปกรณ์: ผลรวมค่าวิญญาณไม่ใช่ตัวเลข');
-   const ex=Math.round((R[S.step][1]+sh)*sectB('hp'));if(Math.abs(mhp()-ex)>1)o.push('วิญญาณอุปกรณ์: เลือดสูงสุดไม่รวมเลือดของวิญญาณ');
-   if(!Number.isFinite(POW123(atk(),defn(),mhp(),mqi(),S.step)))o.push('วิญญาณอุปกรณ์: พลังรวมไม่ใช่ตัวเลข');
+   const ex=Math.round((R[S.step][1]+sh)*sectB('hp'));if(Math.abs(mhp0()-ex)>1||Math.abs(mhp()-ex*hpU())>hpU()+1)o.push('วิญญาณอุปกรณ์: เลือดสูงสุดไม่รวมเลือดของวิญญาณ');
+   if(!Number.isFinite(POW123(atk(),defn(),mhp0(),mqi(),S.step)))o.push('วิญญาณอุปกรณ์: พลังรวมไม่ใช่ตัวเลข');
    if(SLST.err>5)o.push('วิญญาณอุปกรณ์: ผิดพลาด '+SLST.err+' ครั้ง ล่าสุด '+SLST.last)}catch(e){o.push('วิญญาณอุปกรณ์ ตัวตรวจพัง '+e.message)}
   return o};
  CHK.push(()=>{try{return bad164()}catch(e){return['วิญญาณอุปกรณ์ ตัวตรวจพัง '+e.message]}});
@@ -18408,7 +18494,7 @@ try{(()=>{
  const GL=()=>{const r0=slRng(0,1),r20=slRng(20,3),r59=slRng(59,6);return [{t:'ของใหม่วันที่ 23 พฤศจิกายน รอบ 164 วิญญาณอุปกรณ์'},
   {t:'ย่อยอุปกรณ์ที่ไม่ใช้ที่ช่างหลอมศาสตรา เลือก ย่อยอุปกรณ์ที่ไม่ใช้ ได้วิญญาณอุปกรณ์ หรือได้เศษหินล้างวิญญาณ ของที่ย่อยหายถาวร ถามยืนยันก่อนทุกครั้ง ของร้านหยกย่อยไม่ได้ ชิ้นที่สวมอยู่ถอดก่อน'},
   {t:'โอกาสได้วิญญาณ ของระดับทั่วไปร้อยละ 10 ดีร้อยละ 22 หายากร้อยละ 40 ได้วิญญาณระดับเดียวกับของ และมีโอกาสได้สูงกว่าหนึ่งระดับร้อยละ 10 ต่อทอด ไปถึงยอดเยี่ยม สวรรค์ และตำนาน ไม่ได้วิญญาณได้เศษหิน ของระดับสูงและขั้นสูงได้เศษมากกว่า'},
-  {t:'วิญญาณมีโจมตี ป้องกัน เลือด สุ่มแยกกันในช่วงต่ำสุดถึงสูงสุด ค่าสูงออกยากกว่าค่าต่ำ ช่วงขึ้นกับระดับวิญญาณและขั้นของอุปกรณ์ที่ย่อย เช่น ระดับทั่วไปของหลอมรวมลมปราณขั้น 1 โจมตี '+slF(r0.a[0])+' ถึง '+slF(r0.a[1])+' ป้องกัน '+slF(r0.d[0])+' ถึง '+slF(r0.d[1])+' เลือด '+slF(r0.h[0])+' ถึง '+slF(r0.h[1])+' ระดับหายากของแก่นทองคำขั้น 1 โจมตีสูงสุด '+slF(r20.a[1])+' ป้องกัน '+slF(r20.d[1])+' เลือด '+slF(r20.h[1])+' ระดับตำนานของหลอมความว่างเปล่าขั้นสูงสุด โจมตีสูงสุด '+slF(r59.a[1])+' ป้องกัน '+slF(r59.d[1])+' เลือด '+slF(r59.h[1])},
+  {t:'วิญญาณมีโจมตี ป้องกัน เลือด สุ่มแยกกันในช่วงต่ำสุดถึงสูงสุด ค่าสูงออกยากกว่าค่าต่ำ ช่วงขึ้นกับระดับวิญญาณและขั้นของอุปกรณ์ที่ย่อย เช่น ระดับทั่วไปของหลอมรวมลมปราณขั้น 1 โจมตี '+slF(r0.a[0])+' ถึง '+slF(r0.a[1])+' ป้องกัน '+slF(r0.d[0])+' ถึง '+slF(r0.d[1])+' เลือด '+slH(r0.h[0],0)+' ถึง '+slH(r0.h[1],0)+' ระดับหายากของแก่นทองคำขั้น 1 โจมตีสูงสุด '+slF(r20.a[1])+' ป้องกัน '+slF(r20.d[1])+' เลือด '+slH(r20.h[1],20)+' ระดับตำนานของหลอมความว่างเปล่าขั้นสูงสุด โจมตีสูงสุด '+slF(r59.a[1])+' ป้องกัน '+slF(r59.d[1])+' เลือด '+slH(r59.h[1],59)},
   {t:'ฝัง: กด C เลื่อนไปชิ้นที่สวมอยู่ กด Enter แล้วเลื่อนลงไปที่วิญญาณ ลูกศรขวาฟังค่าตอนนี้และช่วงต่ำสุดสูงสุด ลูกศรซ้ายล้างค่าใหม่ ใช้หินล้างวิญญาณ 1 ก้อน ถามยืนยันก่อน ล้างเสร็จกดขวาฟังค่าใหม่ได้ กด Enter ฝังเลย ฝังได้ชิ้นละ 1 ดวง 8 ชิ้น'},
   {t:'วิญญาณติดอยู่กับช่อง เปลี่ยนอาวุธหรือเกราะชิ้นใหม่ในช่องนั้น วิญญาณยังอยู่ ถอดของออกวิญญาณหยุดทำงานจนกว่าจะสวมใหม่ วิญญาณที่ฝังอยู่กด Enter ถอดคืนกระเป๋า ฝังดวงใหม่ทับ ดวงเดิมกลับเข้ากระเป๋า'},
   {t:'ค่าของวิญญาณรวมเข้าโจมตี ป้องกัน เลือดสูงสุด พลังรวมจึงขึ้นตาม ใครล้างได้ค่าสูง พลังรวมก็สูงขึ้น'},
@@ -18479,7 +18565,7 @@ try{(()=>{
  put();setTimeout(put,3500);
  /* ตัวเฝ้าพลังรวมบนเครื่องผู้เล่นจริง (ผู้บงการแจ้ง: ย้ายความเข้มมาชุดตำนาน โจมตีและป้องกันขึ้น แต่พลังรวมลด ทดสอบในเครื่องทดสอบแล้วไม่เกิด จึงเฝ้าบนเครื่องจริง)
     ทุก 2 วินาที ถ้าโจมตี ป้องกัน เลือด ลมปราณ ไม่ลดเลย แต่พลังรวมลด = บั๊ก จดค่าทุกตัวและอุปกรณ์ที่สวมลงบันทึกบั๊ก (F8) และขึ้นในตัวตรวจ CHK 10 นาที */
- const PWM={n:0,bad:0,last:'',lastT:0,prev:null,f:()=>{const a=atk(),d=defn(),h=mhp(),q=mqi();return [a,d,h,q,POW123(a,d,h,q,S.step)]}};PV9.__PWM167=PWM;
+ const PWM={n:0,bad:0,last:'',lastT:0,prev:null,f:()=>{const a=atk(),d=defn(),h=mhp0(),q=mqi();return [a,d,h,q,POW123(a,d,h,q,S.step)]}};PV9.__PWM167=PWM;
  const gearNow=()=>{try{return [S.wpn,S.arm].concat(ACSK.map(k=>accOf(k))).map(id=>id?id+'+'+enh(id):'-').join(',')}catch(e){return '?'}};
  setInterval(()=>{try{const v=PWM.f();if(!v.every(Number.isFinite))return;const p=PWM.prev;PWM.n++;
    if(p&&v[0]>=p[0]&&v[1]>=p[1]&&v[2]>=p[2]&&v[3]>=p[3]&&v[4]<p[4]-1){PWM.bad++;PWM.lastT=Date.now();PWM.last='โจมตี '+F(p[0])+' เป็น '+F(v[0])+' ป้องกัน '+F(p[1])+' เป็น '+F(v[1])+' เลือด '+F(p[2])+' เป็น '+F(v[2])+' แต่พลังรวม '+F(p[4])+' เป็น '+F(v[4])+' ขั้น '+S.step+' อุปกรณ์ '+gearNow();try{bugLog('พลังรวม','ค่าขึ้นแต่พลังรวมลด '+PWM.last,{p,v,st:S.step,g:gearNow()})}catch(e){}}
@@ -18933,12 +19019,12 @@ try{(()=>{
    const lv=att?+att.lv:NaN;if(Number.isFinite(lv)&&lv>=0&&se>Math.floor(lv)+1){se=Math.floor(lv)+1;X.capN.lv++;ev('cl',att&&att.id,'อ้างขั้น '+s0+' ตำแหน่งแสดงขั้น '+Math.floor(lv))}else if(s0>mx){X.capN.s++;ev('cs',att&&att.id,'อ้างขั้น '+s0+' เกินขั้นสูงสุด')}
    if(h&&typeof h==='object'&&se!==(+h.s))o.h=Object.assign({},h,{s:se});const c=calc(se);const cd=src==='p'?c.capP:src==='f'?c.capF:c.capD;
    if(Number.isFinite(cd)&&cd>0&&d>cd){o.d=cd;const k=src||'d';X.capN[k]=(X.capN[k]|0)+1;ev('c'+k,att&&att.id,'ขั้น '+c.st+' '+F(d)+' > '+F(cd))}
-   const pw=+(att&&att.pw)||0;if(Number.isFinite(c.capW)&&pw>c.capW){o.att=Object.assign({},att,{pw:c.capW});X.capN.pw++;ev('cw',att&&att.id,'ขั้น '+c.st+' พลัง '+F(pw)+' > '+F(c.capW))}}catch(e){er('คิดเพดาน',e)}return o};
+   const pw=+(att&&att.pw)||0;if(Number.isFinite(c.capW)&&pw>c.capW){o.att=Object.assign({},att,{pw:c.capW});X.capN.pw++;ev('cw',att&&att.id,'ขั้น '+c.st+' พลัง '+F(pw)+' > '+F(c.capW))}}catch(e){er('คิดเพดาน',e)}pw304See(o,h,att,src);/* รอบ 317 */return o};
  /* ตัวเตือนล่วงหน้า (ฝั่งผู้ตี): ความเสียหายจริงของเครื่องนี้เกินค่าสูงสุดตามสูตร (ยังไม่คูณกันพลาด) แปลว่าตัวคิดเพดานตามสูตรเกมไม่ทัน */
  const trip=(w)=>{X.trip++;X.tripMsg=w;const now=Date.now();if(now-X.tripT>600000){X.tripT=now;try{bugLog('รอบ 184',w)}catch(e){}}};
  X.sendChk=body=>{try{if(!body||body.d===undefined)return;const x=typeof body.x==='string'?body.x:'';if(/^[hr]\|/.test(x))return;const v=(+body.d||0)*Math.pow(10,+body.e||0),c=calc(S.step|0),src=x.charAt(0)==='p'?'p':x.charAt(0)==='f'?'f':'';
    const lim=(src==='p'?c.capP:src==='f'?c.capF:c.capD)/X.MG;if(v>lim*1.000001+1)trip('ความเสียหายที่เครื่องนี้ส่ง '+F(v)+' เกินค่าสูงสุดตามสูตรของขั้น '+c.st+' ('+F(lim)+') ต้องปรับตัวคิดเพดานรอบ 184')}catch(e){er('ตรวจตอนส่ง',e)}};
- const selfChk=()=>{try{const st=S.step|0,c=calc(st),a=atk(),d=defn(),h=mhp(),q=mqi(),L=[];if(a>c.atk*1.000001+1)L.push('โจมตี '+F(a)+' > '+F(c.atk));if(d>c.def*1.000001+1)L.push('ป้องกัน '+F(d)+' > '+F(c.def));if(h>c.hp*1.000001+1)L.push('เลือด '+F(h)+' > '+F(c.hp));if(q>c.qi*1.000001+1)L.push('ลมปราณ '+F(q)+' > '+F(c.qi));
+ const selfChk=()=>{try{const st=S.step|0,c=calc(st),a=atk(),d=defn(),h=mhp0(),q=mqi(),L=[];if(a>c.atk*1.000001+1)L.push('โจมตี '+F(a)+' > '+F(c.atk));if(d>c.def*1.000001+1)L.push('ป้องกัน '+F(d)+' > '+F(c.def));if(h>c.hp*1.000001+1)L.push('เลือด '+F(h)+' > '+F(c.hp));if(q>c.qi*1.000001+1)L.push('ลมปราณ '+F(q)+' > '+F(c.qi));
    const pw=PV9.__MYPW?+PV9.__MYPW():0;if(pw>c.capW/X.MG*1.000001+1)L.push('พลังรวม '+F(pw)+' > '+F(c.capW/X.MG));if(L.length)trip('ค่าจริงของเครื่องนี้เกินค่าสูงสุดตามสูตร ขั้น '+st+': '+L.join(' / '))}catch(e){er('ตรวจค่าตัวเอง',e)}};
  setInterval(()=>{try{if(!document.hidden)selfChk();const now=Date.now();['p','u','v'].forEach(k=>{const M=X.B[k];Object.keys(M).forEach(id=>{if(now-M[id].t>60000)delete M[id]})});[X.RT,X.QT].forEach(M=>Object.keys(M).forEach(id=>{if(now-M[id]>60000)delete M[id]}))}catch(e){er('ล้างถัง',e)}},30000);
  setTimeout(()=>{try{selfChk()}catch(e){}},20000);
@@ -31794,16 +31880,16 @@ const lcTimer=()=>{clearInterval(LCP.iv);LCP.iv=setInterval(lcSave,15000)};lcTim
    ตัวซ่อมตัดคำที่ซ้ำ ตัดชนิดอาวุธที่เกิน และเขียนตัวเลขใหม่จากค่าจริง ไม่แตะรหัสของ ค่าพลัง และราคา */
 {const NM288={err:0,k:-1,m:-1,t:0,L:[],fx:0};PV9.__NM288=NM288;
  const WW288=['กระบี่','ดาบ','ทวน','ง้าว','กระบอง','ค้อน','ขวาน','พัด','แส้','กรงเล็บ','ขลุ่ย','ระฆัง','กระจก'],OKD288=/เสือดาวดาวตก/g;/* เสือดาวดาวตก คือเสือดาวชนิดดาวตก ไม่ใช่คำซ้ำ */
- const NUM288=[['โจมตี','atk',['eq','acc']],['ป้องกัน','def',['arm','acc']],['ฟื้นเลือด','v',['hp']],['ฟื้นปราณ','v',['qi']],['เพิ่มแต้มฝึกฝน','v',['xp']]];
+ const NUM288=[['โจมตี','atk',['eq','acc']],['ป้องกัน','def',['arm','acc']],['ฟื้นปราณ','v',['qi']],['เพิ่มแต้มฝึกฝน','v',['xp']]];
  const base288=n=>String(n).replace(/\s*(ระดับ(ทั่วไป|ดี|หายาก|ยอดเยี่ยม|สวรรค์|ตำนาน)|\(|\[).*$/,'').trim();
  const numRe=w=>new RegExp('('+w+' \\+?)([\\d,]+)');
  /* ชื่อเดียว: คืนเหตุที่ผิด '' คือถูก */
  const why288=d=>{const n=String(d&&d.n||'');if(!n.trim())return 'ไม่มีชื่อ';if(/([ก-๙]{3,})\1/.test(base288(n).replace(OKD288,'')))return 'มีคำซ้ำติดกัน';
   if(d.u==='eq'){const a=WW288.find(w=>n.startsWith(w));if(a&&WW288.some(w=>n.slice(a.length).startsWith(w)))return 'มีอาวุธสองชนิด'}
-  if(!d.prm)for(const [w,k,U] of NUM288){if(!U.includes(d.u))continue;const m=numRe(w).exec(n);if(m&&+m[2].replace(/,/g,'')!==Math.round(+d[k]||0))return 'บอก'+w+' '+m[2]+' แต่ค่าจริง '+Math.round(+d[k]||0)}return ''};
+  if(!d.prm)for(const [w,k,U] of NUM288){if(!U.includes(d.u))continue;const m=numRe(w).exec(n);if(m&&+m[2].replace(/,/g,'')!==Math.round(+d[k]||0))return 'บอก'+w+' '+m[2]+' แต่ค่าจริง '+Math.round(+d[k]||0)}if(d.u==='hp'&&hpName(d)!==n)return 'บอก'+((HPNR.exec(n)||[])[0]||'ฟื้นเลือด')+' แต่ค่าจริง '+nShort(hpv(d),1);/* รอบ 317: ยาฟื้นเลือดตามขั้นของผู้กิน */return ''};
  const fix288=d=>{let n=String(d.n||'');if(d.u==='eq'){const a=WW288.find(w=>n.startsWith(w)),b=a&&WW288.find(w=>n.slice(a.length).startsWith(w));if(b)n=a+n.slice(a.length+b.length)}
   const b0=base288(n),b1=b0.replace(OKD288,'\u0001').replace(/([ก-๙]{3,})\1/g,'$1').replace(/\u0001/g,'เสือดาวดาวตก');if(b1!==b0)n=n.replace(b0,b1);
-  if(!d.prm)for(const [w,k,U] of NUM288)if(U.includes(d.u)&&Number.isFinite(+d[k]))n=n.replace(numRe(w),(m,p)=>p+Math.round(+d[k]).toLocaleString('en-US'));return n};
+  if(!d.prm)for(const [w,k,U] of NUM288)if(U.includes(d.u)&&Number.isFinite(+d[k]))n=n.replace(numRe(w),(m,p)=>p+Math.round(+d[k]).toLocaleString('en-US'));if(d.u==='hp')n=hpName({n,v:d.v,u:'hp'});return n};
  /* ของโลกปัจจุบัน (ตารางของในกระเป๋า และตารางสินค้าของร้านที่ชื่อเดียวกัน) คำซ้ำต้องยาว 4 ตัวขึ้นไป เพราะ ข้าวราดผัดผัก มีสามตัวซ้ำกันตามปกติของภาษา */
  const mw288=()=>{try{return PV9.__MW.sys.state.ST.MWI||{}}catch(e){return {}}},whyM288=d=>{const n=String(d&&d.n||'').trim();return !n?'ไม่มีชื่อ':/([ก-๙]{4,})\1/.test(n)?'มีคำซ้ำติดกัน':''};
  /* แต่ละแถว: รหัส เหตุ ตัวของ และเป็นของโลกปัจจุบันหรือไม่ */
@@ -32347,86 +32433,31 @@ const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),last
 })();/* รอบ 304 สูตรเดียวของความเสียหายที่ผู้เล่นได้รับจากผู้เล่น ศิษย์ ผู้อาวุโส และสัตว์อสูรของผู้เล่นอื่น แทนสูตรเก่าทั้งหมด (ป้องกัน 100/(100+ป้องกัน) ตัวคูณขั้นแบบขั้นบันได ขั้นต่ำ 3% ของเลือดรอบ 125 และสัดส่วนพลังรวม)
    หลัก (แบบเกมระดับโลก): ป้องกันหักเป็นส่วน ไม่มีวันกันได้หมด / ความต่างขั้นเป็นเส้นเรียบ ไม่มีขอบกระโดด / ผลขึ้นกับพลังโจมตีของผู้ตีกับป้องกันและเลือดของผู้ถูกตีเท่านั้น ไม่ใช้พลังรวม
    ฝั่งผู้ตี   ส่ง = พลังโจมตี x ตัวคูณวิชาแบบบีบ (วิชาแรงสุดของขั้น = 4 เท่า ตีธรรมดา = 1 เท่า ไล่ตามลอการิทึมของตัวคูณวิชา)
-   ฝั่งผู้ถูกตี เข้า = ที่ส่งมา x ส่วนที่ป้องกันกันไม่อยู่ x ความต่างขั้น x เกราะปราณ / ตัวหารเลือดของขั้นผู้ถูกตี
+   ฝั่งผู้ถูกตี เข้า = ที่ส่งมา x ส่วนที่ป้องกันกันไม่อยู่ x ความต่างขั้น x เกราะปราณ
      ส่วนที่ป้องกันกันไม่อยู่ (คิดจากป้องกันของผู้ถูกตี เทียบตารางของขั้นผู้ตี): ป้องกัน 5 = 100% / เท่าชุดอัปครบของขั้น = 60% / เท่าเต็มเพดานของขั้น = 25% / สูงกว่านั้นลดเข้าหา 15% ไม่ต่ำกว่านั้น
      ความต่างขั้น = 4 ยกกำลัง (ขั้นผู้ตี - ขั้นผู้ถูกตี)/10 ต่ำสุด 0.0001 สูงสุด 16
-     ตัวหารเลือด: ตั้งให้คนอัปครบพลังเท่ากันตีธรรมดาราว 33 ครั้ง (ส่วนที่ 2 ของงานจะย้ายตัวหารนี้ไปคูณเลือดผู้เล่นแทน ผลแพ้ชนะเท่าเดิม ตัวเลขที่เข้าจะใหญ่เท่าพลังโจมตี)
-   ตาราง T ทีละขั้น [ตัวหารเลือด ป้องกันอัปครบ ป้องกันเต็มเพดาน โจมตีเต็มเพดาน ตัวคูณวิชาแรงสุด] ทุกช่องไม่ลดเมื่อขั้นสูงขึ้น สร้างจากสูตรจริงของเกมด้วย node --no-warnings tools/power-tables.js (ห้ามแก้ด้วยมือ ด่านเทียบให้)
+     ตัวคูณเลือด: คูณเลือดสูงสุดของผู้เล่น (hpU ในส่วน 000170) ตั้งให้คนอัปครบพลังเท่ากันตีธรรมดาราว 33 ครั้ง (รอบ 317 ย้ายจากตัวหารความเสียหายมาคูณเลือด ผลแพ้ชนะเท่าเดิม ตัวเลขที่เข้าใหญ่เท่าพลังโจมตี)
+   ตาราง T ทีละขั้น (PWT304 อยู่ที่ส่วน 000170) [ตัวคูณเลือด ป้องกันอัปครบ ป้องกันเต็มเพดาน โจมตีเต็มเพดาน ตัวคูณวิชาแรงสุด] ทุกช่องไม่ลดเมื่อขั้นสูงขึ้น สร้างจากสูตรจริงของเกมด้วย node --no-warnings tools/power-tables.js (ห้ามแก้ด้วยมือ ด่านเทียบให้)
    เซิร์ฟเวอร์ใช้สูตรและตารางชุดเดียวกัน server/src/power.js กับ server/rules/power-tables.json (ชุด t_pw304 ล็อกว่าได้เลขเท่ากันทุกตัว) */
-/*PW304-TABLE-BEGIN*/const PWT304=[
-[1.998,63,25911,32970,14.28],
-[2.775,100,26245,33596,14.28],
-[3.2111,137,28338,37603,14.28],
-[3.4965,175,44580,81257,14.28],
-[3.6327,250,54486,105880,14.28],
-[3.7296,294,56049,113893,14.28],
-[3.7962,338,65537,129084,14.96],
-[3.8423,382,65537,147364,14.96],
-[3.8423,426,81918,181627,14.96],
-[3.8423,471,81918,184966,14.96],
-[3.8423,515,123045,372510,14.96],
-[3.8423,583,123045,382179,14.96],
-[3.8528,666,145824,394649,15.64],
-[4.0772,775,197906,502358,15.64],
-[4.4019,1028,287992,641016,15.64],
-[4.6602,1154,287992,775879,15.64],
-[4.9651,1286,287992,791963,15.64],
-[5.2829,1425,287992,809674,15.64],
-[5.6009,1581,297115,829011,16.32],
-[5.9462,1733,297115,851149,16.32],
-[6.1392,2128,437916,6467077,16.32],
-[6.5171,2339,437916,6717890,16.32],
-[6.9173,2577,445720,7495713,16.32],
-[7.3417,3120,520502,9295074,16.32],
-[8.2584,4253,764196,13810882,17],
-[8.8035,4675,764196,14330063,17],
-[9.3831,5123,764196,15812479,17],
-[10.001,5644,775868,17207270,17],
-[10.661,6415,836897,21316175,17],
-[11.362,6989,836897,22173842,17],
-[11.447,9331,1183787,222667927,17.68],
-[12.167,10220,1183787,230179632,17.68],
-[12.932,11168,1183787,238813073,20.28],
-[13.745,12615,1194267,369107275,20.28],
-[15.961,17863,1608883,507664737,20.28],
-[17.028,19549,1608883,520773562,20.28],
-[18.165,21352,1608883,633992455,21.6],
-[19.378,23277,1608883,651308077,21.6],
-[20.673,26904,1727683,705853856,25.65],
-[22.054,29291,1727683,896166349,25.65],
-[22.054,60791,3391080,9503487636,25.65],
-[22.054,60791,3391080,9889188152,40.5],
-[22.054,60791,3391080,10332493005,50.96],
-[22.054,62849,3391080,13943593904,50.96],
-[24.043,88741,4892329,24201746447,50.96],
-[24.043,88741,4892329,24874811672,50.96],
-[24.043,88741,4892329,25648400019,50.96],
-[24.043,88741,4892329,26537523620,50.96],
-[24.043,94692,5260510,36706991817,52.78],
-[24.043,94692,5260510,37881526764,52.78],
-[24.043,94692,5260510,101153744887,65.25],
-[24.043,94692,5260510,111953352648,65.25],
-[24.043,94692,5260510,124365871921,79.17],
-[24.043,94692,5260510,138632192357,79.17],
-[24.043,135310,7797831,547004282463,81.9],
-[24.043,135310,7797831,565850143128,81.9],
-[24.043,135310,7797831,587510618571,81.9],
-[24.043,135310,7797831,612406068318,97.5],
-[24.043,145612,8434880,828814957269,97.5],
-[24.043,145612,8434880,861701937118,97.5]];/*PW304-TABLE-END*/
 /*PW304-CORE-BEGIN*/const pw304Core=T=>{const n=T.length,ix=s=>{s=Math.floor(+s);return s>=0?(s<n?s:n-1):0},fin=v=>typeof v==='number'&&v===v&&v!==Infinity&&v!==-Infinity,L5=Math.log(5);
  const thr=(def,sa)=>{const r=T[ix(sa)],x=Math.log(Math.max(1,fin(+def)?+def:0)),b=Math.log(r[1]),c=Math.log(r[2]);if(x<=L5)return 1;if(x<=b)return 1-.4*(x-L5)/(b-L5);if(x<=c)return .6-.35*(x-b)/(c-b);return .15+.1*Math.exp(-(x-c)*.5)};
  const skf=(m,sa)=>{m=+m;if(!fin(m)||m<=0)return 1;if(m<=1)return m;return 1+3*Math.min(1,Math.log(m)/Math.log(Math.max(2,T[ix(sa)][4])))};
  const rlm=(sa,sd)=>Math.max(1e-4,Math.min(16,Math.pow(4,(ix(sa)-ix(sd))/10)));
  const out=(atk,m,sa)=>{atk=+atk;return fin(atk)&&atk>0?atk*skf(m,sa):0};
  const cap=sa=>T[ix(sa)][3]*4.4;
- const hit=(d,sa,sd,def,bf,lim)=>{d=+d;if(!fin(d)||d<=0)return 0;if(lim){const c=cap(sa);if(d>c)d=c}bf=+bf;if(!fin(bf)||bf<=0||bf>1)bf=1;const v=d*thr(def,sa)*rlm(sa,sd)*bf/T[ix(sd)][0];return fin(v)?Math.max(1,Math.round(v)):0};
+ const hit=(d,sa,sd,def,bf,lim)=>{d=+d;if(!fin(d)||d<=0)return 0;if(lim){const c=cap(sa);if(d>c)d=c}bf=+bf;if(!fin(bf)||bf<=0||bf>1)bf=1;const v=d*thr(def,sa)*rlm(sa,sd)*bf;return fin(v)?Math.max(1,Math.round(v)):0};
  return{thr,skf,rlm,out,cap,hit,n}};/*PW304-CORE-END*/
 const pw304Ok=T=>Array.isArray(T)&&T.length>=R.length&&T.every((r,i)=>Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)&&r[1]>5&&r[2]>r[1]&&r[4]>=2&&(!i||r.every((v,j)=>v>=T[i-1][j])));
-const PW304=Object.assign({err:0,last:'',bad:0,n:0,ok:pw304Ok(PWT304)},pw304Core(PWT304.length?PWT304:[[1,6,12,1,2]]));
+const PW304=Object.assign({err:0,last:'',bad:0,n:0,sv:null,svn:0,un:null,unN:0,unS:0,ok:pw304Ok(PWT304)},pw304Core(PWT304.length?PWT304:[[1,6,12,1,2]]));
 PWT304.forEach(r=>Object.freeze(r));Object.freeze(PWT304);
+/* รอบ 317 กฎสูงสุดข้อสอง (ผู้บงการสั่ง 25 ธ.ค. 2569 12:06 เรื่องนี้เซิร์ฟเวอร์ต้องตัดสินด้วย เซิร์ฟเวอร์เริ่มส่งเลขเองเมื่อหลักฐานครบ server/src/tally.js): การตีที่เซิร์ฟเวอร์คิดความเสียหายให้แล้ว แถว pvp มีช่อง r (กฎฐานข้อมูลไม่ให้เครื่องผู้เล่นเขียนช่องนี้) ใช้เลขของเซิร์ฟเวอร์ ไม่คิดเอง
+   ตัวตรวจเพดานรอบ 184 (X.cap) เห็นการตีทุกครั้งก่อนคิดเสมอ จึงฝากเลขไว้ที่ PW304.sv แล้ว pw304In ที่ถูกเรียกต่อทันทีหยิบไปใช้ครั้งเดียว ไม่มี r (เซิร์ฟเวอร์ยังคิดคู่ไปเงียบๆ หรือข้อมูลไม่ครบ) = คิดเองตามเดิม
+   un = ศิษย์หรือสัตว์อสูรของผู้เล่นอื่นตีตัวเจ้า รอรายงานผลให้เซิร์ฟเวอร์เทียบ (pw304Rep) */
+const pw304See=(o,h,att,src)=>{try{const r=h&&h.r,t=performance.now();PW304.sv=typeof r==='number'&&r>=1&&r<=1e18?{d:o.d,r:Math.round(r),t}:null;PW304.un=(src==='p'||src==='f')&&att&&/^[pf]\|[^|]{0,24}\|\|/.test(String(h&&h.x))?{from:att.id,src,t}:null}catch(e){PW304.sv=null;PW304.un=null;PW304.err++;PW304.last=String(e&&e.message||e)}};
+/* ส่งหนึ่งในสี่ครั้ง (ข้อความละราว 120 ไบต์) q|u|ชนิดผู้ตี|ความเสียหายฐาน36|เลือดที่เหลือเปอร์เซ็นต์ เครื่องผู้ตีทุกรุ่นไม่ทำอะไรกับข้อความนี้ เรียกจาก __PTPVP หลังหักเลือดแล้ว */
+const pw304Rep=(from,dm)=>{try{const q=PW304.un;PW304.un=null;if(!q||q.from!==from||performance.now()-q.t>50||!(dm>=1)||!Number.isFinite(dm)||typeof HOOK.pvpMsg!=='function')return;if(PW304.unN++%4)return;PW304.unS++;HOOK.pvpMsg(from,'q|u|'+q.src+'|'+Math.round(dm).toString(36)+'|'+Math.max(0,Math.min(100,Math.round(Math.max(0,S.hp)/mhp()*100))))}catch(e){PW304.err++;PW304.last=String(e&&e.message||e)}};
 /* ความเสียหายที่ตัวเจ้า (หรือผู้ถูกตีจำลอง me) ได้รับ d = ค่าที่ผู้ตีส่งมา sa = ขั้นผู้ตี lim = ตัดค่าที่เกินกว่าผู้เล่นขั้นนั้นส่งได้ (กันเกมรุ่นเก่าที่ยังส่งค่าไม่บีบ) คืน 0 = ไม่นับการตีนี้ */
-const pw304In=(d,sa,me,lim)=>{try{PW304.n++;if(!PW304.ok){PW304.err++;PW304.last='ตารางเสีย';return 0}const v=PW304.hit(d,sa,me.step,me.def,me.bf,lim);if(!(v>=1)){PW304.bad++;PW304.last='ค่าเข้า '+d+' ขั้น '+sa+' ได้ '+v}return v}catch(e){PW304.err++;PW304.last=String(e&&e.message||e);return 0}};
+const pw304In=(d,sa,me,lim)=>{try{PW304.n++;const q=PW304.sv;PW304.sv=null;if(q&&q.d===d&&performance.now()-q.t<50){PW304.svn++;return q.r}if(!PW304.ok){PW304.err++;PW304.last='ตารางเสีย';return 0}const v=PW304.hit(d,sa,me.step,me.def,me.bf,lim);if(!(v>=1)){PW304.bad++;PW304.last='ค่าเข้า '+d+' ขั้น '+sa+' ได้ '+v}return v}catch(e){PW304.err++;PW304.last=String(e&&e.message||e);return 0}};
 /* ค่าที่ผู้ตีส่ง (ยังไม่สุ่มแกว่ง) a = พลังโจมตี m = ตัวคูณวิชารวม st = ขั้นผู้ตี */
 const pw304Out=(a,m,st)=>{try{const v=PW304.out(a,m,st);if(v>0)return v;PW304.bad++}catch(e){PW304.err++;PW304.last=String(e&&e.message||e)}return Math.max(1,+a||1)};
 /* ตัวตรวจคุณสมบัติ: สุ่มคู่ต่อสู้ k คู่ อัปแล้วต้องไม่อ่อนลง ไม่มีค่ากระโดด ทุกค่าเป็นตัวเลขจริง คืนข้อความของข้อที่ผิด */
@@ -32560,6 +32591,26 @@ try{PV9.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ตั
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{ALL.forEach(i=>{const s=sh(i);if(!s)return is.push('ของแต่งร้านหยก: ไม่มีของ '+i);if(!(Number.isInteger(s.p)&&s.p>0))is.push('ของแต่งร้านหยก: ราคาผิด '+i);if(!s.mp&&!(Array.isArray(s.jg)&&s.g.length===1&&P.isP(s.g[0])))is.push('ของแต่งร้านหยก: '+i+' ไม่มีผลของของ')});
    const q=[{n:7,t:1e6},{n:9,t:1e6+72},{n:23,t:1e6+240},{n:0,t:1e6+360}],c=enc('z',q,1e6-600),d=dec(c);if(c.length!==10||!/^[a-z0-9]{1,10}$/.test(c)||!d||d.k!=='z'||d.gap!==12||d.L.map(a=>a[0]).join()!=='7,9,23,0'||d.L[3][1]!==360)is.push('ของแต่งร้านหยก: รหัสโน้ตเพลงผิดรูป '+c);if(dec('jfzz')||dec('join')||!dec('jfz7'))is.push('ของแต่งร้านหยก: ตัวอ่านโน้ตเพลงรับรหัสผิด');
    if(plC(' กข<b>|1234\u0000 ')!=='กขb1234'||plOk('ก')||plOk('...')||!plOk('กข 1234'))is.push('ของแต่งร้านหยก: ตัวกรองป้ายทะเบียนผิด');if(FTK.some((k,i)=>i&&!(k>0&&k<=.25)))is.push('ของแต่งร้านหยก: เสียงก้าวเสริมดังเกินเสียงพื้น')}catch(e){is.push('ของแต่งร้านหยก ตัวตรวจตอนเริ่มพัง '+e.message)}});
+}/* รอบ 317 (ส่วนที่ 2 ของรอบ 304 กฎเหล็กข้อ 36): ตัวคูณ hpU กับ mhp0 mhp อยู่ที่ส่วน 000170 ยาและชื่อยาอยู่ที่ item-economy-system.js (hpv hpNames) สูตรกลาง PW304.hit ไม่หารแล้ว
+   ตัวกันดูสี่เรื่อง: เลือดสูงสุดต้องเท่ากับเลือดก่อนคูณคูณตัวคูณของขั้นเสมอ / สูตรกลางต้องเป็นหน่วยเดียวกัน (คนอัปครบพลังเท่ากันโดนตีธรรมดาครั้งละราว 3 ส่วนร้อย) / ตัวเลขในชื่อยาตรงกับที่ฟื้นจริง / เครื่องหมายหน่วยเลือดในเซฟยังตามเลือดอยู่ */
+{const Q=PV9.__HP317={err:0,fx:0,up:Date.now()},N='รอบ 317',TT='เลือดและตัวเลขความเสียหาย';
+ const hqOk=()=>{const d=Object.getOwnPropertyDescriptor(S,'hq');return !!d&&typeof d.get==='function'&&(S.hq===S.hp||(S.hp!==S.hp&&S.hq!==S.hq))},hqFix=()=>{delete S.hq;Object.defineProperty(S,'hq',{enumerable:true,configurable:true,get:()=>S.hp,set(){}})};
+ /* ส่วนของเลือดสูงสุดที่คนอัปครบโดนตีธรรมดาหนึ่งครั้งจากคนอัปครบขั้นเดียวกัน ต้องอยู่ราว 1/33 ทุกขั้น */
+ const share=st=>{const p=PV9.__BC125.ref(st);return PW304.hit(p.atk,st,st,PWT304[st][1],1,0)/(p.hp*hpU(st))};
+ const why=()=>{const a=mhp0(),b=mhp();if(!(Number.isFinite(b)&&b>=1)||Math.abs(b-a*hpU())>1)return 'เลือดสูงสุดไม่ตรงกับตัวคูณของขั้น '+a+' '+b;const st=Math.floor(Math.random()*PWT304.length),v=share(st);if(!(v>.02&&v<.05))return 'ความเสียหายกับเลือดคนละหน่วย ขั้น '+st+' ได้ '+v;return ''};
+ const nmBad=()=>Object.keys(I).filter(id=>I[id]&&I[id].u==='hp'&&hpName(I[id])!==I[id].n).length;
+ Q.hqOk=hqOk;Q.why=why;Q.share=share;Q.nmBad=nmBad;
+ const GL=['เลือดสูงสุดใหญ่ขึ้นตามขั้น ขั้นแรก 2 เท่า ขั้นสูงสุด 24 เท่า','ตัวเลขที่โดนตีใหญ่ขึ้นเท่ากัน จำนวนครั้งที่ล้มเท่าเดิม','คนอัปครบขั้นเดียวกันตีธรรมดา เข้าราว 60 ส่วนร้อยของพลังโจมตี','ยาและอาหารฟื้นตามขั้นของคนกิน ชื่อยาบอกเลขที่เจ้าได้จริงตอนนี้','เลือดของวิญญาณที่ฝัง บอกเลขที่เจ้าได้จริงตามขั้นเหมือนกัน','พลังรวมไม่เปลี่ยน','เลือดของศิษย์ ผู้อาวุโส และสัตว์อสูร ยังเป็นเลขเดิม','เลขตั้งแต่ 1 ล้านขึ้นไปอ่านย่อ เช่น 639 พันล้าน','ผู้เล่นตีกัน เซิร์ฟเวอร์คิดความเสียหายเทียบทุกครั้ง เทียบตรงครบแล้วเซิร์ฟเวอร์เป็นคนตัดสินเอง'];
+ const NL=['เลือดผู้เล่นใหญ่ขึ้นตามขั้น ตัวเลขที่โดนตีจึงใหญ่เท่าพลังโจมตี','สู้กันแพ้ชนะเท่าเดิม พลังรวมเท่าเดิม','ยาฟื้นเลือดมากขึ้นเท่ากัน ชื่อยาบอกเลขที่เจ้าได้จริงตามขั้น','เลือดและความเสียหายตั้งแต่ 1 ล้านขึ้นไปอ่านย่อ','ผู้เล่นตีกัน เซิร์ฟเวอร์เทียบทุกครั้ง เทียบตรงครบแล้วเซิร์ฟเวอร์ตัดสินเอง แก้เครื่องให้โดนเบาลงไม่ได้','รายละเอียดอยู่ในคู่มือเกม'];
+ const old=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<317},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),get=()=>NEWS.find(n=>n&&n.gd==='r317'),top=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old(n)?n.id:0));
+ const nPut=()=>{if(!rdy())return 0;newsFix();/* ใส่ชิ้นเดิมคืนและเรียงก่อนเสมอ (B294-08) */const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-25',c:[C_SYS],gd:'r317',h:N+': ตัวเลขที่โดนตีใหญ่เท่าพลังโจมตี',b:NL.slice()});return 1};
+ const gOpen=()=>menu('คู่มือ '+TT,GL.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)});
+ const gPut=()=>{let f=0;const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r317!==gOpen){G0.r317=gOpen;f++}const GX=PV9.__GDX;if(Array.isArray(GX)&&!GX.some(x=>x&&x[0]===TT)){GX.push([TT,GL.slice()]);f++}return f};
+ hpNames();gPut();setTimeout(()=>{try{nPut();gPut()}catch(e){Q.err++}},9000);Q.nPut=nPut;Q.gPut=gPut;Q.gOpen=gOpen;
+ const nBad=()=>{if(!rdy()||Date.now()-Q.up<20000)return '';newsFix();const n=get();if(!n||n.id<=top(n))return 'ข่าวหายหรือไม่อยู่บนสุดของรอบเก่า';return !PV9.__GOPEN||PV9.__GOPEN.r317!==gOpen?'คู่มือหาย':''};Q.nBad=nBad;
+ CHK.push(()=>{const o=[];try{const w=why();if(w)o.push(N+': '+w);if(!hqOk())o.push(N+': เครื่องหมายหน่วยเลือดในเซฟหาย');if(HPN317.u===hpU()){const n=nmBad();if(n)o.push(N+': ตัวเลขในชื่อยาไม่ตรง '+n+' ชิ้น')}const m=nBad();if(m)o.push(N+': '+m);if(Q.err+HPS317.err+HPN317.err>3)o.push(N+': ตัวดูแลผิดพลาด '+(Q.err+HPS317.err+HPN317.err)+' ครั้ง')}catch(e){o.push(N+': ตัวตรวจพัง '+(e&&e.message))}return o});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{for(let st=0;st<PWT304.length;st++){const v=share(st);if(!(v>.02&&v<.05)){is.push(N+': ความเสียหายกับเลือดคนละหน่วย ขั้น '+st);break}}const w=why();if(w)is.push(N+': '+w)}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+(e&&e.message))}});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(!hqOk()){hqFix();if(hqOk()){Q.fx++;fx.push(['hq317',N+': ใส่เครื่องหมายหน่วยเลือดในเซฟคืน'])}}if(HPN317.u===hpU()&&nmBad()){hpNames();if(!nmBad()){Q.fx++;fx.push(['hpn317',N+': เขียนตัวเลขในชื่อยาใหม่ให้ตรง'])}}if(Q.err+HPS317.err+HPN317.err>3&&!why()&&hqOk()){Q.err=0;HPS317.err=0;HPN317.err=0}if(Date.now()-Q.up<12000)return;if(nPut())fx.push(['hp_news',N+': ใส่ข่าวคืน']);if(gPut())fx.push(['hp_guide',N+': ใส่คู่มือคืน'])}catch(e){Q.err++}});
 }try{(()=>{
  const N='ส่องกล้อง',TT='เพื่อนและส่องกล้อง รอบ 318',CELL=/^-?\d{1,4}_-?\d{1,4}$/;
  const CM=PV9.__CM318={on:0,busy:0,u:'',n:'',c:'',x:0,y:0,z:'',zs:0,a:'',t:0,seen:0,hp:1,ask:0,mn:null,mg:0,re:null,up:0,subs:{},data:{},h0:0,st:0,en:0,rx:0,mv:0,err:0,last:'',fix:0,tk:Date.now(),wk:Date.now(),lg:Date.now(),t0:Date.now(),iv:0};

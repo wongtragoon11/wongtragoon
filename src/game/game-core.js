@@ -133,7 +133,7 @@ function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'
 
 //#region [game 000420] setInterval() setInterval() setInterval(save)
 /* ===== ticks ===== */
-setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();
+setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU())hpNames();/* รอบ 317: ขั้นเปลี่ยน เลขในชื่อยาเปลี่ยนตาม */
  S.hp=Math.min(mhp(),S.hp+mhp()*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.015:.004));/* รอบ 294 น้ำทิพย์ฟื้นฟู: ฟื้นเท่าตอนนั่งสมาธิ */qiRegen();if(S.med)medAdd183(medBase()*(1+medZB183(z))*spd,'z');
  monVoices(z);/* เสียงอสูรตามระยะได้ยินของแต่ละชนิดและทิศรอบตัว (กฎเหล็กหมวด 2) */ND.forEach(n=>{if(n.dead&&now-n.dead>60000)n.dead=0});if(S.step>lastStep)sfx('levelup');lastStep=S.step;if(buff&&now>buff){buff=0;say('เกราะปราณสลายไป')}
  /* การเดิน การไล่ การโจมตี และการเกิดใหม่ของอสูร ย้ายไปที่ระบบ AI อสูร (MAI) ส่วนรอบที่ 5 ท้ายไฟล์ */
@@ -773,7 +773,7 @@ try{(()=>{/* ===== รอบที่ 59 (12 พ.ย. 2569): ตัวตรว�
   /* 7) สัตว์อสูรในคอก */
   try{const P=PETAPI9;if(P&&Array.isArray(S.pen))S.pen.forEach(p=>{if(!p||!P.ok(p.k))return;const mx=P.mhp(p);if(!fin(p.hp)||p.hp>mx+1||p.hp<0){p.hp=Math.max(0,Math.min(mx,fin(p.hp)?p.hp:mx));note('penhp','เลือดอสูรในคอกผิดปกติ',true)}})}catch(e){}
   /* 8) ค่าพลังต้องไม่ต่ำกว่าค่าพื้นฐานของขั้น (จดอย่างเดียว) */
-  try{const r=R[S.step];if(r){const a=atk(),h=mhp(),q=mqi(),d=defn();if(!(fin(a)&&a>=r[0]*.999))warnOnce('atkbase','พลังโจมตี '+a+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[0]);if(!(fin(h)&&h>=r[1]*.999))warnOnce('hpbase','เลือดสูงสุด '+h+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[1]);if(!(fin(q)&&q>=r[2]*.999))warnOnce('qibase','ลมปราณสูงสุด '+q+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[2]);if(!(fin(d)&&d>=5))warnOnce('defbase','ป้องกัน '+d+' ต่ำกว่า 5')}}catch(e){IV.err++}
+  try{const r=R[S.step];if(r){const a=atk(),h=mhp0(),q=mqi(),d=defn();if(!(fin(a)&&a>=r[0]*.999))warnOnce('atkbase','พลังโจมตี '+a+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[0]);if(!(fin(h)&&h>=r[1]*.999))warnOnce('hpbase','เลือดสูงสุด '+h+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[1]);if(!(fin(q)&&q>=r[2]*.999))warnOnce('qibase','ลมปราณสูงสุด '+q+' ต่ำกว่าค่าพื้นฐานของขั้น '+r[2]);if(!(fin(d)&&d>=5))warnOnce('defbase','ป้องกัน '+d+' ต่ำกว่า 5')}}catch(e){IV.err++}
   /* 9) หลอมเพิ่มชั้นแล้วค่าต้องขึ้น (ตรวจอุปกรณ์ที่สวมอยู่ทีละชิ้น จดอย่างเดียว) */
   try{const ids=[S.wpn,S.arm].concat(ACSK.map(k=>accOf(k))).filter(id=>id&&I[id]);ids.forEach(id=>{['atk','def'].forEach(k=>{if(!I[id][k])return;const L=enh(id),c=ecap(id);const v0=eStat(id,k,L),v1=L<c?eStat(id,k,L+1):v0;if(!fin(v0)||v0<(+I[id][k]||0))warnOnce('es_'+id+k,'ค่า '+k+' ของ '+id+' ต่ำกว่าค่าเดิมของชิ้น');if(L<c&&!(v1>v0))warnOnce('eu_'+id+k,'หลอม '+id+' เพิ่มชั้นแล้วค่า '+k+' ไม่ขึ้น')})})}catch(e){IV.err++}
   /* 10) ทรัพย์สินลดฮวบโดยไม่ได้อยู่ในเมนูซื้อขาย (จดอย่างเดียว) */

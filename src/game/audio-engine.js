@@ -2550,7 +2550,7 @@ try{(()=>{
    else{if(!(p0<=p1&&p1<p2&&p2<p3))o.push('รอบ 162: พลังรวมไม่ขึ้นตามป้องกัน');if(p1<old(r)||Math.abs(p1-old(r))>old(r)*.02)o.push('รอบ 162: ชุดดีที่สุดของขั้นพลังรวมไม่เท่าเดิม');[0,r,r*2,r*3.5].forEach(d=>{if(POW123(aa,d,h,q,st)<old(d))o.push('รอบ 162: พลังรวมต่ำกว่าสูตรเดิม')});
 }
    {const s4=Math.min(40,R.length-1),r4=pw162Ref(s4),R4=R[s4],q4=d=>POW123(R4[0],d,R4[1],R4[2],s4);if(!(r4>0&&q4(r4*3.5)>=q4(r4)*1.15))o.push('รอบ 162: ชุดตำนานพลังรวมขึ้นไม่ชัด (ขั้น 40)')}/* รอบ 167: ส่วนเกินอ้างอิงเป็นรากที่สอง เกณฑ์ 1.15 เท่า (วัดได้ราว 1.2) */
-   if(window.__MYPW&&Math.abs(window.__MYPW()-POW123(atk(),defn(),mhp(),mqi(),S.step))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
+   if(window.__MYPW&&Math.abs(window.__MYPW()-POW123(atk(),defn(),mhp0(),mqi(),S.step))>1)o.push('รอบ 162: พลังรวมในปุ่ม L C กับที่ส่งให้ผู้อื่นไม่ตรงกัน')}catch(e){o.push('รอบ 162 ตัวตรวจพลังรวมพัง '+e.message)}
   return o};
  CHK.push(()=>{try{return bad162()}catch(e){return['รอบ 162 ตัวตรวจพัง '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{bad162().forEach(m=>is.push(m))}catch(e){is.push('รอบ 162 ตัวตรวจตอนเริ่มพัง '+e.message)}});

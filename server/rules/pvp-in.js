@@ -5,8 +5,10 @@
 // สูตรในเกมเปลี่ยนเมื่อไร ให้รัน node --no-warnings tools/fight-tables.js สร้างชุดค่าตัวอย่างใหม่ (server/rules/pvp-in-vectors.json) แล้วรัน server/test/t_hitin306.js (เทียบกับค่าที่อ่านจากเกมจริงทุกแถว)
 const POWER = require('../src/power'); let C = null;
 const core = () => C || (C = POWER.load()); // ตารางเสียตอนเปิดเครื่อง = คืน NaN ผู้คิดปิดตัวเอง ซ่อมตารางแล้วตัวซ่อม hitin_tab เปิดคืนได้
-// me = ค่าของคนโดน { step def bf }  s = ขั้นของคนตี  att คงไว้ให้เรียกแบบเดิมได้ สูตรนี้ไม่ใช้
-const dmgIn = (d, s, att, me) => { const c = core(); return c ? c.hit(d, s, me.step, me.def, me.bf, 1) : NaN; };
+// me = ค่าของคนโดน { step def bf }  s = ขั้นของคนตี  att คงไว้ให้เรียกแบบเดิมได้ สูตรนี้ไม่ใช้  lim 0 = ไม่ตัดที่เพดานของผู้เล่น (ศิษย์และสัตว์อสูรตี ในเกมคือ unitHit เรียก pw304In แบบไม่ตัด)
+// รอบ 317: ผลเป็นหน่วยเดียวกับเลือดในเกม (เลือดบนบัตร pcard คูณ unit(ขั้น)) เกมรุ่นก่อนหน้ารายงานเล็กกว่า unit(ขั้นคนโดน) เท่า
+const dmgIn = (d, s, att, me, lim) => { const c = core(); return c ? c.hit(d, s, me.step, me.def, me.bf, lim === 0 ? 0 : 1) : NaN; };
+const unit = st => { const c = core(); return c ? c.hpU(st) : NaN; };
 // ช่วงที่คนเล่นปกติรายงานได้ [ต่ำสุด สูงสุด] ของการตีครั้งหนึ่ง สูตรไม่มีค่าสุ่มแล้ว สองค่าจึงเท่ากัน
-const range = (d, s, att, me) => { const v = dmgIn(d, s, att, me); return [v, v]; };
-module.exports = { dmgIn, range };
+const range = (d, s, att, me, lim) => { const v = dmgIn(d, s, att, me, lim); return [v, v]; };
+module.exports = { dmgIn, range, unit };
