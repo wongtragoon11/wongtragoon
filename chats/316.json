@@ -3,10 +3,6 @@
  "doing": "316 ต่อ: ปิดผนึกไฟล์สำรองด้วยกุญแจจากความลับสองตัว (แตะ .github/workflows backup*.yml migrate*.yml firebase-writes-open.yml server/deploy backup*.sh migrate-live.sh rehearse-migrate.sh door-key.js tools/backup.sh) กับ names.js B316-13 ไม่แตะหน้าเกม",
  "state": "on",
  "files": [
-  "FILE_MAP.md",
-  "server/src/names.js",
-  "server/test/t_names316.js",
-  "tools/gate.js",
   ".github/workflows/backup-thai.yml",
   ".github/workflows/backup.yml",
   ".github/workflows/firebase-writes-open.yml",
@@ -14,18 +10,22 @@
   ".github/workflows/migrate-rehearsal.yml",
   ".github/workflows/migrate-ship-rehearsal.yml",
   "CLAUDE.md",
+  "FILE_MAP.md",
   "server/README.md",
   "server/deploy/backup-offsite.sh",
   "server/deploy/backup-seal.sh",
   "server/deploy/door-key.js",
   "server/deploy/migrate-live.sh",
   "server/deploy/rehearse-migrate.sh",
+  "server/src/names.js",
   "server/test/t_door316.js",
   "server/test/t_mig267.js",
+  "server/test/t_names316.js",
   "tools/backup.sh",
+  "tools/gate.js",
   "tools/precheck.js"
  ],
- "t": 1798194338151,
+ "t": 1798195809737,
  "branch": "round316",
- "sha": "bb43211beefb"
+ "sha": "36f41e532181"
 }
