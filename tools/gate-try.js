@@ -9,7 +9,7 @@ const run = (c, a) => cp.execFileSync(c, a, { cwd: REPO, encoding: 'utf8', stdio
 const stop = m => { console.log('ไม่ผ่าน: ' + m); process.exit(1); }, sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const list = process.argv[2] || '', wait = process.argv.includes('--wait'); if (!/^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$/.test(list)) stop('ใส่ชื่อชุดคั่นด้วยจุลภาค เช่น t_step273,t_fix255');
 const at = process.argv.indexOf('--sha'), sha = run('git', ['rev-parse', at > 0 ? process.argv[at + 1] : 'HEAD']), ref = 'try/' + sha.slice(0, 12) + '/' + list;
-if (!wait) { if (run('git', ['status', '--porcelain', '--untracked-files=no'])) stop('มีไฟล์ที่ยังไม่ได้คอมมิต'); run('git', ['push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ref]); console.log('ส่งแล้ว ' + ref); }
+if (!wait) { if (run('git', ['status', '--porcelain', '--untracked-files=no'])) stop('มีไฟล์ที่ยังไม่ได้คอมมิต'); /* รอบ 311 (B311-07): คอมมิตก่อนลงบัญชีล็อก ชุดที่ตรวจตัวล็อกตกครบ 10 เครื่องทั้งที่งานไม่เสีย */ if (cp.spawnSync(process.execPath, [path.join(__dirname, 'guards.js'), '--check'], { cwd: REPO, encoding: 'utf8', timeout: 120000 }).status !== 0) stop('บัญชีล็อกตัวกันไม่ตรงกับงาน รัน node tools/guards.js --write แล้วคอมมิตก่อน'); run('git', ['push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ref]); console.log('ส่งแล้ว ' + ref); }
 const api = q => JSON.parse(run('gh', ['api', 'repos/' + SLUG + '/actions/' + q])), t0 = Date.now(); let id = 0, J = [];
 for (;;) {
   try { if (!id) { const r = (api('runs?per_page=30&branch=' + encodeURIComponent(ref)).workflow_runs || [])[0]; if (r) id = r.id; } if (id) J = api('runs/' + id + '/jobs?per_page=30').jobs || []; } catch (e) { }
