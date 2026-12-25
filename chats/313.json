@@ -3,6 +3,8 @@
  "doing": "ไปช่วย (ผู้บงการพิมพ์ในแชตนี้ 25 ธ.ค. 10:11) และสั่งในแชตนี้ 10:12 ให้ทุกแชตลงเว็บ: ดูว่างานไหนเสร็จแล้วยังไม่ขึ้น แล้วช่วยให้ 311 ขึ้นก่อน",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/lock.json",
@@ -27,12 +29,13 @@
   "src/modern/systems/radioSystem.js",
   "src/modern/systems/railSystem.js",
   "src/modern/systems/trainSystem.js",
+  "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r250/t_bag250.js",
   "tools/tests-r209/r272/t_ping272.js",
   "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798170620590,
+ "t": 1798171565400,
  "branch": "round313",
  "sha": "e3bc3c1d7b65"
 }
