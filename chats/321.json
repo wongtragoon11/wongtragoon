@@ -1,32 +1,13 @@
 {
  "r": "321",
  "doing": "ย้ายการสู้กับอสูรและบอสขึ้นเซิร์ฟเวอร์ ขั้นแรก: ตารางอสูรบนเซิร์ฟเวอร์ และเพดานล้มอสูรตามกำลังจริง (แตะ server/rules/limit-lib.js server/src/money.js tools/ ใหม่) กับกฎสูงสุดข้อหก กันทุกทาง ซ่อมทุกทาง (CLAUDE.md docs/rules tools/precheck.js) ไม่แตะไฟล์เกม",
- "state": "on",
+ "state": "done",
  "files": [
   "CLAUDE.md",
-  "tools/tests-r209/r312/t_gear312.js",
-  "FILE_MAP.md",
   "server/README.md",
-  "server/rules/clip-channels.json",
-  "server/rules/clip-seed.tsv",
-  "server/src/clip-rules.js",
-  "server/src/clips.js",
-  "server/src/heal.js",
-  "server/src/server.js",
-  "server/test/t_clips323.js",
-  "src/game/modern-world.js",
-  "src/game/update-why.txt",
-  "src/modern/core/engine.js",
-  "src/modern/systems/clipLibSystem.js",
-  "src/modern/systems/radioSystem.js",
-  "thai-db.js",
-  "tools/cliplib.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r323/t_clip323.js"
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798203828102,
+ "t": 1798203872441,
  "branch": "round321",
- "sha": "76d0605891be"
+ "sha": "4b65072278aa"
 }
