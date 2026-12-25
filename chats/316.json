@@ -13,6 +13,7 @@
   ".github/workflows/migrate-live.yml",
   ".github/workflows/migrate-rehearsal.yml",
   ".github/workflows/migrate-ship-rehearsal.yml",
+  "CLAUDE.md",
   "server/README.md",
   "server/deploy/backup-offsite.sh",
   "server/deploy/backup-seal.sh",
@@ -24,7 +25,7 @@
   "tools/backup.sh",
   "tools/precheck.js"
  ],
- "t": 1798194200464,
+ "t": 1798194338151,
  "branch": "round316",
  "sha": "bb43211beefb"
 }
