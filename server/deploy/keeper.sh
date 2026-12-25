@@ -6,7 +6,7 @@
 # ไม่ฆ่าโปรแกรมที่แค่ช้า (B309-07): เครื่องเช่าถูกแย่งแรงจากภายนอกได้ วัดจริง 25 ธ.ค. 2569 07:16 เกมสะดุด 6.3 วินาทีขณะถูกแย่ง 4 ใน 10 ส่วน เวลาที่ถูกแย่งกับเวลาที่ติดรอดิสก์จึงไม่นับ รอได้ถึง 45 วินาที
 # ไม่เริ่มทางเข้าเว็บใหม่พร่ำเพรื่อ (B309-08): เริ่มใหม่หนึ่งครั้งผู้เล่นทุกคนหลุด เหตุที่เริ่มใหม่แล้วไม่หาย (ใบรับรอง นาฬิกา ชื่อเว็บ) ลองครั้งเดียวแล้วรอ 1 ชั่วโมง
 # ไม่ลบข้อมูลผู้เล่น: ฐานข้อมูลเดิมถูกย้ายไปเก็บในโฟลเดอร์ broken-วันเวลา เสมอ
-# ใครเฝ้ามัน: systemd ฆ่าแล้วเปิดใหม่เมื่อเงียบ 60 วินาที (WatchdogSec) และเซิร์ฟเวอร์เกมดูไฟล์ชีพจร state.json (server/src/kept.js) งานที่นานจึงต้องสั่งผ่าน long เพื่อให้ชีพจรเดินต่อ
+# ใครเฝ้ามัน: systemd ฆ่าแล้วเปิดใหม่เมื่อเงียบ 30 วินาที (WatchdogSec) และเซิร์ฟเวอร์เกมดูไฟล์ชีพจร state.json (server/src/kept.js) งานที่นานจึงต้องสั่งผ่าน long เพื่อให้ชีพจรเดินต่อ
 # พักงาน: วางเวลาหมดอายุ (วินาทีแบบ epoch) ใน /run/ipo-keeper/hold งานติดตั้งทำให้เอง บริการที่ถูกสั่งหยุดด้วยมือรอ 5 นาทีจึงเปิดคืน
 # ใช้: keeper.sh        เฝ้าตลอดไป (บริการ)     keeper.sh once   ตรวจและกู้หนึ่งรอบแล้วพิมพ์ผล
 # แก้ไฟล์นี้แล้วรัน: node --no-warnings server/test/t_keeper309.js แล้วซ้อมกับระบบจริงด้วย node tools/drill.js
@@ -21,7 +21,7 @@ AS=(); if [ -n "$USR" ] && [ "$(id -u)" = 0 ]; then AS=(runuser -u "$USR" --); f
 mkdir -p "$RUN" "$DIR"; chmod 755 "$RUN" "$DIR"; exec 9> "$RUN/lock"; flock -n 9 || { echo "ผู้เฝ้าเครื่องทำงานอยู่แล้ว"; exit 0; }
 exec 8<> <(:) # ช่องเปล่าไว้รอเวลา (nap) โดยไม่ต้องเปิดโปรแกรม sleep ทุกรอบ
 NOW=0; MS=0; BEAT=0; BAD=0; BAD0=0; BNR=0; OK0=0; ROUND=0; FAILS=0; CODE=0; GRC=0; DBAD=0; DBAD0=0; DNEXT=0; DRC=0; DFAILS=0; NETBAD=0; NR=0; BLIP=0; MARKED=0; CERT=-1; CW=0; DNS=-1; ENA=-1; EVJ=""; L=0; BOOT0=0; HOLD=0; ROOMT=0
-CK=""; USE=0; IT=0; IC=0; IS=0; CT=0; CS=0; ST=""; SUB=""; XS=0; PID=0; NRE=0; T1=0; T2=0
+CK=""; ROUTE=""; USE=0; IT=0; IC=0; IS=0; CT=0; CS=0; ST=""; SUB=""; XS=0; PID=0; NRE=0; T1=0; T2=0
 
 now() { NOW="${EPOCHREALTIME/[^0-9]/}"; NOW=$((NOW / 1000)); } # เวลานาฬิกา ใช้จดว่าเกิดเมื่อไรเท่านั้น
 mono() { local s; read -r s _ < /proc/uptime; s="${s/./}"; MS=$((10#$s * 10)); } # มิลลิวินาทีนับจากเปิดเครื่อง ใช้วัดระยะทุกที่ นาฬิกาถูกตั้งใหม่กลางทางแล้วไม่เพี้ยน
@@ -136,12 +136,13 @@ heal_door() {
 # เครื่องไม่มีทางออกอินเทอร์เน็ต (เส้นทางหลักหายจากตารางของระบบ) ถามในเครื่องยังตอบทุกอย่าง แต่ผู้เล่นเข้าไม่ได้สักคน
 net_ok() { local d m; [ "$NETCHK" = 1 ] || return 0; while read -r _ d _ _ _ _ _ m _; do if [ "$d" = 00000000 ] && [ "$m" = 00000000 ]; then return 0; fi; done < /proc/net/route; return 1; }
 heal_net() {
-  local k i; say "เครื่องไม่มีทางออกอินเทอร์เน็ต"; for k in "systemctl restart systemd-networkd" "netplan apply"; do long 60 $k >/dev/null 2>&1; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do if net_ok; then ev net $((NETBAD * EVERY * 3)); NETBAD=0; return 0; fi; nap 1; tick; done; done
+  local k i r; say "เครื่องไม่มีทางออกอินเทอร์เน็ต"; r="$(cat "$DIR/route" 2>/dev/null)"; for k in ${r:+"ip route replace $r"} "systemctl restart systemd-networkd" "netplan apply"; do long 60 $k >/dev/null 2>&1; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do if net_ok; then ev net $((NETBAD * EVERY * 3)); NETBAD=0; return 0; fi; nap 1; tick; done; done
   NETBAD=1; FAILS=$((FAILS + 1)); [ "$FAILS" -lt 5 ] || reboot_box; return 1
 }
 # งานช้าทุก 1 นาที: โปรแกรมปิดตัวแล้วระบบเปิดคืนเอง พื้นที่ดิสก์ เก็บรุ่นที่ดี   ทุกชั่วโมง: ใบรับรอง ชื่อเว็บ ตั้งให้เปิดเองหลังเครื่องเปิดใหม่ นาฬิกา ไฟร์วอลล์
 slow() {
   local u d a b h; props; if [ "$NRE" -gt "$NR" ]; then ev crash "$BLIP"; BLIP=0; fi; NR="$NRE"; mono; if [ "$(freepct)" -lt 12 ] && { [ "$ROOMT" = 0 ] || [ $((MS - ROOMT)) -ge 1800000 ]; }; then ROOMT=$MS; room; fi; now; echo "$NOW" > "$DIR/alive"
+  if net_ok; then d="$(ip -4 route show default 2>/dev/null | head -n 1)"; if [ -n "$d" ] && [ "$d" != "$ROUTE" ]; then ROUTE="$d"; echo "$d" > "$DIR/route"; fi; fi # เส้นทางหลักที่ใช้ได้ล่าสุด ใส่คืนได้ทันทีเมื่อหาย
   if [ "$MARKED" = 0 ] && [ "$OK0" != 0 ] && [ $((MS - OK0)) -ge $((GOODSEC * 1000)) ]; then keep_code; MARKED=1; fi
   if [ $((L / SLOW % 60)) = 1 ] || [ "$ENA" = -1 ]; then
     ENA=1; for u in "$GAME" "$DOOR" ipo-keeper ipo-keeper-wake.path; do [ "$(timeout 10 systemctl is-enabled "$u" 2>/dev/null)" = enabled ] || { timeout 20 systemctl enable "$u" >/dev/null 2>&1; [ "$(timeout 10 systemctl is-enabled "$u" 2>/dev/null)" = enabled ] || ENA=0; }; done

@@ -10,7 +10,7 @@ main() {
 R=/opt/ipo-thai/repo; KD=/var/lib/ipo-keeper; KR=/run/ipo-keeper; KL=/usr/local/lib/ipo-keeper; CODE_NEW=0
 step() { echo "== $1"; mkdir -p "$KR" "$KD"; echo $(($(date +%s) + 300)) > "$KR/hold"; } # ป้ายพักงานต่ออายุทุกขั้น ตัวติดตั้งหายไปเฉยๆ ผู้เฝ้าเครื่องกลับมาทำงานเองใน 5 นาที
 up() { curl -fsS -o /dev/null --max-time 4 http://127.0.0.1:8787/healthz 2>/dev/null; }
-wait_up() { local i; for i in $(seq 1 "$1"); do up && return 0; sleep 0.25; done; return 1; }
+wait_up() { local i; for i in $(seq 1 "$1"); do up && return 0; if [ $((i % 8)) = 0 ] && [ "$(systemctl show ipo-thai -p NRestarts --value 2>/dev/null || echo 0)" -ge 3 ]; then return 1; fi; sleep 0.25; done; return 1; } # เปิดแล้วล้มวน 3 ครั้ง ไม่ต้องรอครบเวลา
 # คืนโค้ดและไฟล์บริการที่ทำงานอยู่ก่อนติดตั้ง ไม่มีก็ใช้รุ่นที่ผู้เฝ้าเครื่องเก็บไว้
 put_back() {
   local s; CODE_NEW=0; for s in prev good; do if [ -f "$KD/$s/server/src/server.js" ]; then
@@ -85,7 +85,7 @@ chmod 755 /etc/cron.daily/ipo-thai-backup
 systemctl daemon-reload; systemctl enable -q ipo-thai
 echo "ข้อมูลที่ต้องอยู่ข้ามการเริ่มใหม่ (รอบ 276): $(timeout 30 runuser -u ipo -- env TH_DATA_DIR=/var/lib/ipo-thai /opt/node22/bin/node --no-warnings /opt/ipo-thai/repo/server/src/carry.js 2>&1 | tail -n 1 | cut -c1-200 || true)"
 T0=$(date +%s%N); systemctl restart ipo-thai
-if ! wait_up 240; then echo "รุ่นใหม่เปิดไม่ขึ้นใน 1 นาที"; journalctl -u ipo-thai -n 12 --no-pager -o cat | cut -c1-240 || true
+if ! wait_up 240; then echo "รุ่นใหม่เปิดไม่ขึ้น"; journalctl -u ipo-thai -n 12 --no-pager -o cat | cut -c1-240 || true
   if put_back; then systemctl reset-failed ipo-thai || true; systemctl restart ipo-thai || true; if wait_up 240; then echo "ไม่ผ่าน: กลับไปใช้รุ่นเดิมแล้ว ผู้เล่นเล่นได้ตามปกติ"; else echo "ไม่ผ่าน: รุ่นเดิมก็ยังไม่ตอบ ผู้เฝ้าเครื่องจะกู้ต่อ"; fi; fi; exit 1; fi
 CODE_NEW=0; rm -f "$KD/rolled"; echo "บริการหยุดและกลับมาใน $(( ($(date +%s%N) - T0) / 1000000 )) มิลลิวินาที"
 step "5 Caddy ($HOST)"

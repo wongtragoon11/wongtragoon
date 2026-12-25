@@ -26,14 +26,15 @@ jobs:
       - name: ทำพังทุกแบบ
         run: ssh vm "cd /opt/ipo-thai/repo && cp server/test/drill309.js /root/ && DRILL=1 BRANCH='${{ github.ref_name }}' /opt/node22/bin/node --no-warnings /root/drill309.js"
       - name: เครื่องดับทั้งเครื่องแล้วกลับมาเอง
+        if: ${{ !cancelled() }}
         run: |
           H=127-0-0-1.sslip.io; ok() { curl -fsSk -o /dev/null -m 3 --resolve "$H:4443:127.0.0.1" "https://$H:4443/healthz" 2>/dev/null; }; BAD=0
           go() { local t0 e="" d; for i in $(seq 1 60); do ok && break; sleep 1; done; sleep 65; t0=$(date +%s); eval "$2" || true; sleep 3; for i in $(seq 1 240); do if ok && [ "$(ssh vm 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null)" != "$B" ]; then break; fi; sleep 1; done; d=$(($(date +%s) - t0)); sleep 25
-            e="$(ssh vm 'systemctl is-active ipo-thai caddy ipo-keeper ipo-keeper-wake.path | sort -u | tr "\n" " "; tail -n 1 /var/lib/ipo-keeper/events.log | cut -d" " -f2-; runuser -u ipo -- /opt/node22/bin/node --no-warnings -e "const{DatabaseSync:D}=require(\"node:sqlite\");const d=new D(\"/var/lib/ipo-thai/game.db\",{readOnly:true});console.log(d.prepare(\"SELECT count(*) n FROM kv\").get().n,Object.values(d.prepare(\"PRAGMA quick_check(1)\").get())[0])"' | tr '\n' ' ')"
-            case "$e" in 'active '*boot*ok*) echo "ผ่าน $1 กลับมาเองใน $d วินาที ($e)";; *) echo "FAIL $1 $d ($e)"; BAD=1;; esac; }
+            e="$(ssh vm 'systemctl is-active ipo-thai caddy ipo-keeper ipo-keeper-wake.path | sort -u | tr "\n" " "; tail -n 1 /var/lib/ipo-keeper/events.log | cut -d" " -f2-; runuser -u ipo -- /opt/node22/bin/node --no-warnings /opt/cnt.js' | tr '\n' ' ')"
+            case "$e" in 'active '*boot*' 400 ok'*) echo "ผ่าน $1 กลับมาเองใน $d วินาที ($e)";; *) echo "FAIL $1 $d ($e)"; BAD=1;; esac; }
           b() { B="$(ssh vm 'cat /proc/sys/kernel/random/boot_id')"; }
           b; go 'ช1 สั่งเปิดเครื่องใหม่' "ssh vm 'systemctl reboot'"
-          b; go 'ช2 ไฟดับกะทันหัน' "echo system_reset | sudo nc -U -q 1 ~/vm/mon >/dev/null"
+          b; go 'ช2 ไฟดับกะทันหัน' "python3 -c 'import socket,os;s=socket.socket(1);s.connect(os.path.expanduser(chr(126)+chr(47)+chr(118)+chr(109)+chr(47)+chr(109)+chr(111)+chr(110)));s.recv(999);s.send(b\"system_reset\\n\");s.recv(999)'"
           b; go 'ช3 ระบบของเครื่องล้ม (kernel panic)' "timeout 4 ssh vm 'echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger'"
           b; go 'ช4 เกมเปิดไม่ขึ้นทุกทาง ผู้เฝ้าเครื่องสั่งเปิดเครื่องใหม่เอง' "ssh vm 'echo KEEP_MINUP=30 >> /etc/ipo-keeper.conf; rm -f /var/lib/ipo-keeper/reboot.at; mkdir -p /run/systemd/system/ipo-thai.service.d; printf \"[Service]\nExecStart=\nExecStart=/bin/false\n\" > /run/systemd/system/ipo-thai.service.d/x.conf; systemctl daemon-reload; systemctl restart ipo-keeper; sleep 6; systemctl restart ipo-thai'"
           exit $BAD
