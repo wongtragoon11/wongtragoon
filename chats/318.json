@@ -3,7 +3,6 @@
  "doing": "เพื่อนในหมวด F6 รายชื่อ Shift F1 คำขอเป็นเพื่อน และส่องกล้องดูเพื่อน (ผู้บงการสั่ง 25 ธ.ค. 12:13 อนุญาตแก้ security-guard.js เฉพาะรายชื่อ Shift F1 กับคำว่าสหาย 12:20) แตะ sect-npc-system.js ส่วน 002410 ui-manager.js เมนู F6 ไฟล์ใหม่ src/game/friend-system.js server/src/friends.js กับ server.js บรรทัดคำสั่งใหม่ thai-db.js ตัวรับข้อความ audio-engine.js จุดคิดตำแหน่งผู้ฟัง",
  "state": "on",
  "files": [
-  ".github/workflows/gate.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
@@ -49,9 +48,6 @@
   "src/modern/systems/trainSystem.js",
   "src/modern/systems/weatherSystem.js",
   "thai-db.js",
-  "tools/gate-cloud.js",
-  "tools/gate-parts.js",
-  "tools/gate-same.js",
   "tools/gate.js",
   "tools/keys.js",
   "tools/moneyscan-allow.json",
@@ -104,27 +100,13 @@
   "tools/tests-r209/build318/snd/r_fryes_1.mp3",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r272/q272.js",
-  "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r294/t_jademw294.js",
   "tools/tests-r209/r299/t_war299.js",
   "tools/tests-r209/r312/t_gear312.js",
   "tools/tests-r209/r318/m_cam318.js",
-  "tools/tests-r209/r318/t_friend318.js",
-  ".github/workflows/backup-thai.yml",
-  ".github/workflows/crowd.yml",
-  ".github/workflows/deploy-thai.yml",
-  ".github/workflows/drill.yml",
-  ".github/workflows/migrate-live.yml",
-  ".github/workflows/migrate-ship-rehearsal.yml",
-  "server/deploy/backup-offsite.sh",
-  "server/deploy/door-do.sh",
-  "server/deploy/door-key.js",
-  "server/deploy/door-ssh.sh",
-  "server/deploy/door.sh",
-  "server/deploy/install.sh",
-  "server/deploy/keeper.sh"
+  "tools/tests-r209/r318/t_friend318.js"
  ],
- "t": 1798185501050,
+ "t": 1798185764238,
  "branch": "round318",
- "sha": "86213a61fb83"
+ "sha": "4c1ef35f7130"
 }
