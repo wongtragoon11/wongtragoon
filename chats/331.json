@@ -3,10 +3,8 @@
  "doing": "ชนิดอาวุธ 5 ชิ้น ชื่อซ้ำ 7 ชื่อ และแบ่งตัวซ่อม (งานเดิมของรอบ 303 ที่ค้าง)",
  "state": "on",
  "files": [
-  "FILE_MAP.md",
-  "tools/tests-r209/r304/m_site304.js",
-  "tools/tests-r209/r304/t_pw304.js",
   "CLAUDE.md",
+  "FILE_MAP.md",
   "src/game/game-core.js",
   "src/game/item-economy-system.js",
   "src/game/lock.json",
@@ -18,9 +16,13 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r233/t_market233.js",
-  "tools/tests-r209/r234/t_marketsnd234.js"
+  "tools/tests-r209/r234/t_marketsnd234.js",
+  "tools/tests-r209/r304/m_site304.js",
+  "tools/tests-r209/r304/t_pw304.js",
+  "tools/tests-r209/r331/t_fix331.js",
+  "tools/tests-r209/r331/t_item331.js"
  ],
- "t": 1798227784046,
+ "t": 1798228183524,
  "branch": "round331",
- "sha": "7330724aecb5"
+ "sha": "3f178db1bcc6"
 }
