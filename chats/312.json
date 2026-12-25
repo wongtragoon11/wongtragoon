@@ -4,6 +4,13 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
+  "server/rules/item-tables.json",
+  "server/rules/money-tables.json",
+  "server/src/gear.js",
+  "server/src/server.js",
+  "server/src/watch.js",
+  "server/test/t_gear312.js",
+  "server/test/t_jadesrv294.js",
   "src/game/audio-engine.js",
   "src/game/festival-system.js",
   "src/game/jade-gear.js",
@@ -25,6 +32,7 @@
   "src/modern/systems/radioSystem.js",
   "src/modern/systems/railSystem.js",
   "src/modern/systems/trainSystem.js",
+  "tools/soundlib/heard.tsv",
   "tools/tests-r209/build312/build_audio312.py",
   "tools/tests-r209/build312/inject312.py",
   "tools/tests-r209/build312/list312.json",
@@ -62,15 +70,9 @@
   "tools/tests-r209/build312/snd/r_jgswb_1.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_2.mp3",
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
-  "server/rules/item-tables.json",
-  "server/rules/money-tables.json",
-  "server/src/server.js",
-  "server/src/watch.js",
-  "server/test/t_jadesrv294.js",
-  "tools/soundlib/heard.tsv",
   "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798171599513,
+ "t": 1798171664341,
  "branch": "round312",
- "sha": "8e03a4487c69"
+ "sha": "6a5d6375c0a0"
 }
