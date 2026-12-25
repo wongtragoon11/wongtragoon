@@ -14,12 +14,15 @@
   "src/game/sect-npc-system.js",
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
+  "src/game/update-why.txt",
   "src/game/world-system.js",
+  "tools/gate.js",
+  "tools/msglen-allow.json",
   "tools/power-tables.js",
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798199866421,
+ "t": 1798200000551,
  "branch": "round320",
  "sha": "38d45af1c9eb"
 }
