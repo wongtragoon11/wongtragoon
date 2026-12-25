@@ -1,6 +1,6 @@
 {
  "r": "316",
- "doing": "316 ต่อ: ปิดผนึกไฟล์สำรองด้วยกุญแจจากความลับสองตัว (แตะ .github/workflows backup*.yml migrate*.yml firebase-writes-open.yml server/deploy backup*.sh migrate-live.sh rehearse-migrate.sh door-key.js tools/backup.sh) กับ names.js B316-13 ไม่แตะหน้าเกม",
+ "doing": "ตรวจเต็มสาขา round316 f428a3b แล้วขึ้นเว็บทันทีที่ผ่าน: ไฟล์สำรองปิดผนึกแบบใหม่ ซ้อมกู้ทุกวัน และแก้ผู้ตัดสินชื่อ (names.js) ไม่แตะไฟล์เกม",
  "state": "on",
  "files": [
   ".github/workflows/backup-thai.yml",
@@ -26,7 +26,7 @@
   "tools/gate.js",
   "tools/precheck.js"
  ],
- "t": 1798196454812,
+ "t": 1798196477495,
  "branch": "round316",
- "sha": "549f5e0784fe"
+ "sha": "f428a3bac47d"
 }
