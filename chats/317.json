@@ -9,10 +9,13 @@
   "server/rules/fight-tables.json",
   "server/rules/pvp-in-vectors.json",
   "server/rules/pvp-in.js",
+  "server/src/card.js",
   "server/src/fight.js",
   "server/src/hitin.js",
   "server/src/power.js",
   "server/src/server.js",
+  "server/src/tally.js",
+  "server/test/t_card317.js",
   "server/test/t_hitin306.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
@@ -29,7 +32,7 @@
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798179524836,
+ "t": 1798180962578,
  "branch": "round317",
- "sha": "5ee5968c8e88"
+ "sha": "9cfd12881dee"
 }
