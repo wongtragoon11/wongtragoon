@@ -2,24 +2,38 @@
 // ผู้แก้ยอด (รอบ 293 กฎเหล็กข้อ 21): สมุดของเซิร์ฟเวอร์ (money.js items.js) เห็นรายการที่ผิดกติกาแล้ว ตัวนี้จำส่วนที่เกมมีเกินหรือขาดจากที่เซิร์ฟเวอร์คิด แล้วสั่งให้เกมแก้ยอดให้ตรง
 //   โหมด 0 ปิด   โหมด 1 คิดและจดอย่างเดียว ไม่ส่งอะไรถึงผู้เล่น (ค่าตั้งต้น)   โหมด 2 แก้จริง ตั้งที่ TH_SETTLE เปิดโหมด 2 ได้เมื่อผู้บงการสั่งเจาะจงในแชตเท่านั้น
 //   เปลี่ยนโหมดเมื่อไร ยอดค้างเดิมถูกล้าง เริ่มนับใหม่ ไม่ย้อนหลัง
-//   โหมด 2 แก้เฉพาะเหตุที่ระบุไว้ในช่อง real ของ settle.json (เช่น *:ext) เหตุอื่นยังคิดและจดอย่างเดียว ไม่ระบุ = ไม่แก้อะไรเลย จึงเปิดทีละเหตุได้เมื่อตัวเลขจริงของเหตุนั้นสะอาดแล้ว
+//   โหมด 2 แก้เฉพาะเหตุที่ระบุไว้ในช่อง real (เช่น *:ext) นำหน้าด้วย ! คือยกเว้น (เช่น !abc:*) เหตุอื่นยังคิดและจดอย่างเดียว ไม่ระบุ = ไม่แก้อะไรเลย จึงเปิดทีละเหตุได้เมื่อตัวเลขจริงของเหตุนั้นสะอาดแล้ว
+//   รอบ 315: บนเครื่องจริงโหมดกับ real มาจากสวิตช์ judge.json (judge.js) เปลี่ยนได้ทันทีด้วย retune ไม่ต้องเริ่มบริการใหม่  เหตุที่กติกาอาจผิดเองต้องผ่านสมุดหลักฐาน (proof.js) ก่อนถึง owe
 // ทางของหนึ่งเรื่อง: owe จดส่วนต่างแยกตามเหตุ -> พัก hold -> เหตุเดียวกันเกิดกับหลายคน = กติกาผิด ยกเลิกทั้งเหตุ (cancel) -> ส่งคำสั่งพร้อมเลขที่ใช้ครั้งเดียว -> เกมแก้ยอดแล้วจดเหตุ srv ในสมุดของมันเอง (money-ledger.js svFix) -> ack ตรวจว่าตรงกับที่สั่ง
 // ของที่ค้างและเลขคำสั่งอยู่ในไฟล์เดียวกับสมุด ลงพร้อมกันในธุรกรรมเดียว เซิร์ฟเวอร์เริ่มใหม่แล้วทำต่อได้
 // ค่าที่ใช้บนเครื่องจริงอ่านจากไฟล์ settle.json ข้างฐานข้อมูล ไม่อยู่ในคลัง ตัวเลขในไฟล์นี้เป็นค่าตั้งต้นของชุดทดสอบ  ห้ามเขียนชื่อหรือรหัสผู้เล่นออกหน้าสถานะ
 const { held } = require('./money-sum'), fs = require('fs');
 const DEF = { mode: 1, every: 1000, hold: 180000, again: 20000, rest: 600000, win: 600000, voidMs: 3600000, many: 3, cap: 5, deaf: 6, real: [] };
-const KEYS = Object.keys(DEF), RX = /^[a-z0-9*]{1,12}:[a-z0-9*]{1,12}$/, fin = Number.isFinite, KX = /^[a-z0-9:]{3,40}$/, ID = /^[a-z0-9]{6,20}$/;
+const KEYS = Object.keys(DEF), RX = /^!?[a-z0-9*]{1,12}:[a-z0-9*]{1,12}$/, fin = Number.isFinite, KX = /^[a-z0-9:]{3,40}$/, ID = /^[a-z0-9]{6,20}$/;
 const ents = d => (Array.isArray(d) ? d.map((v, i) => [i, v]) : Object.entries(d || {}));
 // a เกมทำจริง w ที่สั่ง: ทางเดียวกันและไม่เกินที่สั่ง (ทำได้ไม่ครบเพราะยอดไม่พอ ไม่ผิด)
 const within = (a, w) => ents(a).every(([k, v]) => { const x = w[k] || 0; return !v || (Math.sign(v) === Math.sign(x) && Math.abs(v) <= Math.abs(x) * (1 + 1e-9) + 1e-6); });
 class Settle {
-  constructor(M, o) { this.M = M; this.o = Object.assign({}, DEF, o || {}); this.o.mode = this.mode = [0, 1, 2].includes(this.o.mode) ? this.o.mode : 1; this.only = (Array.isArray(this.o.real) ? this.o.real : []).filter(x => RX.test(x)).map(x => new RegExp('^' + x.replace(/\*/g, '[a-z0-9]*') + '$')); this.Q = new Map(); this.seen = new Map(); this.void = new Map(); this.hot = []; this.trip = 0; this.at = M.o.now(); this.err = 0; this.lastE = ''; }
+  constructor(M, o) { this.M = M; this.o = Object.assign({}, DEF, o || {}); this.o.mode = this.mode = [0, 1, 2].includes(this.o.mode) ? this.o.mode : 1; this.aim(this.o.real); this.Q = new Map(); this.seen = new Map(); this.void = new Map(); this.hot = []; this.trip = 0; this.at = M.o.now(); this.err = 0; this.lastE = ''; }
+  aim(L) { const A = (Array.isArray(L) ? L : []).filter(x => typeof x === 'string' && RX.test(x)), mk = x => new RegExp('^' + x.replace('!', '').replace(/\*/g, '[a-z0-9]*') + '$'); this.o.real = A; this.only = A.filter(x => x[0] !== '!').map(mk); this.not = A.filter(x => x[0] === '!').map(mk); }
+  // เปลี่ยนโหมดและรายการเหตุระหว่างทำงาน (รอบ 315) เปลี่ยนโหมด = ล้างยอดค้างที่ยังไม่ได้สั่งแบบเดียวกับตอนเปิดบริการ ยกเว้นยอดที่ต้องคืนผู้เล่น  คำสั่งที่ส่งไปแล้ว เกมทำตามเมื่อไรก็ยังตรวจกับบันทึกเดิมได้ (ack)  ไฟล์ถูกใช้อยู่ = โยนออกไป ผู้เรียกลองใหม่
+  retune(mode, real, again) {
+    if (mode !== this.mode || mode !== this.o.mode || again) { const db = this.M.db; db.exec('BEGIN IMMEDIATE'); try { if (mode !== this.mode) this.wipe(); this.q.setN.run('x:mode', mode); this.q.setN.run('x:trip', 0); db.exec('COMMIT'); } catch (e) { try { db.exec('ROLLBACK'); } catch (x) { } this.reload(); throw e; } this.o.mode = this.mode = mode; this.load(); this.trip = 0; }
+    this.aim(real);
+  }
+  // ทิ้งยอดค้างที่ยังไม่ได้สั่ง เหลือไว้เฉพาะยอดที่ต้องคืนผู้เล่น (undo) อยู่ในธุรกรรมของผู้เรียก
+  wipe(sent) { for (const r of this.q.all.all()) { let w = null; try { w = JSON.parse(r.j); } catch (e) { } const p = {}; if (w && w.p) for (const k of Object.keys(w.p)) if (k.startsWith('undo:')) p[k] = w.p[k]; const s = sent && w ? w.s || null : null; if (s || Object.keys(p).length) this.q.put.run(r.uid, JSON.stringify({ p, s })); else this.q.del.run(r.uid); } }
+  mem(k, v) { if (v === undefined) { const r = this.q.get.get(k); return r ? r.v : ''; } this.q.set.run(k, v); return v; } // ของจำเล็กๆ ของสวิตช์ (judge.js) อยู่ในไฟล์เดียวกับสมุด
+  // ถอนคืนทุกเรื่องที่แก้ไปใน ms ล่าสุด ครั้งเดียวต่อรหัส id แม้เริ่มบริการใหม่กลางทาง คืนจำนวนเรื่อง (-1 = ทำไปแล้ว)
+  giveBack(ms, id, now) {
+    const db = this.M.db; let n = 0; if ((this.q.get.get('back') || {}).v === id) return -1; db.exec('BEGIN IMMEDIATE'); try { for (const r of this.q.past.all(now - ms)) if (this.undo(r.uid, r.fid, now)) n++; for (const [u, w] of [...this.Q]) { let ch = 0; for (const k of Object.keys(w.p)) if (k.startsWith('rest:')) { delete w.p[k]; ch = 1; } if (ch) this.put(u, w); } this.q.set.run('back', id); db.exec('COMMIT'); } catch (e) { try { db.exec('ROLLBACK'); } catch (x) { } this.reload(); throw e; } return n;
+  }
   // ---------- ที่เก็บ ----------
   setup(db) {
     db.exec(`CREATE TABLE IF NOT EXISTS owe(uid TEXT PRIMARY KEY, j TEXT NOT NULL) WITHOUT ROWID;
-      CREATE TABLE IF NOT EXISTS fix(id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, uid TEXT NOT NULL, fid TEXT NOT NULL, d TEXT NOT NULL, w TEXT NOT NULL, st TEXT NOT NULL); CREATE INDEX IF NOT EXISTS fix_uid ON fix(uid,id);`);
-    const P = x => db.prepare(x); this.q = { all: P('SELECT uid,j FROM owe'), n: P('SELECT COUNT(*) AS n FROM owe'), put: P('INSERT OR REPLACE INTO owe(uid,j) VALUES(?,?)'), del: P('DELETE FROM owe WHERE uid=?'), clr: P('DELETE FROM owe'), log: P('INSERT INTO fix(t,uid,fid,d,w,st) VALUES(?,?,?,?,?,?)'), of: P('SELECT * FROM fix WHERE uid=? AND fid=? ORDER BY id DESC LIMIT 1'), st: P('UPDATE fix SET st=?,d=? WHERE id=?'), late: P("SELECT uid,fid FROM fix WHERE t>? AND w IN (?,?) AND st IN ('sent','ok','part')"), near: P('SELECT t,uid,w,st FROM fix WHERE t>?'), num: P('SELECT n FROM cnt WHERE k=?'), setN: P('INSERT OR REPLACE INTO cnt(k,n) VALUES(?,?)') };
-    const num = k => { const r = this.q.num.get(k); return r ? r.n : -1; }; if (num('x:mode') !== this.mode) { this.q.clr.run(); this.q.setN.run('x:mode', this.mode); this.q.setN.run('x:trip', 0); } this.trip = Math.max(0, num('x:trip')); this.load();
+      CREATE TABLE IF NOT EXISTS fix(id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, uid TEXT NOT NULL, fid TEXT NOT NULL, d TEXT NOT NULL, w TEXT NOT NULL, st TEXT NOT NULL); CREATE INDEX IF NOT EXISTS fix_uid ON fix(uid,id); CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;`);
+    const P = x => db.prepare(x); this.q = { all: P('SELECT uid,j FROM owe'), n: P('SELECT COUNT(*) AS n FROM owe'), put: P('INSERT OR REPLACE INTO owe(uid,j) VALUES(?,?)'), del: P('DELETE FROM owe WHERE uid=?'), clr: P('DELETE FROM owe'), get: P('SELECT v FROM kv WHERE k=?'), set: P('INSERT OR REPLACE INTO kv(k,v) VALUES(?,?)'), past: P("SELECT uid,fid FROM fix WHERE t>? AND st IN ('sent','ok','part') AND w NOT LIKE 'undo:%' ORDER BY id"), log: P('INSERT INTO fix(t,uid,fid,d,w,st) VALUES(?,?,?,?,?,?)'), of: P('SELECT * FROM fix WHERE uid=? AND fid=? ORDER BY id DESC LIMIT 1'), st: P('UPDATE fix SET st=?,d=? WHERE id=?'), late: P("SELECT uid,fid FROM fix WHERE t>? AND w IN (?,?) AND st IN ('sent','ok','part')"), near: P('SELECT t,uid,w,st FROM fix WHERE t>?'), num: P('SELECT n FROM cnt WHERE k=?'), setN: P('INSERT OR REPLACE INTO cnt(k,n) VALUES(?,?)') };
+    const num = k => { const r = this.q.num.get(k); return r ? r.n : -1; }; if (num('x:mode') !== this.mode) { this.wipe(); this.q.setN.run('x:mode', this.mode); this.q.setN.run('x:trip', 0); } const h = this.q.get.get('rules'); if (h && h.v !== this.M.rh) this.wipe(1); if (!h || h.v !== this.M.rh) this.q.set.run('rules', String(this.M.rh || '')); /* รอบ 315 ไฟล์กติกาเปลี่ยน เรื่องที่ตัดสินด้วยกติกาเก่าและยังไม่ได้สั่ง ไม่สั่งแล้ว */ this.trip = Math.max(0, num('x:trip')); this.load();
   }
   // อ่านของค้างจากไฟล์ แถวที่รูปเสียเอาออก  เหตุที่ถูกยกเลิก คนที่เพิ่งแก้ และคนที่เจอเหตุเดียวกัน คิดคืนจากบันทึกในไฟล์ เริ่มบริการใหม่แล้วยังจำได้
   okRow(w) { const now = this.M.o.now(), D = d => !!d && typeof d === 'object' && Array.isArray(d) === Array.isArray(this.M.K.zero()) && ents(d).every(x => fin(x[1])); return !!w && typeof w === 'object' && !!w.p && typeof w.p === 'object' && Object.keys(w.p).every(k => KX.test(k) && !!w.p[k] && D(w.p[k].d) && w.p[k].t > 0 && w.p[k].t < now + 2 * 86400000 && w.p[k].c > 0) && (w.s === null || (!!w.s && ID.test(w.s.id || '') && D(w.s.d) && (w.s.o === undefined || D(w.s.o)) && w.s.t > 0 && w.s.n >= 0)); }
@@ -32,7 +46,7 @@ class Settle {
   reload() { try { this.load(); this.dirty = 0; } catch (e) { this.dirty = 1; } } // ลงสมุดล้มทั้งชุด ของในหน่วยความจำต้องกลับไปเท่าในไฟล์
   put(uid, w) { if (w.s || Object.keys(w.p).length) { this.Q.set(uid, w); this.q.put.run(uid, JSON.stringify(w)); } else { this.Q.delete(uid); this.q.del.run(uid); } }
   row(uid) { return this.Q.get(uid) || { p: {}, s: null }; }
-  can(key) { return /^(rest|undo):/.test(key) || this.only.some(r => r.test(key)); } // เหตุที่อนุญาตให้แก้จริง ส่วนที่เหลือและการถอนคืนตามของเดิมที่สั่งไปแล้ว
+  can(key) { if (key.startsWith('undo:')) return true; const k = key.replace(/^rest:/, ''); return this.only.some(r => r.test(k)) && !this.not.some(r => r.test(k)); } // เหตุที่อนุญาตให้แก้จริง การถอนคืนทำได้เสมอ ส่วนที่เหลือทำต่อเมื่อเหตุเดิมยังเปิดอยู่
   log(uid, id, d, key, st, now) { this.q.log.run(now, uid, id, JSON.stringify(d), key, st); this.count(st); if (st !== 'clear') this.count('k:' + key); }
   count(k) { this.M.q.cnt.run('x:' + k, 1); this.M.by.set('x:' + k, (this.M.by.get('x:' + k) || 0) + 1); }
   neg(d) { const K = this.M.K; return K.diff(K.zero(), d); }
