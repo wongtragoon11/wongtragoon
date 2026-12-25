@@ -5,6 +5,7 @@
  "files": [
   "src/game/inspector.js",
   "src/game/ui-manager.js",
+  "src/game/update-why.txt",
   "tools/msglen-allow.json",
   "tools/tests-r209/r262/t_r262.js",
   "tools/tests-r209/r265/t_car265.js",
@@ -12,10 +13,9 @@
   "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r322/live322.js",
-  "src/game/update-why.txt",
   "tools/tests-r209/r322/t_tik322.js"
  ],
- "t": 1798218957915,
+ "t": 1798219246889,
  "branch": "HEAD",
- "sha": "9a00511283bc"
+ "sha": "2f1d517f625e"
 }
