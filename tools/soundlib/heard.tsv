@@ -1961,6 +1961,38 @@ r_jdrkt_1	9f10c0ee50ea8a48fa861fa2324c8d3e	เดิม	other		1.49	-10.5	-11.0	
 r_jdslc_1	d4b372f22d991f4bac446f64499b4928	เดิม	other		0.87	-24.4	-24.4	14503			297	d8434865ba
 r_jdswh_1	264d60018300821f74440a614e09b207	เดิม	other		0.28	-11.0	-11.4	1222			297	5c0ed5074c
 r_jdzip_1	cddb6ff870e9ca60639a6fd7cf1fbe62	เดิม	other		0.52	-12.8	-12.9	13330			297	01734a47da
+r_jgema_1	979e00d31e1a40d5c7433db79aecfa4d	ผ่าน	item	ท่าทาง ปรบมือ	3.07	-12.3	-12.3	11725	Clapping / Hands / Slap, smack / Percussion / Tap	Clapping|Hands|Applause	312	26554f3f58
+r_jgemb_1	6ec5dda11c1fc2a457b29d718fa5d125	ผ่าน	voice	ท่าทาง โห่ดีใจ	1.70	-8.2	-8.3	4144	Whoop / Yell / Shout / Screaming / Bellow	Cheer|Whoop|Shout|Yell	312	a87ffc7ebe
+r_jgemc_1	794e2b8c315929b178020d8c45a12f83	ผ่าน	music	ท่าทาง รัวกลองลุ้น	2.75	-11.9	-11.9	13312	Drum roll / Drum / Drum kit / Snare drum / Hi-hat	Drum|Snare|Cymbal	312	ee49639636
+r_jgemd_1	fa436dd2f58556ecf45c68aede2761fa	ผ่าน	music	ท่าทาง ตีกลองรับมุก แล้วเงียบจนได้ยินจิ้งหรีด	3.00	-9.4	-17.0	4500	Drum roll / Drum / Percussion / Snare drum / Rimshot	Drum|Snare|Rimshot|Cricket	312	0cfedfaddd
+r_jgeme_1	45087a96e9deef48ff4f01b8b7b174d2	ผ่าน	music	ท่าทาง เป่าแตรแต่นแต๊น	1.37	-12.4	-12.6	7054	Funny music / Accordion / Theme music / Trumpet / Musical instrument	Brass|Trumpet|Music	312	4f51675527
+r_jgfta_1	a8ba2473f06f9e4ebba5568e87190c4f	ผ่าน	other	เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 1	0.39	-13.3	-13.3	16429	Jingle bell / Bicycle bell / Jingle, tinkle / Musical instrument / Bell	bell|Jingle|Tambourine	312	5218b50cd2
+r_jgfta_2	3609a86b5069c4ff7c3371e67193d2e4	ผ่าน	other	เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 2	0.38	-12.0	-17.4	12738	Jingle bell / Tambourine / Rattle / Coin (dropping) / Keys jangling	bell|Jingle|Tambourine	312	ebcc7492ab
+r_jgfta_3	8fb381f5a7c848f3944fbf42727d593d	ผ่าน	other	เสียงก้าวเท้าเสริม กระดิ่งหยก แบบ 3	0.36	-13.5	-18.1	12644	Coin (dropping) / Tambourine / Jingle bell / Rattle / Bicycle bell	bell|Jingle|Tambourine	312	6997a499cb
+r_jgftb_1	caa23bc08c115dc8c4d834358fdf2031	ผ่าน	music	เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 1	0.45	-14.6	-14.6	7360	Marimba, xylophone / Ding / Chink, clink / Doorbell / Glockenspiel	Glockenspiel|Marimba|Ding|bell|Chime	312	68eb913b5e
+r_jgftb_2	cc8058d03fa20f436caf896c458a33f1	ผ่าน	music	เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 2	0.54	-14.0	-14.0	7099	Marimba, xylophone / Ding / Ding-dong / Glockenspiel / Chime	Glockenspiel|Marimba|Ding|bell|Chime	312	284c12f563
+r_jgftb_3	3914e7d6d77b3b0df22a36ceac6c0c1d	ผ่าน	music	เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 3	0.57	-14.0	-14.0	7870	Ding / Ding-dong / Chink, clink / Marimba, xylophone / Doorbell	Glockenspiel|Marimba|Ding|bell|Chime	312	9da6fca32a
+r_jgftb_4	5ef4b778508a0908a14ac07493504823	ผ่าน	music	เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 4	0.54	-13.9	-13.9	8243	Marimba, xylophone / Ding / Ding-dong / Chink, clink / Glockenspiel	Glockenspiel|Marimba|Ding|bell|Chime	312	a5ed8da446
+r_jgftb_5	869b45e9a55c30eb3829d56bb36e886f	ผ่าน	music	เสียงก้าวเท้าเสริม ระฆังแก้ว โน้ตที่ 5	0.51	-13.7	-13.7	6930	Chink, clink / Marimba, xylophone / Ding / Glass / Hammer	Glockenspiel|Marimba|Ding|bell|Chime	312	17513c54d1
+r_jgftc_1	f35324c0b75905157dcf960337de4133	ผ่าน	swing	เสียงก้าวเท้าเสริม สายลม แบบ 1	0.40	-13.4	-13.5	16086	Whoosh, swoosh, swish / Sneeze / Hiss / Snake / Sniff	Whoosh|Swoosh|Whip|Arrow	312	60a7ec5ba6
+r_jgftc_2	790c9fb512d1ce93b0feff4fe19baf79	ผ่าน	swing	เสียงก้าวเท้าเสริม สายลม แบบ 2	0.25	-14.0	-14.3	14225	Whoosh, swoosh, swish / Zipper (clothing) / Scratch / Scrape / Sound effect	Whoosh|Swoosh|Whip|Arrow	312	1c29ceb459
+r_jgftc_3	44708765bc4fe76fc8e77a55f5df337a	ผ่าน	swing	เสียงก้าวเท้าเสริม สายลม แบบ 3	0.30	-13.6	-14.0	13539	Whoosh, swoosh, swish / Sniff / Hiss / Whip / Snake	Whoosh|Swoosh|Whip|Arrow	312	b362678eb7
+r_jghna_1	a1fa9bda63da5efafd60c45a0b2f746b	ผ่าน	motor	แตรรถ แตรลูกยาง	0.62	-15.0	-15.0	6926	Vehicle horn, car horn, honking / Air horn, truck horn / Trumpet / Toot / Honk	horn|Toot|Honk	312	ad9793a615
+r_jghnb_1	7c14c219f1c77a9f474fc53085bf6133	ผ่าน	motor	แตรรถ แตรเรือ	1.83	-10.1	-11.2	2433	Air horn, truck horn / Buzzer / Foghorn / Trumpet / Wind instrument, woodwind instrument	Foghorn|horn|Boat|Ship	312	00fd408699
+r_jghnc_1	6ed15aebda76d5871ff84bbaa1fd9470	ผ่าน	motor	แตรรถ หวูดรถไฟ	1.87	-9.0	-9.0	2417	Steam whistle / Train whistle / Train horn / Train / Railroad car, train wagon	Train|whistle|horn	312	90b3c91b8e
+r_jgmpa_1	145d08b939785296af144f4afa156224	ผ่าน	item	แผนที่สมบัติ คลี่แผนที่กระดาษ	1.39	-22.5	-22.5	14778	Crumpling, crinkling / Tearing / Crunch / Crushing / Crackle	Crumpl|Tear|Crunch|Paper|Crush	312	2a71892570
+r_jgmpb_1	e26bc1adf1add4c11fd26c479b98d980	ผ่าน	music	แผนที่สมบัติ เสียงนำทางไปหีบ	1.18	-6.2	-6.2	3001	Ding / Ding-dong / Doorbell / Bell / Jingle, tinkle	chime|Glocken|bell	312	5544000482
+r_jgmpc_1	24ff1f82121473af599fa936de7a523b	ผ่าน	music	แผนที่สมบัติ ได้ของในหีบ	2.19	-9.8	-10.0	7701	Harpsichord / Keyboard (musical) / Harp / Piano / Musical instrument	Harp|Zither|Harpsichord|Keyboard	312	ba0ec57960
+r_jgpla_1	c0d009fa1bd97c7a77b59497459f2152	ผ่าน	item	ป้ายทะเบียน ขันน็อตติดป้าย	1.57	-18.5	-18.5	15956	Ratchet, pawl / Pulleys / Camera / Single-lens reflex camera / Scissors	Ratchet|Tools|Pulley|Mechan	312	7661c5ca84
+r_jgrga_1	244c3aa66b77ae824f1fc7bca2e05641	ผ่าน	other	เสียงเรียกเข้า กระดิ่งโทรศัพท์บ้าน	2.18	-7.8	-7.8	2567	Telephone bell ringing / Telephone / Ringtone / Telephone dialing, DTMF / Inside, small room	Telephone|Ringtone	312	ad009862a8
+r_jgrgb_1	6f8b3b347a4786575fbbfde76ec51578	ผ่าน	music	เสียงเรียกเข้า พิณสวรรค์	3.97	-12.6	-12.6	11318	Harp / Harpsichord / Keyboard (musical) / Zither / Jingle, tinkle	Harp|Zither|Plucked	312	cbf4d3f974
+r_jgrgc_1	854626890fb352ce74cfca5b9e8333a1	ผ่าน	music	เสียงเรียกเข้า ระฆังเทศกาล	3.01	-12.4	-12.4	15885	Jingle bell / Jingle, tinkle / Tambourine / Bell / Musical instrument	Jingle|Bell|Tambourine	312	b755fc1798
+r_jgswa_1	db89a8df5dfdd1cef270c785b909a0fe	ผ่าน	voice	เสียงเหาะ มังกรคำรามตอนขึ้นฟ้า	2.71	-11.6	-15.7	2463	Roar / Growling / Snoring / Snort / Groan	Roar|Growl	312	bab58173c4
+r_jgswa_2	03ca17518acd68f7572029bd2650d1b5	ผ่าน	voice	เสียงเหาะ มังกรคำรามเบาระหว่างบิน แบบ 1	1.03	-11.2	-14.8	7574	Snort / Roar / Breathing / Snoring / Sound effect	Roar|Growl	312	b20d17d7d0
+r_jgswa_3	776b7e2c175c8967637b77672adfec4d	ผ่าน	voice	เสียงเหาะ มังกรคำรามเบาระหว่างบิน แบบ 2	1.08	-13.2	-17.3	7523	Roar / Snort / Snoring / Sound effect / Breathing	Roar|Growl	312	51595289dd
+r_jgswb_1	62e299c33595e3ba8be0cac51df5e80d	ผ่าน	other	เสียงเหาะ ฟ้าผ่าตอนขึ้นฟ้า	2.61	-4.7	-8.2	2080	Thunder / Thunderstorm / Artillery fire / Explosion / Eruption	Thunder|Explosion	312	1c0badf515
+r_jgswb_2	531f067c12166f3820c89c09f6f72a6c	ผ่าน	amb	เสียงเหาะ ลมพายุระหว่างบิน แบบ 1	1.27	-11.3	-12.3	6671	Waterfall / Whoosh, swoosh, swish / Pink noise / Rustle / Subway, metro, underground	Wind|Waves|Ocean	312	442d1b09b6
+r_jgswb_3	f3d4501d527a1fdec910b44259edc980	ผ่าน	amb	เสียงเหาะ ลมพายุระหว่างบิน แบบ 2	1.27	-12.7	-13.9	8006	Waves, surf / Waterfall / Pink noise / Ocean / Whoosh, swoosh, swish	Wind|Waves|Ocean	312	41544b35a3
 r_kbdel_1	ab878c81d87223eaf98128942abb4281	เดิม	other		0.21	-22.1	-22.1	15320			297	4f30e12744
 r_kbkey_1	ed086af6b3a65293de93966f52adf811	เดิม	other		0.12	-20.4	-20.5	14028			297	ad84bfa723
 r_kbkey_10	d96293ec039f00cf424e9c36fc509556	เดิม	other		0.21	-20.2	-20.2	13078			297	6771ae4d25
