@@ -18,9 +18,10 @@
   "src/game/topup-system.js",
   "src/game/update-why.txt",
   "tools/gate.js",
+  "tools/tests-r209/r272/t_ping272.js",
   "tools/tests-r209/r294/t_jade294.js"
  ],
- "t": 1798164147911,
+ "t": 1798166389763,
  "branch": "round310",
- "sha": "5398395a496d"
+ "sha": "b13b05244562"
 }
