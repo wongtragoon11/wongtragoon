@@ -16,11 +16,11 @@
   "tools/fight-tables.js",
   "tools/gate.js",
   "tools/precheck.js",
+  "tools/tests-r209/r312/t_gear312.js",
   "tools/tests-r209/r321/t_ways321.js",
-  "tools/testwords.js",
-  "tools/tests-r209/r312/t_gear312.js"
+  "tools/testwords.js"
  ],
- "t": 1798201897932,
+ "t": 1798202198249,
  "branch": "round321",
- "sha": "fd1efeee829c"
+ "sha": "7c9f49acd889"
 }
