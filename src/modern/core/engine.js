@@ -26,7 +26,7 @@ try{(()=>{
  MW.zone=(x,y)=>{try{const z=zoneAt(x,y);return z&&z.mw?z:null}catch(e){return null}};
  /* รอบ 209: ตัวพูดข้อความของชีวิตในเมือง กันสองเรื่อง (1) ข้อความที่มีค่าเสียไม่ถูกพูดออกไป และฟ้อง (2) ข้อความที่ขึ้นต้นตรงรูปแบบที่ระบบเสียงเดิมจับไปเล่นเสียงประกอบของโลกผู้ฝึกตน (เช่น ขึ้นต้นด้วย กิน ดื่ม) เติมคำว่า เจ้า นำหน้า */
  const TBAD=/undefined|NaN|\[object|\bnull\b/;MW.tellN=0;MW.tellBad=0;
- MW.tell=(t,sys)=>{try{t=String(t==null?'':t).trim();if(!t)return false;if(TBAD.test(t)){MW.tellBad++;MW.er('engine','ข้อความเสีย '+t.slice(0,40));return false}const A9=MW.sys.act;if(A9&&A9.SAYRX&&A9.SAYRX.test(t))t='คุณ'+t;MW.tellN++;say(t,sys);return true}catch(e){MW.er('engine','พูดข้อความ',e);return false}};
+ MW.tell=(t,sys)=>{try{t=String(t==null?'':t).trim();if(!t)return false;if(TBAD.test(t)){MW.tellBad++;MW.er('engine','ข้อความเสีย '+t.slice(0,40));return false}const A9=MW.sys.act;if(A9&&A9.SAYRX&&A9.SAYRX.test(t))t='คุณ'+t;MW.tellN++;MW.tT=Date.now();MW.tL=t.length;/* รอบ 319: เสียงผู้คนรอให้ข้อความนี้อ่านจบก่อน */say(t,sys);return true}catch(e){MW.er('engine','พูดข้อความ',e);return false}};MW.tT=0;MW.tL=0;
  /* รอบ 266 (กฎเหล็กข้อ 19 ข้อความต้องกระชับ): เรื่องยาวที่ผู้เล่นขอฟัง (วิธีใช้ เงื่อนไข ที่มาของราคา) เปิดเป็นรายการสั้นๆ เลื่อนฟังทีละบรรทัด ไม่พูดยาวรวดเดียว */
  MW.read=(t,L,mw,bk)=>{try{menu(t,L.map(x=>({t:x})).concat(typeof bk==='function'?[{t:'กลับ',bk:1}]:[]),{mw:mw||'read',ent:x=>{if(x&&x.bk)return bk();if(x)MW.tell(x.t,1)}});return true}catch(e){MW.er('engine','เปิดรายการอ่าน',e);return false}};
  /* รอบ 266: คำบอกปุ่มต่อท้ายข้อความ พูดเฉพาะ 3 ครั้งแรกของเครื่องนั้น หลังจากนั้นผู้เล่นรู้แล้ว ข้อความเหลือแต่เรื่องที่เกิดขึ้น */
@@ -41,7 +41,7 @@ try{(()=>{
  MW.here=()=>!!MW.zone(S.x,S.y);
  MW.ok=()=>{try{return !!(MW.OPEN||devAcct())}catch(e){return false}};
  /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
- MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.wetAt=k=>k;/* รอบ 266: พื้นเปียก (ระบบอากาศเขียนทับ) */MW.where=()=>'';MW.preSave=()=>0;
+ MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.wetAt=k=>k;/* รอบ 266: พื้นเปียก (ระบบอากาศเขียนทับ) */MW.where=()=>'';MW.preSave=()=>0;MW.vo=()=>false;/* รอบ 319: ถึงจังหวะที่คนในเมืองพูด MW.vo(เรื่อง,ข้อมูล) (ระบบชาวเมืองเขียนทับ) */
  MW.mapOk=w=>!(w&&w.ci);MW.mapName=()=>'';/* รอบ 218: ช่องที่เมนูแผนที่ M ของเกมถาม (ระบบแผนที่ตั้งตัวจริงตอนลงทะเบียน ค่าตั้งต้นเท่าพฤติกรรมรอบ 217) */
  MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
    if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};

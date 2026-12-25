@@ -10,6 +10,7 @@
 //   ขึ้นต้นด้วย u = ศิษย์ ผู้อาวุโส และสัตว์อสูรของผู้เล่นอื่นตีตัวผู้เล่น (รอบ 317 เครื่องคนโดนรายงานหนึ่งในสี่ครั้ง x = q|u|ชนิด|ความเสียหาย|เลือดที่เหลือ)
 //   ขึ้นต้นด้วย v = ศิษย์ ผู้อาวุโส และสัตว์อสูรที่โดนตี (รอบ 320 เครื่องเจ้าของรายงานหนึ่งในสี่ครั้ง x = q|v|ชนิดผู้ตี|รหัสหน่วยรบ|ความเสียหาย|เลือดที่เหลือ) ขั้นกับป้องกันของศิษย์จากบัตรเจ้าของ (eq รายการ fo:) ของสัตว์อสูรจากช่องตำแหน่ง (pt)
 //     vbad ไม่ตรงที่เซิร์ฟเวอร์คิด   vhpx เลือดที่เหลือมากกว่าที่เป็นไปได้   vnon ยังไม่มีข้อมูลของหน่วยรบนั้น ไม่ตัดสิน
+//   dup ผลเดิมมาซ้ำใน 15 วินาที (ส่งซ้ำ หรือสองเครื่องของบัญชีเดียวโดนครั้งเดียวกัน) ไม่นับเป็นผลใหม่ (รอบ 320 ทางพัง W03 W05)
 // โหมด 2 (รอบ 317 กฎสูงสุดข้อสองขั้นที่ 3): เซิร์ฟเวอร์คิดความเสียหายแล้วแนบไปกับการตีที่ช่อง r เครื่องคนโดนใช้เลขนี้แทนการคิดเอง (pw304See ใน combat-system.js) กฎฐานข้อมูลไม่ให้เครื่องผู้เล่นเขียนช่อง r
 //   แนบเฉพาะเมื่อแน่ใจ: มีบัตร ขั้นในบัตรตรงกับเซฟ และแน่ใจว่าไม่ได้กางเกราะปราณ (st แนบแล้ว ns ไม่แนบ) ที่เหลือเครื่องคนโดนคิดเองแล้วเซิร์ฟเวอร์เทียบตามเดิม เกมรุ่นเก่าไม่อ่านช่อง r จึงคิดเองเหมือนเดิม
 //   ไม่ตั้ง TH_HITIN = เริ่มที่โหมด 1 แล้วเลื่อนเป็น 2 เองเมื่อหลักฐานบนเครื่องจริงครบ (tally.js) ผู้เล่นตี (mode) ศิษย์และสัตว์อสูรตี (um) กับศิษย์และสัตว์อสูรโดนตี (vm) เลื่อนแยกกัน   ตั้ง 1 = เงียบเสมอ 2 = ตัดสินจริงทันที
@@ -24,11 +25,11 @@ const FDMX = st => Math.ceil((20 + 12 * st) * 8), PTD = (rm, st) => Math.round((
 const okV = V => !!V && !!V.sh && fin(V.sh.kbuff) && V.sh.kbuff > 0 && fin(V.sh.talw) && V.sh.talw > 0 && Array.isArray(V.vec) && V.vec.length >= 100 && V.vec.every(r => Array.isArray(r) && r.length === 12 && r.every(fin));
 // สูตรของเซิร์ฟเวอร์ตรงกับค่าที่อ่านจากเกมจริงทุกแถวหรือไม่ (ไม่ตรง = ห้ามใช้คิด)
 const same = V => V.vec.every(q => { const me = { step: q[3], def: q[4], mhp: q[5], pw: q[6], atk: q[7], bf: q[8] }; return P.dmgIn(q[0], q[1], { pw: q[2] }, me, .9) === q[9] && P.dmgIn(q[0], q[1], { pw: q[2] }, me, 1) === q[10] && P.dmgIn(q[0], q[1], { pw: q[2] }, me, 1.1) === q[11]; });
-const ZERO = () => ({ hit: 0, rep: 0, eq: 0, sh: 0, shok: 0, shu: 0, shx: 0, low: 0, high: 0, mid: 0, late: 0, orph: 0, norep: 0, nocard: 0, nopw: 0, drop: 0, old: 0, hpx: 0, uhit: 0, urep: 0, ueq: 0, ush: 0, ubad: 0, uorph: 0, unorep: 0, vhit: 0, vrep: 0, veq: 0, vbad: 0, vhpx: 0, vnon: 0, vorph: 0, vnorep: 0, st: 0, ns: 0 });
+const ZERO = () => ({ hit: 0, rep: 0, eq: 0, sh: 0, shok: 0, shu: 0, shx: 0, low: 0, high: 0, mid: 0, late: 0, orph: 0, norep: 0, nocard: 0, nopw: 0, drop: 0, old: 0, hpx: 0, uhit: 0, urep: 0, ueq: 0, ush: 0, ubad: 0, uorph: 0, unorep: 0, vhit: 0, vrep: 0, veq: 0, vbad: 0, vhpx: 0, vnon: 0, vorph: 0, vnorep: 0, dup: 0, st: 0, ns: 0 });
 class HitIn {
   // o: { store, now?, mode?, tables?, vectors?, log? }
   constructor(o) { this.o = Object.assign({ now: Date.now, log: () => { } }, o); this.want = o.mode === undefined ? 1 : o.mode; this.um = this.want === 2 ? 2 : 1; this.vm = this.um; this.mode = 0; this.err = 0; this.lastE = ''; this.ns = 0n; this.cnt = ZERO(); this.reset(); this.load(); }
-  reset() { this.pl = new Map(); this.sh = new Map(); this.pend = new Map(); this.hold = []; this.sweepT = this.o.now(); this.t0 = this.o.now(); }
+  reset() { this.pl = new Map(); this.sh = new Map(); this.pend = new Map(); this.last = new Map(); this.hold = []; this.sweepT = this.o.now(); this.t0 = this.o.now(); }
   load() {
     let T = this.o.tables, V = this.o.vectors; if (!T) try { T = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { T = null; } if (!V) try { V = JSON.parse(fs.readFileSync(VFILE, 'utf8')); } catch (e) { V = null; }
     this.T = okT(T) ? T : null; this.V = okV(V) && same(V) ? V : null; this.mode = this.T && this.V ? this.want : 0;
@@ -37,6 +38,9 @@ class HitIn {
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้คิดความเสียหายฝั่งคนโดนผิดพลาด', this.lastE); }
   tune(m) { this.want = m; if (this.mode) this.mode = m; } tuneU(m) { this.um = m; } tuneV(m) { this.vm = m; } // รอบ 317: เลื่อนหรือถอยโหมดระหว่างทำงาน
   note(id, bad, u, k) { this.cnt[k]++; if (this.tap) this.tap(id, bad, u, k); } // นับหนึ่งผล แล้วบอกสมุดนับผลเทียบ (tally.js)
+  // ผลล่าสุดที่จับคู่ได้ของคู่นี้ มาอีกครั้งใน HT = ผลเดิม   ไม่ใช้ตอนยังจับคู่กับการตีที่ค้างได้ จึงไม่ทำให้การตีจริงถูกข้าม
+  got(k, dm, now) { if (this.last.size < KEYS || this.last.has(k)) this.last.set(k, [dm, now]); }
+  dupe(k, dm, now) { const a = this.last.get(k); if (!a || now - a[1] > HT || Math.abs(dm - a[0]) > a[0] * TOL + 1) return false; this.cnt.dup++; return true; }
   who(u, now) { let a = this.pl.get(u); if (!a) this.pl.set(u, a = { pw: -1, pw0: -1, lv: -1, seq: -1, unk: 0, t: now }); a.t = now; return a; }
   // รหัสการกระทำในช่องตำแหน่งเก็บ 6 รหัสล่าสุดและส่งซ้ำทุกครั้ง นับเฉพาะรหัสใหม่ตามเลขลำดับ รหัสตกหล่น = ยังไม่รู้ว่ากางเกราะอยู่หรือไม่
   act(u, s, now) {
@@ -90,7 +94,7 @@ class HitIn {
   replyU(target, attacker, src, dm, now) {
     const k = target + '|' + attacker + '|u', L0 = this.pend.get(k) || []; while (L0.length && now - L0[0].t > HT) { L0.shift(); this.cnt.unorep++; }
     if (!L0.length) { this.pend.delete(k); this.cnt.uorph++; return; } const c = this.card(target), A = this.pl.get(attacker) || { pw: 0, pw0: -1, lv: -1 }; if (!c) { this.cnt.nocard++; return; }
-    const f = this.fit1(L0, dm, c, A.pw >= 0 ? A : Object.assign({}, A, { pw: 0 }), {}, 0); if (f) { this.cnt.unorep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.countU(target, f); return; }
+    const f = this.fit1(L0, dm, c, A.pw >= 0 ? A : Object.assign({}, A, { pw: 0 }), {}, 0); if (f) { this.got(k, dm, now); this.cnt.unorep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.countU(target, f); return; } if (this.dupe(k, dm, now)) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; return; } this.hold.push({ target, attacker, dm, L: L0.slice(), t: now, w: {}, u: src });
   }
   // รอบ 320 ศิษย์และสัตว์อสูรโดนตี: ค่าของหน่วยรบที่เป็นไปได้ [{ step def mh }] ใหม่สุดอยู่หน้า   ป้องกันบนบัตรที่เกินเพดานของขั้นคิดเท่าเพดาน
@@ -109,7 +113,7 @@ class HitIn {
   replyV(target, attacker, code, dm, now, pct) {
     const k = target + '|' + attacker + '|v' + code, L = this.pend.get(k) || []; while (L.length && now - L[0].t > HT) { L.shift(); this.cnt.vnorep++; }
     if (!L.length) { this.pend.delete(k); this.cnt.vorph++; return; } const U = this.unitOf(target, code, L[L.length - 1].nm); if (!U.length) { this.cnt.vnon++; return; }
-    const f = this.fitV(L, dm, U, attacker, code); if (f) { this.cnt.vnorep += f.i; L.splice(0, f.i + 1); if (!L.length) this.pend.delete(k); this.countV(target, f, dm, pct); return; }
+    const f = this.fitV(L, dm, U, attacker, code); if (f) { this.got(k, dm, now); this.cnt.vnorep += f.i; L.splice(0, f.i + 1); if (!L.length) this.pend.delete(k); this.countV(target, f, dm, pct); return; } if (this.dupe(k, dm, now)) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; return; } this.hold.push({ target, attacker, dm, L: L.slice(), t: now, w: {}, v: code, pct }); // ไม่ตรง รอบัตรหรือช่องตำแหน่งใบถัดไปก่อนนับ
   }
   countU(target, f) { this.note('unit', 0, target, f.bf === 1 ? 'ueq' : 'ush'); }
@@ -117,7 +121,7 @@ class HitIn {
     const k = target + '|' + attacker, L0 = this.pend.get(k) || []; while (L0.length && now - L0[0].t > HT) { L0.shift(); this.cnt.norep++; }
     if (!L0.length) { this.pend.delete(k); this.cnt.orph++; return; } const c = this.card(target), A = this.pl.get(attacker);
     if (!c) { this.cnt.nocard++; L0.shift(); return; } if (!A || A.pw < 0) { this.cnt.nopw++; L0.shift(); return; }
-    const w = {}, f = this.fit(L0, dm, c, A, w); if (f) { if (!f.old) this.hpSee(target, c, dm, pct); this.cnt.norep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.count(target, f, now, 0); return; }
+    const w = {}, f = this.fit(L0, dm, c, A, w); if (f) { this.got(k, dm, now); if (!f.old) this.hpSee(target, c, dm, pct); this.cnt.norep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.count(target, f, now, 0); return; } if (this.dupe(k, dm, now)) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; L0.shift(); return; } this.hold.push({ target, attacker, dm, L: L0.slice(), t: now, w }); L0.shift(); if (!L0.length) this.pend.delete(k); // ไม่ตรง ยังไม่นับ รอบัตรใบถัดไป
   }
   // บัตรใบใหม่ของคนโดนมาถึง คิดผลที่พักไว้ซ้ำด้วยค่าใหม่
@@ -126,7 +130,7 @@ class HitIn {
   }
   sweep(now) {
     this.sweepT = now; for (let i = this.hold.length - 1; i >= 0; i--) { const q = this.hold[i]; if (now - q.t < HOLD) continue; this.hold.splice(i, 1); if (q.v) { this.note('vict', 1, q.target, 'vbad'); continue; } if (q.u) { this.note('unit', 1, q.target, 'ubad'); continue; } this.note('hitin', 1, q.target, q.w.lo !== undefined && q.dm < q.w.lo * (1 - TOL) - 1 ? 'low' : q.w.hi !== undefined && q.dm > q.w.hi * (1 + TOL) + 1 ? 'high' : 'mid'); }
-    for (const [k, L] of this.pend) { while (L.length && now - L[0].t > HT) { L.shift(); this.cnt[nkOf(k)]++; } if (!L.length) this.pend.delete(k); }
+    for (const [k, L] of this.pend) { while (L.length && now - L[0].t > HT) { L.shift(); this.cnt[nkOf(k)]++; } if (!L.length) this.pend.delete(k); } for (const [k, a] of this.last) if (now - a[1] > HT) this.last.delete(k);
     if (now - (this.idleT || 0) > IDLE) { this.idleT = now; for (const [u, a] of this.pl) if (now - a.t > 10 * IDLE) { this.pl.delete(u); this.sh.delete(u); } for (const [u, t] of this.sh) if (t < now) this.sh.delete(u); }
   }
   // โหมด 2: คืนความเสียหายที่เซิร์ฟเวอร์ตัดสิน 0 = ไม่แน่ใจ ให้เครื่องคนโดนคิดเอง  ป้องกันบนบัตรที่เกินเพดานของขั้นคิดเท่าเพดาน
@@ -137,7 +141,7 @@ class HitIn {
     const K = this.T.card && this.T.card[Math.min(mx, c.st)], r = P.dmgIn(d, se, null, { step: c.st, def: K ? Math.min(c.df, K[1]) : c.df, bf: 1 }, m ? 0 : 1); return r >= 1 && fin(r) ? r : 0;
   }
   ruleV(target, attacker, m, v) {
-    const U = this.unitOf(target, m[2], m[3]); if (!U.length) return 0; const A = this.pl.get(attacker), mx = this.T.cap.length - 1, se = Math.min(mx, Math.max(0, Math.floor(+v.s) || 0), A && A.lv >= 0 ? Math.floor(A.lv) + 1 : mx), r = this.dmgV(real(v), se, m[1], m[2], U[0]); return r >= 1 && fin(r) ? r : 0;
+    const U = this.unitOf(target, m[2], m[3]), A = this.pl.get(attacker); if (!U.length || !A || A.lv < 0) return 0; /* ยังไม่รู้จักหน่วยรบหรือคนตี (เพิ่งเริ่มบริการ) = ไม่ตัดสิน */ const mx = this.T.cap.length - 1, se = Math.min(mx, Math.max(0, Math.floor(+v.s) || 0), Math.floor(A.lv) + 1), r = this.dmgV(real(v), se, m[1], m[2], U[0]); return r >= 1 && fin(r) ? r : 0;
   }
   pre(ops, auth) {
     if (!this.mode || (this.mode !== 2 && this.um !== 2 && this.vm !== 2)) return ops; try {
@@ -148,7 +152,7 @@ class HitIn {
   status() { const n = this.cnt.hit + this.cnt.rep + this.cnt.uhit + this.cnt.urep + this.cnt.vhit + this.cnt.vrep; return Object.assign({ on: this.mode, un: this.mode ? this.um : 0, vn: this.mode ? this.vm : 0, err: this.err, wait: this.hold.length, us: n ? Math.round(Number(this.ns / 1000n) / n) : 0 }, this.cnt); }
   guards(G) {
     G.reg({ id: 'hitin_tab', sys: 'ผู้คิดความเสียหายฝั่งคนโดน', n: 'ตารางเพดานและสูตรตรงกับเกมและอยู่ในโหมดที่ตั้งไว้', chk: () => (!this.T || !okT(this.T) ? 'ตารางเพดานเสีย' : !this.V || !okV(this.V) ? 'ค่าตัวอย่างสูตรเสีย' : this.mode !== this.want ? 'โหมดไม่ตรงกับที่ตั้งไว้' : ''), fix: () => { this.load(); }, off: () => { this.mode = 0; }, on: () => { this.load(); } });
-    let e0 = this.err; G.reg({ id: 'hitin_mem', sys: 'ผู้คิดความเสียหายฝั่งคนโดน', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => { const n = this.err - e0; if (this.pl.size > 20000 || this.pend.size > KEYS || this.hold.length > HMAX || this.sh.size > 20000) return 'ที่จำไว้โตเกิน'; return n > 20 ? 'ผิดพลาด ' + n + ' ครั้ง ' + this.lastE : ''; }, fix: () => { e0 = this.err; this.reset(); }, off: () => { this.mode = 0; }, on: () => { e0 = this.err; this.load(); } });
+    let e0 = this.err; G.reg({ id: 'hitin_mem', sys: 'ผู้คิดความเสียหายฝั่งคนโดน', n: 'ไม่ผิดพลาดซ้ำและที่จำไว้ไม่โตเรื่อยๆ', chk: () => { const n = this.err - e0; if (this.pl.size > 20000 || this.pend.size > KEYS || this.last.size > KEYS || this.hold.length > HMAX || this.sh.size > 20000) return 'ที่จำไว้โตเกิน'; return n > 20 ? 'ผิดพลาด ' + n + ' ครั้ง ' + this.lastE : ''; }, fix: () => { e0 = this.err; this.reset(); }, off: () => { this.mode = 0; }, on: () => { e0 = this.err; this.load(); } });
   }
 }
 function start(srv, o) {
