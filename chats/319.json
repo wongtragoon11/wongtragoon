@@ -34,9 +34,10 @@
   "src/modern/systems/phoneSystem.js",
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
-  "src/modern/systems/trainSystem.js"
+  "src/modern/systems/trainSystem.js",
+  "tools/msglen-allow.json"
  ],
- "t": 1798196483172,
+ "t": 1798196643113,
  "branch": "round319",
  "sha": "4d1756fa1231"
 }
