@@ -4,11 +4,11 @@
 //   หนึ่ง ยอดเป็นตารางชื่อของกับจำนวน (MAP ใน money-sum.js) กระเป๋าจริงอ่านจากเซฟก้อนเดียวกัน เกมส่งมาแค่ลายนิ้วของกระเป๋า จึงไม่เปลืองข้อมูลเพิ่ม
 //   สอง จับคู่กับสมุดเงินในเซฟก้อนเดียวกัน: ของที่ซื้อต้องมีรายการจ่ายเงินรหัสเดียวกัน (pay) เงินที่ได้จากการขายต้องมีของที่หายไป (sold)  คู่ที่คนละรหัสอยู่ท้าย item-rules.js (GIVE PAYS BOX)  เงินที่ได้โดยของไม่หาย ส่งให้ผู้แก้ยอดของสมุดเงิน (รอบ 298)
 //   สาม ยอดฝากนอกกระเป๋า (S.x.c): หีบ คลังสำนัก ตู้เย็น ของที่ทิ้งไว้บนพื้น อุปกรณ์ที่สวม สมุนไพรที่ปลูก เมล็ดในสวนและแปลงผัก สินค้าสมาคมพ่อค้า ถอนเกินที่ฝากไม่ได้ และเทียบกับเซฟจริงวันละครั้งต่อคน
-//   สี่ ของที่ส่งระหว่างผู้เล่นจับคู่สองฝั่งด้วยเลขส่ง ผู้รับได้ก็ต่อเมื่อผู้ส่งเสียจริง  ห้า ของร้านหยกและของขวัญเทียบกับบันทึกการซื้อและใบของขวัญบนเซิร์ฟเวอร์
+//   สี่ ของที่ส่งระหว่างผู้เล่นจับคู่สองฝั่งด้วยเลขส่ง ผู้รับได้ก็ต่อเมื่อผู้ส่งเสียจริง  ห้า ของร้านหยกและของขวัญเทียบกับบันทึกการซื้อและใบของขวัญบนเซิร์ฟเวอร์  จำนวนของใช้ร้านหยกทั้งหมดเป็นของ jade-book.js (รอบ 314) อยู่ในไฟล์ฐานข้อมูลและธุรกรรมเดียวกัน
 // เกมจดไว้ในเซฟ S.itm284 (src/game/item-ledger.js) ของในกระเป๋าโลกปัจจุบันขึ้นต้นด้วย m.  กติกาอยู่ที่ rules/item-rules.js
 // ห้ามเขียนชื่อหรือรหัสผู้เล่นออกหน้าสถานะ ห้ามเขียนตัวเลขที่ใช้จับโกงจริงลงไฟล์นี้ (คลังเปิดสาธารณะ)
 const fs = require('fs'), path = require('path');
-const { Money, parse: mparse, cut: mcut } = require('./money'), { MAP, VEC, near, cutAt, held } = require('./money-sum');
+const { Money, parse: mparse, cut: mcut } = require('./money'), { MAP, VEC, near, cutAt, held } = require('./money-sum'), { JadeBook } = require('./jade-book');
 const KEY = '"itm284":"', RDIR = path.join(__dirname, '..', 'rules'), SEP = '\u0002', DAY = 86400000, TZ = 25200000, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const HEAD = /^1\|([a-z0-9]{6,16})\|(\d{0,16})\|(\d{1,12})\|(\d{1,5}\.[a-z0-9]{1,7}),(\d{1,5}\.[a-z0-9]{1,7})\|([^|~\n]*)$/, STO = /^(hb|ps|fr|gr|pl|eq|sd|tg|fp):/, XV = 2; // XV รุ่นของช่องฝาก เพิ่มช่องใหม่เมื่อไรให้บวกหนึ่ง เซิร์ฟเวอร์จะอ่านยอดฝากจากเซฟจริงใหม่ก่อนตัดสิน (รอบ 298 sd tg fp)
 const loadRules = dir => { const d = dir || RDIR, f = path.join(d, 'item-rules.js'); delete require.cache[require.resolve(f)]; const T = JSON.parse(fs.readFileSync(path.join(d, 'money-tables.json'), 'utf8')), X = JSON.parse(fs.readFileSync(path.join(d, 'item-tables.json'), 'utf8')); const M = require(f); return { R: M(T, X), T, X, G: { GIVE: M.GIVE, PAYS: M.PAYS, BOX: M.BOX } }; };
@@ -58,14 +58,15 @@ const luck = (F, u, d, n, w) => { const h = hsh('jd', u, d, n), t = h % F.JO[2] 
 class Items extends Money {
   constructor(srv, o) { super(srv, o); this.wait = []; this.gain = {}; this.short = []; this.once1 = []; this.part = 0; }
   // ต่อหนึ่งเซฟ: gain เงินที่ได้จากการขายที่ยังรอของหาย  short ของนอกกระเป๋าที่ขายเกินที่มี  once1 สิทธิ์ที่ใช้ได้เฉพาะในเซฟนี้ (PAYS)  part รายการของในเซฟนี้ไม่ครบ (ถูกรวมหรือขาด) ตัดสินว่าของไม่หายไม่ได้
-  take(uid, s, st, m) { this.gain = {}; this.short = []; this.once1 = []; this.part = 0; super.take(uid, s, st, m); }
-  setup(db) { super.setup(db); this.q.xo = db.prepare("SELECT k,d,c FROM lim WHERE uid=? AND k>='xo:' AND k<'xo;' AND c<0 AND c<>CAST(c AS INTEGER) AND d<?"); }
-  get kind() { return 'MAP'; } get nm() { return 'สมุดของ'; } get idp() { return 'itm'; }
+  take(uid, s, st, m) { this.jbad = null; this.jn = 0; this.tamed = 0; this.gain = {}; this.short = []; this.once1 = []; this.part = 0; super.take(uid, s, st, m); }
+  setup(db) { super.setup(db); if (!this.jade) this.jade = this.srv.S.jbook = new JadeBook(this, this.o.jade, luck); this.jade.setup(db); this.fx.skip = d => { let o = d; for (const id in d) if (this.jade.CON.has(id)) { if (o === d) o = Object.assign({}, d); delete o[id]; } return o; }; this.q.xo = db.prepare("SELECT k,d,c FROM lim WHERE uid=? AND k>='xo:' AND k<'xo;' AND c<0 AND c<>CAST(c AS INTEGER) AND d<?"); }
+  get kind() { return 'MAP'; } get nm() { return 'สมุดของ'; } get idp() { return 'itm'; } get files() { return ['limit-lib.js', 'item-rules.js', 'item-tables.json', 'money-tables.json']; } get pal() { return this.srv.S.money || null; }
+  spare(df, had) { const o = {}; for (const id in df) { const v = df[id] - (had[id] || 0) - 3; /* ของหายากที่ไม่เคยได้ ยกให้สามชิ้น */ if (v > 0) o[id] = v; } return o; }
   parse(s) { return parse(s); } judge(e, x) { return judge(this.R, e, x); } load() { return loadRules(this.o.rulesDir); } head(s) { return parse(s.split('\n')[0].split('~')[0]); } today() { return Math.floor((this.o.now() + TZ) / DAY); }
   wealth(o, up) { const t = Object.assign({}, bagOf(o.inv)), b = bagOf(o.mw && o.mw.bag); for (const k in b) t['m.' + k] = b[k]; if (up) for (const k of ['wpn', 'arm']) if (typeof o[k] === 'string' && o[k]) t[o[k]] = (t[o[k]] || 0) + 1; return t; } // up ของที่สวมอยู่ในเซฟที่กู้ เกมคืนเข้ากระเป๋าได้อีก 1 ชิ้น
   // ส่วนที่เกมมีเกิน (รอบ 293 settle.js) ของจากร้านหยก (log) ไม่แก้เอง เพราะเกี่ยวกับเงินจริง
   over(e, r) {
-    const p = e.w.split(','), k = p.shift(), R = own(this.R, k) ? this.R[k] : null; if (!TAKE.has(r) || (R && R[2] && R[2].log)) return null; const all = MAP.pos(e.d); if (r !== 'amt') return e.lim > 0 ? MAP.part(all, 1 - e.lim) : all; let s; try { s = R[1](p, e.c, e.d); } catch (x) { return all; } if (!s || typeof s !== 'object') return all;
+    const p = e.w.split(','), k = p.shift(), R = own(this.R, k) ? this.R[k] : null; if (!TAKE.has(r) || (R && R[2] && R[2].log) || this.jn === e.n) return null; /* jn ใบของขวัญที่เกินเฉพาะของใช้ร้านหยก ของอย่างอื่นในใบเดียวกันถูกกติกาแล้ว (รอบ 314) */ const all = MAP.pos(e.d); if (r !== 'amt') return e.lim > 0 ? MAP.part(all, 1 - e.lim) : all; let s; try { s = R[1](p, e.c, e.d); } catch (x) { return all; } if (!s || typeof s !== 'object') return all;
     const G = {}, o = {}; for (const id of Object.keys(s)) if (id !== '?') G[id] = Array.isArray(s[id]) ? s[id] : [s[id], s[id]]; for (const id of Object.keys(e.d)) { const g = own(G, id) ? G[id] : G['*'], v = g ? e.d[id] - g[1] : e.d[id]; if (v > 1e-6) o[id] = v; } for (const id of Object.keys(G)) if (id !== '*' && id !== '#' && e.d[id] === undefined && G[id][1] < 0) o[id] = -G[id][1]; // ของที่ต้องเสียแต่ไม่เสีย
     if (G['#']) { let q = Object.keys(all).reduce((a, id) => a + all[id] - Math.max(0, o[id] || 0), 0) - G['#'][1]; for (const id of Object.keys(all).sort((a, b) => all[b] - all[a])) { const n = Math.min(all[id] - (o[id] || 0), Math.ceil(q - 1e-6)); if (n > 0) { o[id] = (o[id] || 0) + n; q -= n; } } } return o;
   }
@@ -75,7 +76,7 @@ class Items extends Money {
   // ยอดฝากกับเลขสมุดเงินที่อ่านแล้ว อยู่ในช่อง op ของแถวยอด: c ยอดต่อช่อง ($ จ่ายเงินแล้วรอของ ~ ได้เงินแล้วรอของหาย)  me เลขล่าสุดของสมุดเงินต่อรอบเปิดเกม  m เริ่มจับคู่กับเงินได้แล้ว  s วันที่อ่านยอดฝากจากเซฟจริงล่าสุด (0 = ยังไม่รู้ ยังไม่ตัดสิน)  f รอบเปิดเกมที่กระเป๋าในเซฟไม่ตรงกับสมุด (นับและจดรอบละครั้ง)
   //   o ส่วนของยอดฝากที่เกินจากที่ฝากผ่านกระเป๋า (ฟ้องแล้ว) ไม่นับเป็นของที่ฝาก ถอนเมื่อไรจึงถูกจับ (รอบ 298)  v รุ่นของช่องฝาก
   xOf(S) { return S.x || (S.x = { c: {}, me: {}, m: 0, s: 0, f: '', o: {}, v: XV }); } pack(S) { return this.xOf(S); } unpack(S) { if (S.op && S.op.c && S.op.me) { S.x = S.op; if (S.x.v !== XV) { S.x.v = XV; S.x.s = 0; } if (!S.x.o) S.x.o = {}; } S.op = {}; return this.xOf(S); }
-  tam(uid, S, B, m, now) { const X = this.xOf(S); if (X.f === B.ep) return; X.f = B.ep; this.mark(m, 'fp'); this.mark(m, 'bad'); this.row(uid, S, B.ep, B.n, 'bag', {}, 1, 'fp', now); }
+  tam(uid, S, B, m, now) { this.tamed = 1; const X = this.xOf(S); if (X.f === B.ep) return; X.f = B.ep; this.mark(m, 'fp'); this.mark(m, 'bad'); this.row(uid, S, B.ep, B.n, 'bag', {}, 1, 'fp', now); }
   cut(js, uid) { let full = false; if (uid !== undefined && this.on && this.Q.length < 60) { const S = this.get(uid); full = !S || this.xOf(S).s !== this.today(); } return cut(js, full); }
   // กระเป๋าจริงของก้อนปัจจุบันมาจากเซฟก้อนเดียวกัน หาไม่เจอแปลว่าสมุดกับกระเป๋าในเซฟไม่ตรงกัน  ก้อนของสมุดเงินจับคู่ตามลำดับ (เริ่มพร้อมกันทุกครั้งที่เปิดเกม)
   blocks(s) {
@@ -92,7 +93,7 @@ class Items extends Money {
     X.me[M.ep] = Math.max(n0 || 0, M.n); const E = Object.keys(X.me); if (E.length > 6) delete X.me[E[0]];
   }
   block(uid, S, B, x, m, now, past) {
-    const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
+    this.jade.step = x.st; this.jn = 0; this.jbad = x.gm ? null : this.jade.feed(uid, B, now); /* ก่อนทุกทางออก รอบที่เซฟมาไม่ถึงจึงไม่ตกหล่น (รอบ 314) */ const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
     if (late) { const k = uid + ' ' + B.ep, L = this.lateK || (this.lateK = new Set()); if (!L.has(k)) { if (L.size > 5000) L.clear(); L.add(k); if (!seen) { this.mark(m, 'late'); this.xOf(S).s = 0; /* การฝากถอนในรอบนั้นไม่ได้ลงบัญชี อ่านยอดฝากใหม่ */ } } return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุด ผลของมันอยู่ในกระเป๋าตั้งต้นของรอบถัดมาแล้ว
     if (!B.b) { const t = seen ? MAP.copy(seen.o) : S ? MAP.copy(S.b) : {}; MAP.add(t, sum(B.L, seen ? seen.n : 0)); B.b = t; } // เดินบัญชีต่อจากสมุด แล้วจดไว้ (tam)
     if (B.L.some(e => e.w.startsWith('zc') && !(seen && e.n <= seen.n))) for (const b of Object.keys(BUN)) this.q.setLim.run(uid, 'bu.' + b, 0, Math.max(BUN[b], (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c)); // รายการที่ถูกรวมตอนเน็ตหลุดนานบอกไม่ได้ว่ามีการใช้ของร้านหยกอยู่ในนั้นไหม ถือว่ามี (รอบ 294)
@@ -101,15 +102,14 @@ class Items extends Money {
   }
   // ตรวจต่อจากจำนวนที่ถูกแล้ว: จำนวนครั้ง (ของเดิมในสมุดเงิน) ต่อวันตามนาฬิกาเซิร์ฟเวอร์ จ่ายเงินแล้วหรือยัง ถอนเกินฝากไหม ซื้อจริงไหม อีกฝ่ายส่งจริงไหม
   limit(uid, k, e, now, S) {
-    const X = this.xOf(S), o = (this.R[k] && this.R[k][2]) || {}, p = e.w.split(',').slice(1); if (this.cur && this.cur.mb) { this.paid(S, this.cur.mb, 0); this.cur.mb = null; } let r = super.limit(uid, k, e, now, S);
-    if (BU[p[0]] && k === 'puse' && !r) { const [b, n] = BU[p[0]]; this.q.setLim.run(uid, 'bu.' + b, 0, Math.min(1e6, Math.max(0, (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c) + n * e.c)); } // รอบ 294: ใช้ของร้านหยกหนึ่งชิ้น ได้สิทธิ์เก็บหรือขุดสองเท่าไม่เกินจำนวนครั้งนี้
+    const X = this.xOf(S), o = (this.R[k] && this.R[k][2]) || {}, p = e.w.split(',').slice(1); if (this.cur && this.cur.mb) { this.paid(S, this.cur.mb, 0); this.cur.mb = null; } let r = super.limit(uid, k, e, now, S); const jb = (this.jbad && this.jbad[e.n]) || ''; /* ของใช้ร้านหยกที่ไม่มีที่มา (jade-book.js) */
+    if (BU[p[0]] && k === 'puse' && !r && !jb) { const [b, n] = BU[p[0]]; this.q.setLim.run(uid, 'bu.' + b, 0, Math.min(1e6, Math.max(0, (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c) + n * e.c)); } // รอบ 294: ใช้ของร้านหยกหนึ่งชิ้น ได้สิทธิ์เก็บหรือขุดสองเท่าไม่เกินจำนวนครั้งนี้
     if (o.bu && !r) { const h = 'bu.' + o.bu; let c = (this.q.limK.get(uid, h) || { c: 0 }).c - e.c; if (c < 0) { if (this.fresh1(uid)) c = BUN[o.bu]; else { r = 'lim'; c = 0; } } this.q.setLim.run(uid, h, 0, c); } // ยังไม่รู้ว่าก่อนหน้านี้ใช้ของไปแล้วหรือไม่ (สมุดเพิ่งเปิด เซฟคนละสาย) ถือว่าใช้ไปแล้วหนึ่งชิ้น ไม่ฟ้องเท็จ
     if (o.lk && !r && luck(this.T.FEST, uid, p[1], p[3], p[4]) !== p[2]) r = 'luk'; // รอบ 294: กล่องนั้นไม่ได้ของชิ้นนี้
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + (o.sold === 1 ? e.w : o.sold(p)); if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
-    if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null && !(k === 'pfix' && (e.d[p[0]] || 0) <= this.gotJ(uid, p[0]) + 1e-6)) r = 'buy'; }
-    if (!r && k !== 'pfix') for (const id in e.d) if (e.d[id] > 0 && this.X.CON.includes(id)) this.q.setLim.run(uid, 'gj.' + id, 0, this.gotJ(uid, id) + e.d[id]);
-    if (o.xf && !r) { const id = Object.keys(e.d)[0]; r = this.xfer(uid, o.xf, p[0], p[1], id, Math.abs(e.d[id]), now); } return r;
+    if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r && k !== 'pfix') { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null) r = 'buy'; } // pfix ตัดสินที่ jade-book.js
+    if (o.xf && !r) { const id = Object.keys(e.d)[0]; r = this.xfer(uid, o.xf, p[0], p[1], id, Math.abs(e.d[id]), now); } if (!r && jb === 'gift') this.jn = e.n; return r || jb;
   }
   // ส่งของระหว่างผู้เล่น ช่อง xo: ของผู้ส่ง บวก = ส่งแล้วรอผู้รับ ลบ = ผู้รับได้แล้ว มีเศษครึ่ง = คืนผู้ส่งแล้ว (จำนวนของเป็นจำนวนเต็มเสมอ) ลบและมีเศษ = ได้ทั้งสองฝั่ง ต้องมีรายการหักคืนตามมา ข้ามวันแล้วยังไม่มีจึงฟ้อง
   xfer(uid, dir, did, other, id, q, now) {
@@ -117,8 +117,12 @@ class Items extends Money {
     if (dir === 'in') { const r = this.pairOf(other, did, id, q, now); if (r === 'dup' && this.fresh1(uid)) return ''; /* เซฟของผู้รับย้อนไปก่อนได้ของ ผู้ส่งส่งซ้ำให้ */ if (r !== 'wait') return r; if (this.wait.length < 2000) this.wait.push({ uid, from: other, did, id, q, t: now }); return ''; }
     const r = this.q.limK.get(uid, key), h = r ? Math.floor(Math.abs(r.c)) : 0; if (dir === 'cn') { if (r && r.c % 1 && q === h) set(r.d, r.c < 0 ? -h : h); return ''; } if (!r || r.c % 1) return this.fresh1(uid) ? '' : 'src'; if (q !== h) return 'amt'; set(r.d, r.c + (r.c < 0 ? -.5 : .5)); return '';
   }
-  // รอบ 311 (B311-05): ของใช้ร้านหยกที่เข้ากระเป๋าคนนี้โดยถูกกติกามาแล้วรวมกี่ชิ้น (ของขวัญของผู้พัฒนา กล่องของขวัญ หีบประจำวัน) กระเป๋าเสียแล้วเกมคืนให้ (pfix) ไม่เกินนี้ถือว่าถูก แม้ไม่เคยซื้ออะไรด้วยหยก
-  gotJ(uid, id) { const g = this.q.limK.get(uid, 'gj.' + id); return g ? g.c : 0; }
+  // ของใช้ร้านหยก (รอบ 314) ไม่เข้าห้องรอของสมุดหลักฐาน จำนวนของมันตัดสินจากใบที่มา ไม่ใช่จากตารางกติกา
+  bill(uid, S, B, w, key, r, ov, now) { super.bill(uid, S, B, w, key, r, this.fx.skip(ov), now); }
+  // เลขคำสั่งขึ้นต้น j เป็นของผู้แก้ยอดเล่มนั้น   ลงสมุดล้มทั้งชุด ยอดในหน่วยความจำของเล่มนั้นกลับไปเท่าในไฟล์ด้วย
+  ackBy(id) { return id && id[0] === 'j' ? this.jade.fx : this.fx; } work(b, n) { const r = super.work(b, n); if (r < 0) this.jade.drop(); return r; } truth(uid, js, o) { const r = super.truth(uid, js, o); this.jade.real(uid, o); return r; }
+  gift(uid, g, v) { super.gift(uid, g, v); this.jade.gift(uid, 'i_' + g, v); } onWrite(ops) { for (const op of ops) if (op.p[0] === 'giftall' && op.p.length === 2 && op.v !== null) this.jade.gift('*', 'a_' + op.p[1], op.v); super.onWrite(ops); }
+  fixAt(uid, x) { super.fixAt(uid, x); try { this.jade.fixed(uid, JSON.parse(x.js)); } catch (e) { } } guards(G) { super.guards(G); this.jade.guards(G); } warn() { return super.warn().concat(this.jade.warn()); }
   fresh1(uid) { const S = this.get(uid); return !S || !S.x || !S.x.s; }
   pairOf(from, did, id, q, now) {
     const key = 'xo:' + did + ':' + id, r = this.q.limK.get(from, key); if (r && r.c < 0) return 'dup'; if (r) { if (Math.floor(r.c) !== q) return 'amt'; this.q.setLim.run(from, key, r.d, -r.c); return ''; }
@@ -128,7 +132,7 @@ class Items extends Money {
   sentT(uid) { try { const v = this.srv.store.leaf(['saves', uid, 't']); return typeof v === 'number' ? v : 0; } catch (e) { return 0; } }
   late10(w, now) { if (now - w.t < 600000) return 'wait'; const t = this.sentT(w.from), F = this.get(w.from); if (t && t < w.t + 30000 && now - w.t < DAY) return 'wait'; return (F ? !(F.x && F.x.s) : t > w.t - 600000) ? '' : 'pair'; }
   tick() {
-    super.tick(); const now = this.o.now(); if (!this.on || !this.wait.length || now - (this.wT || 0) < 15000) return; this.wT = now; const K = [], mk = new Map();
+    super.tick(); const now = this.o.now(); if (this.on) this.jade.tick(now); if (!this.on || !this.wait.length || now - (this.wT || 0) < 15000) return; this.wT = now; const K = [], mk = new Map();
     try {
       this.db.exec('BEGIN IMMEDIATE'); for (const w of this.wait) { let r = this.pairOf(w.from, w.did, w.id, w.q, now); if (r === 'wait') r = this.late10(w, now); if (r === 'wait') { K.push(w); continue; } if (!r) continue; const S = this.get(w.uid); this.mark(mk, 'bad'); this.mark(mk, 'r:xfin:' + r); if (S) { this.row(w.uid, S, S.ep, S.n, 'xfin,' + w.did, {}, 1, r, now); this.keep(w.uid, S, now); } }
       for (const [k, v] of mk) this.q.cnt.run(k, v); this.db.exec('COMMIT'); for (const [k, v] of mk) this.by.set(k, (this.by.get(k) || 0) + v); this.wait = K;
@@ -136,9 +140,10 @@ class Items extends Money {
   }
   // ปิดท้ายทุกเซฟ: เงินที่ได้จากการขายแต่ไม่มีของหาย  ยอดฝากในเซฟจริงมากกว่าที่ฝากผ่านกระเป๋า
   last(uid, S, P0, m, now) {
+    if (!this.tamed && !this.isGm(uid)) this.jade.close(uid, S, now, k => this.mark(m, k)); // กระเป๋าในเซฟไม่ตรงกับสมุด (tam) ให้ truth.js ดูจากเซฟทั้งก้อน
     const X = this.xOf(S), bad = (k, r, w, c) => { this.mark(m, 'bad'); this.mark(m, 'r:' + k + ':' + r); this.row(uid, S, S.ep, S.n, w.slice(0, 220), {}, c, r, now); }; if (P0.mb) { this.paid(S, P0.mb, 0); P0.mb = null; }
-    const back = (key, d) => { if (VEC.some(d) && !this.isGm(uid)) this.crossT.push([uid, key, d, now]); }; for (const [e, k, f] of this.short) { bad(k, 'src', e.w, 1); back(k + ':src', VEC.part(VEC.pos(e.d), f)); } this.short = []; for (const k of this.once1) delete X.c[k];
-    for (const k of Object.keys(X.c)) if (k[0] === '~') { const w = k.slice(1), g = this.gain[k]; if (X.m && !this.part) { bad(w.split(',')[0], 'sold', w, X.c[k]); if (g) back(g.k + ':sold', VEC.part(g.d, Math.min(1, X.c[k] / g.c))); } delete X.c[k]; } const H = Object.keys(X.c).filter(k => k[0] === '$'); if (H.length > 80) H.slice(0, H.length - 60).forEach(k => delete X.c[k]); X.m = P0.mon ? 1 : 0;
+    const back = (key, d, w) => { if (VEC.some(d) && !this.isGm(uid)) this.crossT.push([uid, key, d, now, w, P0.bld, S.ep, S.first]); }; for (const [e, k, f] of this.short) { bad(k, 'src', e.w, 1); back(k + ':src', VEC.part(VEC.pos(e.d), f), e.w); } this.short = []; for (const k of this.once1) delete X.c[k];
+    for (const k of Object.keys(X.c)) if (k[0] === '~') { const w = k.slice(1), g = this.gain[k]; if (X.m && !this.part) { bad(w.split(',')[0], 'sold', w, X.c[k]); if (g) back(g.k + ':sold', VEC.part(g.d, Math.min(1, X.c[k] / g.c)), g.k); } delete X.c[k]; } const H = Object.keys(X.c).filter(k => k[0] === '$'); if (H.length > 80) H.slice(0, H.length - 60).forEach(k => delete X.c[k]); X.m = P0.mon ? 1 : 0;
     if (!P0.js) return; const c = stores(P0.js); P0.js = ''; if (!c) return; for (const r of this.q.xo.all(uid, this.today() - 1)) { bad('xfbk', 'dup', 'xfbk,' + r.k.slice(3).replace(':', ','), 1); this.q.setLim.run(uid, r.k, r.d, Math.ceil(r.c)); } const had = X.c, ex = X.o || {}, over = X.s ? Object.keys(c).filter(k => c[k] > (had[k] || 0) + (ex[k] || 0) + 1e-6) : [], O = {}; if (X.s) for (const k of Object.keys(c)) { const z = c[k] - (had[k] || 0); if (z > 1e-6 && (ex[k] || over.includes(k))) O[k] = z; } if (over.length) bad(over[0].slice(0, 2), 'box', 'box,' + over.slice(0, 6).map(k => k.replace(':', '.')).join(','), over.length);
     for (const k of Object.keys(X.c)) if (STO.test(k)) delete X.c[k]; for (const k of Object.keys(c)) { const v = c[k] - (O[k] || 0); if (v > 1e-6) X.c[k] = v; } X.o = O; X.s = this.today();
   }
@@ -146,7 +151,7 @@ class Items extends Money {
     const R = this.R; if (!R || !this.X || !this.T || Object.keys(R).length < 100 || Object.keys(this.T.I || {}).length < 500 || Object.keys(this.X.SL || {}).length < 100) return 'กติกาหรือตารางไม่ครบ'; const v = (w, d, r, c) => judge(R, { n: 1, w, d, c: c || 1 }, { st: 50, gm: false }) === r;
     return v('shop,pill_hp,3', { pill_hp: 3 }, '') && v('shop,pill_hp,3', { pill_hp: 4 }, 'amt') && v('shop,pill_hp,3', { pill_hp: 3, talis: 1 }, 'amt') && v('shop,pill_hp,3', {}, 'amt') && v('sell,pill_hp,2', { pill_hp: -2 }, '') && v('sell,pill_hp,2', { pill_hp: -1 }, 'amt') && v('use,pill_hp,1', { pill_hp: -3 }, '', 3) && v('zz', { pill_hp: 1 }, 'ext') && v('nope', { pill_hp: 1 }, 'unk') && v('gm', { pill_hp: 1 }, 'gm') ? '' : 'คิดเลขผิด';
   }
-  status() { const s = super.status(); s.fp = this.by.get('fp') || 0; s.wait = this.wait.length; return s; }
+  status() { const s = super.status(); s.fp = this.by.get('fp') || 0; s.wait = this.wait.length; s.jade = this.jade.status(); return s; }
 }
 function start(srv, o) { const m = new Items(srv, o); srv.S.items = m; m.start(); return m; }
 module.exports = { Items, start, parse, judge, cut, fp, stores, loadRules, luck };
