@@ -414,9 +414,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ค้นชื่อเพลงใหม่ได้จำนวนจำกัดต่อวันทั้งเกม ครบแล้วใช้เพลงฮิตตอนนี้หรือวางลิงก์'];
  const GL268=NB268.concat(GD268);/* คู่มือ = ข่าว + รายละเอียด แบบเดียวกับรอบ 266 */
  const oldR=(n,r)=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<r};
- const nPut268=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV))return 0;const gd='r268',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,268)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+ const nPut268=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV))return 0;const gd='r268',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,268)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-22',c:[C_SYS,C_MAP],gd,h:H268,b:NB268.slice()});return 1}catch(e){bad('ข่าวรอบ 268',e);return 0}};
- const newsOk268=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r268');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,268)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
+ const newsOk268=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r268');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,268)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
  const gOpen268=()=>{try{menu('คู่มือ '+TT268,GL268.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'r268guide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 268',e)}};
  const gPut268=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r268!==gOpen268){G0.r268=gOpen268;f++}}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT268);if(!e){GX.push([TT268,GL268.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GL268.length||e[1].some((t,i)=>t!==GL268[i])){e[1]=GL268.slice();f++}}}catch(e){}return f};
  /* ---------- รอบ 269 ข่าวและคู่มือ (คัดลอกแบบรอบ 268 ข้างบน) ลงหลังข่าวรอบ 268 ---------- */
@@ -431,9 +431,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'เพลงจากรถรอบตัวใช้อินเทอร์เน็ตเหมือนเปิด YouTube ปิดไว้ได้ถ้าต้องการประหยัด',
   'ตอนได้ยินเพลงจากรถ ดนตรีประกอบของเกมหยุดชั่วคราว เดินห่างออกมาแล้วกลับมาเอง'];
  const GL269=NB269.concat(GD269);
- const nPut269=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV9))return 0;const gd='r269',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,269)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+ const nPut269=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV9))return 0;const gd='r269',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,269)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-23',c:[C_SYS,C_MAP],gd,h:H269,b:NB269.slice()});return 1}catch(e){bad('ข่าวรอบ 269',e);return 0}};
- const newsOk269=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r269');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,269)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
+ const newsOk269=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r269');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,269)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
  const gOpen269=()=>{try{menu('คู่มือ '+TT269,GL269.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'r269guide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 269',e)}};
  const gPut269=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r269!==gOpen269){G0.r269=gOpen269;f++}}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT269);if(!e){GX.push([TT269,GL269.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GL269.length||e[1].some((t,i)=>t!==GL269[i])){e[1]=GL269.slice();f++}}}catch(e){}return f};
  /* ---------- รอบ 270 ข่าวและคู่มือ (คัดลอกแบบรอบ 269 ข้างบน) ลงหลังข่าวรอบ 269 ---------- */
@@ -447,9 +447,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'คนขับลงจากรถ รายการวนเล่นต่อ คนขับออกจากเกม เพลงหยุดเมื่อจบเพลงที่เล่นอยู่',
   'ระหว่างเพลงอาจมีโฆษณาของ YouTube คนอื่นในรถเงียบรอจนเพลงของคนขับขึ้น'];
  const GL270=NB270.concat(GD270);
- const nPut270=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV10))return 0;const gd='r270',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,270)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+ const nPut270=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd===PREV10))return 0;const gd='r270',o=NEWS.find(n=>n&&n.gd===gd),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(oldR(n,270)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-23',c:[C_SYS,C_MAP],gd,h:H270,b:NB270.slice()});return 1}catch(e){bad('ข่าวรอบ 270',e);return 0}};
- const newsOk270=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r270');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,270)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
+ const newsOk270=()=>{try{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r270');return !!n&&!NEWS.some(x=>x&&x!==n&&(oldR(x,270)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)}catch(e){return false}};
  const gOpen270=()=>{try{menu('คู่มือ '+TT270,GL270.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'r270guide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 270',e)}};
  const gPut270=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r270!==gOpen270){G0.r270=gOpen270;f++}}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT270);if(!e){GX.push([TT270,GL270.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GL270.length||e[1].some((t,i)=>t!==GL270[i])){e[1]=GL270.slice();f++}}}catch(e){}return f};
  /* ---------- ตัวตรวจตอนเริ่ม ---------- */

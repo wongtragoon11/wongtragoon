@@ -476,7 +476,7 @@ setTimeout(()=>{const n9=String(S.pname||'ผู้ฝึกตน'),y9=String(w
 
 /* ===== [รวมจากไฟล์แพตช์ 12] PATCH 8 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ลดข้อความท่วมตอนออโต้ + เมืองหลวงเมฆาคราม + 3 สำนักเซียน ===== */
 {const _say8=sayRaw;let ag={h:0,m:0,k:0,xp:0},aT=Date.now();
- const isC=t=>/^สังหาร |^ได้รับ: /.test(t)||/ โจมตี .*\d+ เหลือ \d+$/.test(t)||/โจมตีกลุ่มเพิ่มอีก/.test(t)||/ฟื้นเลือด \d+ เหลือ/.test(t);
+ const isC=t=>/^สังหาร |^ได้รับ: /.test(t)||/ โจมตี .*\d.* เหลือ \d[\d.]*( (พัน)?(ล้าน)+)?$/.test(t)||/โจมตีกลุ่มเพิ่มอีก/.test(t)||/ฟื้นเลือด \d+ เหลือ/.test(t);
  function flush8(){const p=[];if(ag.h)p.push('ตี '+ag.h+' ครั้ง');if(ag.k)p.push('สังหาร '+ag.k+' ตัว ได้แต้ม '+ag.xp);if(ag.m)p.push('ถูกโจมตี '+ag.m+' ครั้ง');if(p.length)_say8('ออโต้: '+p.join(' | ')+' | เลือด '+Math.floor(S.hp)+'/'+mhp(),1);ag={h:0,m:0,k:0,xp:0}}
  sayAgg=function(t,sys){if(typeof t==='string'){if(/^ปิดการใช้ทักษะอัตโนมัติ/.test(t))flush8();else if(auto&&!sys&&isC(t)){let r;if(r=/^สังหาร .* ได้แต้ม (\d+)/.exec(t)){ag.k++;ag.xp+=+r[1]}else if(/โจมตี \d+ เหลือ \d+$/.test(t))ag.m++;else if(/^ได้รับ: |ฟื้นเลือด/.test(t)){}else ag.h++;return true}}return false};
  setInterval(()=>{if(Date.now()-aT>=4000){aT=Date.now();flush8();if(auto&&S.hp<mhp()*.3)_say8('เตือน เลือดเหลือน้อย '+Math.floor(S.hp)+' จาก '+mhp(),1)}},1000)}
@@ -986,7 +986,7 @@ try{(()=>{/* รอบที่ 37: บันทึกเหตุการณ�
   if(/ฟื้นเลือด [\d,]+|ฟื้นปราณ [\d,]+|ฟื้นลมปราณ [\d,]+/.test(t))return'heal';
   if(/^(ได้ยินเสียง|มีเสียง|ลมพัด)/.test(t))return'amb';
   if(/^(เกียร์ \d|ผ่าน.* ทาง)/.test(t))return'ship';
-  if(/ เหลือ [\d,]+( จาก [\d,]+)?$|โจมตี.*\d|^หลบ.*พ้น|ฟันซ้ำ|โจมตีกลุ่ม|^ตี \d+ ครั้ง|พ่นพิษใส่|ใส่เจ้า \d/.test(t))return'cmb';
+  if(/ เหลือ [\d,.]+( (พัน)?(ล้าน)+)?( จาก [\d,]+)?$|โจมตี.*\d|^หลบ.*พ้น|ฟันซ้ำ|โจมตีกลุ่ม|^ตี \d+ ครั้ง|พ่นพิษใส่|ใส่เจ้า \d/.test(t))return'cmb';
   return'sys'};
  const M=()=>{if(!S.mute||typeof S.mute!=='object')S.mute={};return S.mute};
  /* ผู้ติดตามสังหารอสูร: ข้อความสังหารและของที่ได้ระหว่างนั้นนับเป็นหมวดผู้ติดตาม */

@@ -357,9 +357,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TT245='งานขับรถตามชนิดรถ รอบ 245',GD245=NB245.slice(0,3).concat(['ของขนาดใหญ่คนงานยกขึ้นราว 20 วินาที ยกลงราว 15 วินาที ระหว่างนั้นจอดรถนิ่งๆ ไปรับไม่ทันใน 5 นาที หรือลงจากรถทิ้งงานไว้เกิน 2 นาที งานจะถูกยกเลิกและไม่ได้เงิน ค่าเช่ารถและค่าน้ำมันคุณจ่ายเอง']);
  const old245=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<245};
  const nPut245=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r244'))return 0;
-   const o=NEWS.find(n=>n&&n.gd==='r245'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old245(n)||!/^r2\d\d/.test(String(n.gd||'')))?n.id:0));
+   const o=NEWS.find(n=>n&&n.gd==='r245'),mx=Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&(old245(n)||!/^r[2-9]\d\d/.test(String(n.gd||'')))?n.id:0));
    if(o){if(o.id<=mx){o.id=mx+10;return 1}return 0}NEWS.push({id:mx+10,d:'2026-12-19',c:[C_ITEM,C_FIX],gd:'r245',h:H245,b:NB245.slice()});return 1}catch(e){bad('ข่าวรอบ 245',e);return 0}};
- const newsOk245=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r245');return !!n&&!NEWS.some(x=>x&&x!==n&&(old245(x)||!/^r2\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
+ const newsOk245=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r245');return !!n&&!NEWS.some(x=>x&&x!==n&&(old245(x)||!/^r[2-9]\d\d/.test(String(x.gd||'')))&&Number.isFinite(x.id)&&x.id>=n.id)};
  const gOpen245=()=>{try{menu('คู่มือ '+TT245,GD245.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'dvguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}tell(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 245',e)}};
  const gPut245=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r245!==gOpen245){G0.r245=gOpen245;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT245);if(!e){GX.push([TT245,GD245.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD245.length){e[1]=GD245.slice();f++}}}catch(e){}return f};
@@ -410,7 +410,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old19=x=>{const m=/^r(2\d\d)$/.exec(String((x&&x.gd)||''));return !!m&&+m[1]<219};
  const nPut19=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r218'))return 0;/* รอข่าวรอบ 218 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r219'&&Number.isFinite(n.id)&&(old19(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r219');if(o){if(o.id<=mx&&NEWS.some(n=>old19(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r219'&&Number.isFinite(n.id)&&(old19(n)||!/^r[2-9]\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r219');if(o){if(o.id<=mx&&NEWS.some(n=>old19(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-11',c:[C_MAP,C_SYS],gd:'r219',h:H19,b:NB19.slice()});return 1}catch(e){bad('ข่าวรอบ 219',e)}return 0};
  const newsOk19=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r219');return !!n&&!NEWS.some(x=>x&&x!==n&&old19(x)&&x.id>=n.id)};
  const TT19='โทรศัพท์มือถือ วินมอเตอร์ไซค์ และแอปไรเดอร์ รอบ 219',G19=NB19.slice(0,7).map(t=>/^โทรศัพท์ยังใช้ฟังเงินและรายได้/.test(t)?'โทรศัพท์ยังใช้ฟังเงินและรายได้ ห้องเช่า สมุดสะสม ต่อสัญญารถเช่า และเลือกเสียงเรียกเข้าได้ ส่วนร่างกาย เวลา แผนที่ และงาน มีปุ่มของตัวเอง คือ H Shift เท่ากับ M และ G เสียงของโทรศัพท์เป็นเสียงของเครื่องจริง คนรอบตัวได้ยินโทรศัพท์ของคุณดัง':t).concat(RATE);/* รอบ 266: คู่มือบอกวิธีปัจจุบัน */
@@ -429,7 +429,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ประกาศโดย รักษ์ขนม'];
  const old20=x=>{const m=/^r(2\d\d)$/.exec(String((x&&x.gd)||''));return !!m&&+m[1]<220};
  const nPut20=()=>{try{if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.some(n=>n&&n.gd==='r219'))return 0;/* รอข่าวรอบ 219 ลงก่อน ลำดับข่าวจะไม่สลับ */
-   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r220'&&Number.isFinite(n.id)&&(old20(n)||!/^r2\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r220');if(o){if(o.id<=mx&&NEWS.some(n=>old20(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
+   const mx=Math.max(0,...NEWS.map(n=>n&&n.gd!=='r220'&&Number.isFinite(n.id)&&(old20(n)||!/^r[2-9]\d\d$/.test(String(n.gd||'')))?n.id:0)),o=NEWS.find(n=>n&&n.gd==='r220');if(o){if(o.id<=mx&&NEWS.some(n=>old20(n)&&n.id>=o.id)){o.id=mx+1;return 1}return 0}
    NEWS.push({id:mx+1,d:'2026-12-12',c:[C_MAP,C_SYS],gd:'r220',h:H20,b:NB20.slice()});return 1}catch(e){bad('ข่าวรอบ 220',e)}return 0};
  const newsOk20=()=>{if(typeof NEWS==='undefined'||!Array.isArray(NEWS))return false;const n=NEWS.find(x=>x&&x.gd==='r220');return !!n&&!NEWS.some(x=>x&&x!==n&&old20(x)&&x.id>=n.id)};
  const TT20='โหมดสั่น เสียงแบงก์ รถใหญ่ ตุ๊กตุ๊ก สองแถว และเสียงเมือง รอบ 220',GD20=NB20.slice(0,7);
