@@ -2546,8 +2546,9 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    for(const x of L.slice(0,12)){const A=P.acts(x);if(!Array.isArray(A)||A.some(a=>!a||!bStr(a.t)||typeof a.f!=='function'))return false}
    const m=P.money();if(m!=null&&(!bStr(m.t)||m.L!==undefined))return false;return true}catch(e){return false}};
  /* ---------- โลกผู้ฝึกตน ---------- */
- const XC=[[2,'อาวุธ'],[3,'ชุดเกราะและเครื่องประดับ'],[4,'โอสถ สมุนไพร และของกิน'],[5,'วัตถุดิบ'],[6,'คัมภีร์วิชา'],[7,'ของอื่นๆ เช่น ยันต์ หีบ เรือ โฉนด'],[8,'วิญญาณอุปกรณ์ หินล้างวิญญาณ และเศษหิน']];
- const xCat=id=>{if(id==='$a')return 3;if(id.indexOf('$sl')===0)return 8;const d=I[id];if(!d)return 7;const u=d.u;if(u==='slsh'||u==='slst')return 8;if(u==='eq')return 2;if(u==='arm'||u==='acc')return 3;if(u==='hp'||u==='qi'||u==='xp'||u==='fd')return 4;if(u==='m')return 5;if(u==='sk')return 6;return 7};
+ /* รอบ 326 (ผู้บงการสั่ง 25 ธ.ค. 2569 20:51 กฎเหล็กข้อ 42): หมวดของร้านหยกอยู่หน้าสุดของทุกโลก กด Tab ครั้งเดียวถึง แถวที่ขึ้นต้นด้วย $j คือของที่คิดจากบันทึกการซื้อ (jade-bag.js) ไม่ได้อยู่ใน S.inv จึงไม่หาย ไม่ซ้ำ และเสกไม่ได้ */
+ const XC=[[9,'ของร้านหยก'],[2,'อาวุธ'],[3,'ชุดเกราะและเครื่องประดับ'],[4,'โอสถ สมุนไพร และของกิน'],[5,'วัตถุดิบ'],[6,'คัมภีร์วิชา'],[7,'ของอื่นๆ เช่น ยันต์ หีบ เรือ โฉนด'],[8,'วิญญาณอุปกรณ์ หินล้างวิญญาณ และเศษหิน']];
+ const xCat=id=>{if(id==='$a')return 3;if(id.indexOf('$sl')===0)return 8;if(id.indexOf('$j')===0)return 9;const d=I[id];if(!d)return 7;const u=d.u;if(u==='pcon'||id==='hm_6'||id==='pw_1')return 9;if(u==='slsh'||u==='slst')return 8;if(u==='eq')return 2;if(u==='arm'||u==='acc')return 3;if(u==='hp'||u==='qi'||u==='xp'||u==='fd')return 4;if(u==='m')return 5;if(u==='sk')return 6;return 7};
  const XV={fd:'กิน',acc:'สวมเครื่องประดับ',box:'เปิดหีบ',slsh:'หลอมเศษเป็นหินล้างวิญญาณ',arm:'สวมชุดเกราะ',eq:'ถืออาวุธนี้',ps:'ตั้งสำนักตรงนี้',psmv:'ย้ายสำนักมาตรงนี้',esc:'ใช้ยันต์',ward:'ใช้ยันต์',sk:'อ่านคัมภีร์เรียนวิชา'};
  const xMon=id=>id==='$c'||id==='$s'||STN23.some(q=>q[0]===id);
  const PX={w:'x',t:'กระเป๋า',empty:'กระเป๋าว่างเปล่า',cats:XC,
@@ -2555,18 +2556,18 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    const m={t,n:'เงินและหินวิญญาณ',pg:1};if(full)m.L=invItems().filter(x=>x&&xMon(x.id));return m},
   all:()=>{const L=[];if(S.arm&&I[S.arm])L.push({id:'$a',n:I[S.arm].n,t:'สวมอยู่ '+I[S.arm].n,c:3});
    (Array.isArray(S.inv)?S.inv:[]).forEach(s=>{const d=s&&I[s.id];if(!d)return;L.push({id:s.id,n:d.n,t:d.n+' จำนวน '+s.q+(d.u==='eq'?' โจมตี +'+d.atk:''),c:xCat(s.id)})});
-   try{slBag().forEach(o=>{if(slOk(o)){const t=slLine(o);L.push({id:'$sl'+o.u,n:t,t:t+(S.step<o.st?' ต้องถึง'+realmName(o.st):''),c:8})}})}catch(e){bErr('อ่านวิญญาณอุปกรณ์',e)}return L},
-  acts:x=>{const id=x.id;if(id==='$a')return [{t:'ฟังรายละเอียด',f:()=>invEnt({id:'$a'})}];
+   try{slBag().forEach(o=>{if(slOk(o)){const t=slLine(o);L.push({id:'$sl'+o.u,n:t,t:t+(S.step<o.st?' ต้องถึง'+realmName(o.st):''),c:8})}})}catch(e){bErr('อ่านวิญญาณอุปกรณ์',e)}return HOOK.jbag?L.concat(HOOK.jbag.all('x').map(o=>Object.assign(o,{c:9}))):L},
+  acts:x=>{const id=x.id;if(id==='$a')return [{t:'ฟังรายละเอียด',f:()=>invEnt({id:'$a'})}];if(id.indexOf('$j')===0)return HOOK.jbag?HOOK.jbag.acts('x',id):[];
    if(id.indexOf('$sl')===0)return [{t:'ฝังในอุปกรณ์ที่สวมอยู่',f:()=>slBagEnt(id)},{t:'ดูค่าและช่วงต่ำสุดสูงสุด',stay:1,f:()=>slBagLR('right',{id})},
     {t:'ล้างค่าใหม่ ใช้หินล้างวิญญาณ 1 ก้อน',f:()=>slBagLR('left',{id})},{t:'สลายวิญญาณ ได้เศษหินคืน',f:()=>slDisAsk(id)}];
    const d=I[id],s=Array.isArray(S.inv)&&S.inv.find(a=>a&&a.id===id);if(!d||!s)return [];const A=[],info=d.u==='m'||d.u==='slst'||d.u==='pf'||/^lk\d$/.test(id);
-   if(!info)A.push({t:CONS(d)?verbOf(id)+(s.q>=2?' เลือกจำนวนได้':''):(XV[d.u]||'ใช้'),u:1,f:()=>useAsk(id)});
+   if(!info)A.push({t:CONS(d)?verbOf(id)+(s.q>=2?' เลือกจำนวนได้':''):id==='bxmap'?'ใช้แผนที่':/^bx[a-z]+$/.test(id)&&d.u==='pcon'?'เปิด':(XV[d.u]||'ใช้'),u:1,f:()=>useAsk(id)});
    A.push({t:'ฟังรายละเอียด',stay:1,f:()=>say(d.n+' จำนวน '+s.q+' '+descOf(id),1)});
    if(window.__XFG)A.push({t:'ส่งให้ผู้เล่นที่ยืนใกล้',f:()=>window.__XFG.bag({id})});A.push({t:'ทิ้ง',f:()=>invDel({id})});return A}};
  const bDir=P=>{BGU.n++;return bHome(P,'go','bagopen')};/* รอบ 231: กด I เจอรายการของทั้งหมดเลย / รอบ 250: ไม่มีหน้าแรกแล้ว Esc ปิดกระเป๋า */
  const bX1=keep=>{const P=PX;if(!keep)return bDir(P);if(BGU.P===P&&BGU.lv>=2&&BGU.g)return pg2(P,BGU.g,typeof keep==='string'?keep:(BGU.cur&&BGU.cur.id),'');
   return bHome(P,'')};
- window.__BAGU={v:225,BGU,PX,BQN,ok:bOk,L1:bL1,grp:bGrp,norm:bNorm,used:bUsed,tab:bTab,
+ window.__BAGU={v:225,/* รอบ 326: กลับจากเมนูของชิ้นนั้นมาที่แถวเดิม */back:id=>{try{const P=BGU.P;if(!P)return;pg2(P,BGU.g||{k:'all'},id,'back')}catch(e){bErr('กลับกระเป๋า',e);mode='play';mn=null}},BGU,PX,BQN,ok:bOk,L1:bL1,grp:bGrp,norm:bNorm,used:bUsed,tab:bTab,
   open:P=>{try{if(!P||typeof P.all!=='function')throw new Error('ข้อมูลกระเป๋าไม่ครบ');return bDir(P)}catch(e){bErr('เปิดกระเป๋า',e);throw e}},
   x:keep=>{try{return bX1(keep)}catch(e){bErr('กระเป๋าโลกผู้ฝึกตน',e);throw e}},
   xCat:c=>{try{BGU.P=PX;return pg2(PX,{k:'c',c},null,'go','bagopen')}catch(e){bErr('เปิดหมวด',e);return invMenu()}}};
