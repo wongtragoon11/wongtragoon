@@ -6,6 +6,8 @@
 const { OBJ } = require('./rules');
 
 const mk = () => Object.create(null);
+// ทุกแถวบนดิสก์เป็น JSON ที่โปรแกรมเขียนเอง อ่านแล้วไม่ใช่ JSON เท่ากับไฟล์เสีย บอกด้วยรหัส 11 แบบเดียวกับ SQLite ให้ผู้เฝ้าเครื่องกู้ (รอบ 309)
+const rowV = s => { try { return JSON.parse(s); } catch (e) { e.errcode = 11; throw e; } };
 const isEmpty = o => { for (const _ in o) return false; return true; };
 
 class MemStore {
@@ -67,16 +69,16 @@ class SqlStore {
   leafQ(path) {
     if (!path.length) return this.q.anyAll.get() ? OBJ : null;
     const k = path.join('/'), r = this.q.one.get(k);
-    if (r) return JSON.parse(r.v);
+    if (r) return rowV(r.v);
     return this.q.any.get(k + '/', k + '0') ? OBJ : null;
   }
   get(path) {
     let rows, cut;
     if (!path.length) { rows = this.q.all.all(); cut = 0; }
-    else { const k = path.join('/'), r = this.q.one.get(k); if (r) return JSON.parse(r.v); rows = this.q.range.all(k + '/', k + '0'); cut = k.length + 1; }
+    else { const k = path.join('/'), r = this.q.one.get(k); if (r) return rowV(r.v); rows = this.q.range.all(k + '/', k + '0'); cut = k.length + 1; }
     if (!rows.length) return null;
     const out = mk();
-    for (const r of rows) { const ks = r.k.slice(cut).split('/'); let n = out; for (let i = 0; i < ks.length - 1; i++) n = n[ks[i]] || (n[ks[i]] = mk()); n[ks[ks.length - 1]] = JSON.parse(r.v); }
+    for (const r of rows) { const ks = r.k.slice(cut).split('/'); let n = out; for (let i = 0; i < ks.length - 1; i++) n = n[ks[i]] || (n[ks[i]] = mk()); n[ks[ks.length - 1]] = rowV(r.v); }
     return out;
   }
   keys(path) {
