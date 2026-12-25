@@ -3,8 +3,8 @@
 // คลิปหนึ่งตัว: k ชนิด ('y' YouTube 't' TikTok)  v รหัส  t ชื่อที่พูด  c ช่อง  d วินาที (0 ไม่รู้)  g หมวด  w น้ำหนัก (ยอดดู)  p วันที่ลง (เลขวัน)
 const ID = { y: /^[A-Za-z0-9_-]{11}$/, t: /^\d{15,22}$/ }, KEY = /^(?:y[A-Za-z0-9_-]{11}|t\d{15,22})$/, DAY = 86400000;
 // หมวดทั้งหมด เรียงตามลำดับที่ขึ้นเมนู รหัสห้ามเปลี่ยน (เครื่องผู้เล่นจำตำแหน่งที่ฟังค้างไว้ด้วยรหัส)
-const CATS = [['hit', 'ฮิตตอนนี้'], ['new', 'ที่ผู้เล่นเพิ่งเจอ'], ['top', 'เปิดบ่อยในเกม'], ['lt', 'ลูกทุ่ง หมอลำ'], ['str', 'เพลงไทยสตริง'], ['rock', 'ร็อกไทย'], ['tho', 'เพลงไทยเก่า'], ['life', 'เพื่อชีวิต'], ['dance', 'แดนซ์ รถแห่'], ['rap', 'แรปไทย'], ['inter', 'เพลงสากล'], ['olds', 'สากลยุคเก่า'], ['kpop', 'เพลงเกาหลี'], ['jp', 'เพลงญี่ปุ่น'], ['cn', 'เพลงจีน'], ['mix', 'รวมเพลงยาว'], ['fun', 'ตลก'], ['gh', 'เรื่องผี'], ['talk', 'เล่าเรื่อง'], ['sh', 'คลิปสั้น'], ['tt', 'TikTok']];
-const CNAME = Object.assign(Object.create(null), Object.fromEntries(CATS)), LIVE = new Set(['hit', 'new', 'top']); // LIVE หมวดที่เซิร์ฟเวอร์จัดเอง ไม่มีในรายการตั้งต้น
+const CATS = [['hit', 'ฮิตตอนนี้'], ['fresh', 'เพิ่งเข้าคลัง'], ['new', 'ที่ผู้เล่นเพิ่งเจอ'], ['top', 'เปิดบ่อยในเกม'], ['lt', 'ลูกทุ่ง หมอลำ'], ['str', 'เพลงไทยสตริง'], ['rock', 'ร็อกไทย'], ['tho', 'เพลงไทยเก่า'], ['life', 'เพื่อชีวิต'], ['dance', 'แดนซ์ รถแห่'], ['rap', 'แรปไทย'], ['inter', 'เพลงสากล'], ['olds', 'สากลยุคเก่า'], ['kpop', 'เพลงเกาหลี'], ['jp', 'เพลงญี่ปุ่น'], ['cn', 'เพลงจีน'], ['mix', 'รวมเพลงยาว'], ['fun', 'ตลก'], ['gh', 'เรื่องผี'], ['talk', 'เล่าเรื่อง'], ['sh', 'คลิปสั้น'], ['tt', 'TikTok']];
+const CNAME = Object.assign(Object.create(null), Object.fromEntries(CATS)), LIVE = new Set(['hit', 'fresh', 'new', 'top']); // LIVE หมวดที่เซิร์ฟเวอร์จัดเอง ไม่มีในรายการตั้งต้น
 const sec = d => { const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ''); return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0; };
 // ข้อความจากนอกเกม ทำให้พูดและเก็บได้ปลอดภัยก่อนเสมอ (กติกาเดียวกับ clean ของ radioSystem.js)
 const safe = (t, n) => String(t === null || t === undefined ? '' : t).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, ' ').replace(/undefined/g, 'Undefined').replace(/NaN/g, 'Nan').replace(/\[object/g, '(object').replace(/\bnull\b/g, 'Null').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 90).trim();
@@ -39,4 +39,10 @@ const cats = (kind, d, t, yc) => {
   if (g) { if (d <= 75) return /teaser|trailer|ตัวอย่าง|เบื้องหลัง|preview|coming soon|spoiler/i.test(t) ? [] : ['sh']; if (yc && yc !== 10 && yc !== 24 && yc !== 22 && yc !== 1) return []; if (d >= 100 && d <= 660) return NOTSONG.test(t) ? [] : [g]; if (d >= 1200 && d <= 5 * 3600) return MIXT.test(t) && !NOTSONG.test(t.replace(/ep\.?\s*\d+|รายการ/gi, '')) ? ['mix'] : []; return []; }
   if (kind === 'ghost') return d >= 300 ? ['gh'] : ['sh']; if (kind === 'talk') return d >= 240 ? ['talk'] : ['sh']; if (kind === 'fun') return d <= 180 ? ['sh'] : ['fun']; return [];
 };
-module.exports = { ID, KEY, DAY, CATS, CNAME, LIVE, KIND, sec, safe, title, bare, words, unusable, nasty, cats, NOTSONG, MIXT };
+// ยอดดูต่ำสุดของเพลงเก่าที่เซิร์ฟเวอร์เดินย้อนไปเก็บเองจากช่องทางการ (รอบ 327 walk ใน clips.js) ต่ำกว่าเกณฑ์ของรายการตั้งต้น เพราะเพลงพวกนี้ต่อท้ายหมวด เพลงดังยังขึ้นก่อนเสมอ
+const MINB = { lt: 5000, str: 10000, rock: 10000, tho: 5000, dance: 5000, life: 5000, rap: 10000, inter: 300000, olds: 300000, kpop: 300000, jp: 100000, cn: 100000, mix: 10000, gh: 30000, talk: 20000, fun: 100000 };
+// เดินทั้งช่องเจอคลิปที่ไม่ใช่เพลงมากกว่าหน้ายอดนิยม: ตัดตอนไฮไลต์ บทสัมภาษณ์ รีวิว ทดสอบเครื่อง และตลก ออกจากหมวดเพลง (คำพวกนี้มาจากการอ่านชื่อคลิปที่ได้จริงจากการลองเดิน 51 หน้า)
+const NOTDEEP = /digest|ダイジェスト|promotion video|short ver|メイキング|ティザー|予告|コメント|メッセージ|インタビュー|配信|密着|花絮|預告|幕後|訪問|專訪|宣傳|รีวิว|พาชม|ทดสอบ(?:เครื่อง|ระบบ)|เปิดตัวรถ|หน้างาน|พูดคุย|บรรยากาศ|ตลก/i;
+// หมวดที่ช่องชนิดนี้เติมให้ (ใช้เลือกว่าหมวดไหนมีน้อย)
+const catOf = k => KIND[k] || { ghost: 'gh', talk: 'talk', fun: 'fun' }[k] || '';
+module.exports = { MINB, NOTDEEP, catOf, ID, KEY, DAY, CATS, CNAME, LIVE, KIND, sec, safe, title, bare, words, unusable, nasty, cats, NOTSONG, MIXT };

@@ -16,6 +16,7 @@ class MemStore {
   leaf(path) { const n = this.node(path); return n === null ? null : (typeof n === 'object' ? (path.length || !isEmpty(n) ? OBJ : null) : n); }
   get(path) { const n = this.node(path); return (n !== null && typeof n === 'object' && !path.length && isEmpty(n)) ? null : n; }
   keys(path) { const n = this.node(path); return n !== null && typeof n === 'object' ? Object.keys(n) : []; }
+  page(path, from, n) { const v = this.node(path); if (v === null || typeof v !== 'object') return []; return Object.keys(v).filter(k => k > from).sort().slice(0, n).map(k => [k, v[k]]); }
   set(path, v) {
     const L = path.length;
     if (!L) { this.root = (v !== null && typeof v === 'object') ? v : mk(); return; }
@@ -62,6 +63,7 @@ class SqlStore {
       delAll: P('DELETE FROM kv'),
       put: P('INSERT OR REPLACE INTO kv(k,v) VALUES(?,?)'),
       count: P('SELECT COUNT(*) AS n FROM kv'),
+      page: P('SELECT k,v FROM kv WHERE k>? AND k<? ORDER BY k LIMIT ?'),
     };
   }
   // ลูกหลานของ k คือคีย์ที่ขึ้นต้นด้วย k+'/' ซึ่งอยู่ระหว่าง k+'/' กับ k+'0' พอดี (อักขระ 0 อยู่ถัดจาก / ในตาราง) ชื่อช่องห้ามมี / อยู่แล้ว
@@ -96,6 +98,8 @@ class SqlStore {
     }
     return out;
   }
+  // อ่านลูกชั้นแรกของช่องใหญ่ทีละไม่เกิน n แถว (รอบ 327 คลังเพลงหลายหมื่นแถว อ่านทีเดียวแล้วผู้เล่นทุกคนหยุดรอ) คืน [[ชื่อ, ค่า]...] ต่อจากชื่อ from  เฉพาะลูกที่เป็นค่าเดียว
+  page(path, from, n) { const base = path.join('/') + '/'; return this.q.page.all(base + from, path.join('/') + '0', n).map(r => [r.k.slice(base.length), rowV(r.v)]); }
   put(k, v) { if (v !== null && typeof v === 'object') { const pre = k === '' ? '' : k + '/'; for (const c of Object.keys(v)) this.put(pre + c, v[c]); } else this.q.put.run(k, JSON.stringify(v)); }
   apply(ops) {
     if (!ops.length) return;
@@ -153,6 +157,7 @@ class Store {
     const a = this.m.get([]), b = this.q ? this.q.get([]) : null; if (a === null && b === null) return null;
     const out = mk(); if (b) for (const k of Object.keys(b)) if (!this.memTops.has(k)) out[k] = b[k]; if (a) for (const k of Object.keys(a)) if (!this.q || this.memTops.has(k)) out[k] = a[k]; return out;
   }
+  page(path, from, n) { return this.pick(path).page(path, from, n); }
   keys(path) { if (path.length) return this.pick(path).keys(path); const s = new Set(this.m.keys([]).filter(k => !this.q || this.memTops.has(k))); if (this.q) for (const k of this.q.keys([])) if (!this.memTops.has(k)) s.add(k); return [...s]; }
   apply(ops) {
     if (!this.q) return this.m.apply(ops);
