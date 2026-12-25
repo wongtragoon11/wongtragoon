@@ -55,9 +55,10 @@
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r299/t_war299.js",
   "tools/tests-r209/r318/m_cam318.js",
-  "tools/tests-r209/r318/t_friend318.js"
+  "tools/tests-r209/r318/t_friend318.js",
+  "tools/tests-r209/r281/t_boss281.js"
  ],
- "t": 1798186610406,
+ "t": 1798188954738,
  "branch": "round318-b",
  "sha": "8e9a273f002b"
 }
