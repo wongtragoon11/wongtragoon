@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   "CLAUDE.md",
+  "src/game/inspector.js",
   "src/game/sect-npc-system.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
@@ -17,12 +18,11 @@
   "tools/tests-r209/r262/t_r262.js",
   "tools/tests-r209/r268/t_radio268.js",
   "tools/tests-r209/r269/t_out269.js",
+  "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r294/t_boot294.js",
-  "tools/tests-r209/r324/t_car324.js",
-  "src/game/inspector.js",
-  "tools/tests-r209/r272/q272.js"
+  "tools/tests-r209/r324/t_car324.js"
  ],
- "t": 1798214151270,
+ "t": 1798214457220,
  "branch": "HEAD",
- "sha": "70f002e3ffa4"
+ "sha": "5acc3aa7192f"
 }
