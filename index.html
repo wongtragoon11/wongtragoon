@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านหยกมีเครื่องดนตรี เสียงก้าว เสียงเหาะ แตรรถ และแผนที่สมบัติ">
-<meta name="ipo-build" content="1798175494276">
+<meta name="ipo-build" content="1798176397621">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -32525,7 +32525,7 @@ try{PV9.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ตั
  grd({id:'jg_snd',...G9(()=>{const c=cBad();if(c)return 'รหัสเสียง '+c+' หายหรือถูกเปลี่ยน';const K=AU().KN,m=K&&K.pack&&K.url?FILES().find(n=>!K.url[n]):'';return m?'ที่อยู่ไฟล์เสียง '+m+' หาย':''},()=>{cPut();const K=AU().KN;if(K&&K.url)FILES().forEach(n=>{if(!K.url[n]&&UR[n])K.url[n]=UR[n]})})});
  grd({id:'jg_own',...G9(()=>{if(!P.ok)return '';const d=D(),k=Object.keys(KN9).find(q=>d[q]&&!has('jp_'+q+d[q]));return k&&Date.now()-(G.fgT=G.fgT||Date.now())>15000?'เลือกใช้ '+k+' ทั้งที่ไม่มีในบันทึกการซื้อ':(k||(G.fgT=0),'')},()=>{G.fgT=0;const d=D();Object.keys(KN9).forEach(q=>{if(d[q]&&!has('jp_'+q+d[q]))d[q]=0})})});
  grd({id:'jg_note',...G9(()=>G.nq.length>40||(G.nq.length&&Date.now()-G.nq[0].t>6000)?'โน้ตเพลงค้างไม่ได้ส่ง '+G.nq.length+' โน้ต':'',()=>{G.nq.length=0;clearTimeout(G.nT);G.nT=0})});
- grd({id:'jg_map',...G9(()=>{const g=G.m,m=S.jg&&S.jg.mp;if(!g)return G.mT?'ตัวนำทางไปหีบเดินค้าง':'';if(!m)return 'ตามหาหีบอยู่แต่ไม่มีจุดของหีบ';return !G.mT||Date.now()-g.t>12000&&Date.now()-G.wk>12000?'ตัวนำทางไปหีบหยุดเดิน':''},()=>{if(G.m&&S.jg&&S.jg.mp){const g=G.m;clearInterval(G.mT);g.t=Date.now();G.mT=setInterval(mTick,150)}else mOff()})});
+ grd({id:'jg_map',...G9(()=>{const g=G.m;if(!g)return G.mT?'ตัวนำทางไปหีบเดินค้าง':'';/* จุดของหีบหายไประหว่างตามหา (เซฟถูกเปลี่ยนทั้งก้อน) ตัวนำทางเลิกเองใน 0.15 วินาที ฟ้องเฉพาะเมื่อตัวนำทางไม่เดิน (B312-06) */return !G.mT||Date.now()-g.t>12000&&Date.now()-G.wk>12000?S.jg&&S.jg.mp?'ตัวนำทางไปหีบหยุดเดิน':'ตามหาหีบอยู่แต่ไม่มีจุดของหีบ':''},()=>{if(G.m&&S.jg&&S.jg.mp){const g=G.m;clearInterval(G.mT);g.t=Date.now();G.mT=setInterval(mTick,150)}else mOff()})});
  grd({id:'jg_sty',...G9(()=>{if(G.sty.size>400||G.rx.size>400||G.seen.size>800)return 'รายชื่อคนรอบตัวโตเกิน';let b='';G.sty.forEach((s,id)=>{if(!s||!FTF[s.f]||!SWF[s.s]||!(s.t>0))b=id});return b?'แบบเสียงของคนรอบตัวเสีย':''},()=>{G.sty.clear();G.rx.clear();G.seen.clear();G.nb=1})});
  grd({id:'jg_news',...G9(()=>!NEWS.some(n=>n&&n.gd==='r312')?'ข่าวของแต่งร้านหยกหาย':!(PV9.__GOPEN&&typeof PV9.__GOPEN.r312==='function')?'คู่มือของแต่งร้านหยกหาย':'',()=>{nPut312();gPut312()})});
  CHK.push(()=>{const o=[];try{if(G.err>5)o.push('ของแต่งร้านหยก ผิดพลาด '+G.err+' ครั้ง ล่าสุด '+G.es);if(LM.concat(LO).some(i=>/undefined|NaN/.test(rowT(sh(i)))))o.push('ของแต่งร้านหยก ข้อความในเมนูเสีย')}catch(e){o.push('ของแต่งร้านหยก ตัวตรวจพัง '+e.message)}return o});
