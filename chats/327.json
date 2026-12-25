@@ -19,9 +19,10 @@
   "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r287/t_duel287.js",
+  "tools/tests-r209/r322/t_tik322.js",
   "tools/tests-r209/r325/engine325.js"
  ],
- "t": 1798219012224,
+ "t": 1798219354755,
  "branch": "round327s",
- "sha": "9483ce9db9fe"
+ "sha": "f7e97e50e978"
 }
