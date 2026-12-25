@@ -51,9 +51,10 @@
   "tools/tests-r209/r322/t_tik322.js",
   "tools/tests-r209/r322/ttstub322.js",
   "tools/tests-r209/r324/t_car324.js",
-  "tools/tests-r209/r325/t_slow325.js"
+  "tools/tests-r209/r325/t_slow325.js",
+  "tools/tests-r209/r323/t_clip323.js"
  ],
- "t": 1798205520636,
+ "t": 1798205949597,
  "branch": "HEAD",
- "sha": "40e95a66600e"
+ "sha": "daffab13df09"
 }
