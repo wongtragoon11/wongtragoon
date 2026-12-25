@@ -264,6 +264,8 @@ r_breath_3	04e38b09d3bdc2a6eace802d5441af3c	เดิม	other		2.37	-21.6	-22.5
 r_buff_1	6ece790534d2d39e739cee2286c55773	เดิม	other		0.74	-21.1	-21.1	10401			297	761d1d310b
 r_buff_2	f2eef46a643979484791b8a9d778ffd6	เดิม	other		0.81	-23.2	-23.2	10360			297	ecb1824245
 r_buff_3	ced7341e44e7fd63e7891dde31e162d0	เดิม	other		0.61	-26.4	-26.4	17132			297	f9e25b3469
+r_camoff_1	dc5b17351e96341405c9675ec151e8fb	ผ่าน	ui	เสียงหยุดส่องกล้อง คล้ายชัตเตอร์กล้อง	0.32	-15.8	-15.8	15611	Single-lens reflex camera / Camera / Tick / Ratchet, pawl / Typewriter	camera	318	47225b0f09
+r_camon_1	393683354ad67f97d7093302ee486e0c	ผ่าน	ui	เสียงเริ่มส่องกล้อง คล้ายชัตเตอร์กล้อง	0.32	-15.8	-15.8	15358	Single-lens reflex camera / Camera / Ratchet, pawl / Tick / Sound effect	camera	318	3be2b57580
 r_cast_air2_1	d1912a0aaf07385ee23a1ed758c14d2b	เดิม	other		0.53	-22.3	-23.5	7375			297	bb6049d2a1
 r_cast_air2_2	94dc12ddd7119a14a8c445fcb0fc4177	เดิม	other		0.81	-21.4	-25.1	9862			297	65565f948a
 r_cast_air2_3	8568d8bda21486fad23ba7f4aba2f0e6	เดิม	other		0.24	-21.3	-22.5	1197			297	1a6f779ee0
@@ -924,10 +926,12 @@ r_fishflop_9	62b500bd4d9d047e7cd2a48ed00ef099	เดิม	other		0.10	-29.4	-37
 r_fizzle_1	5fca8ad54af4dcadb9f1f5155300d252	เดิม	other		0.09	-21.6	-21.6	9971			297	5557e23922
 r_fizzle_2	e82fe460f6fbcf0c20d836c44f2ae41c	เดิม	other		0.08	-22.4	-22.4	9556			297	fc48520572
 r_fizzle_3	8d3c64334d7cec58af0498aa015cb127	เดิม	other		0.13	-22.2	-22.3	5314			297	877a596c2c
+r_frask_1	77a143cb8c9ddc151d3c2a3aaae70caf	ผ่าน	ui	เสียงกระดิ่งบอกว่ามีคนขอเป็นเพื่อน	0.64	-9.2	-9.2	7027	Chirp, tweet / Ding / Bird vocalization, bird call, bird song / Ding-dong / Chime	Ding|Chime	318	99f30af547
 r_frog_1	e75b12461594ea644654a82e18a6c04c	เดิม	voice		1.47	-21.6	-22.3	2035			297	b4b4071e58
 r_frog_2	43a89bca65789dc9fe8363cf186810f0	เดิม	voice		1.16	-21.8	-23.0	1613			297	b5848c65c2
 r_frog_3	a9dbc8df988289b0bd1f4b167fc85198	เดิม	voice		1.31	-21.1	-22.5	2098			297	7f6e30a49b
 r_frog_4	795030065c48d4b79cea2ae546a80777	เดิม	voice		0.58	-21.6	-24.9	1538			297	46815e6a02
+r_fryes_1	c4e257c20d28e1843c0d0af7c5bd64ab	ผ่าน	ui	เสียงกระดิ่งบอกว่าเป็นเพื่อนกันแล้ว	0.97	-8.2	-8.2	6272	Ringtone / Ding / Chime / Jingle, tinkle / Ding-dong	Ding|Chime|Ringtone|Jingle	318	1d1822a613
 r_fsbig_1	1da6fd352dc0ca877f75eecc7fc0cf8c	เดิม	other		3.56	-10.0	-13.2	6543			297	913231797a
 r_fsbig_2	a6e9f0cae5fbf6345a04431ff31d5332	เดิม	other		1.29	-15.2	-15.7	4546			297	c77e82799a
 r_fsbig_3	83457d350b85f524eef8bdb3bf5a54a7	เดิม	other		3.57	-8.2	-15.8	1425			297	4574f3ab22

@@ -159,6 +159,7 @@ function onMsg(m, gen) {
     return;
   }
   if (m.x === 'authexp') { doAuth().catch(() => { }); return; }
+  if ((m.x === 'fr' || m.x === 'cam') && ST.frCb) { safe(ST.frCb, m); return; } // รอบ 318 เพื่อนและส่องกล้อง (server/src/friends.js) เกมรับที่ src/game/friend-system.js
   if (m.x === 'fix' && ST.fixCb) safe(ST.fixCb, m); // รอบ 293 เซิร์ฟเวอร์สั่งแก้ยอด (server/src/settle.js) เกมทำที่ money-ledger.js svFix
 }
 function startTimers() {
@@ -204,12 +205,15 @@ export function thaiReauth() {
 // รอบ 293: เกมบอกว่ารู้จักคำสั่งแก้ยอด บอกใหม่ทุกครั้งที่ต่อสาย เซิร์ฟเวอร์รุ่นเก่าไม่รู้จักคำสั่งนี้ ตอบว่าไม่รู้จัก ไม่มีผลอะไร
 function fixHi() { if (ST.fixCb && ST.up) rpc({ o: 'fx' }, 15000).catch(() => { }); }
 export function thaiFix(cb) { ST.fixCb = typeof cb === 'function' ? cb : null; fixHi(); }
+// รอบ 318: เพื่อนและส่องกล้อง เกมส่งได้แค่สิ่งที่อยากทำ เซิร์ฟเวอร์ตัดสินและตอบผล {ok:1,...} หรือ {w:เหตุ} เรื่องที่เกิดเองส่งมาทางตัวรับ cb
+export function thaiFr(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: m && m.o === 'cam' ? 'cam' : 'fr' }), ms || 8000); }
+export function thaiFrOn(cb) { ST.frCb = typeof cb === 'function' ? cb : null; }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
   return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
 }
-export function thaiState() { return { rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0 }; }
+export function thaiState() { return { rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0, fr: ST.frCb ? 1 : 0 }; }
 
 // ---------- ตัวฟัง ----------
 const qEnc = L => { if (!L || !L.length) return null; const q = {}; for (const c of L) { if (c.t === 'orderByChild') { q.ob = 'c'; q.ck = c.k; } else if (c.t === 'orderByKey') q.ob = 'k'; else if (c.t === 'orderByValue') q.ob = 'v'; else if (c.t === 'startAt') q.sa = c.v; else if (c.t === 'endAt') q.ea = c.v; else if (c.t === 'equalTo') q.eq = c.v; else if (c.t === 'limitToFirst') q.lf = c.n; else if (c.t === 'limitToLast') q.ll = c.n; } return q; };
