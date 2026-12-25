@@ -269,7 +269,7 @@
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 125K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 133K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
@@ -279,10 +279,10 @@
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 62K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
-| 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
+| 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 214K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 220K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 92K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
