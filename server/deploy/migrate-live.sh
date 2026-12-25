@@ -10,16 +10,16 @@
 # ตัวกันรันซ้ำ: ทุกโหมดหยุดทันทีถ้ากฎเขียนบน Firebase ปิดหมดแล้ว (แปลว่าย้ายไปแล้ว) เพราะการย้ายซ้ำจะเอาข้อมูลเก่าของ Firebase ไปทับข้อมูลใหม่ของเซิร์ฟเวอร์ไทย และโหมดเตรียมจะไปหยุดบริการที่ผู้เล่นใช้อยู่
 # ผิดพลาดก่อนขั้น 8 สำเร็จ: บริการเซิร์ฟเวอร์ไทยยังหยุดอยู่ ผู้เล่นรออยู่ที่หน้าเข้าสู่ระบบ ข้อมูลบน Firebase ครบและยังเขียนได้ แก้แล้วสั่งโหมด live ซ้ำได้ (ทุกขั้นเริ่มใหม่จากต้น) หรือลงเกมรุ่นก่อนกลับ (ห้ามเปิดบริการด้วยฐานข้อมูลช่วงทดลอง)
 # ห้ามให้การส่งเข้า main ครั้งเดียวกันไปปลุกงานอื่นในกลุ่มคิว deploy-thai (กลุ่มนี้รอได้ทีละงาน งานที่มาทีหลังจะยกเลิกงานที่รออยู่): ก่อนส่งต้องปิดงานอื่นของกลุ่มไว้ก่อน
-# ต้องมี FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_HOST SSHPASS  ห้ามพิมพ์ชื่อไฟล์ลูก รหัสบัญชี หรือค่าใดๆ บันทึกของคลังสาธารณะเปิดอ่านได้ทุกคน
+# ต้องมี FIREBASE_DB_SECRET BACKUP_PASSWORD TH_SSH_HOST และกุญแจที่ door-ssh.sh key เตรียมไว้  ห้ามพิมพ์ชื่อไฟล์ลูก รหัสบัญชี หรือค่าใดๆ บันทึกของคลังสาธารณะเปิดอ่านได้ทุกคน
 set -euo pipefail
 MODE="${MODE:-rehearse}"; case "$MODE" in rehearse|prep|live) ;; *) echo "::error::MODE ต้องเป็น rehearse prep หรือ live"; exit 1;; esac
-: "${FIREBASE_DB_SECRET:?}" "${BACKUP_PASSWORD:?}" "${TH_SSH_HOST:?}" "${SSHPASS:?}"
-echo "::add-mask::${FIREBASE_DB_SECRET}"; echo "::add-mask::${BACKUP_PASSWORD}"; echo "::add-mask::${SSHPASS}"
+: "${FIREBASE_DB_SECRET:?}" "${BACKUP_PASSWORD:?}" "${TH_SSH_HOST:?}"
+echo "::add-mask::${FIREBASE_DB_SECRET}"; echo "::add-mask::${BACKUP_PASSWORD}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"; OUT="${OUT:-out}"; mkdir -p "$OUT"
 DB_URL="${DB_URL:-https://wongtragoon-6123-default-rtdb.firebaseio.com}"; PUB="${TH_PUBLIC_URL:-}"; SITE="${SITE_URL:-https://wongtragoon11.github.io/wongtragoon/}"
 WAIT_SITE="${WAIT_SITE:-900}"; WAIT_OLD="${WAIT_OLD:-360}"
 WORK="$(mktemp -d)"; T00="$(date +%s)"; STOPPED=0; SWAPPED=0; ALREADY=0
-SSH=(sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 -o LogLevel=ERROR "root@$TH_SSH_HOST")
+SSH=(bash "$HERE/door-ssh.sh")
 stage() { "${SSH[@]}" "ACT='$1' WANT_SHA='${2:-}' WANT_ROWS='${3:-}' bash -s" < "$HERE/stage-check.sh"; }
 swap() { "${SSH[@]}" "ACT='$1' WANT_SHA='${2:-}' WANT_ROWS='${3:-}' bash -s" < "$HERE/swap-live.sh"; }
 snap() { "${SSH[@]}" "ACT='$1' bash -s" < "$HERE/snap-live.sh"; }

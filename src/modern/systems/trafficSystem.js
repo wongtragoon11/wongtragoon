@@ -370,10 +370,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const pedHit=()=>{const o=[];try{const RG=CY().RG,me=LS.peds.find(p=>p.me);if(!me)return o;RG.lanesAtL(me.l,me.t).forEach(ln=>{const L=RG.lane[ln],sp=RG.sAt(L,me.l,me.t);(LS.by[ln]||[]).forEach(u=>{if(onBody(u,sp)&&!(u.sq&&u.v<.3))o.push(u)})});LS.V.forEach(u=>{if(u.tl&&!o.includes(u)&&tailHit(u,me.l,me.t))o.push(u)})}catch(e){}return o};
  /* จอดนิ่งเกิน 150 วินาทีโดยไม่มีเหตุ: ไม่นับไฟแดง แถวรถ รอคน ที่จอดหน้าบ้าน และรถที่ยังรอช่องว่างอยู่จริงที่ปากซอย ประตู หรือจุดเลี้ยว (ข้อตรวจ V210-2 ข้อ 3) */
  const stuck=()=>LS.V.filter(u=>u.stopT&&LS.simT-u.stopT>150000&&u.why!=='red'&&u.why!=='queue'&&u.why!=='ped'&&u.why!=='park'&&!(LS.simT-(u.jbT||-1e15)<3000));
+ const eTr=()=>EAR.on&&EAR.z==='mw1'&&(EAR.in?EAR.bz:MW.zid)!=='mw1';/* รอบ 318: ส่องกล้องดูเพื่อนในย่านรื่นรมย์โดยตัวเองอยู่ที่อื่น รถในย่านวิ่งให้ได้ยิน ตัวเองอยู่ในย่านอยู่แล้วใช้ตัวจำลองเดิมตัวเดียว */
  MW.reg('traffic',{VT,TK,HR,TF,TX,DT,CAP,BST,DW0,DW1,bsOf,bsTick,pickT,
   V:LS.V,HOMES,LS:()=>LS,
   dens,vMain,hVil,cyc,sigOf,rushNow,near,take,n,nMap,ped,cross,listen,nearRoad,occ,bumpTxt,yieldTo,inCore,coreLanes,obsA,yldWant,goAround,pedsNow,add,out,dry,ALLT,mkHomes,warm:()=>{TF.warmMs=warm(LS,srv());TF.warm++;return TF.warmMs},
-  tick,padPut,padOk,PADC,
+  ear:now=>{if(EAR.bz!=='mw1')tick(now)},tick:now=>{if(!eTr())tick(now)},padPut,padOk,PADC,
   start:()=>{padPut()},
   zchg:()=>{padPut()},/* รอบ 255 (B255-03): ย้ายเขตในโลกปัจจุบัน (เช่น นั่งรถไฟไปอยุธยา) ปุ่มฟังรถต้องซ่อนหรือขึ้นทันที เดิมรอตัวซ่อม */
   enter:()=>{clear(LS);LS.simT=0;LS.live=1;padPut()},
@@ -384,8 +385,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(r.ms>150)is.push('โลกปัจจุบัน จราจร: อุ่นถนนทดลองใช้เวลาเกิน 150 มิลลิวินาที');if(!(r.n>0))is.push('โลกปัจจุบัน จราจร: ช่วงเร่งด่วนไม่มีรถ');
    if(!HOMES.length)is.push('โลกปัจจุบัน จราจร: ไม่มีบ้านปลายทาง')}catch(e){is.push('โลกปัจจุบัน จราจร: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'traffic'},o||{}));
- R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!MW.in1||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;TF.warmMs=warm(LS,srv());TF.warm++;LS.live=1},{g:4000});
- R('tf_out','นอกโลกปัจจุบันไม่มีรถค้างในตัวจำลอง',()=>MW.in1||LS.V.length===0,()=>{TF.fixN++;clear(LS)},{g:2000});
+ R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!MW.in1||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;TF.warmMs=warm(LS,srv());TF.warm++;LS.live=1},{g:4000,e:eTr});
+ R('tf_out','นอกโลกปัจจุบันไม่มีรถค้างในตัวจำลอง',()=>MW.in1||LS.V.length===0,()=>{TF.fixN++;clear(LS)},{g:2000,e:eTr});
  R('tf_nan','รถทุกคันมีตำแหน่ง ความเร็ว และชนิดถูกต้อง (ไม่มีค่าเสีย)',()=>!LS.V.some(vBad),()=>{TF.fixN++;keepIf(LS.V,u=>!vBad(u));index(LS)});
  R('tf_lane','รถทุกคันอยู่บนช่องทางที่มีจริงและอยู่ในช่วงของช่องทาง',()=>!LS.V.some(laneBad),()=>{TF.fixN++;keepIf(LS.V,u=>!laneBad(u));index(LS)});
  R('tf_gap','ไม่มีรถสองคันซ้อนกันในช่องทางเดียวกัน',()=>overlapList().length===0,()=>{TF.fixN++;const b=new Set(overlapList());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:1000});

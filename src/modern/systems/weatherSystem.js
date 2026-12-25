@@ -77,9 +77,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    Object.keys(OPEN).forEach(k=>[['_w',OPEN[k]],['_p','m5pud']].forEach(a=>{const q=k+a[0];if(U&&U.FSURF){const P=U.FSURF[q];if(!P||P.set!==a[1]||P.r!==1||P.g!==g){U.FSURF[q]={set:a[1],r:1,g};f++}}if(N&&N[k]&&N[q]!==N[k]){N[q]=N[k];f++}}))}catch(e){bad('ลงทะเบียนพื้นเปียก',e)}return f};
  const sfOk=()=>{try{const U=AU(),N=window.__SURF&&window.__SURF.SURFN;return !!U&&!!U.FSURF&&!!U.FT&&Object.keys(FTN).every(k=>same(U.FT[k],ftL(k)))&&Object.keys(OPEN).every(k=>['_w','_p'].every(a=>{const P=U.FSURF[k+a];return !!P&&P.set===(a==='_p'?'m5pud':OPEN[k])&&(!N||N[k+a]===N[k])}))}catch(e){return false}};
  /* ---------- ที่กำบัง ---------- */
- const shel=()=>{try{const C9=MW.sys.car;if(C9){if(C9.C&&C9.C.on)return C9.C.wp>.5?'cabo':'cab';if(C9.RD&&C9.RD.on)return C9.RD.wp>.5?'cabo':'cab'}
+ const shel=()=>{try{if(!EAR.in){/* รอบ 318: ฟังแทนเพื่อน ดูแต่พื้นที่เขายืน พาหนะของตัวเองไม่เกี่ยว */const C9=MW.sys.car;if(C9){if(C9.C&&C9.C.on)return C9.C.wp>.5?'cabo':'cab';if(C9.RD&&C9.RD.on)return C9.RD.wp>.5?'cabo':'cab'}
    const B9=MW.sys.bike;if(B9&&B9.B&&B9.B.on)return 'ride';const P9=MW.sys.phone;if(P9&&P9.RD&&P9.RD.ph==='ride')return 'ride';
-   const T9=MW.sys.train;if(T9&&T9.TR&&T9.TR.on)return 'trn';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'trn';
+   const T9=MW.sys.train;if(T9&&T9.TR&&T9.TR.on)return 'trn';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'trn'}
    const k=MW.surf(S.x,S.y);if(OPEN[k])return '';if(ROOF[k])return 'roof';if(k==='m6rs_coach')return 'trn';return 'in'}catch(e){return 'in'}};
  /* ---------- เสียงฝน: 3 ลูปไล่ตามความแรง และลูปฝนบนหลังคาหรือบนร่ม ผ่านตัวจัดชั้นลูปเดียวกับเสียงจราจร (HOOK.bedSet)
     ความดังของทุกไฟล์ (ค่ากลางช่วง 50 มิลลิวินาที) วัดตอนสร้างเสียง build266 / lvDb ความดังที่ผู้เล่นได้ยินกลางแจ้ง ฝนหนักดังใกล้เคียงเสียงรถชั่วโมงเร่งด่วน (ค่ากลาง -26 เดซิเบล วัดรอบ 265) แต่เบากว่าเสียงเท้า (-22) และรถที่ผ่านหน้า ---------- */
@@ -94,7 +94,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const UMF=['r_wxumo_1','r_wxumc_1','r_wxumd_1','r_wxumg_1'],THFL=[1,2,3,4].reduce((a,i)=>a.concat(['r_wxthn_'+i,'r_wxthf_'+i]),[]);
  const want=th=>{try{const U=AU();if(U&&U.knWant){U.knWant(BEDS.map(b=>b[1]).concat([BR[1]]));U.knWant(Object.keys(FTN).reduce((a,k)=>a.concat(ftL(k)),UMF.slice()));if(th)U.knWant(THFL)}}catch(e){}};
  const sndOn=()=>MW.inMw&&typeof ambOn!=='undefined'&&ambOn&&!document.hidden;
- const snd=(c,sh)=>{if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;if(!sndOn()||!(c.I>=.03))return off();const U=AU(),md=U&&U.med?U.med():1,B=beds(c.I,sh,UM.up),tc=sh!==WX.sh?.15:.8;
+ const snd=(c,sh)=>{if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;if(!sndOn()||!(c.I>=.03))return off();const U=AU(),md=U&&U.med?U.med():1,B=beds(c.I,sh,EAR.in?0:UM.up),tc=sh!==WX.sh?.15:.8;
   BEDS.concat([BR]).forEach((b,i)=>{const g=B[i][0]*md;if(g>.003)HOOK.bedSet(b[0],b[1],g,0,B[i][1]||20000,1,tc);else HOOK.bedSet(b[0],null,0)});WX.on=1};
  /* ---------- ฟ้าร้อง ฟ้าผ่า: ช่องละ 2 นาทีของเกม (5 วินาทีจริง) สุ่มจากเลขเวลา ทุกเครื่องได้ยินครั้งเดียวกันทิศเดียวกัน ยิ่งฝนแรงยิ่งถี่และใกล้ ใกล้ = เสียงผ่าแหลมดัง ไกล = เสียงครืนต่ำเบา ---------- */
  const THN=[-8,-6.8,-12,-13.4],THF=[-11.2,-10,-12.6,-9.7];/* ความดังช่วงดังสุดของไฟล์ r_wxthn และ r_wxthf (วัดตอนสร้างเสียง) */
@@ -126,9 +126,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ประกาศเมื่ออากาศเปลี่ยน (พูดเฉพาะตอนเปลี่ยน ครั้งละคำสั้นๆ) ---------- */
  const msgOf=(c,r)=>{const l=lvOf(c.I);if(WX.lv===null||WX.rg!==r){WX.rg=r;WX.lv=l;WX.hv=l>=3?1:0;WX.sn=1;return ''}const was=WX.lv;WX.lv=l;let t='';
   if(l>0&&was===0){t=TX.start;WX.sn=0}else if(l===0&&was>0){t=TX.stop;WX.hv=0}else if(l>=3&&!WX.hv){WX.hv=1;t=TX[3]}else if(l===0){const s=soon(r,c.m)?1:0;if(s&&!WX.sn)t=TX.soon;WX.sn=s}if(l===0)WX.hv=0;return t};
- const tick=now=>{if(now-(WX.nwT||0)>=2000){WX.nwT=now;nPut266();gPut266()}if(!MW.inMw){if(WX.on)off();WX.lv=null;return}if(now-WX.T<400)return;WX.T=now;const r=rgMe(),c=cur(r),sh=shel();
+ const sndRun=(r,c,sh)=>{snd(c,sh);WX.sh=sh;thunder(r,c,sh)};
+ const earT=now=>{if(!MW.inMw){if(WX.on)off();return}if(now-(WX.eT||0)<400)return;WX.eT=now;const r=rgMe(),c=cur(r);if(c.I>=.02)want(c.th>0);sndRun(r,c,shel())};/* รอบ 318: เสียงฝนและฟ้าร้องที่ที่เพื่อนอยู่ ตัวเปียกและประกาศอากาศยังเป็นของตัวเอง */
+ const tick=now=>{if(now-(WX.nwT||0)>=2000){WX.nwT=now;nPut266();gPut266()}if(!MW.inMw){if(WX.on&&!EAR.on)off();WX.lv=null;return}if(now-WX.T<400)return;WX.T=now;const r=rgMe(),c=cur(r),sh=shel();
   if(now-WX.wT>5000){WX.wT=now;const nx=WX.tst?null:nextW(r,c.m,SOON);if(c.I>=.03||c.W>0||nx)want(c.th>0||!!(nx&&nx.th>0));else if(hasUm()){const U=AU();if(U&&U.knWant)U.knWant(UMF)}}
-  const t=msgOf(c,r);if(t){WX.nMsg++;try{say(t)}catch(e){}}umTick(now,c,sh);snd(c,sh);WX.sh=sh;thunder(r,c,sh);bwTick(now,c,sh)};
+  const t=msgOf(c,r);if(t){WX.nMsg++;try{say(t)}catch(e){}}umTick(now,c,sh);if(!EAR.on)sndRun(r,c,sh);bwTick(now,c,sh)};
  /* ---------- บัญชีผู้ดูแล: สั่งอากาศทดสอบเฉพาะเครื่องตัวเอง (เมนู F8 เดิม) ---------- */
  const TST=[['ฝนเบา',{I:.2,th:0,W:1,U:.2}],['ฝนปานกลาง',{I:.5,th:.35,W:1,U:.5}],['ฝนหนัก ฟ้าร้อง ฟ้าผ่า',{I:1,th:1,W:1,U:1}],['ฝนหยุด พื้นยังเปียก',{I:0,th:0,W:1,U:1}],['ฟ้าใส พื้นแห้ง',{I:0,th:0,W:0,U:0}],['กลับเป็นอากาศจริง',null]];
  const set=v=>{WX.tst=v&&typeof v==='object'?{I:cl(+v.I||0,0,1),th:cl(+v.th||0,0,1),W:cl(+v.W||0,0,1),U:cl(+v.U||0,0,1)}:null;WX.T=0;WX.q=-1;WX.ev=null;CU[0]=CU[1]=null;return !!WX.tst};
@@ -175,7 +177,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return F};
  const put=()=>{let f=0;if(MW.wetAt!==wetAt){MW.wetAt=wetAt;f++}f+=sfPut()+umPut()+sndPut()+dvPut();return f};
  MW.reg('wx',{WX,UM,BW,TX,SHT,OPEN,ROOF,TST,LAB,FILES,PLU,hs,showers,inten,rainM,day,at,cur,lvOf,lvDb,beds,mixW,strike,thSnd,shel,wetAt,low,clsBad,IN9,umSnd,temp,nowTxt,foreL,fore,rainFrom,rgOf,rgAt,rgMe,soon,set,msgOf,umUse,umAct,umSet,hasUm,wetRate,dryRate,bodyTxt,put,sfOk,sndOk,dvMenu,selfT,ALLT,H266,TT266,NB266,GD266,nPut266,newsOk266,gOpen266,gPut266,snd,off,
-  init:()=>{put()},start:()=>{put();setTimeout(put,3000)},enter:()=>{WX.lv=null;WX.T=0;BW.t=0},leave:()=>{off();WX.lv=null;WX.ev=null;if(UM.up)UM.up=0;UM.want=0;BW.w=0;BW.on=0},tick,
+  init:()=>{put()},start:()=>{put();setTimeout(put,3000)},enter:()=>{WX.lv=null;WX.T=0;BW.t=0},leave:()=>{off();WX.lv=null;WX.ev=null;if(UM.up)UM.up=0;UM.want=0;BW.w=0;BW.on=0},tick,ear:earT,
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน อากาศ: '+w))}catch(e){is.push('โลกปัจจุบัน อากาศ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'wx'},o||{}));
  R('wx_self','ข้อทดสอบตัวเองของอากาศ',()=>selfT().length===0,null,{s:1});
@@ -184,8 +186,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('wx_surf','พื้นเปียก แอ่งน้ำ หญ้าแฉะ โคลน ลงทะเบียนครบ',()=>sfOk(),()=>{sfPut()});
  R('wx_cls','พื้นทุกแบบบอกว่าอยู่กลางแจ้ง ใต้หลังคา หรือในอาคาร',()=>clsBad().length===0,null,{s:1});
  R('wx_snd','ไฟล์เสียงฝน ฟ้าร้อง ร่ม และรหัสเสียงร่มของคนรอบตัวครบ',()=>sndOk(),()=>{sndPut()},{g:3000});
- R('wx_bed','ลูปฝนดังเฉพาะตอนฝนตกในโลกปัจจุบัน',()=>!WX.on||(sndOn()&&cur(rgMe()).I>=.02),()=>{off()},{g:3000});
- R('wx_on','ฝนตกอยู่ต้องได้ยินเสียงฝน',()=>{if(!sndOn()||cur(rgMe()).I<.06)return true;const U=AU();if(!U||!U.KN||!BEDS.concat([BR]).every(b=>U.KN.buf[b[1]]))return true;return !!WX.on},()=>{WX.T=0;want()},{g:6000});
+ R('wx_bed','ลูปฝนดังเฉพาะตอนฝนตกในโลกปัจจุบัน',()=>!WX.on||(sndOn()&&cur(rgMe()).I>=.02),()=>{off()},{g:3000,e:1});
+ R('wx_on','ฝนตกอยู่ต้องได้ยินเสียงฝน',()=>{if(!sndOn()||cur(rgMe()).I<.06)return true;const U=AU();if(!U||!U.KN||!BEDS.concat([BR]).every(b=>U.KN.buf[b[1]]))return true;return !!WX.on},()=>{WX.T=0;want()},{g:6000,e:1});
  R('wx_um','ร่มกางอยู่ต้องมีร่มในกระเป๋า และมีที่กางหุบที่เดียวในกระเป๋า',()=>(!UM.up||hasUm())&&!!MW.IU&&!!MW.IU.umb&&MW.IU.umb.acts===umAct,()=>{umPut();if(!hasUm()){UM.want=0;UM.up=0}},{g:2000});
  R('wx_body','ค่าตัวเปียกอยู่ในช่วง 0 ถึง 100',()=>Number.isFinite(BW.w)&&BW.w>=0&&BW.w<=100,()=>{BW.w=0;BW.on=0});
  R('wx_news266','ข่าวรอบ 266 อยู่ใน F5 และเปิดคู่มือได้',()=>!MW.started||Date.now()-MW.started<8000||(newsOk266()&&!!window.__GOPEN&&window.__GOPEN.r266===gOpen266),()=>{nPut266();gPut266()},{g:4000});

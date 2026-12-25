@@ -273,7 +273,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   CKS,CKD,CKI,ckOf,CK,LIFE,LV,lifeList,lifeTick,AMB,mkDist,ambG,ambPan,ambOff,ambTick,H234,NB234,TT234,GD234,nPut234,newsOk234,gOpen234,gPut234,
   init:()=>{put();regItems();gPut233();gPut234()},
   start:()=>{put();regItems();gPut233();gPut234();setTimeout(()=>{try{regItems();gPut233();gPut234()}catch(e){}},4000)},
-  tick:now=>{try{inTick(now)}catch(e){bad('ลูปตลาดนัด',e)}ambTick(now);lifeTick(now);
+  ear:now=>{ambTick(now);lifeTick(now)},/* รอบ 318 */tick:now=>{try{inTick(now)}catch(e){bad('ลูปตลาดนัด',e)}if(!EAR.on){ambTick(now);lifeTick(now)}
    if(now-MK.tT>=2000){MK.tT=now;gPut233();gPut234();if(!MK.nw&&MW.started){nPut233();nPut234();MK.nw=newsOk233()&&newsOk234()?1:0}}},
   enter:()=>{MK.in=inMk(0)?1:0},
   leave:()=>{MK.in=0;MK.lock=0;closeM();ambOff();LV.next=0},
@@ -288,7 +288,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('mk_guide','คู่มือละเอียดของรอบ 233',()=>!!window.__GOPEN&&window.__GOPEN.r233===gOpen233&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT233&&Array.isArray(x[1])&&x[1].length===GD233.length),()=>{gPut233()},{g:2500});
  R('mk_self','ข้อทดสอบตัวเองของตลาดนัด (ของ ราคา แผง เวลาเปิด จุดในแผนที่ เสียง ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('mk_err','ระบบตลาดนัดไม่ผิดพลาด',()=>MK.err===0,null);
- R('mk_amb','ลูปบรรยากาศผู้คนของตลาดนัดดังเฉพาะตอนอยู่ในโลกปัจจุบัน เปิดเสียงบรรยากาศ อยู่ห่างขอบตลาดไม่เกิน 45 ก้าว และมีแผงเปิด',()=>{try{return !AMB.on||(!!MW.inMw&&typeof ambOn!=='undefined'&&!!ambOn&&mkDist()<AMB.R+3&&openList(tNow()).length>0)}catch(e){return true}},()=>{ambOff()},{g:3000});
+ R('mk_amb','ลูปบรรยากาศผู้คนของตลาดนัดดังเฉพาะตอนอยู่ในโลกปัจจุบัน เปิดเสียงบรรยากาศ อยู่ห่างขอบตลาดไม่เกิน 45 ก้าว และมีแผงเปิด',()=>{try{return !AMB.on||(!!MW.inMw&&typeof ambOn!=='undefined'&&!!ambOn&&mkDist()<AMB.R+3&&openList(tNow()).length>0)}catch(e){return true}},()=>{ambOff()},{g:3000,e:1});
  R('mk_ambg','ความดังของบรรยากาศตลาดนัดเป็นตัวเลขและไม่เกินเพดาน',()=>Number.isFinite(AMB.g)&&AMB.g>=0&&AMB.g<=AMB.G+.001&&Number.isFinite(AMB.pan)&&Math.abs(AMB.pan)<=.8,()=>{ambOff();AMB.pan=0},{g:1000});
  R('mk_life','ตัวจับจังหวะเสียงทำอาหารของแผงไม่ค้าง (รอบถัดไปไม่ไกลเกิน 12 วินาที)',()=>!(LV.next-Date.now()>12000),()=>{LV.next=0},{g:2000});
  R('mk_snd','เสียงของตลาดนัดไม่ผิดพลาด',()=>AMB.err===0&&LV.err===0,null);
