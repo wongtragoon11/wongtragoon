@@ -13,7 +13,7 @@ const git = (a, o) => cp.execFileSync('git', a, Object.assign({ cwd: REPO, stdio
 const tryGit = a => { try { return git(a); } catch (e) { return null; } };
 const stop = m => { console.log('ไม่ผ่าน: ' + m); process.exit(1); };
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-const sha = git(['rev-parse', 'HEAD']), tmpRef = 'gate/' + sha.slice(0, 12);
+const sha = git(['rev-parse', 'HEAD']); let tmpRef = 'gate/' + sha.slice(0, 12);
 // ผลของทุกเครื่องอยู่ที่ gate-results:r/รหัสงาน/เลขส่วน.json ครบทุกส่วนจากการรันครั้งเดียวกันแล้ว รวมด้วย gate.js --sum (ขาดด่านเดียว ซ้ำด่านเดียว คนละรุ่น หรือ main เดินหน้าไปแล้ว = ไม่ผ่าน)
 let got = [];
 function result() {
@@ -64,6 +64,10 @@ if (!ARG.includes('--wait')) {
   { const B = require('./board'); B.pull(); const N = require('./gate-need').now(B.read().tries); if (N.length) stop('ห้ามส่ง (กฎเหล็กข้อ 31) (กฎเหล็กข้อ 33) มี ' + N.length + ' ชุดที่ยังไม่ผ่านการลองซ้ำ 10 จาก 10 เครื่องด้วยไฟล์ปัจจุบัน สั่งก่อน: node tools/gate-try.js ' + N.map(require('./gate-need').name).slice(0, 12).join(',') + (N.length > 12 ? ' (ขาดหลายชุด ใช้ node tools/soak.js --run)' : '')); const O = require('./gate-need').staleNow(B.read().tries); if (O.length) stop('ผลลองซ้ำของ ' + O.length + ' ชุดอยู่บนกระดานอย่างเดียวเกิน 7 วัน (กระดานเก็บ 14 วัน) เก็บลงไฟล์ก่อน: node tools/soak.js --write แล้วคอมมิต'); }
   // กฎเหล็กข้อ 38 (ผู้บงการสั่ง 25 ธ.ค. 2569 05:38): แชตที่ไปได้ไกลที่สุดขึ้นเว็บก่อน ส่งตรวจเต็มซ้อนกันช้าทั้งคู่ (เครื่องมี 20 งานหนึ่งใช้ 16) และแชตหน้าขึ้นแล้วผลของเราใช้ไม่ได้ (B307-01) อ่านกระดานไม่ได้ไม่ขวาง
   { const a = require('./board').ahead(); if (a) stop('ยังไม่ส่ง (กฎเหล็กข้อ 38) รอบ ' + a.r + ' ไปได้ไกลกว่าเรา: ' + a.say + '\nรอให้เขาขึ้นก่อน'  + '\nจะขึ้นพร้อมกัน: รวมงาน ' + a.sha + ' ของเขาเข้ามา แล้วสั่งใหม่ได้ทันที\nเขาขึ้นเสร็จ ตกด่าน เงียบเกิน 40 นาที หรือตรวจผ่านเกิน 10 นาทีแล้วยังไม่ขึ้น สั่งใหม่ได้เลย ระหว่างนี้ทำงานของตัวเองต่อจนลองซ้ำผ่าน'); }
+  // กฎเหล็กข้อ 41 (ผู้บงการสั่ง 25 ธ.ค. 2569 13:33 และ 13:38): งานก่อนหน้าในประวัติของงานนี้ตรวจแล้ว ด่านที่ไม่มีอะไรที่มันอ่านเปลี่ยนใช้ผลเดิม ที่เหลือตรวจใหม่ เครื่องคิดเอง ไม่มีตัวเลือกให้แชต  ตกแล้วยังไม่ได้แก้ ส่งซ้ำไม่ได้
+  { const b = require('./gate-same').base(sha, tryGit, Date.now()), r = b && cp.spawnSync(process.execPath, ['tools/gate.js', '--plan', b.sha], { cwd: REPO, encoding: 'utf8', timeout: 120000 }); let P = null; try { P = JSON.parse(r.stdout); } catch (e) { }
+    if (P && P.same.length) stop('ด่านที่ตกในงาน ' + b.sha.slice(0, 7) + ' ยังไม่ได้แก้ ไม่มีอะไรที่ด่านนั้นอ่านเปลี่ยน: ' + P.same.join(' ') + ' หาต้นเหตุก่อน ห้ามสั่งซ้ำจนผ่าน (กฎเหล็กข้อ 33)');
+    if (P && P.use > 0) { tmpRef += '/' + b.sha; console.log('ใช้ผลเดิมของงาน ' + b.sha.slice(0, 7) + ' ' + P.use + ' ด่าน ตรวจใหม่ ' + P.run + ' ด่าน (กฎเหล็กข้อ 41)'); } }
   try { git(['push', '-q', 'origin', 'HEAD:refs/heads/' + tmpRef]); } catch (e) { stop('ส่งงานขึ้น GitHub ไม่ได้ ' + String((e && e.stderr) || e).split('\n')[0].slice(0, 200)); }
   console.log('ส่งแล้ว รหัสงาน ' + sha.slice(0, 7)); if (ARG.includes('--go')) process.exit(0);
 }

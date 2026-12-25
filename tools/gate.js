@@ -2,7 +2,8 @@
 /* ด่านตรวจก่อนลงเว็บ (เริ่มรอบ 239 ผู้บงการสั่ง 18 ธ.ค. 2569 "ของใหม่เข้ามา ระบบเก่าห้ามพัง" และ "ล็อกไว้") ของทดสอบเท่านั้น ไม่ถูกโหลดโดยตัวเกม
    ใช้: node tools/gate-cloud.js      ทางหลักตั้งแต่รอบ 279: หลายเครื่องของ GitHub ช่วยกันรันด่านชุดนี้พร้อมกัน เร็วกว่ามาก ไม่ใช้แรงเครื่องนี้
         node tools/gate.js            รันทุกด่านตามลำดับบนเครื่องนี้เครื่องเดียว ราว 100 นาที ใช้เมื่อ GitHub ใช้ไม่ได้
-        node tools/gate.js --part 3/10 [--json ไฟล์] [--list]   รันเฉพาะส่วนที่ 3 จาก 10 (เครื่องของ GitHub ใช้ ดู .github/workflows/gate.yml)
+        node tools/gate.js --part 3/10 [--json ไฟล์] [--list]   [--from สาขา gate/รหัสงาน/รหัสงานเดิม = ด่านที่ไม่มีอะไรเปลี่ยนใช้ผลของงานเดิม ดู tools/gate-same.js]
+                                                          รันเฉพาะส่วนที่ 3 จาก 10 (เครื่องของ GitHub ใช้ ดู .github/workflows/gate.yml)
         node tools/gate.js --only คำในชื่อไฟล์ชุดทดสอบ,อีกคำ   รันเฉพาะด่านที่เลือก ใช้ระหว่างแก้ ไม่นับเป็นผลของทั้งชุด
    ต้องขึ้นบรรทัดสุดท้ายว่า "ผ่านทุกด่าน" ก่อนส่งเข้าสาขา main ทุกครั้ง ถ้าด่านไหนไม่ผ่าน ห้ามลงเว็บ
    ทุกด่านที่เปิดเกม เปิดแบบเดียวกับที่ผู้เล่นเจอจริง (ช่องส่วนตัวปิด) เพราะบั๊ก B239-01 หลุดไปได้จากการทดสอบแบบเข้ากันได้อย่างเดียว
@@ -15,7 +16,7 @@ const REPO = path.join(__dirname, '..'), LOG = path.join(os.tmpdir(), 'ipo-gate'
 fs.mkdirSync(LOG, { recursive: true });
 /* รอบ 257 (บั๊ก B257-05): ห้ามรันด่านสองชุดซ้อนกันบนเครื่องเดียว ชุดแรกที่ไม่ผ่านยังรันด่านที่เหลือต่อ ถ้าเริ่มชุดใหม่ทับ เครื่อง 2 แกนช้าลง ตัวตรวจความเร็วของอสูรเดินเตร่ฟ้องเท็จ
    ด่านจึงจองล็อกด้วยเลขกระบวนการ ถ้าชุดอื่นยังทำงานอยู่ ไม่รัน บอกเหตุแล้วออก ล็อกของชุดที่ตายไปแล้วถูกแทนได้เอง */
-const ARGV = process.argv.slice(2), argOf = k => { const i = ARGV.indexOf(k); return i < 0 ? null : ARGV[i + 1] || ''; }, LISTING = ARGV.includes('--list') || ARGV.includes('--sum'); // รอบ 279: ดูรายการกับรวมผล ไม่ได้เปิดเกม ไม่ต้องจองล็อก
+const ARGV = process.argv.slice(2), argOf = k => { const i = ARGV.indexOf(k); return i < 0 ? null : ARGV[i + 1] || ''; }, LISTING = ARGV.includes('--list') || ARGV.includes('--sum') || ARGV.includes('--plan'); // รอบ 279: ดูรายการกับรวมผล ไม่ได้เปิดเกม ไม่ต้องจองล็อก
 const LOCK = path.join(LOG, 'gate.lock');
 if (!LISTING) try { const o = +fs.readFileSync(LOCK, 'utf8'); if (o > 0 && o !== process.pid) { let live = false; try { process.kill(o, 0); live = true } catch (e) { live = !!(e && e.code === 'EPERM') } if (live) { console.log('ไม่ผ่าน: มีด่านอีกชุดกำลังรันอยู่ (เลขกระบวนการ ' + o + ') ห้ามรันด่านซ้อนกันบนเครื่องเดียว ตัวตรวจความเร็วจะฟ้องเท็จ รอให้ชุดเดิมจบก่อน ห้ามลงเว็บ'); process.exit(3) } } } catch (e) { }
 if (!LISTING) fs.writeFileSync(LOCK, String(process.pid));
@@ -133,7 +134,7 @@ const STEPS = [
   ['รอบ 287 ผู้เล่นตีกันจริงโดยเซิร์ฟเวอร์ตัดสิน: ปุ่มจริง เน็ตช้า ไม่ถูกตัดสินผิดแม้ครั้งเดียว แรงเกินและรัวเกินเซิร์ฟเวอร์กันให้ เลิกแล้วตีได้ตามปกติ วาร์ปแล้วตีทันทีไม่ถูกนับว่าไกล และรอบ 306 เซิร์ฟเวอร์คิดความเสียหายกับเกราะปราณฝั่งคนโดนเองตรงกับเครื่องคนโดนทุกครั้ง (11 ข้อ คอมพิวเตอร์ 1 โทรศัพท์ 1 r287/t_duel287.js)', ['--no-warnings', 'tools/tests-r209/r287/t_duel287.js', 'index.html'], o => /ผ่าน 11 ข้อ ไม่ผ่าน 0 ข้อ/.test(o), 480, { IPO_TH: '1' }],
   ['รอบ 289 เลือกเซฟล่าสุดด้วยหลักฐาน: เซฟท้ายๆ ไปไม่ถึงเซิร์ฟเวอร์และเซฟหลักในเครื่องหาย ได้เงิน ของ และแต้มล่าสุดครบพอดี สำเนาที่แก้ 13 แบบใช้ไม่ได้ เซฟเก่า ผู้ดูแลกู้เซฟให้แล้วสมุดไม่ฟ้องผิด สำเนาหายเกมซ่อมเอง (18 ข้อ คอมพิวเตอร์ 1 โทรศัพท์ 1 r289/t_rst289.js)', ['--no-warnings', 'tools/tests-r209/r289/t_rst289.js', 'index.html'], o => /ผ่าน 18 ไม่ผ่าน 0/.test(o), 600, { IPO_PRIV: '1', IPO_TH: '1' }],
   ['รอบ 289 สำเนาเซฟในเครื่องและตัวเลือกเซฟ เล่นสุ่มด้วยโค้ดเกมจริง 4,000 ครั้ง สำเนาที่เดินต่อจากเซฟจริงใช้ได้ทุกครั้ง แก้สำเนา 31 แบบใช้ไม่ได้ทุกครั้ง ตัวกันตัวซ่อมแกล้งพังทุกแบบ (18 ข้อ ไม่เปิดเกม t_copy289.js)', ['--no-warnings', 'server/test/t_copy289.js'], o => /ผ่าน 18 ไม่ผ่าน 0/.test(o), 120, {}],
-  ['รอบ 289 และ 294 ตัวล็อกของกฎเหล็กข้อ 31 กับข้อ 33 ดูต้นเหตุก่อนทำ และทุกชุดในด่านต้องนิ่ง: ชุดทดสอบใหม่ยังไม่ผ่านลองซ้ำ 10 เครื่องส่งตรวจเต็มไม่ได้ แถวใหม่ในทะเบียนบั๊กต้องมีหลักฐานต้นเหตุ (20 ข้อ ไม่เปิดเกม r289/t_lock289.js)', ['tools/tests-r209/r289/t_lock289.js'], o => /ผ่าน 20 ไม่ผ่าน 0/.test(o), 120, {}],
+  ['รอบ 289 และ 294 ตัวล็อกของกฎเหล็กข้อ 31 กับข้อ 33 ดูต้นเหตุก่อนทำ และทุกชุดในด่านต้องนิ่ง: ชุดทดสอบใหม่ยังไม่ผ่านลองซ้ำ 10 เครื่องส่งตรวจเต็มไม่ได้ แถวใหม่ในทะเบียนบั๊กต้องมีหลักฐานต้นเหตุ รอบ 315 กฎเหล็กข้อ 41 ตกแล้วแก้แค่ตัวทดสอบใช้ผลเดิมของด่านที่ไม่มีอะไรเปลี่ยน แตะเกมแล้วตรวจครบ (33 ข้อ ไม่เปิดเกม r289/t_lock289.js)', ['tools/tests-r209/r289/t_lock289.js'], o => /ผ่าน 33 ไม่ผ่าน 0/.test(o), 120, {}],
   ['รอบ 293 ผู้แก้ยอดของเซิร์ฟเวอร์ (ค่าตั้งต้นคิดและจดอย่างเดียว): เล่นปกติ 3,000 ครั้งไม่มีใครถูกแก้ โกงสุ่ม 23 แบบ ยอดหลังแก้เท่าของคนเล่นซื่อสัตย์ที่ทำเหมือนกันทุกครั้ง กติกาผิดยกเลิกและคืนให้เอง ส่งซ้ำไม่แก้ซ้ำ ยอดไม่พอไม่ติดลบ ถอนคืนได้ (95 ข้อ ไม่เปิดเกม t_settle293.js)', ['--no-warnings', 'server/test/t_settle293.js'], o => /ผ่าน 95 ไม่ผ่าน 0/.test(o), 180, {}],
   ['รอบ 293 คำสั่งแก้ยอดถึงเกมจริง และเครื่องที่หยุดเกมไว้ไม่โหลดหน้าใหม่เองแล้วแย่งเกมจากเครื่องที่กำลังเล่นตอนมีอัปเดต และจำนวนของใช้ร้านหยกที่เซิร์ฟเวอร์เป็นคนบอก (รอบ 314) ทั้งสองเครื่อง (25 ข้อ คอมพิวเตอร์ 1 โทรศัพท์ 1 r293/t_srv293.js)', ['--no-warnings', 'tools/tests-r209/r293/t_srv293.js', 'index.html'], o => /ผ่าน 25 ไม่ผ่าน 0/.test(o), 600, { IPO_PRIV: '1', IPO_TH: '1' }],
   ['รอบ 297 เสียงการต่อสู้แบบผู้เล่นจริง ฟังที่ลำโพงของเกม: อสูรในโลกจริงเดินเข้ามาตี อสูรทั้ง 188 ชนิดตีทีละตัวมีเสียงกระทบถูกชนิดและเสียงธาตุครบ ดังพอทั้งลำโพงใหญ่และโทรศัพท์ ศาสตรา 13 แบบ เพศ เกราะปราณ คนรอบตัวได้ยินเหมือนกัน ผู้เล่นตีกันและตีโดนเกราะปราณ แกล้งทำพัง 6 แบบ ฟ้อง ซ่อม เงียบ (38 ข้อ คอมพิวเตอร์ 1 โทรศัพท์ 1 r297/t_fight297.js)', ['--no-warnings', 'tools/tests-r209/r297/t_fight297.js', 'index.html'], o => /ผ่าน 38 ไม่ผ่าน 0/.test(o), 720, { IPO_TH: '1' }],
@@ -150,9 +151,16 @@ const TIMES = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirna
 const shaOf = () => { try { return cp.execSync('git rev-parse HEAD', { cwd: REPO, stdio: 'pipe' }).toString().trim(); } catch (e) { return ''; } };
 const die = m => { console.log('ไม่ผ่าน: ' + m); process.exit(1); };
 let pick = STEPS.map((s, i) => i), part = 0, parts = 0, partial = '';
+// รอบ 315 กฎเหล็กข้อ 41: ลายนิ้วของทุกด่าน และผลเดิมที่ยังใช้ได้ ทุกเครื่องคิดเองแล้วได้เท่ากัน จึงแบ่งงานตรงกัน อ่านผลเดิมไม่ได้ = เครื่องนี้หยุด ผลไม่ครบ ลงเว็บไม่ได้
+const SAME = require('./gate-same'), gitQ = a => { try { return cp.execFileSync('git', a, { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000, maxBuffer: 256 * 1024 * 1024 }); } catch (e) { return null; } };
+const printsNow = () => SAME.prints({ steps: STEPS, keys: KEYS, tree: SAME.treeOf('HEAD', gitQ), text: f => { try { return fs.readFileSync(path.join(REPO, f), 'utf8'); } catch (e) { return ''; } } }), usable = (sha, hs) => { const R = SAME.rows(sha, gitQ); return R ? SAME.reuse({ keys: KEYS, hs, rows: R }) : null; };
+let HS = [], old = new Map(), from = '';
+if (ARGV.includes('--plan')) { const s = argOf('--plan'), r = /^[0-9a-f]{40}$/.test(s) ? usable(s, printsNow()) : null; console.log(JSON.stringify(r ? { use: r.use.size, run: STEPS.length - 1 - r.use.size, same: r.same.map(i => KEYS[i]) } : null)); process.exit(0); }
 if (ARGV.includes('--part')) {
   const m = /^(\d{1,2})\/(\d{1,2})$/.exec(argOf('--part')); if (!m || +m[1] < 1 || +m[1] > +m[2]) die('--part ต้องเป็นรูป 3/10');
-  part = +m[1]; parts = +m[2]; pick = GP.split(STEPS, parts, TIMES)[part - 1].ix; partial = 'ส่วนที่ ' + part + ' จาก ' + parts;
+  part = +m[1]; parts = +m[2]; HS = printsNow(); from = (/^gate\/[0-9a-f]{12}\/([0-9a-f]{40})$/.exec(argOf('--from') || '') || [])[1] || '';
+  if (from) { gitQ(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/gate-results:refs/remotes/origin/gate-results']); const r = usable(from, HS); if (!r) die('อ่านผลของงานเดิม ' + from.slice(0, 7) + ' ไม่ได้'); old = r.use; if (part === 1 && !LISTING) console.log('ใช้ผลเดิมของงาน ' + from.slice(0, 7) + ' ' + old.size + ' ด่าน (ไม่มีอะไรที่ด่านนั้นอ่านเปลี่ยน)'); }
+  pick = GP.split(STEPS, parts, TIMES, old)[part - 1].ix; partial = 'ส่วนที่ ' + part + ' จาก ' + parts;
 } else if (ARGV.includes('--only')) {
   const w = argOf('--only').split(',').filter(Boolean); pick = pick.filter(i => w.some(x => KEYS[i].includes(x))); if (!w.length || !pick.length) die('--only ไม่ตรงกับด่านไหน'); partial = 'เฉพาะที่เลือก';
 }
@@ -182,7 +190,8 @@ if (ARGV.includes('--sum')) {
   R.fails.forEach(f => console.log('ไม่ผ่าน ' + f.name + ' (' + f.why + ')' + (f.lines && f.lines.length ? '\n' + f.lines.map(l => '     ' + l).join('\n') : '')));
   console.log(R.ok ? '\nผ่านทุกด่าน (' + STEPS.length + ' ด่าน จาก ' + n + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง' : '\nไม่ผ่าน ' + R.fails.length + ' เรื่อง ห้ามลงเว็บ'); process.exit(R.ok ? 0 : 1);
 }
-const T0 = Date.now(), RES = pick.map(runStep), bad = RES.filter(r => !r.ok).length;
+const T0 = Date.now(), RES = pick.map(i => Object.assign(runStep(i), HS[i] ? { h: HS[i], t: Date.now() } : {})), bad = RES.filter(r => !r.ok).length;
+if (part === 1) for (const [i, r] of old) RES.push(Object.assign({}, r, { k: KEYS[i], h: HS[i], from: r.from || from.slice(0, 12) })); // เครื่องแรกส่งผลเดิมไปด้วย ตัวรวมจึงยังนับครบทุกด่านแบบเดิม
 if (argOf('--json')) fs.writeFileSync(argOf('--json'), JSON.stringify({ part, n: parts, sha: shaOf(), node: nodeV, wall: Math.round((Date.now() - T0) / 1000), steps: RES }));
 if (partial) console.log('\n' + partial + ' ผ่าน ' + (RES.length - bad) + ' ไม่ผ่าน ' + bad + ' ด่าน (ยังไม่ใช่ผลของทั้งชุด ใช้ตัดสินลงเว็บไม่ได้)');
 else console.log(bad ? '\nไม่ผ่าน ' + bad + ' ด่าน ห้ามลงเว็บ' : '\nผ่านทุกด่าน (' + STEPS.length + ' ด่าน) ลงเว็บได้เมื่อผู้บงการสั่ง');
