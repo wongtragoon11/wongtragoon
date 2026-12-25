@@ -10,12 +10,13 @@
   "server/src/watch.js",
   "server/test/t_bosshp329.js",
   "server/test/t_mobpow321.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r304/m_site304.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "tools/tests-r209/r329/t_boss329.js",
-  "tools/gate.js"
+  "tools/tests-r209/r329/t_boss329.js"
  ],
- "t": 1798227909868,
+ "t": 1798228047905,
  "branch": "round329",
- "sha": "2ea4ffef964a"
+ "sha": "f969fb538fea"
 }
