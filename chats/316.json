@@ -1,14 +1,14 @@
 {
  "r": "316",
- "doing": "ทางเข้าดูแลเครื่องเซิร์ฟเวอร์ (แตะ .github/workflows ทุกไฟล์ที่เข้าเครื่องจริง server/deploy install.sh keeper.sh drill309.js) กฎใหม่ในแกนกลาง (CLAUDE.md world-class.tsv worldclass.js) และให้เซิร์ฟเวอร์ตรวจชื่อผู้ส่งกับรางวัลบอสประจำวัน (ไฟล์ใหม่ใน server/src) ไม่แตะงานของ 314 315",
- "state": "done",
+ "doing": "316 ต่อ: ปิดผนึกไฟล์สำรองด้วยกุญแจจากความลับสองตัว (แตะ .github/workflows backup*.yml migrate*.yml firebase-writes-open.yml server/deploy backup*.sh migrate-live.sh rehearse-migrate.sh door-key.js tools/backup.sh) กับ names.js B316-13 ไม่แตะหน้าเกม",
+ "state": "on",
  "files": [
   "FILE_MAP.md",
   "server/src/names.js",
   "server/test/t_names316.js",
   "tools/gate.js"
  ],
- "t": 1798193502415,
+ "t": 1798193952274,
  "branch": "round316",
  "sha": "bb43211beefb"
 }
