@@ -111,7 +111,7 @@ const HIT = /^r_hit_(leather|punch|crush|slash|pierce|clash|block|wood|nip|bite|
 
   /* ฉ ข่าวและคู่มือ เปิดด้วยปุ่มจริงแล้วอ่านครบ */
   await A.play(); await A.focus(); await A.press('F5', 900); let s = await A.st(); await A.press('enter', 900); s = await A.st(); const s0 = s, iN = (s.items || []).findIndex(t => /เสียงการต่อสู้ใหม่ อสูรแต่ละแบบตีไม่เหมือนกัน/.test(t)); let rd = []; if (iN >= 0) { for (let i = s.i; i < iN; i++) await A.press('down', 70); await A.press('enter', 700); rd = (await A.st()).items || [] }
-  T('ฉ1 ข่าว F5 ของรอบนี้อยู่ในกลุ่มใหม่สุด (ท้ายรายการ) เปิดแล้วอ่านรายละเอียดได้ครบทุกข้อ', iN >= (s0.items || []).length - 14 && iN > 200 && rd.length >= 7 && rd.some(t => /หนักแน่นและชัดกว่าเดิม/.test(t)) && rd.some(t => /น้ำ ทอง ไม้/.test(t)), [iN, rd]); await A.press('esc', 250); await A.press('esc', 250); await A.play();
+  const iO = (s0.items || []).findIndex(t => /ร้านหยกมีของใหม่ทั้งสองโลก/.test(t)); /* ข่าวรอบ 294 เก่ากว่า เทียบกับข่าวเพื่อนบ้าน ไม่นับจากท้ายรายการ เพราะข่าวใหม่เพิ่มทุกรอบ (B326-06) */ T('ฉ1 ข่าว F5 ของรอบนี้อยู่หลังข่าวรอบที่เก่ากว่า เปิดแล้วอ่านรายละเอียดได้ครบทุกข้อ', iO > 0 && iN > iO && iN > 200 && rd.length >= 7 && rd.some(t => /หนักแน่นและชัดกว่าเดิม/.test(t)) && rd.some(t => /น้ำ ทอง ไม้/.test(t)), [iO, iN, rd]); await A.press('esc', 250); await A.press('esc', 250); await A.play();
   const gd = await A.ev("(()=>{if(!window.__GOPEN||!window.__GOPEN.r297)return [];window.__GOPEN.r297();const L=mn&&mn.items?mn.items.map(x=>x.t):[];mode='play';mn=null;return L})()"); T('ฉ2 คู่มือของรอบนี้เปิดได้ ทุกข้อสั้นพอฟัง', gd.length >= 7 && gd.every(t => t.length <= 120), gd.map(t => t.length + ' ' + t.slice(0, 40)));
 
   /* ช เล่นปกติถึงตรงนี้ ตัวตรวจเงียบ คอนโซลสะอาด */
