@@ -175,3 +175,6 @@ try{(()=>{
 
 // รอบ 268: เพลงในรถ ต้องโหลดหลังระบบรถ
 //#include [game 002747] src/modern/systems/radioSystem.js
+
+// รอบ 323: คลังเพลงและคลิปในรถ ต้องโหลดหลังเพลงในรถ
+//#include [game 002748] src/modern/systems/clipLibSystem.js

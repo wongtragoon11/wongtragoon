@@ -4,7 +4,7 @@
 const ID = { y: /^[A-Za-z0-9_-]{11}$/, t: /^\d{15,22}$/ }, KEY = /^(?:y[A-Za-z0-9_-]{11}|t\d{15,22})$/, DAY = 86400000;
 // หมวดทั้งหมด เรียงตามลำดับที่ขึ้นเมนู รหัสห้ามเปลี่ยน (เครื่องผู้เล่นจำตำแหน่งที่ฟังค้างไว้ด้วยรหัส)
 const CATS = [['hit', 'ฮิตตอนนี้'], ['new', 'ที่ผู้เล่นเพิ่งเจอ'], ['top', 'เปิดบ่อยในเกม'], ['lt', 'ลูกทุ่ง หมอลำ'], ['str', 'เพลงไทยสตริง'], ['rock', 'ร็อกไทย'], ['tho', 'เพลงไทยเก่า'], ['life', 'เพื่อชีวิต'], ['dance', 'แดนซ์ รถแห่'], ['rap', 'แรปไทย'], ['inter', 'เพลงสากล'], ['olds', 'สากลยุคเก่า'], ['kpop', 'เพลงเกาหลี'], ['jp', 'เพลงญี่ปุ่น'], ['cn', 'เพลงจีน'], ['mix', 'รวมเพลงยาว'], ['fun', 'ตลก'], ['gh', 'เรื่องผี'], ['talk', 'เล่าเรื่อง'], ['sh', 'คลิปสั้น'], ['tt', 'TikTok']];
-const CNAME = Object.fromEntries(CATS), LIVE = new Set(['hit', 'new', 'top']); // LIVE หมวดที่เซิร์ฟเวอร์จัดเอง ไม่มีในรายการตั้งต้น
+const CNAME = Object.assign(Object.create(null), Object.fromEntries(CATS)), LIVE = new Set(['hit', 'new', 'top']); // LIVE หมวดที่เซิร์ฟเวอร์จัดเอง ไม่มีในรายการตั้งต้น
 const sec = d => { const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ''); return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0; };
 // ข้อความจากนอกเกม ทำให้พูดและเก็บได้ปลอดภัยก่อนเสมอ (กติกาเดียวกับ clean ของ radioSystem.js)
 const safe = (t, n) => String(t === null || t === undefined ? '' : t).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, ' ').replace(/undefined/g, 'Undefined').replace(/NaN/g, 'Nan').replace(/\[object/g, '(object').replace(/\bnull\b/g, 'Null').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 90).trim();
@@ -16,8 +16,8 @@ const title = t => {
   s = s.replace(/[【】「」『』［］\[\]]/g, ' ').replace(/[|:~*_=+•·♪♫★☆]+/g, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s\-–—,./]+|[\s\-–—,/]+$/g, '').trim();
   if ((s.match(/[\p{L}\p{N}]/gu) || []).length < 2) s = a.replace(/[#|_【】「」『』\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(); return safe(s, 90);
 };
-// รูปสำหรับค้น: ตัวเล็ก ไม่มีวรรค ไม่มีเครื่องหมาย และไม่มีวรรณยุกต์กับการันต์ พิมพ์ผิดวรรณยุกต์ก็ยังเจอ
-const bare = t => String(t || '').normalize('NFC').toLowerCase().replace(/[\u0E47-\u0E4E]/g, '').replace(/\u0E4D\u0E32/g, '\u0E33').replace(/[^\p{L}\p{N}\p{M}]+/gu, '');
+// รูปสำหรับค้น: ตัวเล็ก ไม่มีวรรค ไม่มีเครื่องหมาย และไม่มีวรรณยุกต์กับการันต์ พิมพ์ผิดวรรณยุกต์ก็ยังเจอ  สระอำที่พิมพ์เป็นสองตัว สระแอที่พิมพ์เป็นเอสองตัว และไม้ม้วนกับไม้มลาย ถือว่าตัวเดียวกัน
+const bare = t => String(t || '').normalize('NFC').toLowerCase().replace(/[\u0E47-\u0E4C\u0E4E]/g, '').replace(/\u0E4D\u0E32/g, '\u0E33').replace(/\u0E4D/g, '').replace(/\u0E40\u0E40/g, '\u0E41').replace(/\u0E43/g, '\u0E44').replace(/[^\p{L}\p{N}\p{M}]+/gu, '');
 const words = q => { const L = [], S = new Set(); for (const w of safe(q, 80).split(/[\s,./|\-–—()\[\]"'“”]+/)) { const b = bare(w); if (b.length >= 1 && !S.has(b)) { S.add(b); L.push(b); } } return L.slice(0, 8); };
 // คลิปที่เปิดในเกมได้จริง คืนเหตุที่ใช้ไม่ได้ ว่าง = ใช้ได้ (x คือรายละเอียดจากบริการข้อมูลของ YouTube)
 const unusable = x => {
