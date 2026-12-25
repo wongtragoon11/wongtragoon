@@ -190,14 +190,15 @@ class Money {
     const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1), td = Math.floor((now + TZ) / DAY), val = (x, ...a) => (typeof x === 'function' ? x(...a) : x); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = 0;
     const cnt = (key, day, q) => { const c = (this.q.lim.get(uid, key, day) || { c: 0 }).c + q; if (q) this.q.setLim.run(uid, key, day, c); return c; }, q = o.wt ? Math.max(0, +o.wt(p, e.c, e.d) || 0) : e.c;
     if (o.cap !== undefined) { const m = val(o.cap, p, c => cnt('cap.' + c, td, 0) + cnt('cap.' + c, td - 1, 0)); if (m !== Infinity) no = this.full(e, cnt('cap.' + k + (o.ck ? '.' + o.ck(p) : ''), td, q), m, q, 'lim'); }
-    if (o.acc && !no) no = this.full(e, cnt('acc.' + k, 0, q), o.acc[0] + o.acc[1] * Math.max(0, now - ((S && S.first) || now)) / DAY, q, 'lim'); if (o.mob && !no) no = this.mobs(uid, k, e, o.mob(p), now);
+    if (o.acc && !no) no = this.full(e, cnt('acc.' + k, 0, q), o.acc[0] + o.acc[1] * Math.max(0, now - ((S && S.first) || now)) / DAY, q, 'lim'); if (o.mob && !no) no = this.mobs(uid, k, e, o.mob(p), now, p[0], S);
     if (o.back && !no) no = this.backOk(uid, o, p, e, now); if (o.pre && !no) no = this.preOk(uid, k, o.pre, now); if (o.once === undefined && o.max === undefined) return no; const max = o.max === undefined ? 1 : val(o.max, p); if (max === Infinity) return no;
     if (o.day !== undefined) { const v = p[o.day]; d = dayNo(v); if (Number.isFinite(d)) { if (Math.abs(d - td) > 1) return 'day'; } else { d = Math.floor(Number(v)); if (!(d > 0 && d < 1e9)) return 'par'; } }
     const n = o.add !== undefined ? Number(p[o.add]) || 1 : 1, c = cnt(k + (o.key === undefined ? '' : '.' + (typeof o.key === 'function' ? o.key(p) : p[o.key])), d, n); return no || this.full(e, c, max, n, o.once ? 'once' : 'lim');
   }
   // อสูรที่ล้มได้ในครึ่งชั่วโมง (เท่าเวลาเกิดใหม่ของบอส)  a = [รายการต่ออสูรหนึ่งตัว, ชื่อที่แยกนับ, เพดาน] มาจาก rules/limit-lib.js  นับในหน่วยความจำ ล่าถี่แค่ไหนก็ไม่เขียนดิสก์เพิ่ม เริ่มบริการใหม่นับใหม่
-  mobs(uid, k, e, a, now) {
-    const w = Math.floor(now / 1800000), q = e.c / a[0], key = k + '.' + a[1]; let u = this.mobW.get(uid); if (!u || u.w !== w) { if (this.mobW.size > 3000) this.mobW.clear(); this.mobW.set(uid, u = { w, c: {} }); } u.c[key] = (u.c[key] || 0) + q; return this.full(e, u.c[key], a[2], q, 'rate');
+  // รอบ 321: ยังไม่เกินเพดานจำนวน ถามผู้ตัดสินการล้มอสูรตามกำลังจริงต่อ (mobpow.js) ว่าบัญชีขั้นนี้ล้มอสูรตัวนี้ (mk) จำนวนนี้ได้ทันเวลาจริงไหม ไม่มีตัวนั้นหรือมันปิดอยู่ = เหมือนเดิมทุกอย่าง
+  mobs(uid, k, e, a, now, mk, S) {
+    const w = Math.floor(now / 1800000), q = e.c / a[0], key = k + '.' + a[1]; let u = this.mobW.get(uid); if (!u || u.w !== w) { if (this.mobW.size > 3000) this.mobW.clear(); this.mobW.set(uid, u = { w, c: {} }); } u.c[key] = (u.c[key] || 0) + q; const r = this.full(e, u.c[key], a[2], q, 'rate'), P = r ? null : this.srv && this.srv.S && this.srv.S.mobpow; return P ? P.see(this, uid, mk, q, S, u, e) : r;
   }
   // รายการที่เกิดได้เฉพาะหลังจ่ายเงินอีกรายการ (รอบ 298) a = [ข้อความที่รายการนั้นขึ้นต้น, ภายในกี่วินาที] จ่ายหนึ่งครั้งใช้ได้หนึ่งครั้ง เจอช่วงที่สมุดไม่ครบก่อน = ตัดสินไม่ได้ (half)
   preOk(uid, k, a, now) { let n = 1; for (const x of this.q.last.iterate(uid)) { if (now - x.t > a[1] * 1000) break; if (x.w.startsWith(a[0])) { if (--n <= 0) return ''; } else if (x.w.split(',')[0] === k) n++; else if (x.w === 'open' || /^(cut|gap|open|opn-|fork|sum)$/.test(x.r)) return 'half'; } return 'src'; }
