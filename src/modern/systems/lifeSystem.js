@@ -181,7 +181,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const i=flIx();L.sit={x:S.x,y:S.y,nap:false,t0:Date.now(),fl:1,w:'พื้น',st:i};try{walk=false;goal=null}catch(e){}L.flN=(L.flN||0)+1;
    try{const A9=AUS();if(A9){A9.fxi('mwzsit',(A9.ZSIT&&A9.ZSIT[A9.FSETS[i]])||1);if(A9.want9)A9.want9()}}catch(e){}mpA('mwfd'+i);return true}catch(e){L.err++;MW.er('life','นั่งพื้น',e);return false}};
  /* รอบ 261: ท่าของตัวละครที่ปุ่ม R บอก (ผู้บงการสั่ง 15:46 นั่งรถอยู่ห้ามบอกว่ายืนบนพื้น) คืน null = ยืนอยู่ ให้เกมบอกว่ายืนบนพื้นตามเดิม คืนข้อความว่าง = ที่อยู่บอกท่าแล้ว (รถไฟฟ้า รถไฟ เรือ รถตุ๊กตุ๊ก) */
- const postTxt=()=>{try{if(!MW.inMw)return null;const s=L.sit;
+ const postTxt=()=>{try{if(!MW.inMw){const C8=MW.sys.car;return C8&&C8.on&&C8.on()?'นั่งอยู่ในรถ':null}/* รอบ 324: ทุกโลก */const s=L.sit;
    if(s){if(s.fl)return 'นั่งอยู่บน'+flName();if(s.home)return (s.bed?'นอนอยู่บน':'นั่งอยู่บน')+(s.w||'ที่นั่ง');return s.nap?'งีบอยู่บนม้านั่ง':'นั่งอยู่บนม้านั่ง'}
    const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'นั่งอยู่ในรถ';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'ขี่รถมอเตอร์ไซค์อยู่';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่';
    if(pubRide())return '';return null}catch(e){L.err++;MW.er('life','ท่าของตัวละคร',e);return null}};
