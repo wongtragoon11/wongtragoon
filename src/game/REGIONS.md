@@ -129,7 +129,7 @@
 | 001170 | ui-manager.js | 595 | 21K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
 | 001180 | world-system.js | 275 | 4K | PATCH 11 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) เขตปลอดภัยหน้าประตูแผนที่ จุดมาถึงของวงเวทย์เค… / ARR9 ARR_IMM,ARR_HOME,EYE_IMM,EYE_HOME nearB9 EYC9,ARC9 |
 | 001190 | ui-manager.js | 758 | 1K | TIPS.push() NEWS.push() |
-| 001200 | audio-engine.js | 71 | 690K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
+| 001200 | audio-engine.js | 71 | 700K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
 | 001210 | security-guard.js | 182 | 3K | PATCH 15 (เพิ่มต่อท้าย) ปลดล็อกเมนู GM ด้วยรหัสลับ (เก็บเฉพาะค่า Hash) + ปรับบาลานซ์ / MED_HOURS medBase GM_SALT,GM_HASH,GMK gmHash gmBtn |
 | 001220 | ui-manager.js | 771 | 1K | TIPS.push() NEWS.push() renderMob() |
 | 001230 | item-economy-system.js | 493 | 5K | PATCH 17 (เพิ่มต่อท้าย) เช็กอินรายวัน วงล้อโชคชะตา ใจยุทธ์ |
@@ -282,13 +282,14 @@
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 214K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 215K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 92K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
+| 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
 | 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 110K | ดึงไฟล์ src/modern/systems/radioSystem.js |
