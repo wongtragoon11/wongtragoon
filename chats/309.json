@@ -6,6 +6,8 @@
   ".github/workflows/deploy-thai.yml",
   ".github/workflows/drill.yml",
   "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
   "server/deploy/hangwhy.js",
   "server/deploy/install.sh",
   "server/deploy/ipo-keeper-wake.path",
@@ -32,11 +34,9 @@
   "tools/gate-cloud.js",
   "tools/gate.js",
   "tools/precheck.js",
-  "tools/tests-r209/r279/t_board279.js",
-  "FILE_MAP.md",
-  "server/README.md"
+  "tools/tests-r209/r279/t_board279.js"
  ],
- "t": 1798159590161,
+ "t": 1798160438632,
  "branch": "round309",
- "sha": "915df58ae488"
+ "sha": "ac92885a3b39"
 }
