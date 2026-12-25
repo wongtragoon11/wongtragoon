@@ -14,6 +14,7 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "src/modern/core/engine.js",
+  "src/modern/systems/carSystem.js",
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/build/extract205.js",
@@ -27,9 +28,10 @@
   "tools/tests-r209/r222/t222j.js",
   "tools/tests-r209/r294/t_boot294.js",
   "tools/tests-r209/r319/t_vox319.js",
+  "tools/tests-r209/r324/t_car324.js",
   "tools/tests-r209/r328/m_entry328.js"
  ],
- "t": 1798232037011,
+ "t": 1798232093350,
  "branch": "round328",
- "sha": "744f60528f03"
+ "sha": "69ab6dcbaf84"
 }
