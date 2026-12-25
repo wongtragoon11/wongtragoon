@@ -2,8 +2,15 @@
  "r": "323",
  "doing": "ด่วน ลำดับถัดไปต่อจาก 312 (ผู้บงการสั่ง 25 ธ.ค. 18:23): TikTok กับคลังเพลงคลิปในรถ งานรวม 322 และ 323 ขึ้นเว็บครั้งเดียว ผมเขียนคลังฝั่งเซิร์ฟเวอร์ ตัวค้น และรายการเพลง",
  "state": "done",
- "files": [],
- "t": 1798213918334,
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "tools/board.js",
+  "tools/gate-cloud.js",
+  "tools/gate.js",
+  "tools/tests-r209/r279/t_board279.js"
+ ],
+ "t": 1798214917085,
  "branch": "HEAD",
  "sha": "ddfbe296d02d"
 }
