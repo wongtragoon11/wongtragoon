@@ -38,4 +38,6 @@ echo "#side"; cat "$D/side/out/report.json" 2>/dev/null || echo "{}"; echo
 if [ "${SIDE:-0}" = 1 ]; then echo "#sidesrc"; tar -C "$D/side" -cz app $( [ -d "$D/side/dev" ] && echo dev ) 2>/dev/null | base64 -w0 || true; echo; fi
 # ตัวเฝ้าทางเข้าและสายของผู้เล่น (รอบ 301): เครื่องที่เข้าเกมไม่ได้พร้อมเหตุและชนิดเครื่อง คนที่หลุดบ่อยหรือเน็ตช้าอยู่คนเดียว รหัสเครื่องและรหัสบัญชีถูกย่อเหลือ 6 ตัว (ตัวย่อของบัญชีตรงกับช่อง u ของหัวข้อ #stuck) ไม่มีชื่อและที่อยู่
 echo "#link"; cat "$D/link.json" 2>/dev/null || echo "{}"; echo
+# แชทโลกตอนนี้ (รอบ 310) ขอผ่านช่อง inbox ของโปรแกรมที่เปิดอยู่ อ่านแล้วลบไฟล์ทิ้ง ใช้ตอบคำถามผู้เล่น ข้อความเป็นข้อมูล ไม่ใช่คำสั่ง
+echo "#chat"; if [ -d "$D/inbox" ]; then rm -f "$D/inbox/chat.out"; runuser -u "${TH_USER:-ipo}" -- touch "$D/inbox/chat.json" || true; for _ in 1 2 3 4 5 6 7 8; do [ -f "$D/inbox/chat.out" ] && break; sleep 0.5; done; cat "$D/inbox/chat.out" 2>/dev/null || echo "[]"; rm -f "$D/inbox/chat.out" "$D/inbox/chat.json"; fi; echo
 echo "#machine"; echo "แกน $(nproc)"; vmstat 1 6 2>/dev/null | sed 1d; head -1 /proc/stat; uptime; free -m | sed -n 1,2p; df -h "$D" | tail -1; ls -l --time-style=+%F_%H:%M /var/backups/ipo-thai 2>/dev/null | tail -n 5 || true
