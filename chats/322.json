@@ -2,8 +2,24 @@
  "r": "322",
  "doing": "ตัวเล่น TikTok หน้า TikTok ในโทรศัพท์ และเสียงรถไฟฟ้า ประตูร้าน ไฟเลี้ยว ที่ผู้บงการเลือกแล้ว ต่อจากรอบ 323",
  "state": "on",
- "files": [],
- "t": 1798213641275,
+ "files": [
+  "CLAUDE.md",
+  "src/game/sect-npc-system.js",
+  "src/game/ui-manager.js",
+  "src/game/update-why.txt",
+  "src/modern/core/engine.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/lifeSystem.js",
+  "src/modern/systems/radioSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r268/t_radio268.js",
+  "tools/tests-r209/r269/t_out269.js",
+  "tools/tests-r209/r294/t_boot294.js",
+  "tools/tests-r209/r324/t_car324.js",
+  "tools/tests-r209/r262/t_r262.js"
+ ],
+ "t": 1798213813920,
  "branch": "HEAD",
- "sha": "ddfbe296d02d"
+ "sha": "81f4ab3654cf"
 }
