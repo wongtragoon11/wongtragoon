@@ -11,9 +11,10 @@
   "server/src/watch.js",
   "tools/fight-tables.js",
   "tools/gate.js",
-  "tools/precheck.js"
+  "tools/precheck.js",
+  "tools/testwords.js"
  ],
- "t": 1798198195106,
+ "t": 1798198252452,
  "branch": "round321",
  "sha": "38d45af1c9eb"
 }
