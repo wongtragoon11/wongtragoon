@@ -262,7 +262,7 @@
 | 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 14K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 22K | ดึงไฟล์ src/modern/core/stateManager.js |
-| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 66K | ดึงไฟล์ src/modern/systems/worldSystem.js |
+| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 67K | ดึงไฟล์ src/modern/systems/worldSystem.js |
 | 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
 | 002560 | src/modern/systems/characterSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/characterSystem.js |
@@ -282,7 +282,7 @@
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 203K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 209K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 92K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
@@ -291,7 +291,7 @@
 | 002740 | modern-world.js | 165 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
-| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 94K | ดึงไฟล์ src/modern/systems/radioSystem.js |
+| 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 95K | ดึงไฟล์ src/modern/systems/radioSystem.js |
 | 002748 | src/modern/systems/clipLibSystem.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/systems/clipLibSystem.js |
 | 002750 | audio-engine.js | 4301 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 | 002760 | combat-system.js | 1780 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
