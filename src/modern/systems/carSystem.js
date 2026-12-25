@@ -68,6 +68,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PSRC=['ราคาตั้งจากราคาเช่าจริงในกรุงเทพฯ ปี 2569 แล้วลดตามสัดส่วน','รถสปอร์ตและรถบัสเล็กหาราคาจริงไม่พบ เกมตั้งเอง','น้ำมันตามราคาหน้าปั๊ม 3 ถึง 11 ธันวาคม 2569'];
  const RULE=['1 วันคือ 24 ชั่วโมงจริง นับจากจ่ายเงิน','เช่าได้ทีละคัน ต่อได้ครั้งละ 1 วัน รวมไม่เกิน '+MAXD+' วัน','ต่อสัญญาในโทรศัพท์ กด C','น้ำมันเต็มถัง ตอนคืนไม่ต้องเติม','คืนรถในลานของร้าน ไม่คืนเงินที่เหลือ','หมดเวลาเช่า ร้านรับรถคืนเอง เตือนก่อน 1 ชั่วโมง 10 นาที และ 1 นาที','ไม่มีค่ามัดจำ รถเบรกเอง ไม่ชนใคร'];
  const HOW=['ยืนข้างรถ กด Enter ขึ้นรถ','กด 3 สตาร์ทหรือดับเครื่อง','กด 1 เกียร์ขึ้น กด 2 เกียร์ลง','ลูกศรขึ้นเหยียบคันเร่ง ลูกศรลงเบรก','ลูกศรซ้ายขวาเลี้ยว ตอนวิ่งเร็วคือเปลี่ยนเลน','Shift ลูกศรซ้ายขวา เปลี่ยนเลน','กด 4 แตร กด 5 กระจก กด 6 หน้าปัด','กด 8 ผู้โดยสารและล็อกประตู','กด 9 เพลงในรถ','Enter ในรถ ดับเครื่องแล้วลง Esc ลงโดยเครื่องยังติด','กด M เลือกที่หมายแล้วกด Shift N รถขับไปเอง'];
+ /* รอบ 312 ป้ายทะเบียนจากร้านหยก: ของเราอ่านจาก HOOK.jg ของคนอื่นมากับช่อง tt ของแถวรถ ตรวจตัวอักษรซ้ำก่อนพูดเสมอ */
+ const plateN=p=>p?' ทะเบียน '+p:'',plateIn=t=>{try{return t&&HOOK.jg&&HOOK.jg.plateOk(t)?t:''}catch(e){return ''}},plateMe=()=>{try{return HOOK.jg?HOOK.jg.plate():''}catch(e){return ''}};
  const SN=T=>String(T&&T.n||'รถ').split(' ')[0];/* รอบ 266: ชื่อสั้นของรถ เช่น รถเก๋งเล็ก รถกระบะ ชื่อเต็มอยู่ใน รายละเอียดรถ */
  /* ---------- สถานะ ---------- */
  const C={has:0,t:0,on:0,eng:0,g:0,h:0,x:0,y:0,tr:[],v:0,acc:0,th:0,br:0,aeb:0,rpm:0,f:0,k:0,e:0,win:0,wp:0,wT:0,wF:0,stU:0,busyU:0,auto:0,path:null,pi:0,goal:null,w0:0,
@@ -177,7 +179,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    for(const c of b){const V=Gv(c[0],c[1]),p=V&&V.loc(c[0],c[1]);if(p&&V.tileL(p[0],p[1])===T9.SIDE)return 'รถขวางทางเท้า'}return ''}catch(e){bad('ตรวจที่จอด',e);return ''}};
  const inLot=()=>{try{const b=body();return !b.length||lotHas(b)}catch(e){return false}};/* รอบ 246: ลานของร้านเช่ารถทุกสาขา (ไม่มีรถ = จริง แบบเดิม) */
  /* ---------- จุดของรถในแผนที่ (เมนู M และ Tab หารถเจอ กด Enter ข้างรถขึ้นรถ) ---------- */
- const ptName=()=>'รถเช่าของคุณ '+SN(TY())+' (กด Enter)';
+ const ptName=()=>'รถเช่าของคุณ '+SN(TY())+plateN(plateMe())+' (กด Enter)';
  const ptSync=()=>{let f=0;try{const want9=ptWant();const i=Array.isArray(W)?W.indexOf(C.ptw):-1;
    if(!want9){if(i>=0){W.splice(i,1);f++}return f}
    const dc=doorCell()||[C.x,C.y];if(!C.ptw)C.ptw={z:'mw1',n:'',x:0,y:0,mw:1,npc:'mwrcv',fk:1,obj:1,crv:1};const w=C.ptw;{const zz=MW.inMw?((MW.zone(dc[0],dc[1])||MW.zone(C.x,C.y)||{}).id||'mw1'):((OWQ(dc[0],dc[1])||OWQ(C.x,C.y)||{}).id||''),m9=MW.inMw?1:0;if(w.z!==zz){w.z=zz;f++}if(w.mw!==m9){w.mw=m9;f++}}/* รอบ 230: นอกโลกปัจจุบัน จุดรถอยู่ในเขตของเกมหลัก กด Enter M Tab เจอรถ */
@@ -202,15 +204,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const RE9=/^c1\|([0-8])\|([012])\|(\d{1,11})\|(\d{0,6})\|(\d{0,6})\|([0246]?)\|((?:[0-7][0246]){0,12})$/;
  const dec=(u,v,now)=>{try{if(!v||typeof v!=='object'||typeof v.m!=='string'||typeof v.n!=='string'||typeof v.t!=='number'||!Number.isFinite(v.t))return null;const m=RE9.exec(v.m);if(!m)return null;
    const t=+m[1],s=+m[2],e=+m[3]*1000,T=CT[t];if(!T||!(e>now)||e>now+(MAXD+2)*DAY||v.t>now+120000)return null;/* หมดสัญญาแล้ว หรือเวลาเกินจริง ไม่นับ */
-   const n=String(v.n).replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน',o={u,n,t,s,e,rt:v.t,x:0,y:0,h:0,tr:[],cells:[],door:null,lk:0,ej:0};
-   {const q=typeof v.tt==='string'?TTRE.exec(v.tt):null;if(q){o.lk=+q[1];o.ej=+q[2]}}/* รอบ 224: ช่อง tt ล็อกประตูและครั้งที่เชิญผู้โดยสารลง ไม่มีช่องนี้ (เครื่องรุ่นเก่า) = ไม่ล็อก ครั้งที่ 0 */if(s===2)return m[4]===''&&m[5]===''&&m[6]===''&&m[7]===''?o:null;
+   const n=String(v.n).replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน',o={u,n,t,s,e,rt:v.t,x:0,y:0,h:0,tr:[],cells:[],door:null,lk:0,ej:0,pn:''};
+   {const q=typeof v.tt==='string'?TTRE.exec(v.tt):null;if(q){o.lk=+q[1];o.ej=+q[2];o.pn=plateIn(q[3])}}/* รอบ 224: ช่อง tt ล็อกประตูและครั้งที่เชิญผู้โดยสารลง ไม่มีช่องนี้ (เครื่องรุ่นเก่า) = ไม่ล็อก ครั้งที่ 0 */if(s===2)return m[4]===''&&m[5]===''&&m[6]===''&&m[7]===''?o:null;
    if(m[4]===''||m[5]===''||m[6]==='')return null;const x=+m[4],y=+m[5],h=+m[6];const ow9=!Wl(x,y);if(ow9&&!OWQ(x,y))return null;/* รอบ 230: รถของคนอื่นที่จอดนอกโลกปัจจุบัน */
    const tr=[[x,y,h]],q=m[7];for(let i=0;i<q.length;i+=2){const d=+q[i],p=tr[tr.length-1];tr.push([p[0]+DXF[d],p[1]+DYF[d],+q[i+1]])}
    const cs=bodyOf(x,y,h,tr,T);if(!cs.length||!cs.every(c=>ow9?!!OWQ(c[0],c[1])&&!owSol(c[0],c[1]):carOk(c[0],c[1])))return null;/* รอบ 230: นอกโลกปัจจุบันใช้กฎช่องของเกมหลัก ในโลกปัจจุบันตรวจทางรถเหมือนเดิม *//* ตัวรถต้องอยู่บนทางรถทุกช่อง ข้อมูลเสียหรือจงใจขวางทางเท้า ไม่นับ */
    o.x=x;o.y=y;o.h=h;o.tr=tr;o.cells=cs;o.door=doorOf(x,y,h,T,cs);return o}catch(e){RN.err++;return null}};
  const liveMap=()=>{const m=new Map();try{const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[],n0=sNow();(L||[]).forEach(q=>{try{if(!q||!Number.isFinite(q.x)||!Number.isFinite(q.y))return;if(Number.isFinite(q.t)&&q.t<n0-15000)return;const u=String(q.id||'').split('~')[0];if(u9(u)&&MW.zone(q.x,q.y))m.set(u,[Math.round(q.x),Math.round(q.y)])}catch(e){}})}catch(e){}return m};
  const remName=o=>SN(CT[o.t])+' ของ '+o.n+(o.s===2?' กำลังวิ่งอยู่':o.s===1?' จอดอยู่ เจ้าของนั่งในรถ':' จอดอยู่');
- const ptsSync=()=>{let f=0;try{const keep=new Set();if(MW.inMw)RN.cars.forEach((o,u)=>{const p=o.s===2?[o.x,o.y]:(o.door||[o.x,o.y]),nm=remName(o);if((p[0]||p[1])&&!Wl(p[0],p[1]))return;/* รอบ 230: รถที่อยู่โลกอื่นไม่มีจุดในโลกปัจจุบัน */let w=RN.pts.get(u);
+ const ptsSync=()=>{let f=0;try{const keep=new Set();if(MW.inMw)RN.cars.forEach((o,u)=>{const p=o.s===2?[o.x,o.y]:(o.door||[o.x,o.y]),nm=remName(o)+plateN(o.pn);if((p[0]||p[1])&&!Wl(p[0],p[1]))return;/* รอบ 230: รถที่อยู่โลกอื่นไม่มีจุดในโลกปัจจุบัน */let w=RN.pts.get(u);
      const zz=(MW.zone(p[0],p[1])||{}).id||'mw1';/* รอบ 246: เขตที่รถคันนั้นอยู่ */if(!w){w={z:zz,n:nm,x:p[0],y:p[1],mw:1,npc:'mwrco',fk:1,obj:1,crv:1,rco:u};RN.pts.set(u,w);f++}if(w.x!==p[0]||w.y!==p[1]||w.n!==nm||w.z!==zz){w.x=p[0];w.y=p[1];w.n=nm;w.z=zz;f++}keep.add(u);if(W.indexOf(w)<0){W.push(w);f++}});
    RN.pts.forEach((w,u)=>{if(keep.has(u))return;const i=W.indexOf(w);if(i>=0){W.splice(i,1);f++}RN.pts.delete(u)})}catch(e){bad('จุดรถของผู้เล่นคนอื่น',e)}maskSync();return f};
  const remBuild=()=>{try{const now=sNow(),lv=liveAll(),me=myId(),cars=new Map(),cell=new Map(),L=[];/* รอบ 224: ตำแหน่งคนขับรถที่กำลังวิ่งใช้รายการออนไลน์ 75 วินาที (คนที่จอดนิ่งส่งตำแหน่งทุก 15 วินาที เดิมตัดที่ 15 วินาทีรถหายแวบ ผู้โดยสารหลุดจากรถ) */
@@ -374,7 +376,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(d>0){if(g>=4){tell('เกียร์ 4 สูงสุดแล้ว เร็วสุด '+T.V[3]+' กิโลเมตรต่อชั่วโมง',1);return}if(g<0){if(C.v>.3){tell('รถยังถอยอยู่ หยุดก่อนจึงเปลี่ยนเกียร์',1);return}g=0}else g++}
   else{if(g<0){tell('อยู่เกียร์ถอยหลังแล้ว',1);return}if(g===0){if(C.v>.6){tell('หยุดรถก่อนเข้าเกียร์ถอยหลัง',1);return}g=-1}else{g--;if(g>0&&C.v*KMH>T.V[g-1]+1){tell('เร็วเกินไป '+GN(g)+'ได้ไม่เกิน '+T.V[g-1],1);return}}}
   C.auto=0;C.path=null;if(g===0||(g<0)!==(C.g<0))C.th=0;C.g=g;tell(GN(g)+(g>0?' เร็วสุด '+T.V[g-1]+' กิโลเมตรต่อชั่วโมง':g<0?' ถอยได้ไม่เกิน '+T.R+' กิโลเมตรต่อชั่วโมง':''),1)};
- const horn=()=>{if(!C.has||!C.on)return;const T=TY();pl(T.hn,.85);mp(T.hp);C.hornN++};
+ const horn=()=>{if(!C.has||!C.on)return;const T=TY();if(!(HOOK.jg&&HOOK.jg.horn())){pl(T.hn,.85);mp(T.hp)}/* รอบ 312: แตรจากร้านหยก */C.hornN++};
  const winT=()=>{if(!C.on)return;const now=Date.now();if(now<C.wT){tell('กระจกกำลังเลื่อนอยู่',1);return}C.win=C.win?0:1;const f=C.win?'r_lncwd_1':'r_lncwu_1';C.wF=C.wp;C.wT0=now;
   let d=4000;try{const U=U9();if(U&&U.KN&&U.KN.dur&&U.KN.dur[f])d=Math.round(U.KN.dur[f]*1000)}catch(e){}C.wT=now+d;C.wD=d;pl(f,.55);mp(C.win?'mwrcwd':'mwrcwu');C.winN++;
   tell(C.win?'เปิดกระจก เสียงข้างนอกดังเข้ามา':'ปิดกระจก ในรถเงียบลง',1)};
@@ -666,14 +668,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ผู้โดยสารไปกับรถเอง ตำแหน่งตามรถ (รถกำลังวิ่ง = ตำแหน่งออนไลน์ของคนขับ) ไม่มีเสียงเท้า ได้ยินเสียงเครื่องจากในห้องโดยสาร (รหัส cr ของคนขับ) เสียงข้างนอกผ่านตัวกรองห้องโดยสาร กระจกฝั่งตัวเอง
     ผู้โดยสารส่งรหัส crp ทุก 1.5 วินาทีตอนรถวิ่ง เครื่องอื่นจึงไม่เล่นเสียงเท้าให้เขา และระบบเบรกฉุกเฉินไม่นับเขาเป็นคนยืนขวาง (ตัวรถเป็นของคนขับ)
     หลุดหรือรีสตาร์ต: กลับมาภายใน 30 นาที รถยังอยู่ เบาะยังว่าง ได้กลับขึ้นที่นั่งเดิม (แบบเกมต้นแบบ) ไม่อย่างนั้นลงยืนข้างทางที่ไม่ใช่ผิวถนน ---------- */
- const RRE=/^p1\|([A-Za-z0-9_-]{1,40})\|(\d{1,2})\|([0-8])\|(\d{1,11})\|(\d{1,2})$/,TTRE=/^r1\|([01])\|(\d{1,2})$/;
+ const RRE=/^p1\|([A-Za-z0-9_-]{1,40})\|(\d{1,2})\|([0-8])\|(\d{1,11})\|(\d{1,2})$/,TTRE=/^r1\|([01])\|(\d{1,2})(?:\|([^|]{2,12}))?$/;/* รอบ 312: ช่องท้าย = ป้ายทะเบียนจากร้านหยก ไม่มีก็ได้ */
  const RW={u:null,tk:null,rows:new Map(),mine:null,first:0,rx:0,err:0,perm:0,subOff:0,pub:{last:null,t:0,h:[],off:0,n:0,ok:0,err:0,full:0,busy:0,busyT:0,lastErr:''}};
  const RD={on:0,o:'',n:'',t:0,e:0,ej:0,want:0,seat:0,x:0,y:0,h:0,sx:0,sy:0,mvT:0,moving:0,since:0,miss:0,chkT:0,win:0,wp:0,wT:0,wT0:0,wF:0,wD:4000,saidS:0,stopT:0,hist:[],px:0,py:0,lastSay:0,boardN:0,endN:0,rejN:0,restN:0,cutN:0,err:0,why:'',rst:0,rstT:0,rdyT:0,arr:0};
  const PAX={L:[],k:'',first:1,t:0,in:0,out:0};
  const VEHP=new Map(),LVH=new Map();
  const PV={v:null,t:0,b:0,opn:0};
  const RGAP=1500,RBUD=30,RHB=10*60000,RSTALE=12*3600000,RBACK=30*60000;
- const ttEnc=()=>'r1|'+(C.lk?1:0)+'|'+(Math.max(0,C.ej|0)%100);
+ const ttEnc=()=>{const p=plateMe();return 'r1|'+(C.lk?1:0)+'|'+(Math.max(0,C.ej|0)%100)+(p?'|'+p:'')};
  const rEnc=()=>RD.on&&u9(RD.o)?'p1|'+RD.o+'|'+Math.max(1,Math.min(11,RD.want|0))+'|'+RD.t+'|'+Math.floor(RD.e/1000)+'|'+(Math.max(0,RD.ej|0)%100):'';
  const rDec=(u,v,now)=>{try{if(!u9(u)||!v||typeof v!=='object'||typeof v.m!=='string'||typeof v.t!=='number'||!Number.isFinite(v.t))return null;const m=RRE.exec(v.m);if(!m||!CT[+m[3]])return null;if(v.t>now+120000||now-v.t>RSTALE)return null;
    const n=String(typeof v.n==='string'?v.n:'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,24)||'ผู้เล่นอีกคน';return {u,n,o:m[1],s:+m[2],t:+m[3],e:+m[4]*1000,j:+m[5],rt:v.t}}catch(e){return null}};
