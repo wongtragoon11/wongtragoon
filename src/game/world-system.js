@@ -2561,7 +2561,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
    if(id.indexOf('$sl')===0)return [{t:'ฝังในอุปกรณ์ที่สวมอยู่',f:()=>slBagEnt(id)},{t:'ดูค่าและช่วงต่ำสุดสูงสุด',stay:1,f:()=>slBagLR('right',{id})},
     {t:'ล้างค่าใหม่ ใช้หินล้างวิญญาณ 1 ก้อน',f:()=>slBagLR('left',{id})},{t:'สลายวิญญาณ ได้เศษหินคืน',f:()=>slDisAsk(id)}];
    const d=I[id],s=Array.isArray(S.inv)&&S.inv.find(a=>a&&a.id===id);if(!d||!s)return [];const A=[],info=d.u==='m'||d.u==='slst'||d.u==='pf'||/^lk\d$/.test(id);
-   if(!info)A.push({t:CONS(d)?verbOf(id)+(s.q>=2?' เลือกจำนวนได้':''):(XV[d.u]||'ใช้'),u:1,f:()=>useAsk(id)});
+   if(!info)A.push({t:CONS(d)?verbOf(id)+(s.q>=2?' เลือกจำนวนได้':''):id==='bxmap'?'ใช้แผนที่':/^bx[a-z]+$/.test(id)&&d.u==='pcon'?'เปิด':(XV[d.u]||'ใช้'),u:1,f:()=>useAsk(id)});
    A.push({t:'ฟังรายละเอียด',stay:1,f:()=>say(d.n+' จำนวน '+s.q+' '+descOf(id),1)});
    if(window.__XFG)A.push({t:'ส่งให้ผู้เล่นที่ยืนใกล้',f:()=>window.__XFG.bag({id})});A.push({t:'ทิ้ง',f:()=>invDel({id})});return A}};
  const bDir=P=>{BGU.n++;return bHome(P,'go','bagopen')};/* รอบ 231: กด I เจอรายการของทั้งหมดเลย / รอบ 250: ไม่มีหน้าแรกแล้ว Esc ปิดกระเป๋า */

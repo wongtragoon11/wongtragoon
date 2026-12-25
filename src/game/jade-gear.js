@@ -88,7 +88,7 @@
  const menuM=()=>listM('ของแต่งในโลกมนุษย์',LM,()=>HOOK.jd.mwMenu()),menuO=()=>listM('เครื่องดนตรีและเสียงประจำตัว',LO,()=>A.prem126());
  /* ---------- เมนูของของที่มีแล้ว เปิดจากกระเป๋าได้ทุกโลก: เครื่องดนตรีและท่าทางพิเศษ ---------- */
  const ocT=k=>'เปลี่ยนเป็น'+(D().oc?'เสียงปกติ':INS[k].ot),insMenu=k=>{const a=INS[k];if(!has(a.g))return say('ยังไม่มี'+a.n);pvX();if(HOOK.insA)HOOK.insA.open();const smp=()=>toot(k,4);
-  menu(a.n,SOL.map((t,n)=>({t,n})).concat([{t:ocT(k),o:1},{t:volT(k),vol:1},{t:'วิธีเล่น',h:1},{t:'เก็บ'+a.n,x:1}]),{ins:1,dig:d=>note(k,d==='0'?9:+d-1),lrOk:x=>!isMob&&!!(x&&x.vol),lr:(act,x)=>{volStep(k,act==='right'?1:-1);x.t=volT(k);say(x.t);smp()},
+  menu(a.n,SOL.map((t,n)=>({t,n})).concat([{t:ocT(k),o:1},{t:volT(k),vol:1},{t:'วิธีเล่น',h:1}],isMob?[]:[{t:'เก็บ'+a.n,x:1}]),{ins:1,dig:d=>note(k,d==='0'?9:+d-1),lrOk:x=>!isMob&&!!(x&&x.vol),lr:(act,x)=>{volStep(k,act==='right'?1:-1);x.t=volT(k);say(x.t);smp()},
    ent:x=>{if(x.n!=null){note(k,x.n);return}if(x.o){const d=D();d.oc=d.oc?0:1;keep();x.t=ocT(k);return say(d.oc?a.ot:'เสียงปกติ')}if(x.vol)return volMenu(k,()=>{insMenu(k);if(mn)mn.i=SOL.length+1},smp);if(x.h)return say('เลข 1 ถึง 8 คือโดถึงโดสูง เลข 9 กับ 0 คือเรและมีสูง');flush();shut();say('เก็บ'+a.n+'แล้ว')},back:()=>{flush();shut();say('เก็บ'+a.n+'แล้ว')},backT:'เก็บ'+a.n})};
  const emoMenu=back=>{const L=emos();if(!L.length)return say('ยังไม่มีท่าทางพิเศษ');menu('ท่าทางพิเศษ',L.map((e,i)=>({t:e.t,i:i+1})),{ent:x=>{emo(x.i)},back,backT:'กลับ'})};
  const lines=()=>[{t:'เครื่องดนตรี เสียงก้าว และเสียงเหาะ',jd:menuO}];
