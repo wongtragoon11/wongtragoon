@@ -1083,7 +1083,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   fs.forEach(s=>{if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0<0||s.y0<0)o.push('สำนักผู้อื่น: ขนาดผิดปกติ');const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('สำนักผู้อื่น: คร่อมหลายเขต '+s.n);
    fs.forEach(b=>{if(b!==s&&ov(s,b,0))o.push('สำนักผู้อื่น: ทับกัน '+s.n+' / '+b.n)});SOLID.forEach(b=>{if(b!==s&&!b.pso&&ov(s,b,0))o.push('สำนักผู้อื่น: ทับอาคาร '+b.n)});
    const mf=myFoot();if(mf&&ov(s,mf,0))o.push('สำนักผู้อื่น: ทับสำนักของเรา');
-   W.forEach(w=>{if(!w.pso&&!w.ps&&w.z&&w.x>=s.x0&&w.x<=s.x1&&w.y>=s.y0&&w.y<=s.y1&&zoneAt(w.x,w.y)&&zoneAt(w.x,w.y).id===zoneAt(s.x0,s.y0).id)o.push('สำนักผู้อื่น: จุด '+String(w.n).slice(0,24)+' อยู่ในตัวอาคาร')})});
+   const x0=s.x0,x1=s.x1,y0=s.y0,y1=s.y1;/* รอบ 328: ขนาดอาคารคิดใหม่ทุกครั้งที่อ่าน อ่านครั้งเดียวต่อหลัง */W.forEach(w=>{if(w.x>=x0&&w.x<=x1&&w.y>=y0&&w.y<=y1&&!w.pso&&!w.ps&&w.z&&zoneAt(w.x,w.y)&&zoneAt(w.x,w.y).id===zoneAt(x0,y0).id)o.push('สำนักผู้อื่น: จุด '+String(w.n).slice(0,24)+' อยู่ในตัวอาคาร')})});
   ws.forEach(w=>{const q=zoneAt(w.x,w.y);if(!q||q.id!==w.z)o.push('สำนักผู้อื่น: ป้ายตกนอกโซน');if(w.go||w.npc)o.push('สำนักผู้อื่น: ป้ายเป็นประตูหรือผู้คน')});return o};
  CHK.push(()=>{try{return chkForeign()}catch(e){return['ตัวตรวจสำนักผู้อื่นทำงานพลาด: '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{chkForeign().forEach(m=>is.push(m))}catch(e){}});

@@ -286,7 +286,10 @@ const eyes9=zid=>{const now=Date.now();if(EYC9.n!==W.length||now-EYC9.t>2000){EY
 const arr9=zid=>{const now=Date.now();if(ARC9.n!==ARR9.length||now-ARC9.t>2000){ARC9.n=ARR9.length;ARC9.t=now;ARC9.m={}}return ARC9.m[zid]||(ARC9.m[zid]=ARR9.filter(a=>a.z===zid))};
 // ระยะห่างจากขอบที่จุดเกิดอสูรควรมี เลือกมากที่สุดเท่าที่ยังเหลือพื้นที่อย่างน้อย 40 เปอร์เซ็นต์ของแผนที่
 const ZM9={};
-Z.filter(z=>z.mons).forEach(z=>{let tot=0;const cnt={};for(let x=z.r[0]+1;x<z.r[2];x++)for(let y=z.r[1]+1;y<z.r[3];y++){tot++;for(let M=6;M>=3;M--)if(!nearB9(x,y,M)&&!ARR9.some(a=>a.z===z.id&&Math.hypot(x-a.x,y-a.y)<=ARR_HOME)&&!eyes9(z.id).some(e=>Math.hypot(x-e.x,y-e.y)<=EYE_HOME))cnt[M]=(cnt[M]||0)+1}
+/* รอบ 328 (B328-01): ถามเขตของแต่ละช่องครั้งเดียวเก็บเป็นตาราง แล้วใช้กติกาเดียวกับ nearB9 กับตารางนั้น เดิมถามซ้ำช่องละราว 20 ครั้ง ค่า ZM9 เหมือนเดิมทุกเขต */
+Z.filter(z=>z.mons).forEach(z=>{let tot=0;const cnt={},X0=z.r[0]-6,Y0=z.r[1]-6,H=z.r[3]-z.r[1]+13,n=z.r[2]-z.r[0]+13,g=new Array(n*H),A9=ARR9.filter(a=>a.z===z.id),E9=eyes9(z.id);for(let i=0;i<n;i++)for(let j=0;j<H;j++)g[i*H+j]=zoneAt(X0+i,Y0+j)||null;
+ const cut=(q,p)=>!!p&&p.id!==q.id&&!p.inn&&!(p.open&&q.open);
+ for(let x=z.r[0]+1;x<z.r[2];x++)for(let y=z.r[1]+1;y<z.r[3];y++){tot++;if(A9.some(a=>Math.hypot(x-a.x,y-a.y)<=ARR_HOME)||E9.some(e=>Math.hypot(x-e.x,y-e.y)<=EYE_HOME))continue;const k=(x-X0)*H+(y-Y0),q=g[k];for(let M=6;M>=3;M--)if(!q||!(cut(q,g[k+M*H])||cut(q,g[k-M*H])||cut(q,g[k+M])||cut(q,g[k-M])))cnt[M]=(cnt[M]||0)+1}
  ZM9[z.id]=[6,5,4,3].find(M=>(cnt[M]||0)>=tot*.4)||3});
 const homeOK9=(zid,x,y)=>!nearB9(x,y,ZM9[zid])&&!arr9(zid).some(a=>Math.hypot(x-a.x,y-a.y)<=ARR_HOME)&&!eyes9(zid).some(e=>Math.hypot(x-e.x,y-e.y)<=EYE_HOME);
 /* รอบ 107 (ผู้บงการสั่ง 16 พ.ย.): เขตปลอดภัยเหลือเฉพาะจุดเกิดตอนเข้าแผนที่ คือ ขอบแผนที่หน้าประตู จุดที่วงเวทย์ ประตู เรือ หรือทางเข้าห้องพามาถึง เมืองและตาน้ำวิญญาณสู้กันได้ (ผู้เล่นเปิดหรือปิดโหมดต่อสู้เองได้) */
@@ -3253,8 +3256,8 @@ try{(()=>{
  /* รอบ 88 แก้บัค: เดิมหมุน 4 ชนิดต่อนคร แต่มีร้านศาสตราแค่ 6 นคร แส้ กรงเล็บ ขลุ่ย จึงไม่มีร้านศาสตราขาย (กรงเล็บไม่มีขายที่ไหนเลย) ชนิดที่ไม่มีร้านใดขาย เติมให้ร้านศาสตรานครแรกๆ นครละหนึ่งชนิด */
  const ckinds=ci=>{const L=[0,1,2,3].map(j=>WKN[(ci*4+j)%13]);try{const sc=CITIES.map((p,i)=>i).filter(i=>W.some(w=>w&&w.z===CITIES[i].id&&/^nls_smith/.test(w.npc||'')));if(sc.includes(ci)){const cov=new Set();sc.forEach(i=>[0,1,2,3].forEach(j=>cov.add((i*4+j)%13)));WKN.map((a,i)=>i).filter(i=>!cov.has(i)).forEach((m,n)=>{if(sc[n%sc.length]===ci)L.push(WKN[m])})}}catch(e){}return L};const cslots=ci=>[0,1,2].map(j=>ACSK[(ci*2+j)%6]);
  const tierList=f=>{const o=[];for(let t=0;t<6;t++)f(t).forEach(id=>{if(I[id])o.push(id)});return o};
- const goods=(ci,k)=>{if(/^herb/.test(k))return tierList(t=>['nlhp'+t,'nlqp'+t]);if(/^smith/.test(k))return tierList(t=>ckinds(ci).map(a=>'nlws'+t+a[2]));if(/^armor/.test(k))return tierList(t=>['nlas'+t].concat(cslots(ci).map(s=>'nlac'+s+t)));
-   if(/^dk_|^cap_/.test(k))return['nlcore1','nlcore2','nlcore3','nlcore4','nlcore5','nlcore6','nlcore7','nlcore8'].concat(tierList(t=>ACSK.map(s=>'nlac'+s+t)));return tierList(t=>['nlhp'+t,'nlqp'+t,'nlws'+t+ckinds(ci)[0][2]])};
+ const goods=(ci,k)=>{if(/^herb/.test(k))return tierList(t=>['nlhp'+t,'nlqp'+t]);if(/^armor/.test(k))return tierList(t=>['nlas'+t].concat(cslots(ci).map(s=>'nlac'+s+t)));
+   if(/^dk_|^cap_/.test(k))return['nlcore1','nlcore2','nlcore3','nlcore4','nlcore5','nlcore6','nlcore7','nlcore8'].concat(tierList(t=>ACSK.map(s=>'nlac'+s+t)));const K9=ckinds(ci);/* รอบ 328: ชนิดอาวุธของนครหาครั้งเดียวต่อร้าน เดิมไล่จุดทั้งโลกใหม่ทุกระดับ */if(/^smith/.test(k))return tierList(t=>K9.map(a=>'nlws'+t+a[2]));return tierList(t=>['nlhp'+t,'nlqp'+t,'nlws'+t+K9[0][2]])};
  const nlKey=(z,k)=>{const ci=CITIES.findIndex(p=>p.id===z);if(ci<0)return null;const key='nlx_'+z+'_'+k;if(!SH9[key]){const L=goods(ci,k);if(!L.length)return null;SH9[key]={tier:4,list:L,lab:'ทุกระดับของดินแดนใจกลาง'}}return key};
  try{Object.keys(NPC7).filter(t=>/^nls_/.test(t)).forEach(t=>{const k=t.slice(4);if(!SH9[k])return;NPC7[t]=n=>{const z=n.z||((zoneAt(n.x,n.y)||{}).id),key=nlKey(z,k);if(!key)return shop9(n,k);const ci=CITIES.findIndex(p=>p.id===z);
    menu(n.n,[{t:'สินค้าของดินแดนใจกลาง ทวีปรอบนอกไม่มี '+SH9[key].list.length+' รายการ',a:'n'},{t:'สินค้าจากทวีปรอบนอกที่พ่อค้านำมาขาย',a:'o'},{t:'ร้านนี้ขายอะไรต่างจากนครอื่น',a:'i'}],{ent:x=>{if(x.a==='n')return shop9(n,key);if(x.a==='o')return shop9(n,k);
