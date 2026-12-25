@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบคลังเพลงและคลิป (รอบ 323 server/src/clips.js): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง สายจริง คนละบัญชีคนละสาย ฐานข้อมูลบนดิสก์จริง
 // ข้างนอก (YouTube) ใช้ตัวจำลองที่ตอบแบบเดียวกับบริการจริง ชุดนี้ไม่ออกอินเทอร์เน็ตแม้ครั้งเดียว และนับทุกครั้งที่เซิร์ฟเวอร์ถามออกไป
-// ก คลังตั้งต้นของจริง  ข เลื่อนฟัง  ค ค้น  ง ค้นข้างนอกแล้วเข้าคลัง  จ ลิงก์ TikTok เสีย แจ้ง  ฉ คนโกงและของผิดรูป  ช งานเบื้องหลัง  ซ เริ่มบริการใหม่  ฌ เปิด server.js ตัวจริง
+// ก คลังตั้งต้นของจริง  ข เลื่อนฟัง  ค ค้น  ง ค้นข้างนอกแล้วเข้าคลัง  จ ลิงก์ TikTok เสีย แจ้ง  ฉ คนโกงและของผิดรูป  ช งานเบื้องหลัง  ซ เริ่มบริการใหม่  ญ ตัวกันตัวซ่อม  ฌ เปิด server.js ตัวจริง
 // รัน: node --no-warnings server/test/t_clips323.js   ต้องขึ้น ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
 const { createServer } = require('../src/server'), clips = require('../src/clips'), R = require('../src/clip-rules'), WebSocket = require('../vendor/ws');
@@ -84,7 +84,7 @@ const fetch9 = async u => {
     ok(c.fz === 1 && c.L.some(x => x[0] === 'y' + v11('ZZ', 1)), 'ค3 พิมพ์ผิดเล็กน้อย เจอด้วยการเทียบใกล้เคียง และบอกว่าใกล้เคียง', c);
     ok(c2.L.length === 2 && !c2.fz && R.bare('เเม่น้ํา') === R.bare('แม่น้ำ') && R.bare('ใจ') === R.bare('ไจ') && c3.ok === 1, 'ค3ก สระอำที่พิมพ์เป็นสองตัว สระแอที่พิมพ์เป็นเอสองตัว ไม้ม้วนกับไม้มลายสลับกัน ค้นเจอเหมือนพิมพ์ถูก', [c2, R.bare('เเม่น้ํา'), R.bare('แม่น้ำ')]);
     ok(d.L.length === 1 && e.L.length === 1 && e.L[0][0] === 'y' + v11('ST', 12) && p1.L.length === 1, 'ค4 ตัวใหญ่ตัวเล็ก ชื่อช่องปนตัวเลข และคำว่าเพลงนำหน้า ไม่มีผล', [d.L, e.L, p1.L]);
-    ok(n0.ok === 1 && n0.L.length === 0 && s1.w === 'q', 'ค5 ไม่มีก็บอกว่าไม่มี พิมพ์ตัวเดียวไม่ค้น', [n0, s1]);
+    ok(n0.ok === 1 && n0.L.length === 0 && s1.w === 'q' && a.ex === 1 && e.ex === 0 && c.ex === 0, 'ค5 ไม่มีก็บอกว่าไม่มี พิมพ์ตัวเดียวไม่ค้น มีชื่อตรงกับที่พิมพ์แล้วบอกเกม เกมจึงไม่ใช้โควตาค้นข้างนอก', [n0, s1]);
     ok(out9() === 0 && NET.other === 0, 'ค6 ทั้งหมดที่ผ่านมาไม่ได้ถามออกนอกเซิร์ฟเวอร์แม้ครั้งเดียว', NET);
   }
 
@@ -149,6 +149,16 @@ const fetch9 = async u => {
     ok(C.A.get('y' + v11('LT', 3)).t.endsWith('ชื่อใหม่') && (await A.cl({ a: 'find', q: 'ดาวบ้านนา' })).L.length === 2, 'ซ2 ผลตรวจใหม่ของคลิปตั้งต้นอยู่ครบ ค้นเพลงที่ผู้เล่นเจอได้หลังเริ่มใหม่', C.A.get('y' + v11('LT', 3)));
     calm(); C.stop(); await S.close(); await open({ net: false }); A = await conn('A'); const v1 = out9(), a = await A.cl({ a: 'out', q: 'ปิดทางออก' }), b = await A.cl({ a: 'add', k: 'yCLOSED00001' }), c = await A.cl({ a: 'bad', k: 'y' + v11('LT', 1) }), d = await A.cl({ a: 'find', q: 'ดาวบ้านนา' }); await C.tick(); ok(a.w === 'net' && b.w === 'net' && c.ok === 1 && d.L.length === 2 && out9() === v1, 'ซ3 สั่งให้มีแต่คลัง ไม่ถามข้างนอกเลยแม้ครั้งเดียว คลังยังใช้ได้', [a, b, c, out9() - v1]);
     C.stop(); await S.close(); S = createServer({ port: 0, testAuth: true, rulesFile: RF, flushMs: 5, now }); port = await S.listen(); const N = await conn('N'), er = await N.cl({ a: 'cats' }).then(() => '', x => x.code); ok(er === 'invalid_op', 'ซ4 ปิดคลังไว้ เกมได้คำตอบว่าไม่รู้จัก จึงใช้ทางเดิม', er); await S.close();
+  }
+
+  console.log('ญ: ตัวกันและตัวซ่อม แกล้งทำพังทีละตัว');
+  {
+    await open(); const { Guards } = require('../src/guards'); let t9 = Date.now(); const G = new Guards({ now: () => t9 }); C.guards(G); const g = id => G.L.find(x => x.id === id), bad3 = () => G.L.map(x => x.chk()), a0 = bad3(), n0 = C.A.size; const go = async id => { const m = g(id).chk(); G.one(g(id)); await until(() => !C.wait, 5000); return [m, g(id).chk()]; };
+    C.stop(); C.at = Date.now() - 4 * 3600000 - 9000; const r1 = await go('clip_tick'); C.busy = Date.now() - 200000; const r2 = await go('clip_tick'); C.stop(); C.arm();
+    for (const k of [...C.A.keys()].slice(0, 40)) C.A.delete(k); const r3 = await go('clip_lib'); C.I[0].k.pop(); const r4 = await go('clip_lib'); for (let i = 0; i < 50001; i++) C.tk.set('x' + i, { n: 1, t: 1 }); const r5 = await go('clip_lib'); C.err += 40; const r6 = await go('clip_err');
+    ok(a0.every(x => x === '') && [r1, r2, r3, r4, r5, r6].every(x => x[0] && x[1] === '') && C.A.size === n0 && C.tk.size < 10, 'ญ1 ตัวเติมหยุด งานค้าง คลิปหาย ตัวค้นไม่ตรง ที่จำไว้โต และผิดพลาดซ้ำ ครบ ฟ้อง ซ่อม เงียบ คลิปอยู่ครบ', { a0, r1, r2, r3, r4, r5, r6, n: C.A.size, n0 });
+    fs.renameSync(SEED, SEED + '.x'); C.up = 0; for (let i = 0; i < 4; i++) { G.one(g('clip_lib')); await until(() => !C.wait, 5000); } const Q = await conn('G1'), e1 = await Q.cl({ a: 'cats' }).then(() => '', x => x.code), off = g('clip_lib').offT > 0; fs.renameSync(SEED + '.x', SEED); t9 += 11 * 60000; G.one(g('clip_lib')); await until(() => !C.wait, 5000); const e2 = await Q.cl({ a: 'cats' });
+    ok(off && e1 === 'invalid_op' && S.S.clips === C && e2.ok === 1 && !g('clip_lib').offT, 'ญ2 ไฟล์รายการหาย ซ่อมไม่หาย ปิดเฉพาะคลัง เกมได้คำตอบว่าไม่รู้จักจึงใช้ทางเดิม ไฟล์กลับมาแล้วเปิดเองภายใน 10 นาที', { off, e1, e2: e2.ok }); C.stop(); await S.close();
   }
 
   console.log('ฌ: เปิด server.js ตัวจริงทั้งตัว');

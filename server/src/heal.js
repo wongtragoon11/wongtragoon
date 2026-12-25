@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { isUtf8 } = require('buffer'), { pipeline } = require('stream/promises');
 const { DatabaseSync } = require('node:sqlite');
 // ช่องที่ของหายไปแล้วต้องเอากลับจากไฟล์สำรอง ช่องอื่น (ของขวัญรายคน จดหมาย เรื่องชั่วคราว) การหายไปเป็นเรื่องปกติของเกม เช่น รับแล้วลบ เติมกลับจะได้ของซ้ำ
-const KEEP = new Set(['saves', 'svbak', 'svidx', 'svmeta', 'svfix', 'sects', 'ban', 'admins', 'adminlog', 'admchat', 'giftall', 'pcard', 'premcode', 'premgift', 'premwal', 'premlog', 'premprice', 'premgm', 'premmax', 'premcnt', 'premmo', 'premday', 'premown', 'premevt', 'premboss', 'pwpass', 'pwpet', 'bossdmg', 'mapchat', 'fr']);
+const KEEP = new Set(['saves', 'svbak', 'svidx', 'svmeta', 'svfix', 'sects', 'ban', 'admins', 'adminlog', 'admchat', 'giftall', 'pcard', 'premcode', 'premgift', 'premwal', 'premlog', 'premprice', 'premgm', 'premmax', 'premcnt', 'premmo', 'premday', 'premown', 'premevt', 'premboss', 'pwpass', 'pwpet', 'bossdmg', 'mapchat', 'fr', 'clip']);
 const topOf = k => { const i = k.indexOf('/'); return i < 0 ? k : k.slice(0, i); }, grpOf = k => { const i = k.indexOf('/'), j = i < 0 ? -1 : k.indexOf('/', i + 1); return j < 0 ? k : k.slice(0, j); };
 const okJson = s => { try { return [JSON.parse(s)]; } catch (e) { return null; } };
 // ค่าของทุกแถวเป็น JSON และเซฟเป็น JSON ซ้อนในข้อความอีกชั้น ใช้เป็นตัวตรวจว่าเนื้อหาไม่ถูกทับ

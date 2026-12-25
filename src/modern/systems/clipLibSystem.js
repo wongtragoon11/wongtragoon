@@ -3,7 +3,7 @@
    1 คลังอยู่บนเซิร์ฟเวอร์ (server/src/clips.js) เซิร์ฟเวอร์เป็นคนบอกว่ามีอะไร ชื่ออะไร เปิดได้ไหม เครื่องนี้ขอดูทีละ 20 คลิป (ราว 1.7 กิโลไบต์) ไม่โหลดทั้งคลัง ส่งได้แค่ ขอดู ขอค้น และรหัสคลิป
    2 ระบบอื่นเรียกผ่าน MW.sys.clip: cats() next(หมวด,1 หรือ -1) find(คำค้น) add(ชนิด,รหัส,ชื่อบัญชี) heard(คลิป) bad(คลิป) openCats(ตัวเลือก) คลิป = {s ชนิด y YouTube t TikTok, v รหัส, t ชื่อ, c ช่อง, d วินาที}
    3 ลำดับของแต่ละคนต่างกันและไม่ซ้ำจนครบหมวด เครื่องจำว่าฟังถึงไหน (ipo_clip323 ในเครื่อง ไม่ใช้ช่องเซฟ) ครบแล้วสุ่มลำดับใหม่
-   4 ค้น: ในคลังก่อน เจอน้อยกว่า NEAR จึงค้นข้างนอกต่อเอง ผลข้างนอกเข้าคลังทันทีที่เซิร์ฟเวอร์ ทุกคนเจอเหมือนกัน (YouTube ให้ค้นข้างนอกวันละ 100 ครั้งทั้งเกม)
+   4 ค้น: ในคลังก่อน เจอน้อยกว่า NEAR และไม่มีชื่อที่ตรงกับที่พิมพ์ จึงค้นข้างนอกต่อเอง ผลข้างนอกเข้าคลังทันทีที่เซิร์ฟเวอร์ ทุกคนเจอเหมือนกัน (YouTube ให้ค้นข้างนอกวันละ 100 ครั้งทั้งเกม)
    คัดลอกจากของเดิม (กฎเหล็กข้อ 10): ตัวเรียกเซิร์ฟเวอร์จากระบบเพื่อน (T3 call ของ sect-npc-system.js ส่วน 002410) ตัวทำความสะอาดและตัดชื่อ clean cut nm ของ radioSystem.js ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const LSK='ipo_clip323',PG=20,NEAR=4,KEEP=200,CTTL=600000,KRE=/^(?:y[A-Za-z0-9_-]{11}|t\d{15,22})$/,GRE=/^[a-z0-9]{2,5}$/;
@@ -49,7 +49,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const page=async(g,af)=>{const f=F(g),c=af||(f.at>=0?f.L[f.at]:null),y=f.L[f.at+1];let sd=f.sd,p=f.nx;if(c&&c.i>0){sd=c.sd;p=c.i-1}else if(y){sd=y.sd;p=y.i}for(let k=0;k<2;k++){const r=await ask1(g,sd,p);if(r.w){R.why=r.w;return []}if(r.L.length||!r.tot){if(!r.tot)R.why='none';return r.L}sd=seed();p=-1}return []};
  const jump=(g,x)=>{const f=F(g);f.gen++;f.busy=null;f.L=[x];f.at=0;if(x.i>0){f.sd=x.sd;f.nx=x.i-1}else{f.sd=seed();f.nx=-1}at(g,f)};
  /* ---------- ค้น เพิ่ม และแจ้ง ---------- */
- const find=async(q,far)=>{try{const s=clean(q).slice(0,80);if(!s)return{items:null,msg:'ยกเลิก'};let A=[],fz=0;if(!far){const a=await call({a:'find',q:s});if(a.w)return{items:null,msg:why(a.w),w:a.w};A=(a.L||[]).map(row).filter(Boolean);fz=a.fz?1:0;if(A.length>=NEAR&&!fz)return{items:A,msg:'',more:1}}
+ const find=async(q,far)=>{try{const s=clean(q).slice(0,80);if(!s)return{items:null,msg:'ยกเลิก'};let A=[],fz=0;if(!far){const a=await call({a:'find',q:s});if(a.w)return{items:null,msg:why(a.w),w:a.w};A=(a.L||[]).map(row).filter(Boolean);fz=a.fz?1:0;if((A.length>=NEAR||(A.length&&a.ex===1))&&!fz)return{items:A,msg:'',more:1}}
    const o=await call({a:'out',q:s});if(o.w)return A.length?{items:A,msg:'',w:o.w,more:0}:{items:null,msg:(far||/^(slow|q|auth|off|old|err)$/.test(o.w)?'':'ไม่พบในคลัง ')+why(o.w),w:o.w};R.out++;const B=(o.L||[]).map(row).filter(Boolean),S=new Set(),L=(A.length&&!fz&&!far?A.concat(B):B.concat(A)).filter(x=>{const k=kOf(x);if(S.has(k))return false;S.add(k);return true});return{items:L.length?L:null,msg:L.length?'':'ไม่พบเพลง',more:0}}catch(e){bad('ค้นคลัง',e);return{items:null,msg:WHY.err,w:'err'}}};
  const add=async(s,v,c)=>{const k=String(s)+v;if(!KRE.test(k))return{w:'bad',msg:why('bad')};const m={a:'add',k};if(s==='t')m.c=String(c||'').replace(/^@/,'').slice(0,24);const r=await call(m);R.add++;if(r.w)return{w:r.w,msg:why(r.w)};return{ok:1,item:row(r.r),nu:r.nu?1:0}};
  /* เครื่องเจ้าของรถได้ยินคลิปนี้จริงแล้ว: นับครั้งที่เปิด คลังยังไม่รู้จักก็เพิ่มให้ ทุกคนจะเจอเหมือนกัน คืนหมวดของคลิป (เล่นแนวเดียวกันต่อ) หรือข้อความว่าง */
