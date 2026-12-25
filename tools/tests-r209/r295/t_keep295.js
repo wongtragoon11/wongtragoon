@@ -56,7 +56,10 @@ const VALS = [
   await A.ev(`(()=>{const v=${JSON.stringify(v0)};S.slots=v.slots;S.shpm=v.shpm||{};S.swu=v.swu||{};if(v.food===undefined)delete S.food;else S.food=v.food;if(v.bfuel===undefined)delete S.bfuel;else S.bfuel=v.bfuel;return 1})()`);
   await A.ev("(menu('แผนที่ ทดสอบ หมวดทดสอบ',[{t:'ก'}],{ent:()=>{}}),delete mn.back,1)"); const bk = await until(() => A.ev("mode==='menu'&&!!mn&&typeof mn.back==='function'"), 10000); await A.play(); T('ข3 เมนูหมวดของแผนที่ที่ไม่มีทางกลับ ได้ทางกลับคืนระหว่างที่เมนูยังเปิดอยู่', !!bk, bk);
   const ct = []; for (let i = 0; i < 4; i++) { const said = await A.brk('window.__MT.err=21'); const z = await until(() => A.ev('window.__MT.err===0'), 7000); ct.push([said.some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)), !!z]) } const st = (await A.ev(ALL)).some(t => /วิชาหมัดพายุสิบทิศ: ผิดพลาด/.test(t)); await A.ev('(window.__MT.err=0,1)');
-  T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st, { ct, st });
+  // รอบ 308 (B308-05): ค่าที่ตั้งให้แล้วไม่หาย (เครื่องยึดเสียงไว้ เช่น มีสายเข้า) ลองไม่เกิน 3 ครั้งแล้วเงียบ เสียงกลับมาแล้วเริ่มนับใหม่
+  await A.ev('(AC.resume=()=>new Promise(()=>{}),AC.suspend(),1)'); await sleep(500); const au = await A.ev(`(()=>{const Q=${K},i=Q.fxn?Q.fxn.indexOf('ตัวเล่นเสียงถูกพัก'):-1,s=AC.state;let n=0;for(let k=0;k<12;k++)n+=Q.run().filter(x=>x[0]==='001810').length;return [s,n,Q.FB?Q.FB[i]:null]})()`);
+  await A.ev('(delete AC.resume,AC.resume(),1)'); await until(() => A.ev("AC.state==='running'"), 5000); au.push(...await A.ev(`(()=>{const Q=${K};Q.run();return [Q.FB?Q.FB[Q.fxn.indexOf('ตัวเล่นเสียงถูกพัก')]:null,AC.state]})()`));
+  T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ และค่าที่ตั้งให้แล้วไม่หายลองไม่เกิน 3 ครั้ง', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st && JSON.stringify(au) === '["suspended",3,3,0,"running"]', { ct, st, au });
 
   await sleep(9000); const e1 = both.map(C => C.errs().length); // หลังจากนี้ไม่ทำพังอีก ข้อความในคอนโซลระหว่างทำพังเป็นผลของของที่ถอดออก ไม่นับ
 
