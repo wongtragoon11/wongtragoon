@@ -30,10 +30,11 @@
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r295/t_keep295.js",
+  "tools/tests-r209/r298/t_pair298.js",
   "tools/tests-r209/r305/t_pow305.js",
   "tools/worldclass.js"
  ],
- "t": 1798169048714,
+ "t": 1798170375112,
  "branch": "round311-m",
- "sha": "f59372cd8097"
+ "sha": "f759b8f4c399"
 }
