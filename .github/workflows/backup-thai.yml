@@ -35,15 +35,13 @@ jobs:
         run: bash server/deploy/door-ssh.sh key
       - id: b
         name: สำรองและเข้ารหัส
-        env:
-          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: bash server/deploy/backup-offsite.sh
       - name: เก็บไฟล์สำรอง 30 วัน
         if: ${{ always() && steps.b.outputs.name != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.b.outputs.name }}
-          path: out/*.enc
+          path: out/*.v2.enc
           retention-days: 30
           if-no-files-found: error
       # ดูทางเข้าของผู้ดูแลจากข้างนอกทุกวัน: กุญแจเข้าได้ รหัสผ่านเข้าไม่ได้ พบว่าเปิดคืนไปแล้ว (door.sh ชั้นที่สาม) ล็อกใหม่ให้เอง (รอบ 316)
