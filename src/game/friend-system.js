@@ -8,7 +8,7 @@
 //#region [game 003060] รอบ 318: ส่องกล้องดูเพื่อน | window.__CM318 HOOK.cam318 HOOK.camL
 try{(()=>{
  const N='ส่องกล้อง',TT='เพื่อนและส่องกล้อง รอบ 318',CELL=/^-?\d{1,4}_-?\d{1,4}$/;
- const CM=window.__CM318={on:0,busy:0,u:'',n:'',c:'',x:0,y:0,z:'',zs:0,a:'',t:0,seen:0,hp:1,ask:0,mn:null,mg:0,re:null,up:0,subs:{},data:{},st:0,en:0,rx:0,mv:0,err:0,last:'',fix:0,tk:Date.now(),wk:Date.now(),lg:Date.now(),t0:Date.now(),iv:0};
+ const CM=window.__CM318={on:0,busy:0,u:'',n:'',c:'',x:0,y:0,z:'',zs:0,a:'',t:0,seen:0,hp:1,ask:0,mn:null,mg:0,re:null,up:0,subs:{},data:{},h0:0,st:0,en:0,rx:0,mv:0,err:0,last:'',fix:0,tk:Date.now(),wk:Date.now(),lg:Date.now(),t0:Date.now(),iv:0};
  const er=(w,e)=>{CM.err++;CM.last=w+': '+String(e&&(e.message||e)).slice(0,90);try{bugLog(N,CM.last)}catch(x){}};
  const FR=()=>HOOK.fr318||null,snd=(k,g)=>{try{return HOOK.snd18?HOOK.snd18(k,g||.8):false}catch(e){return false}};
  const net=()=>{try{const v=HOOK.vc&&HOOK.vc(),M=v&&v.MP;return M&&M.ready&&!M.failed&&!window.__MP_OFF&&!window.__DUP&&M.rt&&M.rdb&&M.auth&&M.auth.currentUser?M:null}catch(e){return null}};
@@ -48,16 +48,17 @@ try{(()=>{
   const w2=noCam(),gone=!(mode==='menu'&&mn===h)&&mode!=='play';/* ระหว่างรอผู้เล่นไปพิมพ์หรือยืนยันอย่างอื่นแล้ว ไม่เปิดกล้องขึ้นมาขวาง */
   if(w2||gone||!net()||!Number.isFinite(r.x)||!Number.isFinite(r.y)){F.call({o:'cam',a:'off'});return w2?say(w2,1):undefined}
   begin(u,F.clean(r.n,20)||n,r,re)};
- const begin=(u,n,r,re)=>{const z=zN(r.x,r.y),st=thai();Object.assign(CM,{on:1,u,n,c:'',x:r.x,y:r.y,z:z[0],zs:Date.now(),a:'',t:0,seen:Date.now(),hp:hpR(),ask:0,re:typeof re==='function'?re:null,up:st?st.upAt:0,data:{},mg:0});CM.st++;
+ const begin=(u,n,r,re)=>{const z=zN(r.x,r.y),st=thai();Object.assign(CM,{on:1,u,n,c:'',x:r.x,y:r.y,z:z[0],zs:Date.now(),a:'',t:0,seen:Date.now(),hp:hpR(),h0:+S.hp||0,ask:0,re:typeof re==='function'?re:null,up:st?st.upAt:0,data:{},mg:0});CM.st++;
   EAR.set(r.x,r.y,S.f,0);EAR.on=1;aim(CELL.test(String(r.c))?r.c:cellOf(r.x,r.y));whole();feed();snd('r_camon_1',.8);openM(0);say(n+' '+place()+hint(),1)};
  const place=()=>{const F=FR();return F?F.place(CM.x,CM.y,CM.u):''},hint=()=>{try{return window.__MW.hint('cam318','กด Esc หยุดดู','แตะ หยุดดู เมื่อพอแล้ว')}catch(e){return ''}};
  /* ---------- เมนูระหว่างส่อง: R บอกที่อยู่ของเพื่อน Esc หยุด บนโทรศัพท์คือปุ่ม หยุดดู ---------- */
- const openM=ix=>{menu(N+' '+CM.n,[{t:'อยู่ที่ไหน'+(isMob?'':' (R)'),a:'w'},{t:'ใครอยู่ใกล้เขา',a:'n'},{t:'ส่งข้อความส่วนตัว',a:'pm'}].concat(isMob?[]:[{t:'หยุดดู (Esc)',a:'off'}]),{i:ix|0,back:()=>stop('me'),backT:'หยุดดู',pos:()=>say(CM.n+' '+place(),1),ent:x=>{try{
+ const live=()=>{if(CM.on)return true;if(mode==='menu'){mode='play';mn=null}say('หยุดส่องกล้องแล้ว',1);return false};/* กล้องหยุดไประหว่างพิมพ์ข้อความ เมนูเก่าที่กลับขึ้นมาต้องปิดได้เสมอ */
+ const openM=ix=>{menu(N+' '+CM.n,[{t:'อยู่ที่ไหน'+(isMob?'':' (R)'),a:'w'},{t:'ใครอยู่ใกล้เขา',a:'n'},{t:'ส่งข้อความส่วนตัว',a:'pm'}].concat(isMob?[]:[{t:'หยุดดู (Esc)',a:'off'}]),{i:ix|0,back:()=>{if(live())stop('me')},backT:'หยุดดู',pos:()=>{if(live())say(CM.n+' '+place(),1)},ent:x=>{try{if(!live())return;
     if(x.a==='off')return stop('me');if(x.a==='w')return say(CM.n+' '+place(),1);if(x.a==='n')return say(nearT(),1);
-    const P=HOOK.pm28,u=CM.u,n=CM.n;if(!P||typeof P.send!=='function')return say('ส่งข้อความไม่ได้ตอนนี้',1);CM.ask=Date.now();ask('พิมพ์ข้อความถึง '+n,t=>{CM.ask=0;P.send({id:u,n},t);if(CM.on&&mode==='play'){mode='menu';mn=CM.mn}})}catch(e){er('เมนูส่องกล้อง',e);say('ทำรายการไม่สำเร็จ ลองใหม่',1)}}});CM.mn=mn;CM.mg=0};
+    const P=HOOK.pm28,u=CM.u,n=CM.n;if(!P||typeof P.send!=='function')return say('ส่งข้อความไม่ได้ตอนนี้',1);CM.ask=Date.now();ask('พิมพ์ข้อความถึง '+n,t=>{CM.ask=0;if(!CM.on){mode='play';mn=null}P.send({id:u,n},t);if(CM.on&&mode==='play'){mode='menu';mn=CM.mn}})}catch(e){er('เมนูส่องกล้อง',e);say('ทำรายการไม่สำเร็จ ลองใหม่',1)}}});CM.mn=mn;CM.mg=0};
  const nearT=()=>{const me=net()?net().auth.currentUser.uid:'',z=CM.z,F=FR(),L=cams().filter(v=>!v.npc&&v.id!==CM.u&&v.id!==me&&zN(v.x,v.y)[0]===z).map(v=>({n:F?F.clean(v.n,20)||'ผู้เล่น':'ผู้เล่น',d:Math.hypot(v.x-CM.x,v.y-CM.y)})).filter(v=>v.d<=39).sort((a,b)=>a.d-b.d);return L.length?'ใกล้ '+CM.n+' มี '+L.length+' คน '+L.slice(0,3).map(v=>v.n+' ห่าง '+Math.max(1,Math.round(v.d))+' ก้าว').join(', ')+(L.length>3?' และคนอื่นอีก':''):'ไม่มีผู้เล่นอื่นใกล้ '+CM.n};
  /* ---------- จบ: ที่เดียว คืนทุกอย่างในจังหวะเดียว ---------- */
- const WHY={hurt:()=>'หยุดส่องกล้อง เลือดกำลังลด',net:()=>'สายหลุด หยุดส่องกล้องแล้ว',gone:n=>n+' ออกจากเกมแล้ว หยุดส่องกล้อง',perm:n=>n+' ปิดไม่ให้ส่องกล้องแล้ว',cut:n=>'เลิกเป็นเพื่อนกับ '+n+' แล้ว หยุดส่องกล้อง',priv:n=>n+' เข้าที่ส่วนตัว หยุดส่องกล้อง',off:n=>'หยุดดู '+n+' แล้ว'};
+ const WHY={hurt:()=>'หยุดส่องกล้อง เลือดกำลังลด',pvp:()=>'หยุดส่องกล้อง มีผู้เล่นโจมตี',net:()=>'สายหลุด หยุดส่องกล้องแล้ว',gone:n=>n+' ออกจากเกมแล้ว หยุดส่องกล้อง',perm:n=>n+' ปิดไม่ให้ส่องกล้องแล้ว',cut:n=>'เลิกเป็นเพื่อนกับ '+n+' แล้ว หยุดส่องกล้อง',priv:n=>n+' เข้าที่ส่วนตัว หยุดส่องกล้อง',off:n=>'หยุดดู '+n+' แล้ว'};
  const stop=(w,m)=>{if(!CM.on)return false;const n=CM.n,u=CM.u,re=CM.re,own=mode==='menu'&&mn===CM.mn,srv=w==='gone'||w==='perm'||w==='cut'||w==='priv'||w==='off';CM.on=0;CM.en++;CM.ask=0;CM.re=null;EAR.on=0;Object.keys(CM.subs).forEach(drop);CM.data={};
   try{window.__XLIVE=(window.__XLIVE||[]).filter(v=>v&&!v.cam)}catch(e){}whole();feed();snd('r_camoff_1',.8);if(own){mode='play';mn=null}CM.mn=null;const F=FR();if(!srv&&F)F.call({o:'cam',a:'off'});
   if(w==='swap'||w==='menu')return true;if(w==='me'){try{if(re)re();else if(F)F.back(u)}catch(e){er('กลับเมนูเพื่อน',e)}say(WHY.off(n),1);return true}
@@ -73,8 +74,8 @@ try{(()=>{
  const tick=()=>{const now=Date.now();if(now-CM.lg>4000)CM.wk=now;CM.lg=now;CM.tk=now;if(!CM.on)return;
   if(CM.ask){if(mode==='input')return safe(now);const back=mode==='play'&&mn===CM.mn;CM.ask=0;if(back){mode='menu';say('ยังดู '+CM.n+' อยู่')}}/* พิมพ์ข้อความแล้วกดยกเลิก กลับมาส่องต่อ */
   if(!(mode==='menu'&&mn===CM.mn))return void stop('menu');safe(now)};
- const safe=now=>{const r=hpR(),hit=!(S.hp>0)||r<CM.hp-.0005;CM.hp=r;if(hit)return void stop('hurt');const m=threat();if(m)return void stop('mon',m);if(ride()||TB.on)return void stop('menu');
-  const st=thai();if(!net()||(st&&(!st.up||st.upAt!==CM.up)))return void stop('net');if(now-CM.seen>25000&&now-CM.wk>25000&&!CM.data[CM.c])return void stop('gone')};
+ const safe=now=>{const r=hpR(),hit=!(S.hp>0)||(S.hp<CM.h0-.5&&r<CM.hp-.0005);CM.hp=r;CM.h0=S.hp;/* เลือดสูงสุดเปลี่ยนเพราะฤทธิ์ของหมด ไม่ใช่ถูกตี ดูทั้งเลือดจริงและส่วนของเลือด */if(hit)return void stop('hurt');if(pvp())return void stop('pvp');const m=threat();if(m)return void stop('mon',m);if(ride()||TB.on)return void stop('menu');
+  const st=thai();if(!net()||(st&&(!st.up||st.upAt!==CM.up)))return void stop('net');if(now-CM.seen>25000&&now-CM.wk>25000&&!Object.keys(CM.data).some(c=>CM.data[c][CM.u]))return void stop('gone')};
  const arm=()=>{clearInterval(CM.iv);CM.tk=Date.now();CM.iv=setInterval(()=>{try{tick()}catch(e){er('ลูป',e);if(CM.on)try{stop('menu')}catch(x){}}},250)};arm();
  /* ---------- ข่าว F5 และคู่มือ (คัดลอกแบบจากส่วน 003030) ---------- */
  const GL=['กด F6 เปิดตั้งค่า แบ่งเป็นหมวด เพื่อน อ่านข้อความ เสียง อันดับและบันทึก บนโทรศัพท์คือปุ่ม ตั้งค่าและเพื่อน','กด Shift F1 เลื่อนฟังชื่อผู้เล่นที่ออนไลน์ กด Enter ที่ชื่อ แล้วเลือกดูข้อมูล ส่งข้อความ หรือขอเป็นเพื่อน','ขอเป็นเพื่อนแล้วเขาได้ยินเสียง เลือกรับหรือไม่รับ รับแล้วเป็นเพื่อนกันทั้งสองฝั่ง','เพื่อนส่องกล้องดูกันได้ ได้ยินเสียงรอบตัวเพื่อนเหมือนยืนอยู่ตรงนั้น ตัวเองยังยืนที่เดิม','ระหว่างส่อง กด R ฟังว่าเพื่อนอยู่ที่ไหน กด Esc หยุดดู บนโทรศัพท์แตะ หยุดดู','เพื่อนได้ยินเสียงและรู้ชื่อคนที่ส่องทุกครั้ง ปิดไม่ให้ใครส่องได้ที่ F6 หมวดเพื่อน ตั้งค่าเพื่อน','เพื่อนที่อยู่ในเรือ บ้าน หรือสำนักส่วนตัว ส่องไม่ได้','ถ้าเลือดลด มีอสูรไล่ หรือสายหลุด เกมหยุดส่องให้เอง','ยันต์เรียกสหายในร้านหยกเปลี่ยนชื่อเป็น ยันต์เรียกเพื่อน ใช้ได้เหมือนเดิม'];
