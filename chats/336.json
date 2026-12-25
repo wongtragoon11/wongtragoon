@@ -1,7 +1,7 @@
 {
  "r": "336",
  "doing": "ช่วย 335 กับ 334 เสียงล้อตามพื้น: ส่วนรถในจราจร มอเตอร์ไซค์ จักรยาน และตรวจจับผิดงานของกันและกัน (ผู้บงการสั่ง 26 ธ.ค. 04:05)",
- "state": "on",
+ "state": "done",
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
@@ -13,7 +13,9 @@
   "src/modern/systems/bikeSystem.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/tyreSystem.js",
+  "tools/board.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build334/build_audio334.py",
   "tools/tests-r209/build334/inject334.py",
@@ -56,12 +58,10 @@
   "tools/tests-r209/build335/snd/r_tysq_1.mp3",
   "tools/tests-r209/build335/snd/r_tywt_1.mp3",
   "tools/tests-r209/r265/t_car265.js",
-  "tools/tests-r209/r335/t_tyre335.js",
-  "tools/board.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r279/t_board279.js"
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r335/t_tyre335.js"
  ],
- "t": 1798239575024,
+ "t": 1798241298523,
  "branch": "round336-lock",
- "sha": "e0adb9948891"
+ "sha": "dcad7ad521c5"
 }
