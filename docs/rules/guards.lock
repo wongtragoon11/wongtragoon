@@ -1470,6 +1470,7 @@ reg B328-01 = 1
 reg B328-02 = 1
 reg B328-03 = 1
 reg B328-04 = 1
+reg B328-05 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
