@@ -8,7 +8,7 @@
 //   เปลี่ยนไฟล์แล้วมีผลเองภายในไม่กี่วินาที ไม่ต้องเริ่มบริการใหม่ ผู้เล่นไม่หลุด   เริ่มบริการใหม่แล้วทำต่อจากไฟล์เดิม
 //   ไม่มีไฟล์ ไฟล์เสีย หรือค่าผิดรูป = คิดและจดอย่างเดียวเสมอ เปิดเองโดยไม่มีคำสั่งไม่ได้
 //   รายการเหตุเป็นค่าของเครื่องจริง ไม่อยู่ในคลัง ไม่ออกบันทึกงานและหน้าสถานะ (คลังเปิดสาธารณะ) หน้าสถานะบอกแค่เปิดหรือปิดกับจำนวน
-const fs = require('fs'), { DEF: PD } = require('./proof'), RX = /^!?[a-z0-9*]{1,12}:[a-z0-9*]{1,12}$/, RW = /^\*:[a-z0-9]{1,12}$/, BOOK = { mon: 'money', itm: 'items', rlm: 'realm', jad: 'jade' }, OBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const fs = require('fs'), { DEF: PD } = require('./proof'), RX = /^!?[a-z0-9*]{1,12}:[a-z0-9*]{1,12}$/, RW = /^\*:[a-z0-9]{1,12}$/, BOOK = { mon: 'money', itm: 'items', rlm: 'realm', jad: 'jbook' }, OBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const lists = (R, rx) => OBJ(R) && !Object.keys(R).some(k => !Object.prototype.hasOwnProperty.call(BOOK, k) || !Array.isArray(R[k]) || R[k].length > 120 || !R[k].every(x => typeof x === 'string' && rx.test(x)));
 const check = j => {
   if (!OBJ(j) || typeof j.id !== 'string' || !/^[A-Za-z0-9_-]{4,40}$/.test(j.id)) return 'badid'; if (j.on !== 0 && j.on !== 1) return 'badon'; if (j.back !== undefined && !(Number.isInteger(j.back) && j.back >= 1 && j.back <= 720)) return 'badback';
@@ -18,8 +18,8 @@ const check = j => {
 };
 // อ่านไฟล์หนึ่งครั้ง {none} ไม่มีไฟล์  {err} ใช้ไม่ได้  {j} ใช้ได้
 const read = file => { let t; try { t = fs.readFileSync(file, 'utf8'); } catch (e) { return e && e.code === 'ENOENT' ? { none: 1 } : { err: 'read' }; } let j = null; try { j = JSON.parse(t); } catch (e) { return { err: 'json', t }; } const err = check(j); return err ? { err, t } : { j, t }; };
-// โหมดและรายการของสมุดเล่ม k ตามไฟล์   base โหมดของเครื่อง (TH_SETTLE) 0 = ปิดผู้แก้ยอดทั้งระบบ สวิตช์เปิดไม่ได้
-const want = (r, base, k) => (base === 0 ? { mode: 0, real: [] } : r.none ? { mode: base, real: null } : r.j && r.j.on === 1 ? { mode: 2, real: ((r.j.real || {})[k] || []).slice() } : { mode: 1, real: [] });
+// โหมดและรายการของสมุดเล่ม k ตามไฟล์   base โหมดของเครื่อง (TH_SETTLE) 0 = ปิดผู้แก้ยอดทั้งระบบ สวิตช์เปิดไม่ได้   เล่มที่คำสั่งไม่ได้เอ่ยถึงจดอย่างเดียวตามเดิม ยกเว้นตอนถอนคืนซึ่งทำทุกเล่ม
+const want = (r, base, k) => { if (base === 0) return { mode: 0, real: [] }; if (r.none) return { mode: base, real: null }; const j = r.j && r.j.on === 1 ? r.j : null, L = (j && (j.real || {})[k]) || [], w = (j && j.wait && j.wait.real[k]) || []; return j && (j.back || L.length || w.length) ? { mode: 2, real: L.slice() } : { mode: 1, real: [] }; };
 class Judge {
   constructor(srv, o) { this.srv = srv; this.o = Object.assign({ file: '', every: 2000, base: 1, real: [], log: () => { }, now: Date.now }, o || {}); this.r = { none: 1 }; this.key = null; this.again = {}; this.rp = {}; this.rt = {}; this.at = 0; this.err = ''; this.gave = 0; }
   book(k) { const M = this.srv.S[BOOK[k]]; return M && M.fx && M.on ? M : null; }
