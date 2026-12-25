@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # สำรองฐานข้อมูล Realtime Database ของเกมทั้งก้อน แล้วเข้ารหัส (ใช้ใน GitHub Actions เท่านั้น)
-# ต้องมี FIREBASE_DB_SECRET (รหัสลับฐานข้อมูล) และ BACKUP_PASSWORD (รหัสผ่านเปิดไฟล์สำรอง) ใน GitHub Secrets
+# ต้องมี FIREBASE_DB_SECRET (รหัสลับฐานข้อมูล) ใน GitHub Secrets และกุญแจของไฟล์สำรองที่ขั้น door-ssh.sh key เตรียมไว้ (รอบ 316 server/deploy/backup-seal.sh) เปิดไฟล์ด้วย: bash server/deploy/backup-seal.sh dec ไฟล์ - | tar -xzf -
 set -euo pipefail
 DB_URL="${DB_URL:-https://wongtragoon-6123-default-rtdb.firebaseio.com}"
 OUT="${OUT:-out}"
 SKIP=" presence boom voice vmsg devdiag "   # ข้อมูลชั่วคราว (ตำแหน่งสด เสียงดังไกล เสียงคุย ข้อความเสียง รายงานเครื่อง) ไม่ต้องสำรอง
 if [ -z "${FIREBASE_DB_SECRET:-}" ]; then echo "::error::ยังไม่ได้ตั้ง FIREBASE_DB_SECRET ใน GitHub Secrets"; exit 1; fi
-if [ -z "${BACKUP_PASSWORD:-}" ] || [ "${#BACKUP_PASSWORD}" -lt 8 ]; then echo "::error::ยังไม่ได้ตั้ง BACKUP_PASSWORD ใน GitHub Secrets หรือสั้นกว่า 8 ตัว"; exit 1; fi
-echo "::add-mask::${FIREBASE_DB_SECRET}"; echo "::add-mask::${BACKUP_PASSWORD}"
+SEAL="$(cd "$(dirname "$0")/.." && pwd)/server/deploy/backup-seal.sh"; if [ ! -s "${BK_KEY:-${RUNNER_TEMP:-/tmp}/ipo-door/k.bk}" ]; then echo "::error::ยังไม่ได้เตรียมกุญแจของไฟล์สำรอง ต้องมีขั้น door-ssh.sh key ก่อน"; exit 1; fi
+echo "::add-mask::${FIREBASE_DB_SECRET}"
 STAMP="$(TZ=Asia/Bangkok date +%Y-%m-%d_%H%M)"
 WORK="$(mktemp -d)"; DIR="$WORK/backup-$STAMP"; mkdir -p "$DIR" "$OUT"
 get() { curl -sS -f --retry 3 --retry-delay 5 --max-time 600 -o "$2" "$DB_URL/$1.json?auth=${FIREBASE_DB_SECRET}&$3"; }
@@ -42,13 +42,13 @@ except Exception: pass
 json.dump({'time':stamp,'ok':int(ok),'fail':int(fail),'failed':failed.split(),'skipped':skipped.split(),'saves':saves,'bytes':files},open(os.path.join(d,'manifest.json'),'w'),ensure_ascii=False,indent=1)
 PY
 tar -C "$WORK" -czf "$WORK/backup-$STAMP.tar.gz" "backup-$STAMP"
-openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSWORD -in "$WORK/backup-$STAMP.tar.gz" -out "$OUT/backup-$STAMP.tar.gz.enc"
+bash "$SEAL" enc "$WORK/backup-$STAMP.tar.gz" "$OUT/backup-$STAMP.tar.gz.v2.enc"
 # ตรวจว่าเปิดไฟล์ที่เข้ารหัสกลับได้จริง ก่อนเก็บ
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$OUT/backup-$STAMP.tar.gz.enc" | tar -tzf - >/dev/null
+bash "$SEAL" dec "$OUT/backup-$STAMP.tar.gz.v2.enc" - | tar -tzf - >/dev/null
 SAVES="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["saves"])' "$DIR/manifest.json")"
-SIZE="$(du -h "$OUT/backup-$STAMP.tar.gz.enc" | cut -f1)"
+SIZE="$(du -h "$OUT/backup-$STAMP.tar.gz.v2.enc" | cut -f1)"
 { echo "## สำรองข้อมูล $STAMP"; echo "- สำรองสำเร็จ $ok ส่วน ล้มเหลว $fail ส่วน${failed:+ (}${failed# }${failed:+)}"; echo "- เซฟผู้เล่น $SAVES บัญชี"; echo "- ขนาดไฟล์เข้ารหัส $SIZE"; echo "- ข้ามข้อมูลชั่วคราว:${skipped}"; } >> "${GITHUB_STEP_SUMMARY:-/dev/stdout}"
-echo "name=backup-$STAMP" >> "${GITHUB_OUTPUT:-/dev/null}"
+echo "name=backup-$STAMP-v2" >> "${GITHUB_OUTPUT:-/dev/null}"
 # รอบ 267 ขั้นที่ 3 ส่วนที่ 2ง: ตัวย้ายวันย้ายจริง (server/deploy/migrate-live.sh) ขอโฟลเดอร์ข้อมูลที่เพิ่งดึงไว้ใช้ต่อด้วย KEEP_DIR (ต้องยังไม่มีอยู่) ปกติไม่ตั้ง ข้อมูลดิบถูกลบเหมือนเดิม
 if [ -n "${KEEP_DIR:-}" ] && [ "$fail" -eq 0 ]; then if [ -e "$KEEP_DIR" ]; then echo "::error::KEEP_DIR มีอยู่แล้ว"; rm -rf "$WORK"; exit 1; fi; mv "$DIR" "$KEEP_DIR"; fi
 rm -rf "$WORK"

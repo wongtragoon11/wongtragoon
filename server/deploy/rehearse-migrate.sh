@@ -2,26 +2,22 @@
 # ซ้อมย้ายข้อมูล (รอบ 267 ขั้นที่ 3 ส่วนที่ 1) รันใน GitHub Actions เท่านั้น สั่งผ่าน .github/workflows/migrate-rehearsal.yml
 # ไม่อ่าน Firebase (ไม่กินโควตา) ไม่แตะเครื่องเซิร์ฟเวอร์ไทย ไม่เก็บอะไรไว้: เอาไฟล์สำรองรายวันล่าสุดที่ tools/backup.sh ทำและเข้ารหัสไว้
 # มาถอดรหัสในเครื่องของ GitHub ย้ายเข้าไฟล์ฐานข้อมูลใหม่ด้วย server/src/migrate.js พิมพ์สรุปที่มีแต่ชื่อช่องกับตัวเลข แล้วลบทุกอย่างทิ้ง
-# ต้องมี BACKUP_PASSWORD (รหัสผ่านเปิดไฟล์สำรอง) และ GH_TOKEN (สิทธิ์อ่าน Actions ของคลังนี้) ไม่มีความลับในไฟล์นี้
+# ต้องมีกุญแจของไฟล์สำรองที่ขั้น door-ssh.sh key เตรียมไว้ และ GH_TOKEN (สิทธิ์อ่าน Actions ของคลังนี้) ไม่มีความลับในไฟล์นี้
 # ห้ามเพิ่มคำสั่งที่พิมพ์ชื่อไฟล์หรือเนื้อไฟล์ของข้อมูล (ชื่อไฟล์ลูกคือรหัสบัญชี) บันทึกของคลังสาธารณะเปิดอ่านได้ทุกคน
 set -euo pipefail
 REPO="${GITHUB_REPOSITORY:-wongtragoon11/wongtragoon}"
-if [ -z "${BACKUP_PASSWORD:-}" ]; then echo "::error::ยังไม่ได้ตั้ง BACKUP_PASSWORD ใน GitHub Secrets"; exit 1; fi
-echo "::add-mask::${BACKUP_PASSWORD}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/art" "$WORK/x"
 if [ -n "${REHEARSE_ENC:-}" ]; then
   ENC="$REHEARSE_ENC"   # ใช้ทดสอบตัวสคริปต์ในเครื่องพัฒนาด้วยไฟล์สำรองจำลองเท่านั้น
 else
-  RUN="$(gh run list -R "$REPO" --workflow backup.yml --status success --limit 1 --json databaseId -q '.[0].databaseId // empty')"
-  case "$RUN" in ''|*[!0-9]*) echo "::error::ไม่พบรอบสำรองข้อมูลที่สำเร็จ"; exit 1;; esac
-  echo "ใช้ไฟล์สำรองของรอบ $RUN (เริ่ม $(gh run view "$RUN" -R "$REPO" --json createdAt -q .createdAt) เวลาสากล)"
-  gh run download "$RUN" -R "$REPO" --dir "$WORK/art" >/dev/null 2>&1 || { echo "::error::ดาวน์โหลดไฟล์สำรองไม่ได้ (อาจหมดอายุ 30 วัน)"; exit 1; }
-  ENC="$(find "$WORK/art" -type f -name '*.enc' | head -n 1)"
+  NAME="$(GITHUB_REPOSITORY="$REPO" bash "$HERE/backup-seal.sh" get '^backup-[0-9]{4}-' "$WORK/art")" || { echo "::error::หยิบไฟล์สำรองล่าสุดไม่ได้"; exit 1; }
+  echo "ใช้ไฟล์สำรอง $NAME"; ENC="$(find "$WORK/art" -type f -name '*.v2.enc' | sed -n 1p)"
 fi
 if [ -z "$ENC" ] || [ ! -f "$ENC" ]; then echo "::error::ไม่พบไฟล์สำรองที่เข้ารหัส"; exit 1; fi
 echo "ขนาดไฟล์สำรองที่เข้ารหัส $(du -m "$ENC" | cut -f1) เมกะไบต์"
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$ENC" 2>/dev/null | tar -xzf - -C "$WORK/x" 2>/dev/null || { echo "::error::ถอดรหัสหรือแตกไฟล์สำรองไม่ได้"; exit 1; }
+bash "$HERE/backup-seal.sh" dec "$ENC" - 2>/dev/null | tar -xzf - -C "$WORK/x" 2>/dev/null || { echo "::error::ถอดรหัสหรือแตกไฟล์สำรองไม่ได้"; exit 1; }
 DIR="$(find "$WORK/x" -mindepth 1 -maxdepth 1 -type d -name 'backup-*' | head -n 1)"
 if [ -z "$DIR" ]; then echo "::error::ไฟล์สำรองไม่มีโฟลเดอร์ข้อมูล"; exit 1; fi
 echo "ขนาดข้อมูลหลังแตกไฟล์ $(du -sm "$DIR" | cut -f1) เมกะไบต์"

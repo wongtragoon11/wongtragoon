@@ -174,7 +174,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ringM=()=>{try{const ST=STM(),v=ST&&ST.has()?ST.get('phR'):0;return Number.isInteger(v)&&v>=0&&v<=RINGS?v:0}catch(e){return 0}};
  const vibOn=()=>ringM()===RINGS;
  const vib=()=>{P.vib=(P.vib||0)+1;fxi('mwphvib',P.scr?1:2);act('mwphvib')};
- const ring=()=>{if(vibOn())vib();else{fxi('mwphring',ringI()+1);act('mwphring')}};
+ /* รอบ 312: เสียงเรียกเข้าจากร้านหยก (HOOK.jg) ต่อท้าย 3 แบบเดิมในแถวเดิม เลขแบบ 0 ถึง 2 เดิม RINGS สั่น 11 ถึง 13 จากร้านหยก ช่อง phR ยังรับเฉพาะเลขเดิม แบบจากร้านหยกจำใน S.jg */
+ const jR=()=>{try{return HOOK.jg?HOOK.jg.ring():0}catch(e){return 0}},rgNow=()=>vibOn()?RINGS:jR()?10+jR():ringI(),rgL=()=>{const L=[];for(let i=0;i<RINGS;i++)L.push(i);try{if(HOOK.jg)HOOK.jg.rings().forEach(i=>L.push(10+i))}catch(e){}L.push(RINGS);return L},rgT=n=>n===RINGS?'แบบสั่น':n>10?HOOK.jg.ringN(n-10):'แบบที่ '+(n+1);
+ const ringSet=n=>{try{const ST=STM(),j=n>10?n-10:0;if(!ST||!ST.has()||!rgL().includes(n)||!ST.set('phR',j?0:n))return false;if(HOOK.jg)HOOK.jg.ringPut(j);return true}catch(e){bad('เปลี่ยนเสียงเรียกเข้า',e);return false}};
+ const ring=()=>{if(vibOn())vib();else if(!(jR()&&HOOK.jg.ringPlay())){fxi('mwphring',ringI()+1);act('mwphring')}};
  const note=()=>{if(vibOn())vib();else{fx('mwphnote');act('mwphnote')}};
  const rdTxt=()=>jk()==='del'?'กำลังส่งของอยู่':O.acc?'รับออเดอร์ไว้แล้ว รอไปรับถุงที่ร้าน':O.off?'มีออเดอร์รอกดรับ':O.on?'เปิดรับงานอยู่ รอออเดอร์':'ปิดรับงานอยู่';
  const online=()=>{try{if(!MW.inMw)return false;if(!MW.in1){tell('ย่านนี้ไม่มีงานส่งอาหาร มีเฉพาะย่านรื่นรมย์');return false}/* รอบ 238 */if(DV.on){tell('ปิดรับงานขับรถก่อน');return false}/* รอบ 245 */if(O.on){tell('เปิดรับงานอยู่แล้ว');return false}
@@ -377,7 +380,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55): งาน (G) ร่างกาย (H) นาฬิกา (Shift เท่ากับ) แผนที่ (M) มีปุ่มของตัวเองอยู่แล้ว เอาออกจากโทรศัพท์ ห้ามใส่กลับ (precheck ตรวจ) */
   {const X=MW.sys.wx,w=X&&X.nowTxt?X.nowTxt():'';if(w)it.push({t:'อากาศ '+w,a:'wx'})}/* รอบ 266: พยากรณ์อากาศ */
   it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
-   {t:'เสียงเรียกเข้า '+(vibOn()?'แบบสั่น':'แบบที่ '+(ringI()+1)),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
+   {t:'เสียงเรียกเข้า '+rgT(rgNow()),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
  const reItems=()=>{try{if(mode==='menu'&&mn&&mn.mw==='phone'){const i=mn.i|0,L=items();mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}catch(e){}};
  function open(q){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
    if(!q&&!P.scr){P.opn++;fx('mwphun');act('mwphone')}P.scr=1;want();/* หน้าจอเปิดอยู่แล้ว (กด C ซ้ำ) ไม่เล่นเสียงปลดล็อกซ้ำ */
@@ -386,7 +389,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      if(a==='rst')return tell(rideTxt()||'ไม่มีรถที่เรียกไว้',1);if(a==='money')return tell(moneyTxt(),1);if(a==='wx')return MW.sys.wx&&MW.sys.wx.fore(()=>open(1));if(a==='how')return MW.read('วิธีใช้โทรศัพท์',HOW,'phread',()=>open(1));
      if(a==='stb'){try{const I9=MW.sys.isle;if(I9&&I9.book)return I9.book()}catch(e){}return tell('เปิดสมุดสะสมไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}/* รอบ 242 */
      if(a==='home'){let t='';try{const HM=HMS();t=HM&&HM.leaseTxt?HM.leaseTxt():''}catch(e){}return tell(t||'คุณยังไม่ได้เช่าห้อง',1)}
-     if(a==='ring'){const ST=STM(),n=(ringM()+1)%(RINGS+1);if(ST&&ST.has()&&ST.set('phR',n)){if(n===RINGS){fxi('mwphvib',1);reItems();tell('เปลี่ยนเป็นแบบสั่น',1)}else{fxi('mwphring',n+1);reItems();tell('เปลี่ยนเสียงเรียกเข้าเป็นแบบที่ '+(n+1),1)}}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
+     if(a==='ring'){const L9=rgL(),n=L9[(L9.indexOf(rgNow())+1)%L9.length];if(ringSet(n)){if(n===RINGS)fxi('mwphvib',1);else if(n>10)HOOK.jg.ringPlay(1);else fxi('mwphring',n+1);reItems();tell(n===RINGS?'เปลี่ยนเป็นแบบสั่น':'เปลี่ยนเสียงเรียกเข้าเป็น'+rgT(n),1)}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
      close();
      if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rx')cancel('ยกเลิกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='odec')decline();else if(a==='ogo')goStore();else if(a==='dacc')dvAcc();else if(a==='ddec')dvDec();else if(a==='dnav')dvNav();else if(typeof x.f==='function')x.f()}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
  /* ---------- ปุ่มตามสถานการณ์บนมือถือ ---------- */
@@ -463,7 +466,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const voiceOk=()=>{try{const b=BKS();if(!b||!b.RV)return true;return !!RD.ph||!b.RV.has(GH)}catch(e){return true}};
  MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,dvZ,dvLen,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
   ride:()=>RD,riding:()=>RD.ph==='ride',rdOn:()=>!!O.on,fare,route,prefix,rideOk,dropOk,dests,cant,rideTxt,rdTxt,ordTxt,howRd,moneyTxt,items,
-  open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,vibOn,vib,note,cashFx,sndNeed,hasPhone,
+  open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,ringSet,rgL,rgNow,rgT,vibOn,vib,note,cashFx,sndNeed,hasPhone,
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
   init:()=>{gPut19();gPut20();gPut245();if(!P.iv)P.iv=setInterval(drive,60)},
   start:()=>{gPut19();gPut20();gPut245();setTimeout(()=>{gPut19();gPut20();gPut245()},4000)},

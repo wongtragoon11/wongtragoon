@@ -22,18 +22,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัว ขั้นถัดไปใช้กุญแจของไฟล์สำรองที่คิดไว้แล้ว (รอบ 316 server/deploy/backup-seal.sh)
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
       - name: เปิดคืน
         env:
           GH_TOKEN: ${{ github.token }}
           FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
-          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: |
           set -euo pipefail
-          W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT; F=""
-          for RUN in $(gh run list -R "$GITHUB_REPOSITORY" --workflow migrate-live.yml --limit 20 --json databaseId -q '.[].databaseId'); do
-            rm -rf "$W/a"; gh run download "$RUN" -R "$GITHUB_REPOSITORY" --dir "$W/a" >/dev/null 2>&1 || continue
-            F="$(find "$W/a" -type f -name 'firebase-rules-before-close.json.enc' | head -n 1)"; [ -z "$F" ] || break
-          done
+          W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
+          N="$(bash server/deploy/backup-seal.sh get '^migrate-live-[0-9]+(-v2)?$' "$W/a")"; echo "ใช้กฎเดิมจาก $N"
+          F="$(find "$W/a" -type f -name 'firebase-rules-before-close.json.v2.enc' | sed -n 1p)"
           [ -n "$F" ] || { echo "::error::ไม่พบไฟล์กฎเดิมในไฟล์แนบของรอบย้ายจริง"; exit 1; }
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "$F" -out "$W/rules.json"
+          bash server/deploy/backup-seal.sh dec "$F" "$W/rules.json"
           node --no-warnings server/deploy/fb-writes.js open "$W/rules.json"
