@@ -3,7 +3,7 @@
 // ของที่เป็นชิ้นใน S.inv อยู่ในกระเป๋าของโลกผู้ฝึกตนเอง ไฟล์นี้เพิ่มแถวของที่คิดจากบันทึกการซื้อ (ของแต่ง เครื่องดนตรี กลองชุด สิทธิ์ ฉายา) และของใช้กับกล่องในโลกอื่น
 // เพิ่มของใหม่ในร้านต้องมีแถวใน TB (หรือเป็นชิ้นใน S.inv) และบอกโลกที่ใช้ได้ ไม่มีแล้วตัวตรวจตอนเริ่มฟ้อง ใช้ได้ไม่ครบทุกโลกต้องบอกเหตุใน ONLY
 
-//#region [game 003130] รอบ 326 ของร้านหยกในกระเป๋าทุกโลก: เครื่องดนตรี กลองชุด ของแต่ง ลูกแก้ว ฉายา สิทธิ์ ของใช้ และกล่อง | HOOK.jbag
+//#region [game 003140] รอบ 326 ของร้านหยกในกระเป๋าทุกโลก: เครื่องดนตรี กลองชุด ของแต่ง ลูกแก้ว ฉายา สิทธิ์ ของใช้ และกล่อง | HOOK.jbag
 {const N='กระเป๋าของร้านหยก',P=window.__PRM126,CN='ของร้านหยก',W3={x:'x',mw:'m',rj:'r'},ALL='xmr',J={err:0,es:'',n:0},er=(w,e)=>{J.err++;J.es=w+' '+((e&&e.message)||e);try{bugLog(N,J.es)}catch(x){}};
  const own=g=>!!(P.own&&P.own.has(g)),SH=i=>P.SHI[i],cnt=id=>P.cntC(id),jg=()=>HOOK.jg,back=id=>()=>{const U=window.__BAGU;if(U&&U.back)U.back(id);else{mode='play';mn=null}},out=f=>()=>{mode='play';mn=null;f()},info=t=>[{t:'ฟังรายละเอียด',f:()=>say(t,1)}];
  /* ONLY: ของที่ใช้ได้ไม่ครบทุกโลก พร้อมเหตุ */
@@ -44,4 +44,4 @@
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(HOOK.jbag!==API){put();fx.push(['jbag',N+' ใส่ตัวเชื่อมคืน'])}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const no=Object.keys(P.SHI).filter(i=>!where(i)&&!SVC[i]);if(no.length)is.push(N+': ซื้อแล้วไม่มีในกระเป๋าโลกไหนเลย '+no.slice(0,5).join(' ')+' เพิ่มแถวใน TB ของ jade-bag.js');TB.forEach(r=>{if(r.w!==ALL&&!r.why)is.push(N+': '+r.id+' ใช้ได้ไม่ครบทุกโลกแต่ไม่ได้บอกเหตุ');if(!/^\$j[a-z0-9]{1,18}$/.test(r.id))is.push(N+': รหัสแถวผิดรูป '+r.id)});if(new Set(TB.map(r=>r.id)).size!==TB.length)is.push(N+': รหัสแถวซ้ำ')}catch(e){is.push(N+' ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }
-//#endregion [game 003130]
+//#endregion [game 003140]

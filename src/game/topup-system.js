@@ -69,7 +69,7 @@ try{(()=>{
   {i:'pktrav',p:219,n:'กล่องนักเดินทางพันลี้',cb:[['cwarp',5],['cspd3',2],['chide',2],['cmjp',2]]},
   {i:'pkforge',p:389,n:'กล่องช่างหลอมศาสตรา',cb:[['cfgsure',3],['cfg15',5],['cfgsafe',5]]},
   {i:'pkpet',p:299,n:'กล่องเลี้ยงสัตว์อสูร',cb:[['cpet',5],['cfruit',3],['cx2a',2]]},
-  /* รอบ 294 */{i:'pkstart',p:350,n:'กล่องเริ่มต้น',cb:[['cx2b',1],['cguard',1],['cluck1',2],['crev',2],['cfruit',1],['cpot',5],['cwarp',3],['cmark',2],['csick',1],['cspd1',1]]},
+  {/* รอบ 294 */i:'pkstart',p:350,n:'กล่องเริ่มต้น',cb:[['cx2b',1],['cguard',1],['cluck1',2],['crev',2],['cfruit',1],['cpot',5],['cwarp',3],['cmark',2],['csick',1],['cspd1',1]]},
   {i:'pkcity',p:249,n:'กล่องคนเมือง ใช้ในโลกมนุษย์',cb:[['cwork',5],['cgrow',6],['cfire',3]]},
   {i:'pkmate',p:229,n:'กล่องเพื่อนร่วมทาง',cb:[['ccall',5],['cmark',5],['cwarp',3],['cfire',2]]},
   {i:'pkgath',p:229,n:'กล่องนักเก็บเกี่ยว',cb:[['csick',3],['cpick',3],['chide',2],['cspd3',1]]},
