@@ -3,19 +3,35 @@
  "doing": "ขึ้นเว็บแล้ว 22:46 เหลือข้อความ F4 เรื่อง TikTok ซึ่งไปกับรอบ 326 (ed7d466c)",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/rules/clip-channels.json",
+  "server/src/clip-rules.js",
+  "server/src/clips.js",
+  "server/src/hitin.js",
+  "server/src/store.js",
+  "server/test/t_clips323.js",
+  "server/test/t_hitin306.js",
   "src/game/inspector.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
+  "tools/board.js",
+  "tools/gate-cloud.js",
+  "tools/gate.js",
   "tools/msglen-allow.json",
   "tools/tests-r209/r262/t_r262.js",
   "tools/tests-r209/r265/t_car265.js",
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r277/t_name277.js",
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r322/live322.js",
-  "tools/tests-r209/r322/t_tik322.js"
+  "tools/tests-r209/r322/t_tik322.js",
+  "tools/tests-r209/r325/engine325.js"
  ],
- "t": 1798219246889,
+ "t": 1798219810429,
  "branch": "HEAD",
- "sha": "2f1d517f625e"
+ "sha": "113a186ffa02"
 }
