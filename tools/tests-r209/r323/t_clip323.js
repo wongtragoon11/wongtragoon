@@ -63,6 +63,8 @@ const install = async P => {
     T('ข7 เจ้าของลงจากรถ เพลงจบแล้วคนในรถยังได้ยินเพลงถัดไปของหมวดเดิม', on && nb && /^STR/.test(qb[qb.length - 1]) && qb[qb.length - 1] !== v0 && d[1] === 9000, { on, nb, qb, v0, d });
     await rd(A, '(R.OW.seatT=Date.now()-R.NXOUT-1000,1)'); const off = await until(A, `!${RD}.OW.on`, 20000); T('ข8 เจ้าของหายไปนานเกิน 15 นาที เพลงจบแล้ววิทยุดับ ไม่มีเพลงผีในลานจอด', off, off); await sit(); await until(A, `!!${CR}.C.on`, 6000); }
   { await rd(A, `(R.ownStart(${J(v11('STR', 2))},'สตริง'),1)`); await until(A, `(()=>{const o=${RD}.OW.on;return !!o&&o.v===${J(v11('STR', 2))}})()`, 8000); await rd(A, '(R.RX.gestT=Date.now()-R.NXIDLE-1000,1)'); y = await hr(A, async () => { await until(A, `!${RD}.OW.on`, 20000); await sleep(600); }, 100); T('ข9 ไม่ได้กดปุ่มนานเกิน 2 ชั่วโมง หยุดเล่นต่อเองแล้วบอกครั้งเดียว ไม่เปลืองอินเทอร์เน็ตของคนที่วางเครื่องไว้', y.filter(t => /^หยุดเล่นต่อเอง/.test(t)).length === 1, y); }
+  { const g0 = await rd(A, 'R.NX.g'); await rd(A, "(R.nxSrc('mix'),R.NX.it=null,R.NX.busy=0,R.NX.t=0,R.NX.miss=0,R.nxPrep(),1)"); const w = await until(A, `${RD}.NX.miss>0||!!${RD}.NX.it`, 8000), z = await rd(A, '[R.NX.it&&R.NX.it.v,R.NX.miss]'), g9 = await A.ev("(()=>{const K=window.__MW.sys.tiktok;return K?String(K.PG.g):''})()");
+    T('ข10 เล่นต่อเองในหมวดที่ยังไม่มีคลิป เกมไม่เอาคลิปของหมวดอื่นมาแทน และชื่อรวมคลิปของหน้า TikTok ไม่ซ้ำกับหมวดในคลัง', w && z[0] === null && z[1] >= 1 && !(g9 in CN), { w, z, g9 }); await rd(A, `(R.nxSrc(${J(g0)}),1)`); }
 
   // ---------- ค ค้น วางลิงก์ เข้าคลังให้ทุกคน ----------
   const search = async (P, q) => { await menu9(P); await pick(P, /^ค้นหาเพลง$/); await sleep(200); await P.type(q); return wm(P, '/^ผลค้น/', 6000); };

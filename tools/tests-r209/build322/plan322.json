@@ -1,0 +1,10 @@
+{
+ "r_mwrarr_1": {"kind": "amb", "as": "รถไฟฟ้าเข้าสถานี", "want": "Subway, metro, underground|Train|Rail transport", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 1 ในหน้าฟัง 25 ธ.ค. 2569"},
+ "r_mwrlvo_1": {"kind": "amb", "as": "รถไฟฟ้าออกจากสถานี คนข้างนอกได้ยิน", "want": "Subway, metro, underground|Train|Rail transport", "owner": "ผู้บงการสั่ง 25 ธ.ค. 2569 18:30 ให้มีคนข้างนอกได้ยินเสียงไปตอนไหน เลือกเสียงที่ 2"},
+ "r_mwrlvi_1": {"kind": "amb", "as": "รถไฟฟ้าออกจากสถานี คนที่นั่งข้างในได้ยิน", "want": "Subway, metro, underground|Train|Rail transport", "owner": "ผู้บงการสั่ง 25 ธ.ค. 2569 18:30 เวลานั่งข้างในก็ได้ยินเสียงออก เลือกเสียงที่ 1"},
+ "r_mwrin_1": {"kind": "amb", "as": "ในตู้รถไฟฟ้าตอนวิ่ง", "want": "Subway, metro, underground|Train|Rail transport", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 1 ในหน้าฟัง 25 ธ.ค. 2569"},
+ "r_mwrdcl_1": {"kind": "amb", "as": "เสียงเตือนแล้วประตูรถไฟฟ้าปิด", "want": "Beep, bleep|Smoke detector, smoke alarm|Subway, metro, underground", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 1 ในหน้าฟัง 25 ธ.ค. 2569"},
+ "r_mwchime_1": {"kind": "ui", "as": "กริ่งประตูร้านสะดวกซื้อ", "want": "Doorbell|Ding-dong|Bell|Chime", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 2 ในหน้าฟัง 25 ธ.ค. 2569"},
+ "r_mwsdoor_1": {"kind": "item", "as": "ประตูเลื่อนอัตโนมัติของร้านสะดวกซื้อ", "want": "Sliding door|Door", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 2 ในหน้าฟัง 25 ธ.ค. 2569"},
+ "r_lncbl_1": {"kind": "item", "as": "ไฟเลี้ยวของรถ", "want": "Tick-tock|Tick|Clock", "owner": "ผู้บงการฟังแล้วเลือกเสียงที่ 1 ในหน้าฟัง 25 ธ.ค. 2569"}
+}
