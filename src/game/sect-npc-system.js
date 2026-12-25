@@ -78,7 +78,7 @@ Object.assign(NPC7,{
      if(S.frag[x.id]>=x.need){S.sec.push(x.id);say('ปลดล็อกตำราลับ '+x.n+' '+x.d);sfx('levelup')}}}
    rumAdv('kill',1);
   }catch(e){}});/* ตำราลับ: ตะขอหลังสังหาร (เดิมห่อ kill) */
- HOOK.secHit=t=>{if(hasSec('dbl')&&Math.random()<.15&&t&&!t.dead&&t.hp>0){const d=Math.max(1,Math.round(atk()*.7*100/(100+monDef(t))*monMul(t)));t.hp-=d;if(t.pws||BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);dmgSay(d,'ฟันซ้ำ โจมตีเพิ่ม '+d);if(t.hp<=0)kill(t)}};/* ตำราลับฟันซ้ำ: useSlot ต้นฉบับเรียกหลังตีโดน (เดิมห่อ useSlot) */
+ HOOK.secHit=t=>{if(hasSec('dbl')&&Math.random()<.15&&t&&!t.dead&&t.hp>0){const d=Math.max(1,Math.round(atk()*.7*monThr(t)*monMul(t)));t.hp-=d;if(t.pws||BOSSREQ[t.k]||BOSSES.includes(t.k)||(window.__SM199&&window.__SM199.eng(t)))BSH.note(t,d);dmgSay(d,'ฟันซ้ำ โจมตีเพิ่ม '+nShort(d));if(t.hp<=0)kill(t)}};/* ตำราลับฟันซ้ำ: useSlot ต้นฉบับเรียกหลังตีโดน (เดิมห่อ useSlot) */
  DIEH.push(m=>{if(typeof m==='string'&&m.indexOf('เจ้าถูก')===0&&hasSec('deathres')&&Math.random()<.2){S.hp=1;S.med=false;say('กายาอมตะ ช่วยให้รอดตายด้วยเลือด 1');return true}return false});/* ตำรากายาอมตะ: ตะขอก่อนตาย (เดิมห่อ die) */
  A.secrets=function(){
   menu('ตำราลับ ปลดล็อกแล้ว '+S.sec.length+' จาก '+SEC.length,SEC.map(x=>({t:x.n+' '+x.d+' '+(hasSec(x.id)?'ปลดล็อกแล้ว':'เศษคัมภีร์ '+Math.min(S.frag[x.id]||0,x.need)+' จาก '+x.need)})))};
@@ -1311,7 +1311,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const sc=p=>1+.08*(p.st|0);
  const gro=(p,i)=>{const r0=rmOf(p.k);return Math.max(1,R[Math.max(p.rm,r0)][i]/Math.max(1,R[r0][i]))};
  const pAtk=p=>Math.max(1,Math.round((+(MD[p.k].atk0||MD[p.k].atk)||R[p.rm][0])*gro(p,0)*sc(p)));
- const pMhp=p=>Math.max(10,Math.round((+MD[p.k].hp||R[p.rm][1])*gro(p,1)*sc(p)));
+ const pMhp=p=>Math.max(10,Math.round((+(MD[p.k].hp0||MD[p.k].hp)||R[p.rm][1])*gro(p,1)*sc(p)));
  const pDef=p=>Math.round((20+12*p.rm)*sc(p));
  const pNeed=p=>R[p.rm][3]*3;/* สัตว์อสูรโตช้ากว่าผู้เล่น 3 เท่า */
  const pPow=p=>Math.max(0,Math.round(pAtk(p)+pDef(p)*3+pMhp(p)/20));
@@ -1435,10 +1435,10 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   o.ft=tg;if(!tg)return false;const rg=30,ox=PT.ride?S.x:o.x,oy=PT.ride?S.y:o.y,d=Math.hypot(tg.x-ox,tg.y-oy);
   if(d>rg){if(PT.ride)return false;stepTo(o,p,tg.x,tg.y);o.mt=now+Math.round(fol(p)*.9);return true}
   if(now<o.at){o.mt=now+80;return true}o.at=now+Math.round(1400*(1-.01*p.st));o.mt=now+150;
-  const A0=Math.max(1,atk()),dm=hitMon(tg,{m:1,n:p.n},pAtk(p)/A0);tg.ptT=now;if(!(dm>0))return true;pfx(p,'atk',ox,oy,.8);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+nm0(tg.k)+' '+F(dm));
+  const A0=Math.max(1,atk()),dm=hitMon(tg,{m:1,n:p.n},pAtk(p)/A0);tg.ptT=now;if(!(dm>0))return true;pfx(p,'atk',ox,oy,.8);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+nm0(tg.k)+' '+nShort(dm,1));
   if(tg.hp<=0){PT.n.kill++;ukill(tg);o.ft=null}return true}
  function monOnPet(p,o,now){if(o.hid||PT.ride)return;MS.forEach(m=>{if(m.dead||!(m.hp>0)||!m.ptT||now-m.ptT>8000||!MD[m.k])return;const d=Math.hypot(m.x-o.x,m.y-o.y);if(d>2.5||Math.hypot(m.x-S.x,m.y-S.y)<=1.6)return;const asp=MD[m.k].aspd||2000;if(now-(m.pat||0)<asp)return;m.pat=now;
-   const dm=Math.max(1,Math.round(((BOSSES.includes(m.k)||BOSSREQ[m.k])?MD[m.k].atk:(MD[m.k].atk0||MD[m.k].atk))*(.8+Math.random()*.4)*100/(100+pDef(p))));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,nm0(m.k))})}
+   const dm=Math.max(1,Math.round(((BOSSES.includes(m.k)||BOSSREQ[m.k])?(MD[m.k].atkp||MD[m.k].atk):(MD[m.k].atk0||MD[m.k].atk))*(.8+Math.random()*.4)*100/(100+pDef(p))));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,nm0(m.k))})}
  setInterval(()=>{try{const p=outP(),now=Date.now();
   S.pets.forEach(q=>{if(q.dt&&now>=q.dt){q.dt=0;q.hp=pMhp(q);if(q===p||!S.petOut)say(q.n+' ฟื้นจากอาการบาดเจ็บแล้ว เรียกออกมาได้')}else if(!q.dt&&q.hp<pMhp(q)&&q!==p&&now%1000<60)q.hp=Math.min(pMhp(q),q.hp+pMhp(q)*.03)});
   if(PT.msgs.length&&now-PT.lastFx>=3000){PT.lastFx=now;const m=PT.msgs.splice(0);say(m.slice(0,2).join(' และ ')+(m.length>2?' และอีก '+(m.length-2)+' ครั้ง':''))}
@@ -1536,7 +1536,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  const monLive=(m,zid)=>!!m&&typeof m==='object'&&!m.dead&&m.hp>0&&m.z===zid&&!!MD[m.k]&&Number.isFinite(m.x)&&Number.isFinite(m.y)&&dist(S,m)<=HPR;
  const monOK=(m,zid)=>monLive(m,zid)&&MS.includes(m);/* ใช้กับตัวที่จำไว้ (ตัวที่เลือก ตัวที่ล็อกเป้า) ต้องยังอยู่ในโลกจริง */
  const monList=zid=>MS.filter(m=>monLive(m,zid)).map(m=>[dist(S,m),m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
- const monHp=m=>{const mx=Math.max(1,+MD[m.k].hp||0,+m.mhp||0);return MD[m.k].n+' เลือด '+F(m.hp)+' จาก '+F(mx)+' ('+Math.max(1,Math.min(100,Math.round(100*m.hp/mx)))+'%) อยู่ทาง'+dirTo(m.x,m.y)};
+ const monHp=m=>{const mx=Math.max(1,+MD[m.k].hp||0,+m.mhp||0);return MD[m.k].n+' เลือด '+nShort(m.hp,1)+' จาก '+nShort(mx,1)+' ('+Math.max(1,Math.min(100,Math.round(100*m.hp/mx)))+'%) อยู่ทาง'+dirTo(m.x,m.y)};
  const selGone=(m,zid)=>{const nm=(m&&MD[m.k]&&MD[m.k].n)||'อสูรที่เลือกไว้';return nm+(!MS.includes(m)||m.dead||!(m.hp>0)?' ตายแล้ว':m.z!==zid?' ไม่ได้อยู่ในเขตนี้แล้ว':' อยู่ไกลเกิน '+HPR+' ก้าวแล้ว')+' เลิกเลือก '};
  A.hpchk=function(){try{if(mode!=='play')return;if(PT.cat&&PT.cat!=='mon'&&HOOK.tg9)return HOOK.tg9.hp(PT.cat);/* รอบ 159 */const z=zoneAt(S.x,S.y);if(!z)return;let m=PT.sel,pre='';
   if(m&&!monOK(m,z.id)){pre=selGone(m,z.id);PT.sel=null;m=null}
@@ -1957,13 +1957,13 @@ try{(()=>{
    else{if(!document.hidden&&Date.now()-W.last>15000&&Date.now()-B.last<10000)o.push('รอบ 168: ตัวซ่อมหยุดทำงาน');/* รอบ 269 (B269-11): ถ้าตัวตรวจเองก็ไม่ได้ทำงานมาเกิน 10 วินาที แปลว่าทั้งหน้าเกมค้าง (เครื่องช้า โหลดนาน โทรศัพท์พักหน้าเว็บ) ไม่ใช่ตัวซ่อมหยุด ไม่ฟ้อง ตัวซ่อมถูกเริ่มใหม่ท้ายรอบตรวจอยู่แล้ว เรื่องเดียวกับที่รอบ 236 แก้ให้ฝั่งตัวตรวจ */if(B.sweeps>2&&B.lastSweepMs>60000)o.push('รอบ 168: ตัวตรวจครบรอบช้าเกิน '+Math.round(B.lastSweepMs/1000)+' วินาที')}
    
    try{const H=window.__SAVEH;if(H&&H.sigBad&&Date.now()-H.sigBad<600000)o.push('บันทึกเซฟ: เซฟในเครื่องลายเซ็นไม่ตรง อาจถูกแก้นอกเกม');if(H&&H.recov&&Date.now()-H.recov<600000)o.push('บันทึกเซฟ: เพิ่งกู้จากเซฟสำรอง ('+(H.why||'')+')')}catch(e){}
-   {const C=window.__BC125;if(!C||typeof C.ref!=='function')o.push('รอบ 168 บอส: ไม่พบตัวตั้งค่าบอส');else{if(!(C.CAPN>0&&C.CAPN<=.5&&C.CAPS>=C.CAPN&&C.CAPS<=.7))o.push('รอบ 168 บอส: เพดานความแรงต่อครั้งผิด');if(!(C.T>=360&&C.FR>=.022))o.push('รอบ 168 บอส: เป้าความเหนียวหรือความแรงถูกลดลง');
-     if(C.ready)Object.keys(C.L).forEach(k=>{const d=MD[k];if(!d)return;if(d.def0!=null&&d.def<d.def0)o.push('รอบ 168 บอส: ป้องกัน '+k+' ต่ำกว่าค่าเดิม');if(d.atk0!=null&&d.atk<d.atk0)o.push('รอบ 168 บอส: โจมตี '+k+' ต่ำกว่าค่าเดิม');if(!Number.isFinite(d.def)||!Number.isFinite(d.atk))o.push('รอบ 168 บอส: ค่า '+k+' ไม่ใช่ตัวเลข')});
+   {const C=window.__BC125;if(!C||typeof C.ref!=='function')o.push('รอบ 168 บอส: ไม่พบตัวตั้งค่าบอส');else{if(!(C.CAPN>0&&C.CAPN<=.5&&C.CAPS>=C.CAPN&&C.CAPS<=.7))o.push('รอบ 168 บอส: เพดานความแรงต่อครั้งผิด');if(!(C.T>=360&&C.FR>=.04))o.push('รอบ 168 บอส: เป้าความเหนียวหรือความแรงถูกลดลง');
+     if(C.ready)Object.keys(C.L).forEach(k=>{const d=MD[k];if(!d)return;if(d.def0!=null&&d.def<d.def0)o.push('รอบ 168 บอส: ป้องกัน '+k+' ต่ำกว่าค่าเดิม');if(d.atk0!=null&&(d.atkp||d.atk)<d.atk0)o.push('รอบ 168 บอส: โจมตี '+k+' ต่ำกว่าค่าเดิม');if(!Number.isFinite(d.def)||!Number.isFinite(d.atk))o.push('รอบ 168 บอส: ค่า '+k+' ไม่ใช่ตัวเลข')});
      [0,20,40,59].forEach(st=>{const r=C.ref(Math.min(st,R.length-1));if(!r||!(r.atk>0&&r.def>0&&r.hp>0))o.push('รอบ 168 บอส: ผู้เล่นอ้างอิงขั้น '+st+' ผิด')})}}
   }catch(e){o.push('รอบ 168 ตัวตรวจพัง '+e.message)}return o};
  CHK.push(()=>{try{return bad168()}catch(e){return['รอบ 168 ตัวตรวจพัง '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{bad168().forEach(m=>is.push(m))}catch(e){is.push('รอบ 168 ตัวตรวจตอนเริ่มพัง '+e.message)}});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(put())fx.push(['gd168','ใส่เรื่องรอบ 168 ในคู่มือละเอียดคืน'])}catch(e){}try{const C=window.__BC125;if(C){if(!(C.CAPN>0&&C.CAPN<=.5)){C.CAPN=.25;fx.push(['bc168','เพดานความแรงบอสเสีย ตั้งใหม่'])}if(!(C.CAPS>=C.CAPN&&C.CAPS<=.7)){C.CAPS=.4;fx.push(['bc168s','เพดานท่าพิเศษบอสเสีย ตั้งใหม่'])}if(!(C.T>=360)){C.T=360;C.L={};try{C.cal()}catch(e){}fx.push(['bc168t','เป้าความเหนียวบอสถูกลด ตั้งใหม่'])}if(!(C.FR>=.022)){C.FR=.022;C.L={};try{C.cal()}catch(e){}fx.push(['bc168f','เป้าความแรงบอสถูกลด ตั้งใหม่'])}}}catch(e){}});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(put())fx.push(['gd168','ใส่เรื่องรอบ 168 ในคู่มือละเอียดคืน'])}catch(e){}try{const C=window.__BC125;if(C){if(!(C.CAPN>0&&C.CAPN<=.5)){C.CAPN=.25;fx.push(['bc168','เพดานความแรงบอสเสีย ตั้งใหม่'])}if(!(C.CAPS>=C.CAPN&&C.CAPS<=.7)){C.CAPS=.4;fx.push(['bc168s','เพดานท่าพิเศษบอสเสีย ตั้งใหม่'])}if(!(C.T>=360)){C.T=360;C.L={};try{C.cal()}catch(e){}fx.push(['bc168t','เป้าความเหนียวบอสถูกลด ตั้งใหม่'])}if(!(C.FR>=.04)){C.FR=.04;C.L={};try{C.cal()}catch(e){}fx.push(['bc168f','เป้าความแรงบอสถูกลด ตั้งใหม่'])}}}catch(e){}});
 })()}catch(e){console.error('R168',e);try{bugLog('รอบ 168','ไม่สำเร็จ: '+e)}catch(x){}}
 
 //#endregion [game 002220]
