@@ -81,7 +81,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const horn=()=>{try{const T=btOf();if(T&&T.hn&&typeof HOOK.sndAt==='function')HOOK.sndAt(T.hn,RD.gx,RD.gy,45,.55);if(cheb(RD.gx,RD.gy)<=3)act(T.hp||'mwthorn')/* รอบ 228: แตรของรถวินคันนั้น */}catch(e){bad('แตรวิน',e)}};
  const warm=()=>{try{const U=window.__AUDIO,T=btOf();if(U&&U.knWant&&T)[T.E,T.hn].forEach(f=>{if(f)U.knWant(f,1)})}catch(e){}};
  const clear=()=>{txOff();engOff();RD=R0()};
- const goLeave=back=>{const now=Date.now(),bt=RD.bt,gx=RD.gx,gy=RD.gy;txOff();RD=R0();if(!Number.isFinite(gx)||!Number.isFinite(gy)){engOff();return}Object.assign(RD,{ph:'leave',bt,lp:back||[],li:0,lT:now+1200,gx,gy,t0:now})};/* คนขับขี่ออกไป เสียงเครื่องค่อยๆ ไกลออก */
+ const goLeave=(back,ms)=>{/* ms = จอดอยู่อีกกี่มิลลิวินาทีก่อนขี่ออกไป */const now=Date.now(),bt=RD.bt,gx=RD.gx,gy=RD.gy;txOff();RD=R0();if(!Number.isFinite(gx)||!Number.isFinite(gy)){engOff();return}Object.assign(RD,{ph:'leave',bt,lp:back||[],li:0,lT:now+(ms>0?ms:1200),gx,gy,t0:now})};/* คนขับขี่ออกไป เสียงเครื่องค่อยๆ ไกลออก */
  /* ---------- เรียกวิน: เลือกที่หมาย คิดค่าโดยสาร ยืนยัน ---------- */
  const rideMenu=()=>{try{const why=cant();if(why){close();tell(why);return false}const L=dests();if(!L.length){close();tell('ไม่มีที่หมายไกลพอ เดินไปได้เลย');return false}
    menu('เลือกที่หมาย',L.map(w=>({t:lab(w.n)+' อยู่'+dirTxt(w.x,w.y),w})).concat([{t:'ค่าโดยสาร',a:'rate'},{t:'กลับ',a:'back'}]),
@@ -114,9 +114,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const left=n-RD.ci;if(now-RD.eT>=400){RD.eT=now;engAt(left<6?2:5)}
   if(!RD.near&&n>25&&left<=15&&left>0){RD.near=1;tell('วินใกล้ถึงแล้ว เสียงเครื่องมาทาง'+dirOnly(RD.gx,RD.gy))}
   if(RD.ci>=n){RD.ph='wait';RD.wT=now;RD.rem=0;RD.eT=now;engAt(0);horn();
-   tell(RD.drv+'มาแล้ว อยู่'+dirTxt(RD.gx,RD.gy)+(cheb(RD.gx,RD.gy)<=2?MW.hint('win',how9('กด Enter ขึ้นรถ','แตะปุ่ม โต้ตอบ ขึ้นรถ')):''))}};
+   tell(RD.drv+'มาแล้ว อยู่'+dirTxt(RD.gx,RD.gy)+(cheb(RD.gx,RD.gy)<=2?MW.hint('win',how9('กด Enter ขึ้นรถ','แตะปุ่ม โต้ตอบ ขึ้นรถ')):''));MW.vo('mar',{x:RD.gx,y:RD.gy})}};
  const waitTick=now=>{const d=cheb(RD.gx,RD.gy);if(now-RD.eT>=600){RD.eT=now;engAt(0);if(d<=3&&!indoor())tx(0);else txOff()}
-  const el=now-RD.wT;if(!RD.rem&&el>WAITMAX/2){RD.rem=1;tell('วินรออยู่'+dirTxt(RD.gx,RD.gy)+' อีก '+Math.round((WAITMAX-el)/1000)+' วินาทีจะไป')}
+  const el=now-RD.wT;if(!RD.rem&&el>WAITMAX/2){RD.rem=1;tell('วินรออยู่'+dirTxt(RD.gx,RD.gy)+' อีก '+Math.round((WAITMAX-el)/1000)+' วินาทีจะไป');MW.vo('mwt',{x:RD.gx,y:RD.gy})}
   if(el>WAITMAX)cancel('วินรอนานเกินไป ยกเลิกแล้ว ไม่คิดเงิน')};
  const board=()=>{try{if(RD.ph!=='wait'){tell(rideTxt()||'ยังไม่ได้เรียกวิน');return false}
    if(indoor()){tell('คุณอยู่ในอาคาร ออกไปหารถข้างนอกก่อน');return false}
@@ -127,14 +127,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    close();try{posAllow();S.x=RD.px;S.y=RD.py;posNote()}catch(e){bad('ขึ้นซ้อนท้าย',e)}walk=false;
    RD.ph='ride';RD.ri=0;RD.T=Date.now()+1800;RD.w0=0;RD.band=1;RD.gx=S.x;RD.gy=S.y;RD.eT=0;P.escT=0;
    fx('mwstrap');act('mwrdon');
-   tell('ขึ้นซ้อนท้ายแล้ว ไป'+RD.dn+' '+RD.m+' เมตร');return true}catch(e){bad('ขึ้นรถ',e);return false}};
+   tell('ขึ้นซ้อนท้ายแล้ว ไป'+RD.dn+' '+RD.m+' เมตร');MW.vo('mon');return true}catch(e){bad('ขึ้นรถ',e);return false}};
  /* ลงจากรถ: amt ค่าโดยสารที่ต้องจ่าย head ประโยคเปิด far บอกทิศของที่หมายที่ยังไปไม่ถึง */
  const finish=(amt,head,far)=>{try{const r=RD,ST=STM();let paid=0,ok=false;amt=fre()?0:Math.max(0,Math.floor(+amt||0));
    if(ST&&ST.has())ok=ST.tx(d=>{paid=Math.min(d.cash,amt);ST.why('mride,'+amt);d.cash-=paid;d.rdN=Math.min(1e9,(+d.rdN||0)+1);d.rdB=Math.min(1e12,(+d.rdB||0)+paid)},true);
    if(!ok)paid=0;P.done++;fx('mwstrap',.2);if(paid>0){fx('mwwallet',1.1);cashFx(paid,1.6);act('mwrdpay')}/* รอบ 220: 20 บาทขึ้นไปมีเสียงแบงก์ เศษเป็นเสียงเหรียญ */
    let t=head+(paid>0?' จ่าย '+paid+' บาท'+(paid<amt?' เงินไม่พอ คนขับยอมให้':''):' ไม่คิดเงิน');
    if(far&&r.w&&cheb(r.w.x,r.w.y)>1)t+=' '+r.dn+'อยู่'+dirTxt(r.w.x,r.w.y);
-   const back=[];for(let i=r.ri-1;i>=0&&back.length<40;i--)back.push((r.path[i]+4)%8);goLeave(back);tell(t);return true}catch(e){bad('ลงจากรถ',e);clear();return false}};
+   const back=[];for(let i=r.ri-1;i>=0&&back.length<40;i--)back.push((r.path[i]+4)%8);const gx=RD.gx,gy=RD.gy;goLeave(back,3600);/* รอบ 319: รอรับเงินและกล่าวขอบคุณก่อนขี่ออกไป เดิมออกตัวตั้งแต่ยังไม่ได้หยิบเงิน */tell(t);MW.vo('mof',{x:Number.isFinite(gx)?gx:S.x,y:Number.isFinite(gy)?gy:S.y});return true}catch(e){bad('ลงจากรถ',e);clear();return false}};
  const arrive=()=>finish(RD.fare,'ถึง'+(RD.rest>0?(whereTxt(S.x,S.y)||'จุดที่รถส่งได้'):RD.dn)+'แล้ว',RD.rest>0);
  const stopHere=()=>{if(RD.ph!=='ride')return false;return finish(RD.fare,'คนขับจอดให้ตรงนี้ตามที่คุณขอ',true)};
  const dropHere=why=>{if(RD.ph!=='ride')return false;return finish(RD.ri<5?0:Math.min(RD.fare,fare(RD.ri)),(why?why+' ':'')+'คนขับขอส่งคุณตรงนี้',true)};
@@ -152,7 +152,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   RD.bw=now;if(now-RD.w0>BLOCKMAX)dropHere('ทางข้างหน้าไม่ว่างนานเกินไป')};
  const leaveTick=now=>{if(now-RD.eT>=300){RD.eT=now;engAt(now<RD.lT?0:5)}
   if(now>=RD.lT){const k=Math.min(RD.lp.length,Math.floor((now-RD.lT)/FAST));while(RD.li<k){const d=RD.lp[RD.li++];RD.gx+=DX[d];RD.gy+=DY[d]}}
-  if(now-RD.t0>1200+LEAVEMS)clear()};
+  if(now-RD.lT>LEAVEMS)clear()};
  const drive=()=>{try{const now=Date.now();
    if(P.scr&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ph/.test(String(mn.mw||'')))){P.scr=0;if(MW.inMw)fx('mwphlk')}/* เมนูโทรศัพท์ปิดแล้ว (ไม่ว่าปิดทางไหน) = ล็อกหน้าจอ */
    const ph=RD.ph;if(!ph)return;if(!MW.in1){clear();return}/* รอบ 238: วินอยู่ในย่านรื่นรมย์เท่านั้น */
@@ -174,7 +174,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ringM=()=>{try{const ST=STM(),v=ST&&ST.has()?ST.get('phR'):0;return Number.isInteger(v)&&v>=0&&v<=RINGS?v:0}catch(e){return 0}};
  const vibOn=()=>ringM()===RINGS;
  const vib=()=>{P.vib=(P.vib||0)+1;fxi('mwphvib',P.scr?1:2);act('mwphvib')};
- const ring=()=>{if(vibOn())vib();else{fxi('mwphring',ringI()+1);act('mwphring')}};
+ /* รอบ 312: เสียงเรียกเข้าจากร้านหยก (HOOK.jg) ต่อท้าย 3 แบบเดิมในแถวเดิม เลขแบบ 0 ถึง 2 เดิม RINGS สั่น 11 ถึง 13 จากร้านหยก ช่อง phR ยังรับเฉพาะเลขเดิม แบบจากร้านหยกจำใน S.jg */
+ const jR=()=>{try{return HOOK.jg?HOOK.jg.ring():0}catch(e){return 0}},rgNow=()=>vibOn()?RINGS:jR()?10+jR():ringI(),rgL=()=>{const L=[];for(let i=0;i<RINGS;i++)L.push(i);try{if(HOOK.jg)HOOK.jg.rings().forEach(i=>L.push(10+i))}catch(e){}L.push(RINGS);return L},rgT=n=>n===RINGS?'แบบสั่น':n>10?HOOK.jg.ringN(n-10):'แบบที่ '+(n+1);
+ const ringSet=n=>{try{const ST=STM(),j=n>10?n-10:0;if(!ST||!ST.has()||!rgL().includes(n)||!ST.set('phR',j?0:n))return false;if(HOOK.jg)HOOK.jg.ringPut(j);return true}catch(e){bad('เปลี่ยนเสียงเรียกเข้า',e);return false}};
+ const ring=()=>{if(vibOn())vib();else if(!(jR()&&HOOK.jg.ringPlay())){fxi('mwphring',ringI()+1);act('mwphring')}};
  const note=()=>{if(vibOn())vib();else{fx('mwphnote');act('mwphnote')}};
  const rdTxt=()=>jk()==='del'?'กำลังส่งของอยู่':O.acc?'รับออเดอร์ไว้แล้ว รอไปรับถุงที่ร้าน':O.off?'มีออเดอร์รอกดรับ':O.on?'เปิดรับงานอยู่ รอออเดอร์':'ปิดรับงานอยู่';
  const online=()=>{try{if(!MW.inMw)return false;if(!MW.in1){tell('ย่านนี้ไม่มีงานส่งอาหาร มีเฉพาะย่านรื่นรมย์');return false}/* รอบ 238 */if(DV.on){tell('ปิดรับงานขับรถก่อน');return false}/* รอบ 245 */if(O.on){tell('เปิดรับงานอยู่แล้ว');return false}
@@ -377,7 +380,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55): งาน (G) ร่างกาย (H) นาฬิกา (Shift เท่ากับ) แผนที่ (M) มีปุ่มของตัวเองอยู่แล้ว เอาออกจากโทรศัพท์ ห้ามใส่กลับ (precheck ตรวจ) */
   {const X=MW.sys.wx,w=X&&X.nowTxt?X.nowTxt():'';if(w)it.push({t:'อากาศ '+w,a:'wx'})}/* รอบ 266: พยากรณ์อากาศ */
   it.push({t:'แอปไรเดอร์ส่งอาหาร '+rdTxt(),a:'rd'},{t:'แอปงานขับรถ '+dvTxt(),a:'dv'},{t:'กระเป๋าเงินและรายได้',a:'money'},{t:'สมุดสะสมตราประทับสถานที่',a:'stb'},{t:'ห้องเช่าของคุณ',a:'home'},
-   {t:'เสียงเรียกเข้า '+(vibOn()?'แบบสั่น':'แบบที่ '+(ringI()+1)),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
+   {t:'เสียงเรียกเข้า '+rgT(rgNow()),a:'ring'},{t:'วิธีใช้โทรศัพท์',a:'how'},{t:'เก็บโทรศัพท์',a:'x'});return it};
  const reItems=()=>{try{if(mode==='menu'&&mn&&mn.mw==='phone'){const i=mn.i|0,L=items();mn.items=L;mn.i=Math.max(0,Math.min(i,L.length-1))}}catch(e){}};
  function open(q){try{if(!MW.inMw)return false;if(!hasPhone()){tell('คุณไม่มีโทรศัพท์มือถือติดตัว');return false}
    if(!q&&!P.scr){P.opn++;fx('mwphun');act('mwphone')}P.scr=1;want();/* หน้าจอเปิดอยู่แล้ว (กด C ซ้ำ) ไม่เล่นเสียงปลดล็อกซ้ำ */
@@ -386,7 +389,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      if(a==='rst')return tell(rideTxt()||'ไม่มีรถที่เรียกไว้',1);if(a==='money')return tell(moneyTxt(),1);if(a==='wx')return MW.sys.wx&&MW.sys.wx.fore(()=>open(1));if(a==='how')return MW.read('วิธีใช้โทรศัพท์',HOW,'phread',()=>open(1));
      if(a==='stb'){try{const I9=MW.sys.isle;if(I9&&I9.book)return I9.book()}catch(e){}return tell('เปิดสมุดสะสมไม่ได้ชั่วคราว ลองใหม่อีกครั้ง',1)}/* รอบ 242 */
      if(a==='home'){let t='';try{const HM=HMS();t=HM&&HM.leaseTxt?HM.leaseTxt():''}catch(e){}return tell(t||'คุณยังไม่ได้เช่าห้อง',1)}
-     if(a==='ring'){const ST=STM(),n=(ringM()+1)%(RINGS+1);if(ST&&ST.has()&&ST.set('phR',n)){if(n===RINGS){fxi('mwphvib',1);reItems();tell('เปลี่ยนเป็นแบบสั่น',1)}else{fxi('mwphring',n+1);reItems();tell('เปลี่ยนเสียงเรียกเข้าเป็นแบบที่ '+(n+1),1)}}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
+     if(a==='ring'){const L9=rgL(),n=L9[(L9.indexOf(rgNow())+1)%L9.length];if(ringSet(n)){if(n===RINGS)fxi('mwphvib',1);else if(n>10)HOOK.jg.ringPlay(1);else fxi('mwphring',n+1);reItems();tell(n===RINGS?'เปลี่ยนเป็นแบบสั่น':'เปลี่ยนเสียงเรียกเข้าเป็น'+rgT(n),1)}else tell('เปลี่ยนเสียงเรียกเข้าไม่สำเร็จ ลองใหม่อีกครั้ง',1);return}
      close();
      if(a==='x')tell('เก็บโทรศัพท์แล้ว');else if(a==='rx')cancel('ยกเลิกวินแล้ว ไม่คิดเงิน');else if(a==='oacc')accept();else if(a==='odec')decline();else if(a==='ogo')goStore();else if(a==='dacc')dvAcc();else if(a==='ddec')dvDec();else if(a==='dnav')dvNav();else if(typeof x.f==='function')x.f()}});return true}catch(e){bad('เปิดโทรศัพท์',e);return false}}
  /* ---------- ปุ่มตามสถานการณ์บนมือถือ ---------- */
@@ -463,7 +466,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const voiceOk=()=>{try{const b=BKS();if(!b||!b.RV)return true;return !!RD.ph||!b.RV.has(GH)}catch(e){return true}};
  MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,dvZ,dvLen,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
   ride:()=>RD,riding:()=>RD.ph==='ride',rdOn:()=>!!O.on,fare,route,prefix,rideOk,dropOk,dests,cant,rideTxt,rdTxt,ordTxt,howRd,moneyTxt,items,
-  open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,vibOn,vib,note,cashFx,sndNeed,hasPhone,
+  open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,ringSet,rgL,rgNow,rgT,vibOn,vib,note,cashFx,sndNeed,hasPhone,
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
   init:()=>{gPut19();gPut20();gPut245();if(!P.iv)P.iv=setInterval(drive,60)},
   start:()=>{gPut19();gPut20();gPut245();setTimeout(()=>{gPut19();gPut20();gPut245()},4000)},
