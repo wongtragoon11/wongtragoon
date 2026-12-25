@@ -57,15 +57,15 @@ class Money {
   giftSum(L) { const t = [0, 0, 0, 0, 0, 0, 0]; for (const v of L) { t[0] += +v.c || 0; t[1] += (+v.l || 0) * 100; t[2] += +v.m || 0; t[3] += +v.h || 0; t[4] += +v.x || 0; } return t; } giftOver(d, t) { return d.some((v, i) => v > t[i] && !near(v, t[i])); }
   constructor(srv, o) {
     this.srv = srv; Object.assign(this, SUM.kit(SUM[this.kind])); this.o = Object.assign({ file: null, every: 250, budget: 8, foldMs: 1800000, scanMs: 250, scanWait: 60000, ckMs: 20000, auMs: 2000, auRest: 50, auDay: DAY, qcMs: 30000, walMax: 32 * 1048576, qMax: 4000, bigMb: 1500, log: () => { }, now: Date.now, rulesDir: null }, o || {});
-    this.on = 0; this.Q = []; this.lost = 0; this.err = 0; this.bad = 0; this.ms = 0; this.done = 0; this.solo = 0; this.lag = 0; this.scan = { k: '', at: 0, done: 0, n: 0, late: 0 }; this.same = new Map(); this.st = new Map(); this.by = new Map(); this.sampleK = ''; this.sick = ''; this.mendN = new Map(); this.stuck = new Set(); this.t0 = this.o.now(); this.fresh = 1; this.lateT = new Map(); this.mobW = new Map(); this.cross = []; this.crossT = []; this.fx = new Settle(this, this.o.fix);
+    this.on = 0; this.Q = []; this.lost = 0; this.err = 0; this.bad = 0; this.ms = 0; this.done = 0; this.solo = 0; this.lag = 0; this.scan = { k: '', at: 0, done: 0, n: 0, late: 0 }; this.same = new Map(); this.st = new Map(); this.by = new Map(); this.sampleK = ''; this.sick = ''; this.mendN = new Map(); this.stuck = new Set(); this.t0 = this.o.now(); this.fresh = 1; this.lateT = new Map(); this.bye = new Set(); this.mobW = new Map(); this.cross = []; this.crossT = []; this.fx = new Settle(this, this.o.fix);
     Object.assign(this, this.load()); this.open(); this.on = 1;
   }
   // ---------- ไฟล์สมุดบัญชี ----------
   // เปิดเบาๆ ไม่ไล่ทั้งเล่มในเธรดหลัก (เธรดแยกไล่ให้) ไฟล์เสียจริงเท่านั้นที่เริ่มเล่มใหม่ ไฟล์ถูกใช้อยู่หรือดิสก์มีปัญหาให้โยนออกไป ตัวกันลองใหม่รอบหน้า ห้ามทิ้งเล่มเก่า (B278-02)
   open() { try { this.open1(); } catch (e) { if (!torn(e) || !this.o.file) throw e; this.torn = String(e.message).slice(0, 80); this.aside(); this.open1(); } }
   aside() {
-    const f = this.o.file, b = f + '.bad-' + this.o.now(); this.broke = (this.broke || 0) + 1; this.o.log('ไฟล์' + this.nm + 'เสีย', this.torn, 'เก็บของเสียไว้ เริ่มเล่มใหม่ ยอดเริ่มจากเซฟล่าสุดของแต่ละคน'); this.torn = ''; if (!f) return;
-    this.unck(); for (const x of ['', '-wal', '-shm']) try { fs.renameSync(f + x, b + x); } catch (e) { }
+    if (this.o.file) this.free(); const f = this.o.file, b = f + '.bad-' + this.o.now(); this.broke = (this.broke || 0) + 1; this.o.log('ไฟล์' + this.nm + 'เสีย', this.torn, 'เก็บของเสียไว้ เริ่มเล่มใหม่ ยอดเริ่มจากเซฟล่าสุดของแต่ละคน'); this.torn = ''; if (!f) return;
+    for (const x of ['', '-wal', '-shm']) try { fs.renameSync(f + x, b + x); } catch (e) { }
   }
   open1() { const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(this.o.file || ':memory:'); try { this.setup(db); } catch (e) { try { db.close(); } catch (x) { } throw e; } }
   setup(db) {
@@ -82,13 +82,16 @@ class Money {
     const by = new Map(q.cnts.all().map(r => [r.k, r.n])); db.prepare('SELECT MAX(id) FROM led').get(); this.db = db; this.q = q; this.by = by; this.st.clear(); this.fx.setup(db); db.exec('PRAGMA busy_timeout=0'); /* ระหว่างเล่นห้ามรอล็อก ถูกจับอยู่ก็ลงบัญชีรอบหน้า ก้าวเดินของผู้เล่นไม่ค้าง */
   }
   // เปิดเล่มเดิมใหม่ ห้ามแตะเธรดแยกถ้าไฟล์ยังเป็นไฟล์เดิม เพราะตอนเธรดแยกปิดตัวไฟล์จะถูกล็อกชั่วครู่
-  reopen() { try { this.db.close(); } catch (e) { } if (this.torn) this.aside(); this.open(); if (!this.ckW) this.ck(); }
+  reopen() { if (this.torn && this.o.file) this.free(); /* ก่อนปิดของเธรดหลัก ระหว่างรอสมุดยังเปิดอยู่ */ try { this.db.close(); } catch (e) { } if (this.torn) this.aside(); this.open(); if (!this.ckW) this.ck(); }
+  // จะย้ายไฟล์ได้ เธรดแยกทุกตัวต้องปิดจริงแล้ว (รอบ 311 B311-02) สั่งปิดแล้วไม่ได้ปิดทันที ตัวที่กำลังปิดลบไฟล์พักตามชื่อไฟล์เป็นอย่างสุดท้าย ย้ายก่อนมันปิดเสร็จ มันลบไฟล์พักของเล่มใหม่ เธรดแยกตัวใหม่กับการสำรองจึงอ่านเล่มใหม่ไม่ได้
+  //   ยังมีตัวที่ปิดไม่เสร็จ = มีคนใช้ไฟล์อยู่ (รหัส 5) ไม่รอในเธรดหลัก ตัวกันลองใหม่รอบหน้า
+  free() { this.unck(); if (this.bye.size) throw Object.assign(new Error('เธรดแยกกำลังปิดไฟล์'), { errcode: 5 }); }
   ck() {
     this.unck(); if (!this.o.file) return; this.ckT = this.auT = this.o.now(); const o = this.o;
     try { const w = new Worker(path.join(__dirname, 'money-ck.js'), { workerData: { kind: this.kind, f: o.file, ckMs: o.ckMs, auMs: o.auMs, auRest: o.auRest, auDay: o.auDay, qcMs: o.qcMs }, resourceLimits: { maxOldGenerationSizeMb: 96 } }); w.on('message', m => { if (this.ckW === w) this.heard(m); }); w.on('error', e => { this.lastE = String(e && e.message || e).slice(0, 160); }); w.unref(); this.ckW = w; } catch (e) { this.err++; }
   }
   heard(m) { const now = this.o.now(); if (m.ck) this.ckT = now; if (m.qc) this.qcT = now; if (m.torn) this.torn = m.torn; if (m.au !== undefined) { this.auT = now; this.auN = Math.max(this.auN || 0, m.au); } if (m.uid && !this.sick && !this.stuck.has(m.uid)) this.sick = m.uid; }
-  unck() { const w = this.ckW; this.ckW = null; if (w) try { w.terminate(); } catch (e) { } }
+  unck() { const w = this.ckW, gone = () => this.bye.delete(w); this.ckW = null; if (!w) return; this.bye.add(w); try { w.terminate().then(gone, gone); } catch (e) { gone(); } } // bye ตัวที่สั่งปิดแล้วแต่ยังปิดไม่เสร็จ
   mb() { if (!this.o.file) return 0; try { return Math.round(fs.statSync(this.o.file).size / 104857.6) / 10; } catch (e) { return 0; } }
   wal() { if (!this.o.file) return 0; try { return fs.statSync(this.o.file + '-wal').size; } catch (e) { return 0; } }
   // ---------- รับเซฟ ----------
