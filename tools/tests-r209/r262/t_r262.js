@@ -65,7 +65,7 @@ const CR = 'window.__MW.sys.car', AU = 'window.__MW.sys.audio', LF = 'window.__M
   await C.ev(`(walk=false,posAllow(),S.x+=90,posNote(),${okPos},S.f=DX.findIndex((v,i)=>v===0&&DY[i]===-1),mode='play',mn=null,1)`); await sleep(1500);
   const cd9 = await C.ev("(()=>{const U=window.__AUDIO;let b='',bd=0;Object.keys(U.PLA).filter(c=>/^mws\\d\\d[mfn]$/.test(c)).forEach(c=>{const F=[].concat(...U.PLA[c].map(a=>Array.isArray(a[0])?a[0]:[a[0]]));const d=Math.min(...F.map(n=>+U.KN.dur[n]||0));if(d>bd){bd=d;b=c}});return [b,bd]})()");
   await C.ev(`(()=>{const U=window.__AUDIO;U.knWant([].concat(...U.PLA[${J(cd9[0])}].map(a=>Array.isArray(a[0])?a[0]:[a[0]])),1);return 1})()`);
-  await until(C, `[].concat(...window.__AUDIO.PLA[${J(cd9[0])}].map(a=>Array.isArray(a[0])?a[0]:[a[0]])).every(n=>!!window.__AUDIO.KN.buf[n])`, 8000);
+  await until(C, `[].concat.apply([],window.__AUDIO.PLA[${J(cd9[0])}].map(a=>Array.isArray(a[0])?a[0]:[a[0]])).every(n=>!!window.__AUDIO.KN.buf[n])`, 8000);
   const played = await C.ev(`(()=>{window.__O262={id:'zz262~1',x:S.x-20,y:S.y,lc:{},w:[],ch:262,ab:0};return window.__AUDIO.plAct(${J(cd9[0])},S.x-20,S.y,window.__O262,0)})()`);
   const q9 = `Array.from(window.__SPT.L).find(q=>q.o===window.__O262)`;/* ห้ามใช้ ... หน้า window. (ตัวแปลงชื่อของชุดทดสอบไม่แปลงชื่อหลังจุด) */
   const has9 = await until(C, `!!(${q9})`, 5000);
