@@ -4,7 +4,7 @@ const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FILE = process.argv[2];
 (async () => {
   const H = await mk(FILE, {}); const A = wrap(await H.client('t222d', 't222d@x.th', {})); await sleep(3500);
-  const heard = f => A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,f='${f}';const v=[...U.VM.live].some(x=>x.s&&K.buf[f]&&x.s.buffer===K.buf[f]);const l=[...U.LIVE].some(x=>x&&x.a&&x.a.src&&x.a.src===K.url[f]);return v||l})()`);
+  const heard = f => A.ev(`(()=>{const U=window.__AUDIO,K=U.KN,f='${f}';const v=[...U.VM.live].some(x=>x.s&&K.buf[f]&&x.s.buffer===K.buf[f]);const l=[...U.LIVE].some(x=>x&&x.a&&x.a.src&&x.a.src===(K.src.real.get(K.url[f])||K.url[f]));return v||l})()`);
   const st0 = await A.ev(`(()=>{const U=window.__AUDIO,R=r=>(U.ROLE[r].kn||[]).map(e=>e.kn).join(',');return {so:U.SEQ.bagopen[0][0],sc:U.SEQ.bagclose[0][0],ro:R('bagopen'),rc:R('bagclose'),bad:window.__R222D.bad()}})()`);
   T('ก1 ลำดับเสียงและหน้าที่สำรองของกระเป๋าชี้เสียงที่ผู้บงการเลือก', st0.so === 'r_lnbo_1' && st0.sc === 'r_lnbc_1' && st0.ro === 'r_lnbo_1' && st0.rc === 'r_lnbc_1' && st0.bad.length === 0, st0);
   const round = async (tag) => {

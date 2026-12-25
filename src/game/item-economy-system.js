@@ -455,7 +455,8 @@ function teach9(n,key){const T=TC9[key];
   if(S.known.includes(id))return say('เรียนวิชานี้แล้ว');
   if(S.step<K.lv)return say('ต้องถึง '+realmName(K.lv)+' จึงเรียนได้');
   const ix=mn.i;payMenu(window.__HMDISC?window.__HMDISC(K.pr):K.pr,'เรียน '+SK[id].n+((window.__HMDISC&&window.__HMDISC(K.pr)<K.pr)?' (หอคัมภีร์เซียนลดครึ่งราคา)':''),()=>{S.known.push(id);say('เรียน '+SK[id].n+' สำเร็จ กด S เพื่อติดตั้งที่ปุ่มตัวเลข')},back(ix),'learn,'+id+','+(window.__HMDISC&&window.__HMDISC(K.pr)<K.pr?1:0))}})}
-const spot9=(zid,x,y)=>{const z=Z.find(a=>a.id===zid);for(const gap of [7,6,5,4,3])for(let r=0;r<45;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const a=x+dx,b=y+dy;if(a>z.r[0]&&a<z.r[2]&&b>z.r[1]&&b<z.r[3]&&!W.some(w=>w.z===zid&&Math.hypot(w.x-a,w.y-b)<gap))return[a,b]}return[x,y]};
+/* รอบ 328 (B328-01): คัดเฉพาะจุดของเขตนี้ที่อยู่ในระยะค้น (44 ช่องบวกระยะห่าง 7) ครั้งเดียวก่อนค้น เดิมไล่จุดทั้งโลกใหม่ทุกช่องที่ลอง ที่ว่างที่ได้เหมือนเดิมทุกตัว */
+const spot9=(zid,x,y)=>{const z=Z.find(a=>a.id===zid),L=[];for(let i=0;i<W.length;i++){const w=W[i];if(w.z===zid&&Math.abs(w.x-x)<=52&&Math.abs(w.y-y)<=52)L.push(w)}const near=(a,b,gap)=>{for(let i=0;i<L.length;i++)if(Math.hypot(L[i].x-a,L[i].y-b)<gap)return true;return false};for(const gap of [7,6,5,4,3])for(let r=0;r<45;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const a=x+dx,b=y+dy;if(a>z.r[0]&&a<z.r[2]&&b>z.r[1]&&b<z.r[3]&&!near(a,b,gap))return[a,b]}return[x,y]};
 const pushNpc9=o=>{const p=spot9(o.z,o.x,o.y);o.x=p[0];o.y=p[1];W.push(o)};
 const reqNP9=id=>' — '+descOf(id,1)+(LV[id]?' (ต้องถึง'+realmName(LV[id])+')':'');
 const regShop9=(key,base,tier)=>{SH9[key]={tier,list:[...new Set(SHOP[base])].filter(id=>I[id]&&typeof I[id].p==='number'&&itemTier(id)===tier)}};

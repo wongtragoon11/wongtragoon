@@ -5,7 +5,7 @@
 const { wrap, mk, sleep, T, done } = require('../r201/lib');
 const FILE = process.argv[2];
 const TRAP = `(()=>{if(window.__T222J)return 1;const L=window.__T222J=[];const S0=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){try{const K=window.__AUDIO&&window.__AUDIO.KN;let n='';if(K&&K.buf)for(const k in K.buf){if(K.buf[k]===this.buffer){n=k;break}}L.push({b:this.buffer,n,t:Date.now()})}catch(e){}return S0.apply(this,a)};const P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...a){try{L.push({u:this.src,t:Date.now()})}catch(e){}return P0.apply(this,a)};return 1})()`;
-const GOT = (L, t0) => `(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222J.some(x=>x.t>=t0&&(x.n===f||(x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===K.url[f]))))})()`;
+const GOT = (L, t0) => `(()=>{const K=window.__AUDIO.KN,t0=${t0};return ${JSON.stringify(L)}.filter(f=>window.__T222J.some(x=>x.t>=t0&&(x.n===f||(x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===(K.src.real.get(K.url[f])||K.url[f])))))})()`;
 const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)}.forEach(c=>(U.PLA[c]||[]).forEach(a=>[].concat(a[0]).forEach(n=>{try{[].concat(U.knExp(n)).forEach(f=>L.push(f))}catch(e){L.push(n)}})));U.knWant(L,1);return L.length})()`;
 (async () => {
   const H = await mk(FILE, {});
@@ -47,7 +47,7 @@ const WARM = cs => `(()=>{const U=window.__AUDIO;const L=[];${JSON.stringify(cs)
   await sleep(2500);
   // เล่นจริงบนเครื่องที่สอง: ไฟล์ของรหัสนั้นถูกเล่นหลังเริ่มลำดับ (ไฟล์ที่ยังถอดรหัสไม่เสร็จ เกมรอแล้วเล่นตามหลังไม่เกิน 1.4 วินาที บันทึก alog ช่องที่ 3 จึงเป็น 0 ได้)
   const pb = await B.ev(`(()=>{const U=window.__AUDIO,K=U.KN,t0=${t0};const ex=c=>{const L=[];(U.PLA[c]||[]).forEach(a=>[].concat(a[0]).forEach(n=>{try{[].concat(U.knExp(n)).forEach(f=>L.push(f))}catch(e){L.push(n)}}));return L};
-    return ${JSON.stringify(EXP)}.filter(c=>!ex(c).some(f=>window.__T222J.some(x=>x.t>=t0&&(x.n===f||(x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===K.url[f])))))})()`);
+    return ${JSON.stringify(EXP)}.filter(c=>!ex(c).some(f=>window.__T222J.some(x=>x.t>=t0&&(x.n===f||(x.b&&K.buf[f]&&x.b===K.buf[f])||(x.u&&K.url[f]&&x.u===(K.src.real.get(K.url[f])||K.url[f]))))))})()`);
   const rc = al.map(x => x[1]), miss = EXP.filter(c => !rc.includes(c)), notPlayed = pb;
   const cnt = c => rc.filter(x => x === c).length;
   T('ก3 คนที่ยืนห่าง 2 ก้าวได้รับรหัสการกระทำ 27 อย่างจริงและเล่นเสียงจริง (เปิดปิดกระเป๋า สวมถอด ตำรา ซื้อ ขาย เก็บ ประมูล ทิ้ง ดูดซับ ประตู ฝังวิญญาณ ฝากของ หันตัว พิธี เข้าสังกัด เข้าสำนัก ทะลวงขั้น เคลื่อนย้าย)',

@@ -17,7 +17,7 @@ try{(()=>{const N='เสียงการต่อสู้',F={on:0,up:Date.n
  const bad=()=>{const o=[];if(!F.on)return o;const f=FS(),A=AU(),K=A.KN;
   TB.forEach(t=>{const T=f[t]||{},G=F.T[t],m=Object.keys(G).filter(k=>T[k]!==G[k]);if(m.length)o.push(['t'+t,'ตารางชนิดการตีหาย '+m.length+' ช่อง เช่น '+m[0],()=>Object.assign(T,G)])});
   Object.keys(F.M).forEach(k=>{const G=F.M[k],L=A.rs(k);if(L.length!==G.length||G.some((n,i)=>L[i]!==n))o.push(['s'+k,'ชุด '+k+' ไฟล์ไม่ครบ',()=>{const R=f.R[k]||(f.R[k]=[]);R.length=0;G.forEach(n=>R.push(n))}]);
-   G.forEach(n=>{if(!K.url[n])o.push(['u'+n,'ไม่มีไฟล์ '+n,()=>{if(K.bytes[n]){K.url[n]=URL.createObjectURL(new Blob([K.bytes[n]],{type:'audio/mpeg'}))}}]);
+   G.forEach(n=>{if(!K.url[n])o.push(['u'+n,'ไม่มีไฟล์ '+n,()=>{if(K.bytes[n]){K.url[n]=K.src.put(n,[K.bytes[n]])}}]);
     else if(K.buf[n]?!good(n,K.buf[n]):(A.KQ.fail[n]||0)>=3)o.push(['b'+n,'ไฟล์ '+n+' เงียบหรือถอดรหัสไม่ได้',()=>f.again(n)])})});
   /* รอบ 306 (B306-01): เสียงตีโดนเกราะปราณตามขนาดตัวต้องอยู่ครบ ไฟล์ต้องอยู่ในชุด hit_block และรหัสของคนรอบตัวต้องเป็นไฟล์เดียวกับที่คนโดนได้ยิน */
   {const B=A.BLK,BC=A.BLKC,P=A.PLA,HB=A.rs('hit_block'),nm={s:'เล็ก',m:'กลาง',l:'ใหญ่'};if(B&&BC&&P)Object.keys(F.B||{}).forEach(c=>{const G=F.B[c],same=x=>Array.isArray(x)&&x.length===G.length&&G.every((a,i)=>x[i]&&x[i][0]===a[0]&&x[i][1]===a[1]&&x[i][2]===a[2]);

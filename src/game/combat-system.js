@@ -1491,8 +1491,10 @@ try{(()=>{
     ป้องกันสูงกว่า 70 เท่า บอสตีเข้าแค่ 0.09% ต่อครั้ง จึงคิดผู้เล่นอัปเต็มใหม่จากของจริงในเกม (ไม่นับของร้านหยก): ชิ้นดีสุดของขั้นทุกช่องหลอมเต็ม อาวุธนับตัวคูณอาวุธหนัก ชุดสมบูรณ์ +20%
     วิญญาณยอดเยี่ยมค่ากลาง 8 ช่อง หลอมกายและจิตสัมผัสเต็มขั้นใหญ่ แต้มสงครามสำนักขั้น 30 ทุกค่า (+60%) ตำหนักเทพ 9 หลัง (ขั้น 40 ขึ้นไป) / ใช้ค่าที่มากกว่าระหว่างแบบเดิมกับแบบใหม่ทุกค่า บอสไม่มีวันอ่อนกว่าเดิม
     เป้าใหม่ เทพขึ้น: คนเดียวล้มบอสขั้นเดียวกัน 6 นาที (เดิม 5) / บอสตีผู้เล่นอัปเต็ม 2.2% ต่อครั้งที่ระยะกลาง (เดิม 1.8%) ยังผ่านสูตรป้องกันจริง ป้องกันยิ่งหนายิ่งรับไหว */
- const RM={};const refM=st=>{if(RM[st])return RM[st];const r=R[st],okSl=(d,s)=>s==='wpn'?d.u==='eq':s==='arm'?d.u==='arm':(d.u==='acc'&&d.slot===s);let gA=0,gD=0;
-   ['wpn','arm'].concat(ACSK).forEach(s=>{let b=null,bv=-1;Object.keys(I).forEach(id=>{const d=I[id];if(!d||d.prm||(+LV[id]||0)>st||!okSl(d,s))return;const v=(+d.atk||0)*(s==='wpn'?hvMulOf(id):1)+(+d.def||0)*1000;if(v>bv){bv=v;b=id}});
+ const RM={};const refM=st=>{if(RM[st])return RM[st];const r=R[st],SL=['wpn','arm'].concat(ACSK),BS={};SL.forEach(s=>{BS[s]=[null,-1]});let gA=0,gD=0;
+   /* รอบ 328: ไล่ไอเทมทั้งหมดรอบเดียวแล้วแยกลงช่อง เดิมไล่ใหม่ทุกช่อง ชิ้นที่เลือกเหมือนเดิม (ค่าเท่ากันเอาชิ้นที่มาก่อน) */
+   for(const id in I){const d=I[id];if(!d||d.prm||(+LV[id]||0)>st)continue;const s=d.u==='eq'?'wpn':d.u==='arm'?'arm':d.u==='acc'&&d.slot!=='wpn'&&d.slot!=='arm'?d.slot:'',q=s?BS[s]:null;if(!q)continue;const v=(+d.atk||0)*(s==='wpn'?hvMulOf(id):1)+(+d.def||0)*1000;if(v>q[1]){q[1]=v;q[0]=id}}
+   SL.forEach(s=>{const b=BS[s][0];
     if(!b)return;const L=ecap(b);if(I[b].atk)gA+=eStat(b,'atk',L)*(s==='wpn'?hvMulOf(b):1);if(I[b].def)gD+=eStat(b,'def',L)});
    let sa=0,sd=0,sh=0;try{const g=slRng(st,4);sa=(g.a[0]+g.a[1])/2;sd=(g.d[0]+g.d[1])/2;sh=(g.h[0]+g.h[1])/2}catch(e){}
    const mj=Math.min(4,Math.floor(st/10)),pgc=3*(mj+1),u=[3,10,25,50,90][mj],sw=1.6,pal=st>=40?9:0;
