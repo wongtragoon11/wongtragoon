@@ -1,6 +1,6 @@
 {
  "r": "326",
- "doing": "326 กลองชุดในร้านหยก เครื่องดนตรีเสียงมาทันมือ ของร้านหยกใช้จากกระเป๋าทุกโลก: โค้ดเสร็จ ชุดใหม่ 49 ข้อผ่านในเครื่อง กำลังแก้ชุดเก่า เขียนกฎ 42 43 แล้วลองซ้ำ (สาขา round326)",
+ "doing": "326 กลองชุดในร้านหยก ของร้านหยกใช้จากกระเป๋าทุกโลก: รวม ddfbe296 แล้ว กำลังรันทุกชุดที่งานนี้แตะในเครื่องตัวเองให้ผ่านครบก่อนส่ง",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -11,6 +11,7 @@
   "server/src/clips.js",
   "server/src/gear.js",
   "server/src/hitin.js",
+  "server/src/server.js",
   "server/src/tally.js",
   "server/test/t_card317.js",
   "server/test/t_clips323.js",
@@ -121,10 +122,9 @@
   "tools/drumkit/snd/v_hhclosed.mp3",
   "tools/drumkit/snd/v_hhhalf.mp3",
   "tools/drumkit/snd/v_hhopen.mp3",
-  "tools/drumkit/snd/v_hhped.2.mp3",
-  "tools/drumkit/snd/v_hhped.mp3"
+  "tools/drumkit/snd/v_hhped.2.mp3"
  ],
- "t": 1798211911231,
+ "t": 1798212094687,
  "branch": "round326",
- "sha": "089e340bf6c3"
+ "sha": "9c2c0c8b7ea7"
 }
