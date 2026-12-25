@@ -1291,6 +1291,7 @@ reg B318-05 = 1
 reg B318-06 = 1
 reg B318-07 = 1
 reg B318-08 = 1
+reg B318-09 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
