@@ -110,7 +110,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const NX={g:'hit',ask:0,it:null,busy:0,t:0,n:0,miss:0};
  const nxOn=()=>CFG.nx===1&&CFG.lp!==1&&!!LIB();
  const okS=x=>!!x&&(x.s==='y'||(x.s==='t'&&!!TK()&&!TK().lim()));/* รอบ 322: คลิปที่เครื่องนี้เปิดได้ตอนนี้ */
- const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g,T9=g==='mix'?TK():null;(g==='mix'?(T9?T9.nextOf(g):Promise.resolve(null)):C.next(g,1)).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(okS(x)&&!PL.bad[x.v])NX.it={v:x.v,d:x.d*1000,t:x.t}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
+ const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g,T9=TK(),m9=!!T9&&g===T9.MIXG;(m9?T9.nextOf(g):C.next(g,1)).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(okS(x)&&!PL.bad[x.v])NX.it={v:x.v,d:x.d*1000,t:x.t}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
  const nxSrc=g=>{g=typeof g==='string'&&/^[a-z0-9]{2,5}$/.test(g)?g:'hit';if(g===NX.g)return;NX.g=g;NX.it=null;NX.busy=0;NX.t=0;NX.miss=0};
  const nxTake=(v,own)=>{const x=NX.it;if(x&&x.v!==v&&(own||x.d>0)){NX.it=null;NX.n++;return x}NX.it=null;return plNext(v,own?0:1)};
  /* เครื่องของเจ้าของได้ยินเพลงจริงแล้ว: บอกคลัง (นับ และเพิ่มเพลงที่คลังยังไม่มี) เพลงที่ไม่ได้เลือกจากหมวด รู้หมวดจากคำตอบ */
