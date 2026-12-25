@@ -7146,6 +7146,12 @@ r_wardrum_2	d15ff11f8b37ad0663ed100fba70cd92	เดิม	other		3.16	-23.5	-38.
 r_waterbolt_1	77bc3b3399e7ae674fb828fd52a13313	เดิม	other		0.52	-20.9	-21.9	7115			297	2a73b97ad8
 r_waterbolt_2	b4f6b02eca379015eda6b84aaef17da2	เดิม	other		0.50	-21.2	-21.9	5547			297	5cab294085
 r_waterbolt_3	64d4498d3fb12ffa801e089911846392	เดิม	other		0.50	-21.8	-22.1	5299			297	b89748229b
+r_welf_1	e6c736c0b0b0e7005f7fa9818365736e	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม พี่สาว	2.47	-11.4	-11.4	4059	Child speech, kid speaking / Female speech, woman speaking / Speech synthesizer / Zipper (clothing) / Child singing	Speech|Child speech|Female speech	337	437ff5f6cc
+r_welf_2	dabdeb69f8ffaaeb7bb5799a78eeb188	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม พี่สาว	3.55	-12.3	-12.3	7614	Child speech, kid speaking / Speech synthesizer / Child singing / Music for children / Speech	Speech|Child speech|Female speech	337	00830ab735
+r_welm_1	f4c037541b7748ad6bda8d71cbf85d90	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม พี่ชาย	2.57	-11.4	-11.4	4061	Child speech, kid speaking / Child singing / Female speech, woman speaking / Babbling / Baby cry, infant cry	Speech|Child speech|Female speech	337	2650faf417
+r_welm_2	98b87b62a7968c5b1814b734c5e2b653	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม พี่ชาย	3.26	-10.7	-10.7	4007	Child speech, kid speaking / Child singing / Speech synthesizer / Speech / Female speech, woman speaking	Speech|Child speech|Female speech	337	755b60a4a6
+r_weln_1	78a1b48edc94ac3885b4f3b02e2ff342	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม ไม่เรียกเพศ	2.60	-12.2	-12.2	4290	Child speech, kid speaking / Child singing / Female speech, woman speaking / Babbling / Baby cry, infant cry	Speech|Child speech|Female speech	337	cc7e38299f
+r_weln_2	f8e6009c438d94cb63c226a7a9b53196	ผ่าน	voice	เสียงเด็กหญิงพูดต้อนรับตอนเข้าเกม ไม่เรียกเพศ	3.29	-13.1	-13.1	4149	Child speech, kid speaking / Child singing / Female speech, woman speaking / Speech / Female singing	Speech|Child speech|Female speech	337	d13cdee645
 r_whistle_1	0d6290ca3fc5cdccc2b54fc394abb165	เดิม	other		0.60	-22.9	-29.2	8758			297	149404d846
 r_whoosh_1	2726172915afb50a9a8c0f40fe409f1c	เดิม	swing		0.16	-12.2	-12.2	3493			297	c8bae9c76a
 r_whoosh_10	a544d874da812df18596058227da28ec	เดิม	swing		0.49	-14.6	-15.3	9461			297	33dec4df37

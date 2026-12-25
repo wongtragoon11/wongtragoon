@@ -470,7 +470,7 @@ Object.assign(KEYS,{o:'mradar','S+o':'mradarB','S+m':'herbMenu',u:'guide',F4:'ne
 {const r=MAIN.find(x=>x[1]==='KeyA');if(r)r[0]='เช็คคนรอบตัว (A)';MAIN.push(['เรดาร์สมุนไพร (O)','KeyO'],['เช็คอสูร บอสก่อน (Shift+O)','S+KeyO'],['เมนูสมุนไพรและของที่เก็บได้ (Shift+M)','S+KeyM'],['คู่มือเกม (U)','KeyU'],['ประกาศ (F4)','F4'],['ออกจากระบบ (F10)','F10']);
 [['O','KeyO'],['U','KeyU'],['F4','F4'],['F10','F10']].forEach(([l,c])=>{const b=document.createElement('button');b.tabIndex=-1;b.onmousedown=e=>e.preventDefault();b.textContent=l;b.setAttribute('aria-label','ปุ่ม '+l);b.onclick=()=>{if(mode==='input')return;handle({code:c,shiftKey:false});render()};$('pad').appendChild(b)})}
 renderMob();
-setTimeout(()=>{const n9=String(S.pname||'ผู้ฝึกตน'),y9=String(window.__NMTY||'');say((y9&&y9.toLowerCase()!==n9.toLowerCase()?'ชื่อที่ถูกคือ ':'สวัสดี ')+n9+' กด U อ่านคู่มือ');/* รอบ 277: พิมพ์ชื่อผิดตอนเข้าสู่ระบบ คำทักบอกชื่อที่ถูก (B277-03) */autoNew();showNews(false);S.dly=dayKey();showDaily();save()},900);
+setTimeout(function wel9(k){const w9=typeof HOOK!=='undefined'&&HOOK.WEL,d9=Date.now();if(w9&&w9.t&&(k|0)<80&&(w9.st?d9<w9.till:d9-w9.t<2500)){setTimeout(wel9,100,(k|0)+1);return}/* รอบ 337: คำทักเป็นตัวหนังสือไม่มีแล้ว น้องสาวต้อนรับเป็นเสียง (HOOK.WEL ใน audio-engine.js) รอน้องพูดจบก่อนจึงอ่านข่าว ไม่พูดทับกัน บัญชีใหม่ยังได้ยินวิธีเปิดคู่มือ */const n9=String(S.pname||'ผู้ฝึกตน'),y9=String(window.__NMTY||'');if(y9&&y9.toLowerCase()!==n9.toLowerCase())say('ชื่อที่ถูกคือ '+n9);/* รอบ 277: พิมพ์ชื่อผิดตอนเข้าสู่ระบบ บอกชื่อที่ถูก (B277-03) */else if(window.__NEWACC)say('กด U อ่านคู่มือ');autoNew();showNews(false);S.dly=dayKey();showDaily();save()},900);
 
 //#endregion [game 000760]
 

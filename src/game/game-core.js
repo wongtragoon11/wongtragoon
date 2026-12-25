@@ -416,7 +416,7 @@ try{
 /* ===== boot ===== */
 if(S.med){const el=Math.min(28800,(Date.now()-S.t)/1000),z=zoneAt(S.x,S.y)||Z[0];if(el>5){const g=el*medBase()*.5*(1+z.b);xpg('medo,'+S.step+','+Math.floor(el)+','+Math.round((1+z.b)*1000),()=>{S.exp+=g});say('ระหว่างออฟไลน์ นั่งสมาธิได้แต้ม '+Math.floor(g))}}
 if(!zoneAt(S.x,S.y)){if(Number.isFinite(S.x)&&Number.isFinite(S.y))window.__BOOTP={x:S.x,y:S.y,alt:S.alt||0,f:S.f,t:Date.now()};S.x=SP0[0];S.y=SP0[1]}/* รอบที่ 54: โซนในเรือ บ้าน ดินแดนลับ สร้างทีหลัง จำตำแหน่งไว้แล้วพากลับเมื่อโซนพร้อม (ดูรอบ 54) เซฟระหว่างรอยังเก็บตำแหน่งเดิม */
-say((GMV.online?'':'ออฟไลน์ เซฟในเครื่องนี้เท่านั้น ')+'ยินดีต้อนรับสู่มรรคาเซียนออนไลน์ เจ้าอยู่ที่ '+zoneAt(S.x,S.y).n+' กด U ฟังคู่มือ');render();$('app').focus();window.__GAME_OK=1;
+/* รอบ 337 (ผู้บงการสั่ง 26 ธ.ค. 2569 04:21): ตอนเข้าเกมไม่มีข้อความบอกชื่อเกมและสถานที่แล้ว น้องสาวต้อนรับเป็นเสียง (HOOK.welc ใน audio-engine.js) เหลือข้อความเดียวคือคำเตือนว่าเซฟอยู่ในเครื่องนี้ */if(!GMV.online)say('ออฟไลน์ เซฟในเครื่องนี้เท่านั้น');if(typeof HOOK!=='undefined'&&typeof HOOK.welc==='function')HOOK.welc();else say('ยินดีต้อนรับ');render();$('app').focus();window.__GAME_OK=1;
 
 //#endregion [game 001360]
 
