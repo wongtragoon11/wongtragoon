@@ -21,6 +21,8 @@ def fund(y):  # โน้ตหลักของหนังกลอง
 def work(n, y):
     k, c = n.split('_', 1); c = c.split('.')[0]; i = F[n]; g = i['gr']
     if n in ('v_kick', 'b_tom5'): y = eq(y, [('p', 3300, 11, .55), ('p', 1300, 7, .8)])  # สองใบนี้ทุ้มล้วน ลำโพงโทรศัพท์ไม่ได้ยินหัวไม้
+    if c == 'kick' and k in 'yb':  # สองชุดนี้กลองใหญ่ลึกมาก ลำโพงโทรศัพท์แทบไม่ได้ยิน เพิ่มเสียงหัวไม้และคู่เสียงย่านกลางให้หนักแน่นบนโทรศัพท์ด้วย
+        f0 = fund(y); y = eq(y, [('p', 3300, 9, .6), ('p', 1300, 6, .8), ('p', max(52, min(75, f0)), 3.5, 1.1), ('p', 310, -2, 1.2)]); y = harm(y, 130, 95, 900, -2); y = comp(y, -20, 4, 9, 90, .6); return soft(y, 7.5)
     if c == 'kick':
         f0 = fund(y); y = eq(y, [('p', max(52, min(75, f0)), 3.5, 1.1), ('p', 310, -3, 1.2), ('p', 1100, 3, .9)]); y = harm(y, 130, 95, 700, -8); y = comp(y, -20, 4, 9, 90, .6); return soft(y, 6.5)
     if c.startswith('tom'):
@@ -53,7 +55,7 @@ if __name__ == '__main__':
             z = soft(z, min(4, q * 1.4))
         z = z * ([10 ** (-d / 20), 1] if d > 0 else [1, 10 ** (d / 20)]); z = z / np.abs(z).max() * (.68 if 'kick' in n else .88); t = min(len(z) // 4, int(.05 * SR)); z[-t:] *= np.linspace(1, 0, t)[:, None] ** 1.5; sf.write(W + 'hv/' + n + '.wav', z.astype('f4'), SR)
         R[n] = [round(x, 1) for x in (loud(y), loud(z), bnd(y, 20, 120), bnd(z, 20, 120), bnd(y, 120, 300), bnd(z, 120, 300), bnd(y, 300, 16000), bnd(z, 300, 16000), on(y), on(z))]
-    json.dump(R, open(W + 'hv.json', 'w')); GA = {n: round(min(1.4, 10 ** ((WANT[n[2:].split('.')[0]] - r[1]) / 20)), 2) for n, r in R.items()}; json.dump(GA, open(W + 'gains.json', 'w'))  # ความดังตอนเล่นของแต่ละเสียง ใส่ในตารางของ drum-kit.js
+    json.dump(R, open(W + 'hv.json', 'w')); GA = {n: round(min(1.5, 10 ** ((WANT[n[2:].split('.')[0]] - r[1]) / 20)), 2) for n, r in R.items()}; json.dump(GA, open(W + 'gains.json', 'w'))  # ความดังตอนเล่นของแต่ละเสียง ใส่ในตารางของ drum-kit.js
     print('เบากว่าเป้าเกิน 1 เดซิเบล', [(n, round(r[1] - WANT[n[2:].split('.')[0]], 1)) for n, r in R.items() if r[1] < WANT[n[2:].split('.')[0]] - 1])
     print('ชื่อ ดัง100ms ก่อน>หลัง | ทุ้มใต้120 | 120-300 | เกิน300 | หัวเสียงมิลลิวินาที')
     for n, r in R.items():
