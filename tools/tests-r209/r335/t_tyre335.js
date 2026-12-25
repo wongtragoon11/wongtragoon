@@ -66,6 +66,9 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
 
   { const n = await C.ev(`[${CR}.RD.on,${TY}.TY.rxN|0]`), m = await B.ev(`${TY}.TY.rxN|0`); T('จ4 เบรก 3 ครั้งถึงเครื่องผู้โดยสารและคนข้างถนนครบ', n[0] === 1 && n[1] >= 3 && m >= 3, { n, m }) }
 
+  // B336-01 เดินเวลาเอง ผลไม่ขึ้นกับความเร็วเครื่อง: รถคนอื่นวิ่ง 12 เมตรต่อวินาที ส่งตำแหน่งทุก 0.25 วินาที เบรกแรงแล้วหยุด ต้องรู้ว่าหยุดภายใน 0.6 วินาที ไม่เบรกแรงยังรอนานเท่าเดิม (เน็ตกระตุกไม่ใช่หยุด)
+  { const z = await A.ev(`(()=>{const T=${TY},n0=Date.now(),f=sk=>{const t=T.mk('zz336','eco',${CR}.CT[0],{});let n=n0,x=S.x;T.follow(t,x,S.y,n);for(let i=0;i<8;i++){n+=250;x+=3;T.follow(t,x,S.y,n)}t.sk=sk?n:0;const v0=t.v;let w=0;while(t.v>.6&&w<4000){w+=50;T.follow(t,x,S.y,n+w)}return [+v0.toFixed(1),w]};return {brk:f(1),run:f(0)}})()`); T('จ5 รถคนอื่นเบรกแรงแล้วหยุด เครื่องเรารู้ว่าหยุดภายใน 0.6 วินาที โช้คจึงโยกทัน (B336-01)', z.brk && z.brk[0] > 8 && z.brk[1] <= 600 && z.run[1] > 600, z) }
+
   // ---------- ฉ เปลี่ยนพื้นทีละเพลา: ถนนขึ้นทางเท้า ----------
   await wx(fz); { const q = await A.ev(`(()=>{const W0=window.__MW.sys.world,x=W0.X0+190;for(let y=W0.Y0+W0.RD.w1;y>W0.Y0+W0.RD.sn0;y--){if(${TY}.ground(x,y).c==='rd'&&${TY}.ground(x,y-1).c==='sl')return [x,y]}return null})()`);
     await put(q[0], q[1] + 5, 0, 1); await sleep(400); await log0(); await run(1, p => p[1] <= q[1] - 5); await A.ev(`(${CR}.C.v=0,${CR}.C.th=0,${CR}.C.br=0,1)`); await sleep(500); const L = (await log(A)).filter(e => e.kd === 'kb' && Math.abs(e.y - (q[1] - 1)) < 1.6); T('ฉ1 ขึ้นทางเท้า ล้อหน้าสะดุดขอบก่อน แล้วล้อหลังตามมา', L.length >= 2 && L[0].ax === 0 && L.some(e => e.ax === 1 && e.at > L[0].at), { q, L }) }
