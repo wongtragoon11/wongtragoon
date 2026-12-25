@@ -13,7 +13,8 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist';
   const ALL = []; const hearA = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
   const tpa = (o, l, t) => A.ev(`(walk=false,goal=null,posAllow(),S.x=${o[0] + l},S.y=${o[1] + t},posNote(),mode='play',mn=null,window.__MW.tick(),1)`);
   const at = o => A.ev(`({l:S.x-${o[0]},t:S.y-${o[1]},z:(zoneAt(S.x,S.y)||{}).id,walk:!!walk,mode})`);
-  const trs = () => A.ev(`(()=>{const t=${TR}.TR,B=window.__AUDIO.BED.L,z=B.zone,m=B.mwrt;return {on:t.on,sg:+t.sg.toFixed(3),sr:t.sr,sf:t.sf,err:t.err,amb:window.__MW.ambF(),zn:z?z.name:'',zg:z?+z.g.gain.value.toFixed(4):-1,zlp:z?Math.round(z.f.frequency.value):0,mn:m?m.name:'',mg:m?+m.g.gain.value.toFixed(4):-1,mlp:m?Math.round(m.f.frequency.value):0}})()`);
+  const trs = (P = A) => P.ev(`(()=>{const t=${TR}.TR,B=window.__AUDIO.BED.L,z=B.zone,m=B.mwrt;return {on:t.on,sg:+t.sg.toFixed(3),sr:t.sr,sf:t.sf,err:t.err,amb:window.__MW.ambF(),zn:z?z.name:'',zg:z?+z.g.gain.value.toFixed(4):-1,zlp:z?Math.round(z.f.frequency.value):0,mn:m?m.name:'',mg:m?+m.g.gain.value.toFixed(4):-1,mlp:m?Math.round(m.f.frequency.value):0,ev:Array.from(${TR}.EV.m.values()).map(e=>[e.r,+e.gv.toFixed(3),+e.g.gain.value.toFixed(3),e.pn?+e.pn.pan.value.toFixed(2):0,+(${TR}.evPos(e,e.c.currentTime)).toFixed(2)]),want:${TR}.evAt(${TR}.srv(),t.on?null:${TR}.lis()).map(w=>[w.r,+w.t.toFixed(2)])}})()`);/* รอบ 322: ev เสียงเข้า ออก และประตูปิดของสถานี */
+  const evG = (q, r) => { const e = (q.ev || []).filter(x => x[0] === r)[0]; return e ? e[2] : 0 };
   const CY = await A.ev(`${TR}.CYC`);
   const setU = async u => { const cur = await A.ev(`(((${TR}.srv()/1000)%${CY})+${CY})%${CY}`); const d = ((u - cur) % CY + CY) % CY; await L.clockOff(A, Math.round(d * 1000)); await sleep(350) };
   const unlock = () => wait(A, `${TR}.TR.lock<=Date.now()`, 8000);
@@ -62,8 +63,12 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist';
   T('ง3 ขบวนจอดประตูเปิด กด Enter ขึ้นรถได้ ยืนในตู้ตอนประตูยังเปิด เสียงข้างนอกหายไป เหลือไม่เกิน 1 ใน 20 (รอบ 242 ผู้บงการสั่ง)', s1.on === 1 && y.some(t => /^ขึ้นรถแล้ว ประตูปิดในอีก/.test(t)) && s2.amb === .05 && (s2.zn === '' || (s2.zn === 'r_mwrsta_1' && s2.zg < .01)) && s2.zlp <= 1600, { y, s1, s2 });
   a = await tabAll(); b = await mapAll();
   T('ง4 อยู่ในตู้ กด Tab เกมบอกว่าอยู่ในรถเลือกเป้าหมายไม่ได้ เมนู M ไม่มีของบนสถานีให้เลือก', a.out.length === 0 && /^(อยู่ในรถไฟฟ้า|ไปสถานี)/.test(a.none) && /อยู่ในรถเลือกเป้าหมายไม่ได้/.test(a.none) && cnt(b, /สถานี|ทางเดินลอยฟ้า/) === 0, { a, b });
+  // รอบ 322 เสียงที่ผู้บงการเลือก 25 ธ.ค. 2569: คนที่นั่งข้างในได้ยินเสียงเตือนประตูปิดก่อนประตูปิดจริง แล้วได้ยินเสียงออกตัวแบบคนข้างใน
+  await setU(11.6); await sleep(2000); const c1 = await trs(), op1 = await A.ev(`${TR}.stAt(0,${TR}.srv()).open`); await setU(19.4); await sleep(3000); const c2 = await trs();
+  const syn = (q, r) => { const e = q.ev.filter(x => x[0] === r)[0], w = q.want.filter(x => x[0] === r)[0]; return !!e && !!w && Math.abs(e[4] - w[1]) < .5 };
+  T('ง8 นั่งในตู้: ได้ยินเสียงเตือนประตูปิดตอนประตูยังเปิดอยู่ แล้วได้ยินเสียงรถออกตัวแบบคนข้างใน ตรงท่อนกับเวลาจริง ไม่มีเสียงออกตัวของคนข้างนอกปน', op1 === 1 && evG(c1, 'dcl') > .3 && syn(c1, 'dcl') && c1.ev.length === 1 && evG(c2, 'lvi') > .2 && syn(c2, 'lvi') && !c2.ev.some(e => /^(lvo|arr)$/.test(e[0])), { op1, c1, c2 });
   await setU(20 + 37); await sleep(3200); let s3 = await trs();
-  T('ง5 รถวิ่งกลางทาง ประตูปิด เสียงบรรยากาศข้างนอกเหลือไม่เกิน 1 ใน 20 และทึบ เสียงในตู้เบา (ไม่เกิน .2) และทึบ ไม่ใช่เสียงขบวนจากข้างนอก', s3.on === 1 && s3.amb === .05 && (s3.zg === -1 || (s3.zg >= 0 && s3.zg < .02)) && s3.sr === 'in' && s3.sg > .05 && s3.sg <= .2001 && s3.mg > .03 && s3.mg <= .21 && s3.mlp <= 1200, s3);
+  T('ง5 รถวิ่งกลางทาง ประตูปิด เสียงบรรยากาศข้างนอกเหลือไม่เกิน 1 ใน 20 และทึบ เสียงในตู้เบา (ไม่เกิน .2) เป็นเสียงที่บันทึกในตู้จริง (รอบ 322) ไม่ใช่เสียงขบวนจากข้างนอก และไม่มีเสียงของคนข้างนอกปน', s3.on === 1 && s3.amb === .05 && (s3.zg === -1 || (s3.zg >= 0 && s3.zg < .02)) && s3.sr === 'in' && s3.sg > .05 && s3.sg <= .2001 && s3.mg > .03 && s3.mg <= .21 && s3.mn === 'r_mwrin_1' && !s3.ev.some(e => /^(arr|lvo)$/.test(e[0])), s3);
   y = await hearA(async () => { await setU(20 + 75 + 2); await sleep(1500) }, 200); p = await at(MR); await sleep(3200); let s4 = await trs();
   T('ง6 ถึงสถานีแสงตะวัน ลงมายืนบนชานชาลา 1 เกมบอกให้กด Tab หาบันไดลง เสียงบรรยากาศข้างนอกกลับมาดังเท่าเดิม', s4.on === 0 && p.t === 6 && p.l > 613 && p.l < 709 && y.some(t => /^ถึงสถานีแสงตะวัน/.test(t) && /บันไดลงอยู่ทางใต้$/.test(t)) && s4.amb === 1 && s4.zg > .04 && s4.zlp > 5000, { p, y, s4 });
   a = (await tabAll()).out;
@@ -75,13 +80,29 @@ const TR = 'window.__MW.sys.train', DS = 'window.__MW.sys.dist';
   let w2 = await pass(M1, 450, 288);
   T('จ2 ยืนบนทางเท้าของถนนเลียบเมืองในย่านรื่นรมย์ ขบวนวิ่งผ่านเหนือถนนได้ยินนานอย่างน้อย 40 วินาที มีครบหัว กลาง ท้าย', w2.aud >= 40 && w2.mid >= 10 && /h/.test(w2.seq) && /m/.test(w2.seq) && /t/.test(w2.seq) && w2.pk > .2, w2);
   await tpa(MR, 360, 16); await sleep(300); await setU(20 + 33); await sleep(1500); const rt = []; for (let i = 0; i < 8; i++) { await sleep(500); rt.push(await trs()) }
-  T('จ3 เวลาจริง 4 วินาทีช่วงขบวนผ่านกลางทาง ลูปเสียงขบวนเล่นอยู่จริงต่อเนื่อง ไม่ขาด ความดังไม่เป็นศูนย์ และเป็นไฟล์ของช่วงที่เกมตั้ง', rt.every(q => q.sg > .2 && q.mg > .05 && q.mn === q.sf && /^r_mwr(hd|trn|tl)_1$/.test(q.mn)), rt.map(q => [q.sg, q.sr, q.mn, q.mg]));
+  T('จ3 เวลาจริง 4 วินาทีช่วงขบวนผ่านกลางทาง ลูปเสียงขบวนเล่นอยู่จริงต่อเนื่อง ไม่ขาด ความดังไม่เป็นศูนย์ และเป็นไฟล์ของช่วงที่เกมตั้ง', rt.every(q => q.sg > .2 && q.mg > .05 && q.mn === q.sf && /^r_mwr(hd|trn|tl)_1$/.test(q.mn) && q.ev.length === 0), rt.map(q => [q.sg, q.sr, q.mn, q.mg]));
   // ---------- ฉ อยู่ในอาคารไม่ได้ยินเสียงขบวน ----------
   await tpa(M1, 350, 310); await sleep(400); await setU(20 + 24); await sleep(2500); let o1 = await trs(); let in0 = await A.ev(`(()=>{const SH=window.__MW.sys.shop;return !!(SH&&SH.inStore&&SH.inStore())})()`);
   await tpa(M1, 350, 328); await sleep(400); let in1 = await A.ev(`(()=>{const SH=window.__MW.sys.shop;return !!(SH&&SH.inStore&&SH.inStore())})()`); await setU(20 + 24); await sleep(3000); let o2 = await trs();
-  T('ฉ1 ยืนหน้าร้านสะดวกซื้อได้ยินเสียงขบวน เข้าไปในร้านแล้วเสียงขบวนเงียบสนิท (เดิมลอดเข้ามา 15 เปอร์เซ็นต์) ลูปเสียงขบวนถูกปิด', in0 === false && o1.sg > .08 && in1 === true && o2.sg === 0 && o2.mn === '' && o2.amb === .15, { in0, in1, o1, o2 });
+  T('ฉ1 ยืนหน้าร้านสะดวกซื้อได้ยินเสียงขบวน เข้าไปในร้านแล้วเสียงขบวนเงียบสนิท (เดิมลอดเข้ามา 15 เปอร์เซ็นต์) ลูปเสียงขบวนถูกปิด', in0 === false && Math.max(o1.sg, evG(o1, 'lvo')) > .08 && in1 === true && o2.sg === 0 && o2.mn === '' && o2.ev.length === 0 && o2.amb === .15, { in0, in1, o1, o2 });/* รอบ 322: หน้าร้านอยู่ใต้สถานี ได้ยินเสียงรถออกตัวจริง (lvo) แทนลูปขบวน */
   await tpa(M1, 350, 310); await sleep(400); await setU(20 + 24); await sleep(2500); let o3 = await trs();
-  T('ฉ2 เดินออกจากร้าน เสียงขบวนกลับมา', o3.sg > .08 && o3.amb === 1, o3);
+  T('ฉ2 เดินออกจากร้าน เสียงขบวนกลับมา', Math.max(o3.sg, evG(o3, 'lvo')) > .08 && o3.amb === 1, o3);
+  // ---------- ซ (รอบ 322) เสียงเข้า ออก และประตูปิดที่สถานี คนข้างนอก ----------
+  await tpa(MR, 60, 6); await sleep(300); await setU(266); await sleep(1700); const e1 = await trs(); await setU(275.5); await sleep(1900); const e2 = await trs();
+  T('ซ1 ยืนบนชานชาลา 1: รถกำลังเข้าสถานี ได้ยินเสียงรถเข้าของจริง ตรงท่อนกับเวลาจริง ดังขึ้นเมื่อรถเข้าใกล้ ลูปขบวนเดิมไม่ดังซ้อน และนาฬิกาขยับแล้วเสียงกลับมาตรงท่อนเอง', evG(e1, 'arr') > .05 && syn(e1, 'arr') && e1.sg === 0 && e1.mn === '' && evG(e2, 'arr') > evG(e1, 'arr') && syn(e2, 'arr') && e2.ev.length === 1, { e1, e2 });
+  await setU(11.6); await sleep(2000); const e3 = await trs(), op3 = await A.ev(`${TR}.stAt(0,${TR}.srv()).open`); await setU(20.4); await sleep(2200); const e4 = await trs();
+  T('ซ2 ยืนบนชานชาลา 1: ได้ยินเสียงเตือนประตูปิดตอนประตูยังเปิดอยู่ แล้วได้ยินเสียงรถออกแบบคนข้างนอก ตรงท่อนกับเวลาจริง ไม่มีเสียงของคนในตู้ปน', op3 === 1 && evG(e3, 'dcl') > .15 && syn(e3, 'dcl') && evG(e4, 'lvo') > .1 && syn(e4, 'lvo') && !e4.ev.some(e => e[0] === 'lvi') && e4.sg === 0, { op3, e3, e4 });
+  await setU(33); await sleep(1200);/* ท้ายขบวนพ้นตัวไปแล้ว ก้าวหนึ่งก้าวจึงเปลี่ยนระยะจริง */
+  await A.ev(`(()=>{const L=HOOK.stepAu,t=${TR};window.__ST322=[];window.__SF322=()=>{const e=Array.from(t.EV.m.values()).filter(x=>x.r==='lvo')[0];window.__ST322.push([S.x,e?Date.now()-e.at:-1,e?+e.gv.toFixed(4):-1])};L.push(window.__SF322);return 1})()`);
+  for (let i = 0; i < 4; i++) { await A.ev('(S.f=DX.findIndex((v,i)=>v===1&&DY[i]===0),1)'); await key(A, 'ArrowUp', 260) } const st = await A.ev('window.__ST322.slice()'); await A.ev('(()=>{const L=HOOK.stepAu,i=L.indexOf(window.__SF322);if(i>=0)L.splice(i,1);return 1})()');
+  T('ซ3 กดเดินจริงบนชานชาลาตอนรถกำลังออก: ทุกก้าวเสียงรถปรับตามตำแหน่งใหม่ในก้าวนั้นเลย ไม่รอรอบถัดไป', st.length >= 3 && new Set(st.map(q => q[0])).size >= 3 && st.every(q => q[1] >= 0 && q[1] <= 30) && new Set(st.map(q => q[2])).size >= 2, st);
+  await setU(52); await sleep(2600); const e5 = await trs();
+  T('ซ4 รถออกไปไกลแล้ว เสียงรถออกเบาลงจนหายไปเอง ไม่ค้าง', e5.ev.length === 0 && e5.sg === 0 && e4.ev.length === 1, { e5 });
+  { // ซ5 ผู้เล่น 2 คนฟังขบวนเดียวกันพร้อมกัน นาฬิกาเซิร์ฟเวอร์เดียวกัน (ผู้บงการสั่ง 25 ธ.ค. 2569 18:30 คนข้างนอกได้ยินเสียงที่ 2 คนนั่งข้างในได้ยินเสียงที่ 1)
+    const B = LIB.wrap(await H.client('คนชานชาลาสามสอง', 'r322b@test.x', {})); await L.setup(B); await sleep(1000); await L.goMw(B); await sleep(1200); const uu = P => P.ev(`(((${TR}.srv()/1000)%${CY})+${CY})%${CY}`), til = async u => { for (let i = 0; i < 300 && await uu(A) < u; i++) await sleep(80); };
+    await tpa(MR, 85, 7); await sleep(300); await setU(4); await key(A, 'Enter', 500); const inA = await A.ev(`${TR}.TR.on===1`); await L.clockOffSet(B, (await L.clock(A)).off); await B.ev(`(walk=false,goal=null,posAllow(),S.x=${MR[0] + 60},S.y=${MR[1] + 6},posNote(),mode='play',mn=null,window.__MW.tick(),1)`);
+    await til(13.6); const [a1, b1] = await Promise.all([trs(A), trs(B)]); await til(23); const [a2, b2] = await Promise.all([trs(A), trs(B)]), ut = await Promise.all([uu(A), uu(B)]), er = await Promise.all([A, B].map(P => P.ev(`[${TR}.TR.err,${TR}.EV.err]`))), has = (q, k) => q.ev.some(e => e[0] === k);
+    T('ซ5 ผู้เล่นสองคนพร้อมกัน คนหนึ่งนั่งในตู้ อีกคนยืนบนชานชาลา: ได้ยินเสียงเตือนประตูปิดทั้งคู่ ตอนรถออกคนข้างในได้ยินเสียงข้างใน คนข้างนอกได้ยินเสียงข้างนอก ตรงท่อนกับเวลาจริงทั้งสองเครื่อง', inA && a1.on === 1 && b1.on === 0 && evG(a1, 'dcl') > .3 && evG(b1, 'dcl') > .15 && evG(a2, 'lvi') > .2 && !has(a2, 'lvo') && evG(b2, 'lvo') > .1 && !has(b2, 'lvi') && [[a1, 'dcl'], [b1, 'dcl'], [a2, 'lvi'], [b2, 'lvo']].every(x => syn(x[0], x[1])) && Math.abs(ut[0] - ut[1]) < .5 && er.flat().every(x => x === 0), { inA, a1, b1, a2, b2, ut, er }); await setU(20 + 75 + 2); await wait(A, `${TR}.TR.on===0`, 15000); await sleep(600); }
   // ---------- ช จบ ----------
   await A.ev(`(${TR}.sndOff(),1)`); await tp(A, 300, 326); await sleep(600);
   const bs = badSay(ALL); T('ช1 ทุกข้อความที่เกมพูดตลอดชุดทดสอบไม่มีค่าเสีย (undefined NaN) และไม่มีคำต้องห้าม', bs.length === 0 && ALL.length > 40, { n: ALL.length, bs: bs.slice(0, 3) });
