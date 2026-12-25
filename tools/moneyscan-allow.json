@@ -95,7 +95,7 @@
   "n": 1,
   "why": "ตำแหน่งแนวนอนตอนขึ้นรถ ไม่ใช่หินวิญญาณ"
  },
- "src/modern/systems/weatherSystem.js|tick|WX.sh=sh": {
+ "src/modern/systems/weatherSystem.js|sndRun|WX.sh=sh": {
   "n": 1,
   "why": "ความแรงของฝน ไม่ใช่หินวิญญาณ"
  },

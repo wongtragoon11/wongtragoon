@@ -68,7 +68,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const zById=id=>{try{return WD().CZ.find(z=>z.id===id)||null}catch(e){return null}};
  const sync=()=>{const z=H.in?zNow():null;H.z=z?z.id:'';H.sp=z?SPK[z.id]||'':'';return z};
  const areaK=()=>{try{const z=zNow();if(!z)return '';const W0=WD(),l=S.x-W0.X0,t=S.y-W0.Y0,a=z.ar.find(q=>l>=q[1]&&l<=q[3]&&t>=q[2]&&t<=q[4]);return a?a[0]:''}catch(e){return ''}};
- const isRoom=()=>H.z==='r1'||H.z==='r2';
+ const HI=()=>EAR.in?!!zNow():!!H.in,HZ=()=>{if(!EAR.in)return H.z;const z=zNow();return z?z.id:''};/* รอบ 318: ตอนฟังแทนเพื่อนที่ส่องกล้องอยู่ ดูจากช่องที่เขายืน */
+ const isRoom=()=>HZ()==='r1'||HZ()==='r2';
  const OB=[];
  /* รอบ 302 สัตว์เลี้ยงในคอนโดของร้านหยก (ผู้บงการสั่ง 25 ธ.ค. 2569 03:07 และ 05:28 ให้ทำก่อน): แมวกับสุนัขเป็นจุดในห้องของเจ้าของ เห็นเฉพาะคนที่ซื้อแล้ว ห้องเป็นห้องส่วนตัว จึงไม่มีข้อมูลออกเครือข่าย
     ตำแหน่งเป็นช่องพื้นไม้ที่เดินได้ในห้องแต่ละแบบ [โซน ชนิด คอลัมน์ แถว] ความเป็นเจ้าของมาจากบันทึกการซื้อที่เซิร์ฟเวอร์ตรวจ (HOOK.jdHas) ไม่มีช่องเซฟใหม่ */
@@ -92,10 +93,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const spotK=()=>{const c=cur();return c?c.ck:''};
  const spName=()=>isRoom()?'ใน'+roomNm():H.z==='hall'?'ทางเดินชั้น '+H.fl:H.z==='cab'?'ในลิฟต์':ZN9[H.z]||'';
  const inB=()=>!!H.in;
- const quiet=()=>!!H.in&&H.z!=='lobby'&&H.z!=='fac';
+ const quiet=()=>HI()&&HZ()!=='lobby'&&HZ()!=='fac';
  const isOut=()=>{const k=areaK();return k==='balc'||k==='deck'};
- const indoor=()=>!!H.in&&!isOut();
- const amb=()=>{if(!H.in)return null;const k=areaK();if(k==='balc')return null;if(k==='deck')return ['r_mwpool_1',.45];if(isRoom())return ['r_mwac_1',.22];if(H.z==='fac')return ['r_mwvent_1',.3];return ['r_mwvent_1',H.z==='lobby'?.32:.22]};
+ const indoor=()=>HI()&&!isOut();
+ const amb=()=>{if(!HI())return null;const k=areaK();if(k==='balc')return null;if(k==='deck')return ['r_mwpool_1',.45];if(isRoom())return ['r_mwac_1',.22];if(HZ()==='fac')return ['r_mwvent_1',.3];return ['r_mwvent_1',HZ()==='lobby'?.32:.22]};
  const whereTxt=()=>{sync();const c=cur(),k=areaK();return 'อยู่'+spName()+(AN[k]?' '+AN[k]:'')+(c?' ตรง'+nmOf(c):'')+(H.busy?' กำลัง'+H.busy:'')};
  const hint=k=>({desk:'เช่าห้อง ต่อสัญญา และซื้อสิทธิ์ใช้สระได้ที่นี่',mail:'เปิดตู้จดหมายได้',lift:'กดเรียกลิฟต์ได้',panel:'เลือกชั้นได้',rdoor:'ออกจากห้องได้ที่นี่',bath:'อาบน้ำ ล้างหน้า และเข้าห้องน้ำได้',kitch:'มีตู้เย็น กาต้มน้ำ และไมโครเวฟ',sofa:'นั่งพักและเปิดโทรทัศน์ได้',bed:'นอนหลับได้',balc:'ได้ยินเสียงเมืองข้างนอก',pool:'ลงว่ายน้ำได้',pshw:'อาบน้ำล้างตัวหลังว่ายน้ำได้',gym:'ออกกำลังกายได้',door:'ออกจากคอนโดได้'})[k]||(/^u\d+$/.test(String(k))?'ห้องของคุณกดรหัสกลอนประตูเข้าได้':'');
  /* ---------- เข้าและออกจากอาคาร ---------- */

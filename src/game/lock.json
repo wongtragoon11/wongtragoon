@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "905048f369d30b03aca2f6caed5209d03df77c6c5d02423ee8e99a9fb83212ad",
+  "src/game/security-guard.js": "bf1e67588c8dc9e454445741a74370a085d16e3d025e2a3b97a62630641fb4d6",
   "firebase.rules": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -314,6 +314,39 @@
      "file": "src/game/security-guard.js",
      "from": "68670b16279bd7895f626a347ab107495e61bee73114048619aee1ee502fafd4",
      "to": "905048f369d30b03aca2f6caed5209d03df77c6c5d02423ee8e99a9fb83212ad"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T05:58:53.964Z",
+   "reason": "ผู้บงการ 25 ธ.ค. 2569 12:20 ตอบคำขอ \"อนุญาตให้แก้ไฟล์ security-guard.js เฉพาะรายชื่อ Shift F1 กับคำว่าสหาย แล้วขึ้นเว็บพร้อมติดตั้งเซิร์ฟเวอร์เมื่อผ่านการตรวจครบไหมครับ\" ว่า \"อนุญาต\"",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "905048f369d30b03aca2f6caed5209d03df77c6c5d02423ee8e99a9fb83212ad",
+     "to": "74a12177cb1dce9a70719bc4dda78b51f0b1aa2a2fc1459913d967e8c7338fb4"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T05:59:56.121Z",
+   "reason": "ผู้บงการ 25 ธ.ค. 2569 12:20 ตอบคำขอ \"อนุญาตให้แก้ไฟล์ security-guard.js เฉพาะรายชื่อ Shift F1 กับคำว่าสหาย แล้วขึ้นเว็บพร้อมติดตั้งเซิร์ฟเวอร์เมื่อผ่านการตรวจครบไหมครับ\" ว่า \"อนุญาต\"",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "74a12177cb1dce9a70719bc4dda78b51f0b1aa2a2fc1459913d967e8c7338fb4",
+     "to": "779003ec3f7fb588813848e3b25548347c6b331ea641ce550de66691854a8422"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T06:02:35.486Z",
+   "reason": "ผู้บงการ 25 ธ.ค. 2569 12:20 ตอบคำขอ \"อนุญาตให้แก้ไฟล์ security-guard.js เฉพาะรายชื่อ Shift F1 กับคำว่าสหาย แล้วขึ้นเว็บพร้อมติดตั้งเซิร์ฟเวอร์เมื่อผ่านการตรวจครบไหมครับ\" ว่า \"อนุญาต\"",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "779003ec3f7fb588813848e3b25548347c6b331ea641ce550de66691854a8422",
+     "to": "bf1e67588c8dc9e454445741a74370a085d16e3d025e2a3b97a62630641fb4d6"
     }
    ]
   }

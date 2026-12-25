@@ -1,0 +1,4 @@
+{"r_camon_1":{"kind":"ui","as":"เสียงเริ่มส่องกล้อง คล้ายชัตเตอร์กล้อง","want":"camera"},
+"r_camoff_1":{"kind":"ui","as":"เสียงหยุดส่องกล้อง คล้ายชัตเตอร์กล้อง","want":"camera"},
+"r_frask_1":{"kind":"ui","as":"เสียงกระดิ่งบอกว่ามีคนขอเป็นเพื่อน","want":"Ding|Chime"},
+"r_fryes_1":{"kind":"ui","as":"เสียงกระดิ่งบอกว่าเป็นเพื่อนกันแล้ว","want":"Ding|Chime|Ringtone|Jingle"}}

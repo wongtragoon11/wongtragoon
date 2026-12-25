@@ -224,7 +224,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.reg('isle',{IL,CPS,cpAt,cpM,cpBuy,cpHours,cpPrice,cpTick,H243,NB243,TT243,nPut243,newsOk243,gOpen243,gPut243,IS,FC,FDK,FRN,FOPEN,FARE,FW,FG,FR,KH,KHR,FEE,TK0,TK1,OP1,PL,HIS,WO,KT,fAt,fWait,fOpen,sOpen,kLeft,kOn,kDur,srv,mins,bookL,book,rideTxt,key,recover,selfT,ALLT,HND,DO,H242,NB242,TT242,
   on:()=>!!IL.on,whereTxt:()=>IL.on?rideTxt():'',
   init:()=>{MW.npcPut(HND,DO);gPut242();gPut243()},
-  tick:now=>{try{if(IL.on)rideTick();else if(MW.inMw)recover();if(MW.inMw){closeTick(now);kTick();cpTick()}sndTick(now);if(now-IL.tT>=2000){IL.tT=now;gPut242();gPut243();if(MW.started){nPut242();nPut243();if(newsOk242())IL.nw=1;if(newsOk243())IL.nw3=1}}}catch(e){bad('ลูปเกาะเมือง',e)}},
+  ear:now=>sndTick(now),/* รอบ 318 */tick:now=>{try{if(IL.on)rideTick();else if(MW.inMw)recover();if(MW.inMw){closeTick(now);kTick();cpTick()}if(!EAR.on)sndTick(now);if(now-IL.tT>=2000){IL.tT=now;gPut242();gPut243();if(MW.started){nPut242();nPut243();if(newsOk242())IL.nw=1;if(newsOk243())IL.nw3=1}}}catch(e){bad('ลูปเกาะเมือง',e)}},
   leave:()=>{IL.on=0;sndOff()},
   dgh:is=>{selfT().forEach(m=>is.push('เกาะเมืองอยุธยา: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'isle'},o||{}));
@@ -235,6 +235,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('is_news','ข่าวและคู่มือของรอบ 242 อยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!IL.nw||(newsOk242()&&!!window.__GOPEN&&window.__GOPEN.r242===gOpen242),()=>{nPut242();gPut242()});
  R9('is_news243','ข่าวและคู่มือของรอบ 243 แผงในตลาดเจ้าพรหมอยู่ครบและเรียงถูกลำดับ',()=>!MW.started||!IL.nw3||(newsOk243()&&!!window.__GOPEN&&window.__GOPEN.r243===gOpen243),()=>{nPut243();gPut243()});
  R9('is_cpmenu','เมนูของแผงในตลาดเจ้าพรหมไม่ค้างเปิดเมื่อเดินห่างจากแผง',()=>!(mode==='menu'&&!!mn&&mn.mw==='iycs')||cpAt(IL.cs,5),()=>{shutCs()},{g:1500});
- R9('is_snd','เสียงเรือข้ามฟากไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||IL.gf===0,()=>{sndOff()},{g:1500});
+ R9('is_snd','เสียงเรือข้ามฟากไม่ดังค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.inMw||IL.gf===0,()=>{sndOff()},{g:1500,e:1});
  R9('is_self','ตารางเรือ ผัง จุด ประวัติ และข้อความของเกาะเมืองถูกต้อง',()=>selfT().length===0,null,{s:1});
 })()}catch(e){console.error('R242 isle',e);try{bugLog('รอบ 242','ระบบเกาะเมืองอยุธยาตั้งไม่สำเร็จ '+e)}catch(x){}}

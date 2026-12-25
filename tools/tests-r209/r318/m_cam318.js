@@ -1,0 +1,28 @@
+'use strict';
+// ตัววัดรอบ 318 (ไม่ใช่ข้อทดสอบ): 1) เพื่อนก้าวแล้วคนส่องได้ยินช้าเท่าไร 2) เสียงที่ออกลำโพงของคนส่อง เทียบกับคนที่ยืนอยู่ตรงนั้นจริง ทั้งชื่อเสียงและความดัง 3) ไบต์จริงบนสายของคำสั่งเพื่อนและของการส่อง
+// ใช้: node --no-warnings tools/tests-r209/r318/m_cam318.js index.html
+process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1'; const path = require('path'); process.env.IPO_DIR = process.env.IPO_DIR || path.join(__dirname, '..', '..', '..');
+const up = [], dn = [], W0 = globalThis.WebSocket; globalThis.WebSocket = class extends W0 { constructor(...a) { super(...a); this.addEventListener('message', e => dn.push([Date.now(), String(e.data)])); } send(m) { up.push([Date.now(), String(m)]); return super.send(m); } };
+const { mk, wrap, sleep } = require('../r201/lib'), REC = require('../r297/rec297');
+const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false; try { v = await f(); } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return false; await sleep(60); } };
+const TAP = "(()=>{const os=AudioBufferSourceNode.prototype.start;window.__SB318=[];AudioBufferSourceNode.prototype.start=function(w){try{window.__SB318.push([Date.now()+Math.max(0,(+w||0)-this.context.currentTime)*1000,this.buffer&&this.buffer.duration])}catch(e){}return os.apply(this,arguments)}})()";
+(async () => {
+  const H = await mk(process.argv[2] || 'index.html', {}), cx = []; for (let i = 0; i < 3; i++) { const c = await H.mkCtx(); await c.addInitScript(REC.INIT); await c.addInitScript(TAP); cx.push(c); }
+  const A = wrap(await H.client('คนส่องวัด', 'm318a@test.x', { ctx: cx[0] })), B = wrap(await H.client('คนเดินวัด', 'm318b@test.x', { ctx: cx[1] })), C = wrap(await H.client('คนข้างวัด', 'm318c@test.x', { ctx: cx[2] })), uid = P => P.ev('HOOK.vc().MP.auth.currentUser.uid'), uA = await uid(A), uB = await uid(B);
+  const sum = L => L.reduce((s, x) => s + Buffer.byteLength(x[1]), 0), cnt = async (name, f, ms, re) => { const a = up.length, b = dn.length; await f(); await sleep(ms); const U = up.slice(a).filter(x => !re || re.test(x[1])), D = dn.slice(b).filter(x => !re || re.test(x[1])); console.log('วัดได้ ' + name + ': ขึ้น ' + U.length + ' ข้อความ ' + sum(U) + ' ไบต์ ลงทุกเครื่องรวมกัน ' + D.length + ' ข้อความ ' + sum(D) + ' ไบต์'); return [sum(U), sum(D)]; };
+  for (const P of [A, B, C]) await P.play(); await A.tp(277, 296); await B.tp(240, 420); await C.tp(240, 421); await sleep(2500); const OP = /"o":"(fr|cam)"|"x":"(fr|cam)"|"f":\[\[|"r":"(sent|yes)"|"was"/;
+  const rpc = (P, m) => P.ev(`(HOOK.fr318.call(${JSON.stringify(m)}),1)`);
+  await cnt('ขอรายชื่อเพื่อนหนึ่งครั้ง (ยังไม่มีเพื่อน)', () => rpc(A, { a: 'list' }), 500, OP); await cnt('ส่งคำขอหนึ่งครั้ง รวมที่อีกฝ่ายได้รับและรายชื่อใหม่', () => rpc(A, { a: 'ask', u: uB }), 1200, OP); await cnt('รับคำขอหนึ่งครั้ง รวมรายชื่อใหม่ทั้งสองฝั่ง', () => rpc(B, { a: 'yes', u: uA }), 1200, OP);
+  await until(() => A.ev(`window.__FR196.is('${uB}')`)); const walk = async (n, gap) => { for (let i = 0; i < n; i++) { await B.ev(`(move(${Math.floor(i / 10) % 2 ? 4 : 0}),1)`); await sleep(gap); } };
+  const base = await cnt('เพื่อนเดิน 40 ก้าว ไม่มีใครส่อง', () => walk(40, 200), 800);
+  await cnt('เริ่มส่องกล้อง (คำสั่ง ข้อความถึงเพื่อน และภาพแรกของ 9 ช่องรอบเพื่อน)', () => A.ev(`(HOOK.cam318.start('${uB}','คนเดินวัด'),1)`), 2500); await until(async () => (await A.ev('EAR.on')) === 1);
+  const cam = await cnt('เพื่อนเดิน 40 ก้าว มีคนส่องอยู่', () => walk(40, 200), 800); console.log('วัดได้ การส่องเพิ่มข้อมูลขาลงของคนส่อง ' + ((cam[1] - base[1]) / 40).toFixed(0) + ' ไบต์ต่อก้าวของเพื่อน');
+  // เวลาตั้งแต่เพื่อนก้าวจนเสียงเท้าดังที่เครื่องคนส่อง และที่คนยืนข้างๆ
+  const lat = { A: [], C: [] }; for (let i = 0; i < 14; i++) { await sleep(900); const t0 = await B.ev('(()=>{const t=Date.now();move(' + (i % 2 ? 4 : 0) + ');return t})()'); await sleep(450); for (const [k, P] of [['A', A], ['C', C]]) { const L = await P.page.evaluate(t => window.__SB318.filter(x => x[0] >= t && x[0] < t + 440 && x[1] < 1.2).map(x => x[0] - t), t0); if (L.length) lat[k].push(Math.round(Math.min(...L))); } }
+  for (const k of ['A', 'C']) lat[k].sort((a, b) => a - b); const md = L => L[L.length >> 1]; console.log('วัดได้ เพื่อนก้าวจนได้ยินเสียงเท้า คนส่องกลาง ' + md(lat.A) + ' มิลลิวินาที (' + lat.A.length + ' ครั้ง) คนยืนข้างๆ กลาง ' + md(lat.C) + ' มิลลิวินาที (' + lat.C.length + ' ครั้ง)', JSON.stringify(lat));
+  // คลื่นที่ออกลำโพงจริง 8 วินาทีระหว่างเพื่อนเดิน เทียบคนส่องกับคนที่ยืนอยู่ตรงนั้น
+  await sleep(1000); const tA = await REC.now(A), tC = await REC.now(C); await REC.start(A); await REC.start(C); await walk(24, 300); const wA = await REC.take(A, process.env.M_OUT ? process.env.M_OUT + '/a.wav' : ''), wC = await REC.take(C, process.env.M_OUT ? process.env.M_OUT + '/c.wav' : ''), nA = await REC.names(A, tA), nC = await REC.names(C, tC), top = L => { const m = {}; L.forEach(x => m[x] = (m[x] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x.join(' ')).join(', '); };
+  const rms = w => { let s = 0; for (let i = 0; i < w.L.length; i++) s += (w.L[i] * w.L[i] + w.R[i] * w.R[i]) / 2; return (10 * Math.log10(s / w.L.length + 1e-12)).toFixed(1); };
+  console.log('วัดได้ เสียงที่ออกลำโพงระหว่างเพื่อนเดิน 24 ก้าว คนส่อง เฉลี่ย ' + rms(wA) + ' ดังสุด ' + REC.level(wA)[0] + ' เดซิเบล / คนยืนข้างๆ เฉลี่ย ' + rms(wC) + ' ดังสุด ' + REC.level(wC)[0] + ' เดซิเบล'); console.log('คนส่องได้ยิน', top(nA)); console.log('คนข้างๆ ได้ยิน', top(nC));
+  await H.close(); process.exit(0);
+})().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
