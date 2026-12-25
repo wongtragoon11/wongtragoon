@@ -27,9 +27,11 @@
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r288/t_names288.js",
   "tools/tests-r209/r304/t_pw304.js",
-  "tools/tests-r209/r312/t_gear312.js"
+  "tools/tests-r209/r312/t_gear312.js",
+  "src/modern/core/engine.js",
+  "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798209467250,
+ "t": 1798211335473,
  "branch": "round320up",
  "sha": "a0ead31c993d"
 }
