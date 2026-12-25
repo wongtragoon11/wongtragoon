@@ -2,6 +2,15 @@
  "r": "337",
  "doing": "คำต้อนรับตอนเข้าเกมเป็นเสียงเด็กหญิงแทนข้อความ (ทำหน้าฟังเลือก 10 เสียง ยังไม่แตะไฟล์เกม)",
  "state": "on",
- "files": [],
- "t": 1798234075634
+ "files": [
+  "FILE_MAP.md",
+  "tools/voice/ref337.npz",
+  "tools/voice/wel.py",
+  "tools/voice/welf.py",
+  "tools/voice/welhear.py",
+  "tools/voice/welpage.py"
+ ],
+ "t": 1798235559541,
+ "branch": "round337",
+ "sha": "44c7f780dc2b"
 }
