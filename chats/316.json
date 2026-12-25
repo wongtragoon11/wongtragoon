@@ -41,15 +41,9 @@
   "tools/precheck.js",
   "tools/tests-r209/r281/t_boss281.js",
   "tools/tests-r209/r316/t_name316.js",
-  "tools/worldclass.js",
-  ".github/workflows/backup.yml",
-  ".github/workflows/firebase-writes-open.yml",
-  ".github/workflows/migrate-rehearsal.yml",
-  "server/deploy/rehearse-migrate.sh",
-  "server/test/t_mig267.js",
-  "tools/backup.sh"
+  "tools/worldclass.js"
  ],
- "t": 1798182244881,
+ "t": 1798182471148,
  "branch": "round316",
  "sha": "ce83b2ee3218"
 }
