@@ -97,7 +97,7 @@ class Money {
   // ---------- รับเซฟ ----------
   onWrite(ops) { for (const op of ops) { if (op.p[0] === 'svfix' && op.p.length === 2 && OBJ(op.v)) this.fixAt(op.p[1], op.v); if (op.p[0] === 'gift' && op.p.length === 3 && OBJ(op.v)) this.gift(op.p[1], op.p[2], op.v); if (op.p[0] !== 'saves' || op.p.length < 2 || op.v === null || isBot(op.p[1])) continue; const js = op.p.length === 2 ? op.v.js : op.p[2] === 'js' ? op.v : null; if (typeof js !== 'string') continue; const s = this.cut(js, op.p[1]); if (!s) { this.old = (this.old || 0) + 1; continue; } this.push(op.p[1], s, op.p.length === 2 ? op.v.st : undefined); } }
   // เซฟทั้งก้อน (o แกะแล้ว) กับสมุดในเซฟก้อนเดียวกัน ยอดตรงกันหรือไม่ (รอบ 298 truth.js เรียก): nol ไม่มีสมุด  form อ่านไม่ได้  val มีมากกว่าที่สมุดอ้าง  low มีน้อยกว่าหรือค่าเสีย (ของหาย ไม่ใช่การโกง)
-  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null; this.hd = B ? [B.ep, B.n] : null; /* รอบ 305 หัวสมุดของเซฟก้อนที่เพิ่งเทียบ [ชุด, เลขแถวล่าสุด] สมุดค่าพลังใช้ดูว่าสมุดลงถึงเซฟก้อนนี้หรือยัง */ const b = B && (this.claim(B) || (S && S.ep === B.ep && S.n === B.n ? S.b : null)); /* ลายนิ้วของกระเป๋าไม่ตรง เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
+  claim(B) { return B.b; } match(js, o, S) { const c = this.cut(js), B = c && c !== '!' && o ? this.blocks(c)[0] : null; this.hd = B ? [B.ep, B.n] : null; /* รอบ 305 หัวสมุดของเซฟก้อนที่เพิ่งเทียบ [ชุด, เลขแถวล่าสุด] สมุดค่าพลังใช้ดูว่าสมุดลงถึงเซฟก้อนนี้หรือยัง */ const k = !!B && !!S && S.ep === B.ep && S.n === B.n, b = B && ((k && this.kind !== 'RLM' ? S.b : null) || this.claim(B) || (k ? S.b : null)); /* สมุดในเซฟเดินมาถึงเลขเดียวกับที่เซิร์ฟเวอร์รู้แล้ว เทียบกับยอดของเซิร์ฟเวอร์ ไม่ใช้ยอดที่เซฟอ้างเอง (รอบ 314) สมุดขั้นพลังมีส่วนที่ยังพักไว้ จึงใช้ที่อ้าง  ลายนิ้วของกระเป๋าไม่ตรงก็เทียบกับยอดที่เซิร์ฟเวอร์รู้ */ if (!c) return 'nol'; if (!B) return 'form'; if (!b) return 'val'; const a = this.wealth(o); return this.K.alike(a, b) ? '' : this.K.up(this.K.diff(a, b)) ? 'val' : 'low'; }
   truth(uid, js, o) { const S = this.get(uid); this.hd = null; return !S || this.isGm(uid) ? '' : this.match(js, o, S); }
   // จดว่าเซฟของคนนี้ไม่ตรงกับสมุด เหตุละไม่เกินวันละแถว ไฟล์ถูกใช้อยู่ก็ข้าม ตรวจครั้งหน้าจดเอง
   flag(uid, r) {
@@ -128,9 +128,11 @@ class Money {
     } finally { const ms = performance.now() - t0; this.ms += ms; this.maxMs = Math.max(this.maxMs || 0, ms); }
   }
   // ส่วนที่ต้องแก้ในสมุดเงินแต่พิสูจน์ได้จากสมุดเล่มนี้ (รอบ 298 เช่น ขายแล้วของไม่หาย จึงถอนเงินที่ได้) ส่งหลังสมุดเล่มนี้ลงไฟล์สำเร็จแล้วเท่านั้น ไฟล์สมุดเงินถูกใช้อยู่ก็ลองใหม่รอบหน้า
-  hand() {
-    const M = this.srv.S.money, L = this.cross; if (!L.length) return; if (!M || M === this || !M.on) { this.cross = []; return; } let tx = 0;
-    try { M.db.exec('BEGIN IMMEDIATE'); tx = 1; for (const a of L) M.fx.owe(...a); M.db.exec('COMMIT'); this.cross = []; } catch (e) { if (tx) try { M.db.exec('ROLLBACK'); } catch (x) { } M.fx.reload(); if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 160); this.cross = []; } }
+  // ช่องที่ห้าของแต่ละเรื่อง = สมุดเล่มที่ต้องแก้ (รอบ 314 realm: แต้มจากของที่ไม่มีที่มา) ไม่บอก = สมุดเงิน
+  hand() { for (const nm of ['money', 'realm']) { const L = this.cross.filter(a => (a[4] || 'money') === nm); if (L.length) this.handTo(this.srv.S[nm], L); } }
+  handTo(M, L) {
+    const gone = () => { this.cross = this.cross.filter(a => !L.includes(a)); }; if (!M || M === this || !M.on) return gone(); let tx = 0;
+    try { M.db.exec('BEGIN IMMEDIATE'); tx = 1; for (const a of L) M.fx.owe(a[0], a[1], a[2], a[3]); M.db.exec('COMMIT'); gone(); } catch (e) { if (tx) try { M.db.exec('ROLLBACK'); } catch (x) { } M.fx.reload(); if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 160); gone(); } }
   }
   tick() { const t0 = performance.now(); if (this.cross.length) this.hand(); if (this.fq && this.fq.length) { const L = this.fq; this.fq = null; for (const a of L) this.fixPut(a); } if (this.gq && this.gq.length) { const L = this.gq; this.gq = null; for (const a of L) this.gift(...a); } for (let i = 0; i < 200 && this.Q.length && performance.now() - t0 < this.o.budget; i++) { const one = this.solo > 0; if (one) this.solo--; const r = this.work(this.o.budget, one ? 1 : 0); if (r === -2 || (r < 0 && !one && !(this.solo > 0))) break; } if (this.on) this.fx.tick(this.o.now()); }
   mark(m, k, v) { m.set(k, (m.get(k) || 0) + (v || 1)); }

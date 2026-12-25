@@ -17,7 +17,7 @@ const dayOf = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m
 const link = (h, t, uid, w, d, z) => crypto.createHash('sha1').update(h + '|' + t + '|' + uid + '|' + w + '|' + d + '|' + z).digest('hex').slice(0, 16), rd = s => { const t = {}; if (s) MAP.read(t, s); return t; };
 class JadeBook {
   // M สมุดของ (items.js)  o โหมดและตัวเลขของผู้แก้ยอดเรื่องนี้  luck สูตรดวงของกล่องของขวัญ
-  constructor(M, o, luck) { this.M = M; this.luck = luck; this.on = 1; this.st = new Map(); this.fq = new Map(); this.tq = []; this.odd = new Set(); this.err = 0; this.lastE = ''; this.ms = 0; this.boots = 0; this.sam = ''; this.sick = ''; this.fx = new Settle(M, Object.assign({ hold: 20000, low: 60000 /* ของขาดรอเพิ่มอีกหนึ่งนาที เพราะปกติเกมคืนให้เองก่อน */, real: ['jade:*'] }, o || {}, { many: 1e9, st: 1, ver: 2, keep: (u, d) => this.keep(u, d), done: (u, d, t) => this.done(u, d, t) }), 'j'); this.fx.nm = 'ของใช้ร้านหยก'; this.table(); }
+  constructor(M, o, luck) { this.M = M; this.luck = luck; this.on = 1; this.st = new Map(); this.fq = new Map(); this.tq = []; this.odd = new Set(); this.err = 0; this.lastE = ''; this.ms = 0; this.boots = 0; this.sam = ''; this.sick = ''; this.step = NaN; this.fx = new Settle(M, Object.assign({ hold: 20000, low: 60000 /* ของขาดรอเพิ่มอีกหนึ่งนาที เพราะปกติเกมคืนให้เองก่อน */, real: ['jade:*'] }, o || {}, { many: 1e9, st: 1, ver: 2, keep: (u, d) => this.keep(u, d), done: (u, d, t) => this.done(u, d, t) }), 'j'); this.fx.nm = 'ของใช้ร้านหยก'; this.table(); }
   table() { this.L = this.M.X.CON.slice(); this.CON = new Set(this.L); this.RX = new RegExp('(?:^|/)(?:' + this.L.join('|') + ')[+-]'); }
   setup(db) {
     db.exec(`CREATE TABLE IF NOT EXISTS jd(uid TEXT PRIMARY KEY, j TEXT NOT NULL, t INTEGER NOT NULL) WITHOUT ROWID;
@@ -80,11 +80,13 @@ class JadeBook {
   // รายการใหม่ของก้อนหนึ่งในเซฟ คืน {เลขรายการ: เหตุ} ของรายการที่ผิด หรือ null   เรียกในธุรกรรมของสมุดของ ก่อนสมุดของตัดสินแต่ละรายการ อ่านเองทุกก้อน รอบที่เซฟมาไม่ถึงจึงไม่ตกหล่น
   feed(uid, B, now) {
     const X = this.of(uid), n0 = X.e[B.ep] || 0; if (!this.on || B.n <= n0) return null; const L = B.L.filter(e => e.n > n0 && Object.keys(e.d).some(id => this.CON.has(id))), bad = {}; let n = 0; const no = (e, r) => { if (!bad[e.n]) n++; bad[e.n] = r; };
-    for (const e of L) { const r = this.one(uid, X, e, B.ep, now); if (r) { no(e, r); if (e.w.startsWith('puse')) this.count('use'); } }
+    for (const e of L) { const r = this.one(uid, X, e, B.ep, now); if (r) { no(e, r); if (e.w.startsWith('puse')) { this.count('use'); this.spent(uid, e, now); } } }
     // ที่เกมคืนให้เอง (pfix) ดูจากกระเป๋าหลังรายการสุดท้าย ไม่ดูทีละรายการ เพราะของที่หายไปก่อนหน้านั้นเกมเพิ่งเห็นและจดทีหลังได้
     if (B.b) for (const e of L) { const id = e.w.startsWith('pfix,') ? e.w.split(',')[1] : '', q = B.b[id] || 0; if (e.d[id] > 0 && q > (X.b[id] || 0) + EPS && !(this.find(uid, X, { [id]: 1 }, now) && q <= (X.b[id] || 0) + EPS)) no(e, 'buy'); }
     X.e[B.ep] = B.n; if (X.d) this.put(uid, X); return n ? bad : null;
   }
+  // ใช้ของที่ไม่มีที่มาไปแล้ว: แต้มฝึกฝนที่ได้จากผลวิญญาณส่งให้สมุดขั้นพลังถอน (เฉพาะตอนเปิดแก้จริง เล่มนั้นเป็นคนตัดสินว่าแก้หรือจด) ขั้นตอนกินรู้แค่ขั้นในเซฟ จึงใช้ขั้นที่ได้แต้มน้อยกว่า ไม่ถอนเกิน   สิทธิ์เก็บเกี่ยวสองเท่า items.js ไม่ให้อยู่แล้ว
+  spent(uid, e, now) { const R = this.M.srv.S.realm, N = R && R.T && R.T.N, x = N ? Math.min(...[this.step, this.step - 1].map(k => (N[k] > 0 ? N[k] : Infinity))) : Infinity; if (this.fx.mode === 2 && e.w === 'puse,cfruit' && Number.isFinite(x)) this.M.crossT.push([uid, 'pcfx:src', [0, Math.max(1, Math.round(x * .15)), 0], now, 'realm']); }
   // ---------- เทียบกระเป๋ากับจำนวนที่ควรมี ----------
   gap(X, b) { const o = {}, l = {}; for (const id of this.L) { const a = Math.max(b[id] || 0, (X.v && X.v[id]) || 0), w = X.b[id] || 0; if (a > w + EPS) o[id] = a - w; else if (w > a + EPS) l[id] = a - w; } return [o, l]; }
   // ปิดท้ายทุกเซฟ (และทุกครั้งที่ truth.js เห็นกระเป๋าจริง)  S ยอดล่าสุดของสมุดของ  mark ตัวนับของชุดนี้
@@ -97,9 +99,9 @@ class JadeBook {
     const td = Math.floor((now + TZ) / DAY), n = MAP.some(o) ? this.q.cmds.get(uid, now - HOUR).n : 0, stop = X.k[0] === td && X.k[1] >= LOWN; this.fx.state(uid, [['jade:over', o, n ? Math.min(300000, this.fx.o.hold * 2 ** n) : 0], ['jade:low', stop ? {} : l, this.fx.o.low]], now, ch); if (X.d) this.put(uid, X);
   }
   done(uid, d, now) { const X = this.of(uid), td = Math.floor((now + TZ) / DAY); if (MAP.up(d)) { X.k = [td, X.k[0] === td ? X.k[1] + 1 : 1]; if (X.k[1] === LOWN) this.count('stk'); } X.v = 0; X.d = 1; } // เกมทำตามคำสั่งแล้ว กระเป๋าจริงที่จำไว้เก่าแล้ว รอ truth.js ดูใหม่
-  // truth.js เปิดเซฟทั้งก้อน o  r = ผลเทียบกระเป๋าจริงกับที่สมุดในเซฟอ้าง ('' = ตรง ที่เทียบไว้ทุกเซฟถูกแล้ว)  ไม่ตรง = เทียบกระเป๋าจริงกับจำนวนที่ควรมีตรงๆ
-  real(uid, o, r) {
-    const M = this.M; if (!this.on || !OBJ(o) || M.isGm(uid)) return; const X = this.of(uid), S = M.get(uid); if (!S || (!r && !X.v)) return; if (r && M.hd && !(S.ep === M.hd[0] && S.n >= M.hd[1])) return; /* สมุดยังลงไม่ถึงเซฟก้อนนี้ */ const v = r ? this.bag(o.inv) : 0; if (J(v) === J(X.v)) return;
+  // truth.js เปิดเซฟทั้งก้อน o เป็นครั้งคราว: เทียบกระเป๋าจริงกับจำนวนที่ควรมีตรงๆ ไม่เชื่อว่าสมุดในเซฟอ้างกระเป๋าใบไหน เลขรายการเดินหรือไม่ หรือมีสมุดมาด้วยหรือเปล่า  v จำไว้เฉพาะเมื่อกระเป๋าจริงมีมากกว่าทั้งที่ควรมีและที่สมุดบอก
+  real(uid, o) {
+    const M = this.M; if (!this.on || !this.fx.mode || !OBJ(o) || M.isGm(uid)) return; const X = this.of(uid), S = M.get(uid), h = M.hd; if (!S || (h && S.ep === h[0] && S.n < h[1]) || (h && S.ep !== h[0] && !M.q.ep.get(uid, h[0]))) return; /* สมุดยังลงไม่ถึงเซฟก้อนนี้ */ const b = this.bag(o.inv), v = Object.keys(b).some(id => b[id] > Math.max(X.b[id] || 0, S.b[id] || 0) + EPS) ? b : 0; if (J(v) === J(X.v)) return;
     const N = new Map(); if (this.tx(() => { const Y = this.of(uid), Z = M.get(uid); Y.v = v; Y.d = 1; this.close(uid, Z, M.o.now(), k => N.set(k, (N.get(k) || 0) + 1)); if (Y.d) this.put(uid, Y); M.keep(uid, Z, Z.t || M.o.now()); for (const [k, n] of N) M.q.cnt.run(k, n); })) for (const [k, n] of N) M.by.set(k, (M.by.get(k) || 0) + n); else M.st.delete(uid);
   }
   // ผู้ดูแลกู้เซฟให้ (ช่อง svfix) ของในเซฟที่กู้ถือว่าถูก ยกขึ้นอย่างเดียว  เขียนไม่ได้ตอนนี้จำไว้ทำรอบหน้า

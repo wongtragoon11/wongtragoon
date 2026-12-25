@@ -92,7 +92,7 @@ class Items extends Money {
     X.me[M.ep] = Math.max(n0 || 0, M.n); const E = Object.keys(X.me); if (E.length > 6) delete X.me[E[0]];
   }
   block(uid, S, B, x, m, now, past) {
-    this.jbad = x.gm ? null : this.jade.feed(uid, B, now); /* ก่อนทุกทางออก รอบที่เซฟมาไม่ถึงจึงไม่ตกหล่น (รอบ 314) */ const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
+    this.jade.step = x.st; this.jbad = x.gm ? null : this.jade.feed(uid, B, now); /* ก่อนทุกทางออก รอบที่เซฟมาไม่ถึงจึงไม่ตกหล่น (รอบ 314) */ const seen = this.epOf(uid, S, B.ep), late = past && (!S || S.ep !== B.ep); if (S && B.mb) { this.paid(S, B.mb, late); B.mb = null; } const tam = !past && !B.b; if (seen && B.n <= seen.n) { if (tam && S && S.ep === B.ep && B.n === seen.n) this.tam(uid, S, B, m, now); return S; } if (past && !S) return S; // ไม่มีรายการใหม่ก็ต้องดูว่ากระเป๋าในเซฟยังตรงกับสมุด
     if (late) { const k = uid + ' ' + B.ep, L = this.lateK || (this.lateK = new Set()); if (!L.has(k)) { if (L.size > 5000) L.clear(); L.add(k); if (!seen) { this.mark(m, 'late'); this.xOf(S).s = 0; /* การฝากถอนในรอบนั้นไม่ได้ลงบัญชี อ่านยอดฝากใหม่ */ } } return S; } // รอบเก่าที่ไม่ใช่รอบล่าสุด ผลของมันอยู่ในกระเป๋าตั้งต้นของรอบถัดมาแล้ว
     if (!B.b) { const t = seen ? MAP.copy(seen.o) : S ? MAP.copy(S.b) : {}; MAP.add(t, sum(B.L, seen ? seen.n : 0)); B.b = t; } // เดินบัญชีต่อจากสมุด แล้วจดไว้ (tam)
     if (B.L.some(e => e.w.startsWith('zc') && !(seen && e.n <= seen.n))) for (const b of Object.keys(BUN)) this.q.setLim.run(uid, 'bu.' + b, 0, Math.max(BUN[b], (this.q.limK.get(uid, 'bu.' + b) || { c: 0 }).c)); // รายการที่ถูกรวมตอนเน็ตหลุดนานบอกไม่ได้ว่ามีการใช้ของร้านหยกอยู่ในนั้นไหม ถือว่ามี (รอบ 294)
@@ -117,7 +117,7 @@ class Items extends Money {
     const r = this.q.limK.get(uid, key), h = r ? Math.floor(Math.abs(r.c)) : 0; if (dir === 'cn') { if (r && r.c % 1 && q === h) set(r.d, r.c < 0 ? -h : h); return ''; } if (!r || r.c % 1) return this.fresh1(uid) ? '' : 'src'; if (q !== h) return 'amt'; set(r.d, r.c + (r.c < 0 ? -.5 : .5)); return '';
   }
   // ของใช้ร้านหยก (รอบ 314) เลขคำสั่งขึ้นต้น j เป็นของผู้แก้ยอดเล่มนั้น   ลงสมุดล้มทั้งชุด ยอดในหน่วยความจำของเล่มนั้นกลับไปเท่าในไฟล์ด้วย
-  ackBy(id) { return id && id[0] === 'j' ? this.jade.fx : this.fx; } work(b, n) { const r = super.work(b, n); if (r < 0) this.jade.drop(); return r; } truth(uid, js, o) { const r = super.truth(uid, js, o); this.jade.real(uid, o, r); return r; }
+  ackBy(id) { return id && id[0] === 'j' ? this.jade.fx : this.fx; } work(b, n) { const r = super.work(b, n); if (r < 0) this.jade.drop(); return r; } truth(uid, js, o) { const r = super.truth(uid, js, o); this.jade.real(uid, o); return r; }
   gift(uid, g, v) { super.gift(uid, g, v); this.jade.gift(uid, 'i_' + g, v); } onWrite(ops) { for (const op of ops) if (op.p[0] === 'giftall' && op.p.length === 2 && op.v !== null) this.jade.gift('*', 'a_' + op.p[1], op.v); super.onWrite(ops); }
   fixAt(uid, x) { super.fixAt(uid, x); try { this.jade.fixed(uid, JSON.parse(x.js)); } catch (e) { } } guards(G) { super.guards(G); this.jade.guards(G); } warn() { return super.warn().concat(this.jade.warn()); }
   fresh1(uid) { const S = this.get(uid); return !S || !S.x || !S.x.s; }
