@@ -32,9 +32,12 @@
   "server/test/t_names316.js",
   "src/game/item-economy-system.js",
   "tools/drill.js",
-  "tools/tests-r209/r316/t_name316.js"
+  "tools/tests-r209/r316/t_name316.js",
+  "CLAUDE.md",
+  "tools/precheck.js",
+  "tools/worldclass.js"
  ],
- "t": 1798178772247,
+ "t": 1798179010948,
  "branch": "round316",
  "sha": "7f232110385d"
 }
