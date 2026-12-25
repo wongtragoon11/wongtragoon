@@ -17,11 +17,11 @@
   "tools/tests-r209/r277/t_name277.js",
   "tools/tests-r209/r302/t_pet302.js",
   "tools/tests-r209/r322/live322.js",
+  "tools/tests-r209/r323/t_clip323.js",
   "tools/tests-r209/r324/live324.js",
-  "tools/tests-r209/r324/t_car324.js",
-  "tools/tests-r209/r323/t_clip323.js"
+  "tools/tests-r209/r324/t_car324.js"
  ],
- "t": 1798220808772,
+ "t": 1798221130298,
  "branch": "round324",
- "sha": "429f63bd62bd"
+ "sha": "d9490973648c"
 }
