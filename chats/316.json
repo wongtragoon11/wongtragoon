@@ -36,9 +36,10 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r316/t_name316.js",
-  "tools/worldclass.js"
+  "tools/worldclass.js",
+  "src/game/update-why.txt"
  ],
- "t": 1798179135531,
+ "t": 1798179388411,
  "branch": "round316",
  "sha": "15c91dee691a"
 }
