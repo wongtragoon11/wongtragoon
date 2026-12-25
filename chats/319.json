@@ -35,9 +35,13 @@
   "src/modern/systems/railSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trainSystem.js",
-  "tools/msglen-allow.json"
+  "tools/gate.js",
+  "tools/msglen-allow.json",
+  "tools/precheck.js",
+  "tools/soundlib/heard.tsv",
+  "tools/tests-r209/r262/t_r262.js"
  ],
- "t": 1798196643113,
+ "t": 1798199486345,
  "branch": "round319",
  "sha": "4d1756fa1231"
 }
