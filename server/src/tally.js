@@ -5,9 +5,9 @@
 //   ไม่ตรงแบบที่เกมทำเองไม่ได้ (SURE) จากไม่เกิน TOL บัญชี = คนแก้เครื่อง ไม่เริ่มนับใหม่ ไม่อย่างนั้นคนโกงคนเดียวถ่วงผู้ตัดสินไว้ได้ตลอดไป (หลักเดียวกับ B316-07 ของรอบ 316)  เกิน TOL บัญชี = สูตรอาจผิด เริ่มนับใหม่
 //   ไม่ตรงแบบที่คนเล่นปกติอาจเจอได้ (เน็ตช้า เกมรุ่นเก่าที่ยังไม่รีเซ็ต) แม้บัญชีเดียวก็เริ่มนับใหม่ ถ่วงได้ไม่เกิน STALL
 // เปิดแล้ว บัญชีที่ผลล่าสุดไม่ตรงมีตั้งแต่ SYS บัญชี และตั้งแต่ PART ของทุกบัญชีที่เห็นในหนึ่งวัน = กติกาผิด ไม่ใช่คนโกงพร้อมกัน ถอยกลับไปคิดคู่เองแล้วเก็บหลักฐานใหม่   สูตรหรือตารางเปลี่ยน (ver) = เริ่มใหม่ทั้งหมด
-// ไฟล์เสีย หาย หรือเขียนไม่ได้ = คิดคู่ไปเงียบๆ เสมอ   ไม่เก็บรหัสบัญชี เก็บลายนิ้วมือสั้นไว้นับว่ากี่บัญชี อยู่ในไฟล์บนเครื่องเท่านั้น หน้าสถานะมีแต่จำนวน   ตั้ง TH_FIGHT หรือ TH_HITIN เป็น 1 หรือ 2 = คนเลือกเอง ตัวนี้ไม่เปลี่ยนให้
-// ถอยทันทีโดยไม่เริ่มบริการใหม่: ช่อง fight หรือ hitin ในไฟล์ judge.json (สวิตช์ของรอบ 315) ใส่ 1 เงียบ 2 ตัดสินจริง มีผลใน 1 นาที  สวิตช์นั้นถูกปิด (on 0) หรือไฟล์เสีย = เงียบทั้งคู่  เอาออกแล้วกลับไปตามหลักฐาน
-const fs = require('fs'), crypto = require('crypto'), HR = 3600000, DAY = 24 * HR, STALL = 7 * DAY, TOL = 2, SYS = 3, PART = .4, KEEP = 40, SURE = new Set(['cap', 'lv', 'low', 'hpx', 'shx', 'vhpx']), ID = /^[a-z]{2,12}$/, HX = /^[0-9a-f]{8}$/;
+// ไฟล์เสีย หาย หรือเขียนไม่ได้ = คิดคู่ไปเงียบๆ เสมอ   ไม่เก็บรหัสบัญชี เก็บลายนิ้วมือสั้นไว้นับว่ากี่บัญชี อยู่ในไฟล์บนเครื่องเท่านั้น หน้าสถานะมีแต่จำนวน   ตั้ง TH_FIGHT TH_HITIN หรือ TH_CARD เป็น 1 หรือ 2 = คนเลือกเอง ตัวนี้ไม่เปลี่ยนให้
+// ถอยทันทีโดยไม่เริ่มบริการใหม่: ช่อง fight hitin หรือ card ในไฟล์ judge.json (สวิตช์ของรอบ 315) ใส่ 1 เงียบ 2 ตัดสินจริง มีผลใน 1 นาที  สวิตช์นั้นถูกปิด (on 0) หรือไฟล์เสีย = เงียบทั้งคู่  เอาออกแล้วกลับไปตามหลักฐาน
+const fs = require('fs'), crypto = require('crypto'), HR = 3600000, DAY = 24 * HR, STALL = 7 * DAY, TOL = 2, SYS = 3, PART = .4, KEEP = 40, SURE = new Set(['cap', 'lv', 'low', 'hpx', 'shx', 'vhpx', 'chx']), ID = /^[a-z]{2,12}$/, HX = /^[0-9a-f]{8}$/;
 const cnt = v => typeof v === 'number' && Number.isFinite(v) && v >= 0, nums = o => !!o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).length < 30 && Object.values(o).every(cnt), sha = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 8);
 // ผู้ตัดสินที่นับ: need = หลักฐานที่ต้องครบก่อนเปิดเอง (ไม่มี = นับอย่างเดียว คนเป็นคนเปิด)
 const WHO = {
@@ -15,7 +15,7 @@ const WHO = {
   hitin: { of: 'hitin', need: { n: 1000, who: 5, ms: 6 * HR, must: { shok: 5 } }, get: J => J.want, set: (J, m) => J.tune(m) },
   unit: { of: 'hitin', need: { n: 100, who: 3, ms: 6 * HR }, get: J => J.um, set: (J, m) => J.tuneU(m) },
   vict: { of: 'hitin', need: { n: 100, who: 3, ms: 6 * HR }, get: J => J.vm, set: (J, m) => J.tuneV(m) }, // รอบ 320 ศิษย์และสัตว์อสูรโดนตี
-  card: { of: 'card' }
+  card: { of: 'card', need: { n: 5000, who: 10, ms: DAY }, get: J => J.want, set: (J, m) => J.tune(m) } // รอบ 330 บัตรผู้เล่น เปิดแล้วค่าที่เกินเขียนเท่าเพดาน
 };
 class Tally {
   // o: { file?, sw?, every?, now?, log?, who? }
@@ -58,8 +58,8 @@ class Tally {
   guards(G) { G.reg({ id: 'tally_on', sys: 'สมุดนับผลเทียบ', n: 'ตัวนับยังเดิน และผู้ตัดสินอยู่ในโหมดตามหลักฐาน ไม่เปิดเองและไม่ปิดเอง', chk: () => this.check(), fix: () => { this.arm(); for (const id of Object.keys(this.L)) this.fit(id); this.tick(); } }); }
 }
 // รุ่นของสูตร: ตารางพลังหรือค่าตัวอย่างสูตรเปลี่ยน หลักฐานเดิมใช้ไม่ได้ เริ่มใหม่เอง   ฝั่งคนตีเป็นเพดานที่ขยายตามของใหม่ จึงไม่ผูกกับไฟล์ตาราง
-const verOf = () => { let t = ''; for (const f of [require('./power').FILE, require('./hitin').VFILE]) try { t += fs.readFileSync(f, 'utf8'); } catch (e) { t += '?'; } const v = 'r317-' + sha(t); return { fight: 'r287', hitin: v, unit: v, vict: v.replace('r317', 'r320'), card: 'r317' }; };
-// o: { auto: { fight, hitin } }
+const verOf = () => { let t = ''; for (const f of [require('./power').FILE, require('./hitin').VFILE]) try { t += fs.readFileSync(f, 'utf8'); } catch (e) { t += '?'; } const v = 'r317-' + sha(t); return { fight: 'r287', hitin: v, unit: v, vict: v.replace('r317', 'r320'), card: 'r330' }; };
+// o: { auto: { fight, hitin, card } }
 function start(srv, o) {
   const T = new Tally(Object.assign({ now: srv.o.now }, o || {})), S = srv.S, V = verOf(), U = (o && o.auto) || {}; for (const id of Object.keys(WHO)) { const X = S[WHO[id].of]; if (X) T.reg(id, V[id], X, id === 'unit' || id === 'vict' ? U.hitin : U[id]); }
   const go = (id, b, u, k) => { try { T.tap(id, b, u, k); } catch (e) { T.err++; } }; if (S.fight) S.fight.tap = (b, u, k) => go('fight', b, u, k); if (S.hitin) S.hitin.tap = go; if (S.card) S.card.tap = (b, u, k) => go('card', b, u, k); S.tally = T; T.arm(); return T;
