@@ -109,9 +109,22 @@
   "tools/tests-r209/r299/t_war299.js",
   "tools/tests-r209/r312/t_gear312.js",
   "tools/tests-r209/r318/m_cam318.js",
-  "tools/tests-r209/r318/t_friend318.js"
+  "tools/tests-r209/r318/t_friend318.js",
+  ".github/workflows/backup-thai.yml",
+  ".github/workflows/crowd.yml",
+  ".github/workflows/deploy-thai.yml",
+  ".github/workflows/drill.yml",
+  ".github/workflows/migrate-live.yml",
+  ".github/workflows/migrate-ship-rehearsal.yml",
+  "server/deploy/backup-offsite.sh",
+  "server/deploy/door-do.sh",
+  "server/deploy/door-key.js",
+  "server/deploy/door-ssh.sh",
+  "server/deploy/door.sh",
+  "server/deploy/install.sh",
+  "server/deploy/keeper.sh"
  ],
- "t": 1798184300927,
+ "t": 1798185501050,
  "branch": "round318",
  "sha": "86213a61fb83"
 }
