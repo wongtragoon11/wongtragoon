@@ -8,6 +8,7 @@
   "server/rules/clip-seed.tsv",
   "server/src/clip-rules.js",
   "server/src/clips.js",
+  "server/src/heal.js",
   "server/src/server.js",
   "server/test/t_clips323.js",
   "src/game/modern-world.js",
@@ -16,9 +17,11 @@
   "src/modern/systems/radioSystem.js",
   "thai-db.js",
   "tools/cliplib.js",
-  "tools/tests-r209/r267/thmode.js"
+  "tools/gate.js",
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r323/t_clip323.js"
  ],
- "t": 1798200190871,
+ "t": 1798200299344,
  "branch": "round323",
- "sha": "2da83c56d247"
+ "sha": "1718ca6d94d5"
 }
