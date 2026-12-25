@@ -50,9 +50,10 @@ try{(()=>{
  const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
    if(EAR.on)for(const n of NEED){const s=MW.sys[n];if(s&&typeof s.ear==='function')try{EAR.at(s.ear,now)}catch(e){MW.er(n,'ear',e)}}};
  /* ทะเบียนตัวกัน */
- MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
+ MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0,nw:/news/.test(id)?1:0,nq:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
  const eOn=r=>EAR.on&&!!r.e&&(typeof r.e!=='function'||!!r.e());/* รอบ 318 */
- const good=r=>{try{return !!(eOn(r)?EAR.at(r.ok):r.ok())}catch(e){return false}};
+ /* รอบ 320 (B320-08): กฎลำดับข่าว F5 (รหัสมีคำว่า news) เรียงเองเงียบๆ ก่อนฟ้อง ข่าวของแต่ละรอบลงคนละจังหวะ เครื่องช้าเรียงครบช้ากว่าเวลาผ่อน 2.5 วินาทีได้ เรียงเกิน 20 ครั้งแปลว่าแย่งกันเรียงไม่จบ จึงฟ้องตามเดิม */
+ const good=r=>{try{const ok=()=>!!(eOn(r)?EAR.at(r.ok):r.ok());if(ok())return true;if(!r.nw||!r.fix||!MW.started||r.nq>=20)return false;r.nq++;r.fix();return ok()}catch(e){return false}};
  /* รอบ 277: k K = รันเฉพาะกฎชิ้นที่ k จาก K ชิ้น ใช้กับตัวตรวจตอนเริ่มที่ทำทีละชิ้น ไม่ใส่ = ทุกข้อเหมือนเดิม */
  MW.run=(m,k,K)=>{const now=Date.now(),out=[];for(let i=0;i<MW.G.length;i++){if(K&&i%K!==k)continue;const r=MW.G[i];if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
    if(m==='all'){out.push(r);continue}if(now-r.bad<r.g)continue;

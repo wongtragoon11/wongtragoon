@@ -259,7 +259,7 @@
 | 002470 | ui-manager.js | 1446 | 15K | รอบ 203 (5 ธ.ค. 2569 ผู้บงการสั่ง "จัดเมนูโทรศัพท์ให้เล่นง่ายๆ คุณไปทดสอบเล่นดู มันย… |
 | 002480 | audio-engine.js | 4232 | 12K | รอบ 204 (5 ธ.ค. 2569 ผู้บงการสั่ง "ไปค้นเสียงในเว็บฟรี แล้วก็เสียงพื้นใหม่ด้วย เสียง… |
 | 002490 | modern-world.js | 75 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
-| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 14K | ดึงไฟล์ src/modern/core/engine.js |
+| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 22K | ดึงไฟล์ src/modern/core/stateManager.js |
 | 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 67K | ดึงไฟล์ src/modern/systems/worldSystem.js |
