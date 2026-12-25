@@ -70,9 +70,11 @@
   "tools/voice/thaiear.py",
   "tools/voice/tpage.cjs",
   "tools/voice/vb.py",
-  "tools/voice/vx.py"
+  "tools/voice/vx.py",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/carSystem.js"
  ],
- "t": 1798202160862,
+ "t": 1798202747149,
  "branch": "round322",
  "sha": "c04b8097e473"
 }
