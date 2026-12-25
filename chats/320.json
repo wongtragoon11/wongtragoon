@@ -5,6 +5,7 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/README.md",
   "server/src/hitin.js",
   "server/src/tally.js",
   "server/test/t_card317.js",
@@ -23,9 +24,10 @@
   "tools/power-tables.js",
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r288/t_names288.js",
-  "tools/tests-r209/r304/t_pw304.js"
+  "tools/tests-r209/r304/t_pw304.js",
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798204118052,
+ "t": 1798204184366,
  "branch": "round320",
- "sha": "901cb98903bd"
+ "sha": "ecafb952c9a7"
 }
