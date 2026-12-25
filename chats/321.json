@@ -17,26 +17,9 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r321/t_ways321.js",
-  "tools/testwords.js",
-  ".github/workflows/backup-thai.yml",
-  ".github/workflows/backup.yml",
-  ".github/workflows/firebase-writes-open.yml",
-  ".github/workflows/migrate-live.yml",
-  ".github/workflows/migrate-rehearsal.yml",
-  ".github/workflows/migrate-ship-rehearsal.yml",
-  "server/deploy/backup-offsite.sh",
-  "server/deploy/backup-seal.sh",
-  "server/deploy/door-key.js",
-  "server/deploy/migrate-live.sh",
-  "server/deploy/rehearse-migrate.sh",
-  "server/deploy/restore-drill.sh",
-  "server/src/names.js",
-  "server/test/t_door316.js",
-  "server/test/t_mig267.js",
-  "server/test/t_names316.js",
-  "tools/backup.sh"
+  "tools/testwords.js"
  ],
- "t": 1798198957955,
+ "t": 1798199165864,
  "branch": "round321",
- "sha": "ba91b3c6aa90"
+ "sha": "0fa4551f60b1"
 }
