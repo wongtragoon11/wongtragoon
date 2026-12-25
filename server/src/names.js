@@ -14,6 +14,8 @@ const reserved = nn => RES.test(nn) || RESN.some(w => nn.startsWith(w));
 const okName = n => typeof n === 'string' && n.trim().length >= 2 && !NONE.has(norm(n));
 // ช่องที่มีชื่อผู้ส่งอยู่ในค่า และรหัสบัญชีเจ้าของอยู่ในทางเดิน: ลำดับของรหัส ความลึกของค่าทั้งก้อน
 const AT = { worldchat: [1, 2], mapchat: [2, 3], online: [1, 2], pcard: [1, 2], presence: [2, 3], pm: [2, 3], pvp: [2, 4] };
+// แถวที่ช่อง n เป็นป้ายบอกชนิด ไม่ใช่ชื่อผู้ส่ง: ผลค้นหาเพลงที่ใช้ร่วมกัน (radioSystem.js เขียน n ว่า เพลง) มีคนชื่อ เพลง เมื่อไร คนที่ค้นเพลงจะถูกนับว่าใช้ชื่อคนอื่น (B316-13)
+const LABEL = /^ys1_/;
 class Names {
   constructor(srv, o) { this.srv = srv; this.o = Object.assign({ now: Date.now, log: () => { }, owner: '', want: null, file: '', every: 60000, need: 2000, day: 86400000, out: () => { } }, o || {}); this.err = 0; this.lastE = ''; this.off = 0; this.cnt = { chk: 0, mis: 0, ren: 0, dup: 0, clash: 0, late: 0, put: 0 }; this.load(); }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินชื่อผิดพลาด', this.lastE); }
@@ -53,7 +55,7 @@ class Names {
   pre(ops, auth) {
     const mode = this.off ? 0 : this.S.mode; if (!mode || !auth) return ops; try {
       if (this.raw) this.boot(); for (const op of ops) {
-        const A = AT[op.p[0]]; if (!A || op.v === null || op.v === undefined) continue; const L = op.p.length, whole = L === A[1]; if (!whole && !(L === A[1] + 1 && op.p[L - 1] === 'n')) continue; const raw = whole ? op.v.n : op.v; if (typeof raw !== 'string') continue;
+        const A = AT[op.p[0]]; if (!A || op.v === null || op.v === undefined || (op.p[0] === 'mapchat' && LABEL.test(String(op.p[1])))) continue; const L = op.p.length, whole = L === A[1]; if (!whole && !(L === A[1] + 1 && op.p[L - 1] === 'n')) continue; const raw = whole ? op.v.n : op.v; if (typeof raw !== 'string') continue;
         const u = op.p[0] === 'pm' ? String(op.p[A[0]]).replace(/_[0-4][0-9]$/, '') : op.p[A[0]]; if (u !== auth.uid) continue; const d = this.judge(u, raw); if (mode !== 2 || d === raw || d.slice(0, 20).trim() === raw) continue;
         this.cnt.put++; if (whole) op.v = Object.assign({}, op.v, { n: d }); else op.v = d;
       }
