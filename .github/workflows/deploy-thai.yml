@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่อง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)   patch = ลงอัปเดตความปลอดภัยของเครื่องทันที ไม่เริ่มบริการใหม่ (รอบ 316)'
+        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่องjudge = สวิตช์ให้เซิร์ฟเวอร์ตัดสินจริง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)   patch = ลงอัปเดตความปลอดภัยของเครื่องทันที ไม่เริ่มบริการใหม่ (รอบ 316see off back หรือคำสั่งที่ปิดผนึก รอบ 315)'
         default: install
       text:
         description: 'announce = ข้อความประกาศ ไม่เกิน 300 ตัวอักษร   install = เหตุผลที่เริ่มบริการใหม่ ไม่เกิน 200 ตัวอักษร ต้องใส่ทุกครั้ง (อ่านต่อท้ายคำว่า เพราะ)'
@@ -92,6 +92,15 @@ jobs:
           case "$ACT" in key|put|off) ;; *) echo "text ต้องเป็น key put หรือ off"; exit 1;; esac
           B=""; if [ "$ACT" = put ]; then B="$(base64 -w0 server/private/side.sealed)"; fi
           bash server/deploy/door-ssh.sh "ACT='$ACT' SEALED_B64='$B' bash -s" < server/deploy/side-live.sh
+      - name: สวิตช์ตัดสินจริง
+        if: ${{ inputs.mode == 'judge' }}
+        env:
+          TEXT: ${{ inputs.text }}
+          RID: r${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          case "$TEXT" in see|off|back) A="$TEXT"; B="";; *) printf %s "$TEXT" | grep -qE '^[A-Za-z0-9+/=]{200,20000}$' || { echo "text ต้องเป็น see off back หรือคำสั่งที่ปิดผนึกด้วย judge-seal.sh"; exit 1; }; A=put; B="$TEXT";; esac
+          bash server/deploy/door-ssh.sh "ACT='$A' SEALED_B64='$B' ID='$RID' bash -s" < server/deploy/judge-live.sh
       # คลังเป็นสาธารณะ บันทึกงานและไฟล์แนบใครก็เปิดได้ รายงานฉบับเต็มจึงถูกเข้ารหัสด้วยกุญแจของคนที่สั่งก่อนออกจากเครื่องของ GitHub เสมอ (รอบ 271)
       - name: อ่านรายงานตัวตรวจ (เข้ารหัส)
         if: ${{ inputs.mode == 'report' }}
