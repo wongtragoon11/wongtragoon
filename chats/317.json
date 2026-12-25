@@ -3,6 +3,9 @@
  "doing": "งาน 14 เลือดผู้เล่นใหญ่ขึ้นตามขั้น ให้ตัวเลขที่โดนใหญ่เท่าพลังโจมตี ผลแพ้ชนะเท่าเดิม กำลังสำรวจทุกจุดที่ใช้เลือดผู้เล่น",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
   "server/rules/fight-tables.json",
   "server/rules/pvp-in-vectors.json",
   "server/rules/pvp-in.js",
@@ -18,6 +21,7 @@
   "src/game/sect-npc-system.js",
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
+  "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/fight-tables.js",
   "tools/gate.js",
@@ -25,7 +29,7 @@
   "tools/tests-r209/r287/t_duel287.js",
   "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798178301834,
+ "t": 1798179524836,
  "branch": "round317",
  "sha": "5ee5968c8e88"
 }
