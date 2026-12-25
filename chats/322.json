@@ -3,27 +3,14 @@
  "doing": "ขึ้นเว็บแล้ว 22:46 เหลือข้อความ F4 เรื่อง TikTok ซึ่งไปกับรอบ 326 (ed7d466c)",
  "state": "on",
  "files": [
-  "CLAUDE.md",
   "src/game/inspector.js",
-  "src/game/sect-npc-system.js",
   "src/game/ui-manager.js",
-  "src/game/update-why.txt",
-  "src/modern/core/engine.js",
-  "src/modern/systems/carSystem.js",
-  "src/modern/systems/lifeSystem.js",
-  "src/modern/systems/radioSystem.js",
-  "tools/gate.js",
   "tools/msglen-allow.json",
-  "tools/precheck.js",
   "tools/tests-r209/r262/t_r262.js",
-  "tools/tests-r209/r268/t_radio268.js",
-  "tools/tests-r209/r269/t_out269.js",
   "tools/tests-r209/r272/q272.js",
-  "tools/tests-r209/r294/t_boot294.js",
-  "tools/tests-r209/r322/live322.js",
-  "tools/tests-r209/r324/t_car324.js"
+  "tools/tests-r209/r322/live322.js"
  ],
- "t": 1798214802153,
+ "t": 1798217606905,
  "branch": "HEAD",
  "sha": "18023d3215ee"
 }
