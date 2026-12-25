@@ -3,7 +3,7 @@
 // ทำไมต้องมี: ตัวกันใหม่ของร้านหยกฟ้องว่าลูปหยุดเดินบนเครื่องผู้เล่นจริง 11 เครื่องทันทีที่ขึ้นเว็บ (25 ธ.ค. 2569 01:56) ทั้งที่ลูปไม่ได้หยุด
 // ชุดทดสอบเดิมล้างตัวนับของตัวกันก่อนแกล้งทำพัง จึงไม่มีข้อไหนดูว่าตอนเปิดเกมปกติมีตัวกันฟ้องหรือเปล่า ชุดนี้ดูทุกตัวของทุกระบบ ไม่ใช่เฉพาะร้านหยก
 // เครื่อง ก คอมพิวเตอร์ความเร็วปกติ   เครื่อง ข โทรศัพท์ หน่วงหน่วยประมวลผล 4 เท่า (เครื่องจริงช้ากว่าเครื่องทดสอบ ลำดับของตัวจับเวลาตอนเปิดเกมจึงต่างกัน)
-// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 8 ไม่ผ่าน 0    ราว 1 นาที
+// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 9 ไม่ผ่าน 0    ราว 1 นาที
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
 const FIXS = 'ซ่อม' + 'อัตโนมัติ: '; // หัวข้อของบันทึกบั๊กที่ตัวซ่อมเขียน
@@ -31,5 +31,8 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
     const ck = k === 'ข' ? [] : r.ck; if (k === 'ข' && r.ck.length) console.log('วัดได้ เครื่อง ข ตัวตรวจเบื้องหลังตอนเครื่องช้า ' + JSON.stringify(r.ck.slice(0, 4)));
     T(k + '4 ตัวตรวจเบื้องหลังและตัวตรวจตอนเริ่มว่าง เกมอยู่ในโหมดเล่น', ck.length === 0 && r.dg.filter(x => !ROAM.test(x)).length === 0 && r.mode === 'play', { ck: r.ck.slice(0, 6), dg: r.dg.slice(0, 6), mode: r.mode });
   }
+  // ค1 รอบ 320 (B320-08): ข่าวเก่าลงทีหลังแล้วลำดับสลับ ตัวกันต้องเรียงเองเงียบๆ ไม่ฟ้องและไม่นับเป็นการซ่อม แต่ถ้าแย่งกันเรียงไม่จบต้องฟ้อง
+  const n5 = await A.ev(`(()=>{const M=window.__MW,r=M.G.find(x=>x.id==='rc_news'),a=NEWS.find(n=>n&&n.gd==='r223'),b=NEWS.find(n=>n&&/^r222/.test(String(n.gd||''))),f0=M.fix,q0=r.nq|0,mix=()=>{b.id=a.id+50;r.bad=Date.now()-1e5;return !r.ok()},hit=()=>M.run('chk').some(x=>x.id==='rc_news'),o={};o.a=mix();o.b=hit();o.c=!!r.ok();o.d=M.fix-f0;o.e=(r.nq|0)-q0;r.nq=99;o.f=mix();o.g=hit();r.nq=q0;r.fix();o.h=hit();return o})()`);
+  T('ค1 ข่าวเก่าลงทีหลัง ลำดับสลับ ตัวกันเรียงเองก่อน ไม่ฟ้อง ไม่นับเป็นการซ่อม และยังฟ้องเมื่อแย่งกันเรียงไม่จบ', JSON.stringify(n5) === '{"a":true,"b":false,"c":true,"d":0,"e":1,"f":true,"g":true,"h":false}', n5);
   await H.close(); process.exit(done('รอบ 294 เปิดเกมแล้วทุกตัวกันเงียบ') ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });
