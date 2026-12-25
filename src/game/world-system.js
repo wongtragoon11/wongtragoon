@@ -599,7 +599,7 @@ try{
    const AR7=[['หลี่เสี่ยวหู่',4],['จางเถี่ยจู้',7],['เฉินหรูเยว่',10],['อู๋จิ้นหลง',13],['ซุนหมิงเจ๋อ',17],['หลิวซิ่วอิง',21],['หวงเทียนปา',26],['เซียวหลิงเฟิง',31],['เจียงอวี๋เซียน',36],['จวินหวู่จี๋ ราชันกระบี่ไร้เงา',39]];/* ลำดับที่ 0 คืออันดับ 10 ลำดับที่ 9 คืออันดับ 1 ตัวเลขคือขั้นพลังที่เทียบเท่า */
    const ast=()=>{if(!S.arena||typeof S.arena!=='object')S.arena={};const a=S.arena,k=new Date().toISOString().slice(0,10);a.r=Number.isFinite(a.r)&&a.r>=1&&a.r<=11?a.r:11;a.n=a.n|0;a.c=typeof a.c==='string'?a.c:'';if(a.d!==k){a.d=k;a.n=0}return a};
    const RR7=i=>R[Math.max(0,Math.min(R.length-1,i|0))];
-   const duel7=L=>{const F=RR7(L),fa=F[0]*1.15,fd=5+L*3;let ph=Math.max(1,S.hp),fh=F[1],bm=1,rd=0;(S.known||[]).forEach(id=>{const k=SK[id];if(k&&!k.passive&&!k.heal&&!k.buff&&k.m>bm)bm=k.m});bm=Math.min(bm,3);
+   const duel7=L=>{const F=RR7(L),fa=F[0]*1.15,fd=5+L*3;let ph=Math.max(1,S.hp/hpU()),fh=F[1],bm=1,rd=0;/* รอบ 317: คู่ต่อสู้จำลองใช้เลือดตามตารางขั้น */(S.known||[]).forEach(id=>{const k=SK[id];if(k&&!k.passive&&!k.heal&&!k.buff&&k.m>bm)bm=k.m});bm=Math.min(bm,3);
     const pa=atk()*(1+(bm-1)*.5),pd=defn();while(ph>0&&fh>0&&rd<40){rd++;fh-=pa*(.8+Math.random()*.4)*100/(100+fd/3);if(fh<=0)break;ph-=fa*(.8+Math.random()*.4)*100/(100+pd/3)}return{win:fh<=0&&ph>0,rd}};
    let busy7=0;
    ARENA79={
@@ -847,8 +847,8 @@ try{
  const merit=n=>{const r=r14();r.merit=clampN(r.merit+n,0,999,0)};
  const luckP=p=>Math.min(.95,p+Math.min(.2,r14().merit*.002));
  const luck=p=>Math.random()<luckP(p);
- const hurt=f=>{const b=S.hp,v=Math.max(1,Math.round(mhp()*f));S.hp=Math.max(1,b-v);return 'เสียเลือด '+num(Math.max(0,Math.round(b-S.hp)))};
- const healHp=f=>{const b=S.hp;S.hp=Math.min(mhp(),S.hp+Math.round(mhp()*f));return 'ฟื้นเลือด '+num(Math.max(0,Math.round(S.hp-b)))};
+ const hurt=f=>{const b=S.hp,v=Math.max(1,Math.round(mhp()*f));S.hp=Math.max(1,b-v);return 'เสียเลือด '+nShort(Math.max(0,b-S.hp),1)};
+ const healHp=f=>{const b=S.hp;S.hp=Math.min(mhp(),S.hp+Math.round(mhp()*f));return 'ฟื้นเลือด '+nShort(Math.max(0,S.hp-b),1)};
  const healQi=f=>{const b=S.qi;S.qi=Math.min(mqi(),S.qi+Math.round(mqi()*f));return 'ฟื้นปราณ '+num(Math.max(0,Math.round(S.qi-b)))};
  const useQi=f=>{const v=Math.round(mqi()*f);S.qi=Math.max(0,S.qi-v);return 'ใช้ปราณ '+num(v)};
  const qiOk=f=>S.qi>=Math.round(mqi()*f);
@@ -2297,7 +2297,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   const L=v+1,c=pgCost(L);menu(N[0]+' ชั้น '+v+' ไปชั้น '+L+' ใช้'+I[N[2]].n+' '+c.m+' ชิ้น มี '+cnt(N[2])+' ค่าใช้จ่าย '+priceTxt(c.fee),[{t:'เริ่มฝึก',a:1},{t:'ยกเลิก'}],{ent:x=>{if(!x.a){mode='play';return say('ยกเลิก')}
    if(cnt(N[2])<c.m){mode='play';return say(I[N[2]].n+'ไม่พอ ต้องใช้ '+c.m+' มี '+cnt(N[2]))}
    payMenu(c.fee,N[0]+' ชั้น '+L,()=>{mode='play';mn=null;if(pg()[k]!==v||cnt(N[2])<c.m){payBack(c.fee,'pg');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าใช้จ่ายแล้ว')}
-    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+F(mhp())+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null},'pg,'+k+','+L+','+S.step)}})}
+    remN(N[2],c.m);pg()[k]=L;try{save()}catch(e){}fx54(k==='body'?'hmbody':'hmmind');say(k==='body'?'หลอมกายสำเร็จชั้น '+L+' เลือดสูงสุด '+hpX()+' ป้องกันรวม '+defn():'จิตสัมผัสวิญญาณสำเร็จชั้น '+L+' โจมตีรวม '+F(atk())+' ลมปราณสูงสุด '+F(mqi()))},()=>{mode='play';mn=null},'pg,'+k+','+L+','+S.step)}})}
  const ins=()=>{if(!S.ins||typeof S.ins!=='object'||Array.isArray(S.ins))S.ins={};return S.ins};
  const insCap=id=>5+etier(id),insLv=id=>{const v=Math.floor(+ins()[id]||0);return I[id]?Math.max(0,Math.min(insCap(id),v)):0};
  function insMenu(){const SL=[['wpn','อาวุธ',S.wpn],['arm','เกราะ',S.arm]].concat(ACSK.map(k=>[k,ACSL[k],accOf(k)])).filter(a=>a[2]&&I[a[2]]);
@@ -3306,7 +3306,7 @@ try{(()=>{
   if(o.role==='shipw'){return say2('เรือยอดเยี่ยมข้ามทะเลสู่ทวีปรอบนอก 5 นาที เรือชั้นรองช้ากว่า ฉีกมิติก้อนละ 10 หินสุดยอด ยันต์ย่นทางซื้อหลอมได้ที่เมืองโหวเฟิน เรือแล่นอยู่ลงเรือไม่ได้ กด R บนเรือฟังพิกัดเรือ')}
   if(o.role==='miner'){return say2('ทุกสถานที่ป่าเขามีสายแร่วิญญาณหกจุด กด Enter ขุด ขุดซ้ำได้ทุก 20 นาที ได้แก่นอสูรตามขั้นของที่นั้น'+(()=>{const w=W.find(q=>q.npc==='nlrefine'&&PM[(q.hz||q.z)]);return w?' '+String(w.n).replace(/ \(.*\)$/,'')+' ที่'+PM[w.hz||w.z].n+' รวมห้าก้อนเป็นขั้นถัดไป':''})())}
   if(o.role==='hunter'){return say2('สมบัติซ่อนมีที่ละสองจุด บางจุดต้องขุด บางจุดต้องฟันเถาวัลย์ บางจุดเป็นถ้ำพำนัก สมบัติประจำถิ่นของบอสซื้อไม่ได้ ต้องล่าเอง'+(()=>{const w=W.find(q=>q.npc==='nlbuy'&&PM[(q.hz||q.z)]);return w?' คนรับซื้ออยู่ที่'+PM[w.hz||w.z].n+' ให้หินวิญญาณ':''})())}
-  if(o.role==='doctor'){return say2('เลือดเจ้าตอนนี้ '+Math.floor(S.hp).toLocaleString('en-US')+' จาก '+Math.floor(mhp()).toLocaleString('en-US')+' โอสถโลหิตวิหคชาดขายที่ร้านโอสถของดินแดนนี้ ฟื้นมากกว่าโอสถทวีปรอบนอก')}
+  if(o.role==='doctor'){return say2('เลือดเจ้าตอนนี้ '+hpN()+' จาก '+hpX()+' โอสถโลหิตวิหคชาดขายที่ร้านโอสถของดินแดนนี้ ฟื้นมากกว่าโอสถทวีปรอบนอก')}
   if(o.role==='inn'){const e=W.filter(w=>w.z===o.z&&w.bld==='inn').map(w=>({w,d:Math.hypot(w.x-S.x,w.y-S.y)}))[0];return say2(e?'โรงเตี๊ยมอยู่ทาง'+dirW(e.w)+' '+Math.round(e.d)+' ก้าว พักฟื้นเลือดและปราณได้':'นครนี้ไม่มีโรงเตี๊ยม ไปพักที่เมืองดาวสวรรค์ได้')}
   if(o.role==='fish'){return say2('ระหว่างแล่นเรือมีคลื่น แผ่นดินไหว พายุ เรือชน โจรสลัด และซากเรือ อย่างหลังมีของให้เก็บ อย่ากลัวเลย ไม่ทำให้ตาย')}
   if(o.role==='elder'){return say2('ผู้ที่มาจากทวีปรอบนอก จงชุบร่างกายในดินแดนประจำธาตุให้ครบเก้าธาตุ แล้วร่างกายจะแกร่งพอรับปราณที่นี่')}
@@ -3789,7 +3789,7 @@ try{(()=>{
  const vtGo=()=>{const d=VT.d,k=VT.k;VT.on=0;const G=grpP();if(k==='far'&&G.p<PTH)return vtCancel('พลังรวมไม่พอค้ำรอยแยกข้ามทวีป ผู้ร่วมฉีกไม่อยู่ครบ');const g=G.n;VT.g=g;
   const ch=blade(k,G),now=Date.now();let msg='';
   if(Math.random()<ch){VT.blade++;fx('vt85x');const rs=Math.min(.3,lvOf('metal')*ERS/100),dm=Math.round(mhp()*(.25+Math.random()*.55)*(1-rs));
-   if(!godOn()&&S.hp<=dm){VT.die++;sv();return die('ใบมีดมิติฉีกร่างเจ้าขาดกลางรอยแยก')}if(!godOn())S.hp=Math.max(1,S.hp-dm);msg=' กลางรอยแยกเจอใบมีดมิติ ฉีกร่างเสียเลือด '+F(dm)+(rs>0?' ชุบร่างธาตุทองต้านไว้ '+Math.round(rs*100)+'%':'')}
+   if(!godOn()&&S.hp<=dm){VT.die++;sv();return die('ใบมีดมิติฉีกร่างเจ้าขาดกลางรอยแยก')}if(!godOn())S.hp=Math.max(1,S.hp-dm);msg=' กลางรอยแยกเจอใบมีดมิติ ฉีกร่างเสียเลือด '+nShort(dm)+(rs>0?' ชุบร่างธาตุทองต้านไว้ '+Math.round(rs*100)+'%':'')}
   posAllow(3000);S.x=d.x;S.y=d.y;S.med=false;posNote();try{render()}catch(e){}fx('vt85o');sv();
   say('ถึง'+(((zoneAt(S.x,S.y)||{}).n)||d.t)+msg+(k==='far'&&g>1?' พร้อมผู้ร่วมฉีก '+(g-1)+' คน':'')+' ปราณฟื้นช้าไปอีก 10 นาที')};
  setInterval(()=>{try{if(!VT.on)return;const now=Date.now();if(S.x!==VT.x||S.y!==VT.y)return vtCancel('ขยับตัวระหว่างรวมพลัง');if(!(S.hp>0))return vtCancel('บาดเจ็บหนัก');if(TB&&TB.on)return vtCancel('ทัณฑ์สายฟ้าเริ่ม');
@@ -4498,7 +4498,7 @@ try{(()=>{
  const RAT=st=>{st=Math.max(0,st|0);if(st<R.length)return R[st];const k=Math.pow(1.6,st-R.length+1);return R[R.length-1].map(v=>v*k)};
  const nStat=(st,eq)=>{const r=RAT(st),q=eq>0&&Number.isFinite(eq)?eq:1;return{atk:r[0]*q,mhp:r[1]*q,mqi:r[2]*q,def:(5+st*3)*q,bm:1+Math.min(2,st/30)}};/* วิชาที่ผู้ฝึกตนขั้นนั้นมักเรียนได้ ตัวคูณขึ้นช้าๆ ถึงสามเท่าที่ขั้น 60 เท่ากับเพดานของผู้เล่น */
  const nPow=(st,eq)=>{const s=nStat(st,eq);return POW123(s.atk,s.def,s.mhp,s.mqi,st)};
- const myPow=()=>POW123(atk(),defn(),mhp(),mqi(),S.step);
+ const myPow=()=>POW123(atk(),defn(),mhp0(),mqi(),S.step);
  const RINC={fish:30,trader:60,inn:45,flower:25,courier:20,miner:40,shipw:40,guard:50,elder:70,hunter:55,explorer:50,lore:25,disciple:35,rogue:30};
  const aInc=(o,st)=>(RINC[o.role]||(isEld(o)?120:40))*Math.pow(1+st,1.5);
  const pillP=st=>270*Math.pow(1+st,1.5),healP=st=>45*Math.pow(1+st,1.5);
@@ -4646,7 +4646,7 @@ try{(()=>{
    if(D.st>=step()-4){const xp=Math.round(RAT(Math.min(R.length-1,D.st))[3]*.03);if(xp>0){xpg('dux,'+Math.min(R.length-1,D.st)+','+step(),()=>{S.exp+=xp});t+=' ได้แต้มฝึกฝน '+F106(xp)}}else t+=' ฝีมือเขาต่ำกว่าเจ้ามาก เจ้าไม่ได้เรียนรู้อะไรเพิ่ม';
    const A0=D.p5[2],N0=D.p5[3];try{sfx('capwin')}catch(e){}say(t+' '+N+(N0>.7?' กำหมัดแน่น ครั้งหน้าข้าไม่แพ้แน่':A0>.6?' ประสานมือยอมรับ ฝีมือท่านยอดเยี่ยมจริง':' ถอนหายใจ ยอมรับความพ่ายแพ้'))}
   else{P.l++;let t='เจ้าแพ้ '+N+' ในการประลอง '+sec+' วินาที'+(why?' '+why:'');if(amt){mny('duel,l,'+amt,()=>{S.coin=Math.max(0,Math.floor(+S.coin||0)-amt)});P.g[k]=(P.g[k]||0)-amt;t+=' เสียเงินเดิมพัน '+F106(amt)+' เหรียญทอง'}
-   try{sfx('caplose')}catch(e){}say(t+' '+N+' เจ้าเหลือเลือด '+F106(S.hp))}
+   try{sfx('caplose')}catch(e){}say(t+' '+N+' เจ้าเหลือเลือด '+hpN())}
   try{save()}catch(e){}}
  /* รอบ 119: ประลองตามพลังรวมจริงทั้งสองฝ่าย เดิมความเสียหายของผู้เล่นคูณวิชา อุปกรณ์ และผลพิเศษอาวุธ แต่เลือดของผู้คนคิดจากตารางขั้นเท่านั้น ผู้เล่นพลังสามพันล้านจึงชนะผู้คนพลังหมื่นล้านในสองท่า
     ตอนนี้ความเสียหายที่ผู้คนรับได้ต่อวินาทีจำกัดตามอัตราส่วนพลังรวม (พลังเท่ากันราวร้อยละ 6 ต่อวินาที ผู้เล่นแข็งกว่าสามเท่าราวร้อยละ 18) และความเสียหายที่ผู้เล่นได้รับอย่างน้อยตามอัตราส่วนเดียวกัน ใครพลังรวมสูงกว่าชนะจริง */
@@ -4658,8 +4658,8 @@ try{(()=>{
    D.qi=Math.min(D.mq,D.qi+D.mq*.01*.3);if(now<D.nx)return;D.nx=now+2200+Math.random()*2600;const d=Math.hypot(S.x-m.x,S.y-m.y);
    if(D.sk.heal&&m.hp<MD[DLK].hp*.35&&D.qi>=D.mq*.15&&now-(D.ht||0)>12000){D.qi-=D.mq*.15;D.ht=now;const h=Math.round(MD[DLK].hp*.12);m.hp=Math.min(MD[DLK].hp,m.hp+h);try{sfx('cast')}catch(e){}return say(D.N+' ใช้'+SK[D.sk.heal].n+' ฟื้นเลือด '+F106(h))}
    const L=D.sk.att.filter(id=>(SK[id].rng||1.5)>=d&&D.qi>=D.mq*.05);if(!L.length)return;const id=L[Math.floor(Math.random()*L.length)],k=SK[id];D.qi-=D.mq*.05;
-   let dm=Math.max(1,Math.round(MD[DLK].atk*k.m*(.8+Math.random()*.4)*100/(100+defn())));dm=hard36(m,dm,1);if(!godOn())S.hp-=dm;medCut183();try{sfx('cast')}catch(e){}
-   say(D.N+' ใช้'+k.n+' ใส่เจ้า เสียเลือด '+F106(dm)+' เหลือ '+F106(S.hp));if(D.lose)return dlEnd(false,'')}catch(e){try{bugLog('รอบ 107','ประลองผิดพลาด '+e)}catch(x){}dlEnd(false,'การประลองถูกยุติ')}}
+   let dm=Math.max(1,Math.round(MD[DLK].atk*k.m*(.8+Math.random()*.4)*100/(100+defn())*hpU()));dm=hard36(m,dm,1);if(!godOn())S.hp-=dm;medCut183();try{sfx('cast')}catch(e){}
+   say(D.N+' ใช้'+k.n+' ใส่เจ้า เสียเลือด '+nShort(dm)+' เหลือ '+hpN());if(D.lose)return dlEnd(false,'')}catch(e){try{bugLog('รอบ 107','ประลองผิดพลาด '+e)}catch(x){}dlEnd(false,'การประลองถูกยุติ')}}
  function duel106(o,amt){const N=nm0(o),st=stOf(o),P=NPD(),k=String(o.n),L=life(o),why=why106(o);if(why)return say(why);if(DL.m)return say('การประลองครั้งก่อนยังไม่จบ');
   const cost=Math.round(mqi()*.1);
   if(amt){amt=Math.floor(+amt||0);if(!(amt>=1))return say('เงินเดิมพันไม่ถูกต้อง');if(Math.floor(+S.coin||0)<amt)return say('เจ้ามีเหรียญทองไม่พอเดิมพัน');if(nGold(o)<amt)return say(N+' ส่ายหน้า เงินข้าไม่พอเดิมพันขนาดนั้น')}
