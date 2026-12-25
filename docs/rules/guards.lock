@@ -1328,6 +1328,7 @@ reg B321-02 = 1
 reg B321-03 = 1
 reg B321-04 = 1
 reg B321-05 = 1
+reg B321-06 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
