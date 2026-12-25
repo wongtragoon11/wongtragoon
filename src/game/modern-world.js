@@ -178,3 +178,6 @@ try{(()=>{
 
 // รอบ 323: คลังเพลงและคลิปในรถ ต้องโหลดหลังเพลงในรถ
 //#include [game 002748] src/modern/systems/clipLibSystem.js
+
+// รอบ 322: ตัวเล่นและหน้า TikTok ในรถ ต้องโหลดหลังเพลงในรถและคลังเพลง
+//#include [game 002749] src/modern/systems/tiktokSystem.js
