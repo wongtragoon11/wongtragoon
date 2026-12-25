@@ -26,7 +26,7 @@ const npcBlk=(x,y,z)=>W.find(w=>w.npc&&!w.fo&&!w.fk&&w.z===z.id&&w.x===x&&w.y===
 
 //#region [game 000940] hfee healSvc NPC7 _talk7 A.talk=
 const hfee=()=>5+2*S.step;
-function healSvc(w){const f=hfee()*100;if(S.gold<f)return say('หินวิญญาณไม่พอ ต้องใช้ '+hfee()+' ก้อน');mny('heal,'+S.step,()=>{S.gold-=f});if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+Math.floor(S.hp)+' ปราณ '+Math.floor(S.qi))}
+function healSvc(w){const f=hfee()*100;if(S.gold<f)return say('หินวิญญาณไม่พอ ต้องใช้ '+hfee()+' ก้อน');mny('heal,'+S.step,()=>{S.gold-=f});if(w!=='qi')S.hp=mhp();if(w!=='hp')S.qi=mqi();sfx('cast');say('รักษาเรียบร้อย เลือด '+hpN()+' ปราณ '+nShort(Math.floor(S.qi)))}
 const NPC7={tsword:n=>teachMenu(n,['qpalm','qifist','thpalm']),tdef:n=>teachMenu(n,['qbarrier','diamond']),tgroup:n=>teachMenu(n,['windslash','rockfall','swordrain1','blizzard','firestorm','thunderfall','swordstorm']),
  healer:n=>teachMenu(n,['heal1','heal2','groupheal','heal3','heal4'],[{t:'รักษาเลือดจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('hp')},{t:'ฟื้นปราณจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('qi')},{t:'รักษาเลือดและปราณจนเต็ม ราคา '+hfee()+' หินต่ำ',f:()=>healSvc('both')}])};
 const _talk7=A.talk;A.talk=function(){const n=npcNear();if(n&&NPC7[n.npc])return NPC7[n.npc](n);return _talk7()};
@@ -70,7 +70,7 @@ Object.assign(NPC7,{
  KILLH.push(m=>{
   try{
    const d=MD[m.k];
-   if(hasSec('rec')){const h=Math.round(mhp()*.15);S.hp=Math.min(mhp(),S.hp+h);say('วิถีฟื้นไว ฟื้นเลือด '+h)}
+   if(hasSec('rec')){const h=Math.round(mhp()*.15);S.hp=Math.min(mhp(),S.hp+h);say('วิถีฟื้นไว ฟื้นเลือด '+nShort(h))}
    if(hasSec('sense')&&d&&d.it&&d.it.length&&Math.random()<.15){const id=d.it[0];add(id,1,'nose,'+m.k);say('จมูกหาสมบัติ ได้ '+I[id].n+' เพิ่ม 1 ชิ้น')}
    if(Math.random()<.12){const pool=SEC.filter(x=>!hasSec(x.id));
     if(pool.length){const x=pool[Math.floor(Math.random()*pool.length)];S.frag[x.id]=(S.frag[x.id]||0)+1;
@@ -795,7 +795,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   if(FSF.msgs.length&&now-FSF.lt>=3000){FSF.lt=now;const m=FSF.msgs.splice(0);say('ผู้ติดตามโจมตี '+m.slice(0,2).join(' และ ')+(m.length>2?' และอีก '+(m.length-2)+' ครั้ง':''))}
   /* ผู้อาวุโสที่ใช้วิชารักษาได้ ช่วยเมื่อเจ้าเลือดต่ำ */
   if(S.hp<mhp()*.55&&now>=FS.sk.heal){for(const o of FO){if(o.z!==z||Math.hypot(o.x-S.x,o.y-S.y)>10)continue;const n=npcByName(o.fn);if(!n)continue;o.cd=o.cd||{};const hid=skUse(n).find(id=>SK[id]&&SK[id].heal&&(o.cd[id]||0)<=now);if(!hid)continue;
-    const k=SK[hid],h=Math.max(1,Math.round(mhp()*(Number(k.heal)||.1)*.8));o.cd[hid]=now+Math.max(15,k.cd*1.5)*1000;FS.sk.heal=now+12000;S.hp=Math.min(mhp(),S.hp+h);try{window.__AUDFOL.act('kheal',o.x,o.y)}catch(e){}say(roleT(n)+' '+o.fn+' ใช้ '+skNm(hid)+' ให้เจ้า ฟื้นเลือด '+h);break}}
+    const k=SK[hid],h=Math.max(1,Math.round(mhp()*(Number(k.heal)||.1)*.8));o.cd[hid]=now+Math.max(15,k.cd*1.5)*1000;FS.sk.heal=now+12000;S.hp=Math.min(mhp(),S.hp+h);try{window.__AUDFOL.act('kheal',o.x,o.y)}catch(e){}say(roleT(n)+' '+o.fn+' ใช้ '+skNm(hid)+' ให้เจ้า ฟื้นเลือด '+nShort(h));break}}
  }catch(e){FSF.err++}}
 
  /* รอบที่ 53: ผู้ติดตามสู้กับผู้เล่น สัตว์อสูร และผู้ติดตามของศัตรู ใช้ทักษะของแต่ละคน ถูกตีมีเลือดลด ตายแล้วไปฟื้นที่สำนักใน 5 นาที */
@@ -1464,7 +1464,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(L.length){psnd('swell',S.x,S.y,.5);act('plvup');say(L.map(q=>q.n+' เลื่อนระดับเป็น'+realmName(q.rm)).join(' และ ')+' แข็งแกร่งขึ้น เลือดเต็ม')}}catch(e){PT.err++}});
  /* โดนลูกหลงตอนเจ้าถูกผู้เล่นอื่นโจมตี แล้วสัตว์อสูรกระโจนเข้าใส่ผู้โจมตี */
  window.__PETHIT=(d,src,from,kn,how)=>{try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0)||!(d>0))return null;const dm=Math.max(1,Math.round(d*100/(100+pDef(p))));PT.pvp={id:from,until:Date.now()+12000};PT.n.pvh=(PT.n.pvh|0)+1;PT.msgs.push(src+' โจมตีสัตว์อสูร'+p.n+' '+F(dm));petHurt(p,o,dm,kn?' '+kn+' ':src+' ',how);return{dead:!(p.hp>0),n:p.n}}catch(e){PT.err++;return null}};
- window.__PTPVP=(from,att,dm,nm)=>{window.__PVPHT=Date.now();try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm*.3)),String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
+ window.__PTPVP=(from,att,dm,nm)=>{window.__PVPHT=Date.now();pw304Rep(from,dm);try{const p=outP(),o=PT.o;if(!p||!o||!(p.hp>0))return;const x=o.hid?S.x:o.x,y=o.hid?S.y:o.y;if(Math.hypot(x-S.x,y-S.y)>8)return;PT.pvp={id:from,until:Date.now()+12000};petHurt(p,o,Math.max(1,Math.round(dm/hpU()*.3)),/* รอบ 317: เลือดของสัตว์อสูรยังเป็นหน่วยเดิม */String(nm||'ผู้ฝึกตน')+' ')}catch(e){PT.err++}};
  /* ---------- ข้อมูลตำแหน่งให้ผู้เล่นอื่น ---------- */
  /* รอบ 173: ข้อมูลสัตว์อสูรของผู้อื่นครบ ขั้น ความแข็งแกร่ง พลังรวม เลือด โจมตี ป้องกัน (คิดจากชนิด ขั้น ความแข็งแกร่ง สูตรเดียวกับเจ้าของ) */
  window.__MYPETV=()=>{try{const t=ptPub();return t&&t[6]!==1?{id:'pt:me',n:String(S.pname||'เจ้า'),pt:t,me:1}:null}catch(e){return null}};/* รอบ 173: สัตว์อสูรของเจ้าในหมวดเลือกเป้าสัตว์อสูร */
