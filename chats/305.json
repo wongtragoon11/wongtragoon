@@ -3,6 +3,7 @@
  "doing": "305: สมุดค่าพลังฝั่งเซิร์ฟเวอร์ (หลอม จารึก วิชา กายจิต แต้มแลก ฯลฯ คิดคู่ไปเงียบๆ จดอย่างเดียว) ชุดทดสอบผ่านในเครื่องแล้ว กำลังเขียนเอกสารและกฎสูงสุดข้อสี่ ต่อไปลองซ้ำ 10 เครื่อง ยังไม่ส่งตรวจเต็ม",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "server/rules/power-book-rules.js",
   "server/rules/realm-tables.json",
   "server/src/money.js",
@@ -12,13 +13,20 @@
   "server/src/watch.js",
   "server/test/t_guard278.js",
   "server/test/t_power305.js",
+  "tools/board.js",
+  "tools/gate-cloud.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/realm-tables.js",
   "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r305/t_pow305.js",
-  "tools/worldclass.js"
+  "tools/worldclass.js",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/report-live.sh"
  ],
- "t": 1798157743195,
+ "t": 1798158029643,
  "branch": "round305",
- "sha": "5057097767cc"
+ "sha": "101b1d7a4fdb"
 }
