@@ -1,6 +1,6 @@
 {
  "r": "313",
- "doing": "ไปช่วย (ผู้บงการพิมพ์ในแชตนี้ 25 ธ.ค. 10:11) และสั่งในแชตนี้ 10:12 ให้ทุกแชตลงเว็บ: ดูว่างานไหนเสร็จแล้วยังไม่ขึ้น แล้วช่วยให้ 311 ขึ้นก่อน",
+ "doing": "ด่วน บอส อสูร ฟาดวิญญาณใช้สูตรพลังเดียวกับผู้เล่น (งาน 15) เขียนครบ รวมรอบ 311 แล้ว กำลังลองซ้ำแล้วส่งตรวจเต็ม",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -34,33 +34,9 @@
   "tools/precheck.js",
   "tools/tests-r209/r250/t_bag250.js",
   "tools/tests-r209/r272/t_ping272.js",
-  "tools/tests-r209/r304/t_pw304.js",
-  "server/README.md",
-  "server/deploy/report-live.sh",
-  "server/rules/power-book-rules.js",
-  "server/rules/realm-tables.json",
-  "server/src/items.js",
-  "server/src/money.js",
-  "server/src/power-book.js",
-  "server/src/server.js",
-  "server/src/truth.js",
-  "server/src/watch.js",
-  "server/test/led278.js",
-  "server/test/t_guard278.js",
-  "server/test/t_items284.js",
-  "server/test/t_power305.js",
-  "src/game/item-ledger.js",
-  "src/game/system-keeper.js",
-  "tools/gate-try.js",
-  "tools/realm-tables.js",
-  "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r284/t_itm284.js",
-  "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r298/t_pair298.js",
-  "tools/tests-r209/r305/t_pow305.js",
-  "tools/worldclass.js"
+  "tools/tests-r209/r304/t_pw304.js"
  ],
- "t": 1798172237721,
+ "t": 1798172277976,
  "branch": "round313",
- "sha": "6cf5fee18653"
+ "sha": "0ec8e2291fa2"
 }
