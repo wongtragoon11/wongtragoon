@@ -104,7 +104,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const LIB=()=>{try{const c=MW.sys.clip;return c&&c.on()?c:null}catch(e){return null}};
  const NX={g:'hit',ask:0,it:null,busy:0,t:0,n:0,miss:0};
  const nxOn=()=>CFG.nx===1&&CFG.lp!==1&&!!LIB();
- const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g;C.next(g,1).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(x.s==='y'&&!PL.bad[x.v])NX.it={v:x.v,t:x.t,d:x.d*1000}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
+ const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g;C.next(g,1).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(x.s==='y'&&!PL.bad[x.v])NX.it={v:x.v,d:x.d*1000,t:x.t}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
  const nxSrc=g=>{g=typeof g==='string'&&/^[a-z0-9]{2,5}$/.test(g)?g:'hit';if(g===NX.g)return;NX.g=g;NX.it=null;NX.busy=0;NX.t=0;NX.miss=0};
  const nxTake=(v,own)=>{const x=NX.it;if(x&&x.v!==v&&(own||x.d>0)){NX.it=null;NX.n++;return x}NX.it=null;return plNext(v,own?0:1)};
  /* เครื่องของเจ้าของได้ยินเพลงจริงแล้ว: บอกคลัง (นับ และเพิ่มเพลงที่คลังยังไม่มี) เพลงที่ไม่ได้เลือกจากหมวด รู้หมวดจากคำตอบ */
@@ -366,7 +366,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const find0=s=>{try{const c=QC.q[s];if(c&&Date.now()-c.t<QTTL&&c.i.length){SR.hitDev++;return Promise.resolve({items:c.i})}if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
    return shared(s).then(ids=>ids&&ids.length?lookup(ids).then(it=>{if(it&&it.length){SR.hitShared++;qPut(s,it);return {items:it}}return api(s)}):api(s)).catch(()=>({items:null,msg:MNET}))}catch(e){return Promise.resolve({items:null,msg:MFAIL})}};
  /* รอบ 323: ค้นในคลังของเกมก่อน (ไม่ใช้โควตา) ไม่พอเซิร์ฟเวอร์ค้นข้างนอกต่อแล้วเก็บเข้าคลัง เซิร์ฟเวอร์ยังไม่มีคลังหรือค้นข้างนอกไม่ได้ จึงใช้ทางเดิมของเครื่องนี้ (find0) far = ขอผลจากข้างนอกเลย */
- const fromL=x=>({v:x.v,t:x.t,ch:x.c,s:x.s,d:x.d});
+ const fromL=x=>({v:x.v,ch:x.c,t:x.t});
  const find=(s,far)=>{const C=LIB();if(!C)return find0(s);return C.find(s,far).then(o=>{if(o&&o.items){const it=o.items.filter(x=>x.s==='y').map(fromL);if(it.length)return {items:it,more:o.more}}return o&&(o.w==='net'||o.w==='err'||o.w==='old')?find0(s):{items:null,msg:(o&&o.msg)||'ไม่พบเพลง'}},()=>find0(s))};
  const hits=()=>{const now=Date.now();if(SR.hits&&now-SR.hitsT<HTTL)return Promise.resolve({items:SR.hits});if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
    return getJ(YT3+'videos?part=snippet,status&chart=mostPopular&videoCategoryId=10&regionCode=TH&maxResults=30&fields='+FLD+'&key='+encodeURIComponent(keyOf()),9000).then(o=>{if(o.ok&&o.j&&Array.isArray(o.j.items)){const it=o.j.items.map(mapV).filter(Boolean).slice(0,30);if(it.length){SR.hits=it;SR.hitsT=Date.now()}return {items:it}}return {items:null,msg:o.st?'โหลดเพลงฮิตไม่ได้ตอนนี้':'โหลดเพลงฮิตไม่ได้ ตรวจอินเทอร์เน็ต'}})};
@@ -376,7 +376,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- เมนู (ปุ่มเดียว เมนูเดียว) ---------- */
  const pick=x=>{if(!x)return;shut();if(x.far){const f=x.far;tell('กำลังค้น',1);const id=++SR.seq;find(f,1).then(o=>{try{if(id!==SR.seq||!playing()||!own1())return;if(!o||!o.items||!o.items.length){tell((o&&o.msg)||'ไม่พบเพลง',1);return}resM('ผลค้น '+cut(clean(f),32),o.items)}catch(e){bad('แสดงผลค้นข้างนอก',e)}});return}if(ownStart(x.v,x.tt)){if(x.g!==undefined){NX.ask=0;nxSrc(x.g)}tell('กำลังเปิด '+cut(x.tt||'เพลง',48),1)}};
  /* รอบ 323: คลังเพลง เลือกหมวด แล้วเลือกเพลง หรือเล่นเลยแล้วต่อไปเรื่อยๆ */
- const libO=()=>({skip:['hit','tt'],can:own1,back:()=>openM(),pick:(x,g)=>pick({v:x.v,tt:x.t,g}),go:(g,name)=>{const C=LIB();if(!C)return;C.next(g,1).then(x=>{try{if(!playing()||!own1())return;if(!x||x.s!=='y'){tell('หมวดนี้ยังว่าง',1);return}pick({v:x.v,tt:x.t,g})}catch(e){bad('เล่นจากคลัง',e)}})}});
+ const libO=()=>({skip:['hit','tt'],can:own1,back:()=>openM(),pick:(x,g)=>pick({v:x.v,g,tt:x.t}),go:(g,name)=>{const C=LIB();if(!C)return;C.next(g,1).then(x=>{try{if(!playing()||!own1())return;if(!x||x.s!=='y'){tell('หมวดนี้ยังว่าง',1);return}pick({v:x.v,g,tt:x.t})}catch(e){bad('เล่นจากคลัง',e)}})}});
  const doLib=()=>{const C=LIB();if(C)C.openCats(libO());else tell('คลังเพลงยังไม่เปิด',1)};
  const nxTxt=()=>CFG.nx?'เล่นต่อเอง เปิดอยู่':'เล่นต่อเอง ปิดอยู่';
  const nxTog=x=>{CFG.nx=CFG.nx?0:1;cfgSave();if(!CFG.nx&&OW.pend&&OW.pend.auto===2)OW.pend=null;if(x)x.t=nxTxt();tell(nxTxt(),1)};
@@ -414,7 +414,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!DEV.ios&&MW.inMw===true&&(CFG.xo||(RX.w&&RX.w.out)))it.push({t:xoTxt(),a:'xo'});/* รอบ 269: ขึ้นเฉพาะตอนเกี่ยวข้อง (กำลังได้ยินเพลงของรถข้างนอก หรือปิดไว้) เมนูปกติจึงยาวเท่าเดิม */
    if(DEV.ios)it.push({t:MIOS,a:'st'});else{it.push({t:'เบาลง',a:'v-'});it.push({t:'ดังขึ้น',a:'v+'})}if(LIB()&&RX.cur&&RX.w&&!RX.w.out)it.push({t:'แจ้งว่าเพลงนี้ไม่เหมาะ',a:'rep'});menu('เพลงในรถ',it,{mw:'rdsong',ent:mEnt});return true}catch(e){bad('เมนูเพลงในรถ',e);return false}};
  /* รอบ 323: เพลงในคลังมาจากผู้เล่นด้วย ทุกคนในรถแจ้งได้ เซิร์ฟเวอร์เป็นคนตัดสินว่าเอาออกหรือไม่ */
- const doRep=()=>{const C=LIB(),c=RX.cur;if(!C||!c){tell('ไม่มีเพลงเล่น',1);return}C.rep({s:'y',v:c.v}).then(r=>tell(r.w?C.why(r.w):r.x?'เอาออกจากคลังแล้ว':'แจ้งแล้ว ขอบคุณ',1),e=>bad('แจ้งเพลง',e))};
+ const doRep=()=>{const C=LIB(),c=RX.cur;if(!C||!c){tell('ไม่มีเพลงเล่น',1);return}C.rep({s:'y',v:c.v}).then(r=>tell(r.w?C.msgOf(r.w):r.x?'เอาออกจากคลังแล้ว':'แจ้งแล้ว ขอบคุณ',1),e=>bad('แจ้งเพลง',e))};
  /* ---------- ปุ่ม (คัดลอกแบบ kd padClk padOn ของ carSystem.js): ปุ่ม 9 ตอนนั่งในรถ ทั้งคนขับและผู้โดยสาร ---------- */
  const gestOn=e=>{try{if(e&&e.isTrusted===false)return;RX.gest=1;RX.gestT=Date.now();if(RX.kick&&RX.cur&&RX.p&&RX.rdy){const s=pst();if(s===-1||s===5){RX.kick=0;R.kickN++;RX.cur=null}else RX.kick=0}}catch(x){}};
  const kd=e=>{try{gestOn(e);if(e.code!=='Digit9'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(!playing())return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(halted()||!(seat()||pedOn()))return;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="ร้านหยกมีของใหม่ให้ฟังตัวอย่าง และเดินอัตโนมัติอ้อมคนที่ขวางทางได้">
-<meta name="ipo-build" content="1798200335812">
+<meta name="ipo-why" content="เพิ่มคลังเพลงในรถกว่าสี่หมื่นเพลง ค้นเจอง่ายขึ้น เพลงจบแล้วเล่นต่อเอง">
+<meta name="ipo-build" content="1798200471996">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -30562,7 +30562,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const LIB=()=>{try{const c=MW.sys.clip;return c&&c.on()?c:null}catch(e){return null}};
  const NX={g:'hit',ask:0,it:null,busy:0,t:0,n:0,miss:0};
  const nxOn=()=>CFG.nx===1&&CFG.lp!==1&&!!LIB();
- const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g;C.next(g,1).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(x.s==='y'&&!PL.bad[x.v])NX.it={v:x.v,t:x.t,d:x.d*1000}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
+ const nxPrep=()=>{try{const C=LIB(),now=Date.now();if(!C||NX.it||(NX.busy&&now-NX.t<20000)||now-NX.t<1500)return;NX.busy=1;NX.t=now;const g=NX.g;C.next(g,1).then(x=>{NX.busy=0;if(g!==NX.g)return;if(!x)NX.miss++;else if(x.s==='y'&&!PL.bad[x.v])NX.it={v:x.v,d:x.d*1000,t:x.t}},()=>{NX.busy=0;NX.miss++})}catch(e){NX.busy=0;bad('เตรียมเพลงถัดไป',e)}};
  const nxSrc=g=>{g=typeof g==='string'&&/^[a-z0-9]{2,5}$/.test(g)?g:'hit';if(g===NX.g)return;NX.g=g;NX.it=null;NX.busy=0;NX.t=0;NX.miss=0};
  const nxTake=(v,own)=>{const x=NX.it;if(x&&x.v!==v&&(own||x.d>0)){NX.it=null;NX.n++;return x}NX.it=null;return plNext(v,own?0:1)};
  /* เครื่องของเจ้าของได้ยินเพลงจริงแล้ว: บอกคลัง (นับ และเพิ่มเพลงที่คลังยังไม่มี) เพลงที่ไม่ได้เลือกจากหมวด รู้หมวดจากคำตอบ */
@@ -30824,7 +30824,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const find0=s=>{try{const c=QC.q[s];if(c&&Date.now()-c.t<QTTL&&c.i.length){SR.hitDev++;return Promise.resolve({items:c.i})}if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
    return shared(s).then(ids=>ids&&ids.length?lookup(ids).then(it=>{if(it&&it.length){SR.hitShared++;qPut(s,it);return {items:it}}return api(s)}):api(s)).catch(()=>({items:null,msg:MNET}))}catch(e){return Promise.resolve({items:null,msg:MFAIL})}};
  /* รอบ 323: ค้นในคลังของเกมก่อน (ไม่ใช้โควตา) ไม่พอเซิร์ฟเวอร์ค้นข้างนอกต่อแล้วเก็บเข้าคลัง เซิร์ฟเวอร์ยังไม่มีคลังหรือค้นข้างนอกไม่ได้ จึงใช้ทางเดิมของเครื่องนี้ (find0) far = ขอผลจากข้างนอกเลย */
- const fromL=x=>({v:x.v,t:x.t,ch:x.c,s:x.s,d:x.d});
+ const fromL=x=>({v:x.v,ch:x.c,t:x.t});
  const find=(s,far)=>{const C=LIB();if(!C)return find0(s);return C.find(s,far).then(o=>{if(o&&o.items){const it=o.items.filter(x=>x.s==='y').map(fromL);if(it.length)return {items:it,more:o.more}}return o&&(o.w==='net'||o.w==='err'||o.w==='old')?find0(s):{items:null,msg:(o&&o.msg)||'ไม่พบเพลง'}},()=>find0(s))};
  const hits=()=>{const now=Date.now();if(SR.hits&&now-SR.hitsT<HTTL)return Promise.resolve({items:SR.hits});if(!keyOf())return Promise.resolve({items:null,msg:MFAIL});
    return getJ(YT3+'videos?part=snippet,status&chart=mostPopular&videoCategoryId=10&regionCode=TH&maxResults=30&fields='+FLD+'&key='+encodeURIComponent(keyOf()),9000).then(o=>{if(o.ok&&o.j&&Array.isArray(o.j.items)){const it=o.j.items.map(mapV).filter(Boolean).slice(0,30);if(it.length){SR.hits=it;SR.hitsT=Date.now()}return {items:it}}return {items:null,msg:o.st?'โหลดเพลงฮิตไม่ได้ตอนนี้':'โหลดเพลงฮิตไม่ได้ ตรวจอินเทอร์เน็ต'}})};
@@ -30834,7 +30834,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- เมนู (ปุ่มเดียว เมนูเดียว) ---------- */
  const pick=x=>{if(!x)return;shut();if(x.far){const f=x.far;tell('กำลังค้น',1);const id=++SR.seq;find(f,1).then(o=>{try{if(id!==SR.seq||!playing()||!own1())return;if(!o||!o.items||!o.items.length){tell((o&&o.msg)||'ไม่พบเพลง',1);return}resM('ผลค้น '+cut(clean(f),32),o.items)}catch(e){bad('แสดงผลค้นข้างนอก',e)}});return}if(ownStart(x.v,x.tt)){if(x.g!==undefined){NX.ask=0;nxSrc(x.g)}tell('กำลังเปิด '+cut(x.tt||'เพลง',48),1)}};
  /* รอบ 323: คลังเพลง เลือกหมวด แล้วเลือกเพลง หรือเล่นเลยแล้วต่อไปเรื่อยๆ */
- const libO=()=>({skip:['hit','tt'],can:own1,back:()=>openM(),pick:(x,g)=>pick({v:x.v,tt:x.t,g}),go:(g,name)=>{const C=LIB();if(!C)return;C.next(g,1).then(x=>{try{if(!playing()||!own1())return;if(!x||x.s!=='y'){tell('หมวดนี้ยังว่าง',1);return}pick({v:x.v,tt:x.t,g})}catch(e){bad('เล่นจากคลัง',e)}})}});
+ const libO=()=>({skip:['hit','tt'],can:own1,back:()=>openM(),pick:(x,g)=>pick({v:x.v,g,tt:x.t}),go:(g,name)=>{const C=LIB();if(!C)return;C.next(g,1).then(x=>{try{if(!playing()||!own1())return;if(!x||x.s!=='y'){tell('หมวดนี้ยังว่าง',1);return}pick({v:x.v,g,tt:x.t})}catch(e){bad('เล่นจากคลัง',e)}})}});
  const doLib=()=>{const C=LIB();if(C)C.openCats(libO());else tell('คลังเพลงยังไม่เปิด',1)};
  const nxTxt=()=>CFG.nx?'เล่นต่อเอง เปิดอยู่':'เล่นต่อเอง ปิดอยู่';
  const nxTog=x=>{CFG.nx=CFG.nx?0:1;cfgSave();if(!CFG.nx&&OW.pend&&OW.pend.auto===2)OW.pend=null;if(x)x.t=nxTxt();tell(nxTxt(),1)};
@@ -30872,7 +30872,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(!DEV.ios&&MW.inMw===true&&(CFG.xo||(RX.w&&RX.w.out)))it.push({t:xoTxt(),a:'xo'});/* รอบ 269: ขึ้นเฉพาะตอนเกี่ยวข้อง (กำลังได้ยินเพลงของรถข้างนอก หรือปิดไว้) เมนูปกติจึงยาวเท่าเดิม */
    if(DEV.ios)it.push({t:MIOS,a:'st'});else{it.push({t:'เบาลง',a:'v-'});it.push({t:'ดังขึ้น',a:'v+'})}if(LIB()&&RX.cur&&RX.w&&!RX.w.out)it.push({t:'แจ้งว่าเพลงนี้ไม่เหมาะ',a:'rep'});menu('เพลงในรถ',it,{mw:'rdsong',ent:mEnt});return true}catch(e){bad('เมนูเพลงในรถ',e);return false}};
  /* รอบ 323: เพลงในคลังมาจากผู้เล่นด้วย ทุกคนในรถแจ้งได้ เซิร์ฟเวอร์เป็นคนตัดสินว่าเอาออกหรือไม่ */
- const doRep=()=>{const C=LIB(),c=RX.cur;if(!C||!c){tell('ไม่มีเพลงเล่น',1);return}C.rep({s:'y',v:c.v}).then(r=>tell(r.w?C.why(r.w):r.x?'เอาออกจากคลังแล้ว':'แจ้งแล้ว ขอบคุณ',1),e=>bad('แจ้งเพลง',e))};
+ const doRep=()=>{const C=LIB(),c=RX.cur;if(!C||!c){tell('ไม่มีเพลงเล่น',1);return}C.rep({s:'y',v:c.v}).then(r=>tell(r.w?C.msgOf(r.w):r.x?'เอาออกจากคลังแล้ว':'แจ้งแล้ว ขอบคุณ',1),e=>bad('แจ้งเพลง',e))};
  /* ---------- ปุ่ม (คัดลอกแบบ kd padClk padOn ของ carSystem.js): ปุ่ม 9 ตอนนั่งในรถ ทั้งคนขับและผู้โดยสาร ---------- */
  const gestOn=e=>{try{if(e&&e.isTrusted===false)return;RX.gest=1;RX.gestT=Date.now();if(RX.kick&&RX.cur&&RX.p&&RX.rdy){const s=pst();if(s===-1||s===5){RX.kick=0;R.kickN++;RX.cur=null}else RX.kick=0}}catch(x){}};
  const kd=e=>{try{gestOn(e);if(e.code!=='Digit9'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(!playing())return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if(halted()||!(seat()||pedOn()))return;
@@ -31035,7 +31035,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    คัดลอกจากของเดิม (กฎเหล็กข้อ 10): ตัวเรียกเซิร์ฟเวอร์จากระบบเพื่อน (T3 call ของ sect-npc-system.js ส่วน 002410) ตัวทำความสะอาดและตัดชื่อ clean cut nm ของ radioSystem.js ===== */
 try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const LSK='ipo_clip323',PG=20,NEAR=4,KEEP=200,CTTL=600000,KRE=/^(?:y[A-Za-z0-9_-]{11}|t\d{15,22})$/,GRE=/^[a-z0-9]{2,5}$/;
- const R={err:0,call:0,nx:0,out:0,add:0,hd:0,bad:0,open:0,why:'',badL:0};
+ const R={err:0,call:0,nx:0,out:0,add:0,hd:0,bad:0,open:0,w9:'',badL:0};
  const bad=(w,e)=>{R.err++;MW.er('clip',w,e)};
  const tell=(t,f)=>{try{return MW.tell(t,f)}catch(e){return false}};
  const RD=()=>MW.sys.radio||null;
@@ -31049,7 +31049,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const call=async(m,ms)=>{const n=T3();R.call++;if(!n)return{w:'off'};try{const r=await n.thaiClip(m,ms);if(!r||typeof r!=='object')return{w:'err'};if(r.ok===1)SV.ok=1;return r}catch(e){const c=String(e&&(e.code||''))+' '+String(e&&e.message||'');if(/invalid_op/.test(c)){SV.old=Date.now();SV.ok=0;return{w:'old'}}return{w:/offline/.test(c)?'off':/timeout/.test(c)?'net':'err'}}};
  const WHY={off:'ยังไม่ได้ต่อเซิร์ฟเวอร์',old:'คลังเพลงยังไม่เปิด',net:'ค้นข้างนอกไม่ได้ตอนนี้',err:'คลังเพลงขัดข้อง ลองใหม่',slow:'กดถี่ไป รอสักครู่',quota:'วันนี้ค้นข้างนอกครบแล้ว',mine:'วันนี้คุณค้นข้างนอกครบแล้ว',q:'พิมพ์อย่างน้อย 2 ตัวอักษร',
   gone:'คลิปนี้ไม่มีแล้ว',noembed:'คลิปนี้เจ้าของไม่ให้เปิดนอก YouTube',age:'คลิปนี้จำกัดอายุ',region:'คลิปนี้เปิดในไทยไม่ได้',live:'คลิปนี้กำลังถ่ายทอดสด',no:'คลิปนี้ไม่เหมาะกับเกม',full:'คลังเต็ม',bad:'ลิงก์ไม่ถูก',cat:'หมวดนี้ยังว่าง',none:'หมวดนี้ยังว่าง',auth:'ยังไม่ได้เข้าสู่ระบบ',who:'ไม่มีคลิปนี้ในคลัง'};
- const why=w=>WHY[w]||WHY.err;
+ const msgOf=w=>WHY[w]||WHY.err;
  const clean=t=>{const r=RD();return r&&r.clean?r.clean(t):String(t==null?'':t).replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,90)};
  const cut=(t,n)=>{const r=RD();return r&&r.cut?r.cut(t,n):String(t).slice(0,n)};
  const nm=t=>{const r=RD();return r&&r.nm?r.nm(t):t};
@@ -31058,7 +31058,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const row=a=>{try{if(!Array.isArray(a)||typeof a[0]!=='string'||!KRE.test(a[0])||typeof a[1]!=='string'){R.badL++;return null}const t=clean(a[1]);return t?{s:a[0][0],v:a[0].slice(1),t,c:clean(a[2]).slice(0,40),d:Number.isInteger(a[3])&&a[3]>0?a[3]:0}:null}catch(e){return null}};
  /* ---------- หมวดและตำแหน่งที่ฟังค้างไว้ ---------- */
  const CT={L:null,t:0,n:0};
- const cats=async()=>{if(CT.L&&Date.now()-CT.t<CTTL)return CT.L;const r=await call({a:'cats'});if(r.w){R.why=r.w;return CT.L||[]}CT.L=(Array.isArray(r.L)?r.L:[]).filter(c=>Array.isArray(c)&&GRE.test(String(c[0]))&&typeof c[1]==='string'&&Number.isInteger(c[2])&&c[2]>0).map(c=>({k:c[0],t:clean(c[1]).slice(0,30),n:c[2]}));CT.t=Date.now();CT.n=Number.isInteger(r.n)?r.n:0;return CT.L};
+ const cats=async()=>{if(CT.L&&Date.now()-CT.t<CTTL)return CT.L;const r=await call({a:'cats'});if(r.w){R.w9=r.w;return CT.L||[]}CT.L=(Array.isArray(r.L)?r.L:[]).filter(c=>Array.isArray(c)&&GRE.test(String(c[0]))&&typeof c[1]==='string'&&Number.isInteger(c[2])&&c[2]>0).map(c=>({k:c[0],t:clean(c[1]).slice(0,30),n:c[2]}));CT.t=Date.now();CT.n=Number.isInteger(r.n)?r.n:0;return CT.L};
  /* POS ตำแหน่งที่ฟังถึงของแต่ละหมวด [ลำดับสุ่ม, นับจากท้ายหมวด] คลิปใหม่เข้าหน้าหมวดเสมอ เลขนี้จึงชี้คลิปเดิมตลอด  FS รายการที่โหลดแล้ว แถวละ {it คลิป i ตำแหน่ง sd ลำดับสุ่มของรอบนั้น} at แถวที่ฟังอยู่ nx ตำแหน่งที่จะขอต่อ (-1 = หน้าสุด) seen รหัสที่ฟังแล้วในรอบนี้ */
  const POS={},FS={};
  const posOk=p=>Array.isArray(p)&&p.length===2&&Number.isInteger(p[0])&&p[0]>0&&p[0]<4294967296&&Number.isInteger(p[1])&&p[1]>=0&&p[1]<1e6;
@@ -31072,14 +31072,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(r.L.length){f.L=f.L.concat(r.L);const c=f.L.length-KEEP;if(c>0&&f.at>=c){f.L=f.L.slice(c);f.at-=c}return ''}if(!r.tot)return 'none'}return 'none'})().catch(e=>{bad('ขอคลิปเพิ่ม',e);return 'err'}).finally(()=>{if(f.busy===p)f.busy=null});return p};
  const at=(g,f)=>{const x=f.L[f.at];if(!x)return null;if(f.ss!==x.sd){f.ss=x.sd;f.seen.clear()}f.seen.add(kOf(x.it));POS[g]=[x.sd,x.i];posSave();if(f.at+3>=f.L.length)fill(g);return x.it};
  const next=async(g,dir)=>{try{g=String(g||'');if(!GRE.test(g))return null;const f=F(g);R.nx++;if(dir===-1){if(f.at<=0)return null;f.at--;return at(g,f)}
-   for(let n=0;n<KEEP;n++){for(let k=0;k<3&&f.at+1>=f.L.length;k++){const w=await fill(g);if(w){R.why=w;return null}}if(f.at+1>=f.L.length)return null;f.at++;const x=f.L[f.at];if(x.sd===f.ss&&f.seen.has(kOf(x.it)))continue;/* อันดับถูกจัดใหม่ระหว่างฟัง คลิปที่ฟังแล้วในรอบนี้ข้าม */return at(g,f)}return null}catch(e){bad('คลิปถัดไป',e);return null}};
+   for(let n=0;n<KEEP;n++){for(let k=0;k<3&&f.at+1>=f.L.length;k++){const w=await fill(g);if(w){R.w9=w;return null}}if(f.at+1>=f.L.length)return null;f.at++;const x=f.L[f.at];if(x.sd===f.ss&&f.seen.has(kOf(x.it)))continue;/* อันดับถูกจัดใหม่ระหว่างฟัง คลิปที่ฟังแล้วในรอบนี้ข้าม */return at(g,f)}return null}catch(e){bad('คลิปถัดไป',e);return null}};
  /* 20 คลิปต่อจากที่ฟังค้างไว้ ใช้ทำรายการให้เลือก (af = แถวสุดท้ายที่แสดงแล้ว) ขอตรงจากเซิร์ฟเวอร์ ไม่แตะคิวที่กำลังเล่น ลำดับเดียวกับที่จะเล่นต่อ */
- const page=async(g,af)=>{const f=F(g),c=af||(f.at>=0?f.L[f.at]:null),y=f.L[f.at+1];let sd=f.sd,p=f.nx;if(c&&c.i>0){sd=c.sd;p=c.i-1}else if(y){sd=y.sd;p=y.i}for(let k=0;k<2;k++){const r=await ask1(g,sd,p);if(r.w){R.why=r.w;return []}if(r.L.length||!r.tot){if(!r.tot)R.why='none';return r.L}sd=seed();p=-1}return []};
+ const page=async(g,af)=>{const f=F(g),c=af||(f.at>=0?f.L[f.at]:null),y=f.L[f.at+1];let sd=f.sd,p=f.nx;if(c&&c.i>0){sd=c.sd;p=c.i-1}else if(y){sd=y.sd;p=y.i}for(let k=0;k<2;k++){const r=await ask1(g,sd,p);if(r.w){R.w9=r.w;return []}if(r.L.length||!r.tot){if(!r.tot)R.w9='none';return r.L}sd=seed();p=-1}return []};
  const jump=(g,x)=>{const f=F(g);f.gen++;f.busy=null;f.L=[x];f.at=0;if(x.i>0){f.sd=x.sd;f.nx=x.i-1}else{f.sd=seed();f.nx=-1}at(g,f)};
  /* ---------- ค้น เพิ่ม และแจ้ง ---------- */
- const find=async(q,far)=>{try{const s=clean(q).slice(0,80);if(!s)return{items:null,msg:'ยกเลิก'};let A=[],fz=0;if(!far){const a=await call({a:'find',q:s});if(a.w)return{items:null,msg:why(a.w),w:a.w};A=(a.L||[]).map(row).filter(Boolean);fz=a.fz?1:0;if((A.length>=NEAR||(A.length&&a.ex===1))&&!fz)return{items:A,msg:'',more:1}}
-   const o=await call({a:'out',q:s});if(o.w)return A.length?{items:A,msg:'',w:o.w,more:0}:{items:null,msg:(far||/^(slow|q|auth|off|old|err)$/.test(o.w)?'':'ไม่พบในคลัง ')+why(o.w),w:o.w};R.out++;const B=(o.L||[]).map(row).filter(Boolean),S=new Set(),L=(A.length&&!fz&&!far?A.concat(B):B.concat(A)).filter(x=>{const k=kOf(x);if(S.has(k))return false;S.add(k);return true});return{items:L.length?L:null,msg:L.length?'':'ไม่พบเพลง',more:0}}catch(e){bad('ค้นคลัง',e);return{items:null,msg:WHY.err,w:'err'}}};
- const add=async(s,v,c)=>{const k=String(s)+v;if(!KRE.test(k))return{w:'bad',msg:why('bad')};const m={a:'add',k};if(s==='t')m.c=String(c||'').replace(/^@/,'').slice(0,24);const r=await call(m);R.add++;if(r.w)return{w:r.w,msg:why(r.w)};return{ok:1,item:row(r.r),nu:r.nu?1:0}};
+ const find=async(q,far)=>{try{const s=clean(q).slice(0,80);if(!s)return{items:null,msg:'ยกเลิก'};let A=[],fz=0;if(!far){const a=await call({a:'find',q:s});if(a.w)return{items:null,msg:msgOf(a.w),w:a.w};A=(a.L||[]).map(row).filter(Boolean);fz=a.fz?1:0;if((A.length>=NEAR||(A.length&&a.ex===1))&&!fz)return{items:A,msg:'',more:1}}
+   const o=await call({a:'out',q:s});if(o.w)return A.length?{items:A,msg:'',w:o.w,more:0}:{items:null,msg:(far||/^(slow|q|auth|off|old|err)$/.test(o.w)?'':'ไม่พบในคลัง ')+msgOf(o.w),w:o.w};R.out++;const B=(o.L||[]).map(row).filter(Boolean),S=new Set(),L=(A.length&&!fz&&!far?A.concat(B):B.concat(A)).filter(x=>{const k=kOf(x);if(S.has(k))return false;S.add(k);return true});return{items:L.length?L:null,msg:L.length?'':'ไม่พบเพลง',more:0}}catch(e){bad('ค้นคลัง',e);return{items:null,msg:WHY.err,w:'err'}}};
+ const add=async(s,v,c)=>{const k=String(s)+v;if(!KRE.test(k))return{w:'bad',msg:msgOf('bad')};const m={a:'add',k};if(s==='t')m.c=String(c||'').replace(/^@/,'').slice(0,24);const r=await call(m);R.add++;if(r.w)return{w:r.w,msg:msgOf(r.w)};return{ok:1,item:row(r.r),nu:r.nu?1:0}};
  /* เครื่องเจ้าของรถได้ยินคลิปนี้จริงแล้ว: นับครั้งที่เปิด คลังยังไม่รู้จักก็เพิ่มให้ ทุกคนจะเจอเหมือนกัน คืนหมวดของคลิป (เล่นแนวเดียวกันต่อ) หรือข้อความว่าง */
  const heard=async x=>{try{if(!x||!KRE.test(String(x.s)+x.v)||!on())return '';R.hd++;const k=kOf(x);let r=await call({a:'play',k});if(r.w==='who'){const a=await add(x.s,x.v,x.c);if(!a.ok)return '';r=await call({a:'play',k})}return typeof r.g==='string'&&GRE.test(r.g)?r.g:''}catch(e){return ''}};
  const badI=x=>{try{if(!x||!KRE.test(String(x.s)+x.v)||!on())return;R.bad++;call({a:'bad',k:kOf(x)}).catch(()=>{})}catch(e){}};
@@ -31090,9 +31090,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const SQ={n:0};
  const wait=async(p,o)=>{const id=++SQ.n,t=setTimeout(()=>{if(id===SQ.n&&playing())tell('กำลังโหลด',1)},700);let r;try{r=await p}finally{clearTimeout(t)}return id===SQ.n&&playing()&&(!o||typeof o.can!=='function'||o.can())?[r]:null};
  const lab=x=>{let t=nm(cut(x.t,64));if(x.c&&!/ - |TikTok ของ/.test(x.t)&&x.t.length+x.c.length<56)t+=' ช่อง '+cut(x.c,18);if(x.d>=1200)t+=' ยาว '+Math.round(x.d/60)+' นาที';return cut(t,80)};
- const openCats=(o,at)=>{o=o||{};R.open++;shut();wait(cats(),o).then(w=>{try{if(!w)return;const L=(w[0]||[]).filter(c=>!(o.skip&&o.skip.indexOf(c.k)>=0)&&!(o.only&&o.only.indexOf(c.k)<0));if(!L.length){tell(why(R.why||'none'),1);return}
+ const openCats=(o,at)=>{o=o||{};R.open++;shut();wait(cats(),o).then(w=>{try{if(!w)return;const L=(w[0]||[]).filter(c=>!(o.skip&&o.skip.indexOf(c.k)>=0)&&!(o.only&&o.only.indexOf(c.k)<0));if(!L.length){tell(msgOf(R.w9||'none'),1);return}
    menu(o.title||'คลังเพลง',L.map(c=>({t:c.t+' '+big(c.n)+' '+(UNIT[c.k]||'เพลง'),g:c.k,n:c.t})),{mw:'cliplib',i:Math.max(0,L.findIndex(c=>c.k===at)),back:typeof o.back==='function'?o.back:undefined,backT:'กลับ',ent:x=>{if(x&&x.g)openCat(o,x.g,x.n)}})}catch(e){bad('เปิดหมวดของคลัง',e)}}).catch(e=>bad('เปิดคลัง',e))};
- const openCat=(o,g,name,af)=>{shut();wait(page(g,af),o).then(w=>{try{if(!w)return;const L=w[0]||[];if(!L.length){tell(why(R.why||'none'),1);return}
+ const openCat=(o,g,name,af)=>{shut();wait(page(g,af),o).then(w=>{try{if(!w)return;const L=w[0]||[];if(!L.length){tell(msgOf(R.w9||'none'),1);return}
    const it=[{t:'เล่นเลย แล้วเล่นต่อไปเรื่อยๆ',a:'go'}].concat(L.map(x=>({t:lab(x.it),x}))).concat(L.length>=PG&&L[L.length-1].i>0?[{t:'ดูเพิ่ม',a:'more'}]:[]);
    menu(cut(name,40),it,{mw:'clipcat',i:af?1:0,back:()=>{if(o.one&&typeof o.back==='function')o.back();else openCats(o,g)},backT:'กลับ',ent:x=>{if(!x)return;if(x.a==='more'){openCat(o,g,name,L[L.length-1]);return}if(x.a==='go'){shut();if(typeof o.go==='function')o.go(g,name);return}if(x.x){shut();jump(g,x.x);if(typeof o.pick==='function')o.pick(x.x.it,g,name)}}})}catch(e){bad('เปิดรายการของหมวด',e)}}).catch(e=>bad('เปิดหมวด',e))};
  /* ---------- ตัวตรวจตอนเริ่ม ตัวกัน และตัวซ่อม ---------- */
@@ -31101,7 +31101,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const fsOk=()=>{for(const g in FS){const f=FS[g];if(!f||!Array.isArray(f.L)||!Number.isInteger(f.at)||f.at<-1||f.at>=f.L.length&&f.at!==-1||f.L.length>KEEP+PG||!Number.isInteger(f.nx)||f.nx<-1||!(f.sd>0)||!(f.seen instanceof Set))return false;if(f.L.length){const x=f.L[Math.max(0,f.at)];if(!itOk(x.it)||!(x.sd>0)||!Number.isInteger(x.i))return false}}return true};
  /* ถามเซิร์ฟเวอร์ครั้งแรกตอนเข้าโลกปัจจุบัน (ราว 700 ไบต์) เมนูเพลงในรถจึงรู้ก่อนเปิดว่ามีคลังหรือไม่ */
  const tick=now=>{if(!SV.ok&&now-SV.t>30000&&MW.inMw===true&&upOk()){SV.t=now;cats()}};
- MW.reg('clip',{R,SV,CT,FS,POS,T3,on,upOk,call,WHY,why,row,itOk,kOf,cats,next,page,jump,fill,ask1,F,find,add,heard,bad:badI,rep,openCats,openCat,lab,big,posOk,posLoad,posSave,fsOk,selfT,NEAR,PG,
+ MW.reg('clip',{R,SV,CT,FS,POS,T3,on,upOk,call,WHY,msgOf,row,itOk,kOf,cats,next,page,jump,fill,ask1,F,find,add,heard,bad:badI,rep,openCats,openCat,lab,big,posOk,posLoad,posSave,fsOk,selfT,NEAR,PG,
   tick,init:()=>{posLoad()},start:()=>{},leave:()=>{},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คลังเพลง: '+w))}catch(e){is.push('โลกปัจจุบัน คลังเพลง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'clip'},o||{}));
