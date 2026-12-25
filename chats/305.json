@@ -4,6 +4,9 @@
  "state": "on",
  "files": [
   "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/report-live.sh",
   "server/rules/power-book-rules.js",
   "server/rules/realm-tables.json",
   "server/src/money.js",
@@ -21,12 +24,9 @@
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r279/t_board279.js",
   "tools/tests-r209/r305/t_pow305.js",
-  "tools/worldclass.js",
-  "FILE_MAP.md",
-  "server/README.md",
-  "server/deploy/report-live.sh"
+  "tools/worldclass.js"
  ],
- "t": 1798158029643,
+ "t": 1798158224526,
  "branch": "round305",
- "sha": "101b1d7a4fdb"
+ "sha": "780943901fa1"
 }
