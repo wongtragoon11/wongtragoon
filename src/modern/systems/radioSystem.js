@@ -35,7 +35,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 322: เลื่อนคลิปถี่ได้ คนในรถต้องตามทัน กฎฐานข้อมูลรับแถวใหม่เมื่อห่างจากแถวก่อนเกิน 1 วินาที จึงรอ ACKGAP หลังเซิร์ฟเวอร์ตอบแถวก่อน (เดิมเว้น 2.5 วินาที งบ 30 แถวต่อ 10 นาที) */
  const GAP=1200,ACKGAP=1100,BUD=240,HB=10*60000,STALE=25*60000,LOADLAT=1,DRIFT=3,SEEKGAP=8000,BOXW=200,BOXH=200,QTTL=7*86400000,STTL=30*86400000,HTTL=3600000,QMAX=30;
  /* รอบ 269: ROUT ระยะได้ยินนอกรถ (ก้าว) RHOLD ขอบค้าง OUTK ความดังข้างรถเทียบกับในรถ NSMAX จำนวนรถที่ฟังแถวพร้อมกัน NPOOL เพดานตัวฟัง (รวมที่รอเลิก) NLING เวลารอเลิกฟัง NDEB รถต้องอยู่ในระยะนานเท่านี้ก่อนเริ่มฟังหรือเริ่มเพลงใหม่ NSBUD NLBUD งบเริ่มฟังและงบโหลดเพลงต่อนาที */
- const ROUT=40,RHOLD=46,OUTK=.5,NSMAX=3,NPOOL=5,NLING=20000,NDEB=1200,NSBUD=12,NLBUD=12,GHOLD=1e-4;
+ const ROUT=40,RHOLD=46,OUTK=.5,NSMAX=3,NPOOL=5,NLING=20000,NDEB=1200,NSBUD=12,NLBUD=12,SETS=3,GHOLD=1e-4;/* รอบ 322: SETS คนข้างรถเริ่มโหลดเพลงใหม่เมื่อเพลงนั้นเล่นไปแล้ว 3 วินาที คนขับที่กำลังเลื่อนหาคลิปจึงไม่ทำให้คนข้างรถเสียเน็ตตาม (วัดจริง คลิปหนึ่ง 3 ถึง 10 MB) */
  const BOXLAB='เครื่องเล่นเพลงในรถ จาก YouTube',YTAPI='https://www.youtube.com/iframe_api',YT3='https://www.googleapis.com/youtube/v3/',OEM='https://www.youtube.com/oembed';
  const MQUOTA='วันนี้ค้นเพลงใหม่ครบแล้ว ใช้เพลงฮิตตอนนี้หรือวางลิงก์แทน',MFAIL='ค้นไม่ได้ตอนนี้ ใช้วางลิงก์ YouTube แทน',MNET='ค้นไม่ได้ ตรวจอินเทอร์เน็ต';
  /* iPhone และ iPad: เบราว์เซอร์ไม่ให้หน้าเว็บปรับความดังของเสียง ตั้งค่าแล้วไม่มีผล (ที่มา: ตารางความเข้ากันได้ของ HTMLMediaElement.volume ใน MDN และเอกสาร Safari ของ Apple)
@@ -232,7 +232,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    NR.L.forEach(a=>{if(st&&!st.own&&a.u===st.u)return;const r=nrec(a.u);if(!r||r.e!==a.e||sNow()-r.t>STALE)return;add(a,r,0)});
    if(!L.length){NR.cur='';return null}
    L.sort((p,q)=>q.g-p.g);let b=L[0];const c0=L.find(x=>x.a.u===NR.cur);if(c0&&c0!==b&&b.g<c0.g*1.5)b=c0;
-   if(!b.cur){if(!b.own&&now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<NDEB)return null;NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
+   if(!b.cur){if(!b.own&&(now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<NDEB||(b.lv.pos>=0&&b.lv.pos<SETS)))return null;NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
    if(NR.cur!==b.a.u){NR.cur=b.a.u;NR.pickN++}const w=b.lv;w.g=Math.min(OUTK,b.g);w.out=1;w.src=b.a.u;w.n=b.a.n;return w}catch(e){NR.err++;bad('เพลงของรถรอบตัว',e);return null}};
  const want=now=>{now=now||Date.now();const st=seat();RX.seat=st;scan(now);const w=st?inWant(st):null;if(w){w.g=1;w.out=0;NR.cur='';return w}return outWant(st,now)};
  /* ---------- ตัวเล่น YouTube ---------- */
@@ -559,7 +559,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const carSong=()=>{try{return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3||((RX.st===0||RX.st===-1)&&Date.now()-RX.stT<6000))&&Date.now()-R.tickT<3000)}catch(e){return false}};/* รอบ 270: ช่วงต่อระหว่างเพลง (จบแล้ว หรือยังไม่เริ่ม ไม่เกิน 6 วินาที และยังมีเพลงที่ควรเล่น) ดนตรีประกอบของเกมยังไม่กลับมา จะได้ไม่โผล่คั่นทุกเพลง */
  MW.reg('radio',{R,CFG,RX,OW,OWNS,RIDE,PB,SR,QC,CH,SCH,seat,want,live,enc,dec,kOf,vidOf,clean,unent,nq,qKey,cfgOk,cfgFix,cfgLoad,cfgSave,histAdd,ownStart,ownStop,ownCommit,openM,find,hits,keyOf,keyOk,volStep,lpTog,offTog,plKill,hardStop,carSong,ctx,bind,cut,nm,DEV,isIos,padOk,padFix,selfT,ALLT,H268,NB268,TT268,GD268,GL268,nPut268,newsOk268,gOpen268,gPut268,
   /* รอบ 269 */LANDGAP,LANDMAX,ANCWIN,isSong,landTry,anchor,loopGo,NR,ROUT,RHOLD,OUTK,NSMAX,NPOOL,outOk,spG,scan,nearTick,nearOff,nrec,inWant,outWant,cabK,outW,ped9,setSong,songT,volNow,stepVol,stepOn,stepOk,xoTog,xoTxt,outRow,pedOn,pedM,ctxOut,H269,TT269,NB269,GD269,GL269,nPut269,newsOk269,gOpen269,gPut269,
-  /* รอบ 322 */vOk,kdOf,okS,KP,TK,plUse,plDrop,kBox,idleQ,openY,errTx,GAP,ACKGAP,BUD,NLBUD,
+  /* รอบ 322 */vOk,kdOf,okS,KP,TK,plUse,plDrop,kBox,idleQ,openY,errTx,GAP,ACKGAP,BUD,NLBUD,SETS,
   /* รอบ 323 */NX,NXOUT,NXIDLE,MNXI,LIB,nxOn,nxPrep,nxSrc,nxTake,nxHeard,nxTog,nxTxt,find0,doLib,doRep,libO,pick,
   /* รอบ 270 */PL,plList,plOn,plNext,plGo,lpRow,histDur,HMAX,ADVGAP,H270,TT270,NB270,GD270,GL270,nPut270,newsOk270,gOpen270,gPut270,
   init:()=>{cfgLoad();qLoad();bind();setSong();gPut268();gPut269();gPut270();stepOn();try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},
