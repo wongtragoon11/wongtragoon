@@ -23,8 +23,12 @@ class Names {
     this.R = new Map(); this.N = new Map(); this.bad = new Map(); this.sv = new Map(); this.q = []; const st = this.srv.store, G = st.get([REG]) || {}, O = this.o;
     this.S = new Stage({ now: O.now, log: O.log, nm: 'ผู้ตัดสินชื่อ', key: 'names', file: O.file, want: O.want, day: O.day, need: O.need, get: () => (G._ && typeof G._ === 'object' ? G._ : null), put: v => this.adm([{ p: [REG, '_'], v }]) });
     for (const u of Object.keys(G)) if (u[0] !== '_') this.back(u, G[u]); // แถวที่ขึ้นต้นด้วยขีดล่างคือที่จำของตัวขึ้นขั้น ไม่ใช่บัญชี
-    if (!this.S.t0) { // เปิดครั้งแรก: ทุกบัญชีที่มีอยู่แล้วได้ชื่อเดิม ป้ายผู้เล่นอ่านได้ทันที ที่เหลืออ่านจากเซฟทีละน้อยไม่ให้เกมสะดุด
-      const P = st.get(['pcard']) || {}, W = []; for (const u of Object.keys(P)) if (!this.R.has(u) && P[u] && okName(P[u].n)) W.push({ p: [REG, u], v: this.row(this.keep(u, P[u].n, 0)) }); if (W.length) this.adm(W); this.q = st.keys(['saves']).filter(u => !this.R.has(u)); if (!this.q.length) this.S.first(); }
+    this.raw = !this.S.t0;
+  }
+  // เปิดครั้งแรกของเครื่อง: ทุกบัญชีที่มีอยู่แล้วได้ชื่อเดิม ป้ายผู้เล่นอ่านได้ทันที ที่เหลืออ่านจากเซฟทีละน้อยไม่ให้เกมสะดุด
+  // ทำเมื่อมีคนใช้งานจริงหรือครบ 1 นาที ไม่ทำตอนเปิดโปรแกรม เพราะเครื่องมือย้ายเซิร์ฟเวอร์เปิดโปรแกรมมาลองแล้วเทียบว่าไฟล์ฐานข้อมูลไม่เปลี่ยนแม้ไบต์เดียว (B316-08)
+  boot() {
+    this.raw = false; const st = this.srv.store, P = st.get(['pcard']) || {}, W = []; for (const u of Object.keys(P)) if (!this.R.has(u) && P[u] && okName(P[u].n)) W.push({ p: [REG, u], v: this.row(this.keep(u, P[u].n, 0)) }); if (W.length) this.adm(W); this.q = st.keys(['saves']).filter(u => !this.R.has(u)); if (!this.q.length) this.S.first(); else if (this.iv) this.drip();
   }
   back(u, v) { if (!v || typeof v.n !== 'string' || !v.n.trim() || !(v.k > 1 || okName(v.n))) return false; const r = this.keep(u, v.n, v.k > 1 ? v.k : 0); if (v.s === 1) r.s = 1; return true; }
   row(r) { const v = { n: r.n, t: this.o.now() }; if (r.k) v.k = r.k; if (r.s) v.s = 1; return v; }
@@ -48,7 +52,7 @@ class Names {
   // เรียกหลังกฎฐานข้อมูลรับแล้ว ก่อนเขียนจริง โหมด 2 เท่านั้นที่เปลี่ยนค่า
   pre(ops, auth) {
     const mode = this.off ? 0 : this.S.mode; if (!mode || !auth) return ops; try {
-      for (const op of ops) {
+      if (this.raw) this.boot(); for (const op of ops) {
         const A = AT[op.p[0]]; if (!A || op.v === null || op.v === undefined) continue; const L = op.p.length, whole = L === A[1]; if (!whole && !(L === A[1] + 1 && op.p[L - 1] === 'n')) continue; const raw = whole ? op.v.n : op.v; if (typeof raw !== 'string') continue;
         const u = op.p[0] === 'pm' ? String(op.p[A[0]]).replace(/_[0-4][0-9]$/, '') : op.p[A[0]]; if (u !== auth.uid) continue; const d = this.judge(u, raw); if (mode !== 2 || d === raw || d.slice(0, 20).trim() === raw) continue;
         this.cnt.put++; if (whole) op.v = Object.assign({}, op.v, { n: d }); else op.v = d;
@@ -56,10 +60,11 @@ class Names {
     } catch (e) { this.oops(e); } return ops;
   }
   // ถามก่อนใช้ยันต์เปลี่ยนชื่อ: ชื่อนี้ใช้ได้โดยไม่ต้องมีเลขต่อท้ายไหม (u = คนถาม ชื่อที่เป็นของตัวเองอยู่แล้วถือว่าว่าง)
-  free(n, u) { const nn = norm(n); return !!nn && !NONE.has(nn) && !reserved(nn) && !this.taken(nn, u); }
-  tick() { this.at = this.o.now(); if (this.q.length) return; this.S.tick(); for (const [u, a] of this.sv) if (this.at - a.t > 600000) this.sv.delete(u); if (this.bad.size) this.o.out([...this.bad].slice(-60)); }
+  free(n, u) { if (this.raw) this.boot(); const nn = norm(n); return !!nn && !NONE.has(nn) && !reserved(nn) && !this.taken(nn, u); }
+  tick() { this.at = this.o.now(); if (this.raw) this.boot(); if (this.q.length) return; this.S.tick(); for (const [u, a] of this.sv) if (this.at - a.t > 600000) this.sv.delete(u); if (this.bad.size) this.o.out([...this.bad].slice(-60)); }
   fill() { const now = this.o.now(); for (let i = 0; i < 5 && this.q.length; i++) { const u = this.q.shift(); if (this.R.has(u)) continue; const n = this.saveName(u, now); this.sv.delete(u); if (n) this.put(u, n, 1); } if (!this.q.length && !this.S.t0) this.S.first(); }
-  arm() { clearInterval(this.iv); clearInterval(this.fv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); if (this.q.length) { this.fv = setInterval(() => { try { this.fill(); if (!this.q.length) clearInterval(this.fv); } catch (e) { this.oops(e); } }, 250); this.fv.unref(); } }
+  arm() { clearInterval(this.iv); clearInterval(this.fv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); if (this.q.length) this.drip(); }
+  drip() { clearInterval(this.fv); this.fv = setInterval(() => { try { this.fill(); if (!this.q.length) clearInterval(this.fv); } catch (e) { this.oops(e); } }, 250); this.fv.unref(); }
   status() { return Object.assign({ on: this.off ? 0 : this.S.mode, n: this.R.size, wait: this.q.length, bad: this.bad.size, clean: this.S.hours(), day: this.S.days(), err: this.err }, this.cnt); }
   guards(G) {
     G.reg({ id: 'name_on', sys: 'ผู้ตัดสินชื่อ', n: 'ตัวเดินนาทีละครั้งยังเดินอยู่', chk: () => (this.o.now() - this.at > 5 * this.o.every + 5000 ? 'ตัวเดินหยุด' : ''), fix: () => { this.arm(); this.tick(); } });
