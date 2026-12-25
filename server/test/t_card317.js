@@ -37,7 +37,7 @@ const run = async () => {
   // ง สมุดนับผลเทียบ และตัวเลื่อนขั้นเอง
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tally317-')), file = path.join(dir, 'tally.json'), HR = 3600000, N = tally.WHO.hitin.need, AU = { fight: 1, hitin: 1 };
   // ผู้ตัดสินจำลอง มีช่องเดียวกับตัวจริงที่สมุดใช้ (want mode um tune tuneU)
-  const fj = () => ({ want: 1, mode: 1, um: 1, tune(m) { this.want = m; this.mode = m; }, tuneU(m) { this.um = m; } }), fake = () => ({ o: { now: () => clock }, S: { fight: fj(), hitin: fj(), card: { want: 1 } } });
+  const fj = () => ({ want: 1, mode: 1, um: 1, vm: 1, tune(m) { this.want = m; this.mode = m; }, tuneU(m) { this.um = m; }, tuneV(m) { this.vm = m; } }), fake = () => ({ o: { now: () => clock }, S: { fight: fj(), hitin: fj(), card: { want: 1 } } });
   const up = (o) => { const A = fake(), Q = tally.start(A, Object.assign({ file, auto: AU, every: 1e9 }, o || {})); return { A, Q, H: A.S.hitin, F: A.S.fight, s: () => Q.status(), eq: (n, who, k) => { for (let i = 0; i < n; i++) A.S.hitin.tap('hitin', 0, 'บัญชี' + (i % who), k || 'eq'); } }; };
   { const X = up({ file: null }), r = []; X.eq(N.n + 50, N.who); X.eq(N.must.shok, 1, 'shok'); tick(N.ms - 1000); X.Q.tick(); r.push(X.H.want); tick(2000); X.Q.tick(); r.push(X.H.want, X.F.want, X.H.um);
     const lack = (n, who, sh) => { const Y = up({ file: null }); Y.eq(n, who); if (sh) Y.eq(sh, 1, 'shok'); tick(N.ms + 1000); Y.Q.tick(); return Y.H.want; }; r.push(lack(N.n - 10, N.who, 5), lack(N.n + 50, N.who - 1, 5), lack(N.n + 50, N.who, 0));

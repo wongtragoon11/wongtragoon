@@ -133,7 +133,7 @@ function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'
 
 //#region [game 000420] setInterval() setInterval() setInterval(save)
 /* ===== ticks ===== */
-setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU())hpNames();/* รอบ 317: ขั้นเปลี่ยน เลขในชื่อยาเปลี่ยนตาม */
+setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU()||HPN317.s!==S.step)hpNames();/* รอบ 317 กับ 320: ขั้นเปลี่ยน เลขในชื่อยาและชื่อเกราะเปลี่ยนตาม */
  S.hp=Math.min(mhp(),S.hp+mhp()*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.015:.004));/* รอบ 294 น้ำทิพย์ฟื้นฟู: ฟื้นเท่าตอนนั่งสมาธิ */qiRegen();if(S.med)medAdd183(medBase()*(1+medZB183(z))*spd,'z');
  monVoices(z);/* เสียงอสูรตามระยะได้ยินของแต่ละชนิดและทิศรอบตัว (กฎเหล็กหมวด 2) */ND.forEach(n=>{if(n.dead&&now-n.dead>60000)n.dead=0});if(S.step>lastStep)sfx('levelup');lastStep=S.step;if(buff&&now>buff){buff=0;say('เกราะปราณสลายไป')}
  /* การเดิน การไล่ การโจมตี และการเกิดใหม่ของอสูร ย้ายไปที่ระบบ AI อสูร (MAI) ส่วนรอบที่ 5 ท้ายไฟล์ */

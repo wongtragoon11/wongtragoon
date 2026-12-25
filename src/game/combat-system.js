@@ -73,10 +73,23 @@ const TB={on:0,test:false,T:null,plan:null,i:-1,ph:'',t0:0,t1:0,x:0,y:0,from:-1,
 [24.043,135310,7797831,612406068318,97.5],
 [24.043,145612,8434880,828814957269,97.5],
 [24.043,145612,8434880,861701937118,97.5]];/*PW304-TABLE-END*/
+/* รอบ 320 (ส่วนที่ 2 ของรอบ 304 กฎเหล็กข้อ 36 ผู้บงการสั่ง 25 ธ.ค. 2569 06:31 กับ 06:54 ป้องกันให้อยู่หลักเดียวกับโจมตี): ค่าป้องกันในโค้ดทุกที่ (defn d.def ตาราง PWT304 สูตรกลาง พลังรวม POW123 บัตรผู้เล่น เซิร์ฟเวอร์) เป็นหน่วยเดิม ผลแพ้ชนะและพลังรวมจึงเท่าเดิม
+   เลขป้องกันที่ให้ผู้เล่นได้ยินทุกที่ต้องผ่าน dfN(ค่า, ขั้นของเจ้าของค่า) ห้ามพิมพ์ค่าดิบ (ชุด t_pw304 ค้นทั้งโค้ดให้)   dfU(ขั้น) = โจมตีอัปครบ หาร ป้องกันอัปครบ ของขั้นนั้น ไม่ลดเมื่อขั้นสูงขึ้น คนอัปครบจึงเห็นป้องกันราวเท่าโจมตี
+   ตารางสร้างด้วย node --no-warnings tools/power-tables.js พร้อมตารางข้างบน ห้ามแก้ด้วยมือ */
+/*DF320-TABLE-BEGIN*/const DFT320=[1.975,3.111,4.087,4.978,5.875,6.994,8.257,9.613,11.03,12.47,
+17.11,17.89,18.75,19.14,19.76,19.81,20.14,20.56,20.88,21.49,
+140,146.4,152.8,152.8,152.8,152.8,152.8,158.4,160.2,169,
+1013,1063,1118,1137,1137,1137,1140,1202,1202,1261,
+4862,5588,6423,7140,7140,7380,8482,9749,10500,12070,
+96550,111000,127500,146600,146600,146600,155800,179000,191200,219800];/*DF320-TABLE-END*/
+const dfU=st=>{const v=+DFT320[Math.max(0,Math.min(DFT320.length-1,Math.floor(st==null?+S.step:+st)||0))];return v>=1&&v<1e9?v:1};
 const hpU=st=>{const r=PWT304[Math.max(0,Math.min(PWT304.length-1,Math.floor(st==null?+S.step:+st)||0))],u=r?+r[0]:1;return u>0&&u<1e6?u:1};
 /* รอบ 313: อ่านเลขใหญ่แบบย่อ ต่ำกว่าหนึ่งล้านอ่านเต็ม (cm = ใส่จุลภาคคั่นหลัก) ตั้งแต่หนึ่งล้านเหลือสามหลักสำคัญ ปัดลง เช่น 35.2 พันล้าน 2.12 พันล้านล้าน */
 const NSU=['ล้าน','พันล้าน','ล้านล้าน','พันล้านล้าน','ล้านล้านล้าน','พันล้านล้านล้าน'],nShort=(v,cm)=>{v=Math.round(+v);if(!Number.isFinite(v))return '0';if(Math.abs(v)<1e6)return cm?v.toLocaleString('en-US'):String(v);const a=Math.abs(v);let i=0;while(i<NSU.length-1&&a>=Math.pow(10,9+3*i))i++;const q=a/Math.pow(10,6+3*i),p=q>=100?1:q>=10?10:100;return (v<0?'ลบ ':'')+Math.floor(q*p+1e-9)/p+' '+NSU[i]};
 const mhp0=()=>Math.round((R[S.step][1]+(typeof slSum==='function'?slSum('h'):0))*sectB('hp')),/* รอบ 164: + เลือดของวิญญาณที่ฝัง */mhp=()=>Math.round(mhp0()*hpU()),mqi=()=>Math.round(R[S.step][2]*sectB('qi')),atk=()=>Math.round((R[S.step][0]+gearAtk()+fdB('atk'))*sectB('atk')*palB(.08));
+const dfN=(v,st)=>nShort((+v||0)*dfU(st),1);/* รอบ 320: เลขป้องกันที่ให้ผู้เล่นได้ยิน */
+/* รอบ 320: หักเลือดของศิษย์ ผู้อาวุโส สัตว์อสูร h = เลือดในเซฟ (หน่วยก่อนคูณ) dm = ความเสียหายหน่วยที่อ่านให้ฟัง u = hpU ขั้นของเขา เหลือไม่ถึง 1 หน่วยที่อ่าน = 0 (ตาย) เก็บทศนิยมสามตำแหน่ง ขั้นต้นเลือดน้อย ปัดเต็มจะเพี้ยน */
+const hpCut=(h,dm,u)=>{const v=h*u-dm;return v>=1?Math.max(.001,Math.round(v/u*1000)/1000):0};
 /* เลือดตอนนี้ (hpN) และเลือดสูงสุด (hpX) แบบอ่านย่อ ใช้ในทุกข้อความที่บอกเลือดผู้เล่น */
 const hpN=()=>nShort(Math.floor(S.hp)),hpX=()=>nShort(mhp());
 /* เซฟก่อนรอบ 317 เก็บเลือดหน่วยเดิม คูณครั้งเดียวตอนโหลด S.hq = สำเนาของ S.hp ที่ตามกันเสมอ เซฟที่ hq ไม่เท่า hp หรือไม่มี hq คือเซฟที่เกมรุ่นเก่าเขียน (เปิดสองเครื่องคนละรุ่นก็ไม่คูณซ้ำและไม่ขาด) */
@@ -207,9 +220,9 @@ function tribAsk(T){
  conf(T.n+' ฟาดลงมา '+T.b+' สาย สายละราว '+Math.round(T.lo*100)+' ถึง '+Math.round(T.hi*100)+' เปอร์เซ็นต์ของเลือดสูงสุดถ้าไม่ป้องกัน สายท้ายแรงที่สุด '
   +'เมื่อยืนยัน มีเวลาเตรียมตัว 5 นาที ขยับหนีไม่ได้ และมีประกาศไปทั่วเกมว่าเจ้ารับทัณฑ์ที่ไหน '
   +'ทัณฑ์กินรัศมี '+T.r+' ก้าวรอบตัว ทุกคนในรัศมีนอกเขตปลอดภัยโดนสายฟ้าลูกหลง คนอ่อนกว่าอาจร่างระเบิดตาย อสูรทั่วไปในรัศมีตายหมด และยิ่งมีคนมุงทัณฑ์ยิ่งแรงขึ้นสูงสุด 60 เปอร์เซ็นต์ '
-  +'สายฟ้าฟาดต่อกันทุก '+Math.round(TR_GAP/1000)+' วินาที ไม่มีช่วงรวมพลัง ระหว่างรอสายถัดไปใช้วิชาโจมตีสู้สายฟ้าได้ ลดความแรงลงสูงสุด 60 เปอร์เซ็นต์ แต่อาวุธโจมตีต่ำกว่า '+T.gw+' จะแตกสลาย และเกราะป้องกันต่ำกว่า '+T.ga+' จะแตกหลังรับสายแรก '
+  +'สายฟ้าฟาดต่อกันทุก '+Math.round(TR_GAP/1000)+' วินาที ไม่มีช่วงรวมพลัง ระหว่างรอสายถัดไปใช้วิชาโจมตีสู้สายฟ้าได้ ลดความแรงลงสูงสุด 60 เปอร์เซ็นต์ แต่อาวุธโจมตีต่ำกว่า '+T.gw+' จะแตกสลาย และเกราะป้องกันต่ำกว่า '+dfN(T.ga)+' จะแตกหลังรับสายแรก '
   +(w?'ตอนนี้ถืออาวุธโจมตี '+eStat(S.wpn,'atk')+(eStat(S.wpn,'atk')<T.gw?' ไม่ถึงเกณฑ์':' ผ่านเกณฑ์'):'ตอนนี้ไม่ได้ถืออาวุธ สู้ได้ผลครึ่งเดียว')+' '
-  +(a?'สวมเกราะป้องกัน '+eStat(S.arm,'def')+(eStat(S.arm,'def')<T.ga?' ไม่ถึงเกณฑ์':' ผ่านเกณฑ์'):'ไม่ได้สวมเกราะ')+' '
+  +(a?'สวมเกราะป้องกัน '+dfN(eStat(S.arm,'def'))+(eStat(S.arm,'def')<T.ga?' ไม่ถึงเกณฑ์':' ผ่านเกณฑ์'):'ไม่ได้สวมเกราะ')+' '
   +'เตรียมเลือดเต็ม โอสถฟื้นเลือดหลายเม็ด และวิชาโล่ปราณ ถ้าล้มเหลวแต้มฝึกฝนหาย 80 เปอร์เซ็นต์และท้าซ้ำวันเดียวกันไม่ได้ ปิดเกมหนีตอนรับทัณฑ์ถือว่าล้มเหลว',()=>tribGo(T,false,from))}
 /* เริ่มรับทัณฑ์: test = ซ้อมของผู้พัฒนา ไม่เสียอะไรและไม่เลื่อนขั้น opt = {prep: มิลลิวินาทีที่รอ, net: ประกาศให้ผู้เล่นอื่นเห็น (ซ้อมจะติดป้าย ซ้อม ไม่ทำร้ายใคร)} */
 function tribGo(T,test,from,opt){
@@ -1826,16 +1839,22 @@ try{(()=>{/* ===== รอบ 236: ตัวกันของบั๊กที�
  const hit=(d,sa,sd,def,bf,lim)=>{d=+d;if(!fin(d)||d<=0)return 0;if(lim){const c=cap(sa);if(d>c)d=c}bf=+bf;if(!fin(bf)||bf<=0||bf>1)bf=1;const v=d*thr(def,sa)*rlm(sa,sd)*bf;return fin(v)?Math.max(1,Math.round(v)):0};
  return{thr,skf,rlm,out,cap,hit,n}};/*PW304-CORE-END*/
 const pw304Ok=T=>Array.isArray(T)&&T.length>=R.length&&T.every((r,i)=>Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)&&r[1]>5&&r[2]>r[1]&&r[4]>=2&&(!i||r.every((v,j)=>v>=T[i-1][j])));
-const PW304=Object.assign({err:0,last:'',bad:0,n:0,sv:null,svn:0,un:null,unN:0,unS:0,ok:pw304Ok(PWT304)},pw304Core(PWT304.length?PWT304:[[1,6,12,1,2]]));
+const PW304=Object.assign({err:0,last:'',bad:0,n:0,sv:null,svn:0,un:null,unN:0,unS:0,at:null,vq:null,vN:0,vS:0,vT:0,ok:pw304Ok(PWT304)},pw304Core(PWT304.length?PWT304:[[1,6,12,1,2]]));
 PWT304.forEach(r=>Object.freeze(r));Object.freeze(PWT304);
 /* รอบ 317 กฎสูงสุดข้อสอง (ผู้บงการสั่ง 25 ธ.ค. 2569 12:06 เรื่องนี้เซิร์ฟเวอร์ต้องตัดสินด้วย เซิร์ฟเวอร์เริ่มส่งเลขเองเมื่อหลักฐานครบ server/src/tally.js): การตีที่เซิร์ฟเวอร์คิดความเสียหายให้แล้ว แถว pvp มีช่อง r (กฎฐานข้อมูลไม่ให้เครื่องผู้เล่นเขียนช่องนี้) ใช้เลขของเซิร์ฟเวอร์ ไม่คิดเอง
    ตัวตรวจเพดานรอบ 184 (X.cap) เห็นการตีทุกครั้งก่อนคิดเสมอ จึงฝากเลขไว้ที่ PW304.sv แล้ว pw304In ที่ถูกเรียกต่อทันทีหยิบไปใช้ครั้งเดียว ไม่มี r (เซิร์ฟเวอร์ยังคิดคู่ไปเงียบๆ หรือข้อมูลไม่ครบ) = คิดเองตามเดิม
    un = ศิษย์หรือสัตว์อสูรของผู้เล่นอื่นตีตัวเจ้า รอรายงานผลให้เซิร์ฟเวอร์เทียบ (pw304Rep) */
-const pw304See=(o,h,att,src)=>{try{const r=h&&h.r,t=performance.now();PW304.sv=typeof r==='number'&&r>=1&&r<=1e18?{d:o.d,r:Math.round(r),t}:null;PW304.un=(src==='p'||src==='f')&&att&&/^[pf]\|[^|]{0,24}\|\|/.test(String(h&&h.x))?{from:att.id,src,t}:null}catch(e){PW304.sv=null;PW304.un=null;PW304.err++;PW304.last=String(e&&e.message||e)}};
+const pw304See=(o,h,att,src)=>{try{const r=h&&h.r,t=performance.now();PW304.at={d:o.d,s:Math.max(0,Math.floor(+((o.h||h||{}).s))||0),src:src||'',t};/* รอบ 320: ขั้นและชนิดของผู้ตี ให้ pw304Unit ใช้ */PW304.sv=typeof r==='number'&&r>=1&&r<=1e18?{d:o.d,r:Math.round(r),t}:null;PW304.un=(src==='p'||src==='f')&&att&&/^[pf]\|[^|]{0,24}\|\|/.test(String(h&&h.x))?{from:att.id,src,t}:null}catch(e){PW304.sv=null;PW304.un=null;PW304.at=null;PW304.err++;PW304.last=String(e&&e.message||e)}};
 /* ส่งหนึ่งในสี่ครั้ง (ข้อความละราว 120 ไบต์) q|u|ชนิดผู้ตี|ความเสียหายฐาน36|เลือดที่เหลือเปอร์เซ็นต์ เครื่องผู้ตีทุกรุ่นไม่ทำอะไรกับข้อความนี้ เรียกจาก __PTPVP หลังหักเลือดแล้ว */
 const pw304Rep=(from,dm)=>{try{const q=PW304.un;PW304.un=null;if(!q||q.from!==from||performance.now()-q.t>50||!(dm>=1)||!Number.isFinite(dm)||typeof HOOK.pvpMsg!=='function')return;if(PW304.unN++%4)return;PW304.unS++;HOOK.pvpMsg(from,'q|u|'+q.src+'|'+Math.round(dm).toString(36)+'|'+Math.max(0,Math.min(100,Math.round(Math.max(0,S.hp)/mhp()*100))))}catch(e){PW304.err++;PW304.last=String(e&&e.message||e)}};
 /* ความเสียหายที่ตัวเจ้า (หรือผู้ถูกตีจำลอง me) ได้รับ d = ค่าที่ผู้ตีส่งมา sa = ขั้นผู้ตี lim = ตัดค่าที่เกินกว่าผู้เล่นขั้นนั้นส่งได้ (กันเกมรุ่นเก่าที่ยังส่งค่าไม่บีบ) คืน 0 = ไม่นับการตีนี้ */
 const pw304In=(d,sa,me,lim)=>{try{PW304.n++;const q=PW304.sv;PW304.sv=null;if(q&&q.d===d&&performance.now()-q.t<50){PW304.svn++;return q.r}if(!PW304.ok){PW304.err++;PW304.last='ตารางเสีย';return 0}const v=PW304.hit(d,sa,me.step,me.def,me.bf,lim);if(!(v>=1)){PW304.bad++;PW304.last='ค่าเข้า '+d+' ขั้น '+sa+' ได้ '+v}return v}catch(e){PW304.err++;PW304.last=String(e&&e.message||e);return 0}};
+/* รอบ 320 (กฎเหล็กข้อ 36): ศิษย์ ผู้อาวุโส และสัตว์อสูรของเจ้าโดนผู้เล่นอื่นหรือหน่วยรบของเขาตี ใช้สูตรกลางตัวเดียวกับผู้เล่น (เดิม 100/(100+ป้องกัน) ไม่ดูขั้น) ผลเป็นหน่วยเดียวกับเลือดที่อ่านให้ฟัง = เลือดในเซฟ (หน่วยก่อนคูณ ไม่ต้องแปลงเซฟ) x hpU ขั้นของเขา
+   me = {step def} ของผู้ถูกตี  tg = p สัตว์อสูร หรือ f กับเลขลำดับของศิษย์  ขั้นผู้ตีมาจาก pw304See ที่ตัวตรวจเพดานเรียกก่อนทุกครั้ง ไม่มี (ตัวทดสอบเรียกตรง) = ขั้นเดียวกับผู้ถูกตี
+   ผู้เล่นตีศิษย์ตัดที่เพดานเดียวกับตีผู้เล่น  ตีสัตว์อสูรไม่ตัด เพราะเลือดของสัตว์อสูรมาจากตารางอสูร ผู้ตีจึงส่งตัวคูณวิชาเต็มเหมือนตีอสูร   คืน 0 = ไม่นับการตีนี้ */
+const pw304Unit=(d,from,tg,me)=>{const a=PW304.at,ok=!!a&&a.d===d&&performance.now()-a.t<50;PW304.at=null;const dm=pw304In(d,ok?a.s:me.step,{step:me.step,def:me.def,bf:1},ok&&a.src==='P'&&tg!=='p'?1:0);PW304.vq=ok&&from&&dm>=1?{from,src:a.src||'P',tg,dm}:null;return dm};
+/* รายงานผลให้เซิร์ฟเวอร์เทียบ (server/src/hitin.js) q|v|ชนิดผู้ตี|รหัสหน่วยรบ|ความเสียหายฐาน36|เลือดที่เหลือเปอร์เซ็นต์ หนึ่งในสี่ครั้ง และห่างกันอย่างน้อย 0.4 วินาที (สงครามสำนักโดนพร้อมกันได้หลายสิบคน) เครื่องผู้ตีทุกรุ่นไม่ทำอะไรกับข้อความนี้ */
+const pw304RepV=pct=>{try{const q=PW304.vq,now=performance.now();PW304.vq=null;if(!q||typeof HOOK.pvpMsg!=='function'||PW304.vN++%4||now-PW304.vT<400)return;PW304.vT=now;PW304.vS++;HOOK.pvpMsg(q.from,'q|v|'+q.src+'|'+q.tg+'|'+Math.round(q.dm).toString(36)+'|'+Math.max(0,Math.min(100,Math.round(+pct||0))))}catch(e){PW304.err++;PW304.last=String(e&&e.message||e)}};
 /* ค่าที่ผู้ตีส่ง (ยังไม่สุ่มแกว่ง) a = พลังโจมตี m = ตัวคูณวิชารวม st = ขั้นผู้ตี */
 const pw304Out=(a,m,st)=>{try{const v=PW304.out(a,m,st);if(v>0)return v;PW304.bad++}catch(e){PW304.err++;PW304.last=String(e&&e.message||e)}return Math.max(1,+a||1)};
 /* ตัวตรวจคุณสมบัติ: สุ่มคู่ต่อสู้ k คู่ อัปแล้วต้องไม่อ่อนลง ไม่มีค่ากระโดด ทุกค่าเป็นตัวเลขจริง คืนข้อความของข้อที่ผิด */
@@ -1849,7 +1868,7 @@ CHK.push(()=>{const o=[];try{if(!PW304.ok||!pw304Ok(PWT304))o.push('รอบ 30
  if(typeof pw304In!=='function'||typeof pw304Out!=='function')o.push('รอบ 304: ตัวคิดความเสียหายหาย')}catch(e){o.push('รอบ 304 ตัวตรวจพัง '+e.message)}return o});
 (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!PW304.ok)is.push('รอบ 304: ตารางสูตรพลังต่อสู้เสีย');else pw304Chk(300).forEach(m=>is.push(m))}catch(e){is.push('รอบ 304 ตัวตรวจตอนเริ่มพัง '+e.message)}});
 (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const ok=pw304Ok(PWT304);if(PW304.ok!==ok){PW304.ok=ok;fx.push(['pw304t','สถานะตารางสูตรพลังต่อสู้ไม่ตรง ตั้งใหม่ให้แล้ว'])}if(ok&&PW304.err+PW304.bad>3&&!pw304Chk(40).length){PW304.err=0;PW304.bad=0;fx.push(['pw304e','สูตรพลังต่อสู้ตรวจซ้ำแล้วปกติ ล้างตัวนับความผิดพลาดให้แล้ว'])}}catch(e){}});
-window.__PW304={PW:PW304,T:PWT304,In:pw304In,Out:pw304Out,chk:pw304Chk};
+window.__PW304={PW:PW304,T:PWT304,In:pw304In,Out:pw304Out,chk:pw304Chk,Unit:pw304Unit,See:pw304See};
 try{window.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ตั้งค่าอสูรและบอสครั้งแรก ต้องอยู่หลังตาราง PWT304 กับ PW304 */
 //#endregion [game 003020]
 //#region [game 003030] รอบ 313: อสูร บอส และฟาดวิญญาณใช้สูตรกลาง ตัวกัน ตัวซ่อม ข่าว และคู่มือ | window.__MB313
@@ -1883,7 +1902,7 @@ try{window.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ต
  const why=()=>{const a=mhp0(),b=mhp();if(!(Number.isFinite(b)&&b>=1)||Math.abs(b-a*hpU())>1)return 'เลือดสูงสุดไม่ตรงกับตัวคูณของขั้น '+a+' '+b;const st=Math.floor(Math.random()*PWT304.length),v=share(st);if(!(v>.02&&v<.05))return 'ความเสียหายกับเลือดคนละหน่วย ขั้น '+st+' ได้ '+v;return ''};
  const nmBad=()=>Object.keys(I).filter(id=>I[id]&&I[id].u==='hp'&&hpName(I[id])!==I[id].n).length;
  Q.hqOk=hqOk;Q.why=why;Q.share=share;Q.nmBad=nmBad;
- const GL=['เลือดสูงสุดใหญ่ขึ้นตามขั้น ขั้นแรก 2 เท่า ขั้นสูงสุด 24 เท่า','ตัวเลขที่โดนตีใหญ่ขึ้นเท่ากัน จำนวนครั้งที่ล้มเท่าเดิม','คนอัปครบขั้นเดียวกันตีธรรมดา เข้าราว 60 ส่วนร้อยของพลังโจมตี','ยาและอาหารฟื้นตามขั้นของคนกิน ชื่อยาบอกเลขที่เจ้าได้จริงตอนนี้','เลือดของวิญญาณที่ฝัง บอกเลขที่เจ้าได้จริงตามขั้นเหมือนกัน','พลังรวมไม่เปลี่ยน','เลือดของศิษย์ ผู้อาวุโส และสัตว์อสูร ยังเป็นเลขเดิม','เลขตั้งแต่ 1 ล้านขึ้นไปอ่านย่อ เช่น 639 พันล้าน','ผู้เล่นตีกัน เซิร์ฟเวอร์คิดความเสียหายเทียบทุกครั้ง เทียบตรงครบแล้วเซิร์ฟเวอร์เป็นคนตัดสินเอง'];
+ const GL=['เลือดสูงสุดใหญ่ขึ้นตามขั้น ขั้นแรก 2 เท่า ขั้นสูงสุด 24 เท่า','ตัวเลขที่โดนตีใหญ่ขึ้นเท่ากัน จำนวนครั้งที่ล้มเท่าเดิม','คนอัปครบขั้นเดียวกันตีธรรมดา เข้าราว 60 ส่วนร้อยของพลังโจมตี','ยาและอาหารฟื้นตามขั้นของคนกิน ชื่อยาบอกเลขที่เจ้าได้จริงตอนนี้','เลือดของวิญญาณที่ฝัง บอกเลขที่เจ้าได้จริงตามขั้นเหมือนกัน','พลังรวมไม่เปลี่ยน','เลือดของศิษย์ ผู้อาวุโส และสัตว์อสูร ใหญ่ขึ้นตามขั้นของเขาเหมือนกัน','เลขตั้งแต่ 1 ล้านขึ้นไปอ่านย่อ เช่น 639 พันล้าน','ผู้เล่นตีกัน เซิร์ฟเวอร์คิดความเสียหายเทียบทุกครั้ง เทียบตรงครบแล้วเซิร์ฟเวอร์เป็นคนตัดสินเอง'];
  const NL=['เลือดผู้เล่นใหญ่ขึ้นตามขั้น ตัวเลขที่โดนตีจึงใหญ่เท่าพลังโจมตี','สู้กันแพ้ชนะเท่าเดิม พลังรวมเท่าเดิม','ยาฟื้นเลือดมากขึ้นเท่ากัน ชื่อยาบอกเลขที่เจ้าได้จริงตามขั้น','เลือดและความเสียหายตั้งแต่ 1 ล้านขึ้นไปอ่านย่อ','ผู้เล่นตีกัน เซิร์ฟเวอร์เทียบทุกครั้ง เทียบตรงครบแล้วเซิร์ฟเวอร์ตัดสินเอง แก้เครื่องให้โดนเบาลงไม่ได้','รายละเอียดอยู่ในคู่มือเกม'];
  const old=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<317},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),get=()=>NEWS.find(n=>n&&n.gd==='r317'),top=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old(n)?n.id:0));
  const nPut=()=>{if(!rdy())return 0;newsFix();/* ใส่ชิ้นเดิมคืนและเรียงก่อนเสมอ (B294-08) */const o=get(),mx=top(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2026-12-25',c:[C_SYS],gd:'r317',h:N+': ตัวเลขที่โดนตีใหญ่เท่าพลังโจมตี',b:NL.slice()});return 1};
@@ -1896,3 +1915,18 @@ try{window.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ต
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(!hqOk()){hqFix();if(hqOk()){Q.fx++;fx.push(['hq317',N+': ใส่เครื่องหมายหน่วยเลือดในเซฟคืน'])}}if(HPN317.u===hpU()&&nmBad()){hpNames();if(!nmBad()){Q.fx++;fx.push(['hpn317',N+': เขียนตัวเลขในชื่อยาใหม่ให้ตรง'])}}if(Q.err+HPS317.err+HPN317.err>3&&!why()&&hqOk()){Q.err=0;HPS317.err=0;HPN317.err=0}if(Date.now()-Q.up<12000)return;if(nPut())fx.push(['hp_news',N+': ใส่ข่าวคืน']);if(gPut())fx.push(['hp_guide',N+': ใส่คู่มือคืน'])}catch(e){Q.err++}});
 }
 //#endregion [game 003050]
+//#region [game 003070] รอบ 320: เลขป้องกันหลักเดียวกับโจมตี เลือดและสูตรของศิษย์ ผู้อาวุโส สัตว์อสูร ตัวกันและตัวซ่อม | window.__DF320
+/* รอบ 320 (ส่วนที่ 2 ของรอบ 304 กฎเหล็กข้อ 36): ตารางตัวคูณ DFT320 กับ dfU dfN hpCut อยู่ที่ส่วน 000170 ชื่อของที่ item-economy-system.js (dfName hpNames) สูตรของหน่วยรบ pw304Unit ที่ส่วน 003020 ข่าวและคู่มืออยู่ในตาราง RN291 ส่วน 002890
+   ตัวกันดูสี่เรื่อง: ตารางตัวคูณถูกรูป / คนอัปครบของขั้นได้ยินป้องกันราวเท่าโจมตี / เลือดของศิษย์กับความเสียหายเป็นหน่วยเดียวกัน / เลขป้องกันในชื่อของตรงกับที่ได้จริง และเลือดของสัตว์อสูรที่ส่งให้คนอื่นยังเป็นหน่วยก่อนคูณ (ส่งเลขที่คูณแล้ว คนอื่นจะคูณซ้ำ) */
+{const Q=window.__DF320={err:0,fx:0},N='รอบ 320';Object.freeze(DFT320);
+ const tabOk=()=>Array.isArray(DFT320)&&DFT320.length>=R.length&&DFT320.every((v,i)=>typeof v==='number'&&Number.isFinite(v)&&v>=1&&v<1e9&&(!i||v>=DFT320[i-1]));
+ const rat=st=>PWT304[st][1]*dfU(st)/window.__BC125.ref(st).atk,share=st=>PW304.hit(window.__BC125.ref(st).atk,st,st,20+12*st,1,0)/(R[st][1]*hpU(st));
+ const bad=st=>{const a=rat(st),b=share(st);return !(a>.9&&a<1.5)?'ป้องกันที่ได้ยินไม่ใช่หลักเดียวกับโจมตี ขั้น '+st+' ได้ '+a:!(b>.08&&b<.8)?'เลือดของศิษย์กับความเสียหายคนละหน่วย ขั้น '+st+' ได้ '+b:''};
+ const why=()=>{if(!tabOk())return 'ตารางตัวคูณเลขป้องกันเสีย';const w=bad(Math.floor(Math.random()*R.length));if(w)return w;const v=window.__MYPETV&&window.__MYPETV(),q=v&&S.pets&&S.pets.find(x=>x&&x.id===S.petOut);return v&&q&&PETAPI9&&PETAPI9.mhp&&v.pt[12]!==PETAPI9.mhp(q)?'เลือดของสัตว์อสูรที่ส่งให้คนอื่นไม่ใช่หน่วยก่อนคูณ':''};
+ const nmBad=()=>Object.keys(I).filter(id=>{const d=I[id];return d&&!d.prm&&dfVal(d)&&dfName(d,id)!==d.n}).length;
+ Q.why=why;Q.nmBad=nmBad;Q.rat=rat;Q.share=share;hpNames();
+ CHK.push(()=>{const o=[];try{const w=why();if(w)o.push(N+': '+w);if(HPN317.s===S.step){const n=nmBad();if(n)o.push(N+': เลขป้องกันในชื่อของไม่ตรง '+n+' ชิ้น')}if(Q.err>3)o.push(N+': ตัวดูแลผิดพลาด '+Q.err+' ครั้ง')}catch(e){Q.err++;o.push(N+': ตัวตรวจพัง '+(e&&e.message))}return o});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if(!tabOk())is.push(N+': ตารางตัวคูณเลขป้องกันเสีย');for(let st=0;st<R.length;st++){const w=bad(st);if(w){is.push(N+': '+w);break}}if(hpCut(100,50,2)!==75||hpCut(1,1e9,2)!==0||hpCut(1,1.5,2)!==0)is.push(N+': ตัวหักเลือดของหน่วยรบผิด')}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+(e&&e.message))}});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(HPN317.s===S.step&&nmBad()){hpNames();if(!nmBad()){Q.fx++;fx.push(['dfn320',N+': เขียนเลขป้องกันในชื่อของใหม่ให้ตรง'])}}if(Q.err>3&&!why())Q.err=0}catch(e){Q.err++}});
+}
+//#endregion [game 003070]
