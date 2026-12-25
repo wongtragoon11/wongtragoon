@@ -147,8 +147,8 @@ climbUp(){climbStep(1)},climbDn(){climbStep(-1)},snap(){if(S.f%2){S.f=(S.f-lastT
 map(){const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเขตที่ยืนอยู่');const znm=id=>{const q=Z.find(a=>a.id===id);return q?q.n:id};
  /* เมนู M ล็อกเป้าได้เฉพาะสถานที่ที่ไปได้ ร้าน ผู้คน ประตู ทางไป ลาน ตาน้ำวิญญาณ ถิ่นบอส ไม่รวมจุดสังเกต (lm) เช่น ต้นไม้ หุ่นไล่กา โพรงดิน ขอนไม้ ป้าย ที่มีไว้บอกทางตอนเดินผ่าน
     หมู่บ้านและทุ่งที่เดินต่อเนื่องกัน (open) เห็นสถานที่ของทุกเขตที่ต่อกัน มีชื่อเขตนำหน้า (เดิมเป็นตัวดักแยกในแพตช์ 15 ยุบรวมไว้ที่นี่แล้ว) */
- let CA=[];try{const f=z.mw&&window.__MW&&window.__MW.mapCats;if(typeof f==='function'){const r=f();if(Array.isArray(r))CA=r.filter(c=>c&&typeof c.t==='string'&&typeof c.open==='function').slice(0,4)}}catch(e){CA=[]}/* รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด ไม่ปนกับสถานที่ */
- const L=mapPlaces(z).filter(w=>!(z.mw&&w.crv));if(!L.length&&!CA.length)return say('เขต '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า');
+ let CA=[];try{const f=window.__MW&&window.__MW.mapCats;/* รอบ 324: ทุกโลก */if(typeof f==='function'){const r=f();if(Array.isArray(r))CA=r.filter(c=>c&&typeof c.t==='string'&&typeof c.open==='function').slice(0,4)}}catch(e){CA=[]}/* รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด ไม่ปนกับสถานที่ */
+ const L=mapPlaces(z).filter(w=>!((z.mw||CA.length)&&w.crv));if(!L.length&&!CA.length)return say('เขต '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า');
  const ttl='แผนที่ '+String((z.mw&&window.__MW&&window.__MW.mapName&&window.__MW.mapName())||z.n).replace(/ โลกปัจจุบัน$/,'').replace(/ (กรุงเทพมหานคร|จังหวัดพระนครศรีอยุธยา)$/,''),row=w=>({t:(w.z===z.id?'':znm(w.z)+' : ')+nmS(w.n),w});
  const ent=x=>{if(x&&x.cat){try{x.cat.open()}catch(e){say('เปิดหมวดไม่สำเร็จ ลองกด M ใหม่')}return}if(!x||!x.w)return;goal=x.w;mode='play';say('เดินไป'+nmS(x.w.n));walk=true};
  /* รอบ 250 (ผู้บงการสั่ง 19 ธ.ค. 2569 22:30 "กด M สถานที่เยอะเกิน จัดเป็นหมวดหมู่"): สถานที่เกิน MPG250.min แห่ง เปิดเป็นหมวดก่อน (หมวดรถยนต์ของโลกปัจจุบันอยู่บนสุดตามเดิม) Enter เข้าหมวด Esc กลับหมวด บรรทัดท้ายสุดคือสถานที่ทั้งหมด */
