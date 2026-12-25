@@ -8,9 +8,12 @@
   "tools/voice/wel.py",
   "tools/voice/welf.py",
   "tools/voice/welhear.py",
-  "tools/voice/welpage.py"
+  "tools/voice/welpage.py",
+  "src/game/audio-engine.js",
+  "src/game/game-core.js",
+  "src/game/update-why.txt"
  ],
- "t": 1798235559541,
+ "t": 1798236340459,
  "branch": "round337",
  "sha": "44c7f780dc2b"
 }
