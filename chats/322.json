@@ -46,9 +46,14 @@
   "tools/tests-r209/r322/live322.js",
   "tools/tests-r209/r322/t_tik322.js",
   "tools/tests-r209/r322/ttstub322.js",
-  "tools/tests-r209/r324/t_car324.js"
+  "tools/tests-r209/r324/t_car324.js",
+  "src/game/fight-sound.js",
+  "src/game/sound-late.js",
+  "src/game/world-system.js",
+  "tools/tests-r209/r323/t_clip323.js",
+  "tools/tests-r209/r325/t_slow325.js"
  ],
- "t": 1798206276045,
- "branch": "round322",
+ "t": 1798206322396,
+ "branch": "HEAD",
  "sha": "1880c8a39ce9"
 }
