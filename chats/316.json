@@ -20,13 +20,21 @@
   "server/deploy/known_hosts",
   "server/deploy/migrate-live.sh",
   "server/deploy/patch.sh",
+  "server/deploy/report-live.sh",
   "server/deploy/ship-rehearsal.sh",
+  "server/src/bossjade.js",
   "server/src/kept.js",
+  "server/src/names.js",
+  "server/src/server.js",
+  "server/src/stage.js",
   "server/test/drill316.sh",
   "server/test/t_door316.js",
-  "tools/drill.js"
+  "server/test/t_names316.js",
+  "src/game/item-economy-system.js",
+  "tools/drill.js",
+  "tools/tests-r209/r316/t_name316.js"
  ],
- "t": 1798178029559,
+ "t": 1798178772247,
  "branch": "round316",
- "sha": "4d26fa37274c"
+ "sha": "7f232110385d"
 }
