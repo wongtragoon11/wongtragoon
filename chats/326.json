@@ -1,6 +1,6 @@
 {
  "r": "326",
- "doing": "ใส่กลองชุด 3 ชุดในร้านหยก เสียงเครื่องดนตรีตอบทันทีและปรับระดับได้ ของร้านหยกทุกชิ้นใช้จากกระเป๋าทุกโลก (ผู้บงการสั่ง 25 ธ.ค. 20:50 และ 20:51) ต่องานบน round322 facec21 แตะ jade-gear.js jade-shop.js topup-system.js audio-engine.js world-system.js(กระเป๋า) bodySystem.js(กระเป๋า) ui-manager.js(เมนู) server/src/gear.js",
+ "doing": "326 กลองชุดในร้านหยก เครื่องดนตรีเสียงมาทันมือ ของร้านหยกใช้จากกระเป๋าทุกโลก: โค้ดเสร็จ ชุดใหม่ 49 ข้อผ่านในเครื่อง กำลังแก้ชุดเก่า เขียนกฎ 42 43 แล้วลองซ้ำ (สาขา round326)",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -11,6 +11,7 @@
   "server/src/clips.js",
   "server/src/gear.js",
   "server/test/t_clips323.js",
+  "server/test/t_gearsrv312.js",
   "sfx326a.bin",
   "sfx326b.bin",
   "sfx326c.bin",
@@ -121,10 +122,9 @@
   "tools/drumkit/snd/v_snare.mp3",
   "tools/drumkit/snd/v_tom1.mp3",
   "tools/drumkit/snd/v_tom5.mp3",
-  "tools/drumkit/snd/y_bell.mp3",
-  "tools/drumkit/snd/y_china1.mp3"
+  "tools/drumkit/snd/y_bell.mp3"
  ],
- "t": 1798208800340,
+ "t": 1798211080685,
  "branch": "round326",
- "sha": "84488b88be66"
+ "sha": "975e03520b38"
 }
