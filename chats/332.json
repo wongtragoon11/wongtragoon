@@ -3,10 +3,14 @@
  "doing": "ตำแหน่งที่เซิร์ฟเวอร์เชื่อได้ (ขั้น 6 ของแผน 321): จับเดินเร็วเกินจริงและวาร์ปบนเซิร์ฟเวอร์ เพื่อให้งาน 22 ใช้ต่อ แตะ server/src ไฟล์ใหม่กับ server.js watch.js ไม่แตะ mobpow.js combat-system.js card hitin money items realm ผู้บงการสั่ง 26 ธ.ค. 02:33 ให้แชตรวมกันช่วยกัน",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
+  "tools/tests-r209/r304/m_site304.js",
+  "tools/tests-r209/r304/t_pw304.js",
   "server/src/fight.js",
-  "server/src/server.js"
+  "server/src/server.js",
+  "tools/gate.js"
  ],
- "t": 1798227978813,
+ "t": 1798228177109,
  "branch": "round332",
- "sha": "ed4a01797725"
+ "sha": "7330724aecb5"
 }
