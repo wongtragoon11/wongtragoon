@@ -17,24 +17,26 @@ const dayOf = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m
 const link = (h, t, uid, w, d, z) => crypto.createHash('sha1').update(h + '|' + t + '|' + uid + '|' + w + '|' + d + '|' + z).digest('hex').slice(0, 16), rd = s => { const t = {}; if (s) MAP.read(t, s); return t; };
 class JadeBook {
   // M สมุดของ (items.js)  o โหมดและตัวเลขของผู้แก้ยอดเรื่องนี้  luck สูตรดวงของกล่องของขวัญ
-  constructor(M, o, luck) { this.M = M; this.luck = luck; this.on = 1; this.st = new Map(); this.fq = new Map(); this.tq = []; this.odd = new Set(); this.err = 0; this.lastE = ''; this.ms = 0; this.boots = 0; this.sam = ''; this.sick = ''; this.step = NaN; this.fx = new Settle(M, Object.assign({ hold: 20000, low: 60000 /* ของขาดรอเพิ่มอีกหนึ่งนาที เพราะปกติเกมคืนให้เองก่อน */, real: ['jade:*'] }, o || {}, { many: 1e9, st: 1, ver: 2, keep: (u, d) => this.keep(u, d), done: (u, d, t) => this.done(u, d, t) }), 'j'); this.fx.nm = 'ของใช้ร้านหยก'; this.table(); }
+  constructor(M, o, luck) { this.M = M; this.luck = luck; this.on = 1; this.st = new Map(); this.fq = new Map(); this.tq = []; this.odd = new Set(); this.err = 0; this.lastE = ''; this.ms = 0; this.boots = 0; this.sam = ''; this.sick = ''; this.step = NaN; this.fx = new Settle(M, Object.assign({ hold: 20000, low: 60000 /* ของขาดรอเพิ่มอีกหนึ่งนาที เพราะปกติเกมคืนให้เองก่อน */, real: ['jade:*'] }, o || {}, { many: 1e9, st: 1, ver: 2, keep: (u, d) => this.keep(u, d), done: (u, d, t, k) => this.done(u, d, t, k), back: (u, d, f, t) => this.back(u, d, f, t) }), 'j'); this.fx.nm = 'ของใช้ร้านหยก'; this.table(); }
   table() { this.L = this.M.X.CON.slice(); this.CON = new Set(this.L); this.RX = new RegExp('(?:^|/)(?:' + this.L.join('|') + ')[+-]'); }
   setup(db) {
     db.exec(`CREATE TABLE IF NOT EXISTS jd(uid TEXT PRIMARY KEY, j TEXT NOT NULL, t INTEGER NOT NULL) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS jdled(id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, uid TEXT NOT NULL, w TEXT NOT NULL, d TEXT NOT NULL, z TEXT NOT NULL, h TEXT NOT NULL); CREATE UNIQUE INDEX IF NOT EXISTS jdled_w ON jdled(uid,w); CREATE INDEX IF NOT EXISTS jdled_uid ON jdled(uid,id);`);
-    this.db = db; this.lock(); this.fx.setup(db); const P = s => db.prepare(s); this.q = { get: P('SELECT j FROM jd WHERE uid=?'), put: P('INSERT OR REPLACE INTO jd(uid,j,t) VALUES(?,?,?)'), add: P('INSERT INTO jdled(t,uid,w,d,z,h) VALUES(?,?,?,?,?,?)'), one: P('SELECT z FROM jdled WHERE uid=? AND w=?'), rows: P('SELECT t,w,d,z,h FROM jdled WHERE uid=? ORDER BY id'), tix: P("SELECT uid,w,z FROM jdled WHERE uid IN (?,?) AND w>='p.' AND w<'p/'"), next: P('SELECT uid FROM jd WHERE uid>? ORDER BY uid LIMIT 1'), num: P('SELECT n FROM cnt WHERE k=?'), acc: P("SELECT COUNT(*) AS n FROM jd WHERE uid<>'*'"), cmds: P("SELECT COUNT(*) AS n FROM jfix WHERE uid=? AND t>? AND w='jade:over' AND st IN ('ok','part')"), led: P('SELECT t,ep,n,w,d,c FROM led WHERE uid=? ORDER BY id'), eps: P('SELECT ep,n FROM eps WHERE uid=?'), bals: P('SELECT uid FROM bal') };
+    this.db = db; this.lock(); this.fx.setup(db); const P = s => db.prepare(s); this.q = { get: P('SELECT j FROM jd WHERE uid=?'), put: P('INSERT OR REPLACE INTO jd(uid,j,t) VALUES(?,?,?)'), add: P('INSERT INTO jdled(t,uid,w,d,z,h) VALUES(?,?,?,?,?,?)'), one: P('SELECT z FROM jdled WHERE uid=? AND w=?'), rows: P('SELECT t,w,d,z,h FROM jdled WHERE uid=? ORDER BY id'), tix: P("SELECT uid,w,z FROM jdled WHERE uid IN (?,?) AND w>='p.' AND w<'p/'"), next: P('SELECT uid FROM jd WHERE uid>? ORDER BY uid LIMIT 1'), open: P(`SELECT uid FROM jd WHERE j LIKE '%"o":"[%'`), num: P('SELECT n FROM cnt WHERE k=?'), acc: P("SELECT COUNT(*) AS n FROM jd WHERE uid<>'*'"), cmds: P("SELECT COUNT(*) AS n FROM jfix WHERE uid=? AND t>? AND w='jade:over' AND st IN ('ok','part')"), led: P('SELECT t,ep,n,w,d,c FROM led WHERE uid=? ORDER BY id'), eps: P('SELECT ep,n FROM eps WHERE uid=?'), bals: P('SELECT uid FROM bal') };
     this.st.clear(); this.odd.clear(); for (const r of db.prepare('SELECT uid,j FROM jd').iterate()) if (r.j.includes('"o":"[{\\"')) this.odd.add(r.uid); if (!this.q.num.get('j:born')) this.boot();
   }
   lock() { let n = 0; for (const k of Object.keys(TRIG)) if (!this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name=?").get(k)) { this.db.exec(TRIG[k]); n++; } return n; }
+  // ให้สวิตช์ตัดสินจริง (รอบ 315 judge.js ช่อง jad) เห็นเล่มนี้เป็นสมุดเล่มหนึ่ง
+  get nm() { return 'ของใช้ร้านหยก'; } get by() { return this.M.by; } get prf() { return { tune() { } }; } lastBad(r) { return this.M.lastBad(r); }
   drop() { this.st.clear(); if (this.fx.q) this.fx.reload(); } // ลงสมุดล้มทั้งชุด ของในหน่วยความจำต้องกลับไปเท่าในไฟล์
   count(k, n) { this.M.q.cnt.run('j:' + k, n || 1); this.M.by.set('j:' + k, (this.M.by.get('j:' + k) || 0) + (n || 1)); }
   bug(e) { if (held(e)) return; this.err++; this.lastE = String(e && e.message || e).slice(0, 160); }
   // ทำเป็นธุรกรรมเดียว ไฟล์ถูกใช้อยู่หรือล้ม = ไม่ลงเลย คืน 0 ผู้เรียกทำใหม่รอบหน้า
   tx(fn) { let on = 0; try { this.db.exec('BEGIN IMMEDIATE'); on = 1; fn(); this.db.exec('COMMIT'); return 1; } catch (e) { if (on) try { this.db.exec('ROLLBACK'); } catch (x) { } this.drop(); this.bug(e); return 0; } }
   // ---------- ยอดของหนึ่งบัญชี ----------
-  //   b จำนวนที่ควรมี   e เลขรายการล่าสุดของสมุดของที่อ่านแล้วต่อรอบเปิดเกม   h ลายนิ้วล่าสุดของ jdled   o ส่วนที่ไม่ตรงครั้งล่าสุดที่จดแล้ว [เกิน, ขาด]   v กระเป๋าจริงที่เห็นจากเซฟทั้งก้อนตอนสมุดในเซฟไม่ตรง (0 = ตรง)   k [วัน, จำนวนครั้งที่คืนของขาดในวันนั้น]
-  blank() { return { b: {}, e: {}, h: '', o: '', v: 0, k: [0, 0] }; }
-  good(s) { try { const X = JSON.parse(s), n = v => typeof v === 'number' && Number.isFinite(v) && v >= 0; if (OBJ(X) && OBJ(X.b) && Object.values(X.b).every(n) && OBJ(X.e) && Object.values(X.e).every(n) && typeof X.h === 'string' && typeof X.o === 'string' && (X.v === 0 || OBJ(X.v)) && Array.isArray(X.k) && X.k.length === 2 && X.k.every(n)) return X; } catch (e) { } return null; }
+  //   b จำนวนที่ควรมี   e เลขรายการล่าสุดของสมุดของที่อ่านแล้วต่อรอบเปิดเกม   h ลายนิ้วล่าสุดของ jdled   o ส่วนที่ไม่ตรงครั้งล่าสุดที่จดแล้ว [เกิน, ขาด]   v กระเป๋าจริงที่เห็นจากเซฟทั้งก้อนตอนสมุดในเซฟไม่ตรง (0 = ตรง)   k [วัน, จำนวนครั้งที่คืนของขาดในวันนั้น]   u 1 = ผู้ดูแลสั่งถอนคืนของที่เคยหัก ยังคืนไม่ครบ
+  blank() { return { b: {}, e: {}, h: '', o: '', v: 0, k: [0, 0], u: 0 }; }
+  good(s) { try { const X = JSON.parse(s), n = v => typeof v === 'number' && Number.isFinite(v) && v >= 0; if (OBJ(X) && OBJ(X.b) && Object.values(X.b).every(n) && OBJ(X.e) && Object.values(X.e).every(n) && typeof X.h === 'string' && typeof X.o === 'string' && (X.v === 0 || OBJ(X.v)) && Array.isArray(X.k) && X.k.length === 2 && X.k.every(n) && (X.u === 0 || X.u === 1)) return X; } catch (e) { } return null; }
   of(uid) { let X = this.st.get(uid); if (X) return X; const r = this.q.get.get(uid); X = r ? this.good(r.j) || this.build(uid) : this.blank(); if (this.st.size > 3000) this.st.clear(); this.st.set(uid, X); return X; }
   put(uid, X) { delete X.d; const E = Object.keys(X.e); if (E.length > 8) for (const k of E.slice(0, E.length - 8)) delete X.e[k]; this.q.put.run(uid, J(X), this.M.o.now()); this.st.set(uid, X); }
   fold(uid) { const b = {}; let h = '', cut = 0; for (const r of this.q.rows.iterate(uid)) { if (r.w.startsWith('mend.')) cut = 0; if (link(h, r.t, uid, r.w, r.d, r.z) !== r.h) cut = 1; h = r.h; if (r.d) MAP.read(b, r.d); } return { b, h, cut }; }
@@ -86,28 +88,36 @@ class JadeBook {
     X.e[B.ep] = B.n; if (X.d) this.put(uid, X); return n ? bad : null;
   }
   // ใช้ของที่ไม่มีที่มาไปแล้ว: แต้มฝึกฝนที่ได้จากผลวิญญาณส่งให้สมุดขั้นพลังถอน (เฉพาะตอนเปิดแก้จริง เล่มนั้นเป็นคนตัดสินว่าแก้หรือจด) ขั้นตอนกินรู้แค่ขั้นในเซฟ จึงใช้ขั้นที่ได้แต้มน้อยกว่า ไม่ถอนเกิน   สิทธิ์เก็บเกี่ยวสองเท่า items.js ไม่ให้อยู่แล้ว
-  spent(uid, e, now) { const R = this.M.srv.S.realm, N = R && R.T && R.T.N, x = N ? Math.min(...[this.step, this.step - 1].map(k => (N[k] > 0 ? N[k] : Infinity))) : Infinity; if (this.fx.mode === 2 && e.w === 'puse,cfruit' && Number.isFinite(x)) this.M.crossT.push([uid, 'pcfx:src', [0, Math.max(1, Math.round(x * .15)), 0], now, 'realm']); }
+  spent(uid, e, now) { const R = this.M.srv.S.realm, N = R && R.T && R.T.N, x = N ? Math.min(...[this.step, this.step - 1].map(k => (N[k] > 0 ? N[k] : Infinity))) : Infinity; if (this.fx.mode === 2 && this.fx.can('jade:over') && e.w === 'puse,cfruit' && Number.isFinite(x)) this.M.crossT.push([uid, 'pcfx:src', [0, Math.max(1, Math.round(x * .15)), 0], now, '', '', '', 0, 'realm']); }
   // ---------- เทียบกระเป๋ากับจำนวนที่ควรมี ----------
   gap(X, b) { const o = {}, l = {}; for (const id of this.L) { const a = Math.max(b[id] || 0, (X.v && X.v[id]) || 0), w = X.b[id] || 0; if (a > w + EPS) o[id] = a - w; else if (w > a + EPS) l[id] = a - w; } return [o, l]; }
   // ปิดท้ายทุกเซฟ (และทุกครั้งที่ truth.js เห็นกระเป๋าจริง)  S ยอดล่าสุดของสมุดของ  mark ตัวนับของชุดนี้
   close(uid, S, now, mark) {
-    if (!this.on || !this.fx.mode) return; const X = this.of(uid); let [o, l] = this.gap(X, S.b); if (MAP.some(o) && this.find(uid, X, o, now)) [o, l] = this.gap(X, S.b); const no = !MAP.some(o) && !MAP.some(l), sig = no ? '' : J([o, l]), ch = sig !== X.o; if (no && !ch) { if (X.d) this.put(uid, X); return; }
+    if (!this.on || !this.fx.mode) return; const X = this.of(uid); let [o, l] = this.gap(X, S.b); if (MAP.some(o) && this.find(uid, X, o, now)) [o, l] = this.gap(X, S.b); const no = !MAP.some(o) && !MAP.some(l), sig = no ? '' : J([o, l]), ch = sig !== X.o; if (no && !ch && !X.u) { if (X.d) this.put(uid, X); return; }
     if (ch) {
       const was = X.o ? JSON.parse(X.o) : [{}, {}]; X.o = sig; X.d = 1; if (MAP.some(o)) this.odd.add(uid); else this.odd.delete(uid);
       if (Object.keys(o).some(id => o[id] > (was[0][id] || 0) + EPS)) { mark('bad'); mark('r:jade:over'); this.M.row(uid, S, S.ep, S.n, ('jade.over,' + Object.keys(o).map(id => id + '.' + o[id]).join(',')).slice(0, 220), {}, 1, 'over', now); } if (Object.keys(l).some(id => -l[id] > -(was[1][id] || 0) + EPS)) this.count('low');
     }
-    const td = Math.floor((now + TZ) / DAY), n = MAP.some(o) ? this.q.cmds.get(uid, now - HOUR).n : 0, stop = X.k[0] === td && X.k[1] >= LOWN; this.fx.state(uid, [['jade:over', o, n ? Math.min(300000, this.fx.o.hold * 2 ** n) : 0], ['jade:low', stop ? {} : l, this.fx.o.low]], now, ch); if (X.d) this.put(uid, X);
+    const td = Math.floor((now + TZ) / DAY), n = MAP.some(o) ? this.q.cmds.get(uid, now - HOUR).n : 0, stop = X.k[0] === td && X.k[1] >= LOWN, u = X.u; if (u && !MAP.some(l)) { X.u = 0; X.d = 1; } this.fx.state(uid, [['jade:over', o, n ? Math.min(300000, this.fx.o.hold * 2 ** n) : 0], ['jade:low', u || stop ? {} : l, this.fx.o.low], ['undo:jade', u ? l : {}, 0]], now, ch); if (X.d) this.put(uid, X);
   }
-  done(uid, d, now) { const X = this.of(uid), td = Math.floor((now + TZ) / DAY); if (MAP.up(d)) { X.k = [td, X.k[0] === td ? X.k[1] + 1 : 1]; if (X.k[1] === LOWN) this.count('stk'); } X.v = 0; X.d = 1; } // เกมทำตามคำสั่งแล้ว กระเป๋าจริงที่จำไว้เก่าแล้ว รอ truth.js ดูใหม่
+  done(uid, d, now, key) { const X = this.of(uid), td = Math.floor((now + TZ) / DAY); if (MAP.up(d) && key === 'jade:low') { X.k = [td, X.k[0] === td ? X.k[1] + 1 : 1]; if (X.k[1] === LOWN) this.count('stk'); } X.v = 0; X.d = 1; } // เกมทำตามคำสั่งแล้ว กระเป๋าจริงที่จำไว้เก่าแล้ว รอ truth.js ดูใหม่
+  // ถอนคืนคำสั่งหนึ่งเรื่องที่เคยหัก (สั่งด้วย mode=judge text=back) จำนวนที่ควรมีกลับขึ้นเท่าที่หัก คำสั่งละครั้งเดียว เกมมีน้อยกว่านั้นจึงได้คืน  เรียกในธุรกรรมของผู้แก้ยอด
+  back(uid, d, fid, now) { const X = this.of(uid), up = MAP.pos(this.fx.neg(d)); if (!MAP.some(up) || !this.add(uid, X, 'u.' + fid, up, now, 'ถอนคืน')) return false; X.u = 1; this.put(uid, X); const S = this.M.get(uid); if (S) this.close(uid, S, now, () => { }); return true; }
+  // เทียบใหม่นอกจังหวะเซฟ (truth.js เห็นกระเป๋าจริง หรือโหมดเพิ่งเปลี่ยน) ลงเป็นธุรกรรมเดียวพร้อมสมุดของ ล้มแล้วคืน 0 ผู้เรียกทำใหม่
+  redo(L, set) {
+    const M = this.M, N = new Map(), now = M.o.now(), mark = k => N.set(k, (N.get(k) || 0) + 1);
+    if (this.tx(() => { for (const u of L) { const Y = this.of(u), Z = M.get(u); if (!Z) continue; if (set) set(Y); this.close(u, Z, now, mark); if (Y.d) this.put(u, Y); M.keep(u, Z, Z.t || now); } for (const [k, n] of N) M.q.cnt.run(k, n); })) { for (const [k, n] of N) M.by.set(k, (M.by.get(k) || 0) + n); return 1; } for (const u of L) M.st.delete(u); return 0;
+  }
   // truth.js เปิดเซฟทั้งก้อน o เป็นครั้งคราว: เทียบกระเป๋าจริงกับจำนวนที่ควรมีตรงๆ ไม่เชื่อว่าสมุดในเซฟอ้างกระเป๋าใบไหน เลขรายการเดินหรือไม่ หรือมีสมุดมาด้วยหรือเปล่า  v จำไว้เฉพาะเมื่อกระเป๋าจริงมีมากกว่าทั้งที่ควรมีและที่สมุดบอก
   real(uid, o) {
     const M = this.M; if (!this.on || !this.fx.mode || !OBJ(o) || M.isGm(uid)) return; const X = this.of(uid), S = M.get(uid), h = M.hd; if (!S || (h && S.ep === h[0] && S.n < h[1]) || (h && S.ep !== h[0] && !M.q.ep.get(uid, h[0]))) return; /* สมุดยังลงไม่ถึงเซฟก้อนนี้ */ const b = this.bag(o.inv), v = Object.keys(b).some(id => b[id] > Math.max(X.b[id] || 0, S.b[id] || 0) + EPS) ? b : 0; if (J(v) === J(X.v)) return;
-    const N = new Map(); if (this.tx(() => { const Y = this.of(uid), Z = M.get(uid); Y.v = v; Y.d = 1; this.close(uid, Z, M.o.now(), k => N.set(k, (N.get(k) || 0) + 1)); if (Y.d) this.put(uid, Y); M.keep(uid, Z, Z.t || M.o.now()); for (const [k, n] of N) M.q.cnt.run(k, n); })) for (const [k, n] of N) M.by.set(k, (M.by.get(k) || 0) + n); else M.st.delete(uid);
+    this.redo([uid], Y => { Y.v = v; Y.d = 1; });
   }
   // ผู้ดูแลกู้เซฟให้ (ช่อง svfix) ของในเซฟที่กู้ถือว่าถูก ยกขึ้นอย่างเดียว  เขียนไม่ได้ตอนนี้จำไว้ทำรอบหน้า
   fixed(uid, o) { this.fq.set(uid, this.bag(o && o.inv)); this.fixq(); }
   fixq() { if (!this.on || !this.fq.size) return; if (this.tx(() => { const now = this.M.o.now(); let i = 0; for (const [uid, b] of this.fq) { const X = this.of(uid), up = {}; for (const id in b) if (b[id] > (X.b[id] || 0)) up[id] = b[id] - (X.b[id] || 0); this.fx.clear(uid, now); X.o = ''; X.v = 0; X.d = 1; if (MAP.some(up)) this.add(uid, X, 'a.' + now.toString(36) + '.' + i++, up, now, 'กู้เซฟ'); this.put(uid, X); this.odd.delete(uid); } })) this.fq.clear(); }
-  tick(now) { if (!this.on) return; if (this.tq.length) this.tix(); if (this.fq.size) this.fixq(); this.fx.tick(now); }
+  // โหมดหรือเหตุที่เปิดเพิ่งเปลี่ยน (และตอนเปิดบริการ): คนที่ยังไม่ตรงอยู่ถูกเทียบใหม่ทันที ไม่ต้องรอเซฟถัดไปที่มีรายการของ
+  tick(now) { if (!this.on) return; if (this.tq.length) this.tix(); if (this.fq.size) this.fixq(); const m = this.fx.mode + J(this.fx.o.real); if (m !== this.mode9 && this.redo(this.q.open.all().map(r => r.uid))) this.mode9 = m; this.fx.tick(now); }
   // ---------- เปิดสมุดครั้งแรก ----------
   // ทำครั้งเดียวก่อนเปิดรับผู้เล่น ของที่มีอยู่ก่อนหน้านั้นถือว่าถูก: คนที่มีสมุดของแล้วไล่จากรายการจริงทุกแถว คนที่ยังไม่มีใช้เซฟล่าสุดบนเซิร์ฟเวอร์  บัญชีที่สร้างหลังจากนี้เริ่มจากศูนย์
   boot() {
