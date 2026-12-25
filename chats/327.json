@@ -2,6 +2,18 @@
  "r": "327",
  "doing": "คลังเพลงบนเซิร์ฟเวอร์โตเองทั้งวันทั้งคืน ไม่ต้องรีเซ็ตเกม (ผู้บงการสั่ง 25 ธ.ค. 22:18 ให้มีของใหม่ขึ้นเรื่อยๆ ระหว่างรอ โดยไม่กระทบงานที่รออัปเดต) แตะเฉพาะ server/src/clips.js clip-rules.js clip-channels.json ชุดทดสอบ t_clips323 และเอกสาร ไม่แตะไฟล์เกม",
  "state": "on",
- "files": [],
- "t": 1798212492632
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/rules/clip-channels.json",
+  "server/src/clip-rules.js",
+  "server/src/clips.js",
+  "server/src/store.js",
+  "server/test/t_clips323.js",
+  "tools/gate.js"
+ ],
+ "t": 1798214787754,
+ "branch": "round327",
+ "sha": "ddfbe296d02d"
 }
