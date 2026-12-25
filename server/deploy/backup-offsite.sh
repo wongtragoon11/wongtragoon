@@ -30,4 +30,4 @@ BACK="$(bash "$SEAL" dec "$ENC" - 2>/dev/null | gunzip -c 2>/dev/null | sha256su
 [ "$BACK" = "$PSHA" ] || { rm -f "$ENC"; echo "::error::ถอดรหัสไฟล์สำรองกลับมาแล้วไม่ตรง ไม่เก็บไฟล์นี้"; exit 1; }
 MSG="สำรองเซิร์ฟเวอร์ไทยสำเร็จ $STAMP จำนวนแถว $RROWS ขนาดฐานข้อมูล $(du -m "$SNAP" | cut -f1) เมกะไบต์ ขนาดไฟล์เข้ารหัส $(du -k "$ENC" | cut -f1) กิโลไบต์ ถอดรหัสกลับแล้วตรง"
 echo "$MSG"; if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then echo "$MSG" >> "$GITHUB_STEP_SUMMARY"; fi
-if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "name=thai-db-$STAMP-v2" >> "$GITHUB_OUTPUT"; fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "name=thai-db-$STAMP-v2" >> "$GITHUB_OUTPUT"; echo "rows=$RROWS" >> "$GITHUB_OUTPUT"; fi

@@ -11,6 +11,7 @@ on:
     paths: ['.github/backup-thai-run']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: deploy-thai
   cancel-in-progress: false
@@ -23,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: server/deploy
+          sparse-checkout: server
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -44,6 +45,13 @@ jobs:
           path: out/*.v2.enc
           retention-days: 30
           if-no-files-found: error
+      # ไฟล์สำรองที่ไม่เคยลองกู้ยังเชื่อไม่ได้: หยิบไฟล์ที่เพิ่งเก็บกลับมาจากที่เก็บจริง เปิด แล้วให้โปรแกรมเซิร์ฟเวอร์ตัวจริงเปิดฐานข้อมูลนั้น (รอบ 316)
+      - name: ซ้อมกู้จากไฟล์ที่เก็บจริง
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.b.outputs.name }}
+          ROWS: ${{ steps.b.outputs.rows }}
+        run: bash server/deploy/restore-drill.sh
       # ดูทางเข้าของผู้ดูแลจากข้างนอกทุกวัน: กุญแจเข้าได้ รหัสผ่านเข้าไม่ได้ พบว่าเปิดคืนไปแล้ว (door.sh ชั้นที่สาม) ล็อกใหม่ให้เอง (รอบ 316)
       - name: ตรวจทางเข้าของผู้ดูแล
         if: ${{ !cancelled() }}
