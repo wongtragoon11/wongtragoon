@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เข้าเกมแล้วขยับได้เร็วขึ้น ไม่ค้างนานตอนเริ่ม">
-<meta name="ipo-build" content="1798228921551">
+<meta name="ipo-build" content="1798230432844">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -3988,7 +3988,8 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   knBlob=t=>{const a=KNS.at.get(t);return !a?null:a.length===1?new Blob([a[0]],{type:'audio/mpeg'}):a[0].slice(a[1],a[1]+a[2],'audio/mpeg')},
   /* ที่อยู่จริงของป้าย ใช้กับตัวเล่นสำรอง (new Audio) เท่านั้น จำไว้ใช้ซ้ำ เกิน 200 เสียงคืนของเก่าสุด ไม่ใช่ป้าย = คืนค่าเดิม */
   knSrc=t=>{if(!KNS.at.has(t))return t;let u=KNS.real.get(t);if(u)return u;try{u=URL.createObjectURL(knBlob(t));KNS.mk++;KNS.real.set(t,u);if(KNS.real.size>200){const k=KNS.real.keys().next().value;URL.revokeObjectURL(KNS.real.get(k));KNS.real.delete(k)}return u}catch(e){KNS.err++;return t}},
-  knData=async t=>{const a=KNS.at.get(t);return !a?null:a.length===1?a[0].slice().buffer:knBlob(t).arrayBuffer()};
+  /* ข้อมูลเสียงของป้าย ใช้ถอดรหัส ชุดทดสอบและเครื่องมือเรียก KN.src.data(KN.url[n]) ป้ายเปิดด้วย fetch ไม่ได้ (B328-04) */
+  knData=KNS.data=async t=>{const a=KNS.at.get(t);return !a?null:a.length===1?a[0].slice().buffer:knBlob(t).arrayBuffer()};
  try{const el=document.getElementById('sfxpack'),P=el?JSON.parse(el.textContent||'null'):null;
   if(P&&typeof P==='object'){Object.keys(P).forEach(n=>{const it=P[n];if(!it||typeof it.b!=='string'){KN.bad.push('ข้อมูลเสียง '+n+' เสีย');return}
     try{let u8=null;if(typeof Uint8Array.fromBase64==='function')u8=Uint8Array.fromBase64(it.b);/* รอบ 328: เบราว์เซอร์รุ่นใหม่ถอดให้เองเร็วกว่าราว 10 เท่า รุ่นเก่าใช้ทางเดิม */else{const bin=atob(it.b);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)}KN.bytes[n]=u8;KN.dur[n]=+it.d||.5;KN.lp[n]=(Array.isArray(it.l)&&it.l.length===2&&it.l.every(Number.isFinite)&&it.l[1]>it.l[0])?it.l:null;
