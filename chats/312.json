@@ -66,26 +66,9 @@
   "tools/tests-r209/build312/snd/r_jgswb_3.mp3",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r294/t_jademw294.js",
-  "tools/tests-r209/r312/t_gear312.js",
-  ".github/workflows/backup-thai.yml",
-  ".github/workflows/backup.yml",
-  ".github/workflows/firebase-writes-open.yml",
-  ".github/workflows/migrate-live.yml",
-  ".github/workflows/migrate-rehearsal.yml",
-  ".github/workflows/migrate-ship-rehearsal.yml",
-  "server/deploy/backup-offsite.sh",
-  "server/deploy/backup-seal.sh",
-  "server/deploy/door-key.js",
-  "server/deploy/migrate-live.sh",
-  "server/deploy/rehearse-migrate.sh",
-  "server/deploy/restore-drill.sh",
-  "server/src/names.js",
-  "server/test/t_door316.js",
-  "server/test/t_mig267.js",
-  "server/test/t_names316.js",
-  "tools/backup.sh"
+  "tools/tests-r209/r312/t_gear312.js"
  ],
- "t": 1798197890697,
+ "t": 1798198024756,
  "branch": "round312",
- "sha": "97c2ceece6d9"
+ "sha": "f8c95b7aec01"
 }
