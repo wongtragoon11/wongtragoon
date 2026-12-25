@@ -3,10 +3,8 @@
  "doing": "ด่วน เข้าเกมแล้วขยับไม่ได้นาน: ลดงานรวดเดียวตอนเริ่มเกม แตะ audio-engine.js (ลงทะเบียนเสียง) world-system.js (วางผู้คน) game-core.js",
  "state": "on",
  "files": [
-  "FILE_MAP.md",
-  "tools/tests-r209/r304/m_site304.js",
-  "tools/tests-r209/r304/t_pw304.js",
   "CLAUDE.md",
+  "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/fight-sound.js",
@@ -18,9 +16,12 @@
   "src/modern/core/engine.js",
   "tools/gate.js",
   "tools/precheck.js",
-  "tools/tests-r209/r294/t_boot294.js"
+  "tools/tests-r209/r294/t_boot294.js",
+  "tools/tests-r209/r304/m_site304.js",
+  "tools/tests-r209/r304/t_pw304.js",
+  "tools/tests-r209/r328/m_entry328.js"
  ],
- "t": 1798228106119,
+ "t": 1798228162015,
  "branch": "round328",
- "sha": "2ff15f03021b"
+ "sha": "be4b7cf80bfe"
 }
