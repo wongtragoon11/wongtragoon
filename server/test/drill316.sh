@@ -13,7 +13,7 @@ if [ "${1:-}" = check ]; then ok "$(D check | grep -c '^ผ่าน')" 2 "ฎ1 
 
 # ให้เหมือนเครื่องจริงก่อนรอบนี้: root เข้าด้วยรหัสผ่านได้
 ssh vm "echo 'root:$SSHPASS' | chpasswd; echo 'PasswordAuthentication yes' > /etc/ssh/sshd_config.d/50-cloud-init.conf; echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config; systemctl reload-or-restart ssh"; sleep 1; ok "$(pw)" เข้าได้ "ฐ0 เครื่องจำลองเข้าด้วยรหัสผ่านได้เหมือนเครื่องจริง"
-O="$(D host)"; grep -E '^\[127\.0\.0\.1\]:2222 ssh-ed25519 ' <<< "$O" > "$DOOR_KNOWN"; ok "$(wc -l < "$DOOR_KNOWN")" 1 "ฐ1 อ่านลายนิ้วมือของเครื่องจากสองทางตรงกัน"
+O="$(D host)"; grep -E '^\[127\.0\.0\.1\]:2222 (ssh|ecdsa)-' <<< "$O" > "$DOOR_KNOWN"; ok "$(wc -l < "$DOOR_KNOWN")" 1 "ฐ1 อ่านลายนิ้วมือของเครื่องจากสองทางตรงกัน"
 bash "$H/door-ssh.sh" key > /tmp/key.log; O="$(D add)"; ok "$(grep -c '^ผ่าน' <<< "$O")" 1 "ฐ2 ใส่กุญแจด้วยรหัสผ่าน แล้วเข้าด้วยกุญแจได้"; ok "$(way)" publickey,password "ฐ3 ใส่กุญแจแล้วรหัสผ่านยังไม่ถูกปิด"; ok "$(D add | grep -c อยู่แล้ว) $(ssh vm 'grep -c " ipo-door$" /root/.ssh/authorized_keys; wc -l < /root/.ssh/authorized_keys' | tr '\n' ' ')" "1 1 2 " "ฐ4 สั่งซ้ำไม่ซ้อน กุญแจเดิมของเครื่องยังอยู่"
 ssh vm 'echo "BadLine yes" > /etc/ssh/sshd_config.d/10-bad.conf'; O="$(D lock)"; ssh vm 'rm -f /etc/ssh/sshd_config.d/10-bad.conf'; ok "$(grep -c 'มีที่ผิดอยู่' <<< "$O") $(pw)" "1 เข้าได้" "ฑ1 ค่าตั้งของเครื่องมีที่ผิดอยู่ก่อน ไม่ยอมปิด"
 ssh vm 'echo "PasswordAuthentication yes" > /etc/ssh/sshd_config.d/00-aaa.conf'; O="$(D lock)"; ssh vm 'rm -f /etc/ssh/sshd_config.d/00-aaa.conf'; ok "$(grep -c 'มีผลก่อนของเรา' <<< "$O") $(pw)" "1 เข้าได้" "ฑ2 มีไฟล์อื่นมาก่อนและเปิดรหัสผ่าน ไม่ยอมบอกว่าปิดแล้ว"

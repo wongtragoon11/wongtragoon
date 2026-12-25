@@ -24,10 +24,9 @@ lock() {
 }
 case "$A" in
   host)
-    P="$(ssh-keyscan -p "$PORT" -T 15 "$HOST" 2>/dev/null | grep -E ' (ssh-ed25519|ecdsa-sha2-nistp256|ssh-rsa) ' || true)"; [ -n "$P" ] || die "อ่านลายนิ้วมือจากข้างนอกไม่ได้"; KNOWN="$(mktemp)"; echo "$P" > "$KNOWN"
+    P=""; for t in ed25519 ecdsa rsa; do P="$(ssh-keyscan -p "$PORT" -T 20 -t "$t" "$HOST" 2>/dev/null | grep -v '^#' | head -n 1 || true)"; [ -z "$P" ] || break; done; [ -n "$P" ] || die "อ่านลายนิ้วมือจากข้างนอกไม่ได้"; KNOWN="$(mktemp)"; echo "$P" > "$KNOWN" # ต่อทีละสาย ต่อพร้อมกันสามสายแล้วเคยหายไปบางสาย
     I="$(word 'cut -d" " -f1,2 /etc/ssh/ssh_host_*_key.pub; echo "== $(stat -c %y /etc/ssh/ssh_host_*_key.pub | cut -c1-16 | sort -u | tr "\n" " ") / $(stat -c %w / | cut -c1-16)"')" || die "เข้าไปอ่านในเครื่องไม่ได้"
-    while read -r _ k; do grep -qxF -- "$k" <<< "$I" || die "ลายนิ้วมือจากสองทางไม่ตรงกัน"; done <<< "$P"; for t in ssh-ed25519 ecdsa-sha2-nistp256 ssh-rsa; do B="$(grep " $t " <<< "$P" | head -n 1 || true)"; [ -z "$B" ] || break; done
-    echo "ผ่าน: ตรงกันทั้งสองทาง ใส่บรรทัดนี้ใน server/deploy/known_hosts"; echo "$B"; echo "ชนิดที่เครื่องมี $(cut -d' ' -f2 <<< "$P" | tr '\n' ' ') สร้างเมื่อ / วันติดตั้งระบบ ${I##*== }";;
+    grep -qxF -- "${P#* }" <<< "$I" || die "ลายนิ้วมือจากสองทางไม่ตรงกัน"; echo "ผ่าน: ตรงกันทั้งสองทาง ใส่บรรทัดนี้ใน server/deploy/known_hosts"; echo "$P"; echo "สร้างเมื่อ / วันติดตั้งระบบ ${I##*== }";;
   add)
     if DOOR_NEW=1 bash "$H/door-ssh.sh" true 2>/dev/null; then echo "ผ่าน: เข้าด้วยกุญแจได้อยู่แล้ว"; exit 0; fi
     word "PUB='$(cat "$W/k.pub")' bash -s add" < "$H/door.sh" || die "ใส่กุญแจไม่ได้"; DOOR_NEW=1 bash "$H/door-ssh.sh" true || die "ใส่แล้วแต่ยังเข้าด้วยกุญแจไม่ได้ รหัสผ่านยังใช้ได้ตามเดิม"; echo "ผ่าน: เข้าด้วยกุญแจได้แล้ว รหัสผ่านยังใช้ได้ ยังไม่ปิด";;

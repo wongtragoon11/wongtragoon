@@ -661,7 +661,11 @@ try{
 try{
 {
  const RN_RE=/^[\u0E00-\u0E7Fa-zA-Z0-9 ]{2,20}$/;
- const RN={busy:0};
+ const RN={busy:0,t:0};
+ /* รอบ 316: ถามเซิร์ฟเวอร์ก่อนใช้ยันต์ว่าชื่อว่างไหม ซ้ำหรือฟังเหมือนชื่อของคนอื่นไม่เสียยันต์ (0 ไม่ว่าง 1 ว่าง -1 ถามไม่ได้ ทำต่อตามเดิม เซิร์ฟเวอร์ใส่เลขต่อท้ายให้ถ้าซ้ำ) */
+ const rnFree=async n=>{let k=0;try{const T=window.__TH267,b=T&&T.m&&typeof T.m.thaiState==='function'?String(T.m.thaiState().base||''):'';if(!b)return -1;const V=HOOK.vc&&HOOK.vc(),U=V&&V.MP&&V.MP.auth&&V.MP.auth.currentUser,c=new AbortController();k=setTimeout(()=>c.abort(),5000);const d=await (await fetch(b+'/name?n='+encodeURIComponent(n)+'&u='+encodeURIComponent(U?U.uid:''),{cache:'no-store',signal:c.signal})).json();return d&&(d.free===0||d.free===1)?d.free:-1}catch(e){return -1}finally{clearTimeout(k)}};
+ CHK.push(()=>RN.busy&&Date.now()-RN.t>60000?['ยันต์เปลี่ยนชื่อ: ค้างระหว่างบันทึกชื่อ']:[]);
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(RN.busy&&Date.now()-RN.t>60000){RN.busy=0;fx.push(['rn316','ยันต์เปลี่ยนชื่อค้างระหว่างบันทึกชื่อ ปลดให้แล้ว'])}});
  I.rename_card={n:'ยันต์เปลี่ยนชื่อ',u:'rn',p:10000};
  IDESC.rename_card='ใช้เปลี่ยนชื่อตัวละครได้ 1 ครั้ง ใช้แล้วยันต์หมด ชื่อใหม่ยาว 2 ถึง 20 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และเว้นวรรคเท่านั้น';
  try{if(Array.isArray(SHOP.gen)&&!SHOP.gen.includes('rename_card'))SHOP.gen.push('rename_card')}catch(e){}
@@ -683,7 +687,8 @@ try{
      try{
       if(RN.busy)return;
       if(!S.inv.some(a=>a.id==='rename_card'))return say('ไม่มียันต์เปลี่ยนชื่อในกระเป๋าแล้ว');
-      RN.busy=1;say('กำลังบันทึกชื่อใหม่ รอสักครู่');
+      RN.busy=1;RN.t=Date.now();say('กำลังบันทึกชื่อใหม่ รอสักครู่');
+      if(await rnFree(nm)===0){RN.busy=0;return say('ชื่อนี้มีคนใช้แล้ว ลองชื่ออื่น ยันต์ยังอยู่ในกระเป๋า')}
       let e2='';try{e2=await window.__RENAME(nm)}catch(x){e2='เปลี่ยนชื่อไม่สำเร็จ'}
       RN.busy=0;
       if(e2)return say(e2+' ยันต์ยังอยู่ในกระเป๋า');
