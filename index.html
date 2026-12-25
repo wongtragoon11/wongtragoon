@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="พลังต่อสู้กับบอสและอสูรคิดตามพลังโจมตีและป้องกันจริง บอสมีเลือดมากขึ้น">
-<meta name="ipo-build" content="1798178436521">
+<meta name="ipo-build" content="1798179114060">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -6945,7 +6945,7 @@ say((GMV.online?'':'ออฟไลน์ เซฟในเครื่อง�
    const others=(await fetchOnline()).filter(v=>v.id!==u.uid).sort((a,b)=>a.n.localeCompare(b.n,'th'));
    const show=ix=>{/* รอบ 318: รายชื่ออย่างเดียว ตัวเองอยู่ท้ายสุด กลับจากเมนูของใครมาอยู่ที่ชื่อคนนั้น */
     const it=others.map(v=>({t:v.n,v})).concat([{t:String(S.pname||'ผู้ฝึกตน')+' ตัวเอง',me:1}]);
-    menu('ผู้เล่นออนไลน์ '+it.length+' คน',it,{i:ix|0,ent:x=>{if(x.me)return say(realmName(S.step)+(typeof PV9.__PRSSELF==='function'?PV9.__PRSSELF():''),1);const i=mn?mn.i:0;playerMenu(x.v,()=>show(i))}})};
+    menu('ผู้เล่นออนไลน์',it,{i:ix|0,ent:x=>{if(x.me)return say(realmName(S.step)+(typeof PV9.__PRSSELF==='function'?PV9.__PRSSELF():''),1);const i=mn?mn.i:0;playerMenu(x.v,()=>show(i))}})};
    show(0);
   }catch(e){
    if(isPermX(e)){MP.failed=true;MP.err=e}
@@ -18141,7 +18141,7 @@ try{(()=>{/* ===== รอบ 159 (22 พ.ย. 2569 ผู้บงการส�
    say(pName(v)+' เลือด '+F(c.hp)+' จาก '+F(c.mh)+' ('+Math.max(0,Math.min(100,Math.round(100*(+c.hp||0)/(+c.mh))))+' เปอร์เซ็นต์) อยู่'+dirT(+v.x,+v.y)+ago(c),1)}catch(e){er('เช็กเลือดผู้เล่น',e)}};
  const info=async(v,bk)=>{try{if(!v||typeof v.id!=='string')return say('ไม่พบผู้เล่นคนนี้แล้ว');if(!on())return say(offTxt,1);say('กำลังเปิดข้อมูล '+String(v.n||''),1);const c=await getCard(v.id);
    let L;if(c){L=cardLines(c,0)}else{const tn=pName(v),nn=String(v.n||'ผู้ฝึกตน');L=[{t:nn},...(tn!==nn?[{t:'ฉายาที่เติม '+tn.replace(nn,'').trim().replace(/^ฉายา/,'')}]:[]),{t:'ขั้นพลัง '+lvT(v)},...(+v.pw>0?[{t:'พลังรวม '+F(v.pw)}]:[]),{t:'ยังไม่มีข้อมูลเลือด โจมตี ป้องกัน และอุปกรณ์ เกมของผู้เล่นคนนี้อาจเป็นรุ่นเก่า'}]}
-   if(Number.isFinite(+v.x)&&!v.np){const z=zoneAt(+v.x,+v.y),mz=zoneAt(S.x,S.y);if(z&&mz&&z.id===mz.id&&Math.hypot(v.x-S.x,v.y-S.y)<=R9)L.push({t:'อยู่'+dirT(+v.x,+v.y)})}/* รอบ 318 (ผู้บงการสั่ง): ไม่บอกที่อยู่ของผู้เล่นที่ไม่ได้อยู่ใกล้ เป็นเพื่อนกันแล้วถามได้ที่เมนูเพื่อน */
+   {const q=((HOOK.liveAll&&HOOK.liveAll())||[]).find(o=>o&&o.id===v.id),z=q&&zoneAt(+q.x,+q.y),mz=zoneAt(S.x,S.y);if(z&&mz&&z.id===mz.id&&Math.hypot(q.x-S.x,q.y-S.y)<=R9)L.push({t:'อยู่'+dirT(+q.x,+q.y)})}/* รอบ 318 (ผู้บงการสั่ง): ไม่บอกที่อยู่ของผู้เล่นที่ไม่ได้อยู่ใกล้ เป็นเพื่อนกันแล้วถามได้ที่เมนูเพื่อน ดูจากคนรอบตัวตอนนี้ ไม่ใช้ตำแหน่งในรายชื่อที่เก่าได้ถึง 10 วินาที */
    if(Array.isArray(v.pt)&&typeof v.pt[1]==='string')L.push({t:'สัตว์อสูรที่ปล่อยออกมา '+String(v.pt[1]).slice(0,30)});if(c)L.push({t:'ข้อมูลส่งมาจากเครื่องของผู้เล่น'+(ago(c)||' ล่าสุด')});
    if(mode!=='play'&&mode!=='menu')return;menu('ข้อมูลผู้ฝึกตน '+String(v.n||''),L,Object.assign({ent:x=>say(x.t,1)},typeof bk==='function'?{back:bk}:{}))}catch(e){er('ดูข้อมูลผู้เล่น',e);say('เปิดข้อมูลไม่สำเร็จ ลองใหม่')}};
  /* รอบ 173: ค่าจริงของศิษย์ [ขั้น เลือด เลือดสูงสุด โจมตี ป้องกัน พลังรวม] ของเจ้า อ่านจากเซฟ ของผู้อื่น อ่านจากบัตรข้อมูลเจ้าของ */
@@ -19719,7 +19719,7 @@ try{(()=>{
  const onl=()=>!PV9.__MP_OFF&&!!MPx();
  const ONLc=()=>{try{const O=PV9.__ONL93;return O&&O.cur&&typeof O.cur==='object'?O.cur:null}catch(e){return null}};
  const banned=u=>{try{return !!(PV9.__BAN93&&PV9.__BAN93[u])}catch(e){return false}};
- const F6=()=>isMob?'ตั้งค่า':'F6',snd=(k,g)=>{try{return HOOK.snd18?HOOK.snd18(k,g||.8):false}catch(e){return false}};
+ const FW=()=>isMob?'ปุ่ม ตั้งค่าและเพื่อน':' F6 หมวดเพื่อน',snd=(k,g)=>{try{return HOOK.snd18?HOOK.snd18(k,g||.8):false}catch(e){return false}};
  /* ---------- ข้อมูลในเซฟ ---------- */
  const okEnt=e=>!!e&&typeof e==='object'&&!Array.isArray(e)&&typeof e.u==='string'&&UIDRE.test(e.u)&&typeof e.n==='string'&&e.n.length>=1&&clean(e.n,20)===e.n&&Number.isFinite(e.a)&&e.a>0&&Number.isFinite(e.s)&&e.s>=0&&(e.m===undefined||(typeof e.m==='string'&&e.m.length>=1&&clean(e.m,60)===e.m))&&(e.f===undefined||e.f===1)&&Object.keys(e).every(k=>k==='u'||k==='n'||k==='a'||k==='s'||k==='m'||k==='f');
  const fixFR=()=>{let ch=0;const o=S.fr196;
@@ -19748,7 +19748,7 @@ try{(()=>{
  const WHY={self:()=>'เลือกตัวเองไม่ได้',who:()=>'ไม่พบผู้เล่นคนนี้',ban:()=>'บัญชีนี้ถูกระงับ',is:n=>n+' เป็นเพื่อนอยู่แล้ว',dup:n=>'ส่งคำขอถึง '+n+' ไปแล้ว รอเขาตอบ',full:()=>'เพื่อนเต็ม '+MAXF+' คนแล้ว',full2:n=>'เพื่อนของ '+n+' เต็มแล้ว',shut:n=>n+' ปิดรับคำขอเพื่อน',
   wait:n=>n+' เพิ่งไม่รับ ขอใหม่ได้พรุ่งนี้',many:()=>'คำขอที่รอตอบเต็ม 30 คนแล้ว',many2:n=>'คำขอของ '+n+' เต็มแล้ว',slow:()=>'กดถี่เกินไป รอสักครู่',slow2:n=>'เพิ่งขอ '+n+' ไป รอ 10 นาที',no:()=>'ไม่มีรายการนี้แล้ว',bfull:()=>'รายชื่อที่กันไว้เต็มแล้ว',fr:n=>'ยังไม่ได้เป็นเพื่อนกับ '+n,perm:n=>n+' ปิดไม่ให้ส่องกล้อง',
   gone:n=>n+' ไม่ได้ออนไลน์อยู่',priv:n=>n+' อยู่ในที่ส่วนตัว',busy:n=>'มีคนส่องดู '+n+' เต็มแล้ว',off:()=>'ใช้ได้เฉพาะตอนออนไลน์',old:()=>'ระบบเพื่อนยังไม่พร้อม ลองใหม่ภายหลัง'};
- const why=(w,n)=>{const f=WHY[w];return f?f(clean(n,20)||'เขา'):'ทำรายการไม่สำเร็จ ลองใหม่'};
+ const wtx=(w,n)=>{const f=WHY[w];return f?f(clean(n,20)||'เขา'):'ทำรายการไม่สำเร็จ ลองใหม่'};
  const rows=L=>(Array.isArray(L)?L:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&UIDRE.test(a[0])).slice(0,120).map(a=>({u:a[0],n:clean(a[1],20)||'ผู้เล่น',t:Number.isFinite(+a[2])?+a[2]:0,s:Number.isFinite(+a[3])&&+a[3]>0?+a[3]:0}));
  /* รายชื่อจากเซิร์ฟเวอร์คือความจริง เซฟเก็บสำเนาไว้ให้ดูตอนเน็ตหลุด และเก็บบันทึกที่จดเอง */
  const take=(r,dry)=>{fixFR();SV.i=rows(r.i);SV.o=rows(r.o);SV.b=rows(r.b);SV.w=rows(r.w);SV.c=r.c===0?0:1;SV.q=r.q===0?0:1;if(!dry)try{if(HOOK.cam318)HOOK.cam318.syncW(SV.w)}catch(e){}const L=S.fr196.L,has={};let ch=0;
@@ -19759,7 +19759,7 @@ try{(()=>{
  let pT=0;const pullSoon=()=>{clearTimeout(pT);pT=setTimeout(()=>{pull()},250)};
  /* เรื่องที่เกิดเอง: มีคนขอ เขารับ เขาไม่รับ รายชื่อเปลี่ยน (cam ส่งต่อให้ตัวส่องกล้อง) */
  const rx=m=>{try{if(!m||typeof m!=='object')return;Q.rx++;const n=clean(m.n,20)||'ผู้เล่น';if(m.x==='cam'){if(m.k==='on'||m.k==='off')pullSoon();return void(HOOK.cam318&&HOOK.cam318.rx(m,n))}
-   if(m.k==='ask'){snd('r_frask_1');say(n+' ขอเป็นเพื่อน ตอบที่ '+F6()+' หมวดเพื่อน')}else if(m.k==='yes'){snd('r_fryes_1');say(n+' เป็นเพื่อนแล้ว')}else if(m.k==='no')say(n+' ไม่รับคำขอเพื่อน');pullSoon()}catch(e){er('รับเรื่องเพื่อน',e)}};
+   if(m.k==='ask'){snd('r_frask_1');say(n+' ขอเป็นเพื่อน ตอบที่'+FW())}else if(m.k==='yes'){snd('r_fryes_1');say(n+' เป็นเพื่อนแล้ว')}else if(m.k==='no')say(n+' ไม่รับคำขอเพื่อน');pullSoon()}catch(e){er('รับเรื่องเพื่อน',e)}};
  const link=()=>{try{const n=T3();if(!n||!onl())return;const st=n.thaiState();if(SV.m!==n||st.fr!==1){SV.m=n;n.thaiFrOn(rx)}if(!st.up)return;const now=Date.now();if(SV.up!==st.upAt||(!SV.ok&&now-SV.try>(SV.old?600000:20000))||(SV.ok&&now-SV.t>900000)){SV.up=st.upAt;pull()}}catch(e){er('ต่อระบบเพื่อน',e)}};/* ต่อสายใหม่เมื่อไรขอรายชื่อใหม่ครั้งหนึ่ง นอกนั้นเซิร์ฟเวอร์บอกเองเมื่อมีอะไรเปลี่ยน */
  setInterval(link,2000);
  /* ---------- ข้อความ ---------- */
@@ -19774,11 +19774,11 @@ try{(()=>{
  const onOff=v=>v?'เปิดอยู่':'ปิดอยู่';
  /* ---------- คำสั่ง (ผลบอกสั้นๆ แล้วเปิดเมนูเดิมต่อ re = เปิดเมนูเดิม) ---------- */
  const done=(t,re,h)=>{try{if(re&&(h?mode==='menu'&&mn===h:mode==='play'&&!walk))re()}catch(e){er('เปิดเมนูเดิม',e)}say(t,1)};/* h = เมนูที่เปิดอยู่ตอนสั่ง คำตอบกลับมาช้าแล้วผู้เล่นไปทำอย่างอื่นแล้ว บอกผลอย่างเดียว ไม่เปิดเมนูขึ้นมาขวาง */
- const askFr=async(u,n,re)=>{const h=mn,r=await call({a:'ask',u});if(r.ok===1){await pull();if(r.r==='yes')snd('r_fryes_1');else try{sfx('scroll')}catch(e){}return done(r.r==='yes'?n+' เป็นเพื่อนแล้ว':'ส่งคำขอถึง '+n+' แล้ว รอเขาตอบ',re,h)}if(r.w==='is'||r.w==='dup')pull();done(why(r.w,n),re,h)};
- const answer=async(u,n,yes,blk,re)=>{const h=mn,r=await call(yes?{a:'yes',u}:{a:'no',u,b:blk?1:0});await pull();if(r.ok===1){if(yes)snd('r_fryes_1');else try{sfx('tap')}catch(e){}return done(yes?n+' เป็นเพื่อนแล้ว':blk?'กัน '+n+' ไว้แล้ว ขออีกไม่ได้':'ไม่รับคำขอของ '+n+' แล้ว',re,h)}done(why(r.w,n),re,h)};
- const undo=async(u,n,re)=>{const h=mn,r=await call({a:'undo',u});await pull();done(r.ok===1?'ถอนคำขอถึง '+n+' แล้ว':why(r.w,n),re,h)};
- const cutF=(u,n,re)=>conf('เลิกเป็นเพื่อนกับ '+n,async()=>{mn=null;const r=await call({a:'cut',u});await pull();done(r.ok===1?'เลิกเป็นเพื่อนกับ '+n+' แล้ว':why(r.w,n),re)});
- const where=async(u,n)=>{try{Q.where++;const r=await call({o:'cam',a:'where',u});if(r.ok!==1)return say(why(r.w,n),1);if(!Number.isFinite(r.x)||!Number.isFinite(r.y))return say('ไม่ทราบที่อยู่ของ '+n,1);say(n+' '+place(r.x,r.y,u),1)}catch(e){er('ถามที่อยู่เพื่อน',e);say('ดูที่อยู่ไม่สำเร็จ ลองใหม่',1)}};
+ const askFr=async(u,n,re)=>{const h=mn,r=await call({a:'ask',u});if(r.ok===1){await pull();if(r.r==='yes')snd('r_fryes_1');else try{sfx('scroll')}catch(e){}return done(r.r==='yes'?n+' เป็นเพื่อนแล้ว':'ส่งคำขอถึง '+n+' แล้ว รอเขาตอบ',re,h)}if(r.w==='is'||r.w==='dup')pull();done(wtx(r.w,n),re,h)};
+ const answer=async(u,n,yes,blk,re)=>{const h=mn,r=await call(yes?{a:'yes',u}:{a:'no',u,b:blk?1:0});await pull();if(r.ok===1){if(yes)snd('r_fryes_1');else try{sfx('tap')}catch(e){}return done(yes?n+' เป็นเพื่อนแล้ว':blk?'กัน '+n+' ไว้แล้ว ขออีกไม่ได้':'ไม่รับคำขอของ '+n+' แล้ว',re,h)}done(wtx(r.w,n),re,h)};
+ const undo=async(u,n,re)=>{const h=mn,r=await call({a:'undo',u});await pull();done(r.ok===1?'ถอนคำขอถึง '+n+' แล้ว':wtx(r.w,n),re,h)};
+ const cutF=(u,n,re)=>conf('เลิกเป็นเพื่อนกับ '+n,async()=>{mn=null;const r=await call({a:'cut',u});await pull();done(r.ok===1?'เลิกเป็นเพื่อนกับ '+n+' แล้ว':wtx(r.w,n),re)});
+ const where=async(u,n)=>{try{Q.where++;const r=await call({o:'cam',a:'where',u});if(r.ok!==1)return say(wtx(r.w,n),1);if(!Number.isFinite(r.x)||!Number.isFinite(r.y))return say('ไม่ทราบที่อยู่ของ '+n,1);say(n+' '+place(r.x,r.y,u),1)}catch(e){er('ถามที่อยู่เพื่อน',e);say('ดูที่อยู่ไม่สำเร็จ ลองใหม่',1)}};
  const watch=(u,n,re)=>{const C=HOOK.cam318;if(!C||typeof C.start!=='function')return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);C.start(u,n,re)};/* re = เมนูที่กลับไปเมื่อกดหยุดดู */
  /* ---------- เมนู: เข้าจาก F6 หมวดเพื่อน (A.fr196) Esc หรือปุ่ม กลับ บนโทรศัพท์ ถอยทีละชั้น ---------- */
  const guard=(w,f)=>x=>{try{const r=f(x);if(r&&typeof r.catch==='function')r.catch(e=>bad9(w,e));return r}catch(e){bad9(w,e)}},bad9=(w,e)=>{er(w,e);try{if(mode==='menu'){mode='play';mn=null}}catch(x9){}say('ทำรายการไม่สำเร็จ ลองใหม่',1)};
@@ -19791,14 +19791,14 @@ try{(()=>{
    const it=[];if(SV.i.length)it.push({t:'คำขอเป็นเพื่อน '+SV.i.length+' คน',a:'req'});if(SV.w.length)it.push({t:'กำลังส่องกล้องดูอยู่ '+nmList(SV.w.map(e=>e.n)),a:'w'});
    L.forEach(e=>it.push({t:line(e,c),fu:e.u}));it.push({t:'ขอเพื่อนใหม่ จากผู้เล่นออนไลน์',a:'add'});if(SV.o.length)it.push({t:'คำขอที่ส่งไป รอตอบ '+SV.o.length+' คน',a:'out'});if(N.length)it.push({t:'เคยจดไว้ ยังไม่เป็นเพื่อน '+N.length+' คน',a:'old'});
    it.push({t:'ตั้งค่าเพื่อน',a:'set'},{t:'วิธีใช้',a:'help'});
-   M9('เมนูเพื่อน','เพื่อน '+L.length+' คน'+(c?' ออนไลน์ '+L.filter(onF).length+' คน':onl()?'':' เล่นออฟไลน์อยู่'),it,toSet,x=>{const i=mn?mn.i:0,re=()=>openMain(i);
-     if(x.fu)return openFriend(x.fu,re);if(x.a==='req')return openReq(0);if(x.a==='add')return A.whoOn();if(x.a==='out')return openOut(0);if(x.a==='old')return openOld(0);if(x.a==='set')return openSet(0);if(x.a==='help')return openHelp();
+   M9('เมนูเพื่อน',!L.length?'ยังไม่มีเพื่อน':c?'เพื่อนออนไลน์ '+L.filter(onF).length+' จาก '+L.length+' คน':'เพื่อน '+L.length+' คน'+(onl()?'':' เล่นออฟไลน์อยู่'),it,toSet,x=>{const i=mn?mn.i:0,re=()=>openMain(i);
+     if(x.fu)return openFriend(x.fu,re);if(x.a==='req')return openReq();if(x.a==='add')return A.whoOn();if(x.a==='out')return openOut();if(x.a==='old')return openOld();if(x.a==='set')return openSet(0);if(x.a==='help')return openHelp();
      say('หยุดได้ที่ ตั้งค่าเพื่อน ปิดให้เพื่อนส่องกล้องดู',1)},ix);
    if(onl()&&Date.now()-SV.t>60000)pull()
   }catch(e){bad9('เปิดรายชื่อเพื่อน',e)}};
  const openFriend=(u,re,ix)=>{try{const e=find(u),bk=typeof re==='function'?re:()=>openMain(0);if(!e||e.f!==1){bk();return say('คนนี้ไม่ได้เป็นเพื่อนแล้ว',1)}
    const on=onNow(u),p=on?nearMap()[u]:null;
-   const it=[...(on?[{t:'ส่องกล้อง',a:'cam'},{t:'อยู่ที่ไหน',a:'where'}]:[]),{t:on?'ส่งข้อความส่วนตัว':'ฝากข้อความ',a:'pm'},{t:'ดูข้อมูล',a:'card'},...(p?[{t:'ส่งเสียงนำทางไปหา '+dirT(p),a:'trk'}]:[]),{t:e.m?'แก้บันทึก '+e.m:'จดบันทึกถึงเขา',a:'memo'},{t:'เลิกเป็นเพื่อน',a:'cut'}];
+   const it=[...(on?[{t:'ส่องกล้อง',a:'cam'},{t:'อยู่ที่ไหน',a:'where'}]:[]),{t:on?'ส่งข้อความส่วนตัว':'ฝากข้อความ',a:'pm'},{t:'ดูข้อมูล',a:'card'},...(p&&(p.x!==S.x||p.y!==S.y)?[{t:'ส่งเสียงนำทางไปหา '+dirT(p),a:'trk'}]:[]),{t:e.m?'แก้บันทึก '+e.m:'จดบันทึกถึงเขา',a:'memo'},{t:'เลิกเป็นเพื่อน',a:'cut'}];
    M9('เมนูเพื่อนรายคน',line(e,onl()?ONLc():null),it,bk,x=>{const i=mn?mn.i:0,self=()=>openFriend(u,re,i);
      if(x.a==='cam')return watch(u,e.n,self);if(x.a==='where')return where(u,e.n);
      if(x.a==='pm')return pmTo(e);
@@ -19808,22 +19808,22 @@ try{(()=>{
      cutF(u,e.n,bk)},ix)
   }catch(e2){bad9('เปิดเมนูเพื่อนรายคน',e2)}};
  /* ส่งหรือฝากข้อความส่วนตัว ทางเดียวกับ Shift F1 (ส่องกล้องอยู่ก็ใช้ทางนี้ aft = ทำต่อหลังพิมพ์เสร็จหรือยกเลิก) */
- const pmTo=e=>{const P=HOOK.pm28,u=e.u;if(!onl()||!P||typeof P.send!=='function')return say(why('off'),1);
+ const pmTo=e=>{const P=HOOK.pm28,u=e.u;if(!onl()||!P||typeof P.send!=='function')return say(wtx('off'),1);
    ask(onNow(u)?'พิมพ์ข้อความถึง '+e.n:'พิมพ์ข้อความฝากถึง '+e.n+' ไม่เกิน '+PMAX+' ตัวอักษร',txt=>{mode='play';mn=null;try{const s0=String(txt==null?'':txt).trim();
      if(s0.length>PMAX&&!onNow(u)){Q.pmLong++;return say('ฝากได้ไม่เกิน '+PMAX+' ตัวอักษร ข้อความนี้ยาว '+s0.length+' ยังไม่ได้ส่ง',1)}
      P.send({id:u,n:e.n},s0)}catch(e2){er('ส่งข้อความหาเพื่อน',e2);say('ส่งข้อความไม่สำเร็จ ลองใหม่',1)}})};
- const card=(e,bk)=>({t:'ดูข้อมูล',f:()=>{const T=HOOK.tg9;if(!onl()||!T||typeof T.info!=='function')return say(why('off'),1);const q=nearMap()[e.u];mode='play';mn=null;T.info(Object.assign({id:e.u,n:e.n},q?{x:+q.x,y:+q.y,lv:q.lv}:{np:1}),bk)}});
+ const card=(e,bk)=>({t:'ดูข้อมูล',f:()=>{const T=HOOK.tg9;if(!onl()||!T||typeof T.info!=='function')return say(wtx('off'),1);const q=nearMap()[e.u];mode='play';mn=null;T.info(Object.assign({id:e.u,n:e.n},q?{x:+q.x,y:+q.y,lv:q.lv}:{np:1}),bk)}});
  /* คำขอถึงเรา คำขอที่ส่งไป คนที่เคยจด คนที่กันไว้: รายชื่อแบบเดียวกันหมด ต่างที่เมนูของแต่ละชื่อ */
- const listM=(ttl,L,ix,open,more,none,up)=>{const bk=up||(()=>openMain(0));if(!L.length){bk();return say(none,1)}M9('รายชื่อ'+ttl,ttl+' '+L.length+' คน',(more||[]).concat(L.map(e=>({t:e.n,e}))),bk,x=>x.f?x.f():open(x.e,mn?mn.i:0),ix)};
+ const listM=(ttl,L,ix,open,more,none,up)=>{const bk=up||(()=>openMain(0));if(!L.length){bk();return ix===undefined?say(none,1):undefined}/* กลับมาหลังตอบคนสุดท้าย ผลของคำตอบพูดอยู่แล้ว */M9('รายชื่อ'+ttl,ttl,(more||[]).concat(L.map(e=>({t:e.n,e}))),bk,x=>x.f?x.f():open(x.e,mn?mn.i:0),ix)};
  const pick=(n,it,bk)=>M9('เลือกคำสั่งของชื่อ',n,it,bk,x=>x.f());
  const openReq=ix=>listM('คำขอเป็นเพื่อน',SV.i.slice(),ix,(e,i)=>{const re=()=>openReq(i);pick(e.n,[{t:'รับเป็นเพื่อน',f:()=>answer(e.u,e.n,1,0,re)},{t:'ไม่รับ',f:()=>answer(e.u,e.n,0,0,re)},card(e,re),{t:'ไม่รับ และไม่ให้ขออีก',f:()=>answer(e.u,e.n,0,1,re)}],re)},null,'ไม่มีคำขอแล้ว');
  const openOut=ix=>listM('คำขอที่ส่งไป',SV.o.slice(),ix,(e,i)=>{const re=()=>openOut(i);pick(e.n,[{t:'ถอนคำขอ',f:()=>undo(e.u,e.n,re)},card(e,re)],re)},null,'ไม่มีคำขอที่รอตอบ');
- const openBlk=ix=>listM('คนที่กันไว้',SV.b.slice(),ix,(e,i)=>{const re=()=>openBlk(i);pick(e.n,[{t:'เลิกกัน ให้ขอเป็นเพื่อนได้',f:async()=>{const h=mn,r=await call({a:'free',u:e.u});await pull();done(r.ok===1?'เลิกกัน '+e.n+' แล้ว':why(r.w,e.n),re,h)}}],re)},null,'ไม่มีคนที่กันไว้',()=>openSet(0));
+ const openBlk=ix=>listM('คนที่กันไว้',SV.b.slice(),ix,(e,i)=>{const re=()=>openBlk(i);pick(e.n,[{t:'เลิกกัน ให้ขอเป็นเพื่อนได้',f:async()=>{const h=mn,r=await call({a:'free',u:e.u});await pull();done(r.ok===1?'เลิกกัน '+e.n+' แล้ว':wtx(r.w,e.n),re,h)}}],re)},null,'ไม่มีคนที่กันไว้',()=>openSet(0));
  const askAll=async()=>{const h=mn,L=noted().filter(e=>!SV.o.some(q=>q.u===e.u));let n=0,left=0;if(!L.length)return say('ส่งคำขอครบทุกคนแล้ว รอเขาตอบ',1);say('กำลังส่งคำขอ',1);for(let i=0;i<L.length;i++){const r=await call({a:'ask',u:L[i].u});if(r.ok===1)n++;else if(r.w==='slow'||r.w==='off'||r.w==='old'||r.w==='err'){left=L.length-i;break}await new Promise(q=>setTimeout(q,120))}await pull();done('ส่งคำขอแล้ว '+n+' คน'+(left?' เหลือ '+left+' คน ส่งต่อได้ในอีก 1 นาที':''),()=>openOld(0),h)};
  const openOld=ix=>listM('เคยจดไว้',noted(),ix,(e,i)=>{const re=()=>openOld(i),out=SV.o.some(q=>q.u===e.u);pick(e.n+(out?' ส่งคำขอแล้ว':''),[out?{t:'ถอนคำขอ',f:()=>undo(e.u,e.n,re)}:{t:'ขอเป็นเพื่อน',f:()=>askFr(e.u,e.n,re)},card(e,re),{t:'ลบชื่อที่จดไว้',f:()=>{const k=LST().indexOf(find(e.u));if(k>=0&&LST()[k].f!==1){LST().splice(k,1);try{save()}catch(e2){}}done('ลบชื่อ '+e.n+' แล้ว',re,mn)}}],re)},[{t:'ส่งคำขอทุกคน',f:askAll}],'ไม่มีชื่อที่เคยจดไว้แล้ว');
  const openSet=ix=>M9('ตั้งค่าเพื่อน','ตั้งค่าเพื่อน',[{t:'ให้เพื่อนส่องกล้องดู '+onOff(SV.c),k:'c'},{t:'รับคำขอเป็นเพื่อน '+onOff(SV.q),k:'q'},{t:'แจ้งเมื่อเพื่อนเข้าออกเกม '+onOff(noteOn()),k:'n'},...(SV.b.length?[{t:'คนที่กันไว้ '+SV.b.length+' คน',k:'b'}]:[])],()=>openMain(0),async x=>{const i=mn?mn.i:0;
-   if(x.k==='b')return openBlk(0);if(x.k==='n'){S.fr196.n=noteOn()?0:1;try{sfx('toggle')}catch(e){}try{save()}catch(e){}openSet(i);return say(noteOn()?'เปิดแจ้งเพื่อนเข้าออกแล้ว':'ปิดแจ้งเพื่อนเข้าออกแล้ว',1)}
-   const h=mn,v=SV[x.k]?0:1,r=await call({a:'set',[x.k]:v});if(r.ok!==1)return say(why(r.w),1);SV.c=r.c;SV.q=r.q;try{sfx('toggle')}catch(e){}done((v?'เปิด':'ปิด')+(x.k==='c'?'ให้เพื่อนส่องกล้องดูแล้ว':'รับคำขอเป็นเพื่อนแล้ว'),()=>openSet(i),h)},ix);
+   if(x.k==='b')return openBlk();if(x.k==='n'){S.fr196.n=noteOn()?0:1;try{sfx('toggle')}catch(e){}try{save()}catch(e){}openSet(i);return say(noteOn()?'เปิดแจ้งเพื่อนเข้าออกแล้ว':'ปิดแจ้งเพื่อนเข้าออกแล้ว',1)}
+   const h=mn,v=SV[x.k]?0:1,r=await call({a:'set',[x.k]:v});if(r.ok!==1)return say(wtx(r.w),1);SV.c=r.c;SV.q=r.q;try{sfx('toggle')}catch(e){}done((v?'เปิด':'ปิด')+(x.k==='c'?'ให้เพื่อนส่องกล้องดูแล้ว':'รับคำขอเป็นเพื่อนแล้ว'),()=>openSet(i),h)},ix);
  /* ---------- คู่มือ ---------- */
  const LF=['เพื่อนอยู่ในปุ่ม F6 หมวดแรก บนโทรศัพท์คือปุ่ม ตั้งค่าและเพื่อน ในหมวด พูดคุยและผู้เล่น',
   'ขอเป็นเพื่อน: กด Shift F1 เลือกชื่อ แล้วเลือก ขอเป็นเพื่อน เขาได้ยินเสียงแล้วเลือกรับหรือไม่รับ รับแล้วจึงเป็นเพื่อนกันทั้งสองฝั่ง มีเพื่อนได้ 50 คน',
@@ -19841,9 +19841,9 @@ try{(()=>{
  const openHelp=()=>{try{M9('คู่มือเพื่อน','วิธีใช้เพื่อน',LF.slice(0,LFN).map(t=>({t})),()=>openMain(0),x=>say(x.t,1))}catch(e){er('คู่มือเพื่อน',e)}};
  /* ---------- ตัวเชื่อมให้ระบบอื่น (ไม่คืนค่าในเซฟตัวจริง) items และ act คือรายการเรื่องเพื่อนในเมนูของผู้เล่นคนหนึ่ง (Shift F1) ---------- */
  const itemsOf=v=>{try{const u=v&&typeof v.id==='string'?v.id:'';if(!UIDRE.test(u)||u===myU())return [];if(isFr(u))return [{t:'ส่องกล้อง',fr:'cam'},{t:'อยู่ที่ไหน',fr:'where'},{t:'เลิกเป็นเพื่อน',fr:'cut'}];if(SV.i.some(e=>e.u===u))return [{t:'รับเป็นเพื่อน',fr:'yes'},{t:'ไม่รับเป็นเพื่อน',fr:'no'}];if(SV.o.some(e=>e.u===u))return [{t:'ถอนคำขอเป็นเพื่อน',fr:'undo'}];return [{t:'ขอเป็นเพื่อน',fr:'ask'}]}catch(e){return []}};
- const actOf=(v,k,re)=>{const u=v&&typeof v.id==='string'?v.id:'',n=clean(v&&v.n,20)||'ผู้เล่น';if(!UIDRE.test(u))return say(why('who'),1);if(k==='ask')return askFr(u,n,re);if(k==='yes'||k==='no')return answer(u,n,k==='yes',0,re);if(k==='undo')return undo(u,n,re);if(k==='cut')return cutF(u,n,re);if(k==='cam')return watch(u,n,re);if(k==='where')return where(u,n)};
+ const actOf=(v,k,re)=>{const u=v&&typeof v.id==='string'?v.id:'',n=clean(v&&v.n,20)||'ผู้เล่น';if(!UIDRE.test(u))return say(wtx('who'),1);if(k==='ask')return askFr(u,n,re);if(k==='yes'||k==='no')return answer(u,n,k==='yes',0,re);if(k==='undo')return undo(u,n,re);if(k==='cut')return cutF(u,n,re);if(k==='cam')return watch(u,n,re);if(k==='where')return where(u,n)};
  const API=()=>Object.freeze({is:u=>isFr(u),note:()=>noteOn(),items:itemsOf,act:actOf,count:()=>pals().length,ask:()=>SV.i.length,open:()=>openMain(0)});
- PV9.__FR196=API();HOOK.fr318={call,why,find,isFr,place,clean,onNow,back:u=>find(u)&&isFr(u)?openFriend(u):openMain(0),SV,rx,pull};
+ PV9.__FR196=API();HOOK.fr318={call,wtx,find,isFr,place,clean,onNow,back:u=>find(u)&&isFr(u)?openFriend(u):openMain(0),SV,rx,pull};
  A[ACT]=function(){try{openMain(0)}catch(e){er('หมวดเพื่อน',e)}};
  /* หมวดในเมนูตั้งค่า F6 (ui-manager.js) เลิกใช้ปุ่มเท่ากับแล้ว ปุ่มว่างไว้ให้เรื่องที่ต้องกดบ่อยจริงๆ */
  const setPut=()=>{try{return HOOK.setCat?HOOK.setCat('fr',()=>'เพื่อน'+(SV.i.length?' มีคำขอ '+SV.i.length+' คน':''),()=>openMain(0),10):0}catch(e){er('ใส่หมวดเพื่อน',e);return 0}};setPut();
@@ -19857,7 +19857,7 @@ try{(()=>{
  setInterval(sync,5000);
  /* ---------- ตอนเข้าเกม: คำขอที่รอตอบ เพื่อนที่ออนไลน์อยู่ และเพื่อนที่เข้าเกมระหว่างที่ไม่อยู่ (พูดครั้งเดียว รอให้ปิดประกาศหรือเมนูก่อน) ---------- */
  let sumDone=0,sumAt=0;
- const sumTxt=(rq,on,away,old)=>{const P=[];if(rq)P.push('มีคำขอเป็นเพื่อน '+rq+' คน ตอบที่ '+F6()+' หมวดเพื่อน');if(on.length)P.push('เพื่อนออนไลน์ '+on.length+' คน '+nmList(on));if(away.length)P.push('ตอนไม่อยู่ เพื่อนเข้าเกม '+away.length+' คน '+nmList(away));if(old)P.push('สหายที่เคยจดไว้ '+old+' คน ส่งคำขอเป็นเพื่อนได้ที่ '+F6()+' หมวดเพื่อน');return P.join('. ')};
+ const sumTxt=(rq,on,away,old)=>{const P=[];if(rq)P.push('มีคำขอเป็นเพื่อน '+rq+' คน ตอบที่'+FW());if(on.length)P.push('เพื่อนออนไลน์ '+on.length+' คน '+nmList(on));if(away.length)P.push('ตอนไม่อยู่ เพื่อนเข้าเกม '+away.length+' คน '+nmList(away));if(old)P.push('สหายที่เคยจดไว้ '+old+' คน ส่งคำขอเป็นเพื่อนได้ที่'+FW());return P.join('. ')};
  const sumTick=()=>{try{if(sumDone||!onl())return;const O=PV9.__ONL93;if(!O||!O.known)return;const now=Date.now();
    if(!sumAt){sumAt=now+5000;return}if(now<sumAt||mode!=='play'||document.hidden)return;if(!SV.ok&&now-sumAt<20000)return;/* รอรายชื่อจากเซิร์ฟเวอร์ได้อีก 20 วินาที */
    sumDone=1;fixFR();const c=ONLc()||{},L=pals(),on=L.filter(e=>c[e.u]&&!banned(e.u)).map(e=>e.n),away=prevO>0?L.filter(e=>!c[e.u]&&e.s>prevO+60000).sort((a,b)=>b.s-a.s).map(e=>e.n):[],old=SV.ok&&S.fr196.h!==1?noted().length:0;
@@ -19941,7 +19941,7 @@ try{(()=>{
     SV.i=[{u:'iiiiiiii11',n:'ก'}];SV.o=[{u:'oooooooo22',n:'ข'}];const k=u=>itemsOf({id:u,n:'x'}).map(x=>x.fr).join();
     r.push(k('abcdefgh12')==='cam,where,cut'&&k('iiiiiiii11')==='yes,no'&&k('oooooooo22')==='undo'&&k('qqqqqqqq99')==='ask'&&k('x')==='',isFr('abcdefgh12'),!isFr('zzzzzzzz34'),!isFr('qqqqqqqq99'),clean(clean('  ก  ข'.repeat(9),20),20)===clean('  ก  ข'.repeat(9),20));
     {const ch=take({f:[['nnnnnnnn55','เพื่อนใหม่',5,0,0,1],['zzzzzzzz34','ชื่อใหม่',9,0,0,1],[7],null],i:[['x']],o:'เสีย',b:null,w:undefined,c:0},1);r.push(ch>0&&S.fr196.L.map(e=>e.u+(e.f||0)).sort().join()==='nnnnnnnn551,zzzzzzzz341'&&find('zzzzzzzz34').n==='ชื่อใหม่'&&!SV.i.length&&!SV.o.length&&SV.c===0&&SV.q===1)}
-    r.push(Object.keys(WHY).every(w=>{const t=why(w,'ก'.repeat(20));return typeof t==='string'&&t.length>3&&t.length<=60&&!/undefined|NaN/.test(t)})&&why('ไม่รู้จัก')==='ทำรายการไม่สำเร็จ ลองใหม่');
+    r.push(Object.keys(WHY).every(w=>{const t=wtx(w,'ก'.repeat(20));return typeof t==='string'&&t.length>3&&t.length<=60&&!/undefined|NaN/.test(t)})&&wtx('ไม่รู้จัก')==='ทำรายการไม่สำเร็จ ลองใหม่');
     {const t=sumTxt(3,['ก','ข','ค','ง'],['จ'],2);r.push(/^มีคำขอเป็นเพื่อน 3 คน/.test(t)&&/ก ข ค และอีก 1 คน/.test(t)&&sumTxt(0,[],[],0)==='')}}
    finally{S.fr196=keep;Object.assign(SV,k2)}
    if(r.some(v=>v!==true))is.push('เพื่อน: ทดลองจัดการรายชื่อผิด '+JSON.stringify(r));
@@ -32467,9 +32467,9 @@ try{PV9.__BC125.cal()}catch(e){console.error('BC313',e)}/* รอบ 313: ตั
  const noCam=()=>{if(!(S.hp>0))return 'ตอนนี้ส่องกล้องไม่ได้';if(TB.on)return 'กำลังรับทัณฑ์สายฟ้า ส่องกล้องไม่ได้';if(CAST.on)return 'กำลังร่ายวิชา รอสักครู่';if(S.fl||S.boat)return 'ลงถึงพื้นก่อน จึงส่องกล้องได้';if(ride())return 'ลงจากรถก่อน จึงส่องกล้องได้';if(pvp())return 'เพิ่งสู้กับผู้เล่น รอสิบวินาทีก่อน';const m=threat();return m?'มี'+MD[m.k].n+'ไล่อยู่ ส่องกล้องไม่ได้':''};
  const hpR=()=>{try{const m=mhp();return m>0&&Number.isFinite(S.hp)?S.hp/m:1}catch(e){return 1}};
  /* ---------- เริ่ม ---------- */
- const start=async(u,n,re)=>{const F=FR();if(!F)return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);n=F.clean(n,20)||'เพื่อน';if(CM.busy)return;const w=noCam();if(w)return say(w,1);if(!net())return say(F.why('off'),1);
+ const start=async(u,n,re)=>{const F=FR();if(!F)return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);n=F.clean(n,20)||'เพื่อน';if(CM.busy)return;const w=noCam();if(w)return say(w,1);if(!net())return say(F.wtx('off'),1);
   if(CM.on)stop('swap');CM.busy=Date.now();const h=mn,late=setTimeout(()=>{if(CM.busy)say('กำลังเปิดกล้อง',1)},700);let r=null;try{r=await F.call({o:'cam',a:'on',u})}catch(e){er('ขอส่องกล้อง',e)}finally{clearTimeout(late);CM.busy=0}
-  if(!r||r.ok!==1)return say(F.why(r&&r.w,n),1);
+  if(!r||r.ok!==1)return say(F.wtx(r&&r.w,n),1);
   const w2=noCam(),gone=!(mode==='menu'&&mn===h)&&mode!=='play';/* ระหว่างรอผู้เล่นไปพิมพ์หรือยืนยันอย่างอื่นแล้ว ไม่เปิดกล้องขึ้นมาขวาง */
   if(w2||gone||!net()||!Number.isFinite(r.x)||!Number.isFinite(r.y)){F.call({o:'cam',a:'off'});return w2?say(w2,1):undefined}
   begin(u,F.clean(r.n,20)||n,r,re)};

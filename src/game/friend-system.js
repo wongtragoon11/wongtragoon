@@ -42,9 +42,9 @@ try{(()=>{
  const noCam=()=>{if(!(S.hp>0))return 'ตอนนี้ส่องกล้องไม่ได้';if(TB.on)return 'กำลังรับทัณฑ์สายฟ้า ส่องกล้องไม่ได้';if(CAST.on)return 'กำลังร่ายวิชา รอสักครู่';if(S.fl||S.boat)return 'ลงถึงพื้นก่อน จึงส่องกล้องได้';if(ride())return 'ลงจากรถก่อน จึงส่องกล้องได้';if(pvp())return 'เพิ่งสู้กับผู้เล่น รอสิบวินาทีก่อน';const m=threat();return m?'มี'+MD[m.k].n+'ไล่อยู่ ส่องกล้องไม่ได้':''};
  const hpR=()=>{try{const m=mhp();return m>0&&Number.isFinite(S.hp)?S.hp/m:1}catch(e){return 1}};
  /* ---------- เริ่ม ---------- */
- const start=async(u,n,re)=>{const F=FR();if(!F)return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);n=F.clean(n,20)||'เพื่อน';if(CM.busy)return;const w=noCam();if(w)return say(w,1);if(!net())return say(F.why('off'),1);
+ const start=async(u,n,re)=>{const F=FR();if(!F)return say('ส่องกล้องใช้ไม่ได้ตอนนี้',1);n=F.clean(n,20)||'เพื่อน';if(CM.busy)return;const w=noCam();if(w)return say(w,1);if(!net())return say(F.wtx('off'),1);
   if(CM.on)stop('swap');CM.busy=Date.now();const h=mn,late=setTimeout(()=>{if(CM.busy)say('กำลังเปิดกล้อง',1)},700);let r=null;try{r=await F.call({o:'cam',a:'on',u})}catch(e){er('ขอส่องกล้อง',e)}finally{clearTimeout(late);CM.busy=0}
-  if(!r||r.ok!==1)return say(F.why(r&&r.w,n),1);
+  if(!r||r.ok!==1)return say(F.wtx(r&&r.w,n),1);
   const w2=noCam(),gone=!(mode==='menu'&&mn===h)&&mode!=='play';/* ระหว่างรอผู้เล่นไปพิมพ์หรือยืนยันอย่างอื่นแล้ว ไม่เปิดกล้องขึ้นมาขวาง */
   if(w2||gone||!net()||!Number.isFinite(r.x)||!Number.isFinite(r.y)){F.call({o:'cam',a:'off'});return w2?say(w2,1):undefined}
   begin(u,F.clean(r.n,20)||n,r,re)};

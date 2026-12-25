@@ -1011,7 +1011,7 @@ MS.forEach(m=>{if(BOSSES.includes(m.k)&&!m.dead)m.hp=MD[m.k].hp});
    const others=(await fetchOnline()).filter(v=>v.id!==u.uid).sort((a,b)=>a.n.localeCompare(b.n,'th'));
    const show=ix=>{/* รอบ 318: รายชื่ออย่างเดียว ตัวเองอยู่ท้ายสุด กลับจากเมนูของใครมาอยู่ที่ชื่อคนนั้น */
     const it=others.map(v=>({t:v.n,v})).concat([{t:String(S.pname||'ผู้ฝึกตน')+' ตัวเอง',me:1}]);
-    menu('ผู้เล่นออนไลน์ '+it.length+' คน',it,{i:ix|0,ent:x=>{if(x.me)return say(realmName(S.step)+(typeof window.__PRSSELF==='function'?window.__PRSSELF():''),1);const i=mn?mn.i:0;playerMenu(x.v,()=>show(i))}})};
+    menu('ผู้เล่นออนไลน์',it,{i:ix|0,ent:x=>{if(x.me)return say(realmName(S.step)+(typeof window.__PRSSELF==='function'?window.__PRSSELF():''),1);const i=mn?mn.i:0;playerMenu(x.v,()=>show(i))}})};
    show(0);
   }catch(e){
    if(isPermX(e)){MP.failed=true;MP.err=e}
