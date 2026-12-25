@@ -4,7 +4,7 @@
 // นับอย่างเดียว ไม่แตะค่าใด ไม่ปฏิเสธการเขียนใด ไม่ส่งอะไรถึงผู้เล่น ปิดได้ด้วย TH_HITIN=0   ต่อจากผู้ตัดสินฝั่งคนตีของรอบ 287 (fight.js) ไม่ทับกัน
 // ของที่เซิร์ฟเวอร์ใช้คิด: การตี pvp/คนโดน/คนตี (d e s)   ผลที่คนโดนรายงาน pvp/คนตี/คนโดน x = r|ความเสียหาย|เลือดที่เหลือ   ค่าพลังของคนโดนจากบัตร pcard (df mh pw at st)
 //   ขั้นของคนโดนจากเซฟ   พลังรวมและขั้นของคนตีจากช่องตำแหน่ง (ค่าเดียวกับที่เครื่องคนโดนเห็น)   เกราะปราณจากรหัสการกระทำ kbuff กับ talw ในช่องตำแหน่ง
-// ผล: eq ตรงกับที่เซิร์ฟเวอร์คิด   sh ตรงแบบมีเกราะปราณ แยกเป็น shok เซิร์ฟเวอร์เห็นว่ากางจริง  shu ยังไม่รู้ (เซิร์ฟเวอร์เพิ่งเริ่ม หรือรหัสตกหล่น)  shx เซิร์ฟเวอร์ไม่เห็นว่ากาง
+// ผล: eq ตรงกับที่เซิร์ฟเวอร์คิด   sh ตรงแบบมีเกราะปราณ แยกเป็น shok เซิร์ฟเวอร์เห็นว่ากางจริง  shu ยังไม่รู้ (เซิร์ฟเวอร์เพิ่งเริ่ม หรือรหัสตกหล่น)  shx เซิร์ฟเวอร์ไม่เห็นว่ากาง (รอบ 320 B320-09: ผลที่โดนมาถึงก่อนรหัสกางเกราะได้ 0.6 วินาที จึงพักไว้จนตำแหน่งใบใหม่ของคนโดนมาถึงก่อนนับ)
 //   low รายงานน้อยกว่าที่ควรโดน   high มากกว่า   mid อยู่ระหว่างแบบมีกับไม่มีเกราะ   ผลที่ไม่ตรงพักไว้รอบัตรใบถัดไปก่อนนับ (บัตรช้ากว่าค่าจริงได้ราว 4 วินาที เช็คลิสต์ข้อ 80)
 //   old ตรงแบบเลขก่อนรอบ 317 (เล็กกว่าตัวคูณเลือดของขั้นเท่า) = เกมรุ่นเก่าที่ยังไม่รีเซ็ต นับแยก หลักฐานเริ่มนับใหม่จนกว่าจะหมด (tally.js)   hpx เลือดที่เหลือหลังโดนมากกว่าที่เป็นไปได้ (เลือดเต็มลบความเสียหายครั้งนั้น)
 //   ขึ้นต้นด้วย u = ศิษย์ ผู้อาวุโส และสัตว์อสูรของผู้เล่นอื่นตีตัวผู้เล่น (รอบ 317 เครื่องคนโดนรายงานหนึ่งในสี่ครั้ง x = q|u|ชนิด|ความเสียหาย|เลือดที่เหลือ)
@@ -18,7 +18,7 @@
 const fs = require('fs'), path = require('path'), P = require('../rules/pvp-in'), { real, okT, FILE } = require('./fight');
 const VFILE = path.join(__dirname, '..', 'rules', 'pvp-in-vectors.json');
 const REPX = /^r\|([0-9a-z]{1,12})\|(\d{1,3})$/, REPU = /^q\|u\|([pf])\|([0-9a-z]{1,12})\|(\d{1,3})$/, UHX = /^([pf])\|[^|]{0,24}\|\|[^|]{0,24}$/, UNX = /^([Ppf])\|[^|]{0,24}\|(p|f\d{1,2})\|([^|]{0,24})$/, REPV = /^q\|v\|([Ppf])\|(p|f\d{1,2})\|([0-9a-z]{1,12})\|(\d{1,3})$/, ACTX = /^[A-Z]([a-z0-9.]*):([0-9a-z]{1,4})$/, SHC = /^x?(kbuff|talw)$/, SEQ = 1679616;
-const HT = 15000, HOLD = 6000, TOL = .02, SLACK = 3000, IDLE = 60000, PMAX = 16, KEYS = 5000, HMAX = 2000;
+const HT = 15000, HOLD = 6000, TOL = .02, SLACK = 3000, IDLE = 60000, PMAX = 16, KEYS = 5000, HMAX = 2000, LAST = 6;
 const fin = v => typeof v === 'number' && Number.isFinite(v), int = v => (Number.isInteger(v) && v >= 0 ? v : -1);
 // ป้องกันสูงสุดของศิษย์ขั้นหนึ่ง = พื้นฐาน x แต้มสงครามสำนักเต็ม 5 เท่า x ชุดร้านหยกเต็ม 1.6 เท่า (sect-npc-system.js fDef) ป้องกันของสัตว์อสูรคิดจากขั้นและความแข็งแกร่ง (pDef)
 const FDMX = st => Math.ceil((20 + 12 * st) * 8), PTD = (rm, st) => Math.round((20 + 12 * rm) * (1 + .08 * st)), ptOf = t => { const rm = t && fin(t[4]) ? Math.floor(t[4]) : -1, st = t && fin(t[9]) ? Math.floor(t[9]) : -1, m = t && fin(t[12]) ? t[12] : 0; return rm >= 0 && rm < 60 && st >= 0 && st <= 20 ? [rm, st, m] : null; }, nkOf = k => (k.endsWith('|u') ? 'unorep' : /\|v(p|f\d{1,2})$/.test(k) ? 'vnorep' : 'norep');
@@ -38,9 +38,12 @@ class HitIn {
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้คิดความเสียหายฝั่งคนโดนผิดพลาด', this.lastE); }
   tune(m) { this.want = m; if (this.mode) this.mode = m; } tuneU(m) { this.um = m; } tuneV(m) { this.vm = m; } // รอบ 317: เลื่อนหรือถอยโหมดระหว่างทำงาน
   note(id, bad, u, k) { this.cnt[k]++; if (this.tap) this.tap(id, bad, u, k); } // นับหนึ่งผล แล้วบอกสมุดนับผลเทียบ (tally.js)
-  // ผลล่าสุดที่จับคู่ได้ของคู่นี้ มาอีกครั้งใน HT = ผลเดิม   ไม่ใช้ตอนยังจับคู่กับการตีที่ค้างได้ จึงไม่ทำให้การตีจริงถูกข้าม
-  got(k, dm, now) { if (this.last.size < KEYS || this.last.has(k)) this.last.set(k, [dm, now]); }
-  dupe(k, dm, now) { const a = this.last.get(k); if (!a || now - a[1] > HT || Math.abs(dm - a[0]) > a[0] * TOL + 1) return false; this.cnt.dup++; return true; }
+  // ผลที่จับคู่ได้ของคู่นี้ใน HT ไม่เกิน LAST รายการ [ผล, เวลา, การตีที่ถูกจับคู่, 1 = ไม่มีเกราะ]   ใช้เฉพาะผลที่เข้ากับการตีที่ค้างไม่ได้ จึงไม่ทำให้การตีจริงถูกข้าม
+  // เท่ากับผลก่อนหน้า = ผลเดิมมาซ้ำ   เข้ากับการตีที่ถูกจับคู่ไปแล้ว = ผลซ้ำของครั้งก่อนมาแย่งจับคู่ไป เพราะแรงใกล้กันพอดี ตัวจริงจึงมาทีหลัง (B320-10)
+  got(k, dm, now, h, bf) { let a = this.last.get(k); if (!a) { if (this.last.size >= KEYS) return; this.last.set(k, a = []); } a.push([dm, now, h, bf]); if (a.length > LAST) a.shift(); }
+  dupe(k, dm, now, fits) { const a = this.last.get(k); if (!a || !a.some(q => now - q[1] <= HT && (Math.abs(dm - q[0]) <= q[0] * TOL + 1 || fits([q[2]])))) return false; this.cnt.dup++; return true; }
+  // ผลที่เข้ากับการตีที่ค้างได้เฉพาะแบบมีเกราะ ทั้งที่ไม่เห็นว่ากาง และเท่ากับผลแบบไม่มีเกราะที่เพิ่งจับคู่ = ผลเดิมมาซ้ำตอนมีการตีแรงสองเท่าค้างอยู่ ไม่ใช่เกราะปลอม
+  dupe1(k, dm, now) { const a = this.last.get(k); if (!a || !a.some(q => q[3] === 1 && now - q[1] <= HT && Math.abs(dm - q[0]) <= q[0] * TOL + 1)) return false; this.cnt.dup++; return true; }
   who(u, now) { let a = this.pl.get(u); if (!a) this.pl.set(u, a = { pw: -1, pw0: -1, lv: -1, seq: -1, unk: 0, t: now }); a.t = now; return a; }
   // รหัสการกระทำในช่องตำแหน่งเก็บ 6 รหัสล่าสุดและส่งซ้ำทุกครั้ง นับเฉพาะรหัสใหม่ตามเลขลำดับ รหัสตกหล่น = ยังไม่รู้ว่ากางเกราะอยู่หรือไม่
   act(u, s, now) {
@@ -53,7 +56,7 @@ class HitIn {
     if (!this.mode) return; const now = this.o.now(); let t0 = 0n;
     for (const op of ops) {
       const p = op.p, v = op.v;
-      if (p[0] === 'presence') { if (p.length === 3 && v !== null && typeof v === 'object') this.row(p[2], v, now); else if (p.length === 4 && (p[3] === 'pw' || p[3] === 'lv' || p[3] === 'a' || p[3] === 'pt')) this.row(p[2], { [p[3]]: v }, now); if (this.hold.length && this.hold.some(q => q.v === 'p' && q.target === p[2])) this.again(p[2], now); continue; }
+      if (p[0] === 'presence') { if (p.length === 3 && v !== null && typeof v === 'object') this.row(p[2], v, now); else if (p.length === 4 && (p[3] === 'pw' || p[3] === 'lv' || p[3] === 'a' || p[3] === 'pt')) this.row(p[2], { [p[3]]: v }, now); else if (p.length === 4 && p[3] === 't' && v !== null) { const A = this.pl.get(p[2]); if (A) A.t = now; } if (this.hold.length && this.hold.some(q => (q.v === 'p' || q.sh) && q.target === p[2])) this.again(p[2], now); continue; }
       if (p[0] === 'pcard') { if (p.length >= 2 && this.hold.length) this.again(p[1], now); continue; }
       if (p[0] !== 'pvp' || p.length !== 4 || v === null || typeof v !== 'object' || !auth || auth.uid !== p[2]) continue;
       if (!t0) t0 = process.hrtime.bigint();
@@ -85,16 +88,18 @@ class HitIn {
   }
   count(target, f, now, late) {
     if (late) this.cnt.late++; if (f.old) return this.note('hitin', 1, target, 'old'); if (f.bf === 1) return this.note('hitin', 0, target, 'eq'); this.cnt.sh++;
-    const A = this.pl.get(target), dur = Math.max(this.V.sh.kbuff, this.V.sh.talw) * 1000 + SLACK;
-    if ((this.sh.get(target) || 0) >= f.t - SLACK) this.note('hitin', 0, target, 'shok'); else if (!A || f.t - A.unk < dur || f.t - this.t0 < dur) this.cnt.shu++; else this.note('hitin', 1, target, 'shx'); // shu ยังไม่รู้ ไม่ใช่หลักฐานทั้งสองทาง
+    const r = this.shAt(target, f.t); if (r >= 0) return this.shNote(target, r); if (this.hold.length >= HMAX) { this.cnt.drop++; return; } this.hold.push({ target, t: now, sh: f.t }); // ยังไม่เห็นว่ากาง รอตำแหน่งใบถัดไปก่อนนับ
   }
+  // เกราะปราณของ u ตอนเวลา t  1 เห็นว่ากาง  0 ยังไม่รู้ (ไม่ใช่หลักฐานทั้งสองทาง)  -1 ไม่เห็นว่ากาง
+  shAt(u, t) { if ((this.sh.get(u) || 0) >= t - SLACK) return 1; const A = this.pl.get(u), dur = Math.max(this.V.sh.kbuff, this.V.sh.talw) * 1000 + SLACK; return !A || t - A.unk < dur || t - this.t0 < dur ? 0 : -1; }
+  shNote(u, r) { if (r > 0) this.note('hitin', 0, u, 'shok'); else if (r < 0) this.note('hitin', 1, u, 'shx'); else this.cnt.shu++; }
   // เลือดที่เหลือหลังโดน ต้องไม่เกินเลือดเต็มลบความเสียหายครั้งนั้น (เผื่อปัดเศษและบัตรช้า 2 ส่วนร้อย) เกิน = เลือดไม่ลดตามที่บอกว่าโดน เลือดบนบัตรเป็นหน่วยก่อนคูณ เพิ่งเปลี่ยนขั้นใช้ตัวคูณที่มากกว่า
   hpSee(target, c, dm, pct) { if (!(pct >= 0)) return; const m = c.mh * Math.max(P.unit(c.st), P.unit(c.sv)); if (pct > Math.max(0, 1 - dm / m) * 100 + 2) this.note('hitin', 1, target, 'hpx'); }
   // ศิษย์และสัตว์อสูรตีตัวผู้เล่น: เทียบแบบเดียวกัน ส่งแค่หนึ่งในสี่ครั้ง ไม่ตรงก็พักรอบัตรใบถัดไปเหมือนกัน มีแต่เกมตั้งแต่รอบ 317 ที่ส่ง จึงไม่ลองเลขแบบเก่า
   replyU(target, attacker, src, dm, now) {
     const k = target + '|' + attacker + '|u', L0 = this.pend.get(k) || []; while (L0.length && now - L0[0].t > HT) { L0.shift(); this.cnt.unorep++; }
     if (!L0.length) { this.pend.delete(k); this.cnt.uorph++; return; } const c = this.card(target), A = this.pl.get(attacker) || { pw: 0, pw0: -1, lv: -1 }; if (!c) { this.cnt.nocard++; return; }
-    const f = this.fit1(L0, dm, c, A.pw >= 0 ? A : Object.assign({}, A, { pw: 0 }), {}, 0); if (f) { this.got(k, dm, now); this.cnt.unorep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.countU(target, f); return; } if (this.dupe(k, dm, now)) return;
+    const f = this.fit1(L0, dm, c, A.pw >= 0 ? A : Object.assign({}, A, { pw: 0 }), {}, 0); if (f) { this.got(k, dm, now, L0[f.i]); this.cnt.unorep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.countU(target, f); return; } if (this.dupe(k, dm, now, h => this.fit1(h, dm, c, A.pw >= 0 ? A : Object.assign({}, A, { pw: 0 }), {}, 0))) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; return; } this.hold.push({ target, attacker, dm, L: L0.slice(), t: now, w: {}, u: src });
   }
   // รอบ 320 ศิษย์และสัตว์อสูรโดนตี: ค่าของหน่วยรบที่เป็นไปได้ [{ step def mh }] ใหม่สุดอยู่หน้า   ป้องกันบนบัตรที่เกินเพดานของขั้นคิดเท่าเพดาน
@@ -113,7 +118,7 @@ class HitIn {
   replyV(target, attacker, code, dm, now, pct) {
     const k = target + '|' + attacker + '|v' + code, L = this.pend.get(k) || []; while (L.length && now - L[0].t > HT) { L.shift(); this.cnt.vnorep++; }
     if (!L.length) { this.pend.delete(k); this.cnt.vorph++; return; } const U = this.unitOf(target, code, L[L.length - 1].nm); if (!U.length) { this.cnt.vnon++; return; }
-    const f = this.fitV(L, dm, U, attacker, code); if (f) { this.got(k, dm, now); this.cnt.vnorep += f.i; L.splice(0, f.i + 1); if (!L.length) this.pend.delete(k); this.countV(target, f, dm, pct); return; } if (this.dupe(k, dm, now)) return;
+    const f = this.fitV(L, dm, U, attacker, code); if (f) { this.got(k, dm, now, L[f.i]); this.cnt.vnorep += f.i; L.splice(0, f.i + 1); if (!L.length) this.pend.delete(k); this.countV(target, f, dm, pct); return; } if (this.dupe(k, dm, now, h => this.fitV(h, dm, U, attacker, code))) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; return; } this.hold.push({ target, attacker, dm, L: L.slice(), t: now, w: {}, v: code, pct }); // ไม่ตรง รอบัตรหรือช่องตำแหน่งใบถัดไปก่อนนับ
   }
   countU(target, f) { this.note('unit', 0, target, f.bf === 1 ? 'ueq' : 'ush'); }
@@ -121,16 +126,16 @@ class HitIn {
     const k = target + '|' + attacker, L0 = this.pend.get(k) || []; while (L0.length && now - L0[0].t > HT) { L0.shift(); this.cnt.norep++; }
     if (!L0.length) { this.pend.delete(k); this.cnt.orph++; return; } const c = this.card(target), A = this.pl.get(attacker);
     if (!c) { this.cnt.nocard++; L0.shift(); return; } if (!A || A.pw < 0) { this.cnt.nopw++; L0.shift(); return; }
-    const w = {}, f = this.fit(L0, dm, c, A, w); if (f) { this.got(k, dm, now); if (!f.old) this.hpSee(target, c, dm, pct); this.cnt.norep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.count(target, f, now, 0); return; } if (this.dupe(k, dm, now)) return;
+    const w = {}, f = this.fit(L0, dm, c, A, w); if (f && !f.old && f.bf !== 1 && this.shAt(target, f.t) < 0 && this.dupe1(k, dm, now)) return; if (f) { this.got(k, dm, now, L0[f.i], f.bf); if (!f.old) this.hpSee(target, c, dm, pct); this.cnt.norep += f.i; L0.splice(0, f.i + 1); if (!L0.length) this.pend.delete(k); this.count(target, f, now, 0); return; } if (this.dupe(k, dm, now, h => this.fit1(h, dm, c, A, {}, 0))) return;
     if (this.hold.length >= HMAX) { this.cnt.drop++; L0.shift(); return; } this.hold.push({ target, attacker, dm, L: L0.slice(), t: now, w }); L0.shift(); if (!L0.length) this.pend.delete(k); // ไม่ตรง ยังไม่นับ รอบัตรใบถัดไป
   }
   // บัตรใบใหม่ของคนโดนมาถึง คิดผลที่พักไว้ซ้ำด้วยค่าใหม่
   again(target, now) {
-    for (let i = this.hold.length - 1; i >= 0; i--) { const q = this.hold[i]; if (q.target !== target) continue; if (q.v) { const f = this.fitV(q.L, q.dm, this.unitOf(target, q.v, q.L[q.L.length - 1].nm), q.attacker, q.v); if (f) { this.hold.splice(i, 1); this.countV(target, f, q.dm, q.pct); } continue; } const c = this.card(target), A = this.pl.get(q.attacker); if (!c || (!A && !q.u)) continue; const f = this[q.u ? 'fit1' : 'fit'](q.L, q.dm, c, A && A.pw >= 0 ? A : { pw: 0, pw0: -1, lv: A ? A.lv : -1 }, q.w, 0); if (f) { this.hold.splice(i, 1); if (q.u) this.countU(target, f); else this.count(target, f, now, 1); } }
+    for (let i = this.hold.length - 1; i >= 0; i--) { const q = this.hold[i]; if (q.target !== target) continue; if (q.sh) { if (this.shAt(target, q.sh) > 0) { this.hold.splice(i, 1); this.shNote(target, 1); } continue; } if (q.v) { const f = this.fitV(q.L, q.dm, this.unitOf(target, q.v, q.L[q.L.length - 1].nm), q.attacker, q.v); if (f) { this.hold.splice(i, 1); this.countV(target, f, q.dm, q.pct); } continue; } const c = this.card(target), A = this.pl.get(q.attacker); if (!c || (!A && !q.u)) continue; const f = this[q.u ? 'fit1' : 'fit'](q.L, q.dm, c, A && A.pw >= 0 ? A : { pw: 0, pw0: -1, lv: A ? A.lv : -1 }, q.w, 0); if (f) { this.hold.splice(i, 1); if (q.u) this.countU(target, f); else this.count(target, f, now, 1); } }
   }
   sweep(now) {
-    this.sweepT = now; for (let i = this.hold.length - 1; i >= 0; i--) { const q = this.hold[i]; if (now - q.t < HOLD) continue; this.hold.splice(i, 1); if (q.v) { this.note('vict', 1, q.target, 'vbad'); continue; } if (q.u) { this.note('unit', 1, q.target, 'ubad'); continue; } this.note('hitin', 1, q.target, q.w.lo !== undefined && q.dm < q.w.lo * (1 - TOL) - 1 ? 'low' : q.w.hi !== undefined && q.dm > q.w.hi * (1 + TOL) + 1 ? 'high' : 'mid'); }
-    for (const [k, L] of this.pend) { while (L.length && now - L[0].t > HT) { L.shift(); this.cnt[nkOf(k)]++; } if (!L.length) this.pend.delete(k); } for (const [k, a] of this.last) if (now - a[1] > HT) this.last.delete(k);
+    this.sweepT = now; for (let i = this.hold.length - 1; i >= 0; i--) { const q = this.hold[i]; if (now - q.t < HOLD) continue; if (q.sh) { const A = this.pl.get(q.target), nw = !!A && A.t > q.t, r = this.shAt(q.target, q.sh); if (r < 0 && !nw && now - q.t < 4 * HOLD) continue; this.hold.splice(i, 1); this.shNote(q.target, r < 0 && !nw ? 0 : r); continue; } /* ยังไม่มีตำแหน่งใบใหม่จากคนโดนเลย = เน็ตเขาขาด ยังไม่รู้ */ this.hold.splice(i, 1); if (q.v) { this.note('vict', 1, q.target, 'vbad'); continue; } if (q.u) { this.note('unit', 1, q.target, 'ubad'); continue; } this.note('hitin', 1, q.target, q.w.lo !== undefined && q.dm < q.w.lo * (1 - TOL) - 1 ? 'low' : q.w.hi !== undefined && q.dm > q.w.hi * (1 + TOL) + 1 ? 'high' : 'mid'); }
+    for (const [k, L] of this.pend) { while (L.length && now - L[0].t > HT) { L.shift(); this.cnt[nkOf(k)]++; } if (!L.length) this.pend.delete(k); } for (const [k, a] of this.last) if (now - a[a.length - 1][1] > HT) this.last.delete(k);
     if (now - (this.idleT || 0) > IDLE) { this.idleT = now; for (const [u, a] of this.pl) if (now - a.t > 10 * IDLE) { this.pl.delete(u); this.sh.delete(u); } for (const [u, t] of this.sh) if (t < now) this.sh.delete(u); }
   }
   // โหมด 2: คืนความเสียหายที่เซิร์ฟเวอร์ตัดสิน 0 = ไม่แน่ใจ ให้เครื่องคนโดนคิดเอง  ป้องกันบนบัตรที่เกินเพดานของขั้นคิดเท่าเพดาน
