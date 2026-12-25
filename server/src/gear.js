@@ -53,8 +53,9 @@ class Gear {
 }
 // ต้องเปิดหลังผู้ตัดสินการต่อสู้ (fight.js) ซึ่งตั้ง engine.pre เป็นของตัวเอง ที่นี่ต่อท้ายตัวเดิมเสมอ
 function start(srv, o) {
-  const E = srv.engine, X = new Gear(Object.assign({ store: srv.store, now: srv.o.now }, o || {})), w0 = E.onWrite; let p0 = null; const hook = (ops, auth) => { if (p0) ops = p0(ops, auth); return ops.length ? X.pre(ops, auth) : ops; };
-  X.live = () => E.pre === hook; X.link = () => { if (E.pre !== hook) { p0 = E.pre || null; E.pre = hook; } }; X.link();
+  const E = srv.engine, X = new Gear(Object.assign({ store: srv.store, now: srv.o.now }, o || {})), w0 = E.onWrite; let p0 = null, ping = 0; const hook = (ops, auth) => { ping++; if (p0) ops = p0(ops, auth); return ops.length ? X.pre(ops, auth) : ops; };
+  // ดูจากการเรียกผ่านจริงด้วยรายการว่าง ไม่ใช่ดูว่าเป็นตัวเดียวกันไหม ตัวอื่นที่มาครอบทีหลังแล้วส่งต่อให้เราถือว่ายังต่ออยู่ ไม่อย่างนั้นตัวซ่อมต่อซ้ำเป็นวงกลมแล้วเรียกตัวเองไม่จบ
+  X.live = () => { const n = ping; try { if (E.pre) E.pre([], null); } catch (e) { return false; } return ping > n; }; X.link = () => { if (!X.live()) { p0 = E.pre || null; E.pre = hook; } }; X.link();
   E.onWrite = (ops, auth) => { try { X.seen(ops); } catch (e) { X.oops(e); } if (w0) w0(ops, auth); }; srv.S.gear = X; return X;
 }
 module.exports = { Gear, start, need, plOk, plC };
