@@ -19,11 +19,11 @@
   "thai-db.js",
   "tools/cliplib.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r323/t_clip323.js",
-  "tools/precheck.js"
+  "tools/tests-r209/r323/t_clip323.js"
  ],
- "t": 1798200434722,
+ "t": 1798200962398,
  "branch": "HEAD",
- "sha": "63c989c0e1f5"
+ "sha": "ad9fd37df316"
 }
