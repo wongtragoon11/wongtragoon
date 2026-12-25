@@ -2,8 +2,16 @@
  "r": "313",
  "doing": "ไปช่วย (ผู้บงการพิมพ์ในแชตนี้ 25 ธ.ค. 10:11) และสั่งในแชตนี้ 10:12 ให้ทุกแชตลงเว็บ: ดูว่างานไหนเสร็จแล้วยังไม่ขึ้น แล้วช่วยให้ 311 ขึ้นก่อน",
  "state": "on",
- "files": [],
- "t": 1798168446183,
+ "files": [
+  "src/game/combat-system.js",
+  "src/game/lock.json",
+  "src/game/sect-npc-system.js",
+  "src/game/security-guard.js",
+  "src/game/ui-manager.js",
+  "src/game/world-system.js",
+  "tools/tests-r209/r304/t_pw304.js"
+ ],
+ "t": 1798169776643,
  "branch": "round313",
- "sha": "b13b05244562"
+ "sha": "e3bc3c1d7b65"
 }
