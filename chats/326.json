@@ -22,6 +22,7 @@
   "src/game/jade-bag.js",
   "src/game/jade-gear.js",
   "src/game/jade-shop.js",
+  "src/game/sect-npc-system.js",
   "src/game/sound-late.js",
   "src/game/topup-system.js",
   "src/game/ui-manager.js",
@@ -29,6 +30,9 @@
   "src/game/world-system.js",
   "src/modern/core/engine.js",
   "src/modern/systems/bodySystem.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/lifeSystem.js",
+  "src/modern/systems/radioSystem.js",
   "tools/drumkit/README.md",
   "tools/drumkit/build.py",
   "tools/drumkit/build0.py",
@@ -118,13 +122,9 @@
   "tools/drumkit/snd/y_crash2b.mp3",
   "tools/drumkit/snd/y_hhclosed.2.mp3",
   "tools/drumkit/snd/y_hhclosed.mp3",
-  "tools/drumkit/snd/y_hhhalf.mp3",
-  "tools/drumkit/snd/y_hhopen.mp3",
-  "tools/drumkit/snd/y_hhped.2.mp3",
-  "tools/drumkit/snd/y_hhped.mp3",
-  "tools/drumkit/snd/y_hhtight.2.mp3"
+  "tools/drumkit/snd/y_hhhalf.mp3"
  ],
- "t": 1798213971125,
- "branch": "round326",
- "sha": "87929505ed4e"
+ "t": 1798214068283,
+ "branch": "round326m",
+ "sha": "0ece62b4a83f"
 }
