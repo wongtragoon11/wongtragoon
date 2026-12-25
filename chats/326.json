@@ -28,6 +28,8 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "src/modern/systems/bodySystem.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/radioSystem.js",
   "tools/drumkit/README.md",
   "tools/drumkit/build.py",
   "tools/drumkit/build0.py",
@@ -120,11 +122,9 @@
   "tools/drumkit/snd/y_hhhalf.mp3",
   "tools/drumkit/snd/y_hhopen.mp3",
   "tools/drumkit/snd/y_hhped.2.mp3",
-  "tools/drumkit/snd/y_hhped.mp3",
-  "tools/drumkit/snd/y_hhtight.2.mp3",
-  "tools/drumkit/snd/y_hhtight.mp3"
+  "tools/drumkit/snd/y_hhped.mp3"
  ],
- "t": 1798220964171,
+ "t": 1798221230183,
  "branch": "round326m",
- "sha": "82f3966551a1"
+ "sha": "ed4a01797725"
 }
