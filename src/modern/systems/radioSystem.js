@@ -145,7 +145,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(Sb.tk!==tk){try{if(typeof un==='function')un()}catch(e){}return false}Sb.un=typeof un==='function'?un:null;if(!Sb.un){Sb.tk=null;Sb.u=''}return !!Sb.un}catch(e){Sb.un=null;Sb.tk=null;Sb.u='';bad('ฟังข้อมูลเพลงในรถ',e);return false}};
  /* ---------- รอบ 269 รถรอบตัว: NR.L รถของผู้เล่นคนอื่นในระยะ RHOLD เรียงใกล้ไปไกล (u เจ้าของ x y ช่องของตัวรถที่ใกล้เราที่สุด d ระยะ e หมดสัญญาเป็นวินาที n ชื่อเจ้าของ) NR.own รถของเราเองตอนเราไม่ได้นั่งอยู่
     NR.in เวลาที่รถแต่ละคันเข้าระยะ NR.sub ตัวฟังแถวเพลงของรถรอบตัว (รหัสเจ้าของ ไป ตัวฟัง) NR.cur รถคันที่เครื่องนี้เลือกฟังอยู่ NR.subs NR.loads เวลาที่เริ่มฟังและโหลดเพลงในนาทีล่าสุด (งบ) ---------- */
- const NR={t:0,L:[],own:null,in:new Map(),sub:new Map(),cur:'',subs:[],loads:[],said:'',scanN:0,stepN:0,pickN:0,budN:0,subN:0,loadN:0,err:0};
+ const NR={t:0,L:[],own:null,in:new Map(),sub:new Map(),prv:new Map(),wT:0,cur:'',subs:[],loads:[],said:'',scanN:0,stepN:0,pickN:0,budN:0,subN:0,loadN:0,err:0};
  /* รอบ 324 (B324-03 ผู้บงการแจ้ง 25 ธ.ค. 2569 18:36 เพลงไม่ออกนอกรถในโลกผู้ฝึกตน): เพลงจากรถได้ยินนอกรถทุกโลกที่รถเข้าได้ ถามระบบรถ ห้ามถาม MW.inMw อย่างเดียว ของใหม่ที่เล่นในรถใช้ outW ตัวเดียวกัน */
  const outW=()=>{try{if(MW.inMw===true)return true;const c=CARS();return !!(c&&c.inDrv&&c.inDrv())}catch(e){return false}};
  const outOk=()=>{try{return outW()&&!DEV.ios&&!CFG.xo}catch(e){return false}};
@@ -225,14 +225,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     รถที่เรานั่งอยู่ไม่นับ (เพลงของคันนั้นเป็นเพลงในรถ ปิดเพลงเครื่องนี้ไว้ก็ไม่ย้อนมาดังทางนี้) นั่งในรถปิดกระจกไม่ได้ยินเพลงของรถคันอื่น (cabK 0) คันที่ฟังอยู่ถูกแทนเมื่ออีกคันดังกว่าเกิน 1.5 เท่า (ไม่สลับไปมาตอนสองคันดังพอกัน)
     เพลงใหม่ (ยังไม่ได้เล่นอยู่) ต้องรอรถอยู่ในระยะเกิน NDEB และไม่เกินงบโหลดต่อนาที เพลงที่เล่นไม่ได้หรือจบแล้วในเครื่องนี้ไม่นับ */
  const cabK=st=>{if(!st)return 1;try{const c=CARS();if(!c)return 0;const o=c.C&&c.C.on?+c.C.wp:(c.RD&&c.RD.on?+c.RD.wp:0);return Number.isFinite(o)?Math.max(0,Math.min(1,o))*.9:0}catch(e){return 0}};/* นั่งอยู่ในรถ: กระจกปิดไม่ได้ยินเพลงของรถคันอื่นเลย เปิดกระจกได้ยินตามที่เปิด (เต็มที่ 0.9) แบบเดียวกับเกมต้นแบบรอบ 222 และคำสั่งผู้บงการ 19 ธ.ค. 2569 เข้าไปในรถแล้วเสียงข้างนอกต้องหายไป */
+ /* รอบ 322 (B322-12): รอ SETS เฉพาะตอนคนขับเลื่อนข้ามเพลงที่ยังไม่จบ คิดจากแถวข้อมูล ไม่ใช่จากตัวเล่น  nat 1 = ฟังทันที: เพลงแรกของรถคันนั้น เงียบไปเกิน 4 วินาทีแล้วเปิดใหม่ หรือเพลงก่อนจบเอง (เผื่อ 3 วินาที) ไม่อย่างนั้นคนข้างรถเงียบทุกรอยต่อเพลง */
+ const natS=(u,r,k)=>{const n=Date.now(),m=NR.prv.get(u);if(m&&m.k===k){m.t0=r.t0;m.d=r.d;m.at=n;return}if(NR.prv.size>60)NR.prv.clear();NR.prv.set(u,{k,t0:r.t0,d:r.d,at:n,nat:!m||n-m.at>4000||(m.d>0&&r.t0>=m.t0+m.d-3000)?1:0})};
  const outWant=(st,now)=>{try{if(!outOk()){NR.cur='';return null}const k=cabK(st),L=[];
-   const add=(a,r,own)=>{if(!r||(kdOf(r.v)==='t'&&(!TK()||TK().noV())))return;const lv=live(r,own);const cur=!!(lv&&RX.cur&&RX.cur.k===lv.k);if(!lv||RX.errK===lv.k||(RX.endK===lv.k&&!lv.lp&&RX.endD===lv.d&&!cur))return;let g=spG(a.x,a.y,ROUT)*OUTK*k;
+   const add=(a,r,own)=>{if(!r||(kdOf(r.v)==='t'&&(!TK()||TK().noV())))return;const lv=live(r,own);if(lv)natS(a.u,r,lv.k);const cur=!!(lv&&RX.cur&&RX.cur.k===lv.k);if(!lv||RX.errK===lv.k||(RX.endK===lv.k&&!lv.lp&&RX.endD===lv.d&&!cur))return;let g=spG(a.x,a.y,ROUT)*OUTK*k;
      if(!(g>0)){if(cur&&NR.cur===a.u&&k>0&&spG(a.x,a.y,RHOLD)>0)g=GHOLD;else return}L.push({a,lv,g,cur,own})};
    if(NR.own){const o=OW.on;if(o&&o.e===NR.own.e)add(NR.own,o,1)}
    NR.L.forEach(a=>{if(st&&!st.own&&a.u===st.u)return;const r=nrec(a.u);if(!r||r.e!==a.e||sNow()-r.t>STALE)return;add(a,r,0)});
    if(!L.length){NR.cur='';return null}
    L.sort((p,q)=>q.g-p.g);let b=L[0];const c0=L.find(x=>x.a.u===NR.cur);if(c0&&c0!==b&&b.g<c0.g*1.5)b=c0;
-   if(!b.cur){if(!b.own&&(now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<NDEB||(b.lv.pos>=0&&b.lv.pos<SETS)))return null;NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
+   if(!b.cur){if(!b.own&&now-(NR.in.has(b.a.u)?NR.in.get(b.a.u):now)<NDEB)return null;if(!b.own&&b.lv.pos>=0&&b.lv.pos<SETS&&!(NR.prv.get(b.a.u)||{}).nat){NR.wT=now;return null}NR.loads=NR.loads.filter(t=>now-t<60000);if(NR.loads.length>=NLBUD){NR.budN++;return null}}
    if(NR.cur!==b.a.u){NR.cur=b.a.u;NR.pickN++}const w=b.lv;w.g=Math.min(OUTK,b.g);w.out=1;w.src=b.a.u;w.n=b.a.n;return w}catch(e){NR.err++;bad('เพลงของรถรอบตัว',e);return null}};
  const want=now=>{now=now||Date.now();const st=seat();RX.seat=st;scan(now);const w=st?inWant(st):null;if(w){w.g=1;w.out=0;NR.cur='';return w}return outWant(st,now)};
  /* ---------- ตัวเล่น YouTube ---------- */
@@ -556,7 +558,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    else if(CFG.off&&!RX.offSaid){const r=RIDE.rec;if(r&&RIDE.u===st.u&&r.e===st.e&&sNow()-r.t<=STALE&&live(r,0)){RX.offSaid=1;tell('เพลงในรถปิดอยู่ในเครื่องนี้'+MW.hint('rdoff268','กด 9 เพื่อเปิด','แตะ เพลงในรถ เพื่อเปิด'))}}};
  /* ตัวเฝ้าแยกจากลูปเกม: เกมหยุด (ถูกเตะ ออกจากระบบ) หรือลูปเกมค้าง เพลงต้องหยุด ไม่ค้างดังเป็นเพลงผี */
  const guard=()=>{try{if((RX.cur||RX.vis)&&(halted()||Date.now()-R.tickT>6000))hardStop()}catch(e){}};
- const carSong=()=>{try{return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3||((RX.st===0||RX.st===-1)&&Date.now()-RX.stT<6000))&&Date.now()-R.tickT<3000)}catch(e){return false}};/* รอบ 270: ช่วงต่อระหว่างเพลง (จบแล้ว หรือยังไม่เริ่ม ไม่เกิน 6 วินาที และยังมีเพลงที่ควรเล่น) ดนตรีประกอบของเกมยังไม่กลับมา จะได้ไม่โผล่คั่นทุกเพลง */
+ const carSong=()=>{try{if(Date.now()-NR.wT<1500&&Date.now()-R.tickT<3000)return true;/* รอบ 322: ระหว่างรอว่าคนขับหยุดเลื่อนคลิปหรือยัง ดนตรีของเกมไม่โผล่มาคั่น */return !!(RX.cur&&RX.w&&(RX.st===1||RX.st===3||((RX.st===0||RX.st===-1)&&Date.now()-RX.stT<6000))&&Date.now()-R.tickT<3000)}catch(e){return false}};/* รอบ 270: ช่วงต่อระหว่างเพลง (จบแล้ว หรือยังไม่เริ่ม ไม่เกิน 6 วินาที และยังมีเพลงที่ควรเล่น) ดนตรีประกอบของเกมยังไม่กลับมา จะได้ไม่โผล่คั่นทุกเพลง */
  MW.reg('radio',{R,CFG,RX,OW,OWNS,RIDE,PB,SR,QC,CH,SCH,seat,want,live,enc,dec,kOf,vidOf,clean,unent,nq,qKey,cfgOk,cfgFix,cfgLoad,cfgSave,histAdd,ownStart,ownStop,ownCommit,openM,find,hits,keyOf,keyOk,volStep,lpTog,offTog,plKill,hardStop,carSong,ctx,bind,cut,nm,DEV,isIos,padOk,padFix,selfT,ALLT,H268,NB268,TT268,GD268,GL268,nPut268,newsOk268,gOpen268,gPut268,
   /* รอบ 269 */LANDGAP,LANDMAX,ANCWIN,isSong,landTry,anchor,loopGo,NR,ROUT,RHOLD,OUTK,NSMAX,NPOOL,outOk,spG,scan,nearTick,nearOff,nrec,inWant,outWant,cabK,outW,ped9,setSong,songT,volNow,stepVol,stepOn,stepOk,xoTog,xoTxt,outRow,pedOn,pedM,ctxOut,H269,TT269,NB269,GD269,GL269,nPut269,newsOk269,gOpen269,gPut269,
   /* รอบ 322 */vOk,kdOf,okS,KP,TK,plUse,plDrop,kBox,idleQ,openY,errTx,GAP,ACKGAP,BUD,NLBUD,SETS,
