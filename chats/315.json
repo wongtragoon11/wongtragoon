@@ -3,13 +3,13 @@
  "doing": "เซิร์ฟเวอร์ตัดสินจริง เงิน ของ ขั้นพลัง แต้มฝึกฝน (ผู้บงการพิมพ์ในแชตใหม่ 25 ธ.ค. 11:36 อนุญาตให้ server ตัดสิน)",
  "state": "on",
  "files": [
-  "server/deploy/report-live.sh",
   ".github/workflows/deploy-thai.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
   "server/deploy/judge-live.sh",
   "server/deploy/judge-seal.sh",
+  "server/deploy/report-live.sh",
   "server/src/items.js",
   "server/src/judge.js",
   "server/src/money.js",
@@ -26,7 +26,7 @@
   "tools/gate.js",
   "tools/tests-r209/r293/t_srv293.js"
  ],
- "t": 1798176513490,
+ "t": 1798177123763,
  "branch": "round315",
- "sha": "7e8182ae547c"
+ "sha": "7f2710a4062f"
 }
