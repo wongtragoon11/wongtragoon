@@ -189,7 +189,6 @@
 - node tools/judgemap.js --check ตารางผู้ตัดสิน ทุกช่องข้อมูลบอกว่าใครตัดสินผล ห้ามถอยขั้น (กฎสูงสุดข้อสอง) ดูช่องที่ยังไม่ถึงเซิร์ฟเวอร์ด้วย --list
 - node tools/worldclass.js --check ตารางมาตรฐานเกมระดับโลก (กฎสูงสุดข้อสี่) และเป้าที่จะเหนือกว่า (กฎสูงสุดข้อห้า) ดูเรื่องที่ยังขาดด้วย --list ดูแถวที่ห่างเป้าพร้อมวิธีวัดด้วย --next
 - gh workflow run deploy-thai.yml --ref main -f mode=judge -f text=see (หรือ off back) สวิตช์ให้เซิร์ฟเวอร์ตัดสินจริง ดูที่ server/README.md (รอบ 315)
-- node tools/worldclass.js --check ตารางมาตรฐานเกมระดับโลก (กฎสูงสุดข้อสี่) ดูเรื่องที่ยังขาดด้วย --list
 - node tools/board.js กระดานกลางของทุกแชต (กฎสูงสุด) คำสั่ง doing say read help todo take gave back new main done อธิบายที่หัวไฟล์
 
 ช่องส่วนตัว: ค่า PRIVATE ใน build.js เปิดอยู่เสมอ ถ้าช่องส่วนตัวทำให้เกมมีปัญหา เปลี่ยนเป็น false แล้วรัน node build.js เกมจะกลับไปทำงานแบบก่อนรอบ 237 (ต้องแจ้งผู้บงการก่อน)
