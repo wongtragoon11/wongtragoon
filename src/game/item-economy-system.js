@@ -134,13 +134,13 @@ function takeGround(a,o){const i=S.ground.indexOf(a);if(i<0)return false;S.groun
  if(a.coin!=null){if(!ok(a.coin)){bugLog('เก็บของ','เหรียญบนพื้นค่าผิดปกติ ทิ้งแล้ว',a);return false}const n=Math.floor(a.coin)||1;mny('pkc,'+(a.k||''),()=>{S.coin+=n});o.push('เหรียญทอง '+n);return true}
  if(a.gold!=null){if(!ok(a.gold)){bugLog('เก็บของ','หินวิญญาณบนพื้นค่าผิดปกติ ทิ้งแล้ว',a);return false}const n=Math.floor(a.gold)||1;mny('pkg,'+(a.k||''),()=>{S.gold+=n});o.push('หินต่ำ '+(n/100).toFixed(2)+' ก้อน');return true}
  const q=Math.floor(Number(a.q==null?1:a.q));if(!I[a.id]||!ok(q)){bugLog('เก็บของ','ของบนพื้นไม่มีอยู่จริงหรือจำนวนผิด ทิ้งแล้ว',a);return false}add(a.id,q,'pick,'+(a.mine?'me,'+a.id:a.k||''));o.push(I[a.id].n+(q>1?' x'+q:''));return true}
-function autoLoot(m){const o=[],q=r=>Array.isArray(r.q)?r.q[0]+Math.floor(Math.random()*(r.q[1]-r.q[0]+1)):(r.q||1);
+function autoLoot(m){/* รอบ 342: m.R = ผลที่เซิร์ฟเวอร์สุ่มมาให้ (รูปอยู่ที่หัวไฟล์ server/rules/dice-roll.js) มีแล้วไม่สุ่มเอง ไม่มี = สุ่มในเครื่องตามเดิม */const R=m.R,RB=R&&(R.b||[]).slice(),RD=R&&Object.assign({},R.d),o=[],q=r=>Array.isArray(r.q)?r.q[0]+Math.floor(Math.random()*(r.q[1]-r.q[0]+1)):(r.q||1);
  (BOSS_DROP[m.k]||[]).forEach(r=>{if(!r)return;
-  if(r.cur){if(Math.random()>=r.p)return;const n=q(r);if(!(n>0))return;mny('bd,'+m.k+','+r.cur,()=>{S[r.cur]=(Number(S[r.cur])||0)+n});o.push('หินวิญญาณระดับ'+({sm:'กลาง',sh:'สูง',sx:'สุดยอด'}[r.cur]||'กลาง')+' '+n+' ก้อน');return}
+  if(r.cur){let n=0;if(R){const i=RB.findIndex(z=>z[0]===r.cur);if(i<0)return;n=RB.splice(i,1)[0][1]}else{if(Math.random()>=r.p)return;n=q(r)}if(!(n>0))return;mny('bd,'+m.k+','+r.cur,()=>{S[r.cur]=(Number(S[r.cur])||0)+n});o.push('หินวิญญาณระดับ'+({sm:'กลาง',sh:'สูง',sx:'สุดยอด'}[r.cur]||'กลาง')+' '+n+' ก้อน');return}
   if(!I[r.id]){bugLog('ของตก','ไม่มีไอเทม '+r.id);return}
-  const n=dropRolls(r.p,()=>q(r));if(n>0){add(r.id,n,'drop,'+m.k);o.push(I[r.id].n+' x'+n)}});
+  let n=0;if(R){n=RD[r.id]||0;delete RD[r.id]}else n=dropRolls(r.p,()=>q(r));if(n>0){add(r.id,n,'drop,'+m.k);o.push(I[r.id].n+' x'+n)}});
  HOOK.lq=(HOOK.lq|0)+1;try{S.ground.filter(a=>a&&a.x===S.x&&a.y===S.y&&!a.mine).forEach(a=>takeGround(a,o))}finally{HOOK.lq=Math.max(0,(HOOK.lq|0)-1)}/* รอบ 222 ส่วนที่ 9: ของตกเข้ากระเป๋าเอง เสียงหยิบอาวุธได้ยินคนเดียว */
- say('ได้รับ: '+(o.join(', ')||'ไม่มีของตก'));if(BOSSES.includes(m.k)){S.bd[m.k]=Date.now();say(MD[m.k].n+' จะเกิดใหม่ในอีก 30 นาที')}}
+ say('ได้รับ: '+(o.join(', ')||'ไม่มีของตก'));if(BOSSES.includes(m.k)){if(!R&&!m.late)S.bd[m.k]=Date.now();say(MD[m.k].n+' จะเกิดใหม่ในอีก 30 นาที')}}
 
 /* ตัวตรวจ dropTable (รอบที่ 13): ตารางของตกต้องถูกรูป ตัวทอยหลายครั้งต้องทำงานตรงกำหนด ไม่มีรายการที่ทำให้ได้ undefined หรือ NaN ตอนอสูรตาย
    ตัวซ่อม: ตัดแถวที่เสีย (โอกาสหรือจำนวนผิด ไม่มีไอเทมในเกม) ออกจากตาราง ไม่ให้อสูรตัวนั้นทำให้การเก็บของพังกลางทาง */
@@ -801,8 +801,9 @@ try{(()=>{
    if(ps==='cfgsafe'){ops.unshift({t:'ใช้'+nm(ps)+' โอกาส '+q.ch+'% ถ้าล้มเหลววัตถุดิบได้คืน',a:'p',ps});if(hl)ops.unshift({t:'ใช้'+nm(ps)+' และแปะ'+I[q.lk].n+' โอกาส '+lc+'% ถ้าล้มเหลววัตถุดิบและยันต์ได้คืน',a:'p',ps,L:1})}})}
   ops.push({t:'ยกเลิก',a:'x'});
   menu(txt,ops,{ent:x=>{if(x.a==='x'){mode='play';mn=null;return say('ยกเลิก')}if(window.__FORGING){mode='play';mn=null;return say('เตาหลอมกำลังทำงาน รอให้หลอมชิ้นเดิมเสร็จก่อน')}const useL=x.a==='luck'||!!x.L,ps=x.ps||'';
-   payMenu(q.fee,'ค่าหลอมศาสตรา',()=>{mode='play';mn=null;if(window.__FORGING||cnt(q.rf)<q.nrf||(q.rc&&cnt(q.rc)<1)||(useL&&cnt(q.lk)<1)||(ps&&!(window.__PCON&&window.__PCON.cnt(ps)>0))||enh(id)!==cur){payBack(q.fee,'forge');return say('วัตถุดิบเปลี่ยนไประหว่างหลอม ยกเลิกการหลอม คืนค่าหลอมแล้ว')}
+   payMenu(q.fee,'ค่าหลอมศาสตรา',()=>{mode='play';mn=null;if(window.__FORGING||cnt(q.rf)<q.nrf||(q.rc&&cnt(q.rc)<1)||(useL&&cnt(q.lk)<1)||(ps&&!(window.__PCON&&window.__PCON.cnt(ps)>0))||enh(id)!==cur||(window.__SD342&&window.__SD342.busy())){payBack(q.fee,'forge');return say('วัตถุดิบเปลี่ยนไประหว่างหลอม ยกเลิกการหลอม คืนค่าหลอมแล้ว')}
     if(ps&&!window.__PCON.use(ps)){payBack(q.fee,'forge');return say('ใช้หินหลอมไม่ได้ ยกเลิกการหลอม คืนค่าหลอมแล้ว')}
+    /* รอบ 342: เซิร์ฟเวอร์เป็นคนสุ่มผล เปิดอยู่ก็ส่งไปถาม ไม่ได้เปิดค่อยสุ่มในเครื่อง */const D342=window.__SD342;if(D342&&D342.forge({k:'e',id,L:q.L,lk:useL?1:0,ps,cur,ch:ps==='cfgsure'?100:Math.min(100,(useL?lc:q.ch)+(ps==='cfg15'?15:0)),m:[[q.rf,q.nrf]].concat(q.rc?[[q.rc,1]]:[],useL?[[q.lk,1]]:[])}))return forgeShow(id,cur,q.L,null,ps==='cfgsure'?100:Math.min(100,(useL?lc:q.ch)+(ps==='cfg15'?15:0)),useL?q.lk:null,ps==='cfgsafe'?1:0,ps);
     remN(q.rf,q.nrf);if(q.rc)remN(q.rc,1);if(useL)remN(q.lk,1);const ch=ps==='cfgsure'?100:Math.min(100,(useL?lc:q.ch)+(ps==='cfg15'?15:0)),ok=Math.random()*100<ch;if(ok)S.enh[id]=q.L;
     let sv=0;if(!ok&&ps==='cfgsafe'){add(q.rf,q.nrf);if(q.rc)add(q.rc,1);if(useL)add(q.lk,1);sv=1}try{save()}catch(e){}forgeShow(id,cur,q.L,ok,ch,useL?q.lk:null,sv,ps)},()=>{mode='play';mn=null},'forge,'+id+','+q.L)}})}
  /* การหลอม: สุ่มเวลา 2.5 ถึง 6 วินาที เสียงเครื่องสูบลม ไฟปะทุ ค้อนตีทั่งเป็นจังหวะสุ่ม แล้วจึงเฉลยผล (ผลถูกบันทึกทันทีตั้งแต่เริ่ม กันรีเฟรชหนี) */
@@ -810,9 +811,10 @@ try{(()=>{
   sd('bellows',.7);at(250,()=>sd('crackle',.5));at(500,()=>sd('firechg',.45));mp18('craft');say('เริ่มหลอม '+shortN(id)+' +'+cur+' ไป +'+L+' โอกาส '+ch+'%');
   let t=700,n=0;while(t<D-500){const k=n%3===2?'hammer':'anvil';at(t,()=>sd(k,.55+Math.random()*.2));t+=300+Math.random()*550;n++}
   at(D*.55,()=>sd('bellows',.5));at(D-350,()=>sd('swell',.5));
-  at(D,()=>{window.__FORGING=0;if(ok){sd('ring',.75);sd('levelup',.6);if(L%5===0)at(300,()=>sd('gong',.7));mp18('capdone');say('หลอมสำเร็จ '+shortN(id)+' +'+L+' '+stTxt(id,cur)+' เป็น '+stTxt(id,L)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+dfN(defn()));BQ.ev('enh')}
-   else{sd('iceshat',.7);at(150,()=>sd('thud_b',.6));at(350,()=>sd('fizzle',.7));mp18('brkfail');say('หลอมล้มเหลว '+shortN(id)+' ยังเป็น +'+cur+(sv?' วัตถุดิบ'+(lk?'และยันต์':'')+'ได้คืนครบ':' วัตถุดิบและค่าหลอมหาย'))}});
-  at(D+8000,()=>{window.__FORGING=0})}
+  const end=()=>{window.__FORGING=0;if(ok){sd('ring',.75);sd('levelup',.6);if(L%5===0)at(300,()=>sd('gong',.7));mp18('capdone');say('หลอมสำเร็จ '+shortN(id)+' +'+L+' '+stTxt(id,cur)+' เป็น '+stTxt(id,L)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+dfN(defn()));BQ.ev('enh')}
+   else{sd('iceshat',.7);at(150,()=>sd('thud_b',.6));at(350,()=>sd('fizzle',.7));mp18('brkfail');say('หลอมล้มเหลว '+shortN(id)+' ยังเป็น +'+cur+(sv?' วัตถุดิบ'+(lk?'และยันต์':'')+'ได้คืนครบ':' วัตถุดิบและค่าหลอมหาย'))}};
+  /* รอบ 342: ok = null คือรอผลจากเซิร์ฟเวอร์ มาก่อนเสียงจบก็เฉลยตรงเวลาเดิม มาช้ากว่าก็เฉลยทันทีที่มาถึง */let wt=0;const see=()=>{if(ok===null){const r=window.__SD342.res;if(!r){if(++wt===12)say('รอผลหลอมจากเซิร์ฟเวอร์');return setTimeout(see,250)}window.__SD342.res=null;if(r.w){window.__FORGING=0;return say(r.w)}ok=!!r.v}end()};at(D,see);
+  if(ok!==null)at(D+8000,()=>{window.__FORGING=0})}
  function enhMenu(host){const L=SLOTS.map(([k,n])=>({k,n,id:slotId(k)})).filter(x=>x.id);if(!L.length)return say('ยังไม่ได้สวมอุปกรณ์');
   menu((host&&host.n||'ช่างหลอมศาสตรา')+' เลือกชิ้นที่จะหลอม',L.map(x=>({t:x.n+': '+shortN(x.id)+' +'+enh(x.id)+' จาก +'+ecap(x.id)+' ตอนนี้ '+stTxt(x.id),id:x.id})),{ent:x=>enhOne(x.id,host)})}
  window.__ENH={menu:enhMenu,need};
@@ -876,9 +878,9 @@ try{(()=>{
   const L=[[rStone(t),1+Math.floor(Math.random()*2)],[rStone(t),1+Math.floor(Math.random()*2)]],e=roll(t,[[38,'h',[['l',Math.round(RW[t]*1.5)]]],[22,'h',[['lk'+t,1]]],[15,'h',[['rc'+t,1]]],[15,'h',[['c',Math.round(CW[t]*1.2)]]],[6,'a',[['ac_'+ACSK[Math.floor(Math.random()*6)]+t,1]]],[4,'j',[['rc'+t,2],['lk'+t,2],['l',Math.round(RW[t]*4)]]]]);
   const got=giveR(L.concat(e[2]),t,'box');window.__SPIN=1;sd('chestopen',.7);mp18('pick');say('เปิด'+shortN(id));[400,650,900].forEach(ms=>setTimeout(()=>sd('tick',.5),ms));
   setTimeout(()=>{window.__SPIN=0;if(e[1]!=='h'){sd('gong',.75);sd('levelup',.5)}else sd('coinpick',.7);setTimeout(()=>sd('chestclose',.4),500);say((e[1]==='j'?'แจ็กพอตหีบสมบัติ ':e[1]==='a'?'โชคดีได้เครื่องประดับ ':'')+'ได้รับ '+got)},1250);setTimeout(()=>{window.__SPIN=0},6000)};
- KILLH.push(m=>{try{if(!m||!MD[m.k])return;BQ.ev('kill',m.k);/* วัตถุดิบหลอม: อสูรธรรมดา 6% บอสได้แน่นอน */
-  const t=Math.max(0,Math.min(4,Math.floor((MRM[m.k]||0)/10)));if(BOSSES.includes(m.k)){const q=3+Math.floor(Math.random()*3),bs=rStone(t),c=Math.random()<.35,h=Math.random()<.3;itx('kbos,'+m.k+','+t,()=>{add(bs,q);if(c)add('rc'+t,1);if(h)add('ch'+t,1)});if(h)setTimeout(()=>sd('chestclose',.5),300);say('ได้รับ '+I[bs].n+' '+q+' ชิ้น'+(c?' และ'+I['rc'+t].n+' 1 ก้อน':'')+(h?' และ'+I['ch'+t].n+' 1 ใบ':''))}
-  else if(Math.random()<.008){add('ch'+t,1,'kmon,'+m.k+','+t);setTimeout(()=>sd('chestclose',.5),300);say('อสูรทิ้ง'+I['ch'+t].n+'ไว้ 1 ใบ')}else if(Math.random()<.06){const ns=rStone(t);add(ns,1,'kmon,'+m.k+','+t);say('ได้รับ '+I[ns].n+' 1 ชิ้น')}}catch(e){bugLog('ภารกิจค่าหัว',e.message)}});
+ const dk342=m=>{try{if(!m||!MD[m.k])return;const R=m.R;if(!R&&!m.late)BQ.ev('kill',m.k);if(m.sd===1)return;/* รอบ 342: ของตัวนี้รอผลจากเซิร์ฟเวอร์ (server-dice.js เรียกซ้ำพร้อม m.R) *//* วัตถุดิบหลอม: อสูรธรรมดา 6% บอสได้แน่นอน */
+  const t=Math.max(0,Math.min(4,Math.floor((MRM[m.k]||0)/10)));const s=R&&R.s||{},sk=Object.keys(s).find(k=>!/^(rc|ch)\d$/.test(k));if(BOSSES.includes(m.k)){const q=R?s[sk]:3+Math.floor(Math.random()*3),bs=R?sk:rStone(t),c=R?!!s['rc'+t]:Math.random()<.35,h=R?!!s['ch'+t]:Math.random()<.3;if(!I[bs])return;itx('kbos,'+m.k+','+t,()=>{add(bs,q);if(c)add('rc'+t,1);if(h)add('ch'+t,1)});if(h)setTimeout(()=>sd('chestclose',.5),300);say('ได้รับ '+I[bs].n+' '+q+' ชิ้น'+(c?' และ'+I['rc'+t].n+' 1 ก้อน':'')+(h?' และ'+I['ch'+t].n+' 1 ใบ':''))}
+  else if(R?s['ch'+t]:Math.random()<.008){add('ch'+t,1,'kmon,'+m.k+','+t);setTimeout(()=>sd('chestclose',.5),300);say('อสูรทิ้ง'+I['ch'+t].n+'ไว้ 1 ใบ')}else if(R?I[sk]:Math.random()<.06){const ns=R?sk:rStone(t);add(ns,1,'kmon,'+m.k+','+t);say('ได้รับ '+I[ns].n+' 1 ชิ้น')}}catch(e){bugLog('ภารกิจค่าหัว',e.message)}};KILLH.push(dk342);HOOK.dropH=(HOOK.dropH||[]).concat(dk342);
  let medC=0;setInterval(()=>{try{if(!S.bq||!Array.isArray(S.bq.L))return;if(S.med)BQ.ev('med');const z=zoneAt(S.x,S.y);if(z)S.bq.L.forEach(q=>{if(q.acc&&!q.got&&q.ty==='go'&&q.p<q.n&&q.z===z.id&&Math.hypot(S.x-q.x,S.y-q.y)<=4)BQ.ev('go',q.id)})}catch(e){}},1000);
  /* ----- วางผู้คนใหม่ ----- */
  const c=Z.find(z=>z.id==='c');
@@ -979,7 +981,7 @@ try{(()=>{/* รอบที่ 38: หินเคลื่อนย้าย�
  const _t=A.talk;A.talk=function(){const r=_t.apply(this,arguments);try{const n=npcNear();if(n&&(n.npc==='forge22'||n.npc==='forge22v')&&mode==='menu'&&mn&&Array.isArray(mn.items)&&!mn.items.some(x=>x&&x._xf)){const oe=mn.ent;
    mn.items.push({t:'ย้ายความเข้ม ย้ายระดับหลอมจากชิ้นเก่าไปชิ้นใหม่ (ใช้หินเคลื่อนย้ายความเข้ม 1 ก้อน มี '+cnt(XID)+' ก้อน)',_xf:1},{t:'ซื้อหินเคลื่อนย้ายความเข้ม ก้อนละ '+priceTxt(XP),_xf:2},{t:'ขายคืนของที่ไม่ใช้ ร้านรับซื้อทุกอย่างในกระเป๋า ได้ครึ่งราคา',_xf:3});
    mn.ent=function(x){if(x&&x._xf===1)return xfer(n);if(x&&x._xf===2)return buy(n);if(x&&x._xf===3)return recy(n);return oe.apply(this,arguments)}}}catch(e){}return r};
- KILLH.push(m=>{try{if(m&&BOSSES.includes(m.k)&&Math.random()<.2){add(XID,1,'kbx,'+m.k);say('ได้รับ หินเคลื่อนย้ายความเข้ม 1 ก้อน')}}catch(e){}});
+ const dx342=m=>{try{if(m&&m.sd!==1&&BOSSES.includes(m.k)&&(m.R?m.R.x:Math.random()<.2)){add(XID,1,'kbx,'+m.k);say('ได้รับ หินเคลื่อนย้ายความเข้ม 1 ก้อน')}}catch(e){}};KILLH.push(dx342);HOOK.dropH=(HOOK.dropH||[]).concat(dx342);
  CHK.push(()=>{const o=[];if(!I[XID]||!IDESC[XID])o.push('หินเคลื่อนย้ายความเข้ม: ข้อมูลของหาย');return o});
  window.__XFER={xfer,buy,recy};
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-11',c:[C_ITEM],h:'หินเคลื่อนย้ายความเข้ม ย้ายระดับหลอมไปอุปกรณ์ชิ้นใหม่ได้',t:'เปลี่ยนชุดใหม่ไม่ต้องหลอมใหม่ตั้งแต่ต้น',x:[

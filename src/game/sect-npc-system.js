@@ -67,11 +67,11 @@ Object.assign(NPC7,{
   {id:'deathres',n:'กายาอมตะ',d:'ถูกอสูรโจมตีจนตาย มีโอกาส 20% รอดชีวิตด้วยเลือด 1',need:12}];
  if(!S.frag)S.frag={};if(!Array.isArray(S.sec))S.sec=[];
  const hasSec=id=>S.sec.includes(id);
+ const dn342=m=>{const d=MD[m.k];if(m.sd!==1&&hasSec('sense')&&d&&d.it&&d.it.length&&(m.R?m.R.n:Math.random()<.15)){const id=d.it[0];add(id,1,'nose,'+m.k);say('จมูกหาสมบัติ ได้ '+I[id].n+' เพิ่ม 1 ชิ้น')}};HOOK.dropH=(HOOK.dropH||[]).concat(dn342);/* รอบ 342: เซิร์ฟเวอร์เป็นคนสุ่ม */
  KILLH.push(m=>{
   try{
-   const d=MD[m.k];
    if(hasSec('rec')){const h=Math.round(mhp()*.15);S.hp=Math.min(mhp(),S.hp+h);say('วิถีฟื้นไว ฟื้นเลือด '+nShort(h))}
-   if(hasSec('sense')&&d&&d.it&&d.it.length&&Math.random()<.15){const id=d.it[0];add(id,1,'nose,'+m.k);say('จมูกหาสมบัติ ได้ '+I[id].n+' เพิ่ม 1 ชิ้น')}
+   dn342(m);
    if(Math.random()<.12){const pool=SEC.filter(x=>!hasSec(x.id));
     if(pool.length){const x=pool[Math.floor(Math.random()*pool.length)];S.frag[x.id]=(S.frag[x.id]||0)+1;
      say('ได้เศษตำราลับ '+x.n+' '+S.frag[x.id]+' จาก '+x.need);
