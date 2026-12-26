@@ -3,15 +3,23 @@
  "doing": "เครื่องมือสร้างของ รอบสองของ maker-next: ร้านสาขาและอาคารห้องสำเร็จรูป วางครั้งเดียวได้ครบหลัง (districtSystem.js กับไฟล์ใหม่ maker-build สองฝั่ง ส่วน 003190)",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
+  "server/src/maker-build.js",
+  "server/src/maker.js",
+  "src/game/maker-build.js",
+  "src/game/maker.js",
+  "src/game/modern-world.js",
+  "src/game/system-keeper.js",
   "src/modern/systems/audioSystem.js",
   "src/modern/systems/cafeSystem.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/citizenSystem.js",
   "src/modern/systems/districtSystem.js",
   "src/modern/systems/marketSystem.js",
-  "src/modern/systems/worldSystem.js"
+  "src/modern/systems/worldSystem.js",
+  "tools/tests-r209/r354/t_build354.js"
  ],
- "t": 1798320743647,
+ "t": 1798321996096,
  "branch": "round354",
- "sha": "d0003ac542d3"
+ "sha": "c77708dd5a43"
 }
