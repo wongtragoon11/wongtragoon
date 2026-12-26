@@ -23,10 +23,10 @@
   "tools/maker-send.js",
   "tools/maker-tables.js",
   "tools/precheck.js",
-  "tools/tests-r209/r350/t_maker350.js",
-  "tools/tests-r209/r331/t_fix331.js"
+  "tools/tests-r209/r331/t_fix331.js",
+  "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798326343978,
+ "t": 1798326680000,
  "branch": "round353",
- "sha": "cd8da8a6b957"
+ "sha": "55a3a8e3ab59"
 }
