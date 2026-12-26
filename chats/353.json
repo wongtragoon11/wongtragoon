@@ -1,6 +1,6 @@
 {
  "r": "353",
- "doing": "เครื่องมือสร้างของ รอบแรกของ maker-next: สถานที่เป็นพื้นที่จริง แผนที่เปลี่ยนพื้นเสียง คนเดิน ทางผู้ช่วยส่งฉบับร่าง",
+ "doing": "เครื่องมือสร้างของ รอบแรกของ maker-next แตะ maker.js ทั้งสองฝั่ง audio-engine.js (surfAt zbedOf zk envKey) world-system.js whereTxt deploy-thai.yml",
  "state": "on",
  "files": [
   "FILE_MAP.md",
@@ -15,7 +15,7 @@
   "src/game/world-system.js",
   "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798321249267,
+ "t": 1798321329812,
  "branch": "round353",
  "sha": "349339bb895a"
 }
