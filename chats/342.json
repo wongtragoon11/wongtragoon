@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
+  "server/README.md",
   "server/rules/dice-roll.js",
   "server/rules/item-tables.json",
   "server/src/dice.js",
@@ -19,14 +20,16 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "thai-db.js",
+  "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/money-tables.js",
-  "server/README.md",
-  "tools/gate.js",
   "tools/precheck.js",
-  "tools/tests-r209/r267/thmode.js"
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r342/t_roll342.js",
+  "tools/realm-tables.js",
+  "tools/tests-r209/r305/t_pow305.js"
  ],
- "t": 1798269725431,
+ "t": 1798270903232,
  "branch": "round342",
- "sha": "0d9a657af328"
+ "sha": "7e125b3028de"
 }
