@@ -2,8 +2,13 @@
  "r": "346",
  "doing": "ด่วน หน้าเกมยังค้าง 4 ถึง 8 วินาทีบนเครื่องจริงหลังรอบ 344 ขึ้น หาต้นเหตุ แล้วแก้",
  "state": "done",
- "files": [],
- "t": 1798294937292,
+ "files": [
+  "CLAUDE.md",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r258/t_net258.js"
+ ],
+ "t": 1798296123652,
  "branch": "round346rule",
  "sha": "f67bac74cd07"
 }
