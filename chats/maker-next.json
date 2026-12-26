@@ -1,11 +1,11 @@
 {
  "r": "maker-next",
  "branch": "maker-next",
- "sha": "349339bb895a",
+ "sha": "c5186039bb84",
  "files": [
-  "FILE_MAP.md",
   "CLAUDE.md",
+  "FILE_MAP.md",
   "tools/precheck.js"
  ],
- "t": 1798319686390
+ "t": 1798319770934
 }
