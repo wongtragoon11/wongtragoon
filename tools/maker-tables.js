@@ -5,7 +5,7 @@
 'use strict';
 process.env.IPO_PRIV = '1';
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), OUT = path.join(R, 'server/rules/maker-tables.json');
-const text = T => '{\n"z":{\n' + Object.keys(T.z).map(k => JSON.stringify(k) + ':' + JSON.stringify(T.z[k])).join(',\n') + '\n},\n' + ['fx', 'fm', 'ax', 'am', 'tz', 'ie'].map(k => JSON.stringify(k) + ':' + JSON.stringify([...T[k]].sort())).join(',\n') + '\n}\n';
+const text = T => '{\n"z":{\n' + Object.keys(T.z).map(k => JSON.stringify(k) + ':' + JSON.stringify(T.z[k])).join(',\n') + '\n},\n' + ['fx', 'fm', 'vo', 'ax', 'am', 'tz', 'ie'].map(k => JSON.stringify(k) + ':' + JSON.stringify([...T[k]].sort())).join(',\n') + '\n}\n';
 const okT = T => !!T && !T.__err && Object.keys(T.z).length > 200 && Object.values(T.z).every(r => r.length === 5 && r.slice(0, 4).every(v => Number.isInteger(v) && v >= 0)) && T.fx.length >= 20 && T.fm.length >= 10 && T.tz.length >= 80 && T.ax.length >= T.tz.length && T.am.length >= 3 && T.ie.length >= 5;
 module.exports = { text, okT, OUT };
 if (require.main === module) (async () => {

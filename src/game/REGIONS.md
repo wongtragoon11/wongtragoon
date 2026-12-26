@@ -82,7 +82,7 @@
 | 000700 | ui-manager.js | 435 | 8K | zn,names GUIDE A.guide= showNews A.news= |
 | 000710 | sect-npc-system.js | 17 | 551 | รอบที่ 5: ตัวห่อกระเป๋าเดิมยุบเข้า invMenu/useItem ต้นฉบับแล้ว / NPOS W.forEach() npcAt npcBlk |
 | 000720 | world-system.js | 107 | 4K | รอบ 206: สิ่งของหรือสถานที่ ได้ประโยคชนและประโยคเดินถึงของสิ่งของ ไม่ใช่ของคน (ผู้บง… / OBJRX objPt objHint window.__OBJPT= mkSolid |
-| 000730 | audio-engine.js | 59 | 387 | รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) / Object.assign(VD) setInterval() |
+| 000730 | audio-engine.js | 59 | 493 | รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) / Object.assign(VD) setInterval() |
 | 000740 | ui-manager.js | 456 | 2K | รอบ 149: ราชันอสูรโลกใบเล็กนับเป็นบอส บอกทางแม้อยู่ไกล / A.radar= isBossK A.mradar= A.mradarB= |
 | 000750 | item-economy-system.js | 192 | 1K | A.herbMenu= |
 | 000760 | ui-manager.js | 468 | 2K | Object.assign(KEYS) renderMob() setTimeout() |
@@ -332,7 +332,7 @@
 | 003155 | server-dice.js | 6 | 7K | รอบ 342: ขอผลสุ่มของตก หลอม และจารึกจากเซิร์ฟเวอร์ ตัวกันและตัวซ่อม |
 | 003160 | boot-slice.js | 45 | 5K | รอบ 341: เริ่มเกมทีละช่วง ตัวกัน ตัวซ่อม และข่าว / window.__BS341 |
 | 003170 | server-panel.js | 6 | 5K | รอบ 349: เมนู F8 จัดการเซิร์ฟเวอร์ ปุ่มมาจากเซิร์ฟเวอร์ / SP349 |
-| 003180 | maker.js | 7 | 30K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
+| 003180 | maker.js | 7 | 31K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
