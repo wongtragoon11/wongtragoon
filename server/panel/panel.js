@@ -50,7 +50,7 @@ class Panel {
   // ---------- งานของเครื่อง ----------
   note(d, st, msg, id) { const x = this.logs.find(e => id && e.id === id); if (x) { x.st = st; x.m = clean(msg).slice(0, 160); x.e = this.o.now(); } else this.logs.push({ t: this.o.now(), d, st, m: clean(msg).slice(0, 160), id: id || '' }); if (this.logs.length > 500) this.logs.splice(0, this.logs.length - 500); this.wr('log.json', this.logs); }
   // ผลของงาน: บรรทัดแรก สถานะ วินาทีที่เหลือ เวลาเริ่ม เวลาล่าสุด   บรรทัดถัดไปคือข้อความ
-  // งานที่ยังขึ้นว่ากำลังทำทั้งที่ตัวทำงานไม่อยู่แล้ว (เครื่องเปิดใหม่หลังเขียนครั้งล่าสุด หรือเงียบเกินเวลาสูงสุดของตัวทำงาน) ปิดเรื่องตรงนี้ ห้ามรอ panel-do.sh ปิดให้ เพราะมันรันเมื่อมีคำสั่งใหม่เท่านั้น แล้วแผงล็อกตัวเองทุกปุ่ม (B349 รอบ 351 พบ)
+  // งานที่ยังขึ้นว่ากำลังทำทั้งที่ตัวทำงานไม่อยู่แล้ว (เครื่องเปิดใหม่หลังเขียนครั้งล่าสุด หรือเงียบเกินเวลาสูงสุดของตัวทำงาน) ปิดเรื่องตรงนี้ ห้ามรอ panel-do.sh ปิดให้ เพราะมันรันเมื่อมีคำสั่งใหม่เท่านั้น แล้วแผงล็อกตัวเองทุกปุ่ม (B349-04)
   job(id) {
     if (!/^p[a-z0-9]{8,24}$/.test(id)) return null; const e = this.logs.find(x => x.id === id); if (!e) return null; let t = null; try { t = fs.readFileSync(path.join(this.o.out, id + '.txt'), 'utf8').slice(0, 40000); } catch (x) { }
     if (t === null) { if (e.st !== 'run') return { st: e.st, left: 0, L: [e.m], d: e.d }; if (this.o.now() - e.t > this.o.lost) return { st: 'bad', left: 0, L: ['เครื่องไม่รับคำสั่ง ลองใหม่อีกครั้ง ถ้ายังไม่ได้ให้บอกผู้ช่วย'], d: e.d }; return { st: 'run', left: 0, L: ['ส่งคำสั่งแล้ว'], d: e.d }; }
