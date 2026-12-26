@@ -58,7 +58,7 @@ HOOK.ear=EAR;
 
 //#region [game 000730] รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) | Object.assign(VD) setInterval()
 Object.assign(VD,{npc_chief:1.2,npc_smith:1,npc_herb:.9,npc_tailor:.6,npc_exch:.6});
-setInterval(()=>EAR.at(()=>{const z=zoneAt(S.x,S.y);if(!z||!ambOn||z.mw)return;/* รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) */W.forEach(w=>{if(!w.npc||w.z!==z.id)return;const d=dist(S,w);if(d<=39&&Math.random()<(d<10?.25:.1))sfx('npc_'+w.npc,panOf(w),Math.max(.15,1-d/39))})}),1500);
+setInterval(()=>EAR.at(()=>{const z=zoneAt(S.x,S.y);if(!z||!ambOn)return;/* รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) รอบ 353: เว้นคนที่สร้างเพิ่ม (mk) ซึ่งดังเหมือนกันทุกโลก vo = เสียงที่เลือก */W.forEach(w=>{if(!w.npc||w.z!==z.id||z.mw&&!w.mk||w.vo==='none')return;const d=dist(S,w);if(d<=39&&Math.random()<(d<10?.25:.1))sfx('npc_'+(w.vo||w.npc),panOf(w),Math.max(.15,1-d/39))})}),1500);
 
 //#endregion [game 000730]
 

@@ -28,7 +28,7 @@
   const addH=d=>{const t=HT[d.e],R=d.r,cx=(R[0]+R[2])>>1,AU=window.__AUDIO,z9=zOf(d.id),nm=d.n+draft(d),L=goods(d),dy=d.f?-1:1,p=(z,n,x,y,o)=>{const w=Object.assign({z,n,x,y,mk:d.id},o);W.push(w);return w};
    MKZ[d.id]=d.a;MKF[d.id]={k:d.sf||d.a,n:d.sf?flN(d.sf):''};if(z9)z9.n='ภายใน'+d.n;else{Z.push({id:d.id,n:'ภายใน'+d.n,r:R.slice(),b:.3,min:0,safe:1,inn:1,mk:1});ZIX.ok=0}if(AU&&AU.ZBED&&AU.ZBED[d.a])AU.ZBED[d.id]=AU.ZBED[d.a];
    const dw=p(d.z,'ประตูทางเข้า'+nm+' (ถึงแล้วกด Enter เพื่อเข้า)',d.x,d.y,{go:{x:cx,y:R[3]-1}}),sl=mkSolid(nm,dw,t.w,t.h,d.f?'N':'S',d.id);sl.mk=d.id;SOLID.push(sl);p(d.id,'ประตูทางออก'+nm+' (ถึงแล้วกด Enter เพื่อออก)',cx,R[3],{go:{x:d.x,y:d.y+dy}});
-   if(t.v)p(d.id,t.v[1]+' ใน'+d.n,cx,R[1]+3,{npc:t.v[0]});if(L.length){SH9['mk_'+d.id]={tier:0,lab:'ทั่วไป',list:L};p(d.id,'คนขายของ ใน'+d.n,cx-7,R[1]+3,{npc:'mkp'})}if(t.l)p(d.id,t.l+' ใน'+d.n,cx+8,R[1]+4,{lm:t.l+' ของ'+d.n})};
+   if(t.v)p(d.id,t.v[1]+' ใน'+d.n,cx,R[1]+3,{npc:t.v[0]});if(L.length){SH9['mk_'+d.id]={tier:0,lab:'ทั่วไป',list:L};p(d.id,'คนขายของ ใน'+d.n,cx-7,R[1]+3,{npc:'mkp',vo:'exch'})}if(t.l)p(d.id,t.l+' ใน'+d.n,cx+8,R[1]+4,{lm:t.l+' ของ'+d.n})};
   const putH=d=>{addH(d);turn();const dy=d.f?-1:1;
    if(HOOK.aiEvict)HOOK.aiEvict(d.z,d.q[0]-1,d.q[1]-1,d.q[2]+1,d.q[3]+1,[d.x,d.y]);if(Array.isArray(S.ground))S.ground.forEach(g=>{if(g&&inQ(g.x,g.y,d.q)){g.x=d.x;g.y=d.y+dy}});if(inQ(S.x,S.y,d.q)){go(d.x,d.y+dy);tell('มี'+d.n+'มาตั้งตรงนี้ เจ้าอยู่หน้าประตู')}};
   /* ถอน: คนที่อยู่ในร้านออกมาหน้าทางเข้า ตะกร้าเก็บไว้ให้เองแบบเดียวกับเดินออก (ห้องของโลกผู้ฝึกตน ตัวถอนกลางพาออกให้แล้ว) */
