@@ -48,9 +48,10 @@
   "tools/tests-r209/r349/t_srv349.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "server/test/t_makersrv350.js"
  ],
- "t": 1798309671439,
+ "t": 1798312726706,
  "branch": "round351",
  "sha": "30e2694b907a"
 }
