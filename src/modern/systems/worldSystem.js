@@ -395,7 +395,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const PTP=PT.map(w=>[w.x,w.y,w.z,w.n]);/* สำเนาตำแหน่งตอนเริ่ม ให้ตัวซ่อมคืนค่า */
  const ptPut=()=>{let f=0;PT.forEach((w,i)=>{if(!W.includes(w)){W.push(w);f++}const q=PTP[i];if(w.x!==q[0]||w.y!==q[1]||w.z!==q[2]||w.n!==q[3]){w.x=q[0];w.y=q[1];w.z=q[2];w.n=q[3];f++}});return f};
  /* ---------- ค้นทั่วทั้งเขตจากจุดมาถึง (ตัวตรวจตอนเริ่ม) ---------- */
- const reach=()=>{const si=ARR[1]*N+ARR[0];const r=bfs(si,()=>false);const no=PT.filter(w=>{const p=loc(w.x,w.y);return !p||!DIR[p[1]*N+p[0]]}).map(w=>w.n);return{seen:r.seen,walk:WALKN,pocket:WALKN-r.seen-czWalk(),no,ms:W9.ms}};/* รอบ 217: ช่องข้างในคอนโดตั้งใจไม่เชื่อมกับข้างนอก ตรวจแยกด้วย czCheck */
+ const reach=()=>{const si=ARR[1]*N+ARR[0];const r=bfs(si,()=>false);const no=PT.filter(w=>{const p=loc(w.x,w.y);return !p||!DIR[p[1]*N+p[0]]}).map(w=>w.n);return{seen:r.seen,walk:W26.w,pocket:W26.w-r.seen-czWalk(),no,ms:W9.ms}};/* รอบ 217: ช่องข้างในคอนโดตั้งใจไม่เชื่อมกับข้างนอก ตรวจแยกด้วย czCheck */
  /* ยืนในสิ่งกีดขวาง: หาช่องเดินได้ที่ใกล้ที่สุด */
  const unstick=()=>{const sp=loc(S.x,S.y);if(!sp)return false;const si=sp[1]*N+sp[0];if(WK[G[si]])return false;let best=-1,bd=1e9;for(let r=1;r<=12&&best<0;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const l=sp[0]+dx,t=sp[1]+dy;if(l<0||t<0||l>=N||t>=N||!WK[G[t*N+l]])continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=t*N+l}}}
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('คุณติดสิ่งกีดขวาง ย้ายออกมาให้แล้ว')}catch(e){}return true};

@@ -356,6 +356,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const zOf9=id=>id===Z1?Z1o:LANDK[id]?ZM[id]:null,inA=(l,t,a)=>l>=a[0]&&l<=a[2]&&t>=a[1]&&t<=a[3];
  /* ช่องนี้เป็นที่ดินว่างไหม */
  const isLand=(z,l,t)=>{if(l<0||t<0||l>=z.NW||t>=z.NH)return false;const i=t*z.NW+l;if(z.one)return z.G[i]===T.GRAVEL&&inA(l,t,W1.LOTA.in)&&!inA(l,t,MKP)&&!(z.A&&z.A[i])&&!(W1.FARM1.ok&&inA(l,t,W1.FARM1.G));const a=z.AR[z.A[i]];return !!a&&LANDK[z.id].includes(a.k)&&(z.G[i]===T.LOT||z.G[i]===T.FENCE)};
+ /* ช่องนี้เป็นของร้านอื่นไหม (หน้าร้านต้องติดทางเดินจริง ไม่ใช่ลานของร้านข้างๆ) */
+ const inShop=(z,l,t)=>{const i=t*z.NW+l;if(z.one)return !!(z.A&&z.A[i])||[W1.STO.plot,W1.CAF.plot,W1.RC.plot,MKP].some(a=>inA(l,t,a));const a=z.AR[z.A[i]];return !!a&&(!!a.nm||/^[sfmr]_/.test(a.k))};
  const frC=k=>{const P=brPlot(k);if(k==='r')return [0,1].flatMap(i=>{const g=i?W1.RC.ge:W1.RC.gw,L=[];for(let c=g[0];c<=g[2];c++)L.push(c-P[0]);return L});const f=k==='m'?[W1.MKT.ent[0]-1,0,W1.MKT.ent[0]+1]:(k==='s'?W1.STO:W1.CAF).fc,L=[];for(let c=f[0];c<=f[2];c++)L.push(c-P[0]);return L};/* คอลัมน์ของแปลงที่เป็นหน้าร้าน */
  const enC=k=>(k==='s'?350:k==='f'?401:k==='m'?W1.MKT.ent[0]:470)-brPlot(k)[0];/* คอลัมน์ทางเข้า (จุดประตูทางเข้าของต้นฉบับ) */
  const brSz=(k,r)=>{const q=brWH(brPlot(k));return r&1?[q[1],q[0]]:q};
@@ -364,15 +366,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const brFit=(id,k,r,x0,y0)=>{const z=zOf9(id);if(!z||!'sfmr'.includes(k)||k.length!==1||![0,1,2,3].includes(r)||(k==='r'&&r))return {w:'zone'};const q=brSz(k,r),l0=x0-z.X0,t0=y0-z.Y0,m=z.one?2:0;
   for(let t=t0;t<t0+q[1];t++)for(let l=l0;l<l0+q[0];l++)if(!isLand(z,l,t))return {w:'land',x:l+z.X0,y:t+z.Y0};
   if(m)for(let t=t0-m;t<t0+q[1]+m;t++)for(let l=l0-m;l<l0+q[0]+m;l++){if(l<0||t<0||l>=z.NW||t>=z.NH||!WK[z.G[t*z.NW+l]])return {w:'ring',x:l+z.X0,y:t+z.Y0}}
-  const P=brWH(brPlot(k));for(const c of frC(k)){const a=brRot(r,P[0],P[1],c,-1),l=l0+a[0],t=t0+a[1],g=l>=0&&t>=0&&l<z.NW&&t<z.NH?z.G[t*z.NW+l]:T.WALL;if(!FRT.has(g)||(k==='r'&&!W1.CARK[g]))return {w:'front',x:l+z.X0,y:t+z.Y0}}
+  const P=brWH(brPlot(k));for(const c of frC(k)){const a=brRot(r,P[0],P[1],c,-1),l=l0+a[0],t=t0+a[1],g=l>=0&&t>=0&&l<z.NW&&t<z.NH?z.G[t*z.NW+l]:T.WALL;if(!FRT.has(g)||inShop(z,l,t)||(k==='r'&&!W1.CARK[g]))return {w:'front',x:l+z.X0,y:t+z.Y0}}
   const w=W.find(w=>w.z===id&&!w.fo&&!w.crv&&w.x>=x0&&w.x<x0+q[0]&&w.y>=y0&&w.y<y0+q[1]);return w?{w:'thing',x:w.x,y:w.y,n:w.n}:null};
  /* ที่ว่างใกล้ (x,y) ที่สุดของร้านชนิด k ไม่เกิน max แห่ง ไม่ทับกัน ทิศละแห่งก่อน แล้วเติมที่ใกล้ถัดไป คืน [{r,x0,y0,x,y,d}] (x y = จุดหน้าทางเข้า) */
  const brSpots=(id,k,x,y,max,ex)=>{const z=zOf9(id);if(!z)return [];const NW=z.NW,NH=z.NH,I9=new Int32Array((NW+1)*(NH+1));for(let t=0;t<NH;t++){let a=0;for(let l=0;l<NW;l++){if(isLand(z,l,t))a++;I9[(t+1)*(NW+1)+l+1]=I9[t*(NW+1)+l+1]+a}}
-  const cs=[],near=(L,x0,y0,q)=>L.some(o=>{const p=brSz(k,o.r);return !(o.x0+p[0]<=x0||x0+q[0]<=o.x0||o.y0+p[1]<=y0||y0+q[1]<=o.y0)}),X0=z.X0,Y0=z.Y0,C9=frC(k),wl=(l,t)=>l>=0&&t>=0&&l<NW&&t<NH&&FRT.has(z.G[t*NW+l]);
+  const cs=[],near=(L,x0,y0,q)=>L.some(o=>{const p=brSz(k,o.r);return !(o.x0+p[0]<=x0||x0+q[0]<=o.x0||o.y0+p[1]<=y0||y0+q[1]<=o.y0)}),X0=z.X0,Y0=z.Y0,C9=frC(k),wl=(l,t)=>l>=0&&t>=0&&l<NW&&t<NH&&FRT.has(z.G[t*NW+l])&&!inShop(z,l,t);
   /* ไล่ทั้งเขตครั้งเดียว เก็บเฉพาะที่ที่ดินครบแปลงและหน้าร้านติดทาง แล้วค่อยตรวจละเอียดจากใกล้ไปไกล */
   const CN=[],P9=brWH(brPlot(k));for(const r of k==='r'?[0]:[0,1,2,3]){const q=brSz(k,r),e=brEn(k,r),fa=brRot(r,P9[0],P9[1],C9[0],-1),fb=brRot(r,P9[0],P9[1],C9[C9.length-1],-1),n=q[0]*q[1];for(let t=0;t+q[1]<=NH;t++){const a=(t+q[1])*(NW+1),b=t*(NW+1);for(let l=0;l+q[0]<=NW;l++)if(I9[a+l+q[0]]-I9[b+l+q[0]]-I9[a+l]+I9[b+l]===n&&wl(l+fa[0],t+fa[1])&&wl(l+fb[0],t+fb[1]))CN.push({r,x0:l+X0,y0:t+Y0,x:l+e[0]+X0,y:t+e[1]+Y0,d:Math.max(Math.abs(l+e[0]+X0-x),Math.abs(t+e[1]+Y0-y))})}}
   const best=(rs,taken)=>{let o=null;for(const c of CN){if((o&&c.d>=o.d)||c.no||!rs.includes(c.r))continue;const q=brSz(k,c.r);if(near(taken,c.x0,c.y0,q)||(ex&&ex(c.x0,c.y0,q)))continue;if(brFit(id,k,c.r,c.x0,c.y0)){c.no=1;continue}o=c}return o};
-  const R4=k==='r'?[0]:[0,1,2,3];R4.forEach(r=>{const o=best([r],cs);if(o)cs.push(o)});while(cs.length<max){const o=best(R4,cs);if(!o)break;cs.push(o)}return cs.sort((a,b)=>a.d-b.d).slice(0,max)};
+  const R4=k==='r'?[0]:[0,1,2,3];R4.forEach(r=>{const o=best([r],[]);if(o)cs.push(o)});/* ตัวเลือกทิศละแห่งทับกันได้ เลือกวางแค่แห่งเดียว */while(cs.length<max){const o=best(R4,cs);if(!o)break;cs.push(o)}return cs.sort((a,b)=>a.d-b.d).slice(0,max)};
  /* คำบอกทิศของต้นฉบับ (ประตูอยู่ทางเหนือ) หมุนตามทิศที่ร้านหัน */
  const dirR=(r,t)=>r?String(t).replace(/เดิน(ลง|ขึ้น)(เหนือ|ใต้)/g,'เดินไปทาง$2').replace(/ตะวันออก|ตะวันตก|เหนือ|ใต้/g,d=>DW4[(DW4.indexOf(d)+r)%4]):t;
  const arNew=(z,o)=>{let i=1;while(i<z.AR.length&&z.AR[i])i++;if(i>250)throw new Error('พื้นที่เกิน 250 '+z.id);o.i=i;z.AR[i]=o;return i};
