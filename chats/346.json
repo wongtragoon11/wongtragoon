@@ -2,6 +2,16 @@
  "r": "346",
  "doing": "ด่วน หน้าเกมยังค้าง 4 ถึง 8 วินาทีบนเครื่องจริงหลังรอบ 344 ขึ้น หาต้นเหตุ แล้วแก้",
  "state": "on",
- "files": [],
- "t": 1798289754440
+ "files": [
+  "CLAUDE.md",
+  "server/test/t_srv267.js",
+  "src/game/boot-slice.js",
+  "src/game/update-why.txt",
+  "thai-db.js",
+  "tools/gate.js",
+  "tools/tests-r209/r294/t_boot294.js"
+ ],
+ "t": 1798290867262,
+ "branch": "round346",
+ "sha": "6d3b4de627d7"
 }
