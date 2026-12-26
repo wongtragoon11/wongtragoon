@@ -3,6 +3,7 @@
  "doing": "รอบ 342 เซิร์ฟเวอร์เป็นคนสุ่มของตกอสูร หลอม จารึก (งาน 23) แตะ combat-system autoLoot enhOne insMenu thai-db.js server.js money.js power-book.js",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
   "server/README.md",
   "server/rules/dice-roll.js",
@@ -28,10 +29,9 @@
   "tools/realm-tables.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r305/t_pow305.js",
-  "tools/tests-r209/r342/t_roll342.js",
-  "CLAUDE.md"
+  "tools/tests-r209/r342/t_roll342.js"
  ],
- "t": 1798273864532,
+ "t": 1798274072463,
  "branch": "round342",
- "sha": "8cd8f8e4e39a"
+ "sha": "95c43265f71b"
 }
