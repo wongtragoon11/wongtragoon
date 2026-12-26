@@ -1,17 +1,9 @@
 {
  "r": "343",
  "doing": "ปิดผู้ตรวจระบบชั่วคราว สวิตช์เดียวใน inspector.js คู่มือใน thai-server.js (ผู้บงการสั่ง 15:30)",
- "state": "on",
- "files": [
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "src/game/inspector.js",
-  "src/game/thai-server.js",
-  "src/game/update-why.txt",
-  "tools/gate.js",
-  "tools/tests-r209/r272/t_insp272.js"
- ],
- "t": 1798278411545,
+ "state": "done",
+ "files": [],
+ "t": 1798279979834,
  "branch": "round343",
  "sha": "3b3e09f51fd0"
 }
