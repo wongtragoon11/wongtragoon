@@ -2,8 +2,24 @@
  "r": "344",
  "doing": "ด่วน ทำตัวตรวจตอนเริ่มเกมให้เบา (game-core.js 001040 stepper, engine.js MW.run, careerSystem okSpot, stateManager selfT, combat-system best/calc, audio-engine selfT/auditO/knUseIdx, world-system cand122/srcOf, districtSystem gapBad)",
  "state": "on",
- "files": [],
- "t": 1798279872669,
+ "files": [
+  "CLAUDE.md",
+  "src/game/audio-engine.js",
+  "src/game/boot-slice.js",
+  "src/game/combat-system.js",
+  "src/game/game-core.js",
+  "src/game/sect-npc-system.js",
+  "src/game/ui-manager.js",
+  "src/game/update-why.txt",
+  "src/game/world-system.js",
+  "src/modern/core/stateManager.js",
+  "src/modern/systems/careerSystem.js",
+  "src/modern/systems/districtSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r294/t_boot294.js"
+ ],
+ "t": 1798282212110,
  "branch": "round344",
- "sha": "dcd3ce0b6a1b"
+ "sha": "04b838066e26"
 }
