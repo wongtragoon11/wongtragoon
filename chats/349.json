@@ -32,15 +32,10 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r349/t_srv349.js",
-  "src/game/game-data.js",
-  "src/game/item-economy-system.js",
-  "src/game/world-system.js",
-  "tools/tests-r209/r258/t_net258.js",
-  "tools/tests-r209/r288/t_names288.js",
   "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "t": 1798306320183,
+ "t": 1798307012010,
  "branch": "round349",
- "sha": "4ef6300cc3a4"
+ "sha": "d9c247c0cf29"
 }
