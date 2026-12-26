@@ -1,24 +1,9 @@
 {
  "r": "339",
  "doing": "ให้ผู้ตรวจที่จดอย่างเดียวบนเซิร์ฟเวอร์ (สมุดค่าพลัง ตัวตรวจยอดในเซฟ) ขึ้นขั้นตัดสินจริงเอง และดูขั้น 3 กับ 4 ของแผน (ผู้บงการสั่ง 26 ธ.ค. 11:36 ให้ตัดสินทั้งหมด)",
- "state": "on",
- "files": [
-  "FILE_MAP.md",
-  "server/README.md",
-  "server/src/mend.js",
-  "server/src/money.js",
-  "server/src/power-book.js",
-  "server/src/server.js",
-  "server/src/truth.js",
-  "server/src/watch.js",
-  "server/test/t_mend339.js",
-  "server/test/t_power305.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r281/t_boss281.js",
-  "tools/tests-r209/r339/t_pfix339.js"
- ],
- "t": 1798264089603,
+ "state": "done",
+ "files": [],
+ "t": 1798266289016,
  "branch": "round339",
  "sha": "714d116fba96"
 }
