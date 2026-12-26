@@ -4,9 +4,9 @@
 //   รหัสผ่านเกมไม่ผ่านโปรแกรมนี้ หน้าเว็บส่งให้ระบบบัญชีของ Google เอง รหัสชั้นที่สองเก็บเป็นลายแฮช scrypt
 // โปรแกรมนี้ไม่มีสิทธิ์ root และไม่มีสิทธิ์อ่านฐานข้อมูลผู้เล่น สั่งงานได้ทางเดียวคือวางชื่อปุ่มกับค่าที่ตรวจแล้วในโฟลเดอร์คิว ตัวทำงาน panel-do.sh ฝั่ง root ตรวจซ้ำแล้วทำเฉพาะที่รู้จัก
 // ลืมรหัสชั้นที่สอง: gh workflow run deploy-thai.yml --ref main -f mode=panel -f text=pin   ปิดแผงทั้งหมด text=off
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const { TokenVerifier, AuthError } = require('../src/auth'), { ownerUid } = require('../deploy/fb-announce.js'), { CATS, OPS, JUDGE, PLAN } = require('./ops');
-const MIN = 60000, HOUR = 3600000, DAY = 86400000, BKK = 7 * HOUR, SES = 30 * DAY, GAME = 'https://wongtragoon11.github.io';
+const MIN = 60000, HOUR = 3600000, DAY = 86400000, BKK = 7 * HOUR, SES = 30 * DAY, GONE = HOUR + 2 * MIN, GAME = 'https://wongtragoon11.github.io';
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), num = (v, d) => (Number.isFinite(v) ? v : d), sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const at = t => { const s = new Date(t + BKK).toISOString(); return s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 16); }, dayOf = t => new Date(t + BKK).toISOString().slice(0, 10);
 const long = ms => { const m = Math.round(ms / MIN); return m < 60 ? m + ' นาที' : m < 1440 ? Math.floor(m / 60) + ' ชั่วโมง ' + (m % 60) + ' นาที' : Math.floor(m / 1440) + ' วัน ' + Math.floor(m % 1440 / 60) + ' ชั่วโมง'; };
@@ -16,7 +16,7 @@ const ST = { run: 'กำลังทำ', ok: 'สำเร็จ', bad: 'ไ�
 
 class Panel {
   constructor(o) {
-    this.o = Object.assign({ dir: '/var/lib/ipo-panel', q: '/var/lib/ipo-panel-q', out: '/var/lib/ipo-panel-out', rules: '/opt/ipo-thai/repo/firebase.rules', words: path.join(__dirname, '../deploy/devwords.txt'), game: 'http://127.0.0.1:8787', projectId: 'wongtragoon-6123', testAuth: false, now: Date.now, log: () => { }, lost: 45000 }, o || {});
+    this.o = Object.assign({ dir: '/var/lib/ipo-panel', q: '/var/lib/ipo-panel-q', out: '/var/lib/ipo-panel-out', rules: '/opt/ipo-thai/repo/firebase.rules', words: path.join(__dirname, '../deploy/devwords.txt'), game: 'http://127.0.0.1:8787', projectId: 'wongtragoon-6123', testAuth: false, now: Date.now, log: () => { }, lost: 45000, boot: () => Date.now() - os.uptime() * 1000 }, o || {});
     this.v = this.o.verifier || new TokenVerifier({ projectId: this.o.projectId, testMode: this.o.testAuth, now: this.o.now }); this.uid = this.o.owner || ownerUid(this.o.rules);
     this.word = null; try { this.word = new RegExp(fs.readFileSync(this.o.words, 'utf8').trim().split('\n').filter(Boolean).join('|')); } catch (e) { }
     this.pin = this.rd('pin.json', null); this.ses = new Map(this.rd('ses.json', [])); this.plan = this.rd('plan.json', []); this.hrs = this.rd('hours.json', {}); this.logs = this.rd('log.json', []); this.bad = this.rd('lock.json', { n: 0, t: 0 }); this.tries = new Map(); this.last = null; this.up0 = 0; this.fewN = 0; this.iv = []; this.closed = false;
@@ -50,10 +50,13 @@ class Panel {
   // ---------- งานของเครื่อง ----------
   note(d, st, msg, id) { const x = this.logs.find(e => id && e.id === id); if (x) { x.st = st; x.m = clean(msg).slice(0, 160); x.e = this.o.now(); } else this.logs.push({ t: this.o.now(), d, st, m: clean(msg).slice(0, 160), id: id || '' }); if (this.logs.length > 500) this.logs.splice(0, this.logs.length - 500); this.wr('log.json', this.logs); }
   // ผลของงาน: บรรทัดแรก สถานะ วินาทีที่เหลือ เวลาเริ่ม เวลาล่าสุด   บรรทัดถัดไปคือข้อความ
+  // งานที่ยังขึ้นว่ากำลังทำทั้งที่ตัวทำงานไม่อยู่แล้ว (เครื่องเปิดใหม่หลังเขียนครั้งล่าสุด หรือเงียบเกินเวลาสูงสุดของตัวทำงาน) ปิดเรื่องตรงนี้ ห้ามรอ panel-do.sh ปิดให้ เพราะมันรันเมื่อมีคำสั่งใหม่เท่านั้น แล้วแผงล็อกตัวเองทุกปุ่ม (B349 รอบ 351 พบ)
   job(id) {
     if (!/^p[a-z0-9]{8,24}$/.test(id)) return null; const e = this.logs.find(x => x.id === id); if (!e) return null; let t = null; try { t = fs.readFileSync(path.join(this.o.out, id + '.txt'), 'utf8').slice(0, 40000); } catch (x) { }
     if (t === null) { if (e.st !== 'run') return { st: e.st, left: 0, L: [e.m], d: e.d }; if (this.o.now() - e.t > this.o.lost) return { st: 'bad', left: 0, L: ['เครื่องไม่รับคำสั่ง ลองใหม่อีกครั้ง ถ้ายังไม่ได้ให้บอกผู้ช่วย'], d: e.d }; return { st: 'run', left: 0, L: ['ส่งคำสั่งแล้ว'], d: e.d }; }
-    const L = t.split('\n').filter(x => x.trim()), h = /^(run|ok|bad|stop) (\d+)/.exec(L.shift() || ''); return h ? { st: h[1], left: +h[2], L: L.map(x => clean(x).slice(0, 300)).slice(-60), d: e.d } : { st: 'run', left: 0, L: ['กำลังทำ'], d: e.d };
+    const L = t.split('\n').filter(x => x.trim()), h = /^(run|ok|bad|stop) (\d+)(?: \d+ (\d+))?/.exec(L.shift() || ''), z = h && h[1] === 'run' && h[3] ? +h[3] * 1000 : 0, bt = z > 0 && z < this.o.boot();
+    if (z > 0 && (bt || this.o.now() - z > GONE)) { const y = bt && L.some(x => /^กำลังเปิดเครื่องใหม่/.test(x)); return { st: y ? 'ok' : 'bad', left: 0, L: L.map(x => clean(x).slice(0, 300)).slice(-59).concat(y ? 'เครื่องเปิดใหม่แล้ว' : 'งานถูกตัดกลางทาง ไม่รู้ผล ดูสรุปเซิร์ฟเวอร์ก่อนสั่งใหม่'), d: e.d }; }
+    return h ? { st: h[1], left: +h[2], L: L.map(x => clean(x).slice(0, 300)).slice(-60), d: e.d } : { st: 'run', left: 0, L: ['กำลังทำ'], d: e.d };
   }
   // งานที่ยังไม่จบ ไล่จดผลลงบันทึกไปด้วย
   live() { let r = null; for (const e of this.logs) if (e.st === 'run' && e.id) { const j = this.job(e.id); if (j.st === 'run') r = e; else this.note(e.d, j.st, j.L[j.L.length - 1] || '', e.id); } return r; }
