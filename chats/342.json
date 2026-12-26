@@ -28,9 +28,10 @@
   "tools/realm-tables.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r305/t_pow305.js",
-  "tools/tests-r209/r342/t_roll342.js"
+  "tools/tests-r209/r342/t_roll342.js",
+  "CLAUDE.md"
  ],
- "t": 1798273585476,
+ "t": 1798273864532,
  "branch": "round342",
  "sha": "8cd8f8e4e39a"
 }
