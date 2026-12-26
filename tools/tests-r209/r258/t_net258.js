@@ -11,7 +11,10 @@ const L = require('../r210/lib210');
   const H = await mk(file, {});
   const hub = H.hub, orig = hub.handle.bind(hub), CNT = [];
   hub.handle = (page, op, a) => { try { if (op === 'get' && a && String(a.path).replace(/^\/+|\/+$/g, '') === 'presence') CNT.push(Date.now()) } catch (e) {} return orig(page, op, a) };
-  const A = wrap(await H.client('ผู้ทดสอบรอบสองห้าแปด', 'r258a@test.x', {})); await L.setup(A); await sleep(3000);
+  // รอบ 346 (B346-03): ตั้งนาฬิกาของเครื่องทดสอบเป็น 20:25 เวลาไทยเสมอ สงครามสำนักเปิดอยู่ ข้อ จ1 จึงได้ตรวจทุกครั้งไม่ขึ้นกับเวลาที่รัน
+  const th = new Date(Date.now() + 7 * 36e5), off = (20 * 60 + 25 - (th.getUTCHours() * 60 + th.getUTCMinutes())) * 6e4, CX = await H.mkCtx({});
+  await CX.addInitScript(o => { const D = Date, N = D.now.bind(D); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(N() + o); } static now() { return N() + o; } }; }, off);
+  const A = wrap(await H.client('ผู้ทดสอบรอบสองห้าแปด', 'r258a@test.x', { ctx: CX })); await L.setup(A); await sleep(3000);
   const ev = s => A.ev(s);
   const win = async ms => { const t0 = Date.now(); const end = t0 + ms; while (Date.now() < end) { await ev('(S.hp=mhp(),1)'); await sleep(Math.min(5000, end - Date.now())) } return CNT.filter(t => t >= t0).length };
   const c258 = async () => (await A.chk()).map(String).filter(t => /รอบ 258/.test(t));
@@ -44,10 +47,11 @@ const L = require('../r210/lib210');
   if (fz) {
     await A.tp(fz.x, fz.y); await sleep(2500);
     const zin = await ev("(()=>{const z=zoneAt(S.x,S.y);return z?z.id:''})()");
-    const n3 = await win(30000);
+    // รอบ 346 (B346-03): อสูรในเขตตีตัวละครทดสอบตายได้ระหว่างรอ แล้วไปเกิดที่หมู่บ้าน ซึ่งดึงห่างขึ้นถูกแล้ว จึงเติมเลือดถี่ๆ ในหน้าเกม และดูว่ายังอยู่ในเขตจนจบ
+    await ev("(window.hp346=setInterval(()=>{S.hp=mhp()},50),1)"); const n3 = await win(30000), zend = await ev("(clearInterval(window.hp346),(zoneAt(S.x,S.y)||{}).id)");
     const fresh = await ev("(()=>{const X=window.__XPL163;return !!(X&&X.t&&Date.now()-X.t<8000)})()");
-    if (zin === fz.id) T('จ1 เดินเข้าเขตสงครามสำนัก (' + zin + ') 30 วินาที ดึง 3 ถึง 8 ครั้ง ข้อมูลผู้เล่นในเขตสดไม่เกิน 8 วินาที ดึง ' + n3 + ' ครั้ง', n3 >= 3 && n3 <= 8 && fresh === true, { zin, n3, fresh });
-    else console.log('หมายเหตุ จ1 เขตสงครามสำนักปิดอยู่ตามเวลา ระบบพากลับหมู่บ้าน ข้อนี้ตรวจผ่านข้อ ง1 แทน');
+    if (zin === fz.id) T('จ1 เดินเข้าเขตสงครามสำนัก (' + zin + ') 30 วินาที ดึง 3 ถึง 8 ครั้ง ข้อมูลผู้เล่นในเขตสดไม่เกิน 8 วินาที ดึง ' + n3 + ' ครั้ง', n3 >= 3 && n3 <= 8 && fresh === true && zend === zin, { zin, zend, n3, fresh });
+    else T('จ1 เข้าเขตสงครามสำนักไม่ได้ทั้งที่ตั้งนาฬิกาเป็นช่วงที่เปิด', false, { zin });
   } else T('จ1 หาเขตสู้ได้เสมอในแผนที่ไม่พบ', false);
 
   // ---------- ฉ. โลกปัจจุบัน ----------
