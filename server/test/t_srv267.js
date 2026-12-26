@@ -368,6 +368,20 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     Z.m.thaiClose(); await new Promise(r => F.close(r));
   }
 
+  // ---------- ซ ช่องที่มีหลายพันแถวต้องไม่ทำหน้าเกมค้าง (รอบ 346 B346-01) นับจำนวนครั้งที่เรียง ไม่จับเวลา รุ่นก่อนแก้เรียง 3,000 ครั้งต่อหนึ่งข้อความ ----------
+  {
+    const N = 3000, id = i => '-Q' + String((i * 7919) % N).padStart(6, '0') + 'abcdefghijk', S6 = createServer({ port: 0, testAuth: true }), p6 = await S6.listen(); // เลขรหัสกับเวลาเรียงคนละลำดับ จับได้ถ้าเรียงผิดแบบ
+    S6.engine.write(null, Array.from({ length: N }, (_, i) => ({ p: 'giftall/' + id(i), v: { an: 1, msg: 'เก่า ' + i, t: 1000 + i } })), { admin: true });
+    const G6 = await client(p6, 'uG6'), sn = [], chg = [], so = Array.prototype.sort; let k = 0; const q = G6.m.query(G6.r('giftall'), G6.m.orderByChild('t'), G6.m.startAt(1000));
+    Array.prototype.sort = function (...a) { if (this.length >= N) k++; return so.apply(this, a); };
+    try { G6.m.onChildAdded(q, (s, pv) => sn.push([s.key, pv, s.ref.path])); G6.m.onChildChanged(q, (s, pv) => chg.push([s.key, pv])); await waitFor(() => sn.length >= N, 60000); } finally { Array.prototype.sort = so; }
+    ok(sn.length === N && k > 0 && k <= 6, 'ซ1 ช่องที่มี 3,000 แถว เครื่องผู้เล่นเรียงไม่เกิน 6 ครั้งต่อหนึ่งข้อความ (รวมที่เซิร์ฟเวอร์ในตัวทดสอบเรียง)', { n: sn.length, k });
+    ok(sn.every((x, i) => x[0] === id(i) && x[1] === (i ? id(i - 1) : null) && x[2] === 'giftall/' + id(i)), 'ซ2 ได้ครบทุกแถว ลำดับตามเวลา และบอกแถวก่อนหน้าถูกทุกแถว', sn.slice(0, 3));
+    S6.engine.write(null, [{ p: 'giftall/new1', v: { an: 1, msg: 'ใหม่', t: 2500 } }, { p: 'giftall/' + id(9) + '/msg', v: 'แก้' }], { admin: true }); await waitFor(() => sn.length > N && chg.length, 4000);
+    ok(sn.length === N + 1 && sn[N][0] === 'new1' && sn[N][1] === id(1500) && chg.length === 1 && chg[0][0] === id(9) && chg[0][1] === id(8), 'ซ3 แถวใหม่และแถวที่ถูกแก้มาครั้งเดียว บอกแถวก่อนหน้าถูก', { l: sn[N], chg });
+    G6.m.thaiClose(); await S6.close();
+  }
+
   // ---------- ฒ ช่องประกาศจากเครื่องเซิร์ฟเวอร์ (รอบ 271) ----------
   {
     const inbox = require('../src/inbox'), { pushId } = require('../src/server'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inb-')), rf = path.join(ROOT, 'firebase.rules');

@@ -3,7 +3,7 @@
 // ทำไมต้องมี: ตัวกันใหม่ของร้านหยกฟ้องว่าลูปหยุดเดินบนเครื่องผู้เล่นจริง 11 เครื่องทันทีที่ขึ้นเว็บ (25 ธ.ค. 2569 01:56) ทั้งที่ลูปไม่ได้หยุด
 // ชุดทดสอบเดิมล้างตัวนับของตัวกันก่อนแกล้งทำพัง จึงไม่มีข้อไหนดูว่าตอนเปิดเกมปกติมีตัวกันฟ้องหรือเปล่า ชุดนี้ดูทุกตัวของทุกระบบ ไม่ใช่เฉพาะร้านหยก
 // เครื่อง ก คอมพิวเตอร์ความเร็วปกติ   เครื่อง ข โทรศัพท์ หน่วงหน่วยประมวลผล 4 เท่า (เครื่องจริงช้ากว่าเครื่องทดสอบ ลำดับของตัวจับเวลาตอนเปิดเกมจึงต่างกัน)
-// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 24 ไม่ผ่าน 0    ราว 2 นาที
+// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 25 ไม่ผ่าน 0    ราว 2 นาที
 // ข้อ ง1 ถึง ง4 เพิ่มรอบ 328 (B328-01 เข้าเกมแล้วขยับไม่ได้นาน): นับจำนวนครั้ง ไม่จับเวลา ผลจึงไม่ขึ้นกับความเร็วเครื่อง เกมรุ่นก่อนแก้ตกข้อ ง1 ด้วยเลขราว 7,000 ครั้ง
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
@@ -19,7 +19,7 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
    kp:K?[K.back|0,K.set|0,K.cut|0,K.err|0,String(K.last||'')]:null,log:B?B.map(e=>String(e.s)+': '+String(e.m)):null,dg:dg.map(String),ck,mode:String(mode)}})()`;
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r294/t_boot294.js ไฟล์เกม'); process.exit(2); }
-  const H = await mk(file, {}), slow = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+  const H = await mk(file, {}); H.hub.write(Array.from({ length: 5000 }, (_, i) => ['giftall/-Q' + String(i).padStart(6, '0') + 'abcdefghijk', { an: 1, msg: 'ประกาศเก่า ' + i, f: 'ผู้พัฒนา', by: 'S8JVZuZeDTMN9pjXIbksw93gT5h1', t: Date.now() - (5100 - i) * 2e6 }]), null); /* รอบ 346: ฐานข้อมูลจริงมีรายการเก่าหลายพันแถว เครื่องทดสอบว่างเปล่าจึงไม่เคยเห็นอาการค้าง */ const slow = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   slow.on('page', async p => { try { const c = await slow.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); } catch (e) { console.log('วัดได้ หน่วงเครื่อง ข ไม่ได้ ' + e.message); } });
   const fast = await H.mkCtx({}); await fast.addInitScript(() => { let n = 0; const f = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { n++; return f(b); }; window.urlCount328 = () => n; }); // นับการขอที่อยู่จริงของไฟล์ตั้งแต่เปิดหน้าเว็บ
   const A = wrap(await H.client('คนยืนเฉยคอม', 'b294a@test.x', { ctx: fast, settle: 10 })), u0 = await A.page.evaluate(() => window.urlCount328()), tA = Date.now(), B = wrap(await H.client('คนยืนเฉยมือถือ', 'b294b@test.x', { ctx: slow })), tB = Date.now();
@@ -80,13 +80,16 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
   const hv1 = await A.ev(`(()=>{const mn=(f,k)=>{let m=1e9;for(let i=0;i<k;i++){const t=performance.now();try{f()}catch(e){}m=Math.min(m,performance.now()-t)}return m},U=mn(()=>{let x=0;for(let i=0;i<3e6;i++)x+=Math.sqrt(i%97);window.u344=x},7),L=[],R=(k,F,a)=>F.forEach((f,i)=>{let m=mn(()=>f(a||[]),1);if(m>U*1.5)m=Math.min(m,mn(()=>f(a||[]),4));L.push([k+i,+(m/U).toFixed(2),String(f).replace(/\\s+/g,' ').slice(0,90)])});R('ตอนเริ่ม ',window.__R5DGH);R('เบื้องหลัง ',CHK);L.sort((a,b)=>b[1]-a[1]);return {U:+U.toFixed(1),n:L.length,top:L.slice(0,5)}})()`);
   console.log('วัดได้ หนึ่งหน่วย ' + hv1.U + ' มิลลิวินาที ชิ้นหนักสุด ' + JSON.stringify((hv1.top || []).map(x => x.slice(0, 2))));
   T('ฉ1 ตัวตรวจตอนเริ่มและตัวตรวจเบื้องหลังทุกชิ้นเบา ไม่มีชิ้นไหนทำหน้าเกมค้างนานบนเครื่องช้า', hv1.n > 450 && hv1.top[0][1] < 3, hv1);
-  if (await A.ev('!!window.__FZ344&&!!window.__SCP') !== true) ['ฉ2', 'ฉ3', 'ฉ4', 'ฉ5'].forEach(k => T(k + ' ไม่มีตัวจับหน้าเกมค้าง', false)); else {
+  if (await A.ev('!!window.__FZ344&&!!window.__SCP') !== true) ['ฉ2', 'ฉ3', 'ฉ4', 'ฉ5', 'ฉ6'].forEach(k => T(k + ' ไม่มีตัวจับหน้าเกมค้าง', false)); else {
   const BL = "BUGL.filter(e=>e.s==='หน้าเกมค้าง').map(e=>e.m)", FR = (extra) => `(()=>{const F=window.__FZ344,w=HOOK.WEL;w.st=1;w.till=Date.now()-3000;F.done=0;F.t0=Date.now();F.n=F.mx=0;F.la=null;F.job=F.w='';F.go();for(let i=BUGL.length-1;i>=0;i--)if(BUGL[i].s==='หน้าเกมค้าง')BUGL.splice(i,1);${extra || ''};return 1})()`;
   await A.ev(FR()); await sleep(2500); const q1 = await A.ev(`(()=>{const F=window.__FZ344,m=F.mx;F.end();return [m>=1000,${BL}.length,F.iv]})()`);
   T('ฉ2 หน้าเกมไม่ค้าง ตัวจับไม่จดอะไร จบแล้วเลิกจับเวลาเอง', q1[0] === (q1[1] > 0) && q1[2] === 0, q1);
   await A.ev(FR("window.__JOB344.n=''")); await sleep(800); await A.ev("(()=>{const t=performance.now();while(performance.now()-t<1600);window.__JOB344.on('ตัวตรวจทดสอบ',performance.now()-t);return 1})()"); await sleep(900);
   const q2 = await A.ev(`(()=>{window.__FZ344.end();const L=document.getElementById('logall');return {m:${BL},spk:window.__SPK.some(x=>/หน้าเกมค้าง|หลังเข้าเกม /.test(x[2])),log:/หน้าเกมค้าง/.test((L?L.textContent:'')+document.getElementById('log').textContent)}})()`);
   T('ฉ3 หน้าเกมค้างตอนอ่านข้อความ ตัวจับจดช่วง ความนาน และงานที่ทำให้ค้างครั้งเดียว ผู้เล่นไม่ได้ยินอะไร', q2.m.length === 1 && ['หลังเข้าเกม ', 'ตอนอ่านข้อความ', 'วินาที', 'ทดสอบ'].every(x => q2.m[0].includes(x)) && !q2.spk && !q2.log, q2);
+  // รอบ 346 (B346-01): ค้างเพราะข้อมูลจากเซิร์ฟเวอร์ ต้องบอกชื่อช่อง และรายการเก่า 5,000 แถวที่ใส่ไว้ตอนเปิดชุดนี้มาถึงเครื่องแล้วโดยไม่ค้างเป็นวินาที
+  const h0 = await A.ev("(()=>{const h=window.__TH267.m.thaiState().hv;return h&&h.p==='giftall'?h.d:0})()"); await A.ev(FR("window.__JOB344.n='';const M=HOOK.vc().MP;let k=0;window.u346=M.rt.onChildAdded(M.rt.ref(M.rdb,'giftall'),()=>{if(!k++){const t=performance.now();while(performance.now()-t<1700);}})")); await sleep(5000);
+  const q5 = await A.ev(`(()=>{window.__FZ344.end();window.u346();return ${BL}})()`); T('ฉ6 ค้างตอนรับข้อมูลจากเซิร์ฟเวอร์ ตัวจับบอกชื่อช่อง และรายการเก่า 5,000 แถวตอนเข้าเกมไม่ทำให้ค้างเกิน 1 วินาที', q5.length === 1 && q5[0].includes('รับข้อมูล') && q5[0].includes('giftall') && h0 < 1000, { q5, h0 });
   await A.ev(FR()); const q3 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),o=[String(G.chk()||'')];clearInterval(F.iv);F.at=Date.now()-30000;o.push(String(G.chk()||''));G.fix();return o})()"); await sleep(700);
   const q4 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),r=[String(G.chk()||''),Date.now()-F.at<700];F.end();return r})()"); T('ฉ4 ตัวจับหน้าเกมค้างหยุดเดิน ตัวกันฟ้อง ซ่อมแล้วเดินต่อและเงียบ', q3[0] === '' && /ไม่เดิน/.test(q3[1]) && q4[0] === '' && q4[1], { q3, q4 });
   // ผู้เล่นที่กำลังกดปุ่มอยู่ต้องไม่ถูกตัวตรวจตอนเริ่มแทรก หยุดกดแล้วตรวจครบทุกชิ้นเหมือนเดิม

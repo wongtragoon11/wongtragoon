@@ -54,15 +54,20 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=window.__
  grd({id:'bt_news',n:N,chk:()=>has()&&window.__GOPEN&&window.__GOPEN.r341===open?'':'ข่าวหรือคู่มือหาย',fix:put});
  const H4='รอบ 344: ข้อความขึ้นแล้วเกมไม่ค้าง',NL4=['หลังน้องสาวต้อนรับและเกมเริ่มอ่านข้อความ เดินได้ตลอด เดิมเกมค้างเป็นช่วงๆ ราวครึ่งนาที','เกมยังตรวจความเรียบร้อยของทุกระบบเหมือนเดิม แต่ทำทีละนิดตอนที่คุณไม่ได้กดปุ่ม'],
   has4=()=>NEWS.some(n=>n&&n.gd==='r344'),put4=()=>{newsFix();if(!has4()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r344',h:H4,b:NL4.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r344=open};put4();
+ const H6='รอบ 346: หน้าเกมไม่ค้างหลังเข้าเกมแล้ว',NL6=['แก้อาการหน้าเว็บขึ้นว่าไม่ตอบสนองหลังเข้าเกมแล้วค่อยกลับมา เกิดจากเกมจัดเรียงรายการของขวัญและประกาศเก่าซ้ำหลายพันรอบ เครื่องที่ช้าจึงค้างนาน','ตอนนี้จัดเรียงรอบเดียว ของขวัญและประกาศยังได้ครบเหมือนเดิม'],
+  has6=()=>NEWS.some(n=>n&&n.gd==='r346'),put6=()=>{newsFix();if(!has6()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r346',h:H6,b:NL6.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r346=open};put6();
+ grd({id:'bt_news346',n:N,chk:()=>has6()&&window.__GOPEN&&window.__GOPEN.r346===open?'':'ข่าวหรือคู่มือของรอบ 346 หาย',fix:put6});
  grd({id:'bt_news344',n:N,chk:()=>has4()&&window.__GOPEN&&window.__GOPEN.r344===open?'':'ข่าวหรือคู่มือของรอบ 344 หาย',fix:put4});
  /* รอบ 344 (B344-03): ตัวจับหน้าเกมค้างช่วง 90 วินาทีแรกหลังเข้าเกม ทำงานเงียบ ผู้เล่นไม่ได้ยินอะไร ค้างเกิน 1 วินาทีเมื่อไรจดครั้งที่นานที่สุดลงบันทึกครั้งเดียว ไปกับรายงานรายเครื่องที่มีอยู่แล้ว
     บอกช่วงไหน นานเท่าไร (เป็นคำ เพราะเซิร์ฟเวอร์รวมเรื่องที่ต่างกันแค่ตัวเลขเป็นเรื่องเดียว) และงานไหน เครื่องทดสอบมองไม่เห็นความช้าของเครื่องจริง จึงต้องให้เครื่องจริงบอกเอง
     J = งานเบื้องหลังก้อนล่าสุดที่เกิน 0.2 วินาที (ตัวตรวจตอนเริ่ม ตัวซ่อม ตัวตรวจ บอกเอง)  LA = ชื่อฟังก์ชันจากเบราว์เซอร์ที่บอกได้  หน้าเกมถูกซ่อนหรือเครื่องหลับไม่นับ */
  const J=window.__JOB344={n:'',t:-1e9,d:0,on:(n,d)=>{if(d>200){J.n=n;J.t=performance.now();J.d=d}}},FZ=window.__FZ344={t0:Date.now(),at:Date.now(),l:0,iv:0,n:0,mx:0,w:'',job:'',done:0,la:null,dur:90000};
+ /* รอบ 346 (B346-01): ค้างเพราะข้อมูลจากเซิร์ฟเวอร์ช่องไหน ตัวเชื่อมจดไว้ที่ thaiState().hv */
+ const hvy=(n,d)=>{try{const T=window.__TH267,h=T&&T.on&&T.m?T.m.thaiState().hv:null;return h&&n-h.at<d+600&&h.d>d*.5?' รับข้อมูล '+h.p:''}catch(e){return ''}};
  const ph=()=>{const w=HOOK.WEL,n=Date.now();return !w||!w.st||n<w.till?'ก่อนเสียงต้อนรับจบ':n-w.till<20000?'ตอนอ่านข้อความ':'หลังอ่านข้อความ'},
   lng=d=>d<2000?'หนึ่งวินาที':d<4000?'สองวินาที':d<8000?'สี่วินาที':'แปดวินาทีขึ้นไป',
   fzT=()=>{const n=performance.now(),l=FZ.l;FZ.at=Date.now();FZ.l=document.hidden?0:n;
-   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:''}}}
+   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:hvy(n,d)}}}
    if(FZ.at-FZ.t0>=FZ.dur)fzEnd()},
   fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const a=FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
   fzGo=()=>{clearInterval(FZ.iv);FZ.l=0;FZ.at=Date.now();FZ.iv=setInterval(fzT,250)};
