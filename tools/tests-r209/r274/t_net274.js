@@ -35,6 +35,12 @@ let ok = 0, bad = 0; const T = (n, c, i) => { if (c) ok++; else bad++; console.l
     const an = await down('Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'), ip = await down('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1');
     T('ก7 ขาลงบีบให้ Android ไม่บีบให้ iPhone ทุกรุ่น ได้ข้อมูลตรงทั้งคู่', an[0] && ip[0] && an[1] < 8000 && ip[1] > 18000, { Android: an[1], iPhone: ip[1] }); await S.close();
   }
+  { // รอบ 345: คนต่ออยู่ถึง zMax แล้ว คนต่อไปได้แบบไม่บีบ ข้อมูลยังตรง ตัวติดตั้งเปิดบีบอัดไว้จริง
+    const S = createServer({ port: 0, testAuth: true, deflate: true, zMax: 2 }), port = await S.listen(), { WebSocket: WS } = require(path.join(REPO, 'server/vendor/ws')), L = [], big = 'ก1b'.repeat(9000), E = [];
+    for (let i = 0; i < 3; i++) { const w = new WS('ws://127.0.0.1:' + port + '/ws', { perMessageDeflate: true }), W = new Map(); w.on('message', d => { for (const m of [].concat(JSON.parse(String(d)))) if (W.has(m.i)) W.get(m.i)(m); }); await new Promise((a, b) => { w.on('open', a); w.on('error', b); }); const rq = (i, m) => new Promise(r => { W.set(i, r); w.send(JSON.stringify(Object.assign({ i }, m))); }); await rq(1, { o: 'auth', t: 't.uq' + i }); await rq(2, { o: 'set', p: 'saves/uq' + i, v: { js: big + i, sv: 1, st: 35, dv: 'd', ow: 'o', t: { '.sv': 'timestamp' } } }); L.push(w); E.push(/permessage-deflate/.test(w.extensions) && S.store.get(['saves', 'uq' + i, 'js']) === big + i, S.store.get(['saves', 'uq' + i, 'js']) === big + i); }
+    T('ฆ1 สองคนแรกบีบ คนที่สามไม่บีบ เซฟตรงทั้งสามคน', JSON.stringify(E) === '[true,true,true,true,false,true]' && S.status().zN === 2, [E, S.status().zN]); L.forEach(w => w.terminate()); await S.close();
+    T('ฆ2 ตัวติดตั้งบนเครื่องจริงเปิดบีบอัดไว้', /^Environment=.*\bTH_DEFLATE=1\b/m.test(require('fs').readFileSync(path.join(REPO, 'server/deploy/install.sh'), 'utf8')));
+  }
   { // ระเบิดบีบอัด: ข้อความ 60 เมกะไบต์บีบเหลือนิดเดียว เซิร์ฟเวอร์ต้องตัดสายโดยไม่คลายจนล้น
     const body = Buffer.from(zlib.deflateRawSync(Buffer.alloc(60 * 1024 * 1024, 0x20), { finishFlush: zlib.constants.Z_SYNC_FLUSH }).subarray(0, -4)); // เตรียมก่อนวัดหน่วยความจำ
     const S = createServer({ port: 0, testAuth: true, deflate: true }), port = await S.listen(), m0 = process.memoryUsage().rss;

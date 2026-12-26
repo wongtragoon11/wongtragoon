@@ -2,12 +2,13 @@
 // ตัววัดรอบ 274 (ไม่อยู่ในด่าน): ก่อนและหลังเปิดบีบอัดช่องสด วัดความหน่วงของก้าวเดิน เวลาตอบคำขอ ซีพียู และไบต์บนสาย ตามกฎวัดก่อนและหลังทุกครั้งที่แก้ทางเดินของข้อมูล
 // โปรแกรมเซิร์ฟเวอร์รันแยกกระบวนการ เก็บลงดิสก์จริง กฎจริง ผู้เล่นจำลองส่งก้าวทุก 150 มิลลิวินาที และเซฟ 22 กิโลไบต์ทุก 4 วินาที (จังหวะเดียวกับเกม) อยู่กันช่องละ 10 คน
 // ใช้: node --no-warnings tools/tests-r209/r274/m_net274.js [จำนวนคน 120] [วินาที 15] [จำนวนรอบ 2] [ความเร็วอัปโหลดของเครื่องผู้เล่น กิโลบิตต่อวินาที 0 = ไม่จำกัด]
+// M_ITEMS = จำนวนของในกระเป๋าจำลอง 1650 เท่ากับเซฟ 52 กิโลไบต์ ขนาดเฉลี่ยที่วัดจากเครื่องจริง 26 ธ.ค. 2569 (รอบ 345)
 // จำกัดอัปโหลดเพื่อจำลองเน็ตมือถือ: เซฟก้อนใหญ่ขวางทางก้าวเดินที่ต่อคิวอยู่ข้างหลังในสายเดียวกัน
 const net = require('net'), cp = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const REPO = path.join(__dirname, '..', '..', '..'), { WebSocket } = require(path.join(REPO, 'server/vendor/ws')); const N = +process.argv[2] || 120, SEC = +process.argv[3] || 15, RND = +process.argv[4] || 2, UP = (+process.argv[5] || 0) * 125, sleep = ms => new Promise(r => setTimeout(r, ms));
 const pct = (a, p) => { a.sort((x, y) => x - y); return a.length ? +a[Math.min(a.length - 1, Math.floor(a.length * p))].toFixed(1) : 0; }, get = port => new Promise((a, b) => http.get({ host: '127.0.0.1', port, path: '/status' }, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => { try { a(JSON.parse(s)); } catch (e) { b(e); } }); }).on('error', b));
 const cpu = pid => { const f = fs.readFileSync('/proc/' + pid + '/stat', 'utf8').split(') ')[1].split(' '); return (+f[11] + +f[12]) * 10; };
-const mk = (k, i) => JSON.stringify({ step: 35, exp: 1000 + i * 7, hp: 5000 - i, inv: Array.from({ length: 700 }, (_, q) => ({ id: 'item' + (q * 7919 % 9973).toString(36), q: 1 + (q + k) % 9 })), pname: 'ผู้วัด' + k, x: 100 + i, y: 50, sv: i, t: Date.now() });
+const mk = (k, i) => JSON.stringify({ step: 35, exp: 1000 + i * 7, hp: 5000 - i, inv: Array.from({ length: +process.env.M_ITEMS || 700 }, (_, q) => ({ id: 'item' + (q * 7919 % 9973).toString(36), q: 1 + (q + k) % 9 })), pname: 'ผู้วัด' + k, x: 100 + i, y: 50, sv: i, t: Date.now() });
 // สายของผู้เล่นหนึ่งคน: ขาขึ้นจำกัดความเร็ว ขาลงไม่จำกัด
 const slowUp = (port, rate) => new Promise(res => { const s = net.createServer(a => { const b = net.connect(port, '127.0.0.1'); let free = 0; a.on('data', d => { for (let i = 0; i < d.length; i += 1400) { const c = d.subarray(i, i + 1400), now = performance.now(); free = Math.max(free, now) + c.length / rate * 1000; setTimeout(() => b.write(c), free - now); } }); b.on('data', d => a.write(d)); a.on('error', () => b.destroy()); b.on('error', () => a.destroy()); a.on('close', () => b.destroy()); b.on('close', () => a.destroy()); }); s.listen(0, '127.0.0.1', () => res(s)); });
 async function run(deflate, port) {
