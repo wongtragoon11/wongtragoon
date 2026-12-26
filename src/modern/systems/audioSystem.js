@@ -131,7 +131,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CSH={n:0,err:0,last:null};
  /* ไฟล์เสียงรถทั้งหมดที่ต้องพร้อมเล่นขณะอยู่ในโลกปัจจุบัน (แตะเวลาใช้ทุก 2 วินาที กันตัวทิ้งเสียงของเกมทิ้ง) */
  const VEHF=()=>{const o=['r_mwmoto_1','r_mwroad_1'];for(let i=1;i<=7;i++)o.push('r_mwcar_'+i);FILES10.forEach(n=>o.push(n));FILES20.forEach(n=>{if(/^r_mw(bus|truck|air)/.test(n))o.push(n)});return o};
- const PLA9={mwsdoor:[[g9('mwsdoor'),.6,0],[g9('mwchime'),.4,.55]],mwpick:[[g9('mwpickp'),.55,0]],mwpay:[[g9('mwbeep'),.4,0],[g9('mwrcpt'),.5,.45],[g9('mwbag'),.5,1.1]],mweat:[[g9('mwwrap').concat(g9('mwbox')),.5,0]],mwdrink:[[g9('mwdrink'),.55,0]],
+ const PLA9={mwsdoor:[[g9('mwsdoor'),.6,0],[g9('mwchime'),.4,.55]],mwpick:[[g9('mwpickp'),.55,0]],mwput:[[g9('mwput'),.55,0]]/* รอบ 340 วางของคืนชั้น */,mwpay:[[g9('mwbeep'),.4,0],[g9('mwrcpt'),.5,.45],[g9('mwbag'),.5,1.1]],mweat:[[g9('mwwrap').concat(g9('mwbox')),.5,0]],mwdrink:[[g9('mwdrink'),.55,0]],
   mwknock:[[g9('mwknock'),.75,0]],mwfit:[[g9('mwcloth'),.55,0]],mwlitp:[[g9('mwrustle'),.6,0]],mwsit:[[g9('mwcloth'),.5,0]],mwup:[[g9('mwgetup'),.5,0]],mwhot:[[g9('mwpour'),.55,0]],
   /* รอบ 218: รหัสที่คนรอบตัวได้ยินของของใช้และอาชีพใหม่ (ทุกการกระทำของผู้เล่นต้องมีเสียงให้คนอื่นได้ยิน) */
   mwspray:[[g9('mwspray'),.5,0]],mwtowel:[[g9('mwwrap'),.5,0],[g9('mwcloth'),.5,.9]],mwpage:[[g9('mwpage'),.5,0]],mwcat:[[g9('mwmeow'),.5,0]],mwjpaper:[[g9('mwpaper'),.55,0]],mwjbox:[[g9('mwparcel'),.6,0]],mwjpen:[[g9('mwpen'),.5,0]],mwjmeter:[[g9('mwmeter'),.55,0]],mwjlever:[[g9('mwlever'),.6,0]],
