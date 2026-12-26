@@ -6,13 +6,14 @@
   "FILE_MAP.md",
   "build.js",
   "src/game/audio-engine.js",
+  "src/game/boot-slice.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/precheck.js",
   "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798266010353,
+ "t": 1798266075372,
  "branch": "round341",
- "sha": "f9dd4ea82ccf"
+ "sha": "78c3d37e2c0d"
 }
