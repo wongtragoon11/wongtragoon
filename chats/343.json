@@ -9,9 +9,17 @@
   "src/game/thai-server.js",
   "src/game/update-why.txt",
   "tools/gate.js",
-  "tools/tests-r209/r272/t_insp272.js"
+  "tools/tests-r209/r272/t_insp272.js",
+  "build.js",
+  "src/game/audio-engine.js",
+  "src/game/boot-slice.js",
+  "src/game/world-system.js",
+  "tools/precheck.js",
+  "tools/tests-r209/ffb/harness.js",
+  "tools/tests-r209/r293/t_srv293.js",
+  "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798275057363,
+ "t": 1798276429846,
  "branch": "round343",
  "sha": "eaf70b1b4197"
 }
