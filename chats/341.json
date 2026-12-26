@@ -2,6 +2,17 @@
  "r": "341",
  "doing": "เข้าเกมแล้วหน้าเว็บค้างไม่ตอบสนองชั่วครู่ (ต่อจาก B328-01)",
  "state": "on",
- "files": [],
- "t": 1798264891435
+ "files": [
+  "FILE_MAP.md",
+  "build.js",
+  "src/game/audio-engine.js",
+  "src/game/update-why.txt",
+  "src/game/world-system.js",
+  "tools/precheck.js",
+  "tools/tests-r209/ffb/harness.js",
+  "tools/tests-r209/r294/t_boot294.js"
+ ],
+ "t": 1798266010353,
+ "branch": "round341",
+ "sha": "f9dd4ea82ccf"
 }
