@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่องjudge = สวิตช์ให้เซิร์ฟเวอร์ตัดสินจริง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)   patch = ลงอัปเดตความปลอดภัยของเครื่องทันที ไม่เริ่มบริการใหม่ (รอบ 316see off back หรือคำสั่งที่ปิดผนึก รอบ 315)'
+        description: 'install = ประกาศเหตุผลใน text รอ 60 วินาที แล้วติดตั้งหรืออัปเดต   announce = ประกาศอย่างเดียว ไม่เริ่มบริการใหม่   report = อ่านรายงานฉบับเต็มของตัวตรวจ (เข้ารหัส)   side = ส่วนตรวจส่วนตัว ไม่เริ่มบริการใหม่ (text เป็น key put หรือ off)   rescue = กู้เซิร์ฟเวอร์ที่ไม่ตอบ ไม่ประกาศ (รอบ 309)   door = ทางเข้าของผู้ดูแลเครื่อง make = ฉบับร่างของในเกมจากผู้ช่วย (ใช้ผ่าน tools/maker-send.js)   judge = สวิตช์ให้เซิร์ฟเวอร์ตัดสินจริง ไม่เริ่มบริการใหม่ (text เป็น check lock undo add หรือ host อ่าน server/deploy/door-do.sh)   patch = ลงอัปเดตความปลอดภัยของเครื่องทันที ไม่เริ่มบริการใหม่ (รอบ 316see off back หรือคำสั่งที่ปิดผนึก รอบ 315)'
         default: install
       text:
         description: 'announce = ข้อความประกาศ ไม่เกิน 300 ตัวอักษร   install = เหตุผลที่เริ่มบริการใหม่ ไม่เกิน 200 ตัวอักษร ต้องใส่ทุกครั้ง (อ่านต่อท้ายคำว่า เพราะ)'
@@ -87,6 +87,17 @@ jobs:
         run: |
           case "$ACT" in see|pin|off|on) ;; *) echo "text ต้องเป็น see pin off หรือ on"; exit 1;; esac
           bash server/deploy/door-ssh.sh "ACT='$ACT' bash -s" < server/deploy/panel-live.sh
+      # ผู้ช่วยส่งฉบับร่างเข้าเครื่องมือสร้างของในเกม (รอบ 353) สั่งด้วย tools/maker-send.js ไม่เริ่มบริการใหม่ ไม่ประกาศ เจ้าของเผยแพร่เองในเกม
+      - name: ฉบับร่างของในเกม
+        if: ${{ inputs.mode == 'make' }}
+        env:
+          TEXT: ${{ inputs.text }}
+          RID: m${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          [ -n "$TEXT" ] && [ "${#TEXT}" -le 20000 ] || { echo "text ต้องเป็นรายการ JSON ไม่เกิน 20000 ตัวอักษร"; exit 1; }
+          B="$(printf %s "$TEXT" | base64 -w0)"
+          bash server/deploy/door-ssh.sh "SEND_B64='$B' ID='$RID' bash -s" < server/deploy/maker-live.sh
       - name: ลงอัปเดตความปลอดภัยของเครื่อง
         if: ${{ inputs.mode == 'patch' }}
         run: bash server/deploy/door-ssh.sh "bash -s now" < server/deploy/patch.sh
