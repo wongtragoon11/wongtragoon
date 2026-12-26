@@ -1518,6 +1518,7 @@ reg B335-09 = 1
 reg B337-01 = 1
 reg B340-01 = 1
 reg B340-02 = 1
+reg B340-03 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
