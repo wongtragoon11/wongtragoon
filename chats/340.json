@@ -1,19 +1,9 @@
 {
  "r": "340",
  "doing": "ตะกร้าเซเว่น 100 ชิ้น หยิบทีละหลายชิ้น ดูและวางคืนทีละชิ้น (shopSystem.js)",
- "state": "on",
- "files": [
-  "src/game/update-why.txt",
-  "src/modern/systems/audioSystem.js",
-  "src/modern/systems/interactionSystem.js",
-  "src/modern/systems/shopSystem.js",
-  "tools/gate.js",
-  "tools/msglen-allow.json",
-  "tools/tests-r209/r244/t_br244.js",
-  "tools/tests-r209/r257/t_farm257.js",
-  "tools/tests-r209/r284/t_itm284.js"
- ],
- "t": 1798268244302,
+ "state": "done",
+ "files": [],
+ "t": 1798271206512,
  "branch": "round340",
  "sha": "2d9f344a147e"
 }
