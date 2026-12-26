@@ -1,33 +1,15 @@
 {
  "r": "350",
  "doing": "กฎเหล็กข้อ 49 เครื่องมือสร้างของในเกม (server/src/maker.js src/game/maker.js ใหม่ แตะ audio-engine.js thai-db.js server.js นิดเดียว) เลขข้อ 48 เว้นให้รอบ 349",
- "state": "on",
+ "state": "done",
  "files": [
-  "CLAUDE.md",
   "FILE_MAP.md",
-  "server/src/maker.js",
-  "server/src/server.js",
-  "server/test/t_maker350.js",
-  "src/game/audio-engine.js",
-  "src/game/game-core.js",
-  "src/game/game-data.js",
-  "src/game/item-economy-system.js",
-  "src/game/maker.js",
-  "src/game/modern-world.js",
-  "src/game/sect-npc-system.js",
-  "src/game/ui-manager.js",
-  "src/game/update-why.txt",
-  "src/game/world-system.js",
-  "src/modern/systems/shopSystem.js",
-  "thai-db.js",
+  "server/test/t_makersrv350.js",
   "tools/gate.js",
-  "tools/itemscan-notes.json",
   "tools/precheck.js",
-  "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r350/t_maker350.js",
-  "server/test/t_makersrv350.js"
+  "tools/tests-r209/r258/t_net258.js"
  ],
- "t": 1798311600176,
+ "t": 1798316440557,
  "branch": "round350",
- "sha": "3aa242b14f93"
+ "sha": "4ed27506cc4b"
 }
