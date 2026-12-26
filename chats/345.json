@@ -1,14 +1,15 @@
 {
  "r": "345",
  "branch": "round345",
- "sha": "6d3b4de627d7",
+ "sha": "f40e13fc5cd4",
  "files": [
   "CLAUDE.md",
   "server/README.md",
   "server/deploy/install.sh",
   "server/src/server.js",
+  "tools/gate.js",
   "tools/tests-r209/r274/m_net274.js",
   "tools/tests-r209/r274/t_net274.js"
  ],
- "t": 1798290102154
+ "t": 1798290334567
 }
