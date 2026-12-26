@@ -11,9 +11,22 @@
   "tools/msglen-allow.json",
   "tools/tests-r209/r244/t_br244.js",
   "tools/tests-r209/r257/t_farm257.js",
-  "tools/tests-r209/r284/t_itm284.js"
+  "tools/tests-r209/r284/t_itm284.js",
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/src/mend.js",
+  "server/src/money.js",
+  "server/src/power-book.js",
+  "server/src/server.js",
+  "server/src/truth.js",
+  "server/src/watch.js",
+  "server/test/t_mend339.js",
+  "server/test/t_power305.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r281/t_boss281.js",
+  "tools/tests-r209/r339/t_pfix339.js"
  ],
- "t": 1798265564226,
+ "t": 1798266161089,
  "branch": "round340",
  "sha": "ca58f58264fb"
 }
