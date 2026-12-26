@@ -44,7 +44,7 @@ class Dice {
   kills(u, a, L, now) {
     const X = this.X, out = []; let n = 0; if (!L.length || L.length > this.o.max) return { w: 'bad' }; for (const x of L) { if (!Array.isArray(x) || typeof x[0] !== 'string' || typeof x[1] !== 'string' || !/^l?(m[1-5])?w?n?$/.test(x[1]) || !Number.isInteger(x[2]) || x[2] < 1) return { w: 'bad' }; n += x[2]; if (!own(X.DD, x[0])) return { w: 'mob', u: x[0].slice(0, 20) }; } if (n > this.o.max) return { w: 'bad' }; // ไม่รู้จักอสูรตัวนี้ (เกมใหม่กว่าเซิร์ฟเวอร์) เกมเก็บไว้ขอใหม่
     for (const [k, f, q] of L) {
-      const fl = { l: f.includes('l') && this.lucky(u, a, now), z: +(/m(\d)/.exec(f) || [0, 0])[1], w: f.includes('w'), n: f.includes('n') }, dead = a.ko[k] && this.S.d.mode === 2; a.k[k] = (a.k[k] || 0) + q; const w = Math.floor(now / (3 * MIN)), z = a.kr[k] || (a.kr[k] = [w, 0, 0]); if (z[0] !== w) { z[2] = z[0] === w - 1 ? z[1] : 0; z[0] = w; z[1] = 0; } z[1] += q;
+      const fl = { l: f.includes('l') && this.lucky(u, a, now), z: +(/m(\d)/.exec(f) || [0, 0])[1], w: f.includes('w'), n: f.includes('n') }, dead = a.ko[k] && this.S.d.mode === 2; a.k[k] = (a.k[k] || 0) + q; if (!a.k[k]) delete a.k[k]; /* สมุดเห็นการล้มก่อนคำขอมาถึงได้ */ const w = Math.floor(now / (3 * MIN)), z = a.kr[k] || (a.kr[k] = [w, 0, 0]); if (z[0] !== w) { z[2] = z[0] === w - 1 ? z[1] : 0; z[0] = w; z[1] = 0; } z[1] += q;
       for (let i = 0; i < q; i++) { this.cnt.kill++; const r = dead ? {} : roll(X, k, fl, this.o.F); if (dead) this.cnt.deny++; this.book(a, r); out.push([k, f, r]); }
     } return { ok: 1, l: out };
   }
