@@ -30,6 +30,7 @@ const BLOCKS = ['game', 'loader'];
 const GAME_TAG = '<script type="text/plain" id="game">', LOADER_TAG = '<script>', END_TAG = '</script>';
 /* ตัวห่อเดียวกับที่ตัวเริ่มเกมใช้ตอนสั่งโค้ดเกมทำงาน (ฟังก์ชัน start ในบล็อก loader) ใช้ตรวจไวยากรณ์เท่านั้น */
 const WRAP_HEAD = '(function(){const PV9=window["_ipoPV"];const GMV=PV9.__gmv;try{delete PV9.__gmv}catch(e){PV9.__gmv=undefined}\n', WRAP_TAIL = '\n})();';
+const BOOT_HEAD = 'PV9.__BT341.run((function*(){\n', BOOT_TAIL = '\n/*ipo-boot-end*/}));\n'; // รอบ 341 วงเล็บซ้อนทำให้เบราว์เซอร์แปลโค้ดรอบเดียว ไม่มีวงเล็บแปลสองรอบ (วัดได้ 313 เทียบ 183 มิลลิวินาที)
 /* รอบ 237: ช่องส่วนตัว PV9 (คำอธิบายอยู่หัวไฟล์) */
 const PRIVATE = true;
 const PRIV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/'; // บรรทัดสร้างกล่องในตัวเริ่มเกม (src/game/security-guard.js ส่วน loader 000020) ต้องมีที่เดียว
@@ -99,6 +100,9 @@ function assemble(block) {
     }
     out.push(it.text);
   }
+  /* รอบ 341 (B341-01): โค้ดเกมเริ่มทีละช่วง หน้าเว็บไม่ค้าง: ห่อด้วยฟังก์ชันที่พักได้ และใส่จุดพักระหว่างส่วนทุกส่วน ตัวเดินอยู่ที่ src/game/boot-slice.js
+     เขียน yield 0; ไม่ใช่ yield; เพราะถ้าจุดพักไปตกในฟังก์ชันธรรมดา ไวยากรณ์จะผิดทันที ไม่หลุดไปพังตอนผู้เล่นเปิด   ป้าย ipo-boot-end คือที่ที่ชุดทดสอบใส่ตัวช่วย */
+  if (block === 'game') return { list, text: BOOT_HEAD + out.map((t, i) => i && !list[i].raw && !list[i - 1].raw ? '\nyield 0;\n' + t : t).join('') + BOOT_TAIL };
   return { list, text: out.join('') };
 }
 const built = {}, privN = {};
