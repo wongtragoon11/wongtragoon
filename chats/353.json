@@ -2,6 +2,20 @@
  "r": "353",
  "doing": "เครื่องมือสร้างของ รอบแรกของ maker-next: สถานที่เป็นพื้นที่จริง แผนที่เปลี่ยนพื้นเสียง คนเดิน ทางผู้ช่วยส่งฉบับร่าง",
  "state": "on",
- "files": [],
- "t": 1798319516430
+ "files": [
+  "FILE_MAP.md",
+  "server/src/maker.js",
+  "server/src/server.js",
+  "server/test/t_makersrv350.js",
+  "src/game/audio-engine.js",
+  "src/game/festival-system.js",
+  "src/game/game-data.js",
+  "src/game/maker.js",
+  "src/game/ui-manager.js",
+  "src/game/world-system.js",
+  "tools/tests-r209/r350/t_maker350.js"
+ ],
+ "t": 1798321249267,
+ "branch": "round353",
+ "sha": "349339bb895a"
 }
