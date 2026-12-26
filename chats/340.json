@@ -10,10 +10,10 @@
   "tools/gate.js",
   "tools/msglen-allow.json",
   "tools/tests-r209/r244/t_br244.js",
-  "tools/tests-r209/r284/t_itm284.js",
-  "tools/tests-r209/r257/t_farm257.js"
+  "tools/tests-r209/r257/t_farm257.js",
+  "tools/tests-r209/r284/t_itm284.js"
  ],
- "t": 1798265292114,
+ "t": 1798265564226,
  "branch": "round340",
- "sha": "d9278afee163"
+ "sha": "ca58f58264fb"
 }
