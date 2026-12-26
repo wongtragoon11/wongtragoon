@@ -100,7 +100,7 @@ CHK.push(()=>{const o=[];try{if(ZIX.err>3)o.push('ตารางหาแผน
 //#region [game 000390] window.__MPLM= mapPlaces
 /* ===== actions ===== */
 /* สถานที่ที่ล็อกเป้าได้ในเมนู M ของเขต z: ไม่รวมจุดสังเกต (lm) เขตที่เดินต่อเนื่องกัน (open) รวมสถานที่ของทุกเขตที่ต่อกัน */
-window.__MPLM=w=>!!(w&&(w.pso||w.pwact==='lair'||(/^(mj\d|bd_mr)/.test(String(w.z))&&(w.mja!=null||w.mjt!=null||w.mjc))));/* รอบ 149: ถ้ำราชันอสูรโลกใบเล็กมีคำบรรยาย lm แต่เป็นสถานที่ที่ต้องไปได้ เดิมเมนู M จึงไม่มีถ้ำให้ล็อกเป้า *//* รอบที่ 82: ในดินแดนลับ ย่าน จุดสมบัติ และใจกลาง เป็นสถานที่ ล็อกเป้าด้วย M ได้ */function mapPlaces(z){if(!z)return[];const op=!!z.open;return W.filter(w=>(z.mw&&window.__MW&&window.__MW.mapOk?window.__MW.mapOk(w):!w.ci)&&/* รอบ 218: ในโลกปัจจุบันแยกข้างในกับข้างนอกอาคาร (รอบ 217 ไม่รวมของในคอนโด) */(!w.lm||window.__MPLM(w))&&(w.z===z.id||(op&&Z.some(a=>a.id===w.z&&a.open))))}/* สำนักส่วนตัวของผู้เล่นอื่น (pso) เป็นสถานที่ ล็อกเป้าได้ แม้มีข้อความจุดสังเกตติดอยู่ด้วย */
+window.__MPLM=w=>!!(w&&(w.pso||w.pwact==='lair'||(/^(mj\d|bd_mr)/.test(String(w.z))&&(w.mja!=null||w.mjt!=null||w.mjc))));/* รอบ 149: ถ้ำราชันอสูรโลกใบเล็กมีคำบรรยาย lm แต่เป็นสถานที่ที่ต้องไปได้ เดิมเมนู M จึงไม่มีถ้ำให้ล็อกเป้า *//* รอบที่ 82: ในดินแดนลับ ย่าน จุดสมบัติ และใจกลาง เป็นสถานที่ ล็อกเป้าด้วย M ได้ */function mapPlaces(z){if(!z)return[];const op=!!z.open;const OZ=op?new Set(Z.filter(a=>a.open).map(a=>a.id)):null;/* รอบ 341: คัดเขตก่อน เดิมถามทุกจุดของโลกครบทุกเงื่อนไข */return W.filter(w=>(w.z===z.id||(op&&OZ.has(w.z)))&&(z.mw&&window.__MW&&window.__MW.mapOk?window.__MW.mapOk(w):!w.ci)&&/* รอบ 218: ในโลกปัจจุบันแยกข้างในกับข้างนอกอาคาร (รอบ 217 ไม่รวมของในคอนโด) */(!w.lm||window.__MPLM(w)))}/* สำนักส่วนตัวของผู้เล่นอื่น (pso) เป็นสถานที่ ล็อกเป้าได้ แม้มีข้อความจุดสังเกตติดอยู่ด้วย */
 
 //#endregion [game 000390]
 
@@ -3256,7 +3256,8 @@ try{(()=>{
  /* ร้านแต่ละนครขายชนิดต่างกัน: ศาสตรา 4 ชนิด เครื่องประดับ 3 ช่อง ต่อนคร หมุนเวียนกันจนครบทุกชนิด */
  const CITIES=P.filter(p=>p.city);NL.CITIES=CITIES;
  /* รอบ 88 แก้บัค: เดิมหมุน 4 ชนิดต่อนคร แต่มีร้านศาสตราแค่ 6 นคร แส้ กรงเล็บ ขลุ่ย จึงไม่มีร้านศาสตราขาย (กรงเล็บไม่มีขายที่ไหนเลย) ชนิดที่ไม่มีร้านใดขาย เติมให้ร้านศาสตรานครแรกๆ นครละหนึ่งชนิด */
- const ckinds=ci=>{const L=[0,1,2,3].map(j=>WKN[(ci*4+j)%13]);try{const sc=CITIES.map((p,i)=>i).filter(i=>W.some(w=>w&&w.z===CITIES[i].id&&/^nls_smith/.test(w.npc||'')));if(sc.includes(ci)){const cov=new Set();sc.forEach(i=>[0,1,2,3].forEach(j=>cov.add((i*4+j)%13)));WKN.map((a,i)=>i).filter(i=>!cov.has(i)).forEach((m,n)=>{if(sc[n%sc.length]===ci)L.push(WKN[m])})}}catch(e){}return L};const cslots=ci=>[0,1,2].map(j=>ACSK[(ci*2+j)%6]);
+ let SMC={t:0,n:-1,s:null};const smiths=()=>{const t=Date.now();if(SMC.n===W.length&&t-SMC.t<2000&&t>=SMC.t)return SMC.s;const h=new Set();for(const w of W)if(w&&w.npc&&/^nls_smith/.test(w.npc))h.add(w.z);SMC={t,n:W.length,s:h};return h};/* รอบ 341: นครไหนมีร้านศาสตรา ไล่จุดทั้งโลกรอบเดียว จำไว้ 2 วินาที เดิมไล่ใหม่ทุกนครทุกครั้งที่ถาม */
+ const ckinds=ci=>{const L=[0,1,2,3].map(j=>WKN[(ci*4+j)%13]);try{const h9=smiths(),sc=CITIES.map((p,i)=>i).filter(i=>h9.has(CITIES[i].id));if(sc.includes(ci)){const cov=new Set();sc.forEach(i=>[0,1,2,3].forEach(j=>cov.add((i*4+j)%13)));WKN.map((a,i)=>i).filter(i=>!cov.has(i)).forEach((m,n)=>{if(sc[n%sc.length]===ci)L.push(WKN[m])})}}catch(e){}return L};const cslots=ci=>[0,1,2].map(j=>ACSK[(ci*2+j)%6]);
  const tierList=f=>{const o=[];for(let t=0;t<6;t++)f(t).forEach(id=>{if(I[id])o.push(id)});return o};
  const goods=(ci,k)=>{if(/^herb/.test(k))return tierList(t=>['nlhp'+t,'nlqp'+t]);if(/^armor/.test(k))return tierList(t=>['nlas'+t].concat(cslots(ci).map(s=>'nlac'+s+t)));
    if(/^dk_|^cap_/.test(k))return['nlcore1','nlcore2','nlcore3','nlcore4','nlcore5','nlcore6','nlcore7','nlcore8'].concat(tierList(t=>ACSK.map(s=>'nlac'+s+t)));const K9=ckinds(ci);/* รอบ 328: ชนิดอาวุธของนครหาครั้งเดียวต่อร้าน เดิมไล่จุดทั้งโลกใหม่ทุกระดับ */if(/^smith/.test(k))return tierList(t=>K9.map(a=>'nlws'+t+a[2]));return tierList(t=>['nlhp'+t,'nlqp'+t,'nlws'+t+K9[0][2]])};
@@ -3879,7 +3880,9 @@ try{(()=>{
  const locOf=k=>{const X=build();if(X.loc[k])return X.loc[k];const a=[];try{Z.forEach(z=>{if(z&&Array.isArray(z.mons)&&z.mons.includes(k)&&z.n&&!a.includes(z.n))a.push(z.n)});(NL.P||[]).forEach(p=>{if(p&&(p.mk===k||p.bk===k)&&p.n&&!a.includes(p.n))a.push(p.n)});MS.forEach(m=>{if(m&&m.k===k){const n=zn8(m.z);if(n&&!a.includes(n))a.push(n)}})}catch(e){}return X.loc[k]=a};
  const isBoss=k=>{try{return BOSSES.includes(k)||!!(typeof BOSSREQ!=='undefined'&&BOSSREQ[k])||/^nlb|^sr\d[abc]b/.test(k)}catch(e){return false}};
  const pctT=p=>p==null?'':+p>=1?' ตกทุกครั้ง':' โอกาส '+Math.max(1,Math.round(+p*100))+' เปอร์เซ็นต์';
- const stNames=st=>{if(st==='shipforge')return['ห้องหลอมศาสตราในเรือเหาะระดับสูงสุดของเจ้า'];if(/^hm54_\d$/.test(st))return[];const o=[];W.forEach(w=>{if(w&&w.n&&(w.npc===st||w.npc==='nlcr_'+st)){const t=npcName(w);if(!o.includes(t))o.push(t)}});return o};
+ /* รอบ 341: จุดในโลกตามชนิด (ชนิด nlcr_ นับรวมกับชนิดหลัก) เรียงตามลำดับในโลกเหมือนเดิม ไล่รอบเดียวจำไว้ 2 วินาที เดิมไล่จุดทั้งโลกใหม่ทุกครั้งที่ถามที่หลอม */
+ let NIX={t:0,n:-1,m:null};const npcIx=st=>{const t=Date.now();if(NIX.n!==W.length||t-NIX.t>=2000||t<NIX.t){const m=new Map();for(const w of W){if(!w||!w.n||typeof w.npc!=='string')continue;const ks=w.npc.indexOf('nlcr_')===0?[w.npc,w.npc.slice(5)]:[w.npc];for(const k of ks){const L=m.get(k);if(L)L.push(w);else m.set(k,[w])}}NIX={t,n:W.length,m}}return NIX.m.get(st)||[]};
+ const stNames=st=>{if(st==='shipforge')return['ห้องหลอมศาสตราในเรือเหาะระดับสูงสุดของเจ้า'];if(/^hm54_\d$/.test(st))return[];const o=[];npcIx(st).forEach(w=>{const t=npcName(w);if(!o.includes(t))o.push(t)});return o};
  const homeT=id=>{const X=build();let t=9;(X.craft[id]||[]).forEach(c=>{const m=/^hm54_(\d)$/.exec(c.st);if(m)t=Math.min(t,+m[1])});return t>5?0:Math.max(4,t)};/* ห้องหลอมในบ้านมีตั้งแต่บ้านระดับ 4 */
  const whereCraft=id=>{const X=build(),o=[];(X.craft[id]||[]).forEach(c=>stNames(c.st).forEach(n=>{if(!o.includes(n))o.push(n)}));const h=homeT(id);if(h)o.push('ห้องหลอมศาสตราในบ้านของเจ้า ตั้งแต่'+HN[h]+'ขึ้นไป');return o};
  /* วัตถุดิบหาได้ที่ไหน */
@@ -4690,7 +4693,7 @@ try{(()=>{
   const mk=W.filter(w=>inZ(w)&&/^(trade|nlbuy|nls_|mj54|sw63|forge22)/.test(String(w.npc||''))),inn=W.filter(w=>inZ(w)&&w.npc==='nlinn'),gate=W.filter(w=>w.z===hz&&w.go&&(()=>{const q=zoneAt(w.go.x,w.go.y);return q&&q.id!==hz&&!q.inn})());
   const r=p.r,cx=Math.round((r[0]+r[2])/2),cy=Math.round((r[1]+r[3])/2);
   return spotC[hz]={n:W.length,mk:mk.length?mk:[{x:cx,y:cy}],inn:inn.length?inn:[{x:cx+6,y:cy+4}],gate:gate.length?gate:[{x:r[0]+3,y:cy}],tr:{x:cx-10,y:cy-8}}}
- const wildFor=st=>{let b=null;NL.P.forEach(p=>{if(p.city||!Z.some(z=>z.id===p.id))return;if(p.min<=st&&(!b||p.min>b.min))b=p});return b};
+ /* รอบ 341: รายการป่าที่ไปได้จำไว้จนกว่าจำนวนเขตเปลี่ยน เดิมเทียบทุกเขตของโลกใหม่ทุกคน หน้าเกมสะดุดทุกครั้งที่ผู้คนวางแผน */const WLD={k:'',L:[]};const wildFor=st=>{const k=Z.length+'|'+NL.P.length;if(WLD.k!==k){const h=new Set(Z.map(z=>z.id));WLD.k=k;WLD.L=NL.P.filter(p=>!p.city&&h.has(p.id))}let b=null;for(const p of WLD.L)if(p.min<=st&&(!b||p.min>b.min))b=p;return b};
  const TRIPR=['trader','rogue','explorer','courier','hunter','scholar','doctor'];
  function trip7(w){const L=life(w);if(!TRIPR.includes(w.role)||L.inj>0||L.dil<1)return '';const H=Math.abs(strH(w.n));if(hs(H,dN()*3+11)>=.12)return '';const h=homeOf(w).hz,C=(()=>{try{return SGP}catch(e){return []}})().filter(c=>c!==h&&NL.PM[c]);return C.length?C[(H+dN())%C.length]:''}
  function plan7(w,hr){const L=life(w),mort=MORT.includes(w.role),C=L.dil,P=L.p5||[.5,.5,.5,.5,.5];

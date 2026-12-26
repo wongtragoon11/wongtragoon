@@ -612,7 +612,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     ก้าวใหม่ตัดหางเสียงก้าวเก่า เสียงเท้าจึงไม่ดังทับกัน กดค้าง (เดินเร็ว) เสียงหนักและแรงขึ้น สวมเกราะเหล็ก หยก เกล็ด หรือศิลา มีเสียงเกราะกระทบกันเบาๆ ทุก 2 ก้าว
     ขี่กระบี่เหาะอยู่ (S.fl) ไม่มีเสียงเท้า ลมบนฟ้าแรงขึ้นตามความเร็วแทน (ส่วน WIND) ชุดพื้นที่ยังถอดรหัสไม่เสร็จ ใช้เสียงดินจริงไปก่อน ไม่มีเสียงสังเคราะห์ */
  const FOOT={moves:0,played:0,synth:0,air:0,err:0,miss:0,html:0,lastN:'',cur:null,t:0,surf:'',wet:0};
- const rsN=k=>Object.keys(KN.url).filter(n=>n.indexOf('r_'+k+'_')===0&&/_\d+$/.test(n));
+ /* รอบ 341: จัดกลุ่มชื่อเสียงรอบเดียวตามทุกคำนำหน้า เดิมไล่ชื่อเสียงทั้งเกมใหม่ทุกชุด ผลและลำดับเหมือนเดิม */const rsM=new Map();for(const n in KN.url)if(n.indexOf('r_')===0&&/_\d+$/.test(n))for(let p=n.indexOf('_',2);p>0;p=n.indexOf('_',p+1)){const k=n.slice(2,p),L=rsM.get(k);if(L)L.push(n);else rsM.set(k,[n])}const rsN=k=>(rsM.get(k)||[]).slice();
  /* รอบ 204: FT204 = ชุดเสียงเท้าก้าวเต็มของแต่ละพื้น ftN เลือกชุดก้าวเต็มเมื่อไฟล์ของชุดอยู่ครบ ไม่ครบจึงใช้ชุดเดิม (ชุดเดิมยังอยู่ในไฟล์ ไม่ลบ) */
  const FT204={dirt:['r_st_dirt_201','r_st_dirt_202','r_st_dirt_203','r_st_dirt_204','r_st_dirt_205','r_st_dirt_206','r_st_dirt_207','r_st_dirt_208'],grass:['r_st_grass_201','r_st_grass_202','r_st_grass_203','r_st_grass_204','r_st_grass_205','r_st_grass_206','r_st_grass_207','r_st_grass_208'],leaves:['r_st_leaves_201','r_st_leaves_202','r_st_leaves_203','r_st_leaves_204','r_st_leaves_205','r_st_leaves_206','r_st_leaves_207','r_st_leaves_208'],dryleaf:['r_st_dryleaf_201','r_st_dryleaf_202','r_st_dryleaf_203','r_st_dryleaf_204','r_st_dryleaf_205','r_st_dryleaf_206','r_st_dryleaf_207','r_st_dryleaf_208'],woods:['r_st_woods_201','r_st_woods_202','r_st_woods_203','r_st_woods_204','r_st_woods_205','r_st_woods_206','r_st_woods_207','r_st_woods_208'],water:['r_st_water_201','r_st_water_202','r_st_water_203','r_st_water_204','r_st_water_205'],wade:['r_wade_1','r_wade_2','r_wade_3','r_wade_4','r_wade_5'],splash:['r_splash_1','r_splash_2','r_splash_3','r_splash_4','r_splash_5','r_splash_6']};
  const ftN=(k,old)=>{const W=FT204[k]||[],L=W.filter(n=>KN.url[n]);return W.length&&L.length===W.length?L:old};
@@ -4852,7 +4852,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
   const b=new Uint8Array(q.n);let k=0;q.L.forEach(z=>{b.set(z,k);k+=z.length});zero();if(!good(b,p)){q.bad++;throw new Error(b.length!==p.n?'ขนาดไม่ตรง '+b.length:'ข้อมูลไม่ตรง')}
   if(q.C)try{q.C.put(u,new Response(b.slice(0),{headers:{'Content-Type':'application/octet-stream'}})).catch(()=>{})}catch(e){}
   q.X.from+='n';return b};
- const one=async q=>{PK.on=q.p.f;let ok=0;try{const b=await get(q);ok=q.ok=1;q.m='';if(q.X===X9){X9.blob[q.i]=new Blob([b]);if(q.i)X9.bedok++;else{X9.ok=1;X9.pc=100}}else{X8.buf[q.i]=b.buffer;X8.ok=PK.G.every(z=>z.X!==X8||z.ok)?1:0}
+ const one=async q=>{PK.on=q.p.f;let ok=0;try{const b=await get(q);if(window.__BT341)await window.__BT341.idle();/* รอบ 341: เกมกำลังเริ่มทีละช่วง รอให้ครบก่อนค่อยผูก */ok=q.ok=1;q.m='';if(q.X===X9){X9.blob[q.i]=new Blob([b]);if(q.i)X9.bedok++;else{X9.ok=1;X9.pc=100}}else{X8.buf[q.i]=b.buffer;X8.ok=PK.G.every(z=>z.X!==X8||z.ok)?1:0}
    try{if(q.X.onPack)q.X.onPack(q.i)}catch(e){PK.err++;PK.last='ผูก '+q.p.f+' '+e.message}}
   catch(e){const s=String(e&&e.message||e);if(/^HTTP 404/.test(s))q.nf++;q.m=q.p.f+' '+s}
   PK.on='';PK.at=Date.now();q.X.miss=PK.G.filter(z=>z.X===q.X&&z.m).map(z=>z.m)[0]||'';return ok};

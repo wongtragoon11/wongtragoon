@@ -17,8 +17,10 @@ const TESTHOOK = '\n;try{window.__T={ev:function(__c){return eval(__c)}};window.
 // ตั้ง IPO_PRIV=1 เพื่อเปิดเกมแบบเดียวกับที่ผู้เล่นเจอจริง (กล่องส่วนตัวมองไม่เห็นจากหน้าต่าง) คำสั่งที่ส่งผ่าน ev จะถูกเปลี่ยน window.__ชื่อ เป็น PV9.__ชื่อ ให้เอง
 const PRIV = process.env.IPO_PRIV === '1', PV_MARK = 'const PV9=Object.create(null);/*ipo-pv9*/';
 const GOK = "typeof PV9!=='undefined'?PV9.__GAME_OK:window.__GAME_OK";
-function gameHtml(file, extra) { let s = fs.readFileSync(file, 'utf8'); if (!PRIV && s.includes(PV_MARK)) s = s.replace(PV_MARK, 'const PV9=window;'); if (PRIV) return privHtml(s, extra); const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a); return s.slice(0, b) + TESTHOOK + (extra || '') + s.slice(b); }
-function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = s.indexOf('</script>', a);
+// รอบ 341: โค้ดเกมอยู่ในฟังก์ชันที่พักได้ ตัวช่วยทดสอบต้องอยู่ข้างในก่อนป้ายท้าย จึงเห็นตัวแปรของเกม เกมรุ่นก่อนหน้าไม่มีป้าย ใช้ท้ายบล็อกเหมือนเดิม
+const hookAt = (s, a) => { const e = s.indexOf('</script>', a), m = s.lastIndexOf('/*ipo-boot-end*/', e); return m > a ? m : e; };
+function gameHtml(file, extra) { let s = fs.readFileSync(file, 'utf8'); if (!PRIV && s.includes(PV_MARK)) s = s.replace(PV_MARK, 'const PV9=window;'); if (PRIV) return privHtml(s, extra); const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = hookAt(s, a); return s.slice(0, b) + TESTHOOK + (extra || '') + s.slice(b); }
+function privHtml(s, extra) { const tag = '<script type="text/plain" id="game">'; const a = s.indexOf(tag) + tag.length, b = hookAt(s, a);
   const hook = TESTHOOK.replace("window.__T={ev:function(__c){return eval(__c)}}", "window.__T={ev:function(__c){return eval(String(__c).replace(/(^|[^.\\w$])window\\.(__(?!T\\b|SAYS\\b|SPK\\b|FFB|ffb)[A-Za-z0-9_$]+)/g,'$1PV9.$2'))}}").split('window.__SR').join('PV9.__SR');
   if (hook === TESTHOOK) throw new Error('privHtml: แปลงตัวช่วยทดสอบไม่ได้');
   return s.slice(0, b) + hook + (extra || '') + s.slice(b); }
