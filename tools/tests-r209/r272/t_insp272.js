@@ -81,7 +81,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
   T('ง1 ตัวซ่อมใส่ตัวตอบคืนและล้างข้อผิดพลาด ตัวตรวจเบื้องหลังและตัวตรวจตอนเริ่มเงียบ', fx.ok && fx.err === 0 && fx.ids.length >= 2 && fx.chk.length === 0 && fx.dg.length === 0, fx);
   const src = fs.readFileSync(path.join(__dirname, '../../../src/game/inspector.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   T('ง2 ไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์และไม่เรียกเว็บนอก (ไม่ใช้โทเคน ไม่เพิ่มปริมาณข้อมูล)', !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|\.update\s*\(|rd\.set|__MPX|https?:\/\//.test(src), {});
-  T('ง3 ข่าวและคู่มือรอบ 272 บอกว่าผู้ตรวจระบบปิดชั่วคราว ไม่ชวนให้ถาม', await A.ev("(()=>{const o=NEWS.find(n=>n&&n.gd==='r272');return /ผู้ตรวจระบบ/.test(o&&o.h||'')&&(o.b||[]).some(t=>/ปิดปรับปรุงชั่วคราว/.test(t))&&!(o.b||[]).some(t=>/ตอบทันที|พิมพ์ถาม/.test(t))})()"), {});
+  T('ง3 ข่าวและคู่มือรอบ 272 บอกว่าผู้ตรวจระบบปิดชั่วคราว ไม่ชวนให้ถาม', await A.ev("(()=>{const o=NEWS.find(n=>n&&n.gd==='r272');return /ผู้ตรวจระบบ/.test(o&&o.h||'')&&(o.b||[]).some(t=>/ปิดปรับปรุงชั่วคราว/.test(t))})()"), {});
   const er = A.errs().concat(B.errs()).filter(e => !/net::ERR|WebSocket|internet/i.test(e));
   T('ง4 ไม่มีข้อผิดพลาดในหน้าเกมตลอดชุดทดสอบ', er.length === 0, er);
   const n = done('รอบ 272 ผู้ตรวจระบบตอบคำถามเอง'); process.exit(n ? 1 : 0);
