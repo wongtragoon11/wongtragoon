@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้ชื่อชิ้นส่วนอสูรที่คำสลับที่ ตามที่ผู้เล่นแจ้ง">
-<meta name="ipo-build" content="1798301038887">
+<meta name="ipo-build" content="1798301374994">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -33544,9 +33544,9 @@ yield 0;
  const mw288=()=>{try{return PV9.__MW.sys.state.ST.MWI||{}}catch(e){return {}}},whyM288=d=>{const n=String(d&&d.n||'').trim();return !n?'ไม่มีชื่อ':/([ก-๙]{4,})\1/.test(n)?'มีคำซ้ำติดกัน':''};
  /* รอบ 348 (ผู้เล่นแจ้ง B348-01): สองชิ้นที่คำชุดเดียวกันแต่เรียงสลับกัน ฟังแล้วแยกไม่ออก เช่น แผงคอใบมีดความว่างราชสีห์ กับ แผงคอราชสีห์ใบมีดความว่าง หาคู่จากตัวอักษรที่เรียงแล้ว (จำไว้ ไม่เรียงซ้ำทุกครั้ง)
     swap288(a, b) คืน [ชิ้นที่ต้องแก้ 0 หรือ 1, ชื่อที่ตัดก้อนท้ายที่สลับออก] หรือ null ถ้าไม่ใช่คำสลับ ก้อนละ 3 ตัวอักษรขึ้นไป ตัดก้อนที่สั้นกว่าจากชิ้นที่ก้อนนั้นไปอยู่ข้างหลัง */
- const OK348=new Map(),key348=n=>{let k=OK348.get(n);if(k===undefined){if(OK348.size>6000)OK348.clear();k=[...n].sort().join('');OK348.set(n,k)}return k};
+ const OK348=new Map(),key348=n=>{let k=OK348.get(n);if(k===undefined){if(OK348.size>6000)OK348.clear();const b=base288(n);k=[b,[...b].sort().join('')];OK348.set(n,k)}return k};
  const swap288=(a,b)=>{const N=a.length;if(N!==b.length||a===b)return null;let x=0,e=0;while(x<N&&a[x]===b[x])x++;while(e<N-x&&a[N-1-e]===b[N-1-e])e++;for(let i=x;i>=0;i--)for(let t=e;t>=0;t--){const p=a.slice(i,N-t),q=b.slice(i,N-t),k=(p+p).indexOf(q);if(k<3||p.length-k<3)continue;const h=a.slice(0,i),z=a.slice(N-t);return p.length-k<=k?[0,h+p.slice(0,k)+z]:[1,h+p.slice(k)+z]}return null};
- const pair348=(L,T,m)=>{const G=new Map(),all=new Set();Object.keys(T).forEach(id=>{const d=T[id];if(!d||!d.n||/^pwp_/.test(id))return;const n=base288(d.n);if(n.length<6||all.has(n))return;all.add(n);const k=key348(n),g=G.get(k);if(!g)G.set(k,[[id,n,d]]);else{for(const o of g){const r=swap288(o[1],n);if(!r)continue;const w=r[0]?[id,n,d]:o,v=r[0]?o:[id,n,d];L.push([w[0],'คำสลับที่กับ '+v[1],w[2],m,w[2].n.replace(w[1],r[1])]);break}g.push([id,n,d])}})};
+ const pair348=(L,T,m)=>{const G=new Map(),all=new Set();Object.keys(T).forEach(id=>{const d=T[id];if(!d||!d.n||/^pwp_/.test(id))return;const [n,k]=key348(d.n);if(n.length<6||all.has(n))return;all.add(n);const g=G.get(k);if(!g)G.set(k,[[id,n,d]]);else{for(const o of g){const r=swap288(o[1],n);if(!r)continue;const w=r[0]?[id,n,d]:o,v=r[0]?o:[id,n,d];L.push([w[0],'คำสลับที่กับ '+v[1],w[2],m,w[2].n.replace(w[1],r[1])]);break}g.push([id,n,d])}})};
  /* แต่ละแถว: รหัส เหตุ ตัวของ เป็นของโลกปัจจุบันหรือไม่ และชื่อที่ถูก (เฉพาะคำสลับ) */
  const scan288=()=>{if(HPN317.s!==S.step||HPN317.u!==hpU())hpNames();/* รอบ 320: เพิ่งเปลี่ยนขั้น เขียนเลขในชื่อก่อนตรวจ */const L=[],seen=new Map();Object.keys(I).forEach(id=>{const d=I[id];if(!d)return;const w=why288(d,id);if(w)L.push([id,w,d,0]);const s=seen.get(d.n);if(s&&!/^pwp_/.test(id))L.push([id,'ชื่อเดียวกับ '+s,d,0]);else seen.set(d.n,id)});const M=mw288(),sm=new Map();Object.keys(M).forEach(id=>{const q=M[id],w=whyM288(q),n=String(q&&q.n||'').trim(),t=sm.get(n);if(w)L.push([id,w,q,1]);else if(t)L.push([id,'ชื่อเดียวกับ '+t,q,1]);else sm.set(n,id)});pair348(L,I,0);pair348(L,M,1);NM288.L=L;NM288.k=Object.keys(I).length;NM288.m=Object.keys(M).length;NM288.t=Date.now();return L};
  const mend288=([id,,d,m,to])=>{const o=d&&d.n,n=!d?'':to?(Object.values(m?mw288():I).some(q=>q&&q.n===to)?'':to):m?String(o||'').replace(/([ก-๙]{4,})\1/g,'$1'):fix288(d,id);if(!n||n===o)return '';d.n=n;if(m)try{const c=PV9.__MW.sys.goods.CAT[id];if(c&&c.n===o)c.n=n}catch(e){}return n};
