@@ -15,9 +15,10 @@
   "server/test/t_power305.js",
   "tools/gate.js",
   "tools/precheck.js",
-  "tools/tests-r209/r339/t_mend339.js"
+  "tools/tests-r209/r281/t_boss281.js",
+  "tools/tests-r209/r339/t_pfix339.js"
  ],
- "t": 1798262313525,
+ "t": 1798263811764,
  "branch": "round339",
- "sha": "abe7b3001604"
+ "sha": "9912edef12ea"
 }
