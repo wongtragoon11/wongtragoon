@@ -1,0 +1,11 @@
+{
+ "t": 1798271983584,
+ "r": "341",
+ "sha": "9e1f462",
+ "list": [
+  {
+   "k": "t_srv293",
+   "why": "  FAIL ง1 ไม่มีข้อผิดพลาดในหน้าเกมทั้งสองเครื่อง [[],[\"TypeError: window.GUARD9 is not a function\\n    at eval (eval at ev (:34570:42), <anonymous>:1:29)\"],[]]"
+  }
+ ]
+}
