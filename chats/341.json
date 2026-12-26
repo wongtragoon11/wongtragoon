@@ -1,9 +1,9 @@
 {
  "r": "341",
- "doing": "เข้าเกมแล้วหน้าเว็บค้าง เริ่มเกมทีละช่วง (build.js boot-slice.js harness.js world-system.js audio-engine.js)",
- "state": "done",
+ "doing": "ด่วน เข้าเกมแล้วค้างหลังน้องสาวพูด ตอนข้อความขึ้น (ต่อจาก B341-01)",
+ "state": "on",
  "files": [],
- "t": 1798276551083,
+ "t": 1798276691165,
  "branch": "round341",
  "sha": "92930349d80e"
 }
