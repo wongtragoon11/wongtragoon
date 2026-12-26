@@ -1,6 +1,6 @@
 {
  "r": "341",
- "doing": "เข้าเกมแล้วหน้าเว็บค้างไม่ตอบสนองชั่วครู่ (ต่อจาก B328-01)",
+ "doing": "เข้าเกมแล้วหน้าเว็บค้าง เริ่มเกมทีละช่วง (build.js boot-slice.js harness.js world-system.js audio-engine.js)",
  "state": "on",
  "files": [
   "FILE_MAP.md",
@@ -13,7 +13,7 @@
   "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798266075372,
+ "t": 1798266189315,
  "branch": "round341",
- "sha": "78c3d37e2c0d"
+ "sha": "9fd46995d631"
 }
