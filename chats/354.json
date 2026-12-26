@@ -6,6 +6,7 @@
   "FILE_MAP.md",
   "server/src/maker-build.js",
   "server/src/maker.js",
+  "server/test/t_makersrv350.js",
   "src/game/maker-build.js",
   "src/game/maker.js",
   "src/game/modern-world.js",
@@ -18,9 +19,22 @@
   "src/modern/systems/marketSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/tests-r209/r354/t_build354.js",
-  "server/test/t_makersrv350.js"
+  ".github/workflows/deploy-thai.yml",
+  "server/deploy/maker-live.sh",
+  "server/rules/maker-tables.json",
+  "server/src/server.js",
+  "src/game/audio-engine.js",
+  "src/game/festival-system.js",
+  "src/game/game-data.js",
+  "src/game/ui-manager.js",
+  "src/game/update-why.txt",
+  "src/game/world-system.js",
+  "tools/gate.js",
+  "tools/maker-send.js",
+  "tools/maker-tables.js",
+  "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798323189430,
+ "t": 1798324715417,
  "branch": "round354",
- "sha": "4482e8bf4026"
+ "sha": "043b3ccc1bb9"
 }
