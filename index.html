@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="แก้อาการเข้าเกมแล้วค้างตอนข้อความขึ้น เดินได้ตลอดไม่สะดุด">
-<meta name="ipo-build" content="1798282405429">
+<meta name="ipo-why" content="แก้ต้นเหตุหลักที่เข้าเกมแล้วค้างหลายวินาทีตอนข้อความขึ้น">
+<meta name="ipo-build" content="1798290296631">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -34695,7 +34695,7 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=PV9.__BT3
  const H='รอบ 341: เข้าเกมแล้วหน้าเว็บไม่ค้าง',NL=['เข้าเกมแล้วหน้าเว็บไม่หยุดตอบสนองนานเหมือนเดิม เดิมเกมเตรียมทุกอย่างรวดเดียว โทรศัพท์จึงนิ่งไปพักหนึ่ง','ตอนนี้เกมเตรียมทีละส่วน และเดินได้ทันทีที่เข้าเกม','แก้อาการสะดุดตอนผู้คนในเมืองออกเดินทาง'],
   open=()=>{const f=(PV9.__GOPEN||{}).r328;if(f)f()},has=()=>NEWS.some(n=>n&&n.gd==='r341'),put=()=>{newsFix();if(!has()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r341',h:H,b:NL.slice()});newsFix()}(PV9.__GOPEN=PV9.__GOPEN||{}).r341=open};put();
  grd({id:'bt_news',n:N,chk:()=>has()&&PV9.__GOPEN&&PV9.__GOPEN.r341===open?'':'ข่าวหรือคู่มือหาย',fix:put});
- const H4='รอบ 344: ข้อความขึ้นแล้วเกมไม่ค้าง',NL4=['หลังน้องสาวต้อนรับและเกมเริ่มอ่านข้อความ เดินได้ตลอด เดิมเกมค้างเป็นช่วงๆ ราวครึ่งนาที','เกมยังตรวจความเรียบร้อยของทุกระบบเหมือนเดิม แต่ทำทีละนิดตอนที่คุณไม่ได้กดปุ่ม'],
+ const H4='รอบ 344: ข้อความขึ้นแล้วเกมไม่ค้าง',NL4=['หลังน้องสาวต้อนรับและเกมเริ่มอ่านข้อความ เดินได้ตลอด เดิมเกมค้างหลายวินาที','ต้นเหตุคือเกมจัดลำดับประกาศเก่าหลายพันข้อความใหม่ทุกครั้งที่เข้าเกม ตอนนี้จัดครั้งเดียว','เกมยังตรวจความเรียบร้อยของทุกระบบเหมือนเดิม แต่ทำทีละนิดตอนที่คุณไม่ได้กดปุ่ม'],
   has4=()=>NEWS.some(n=>n&&n.gd==='r344'),put4=()=>{newsFix();if(!has4()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r344',h:H4,b:NL4.slice()});newsFix()}(PV9.__GOPEN=PV9.__GOPEN||{}).r344=open};put4();
  grd({id:'bt_news344',n:N,chk:()=>has4()&&PV9.__GOPEN&&PV9.__GOPEN.r344===open?'':'ข่าวหรือคู่มือของรอบ 344 หาย',fix:put4});
  /* รอบ 344 (B344-03): ตัวจับหน้าเกมค้างช่วง 90 วินาทีแรกหลังเข้าเกม ทำงานเงียบ ผู้เล่นไม่ได้ยินอะไร ค้างเกิน 1 วินาทีเมื่อไรจดครั้งที่นานที่สุดลงบันทึกครั้งเดียว ไปกับรายงานรายเครื่องที่มีอยู่แล้ว
@@ -34704,10 +34704,11 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=PV9.__BT3
  const J=PV9.__JOB344={n:'',t:-1e9,d:0,on:(n,d)=>{if(d>200){J.n=n;J.t=performance.now();J.d=d}}},FZ=PV9.__FZ344={t0:Date.now(),at:Date.now(),l:0,iv:0,n:0,mx:0,w:'',job:'',done:0,la:null,dur:90000};
  const ph=()=>{const w=HOOK.WEL,n=Date.now();return !w||!w.st||n<w.till?'ก่อนเสียงต้อนรับจบ':n-w.till<20000?'ตอนอ่านข้อความ':'หลังอ่านข้อความ'},
   lng=d=>d<2000?'หนึ่งวินาที':d<4000?'สองวินาที':d<8000?'สี่วินาที':'แปดวินาทีขึ้นไป',
+  rxM=()=>{try{const T=PV9.__TH267,m=T&&T.on&&T.m,x=m&&m.thaiState().mx;return Array.isArray(x)&&x[0]>0?x:[0,'']}catch(e){return[0,'']}},/* รอบ 347: ข้อความจากเซิร์ฟเวอร์ที่เกมใช้เวลารับนานที่สุด [มิลลิวินาที,ช่อง] */
   fzT=()=>{const n=performance.now(),l=FZ.l;FZ.at=Date.now();FZ.l=document.hidden?0:n;
-   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:''}}}
+   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&(d<60000||rxM()[0]>d*.5)){/* นานเกินนาทีนับเมื่อรู้แน่ว่าเกมกำลังรับข้อมูลอยู่ ไม่ใช่เครื่องหลับ */FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:''}}}
    if(FZ.at-FZ.t0>=FZ.dur)fzEnd()},
-  fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const a=FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
+  fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const x=rxM(),r=x[0]>FZ.mx*.5?x[1]:'',a=!r&&FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(r?' รับข้อมูลช่อง '+r:'')+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
   fzGo=()=>{clearInterval(FZ.iv);FZ.l=0;FZ.at=Date.now();FZ.iv=setInterval(fzT,250)};
  FZ.go=fzGo;FZ.end=fzEnd;fzGo();document.addEventListener('visibilitychange',()=>{FZ.l=0});
  try{if((PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame')){FZ.po=new PerformanceObserver(L=>{try{L.getEntries().forEach(e=>{if(e.duration<1000||FZ.la&&FZ.la.d>=e.duration)return;const s=(e.scripts||[]).slice().sort((a,b)=>b.duration-a.duration)[0];FZ.la={d:e.duration,n:s?String(s.sourceFunctionName||s.invoker||'').replace(/[^A-Za-z_.]/g,'').slice(0,24):''}})}catch(x){}});FZ.po.observe({type:'long-animation-frame'})}}catch(e){}

@@ -385,6 +385,23 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     I.stop(); L7.m.thaiClose(); await S7.close(); fs.rmSync(dir, { recursive: true, force: true });
   }
 
+  // ---------- ณ ช่องที่มีแถวสะสมมาก (รอบ 347 B347-01) ประกาศสะสมราว 5,000 แถว เกมรุ่นก่อนแก้เรียงใหม่ทุกแถว ค้าง 9.6 วินาที ----------
+  {
+    const { pushId } = require('../src/server'), S9 = createServer({ port: 0, testAuth: true }), p9 = await S9.listen(), t0 = Date.now() - 50 * 864e5, put = (n, f) => { const L = []; for (let i = 0; i < n; i++) L.push(f(i)); for (let i = 0; i < L.length; i += 500) S9.engine.write(null, L.slice(i, i + 500), { admin: true }); };
+    put(5000, i => ({ p: 'giftall/' + pushId(t0 + i * 800000), v: i % 3 ? { an: 1, msg: 'ประกาศทดสอบลำดับที่ ' + i, f: 'ผู้พัฒนา', by: 'dev', t: t0 + i * 800000 } : { snd: 1, k: 'r' + i, by: 'dev', t: t0 + i * 800000 } }));
+    const L9 = await client(p9, 'u9'), got = [], tq = Date.now(); L9.m.onChildAdded(L9.m.query(L9.r('giftall'), L9.m.orderByChild('t'), L9.m.startAt(1)), (s, pk) => got.push([s.key, pk, s.val().t]));
+    await waitFor(() => got.length >= 5000, 60000); const ms = Date.now() - tq, mx = L9.m.thaiState().mx || [-1, ''];
+    console.log('วัดได้ รับประกาศสะสม ' + got.length + ' แถวใน ' + ms + ' มิลลิวินาที ตัวจับบอก ' + JSON.stringify(mx));
+    ok(got.length === 5000 && ms < 4000 && mx[0] >= 0 && mx[1] === 'giftall' && got.every((g, i) => g[1] === (i ? got[i - 1][0] : null) && (!i || g[2] > got[i - 1][2])), 'ณ1 ประกาศสะสม 5,000 แถวรับเสร็จรวดเดียวไม่ถึง 4 วินาที ลำดับและแถวก่อนหน้าถูกทุกแถว ตัวจับบอกชื่อช่องถูก', { n: got.length, ms, mx });
+    // เทียบกับวิธีคิดตรงๆ: แถวเวลาซ้ำกัน เวลาไม่ใช่ตัวเลข แถวใหม่แทรกกลาง และแถวที่เปลี่ยนค่า ต้องได้ลำดับกับแถวก่อนหน้าเหมือนเดิมทุกแถว
+    const rnd = [], ev = [], cur = {}, T9 = [1, 1, 2, 3, 3, 3, 'ก', null, true, 7]; put(240, i => { const k = 'k' + String((i * 7919) % 1000), v = { m: i }; if (T9[i % 10] !== null) v.t = T9[i % 10]; cur[k] = v; return { p: 'worldchat/' + k, v }; });
+    const rk = v => v === undefined || v === null ? 0 : v === false ? 1 : v === true ? 2 : typeof v === 'number' ? 3 : 4, ord = () => Object.keys(cur).sort((a, b) => { const x = cur[a].t, y = cur[b].t; return rk(x) - rk(y) || (rk(x) >= 3 ? (x < y ? -1 : x > y ? 1 : 0) : 0) || (a < b ? -1 : 1); }), pv = k => { const o = ord(), i = o.indexOf(k); return i > 0 ? o[i - 1] : null; };
+    const q9 = L9.m.query(L9.r('worldchat'), L9.m.orderByChild('t')); L9.m.onChildAdded(q9, (s, pk) => ev.push(['a', s.key, pk])); L9.m.onChildChanged(q9, (s, pk) => ev.push(['c', s.key, pk])); const want = ord().map((k, i, o) => ['a', k, i ? o[i - 1] : null]); await waitFor(() => ev.length >= want.length, 5000); rnd.push(JSON.stringify(ev) === JSON.stringify(want)); 
+    for (const [k, t] of [['k500x', 2], ['k001x', 9], ['k7', 0], ['k500x', 8]]) { ev.length = 0; const nu = !cur[k]; cur[k] = { m: 1, t }; S9.engine.write(null, [{ p: 'worldchat/' + k, v: cur[k] }], { admin: true }); await waitFor(() => ev.length, 3000); rnd.push(ev.length === 1 && ev[0][0] === (nu ? 'a' : 'c') && ev[0][1] === k && ev[0][2] === pv(k)); }
+    ok(rnd.length === 5 && rnd.every(Boolean), 'ณ2 เวลาซ้ำ เวลาผิดชนิด แถวแทรกกลาง และแถวที่เปลี่ยนค่า ลำดับและแถวก่อนหน้าตรงกับที่คิดตรงๆ ทุกแถว', { rnd, ev: ev.slice(0, 3) });
+    L9.m.thaiClose(); await S9.close();
+  }
+
   A.m.thaiClose(); B.m.thaiClose(); O.m.thaiClose(); await S.close();
   ok(S.rules.errs === 0, 'ฎ1 ตลอดการทดสอบ ตัวประเมินกฎไม่มีข้อผิดพลาดภายใน', S.rules.lastErr);
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);

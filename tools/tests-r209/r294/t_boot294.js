@@ -3,7 +3,7 @@
 // ทำไมต้องมี: ตัวกันใหม่ของร้านหยกฟ้องว่าลูปหยุดเดินบนเครื่องผู้เล่นจริง 11 เครื่องทันทีที่ขึ้นเว็บ (25 ธ.ค. 2569 01:56) ทั้งที่ลูปไม่ได้หยุด
 // ชุดทดสอบเดิมล้างตัวนับของตัวกันก่อนแกล้งทำพัง จึงไม่มีข้อไหนดูว่าตอนเปิดเกมปกติมีตัวกันฟ้องหรือเปล่า ชุดนี้ดูทุกตัวของทุกระบบ ไม่ใช่เฉพาะร้านหยก
 // เครื่อง ก คอมพิวเตอร์ความเร็วปกติ   เครื่อง ข โทรศัพท์ หน่วงหน่วยประมวลผล 4 เท่า (เครื่องจริงช้ากว่าเครื่องทดสอบ ลำดับของตัวจับเวลาตอนเปิดเกมจึงต่างกัน)
-// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 24 ไม่ผ่าน 0    ราว 2 นาที
+// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 26 ไม่ผ่าน 0    ราว 2 นาที
 // ข้อ ง1 ถึง ง4 เพิ่มรอบ 328 (B328-01 เข้าเกมแล้วขยับไม่ได้นาน): นับจำนวนครั้ง ไม่จับเวลา ผลจึงไม่ขึ้นกับความเร็วเครื่อง เกมรุ่นก่อนแก้ตกข้อ ง1 ด้วยเลขราว 7,000 ครั้ง
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
@@ -19,9 +19,11 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
    kp:K?[K.back|0,K.set|0,K.cut|0,K.err|0,String(K.last||'')]:null,log:B?B.map(e=>String(e.s)+': '+String(e.m)):null,dg:dg.map(String),ck,mode:String(mode)}})()`;
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r294/t_boot294.js ไฟล์เกม'); process.exit(2); }
-  const H = await mk(file, {}), slow = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+  // รอบ 347 (B347-01): เซิร์ฟเวอร์จริงมีประกาศสะสมราว 5,000 แถว ทุกเครื่องรับทั้งหมดราว 4 วินาทีหลังเข้าเกม เดิมชุดนี้เปิดกับเซิร์ฟเวอร์ว่าง จึงไม่เคยเห็นหน้าเกมค้าง
+  const H = await mk(file, {}), GA = 5000; { const { pushId } = require('../../../server/src/server'), t0 = Date.now() - 50 * 864e5, L = []; for (let i = 0; i < GA; i++) { const t = t0 + i * 800000; L.push(['giftall/' + pushId(t), i % 3 ? { an: 1, msg: 'ประกาศทดสอบลำดับที่ ' + i + ' ข้อความยาวพอสมควรเหมือนของจริงในเกม', f: 'ผู้พัฒนา', by: 'dev', t } : { snd: 1, k: 'r' + i, by: 'dev', f: 'ผู้พัฒนา', t }]); } for (let i = 0; i < GA; i += 500) H.hub.write(L.slice(i, i + 500), null); }
+  const slow = await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   slow.on('page', async p => { try { const c = await slow.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); } catch (e) { console.log('วัดได้ หน่วงเครื่อง ข ไม่ได้ ' + e.message); } });
-  const fast = await H.mkCtx({}); await fast.addInitScript(() => { let n = 0; const f = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { n++; return f(b); }; window.urlCount328 = () => n; }); // นับการขอที่อยู่จริงของไฟล์ตั้งแต่เปิดหน้าเว็บ
+  const fast = await H.mkCtx({}); await fast.addInitScript(() => { let n = 0; const f = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { n++; return f(b); }; window.urlCount328 = () => n; const W = window.WebSocket; window.rx347 = []; window.WebSocket = class extends W { set onmessage(g) { super.onmessage = g && (e => { const t = performance.now(), z = String(e.data).length; g(e); window.rx347.push([z, performance.now() - t]); }); } get onmessage() { return super.onmessage; } }; }); // นับการขอที่อยู่จริงของไฟล์ตั้งแต่เปิดหน้าเว็บ
   const A = wrap(await H.client('คนยืนเฉยคอม', 'b294a@test.x', { ctx: fast, settle: 10 })), u0 = await A.page.evaluate(() => window.urlCount328()), tA = Date.now(), B = wrap(await H.client('คนยืนเฉยมือถือ', 'b294b@test.x', { ctx: slow })), tB = Date.now();
   for (const [nm, C, t0] of [['ก คอมพิวเตอร์', A, tA], ['ข โทรศัพท์เครื่องช้า', B, tB]]) {
     const left = t0 + WAIT - Date.now(); if (left > 0) await sleep(left); const r = await C.ev(READ), k = nm[0];
@@ -80,13 +82,20 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
   const hv1 = await A.ev(`(()=>{const mn=(f,k)=>{let m=1e9;for(let i=0;i<k;i++){const t=performance.now();try{f()}catch(e){}m=Math.min(m,performance.now()-t)}return m},U=mn(()=>{let x=0;for(let i=0;i<3e6;i++)x+=Math.sqrt(i%97);window.u344=x},7),L=[],R=(k,F,a)=>F.forEach((f,i)=>{let m=mn(()=>f(a||[]),1);if(m>U*1.5)m=Math.min(m,mn(()=>f(a||[]),4));L.push([k+i,+(m/U).toFixed(2),String(f).replace(/\\s+/g,' ').slice(0,90)])});R('ตอนเริ่ม ',window.__R5DGH);R('เบื้องหลัง ',CHK);L.sort((a,b)=>b[1]-a[1]);return {U:+U.toFixed(1),n:L.length,top:L.slice(0,5)}})()`);
   console.log('วัดได้ หนึ่งหน่วย ' + hv1.U + ' มิลลิวินาที ชิ้นหนักสุด ' + JSON.stringify((hv1.top || []).map(x => x.slice(0, 2))));
   T('ฉ1 ตัวตรวจตอนเริ่มและตัวตรวจเบื้องหลังทุกชิ้นเบา ไม่มีชิ้นไหนทำหน้าเกมค้างนานบนเครื่องช้า', hv1.n > 450 && hv1.top[0][1] < 3, hv1);
-  if (await A.ev('!!window.__FZ344&&!!window.__SCP') !== true) ['ฉ2', 'ฉ3', 'ฉ4', 'ฉ5'].forEach(k => T(k + ' ไม่มีตัวจับหน้าเกมค้าง', false)); else {
+  // ฉ6 (รอบ 347 B347-01): รับประกาศสะสม 5,000 แถวแล้วเรียงครั้งเดียว เกมรุ่นก่อนแก้ใช้หลายร้อยหน่วย ผู้เล่นขยับไม่ได้หลายวินาทีตอนข้อความเริ่มอ่าน
+  const rx = await A.page.evaluate(() => window.rx347.slice().sort((a, b) => b[1] - a[1])), big = Math.max(0, ...rx.map(x => x[0])), top = rx[0] || [0, 1e9]; console.log('วัดได้ ข้อความยาวสุดจากเซิร์ฟเวอร์ ' + big + ' ตัวอักษร รับนานสุด ' + (top[1] / hv1.U).toFixed(1) + ' หน่วย');
+  T('ฉ6 ประกาศสะสม 5,000 แถวมาถึงหลังเข้าเกม หน้าเกมไม่ค้าง', big > 400000 && top[1] / hv1.U < 40, { big, top, U: hv1.U });
+  if (await A.ev('!!window.__FZ344&&!!window.__SCP') !== true) ['ฉ2', 'ฉ3', 'ฉ4', 'ฉ5', 'ฉ7'].forEach(k => T(k + ' ไม่มีตัวจับหน้าเกมค้าง', false)); else {
   const BL = "BUGL.filter(e=>e.s==='หน้าเกมค้าง').map(e=>e.m)", FR = (extra) => `(()=>{const F=window.__FZ344,w=HOOK.WEL;w.st=1;w.till=Date.now()-3000;F.done=0;F.t0=Date.now();F.n=F.mx=0;F.la=null;F.job=F.w='';F.go();for(let i=BUGL.length-1;i>=0;i--)if(BUGL[i].s==='หน้าเกมค้าง')BUGL.splice(i,1);${extra || ''};return 1})()`;
   await A.ev(FR()); await sleep(2500); const q1 = await A.ev(`(()=>{const F=window.__FZ344,m=F.mx;F.end();return [m>=1000,${BL}.length,F.iv]})()`);
   T('ฉ2 หน้าเกมไม่ค้าง ตัวจับไม่จดอะไร จบแล้วเลิกจับเวลาเอง', q1[0] === (q1[1] > 0) && q1[2] === 0, q1);
   await A.ev(FR("window.__JOB344.n=''")); await sleep(800); await A.ev("(()=>{const t=performance.now();while(performance.now()-t<1600);window.__JOB344.on('ตัวตรวจทดสอบ',performance.now()-t);return 1})()"); await sleep(900);
   const q2 = await A.ev(`(()=>{window.__FZ344.end();const L=document.getElementById('logall');return {m:${BL},spk:window.__SPK.some(x=>/หน้าเกมค้าง|หลังเข้าเกม /.test(x[2])),log:/หน้าเกมค้าง/.test((L?L.textContent:'')+document.getElementById('log').textContent)}})()`);
   T('ฉ3 หน้าเกมค้างตอนอ่านข้อความ ตัวจับจดช่วง ความนาน และงานที่ทำให้ค้างครั้งเดียว ผู้เล่นไม่ได้ยินอะไร', q2.m.length === 1 && ['หลังเข้าเกม ', 'ตอนอ่านข้อความ', 'วินาที', 'ทดสอบ'].every(x => q2.m[0].includes(x)) && !q2.spk && !q2.log, q2);
+  // ฉ7 (รอบ 347): ค้างเพราะข้อมูลช่องไหน ตัวจับต้องบอกชื่อช่องนั้น และนานเกินนาทีก็ยังนับเมื่อรู้แน่ว่ากำลังรับข้อมูล
+  const q7 = await A.ev(`(()=>{const F=window.__FZ344,M=window.__TH267.m,o=[],run=(mx,gap)=>{const T=window.__TH267;T.m=Object.assign({},M,{thaiState:()=>Object.assign(M.thaiState(),{mx})});try{${FR("F.l=performance.now()-gap;F.la=null")};return 1}finally{window.r347=()=>{T.m=M}}};run([9000,'giftall'],9300);return 1})()`); await sleep(700);
+  const q7b = await A.ev(`(()=>{const F=window.__FZ344;F.end();const m=${BL};window.r347();return m})()`), q7c = await A.ev("(()=>{const x=window.__TH267.m.thaiState().mx;return [Array.isArray(x),x&&x[0]>=0,x&&typeof x[1]==='string'&&!/\\//.test(x[1])]})()");
+  T('ฉ7 ค้างเพราะรับข้อมูล ตัวจับบอกชื่อช่องชั้นแรก ไม่มีรหัสผู้เล่น', q7 === 1 && q7b.length === 1 && /แปดวินาทีขึ้นไป รับข้อมูลช่อง giftall/.test(q7b[0]) && q7c.every(Boolean), { q7, q7b, q7c });
   await A.ev(FR()); const q3 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),o=[String(G.chk()||'')];clearInterval(F.iv);F.at=Date.now()-30000;o.push(String(G.chk()||''));G.fix();return o})()"); await sleep(700);
   const q4 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),r=[String(G.chk()||''),Date.now()-F.at<700];F.end();return r})()"); T('ฉ4 ตัวจับหน้าเกมค้างหยุดเดิน ตัวกันฟ้อง ซ่อมแล้วเดินต่อและเงียบ', q3[0] === '' && /ไม่เดิน/.test(q3[1]) && q4[0] === '' && q4[1], { q3, q4 });
   // ผู้เล่นที่กำลังกดปุ่มอยู่ต้องไม่ถูกตัวตรวจตอนเริ่มแทรก หยุดกดแล้วตรวจครบทุกชิ้นเหมือนเดิม

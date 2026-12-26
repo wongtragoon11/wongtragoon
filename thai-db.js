@@ -42,7 +42,9 @@ const clean = v => v === undefined ? null : JSON.parse(JSON.stringify(v, (k, x) 
 const ST = {
   base: '', wsUrl: '', tokenFn: null, ws: null, up: false, started: false, manualOff: false, closed: true, nid: 1, pend: new Map(), groups: new Map(), byTag: new Map(), tagSeq: 1,
   off: 0, offKnown: false, infoConn: new Set(), infoOff: new Set(), waiters: [], retry: 0, rtimer: null, hb: null, tokTimer: null, lastTok: '', lastRx: 0, downAt: 0, upAt: 0, reconnects: 0, rx: 0, tx: 0, lastErr: '', gen: 0, WS: null, firstRes: null, firstRej: null, firstTries: 0, sent: new Map(), sameN: 0, resyncN: 0, rms: new Map(), rmN: 0,
+  mx: [0, ''], // รอบ 347: ข้อความจากเซิร์ฟเวอร์ที่เกมใช้เวลารับนานที่สุด [มิลลิวินาที, ชื่อช่องชั้นแรก] ตัวจับหน้าเกมค้างอ่านไปบอกว่าค้างเพราะช่องไหน
 };
+const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now();
 const warn = (...a) => { try { console.warn('[thai-db]', ...a); } catch (e) { } };
 const safe = (f, ...a) => { try { return f(...a); } catch (e) { try { console.error(e); } catch (x) { } } };
 const later = f => setTimeout(f, 0);
@@ -59,8 +61,8 @@ function orderKeys(val, q) {
   if (!isObj(val)) return [];
   const ks = Object.keys(val);
   if (!q || q.ob === 'k' || !q.ob) return ks.sort(nameCmp);
-  const ov = k => q.ob === 'v' ? val[k] : dig(val[k], q.ck);
-  return ks.sort((a, b) => valCmp(ov(a), ov(b)) || nameCmp(a, b));
+  const ov = new Map(ks.map(k => [k, q.ob === 'v' ? val[k] : dig(val[k], q.ck)])); // รอบ 347: หยิบค่าที่ใช้เรียงครั้งเดียวต่อแถว ไม่หยิบซ้ำทุกครั้งที่เทียบ
+  return ks.sort((a, b) => valCmp(ov.get(a), ov.get(b)) || nameCmp(a, b));
 }
 function mkSnap(path, val, q) {
   val = val === undefined ? null : val;
@@ -129,7 +131,7 @@ function open() {
   const gen = ++ST.gen; let ws;
   try { ws = new ST.WS(ST.wsUrl); } catch (e) { ST.lastErr = String(e && e.message || e); schedule(); return; }
   ST.ws = ws; ST.lastRx = Date.now();
-  ws.onmessage = ev => { if (gen !== ST.gen) return; ST.lastRx = Date.now(); ST.rx++; let L; try { L = JSON.parse(ev.data); } catch (e) { return; } if (!Array.isArray(L)) L = [L]; for (const m of L) safe(onMsg, m, gen); };
+  ws.onmessage = ev => { if (gen !== ST.gen) return; ST.lastRx = Date.now(); ST.rx++; let L; try { L = JSON.parse(ev.data); } catch (e) { return; } if (!Array.isArray(L)) L = [L]; for (const m of L) { const t = clk(); safe(onMsg, m, gen); const d = clk() - t; if (d > ST.mx[0]) ST.mx = [Math.round(d), m.g !== undefined ? String((ST.byTag.get(m.g) || {}).path || '').split('/')[0] : 'คำตอบ']; } };
   const gone = why => {
     if (gen !== ST.gen || ST.ws !== ws) return;
     ST.ws = null; ST.lastErr = why; try { ws.onmessage = ws.onclose = ws.onerror = null; ws.close(); } catch (e) { }
@@ -216,10 +218,10 @@ function sdHi() { rpc({ o: 'sd', h: 1 }, 15000).then(r => { if (r && r.ok === 1 
 export function thaiDice(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'sd' }), ms || 8000).then(r => { if (r && r.w === 'off') ST.sd = 0; return r; }); }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));
-  const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
+  const t0 = clk();
   return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
 }
-export function thaiState() { return { sd: ST.sd === undefined ? -1 : ST.sd, rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0, fr: ST.frCb ? 1 : 0 }; }
+export function thaiState() { return { sd: ST.sd === undefined ? -1 : ST.sd, rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0, fr: ST.frCb ? 1 : 0, mx: ST.mx.slice() }; }
 
 // ---------- ตัวฟัง ----------
 const qEnc = L => { if (!L || !L.length) return null; const q = {}; for (const c of L) { if (c.t === 'orderByChild') { q.ob = 'c'; q.ck = c.k; } else if (c.t === 'orderByKey') q.ob = 'k'; else if (c.t === 'orderByValue') q.ob = 'v'; else if (c.t === 'startAt') q.sa = c.v; else if (c.t === 'endAt') q.ea = c.v; else if (c.t === 'equalTo') q.eq = c.v; else if (c.t === 'limitToFirst') q.lf = c.n; else if (c.t === 'limitToLast') q.ll = c.n; } return q; };
@@ -232,7 +234,6 @@ function listen(g) {
 }
 function fire(g, kind, ...a) { for (const L of [...g.cbs[kind]]) { if (L.dead) continue; if (L.once) { L.dead = true; g.cbs[kind].delete(L); } safe(L.cb, ...a); } gc(g); }
 function gc(g) { if (g.dead) return; if (g.cbs.value.size || g.cbs.child_added.size || g.cbs.child_changed.size || g.cbs.child_removed.size) return; g.dead = true; ST.groups.delete(g.key); ST.byTag.delete(g.tag); if (ST.up && g.sent) rpc({ o: 'off', g: g.tag }).catch(() => { }); }
-function prevKey(g, k) { const ks = orderKeys(g.cache, g.q); const i = ks.indexOf(k); return i > 0 ? ks[i - 1] : null; }
 // รับส่วนที่เปลี่ยนจากเซิร์ฟเวอร์ (หนึ่งคำสั่งเขียนอาจมีหลายช่อง ใส่ลงสำเนาให้ครบก่อนแล้วจึงแจ้งเกมครั้งเดียว)
 // หยิบข้อความยาวที่เครื่องนี้ส่งเองจากสำเนาของคำขอ (ดู BIG) หาไม่เจอคืน undefined
 function sameOf(g, rel, id) {
@@ -257,8 +258,10 @@ function delta(g, pairs) {
   const changed = first || ch.add.length || ch.chg.length || ch.rm.length || (!isObj(old) || !isObj(cur)) && !deepEq(old, cur);
   if (!changed) return;
   if (g.cbs.child_removed.size) for (const k of ch.rm) fire(g, 'child_removed', mkSnap(g.path + '/' + k, oc[k]));
-  if (g.cbs.child_added.size) { const L = orderKeys(cur, g.q); for (const k of ch.add.sort((a, b) => L.indexOf(a) - L.indexOf(b))) fire(g, 'child_added', mkSnap(g.path + '/' + k, nc[k]), prevKey(g, k)); }
-  if (g.cbs.child_changed.size) for (const k of ch.chg) fire(g, 'child_changed', mkSnap(g.path + '/' + k, nc[k]), prevKey(g, k));
+  // รอบ 347 (B347-01): เรียงครั้งเดียวต่อหนึ่งข้อความ แล้วจำแถวก่อนหน้าไว้ เดิมเรียงใหม่ทั้งช่องทุกแถวที่แจ้ง ช่อง giftall มีราว 5,000 แถว หน้าเกมจึงค้าง 9.6 วินาทีบนเครื่องเร็ว และนานกว่านั้นหลายเท่าบนเครื่องผู้เล่น ห้ามเรียกตัวเรียงในวงวนที่เดินทีละแถว
+  const pk = new Map(), isAdd = new Set(ch.add); if (ch.add.length && g.cbs.child_added.size || ch.chg.length && g.cbs.child_changed.size) { let p = null; for (const k of orderKeys(cur, g.q)) { pk.set(k, p); p = k; } }
+  if (g.cbs.child_added.size) for (const [k, p] of pk) if (isAdd.has(k)) fire(g, 'child_added', mkSnap(g.path + '/' + k, nc[k]), p);
+  if (g.cbs.child_changed.size) for (const k of ch.chg) fire(g, 'child_changed', mkSnap(g.path + '/' + k, nc[k]), pk.has(k) ? pk.get(k) : null);
   if (g.cbs.value.size) fire(g, 'value', mkSnap(g.path, cur, g.q));
 }
 function sub(kind, r, cb, err, opts) {
