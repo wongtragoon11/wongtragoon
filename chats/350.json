@@ -15,12 +15,13 @@
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "src/modern/systems/shopSystem.js",
   "thai-db.js",
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798307605266,
+ "t": 1798307804068,
  "branch": "round350",
  "sha": "375ee190d1ad"
 }
