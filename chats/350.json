@@ -16,9 +16,11 @@
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "thai-db.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798306928945,
+ "t": 1798307605266,
  "branch": "round350",
  "sha": "375ee190d1ad"
 }
