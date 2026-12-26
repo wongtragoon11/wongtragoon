@@ -20,9 +20,12 @@
   "tools/gate.js",
   "tools/maker-send.js",
   "tools/maker-tables.js",
-  "tools/tests-r209/r350/t_maker350.js"
+  "tools/tests-r209/r350/t_maker350.js",
+  "CLAUDE.md",
+  "src/game/game-core.js",
+  "tools/precheck.js"
  ],
- "t": 1798323436070,
+ "t": 1798324123399,
  "branch": "round353",
  "sha": "1ca4feb94d9b"
 }
