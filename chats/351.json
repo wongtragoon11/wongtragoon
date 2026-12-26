@@ -33,9 +33,24 @@
   "tools/precheck.js",
   "tools/tests-r209/r349/t_srv349.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "server/src/maker.js",
+  "server/test/t_maker350.js",
+  "src/game/audio-engine.js",
+  "src/game/game-core.js",
+  "src/game/game-data.js",
+  "src/game/item-economy-system.js",
+  "src/game/maker.js",
+  "src/game/modern-world.js",
+  "src/game/sect-npc-system.js",
+  "src/game/ui-manager.js",
+  "src/game/world-system.js",
+  "src/modern/systems/shopSystem.js",
+  "tools/itemscan-notes.json",
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798308126212,
- "branch": "round351",
+ "t": 1798308254042,
+ "branch": "mix351",
  "sha": "cb1b38108e0c"
 }
