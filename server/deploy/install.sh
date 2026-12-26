@@ -96,7 +96,12 @@ cat > /tmp/Caddyfile.new <<EOF
 $HOST {
 $TLS
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:8787
+	handle /panel* {
+		reverse_proxy 127.0.0.1:8788
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8787
+	}
 }
 EOF
 sed -i '/^$/d' /tmp/Caddyfile.new
@@ -118,6 +123,7 @@ for i in ipo-keeper.service ipo-keeper-wake.path ipo-keeper-wake.service; do ins
 rm -f /var/lib/ipo-thai/inbox/wake-keeper "$KR/hold"; systemctl daemon-reload; systemctl enable -q ipo-keeper ipo-keeper-wake.path; systemctl restart ipo-keeper ipo-keeper-wake.path
 ok=0; for i in $(seq 1 30); do sleep 1; if systemctl is-active -q ipo-keeper && [ -n "$(find "$KR/state.json" -mmin -0.3 2>/dev/null)" ]; then ok=1; break; fi; done
 if [ "$ok" = 1 ]; then echo "ผ่าน: ผู้เฝ้าเครื่องทำงานแล้ว"; else echo "ไม่ผ่าน: ผู้เฝ้าเครื่องไม่ทำงาน เกมทำงานตามปกติ"; journalctl -u ipo-keeper -n 20 --no-pager -o cat | cut -c1-220; exit 1; fi
+step "7.7 แผงปุ่มของผู้บงการ (รอบ 349) เปิดไม่ขึ้นก็ติดตั้งต่อ เกมไม่เกี่ยว"; if [ -f "$R/server/deploy/panel-live.sh" ]; then PANEL_REPO="$R" ACT=set bash "$R/server/deploy/panel-live.sh" || true; fi; rm -f "$KR/hold"
 echo "== 8 ไฟล์สำรองบนเครื่อง"
 if [ -n "$(find /var/backups/ipo-thai -maxdepth 1 -name 'game-*.db.gz' -mmin -1200 -size +1M 2>/dev/null | head -1)" ]; then echo "มีไฟล์สำรองใน 20 ชั่วโมงแล้ว"; else timeout 600 bash /opt/ipo-thai/repo/server/deploy/backup-daily.sh || { echo "ไม่ผ่าน: สำรองบนเครื่องไม่สำเร็จ บริการทำงานตามปกติ"; exit 1; }; fi
 }

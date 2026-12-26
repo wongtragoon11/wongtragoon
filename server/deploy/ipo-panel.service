@@ -1,0 +1,28 @@
+# แผงจัดการเซิร์ฟเวอร์ของผู้บงการ (รอบ 349) install.sh วางให้ ผู้ใช้แยก ไม่มีสิทธิ์ root และอ่านฐานข้อมูลผู้เล่นไม่ได้
+[Unit]
+Description=IPO panel
+After=network.target
+StartLimitIntervalSec=0
+[Service]
+User=ipo-panel
+Group=ipo-panel
+ExecStart=/opt/node22/bin/node --no-warnings /usr/local/lib/ipo-panel/panel/panel.js
+Restart=always
+RestartSec=2
+TimeoutStopSec=5
+OOMScoreAdjust=500
+MemoryMax=200M
+CPUWeight=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+InaccessiblePaths=-/var/lib/ipo-thai -/var/backups/ipo-thai
+ReadWritePaths=/var/lib/ipo-panel /var/lib/ipo-panel-q
+[Install]
+WantedBy=multi-user.target

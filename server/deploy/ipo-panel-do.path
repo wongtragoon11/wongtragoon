@@ -1,0 +1,7 @@
+# เห็นไฟล์คำสั่งจากแผงปุ่มในคิว ปลุกตัวทำงาน (รอบ 349)
+[Unit]
+Description=IPO panel queue
+[Path]
+PathExistsGlob=/var/lib/ipo-panel-q/*.ask
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+# ตัวทำงานของแผงปุ่ม (รอบ 349 server/deploy/panel-do.sh) ทำจนคิวว่างแล้วจบ
+[Unit]
+Description=IPO panel worker
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+TimeoutStartSec=3600
+ExecStart=/usr/local/lib/ipo-panel/deploy/panel-do.sh

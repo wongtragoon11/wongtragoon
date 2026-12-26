@@ -1,0 +1,24 @@
+:root{color-scheme:light dark;--b:#f6f5f1;--t:#1b1a17;--c:#fff;--l:#8a857a;--a:#0b5a4a;--at:#fff}
+@media (prefers-color-scheme:dark){:root{--b:#151513;--t:#f1efe8;--c:#22211e;--l:#8f8a7e;--a:#8fdcc6;--at:#10231e}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--b);color:var(--t);font:18px/1.6 "Noto Sans Thai","Leelawadee UI",Thonburi,system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.7rem;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+#live{min-height:1.6em;margin:0}
+ul{margin:0;padding:0;list-style:none}
+#res{background:var(--c);border:1px solid var(--l);border-radius:.5rem;padding:.6rem .9rem}
+#res li{padding:.15rem 0;overflow-wrap:anywhere}
+.b li{padding:.35rem 0}
+button{font:inherit;min-height:48px;padding:.5rem 1rem;border-radius:.5rem;border:1px solid var(--l);background:var(--c);color:var(--t);cursor:pointer}
+.b button{width:100%;text-align:left}
+.b button small{display:block;opacity:.85}
+button[type=submit]{background:var(--a);color:var(--at);border-color:var(--a)}
+button:focus-visible,input:focus-visible,select:focus-visible,h1:focus-visible,h2:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+label{display:block;margin-bottom:.2rem}
+input,select{font:inherit;width:100%;min-height:48px;padding:.4rem .7rem;border:1px solid var(--l);border-radius:.5rem;background:var(--c);color:var(--t)}
+dialog{max-width:min(34rem,94vw);width:100%;border:1px solid var(--l);border-radius:.7rem;background:var(--b);color:var(--t);padding:1rem 1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin-top:0}
+#de{font-weight:700}

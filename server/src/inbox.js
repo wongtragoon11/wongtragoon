@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 const { ownerUid, clean } = require('../deploy/fb-announce.js');
 const OLD = 120000;
 // ประกาศที่จบเร็ว ไม่ค้างให้คนที่เข้าเกมทีหลังฟัง (B283-09): คำเตือนเริ่มใหม่ถูกลบทันทีที่บริการเปิดขึ้นมา เพราะเริ่มใหม่ไปแล้ว ข่าวก่อนขึ้นของใหม่ (กฎเหล็กข้อ 28 tools/golive.js) เหลือฉบับล่าสุดฉบับเดียว
-const SOON = 'เซิร์ฟเวอร์จะเริ่มใหม่ในอีก', NEWS = 'อัปเดตเกมรอบนี้ ';
+const SOON = 'เซิร์ฟเวอร์จะเริ่มใหม่ในอีก', NEWS = 'อัปเดตเกมรอบนี้ ', HALT = 'ยกเลิกการเริ่มใหม่แล้ว'; // รอบ 349: ยกเลิกแล้วคำเตือนที่ค้างต้องหายไปด้วย
 function check(j, now, seen) {
   if (!j || typeof j !== 'object' || typeof j.id !== 'string' || !/^[A-Za-z0-9_-]{4,40}$/.test(j.id)) return 'badid';
   if (seen.has(j.id)) return 'dup';
@@ -31,7 +31,7 @@ function start(srv, dir, rulesFile, pushId, o) {
     let j = null, err = '', key = ''; try { j = JSON.parse(raw); } catch (e) { }
     try { fs.unlinkSync(F); } catch (e) { return; } // ลบไม่ได้ ไม่ทำต่อ กันประกาศซ้ำทุกรอบ
     err = check(j, Date.now(), seen);
-    if (!err) try { seen.add(j.id); key = pushId(srv.o.now()); for (const p of [SOON, NEWS]) if (clean(j.msg).startsWith(p)) st.dropPre(p); srv.engine.write(null, [{ p: 'giftall/' + key, v: { an: 1, msg: clean(j.msg), f: 'ผู้พัฒนา', by: uid, t: { '.sv': 'timestamp' } } }], { admin: true }); st.n++; } catch (e) { err = 'write'; }
+    if (!err) try { seen.add(j.id); key = pushId(srv.o.now()); for (const p of [SOON, NEWS]) if (clean(j.msg).startsWith(p)) st.dropPre(p); if (clean(j.msg).startsWith(HALT)) { st.dropPre(SOON); st.dropPre(HALT); } srv.engine.write(null, [{ p: 'giftall/' + key, v: { an: 1, msg: clean(j.msg), f: 'ผู้พัฒนา', by: uid, t: { '.sv': 'timestamp' } } }], { admin: true }); st.n++; } catch (e) { err = 'write'; }
     if (err) st.bad++;
     const r = { id: j && typeof j.id === 'string' ? j.id.slice(0, 40) : '', ok: err ? 0 : 1, err, key, conns: srv.S.conns.size };
     try { fs.writeFileSync(OUT + '.tmp', JSON.stringify(r)); fs.renameSync(OUT + '.tmp', OUT); } catch (e) { }
@@ -41,4 +41,4 @@ function start(srv, dir, rulesFile, pushId, o) {
   try { st.old = st.dropPre(SOON); } catch (e) { opt.log('ลบคำเตือนเริ่มใหม่ที่จบแล้วไม่ได้', String(e && e.message || e)); }
   srv.S.inbox = st; return { stop: st.unarm, tick, st };
 }
-module.exports = { start, check, OLD, SOON, NEWS };
+module.exports = { start, check, OLD, SOON, NEWS, HALT };

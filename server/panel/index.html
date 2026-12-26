@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="ipo-key" content="AIzaSyDdLYB2BEWgFMsKumsutlzYez9d1mG8qh8">
+<title>จัดการเซิร์ฟเวอร์</title>
+<link rel="stylesheet" href="/panel/app.css">
+</head>
+<body>
+<main>
+<h1 id="top" tabindex="-1">จัดการเซิร์ฟเวอร์</h1>
+<p id="live" role="status" aria-live="polite"></p>
+<form id="login" hidden>
+<h2>เข้าใช้งาน</h2>
+<p><label for="mail">อีเมลที่ใช้เข้าเกม</label><input id="mail" type="email" autocomplete="username" required></p>
+<p><label for="pw">รหัสผ่านเกม</label><input id="pw" type="password" autocomplete="current-password" required></p>
+<p><button type="submit">เข้าใช้งาน</button></p>
+</form>
+<form id="pinf" hidden>
+<h2 id="pinh">รหัสชั้นที่สอง</h2>
+<p id="pind"></p>
+<p><label for="pin" id="pinl">รหัสชั้นที่สอง</label><input id="pin" type="password" autocomplete="off" required></p>
+<p id="pin2p" hidden><label for="pin2">ใส่รหัสใหม่อีกครั้ง</label><input id="pin2" type="password" autocomplete="off"></p>
+<p><button type="submit">ตกลง</button></p>
+</form>
+<div id="app" hidden>
+<section aria-labelledby="resh"><h2 id="resh" tabindex="-1">ผลล่าสุด</h2><ul id="res"><li>ยังไม่ได้กดอะไร</li></ul><p><button type="button" id="halt" hidden>ยกเลิกคำสั่งที่กำลังนับถอยหลัง</button></p></section>
+<div id="cats"></div>
+<p><button type="button" id="bye">ออกจากหน้านี้</button></p>
+</div>
+</main>
+<dialog id="dlg" aria-labelledby="dt" aria-describedby="dd"><form id="df" method="dialog"><h2 id="dt"></h2><p id="dd"></p><div id="dq"></div><p id="de" role="alert"></p><p><button type="submit" id="dy">ยืนยัน</button> <button type="button" id="dn">ไม่ทำ</button></p></form></dialog>
+<script src="/panel/app.js"></script>
+</body>
+</html>

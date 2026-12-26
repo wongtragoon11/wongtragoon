@@ -79,6 +79,14 @@ jobs:
         run: |
           command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null
           bash server/deploy/door-do.sh "$ACT"
+      # แผงปุ่มของผู้บงการ (รอบ 349): see ดูสถานะ  pin ลืมรหัสชั้นที่สอง ล้างให้ตั้งใหม่  off ปิดแผง  on เปิดกลับ
+      - name: แผงปุ่ม
+        if: ${{ inputs.mode == 'panel' }}
+        env:
+          ACT: ${{ inputs.text }}
+        run: |
+          case "$ACT" in see|pin|off|on) ;; *) echo "text ต้องเป็น see pin off หรือ on"; exit 1;; esac
+          bash server/deploy/door-ssh.sh "ACT='$ACT' bash -s" < server/deploy/panel-live.sh
       - name: ลงอัปเดตความปลอดภัยของเครื่อง
         if: ${{ inputs.mode == 'patch' }}
         run: bash server/deploy/door-ssh.sh "bash -s now" < server/deploy/patch.sh
