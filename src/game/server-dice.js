@@ -3,7 +3,7 @@
 // เรื่องที่ยังไม่ได้คำตอบอยู่ในเซฟ (S.sdw รอส่ง S.sdp ส่งแล้วรอคำตอบ S.sdf หลอมหรือจารึกที่รอผล) เน็ตหลุดหรือเปิดเกมใหม่แล้วขอต่อด้วยเลขเดิม ได้ผลเดิม
 // เซิร์ฟเวอร์บอกว่าไม่ได้เปิด (รุ่นเก่า หรือปิดด้วยสวิตช์) = สุ่มในเครื่องตามเดิมทั้งหมด รวมเรื่องที่ค้างอยู่ ไม่มีใครเสียของ   ราชันโลกใบเล็ก (pwboss) สุ่มในเครื่องตามเดิม
 
-//#region [game 003160] รอบ 342: ขอผลสุ่มของตก หลอม และจารึกจากเซิร์ฟเวอร์ ตัวกันและตัวซ่อม
+//#region [game 003155] รอบ 342: ขอผลสุ่มของตก หลอม และจารึกจากเซิร์ฟเวอร์ ตัวกันและตัวซ่อม
 {
  const D=window.__SD342={res:null,cb:null,err:0,last:'',at:0,wait:0,fail:0,fly:0,ff:0,fw:0,tm:0,old:0,GAP:400,MAX:60,n:{ask:0,sent:0,got:0,late:0,fg:0,loc:0}};
  const ob=v=>!!v&&typeof v==='object'&&!Array.isArray(v),rid=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'000000').slice(0,14),oops=e=>{D.err++;D.last=String(e&&e.message||e).slice(0,90)};
@@ -44,4 +44,4 @@
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const o=bad();if(!o.length)return;D.fix();if(!bad().length)fx.push(['sd342','ผู้สุ่มของเซิร์ฟเวอร์: '+o[0]+' ซ่อมแล้ว'])});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{if((HOOK.dropH||[]).length!==5)is.push('ผู้สุ่มของเซิร์ฟเวอร์: ตัวใส่ของตกไม่ครบ');if(!/^[a-z0-9]{14}$/.test(rid()))is.push('ผู้สุ่มของเซิร์ฟเวอร์: เลขคำขอผิดรูป');if(!/^l?(m[1-5])?w?n?$/.test(flags({x:S.x,y:S.y})))is.push('ผู้สุ่มของเซิร์ฟเวอร์: ธงของอสูรผิดรูป')}catch(e){is.push('ผู้สุ่มของเซิร์ฟเวอร์: ตรวจไม่ได้ '+e.message)}});
 }
-//#endregion [game 003160]
+//#endregion [game 003155]
