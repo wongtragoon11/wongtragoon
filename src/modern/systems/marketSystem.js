@@ -14,7 +14,8 @@
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio,EC=()=>MW.sys.econ,LF=()=>MW.sys.life,TM=()=>MW.sys.time,GDS=()=>MW.sys.goods;
  /* รอบ 254: จุดตั้งต้นและชื่อของตลาดในเขตที่ยืนอยู่ สาขาตลาดนัดในย่านใหม่ (ตัวสร้างเมือง mkO mkN) ย่านรื่นรมย์และที่อื่นใช้จุดตั้งต้นของระบบแผนที่เหมือนเดิม */
- const MO=()=>{const W0=Wd();try{const D9=MW.sys.dist,q=D9&&D9.mkO?D9.mkO(S.x,S.y):null;if(q)return q}catch(e){}return W0?[W0.X0,W0.Y0]:[0,0]};
+ /* รอบ 354: MP ช่องต้นฉบับของตลาดเป็นพิกัดโลก ML ที่ยืนเป็นช่องต้นฉบับ (ตลาดที่ใกล้ที่สุดในเขต หันได้สี่ทิศ) MX แผงนี้ไม่มีในตลาดนั้น */
+ const MP=(l,t)=>{try{return MW.sys.dist.mkP(S.x,S.y,l,t)}catch(e){}const W0=Wd();return W0?[W0.X0+l,W0.Y0+t]:[l,t]},ML=()=>{try{return MW.sys.dist.mkS(S.x,S.y)}catch(e){}const W0=Wd();return W0?[S.x-W0.X0,S.y-W0.Y0]:[S.x,S.y]},MX=k=>{try{return !!MW.sys.dist.mkX(S.x,S.y,k)}catch(e){return false}};
  const MN=()=>{try{const D9=MW.sys.dist,n=D9&&D9.mkN?D9.mkN(S.x,S.y):'';if(n)return n}catch(e){}const M=MT();return M&&M.n?M.n:'ตลาดนัด'};
  const NEAR=2.6,KMAX=60,LOCKMAX=4000,ANNGAP=60000,SNDR=40;/* ยืนห่างแผงไม่เกิน 2.6 ก้าวจึงซื้อได้ (เท่าร้านกาแฟ) / กระเป๋าใส่ของได้ 60 ชนิด (เท่าร้านสะดวกซื้อและร้านกาแฟ) / ตัวรอเสียงทอนเงินค้างได้ไม่เกิน 4 วินาที / ประโยคเดินเข้าตลาดไม่ถี่กว่า 1 นาที / ถอดรหัสเสียงเงินเมื่ออยู่ห่างตลาดไม่เกิน 40 ก้าว */
  const MK={err:0,buy:0,spent:0,lock:0,deny:0,in:0,annT:0,tT:0,nw:0,ent:0};
@@ -104,16 +105,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const hrTxt=s=>'เปิด '+s.o+' ถึง '+hh(s.c)+(s.o>s.c?'ของวันถัดไป':'');
  const tNow=()=>{try{const T9=TM(),p=T9&&T9.parts?T9.parts():null;return p&&Number.isInteger(p.h)&&p.h>=0&&p.h<=23?p:null}catch(e){return null}};
  const openAt=(s,h)=>s.o<s.c?(h>=s.o&&h<s.c):(h>=s.o||h<s.c);
- const isOpen=(s,p)=>!p||openAt(s,p.h);/* p = เวลาที่อ่านจาก tNow() ผู้เรียกส่งมาเสมอ / อ่านนาฬิกาของย่านไม่ได้ (p ว่าง) ถือว่าเปิด ไม่กั้นผู้เล่นเพราะนาฬิกาเสีย */
+ const isOpen=(s,p)=>(!p||openAt(s,p.h))&&!MX(s.k);/* p = เวลาที่อ่านจาก tNow() ผู้เรียกส่งมาเสมอ / อ่านนาฬิกาของย่านไม่ได้ (p ว่าง) ถือว่าเปิด ไม่กั้นผู้เล่นเพราะนาฬิกาเสีย */
  const openList=p=>SL.filter(s=>isOpen(s,p));
  const nowTxt=p=>p?'ตอนนี้ '+p.h+' นาฬิกา'+((p.mi|0)?' '+(p.mi|0)+' นาที':''):'';
  /* อีกกี่นาทีจริงจะถึงเวลาเปิด (ชั่วโมง o ของนาฬิกาโลกปัจจุบัน) นาฬิกาของโลกปัจจุบันเดินเร็วกว่าเวลาจริง RATE เท่า */
  const rate=()=>{try{const T9=TM(),r=T9?+T9.RATE:1;return r>0&&Number.isFinite(r)?r:1}catch(e){return 1}};
  const waitTxt=(o,p)=>{if(!p)return '';const d=((o*3600-(p.h*3600+(p.mi|0)*60+(p.s|0)))%86400+86400)%86400,r=rate(),m=Math.max(1,Math.ceil(d/r/60));return 'อีก '+(m>=60?Math.floor(m/60)+' ชั่วโมง '+(m%60)+' นาที':m+' นาที')};
- const dirTxt=(l,t)=>{try{const W0=Wd(),O=MO(),dx=O[0]+l-S.x,dy=O[1]+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'}catch(e){return ''}};
+ const dirTxt=(l,t)=>{try{const W0=Wd(),O=MP(l,t),dx=O[0]-S.x,dy=O[1]-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'}catch(e){return ''}};
  const dirOf=k=>{const a=stRow(k);return a?dirTxt(a[1],a[2]):''};
- const atSt=k=>{try{const a=stRow(k),W0=Wd();if(!a||!W0||!MW.inMw)return false;const O=MO();return Math.hypot(S.x-(O[0]+a[1]),S.y-(O[1]+a[2]))<=NEAR}catch(e){return false}};
- const inMk=m=>{try{const M=MT(),W0=Wd();if(!M||!W0||!MW.inMw)return false;const O=MO(),l=S.x-O[0],t=S.y-O[1],r=M.r;m=m||0;return l>=r[0]-m&&l<=r[2]+m&&t>=r[1]-m&&t<=r[3]+m}catch(e){return false}};
+ const atSt=k=>{try{const a=stRow(k),W0=Wd();if(!a||!W0||!MW.inMw)return false;const O=MP(a[1],a[2]);return Math.hypot(S.x-O[0],S.y-O[1])<=NEAR}catch(e){return false}};
+ const inMk=m=>{try{const M=MT(),W0=Wd();if(!M||!W0||!MW.inMw)return false;const O=ML(),l=O[0],t=O[1],r=M.r;m=m||0;return l>=r[0]-m&&l<=r[2]+m&&t>=r[1]-m&&t<=r[3]+m}catch(e){return false}};
  const cashNow=()=>{try{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''}catch(e){return ''}};
  const effOf=c=>{try{const L9=LF();return L9&&L9.effTxt?L9.effTxt(c.f):''}catch(e){return ''}};
  const lineOf=c=>c.n+' '+c.u+'ละ '+c.p+' บาท';
@@ -143,7 +144,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const cash=E.cash();if(cash===null||cash<c.p){tell('เงินสดไม่พอ ขาดอีก '+(c.p-(cash||0))+' บาท',1);return false}
    const ok=ST.tx(d=>{if(!(d.cash>=c.p))return false;ST.why('mmkt,'+id);d.cash-=c.p;d.bag[id]=(d.bag[id]|0)+1},true);
    if(!ok){tell('ซื้อไม่สำเร็จ ยังไม่เสียเงิน',1);return false}
-   MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0;{const GD=MW.sys.goods,dg=GD&&GD.isnd?GD.isnd(id,'g',t0+t+.2):0;if(dg>0)t+=dg+.2}/* รอบ 252: รับของจากคนขายแล้วเก็บเข้ากระเป๋า เสียงตามวัสดุ ต่อท้ายเสียงเงิน ไม่ทับกัน */}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);{const a=stRow(k),O=MO();if(a)MW.vo('mbuy',{who:s.who,x:O[0]+a[1],y:O[1]+a[2],t:t0+t})}/* รอบ 319: คนขายขอบคุณ */
+   MK.buy++;MK.spent+=c.p;let t=0,t0=0;try{const A9=AUS(),g=ckOf(id);if(g&&A9&&typeof A9.fx==='function'){A9.fx(g,0);t0=CKD[g];CK.n++;CK.last=g}/* รอบ 234: คนขายทำของก่อน (ทอด ลวก หั่น เทน้ำ) แล้วจึงรับเงิน เสียงเงินเลื่อนตามความยาวของเสียงทำอาหาร ไม่ดังทับกัน */t=A9&&A9.cash?+A9.cash(c.p,t0)||0:0;{const GD=MW.sys.goods,dg=GD&&GD.isnd?GD.isnd(id,'g',t0+t+.2):0;if(dg>0)t+=dg+.2}/* รอบ 252: รับของจากคนขายแล้วเก็บเข้ากระเป๋า เสียงตามวัสดุ ต่อท้ายเสียงเงิน ไม่ทับกัน */}catch(e){}MK.lock=now+Math.min(LOCKMAX-100,Math.round((t0+t)*1000)+150);LV.next=Math.max(LV.next,MK.lock+1500);{const a=stRow(k),O=a?MP(a[1],a[2]):null;if(a)MW.vo('mbuy',{who:s.who,x:O[0],y:O[1],t:t0+t})}/* รอบ 319: คนขายขอบคุณ */
    tell('ซื้อ'+c.n+'แล้ว จ่าย '+c.p+' บาท มี '+(have+1)+' '+c.u,1);return true}catch(e){bad('ซื้อของที่แผง',e);return false}};
  /* ---------- เมนูของแผง ---------- */
  const title=s=>stName(s.k);
@@ -177,15 +178,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CK={n:0,last:''};
  const LIFE={mwmkb:'mwmkboil',mwmke:'mwmkboil',mwmkf:'mwmkfry',mwmkh:'mwmkcut',mwmki:'mwmkpour',mwmkl:'mwmkfry',mwmkm:'mwmkfry',mwmkn:'mwmkboil'};
  const LV={n:0,err:0,next:0,last:'',R:16,try:0};
- const lifeList=p=>{const W0=Wd();if(!W0)return [];return SL.filter(s=>LIFE[s.k]&&isOpen(s,p)).map(s=>{const a=stRow(s.k);if(!a)return null;const O=MO(),x=O[0]+a[1],y=O[1]+a[2];return{k:s.k,x,y,d:Math.hypot(S.x-x,S.y-y)}}).filter(c=>c&&c.d<=LV.R).sort((a,b)=>a.d-b.d).slice(0,3)};
+ const lifeList=p=>{const W0=Wd();if(!W0)return [];return SL.filter(s=>LIFE[s.k]&&isOpen(s,p)).map(s=>{const a=stRow(s.k);if(!a)return null;const O=MP(a[1],a[2]),x=O[0],y=O[1];return{k:s.k,x,y,d:Math.hypot(S.x-x,S.y-y)}}).filter(c=>c&&c.d<=LV.R).sort((a,b)=>a.d-b.d).slice(0,3)};
  const lifeTick=now=>{try{if(now<LV.next)return;LV.next=now+1000;if(!MW.inMw||typeof ambOn==='undefined'||!ambOn||document.hidden||now<MK.lock+400||!inMk(LV.R))return;
    const A9=AUS();if(!A9||typeof A9.fxAt!=='function')return;const C=lifeList(tNow());if(!C.length)return;
    const L=C.length>1?C.filter(c=>c.k!==LV.last):C,c=L[Math.floor(Math.random()*L.length)]||C[0];LV.try++;
    if(A9.fxAt(LIFE[c.k],c.x,c.y,LV.R+2,.45))LV.n++;LV.last=c.k;LV.next=now+3000+Math.floor(Math.random()*2500)}catch(e){LV.err++;bad('เสียงทำอาหารของแผง',e)}};
  const AMB={on:0,g:0,n:0,err:0,T:0,pan:0,d:-1,G:.34,R:45,F:'r_mwmkamb_1'};
- const mkDist=()=>{try{const M=MT(),W0=Wd();if(!M||!W0)return 1e9;const O=MO(),l=S.x-O[0],t=S.y-O[1],r=M.r;return Math.hypot(Math.max(r[0]-l,0,l-r[2]),Math.max(r[1]-t,0,t-r[3]))}catch(e){return 1e9}};
+ const mkDist=()=>{try{const M=MT(),W0=Wd();if(!M||!W0)return 1e9;const O=ML(),l=O[0],t=O[1],r=M.r;return Math.hypot(Math.max(r[0]-l,0,l-r[2]),Math.max(r[1]-t,0,t-r[3]))}catch(e){return 1e9}};
  const ambG=(d,n)=>{if(!(d>=0)||!(n>0))return 0;return (d<=0?1:Math.pow(Math.max(0,1-d/AMB.R),1.6))*(.45+.55*Math.min(1,n/8))};/* d = ระยะจากขอบตลาด (ก้าว) n = จำนวนแผงที่เปิด คืน 0 ถึง 1 */
- const ambPan=d=>{try{if(!(d>.5))return 0;const M=MT(),O=MO(),r=M.r,qx=Math.max(O[0]+r[0],Math.min(O[0]+r[2],S.x)),qy=Math.max(O[1]+r[1],Math.min(O[1]+r[3],S.y)),dx=qx-S.x,dy=qy-S.y,q=Math.hypot(dx,dy);if(!(q>.5))return 0;
+ const ambPan=d=>{try{if(!(d>.5))return 0;const M=MT(),O=ML(),r=M.r,Q=MP(Math.max(r[0],Math.min(r[2],O[0])),Math.max(r[1],Math.min(r[3],O[1]))),qx=Q[0],qy=Q[1],dx=qx-S.x,dy=qy-S.y,q=Math.hypot(dx,dy);if(!(q>.5))return 0;
    const fx=DX[S.f],fy=DY[S.f],fl=Math.hypot(fx,fy)||1,pn=(dx*-(fy/fl)+dy*(fx/fl))/q*.8*Math.min(1,q/6);return Number.isFinite(pn)?Math.max(-.8,Math.min(.8,pn)):0}catch(e){return 0}};
  const ambOff=()=>{try{if(AMB.on&&typeof HOOK!=='undefined'&&typeof HOOK.bedSet==='function')HOOK.bedSet('mwmk',null,0)}catch(e){}AMB.on=0;AMB.g=0};
  const ambTick=now=>{try{if(now-AMB.T<300)return;AMB.T=now;if(typeof HOOK==='undefined'||typeof HOOK.bedSet!=='function')return;
@@ -268,7 +269,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T(NB234.length===6&&NB234.every(t=>typeof t==='string'&&t.length>8)&&GD234.length===5&&NB234[0].includes('ไม่เกิน '+AMB.R+' ก้าว')&&NB234[1].includes('ไม่เกิน '+LV.R+' ก้าว'),'ข่าวหรือคู่มือเรื่องเสียงของตลาดไม่ครบ หรือระยะในข่าวไม่ตรงค่าจริง');
   }catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
  MW.reg('market',{MK,IT,ITM,SL,SI,PSRC33,HOW33,H233,NB233,TT233,GD233,NEAR,KMAX,LOCKMAX,
-  MO,MN,MT,stRow,stName,hrTxt,tNow,nowTxt,waitTxt,rate,openAt,isOpen,openList,openTxt,hoursAll,priceList,lineOf,title,atSt,inMk,buy,stM,regItems,regOk,sndNeed,inTick,riding,mkMenu,closeM,
+  MP,ML,MX,MN,MT,stRow,stName,hrTxt,tNow,nowTxt,waitTxt,rate,openAt,isOpen,openList,openTxt,hoursAll,priceList,lineOf,title,atSt,inMk,buy,stM,regItems,regOk,sndNeed,inTick,riding,mkMenu,closeM,
   selfT,ALLT,HND,DO,put,nPut233,newsOk233,gOpen233,gPut233,
   CKS,CKD,CKI,ckOf,CK,LIFE,LV,lifeList,lifeTick,AMB,mkDist,ambG,ambPan,ambOff,ambTick,H234,NB234,TT234,GD234,nPut234,newsOk234,gOpen234,gPut234,
   init:()=>{put();regItems();gPut233();gPut234()},
