@@ -1,0 +1,80 @@
+'use strict';
+// เครื่องมือสร้างของในเกมของผู้บงการ (รอบ 350 กฎเหล็กข้อ 49 ผู้บงการสั่ง 26 ธ.ค. 2569 23:58 และ 27 ธ.ค. 2569 00:04)
+// ของที่สร้างเป็นข้อมูล ไม่ใช่โค้ด: สถานที่ p  คน n  ร้าน s  ทางเชื่อม g  ไอเทม i  แผนที่ z  เซิร์ฟเวอร์เก็บและตรวจทุกช่อง สั่งได้เฉพาะบัญชีผู้บงการ คนอื่นได้แค่รายการที่เผยแพร่แล้ว
+// ที่เก็บ mk/d/{รหัส} = ข้อความ JSON ของหนึ่งชิ้น  mk/n เลขล่าสุดของรหัส (ไม่ใช้ซ้ำ)  mk/v รุ่นของรายการที่เผยแพร่  mk/h ประวัติ 30 ครั้งล่าสุดไว้ย้อนกลับ
+// ช่อง mk ไม่มีในกฎฐานข้อมูล เครื่องผู้เล่นอ่านและเขียนตรงๆ ไม่ได้ มีทางเดียวคือคำสั่ง mk ในไฟล์นี้
+// ไอเทมที่เผยแพร่แล้วลบไม่ได้ ถอนได้อย่างเดียว เพราะผู้เล่นอาจถืออยู่ ราคาและตัวตนของมันต้องอยู่ในตารางของสมุดเงินกับสมุดของเสมอ (tab) ไม่อย่างนั้นคนซื้อปกติถูกนับว่าได้ของที่ไม่มีจริง
+const MAX = { all: 400, z: 20, hist: 30, shop: 30, line: 5 }, X0 = 2000, Y0 = 70000, STEP = 1200; // แผนที่ใหม่อยู่ช่องละ 1200 จาก y 70000 ซึ่งพ้นแผนที่เดิมทุกแห่ง (ไกลสุด 64019) และไม่เกิน 100000 ที่เกมส่งตำแหน่งให้กันได้
+const LIM = { rd: [1, 20], wr: [4, 40] }, ZID = /^[a-z][a-z0-9_]{0,23}$/i, IID = /^[a-z][a-z0-9_]{1,39}$/i, SIZE = [400, 500, 700, 1000];
+const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+const text = (v, a, b) => { if (typeof v !== 'string') return null; const s = v.replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u2028-\u202e\u2063\ufeff]/g, ' ').replace(/\s+/g, ' ').trim(); return s.length >= a && s.length <= b ? s : null; };
+const spot = d => (int(d.x, 0, 99999) && int(d.y, 0, 99999) && typeof d.z === 'string' && ZID.test(d.z) ? { z: d.z, x: d.x, y: d.y } : null);
+// หนึ่งชนิดหนึ่งแถว: th ชื่อ  mk(ข้อมูลที่ส่งมา, ตัวเดิมถ้าแก้, ระบบ) คืนของที่ตรวจแล้ว หรือข้อความเหตุที่ไม่รับ
+const KIND = {
+  p: { th: 'สถานที่', mk: d => { const a = spot(d), t = text(d.d, 1, 120); return !a ? 'at' : !t ? 'desc' : Object.assign(a, { d: t }); } },
+  n: { th: 'คน', mk: d => { const a = spot(d), L = Array.isArray(d.L) ? d.L.map(x => text(x, 1, 100)) : []; return !a ? 'at' : !L.length || L.length > MAX.line || L.includes(null) ? 'line' : Object.assign(a, { L }); } },
+  s: { th: 'ร้าน', mk: (d, o, M) => { const a = spot(d), L = Array.isArray(d.L) ? [...new Set(d.L)] : []; if (!a) return 'at'; if (!L.length || L.length > MAX.shop) return 'goods'; const w = d.w === 1 ? 1 : 0; return L.every(x => typeof x === 'string' && IID.test(x) && M.sold(x, w)) ? Object.assign(a, { L, w }) : 'price'; } },
+  g: { th: 'ทางเชื่อม', mk: d => { const a = spot(d), b = d.b && typeof d.b === 'object' ? spot(d.b) : null; return !a || !b ? 'at' : a.z === b.z && Math.abs(a.x - b.x) <= 3 && Math.abs(a.y - b.y) <= 3 ? 'near' : Object.assign(a, { b }); } },
+  i: { th: 'ไอเทม', mk: (d, o) => { const t = text(d.d, 1, 120), e = o ? o.e : d.e; return !t ? 'desc' : !int(d.p, 1, 1e9) ? 'cost' : o && o.pb && o.p !== d.p ? 'cost9' : !(typeof e === 'string' && IID.test(e)) ? 'base' : { d: t, p: d.p, e }; } }, // e = ของในเกมที่คัดผลและเสียงมา เปลี่ยนทีหลังไม่ได้ เพราะคนที่ซื้อไปแล้วจะได้ของคนละอย่าง  ราคาเปลี่ยนไม่ได้หลังเผยแพร่ครั้งแรก เพราะรายการซื้อที่ยังมาไม่ถึงสมุดเงินจะไม่ตรงกับตาราง แล้วคนซื้อปกติถูกแก้ยอด
+  z: { th: 'แผนที่', mk: (d, o, M) => { const a = spot(d), e = o ? o.e : d.e, w = o ? o.w : d.w, k = o ? o.k9 : M.slot(); return !a ? 'at' : !(typeof e === 'string' && ZID.test(e)) ? 'base' : !SIZE.includes(w) ? 'size' : k < 0 ? 'full' : Object.assign(a, { e, w, k9: k, m: d.m === 1 ? 1 : 0, r: [X0, Y0 + k * STEP, X0 + w, Y0 + k * STEP + w] }); } }, // ขนาดและช่องของแผนที่เปลี่ยนไม่ได้หลังสร้าง ของที่วางไว้ข้างในจะตกขอบ
+};
+
+class Maker {
+  constructor(srv, o) {
+    this.srv = srv; this.o = Object.assign({ owner: '', log: () => { } }, o); this.err = 0; this.lastE = ''; this.cnt = { put: 0, no: 0, deny: 0, list: 0 }; this.tk = new Map(); this.load();
+  }
+  oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('เครื่องมือสร้างของผิดพลาด', this.lastE); }
+  leaf(...p) { return this.srv.store.leaf(['mk', ...p]); }
+  load() {
+    this.D = new Map(); this.bad = 0; const all = this.srv.store.get(['mk', 'd']); if (all && typeof all === 'object') for (const id of Object.keys(all)) { let d = null; try { d = JSON.parse(all[id]); } catch (e) { } if (d && d.id === id && KIND[d.k]) this.D.set(id, d); else this.bad++; }
+    this.n = +this.leaf('n') || 0; this.v = +this.leaf('v') || 0; let h = null; try { h = JSON.parse(this.leaf('h') || '[]'); } catch (e) { } this.H = Array.isArray(h) ? h : []; this.tab();
+  }
+  tables() { const S = this.srv.S; return [S.money, S.items].map(a => a && a.T).filter(T => T && T.I); }
+  // ราคาของไอเทมที่สร้างเองต้องอยู่ในตารางเดียวกับของของเกม เรียกซ้ำได้ คืนจำนวนที่ต้องใส่
+  tab() { let n = 0; for (const T of this.tables()) for (const d of this.D.values()) if (d.k === 'i' && !(T.I[d.id] && T.I[d.id].p === d.p)) { T.I[d.id] = { p: d.p }; n++; } return n; }
+  sold(id, w) { const d = this.D.get(id); if (d) return d.k === 'i' && !w; const T = this.tables()[0]; if (!T) return false; const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k); return w ? own(T.MWP, id) && T.MWP[id] > 0 : own(T.I, id) && T.I[id].p > 0; }
+  slot() { const u = new Set(); for (const d of this.D.values()) if (d.k === 'z') u.add(d.k9); for (const h of this.H) if (h.p && h.p.k === 'z') u.add(h.p.k9); for (let i = 0; i < MAX.z; i++) if (!u.has(i)) return i; return -1; }
+  take(k, u) { const L = LIM[k], id = k + u, now = Date.now(); let q = this.tk.get(id); if (!q) { if (this.tk.size > 5000) this.tk.clear(); this.tk.set(id, q = { n: L[1], t: now }); } q.n = Math.min(L[1], q.n + (now - q.t) * L[0] / 1000); q.t = now; if (q.n < 1) return false; q.n--; return true; }
+  list(me, v) { this.cnt.list++; const o = { ok: 1, v: this.v, me: me ? 1 : 0 }; if (!me && v === this.v) { o.same = 1; return o; } o.L = [...this.D.values()].filter(d => me || d.on || (d.k === 'i' && d.pb)); if (me) o.h = this.H.length; return o; }
+  // ของอยู่ในแผนที่ที่สร้างเองหรือไม่ และใครอยู่ในแผนที่นี้บ้าง
+  inside(id) { let n = 0; for (const d of this.D.values()) if (d.id !== id && (d.z === id || (d.b && d.b.z === id))) n++; return n; }
+  used(id) { let n = 0; for (const d of this.D.values()) if (d.k === 's' && d.L.includes(id)) n++; return n; }
+  clash(d) { // ที่ซ้อนกันระหว่างของที่สร้างเอง ของเดิมของเกมเครื่องผู้บงการตรวจก่อนส่ง
+    const P = x => (x.k === 'i' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return '';
+  }
+  save(id, d, why) { // เขียนของหนึ่งชิ้น (null = ลบ) พร้อมประวัติ ในครั้งเดียว แล้วบอกทุกเครื่อง
+    const was = this.D.get(id) || null, pub = !!((was && was.on) || (d && d.on)); if (d) this.D.set(id, d); else this.D.delete(id); if (pub) this.v++;
+    if (why !== 'undo') { this.H.push({ i: id, p: was }); while (this.H.length > MAX.hist) this.H.shift(); }
+    this.srv.engine.write(null, [{ p: ['mk', 'd', id], v: d ? JSON.stringify(d) : null }, { p: ['mk', 'n'], v: this.n }, { p: ['mk', 'v'], v: this.v }, { p: ['mk', 'h'], v: JSON.stringify(this.H) }], { admin: true }); this.tab(); this.cnt.put++;
+    if (pub) this.push(d && d.on ? { x: 'mk', v: this.v, d } : { x: 'mk', v: this.v, rm: id, k: (d || was).k, d: (d || was).k === 'i' ? d || was : undefined });
+  }
+  push(m) { const s = JSON.stringify(m); for (const c of this.srv.S.conns) if (c.mk && !c.cut) c.push(s, true); }
+  put(m) {
+    const d0 = m.d; if (!d0 || typeof d0 !== 'object') return { w: 'bad' }; const old = m.id === undefined ? null : this.D.get(m.id); if (m.id !== undefined && !old) return { w: 'gone' }; const k = old ? old.k : d0.k, K = Object.prototype.hasOwnProperty.call(KIND, k) ? KIND[k] : null; if (!K) return { w: 'bad' };
+    if (!old && this.D.size >= MAX.all) return { w: 'full' }; const n = text(d0.n, 2, 40); if (!n) return { w: 'name0' }; const r = K.mk(d0, old, this); if (typeof r === 'string') return { w: r };
+    const id = old ? old.id : 'mk' + k + (this.n + 1).toString(36), d = Object.assign({ id, k, n, on: old ? old.on : 0 }, r); if (old && old.pb) d.pb = 1; if (d.z && /^mkz/.test(d.z) && !this.D.has(d.z)) return { w: 'at' }; const c = this.clash(d); if (c) return { w: c };
+    if (!old) this.n++; this.save(id, d); return { ok: 1, d };
+  }
+  on(m) {
+    const d = this.D.get(m.id); if (!d) return { w: 'gone' }; const on = m.on === 1 ? 1 : 0; if (d.on === on) return { ok: 1, d }; if (on && d.k === 's' && d.L.some(x => this.D.has(x) && !this.D.get(x).on)) return { w: 'draft' }; if (on) for (const q of [d.z, d.b && d.b.z]) if (q && this.D.has(q) && !this.D.get(q).on) return { w: 'zone' };
+    if (!on && d.k === 'i' && [...this.D.values()].some(s => s.k === 's' && s.on && s.L.includes(d.id))) return { w: 'used' }; const e = Object.assign({}, d, { on }); if (on) e.pb = 1; this.save(d.id, e); return { ok: 1, d: e };
+  }
+  del(m) { const d = this.D.get(m.id); if (!d) return { w: 'gone' }; if (d.k === 'i' && d.pb) return { w: 'held' }; if (d.k === 'i' && this.used(d.id)) return { w: 'used' }; if (d.k === 'z' && this.inside(d.id)) return { w: 'inside' }; this.save(d.id, null); return { ok: 1 }; }
+  undo() {
+    const h = this.H[this.H.length - 1]; if (!h) return { w: 'none' }; const cur = this.D.get(h.i) || null; let p = h.p; if (!p && !cur) { this.H.pop(); return this.undo(); }
+    if (!p && cur.k === 'z' && this.inside(h.i)) return { w: 'inside' }; if (!p && cur.k === 'i' && this.used(h.i)) return { w: 'used' }; if (cur && cur.pb && cur.k === 'i') p = Object.assign({}, p || cur, { pb: 1, p: cur.p }, p ? {} : { on: 0 }); if (p && p.z && /^mkz/.test(p.z) && !this.D.has(p.z)) return { w: 'zone' }; if (p && this.clash(p)) return { w: 'over' };
+    this.H.pop(); this.save(h.i, p, 'undo'); return { ok: 1, n: (p || cur).n, gone: p ? 0 : 1 };
+  }
+  op(c, m) {
+    const u = c.auth && c.auth.uid; if (!u) return { w: 'auth' }; const me = !!this.o.owner && u === this.o.owner; if (m.a === 'list') { if (!this.take('rd', u)) return { w: 'slow' }; c.mk = 1; return this.list(me, m.v); }
+    if (!me) { this.cnt.deny++; return { w: 'no' }; } if (!this.take('wr', u)) return { w: 'slow' };
+    const r = m.a === 'put' ? this.put(m) : m.a === 'on' ? this.on(m) : m.a === 'del' ? this.del(m) : m.a === 'undo' ? this.undo() : { w: 'bad' }; if (r.w) this.cnt.no++; else r.h = this.H.length; return r;
+  }
+  status() { return Object.assign({ n: this.D.size, v: this.v, bad: this.bad, err: this.err }, this.cnt); }
+  guards(G) {
+    G.reg({ id: 'mk_tab', sys: 'เครื่องมือสร้างของ', n: 'ไอเทมที่สร้างเองมีราคาในตารางของสมุดเงินและสมุดของครบ', chk: () => { let n = 0; for (const T of this.tables()) for (const d of this.D.values()) if (d.k === 'i' && !(T.I[d.id] && T.I[d.id].p === d.p)) n++; return n ? 'ไอเทมที่สร้างเองหายจากตาราง ' + n : ''; }, fix: () => this.tab() });
+    let e0 = this.err; G.reg({ id: 'mk_mem', sys: 'เครื่องมือสร้างของ', n: 'รายการในหน่วยความจำตรงกับที่เก็บ และไม่ผิดพลาดซ้ำ', chk: () => { const a = this.srv.store.get(['mk', 'd']) || {}, k = Object.keys(a).length; return k !== this.D.size + this.bad ? 'รายการไม่ตรงกับที่เก็บ ' + this.D.size + ' กับ ' + k : (+this.leaf('v') || 0) !== this.v ? 'เลขรุ่นไม่ตรงกับที่เก็บ' : this.err - e0 > 20 ? 'ผิดพลาดซ้ำ ' + this.lastE : ''; }, fix: () => { e0 = this.err; this.load(); this.push({ x: 'mk', v: -1 }); } });
+  }
+}
+function start(srv, o) { const M = new Maker(srv, o); srv.S.maker = M; return M; }
+module.exports = { Maker, start, KIND, MAX, X0, Y0, STEP, SIZE };

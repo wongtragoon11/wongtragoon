@@ -835,7 +835,7 @@ try{(()=>{
  /* ----- กระดานภารกิจค่าหัว ----- */
  const rnd=seed=>{let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
  const zT=z=>Math.max(0,Math.min(4,Math.floor((z.min||0)/10)));
- const huntZ=t=>Z.filter(z=>z.mons&&z.mons.length&&!/^bd_/.test(z.id)&&!z.nl77&&zT(z)===t&&(z.min||0)<=S.step);/* รอบที่ 77: ดินแดนใจกลางมีกระดานภารกิจของตัวเอง *//* รอบที่ 24: เฉพาะเขตที่ขั้นปัจจุบันเข้าได้ */
+ const huntZ=t=>Z.filter(z=>!z.mk&&z.mons&&z.mons.length&&!/^bd_/.test(z.id)&&!z.nl77&&zT(z)===t&&(z.min||0)<=S.step);/* รอบที่ 77: ดินแดนใจกลางมีกระดานภารกิจของตัวเอง *//* รอบที่ 24: เฉพาะเขตที่ขั้นปัจจุบันเข้าได้ */
  const zOk=q=>{if(!q.z)return true;const z=Z.find(a=>a.id===q.z);return !!z&&(z.min||0)<=S.step};
  const dropsOf=k=>{const L=[];(BOSS_DROP[k]||[]).forEach(e=>{if(e&&e.id&&I[e.id]&&I[e.id].u==='m')L.push(e.id)});((MD[k]&&MD[k].it)||[]).forEach(id=>{if(I[id]&&I[id].u==='m')L.push(id)});return[...new Set(L)]};
  const RW=[60,1000,20000,500000,10000000],CW=[100,600,3000,15000,80000];

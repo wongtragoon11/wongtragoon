@@ -79,6 +79,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- จ่ายเงิน ---------- */
  /* รอบ 266: ราคาสินค้าหลัก 3 หมวดเป็นรายการ หมวดอื่นฟังที่ตู้หรือชั้นของหมวดนั้น */
  const priceList=()=>[].concat(...CAT0.map(c=>Object.keys(PROD).filter(k=>PROD[k].c===c).map(k=>nm(k)+' '+PROD[k].p+' บาท')),['หมวดอื่นฟังราคาได้ที่ตู้หรือชั้น']);
+ /* รอบ 350: ซื้อชนิดเดียวจากร้านที่สร้างเพิ่มในเกม (src/game/maker.js) ใช้ราคา กระเป๋า และรหัสบัญชีเดียวกับเคาน์เตอร์ คืน '' เมื่อสำเร็จ หรือเหตุที่ซื้อไม่ได้ */
+ const buyOne=(k,q)=>{const ST=STM(),it={[k]:q};if(!ST||!ST.has()||!good(it))return 'ซื้อไม่ได้ตอนนี้';const m=sumOf(it),nb=Object.assign({},ST.get('bag')||{});nb[k]=(nb[k]|0)+q;if(!ST.okv('bag',nb)||roomOf(k)<q)return 'กระเป๋าใส่ไม่พอ';
+   return ST.tx(d=>{if(!(d.cash>=m))return false;ST.why('mshop,'+lsT(it));d.cash-=m;d.bag[k]=(d.bag[k]|0)+q},true)?'':'เงินสดไม่พอ'};
  const pay=()=>{try{const ST=STM(),E=EC();if(!ST||!ST.has()||!E)return false;total();if(!B.n){MW.tell('ตะกร้าว่าง');return false}
    if(!inStore()){clear();MW.tell('ต้องจ่ายเงินที่เคาน์เตอร์ในร้าน');return false}
    const cash=E.cash();if(cash===null||cash<B.sum){MW.tell('เงินสดไม่พอ ขาดอีก '+(B.sum-(cash||0))+' บาท');return false}
@@ -138,7 +141,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const o=B.it,n0=B.n,s0=B.sum;B.it={water:2,rice:1};T(total()===61&&B.n===3,'คิดราคารวมผิด');B.it=o;B.n=n0;B.sum=s0}
   return F};
  /* ข่าว F5 และคู่มือของรอบ 340 (แบบเดียวกับรอบ 335) */
- MW.reg('shop',{Q9,HB,RC,STEPS,good,parts,lsT,stash,unstash,basketMenu,putBack,nPut340,gPut340,newsOk340,PROD,PSRC,CATN,MAXB,KMAX,B,SS,nm,total,clear,inStore,pickOne,shelfMenu,shelfItems,pay,ret,priceList,fill,doorTick,GUIDE,HND,DO,put,selfT,ALLT,CAT0,SUB,PAR,cnt,grpMenu,secOpen,pickSnd,pickTxt,
+ MW.reg('shop',{Q9,HB,RC,STEPS,good,parts,lsT,stash,unstash,basketMenu,putBack,nPut340,gPut340,newsOk340,PROD,PSRC,CATN,MAXB,KMAX,B,SS,nm,total,clear,inStore,pickOne,shelfMenu,shelfItems,pay,buyOne,ret,priceList,fill,doorTick,GUIDE,HND,DO,put,selfT,ALLT,CAT0,SUB,PAR,cnt,grpMenu,secOpen,pickSnd,pickTxt,
   init:()=>{put();gPut340()},start:()=>{nPut340();gPut340();setTimeout(()=>{nPut340();gPut340()},3000)},
   tick:now=>{try{doorTick(now)}catch(e){SS.err++;MW.er('shop','ประตูร้าน',e)}},
   enter:()=>{SS.in=inStore()?1:0;SS.at=SS.in?here():''},
