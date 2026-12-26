@@ -212,7 +212,7 @@ export function thaiFrOn(cb) { ST.frCb = typeof cb === 'function' ? cb : null; }
 // รอบ 323: คลังเพลงและคลิปในรถ (server/src/clips.js) เกมส่งได้แค่ ขอดู ขอค้น บอกรหัสคลิป เซิร์ฟเวอร์ตอบ {ok:1,...} หรือ {w:เหตุ} เรื่องที่เซิร์ฟเวอร์ต้องไปถามข้างนอกตอบช้าได้ถึง 25 วินาที
 export function thaiClip(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'clip' }), ms || 25000); }
 // รอบ 342: เซิร์ฟเวอร์สุ่มของตก หลอม และจารึก (server/src/dice.js) ทักทุกครั้งที่ต่อสาย ก่อนเกมอ่านเซฟ คำตอบจึงมาก่อนเกมเริ่มเสมอ  sd 1 = เซิร์ฟเวอร์สุ่มให้  0 = ไม่ได้เปิด เกมสุ่มเองตามเดิม
-function sdHi() { rpc({ o: 'sd', h: 1 }, 15000).then(r => { ST.sd = r && r.ok === 1 && r.on === 1 ? 1 : 0; }).catch(e => { if (!/offline|timeout|closed/i.test(String(e && e.message || e))) ST.sd = 0; else if (ST.up) setTimeout(() => { if (ST.up && ST.sd !== 1) sdHi(); }, 3000); }); }
+function sdHi() { rpc({ o: 'sd', h: 1 }, 15000).then(r => { if (r && r.ok === 1 && r.on === 1) ST.sd = 1; else if (r && r.w === 'off') ST.sd = 0; else throw new Error('timeout'); }).catch(e => { if (!/offline|timeout|closed/i.test(String(e && e.message || e))) ST.sd = 0; else if (ST.up) setTimeout(() => { if (ST.up && ST.sd !== 1) sdHi(); }, 3000); }); }
 export function thaiDice(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'sd' }), ms || 8000).then(r => { if (r && r.w === 'off') ST.sd = 0; return r; }); }
 export function thaiPing(ms) {
   if (!ST.up) return Promise.reject(new Error('offline: client is offline'));

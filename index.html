@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ของตกจากอสูร การหลอม และการจารึก เซิร์ฟเวอร์เป็นคนสุ่มให้ทุกคน ยุติธรรมเท่ากัน">
-<meta name="ipo-build" content="1798268606371">
+<meta name="ipo-build" content="1798269211680">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -33952,12 +33952,12 @@ try{(()=>{const N='เข้าเกม',E=PV9.__EN328={err:0,at:Date.now()},K=
   if(v&&v.w==='bad'){S.sdp=null;oops('เซิร์ฟเวอร์ไม่รับคำขอของตก');return local(P.k)}
   D.fail++;D.wait=Date.now()+Math.min(15000,1000*Math.pow(2,Math.min(4,D.fail)))};
  /* หลอมหรือจารึกหนึ่งครั้ง จ่ายเงินแล้วเท่านั้น  o: k ชนิด id ชิ้น L ชั้นที่จะได้ lk แปะยันต์ ps หินหลอม cur ชั้นเดิม ch โอกาส m วัตถุดิบ  หินรักษาวัตถุดิบ: เสียของเมื่อสำเร็จเท่านั้น */
- D.busy=()=>okF();const cntI=id=>S.inv.reduce((a,x)=>a+(x&&x.id===id?x.q:0),0);
- D.forge=(o,cb)=>{if(st()!==1||okF())return false;o.r=rid();D.res=null;D.cb=cb||null;S.sdf=o;if(o.ps!=='cfgsafe')o.m.forEach(x=>remN(x[0],x[1]));D.n.fg++;D.fw=0;try{save()}catch(e){}ask2();return true};
+ D.busy=()=>okF();const lose=o=>itx('forge,'+o.id+','+o.L,()=>o.m.forEach(x=>remN(x[0],x[1]))),cntI=id=>S.inv.reduce((a,x)=>a+(x&&x.id===id?x.q:0),0);
+ D.forge=(o,cb)=>{if(st()!==1||okF())return false;o.r=rid();D.res=null;D.cb=cb||null;S.sdf=o;if(o.ps!=='cfgsafe'&&o.m.length)lose(o);D.n.fg++;D.fw=0;try{save()}catch(e){}ask2();return true};
  const ask2=async()=>{const o=S.sdf;if(D.ff||!okF())return;const s=st();if(s<0)return;let v=null;if(s===0)v={w:'off'};else{D.ff=Date.now();try{v=await net().thaiDice({r:o.r,f:[o.k,o.id,o.L,o.lk?1:0,o.ps||'']})}catch(e){}D.ff=0}if(!S.sdf||S.sdf.r!==o.r)return;
   if(v&&v.ok===1&&v.r===o.r)return fin(o,v.v?1:0);if(v&&(v.w==='off'||v.w==='bad')){D.n.loc++;return fin(o,Math.random()*100<(+o.ch||0)?1:0)}D.fw=Date.now()+2000};
- const fin=(o,v)=>{const e=o.k==='e',T=S[e?'enh':'ins']=ob(S[e?'enh':'ins'])?S[e?'enh':'ins']:{},cb=D.cb;let w='';S.sdf=null;D.cb=null;if((T[o.id]|0)!==(o.cur|0)){v=0;w='ชั้นของชิ้นนี้เปลี่ยนไป ยกเลิกผลครั้งนี้'}
-  if(e&&v&&o.ps==='cfgsafe'){if(o.m.every(x=>cntI(x[0])>=x[1]))itx('forge,'+o.id+','+o.L,()=>o.m.forEach(x=>remN(x[0],x[1])));else{v=0;w='วัตถุดิบไม่ครบแล้ว การหลอมจึงไม่สำเร็จ'}}
+ const fin=(o,v)=>{if(!ob(S.enh))S.enh={};if(!ob(S.ins))S.ins={};const e=o.k==='e',T=e?S.enh:S.ins,cb=D.cb;let w='';S.sdf=null;D.cb=null;if((T[o.id]|0)!==(o.cur|0)){v=0;w='ชั้นของชิ้นนี้เปลี่ยนไป ยกเลิกผลครั้งนี้'}
+  if(e&&v&&o.ps==='cfgsafe'){if(o.m.every(x=>cntI(x[0])>=x[1]))lose(o);else{v=0;w='วัตถุดิบไม่ครบแล้ว การหลอมจึงไม่สำเร็จ'}}
   if(!e&&cb&&!w)return cb(v);if(v)T[o.id]=o.L;try{save()}catch(x){}if(e&&PV9.__FORGING){D.res={v,w};return}
   say(w||(e?'หลอม':'จารึก')+(v?'สำเร็จ ':'ล้มเหลว ')+I[o.id].n+(v?' ชั้น '+o.L:' ยังเป็นชั้น '+(o.cur|0)))};/* เปิดเกมใหม่ระหว่างรอผล บอกผลเมื่อได้คำตอบ */
  /* ตัวเดิน: ส่งเรื่องที่ค้าง */

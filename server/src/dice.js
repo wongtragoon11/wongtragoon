@@ -25,7 +25,7 @@ class Dice {
   gray() { return this.since > 0 && this.o.now() - this.since < this.o.grace; } // ช่วงที่ไม่รู้ว่าจำครบไหม
   // ที่จำของหนึ่งบัญชี เก็บเป็นข้อความก้อนเดียว
   acct(u) {
-    let a = this.A.get(u); if (a) return a; const t = this.srv.store.leaf([REG, KEEP + '.' + u]); if (typeof t === 'string') try { const j = JSON.parse(t); if (OBJ(j) && ['w', 'k', 'ok', 'att', 'pay'].every(f => OBJ(j[f]))) a = j; } catch (e) { } if (!a) a = { h: 0, w: {}, k: {}, ok: {}, att: {}, pay: {}, sa: 0, su: 0 };
+    let a = this.A.get(u); if (a) return a; const t = this.srv.store.leaf([REG, KEEP + '_' + u]); if (typeof t === 'string') try { const j = JSON.parse(t); if (OBJ(j) && ['w', 'k', 'ok', 'att', 'pay'].every(f => OBJ(j[f]))) a = j; } catch (e) { } if (!a) a = { h: 0, w: {}, k: {}, ok: {}, att: {}, pay: {}, sa: 0, su: 0 };
     a.r = new Map(); a.t = this.o.now(); a.b = this.o.burst; a.bt = a.t; a.kr = {}; a.kt = {}; a.lt = 0; a.ko = {}; this.A.set(u, a); return a;
   }
   text(a) { return JSON.stringify({ h: a.h, w: a.w, k: a.k, ok: a.ok, att: a.att, pay: a.pay, sa: a.sa, su: a.su }); }
@@ -90,7 +90,7 @@ class Dice {
     for (const [u, a] of this.A) {
       for (const k of Object.keys(a.k)) { const z = a.kr[k] || [0, 0, 0], w = Math.floor(now / (3 * MIN)), near = (z[0] === w ? z[1] + z[2] : z[0] === w - 1 ? z[1] : 0); if (a.k[k] <= 60 + near || !this.shows(u, k)) { delete a.kt[k]; delete a.ko[k]; continue; } const t = a.kt[k] || (a.kt[k] = [now, a.lt]); if (!a.ko[k] && now - t[0] > 15 * MIN && a.lt > t[0] + MIN) { a.ko[k] = 1; this.cnt.ghost++; if (!this.gray()) this.S.d.bad(u, this.S.d.on > 0 || now - this.S.d.t0 >= this.o.stall); } }
       if (a.dn !== dayN) { if (a.dn) for (const k of Object.keys(a.k)) { a.k[k] = Math.trunc(a.k[k] / 2); if (!a.k[k]) delete a.k[k]; } a.dn = dayN; for (const t of Object.keys(a.pay)) if (!a.ok[t] && (a.att[t] || 0) <= a.pay[t]) { delete a.pay[t]; delete a.att[t]; } }
-      if (a.d) { a.d = 0; const v = this.text(a); if (v !== a.v) { a.v = v; L.push({ p: [REG, KEEP + '.' + u], v }); } } else if (now - a.t > this.o.idle) this.A.delete(u);
+      if (a.d) { a.d = 0; const v = this.text(a); if (v !== a.v) { a.v = v; L.push({ p: [REG, KEEP + '_' + u], v }); } } else if (now - a.t > this.o.idle) this.A.delete(u);
     }
     if (L.length) this.srv.engine.write(null, L, { admin: true }); for (const k of ['d', 'a']) if (this.S[k].t0) this.S[k].tick(); else this.S[k].pick();
   }
