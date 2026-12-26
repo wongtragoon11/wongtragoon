@@ -23,6 +23,8 @@ const realmName=i=>{i=Math.max(0,Math.floor(+i)||0);const m=Math.min(REALM_N.len
 //#region [game 000120] DATA: maps | Z W MD MRM mpw
 /* ===== DATA: maps ===== */
 const MKZ={},MKI={};/* รอบ 350 (maker.js): แผนที่และไอเทมที่สร้างเพิ่มในเกม ใช้เสียง พื้น และบรรยากาศของต้นแบบตัวไหน */
+/* รอบ 353 (maker.js): MKR กรอบของสถานที่ที่สร้างเพิ่ม {id,z,n,r:[x1,y1,x2,y2],sf รหัสพื้น,sn ชื่อพื้น,az แผนที่ที่ยืมเสียงบรรยากาศ}  MKF พื้นของแผนที่ที่สร้างเพิ่ม {k รหัสพื้นหรือแผนที่ต้นแบบ,n ชื่อพื้น}  mkAt ช่องนี้อยู่ในสถานที่ไหน  mkAmb เสียงบรรยากาศตรงที่ยืนมาจากแผนที่ไหน */
+const MKR=[],MKF={},mkAt=(x,y)=>{for(let i=0;i<MKR.length;i++){const r=MKR[i].r;if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])return MKR[i]}return null},mkAmb=z=>{const a=z&&MKR.length?mkAt(S.x,S.y):null;return a&&a.az||z};
 const Z=[{id:'re',n:'ทุ่งกระต่ายตะวันออก',r:[100,-100,250,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rw',n:'ทุ่งกระต่ายตะวันตก',r:[-250,-100,-100,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rn',n:'ริมลำธารกระต่ายเหนือ',r:[-100,-250,100,-100],b:.05,min:0,open:1,mons:['rab'],cnt:100},

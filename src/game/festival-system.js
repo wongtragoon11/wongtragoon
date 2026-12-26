@@ -53,7 +53,7 @@
  const zOk=z=>!!z&&(z.mw?/^mw\d$/.test(z.id):/^(v|re|rw|rn|rs|rd|fb|fs|c|tf|cm|tw|dk|e1|b|w|wb|m|ma|mp|rj1|g\d|n\d|d\d|ew\d|nl[0-6]\d|nlc_[a-z]+)$/.test(z.id));/* เขตกลางแจ้งที่กล่องตกได้ ห้อง อาคาร ดินแดนลับ สงครามสำนัก เรือ และโลกใบเล็กไม่ตก */
  const MWG={m5side_main:1,m5side_vil:1,m5plaza_portal:1,m5path:1,m5plaza_park:1,m5fit:1,m5plaza_store:1,m5plaza_cafe:1,m5plaza_condo:1,m6side_soi:1,m6plaza_sta:1,m6is_yard:1,m6is_brick:1,m5grass:1,m6is_lawn:1};/* พื้นของโลกปัจจุบันที่ไม่มีรถวิ่ง */
  /* ช่องของโลกปัจจุบันเดินได้จริงไหม อ่านจากกริดของเมืองตรงๆ (คัดลอกจาก walkAny ใน farmSystem.js) ใช้ชื่อพื้นอย่างเดียวไม่ได้ MW.surf ให้ชื่อพื้นตั้งต้นกับช่องที่เดินไม่ได้ กล่องเคยไปอยู่หลังรั้ว (B290-01) และห้ามถามตัวชน MW.blk เพราะมันจดว่าเราเดินชน */
- const mwWalk=(x,y)=>{const M=window.__MW,W1=M.sys.world,l=x-W1.X0,t=y-W1.Y0;return MWG[M.surf(x,y)]===1&&(l>=0&&t>=0&&l<W1.N&&t<W1.N?!!W1.WK[W1.G[t*W1.N+l]]:!!M.sys.dist.walkAt(x,y))};
+ const mwGrid=HOOK.mwGrid=(x,y)=>{const M=window.__MW,W1=M.sys.world,l=x-W1.X0,t=y-W1.Y0;return l>=0&&t>=0&&l<W1.N&&t<W1.N?!!W1.WK[W1.G[t*W1.N+l]]:!!M.sys.dist.walkAt(x,y)},mwWalk=(x,y)=>MWG[window.__MW.surf(x,y)]===1&&mwGrid(x,y);/* รอบ 353: mwGrid ให้คนที่สร้างเพิ่มใช้ดูว่าช่องนี้เดินได้ */
  const spot=(x,y,z)=>{try{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(zoneAt(x+a,y+b)!==z||(z.mw?!mwWalk(x+a,y+b):solidAt(x+a,y+b)||heightAt(x+a,y+b)>0))return false}if(!z.mw&&/water|lake|stream|sea/.test(String(window.__AUDIO.surfAt(x,y))))return false;return !npcBlk(x,y,z)&&!TREE.some(q=>q.z===z.id&&Math.max(Math.abs(q.x-x),Math.abs(q.y-y))<=3)}catch(e){return false}};
  /* ---------- เสียง ---------- */
  const AU=()=>window.__AUDIO||{};
