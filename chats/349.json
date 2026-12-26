@@ -36,9 +36,10 @@
   "src/game/item-economy-system.js",
   "src/game/world-system.js",
   "tools/tests-r209/r258/t_net258.js",
-  "tools/tests-r209/r288/t_names288.js"
+  "tools/tests-r209/r288/t_names288.js",
+  "tools/testwords.js"
  ],
- "t": 1798306093623,
+ "t": 1798306198781,
  "branch": "round349",
  "sha": "4ef6300cc3a4"
 }
