@@ -273,7 +273,7 @@
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
-| 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/systems/shopSystem.js |
+| 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/shopSystem.js |
 | 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/careerSystem.js |
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 62K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
