@@ -91,8 +91,8 @@ const FM = 'window.__MW.sys.farm', DS = 'window.__MW.sys.dist', IS = 'window.__M
   T('ง6 ตี 4 แผงเมล็ดพันธุ์ยังไม่เปิด กด Enter เกมบอกเวลาเปิด ไม่เปิดเมนู', s.mode !== 'menu' && y.some(t => /^แผงเมล็ดพันธุ์ ปุ๋ย และบัวรดน้ำยังไม่เปิด เปิด 6 ถึง 17 นาฬิกา/.test(t)), y);
   // ---------- จ ตัวกัน ตัวซ่อม เซฟเก่า ข่าว ปุ่ม Tab ----------
   const n1 = await srv();
-  await A.ev(`(window.__MW.sys.state.ST.tx(d=>{d.fp5=15;d.ft5=${n1};d.fp6=1;d.ft6=${n1}+86400000;delete d.bag.zgcan;d.fcn=2},true),1)`);
-  const before = await A.ev(`${FM}.plotsOk()`); await A.ev(`(window.__MW.run('fix'),1)`); await sleep(300);/* ตัวซ่อมเบื้องหลังเรียก run('fix') ทุกรอบตรวจ */ s = await st(); const after = await A.ev(`${FM}.plotsOk()`);
+  /* รอบ 340 (B340-03): ทำพังกับอ่านตัวกันในคำสั่งเดียว เดิมแยกสองคำสั่ง ตัวซ่อมเบื้องหลังแทรกซ่อมเสร็จก่อนอ่าน */
+  const before = await A.ev(`(window.__MW.sys.state.ST.tx(d=>{d.fp5=15;d.ft5=${n1};d.fp6=1;d.ft6=${n1}+86400000;delete d.bag.zgcan;d.fcn=2},true),${FM}.plotsOk())`); await A.ev(`(window.__MW.run('fix'),1)`); await sleep(300);/* ตัวซ่อมเบื้องหลังเรียก run('fix') ทุกรอบตรวจ */ s = await st(); const after = await A.ev(`${FM}.plotsOk()`);
   T('จ1 ข้อมูลแปลงเสีย ตัวกันจับได้และซ่อม ชนิดผักเสียล้างแปลง เวลาล้ำอนาคตเริ่มนับใหม่โดยผักยังอยู่ ไม่มีบัวแต่มีน้ำ ปรับน้ำเป็นศูนย์', before === false && after === true && s.fp5 === 0 && s.ft5 === 0 && s.fp6 === 1 && s.ft6 <= n1 + 120000 && s.ft6 > 1e12 && s.fcn === 0, { before, after, s: [s.fp5, s.ft5, s.fp6, s.ft6 - n1, s.fcn] });
   r = await A.ev(`(()=>{delete S.mw.fp3;delete S.mw.fcn;delete S.mw.fod;window.__MW.sys.state.ST.audit(true);return [S.mw.fp3,S.mw.fcn,S.mw.fod]})()`);
   T('จ2 เซฟเก่าที่ยังไม่มีช่องของสวนผัก เปิดเกมแล้วได้ค่าเริ่มต้นศูนย์ ไม่เสีย', r[0] === 0 && r[1] === 0 && r[2] === 0, r);
