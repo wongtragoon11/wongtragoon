@@ -2,8 +2,17 @@
  "r": "347",
  "doing": "ด่วน เข้าเกมแล้วค้างตอนข้อความขึ้น: thai-db.js เรียงประกาศสะสมใหม่ทุกแถว (delta orderKeys prevKey) แตะ thai-db.js src/game/boot-slice.js r294/t_boot294.js server/test/t_srv267.js",
  "state": "on",
- "files": [],
- "t": 1798289910750,
+ "files": [
+  "FILE_MAP.md",
+  "server/README.md",
+  "server/test/t_srv267.js",
+  "src/game/boot-slice.js",
+  "src/game/update-why.txt",
+  "thai-db.js",
+  "tools/gate.js",
+  "tools/tests-r209/r294/t_boot294.js"
+ ],
+ "t": 1798290806476,
  "branch": "round347",
  "sha": "6d3b4de627d7"
 }
