@@ -5,7 +5,6 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
-  "build.js",
   "server/README.md",
   "server/rules/dice-roll.js",
   "server/rules/item-tables.json",
@@ -16,8 +15,6 @@
   "server/src/server.js",
   "server/src/watch.js",
   "server/test/t_dice342.js",
-  "src/game/audio-engine.js",
-  "src/game/boot-slice.js",
   "src/game/combat-system.js",
   "src/game/item-economy-system.js",
   "src/game/sect-npc-system.js",
@@ -30,14 +27,11 @@
   "tools/money-tables.js",
   "tools/precheck.js",
   "tools/realm-tables.js",
-  "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r293/t_srv293.js",
-  "tools/tests-r209/r294/t_boot294.js",
   "tools/tests-r209/r305/t_pow305.js",
   "tools/tests-r209/r342/t_roll342.js"
  ],
- "t": 1798274969655,
+ "t": 1798275879003,
  "branch": "round342",
  "sha": "f4d1463c0b94"
 }
