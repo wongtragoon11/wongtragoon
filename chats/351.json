@@ -44,14 +44,14 @@
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/precheck.js",
+  "tools/tests-r209/r258/t_net258.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r349/t_srv349.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/testwords-allow.json",
-  "tools/testwords.js",
-  "tools/tests-r209/r258/t_net258.js"
+  "tools/testwords.js"
  ],
- "t": 1798313037342,
+ "t": 1798313091950,
  "branch": "fix349net",
- "sha": "94bc4a3504a4"
+ "sha": "278e321958b1"
 }
