@@ -1,9 +1,9 @@
 {
  "r": "349",
  "doing": "แผงปุ่มจัดการเซิร์ฟเวอร์ (server/panel ใหม่ install.sh deploy-thai.yml) ผู้บงการสั่ง OK 23:16",
- "state": "on",
+ "state": "done",
  "files": [],
- "t": 1798316751691,
+ "t": 1798316774234,
  "branch": "round349",
  "sha": "92dd1dfd4922"
 }
