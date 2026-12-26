@@ -17,9 +17,10 @@
   "src/modern/systems/districtSystem.js",
   "src/modern/systems/marketSystem.js",
   "src/modern/systems/worldSystem.js",
-  "tools/tests-r209/r354/t_build354.js"
+  "tools/tests-r209/r354/t_build354.js",
+  "server/test/t_makersrv350.js"
  ],
- "t": 1798321996096,
+ "t": 1798323189430,
  "branch": "round354",
- "sha": "c77708dd5a43"
+ "sha": "4482e8bf4026"
 }
