@@ -462,15 +462,18 @@ try{
   if(!document.hidden&&Date.now()-D15.t0>30000&&Date.now()-D15.hb>30000)o.push('สำนัก: ตัวเดินเวลาหยุดทำงาน');
   /* อาคารตัน */
   if(!Array.isArray(SOLID)||SOLID.length<8)o.push('อาคารตัน: ตารางอาคารไม่ครบ 8 หลัง มี '+(SOLID&&SOLID.length));
-  else SOLID.forEach(s=>{
+  else{/* รอบ 344 (B344-02): จัดจุดในโลกตามช่องและประตูรอบเดียว เดิมไล่จุดทั้งโลก 4,200 จุดสามรอบต่ออาคารหนึ่งหลัง */
+  const CX=new Map(),DK=new Map(),EX=new Map();W.forEach((w,i)=>{const c=w.x>>6,L=CX.get(c);if(L)L.push([i,w]);else CX.set(c,[[i,w]]);if(w.go||w.pwhouse){const k=w.x+'|'+w.y;if(!DK.has(k))DK.set(k,w)}if(w.go&&!EX.has(w.z)&&/ทางออก/.test(w.n))EX.set(w.z,w)});
+  const inBox=s=>{let b=null;for(let c=s.x0>>6;c<=s.x1>>6;c++)for(const q of CX.get(c)||[]){const w=q[1];if(w.x>=s.x0&&w.x<=s.x1&&w.y>=s.y0&&w.y<=s.y1&&(!b||q[0]<b[0]))b=q}return b&&b[1]};
+  SOLID.forEach(s=>{
    if(s.pso||s.shf)return;/* สำนักส่วนตัวของผู้เล่นอื่น ตรวจโดย r15c เรือเหาะของผู้อื่นตรวจโดยรอบ 23 */
    if(![s.x0,s.y0,s.x1,s.y1].every(Number.isFinite)||s.x0>s.x1||s.y0>s.y1||s.x0<0||s.y0<0){o.push('อาคารตัน: '+s.n+' ขนาดผิดปกติ');return}
    if(!Array.isArray(s.door)||s.door.length!==2||(s.door[0]>=s.x0&&s.door[0]<=s.x1&&s.door[1]>=s.y0&&s.door[1]<=s.y1))o.push('อาคารตัน: ประตู '+s.n+' ผิดตำแหน่งหรืออยู่ในตัวอาคาร');
-   const hit=W.find(w=>w.x>=s.x0&&w.x<=s.x1&&w.y>=s.y0&&w.y<=s.y1);if(hit)o.push('อาคารตัน: '+s.n+' ทับ '+String(hit.n).slice(0,24));
-   const dw=W.find(w=>(w.go||w.pwhouse)&&w.x===s.door[0]&&w.y===s.door[1]);if(!dw)o.push('อาคารตัน: ไม่พบประตูของ '+s.n);
-   else if(!s.pwh){/* รอบ 291 (B291-06): บ้านในโลกใบเล็กเข้าออกด้วยตัวของมันเอง (hwDoor) ไม่มีจุดประตูทางออกในตาราง */const g=W.find(w=>w.go&&w.z===s.id&&/ทางออก/.test(w.n));if(!g)o.push('อาคารตัน: ไม่พบประตูทางออกของ '+s.n);else{if(!zoneAt(g.go.x,g.go.y)||solidAt(g.go.x,g.go.y))o.push('อาคารตัน: ทางออกของ '+s.n+' ลงบนผนังหรือนอกแผนที่')}}
+   const hit=inBox(s);if(hit)o.push('อาคารตัน: '+s.n+' ทับ '+String(hit.n).slice(0,24));
+   const dw=DK.get(s.door[0]+'|'+s.door[1]);if(!dw)o.push('อาคารตัน: ไม่พบประตูของ '+s.n);
+   else if(!s.pwh){/* รอบ 291 (B291-06): บ้านในโลกใบเล็กเข้าออกด้วยตัวของมันเอง (hwDoor) ไม่มีจุดประตูทางออกในตาราง */const g=EX.get(s.id);if(!g)o.push('อาคารตัน: ไม่พบประตูทางออกของ '+s.n);else{if(!zoneAt(g.go.x,g.go.y)||solidAt(g.go.x,g.go.y))o.push('อาคารตัน: ทางออกของ '+s.n+' ลงบนผนังหรือนอกแผนที่')}}
    const zc=zoneAt(s.x0,s.y0),ze=zoneAt(s.x1,s.y1);if(!zc||!ze||zc!==ze)o.push('อาคารตัน: '+s.n+' คร่อมหลายเขต');
-  });
+  })}
   if(SHOP15.length!==SHOPN||SHOP15.some(s=>!shopOK(s)))o.push('ร้านคุณูปการ: ตารางสินค้าไม่ครบ 39 รายการหรือไอเทมเสียหาย');
   if(r.buy!=null&&(typeof r.buy!=='object'||Array.isArray(r.buy)||!r.buy.c||typeof r.buy.c!=='object'))o.push('ร้านคุณูปการ: ข้อมูลจำนวนซื้อรายวันเสีย');
   if(inSolid())o.push('อาคารตัน: ผู้เล่นยืนอยู่ในตัวอาคาร');

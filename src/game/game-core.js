@@ -294,7 +294,7 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  {const pn=()=>performance.now(),WDT=window.__WDT={last:Date.now(),n:0,iv:0,restart:0,hold:0,i:-1,t0:0,done:0,C:[],did:0,all:0,ms:0,top:0,mx:0,sum:0};
   /* ทำตัวซ่อมในรายชื่อ F ต่อจากตัวที่ w.i จนถึงส่วน q ของรอบ (1 ขึ้นไปคือทำให้หมด) ตัวหนักที่เกินโควตาที่เหลือไปมาก เลื่อนไปทำคนเดียวครั้งหน้า ขยับไปตัวถัดไปก่อนเรียกเสมอ ตัวที่พังจึงไม่ขวางตัวอื่น คืนว่าครบหรือยัง */
   const part=(F,w,q,out)=>{for(const s=w.i;w.i<F.length;){const k=w.i,c=w.C[k]||.3,to=w.all*q-w.did;if(q<1&&(!(to>0)||k>s&&c>2*to))break;w.i++;w.did+=c;const a=pn();try{F[k](out)}catch(e){out.push(['hook','ตัวซ่อมย่อยพัง '+e.message])}w.C[k]=(c+pn()-a+.2)/2}return w.i>=F.length};
-  const cost=a=>{const d=pn()-a;WDT.sum+=d;if(d>WDT.mx)WDT.mx=d},list=()=>Array.isArray(window.__R5FXH)?window.__R5FXH:[];
+  const cost=a=>{const d=pn()-a;WDT.sum+=d;if(d>WDT.mx)WDT.mx=d;if(window.__JOB344)window.__JOB344.on('ตัวซ่อม',d)},list=()=>Array.isArray(window.__R5FXH)?window.__R5FXH:[];
   const tick=()=>{const n=Date.now(),p=pn();if(n-WDT.last>9000){WDT.hold=p+8000;WDT.i=-1;WDT.t0=p-3000}WDT.last=n;if(p<WDT.hold)return;
    if(WDT.i>=0){const out=[];if(WDT.part(list(),WDT,(p-WDT.t0)/2500,out)){WDT.i=-1;WDT.done=p}out.forEach(told);cost(p)}
    if(WDT.i>=0||p-WDT.t0<2900)return;
@@ -310,18 +310,21 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
  for(let k=0;k<12;k++)(window.__R5DGH=window.__R5DGH||[]).push(is=>{Z.forEach((z,i)=>{if(i%12!==k)return;const L=mapPlaces(z);if(L.some(w=>w.lm&&!(window.__MPLM&&window.__MPLM(w))))is.push('แผนที่: เมนู M ของ '+z.n+' มีจุดสังเกตที่ไม่ใช่สถานที่');if(!z.inn&&!z.cabin&&!L.length)is.push('แผนที่: เมนู M ของ '+z.n+' ไม่มีสถานที่ให้ล็อกเป้า')})});
  /* รอบ 277 (B277-05 B277-09): ตัวตรวจตอนเริ่มใช้เวลารวมราว 2.4 วินาทีบนเครื่องช้า เดิมทำรวดเดียวติดกับคำทัก หน้าเกมค้าง คำทักจึงถึงตัวอ่านหน้าจอช้า 2 ถึง 4 วินาที
     ตอนนี้ทำทีละชิ้น (ส่วนหลักก่อน แล้วตัวตรวจย่อย __R5DGH) ตรวจครบทุกชิ้นเหมือนเดิม
-    ทำเฉพาะตอนไม่มีข้อความรอพูดและผู้เล่นไม่ได้กดปุ่มใน 1.2 วินาทีล่าสุด (รอได้ไม่เกิน 40 วินาที) ทำครั้งละราว 0.05 วินาทีแล้วพักอย่างน้อย 4 เท่าของเวลาที่เพิ่งใช้
+    ทำเฉพาะตอนไม่มีข้อความรอพูดและผู้เล่นไม่ได้กดปุ่มมาสักพัก แล้วพักหลายเท่าของเวลาที่เพิ่งใช้
+    รอบ 344 (B344-01 ผู้บงการแจ้ง 26 ธ.ค. 2569 16:17 "พอข้อความมามันจะค้าง ขยับไม่ได้"): ตัวตรวจชุดนี้เริ่มพอดีตอนข้อความอ่านจบ บนเครื่องของผู้เล่นซึ่งช้ากว่าเครื่องทดสอบราว 5 ถึง 8 เท่า ชิ้นหนักค้างครั้งละ 0.4 ถึง 1.3 วินาที ติดกันราวครึ่งนาที
+    ตอนนี้ชิ้นหนักทุกชิ้นเบาลงที่ต้นเหตุ เริ่มหลังผู้เล่นไม่ได้กดปุ่ม 4 วินาที (รอได้ไม่เกิน 60 วินาที) ทำครั้งละราว 0.016 วินาที พัก 9 เท่าของเวลาที่เพิ่งใช้ และจดชิ้นที่นานที่สุดไว้ (mx mk) ให้ชุดทดสอบเทียบ
     ชิ้นไหนพบของผิดปกติ ตรวจชิ้นนั้นซ้ำหลัง 6 วินาที ฟ้องเฉพาะที่ผิดทั้งสองรอบ ระบบที่ยังเริ่มไม่เสร็จจึงไม่ถูกฟ้องผิด */
- setTimeout(()=>{const G=window.__R5DGH=window.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=[],i=-1,re=[],p1=null,todo=null;
-  const wait=()=>{try{return Date.now()-t0<40000&&(window.__SR.q().length>0||Date.now()-lastInputT<1200)}catch(e){return false}};
-  const one=k=>{const n=is.length;if(k<0){const hold=G.splice(0);try{selfCheck().forEach(x=>is.push(x))}finally{G.unshift(...hold)}}else try{G[k](is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}return is.length>n};
+ setTimeout(()=>{const G=window.__R5DGH=window.__R5DGH||[],t0=Date.now(),nk=x=>String(x).replace(/\d+/g,'#');let is=[],i=-1,re=[],p1=null,todo=null,mx=0,mk=0;const jb=(n,d)=>{const J=window.__JOB344;if(J)J.on(n,d)},WU=(window.__SCW||[]).slice(),wu=()=>{const b=performance.now();try{WU.shift()()}catch(e){rec('selfcheck: '+e.message)}const d=performance.now()-b;if(d>mx){mx=d;mk=-2}jb('ตัวตรวจตอนเริ่ม',d)};/* WU งานเตรียมของตัวตรวจ (ผลจำไว้ในระบบนั้นเอง) ทำก่อนทีละชิ้น */
+  const wait=()=>{try{return Date.now()-t0<60000&&(window.__SR.q().length>0||Date.now()-lastInputT<4000)}catch(e){return false}};window.__SCP=()=>({i,mx,wu:WU.length});/* ทำถึงชิ้นไหนแล้ว */
+  const one=k=>{const n=is.length,b=performance.now();if(k<0){const hold=G.splice(0);try{selfCheck().forEach(x=>is.push(x))}finally{G.unshift(...hold)}}else try{G[k](is)}catch(e){is.push('ตัวตรวจย่อยพัง '+e.message)}const d=performance.now()-b;if(d>mx){mx=d;mk=k}jb('ตัวตรวจตอนเริ่ม',d);return is.length>n};
   const step=()=>{try{if(wait()){setTimeout(step,150);return}
-    const a=performance.now(),rest=()=>setTimeout(step,Math.max(60,Math.min(2000,4*(performance.now()-a))));
-    if(!todo){do{if(one(i))re.push(i);i++}while(i<G.length&&performance.now()-a<50);
+    const a=performance.now(),rest=()=>setTimeout(step,Math.max(60,Math.min(4000,9*(performance.now()-a))));
+    if(WU.length){do{wu()}while(WU.length&&performance.now()-a<16);rest();return}
+    if(!todo){do{if(one(i))re.push(i);i++}while(i<G.length&&performance.now()-a<16);
       if(i<G.length){rest();return}
       if(re.length){p1=is.map(nk);is=[];todo=re.slice();setTimeout(step,6000);return}}
-    else{do{one(todo.shift())}while(todo.length&&performance.now()-a<50);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
-    window.__SC277={n:i,of:G.length,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())devNote('ตรวจตอนเริ่มเกม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด เรื่องแรก '+SELF[0])}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
+    else{do{one(todo.shift())}while(todo.length&&performance.now()-a<16);if(todo.length){rest();return}is=is.filter(x=>p1.includes(nk(x)))}
+    window.__SC277={n:i,of:G.length,mx:Math.round(mx),mk,ms:Date.now()-t0,re:re.length,bad:is.length,top:is.slice(0,3)};SELF=is;if(SELF.length&&isGM())devNote('ตรวจตอนเริ่มเกม พบข้อมูลเกมผิดปกติ '+SELF.length+' จุด เรื่องแรก '+SELF[0])}catch(e){rec('selfcheck: '+e.message)}};step()},1500);
  {let c=0;CHK.push(()=>window.__SC277||++c<=40?[]:['ตัวตรวจตอนเริ่ม: ทำไม่จบหลังตัวตรวจเบื้องหลังวนครบ 40 รอบ'])}/* นับรอบ ไม่นับเวลา หน้าเกมถูกพักจึงไม่ฟ้องเท็จ */
  window.__DIAG=()=>({errors:ER.slice(),nE,nF,self:selfCheck()});window.__WD=watchdog}
 
@@ -396,7 +399,7 @@ try{
  window.__BG=BG;const BGT=window.__BGT={t0:Date.now(),sweeps:0,sweepT:Date.now(),lastSweepMs:0,last:Date.now(),iv:0,restart:0,n:0};
  function bgRound(){const n9=Date.now();if(!BGT.go)BGT.go=n9;/* รอบ 291 (B291-01): ตัวตรวจเองไม่ได้เดินเกิน 5 วินาที แปลว่าทั้งหน้าเกมหยุดไป ไม่ใช่ระบบใดระบบหนึ่งเสีย รอให้ทุกระบบเดินก่อน 8 วินาที และไม่นับเวลาที่หยุดเป็นเวลาตรวจครบรอบ */if(n9-BGT.last>5000){BGT.wake=n9;BGT.sweepT=n9;BGT.wakeN=(BGT.wakeN||0)+1}if(n9-BGT.go<4500||n9-(BGT.wake||0)<8000){BGT.last=n9;return}/* รอบ 236: ช่วงรอ 4.5 วินาทีแรกก็ถือว่าตัวตรวจยังทำงานอยู่ เดิมจังหวะล่าสุดถูกจดไว้ตั้งแต่ตอนเริ่มโหลดเกม เครื่องที่โหลดเกมนานเกิน 10 วินาที (โทรศัพท์) จึงถูกฟ้องผิดว่า ตัวตรวจเบื้องหลังหยุดทำงานเกิน 15 วินาที ทุกครั้งที่เข้าเกม *//* รอให้ทุกระบบเริ่มเสร็จก่อน (ตัวซ่อมรอบแรก 3 วินาที) ไม่ฟ้องของที่กำลังสร้างตอนเข้าเกม */const bud=(window.__PERF&&window.__PERF.low)?4:8,t0=performance.now();let k=0;do{bgOne();k++}while(k<CHK.length&&performance.now()-t0<bud);BGT.last=Date.now();BGT.n+=k;
   try{const W=window.__WDT;if(W&&!document.hidden&&typeof W.start==='function'&&(Date.now()-W.last>15000||W.late(20)/* รอบ 331: ตัวจับเวลาเดินแต่ทำไม่ครบรอบ */)){W.start();W.restart++;bugLog('ตัวซ่อมอัตโนมัติ','หยุดทำงานเกิน 15 วินาที เริ่มใหม่แล้ว')}}catch(e){}}
- function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}
+ function bgOne(){if(!CHK.length)return;const L=CHK[ci%CHK.length];ci++;if(ci%CHK.length===0){BGT.sweeps++;BGT.lastSweepMs=Date.now()-BGT.sweepT;BGT.sweepT=Date.now()}BG.rounds++;let o=[];const b9=performance.now();try{o=L()}catch(e){o=['ตัวตรวจ '+(ci-1)%CHK.length+' พัง: '+e.message]}if(window.__JOB344)window.__JOB344.on('ตัวตรวจเบื้องหลัง',performance.now()-b9);
   const fresh=[],sw=BGT.sweeps;o.forEach(m0=>{const m=String(m0).replace(/\d[\d,.]*/g,'#');if(!BG.issues[m]){BG.issues[m]={n:0,t:Date.now(),x:String(m0)};fresh.push(String(m0))}const q9=BG.issues[m];if(q9.s!==sw){q9.k=q9.s===sw-1?(q9.k||1)+1:1;q9.s=sw}/* รอบ 291: เห็นติดกันกี่รอบตรวจแล้ว */BG.issues[m].n++;BG.issues[m].last=Date.now();BG.issues[m].x=String(m0)});
   if(fresh.length){try{(window.__ERRS=window.__ERRS||[]).push(new Date().toTimeString().slice(0,8)+' ตรวจเบื้องหลัง: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1):''));console.error('BG',fresh.slice(0,3).join(' | '))}catch(e){}
    const now=Date.now();if(!BG.said||now-BG.said>600000){BG.said=now;(isGM()&&devNote('ตรวจเบื้องหลังในเครื่องนี้: '+fresh[0]+(fresh.length>1?' และอีก '+(fresh.length-1)+' เรื่อง':'')))}}}

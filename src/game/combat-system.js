@@ -1681,7 +1681,7 @@ try{(()=>{
         ยังเหลือ: คนที่แก้ขั้นในเซฟตัวเอง (saves/uid/st เขียนเองได้) อ้างขั้นสูงได้ทั้งในการตีและตำแหน่ง ต้องปิดที่กฎฐานข้อมูล (กลุ่ม 3) ฝั่งเครื่องทำได้แค่นี้
    ไม่แก้กฎฐานข้อมูล ไม่เพิ่มช่องใหม่ในการตี (กฎ pvp ห้ามช่องอื่น) ข้อความตอบผู้ตีใช้ช่อง k:1 x เดิม เกมรุ่นเก่าที่ได้รับไม่ทำอะไร */
 try{(()=>{
- const X=window.__PV184={n:0,err:0,last:'',drop:{p:0,u:0,v:0,g:0},capN:{d:0,pw:0,P:0,p:0,f:0,s:0,lv:0},rep:0,qs:0,trip:0,tripT:0,tripMsg:'',ev:[],B:{p:{},u:{},v:{}},G:{tk:1000,t:0},GU:{tk:1000,t:0},RT:{},QT:{},sig:'',c:{},MG:1.25,self:null,W:[]};
+ const X=window.__PV184={n:0,err:0,last:'',drop:{p:0,u:0,v:0,g:0},capN:{d:0,pw:0,P:0,p:0,f:0,s:0,lv:0},rep:0,qs:0,trip:0,tripT:0,tripMsg:'',ev:[],B:{p:{},u:{},v:{}},G:{tk:1000,t:0},GU:{tk:1000,t:0},RT:{},QT:{},sig:'',c:{},bt:{},MG:1.25,self:null,W:[]};
  const er=(w,e)=>{X.err++;X.last=w+': '+String(e&&(e.message||e)).slice(0,90);try{bugLog('รอบ 184',X.last)}catch(x){}};
  const F=v=>Math.round(+v||0).toLocaleString('en-US');
  /* ---------- ตัวคิดค่าสูงสุดที่เป็นไปได้ตามสูตรเกม (ทุกขั้น เก็บผลไว้ คิดใหม่เมื่อตารางไอเทม วิชา หรือขั้นเปลี่ยน) ---------- */
@@ -1697,11 +1697,14 @@ try{(()=>{
  const PK={arm:['def'],head:['def'],feet:['def'],belt:['def'],wrist:['atk'],ring:['atk'],neck:['atk','def'],wpn:['atk']};/* ค่าของชุดร้านหยกแต่ละช่อง (PSL) */
  const prmM=()=>{try{const T=window.__PRM126&&window.__PRM126.PTR;let m=0;(Array.isArray(T)?T:[]).forEach(x=>{if(x&&+x.m>m)m=+x.m});return m>0?m:3.5}catch(e){return 3.5}};
  const isPrm=id=>{try{const P=window.__PRM126;return !!(I[id]&&I[id].prm)||!!(P&&typeof P.isP==='function'&&P.isP(id))}catch(e){return !!(I[id]&&I[id].prm)}};
- const best=(st,sl,k)=>{let v=0,b=0;Object.keys(I).forEach(id=>{const d=I[id];if(!d||typeof d!=='object'||!okSl(d,sl)||isPrm(id))return;const L=+LV[id]||0;if(L>st)return;const base=+d[k]||0;if(!(base>0))return;
-   let f=full(base,k,Math.max(0,Math.min(4,Math.floor(L/10))));if(sl==='wpn'&&k==='atk'){try{const h=+hvMulOf(id);if(h>1)f*=h}catch(e){}}if(f>v)v=f;if(base>b)b=base});
+ /* รอบ 344 (B344-01): ของแรงสุดของแต่ละช่องทุกขั้น ไล่ของทั้งเกมรอบเดียวแล้วจำเป็นตารางตามขั้น (ล้างพร้อมตารางเพดาน X.c) เดิมไล่ของ 1,200 ชิ้นใหม่ทุกช่องทุกขั้น ตัวตรวจตอนเริ่มจึงทำหน้าเกมค้าง 0.1 วินาทีบนเครื่องเร็ว เกือบ 1 วินาทีบนเครื่องของผู้เล่น */
+ const up9=(A,i,x)=>{if(x>A[i])A[i]=x},run9=A=>{for(let i=1;i<A.length;i++)if(A[i-1]>A[i])A[i]=A[i-1];return A};
+ const bt9=(sl,k)=>{const q=sl+'|'+k;if(X.bt[q])return X.bt[q];const v=new Array(R.length).fill(0),b=new Array(R.length).fill(0);Object.keys(I).forEach(id=>{const d=I[id];if(!d||typeof d!=='object'||!okSl(d,sl)||isPrm(id))return;const L=+LV[id]||0,i=Math.max(0,Math.ceil(L));if(i>=R.length)return;const base=+d[k]||0;if(!(base>0))return;
+   let f=full(base,k,Math.max(0,Math.min(4,Math.floor(L/10))));if(sl==='wpn'&&k==='atk'){try{const h=+hvMulOf(id);if(h>1)f*=h}catch(e){}}up9(v,i,f);up9(b,i,base)});return X.bt[q]={v:run9(v),b:run9(b)}};
+ const best=(st,sl,k)=>{const T=bt9(sl,k),b=T.b[st];let v=T.v[st];
   if(b>0&&(PK[sl]||[]).includes(k)){const pv=full(Math.round(b*prmM()),k,tierOf(st));if(pv>v)v=pv}return v};
- const soulMx=(st,k)=>{let m=0;for(let s=0;s<=st;s++){try{const r=slRng(s,6),v=+(r&&r[k]&&r[k][1])||0;if(v>m)m=v}catch(e){}}return m};
- const foodMx=k=>{let m=0;Object.keys(I).forEach(id=>{const d=I[id],v=d&&d.fx&&+d.fx[k];if(v>m)m=v});return m};
+ const soulMx=(st,k)=>{const q='s|'+k;if(!X.bt[q])X.bt[q]=run9(R.map((_,s)=>{try{const r=slRng(s,6);return Math.max(0,+(r&&r[k]&&r[k][1])||0)}catch(e){return 0}}));return X.bt[q][st]};
+ const foodMx=k=>{const q='f|'+k;if(X.bt[q]!==undefined)return X.bt[q];let m=0;Object.keys(I).forEach(id=>{const d=I[id],v=d&&d.fx&&+d.fx[k];if(v>m)m=v});return X.bt[q]=m};
  const ACS=()=>(Array.isArray(ACSK)?ACSK:[]);
  const pal=(st,r)=>st>=40?1+r*9:1;/* palB ตำหนักเทพ 9 หลัง ขั้น 40 ขึ้นไป */
  /* ตัวคูณสูงสุดของ sectB ทุกชั้นที่ห่อไว้ (ค่าคัดลอกจากโค้ดเดิม เลขบรรทัดดูบันทึกรอบ 184) */
@@ -1716,7 +1719,7 @@ try{(()=>{
  const DBF=[3,10,25,50,90];
  const skAll=()=>{let m=0,ma=0;const by={};Object.keys(SK).forEach(id=>{const k=SK[id];if(!k||k.sp||k.passive||k.buff||k.heal)return;const v=(+k.m||1)*(+k.multi||1);if(v>ma)ma=v;const lv=SKT[id]?(+SKT[id].lv||0):0;by[id]=[lv,v]});return{ma,by}};
  const sigOf=()=>R.length+'|'+Object.keys(I).length+'|'+Object.keys(SK).length+'|'+prmM()+'|'+SWM()+'|'+SWX();/* รอบ 195: ตัวคูณสงครามสำนักเปลี่ยน = คิดเพดานใหม่ */
- let sigT=0;const fresh=()=>{const n=Date.now();if(n-sigT<5000&&X.sig)return;sigT=n;const s=sigOf();if(s!==X.sig){X.sig=s;X.c={};X.skA=null}};
+ let sigT=0;const fresh=()=>{const n=Date.now();if(n-sigT<5000&&X.sig)return;sigT=n;const s=sigOf();if(s!==X.sig){X.sig=s;X.c={};X.bt={};X.skA=null}};
  const skInfo=()=>{if(!X.skA)X.skA=skAll();return X.skA};
  const calc=st=>{st=cl(st);fresh();const c=X.c[st];if(c)return c;const r=R[st];
   const sa=soulMx(st,'a'),sd=soulMx(st,'d'),sh=soulMx(st,'h'),u=DBF[tierOf(st)],pg=pgOf(st);

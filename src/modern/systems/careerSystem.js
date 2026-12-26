@@ -128,13 +128,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const GONE={cafe:'ลูกค้ารอนานเกินไป ออกไปแล้ว',hot:'ลูกค้ารอนานเกินไป ออกไปแล้ว',gate:'รถรอนานเกินไป ถอยออกไปแล้ว',vend:'ลูกค้ารอนานเกินไป เดินไปแล้ว'};
  const MISS3={cafe:'พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ',hot:'พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ',gate:'พลาดครบ 3 ครั้ง หัวหน้าให้พักกะ',vend:'ลูกค้าไปแล้ว 3 คน เก็บแผงแล้ว'};
  /* ---------- จุดของงานเดินสาย ---------- */
- const okSpot=(W0,l,t)=>{if(!(l>=0&&t>=0&&l<W0.N&&t<W0.N)||!W0.WK[W0.tileL(l,t)])return false;const x=W0.X0+l,y=W0.Y0+t;return !W.some(w=>w&&w.npc&&w.z===W0.ZID&&Math.hypot(w.x-x,w.y-y)<GAP)};
+ /* รอบ 344 (B344-01): NP = จุดที่กด Enter ได้ของหมู่บ้านนี้ ไล่จุดทั้งโลก (ราว 4,200 จุด) ครั้งเดียวต่อการเรียก cands เดิมไล่ใหม่ทุกช่องที่ถาม หน้าเกมค้าง 0.14 วินาทีบนเครื่องเร็ว เกิน 1 วินาทีบนเครื่องของผู้เล่น */
+ const okSpot=(W0,l,t,NP)=>{if(!(l>=0&&t>=0&&l<W0.N&&t<W0.N)||!W0.WK[W0.tileL(l,t)])return false;const x=W0.X0+l,y=W0.Y0+t;return !NP.some(w=>Math.hypot(w.x-x,w.y-y)<GAP)};
  const CHKP=W0=>{const o=[];W0.SOI.forEach((s,i)=>{o.push([288,s+9,'ปากซอยรื่นรมย์ '+(i+1)],[150,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันตก'],[450,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันออก'])});o.push([470,95,'ลานหน้าคอนโด']);return o};
- const cands=j=>{const o=[];try{const W0=Wd();if(!W0)return o;const P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
-   if(j.src==='gate'){const H=HS();if(!H||!H.H)return o;H.H.list.forEach(h=>{const gx=h.gate[0],gy=h.gate[1]+(h.side==='เหนือ'?1:-1);if(okSpot(W0,gx,gy))P(gx,gy,H.label(h.k)+' ซอยรื่นรมย์ '+h.soi+' ฝั่ง'+h.side)})}
-   else if(j.src==='chk')CHKP(W0).forEach(c=>{if(okSpot(W0,c[0],c[1]))P(c[0],c[1],c[2])});
-   else if(j.src==='tree')W0.TREES.forEach((p,i)=>{const q=[[p[0]-1,p[1]],[p[0]+2,p[1]],[p[0],p[1]-1],[p[0],p[1]+2],[p[0]-1,p[1]+1],[p[0]+2,p[1]+1],[p[0]+1,p[1]-1],[p[0]+1,p[1]+2]].find(a=>W0.inR(a[0],a[1],W0.PARK.in)&&okSpot(W0,a[0],a[1]));if(q)P(q[0],q[1],'ต้นไม้ใหญ่ต้นที่ '+(i+1))});
-   else if(j.src==='leaf')W0.PATHS.forEach(a=>{const hz=(a[2]-a[0])>=(a[3]-a[1]),m=hz?Math.floor((a[1]+a[3])/2):Math.floor((a[0]+a[2])/2);for(let v=(hz?a[0]:a[1])+7;v<=(hz?a[2]:a[3])-3;v+=14){const l=hz?v:m,t=hz?m:v;if(W0.tileL(l,t)===W0.T.PATH&&W0.inR(l,t,W0.PARK.in)&&okSpot(W0,l,t))P(l,t,'')}});
+ const cands=j=>{const o=[];try{const W0=Wd();if(!W0)return o;const NP=W.filter(w=>w&&w.npc&&w.z===W0.ZID),P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
+   if(j.src==='gate'){const H=HS();if(!H||!H.H)return o;H.H.list.forEach(h=>{const gx=h.gate[0],gy=h.gate[1]+(h.side==='เหนือ'?1:-1);if(okSpot(W0,gx,gy,NP))P(gx,gy,H.label(h.k)+' ซอยรื่นรมย์ '+h.soi+' ฝั่ง'+h.side)})}
+   else if(j.src==='chk')CHKP(W0).forEach(c=>{if(okSpot(W0,c[0],c[1],NP))P(c[0],c[1],c[2])});
+   else if(j.src==='tree')W0.TREES.forEach((p,i)=>{const q=[[p[0]-1,p[1]],[p[0]+2,p[1]],[p[0],p[1]-1],[p[0],p[1]+2],[p[0]-1,p[1]+1],[p[0]+2,p[1]+1],[p[0]+1,p[1]-1],[p[0]+1,p[1]+2]].find(a=>W0.inR(a[0],a[1],W0.PARK.in)&&okSpot(W0,a[0],a[1],NP));if(q)P(q[0],q[1],'ต้นไม้ใหญ่ต้นที่ '+(i+1))});
+   else if(j.src==='leaf')W0.PATHS.forEach(a=>{const hz=(a[2]-a[0])>=(a[3]-a[1]),m=hz?Math.floor((a[1]+a[3])/2):Math.floor((a[0]+a[2])/2);for(let v=(hz?a[0]:a[1])+7;v<=(hz?a[2]:a[3])-3;v+=14){const l=hz?v:m,t=hz?m:v;if(W0.tileL(l,t)===W0.T.PATH&&W0.inR(l,t,W0.PARK.in)&&okSpot(W0,l,t,NP))P(l,t,'')}});
    else if(j.src==='sec')(j.sec||[]).forEach(ty=>{const p=ptOf(ty);if(p)o.push({x:p.x,y:p.y,lab:lab(p.n),ty,w:p})});
   }catch(e){bad('หาจุดงาน',e)}return o};
  /* เลือกจุดของรอบ: สุ่มจุดตั้งต้น แล้วเอาจุดที่ใกล้จุดตั้งต้นที่สุดจนครบ (สายงานอยู่ในละแวกเดียวกัน ไม่ต้องเดินข้ามหมู่บ้านทุกจุด) จุดในรอบห่างกันอย่างน้อย gap ก้าว / rand = สุ่มทั้งรายการ */

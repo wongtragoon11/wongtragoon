@@ -24,7 +24,8 @@ window.__BT341=(()=>{const W=window,B={on:0,in:0,n:0,mx:0,ms:0,wt:0,q:[],ev:[],d
  const back=()=>{for(const k in NM)if(W[NM[k]]===P[k])W[NM[k]]=N[k];if(ET.addEventListener===P.ae)ET.addEventListener=N.ae;if(ET.removeEventListener===P.re)ET.removeEventListener=N.re};
  const KEYS=['keydown','keyup','keypress','click','dblclick','contextmenu','mousedown','mouseup','pointerdown','pointerup','touchstart','touchend','input','change','submit'],eat=e=>{if(!B.on)return;B.dr++;e.stopImmediatePropagation();if(e.cancelable&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!/^(F\d+|Tab)$/.test(e.key||''))e.preventDefault()};
  B.post=f=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.onmessage=null;f()};c.port2.postMessage(0)};
- const flush=()=>{const x=B.q.shift();if(!x)return back();N.st.call(W,flush,0);x[1]()};
+ /* รอบ 344 (B344-04): ทำงานที่พักไว้ต่อกันครั้งละไม่เกิน 40 มิลลิวินาที เดิมทำทีละงานผ่านตัวจับเวลา บนเครื่องช้างานของตัวจับเวลาอื่นแทรกทุกช่อง กว่าจะครบใช้ 7 วินาที ระบบของโลกปัจจุบันจึงเริ่มช้า งานที่พังโยนข้อผิดพลาดตามเดิมแต่ไม่ขวางงานถัดไป */
+ const flush=()=>{const t=performance.now();while(B.q.length){const x=B.q.shift();try{x[1]()}catch(e){N.st.call(W,()=>{throw e},0)}if(B.q.length&&performance.now()-t>=40)return B.post(flush)}back()};
  const fin=()=>{if(!B.on)return;B.on=0;B.in=0;B.end=Date.now();N.ci.call(W,B.wd);B.wt=Math.round(performance.now()-B.t0);KEYS.forEach(k=>N.re.call(W,k,eat,true));
   const E9=B.ev;B.ev=[];E9.forEach(x=>{try{N.ae.call(x[0],x[1],x[2],x[3])}catch(e){B.err=String(e&&e.message||e)}});
   B.w.splice(0).forEach(f=>f());N.st.call(W,flush,0)};
@@ -51,5 +52,22 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=window.__
  const H='รอบ 341: เข้าเกมแล้วหน้าเว็บไม่ค้าง',NL=['เข้าเกมแล้วหน้าเว็บไม่หยุดตอบสนองนานเหมือนเดิม เดิมเกมเตรียมทุกอย่างรวดเดียว โทรศัพท์จึงนิ่งไปพักหนึ่ง','ตอนนี้เกมเตรียมทีละส่วน และเดินได้ทันทีที่เข้าเกม','แก้อาการสะดุดตอนผู้คนในเมืองออกเดินทาง'],
   open=()=>{const f=(window.__GOPEN||{}).r328;if(f)f()},has=()=>NEWS.some(n=>n&&n.gd==='r341'),put=()=>{newsFix();if(!has()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r341',h:H,b:NL.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r341=open};put();
  grd({id:'bt_news',n:N,chk:()=>has()&&window.__GOPEN&&window.__GOPEN.r341===open?'':'ข่าวหรือคู่มือหาย',fix:put});
+ const H4='รอบ 344: ข้อความขึ้นแล้วเกมไม่ค้าง',NL4=['หลังน้องสาวต้อนรับและเกมเริ่มอ่านข้อความ เดินได้ตลอด เดิมเกมค้างเป็นช่วงๆ ราวครึ่งนาที','เกมยังตรวจความเรียบร้อยของทุกระบบเหมือนเดิม แต่ทำทีละนิดตอนที่คุณไม่ได้กดปุ่ม'],
+  has4=()=>NEWS.some(n=>n&&n.gd==='r344'),put4=()=>{newsFix();if(!has4()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-26',c:[C_SYS],gd:'r344',h:H4,b:NL4.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r344=open};put4();
+ grd({id:'bt_news344',n:N,chk:()=>has4()&&window.__GOPEN&&window.__GOPEN.r344===open?'':'ข่าวหรือคู่มือของรอบ 344 หาย',fix:put4});
+ /* รอบ 344 (B344-03): ตัวจับหน้าเกมค้างช่วง 90 วินาทีแรกหลังเข้าเกม ทำงานเงียบ ผู้เล่นไม่ได้ยินอะไร ค้างเกิน 1 วินาทีเมื่อไรจดครั้งที่นานที่สุดลงบันทึกครั้งเดียว ไปกับรายงานรายเครื่องที่มีอยู่แล้ว
+    บอกช่วงไหน นานเท่าไร (เป็นคำ เพราะเซิร์ฟเวอร์รวมเรื่องที่ต่างกันแค่ตัวเลขเป็นเรื่องเดียว) และงานไหน เครื่องทดสอบมองไม่เห็นความช้าของเครื่องจริง จึงต้องให้เครื่องจริงบอกเอง
+    J = งานเบื้องหลังก้อนล่าสุดที่เกิน 0.2 วินาที (ตัวตรวจตอนเริ่ม ตัวซ่อม ตัวตรวจ บอกเอง)  LA = ชื่อฟังก์ชันจากเบราว์เซอร์ที่บอกได้  หน้าเกมถูกซ่อนหรือเครื่องหลับไม่นับ */
+ const J=window.__JOB344={n:'',t:-1e9,d:0,on:(n,d)=>{if(d>200){J.n=n;J.t=performance.now();J.d=d}}},FZ=window.__FZ344={t0:Date.now(),at:Date.now(),l:0,iv:0,n:0,mx:0,w:'',job:'',done:0,la:null,dur:90000};
+ const ph=()=>{const w=HOOK.WEL,n=Date.now();return !w||!w.st||n<w.till?'ก่อนเสียงต้อนรับจบ':n-w.till<20000?'ตอนอ่านข้อความ':'หลังอ่านข้อความ'},
+  lng=d=>d<2000?'หนึ่งวินาที':d<4000?'สองวินาที':d<8000?'สี่วินาที':'แปดวินาทีขึ้นไป',
+  fzT=()=>{const n=performance.now(),l=FZ.l;FZ.at=Date.now();FZ.l=document.hidden?0:n;
+   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:''}}}
+   if(FZ.at-FZ.t0>=FZ.dur)fzEnd()},
+  fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const a=FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
+  fzGo=()=>{clearInterval(FZ.iv);FZ.l=0;FZ.at=Date.now();FZ.iv=setInterval(fzT,250)};
+ FZ.go=fzGo;FZ.end=fzEnd;fzGo();document.addEventListener('visibilitychange',()=>{FZ.l=0});
+ try{if((PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame')){FZ.po=new PerformanceObserver(L=>{try{L.getEntries().forEach(e=>{if(e.duration<1000||FZ.la&&FZ.la.d>=e.duration)return;const s=(e.scripts||[]).slice().sort((a,b)=>b.duration-a.duration)[0];FZ.la={d:e.duration,n:s?String(s.sourceFunctionName||s.invoker||'').replace(/[^A-Za-z_.]/g,'').slice(0,24):''}})}catch(x){}});FZ.po.observe({type:'long-animation-frame'})}}catch(e){}
+ grd({id:'fz_run',n:N,chk:()=>FZ.done||document.hidden||Date.now()-FZ.at<20000?'':'ตัวจับหน้าเกมค้างไม่เดิน',fix:fzGo});
 })()}catch(e){console.error('BS341',e);try{bugLog('รอบ 341','ตัวกันของการเริ่มเกมไม่สำเร็จ '+(e&&e.message))}catch(x){}}
 //#endregion [game 003160]

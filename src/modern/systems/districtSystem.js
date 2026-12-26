@@ -536,9 +536,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(cv.miss)o.push('ช่องที่เดินได้ไม่มีที่อยู่หรือพื้น '+cv.miss+' ช่อง');if(cv.bmiss)o.push('สิ่งกีดขวางไม่มีสิ่งที่ชนหรือประโยคชน '+cv.bmiss+' จุด');
    z.PT.forEach(w=>{if(!walkAt(w.x,w.y))o.push('จุดไม่อยู่บนช่องที่เดินได้ '+w.n);if(MW.txtBad(w.n))o.push('ชื่อจุดเสีย '+w.n)});
    if(z.out&&(z.NW<500||z.NH<500))o.push('แผนที่ภายนอกเล็กกว่า 500 ช่อง');if(z.X0<0||z.Y0<0)o.push('พิกัดติดลบ');if(z.X0+z.NW>1e6||z.Y0+z.NH>1e6)o.push('พิกัดเกินช่วงของเซฟ')}catch(e){o.push('ตัวตรวจผังพัง '+e.message)}CK[z.id]=o;return o};
+ /* รอบ 344 (B344-01): ตัวตรวจตอนเริ่มตรวจผังทีละเขตก่อน (ผลจำใน CK อยู่แล้ว) เดิมข้อทดสอบตัวเองตรวจทุกเขตรวดเดียว */
+ (window.__SCW=window.__SCW||[]).push(...ZS.map(z=>()=>check(z)));
  const overlap=()=>{const o=[];ZS.forEach(z=>{const r=ZO[z.id].r;Z.forEach(q=>{if(!q||q.id===z.id||!Array.isArray(q.r))return;if(!(q.r[2]<r[0]||q.r[0]>r[2]||q.r[3]<r[1]||q.r[1]>r[3]))o.push(z.id+' ทับ '+q.id)})});return o};
  /* จุดที่กด Enter ได้ของไฟล์นี้ห่างจากจุดที่กด Enter ได้ทุกจุดในเขตเดียวกันไม่ต่ำกว่า 3.2 ก้าว (รวมจุดเดิมของ mw1) และจุดบันไดบนทางเท้าของ mw1 อยู่บนทางเท้าจริง */
- const gapBad=()=>{const o=[];PTL.filter(w=>w.npc).forEach(a=>{W.forEach(b=>{if(!b||b===a||!b.npc||b.z!==a.z||!Number.isFinite(b.x)||!Number.isFinite(b.y))return;if(Math.hypot(a.x-b.x,a.y-b.y)<3.2)o.push(a.n.slice(0,30)+' ชิด '+String(b.n).slice(0,30))})});
+ const gapBad=()=>{const o=[];const BZ={};W.forEach(b=>{if(b&&b.npc&&Number.isFinite(b.x)&&Number.isFinite(b.y))(BZ[b.z]=BZ[b.z]||[]).push(b)});/* รอบ 344: แยกจุดตามเขตรอบเดียว เดิมไล่จุดทั้งโลกใหม่ทุกจุดของย่าน */PTL.filter(w=>w.npc).forEach(a=>{(BZ[a.z]||[]).forEach(b=>{if(b===a)return;if(Math.hypot(a.x-b.x,a.y-b.y)<3.2)o.push(a.n.slice(0,30)+' ชิด '+String(b.n).slice(0,30))})});
   SPT.forEach(w=>{if(W1.tileL(w.x-W1.X0,w.y-W1.Y0)!==T.SIDE)o.push('จุดบันไดไม่อยู่บนทางเท้า '+w.n.slice(0,40))});return o};
  const sumNow=z=>(fnv(z.G)^Math.imul(fnv(z.A),31))>>>0;
  /* ฟังก์ชันต้นฉบับของระบบแผนที่ส่งต่อมาที่ไฟล์นี้: พื้นและที่อยู่ตรวจได้เสมอ การชนตรวจเมื่ออยู่ในโลกปัจจุบัน (นอกโลกปัจจุบันฟังก์ชันต้นฉบับตอบเรื่องรถที่จอดแทน) */

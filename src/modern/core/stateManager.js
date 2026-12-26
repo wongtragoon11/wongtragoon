@@ -137,7 +137,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ข้อทดสอบตัวเอง: ไม่แตะเซฟจริง ใช้ก้อนข้อมูลจำลอง */
  ST.selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};const BADV=[NaN,-1,1.5,1e99,'x',null,undefined,[],{},true,Infinity,-Infinity];
   const def=()=>{const o={};KS.forEach(k=>{o[k]=SCH[k].d()});return o};T(auditO(def(),false)===0,'ค่าเริ่มต้นไม่ผ่านตัวตรวจ');
-  KS.forEach(k=>BADV.forEach((v,j)=>{if(okv(k,v))return;/* รอบ 207: ค่าที่ถูกสำหรับช่องนั้น (กระเป๋าว่าง {}) ไม่นับเป็นค่าเสีย */const o=def();o[k]=v;const f=auditO(o,false);auditO(o,true);T(f>=1&&okv(k,o[k])&&auditO(o,false)===0,'ตัวซ่อม '+k+' กับค่าเสียแบบที่ '+j)}));
+  /* รอบ 344 (B344-01): ใส่ค่าเสียแบบเดียวกันลงทุกช่องพร้อมกันแล้วตรวจทีละช่อง ครบทุกช่องคูณทุกแบบเหมือนเดิม เดิมสร้างก้อนใหม่และตรวจทั้งก้อนสามรอบต่อหนึ่งช่องหนึ่งแบบ (ราว 5 ล้านครั้ง) */
+  BADV.forEach((v,j)=>{const o=def(),B=KS.filter(k=>!okv(k,v));/* รอบ 207: ค่าที่ถูกสำหรับช่องนั้น (กระเป๋าว่าง {}) ไม่นับเป็นค่าเสีย */B.forEach(k=>{o[k]=v});const f=auditO(o,false);auditO(o,true);const L=auditO(o,false);T(f>=B.length&&L===0,'ตัวตรวจนับค่าเสียแบบที่ '+j+' ได้ '+f+' จาก '+B.length+' ซ่อมแล้วเหลือ '+L);B.forEach(k=>T(okv(k,o[k]),'ตัวซ่อม '+k+' กับค่าเสียแบบที่ '+j))});
+  /* ช่องเดียวเสีย ช่องอื่นดี: ชนิดละช่อง และสองช่องเวลาที่เทียบกันเอง */
+  ['first','last'].concat(['int','bag','time'].map(t=>KS.find(k=>SCH[k].t===t))).filter((k,i,A)=>k&&SCH[k]&&A.indexOf(k)===i).forEach(k=>BADV.forEach((v,j)=>{if(okv(k,v))return;const o=def();o[k]=v;const f=auditO(o,false);auditO(o,true);T(f>=1&&okv(k,o[k])&&auditO(o,false)===0,'ตัวซ่อม '+k+' ช่องเดียว กับค่าเสียแบบที่ '+j)}));
   {const o=def();o.zz={a:1};o.extra=5;auditO(o,true);T(o.extra===5&&o.zz&&o.zz.a===1,'ตัวซ่อมลบช่องที่ไม่รู้จัก')}
   {const o=def();o.first=o.last+5000;T(auditO(o,false)===1,'เวลามาครั้งแรกหลังเวลาล่าสุดไม่ถูกฟ้อง');auditO(o,true);T(o.first<=o.last,'ตัวซ่อมเวลามาครั้งแรกไม่ทำงาน')}
   T(okv('steps',0)&&!okv('steps',-1)&&!okv('steps',2.5)&&!okv('visits',1e7)&&!okv('nope',1),'ตัวตรวจค่าทีละช่องผิด');

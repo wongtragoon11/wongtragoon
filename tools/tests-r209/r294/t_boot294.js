@@ -3,7 +3,7 @@
 // ทำไมต้องมี: ตัวกันใหม่ของร้านหยกฟ้องว่าลูปหยุดเดินบนเครื่องผู้เล่นจริง 11 เครื่องทันทีที่ขึ้นเว็บ (25 ธ.ค. 2569 01:56) ทั้งที่ลูปไม่ได้หยุด
 // ชุดทดสอบเดิมล้างตัวนับของตัวกันก่อนแกล้งทำพัง จึงไม่มีข้อไหนดูว่าตอนเปิดเกมปกติมีตัวกันฟ้องหรือเปล่า ชุดนี้ดูทุกตัวของทุกระบบ ไม่ใช่เฉพาะร้านหยก
 // เครื่อง ก คอมพิวเตอร์ความเร็วปกติ   เครื่อง ข โทรศัพท์ หน่วงหน่วยประมวลผล 4 เท่า (เครื่องจริงช้ากว่าเครื่องทดสอบ ลำดับของตัวจับเวลาตอนเปิดเกมจึงต่างกัน)
-// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 17 ไม่ผ่าน 0    ราว 1 นาที
+// ใช้: node --no-warnings tools/tests-r209/r294/t_boot294.js index.html    ต้องขึ้นว่า ผ่าน 24 ไม่ผ่าน 0    ราว 2 นาที
 // ข้อ ง1 ถึง ง4 เพิ่มรอบ 328 (B328-01 เข้าเกมแล้วขยับไม่ได้นาน): นับจำนวนครั้ง ไม่จับเวลา ผลจึงไม่ขึ้นกับความเร็วเครื่อง เกมรุ่นก่อนแก้ตกข้อ ง1 ด้วยเลขราว 7,000 ครั้ง
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib');
@@ -33,6 +33,9 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
     // เครื่อง ข ถูกหน่วง 4 เท่า ตัวตรวจที่วัดว่าระบบอื่นทำงานทันเวลาหรือไม่ฟ้องได้จริง จึงพิมพ์ไว้ให้เห็นแต่ไม่ใช้ตัดสิน เครื่อง ก ความเร็วปกติต้องว่างทุกข้อ
     const ck = k === 'ข' ? [] : r.ck; if (k === 'ข' && r.ck.length) console.log('วัดได้ เครื่อง ข ตัวตรวจเบื้องหลังตอนเครื่องช้า ' + JSON.stringify(r.ck.slice(0, 4)));
     T(k + '4 ตัวตรวจเบื้องหลังและตัวตรวจตอนเริ่มว่าง เกมอยู่ในโหมดเล่น', ck.length === 0 && r.dg.filter(x => !ROAM.test(x)).length === 0 && r.mode === 'play', { ck: r.ck.slice(0, 6), dg: r.dg.slice(0, 6), mode: r.mode });
+    // รอบ 344 (B344-04): ข้อความเข้าเกมต้องรอน้องสาวพูดจบทั้งเครื่องเร็วและเครื่องช้า เวลารอนับจากตอนที่เกมเริ่มครบ
+    const gr = await C.ev("(()=>{const w=HOOK.WEL,m=window.__SAYS.find(x=>/^(ข้อความประจำวัน|ไม่มีประกาศใหม่|ของใหม่ในเกม)/.test(x[1]));return {st:w.st,gap:m?m[0]-w.till:null,wait:w.at-window.__BT341.end}})()"); console.log('วัดได้ เครื่อง ' + k + ' คำต้อนรับกับข้อความแรก ' + JSON.stringify(gr));
+    T(k + '5 ข้อความเข้าเกมมาหลังน้องสาวพูดจบ ไม่พูดทับกัน', gr.gap !== null && (gr.st !== 1 || gr.gap >= -50), gr);
   }
   // ค1 รอบ 320 (B320-08): ข่าวเก่าลงทีหลังแล้วลำดับสลับ ตัวกันต้องเรียงเองเงียบๆ ไม่ฟ้องและไม่นับเป็นการซ่อม แต่ถ้าแย่งกันเรียงไม่จบต้องฟ้อง
   const n5 = await A.ev(`(()=>{const M=window.__MW,r=M.G.find(x=>x.id==='rc_news'),a=NEWS.find(n=>n&&n.gd==='r223'),b=NEWS.find(n=>n&&/^r222/.test(String(n.gd||''))),f0=M.fix,q0=r.nq|0,mix=()=>{b.id=a.id+50;r.bad=Date.now()-1e5;return !r.ok()},hit=()=>M.run('chk').some(x=>x.id==='rc_news'),o={};o.a=mix();o.b=hit();o.c=!!r.ok();o.d=M.fix-f0;o.e=(r.nq|0)-q0;r.nq=99;o.f=mix();o.g=hit();r.nq=q0;r.fix();o.h=hit();return o})()`);
@@ -73,5 +76,22 @@ const READ = `(()=>{const G=window.__GDL278||[],K=window.__KP295||null,B=(typeof
     const z = await A.ev(`(()=>{const B=window.__BT341,G=(window.__GDL278||[]).find(x=>x.id==='bt_left'),o=[];B.end=Date.now()-20000;o.push(String(G.chk()||''));B.q.push([1,()=>{window.bt341Z=1}]);o.push(String(G.chk()||''));G.fix();return o})()`); await sleep(400);
     const z2 = await A.ev("[window.bt341Z,String((window.__GDL278||[]).find(x=>x.id==='bt_left').chk()||'')]"); T('จ4 งานที่พักไว้ค้าง ตัวกันฟ้อง ซ่อมแล้วงานถูกทำต่อและตัวกันเงียบ', z[0] === '' && /งานที่พักไว้/.test(z[1]) && z2[0] === 1 && z2[1] === '', { z, z2 });
   } else ['จ2', 'จ3', 'จ4'].forEach(k => T(k + ' ไม่มีตัวเดิน', false));
+  // ---------- ฉ หลังข้อความขึ้นหน้าเกมไม่ค้าง (รอบ 344 B344-01) เทียบกับความเร็วของเครื่องที่กำลังรัน ไม่ใช้เวลาตรงๆ เกมรุ่นก่อนแก้ตกข้อ ฉ1 ด้วยชิ้นที่หนัก 5 ถึง 7 หน่วย ----------
+  const hv1 = await A.ev(`(()=>{const mn=(f,k)=>{let m=1e9;for(let i=0;i<k;i++){const t=performance.now();try{f()}catch(e){}m=Math.min(m,performance.now()-t)}return m},U=mn(()=>{let x=0;for(let i=0;i<3e6;i++)x+=Math.sqrt(i%97);window.u344=x},7),L=[],R=(k,F,a)=>F.forEach((f,i)=>{let m=mn(()=>f(a||[]),1);if(m>U*1.5)m=Math.min(m,mn(()=>f(a||[]),4));L.push([k+i,+(m/U).toFixed(2),String(f).replace(/\\s+/g,' ').slice(0,90)])});R('ตอนเริ่ม ',window.__R5DGH);R('เบื้องหลัง ',CHK);L.sort((a,b)=>b[1]-a[1]);return {U:+U.toFixed(1),n:L.length,top:L.slice(0,5)}})()`);
+  console.log('วัดได้ หนึ่งหน่วย ' + hv1.U + ' มิลลิวินาที ชิ้นหนักสุด ' + JSON.stringify((hv1.top || []).map(x => x.slice(0, 2))));
+  T('ฉ1 ตัวตรวจตอนเริ่มและตัวตรวจเบื้องหลังทุกชิ้นเบา ไม่มีชิ้นไหนทำหน้าเกมค้างนานบนเครื่องช้า', hv1.n > 450 && hv1.top[0][1] < 3, hv1);
+  if (await A.ev('!!window.__FZ344&&!!window.__SCP') !== true) ['ฉ2', 'ฉ3', 'ฉ4', 'ฉ5'].forEach(k => T(k + ' ไม่มีตัวจับหน้าเกมค้าง', false)); else {
+  const BL = "BUGL.filter(e=>e.s==='หน้าเกมค้าง').map(e=>e.m)", FR = (extra) => `(()=>{const F=window.__FZ344,w=HOOK.WEL;w.st=1;w.till=Date.now()-3000;F.done=0;F.t0=Date.now();F.n=F.mx=0;F.la=null;F.job=F.w='';F.go();for(let i=BUGL.length-1;i>=0;i--)if(BUGL[i].s==='หน้าเกมค้าง')BUGL.splice(i,1);${extra || ''};return 1})()`;
+  await A.ev(FR()); await sleep(2500); const q1 = await A.ev(`(()=>{const F=window.__FZ344,m=F.mx;F.end();return [m>=1000,${BL}.length,F.iv]})()`);
+  T('ฉ2 หน้าเกมไม่ค้าง ตัวจับไม่จดอะไร จบแล้วเลิกจับเวลาเอง', q1[0] === (q1[1] > 0) && q1[2] === 0, q1);
+  await A.ev(FR("window.__JOB344.n=''")); await sleep(800); await A.ev("(()=>{const t=performance.now();while(performance.now()-t<1600);window.__JOB344.on('ตัวตรวจทดสอบ',performance.now()-t);return 1})()"); await sleep(900);
+  const q2 = await A.ev(`(()=>{window.__FZ344.end();const L=document.getElementById('logall');return {m:${BL},spk:window.__SPK.some(x=>/หน้าเกมค้าง|หลังเข้าเกม ตอน/.test(x[2])),log:/หน้าเกมค้าง/.test((L?L.textContent:'')+document.getElementById('log').textContent)}})()`);
+  T('ฉ3 หน้าเกมค้างตอนอ่านข้อความ ตัวจับจดช่วง ความนาน และงานที่ทำให้ค้างครั้งเดียว ผู้เล่นไม่ได้ยินอะไร', q2.m.length === 1 && /^หลังเข้าเกม ตอนอ่านข้อความ (หนึ่ง|สอง|สี่)วินาที งานตัวตรวจทดสอบ/.test(q2.m[0]) && !q2.spk && !q2.log, q2);
+  await A.ev(FR()); const q3 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),o=[String(G.chk()||'')];clearInterval(F.iv);F.at=Date.now()-30000;o.push(String(G.chk()||''));G.fix();return o})()"); await sleep(700);
+  const q4 = await A.ev("(()=>{const F=window.__FZ344,G=(window.__GDL278||[]).find(x=>x.id==='fz_run'),r=[String(G.chk()||''),Date.now()-F.at<700];F.end();return r})()"); T('ฉ4 ตัวจับหน้าเกมค้างหยุดเดิน ตัวกันฟ้อง ซ่อมแล้วเดินต่อและเงียบ', q3[0] === '' && /ไม่เดิน/.test(q3[1]) && q4[0] === '' && q4[1], { q3, q4 });
+  // ผู้เล่นที่กำลังกดปุ่มอยู่ต้องไม่ถูกตัวตรวจตอนเริ่มแทรก หยุดกดแล้วตรวจครบทุกชิ้นเหมือนเดิม
+  await A.reload(); for (let i = 0; i < 22; i++) await A.press(i % 2 ? 'right' : 'left', 380); const p1 = await A.ev("[window.__SCP().i,!!window.__SC277]"); let p9 = null; for (let i = 0; i < 140 && !p9; i++) { await sleep(500); p9 = await A.ev('window.__SC277||null'); }
+  console.log('วัดได้ ตัวตรวจตอนเริ่ม ' + JSON.stringify(p9)); T('ฉ5 กดปุ่มอยู่ ตัวตรวจตอนเริ่มรอ หยุดกดแล้วทำครบทุกชิ้น ไม่พบของผิด', p1[0] === -1 && p1[1] === false && !!p9 && p9.n === p9.of && p9.of >= 225 && p9.bad === 0, { p1, p9 });
+  }
   await H.close(); process.exit(done('รอบ 294 เปิดเกมแล้วทุกตัวกันเงียบ') ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1); });

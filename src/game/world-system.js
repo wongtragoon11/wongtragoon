@@ -767,22 +767,24 @@ try{(()=>{
  setInterval(()=>{try{if(mode!=='play')return;const z=zoneAt(S.x,S.y);if(!z||z.id===last9)return;last9=z.id;const g=G9.find(a=>a.id===z.id);if(g&&!seen9[z.id]){seen9[z.id]=1;setTimeout(()=>{if(zoneAt(S.x,S.y)===z)say(g.intro)},1200)}}catch(e){}},700);
  if(mig)setTimeout(()=>{try{say('แผนที่เก่าถูกขยาย เจ้าถูกย้ายมาที่ทางเข้า '+(zoneAt(S.x,S.y)||{n:'หมู่บ้าน'}).n)}catch(e){}},4000);
  /* ตัวตรวจเบื้องหลัง (ทุก 4 วินาที) */
- CHK.push(()=>{const o=[];
+ /* รอบ 344 (B344-02): นับอสูรและตาน้ำวิญญาณตามเขตรอบเดียว เดิมไล่อสูรทั้งโลก 7,400 ตัวใหม่ทุกเขต (ครั้งละ 0.01 วินาทีบนเครื่องเร็ว ทุก 5 วินาทีตลอดการเล่น) */
+ const mz9=()=>{const M=new Map();for(const m of MS){let q=M.get(m.z);if(!q)M.set(m.z,q=new Map());q.set(m.k,(q.get(m.k)|0)+1)}return M},NO9=new Map();
+ CHK.push(()=>{const o=[],MZ=mz9(),EY=new Map(),IS9=new Set(['rd']);W.forEach(w=>{if(w.eye)EY.set(w.z,(EY.get(w.z)|0)+1)});G9.forEach(g=>IS9.add(g.id));
   G9.forEach(g=>{const z=Z.find(a=>a.id===g.id);if(!z){o.push('แผนที่รอบ 9: ไม่พบโซน '+g.id);return}
    if(z.r.some(v=>!Number.isFinite(v)||v<0))o.push('พิกัดโซน '+z.id+' ผิดปกติ');
    if(z.r[2]-z.r[0]<400||z.r[3]-z.r[1]<400)o.push('โซน '+z.id+' เล็กกว่า 400 ช่อง');
-   const L=MS.filter(m=>m.z===z.id&&!(z.boss&&m.k===z.boss[0]));if(L.length<z.cnt*.9)o.push('อสูรในโซน '+z.id+' เหลือน้อยผิดปกติ '+L.length);
-   if(L.some(m=>m.k!==z.mons[0]))o.push('อสูรปนชนิดในโซน '+z.id);
-   if(z.boss&&!MS.some(m=>m.z===z.id&&m.k===z.boss[0]))o.push('ไม่พบบอส '+z.boss[0]+' ในโซน '+z.id);
+   const K9=MZ.get(z.id)||NO9,bk=z.boss?z.boss[0]:null;let n9=0,mix=0;K9.forEach((n,k)=>{if(bk&&k===bk)return;n9+=n;if(k!==z.mons[0])mix=1});if(n9<z.cnt*.9)o.push('อสูรในโซน '+z.id+' เหลือน้อยผิดปกติ '+n9);
+   if(mix)o.push('อสูรปนชนิดในโซน '+z.id);
+   if(z.boss&&!K9.has(bk))o.push('ไม่พบบอส '+z.boss[0]+' ในโซน '+z.id);
    if(!DST.some(d=>d.id===z.id))o.push('วงเวทย์ไม่มีปลายทาง '+z.id);
-   if(g.eyes&&W.filter(w=>w.eye&&w.z===z.id).length!==3)o.push('ตาน้ำวิญญาณในโซน '+z.id+' ไม่ครบ 3 จุด')});
-  const rz=Z.find(a=>a.id==='rd');if(rz&&rz.r[3]-rz.r[1]>=400&&MS.filter(m=>m.z==='rd').length<rz.cnt*.9)o.push('หมาป่าในทางหมาป่าเหลือน้อยผิดปกติ');
-  Z.forEach((a,i)=>{for(let j=i+1;j<Z.length;j++){const b=Z[j];if(!/^bd_/.test(a.id)&&!/^bd_/.test(b.id)&&(G9.some(g=>g.id===a.id)||G9.some(g=>g.id===b.id)||a.id==='rd'||b.id==='rd')&&ov9(a.r,b.r))o.push('โซน '+a.id+' ทับ '+b.id)}});
+   if(g.eyes&&(EY.get(z.id)|0)!==3)o.push('ตาน้ำวิญญาณในโซน '+z.id+' ไม่ครบ 3 จุด')});
+  const rz=Z.find(a=>a.id==='rd');if(rz&&rz.r[3]-rz.r[1]>=400&&[...(MZ.get('rd')||NO9).values()].reduce((a,b)=>a+b,0)<rz.cnt*.9)o.push('หมาป่าในทางหมาป่าเหลือน้อยผิดปกติ');
+  {const Q=Z.filter(a=>!/^bd_/.test(a.id));Q.forEach((a,i)=>{const h=IS9.has(a.id);for(let j=i+1;j<Q.length;j++){const b=Q[j];if((h||IS9.has(b.id))&&ov9(a.r,b.r))o.push('โซน '+a.id+' ทับ '+b.id)}})}
   return o});
  /* ตัวซ่อมของ watchdog: เติมอสูรและบอสที่หายไป */
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{G9.forEach(g=>{const z=Z.find(a=>a.id===g.id);if(!z)return;
-   const n=MS.filter(m=>m.z===z.id&&m.k===z.mons[0]).length;if(n<z.cnt*.9){mk(z,z.mons[0],z.cnt-n,z.boss?z.boss[1]:null);fx.push(['map9','อสูรในโซน '+z.id+' หายไป เติมใหม่แล้ว'])}
-   if(z.boss&&!MS.some(m=>m.z===z.id&&m.k===z.boss[0])){bsp(z);fx.push(['map9','บอสในโซน '+z.id+' หายไป เติมใหม่แล้ว'])}})});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const MZ=mz9();G9.forEach(g=>{const z=Z.find(a=>a.id===g.id);if(!z)return;
+   const K9=MZ.get(z.id)||NO9,n=K9.get(z.mons[0])|0;if(n<z.cnt*.9){mk(z,z.mons[0],z.cnt-n,z.boss?z.boss[1]:null);fx.push(['map9','อสูรในโซน '+z.id+' หายไป เติมใหม่แล้ว'])}
+   if(z.boss&&!K9.has(z.boss[0])){bsp(z);fx.push(['map9','บอสในโซน '+z.id+' หายไป เติมใหม่แล้ว'])}})});
  /* ตัวตรวจข้อมูลตอนเริ่มเกม (selfCheck / Shift+F8): ความสมดุลของอสูรเทียบขั้นพลังที่โซนรับเข้า */
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{
   G9.forEach(g=>{const z=Z.find(a=>a.id===g.id),p=R[g.min];if(!z||!p)return is.push('แผนที่รอบ 9: ไม่พบโซนหรือขั้นพลัง '+g.id);
@@ -3866,7 +3868,7 @@ try{(()=>{
   const craft={},shop={},drop={},usedBy={};
   Object.keys(RECIPES).forEach(st=>{const L=RECIPES[st];if(!Array.isArray(L))return;L.forEach(r=>{if(!r||!I[r.o]||!r.m||typeof r.m!=='object')return;(craft[r.o]=craft[r.o]||[]).push({st,m:r.m})})});
   const addS=(id,w)=>{if(!I[id])return;const a=shop[id]=shop[id]||[];if(!a.includes(w))a.push(w)};
-  const npcAt=k=>{const o=[];W.forEach(w=>{if(w&&w.npc===k&&w.n){const t=npcName(w);if(!o.includes(t))o.push(t)}});return o};
+  const NM=new Map();for(const w of W)if(w&&w.n&&w.npc){const L=NM.get(w.npc);if(L)L.push(w);else NM.set(w.npc,[w])}/* รอบ 344: แยกคนตามชนิดรอบเดียว */const npcAt=k=>{const o=[];(NM.get(k)||[]).forEach(w=>{const t=npcName(w);if(!o.includes(t))o.push(t)});return o};
   /* ร้านทวีปรอบนอก: ร้านที่มีใน SH9 ใช้รายการ SH9 (ร้านจริงขายตามนี้) ร้านที่ไม่มีใน SH9 ใช้ SHOP */
   Object.keys(SH9).forEach(k=>{const T=SH9[k];if(!T||!Array.isArray(T.list)||/^nlx_/.test(k))return;const ws=npcAt(k);T.list.forEach(id=>ws.forEach(w=>addS(id,w)))});
   Object.keys(SHOP).forEach(k=>{if(SH9[k])return;const L=SHOP[k];if(!Array.isArray(L))return;const ws=npcAt(k);L.forEach(id=>ws.forEach(w=>addS(id,w)))});
@@ -3877,7 +3879,9 @@ try{(()=>{
   Object.keys(craft).forEach(o=>{if(!isW(o))return;craft[o].forEach(c=>Object.keys(c.m).forEach(m=>{const a=usedBy[m]=usedBy[m]||[];if(!a.includes(o))a.push(o)}))});
   const wp=Object.keys(I).filter(isW);
   IX={craft,shop,drop,usedBy,wp,loc:{}};IXT=Date.now();return IX};
- const locOf=k=>{const X=build();if(X.loc[k])return X.loc[k];const a=[];try{Z.forEach(z=>{if(z&&Array.isArray(z.mons)&&z.mons.includes(k)&&z.n&&!a.includes(z.n))a.push(z.n)});(NL.P||[]).forEach(p=>{if(p&&(p.mk===k||p.bk===k)&&p.n&&!a.includes(p.n))a.push(p.n)});MS.forEach(m=>{if(m&&m.k===k){const n=zn8(m.z);if(n&&!a.includes(n))a.push(n)}})}catch(e){}return X.loc[k]=a};
+ /* รอบ 344 (B344-01): ที่อยู่ของอสูรทุกชนิดไล่อสูรทั้งโลก (ราว 7,400 ตัว) รอบเดียวต่อสารบัญหนึ่งชุด เดิมไล่ใหม่ทั้งโลกทุกชนิดที่ถาม */
+ const msZ=X=>{if(X.mz)return X.mz;const M=new Map();for(const m of MS){if(!m)continue;let s=M.get(m.k);if(!s)M.set(m.k,s=new Set());s.add(m.z)}return X.mz=M};
+ const locOf=k=>{const X=build();if(X.loc[k])return X.loc[k];const a=[];try{Z.forEach(z=>{if(z&&Array.isArray(z.mons)&&z.mons.includes(k)&&z.n&&!a.includes(z.n))a.push(z.n)});(NL.P||[]).forEach(p=>{if(p&&(p.mk===k||p.bk===k)&&p.n&&!a.includes(p.n))a.push(p.n)});(msZ(X).get(k)||[]).forEach(id=>{const n=zn8(id);if(n&&!a.includes(n))a.push(n)})}catch(e){}return X.loc[k]=a};
  const isBoss=k=>{try{return BOSSES.includes(k)||!!(typeof BOSSREQ!=='undefined'&&BOSSREQ[k])||/^nlb|^sr\d[abc]b/.test(k)}catch(e){return false}};
  const pctT=p=>p==null?'':+p>=1?' ตกทุกครั้ง':' โอกาส '+Math.max(1,Math.round(+p*100))+' เปอร์เซ็นต์';
  /* รอบ 341: จุดในโลกตามชนิด (ชนิด nlcr_ นับรวมกับชนิดหลัก) เรียงตามลำดับในโลกเหมือนเดิม ไล่รอบเดียวจำไว้ 2 วินาที เดิมไล่จุดทั้งโลกใหม่ทุกครั้งที่ถามที่หลอม */
@@ -3944,7 +3948,8 @@ try{(()=>{
  window.__WG88=()=>{try{open()}catch(e){err88('เปิดคู่มือ',e)}};NL.wg88={build,srcOf,detail,rules,kindsDiff,whereCraft};
  try{GUIDE.wpn88=()=>rules().concat(kindsDiff())}catch(e){err88('คู่มือ',e)}
  /* ตัวตรวจ: ศาสตราทุกชิ้นต้องมีที่มา วัตถุดิบทุกอย่างต้องมีที่หา คู่มือห้ามมีบรรทัดเสีย */
- (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{IX=null;const X=build();
+ (window.__R5DGH=window.__R5DGH||[]).push(()=>{IX=null;build()});/* รอบ 344: สร้างสารบัญเป็นชิ้นของตัวเองก่อน */
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const X=build();
    X.wp.forEach(id=>{if(!X.craft[id]&&!srcOf(id,1).length)is.push('คู่มือศาสตรา: '+I[id].n+' ไม่มีที่มา');if(X.craft[id]&&!whereCraft(id).length)is.push('คู่มือศาสตรา: '+I[id].n+' ไม่มีที่สร้าง')});
    Object.keys(X.usedBy).forEach(m=>{if(!I[m])return is.push('คู่มือศาสตรา: วัตถุดิบ '+m+' ไม่มีในเกม');if(!srcOf(m,0).length)is.push('คู่มือศาสตรา: '+I[m].n+' ไม่มีที่หา')});
    const L=rules().concat(kindsDiff()).map(x=>x.t);X.wp.slice(0,400).forEach(id=>{L.push(wLine(id));srcOf(id,1).forEach(t=>L.push(t))});Object.keys(X.usedBy).forEach(m=>srcOf(m,0).forEach(t=>L.push(t)));
@@ -4596,7 +4601,7 @@ try{(()=>{
  norm();build();build2();fixWild();
  const NPCT=['cshead','cstask','csshop','csmed','cslib'];
  /* รอบ 291 (B291-12): จัดรายชื่อผู้คนตามที่อยู่รอบเดียว (IX) แล้วถามจากรายชื่อ เดิมไล่จุดทั้งโลก 4,000 จุดใหม่ทุกคำถาม ผลเหมือนเดิม */
- const missing=()=>{const o=[],IX=new Set(),RD=new Set(),RX=new Set(),ZI=new Set(),EL={};Z.forEach(z=>ZI.add(z.id));W.forEach(w=>{if(w.rd104)RD.add(w.rd104);if(w.rx104)RX.add(w.rx104);if(w.cs!=null&&isEld(w))EL[w.cs]=(EL[w.cs]|0)+1;if(typeof w.npc==='string'){const q=(w.hz||w.z)+'|'+w.npc;IX.add(q);if(w.cs!=null)IX.add(q+'|'+w.cs)}});CS.forEach(c=>{if(!NL.PM[c.z]){o.push('ไม่มีสถานที่ '+c.n);return}NPCT.forEach(k=>{if(!IX.has(c.z+'|'+k+'|'+c.id))o.push(c.n+' ขาด '+k)});if((EL[c.id]|0)<2)o.push(c.n+' ขาดผู้อาวุโส');if(W.filter(w=>w.npc==='cselder'&&w.cs===c.id).length>1)o.push(c.n+' ผู้อาวุโสชนิดคนซ้ำกัน')});
+ const missing=()=>{const o=[],IX=new Set(),RD=new Set(),RX=new Set(),ZI=new Set(),EL={},EC={};/* EC จำนวนผู้อาวุโสชนิดคน (npc cselder) ของแต่ละสำนัก รอบ 344 นับในรอบเดียวกับดัชนี */Z.forEach(z=>ZI.add(z.id));W.forEach(w=>{if(w.npc==='cselder'&&w.cs!=null)EC[w.cs]=(EC[w.cs]|0)+1;if(w.rd104)RD.add(w.rd104);if(w.rx104)RX.add(w.rx104);if(w.cs!=null&&isEld(w))EL[w.cs]=(EL[w.cs]|0)+1;if(typeof w.npc==='string'){const q=(w.hz||w.z)+'|'+w.npc;IX.add(q);if(w.cs!=null)IX.add(q+'|'+w.cs)}});CS.forEach(c=>{if(!NL.PM[c.z]){o.push('ไม่มีสถานที่ '+c.n);return}NPCT.forEach(k=>{if(!IX.has(c.z+'|'+k+'|'+c.id))o.push(c.n+' ขาด '+k)});if((EL[c.id]|0)<2)o.push(c.n+' ขาดผู้อาวุโส');if((EC[c.id]|0)>1)o.push(c.n+' ผู้อาวุโสชนิดคนซ้ำกัน')});
   ['palreg','paltreas','paltrib'].forEach(k=>{if(!IX.has('nlc_palace|'+k))o.push('พระราชวังขาด '+k)});['hlspring','hlaltar'].forEach(k=>{if(!IX.has('nlc_holy|'+k))o.push('แดนศักดิ์สิทธิ์ขาด '+k)});
   for(let i=0;i<4;i++)if(!W.some(w=>w.z==='nl60'&&w.npc==='csseal'+i&&w.si===i))o.push('ดินแดนปิดผนึกขาด '+SLN[i]);if(W.some(w=>w.npc==='csseal'))o.push('ศิลาผนึกยังใช้ชนิดคนเดิมซ้ำกัน');GR.forEach(g=>{if(NL.PM[g.z]&&!IX.has(g.z+'|'+g.k))o.push('ขาด '+g.n)});Object.keys(CLORD).forEach(z=>{if(NL.PM[z]&&!W.some(w=>w.npc==='citylord'&&w.z===z))o.push('ไม่มีผู้คุมนคร '+z)});if(W.filter(w=>w.vis104).length>3)o.push('ผู้มาเยือนเกิน 3 คน');W.forEach(w=>{if((w.npc==='citylord'||w.vis104||isEld(w))&&!(Number.isInteger(w.st)&&w.st>=0&&w.st<=62))o.push('ขั้นพลัง NPC ผิด '+w.n)});RMS.forEach(d=>{const id='csr_'+d.hz+'_'+d.k;if(!ZI.has(id))o.push('ไม่มีห้อง '+d.n);else{if(!RD.has(id))o.push('ไม่มีประตูเข้า '+d.n);if(!RX.has(id))o.push('ไม่มีประตูออก '+d.n)}});
   W.forEach(w=>{if(w.cs100){const z=zoneAt(w.x,w.y);if(!z||z.id!==w.z)o.push('จุด '+w.n+' อยู่นอกเขตของตัวเอง')}});return o};
@@ -5023,7 +5028,9 @@ try{(()=>{
     คิดจากชีวิตของเขา (life) และเวลาโลก ทุกเครื่องในนครเดียวกันเห็นบทสนทนาเดียวกัน ทุก 4 นาที ไม่อ่านออกเสียง ไม่มีเสียงเตือน ฟังย้อนหลังได้ที่หมวด ผู้คน (กดจุดหรือจุลภาคเปลี่ยนหมวด) */
  const ACH122={k:-1,n:0,err:0,skip:0};NL.ach122=ACH122;
  const post122=(o,t)=>{const line='[ผู้คน] '+nm0(o)+' (ขั้น'+RNX(stOf(o))+'): '+t;if(/undefined|NaN|\[object|นิยาย/.test(line)){ACH122.err++;return false}ACH122.n++;try{if(typeof window.__CHATIN108==='function')window.__CHATIN108('npc',line,true)}catch(e){ACH122.err++}return true};
- const cand122=(zid,k,o)=>{const pool=W.filter(w=>w.z===zid&&grows(w)&&!MORT.includes(w.role)).sort((a,b)=>a.n<b.n?-1:1);if(pool.length<2)return null;
+ /* รอบ 344 (B344-01): คนในนครเรียงชื่อแล้ว จำไว้ 1 วินาทีต่อนคร หนึ่งบทสนทนาถามคนชุดเดิมถึง 24 ครั้ง เดิมไล่จุดทั้งโลกแล้วเรียงใหม่ทุกครั้ง */
+ const PL122={},pool122=zid=>{const t=Date.now(),c=PL122[zid];if(c&&c.n===W.length&&t>=c.t&&t-c.t<1000)return c.L;const L=W.filter(w=>w.z===zid&&grows(w)&&!MORT.includes(w.role)).sort((a,b)=>a.n<b.n?-1:1);PL122[zid]={t,n:W.length,L};return L};
+ const cand122=(zid,k,o)=>{const pool=pool122(zid);if(pool.length<2)return null;
    const h=strH(zid+'#'+k+'#'+o)>>>0,h2=strH(o+'@'+k+'@'+zid)>>>0,i=h%pool.length;let j=h2%pool.length;if(j===i)j=(i+1)%pool.length;const A=pool[i],B=pool[j],LA=life(A),LB=life(B),d=dN(),T=[];
    if(LA.up===d)T.push(['up','วันนี้ข้าทะลวงถึงขั้น'+RNX(stOf(A))+' แล้ว',stOf(B)>stOf(A)?'ยินดีด้วย ข้าผ่านขั้นนั้นมาแล้ว เส้นทางข้างหน้ายังอีกยาว':stOf(B)===stOf(A)?'ยินดีด้วย ตอนนี้เราอยู่ขั้นเดียวกันแล้ว':'ยินดีด้วย ข้ายังอยู่ขั้น'+RNX(stOf(B))+' คงต้องเร่งฝึกบ้างแล้ว']);
    if(LA.inj>0)T.push(['inj','ข้าทะลวงพลาด ยังบาดเจ็บอยู่ ต้องพักอีก '+LA.inj+' วัน','รักษาตัวให้ดี หอโอสถในนครมีโอสถรักษาขาย']);
