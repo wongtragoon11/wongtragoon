@@ -1823,9 +1823,9 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  /* ล่าในโลกใบเล็ก: ได้เพิ่มอีกครึ่งหนึ่ง (รวมเป็น 1.5 เท่า) แต้ม หินวิญญาณ เหรียญ ของตก */
  /* รอบ 146 (ผู้บงการแจ้งว่าเดินไปตรงไหนก็มีแต่เหรียญทอง): เดิมของส่วนเพิ่มวางลงพื้นใต้เท้าเจ้า หลังจากตัวเก็บของอัตโนมัติ (autoLoot ใน kill) ทำงานไปแล้ว
     จึงค้างเป็นกองทุกครั้งที่มีอสูรตาย รวมถึงตัวที่สัตว์อสูรเดินเล่น ศิษย์ และผู้อาวุโสฆ่าที่ไหนก็ได้ในทุ่ง แก้: ส่วนเพิ่มเข้าตัวเจ้าโดยตรง จำนวนเท่าเดิม ไม่วางลงพื้นอีก */
- KILLH.push(m=>{if(!m||!m.pw||!MD[m.k])return;const d=MD[m.k],rr=a=>a[0]+Math.floor(Math.random()*(a[1]-a[0]+1)),okN=v=>Number.isFinite(v)&&v>0&&v<1e12;
-  const bx=Math.max(1,Math.round((+d.xp||0)*.5));xpg('kpw,'+m.k,()=>{S.exp+=bx});let sh=0;if(d.sh)sh=rr(d.sh);if(d.lo)sh=100*(Array.isArray(d.lo)?rr(d.lo):d.lo);sh=Math.round(sh*.5);if(okN(sh))mny('pwkg,'+m.k,()=>{S.gold=(Number(S.gold)||0)+sh});
-  const cr=COIN[m.k];if(cr){const c=Math.round(rr(cr)*.5);if(okN(c))mny('pwkc,'+m.k,()=>{S.coin=(Number(S.coin)||0)+c})}(d.it||[]).forEach(i=>{if(I[i]&&Math.random()<.5)add(i,1,'pwki,'+m.k)});PW.kb=(PW.kb|0)+1;PW.kx=(PW.kx|0)+bx});
+ const dp342=m=>{if(!m||!m.pw||!MD[m.k])return;const w=m.R&&(m.R.w||{}),d=MD[m.k],rr=a=>a[0]+Math.floor(Math.random()*(a[1]-a[0]+1)),okN=v=>Number.isFinite(v)&&v>0&&v<1e12;
+  if(!w&&!m.late){const bx=Math.max(1,Math.round((+d.xp||0)*.5));xpg('kpw,'+m.k,()=>{S.exp+=bx});PW.kb=(PW.kb|0)+1;PW.kx=(PW.kx|0)+bx;if(m.sd===1)return}/* รอบ 342: เงินกับของส่วนเพิ่มรอผลจากเซิร์ฟเวอร์ */let sh=0;if(w)sh=w.g||0;else{if(d.sh)sh=rr(d.sh);if(d.lo)sh=100*(Array.isArray(d.lo)?rr(d.lo):d.lo);sh=Math.round(sh*.5)}if(okN(sh))mny('pwkg,'+m.k,()=>{S.gold=(Number(S.gold)||0)+sh});
+  const cr=COIN[m.k];if(cr){const c=w?w.c||0:Math.round(rr(cr)*.5);if(okN(c))mny('pwkc,'+m.k,()=>{S.coin=(Number(S.coin)||0)+c})}(w?w.i||[]:(d.it||[]).filter(()=>Math.random()<.5)).forEach(i=>{if(I[i])add(i,1,'pwki,'+m.k)})};KILLH.push(dp342);HOOK.dropH=(HOOK.dropH||[]).concat(dp342);
  /* รอบ 146: ตัวซ่อม กองของที่ค้างบนพื้นในโลกใบเล็กจากเซฟเก่า (ไม่ใช่ของที่เจ้าทิ้งเอง) เก็บเข้าตัวให้ครั้งเดียว ตรวจของด้วย takeGround เดิม ของเสียทิ้งพร้อมบันทึกบั๊ก */
  const pwLeft=()=>Array.isArray(S.ground)?S.ground.filter(a=>{if(!a||a.mine||!Number.isFinite(a.x)||!Number.isFinite(a.y))return false;const z=zoneAt(a.x,a.y);return !!z&&pwZ(z.id)}):[];PW.gleft=pwLeft;
  const pwSweep=()=>{try{PW.gswT=Date.now();if(!(S.hp>0))return 0;const L=pwLeft();if(!L.length)return 0;const c0=Number(S.coin)||0,g0=Number(S.gold)||0,o=[];let n=0,it=0;
@@ -2309,9 +2309,9 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   menu('จารึกอักขระ เลือกอุปกรณ์ที่สวมอยู่',SL.map(a=>({t:a[1]+': '+shortN(a[2])+' อักขระชั้น '+insLv(a[2])+' จาก '+insCap(a[2]),id:a[2]})),{ent:x=>{const id=x.id,v=insLv(id);if(v>=insCap(id)){mode='play';return say(shortN(id)+' จารึกเต็มแล้ว')}
    const L=v+1,need=L*2,fee=Math.round(800*L*L*Math.pow(3,etier(id))),ch=Math.max(30,100-(L-1)*9);
    menu('จารึกชั้น '+L+' ลงบน '+shortN(id)+' ใช้หมึก '+need+' มี '+cnt('rink')+' ค่าจารึก '+priceTxt(fee)+' โอกาส '+ch+'% พลาดเสียหมึกและค่าจารึก',[{t:'เริ่มจารึก',a:1},{t:'ยกเลิก'}],{ent:y=>{if(!y.a){mode='play';return say('ยกเลิก')}if(cnt('rink')<need){mode='play';return say('หมึกอักขระวิญญาณไม่พอ')}
-    payMenu(fee,'ค่าจารึกอักขระ',()=>{mode='play';mn=null;if(insLv(id)!==v||cnt('rink')<need){payBack(fee,'ins');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าจารึกแล้ว')}remN('rink',need);
-     if(Math.random()*100<ch){ins()[id]=L;try{save()}catch(e){}fx54('hmins');say('จารึกสำเร็จ '+shortN(id)+' อักขระชั้น '+L+' '+stTxt(id)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+dfN(defn()))}
-     else{try{save()}catch(e){}fx54('hmfail');say('อักขระแตกกระจาย จารึกล้มเหลว '+shortN(id)+' ยังเป็นชั้น '+v)}},()=>{mode='play';mn=null},'ins,'+id+','+L)}})}})}
+    payMenu(fee,'ค่าจารึกอักขระ',()=>{mode='play';mn=null;if(insLv(id)!==v||cnt('rink')<need||(window.__SD342&&window.__SD342.busy())){payBack(fee,'ins');return say('ข้อมูลเปลี่ยนไป ยกเลิกแล้ว คืนค่าจารึกแล้ว')}remN('rink',need);
+     const end=v9=>{if(v9){ins()[id]=L;try{save()}catch(e){}fx54('hmins');say('จารึกสำเร็จ '+shortN(id)+' อักขระชั้น '+L+' '+stTxt(id)+' โจมตีรวม '+F(atk())+' ป้องกันรวม '+dfN(defn()))}
+     else{try{save()}catch(e){}fx54('hmfail');say('อักขระแตกกระจาย จารึกล้มเหลว '+shortN(id)+' ยังเป็นชั้น '+v)}};/* รอบ 342: เซิร์ฟเวอร์สุ่มผลจารึก ไม่ได้เปิดค่อยสุ่มในเครื่อง */const D342=window.__SD342;if(!(D342&&D342.forge({k:'i',id,L,lk:0,ps:'',cur:v,ch,m:[]},end)))end(Math.random()*100<ch)},()=>{mode='play';mn=null},'ins,'+id+','+L)}})}})}
  /* ค่าพลัง: จารึกคูณค่าของชิ้นนั้น หลอมกายและจิตสัมผัสคูณค่ารวม ชุดสมบูรณ์ 8 ช่องหลอมถึงเกณฑ์ได้โบนัสชุด */
  /* รอบที่ 55: ค่าต้องเพิ่มขึ้นจริงเมื่ออัป จารึกแต่ละชั้นเพิ่มอย่างน้อย 60% ของค่าขั้นต่ำต่อชั้นของการหลอม (ของเกรดต่ำ 4% แทบไม่ขึ้น)
     หลอมกาย ชุดสมบูรณ์ ตาน้ำวิญญาณ และค่ายกลพิทักษ์ บวกป้องกันแบบตรง (fdB) ตามขั้นใหญ่ ทุกค่าเข้าไปในการคำนวณความเสียหายจริง (atk() และ defn() ที่ใช้ตอนตีและตอนโดนตี) */
@@ -2448,9 +2448,10 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  const HOLD={t0:0,last:0};
  const R2=st=>R[Math.max(0,Math.min(R.length-1,st))][3];
  /* ---------- วัตถุดิบตกจากอสูร ---------- */
- KILLH.push(m=>{try{if(!m||!MD[m.k])return;const z=zoneAt(m.x,m.y),inMj=z&&mjOf(z.id),b=bossK(m.k),ids=['bblood','soulc','rink'];
-  if(b){itx('mjkb,'+m.k,()=>{ids.forEach(id=>add(id,3+Math.floor(Math.random()*4)));if(Math.random()<.5)add('mjpass',1)});return say('ได้รับ แก่นโลหิตอสูร ผลึกจิตวิญญาณ และหมึกอักขระวิญญาณจากบอส')}
-  if(Math.random()<(inMj?.35:.035)){const id=ids[Math.floor(Math.random()*3)],q=inMj?1+Math.floor(Math.random()*inMj):1;add(id,q,'mjk,'+m.k+','+(inMj||0));say('ได้รับ '+I[id].n+' '+q+' ชิ้น')}}catch(e){err('ของตก',e)}});
+ HOOK.mjz342=m=>{const z=zoneAt(m.x,m.y);return z&&mjOf(z.id)||0};/* ระดับดินแดนลับที่อสูรตาย ส่งไปกับคำขอสุ่ม */
+ const dj342=m=>{try{if(!m||!MD[m.k]||m.sd===1)return;const j=m.R&&(m.R.j||{}),inMj=m.R||m.late?m.mz:HOOK.mjz342(m),b=bossK(m.k),ids=['bblood','soulc','rink'];
+  if(b){itx('mjkb,'+m.k,()=>{ids.forEach(id=>add(id,j?j[id]:3+Math.floor(Math.random()*4)));if(j?j.mjpass:Math.random()<.5)add('mjpass',1)});return say('ได้รับ แก่นโลหิตอสูร ผลึกจิตวิญญาณ และหมึกอักขระวิญญาณจากบอส')}
+  const jd=j&&Object.keys(j)[0];if(j?jd:Math.random()<(inMj?.35:.035)){const id=j?jd:ids[Math.floor(Math.random()*3)],q=j?j[jd]:inMj?1+Math.floor(Math.random()*inMj):1;add(id,q,'mjk,'+m.k+','+(inMj||0));say('ได้รับ '+I[id].n+' '+q+' ชิ้น')}}catch(e){err('ของตก',e)}};KILLH.push(dj342);HOOK.dropH=(HOOK.dropH||[]).concat(dj342);
  /* ---------- ปุ่ม Enter และคุย ---------- */
  const myEnter=()=>{const z=zoneAt(S.x,S.y);if(!z)return false;
   if(window.__PWZ&&window.__PWZ(z.id))return window.__PWENTER(z);/* รอบ 134 โลกใบเล็ก */
