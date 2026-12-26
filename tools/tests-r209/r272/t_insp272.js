@@ -10,6 +10,16 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r272/t_insp272.js ไฟล์เกม'); process.exit(2) }
   // ---------- ก คำถามและคำคุยเล่น ----------
   const H = await mk(file, {}), A = wrap(await H.client(N1, 'i272a@test.x', {})), B = wrap(await H.client(N2, 'i272b@test.x', {})); await sleep(5000); await A.play(); await B.play(); await A.focus();
+  // ---------- ป ปิดอยู่ (รอบ 343 ผู้บงการสั่ง 26 ธ.ค. 2569 15:30 ให้ปิดก่อนอัปเกรด) แล้วเปิดสวิตช์เพื่อทดสอบความรู้ส่วนที่เหลือ ----------
+  const offMark = await A.mark(); for (const [k, q] of [['Backslash', 'กระบี่รอยร้าวนภาทำยังไง'], ['BracketRight', 'ผู้ตรวจระบบ เป็นคนหรือบอท']]) { await A.play(); await A.focus(); await A.page.keyboard.press(k); await sleep(350); await A.page.keyboard.type(q, { delay: 5 }); await A.page.keyboard.press('Enter'); await sleep(3500) }
+  const off = C => C.ev(`(()=>{const I9=HOOK.insp;return{on:I9.on,n:I9.n,err:I9.err,ix:!!I9.ix,w:I9.world('คนถาม','แก่นอสูรขั้นที่ 5 หาที่ไหน'),m:I9.map('คนถาม','แก่นอสูรขั้นที่ 5 หาที่ไหน'),c:I9.can('คนถาม','แก่นอสูรขั้นที่ 5 หาที่ไหน'),p:I9.priv('ตั้งสำนักยังไง'),l:[].concat(S.chat[0]||[],S.chat[1]||[],S.chat[2]||[]).map(String).filter(t=>t.includes('ผู้ตรวจระบบ: ')).length,q:[].concat(S.chat[1]||[]).map(String).filter(t=>t.includes('กระบี่รอยร้าวนภาทำยังไง')).length}})()`);
+  const oA = await off(A), oB = await off(B), quiet = o => o.on === 0 && o.n === 0 && o.err === 0 && !o.ix && !o.w && !o.m && !o.c && !o.p && o.l === 0 && o.q > 0;
+  T('ป1 ปิดอยู่ ถามในแชทโลก แชทแผนที่ และเรียกชื่อ ผู้ตรวจระบบไม่ตอบทั้งสองเครื่อง แชทของผู้เล่นยังไปถึงกัน', quiet(oA) && quiet(oB) && !(await A.says(offMark)).some(t => t.includes(IQ + ': ')), { oA, oB });
+  const sw0 = await A.ev(`(()=>{const I9=HOOK.insp,o=[];I9.on=undefined;const c=CHK.reduce((a,f)=>{try{return a.concat(f()||[])}catch(e){return a}},[]).filter(x=>/สวิตช์เปิดปิดเสีย/.test(String(x))).length;(window.__R5FXH||[]).forEach(f=>{try{f(o)}catch(e){}});return{c,on:I9.on,fx:o.some(x=>x[0]==='iq343s')}})()`);
+  T('ป2 สวิตช์เสีย ตัวตรวจฟ้อง ตัวซ่อมตั้งกลับเป็นปิด', sw0.c === 1 && sw0.on === 0 && sw0.fx, sw0);
+  const nw3 = await until(() => A.ev("(()=>{const o=NEWS.filter(n=>n&&n.gd==='r343');return o.length===1&&typeof window.__GOPEN.r343==='function'?{h:o[0].h,b:o[0].b}:null})()"), 20000);
+  T('ป3 ข่าว F5 บอกผู้เล่นว่าปิดชั่วคราวและถามทีมงานได้ทางไหน', !!nw3 && /ปิดปรับปรุงชั่วคราว/.test(nw3.h) && /Shift F7/.test(nw3.b.join(' ')), nw3);
+  for (const C of [A, B]) await C.ev('(HOOK.insp.on=1)');
   T('ก1 เกมเตรียมข้อมูลเองหลังเข้าเกม แบ่งทำทีละน้อย ไม่ค้างหน้าเกม ลองถามตัวเองผ่านทุกข้อ', !!(await until(() => A.ev('HOOK.insp.st===1'), 60000)) && await A.ev('HOOK.insp.bad.length===0&&HOOK.insp.err===0&&HOOK.insp.sm<220'), await A.ev('({st:HOOK.insp.st,bad:HOOK.insp.bad,err:HOOK.insp.err,sm:Math.round(HOOK.insp.sm),n:HOOK.insp.ix&&HOOK.insp.ix.E.length})'));
   const run = q => A.ev(`(()=>{const I9=HOOK.insp;I9.ms=0;return {r:${JSON.stringify(q)}.map(t=>{I9.ctx={};const x=I9.ans(t,{});return x?[x.k,x.a]:['','']}),err:I9.err,ms:Math.round(I9.ms)}})()`);
   const a = await run(ASK.map(x => x[0])), bad = ASK.map((x, i) => x[1].test(a.r[i][1]) ? '' : x[0] + ' ได้ ' + a.r[i].join(' ')).filter(Boolean);
@@ -71,7 +81,7 @@ const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < m
   T('ง1 ตัวซ่อมใส่ตัวตอบคืนและล้างข้อผิดพลาด ตัวตรวจเบื้องหลังและตัวตรวจตอนเริ่มเงียบ', fx.ok && fx.err === 0 && fx.ids.length >= 2 && fx.chk.length === 0 && fx.dg.length === 0, fx);
   const src = fs.readFileSync(path.join(__dirname, '../../../src/game/inspector.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   T('ง2 ไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์และไม่เรียกเว็บนอก (ไม่ใช้โทเคน ไม่เพิ่มปริมาณข้อมูล)', !/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|\.update\s*\(|rd\.set|__MPX|https?:\/\//.test(src), {});
-  T('ง3 ข่าวและคู่มือรอบ 272 บอกวิธีถามผู้ตรวจระบบ', await A.ev("(()=>{const o=NEWS.find(n=>n&&n.gd==='r272');return /ผู้ตรวจระบบ/.test(o&&o.h||'')&&(o.b||[]).some(t=>/พิมพ์ถาม/.test(t))})()"), {});
+  T('ง3 ข่าวและคู่มือรอบ 272 บอกว่าผู้ตรวจระบบปิดชั่วคราว ไม่ชวนให้ถาม', await A.ev("(()=>{const o=NEWS.find(n=>n&&n.gd==='r272');return /ผู้ตรวจระบบ/.test(o&&o.h||'')&&(o.b||[]).some(t=>/ปิดปรับปรุงชั่วคราว/.test(t))})()"), {});
   const er = A.errs().concat(B.errs()).filter(e => !/net::ERR|WebSocket|internet/i.test(e));
   T('ง4 ไม่มีข้อผิดพลาดในหน้าเกมตลอดชุดทดสอบ', er.length === 0, er);
   const n = done('รอบ 272 ผู้ตรวจระบบตอบคำถามเอง'); process.exit(n ? 1 : 0);
