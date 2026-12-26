@@ -7,6 +7,7 @@
   ".github/workflows/drill.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/README.md",
   "server/deploy/install.sh",
   "server/deploy/ipo-panel-do.path",
   "server/deploy/ipo-panel-do.service",
@@ -28,12 +29,16 @@
   "src/game/update-why.txt",
   "thai-db.js",
   "tools/drill.js",
-  "tools/tests-r209/r349/t_srv349.js",
-  "server/README.md",
   "tools/gate.js",
-  "tools/precheck.js"
+  "tools/precheck.js",
+  "tools/tests-r209/r349/t_srv349.js",
+  "src/game/game-data.js",
+  "src/game/item-economy-system.js",
+  "src/game/world-system.js",
+  "tools/tests-r209/r258/t_net258.js",
+  "tools/tests-r209/r288/t_names288.js"
  ],
- "t": 1798306061930,
+ "t": 1798306093623,
  "branch": "round349",
- "sha": "5754a3fa5ef3"
+ "sha": "4ef6300cc3a4"
 }
