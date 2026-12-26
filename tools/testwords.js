@@ -14,7 +14,7 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
 const each = (n, f, p) => { if (!n || typeof n.type !== 'string') return; if (f(n, p) === false) return; for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(x => x && typeof x.type === 'string' && each(x, f, n)); else if (v && typeof v.type === 'string') each(v, f, n) } };
 const NOV = /^((NB|GD|G|H|HB|TT|NEWSB|LT|KH|GH)\d+[A-Z]?|CRED|KNBY)$/, norm = s => s.replace(/\s+/g, ' ');
 let corpus = '';
-for (const f of walk(R + 'src/modern').concat(walk(R + 'src/game'))) {
+for (const f of walk(R + 'src/modern').concat(walk(R + 'src/game'), walk(R + 'server/panel'))) { // รอบ 349: ปุ่มของเมนูจัดการเซิร์ฟเวอร์มาจากเซิร์ฟเวอร์
   const raw = fs.readFileSync(f, 'utf8');
   if (/src[\\/]game[\\/]/.test(f)) { corpus += '\n' + raw.split('\n').filter(l => !/^\s*(\/\/|\/\*|NEWS\.push)/.test(l)).join('\n').replace(/\/\*[\s\S]*?\*\//g, ''); continue }
   let ast; try { ast = acorn.parse(raw, { ecmaVersion: 2024, sourceType: 'script', allowReturnOutsideFunction: true }) } catch (e) { console.log('อ่านไม่ได้ ' + f); process.exit(2) }

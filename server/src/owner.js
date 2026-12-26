@@ -1,5 +1,5 @@
 'use strict';
-// ช่องคำสั่งของผู้บงการในโปรแกรมเกม (รอบ 349 กฎเหล็กข้อ 47 ผู้บงการสั่ง 26 ธ.ค. 2569 23:02 ให้มีปุ่มกดจัดการเซิร์ฟเวอร์เอง)
+// ช่องคำสั่งของผู้บงการในโปรแกรมเกม (รอบ 349 กฎเหล็กข้อ 48 ผู้บงการสั่ง 26 ธ.ค. 2569 23:02 ให้มีปุ่มกดจัดการเซิร์ฟเวอร์เอง)
 // ใช้แบบเดียวกับช่องประกาศ inbox.js: ตัวทำงานบนเครื่อง (server/deploy/panel-do.sh) วางไฟล์ inbox/owner.json {id,at,do,...} โปรแกรมทำแล้วเขียนผลที่ inbox/owner.out {id,ok,L}
 // ไม่มีทางเรียกจากอินเทอร์เน็ต ทำได้เฉพาะ 8 อย่างในตาราง DO ไม่แตะเซฟ เงิน ของ หรือขั้นพลังของใคร
 //   chat แชทโลกล่าสุด  anns ประกาศที่ยังค้าง  anndel ลบประกาศตามลำดับ  cut ตัดสายที่เงียบ  cap เพดานจำนวนเครื่อง (0 = ค่าเดิม)  clip คลังเพลง  clipmore หาเพลงดังเดี๋ยวนี้  see ค่าที่ตั้งไว้
@@ -39,6 +39,7 @@ class Owner {
   arm() { clearInterval(this.iv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.err++; } }, this.o.every); this.iv.unref(); }
   stop() { clearInterval(this.iv); }
   chk() { return this.o.now() - this.at > 5 * this.o.every + 10000 ? 'ช่องคำสั่งหยุดเดิน' : this.srv.o.maxConns !== (this.cap || this.def) ? 'เพดานจำนวนเครื่องไม่ตรงกับที่ตั้งไว้' : ''; }
+  status() { return { on: this.o.now() - this.at > 5 * this.o.every + 10000 ? 0 : 1, cap: this.cap, n: this.n, err: this.err }; }
   guards(G) { G.reg({ id: 'owner_on', sys: 'ช่องคำสั่ง', n: 'ช่องคำสั่งยังเดินอยู่ และเพดานจำนวนเครื่องตรงกับที่ตั้งไว้', chk: () => this.chk(), fix: () => { this.load(); this.arm(); } }); }
 }
 function start(srv, o) { fs.mkdirSync(o.dir, { recursive: true, mode: 0o700 }); const w = new Owner(srv, o); srv.S.owner = w; w.arm(); return w; }
