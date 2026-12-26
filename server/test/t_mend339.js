@@ -1,5 +1,5 @@
 'use strict';
-// ชุดทดสอบผู้ลงมือแก้ค่าพลังและยอดในเซฟ รอบ 339 (server/src/mend.js) ใช้สมุดของเกมตัวจริงกับสมุด ตัวเทียบเซฟ และสมุดค่าพลังของเซิร์ฟเวอร์ตัวจริง ไม่เปิดเบราว์เซอร์ โลกจำลองคัดลอกจาก t_power305.js แบบเปิดเกมจริงอยู่ที่ tools/tests-r209/r339/t_mend339.js
+// ชุดทดสอบผู้ลงมือแก้ค่าพลังและยอดในเซฟ รอบ 339 (server/src/mend.js) ใช้สมุดของเกมตัวจริงกับสมุด ตัวเทียบเซฟ และสมุดค่าพลังของเซิร์ฟเวอร์ตัวจริง ไม่เปิดเบราว์เซอร์ โลกจำลองคัดลอกจาก t_power305.js แบบเปิดเกมจริงอยู่ที่ tools/tests-r209/r339/t_pfix339.js
 // ก คนเล่นปกติไม่ถูกแตะ  ข โกงแล้วถูกลดเท่าที่พิสูจน์ได้ ไม่ทำตามก็เก็บเซฟไม่ได้ ใช้ทางนี้ล้างความผิดไม่ได้  ค ขึ้นขั้นเอง ถอยเองและคืนค่า เริ่มบริการใหม่ พังเอง แรงที่ใช้
 // ใช้: node --no-warnings server/test/t_mend339.js   ต้องขึ้น ผ่าน N ไม่ผ่าน 0 (N อยู่ใน tools/gate.js)
 const fs = require('fs'), os = require('os'), path = require('path'), { Money } = require('../src/money'), { Items, loadRules } = require('../src/items'), { Realm } = require('../src/realm'), { Truth } = require('../src/truth'), { PowerBook } = require('../src/power-book'), { start: mendOn, setP } = require('../src/mend'), { BadReq } = require('../src/core'), { device } = require('./led278');

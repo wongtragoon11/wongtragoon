@@ -1,11 +1,11 @@
 // รอบ 339 เซิร์ฟเวอร์ลดค่าพลังที่ไม่ได้จ่าย กับเกมตัวจริงและเซิร์ฟเวอร์ตัวจริง (กฎสูงสุดข้อหก)
-// ใช้: node --no-warnings tools/tests-r209/r339/t_mend339.js index.html   คอมพิวเตอร์ 1 เครื่อง ค่าที่แก้ในเกมเป็นแบบที่ตัวกันในเกมไม่ได้คืนให้เอง
+// ใช้: node --no-warnings tools/tests-r209/r339/t_pfix339.js index.html   คอมพิวเตอร์ 1 เครื่อง ค่าที่แก้ในเกมเป็นแบบที่ตัวกันในเกมไม่ได้คืนให้เอง
 // ก คนเล่นปกติไม่ถูกแตะ  ข แก้ค่าพลังในเครื่อง เซิร์ฟเวอร์สั่ง เกมโหลดใหม่เอง ค่ากลับเท่าที่จ่ายจริง ตัวกันในเกมไม่ดันกลับ และเล่นต่อได้  โครงคัดลอกจาก r305/t_pow305.js
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const path = require('path'), { mk, wrap, sleep, T, done } = require('../r201/lib');
 const until = async (f, ms) => { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await f(); if (v) return v; } catch (e) { } await sleep(150); } return null; };
 (async () => {
-  const file = process.argv[2]; if (!file) { console.error('ใช้: node r339/t_mend339.js ไฟล์เกม'); process.exit(2); }
+  const file = process.argv[2]; if (!file) { console.error('ใช้: node r339/t_pfix339.js ไฟล์เกม'); process.exit(2); }
   const H = await mk(file, {}), th = H.th, BK = [th.money, th.items, th.realm], PW = th.pbook; let off = 0; const now = () => Date.now() + off; PW.o.now = now; th.truth.o.now = now;
   const B = require(path.join(__dirname, '..', '..', '..', 'server', 'src', 'mend.js')).start(th, { want: 2, now, live: 1e9 }); B.tick();
   const A = wrap(await H.client('ลดพลังสามสามเก้า', 'p339a@test.x', {})); await sleep(3000); await A.play(); await A.focus(); const u = await A.page.evaluate(() => window.__FFB_AUTH.currentUser.uid);
