@@ -14,9 +14,10 @@
   "server/test/t_mend339.js",
   "server/test/t_power305.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r339/t_mend339.js"
  ],
- "t": 1798261751316,
+ "t": 1798261834067,
  "branch": "round339",
- "sha": "c0244fba4644"
+ "sha": "0fb34f779f24"
 }
