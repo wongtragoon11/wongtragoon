@@ -55,7 +55,7 @@ class PowerBook {
     const old = up.filter(k => x.w && x.w[k] && x.w[k][2] > (m[k] || 0) && can(k)), cap1 = Object.assign({}, cur); for (const k of old) cap1[k] = Math.min(cur[k], x.w[k][2]);
     wars(old.filter(k => k[0] === 'w'), cap1); for (const k of old) if (k[0] !== 'w') run(k, cap1[k], false);
     wars(up.filter(k => k[0] === 'w' && can(k)), cur);
-    for (const k of up) { if (cur[k] > R.cap(k, st)) { out.push([k, m[k] || 0, cur[k], 'cap']); continue; } if (R.free(k, st)) { m[k] = cur[k]; continue; } if (k[0] !== 'w') run(k, cur[k], true); }
+    for (const k of up) { if (cur[k] > R.cap(k, st)) { if (R.free(k, st)) m[k] = Math.max(m[k] || 0, R.cap(k, st)); else if (k[0] !== 'w') run(k, R.cap(k, st), false); /* รอบ 339 ส่วนที่ไม่เกินเพดานและจ่ายแล้วต้องได้นับ เพราะค่าที่เกินถูกลดลงมาถึงตรงนี้ */ out.push([k, m[k] || 0, cur[k], 'cap']); continue; } if (R.free(k, st)) { m[k] = cur[k]; continue; } if (k[0] !== 'w') run(k, cur[k], true); }
     for (const t of Object.keys(h)) { const i = t.lastIndexOf('.'), k = t.slice(0, i); if (t[0] === 'k' ? m[t] : /^[gls]/.test(t) && (m[k] || 0) >= +t.slice(i + 1)) delete h[t]; } // สิทธิ์ของชั้นที่ได้ไปแล้ว ใช้กับชั้นอื่นไม่ได้
     for (const s of Object.keys(x.f)) { const f = x.f[s]; while (f.length && !f[f.length - 1]) f.pop(); if (!f.length) delete x.f[s]; } return out;
   }
@@ -78,7 +78,7 @@ class PowerBook {
   // เรียกจาก truth.js หลังรู้แล้วว่าเซฟอ่านได้และมีสมุดครบ  o คือเซฟที่แกะแล้ว
   check(uid, o) { try { return this.look(uid, o); } catch (e) { if (!held(e)) { this.err++; this.lastE = String(e && e.message || e).slice(0, 160); } return ''; } }
   look(uid, o) {
-    const S = this.srv.S, R = S.realm, M = S.money, I = S.items; if (!this.on || !R || !M || !I || !R.on || !M.on || !I.on || !R.get(uid) || !M.get(uid) || !I.get(uid) || R.isGm(uid)) return ''; const q = this.q(R), now = this.o.now(), cur = this.R.read(o), st = o.step === undefined ? 0 : Number(o.step), at = q.get.get(uid), row = this.good(at); this.n++;
+    this.res = null; /* รอบ 339 ผลให้ผู้ลงมือแก้ (mend.js) null = รอบนี้ไม่ได้ตรวจ */ const S = this.srv.S, hard = !!S.mend && S.mend.mode('p') === 2, res = [], R = S.realm, M = S.money, I = S.items; if (!this.on || !R || !M || !I || !R.on || !M.on || !I.on || !R.get(uid) || !M.get(uid) || !I.get(uid) || R.isGm(uid)) return ''; const q = this.q(R), now = this.o.now(), cur = this.R.read(o), st = o.step === undefined ? 0 : Number(o.step), at = q.get.get(uid), row = this.good(at); this.n++;
     const z = !at && this.zero(uid), x = row ? row.X : this.blank(), m = row ? row.M : {}, since = row ? row.t : now, late = !at && !z && M.get(uid).first > (M.by.get('born') || 0) + 2 * DAY, bad = [], N = [], W = []; if (!row && !z) for (const k of Object.keys(cur)) { const v = Math.min(cur[k], this.R.cap(k, st)); if (v > 0) m[k] = v; }
     if (this.fq.has(uid)) { const g = this.fq.get(uid); for (const k of Object.keys(g)) if (g[k] > (m[k] || 0)) m[k] = g[k]; this.fq.delete(uid); } const pk = this.scan(uid, x, !row && !z, now), miss = row || z ? this.judge(m, cur, st, x, pk, () => this.given(uid), W) : [], w = {};
     // ค่าที่ยังพิสูจน์ไม่ได้: จำชั้นสูงสุดที่เห็นครั้งแรกกับหัวสมุดของเซฟก้อนนั้นไว้ [เวลา, ตรวจครั้งก่อน, ชั้น, ชุดกับเลขแถวของสมุดสามเล่ม] รายการจ่ายอยู่ในเซฟก้อนเดียวกับผลเสมอ แต่สมุดลงช้ากว่าเซฟได้
@@ -86,8 +86,8 @@ class PowerBook {
     const hd = BOOK.map(([b, k]) => S[k].hd), flat = hd.every(Boolean) ? [].concat(...hd) : [], got = p => p.length < 9 || BOOK.every(([b, k], i) => { const L = S[k], e = L.epOf(uid, L.get(uid), p[3 + 2 * i]); return !!e && e.n >= p[4 + 2 * i]; });
     for (const a of miss) {
       const k = a[0], p = x.w[k], fresh = () => [now, since, a[2]].concat(flat); if (!p || a[1] >= (p[2] || a[2])) { w[k] = fresh(); continue; } const far = now - p[0] >= FAR, ok = got(p); if (now - p[0] < HOLD || (!ok && !far)) { w[k] = p; continue; }
-      const top = Math.min(a[2], p[2] || a[2]); m[k] = Math.max(m[k] || 0, top); if (!ok || (a[3] === 'pay' && x.c > p[1] - 600000)) N.push('pow:half'); else bad.push([k, a[1], top, a[3]]); if (a[2] > top) w[k] = fresh();
-    } x.w = w; bad.push(...this.lucky(x, W));
+      const top = Math.min(a[2], p[2] || a[2]), un = !ok || (a[3] === 'pay' && x.c > p[1] - 600000); if (un || !hard) m[k] = Math.max(m[k] || 0, top); /* ตัดสินจริงแล้ว ค่าที่พิสูจน์ไม่ได้ไม่ถูกรับเข้ายอด เซฟที่ยังมีค่านั้นจึงถูกฟ้องซ้ำจนกว่าจะแก้ */ if (un) N.push('pow:half'); else { bad.push([k, a[1], top, a[3]]); res.push([k, a[1], top, a[3]]); } if (a[2] > top) w[k] = fresh();
+    } x.w = w; this.res = res; bad.push(...this.lucky(x, W));
     if (late) N.push('pow:new'); if (row && !miss.length && !bad.length && row.x === JSON.stringify(x) && row.m === JSON.stringify(m)) return ''; this.up++; this.save(R, uid, m, x, now, bad, N, late ? st : -1); return bad.length ? 'ผิด' : Object.keys(w).length ? 'รอ' : row ? 'ผ่าน' : 'เริ่ม';
   }
   save(R, uid, m, x, now, bad, N, nw) {
