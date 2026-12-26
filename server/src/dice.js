@@ -86,7 +86,7 @@ class Dice {
   even(u) { const a = this.A.get(u); if (a) { a.att = {}; a.pay = {}; a.sa = a.su = 0; this.touch(a); } } // สมุดของคนนี้ขาดช่วง นับครั้งที่จ่ายไม่ครบแล้ว เริ่มนับใหม่
   // ---------- ตัวเดิน ----------
   tick() {
-    const now = this.at = this.o.now(), L = [], dayN = Math.floor(now / DAY); if (!this.mark) { this.mark = 1; L.push({ p: [REG, KEEP + 'c'], v: 2 }); }
+    const now = this.at = this.o.now(), L = [], dayN = Math.floor(now / DAY); if (!this.mark && this.A.size) { this.mark = 1; /* เขียนเมื่อมีคนใช้งานจริงแล้วเท่านั้น เครื่องมือย้ายเซิร์ฟเวอร์เปิดโปรแกรมลองแล้วไฟล์ฐานข้อมูลต้องไม่เปลี่ยน (B316-08 เกิดซ้ำเป็น B342-03) */ L.push({ p: [REG, KEEP + 'c'], v: 2 }); }
     for (const [u, a] of this.A) {
       for (const k of Object.keys(a.k)) { const z = a.kr[k] || [0, 0, 0], w = Math.floor(now / (3 * MIN)), near = (z[0] === w ? z[1] + z[2] : z[0] === w - 1 ? z[1] : 0); if (a.k[k] <= 60 + near || !this.shows(u, k)) { delete a.kt[k]; delete a.ko[k]; continue; } const t = a.kt[k] || (a.kt[k] = [now, a.lt]); if (!a.ko[k] && now - t[0] > 15 * MIN && a.lt > t[0] + MIN) { a.ko[k] = 1; this.cnt.ghost++; if (!this.gray()) this.S.d.bad(u, this.S.d.on > 0 || now - this.S.d.t0 >= this.o.stall); } }
       if (a.dn !== dayN) { if (a.dn) for (const k of Object.keys(a.k)) { a.k[k] = Math.trunc(a.k[k] / 2); if (!a.k[k]) delete a.k[k]; } a.dn = dayN; for (const t of Object.keys(a.pay)) if (!a.ok[t] && (a.att[t] || 0) <= a.pay[t]) { delete a.pay[t]; delete a.att[t]; } }
@@ -97,7 +97,7 @@ class Dice {
   // แต้มของอสูรตัวนั้นเล็กจนหายไปในแต้มที่สะสมไว้มหาศาล (หรือเต็มขั้น) สมุดขั้นพลังไม่มีแถวให้ดู ห้ามนับว่าไม่ได้ล้ม
   shows(u, k) { const M = this.srv.S.realm, s = M && M.get(u), x = M && M.T && M.T.XP && M.T.XP[k]; const b = s && s.b && Math.max(0, ...Object.values(s.b).map(Number).filter(Number.isFinite)); return !!x && b >= 0 && x > b * 1e-14; }
   arm() { clearInterval(this.iv); this.at = this.o.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); }
-  stop() { clearInterval(this.iv); try { this.tick(); this.srv.engine.write(null, [{ p: [REG, KEEP + 'c'], v: 1 }], { admin: true }); } catch (e) { this.oops(e); } }
+  stop() { clearInterval(this.iv); try { this.tick(); if (this.mark) this.srv.engine.write(null, [{ p: [REG, KEEP + 'c'], v: 1 }], { admin: true }); } catch (e) { this.oops(e); } }
   // หน้าสถานะ มีแต่จำนวน: d a ขั้นของสองเรื่อง c หลักฐานที่ตรง  ask คำขอ kill อสูร forge win หลอมกับสำเร็จ again ส่งซ้ำ ok ตรงสิทธิ์ no ไม่มีสิทธิ์ cold ไม่รู้ old เกมรุ่นเก่า ghost ขอโดยไม่ล้ม bare อ้างธูป deny ไม่ให้
   status() { return Object.assign({ d: this.mode('d'), a: this.mode('a'), clean: [this.S.d.hours(), this.S.a.hours()], c: [this.S.d.c, this.S.a.c], back: this.S.d.back + this.S.a.back, acc: this.A.size, gray: this.gray() ? 1 : 0, err: this.err }, this.cnt); }
   warn() { return this.err > 20 ? ['ผู้สุ่มผิดพลาด ' + this.err + ' ครั้ง'] : []; }
