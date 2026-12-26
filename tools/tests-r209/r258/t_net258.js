@@ -31,7 +31,7 @@ const L = require('../r210/lib210');
 
   // ---------- ค. ข้อมูลผู้ติดตามของผู้เล่นอื่นที่อยู่ไกลเจ้าของยังมาครบ ----------
   const me = await ev("(()=>{const z=zoneAt(S.x,S.y);return {x:Math.round(S.x),y:Math.round(S.y),z:z?z.id:''}})()");
-  const put = () => hub.write([['presence/90_90/fk258', { n: 'ผู้เล่นทดสอบไกล', x: 3600, y: 3600, z: me.z, t: Date.now(), lv: 30, pv: 0, sn: 'สำนักทดสอบ', fl: [['ศิษย์ทดสอบ', 'd', me.x + 3, me.y + 2, 20, me.z, 'guard']] }]], null);
+  const put = () => hub.write([['presence/90_90/fk258', { n: 'ผู้เล่นทดสอบไกล', x: 3600, y: 3600, z: me.z, t: Date.now() + off /* เวลาเดียวกับนาฬิกาที่ตั้งให้เครื่องผู้เล่น ไม่อย่างนั้นแถวนี้เก่าเกินอายุเมื่อรันก่อน 20:25 (B350-04) */, lv: 30, pv: 0, sn: 'สำนักทดสอบ', fl: [['ศิษย์ทดสอบ', 'd', me.x + 3, me.y + 2, 20, me.z, 'guard']] }]], null);
   put(); let fol = false; for (let i = 0; i < 12 && !fol; i++) { await sleep(2500); put(); fol = await ev("(window.__XLIVE||[]).some(v=>v&&v.id==='fk258~0'&&v.n==='ศิษย์ทดสอบ')") }
   T('ค1 ผู้ติดตามของผู้เล่นอื่นที่เจ้าของอยู่ไกลยังขึ้นในรายชื่อรอบตัว ภายใน 30 วินาที', fol === true);
   hub.write([['presence/90_90/fk258', null]], null);

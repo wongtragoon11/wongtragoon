@@ -1561,6 +1561,7 @@ reg B348-01 = 1
 reg B350-01 = 1
 reg B350-02 = 1
 reg B350-03 = 1
+reg B350-04 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
