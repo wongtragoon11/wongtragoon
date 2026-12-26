@@ -31,4 +31,4 @@ F6 หมวด สร้างของในเกม (เห็นเฉพ�
 ## เพิ่มชนิดใหม่ทำอย่างไร
 1. server/src/maker.js: เพิ่มใน KIND พร้อมตัวตรวจทุกช่อง
 2. src/game/maker.js: เพิ่มใน KD (ชื่อ ตัววาง ตัวถอน เมนูสร้าง เมนูแก้)
-3. ข้อทดสอบใน server/test/t_maker350.js กับ tools/tests-r209/r350/t_maker350.js แล้วแก้ตารางในไฟล์นี้
+3. ข้อทดสอบใน server/test/t_makersrv350.js กับ tools/tests-r209/r350/t_maker350.js แล้วแก้ตารางในไฟล์นี้
