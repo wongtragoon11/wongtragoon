@@ -1,6 +1,6 @@
 {
  "r": "343",
- "doing": "ปิดผู้ตรวจระบบชั่วคราว (ผู้บงการสั่ง 26 ธ.ค. 15:30) แตะ inspector.js thai-server.js ชุด t_insp272",
+ "doing": "ปิดผู้ตรวจระบบชั่วคราว สวิตช์เดียวใน inspector.js คู่มือใน thai-server.js (ผู้บงการสั่ง 15:30)",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -11,7 +11,7 @@
   "tools/gate.js",
   "tools/tests-r209/r272/t_insp272.js"
  ],
- "t": 1798274636737,
+ "t": 1798274662677,
  "branch": "round343",
  "sha": "2d9f344a147e"
 }
