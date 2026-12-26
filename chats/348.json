@@ -1,20 +1,9 @@
 {
  "r": "348",
  "doing": "แก้ชื่อไอเทม แผงคอใบมีดความว่าง ที่ผู้เล่นแจ้ง พร้อมตัวตรวจคำสลับและกฎแกนกลาง",
- "state": "on",
- "files": [
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "src/game/game-data.js",
-  "src/game/item-economy-system.js",
-  "src/game/update-why.txt",
-  "src/game/world-system.js",
-  "tools/gate.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r258/t_net258.js",
-  "tools/tests-r209/r288/t_names288.js"
- ],
- "t": 1798301714045,
+ "state": "done",
+ "files": [],
+ "t": 1798304323411,
  "branch": "round348",
  "sha": "d7cef1b4edd0"
 }
