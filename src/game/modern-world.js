@@ -32,8 +32,8 @@ try{(()=>{
    if(Array.isArray(REG)&&PA)Object.keys(EXC).forEach(c=>{if(!REG.includes(c))REG.push(c);PA[c]=EXC[c]})}catch(e){ST.err++;ST.last='ลงทะเบียน '+e.message}
   try{const U=window.__KNUSE=window.__KNUSE||[],seen={};Object.keys(PL).forEach(id=>{const P=PL[id];P.o.concat(P.c).forEach(e=>{if(seen[e[0]])return;seen[e[0]]=1;U.push([e[0],'เสียงประตูประจำสถานที่ ('+MATN[P.k]+')'])})})}catch(e){}};
  const EN=()=>HOOK.eng2,AU=()=>window.__AUDIO||{};
- const playL=(L,p,dl,bus,tr)=>{const E2=EN();if(!E2||!E2.c())return false;let miss=0;L.forEach(e=>{if(!E2.buf(e[0])){miss++;E2.want(e[0])}});
-  if(miss){if((tr|0)<4)setTimeout(()=>{try{playL(L,p,dl,bus,(tr|0)+1)}catch(e){ST.err++}},320);return false}
+ const playL=(L,p,dl,bus,tr,ok2)=>{const E2=EN();if(!E2||!E2.c())return false;let miss=0;L.forEach(e=>{if(!E2.buf(e[0])){miss++;E2.want(e[0])}});
+  if(miss){if((tr|0)<4)setTimeout(()=>{try{if(playL(L,p,dl,bus,(tr|0)+1,ok2)&&ok2)ok2()}catch(e){ST.err++}},320);return false}/* รอบ 354: เสียงที่ดังหลังรอถอดรหัสก็นับว่าได้ยิน */
   const KO=(AU().KN||{}).off||{};let ok=false;L.forEach(e=>{const r=E2.env(e[0],{g:Math.min(1.2,e[1]*(p?p.g:1)),at:Math.max(0,(dl||0)+e[2]),off:e[3]>0?e[3]:(KO[e[0]]||0),dur:e[4]>0?e[4]:undefined,att:.004,rel:.07,pan:p?p.pan:0,lp:p?p.lp:0,bus:bus||'skill'});if(r)ok=true});return ok};
  const pass=(id,v)=>{try{build();id=mz(id);const P=PL[id];if(!P||P.bad){ST.miss++;ST.last='ไม่มีเสียงประตู '+id;return false}v=v||'';if(v&&v!=='o'&&!BYC[P.cd+v])v='';
    playL(seqOf(P,v),null,0,'skill');ST.n++;if(v!=='o'){try{mp18(P.cd+v)}catch(e){}}return true}catch(e){ST.err++;ST.last=String((e&&e.message)||e);return false}};
@@ -41,7 +41,7 @@ try{(()=>{
  const door=(a,b,v)=>{const id=of2(a,b);if(!id){ST.miss++;ST.last='ไม่มีเสียงประตูระหว่าง '+a+' กับ '+b;return false}return pass(id,v)};
  const fcode=(a,b)=>{const id=of2(a,b);return id?PL[id].cd:null};
  HOOK.drRx=(code,x,y,o,dl)=>{const q=BYC[code];if(!q)return undefined;try{build();const P=PL[q[0]];if(!P||P.bad)return false;if(o&&typeof o==='object'){const t9=Date.now()+(dl||0)*1000;if(t9-(o.dr186||0)<300)return false;o.dr186=t9}/* คนเดียวส่งเสียงประตูรัวเกินจริงไม่ได้ (กันคนแก้โค้ดส่งรัว) ศิษย์หลายคนตามเข้าประตูพร้อมกันได้ยินชุดเดียว */const A=AU(),p=A.spOf?A.spOf(x,y,45):null;if(!p)return false;
-   const g=p.g*(EN()&&EN().med?EN().med():1);if(!(g>=.03))return false;const ok=playL(seqOf(P,q[1]),{g,pan:p.pan,lp:p.lp},dl,'pl');if(ok){ST.rx++;try{A.SPA.act++}catch(e){}}return ok}catch(e){ST.err++;return false}};
+   const g=p.g*(EN()&&EN().med?EN().med():1);if(!(g>=.03))return false;const hr=()=>{ST.rx++;try{A.SPA.act++}catch(e){}},ok=playL(seqOf(P,q[1]),{g,pan:p.pan,lp:p.lp},dl,'pl',0,hr);if(ok)hr();return ok}catch(e){ST.err++;return false}};
  /* ประตูแต่ละบานพาไปสถานที่ไหน (ใช้ตรวจว่าทุกบานมีเสียง) คืน undefined = ไม่ใช่ประตู */
  const tgt=w=>{if(!w||typeof w!=='object')return undefined;
   if(w.shd)return w.shipIn?'bd_sh'+w.shipIn:w.shipOut?w.z:'';if(w.shdoor)return w.shdoor;if(w.shrback)return w.z;if(w.hmdoor)return w.hmdoor;if(w.hmback||w.hmout)return w.z;
