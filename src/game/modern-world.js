@@ -46,7 +46,7 @@ try{(()=>{
   if(w.shd)return w.shipIn?'bd_sh'+w.shipIn:w.shipOut?w.z:'';if(w.shdoor)return w.shdoor;if(w.shrback)return w.z;if(w.hmdoor)return w.hmdoor;if(w.hmback||w.hmout)return w.z;
   if(w.mjdoor)return w.mjdoor;if(w.mjback||w.mjout)return w.z;if(w.pwdoor)return w.pwdoor;if(w.pwhut)return 'bd_hmw';if(w.pwback||w.pwhutout||w.pwout)return w.z;if(w.pwhouse)return of2('bd_hmwf','bd_hm'+w.ht)||'';
   if(w.swout)return w.z;if(w.sr82==='out')return w.z;if(w.sr82==='go')return of2(w.z,w.to)||'';if(w.npc==='sgdoor')return w.z;
-  if(w.shst||/^บันได/.test(String(w.n||'')))return undefined;let g=null;try{g=w.go}catch(e){g=null}if(!g)return undefined;const nz=zoneAt(g.x,g.y);return nz?of2(w.z,nz.id)||'':''};
+  if(w.mk||w.shst||/^บันได/.test(String(w.n||'')))return undefined;/* รอบ 350: ทางเชื่อมกลางแจ้งที่สร้างเพิ่ม ไม่ใช่ประตูอาคาร ใช้เสียงเปิดประตูกลาง */let g=null;try{g=w.go}catch(e){g=null}if(!g)return undefined;const nz=zoneAt(g.x,g.y);return nz?of2(w.z,nz.id)||'':''};
  const CC={st:null,pk:0,wl:-1,t:0,nc:0};/* ส่วนที่ไม่เปลี่ยนระหว่างเล่นคิดครั้งเดียว ประตูทั้งโลกตรวจใหม่เมื่อจำนวนจุดเปลี่ยนหรือทุก 30 วินาที (ตัวตรวจเบา ไม่กินเวลาเครื่อง) */
  const chk=()=>{const o=[];try{build();const A=AU(),REG=new Set(A.ACTREG||[]),PA=A.PLA||{},K=A.KN||{},KU=K.url||{},KD=K.dur||{};const ids=Object.keys(PL);
   if(!CC.st||(K.pack&&!CC.pk)){CC.pk=K.pack?1:0;const so=new Set(),sc=new Set();let bad=0,dup=0,same=0,fm=0;

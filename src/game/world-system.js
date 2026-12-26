@@ -1029,7 +1029,7 @@ try{
    return{t:a.n+' '+(r.ach[a.id]?'ปลดล็อกแล้ว':'ยังไม่ปลด '+num(c)+' จาก '+num(p[1])),a}}),{ent:x=>{const a=x.a;say(a.n+' : '+a.d+' รางวัล '+rwText(a.r)+(r.ach[a.id]?' ได้รับแล้ว':' ยังไม่ได้รับ'))}})};
  /* ---------- ผู้ชี้ทาง ---------- */
  const NAVK={j:'KeyJ',g:'KeyG',s:'KeyS',y:'KeyY'};
- function bestZone(){let b=null;Z.forEach(z=>{if(z.safe||z.inn||/^bd_/.test(String(z.id))||!z.mons||!z.mons.length||z.nl77)return;const m=z.min|0;if(m>S.step)return;if(!b||m>(b.min|0))b=z});return b}
+ function bestZone(){let b=null;Z.forEach(z=>{if(z.mk||z.safe||z.inn||/^bd_/.test(String(z.id))||!z.mons||!z.mons.length||z.nl77)return;const m=z.min|0;if(m>S.step)return;if(!b||m>(b.min|0))b=z});return b}
  A.navi=function(){const r=r14(),L=[],today=dayKey();
   if(r.pend)L.push({t:'มีเหตุการณ์วาสนารออยู่ กดเพื่อเปิดอ่านต่อ',k:['KeyY',1]});
   if(S.step<stepCap()&&S.exp>=needExp())L.push({t:'แต้มฝึกฝนพอแล้ว กด B เพื่อทะลวงขั้น'});
@@ -1781,7 +1781,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
   window.__HMSN=(zid,x,y)=>zid===PWF?(pwReg(x,y)==='forest'?'ใบไม้และรากไม้ในป่าวิญญาณ':'หญ้าสูงในทุ่งปราณ'):zid===PWZ?'พื้นไม้ไผ่ในกระท่อม':on(zid,x,y)}
  /* อสูร: เลือกชนิดที่อ่อนกว่าผู้ล่า เกิดในเครื่องเราเอง จำนวนตามพื้นที่ */
  const pwRk=k=>{const m=MRM[k];if(m!=null)return m;const d=MD[k];return Math.max(0,((d&&d.lv)||1)-1)};
- const pwPool=()=>{const P=new Set();Z.forEach(z=>{if(z.mj||z.sw||/^bd_/.test(String(z.id)))return;/* รอบ 137: เฉพาะแผนที่ถาวร ทุกเครื่องได้ชุดเดียวกัน */if(Array.isArray(z.mons))z.mons.forEach(k=>{if(MD[k]&&!isBossK(k)&&!MD[k].boss)P.add(k)})});return [...P]};
+ const pwPool=()=>{const P=new Set();Z.forEach(z=>{if(z.mk||z.mj||z.sw||/^bd_/.test(String(z.id)))return;/* รอบ 137: เฉพาะแผนที่ถาวร ทุกเครื่องได้ชุดเดียวกัน */if(Array.isArray(z.mons))z.mons.forEach(k=>{if(MD[k]&&!isBossK(k)&&!MD[k].boss)P.add(k)})});return [...P]};
  const pwKinds=st=>{const P=pwPool();let L=P.filter(k=>{const r=pwRk(k);return r>=st-10&&r<=st-3});if(L.length<2)L=P.filter(k=>pwRk(k)<Math.max(1,st)).sort((a,b)=>pwRk(b)-pwRk(a)||String(a).localeCompare(String(b))).slice(0,3);if(!L.length)L=P.sort((a,b)=>pwRk(a)-pwRk(b)||String(a).localeCompare(String(b))).slice(0,2);
   L.sort((a,b)=>pwRk(a)-pwRk(b)||String(a).localeCompare(String(b)));const h=Math.max(1,Math.ceil(L.length/2));return{all:L,meadow:L.slice(0,h),forest:L.length>1?L.slice(L.length-h):L}};PW.kinds=pwKinds;
  /* รอบ 137: ลานประลองกลางทุ่ง (ตะวันออกของกระท่อม) อสูรไม่เกิดและไม่เดินเข้า */
