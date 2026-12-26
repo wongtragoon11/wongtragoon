@@ -24,9 +24,10 @@
   "tools/itemscan-notes.json",
   "tools/precheck.js",
   "tools/tests-r209/r267/thmode.js",
-  "tools/tests-r209/r350/t_maker350.js"
+  "tools/tests-r209/r350/t_maker350.js",
+  "server/test/t_makersrv350.js"
  ],
- "t": 1798308872682,
+ "t": 1798311600176,
  "branch": "round350",
  "sha": "3aa242b14f93"
 }
