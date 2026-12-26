@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   ".github/workflows/deploy-thai.yml",
+  "CLAUDE.md",
   "FILE_MAP.md",
   "server/deploy/maker-live.sh",
   "server/rules/maker-tables.json",
@@ -12,6 +13,7 @@
   "server/test/t_makersrv350.js",
   "src/game/audio-engine.js",
   "src/game/festival-system.js",
+  "src/game/game-core.js",
   "src/game/game-data.js",
   "src/game/maker.js",
   "src/game/ui-manager.js",
@@ -20,12 +22,10 @@
   "tools/gate.js",
   "tools/maker-send.js",
   "tools/maker-tables.js",
-  "tools/tests-r209/r350/t_maker350.js",
-  "CLAUDE.md",
-  "src/game/game-core.js",
-  "tools/precheck.js"
+  "tools/precheck.js",
+  "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798324123399,
+ "t": 1798324469213,
  "branch": "round353",
- "sha": "1ca4feb94d9b"
+ "sha": "cd8da8a6b957"
 }
