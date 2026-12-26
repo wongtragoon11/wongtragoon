@@ -5,11 +5,14 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/src/maker.js",
   "server/src/server.js",
+  "server/test/t_maker350.js",
   "src/game/audio-engine.js",
   "src/game/game-core.js",
   "src/game/game-data.js",
   "src/game/item-economy-system.js",
+  "src/game/maker.js",
   "src/game/modern-world.js",
   "src/game/sect-npc-system.js",
   "src/game/ui-manager.js",
@@ -20,9 +23,10 @@
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/precheck.js",
-  "tools/tests-r209/r267/thmode.js"
+  "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r350/t_maker350.js"
  ],
- "t": 1798307884971,
+ "t": 1798308872682,
  "branch": "round350",
- "sha": "375ee190d1ad"
+ "sha": "3aa242b14f93"
 }
