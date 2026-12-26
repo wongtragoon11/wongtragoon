@@ -1,7 +1,7 @@
 {
  "r": "345",
  "branch": "round345",
- "sha": "d164a7cf6ecb",
+ "sha": "7069e747e475",
  "files": [
   "CLAUDE.md",
   "server/README.md",
@@ -9,9 +9,11 @@
   "server/src/server.js",
   "tools/gate.js",
   "tools/tests-r209/r274/m_net274.js",
-  "tools/tests-r209/r274/t_net274.js"
+  "tools/tests-r209/r274/t_net274.js",
+  "tools/tests-r209/r312/t_gear312.js",
+  "tools/tests-r209/r326/t_drum326.js"
  ],
- "t": 1798290404508,
+ "t": 1798292188198,
  "doing": "รอบ 345 เปิดบีบอัดช่องสดบนเซิร์ฟเวอร์จริง (server.js install.sh) ให้ลื่นขึ้น ไม่แตะไฟล์เกม",
  "state": "on"
 }
