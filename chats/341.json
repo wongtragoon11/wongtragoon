@@ -9,11 +9,12 @@
   "src/game/boot-slice.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798266238996,
+ "t": 1798267194517,
  "branch": "round341",
- "sha": "258128cd7cb7"
+ "sha": "91fdfd5cc784"
 }
