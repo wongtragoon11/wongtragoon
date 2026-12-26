@@ -233,14 +233,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  let CARM=null,CARL=[];
  const carMask=L=>{try{if(!CARM)CARM=new Uint8Array(N*N);for(const i of CARL)CARM[i]=0;CARL=[];(Array.isArray(L)?L:[]).forEach(p=>{if(!p)return;const l=p[0],t=p[1];if(Number.isInteger(l)&&Number.isInteger(t)&&l>=0&&t>=0&&l<N&&t<N){const i=t*N+l;if(!CARM[i]){CARM[i]=1;CARL.push(i)}}});return CARL.length}catch(e){MW.er('world','ช่องรถจอด',e);return -1}};
  const carMaskN=()=>CARL.length;
- const bfs=(si,isT,av,okT,cm)=>{/* รอบ 220: okT (ถ้าให้มา) = ตารางชนิดพื้นที่ยอมให้ผ่าน ใช้กับเส้นทางของวินมอเตอร์ไซค์ ไม่ให้ตัดผ่านช่องประตูร้านหรือในอาคาร รอบ 223: cm = เดินอ้อมรถที่จอด */const CM=cm&&CARL.length?CARM:null;const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
+ const bfs=(si,isT,av,okT,cm)=>{/* รอบ 220: okT (ถ้าให้มา) = ตารางชนิดพื้นที่ยอมให้ผ่าน ใช้กับเส้นทางของวินมอเตอร์ไซค์ ไม่ให้ตัดผ่านช่องประตูร้านหรือในอาคาร รอบ 223: cm = เดินอ้อมรถที่จอด */const CM=cm&&CARL.length?CARM:null,MB=MKB.size;const t0=Date.now();DIR.fill(0);if(!QQ)QQ=new Int32Array(WALKN+16);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;let hit=-1;
   while(h<tl){const c=QQ[h++];if(isT(c)){hit=c;break}const cx=c%N,cy=(c-cx)/N;
-   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni))||(okT&&!okT[G[ni]])||(CM&&CM[ni]))continue;
+   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)continue;const ni=ny*N+nx;if(DIR[ni]||!WK[G[ni]]||(av&&lane(ni))||(okT&&!okT[G[ni]])||(CM&&CM[ni])||(MB&&mkSol(X0+nx,Y0+ny)))continue;
     if(DX[d]&&DY[d]&&(!WK[G[cy*N+nx]]||!WK[G[ny*N+cx]]))continue;DIR[ni]=d+1;if(tl<QQ.length)QQ[tl++]=ni}}
   W9.bfs++;W9.ms=Date.now()-t0;return{hit,seen:tl}};
  const back=(si,e)=>{const P=[];let c=e,g=0;while(c!==si&&g++<N*N){const d=DIR[c]-1;if(d<0||d>7)return null;P.push(d);c=c-(DY[d]*N+DX[d])}P.reverse();return P};
  /* หาเส้นทางที่ไม่เหยียบช่องทางรถก่อน ไม่พบ (หรือเริ่มหรือจบบนช่องทางรถ) จึงใช้ทุกช่องที่เดินได้ */
- const path=(sl,st,gl,gt,okT,cm)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]],isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT,cm):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT,cm);
+ const path=(sl,st,gl,gt,okT,cm)=>{const si=st*N+sl,gi=gt*N+gl,gw=WK[G[gi]]&&!(MKB.size&&mkSol(X0+gl,Y0+gt)),isT=c=>gw?c===gi:(Math.max(Math.abs(c%N-gl),Math.abs(Math.floor(c/N)-gt))<=1&&c!==si);const av=!lane(si)&&!(gw&&lane(gi));let r=av?bfs(si,isT,1,okT,cm):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT,cm);
   if(r.hit<0&&cm&&CARL.length){r=av?bfs(si,isT,1,okT):null;if(!r||r.hit<0)r=bfs(si,isT,0,okT)}/* รอบ 223: รถปิดทางหมด ใช้ทางเดิมไม่นับรถ */return r.hit<0?null:back(si,r.hit)};
  const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y)||!MW.zone(S.x,S.y))return null;const gp=loc(g.x,g.y),sp=loc(S.x,S.y);if(!gp||!sp){const D9=MW.sys.dist;return D9&&D9.next?D9.next(g):null}/* รอบ 238: เขตใหม่หาเส้นทางในกริดของตัวเอง */
    const gk=gp[0]+','+gp[1],pk=sp[0]+','+sp[1];

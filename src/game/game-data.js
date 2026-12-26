@@ -25,6 +25,10 @@ const realmName=i=>{i=Math.max(0,Math.floor(+i)||0);const m=Math.min(REALM_N.len
 const MKZ={},MKI={};/* รอบ 350 (maker.js): แผนที่และไอเทมที่สร้างเพิ่มในเกม ใช้เสียง พื้น และบรรยากาศของต้นแบบตัวไหน */
 /* รอบ 353 (maker.js): MKR กรอบของสถานที่ที่สร้างเพิ่ม {id,z,n,r:[x1,y1,x2,y2],sf รหัสพื้น,sn ชื่อพื้น,az แผนที่ที่ยืมเสียงบรรยากาศ}  MKF พื้นของแผนที่ที่สร้างเพิ่ม {k รหัสพื้นหรือแผนที่ต้นแบบ,n ชื่อพื้น}  mkAt ช่องนี้อยู่ในสถานที่ไหน  mkAmb เสียงบรรยากาศตรงที่ยืนมาจากแผนที่ไหน */
 const MKR=[],MKF={},mkAt=(x,y)=>{for(let i=0;i<MKR.length;i++){const r=MKR[i].r;if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])return MKR[i]}return null},mkAmb=z=>{const a=z&&MKR.length?mkAt(S.x,S.y):null;return a&&a.az||z};
+/* รอบ 355 (maker-parts.js): MKB ชิ้นส่วนที่ประกอบเอง (พื้น กำแพง ประตู ของตั้ง) แบ่งช่องละ 32 ก้าวให้ค้นเร็ว  so เดินชน  ol เฉพาะขอบสี่ด้าน  dr ช่องประตู เดินผ่านกำแพงได้  sf พื้น  mkSeg ทางเดินตรงของตัวเดินอัตโนมัติชนชิ้นส่วนหรือไม่ */
+const MKB=new Map(),mkCk=(x,y)=>(x>>5)*8192+(y>>5),mkIn=(p,x,y)=>x>=p.x0&&x<=p.x1&&y>=p.y0&&y<=p.y1,mkOn=(p,x,y)=>mkIn(p,x,y)&&(!p.ol||x===p.x0||x===p.x1||y===p.y0||y===p.y1);
+const mkSol=(x,y)=>{const L=MKB.get(mkCk(x,y));let r;if(L)for(let i=L.length-1;i>=0;i--){const p=L[i];if(p.dr){if(mkIn(p,x,y))return undefined}else if(!r&&p.so&&mkOn(p,x,y))r=p}return r},mkFl=(x,y)=>{const L=MKB.get(mkCk(x,y));if(L)for(let i=L.length-1;i>=0;i--){const p=L[i];if(p.sf&&mkIn(p,x,y))return p}return null},mkDr=(x,y)=>{const L=MKB.get(mkCk(x,y));return L&&L.find(p=>p.dr&&mkIn(p,x,y))||null};
+const mkSeg=(x,y,a,b)=>{for(let i=0;i<600&&(x!==a||y!==b);i++){x+=Math.sign(a-x);y+=Math.sign(b-y);if(mkSol(x,y))return true}return false};
 const Z=[{id:'re',n:'ทุ่งกระต่ายตะวันออก',r:[100,-100,250,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rw',n:'ทุ่งกระต่ายตะวันตก',r:[-250,-100,-100,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rn',n:'ริมลำธารกระต่ายเหนือ',r:[-100,-250,100,-100],b:.05,min:0,open:1,mons:['rab'],cnt:100},

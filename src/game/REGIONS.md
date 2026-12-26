@@ -17,7 +17,7 @@
 | 000090 | security-guard.js | 27 | 270 | noclip GMREG |
 | 000100 | game-core.js | 16 | 921 | รอบที่ 68: โหมดลื่นสำหรับคอมสเปกต่ำและโทรศัพท์ (เสียงกระตุก แตก สะดุด) เลือกเองอัตโน… / window.__PERF= |
 | 000110 | audio-engine.js | 14 | 2K | รอบที่ 69: เสียงแตกและกระตุกบนคอมปกติด้วย สาเหตุหลัก: ตัวเล่นเสียงของเบราว์เซอร์ใช้บ… / window.__ABUF= window.__ABUFK= window.__ACOPT= window.__ |
-| 000120 | game-data.js | 23 | 7K | DATA: maps / Z W MD MRM mpw |
+| 000120 | game-data.js | 23 | 8K | DATA: maps / Z W MD MRM mpw |
 | 000130 | game-core.js | 24 | 192 | DX,DY DN |
 | 000140 | ui-manager.js | 54 | 1K | รอบ 122: ช่องที่ 3 เป็นหมวด ผู้คน คำตอบและบทสนทนาของผู้คนในเกม แยกจากแชทโลกของผู้เล่… / CATS CATV $ window.__INLOG= |
 | 000150 | game-core.js | 30 | 5K | รอบที่ 6: tribDay วันที่ล้มเหลวทัณฑ์สายฟ้าล่าสุด tribPend กำลังรับทัณฑ์ hideLv ผู้พั… / SP0 S SAVEH,BAK_MAX,BAK_GAP bakPre bakKeys |
@@ -53,25 +53,25 @@
 | 000420 | game-core.js | 134 | 2K | setInterval() setInterval() setInterval(save) |
 | 000430 | audio-engine.js | 34 | 871 | SOUND ENGINE + AUTOWALK + GATHER / ambOn,walk,lastStep,lastInputT ac later voiceUntil,lastB |
 | 000435 | audio-engine.js | 47 | 1K | รอบ 318: หูของผู้เล่น ปกติอยู่ที่ตัว ตอนส่องกล้องดูเพื่อนย้ายไปอยู่ที่เพื่อน / EAR |
-| 000440 | game-data.js | 74 | 1K | Object.assign(I) PR SHOP.herb.push() SHOP.smith.push() COIN |
+| 000440 | game-data.js | 78 | 1K | Object.assign(I) PR SHOP.herb.push() SHOP.smith.push() COIN |
 | 000450 | item-economy-system.js | 126 | 390 | coinUse |
 | 000460 | game-core.js | 148 | 144 | if(!S.v2){S.v2=1;S.gold=Math.max(S.gold,10000)}if(typeof S.c |
 | 000470 | ui-manager.js | 227 | 122 | document.addEventListe() |
-| 000480 | game-data.js | 83 | 434 | ND,NP Z.forEach() |
+| 000480 | game-data.js | 87 | 434 | ND,NP Z.forEach() |
 | 000490 | game-core.js | 153 | 4K | รอบ 206: โลกปัจจุบันใช้ตัวหาเส้นทางบนกริดของเขต / awT,awHist setInterval() CHK.push() |
 | 000500 | security-guard.js | 141 | 4K | รอบ 143: ล็อกแล้วปลดเองเร็ว ไม่ต้องพูด (เดิมพูดทั้งตอนล็อกและตอนปลด ติดๆ ดับๆ น่ารำค… / saveLockSaid LKF window.__LKF143= window.__LOCKOFF= setI |
 | 000510 | ui-manager.js | 232 | 30K | MOBILE MENU UI / isMob MAIN mobSel,mobSig,mobGrp,mobFocus,mobCtxSig,mobCt |
 | 000520 | game-core.js | 172 | 2K | รอบ 179 (24 พ.ย. 2569 ผู้บงการแจ้ง เปลี่ยนชื่อแล้วชื่อหาย): เลือกชื่อตัวละครตอนเข้าเ… / NAMEOK179 pickName179 CHK.push() (window.__R5FXH=window( |
 | 000530 | security-guard.js | 156 | 796 | PATCH 2 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) / GM_ALLOW S.acct= S.email= S.pname= GM_EMAILS |
 | 000540 | game-core.js | 189 | 22 | PEND,PASS |
-| 000550 | game-data.js | 89 | 1K | LV lvOk reqTxt Object.assign(I) SHOP.herb.push() |
+| 000550 | game-data.js | 93 | 1K | LV lvOk reqTxt Object.assign(I) SHOP.herb.push() |
 | 000560 | security-guard.js | 167 | 434 | PATCH14b ซ่อนจากผู้เล่นทั่วไป / setInterval() KEYS.F8= |
 | 000570 | ui-manager.js | 418 | 13 | renderMob() |
 | 000580 | combat-system.js | 702 | 417 | PATCH 3 (เพิ่มต่อท้าย) บอส ของตก เงิน ช่างฝีมือ เหาะ / BOSSES,BOSS_MS,respMs S.sm= S.sh= S.sx= S.bd= |
-| 000590 | game-data.js | 102 | 2K | Object.assign(I) Object.assign(LV) Object.assign() Object.assign() Object.assign() |
+| 000590 | game-data.js | 106 | 2K | Object.assign(I) Object.assign(LV) Object.assign() Object.assign() Object.assign() |
 | 000600 | item-economy-system.js | 131 | 7K | เก็บของบนพื้น 1 ชิ้น (รอบที่ 5): เอาออกจากพื้นก่อนกันเก็บซ้ำ ตรวจชนิด จำนวน และไอเทม… / takeGround autoLoot dropRowOk dropBad dropChk |
 | 000610 | sect-npc-system.js | 5 | 455 | รอบ 108: ยืนนอกเขตแล้วกด Enter เดิมพัง / npcNear _talk A.talk= A.craft= |
-| 000620 | game-data.js | 117 | 239 | W.push() Object.assign() W.push() |
+| 000620 | game-data.js | 121 | 239 | W.push() Object.assign() W.push() |
 | 000630 | item-economy-system.js | 179 | 554 | รอบที่ 5: ตัวห่อกระเป๋าเดิมยุบเข้า invMenu/useItem ต้นฉบับแล้ว / _ci coinUse= A.equip= |
 | 000640 | combat-system.js | 710 | 372 | A.skills= |
 | 000650 | game-core.js | 194 | 2K | ขี่กระบี่เหาะ (คำสั่ง 31 ตุลาคม 2569 รอบที่ 5: ยกเลิกพลังเหาะ ใช้ลมปราณหลอดเดียว) ลม… / flyOwn canFly FLYMAX flyDrain flyW |
@@ -86,50 +86,50 @@
 | 000740 | ui-manager.js | 456 | 2K | รอบ 149: ราชันอสูรโลกใบเล็กนับเป็นบอส บอกทางแม้อยู่ไกล / A.radar= isBossK A.mradar= A.mradarB= |
 | 000750 | item-economy-system.js | 192 | 1K | A.herbMenu= |
 | 000760 | ui-manager.js | 468 | 2K | Object.assign(KEYS) renderMob() setTimeout() |
-| 000770 | game-data.js | 124 | 14K | PATCH 6 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระดับสร้างรากฐาน ขั้น 1 ถึงขั้นสูงสุด / Object.assign(I) Object.assign(SK) Object.assign(LV) SHO |
-| 000780 | game-data.js | 217 | 67K | รอบที่ 77: อสูรดินแดนใจกลาง (ทะเลดาวกระจาย และทวีปจูเชว่) 50 ชนิดธรรมดา 50 บอสประจำถ… / Object.assign(GV) |
-| 000790 | game-data.js | 225 | 8K | Object.assign(BOSSREQ) window.__NL77B= window.__NL77X= |
-| 000800 | game-data.js | 230 | 22K | Object.assign(I) |
-| 000810 | game-data.js | 234 | 1K | Object.assign(LV) |
-| 000820 | game-data.js | 239 | 26K | window.__LEG84= |
-| 000830 | game-data.js | 243 | 3K | window.__STO84= Object.assign(I) Object.keys(GV).forEac() |
-| 000840 | game-data.js | 252 | 11K | ตารางแผนที่รอบที่ 9: ทุกโซนกว้างยาว 500 ช่อง พิกัดบวก เรียงเป็นตาราง 3 คอลัมน์ (x 50… / G9 |
-| 000850 | game-data.js | 333 | 6K | รอบ 183: ตาน้ำทำให้ตัวคูณรวมอย่างน้อย +120% เดิมแผนที่ที่ตัวคูณเกิน 120% (d2 d3) นั่… / medEye183 medReg183() setInterval() MD.phx.fly= Object.a |
+| 000770 | game-data.js | 128 | 14K | PATCH 6 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระดับสร้างรากฐาน ขั้น 1 ถึงขั้นสูงสุด / Object.assign(I) Object.assign(SK) Object.assign(LV) SHO |
+| 000780 | game-data.js | 221 | 67K | รอบที่ 77: อสูรดินแดนใจกลาง (ทะเลดาวกระจาย และทวีปจูเชว่) 50 ชนิดธรรมดา 50 บอสประจำถ… / Object.assign(GV) |
+| 000790 | game-data.js | 229 | 8K | Object.assign(BOSSREQ) window.__NL77B= window.__NL77X= |
+| 000800 | game-data.js | 234 | 22K | Object.assign(I) |
+| 000810 | game-data.js | 238 | 1K | Object.assign(LV) |
+| 000820 | game-data.js | 243 | 26K | window.__LEG84= |
+| 000830 | game-data.js | 247 | 3K | window.__STO84= Object.assign(I) Object.keys(GV).forEac() |
+| 000840 | game-data.js | 256 | 11K | ตารางแผนที่รอบที่ 9: ทุกโซนกว้างยาว 500 ช่อง พิกัดบวก เรียงเป็นตาราง 3 คอลัมน์ (x 50… / G9 |
+| 000850 | game-data.js | 337 | 6K | รอบ 183: ตาน้ำทำให้ตัวคูณรวมอย่างน้อย +120% เดิมแผนที่ที่ตัวคูณเกิน 120% (d2 d3) นั่… / medEye183 medReg183() setInterval() MD.phx.fly= Object.a |
 | 000860 | item-economy-system.js | 198 | 157 | fdB |
 | 000870 | audio-engine.js | 65 | 412 | รอบ 222 ส่วนที่ 10: เสียงประกาศที่นานๆ ครั้งจะใช้ รอถอดรหัสไฟล์ได้นานถึง 2 วินาที (s… / snd18 annSnd |
 | 000880 | combat-system.js | 722 | 5K | mp18 spInfo SPF18 spSkill |
 | 000890 | item-economy-system.js | 203 | 2K | รอบที่ 20: ในนิยายคัมภีร์วิถีเซียน เรือเหาะ (飞舟) วางหินวิญญาณไว้ในค่ายกลขับเคลื่อน ป… / eatFood bfOf bfSet bfTime bfFill |
 | 000900 | world-system.js | 128 | 3K | boatTrip boatUse |
 | 000910 | item-economy-system.js | 222 | 1K | foodShop shipShop |
-| 000920 | game-data.js | 391 | 1K | รอบที่ 5: หมัดลมปราณ ระยะสูงสุด 5 ก้าว / sk7() sk7() sk7() sk7() sk7() |
+| 000920 | game-data.js | 395 | 1K | รอบที่ 5: หมัดลมปราณ ระยะสูงสุด 5 ก้าว / sk7() sk7() sk7() sk7() sk7() |
 | 000930 | combat-system.js | 762 | 2K | skCd skInfo rngTxt teachMenu |
 | 000940 | sect-npc-system.js | 27 | 907 | hfee healSvc NPC7 _talk7 A.talk= |
-| 000950 | game-data.js | 413 | 488 | W.push() |
+| 000950 | game-data.js | 417 | 488 | W.push() |
 | 000960 | ui-manager.js | 477 | 1K | [รวมจากไฟล์แพตช์ 12] PATCH 8 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ลดข้อความท่วมตอนออโต้ + เม… |
 | 000970 | sect-npc-system.js | 36 | 762 | รอบที่ 15: ตำแหน่งสำนักเพิ่มโบนัสเดิมอีก 10 เปอร์เซ็นต์ของโบนัสต่อขั้นตำแหน่งที่สูงก… / sectB SECT |
-| 000980 | game-data.js | 420 | 1K | Z.push() sk7() sk7() sk7() sk7() |
+| 000980 | game-data.js | 424 | 1K | Z.push() sk7() sk7() sk7() sk7() |
 | 000990 | sect-npc-system.js | 42 | 772 | joinSect sectElder |
 | 001000 | world-system.js | 148 | 700 | tele warpTo |
 | 001010 | sect-npc-system.js | 48 | 2K | Object.assign(NPC7) |
-| 001020 | game-data.js | 431 | 1K | W.push() |
+| 001020 | game-data.js | 435 | 1K | W.push() |
 | 001030 | game-core.js | 214 | 328 | medHall183 medReg183() setInterval() |
 | 001040 | game-core.js | 220 | 18K | [รวมจากไฟล์แพตช์ 12] PATCH 9 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ระบบตรวจสอบบักอัตโนมัติตลอ… |
 | 001050 | ui-manager.js | 489 | 13K | [รวมจากไฟล์แพตช์ 12] PATCH 10 แก้ข้อความท่วมสำหรับผู้เล่นตาบอด: แยกข้อความตอบสนองปุ่… |
 | 001060 | world-system.js | 154 | 7K | [รวมจากไฟล์แพตช์ 12] PATCH 11 (เพิ่มต่อท้าย) วงเวทย์เคลื่อนย้ายทุกเมืองใกล้จุดมาถึง,… / nsT,nsV npcSafe |
 | 001070 | world-system.js | 204 | 9K | [รวมจากไฟล์แพตช์ 12] PATCH 12 (เพิ่มต่อท้าย) ย้ายบอสหมูป่า, ร้านค้า/สมาคมเป็นอาคารมี… |
-| 001080 | game-data.js | 442 | 4K | PATCH 8 สมุนไพรระดับสูงสำหรับเทือกเขาอสูรบรรพกาล (ให้สมกับอสูรและบอสของแผนที่) / Object.assign(I) NP.m= IDESC,SKD,R12IT skDesc Object.ass |
+| 001080 | game-data.js | 446 | 4K | PATCH 8 สมุนไพรระดับสูงสำหรับเทือกเขาอสูรบรรพกาล (ให้สมกับอสูรและบอสของแผนที่) / Object.assign(I) NP.m= IDESC,SKD,R12IT skDesc Object.ass |
 | 001090 | item-economy-system.js | 232 | 29K | รอบที่ 22 (10 พ.ย. 2569): เครื่องประดับ 6 ช่อง อาวุธและเกราะขั้นเทพแปลงกาย ศิลาหลอมศ… / ACSL,ACSK EQSL myEq eqLines selfCard |
 | 001100 | security-guard.js | 175 | 919 | GMC22 gmCat22 |
-| 001110 | game-data.js | 469 | 361 | dropNames |
-| 001120 | game-data.js | 477 | 8K | ขั้นหลอมรวมลมปราณ (ทำเองที่ร้านตีเหล็กและร้านช่างหนังจากของที่อสูรตก ไม่ขายในร้าน) |
-| 001130 | game-data.js | 577 | 14K | คำอธิบายไอเทมทุกชิ้น (IDESC) ใช้ใน descOf ต้นฉบับ: กระเป๋า ร้านค้า ค่ายกลสร้างของ แล… / Object.assign(IDESC) |
-| 001140 | game-data.js | 741 | 4K | วิชาใหม่ทุกขั้น (สร้างด้วย sk7 ต้นฉบับ) + คำอธิบายวิชาทุกวิชา (SKD) หลักสมดุล: ขั้นส… / R12SK sk12 |
-| 001150 | game-data.js | 796 | 8K | คำอธิบายวิชาทุกวิชา (ตัวเลขพลัง ระยะ ปราณ คูลดาวน์ มาจาก skInfo อัตโนมัติ ที่นี่บอกล… / Object.assign(SKD) |
+| 001110 | game-data.js | 473 | 361 | dropNames |
+| 001120 | game-data.js | 481 | 8K | ขั้นหลอมรวมลมปราณ (ทำเองที่ร้านตีเหล็กและร้านช่างหนังจากของที่อสูรตก ไม่ขายในร้าน) |
+| 001130 | game-data.js | 581 | 14K | คำอธิบายไอเทมทุกชิ้น (IDESC) ใช้ใน descOf ต้นฉบับ: กระเป๋า ร้านค้า ค่ายกลสร้างของ แล… / Object.assign(IDESC) |
+| 001140 | game-data.js | 745 | 4K | วิชาใหม่ทุกขั้น (สร้างด้วย sk7 ต้นฉบับ) + คำอธิบายวิชาทุกวิชา (SKD) หลักสมดุล: ขั้นส… / R12SK sk12 |
+| 001150 | game-data.js | 800 | 8K | คำอธิบายวิชาทุกวิชา (ตัวเลขพลัง ระยะ ปราณ คูลดาวน์ มาจาก skInfo อัตโนมัติ ที่นี่บอกล… / Object.assign(SKD) |
 | 001160 | item-economy-system.js | 411 | 12K | PATCH 9 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ร้านแยกตามระดับขั้นใหญ่ + จ่ายด้วยหินวิญญาณหลาย… / MAJOR itemTier,skillTier ST9 fmt9 priceTxt |
 | 001170 | ui-manager.js | 595 | 21K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
 | 001180 | world-system.js | 275 | 5K | PATCH 11 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) เขตปลอดภัยหน้าประตูแผนที่ จุดมาถึงของวงเวทย์เค… / ARR9 ARR_IMM,ARR_HOME,EYE_IMM,EYE_HOME nearB9 EYC9,ARC9 |
 | 001190 | ui-manager.js | 758 | 1K | TIPS.push() NEWS.push() |
-| 001200 | audio-engine.js | 71 | 708K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
+| 001200 | audio-engine.js | 71 | 709K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
 | 001210 | security-guard.js | 182 | 3K | PATCH 15 (เพิ่มต่อท้าย) ปลดล็อกเมนู GM ด้วยรหัสลับ (เก็บเฉพาะค่า Hash) + ปรับบาลานซ์ / MED_HOURS medBase GM_SALT,GM_HASH,GMK gmHash gmBtn |
 | 001220 | ui-manager.js | 771 | 1K | TIPS.push() NEWS.push() renderMob() |
 | 001230 | item-economy-system.js | 494 | 5K | PATCH 17 (เพิ่มต่อท้าย) เช็กอินรายวัน วงล้อโชคชะตา ใจยุทธ์ |
@@ -161,7 +161,7 @@
 | 001490 | ui-manager.js | 846 | 7K | ประกาศอัพเดทและเคล็ดลับ (ตำแหน่งดึงจากผู้คนจริงที่วางแล้ว กันพิกัดในประกาศไม่ตรง) |
 | 001500 | world-system.js | 807 | 33K | รอบที่ 14 (ชุดที่ 1) วาสนาระหว่างเดินทาง สมุดจารึก ผู้ชี้ทาง วิเคราะห์ก่อนทำ (กฎหมวด… |
 | 001510 | sect-npc-system.js | 114 | 45K | รอบที่ 15 (ชุดที่ 1) ตำแหน่งสำนัก แต้มคุณูปการ ภารกิจสำนัก ออกจากสำนัก และตัวตรวจอาค… |
-| 001520 | game-data.js | 886 | 24K | รอบที่ 15 ชุดที่ 4: ของใหม่ประจำเมืองและหมู่บ้าน (อาหาร ยันต์ วัตถุดิบเฉพาะถิ่น อุปก… |
+| 001520 | game-data.js | 890 | 24K | รอบที่ 15 ชุดที่ 4: ของใหม่ประจำเมืองและหมู่บ้าน (อาหาร ยันต์ วัตถุดิบเฉพาะถิ่น อุปก… |
 | 001530 | sect-npc-system.js | 524 | 90K | รอบที่ 15 ชุดที่ 8: สำนักส่วนตัวของผู้เล่น (หมวด 4) แนวคิด: ก่อตั้งสำนักเองได้ยากมาก… |
 | 001540 | ui-manager.js | 885 | 9K | PATCH 40 (รอบที่ 16, 9 พ.ย. 2569) กดตัวอักษรในกระเป๋าเพื่อเลื่อนหาของ เปิดกระเป๋า (I… |
 | 001550 | audio-engine.js | 2013 | 16K | PATCH 42 (รอบที่ 16, 9 พ.ย. 2569) เสียงคุยกับคนใกล้ตัว ปุ่ม ; (รอบ 176: ย้ายไป Shift… |
@@ -332,8 +332,9 @@
 | 003155 | server-dice.js | 6 | 7K | รอบ 342: ขอผลสุ่มของตก หลอม และจารึกจากเซิร์ฟเวอร์ ตัวกันและตัวซ่อม |
 | 003160 | boot-slice.js | 45 | 5K | รอบ 341: เริ่มเกมทีละช่วง ตัวกัน ตัวซ่อม และข่าว / window.__BS341 |
 | 003170 | server-panel.js | 6 | 5K | รอบ 349: เมนู F8 จัดการเซิร์ฟเวอร์ ปุ่มมาจากเซิร์ฟเวอร์ / SP349 |
-| 003180 | maker.js | 7 | 32K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
+| 003180 | maker.js | 7 | 33K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
 | 003190 | maker-build.js | 6 | 16K | รอบ 354 ร้านและอาคารสำเร็จรูป วางครั้งเดียวได้ครบทั้งหลัง / window.__MB354 |
+| 003200 | maker-parts.js | 5 | 20K | รอบ 355 ชุดประกอบ พื้น กำแพง ประตู น้ำ และของตั้ง ประกอบเองทีละชิ้น / window.__MC355 |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 

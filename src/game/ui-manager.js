@@ -319,7 +319,7 @@ function mobCtxList(){const now=Date.now(),L=[],z=zoneAt(S.x,S.y),zid=z&&z.id,H=
  const here=ND.some(a=>!a.dead&&a.x===S.x&&a.y===S.y)||S.ground.some(a=>a&&a.x===S.x&&a.y===S.y);if(keep('pick',here))add('เก็บของตรงนี้',()=>H('Enter'),'pick',1);
  if(PEND){const nz=zoneAt(S.x+DX[PEND.f],S.y+DY[PEND.f]);add('เข้าสู่ '+(nz?nz.n:'เขตถัดไป'),()=>H('Enter'),'pend',1)}
  else{const dr=z?W.find(w=>w.go&&w.z===zid&&dist(S,w)<=1.5):null;if(dr)add(dr.n.replace(/ \(ถึงแล้ว.*\)$/,''),()=>H('Enter'),'door',1)}
- const np=z?npcPick(z):null;/* รอบ 224 ตรวจแก้: คนเดิมไม่สลับไปมา ป้ายบนปุ่มกับคนที่ได้คุยเป็นคนเดียวกัน */if(np)add('คุยกับ '+np.n,()=>H('Enter'),'npc',1);else if(!here&&HOOK.mkHere&&HOOK.mkHere())add('ฟังเรื่อง'+HOOK.mkHere().n,()=>H('Enter'),'mkp',1);/* รอบ 353 สถานที่ที่สร้างเพิ่ม */
+ const np=z?npcPick(z):null;/* รอบ 224 ตรวจแก้: คนเดิมไม่สลับไปมา ป้ายบนปุ่มกับคนที่ได้คุยเป็นคนเดียวกัน */if(np)add((np.mk&&np.obj?'ใช้ ':'คุยกับ ')+np.n,()=>H('Enter'),'npc',1);else if(!here&&HOOK.mkHere&&HOOK.mkHere())add('ฟังเรื่อง'+HOOK.mkHere().n,()=>H('Enter'),'mkp',1);/* รอบ 353 สถานที่ที่สร้างเพิ่ม */
  if(!S.fl){const h=heightAt(S.x,S.y);if(keep('cup',(S.alt||0)<h))add('ปีนขึ้นเขา',()=>H('PageUp'),'cup',1);if(keep('cdn',S.alt>0))add('ปีนลงเขา',()=>H('PageDown'),'cdn')}
  if(S.med)add('ลุกจากสมาธิ',()=>H('KeyZ'),'med');if(S.fl)add('ลงจากกระบี่',()=>H('KeyX'),'fl');
  if(!TB.on&&S.step<stepCap()&&S.exp>=R[S.step][3])add(S.step===9&&!S.inv.some(a=>a.id==='pill_f')?'ทะลวงขั้น (ไม่มีโอสถสร้างรากฐาน สำเร็จ 30 เปอร์เซ็นต์ ล้มเหลวเสียแต้ม 20 เปอร์เซ็นต์)':TRIB[S.step]?'ทะลวงขั้น ต้องผ่านทัณฑ์สายฟ้า '+TRIB[S.step].b+' สาย':'ทะลวงขั้นได้แล้ว',()=>H('KeyB'),'brk',1);

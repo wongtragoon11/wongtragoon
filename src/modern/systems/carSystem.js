@@ -108,7 +108,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ทะลุได้ทุกอย่างนอกจากนี้ (ต้นไม้ รั้ว น้ำ อสูร คน) แบบเดียวกับรอบ 229 ข้ามเขตที่ติดกันได้ (ไม่ต้องกด Enter ที่ทางเข้า) รถข้ามระหว่างโลกปัจจุบันกับโลกอื่นด้วยการขับไม่ได้ ใช้ปุ่ม Backspace เรียกรถ */
  const OWQ=(x,y)=>{try{if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||typeof zoneAt!=='function')return null;const z=zoneAt(x,y);return z&&!z.mw&&!z.inn?z:null}catch(e){return null}};
  const owSol=(x,y)=>{try{return typeof solidAt==='function'?solidAt(x,y)||null:null}catch(e){return null}};
- const owWhy=(x,y)=>{const z=OWQ(x,y);if(!z){let z2=null;try{z2=zoneAt(x,y)}catch(e){}return !z2?'สุดขอบแผนที่':z2.inn?'ผนัง'+z2.n:'ทางเข้าโลกปัจจุบัน'}const b=owSol(x,y);if(b)return 'ผนัง'+(b.n||'อาคาร');
+ const owWhy=(x,y)=>{const z=OWQ(x,y);if(!z){let z2=null;try{z2=zoneAt(x,y)}catch(e){}return !z2?'สุดขอบแผนที่':z2.inn?'ผนัง'+z2.n:'ทางเข้าโลกปัจจุบัน'}const b=owSol(x,y);if(b)return b.bt?b.n:'ผนัง'+(b.n||'อาคาร');
    if(z.min>S.step&&!(typeof godOn==='function'&&godOn()))return 'ทางเข้า'+z.n+' ขั้นพลังยังไม่ถึง';return ''};
  const owCar=()=>!!C.has&&!Wl(C.x,C.y)&&!!OWQ(C.x,C.y);/* รถของเจ้าอยู่นอกโลกปัจจุบัน */
  const owHere=()=>!MW.inMw&&!!OWQ(S.x,S.y);/* เจ้ายืนกลางแจ้งนอกโลกปัจจุบัน */
@@ -130,7 +130,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gtAt=(x,y,all)=>{try{for(const w of gtL(all)){const r=GTK[w.npc]||2;if(Math.abs(w.x-x)<=r&&Math.abs(w.y-y)<=r)return String(w.n||'ทางเข้า').replace(/ \(.*$/,'')}return ''}catch(e){return ''}};
  const owBusy=()=>{try{if(S.fl)return 'ลงจากกระบี่มายืนบนพื้นก่อน';if(S.alt>0)return 'ปีนลงจากเขามายืนบนพื้นก่อน';if(S.shp)return 'อยู่บนเรือ ลงจากเรือก่อน';if(typeof TB!=='undefined'&&TB.on)return 'ทัณฑ์สายฟ้ากำลังจะฟาด ขยับไม่ได้';
    if(S.med)return 'นั่งสมาธิอยู่ กด Z ลุกก่อน';if(window.__PET&&window.__PET.ride)return 'ขี่สัตว์อสูรอยู่ ลงจากสัตว์อสูรก่อน กด Shift E';if(!(S.hp>0))return 'คุณยังไม่ฟื้น';return ''}catch(e){return ''}};
- const carOk=(x,y)=>{try{const W0=Gv(x,y),p=W0&&W0.loc(x,y);return !!p&&!!W0.carL(p[0],p[1])}catch(e){return false}};
+ const carOk=(x,y)=>{try{const W0=Gv(x,y),p=W0&&W0.loc(x,y);return !!p&&!!W0.carL(p[0],p[1])&&!(MKB.size&&mkSol(x,y))}catch(e){return false}};
  const RX9=h=>-DYF[h],RY9=h=>DXF[h];/* ทิศขวาของหัวรถ (คนขับนั่งขวา ตัวรถกินไปทางซ้าย) */
  /* ทางที่ขับมา: tr[0] ช่องคนขับ ช่องถัดไปคือช่องที่ผ่านมาแล้ว [x,y,ทิศ] ยาวไม่พอ = ต่อตรงไปข้างหลังตามทิศของช่องสุดท้าย */
  const trail=(T,tr)=>{const need=T.L-T.fr;const o=tr.slice(0,need);if(!o.length)o.push([C.x,C.y,C.h]);while(o.length<need){const q=o[o.length-1];o.push([q[0]-DXF[q[2]],q[1]-DYF[q[2]],q[2]])}return o};

@@ -29,6 +29,8 @@ const KIND = {
 };
 
 const BD = require('./maker-build'); Object.assign(KIND, BD.kinds(spot, MAX)); // ร้านและอาคารสำเร็จรูป b h (รอบ 354)
+const PT = require('./maker-parts'); Object.assign(KIND, PT.kinds(spot, text)); // ชุดประกอบ c (รอบ 355)
+const GL = d => (d.k === 'c' ? PT.goods(d) : SL(d) ? d.L : []); // ของขายของชิ้นนั้น
 const SL = d => d.k === 's' || d.k === 'h', ROOM = d => d.k === 'z' || d.k === 'h', RZ = /^mk[zh]/;
 
 class Maker {
@@ -56,9 +58,9 @@ class Maker {
   list(me, v) { this.cnt.list++; const o = { ok: 1, v: this.v, me: me ? 1 : 0 }; if (!me && v === this.v) { o.same = 1; return o; } o.L = [...this.D.values()].filter(d => me || d.on || (d.k === 'i' && d.pb)); if (me) o.h = this.H.length; return o; }
   // ของอยู่ในแผนที่ที่สร้างเองหรือไม่ และใครอยู่ในแผนที่นี้บ้าง
   inside(id) { let n = 0; for (const d of this.D.values()) if (d.id !== id && (d.z === id || (d.b && d.b.z === id))) n++; return n; }
-  used(id) { let n = 0; for (const d of this.D.values()) if (SL(d) && d.L.includes(id)) n++; return n; }
+  used(id) { let n = 0; for (const d of this.D.values()) if (GL(d).includes(id)) n++; return n; }
   clash(d) { // ที่ซ้อนกันระหว่างของที่สร้างเอง ของเดิมของเกมเครื่องผู้บงการตรวจก่อนส่ง
-    const P = x => (x.k === 'i' || x.k === 'p' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return BD.clash(d, this.D);
+    const P = x => (x.k === 'i' || x.k === 'p' || x.k === 'c' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return PT.clash(d, this.D) || BD.clash(d, this.D);
   }
   save(id, d, why) { // เขียนของหนึ่งชิ้น (null = ลบ) พร้อมประวัติ ในครั้งเดียว แล้วบอกทุกเครื่อง
     const was = this.D.get(id) || null, pub = !!((was && was.on) || (d && d.on)); if (d) this.D.set(id, d); else this.D.delete(id); if (pub) this.v++;
@@ -74,8 +76,8 @@ class Maker {
     if (!old) this.n++; this.save(id, d); return { ok: 1, d };
   }
   on(m) {
-    const d = this.D.get(m.id); if (!d) return { w: 'gone' }; const on = m.on === 1 ? 1 : 0; if (d.on === on) return { ok: 1, d }; if (on && SL(d) && d.L.some(x => this.D.has(x) && !this.D.get(x).on)) return { w: 'draft' }; if (on) for (const q of [d.z, d.b && d.b.z]) if (q && this.D.has(q) && !this.D.get(q).on) return { w: 'zone' };
-    if (!on && d.k === 'i' && [...this.D.values()].some(s => SL(s) && s.on && s.L.includes(d.id))) return { w: 'used' }; const e = Object.assign({}, d, { on }); delete e.by; if (on) e.pb = 1; this.save(d.id, e); return { ok: 1, d: e };
+    const d = this.D.get(m.id); if (!d) return { w: 'gone' }; const on = m.on === 1 ? 1 : 0; if (d.on === on) return { ok: 1, d }; if (on && d.k === 'c' && PT.ready(d)) return { w: PT.ready(d) }; if (on && GL(d).some(x => this.D.has(x) && !this.D.get(x).on)) return { w: 'draft' }; if (on) for (const q of [d.z, d.b && d.b.z]) if (q && this.D.has(q) && !this.D.get(q).on) return { w: 'zone' };
+    if (!on && d.k === 'i' && [...this.D.values()].some(s => s.on && GL(s).includes(d.id))) return { w: 'used' }; const e = Object.assign({}, d, { on }); delete e.by; if (on) e.pb = 1; this.save(d.id, e); return { ok: 1, d: e };
   }
   del(m) { const d = this.D.get(m.id); if (!d) return { w: 'gone' }; if (d.k === 'i' && d.pb) return { w: 'held' }; if (d.k === 'i' && this.used(d.id)) return { w: 'used' }; if (ROOM(d) && this.inside(d.id)) return { w: 'inside' }; this.save(d.id, null); return { ok: 1 }; }
   undo() {
