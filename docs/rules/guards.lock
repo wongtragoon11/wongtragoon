@@ -1560,6 +1560,7 @@ reg B346-03 = 1
 reg B348-01 = 1
 reg B349-01 = 1
 reg B349-02 = 1
+reg B349-03 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
