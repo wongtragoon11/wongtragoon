@@ -26,6 +26,12 @@ jobs:
       # ทางเข้าของผู้ดูแลเครื่อง (รอบ 316) ล็อกค้างไว้ให้ข้อเครื่องดับข้างล่างเจอเครื่องที่ล็อกแล้วเหมือนเครื่องจริง   สาขา drill/door-* ซ้อมเฉพาะส่วนนี้ (node tools/drill.js --door)
       - name: ทางเข้าของผู้ดูแล
         run: command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null; bash server/test/drill316.sh
+      # แผงปุ่มของผู้บงการ (รอบ 349)
+      - name: แผงปุ่ม
+        if: ${{ !startsWith(github.ref_name, 'drill/door-') }}
+        env:
+          BR: ${{ github.ref_name }}
+        run: bash server/test/drill349.sh
       - name: ทำพังทุกแบบ
         if: ${{ !startsWith(github.ref_name, 'drill/door-') }}
         run: ssh vm "cd /opt/ipo-thai/repo && cp server/test/drill309.js /root/ && DRILL=1 BRANCH='${{ github.ref_name }}' /opt/node22/bin/node --no-warnings /root/drill309.js"

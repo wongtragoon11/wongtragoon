@@ -378,4 +378,5 @@ export const orderByPriority = () => ({ t: 'orderByKey' });
 export const forceLongPolling = () => { };
 export const forceWebSockets = () => { };
 export const thaiHash = v => hashVal(v); // ให้ชุดทดสอบเทียบสูตรลายนิ้วมือกับเซิร์ฟเวอร์
+export const thaiToken = () => Promise.resolve().then(() => ST.tokenFn()); // รอบ 349: บัตรผ่านของคนที่เข้าเกมอยู่ ใช้ยืนยันตัวกับแผงปุ่มของเซิร์ฟเวอร์
 export const THAI_DB = 267;
