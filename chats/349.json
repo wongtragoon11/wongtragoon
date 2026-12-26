@@ -37,9 +37,10 @@
   "src/game/world-system.js",
   "tools/tests-r209/r258/t_net258.js",
   "tools/tests-r209/r288/t_names288.js",
+  "tools/testwords-allow.json",
   "tools/testwords.js"
  ],
- "t": 1798306198781,
+ "t": 1798306320183,
  "branch": "round349",
  "sha": "4ef6300cc3a4"
 }
