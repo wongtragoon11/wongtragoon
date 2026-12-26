@@ -9,12 +9,19 @@
   "src/game/boot-slice.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/interactionSystem.js",
+  "src/modern/systems/shopSystem.js",
   "tools/gate.js",
+  "tools/msglen-allow.json",
   "tools/precheck.js",
   "tools/tests-r209/ffb/harness.js",
+  "tools/tests-r209/r244/t_br244.js",
+  "tools/tests-r209/r257/t_farm257.js",
+  "tools/tests-r209/r284/t_itm284.js",
   "tools/tests-r209/r294/t_boot294.js"
  ],
- "t": 1798269223033,
+ "t": 1798269367711,
  "branch": "round341",
- "sha": "47b09a1586db"
+ "sha": "9e1f462c6687"
 }
