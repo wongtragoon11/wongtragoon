@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบเครื่องมือสร้างของในเกมฝั่งเซิร์ฟเวอร์ (รอบ 350 กฎเหล็กข้อ 49 server/src/maker.js): เซิร์ฟเวอร์จริง กฎฐานข้อมูลจริง สายจริง สมุดเงินและสมุดของตัวจริง
-// รัน: node --no-warnings server/test/t_maker350.js   ต้องขึ้น ผ่าน 29 ไม่ผ่าน 0
+// รัน: node --no-warnings server/test/t_makersrv350.js   ต้องขึ้น ผ่าน 29 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer } = require('../src/server'), maker = require('../src/maker'), money = require('../src/money'), items = require('../src/items'), { Guards } = require('../src/guards'), WebSocket = require('../vendor/ws');
 const RF = path.join(__dirname, '..', '..', 'firebase.rules'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk350-')), DB = path.join(dir, 'x.db');
