@@ -20,9 +20,13 @@
   "src/game/world-system.js",
   "thai-db.js",
   "tools/itemscan-notes.json",
-  "tools/money-tables.js"
+  "tools/money-tables.js",
+  "server/README.md",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r267/thmode.js"
  ],
- "t": 1798268970668,
+ "t": 1798269725431,
  "branch": "round342",
  "sha": "0d9a657af328"
 }
