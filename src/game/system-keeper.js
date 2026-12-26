@@ -27,7 +27,7 @@
  const PM=PV.map(()=>undefined);
  /* ฟังก์ชันในตัวของระบบเก่า (ช่องในวัตถุ) */ const IN=[['001950',()=>window.__EVT,'act'],['001970',()=>window.__AN71,'put'],['001980',()=>window.__PG72,'check']],IM=IN.map(()=>undefined);
  /* สถานที่ประจำที่ตัวตรวจเก่าต้องเจอ และรายการประกาศในเมนูของรอบที่ 71 จำเป็นตัว หายแล้วใส่ตัวเดิมคืน ของที่ตั้งขึ้นและรื้อออกระหว่างเล่น (เรือจอด ผู้ติดตาม สำนัก โลกใบเล็ก เทศกาล) ไม่จำ */
- const must=w=>!!w&&!w.shd&&!w.shf&&!w.fo&&!w.fk&&!w.crv&&!w.ps&&!w.pso&&!w.fst&&!w.pwlay&&!w.pwhouse&&!!(w.shr||w.shst||w.shdoor||w.swout||w.zb7||w.cap7||/^(food18|ship18|sw63|poi_)/.test(String(w.npc||''))),PL=[],ZL=[],GL=[];
+ const must=w=>!!w&&!w.mk&&!w.shd&&!w.shf&&!w.fo&&!w.fk&&!w.crv&&!w.ps&&!w.pso&&!w.fst&&!w.pwlay&&!w.pwhouse&&!!(w.shr||w.shst||w.shdoor||w.swout||w.zb7||w.cap7||/^(food18|ship18|sw63|poi_)/.test(String(w.npc||''))),PL=[],ZL=[],GL=[];
  /* ใส่คืนตรงลำดับเดิม (แผนที่ซ้อนกันได้ แผนที่ที่อยู่ก่อนชนะ) */ const hold=(L,O,id)=>{const s=new Set(L);if(O.every(v=>s.has(v))||id&&!twice(id))return 0;let n=0,p=-1;O.forEach(v=>{const i=L.indexOf(v);if(i>=0){p=i;return}L.splice(++p,0,v);n++});return n};
  /* ---------- แบบที่สอง ค่าผิดรูป: [ส่วน เรื่อง ผิดเมื่อ ตั้งให้ถูก] ห้ามลบของที่เกมไม่รู้จักรหัส (B291-07) ---------- */
  const FX=[['000400','เมนูแผนที่ไม่มีทางกลับ',()=>mode==='menu'&&!!mn&&/^แผนที่ .* หมวด/.test(String(mn.t))&&!fn(mn.back),()=>{mn.back=()=>{try{A.map()}catch(e){mode='play'}}}],
@@ -55,7 +55,7 @@
    const now=Date.now();FX.forEach((f,i)=>{try{if(!f[2]()){FB[i]=0;return}if(FB[i]>=3||!twice('f'+i))return;FB[i]++;f[3]();KP295.set++;O.push([f[0],f[1]+' ผิดรูป ตั้งให้ถูกแล้ว'])}catch(e){KP295.err++;KP295.last=f[1]+' '+String(e&&e.message||e).slice(0,80)}});
    CT.forEach((c,i)=>{if(cut(c[2](),c[3],c[4],CS[i],now)){KP295.cut++;O.push([c[0],c[1]+' ผิดพลาดสะสมเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่'])}});
   }catch(e){KP295.err++;KP295.last=String(e&&e.message||e).slice(0,100)}PD=NX;KP295.ms=Math.max(KP295.ms*.9,performance.now()-t0);return O};
- const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z);GL.push(...GMREG.filter(g=>g&&g.a==='an71'));KP295.on=Date.now();run()};
+ const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z.filter(z=>!z.mk));/* รอบ 354: แผนที่และห้องที่สร้างเพิ่มในเกมถอนได้ระหว่างเล่น ไม่ใส่คืน */GL.push(...GMREG.filter(g=>g&&g.a==='an71'));KP295.on=Date.now();run()};
  KP295.run=run;KP295.must=must;KP295.FB=FB;KP295.fxn=FX.map(f=>f[1]);KP295.n=()=>({tb:MEM.map(m=>m.size),pv:PM.filter(v=>v!==undefined).length+'/'+PV.length,fn:IM.filter(fn).length+'/'+IN.length,w:PL.length,z:ZL.length,ct:CT.filter(c=>ob(c[2]())).length+'/'+CT.length});
  setTimeout(()=>{try{start()}catch(e){KP295.err++;KP295.last='เริ่มไม่สำเร็จ '+String(e&&e.message||e).slice(0,80);try{bugLog('รอบ 295',KP295.last)}catch(x){}}},8500);/* หลังทุกระบบตั้งค่าเสร็จ */
  /* ตัวซ่อมทุกระบบของเกมเรียกทุก 3 วินาที */ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(!KP295.on)return;run().forEach(r=>fx.push(['kp295_'+r[0],r[1]]))});

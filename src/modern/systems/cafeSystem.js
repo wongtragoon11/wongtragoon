@@ -30,10 +30,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CA=()=>{try{const W0=Wd();return W0&&W0.CAF?W0.CAF:null}catch(e){return null}};
  const inCafe=()=>{try{const W0=Wd();return !!(W0&&W0.inCaf&&W0.inCaf())}catch(e){return false}};
  const inLR=r=>{try{const W0=Wd(),q=W0.lq(S.x,S.y);return !!W0&&MW.inMw&&W0.inR(q[0],q[1],r)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ (ระบบแผนที่ lq bo bn) */
- const cfO=()=>{try{const W0=Wd();return W0.bo(S.x,S.y,'f')}catch(e){const W0=Wd();return [W0.X0,W0.Y0]}},cfN=()=>{try{return Wd().bn(S.x,S.y).f}catch(e){return 'ร้านกาแฟ'}};
+ const cfP=(l,t)=>Wd().bp(S.x,S.y,'f',l,t),cfN=()=>{try{return Wd().bn(S.x,S.y).f}catch(e){return 'ร้านกาแฟ'}};
  const atBar=()=>{const C9=CA();return !!C9&&inLR(C9.staff)};/* หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า */
- const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&(o=>Math.hypot(S.x-(o[0]+C9.ord[0]),S.y-(o[1]+C9.ord[1]))<=NEAR)(cfO())}catch(e){return false}};
- const dirTxt=(l,t)=>{try{const W0=Wd(),o=cfO(),dx=o[0]+l-S.x,dy=o[1]+t-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'}catch(e){return ''}};
+ const atOrd=()=>{try{const C9=CA(),W0=Wd();return !!C9&&!!W0&&MW.inMw&&(o=>Math.hypot(S.x-o[0],S.y-o[1])<=NEAR)(cfP(C9.ord[0],C9.ord[1]))}catch(e){return false}};
+ const dirTxt=(l,t)=>{try{const W0=Wd(),o=cfP(l,t),dx=o[0]-S.x,dy=o[1]-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'}catch(e){return ''}};
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
  const tod=()=>{const p=gp();if(!p)return 'day';const h=p.h;return (h>=6&&h<9)||(h>=11&&h<13)||(h>=16&&h<19)?'peak':(h>=9&&h<22)?'day':'night'};
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
@@ -186,7 +186,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(nR())add('เสิร์ฟ พร้อมเสิร์ฟ '+nR()+' แก้ว',()=>{if(!atBar())return tell('ต้องอยู่หลังเคาน์เตอร์บาร์ '+lab(),1);serveM(0)},'mwcfsv',1);return}}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
  const sndNeed=()=>[];/* ระบบเสียงถอดรหัสชุดของร้านกาแฟตามที่อยู่เอง (กลุ่ม cf ใน CTX9) */
  /* ---------- ประตูร้าน: กระดิ่งดังตอนผลักประตูเข้าออก (คนรอบตัวได้ยินด้วยรหัส mwcfbe) ---------- */
- const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfO(),n9=cfN();fxAt('mwcfbell',o9[0]+C9.door[0]+1,o9[1]+C9.door[1],30,.6);act('mwcfbe');
+ const doorTick=now=>{const s=inCafe();if(s===!!CF.in)return;CF.in=s?1:0;if(!MW.inMw)return;const W0=Wd(),C9=CA();if(!W0||!C9)return;const o9=cfP(C9.door[0]+1,C9.door[1]),n9=cfN();fxAt('mwcfbell',o9[0],o9[1],30,.6);act('mwcfbe');
    if(s){CF.ent++;const first=!CF.greet;CF.greet=1;tell('เข้า'+n9+'แล้ว'+(first?' เคาน์เตอร์สั่ง'+dirTxt(C9.ord[0],C9.ord[1]):''));MW.vo('cin')}
    else tell('ออกจาก'+n9+'แล้ว')};
  const HND={mwcfo:ordM,mwcfj:postM};

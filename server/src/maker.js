@@ -19,6 +19,9 @@ const KIND = {
   z: { th: 'แผนที่', mk: (d, o, M) => { const a = spot(d), e = o ? o.e : d.e, w = o ? o.w : d.w, k = o ? o.k9 : M.slot(); return !a ? 'at' : !(typeof e === 'string' && ZID.test(e)) ? 'base' : !SIZE.includes(w) ? 'size' : k < 0 ? 'full' : Object.assign(a, { e, w, k9: k, m: d.m === 1 ? 1 : 0, r: [X0, Y0 + k * STEP, X0 + w, Y0 + k * STEP + w] }); } }, // ขนาดและช่องของแผนที่เปลี่ยนไม่ได้หลังสร้าง ของที่วางไว้ข้างในจะตกขอบ
 };
 
+const BD = require('./maker-build'); Object.assign(KIND, BD.kinds(spot, MAX)); // ร้านและอาคารสำเร็จรูป b h (รอบ 354)
+const SL = d => d.k === 's' || d.k === 'h', ROOM = d => d.k === 'z' || d.k === 'h', RZ = /^mk[zh]/;
+
 class Maker {
   constructor(srv, o) {
     this.srv = srv; this.o = Object.assign({ owner: '', log: () => { } }, o); this.err = 0; this.lastE = ''; this.cnt = { put: 0, no: 0, deny: 0, list: 0 }; this.tk = new Map(); this.load();
@@ -38,9 +41,9 @@ class Maker {
   list(me, v) { this.cnt.list++; const o = { ok: 1, v: this.v, me: me ? 1 : 0 }; if (!me && v === this.v) { o.same = 1; return o; } o.L = [...this.D.values()].filter(d => me || d.on || (d.k === 'i' && d.pb)); if (me) o.h = this.H.length; return o; }
   // ของอยู่ในแผนที่ที่สร้างเองหรือไม่ และใครอยู่ในแผนที่นี้บ้าง
   inside(id) { let n = 0; for (const d of this.D.values()) if (d.id !== id && (d.z === id || (d.b && d.b.z === id))) n++; return n; }
-  used(id) { let n = 0; for (const d of this.D.values()) if (d.k === 's' && d.L.includes(id)) n++; return n; }
+  used(id) { let n = 0; for (const d of this.D.values()) if (SL(d) && d.L.includes(id)) n++; return n; }
   clash(d) { // ที่ซ้อนกันระหว่างของที่สร้างเอง ของเดิมของเกมเครื่องผู้บงการตรวจก่อนส่ง
-    const P = x => (x.k === 'i' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return '';
+    const P = x => (x.k === 'i' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return BD.clash(d, this.D);
   }
   save(id, d, why) { // เขียนของหนึ่งชิ้น (null = ลบ) พร้อมประวัติ ในครั้งเดียว แล้วบอกทุกเครื่อง
     const was = this.D.get(id) || null, pub = !!((was && was.on) || (d && d.on)); if (d) this.D.set(id, d); else this.D.delete(id); if (pub) this.v++;
@@ -52,17 +55,17 @@ class Maker {
   put(m) {
     const d0 = m.d; if (!d0 || typeof d0 !== 'object') return { w: 'bad' }; const old = m.id === undefined ? null : this.D.get(m.id); if (m.id !== undefined && !old) return { w: 'gone' }; const k = old ? old.k : d0.k, K = Object.prototype.hasOwnProperty.call(KIND, k) ? KIND[k] : null; if (!K) return { w: 'bad' };
     if (!old && this.D.size >= MAX.all) return { w: 'full' }; const n = text(d0.n, 2, 40); if (!n) return { w: 'name0' }; const r = K.mk(d0, old, this); if (typeof r === 'string') return { w: r };
-    const id = old ? old.id : 'mk' + k + (this.n + 1).toString(36), d = Object.assign({ id, k, n, on: old ? old.on : 0 }, r); if (old && old.pb) d.pb = 1; if (d.z && /^mkz/.test(d.z) && !this.D.has(d.z)) return { w: 'at' }; const c = this.clash(d); if (c) return { w: c };
+    const id = old ? old.id : 'mk' + k + (this.n + 1).toString(36), d = Object.assign({ id, k, n, on: old ? old.on : 0 }, r); if (old && old.pb) d.pb = 1; if (d.z && RZ.test(d.z) && !this.D.has(d.z)) return { w: 'at' }; const c = this.clash(d); if (c) return { w: c };
     if (!old) this.n++; this.save(id, d); return { ok: 1, d };
   }
   on(m) {
-    const d = this.D.get(m.id); if (!d) return { w: 'gone' }; const on = m.on === 1 ? 1 : 0; if (d.on === on) return { ok: 1, d }; if (on && d.k === 's' && d.L.some(x => this.D.has(x) && !this.D.get(x).on)) return { w: 'draft' }; if (on) for (const q of [d.z, d.b && d.b.z]) if (q && this.D.has(q) && !this.D.get(q).on) return { w: 'zone' };
-    if (!on && d.k === 'i' && [...this.D.values()].some(s => s.k === 's' && s.on && s.L.includes(d.id))) return { w: 'used' }; const e = Object.assign({}, d, { on }); if (on) e.pb = 1; this.save(d.id, e); return { ok: 1, d: e };
+    const d = this.D.get(m.id); if (!d) return { w: 'gone' }; const on = m.on === 1 ? 1 : 0; if (d.on === on) return { ok: 1, d }; if (on && SL(d) && d.L.some(x => this.D.has(x) && !this.D.get(x).on)) return { w: 'draft' }; if (on) for (const q of [d.z, d.b && d.b.z]) if (q && this.D.has(q) && !this.D.get(q).on) return { w: 'zone' };
+    if (!on && d.k === 'i' && [...this.D.values()].some(s => SL(s) && s.on && s.L.includes(d.id))) return { w: 'used' }; const e = Object.assign({}, d, { on }); if (on) e.pb = 1; this.save(d.id, e); return { ok: 1, d: e };
   }
-  del(m) { const d = this.D.get(m.id); if (!d) return { w: 'gone' }; if (d.k === 'i' && d.pb) return { w: 'held' }; if (d.k === 'i' && this.used(d.id)) return { w: 'used' }; if (d.k === 'z' && this.inside(d.id)) return { w: 'inside' }; this.save(d.id, null); return { ok: 1 }; }
+  del(m) { const d = this.D.get(m.id); if (!d) return { w: 'gone' }; if (d.k === 'i' && d.pb) return { w: 'held' }; if (d.k === 'i' && this.used(d.id)) return { w: 'used' }; if (ROOM(d) && this.inside(d.id)) return { w: 'inside' }; this.save(d.id, null); return { ok: 1 }; }
   undo() {
     const h = this.H[this.H.length - 1]; if (!h) return { w: 'none' }; const cur = this.D.get(h.i) || null; let p = h.p; if (!p && !cur) { this.H.pop(); return this.undo(); }
-    if (!p && cur.k === 'z' && this.inside(h.i)) return { w: 'inside' }; if (!p && cur.k === 'i' && this.used(h.i)) return { w: 'used' }; if (cur && cur.pb && cur.k === 'i') p = Object.assign({}, p || cur, { pb: 1, p: cur.p }, p ? {} : { on: 0 }); if (p && p.z && /^mkz/.test(p.z) && !this.D.has(p.z)) return { w: 'zone' }; if (p && this.clash(p)) return { w: 'over' };
+    if (!p && ROOM(cur) && this.inside(h.i)) return { w: 'inside' }; if (!p && cur.k === 'i' && this.used(h.i)) return { w: 'used' }; if (cur && cur.pb && cur.k === 'i') p = Object.assign({}, p || cur, { pb: 1, p: cur.p }, p ? {} : { on: 0 }); if (p && p.z && RZ.test(p.z) && !this.D.has(p.z)) return { w: 'zone' }; if (p && this.clash(p)) return { w: 'over' };
     this.H.pop(); this.save(h.i, p, 'undo'); return { ok: 1, n: (p || cur).n, gone: p ? 0 : 1 };
   }
   op(c, m) {

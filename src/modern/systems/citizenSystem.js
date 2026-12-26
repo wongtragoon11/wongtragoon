@@ -28,7 +28,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const voxA=function(){voxSet(!on);try{const c=HOOK.setCat&&HOOK.setCat.list.find(x=>x.id==='snd');if(c){c.f();const k=(mn.items||[]).findIndex(x=>x&&x.a==='mwvox');if(k>=0)mn.i=k}}catch(e){bad('เปิดเมนูเสียงคืน',e)}say(on?'เปิดเสียงพูดของผู้คนแล้ว':'ปิดเสียงพูดของผู้คนแล้ว',1)};
  /* ---------- ตำแหน่งของคนพูด (พิกัดในย่านรื่นรมย์ บวกจุดเริ่มของสาขาที่ใกล้) ---------- */
  const PT0={sev:[336,317],sevc:[336,321],bar:[387,323],cus:[393,323],guard:[307,283],juris:[479,81]},R0={sev:26,bar:24,cus:24,guard:26,juris:22,mk:36,ppl:30,pa:75};
- const bo=(x,y,k)=>{try{return Wd().bo(x,y,k)}catch(e){const W0=Wd();return [W0.X0,W0.Y0]}},at0=(p,x,y,k)=>{const o=bo(x,y,k);return [o[0]+p[0],o[1]+p[1]]};
+ const bp=(x,y,k,l,t)=>{try{return Wd().bp(x,y,k,l,t)}catch(e){const W0=Wd();return [W0.X0+l,W0.Y0+t]}},at0=(p,x,y,k)=>bp(x,y,k,p[0],p[1]);
  const clerk=()=>{const h=hr();return h>=22||h<6?'sev_m':'sev_f'},bari=()=>{const h=hr();return h>=15?'bar_m':'bar_f'};
  /* คนที่ยืนอยู่ในย่านรื่นรมย์ตามเวลาของย่าน (หนึ่งวันในย่านคือหนึ่งชั่วโมงจริง) เดินไปหาได้ด้วย Tab และ M กด Enter คุยด้วย เดินผ่านได้ ไม่ขวางทาง */
  const PPL=[{k:'un',w:'uncle',n:'คุณลุงมาเดินออกกำลังกาย',l:152,t:352,hr:[[5,9]]},{k:'gp',w:'gramp',n:'คุณตานั่งเล่นในสวน',l:134,t:449,hr:[[6,9],[15,19]]},{k:'gi',w:'girl',n:'น้องแป้ง',l:148,t:468,hr:[[15,19]]},{k:'bo',w:'boy',n:'น้องภูมิ',l:153,t:468,hr:[[15,19]]},
@@ -114,11 +114,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const call=(s,tg,k)=>{const w=sel(s),o9=ix(w,tg),g=ix(w,'gn'),T=!o9.length||g.length&&hs(k,12)%4===0?g:o9;return T.length?T[hs(k,13)%T.length]:-1};
  const seq2=(a,b,p,q)=>a<0||b<0?null:[[a,p[0],p[1],0],[b,q[0],q[1],Math.round(dur(a)*1000)+300]];
  const SRC=[
-  {id:'mk',per:9000,f:k=>{const M=MW.sys.market;if(!M||!M.openList)return null;const T=M.openList(M.tNow()).filter(s=>MTG[s.k]);if(!T.length)return null;const s=T[hs(k,11)%T.length],a=M.stRow(s.k),O=M.MO();return a?[[call(s,MTG[s.k],k),O[0]+a[1],O[1]+a[2],0]]:null},R:R0.mk},
+  {id:'mk',per:9000,f:k=>{const M=MW.sys.market;if(!M||!M.openList)return null;const T=M.openList(M.tNow()).filter(s=>MTG[s.k]);if(!T.length)return null;const s=T[hs(k,11)%T.length],a=M.stRow(s.k),O=a?M.MP(a[1],a[2]):null;return O?[[call(s,MTG[s.k],k),O[0],O[1],0]]:null},R:R0.mk},
   {id:'cp',per:11000,f:k=>{const I=MW.sys.isle,D=DS();if(!I||!I.CPS||!D||!D.ZM.mw4||D.here()!==D.ZM.mw4)return null;const h=hr(),T=I.CPS.filter(s=>h>=s.o&&h<s.c);if(!T.length)return null;const s=T[hs(k,21)%T.length],w=D.PTL.find(q=>q.npc==='mwics'&&q.sk===s.k);return w?[[call(s,CTG[s.k],k),w.x,w.y,0]]:null},R:R0.mk},
   {id:'kd',per:43000,f:(k,h)=>isAt(PK.gi,h)&&MW.in1w?seq2(i1('boy','r1'),i1('girl','r1'),pXY(PK.bo),pXY(PK.gi)):null,R:R0.ppl},
   {id:'mm',per:57000,f:(k,h)=>{if(!isAt(PK.mo,h)||!MW.in1w)return null;const t='v'+(1+hs(k,31)%3),a=pXY(PK.mo);return seq2(i1('tot',t),i1('mom',t),a,a)},R:R0.ppl},
-  {id:'cf',per:31000,f:(k,h)=>{if(h<8||h>=21||!inC())return null;const j=hs(k,41)%5,W0=Wd(),b=W0.CAF.tb[hs(k,42)%W0.CAF.tb.length],o=bo(S.x,S.y,'f'),p=[o[0]+b[0],o[1]+b[1]],c=[o[0]+PT0.cus[0]+2,o[1]+PT0.cus[1]+2];let bz=false;try{bz=!!MW.sys.cafe.B.on}catch(e){}
+  {id:'cf',per:31000,f:(k,h)=>{if(h<8||h>=21||!inC())return null;const j=hs(k,41)%5,W0=Wd(),b=W0.CAF.tb[hs(k,42)%W0.CAF.tb.length],p=bp(S.x,S.y,'f',b[0],b[1]),c=bp(S.x,S.y,'f',PT0.cus[0]+2,PT0.cus[1]+2);let bz=false;try{bz=!!MW.sys.cafe.B.on}catch(e){}
     if(j===0)return seq2(i1('stu_f','c1'),i1('stu_m','c1'),p,p);if(j===1)return seq2(i1('stu_m','c2'),i1('stu_f','c2'),p,p);if(j===2)return bz?null:[[i1('off_f','c3'),c[0],c[1],0]];if(j===3)return bz?null:[[i1('prog','c4'),c[0],c[1],0]];return [[i1('mom','c5'),p[0],p[1],0]]},R:R0.cus}];
  const near=(a,R)=>a.some(e=>Math.hypot(e[1]-S.x,e[2]-S.y)<=R+12),SL={};
  const ambTick=()=>{const ms=srv(),h=hr(),z=MW.zone(S.x,S.y);MW.in1w=!!z&&z.id==='mw1';SRC.forEach(s=>{const k=Math.floor(ms/s.per),o=SL[s.id],first=!o||Math.abs(k-o.k)>1;if(o&&o.k===k)return;SL[s.id]={k};if(!z||!ambOn||!on)return;

@@ -228,7 +228,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const SLG=['mwput','mwbeep','mwrcpt','mwbag','mwsdoor','mwchime','mwpickp','mwpickb','mwmicro'];
  const SLW=[['pay',4],['door',2],['pick',3],['micro',1]];
  const slRnd=(a,b)=>a+Math.random()*(b-a);
- const slPlay=e=>{try{const W0=MW.sys.world;const o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],ok=!!HOOK.sndAt(e.k,o[0]+e.x,o[1]+e.y,60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
+ const slPlay=e=>{try{const W0=MW.sys.world;const o=W0.bp(S.x,S.y,'s',e.x,e.y),ok=!!HOOK.sndAt(e.k,o[0],o[1],60,(GRP9[e.k]?GRP9[e.k][2]:.7)*.6);if(ok)SL.ev++;else SL.miss++;SL.last=e.k}catch(err){SL.err++;MW.er('audio','เสียงชีวิตในร้าน',err)}};
  const slIn=()=>{try{const SH=MW.sys.shop,W0=MW.sys.world;return !!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO)}catch(e){return false}};
  const stLife=now=>{try{if(!slIn()){SL.q.length=0;SL.next=0;return}
    while(SL.q.length&&SL.q[0].t<=now)slPlay(SL.q.shift());
@@ -456,8 +456,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const inS=!!(MW.inMw&&ambOn&&!document.hidden&&SH&&SH.inStore&&SH.inStore()&&W0&&W0.STO&&Array.isArray(W0.STO.cool));
    if(!inS){if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=0;return}
    const U=AU();if(!U||!U.KN||!U.KN.url[COOL.F])return;if(!U.KN.buf[COOL.F]){if(U.knWant)U.knWant(COOL.F,1);return}
-   const c=W0.STO.cool,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],o=W0.bo?W0.bo(S.x,S.y,'s'):[W0.X0,W0.Y0],lx=q[0],ly=q[1],cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy);
-   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(o[0]+cx,o[1]+cy,COOL.R+2):null;
+   const c=W0.STO.cool,q=W0.lq?W0.lq(S.x,S.y):[S.x-W0.X0,S.y-W0.Y0],lx=q[0],ly=q[1],cx=Math.max(c[0],Math.min(c[2],lx)),cy=Math.max(c[1],Math.min(c[3],ly)),d=Math.hypot(lx-cx,ly-cy),o=W0.bp(S.x,S.y,'s',cx,cy);
+   const g=d>=COOL.R?0:COOL.G*Math.pow(1-d/COOL.R,1.2)*(U.med?U.med():1),p=HOOK.spAt?HOOK.spAt(o[0],o[1],COOL.R+2):null;
    if(g>.003){HOOK.bedSet('mwcl',COOL.F,g,p?p.pan:0,20000,1,.6);COOL.on=1;COOL.n++}else if(COOL.on){HOOK.bedSet('mwcl',null,0);COOL.on=0}COOL.g=g}catch(e){COOL.err++;MW.er('audio','เสียงตู้แช่',e)}};
  /* พื้นที่เปิดที่มีเสียงธรรมชาติ: สวนสาธารณะ (ดังเต็ม) และที่ดินว่างลานกรวด (0.8 ของสวน ต้นไม้น้อยกว่า) [พื้นที่ ตัวคูณ] */
  /* รอบ 221: ลูปบรรยากาศในร้านกาแฟรื่นรมย์ (ชั้นเสียง mwcf) ดังเฉพาะตอนอยู่ในตัวอาคารร้านกาแฟ เบาลงช่วงกลางดึกของเกม (22 นาฬิกาถึงก่อน 6 นาฬิกา ลูกค้าน้อย) ไม่หรี่ตอนเปิดเมนู ปิดเมื่อปิดเสียงบรรยากาศ หน้าเกมถูกซ่อน หรือออกจากร้าน */

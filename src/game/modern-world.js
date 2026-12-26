@@ -10,7 +10,8 @@ try{(()=>{
  const kind=id=>{if(/^(bd_hmwf|mj\d|sr\da|sw\d)$/.test(id))return 'portal';if(/^sr\d[bc]$/.test(id)||/^bd_mr\d_\d+$/.test(id)||/^bd_h[mr]3(_\d+)?$/.test(id))return 'stone';
   if(/^bd_h[mr]5(_\d+)?$/.test(id))return 'jade';if(/^bd_h[mr]1(_\d+)?$/.test(id)||/^bd_h(mw|rw_\d+)$/.test(id))return 'bamboo';if(/^(sgcab\d+|bd_sh\d|bd_shr\d+)$/.test(id))return 'ship';
   if(/^(bd_trade|bd_auc|bd_arena|k4|ps_in|nlh_hall|bd_hm4|bd_hm6|csr_.+_hall|csr_nlc_palace_throne)$/.test(id))return 'heavy';if(/^(bd_forge|bd_rarm|nlb_.+_(forge|refine)|csr_.+_(tres|ptres))$/.test(id))return 'metal';return 'wood'};
- const isPl=z=>!!z&&typeof z.id==='string'&&(z.inn?!/^bd_sh\dd\d$/.test(z.id)&&z.id!=='nlh_auc':/^(k4|bd_hmwf|mj\d|sr\d[abc]|sw\d)$/.test(z.id));
+ const mz=id=>MKZ[id]||id;/* รอบ 354: อาคารที่สร้างเพิ่มใช้เสียงประตูของแบบห้อง ทุกเครื่องจึงได้ยินชุดเดียวกัน ไม่ว่าอาคารมาก่อนหรือหลังคิดตาราง */
+ const isPl=z=>!!z&&!z.mk&&typeof z.id==='string'&&(z.inn?!/^bd_sh\dd\d$/.test(z.id)&&z.id!=='nlh_auc':/^(k4|bd_hmwf|mj\d|sr\d[abc]|sw\d)$/.test(z.id));
  const DEP=id=>/^(bd_hr\d_\d+|bd_hrw_\d+|bd_shr\d+|bd_mr\d_\d+|sr\dc)$/.test(id)?3:/^(bd_hm\d|bd_hmw|sr\db)$/.test(id)?2:1;
  const h6=s=>{let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return ('00000'+(h%2176782336).toString(36)).slice(-6)};
  const sig=L=>L.map(e=>e[0]+'@'+e[3]+'+'+e[4]).sort().join('|');
@@ -34,9 +35,9 @@ try{(()=>{
  const playL=(L,p,dl,bus,tr)=>{const E2=EN();if(!E2||!E2.c())return false;let miss=0;L.forEach(e=>{if(!E2.buf(e[0])){miss++;E2.want(e[0])}});
   if(miss){if((tr|0)<4)setTimeout(()=>{try{playL(L,p,dl,bus,(tr|0)+1)}catch(e){ST.err++}},320);return false}
   const KO=(AU().KN||{}).off||{};let ok=false;L.forEach(e=>{const r=E2.env(e[0],{g:Math.min(1.2,e[1]*(p?p.g:1)),at:Math.max(0,(dl||0)+e[2]),off:e[3]>0?e[3]:(KO[e[0]]||0),dur:e[4]>0?e[4]:undefined,att:.004,rel:.07,pan:p?p.pan:0,lp:p?p.lp:0,bus:bus||'skill'});if(r)ok=true});return ok};
- const pass=(id,v)=>{try{build();const P=PL[id];if(!P||P.bad){ST.miss++;ST.last='ไม่มีเสียงประตู '+id;return false}v=v||'';if(v&&v!=='o'&&!BYC[P.cd+v])v='';
+ const pass=(id,v)=>{try{build();id=mz(id);const P=PL[id];if(!P||P.bad){ST.miss++;ST.last='ไม่มีเสียงประตู '+id;return false}v=v||'';if(v&&v!=='o'&&!BYC[P.cd+v])v='';
    playL(seqOf(P,v),null,0,'skill');ST.n++;if(v!=='o'){try{mp18(P.cd+v)}catch(e){}}return true}catch(e){ST.err++;ST.last=String((e&&e.message)||e);return false}};
- const of2=(a,b)=>{build();const A=PL[a]&&!PL[a].bad?a:null,B=PL[b]&&!PL[b].bad?b:null;if(A&&B)return DEP(A)>DEP(B)?A:B;return B||A||null};
+ const of2=(a,b)=>{build();a=mz(a);b=mz(b);const A=PL[a]&&!PL[a].bad?a:null,B=PL[b]&&!PL[b].bad?b:null;if(A&&B)return DEP(A)>DEP(B)?A:B;return B||A||null};
  const door=(a,b,v)=>{const id=of2(a,b);if(!id){ST.miss++;ST.last='ไม่มีเสียงประตูระหว่าง '+a+' กับ '+b;return false}return pass(id,v)};
  const fcode=(a,b)=>{const id=of2(a,b);return id?PL[id].cd:null};
  HOOK.drRx=(code,x,y,o,dl)=>{const q=BYC[code];if(!q)return undefined;try{build();const P=PL[q[0]];if(!P||P.bad)return false;if(o&&typeof o==='object'){const t9=Date.now()+(dl||0)*1000;if(t9-(o.dr186||0)<300)return false;o.dr186=t9}/* คนเดียวส่งเสียงประตูรัวเกินจริงไม่ได้ (กันคนแก้โค้ดส่งรัว) ศิษย์หลายคนตามเข้าประตูพร้อมกันได้ยินชุดเดียว */const A=AU(),p=A.spOf?A.spOf(x,y,45):null;if(!p)return false;
