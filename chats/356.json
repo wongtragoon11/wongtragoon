@@ -17,11 +17,12 @@
   "src/modern/systems/carSystem.js",
   "src/modern/systems/districtSystem.js",
   "tools/gate.js",
+  "tools/moneyscan-allow.json",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r356/t_road356.js"
  ],
- "t": 1798344702461,
+ "t": 1798344808753,
  "branch": "round356",
- "sha": "507f834b930a"
+ "sha": "ce3e8c0979f9"
 }
