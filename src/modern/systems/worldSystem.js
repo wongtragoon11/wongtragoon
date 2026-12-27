@@ -101,7 +101,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {const P=CAF.plot;R(P[0],P[1],P[0]+1,P[3],T.FENCE);R(P[2]-1,P[1],P[2],P[3],T.FENCE);R(P[0],P[3]-1,P[2],P[3],T.FENCE);R(...CAF.fc,T.PLAZA);R(...CAF.b,T.BLDG);R(...CAF.in,T.FLOOR);R(...CAF.door,T.SDOOR);R(...CAF.bar,T.COUNTER);CAF.tb.forEach(a=>R(...a,T.FIXT))}
   /* รอบ 223: ร้านเช่ารถรื่นรมย์ รั้วแปลง ลานคอนกรีต ช่องเปิดรั้วทางรถ เกาะตู้จ่ายน้ำมัน สำนักงานและเคาน์เตอร์ */
   {const P=RC.plot;R(P[0],P[1],P[0]+1,P[3],T.FENCE);R(P[2]-1,P[1],P[2],P[3],T.FENCE);R(P[0],P[3]-1,P[2],P[3],T.FENCE);R(...RC.in,T.PLAZA);R(...RC.gw,T.PLAZA);R(...RC.ge,T.PLAZA);RC.isl.forEach(a=>R(...a,T.FIXT));R(...RC.off,T.BLDG);R(...RC.cnt,T.COUNTER)}
-  R(0,0,600,1,T.WALL);R(0,599,600,600,T.WALL);R(0,0,1,600,T.WALL);R(599,0,600,600,T.WALL);R(0,RD.sn0,1,RD.ss1,T.BARR);R(599,RD.sn0,600,RD.ss1,T.BARR);
+  R(0,0,600,1,T.WALL);R(0,599,600,600,T.WALL);R(0,0,1,600,T.WALL);R(599,0,600,600,T.WALL);R(0,RD.sn0,1,RD.ss1,T.BARR);/* รอบ 364: ฝั่งตะวันออกไม่มีแผงกั้น ถนนเลียบเมืองยาวต่อถึงย่านแสงตะวัน */R(599,RD.sn0,600,RD.sn1,T.SIDE);R(599,RD.w0,600,RD.w1,T.ROAD);R(599,RD.m0,600,RD.m1,T.MEDIAN);R(599,RD.e0,600,RD.e1,T.ROAD);R(599,RD.ss0,600,RD.ss1,T.SIDE);
   return G};
  const G=build();
  const fnv=a=>{let h=2166136261>>>0;for(let i=0;i<a.length;i+=3){h^=a[i];h=Math.imul(h,16777619)>>>0}return h};

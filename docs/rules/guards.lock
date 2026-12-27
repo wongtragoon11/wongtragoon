@@ -1612,6 +1612,7 @@ reg B362-03 = 1
 reg B362-04 = 1
 reg B362-05 = 1
 reg B362-06 = 1
+reg B364-01 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1

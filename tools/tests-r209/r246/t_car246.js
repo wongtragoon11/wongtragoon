@@ -59,14 +59,17 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   r = await A.ev(`({on:${PH}.DV.on,off:!!${PH}.DV.off,acc:!!${PH}.DV.acc})`);
   T('ค9 ปิดรับงานในแอปได้', !r.on && !r.off && !r.acc, r);
   // ---------- ง ขับเองจากย่านแสงตะวันข้ามไปย่านรื่นรมย์ ----------
-  await hearA(() => key(A, 'Escape', 1200), 300); await at(12601 + 20, 40303); await face(-1, 0); await sleep(300);
+  await hearA(() => key(A, 'Escape', 1200), 300);
+  // รอบ 364 (B364-01): รอยต่อย่านไม่มีกำแพง เดินบนทางเท้าข้ามไปได้เลย ไม่ชน ไม่ถามให้กด Enter และถนนเต็มทุกช่องทั้งสองฝั่ง
+  await at(12603, 40288); await face(-1, 0); await sleep(300); const wy = await hearA(async () => { for (let i = 0; i < 6; i++) await key(A, 'ArrowUp', 260) }, 500), wk = await A.ev(`[S.x,(zoneAt(S.x,S.y)||{}).id,(()=>{const D=window.__MW.sys.dist;let n=0;for(let y=40286;y<=40309;y++)for(let x=12596;x<=12605;x++){const V=${CR}.C&&(x<=12600?window.__MW.sys.world:D.cv(x,y)),p=V&&V.loc(x,y),q=p&&V.tileL(p[0],p[1]);if(q===V.T.BARR||q===V.T.WALL)n++}return n})()]`);
+  await at(12601 + 20, 40303); await face(-1, 0); await sleep(300);
   y = await hearA(() => key(A, 'Backspace', 1500), 300); r = await car();
   T('ง1 ยืนบนถนนเลียบเมืองย่านแสงตะวัน กด Backspace เรียกรถมาข้างตัว รถมาจอดในย่านแสงตะวัน', r.has && !r.on && r.z === 'mw2' && r.one && y.some(t => /มาแล้ว อยู่/.test(t)), { r, y });
   r = await board(); let tl = 0; while (r.h !== 6 && tl++ < 4) { await hearA(() => key(A, 'ArrowLeft', 700), 200); r = await car() } const x0 = r.x; await hearA(() => key(A, '1', 500), 200);
   y = await hearA(async () => { await hold('ArrowUp', 16000); await hold('ArrowDown', 2500) }, 300); r = await car();
   // รอบ 362 (ผู้บงการสั่ง 27 ธ.ค. 2569 15:27 ย่านอื่นต้องขับรถไปถึงกันได้): ปลายถนนที่ต่อกันขับข้ามได้และไม่เตือนว่าสุดเขต ปลายที่ไม่ต่อกับอะไรยังหยุดเหมือนเดิม
   const ed = await A.ev(`(()=>{const X=${CR},C=X.C,K=[C.x,C.y,C.h,C.tr],o=[];try{for(const q of [[12620,40302,6],[12012,40303,6]]){C.x=q[0];C.y=q[1];C.h=q[2];C.tr=[q.slice()];o.push(X.freeAhead(60)[1])}}finally{[C.x,C.y,C.h,C.tr]=K}return o})()`);
-  T('ง2 เลี้ยวซ้ายหันไปทางตะวันตก เข้าเกียร์ 1 เหยียบคันเร่ง รถวิ่งข้ามไปย่านรื่นรมย์ ได้ยินว่าเข้าย่านใหม่ ไม่ถูกเตือนว่าข้างหน้าสุดเขต ปลายถนนที่ไม่ต่อกับอะไรรถยังไปต่อไม่ได้', r.h === 6 && r.x < 12600 && r.z === 'mw1' && r.one && y.some(t => /เข้าสู่/.test(t) && /ย่านรื่นรมย์/.test(t)) && !y.some(t => /สุดเขตย่าน|ชน/.test(t)) && ed[0] === '' && !!ed[1], { x0, r, ed, y: y.filter(t => /สุด|ชน|ขอบ|เข้าสู่/.test(t)).slice(-4) });
+  T('ง2 เลี้ยวซ้ายหันไปทางตะวันตก เข้าเกียร์ 1 เหยียบคันเร่ง รถวิ่งข้ามไปย่านรื่นรมย์ ได้ยินว่าเข้าย่านใหม่ ไม่ถูกเตือนว่าข้างหน้าสุดเขต ปลายถนนที่ไม่ต่อกับอะไรรถยังไปต่อไม่ได้ เดินเท้าข้ามได้เลยไม่มีกำแพง', wk[0] < 12601 && wk[1] === 'mw1' && wk[2] === 0 && !wy.some(t => /กด Enter|ชน/.test(t)) && r.h === 6 && r.x < 12600 && r.z === 'mw1' && r.one && y.some(t => /เข้าสู่/.test(t) && /ย่านรื่นรมย์/.test(t)) && !y.some(t => /สุดเขตย่าน|ชน/.test(t)) && ed[0] === '' && !!ed[1], { wk, wy, x0, r, ed, y: y.filter(t => /สุด|ชน|ขอบ|เข้าสู่/.test(t)).slice(-4) });
   // ---------- จ เติมน้ำมันที่ปั๊มของสาขาแสงตะวัน คืนรถที่สาขาแสงตะวัน ----------
   await A.ev(`(${CR}.C.f=5,1)`); const pg = { x: B2.ox + RC.pump[0][0], y: B2.oy + RC.pump[0][1], n: 'ตู้จ่ายน้ำมันหมายเลข 1' };
   // รอบ 308 (B308-03): คิดทางไปตู้ทั้งสองจากจุดเริ่มหลายแบบก่อนขับจริง จอดแล้วต้องเติมน้ำมันได้ทุกแบบ (เดิมเริ่มจากเลนล่างที่สุดเขตย่าน รถจบห่างตู้ 4 ช่อง ข้อนี้จึงตกบางครั้งตามเลนที่รถมาจอด)
