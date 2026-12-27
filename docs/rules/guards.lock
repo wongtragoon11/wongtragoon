@@ -1584,6 +1584,7 @@ reg B354-04 = 1
 reg B354-05 = 1
 reg B354-06 = 1
 reg B354-07 = 1
+reg B354-08 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
