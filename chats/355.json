@@ -18,6 +18,7 @@
   "src/game/sect-npc-system.js",
   "src/game/system-keeper.js",
   "src/game/ui-manager.js",
+  "src/game/update-why.txt",
   "src/game/world-system.js",
   "src/modern/systems/audioSystem.js",
   "src/modern/systems/cafeSystem.js",
@@ -26,11 +27,13 @@
   "src/modern/systems/districtSystem.js",
   "src/modern/systems/marketSystem.js",
   "src/modern/systems/worldSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r355/t_parts355.js"
  ],
- "t": 1798330672055,
+ "t": 1798330877785,
  "branch": "round355",
- "sha": "06b51e302423"
+ "sha": "7533f1c0ca93"
 }
