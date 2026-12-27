@@ -4,6 +4,8 @@
 const crypto = require('crypto');
 
 class AuthError extends Error { constructor(m) { super(m); this.code = 'auth_invalid'; } }
+// ตรวจบัตรไม่ได้ตอนนี้ ไม่ใช่บัตรผิด (รอบ 360 B360-01) ต้องไม่ตอบว่าบัตรใช้ไม่ได้ เกมได้คำตอบนั้นแล้วหยุดส่งเซฟมาที่นี่ห้านาที
+class AuthWait extends Error { constructor(m) { super(m); this.code = 'auth_unavailable'; } }
 const b64u = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
 const CERT_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 
@@ -31,7 +33,7 @@ class TokenVerifier {
     return this.loading;
   }
   async keyFor(kid) {
-    if (!this.fixed && (this.now() > this.keysExp || (!this.keys.has(kid) && this.now() - this.lastFetch > 60000))) { try { await this.loadKeys(); } catch (e) { if (!this.keys.size) throw new AuthError('ตรวจบัตรผ่านไม่ได้ชั่วคราว'); } }
+    if (!this.fixed && (this.now() > this.keysExp || (!this.keys.has(kid) && this.now() - this.lastFetch > 60000))) { try { await this.loadKeys(); } catch (e) { if (!this.keys.size) throw new AuthWait('ตรวจบัตรผ่านไม่ได้ชั่วคราว'); } }
     const k = this.keys.get(kid); if (!k) throw new AuthError('ไม่รู้จักกุญแจของบัตรผ่าน'); return k;
   }
   // คืน { uid, exp (มิลลิวินาที), token (ข้อมูลในบัตร) } หรือโยน AuthError
@@ -57,4 +59,4 @@ class TokenVerifier {
   }
 }
 
-module.exports = { TokenVerifier, AuthError, b64u };
+module.exports = { TokenVerifier, AuthError, AuthWait, b64u };

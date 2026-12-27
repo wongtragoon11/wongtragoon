@@ -47,7 +47,7 @@ function ilMend(){let w=0;if(IL.on&&S.mw&&typeof S.mw==='object'&&!Array.isArray
  (L||[...g.keys()].filter(id=>!id.startsWith('m.')).map(id=>({id,q:NaN}))).forEach(a=>{if(!bad(a)){N.push(a);return}n++;if(!a||typeof a.id!=='string'){no++;return}if(!I[a.id])return;const q=ilOk(a.q)?Math.floor(a.q):Math.floor((g.get(a.id)||0)-(own[a.id]||0));if(q>=1){a.q=q;own[a.id]=(own[a.id]||0)+q;N.push(a);IL.fix++}});
  if(no)g.forEach((q,id)=>{if(!id.startsWith('m.')&&I[id]&&!N.some(b=>b.id===id)&&!L.some(b=>b&&b.id===id)){N.push({id,q});IL.fix++}});/* ช่องที่ไม่เหลือแม้แต่ชื่อ ของที่อยู่ในสมุดแต่ไม่อยู่ในกระเป๋าคือชิ้นนั้น */
  S.inv=N;try{bugLog('สมุดของ','ซ่อมกระเป๋า '+Math.max(1,n)+' ช่อง')}catch(e){}if(IL.on)try{ilSync('fix')}catch(e){IL.err++}return Math.max(1,n)+w}
-const ilAck=()=>{const C=window.__CSYNC,s=C?(+C.sv||0):Infinity;IL.sv.forEach(x=>{if(x[0]<=s){if(x[1]>IL.ak)IL.ak=x[1];if(!IL.pa)IL.pa=Date.now()}})};
+const ilAck=()=>{const s=ledAck();IL.sv.forEach(x=>{if(x[0]<=s){if(x[1]>IL.ak)IL.ak=x[1];if(!IL.pa)IL.pa=Date.now()}})};
 function ilTrim(){ilAck();const now=Date.now(),Q=IL.q;if(IL.prev.length&&IL.pa&&now-IL.pa>ILKEEP)IL.prev=[];while(Q.length>1&&Q[0].n<=IL.ak&&(now-Q[0].t>ILKEEP||Q.length>ILCAP))Q.shift();
  while(Q.length>ILCAP){const a=Q.shift(),b=Q[0],k=(a.k||1)+(b.k||1);b.k=k;b.w='zc,'+k;b.c=1;a.d.forEach(x=>{const y=b.d.find(z=>z[0]===x[0]);if(y)y[1]+=x[1];else b.d.push(x)});IL.cut++}}
 const ilE=e=>e.n+':'+e.w+':'+(e.d.filter(x=>x[1]).map(x=>x[0]+(x[1]<0?'':'+')+x[1]).join('/')||'-')+(e.c>1?':'+e.c:'');

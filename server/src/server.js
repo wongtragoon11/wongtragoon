@@ -8,7 +8,7 @@ const { WebSocketServer } = require('../vendor/ws');
 const { Rules } = require('./rules');
 const { Store } = require('./store');
 const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
-const { TokenVerifier, AuthError } = require('./auth');
+const { TokenVerifier, AuthError, AuthWait } = require('./auth');
 const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), items = require('./items'), realm = require('./realm'), guards = require('./guards'), side = require('./side'), fight = require('./fight'), hitin = require('./hitin'), link = require('./link'), settle = require('./settle'), friends = require('./friends'), gear = require('./gear'), clips = require('./clips');
 
 const VERSION = '267.1';
@@ -121,7 +121,7 @@ function createServer(opt) {
       ok(c, m.i, JSON.stringify({ uid: a.uid, exp: a.exp, now: o.now() }));
     } catch (e) {
       S.authFail++;
-      if (e instanceof AuthError) fail(c, m.i, e); else { o.log('auth error', String(e && e.stack || e)); fail(c, m.i, { code: 'auth_unavailable', message: 'ตรวจบัตรผ่านไม่ได้ชั่วคราว' }); }
+      if (e instanceof AuthError || e instanceof AuthWait) fail(c, m.i, e); else { o.log('auth error', String(e && e.stack || e)); fail(c, m.i, { code: 'auth_unavailable', message: 'ตรวจบัตรผ่านไม่ได้ชั่วคราว' }); }
     }
   }
   function handle(c, m) {
@@ -210,6 +210,7 @@ function createServer(opt) {
       if (req.method === 'POST') { const id = pushId(o.now()); engine.write(auth, [{ p: p.concat(id), v: body }]); return send(res, 200, JSON.stringify({ name: id })); }
       return send(res, 405, '{"error":"method not allowed"}');
     } catch (e) {
+      if (e instanceof AuthWait) return send(res, 503, JSON.stringify({ error: 'auth_unavailable' })); // รอบ 360: ชั่วคราว ให้ลองใหม่ ไม่ใช่บัตรผิด
       if (e instanceof AuthError) return send(res, 401, JSON.stringify({ error: 'Auth token is invalid' }));
       if (e instanceof BadReq) return send(res, e.code === 'permission_denied' ? 401 : e.code === 'too_large' ? 413 : 400, JSON.stringify({ error: e.code === 'permission_denied' ? 'Permission denied' : e.code }));
       if (e instanceof URIError) return send(res, 400, '{"error":"invalid_path"}');
@@ -330,6 +331,7 @@ if (require.main === module) {
   if (E.TH_MEMORY_ONLY !== '1' && E.TH_JADE !== '0') try { require('./jade-gift').start(srv, { file: path.join(dataDir, 'jade-gift.json'), log }); } catch (e) { log('เปิดตัวแจกหยกไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 310: แจกครั้งเดียว หมดเวลาแล้วไม่ทำอะไร ปิดได้ด้วย TH_JADE=0
   if (E.TH_KEEPER) try { require('./kept').start(srv, { file: E.TH_KEEPER, wake: path.join(dataDir, 'inbox', 'wake-keeper'), log }); srv.S.onDbBad = () => { log('ฐานข้อมูลเสียระหว่างทำงาน ปิดตัวเองให้ผู้เฝ้าเครื่องกู้'); setTimeout(() => process.exit(91), 50); }; } catch (e) { log('เปิดตัวดูผู้เฝ้าเครื่องไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 309: ผู้เฝ้าเครื่องเป็นโปรแกรมแยก ตั้ง TH_KEEPER เป็นที่อยู่ไฟล์ชีพจรของมัน
   try { const G = guards.start(srv, { dataFile: srv.o.dataFile, log }); if (srv.S.money) srv.S.money.guards(G); if (srv.S.items) srv.S.items.guards(G); if (srv.S.realm) srv.S.realm.guards(G); if (srv.S.judge) srv.S.judge.guards(G); if (srv.S.owner) srv.S.owner.guards(G); if (srv.S.side) srv.S.side.guards(G); if (srv.S.fight) srv.S.fight.guards(G); if (srv.S.names) srv.S.names.guards(G); if (srv.S.bossj) srv.S.bossj.guards(G); if (srv.S.mobpow) srv.S.mobpow.guards(G); if (srv.S.bosshp) srv.S.bosshp.guards(G); if (srv.S.obey) srv.S.obey.guards(G); if (srv.S.mend) srv.S.mend.guards(G); if (srv.S.dice) srv.S.dice.guards(G); if (srv.S.walk) srv.S.walk.guards(G); if (srv.S.hitin) srv.S.hitin.guards(G); if (srv.S.gear) srv.S.gear.guards(G); if (srv.S.card) srv.S.card.guards(G); if (srv.S.tally) srv.S.tally.guards(G); if (srv.S.truth) srv.S.truth.guards(G); if (srv.S.pbook) srv.S.pbook.guards(G); if (srv.S.link) srv.S.link.guards(G); if (srv.S.friends) srv.S.friends.guards(G); if (srv.S.clips) srv.S.clips.guards(G); if (srv.S.maker) srv.S.maker.guards(G); if (srv.S.kept) srv.S.kept.guards(G); if (srv.S.jade) srv.S.jade.guards(G); } catch (e) { log('เปิดตัวกันตัวซ่อมไม่ได้ เซิร์ฟเวอร์ทำงานต่อ', String(e && e.message || e)); } // รอบ 278 ต้องเปิดเป็นอย่างสุดท้าย
+  if (srv.verifier.loadKeys) srv.verifier.loadKeys().catch(e => log('โหลดกุญแจตรวจบัตรผ่านล่วงหน้าไม่ได้ จะลองใหม่เมื่อมีคนเข้า', String(e && e.message || e))); // รอบ 360: พร้อมก่อนผู้เล่นต่อกลับหลังเริ่มบริการใหม่
   let stopping = false; const stop = () => { if (stopping) return; stopping = true; log('กำลังปิด'); try { if (srv.S.owner) srv.S.owner.stop(); } catch (e) { } try { if (srv.S.dice) srv.S.dice.stop(); } catch (e) { } try { if (srv.S.side) srv.S.side.stop(); } catch (e) { } try { if (srv.S.link) { srv.S.link.save(); srv.S.link.stop(); } } catch (e) { } try { if (srv.S.tally) srv.S.tally.stop(); } catch (e) { } try { if (srv.S.clips) srv.S.clips.stop(); } catch (e) { } try { if (srv.S.truth) srv.S.truth.stop(); } catch (e) { } try { if (srv.S.judge) srv.S.judge.stop(); } catch (e) { } try { if (srv.S.money) srv.S.money.stop(); } catch (e) { } try { if (srv.S.items) srv.S.items.stop(); } catch (e) { } try { if (srv.S.realm) srv.S.realm.stop(); } catch (e) { } srv.close().then(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });

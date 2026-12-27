@@ -314,7 +314,10 @@ export const get = async r => {
   if (path === '.info/serverTimeOffset') return mkSnap(path, ST.off); if (path === '.info/connected') return mkSnap(path, ST.up);
   return mkSnap(path, await call({ o: 'get', p: path, q: q || undefined }), q);
 };
-export const set = (r, val) => { const v = clean(val); rmOff(r.path); return call({ o: 'set', p: r.path, v, k: hasBig(v) ? 1 : undefined }).then(() => undefined); };
+// เลขเซฟล่าสุดที่เซิร์ฟเวอร์นี้ยืนยันว่ารับแล้ว (รอบ 360 B360-01) สมุดเงิน ของ และขั้นพลังทิ้งรายการเก่าได้เมื่อเซฟถึงที่นี่จริงเท่านั้น เซฟที่ฝากไว้ที่อื่นตอนสายขาดไม่นับ
+const svSeen = (p, v) => { if (v && typeof v === 'object' && v.sv > 0 && /^\/?saves\/[^/]+$/.test(p) && v.sv > (ST.svAck || 0)) ST.svAck = v.sv; };
+export const thaiSaved = () => ST.svAck || 0;
+export const set = (r, val) => { const v = clean(val); rmOff(r.path); return call({ o: 'set', p: r.path, v, k: hasBig(v) ? 1 : undefined }).then(() => { svSeen(r.path, v); }); };
 export const update = (r, val) => { rmOff(r.path); return call({ o: 'upd', p: r.path, v: clean(val) }).then(() => undefined); };
 // ลบช่องเดิมซ้ำระหว่างที่คำสั่งลบครั้งก่อนยังรอคำตอบ ใช้คำตอบเดียวกัน ไม่ส่งซ้ำ (B283-05): เกมลบทุกรายการในช่องทุกครั้งที่ช่องนั้นเปลี่ยน (เช่นรายการที่ถูกผู้เล่นอื่นตี)
 // Realtime Database เดิมเอารายการออกจากสำเนาในเครื่องทันทีที่สั่งลบ ตัวเชื่อมนี้รอเซิร์ฟเวอร์ก่อน รายการค้าง n รายการจึงเคยกลายเป็นคำสั่งลบ n คูณ n+1 หาร 2 ครั้ง ค้าง 55 รายการเกินโควตาจนเซิร์ฟเวอร์ตัด
@@ -362,7 +365,7 @@ export const runTransaction = async (r, fn) => {
     if (nv === undefined) return { committed: false, snapshot: mkSnap(path, base) };
     const v = clean(nv), g = okG();
     const res = await call({ o: 'txc', p: path, h: hashVal(base), v, k: hasBig(v) ? 1 : undefined, rv: g ? 0 : undefined });
-    if (res && res.ok) { const g2 = ST.groups.get(path + '|'); return { committed: true, snapshot: mkSnap(path, res.val !== undefined ? res.val : (g2 ? g2.cache : null)) }; }
+    if (res && res.ok) { svSeen(path, v); const g2 = ST.groups.get(path + '|'); return { committed: true, snapshot: mkSnap(path, res.val !== undefined ? res.val : (g2 ? g2.cache : null)) }; }
     if (res && res.val !== undefined) { base = res.val; have = true; }
   }
   throw new Error('transaction failed: maxretry');

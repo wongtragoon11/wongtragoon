@@ -34,7 +34,7 @@ function rlSync(){if(RL.on)rlRec(RLS.length?RLS[RLS.length-1]:rlExt)}
 function xpg(why,fn){if(!RL.on)return fn();try{rlSync()}catch(e){RL.err++}RLS.push(why);try{return fn()}finally{RLS.pop();try{rlRec(why)}catch(e){RL.err++}}}
 const xpgGood=i=>RL.on&&RL.w[i]&&rlOk(RL.b[i],i)?RL.b[i]:null;/* ค่าล่าสุดที่ถูกต้อง 0 ขั้นพลัง 1 แต้มฝึกฝน ใช้กู้ค่าเสีย สมุดยังไม่เปิดหรือไม่เคยเห็นค่าจริง คืน null */
 /* เซิร์ฟเวอร์ยืนยันรับเซฟเลขไหนแล้ว (__CSYNC.sv) = ได้รับทุกรายการที่ติดไปกับเซฟนั้น เก็บต่ออีก 45 วินาทีเผื่อเซิร์ฟเวอร์ล้มหลังรับเซฟแต่ก่อนลงสมุด */
-const rlAck=()=>{const C=window.__CSYNC,s=C?(+C.sv||0):Infinity;RL.sv.forEach(x=>{if(x[0]<=s){if(x[1]>RL.ak)RL.ak=x[1];if(!RL.pa)RL.pa=Date.now()}})};
+const rlAck=()=>{const s=ledAck();RL.sv.forEach(x=>{if(x[0]<=s){if(x[1]>RL.ak)RL.ak=x[1];if(!RL.pa)RL.pa=Date.now()}})};
 function rlTrim(){rlAck();const now=Date.now(),Q=RL.q;if(RL.prev.length&&RL.pa&&now-RL.pa>RLKEEP)RL.prev=[];while(Q.length>1&&Q[0].n<=RL.ak&&(now-Q[0].t>RLKEEP||Q.length>RLCAP))Q.shift();
  while(Q.length>RLCAP){const a=Q.shift(),b=Q[0],k=(a.k||1)+(b.k||1);b.k=k;b.w='zc,'+k;b.c=1;b.d=[a.d[0]+b.d[0],a.d[1]+b.d[1]];RL.cut++}}/* เกินเพดาน: รวมสองรายการเก่าสุดเป็นรายการเดียว ผลรวมยังลงตัว */
 const rlE=e=>e.w+':'+e.d.join(',')+(e.c>1?':'+e.c:''),rlStr=()=>['1',RL.ep,RL.bld,RL.op.join(','),RL.n,(RL.pd.length?RL.c:RL.b).join(','),RL.q.map(e=>e.n+':'+rlE(e)).join(';'),RL.pd.map(rlE).join(';')].join('|');

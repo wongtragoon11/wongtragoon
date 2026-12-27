@@ -35,7 +35,9 @@ function mlSync(){if(ML.on&&!mlRec(MLS.length?MLS[MLS.length-1]:mlExt))ledFx(ML)
 function mny(why,fn){const F=ilOpen(why);if(ML.on)try{mlSync()}catch(e){ML.err++}MLS.push(why);try{return fn()}finally{MLS.pop();if(ML.on)try{mlRec(why)}catch(e){ML.err++}try{ilClose(F)}catch(e){IL.err++}}}
 const mnyGood=i=>ML.on&&ML.w[i]&&mlOk(ML.b[i])?ML.b[i]:null;/* ยอดล่าสุดที่ถูกต้องของกระเป๋าที่ i ใช้กู้ค่าเสีย สมุดบัญชียังไม่เปิด หรือไม่เคยเห็นยอดจริงของกระเป๋านี้ คืน null */
 /* เซิร์ฟเวอร์ยืนยันรับเซฟเลขไหนแล้ว (__CSYNC.sv) = ได้รับทุกรายการที่ติดไปกับเซฟนั้น ไม่มีตัวซิงก์ (เล่นไม่ออนไลน์) ถือว่ารับแล้ว */
-const mlAck=()=>{const C=window.__CSYNC,s=C?(+C.sv||0):Infinity;ML.sv.forEach(x=>{if(x[0]<=s){if(x[1]>ML.ak)ML.ak=x[1];if(!ML.pa)ML.pa=Date.now()}})};
+/* รอบ 360 (B360-01): ตอนสายขาดเกมฝากเซฟไว้ที่สำรองแล้วนับว่าส่งแล้ว (__CSYNC.sv) แต่สมุดอยู่ที่เซิร์ฟเวอร์ไทย จึงถามตัวเชื่อมว่าเซิร์ฟเวอร์ไทยยืนยันถึงเซฟเลขไหน ใช้เลขที่ต่ำกว่า */
+const ledAck=()=>{const C=window.__CSYNC;if(!C)return Infinity;const s=+C.sv||0;try{const T=window.__TH267,m=T&&T.on&&T.m;if(m&&typeof m.thaiSaved==='function')return Math.min(s,+m.thaiSaved()||0)}catch(e){}return s};
+const mlAck=()=>{const s=ledAck();ML.sv.forEach(x=>{if(x[0]<=s){if(x[1]>ML.ak)ML.ak=x[1];if(!ML.pa)ML.pa=Date.now()}})};
 function mlTrim(){mlAck();const now=Date.now(),Q=ML.q;if(ML.prev.length&&ML.pa&&now-ML.pa>MLKEEP)ML.prev=[];while(Q.length>1&&Q[0].n<=ML.ak&&(now-Q[0].t>MLKEEP||Q.length>MLCAP))Q.shift();
  while(Q.length>MLCAP){const a=Q.shift(),b=Q[0],k=(a.k||1)+(b.k||1);b.k=k;b.w='zc,'+k;b.c=1;a.d.forEach(x=>{const y=b.d.find(z=>z[0]===x[0]);if(y)y[1]+=x[1];else b.d.push(x)});ML.cut++}}/* เกินเพดาน: รวมสองรายการเก่าสุดเป็นรายการเดียว ยอดยังลงตัว รายละเอียดหายจึงนับไว้ */
 const mlE=e=>e.n+':'+e.w+':'+e.d.map(x=>x[0]+(x[1]<0?'':'+')+x[1]).join('_')+(e.c>1?':'+e.c:'');
