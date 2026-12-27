@@ -512,7 +512,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const autoGo=g=>{if(!C.on)return false;if(!C.eng){tell('สตาร์ทเครื่องก่อน กด 3',1);return false}const r=way(g);
   if(!r||!r.p.length){tell('รถไปไม่ถึง ไม่มีถนนไปที่นั่น',1);return false}
   C.path=r.p;C.pi=0;C.auto=1;C.th=0;C.br=0;C.goal=g;C.w0=0;C.abN=0;C.abT=0;C.prv=r.rv|0;if(C.g<=0)C.g=1;
-  tell('ขับไป'+(g.n?String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+(r.hop?' ข้าม '+r.hop+' แผนที่':' '+nf(r.p.length)+' เมตร')+(r.rv?' ถอยออกก่อน':'')+(r.far>2?' จอดห่าง '+r.far+' ก้าว':'')+(r.pk?'':' ที่หมายไม่มีที่จอด'),1);return true};
+  if(r.hop){tell('ขับไป'+(g.n?String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+' ข้าม '+r.hop+' แผนที่'+(r.rv?' ถอยออกก่อน':''),1);return true}
+  tell('ขับไป'+(g.n?String(g.n).replace(/ \(.*$/,''):'ที่หมาย')+' '+nf(r.p.length)+' เมตร'+(r.rv?' ถอยออกก่อน':'')+(r.far>2?' จอดห่าง '+r.far+' ก้าว':'')+(r.pk?'':' ที่หมายไม่มีที่จอด'),1);return true};
  const autoCtl=(now,dt)=>{const T=TY(),P=C.path;if(!P){C.auto=0;return}
   /* รอบ 362 (B362-05): จุดต่อที่กำลังไปถูกถอนระหว่างขับ หาทางใหม่ ไม่มีแล้วจอดบนถนน เดิมขับเลยปลายถนนแล้วบอกว่าถึงที่หมาย */
   if(P.lk&&!MW.sys.dist.lkAll().some(k=>k.E.some(q=>q.x===P.lk[0]&&q.y===P.lk[1]&&q.z===P.lk[2]))){const r=way(C.goal);if(!r||!r.p.length){C.auto=0;C.path=null;C.th=0;C.br=1;C.prv=0;tell('ถนนไปที่นั่นปิดแล้ว จอดรถแล้ว',1);return}C.path=r.p;C.pi=0;C.prv=r.rv|0;return}
