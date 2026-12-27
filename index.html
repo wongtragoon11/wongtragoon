@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ปรับปรุงระบบ">
-<meta name="ipo-build" content="1798330095054">
+<meta name="ipo-build" content="1798330301534">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -35117,7 +35117,7 @@ yield 0;
   /* ก้าวผ่านประตู: คนเดินได้ยินเสียงประตู และเสียงนี้ส่งให้คนรอบตัวเอง (sfx door ส่งรหัสให้อยู่แล้ว) */
   const step=()=>{const k=S.x+','+S.y;if(k===C.at)return;C.at=k;if(!MKB.size||S.fl||S.alt>0||PV9.__MWRIDE&&PV9.__MWRIDE()||!mkDr(S.x,S.y))return;C.dn++;sfx('door')};step.ear=0;(HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[]).push(step);
   Object.assign(C,{PT,KS,bb,rot,recs,lay,off,put,chk,shut,okP,hand,step,add,second,copy,parts});
-  return {PUT:{c:put},KD,ORD:{c:1.8},off,stay:()=>false,upd:put,WHY:{part:'ชิ้นส่วนนี้ใช้ไม่ได้',parts:'ชุดหนึ่งมีได้ไม่เกิน 60 ชิ้น',far:'ไกลเกินไป ห่างจุดเริ่มของชุดได้ 100 ก้าว',rad:'รัศมีได้ 1 ถึง 10 ก้าว',word:'ข้อความยาวได้ 1 ถึง 120 ตัวอักษร',stack:'ทับกับชิ้นอื่นในชุดนี้',empty:'ยังไม่มีชิ้นส่วน เพิ่มอย่างน้อย 1 ชิ้น',trap:'มีช่องที่เข้าแล้วออกไม่ได้ ใส่ประตูก่อน',world:'ของชิ้นนี้ใช้ที่นี่ไม่ได้'},
+  return {PUT:{c:put},KD,ORD:{c:1.8},off,stay:()=>false,upd:put,WHY:{part:'ชิ้นส่วนนี้ใช้ไม่ได้',parts:'ชุดหนึ่งมีได้ไม่เกิน 60 ชิ้น',heavy:'ข้อความกับของขายในชุดนี้มากเกินไป แบ่งเป็นสองชุด',cap:'ชุดประกอบทั้งเกมเต็มเพดานแล้ว ลบชุดที่ไม่ใช้ก่อน',far:'ไกลเกินไป ห่างจุดเริ่มของชุดได้ 100 ก้าว',rad:'รัศมีได้ 1 ถึง 10 ก้าว',word:'ข้อความยาวได้ 1 ถึง 120 ตัวอักษร',stack:'ทับกับชิ้นอื่นในชุดนี้',empty:'ยังไม่มีชิ้นส่วน เพิ่มอย่างน้อย 1 ชิ้น',trap:'มีช่องที่เข้าแล้วออกไม่ได้ ใส่ประตูก่อน',world:'ของชิ้นนี้ใช้ที่นี่ไม่ได้'},
    ok:d=>Array.isArray(d.P)&&d.P.length<=PMAX&&d.P.every(okP),cnt:d=>d.P.reduce((n,p)=>n+(PT[p[0]].pt?1:0),0),nameBad:(k,n,id)=>{const d=M.D.get(id);return d&&!d.on&&d.n===n?shut(d):''}/* ชื่อเดิม = กำลังกดเผยแพร่ ตรวจว่าไม่ปิดทางของโลกจริง (เซิร์ฟเวอร์ตรวจเฉพาะในชุด) */,hand,
    bad:d=>{const g=C.rec.get(d.id),AU=PV9.__AUDIO;if(!g)return 'ชุดประกอบหาย';if(g.R.length!==d.P.filter(p=>p[0]!=='v'&&p[0]!=='s'&&(PT[p[0]].so||p[0]==='d'||p[0]==='f')).length)return 'ชิ้นส่วนไม่ครบ';for(const r of g.R){const L=MKB.get(mkCk(r.x0,r.y0));if(!L||!L.includes(r))return r.n+' หายจากผัง'}if(w2(d)==='x'&&d.P.some((p,i)=>p[0]==='m'&&!SH9['mk_'+d.id+'_'+i]))return 'ของในแผงขายหาย';return AU&&AU.WATERS&&g.A.some(a=>!AU.WATERS.includes(a))?'น้ำหายจากผัง':''}}});
  /* ---------- ตัวกันและตัวซ่อม (จำนวนจุดและชิ้นที่หาย ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */

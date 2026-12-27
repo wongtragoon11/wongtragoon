@@ -4,7 +4,7 @@
 //   f พื้น  w กำแพงแนวตรง  o กำแพงล้อมสี่ด้าน  d ประตู  v สระ [v, กลาง x, กลาง y, รัศมี, 0, '']  s ลำธาร [s, x1, y1, x2, y2, ครึ่งความกว้าง]
 //   t ต้นไม้  b ที่นั่ง  a โต๊ะ  e เตียง  g ป้าย  m ตู้ขายของ
 // เผยแพร่ได้เมื่อไม่มีช่องที่เข้าแล้วออกไม่ได้และใช้ได้ทุกชิ้น (ready) ของเดิมของเกม ถนน และน้ำ เกมของผู้บงการตรวจก่อนส่ง ตารางวัสดุตรงกับ src/game/maker-parts.js (ชุดทดสอบเทียบให้)
-const TB = require('../rules/maker-tables.json'), PMAX = 60, FAR = 100, LEN = 100, own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+const TB = require('../rules/maker-tables.json'), PMAX = 60, FAR = 100, LEN = 100, ONE = 9000, ALL = 200000 /* ไบต์ของหนึ่งชุด และของทุกชุดรวมกัน ทุกเครื่องโหลดรายการนี้ตอนเปิดเกม */, own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 const WALL = { x: ['br', 'co', 'wd', 'hg', 'ir'], m: ['br', 'co', 'wd', 'hg', 'ir', 'wr', 'gl'] };
 const T = { // m วัสดุตามโลก (x ผู้ฝึกตน m ปัจจุบัน)  so เดินชน  tx ข้อความ 2 ต้องมี 1 มีหรือไม่ก็ได้
   f: {}, w: { m: WALL, so: 1 }, o: { m: WALL, so: 1 }, d: { m: { x: ['wd'], m: ['wd'] } }, v: {}, s: {},
@@ -27,6 +27,7 @@ const kinds = (spot, text) => ({ c: { th: 'ชุดประกอบ', mk: (d,
   const a = spot(d), z = a && M.zone(a.z), w = z && (z[4] === 'm' ? 'm' : 'x'); if (!z || M.zat(a.x, a.y) !== a.z) return 'at'; if (!Array.isArray(d.P)) return 'part'; if (d.P.length > PMAX) return 'parts'; const P = [];
   for (const q of d.P) { const p = piece(q, w, M, text); if (typeof p === 'string') return p; if ('mbe'.includes(p[0]) && z[4] === 'r') return 'world'; const r = mv(bb(p), a); if (r[0] < 0 || r[1] < 0) return 'out'; for (const X of [r[0], (r[0] + r[2]) >> 1, r[2]]) for (const Y of [r[1], (r[1] + r[3]) >> 1, r[3]]) if (M.zat(X, Y) !== a.z) return 'out'; P.push(p); }
   for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) { const A = P[i], B = P[j]; if (FLAT(A[0]) || FLAT(B[0]) || (WL(A[0]) && WL(B[0])) || (A[0] === 'd' && WL(B[0])) || (B[0] === 'd' && WL(A[0]))) continue; if (lines(A).some(x => lines(B).some(y => hit(x, y)))) return 'stack'; }
+  const big = L => Buffer.byteLength(JSON.stringify(L)); let n = big(P); if (n > ONE) return 'heavy'; for (const q of M.D.values()) if (q.k === 'c' && !(o && q.id === o.id)) n += big(q.P); if (n > ALL) return 'cap';
   const e = Object.assign(a, { P }); if (o && o.on) { const r = ready(e); if (r) return r; } return e;
 } } });
 // ช่องที่ชนของทั้งชุดในกรอบที่ขยายออก 1 ช่อง แล้วเทจากขอบนอก ช่องว่างที่เทไม่ถึงคือเข้าแล้วออกไม่ได้
@@ -45,4 +46,4 @@ const clash = (d, D) => {
     if (o.k === 'c') { const Q = solids(o); if (o.z === c.z && S.some(a => Q.some(b => hit(a, b)))) return 'over'; continue; } if (o.q && o.z === c.z && c.P.some(p => hit(mv(bb(p), c), o.q))) return 'over'; for (const a of o.k === 'g' ? [o, o.b] : [o]) if (a.z === c.z && S.some(r => hit(r, [a.x, a.y, a.x, a.y]))) return 'over';
   } return '';
 };
-module.exports = { T, PMAX, FAR, LEN, WALL, bb, lines, kinds, ready, goods, clash };
+module.exports = { T, PMAX, FAR, LEN, ONE, ALL, WALL, bb, lines, kinds, ready, goods, clash };
