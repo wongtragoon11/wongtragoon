@@ -1,0 +1,4 @@
+const {Maker}=require('/home/claude/wongtragoon/server/src/maker'),C=require('./rimbueng.js');const M=new Maker({store:{get:()=>null,leaf:()=>null},engine:{write(){}},S:{conns:new Set()}},{});M.sold=()=>true;
+const run=(t,L)=>{const o=[];for(let i=0;i<L.length;i+=20)o.push(...M.help(L.slice(i,i+20)));o.forEach((r,i)=>{if(r.w)console.log(t,L[i].k,L[i].n,L[i].x%1000,L[i].y%1000,r.w)});return o};
+const m=run('m',C.maps()),mk=i=>{const r=M.D.get(m[i].id).r;return{id:m[i].id,X:r[0],Y:r[1]}},T=mk(0),W=mk(1);const R=run('r',C.roads(T,W)).map(x=>x.id),l=run('l',C.joins(T,W,R)),th=C.things(T,W),o=run('t',th);console.log('รวม',M.D.size,'จาก',2+R.length+4+th.length,JSON.stringify(th).length);
+const PO='imzhrlcbpsgn';for(const d of [...M.D.values()].sort((a,b)=>PO.indexOf(a.k)-PO.indexOf(b.k))){const r=M.on({id:d.id,on:1});if(r.w)console.log('เผยแพร่ไม่ได้',d.k,d.n,r.w)}

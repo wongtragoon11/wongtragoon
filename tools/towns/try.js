@@ -1,0 +1,28 @@
+process.env.IPO_PRIV='1';process.env.IPO_TH='1';process.env.IPO_DIR='/home/claude/wongtragoon';
+const {mk,wrap,sleep}=require('/home/claude/wongtragoon/tools/tests-r209/r201/lib'),C=require('./rimbueng.js');
+const until=async(f,ms)=>{const t=Date.now();for(;;){let v=false;try{v=await f()}catch(e){}if(v)return v;if(Date.now()-t>(ms||10000))return false;await sleep(80)}};
+(async()=>{const H=await mk('/home/claude/wongtragoon/index.html',{}),K=H.th.maker,A=wrap(await H.client('คนลองเมือง','t362a@test.x',{ctx:await H.mkCtx()}));
+const G='window.__MK350',E='window.__MR356',D='window.__MW.sys.dist',CR='window.__MW.sys.car';
+K.o.owner=await A.ev('HOOK.vc().MP.auth.currentUser.uid');await until(()=>A.ev(G+'.ok===1'),20000);await A.ev(`(${G}.pull(),1)`);await until(()=>A.ev(G+'.me===1'));await sleep(5000);await A.play();
+await A.ev('(window.__MW.sys.act.go(),1)');await until(async()=>/^mw/.test((await A.st()).z||''),8000);await sleep(1500);
+const run=(t,L)=>{const o=[];for(let i=0;i<L.length;i+=20)o.push(...K.help(L.slice(i,i+20)));o.forEach((r,i)=>{if(r.w)console.log('ไม่รับ',t,L[i].k,L[i].n,r.w)});return o};
+const m=run('m',C.maps()),mk1=i=>{const r=K.D.get(m[i].id).r;return{id:m[i].id,X:r[0],Y:r[1]}},T=mk1(0),W=mk1(1),R=run('r',C.roads(T,W)).map(x=>x.id);run('l',C.joins(T,W,R));run('t',C.things(T,W));
+console.log('ชิ้น',K.D.size,'ไบต์',JSON.stringify([...K.D.values()]).length);
+await A.ev(`(${G}.pull(),1)`);await until(()=>A.ev(`${G}.D.size===${K.D.size}`),60000);await sleep(2000);
+console.log('bad:',await A.ev(G+'.bad()'),'|',await A.ev(E+'.left()'),'|',await A.ev(G+'.es'),await A.ev(E+'.es'),await A.ev('window.__MC355.es'),await A.ev('window.__MB354.es'),JSON.stringify(await A.ev('[...window.__MB354.no]')));
+const PO='imzhrlcbpsgn';for(const d of [...K.D.values()].sort((a,b)=>PO.indexOf(a.k)-PO.indexOf(b.k))){const r=K.on({id:d.id,on:1});if(r.w)console.log('เผยแพร่ไม่ได้',d.k,d.n,r.w)}await sleep(2500);console.log('bad2:',await A.ev(G+'.bad()'),'|',await A.ev(E+'.left()'));
+await A.ev(`(window.__MW.sys.state.ST.tx(d=>{window.__MW.sys.state.ST.why('gm');d.cash=60000;d.crT=0;d.crE=0}),1)`);await A.ev(`(posAllow(),S.x=12300,S.y=40330,posNote(),1)`);await sleep(800);await A.ev(`(${CR}.rent(0),1)`);await sleep(900);
+const put=(x,y,h)=>A.ev(`(()=>{const C=${CR}.C;C.x=${x};C.y=${y};C.h=${h};C.tr=[[C.x,C.y,C.h]];C.v=0;C.th=0;C.br=0;C.auto=0;C.path=null;C.prog=0;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();walk=false;mode='play';mn=null;C.f=20;C.on=1;C.eng=1;C.stU=0;C.g=1;C.win=0;C.wp=0;C.sit0=1;C.stopT=Date.now()-11000;${CR}.cabSet(1);${CR}.ptSync();return 1})()`);
+
+for(const M of [T,W])console.log('ที่หมาย',M.id,JSON.stringify((await A.ev(`window.__MW.sys.world.outs('${M.id}').map(w=>w.n.replace(/ \\(.*/,''))`))).slice(0,2600));
+const pick=async re=>{await until(async()=>((await A.st()).items||[]).some(x=>re.test(String(x))),5000);const s=await A.st(),i=(s.items||[]).findIndex(x=>re.test(String(x)));if(i<0)throw new Error('ไม่มี '+re+' :: '+s.t+' :: '+(s.items||[]).join(' | ').slice(0,900));const n=s.items.length,d=(i-s.i+n)%n;for(let k=0;k<Math.min(d,n-d);k++)await A.press(d<=n-d?'down':'up',30);await A.press('enter',250);return s};
+const drive=async(zone,place,ms)=>{await A.play();await A.focus();await A.press('m',400);await pick(/^ขับรถไปย่านอื่น/);await pick(zone);const m=await A.mark();await pick(place);const t=Date.now();let last='',lg=[];while(Date.now()-t<ms){const v=await A.ev(`[S.x,S.y,(zoneAt(S.x,S.y)||{}).id,${CR}.C.auto,+(${CR}.C.v||0).toFixed(1),+(${CR}.C.f||0).toFixed(1)]`);if(v[2]!==last){last=v[2];lg.push([((Date.now()-t)/1000).toFixed(0),...v])}if(!v[3]&&v[4]<.2&&Date.now()-t>3000)break;await sleep(150)}const v=await A.ev(`[S.x,S.y,(zoneAt(S.x,S.y)||{}).id,window.__MW.where(S.x,S.y),${CR}.C.f]`);console.log('ขับ',String(place),((Date.now()-t)/1000).toFixed(0)+'วิ',JSON.stringify(lg),JSON.stringify(v));console.log('  ได้ยิน',(await A.says(m)).map(String).filter(x=>!/^(ประตู|ปลาย|ทางเข้า|ทางกลับ|หัวเลี้ยว|ทางต่อ|ทางไป)/.test(x)).slice(0,30).join(' / '))};
+await put(T.X+600,T.Y+397,2);await drive(/^ทางหลวงริมบึง/,/^ทางเข้าจุดบริการทางหลวงกลางทาง/,300000);
+{const L=await A.ev(`(()=>{const w=W.find(w=>/^ตู้จ่ายน้ำมัน 1 จุดบริการทางหลวงกลางทาง/.test(w.n)),k=W.find(w=>/^เคาน์เตอร์จุดบริการทางหลวงกลางทาง/.test(w.n));return [[w.x,w.y],[k.x,k.y]]})()`);const goC=async p=>{await A.play();await A.focus();await A.ev(`(goal={n:'จุด',x:${p[0]},y:${p[1]},z:'${W.id}'},walk=true,1)`);await sleep(900);await until(async()=>!(await A.ev(CR+'.C.on?'+CR+'.C.auto:walk')),60000);await sleep(400)};
+await goC(L[0]);await A.ev(`(${CR}.C.f=8,1)`);const m=await A.mark(),f0=await A.ev(CR+'.C.f');await A.press('Escape',1500);console.log('ลงรถ',await A.ev(`[${CR}.C.on,S.x-${W.X},S.y-${W.Y}]`));await goC(L[0]);await A.press('enter',900);let s=await A.st();console.log('ตู้จ่าย',s.mode,s.t,JSON.stringify(s.items||[]).slice(0,500));if(s.items&&s.items.length){await A.press('enter',900);s=await A.st();console.log('ต่อ',s.mode,s.t,JSON.stringify(s.items||[]).slice(0,400))}await sleep(9000);console.log('น้ำมัน',f0,await A.ev(CR+'.C.f'),(await A.says(m)).slice(-9).join(' / '));
+await A.play();await A.press('m',400);console.log('M',JSON.stringify((await A.st()).items));await A.play();
+await put(W.X+300,W.Y+397,2);await sleep(300)}
+await drive(/^เกาะเมือง/,/วิหารพระมงคลบพิตร/,300000);
+await drive(/^เมืองใหม่ริมบึง/,/^วัดริมบึง|^ประตูทางเข้ากาแฟ/,400000);
+await drive(/^ย่านสถานี/,/ร้านกาแฟ/,300000);
+console.log('ERR',JSON.stringify(A.errs(/./)).slice(0,600));process.exit(0)})().catch(e=>{console.error('พัง',e.stack.slice(0,1500));process.exit(1)});

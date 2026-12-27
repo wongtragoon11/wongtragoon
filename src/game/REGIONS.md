@@ -48,7 +48,7 @@
 | 000370 | combat-system.js | 446 | 14K | รอบ 199 (4 ธ.ค. 2569 ผู้บงการ: "ตอนที่ตัวละครอื่นยืนอยู่ แล้วเราได้ยินเสียงเหมือนเขา… / SM199 |
 | 000380 | combat-system.js | 567 | 19K | รอบ 125: ผู้พัฒนาสั่ง บอสไม่กดพลังผู้เล่น (เดิมไม่ครบตี้เหลือ 0.2% ครบตี้คูณตามจำนวน… / majorOf gapMulAt partyMulAt partyCount partyNear |
 | 000390 | world-system.js | 100 | 962 | window.__MPLM= mapPlaces |
-| 000400 | ui-manager.js | 130 | 17K | รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด … / A |
+| 000400 | ui-manager.js | 130 | 18K | รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด … / A |
 | 000410 | ui-manager.js | 198 | 8K | รอบ 95: เสียงส่งข้อความ แยกตามช่อง 1 โลก 2 แผนที่ 4 ส่วนตัว ไม่ซ้ำกัน / chSend msg cat rd cyc |
 | 000420 | game-core.js | 134 | 2K | setInterval() setInterval() setInterval(save) |
 | 000430 | audio-engine.js | 34 | 871 | SOUND ENGINE + AUTOWALK + GATHER / ambOn,walk,lastStep,lastInputT ac later voiceUntil,lastB |
@@ -262,7 +262,7 @@
 | 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/core/stateManager.js |
-| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/worldSystem.js |
+| 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 70K | ดึงไฟล์ src/modern/systems/worldSystem.js |
 | 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
 | 002560 | src/modern/systems/characterSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/characterSystem.js |
@@ -282,9 +282,9 @@
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 223K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 225K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
-| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 112K | ดึงไฟล์ src/modern/systems/districtSystem.js |
+| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 113K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
@@ -332,7 +332,7 @@
 | 003155 | server-dice.js | 6 | 7K | รอบ 342: ขอผลสุ่มของตก หลอม และจารึกจากเซิร์ฟเวอร์ ตัวกันและตัวซ่อม |
 | 003160 | boot-slice.js | 45 | 5K | รอบ 341: เริ่มเกมทีละช่วง ตัวกัน ตัวซ่อม และข่าว / window.__BS341 |
 | 003170 | server-panel.js | 6 | 5K | รอบ 349: เมนู F8 จัดการเซิร์ฟเวอร์ ปุ่มมาจากเซิร์ฟเวอร์ / SP349 |
-| 003180 | maker.js | 7 | 33K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
+| 003180 | maker.js | 7 | 34K | รอบ 350 ของที่สร้างเพิ่มในเกม: สถานที่ คน ร้าน ทางเชื่อม ไอเทม แผนที่ / window.__MK350 |
 | 003190 | maker-build.js | 6 | 18K | รอบ 354 ร้านและอาคารสำเร็จรูป วางครั้งเดียวได้ครบทั้งหลัง / window.__MB354 |
 | 003200 | maker-parts.js | 5 | 21K | รอบ 355 ชุดประกอบ พื้น กำแพง ประตู น้ำ และของตั้ง ประกอบเองทีละชิ้น / window.__MC355 |
 | 003220 | maker-road.js | 6 | 14K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |

@@ -136,7 +136,7 @@ const MPG250={min:12,R:[['ทางไป ประตู และบันไ�
  ['งานและอาชีพ',w=>/งาน|โกดัง|รับสมัคร|อาชีพ|กระดานภารกิจ|รถยก/.test(w.n)],
  ['บ้าน อาคาร และสถานที่สำคัญ',w=>/บ้าน|คอนโด|ห้อง|อาคาร|ตึก|ถ้ำ|คฤหาสน์|หอ|ตำหนัก|วิหาร|วัด|โบราณ|พิพิธภัณฑ์|โรงพยาบาล|คลินิก|สวน|สระ|ฟิตเนส|ลาน|โรงเรียน|ธนาคาร|ไปรษณีย์|สำนัก|ศาล|พระราชวัง|เจดีย์|ป้อม/.test(w.n)]],
  other:'จุดอื่นๆ'};
-function mpgOf250(L){const G=MPG250.R.map(r=>[r[0],[]]),O=[];(Array.isArray(L)?L:[]).forEach(w=>{if(!w||typeof w.n!=='string')return;const k=MPG250.R.findIndex(r=>{try{return r[1](w)}catch(e){return false}});if(k<0)O.push(w);else G[k][1].push(w)});if(O.length)G.push([MPG250.other,O]);return G.filter(g=>g[1].length)}
+function mpgOf250(L){const G=MPG250.R.map(r=>[r[0],[]]),O=[];(Array.isArray(L)?L:[]).forEach(w=>{if(!w||typeof w.n!=='string')return;const k=w.pi!==undefined&&w.mk&&w.obj?-1:MPG250.R.findIndex(/* รอบ 362: ม้านั่ง โต๊ะ ป้าย ตู้ขายของในชุดประกอบ (pi) ไม่ใช่คนและไม่ใช่ที่หมาย อยู่ จุดอื่นๆ เดิมปนในหมวด ผู้คน ถึงร้อยแห่ง */r=>{try{return r[1](w)}catch(e){return false}});if(k<0)O.push(w);else G[k][1].push(w)});if(O.length)G.push([MPG250.other,O]);return G.filter(g=>g[1].length)}
 CHK.push(()=>{const o=[];try{if(mode==='menu'&&mn&&/^แผนที่ .* หมวด/.test(String(mn.t))&&typeof mn.back!=='function')o.push('เมนู M: หน้าหมวดไม่มีทางกลับ');
   const z=zoneAt(S.x,S.y);if(z&&mode==='menu'&&mn&&/^แผนที่ /.test(String(mn.t))&&mn.items.some(x=>x&&(x.w||x.mg))){const L=mapPlaces(z),n=mpgOf250(L).reduce((a,g)=>a+g[1].length,0);if(n!==L.filter(w=>w&&typeof w.n==='string').length)o.push('เมนู M: แบ่งหมวดแล้วสถานที่ไม่ครบ '+n+' จาก '+L.length)}}catch(e){o.push('เมนู M: ตัวตรวจหมวดพัง '+e.message)}return o});
 const A={
