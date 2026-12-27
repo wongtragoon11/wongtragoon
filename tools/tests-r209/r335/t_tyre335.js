@@ -106,6 +106,16 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   // ---------- ญ ตัวตรวจ ----------
   await wx(null); await sleep(4500); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
   T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', HL.every(h => h.ok), HL.filter(h => !h.ok));
+  // รอบ 354 (B354-07): รถคนอื่นเบรกตอนเน็ตกระตุก เดิมเกมคิดว่าปล่อยเบรกเพราะความเร็วที่จำไว้ค้างสูงตอนตำแหน่งขาดช่วง เสียงโช้คโยกจึงหาย  จำลองด้วยเลขสุ่มชุดเดิมทุกครั้ง
+  { const q = await B.ev(`(()=>{let sd=7;const rnd=()=>(sd=(sd*48271)%2147483647)/2147483647,Y=window.__MW.sys.tyre,T=Object.values(window.__MW.sys.car.CT).find(t=>t.ab)||{},out={};const D0=Date.now;
+const go=(T,k,gapF,v0,rel)=>{const t=Y.mk('simx'+(++sd),T.k,T,{}),RK=[];t.L=t.L;let now=D0()+1e7,x=1000,v=v0;Date.now=()=>now;let rk=0,why='';
+ let pos=1000,last=now,next=now+240,q=0;const t0=now;let brk=0,sent=1000;
+ for(let i=0;i<220;i++){now+=40;if(now-t0>1500&&!brk){brk=now;}const a=brk?(rel&&now-brk>400?v0:Math.max(0,v0-T.ab*(now-brk)/1000)):v0;pos+=a*.04;
+  if(now>=next){next=now+gapF();if(Math.round(pos)!==sent){sent=Math.round(pos);Y.follow(t,sent,40300,now)}else Y.follow(t,sent,40300,now)}else Y.follow(t,sent,40300,now);
+  if(brk&&!q&&now-brk>60){q=1;t.v0=t.v;t.skV=Math.max(0,t.v,4);t.sk=now;t.skm=99;t.skR=0;t.skD=0;t.sk0=now;}
+  if(q===1){const b=t.sk;Y.skEnd(t,now);if(b&&!t.sk){q=2;if(t.v<=.6)rk=1;else why=[now-b]}}}
+ Date.now=D0;return rk?0:why||'x'};
+try{for(const nm of ['ok','jit']){let bad=0,W=[];for(let i=0;i<400;i++){const r=go(T,'c',nm==='ok'?()=>200+rnd()*80:()=>rnd()<.2?400+rnd()*500:200+rnd()*80,26);if(r){bad++;if(W.length<6)W.push(r)}}out[nm]=[bad,W]}}catch(e){out.e=e.message}finally{Date.now=D0}{let n=0,tm=[];for(let i=0;i<200;i++){const r=go(T,'c',()=>200+rnd()*80,26,1);if(Array.isArray(r)){n++;tm.push(r[0])}}out['rel']=[n,Math.max(...tm)]}out.ab=T.ab;out.k=T.k;return out})()`); T('ญ2 รถคนอื่นเบรกจนหยุด เน็ตเรียบได้ยินโช้คโยกทุกครั้ง เน็ตกระตุกหนักพลาดไม่เกิน 28 จาก 400 ครั้ง ปล่อยเบรกจริงยังรู้ทุกครั้ง', q && q['ok'] && q['ok'][0] === 0 && q['jit'][0] <= 28 && q['rel'][0] === 200, q); }
   const dec = await A.ev("(()=>{const K=window.__AUDIO.KN;let s=0;Object.values(K.buf).forEach(b=>{s+=b?b.duration:0});return Math.round(s)})()"); console.log('วัดได้ เสียงที่ถอดรหัสค้างไว้ ' + dec + ' วินาที');
   await H.close(); done('r335');
 })().catch(e => { console.error('ERR', e); process.exit(1) });
