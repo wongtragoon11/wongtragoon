@@ -1,9 +1,9 @@
 {
  "r": "355",
  "doing": "เครื่องมือสร้างของ รอบสาม ประกอบเองทีละชิ้น (ไฟล์ใหม่ src/game/maker-parts.js กับ server/src/maker-parts.js ส่วน 003200)",
- "state": "on",
+ "state": "done",
  "files": [],
- "t": 1798336113336,
+ "t": 1798337096280,
  "branch": "round355",
  "sha": "89a9a88b17ed"
 }
