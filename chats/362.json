@@ -1,24 +1,9 @@
 {
  "r": "362",
  "doing": "ขับรถไปได้ทุกย่านและขับอัตโนมัติข้ามแผนที่ กับปุ่มเผยแพร่ฉบับร่างทั้งหมด (ผู้บงการสั่ง 27 ธ.ค. 15:25 และ 15:27) แตะ carSystem.js districtSystem.js maker.js",
- "state": "on",
- "files": [
-  "FILE_MAP.md",
-  "src/game/maker.js",
-  "src/game/ui-manager.js",
-  "src/game/update-why.txt",
-  "src/modern/systems/carSystem.js",
-  "src/modern/systems/districtSystem.js",
-  "src/modern/systems/worldSystem.js",
-  "tools/gate.js",
-  "tools/maker-send.js",
-  "tools/tests-r209/r246/t_car246.js",
-  "tools/tests-r209/r356/t_road356.js",
-  "tools/towns/chk.js",
-  "tools/towns/rimbueng.js",
-  "tools/towns/try.js"
- ],
- "t": 1798369126326,
+ "state": "done",
+ "files": [],
+ "t": 1798372512172,
  "branch": "round362",
  "sha": "122a0a2b8609"
 }
