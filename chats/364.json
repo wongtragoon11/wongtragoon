@@ -2,6 +2,17 @@
  "r": "364",
  "doing": "ถอดกำแพงรอยต่อย่าน ถนนต่อกันจริง เดินและขับข้ามได้ทุกเลน",
  "state": "on",
- "files": [],
- "t": 1798375917144
+ "files": [
+  "FILE_MAP.md",
+  "src/game/game-core.js",
+  "src/game/maker-road.js",
+  "src/game/update-why.txt",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/worldSystem.js",
+  "tools/tests-r209/r246/t_car246.js"
+ ],
+ "t": 1798376285631,
+ "branch": "round364",
+ "sha": "35d45f0225e8"
 }
