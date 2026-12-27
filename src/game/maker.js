@@ -61,7 +61,7 @@
  const inZ=(a,base)=>!base.has(a.z)||(zoneAt(a.x,a.y)||{}).id===a.z,fit=(d,has,base)=>d.k==='i'||(has(d.z)&&inZ(d,base)&&(!d.b||has(d.b.z)&&inZ(d.b,base)));/* แผนที่เดิมของเกมที่เปลี่ยนกรอบไปแล้ว ของที่ตกขอบไม่วาง ยังอยู่ในรายการให้ย้าย */
  /* ให้โลกตรงกับรายการ ทำเฉพาะชิ้นที่เปลี่ยน all = วางใหม่ทั้งหมด (ตัวซ่อม) */
  const sync=all=>{try{const L=[...M.D.values()].sort((a,b)=>ORD[a.k]-ORD[b.k]||(a.k==='z'?parseInt(a.id.slice(3),36)-parseInt(b.id.slice(3),36):0)),base=new Set(Z.filter(z=>!z.mk).map(z=>z.id)),mine=new Set(),has=id=>base.has(id)||mine.has(id),want=new Map();
-   L.forEach(d=>{if(!d.on&&!M.me&&d.k!=='i')return;if(!fit(d,has,base))return;if(d.k==='z'||d.k==='h')mine.add(d.id);want.set(d.id,JSON.stringify(d))});
+   L.forEach(d=>{if(!d.on&&!M.me&&d.k!=='i')return;if(!fit(d,has,base))return;if(d.k==='z'||d.k==='h'||d.k==='m')mine.add(d.id);want.set(d.id,JSON.stringify(d))});
    const out=new Set(),re=new Set();M.on.forEach((s,id)=>{if(all||want.get(id)!==s)(!all&&want.has(id)&&(id[2]==='z'?zOf(id):exk(id[2])&&EX.stay(JSON.parse(s),M.D.get(id)))?re:out).add(id)});if(re.size){cut(W,w=>w.mk&&re.has(w.mk));re.forEach(id=>{try{(id[2]==='z'?zNew:EX.upd)(M.D.get(id));M.on.set(id,want.get(id))}catch(e){er('ปรับแผนที่ '+id,e)}})}L.forEach(d=>{if((d.z&&out.has(d.z)||d.b&&out.has(d.b.z))&&M.on.has(d.id))out.add(d.id)});if(all)W.forEach(w=>{if(w.mk)out.add(w.mk)});if(out.size)drop(out);
    L.forEach(d=>{if(!want.has(d.id)||M.on.has(d.id))return;try{PUT[d.k](d);M.on.set(d.id,want.get(d.id))}catch(e){er('วาง '+d.id,e)}});M.n++;nudge()}catch(e){er('วางของ',e)}};
  /* คนใหม่มาตั้งทับตัวผู้เล่น: ขยับผู้เล่นไปช่องว่างข้างๆ */
@@ -93,7 +93,7 @@
  const site=(k,id)=>{const z=zoneAt(S.x,S.y);if(!z)return 'ตรงนี้อยู่นอกแผนที่';if(S.fl||S.boat||S.alt>0)return 'ลงมายืนบนพื้นก่อน';const c=MW9().sys&&MW9().sys.car;if(c&&c.C&&c.C.on)return 'ลงจากรถก่อน';if(PRIV.test(z.id))return 'ที่นี่เป็นที่ส่วนตัวหรือในอาคาร วางไม่ได้';
   if(k==='p'){const o=M.D.get(id)||{};return boxBad(z,box({x:S.x,y:S.y,w:o.w,h:o.h}))||{z:z.id,x:S.x,y:S.y}}/* สถานที่เดินเข้าไปได้ วางตรงที่ยืน ครอบคนหรือร้านได้ */
   const body=k!=='g'&&k!=='z',dx=[0,1,1,1,0,-1,-1,-1],dy=[-1,-1,0,1,1,1,0,-1],f=((S.f|0)%8+8)%8,C=body?[[dx[f],dy[f]]].concat(AR):[[0,0]],a=C.find(q=>(q[0]||q[1])?free(S.x+q[0],S.y+q[1],z):true);if(!a)return 'ไม่มีที่ว่างข้างตัว';const p={z:z.id,x:S.x+a[0],y:S.y+a[1]},w=W.find(q=>q.z===z.id&&q.mk!==id&&!q.fo&&!q.fk&&!q.crv&&!q.sky&&!(q.mk&&q.mk[2]==='p')&&far(q,p)<2);return w?'ใกล้ '+cl(w.n).slice(0,30)+' เกินไป ขยับออก 2 ก้าว':p};
- const place=(k,id,cb)=>{const p=site(k,id);if(typeof p==='string')return tell(p);cb(p)};
+ M.site=site;const place=(k,id,cb)=>{const p=site(k,id);if(typeof p==='string')return tell(p);cb(p)};
  const make=d=>send({a:'put',d},r=>edit(r.d.id,0,'สร้างแล้ว เห็นคนเดียว ')),save1=(d,o,ix,t)=>send({a:'put',id:d.id,d:Object.assign({},d,o)},()=>edit(d.id,ix,t||'บันทึกแล้ว '));
  /* เลือกของขาย: ค้นด้วยคำ แล้วกดเพิ่มหรือเอาออก */
  const pick=(w,L,done)=>{L=L.slice();let R9=[];const nmI=id=>w?(MW9().sys.state.ST.MWI[id]||{}).n||id:I[id]?shortN(id):id,pr=id=>w?PRD()[id].p+' บาท':priceFull(I[id].p),all=()=>w?Object.keys(PRD()):Object.keys(I).filter(id=>I[id].p>0&&!I[id].prm&&!/^pwp_/.test(id));

@@ -331,7 +331,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  pt(Z2,'ป้ายแผนที่ย่าน'+SUN+' (กด Enter ฟัง)',286,280,'mwdsign');
  const ALLPT=()=>SPT.concat(...ZS.map(z=>z.PT));
  /* ---------- อ่านกริด ---------- */
- const zAt=(x,y)=>{for(const z of ZS){const l=x-z.X0,t=y-z.Y0;if(l>=0&&t>=0&&l<z.NW&&t<z.NH)return z}return null};
+ const ZD=new Map();/* รอบ 356: แผนที่ของโลกปัจจุบันที่สร้างเพิ่มระหว่างเล่น (mzAdd) แยกจาก ZS ตัวตรวจของเขตเดิมจึงไม่ปนกัน */
+ const zAt=(x,y)=>{for(const z of ZS){const l=x-z.X0,t=y-z.Y0;if(l>=0&&t>=0&&l<z.NW&&t<z.NH)return z}if(ZD.size&&y>=70000)for(const z of ZD.values())if(x>=z.X0&&y>=z.Y0&&x<z.X0+z.NW&&y<z.Y0+z.NH)return z;return null};
  /* รอบ 244: แปลงพิกัดของสาขาร้าน brL = ช่องของย่านรื่นรมย์ที่ตรงกับพิกัดนี้ (ในแปลงสาขา ระยะเผื่อ m ก้าว) / brO = ค่าบวกกลับเป็นพิกัดโลกของร้านชนิด k ในเขตที่ยืน / brN = ชื่อร้านของเขตที่ยืน */
 /* รอบ 354 (กฎเหล็กข้อ 50 ผู้บงการสั่ง 27 ธ.ค. 2569): ร้านวางเพิ่มระหว่างเล่นได้ทั้งสี่เขต (รวมย่านรื่นรมย์ Z1o) หันหน้าได้สี่ทิศ และเขตเดียวมีร้านชนิดเดียวกันหลายแห่งได้ ทุกตัวถามจึงตอบจากร้านที่ใกล้ที่สุด
     r ทิศที่ประตูหัน 0 เหนือ (เหมือนต้นฉบับ) 1 ตะวันออก 2 ใต้ 3 ตะวันตก / brW ช่องต้นฉบับเป็นพิกัดโลก brS พิกัดโลกเป็นช่องต้นฉบับ / brP พิกัดโลกของช่องต้นฉบับ (l,t) ในร้านชนิด k ที่ใกล้ที่สุด (ว่าง = ใช้ของย่านรื่นรมย์) */
@@ -355,7 +356,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const LANDK={mw2:['lot','vac'],mw3:['lot','hs'],mw4:['lot']},DYN=new Map(),FRT=new Set([T.SIDE,T.PLAZA,T.PATH,T.GRASS,T.GRAVEL]),DW4=['เหนือ','ตะวันออก','ใต้','ตะวันตก'];
  const zOf9=id=>id===Z1?Z1o:LANDK[id]?ZM[id]:null,inA=(l,t,a)=>l>=a[0]&&l<=a[2]&&t>=a[1]&&t<=a[3];
  /* ช่องนี้เป็นที่ดินว่างไหม */
- const isLand=(z,l,t)=>{if(l<0||t<0||l>=z.NW||t>=z.NH)return false;const i=t*z.NW+l;if(z.one)return z.G[i]===T.GRAVEL&&inA(l,t,W1.LOTA.in)&&!inA(l,t,MKP)&&!(z.A&&z.A[i])&&!(W1.FARM1.ok&&inA(l,t,W1.FARM1.G));const a=z.AR[z.A[i]];return !!a&&LANDK[z.id].includes(a.k)&&(z.G[i]===T.LOT||z.G[i]===T.FENCE)};
+ const isLand=(z,l,t)=>{if(l<0||t<0||l>=z.NW||t>=z.NH)return false;const i=t*z.NW+l;if(z.mk)return z.A[i]===z.AK.lot;if(z.one)return z.G[i]===T.GRAVEL&&inA(l,t,W1.LOTA.in)&&!inA(l,t,MKP)&&!(z.A&&z.A[i])&&!(W1.FARM1.ok&&inA(l,t,W1.FARM1.G));const a=z.AR[z.A[i]];return !!a&&LANDK[z.id].includes(a.k)&&(z.G[i]===T.LOT||z.G[i]===T.FENCE)};
  /* ช่องนี้เป็นของร้านอื่นไหม (หน้าร้านต้องติดทางเดินจริง ไม่ใช่ลานของร้านข้างๆ) */
  const inShop=(z,l,t)=>{const i=t*z.NW+l;if(z.one)return !!(z.A&&z.A[i])||[W1.STO.plot,W1.CAF.plot,W1.RC.plot,MKP].some(a=>inA(l,t,a));const a=z.AR[z.A[i]];return !!a&&(!!a.nm||/^[sfmr]_/.test(a.k))};
  const frC=k=>{const P=brPlot(k);if(k==='r')return [0,1].flatMap(i=>{const g=i?W1.RC.ge:W1.RC.gw,L=[];for(let c=g[0];c<=g[2];c++)L.push(c-P[0]);return L});const f=k==='m'?[W1.MKT.ent[0]-1,0,W1.MKT.ent[0]+1]:(k==='s'?W1.STO:W1.CAF).fc,L=[];for(let c=f[0];c<=f[2];c++)L.push(c-P[0]);return L};/* คอลัมน์ของแปลงที่เป็นหน้าร้าน */
@@ -363,7 +364,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const brSz=(k,r)=>{const q=brWH(brPlot(k));return r&1?[q[1],q[0]]:q};
  const brEn=(k,r)=>{const q=brWH(brPlot(k));return brRot(r,q[0],q[1],enC(k),-1)};/* จุดหน้าทางเข้า นับจากมุมซ้ายบนของแปลงที่วาง */
  /* วางตรงนี้ได้ไหม ว่าง = ได้ ไม่ได้คืน {w เหตุ x y ช่องที่ติด} */
- const brFit=(id,k,r,x0,y0)=>{const z=zOf9(id);if(!z||!'sfmr'.includes(k)||k.length!==1||![0,1,2,3].includes(r)||(k==='r'&&r))return {w:'zone'};const q=brSz(k,r),l0=x0-z.X0,t0=y0-z.Y0,m=z.one?2:0;
+ const brFit=(id,k,r,x0,y0)=>{const z=zOf9(id);if(!z||!'sfmr'.includes(k)||k.length!==1||![0,1,2,3].includes(r)||(k==='r'&&r))return {w:'zone'};const q=brSz(k,r),l0=x0-z.X0,t0=y0-z.Y0,m=z.one||z.mk?2:0;
   for(let t=t0;t<t0+q[1];t++)for(let l=l0;l<l0+q[0];l++)if(!isLand(z,l,t))return {w:'land',x:l+z.X0,y:t+z.Y0};
   if(m)for(let t=t0-m;t<t0+q[1]+m;t++)for(let l=l0-m;l<l0+q[0]+m;l++){if(l<0||t<0||l>=z.NW||t>=z.NH||!WK[z.G[t*z.NW+l]])return {w:'ring',x:l+z.X0,y:t+z.Y0}}
   const P=brWH(brPlot(k));for(const c of frC(k)){const a=brRot(r,P[0],P[1],c,-1),l=l0+a[0],t=t0+a[1],g=l>=0&&t>=0&&l<z.NW&&t<z.NH?z.G[t*z.NW+l]:T.WALL;if(!FRT.has(g)||inShop(z,l,t)||(k==='r'&&!W1.CARK[g]))return {w:'front',x:l+z.X0,y:t+z.Y0}}
@@ -392,6 +393,39 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const brRe=zid=>{const z=zOf9(zid);if(!z)return;DYN.forEach(b=>{if(b.z===z)wrC(b,1)})};/* เขียนร้านที่วางเพิ่มของเขตลงกริดใหม่ (ตัวซ่อมกริดสร้างผังตั้งต้นคืนก่อนแล้ว) */
  const brAt=(x,y)=>{for(const b of DYN.values())if(b.z===zB(x,y)&&brDst(b,x,y)<=0)return b;return null};
  const brOk=id=>{const b=DYN.get(id);if(!b)return 'ร้านหายจากผัง';const z=b.z;for(let i=0;i<b.ix.length;i++)if(z.G[b.ix[i]]!==b.g1[i]||z.A[b.ix[i]]!==b.a1[i])return 'ผังร้านไม่ตรง';return (b.k==='r'?RCB:b.k==='m'?MKB:BR).includes(b)?'':'ร้านหายจากทะเบียน'};
+ /* ---------- รอบ 356 (กฎเหล็กข้อ 50 รอบห้าของ maker-next): แผนที่ใหม่ ถนน และจุดต่อถนน สร้างระหว่างเล่น (src/game/maker-road.js เรียก) ----------
+    mzAdd ที่โล่งผืนใหม่ เดินได้และรถขับได้ทั้งผืน มีกำแพงขอบสองช่อง ไม่อยู่ใน ZS
+    rdSet วางถนนของเขตใหม่ทั้งชุด: คืนพื้นเดิมทุกช่องก่อน แล้วลงทางเท้า ผิวถนน ทางแยก และทางม้าลายของทุกเส้นพร้อมกัน ถนนที่ตัดกันจึงถูกต้องไม่ว่าเส้นไหนมาก่อน
+    ถนนเก็บเป็นเส้น P (กลางถนน) ทุกเครื่องคิดช่องเองจากเส้น สูตรกรอบตรงกับ server/src/maker-road.js */
+ const HF={2:3,4:6},WK2=2,RDZ=new Map(),sgs=(P,h)=>{const o=[];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];o.push([Math.min(a[0],b[0])-h,Math.min(a[1],b[1])-h,Math.max(a[0],b[0])+h-1,Math.max(a[1],b[1])+h-1])}return o};
+ const mzAdd=o=>{if(ZM[o.id])return ZM[o.id];const N=o.w,z={id:o.id,n:o.n+' โลกปัจจุบัน',X0:o.x0,Y0:o.y0,NW:N,NH:N,fz:o.sf,bed:null,G:new Uint8Array(N*N),A:new Uint8Array(N*N),AR:[null],AK:{},PT:[],sum:0,walk:0,arr:null,DIR:null,QQ:null,out:1,dk:'lot',mk:1};z.G.fill(T.GRASS);
+  area(z,'lot',{n:'ที่โล่งใน'+o.n,sf:o.sf});area(z,'edge',{bk:'wall_edge',bt:'ชนกำแพงขอบ'+o.n+' สุดแผนที่ทางนี้'});z.A.fill(z.AK.lot);R(z,0,0,N-1,1,T.WALL,'edge');R(z,0,N-2,N-1,N-1,T.WALL,'edge');R(z,0,0,1,N-1,T.WALL,'edge');R(z,N-2,0,N-1,N-1,T.WALL,'edge');
+  z.walk=(N-4)*(N-4);z.sum=sumNow(z);ZD.set(o.id,z);ZM[o.id]=z;CARZ[o.id]=1;LANDK[o.id]=['lot'];const F=window.__FZ77=window.__FZ77||{};F[o.id]=z.fz;return z};
+ const mzLook=(id,n,sf)=>{const z=ZD.get(id);if(!z)return;z.n=n+' โลกปัจจุบัน';z.fz=sf;z.AR[z.AK.lot].n='ที่โล่งใน'+n;z.AR[z.AK.lot].sf=sf;z.AR[z.AK.edge].bt='ชนกำแพงขอบ'+n+' สุดแผนที่ทางนี้';(window.__FZ77=window.__FZ77||{})[id]=sf};
+ const mzDel=id=>{if(!ZD.has(id))return false;RDZ.delete(id);DYN.forEach((b,k)=>{if(b.z.id===id)brDel(k)});ZD.delete(id);delete ZM[id];delete CARZ[id];delete LANDK[id];if(window.__FZ77)delete window.__FZ77[id];return true};
+ /* ช่องที่ลงผิวถนนได้: ที่ดินว่าง ทางเท้า และผิวถนนเดิม  ทางเท้าของถนนลงได้เฉพาะที่ดินว่าง ช่องอื่นเว้นไว้ */
+ const rdBase=(z,i)=>{const D0=RDZ.get(z.id),q=D0&&D0.S.get(i);return q||[z.G[i],z.A[i]]},rdCan=(z,l,t)=>{if(l<2||t<2||l>=z.NW-2||t>=z.NH-2)return false;const i=t*z.NW+l,q=rdBase(z,i),a=z.AR[q[1]];if(a&&a.nm)return false;if(q[0]===T.ROAD||q[0]===T.CROSS||q[0]===T.SIDE)return !(a&&/^[sfmr]_/.test(a.k));return !!a&&(LANDK[z.id]||[]).includes(a.k)};
+ /* วางเส้น P ได้ไหม ว่าง = ได้ ไม่ได้คืน {x y ช่องที่ติด} */
+ const rdFit=(id,P,L)=>{const z=ZM[id];if(!z||!LANDK[id])return {w:'zone'};for(const r of sgs(P,HF[L]))for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++)if(!rdCan(z,x-z.X0,y-z.Y0))return {w:'land',x,y};return null};
+ const DRN=['เหนือ','ตะวันออก','ใต้','ตะวันตก'];
+ const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[z.G[i]])z.walk--;z.G[i]=v[0];z.A[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
+  if(!L.length){RDZ.delete(id);sumSet(z);return true}q={L,S:new Map(),ar:[],J:new Map(),n:0};RDZ.set(id,q);const NW=z.NW,own=new Map(),ax=(k,o)=>{const i=arNew(z,Object.assign({k:'rd_'+k,n:'',sf:'',bk:'',bt:'',lane:0,paid:0},o));q.ar.push(i);return i};
+  const put=(i,g,a)=>{if(!q.S.has(i)){q.S.set(i,[z.G[i],z.A[i]])}const w=WK[z.G[i]];z.G[i]=g;z.A[i]=a;if(!w)z.walk++};
+  L.forEach(d=>{const nm=/^(ถนน|ซอย)/.test(d.n)?d.n:'ถนน'+d.n,sf=d.L===4?'m5road_main':'m6road_soi';d.nm=nm;d.ai={s:ax(d.id+'s',{n:'ทางเท้า'+nm,sf:'m6side_soi'}),x:ax(d.id+'x',{n:'ทางม้าลาย'+nm,sf:'m5cross'}),c:ax(d.id+'c',{n:'หัวเลี้ยว'+nm,sf,lane:1}),d:DRN.map((t,k)=>ax(d.id+k,{n:nm+' ช่องไปทาง'+t,sf,lane:1}))}});
+  L.forEach(d=>sgs(d.P,HF[d.L]+WK2).forEach(r=>{for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++){const l=x-z.X0,t=y-z.Y0,i=t*NW+l;if(l<2||t<2||l>=NW-2||t>=z.NH-2||q.S.has(i))continue;const a=z.AR[z.A[i]];if(a&&!a.nm&&LANDK[id].includes(a.k))put(i,T.SIDE,d.ai.s)}}));
+  L.forEach(d=>{const h=HF[d.L],G=sgs(d.P,h),mine=new Map();G.forEach((r,k)=>{const V=d.P[k][0]===d.P[k+1][0],c=V?d.P[k][0]:d.P[k][1];for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++){const i=(y-z.Y0)*NW+x-z.X0;mine.set(i,mine.has(i)?d.ai.c:d.ai.d[V?(x<c?0:2):(y<c?1:3)])}});/* ชิดซ้ายแบบไทย: ไปเหนืออยู่ซีกตะวันตก ไปตะวันออกอยู่ซีกเหนือ */
+   mine.forEach((a,i)=>{const b=q.S.get(i)||[z.G[i],z.A[i]];if(b[0]===T.ROAD||b[0]===T.CROSS)return;/* ถนนเดิมของเมืองคงชื่อเดิม */const o=own.get(i);if(o&&o!==d.id){const p=[o.split('+')[0],d.id].sort().join('+');if(!q.J.has(p)){const A=L.find(v=>p.startsWith(v.id+'+')),B=L.find(v=>p.endsWith('+'+v.id));q.J.set(p,ax('j'+p,{n:'ทางแยก '+A.nm+' กับ '+B.nm,sf:A.L===4||B.L===4?'m5road_main':'m6road_soi',lane:1}))}put(i,T.ROAD,q.J.get(p));own.set(i,p);return}put(i,T.ROAD,a);own.set(i,d.id)})});
+  /* ทางม้าลายกว้าง 6 ก้าวกลางทุกช่วงที่ยาวพอ ไม่ทับทางแยก */
+  L.forEach(d=>{const h=HF[d.L];for(let k=1;k<d.P.length;k++){const a=d.P[k-1],b=d.P[k],V=a[0]===b[0],n=Math.abs(a[0]-b[0]+a[1]-b[1]);if(n<60)continue;const m=V?(a[1]+b[1])>>1:(a[0]+b[0])>>1,c=V?a[0]:a[1],I=[];for(let u=m-3;u<m+3;u++)for(let v=c-h;v<c+h;v++){const x=V?v:u,y=V?u:v;I.push((y-z.Y0)*NW+x-z.X0)}if(I.every(i=>own.get(i)===d.id))I.forEach(i=>put(i,T.CROSS,d.ai.x))}});
+  q.n=q.S.size;q.h=rdHash(z,q);sumSet(z);z.cv=null;return true};
+ const rdHash=(z,q)=>{let h=2166136261>>>0;q.S.forEach((v,i)=>{h=Math.imul(h^z.G[i]^z.A[i]*257^i,16777619)>>>0});return h};
+ const rdOk=id=>{const z=ZM[id],q=RDZ.get(id);return !q?'ถนนหายจากผัง':rdHash(z,q)===q.h?'':'ผิวถนนไม่ตรง'};
+ const mzOk=id=>{const z=ZD.get(id);if(!z)return 'แผนที่หายจากทะเบียน';if(!CARZ[id]||!LANDK[id]||ZM[id]!==z)return 'แผนที่ไม่ครบทะเบียน';return z.sum===sumNow(z)?'':'ผังแผนที่ไม่ตรง'};
+ const rdAt=(x,y)=>{const z=zAt(x,y);if(!z||!RDZ.has(z.id))return false;const g=z.G[(y-z.Y0)*z.NW+x-z.X0];return (g===T.ROAD||g===T.CROSS)&&RDZ.get(z.id).S.has((y-z.Y0)*z.NW+x-z.X0)};
+ /* จุดต่อถนน: LK รายการ {id,E:[{x,y,h ทิศออก,w ครึ่งความกว้าง,n ชื่อปลายทาง},{…}]}  lkAt หัวรถอยู่เลยปลายถนนและหันออก คืนจุดที่ไปโผล่ (คงระยะจากกลางถนน ถอยเข้าไปในถนน b ก้าว) */
+ const LK=new Map(),DXL={0:0,2:1,4:0,6:-1},DYL={0:-1,2:0,4:1,6:0};
+ const lkAt=(x,y,h,b,m,cw)=>{if(!LK.size)return null;for(const k of LK.values())for(let i=0;i<2;i++){const e=k.E[i];if(e.h!==h)continue;const u=(x-e.x)*DXL[h]+(y-e.y)*DYL[h],V=h===0||h===4,v=V?x-e.x:y-e.y;if(u<0-(m|0)||u>e.w+2+(m|0)||v<-e.w||v>=e.w)continue;
+   const o=k.E[1-i],hi=(o.h+4)%8,V2=hi===0||hi===4,rt=(V?(h===0?v:-1-v):(h===2?v:-1-v)),w=Math.max(-o.w+(cw|0||1)-1,Math.min(o.w-1,rt)),c=V2?(hi===0?w:-1-w):(hi===2?w:-1-w);return {x:(V2?o.x+c:o.x)+DXL[hi]*b,y:(V2?o.y:o.y+c)+DYL[hi]*b,h:hi,n:o.n,id:k.id}}return null};
  /* ---------- รอบ 246 (ผู้บงการสั่ง 19 ธ.ค. 2569): รถยนต์ขับในย่านใหม่ ร้านเช่ารถและปั๊มน้ำมันทุกย่าน งานขับรถทุกย่าน ----------
     CARZ แผนที่ภายนอกที่รถยนต์ขับได้ (ชั้นสถานี ตู้รถไฟ อุทยาน เรือ และรถตุ๊กตุ๊กไม่ใช่) RCB ร้านเช่ารถของย่านใหม่ คัดลอกผังและจุดจากร้านเช่ารถรื่นรมย์ด้วย brPut (กฎเหล็กข้อ 10)
     cv แผนที่ของเขตในรูปเดียวกับระบบแผนที่ (loc tileL carL roadL N X0 Y0 RD T TN WK CARK ZID) ระบบรถใช้แทนกริดของย่านรื่นรมย์ ช่องที่รถชอบและช่องทางเข้าลานเหมือนย่านรื่นรมย์ */
@@ -408,7 +442,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cv=(x,y)=>{const z=zAt(x,y);if(!z||!CARZ[z.id])return null;return z.cv||(z.cv=cvMk(z))};
  const plen=(x0,y0,x1,y1)=>{try{const z=zAt(x0,y0);if(!z||!CARZ[z.id]||zAt(x1,y1)!==z)return null;return path(z,x0-z.X0,y0-z.Y0,x1-z.X0,y1-z.Y0)}catch(e){bad('ระยะทางงานขับรถ',e);return null}};/* ระยะทางของงานขับรถในย่านใหม่ (ย่านรื่นรมย์ใช้เส้นทางของแอปเรียกวิน) */
  const rcT=()=>{const o=[];try{const RC=W1.RC,P=RC.plot;const RCS=RCB.filter(b=>!b.mk);if(RCS.length!==3)o.push('ร้านเช่ารถในย่านใหม่ไม่ครบ 3 ร้าน');
-  Object.keys(CARZ).forEach(id=>{const z=ZM[id];if(!z){o.push('ไม่มีเขต '+id);return}if(z.NW!==z.NH||!z.out)o.push(id+' ไม่ใช่แผนที่ภายนอกที่กว้างเท่ายาว');if(!rcOf(z))o.push(id+' ไม่มีร้านเช่ารถ');const V=cv(z.X0+1,z.Y0+1);if(!V||V!==cv(z.X0+z.NW-1,z.Y0+z.NH-1)||V.ZID!==id)o.push(id+' แผนที่สำหรับรถผิด')});
+  Object.keys(CARZ).filter(id=>!ZD.has(id)).forEach(id=>{const z=ZM[id];if(!z){o.push('ไม่มีเขต '+id);return}if(z.NW!==z.NH||!z.out)o.push(id+' ไม่ใช่แผนที่ภายนอกที่กว้างเท่ายาว');if(!rcOf(z))o.push(id+' ไม่มีร้านเช่ารถ');const V=cv(z.X0+1,z.Y0+1);if(!V||V!==cv(z.X0+z.NW-1,z.Y0+z.NH-1)||V.ZID!==id)o.push(id+' แผนที่สำหรับรถผิด')});
   RCS.forEach(b=>{const z=b.z;if(!CARZ[z.id]||b.zid!==z.id||b.R!==RC)o.push(b.n+' อยู่ในเขตที่รถขับไม่ได้');let bad9=0;
    for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++){if(z.G[(t+b.dy)*z.NW+l+b.dx]!==W1.G[t*W1.N+l])bad9++}if(bad9)o.push(b.n+' ผังไม่ตรงต้นฉบับ '+bad9+' ช่อง');
    const has=npc=>z.PT.filter(w=>w.npc===npc&&w.x-b.ox>=P[0]&&w.x-b.ox<=P[2]&&w.y-b.oy>=P[1]&&w.y-b.oy<=P[3]).length;if(has('mwrcr')!==1)o.push(b.n+' ไม่มีเคาน์เตอร์');if(has('mwrcf')!==2)o.push(b.n+' ตู้จ่ายน้ำมันไม่ครบ 2 ตู้');
@@ -664,7 +698,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen254=()=>{try{menu('คู่มือ '+TT254,GD254.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 254',e)}};
  const gPut254=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r254!==gOpen254){G0.r254=gOpen254;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT254);if(!e){GX.push([TT254,GD254.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD254.length||e[1].some((t,i)=>t!==GD254[i])){e[1]=GD254.slice();f++}}}catch(e){}return f};
- MW.reg('dist',{DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+ MW.reg('dist',{DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,ZD,RDZ,LK,mzAdd,mzLook,mzDel,mzOk,rdSet,rdFit,rdOk,rdAt,rdCan,lkAt,sgs,HF,zmOf:id=>ZM[id]||null,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO);gPut244();gPut254()},start:()=>{sfPut();bedPut();scnPut()},
   tick:now=>{fkTick(now);if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();gPut254();if(MW.started){nPut244();if(newsOk244())D.nw=1;if(!newsOk254())nPut254()}}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});

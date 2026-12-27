@@ -42,8 +42,8 @@ const goods = d => (d.k === 'c' ? d.P.reduce((L, p) => (p[0] === 'm' ? L.concat(
 const solids = d => d.P.filter(p => T[p[0]].so || p[0] === 'd').reduce((L, p) => L.concat(lines(p).map(r => mv(r, d))), []);
 const clash = (d, D) => {
   for (const v of D.values()) {
-    if (v.id === d.id || v.k === 'i' || v.k === 'p') continue; const c = d.k === 'c' ? d : v.k === 'c' ? v : null, o = c === d ? v : d; if (!c || o.k === 'i' || o.k === 'p') continue; const S = o.z === c.z || (o.b && o.b.z === c.z) ? solids(c) : []; if (!S.length && !(o.q && o.z === c.z)) continue;
+    if (v.id === d.id || 'iprl'.includes(v.k) || 'rl'.includes(d.k)) continue; const c = d.k === 'c' ? d : v.k === 'c' ? v : null, o = c === d ? v : d; if (!c || o.k === 'i' || o.k === 'p') continue; const S = o.z === c.z || (o.b && o.b.z === c.z) ? solids(c) : []; if (!S.length && !(o.q && o.z === c.z)) continue;
     if (o.k === 'c') { const Q = solids(o); if (o.z === c.z && S.some(a => Q.some(b => hit(a, b)))) return 'over'; continue; } if (o.q && o.z === c.z && c.P.some(p => hit(mv(bb(p), c), o.q))) return 'over'; for (const a of o.k === 'g' ? [o, o.b] : [o]) if (a.z === c.z && S.some(r => hit(r, [a.x, a.y, a.x, a.y]))) return 'over';
   } return '';
 };
-module.exports = { T, PMAX, FAR, LEN, ONE, ALL, WALL, bb, lines, kinds, ready, goods, clash };
+module.exports = { solids, T, PMAX, FAR, LEN, ONE, ALL, WALL, bb, lines, kinds, ready, goods, clash };

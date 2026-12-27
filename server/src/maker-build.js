@@ -19,8 +19,8 @@ const slot = M => { const u = new Set(); for (const d of M.D.values()) if (d.k =
 // spot = ตัวตรวจจุดของ maker.js
 const kinds = (spot, MAX) => ({
   b: { th: 'ร้านสำเร็จรูป', mk: (d, o, M) => {
-    const a = spot(d), e = o ? o.e : d.e, r = d.r, z = a && own(ZN, a.z) ? ZN[a.z] : null; if (!z) return 'at'; if (!own(SHP, e)) return 'base'; if (![0, 1, 2, 3].includes(r) || (SHP[e].n && r)) return 'face';
-    const q = plot(e, r, a.x, a.y), C = SHP[e].c, X = Array.isArray(d.X) ? [...new Set(d.X)] : []; if (q[0] < z[0] + 2 || q[1] < z[1] + 2 || q[2] > z[0] + NW - 3 || q[3] > z[1] + NW - 3) return 'at'; if (!X.every(c => C.includes(c)) || (C.length && X.length >= C.length)) return 'shut';
+    const a = spot(d), e = o ? o.e : d.e, r = d.r, m = a && M.D.get(a.z), z = a && own(ZN, a.z) ? ZN[a.z] : m && m.k === 'm' ? m.r : null, zw = m ? m.w : NW; if (!z) return 'at'; if (!own(SHP, e)) return 'base'; if (![0, 1, 2, 3].includes(r) || (SHP[e].n && r)) return 'face';
+    const q = plot(e, r, a.x, a.y), C = SHP[e].c, X = Array.isArray(d.X) ? [...new Set(d.X)] : []; if (q[0] < z[0] + 2 || q[1] < z[1] + 2 || q[2] > z[0] + zw - 3 || q[3] > z[1] + zw - 3) return 'at'; if (!X.every(c => C.includes(c)) || (C.length && X.length >= C.length)) return 'shut';
     let n = 0; for (const v of M.D.values()) if (v.k === 'b' && v.z === a.z && (!o || v.id !== o.id)) n++; return n >= PER ? 'many' : Object.assign(a, { e, r, X, q }); } },
   h: { th: 'อาคาร', mk: (d, o, M) => {
     const a = spot(d), e = o ? o.e : d.e, k = o ? o.k9 : slot(M); if (!a || own(ZN, a.z) || /^(mkh|mw)/.test(a.z)) return 'at'; if (!own(HT, e)) return 'base'; if (d.f !== 0 && d.f !== 1) return 'face'; if (k < 0) return 'full'; const T = HT[e], m = T[2] || (ATM.includes(d.a) ? d.a : ''); if (!m) return 'base'; if (d.sf && !FX.includes(d.sf)) return 'floor';
@@ -28,5 +28,5 @@ const kinds = (spot, MAX) => ({
     return Object.assign(a, d.sf ? { sf: d.sf } : {}, { e, f: d.f, a: m, L, q, k9: k, r: [RX + k * RSTEP, RY, RX + k * RSTEP + T[0], RY + T[1]] }); } },
 });
 // ร้านกับร้าน อาคารกับอาคาร และของชิ้นอื่นที่สร้างเอง ต้องไม่ทับกัน ย่านรื่นรมย์ที่ดินว่างเดินได้ จึงเว้นทางเดินไว้ 2 ช่อง
-const clash = (d, D) => { const P = x => (x.k === 'i' || x.k === 'c' ? [] : x.k === 'g' ? [x, x.b] : [x]); for (const v of D.values()) { if (v.id === d.id || v.k === 'i' || v.k === 'c' || d.k === 'c') continue; if (d.q && v.q) { if (d.z === v.z && hit(d.q, v.q, d.k === 'h' || d.z === 'mw1' ? 2 : 0)) return 'over'; } const s = d.q ? d : v.q ? v : null, p = s === d ? v : d; if (s) for (const c of P(p)) if (c.z === s.z && inQ(c, s.q, 1)) return 'over'; if (d.q && v.q) for (const c of P(d)) if (c.z === v.z && inQ(c, v.q, 1)) return 'over'; } return ''; };
+const clash = (d, D) => { const P = x => (x.k === 'i' || x.k === 'c' || x.k === 'r' || x.k === 'l' ? [] : x.k === 'g' ? [x, x.b] : [x]); for (const v of D.values()) { if (v.id === d.id || v.k === 'i' || v.k === 'c' || d.k === 'c') continue; if (d.q && v.q) { if (d.z === v.z && hit(d.q, v.q, d.k === 'h' || d.z === 'mw1' || /^mkm/.test(d.z) ? 2 : 0)) return 'over'; } const s = d.q ? d : v.q ? v : null, p = s === d ? v : d; if (s) for (const c of P(p)) if (c.z === s.z && inQ(c, s.q, 1)) return 'over'; if (d.q && v.q) for (const c of P(d)) if (c.z === v.z && inQ(c, v.q, 1)) return 'over'; } return ''; };
 module.exports = { SHP, ZN, HT, ATM, RX, RY, RSTEP, ROOMS, PER, plot, foot, kinds, clash };
