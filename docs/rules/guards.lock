@@ -1593,6 +1593,7 @@ reg B355-02 = 1
 reg B355-03 = 1
 reg B355-04 = 1
 reg B358-01 = 1
+reg B358-02 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
