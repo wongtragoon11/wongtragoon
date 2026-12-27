@@ -2,6 +2,16 @@
  "r": "358",
  "doing": "ด่วน อยู่ในร้านสาขากด Tab หรือ M เจอของร้านสาขาอื่นปนมา (ผู้บงการแจ้ง 27 ธ.ค. 09:16 และสั่งให้เป็นกฎเหล็ก 09:17)",
  "state": "on",
- "files": [],
- "t": 1798337862616
+ "files": [
+  "CLAUDE.md",
+  "src/game/update-why.txt",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/worldSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r354/t_build354.js"
+ ],
+ "t": 1798338664548,
+ "branch": "round358",
+ "sha": "aed0a5760b08"
 }
