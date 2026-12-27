@@ -13,7 +13,7 @@
   const go=(x,y)=>{posAllow();S.x=x;S.y=y;S.med=false;walk=false;target=null;posNote()};
   /* ---------- แผนที่ ---------- */
   const inP=d=>[d.r[0]+6,d.r[3]-6],pts=d=>{const c=inP(d);pt(d,d.z,d.x,d.y,'ทางไป'+d.n+draft(d),{go:{x:c[0],y:c[1]}});pt(d,d.id,c[0],c[1],'ทางกลับ'+nmZ(d.z),{go:{x:d.x,y:d.y}})};
-  const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED&&AU.ZBED[a])AU.ZBED[d.id]=AU.ZBED[a];if(AU&&AU.SCN)AU.SCN[d.id]=[]};
+  const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);MKZ[d.id]=a;D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED&&AU.ZBED[a])AU.ZBED[d.id]=AU.ZBED[a];if(AU&&AU.SCN)AU.SCN[d.id]=[]};
   const putM=d=>{D9().mzAdd({id:d.id,n:d.n,x0:d.r[0],y0:d.r[1],w:d.w,sf:d.sf||SFM});if(!zOf(d.id)){Z.push({id:d.id,n:d.n+' โลกปัจจุบัน',r:d.r.slice(),b:0,safe:1,min:0,mw:1,mk:1});ZIX.ok=0}look(d);pts(d)};
   /* ---------- ถนน: ลงใหม่ทั้งเขตทุกครั้งที่ถนนเส้นใดเปลี่ยน ---------- */
   const paint=z=>D9().rdSet(z,[...L9.values()].filter(d=>d.z===z).map(d=>({id:d.id,n:d.n+draft(d),L:d.L,P:d.P})));
@@ -26,7 +26,7 @@
    const E=[[a,d.a[1]],[b,d.b[1]]].map(q=>{const p=endP(q[0],q[1]);return {x:p[0],y:p[1],k:outD(q[0],q[1]),h:outD(q[0],q[1])*2,w:HALF[q[0].L],z:q[0].z,n:nmR(q[0])+' '+cl(nmZ(q[0].z)).replace(/ โลกปัจจุบัน$/,'')}});D.LK.set(d.id,{id:d.id,E});
    E.forEach((e,i)=>{const o=E[1-i];pt(d,e.z,e.x+DX[e.k]*2,e.y+DY[e.k]*2,'ทางต่อไป'+o.n+draft(d),{go:{x:o.x-DX[o.k]*3,y:o.y-DY[o.k]*3}})})};
   const relink=()=>{for(const d of M.D.values())if(d.k==='l'&&(M.on.has(d.id)||B.no.has(d.id)))putL(d)};
-  const off=ids=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();evict()}});ids.forEach(id=>{if(D.ZD.has(id)){D.mzDel(id);const AU=window.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id]}})};
+  const off=(ids,keep)=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();if(!keep)evict()}});ids.forEach(id=>{if(id[2]==='m'){D.mzDel(id);const AU=window.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id]}})};
   const stay=(a,b)=>b.k==='m'?!!zOf(b.id)&&a.k9===b.k9:b.k==='r'&&a.z===b.z&&L9.has(b.id)&&!D9().rdFit(b.z,b.P,b.L);
   const upd=d=>{cut(W,w=>w.mk===d.id);if(d.k==='m'){look(d);pts(d);relink()}else{L9.set(d.id,d);paint(d.z);rpts(d);turn();relink();evict()}};
   /* ---------- ลากถนน ---------- */
@@ -59,11 +59,11 @@
   Object.assign(B,{L9,ext,chkP,ends,outD,endP,off,paint,start,draw,relink});
   let dT=0;const deep=d=>{const z=(zoneAt(S.x,S.y)||{}).id,n=Date.now();if(B.deep)return true;if(z!==(d.k==='m'?d.id:d.z)||n-dT<15000&&n>=dT)return false;dT=n;return true};/* เทียบผังทั้งเขตเฉพาะเขตที่ยืนอยู่ ทุก 15 วินาที */
   return {PUT:{m:putM,r:putR,l:putL},KD,ORD:{m:1,r:1.6,l:1.7},off,stay,upd,
-   WHY:{world:'ที่นี่คนละโลกกับของชิ้นนี้',rzone:'ถนนลงได้ในย่านแสงตะวัน ย่านอยุธยาสองย่าน และแผนที่ใหม่',line9:'ถนนมีได้ 1 ถึง 19 ช่วง',edge:'ถนนชิดขอบแผนที่เกินไป',bent:'แต่ละช่วงต้องตรงและเลี้ยวเป็นมุมฉาก',seg:'ช่วงหนึ่งต้องยาวอย่างน้อย 30 ก้าว',rmany:'แผนที่หนึ่งมีถนนที่สร้างได้ 12 เส้น',joined:'ถนนเส้นนี้มีจุดต่ออยู่ ลบจุดต่อก่อน',joined2:'ปลายถนนนี้ต่อไว้แล้ว',end:'เลือกปลายถนนสองเส้นที่ต่างกัน',road:'ทับถนนที่สร้างไว้',roadoff:'ถนนทั้งสองเส้นต้องเผยแพร่ก่อน'},
+   WHY:{world:'ที่นี่คนละโลกกับของชิ้นนี้',rzone:'ถนนลงได้ในย่านแสงตะวัน ย่านอยุธยาสองย่าน และแผนที่ใหม่',line9:'ถนนมีได้ 1 ถึง 19 ช่วง',edge:'ถนนชิดขอบแผนที่เกินไป',bent:'แต่ละช่วงต้องตรงและเลี้ยวเป็นมุมฉาก',seg:'ช่วงหนึ่งต้องยาวอย่างน้อย 30 ก้าว',rmany:'แผนที่หนึ่งมีถนนที่สร้างได้ 12 เส้น',joined:'ถนนเส้นนี้มีจุดต่ออยู่ ลบจุดต่อก่อน',joined2:'ปลายถนนนี้ต่อไว้แล้ว',end:'เลือกปลายถนนสองเส้นที่ต่างกัน',road:'ทับถนนที่สร้างไว้',back9:'ทับทางกลับของแผนที่นี้',roadoff:'ถนนทั้งสองเส้นต้องเผยแพร่ก่อน'},
    ok:d=>d.k==='m'?SZ.includes(d.w)&&Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000&&d.r[2]-d.r[0]===d.w-1:d.k==='r'?!!HALF[d.L]&&Array.isArray(d.P)&&d.P.length>1&&d.P.length<=PTS&&d.P.every(okP):[d.a,d.b].every(s=>Array.isArray(s)&&typeof s[0]==='string'&&(s[1]===0||s[1]===1)),
    cnt:d=>d.k==='m'?2:B.no.has(d.id)?0:d.k==='l'?2:d.P.length,
    nameBad:(k,n,id)=>{const d=M.D.get(id),pub=d&&!d.on&&d.n===n;if(k==='m'&&Z.some(z=>z.id!==id&&cl(z.n).replace(/ โลกปัจจุบัน$/,'')===n))return 'ชื่อนี้ใช้ไปแล้ว ตั้งชื่ออื่น';return pub&&k==='r'?chkP(zOf(d.z),d.P,d.L,id):''},hand:()=>{},
-   bad:d=>{const D=D9();if(!D)return '';if(d.k==='m')return !D.ZD.has(d.id)?'แผนที่หายจากทะเบียน':deep(d)?D.mzOk(d.id):'';if(B.no.has(d.id))return '';if(d.k==='l')return D.LK.has(d.id)?'':'จุดต่อหาย';return !L9.has(d.id)||!D.RDZ.has(d.z)?'ถนนหายจากผัง':deep(d)?D.rdOk(d.z):''}}});
+   bad:d=>{const D=D9();if(!D)return '';if(d.k==='m')return !D.ZD.has(d.id)||!zOf(d.id)?'แผนที่หายจากทะเบียน':deep(d)?D.mzOk(d.id):'';if(B.no.has(d.id))return '';if(d.k==='l')return D.LK.has(d.id)?'':'จุดต่อหาย';return !L9.has(d.id)||!D.RDZ.has(d.z)?'ถนนหายจากผัง':deep(d)?D.rdOk(d.z):''}}});
  HOOK.mkRd=(x,y)=>{const D=D9();return !!D&&D.RDZ.size>0&&D.rdAt(x,y)};
  /* ---------- ตัวกันและตัวซ่อม (ของที่หาย ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
  const left=()=>{const D=D9();if(!D)return '';for(const id of D.ZD.keys())if(!M.on.has(id))return 'แผนที่ '+id+' ค้างอยู่';for(const id of B.L9.keys())if(!M.on.has(id))return 'ถนน '+id+' ค้างอยู่ในผัง';for(const id of D.LK.keys())if(!M.on.has(id))return 'จุดต่อ '+id+' ค้างอยู่';for(const [z,q] of D.RDZ)for(const r of q.L)if(!B.L9.has(r.id))return 'ผิวถนน '+r.id+' ค้างอยู่ใน '+z;return ''};B.left=left;

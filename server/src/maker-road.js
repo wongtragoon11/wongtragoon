@@ -31,7 +31,10 @@ const kinds = (spot, look, amb) => ({
     const p = A[0].P[A[1] ? A[0].P.length - 1 : 0]; return { z: A[0].z, x: p[0], y: p[1], a: [A[0].id, A[1]], b: [B[0].id, B[1]] }; } },
 });
 // ผิวถนนไม่ทับร้าน คน ทางเชื่อม ทางเข้าแผนที่ หรือของที่เดินชนของชุดประกอบ (ทางเท้าเว้นให้เองได้) ถนนตัดกันได้ = ทางแยก
+// จุดทางกลับของแผนที่ (มุมซ้ายล่าง) อะไรก็ทับไม่ได้ ไม่อย่างนั้นคนข้างในออกไม่ได้
+const back = m => [m.r[0] + 6, m.r[3] - 6];
 const clash = (d, D, solids) => {
+  if (d.k !== 'l' && d.k !== 'i' && d.k !== 'p') for (const p of d.k === 'g' ? [d, d.b] : [d]) { const m = p && typeof p.z === 'string' ? D.get(p.z) : null; if (!m || m.k !== 'm') continue; const b = back(m), B = [b[0], b[1], b[0], b[1]], N = [b[0] - 1, b[1] - 1, b[0] + 1, b[1] + 1]; if (d.k === 'r' ? road(d).some(a => hit(a, B)) : d.k === 'c' ? solids(d).some(a => hit(a, B)) : d.q ? hit(d.q, N) : hit([p.x, p.y, p.x, p.y], N)) return 'back9'; }
   for (const v of D.values()) {
     if (v.id === d.id || v.k === 'i' || v.k === 'p' || v.k === 'l' || d.k === 'l' || d.k === 'i' || d.k === 'p') continue; const R = d.k === 'r' ? d : v.k === 'r' ? v : null; if (!R) continue; const o = R === d ? v : d; if (o.k === 'r') continue; const Q = road(R);
     if (o.q && o.z === R.z && Q.some(a => hit(a, o.q))) return 'road'; if (o.k === 'c') { if (o.z === R.z && solids(o).some(s => Q.some(a => hit(a, s)))) return 'road'; continue; }
@@ -39,4 +42,4 @@ const clash = (d, D, solids) => {
   } return '';
 };
 const joins = (id, D) => [...D.values()].filter(v => v.k === 'l' && (v.a[0] === id || v.b[0] === id));
-module.exports = { MX, MY, MSTEP, MAPS, MSIZE, HALF, WALK, SEG, PTS, RMAX, RZ, segs, road, body, out, line, kinds, clash, joins };
+module.exports = { MX, MY, MSTEP, MAPS, MSIZE, HALF, WALK, SEG, PTS, RMAX, RZ, segs, road, body, out, line, kinds, clash, joins, back };
