@@ -4,11 +4,18 @@
  "state": "on",
  "files": [
   "src/game/maker.js",
+  "src/game/ui-manager.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/districtSystem.js",
-  "src/modern/systems/worldSystem.js"
+  "src/modern/systems/worldSystem.js",
+  "tools/gate.js",
+  "tools/maker-send.js",
+  "tools/tests-r209/r356/t_road356.js",
+  "tools/towns/chk.js",
+  "tools/towns/rimbueng.js",
+  "tools/towns/try.js"
  ],
- "t": 1798360857467,
+ "t": 1798362173482,
  "branch": "round362",
- "sha": "83ab5cb9e808"
+ "sha": "3fe909cc1ea6"
 }
