@@ -2,8 +2,14 @@
  "r": "363",
  "doing": "ช่วยรอบ 362 (ผู้บงการสั่งในแชตนี้ 27 ธ.ค. 15:56): เขียนชุดทดสอบ r362/t_far362.js กับหาจุดผิด ไม่แตะไฟล์เกมของ 362",
  "state": "on",
- "files": [],
- "t": 1798361854592,
+ "files": [
+  "src/game/maker.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/worldSystem.js",
+  "tools/maker-send.js"
+ ],
+ "t": 1798361972036,
  "branch": "round363",
  "sha": "83ab5cb9e808"
 }
