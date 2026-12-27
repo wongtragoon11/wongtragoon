@@ -638,7 +638,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const N8=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
  /* ทุกช่องที่เดินได้ต้องมีที่อยู่และพื้นใต้เท้าที่ระบบเสียงรู้จัก ทุกสิ่งกีดขวางที่ติดกับช่องที่เดินได้ต้องมีสิ่งที่ชน (ในรายการของ mw1) และประโยคชน */
  const cover=z=>{let miss=0,bmiss=0;const BT=W1.BTOP||[],okA={},okB={};z.AR.forEach(a=>{if(!a)return;okA[a.i]=!!a.n&&!MW.txtBad('อยู่ที่'+a.n)&&(!!SFX[a.sf]||SF1.indexOf(a.sf)>=0);okB[a.i]=!!a.bt&&!MW.txtBad(a.bt)&&BT.indexOf(a.bk)>=0});
-  for(let t=0;t<z.NH;t++)for(let l=0;l<z.NW;l++){const i=t*z.NW+l;if(!WK[z.G[i]])continue;if(!okA[z.A[i]])miss++;for(const d of N8){const x=l+d[0],y=t+d[1];if(x<0||y<0||x>=z.NW||y>=z.NH){bmiss++;continue}const j=y*z.NW+x;if(!WK[z.G[j]]&&!okB[z.A[j]])bmiss++}}return{miss,bmiss}};
+  for(let t=0;t<z.NH;t++)for(let l=0;l<z.NW;l++){const i=t*z.NW+l;if(!WK[z.G[i]])continue;if(!okA[z.A[i]])miss++;for(const d of N8){const x=l+d[0],y=t+d[1];if(x<0||y<0||x>=z.NW||y>=z.NH){if(!opAt(z.X0+x,z.Y0+t,z.X0+l,z.Y0+t))bmiss++;continue}const j=y*z.NW+x;if(!WK[z.G[j]]&&!okB[z.A[j]])bmiss++}}return{miss,bmiss}};
  const CK={};const check=z=>{if(CK[z.id])return CK[z.id];const o=[];try{const rc=reach(z),cv=cover(z);
    if(rc.pocket)o.push('มีช่องที่เดินได้ถูกตัดขาด '+rc.pocket+' ช่อง');if(rc.no.length)o.push('ที่หมายไปไม่ถึง '+rc.no.slice(0,3).join(' '));
    if(cv.miss)o.push('ช่องที่เดินได้ไม่มีที่อยู่หรือพื้น '+cv.miss+' ช่อง');if(cv.bmiss)o.push('สิ่งกีดขวางไม่มีสิ่งที่ชนหรือประโยคชน '+cv.bmiss+' จุด');

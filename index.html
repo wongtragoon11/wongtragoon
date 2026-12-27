@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เอากำแพงระหว่างย่านรื่นรมย์กับย่านแสงตะวันออก เดินและขับผ่านได้เลย">
-<meta name="ipo-build" content="1798376177886">
+<meta name="ipo-build" content="1798376937129">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -30385,7 +30385,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const N8=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
  /* ทุกช่องที่เดินได้ต้องมีที่อยู่และพื้นใต้เท้าที่ระบบเสียงรู้จัก ทุกสิ่งกีดขวางที่ติดกับช่องที่เดินได้ต้องมีสิ่งที่ชน (ในรายการของ mw1) และประโยคชน */
  const cover=z=>{let miss=0,bmiss=0;const BT=W1.BTOP||[],okA={},okB={};z.AR.forEach(a=>{if(!a)return;okA[a.i]=!!a.n&&!MW.txtBad('อยู่ที่'+a.n)&&(!!SFX[a.sf]||SF1.indexOf(a.sf)>=0);okB[a.i]=!!a.bt&&!MW.txtBad(a.bt)&&BT.indexOf(a.bk)>=0});
-  for(let t=0;t<z.NH;t++)for(let l=0;l<z.NW;l++){const i=t*z.NW+l;if(!WK[z.G[i]])continue;if(!okA[z.A[i]])miss++;for(const d of N8){const x=l+d[0],y=t+d[1];if(x<0||y<0||x>=z.NW||y>=z.NH){bmiss++;continue}const j=y*z.NW+x;if(!WK[z.G[j]]&&!okB[z.A[j]])bmiss++}}return{miss,bmiss}};
+  for(let t=0;t<z.NH;t++)for(let l=0;l<z.NW;l++){const i=t*z.NW+l;if(!WK[z.G[i]])continue;if(!okA[z.A[i]])miss++;for(const d of N8){const x=l+d[0],y=t+d[1];if(x<0||y<0||x>=z.NW||y>=z.NH){if(!opAt(z.X0+x,z.Y0+t,z.X0+l,z.Y0+t))bmiss++;continue}const j=y*z.NW+x;if(!WK[z.G[j]]&&!okB[z.A[j]])bmiss++}}return{miss,bmiss}};
  const CK={};const check=z=>{if(CK[z.id])return CK[z.id];const o=[];try{const rc=reach(z),cv=cover(z);
    if(rc.pocket)o.push('มีช่องที่เดินได้ถูกตัดขาด '+rc.pocket+' ช่อง');if(rc.no.length)o.push('ที่หมายไปไม่ถึง '+rc.no.slice(0,3).join(' '));
    if(cv.miss)o.push('ช่องที่เดินได้ไม่มีที่อยู่หรือพื้น '+cv.miss+' ช่อง');if(cv.bmiss)o.push('สิ่งกีดขวางไม่มีสิ่งที่ชนหรือประโยคชน '+cv.bmiss+' จุด');
@@ -35281,7 +35281,7 @@ yield 0;
    nameBad:(k,n,id)=>{const d=M.D.get(id),pub=d&&!d.on&&d.n===n;if(k==='m'&&Z.some(z=>z.id!==id&&cl(z.n).replace(/ โลกปัจจุบัน$/,'')===n))return 'ชื่อนี้ใช้ไปแล้ว ตั้งชื่ออื่น';return pub&&k==='r'?chkP(zOf(d.z),d.P,d.L,id):''},hand:()=>{},
    bad:d=>{const D=D9();if(!D)return '';if(d.k==='m')return !D.ZD.has(d.id)||!zOf(d.id)?'แผนที่หายจากทะเบียน':deep(d)?D.mzOk(d.id):'';if(B.no.has(d.id))return '';if(d.k==='l')return D.LK.has(d.id)?'':'จุดต่อหาย';return !L9.has(d.id)||!D.RDZ.has(d.z)?'ถนนหายจากผัง':deep(d)?D.rdOk(d.z):''}}});
  /* รอบ 364: เดินเท้าถึงปลายถนนที่ต่อกันแล้วเดินต่อไปอีกแผนที่ได้เลย เหมือนรถ (เดิมข้ามได้แต่รถ คนเดินเจอที่โล่งกับกำแพง) */
- {const F={x:-1,y:-1},st=()=>{try{const dx=S.x-F.x,dy=S.y-F.y;F.x=S.x;F.y=S.y;const D=D9();if(!D||!D.LK.size||Math.abs(dx)+Math.abs(dy)!==1||S.fl||S.alt>0||PV9.__MWRIDE&&PV9.__MWRIDE())return;const C9=PV9.__MW.sys.car;if(C9&&C9.C&&C9.C.on)return;const k=D.lkAt(S.x,S.y,dx?(dx>0?2:6):(dy>0?4:0),1,0,1);if(!k||!D.walkAt(k.x,k.y))return;const g=goal;if(D.mvTo(k.x,k.y)){S.f=k.h;F.x=S.x;F.y=S.y;if(g)goal=g;tell('เข้าสู่'+k.n)}}catch(e){B.err++;B.es='เดินข้ามจุดต่อ '+e.message}};st.ear=0;(HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[]).push(st)}
+ {const F={x:-1,y:-1},st=()=>{try{const dx=S.x-F.x,dy=S.y-F.y;F.x=S.x;F.y=S.y;const D=D9();if(!D||!D.LK.size||Math.abs(dx)+Math.abs(dy)!==1||S.fl||S.alt>0||PV9.__MWRIDE&&PV9.__MWRIDE())return;const C9=PV9.__MW.sys.car;if(C9&&C9.C&&C9.C.on)return;const k=D.lkAt(S.x,S.y,dx?(dx>0?2:6):(dy>0?4:0),1,0,1);if(!k||!D.walkAt(k.x,k.y))return;const g=goal;if(D.mvTo(k.x,k.y)){S.f=k.h;F.x=S.x;F.y=S.y;if(g)goal=g;PV9.__MW.tell('เข้าสู่'+k.n)}}catch(e){B.err++;B.es='เดินข้ามจุดต่อ '+e.message}};st.ear=0;(HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[]).push(st)}
  HOOK.mkRd=(x,y)=>{const D=D9();return !!D&&D.RDZ.size>0&&D.rdAt(x,y)};
  /* ---------- ตัวกันและตัวซ่อม (ของที่หาย ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
  const left=()=>{const D=D9();if(!D)return '';for(const id of D.ZD.keys())if(!M.on.has(id))return 'แผนที่ '+id+' ค้างอยู่';for(const id of B.L9.keys())if(!M.on.has(id))return 'ถนน '+id+' ค้างอยู่ในผัง';for(const id of D.LK.keys())if(!M.on.has(id))return 'จุดต่อ '+id+' ค้างอยู่';for(const [z,q] of D.RDZ)for(const r of q.L)if(!B.L9.has(r.id))return 'ผิวถนน '+r.id+' ค้างอยู่ใน '+z;return ''};B.left=left;
