@@ -25,8 +25,8 @@ const BRKS = "S.fear=NaN;delete SKD.skysword;NEWS.splice(NEWS.findIndex(n=>n.gd=
   // เครื่องทดสอบที่งานล้น (ซ่อมรวดเดียวเกิน 500 มิลลิวินาทีทั้งที่หน่วงแค่ 4 เท่า) งานอื่นของเกมก็ยาวเท่ากัน ตัวเลขของเบราว์เซอร์แยกไม่ออก จึงตัดสินจากการแบ่งส่วนที่จดจากตัวซ่อมจริงอย่างเดียว
   T('ก2 โทรศัพท์ช้าไม่ค้างทุก 3 วินาทีแล้ว: รอบหนึ่งแบ่งหลายส่วน ก้อนยาวสุดไม่ถึงครึ่งของทั้งรอบ และใน 21 วินาทีไม่มีก้อนที่ยาวใกล้การซ่อมรวดเดียว (ยอมให้ไม่เกิน 2 ครั้งจากเรื่องอื่นของเครื่อง)', kk(ra) >= 4 && kk(rp) >= 3 && pt(ra) < .5 && pt(rp) < .5 && one > 0 && (one > 500 || big.length <= 2), { kk: [kk(ra), kk(rp)], pt: [pt(ra), pt(rp)], one, big });
 
-  // ---------- ของที่พังยังถูกซ่อมเองทุกตำแหน่งในรายชื่อ ----------
-  const heal = await Promise.all(both.map(async C => { await C.ev(`(()=>{${BRKS};return 1})()`); const b = await C.ev(GOOD), t = Date.now(), ok = await until(async () => (await C.ev(GOOD)).every(Boolean), 20000); return { b, ok: !!ok, s: Math.round((Date.now() - t) / 100) / 10, end: await C.ev(GOOD) } }));
+  // ---------- ของที่พังยังถูกซ่อมเองทุกตำแหน่งในรายชื่อ ---------- (B353-03 ทำพังกับอ่านว่าพังต้องอยู่ในคำสั่งเดียว แยกกันแล้วเกมซ่อมทันก่อนอ่าน)
+  const heal = await Promise.all(both.map(async C => { const b = await C.ev(`(()=>{${BRKS};return ${GOOD}})()`), t = Date.now(), ok = await until(async () => (await C.ev(GOOD)).every(Boolean), 20000); return { b, ok: !!ok, s: Math.round((Date.now() - t) / 100) / 10, end: await C.ev(GOOD) } }));
   T('ก4 ทำพังจริง 4 อย่างพร้อมกัน (ส่วนหลัก กลางรายชื่อ ท้ายรายชื่อ และตัวสุดท้าย) เกมซ่อมเองครบทั้งสองเครื่อง', heal.every(h => h.b.every(v => !v) && h.ok), heal);
   const now = await A.ev(`(()=>{${BRKS.replace(/;delete HOOK\.envK/, '')};window.__WD();const a=${GOOD};delete SKD.skysword;window.__R5FIX(1);const b=!!SKD.skysword;window.__R5FIX();return [a.slice(0,3),b,!!SKD.skysword]})()`);
   T('ก5 สั่งซ่อมตรงๆ (ตอนกู้เซฟสำรอง) ยังซ่อมครบทุกตัวทันทีในครั้งเดียว ส่วนที่ขอแค่ส่วนหลักไม่ไปเรียกตัวย่อย', J(now) === J([[true, true, true], false, true]), now);
