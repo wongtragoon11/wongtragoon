@@ -20,9 +20,10 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   const model = t => A.ev(`(()=>{const C=${CR}.C;C.t=${t};C.rpm=0;${TY}.kill('own',1);${CR}.wantAll&&${CR}.wantAll(${t});${CR}.ptSync();return ${CR}.CT[${t}].k})()`);
   const log0 = async () => { for (const P of ALL) await P.ev(`(${TY}.TY.log=[],1)`) }, log = P => P.ev(`(${TY}.TY.log||[]).map(e=>({kd:e.kd,ax:e.ax,x:e.x,y:e.y,at:Math.round(e.at||e.t),v:Math.round((e.v||0)*10)/10,s:Math.round((e.s||0)*100)/100,in:e.in,k:e.k}))`);
   const wx = async v => { for (const P of ALL) await P.ev(`(window.__MW.sys.wx.set(${J(v)}),${TY}.TY&&(${TY}.TY.wT=0),1)`) };
-  const loops = P => P.ev(`(()=>{const o=[];${TY}.TR.forEach((t,k)=>o.push({k:k==='own'||k==='ride'?k:'other',in:t.in,m:t.k,v:Math.round(t.v*10)/10,sk:t.sk?1:0,f:[...t.vo.values()].map(q=>[q.f,Math.round(q.w*1000)/1000,Math.round(q.s.playbackRate.value*100)/100,Math.round(q.l.frequency.value),q.bus])}));return o})()`);
+  const loops = P => P.ev(`(()=>{const o=[];${TY}.TR.forEach((t,k)=>o.push({k:k==='own'||k==='ride'?k:'other',in:t.in,m:t.k,v:Math.round(t.v*10)/10,sk:t.sk?1:0,z:[Math.round((t.skV||0)*10)/10,Math.round((t.skm||0)*10)/10,t.skR?1:0,t.dt|0],f:[...t.vo.values()].map(q=>[q.f,Math.round(q.w*1000)/1000,Math.round(q.s.playbackRate.value*100)/100,Math.round(q.l.frequency.value),q.bus])}));return o})()`);
   const sum = (L, re) => (L || []).filter(f => !re || re.test(f[0])).reduce((a, f) => a + f[1], 0);
   await sleep(1200); for (const P of ALL) await L210.goMw(P); await sleep(1500);
+  for (const P of ALL) await P.ev(`(()=>{const D=window.__D355=[],H=[];let on=0;setInterval(()=>{try{const M=window.__MW,r=M.G.find(r=>r.id==='tf_ped'),n=Date.now(),C9=M.sys.car;H.push([n,S.x,S.y,C9.C.on|0,C9.RD.on|0]);if(H.length>60)H.shift();const b=!r.ok();if(b&&!on)D.push({n,p:[S.x,S.y],c:[C9.C.on|0,C9.RD.on|0],h:H.filter((q,i)=>i&&(q[1]!==H[i-1][1]||q[2]!==H[i-1][2]||q[3]!==H[i-1][3]||q[4]!==H[i-1][4])).slice(-5).map(q=>[q[0]-n].concat(q.slice(1))),e:0});if(!b&&on)D[D.length-1].e=n-D[D.length-1].n;on=b?1:0}catch(e){}},40);return 1})()`);
   await tx(A, 'd.cash=60000;d.crT=0;d.crE=0'); await A.ev(`(${CR}.rent(0),1)`); await sleep(900); await wx({ I: 0, th: 0, W: 0, U: 0 });
   const g = await A.ev("(()=>{const W0=window.__MW.sys.world;return {x:W0.X0,y:W0.Y0,n:[W0.RD.w0,W0.RD.w1],s:W0.RD.sn1}})()"), PX = g.x + 226, RY = g.y + g.n[1] - 2, seat = await A.ev(`${CR}.CT[0].seat`);
   // เจ้าของนั่งก่อน แล้ว C เดินมาขึ้นรถด้วยปุ่มจริง
@@ -59,6 +60,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   await at(B, PX - 30, g.y + g.s - 1);
   const brk = async (W, gear, v) => { await wx(W); await put(PX - 60, RY, 2, gear); await A.ev(`(${CR}.C.skT=0,1)`); await sleep(500); await log0(); await A.ev(`(${CR}.C.v=${v},1)`); await sleep(500); await key(A, 'ArrowDown', 10); const t0 = Date.now(), S9 = []; let te = 0; while (Date.now() - t0 < 12000) { const L = await Promise.all(ALL.map(loops)); S9.push([Date.now() - t0, L]); const o = L[0].find(t => t.k === 'own'); if (o && !o.sk && o.v === 0 && Date.now() - t0 > 400) { te = Date.now() - t0; break } await sleep(40) } await sleep(1300); return { S9, te, L: await Promise.all(ALL.map(log)) } };
   const fz = { I: 0, th: 0, W: 0, U: 0 }, d1 = await brk(fz, 2, 12), d2 = await brk(fz, 3, 26), w1 = await brk({ I: 0, th: 0, W: 1, U: 0 }, 3, 22);
+  for (let q = 0; q < 6; q++) { const d = q ? await brk(fz, 3, 26) : d2; const no = [0, 1, 2].filter(i => !d.L[i].some(e => e.kd === 'rk')); console.log('วัดได้ เบรก ' + q + ' ขาดโช้ค ' + no.join() + (no.length ? ' ' + JSON.stringify(no.map(i => d.S9.filter((_, k) => k % 3 === 0).map(z => { const t = z[1][i].find(t => t.k === ['own', 'other', 'ride'][i]); return t ? [z[0], t.v, t.sk].concat(t.z) : z[0]; }))).slice(0, 1500) : '')); }
   const mxf = (S, i, k, re) => Math.max(0, ...S.map(q => sum((q[1][i].find(t => t.k === k) || { f: [] }).f, re))), hv = (d, i, kd) => d.L[i].some(e => e.kd === kd);
   T('จ1 เบรกแรงบนถนนแห้ง ยางลากดังทั้งสามเครื่อง หยุดแล้วโช้คโยก', [['own', 0], ['other', 1], ['ride', 2]].every(q => mxf(d2.S9, q[1], q[0], /tysq/) > .03 && hv(d2, q[1], 'sk') && hv(d2, q[1], 'rk')), { m: [mxf(d2.S9, 0, 'own', /tysq/), mxf(d2.S9, 1, 'other', /tysq/), mxf(d2.S9, 2, 'ride', /tysq/)], L: d2.L.map(L => L.filter(e => /sk|rk/.test(e.kd)).map(e => e.kd)) });
   T('จ2 ยิ่งมาเร็วยิ่งลากนาน', d1.te > 0 && d2.te > d1.te * 1.4, { ช้า: d1.te, เร็ว: d2.te });
@@ -104,7 +106,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   await A.ev(`(${CR}.C.v=0,1)`); await key(A, 'Escape', 1000);
 
   // ---------- ญ ตัวตรวจ ----------
-  await wx(null); await sleep(4500); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
+  await wx(null); await sleep(4500); for (const [i, P] of ALL.entries()) console.log('วัดได้ ทับ ' + 'ABC'[i] + ' ' + JSON.stringify(await P.ev('window.__D355')).slice(0, 900)); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
   T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', HL.every(h => h.ok), HL.filter(h => !h.ok));
   const dec = await A.ev("(()=>{const K=window.__AUDIO.KN;let s=0;Object.values(K.buf).forEach(b=>{s+=b?b.duration:0});return Math.round(s)})()"); console.log('วัดได้ เสียงที่ถอดรหัสค้างไว้ ' + dec + ' วินาที');
   await H.close(); done('r335');
