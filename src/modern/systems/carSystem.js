@@ -451,8 +451,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const rpmTg=now=>{const T=TY();if(!C.eng)return 0;if(now<C.stU)return T.id*1.4;const rv=(C.rvU||0)>now;if(C.g===0)return rv?T.rd*.85:T.id;
   const vm=Vg(C.g),r=T.id+(T.rd-T.id)*Math.min(1.05,C.v/Math.max(.1,vm));return C.th&&C.v<vm*.25?Math.max(r,T.id*1.8):r};
  /* มองทางข้างหน้า (หรือข้างหลังตอนถอย) นับช่องที่ขอบหน้ารถยังเลื่อนไปได้ก่อนเจอสิ่งกีดขวาง จำกัด K ช่อง */
+ /* รอบ 362: รถถึงจุดต่อถนนก่อนถึงของที่ขวางในก้าวที่ k ไหม ถึงก่อนแปลว่าไปโผล่อีกฝั่ง ของนั้นไม่ขวาง ใช้ทั้งตัวเบรกและตัวเตือนล่วงหน้า */
+ const lkPast=k=>{const D9=MW.sys.dist,W=TY().W;if(D9&&D9.lkAt)for(let s=1;s<=k;s++)if(D9.lkAt(C.x+DXF[C.h]*s,C.y+DYF[C.h]*s,C.h,0,0,W))return true;return false};
  const freeAhead=(K,rev)=>{const T=TY();if(rev){const tr=trail(T,C.tr),q=tr[tr.length-1];for(let k=1;k<=K;k++){const bx=q[0]-DXF[q[2]]*k,by=q[1]-DYF[q[2]]*k;for(let j=0;j<T.W;j++){const w=cellWhy(bx-RX9(q[2])*j,by-RY9(q[2])*j,k<=12);if(w)return [k-1,w,LU]}}return [K,'',null]}
-  for(let k=1;k<=K;k++){const bx=C.x+DXF[C.h]*(T.fr+k),by=C.y+DYF[C.h]*(T.fr+k);for(let j=0;j<T.W;j++){const w=cellWhy(bx-RX9(C.h)*j,by-RY9(C.h)*j,k<=40);if(w){const D9=MW.sys.dist;if(D9&&D9.lkAt)for(let s=1;s<=k;s++)if(D9.lkAt(C.x+DXF[C.h]*s,C.y+DYF[C.h]*s,C.h,0,0,T.W))return [K,'',null];return [k-1,w,LU]}}}return [K,'',null]};/* รอบ 362: ถึงจุดต่อก่อนถึงของที่ขวาง รถไปโผล่อีกฝั่ง ไม่ต้องเบรก */
+  for(let k=1;k<=K;k++){const bx=C.x+DXF[C.h]*(T.fr+k),by=C.y+DYF[C.h]*(T.fr+k);for(let j=0;j<T.W;j++){const w=cellWhy(bx-RX9(C.h)*j,by-RY9(C.h)*j,k<=40);if(w)return lkPast(k)?[K,'',null]:[k-1,w,LU]}}return [K,'',null]};
  /* รอบ 356: หัวรถถึงจุดต่อถนน ทั้งคันไปโผล่ที่ปลายถนนอีกฝั่ง ขับต่อได้เลย ความเร็วเดิม ผู้โดยสารตามไปด้วย (rideTick) ปลายทางมีรถขวางให้หยุดรอ */
  const hopTo=(k,T)=>{const tr=[[k.x,k.y,k.h]],W0=Gv(k.x,k.y);if(!W0)return 'สุดเขตย่าน';for(const c of bodyOf(k.x,k.y,k.h,tr,T)){const p=W0.loc(c[0],c[1]);if(!p||!W0.carL(p[0],p[1])||occWhy(c[0],c[1])||MKB.size&&mkSol(c[0],c[1]))return 'ปลายถนนฝั่งโน้นมีรถหรือสิ่งของขวาง'}
   const g9=C.auto?C.goal:null;C.x=k.x;C.y=k.y;C.h=k.h;C.tr=tr;C.auto=0;C.path=null;posAllow();S.x=k.x;S.y=k.y;S.f=k.h;posNote();walk=false;C.steps++;C.hop=(C.hop|0)+1;ptSync();svPut(1);tell('เข้าสู่'+k.n);
@@ -881,7 +883,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const aheadWhy=(x,y)=>{if(owCar()){const w=cellWhy(x,y,0);if(w)return w}else if(!carOk(x,y))return cellWhy(x,y,0);const k9=key9(x,y);{const rc=RN.cell.get(k9);if(rc)return CT[rc.t].n+' ของ '+rc.n+' จอดอยู่'}{const pn=ptMap().get(k9);if(pn)return pn}if(plyMap(Date.now()).get(k9))return 'ผู้เล่นอีกคนยืนอยู่';return ''};
  const aheadTick=now=>{try{if(!C.on||C.auto||C.g<=0||C.v<1){if(C.v<.3){AH.k='';AH.bk=9}return}if(now-AH.t<300)return;AH.t=now;const T=TY();let hit='',dd=0,hk='';
    for(let k=1;k<=100&&!hit;k++){const bx=C.x+DXF[C.h]*(T.fr+k),by=C.y+DYF[C.h]*(T.fr+k);for(let j=0;j<T.W;j++){const x=bx-RX9(C.h)*j,y=by-RY9(C.h)*j,w=aheadWhy(x,y);if(w){hit=w;dd=k;hk=key9(x,y)+'|'+C.h;break}}}
-   if(!hit){AH.k='';AH.bk=9;return}const bk=dd<=20?Math.ceil(dd/5):9;
+   if(!hit||lkPast(dd)){AH.k='';AH.bk=9;return}const bk=dd<=20?Math.ceil(dd/5):9;
    if(hk!==AH.k){if(now-AH.sayT<1500&&AH.k)return;AH.k=hk;AH.bk=bk;AH.sayT=now;AH.n++;tell('ข้างหน้ามี'+hit+' ห่าง '+dd+' ก้าว',1);return}
    if(bk<AH.bk){AH.bk=bk;AH.sayT=now;AH.n++;tell('เหลือ '+dd+' ก้าว',1)}}catch(e){bad('เตือนสิ่งขวางทางข้างหน้า',e)}};
  /* มาถึงโลกปัจจุบัน (ข้ามประตูมิติหรือเข้าเกม) มีรถจอดอยู่ในระยะ 15 ก้าว บอกทันทีว่าคันไหนอยู่ทางไหน กันเดินชนรถที่ไม่มีทางได้ยินมาก่อน (กฎ 224.40) */
@@ -1150,7 +1152,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const NB246=['รถยนต์ขับได้ในทุกย่านแล้ว ย่านรื่นรมย์ ย่านแสงตะวัน ย่านสถานีรถไฟอยุธยา และเกาะเมืองอยุธยา',
   'ร้านเช่ารถพร้อมปั๊มน้ำมันเปิดใหม่ 3 สาขา ร้านเช่ารถแสงตะวัน อยู่ฝั่งใต้ของถนนเลียบเมือง ตรงทางม้าลายฝั่งตะวันตก ร้านเช่ารถซอยท่าเรือ อยู่ข้างร้านสะดวกซื้อซอยท่าเรือ และร้านเช่ารถถนนโรจนะ อยู่ข้างร้านกาแฟถนนโรจนะ กด M เลือก เคาน์เตอร์ร้านเช่ารถ แล้วกด Enter',
   'ราคาเช่า ราคาน้ำมัน และเงื่อนไขเหมือนร้านเช่ารถรื่นรมย์ทุกอย่าง เติมน้ำมันได้ที่ตู้จ่ายของทุกสาขา คืนรถได้ทุกสาขา โดยจอดรถในลานของร้านก่อน',
-  'ขับข้ามไปย่านอื่นไม่ได้ ถึงสุดเขตย่านรถจะหยุด ไปย่านอื่นด้วยรถไฟฟ้า รถไฟ หรือเรือข้ามฟาก แล้วกด Backspace เรียกรถของคุณมาข้างตัว',
+  'ย่านรื่นรมย์กับย่านแสงตะวันขับรถถึงกันได้ทางถนนเลียบเมือง ย่านอื่นไปด้วยรถไฟฟ้า รถไฟ หรือเรือข้ามฟาก แล้วกด Backspace เรียกรถของคุณมาข้างตัว',
   'แอปงานขับรถรับงานได้ทุกย่านที่รถยนต์ขับได้ งานอยู่ในย่านที่เปิดรับงาน ออกนอกย่านนั้นแอปจะปิดรับงานเอง'];
  const TT246='รถยนต์ขับได้ทุกย่าน รอบ 246',GD246=NB246.concat(['ปุ่ม: Enter ที่เคาน์เตอร์ เช่ารถ ต่อสัญญา หรือคืนรถ Enter ที่ตู้จ่ายน้ำมัน เติมน้ำมัน Backspace เรียกรถมาข้างตัว M เลือก หมวดรถยนต์ในย่าน ฟังรถในย่านที่ยืนอยู่']);
  const old246=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<246};
