@@ -12,12 +12,13 @@
   "src/modern/systems/worldSystem.js",
   "tools/gate.js",
   "tools/maker-send.js",
+  "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/towns/chk.js",
   "tools/towns/rimbueng.js",
   "tools/towns/try.js"
  ],
- "t": 1798366016258,
+ "t": 1798368506669,
  "branch": "round362",
- "sha": "1741892402a9"
+ "sha": "85cf8d0edaca"
 }
