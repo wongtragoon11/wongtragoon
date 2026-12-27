@@ -177,7 +177,7 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     // โหลดกุญแจจากเครือข่าย (จำลอง) และจำไว้
     let calls = 0; const V2 = new TokenVerifier({ projectId: 'proj-x', fetch: async () => { calls++; return { ok: true, json: async () => ({ k1: pem }), headers: { get: () => 'public, max-age=20000' } }; } });
     await V2.verify(mk(base)); await V2.verify(mk(Object.assign({}, base, { sub: 'user2' }))); ok(calls === 1, 'ช13 โหลดกุญแจครั้งเดียวแล้วจำไว้', calls);
-    const V3 = new TokenVerifier({ projectId: 'proj-x', fetch: async () => { throw new Error('net'); } }); const e3 = await rejects(V3.verify(mk(base))); ok(e3 && e3.code === 'auth_invalid', 'ช14 โหลดกุญแจไม่ได้ = ไม่ให้ผ่าน (ปิดไว้ก่อน)');
+    const V3 = new TokenVerifier({ projectId: 'proj-x', fetch: async () => { throw new Error('net'); } }); const e3 = await rejects(V3.verify(mk(base))); ok(e3 && e3.code === 'auth_unavailable', 'ช14 โหลดกุญแจไม่ได้ = ไม่ให้ผ่าน บอกว่าให้ลองใหม่ ไม่ใช่บัตรผิด (รอบ 360)');
     // เซิร์ฟเวอร์ที่ใช้บัตรจริง: บัตรทดสอบเข้าไม่ได้ บัตรจริงเข้าได้
     const S4 = createServer({ port: 0, projectId: 'proj-x', authKeys: { k1: pem } }); const p4 = await S4.listen();
     const e4 = await rejects(client(p4, 'user1')); ok(e4 instanceof Error, 'ช15 เซิร์ฟเวอร์จริงไม่รับบัตรทดสอบ', e4 && e4.message);
