@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ปรับปรุงระบบเพิ่มเติม">
-<meta name="ipo-build" content="1798332437312">
+<meta name="ipo-build" content="1798332888883">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -22359,10 +22359,10 @@ try{(()=>{
  const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
    if(EAR.on)for(const n of NEED){const s=MW.sys[n];if(s&&typeof s.ear==='function')try{EAR.at(s.ear,now)}catch(e){MW.er(n,'ear',e)}}};
  /* ทะเบียนตัวกัน */
- MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0,nw:/news/.test(id)?1:0,nq:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
+ MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0,nw:/news/.test(id)?1:0,nq:0,sf:o.sf||0,ft:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
  const eOn=r=>EAR.on&&!!r.e&&(typeof r.e!=='function'||!!r.e());/* รอบ 318 */
  /* รอบ 320 (B320-08): กฎลำดับข่าว F5 (รหัสมีคำว่า news) เรียงเองเงียบๆ ก่อนฟ้อง ข่าวของแต่ละรอบลงคนละจังหวะ เครื่องช้าเรียงครบช้ากว่าเวลาผ่อน 2.5 วินาทีได้ เรียงเกิน 20 ครั้งแปลว่าแย่งกันเรียงไม่จบ จึงฟ้องตามเดิม */
- const good=r=>{try{const ok=()=>!!(eOn(r)?EAR.at(r.ok):r.ok());if(ok())return true;if(!r.nw||!r.fix||!MW.started||r.nq>=20)return false;r.nq++;r.fix();return ok()}catch(e){return false}};
+ const good=r=>{try{const ok=()=>!!(eOn(r)?EAR.at(r.ok):r.ok());if(ok())return true;if(r.sf&&r.fix&&MW.started&&Date.now()-r.ft>r.sf){r.ft=Date.now();r.fix();r.nf++;MW.fix++;return ok()}/* รอบ 355 (B355-04): เรื่องที่เกิดเองได้ตอนเล่นปกติ ซ่อมก่อน แล้วฟ้องเมื่อซ่อมไม่หาย หรือกลับมาเป็นอีกภายใน sf มิลลิวินาที */if(!r.nw||!r.fix||!MW.started||r.nq>=20)return false;r.nq++;r.fix();return ok()}catch(e){return false}};
  /* รอบ 277: k K = รันเฉพาะกฎชิ้นที่ k จาก K ชิ้น ใช้กับตัวตรวจตอนเริ่มที่ทำทีละชิ้น ไม่ใส่ = ทุกข้อเหมือนเดิม */
  MW.run=(m,k,K)=>{const now=Date.now(),out=[];for(let i=0;i<MW.G.length;i++){if(K&&i%K!==k)continue;const r=MW.G[i];if(r.s&&m!=='all')continue;if(good(r)){r.bad=0;continue}if(!r.bad)r.bad=now;
    if(m==='all'){out.push(r);continue}if(now-r.bad<r.g)continue;
@@ -26568,7 +26568,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R('tf_gap','ไม่มีรถสองคันซ้อนกันในช่องทางเดียวกัน',()=>overlapList().length===0,()=>{TF.fixN++;const b=new Set(overlapList());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:1000});
  /* ตัวซ่อม (ข้อตรวจ V210-1 ข้อ 3): ย้ายหน้ารถไปหลังตัวผู้เล่น 1 เมตร จอดนิ่ง ถ้าย้ายแล้วหลุดต้นช่องทางหรือทับคันหลัง ลบคันที่ทับผู้เล่นออก */
  const pedFix=()=>{const me=LS.peds.find(p=>p.me);if(!me)return;pedClear(LS,[me])};
- R('tf_ped','ไม่มีรถคันไหนทับตัวผู้เล่น (รถต้องหยุดก่อนถึงตัวเสมอ)',()=>pedHit().length===0,()=>{TF.fixN++;pedFix()});
+ R('tf_ped','ไม่มีรถคันไหนทับตัวผู้เล่น (รถต้องหยุดก่อนถึงตัวเสมอ)',()=>pedHit().length===0,()=>{TF.fixN++;pedFix()},{sf:6000});
  R('tf_stuck','ไม่มีรถจอดค้างโดยไม่มีเหตุนานเกิน 150 วินาที',()=>stuck().length===0,()=>{TF.fixN++;const b=new Set(stuck());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:2000});
  /* รอบ 227: รถจอดรอรถของผู้เล่นไม่เกิน 40 วินาที (ปกติขับอ้อมที่ 8 หรือ 20 วินาที) และแกนกลางช่องทางคู่ของถนนเลียบเมืองไม่ทับกัน */
  const carWait=()=>LS.V.filter(u=>u.cwT&&LS.simT-u.cwT>40000);
@@ -28330,9 +28330,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const cellWhy=(x,y,dyn)=>{LU=null;if(owCar())return Wl(x,y)?'ทางเข้าโลกปัจจุบัน':owWhy(x,y);/* รอบ 230 */const W0=Gv(x,y),Wc=C.has?Gv(C.x,C.y):null;if(W0&&Wc&&W0!==Wc)return 'สุดเขตย่าน';/* รอบ 246: ขับข้ามย่านไม่ได้ ไปย่านอื่นแล้วกด Backspace เรียกรถ */if(gOk(x,y))return '';const p=W0&&W0.loc(x,y);if(!p)return 'สุดเขตย่าน';const k=W0.tileL(p[0],p[1]);return 'ขอบ'+(W0.TN&&W0.TN[k]?W0.TN[k]:'อาคาร')};
  /* ตรวจตัวรถตำแหน่งใหม่ เฉพาะช่องที่ยังไม่ใช่ตัวรถตอนนี้ (รถที่อยู่ในที่แปลกจากเซฟเก่าขยับออกได้) */
  const fitWhy=(nb)=>{FU=null;const cur=new Set(body().map(c=>key9(c[0],c[1])));for(const c of nb){if(cur.has(key9(c[0],c[1])))continue;const w=cellWhy(c[0],c[1],1);if(w){FU=LU;return w}}return ''};
+ /* รถในจราจรกำลังทับช่องนี้อยู่ไหม (รอบ 355 B355-04): ลงจากรถต้องเลี่ยงช่องแบบนี้ก่อน เดิมไม่ถามจราจร คนลงกลางถนนจึงไปยืนในตัวรถที่วิ่งผ่าน */
+ const inTr=c=>{try{const F=TFS();return !!(F&&F.occ&&(F.occ(c[0],c[1],1)||F.occ(c[0],c[1])))}catch(e){return false}};
  const doorOf=(X,Y,h,T,cells)=>{const L=[[X+RX9(h),Y+RY9(h)],[X-RX9(h)*T.W,Y-RY9(h)*T.W],[X+DXF[h]*(T.fr+1),Y+DYF[h]*(T.fr+1)]],bs=new Set(cells.map(c=>key9(c[0],c[1])));
   const ok=c=>{if(bs.has(key9(c[0],c[1])))return false;try{if(Wl(X,Y)){const W0=Gv(c[0],c[1]),p=W0&&W0.loc(c[0],c[1]);return !!(p&&W0.WK[W0.tileL(p[0],p[1])])}return !!OWQ(X,Y)&&!owWhy(c[0],c[1])}catch(e){return false}};
-  if(C.has&&X===C.x&&Y===C.y&&h===C.h)for(const c of L)if(ok(c)&&!ptAt(c[0],c[1]))return c;for(const c of L)if(ok(c))return c;return null};/* รอบ 230: ช่องลงจากรถเลือกช่องที่ไม่มีร้าน ประตู หรือสิ่งของอื่นก่อน ลงแล้วกด Enter ขึ้นรถได้เลย *//* รอบ 223 ส่วนที่ 2: ใช้ร่วมกับรถของผู้เล่นคนอื่น */
+  if(C.has&&X===C.x&&Y===C.y&&h===C.h)for(const c of L)if(ok(c)&&!ptAt(c[0],c[1])&&!inTr(c))return c;for(const c of L)if(ok(c)&&!inTr(c))return c;for(const c of L)if(ok(c))return c;return null};/* รอบ 230: ช่องลงจากรถเลือกช่องที่ไม่มีร้าน ประตู หรือสิ่งของอื่นก่อน ลงแล้วกด Enter ขึ้นรถได้เลย *//* รอบ 223 ส่วนที่ 2: ใช้ร่วมกับรถของผู้เล่นคนอื่น */
  const doorCell=()=>doorOf(C.x,C.y,C.h,TY(),body());
  const dist=()=>{if(!C.has)return 1e9;let d=1e9;body().forEach(c=>{d=Math.min(d,Math.max(Math.abs(S.x-c[0]),Math.abs(S.y-c[1])))});return d};
  const dirTxt=(x,y)=>{try{const W0=Wd(),d=Math.max(Math.abs(x-S.x),Math.abs(y-S.y));return d<1?'ตรงนี้':((!Wl(x,y)||!MW.inMw?owDir(x-S.x,y-S.y):W0&&W0.dirTo?W0.dirTo(x-S.x,y-S.y):'')+' '+d+' ก้าว')}catch(e){return ''}};
@@ -28945,7 +28947,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const exitCell=o=>{try{const W0=Wd(),T9=W0.T,T=CT[RD.t]||CT[0];let cs,h,ax,ay;if(o&&o.s!==2&&o.cells&&o.cells.length){cs=o.cells;h=[0,2,4,6].indexOf(o.h)>=0?o.h:0;ax=o.x;ay=o.y}else{ax=RD.x;ay=RD.y;h=[0,2,4,6].indexOf(RD.h)>=0?RD.h:0;cs=bodyOf(ax,ay,h,[[ax,ay,h]],T)}
    const bs=new Set(cs.map(c=>key9(c[0],c[1]))),occ=new Set(RN.cell.keys());if(C.has&&!C.on)body().forEach(c=>occ.add(key9(c[0],c[1])));const pm=plyMap(Date.now()),seen=new Set(),ow=!Wl(ax,ay);let best=null,bsc=1e9;
    cs.forEach(c=>{for(let d=0;d<8;d++){const x=c[0]+DXF[d],y=c[1]+DYF[d],k9=key9(x,y);if(seen.has(k9)||bs.has(k9))continue;seen.add(k9);let k=-1;if(ow){if(owWhy(x,y)||ptAt(x,y)||occ.has(k9)||pm.has(k9))continue}/* รอบ 324: โลกอื่นใช้แผนที่ของเกมหลัก */else{const V=Gv(x,y),p=V&&V.loc(x,y);if(!p)continue;k=V.tileL(p[0],p[1]);if(!W0.WK[k]||!W0.CARK[k]||occ.has(k9)||pm.has(k9))continue}
-     const lat=(x-ax)*RX9(h)+(y-ay)*RY9(h),side=lat<=-T.W?0:lat>=1?4:2,sc=(k===T9.ROAD||k===T9.CROSS?20:0)+side+Math.max(Math.abs(x-ax),Math.abs(y-ay))*.1;if(sc<bsc){bsc=sc;best=[x,y]}}});return best}catch(e){bad('หาที่ลงจากรถ',e);return null}};
+     const lat=(x-ax)*RX9(h)+(y-ay)*RY9(h),side=lat<=-T.W?0:lat>=1?4:2,sc=(k===T9.ROAD||k===T9.CROSS?20:0)+side+Math.max(Math.abs(x-ax),Math.abs(y-ay))*.1+(!ow&&inTr([x,y])?60:0);if(sc<bsc){bsc=sc;best=[x,y]}}});return best}catch(e){bad('หาที่ลงจากรถ',e);return null}};
  /* ช่องยืนที่ใกล้ที่สุดที่ไม่ใช่ผิวถนน (ทางเท้า ลาน หญ้า) ไม่ทับรถ ใช้ตอนกลับเข้าเกมแล้วขึ้นรถเดิมไม่ได้ */
  const curbNear=(x,y)=>{try{const W0=Wd(),T9=W0.T,ow=!Wl(x,y)&&!!OWQ(x,y),occ=new Set(RN.cell.keys());if(C.has&&!C.on)body().forEach(c=>occ.add(key9(c[0],c[1])));let best=null,bs=1e9;
    for(let r=0;r<=12;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const cx=x+dx,cy=y+dy;let k=-1;if(ow){if(owWhy(cx,cy)||occ.has(key9(cx,cy)))continue}else{const V=Gv(cx,cy),p=V&&V.loc(cx,cy);if(!p)continue;k=V.tileL(p[0],p[1]);if(!W0.WK[k]||!W0.CARK[k]||occ.has(key9(cx,cy)))continue}

@@ -392,7 +392,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('tf_gap','ไม่มีรถสองคันซ้อนกันในช่องทางเดียวกัน',()=>overlapList().length===0,()=>{TF.fixN++;const b=new Set(overlapList());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:1000});
  /* ตัวซ่อม (ข้อตรวจ V210-1 ข้อ 3): ย้ายหน้ารถไปหลังตัวผู้เล่น 1 เมตร จอดนิ่ง ถ้าย้ายแล้วหลุดต้นช่องทางหรือทับคันหลัง ลบคันที่ทับผู้เล่นออก */
  const pedFix=()=>{const me=LS.peds.find(p=>p.me);if(!me)return;pedClear(LS,[me])};
- R('tf_ped','ไม่มีรถคันไหนทับตัวผู้เล่น (รถต้องหยุดก่อนถึงตัวเสมอ)',()=>pedHit().length===0,()=>{TF.fixN++;pedFix()});
+ R('tf_ped','ไม่มีรถคันไหนทับตัวผู้เล่น (รถต้องหยุดก่อนถึงตัวเสมอ)',()=>pedHit().length===0,()=>{TF.fixN++;pedFix()},{sf:6000});
  R('tf_stuck','ไม่มีรถจอดค้างโดยไม่มีเหตุนานเกิน 150 วินาที',()=>stuck().length===0,()=>{TF.fixN++;const b=new Set(stuck());keepIf(LS.V,u=>!b.has(u));index(LS)},{g:2000});
  /* รอบ 227: รถจอดรอรถของผู้เล่นไม่เกิน 40 วินาที (ปกติขับอ้อมที่ 8 หรือ 20 วินาที) และแกนกลางช่องทางคู่ของถนนเลียบเมืองไม่ทับกัน */
  const carWait=()=>LS.V.filter(u=>u.cwT&&LS.simT-u.cwT>40000);
