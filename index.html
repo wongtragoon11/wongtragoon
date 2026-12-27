@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ปรับปรุงระบบของเกม">
-<meta name="ipo-build" content="1798342295319">
+<meta name="ipo-build" content="1798342552495">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -34944,7 +34944,7 @@ yield 0;
  const drop=ids=>{const zs=new Set([...ids].filter(id=>zOf(id)));if(zs.size){const me=zoneAt(S.x,S.y);if(me&&zs.has(me.id)){const w=W.find(q=>q.mk===me.id&&q.z===me.id&&q.go),o=w&&zoneAt(w.go.x,w.go.y);const t=o&&!zs.has(o.id)?[w.go.x,w.go.y]:SP0;posAllow();S.x=t[0];S.y=t[1];posNote();S.med=false;target=null;walk=false;say('ออกจาก'+me.n+'แล้ว อยู่ที่ '+((zoneAt(S.x,S.y)||{}).n||'หมู่บ้าน'))}
    cut(Z,z=>zs.has(z.id));cut(MS,m=>zs.has(m.z));if(Array.isArray(S.ground))cut(S.ground,g=>{const y=g&&g.y;return y>=70000&&!zoneAt(g.x,y)});ZIX.ok=0;zs.forEach(id=>{delete MKZ[id];delete MKF[id];const AU=PV9.__AUDIO;if(AU&&AU.ZBED)delete AU.ZBED[id];if(HOOK.MAI)delete HOOK.MAI.terr[id]})}
   if(EX)EX.off(ids);cut(W,w=>w.mk&&ids.has(w.mk));cut(MKR,a=>ids.has(a.id));ids.forEach(id=>{delete SH9['mk_'+id];FK.delete(id);M.on.delete(id)})};
- const inZ=(a,base)=>!base.has(a.z)||(zoneAt(a.x,a.y)||{}).id===a.z,fit=(d,has,base)=>d.k==='i'||(has(d.z)&&inZ(d,base)&&(!d.b||has(d.b.z)&&inZ(d.b,base)));/* แผนที่เดิมของเกมที่เปลี่ยนกรอบไปแล้ว ของที่ตกขอบไม่วาง ยังอยู่ในรายการให้ย้าย */
+ const inZ=(a,base)=>!base.has(a.z)||(zoneAt(a.x,a.y)||{}).id===a.z,fit=(d,has,base)=>d.k==='i'||(has(d.z)&&inZ(d,base)&&(!d.b||d.k==='l'||has(d.b.z)&&inZ(d.b,base)));/* แผนที่เดิมของเกมที่เปลี่ยนกรอบไปแล้ว ของที่ตกขอบไม่วาง ยังอยู่ในรายการให้ย้าย */
  /* ให้โลกตรงกับรายการ ทำเฉพาะชิ้นที่เปลี่ยน all = วางใหม่ทั้งหมด (ตัวซ่อม) */
  const sync=all=>{try{const L=[...M.D.values()].sort((a,b)=>ORD[a.k]-ORD[b.k]||(a.k==='z'?parseInt(a.id.slice(3),36)-parseInt(b.id.slice(3),36):0)),base=new Set(Z.filter(z=>!z.mk).map(z=>z.id)),mine=new Set(),has=id=>base.has(id)||mine.has(id),want=new Map();
    L.forEach(d=>{if(!d.on&&!M.me&&d.k!=='i')return;if(!fit(d,has,base))return;if(d.k==='z'||d.k==='h'||d.k==='m')mine.add(d.id);want.set(d.id,JSON.stringify(d))});
@@ -34958,7 +34958,7 @@ yield 0;
  const mShop=(d,ix)=>{const P=PRD(),ST=MW9().sys.state.ST,L=goods(d);menu(d.n,L.map(id=>({t:(ST.MWI[id]?ST.MWI[id].n:id)+' '+P[id].p+' บาท',id})),{i:ix,ent:x=>{const i=mn.i,n=ST.MWI[x.id].n;ask('ซื้อ '+n+' กี่ชิ้น',v=>{const q=parseInt(v,10);if(!(q>=1&&q<=20))return tell('ซื้อได้ครั้งละ 1 ถึง 20 ชิ้น');const e=MW9().sys.shop.buyOne(x.id,q);if(e)tell(e);else{snd('buy');tell('ซื้อ '+n+' '+q+' ชิ้นแล้ว')}mShop(d,i)},{num:1})}})};
  const reg=()=>{NPC7.mkp=hand;NPCDO.mkp='กด Enter คุยหรือดู';VD.npc_mkp=.4};reg();
  /* ---------- รับรายการจากเซิร์ฟเวอร์ จำชุดล่าสุดไว้ในเครื่องให้ของในกระเป๋ามีชื่อตั้งแต่เปิดเกม ---------- */
- const okD=d=>!!d&&typeof d==='object'&&typeof d.id==='string'&&/^mk[a-z][0-9a-z]{1,8}$/.test(d.id)&&d.id[2]===d.k&&!!PUT[d.k]&&typeof d.n==='string'&&!!d.n&&(d.k==='i'?d.p>0&&typeof d.e==='string'&&typeof d.d==='string':Number.isInteger(d.x)&&Number.isInteger(d.y)&&typeof d.z==='string')&&(d.k!=='g'||!!d.b&&Number.isInteger(d.b.x)&&Number.isInteger(d.b.y))&&(d.k!=='z'||Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000)&&(d.k!=='n'&&d.k!=='s'||Array.isArray(d.L)&&d.L.length>0)&&(d.k!=='p'||typeof d.d==='string'&&[d.w,d.h].every(v=>v===undefined||Number.isInteger(v)&&v>=1&&v<=200))&&(d.k!=='n'||(d.R===undefined||Number.isInteger(d.R)&&d.R>=0&&d.R<=20)&&(d.hi===undefined||typeof d.hi==='string'))&&[d.sf,d.a,d.vo].every(v=>v===undefined||typeof v==='string')&&(!exk(d.k)||EX.ok(d));
+ const okD=d=>!!d&&typeof d==='object'&&typeof d.id==='string'&&/^mk[a-z][0-9a-z]{1,8}$/.test(d.id)&&d.id[2]===d.k&&!!PUT[d.k]&&typeof d.n==='string'&&!!d.n&&(d.k==='i'?d.p>0&&typeof d.e==='string'&&typeof d.d==='string':Number.isInteger(d.x)&&Number.isInteger(d.y)&&typeof d.z==='string')&&(d.k!=='g'||!!d.b&&Number.isInteger(d.b.x)&&Number.isInteger(d.b.y))&&(d.k!=='z'||Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000)&&(d.k!=='n'&&d.k!=='s'||Array.isArray(d.L)&&d.L.length>0)&&(d.k!=='p'||typeof d.d==='string'&&[d.w,d.h].every(v=>v===undefined||Number.isInteger(v)&&v>=1&&v<=200))&&(d.k!=='n'||(d.R===undefined||Number.isInteger(d.R)&&d.R>=0&&d.R<=20)&&(d.hi===undefined||typeof d.hi==='string'))&&(d.k==='l'||[d.sf,d.a,d.vo].every(v=>v===undefined||typeof v==='string'))&&(!exk(d.k)||EX.ok(d));/* จุดต่อถนนใช้ช่อง a b เป็นคู่ [รหัสถนน,ปลาย] ตัวตรวจของชนิดเองดูให้ (B356-01) */
  const KF=()=>'2'+Object.keys(PUT).sort().join('');/* รอบ 354: เกมรุ่นที่ยังไม่รู้จักชนิดใหม่ตัดชิ้นนั้นทิ้งก่อนจำ รุ่นถัดไปจึงต้องขอใหม่ทั้งหมด */
  const keep=()=>{try{if(M.me)return;localStorage.setItem(LS,JSON.stringify({f:KF(),v:M.v,L:[...M.D.values()]}))}catch(e){}},T3=()=>{try{const T=PV9.__TH267,m=T&&T.on&&T.m;return m&&typeof m.thaiMk==='function'?m:null}catch(e){return null}};
  const call=async m=>{const n=T3();if(!n||PV9.__MP_OFF)return{w:'off'};try{const r=await n.thaiMk(m);return r&&typeof r==='object'?r:{w:'err'}}catch(e){const c=String(e&&e.code||'')+' '+String(e&&e.message||'');return{w:/invalid_op/.test(c)?'old':/offline|timeout/.test(c)?'off':'err'}}};
