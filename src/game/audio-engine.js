@@ -1133,7 +1133,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  WATERS.forEach(f=>{const P=f.c?[[f.c[0]-f.r,f.c[1]-f.r],[f.c[0]+f.r,f.c[1]+f.r]]:f.pts,m=(f.c?0:f.w)+(f.mud||0)+1;f.bb=[Math.min(...P.map(p=>p[0]))-m,Math.min(...P.map(p=>p[1]))-m,Math.max(...P.map(p=>p[0]))+m,Math.max(...P.map(p=>p[1]))+m]});
   window.__ADDWATER=f=>{try{if(WATERS.some(a=>a.id===f.id))return false;const P=f.c?[[f.c[0]-f.r,f.c[1]-f.r],[f.c[0]+f.r,f.c[1]+f.r]]:f.pts,m=(f.c?0:f.w)+(f.mud||0)+1;f.bb=[Math.min(...P.map(p=>p[0]))-m,Math.min(...P.map(p=>p[1]))-m,Math.max(...P.map(p=>p[0]))+m,Math.max(...P.map(p=>p[1]))+m];WATERS.push(f);return true}catch(e){return false}};window.__RMWATER=id=>{const i=WATERS.findIndex(f=>f.id===id);if(i<0)return false;WATERS.splice(i,1);return true};/* รอบ 355: น้ำที่ประกอบเองถอนได้ */
  /* พื้นตรงนี้เป็นน้ำ โคลน ทราย หรือสะพาน (null = ไม่ใช่ริมน้ำ ใช้พื้นของเขตตามปกติ) */
- const waterSurf=(x,y)=>{if(MKB.size&&mkFl(x,y))return null;/* รอบ 355: ปูพื้นทับน้ำ = สะพาน */for(const f of WATERS){const B=f.bb;if(x<B[0]||x>B[2]||y<B[1]||y>B[3])continue;const n=wNear(f,x,y),W=f.c?f.r:f.w;
+ const waterSurf=(x,y)=>{if(MKB.size&&mkFl(x,y)||HOOK.mkRd&&HOOK.mkRd(x,y))return null;/* รอบ 355: ปูพื้นทับน้ำ = สะพาน */for(const f of WATERS){const B=f.bb;if(x<B[0]||x>B[2]||y<B[1]||y>B[3])continue;const n=wNear(f,x,y),W=f.c?f.r:f.w;
    if(n.raw<=W){if(f.bridge&&f.bridge.some(s=>segD(x,y,s[0],s[1],s[2],s[3])[0]<=.8))return 'bridge';return 'water'}
    if(n.raw<=W+(f.mud||0))return(f.sand&&f.sand.includes(n.si))?'sand':'mud'}return null};
  const waterAt=(x,y)=>{for(const f of WATERS){const B=f.bb;if(x<B[0]||x>B[2]||y<B[1]||y>B[3])continue;const n=wNear(f,x,y);if(n.raw<=(f.c?f.r:f.w)+(f.mud||0))return f}return null};

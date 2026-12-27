@@ -449,7 +449,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* มองทางข้างหน้า (หรือข้างหลังตอนถอย) นับช่องที่ขอบหน้ารถยังเลื่อนไปได้ก่อนเจอสิ่งกีดขวาง จำกัด K ช่อง */
  const freeAhead=(K,rev)=>{const T=TY();if(rev){const tr=trail(T,C.tr),q=tr[tr.length-1];for(let k=1;k<=K;k++){const bx=q[0]-DXF[q[2]]*k,by=q[1]-DYF[q[2]]*k;for(let j=0;j<T.W;j++){const w=cellWhy(bx-RX9(q[2])*j,by-RY9(q[2])*j,k<=12);if(w)return [k-1,w,LU]}}return [K,'',null]}
   for(let k=1;k<=K;k++){const bx=C.x+DXF[C.h]*(T.fr+k),by=C.y+DYF[C.h]*(T.fr+k);for(let j=0;j<T.W;j++){const w=cellWhy(bx-RX9(C.h)*j,by-RY9(C.h)*j,k<=40);if(w)return [k-1,w,LU]}}return [K,'',null]};
- const stepOne=rev=>{const T=TY();if(!rev){const nx=C.x+DXF[C.h],ny=C.y+DYF[C.h],ntr=[[nx,ny,C.h]].concat(C.tr).slice(0,T.L-T.fr+1);const w=fitWhy(bodyOf(nx,ny,C.h,ntr,T));if(w)return w;
+ /* รอบ 356: หัวรถถึงจุดต่อถนน ทั้งคันไปโผล่ที่ปลายถนนอีกฝั่ง ขับต่อได้เลย ความเร็วเดิม ผู้โดยสารตามไปด้วย (rideTick) ปลายทางมีรถขวางให้หยุดรอ */
+ const hopTo=(k,T)=>{const tr=[[k.x,k.y,k.h]],W0=Gv(k.x,k.y);if(!W0)return 'สุดเขตย่าน';for(const c of bodyOf(k.x,k.y,k.h,tr,T)){const p=W0.loc(c[0],c[1]);if(!p||!W0.carL(p[0],p[1])||occWhy(c[0],c[1])||MKB.size&&mkSol(c[0],c[1]))return 'ปลายถนนฝั่งโน้นมีรถหรือสิ่งของขวาง'}
+  C.x=k.x;C.y=k.y;C.h=k.h;C.tr=tr;C.auto=0;C.path=null;posAllow();S.x=k.x;S.y=k.y;S.f=k.h;posNote();walk=false;C.steps++;C.hop=(C.hop|0)+1;ptSync();svPut(1);tell('เข้าสู่'+k.n);return ''};
+ const stepOne=rev=>{const T=TY();if(!rev){const nx=C.x+DXF[C.h],ny=C.y+DYF[C.h],lk=MW.sys.dist&&MW.sys.dist.lkAt?MW.sys.dist.lkAt(nx,ny,C.h,T.L+1,0,T.W):null;if(lk)return hopTo(lk,T);const ntr=[[nx,ny,C.h]].concat(C.tr).slice(0,T.L-T.fr+1);const w=fitWhy(bodyOf(nx,ny,C.h,ntr,T));if(w)return w;
    posAllow();C.x=nx;C.y=ny;C.tr=ntr;S.x=nx;S.y=ny;posNote();C.steps++;return ''}
   const tr=trail(T,C.tr),q=tr[1]||[C.x-DXF[C.h],C.y-DYF[C.h],C.h];const ntr=tr.slice(1);const w=fitWhy(bodyOf(q[0],q[1],q[2],ntr,T));if(w)return w;
   posAllow();C.x=q[0];C.y=q[1];C.h=q[2];C.tr=ntr;S.x=C.x;S.y=C.y;S.f=C.h;posNote();C.steps++;return ''};
@@ -809,6 +812,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    {const bx=RD.sx||RD.px||0,by=RD.sx?RD.sy:RD.py;if(bx&&Math.max(Math.abs(S.x-bx),Math.abs(S.y-by))>3&&Math.max(Math.abs(S.x-RD.x),Math.abs(S.y-RD.y))>3){RD.cutN++;rEnd('',1,1);return}}/* รอบ 324 (B324-15): ตายแล้วฟื้นที่อื่น หรือถูกย้ายไปที่อื่น ต้องดูก่อนหาแถวรถ เพราะไปไกลแล้วแถวรถที่กำลังวิ่งหายจากรายการพร้อมกัน เดิมค้างเป็นผู้โดยสารเดินไม่ได้ได้ถึง 8 วินาที */
    const o=RN.cars.get(RD.o);
    if(o&&o.t===RD.t&&o.e>RD.e&&Math.max(Math.abs(o.x-RD.x),Math.abs(o.y-RD.y))<=40)RD.e=o.e;/* รอบ 324 (B324-14): ต่อสัญญาระหว่างนั่ง เดิมผู้โดยสารถูกให้ลงใน 8 วินาที */
+   /* รอบ 356: รถข้ามจุดต่อถนนไปแล้ว แถวรถหายจากรอบตัว ผู้โดยสารรู้จุดต่อเดียวกัน จึงตามไปโผล่ที่เดียวกันแล้วเจอรถเอง */
+   if(!o&&RD.x&&MW.sys.dist&&MW.sys.dist.lkAt&&now-(RD.hopT||0)>9000){const T=CT[RD.t]||CT[0],lk=MW.sys.dist.lkAt(RD.x,RD.y,RD.h,T.L+1,12,T.W);if(lk){RD.hopT=now;RD.miss=now;RD.x=lk.x;RD.y=lk.y;RD.h=lk.h;RD.hist.length=0;posAllow();S.x=lk.x;S.y=lk.y;S.f=lk.h;posNote();RD.sx=S.x;RD.sy=S.y;tell('เข้าสู่'+lk.n);return}}
    if(!o||o.t!==RD.t||o.e!==RD.e){if(!RD.miss)RD.miss=now;if(now-RD.miss>8000)rEnd('รถของ '+RD.n+' ไม่อยู่แล้ว',1);return}RD.miss=0;
    if(((o.ej|0)%100)!==RD.ej){rEnd('เจ้าของรถเชิญผู้โดยสารทุกคนลงจากรถ',1);return}
    if(o.s!==2&&Math.max(Math.abs(o.x-RD.x),Math.abs(o.y-RD.y))>40){rEnd('รถถูกเรียกไปที่อื่นแล้ว คุณยืนอยู่ที่เดิม',1,1);return}/* รอบ 324 (B324-16): เจ้าของลงไปแล้วกดเรียกรถจากอีกโลก เดิมผู้โดยสารถูกพาข้ามโลกไปด้วย เข้าโลกใบเล็กของคนอื่นได้โดยไม่มีป้ายผ่าน */
