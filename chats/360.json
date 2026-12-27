@@ -7,6 +7,7 @@
   "FILE_MAP.md",
   "server/src/auth.js",
   "server/src/server.js",
+  "server/test/t_srv267.js",
   "src/game/item-ledger.js",
   "src/game/money-ledger.js",
   "src/game/realm-ledger.js",
@@ -15,7 +16,7 @@
   "tools/gate.js",
   "tools/tests-r209/r360/t_gap360.js"
  ],
- "t": 1798344755355,
+ "t": 1798345286204,
  "branch": "round360",
- "sha": "39173c22afe4"
+ "sha": "c9b7424ccd2b"
 }
