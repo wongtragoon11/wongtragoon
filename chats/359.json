@@ -2,6 +2,18 @@
  "r": "359",
  "doing": "ร้านสำเร็จรูป: เมนูบอกที่วางไกลจากร้านเดิม ให้กระจายทั้งย่าน (ผู้บงการสั่ง 27 ธ.ค. 09:46) แตะ src/game/maker-build.js กับ t_build354.js",
  "state": "on",
- "files": [],
- "t": 1798339630372
+ "files": [
+  "CLAUDE.md",
+  "src/game/update-why.txt",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/worldSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r354/t_build354.js",
+  "FILE_MAP.md",
+  "src/game/maker-build.js"
+ ],
+ "t": 1798340062070,
+ "branch": "round359",
+ "sha": "aed0a5760b08"
 }
