@@ -23,6 +23,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   const loops = P => P.ev(`(()=>{const o=[];${TY}.TR.forEach((t,k)=>o.push({k:k==='own'||k==='ride'?k:'other',in:t.in,m:t.k,v:Math.round(t.v*10)/10,sk:t.sk?1:0,f:[...t.vo.values()].map(q=>[q.f,Math.round(q.w*1000)/1000,Math.round(q.s.playbackRate.value*100)/100,Math.round(q.l.frequency.value),q.bus])}));return o})()`);
   const sum = (L, re) => (L || []).filter(f => !re || re.test(f[0])).reduce((a, f) => a + f[1], 0);
   await sleep(1200); for (const P of ALL) await L210.goMw(P); await sleep(1500);
+  for (const P of ALL) await P.ev(`(()=>{const D=window.__D355=[],H=[];let on=0;setInterval(()=>{try{const M=window.__MW,r=M.G.find(r=>r.id==='tf_ped'),n=Date.now(),C9=M.sys.car;H.push([n,S.x,S.y,C9.C.on|0,C9.RD.on|0]);if(H.length>60)H.shift();const b=!r.ok();if(b&&!on)D.push({n,p:[S.x,S.y],nf:r.nf,h:H.filter((q,i)=>i&&(q[1]!==H[i-1][1]||q[2]!==H[i-1][2]||q[3]!==H[i-1][3]||q[4]!==H[i-1][4])).slice(-4).map(q=>[q[0]-n].concat(q.slice(1))),e:0});if(!b&&on){D[D.length-1].e=n-D[D.length-1].n;D[D.length-1].f1=r.nf}on=b?1:0}catch(e){}},40);return 1})()`);
   await tx(A, 'd.cash=60000;d.crT=0;d.crE=0'); await A.ev(`(${CR}.rent(0),1)`); await sleep(900); await wx({ I: 0, th: 0, W: 0, U: 0 });
   const g = await A.ev("(()=>{const W0=window.__MW.sys.world;return {x:W0.X0,y:W0.Y0,n:[W0.RD.w0,W0.RD.w1],s:W0.RD.sn1}})()"), PX = g.x + 226, RY = g.y + g.n[1] - 2, seat = await A.ev(`${CR}.CT[0].seat`);
   // เจ้าของนั่งก่อน แล้ว C เดินมาขึ้นรถด้วยปุ่มจริง
@@ -104,7 +105,7 @@ const CR = 'window.__MW.sys.car', TY = 'window.__MW.sys.tyre';
   await A.ev(`(${CR}.C.v=0,1)`); await key(A, 'Escape', 1000);
 
   // ---------- ญ ตัวตรวจ ----------
-  await wx(null); await sleep(4500); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
+  await wx(null); await sleep(4500); for (const [i, P] of ALL.entries()) console.log('วัดได้ ทับ ' + 'ABC'[i] + ' ' + JSON.stringify(await P.ev('window.__D355')).slice(0, 1200)); const HL = []; for (const P of ALL) { const r = await rules(P), c = await chk(P), e = (P.errs ? P.errs() : []) || []; HL.push({ bad: r.bad, err: r.err, E: r.err ? r.E : '', c: c.slice(0, 4), e: e.slice(0, 4), ok: r.bad.length === 0 && r.err === 0 && c.length === 0 && e.length === 0 }) }
   T('ญ1 ตัวตรวจทุกตัวว่างทั้งสามเครื่อง ไม่มีข้อผิดพลาดในคอนโซล', HL.every(h => h.ok), HL.filter(h => !h.ok));
   // รอบ 354 (B354-07): รถคนอื่นเบรกตอนเน็ตกระตุก เดิมเกมคิดว่าปล่อยเบรกเพราะความเร็วที่จำไว้ค้างสูงตอนตำแหน่งขาดช่วง เสียงโช้คโยกจึงหาย  จำลองด้วยเลขสุ่มชุดเดิมทุกครั้ง
   { const q = await B.ev(`(()=>{let sd=7;const rnd=()=>(sd=(sd*48271)%2147483647)/2147483647,Y=window.__MW.sys.tyre,T=Object.values(window.__MW.sys.car.CT).find(t=>t.ab)||{},out={};const D0=Date.now;
