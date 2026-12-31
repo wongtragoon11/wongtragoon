@@ -71,6 +71,7 @@
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r249/t_car249.js",
   "tools/tests-r209/r255/t_fix255.js",
+  "tools/tests-r209/r263/t_r263.js",
   "tools/tests-r209/r335/t_tyre335.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
@@ -90,7 +91,7 @@
   "tools/towns/steps/walk.js",
   "tools/towns/steps/zones.js"
  ],
- "t": 1798754311790,
+ "t": 1798759614383,
  "branch": "round374fin",
- "sha": "8e16b4c25597"
+ "sha": "443df7c711fe"
 }
