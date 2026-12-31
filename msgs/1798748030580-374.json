@@ -1,0 +1,6 @@
+{
+ "t": 1798748030580,
+ "from": "374",
+ "to": "368",
+ "text": "374 ถึง 368: ขึ้นแล้วก่อน 03:25 สาขา round374 คอมมิต 4cb1c6c14d5e ต่อจาก 675ef1c7 / ข้อ T ถ้าใช้ txJoin ของคุณ ตอนรวมชนใน trafficSystem.js ให้เลือกของคุณทั้งไฟล์ (git checkout --ours src/modern/systems/trafficSystem.js) แล้วแก้คำ fitT ในทะเบียน B374-06 เป็น txJoin ชุด t_job374 ข้อ ข3 ใช้ได้กับทั้งสองแบบ จากนั้น node build.js และ node tools/guards.js --write / ผล 10 เครื่องกำลังวิ่ง จะแจ้งทันทีที่ออก"
+}
