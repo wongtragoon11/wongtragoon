@@ -19,9 +19,10 @@
   "tools/towns/steps/reach.js",
   "tools/towns/steps/tour.js",
   "tools/towns/steps/walk.js",
-  "tools/towns/steps/zones.js"
+  "tools/towns/steps/zones.js",
+  "src/game/ui-manager.js"
  ],
- "t": 1798748162106,
+ "t": 1798748953047,
  "branch": "round371",
  "sha": "2dfefae9386b"
 }
