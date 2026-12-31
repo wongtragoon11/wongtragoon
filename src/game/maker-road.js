@@ -15,7 +15,11 @@
   const inP=d=>[d.r[0]+6,d.r[3]-6],pts=d=>{const c=inP(d);pt(d,d.z,d.x,d.y,'ทางไป'+d.n+draft(d),{dr6:1,go:{x:c[0],y:c[1]}});pt(d,d.id,c[0],c[1],'ทางกลับ'+nmZ(d.z),{dr6:1,go:{x:d.x,y:d.y}})};
   /* รอบ 366 (กฎเหล็กข้อ 52): แผนที่ที่ถนนต่อถึงแล้วไม่มีจุดกด Enter เข้าออก ถนนถูกถอนจนไปไม่ถึงจุดกลับมาเอง  ของที่เผยแพร่แล้วนับเฉพาะจุดต่อที่เผยแพร่แล้ว */
   const reach=all=>{const g=new Set(['mw1','mw2','mw3','mw4']),D=D9(),L=[...D.LK.keys()].filter(id=>{const d=M.D.get(id);return d&&(all||!draft(d))}).map(id=>D.LK.get(id).E.map(e=>e.z));for(let n=1;n;){n=0;for(const [a,b] of L)if(g.has(a)!==g.has(b)){g.add(a);g.add(b);n=1}}return g};
-  const doors=fix=>{const D=D9();if(!D)return '';const A=reach(1),P=reach(0);let w9='';for(const id of D.ZD.keys()){const d=M.D.get(id);if(!d||d.k!=='m')continue;const road=(draft(d)?A:P).has(id),n=W.filter(w=>w.dr6&&w.mk===id).length;if(n===(road?0:2))continue;w9=road?'เมืองที่ขับรถไปถึงยังมีจุดกดเข้า '+id:'แผนที่ '+id+' ไม่มีทางเข้า';if(!fix)continue;cut(W,w=>w.dr6&&w.mk===id);if(!road)pts(d)}return w9};B.doors=doors;
+  const doors=fix=>{const D=D9();if(!D)return '';const A=reach(1),P=reach(0);let w9='';for(const id of D.ZD.keys()){const d=M.D.get(id);if(!d||d.k!=='m')continue;const road=(draft(d)?A:P).has(id),n=W.filter(w=>w.dr6&&w.mk===id).length;if(n===(road?0:2))continue;w9=road?'เมืองที่ขับรถไปถึงยังมีจุดกดเข้า '+id:'แผนที่ '+id+' ไม่มีทางเข้า';if(!fix)continue;cut(W,w=>w.dr6&&w.mk===id);if(!road)pts(d)}
+   /* รอบ 375: จุดกดข้ามชนิดทางเชื่อม (ก่อนหน้านี้ดูแค่จุดของแผนที่ จึงเหลือจุดในย่านรื่นรมย์) */
+   for(const id of M.on.keys()){if(id[2]!=='g')continue;const d=M.D.get(id);if(!d||!M.putG)continue;const road=M.road(d),n=W.filter(w=>w.mk===id).length;if(n===(road?0:2))continue;w9=road?'เมืองที่ขับรถไปถึงยังมีจุดกดเข้า '+id:'ทางเชื่อม '+id+' ไม่มีทางเข้า';if(!fix)continue;cut(W,w=>w.mk===id);if(!road)M.putG(d)}
+   return w9};B.doors=doors;
+  M.road=d=>{if(!D9()||!d.b||d.z===d.b.z)return false;const r=reach(draft(d));return r.has(d.z)&&r.has(d.b.z)};
   const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);MKZ[d.id]=a;D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED&&AU.ZBED[a])AU.ZBED[d.id]=AU.ZBED[a];if(AU&&AU.SCN)AU.SCN[d.id]=[]};
   const putM=d=>{D9().mzAdd({id:d.id,n:d.n,x0:d.r[0],y0:d.r[1],w:d.w,sf:d.sf||SFM});if(!zOf(d.id)){Z.push({id:d.id,n:d.n+' โลกปัจจุบัน',r:d.r.slice(),b:0,safe:1,min:0,mw:1,mk:1});ZIX.ok=0}look(d);pts(d)};
   /* ---------- ถนน: ลงใหม่ทั้งเขตทุกครั้งที่ถนนเส้นใดเปลี่ยน ---------- */
