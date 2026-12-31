@@ -307,6 +307,7 @@ gate tools/tests-r209/r354/t_build354.js = 31
 gate tools/tests-r209/r355/t_parts355.js = 24
 gate tools/tests-r209/r356/t_road356.js = 24
 gate tools/tests-r209/r360/t_gap360.js = 4
+gate tools/tests-r209/r371/t_town371.js = 13
 gate tools/tests-r209/t_keysweep.js = 1
 grd bt_left = 1
 grd bt_news = 1
