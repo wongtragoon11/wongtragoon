@@ -13,9 +13,10 @@ const MIN = 60000, HR = 60 * MIN, DAY = 24 * HR, REG = 'nmreg', KEEP = '_dice', 
 const ITEM = new Set(['drop', 'pick', 'kmon', 'kbos', 'kbx', 'mjk', 'mjkb', 'nose', 'pwki']), COIN = new Set(['bd', 'pkc', 'pkg', 'pwkc', 'pwkg']), FG = { prm: 10, prm2: 15, prm3: 20 };
 const DEF = { every: 5000, day: 2 * DAY, need: [20000, 100], stall: 7 * DAY, grace: HR, max: 60 /* อสูรต่อคำขอ */, rate: 6, burst: 40 /* คำขอต่อวินาทีต่อบัญชี */, idle: DAY, luck: 3 * MIN };
 let buf = null, at = 0; const F = () => { if (!buf || at + 4 > buf.length) { buf = crypto.randomBytes(4096); at = 0; } const v = buf.readUInt32LE(at) / 4294967296; at += 4; return v; };
+const KV = 2; // รุ่นของที่จำต่อบัญชี (รอบ 367)
 class Dice {
   // o: { want?, file?, now?, log?, และค่าใน DEF }
-  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ want: null, file: '', now: Date.now, log: () => { }, F }, DEF, o || {}); this.cnt = { ask: 0, kill: 0, forge: 0, win: 0, again: 0, ok: 0, no: 0, cold: 0, old: 0, ghost: 0, bare: 0, deny: 0 }; this.err = 0; this.lastE = ''; this.off = 0; this.at = this.o.now(); this.A = new Map(); this.load(); }
+  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ want: null, file: '', now: Date.now, log: () => { }, F }, DEF, o || {}); this.cnt = { ask: 0, kill: 0, forge: 0, win: 0, again: 0, ok: 0, no: 0, cold: 0, old: 0, ghost: 0, bare: 0, deny: 0, stale: 0, undo: 0, kept: 0, wipe: 0 }; this.SV = new Map(); this.tw = null; this.err = 0; this.lastE = ''; this.off = 0; this.at = this.o.now(); this.A = new Map(); this.load(); }
   load() {
     const st = this.srv.store, adm = L => { try { this.srv.engine.write(null, L, { admin: true }); } catch (e) { this.oops(e); } }, mk = (key, nm, need) => { const p = [REG, '_' + key]; return new Stage({ key, nm, file: this.o.file, want: this.o.want, now: this.o.now, log: this.o.log, day: this.o.day, need, get: () => st.get(p), put: v => adm([{ p, v }]) }); };
     this.X = require('./items').loadRules().X; this.S = { d: mk('dice', 'ผู้สุ่มของตก', this.o.need[0]), a: mk('anvil', 'ผู้สุ่มการหลอม', this.o.need[1]) }; const c = st.leaf([REG, KEEP + 'c']); this.since = c === 1 || c === null ? 0 : this.o.now(); /* 1 = ปิดปกติครั้งก่อน */ this.mark = 0;
@@ -25,28 +26,36 @@ class Dice {
   gray() { return this.since > 0 && this.o.now() - this.since < this.o.grace; } // ช่วงที่ไม่รู้ว่าจำครบไหม
   // ที่จำของหนึ่งบัญชี เก็บเป็นข้อความก้อนเดียว
   acct(u) {
-    let a = this.A.get(u); if (a) return a; const t = this.srv.store.leaf([REG, KEEP + '_' + u]); if (typeof t === 'string') try { const j = JSON.parse(t); if (OBJ(j) && ['w', 'k', 'ok', 'att', 'pay'].every(f => OBJ(j[f]))) a = j; } catch (e) { } if (!a) a = { h: 0, w: {}, k: {}, ok: {}, att: {}, pay: {}, sa: 0, su: 0 };
+    let a = this.A.get(u); if (a) return a; const t = this.srv.store.leaf([REG, KEEP + '_' + u]); if (typeof t === 'string') try { const j = JSON.parse(t); if (OBJ(j) && ['w', 'k', 'ok', 'att', 'pay'].every(f => OBJ(j[f]))) a = j; } catch (e) { } if (!a) a = { kv: KV, h: 0, w: {}, k: {}, ok: {}, att: {}, pay: {}, sa: 0, su: 0 }; if (a.kv !== KV) { if (Object.keys(a.k).length) { this.cnt.wipe++; a.d = 1; } a.k = {}; a.kv = KV; } // ยอดขอสุ่มที่จำไว้ก่อนรอบ 367 รวมคำขอจากหน้าเกมที่หยุดแล้ว ซึ่งไม่ใช่การขอโดยไม่ล้ม ล้างครั้งเดียวต่อบัญชี สิทธิ์รับของและเรื่องหลอมไม่แตะ
     a.r = new Map(); a.t = this.o.now(); a.b = this.o.burst; a.bt = a.t; a.kr = {}; a.kt = {}; a.lt = 0; a.ko = {}; this.A.set(u, a); return a;
   }
-  text(a) { return JSON.stringify({ h: a.h, w: a.w, k: a.k, ok: a.ok, att: a.att, pay: a.pay, sa: a.sa, su: a.su }); }
+  text(a) { return JSON.stringify({ kv: KV, h: a.h, w: a.w, k: a.k, ok: a.ok, att: a.att, pay: a.pay, sa: a.sa, su: a.su }); }
   touch(a) { a.d = 1; a.t = this.o.now(); }
-  give(a, id, n) { if (n > 0) a.w[id] = (a.w[id] || 0) + n; }
+  give(a, id, n) { if (n > 0) { a.w[id] = (a.w[id] || 0) + n; if (this.tw) this.tw[id] = (this.tw[id] || 0) + n; } }
+  // ---------- รอบ 367 (B367-03): หน้าเกมที่หยุดไว้แล้วแต่ยังต่อสายอยู่ (บัญชีไปเล่นที่เครื่องอื่น) ----------
+  // เกมรุ่นก่อนรอบ 367 หน้าที่หยุดแล้วยังให้ผู้ติดตามล้มอสูรและขอสุ่มต่อ การล้มพวกนั้นไม่มีวันลงเซฟ เดิมจึงถูกนับเป็นขอสุ่มโดยไม่ล้ม (ghost) ทั้งที่ไม่มีใครได้ของ และทำให้หลักฐานของขั้นถูกล้างซ้ำๆ
+  // สายที่ถูกแทน = มีสายอื่นของบัญชีเดียวกันเขียนเซฟสำเร็จ หลังเซฟล่าสุดของสายนี้และหลังสายนี้ต่อเข้ามา  หน้าที่ยังเล่นอยู่จริงมีได้หน้าเดียว (เกมหยุดหน้าที่เหลือเอง) จึงไม่มีคนเล่นปกติเข้าเงื่อนไขนี้
+  // server.js เรียก saved เมื่อสายเขียนเซฟของบัญชีตัวเองสำเร็จ   ที่จำ SV หายตอนเริ่มบริการใหม่ = ไม่รู้ ถือว่าไม่ถูกแทน นับตามเดิม
+  saved(c) { try { const u = c.auth && c.auth.uid; if (!u) return; const t = this.o.now(); c.svT = t; c.sdS = 0; c.sdk = c.sdw = null; if (this.SV.size > 5000) this.SV.clear(); this.SV.set(u, [t, c.id]); } catch (e) { this.oops(e); } }
+  stale(c, u) { if (c.sdS) return true; const e = this.SV.get(u); if (!e || e[1] === c.id || !(e[0] > Math.max(c.svT || 0, c.t0 || 0))) return false; c.sdS = 1; return true; }
+  // สายที่ถูกแทนและไม่เคยเซฟเลย: คำขอทุกใบของสายนั้นไม่มีวันลงเซฟ ถอนสิทธิ์รับของกับยอดขอสุ่มของมันออก ถอนได้เมื่อสิทธิ์ทุกชิ้นยังไม่ถูกใช้เท่านั้น ถูกใช้ไปแล้วไม่ถอนอะไรเลย ปล่อยให้ตัวจับขอโดยไม่ล้มทำงานตามเดิม
+  undo(c, a) { const K = c.sdk, W = c.sdw || {}; c.sdk = c.sdw = null; if (!K) return; for (const id of Object.keys(W)) if (!((a.w[id] || 0) >= W[id] - 1e-6)) { this.cnt.kept++; return; } for (const id of Object.keys(W)) { a.w[id] -= W[id]; if (!(a.w[id] > 1e-6)) delete a.w[id]; } for (const k of Object.keys(K)) { a.k[k] = Math.max(-200, (a.k[k] || 0) - K[k]); if (!a.k[k]) delete a.k[k]; } this.cnt.undo++; this.touch(a); }
   // ---------- คำขอจากเกม ----------
   //   {h:1} ทัก   {r:เลข, k:[[อสูร, ธง, จำนวน], ...]} ล้มแล้วขอของตก   {r:เลข, f:[ชนิด, ชิ้น, ชั้น, แปะยันต์, หินหลอม]} หลอมหรือจารึก   ตอบ {ok:1,...} หรือ {w:เหตุ}
   op(c, m) {
     const u = c.auth && c.auth.uid; if (!u) throw new BadReq('permission_denied', 'ยังไม่ได้เข้าสู่ระบบ'); if (this.off || !this.S.d.mode) return { w: 'off' };
     try {
-      const a = this.acct(u), now = this.o.now(); if (m.h === 1) { if (!a.h) a.h = now; this.touch(a); return { ok: 1, on: 1 }; } if (typeof m.r !== 'string' || !RID.test(m.r)) return { w: 'bad' };
+      this.tw = null; const a = this.acct(u), now = this.o.now(); if (m.h === 1) { if (!a.h) a.h = now; this.touch(a); return { ok: 1, on: 1 }; } if (this.stale(c, u)) { this.cnt.stale++; this.undo(c, a); return { w: 'off' }; } if (typeof m.r !== 'string' || !RID.test(m.r)) return { w: 'bad' };
       const old = a.r.get(m.r); if (old && now - old[0] < 10 * MIN) { this.cnt.again++; return old[1]; } a.b = Math.min(this.o.burst, a.b + (now - a.bt) / 1000 * this.o.rate); a.bt = now; if (a.b < 1) return { w: 'busy' }; a.b--; if (!a.h) a.h = now;
-      const v = Array.isArray(m.k) ? this.kills(u, a, m.k, now) : Array.isArray(m.f) ? this.forge(a, m.f) : { w: 'bad' }; if (v.ok) { v.r = m.r; for (const [r, x] of a.r) { if (a.r.size < 64 && now - x[0] < 10 * MIN) break; a.r.delete(r); } a.r.set(m.r, [now, v]); this.cnt.ask++; this.touch(a); } return v;
-    } catch (e) { this.oops(e); return { w: 'err' }; }
+      const v = Array.isArray(m.k) ? this.kills(u, a, m.k, now, c.svT > 0 ? null : c) : Array.isArray(m.f) ? this.forge(a, m.f) : { w: 'bad' }; if (v.ok) { v.r = m.r; for (const [r, x] of a.r) { if (a.r.size < 64 && now - x[0] < 10 * MIN) break; a.r.delete(r); } a.r.set(m.r, [now, v]); this.cnt.ask++; this.touch(a); } return v;
+    } catch (e) { this.tw = null; this.oops(e); return { w: 'err' }; }
   }
-  kills(u, a, L, now) {
+  kills(u, a, L, now, T) { // T = สายที่ยังไม่เคยเซฟ จดยอดของสายนั้นแยกไว้ด้วย (undo ใช้)
     const X = this.X, out = []; let n = 0; if (!L.length || L.length > this.o.max) return { w: 'bad' }; for (const x of L) { if (!Array.isArray(x) || typeof x[0] !== 'string' || typeof x[1] !== 'string' || !/^l?(m[1-5])?w?n?$/.test(x[1]) || !Number.isInteger(x[2]) || x[2] < 1) return { w: 'bad' }; n += x[2]; if (!own(X.DD, x[0])) return { w: 'mob', u: x[0].slice(0, 20) }; } if (n > this.o.max) return { w: 'bad' }; // ไม่รู้จักอสูรตัวนี้ (เกมใหม่กว่าเซิร์ฟเวอร์) เกมเก็บไว้ขอใหม่
     for (const [k, f, q] of L) {
-      const fl = { l: f.includes('l') && this.lucky(u, a, now), z: +(/m(\d)/.exec(f) || [0, 0])[1], w: f.includes('w'), n: f.includes('n') }, dead = a.ko[k] && this.S.d.mode === 2; a.k[k] = (a.k[k] || 0) + q; if (!a.k[k]) delete a.k[k]; /* สมุดเห็นการล้มก่อนคำขอมาถึงได้ */ const w = Math.floor(now / (3 * MIN)), z = a.kr[k] || (a.kr[k] = [w, 0, 0]); if (z[0] !== w) { z[2] = z[0] === w - 1 ? z[1] : 0; z[0] = w; z[1] = 0; } z[1] += q;
+      const fl = { l: f.includes('l') && this.lucky(u, a, now), z: +(/m(\d)/.exec(f) || [0, 0])[1], w: f.includes('w'), n: f.includes('n') }, dead = a.ko[k] && this.S.d.mode === 2; a.k[k] = (a.k[k] || 0) + q; if (!a.k[k]) delete a.k[k]; /* สมุดเห็นการล้มก่อนคำขอมาถึงได้ */ if (T) { const K = T.sdk || (T.sdk = {}); K[k] = (K[k] || 0) + q; this.tw = T.sdw || (T.sdw = {}); } const w = Math.floor(now / (3 * MIN)), z = a.kr[k] || (a.kr[k] = [w, 0, 0]); if (z[0] !== w) { z[2] = z[0] === w - 1 ? z[1] : 0; z[0] = w; z[1] = 0; } z[1] += q;
       for (let i = 0; i < q; i++) { this.cnt.kill++; const r = dead ? {} : roll(X, k, fl, this.o.F); if (dead) this.cnt.deny++; this.book(a, r); out.push([k, f, r]); }
-    } return { ok: 1, l: out };
+    } this.tw = null; return { ok: 1, l: out };
   }
   book(a, r) { if (r.g) this.give(a, '$G', r.g); if (r.c) this.give(a, '$C', r.c); for (const f of ['p', 'd', 's', 'j']) if (r[f]) for (const id of Object.keys(r[f])) this.give(a, id, r[f][id]); for (const [c, n] of r.b || []) this.give(a, '$' + c, n); if (r.x) this.give(a, 'xfer22', 1); if (r.n) this.give(a, r.n, 1); if (r.w) { this.give(a, '$G', r.w.g); this.give(a, '$C', r.w.c); for (const id of r.w.i || []) this.give(a, id, 1); } }
   // ธูปดาวโชคลาภต้องเคยจุดจริงตามสมุดของ รายการเพิ่งจุดอาจยังลงสมุดไม่ถึง จึงยอมก่อนไม่เกิน luck

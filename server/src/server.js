@@ -38,14 +38,14 @@ const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off'
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
-    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, keep: DEFAULT_KEEP, flushMs: 25, lazyMs: 1000, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, keep: DEFAULT_KEEP, flushMs: 25, lazyMs: 1000, authHold: 8000, holdMax: 2 * 1024 * 1024, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
     trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now, deflate: false, zMax: 120,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
   const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops, keep: o.keep, now: o.now });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
-  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, kicked: 0, cutL: [], slowN: 0, closed: false, wIn: 0, wOut: 0 };
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, expN: 0, expOk: 0, expCut: 0, kicked: 0, cutL: [], slowN: 0, closed: false, wIn: 0, wOut: 0 };
 
   // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
   const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; spent(o, p, d); if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
@@ -80,7 +80,7 @@ function createServer(opt) {
   }
   function mkConn(ws, ip) {
     const c = {
-      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), lazy: [], slow: false, kick: false, busy: false, wait: [], cut: false, n: 0, rk: [], rt: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
+      id: ++S.nid, ws, ip, auth: null, authExp: 0, subs: new Map(), od: [], out: new OutQ(), lazy: [], slow: false, kick: false, busy: false, hold: 0, holdT: null, holdB: 0, wait: [], cut: false, n: 0, rk: [], rt: [], tok: o.burst, tokT: Date.now(), t0: Date.now(), pong: Date.now(), maxSubs: 2000,
       push(str, urgent, coKey, lazy) {
         if (lazy && !c.slow) { if (c.lazy.push(str) === 1) S.idle.add(c); return; }
         unlazy(c); c.out.push(str, coKey);
@@ -118,39 +118,50 @@ function createServer(opt) {
       if (c.auth && c.auth.uid !== a.uid) { try { c.ws.close(4003, 'uid changed'); } catch (e) { } return; }
       c.auth = { uid: a.uid, token: a.token }; c.authExp = a.exp; if (a.bot && c.ws.readyState === 1) S.crowd.join(c);
       if (S.link) S.link.authed(c);
-      ok(c, m.i, JSON.stringify({ uid: a.uid, exp: a.exp, now: o.now() }));
+      ok(c, m.i, JSON.stringify({ uid: a.uid, exp: a.exp, now: o.now() })); return true;
     } catch (e) {
       S.authFail++;
       if (e instanceof AuthError || e instanceof AuthWait) fail(c, m.i, e); else { o.log('auth error', String(e && e.stack || e)); fail(c, m.i, { code: 'auth_unavailable', message: 'ตรวจบัตรผ่านไม่ได้ชั่วคราว' }); }
+      return false;
     }
   }
+  // รอบ 367 (B367-02): บัตรผ่านหมดอายุกลางสาย เดิมล้างบัตรแล้วทำคำขอใบนั้นต่อทันทีโดยไม่มีบัตร เซิร์ฟเวอร์จึงปฏิเสธการเขียนของคนเล่นปกติ แล้วเกมหยุดส่งเซฟเองราว 5 นาทีโดยไม่บอกผู้เล่น
+  // ตอนนี้พักคำขอทุกใบของสายนั้นไว้ตามลำดับ บอกเครื่องให้ส่งบัตรใหม่ ได้บัตรแล้วทำต่อครบทุกใบ ไม่ได้ภายใน authHold หรือบัตรใหม่ใช้ไม่ได้ ตัดสายให้เกมต่อใหม่ ระหว่างพักไม่มีคำขอใดถูกทำด้วยบัตรที่หมดอายุ
+  const unhold = c => { if (c.holdT) { clearTimeout(c.holdT); c.holdT = null; } c.hold = 0; c.holdB = 0; };
+  const holdEnd = S.holdEnd = c => { if (c.gone) return; c.gone = true; S.expCut++; unhold(c); c.wait.length = 0; c.endWhy = 'authexp'; try { c.ws.close(4292, 'authexp'); } catch (e) { } };
+  function expired(c, m) {
+    S.expN++; c.hold = Date.now(); c.busy = true; c.wait.unshift(m); c.push('{"x":"authexp"}', true);
+    c.holdT = setTimeout(() => { c.holdT = null; if (c.hold) holdEnd(c); }, o.authHold); if (c.holdT.unref) c.holdT.unref();
+  }
+  // รอบ 367 (B367-03): สายนี้เขียนเซฟของบัญชีตัวเองสำเร็จ ผู้สุ่มใช้แยกหน้าที่ยังเล่นอยู่จริงออกจากหน้าที่หยุดไปแล้ว (dice.js saved)
+  const SVP = /^\/?saves\/([^/]+)\/?$/, wroteSave = (c, m) => { if (!S.dice || !c.auth || typeof m.p !== 'string' || m.v === null || typeof m.v !== 'object' || typeof m.v.js !== 'string' || m.p.length > 200) return; const x = SVP.exec(m.p); if (x && x[1] === c.auth.uid) S.dice.saved(c); };
   function handle(c, m) {
     if (m === null || typeof m !== 'object' || !Number.isInteger(m.i)) { try { c.ws.close(1008, 'bad message'); } catch (e) { } return; }
     if (m.o === 'auth') {
-      c.busy = true;
-      doAuth(c, m).finally(() => { c.busy = false; while (c.wait.length && !c.busy) run(c, c.wait.shift()); });
+      const h = c.hold; if (h) unhold(c); c.busy = true;
+      doAuth(c, m).then(good => { if (!h) return; if (good) S.expOk++; else holdEnd(c); }).finally(() => { c.busy = false; while (c.wait.length && !c.busy) run(c, c.wait.shift()); });
       return;
     }
-    if (c.auth && c.authExp + 30000 < o.now()) { c.auth = null; c.push('{"x":"authexp"}', true); }
+    if (c.auth && c.authExp + 30000 < o.now()) return expired(c, m);
     if (c.bot && !S.crowd.allow(c, m)) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' });
     try {
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
         case 'fx': c.fx = m.v === 2 ? 2 : 1; return ok(c, m.i, '1'); // รอบ 293 เกมรุ่นนี้รู้จักคำสั่งแก้ยอด (settle.js) เครื่องที่ไม่บอกไม่ถูกส่ง  2 = รู้จักจำนวนที่ควรมีของของใช้ร้านหยก (รอบ 314)
         case 'get': { if (!m.q && S.conns.size >= o.allMin && parsePath(m.p).join('/') === 'presence') return ok(c, m.i, allPos(c.auth)); const v = engine.read(c.auth, m.p, m.q); return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
-        case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
+        case 'set': engine.write(c.auth, [{ p: m.p, v: m.v }], m.k === 1 ? { origin: c, oid: m.i } : undefined); wroteSave(c, m); return ok(c, m.i, 'true'); // k=1 เครื่องผู้เขียนเก็บสำเนาค่าที่ส่งไว้ ข้อความยาวไม่ต้องส่งย้อนกลับ
         case 'rm': engine.write(c.auth, [{ p: m.p, v: null }]); return ok(c, m.i, 'true');
         case 'upd': {
           if (m.v === null || typeof m.v !== 'object' || Array.isArray(m.v)) throw new BadReq('invalid_value', 'ค่าของคำสั่งแก้หลายช่องต้องเป็นวัตถุ');
           const base = parsePath(m.p), ops = Object.keys(m.v).map(k => ({ p: base.concat(parsePath(k)), v: m.v[k] }));
           if (ops.length) engine.write(c.auth, ops);
-          return ok(c, m.i, 'true');
+          wroteSave(c, m); return ok(c, m.i, 'true');
         }
         case 'on': engine.subscribe(c, m.g, m.p, m.q); return ok(c, m.i, 'true');
         case 'off': engine.unsubscribe(c, m.g); return ok(c, m.i, 'true');
         case 'od': engine.onDisc(c, m.c, m.p, m.v); return ok(c, m.i, 'true');
         case 'tx': { const v = engine.read(c.auth, m.p); engine.stats.tx++; return ok(c, m.i, v === null ? 'null' : JSON.stringify(v)); }
-        case 'txc': return ok(c, m.i, JSON.stringify(engine.cas(c.auth, m.p, typeof m.h === 'string' ? { h: m.h } : { b: m.b }, m.v, { origin: m.k === 1 ? c : null, oid: m.i, rv: m.rv !== 0 })));
+        case 'txc': { const r = engine.cas(c.auth, m.p, typeof m.h === 'string' ? { h: m.h } : { b: m.b }, m.v, { origin: m.k === 1 ? c : null, oid: m.i, rv: m.rv !== 0 }); if (r.ok) wroteSave(c, m); return ok(c, m.i, JSON.stringify(r)); }
         case 'fr': case 'cam': { if (!S.friends) throw new BadReq('invalid_op', 'ไม่รู้จักคำสั่ง'); return ok(c, m.i, JSON.stringify(S.friends.op(c, m))); } // รอบ 318 เพื่อนและส่องกล้อง (friends.js) เครื่องผู้เล่นส่งได้แค่สิ่งที่อยากทำ
         case 'mk': { if (!S.maker) throw new BadReq('invalid_op', 'ไม่รู้จักคำสั่ง'); return ok(c, m.i, JSON.stringify(S.maker.op(c, m))); } // รอบ 350 ของที่สร้างเพิ่มในเกม (maker.js)
         case 'sd': { if (!S.dice) throw new BadReq('invalid_op', 'ไม่รู้จักคำสั่ง'); return ok(c, m.i, JSON.stringify(S.dice.op(c, m))); } // รอบ 342 เซิร์ฟเวอร์สุ่มของตก หลอม และจารึก (dice.js)
@@ -164,15 +175,16 @@ function createServer(opt) {
   }
   const run = (c, m) => timed(m && m.o, () => handle(c, m), m && m.p);
   function onMsg(c, data, isBinary) {
-    if (c.cut) return; // สั่งตัดไปแล้ว ข้อความที่ค้างในสายไม่ทำต่อ เครื่องนั้นรู้เองว่าคำขอที่ไม่ได้คำตอบคือไม่สำเร็จ (thai-db.js failPending)
+    if (c.cut || c.gone) return; // สั่งตัดไปแล้ว ข้อความที่ค้างในสายไม่ทำต่อ เครื่องนั้นรู้เองว่าคำขอที่ไม่ได้คำตอบคือไม่สำเร็จ (thai-db.js failPending)
     if (isBinary) { try { c.ws.close(1003, 'text only'); } catch (e) { } return; }
     const now = Date.now(); c.pong = now; S.msgs++; S.bytesIn += data.length;
     c.tok = Math.min(o.burst, c.tok + (now - c.tokT) * o.rate / 1000); c.tokT = now; c.tok -= 1 + (data.length >> 14);
     if (c.tok < 0) { cutOff(c, 'rate', () => c.ws.close(4008, 'rate')); return; }
     let m; try { m = JSON.parse(data.toString('utf8')); } catch (e) { try { c.ws.close(1007, 'bad json'); } catch (x) { } return; }
     const L = Array.isArray(m) ? m : [m];
+    if (c.hold && (c.holdB += data.length) > o.holdMax) { holdEnd(c); return; } // ระหว่างพักรอบัตรใหม่ ของที่พักไว้มีเพดาน เกินแล้วตัดสายให้ต่อใหม่ ไม่ให้ใครใช้ช่วงนี้กินหน่วยความจำ
     if (L.length > 200) { try { c.ws.close(1008, 'too many'); } catch (e) { } return; }
-    for (const x of L) { const i = c.n++ & 127; c.rk[i] = tag(x && x.o, x ? x.p : undefined); c.rt[i] = now; if (c.busy) { c.wait.push(x); if (c.wait.length > 3000) { cutOff(c, 'backlog', () => c.ws.close(4008, 'backlog')); return; } } else run(c, x); }
+    for (const x of L) { const i = c.n++ & 127; c.rk[i] = tag(x && x.o, x ? x.p : undefined); c.rt[i] = now; if (c.busy && !(c.hold && x && x.o === 'auth')) { c.wait.push(x); if (c.wait.length > 3000) { cutOff(c, 'backlog', () => c.ws.close(4008, 'backlog')); return; } } else run(c, x); }
   }
 
   // ---------- REST ----------
@@ -219,7 +231,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0, zN = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; if (c.ws && c.ws.extensions) zN++; if (c.sock) { wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; } }
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, zN, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, maker: S.maker ? S.maker.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, fight: S.fight ? S.fight.status() : null, names: S.names ? S.names.status() : null, bossj: S.bossj ? S.bossj.status() : null, mobpow: S.mobpow ? S.mobpow.status() : null, bosshp: S.bosshp ? S.bosshp.status() : null, obey: S.obey ? S.obey.status() : null, mend: S.mend ? S.mend.status() : null, dice: S.dice ? S.dice.status() : null, walk: S.walk ? S.walk.status() : null, card: S.card ? S.card.status() : null, tally: S.tally ? S.tally.status() : null, hitin: S.hitin ? S.hitin.status() : null, gear: S.gear ? S.gear.status() : null, truth: S.truth ? S.truth.status() : null, pbook: S.pbook ? S.pbook.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null, keeper: S.kept ? S.kept.status() : null, jade: S.jade ? S.jade.status() : null, judge: S.judge ? S.judge.status() : null, owner: S.owner ? S.owner.status() : null, fr: S.friends ? S.friends.status() : null, clip: S.clips ? S.clips.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, exp: [S.expN, S.expOk, S.expCut], kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, zN, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, maker: S.maker ? S.maker.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, fight: S.fight ? S.fight.status() : null, names: S.names ? S.names.status() : null, bossj: S.bossj ? S.bossj.status() : null, mobpow: S.mobpow ? S.mobpow.status() : null, bosshp: S.bosshp ? S.bosshp.status() : null, obey: S.obey ? S.obey.status() : null, mend: S.mend ? S.mend.status() : null, dice: S.dice ? S.dice.status() : null, walk: S.walk ? S.walk.status() : null, card: S.card ? S.card.status() : null, tally: S.tally ? S.tally.status() : null, hitin: S.hitin ? S.hitin.status() : null, gear: S.gear ? S.gear.status() : null, truth: S.truth ? S.truth.status() : null, pbook: S.pbook ? S.pbook.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null, keeper: S.kept ? S.kept.status() : null, jade: S.jade ? S.jade.status() : null, judge: S.judge ? S.judge.status() : null, owner: S.owner ? S.owner.status() : null, fr: S.friends ? S.friends.status() : null, clip: S.clips ? S.clips.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -254,7 +266,7 @@ function createServer(opt) {
       ws.on('pong', () => { c.pong = Date.now(); if (S.link) try { S.link.pong(c); } catch (e) { } });
       ws.on('error', () => { });
       ws.on('close', code => {
-        if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0; if (S.link) S.link.closed(c, code); if (c.bot) S.crowd.leave(c);
+        unhold(c); if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0; if (S.link) S.link.closed(c, code); if (c.bot) S.crowd.leave(c);
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); S.idle.delete(c); c.lazy = []; c.out.clear();
         try { timed('drop', () => engine.drop(c)); } catch (e) { S.dbErr(e); o.log('drop error', String(e && e.stack || e)); }
