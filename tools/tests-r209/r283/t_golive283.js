@@ -42,6 +42,6 @@ try {
   fs.writeFileSync(path.join(W, 'a'), '10'); git('commit', '-qam', 'e'); const s3 = git('rev-parse', 'HEAD'); r = run({ stuck: 1 }); T('ค5 งานประกาศรอคิวไม่ได้ทำสักที ยกเลิกงานประกาศของตัวเองก่อน แล้วจึงหยุด ไม่ขึ้น คืนคิว', r.code === 1 && r.log.filter(x => x[0] === 'cancel' && x[1] === '7').length === 1 && freed(r) && main() === s2 && /ผู้เล่นยังไม่ได้ยินอะไร/.test(r.out), r);
   r = run({ queue: 420 }); { const a9 = r.log.find(x => x[0] === 'announce'), z = r.log.find(x => x[0] === 'wait'); T('ค6 งานประกาศรอคิว 7 นาทีแล้วจึงได้ทำ รอจนประกาศจริง แล้วนับ 3 นาทีจากตอนนั้นจึงขึ้น', r.code === 0 && main() === s3 && !r.log.some(x => x[0] === 'cancel') && !!z && z[2] - a9[2] >= 420000 + 180000 && /รอคิวอยู่/.test(r.out), r); }
   // กฎและคำบอกของเครื่องมืออื่นชี้มาที่ตัวนี้
-  const rd = f => fs.readFileSync(path.join(REPO, f), 'utf8'); T('ค4 กฎเหล็กข้อ 28 กระดาน และผลด่าน บอกให้ขึ้นด้วยเครื่องมือนี้', /^28\. [^\n]*tools\/golive\.js/m.test(rd('CLAUDE.md')) && /golive\.js/.test(rd('tools/board.js')) && /golive\.js/.test(rd('tools/gate-cloud.js')));
+  const rd = f => fs.readFileSync(path.join(REPO, f), 'utf8'); T('ค4 กฎเหล็กข้อ 28 กระดาน และผลด่าน บอกให้ขึ้นด้วยเครื่องมือนี้', /^28\. [^\n]*tools\/golive\.js/m.test(rd('docs/rules/core-full.md')) && /golive\.js/.test(rd('tools/board.js')) && /golive\.js/.test(rd('tools/gate-cloud.js')));
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 console.log('== รอบ 283 ขึ้นเว็บต้องบอกผู้เล่นก่อน ผ่าน ' + ok + ' ไม่ผ่าน ' + bad); process.exit(bad ? 1 : 0);

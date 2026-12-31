@@ -36,7 +36,7 @@ function scan() {
   for (const f of fs.readdirSync(path.join(R, '.github/workflows')).sort()) { const n = cnt(rd('.github/workflows/' + f).replace(/^\s*#.*$/gm, ''), /^\s*-\s*cron:/gm); if (n) o.set('job ' + f, [n]); }
   o.set('pre ข้อตรวจเร็ว', [cnt(bare(rd('tools/precheck.js')), /\bok\(/g)]);
   for (const m of rd('docs/rules/bug-registry.md').matchAll(/^\|\s*(B\d{3}-\d{2})\s*\|/gm)) o.set('reg ' + m[1], [1]);
-  const C = rd('CLAUDE.md'), sec = t => { const i = C.search(new RegExp('^## ' + t, 'm')); if (i < 0) return ''; const j = C.slice(i + 3).search(/^## /m); return j < 0 ? C.slice(i) : C.slice(i, i + 3 + j); };
+  const C = rd('docs/rules/core-full.md'), sec = t => { const i = C.search(new RegExp('^## ' + t, 'm')); if (i < 0) return ''; const j = C.slice(i + 3).search(/^## /m); return j < 0 ? C.slice(i) : C.slice(i, i + 3 + j); };
   for (const [k, t] of [['rule', '1\\.'], ['list', '8\\.']]) { const L = [...sec(t).matchAll(/^(\d+)\. /gm)].map(m => +m[1]); L.forEach(n => o.set(k + ' ' + n, [1])); if (!L.length) bad.push('อ่าน' + (k === 'rule' ? 'กฎเหล็ก' : 'เช็คลิสต์') + 'ใน CLAUDE.md ไม่ได้'); }
   return { o, bad };
 }

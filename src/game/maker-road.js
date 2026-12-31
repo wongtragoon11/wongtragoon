@@ -12,7 +12,10 @@
   const L9=new Map()/* ถนนที่ลงผังแล้ว รหัส -> ข้อมูล */,pt=(d,z,x,y,n,o)=>W.push(Object.assign({z,n,x,y,mk:d.id},o)),far=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])),near=(x,y)=>x===S.x&&y===S.y?'ตรงนี้':'ทาง'+dirT(x-S.x,y-S.y)+' '+far([x,y],[S.x,S.y])+' ก้าว',dirT=(x,y)=>['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'][((Math.round(Math.atan2(x,-y)/(Math.PI/4))%8)+8)%8];
   const go=(x,y)=>{posAllow();S.x=x;S.y=y;S.med=false;walk=false;target=null;posNote()};
   /* ---------- แผนที่ ---------- */
-  const inP=d=>[d.r[0]+6,d.r[3]-6],pts=d=>{const c=inP(d);pt(d,d.z,d.x,d.y,'ทางไป'+d.n+draft(d),{go:{x:c[0],y:c[1]}});pt(d,d.id,c[0],c[1],'ทางกลับ'+nmZ(d.z),{go:{x:d.x,y:d.y}})};
+  const inP=d=>[d.r[0]+6,d.r[3]-6],pts=d=>{const c=inP(d);pt(d,d.z,d.x,d.y,'ทางไป'+d.n+draft(d),{dr6:1,go:{x:c[0],y:c[1]}});pt(d,d.id,c[0],c[1],'ทางกลับ'+nmZ(d.z),{dr6:1,go:{x:d.x,y:d.y}})};
+  /* รอบ 366 (กฎเหล็กข้อ 52): แผนที่ที่ถนนต่อถึงแล้วไม่มีจุดกด Enter เข้าออก ถนนถูกถอนจนไปไม่ถึงจุดกลับมาเอง  ของที่เผยแพร่แล้วนับเฉพาะจุดต่อที่เผยแพร่แล้ว */
+  const reach=all=>{const g=new Set(['mw1','mw2','mw3','mw4']),D=D9(),L=[...D.LK.keys()].filter(id=>{const d=M.D.get(id);return d&&(all||!draft(d))}).map(id=>D.LK.get(id).E.map(e=>e.z));for(let n=1;n;){n=0;for(const [a,b] of L)if(g.has(a)!==g.has(b)){g.add(a);g.add(b);n=1}}return g};
+  const doors=fix=>{const D=D9();if(!D)return '';const A=reach(1),P=reach(0);let w9='';for(const id of D.ZD.keys()){const d=M.D.get(id);if(!d||d.k!=='m')continue;const road=(draft(d)?A:P).has(id),n=W.filter(w=>w.dr6&&w.mk===id).length;if(n===(road?0:2))continue;w9=road?'เมืองที่ขับรถไปถึงยังมีจุดกดเข้า '+id:'แผนที่ '+id+' ไม่มีทางเข้า';if(!fix)continue;cut(W,w=>w.dr6&&w.mk===id);if(!road)pts(d)}return w9};B.doors=doors;
   const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);MKZ[d.id]=a;D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED&&AU.ZBED[a])AU.ZBED[d.id]=AU.ZBED[a];if(AU&&AU.SCN)AU.SCN[d.id]=[]};
   const putM=d=>{D9().mzAdd({id:d.id,n:d.n,x0:d.r[0],y0:d.r[1],w:d.w,sf:d.sf||SFM});if(!zOf(d.id)){Z.push({id:d.id,n:d.n+' โลกปัจจุบัน',r:d.r.slice(),b:0,safe:1,min:0,mw:1,mk:1});ZIX.ok=0}look(d);pts(d)};
   /* ---------- ถนน: ลงใหม่ทั้งเขตทุกครั้งที่ถนนเส้นใดเปลี่ยน ---------- */
@@ -24,9 +27,9 @@
   /* ---------- จุดต่อถนน ---------- */
   const putL=d=>{const D=D9(),a=L9.get(d.a[0]),b=L9.get(d.b[0]);cut(W,w=>w.mk===d.id);D.LK.delete(d.id);if(!a||!b){B.no.set(d.id,1);return}B.no.delete(d.id);
    const E=[[a,d.a[1]],[b,d.b[1]]].map(q=>{const p=endP(q[0],q[1]);return {x:p[0],y:p[1],k:outD(q[0],q[1]),h:outD(q[0],q[1])*2,w:HALF[q[0].L],z:q[0].z,n:nmR(q[0])+' '+cl(nmZ(q[0].z)).replace(/ โลกปัจจุบัน$/,'')}});D.LK.set(d.id,{id:d.id,E});
-   E.forEach((e,i)=>{const o=E[1-i];pt(d,e.z,e.x+DX[e.k]*2,e.y+DY[e.k]*2,'ทางต่อไป'+o.n+draft(d),{go:{x:o.x-DX[o.k]*3,y:o.y-DY[o.k]*3}})})};
-  const relink=()=>{for(const d of M.D.values())if(d.k==='l'&&(M.on.has(d.id)||B.no.has(d.id)))putL(d)};
-  const off=(ids,keep)=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();if(!keep)evict()}});ids.forEach(id=>{if(id[2]==='m'){D.mzDel(id);const AU=window.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id]}})};
+   E.forEach((e,i)=>{const o=E[1-i];pt(d,e.z,e.x+DX[e.k]*2,e.y+DY[e.k]*2,'ทางต่อไป'+o.n+draft(d),{go:{x:o.x-DX[o.k]*3,y:o.y-DY[o.k]*3}})});doors(1)};
+  const relink=()=>{for(const d of M.D.values())if(d.k==='l'&&(M.on.has(d.id)||B.no.has(d.id)))putL(d);doors(1)};
+  const off=(ids,keep)=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();if(!keep)evict()}});ids.forEach(id=>{if(id[2]==='m'){D.mzDel(id);const AU=window.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id]}});doors(1)};
   const stay=(a,b)=>b.k==='m'?!!zOf(b.id)&&a.k9===b.k9:b.k==='r'&&a.z===b.z&&L9.has(b.id)&&!D9().rdFit(b.z,b.P,b.L);
   const upd=d=>{cut(W,w=>w.mk===d.id);if(d.k==='m'){look(d);pts(d);relink()}else{L9.set(d.id,d);paint(d.z);rpts(d);turn();relink();evict()}};
   /* ---------- ลากถนน ---------- */
@@ -61,7 +64,7 @@
   return {PUT:{m:putM,r:putR,l:putL},KD,ORD:{m:1,r:1.6,l:1.7},off,stay,upd,
    WHY:{world:'ที่นี่คนละโลกกับของชิ้นนี้',rzone:'ถนนลงได้ในย่านแสงตะวัน ย่านอยุธยาสองย่าน และแผนที่ใหม่',line9:'ถนนมีได้ 1 ถึง 19 ช่วง',edge:'ถนนชิดขอบแผนที่เกินไป',bent:'แต่ละช่วงต้องตรงและเลี้ยวเป็นมุมฉาก',seg:'ช่วงหนึ่งต้องยาวอย่างน้อย 30 ก้าว',rmany:'แผนที่หนึ่งมีถนนที่สร้างได้ 12 เส้น',joined:'ถนนเส้นนี้มีจุดต่ออยู่ ลบจุดต่อก่อน',joined2:'ปลายถนนนี้ต่อไว้แล้ว',end:'เลือกปลายถนนสองเส้นที่ต่างกัน',road:'ทับถนนที่สร้างไว้',back9:'ทับทางกลับของแผนที่นี้',roadoff:'ถนนทั้งสองเส้นต้องเผยแพร่ก่อน'},
    ok:d=>d.k==='m'?SZ.includes(d.w)&&Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000&&d.r[2]-d.r[0]===d.w-1:d.k==='r'?!!HALF[d.L]&&Array.isArray(d.P)&&d.P.length>1&&d.P.length<=PTS&&d.P.every(okP):[d.a,d.b].every(s=>Array.isArray(s)&&typeof s[0]==='string'&&(s[1]===0||s[1]===1)),
-   cnt:d=>d.k==='m'?2:B.no.has(d.id)?0:d.k==='l'?2:d.P.length,
+   cnt:d=>d.k==='m'?W.filter(w=>w.dr6&&w.mk===d.id).length/* จำนวนจุดกดเข้าขึ้นกับถนน ตัวตรวจ doors ดูแทน */:B.no.has(d.id)?0:d.k==='l'?2:d.P.length,
    nameBad:(k,n,id)=>{const d=M.D.get(id),pub=d&&!d.on&&d.n===n;if(k==='m'&&Z.some(z=>z.id!==id&&cl(z.n).replace(/ โลกปัจจุบัน$/,'')===n))return 'ชื่อนี้ใช้ไปแล้ว ตั้งชื่ออื่น';return pub&&k==='r'?chkP(zOf(d.z),d.P,d.L,id):''},hand:()=>{},
    bad:d=>{const D=D9();if(!D)return '';if(d.k==='m')return !D.ZD.has(d.id)||!zOf(d.id)?'แผนที่หายจากทะเบียน':deep(d)?D.mzOk(d.id):'';if(B.no.has(d.id))return '';if(d.k==='l')return D.LK.has(d.id)?'':'จุดต่อหาย';return !L9.has(d.id)||!D.RDZ.has(d.z)?'ถนนหายจากผัง':deep(d)?D.rdOk(d.z):''}}});
  /* รอบ 364: เดินเท้าถึงปลายถนนที่ต่อกันแล้วเดินต่อไปอีกแผนที่ได้เลย เหมือนรถ (เดิมข้ามได้แต่รถ คนเดินเจอที่โล่งกับกำแพง) */
@@ -69,8 +72,8 @@
  HOOK.mkRd=(x,y)=>{const D=D9();return !!D&&D.RDZ.size>0&&D.rdAt(x,y)};
  /* ---------- ตัวกันและตัวซ่อม (ของที่หาย ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
  const left=()=>{const D=D9();if(!D)return '';for(const id of D.ZD.keys())if(!M.on.has(id))return 'แผนที่ '+id+' ค้างอยู่';for(const id of B.L9.keys())if(!M.on.has(id))return 'ถนน '+id+' ค้างอยู่ในผัง';for(const id of D.LK.keys())if(!M.on.has(id))return 'จุดต่อ '+id+' ค้างอยู่';for(const [z,q] of D.RDZ)for(const r of q.L)if(!B.L9.has(r.id))return 'ผิวถนน '+r.id+' ค้างอยู่ใน '+z;return ''};B.left=left;
- CHK.push(()=>{const o=[],b=left();if(b)o.push(N+': '+b);if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const b=left();if(!b)return;const D=D9(),g=new Set([...D.ZD.keys(),...B.L9.keys(),...D.LK.keys()].filter(id=>!M.on.has(id)));B.off(g);D.RDZ.forEach((q,z)=>{if(q.L.some(r=>!B.L9.has(r.id)))B.paint(z)});B.fx++;fx.push(['mr356',N+' ถอนของค้าง '+b])});
+ CHK.push(()=>{const o=[],b=left(),d6=B.doors?B.doors():'';if(b)o.push(N+': '+b);if(d6)o.push(N+': '+d6);if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const d6=B.doors?B.doors(1):'';if(d6)fx.push(['mr366',N+' '+d6]);const b=left();if(!b)return;const D=D9(),g=new Set([...D.ZD.keys(),...B.L9.keys(),...D.LK.keys()].filter(id=>!M.on.has(id)));B.off(g);D.RDZ.forEach((q,z)=>{if(q.L.some(r=>!B.L9.has(r.id)))B.paint(z)});B.fx++;fx.push(['mr356',N+' ถอนของค้าง '+b])});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const D=D9();if(!D)return;[0,2,4,6].forEach(a=>[0,2,4,6].forEach(b=>{const s=D.LK.size;D.LK.set('_t',{id:'_t',E:[{x:1000,y:1000,h:a,w:3,n:'ก'},{x:3000,y:3000,h:b,w:3,n:'ข'}]});const V=a===0||a===4,left=a===0||a===2?-2:1,q=D.lkAt(1000+(V?left:0),1000+(V?0:left),a,5,0,1),hi=(b+4)%8,v=q&&(hi===0||hi===4?q.x-3000:q.y-3000);D.LK.delete('_t');if(!q||q.h!==hi||(hi===0||hi===2?v>=0:v<0)||D.LK.size!==s)is.push(N+': ข้ามจุดต่อแล้วไม่ชิดซ้าย '+a+' ไป '+b)}))}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }
 //#endregion [game 003220]
