@@ -10,8 +10,8 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const R = path.join(__dirname, '..'), FILE = 'docs/rules/owner-can.tsv', COLS = ['รหัส', 'ของอะไร', 'ไฟล์', 'ขั้น', 'ทำเองตรงไหน', 'สำเร็จรูปที่ยังติดตั้งเองไม่ได้', 'ยังขาดอะไรและครบเมื่อไร'];
 const DIR = { g: 'src/game', c: 'src/modern/core', m: 'src/modern/systems', s: 'server/src' };
 // ขั้นตอนเริ่มกฎ (รอบ 372) ของแถวที่ยังไม่ครบ ลบออกได้เมื่อแถวนั้นขึ้นขั้น 3 แล้ว ห้ามเพิ่ม
-const OLD = { bld: 2, item: 2, road: 2, gear: 2, skill: 2, mob: 2, pet: 2, event: 2, jade: 2, sect: 2, sound: 2, car: 2, clip: 2, work: 1, farm: 1, herb: 1, sit: 1, home: 1, chest: 1, quest: 1, rail: 1, phone: 1, weather: 1, price: 1, news: 1, askbot: 1, crowd: 1 }, OLDN = 27;
-const KEEP = ['place', 'npc', 'shop', 'gate', 'map', 'parts', 'say', 'panel', 'gift', 'admin', 'judge'].concat(Object.keys(OLD)); // แถวที่ห้ามหาย
+const OLD = { bld: 2, item: 2, road: 2, gear: 2, skill: 2, mob: 2, pet: 2, event: 2, jade: 2, sect: 2, sound: 2, car: 2, clip: 2, home: 1, chest: 1, quest: 1, rail: 1, phone: 1, weather: 1, price: 1, news: 1, askbot: 1, crowd: 1 }, OLDN = 23;
+const KEEP = ['place', 'npc', 'shop', 'gate', 'map', 'parts', 'say', 'panel', 'gift', 'admin', 'judge', 'work', 'farm', 'herb', 'sit'].concat(Object.keys(OLD)); // แถวที่ห้ามหาย
 const parse = t => { const L = String(t || '').split('\n').filter(x => x.trim() && x[0] !== '#'), bad = [], M = new Map(); if (L.shift() !== COLS.join('\t')) bad.push('หัวตารางผิดรูป'); for (const l of L) { const c = l.split('\t'); if (c.length !== COLS.length || !/^[a-z0-9_]{2,16}$/.test(c[0]) || !/^[1239]$/.test(c[3]) || c.some(x => !x.trim())) { bad.push('แถวผิดรูป ' + l.slice(0, 60)); continue; } if (M.has(c[0])) bad.push('รหัสซ้ำ ' + c[0]); M.set(c[0], c); } return { M, bad }; };
 // ของจริงในคลัง: ไฟล์ระบบทั้งหมด ชนิดที่สร้างเองได้ รหัสเมนู F8 และปุ่มของแผง
 function real() {

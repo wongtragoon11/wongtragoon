@@ -26,10 +26,10 @@ sect	สำนักและผู้ติดตาม	g/sect-npc-system.js	2	
 sound	เสียงและดนตรี	g/audio-engine.js m/audioSystem.js	2	F6:n F6:p	-	เลือกเสียงที่มีอยู่ให้คนและสถานที่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 12 และผ่านเครื่องฟังตามกฎเหล็กข้อ 35
 car	รถ	m/carSystem.js m/bikeSystem.js m/tyreSystem.js	2	F6:b	-	วางร้านเช่ารถได้ รถรุ่นใหม่ยังไม่ได้ ครบเมื่อ มีชนิดรถที่คัดจากรุ่นเดิม
 clip	เพลงและคลิปในรถ	m/clipLibSystem.js m/radioSystem.js m/tiktokSystem.js s/clips.js s/clip-rules.js	2	แผง:clip แผง:clipmore	-	ดูคลังและสั่งหาเพิ่มได้ ครบเมื่อ มีปุ่มใส่หรือเอาเพลงออกทีละเพลง
-work	งานและอาชีพ	m/jobSystem.js m/careerSystem.js	1	ยังไม่มี	งานแคชเชียร์ เติมสินค้า และบาริสต้า	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 1
-farm	สวนผัก	m/farmSystem.js	1	ยังไม่มี	สวนผัก 4 แห่ง	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 2
-herb	จุดเก็บสมุนไพร	-	1	ยังไม่มี	สมุนไพรทุกระดับของแผนที่เดิม	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 3
-sit	ที่นั่งสมาธิ	-	1	ยังไม่มี	จุดสมาธิของแผนที่เดิม	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 4
+work	งานและอาชีพ	m/jobSystem.js m/careerSystem.js	3	F6:b	-	-
+farm	สวนผัก	m/farmSystem.js	3	F6:b	-	-
+herb	จุดเก็บสมุนไพร	g/maker-yield.js s/maker-yield.js	3	F6:e	-	-
+sit	ที่นั่งสมาธิ	g/maker-yield.js s/maker-yield.js	3	F6:q	-	-
 home	บ้านและห้องให้เช่า	m/homeSystem.js m/housingSystem.js	1	ยังไม่มี	บ้านและห้องคอนโดเดิม	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 5
 chest	หีบสมบัติ	-	1	ยังไม่มี	-	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 6
 quest	ภารกิจ	-	1	ยังไม่มี	-	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 8
