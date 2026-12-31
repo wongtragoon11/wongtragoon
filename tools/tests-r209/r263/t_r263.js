@@ -4,7 +4,7 @@
 process.env.IPO_PRIV = '1';
 const LIB = require('../r201/lib'), done = LIB.done;
 const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(n).split(' ')[0]); return LIB.T(n, c, i) };
-const { boot, playMode, rules, chk, sleep, J } = require('../r218/lib218');
+const { boot, playMode, rules, chk, sleep, J, L } = require('../r218/lib218');
 const ROAM = /อสูรเดินเตร่: (ตัวคิดใช้เวลาเกิน|อสูรไกลผู้เล่นตกค้างงานคิดหยาบ)/;
 // หาช่องที่ยืนได้ใกล้จุด (x0 y0) ที่ก้าวซ้ายขวาได้ แล้ววางตัวที่นั่น (วาร์ปไปช่องที่เดินไม่ได้ ตัวตรวจ w_pos ฟ้อง)
 const spot = (P, ex) => P.ev(`(()=>{const M=window.__MW,c=${ex},x0=c[0],y0=c[1],RL=M.G.filter(r=>r.id==='w_pos'),ok=()=>RL.every(r=>{try{return !!r.ok()}catch(e){return false}});/* B267-16: ถามเฉพาะกฎตำแหน่ง ไม่รันตัวกันทั้งชุดทุกช่องที่ลอง */for(let r=0;r<30;r++)for(let dx=-r;dx<=r;dx++)for(const dy of [-r,r]){const x=x0+dx,y=y0+dy;if(M.blk(x-1,y,x,y)||M.blk(x,y,x-1,y))continue;walk=false;posAllow();S.x=x;S.y=y;posNote();if(ok()){mode='play';mn=null;return [x,y]}}return null})()`);
@@ -23,6 +23,8 @@ const spot = (P, ex) => P.ev(`(()=>{const M=window.__MW,c=${ex},x0=c[0],y0=c[1],
   T('ก1 A ก้าวซ้ายขวาสลับเร็ว 8 ก้าวด้วยปุ่มจริง เครื่อง B เห็น A ขยับอย่างน้อย 6 ครั้ง (เดิมส่งทุก 0.5 วินาที เห็นราว 2 ถึง 3 ครั้ง ก้าวกลับไปมาหายไป เหมือนสโลว์โมชัน)', rx.length >= 6 && x1 === x0, { n: rx.length, x0, x1, sa, sb });
   T('ก2 ก้าวแรกถึงเครื่อง B ภายใน 0.45 วินาทีหลังกด', rx.length > 0 && rx[0] - t0 <= 450, { d: rx.length ? rx[0] - t0 : null });
   // ---------- ข รถเก๋งวิ่งใกล้ตัวมีเสียงต่อเนื่อง ----------
+  // รอบ 374 (B374-11): จำนวนรถขึ้นกับชั่วโมงในเกม ตีสี่ตีห้าทั้งเมืองมีรถ 3 ถึง 8 คัน ยืนรอ 60 วินาทีอาจไม่มีรถเก๋งผ่านพอ จึงถอยเวลาของทั้งสองเครื่องไปห้าโมงเย็นของเกมก่อนวัดเสมอ (ถอยหลังไม่เกิน 1 ชั่วโมงจริง กฎฐานข้อมูลรับได้)
+  for (const Q of [A, B]) { const p = await Q.ev('(()=>{const p=window.__MW.sys.time.parts();return p.h*60+p.mi+p.s/60})()'); let d = (+process.env.H263 || 17) * 60 + 5 - p; if (d > 0) d -= 1440; await L.clockOff(Q, Math.round(d * 60000 / 24)) } await sleep(1500);
   const road = await B.ev("(()=>{const W=window.__MW.sys.world;return [W.X0+300,W.Y0+W.RD.w0-2]})()"); const sr = await spot(B, J(road)); await sleep(4000);
   const smp = { n: 0, need: 0, miss: 0, eng: 0, k: {} };
   for (let i = 0; i < 240 && !(smp.need >= 6 && smp.eng >= 3); i++) { const o = await B.ev("(()=>{try{const T=window.__MW.sys.traffic,AU=window.__MW.sys.audio,L=T.near(S.x,S.y,40).filter(q=>q.snd==='car'&&!q.big&&q.v>=3&&q.d<=45),V=AU.veh(),ids=new Set(V.map(v=>v.id));return {L:L.length,hit:L.some(q=>ids.has(q.id)),full:V.filter(v=>v.k==='eng').length>=AU.eMax(),k:V.map(v=>v.k)}}catch(e){return {err:String(e).slice(0,80)}}})()"); if (o.err) { smp.err = o.err; break } smp.n++; o.k.forEach(k => { smp.k[k] = (smp.k[k] | 0) + 1; if (k === 'eng') smp.eng++ }); if (o.L) { smp.need++; if (!o.hit && !o.full) smp.miss++ } await sleep(250) }
