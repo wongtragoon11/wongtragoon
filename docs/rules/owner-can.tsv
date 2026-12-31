@@ -1,0 +1,48 @@
+# ผู้บงการติดตั้งเองได้ทุกอย่าง กฎเหล็กข้อ 54 (ผู้บงการสั่ง 1 ม.ค. 2570 01:46) ตัวล็อกคือ tools/ownercan.js ที่ tools/precheck.js เรียก
+# ขั้น 3 ทำเองได้ครบ  2 ได้บางส่วน  1 ยังไม่ได้  9 เครื่องยนต์ของเกม ไม่มีของให้ติดตั้ง   แถวใหม่ต้องเป็น 3 หรือ 9 เท่านั้น ขั้นห้ามถอย แถวห้ามหาย บอกตามจริงเสมอ
+# ไฟล์: g = src/game  c = src/modern/core  m = src/modern/systems  s = server/src   ทำเองตรงไหน: F6:ชนิด  F8:รหัสเมนู  แผง:รหัสปุ่ม ต้องมีจริง
+รหัส	ของอะไร	ไฟล์	ขั้น	ทำเองตรงไหน	สำเร็จรูปที่ยังติดตั้งเองไม่ได้	ยังขาดอะไรและครบเมื่อไร
+place	สถานที่ที่เดินเข้าได้	g/maker.js s/maker.js	3	F6:p	-	-
+npc	คน	m/citizenSystem.js	3	F6:n	-	-
+shop	ร้าน และร้านสำเร็จรูปของโลกปัจจุบัน 4 แบบ	g/maker-build.js s/maker-build.js m/shopSystem.js m/cafeSystem.js m/marketSystem.js	3	F6:s F6:b	-	-
+gate	ทางเชื่อมสองที่	-	3	F6:g	-	-
+map	แผนที่ใหม่ทั้งสองโลก	g/world-system.js m/worldSystem.js m/districtSystem.js	3	F6:z F6:m	-	-
+parts	ชุดประกอบ พื้น กำแพง ประตู น้ำ ต้นไม้ ที่นั่ง โต๊ะ เตียง ป้าย ตู้ขายของ	g/maker-parts.js s/maker-parts.js	3	F6:c	-	-
+say	ประกาศถึงผู้เล่น	s/inbox.js	3	F8:an71 แผง:say แผง:anns แผง:anndel	-	-
+panel	เปิดปิด ซ่อม อัปเดต สำรอง และดูสภาพเซิร์ฟเวอร์	g/server-panel.js s/owner.js s/watch.js s/link.js s/kept.js	3	แผง:see แผง:bad แผง:fix แผง:restart แผง:install แผง:undo แผง:backup แผง:plan	-	-
+gift	แจกหรือเสกของ เงิน และสัตว์อสูรที่เกมมีอยู่แล้ว	g/item-economy-system.js	3	F8:gift F8:self22	-	-
+admin	ดูแลผู้เล่น ตรวจ กู้เซฟ แบน และแต่งตั้งผู้ดูแล	g/security-guard.js	3	F8:players F8:sb69 F8:ban93 F8:adm144	-	-
+judge	เปิดหรือพักการตัดสินของเซิร์ฟเวอร์ทีละเรื่อง	s/judge.js s/stage.js s/tally.js s/fight.js s/hitin.js s/card.js s/mend.js s/settle.js s/dice.js s/mobpow.js s/bosshp.js s/bossjade.js s/walk.js s/obey.js s/names.js s/gear.js	3	แผง:jsee แผง:jset แผง:joff แผง:jon แผง:jback	-	-
+bld	อาคารและห้องข้างใน	-	2	F6:h F6:b	คอนโด สถานี และอาคารอื่นของโลกปัจจุบัน	วางได้เฉพาะอาคารโลกผู้ฝึกตน 6 แบบกับร้านโลกปัจจุบัน 4 แบบ ครบเมื่อ เพิ่มชุดอาคารของโลกปัจจุบันลงในชนิด b
+item	ไอเทม	m/goodsSystem.js	2	F6:i F6:s	-	สร้างไอเทมใหม่ได้เฉพาะโลกผู้ฝึกตน ครบเมื่อ มีชนิดไอเทมของโลกปัจจุบันที่ผูกกับความหิวและสุขภาพ
+road	ถนนและรถที่วิ่งเอง	g/maker-road.js s/maker-road.js m/citySystem.js m/trafficSystem.js	2	F6:r F6:l	รถที่วิ่งเองของย่านเดิม	รถที่วิ่งเองยังไม่ใช้ถนนที่สร้าง ครบเมื่อ รถจราจรไปได้ทุกเมือง (รอบ 368 กำลังทำ)
+gear	อาวุธและเกราะ	-	2	F6:s F8:gift	-	วางขายและแจกของเดิมได้ สร้างชิ้นใหม่ยังไม่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 9
+skill	วิชา	-	2	F8:gift	-	แจกวิชาเดิมได้ สร้างวิชาใหม่ยังไม่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 10
+mob	อสูรและบอส	-	2	F8:mon F8:boss F6:z	อสูรทุกชนิดที่เกมมี วางประจำที่ไม่ได้	เรียกมาชั่วคราวและยกมากับแผนที่ต้นแบบได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 7 และ 11
+pet	สัตว์อสูรเลี้ยง	-	2	F8:gift	-	แจกตัวเดิมได้ ครบเมื่อ มีอสูรชนิดใหม่ตาม docs/rules/maker-r4-choices.md ข้อ 11
+event	เทศกาลและกิจกรรม	g/festival-system.js	2	F8:ev68 F8:prm5	เทศกาลที่เกมมีแล้ว สั่งเปิดเองนอกวันไม่ได้	ตั้งเวลาดินแดนลับ สงครามสำนัก และกิจกรรมเติมได้ ครบเมื่อ มีปุ่มเปิดและสร้างเทศกาล
+jade	ร้านหยก	g/topup-system.js g/jade-shop.js g/jade-gear.js g/jade-bag.js g/drum-kit.js s/jade-gift.js	2	F8:prm3 F8:prm4	-	ตั้งราคาบนเซิร์ฟเวอร์ คืน และชดเชยได้ ครบเมื่อ มีชนิดของร้านหยกที่คัดผลจากของเดิม
+sect	สำนักและผู้ติดตาม	g/sect-npc-system.js	2	F8:self22	-	เสกของสำหรับตั้งสำนักแล้วไปวางได้ สำนักใหญ่แห่งใหม่ยังไม่ได้ ครบเมื่อ มีชนิดสำนักในเครื่องมือสร้าง
+sound	เสียงและดนตรี	g/audio-engine.js m/audioSystem.js	2	F6:n F6:p	-	เลือกเสียงที่มีอยู่ให้คนและสถานที่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 12 และผ่านเครื่องฟังตามกฎเหล็กข้อ 35
+car	รถ	m/carSystem.js m/bikeSystem.js m/tyreSystem.js	2	F6:b	-	วางร้านเช่ารถได้ รถรุ่นใหม่ยังไม่ได้ ครบเมื่อ มีชนิดรถที่คัดจากรุ่นเดิม
+clip	เพลงและคลิปในรถ	m/clipLibSystem.js m/radioSystem.js m/tiktokSystem.js s/clips.js s/clip-rules.js	2	แผง:clip แผง:clipmore	-	ดูคลังและสั่งหาเพิ่มได้ ครบเมื่อ มีปุ่มใส่หรือเอาเพลงออกทีละเพลง
+work	งานและอาชีพ	m/jobSystem.js m/careerSystem.js	3	F6:b	-	-
+farm	สวนผัก	m/farmSystem.js	3	F6:b	-	-
+herb	จุดเก็บสมุนไพร	g/maker-yield.js s/maker-yield.js	3	F6:e	-	-
+sit	ที่นั่งสมาธิ	g/maker-yield.js s/maker-yield.js	3	F6:q	-	-
+home	บ้านและห้องให้เช่า	m/homeSystem.js m/housingSystem.js	1	ยังไม่มี	บ้านและห้องคอนโดเดิม	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 5
+chest	หีบสมบัติ	-	1	ยังไม่มี	-	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 6
+quest	ภารกิจ	-	1	ยังไม่มี	-	ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 8
+rail	รถไฟ รถไฟฟ้า และเรือ	m/railSystem.js m/trainSystem.js m/isleSystem.js	1	ยังไม่มี	สถานีและท่าเรือเดิม	ครบเมื่อ มีชนิดสถานีและเส้นทางในเครื่องมือสร้าง
+phone	แอปในโทรศัพท์	m/phoneSystem.js	1	ยังไม่มี	-	ครบเมื่อ มีปุ่มเปิดปิดแอปและเพิ่มงานในแอป
+weather	ฝน ฟ้า และเวลา	m/weatherSystem.js m/timeWeatherSystem.js	1	ยังไม่มี	ฝนเบา ฝนแรง และฟ้าใส	ครบเมื่อ มีปุ่มสั่งฟ้าฝนที่เซิร์ฟเวอร์ ให้ทุกเครื่องตรงกัน
+price	ราคาของในร้านทั่วไป	m/economySystem.js	1	ยังไม่มี	-	ตั้งเองได้เฉพาะไอเทมที่สร้างเองกับร้านหยก ครบเมื่อ มีปุ่มตั้งราคาที่เซิร์ฟเวอร์พร้อมกติกาของสมุดเงิน
+news	ข่าว F5 และคู่มือ	g/ui-manager.js	1	ยังไม่มี	-	ครบเมื่อ มีชนิดข่าวและคู่มือในเครื่องมือสร้าง
+askbot	ผู้ตรวจระบบที่ตอบคำถามในแชท	g/inspector.js	1	ยังไม่มี	ตัวตอบคำถามที่ปิดอยู่	ปิดเปิดได้เฉพาะในโค้ด ครบเมื่อ มีสวิตช์ในแผงจัดการเซิร์ฟเวอร์
+crowd	บอททดสอบภาระ	s/crowd.js	1	ยังไม่มี	-	สั่งได้เฉพาะผู้ช่วย ครบเมื่อ มีปุ่มปล่อยและเอาออกในแผงจัดการเซิร์ฟเวอร์
+e_core	แกนเกม การเข้าเกม และตัวซ่อม	g/game-core.js g/game-data.js g/boot-slice.js g/system-keeper.js g/thai-server.js g/entry-watch.js g/sound-late.js g/modern-world.js c/engine.js c/stateManager.js m/databaseSystem.js	9	-	-	เป็นเครื่องยนต์ที่ทุกระบบใช้ ตัวข้อมูลในตารางของเกมนับอยู่ในแถวของมันแล้ว
+e_fight	สูตรพลังและการต่อสู้	g/combat-system.js g/fight-sound.js g/server-dice.js s/power.js	9	-	-	เป็นสูตรกลางตามกฎเหล็กข้อ 36 เปิดหรือพักผู้ตัดสินได้ที่แถว judge
+e_book	สมุดเงิน ของ และขั้นพลัง	g/money-ledger.js g/item-ledger.js g/realm-ledger.js s/money.js s/money-ck.js s/money-sum.js s/items.js s/realm.js s/jade-book.js s/power-book.js s/proof.js s/truth.js s/side.js s/side-box.js s/guards.js	9	-	-	เป็นสมุดหลักฐานกันโกง แก้ด้วยมือไม่ได้โดยตั้งใจ ถอนคืนทำที่แถว judge
+e_srv	ฐานข้อมูลและการเชื่อมต่อ	s/server.js s/core.js s/store.js s/store-ck.js s/rules.js s/auth.js s/carry.js s/heal.js s/migrate.js s/merge-trial.js s/drop-notices.js	9	-	-	เป็นเครื่องยนต์ของเซิร์ฟเวอร์ ปุ่มดูและซ่อมอยู่ที่แถว panel
+e_life	ร่างกาย ท่าทาง และการใช้ชีวิต	m/characterSystem.js m/lifeSystem.js m/bodySystem.js m/interactionSystem.js	9	-	-	เป็นการกระทำของตัวละคร ของกินของใช้นับอยู่ที่แถว item
+e_friend	ระบบเพื่อน	g/friend-system.js s/friends.js	9	-	-	เป็นเรื่องระหว่างผู้เล่นด้วยกัน ไม่มีของให้วางหรือติดตั้ง

@@ -125,9 +125,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const leaveQ=c=>{const i=B.q.indexOf(c);if(i>=0)B.q.splice(i,1)};
  const barTick=now=>{if(!B.on)return;if(!inCafe())return shiftEnd('คุณเดินออกจากร้าน');if(now-B.last>IDLE)return shiftEnd('คุณไม่ได้ทำงานต่อนานเกิน 5 นาที ผู้จัดการร้านให้เลิกกะ');
    if(B.lock&&now>=B.lock){B.lock=0;B.lockN=''}
-   if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.5)}catch(e){}
+   if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const C9=CA(),o9=cfP(C9.door[0]+1,C9.door[1]);fxAt('mwcfbell',o9[0],o9[1],30,.5)}catch(e){}
      if(!(cfMenu()&&mn.mw==='cfstep'))tell('ลูกค้าเข้าร้าน รอสั่ง '+nW()+' คน');MW.vo('cq',c)}}
-   for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.45)}catch(e){}
+   for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const C9=CA(),o9=cfP(C9.door[0]+1,C9.door[1]);fxAt('mwcfbell',o9[0],o9[1],30,.45)}catch(e){}
      if(B.miss>=SMISS)return shiftEnd(c.w[0]+'รอนานเกินไป พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ');tell(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง');continue}
     if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง');MW.vo('cwt',c)}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
