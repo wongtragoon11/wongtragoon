@@ -1,7 +1,25 @@
 {
  "r": "368",
- "doing": "คนถูกเตะลงจากรถเพราะข้อความยืนในจุดที่ยืนไม่ได้ / รถจราจรและงานส่งของไปได้ทุกเมือง / เสียงประตูรถฝาท้าย คนประจำจุดรับส่ง",
+ "doing": "คนถูกเตะลงจากรถเพราะข้อความยืนในจุดที่ยืนไม่ได้ / รถจราจรและงานส่งของไปได้ทุกเมือง / เสียงประตูรถฝาท้าย คนประจำจุดรับส่ง แตะ districtSystem trafficSystem phoneSystem carSystem audioSystem",
  "state": "on",
- "files": [],
- "t": 1798742123532
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "src/game/maker-road.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/guards.js",
+  "tools/precheck.js",
+  "tools/rules.js",
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r288/t_guards288.js",
+  "tools/tests-r209/r289/t_lock289.js",
+  "tools/tests-r209/r297/t_book297.js",
+  "tools/tests-r209/r321/t_ways321.js",
+  "tools/tests-r209/r356/t_road356.js"
+ ],
+ "t": 1798742131093,
+ "branch": "round368",
+ "sha": "20cf36df5bd3"
 }
