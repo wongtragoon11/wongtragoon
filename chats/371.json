@@ -3,25 +3,25 @@
  "doing": "ตรวจทุกแผนที่ด้วยบอทหลายคนมีหู (tools/scout.js ใหม่) แก้ตัวหาเส้นทางเขตใหม่มองไม่เห็นของที่สร้างเพิ่ม B371-01 (districtSystem.js bfs path, game-data.js mkLive) เตียงพูดว่าม้านั่ง B371-02 (lifeSystem bodySystem maker-parts)",
  "state": "on",
  "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
   "src/game/game-data.js",
   "src/game/maker-parts.js",
+  "src/game/sect-npc-system.js",
+  "src/game/update-why.txt",
   "src/modern/systems/bodySystem.js",
   "src/modern/systems/districtSystem.js",
   "src/modern/systems/lifeSystem.js",
+  "tools/precheck.js",
   "tools/scout.js",
   "tools/towns/audit.js",
   "tools/towns/steps/dump.js",
   "tools/towns/steps/reach.js",
   "tools/towns/steps/tour.js",
   "tools/towns/steps/walk.js",
-  "tools/towns/steps/zones.js",
-  "CLAUDE.md",
-  "FILE_MAP.md",
-  "src/game/sect-npc-system.js",
-  "src/game/update-why.txt",
-  "tools/precheck.js"
+  "tools/towns/steps/zones.js"
  ],
- "t": 1798746106156,
+ "t": 1798747409944,
  "branch": "round371",
- "sha": "4e4bc5b1621f"
+ "sha": "25ee6ed7aa8b"
 }
