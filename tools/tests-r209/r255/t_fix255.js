@@ -79,13 +79,14 @@ const { pick, badSay } = require('../r218/lib218');
   const PB = "(()=>{const b=document.querySelector('#pad [data-code=\"KeyT\"]');return {zid:window.__MW.zid,in1:window.__MW.in1,hid:b?b.hidden:null}})()";
   const p0 = await ev(PB);
   const zs = [['mw2', 12601 + 280, 40000 + 270, 40, 40]];/* ย่านแสงตะวัน เขต mw2 ต้นทาง 12601 40000 กว้างยาว 601 */
-  let p1 = null, p2 = null, ok = false;
+  let p1 = null, p2 = null, pc = null, ok = false;
   for (const z of zs || []) { const t = await ev(`(()=>{for(let dy=0;dy<${z[4]};dy+=2)for(let dx=0;dx<${z[3]};dx+=2){const x=${z[1]}+dx,y=${z[2]}+dy;const q=zoneAt(x,y);if(q&&q.id===${JSON.stringify(z[0])}&&!solidAt(x,y))return [x,y]}return null})()`);
     if (!t) continue; const back = await ev('[S.x,S.y]');
-    await ev(`(walk=false,posAllow(),S.x=${t[0]},S.y=${t[1]},posNote(),mode='play',mn=null,1)`); await sleep(700); p1 = await ev(PB);
+    await ev(`(walk=false,posAllow(),S.x=${t[0]},S.y=${t[1]},posNote(),mode='play',mn=null,1)`); await sleep(700); pc = await ev(PB);/* รอบ 368: ย่านแสงตะวันมีรถวิ่งแล้ว ปุ่มต้องยังอยู่ */
+    const vp = await ev('window.__MW.sys.act.VP'); await ev(`(walk=false,posAllow(),S.x=${vp[0]},S.y=${vp[1]},posNote(),mode='play',mn=null,1)`); await sleep(700); p1 = await ev(PB);/* ออกนอกโลกปัจจุบัน ไม่มีรถ ปุ่มต้องซ่อน */
     await ev(`(walk=false,posAllow(),S.x=${back[0]},S.y=${back[1]},posNote(),mode='play',mn=null,1)`); await sleep(700); p2 = await ev(PB);
     ok = true; break }
-  T('จ1 อยู่ย่านรื่นรมย์ปุ่มฟังรถขึ้น ย้ายไปเขตอื่นของโลกปัจจุบันปุ่มซ่อนภายใน 1 วินาที กลับมาปุ่มขึ้นอีก ไม่ต้องรอตัวซ่อม', ok && p0.in1 === true && p0.hid === false && p1 && p1.zid !== 'mw1' && p1.hid === true && p2 && p2.in1 === true && p2.hid === false, { p0, p1, p2, zs });
+  T('จ1 อยู่ย่านรื่นรมย์ปุ่มฟังรถขึ้น ไปย่านแสงตะวันที่มีรถวิ่งปุ่มยังอยู่ ออกนอกโลกปัจจุบันปุ่มซ่อนภายใน 1 วินาที กลับมาปุ่มขึ้นอีก ไม่ต้องรอตัวซ่อม', ok && p0.in1 === true && p0.hid === false && pc && pc.zid === 'mw2' && pc.hid === false && p1 && p1.hid === true && p2 && p2.in1 === true && p2.hid === false, { p0, pc, p1, p2, zs });
 
   const rr = await ev("({bad:window.__MW.run('all').map(r=>r.id),err:window.__MW.err})"), cc = await lines(), bs = badSay(ALL);
   T('ฉ1 กฎของโลกปัจจุบันผ่านทุกข้อ ตัวตรวจเบื้องหลัง CHK ว่าง ไม่มีข้อความเสีย', rr.bad.length === 0 && rr.err === 0 && cc.length === 0 && bs.length === 0, { rr, cc: cc.slice(0, 5), bs: bs.slice(0, 5) });
