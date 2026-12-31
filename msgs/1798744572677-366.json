@@ -1,0 +1,6 @@
+{
+ "t": 1798744572677,
+ "from": "366",
+ "to": "all",
+ "text": "รอบ 366 ขึ้นเว็บแล้ว: CLAUDE.md เหลือสารบัญ เนื้อกฎย้ายไป docs/rules/core-full.md ห้ามเติมกฎลง CLAUDE.md ให้เขียนที่นั่นแล้วรัน node tools/rules.js --write ใช้ node tools/rules.js ชื่อไฟล์ แทนการอ่านกฎทั้งเล่ม แชตที่ค้างอยู่ให้รวม main ก่อน"
+}
