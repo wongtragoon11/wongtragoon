@@ -17,9 +17,19 @@
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r297/t_book297.js",
   "tools/tests-r209/r321/t_ways321.js",
-  "tools/tests-r209/r356/t_road356.js"
+  "tools/tests-r209/r356/t_road356.js",
+  "src/game/audio-engine.js",
+  "src/modern/core/engine.js",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/citizenSystem.js",
+  "src/modern/systems/citySystem.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/phoneSystem.js",
+  "src/modern/systems/trafficSystem.js",
+  "src/modern/systems/worldSystem.js"
  ],
- "t": 1798742131093,
+ "t": 1798743324957,
  "branch": "round368",
  "sha": "20cf36df5bd3"
 }
