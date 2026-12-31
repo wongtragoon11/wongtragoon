@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เมืองใหม่ริมบึงและทางหลวงริมบึง ไปทางถนนได้เลย ไม่ต้องกดเข้า">
-<meta name="ipo-build" content="1798740882522">
+<meta name="ipo-build" content="1798746126167">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -23332,7 +23332,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   ify:{t:'int',min:0,max:1e9,d:()=>0,n:'เที่ยวเรือข้ามฟาก'},ifsp:{t:'int',min:0,max:1e12,d:()=>0,n:'ค่าเรือข้ามฟากรวม (บาท)'},itk:{t:'int',min:0,max:1e9,d:()=>0,n:'ชั่วโมงที่เหมารถตุ๊กตุ๊ก'},ikx:{t:'int',min:0,max:1e13,d:()=>0,n:'เวลาหมดเหมารถตุ๊กตุ๊ก (เวลาเซิร์ฟเวอร์ มิลลิวินาที)'}};
  /* รอบ 257: สวนผักชุมชนบนเกาะเมืองอยุธยา (systems/farmSystem.js) แปลงละ 3 ช่อง ค่าเริ่มต้น 0 คือแปลงว่าง เซฟเก่าใช้ได้
     รอบ 259: สวนผักชุมชนครบ 4 ย่าน แห่งละ 10 แปลง ช่อง 0 ถึง 9 เกาะเมือง (เลขเดิมของรอบ 257) 10 ถึง 19 รื่นรมย์ 20 ถึง 29 แสงตะวัน 30 ถึง 39 สถานีรถไฟอยุธยา */
- for(let k=0;k<40;k++){[['fp',4095,'ชนิดผัก ปุ๋ย และครั้งที่รดน้ำ (รวมในตัวเลขเดียว)'],['ft',1e13,'เวลาหยอดเมล็ด (เวลาเซิร์ฟเวอร์ มิลลิวินาที)'],['fw',1e13,'เวลารดน้ำครั้งล่าสุดที่นับ (เวลาเซิร์ฟเวอร์ มิลลิวินาที)']].forEach(q=>{const id=q[0]+k;if(SCH[id])throw new Error('ช่องเซฟซ้ำ '+id);SCH[id]={t:'int',min:0,max:q[1],d:()=>0,n:'แปลงผักที่ '+(k+1)+' '+q[2]}})}
+ /* รอบ 373: ช่อง 40 ถึง 79 สวนผักที่สร้างเพิ่มไม่เกิน 4 แห่ง (ช่องละแห่งที่เซิร์ฟเวอร์จองให้) */
+ for(let k=0;k<80;k++){[['fp',4095,'ชนิดผัก ปุ๋ย และครั้งที่รดน้ำ (รวมในตัวเลขเดียว)'],['ft',1e13,'เวลาหยอดเมล็ด (เวลาเซิร์ฟเวอร์ มิลลิวินาที)'],['fw',1e13,'เวลารดน้ำครั้งล่าสุดที่นับ (เวลาเซิร์ฟเวอร์ มิลลิวินาที)']].forEach(q=>{const id=q[0]+k;if(SCH[id])throw new Error('ช่องเซฟซ้ำ '+id);SCH[id]={t:'int',min:0,max:q[1],d:()=>0,n:'แปลงผักที่ '+(k+1)+' '+q[2]}})}
  [['fcn',2,'น้ำในบัวรดน้ำ (รดได้อีกกี่แปลง)'],['fod',99991231,'วันของใบสั่งซื้อผักประจำวัน (ปี เดือน วัน ของนาฬิกาโลกปัจจุบัน)'],['fom',7,'ใบสั่งซื้อผักที่ส่งแล้วในวันนั้น (บิต 3 ใบ)'],['fhv',1e9,'เก็บผลผลิตในสวนผัก (ครั้ง)'],['fkg',1e9,'ผักที่เก็บได้รวม (กิโลกรัม)'],['fen',1e12,'เงินที่ได้จากขายผักรวม (บาท)']].forEach(q=>{if(SCH[q[0]])throw new Error('ช่องเซฟซ้ำ '+q[0]);SCH[q[0]]={t:'int',min:0,max:q[1],d:()=>0,n:q[2]}});
  const KS=Object.keys(SCH);
  const okv=(k,v)=>{const s=SCH[k];if(!s)return false;if(s.t==='bag')return bagOk(v);if(typeof v!=='number'||!Number.isFinite(v))return false;
@@ -23602,6 +23603,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     ฟังก์ชันต้นฉบับ mapPlaces และ A.map ของเกมถาม MW.mapOk และ MW.mapName (แก้ที่ต้นฉบับใน build218.py ไม่ห่อทับ) */
  const sideL=(x,y)=>{const q=lq(x,y),l=q[0],t=q[1];if(inR(l,t,STO.b))return 's';if(inR(l,t,CAF.b))return 'f';if(inR(l,t,CONDO.b)){const z=czAt(l,t);return z?z.s:'c'}return ''};
  /* รอบ 362: สถานที่ข้างนอกของเขตที่ไม่ได้อยู่ตอนนี้ (เลือกที่หมายก่อนขับข้ามแผนที่) ในอาคารไม่เอา ลานตลาดกับลานเช่ารถเอาแค่ทางเข้า (กฎเหล็กข้อ 51) โต๊ะ ม้านั่ง ต้นไม้ในชุดประกอบไม่เอา */
+ /* รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07 งานในร้านทำได้ทุกสาขา): จุดชนิด t ที่ผู้เล่นต้องไป หลังเดียวกับที่ยืนอยู่ก่อน แล้วค่อยหลังที่ใกล้สุดของเขต ไม่มีเลยได้ของย่านรื่นรมย์ / st = เอาเฉพาะหลังที่ยืนอยู่ ไม่มีคืนว่าง (กฎเหล็กข้อ 51) */
+ const jpt=(t,st)=>{try{if(MW.inMw){const a=sideL(S.x,S.y),k=bKey(S.x,S.y);let o=null,m=1e9;for(const w of W){if(!w||w.npc!==t||w.z!==MW.zid)continue;const q=sideL(w.x,w.y)===a&&bKey(w.x,w.y)===k;if(st&&!q)continue;const d=Math.hypot(w.x-S.x,w.y-S.y)+(q?0:1e5);if(d<m){m=d;o=w}}if(o||st)return o}}catch(e){}return st?null:PT.find(p=>p.npc===t)||null};
  const outs=id=>{const D9=MW.sys.dist,s=new Set();return W.filter(w=>{if(!w||w.z!==id||!w.n||w.lm||w.crv||w.fo||w.fk&&!w.npc||w.mk&&w.mk[2]==='c'||!(w.npc||w.mw||w.go||w.mk)||!Number.isFinite(w.x)||!Number.isFinite(w.y)||sideL(w.x,w.y))return false;if(D9&&D9.lotK&&!/ทางเข้า/.test(w.n)&&D9.lotK(w.x,w.y))return false;const k=w.n+w.x+','+w.y;return !s.has(k)&&!!s.add(k)})};
  const mapOk=(w,tab)=>{try{if(!w||!Number.isFinite(w.x)||!Number.isFinite(w.y))return false;if(!MW.inMw)return !w.ci;{const a=sideL(S.x,S.y);if(sideL(w.x,w.y)!==a||SHPS[a]&&bKey(w.x,w.y)!==bKey(S.x,S.y))return false}/* แผงตลาดนัดและจุดในลานเช่ารถ เห็นเฉพาะของลานที่ใกล้สุด ลานอื่นเห็นแค่ทางเข้า */{const D9=MW.sys.dist;if(D9&&D9.DYN&&D9.DYN.size){const q=D9.lotK(w.x,w.y);if(q&&!/ทางเข้า/.test(w.n)&&D9.lotN(q.k,S.x,S.y)!==q.id)return false}}if(!loc(S.x,S.y)){const D9=MW.sys.dist;if(D9&&D9.mapOk)return D9.mapOk(w,tab==='tab')}/* รอบ 240: ผู้เล่นอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (บนชั้นสถานีรถไฟฟ้า เจอเฉพาะของสถานีและชั้นที่ยืนอยู่) tab = ถามจากปุ่ม Tab */return true}catch(e){return !(w&&w.ci)}};
  const mapName=()=>{try{if(!MW.inMw)return '';const s=sideL(S.x,S.y);if(s==='s')return 'ใน'+bn(S.x,S.y).s;if(s==='f')return 'ใน'+bn(S.x,S.y).f;/* รอบ 244: ชื่อสาขา */if(s){const HM=MW.sys.home,n=HM&&HM.spName?String(HM.spName()||''):'';return (n?n+' ':'ใน')+CONDO.n}return ''}catch(e){return ''}};
@@ -23813,7 +23816,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(best<0){const r=bfs(si,c=>!!WK[G[c]]&&c!==si);best=r.hit}if(best<0)return false;posAllow();S.x=X0+best%N;S.y=Y0+Math.floor(best/N);posNote();walk=false;try{say('คุณติดสิ่งกีดขวาง ย้ายออกมาให้แล้ว')}catch(e){}return true};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
- MW.reg('world',{outs,FLAY,FARM1,lq,bo,bn,bp,wtSet,gsum:()=>fnv(G),MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
+ MW.reg('world',{jpt,outs,FLAY,FARM1,lq,bo,bn,bp,wtSet,gsum:()=>fnv(G),MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
   blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;PV9.__MWTAB=tab},tab,tabList,TB,
@@ -25731,7 +25734,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    MW.tell(ok?'ส่งแล้ว ได้ '+tot+' บาท'+(tip?' รวมทิป '+tip+' บาท':'')+(late?' ส่งช้า':''):'ส่งแล้ว แต่บันทึกค่าส่งไม่สำเร็จ');return ok}catch(e){J.err++;MW.er('job','ส่งของ',e);return false}};
  const delCancel=why=>{if(J.k!=='del')return;delClear();J.canc++;J.nextOrd=Date.now()+delGap();if(why)MW.tell(why)};
  /* ---------- 2) งานแคชเชียร์ ---------- */
- const atStaff=()=>{try{const W0=Wd();return !!W0&&MW.in1&&W0.inR(S.x-W0.X0,S.y-W0.Y0,W0.STO.staff)}catch(e){return false}};
+ const atStaff=()=>{try{const W0=Wd(),q=W0&&MW.inMw?W0.lq(S.x,S.y):null;return !!q&&W0.inR(q[0],q[1],W0.STO.staff)}catch(e){return false}};/* รอบ 373: หลังเคาน์เตอร์ของทุกสาขา (ระบบแผนที่ lq) */
  const cGap=()=>{const t=tod();return t==='peak'?rnd(6000,14000):t==='day'?rnd(10000,24000):rnd(25000,50000)};
  const cashStart=()=>{try{if(J.k==='cash')return cashScan();if(J.k||crOn()){MW.tell('มีงานค้างอยู่ กด G ดูงาน');return false}if(!atStaff()){MW.tell('ต้องยืนหลังเคาน์เตอร์ก่อน');return false}
    const why=canWork();if(why){MW.tell(why);return false}const now=Date.now();J.k='cash';J.cash={t0:now,served:0,miss:0,cust:null,next:now+rnd(3000,7000),pm:0,got:0,pt:0};J.n++;
@@ -25745,7 +25748,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* จ่ายค่าจ้างเป็นงวด: s = สถานะกะ (t0 เวลาเริ่ม pm นาทีที่จ่ายแล้ว got เงินที่ได้แล้ว pt เวลาที่ลองจ่ายล่าสุด) CH = [นาทีต่องวด บาทต่องวด] upto = เวลาสิ้นสุดที่นับได้ */
  const chunkPay=(s,CH,upto,now)=>{const min=Math.floor((upto-s.t0)/60000);if(min-s.pm<CH[0]||now-s.pt<5000)return 0;s.pt=now;if(!payOut(CH[1],null,0,'mchk,'+CH[0]+','+CH[1]))return 0;s.pm+=CH[0];s.got+=CH[1];MW.tell('ครบ '+CH[0]+' นาที ได้ '+CH[1]+' บาท');return CH[1]};
  const cashTick=now=>{const c=J.cash;if(!c)return;if(!atStaff())return cashEnd('ออกจากหลังเคาน์เตอร์');const u=c.cust;
-  if(!u){if(now>=c.next){const n=1+Math.floor(Math.random()*4);c.cust={n,left:n,t:now,due:now+CWAIT};try{const A9=AUS(),W0=Wd();if(A9){A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55);for(let i=0;i<n;i++)A9.fx('mwput',1.4+i*.35,.6)}}catch(e){}
+  if(!u){if(now>=c.next){const n=1+Math.floor(Math.random()*4);c.cust={n,left:n,t:now,due:now+CWAIT};try{const A9=AUS(),W0=Wd();if(A9){const o9=W0.bp(S.x,S.y,'s',350,314);A9.fxAt('mwsdoor',o9[0],o9[1],40,.55);for(let i=0;i<n;i++)A9.fx('mwput',1.4+i*.35,.6)}}catch(e){}
     MW.tell('ลูกค้ามา '+n+' ชิ้น');MW.vo('jc')}return}
   if(now>u.due){c.cust=null;c.miss++;c.next=now+cGap();if(c.miss>=CMISS)return cashEnd('ลูกค้าเดินออก '+CMISS+' คนแล้ว ผู้จัดการให้พักกะ');MW.tell('ลูกค้ารอนานเกินไป เดินออกไปแล้ว')}};
  /* ---------- 3) งานเก็บขยะในสวน ---------- */
@@ -25777,7 +25780,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'ส่งอาหาร งานละ '+DBASE+' บาทขึ้นไป รับในโทรศัพท์',
   'แคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท ที่ร้านสะดวกซื้อ',
   'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน'];
- const to9=t=>{const C=crS(),W0=Wd(),p=W0&&W0.PT.find(q=>q.npc===t);return !!(C&&C.goTo&&p&&C.goTo(p))};/* รอบ 266: พาเดินไปจุดรับงาน */
+ const to9=t=>{const C=crS(),W0=Wd(),p=W0&&W0.jpt(t);return !!(C&&C.goTo&&p&&C.goTo(p))};/* รอบ 266: พาเดินไปจุดรับงาน */
  const jobMenu=()=>{try{{const D9=MW.sys.dist;if(D9&&D9.fkOn&&D9.fkOn())return D9.fkM()}/* รอบ 249: ทำกะขับรถยกในโกดังสินค้าอยู่ เมนูงานเป็นของโกดัง */if(cfOn())return MW.sys.cafe.jobMenu();/* รอบ 221: ทำกะบาริสต้าอยู่ เมนูงานเป็นของร้านกาแฟ */if(crOn())return crS().menu();/* รอบ 218: กำลังทำอาชีพของระบบอาชีพ เมนูงานเป็นของระบบนั้น */const now=Date.now();let it;
    if(J.k==='del'&&J.del){const d=J.del;it=[{t:'ส่ง'+d.lab+' ซอย '+d.soi+' '+dirTxt(d.w.x,d.w.y)+(now>d.due?' เลยเวลาแล้ว':' เหลือ '+mmss(d.due-now)),a:'st'},{t:'เดินอัตโนมัติไปจุดส่งของ',a:'go',cx:'mwdel'},{t:'ยกเลิกงาน ไม่ได้ค่าส่ง',a:'cancel'}]}
    else if(J.k==='cash'&&J.cash){const c=J.cash;it=[{t:'กะแคชเชียร์ '+c.served+' คน ได้ '+c.got+' บาท '+(c.cust?'มีลูกค้ารอ เหลือ '+c.cust.left+' ชิ้น':'ยังไม่มีลูกค้า'),a:'st'},{t:'เลิกกะ',a:'end'}]}
@@ -25789,7 +25792,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     mode='play';mn=null;if(x.a==='go'&&J.del){goal=J.del.w;walk=true;MW.tell('เดินไป'+J.del.w.n)}
     else if(x.a==='cancel')delCancel('ยกเลิกงานแล้ว ไม่ได้ค่าส่ง');else if(x.a==='bkret'){const BK=MW.sys.bike;if(BK&&BK.B&&BK.B.has){BK.B.quit=1;BK.ret('คืนรถให้บริษัทแล้ว')}else MW.tell('ไม่มีรถของบริษัทแล้ว')}else if(x.a==='end'){if(J.k==='cash')cashEnd('');else if(J.k==='park')parkEnd('')}}})}catch(e){J.err++;MW.er('job','เมนูงาน',e)}};
  function boardM(){try{const P9=MW.sys.phone,o9=P9&&P9.accOrd?P9.accOrd():null;/* รอบ 219: ออเดอร์ที่กดรับไว้ในแอปไรเดอร์ */
-   menu('ป้ายรับสมัครงาน',[o9?{t:'รับถุงของออเดอร์ ส่ง'+o9.lab+' ซอย '+o9.soi+' ได้ '+o9.pay+' บาท',a:'del'}:{t:'ส่งอาหาร งานละ '+DBASE+' บาทขึ้นไป รับในโทรศัพท์',a:'app'},{t:'แคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท ที่หลังเคาน์เตอร์',a:'gp',p:'mwstaff'},{t:'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน',a:'gp',p:'mwpark'},{t:'งานอื่นในร้าน',a:'cr'},{t:'ที่มาของค่าจ้าง',a:'wage'},{t:'ปิดเมนู',a:'x'}],
+   menu('ป้ายรับสมัครงาน',(MW.in1?[o9?{t:'รับถุงของออเดอร์ ส่ง'+o9.lab+' ซอย '+o9.soi+' ได้ '+o9.pay+' บาท',a:'del'}:{t:'ส่งอาหาร งานละ '+DBASE+' บาทขึ้นไป รับในโทรศัพท์',a:'app'}]:[]).concat([{t:'แคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท ที่หลังเคาน์เตอร์',a:'gp',p:'mwstaff'}],MW.in1?[{t:'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน',a:'gp',p:'mwpark'}]:[],[{t:'งานอื่นในร้าน',a:'cr'},{t:'ที่มาของค่าจ้าง',a:'wage'},{t:'ปิดเมนู',a:'x'}]),
    {mw:'board',ent:x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);if(x.a==='app')return MW.tell(APPT,1);if(x.a==='wage')return MW.read('ที่มาของค่าจ้าง',WAGE,'jobread',boardM);if(x.a==='gp'){mode='play';mn=null;return to9(x.p)}if(x.a==='cr'){const C=crS();if(C&&C.board)return C.board('store');return MW.tell(x.t,1)}mode='play';mn=null;if(x.a==='del'){const P8=MW.sys.phone,o=P8&&P8.accOrd?P8.accOrd():null;if(delStart(o)&&P8&&P8.picked)P8.picked()}else MW.tell('ปิดเมนู')}})}catch(e){J.err++;MW.er('job','ป้ายรับสมัครงาน',e)}}
  function staffM(){cashStart()}
  const HOWL=['ฟังเสียงกระดาษและถุงขยับตามลม แล้วเดินเข้าไปหา','เกมบอกเมื่ออยู่ใกล้ไม่เกิน 4 ก้าว','ชิดแล้วกด Enter เก็บ','กด G ฟังทิศของขยะที่ใกล้ที่สุด','ออกจากสวนหรือกด G เพื่อเลิกงาน'];
@@ -25799,6 +25802,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  function litM(w){parkPick(w)}
  const HND={mwjob:boardM,mwstaff:staffM,mwpark:parkM,mwdel:delM,mwlit:litM};
  const DO={mwjob:'ดูงานและรับถุงของออเดอร์',mwstaff:'เริ่มกะแคชเชียร์ หรือสแกนสินค้าให้ลูกค้า',mwpark:'รับงานเก็บขยะในสวน',mwdel:'ส่งของให้ลูกค้า',mwlit:'เก็บขยะ'};
+ /* รอบ 373: งานส่งของและเก็บขยะอยู่ในย่านรื่นรมย์ แคชเชียร์ทำได้ทุกสาขา */const here9=()=>MW.in1||(MW.inMw&&J.k==='cash'&&!J.lit.length);
  const put=()=>MW.npcPut(HND,DO);
  const stopAll=()=>{if(J.del||J.k==='del'){delClear()}if(J.cash){J.cash=null}if(J.park||J.lit.length){J.park=null;litClear()}J.k=''};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
@@ -25811,13 +25815,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const ok1=()=>{const n=(J.del?1:0)+(J.cash?1:0)+(J.park?1:0);return n<=1&&(J.k===''?n===0:(J.k==='del'?!!J.del:J.k==='cash'?!!J.cash:J.k==='park'?!!J.park:false))};
  MW.reg('job',{J,DBASE,DKM,DTIP,CPAY,PWAGE,CMISS,CWAIT,LMAX,WAGE,ORD,APPT,active,canWork,payOut,delPay,delPick,delOrder,ordOk,delGap,delStart,delDone,delCancel,delClear,cashStart,cashScan,cashEnd,cashTick,chunkPay,PCH,crOn,cashNow,dirTxt,parkUpto,atStaff,inPark,litSpawn,litClear,litNear,litTxt,parkStart,parkPick,parkEnd,parkTick,jobMenu,stopAll,selfT,ALLT,HND,DO,put,ok1,
   init:()=>{put()},
-  tick:now=>{if(!MW.in1){if(J.k||J.lit.length)stopAll();return}try{if(J.del&&now>J.del.due+DLATE)delCancel('ส่งช้าเกินไป ออเดอร์ถูกยกเลิก ไม่ได้ค่าส่ง');cashTick(now);parkTick(now)}catch(e){J.err++;MW.er('job','ลูปงาน',e)}},
+  tick:now=>{if(!here9()){if(J.k||J.lit.length)stopAll();return}try{if(J.del&&now>J.del.due+DLATE)delCancel('ส่งช้าเกินไป ออเดอร์ถูกยกเลิก ไม่ได้ค่าส่ง');cashTick(now);parkTick(now)}catch(e){J.err++;MW.er('job','ลูปงาน',e)}},
   leave:()=>{stopAll()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน งานในเมือง: '+w));ALLT().forEach(t=>{if(MW.txtBad(t)||BAD.test(t))is.push('โลกปัจจุบัน งานในเมือง: ข้อความเสีย '+String(t).slice(0,40))})}catch(e){is.push('โลกปัจจุบัน งานในเมือง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'job'},o||{}));
  R('j_npc','ป้ายรับสมัครงาน ที่ยืนแคชเชียร์ ป้ายเก็บขยะ จุดส่งของ และขยะ กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('j_one','ทำงานได้ทีละงาน สถานะงานตรงกับงานที่ทำอยู่',ok1,()=>{stopAll()},{g:1500});
- R('j_out','ไม่มีงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||(!J.k&&!J.lit.length),()=>{stopAll()},{g:1500});
+ R('j_out','ไม่มีงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>here9()||(!J.k&&!J.lit.length),()=>{stopAll()},{g:1500});
  R('j_del','จุดส่งของอยู่ในโลกเฉพาะตอนมีงานส่งของ มีได้จุดเดียว อยู่บนช่องที่เดินได้',()=>{const L=W.filter(w=>w&&w.npc==='mwdel');if(!J.del)return L.length===0;const W0=Wd();return L.length===1&&L[0]===J.del.w&&!!W0&&!!W0.WK[W0.tileAt(L[0].x,L[0].y)]},()=>{if(!J.del)W.filter(w=>w&&w.npc==='mwdel').forEach(wRm);else{delClear()}},{g:1500});
  R('j_lit','ขยะอยู่ในสวนเฉพาะตอนทำงานเก็บขยะ ไม่เกิน '+LMAX+' ชิ้น อยู่บนช่องที่เดินได้ในสวน',()=>{const L=W.filter(w=>w&&w.npc==='mwlit');if(!J.park)return L.length===0&&J.lit.length===0;const W0=Wd();return L.length===J.lit.length&&L.length<=LMAX&&L.every(w=>J.lit.indexOf(w)>=0&&inPark(w.x,w.y)&&!!W0.WK[W0.tileAt(w.x,w.y)])},()=>{if(!J.park)litClear();else{litClear()}},{g:1500});
  R('j_self','ข้อทดสอบตัวเองของค่าจ้าง',()=>selfT().length===0,null,{s:1});
@@ -25860,7 +25864,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
  const tod=()=>{const p=gp();if(!p)return 'day';const h=p.h;return (h>=11&&h<13)||(h>=17&&h<20)?'peak':(h>=6&&h<22)?'day':'night'};
  const dayNo=()=>{try{const GD=GDS();if(GD&&GD.dayNo)return GD.dayNo()}catch(e){}return Math.floor((Date.now()+25200000)/86400000)};
- const ptOf=t=>{try{const W0=Wd();return W0?W0.PT.find(p=>p.npc===t)||null:null}catch(e){return null}};
+ const ptOf=t=>{try{const W0=Wd();return W0?W0.jpt(t):null}catch(e){return null}};/* รอบ 373: ของสาขาที่ยืนอยู่ก่อน */
+ /* รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07): งานที่ทำในร้านทั้งหมด ทำได้ทุกสาขา งานอื่นยังอยู่ในย่านรื่นรมย์ / here9 = ที่ยืนอยู่ทำงานที่ค้างต่อได้ */
+ const inBr=j=>!!j&&j.bd==='store'&&(j.area==='store'||j.eng==='post'),here9=()=>MW.in1||(MW.inMw&&!!C.k&&inBr(JM[C.k])),storeN=()=>{try{const S9=SH();return S9&&S9.inStore()?'ป้ายรับสมัครงานใน'+Wd().bn(S.x,S.y).s:BDN.store}catch(e){return BDN.store}};
  const nmG=id=>{try{const GD=GDS();return GD&&GD.CAT[id]?GD.CAT[id].n:String(id)}catch(e){return String(id)}};
  const unG=id=>{try{const GD=GDS();return GD&&GD.CAT[id]?GD.CAT[id].u:'ชิ้น'}catch(e){return 'ชิ้น'}};
  /* ---------- ตารางอาชีพ ----------
@@ -25959,12 +25965,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* รอบ 344 (B344-01): NP = จุดที่กด Enter ได้ของหมู่บ้านนี้ ไล่จุดทั้งโลก (ราว 4,200 จุด) ครั้งเดียวต่อการเรียก cands เดิมไล่ใหม่ทุกช่องที่ถาม หน้าเกมค้าง 0.14 วินาทีบนเครื่องเร็ว เกิน 1 วินาทีบนเครื่องของผู้เล่น */
  const okSpot=(W0,l,t,NP)=>{if(!(l>=0&&t>=0&&l<W0.N&&t<W0.N)||!W0.WK[W0.tileL(l,t)])return false;const x=W0.X0+l,y=W0.Y0+t;return !NP.some(w=>Math.hypot(w.x-x,w.y-y)<GAP)};
  const CHKP=W0=>{const o=[];W0.SOI.forEach((s,i)=>{o.push([288,s+9,'ปากซอยรื่นรมย์ '+(i+1)],[150,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันตก'],[450,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันออก'])});o.push([470,95,'ลานหน้าคอนโด']);return o};
- const cands=j=>{const o=[];try{const W0=Wd();if(!W0)return o;const NP=W.filter(w=>w&&w.npc&&w.z===W0.ZID),P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
+ const cands=(j,og)=>{const o=[];try{const W0=Wd();if(!W0)return o;const NP=W.filter(w=>w&&w.npc&&w.z===W0.ZID),P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
    if(j.src==='gate'){const H=HS();if(!H||!H.H)return o;H.H.list.forEach(h=>{const gx=h.gate[0],gy=h.gate[1]+(h.side==='เหนือ'?1:-1);if(okSpot(W0,gx,gy,NP))P(gx,gy,H.label(h.k)+' ซอยรื่นรมย์ '+h.soi+' ฝั่ง'+h.side)})}
    else if(j.src==='chk')CHKP(W0).forEach(c=>{if(okSpot(W0,c[0],c[1],NP))P(c[0],c[1],c[2])});
    else if(j.src==='tree')W0.TREES.forEach((p,i)=>{const q=[[p[0]-1,p[1]],[p[0]+2,p[1]],[p[0],p[1]-1],[p[0],p[1]+2],[p[0]-1,p[1]+1],[p[0]+2,p[1]+1],[p[0]+1,p[1]-1],[p[0]+1,p[1]+2]].find(a=>W0.inR(a[0],a[1],W0.PARK.in)&&okSpot(W0,a[0],a[1],NP));if(q)P(q[0],q[1],'ต้นไม้ใหญ่ต้นที่ '+(i+1))});
    else if(j.src==='leaf')W0.PATHS.forEach(a=>{const hz=(a[2]-a[0])>=(a[3]-a[1]),m=hz?Math.floor((a[1]+a[3])/2):Math.floor((a[0]+a[2])/2);for(let v=(hz?a[0]:a[1])+7;v<=(hz?a[2]:a[3])-3;v+=14){const l=hz?v:m,t=hz?m:v;if(W0.tileL(l,t)===W0.T.PATH&&W0.inR(l,t,W0.PARK.in)&&okSpot(W0,l,t,NP))P(l,t,'')}});
-   else if(j.src==='sec')(j.sec||[]).forEach(ty=>{const p=ptOf(ty);if(p)o.push({x:p.x,y:p.y,lab:lab(p.n),ty,w:p})});
+   else if(j.src==='sec')(j.sec||[]).forEach(ty=>{const S9=SH(),p=og?W0.PT.find(q=>q.npc===ty):S9&&S9.inStore()?W0.jpt(ty,1):ptOf(ty);if(p)o.push({x:p.x,y:p.y,lab:lab(p.n),ty,w:p})});/* รอบ 373: เฉพาะในร้านหลังที่ยืนอยู่ มุมที่ปิดไม่นับ */
   }catch(e){bad('หาจุดงาน',e)}return o};
  /* เลือกจุดของรอบ: สุ่มจุดตั้งต้น แล้วเอาจุดที่ใกล้จุดตั้งต้นที่สุดจนครบ (สายงานอยู่ในละแวกเดียวกัน ไม่ต้องเดินข้ามหมู่บ้านทุกจุด) จุดในรอบห่างกันอย่างน้อย gap ก้าว / rand = สุ่มทั้งรายการ */
  const pick=(L,cnt,gap,rand)=>{if(!Array.isArray(L)||L.length<cnt)return null;if(rand)return shuf(L).slice(0,cnt);const s=L[Math.floor(Math.random()*L.length)],d=a=>Math.abs(a.x-s.x)+Math.abs(a.y-s.y),R=L.slice().sort((a,b)=>d(a)-d(b)),o=[];
@@ -25992,13 +25998,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(j.kind==='vend'&&!Object.keys(vstock()).length)return 'ไม่มีเครื่องดื่มเย็นในกระเป๋า ซื้อที่ร้านสะดวกซื้อก่อน';
    if(j.area==='store'){const S9=SH();if(!S9||!S9.inStore())return 'รับได้ที่'+BDS.store}
    if(j.area==='park'){const J9=JB();if(!J9||!J9.inPark())return 'รับได้ที่'+BDS.park}}catch(e){bad('ตรวจเงื่อนไขก่อนรับงาน',e)}return ''};
- const canStart=j=>{if(!MW.inMw)return 'x';if(!MW.in1)return 'ทำได้เฉพาะในย่านรื่นรมย์';/* รอบ 238 */if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'ออกจากคอนโดก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
+ const canStart=j=>{if(!MW.inMw)return 'x';if(!MW.in1&&!inBr(j))return 'ทำได้เฉพาะในย่านรื่นรมย์';/* รอบ 238 373 */if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'ออกจากคอนโดก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
  const clear=()=>{unplace();C.r=null;C.s=null;C.k=''};
  const closeOrd=()=>{try{if(mode==='menu'&&mn&&(mn.mw==='crord'||mn.mw==='crquiz')){mode='play';mn=null}}catch(e){}};
  const stopAll=()=>{closeOrd();clear()};
  /* ---------- ตัวขับ 1: งานเดินสาย ---------- */
  const start=id=>{try{const j=JM[id];if(!j||j.eng!=='route')return false;const why=canStart(j);if(why){if(why!=='x')MW.tell(why);return false}
-   const L=mkStops(j);if(!L){MW.tell('ตอนนี้ยังจัดสายงานไม่ได้ รอสักครู่แล้วลองใหม่');return false}
+   const L=mkStops(j);if(!L){MW.tell(j.area==='store'?'ร้านนี้เปิดตู้กับชั้นไม่พอสำหรับงานนี้':'ตอนนี้ยังจัดสายงานไม่ได้ รอสักครู่แล้วลองใหม่');return false}
    const now=Date.now();C.k=id;C.s=null;C.r={stops:L,i:0,w:null,t0:now,last:now,got:0,cnt:0,kg:0,bag:{},sell:0,qz:null};C.n++;place();seq(j.tq);act(j.ac);want();
    MW.tell(j.take+' '+j.cnt+' '+(j.coll?'หลัง':j.u+' '+j.u+'ละ '+j.pay+' บาท')+' '+nextTxt()+MW.hint('crgo','กด G เลือก เดินอัตโนมัติ','แตะปุ่ม เดินไป'));return true}catch(e){bad('รับงานเดินสาย',e);return false}};
  const finish=txt=>{const r=C.r,j=JM[C.k];if(!r||!j)return false;const b=bonus(j.id,r.got),tot=r.got+b;clear();C.fin++;
@@ -26032,7 +26038,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(j.area==='store'){const S9=SH();if(S9&&!S9.inStore())return routeEnd('ออกจากร้านแล้ว')}
   if(j.area==='park'){const J9=JB();if(J9&&J9.inPark&&!J9.inPark())return routeEnd('ออกจากสวนแล้ว')}};
  /* ---------- ตัวขับ 2: งานประจำจุด ---------- */
- const atPost=j=>{const p=ptOf(j.st);return !!p&&MW.in1&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
+ const atPost=j=>{const p=ptOf(j.st);return !!p&&(MW.in1||(MW.inMw&&inBr(j)))&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
  const sGap=j=>{const g=j.gap[tod()]||j.gap.day;return rnd(g[0],g[1])};
  const shift=id=>{try{const j=JM[id];if(!j||j.eng!=='post')return false;const why=canStart(j);if(why){if(why!=='x')MW.tell(why);return false}
    if(!atPost(j)){MW.tell('ต้องยืนที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน')+'ก่อน');return false}
@@ -26048,7 +26054,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   MW.tell((why?why+' ':'')+'เลิก'+j.n+' '+(j.kind==='vend'?'ขาย '+s.served+' ชิ้น กำไร '+(s.profit+b)+' บาท':s.served+' '+j.u+' ได้ '+(s.got+b)+' บาท')+(b?' รวมโบนัส '+b+' บาท':'')+lvUp(j.id,s.served))};
  const stTick=now=>{const s=C.s,j=JM[C.k];if(!s||!j)return;if(!atPost(j))return shiftEnd('ออกจากจุดทำงานแล้ว');if(now-s.last>SIDLE)return shiftEnd('ไม่ได้ให้บริการเกิน 5 นาที');
   const u=s.cust;if(!u){if(j.kind==='vend'&&!Object.keys(vstock()).length)return shiftEnd('เครื่องดื่มเย็นในกระเป๋าหมดแล้ว');
-   if(now>=s.next){const c=mkCust(j);if(!c){s.next=now+5000;return}c.due=now+SWAIT;s.cust=c;try{if(j.kind==='cafe'||j.kind==='hot'){const A9=AUS(),W0=Wd();if(A9&&W0)A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55)}}catch(e){}MW.tell(c.t)}return}
+   if(now>=s.next){const c=mkCust(j);if(!c){s.next=now+5000;return}c.due=now+SWAIT;s.cust=c;try{if(j.kind==='cafe'||j.kind==='hot'){const A9=AUS(),W0=Wd();if(A9&&W0){const o9=W0.bp(S.x,S.y,'s',350,314);A9.fxAt('mwsdoor',o9[0],o9[1],40,.55)}}}catch(e){}MW.tell(c.t)}return}
   if(now>u.due){s.cust=null;s.miss++;s.next=now+sGap(j);closeOrd();if(s.miss>=SMISS)return shiftEnd(GONE[j.kind]+' '+MISS3[j.kind]);MW.tell(GONE[j.kind]+' พลาดได้อีก '+(SMISS-s.miss)+' ครั้ง')}};
  const vendSell=id=>{const s=C.s,j=JM.jvend,ST=STM(),S9=SH(),P=S9&&S9.PROD[id];if(!s||!s.cust||!ST||!ST.has()||!P||vcat(id)!==s.cust.cat){MW.tell('ขายไม่สำเร็จ เลือกใหม่');return false}const sp=vprice(id),gain=sp-P.p,now=Date.now();
   const ok=ST.tx(d=>{const op=d.op&&d.op[id]>0?1:0;if(!((d.bag[id]|0)-op>=1))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];ST.why('mvend,'+id);d.cash=Math.min(1e12,d.cash+sp);d.earn=Math.min(1e12,d.earn+gain);if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx.jvend=Math.min(9999,(d.jx.jvend|0)+1)},true);
@@ -26083,16 +26089,16 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(x.a==='go')return go();if(x.a==='ord')return ordOpen();if(x.a==='end'){if(C.r)routeEnd('');else if(C.s)shiftEnd('')}}});return true}catch(e){bad('เมนูงาน',e);return false}};
  const choose=id=>{const j=JM[id];if(!j)return false;if(j.st){if(C.k===id)return jobMenu();return goTo(ptOf(j.st))}return start(id)};
  const jobLine=j=>j.n+' '+whatOf(j)+' ระดับ '+(lvOf(done(j.id))+1);
- const board=which=>{try{const L=JOBS.filter(j=>j.bd===which);if(!L.length||!BDN[which])return false;if(C.k)return jobMenu();
+ const board=which=>{try{const L=JOBS.filter(j=>j.bd===which&&(MW.in1||inBr(j)));if(!L.length||!BDN[which])return false;if(C.k)return jobMenu();
    const it=L.map(j=>({t:jobLine(j)+(j.st?' ที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน'):''),j:j.id}));it.push({t:'ที่มาของค่าจ้าง',a:'src'},{t:'ปิดเมนู',a:'x'});
-   menu(BDN[which],it,{mw:'crboard',bd:which,ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',()=>board(which));mode='play';mn=null;if(x.j)return choose(x.j);MW.tell('ปิดเมนู')}});return true}catch(e){bad('ป้ายรับสมัครงาน',e);return false}};
+   menu(which==='store'?storeN():BDN[which],it,{mw:'crboard',bd:which,ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',()=>board(which));mode='play';mn=null;if(x.j)return choose(x.j);MW.tell('ปิดเมนู')}});return true}catch(e){bad('ป้ายรับสมัครงาน',e);return false}};
  const listMenu=()=>{try{const it=JOBS.map(j=>({t:jobLine(j)+' ที่'+(j.st?lab((ptOf(j.st)||{}).n||'จุดทำงาน'):BDS[j.bd]),j:j.id}));it.push({t:'ที่มาของค่าจ้าง',a:'src'},{t:'ปิดเมนู',a:'x'});
    menu('อาชีพในย่านรื่นรมย์',it,{mw:'crlist',ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',listMenu);mode='play';mn=null;if(x.j){const j=JM[x.j];return goTo(ptOf(j.st||BDP[j.bd]))}MW.tell('ปิดเมนู')}});return true}catch(e){bad('รายการอาชีพ',e);return false}};
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) */
- const ctx=add=>{try{if(!MW.in1||!C.k)return;const j=JM[C.k];if(!j)return;
+ const ctx=add=>{try{if(!here9()||!C.k)return;const j=JM[C.k];if(!j)return;
    if(C.r){const t=tgt();if(t&&!walk&&Math.hypot(t.x-S.x,t.y-S.y)>NEAR)add('เดินไป'+tgtName(),()=>go(),'mwcrgo',1)}
    if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
- const sndNeed=()=>{try{return MW.in1&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
+ const sndNeed=()=>{try{return here9()&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function villM(){board('vill')}
  function stopM(w){try{const r=C.r;if(!r||!r.w||w!==r.w){if(w&&w.npc==='mwcrx')wRm(w);MW.tell('ตรงนี้ไม่มีงานให้ทำแล้ว');return}stopDo()}catch(e){bad('จุดงาน',e)}}
@@ -26143,7 +26149,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     T(JOBS.every(j=>!!A9.PLA9[j.ac]),'รหัสเสียงให้คนรอบตัวของอาชีพยังไม่ลงทะเบียน')}
    if(W0){T(['mwcrv','mwcrb','mwcrh','mwcrg','mwcrk','mwcrt','mwjob','mwpark'].every(t=>!!ptOf(t)),'จุดรับสมัครหรือจุดทำงานของอาชีพไม่อยู่ในแผนที่');
     T(JOBS.filter(j=>j.st).every(j=>!!ptOf(j.st)),'จุดทำงานของงานประจำจุดไม่อยู่ในแผนที่');
-    JOBS.filter(j=>j.eng==='route').forEach(j=>{const n=cands(j).length;T(n>=j.cnt+(j.src==='sec'?0:2),j.n+' มีจุดให้เลือกไม่พอ มี '+n+' ต้องใช้ '+j.cnt)});
+    JOBS.filter(j=>j.eng==='route').forEach(j=>{const n=cands(j,1).length;T(n>=j.cnt+(j.src==='sec'?0:2),j.n+' มีจุดให้เลือกไม่พอ มี '+n+' ต้องใช้ '+j.cnt)});
     T(JOBS.filter(j=>j.src==='sec').every(j=>j.sec.every(t=>!!ptOf(t))&&j.area==='store'),'จุดงานในร้านไม่ครบ')}
    T(LV.length===4&&LVN.length===4&&LVB.length===4&&LV[0]===0&&LV.every((v,i)=>i===0||v>LV[i-1])&&lvOf(0)===0&&lvOf(19)===0&&lvOf(20)===1&&lvOf(59)===1&&lvOf(60)===2&&lvOf(150)===3&&lvOf(9999)===3,'ตารางระดับความชำนาญผิด');
    T(MAT.length===6&&MAT.every((m,i)=>m.lo>0&&m.hi>=m.lo&&m.w[0]>=1&&m.w[1]>=m.w[0]&&m.w[1]<=SACK&&[0,1,7,20450,20451,99999].every(d=>{const p=prc(i,d);return Number.isInteger(p)&&p>=m.lo&&p<=m.hi})),'ราคารับซื้อของเก่าออกนอกช่วงราคาจริง');
@@ -26161,18 +26167,18 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const ok1=()=>{const j=JM[C.k];if(!C.k)return !C.r&&!C.s;if(!j||other())return false;return j.eng==='route'?(!!C.r&&!C.s&&Array.isArray(C.r.stops)&&C.r.i>=0&&(C.r.i<C.r.stops.length||C.r.sell===1)):(!!C.s&&!C.r)};
  const ptsOk=()=>{const L=W.filter(w=>w&&w.npc==='mwcrx');const r=C.r;if(!r||!r.w)return L.length===0;const W0=Wd();return L.length===1&&L[0]===r.w&&!!W0&&!!W0.WK[W0.tileAt(r.w.x,r.w.y)]};
  MW.reg('career',{C,JOBS,JM,BDN,BDP,LV,LVN,LVB,MAT,VEH,VCAT,VOLD,GDEC,HOWR,HOWS,HOWC,PAYSRC,H18,NB18,TT18,G18,IDLE,SWAIT,SMISS,SIDLE,SACK,NEAR,
-  on:()=>!!C.k,done,lvOf,lvTxt,pay,bonus,prc,bt,kgT,priceL,adTxt,sackVal,sackTxt,vcat,vprice,vstock,whatOf,cands,pick,order,mkStops,take:start,stopDo,hit,quizOpen,quizAns,recySell,routeEnd,shift,shiftEnd,mkCust,serve,ordOpen,vendSell,
+  inBr,here9,on:()=>!!C.k,done,lvOf,lvTxt,pay,bonus,prc,bt,kgT,priceL,adTxt,sackVal,sackTxt,vcat,vprice,vstock,whatOf,cands,pick,order,mkStops,take:start,stopDo,hit,quizOpen,quizAns,recySell,routeEnd,shift,shiftEnd,mkCust,serve,ordOpen,vendSell,
   menu:jobMenu,jobMenu,board,listMenu,choose,go,goTo,tgt,nextTxt,statTxt,ctx,sndNeed,stopAll,clear,place,unplace,selfT,ALLT,ok1,ptsOk,HND,DO,put,nPut18,newsOk18,gOpen18,gPut18,
   init:()=>{put();gPut18()},
   start:()=>{gPut18();setTimeout(()=>{gPut18()},4000)},
-  tick:now=>{if(!MW.in1){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
+  tick:now=>{if(!here9()){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
    if(now-C.tT>=2000){C.tT=now;gPut18();if(!C.nw&&MW.started){nPut18();C.nw=newsOk18()?1:0}}},
   leave:()=>{stopAll()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน อาชีพ: '+w))}catch(e){is.push('โลกปัจจุบัน อาชีพ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'career'},o||{}));
  R('cr_npc','บอร์ดงานของหมู่บ้าน จุดทำงานประจำ รถรับซื้อของเก่า และจุดงานเดินสาย กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('cr_one','ทำอาชีพได้ทีละงาน สถานะตรงกับงานที่ทำอยู่ ไม่ซ้อนกับงานส่งของ แคชเชียร์ และเก็บขยะ',ok1,()=>{stopAll()},{g:1500});
- R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||!C.k,()=>{stopAll()},{g:1500});
+ R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>here9()||!C.k,()=>{stopAll()},{g:1500});
  R('cr_pts','จุดงานเดินสายอยู่ในโลกเฉพาะตอนทำงาน มีได้จุดเดียว อยู่บนช่องที่เดินได้',ptsOk,()=>{unplace();if(C.r)place()},{g:1500});
  R('cr_self','ข้อทดสอบตัวเองของตารางอาชีพ (แถวอาชีพ เสียง จุดงาน ระดับ ราคาของเก่า ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('cr_news','ข่าว F5 ของรอบ 218 อยู่และอยู่เหนือข่าวรอบ 200 ถึง 217',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r217')||newsOk18(),()=>{nPut18()},{g:2500});
@@ -28045,9 +28051,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const leaveQ=c=>{const i=B.q.indexOf(c);if(i>=0)B.q.splice(i,1)};
  const barTick=now=>{if(!B.on)return;if(!inCafe())return shiftEnd('คุณเดินออกจากร้าน');if(now-B.last>IDLE)return shiftEnd('คุณไม่ได้ทำงานต่อนานเกิน 5 นาที ผู้จัดการร้านให้เลิกกะ');
    if(B.lock&&now>=B.lock){B.lock=0;B.lockN=''}
-   if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.5)}catch(e){}
+   if(now>=B.next){B.next=now+gap();if(B.q.length<QMAX){const c=mkCust(now);B.q.push(c);try{const C9=CA(),o9=cfP(C9.door[0]+1,C9.door[1]);fxAt('mwcfbell',o9[0],o9[1],30,.5)}catch(e){}
      if(!(cfMenu()&&mn.mw==='cfstep'))tell('ลูกค้าเข้าร้าน รอสั่ง '+nW()+' คน');MW.vo('cq',c)}}
-   for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const W0=Wd(),C9=CA();fxAt('mwcfbell',W0.X0+C9.door[0]+1,W0.Y0+C9.door[1],30,.45)}catch(e){}
+   for(const c of B.q.slice()){const w=now-c.t0;if(w>PAT){leaveQ(c);B.miss++;B.streak=0;try{const C9=CA(),o9=cfP(C9.door[0]+1,C9.door[1]);fxAt('mwcfbell',o9[0],o9[1],30,.45)}catch(e){}
      if(B.miss>=SMISS)return shiftEnd(c.w[0]+'รอนานเกินไป พลาดครบ 3 ครั้ง ผู้จัดการให้พักกะ');tell(c.w[0]+'รอนานเกินไป เดินออกจากร้าน พลาดได้อีก '+(SMISS-B.miss)+' ครั้ง');continue}
     if(!c.warn&&w>PAT*WARN){c.warn=1;tell(c.w[0]+'เริ่มรอนาน '+(c.st==='w'?'ยังไม่ได้สั่ง':'รอ'+nm(c.nd))+' แก้วนี้ดาวลดหนึ่งดวง');MW.vo('cwt',c)}}};
  /* เมนูงาน เลขของรายการตายตัว (1 รับออเดอร์ 2 ชง 3 เสิร์ฟ 4 สถานะสั้น 5 สถานะละเอียด 6 สูตร 7 วิธีทำงาน 8 เลิกกะ) */
@@ -29782,24 +29788,27 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     คัดลอกแปลงร้านของย่านรื่นรมย์ (STO.plot และ CAF.plot ของ worldSystem.js) ทีละช่องมาวางในเขตใหม่ ผัง ผนัง ตู้ ชั้น เคาน์เตอร์ และจุดกด Enter เหมือนต้นฉบับทุกช่อง
     BR ทะเบียนสาขา: เขต ชนิด (s ร้านสะดวกซื้อ f ร้านกาแฟ) ชื่อ dx dy (ช่องของเขต = ช่องของย่านรื่นรมย์ บวก dx dy) แถวบนสุดของแปลงติดทางเท้าเสมอ
     วางทับได้เฉพาะที่ดินว่าง (รายการ ok) ถ้าทับถนน ทางเท้า หรือสิ่งอื่น ตัวสร้างหยุดทันที / ระบบที่ใช้ตำแหน่งในร้านแปลงพิกัดผ่าน brL brO brN (ระบบแผนที่ lq bo bn)
-    งานในร้าน (แคชเชียร์ เติมสินค้า บาริสต้า) ยังมีที่ย่านรื่นรมย์ที่เดียว จุดงาน (BJOB) จึงไม่คัดลอก / ร้านเช่ารถและปั๊มน้ำมันรอรอบที่รถขับในเขตใหม่ได้ */
- const BR=[],RCB=[],CARZ={mw2:1,mw3:1,mw4:1},BJOB={mwjob:1,mwstaff:1,mwcrb:1,mwcrh:1,mwcfj:1};/* รอบ 246: RCB ร้านเช่ารถของย่านใหม่ CARZ เขตที่รถยนต์ขับได้ */
+    รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07): งานในร้านทำได้ทุกสาขา จุดงาน (BJOB) จึงคัดลอกเหมือนจุดอื่น / ร้านเช่ารถและปั๊มน้ำมันรอรอบที่รถขับในเขตใหม่ได้ */
+ const BR=[],RCB=[],CARZ={mw2:1,mw3:1,mw4:1},BJOB={s:['mwjob','mwstaff','mwcrb','mwcrh'],f:['mwcfj']};/* รอบ 246: RCB ร้านเช่ารถของย่านใหม่ CARZ เขตที่รถยนต์ขับได้ */
  /* รอบ 254 (ผู้บงการสั่ง 20 ธ.ค. 2569 08:43 ทำต่อให้ได้มากที่สุด ห้ามผิดพลาด ประหยัด): สาขาตลาดนัด คัดลอกตลาดนัดรื่นรมย์ (MKT ของ worldSystem.js ลานกรวด รั้วหน้าตลาดกับช่องทางเข้า และจุดแผง 14 แผง) ด้วย brPut ชนิด m
     MKB ทะเบียนสาขาตลาด (แยกจาก BR เพื่อไม่ให้ตัวตรวจและตัวแปลงพิกัดของร้านเปลี่ยน) MKP แปลงที่คัดลอก ระบบตลาดถามจุดตั้งต้นของตลาดในเขตที่ยืนอยู่ด้วย mkO และชื่อด้วย mkN ย่านรื่นรมย์ใช้ของเดิมทั้งหมด */
+ /* รอบ 373: g สวนผักที่สร้างเพิ่ม คัดลอกแปลงสวนผักรื่นรมย์ GDB ทะเบียนสวนที่วางเพิ่ม (แยกจากร้าน ตัวแปลงพิกัดของร้านไม่เปลี่ยน) lsK ทะเบียนของชนิด k */
+ const jobN=(w,z)=>w.npc==='mwjob'&&z.id!==Z1?'ป้ายรับสมัครงาน (กด Enter)':String(w.n);/* รอบ 373: ถุงของออเดอร์รับในย่านรื่นรมย์ที่เดียว ป้ายของเขตอื่นจึงไม่บอกว่ารับของได้ */
+ const GDB=[],lsK=k=>k==='r'?RCB:k==='m'?MKB:k==='g'?GDB:BR,srcN=k=>k==='s'?W1.STO.n:k==='r'?W1.RC.n:k==='m'?W1.MKT.n:k==='g'?W1.FARM1.n:W1.CAF.n;
  const MKB=[],MKP=[W1.MKT.r[0],W1.MKT.ent[1]-2,W1.MKT.r[2],W1.MKT.r[3]];
- const brPlot=k=>k==='s'?W1.STO.plot:k==='r'?W1.RC.plot:k==='m'?MKP:W1.CAF.plot;/* รอบ 246: r ร้านเช่ารถและปั๊มน้ำมัน */
+ const brPlot=k=>k==='s'?W1.STO.plot:k==='r'?W1.RC.plot:k==='m'?MKP:k==='g'?W1.FARM1.G:W1.CAF.plot;/* รอบ 246: r ร้านเช่ารถและปั๊มน้ำมัน */
  const brTx=(k,n)=>({plaza_store:'ลานหน้า'+n+' ประตูอัตโนมัติอยู่ทางทิศใต้',floor_store:n+' ด้านใน',staff_store:n+' ด้านใน หลังเคาน์เตอร์ ที่ยืนของพนักงาน',door_shop:n+(k==='s'?' ตรงประตูกระจกอัตโนมัติ':' ตรงประตูกระจก'),
   plaza_cafe:'ลานหน้า'+n+' ประตูกระจกอยู่ทางทิศใต้',floor_cafe:n+' ด้านใน',staff_cafe:n+' ด้านใน หลังเคาน์เตอร์บาร์ ที่ทำงานบาริสต้า',
   fence_shop:'ชนรั้วข้าง'+n,store_glass:'ชนผนังกระจก'+n+' ประตูอัตโนมัติอยู่กลางผนังด้านเหนือ',store_wall:'ชนผนัง'+n,shelf:'ชนชั้นวางสินค้าใน'+n,cooler:'ชนตู้แช่ใน'+n,counter_store:'ชนเคาน์เตอร์คิดเงิน',counter_hot:'ชนโต๊ะเตาอุ่นอาหารและเครื่องทำน้ำร้อน',
   cafe_glass:'ชนผนังกระจก'+n+' ประตูกระจกอยู่กลางผนังด้านเหนือ',cafe_wall:'ชนผนัง'+n,counter_cafe:'ชนเคาน์เตอร์บาร์กาแฟ',cafe_table:'ชนโต๊ะลูกค้าใน'+n,
   yard_rental:'ลาน'+n+' และปั๊มน้ำมัน',rental_office:'ชนผนังสำนักงาน'+n+' เคาน์เตอร์อยู่ด้านใต้ของสำนักงาน',counter_rental:'ชนเคาน์เตอร์'+n+' ยืนหน้าเคาน์เตอร์แล้วกด Enter',fuel_island:'ชนเกาะตู้จ่ายน้ำมัน จุดยืนเติมน้ำมันอยู่ข้างเกาะ',
-  gravel:n+' ลานกรวด แผงเรียงสองแถวตามทางเดินกลาง',fence_lot:'ชนรั้วหน้า'+n+' ทางเข้าคือช่องรั้วตรงกลาง'});/* รอบ 254: ตลาดนัด *//* รอบ 246: ร้านเช่ารถ */
- const brPut=(z,k,n,dx,dy,ok)=>{const P=brPlot(k),o=k==='s'?W1.STO.n:k==='r'?W1.RC.n:k==='m'?W1.MKT.n:W1.CAF.n,TX=brTx(k,n),b={z,k,n,dx,dy,ox:z.X0+dx,oy:z.Y0+dy,c:0,p:0},okA=[0].concat(ok.map(a=>z.AK[a]));/* 0 = ช่องที่ยังไม่ได้วางอะไร (ตอนปิดเขตกลายเป็นที่ดินตั้งต้น) */
+  gravel:n+(k==='g'?' ทางเดินกรวดระหว่างแปลงผัก':' ลานกรวด แผงเรียงสองแถวตามทางเดินกลาง'),fence_lot:'ชนรั้วหน้า'+n+' ทางเข้าคือช่องรั้วตรงกลาง'});/* รอบ 254: ตลาดนัด *//* รอบ 246: ร้านเช่ารถ */
+ const brPut=(z,k,n,dx,dy,ok)=>{const P=brPlot(k),o=srcN(k),TX=brTx(k,n),b={z,k,n,dx,dy,ox:z.X0+dx,oy:z.Y0+dy,c:0,p:0},okA=[0].concat(ok.map(a=>z.AK[a]));/* 0 = ช่องที่ยังไม่ได้วางอะไร (ตอนปิดเขตกลายเป็นที่ดินตั้งต้น) */
   for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++){const g=W1.G[t*W1.N+l],w=WK[g],nm=w?W1.wTop(l,t,g):W1.bTop(l,t,l,t),tx=TX[nm],x=l+dx,y=t+dy;
    if(!tx)throw new Error('ช่องของแปลงร้านไม่รู้จัก '+l+','+t+' '+nm);if(x<0||y<0||x>=z.NW||y>=z.NH||okA.indexOf(z.A[y*z.NW+x])<0)throw new Error('สาขา '+n+' ทับของเดิมที่ '+x+','+y);
    const key=k+'_'+nm;if(!z.AK[key])area(z,key,w?{n:tx,sf:'m5'+nm}:{bk:nm,bt:tx});R(z,x,y,x,y,g,key);b.c++}
-  W1.PT.forEach(w=>{const l=w.x-W1.X0,t=w.y-W1.Y0;if(!(l>=P[0]&&l<=P[2]&&t>=P[1]&&t<=P[3])||BJOB[w.npc]||(k==='m'&&w.npc==='mwlot'))return;/* รอบ 254: ป้ายขายที่ดินของย่านรื่นรมย์ไม่คัดลอก (B254-01) */pt(z,String(w.n).split(o).join(n),l+dx,t+dy,w.npc||null);b.p++});
-  if(k==='r'){b.R=W1.RC;b.zid=z.id;RCB.push(b)}else if(k==='m'){b.zid=z.id;MKB.push(b)}else BR.push(b);return b};/* รอบ 254: m ตลาดนัด *//* รอบ 246 */
+  W1.PT.forEach(w=>{const l=w.x-W1.X0,t=w.y-W1.Y0;if(!(l>=P[0]&&l<=P[2]&&t>=P[1]&&t<=P[3])||(k==='m'&&w.npc==='mwlot'))return;/* รอบ 254: ป้ายขายที่ดินของย่านรื่นรมย์ไม่คัดลอก (B254-01) */pt(z,jobN(w,z).split(o).join(n),l+dx,t+dy,w.npc||null);b.p++});
+  if(k==='r')b.R=W1.RC;if(k==='r'||k==='m')b.zid=z.id;lsK(k).push(b);return b};/* รอบ 254: m ตลาดนัด *//* รอบ 246 */
  /* รอบ 259 (ผู้บงการสั่ง 20 ธ.ค. 2569 19:59 ให้ทำสวนผักได้ทุกเมือง): สวนผักชุมชนเพิ่มในย่านแสงตะวัน (FARM2) และย่านสถานีรถไฟอยุธยา (FARM3) ผังคัดลอกจาก W1.FLAY (ผังเดียวกับสวนบนเกาะเมือง) แผงสองแผงอยู่ข้างทางเข้าสวน
     farmPaint ตัวลงผังเดิมของรอบ 257 ย้ายขึ้นมาไว้ก่อนเขตแรกและรับกรอบเป็นพารามิเตอร์ al พื้นที่ที่ยอมให้ลงทับได้ (ที่ดินว่างของย่าน) ทับของอื่นแม้ช่องเดียวไม่ลง (F.bad ตัวตรวจของสวนผักฟ้อง)
     fpPut วางจุดของสวน แปลงของสวนที่ g คือช่องเซฟที่ g x 10 ถึง g x 10 + 9 (เกาะเมือง 0 รื่นรมย์ 1 แสงตะวัน 2 สถานีรถไฟอยุธยา 3) */
@@ -30106,19 +30115,19 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const isLand=(z,l,t)=>{if(l<0||t<0||l>=z.NW||t>=z.NH)return false;const i=t*z.NW+l;if(z.mk)return z.A[i]===z.AK.lot;if(z.one)return z.G[i]===T.GRAVEL&&inA(l,t,W1.LOTA.in)&&!inA(l,t,MKP)&&!(z.A&&z.A[i])&&!(W1.FARM1.ok&&inA(l,t,W1.FARM1.G));const a=z.AR[z.A[i]];return !!a&&LANDK[z.id].includes(a.k)&&(z.G[i]===T.LOT||z.G[i]===T.FENCE)};
  /* ช่องนี้เป็นของร้านอื่นไหม (หน้าร้านต้องติดทางเดินจริง ไม่ใช่ลานของร้านข้างๆ) */
  const inShop=(z,l,t)=>{const i=t*z.NW+l;if(z.one)return !!(z.A&&z.A[i])||[W1.STO.plot,W1.CAF.plot,W1.RC.plot,MKP].some(a=>inA(l,t,a));const a=z.AR[z.A[i]];return !!a&&(!!a.nm||/^[sfmr]_/.test(a.k))};
- const frC=k=>{const P=brPlot(k);if(k==='r')return [0,1].flatMap(i=>{const g=i?W1.RC.ge:W1.RC.gw,L=[];for(let c=g[0];c<=g[2];c++)L.push(c-P[0]);return L});const f=k==='m'?[W1.MKT.ent[0]-1,0,W1.MKT.ent[0]+1]:(k==='s'?W1.STO:W1.CAF).fc,L=[];for(let c=f[0];c<=f[2];c++)L.push(c-P[0]);return L};/* คอลัมน์ของแปลงที่เป็นหน้าร้าน */
- const enC=k=>(k==='s'?350:k==='f'?401:k==='m'?W1.MKT.ent[0]:470)-brPlot(k)[0];/* คอลัมน์ทางเข้า (จุดประตูทางเข้าของต้นฉบับ) */
+ const frC=k=>{const P=brPlot(k);if(k==='r')return [0,1].flatMap(i=>{const g=i?W1.RC.ge:W1.RC.gw,L=[];for(let c=g[0];c<=g[2];c++)L.push(c-P[0]);return L});const f=k==='m'?[W1.MKT.ent[0]-1,0,W1.MKT.ent[0]+1]:k==='g'?[W1.FARM1.AG[0]-3,0,W1.FARM1.AG[0]+3]:(k==='s'?W1.STO:W1.CAF).fc,L=[];for(let c=f[0];c<=f[2];c++)L.push(c-P[0]);return L};/* คอลัมน์ของแปลงที่เป็นหน้าร้าน */
+ const enC=k=>(k==='s'?350:k==='f'?401:k==='m'?W1.MKT.ent[0]:k==='g'?W1.FARM1.AG[0]:470)-brPlot(k)[0];/* คอลัมน์ทางเข้า (จุดประตูทางเข้าของต้นฉบับ) */
  const brSz=(k,r)=>{const q=brWH(brPlot(k));return r&1?[q[1],q[0]]:q};
  const brEn=(k,r)=>{const q=brWH(brPlot(k));return brRot(r,q[0],q[1],enC(k),-1)};/* จุดหน้าทางเข้า นับจากมุมซ้ายบนของแปลงที่วาง */
  /* วางตรงนี้ได้ไหม ว่าง = ได้ ไม่ได้คืน {w เหตุ x y ช่องที่ติด} */
- const brFit=(id,k,r,x0,y0)=>{const z=zOf9(id);if(!z||!'sfmr'.includes(k)||k.length!==1||![0,1,2,3].includes(r)||(k==='r'&&r))return {w:'zone'};const q=brSz(k,r),l0=x0-z.X0,t0=y0-z.Y0,m=z.one||z.mk?2:0;
+ const brFit=(id,k,r,x0,y0)=>{const z=zOf9(id);if(!z||!'sfmrg'.includes(k)||k.length!==1||![0,1,2,3].includes(r)||(k==='r'&&r))return {w:'zone'};const q=brSz(k,r),l0=x0-z.X0,t0=y0-z.Y0,m=z.one||z.mk?2:0;
   for(let t=t0;t<t0+q[1];t++)for(let l=l0;l<l0+q[0];l++)if(!isLand(z,l,t))return {w:'land',x:l+z.X0,y:t+z.Y0};
   if(m)for(let t=t0-m;t<t0+q[1]+m;t++)for(let l=l0-m;l<l0+q[0]+m;l++){if(l<0||t<0||l>=z.NW||t>=z.NH||!WK[z.G[t*z.NW+l]])return {w:'ring',x:l+z.X0,y:t+z.Y0}}
   const P=brWH(brPlot(k));for(const c of frC(k)){const a=brRot(r,P[0],P[1],c,-1),l=l0+a[0],t=t0+a[1],g=l>=0&&t>=0&&l<z.NW&&t<z.NH?z.G[t*z.NW+l]:T.WALL;if(!FRT.has(g)||inShop(z,l,t)||(k==='r'&&!W1.CARK[g]))return {w:'front',x:l+z.X0,y:t+z.Y0}}
   const w=W.find(w=>w.z===id&&!w.fo&&!w.crv&&w.x>=x0&&w.x<x0+q[0]&&w.y>=y0&&w.y<y0+q[1]);return w?{w:'thing',x:w.x,y:w.y,n:w.n}:null};
  /* ที่ว่างใกล้ (x,y) ที่สุดของร้านชนิด k ไม่เกิน max แห่ง ไม่ทับกัน ทิศละแห่งก่อน แล้วเติมที่ใกล้ถัดไป คืน [{r,x0,y0,x,y,d}] (x y = จุดหน้าทางเข้า) */
  /* รอบ 359: ช่องว่างจากกรอบ (x0,y0,q) ถึงร้านชนิดเดียวกันที่ใกล้ที่สุดในเขต รวมร้านต้นฉบับ ไม่มีเลย = 999 */
- const brGap=(id,k,x0,y0,q)=>{const z=zOf9(id);let d=999;const to=(a,b,c,e)=>{d=Math.min(d,Math.max(a-(x0+q[0]-1),x0-c,b-(y0+q[1]-1),y0-e,0))};if(!z)return d;for(const b of k==='r'?RCB:k==='m'?MKB:BR)if(b.z===z&&b.k===k){const p=brSz(k,b.r);if(b.x0!==undefined)to(b.x0,b.y0,b.x0+p[0]-1,b.y0+p[1]-1);else{const P=brPlot(k);to(b.ox+P[0],b.oy+P[1],b.ox+P[2],b.oy+P[3])}}if(z.one){const P=brPlot(k);to(z.X0+P[0],z.Y0+P[1],z.X0+P[2],z.Y0+P[3])}return d};
+ const brGap=(id,k,x0,y0,q)=>{const z=zOf9(id);let d=999;const to=(a,b,c,e)=>{d=Math.min(d,Math.max(a-(x0+q[0]-1),x0-c,b-(y0+q[1]-1),y0-e,0))};if(!z)return d;if(k==='g')[[FARM2,'mw2'],[FARM3,'mw3'],[ISLE.FARM,'mw4']].forEach(q=>{if(q[1]===id&&q[0]&&q[0].ok)to(z.X0+q[0].G[0],z.Y0+q[0].G[1],z.X0+q[0].G[2],z.Y0+q[0].G[3])});for(const b of lsK(k))if(b.z===z&&b.k===k){const p=brSz(k,b.r);if(b.x0!==undefined)to(b.x0,b.y0,b.x0+p[0]-1,b.y0+p[1]-1);else{const P=brPlot(k);to(b.ox+P[0],b.oy+P[1],b.ox+P[2],b.oy+P[3])}}if(z.one){const P=brPlot(k);to(z.X0+P[0],z.Y0+P[1],z.X0+P[2],z.Y0+P[3])}return d};
  /* gp = ที่ที่คืนต้องห่างกันเองอย่างน้อยเท่านี้ (รอบ 359 ให้กระจายทั้งย่าน) */
  const brSpots=(id,k,x,y,max,ex,gp)=>{const g9=gp|0;const z=zOf9(id);if(!z)return [];const NW=z.NW,NH=z.NH,I9=new Int32Array((NW+1)*(NH+1));for(let t=0;t<NH;t++){let a=0;for(let l=0;l<NW;l++){if(isLand(z,l,t))a++;I9[(t+1)*(NW+1)+l+1]=I9[t*(NW+1)+l+1]+a}}
   const cs=[],near=(L,x0,y0,q)=>L.some(o=>{const p=brSz(k,o.r);return !(o.x0+p[0]+g9<=x0||x0+q[0]+g9<=o.x0||o.y0+p[1]+g9<=y0||y0+q[1]+g9<=o.y0)}),X0=z.X0,Y0=z.Y0,C9=frC(k),wl=(l,t)=>l>=0&&t>=0&&l<NW&&t<NH&&FRT.has(z.G[t*NW+l])&&!inShop(z,l,t);
@@ -30133,21 +30142,21 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const wrC=(b,on)=>{const z=b.z;for(let i=0;i<b.ix.length;i++){const j=b.ix[i];z.G[j]=on?b.g1[i]:b.g0[i];z.A[j]=on?b.a1[i]:b.a0[i];if(z.one)W1.wtSet(j,on?(z.AR[b.a1[i]]||{}).n?z.AR[b.a1[i]].nm:'':'gravel')}};
  /* วางร้าน o = {id,k,n,z,r,x0,y0,X} คืนรายการจุดที่ต้องลงตาราง W (ผู้เรียกเป็นคนลงและถอน) วางไม่ได้คืนข้อความเหตุ */
  const brAdd=o=>{const z=zOf9(o.z);if(DYN.has(o.id))return 'มีอยู่แล้ว';const f=brFit(o.z,o.k,o.r,o.x0,o.y0);if(f)return f.w;if(z.one&&!z.A)z.A=new Uint8Array(z.NW*z.NH);
-  const k=o.k,r=o.r|0,P=brPlot(k),q=brWH(P),PH='\u0001',nx=t=>dirR(r,t).split(PH).join(o.n),TX=brTx(k,PH),src=k==='s'?W1.STO.n:k==='r'?W1.RC.n:k==='m'?W1.MKT.n:W1.CAF.n,n=q[0]*q[1],b={mk:o.id,z,k,n:o.n,r,x0:o.x0,y0:o.y0,ox:o.x0-P[0],oy:o.y0-P[1],dx:o.x0-P[0]-z.X0,dy:o.y0-P[1]-z.Y0,X:o.X||[],zid:z.id,R:W1.RC,ix:new Int32Array(n),g0:new Uint8Array(n),a0:new Uint8Array(n),g1:new Uint8Array(n),a1:new Uint8Array(n),ar:[],c:n,p:0},AX={};let i=0,wd=0;
+  const k=o.k,r=o.r|0,P=brPlot(k),q=brWH(P),PH='\u0001',nx=t=>dirR(r,t).split(PH).join(o.n),TX=brTx(k,PH),src=srcN(k),n=q[0]*q[1],b={mk:o.id,z,k,n:o.n,r,x0:o.x0,y0:o.y0,ox:o.x0-P[0],oy:o.y0-P[1],dx:o.x0-P[0]-z.X0,dy:o.y0-P[1]-z.Y0,X:o.X||[],zid:z.id,R:W1.RC,ix:new Int32Array(n),g0:new Uint8Array(n),a0:new Uint8Array(n),g1:new Uint8Array(n),a1:new Uint8Array(n),ar:[],c:n,p:0},AX={};let i=0,wd=0;
   for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++){const g=W1.G[t*W1.N+l],w=WK[g],nm=w?W1.wTop(l,t,g):W1.bTop(l,t,l,t),a=brRot(r,q[0],q[1],l-P[0],t-P[1]),j=(o.y0-z.Y0+a[1])*z.NW+o.x0-z.X0+a[0];
    if(!TX[nm])throw new Error('ช่องของแปลงร้านไม่รู้จัก '+nm);if(!AX[nm]){AX[nm]=arNew(z,w?{k:o.id+'_'+nm,nm,n:nx(TX[nm]),sf:'m5'+nm,bk:'',bt:'',lane:0,paid:0}:{k:o.id+'_'+nm,nm,n:'',sf:'',bk:nm,bt:nx(TX[nm]),lane:0,paid:0});b.ar.push(AX[nm])}
    b.ix[i]=j;b.g0[i]=z.G[j];b.a0[i]=z.A[j];b.g1[i]=g;b.a1[i]=AX[nm];if(w)wd++;if(WK[z.G[j]])wd--;i++}
-  const L=[];W1.PT.forEach(w=>{const l=w.x-W1.X0,t=w.y-W1.Y0;if(!inA(l,t,P)||BJOB[w.npc]||w.npc==='mwlot'||b.X.includes(w.npc))return;const c=brW(b,l,t),v={z:z.id,n:nx(String(w.n).split(src).join(PH)),x:c[0],y:c[1],mw:1,mk:o.id};if(w.npc){v.npc=w.npc;v.fk=1;v.obj=1;v.vo='none'/* ตัวเล่นเสียงคนประจำของโลกผู้ฝึกตนต้องไม่เล่นให้ชั้นวางและตู้ ร้านมีเสียงของตัวเองอยู่แล้ว */}L.push(v)});b.p=L.length;
-  b.wd=wd;DYN.set(o.id,b);wrC(b,1);if(!z.one)z.walk+=wd;(k==='r'?RCB:k==='m'?MKB:BR).push(b);sumSet(z);try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}return L};
- const brDel=id=>{const b=DYN.get(id);if(!b)return false;const z=b.z;DYN.delete(id);wrC(b,0);if(!z.one)z.walk-=b.wd;b.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop();const L=b.k==='r'?RCB:b.k==='m'?MKB:BR,i=L.indexOf(b);if(i>=0)L.splice(i,1);sumSet(z);try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}return true};
+  const L=[];W1.PT.forEach(w=>{const l=w.x-W1.X0,t=w.y-W1.Y0;if(!inA(l,t,P)||w.npc==='mwlot'||b.X.includes(w.npc))return;const c=brW(b,l,t),v={z:z.id,n:nx(jobN(w,z).split(src).join(PH)),x:c[0],y:c[1],mw:1,mk:o.id};if(w.sk!==undefined)v.sk=w.sk;if(w.npc){v.npc=w.npc;v.fk=1;v.obj=1;v.vo='none'/* ตัวเล่นเสียงคนประจำของโลกผู้ฝึกตนต้องไม่เล่นให้ชั้นวางและตู้ ร้านมีเสียงของตัวเองอยู่แล้ว */}L.push(v)});b.p=L.length;
+  b.wd=wd;DYN.set(o.id,b);wrC(b,1);if(!z.one)z.walk+=wd;lsK(k).push(b);sumSet(z);try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}return L};
+ const brDel=id=>{const b=DYN.get(id);if(!b)return false;const z=b.z;DYN.delete(id);wrC(b,0);if(!z.one)z.walk-=b.wd;b.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop();const L=lsK(b.k),i=L.indexOf(b);if(i>=0)L.splice(i,1);sumSet(z);try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}return true};
  const brRe=zid=>{const z=zOf9(zid);if(!z)return;DYN.forEach(b=>{if(b.z===z)wrC(b,1)})};/* เขียนร้านที่วางเพิ่มของเขตลงกริดใหม่ (ตัวซ่อมกริดสร้างผังตั้งต้นคืนก่อนแล้ว) */
  const brAt=(x,y)=>{for(const b of DYN.values())if(b.z===zB(x,y)&&brDst(b,x,y)<=0)return b;return null};
  /* รอบ 358 (B358-01 กฎเหล็กข้อ 51): จุดนี้อยู่ในร้านหลังไหน ร้านต้นฉบับคืนว่าง สาขาคืนรหัสของหลังนั้น ร้านชนิดเดียวกันคนละหลังต้องไม่ใช่ที่เดียวกัน */
  const bK=(x,y)=>{for(const b of BR)if(brDst(b,x,y)<=0)return b.mk||b.z.id+b.k;return ''};
  /* ลานของตลาดนัดและร้านเช่ารถ (กลางแจ้ง ไม่มีผนัง): จุดนี้อยู่ลานไหน และลานชนิดนั้นที่ใกล้ (x,y) ที่สุดคือลานไหน */
- const lotK=(x,y)=>{for(const L of [MKB,RCB])for(const b of L)if(brDst(b,x,y)<=0)return {k:b.k,id:b.mk||b.z.id+b.k};const z=zB(x,y);if(z&&z.one)for(const k of ['m','r'])if(pDst(brPlot(k),x-z.X0,y-z.Y0)<=0)return {k,id:z.id+k};return null};
- const lotN=(k,x,y)=>{const b=brNr(k==='m'?MKB:RCB,x,y),z=zB(x,y);return b?b.mk||b.z.id+b.k:z?z.id+k:''};
- const brOk=id=>{const b=DYN.get(id);if(!b)return 'ร้านหายจากผัง';const z=b.z;for(let i=0;i<b.ix.length;i++)if(z.G[b.ix[i]]!==b.g1[i]||z.A[b.ix[i]]!==b.a1[i])return 'ผังร้านไม่ตรง';return (b.k==='r'?RCB:b.k==='m'?MKB:BR).includes(b)?'':'ร้านหายจากทะเบียน'};
+ const lotK=(x,y)=>{for(const L of [MKB,RCB,GDB])for(const b of L)if(brDst(b,x,y)<=0)return {k:b.k,id:b.mk||b.z.id+b.k};const z=zB(x,y);if(z&&z.one)for(const k of ['m','r'])if(pDst(brPlot(k),x-z.X0,y-z.Y0)<=0)return {k,id:z.id+k};return null};
+ const lotN=(k,x,y)=>{const b=brNr(lsK(k),x,y),z=zB(x,y);return b?b.mk||b.z.id+b.k:z?z.id+k:''};
+ const brOk=id=>{const b=DYN.get(id);if(!b)return 'ร้านหายจากผัง';const z=b.z;for(let i=0;i<b.ix.length;i++)if(z.G[b.ix[i]]!==b.g1[i]||z.A[b.ix[i]]!==b.a1[i])return 'ผังร้านไม่ตรง';return lsK(b.k).includes(b)?'':'ร้านหายจากทะเบียน'};
  /* ---------- รอบ 356 (กฎเหล็กข้อ 50 รอบห้าของ maker-next): แผนที่ใหม่ ถนน และจุดต่อถนน สร้างระหว่างเล่น (src/game/maker-road.js เรียก) ----------
     mzAdd ที่โล่งผืนใหม่ เดินได้และรถขับได้ทั้งผืน มีกำแพงขอบสองช่อง ไม่อยู่ใน ZS
     rdSet วางถนนของเขตใหม่ทั้งชุด: คืนพื้นเดิมทุกช่องก่อน แล้วลงทางเท้า ผิวถนน ทางแยก และทางม้าลายของทุกเส้นพร้อมกัน ถนนที่ตัดกันจึงถูกต้องไม่ว่าเส้นไหนมาก่อน
@@ -30220,7 +30229,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    for(let t=P[1];t<=P[3];t++)for(let l=P[0];l<=P[2];l++)if(z.G[(t+b.dy)*z.NW+l+b.dx]!==W1.G[t*W1.N+l])bad9++;
    if(bad9||b.c!==(P[2]-P[0]+1)*(P[3]-P[1]+1))o.push(b.n+' ผังไม่ตรงต้นฉบับ '+bad9+' ช่อง');
    const L=z.PT.filter(w=>{const q=brL(w.x,w.y);return !!q&&q[0]>=P[0]&&q[0]<=P[2]&&q[1]>=P[1]&&q[1]<=P[3]});
-   if(!b.p||L.length!==b.p||!L.some(w=>w.npc===(b.k==='s'?'mwcash':'mwcfo'))||L.some(w=>/รื่นรมย์/.test(w.n)||!!BJOB[w.npc]))o.push(b.n+' จุดในร้านไม่ครบหรือชื่อผิด');
+   if(!b.p||L.length!==b.p||!L.some(w=>w.npc===(b.k==='s'?'mwcash':'mwcfo'))||L.some(w=>/รื่นรมย์/.test(w.n))||!BJOB[b.k].every(n=>L.some(w=>w.npc===n)))o.push(b.n+' จุดในร้านไม่ครบหรือชื่อผิด');
    if(!WK[z.G[(P[1]+b.dy-1)*z.NW+fc[0]+b.dx]]||!WK[z.G[(P[1]+b.dy-1)*z.NW+fc[2]+b.dx]])o.push(b.n+' หน้าร้านไม่ติดทางเท้า');
    const q=brL(b.ox+P[0],b.oy+P[3]),q2=W9&&W9.lq?W9.lq(b.ox+P[0],b.oy+P[3]):null,r=brO(b.ox+P[0],b.oy+P[1],b.k);
    if(!q||q[0]!==P[0]||q[1]!==P[3]||!r||r[0]!==b.ox||r[1]!==b.oy||brN(b.ox+P[0],b.oy+P[1])[b.k]!==b.n||(brL(b.ox+P[0]-1,b.oy+P[1])!==null&&!BR.some(q=>q.mk&&brDst(q,b.ox+P[0]-1,b.oy+P[1])<=0)))o.push(b.n+' แปลงพิกัดผิด');
@@ -30462,7 +30471,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const gOpen254=()=>{try{menu('คู่มือ '+TT254,GD254.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 254',e)}};
  const gPut254=()=>{let f=0;try{const G0=PV9.__GOPEN=PV9.__GOPEN||{};if(G0.r254!==gOpen254){G0.r254=gOpen254;f++}}catch(e){}
   try{const GX=PV9.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT254);if(!e){GX.push([TT254,GD254.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD254.length||e[1].some((t,i)=>t!==GD254[i])){e[1]=GD254.slice();f++}}}catch(e){}return f};
- MW.reg('dist',{DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brGap,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,bK,lotK,lotN,ZD,RDZ,LK,mzAdd,mzLook,mzDel,mzOk,rdSet,rdFit,rdOk,rdAt,rdCan,lkAt,LK0,opAt,lkAll,lkWay,lkZs,lkLane,DXL,DYL,sgs,HF,zmOf:id=>ZM[id]||null,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+ MW.reg('dist',{GDB,BJOB,DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brGap,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,bK,lotK,lotN,ZD,RDZ,LK,mzAdd,mzLook,mzDel,mzOk,rdSet,rdFit,rdOk,rdAt,rdCan,lkAt,LK0,opAt,lkAll,lkWay,lkZs,lkLane,DXL,DYL,sgs,HF,zmOf:id=>ZM[id]||null,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO);gPut244();gPut254()},start:()=>{sfPut();bedPut();scnPut()},
   tick:now=>{fkTick(now);if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();gPut254();if(MW.started){nPut244();if(newsOk244())D.nw=1;if(!newsOk254())nPut254()}}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});
@@ -31443,6 +31452,7 @@ yield 0;
    ช่องเซฟใหม่ (ค่าเริ่มต้น 0 เซฟเก่าใช้ได้): fp0 ถึง fp9 ft0 ถึง ft9 fw0 ถึง fw9 fcn fod fom fhv fkg fen
    รอบ 259 (ผู้บงการสั่ง 20 ธ.ค. 2569 19:59 "ทำไมไม่ให้มันทำได้ทุกเมือง"): สวนผักชุมชนครบ 4 ย่าน (เกาะเมือง รื่นรมย์ แสงตะวัน สถานีรถไฟอยุธยา) แห่งละ 10 แปลง แปลงของแต่ละแห่งแยกกัน
    ช่องเซฟเพิ่ม fp10 ถึง fp39 ft10 ถึง ft39 fw10 ถึง fw39 (สวนที่ g ใช้ช่อง g x 10 ถึง g x 10 + 9 เกาะเมืองคงช่องเดิม) บัว ใบสั่งซื้อ และยอดสะสมใช้ร่วมกันทุกแห่ง
+   รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07): สวนที่สร้างเพิ่มจากเครื่องมือสร้างของ ไม่เกิน 4 แห่ง (XG) แห่งละ 10 แปลง ช่องเซฟ 40 ถึง 79 สวนที่ยืนอยู่ดูจากตำแหน่ง ไม่ใช่จากเขต ถอนสวนแล้วผักยังอยู่ในเซฟ
    ผังทุกแห่งคัดลอกจากผังเกาะเมือง (W1.FLAY ใน worldSystem.js) แผงเมล็ดพันธุ์และแผงรับซื้อของสวนใหม่อยู่ข้างทางเข้าสวน ของเกาะเมืองยังอยู่ในตลาดเจ้าพรหม ===== */
 try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const DS=MW.sys.dist,IS=DS&&DS.ISLE,FG=IS&&IS.FARM;if(!IS||!DS.ZM||!DS.ZM.mw4||!FG)throw new Error('ไม่มีผังสวนผักบนเกาะเมือง');
@@ -31464,7 +31474,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
  /* ---------- ข้อมูล (แหล่งอยู่ใน docs/rules/modern-world-add-r257.md) ----------
     ผัก: รหัสย่อ ชื่อ วันเก็บเกี่ยวนับจากวันหยอดเมล็ด ผลผลิตเต็มต่อแปลง (กิโลกรัม ค่าตั้งของเกม แปลงละราว 2 ตารางเมตร) ราคารับซื้อต่อกิโลกรัม (บาท) */
- const NP=10,MOIST=3,PKT=3,SEEDP=35,OPCT=30,NG=GDN.length,NS=NG*NP;/* รอบ 259: NS จำนวนแปลงทั้งหมดของผู้เล่นหนึ่งคน */
+ const NP=10,MOIST=3,PKT=3,SEEDP=35,OPCT=30,NG=GDN.length,NS=NG*NP,NX=4,NA=NS+NX*NP;/* รอบ 259: NS จำนวนแปลงของสวนเดิม รอบ 373: NX สวนที่สร้างเพิ่มได้มากสุด NA จำนวนช่องแปลงทั้งหมดในเซฟ */
+ /* รอบ 373 สวนที่สร้างเพิ่ม: เลขสวน 4 ถึง 7 -> สวน (รูปเดียวกับ GDN) pts จุดของสวนนั้น */
+ const XG=new Map(),gds=()=>XG.size?GDN.concat([...XG.values()].sort((a,b)=>a.g-b.g)):GDN,gBy=g=>GDN[g]||XG.get(g)||null;
  const CR=[['mg','ผักบุ้งจีน',25,3,20],['cs','กวางตุ้ง',30,3,16],['lt','ผักกาดหอม',30,2,45],['so','ต้นหอม',30,3,40],['kl','คะน้า',45,3,10],
   ['co','ผักชี',45,2,60],['cu','แตงกวา',50,4,25],['yb','ถั่วฝักยาว',50,3,20],['cb','กะหล่ำปลี',60,5,10]].map((a,i)=>({i,k:a[0],n:a[1],d:a[2],y:a[3],p:a[4],s:'zgs'+a[0],o:'zgp'+a[0]}));
  const FZ=[{b:1,id:'zgfw',n:'ปุ๋ยมูลไส้เดือน',p:59,u:4,pc:15},{b:2,id:'zgfc',n:'ปุ๋ยเคมีสูตร 16-16-16',p:109,u:10,pc:25}];
@@ -31485,7 +31497,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const needOf=c=>Math.ceil(c.d/MOIST);
  const yOf=(c,f,w,g)=>Math.max(1,Math.round(c.y*(.5+.5*Math.min(1,(g?needOf(c):w)/needOf(c)))*(1+(f&1?FZ[0].pc/100:0)+(f&2?FZ[1].pc/100:0))))*(g?2:1);
  /* รอบ 266: ฝนรดน้ำให้แปลง (คิดจากเวลา ไม่แก้เซฟ): ดินแห้งแล้วฝนตกเมื่อไร นับเป็นรดหนึ่งครั้ง ณ เวลานั้น ดินชุ่มต่ออีก 3 วัน คืน [ครั้งที่รดรวมฝน เวลารดล่าสุด ครั้งที่ฝนรดให้] */
- const rainW=(k,c,t0,wl,w,need,now)=>{let n=0;try{const X=MW.sys.wx;if(!X||!X.rainFrom||!(t0>0))return [w,wl,0];const D=DAYR(),r=X.rgOf(GDN[Math.floor(k/NP)].z),e=Math.min(now,t0+c.d*D);let a=wl>0?wl+MOIST*D:t0;while(w<need&&a<e){const h=X.rainFrom(r,a,e);if(!(h>0))break;w++;n++;wl=h;a=h+MOIST*D}}catch(x){bad('ฝนรดน้ำแปลง',x)}return [w,wl,n]};
+ const rainW=(k,c,t0,wl,w,need,now)=>{let n=0;try{const X=MW.sys.wx;if(!X||!X.rainFrom||!(t0>0))return [w,wl,0];const D=DAYR(),gz=gBy(Math.floor(k/NP));if(!gz)return [w,wl,0];/* สวนถูกถอนอยู่ ไม่มีฝน */const r=X.rgOf(gz.z),e=Math.min(now,t0+c.d*D);let a=wl>0?wl+MOIST*D:t0;while(w<need&&a<e){const h=X.rainFrom(r,a,e);if(!(h>0))break;w++;n++;wl=h;a=h+MOIST*D}}catch(x){bad('ฝนรดน้ำแปลง',x)}return [w,wl,n]};
  const plot=(k,now)=>{const v=num('fp'+k),c=cOf(v);if(!c)return null;const D=DAYR(),t0=num('ft'+k),need=needOf(c),g=gOf(v),rw=g?[need,num('fw'+k),0]:rainW(k,c,t0,num('fw'+k),Math.min(wOf(v),need),need,now),w=rw[0],wl=rw[1],age=Math.max(0,(now-t0)/D),f=fOf(v);
   return {k,c,v,t0,wl,rn:rw[2],age,left:Math.max(0,c.d-age),ready:age>=c.d,need,w,f,g,moist:wl>0?Math.max(0,wl+MOIST*D-now)/D:0,yld:yOf(c,f,w,g)}};
  const stage=p=>{if(p.ready)return 'พร้อมเก็บผลผลิต';const r=p.age/p.c.d;return r<.1?'เพิ่งหยอดเมล็ด รอต้นงอก':r<.4?'เป็นต้นกล้า':r<.8?'กำลังโต':'ใกล้เก็บผลผลิต'};
@@ -31495,8 +31507,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   return 'แปลงที่ '+(k%NP+1)+' '+p.c.n+' '+(p.ready?'เก็บได้แล้ว ราว '+p.yld+' กิโลกรัม':'เก็บได้ในอีก '+dTxt(p.left)+(p.moist>0?' ดินชุ่ม':' ดินแห้ง'))};
  /* รอบ 259: สถานะแปลงของสวนที่ g ทุกแปลง แล้วสรุปสวนแห่งอื่นที่มีผักของผู้เล่น */
  /* รอบ 266: เป็นรายการ แปลงละบรรทัด แล้วตามด้วยสวนแห่งอื่น */
- const allL=g=>{const d=GDN[g]||GDN[0],now=srv(),L=[];for(let k=0;k<NP;k++)L.push(pLine(d.g*NP+k,now));
-  return L.concat(GDN.filter(x=>x!==d).map(x=>{let n=0,m=0;for(let k=0;k<NP;k++){const p=plot(x.g*NP+k,now);if(p){n++;if(p.ready)m++}}return n?x.n+' '+n+' แปลง'+(m?' เก็บได้ '+m+' แปลง':''):''}).filter(t=>!!t))};
+ const allL=g=>{const d=gBy(g)||GDN[0],now=srv(),L=[];for(let k=0;k<NP;k++)L.push(pLine(d.g*NP+k,now));
+  return L.concat(gds().filter(x=>x!==d).map(x=>{let n=0,m=0;for(let k=0;k<NP;k++){const p=plot(x.g*NP+k,now);if(p){n++;if(p.ready)m++}}return n?x.n+' '+n+' แปลง'+(m?' เก็บได้ '+m+' แปลง':''):''}).filter(t=>!!t))};
  const bagOf=()=>{const s=ST();return (s&&s.get('bag'))||{}};
  const hasCan=()=>(bagOf()[CAN.id]|0)>0;
  const canTxt=()=>hasCan()?'น้ำเหลือรดได้ '+num('fcn')+' แปลง':'ยังไม่มีบัว';
@@ -31506,17 +31518,22 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   'เติมน้ำใส่บัวที่ก๊อกน้ำ เต็มบัวรดได้ 2 แปลง','รดแล้วดินชุ่ม '+MOIST+' วัน รดครบทุกรอบได้ผลเต็ม ไม่รดได้ครึ่งเดียว','ฝนตกรดน้ำให้เอง',
   ...FZ.map(z=>z.n+' '+z.p+' บาท ใส่ได้ '+z.u+' แปลง ได้ผลเพิ่มร้อยละ '+z.pc),'ปุ๋ยใส่ได้อย่างละครั้งต่อการปลูก',
   'โตแล้วกด Enter ที่แปลงเพื่อเก็บ','ขายที่'+BY.n+' เปิด '+BY.o+' ถึง '+BY.c+' นาฬิกา']);
+ /* รอบ 373: วิธีปลูกที่ผู้เล่นฟัง นับสวนที่สร้างเพิ่มด้วย */
+ const howL=()=>XG.size?['มีสวน '+gds().length+' แห่ง แห่งละ '+NP+' แปลง ไม่เสียค่าเช่า ผักแยกกัน'].concat(HOW.slice(1,1+NG),gds().slice(NG).map(d=>d.n+' อยู่'+d.loc),HOW.slice(1+NG)):HOW;
  const CTXT=()=>CR.map(c=>c.n+' '+c.d+' วัน ได้ราว '+c.y+' กิโลกรัม กิโลกรัมละ '+c.p+' บาท');
  /* ---------- ที่ตั้ง ---------- */
  /* รอบ 259: จุดของสวนทุกแห่ง (จุดของย่านรื่นรมย์อยู่ในรายการจุดของ worldSystem.js ย่านอื่นอยู่ในรายการของตัวสร้างเมือง) เขตที่ยืนอยู่ดูจากตำแหน่งจริงทุกครั้ง */
  const FNPC={mwfpl:1,mwftp:1,mwfsg:1,mwfag:1,mwfby:1};
  const FPT=(()=>{try{return DS.PTL.concat(W1.PT||[]).filter(w=>!!w&&!!FNPC[w.npc])}catch(e){return []}})();
  const zid=()=>{try{const z=MW.zone(S.x,S.y);return z&&z.id?z.id:''}catch(e){return ''}};
- const gHere=()=>{try{if(!MW.inMw)return null;const id=zid();return GDN.find(d=>d.z===id)||null}catch(e){return null}};
- const gOfS=k=>GDN[Math.floor(k/NP)]||null;
+ /* รอบ 373: เขตเดียวมีได้หลายสวน สวนที่ยืนอยู่คือสวนที่กรอบ แผงเมล็ดพันธุ์ หรือแผงรับซื้ออยู่ใกล้สุด (กฎเหล็กข้อ 51) */
+ const gDst=(d,x,y)=>{const g=d.F.G,l=x-d.X0,t=y-d.Y0;return Math.min(Math.max(g[0]-l,0,l-g[2],g[1]-t,t-g[3]),Math.hypot(l-d.F.AG[0],t-d.F.AG[1]),Math.hypot(l-d.F.BY[0],t-d.F.BY[1]))};
+ const gHere=()=>{try{if(!MW.inMw)return null;const id=zid(),L=gds().filter(d=>d.z===id);return L.length<2?L[0]||null:L.reduce((a,d)=>gDst(d,S.x,S.y)<gDst(a,S.x,S.y)?d:a)}catch(e){return null}};
+ const gOfS=k=>gBy(Math.floor(k/NP));
+ const pts=()=>{if(!XG.size)return FPT;let L=FPT;XG.forEach(d=>{L=L.concat(d.pts)});return L};
  const SW=()=>{const d=gHere();return d?d.sw:'ข้างทางเข้าสวนผักชุมชน หรือในตลาดเจ้าพรหมบนเกาะเมืองอยุธยา'};
- const ptOf=(npc,sk)=>FPT.find(q=>q.npc===npc&&(sk==null||q.sk===sk))||null;
- const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;FPT.forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
+ const ptOf=(npc,sk)=>pts().find(q=>q.npc===npc&&(sk==null||q.sk===sk))||null;
+ const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;pts().forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
  const at=(w,r)=>{try{if(!w||!MW.inMw||zid()!==w.z)return false;return Math.hypot(S.x-w.x,S.y-w.y)<=(r||2.6)}catch(e){return false}};
  const walkAny=w=>{try{if(w.z===W1.ZID){const l=w.x-W1.X0,t=w.y-W1.Y0;return l>=0&&t>=0&&l<W1.N&&t<W1.N&&!!W1.WK[W1.G[t*W1.N+l]]}return DS.walkAt(w.x,w.y)}catch(e){return false}};
  const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};/* รอบ 266 (ด่าน t_farm257 ค12 และ t_farm259 ข8 จับได้): รายการอ่านของสวนผัก (fgread) ต้องปิดเองเมื่อเดินห่างเหมือนเมนูเดิม */MWS.fgread=()=>{let p=null;for(const k of ['fgpl','fgag','fgby']){const q=MWS[k]();if(q){if(at(q,5))return q;p=p||q}}return p};
@@ -31527,7 +31544,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- ธุรกรรม: ทุกอย่างผ่าน ST.tx ทำไม่สำเร็จ = เหมือนไม่เคยกด ---------- */
  const bagRoom=(st,bg,id,add,mx)=>{const M=MKS(),KM=st.kmax(),have=bg[id]|0;if(have+add>mx)return 'max';if(!(id in bg)&&Object.keys(bg).length>=KM)return 'kinds';return ''};
  const take=(d,id,n)=>{const q=(d.bag[id]|0)-n;if(q<0)return false;if(q===0)delete d.bag[id];else d.bag[id]=q;return true};
- const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NS))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
+ const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NA)||!gOfS(k))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(plot(k,now)){FL.deny++;tell('แปลงที่ '+(k%NP+1)+' มีผักอยู่แล้ว',1);return false}if((bagOf()[c.s]|0)<1){FL.deny++;tell('ไม่มีเมล็ด'+c.n+' ซื้อที่'+AG.n,1);return false}
    if(!st.tx(d=>{st.why('mfpl,'+c.s);if(!take(d,c.s,1))return false;if((d['fp'+k]|0)!==0)return false;d['fp'+k]=pk(i,0,0);d['ft'+k]=now;d['fw'+k]=0},true)){tell('หยอดเมล็ดไม่สำเร็จ เมล็ดยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
    FL.pl++;FL.lk=Date.now()+1300;fx('mwbag',0);
@@ -31606,7 +31623,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    FL.sell++;let t=0;try{const A9=AUS();fx('mwbag',0);t=A9&&A9.cash?+A9.cash(pay,.6)||0:0}catch(e){}FL.lk=Date.now()+Math.min(3900,Math.round(t*1000)+1200);shut();
    tell('ขายผัก '+kg+' กิโลกรัม ได้ '+pay+' บาท',1);return true}catch(e){bad('ขายผัก',e);return false}};
  /* ---------- เมนู ---------- */
- const plotM=w=>{try{const k=w?w.sk:-1;if(!(k>=0&&k<NS))return;const b=busy();if(b)return tell(b,1);if(!ST())return tell('สวนผักยังใช้ไม่ได้ตอนนี้',1);
+ const plotM=w=>{try{const k=w?w.sk:-1;if(!(k>=0&&k<NA)||!gOfS(k))return;const b=busy();if(b)return tell(b,1);if(!ST())return tell('สวนผักยังใช้ไม่ได้ตอนนี้',1);
    const now=srv(),p=plot(k,now),bg=bagOf(),it=[];FL.ms=k;
    if(!p){CR.forEach(c=>{const n=bg[c.s]|0;if(n>0)it.push({t:'หยอดเมล็ด'+c.n+' โตใน '+c.d+' วัน เหลือ '+n+' แปลง',a:'pl',i:c.i})});
     if(!it.length)it.push({t:'ไม่มีเมล็ดพันธุ์ ซื้อที่'+AG.n,a:'no'})}
@@ -31615,15 +31632,15 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     it.push({t:'ถอนทิ้ง',a:'cl'})}
    it.push({t:'ทุกแปลงของคุณ',a:'all'},{t:'วิธีปลูกผัก',a:'how'},{t:'ปิดเมนู',a:'x'});
    menu(p?pLine(k,now):'แปลงที่ '+(k%NP+1)+' ว่าง',it,{mw:'fgpl',ent:x=>{if(!x)return;
-    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='all')return MW.read('แปลงของคุณ',allL(Math.floor(k/NP)),'fgread',()=>plotM(w));if(x.a==='how')return MW.read('วิธีปลูกผัก',HOW,'fgread',()=>plotM(w));if(x.a==='no')return tell(x.t,1);
+    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='all')return MW.read('แปลงของคุณ',allL(Math.floor(k/NP)),'fgread',()=>plotM(w));if(x.a==='how')return MW.read('วิธีปลูกผัก',howL(),'fgread',()=>plotM(w));if(x.a==='no')return tell(x.t,1);
     if(locked())return;if(x.a==='cl')return clearM(k);shut();if(x.a==='pl')return plant(k,x.i);if(x.a==='gd')return gold(k);if(x.a==='wt')return water(k);if(x.a==='fz')return fert(k,x.b);if(x.a==='hv')return harvest(k)}})}catch(e){bad('เมนูแปลงผัก',e)}};
  const clearM=k=>{try{const p=plot(k,srv());if(!p)return;menu('ถอน'+p.c.n+'ทิ้ง',[{t:'ยกเลิก',a:'n'},{t:'ยืนยัน ถอนทิ้ง ไม่ได้อะไรคืน',a:'y'}],
    {mw:'fgcl',ent:x=>{if(!x)return;shut();if(x.a==='y')return clear(k);tell('ยกเลิก',1)}})}catch(e){bad('เมนูยืนยันถอนผัก',e)}};
  const tapM=()=>{const b=busy();if(b)return tell(b,1);if(locked())return;fill()};
- const signM=()=>{try{const d=gHere();menu('ป้าย'+(d?d.n:'สวนผักชุมชน'),HOW.concat(CTXT()).map(t=>({t})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fgsg',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}tell(x.t,1)}})}catch(e){bad('ป้ายสวนผัก',e)}};
+ const signM=()=>{try{const d=gHere();menu('ป้าย'+(d?d.n:'สวนผักชุมชน'),howL().concat(CTXT()).map(t=>({t})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fgsg',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}tell(x.t,1)}})}catch(e){bad('ป้ายสวนผัก',e)}};
  const agM=()=>{try{const b=busy();if(b)return tell(b,1);if(!isOpen(AG)){FL.deny++;return tell(shutTxt(AG),1)}
    menu(AG.n,AGL().map(x=>({t:x.t,id:x.id})).concat([{t:'วิธีปลูกผัก',a:'how'},{t:'ปิดเมนู',a:'x'}]),{mw:'fgag',ent:x=>{if(!x)return;
-    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='how')return MW.read('วิธีปลูกผัก',HOW,'fgread',agM);buy(x.id)}})}catch(e){bad('เมนูแผงเมล็ดพันธุ์',e)}};
+    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='how')return MW.read('วิธีปลูกผัก',howL(),'fgread',agM);buy(x.id)}})}catch(e){bad('เมนูแผงเมล็ดพันธุ์',e)}};
  const byM=()=>{try{const b=busy();if(b)return tell(b,1);if(!isOpen(BY)){FL.deny++;return tell(shutTxt(BY),1)}
    const day=dayKey(),m=doneMask(day),bg=bagOf(),it=[];if(day)orders(day).forEach(o=>it.push({t:oLine(o,m&(1<<o.n),bg[o.c.o]|0),a:'or',n:o.n}));
    const L=sellL();L.forEach(x=>it.push({t:'ขาย'+x.c.n+' '+x.q+' กิโลกรัม ได้ '+x.v+' บาท',a:'s',i:x.c.i}));
@@ -31656,14 +31673,21 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- จุดที่กด Enter ได้ ตัวตรวจ และตัวซ่อม ---------- */
  const HND={mwfpl:plotM,mwftp:tapM,mwfsg:signM,mwfag:agM,mwfby:byM};
  const DO={mwfpl:'ดูแลแปลงผักของคุณ',mwftp:'เติมน้ำใส่บัวรดน้ำ',mwfsg:'ฟังป้ายสวนผักชุมชน',mwfag:'ซื้อเมล็ดพันธุ์ ปุ๋ย และบัวรดน้ำ',mwfby:'ขายผักและส่งของตามใบสั่งซื้อ'};
- const plotsOk=()=>{try{const s=ST();if(!s)return true;const now=srv()+120000;for(let k=0;k<NS;k++){const v=num('fp'+k),t=num('ft'+k),w=num('fw'+k);
+ const plotsOk=()=>{try{const s=ST();if(!s)return true;const now=srv()+120000;for(let k=0;k<NA;k++){const v=num('fp'+k),t=num('ft'+k),w=num('fw'+k);
    if(v===0){if(t!==0||w!==0)return false;continue}const c=cOf(v);if(!c||(v&15)>CR.length||wOf(v)>needOf(c))return false;if(!(t>1e12&&t<=now))return false;if(w!==0&&!(w>=t&&w<=now))return false}
    const cn=num('fcn');if(cn<0||cn>CAN.cap||(cn>0&&!hasCan()))return false;return true}catch(e){return false}};
  /* ซ่อม: ชนิดผักเสียล้างแปลงนั้น / เวลาหยอดเมล็ดล้ำอนาคตเริ่มนับจากตอนนี้ (ไม่ล้างผักของผู้เล่น) / เวลารดน้ำเสียนับเป็นยังไม่รด / น้ำในบัวเกินหรือไม่มีบัว ปรับให้ถูก */
- const fixPlots=()=>{try{const s=ST();if(!s)return;const now=srv();s.tx(d=>{for(let k=0;k<NS;k++){const v=d['fp'+k]|0,c=cOf(v);
+ const fixPlots=()=>{try{const s=ST();if(!s)return;const now=srv();s.tx(d=>{for(let k=0;k<NA;k++){const v=d['fp'+k]|0,c=cOf(v);
     if(v===0||!c||(v&15)>CR.length){d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;continue}if(wOf(v)>needOf(c))d['fp'+k]=pk(c.i,fOf(v),needOf(c));
     if(!(d['ft'+k]>1e12&&d['ft'+k]<=now+120000))d['ft'+k]=now;const w=d['fw'+k];if(w!==0&&!(w>=d['ft'+k]&&w<=now+120000))d['fw'+k]=0}
    if(!((d.bag||{})[CAN.id]>0))d.fcn=0;else d.fcn=Math.max(0,Math.min(CAN.cap,d.fcn|0))},true)}catch(e){bad('ซ่อมข้อมูลแปลงผัก',e)}};
+ /* ---------- รอบ 373 สวนที่สร้างเพิ่ม (src/game/maker-build.js เรียกตอนวางและถอน) o = {id,g9,n,z,loc} b แปลงที่วาง (brAdd ของตัวสร้างเมือง) L จุดของแปลงนั้น ---------- */
+ const xAdd=(o,b,L)=>{const g=NG+o.g9;if(!(o.g9>=0&&o.g9<NX)||XG.has(g))return false;const F1=W1.FARM1,to=(l,t)=>{const w=DS.brW(b,l,t);return [w[0]-b.z.X0,w[1]-b.z.Y0]},G=F1.G,c0=to(G[0],G[1]),c1=to(G[2],G[3]);
+  const p=L.filter(w=>!!FNPC[w.npc]);p.forEach(w=>{if(w.npc==='mwfpl')w.sk=g*NP+w.sk%NP});
+  XG.set(g,{g,id:o.id,z:o.z,n:o.n,loc:o.loc,sw:'ข้างทางเข้า'+o.n,X0:b.z.X0,Y0:b.z.Y0,pts:p,F:{G:[Math.min(c0[0],c1[0]),Math.min(c0[1],c1[1]),Math.max(c0[0],c1[0]),Math.max(c0[1],c1[1])],P:F1.P.map(q=>to(q[0],q[1])),TAP:to(...F1.TAP),SIGN:to(...F1.SIGN),AG:to(...F1.AG),BY:to(...F1.BY),ok:1,bad:''}});return true};
+ const xDel=id=>{for(const [g,d] of XG)if(d.id===id){XG.delete(g);return true}return false};
+ /* สวนที่สร้างเพิ่มครบไหม: แปลงครบ 10 เลขช่องไม่ซ้ำ จุดอยู่ในกรอบของตัวเอง เดินได้ และตัวหาสวนจากตำแหน่งได้สวนนั้นเอง */
+ const xOk=()=>{const u=new Set();for(const [g,d] of XG){const P=d.pts.filter(w=>w.npc==='mwfpl');if(P.length!==NP||d.pts.length!==NP+4)return d.n+' จุดไม่ครบ';for(const w of d.pts){const l=w.x-d.X0,t=w.y-d.Y0,q=d.F.G;if(l<q[0]||l>q[2]||t<q[1]||t>q[3])return d.n+' มีจุดนอกกรอบสวน';if(!walkAny(w))return d.n+' มีจุดที่เดินไม่ถึง'}for(const w of P){if(Math.floor(w.sk/NP)!==g||u.has(w.sk))return d.n+' เลขแปลงผิด';u.add(w.sk)}}return ''};
  const ALLT=()=>HOW.concat([...CTXT(),H257,TT257,H259],NB257,NB259,GD257,AGL().map(x=>x.t),Object.values(DO),...GDN.map(d=>allL(d.g)),orders(20261220).map(o=>oLine(o,0,0)),orders(20261221).map(o=>oLine(o,1,0)));
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    {const B=GDN.filter(d=>!(d.F.ok===1&&!d.F.bad));T(!B.length,'ผังสวนผักลงไม่ได้ '+B.map(d=>d.n+' '+(d.F.bad||'')).join(' '))}
@@ -31673,7 +31697,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    T(CR.length===9&&CR.every(c=>!!c.n&&Number.isInteger(c.d)&&c.d>=20&&c.d<=90&&Number.isInteger(c.y)&&c.y>=1&&c.y<=10&&Number.isInteger(c.p)&&c.p>0&&yOf(c,0,0)>=1&&yOf(c,3,needOf(c))>=c.y),'ตารางผักผิด');
    T(new Set(CR.map(c=>c.n)).size===CR.length&&new Set(CR.map(c=>c.k)).size===CR.length,'ชื่อหรือรหัสผักซ้ำ');
    T(itemsOk(),'ของของสวนผักยังไม่ลงทะเบียนในกระเป๋า');
-   const s=STM();T(!!s&&!!s.SCH&&['fcn','fod','fom','fhv','fkg','fen'].concat([...Array(NS)].flatMap((v,k)=>['fp'+k,'ft'+k,'fw'+k])).every(k=>!!s.SCH[k]),'ช่องเซฟของสวนผักไม่อยู่ในทะเบียนสถานะ');
+   const s=STM();T(!!s&&!!s.SCH&&['fcn','fod','fom','fhv','fkg','fen'].concat([...Array(NA)].flatMap((v,k)=>['fp'+k,'ft'+k,'fw'+k])).every(k=>!!s.SCH[k]),'ช่องเซฟของสวนผักไม่อยู่ในทะเบียนสถานะ');
    T(pk(8,3,needOf(CR[8]))<=4095&&needOf(CR[8])<=63,'ช่องแปลงผักเก็บค่าไม่พอ');
    const P=FPT.filter(w=>w.npc==='mwfpl');T(P.length===NS&&P.every(w=>walkAny(w))&&new Set(P.map(w=>w.sk)).size===NS&&P.every(w=>w.sk>=0&&w.sk<NS&&w.z===gOfS(w.sk).z),'แปลงผักไม่ครบหรือไม่อยู่บนช่องที่เดินได้');
    T(FPT.length===NS+4*NG&&GDN.every(d=>['mwftp','mwfsg','mwfag','mwfby'].every(n=>FPT.filter(w=>w.npc===n&&w.z===d.z&&walkAny(w)).length===1)),'ก๊อกน้ำ ป้าย หรือแผงของสวนผักไม่ครบทุกแห่งหรือไม่อยู่บนช่องที่เดินได้');
@@ -31688,7 +31712,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    T([20261220,20261221,20270101].every(d=>{const L=orders(d);return L.length===3&&new Set(L.map(o=>o.c.i)).size===3&&L.every(o=>o.q>=2&&o.q<=5&&o.pp>o.c.p)})&&orders(20261220).map(o=>o.c.i).join()===orders(20261220).map(o=>o.c.i).join(),'ใบสั่งซื้อประจำวันผิด');
    T(ALLT().every(t=>!MW.txtBad(t)),'มีข้อความเสีย');T(ALLT().every(t=>!/ในเกม|ของจริง|โลกจริง|โลกความจริง/.test(t)),'ข้อความของสวนผักเอ่ยถึงของจริงหรือคำว่าในเกม');
    T(MW.npcOk(HND,DO),'จุดของสวนผักไม่ได้ลงทะเบียน')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('farm',{GDN,NG,NS,FPT,FNPC,zid,gHere,gOfS,SW,near,walkAny,H259,NB259,NWS,FL,CR,FZ,CAN,AG,BY,NP,MOIST,PKT,SEEDP,OPCT,ITEMS,MINE,regItems,itemsOk,DAYR,cOf,fOf,wOf,pk,needOf,yOf,plot,stage,pLine,allL,dTxt,canTxt,
+ MW.reg('farm',{XG,gds,gBy,xAdd,xDel,xOk,howL,NX,NA,GDN,NG,NS,FPT,FNPC,zid,gHere,gOfS,SW,near,walkAny,H259,NB259,NWS,FL,CR,FZ,CAN,AG,BY,NP,MOIST,PKT,SEEDP,OPCT,ITEMS,MINE,regItems,itemsOk,DAYR,cOf,fOf,wOf,pk,needOf,yOf,plot,stage,pLine,allL,dTxt,canTxt,
   plant,water,fert,harvest,clear,fill,buy,AGL,dayKey,orders,doneMask,deliver,sellL,sell,plotM,clearM,tapM,signM,agM,byM,mTick,menuNear,sndNeed,plotsOk,fixPlots,
   H257,NB257,TT257,GD257,nPut,newsOk,gOpen,gPut,HND,DO,selfT,ALLT,HOW,
   init:()=>{regItems();MW.npcPut(HND,DO);gPut()},
@@ -35004,12 +35028,12 @@ yield 0;
  const WHY={no:'บัญชีนี้สร้างไม่ได้',off:'ใช้ได้เฉพาะตอนออนไลน์',old:'เซิร์ฟเวอร์ยังไม่พร้อม ลองใหม่ภายหลัง',slow:'กดถี่เกินไป รอสักครู่',name0:'ชื่อต้องยาว 2 ถึง 40 ตัวอักษร',name:'ชื่อนี้ใช้ไปแล้ว ตั้งชื่ออื่น',over:'ใกล้ของที่สร้างไว้ชิ้นอื่นเกินไป ขยับออก 2 ก้าว',at:'วางตรงนี้ไม่ได้',near:'ต้นทางกับปลายทางใกล้กันเกินไป',desc:'คำบรรยายยาวได้ 1 ถึง 120 ตัวอักษร',line:'ประโยคยาวได้ 1 ถึง 100 ตัวอักษร ไม่เกิน 5 ประโยค',goods:'เลือกของขาย 1 ถึง 30 อย่าง',price:'มีของที่ขายไม่ได้ในรายการ',cost:'ราคาต้องเป็น 1 ถึง 1,000,000,000',cost9:'เผยแพร่แล้วเปลี่ยนราคาไม่ได้ สร้างชิ้นใหม่แทน',base:'ต้นแบบนี้ใช้ไม่ได้',size:'ขนาดนี้ใช้ไม่ได้',full:'สร้างเต็มจำนวนแล้ว ลบของเก่าก่อน',gone:'ของชิ้นนี้ถูกลบไปแล้ว',draft:'ร้านนี้มีไอเทมฉบับร่าง เผยแพร่ไอเทมก่อน',zone:'แผนที่ที่ของนี้อยู่ยังไม่เผยแพร่',used:'มีร้านขายของชิ้นนี้อยู่ เอาออกจากร้านก่อน',held:'เคยเผยแพร่แล้ว ลบไม่ได้ เลิกเผยแพร่แทน',inside:'ในแผนที่นี้ยังมีของที่สร้างไว้ ลบหรือย้ายก่อน',none:'ไม่มีอะไรให้ย้อนกลับ',side:'กว้างและยาวได้ 1 ถึง 200 ก้าว',out:'กรอบล้นออกนอกแผนที่ ลดขนาดหรือขยับเข้ามา',lap:'ทับกับสถานที่อื่นที่สร้างไว้ ลดขนาดหรือขยับออก',floor:'พื้นแบบนี้ใช้ที่นี่ไม่ได้',amb:'เสียงบรรยากาศนี้ใช้ที่นี่ไม่ได้',walk:'ระยะเดินได้ 0 ถึง 20 ก้าว',hi:'คำทักยาวได้ไม่เกิน 100 ตัวอักษร',voice:'เสียงนี้ไม่มีในรายการ'};
  const send=async(m,then)=>{if(M.sd)return tell('รอเซิร์ฟเวอร์ตอบก่อน');M.sd=1;let r;try{r=await call(m)}finally{M.sd=0}if(r.w){snd('bump');return tell(WHY[r.w]||'ทำไม่สำเร็จ ลองใหม่')}if(r.h!==undefined)M.h=r.h;if(r.d&&okD(r.d))M.D.set(r.d.id,r.d);if(m.a==='del')M.D.delete(m.id);if(m.a==='undo')await pull();sync();if(mode==='play'||mode==='menu')then(r);else tell('บันทึกแล้ว')};/* คำตอบมาช้าได้ ผู้เล่นไปพิมพ์หรือยืนยันเรื่องอื่นอยู่ ห้ามเปิดเมนูทับ */
  const nIt=n=>cl(n).split(' ').sort().join(' '),nameBad=(k,n,id)=>{if(BADT.test(n))return 'ใช้คำนี้ในชื่อไม่ได้';if(k==='i'){const s=nIt(n);if(Object.keys(I).some(x=>x!==id&&nIt(I[x].n)===s))return WHY.name}if(k==='z'&&Z.some(z=>z.id!==id&&z.n===n))return WHY.name;return exk(k)?EX.nameBad(k,n,id):''};
- const askT=(q,a,b,cb)=>ask(q,v=>{const t=cl(v);if(t.length<a||t.length>b)return tell('ต้องยาว '+a+' ถึง '+b+' ตัวอักษร ยังไม่ได้บันทึก');if(BADT.test(t))return tell('มีคำที่ใช้ไม่ได้ ยังไม่ได้บันทึก');cb(t)}),askN=(k,id,cb)=>askT('ตั้งชื่อ'+KD[k].t,2,40,t=>{const e=nameBad(k,t,id);if(e)return tell(e);cb(t)});
+ const askT=(q,a,b,cb)=>ask(q,v=>{const t=cl(v);if(t.length<a||t.length>b)return tell('ต้องยาว '+a+' ถึง '+b+' ตัวอักษร ยังไม่ได้บันทึก');if(BADT.test(t))return tell('มีคำที่ใช้ไม่ได้ ยังไม่ได้บันทึก');cb(t)}),askN=(k,id,cb,tn)=>askT('ตั้งชื่อ'+(tn||KD[k].t),2,40,t=>{const e=nameBad(k,t,id);if(e)return tell(e);cb(t)});
  const boxBad=(z,r)=>{const cx=(r[0]+r[2])>>1,cy=(r[1]+r[3])>>1;return [r[0],cx,r[2]].every(x=>[r[1],cy,r[3]].every(y=>x>=0&&y>=0&&(zoneAt(x,y)||{}).id===z.id))?'':WHY.out},askD=(q,a,b,why,cb)=>ask(q,v=>{const s=String(v).trim(),n=/^\d+$/.test(s)?+s:-1;if(n<a||n>b)return tell(why);cb(n)},{num:1});
  /* ที่ยืนอยู่วางได้ไหม คืน {z,x,y} หรือข้อความเหตุ  คนและร้านวางช่องข้างหน้า ไม่ทับตัวผู้เล่น */
  const site=(k,id)=>{const z=zoneAt(S.x,S.y);if(!z)return 'ตรงนี้อยู่นอกแผนที่';if(S.fl||S.boat||S.alt>0)return 'ลงมายืนบนพื้นก่อน';const c=MW9().sys&&MW9().sys.car;if(c&&c.C&&c.C.on)return 'ลงจากรถก่อน';if(PRIV.test(z.id))return 'ที่นี่เป็นที่ส่วนตัวหรือในอาคาร วางไม่ได้';
   if(k==='p'){const o=M.D.get(id)||{};return boxBad(z,box({x:S.x,y:S.y,w:o.w,h:o.h}))||{z:z.id,x:S.x,y:S.y}}/* สถานที่เดินเข้าไปได้ วางตรงที่ยืน ครอบคนหรือร้านได้ */
-  const body=k!=='g'&&k!=='z',dx=[0,1,1,1,0,-1,-1,-1],dy=[-1,-1,0,1,1,1,0,-1],f=((S.f|0)%8+8)%8,C=body?[[dx[f],dy[f]]].concat(AR):[[0,0]],a=C.find(q=>(q[0]||q[1])?free(S.x+q[0],S.y+q[1],z):true);if(!a)return 'ไม่มีที่ว่างข้างตัว';const p={z:z.id,x:S.x+a[0],y:S.y+a[1]},w=W.find(q=>q.z===z.id&&q.mk!==id&&!q.fo&&!q.fk&&!q.crv&&!q.sky&&!(q.mk&&q.mk[2]==='p')&&far(q,p)<2);return w?'ใกล้ '+cl(w.n).slice(0,30)+' เกินไป ขยับออก 2 ก้าว':p};
+  const body=k!=='g'&&k!=='z',dx=[0,1,1,1,0,-1,-1,-1],dy=[-1,-1,0,1,1,1,0,-1],f=((S.f|0)%8+8)%8,C=body?[[dx[f],dy[f]]].concat(AR):[[0,0]],wet=q=>!!PV9.__SURF&&PV9.__SURF.at(S.x+q[0],S.y+q[1])==='water',a=C.find(q=>(q[0]||q[1])?free(S.x+q[0],S.y+q[1],z)&&!wet(q):true);if(!a)return C.some(wet)?'ข้างตัวเป็นน้ำ ขยับขึ้นฝั่งก่อน':'ไม่มีที่ว่างข้างตัว';/* รอบ 373 (B373-02): เดิมวางคนหรือร้านลงในน้ำได้ แล้วตัวตรวจแหล่งน้ำฟ้องค้าง */const p={z:z.id,x:S.x+a[0],y:S.y+a[1]},w=W.find(q=>q.z===z.id&&q.mk!==id&&!q.fo&&!q.fk&&!q.crv&&!q.sky&&!(q.mk&&q.mk[2]==='p')&&far(q,p)<2);return w?'ใกล้ '+cl(w.n).slice(0,30)+' เกินไป ขยับออก 2 ก้าว':p};
  M.site=site;const place=(k,id,cb)=>{const p=site(k,id);if(typeof p==='string')return tell(p);cb(p)};
  const make=d=>send({a:'put',d},r=>edit(r.d.id,0,'สร้างแล้ว เห็นคนเดียว ')),save1=(d,o,ix,t)=>send({a:'put',id:d.id,d:Object.assign({},d,o)},()=>edit(d.id,ix,t||'บันทึกแล้ว '));
  /* เลือกของขาย: ค้นด้วยคำ แล้วกดเพิ่มหรือเอาออก */
@@ -35033,14 +35057,14 @@ yield 0;
   i:{t:'ไอเทม',mk:()=>{if(inM())return tell('สร้างไอเทมได้ในโลกผู้ฝึกตน');askN('i','',n=>askT('พิมพ์คำอธิบาย',1,120,d=>steps('ใช้แล้วได้อะไร',[{t:'ของที่ระลึก ใช้แล้วอ่านคำอธิบาย',v:KS}].concat(effs().map(id=>({t:'เหมือน '+shortN(id)+' '+(I[id].u==='hp'?'ฟื้นเลือด':'ฟื้นปราณ'),v:id}))),e=>askP(p=>make({k:'i',n,d,e,p})))))},ed:d=>[{t:'แก้คำอธิบาย',f:ix=>askT('พิมพ์คำอธิบายใหม่',1,120,t=>save1(d,{d:t},ix))}].concat(d.pb?[]:[{t:'เปลี่ยนราคา ตอนนี้ '+priceFull(d.p),f:ix=>askP(p=>save1(d,{p},ix))}])},
   z:{t:'แผนที่',mk:()=>place('z','',a=>{if(wld(zOf(a.z))!=='x')return tell('สร้างแผนที่ได้ในโลกผู้ฝึกตน');askN('z','',n=>steps('บรรยากาศเหมือนที่ไหน',tpls().map(z=>({t:cl(z.n)+' '+z.mons.map(k=>MD[k]?MD[k].n:'').filter(Boolean).slice(0,2).join(' '),v:z.id})),e=>steps('กว้างยาวเท่าไร',[400,500,700,1000].map(w=>({t:w+' ก้าว',v:w})),w=>steps('มีอสูรไหม',[{t:'มี แบบเดียวกับต้นแบบ',v:1},{t:'ไม่มี',v:0}],m=>make({k:'z',n,e,w,m,...a})))))}),ed:d=>[{t:d.m?'เอาอสูรออก':'ใส่อสูรแบบต้นแบบ',f:ix=>save1(d,{m:d.m?0:1},ix)}].concat(lookE(d))},
   g:{t:'ทางเชื่อม',mk:()=>place('g','',a=>{if(!M.pt||!zOf(M.pt.z)){M.pt=a;home(5);return tell('จำต้นทางแล้ว ไปยืนที่ปลายทางแล้วกดซ้ำ')}const b=M.pt;if(wld(zOf(a.z))!==wld(zOf(b.z)))return tell('เชื่อมข้ามโลกไม่ได้');if(a.z===b.z&&far(a,b)<=3)return tell(WHY.near);askN('g','',n=>{M.pt=null;make({k:'g',n,...b,b:a})})}),ed:d=>[{t:'ย้ายปลายทางมาตรงนี้ ตอนนี้อยู่ที่'+nmZ(d.b.z),f:ix=>place('g',d.id,a=>{if(wld(zOf(a.z))!==wld(zOf(d.z)))return tell('ย้ายข้ามโลกไม่ได้');if(a.z===d.z&&far(a,d)<=3)return tell(WHY.near);save1(d,{b:a},ix,'ย้ายแล้ว ')})}]}};
- const ks=Object.keys(KD),lbl=d=>KD[d.k].t+' '+d.n+(d.on?'':' ฉบับร่าง'+(d.by?'จากผู้ช่วย':''))+(d.z?' ที่'+nmZ(d.z):'');
- const home=(ix,p)=>menu((p||'')+TT,ks.map(k=>({t:k==='g'&&M.pt?'วางปลายทางของทางเชื่อมตรงนี้':'สร้าง'+KD[k].t+(k==='i'?'':k==='g'?' เริ่มจากตรงนี้':'ตรงนี้'),f:()=>KD[k].mk()})).concat(M.pt?[{t:'ลืมต้นทางที่จำไว้',f:()=>{M.pt=null;home(0,'ลืมแล้ว ')}}]:[],[{t:'ของที่สร้างไว้ '+M.D.size+' ชิ้น',f:()=>list(0)},{t:'ย้อนกลับครั้งล่าสุด'+(M.h?'':' ไม่มี'),f:()=>send({a:'undo'},r=>home(0,'ย้อนกลับแล้ว '+(r.gone?'เอา '+r.n+' ออก ':r.n+' กลับเป็นแบบเดิม ')))}]),{i:ix|0,back:()=>A.msgset('mk'),backT:'กลับ',ent:x=>x.f()});
- const list=(ix,p)=>{const L=[...M.D.values()].reverse();if(!L.length)return home(0,'ยังไม่มีของที่สร้าง ');const H=mine9(),n=H.length?1:0;menu((p||'')+'ของที่สร้างไว้',(n?[{t:'เผยแพร่ฉบับร่างจากผู้ช่วยทั้งหมด '+H.length+' ชิ้น',f:()=>conf('ให้ผู้เล่นทุกคนเห็น '+H.length+' ชิ้น',pubAll)}]:[]).concat(L.map(d=>({t:lbl(d),id:d.id}))),{i:Math.min(p||ix?(ix|0)+n:0,L.length-1+n),back:()=>home(ks.length),backT:'กลับ',ent:x=>x.f?x.f():edit(x.id,0)})};
+ /* also = บรรทัดสร้างเพิ่มของชนิดเดียวกัน (รอบ 373 สวนผักอยู่ในชนิด b) */const ks=Object.keys(KD),also=()=>ks.flatMap(k=>KD[k].also||[]),lbl=d=>(KD[d.k].tn?KD[d.k].tn(d):KD[d.k].t)+' '+d.n+(d.on?'':' ฉบับร่าง'+(d.by?'จากผู้ช่วย':''))+(d.z?' ที่'+nmZ(d.z):'');
+ const home=(ix,p)=>menu((p||'')+TT,ks.map(k=>({t:k==='g'&&M.pt?'วางปลายทางของทางเชื่อมตรงนี้':'สร้าง'+KD[k].t+(k==='i'?'':k==='g'?' เริ่มจากตรงนี้':'ตรงนี้'),f:()=>KD[k].mk()})).concat(also(),M.pt?[{t:'ลืมต้นทางที่จำไว้',f:()=>{M.pt=null;home(0,'ลืมแล้ว ')}}]:[],[{t:'ของที่สร้างไว้ '+M.D.size+' ชิ้น',f:()=>list(0)},{t:'ย้อนกลับครั้งล่าสุด'+(M.h?'':' ไม่มี'),f:()=>send({a:'undo'},r=>home(0,'ย้อนกลับแล้ว '+(r.gone?'เอา '+r.n+' ออก ':r.n+' กลับเป็นแบบเดิม ')))}]),{i:ix|0,back:()=>A.msgset('mk'),backT:'กลับ',ent:x=>x.f()});
+ const list=(ix,p)=>{const L=[...M.D.values()].reverse();if(!L.length)return home(0,'ยังไม่มีของที่สร้าง ');const H=mine9(),n=H.length?1:0;menu((p||'')+'ของที่สร้างไว้',(n?[{t:'เผยแพร่ฉบับร่างจากผู้ช่วยทั้งหมด '+H.length+' ชิ้น',f:()=>conf('ให้ผู้เล่นทุกคนเห็น '+H.length+' ชิ้น',pubAll)}]:[]).concat(L.map(d=>({t:lbl(d),id:d.id}))),{i:Math.min(p||ix?(ix|0)+n:0,L.length-1+n),back:()=>home(ks.length+also().length),backT:'กลับ',ent:x=>x.f?x.f():edit(x.id,0)})};
  /* รอบ 362: ผู้ช่วยส่งมาทีละหลายชิ้น ผู้บงการกดครั้งเดียวเผยแพร่ครบ ตามลำดับที่ต้องมีก่อนหลัง (แผนที่ ถนน จุดต่อ ชุด ร้าน คน) ชิ้นไหนไม่ผ่านบอกชื่อกับเหตุ ชิ้นอื่นยังเผยแพร่ต่อ */
- const PO='imzhrlcbpsgn',mine9=()=>[...M.D.values()].filter(d=>!d.on&&d.by).sort((a,b)=>PO.indexOf(a.k)-PO.indexOf(b.k));
+ const PO='imzhrlcbpsgnqe',mine9=()=>[...M.D.values()].filter(d=>!d.on&&d.by).sort((a,b)=>PO.indexOf(a.k)-PO.indexOf(b.k));
  const pubAll=async()=>{if(M.sd)return tell('รอเซิร์ฟเวอร์ตอบก่อน');M.sd=1;const L=mine9(),no=[];let ok=0;try{for(const d of L){const e=nameBad(d.k,d.n,d.id);let r=null;if(!e)for(let i=0;i<4;i++){r=await call({a:'on',id:d.id,on:1});if(!/^(rate|busy|slow|wait)/.test(r.w||''))break;await new Promise(f=>setTimeout(f,1200))}if(!e&&!r.w){ok++;if(r.d&&okD(r.d))M.D.set(r.d.id,r.d);if(r.h!==undefined)M.h=r.h}else no.push(d.n+' '+(e||WHY[r.w]||'ลองใหม่'))}}finally{M.sd=0}sync();if(mode==='play'||mode==='menu')list(0,'เผยแพร่แล้ว '+ok+' ชิ้น '+(no.length?'ไม่ผ่าน '+no.length+' ชิ้น '+no[0]+' ':''));else tell('เผยแพร่แล้ว '+ok+' ชิ้น')};
  const edit=(id,ix,p)=>{const d=M.D.get(id);if(!d)return list(0,'ของชิ้นนี้ถูกลบแล้ว ');const at=[...M.D.keys()].reverse().indexOf(id),pos=d.k!=='i';
-  menu((p||'')+d.n+(d.on?' เผยแพร่แล้ว':' ฉบับร่าง'),[{t:d.on?'เลิกเผยแพร่':'เผยแพร่ให้ทุกคนเห็น',f:()=>{const e=d.on?'':nameBad(d.k,d.n,id);if(e)return tell(e);send({a:'on',id,on:d.on?0:1},()=>edit(id,0,d.on?'เลิกเผยแพร่แล้ว ':'เผยแพร่แล้ว '))}},{t:'เปลี่ยนชื่อ',f:i=>askN(d.k,id,n=>save1(d,{n},i))}].concat(KD[d.k].ed(d),pos?[{t:d.k==='g'?'ย้ายต้นทางมาตรงนี้':d.k==='z'?'ย้ายทางเข้ามาตรงนี้':'ย้ายมาตรงนี้',f:i=>KD[d.k].mv?KD[d.k].mv(d,i):place(d.k,id,a=>{if(wld(zOf(a.z))!==wld(zOf(d.z)))return tell('ย้ายข้ามโลกไม่ได้');if(a.z===id)return tell('ทางเข้าอยู่ในแผนที่ของตัวเองไม่ได้');save1(d,a,i,'ย้ายแล้ว ')})},{t:'ไปที่นั่น',f:()=>{const z=zOf(d.z),c=zoneAt(S.x,S.y);if(!z||!c||wld(z)!==wld(c)||PRIV.test(c.id))return tell('ไปจากตรงนี้ไม่ได้');const a=AR.find(q=>free(d.x+q[0],d.y+q[1],z));if(!a)return tell('ไม่มีที่ยืนข้างของชิ้นนั้น');tele(d.x+a[0],d.y+a[1],'มาถึง '+d.n+' แล้ว')}}]:[],[{t:'ลบ',f:()=>conf('ลบ '+d.n,()=>send({a:'del',id},()=>list(0,'ลบแล้ว ')))}]),{i:ix|0,back:()=>list(at),backT:'กลับ',ent:x=>x.f(mn.i)})};
+  menu((p||'')+d.n+(d.on?' เผยแพร่แล้ว':' ฉบับร่าง'),[{t:d.on?'เลิกเผยแพร่':'เผยแพร่ให้ทุกคนเห็น',f:()=>{const e=d.on?'':nameBad(d.k,d.n,id);if(e)return tell(e);send({a:'on',id,on:d.on?0:1},()=>edit(id,0,d.on?'เลิกเผยแพร่แล้ว ':'เผยแพร่แล้ว '))}},{t:'เปลี่ยนชื่อ',f:i=>askN(d.k,id,n=>save1(d,{n},i),KD[d.k].tn&&KD[d.k].tn(d))}].concat(KD[d.k].ed(d),pos?[{t:d.k==='g'?'ย้ายต้นทางมาตรงนี้':d.k==='z'?'ย้ายทางเข้ามาตรงนี้':'ย้ายมาตรงนี้',f:i=>KD[d.k].mv?KD[d.k].mv(d,i):place(d.k,id,a=>{if(wld(zOf(a.z))!==wld(zOf(d.z)))return tell('ย้ายข้ามโลกไม่ได้');if(a.z===id)return tell('ทางเข้าอยู่ในแผนที่ของตัวเองไม่ได้');save1(d,a,i,'ย้ายแล้ว ')})},{t:'ไปที่นั่น',f:()=>{const z=zOf(d.z),c=zoneAt(S.x,S.y);if(!z||!c||wld(z)!==wld(c)||PRIV.test(c.id))return tell('ไปจากตรงนี้ไม่ได้');const a=AR.find(q=>free(d.x+q[0],d.y+q[1],z));if(!a)return tell('ไม่มีที่ยืนข้างของชิ้นนั้น');tele(d.x+a[0],d.y+a[1],'มาถึง '+d.n+' แล้ว')}}]:[],[{t:'ลบ',f:()=>conf('ลบ '+d.n,()=>send({a:'del',id},()=>list(0,'ลบแล้ว ')))}]),{i:ix|0,back:()=>list(at),backT:'กลับ',ent:x=>x.f(mn.i)})};
  const cat=()=>{const C=HOOK.setCat;if(!C)return;if(M.me&&!C.has('mk'))C('mk',TT,()=>home(0),5);else if(!M.me&&C.has('mk'))cut(C.list,c=>c.id==='mk')};
  /* ไฟล์อื่นเพิ่มชนิดใหม่: E(เครื่องมือกลาง) คืน PUT KD ORD off stay upd ok cnt bad hand nameBad WHY แล้ววางของที่จำไว้ในเครื่องใหม่ เพราะรอบแรกยังไม่รู้จักชนิดนั้น */
  const EM={},EL=[];/* รอบ 355: ต่อได้หลายไฟล์ แต่ละชนิดส่งให้ไฟล์เจ้าของ */M.ext=E=>{const e=E({steps,askN,askT,pick,make,save1,tell,edit,home,wld,zOf,nmZ,cl,draft,goods,cut,free,PRIV,far,flL,flN,turn,mShop,WHY});EL.push(e);Object.keys(e.PUT).forEach(k=>{EM[k]=e});const by=f=>(a,b,c)=>EM[(f==='stay'?b:a).k][f](a,b,c);
@@ -35056,10 +35080,10 @@ yield 0;
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{const b=bad();if(b)is.push(N+': '+b);if(okD({id:'mkp1',k:'p',n:'ก'})||!okD({id:'mkp1',k:'p',n:'ก',d:'ข',z:'v',x:1,y:1})||okD({id:'mkz1',k:'z',n:'ก',z:'v',x:1,y:1,r:[0,0,9,9]})||nIt('ข ก')!==nIt('ก  ข'))is.push(N+': ตัวตรวจรูปของข้อมูลผิด')});
 }
 yield 0;
-{const N='ร้านสำเร็จรูป',B=PV9.__MB354={no:new Map(),n:new Map(),err:0,es:'',fx:0},M=PV9.__MK350,D9=()=>PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.dist,er=(w,e)=>{B.err++;B.es=w+' '+((e&&e.message)||e);try{bugLog(N,B.es)}catch(x){}};
+{const N='ร้านสำเร็จรูป',B=PV9.__MB354={no:new Map(),n:new Map(),err:0,es:'',fx:0},M=PV9.__MK350,D9=()=>PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.dist,F9=()=>PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.farm,er=(w,e)=>{B.err++;B.es=w+' '+((e&&e.message)||e);try{bugLog(N,B.es)}catch(x){}};
  const DW=['เหนือ','ตะวันออก','ใต้','ตะวันตก'],DX8=[0,1,1,1,0,-1,-1,-1],DY8=[-1,-1,0,1,1,1,0,-1],dirT=(x,y)=>['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'][((Math.round(Math.atan2(x,-y)/(Math.PI/4))%8)+8)%8],inQ=(x,y,q,m)=>x>=q[0]-(m|0)&&x<=q[2]+(m|0)&&y>=q[1]-(m|0)&&y<=q[3]+(m|0),hitQ=(a,b,m)=>!(a[2]+m<b[0]||b[2]+m<a[0]||a[3]+m<b[1]||b[3]+m<a[1]);
  /* ร้านของโลกปัจจุบัน: t ชื่อ d ข้างในมีอะไร c มุมที่ปิดได้ (รหัสจุด) */
- const SHP={s:{t:'ร้านสะดวกซื้อ',d:'ชั้นวางของ ตู้แช่ และเคาน์เตอร์จ่ายเงิน',c:['mwcool','mwmeal','mwqfr','mwqsn','mwqic','mwshelf','mwqbk','mwqsa','mwqsb','mwqsc','mwqsd','mwqhh','mwhot','mwqcf','mwqhf']},f:{t:'ร้านกาแฟ',d:'บาร์สั่งเครื่องดื่มและโต๊ะ 9 ตัว',c:[]},m:{t:'ตลาดนัด',d:'ลานกรวดกับ 14 แผง',c:'abcdefghijklmn'.split('').map(a=>'mwmk'+a)},r:{t:'ร้านเช่ารถและปั๊มน้ำมัน',d:'ลานรับรถ เคาน์เตอร์ และตู้จ่ายน้ำมัน 2 ตู้',c:[]}},ZM=['mw1','mw2','mw3','mw4'],okZ=id=>ZM.includes(id)||!!(D9()&&D9().ZD.has(id));/* รอบ 356: แผนที่โลกปัจจุบันที่สร้างเองวางร้านได้ด้วย */
+ const SHP={s:{t:'ร้านสะดวกซื้อ',d:'ชั้นวางของ ตู้แช่ และเคาน์เตอร์จ่ายเงิน',c:['mwcool','mwmeal','mwqfr','mwqsn','mwqic','mwshelf','mwqbk','mwqsa','mwqsb','mwqsc','mwqsd','mwqhh','mwhot','mwqcf','mwqhf','mwjob','mwstaff','mwcrb','mwcrh']},f:{t:'ร้านกาแฟ',d:'บาร์สั่งเครื่องดื่มและโต๊ะ 9 ตัว',c:['mwcfj'],z:1},m:{t:'ตลาดนัด',d:'ลานกรวดกับ 14 แผง',c:'abcdefghijklmn'.split('').map(a=>'mwmk'+a)},r:{t:'ร้านเช่ารถและปั๊มน้ำมัน',d:'ลานรับรถ เคาน์เตอร์ และตู้จ่ายน้ำมัน 2 ตู้',c:[]},g:{t:'สวนผัก',d:'แปลงผักคนละ 10 แปลง ก๊อกน้ำ แผงเมล็ดพันธุ์ และแผงรับซื้อ',c:[]}},inN=e=>e==='g'?'สวน':'ร้าน',ZM=['mw1','mw2','mw3','mw4'],okZ=id=>ZM.includes(id)||!!(D9()&&D9().ZD.has(id));/* รอบ 356: แผนที่โลกปัจจุบันที่สร้างเองวางร้านได้ด้วย */
  /* อาคารของโลกผู้ฝึกตน: w h ขนาดห้องและตัวอาคาร a แบบห้อง (พื้น เสียง ประตู) v คนประจำ [รหัส ชื่อ] l ของตั้งในห้อง g ชุดของขายให้เลือก */
  const LST=k=>SH9[k]&&SH9[k].list||SHOP[k]||[],MAN=k=>LST(k).filter(id=>I[id]&&/คัมภีร์/.test(I[id].n)),HT={
   inn:{t:'โรงเตี๊ยม',w:32,h:18,a:'nlb_hub_inn',v:['nlinn','เถ้าแก่โรงเตี๊ยม'],l:'เตาต้มน้ำชาและโต๊ะไม้เรียงราย',d:'สั่งอาหารและพักฟื้น'},
@@ -35074,9 +35098,9 @@ yield 0;
  M.ext(U=>{const {steps,askN,pick,make,save1,tell,edit,wld,zOf,cl,draft,goods,cut,PRIV,far,flL,flN,turn}=U;
   const go=(x,y,f)=>{posAllow();S.x=x;S.y=y;if(f!==undefined)S.f=f;S.med=false;walk=false;target=null;posNote()};
   /* ---------- วางและถอน (add = ลงผังอย่างเดียว put = ลงผังแล้วพาคนกับรถที่อยู่ตรงนั้นออก) ---------- */
-  const addB=d=>{const D=D9(),L=D.brAdd({id:d.id,k:d.e,n:d.n+draft(d),z:d.z,r:d.r,x0:d.q[0],y0:d.q[1],X:d.X});if(!Array.isArray(L)){B.no.set(d.id,L);B.n.set(d.id,0);return false}B.no.delete(d.id);B.n.set(d.id,L.length);W.push(...L);return true};
+  const addB=d=>{const D=D9(),L=D.brAdd({id:d.id,k:d.e,n:d.n+draft(d),z:d.z,r:d.r,x0:d.q[0],y0:d.q[1],X:d.X});if(!Array.isArray(L)){B.no.set(d.id,L);B.n.set(d.id,0);return false}B.no.delete(d.id);B.n.set(d.id,L.length);if(d.e==='g')F9().xAdd({id:d.id,g9:d.g9,n:d.n,z:d.z,loc:'ใน'+cl(zOf(d.z).n).replace(/ โลกปัจจุบัน$/,'')},D.DYN.get(d.id),L);W.push(...L);return true};
   const putB=d=>{if(!addB(d))return;turn();
-   /* ย่านรื่นรมย์ที่ดินว่างเดินได้ คนหรือรถที่อยู่ตรงนั้นออกมาหน้าร้านก่อน (ตัวซ่อมวางคืนที่เดิม ไม่ย้ายใคร) */if(M.kp)return;const c=PV9.__MW.sys.car;if(c&&c.evict&&c.evict('มี'+d.n+'มาตั้งตรงนั้น'))return;if(inQ(S.x,S.y,d.q)){go(d.x,d.y);tell('มี'+d.n+'มาตั้งตรงนี้ คุณอยู่หน้าร้าน')}};
+   /* ย่านรื่นรมย์ที่ดินว่างเดินได้ คนหรือรถที่อยู่ตรงนั้นออกมาหน้าร้านก่อน (ตัวซ่อมวางคืนที่เดิม ไม่ย้ายใคร) */if(M.kp)return;const c=PV9.__MW.sys.car;if(c&&c.evict&&c.evict('มี'+d.n+'มาตั้งตรงนั้น'))return;if(inQ(S.x,S.y,d.q)){go(d.x,d.y);tell('มี'+d.n+'มาตั้งตรงนี้ คุณอยู่หน้า'+inN(d.e))}};
   const addH=d=>{const t=HT[d.e],R=d.r,cx=(R[0]+R[2])>>1,AU=PV9.__AUDIO,z9=zOf(d.id),nm=d.n+draft(d),L=goods(d),dy=d.f?-1:1,p=(z,n,x,y,o)=>{const w=Object.assign({z,n,x,y,mk:d.id},o);W.push(w);return w};
    MKZ[d.id]=d.a;MKF[d.id]={k:d.sf||d.a,n:d.sf?flN(d.sf):''};if(z9)z9.n='ภายใน'+d.n;else{Z.push({id:d.id,n:'ภายใน'+d.n,r:R.slice(),b:.3,min:0,safe:1,inn:1,mk:1});ZIX.ok=0}if(AU&&AU.ZBED&&AU.ZBED[d.a])AU.ZBED[d.id]=AU.ZBED[d.a];
    const dw=p(d.z,'ประตูทางเข้า'+nm+' (ถึงแล้วกด Enter เพื่อเข้า)',d.x,d.y,{go:{x:cx,y:R[3]-1}}),sl=mkSolid(nm,dw,t.w,t.h,d.f?'N':'S',d.id);sl.mk=d.id;SOLID.push(sl);p(d.id,'ประตูทางออก'+nm+' (ถึงแล้วกด Enter เพื่อออก)',cx,R[3],{go:{x:d.x,y:d.y+dy}});
@@ -35084,9 +35108,9 @@ yield 0;
   const putH=d=>{addH(d);turn();const dy=d.f?-1:1;
    if(HOOK.aiEvict)HOOK.aiEvict(d.z,d.q[0]-1,d.q[1]-1,d.q[2]+1,d.q[3]+1,[d.x,d.y]);if(Array.isArray(S.ground))S.ground.forEach(g=>{if(g&&inQ(g.x,g.y,d.q)){g.x=d.x;g.y=d.y+dy}});if(inQ(S.x,S.y,d.q)){go(d.x,d.y+dy);tell('มี'+d.n+'มาตั้งตรงนี้ เจ้าอยู่หน้าประตู')}};
   /* ถอน: คนที่อยู่ในร้านออกมาหน้าทางเข้า ตะกร้าเก็บไว้ให้เองแบบเดียวกับเดินออก (ห้องของโลกผู้ฝึกตน ตัวถอนกลางพาออกให้แล้ว) */
-  const off=(ids,keep)=>{const D=D9();turn();ids.forEach(id=>{const b=D&&D.DYN.get(id);if(!b)return;if(keep){D.brDel(id);return}const p=D.brSz(b.k,b.r),q=[b.x0,b.y0,b.x0+p[0]-1,b.y0+p[1]-1];if(inQ(S.x,S.y,q)){const a=D.brEn(b.k,b.r),c=PV9.__MW.sys.car;if(c&&c.C&&c.C.on&&b.k==='r'){c.C.v=0;D.brDel(id);if(c.evict)c.evict(b.n+'ปิดไปแล้ว');return}go(b.x0+a[0],b.y0+a[1]);tell(b.n+'ปิดแล้ว คุณออกมาอยู่หน้าร้าน')}else{const c=PV9.__MW.sys.car;D.brDel(id);if(c&&c.evict)c.evict(b.n+'ปิดไปแล้ว');return}D.brDel(id)});cut(SOLID,s=>s.mk&&ids.has(s.mk));ids.forEach(id=>{B.no.delete(id);B.n.delete(id)})};
+  const off=(ids,keep)=>{const D=D9();turn();ids.forEach(id=>{const b=D&&D.DYN.get(id);if(!b)return;if(b.k==='g')F9().xDel(id);if(keep){D.brDel(id);return}const p=D.brSz(b.k,b.r),q=[b.x0,b.y0,b.x0+p[0]-1,b.y0+p[1]-1];if(inQ(S.x,S.y,q)){const a=D.brEn(b.k,b.r),c=PV9.__MW.sys.car;if(c&&c.C&&c.C.on&&b.k==='r'){c.C.v=0;D.brDel(id);if(c.evict)c.evict(b.n+'ปิดไปแล้ว');return}go(b.x0+a[0],b.y0+a[1]);tell(b.n+'ปิดแล้ว คุณออกมาอยู่หน้า'+inN(b.k))}else{const c=PV9.__MW.sys.car;D.brDel(id);if(c&&c.evict)c.evict(b.n+'ปิดไปแล้ว');return}D.brDel(id)});cut(SOLID,s=>s.mk&&ids.has(s.mk));ids.forEach(id=>{B.no.delete(id);B.n.delete(id)})};
   /* เปลี่ยนชื่อ ของขาย มุมที่เปิด หรือเผยแพร่ โดยที่เดิม: ปรับในที่ คนที่อยู่ข้างในไม่ถูกพาออก */
-  const stay=(a,b)=>['k','z','x','y','e'].every(k=>a[k]===b[k])&&(b.k==='b'?a.r===b.r&&D9()&&D9().DYN.has(b.id):a.f===b.f&&!!zOf(b.id)),upd=d=>{cut(W,w=>w.mk===d.id);if(d.k==='b'){D9().brDel(d.id);addB(d)}else{cut(SOLID,s=>s.mk===d.id);delete SH9['mk_'+d.id];addH(d)}};
+  const stay=(a,b)=>['k','z','x','y','e'].every(k=>a[k]===b[k])&&(b.k==='b'?a.r===b.r&&D9()&&D9().DYN.has(b.id):a.f===b.f&&!!zOf(b.id)),upd=d=>{cut(W,w=>w.mk===d.id);if(d.k==='b'){if(d.e==='g')F9().xDel(d.id);D9().brDel(d.id);addB(d)}else{cut(SOLID,s=>s.mk===d.id);delete SH9['mk_'+d.id];addH(d)}};
   /* ---------- หาที่วาง ---------- */
   const outZ=z=>!!z&&wld(z)==='x'&&!z.inn&&!PRIV.test(z.id)&&!/^(mj|sw|sr)\d/.test(z.id);
   const near=(x,y)=>x===S.x&&y===S.y?'ตรงนี้':'ทาง'+dirT(x-S.x,y-S.y)+' '+Math.max(Math.abs(x-S.x),Math.abs(y-S.y))+' ก้าว',can=()=>{if(S.fl||S.boat||S.alt>0)return 'ลงมายืนบนพื้นก่อน';const c=PV9.__MW&&PV9.__MW.sys.car;return c&&c.C&&c.C.on?'ลงจากรถก่อน':''};
@@ -35094,8 +35118,8 @@ yield 0;
   const list=(T,L,cb,more)=>steps(T,L.map((o,i)=>({t:near(o.x,o.y)+' ประตูหัน'+(o.f===undefined?DW[o.r]:o.f?'เหนือ':'ใต้')+(o.gp===undefined?'':o.gp>=999?' ยังไม่มีร้านแบบนี้ในย่าน':' ห่างร้านแบบเดียวกัน '+o.gp+' ก้าว'),v:i})).concat(more?[{t:'ที่ไกลจากร้านแบบเดียวกัน ทั้งย่าน',v:-1}]:[]),i=>{if(i===-1)return more();const o=L[i];if(o.x===S.x&&o.y===S.y)return cb(o);steps('ประตูหัน'+(o.f===undefined?DW[o.r]:o.f?'เหนือ':'ใต้')+' '+near(o.x,o.y),[{t:'วางตรงนั้น',v:1},{t:'พาไปดูที่ก่อน',v:2}],v=>{if(v===1)return cb(o);const y=o.f===undefined?o.y:o.y+(o.f?-1:1);go(o.x,y,o.f===undefined?[4,6,0,2][o.r]:o.f?4:0);mode='play';mn=null;tell('อยู่ตรงทางเข้าแล้ว เปิดเมนูสร้างของอีกครั้งเพื่อวาง')})});
   /* ร้าน: ที่ว่างใกล้สุดทิศละแห่ง ตรงที่ยืนอยู่ไม่พอ บอกว่าติดอะไรทางไหน */
   /* รอบ 359 (ผู้บงการสั่ง 27 ธ.ค. 2569 09:46 อยากให้กระจายไปไกลๆ): fr = ไล่ทั้งย่าน เอาที่ห่างกันและห่างร้านแบบเดียวกัน ไกลสุดก่อน ที่แคบลงค่อยลดระยะ */
-  const whereB=(e,id,cb,fr)=>{const w=can();if(w)return tell(w);const z=zoneAt(S.x,S.y),D=D9();if(!z||!okZ(z.id)||!D)return tell('ร้านสำเร็จรูปวางได้ในย่านของโลกปัจจุบัน');const d=id&&M.D.get(id),was=d&&D.DYN.has(id);let L=[],y='';if(was){cut(W,q=>q.mk===id);D.brDel(id)}
-   try{const pts=[...M.D.values()].filter(q=>q.id!==id&&q.z===z.id&&q.k!=='b').concat(ZM.includes(z.id)?[]:[{x:z.r[0]+6,y:z.r[3]-6}]/* ทางกลับของแผนที่ใหม่ */),bs=[...M.D.values()].filter(q=>q.id!==id&&q.z===z.id&&q.k==='b'),g=ZM.indexOf(z.id)<1?2:0,ex=(x0,y0,q)=>{const R=[x0,y0,x0+q[0]-1,y0+q[1]-1];return pts.some(p=>inQ(p.x,p.y,R,1))||bs.some(p=>hitQ(p.q,R,g))};
+  const whereB=(e,id,cb,fr)=>{const w=can();if(w)return tell(w);const z=zoneAt(S.x,S.y),D=D9();if(!z||!okZ(z.id)||!D)return tell('ร้านสำเร็จรูปวางได้ในย่านของโลกปัจจุบัน');const d=id&&M.D.get(id),was=d&&D.DYN.has(id);let L=[],y='';if(was){cut(W,q=>q.mk===id);if(d.e==='g')F9().xDel(id);D.brDel(id)}
+   try{const pts=[...M.D.values()].filter(q=>q.id!==id&&q.z===z.id&&q.k!=='b').concat(ZM.includes(z.id)?[]:[{x:z.r[0]+6,y:z.r[3]-6}]/* ทางกลับของแผนที่ใหม่ */),bs=[...M.D.values()].filter(q=>q.id!==id&&q.z===z.id&&q.k==='b'),g=ZM.indexOf(z.id)<1?2:0,ex=(x0,y0,q)=>{const R=[x0,y0,x0+q[0]-1,y0+q[1]-1];return pts.some(p=>inQ(p.x,p.y,R,1))||bs.some(p=>hitQ(p.q,R,g)||inQ(p.x,p.y,R,3))};/* รอบ 373 (B373-01): หน้าทางเข้าของสองแห่งหันชนกันห่างไม่ถึง 2 ก้าว เซิร์ฟเวอร์ไม่รับ เดิมเมนูยังเสนอที่นั้น */
     if(fr){for(const G of [240,180,130,90,50,20]){const T9=L.map(o=>{const q=D.brSz(e,o.r);return [o.x0-G,o.y0-G,o.x0+q[0]-1+G,o.y0+q[1]-1+G]});L=L.concat(D.brSpots(z.id,e,S.x,S.y,8-L.length,(x0,y0,q)=>D.brGap(z.id,e,x0,y0,q)<G||T9.some(t=>hitQ(t,[x0,y0,x0+q[0]-1,y0+q[1]-1],0))||ex(x0,y0,q),G));if(L.length>=(G>90?6:3))break}L.forEach(o=>{o.gp=D.brGap(z.id,e,o.x0,o.y0,D.brSz(e,o.r))});L.sort((a,b)=>b.gp-a.gp)}else L=D.brSpots(z.id,e,S.x,S.y,6,ex);
     if(!fr&&(!L.length||L[0].d>2)){const r=e==='r'?0:[2,2,3,0,0,0,1,2][((S.f|0)%8+8)%8],q=qB(e,r,S.x,S.y),f=D.brFit(z.id,e,r,q[0],q[1]);if(f&&f.x!==undefined)y=f.w==='front'?'ตรงนี้หน้าร้านไม่ติดทางเดิน':'ตรงนี้ติด'+what(f.x,f.y)+' '+near(f.x,f.y)}}finally{if(was)addB(d)}
    if(!L.length)return tell((y?y+' ':'')+(fr?'ย่านนี้ไม่มีที่ไกลจากร้านแบบเดียวกันแล้ว ลองย่านอื่น':'ย่านนี้ไม่มีที่ว่างพอสำหรับ'+SHP[e].t));list(fr?'วางตรงไหน ไกลสุดก่อน':(y?y+' ':'')+'วางตรงไหน',L,cb,fr?null:()=>whereB(e,id,cb,1))};
@@ -35106,25 +35130,26 @@ yield 0;
   const whereH=(e,id,cb)=>{const w=can();if(w)return tell(w);const z=zoneAt(S.x,S.y);if(!outZ(z))return tell('อาคารวางได้กลางแจ้งในโลกผู้ฝึกตน');const O=obs(z,id),L=[],f0=((S.f|0)%8+8)%8,X=S.x+DX8[f0],Y=S.y+DY8[f0],F=[3,4,5].includes(f0)?[1,0]:[0,1];
    const y=fitH(z,e,F[0],X,Y,O);F.forEach(f=>{for(let r=0;r<=80;r++){let o=null;for(let b=-r;b<=r&&!o;b++)for(let a=-r;a<=r;a++){if(Math.max(Math.abs(a),Math.abs(b))!==r||(r>12&&(r%3||(Math.abs(a)===r?b:a)%3)))continue;if(!fitH(z,e,f,X+a,Y+b,O)){o={f,x:X+a,y:Y+b,d:r};break}}if(o){L.push(o);break}}});
    if(!L.length)return tell('ตรงนี้ติด'+y.w+' ไม่มีที่ว่างพอในระยะ 80 ก้าว');L.sort((a,b)=>a.d-b.d);const g=o=>cb(o);if(!L[0].d&&!id)return steps('ประตูหันไปทางไหน',L.map((o,i)=>({t:'หัน'+(o.f?'เหนือ':'ใต้')+(o.d?' ขยับไป'+near(o.x,o.y):''),v:i})),i=>g(L[i]));list((y?'ตรงนี้ติด'+y.w+' '+near(y.x,y.y)+' ':'')+'วางตรงไหน',L,g)};
+  const WHG='สวนผักที่สร้างเพิ่มครบ 4 แห่งแล้ว ลบสวนเก่าก่อน';
   /* ---------- เมนู ---------- */
-  const cor=(d,ix,p)=>{const X=d.X.slice(),C=SHP[d.e].c,D=D9(),W1=PV9.__MW.sys.world,nm=k=>{const w=W1.PT.find(q=>q.npc===k);return w?cl(w.n).replace(/ \(.*/,'').replace(W1.MKT.n,'').replace(' หน้าเคาน์เตอร์','').trim():k},open=(i,t)=>menu((t||'')+'เปิด '+(C.length-X.length)+' จาก '+C.length+' มุม',[{t:'เสร็จแล้ว บันทึก',a:1}].concat(C.map(k=>({t:(X.includes(k)?'ปิดอยู่ ':'เปิดอยู่ ')+nm(k),k}))),{i:i|0,back:()=>edit(d.id,ix),backT:'ยกเลิก',ent:x=>{const j=mn.i;if(x.a)return X.length<C.length?save1(d,{X},ix):tell('ต้องเปิดอย่างน้อย 1 มุม');const a=X.indexOf(x.k);if(a>=0)X.splice(a,1);else X.push(x.k);open(j,a>=0?'เปิดแล้ว ':'ปิดแล้ว ')}});open(0,p)};
+  const cor=(d,ix,p)=>{const X=d.X.slice(),C=SHP[d.e].c,D=D9(),W1=PV9.__MW.sys.world,nm=k=>{const w=W1.PT.find(q=>q.npc===k);return w?cl(w.n).replace(/ \(.*/,'').replace(W1.MKT.n,'').replace(' หน้าเคาน์เตอร์','').trim():k},open=(i,t)=>menu((t||'')+'เปิด '+(C.length-X.length)+' จาก '+C.length+' มุม',[{t:'เสร็จแล้ว บันทึก',a:1}].concat(C.map(k=>({t:(X.includes(k)?'ปิดอยู่ ':'เปิดอยู่ ')+nm(k),k}))),{i:i|0,back:()=>edit(d.id,ix),backT:'ยกเลิก',ent:x=>{const j=mn.i;if(x.a)return X.length<C.length||SHP[d.e].z?save1(d,{X},ix):tell('ต้องเปิดอย่างน้อย 1 มุม');const a=X.indexOf(x.k);if(a>=0)X.splice(a,1);else X.push(x.k);open(j,a>=0?'เปิดแล้ว ':'ปิดแล้ว ')}});open(0,p)};
   const KD={
-   b:{t:N,mk:()=>{const z=zoneAt(S.x,S.y);if(!z||!okZ(z.id))return tell('ร้านสำเร็จรูปวางได้ในย่านของโลกปัจจุบัน');steps('ร้านแบบไหน',Object.keys(SHP).map(k=>({t:SHP[k].t+' '+D9().brSz(k,0).join(' คูณ ')+' ก้าว '+SHP[k].d,v:k})),e=>whereB(e,'',o=>askN('b','',n=>make({k:'b',n,e,z:z.id,x:o.x,y:o.y,r:o.r,X:[]}))))},
+   b:{t:N,tn:d=>d.e==='g'?'สวนผัก':N,also:[{t:'สร้างสวนผักตรงนี้',f:()=>{const z=zoneAt(S.x,S.y);if(!z||!okZ(z.id))return tell('สวนผักวางได้ในย่านของโลกปัจจุบัน');if([...M.D.values()].filter(q=>q.k==='b'&&q.e==='g').length>3)return tell(WHG);whereB('g','',o=>askN('b','',n=>make({k:'b',n,e:'g',z:z.id,x:o.x,y:o.y,r:o.r,X:[]}),'สวนผัก'))}}],mk:()=>{const z=zoneAt(S.x,S.y);if(!z||!okZ(z.id))return tell('ร้านสำเร็จรูปวางได้ในย่านของโลกปัจจุบัน');steps('ร้านแบบไหน',Object.keys(SHP).filter(k=>k!=='g').map(k=>({t:SHP[k].t+' '+D9().brSz(k,0).join(' คูณ ')+' ก้าว '+SHP[k].d,v:k})),e=>whereB(e,'',o=>askN('b','',n=>make({k:'b',n,e,z:z.id,x:o.x,y:o.y,r:o.r,X:[]}))))},
     ed:d=>(B.no.has(d.id)?[{t:'ที่ตรงนี้วางไม่ได้แล้ว ย้ายไปที่อื่นก่อน',f:ix=>KD.b.mv(d,ix)}]:[]).concat(SHP[d.e].c.length?[{t:'เลือกมุมที่เปิด เปิดอยู่ '+(SHP[d.e].c.length-d.X.length)+' มุม',f:ix=>cor(d,ix)}]:[]),mv:(d,ix)=>whereB(d.e,d.id,o=>save1(d,{z:zoneAt(o.x,o.y).id,x:o.x,y:o.y,r:o.r},ix,'ย้ายแล้ว '))},
    h:{t:'อาคาร',mk:()=>{const z=zoneAt(S.x,S.y);if(!outZ(z))return tell('อาคารวางได้กลางแจ้งในโลกผู้ฝึกตน');steps('อาคารแบบไหน',Object.keys(HT).map(k=>({t:HT[k].t+' '+HT[k].w+' คูณ '+HT[k].h+' ก้าว '+HT[k].d,v:k})),e=>{const T=HT[e],end=(a,L)=>whereH(e,'',o=>askN('h','',n=>make({k:'h',n,e,a,L,z:z.id,x:o.x,y:o.y,f:o.f})));if(e==='room')return steps('ข้างในเป็นแบบไหน',ATM.map(a=>({t:'พื้น'+a[1]+' เสียงแบบ'+a[2],v:a[0]})),a=>end(a,[]));if(!T.g)return end(T.a,[]);steps('ขายของชุดไหน เปลี่ยนทีหลังได้',T.g.map((g,i)=>({t:g[0]+' '+goodL(g).length+' อย่าง',v:i})),i=>end(T.a,goodL(T.g[i])))})},
     ed:d=>[{t:d.L.length?'เปลี่ยนของขาย มี '+d.L.length+' อย่าง':'เพิ่มคนขายของ',f:ix=>pick(0,d.L,L=>save1(d,{L},ix))}].concat(d.L.length?[{t:'เลิกขายของ เอาคนขายออก',f:ix=>save1(d,{L:[]},ix)}]:[],[{t:'พื้นข้างใน '+(d.sf?flN(d.sf):'ตามแบบ'),f:ix=>steps('พื้นแบบไหน',[{t:'ตามแบบ',v:''}].concat(flL('x')),v=>save1(d,{sf:v},ix),()=>edit(d.id,ix))}],d.e==='room'?[{t:'เสียงบรรยากาศข้างใน '+atN(d.a,2),f:ix=>steps('เสียงบรรยากาศเหมือนที่ไหน',ATM.map(a=>({t:a[2],v:a[0]})),a=>save1(d,{a},ix),()=>edit(d.id,ix))}]:[]),mv:(d,ix)=>whereH(d.e,d.id,o=>save1(d,{z:zoneAt(o.x,o.y).id,x:o.x,y:o.y,f:o.f},ix,'ย้ายแล้ว '))}};
-  const okB=d=>{const D=D9();return !!SHP[d.e]&&okZ(d.z)&&[0,1,2,3].includes(d.r)&&Array.isArray(d.X)&&!!D&&same(d.q,qB(d.e,d.r,d.x,d.y))},okH=d=>!!HT[d.e]&&(d.f===0||d.f===1)&&Array.isArray(d.L)&&typeof d.a==='string'&&!!zOf(d.a)&&same(d.q,qH(d.e,d.f,d.x,d.y))&&Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000&&d.r[2]-d.r[0]===HT[d.e].w&&d.r[3]-d.r[1]===HT[d.e].h;
+  const okB=d=>{const D=D9();return !!SHP[d.e]&&(d.e!=='g'||Number.isInteger(d.g9)&&d.g9>=0&&d.g9<4&&!!F9())&&okZ(d.z)&&[0,1,2,3].includes(d.r)&&Array.isArray(d.X)&&!!D&&same(d.q,qB(d.e,d.r,d.x,d.y))},okH=d=>!!HT[d.e]&&(d.f===0||d.f===1)&&Array.isArray(d.L)&&typeof d.a==='string'&&!!zOf(d.a)&&same(d.q,qH(d.e,d.f,d.x,d.y))&&Array.isArray(d.r)&&d.r.length===4&&d.r.every(Number.isInteger)&&d.r[1]>=70000&&d.r[2]-d.r[0]===HT[d.e].w&&d.r[3]-d.r[1]===HT[d.e].h;
   Object.assign(B,{SHP,HT,ATM,whereB,whereH,fitH,obs,qB,qH,off,okB,okH,goodL});
   return {PUT:{b:putB,h:putH},KD,ORD:{h:1.5,b:2},off,stay,upd,
-   WHY:{face:'ร้านนี้หันทิศนี้ไม่ได้',many:'เขตนี้มีร้านที่สร้างเพิ่มครบ 8 แห่งแล้ว',shut:'ต้องเปิดอย่างน้อย 1 มุม'},
+   WHY:{face:'ร้านนี้หันทิศนี้ไม่ได้',many:'เขตนี้มีร้านที่สร้างเพิ่มครบ 8 แห่งแล้ว',gfull:WHG,shut:'ต้องเปิดอย่างน้อย 1 มุม'},
    ok:d=>d.k==='b'?okB(d):okH(d),cnt:d=>d.k==='b'?B.n.get(d.id)|0:2+(HT[d.e].v?1:0)+(HT[d.e].l?1:0)+(goods(d).length?1:0),
    nameBad:(k,n,id)=>Z.some(z=>z.id!==id&&(z.n===n||z.n==='ภายใน'+n))||W.some(w=>w.mk!==id&&cl(w.n).replace(/ \(.*/,'')==='ประตูทางเข้า'+n)?'ชื่อนี้ใช้ไปแล้ว ตั้งชื่ออื่น':'',
-   bad:d=>{if(d.k==='b'){const D=D9();return B.no.has(d.id)?'':D?D.brOk(d.id):''}const s=SOLID.find(s=>s.mk===d.id);return !s?'ตัวอาคารหาย':!zOf(d.id)?'ห้องข้างในหาย':MKZ[d.id]!==d.a||!MKF[d.id]||MKF[d.id].k!==(d.sf||d.a)?'แบบห้องหาย':d.L.length&&goods(d).length&&!SH9['mk_'+d.id]?'ของขายหาย':''},
+   bad:d=>{if(d.k==='b'){const D=D9();if(B.no.has(d.id)||!D)return '';const e=D.brOk(d.id);if(e||d.e!=='g')return e;const F=F9(),x=F.XG.get(F.NG+d.g9);return !x||x.id!==d.id?'สวนไม่ได้ลงทะเบียน':F.xOk()}const s=SOLID.find(s=>s.mk===d.id);return !s?'ตัวอาคารหาย':!zOf(d.id)?'ห้องข้างในหาย':MKZ[d.id]!==d.a||!MKF[d.id]||MKF[d.id].k!==(d.sf||d.a)?'แบบห้องหาย':d.L.length&&goods(d).length&&!SH9['mk_'+d.id]?'ของขายหาย':''},
    hand:(w,d)=>shop9({n:w.n},'mk_'+d.id)}});
  /* ---------- ตัวกันและตัวซ่อม (จำนวนจุด ผัง ตัวอาคาร และห้อง ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
- const left=()=>{const D=D9();if(D)for(const id of D.DYN.keys())if(!M.on.has(id))return 'ร้าน '+id+' ค้างอยู่ในผัง';for(const s of SOLID)if(s.mk&&!M.on.has(s.mk))return 'ตัวอาคาร '+s.mk+' ค้างอยู่ในโลก';return ''};B.left=left;
+ const left=()=>{const D=D9(),F=F9();if(F)for(const d of F.XG.values())if(!M.on.has(d.id))return 'สวน '+d.id+' ค้างอยู่';if(D)for(const id of D.DYN.keys())if(!M.on.has(id))return 'ร้าน '+id+' ค้างอยู่ในผัง';for(const s of SOLID)if(s.mk&&!M.on.has(s.mk))return 'ตัวอาคาร '+s.mk+' ค้างอยู่ในโลก';return ''};B.left=left;
  CHK.push(()=>{const o=[],b=left();if(b)o.push(N+': '+b);if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
- (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const b=left();if(!b)return;const D=D9(),g=new Set([...(D?D.DYN.keys():[])].concat(SOLID.filter(s=>s.mk).map(s=>s.mk)).filter(id=>!M.on.has(id)));B.off(g);B.fx++;fx.push(['mb354',N+' ถอนของค้าง '+b])});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const b=left();if(!b)return;const D=D9(),g=new Set([...(D?D.DYN.keys():[])].concat(SOLID.filter(s=>s.mk).map(s=>s.mk)).filter(id=>!M.on.has(id)));B.off(g);{const F=F9();if(F)for(const d of [...F.XG.values()])if(!M.on.has(d.id))F.xDel(d.id)}B.fx++;fx.push(['mb354',N+' ถอนของค้าง '+b])});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const D=D9(),W1=D&&PV9.__MW.sys.world;Object.keys(HT).forEach(k=>{const t=HT[k];if(!Z.some(z=>z.id===t.a))is.push(N+': ไม่มีแบบห้อง '+t.a);(t.g||[]).forEach(g=>{if(!goodL(g).length)is.push(N+': '+t.t+' ชุด'+g[0]+' ไม่มีของขาย')})});ATM.forEach(a=>{if(!Z.some(z=>z.id===a[0]))is.push(N+': ไม่มีแบบห้อง '+a[0])});
   if(D)Object.keys(SHP).forEach(k=>SHP[k].c.forEach(c=>{if(!W1.PT.some(w=>w.npc===c))is.push(N+': ไม่มีมุม '+c)}));for(let r=0;r<4;r++){const a=D&&D.brRot(r,54,34,7,9),b=a&&D.brInv(r,54,34,a[0],a[1]);if(b&&(b[0]!==7||b[1]!==9))is.push(N+': แปลงทิศที่ร้านหันผิด '+r)}}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }
@@ -35218,6 +35243,48 @@ yield 0;
  CHK.push(()=>{const o=[],b=left();if(b)o.push(N+': '+b);if(C.err>3)o.push(N+': ผิดพลาด '+C.err+' ครั้ง ล่าสุด '+C.es);return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const b=left();if(!b)return;C.off([...C.rec.keys()].filter(id=>!M.on.has(id)));MKB.forEach((L,k)=>{for(let i=L.length-1;i>=0;i--)if(!C.rec.has(L[i].mk))L.splice(i,1);if(!L.length)MKB.delete(k)});const AU=PV9.__AUDIO;if(AU&&AU.WATERS)AU.WATERS.filter(f=>/^mkc/.test(f.id)&&!C.rec.has(f.id.split('_')[0])).forEach(f=>PV9.__RMWATER(f.id));if(!Array.isArray(HOOK.stepAu))HOOK.stepAu=[];if(!HOOK.stepAu.includes(C.step))HOOK.stepAu.push(C.step);C.fx++;fx.push(['mc355',N+' เก็บของค้าง '+b])});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const P=[['o',1,2,5,4,'br'],['s',0,1,6,7,2],['v',3,4,2,0,'']];if(JSON.stringify(C.rot(P,4))!==JSON.stringify(P))is.push(N+': หมุนครบรอบแล้วไม่กลับที่เดิม');const B=PV9.__WB192;if(B&&B.PL&&Object.keys(B.PL).length)C.KS.forEach(k=>{const m=C.PT[k].m;if(m&&C.PT[k].so)['x','m'].forEach(w=>Object.values(m[w]).forEach(a=>{if(!B.PL[a[1]])is.push(N+': ไม่มีเสียงชน '+a[0])}))})}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+e.message)}});
+}
+yield 0;
+{const N='จุดที่สร้างเพิ่ม',B=PV9.__MY373={Q:new Map(),E:new Map(),err:0,es:'',fx:0},M=PV9.__MK350,er=(w,e)=>{B.err++;B.es=w+' '+((e&&e.message)||e);try{bugLog(N,B.es)}catch(x){}};
+ /* ---------- ที่นั่งสมาธิ: โบนัสคิดจากฟังก์ชันเดียว ทั้งตัวเลขที่ได้ยินและแต้มที่ได้จริง (กฎของ medReg183) ---------- */
+ const TOP=.5,SUM=1.2,zBon=z=>z?Math.max(0,Math.min(TOP,SUM-medZB183(z))):0,seatAt=()=>{if(!B.Q.size)return null;let o=null,m=2;for(const d of B.Q.values()){const r=Math.max(Math.abs(d.x-S.x),Math.abs(d.y-S.y));if(r<m){const z=zoneAt(S.x,S.y);if(z&&z.id===d.z){m=r;o=d}}}return o};
+ const other=()=>{for(const p of MED183.P){if(p.k==='z'||p.k==='mkq')continue;let b=0;try{b=+p.f()||0}catch(e){}if(b>0)return true}return false};
+ const medMk=()=>{const d=seatAt();return !d||!d.on||other()?0:zBon(zoneAt(S.x,S.y))};medReg183('mkq',()=>{const d=seatAt();return d?d.n:'ที่นั่งสมาธิ'},medMk);
+ setInterval(()=>{try{if(!S.med)return;const b=medMk();if(b>0)medAdd183(medBase()*b*spd,'mkq')}catch(e){er('แต้มนั่งสมาธิ',e)}},1000);
+ /* ---------- จุดเก็บสมุนไพร: ที่ขึ้นคิดจากที่ตั้ง เปิดเกมใหม่จึงขึ้นที่เดิม ---------- */
+ const SZ=[[6,6],[12,9],[20,12]],SN=['เล็ก','กลาง','ใหญ่'],hsh=(s,k)=>{let h=2166136261;const t=s+':'+k;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return (h>>>0)/4294967296};
+ /* ชนิดตามแผนที่: รายการของแผนที่นั้นเอง แผนที่ที่สร้างใช้ของต้นแบบ ที่ไม่มีรายการได้ชุดพื้นฐาน */
+ const kindL=zid=>{const d=M.D.get(zid),L=NP[d&&d.k==='z'?d.e:zid];return (Array.isArray(L)&&L.length?L:NP.f).filter(id=>I[id])};
+ const fixed=zid=>{const s=new Set();for(const w of W)if(w.z===zid&&(w.npc||w.go)&&!w.fo&&!w.fk&&!w.crv&&!(w.mk&&((M.D.get(w.mk)||{}).R>0)))s.add(w.x+','+w.y);return s};
+ const okC=(zid,x,y,F)=>{const z=zoneAt(x,y);return !!z&&z.id===zid&&!solidAt(x,y)&&!(heightAt(x,y)>0)&&!/^(water|bridge)$/.test(PV9.__SURF?PV9.__SURF.at(x,y):'')&&!F.has(x+','+y)};
+ const plan=d=>{const [n,R]=SZ[d.s],L=kindL(d.z),F=fixed(d.z),o=[],key=d.z+d.x+','+d.y;for(let k=0;k<n*14&&o.length<n;k++){const a=Math.floor(hsh(key,'x'+k)*(2*R+1))-R,b=Math.floor(hsh(key,'y'+k)*(2*R+1))-R;if(Math.max(Math.abs(a),Math.abs(b))<2)continue;const x=d.x+a,y=d.y+b;if(o.some(q=>Math.max(Math.abs(q.x-x),Math.abs(q.y-y))<2)||!okC(d.z,x,y,F))continue;o.push({z:d.z,id:L[o.length%L.length],x,y,dead:0,mk:d.id})}return o};
+ let nT=0,nM=null;const nds=()=>{const t=Date.now();if(!nM||t-nT>1500||t<nT){nT=t;nM=new Map();for(const n of ND)if(n.mk)nM.set(n.mk,(nM.get(n.mk)|0)+1)}return nM};/* นับต้นของทุกจุดในการไล่ครั้งเดียว */
+ const need=s=>Math.ceil(SZ[s][0]*.7),cutN=f=>{nM=null;for(let i=ND.length-1;i>=0;i--)if(ND[i].mk&&f(ND[i]))ND.splice(i,1)};
+ /* ต้นที่เก็บไปแล้วยังคงว่างอยู่จนถึงเวลาขึ้นใหม่ แม้ตัวซ่อมวางคืน */
+ const grow=d=>{const was=B.E.get(d.id)||[],L=plan(d);L.forEach(n=>{const q=was.find(w=>w.x===n.x&&w.y===n.y);if(q)n.dead=q.dead});if(was.length)cutN(n=>n.mk===d.id);ND.push(...L);B.E.set(d.id,L);nM=null};
+ M.ext(U=>{const {steps,askN,make,save1,tell,edit,wld,zOf,cl,draft,far}=U,A9=()=>typeof A!=='undefined'&&A;
+  const nmH=id=>cl(I[id].n).replace(/ \(.*/,''),listH=zid=>kindL(zid).map(nmH).join(' '),pc=b=>medF183(b)+'%';
+  const pt=(d,n)=>W.push({z:d.z,n,x:d.x,y:d.y,mk:d.id,npc:'mkp',vo:'none'}),putQ=d=>{pt(d,d.n+draft(d));B.Q.set(d.id,d)},putE=d=>{pt(d,'ป้าย'+d.n+draft(d));grow(d)};
+  const off=(ids,keep)=>{ids.forEach(id=>{B.Q.delete(id);if(!(keep&&keep.has(id)))B.E.delete(id)});cutN(n=>ids.has(n.mk))},stay=(a,b)=>['k','z','x','y','s'].every(k=>a[k]===b[k]),upd=d=>{if(d.k==='q')return putQ(d);pt(d,'ป้าย'+d.n+draft(d))};
+  /* ที่ตรงนี้ใช้ได้ไหม คืนข้อความเหตุ หรือว่าง */
+  const seatBad=p=>{const z=zOf(p.z);return !z||wld(z)!=='x'?'ที่นั่งสมาธิวางได้ในโลกผู้ฝึกตน':!(zBon(z)>0)?'ที่นี่ปราณเข้มกว่าที่นั่งสมาธิแล้ว วางไปก็ไม่ได้เพิ่ม':''},herbBad=(p,s)=>{const z=zOf(p.z);if(!z||wld(z)!=='x'||z.inn)return 'สมุนไพรขึ้นได้กลางแจ้งในโลกผู้ฝึกตน';const n=plan(Object.assign({},p,{s})).length;return n<need(s)?'รอบๆ นี้มีที่ให้ขึ้นแค่ '+n+' ต้น ขยับไปที่โล่งกว่านี้':''};
+  const at=(k,id,why,cb)=>{const p=M.site(k,id);if(typeof p==='string')return tell(p);const w=why(p);return w?tell(w):cb(p)},size=cb=>steps('ขึ้นกี่ต้น',SZ.map((q,i)=>({t:SN[i]+' '+q[0]+' ต้น ในระยะ '+q[1]+' ก้าว',v:i})),cb);
+  const KD={
+   q:{t:'ที่นั่งสมาธิ',mk:()=>at('q','',seatBad,p=>askN('q','',n=>make({k:'q',n,...p}))),ed:d=>[{t:'นั่งในระยะ 1 ก้าว ได้แต้มฝึกฝนเพิ่ม '+pc(zBon(zOf(d.z))),f:()=>tell('จุดนั่งสมาธิอื่นอยู่ในระยะ จะได้จากจุดนั้นอย่างเดียว ไม่บวกกัน')}],mv:(d,ix)=>at('q',d.id,seatBad,p=>save1(d,p,ix,'ย้ายแล้ว '))},
+   e:{t:'จุดเก็บสมุนไพร',mk:()=>at('e','',p=>herbBad(p,0),p=>size(s=>{const w=herbBad(p,s);if(w)return tell(w);askN('e','',n=>make({k:'e',n,s,...p}))})),
+    ed:d=>[{t:'ขึ้น '+SZ[d.s][0]+' ต้น ในระยะ '+SZ[d.s][1]+' ก้าว',f:ix=>size(s=>{const w=herbBad(d,s);if(w)return tell(w);save1(d,{s},ix)})},{t:'ชนิดตามแผนที่ '+listH(d.z),f:()=>tell('เลือกชนิดสูงกว่าแผนที่ไม่ได้ เก็บได้ต่อวันเท่าเดิม')}],mv:(d,ix)=>at('e',d.id,p=>herbBad(p,d.s),p=>save1(d,p,ix,'ย้ายแล้ว '))}};
+  const hand=(w,d)=>{const a=A9();if(d.k==='e'){const L=(B.E.get(d.id)||[]).filter(n=>!n.dead);return tell(d.n+' มี'+listH(d.z)+' '+(L.length?'เก็บได้ '+L.length+' ต้น':'ถูกเก็บหมดแล้ว รอหนึ่งนาที'))}
+   if(a&&a.med)a.med();if(!S.med)return;const b=medMk();tell(d.n+' '+(b>0?'ได้แต้มฝึกฝนเพิ่ม '+pc(b):!d.on?'ฉบับร่างยังไม่ให้แต้ม':other()?'มีจุดนั่งสมาธิอื่นอยู่แล้ว ไม่บวกเพิ่ม':'ที่นี่ปราณเข้มอยู่แล้ว ไม่ได้เพิ่ม'))};
+  Object.assign(B,{SZ,TOP,zBon,seatAt,medMk,plan,need,kindL,seatBad,herbBad,off,okC,fixed,grow});
+  return {PUT:{q:putQ,e:putE},KD,ORD:{q:2,e:9},off,stay,upd,WHY:{yq:'แผนที่นี้มีที่นั่งสมาธิที่สร้างครบ 5 ที่แล้ว',ye:'แผนที่นี้มีจุดเก็บสมุนไพรที่สร้างครบ 5 จุดแล้ว',yl:'ใกล้ที่นั่งสมาธิอีกที่เกินไป ห่างอย่างน้อย 5 ก้าว',yp:'ใกล้จุดเก็บสมุนไพรอีกจุดเกินไป ขยับออกไปอีก'},
+   ok:d=>d.k==='q'||[0,1,2].includes(d.s),cnt:()=>1,nameBad:()=>'',hand,bad:d=>d.k==='q'?(B.Q.has(d.id)?'':'ที่นั่งสมาธิหาย'):(nds().get(d.id)|0)!==(B.E.get(d.id)||[]).length||!B.E.has(d.id)?'สมุนไพรหาย':''}});
+ /* ---------- ตัวกันและตัวซ่อม (จุดในโลก ตัวกลางของ maker.js ตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
+ const left=()=>{for(const n of ND)if(n.mk&&!M.on.has(n.mk))return 'สมุนไพรของ '+n.mk+' ค้างอยู่ในโลก';for(const id of B.Q.keys())if(!M.on.has(id))return 'ที่นั่งสมาธิ '+id+' ค้างอยู่';for(const id of B.E.keys())if(!M.on.has(id))return 'จุดเก็บ '+id+' ค้างอยู่';return MED183.P.some(p=>p.k==='mkq'&&p.f===medMk)?'':'ตัวคิดโบนัสที่นั่งสมาธิหาย'};
+ /* มีคนหรืออาคารมาตั้งทับต้นไหน ต้นนั้นย้ายไปขึ้นที่ว่างแทน ดูเฉพาะแผนที่ที่ยืนอยู่ */
+ const stuck=()=>{const z=zoneAt(S.x,S.y);if(!z||!B.E.size)return null;let F=null;for(const [id,L] of B.E){if(!L.length||L[0].z!==z.id)continue;F=F||fixed(z.id);if(L.some(n=>!okC(n.z,n.x,n.y,F)))return M.D.get(id)||null}return null};Object.assign(B,{left,stuck});
+ CHK.push(()=>{const o=[],b=left();if(b)o.push(N+': '+b);if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const d=stuck();if(d){grow(d);nM=null;fx.push(['my373',N+' ย้ายสมุนไพรที่ถูกทับของ '+d.n])}const b=left();if(!b)return;cutN(n=>!M.on.has(n.mk));for(const T of [B.Q,B.E])[...T.keys()].forEach(id=>{if(!M.on.has(id))T.delete(id)});medReg183('mkq',()=>{const d=seatAt();return d?d.n:'ที่นั่งสมาธิ'},medMk);nM=null;B.fx++;fx.push(['my373',N+' '+b])});
+ (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{if(![0,.6,.9,1,1.3].every(b=>{const v=zBon({b});return v>=0&&v<=TOP&&b+v<=Math.max(SUM,b)+1e-9}))is.push(N+': สูตรโบนัสเกินเพดาน');if(!NP.f||!NP.f.length||!kindL('ไม่มี').length)is.push(N+': ไม่มีรายการสมุนไพรพื้นฐาน');if(SZ.some(q=>q[0]>(2*q[1]+1)**2/9))is.push(N+': ขนาดของจุดเก็บแน่นเกินไป')}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }
 yield 0;
 {const N='ถนนและแผนที่ใหม่',B=PV9.__MR356={no:new Map(),dr:null,err:0,es:'',fx:0,deep:0},M=PV9.__MK350,D9=()=>PV9.__MW&&PV9.__MW.sys&&PV9.__MW.sys.dist,er=(w,e)=>{B.err++;B.es=w+' '+((e&&e.message)||e);try{bugLog(N,B.es)}catch(x){}};
