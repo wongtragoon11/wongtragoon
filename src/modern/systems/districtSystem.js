@@ -493,13 +493,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(CARZ[z.id]){const CR9=MW.sys.car,c9=CR9&&CR9.blkAt?CR9.blkAt(nx,ny,fx,fy):'';if(c9){const B=W1.BK;B.t='car_parked';B.x=nx;B.y=ny;B.at=Date.now();D.hit++;return c9}}/* รอบ 246: รถที่จอดอยู่ในย่านใหม่กินที่ เดินทะลุไม่ได้ แบบเดียวกับย่านรื่นรมย์ */
    return ''}catch(e){bad('ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างในเขตเดียว กฎเดินเฉียงเดียวกับการชน เลี่ยงช่องทางรถของถนนใหญ่ก่อน แบบเดียวกับ mw1) ---------- */
- const bfs=(z,si,isT,av,ex)=>{const t0=Date.now(),NW=z.NW,NH=z.NH,G=z.G;if(!z.DIR)z.DIR=new Uint8Array(NW*NH);if(!z.QQ)z.QQ=new Int32Array(z.walk+16);const DIR=z.DIR,QQ=z.QQ,LN=av?z.AR.map(a=>a?a.lane:0):null,MB=MKB.size;DIR.fill(0);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;if(ex)for(const e of ex){if(!DIR[e]&&WK[G[e]]){DIR[e]=9;QQ[tl++]=e}}let hitC=-1;
+ /* รอบ 371: ช่องที่คนหรือแผงที่สร้างเพิ่มยืนอยู่ (จุด npc ที่มี mk ไม่ใช่ผู้ติดตาม) เดินทะลุไม่ได้ ตัวหาเส้นทางต้องอ้อม คืน null ถ้าเขตนี้ไม่มี */
+ const mkStand=z=>{let s=null;for(const w of W){if(!w||!w.npc||!w.mk||w.fo||w.fk||w.z!==z.id)continue;const l=w.x-z.X0,t=w.y-z.Y0;if(l<0||t<0||l>=z.NW||t>=z.NH)continue;(s=s||new Set()).add(t*z.NW+l)}return s};
+ const bfs=(z,si,isT,av,ex)=>{const t0=Date.now(),NW=z.NW,NH=z.NH,G=z.G;if(!z.DIR)z.DIR=new Uint8Array(NW*NH);if(!z.QQ)z.QQ=new Int32Array(z.walk+16);const DIR=z.DIR,QQ=z.QQ,LN=av?z.AR.map(a=>a?a.lane:0):null,MB=mkLive(),NB=MB?mkStand(z):null;/* รอบ 371 (B371-01): เดิมถาม MKB.size ของทะเบียนสาขาตลาดในไฟล์นี้ ซึ่งไม่มีค่า ตัวหาเส้นทางจึงมองไม่เห็นกำแพง ต้นไม้ ป้าย และคนที่สร้างเพิ่ม เดินอัตโนมัติไปชนแล้วหยุด */DIR.fill(0);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;if(ex)for(const e of ex){if(!DIR[e]&&WK[G[e]]){DIR[e]=9;QQ[tl++]=e}}let hitC=-1;
   while(h<tl){const c=QQ[h++];if(isT(c)){hitC=c;break}const cx=c%NW,cy=(c-cx)/NW;
-   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=NW||ny>=NH)continue;const ni=ny*NW+nx;if(DIR[ni]||!WK[G[ni]]||(LN&&LN[z.A[ni]])||(MB&&mkSol(z.X0+nx,z.Y0+ny)))continue;
+   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=NW||ny>=NH)continue;const ni=ny*NW+nx;if(DIR[ni]||!WK[G[ni]]||(LN&&LN[z.A[ni]])||(MB&&(mkSol(z.X0+nx,z.Y0+ny)||(NB&&NB.has(ni)))))continue;
     if(DX[d]&&DY[d]&&(!WK[G[cy*NW+nx]]||!WK[G[ny*NW+cx]]))continue;DIR[ni]=d+1;if(tl<QQ.length)QQ[tl++]=ni}}
   D.bfs++;D.ms=Date.now()-t0;return{hit:hitC,seen:tl}};
  const back=(z,si,e)=>{const P=[],NW=z.NW;let c=e,g=0;while(c!==si&&g++<z.NW*z.NH){const d=z.DIR[c]-1;if(d<0||d>7)return null;P.push(d);c=c-(DY[d]*NW+DX[d])}P.reverse();return P};
- const path=(z,sl,st,gl,gt)=>{const NW=z.NW,si=st*NW+sl,gi=gt*NW+gl,gw=WK[z.G[gi]]&&!(MKB.size&&mkSol(z.X0+gl,z.Y0+gt)),ln=i=>{const a=z.AR[z.A[i]];return !!a&&a.lane===1},isT=c=>gw?c===gi:(Math.max(Math.abs(c%NW-gl),Math.abs(Math.floor(c/NW)-gt))<=1&&c!==si);
+ const path=(z,sl,st,gl,gt)=>{const NW=z.NW,si=st*NW+sl,gi=gt*NW+gl,NB9=mkLive()?mkStand(z):null,gw=WK[z.G[gi]]&&!(mkLive()&&mkSol(z.X0+gl,z.Y0+gt))&&!(NB9&&NB9.has(gi)),ln=i=>{const a=z.AR[z.A[i]];return !!a&&a.lane===1},isT=c=>gw?c===gi:(Math.max(Math.abs(c%NW-gl),Math.abs(Math.floor(c/NW)-gt))<=1&&c!==si);
   const av=!ln(si)&&!(gw&&ln(gi));let r=av?bfs(z,si,isT,1):null;if(!r||r.hit<0)r=bfs(z,si,isT,0);return r.hit<0?null:back(z,si,r.hit)};
  const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y))return null;const z=here();if(!z||zAt(g.x,g.y)!==z)return null;/* ที่หมายอยู่คนละเขต: เดินอัตโนมัติข้ามเขตไม่ได้ ต้องขึ้นลงบันไดเอง */
    const gl=g.x-z.X0,gt=g.y-z.Y0,sl=S.x-z.X0,st=S.y-z.Y0,gk=z.id+':'+gl+','+gt,pk=sl+','+st;
