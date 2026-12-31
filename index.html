@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="เมืองใหม่ริมบึงและทางหลวงริมบึง ไปทางถนนได้เลย ไม่ต้องกดเข้า">
-<meta name="ipo-build" content="1798743767763">
+<meta name="ipo-why" content="แก้หลุดจากรถเอง รถวิ่งทุกเมือง งานขับรถไปได้ทุกเมือง และประตูรถดังขึ้น">
+<meta name="ipo-build" content="1798745337416">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -5594,7 +5594,7 @@ const relPlay=(el,id,k,tp,air)=>{const pan=tp?tp.pan*.7:0,d=tp?tp.d:0,trv=Math.m
  HOOK.hitAt=(n,at,v,x,y,R,o,ch)=>{try{if(!KN.buf[n]){knWant(n,1);return false}KN.use[n]=Date.now();return ntGo(KN.buf[n],KN.off[n]||0,1,'drum',at,v,0,x,y,R,o,ch)}catch(e){SPA.err++;return false}};/* รอบ 326 กลองของคนอื่น */
  HOOK.eng2={sp:(L,g,p,dl,o)=>knSp(L,g,p,1,dl||0,o),/* รอบ 312 */c:()=>waCtx(),bus:(c,n)=>busIn(c,n),buf:n=>KN.buf[n],want:n=>{try{knWant(n,1)}catch(e){}},lp:n=>KN.lp[n],env:(n,o)=>envPlay(n,o),med:()=>medCur};HOOK.envK=(k,o)=>{try{const n=one(k);if(!n)return null;if(!KN.buf[n]){knWant(n,1);return null}return envPlay(n,o)}catch(e){return null}};HOOK.spAt=(x,y,R)=>{try{const p=spOf(x,y,R);return p?{g:p.g*medCur,pan:p.pan}:null}catch(e){return null}};
  /* รอบ 319: เสียงพูดหนึ่งประโยคจากจุด x y ดัง ทิศ และความทึบตามตำแหน่งตลอดเวลาที่พูด ob = ตัวที่ขยับได้ เสียงตามตัวเขาไป ch = คนพูด (คนเดียวกันพูดทีละประโยค) คืน true เล่นแล้ว null ยังถอดเสียงไม่เสร็จ false ไม่ได้ยินหรือเล่นไม่ได้ */
- HOOK.voxAt=(n,x,y,R,g,ch,ob)=>{try{const c=waCtx();if(!c||!KN.url[n])return false;const p=spOf(x,y,R);if(!p||!(p.g*medCur>.02))return false;if(!KN.buf[n]){knWant(n,1);return null}if(ob){p.o=ob;p.fo=2}return knSp([n],Math.min(1.6,g*p.g*medCur),p,1,0,{pri:1,bus:'world',ch,cap:1.6})}catch(e){R5.err++;return false}};
+ HOOK.voxAt=(n,x,y,R,g,ch,ob,bs)=>{try{const c=waCtx();if(!c||!KN.url[n])return false;const p=spOf(x,y,R);if(!p||!(p.g*medCur>.02))return false;if(!KN.buf[n]){knWant(n,1);return null}if(ob){p.o=ob;p.fo=2}return knSp([n],Math.min(1.6,g*p.g*medCur),p,1,0,{pri:1,bus:bs==='plv'?'plv':'world',ch,cap:1.6})}catch(e){R5.err++;return false}};/* รอบ 368: bs plv = คนที่ยื่นหน้ามาคุยที่ประตูรถที่เปิดอยู่ ไม่ผ่านตัวกรองห้องโดยสาร */
  /* รอบ 337 (ผู้บงการสั่ง 26 ธ.ค. 2569 04:21 และ 04:53 เลือกน้องคนที่ 10): น้องสาวต้อนรับตอนเข้าเกมแทนข้อความ ผู้เล่นหญิงเรียกพี่สาว (r_welf) ผู้เล่นชายเรียกพี่ชาย (r_welm) ยังไม่เลือกเพศไม่เรียก (r_weln)
     พูดครั้งเดียวต่อการเข้าเกม ได้ยินคนเดียว เบราว์เซอร์ยังไม่ให้มีเสียงจนกว่าจะกดปุ่มแรก รอได้ 60 วินาที พูดจบแล้วจึงเล่นเสียงเข้าเกมเดิม (login หรือ register) ไม่ทับกัน
     เสียงเปิดได้แล้วแต่ไฟล์เล่นไม่ได้เกิน 6 วินาที อ่านคำว่า ยินดีต้อนรับ แทน ผู้เล่นไม่เจอความเงียบ */
@@ -26745,7 +26745,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(want)W.push({z:W0.ZID,n:pNm(p),x:a[0],y:a[1],mw:1,npc:'mwcz'+p.k,fk:1,cz:p.k});n++});return n};
  /* ---------- คิวพูด: own เรื่องของเรา (รออ่านข้อความจบ ทีละคน ส่งรหัสให้คนรอบตัว) rx ของคนอื่น amb ตามเวลา pa ประกาศสถานี ---------- */
  const Q=[],UN={},QMAX=24;
- const add=(i,ms,p,R,g,o)=>{if(!(i>=0&&i<L.length)||!p||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;o=o||{};if(!o.own&&!ready(i))return false;const now=Date.now(),q={i,w:L[i][0],at:now+Math.max(0,ms|0),x:p[0],y:p[1],R,g,ob:o.ob||null,ok:o.ok||null,own:o.own?1:0,amb:o.amb?1:0,pa:o.pa?1:0,cap:o.cap===0?0:1,no:o.no||null,gr:o.gr||null,sent:0};
+ const add=(i,ms,p,R,g,o)=>{if(!(i>=0&&i<L.length)||!p||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;o=o||{};if(!o.own&&!ready(i))return false;const now=Date.now(),q={i,w:L[i][0],at:now+Math.max(0,ms|0),x:p[0],y:p[1],R,g,ob:o.ob||null,ok:o.ok||null,own:o.own?1:0,amb:o.amb?1:0,pa:o.pa?1:0,cap:o.cap===0?0:1,no:o.no||null,gr:o.gr||null,bs:o.bs||'',sent:0};
    q.end=q.at+(q.own?4200:q.amb?1500:3500);if(Q.length>=QMAX)Q.shift();Q.push(q);if(ready(i))want([NM[i]]);return true};
  const want=(a,u)=>{try{const U=AU();if(U&&U.knWant&&a.length)U.knWant(a,u||0)}catch(e){}};
  const rdEnd=()=>{const t=+MW.tT||0,n=+MW.tL||0;return t+Math.min(2600,700+30*n)};
@@ -26759,7 +26759,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     if(q.amb&&(now<CZ.dirU||now<CZ.ambU||Q.some(x=>x.own&&x.at-now<1500))){if(q.gr)q.gr.x=1;Q.splice(k--,1);continue}
     if(q.own&&!q.sent){q.sent=1;send(q.i)}
     if(!ready(q.i)){Q.splice(k--,1);CZ.off++;lost(q);continue}
-    const r=typeof HOOK.voxAt==='function'?HOOK.voxAt(NM[q.i],q.x,q.y,q.R,q.g,'cv'+q.w,q.ob):false;if(r===null){CZ.late++;continue}
+    const r=typeof HOOK.voxAt==='function'?HOOK.voxAt(NM[q.i],q.x,q.y,q.R,q.g,'cv'+q.w,q.ob,q.bs):false;if(r===null){CZ.late++;continue}
     Q.splice(k--,1);if(!r){lost(q);continue}
     const e=now+Math.round(dur(q.i)*1000);UN[q.w]=e+120;if(q.own)CZ.dirU=e+150;if(q.amb){CZ.ambU=e+400;CZ.amb++}if(q.pa)CZ.pa++;CZ.say++;CZ.lg.push([now,q.i,q.own?'own':q.amb?'amb':q.pa?'pa':'rx',Math.round(q.x),Math.round(q.y)]);if(CZ.lg.length>40)CZ.lg.shift();if(q.own&&q.cap)cap(q.i)}};
  const own=(i,ms,p,R,o)=>add(i,ms,p,R,.95,Object.assign({own:1},o||{}));
@@ -26785,7 +26785,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   mar:a=>a&&own(i1('moto','ar'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mwt:a=>a&&own(i1('moto','wt'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mon:()=>own(i1('moto','on'),200,[S.x,S.y],R0.ppl,{ob:S,ok:()=>{const r=rdS();return !!r&&r.ph==='ride'}}),
-  dvt:a=>a&&own(i1(a.w,a.t),500,[a.x,a.y],R0.ppl),/* รอบ 368: คนฝากของ คนรับของ และผู้โดยสารของงานขับรถ บอกตอนเสร็จ */
+  dvt:a=>a&&own(i1(a.w,a.t),500,[a.x,a.y],R0.ppl,{bs:'plv'}),/* รอบ 368: คนฝากของ คนรับของ และผู้โดยสารของงานขับรถ บอกตอนเสร็จ */
   mof:a=>a&&own(i1('moto','of'),0,[a.x,a.y],R0.ppl),
   hin:a=>own(ix('juris','hi')[a&&a.act?1:0],200,at0(PT0.juris,-1,-1),R0.juris,{ok:()=>{try{return !!MW.sys.home.H.in}catch(e){return false}}})&&!!(CZ.tk.hdsk=Date.now()),
   hot:()=>gap('hot',20000)&&own(i1('juris','ot'),0,at0(PT0.juris,-1,-1),R0.juris),
@@ -27806,7 +27806,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const dvStand=g=>{const id=dvZi(g.x,g.y),V=dvMap(id);if(!V)return null;const T=V.T,NP=W.filter(w=>w&&w.z===id&&w.npc&&w!==DVN.w&&Math.abs(w.x-g.x)<9&&Math.abs(w.y-g.y)<9),ok=(x,y)=>{const p=V.loc(x,y);if(!p)return false;const k=V.tileL(p[0],p[1]);return !!V.WK[k]&&k!==T.ROAD&&k!==T.CROSS&&!(MKB.size&&mkSol(x,y))&&!NP.some(w=>Math.max(Math.abs(w.x-x),Math.abs(w.y-y))<2)};let b=null,bd=1e9;for(let r=1;r<=6&&!b;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const d=Math.hypot(dx,dy);if(d<bd&&ok(g.x+dx,g.y+dy)){bd=d;b=[g.x+dx,g.y+dy]}}return b?{x:b[0],y:b[1],z:id}:{x:g.x,y:g.y,z:id}};
  const dvOffN=()=>{for(let i=W.length-1;i>=0;i--)if(W[i]&&W[i].dvn)W.splice(i,1);DVN.w=null;DVN.k=''};
  /* คนที่ควรยืนอยู่ตอนนี้ [รหัส ชื่อ จุด คำที่พูดตอนกดคุย] */
- const dvWho=()=>{const a=DV.acc;if(!a)return null;const j=a.j,px=j.kd==='pax'||j.kd==='grp';if(a.ph==='pick')return [j.id+'p',j.pn,j.p,px?'รอรถอยู่ จอดใกล้ๆ ได้เลย':'รอฝาก'+j.g+'อยู่'];return px?null:[j.id+'d',j.rn,j.d,'รอรับ'+j.g+'อยู่']};
+ const dvWho=()=>{const a=DV.acc;if(!a)return null;const j=a.j,px=j.kd==='pax'||j.kd==='grp';if(a.ph==='pick')return [j.id+'p',j.pn,j.p,px?'รอรถอยู่ จอดใกล้ๆ ได้เลย':'รอฝาก'+j.g+'อยู่'];return px?null:[j.id+'d',j.rn||'ผู้รับ',j.d,'รอรับ'+j.g+'อยู่']};
  const dvPut=(k,n,at,g,say9)=>{dvOffN();const p=dvStand(g);if(!p)return;DVN.w={z:p.z,n:n+' '+at+' (กด Enter คุยด้วย)',x:p.x,y:p.y,npc:'mwdvn',fid:'mwdvn',mw:1,fk:1,obj:1,dvn:1};DVN.k=k;DVN.say=n+'บอกว่า'+say9;DVN.till=Date.now()+12000;DVN.n++;W.push(DVN.w)};
  const dvNpc=now=>{const q=dvWho();if(!q){if(DVN.w&&now>DVN.till)dvOffN();return}if(DVN.k===q[0]&&DVN.w&&W.includes(DVN.w))return;dvPut(q[0],q[1],DV.acc.ph==='pick'?'ที่จุดรับ':'ที่จุดส่ง',q[2],q[3])};
  const HNDV={mwdvn:()=>{try{tell(DVN.say||'ไม่มีใคร',1)}catch(e){dvBad('คุยกับคนที่จุดรับส่ง',e)}}},DODV={mwdvn:'คุยกับคนที่จุดรับส่ง'};
@@ -27852,7 +27852,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    dvDoor();tell(j.pn+'ขึ้นรถแล้ว ไป'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')))};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
-   const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn;if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
+   const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn||'ผู้รับ';if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
    if(!ok){tell('ถึง'+j.dl+'แล้ว แต่บันทึกเงินไม่สำเร็จ ลองใหม่เที่ยวหน้า');return}DV.n++;DV.got+=j.fare;cashFx(j.fare,.3);
    dvVo(who);if(px)dvPut(j.id+'e',who,'ที่จุดส่ง',j.d,'ขอบคุณ');else DVN.say=who+'บอกว่าขอบคุณ';
    tell((px?'ถึง'+j.dl+'แล้ว '+who+'ลงจากรถ':who+'บอกว่าได้รับ'+j.g+'ครบแล้ว')+' ได้ '+j.fare+' บาท')};

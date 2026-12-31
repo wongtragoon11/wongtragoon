@@ -286,7 +286,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvStand=g=>{const id=dvZi(g.x,g.y),V=dvMap(id);if(!V)return null;const T=V.T,NP=W.filter(w=>w&&w.z===id&&w.npc&&w!==DVN.w&&Math.abs(w.x-g.x)<9&&Math.abs(w.y-g.y)<9),ok=(x,y)=>{const p=V.loc(x,y);if(!p)return false;const k=V.tileL(p[0],p[1]);return !!V.WK[k]&&k!==T.ROAD&&k!==T.CROSS&&!(MKB.size&&mkSol(x,y))&&!NP.some(w=>Math.max(Math.abs(w.x-x),Math.abs(w.y-y))<2)};let b=null,bd=1e9;for(let r=1;r<=6&&!b;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const d=Math.hypot(dx,dy);if(d<bd&&ok(g.x+dx,g.y+dy)){bd=d;b=[g.x+dx,g.y+dy]}}return b?{x:b[0],y:b[1],z:id}:{x:g.x,y:g.y,z:id}};
  const dvOffN=()=>{for(let i=W.length-1;i>=0;i--)if(W[i]&&W[i].dvn)W.splice(i,1);DVN.w=null;DVN.k=''};
  /* คนที่ควรยืนอยู่ตอนนี้ [รหัส ชื่อ จุด คำที่พูดตอนกดคุย] */
- const dvWho=()=>{const a=DV.acc;if(!a)return null;const j=a.j,px=j.kd==='pax'||j.kd==='grp';if(a.ph==='pick')return [j.id+'p',j.pn,j.p,px?'รอรถอยู่ จอดใกล้ๆ ได้เลย':'รอฝาก'+j.g+'อยู่'];return px?null:[j.id+'d',j.rn,j.d,'รอรับ'+j.g+'อยู่']};
+ const dvWho=()=>{const a=DV.acc;if(!a)return null;const j=a.j,px=j.kd==='pax'||j.kd==='grp';if(a.ph==='pick')return [j.id+'p',j.pn,j.p,px?'รอรถอยู่ จอดใกล้ๆ ได้เลย':'รอฝาก'+j.g+'อยู่'];return px?null:[j.id+'d',j.rn||'ผู้รับ',j.d,'รอรับ'+j.g+'อยู่']};
  const dvPut=(k,n,at,g,say9)=>{dvOffN();const p=dvStand(g);if(!p)return;DVN.w={z:p.z,n:n+' '+at+' (กด Enter คุยด้วย)',x:p.x,y:p.y,npc:'mwdvn',fid:'mwdvn',mw:1,fk:1,obj:1,dvn:1};DVN.k=k;DVN.say=n+'บอกว่า'+say9;DVN.till=Date.now()+12000;DVN.n++;W.push(DVN.w)};
  const dvNpc=now=>{const q=dvWho();if(!q){if(DVN.w&&now>DVN.till)dvOffN();return}if(DVN.k===q[0]&&DVN.w&&W.includes(DVN.w))return;dvPut(q[0],q[1],DV.acc.ph==='pick'?'ที่จุดรับ':'ที่จุดส่ง',q[2],q[3])};
  const HNDV={mwdvn:()=>{try{tell(DVN.say||'ไม่มีใคร',1)}catch(e){dvBad('คุยกับคนที่จุดรับส่ง',e)}}},DODV={mwdvn:'คุยกับคนที่จุดรับส่ง'};
@@ -332,7 +332,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    dvDoor();tell(j.pn+'ขึ้นรถแล้ว ไป'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')))};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
-   const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn;if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
+   const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn||'ผู้รับ';if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
    if(!ok){tell('ถึง'+j.dl+'แล้ว แต่บันทึกเงินไม่สำเร็จ ลองใหม่เที่ยวหน้า');return}DV.n++;DV.got+=j.fare;cashFx(j.fare,.3);
    dvVo(who);if(px)dvPut(j.id+'e',who,'ที่จุดส่ง',j.d,'ขอบคุณ');else DVN.say=who+'บอกว่าขอบคุณ';
    tell((px?'ถึง'+j.dl+'แล้ว '+who+'ลงจากรถ':who+'บอกว่าได้รับ'+j.g+'ครบแล้ว')+' ได้ '+j.fare+' บาท')};

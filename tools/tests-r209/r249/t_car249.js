@@ -35,7 +35,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   // ---------- ค รถบัสเล็กรับงานจริงทั้งเส้นทาง ----------
   await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); c = await cs();
   T('ค1 เปิดรับงานในแอปงานขับรถ รถบัสเล็กได้งานรับส่งผู้โดยสารเป็นกลุ่ม', c.don === 1 && y.some(t => /ได้งานรับส่งผู้โดยสารเป็นกลุ่ม/.test(t)), { c, y });
-  await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 30000); const off = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
+  await playMode(A); await A.ev(`(${PH}.DV.far=0,${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 30000); const off = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('ค2 งานเด้ง เป็นกลุ่มผู้โดยสาร 8 ถึง 29 คน ค่าโดยสารต่อคันตั้งแต่ 150 บาท', ok && !!off && off.kd === 'grp' && off.np >= 8 && off.np <= 29 && off.fare >= 150 && /กับเพื่อนอีก \d+ คน/.test(off.pn), off);
   await playMode(A); await key(A, 'c', 450); y = await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500); c = await cs();
   T('ค3 กด C เลือกงานที่รอกดรับ รับงานแล้ว', c.ph === 'pick' && y.some(t => /^รับงานแล้ว/.test(t)), { c, y });
@@ -57,7 +57,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   T('ง2 ขึ้นรถกระบะ ได้ยินประตูเปิดและปิดของรถกระบะ', c.on && SND.includes('p:' + PD[0]) && SND.includes(PD[1]) && ACT.includes(PD[2]) && ACT.includes(PD[3]), { c, SND, ACT });
   await start(); await sleep(2600); c = await cs();
   T('ง3 กด 3 สตาร์ทรถกระบะ ได้ยินเสียงสตาร์ทและเสียงเครื่องดีเซลในรถ', c.eng && SND.includes('r_mwcpks_1') && ACT.includes('mwrcs7') && !!c.ev && c.ev[0] === 'r_mwcpki_1', { c, SND, ACT });
-  await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); ok = await wait(A, `!!${PH}.DV.off`, 30000); const offP = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
+  await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); await playMode(A); await A.ev(`(${PH}.DV.far=0,${PH}.DV.next=0,1)`); ok = await wait(A, `!!${PH}.DV.off`, 30000); const offP = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('ง4 รถกระบะเปิดรับงาน ได้งานขนของชิ้นใหญ่ของรถกระบะ ค่าขนส่งตั้งแต่ 150 บาท', y.some(t => /ได้งานขนของ/.test(t)) && ok && !!offP && offP.kd === 'cargo' && /^(ตู้เย็น|ที่นอน|ต้นไม้กระถางใหญ่|โต๊ะกับเก้าอี้|น้ำแข็ง|ลังผัก)/.test(offP.g) && offP.fare >= 150, { y, offP });
   await playMode(A); await key(A, 'c', 450); await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500);
   await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;a.j.d.x=S.x;a.j.d.y=S.y}return 1})()`);/* จุดรับและที่หมายอยู่ตรงที่รถจอด */
@@ -72,7 +72,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   T('จ2 ขึ้นรถอเนกประสงค์ ได้ยินประตูเปิดและปิดของรถคันนี้', c.on && SND.includes('p:' + UD[0]) && SND.includes(UD[1]) && ACT.includes(UD[2]) && ACT.includes(UD[3]), { c, SND, ACT });
   await start(); await sleep(1500); c = await cs();
   T('จ3 กด 3 สตาร์ทรถอเนกประสงค์ ได้ยินเสียงสตาร์ทและเสียงเครื่อง', c.eng && SND.includes('r_mwcsus_1') && ACT.includes('mwrcs8') && !!c.ev && c.ev[0] === 'r_mwcsue_1', { c, SND, ACT });
-  await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); ok = await wait(A, `!!${PH}.DV.off`, 30000); const offU = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
+  await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); await playMode(A); await A.ev(`(${PH}.DV.far=0,${PH}.DV.next=0,1)`); ok = await wait(A, `!!${PH}.DV.off`, 30000); const offU = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('จ4 รถอเนกประสงค์ได้งานรับส่งผู้โดยสาร ค่าโดยสารต่อคันตั้งแต่ 100 บาท', y.some(t => /ได้งานรับส่งผู้โดยสาร/.test(t)) && ok && !!offU && offU.kd === 'pax' && offU.fare >= 100, { y, offU });
   await playMode(A); await key(A, 'c', 450); await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500);
   await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */

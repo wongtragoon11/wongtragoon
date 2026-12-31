@@ -42,7 +42,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(want)W.push({z:W0.ZID,n:pNm(p),x:a[0],y:a[1],mw:1,npc:'mwcz'+p.k,fk:1,cz:p.k});n++});return n};
  /* ---------- คิวพูด: own เรื่องของเรา (รออ่านข้อความจบ ทีละคน ส่งรหัสให้คนรอบตัว) rx ของคนอื่น amb ตามเวลา pa ประกาศสถานี ---------- */
  const Q=[],UN={},QMAX=24;
- const add=(i,ms,p,R,g,o)=>{if(!(i>=0&&i<L.length)||!p||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;o=o||{};if(!o.own&&!ready(i))return false;const now=Date.now(),q={i,w:L[i][0],at:now+Math.max(0,ms|0),x:p[0],y:p[1],R,g,ob:o.ob||null,ok:o.ok||null,own:o.own?1:0,amb:o.amb?1:0,pa:o.pa?1:0,cap:o.cap===0?0:1,no:o.no||null,gr:o.gr||null,sent:0};
+ const add=(i,ms,p,R,g,o)=>{if(!(i>=0&&i<L.length)||!p||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;o=o||{};if(!o.own&&!ready(i))return false;const now=Date.now(),q={i,w:L[i][0],at:now+Math.max(0,ms|0),x:p[0],y:p[1],R,g,ob:o.ob||null,ok:o.ok||null,own:o.own?1:0,amb:o.amb?1:0,pa:o.pa?1:0,cap:o.cap===0?0:1,no:o.no||null,gr:o.gr||null,bs:o.bs||'',sent:0};
    q.end=q.at+(q.own?4200:q.amb?1500:3500);if(Q.length>=QMAX)Q.shift();Q.push(q);if(ready(i))want([NM[i]]);return true};
  const want=(a,u)=>{try{const U=AU();if(U&&U.knWant&&a.length)U.knWant(a,u||0)}catch(e){}};
  const rdEnd=()=>{const t=+MW.tT||0,n=+MW.tL||0;return t+Math.min(2600,700+30*n)};
@@ -56,7 +56,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(q.amb&&(now<CZ.dirU||now<CZ.ambU||Q.some(x=>x.own&&x.at-now<1500))){if(q.gr)q.gr.x=1;Q.splice(k--,1);continue}
     if(q.own&&!q.sent){q.sent=1;send(q.i)}
     if(!ready(q.i)){Q.splice(k--,1);CZ.off++;lost(q);continue}
-    const r=typeof HOOK.voxAt==='function'?HOOK.voxAt(NM[q.i],q.x,q.y,q.R,q.g,'cv'+q.w,q.ob):false;if(r===null){CZ.late++;continue}
+    const r=typeof HOOK.voxAt==='function'?HOOK.voxAt(NM[q.i],q.x,q.y,q.R,q.g,'cv'+q.w,q.ob,q.bs):false;if(r===null){CZ.late++;continue}
     Q.splice(k--,1);if(!r){lost(q);continue}
     const e=now+Math.round(dur(q.i)*1000);UN[q.w]=e+120;if(q.own)CZ.dirU=e+150;if(q.amb){CZ.ambU=e+400;CZ.amb++}if(q.pa)CZ.pa++;CZ.say++;CZ.lg.push([now,q.i,q.own?'own':q.amb?'amb':q.pa?'pa':'rx',Math.round(q.x),Math.round(q.y)]);if(CZ.lg.length>40)CZ.lg.shift();if(q.own&&q.cap)cap(q.i)}};
  const own=(i,ms,p,R,o)=>add(i,ms,p,R,.95,Object.assign({own:1},o||{}));
@@ -82,7 +82,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   mar:a=>a&&own(i1('moto','ar'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mwt:a=>a&&own(i1('moto','wt'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mon:()=>own(i1('moto','on'),200,[S.x,S.y],R0.ppl,{ob:S,ok:()=>{const r=rdS();return !!r&&r.ph==='ride'}}),
-  dvt:a=>a&&own(i1(a.w,a.t),500,[a.x,a.y],R0.ppl),/* รอบ 368: คนฝากของ คนรับของ และผู้โดยสารของงานขับรถ บอกตอนเสร็จ */
+  dvt:a=>a&&own(i1(a.w,a.t),500,[a.x,a.y],R0.ppl,{bs:'plv'}),/* รอบ 368: คนฝากของ คนรับของ และผู้โดยสารของงานขับรถ บอกตอนเสร็จ */
   mof:a=>a&&own(i1('moto','of'),0,[a.x,a.y],R0.ppl),
   hin:a=>own(ix('juris','hi')[a&&a.act?1:0],200,at0(PT0.juris,-1,-1),R0.juris,{ok:()=>{try{return !!MW.sys.home.H.in}catch(e){return false}}})&&!!(CZ.tk.hdsk=Date.now()),
   hot:()=>gap('hot',20000)&&own(i1('juris','ot'),0,at0(PT0.juris,-1,-1),R0.juris),
