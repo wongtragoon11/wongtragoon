@@ -337,18 +337,19 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const crossZ=(x,y)=>{const r={road:'',onRoad:false,xw:'',ok:false,list:[],txt:TX.far};try{const RG=Rg(),W0=Wd(),p=W0.loc(x,y);if(!p){r.txt=TX.outW;return r}const l=p[0],t=p[1],D9=RG.ST.map(q=>{const a=q.hz?l:t,b=q.hz?t:l,da=Math.max(0,q.a0-a,a-q.a1),db=Math.max(0,q.b0-b,b-q.b1);return {q,da,db,d:Math.max(da,db)}}).sort((a,b)=>a.d-b.d||a.db-b.db),N0=D9[0];if(!N0)return r;const q=N0.q,far=n=>n.db>0?(q.hz?dirName(0,q.b0>t?1:-1):dirName(q.b0>l?1:-1,0)):(q.hz?dirName(q.a0>l?1:-1,0):dirName(0,q.a0>t?1:-1));
    r.onRoad=RG.lanesAtL(l,t).length>0;if(N0.d>12){r.txt=TX.far+' '+q.n+far(N0)+' '+N0.d+' ก้าว';return r}
    const Q=RG.ST.filter(o=>o===q||o.hz===q.hz&&o.one&&q.one&&o.one!==q.one&&Math.min(Math.abs(o.b0-q.b1),Math.abs(q.b0-o.b1))<=4&&o.a0<=q.a1&&q.a0<=o.a1);let safe=true;const part=[q.n];r.road=q.n;
-   Q.forEach(o=>Object.keys(o.g).forEach(h=>{const ids=o.g[h].map(c=>c.id),L=scanLanes(ids,l,t,q.cls==='main'?125:70),v=RG.lane[ids[0]];part.push('ขาไป'+dirName(v.dx,v.dy)+' '+(L.length?L.slice(0,2).map(c=>descOf(c.u,c.sp,c.L)).join(' '):TX.none));L.forEach(c=>{r.list.push({t:c.u.t,th:c.u.P.th,dir:dirName(-c.L.dx,-c.L.dy),d:Math.round(Math.abs(c.d)),v:c.u.v,stop:c.u.v<.3});if(c.u.v>=.3&&c.eta<7)safe=false})}));
+   Q.forEach(o=>Object.keys(o.g).forEach(h=>{const ids=o.g[h].map(c=>c.id),L=scanLanes(ids,l,t,q.cls==='main'?125:70),v=RG.lane[ids[0]];part.push(two('ขาไป'+dirName(v.dx,v.dy),L));L.forEach(c=>{r.list.push({t:c.u.t,th:c.u.P.th,dir:dirName(-c.L.dx,-c.L.dy),d:Math.round(Math.abs(c.d)),v:c.u.v,stop:c.u.v<.3});if(c.u.v>=.3&&c.eta<7)safe=false})}));
    const X=Object.values(RG.xw).filter(c=>Q.includes(c.q)),z=X.find(c=>Object.values(c.z).some(k=>[k.on].concat(k.w).some(b=>RG.inB(b,l,t))));r.xw=z?z.id:'';r.ok=safe;part.unshift(z?(safe?TX.okX:TX.waitX):(safe?TX.vilOk:TX.vilCar));
    if(!z){if(r.onRoad&&W0.tileL(l,t)!==W0.T.CROSS&&q.cls==='main')part.push(TX.onRoad);const a=q.hz?l:t,g=X.map(c=>({c,d:(c.c0+c.c1)/2-a})).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d))[0];if(g)part.push(TX.goX+' '+(q.hz?dirName(g.d,0):dirName(0,g.d))+' '+Math.max(1,Math.round(Math.abs(g.d)))+' ก้าว')}
-   r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถในเมืองอื่น',e);r.txt=TX.far}return r};
+   r.txt=fitT(part)}catch(e){TF.err++;MW.er('traffic','ฟังรถในเมืองอื่น',e);r.txt=TX.far}return r};
+ /* รอบ 374 (B374-06): ข้อความตอนกด T ยาวเกิน 200 ตัวอักษร (วัดได้ถึง 254) บอกคันที่ใกล้สุดของแต่ละฝั่งคันเดียวแทนสองคัน */
+ const fitT=P=>{const a=P.map(q=>q.a||q).join(' ');return a.length>200?P.map(q=>q.b||q).join(' '):a},two=(h,L)=>{const f=n=>h+' '+(L.length?L.slice(0,n).map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none);return {a:f(2),b:f(1)}};
  const cross=(x,y)=>{if(cur)return crossZ(x,y);const r={road:'',onRoad:false,xw:'',ok:false,list:[],txt:''};try{const W0=Wd(),C=CY();if(!W0||!C)return r;const RG=Rg(),p=W0.loc(x,y);if(!p||!MW.zone(x,y)){r.txt=TX.outW;return r}const l=p[0],t=p[1];
    const k=W0.tileL(l,t);r.onRoad=RG.lanesAtL(l,t).length>0;const xz=Object.keys(RG.xw).map(i=>RG.xw[i]).find(q=>l>=q.c0-1&&l<=q.c1+1&&t>=286&&t<=309);r.xw=xz?xz.id:'';
    const part=[];
    const vilEnd=l>=292&&l<=307&&t>=278&&t<=285;/* ปลายใต้ของถนนรื่นรมย์: บอกรถในหมู่บ้านก่อน (ข้อตรวจ V210-2 ข้อ 18) */
    if(t>=278&&t<=318&&!vilEnd){r.road=TX.main;part.push(TX.main);let safe=true;
     const CW=[['E','ขาไปตะวันออก',['mE0','mE1']],['W','ขาไปตะวันตก',['mW0','mW1']]];if(t>=298)CW.reverse();/* ฝั่งที่ใกล้ตัวพูดก่อน */
-    CW.forEach(c=>{const L=scanLanes(c[2],l,t,125).filter(q=>q.d>=-q.u.P.len);const show=L.slice(0,2);
-     part.push(c[1]+' '+(show.length?show.map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none));
+    CW.forEach(c=>{const L=scanLanes(c[2],l,t,125).filter(q=>q.d>=-q.u.P.len);part.push(two(c[1],L));
      L.forEach(q=>{r.list.push({t:q.u.t,th:q.u.P.th,dir:dirName(-q.L.dx,-q.L.dy),d:Math.round(Math.abs(q.d)),v:q.u.v,stop:q.u.v<.3});if(q.u.v>=.3&&q.eta<7)safe=false})});
     if(xz){r.ok=safe;part.unshift(safe?TX.okX:TX.waitX)}/* คำตัดสินพูดก่อน (ข้อตรวจ V210-1 ข้อ 22) */
     else{if(r.onRoad&&k!==W0.T.CROSS)part.push(TX.onRoad);let b=null,bd=1e9;Object.keys(RG.xw).forEach(i=>{const q=RG.xw[i],cx=(q.c0+q.c1)/2,dd=Math.abs(cx-l);if(dd<bd){bd=dd;b=q}});
@@ -358,7 +359,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      L.forEach(q=>r.list.push({t:q.u.t,th:q.u.P.th,dir:dirName(-q.L.dx,-q.L.dy),d:Math.round(Math.abs(q.d)),v:q.u.v,stop:q.u.v<.3}));const mv=L.some(q=>q.u.v>=.3&&q.eta<6);r.ok=!mv;part.unshift(mv?TX.vilCar:TX.vilOk);
      if(vilEnd)part.push(TX.main+dirName(0,1)+' '+Math.max(1,286-t)+' ก้าว')}
     else{const dd=t<286?286-t:t-309;part.push(TX.far+' '+TX.main+dirName(0,t<286?1:-1)+' '+Math.max(1,dd)+' ก้าว')}}
-   r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
+   r.txt=fitT(part)}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
  let lastL='',lastLT=0;
  /* กด T ซ้ำได้ข้อความเดิมภายใน 1.5 วินาที = ไม่พูดซ้ำ (ตัวกรองข้อความซ้ำของเกม) ข้อความเปลี่ยน = พูดทันที (ข้อตรวจ V210-2 ข้อ 9) */
  const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};

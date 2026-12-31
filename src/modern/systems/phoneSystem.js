@@ -274,11 +274,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dvD=()=>MW.sys.dist,dvZi=(x,y)=>{const z=MW.zone(x,y);return z?z.id:''},dvZn=id=>{try{const z=Z.find(q=>q.id===id);return z?String(z.n).replace(/ โลกปัจจุบัน$/,'').replace(/ (กรุงเทพมหานคร|จังหวัดพระนครศรีอยุธยา)$/,''):''}catch(e){return ''}};
  const dvZs=()=>{const D9=dvD(),a=MW.zid;return [a].concat(D9&&D9.lkZs?D9.lkZs(a):[]).filter(id=>id==='mw1'||D9.CARZ[id])};
  const dvMap=id=>id==='mw1'?Wd():dvD().cvOf(id);
- const dvPts=id=>{try{const z=Z.find(q=>q.id===id);if(!z)return [];const L=mapPlaces(z).filter(w=>w&&Number.isFinite(w.x)&&Number.isFinite(w.y)&&!w.rco&&!w.crv&&!w.obj&&!w.go&&!w.dr6&&!!lab(w.n)&&!/^(หัวเลี้ยวที่|ปลายถนน)/.test(w.n)),G=id==='mw1'?null:MW.sys.city.rgZ(id);
+ /* รอบ 374 (B374-01 B374-03): จุดรับส่งทุกจุดของทุกเมืองห่างช่องทางรถไม่เกิน 26 ก้าว จอดบนถนนก็รับส่งได้แน่ จึงไม่ต้องให้ตัวหาทางของรถค้นตอนสุ่มงาน (เดิมค้นจุดกลางสวนครั้งละเกิน 1 วินาที หน้าเกมค้าง และได้จุดที่จอดได้ใกล้สุด 49 ก้าว ส่งไม่ได้) */
+ const dvNr=(id,w)=>{const C9=MW.sys.city,G=id==='mw1'?C9.RG:C9.rgZ(id),V=dvMap(id),p=G&&V?V.loc(w.x,w.y):null;return !!p&&Object.values(G.lane).some(L9=>{const b=L9.band;return Math.max(b[0]-p[0],p[0]-b[2],b[1]-p[1],p[1]-b[3])<=26})};
+ const dvPts=id=>{try{const z=Z.find(q=>q.id===id);if(!z)return [];const L=mapPlaces(z).filter(w=>w&&Number.isFinite(w.x)&&Number.isFinite(w.y)&&!w.rco&&!w.crv&&!w.obj&&!w.go&&!w.dr6&&!w.cz&&!(w.mk&&w.mk[2]==='n')/* รอบ 374 (B374-02): คนไม่ใช่สถานที่ เดิมได้งานไปส่งที่ คุณตานั่งเล่นในสวน */&&!!lab(w.n)&&!/^(หัวเลี้ยวที่|ปลายถนน)/.test(w.n)&&dvNr(id,w)),G=id==='mw1'?null:MW.sys.city.rgZ(id);
    if(G)G.ps.forEach((h,i)=>{const L9=G.lane[h.ln],p=G.ptOf(h.ln,h.s);if(p&&i<120)L.push({x:Math.round(p[0]),y:Math.round(p[1]),n:'ริม'+L9.name+' จุดที่ '+(i+1),z:id,rd:1})});return L}catch(e){dvBad('จุดรับส่งของเมือง '+id,e);return []}};
  const dvRun=(p,d)=>{const D9=dvD(),a=dvZi(p.x,p.y),b=dvZi(d.x,d.y),one=(x0,y0,x1,y1)=>{const r=route(x0,y0,x1,y1)||dvLen({x:x0,y:y0},{x:x1,y:y1});return Array.isArray(r)?Math.max(1,r.length):0};if(!a||!b)return 0;if(a===b)return one(p.x,p.y,d.x,d.y);
    const L=D9&&D9.lkWay?D9.lkWay(a,b):null;if(!L)return 0;let x=p.x,y=p.y,m=0;for(const e of L){const k=D9.lkAll().find(q=>q.E.includes(e)),o=k.E[0]===e?k.E[1]:k.E[0],c=D9.lkLane(o,1);m+=Math.abs(x-e.x)+Math.abs(y-e.y);x=c[0];y=c[1]}const n=one(x,y,d.x,d.y);return n?m+n:0};
- const dvDir=g=>{const z=dvZi(g.x,g.y);return z===MW.zid?dirTxt(g.x,g.y):'อยู่'+dvZn(z)};
+ const dvDir=g=>{const z=dvZi(g.x,g.y);return z===MW.zid?' '+dirTxt(g.x,g.y):''};/* รอบ 374 (B374-05): ที่หมายเมืองอื่นมีชื่อย่านต่อท้ายแล้ว ไม่พูดซ้ำ */
  /* เสียงของแต่ละคน (ประโยคสั้นที่ใช้ได้ทั้งตอนรับและตอนส่ง) */
  const DVV={'คุณป้าศรี':['mkt_f','ty'],'คุณน้าแดง':['mkt_f','ty'],'คุณปอนด์':['stu_m','ty'],'คุณโบ๊ท':['stu_m','ty'],'คุณลุงมานพ':['guard','ot']},dvVo=n=>{const v=DVV[String(n).split('กับเพื่อน')[0]]||['mom','ty'],c=CRS9();try{return MW.vo('dvt',{w:v[0],t:v[1],x:c.C.x+1,y:c.C.y})}catch(e){return false}};/* เขาเดินมาที่รถแล้ว เสียงจึงอยู่ข้างรถ */
  const DVN={w:null,k:'',till:0,n:0,say:''};
@@ -298,7 +300,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const now=Date.now(),T=dvCar();dvClr();DV.on=1;DV.z=MW.zid||'';DV.next=now+rnd(6000,15000);want();dvWarm();fx('mwphtap',0,.3);
    tell('เปิดรับงานขับรถแล้ว ได้งาน'+DVW[DVK[T.k]][0]);return true}catch(e){dvBad('เปิดรับงานขับรถ',e);return false}};
  /* งานเลิกกลางคัน: ผู้โดยสารที่นั่งอยู่จะเปิดประตูลง ของที่ขนอยู่ผู้จ้างมารับคืนเอง */
- const dvLose=t=>{const a=DV.acc;DV.acc=null;DV.bd=0;DV.out=0;DV.next=Date.now()+dvGap();if(a&&a.ph==='ride'&&MW.inMw&&(a.j.kd==='pax'||a.j.kd==='grp'))dvDoor();if(t)tell(t)};
+ const dvLose=t=>{const a=DV.acc;DV.acc=null;dvOffN();DV.bd=0;DV.out=0;DV.next=Date.now()+dvGap();if(a&&a.ph==='ride'&&MW.inMw&&(a.j.kd==='pax'||a.j.kd==='grp'))dvDoor();if(t)tell(t)};
  const dvGone=j=>j.kd==='cargo'?'ผู้จ้างมารับของคืนไปแล้ว ไม่ได้ค่าขนส่ง':j.kd==='parcel'?'ผู้ส่งยกเลิกงาน ไม่ได้ค่าส่ง':j.pn+'ลงจากรถไปแล้ว ไม่ได้ค่าโดยสาร';
  const dvOff=why=>{try{if(!DV.on&&!DV.off&&!DV.acc)return false;const a=DV.acc;if(a&&a.ph==='ride'&&!why){tell('มีงานส่งค้างอยู่ ส่งให้ถึงก่อน');return false}
    if(a)dvLose('');const n=DV.n,g=DV.got;dvClr();
@@ -316,20 +318,20 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    return !!(c&&c.autoGo&&c.autoGo({x:g.x,y:g.y,n:g.n}))}catch(e){dvBad('นำทางงานขับรถ',e);return false}};
  /* สุ่มงานตามชนิดรถ: จุดรับห่างรถไม่เกิน 600 ก้าว (ไม่มีใช้ทั้งเมือง) รอบ 368: ที่หมายอยู่เมืองไหนก็ได้ที่ถนนถึงกัน ครึ่งหนึ่งเป็นงานข้ามเมือง รถไปถึงได้ทั้งสองจุด ราคาตามระยะทางจริงรวมทุกช่วง */
  const rPick=L=>L[Math.floor(Math.random()*L.length)];
- const dvPick=()=>{try{const c=CRS9(),T=dvCar(),kd=T&&DVK[T.k];if(!c||!c.rte||!kd)return null;const here=MW.zid,L=dvPts(here);if(!L.length)return null;const N0=L.filter(w=>cheb(w.x,w.y)<=DVMAX&&cheb(w.x,w.y)>=MINGO),near=N0.length?N0:L,oth=dvZs().filter(id=>id!==here);const ok=(r,w)=>!!r&&Array.isArray(r.p)&&(r.p.length>0||cheb(w.x,w.y)<=DVARR);
+ const dvPick=()=>{try{const c=CRS9(),T=dvCar(),kd=T&&DVK[T.k];if(!c||!c.rte||!kd)return null;const here=MW.zid,L=dvPts(here);if(!L.length)return null;const N0=L.filter(w=>cheb(w.x,w.y)<=DVMAX&&cheb(w.x,w.y)>=MINGO),near=N0.length?N0:L,oth=dvZs().filter(id=>id!==here);
    for(let i=0;i<4;i++){const p=rPick(near),zd=oth.length&&(DV.far>0||DV.far!==0&&Math.random()<.5)?rPick(oth):here,ds=(zd===here?L:dvPts(zd)).filter(w=>w!==p&&lab(w.n)!==lab(p.n)&&(zd!==here||Math.max(Math.abs(w.x-p.x),Math.abs(w.y-p.y))>=DVMIN));if(!ds.length)continue;
-    const d=rPick(ds);let r1=null,r2=null;try{r1=c.rte(p.x,p.y);r2=r1&&zd===here?c.rte(d.x,d.y):null}catch(e){r1=null}if(!ok(r1,p)||zd===here&&!ok(r2,d))continue;const m=zd===here?0:dvRun(p,d);if(!m&&zd!==here)continue;/* ในเมืองเดียวกันใช้ระยะแบบเดิม ไม่หาเส้นทางเพิ่มอีกรอบ หน้าเกมไม่สะดุด (กฎเหล็กข้อ 46) */
+    const d=rPick(ds);const m=dvRun(p,d);if(!m&&zd!==here)continue;
     const pn=rPick(PXN),j={id:++DV.idn,kd,k:T.k,pn,rn:rPick(PXN.filter(x=>x!==pn)),np:1,g:'',p:{x:p.x,y:p.y,n:lab(p.n)},d:{x:d.x,y:d.y,n:lab(d.n)},pl:lab(p.n),dl:lab(d.n)+(zd===here?'':' '+dvZn(zd)),m:m||Math.max(1,Math.max(Math.abs(d.x-p.x),Math.abs(d.y-p.y))),fare:0};const M=j.m;
     if(kd==='cargo'){const pk=T.k==='pkp',q=rPick(pk?CARGOP:CARGO);j.g=q[0];j.fare=fareGood(q[1],pk?25:50,M)}else if(kd==='parcel'){const q=rPick(PARC);j.g=q[0];j.fare=fareGood(q[1],10,M)}
     else{j.fare=fareCar(T.k,M);if(kd==='grp'){const bs=T.k==='bus',lo=bs?8:2,mx=Math.min(bs?29:7,dvSeat());if(mx<lo)return null;j.np=lo+Math.floor(Math.random()*(mx-lo+1));j.pn=j.pn+'กับเพื่อนอีก '+(j.np-1)+' คน'}}
     return j}return null}catch(e){dvBad('สุ่มงานขับรถ',e);return null}};
  const dvPay=j=>{let ok=false;try{const J9=JB();ok=!!(J9&&J9.payOut&&J9.payOut(j.fare,null,0,'mdrv,'+j.fare))}catch(e){dvBad('จ่ายค่างานขับรถ',e)}return ok};
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
- const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
+ const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;dvNpc(now);/* รอบ 374 (B374-04): เปลี่ยนคนประจำจุดพร้อมขั้นของงาน เดิมรอรอบถัดไป ตัวกัน ph_dvn368 จึงฟ้องเท็จ */
    dvVo(j.pn);if(j.kd==='pax'||j.kd==='grp')dvOffN();
-   if(j.kd==='cargo'){dvLift(2);tell(j.pn+'บอกว่าของขึ้นครบแล้ว');tell('ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
-   if(j.kd==='parcel'){dvLift(2);tell(j.pn+'บอกว่าฝาก'+j.g+'ด้วย');tell('ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
-   dvDoor();tell(j.pn+'ขึ้นรถแล้ว ไป'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')))};
+   if(j.kd==='cargo'){dvLift(2);tell(j.pn+'บอกว่าของขึ้นครบแล้ว');tell('ไปส่ง'+j.dl+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
+   if(j.kd==='parcel'){dvLift(2);tell(j.pn+'บอกว่าฝาก'+j.g+'ด้วย');tell('ไปส่ง'+j.dl+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
+   dvDoor();tell(j.pn+'ขึ้นรถแล้ว ไป'+j.dl+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')))};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
    const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn||'ผู้รับ';if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
@@ -488,7 +490,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(r.ph==='ride')return r.ri>=0&&r.ri<=r.path.length&&!indoor();return true};
  const ordSt=()=>{if(!O.on)return !O.off&&!O.acc;if(O.off&&O.acc)return false;if(O.off&&!(O.off.o&&O.off.exp>0))return false;if(O.acc&&!(O.acc.o&&O.acc.by>0))return false;return true};
  const voiceOk=()=>{try{const b=BKS();if(!b||!b.RV)return true;return !!RD.ph||!b.RV.has(GH)}catch(e){return true}};
- MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,dvZ,dvLen,dvZs,dvPts,dvRun,dvNpc,dvWho,DVN,DVPCL,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
+ MW.reg('phone',{rideBusy:()=>!!busyR(),P,O,DV,DVF,DVK,DVW,CARGO,PARC,fareGood,dvKind,DVLOAD,DVUNL,DVHOW,DVRATE,PXN,DVOFF,DVPICK,DVARR,DVLEFT,fareCar,dvTxt,dvWhy,dvOn,dvOff,dvAcc,dvDec,dvCx,dvEnd,dvNav,dvPick,dvTick,dvMenu,dvSt,dvClr,dvSeat,dvZ,dvLen,dvZs,dvPts,dvNr,dvRun,dvNpc,dvWho,DVN,DVPCL,H245,NB245,TT245,GD245,nPut245,newsOk245,gOpen245,gPut245,GH,FARE,FKM,RATE,HOW,DRV,STAND,MINGO,MINRIDE,FAST,MID,SLOW,WAITMAX,BLOCKMAX,OFFERMS,PICKMS,MISSMAX,RINGS,H19,NB19,TT19,G19,
   ride:()=>RD,riding:()=>RD.ph==='ride',rdOn:()=>!!O.on,fare,route,prefix,rideOk,dropOk,dests,cant,rideTxt,rdTxt,ordTxt,howRd,moneyTxt,items,
   open,rideMenu,quote,book,cancel,board,stopHere,dropHere,finish,clear,key,ctx,drive,online,offline,accept,decline,dropAcc,accOrd,picked,goStore,orderTick,rdMenu,ring,ringI,ringM,ringSet,rgL,rgNow,rgT,vibOn,vib,note,cashFx,sndNeed,hasPhone,
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
