@@ -259,30 +259,30 @@
 | 002470 | ui-manager.js | 1446 | 15K | รอบ 203 (5 ธ.ค. 2569 ผู้บงการสั่ง "จัดเมนูโทรศัพท์ให้เล่นง่ายๆ คุณไปทดสอบเล่นดู มันย… |
 | 002480 | audio-engine.js | 4270 | 12K | รอบ 204 (5 ธ.ค. 2569 ผู้บงการสั่ง "ไปค้นเสียงในเว็บฟรี แล้วก็เสียงพื้นใหม่ด้วย เสียง… |
 | 002490 | modern-world.js | 76 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
-| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/core/engine.js |
+| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/core/stateManager.js |
 | 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 70K | ดึงไฟล์ src/modern/systems/worldSystem.js |
-| 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/citySystem.js |
+| 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 21K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
 | 002560 | src/modern/systems/characterSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/characterSystem.js |
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 133K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 134K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
 | 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/careerSystem.js |
-| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 62K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
+| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 70K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
-| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
+| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 80K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 227K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 228K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 114K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |

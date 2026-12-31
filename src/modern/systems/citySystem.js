@@ -36,7 +36,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   L('s'+k+'ei','soi'+k,nm+' ฝั่งตะวันออก ขาเข้า','soi',304.5,t+3,589.5,t+3,[304,t+2,590,t+4],'s'+k+'e','',{kind:'dead'},1)});
  /* ทางม้าลายของถนนเลียบเมือง: คอลัมน์ ชื่อ / ช่อง c ครอบคลุม c-0.5 ถึง c+0.5 เส้นหยุด (ตำแหน่งหน้ารถ) ห่างขอบทางม้าลาย 1 เมตรทั้งสองฝั่ง: ขาไปตะวันออก x = คอลัมน์แรก - 1.5 ขาไปตะวันตก x = คอลัมน์สุดท้าย + 1.5 (ข้อตรวจ V210-1 ข้อ 27) */
  const XWD=[['xw1','ทางม้าลายฝั่งตะวันตก',147,152],['xw2','ทางม้าลายกลาง หน้าประตูหมู่บ้าน',297,302],['xw3','ทางม้าลายฝั่งตะวันออก',447,452]];
- const xw={};XWD.forEach(a=>{xw[a[0]]={id:a[0],name:a[1],c0:a[2],c1:a[3]}});
+ const xw={};XWD.forEach(a=>{const c=a[2],d=a[3];xw[a[0]]={id:a[0],name:a[1],c0:c,c1:d,z:{E:{on:[c,290,d,296],w:[[c-1,288,d+1,289],[c-1,297,d+1,298]]},W:{on:[c,299,d,305],w:[[c-1,306,d+1,307],[c-1,297,d+1,298]]}}}});/* รอบ 368: z กรอบผิวถนนและจุดรอข้ามของแต่ละฝั่ง */
  const sAt=(o,x,y)=>o.dx?(x-o.ax)*o.dx:(y-o.ay)*o.dy;/* ตำแหน่งตามช่องทางของจุด (เมตรจากจุดเริ่ม) */
  ['mE0','mE1'].forEach(id=>{const o=lane[id];XWD.forEach(a=>o.xw.push({id:a[0],s:sAt(o,a[2]-1.5,o.ay),cs:sAt(o,a[2],o.ay),ce:sAt(o,a[3],o.ay)}))});
  ['mW0','mW1'].forEach(id=>{const o=lane[id];XWD.forEach(a=>o.xw.push({id:a[0],s:sAt(o,a[3]+1.5,o.ay),cs:sAt(o,a[3],o.ay),ce:sAt(o,a[2],o.ay)}))});
@@ -61,6 +61,61 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* จุดในโลกของตำแหน่ง s บนช่องทาง (พิกัดโลก) */
  const ptOf=(id,s)=>{const o=lane[id],W0=Wd();if(!o||!W0)return null;return[W0.X0+o.ax+o.dx*s,W0.Y0+o.ay+o.dy*s]};
  const RG={lane,order,n:order.length,xw,GATE,SOIJ,EXT,laneAt,lanesAt,lanesAtL,sAt,ptOf,inB};
+ /* ---------- รอบ 368 (กฎเหล็กข้อ 54 ผู้บงการสั่ง 1 ม.ค. 2570 01:33 รถวิ่งไปทุกเมือง เมืองใหม่ก็ไปเองไม่ต้องทำอีก): กราฟถนนของเมืองอื่นทุกเมือง สร้างเองจากผิวถนนจริงในผัง ----------
+    V แผนที่ของเขต (cv ของ districtSystem.js) ends ปลายถนนที่ต่อไปเมืองอื่น (dist.lkAll) nm(l,t) ชื่อพื้นที่  คืนกราฟรูปเดียวกับ RG ตัวจำลองจราจรใช้ได้ทันที
+    แถบถนน = ผิวถนนกว้าง 4 ถึง 14 ช่อง ยาว 40 ช่องขึ้นไป (ทางแยกและทางเท้าที่ตัดผ่านนับต่อกัน) ขับชิดซ้าย มีเกาะกลางคือทางเดียว ครึ่งละ 6 ช่องขึ้นไปมีสองช่องทาง
+    ปลายถนน: ชนถนนขวาง = เลี้ยวซ้ายเข้า  หักมุม = เลี้ยวตาม  ใกล้ขอบแผนที่หรือมีจุดต่อเมือง = วิ่งออกไป  ถนนตัน = กลับรถ  สี่แยก = สลับกันไปตามรอบเวลาของเซิร์ฟเวอร์ เลี้ยวซ้ายอย่างเดียวจึงไม่มีรถตัดหน้ากัน */
+ const LFT={E:'N',N:'W',W:'S',S:'E'},RGT={E:'S',S:'W',W:'N',N:'E'},HV={E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]};
+ const SGC=44,sgx=(g,ph,ms)=>{const t=(Math.floor(ms/1000)+g*17)%SGC-(ph?SGC/2:0);return t>=0&&t<19?'g':t>=19&&t<21?'y':'r'};
+ const mkRG=(V,ends,nm)=>{const T=Wd().T,NW=V.N,NH=V.NH||V.N,at=V.tileL,R=k=>k===T.ROAD||k===T.CROSS,GR=V.G,ST=[];
+  for(const hz of [1,0]){const A=hz?NW:NH,B=hz?NH:NW,ma=hz?1:NW,mb=hz?NW:1,M=new Map();
+   for(let a=0;a<A;a++)for(let b=0,q=-1,i=a*ma;b<=B;b++,i+=mb){const r=b<B&&R(GR[i]);if(r){if(q<0)q=b}else if(q>=0){const w=b-q;if(w>=4&&w<=14){const k=q*4096+b-1,o=M.get(k);if(!o)M.set(k,[[a,a]]);else{const e=o[o.length-1];if(e[1]===a-1)e[1]=a;else o.push([a,a])}}q=-1}}
+   M.forEach((q,k)=>{const b0=Math.floor(k/4096),b1=k%4096,o=[];q.forEach(e=>{const p=o[o.length-1];if(p){let ok=true,rd=true;for(let a=p[1]+1;a<e[0]&&ok;a++)for(let b=b0;b<=b1;b++){const t=GR[a*ma+b*mb];if(!R(t)){rd=false;if(t!==T.SIDE){ok=false;break}}}if(ok&&(rd||e[0]-p[1]<=26)){p[1]=e[1];return}}o.push(e.slice())});
+    o.forEach(e=>{if(e[1]-e[0]>=39)ST.push({i:ST.length,hz,a0:e[0],a1:e[1],b0,b1,g:{},e:{}})})})}
+  const pt=(q,a,b)=>q.hz?[a,b]:[b,a],tl=(q,a,b)=>q.hz?at(a,b):at(b,a),lane={},order=[],xw={},sp=[],hm=[],ps=[];/* ps จุดชิดขอบทางทุกถนน ให้งานขับรถใช้เป็นจุดรับส่ง hm จุดที่รถจอดแล้วออกวิ่งได้ (ถนนใหญ่ไม่มี) */
+  /* ปลายถนน */
+  for(const q of ST)for(const e of ['lo','hi']){const sg=e==='hi'?1:-1,ae=sg>0?q.a1:q.a0;let r=null;
+    for(const o of ST){if(o.hz===q.hz)continue;const gp=sg>0?o.b0-q.a1-1:q.a0-o.b1-1;if(gp<0||gp>6)continue;if(o.a0<=q.b0&&o.a1>=q.b1){r={k:'t',o,gp};break}
+     if(R(tl(q,(o.b0+o.b1)>>1,(q.b0+q.b1)>>1))){if(Math.abs(q.b0-1-o.a1)<=6)r={k:'c',o,oe:'hi',gp};else if(Math.abs(o.a0-q.b1-1)<=6)r={k:'c',o,oe:'lo',gp}}}
+    if(!r){const lk=(ends||[]).some(n=>{const x=n.x-V.X0,y=n.y-V.Y0,a=q.hz?x:y,b=q.hz?y:x;return Math.abs(a-ae)<=8&&b>=q.b0-2&&b<=q.b1+2});r={k:lk||(sg>0?(q.hz?NW:NH)-1-ae:ae)<=60?'open':'dead'}}q.e[e]=r}
+  /* ช่องทาง: ซีกต้น (เหนือหรือตะวันตก) ไปตะวันออกหรือเหนือ ซีกท้ายสวนกลับ */
+  for(const q of ST){const m=(b,n)=>{let c=0;for(let j=1;j<=9;j++)if(tl(q,q.a0+Math.round((q.a1-q.a0)*j/10),b)===T.MEDIAN)c++;return c>=n},w=q.b1-q.b0+1,h=w>>1,one=m(q.b1+1,5)?'l':m(q.b0-1,5)?'h':'',len=q.a1-q.a0+1;q.one=one;q.cls=one||w>=12||w>=6&&len>=300?'main':w>=6?'sec':'soi';
+   q.n=String(nm(...pt(q,q.a0+20,one==='h'?q.b1-1:q.b0+1))||nm(...pt(q,(q.a0+q.a1)>>1,q.b0+1))||'').replace(/^กลาง/,'').replace(/^ถนนใน/,'').replace(/ ช่องไปทาง.*$/,'').replace(/^ทางม้าลาย/,'')||'ถนน';
+   for(const lo of [1,0]){if(one&&(one==='l')!==!!lo)continue;const x0=one?q.b0:lo?q.b0:q.b1-h+1,x1=one?q.b1:lo?q.b0+h-1:q.b1,hh=x1-x0+1,hd=q.hz?(lo?'E':'W'):(lo?'N':'S'),dir=hd==='E'||hd==='S'?1:-1;
+    const L2=hh>=6?[[lo?x0+1:x1-1,lo?[x0,x0+(hh>>1)-(hh%2?0:1)]:[x1-(hh>>1)+(hh%2?0:1),x1]],[lo?x1-1:x0+1,lo?[x0+(hh>>1),x1]:[x0,x1-(hh>>1)]]]:[[(x0+x1)/2,[x0,x1]]];
+    q.g[hd]=L2.map((c,j)=>({id:'z'+q.i+hd+j,q,hd,dir,c:c[0],bd:c[1],j}))}}
+  const cor=(q,l,e)=>{const r=q.e[e];if(!r||r.k!=='c')return null;const og=Object.values(r.o.g).find(g=>(g[0].dir>0)===((r.oe==='lo')===((e==='hi')===(l.dir>0))));return og?og[Math.min(l.j,og.length-1)]:null};
+  for(const q of ST)for(const hd of Object.keys(q.g))for(const l of q.g[hd]){const s0=l.dir>0?'lo':'hi',s1=l.dir>0?'hi':'lo',ed=(e,o)=>{const r=q.e[e],b=e==='hi'?q.a1:q.a0,g=e==='hi'?1:-1;if(r.k==='open')return b+g*EXT;const c=o||cor(q,l,e);return c?c.c-g*2:b};
+    const a=ed(s0),b=ed(s1),A=pt(q,a,l.c),B=pt(q,b,l.c),lo=Math.min(a,b),hi=Math.max(a,b),P=pt(q,lo,l.bd[0]),Q=pt(q,hi,l.bd[1]),v=HV[hd],o={id:l.id,road:'z'+q.i,name:q.n,cls:q.cls,ax:A[0],ay:A[1],bx:B[0],by:B[1],len:Math.abs(b-a),dx:v[0],dy:v[1],band:[P[0],P[1],Q[0],Q[1]],carr:hd,pair:q.g[hd].length>1?q.g[hd][1-l.j].id:'',end:{kind:'exit'},kerb:l.j===0?1:0,xw:[],tn:[],sg:[],pk:[],q};lane[l.id]=o;order.push(l.id);l.L=o}
+  /* จุดตัดของแกนกลางสองช่องทาง และกรอบที่ตัวรถกวาดตอนเลี้ยว */
+  const xp=(a,b)=>a.dx?[b.ax,a.ay]:[a.ax,b.ay],hull=(p,q,m)=>[Math.min(p[0],q[0])-m,Math.min(p[1],q[1])-m,Math.max(p[0],q[0])+m,Math.max(p[1],q[1])+m];
+  const into=(a,b,gp)=>{const p=xp(a,b);return {to:b.id,sIn:Math.max(.5,sAt(b,p[0],p[1])+2),p,box:hull(p,[p[0]+b.dx*(5+gp)-a.dx*(gp+1),p[1]+b.dy*(5+gp)-a.dy*(gp+1)],1.5)}};
+  const cX=(h,v)=>h.a0<v.b0-6&&h.a1>v.b1+6&&v.a0<h.b0-6&&v.a1>h.b1+6&&R(at((v.b0+v.b1)>>1,(h.b0+h.b1)>>1));
+  for(const id of order){const L=lane[id],q=L.q,hd=L.carr,fin=q.e[L.dx+L.dy>0?'hi':'lo'],op=q.g[hd==='E'?'W':hd==='W'?'E':hd==='N'?'S':'N'];
+   const lf=LFT[hd],sgn=lf==='N'||lf==='W'?-1:1;
+   for(const o of ST){if(o.hz===q.hz)continue;const H=q.hz?q:o,Vt=q.hz?o:q,x=cX(H,Vt);
+    if(x){const ed=L.dx+L.dy>0?o.b0:o.b1,d=L.dx+L.dy;let c=1;while(c<6&&!R(tl(q,ed-d*c,Math.round(q.hz?L.ay:L.ax))))c++;const p=pt(q,ed-d*(c+.5),0);L.sg.push({s:q.hz?sAt(L,p[0],L.ay):sAt(L,L.ax,p[1]),g:Vt.i,ph:q.hz?0:1})}
+    const t=!x&&(sgn<0?o.e.hi:o.e.lo);if(L.kerb&&(x||t&&t.k==='t'&&t.o===q)&&o.g[lf]){const b=o.g[lf][0].L,f=into(L,b,t?t.gp:0),s=sAt(L,f.p[0],f.p[1])-3;if(s>12&&s<L.len-6)L.tn.push(Object.assign(f,{s}))}}
+   if(fin.k==='open')continue;let g=null;if(fin.k==='t'){const G=fin.o.g[lf]||(fin.o.one?fin.o.g[RGT[hd]]:null);if(G){const b=G[0].L,f=into(L,b,fin.gp),m=sAt(b,f.p[0],f.p[1]);L.end={kind:'junc',j:{ln:id,to:b.id,sIn:f.sIn,cross:[],merge:{ln:b.id,s:m},gw:L.pair?[L.pair]:[],yw:[],box:hull([L.bx,L.by],f.p,1.5)}};continue}}
+   if(fin.k==='c'){g=cor(q,{dir:L.dx+L.dy,j:L.kerb?0:1},L.dx+L.dy>0?'hi':'lo');if(g){L.end={kind:'turn',s:L.len-.5,to:g.L.id,sIn:.5};continue}}
+   if(op)L.end={kind:'turn',s:L.len-1,to:op[op.length-1].L.id,sIn:.5}}
+  /* ทางม้าลาย */
+  for(const q of ST){let c0=-1;for(let a=q.a0;a<=q.a1+1;a++){let k=a<=q.a1;for(let b=q.b0;b<=q.b1&&k;b++)k=tl(q,a,b)===T.CROSS;if(k&&c0<0)c0=a;else if(!k&&c0>=0){const c1=a-1;if(c1-c0>=2&&c1-c0<=11){const id='z'+q.i+'x'+c0,rc=(a0,b0,a1,b1)=>{const p=pt(q,a0,b0),o=pt(q,a1,b1);return [p[0],p[1],o[0],o[1]]},z={};
+      Object.keys(q.g).forEach(h=>{z[h]={on:rc(c0,q.b0,c1,q.b1),w:[rc(c0-1,q.b0-2,c1+1,q.b0-1),rc(c0-1,q.b1+1,c1+1,q.b1+2)]};q.g[h].forEach(l=>{const L=l.L,d=L.dx+L.dy>0,n=d?c0:c1,f=d?c1:c0,S=v=>q.hz?sAt(L,v,L.ay):sAt(L,L.ax,v);L.xw.push({id,s:S(n)-1.5,cs:S(n),ce:S(f)})})});
+      xw[id]={id,name:'ทางม้าลาย',c0,c1,z,q}}c0=-1}}}
+  /* ที่จอดหน้าบ้านริมถนน (รถเริ่มออกและจอด) ห่างทางแยก ทางม้าลาย และจุดเลี้ยว  ถนนที่ไม่มีปลายเปิดเลยใช้ทุกถนน */
+  const free=!ST.some(q=>q.e.lo.k==='open'||q.e.hi.k==='open');
+  for(const id of order){const L=lane[id];L.xw.sort((a,b)=>a.s-b.s);L.sg.sort((a,b)=>a.s-b.s);L.tn.sort((a,b)=>a.s-b.s);if(L.kerb){const pk9=L.cls!=='main'||free,no=L.tn.map(x=>x.s).concat(L.sg.map(x=>x.s),L.xw.map(x=>x.s)),o0=L.q.e[L.dx+L.dy>0?'lo':'hi'].k==='open'?EXT:0,o1=L.end.kind==='exit'?EXT:0;for(let s=o0+25;s<L.len-o1-25;s+=45)if(!no.some(n=>Math.abs(n-s)<18)){ps.push({ln:id,s});if(pk9){L.pk.push(s);hm.push({ln:id,s})}}}
+   if(L.kerb&&L.q.e[L.dx+L.dy>0?'lo':'hi'].k==='open')sp.push({ln:id,w:L.pair?1:L.cls==='main'?.4:L.cls==='sec'?.15:.06})}
+  const inAt=(l,t)=>{const o=[];for(const id of order)if(inB(lane[id].band,l,t))o.push(id);return o};
+  return {zid:V.ZID,V,ST,lane,order,n:order.length,xw,sp,hm,ps,EXT,sAt,inB,sgx,lanesAtL:inAt,lanesAt:(x,y)=>inAt(x-V.X0,y-V.Y0),laneAt:(x,y)=>inAt(x-V.X0,y-V.Y0)[0]||'',ptOf:(id,s)=>{const o=lane[id];return o?[V.X0+o.ax+o.dx*s,V.Y0+o.ay+o.dy*s]:null}}};
+ /* กราฟของเขต (จำไว้กับแผนที่ของเขต ผังถนนหรือจุดต่อเปลี่ยนแล้วสร้างใหม่เอง) ไม่มีถนนคืนว่าง */
+ const rgZ=id=>{try{const D=MW.sys.dist,V=D&&D.cvOf?D.cvOf(id):null;if(!V)return null;const E=D.lkAll(),k=E.map(e=>e.id).join();if(!V.rg||V.rk!==k){const F=[];E.forEach(q=>q.E.forEach(e=>{if(e.z===id)F.push(e)}));V.rg=mkRG(V,F,(l,t)=>{const a=D.arAt(V.X0+l,V.Y0+t);return a?a.n:''});V.rk=k;V.rb=null}return V.rg.n?V.rg:null}catch(e){MW.er('city','สร้างกราฟถนนของ '+id,e);return null}};
+ /* ตัวตรวจ: เมืองที่รถขับได้และมีผิวถนน ต้องมีรถวิ่งได้จริง ทุกช่องทางอยู่บนผิวถนน จุดเลี้ยวชี้ช่องทางที่มีจริง */
+ const zBad=id=>{const o=[];try{const D=MW.sys.dist,V=D.cvOf(id);if(!V)return ['ไม่มีแผนที่สำหรับรถ '+id];const G=rgZ(id);if(!G)return D.hasRd(id)?[id+' มีถนนแต่ไม่มีช่องทางให้รถวิ่ง']:[];if(V.rb)return V.rb;const T=V.T;if(!G.sp.length&&!G.hm.length)o.push(id+' ไม่มีที่ให้รถเริ่มวิ่ง');
+   G.order.forEach(i=>{const L=G.lane[i];if(!(L.len>10)||(L.dx!==0)===(L.dy!==0))o.push(id+' ช่องทาง '+i+' ยาวหรือทิศผิด');let off=0;for(let s=0;s<=L.len;s+=2){const l=Math.round(L.ax+L.dx*s),t=Math.round(L.ay+L.dy*s);if(l<0||t<0||l>=V.N||t>=V.NH)continue;const k=V.tileL(l,t),q=L.q,a=q.hz?l:t;if(a<q.a0||a>q.a1)continue;if(k!==T.ROAD&&k!==T.CROSS&&k!==T.SIDE)off++}if(off)o.push(id+' ช่องทาง '+i+' หลุดผิวถนน '+off);
+    L.tn.concat(L.end.kind==='turn'?[L.end]:L.end.kind==='junc'?[L.end.j]:[]).forEach(x=>{const b=G.lane[x.to];if(!b||!(x.sIn>=0&&x.sIn<b.len))o.push(id+' จุดเลี้ยวของ '+i+' ชี้ช่องทางที่ไม่มี')})});V.rb=o}catch(e){o.push(id+' ตัวตรวจกราฟถนนพัง '+e.message)}return o};
+ const zBads=()=>{const D=MW.sys.dist;return D&&D.CARZ?[].concat(...Object.keys(D.CARZ).map(zBad)):[]};
  /* ---------- ตัวตรวจกราฟถนน: ทุกจุดในเขตตลอดเส้นกลางของช่องทางต้องเป็นผิวถนน ทางม้าลาย (หรือแผงกั้นที่ขอบเขต หรือทางเท้าช่วงทางรถเข้าออกหน้าประตูหมู่บ้าน) ---------- */
  const rgBad=()=>{const o=[];try{const W0=Wd();if(!W0)return['ไม่มีระบบแผนที่'];const T=W0.T;if(order.length!==22)o.push('จำนวนช่องทาง '+order.length);
    order.forEach(id=>{const a=lane[id];if(!(a.len>0)||(a.dx!==0)===(a.dy!==0))o.push(id+' ทิศหรือความยาวผิด');
@@ -76,10 +131,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(v.join(',')!==SELF.h)F.push('ค่าแฮชไม่ตรงค่าที่จดไว้');if(a[0]!==SELF.r7)F.push('ตัวสุ่มไม่ตรงค่าที่จดไว้');if(h32('ไทย',3)!==SELF.th)F.push('แฮชข้อความภาษาไทยไม่ตรงค่าที่จดไว้')}catch(e){F.push('ข้อทดสอบตัวเองพัง '+e.message)}return F};
  /* ค่าที่จดไว้ คำนวณนอกเกมครั้งเดียวด้วย Node 22 (7 ธ.ค. 2569) ทุกเครื่อง ทุกเบราว์เซอร์ต้องได้ค่านี้ ถ้าแก้สูตร h32 rng หรือ GEN ต้องคำนวณใหม่และแก้ที่นี่พร้อมชุดทดสอบ (ข้อตรวจ V210-2 ข้อ 11) */
  const SELF={h:'2488251732,2068425900,2346057013',r7:0.011704753153026104,th:574949459};
- MW.reg('city',{GEN,h32,rng,RG,rgBad,selfT,SELF,
+ MW.reg('city',{GEN,h32,rng,RG,rgBad,selfT,SELF,mkRG,rgZ,zBad,zBads,sgx,
   init:()=>{},
-  dgh:is=>{try{rgBad().forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w));selfT().forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w))}catch(e){is.push('โลกปัจจุบัน ผังเมือง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
+  dgh:is=>{try{rgBad().concat(zBads()).forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w));selfT().forEach(w=>is.push('โลกปัจจุบัน ผังเมือง: '+w))}catch(e){is.push('โลกปัจจุบัน ผังเมือง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  MW.rule('cy_rg','กราฟถนนของเขตครบ 22 ช่องทาง ทุกช่องทางอยู่บนผิวถนน ทางม้าลายตรงกริด ปากซอยและประตูหมู่บ้านชี้ช่องทางที่มีจริง',()=>rgBad().length===0,null,{sys:'city',s:1});
+ MW.rule('cy_city368','กฎเหล็กข้อ 54: ทุกเมืองที่รถขับได้มีกราฟถนนให้รถในจราจรวิ่งเอง รวมเมืองที่สร้างใหม่',()=>zBads().length===0,()=>{const D=MW.sys.dist;Object.keys(D.CARZ).forEach(id=>{const V=D.cvOf(id);if(V){V.rg=null;V.rb=null}})},{sys:'city',g:5000});
  MW.rule('cy_api','ระบบผังเมืองให้กราฟถนน แฮช และตัวสุ่มครบ',()=>{const C=MW.sys.city;return !!C&&C.RG===RG&&typeof C.h32==='function'&&typeof C.rng==='function'&&RG.lane===lane},null,{sys:'city'});
  MW.rule('cy_self','แฮชและตัวสุ่มของผังเมืองให้ค่าเดิมทุกครั้ง',()=>selfT().length===0,null,{sys:'city',s:1});
 })()}catch(e){console.error('R210 city',e);try{bugLog('รอบ 210','ผังเมืองโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('city','ตั้งไฟล์',e)}catch(x){}}

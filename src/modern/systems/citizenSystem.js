@@ -82,6 +82,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   mar:a=>a&&own(i1('moto','ar'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mwt:a=>a&&own(i1('moto','wt'),300,[a.x,a.y],R0.ppl,{ok:()=>{const r=rdS();return !!r&&r.ph==='wait'}}),
   mon:()=>own(i1('moto','on'),200,[S.x,S.y],R0.ppl,{ob:S,ok:()=>{const r=rdS();return !!r&&r.ph==='ride'}}),
+  dvt:a=>a&&own(i1(a.w,a.t),500,[a.x,a.y],R0.ppl),/* รอบ 368: คนฝากของ คนรับของ และผู้โดยสารของงานขับรถ บอกตอนเสร็จ */
   mof:a=>a&&own(i1('moto','of'),0,[a.x,a.y],R0.ppl),
   hin:a=>own(ix('juris','hi')[a&&a.act?1:0],200,at0(PT0.juris,-1,-1),R0.juris,{ok:()=>{try{return !!MW.sys.home.H.in}catch(e){return false}}})&&!!(CZ.tk.hdsk=Date.now()),
   hot:()=>gap('hot',20000)&&own(i1('juris','ot'),0,at0(PT0.juris,-1,-1),R0.juris),

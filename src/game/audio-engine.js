@@ -1721,7 +1721,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    vmCount(c);if(VM.n>=48){VM.drop++;return null}/* เพิ่มจาก 30 ให้ฝนกระบี่ซ้อนหลายเล่มได้ */
    const off=Math.min(Math.max(0,o.off||0),Math.max(0,b.duration-.05)),left=b.duration-off,dur=Math.max(.05,o.dur||left),loop=!!o.loop||dur>left+.01;
    const T=c.currentTime+Math.max(0,o.at||0),s=c.createBufferSource(),g=c.createGain();s.buffer=b;if(o.pr>0)s.playbackRate.value=Math.max(.4,Math.min(2.5,o.pr));if(loop){s.loop=true;const lr=KN.lp[name];if(lr&&lr[1]>lr[0]&&lr[1]<=b.duration){s.loopStart=lr[0];s.loopEnd=lr[1]}}
-   const pk=Math.max(0,Math.min(1.2,Number(o.g)||0)),A=Math.min(dur*.9,Math.max(.004,o.att||.006)),Rl=Math.min(dur-A,Math.max(.02,o.rel||.04)),sl=o.sus!=null?pk*o.sus:pk;
+   const pk=Math.max(0,Math.min(o.cap>1.2?Math.min(2,o.cap):1.2,Number(o.g)||0)),A=Math.min(dur*.9,Math.max(.004,o.att||.006)),Rl=Math.min(dur-A,Math.max(.02,o.rel||.04)),sl=o.sus!=null?pk*o.sus:pk;
    const tA=T+A,tD=o.sus!=null?Math.min(T+dur-Rl,tA+(o.dec||.4)):tA,tR=Math.max(tD,T+dur-Rl);
    g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(pk,tA);if(o.sus!=null&&tD>tA)g.gain.linearRampToValueAtTime(sl,tD);g.gain.setValueAtTime(sl,tR);g.gain.linearRampToValueAtTime(0,T+dur);
    let n=g;s.connect(g);const L=[g];if(o.lp>0){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;n.connect(f);n=f;L.push(f)}
@@ -1857,7 +1857,7 @@ const relPlay=(el,id,k,tp,air)=>{const pan=tp?tp.pan*.7:0,d=tp?tp.d:0,trv=Math.m
  CHK.push(()=>{try{return welBad()}catch(e){return['รอบ 337 ตัวตรวจเสียงต้อนรับพัง '+e.message]}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{welBad().forEach(m=>is.push(m))});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(WEL.t&&!WEL.st&&Date.now()-WEL.t>70000){welTick();if(!WEL.st){welEnd(3,0);fx.push(['r337','เสียงต้อนรับค้าง ปิดให้แล้ว'])}}}catch(e){WEL.err++}});
- HOOK.sndAt=(k,x,y,R,g,tr)=>{try{const c=waCtx();if(!c)return false;const p=spOf(x,y,R||30);if(!p||!(p.g>.02))return false;const n=one(k);if(!n)return false;if(!KN.buf[n]){knWant(n,1);if(!tr)setTimeout(()=>{try{HOOK.sndAt(k,x,y,R,g,1)}catch(e){}},450);return false}return !!envPlay(n,{g:Math.min(1,(g==null?.5:g)*p.g*medCur),pan:p.pan,att:.01,rel:.4,bus:'amb'})}catch(e){R5.err++;return false}};/* รอบที่ 21: เสียงจริงที่ตำแหน่งในโลก (เรือเหาะที่จอดอยู่) */
+ HOOK.sndAt=(k,x,y,R,g,tr)=>{try{const c=waCtx();if(!c)return false;const p=spOf(x,y,R||30);if(!p||!(p.g>.02))return false;const n=one(k);if(!n)return false;if(!KN.buf[n]){knWant(n,1);if(!tr)setTimeout(()=>{try{HOOK.sndAt(k,x,y,R,g,1)}catch(e){}},450);return false}const cp=g>1?Math.min(2,g):1;/* รอบ 368: เสียงประตูรถตั้งดังกว่า 1 ได้ */return !!envPlay(n,{g:Math.min(cp,(g==null?.5:g)*p.g*medCur),cap:cp,pan:p.pan,att:.01,rel:.4,bus:'amb'})}catch(e){R5.err++;return false}};/* รอบที่ 21: เสียงจริงที่ตำแหน่งในโลก (เรือเหาะที่จอดอยู่) */
  /* ---------- บรรยากาศหลายชั้น (AMB) ---------- */
  const AMBP={v:{gust:['r_lp_windopen_1'],every:[11,20],gg:[.08,.14],att:[1.2,2],sus:[1,2],rel:[2.5,3.5],leaves:.45,ins:.022},
   re:{gust:['r_lp_windopen_1'],every:[8,16],gg:[.12,.2],att:[1.2,2],sus:[1,2],rel:[2.5,3.5],leaves:.55,ins:.04},rw:{gust:['r_lp_windopen_1'],every:[8,16],gg:[.11,.18],att:[1.2,2],sus:[1,2],rel:[2.5,3.5],leaves:.6,ins:.04},

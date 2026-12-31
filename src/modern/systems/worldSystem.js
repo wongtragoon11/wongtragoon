@@ -216,17 +216,20 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const inCaf=()=>{try{const q=lq(S.x,S.y);return !!MW.inMw&&inR(q[0],q[1],CAF.b)}catch(e){return false}};/* รอบ 244: รวมสาขาในเขตใหม่ *//* รอบ 221: อยู่ในตัวอาคารร้านกาแฟ (รวมช่องประตู แบบเดียวกับร้านสะดวกซื้อ) */
  const indoorNow=()=>{try{if(!MW.inMw)return false;const SH=MW.sys.shop,HM=MW.sys.home;return !!(SH&&SH.inStore&&SH.inStore())||!!(HM&&HM.indoor&&HM.indoor())||inCaf()||!!(MW.sys.dist&&MW.sys.dist.indoorAt&&MW.sys.dist.indoorAt(S.x,S.y))}catch(e){return false}};/* รอบ 242: ในอาคารของตัวสร้างเมือง (วิหาร) นับเป็นในอาคาร */
  const ambF=()=>{if(indoorNow())return .15;try{const T9=MW.sys.train,f=T9&&T9.cabF?+T9.cabF():1;return f>0&&f<1?f:1}catch(e){return 1}};/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): นั่งอยู่ในตู้รถไฟฟ้า ลูปบรรยากาศข้างนอกเบาและทึบ ระบบรถไฟฟ้าบอกตัวคูณ (ประตูเปิด .5 ประตูปิด .05) */
+ const tfBlk=(nx,ny)=>{
+   /* รอบ 210: ช่องที่มีตัวรถอยู่ (รถจอดหรือรถกำลังวิ่งผ่าน) ก้าวเข้าไปไม่ได้ ถามระบบจราจร */
+   const TF9=MW.sys.traffic;if(TF9&&typeof TF9.occ==='function'){const u=TF9.occ(nx,ny);if(u){
+    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 ทำเรื่องค้างของจราจรให้เสร็จ ข้อค้าง 31.45 ข้อ 2): เดินอัตโนมัติ (กด M) แล้วรถวิ่งผ่านช่องข้างหน้า รอรถผ่านแล้วเดินต่อเอง ไม่หยุดเดิน ไม่ชน รอได้ไม่เกิน 20 วินาที เกินแล้วหยุดตามเดิม */
+    try{if(typeof walk!=='undefined'&&walk===true&&goal){const now=Date.now();if(!(TW.on&&TW.x===S.x&&TW.y===S.y&&now-TW.last<1500))Object.assign(TW,{on:1,x:S.x,y:S.y,t0:now,said:0});TW.last=now;window.__MWWAIT=now;if(now-TW.t0<20000){if(!TW.said){TW.said=1;TW.n++;MW.tell('รอ'+u.P.th+'ผ่านก่อน แล้วเดินต่อเอง')}return WAITM}TW.on=0}}catch(e){}
+    return bk(u.v>=.3?'car_moving':'car_parked',nx,ny,TF9.bumpTxt(u))}}/* รอบ 226: รถวิ่งผ่าน (เร็ว 0.3 ขึ้นไป) กับรถจอด มีเสียงของตัวเอง */
+   return ''};
  const blk=(nx,ny,fx,fy)=>{try{if(!MW.inMw){const CR9=MW.sys.car,b=CR9&&CR9.owBlk?CR9.owBlk(nx,ny,fx,fy):'';return b?bk('car_parked',nx,ny,b):''}/* รอบ 230: นอกโลกปัจจุบัน รถที่จอดอยู่กินที่ เดินทะลุไม่ได้ รอบ 324 (B324-01): จดว่าชนรถด้วย เดิมไม่จด จึงได้เสียงชนผนังของเขตที่ยืนอยู่ แต่ละแผนที่เป็นคนละเสียง */const p=loc(nx,ny);if(!p){const D9=MW.sys.dist;return D9&&D9.blk?D9.blk(nx,ny,fx,fy):''}/* รอบ 238: ช่องข้างหน้าอยู่นอกกริดของย่านรื่นรมย์ ถามตัวสร้างเมือง (เขตใหม่) */const z=zoneAt(nx,ny);if(!z||!z.mw)return '';const l=p[0],t=p[1],k=G[t*N+l];
    {const CR9=MW.sys.car;if(CR9&&CR9.C&&CR9.C.on&&fx===S.x&&fy===S.y&&typeof walk!=='undefined'&&walk===true){window.__MWWAIT=Date.now();return WAITM}}/* รอบ 223: นั่งในรถอยู่ ตัวเดินอัตโนมัติของเกมไม่ขยับตัวคนออกจากที่นั่ง ระบบรถเปลี่ยนเป็นขับอัตโนมัติเอง */
    const f=loc(fx,fy);if(f&&!WK[G[f[1]*N+f[0]]])return '';/* ยืนอยู่ในสิ่งกีดขวาง (เซฟเก่าหรือพิกัดผิด) ออกได้เสมอ กันติดถาวร */
    if(!WK[k])return bk(bTop(l,t,f?f[0]:l,f?f[1]:t),nx,ny,bumpTxt(l,t,k,f?f[0]:NaN,f?f[1]:NaN));/* รอบ 226: จำสิ่งที่ชน เสียงชนตามสิ่งที่ชน */
    if(f&&l!==f[0]&&t!==f[1]){const a=G[f[1]*N+l],b=G[t*N+f[0]];if(!WK[a]||!WK[b])return bk(!WK[a]?bTop(l,f[1],f[0],f[1]):bTop(f[0],t,f[0],f[1]),nx,ny,'เดินเฉียงผ่านมุม'+TN[!WK[a]?a:b]+'ไม่ได้')}
    {const CR9=MW.sys.car;if(CR9&&CR9.blkAt){const b=CR9.blkAt(nx,ny,fx,fy);if(b)return bk('car_parked',nx,ny,b)}}/* รอบ 223: รถเช่าของเจ้าที่จอดอยู่กินที่ตามขนาดจริง เดินทะลุไม่ได้ ยืนอยู่ในตัวรถ (เซฟเก่า) ออกได้เสมอ */
-   /* รอบ 210: ช่องที่มีตัวรถอยู่ (รถจอดหรือรถกำลังวิ่งผ่าน) ก้าวเข้าไปไม่ได้ ถามระบบจราจร */
-   const TF9=MW.sys.traffic;if(TF9&&typeof TF9.occ==='function'){const u=TF9.occ(nx,ny);if(u){
-    /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 ทำเรื่องค้างของจราจรให้เสร็จ ข้อค้าง 31.45 ข้อ 2): เดินอัตโนมัติ (กด M) แล้วรถวิ่งผ่านช่องข้างหน้า รอรถผ่านแล้วเดินต่อเอง ไม่หยุดเดิน ไม่ชน รอได้ไม่เกิน 20 วินาที เกินแล้วหยุดตามเดิม */
-    try{if(typeof walk!=='undefined'&&walk===true&&goal){const now=Date.now();if(!(TW.on&&TW.x===S.x&&TW.y===S.y&&now-TW.last<1500))Object.assign(TW,{on:1,x:S.x,y:S.y,t0:now,said:0});TW.last=now;window.__MWWAIT=now;if(now-TW.t0<20000){if(!TW.said){TW.said=1;TW.n++;MW.tell('รอ'+u.P.th+'ผ่านก่อน แล้วเดินต่อเอง')}return WAITM}TW.on=0}}catch(e){}
-    return bk(u.v>=.3?'car_moving':'car_parked',nx,ny,TF9.bumpTxt(u))}}/* รอบ 226: รถวิ่งผ่าน (เร็ว 0.3 ขึ้นไป) กับรถจอด มีเสียงของตัวเอง */
+   {const b=tfBlk(nx,ny);if(b)return b}
    return ''}catch(e){MW.er('world','ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างบนกริดทั้งเขต) ---------- */
  const DIR=new Uint8Array(N*N);let QQ=null;
@@ -406,7 +409,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;/* กฎหมวด 31 ข้อ 31.7 ข้อ 5 */
  let sumT=0;
  MW.reg('world',{outs,FLAY,FARM1,lq,bo,bn,bp,wtSet,gsum:()=>fnv(G),MKT,RC,CDRV,carL,roadL,CARK,X0,Y0,N,ZID,ZN,T,G,WK,SF,TN,WTOP,WTS,BTOP,FITR,wTop,bTop,wtBuild,wti:()=>WTI,bumpK,walkK,BK,W26,RD,XW,SOI,ROWS,unit,CONDO,GUARD,PZ,PARK,LOTA,STO,CAF,CDV,DRS,inCaf,LOOP,inR,PORTAL,ARR,PT,W9,SUM,WALKN,
-  blk,next,path,lane,carMask,carMaskN,surf,where,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
+  blk,next,path,lane,carMask,carMaskN,surf,where,tfBlk,tileAt,tileL,plotAt,frontOf,rowAt,bumpTxt,reach,unstick,loc,build,zPut,ptPut,dirTo,
   sideAt,meSide,occ,indoorNow,ambF,TW,WAITM,SDV,CZ,HD,PUBS,czAt,czCheck,czWalk,vis,sideL,mapOk,mapName,TREES,PATHS,
   init:()=>{zPut();ptPut();fzPut();MW.blk=blk;MW.bumpK=bumpK;MW.walkK=walkK;MW.next=next;MW.surf=surf;MW.where=where;MW.occ=occ;MW.ambF=ambF;MW.mapOk=mapOk;MW.mapName=mapName;window.__MWTAB=tab},tab,tabList,TB,
   enter:()=>{try{if(goal&&goal.mwP)goal.mwP=null}catch(e){}},
@@ -428,7 +431,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const sumWant=()=>W9.dyn||SUM;/* รอบ 354: dyn = ผลรวมของกริดเมื่อมีร้านที่วางเพิ่ม ศูนย์เมื่อไม่มี */
  MW.rule('w_grid','กริดของหมู่บ้านรื่นรมย์ไม่เปลี่ยนระหว่างเล่น',()=>{const n=Date.now();if(n-sumT>30000){sumT=n;W9.sumOk=fnv(G)===sumWant()?1:0}return W9.sumOk===1},()=>{G.set(build());try{const D9=MW.sys.dist;if(D9&&D9.brRe)D9.brRe(ZID)}catch(e){}W9.sumOk=fnv(G)===sumWant()?1:0;sumT=Date.now()},{sys:'world'});
  MW.rule('w_pt','จุดในโลกของหมู่บ้านรื่นรมย์อยู่ครบและอยู่ที่เดิม',()=>PT.every((w,i)=>w.x===PTP[i][0]&&w.y===PTP[i][1]&&w.z===PTP[i][2]&&w.n===PTP[i][3]&&W.includes(w)),()=>{ptPut()},{sys:'world'});
- MW.rule('w_pos','ผู้เล่นยืนบนช่องที่เดินได้ในโลกปัจจุบัน (นั่งในรถไม่นับ รถทะลุกำแพงได้ รอบ 229)',()=>{const sp=loc(S.x,S.y);const c9=MW.sys.car;if(c9&&((c9.C&&c9.C.on)||(c9.RD&&c9.RD.on)))return true;return !sp||!MW.zone(S.x,S.y)||!!WK[G[sp[1]*N+sp[0]]]},()=>{unstick()},{sys:'world',g:3000});
+ MW.rule('w_pos','ผู้เล่นยืนบนช่องที่เดินได้ในโลกปัจจุบัน (นั่งในรถไม่นับ รถทะลุกำแพงได้ รอบ 229)',()=>{const sp=loc(S.x,S.y);if(MW.aboard())return true;/* รอบ 368 */return !sp||!MW.zone(S.x,S.y)||!!WK[G[sp[1]*N+sp[0]]]},()=>{unstick()},{sys:'world',g:3000});
  MW.rule('w_size','เขตกว้างยาวไม่ต่ำกว่า 500 ช่อง พิกัดบวกทุกจุด',()=>N>=500&&X0>=0&&Y0>=0&&ZO.r.every(v=>v>=0),null,{sys:'world',s:1});
  MW.rule('w_dest','ที่หมายทุกจุดอยู่บนช่องที่เดินได้ ไม่อยู่ในตัวอาคาร ชื่อถูกต้อง',()=>PT.every(w=>{const p=loc(w.x,w.y);return !!p&&!!WK[G[p[1]*N+p[0]]]&&typeof w.n==='string'&&w.n.trim().length>0&&!BAD.test(w.n)}),null,{sys:'world',s:1});
  MW.rule('w_npcgap','จุดที่คุยได้ไม่ชิดกันเกินไป',()=>PT.filter(w=>w.npc).every((a,i,L)=>L.every((b,j)=>i===j||Math.hypot(a.x-b.x,a.y-b.y)>=3.2)),null,{sys:'world',s:1});

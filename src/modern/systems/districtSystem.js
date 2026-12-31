@@ -262,7 +262,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   area(z,'stall',{bk:'counter_store',bt:'ชนแผงขายของในตลาดเจ้าพรหม'});area(z,'shb',{bk:'store_wall',bt:'ชนผนังอาคารศาลหลักเมือง'});
   [['wM','วัดมหาธาตุ ทางเข้าอยู่ริมถนนนเรศวร'],['wR','วัดราชบูรณะ ทางเข้าอยู่ริมถนนนเรศวร'],['wP','วัดพระราม ทางเข้าอยู่ริมถนนศรีสรรเพชญ์'],['wS','วัดพระศรีสรรเพชญ์และพระราชวังโบราณ'],['wV','วิหารพระมงคลบพิตร ประตูอยู่ริมถนนศรีสรรเพชญ์']].forEach(q=>area(z,q[0],{bk:'wall_vil',bt:'ชนกำแพง'+q[1]}));
   rd('bank','ทางเดินริม'+PSK+' แม่น้ำอยู่ทางตะวันออก','m6rs_bank');rd('pier','ท่าเรือข้ามฟากฝั่ง'+ISN,'m6rs_pier');
-  [['u','ถนนอู่ทอง','ตะวันตก','ตะวันออก ฝั่งแม่น้ำ'],['n','ถนนนเรศวร','เหนือ','ใต้'],['s','ถนนศรีสรรเพชญ์','ตะวันตก','ตะวันออก'],['c','ถนนชีกุน','ตะวันตก ฝั่งวัดราชบูรณะ','ตะวันออก ฝั่งวัดมหาธาตุ'],['r','ถนนโรจนะ','เหนือ','ใต้']].forEach(q=>{rd(q[0]+'A','ทางเท้าฝั่ง'+q[2]+' '+q[1],'m6side_soi');rd(q[0]+'R','กลาง'+q[1]+' ช่วงนี้ยังไม่มีรถวิ่ง','m6road_soi');rd(q[0]+'B','ทางเท้าฝั่ง'+q[3]+' '+q[1],'m6side_soi')});
+  [['u','ถนนอู่ทอง','ตะวันตก','ตะวันออก ฝั่งแม่น้ำ'],['n','ถนนนเรศวร','เหนือ','ใต้'],['s','ถนนศรีสรรเพชญ์','ตะวันตก','ตะวันออก'],['c','ถนนชีกุน','ตะวันตก ฝั่งวัดราชบูรณะ','ตะวันออก ฝั่งวัดมหาธาตุ'],['r','ถนนโรจนะ','เหนือ','ใต้']].forEach(q=>{rd(q[0]+'A','ทางเท้าฝั่ง'+q[2]+' '+q[1],'m6side_soi');rd(q[0]+'R','กลาง'+q[1]+'','m6road_soi');rd(q[0]+'B','ทางเท้าฝั่ง'+q[3]+' '+q[1],'m6side_soi')});
   rd('mkt','ทางเดินในตลาดเจ้าพรหม ตลาดเช้าเก่าแก่ของเกาะเมือง','m6is_market');rd('pk','สนามหญ้ารอบบึงพระราม','m6is_lawn');rd('sh','ลานศาลหลักเมือง'+AYU,'m6is_yard');
   R(z,566,2,598,598,T.POOLW,'riv');R(z,556,100,565,500,T.PLAZA,'bank');R(z,566,296,577,304,T.PLAZA,'pier');
   R(z,540,40,542,560,T.SIDE,'uA');R(z,543,40,550,560,T.ROAD,'uR');R(z,551,40,555,560,T.SIDE,'uB');
@@ -452,11 +452,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const tileL=(l,t)=>(l>=0&&t>=0&&l<NW&&t<NH)?G[t*NW+l]:T.WALL;
   const inB=(l,t,a)=>RCB.some(b=>{if(b.z!==z)return false;const u=l+X0-b.ox,v=t+Y0-b.oy;return u>=a[0]&&u<=a[2]&&v>=a[1]&&v<=a[3]});
   const DW=[[RC.gw[0],P[1]-6,RC.gw[2],P[1]-1],[RC.ge[0],P[1]-6,RC.ge[2],P[1]-1]];/* ทางรถเข้าลาน: ทางเท้าหน้าประตูลานทั้งสอง */
-  return {ZID:z.id,ZN:z.n,N:NW,NH,X0,Y0,T,TN:W1.TN,WK,CARK:CK,RD,RC,rdOk:z.id==='mw2'?1:0,tileL,
+  return {ZID:z.id,ZN:z.n,N:NW,NH,X0,Y0,G,T,TN:W1.TN,WK,CARK:CK,RD,RC,rdOk:z.id==='mw2'?1:0,tileL,
    loc:(x,y)=>{const l=x-X0,t=y-Y0;return (l>=0&&t>=0&&l<NW&&t<NH)?[l,t]:null},
    carL:(l,t)=>CK[tileL(l,t)]===1,
    roadL:(l,t)=>{const k=tileL(l,t);if(k===T.ROAD||k===T.CROSS)return true;if(k===T.PLAZA)return inB(l,t,P);if(k===T.SIDE)return DW.some(a=>inB(l,t,a));return false}}};
  const cv=(x,y)=>{const z=zAt(x,y);if(!z||!CARZ[z.id])return null;return z.cv||(z.cv=cvMk(z))};
+ /* รอบ 368: แผนที่สำหรับรถจากรหัสเขต และเขตนี้มีผิวถนนไหม (กราฟจราจร rgZ ของ citySystem.js) */
+ const cvOf=id=>{const z=ZM[id];return z&&CARZ[id]?z.cv||(z.cv=cvMk(z)):null},hasRd=id=>{const z=ZM[id];if(!z)return false;if(z.mk)return RDZ.has(id)&&RDZ.get(id).L.length>0;return !z.one&&z.G.some(k=>k===T.ROAD)};
  const plen=(x0,y0,x1,y1)=>{try{const z=zAt(x0,y0);if(!z||!CARZ[z.id]||zAt(x1,y1)!==z)return null;return path(z,x0-z.X0,y0-z.Y0,x1-z.X0,y1-z.Y0)}catch(e){bad('ระยะทางงานขับรถ',e);return null}};/* ระยะทางของงานขับรถในย่านใหม่ (ย่านรื่นรมย์ใช้เส้นทางของแอปเรียกวิน) */
  const rcT=()=>{const o=[];try{const RC=W1.RC,P=RC.plot;const RCS=RCB.filter(b=>!b.mk);if(RCS.length!==3)o.push('ร้านเช่ารถในย่านใหม่ไม่ครบ 3 ร้าน');
   Object.keys(CARZ).filter(id=>!ZD.has(id)).forEach(id=>{const z=ZM[id];if(!z){o.push('ไม่มีเขต '+id);return}if(z.NW!==z.NH||!z.out)o.push(id+' ไม่ใช่แผนที่ภายนอกที่กว้างเท่ายาว');if(!rcOf(z))o.push(id+' ไม่มีร้านเช่ารถ');const V=cv(z.X0+1,z.Y0+1);if(!V||V!==cv(z.X0+z.NW-1,z.Y0+z.NH-1)||V.ZID!==id)o.push(id+' แผนที่สำหรับรถผิด')});
@@ -491,6 +493,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!WK[z.G[i]])return hit(z,i,nx,ny);
    if(fin&&l!==fl&&t!==ft){const a=ft*NW+l,b=t*NW+fl;if(!WK[z.G[a]]||!WK[z.G[b]])return hit(z,!WK[z.G[a]]?a:b,nx,ny,'ทางแคบ เดินเฉียงผ่านมุมไม่ได้ เดินตรงก่อน')}
    if(CARZ[z.id]){const CR9=MW.sys.car,c9=CR9&&CR9.blkAt?CR9.blkAt(nx,ny,fx,fy):'';if(c9){const B=W1.BK;B.t='car_parked';B.x=nx;B.y=ny;B.at=Date.now();D.hit++;return c9}}/* รอบ 246: รถที่จอดอยู่ในย่านใหม่กินที่ เดินทะลุไม่ได้ แบบเดียวกับย่านรื่นรมย์ */
+   if(CARZ[z.id]){const b=W1.tfBlk(nx,ny);if(b)return b}/* รอบ 368: รถในจราจรของเมืองนี้ก็กินที่ ตัวเดียวกับย่านรื่นรมย์ */
    return ''}catch(e){bad('ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างในเขตเดียว กฎเดินเฉียงเดียวกับการชน เลี่ยงช่องทางรถของถนนใหญ่ก่อน แบบเดียวกับ mw1) ---------- */
  const bfs=(z,si,isT,av,ex)=>{const t0=Date.now(),NW=z.NW,NH=z.NH,G=z.G;if(!z.DIR)z.DIR=new Uint8Array(NW*NH);if(!z.QQ)z.QQ=new Int32Array(z.walk+16);const DIR=z.DIR,QQ=z.QQ,LN=av?z.AR.map(a=>a?a.lane:0):null,MB=MKB.size;DIR.fill(0);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;if(ex)for(const e of ex){if(!DIR[e]&&WK[G[e]]){DIR[e]=9;QQ[tl++]=e}}let hitC=-1;
@@ -548,8 +551,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const mvTo=(x,y,q)=>{try{if(!Number.isFinite(x)||!Number.isFinite(y))return false;posAllow();S.x=x;S.y=y;posNote();if(q)return true;/* q = เลื่อนตามขบวนรถไฟฟ้า ไม่แจ้งการย้ายและไม่แตะการเดิน */try{walk=false;goal=null}catch(e){}D.mv++;try{if(typeof HOOK!=='undefined'&&HOOK.mpAct)HOOK.mpAct('mwtp')}catch(e){}try{MW.tick()}catch(e){}return true}catch(e){bad('ย้ายตำแหน่ง',e);return false}};
  /* ช่องที่เดินได้ใกล้ที่สุดในเขต (ตัวซ่อมตำแหน่ง) หาไม่พบใช้ช่องมาถึงของเขต */
  const nearWalk=(z,l,t)=>{let best=null,bd=1e9;for(let r=1;r<=12&&!best;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const x=l+dx,y=t+dy;if(x<0||y<0||x>=z.NW||y>=z.NH||!WK[z.G[y*z.NW+x]])continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=[x,y]}}return best||z.arr};
- const posOk=()=>{const z=here();if(!z||!MW.zone(S.x,S.y))return true;if(riding())return true;return !!WK[z.G[(S.y-z.Y0)*z.NW+(S.x-z.X0)]]};
- const unstick=()=>{const z=here();if(!z||posOk())return false;const p=nearWalk(z,S.x-z.X0,S.y-z.Y0);D.kick++;mvTo(z.X0+p[0],z.Y0+p[1]);MW.tell('คุณยืนอยู่ในจุดที่ยืนไม่ได้ กลับมายืนบนพื้นใกล้ที่สุดแล้ว');return true};
+ const posOk=()=>{const z=here();if(!z||!MW.zone(S.x,S.y))return true;if(MW.aboard())return true;/* รอบ 368 (B368-01): เดิมถามแค่รถไฟกับเรือ คนขับรถผ่านพุ่มไม้จึงถูกย้ายลงจากรถ */return !!WK[z.G[(S.y-z.Y0)*z.NW+(S.x-z.X0)]]};
+ const unstick=()=>{const z=here();if(!z||posOk())return false;const p=nearWalk(z,S.x-z.X0,S.y-z.Y0);D.kick++;mvTo(z.X0+p[0],z.Y0+p[1]);MW.tell('ตรงนี้ยืนไม่ได้ ย้ายไปพื้นใกล้สุดแล้ว');return true};
  /* ---------- ป้ายแผนที่ย่านแสงตะวัน ---------- */
  const SIGN=()=>['ย่าน'+SUN+' กว้างยาว 601 ก้าว อยู่ทางตะวันออกของย่าน'+RUEN,'ถนนเลียบเมืองผ่านกลางย่าน ข้ามที่ทางม้าลาย 3 แห่ง',
   'สถานีรถไฟฟ้าอยู่กลางย่าน ทางออก 1 ฝั่งเหนือ ทางออก 2 ฝั่งใต้',
@@ -715,7 +718,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gOpen254=()=>{try{menu('คู่มือ '+TT254,GD254.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'mkguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 254',e)}};
  const gPut254=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r254!==gOpen254){G0.r254=gOpen254;f++}}catch(e){}
   try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT254);if(!e){GX.push([TT254,GD254.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD254.length||e[1].some((t,i)=>t!==GD254[i])){e[1]=GD254.slice();f++}}}catch(e){}return f};
- MW.reg('dist',{DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brGap,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,bK,lotK,lotN,ZD,RDZ,LK,mzAdd,mzLook,mzDel,mzOk,rdSet,rdFit,rdOk,rdAt,rdCan,lkAt,LK0,opAt,lkAll,lkWay,lkZs,lkLane,DXL,DYL,sgs,HF,zmOf:id=>ZM[id]||null,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
+ MW.reg('dist',{DYN,Z1o,brRot,brInv,brW,brS,brNr,brP,v1,brFit,brSpots,brGap,brSz,brEn,brAdd,brDel,brRe,brAt,brOk,bK,lotK,lotN,ZD,RDZ,LK,mzAdd,mzLook,mzDel,mzOk,rdSet,rdFit,rdOk,rdAt,rdCan,lkAt,LK0,opAt,lkAll,lkWay,lkZs,lkLane,DXL,DYL,sgs,HF,zmOf:id=>ZM[id]||null,dirR,mkP,mkS,mkX,LANDK,FARM2,FARM3,MKB,MKP,mkO,mkN,mkT,H254,NB254,TT254,GD254,nPut254,newsOk254,gOpen254,gPut254,ZH,WHN,WHS,WHO,WHI,FK,FKP,FKW,FKMISS,FKSEQ,FKDUR,FKF,whIn,whOut,whSign,fkStart,fkLoad,fkStep,fkEnd,fkTick,fkOn,fkM,fkOk,atFk,inWh,RCB,CARZ,rcOf,rcAt,cvMk,cv,cvOf,hasRd,plen,rcT,H244,NB244,TT244,GD244,nPut244,newsOk244,gOpen244,gPut244,BR,brL,brO,brN,brT,brPlot,BJOB,RAIL,ISLE,ycOf,indoorAt,LN3,D,ZS,ZM,ZO,STN,SKY,TK1,TK2,TLEN,LINE,SUN,RUEN,RD,XW,SOI,SPT,PTL,PTP,HND,DO,SIGN,zAt,here,arAt,walkAt,paidAt,nearUp,blk,next,surf,where,mvTo,nearWalk,posOk,unstick,pure,apiOk,reach,cover,check,overlap,gapBad,sumNow,shopN,houseN,stnAt,SEE,secAt,see,mapOk,tabWhy,seeOk,fwdOk,selfT,zPut,zOk,ptPut,ptOk,SFX,SF1,sfPut,sfOk,fzPut,fzOk,bedPut,bedOk,man,manOk,scnPut,scnOk,
   init:()=>{zPut();ptPut();sfPut();fzPut();MW.npcPut(HND,DO);gPut244();gPut254()},start:()=>{sfPut();bedPut();scnPut()},
   tick:now=>{fkTick(now);if(now-D.sumT>30000){D.sumT=now;D.sumOk=ZS.every(z=>sumNow(z)===z.sum)?1:0}if(now-(D.nT||0)>=2000){D.nT=now;gPut244();gPut254();if(MW.started){nPut244();if(newsOk244())D.nw=1;if(!newsOk254())nPut254()}}},
   dgh:is=>{selfT().forEach(m=>is.push('ตัวสร้างเมือง: '+m))}});
@@ -730,7 +733,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R9('d_fk249','รอบ 249: กะขับรถยกในโกดังสินค้าถนนโรจนะ สถานะถูกต้อง (อยู่ในโกดัง จำนวนพาเลท เงิน รถบรรทุกที่รอ และลำดับเสียงไม่ค้าง)',fkOk,()=>{FK.on=0;FK.ord=null;FK.st=-1});
  R9('d_npc','ป้ายแผนที่ย่านแสงตะวันกด Enter ได้',()=>MW.npcOk(HND,DO),()=>{MW.npcPut(HND,DO)});
  R9('d_grid','กริดของเขตใหม่ไม่เปลี่ยนระหว่างเล่น',()=>D.sumOk===1,null);
- R9('d_pos','ผู้เล่นในเขตใหม่ยืนบนช่องที่เดินได้ (นั่งรถไฟฟ้าไม่นับ)',posOk,()=>{unstick()},{g:3000});
+ R9('d_pos','ผู้เล่นในเขตใหม่ยืนบนช่องที่เดินได้ (อยู่บนรถ เรือ หรือรถไฟไม่นับ)',posOk,()=>{unstick()},{g:3000});
  R9('d_plan','ผังของเขตใหม่: ทุกช่องเดินถึงกัน ทุกที่หมายไปถึงได้ ทุกช่องมีที่อยู่ พื้น และสิ่งที่ชน ขนาดและพิกัดถูกต้อง',()=>ZS.every(z=>check(z).length===0),null,{s:1});
  R9('d_ovl','เขตใหม่ไม่ทับเขตอื่น',()=>overlap().length===0,null,{s:1});
  R9('d_gap','จุดที่กด Enter ได้ไม่ชิดกันเกินไป และจุดบันไดของย่านรื่นรมย์อยู่บนทางเท้า',()=>gapBad().length===0,null,{s:1});
