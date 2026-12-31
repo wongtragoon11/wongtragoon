@@ -327,15 +327,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ถึงจุดรับ: ผู้โดยสารเดินมาขึ้นรถ / คนงานยกของขึ้นท้ายรถ / ผู้ส่งยื่นพัสดุ */
  const dvBoard=(a,now)=>{const j=a.j;a.ph='ride';DV.bd=0;
    dvVo(j.pn);if(j.kd==='pax'||j.kd==='grp')dvOffN();
-   if(j.kd==='cargo'){dvLift(2);tell(j.pn+'บอกว่าของขึ้นครบแล้ว ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
-   if(j.kd==='parcel'){dvLift(2);tell(j.pn+'บอกว่าฝาก'+j.g+'ด้วย ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
+   if(j.kd==='cargo'){dvLift(2);tell(j.pn+'บอกว่าของขึ้นครบแล้ว');tell('ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
+   if(j.kd==='parcel'){dvLift(2);tell(j.pn+'บอกว่าฝาก'+j.g+'ด้วย');tell('ไปส่ง'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')));return}
    dvDoor();tell(j.pn+'ขึ้นรถแล้ว ไป'+j.dl+' '+dvDir(j.d)+MW.hint('dvnav2',how9('กด C แล้ว Enter รถขับไปเอง','แตะปุ่ม นำทางไปส่ง')))};
  /* ถึงที่หมาย: จ่ายเงินสด ผู้โดยสารลง / ยกของลง / ส่งพัสดุถึงมือ */
  const dvDone=(a,now)=>{const j=a.j,ok=dvPay(j);DV.acc=null;DV.bd=0;DV.next=now+dvGap();
    const px=j.kd==='pax'||j.kd==='grp',who=px?j.pn:j.rn||'ผู้รับ';if(px)dvDoor();else dvLift(2);DVN.till=now+12000;
    if(!ok){tell('ถึง'+j.dl+'แล้ว แต่บันทึกเงินไม่สำเร็จ ลองใหม่เที่ยวหน้า');return}DV.n++;DV.got+=j.fare;cashFx(j.fare,.3);
    dvVo(who);if(px)dvPut(j.id+'e',who,'ที่จุดส่ง',j.d,'ขอบคุณ');else DVN.say=who+'บอกว่าขอบคุณ';
-   tell((px?'ถึง'+j.dl+'แล้ว '+who+'ลงจากรถ':who+'บอกว่าได้รับ'+j.g+'ครบแล้ว')+' ได้ '+j.fare+' บาท')};
+   tell(px?'ถึง'+j.dl+'แล้ว '+who+'ลงจากรถ ได้ '+j.fare+' บาท':who+'บอกว่าได้รับ'+j.g+'ครบแล้ว ได้ '+j.fare+' บาท')};
  const dvTick=now=>{try{if(!DV.on&&!DV.off&&!DV.acc)return;if(!MW.inMw){dvClr();return}dvNpc(now);if(!dvZ()){dvOff('ตรงนี้รถขับไม่ได้');return}/* รอบ 368: ขับข้ามเมืองงานไม่หลุด */
    if(!dvCar()){dvOff('ไม่มีรถเช่าแล้ว');return}if(jk()||crOn()||O.on){dvOff('คุณไปทำงานอื่น');return}
    const drv=dvDrv(),a=DV.acc;if(drv)DV.out=0;else if(!DV.out){DV.out=now;if(a)tell((a.ph==='ride'?'ยังส่งไม่ถึง':'มีงานค้างอยู่')+' กลับมานั่งที่คนขับใน 2 นาที')}
