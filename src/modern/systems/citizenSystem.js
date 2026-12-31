@@ -45,6 +45,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const add=(i,ms,p,R,g,o)=>{if(!(i>=0&&i<L.length)||!p||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;o=o||{};if(!o.own&&!ready(i))return false;const now=Date.now(),q={i,w:L[i][0],at:now+Math.max(0,ms|0),x:p[0],y:p[1],R,g,ob:o.ob||null,ok:o.ok||null,own:o.own?1:0,amb:o.amb?1:0,pa:o.pa?1:0,cap:o.cap===0?0:1,no:o.no||null,gr:o.gr||null,bs:o.bs||'',sent:0};
    q.end=q.at+(q.own?4200:q.amb?1500:3500);if(Q.length>=QMAX)Q.shift();Q.push(q);if(ready(i))want([NM[i]]);return true};
  const want=(a,u)=>{try{const U=AU();if(U&&U.knWant&&a.length)U.knWant(a,u||0)}catch(e){}};
+ const ppU=()=>{try{const P9=MW.sys.people;return P9&&P9.PS?+P9.PS.dirU||0:0}catch(e){return 0}};/* รอบ 376: รอประโยคตรงของชาวเมืองรุ่นใหม่ (เช่น ยอดเงิน) จบก่อน */
  const rdEnd=()=>{const t=+MW.tT||0,n=+MW.tL||0;return t+Math.min(2600,700+30*n)};
  const code=i=>'cv'+String(i).padStart(3,'0'),send=i=>{try{const HM=MW.sys.home;if(HM&&HM.quiet&&HM.quiet())return;if(HOOK.mpAct)HOOK.mpAct(code(i))}catch(e){}};
  const cap=i=>{try{if(typeof window.__CHATIN108==='function')window.__CHATIN108('npc','[ผู้คน] '+(WN[L[i][0]]||'คน')+': '+L[i][2],true)}catch(e){}};
@@ -52,7 +53,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const run=now=>{const hid=document.hidden;for(let k=0;k<Q.length;k++){const q=Q[k];if(now<q.at)continue;
     if(q.at<0||now>q.end||(q.ok&&!q.ok())||(hid&&!q.own)||(q.gr&&q.gr.x)){Q.splice(k--,1);if(q.at>=0&&now>q.end)lost(q);continue}
     if((UN[q.w]||0)>now)continue;
-    if(q.own&&(now<rdEnd()&&now<q.at+3200||now<CZ.dirU))continue;
+    if(q.own&&(now<rdEnd()&&now<q.at+3200||now<CZ.dirU||now<ppU()))continue;
     if(q.amb&&(now<CZ.dirU||now<CZ.ambU||Q.some(x=>x.own&&x.at-now<1500))){if(q.gr)q.gr.x=1;Q.splice(k--,1);continue}
     if(q.own&&!q.sent){q.sent=1;send(q.i)}
     if(!ready(q.i)){Q.splice(k--,1);CZ.off++;lost(q);continue}
@@ -68,7 +69,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const EV={
   sin:()=>!imCash()&&gap('sin',20000)&&own(pick(clerk(),'hi'),300,pS(),R0.sev,{ok:inS}),
   scnt:()=>!imCash()&&gap('scnt',120000)&&own(pick(clerk(),'ad'),3200,pS(),R0.sev,{ok:()=>inS()&&isMenu('cash')}),
-  spay:a=>!imCash()&&own(pick(clerk(),a&&a.heat?'ht':'ty'),Math.round((a&&a.t>0?a.t:0)*1000)+300,pS(),R0.sev,{ok:inS}),
+  spay:a=>{if(imCash())return false;try{const PP=MW.sys.people;if(PP&&a&&a.sum>0)PP.clerkTot(a.sum,Math.max(0,Math.round((a.t>0?a.t:0)*1000)-1500))}catch(e){bad('บอกยอดเงิน',e)}/* รอบ 376: พนักงานบอกยอดเงินเป็นเสียงก่อนกล่าวขอบคุณ */return own(pick(clerk(),a&&a.heat?'ht':'ty'),Math.round((a&&a.t>0?a.t:0)*1000)+300,pS(),R0.sev,{ok:inS})},
   cin:()=>gap('cin',20000)&&own(pick(bari(),'hi'),300,pB(),R0.bar,{ok:inC}),
   cbuy:()=>own(pick(bari(),'ok'),200,pB(),R0.bar,{ok:inC}),
   crdy:()=>own(pick(bari(),'rd'),200,pB(),R0.bar,{ok:inC}),

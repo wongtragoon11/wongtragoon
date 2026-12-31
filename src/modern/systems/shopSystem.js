@@ -92,7 +92,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(done<P9.length){if(done)try{save()}catch(e){}MW.tell(done?'จ่ายแล้ว '+(n-B.n)+' ชิ้น อีก '+B.n+' ชิ้นยังอยู่ในตะกร้า':'คิดเงินไม่สำเร็จ ของยังอยู่ในตะกร้า');return false}
    RC.L=Object.keys(it).map(k=>nm(k)+' '+it[k]+' '+un(k)+' '+PROD[k].p*it[k]+' บาท');RC.n=n;RC.sum=sum;
    clear();SS.buy++;SS.spent+=sum;const k=Math.min(n,6);for(let i=0;i<k;i++){fx('mwput',i*.4);fx('mwbeep',i*.4+.2)}let t=k*.4+.2;if(heat){fx('mwmicro',t+.5);t+=1.6}t+=cashFx(sum,t+.1);/* รอบ 220: จ่ายเงินสดเป็นเสียงแบงก์และเหรียญตามยอดจริง ก่อนรับใบเสร็จ */fx('mwrcpt',t+.2);fx('mwbag',t+.9);act('mwpay');
-   MW.tell('ซื้อแล้ว '+n+' ชิ้น '+sum+' บาท'+(heat?' อุ่นให้แล้ว':''));MW.vo('spay',{heat,t:t+.9});return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
+   MW.tell('ซื้อแล้ว '+n+' ชิ้น '+sum+' บาท'+(heat?' อุ่นให้แล้ว':''));MW.vo('spay',{heat,t:t+.9,sum});return true}catch(e){SS.err++;MW.er('shop','จ่ายเงิน',e);return false}};
  const ret=()=>{total();const n=B.n;clear();if(n){SS.ret+=n;fx('mwput');act('mwput')}return n};
  function cashM(){try{if(crHit('mwcash'))return;total();const E=EC();const sh=B.n?B.sum-(E&&E.cash()||0):0,rc=RC.n?[{t:'ใบเสร็จล่าสุด',a:'rc'}]:[];const it=B.n?[{t:'จ่าย '+B.sum+' บาท '+B.n+' ชิ้น'+(sh>0?' เงินขาด '+sh+' บาท':''),a:'pay'},{t:'ของในตะกร้า',a:'bk'},{t:'วางของคืนทั้งหมด',a:'ret'},...rc,{t:'ราคาสินค้า',a:'pl'},{t:'ปิดเมนู',a:'x'}]
     :[{t:'ตะกร้าว่าง หยิบของจากตู้หรือชั้นก่อน',a:'i'},...rc,{t:'ราคาสินค้า',a:'pl'},{t:'ปิดเมนู',a:'x'}];

@@ -61,6 +61,10 @@ class Harness {
           return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: this.html });
         }
         if (p.startsWith('sounds/')) { const f = path.join(this.o.snd, decodeURIComponent(p.slice(7))); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'audio/mpeg' }); return route.fulfill({ status: 404, body: '' }); }
+        // รอบ 376: เสียงพูดทยอยโหลด voice/ เสิร์ฟจากคลัง รองรับการขอเป็นช่วงไบต์แบบเว็บจริง (ตั้ง this.voiceNoRange = true เพื่อจำลองที่เก็บไฟล์ที่ไม่รองรับช่วง และ this.voiceDown = true เพื่อจำลองเน็ตล่ม)
+        if (/^voice\/[a-zA-Z0-9_.\-]+\.(json|bin)$/.test(p.split('?')[0])) { if (this.voiceDown) return route.abort(); const f = path.join(this.o.dir, p.split('?')[0]); if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: '' }); const b = fs.readFileSync(f), rg = /^bytes=(\d+)-(\d+)$/.exec(route.request().headers().range || ''); this.voiceHits = (this.voiceHits || 0) + 1;
+          if (rg && !this.voiceNoRange && +rg[1] <= +rg[2] && +rg[2] < b.length) return route.fulfill({ status: 206, body: b.subarray(+rg[1], +rg[2] + 1), contentType: 'application/octet-stream', headers: { 'Content-Range': 'bytes ' + rg[1] + '-' + rg[2] + '/' + b.length } });
+          return route.fulfill({ status: 200, body: b, contentType: /json$/.test(f) ? 'application/json' : 'application/octet-stream' }); }
         if (/^sfx[0-9a-z]+\.bin$/.test(p)) { for (const d of [this.o.dir2, this.o.dir]) { if (!d) continue; const f = path.join(d, p); if (fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: 'application/octet-stream' }); } }
         return route.fulfill({ status: 404, body: '' });
       }
