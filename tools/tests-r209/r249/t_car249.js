@@ -75,7 +75,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car';
   await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); await playMode(A); await A.ev(`(${PH}.DV.far=0,${PH}.DV.next=0,1)`); ok = await wait(A, `!!${PH}.DV.off`, 30000); const offU = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('จ4 รถอเนกประสงค์ได้งานรับส่งผู้โดยสาร ค่าโดยสารต่อคันตั้งแต่ 100 บาท', y.some(t => /ได้งานรับส่งผู้โดยสาร/.test(t)) && ok && !!offU && offU.kd === 'pax' && offU.fare >= 100, { y, offU });
   await playMode(A); await key(A, 'c', 450); await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500);
-  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;a.j.d.x=S.x;a.j.d.y=S.y-200}return 1})()`);/* รอบ 374 (B374-08): จุดส่งต้องห่างรถ เดิมสุ่มได้จุดส่งหน้ารถพอดี งานจบก่อนอ่านค่าตั้งต้น *//* ผู้โดยสารรอตรงที่รถจอด */
+  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;if(Math.max(Math.abs(a.j.d.x-S.x),Math.abs(a.j.d.y-S.y))<60){a.j.d.x=S.x+200}/* รอบ 368: ที่หมายที่สุ่มได้อาจอยู่ใกล้รถ งานจบก่อนอ่านค่าตั้งต้น (วัดได้ 1 ใน 10 เครื่อง จ5) เลื่อนออกก่อน */}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000);
   // B267-21: อ่านค่าตั้งต้น (เงินสดและจำนวนเที่ยว) ก่อนสั่งให้ถึงที่หมาย ห้ามอ่านหลังสั่ง เกมจ่ายค่าโดยสารภายในราว 0.1 วินาทีหลังถึงที่หมาย (วัดได้ 84 มิลลิวินาที) เครื่องทดสอบงานหนักจะอ่านได้ค่าหลังจ่าย
   const b3 = await cs(), c3 = b3.cash, n3 = b3.n; await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.d.x=S.x;a.j.d.y=S.y}return 1})()`);

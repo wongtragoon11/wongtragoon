@@ -58,7 +58,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   // ---------- ซ ทิ้งผู้โดยสารไว้ในรถ (เร่งเวลา) ----------
   await app(); await pick(A, /^เปิดรับงาน/); await A.ev(`(${PH}.DV.next=0,1)`); await wait(A, `!!${PH}.DV.off`, 15000);
   await playMode(A); await key(A, 'c', 450); await pick(A, /^มีงานขับรถรอกดรับ/);
-  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;a.j.d.x=S.x;a.j.d.y=S.y-200}return 1})()`);/* รอบ 374 (B374-08): จุดส่งต้องห่างรถ เดิมสุ่มได้จุดส่งหน้ารถพอดี งานจบก่อนอ่านค่าตั้งต้น *//* ผู้โดยสารรอตรงที่รถจอด */
+  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000); const c1 = (await dv()).cash;
   await playMode(A); y = await hearA(() => key(A, 'Escape', 1500), 400); r = await dv();
   const warn = y.some(t => /^ยังส่งไม่ถึง กลับมานั่งที่คนขับใน 2 นาที$/.test(t));
