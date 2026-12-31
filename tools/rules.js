@@ -16,10 +16,10 @@ const load = t => ({ rule: items(sec(t, 1)), list: items(sec(t, 8)) });
 const short = t => { t = t.split('\n')[0].replace(/^\((?:รอบ|ข้อ)[^)]*\)\s*/, ''); t = t.split(/ \((?:ผู้บงการ|รอบ|B\d|ต่อ|คำสั่ง)|: | \(/)[0]; if (t.length > 72) { const k = t.lastIndexOf(' ', 72); t = t.slice(0, k > 30 ? k : 72); } return t.trim(); };
 const index = F => MARK + '\n\n## 1. กฎเหล็ก (ชื่อย่อ ฉบับเต็ม node tools/rules.js เลขข้อ)\n\n' + F.rule.map(q => q.n + '. ' + short(q.t)).join('\n') + '\n\n## 8. เช็คลิสต์ความผิดพลาดที่เคยเกิด (ชื่อย่อ ฉบับเต็ม node tools/rules.js ลเลขข้อ)\n\n' + F.list.map(q => q.n + '. ' + short(q.t)).join('\n') + '\n';
 function check() {
-  const o = [], t = rd(TOP), F = load(rd(FULL)); if (F.rule.length < 53 || F.list.length < 114) o.push('ฉบับเต็มอ่านได้ไม่ครบ กฎ ' + F.rule.length + ' เช็คลิสต์ ' + F.list.length);
+  const o = [], t = rd(TOP), F = load(rd(FULL)); if (F.rule.length < 54 || F.list.length < 114) o.push('ฉบับเต็มอ่านได้ไม่ครบ กฎ ' + F.rule.length + ' เช็คลิสต์ ' + F.list.length);
   if (t.slice(t.indexOf(MARK)) !== index(F)) o.push('สารบัญใน CLAUDE.md ไม่ตรงกับฉบับเต็ม รัน node tools/rules.js --write');
   const b = Buffer.byteLength(t); if (b > MAX) o.push('CLAUDE.md หนัก ' + b + ' ไบต์ เกิน ' + MAX + ' ทุกแชตต้องโหลดทั้งไฟล์ ย้ายเนื้อไปที่ ' + FULL);
-  for (const w of ['src/game/security-guard.js', 'firebase.rules', 'firestore.rules', 'src/game/lock.json', 'tools/golive.js', 'tools/board.js', 'ความลับ', 'ไม่ผ่านห้ามลงเว็บ', 'เสร็จแล้วหยุด']) if (!t.includes(w)) o.push('CLAUDE.md ขาดเรื่องที่ต้องเห็นเสมอ: ' + w);
+  for (const w of ['src/game/security-guard.js', 'firebase.rules', 'firestore.rules', 'src/game/lock.json', 'tools/golive.js', 'tools/board.js', 'ความลับ', 'ไม่ผ่านห้ามลงเว็บ', 'เสร็จแล้วหยุด', 'ผู้บงการติดตั้งเองได้ทุกอย่าง ไม่เว้นแม้แต่อันเดียว']) if (!t.includes(w)) o.push('CLAUDE.md ขาดเรื่องที่ต้องเห็นเสมอ: ' + w);
   for (const q of F.rule) if (q.n >= FROM) { const m = /ตัวล็อก([^]*)$/.exec(q.t), fl = m ? m[1].match(/(?:tools|server|src|docs)\/[\w./-]+\.(?:js|tsv|json|lock)/g) || [] : []; if (!fl.length || fl.some(f => !fs.existsSync(path.join(R, f)))) o.push('กฎเหล็กข้อ ' + q.n + ' ยังไม่มีตัวล็อกที่มีอยู่จริง (กฎเหล็กข้อ 53)'); }
   return o;
 }

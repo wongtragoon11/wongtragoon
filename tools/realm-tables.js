@@ -16,7 +16,7 @@ async function build() {
   const W = 'src/game/world-system.js', w = fs.readFileSync(path.join(R, W), 'utf8'), mx = o => Math.max(...o.med, ...o.gath), hm = lit(W, 'MEDB', {}, '{med:[0,.5'), sh = lit(W, 'MEDB', {}, '{med:[0,0'), pw = 13, r3 = v => Math.round(v * 1e4) / 1e4;
   if (mx(sh) !== mx(T.SHG)) throw new Error('โบนัสห้องบนเรือในเกมไม่ตรงกับในโค้ด'); delete T.SHG;
   // ตัวคูณสูงสุดของสมาธิแต่ละที่ (medReg183) รหัสต้องครบทุกที่ที่ลงทะเบียนในเกม
-  T.MED = { z: r3(1 + T.ZB), hall: 1, ps: 1, eye: 1.2, shg: mx(sh), ship: mx(sh), hg: mx(hm) * .5, pw, soak: r3(pw * .25), hwg: mx(hm) * .5, home: mx(hm), vein: r3(2 * T.ZB) }; delete T.ZB;
+  T.MED = { z: r3(1 + T.ZB), hall: 1, ps: 1, eye: 1.2, mkq: .5 /* ที่นั่งสมาธิที่สร้างเพิ่ม TOP ของ src/game/maker-yield.js */, shg: mx(sh), ship: mx(sh), hg: mx(hm) * .5, pw, soak: r3(pw * .25), hwg: mx(hm) * .5, home: mx(hm), vein: r3(2 * T.ZB) }; delete T.ZB;
   const reg = uniq([].concat(...fs.readdirSync(path.join(R, 'src/game')).filter(f => f.endsWith('.js')).map(f => [...fs.readFileSync(path.join(R, 'src/game', f), 'utf8').matchAll(/[^\w.]medReg183\('(\w+)'/g)].map(m => m[1])))), miss = reg.filter(k => !(k in T.MED)); if (miss.length) throw new Error('ที่นั่งสมาธิใหม่ยังไม่มีตัวคูณสูงสุดในตาราง ' + miss.join(' '));
   T.STN = Object.assign({ gold: 4 }, Object.fromEntries(lit('src/game/ui-manager.js', 'STN23').map(a => [a[2], a[4]]))); T.FISH = Object.fromEntries(lit(W, 'FISH').map(f => [f.id, f.sell])); T.SPAR = lit('src/game/sect-npc-system.js', 'SPAR_MAX');
   T.MS7 = Object.fromEntries(lit(W, 'MS7').map(a => [a.id, a.k])); T.ENC = uniq([...w.matchAll(/gXp\((\.\d+)\)/g)].map(m => Math.round(+m[1] * 1000))); T.ACH = uniq(lit(W, 'ACH').map(a => a.r && a.r.x).filter(Boolean).map(x => Math.round(x * 1000)));

@@ -2850,9 +2850,22 @@ r_mwcpki_1	d7414d9be59f0c7d9048978426b683d8	เดิม	other		5.74	-11.6	-17.5
 r_mwcpks_1	fd8887da23b64a83953bc61ae553c4b7	เดิม	other		2.40	-12.0	-14.1	5277			297	aa679bb960
 r_mwcrate_1	c5ca5aa3baa0636f9d65380027b780ed	เดิม	other		1.88	-18.6	-18.6	10464			297	b34d99f810
 r_mwcrate_2	fdcf02a0cd816e09ec91a6aacdcd4abf	เดิม	other		1.93	-22.1	-22.1	10714			297	3490986afd
+r_mwcrec_1	99c334e96be1cacb03568d44c1130625	ผ่าน	item	ปิดฝาท้ายรถเก๋งเล็ก	0.63	-10.3	-10.7	6530	Slam / Thump, thud / Sound effect / Hammer / Door	Slam|Thump, thud|Door	370	c4fd3dae6c
+r_mwcreo_1	256484b30630477c2b0bf3742ae85ef4	ผ่าน	item	เปิดฝาท้ายรถเก๋งเล็ก	0.58	-9.0	-10.5	6808	Printer / Drawer open or close / Typewriter / Tick / Power windows, electric windows	Drawer open or close|Door|Power windows, electric windows	370	1b98d7e150
 r_mwcrick_1	48689302981b999f498a4ad29592f2ef	เดิม	other		7.64	-12.9	-13.1	7871			297	a9ecd37679
+r_mwcrlc_1	3ee311a9c34e6eb6bf298bc95445cd01	ผ่าน	item	ปิดฝาท้ายรถหรู	0.76	-11.0	-12.5	10151	Slam / Burst, pop / Thump, thud / Artillery fire / Explosion	Slam|Thump, thud	370	1071b180bf
+r_mwcrlo_1	d27171dfed53ae9a5022fa2d3e7eceb8	ผ่าน	item	เปิดฝาท้ายรถหรู	2.88	-10.8	-11.8	14595	Printer / Power windows, electric windows / Drawer open or close / Sliding door / Door	Power windows, electric windows|Drawer open or close|Sliding door|Door	370	c82bfe0636
+r_mwcrmc_1	17d7a318326253ed25c53df1b4e6e817	ผ่าน	item	ปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง	0.29	-7.3	-11.7	9178	Slam / Door / Thunk / Thump, thud / Whack, thwack	Slam|Door|Thunk	370	6a7089d9a6
+r_mwcrmo_1	0a239a0852dca4c3eb4eb00e8b0e0fda	ผ่าน	item	เปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง	0.45	-10.2	-10.5	5474	Printer / Tick / Car / Clickety-clack / Tick-tock	Car|Door|Clickety-clack|Vehicle	370	8c48cf95a6
+r_mwcrpc_1	71d034e741b0fc19547bdb0d0b7df37f	ผ่าน	item	ปิดฝาท้ายกระบะ	0.95	-9.2	-10.7	4570	Slam / Thump, thud / Door / Hammer / Bang	Slam|Thump, thud|Door	370	67039f8191
+r_mwcrpo_1	16b62a8a4e7ab56dc265075f80051fbc	ผ่าน	item	ปล่อยฝาท้ายกระบะลง	0.82	-10.3	-11.5	7637	Sliding door / Drawer open or close / Printer / Slam / Door	Sliding door|Slam|Door	370	b531b9ef47
+r_mwcrsc_1	d6218c3cdbcc652ea392003419432fb7	ผ่าน	item	ปิดฝาท้ายรถสปอร์ต	0.28	-7.1	-11.3	4749	Slam / Thunk / Thump, thud / Whack, thwack / Car	Slam|Thunk|Thump, thud	370	0837986171
+r_mwcrso_1	aa211c8c4058d88dee2bc9ea69785dcc	ผ่าน	item	ปลดสลักฝาท้ายรถสปอร์ต	0.30	-9.1	-11.8	8504	Whack, thwack / Slam / Tap / Thump, thud / Car	Whack, thwack|Slam|Thump, thud	370	03a0aa49b7
 r_mwcrtc_1	8ed09e622654659b518a9738d88d8cf5	เดิม	other		2.49	-13.9	-17.0	6621			297	a8d5b8bcbf
 r_mwcrto_1	a66a9ea6e97d890f2121de8ccf27991d	เดิม	other		2.39	-10.3	-13.1	2894			297	aa998283a2
+r_mwcruc_1	0d1235a46d03523cb53bcea29cd6490e	ผ่าน	item	ปิดประตูท้ายรถอเนกประสงค์	0.44	-9.5	-12.1	2999	Slam / Thump, thud / Door / Thunk / Knock	Slam|Thump, thud|Door	370	9e09bcbf4d
+r_mwcruo_1	49a42b350c160410ca864d080e469c4c	ผ่าน	item	เปิดประตูท้ายรถอเนกประสงค์	1.16	-8.6	-11.5	4958	Drawer open or close / Power windows, electric windows / Printer / Slam / Sliding door	Drawer open or close|Power windows, electric windows|Sliding door	370	7069c19186
+r_mwcrvc_1	424a9fbaa0069cee3bcb605c36fef7e7	ผ่าน	item	ปิดประตูท้ายรถตู้	1.41	-7.5	-12.1	8046	Slam / Door / Microwave oven / Cupboard open or close / Drawer open or close	Slam|Door	370	ad3519b2cb
 r_mwcsue_1	80b1831c3957090afe84402c68b8224b	เดิม	other		6.04	-7.6	-29.0	259			297	9600646ba0
 r_mwcsus_1	70b0040da59abd8afd615e60b1c1a51d	เดิม	other		1.09	-6.0	-15.7	1207			297	f5e1e7b155
 r_mwcsvc_1	027d42b5647ec773eca7178c23f8a461	เดิม	other		1.62	-11.9	-15.0	2950			297	b06cb29924

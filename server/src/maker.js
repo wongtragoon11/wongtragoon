@@ -7,7 +7,7 @@
 // รอบ 353: สถานที่เป็นกรอบ (w กว้าง h ยาว ก้าว จุดที่วางคือกลางกรอบ) ไม่ทับกันและไม่ล้นแผนที่  sf พื้น  a แผนที่ที่ยืมเสียงบรรยากาศ  คนเดินไปมาในระยะ R และทักด้วย hi  รหัสทุกตัวต้องอยู่ในตาราง server/rules/maker-tables.json ซึ่งสร้างจากเกมจริงด้วย tools/maker-tables.js
 // ทางของผู้ช่วย (help): งาน GitHub วางไฟล์ inbox/maker.json ได้ฉบับร่างอย่างเดียว เผยแพร่ ลบ หรือแก้ของที่เคยเผยแพร่ไม่ได้ ผ่านตัวตรวจ put ตัวเดียวกับเมนู
 const fs = require('fs'), path = require('path'), TB = require('../rules/maker-tables.json');
-const MAX = { all: 400, z: 20, hist: 30, shop: 30, line: 5, side: 200, walk: 20, help: 20 }, X0 = 2000, Y0 = 70000, STEP = 1200; // แผนที่ใหม่อยู่ช่องละ 1200 จาก y 70000 ซึ่งพ้นแผนที่เดิมทุกแห่ง (ไกลสุด 64019) และไม่เกิน 100000 ที่เกมส่งตำแหน่งให้กันได้
+const MOVE = ['n', 's', 'c', 'p'] /* ชนิดที่ผู้ช่วยย้ายที่ได้ (รอบ 371): คน แผงขายของ ชุดประกอบ สถานที่ ชนิดอื่นย้ายแล้วมีคนอยู่ข้างในหรือมีถนนต่ออยู่ ผู้บงการย้ายเองในเมนู */, MAX = { all: 400, z: 20, hist: 30, shop: 30, line: 5, side: 200, walk: 20, help: 20 }, X0 = 2000, Y0 = 70000, STEP = 1200; // แผนที่ใหม่อยู่ช่องละ 1200 จาก y 70000 ซึ่งพ้นแผนที่เดิมทุกแห่ง (ไกลสุด 64019) และไม่เกิน 100000 ที่เกมส่งตำแหน่งให้กันได้
 const LIM = { rd: [1, 20], wr: [4, 40] }, ZID = /^[a-z][a-z0-9_]{0,23}$/i, IID = /^[a-z][a-z0-9_]{1,39}$/i, SIZE = [400, 500, 700, 1000];
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 const text = (v, a, b) => { if (typeof v !== 'string') return null; const s = v.replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u2028-\u202e\u2063\ufeff]/g, ' ').replace(/\s+/g, ' ').trim(); return s.length >= a && s.length <= b && !/undefined|NaN|\[object|\bnull\b|นิยาย/.test(s) ? s : null; };
@@ -31,12 +31,13 @@ const KIND = {
 const BD = require('./maker-build'); Object.assign(KIND, BD.kinds(spot, MAX)); // ร้านและอาคารสำเร็จรูป b h (รอบ 354)
 const PT = require('./maker-parts'); Object.assign(KIND, PT.kinds(spot, text)); // ชุดประกอบ c (รอบ 355)
 const RO = require('./maker-road'); Object.assign(KIND, RO.kinds(spot, look, TB.am)); // แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน m r l (รอบ 356)
+const YI = require('./maker-yield'); Object.assign(KIND, YI.kinds(spot)); // ที่นั่งสมาธิ q และจุดเก็บสมุนไพร e (รอบ 373)
 const GL = d => (d.k === 'c' ? PT.goods(d) : SL(d) ? d.L : []); // ของขายของชิ้นนั้น
 const SL = d => d.k === 's' || d.k === 'h', ROOM = d => d.k === 'z' || d.k === 'h' || d.k === 'm', RZ = /^mk[zhm]/;
 
 class Maker {
   constructor(srv, o) {
-    this.srv = srv; this.o = Object.assign({ owner: '', log: () => { } }, o); this.err = 0; this.lastE = ''; this.cnt = { put: 0, no: 0, deny: 0, list: 0, help: 0 }; this.tk = new Map(); this.load();
+    this.srv = srv; this.o = Object.assign({ owner: '', log: () => { } }, o); this.err = 0; this.lastE = ''; this.cnt = { put: 0, no: 0, deny: 0, list: 0, help: 0, see: 0, move: 0 }; this.tk = new Map(); this.load();
   }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('เครื่องมือสร้างของผิดพลาด', this.lastE); }
   leaf(...p) { return this.srv.store.leaf(['mk', ...p]); }
@@ -61,7 +62,7 @@ class Maker {
   inside(id) { let n = 0; for (const d of this.D.values()) if (d.id !== id && (d.z === id || (d.b && d.b.z === id))) n++; return n; }
   used(id) { let n = 0; for (const d of this.D.values()) if (GL(d).includes(id)) n++; return n; }
   clash(d) { // ที่ซ้อนกันระหว่างของที่สร้างเอง ของเดิมของเกมเครื่องผู้บงการตรวจก่อนส่ง
-    const P = x => (x.k === 'i' || x.k === 'p' || x.k === 'c' || x.k === 'r' || x.k === 'l' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return PT.clash(d, this.D) || BD.clash(d, this.D) || RO.clash(d, this.D, PT.solids);
+    const P = x => (x.k === 'i' || x.k === 'p' || x.k === 'c' || x.k === 'r' || x.k === 'l' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return PT.clash(d, this.D) || BD.clash(d, this.D) || RO.clash(d, this.D, PT.solids) || YI.clash(d, this.D);
   }
   save(id, d, why) { // เขียนของหนึ่งชิ้น (null = ลบ) พร้อมประวัติ ในครั้งเดียว แล้วบอกทุกเครื่อง
     const was = this.D.get(id) || null, pub = !!((was && was.on) || (d && d.on)); if (d) this.D.set(id, d); else this.D.delete(id); if (pub) this.v++;
@@ -83,7 +84,7 @@ class Maker {
   del(m) { const d = this.D.get(m.id); if (!d) return { w: 'gone' }; if (d.k === 'i' && d.pb) return { w: 'held' }; if (d.k === 'i' && this.used(d.id)) return { w: 'used' }; if (ROOM(d) && this.inside(d.id)) return { w: 'inside' }; if (d.k === 'r' && RO.joins(d.id, this.D).length) return { w: 'joined' }; this.save(d.id, null); return { ok: 1 }; }
   undo() {
     const h = this.H[this.H.length - 1]; if (!h) return { w: 'none' }; const cur = this.D.get(h.i) || null; let p = this.grow(h.p); if (!p && !cur) { this.H.pop(); return this.undo(); }
-    if (!p && ROOM(cur) && this.inside(h.i)) return { w: 'inside' }; if (cur && cur.k === 'r' && RO.joins(h.i, this.D).length) return { w: 'joined' }; if (p && p.k === 'l' && [p.a, p.b].some(s => !this.D.has(s[0]))) return { w: 'zone' }; if (!p && cur.k === 'i' && this.used(h.i)) return { w: 'used' }; if (cur && cur.pb && cur.k === 'i') p = Object.assign({}, p || cur, { pb: 1, p: cur.p }, p ? {} : { on: 0 }); if (p && p.z && RZ.test(p.z) && !this.D.has(p.z)) return { w: 'zone' }; if (p && this.clash(p)) return { w: 'over' };
+    if (!p && ROOM(cur) && this.inside(h.i)) return { w: 'inside' }; if (cur && cur.k === 'r' && RO.joins(h.i, this.D).length) return { w: 'joined' }; if (p && p.k === 'l' && [p.a, p.b].some(s => !this.D.has(s[0]))) return { w: 'zone' }; if (!p && cur.k === 'i' && this.used(h.i)) return { w: 'used' }; if (cur && cur.pb && cur.k === 'i') p = Object.assign({}, p || cur, { pb: 1, p: cur.p }, p ? {} : { on: 0 }); if (p && p.z && RZ.test(p.z) && !this.D.has(p.z)) return { w: 'zone' }; const c9 = p ? this.clash(p) : ''; if (c9) return { w: c9 === 'gfull' ? c9 : 'over' };
     this.H.pop(); this.save(h.i, p, 'undo'); return { ok: 1, n: (p || cur).n, gone: p ? 0 : 1 };
   }
   op(c, m) {
@@ -94,12 +95,18 @@ class Maker {
   // ผู้ช่วยส่งของแทนเจ้าของ: ได้ฉบับร่างเท่านั้น  near = วางเทียบกับของที่สร้างไว้ชิ้นนั้น (ชื่อหรือรหัส) ห่างไป dx dy ก้าว  id = แก้ฉบับร่างที่ยังไม่เคยเผยแพร่  คืนผลทีละชิ้นตามลำดับ
   help(L) {
     if (!Array.isArray(L) || !L.length || L.length > MAX.help) return [{ w: 'bad' }];
-    const out = L.map(q => { let r; try { r = this.help1(q); } catch (e) { this.oops(e); r = { w: 'err' }; } if (r.w) this.cnt.no++; else this.cnt.help++; return r.w ? { w: r.w } : { ok: 1, id: r.d.id }; }); const s = JSON.stringify({ x: 'mk', v: this.v }); for (const c of this.srv.S.conns) if (c.mk && !c.cut && c.auth && this.o.owner && c.auth.uid === this.o.owner) c.push(s, true); return out; // เครื่องของเจ้าของขอรายการใหม่เอง คนอื่นไม่ได้รับอะไร
+    const out = L.map(q => { let r; try { r = this.help1(q); } catch (e) { this.oops(e); r = { w: 'err' }; } if (r.w) this.cnt.no++; else if (r.see) this.cnt.see++; else if (r.mv) this.cnt.move++; else this.cnt.help++; return r.w ? { w: r.w } : r.see ? { ok: 1, see: r.see } : r.mv ? { ok: 1, id: r.d.id, mv: [r.d.z, r.d.x, r.d.y] } : { ok: 1, id: r.d.id }; }); const s = JSON.stringify({ x: 'mk', v: this.v }); for (const c of this.srv.S.conns) if (c.mk && !c.cut && c.auth && this.o.owner && c.auth.uid === this.o.owner) c.push(s, true); return out; // เครื่องของเจ้าของขอรายการใหม่เอง คนอื่นไม่ได้รับอะไร
   }
   help1(q) {
-    if (!q || typeof q !== 'object') return { w: 'bad' }; const d = Object.assign({}, q), old = d.id === undefined ? null : this.D.get(d.id); if (d.id !== undefined && !old) return { w: 'gone' }; if (old && (old.on || old.pb)) return { w: 'pub' };
+    if (!q || typeof q !== 'object') return { w: 'bad' };
+    // รอบ 371 (ผู้บงการสั่ง 1 ม.ค. 2570 03:50 "ทำเลยแล้วฉันอยากให้คุณย้ายให้ถูกต้องให้ได้ด้วย"): see = อ่านรายการอย่างเดียว ได้แค่รหัส ชนิด ชื่อ ที่วาง และเผยแพร่หรือยัง ไม่มีเนื้อหา  move = ย้ายที่ของชิ้นที่มีอยู่ เปลี่ยนได้แค่ z x y ผ่านตัวตรวจเดียวกับที่ผู้บงการย้ายเอง ย้อนกลับได้จากเมนู
+    if (q.see === 1) return { see: [...this.D.values()].filter(d => d.k !== 'i' && (q.z === undefined || d.z === q.z)).slice(0, MAX.all).map(d => [d.id, d.k, d.n, d.z || '', d.x | 0, d.y | 0, d.on ? 1 : 0]) };
+    if (q.move === 1) { const o = this.D.get(q.id); if (!o) return { w: 'gone' }; if (!MOVE.includes(o.k)) return { w: 'kind' }; let z = o.z, x = q.x, y = q.y; if (q.near !== undefined) { const n = this.D.get(q.near) || [...this.D.values()].find(v => v.n === q.near && v.k !== 'i'); if (!n || n.k === 'i' || !int(q.dx || 0, -500, 500) || !int(q.dy || 0, -500, 500)) return { w: 'near9' }; z = n.z; x = n.x + (q.dx || 0); y = n.y + (q.dy || 0); } else if (q.z !== undefined) z = q.z;
+      if (!int(x, 0, 1e7) || !int(y, 0, 1e7) || typeof z !== 'string') return { w: 'at' }; const Q = this.zone(z), Q0 = this.zone(o.z); if (!Q || this.zat(x, y) !== z) return { w: 'out' }; if (!Q0 || Q[4] !== Q0[4]) return { w: 'world' }; if (z === o.z && x === o.x && y === o.y) return { mv: 1, d: o };
+      const r = this.put({ id: o.id, d: Object.assign({}, o, { z, x, y }) }, o.by ? 1 : 0); return r.w ? r : { mv: 1, d: r.d }; }
+    const d = Object.assign({}, q), old = d.id === undefined ? null : this.D.get(d.id); if (d.id !== undefined && !old) return { w: 'gone' }; if (old && (old.on || old.pb)) return { w: 'pub' };
     if (d.near !== undefined) { const n = this.D.get(d.near) || [...this.D.values()].find(x => x.n === d.near && x.k !== 'i'); if (!n || n.k === 'i' || !int(d.dx || 0, -500, 500) || !int(d.dy || 0, -500, 500)) return { w: 'near9' }; d.z = n.z; d.x = n.x + (d.dx || 0); d.y = n.y + (d.dy || 0); }
-    const e = old ? Object.assign({}, old, d) : d, k = old ? old.k : d.k; if (k !== 'i') { const A = [e].concat(k === 'g' ? [e.b || {}] : []), Q = A.map(a => this.zone(a.z)); if (Q.some((z, i) => !z || this.zat(A[i].x, A[i].y) !== A[i].z)) return { w: 'out' }; if ((k === 'g' && Q[0][4] !== Q[1][4]) || ((k === 'z' || k === 'h') && Q[0][4] !== 'x') || (k === 'b' && Q[0][4] !== 'm') || (k === 's' && (Q[0][4] === 'r' || (Q[0][4] === 'm') !== (e.w === 1)))) return { w: 'world' }; }
+    const e = old ? Object.assign({}, old, d) : d, k = old ? old.k : d.k; if (k !== 'i') { const A = [e].concat(k === 'g' ? [e.b || {}] : []), Q = A.map(a => this.zone(a.z)); if (Q.some((z, i) => !z || this.zat(A[i].x, A[i].y) !== A[i].z)) return { w: 'out' }; if ((k === 'g' && Q[0][4] !== Q[1][4]) || ('zhqe'.includes(k) && Q[0][4] !== 'x') || (k === 'b' && Q[0][4] !== 'm') || (k === 's' && (Q[0][4] === 'r' || (Q[0][4] === 'm') !== (e.w === 1)))) return { w: 'world' }; }
     return this.put({ id: d.id, d: e }, 1);
   }
   // ช่องรับไฟล์ของผู้ช่วย แบบเดียวกับช่องประกาศ (inbox.js): อ่านแล้วลบก่อนทำ ไฟล์เก่าเกิน 2 นาทีทิ้ง ผลอยู่ที่ maker.out ไม่มีเนื้อหาของชิ้นใด

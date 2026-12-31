@@ -32,7 +32,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
  const tod=()=>{const p=gp();if(!p)return 'day';const h=p.h;return (h>=11&&h<13)||(h>=17&&h<20)?'peak':(h>=6&&h<22)?'day':'night'};
  const dayNo=()=>{try{const GD=GDS();if(GD&&GD.dayNo)return GD.dayNo()}catch(e){}return Math.floor((Date.now()+25200000)/86400000)};
- const ptOf=t=>{try{const W0=Wd();return W0?W0.PT.find(p=>p.npc===t)||null:null}catch(e){return null}};
+ const ptOf=t=>{try{const W0=Wd();return W0?W0.jpt(t):null}catch(e){return null}};/* รอบ 373: ของสาขาที่ยืนอยู่ก่อน */
+ /* รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07): งานที่ทำในร้านทั้งหมด ทำได้ทุกสาขา งานอื่นยังอยู่ในย่านรื่นรมย์ / here9 = ที่ยืนอยู่ทำงานที่ค้างต่อได้ */
+ const inBr=j=>!!j&&j.bd==='store'&&(j.area==='store'||j.eng==='post'),here9=()=>MW.in1||(MW.inMw&&!!C.k&&inBr(JM[C.k])),storeN=()=>{try{const S9=SH();return S9&&S9.inStore()?'ป้ายรับสมัครงานใน'+Wd().bn(S.x,S.y).s:BDN.store}catch(e){return BDN.store}};
  const nmG=id=>{try{const GD=GDS();return GD&&GD.CAT[id]?GD.CAT[id].n:String(id)}catch(e){return String(id)}};
  const unG=id=>{try{const GD=GDS();return GD&&GD.CAT[id]?GD.CAT[id].u:'ชิ้น'}catch(e){return 'ชิ้น'}};
  /* ---------- ตารางอาชีพ ----------
@@ -131,12 +133,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 344 (B344-01): NP = จุดที่กด Enter ได้ของหมู่บ้านนี้ ไล่จุดทั้งโลก (ราว 4,200 จุด) ครั้งเดียวต่อการเรียก cands เดิมไล่ใหม่ทุกช่องที่ถาม หน้าเกมค้าง 0.14 วินาทีบนเครื่องเร็ว เกิน 1 วินาทีบนเครื่องของผู้เล่น */
  const okSpot=(W0,l,t,NP)=>{if(!(l>=0&&t>=0&&l<W0.N&&t<W0.N)||!W0.WK[W0.tileL(l,t)])return false;const x=W0.X0+l,y=W0.Y0+t;return !NP.some(w=>Math.hypot(w.x-x,w.y-y)<GAP)};
  const CHKP=W0=>{const o=[];W0.SOI.forEach((s,i)=>{o.push([288,s+9,'ปากซอยรื่นรมย์ '+(i+1)],[150,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันตก'],[450,s+9,'กลางซอยรื่นรมย์ '+(i+1)+' ฝั่งตะวันออก'])});o.push([470,95,'ลานหน้าคอนโด']);return o};
- const cands=j=>{const o=[];try{const W0=Wd();if(!W0)return o;const NP=W.filter(w=>w&&w.npc&&w.z===W0.ZID),P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
+ const cands=(j,og)=>{const o=[];try{const W0=Wd();if(!W0)return o;const NP=W.filter(w=>w&&w.npc&&w.z===W0.ZID),P=(l,t,n,x)=>o.push(Object.assign({x:W0.X0+l,y:W0.Y0+t,lab:n},x||{}));
    if(j.src==='gate'){const H=HS();if(!H||!H.H)return o;H.H.list.forEach(h=>{const gx=h.gate[0],gy=h.gate[1]+(h.side==='เหนือ'?1:-1);if(okSpot(W0,gx,gy,NP))P(gx,gy,H.label(h.k)+' ซอยรื่นรมย์ '+h.soi+' ฝั่ง'+h.side)})}
    else if(j.src==='chk')CHKP(W0).forEach(c=>{if(okSpot(W0,c[0],c[1],NP))P(c[0],c[1],c[2])});
    else if(j.src==='tree')W0.TREES.forEach((p,i)=>{const q=[[p[0]-1,p[1]],[p[0]+2,p[1]],[p[0],p[1]-1],[p[0],p[1]+2],[p[0]-1,p[1]+1],[p[0]+2,p[1]+1],[p[0]+1,p[1]-1],[p[0]+1,p[1]+2]].find(a=>W0.inR(a[0],a[1],W0.PARK.in)&&okSpot(W0,a[0],a[1],NP));if(q)P(q[0],q[1],'ต้นไม้ใหญ่ต้นที่ '+(i+1))});
    else if(j.src==='leaf')W0.PATHS.forEach(a=>{const hz=(a[2]-a[0])>=(a[3]-a[1]),m=hz?Math.floor((a[1]+a[3])/2):Math.floor((a[0]+a[2])/2);for(let v=(hz?a[0]:a[1])+7;v<=(hz?a[2]:a[3])-3;v+=14){const l=hz?v:m,t=hz?m:v;if(W0.tileL(l,t)===W0.T.PATH&&W0.inR(l,t,W0.PARK.in)&&okSpot(W0,l,t,NP))P(l,t,'')}});
-   else if(j.src==='sec')(j.sec||[]).forEach(ty=>{const p=ptOf(ty);if(p)o.push({x:p.x,y:p.y,lab:lab(p.n),ty,w:p})});
+   else if(j.src==='sec')(j.sec||[]).forEach(ty=>{const S9=SH(),p=og?W0.PT.find(q=>q.npc===ty):S9&&S9.inStore()?W0.jpt(ty,1):ptOf(ty);if(p)o.push({x:p.x,y:p.y,lab:lab(p.n),ty,w:p})});/* รอบ 373: เฉพาะในร้านหลังที่ยืนอยู่ มุมที่ปิดไม่นับ */
   }catch(e){bad('หาจุดงาน',e)}return o};
  /* เลือกจุดของรอบ: สุ่มจุดตั้งต้น แล้วเอาจุดที่ใกล้จุดตั้งต้นที่สุดจนครบ (สายงานอยู่ในละแวกเดียวกัน ไม่ต้องเดินข้ามหมู่บ้านทุกจุด) จุดในรอบห่างกันอย่างน้อย gap ก้าว / rand = สุ่มทั้งรายการ */
  const pick=(L,cnt,gap,rand)=>{if(!Array.isArray(L)||L.length<cnt)return null;if(rand)return shuf(L).slice(0,cnt);const s=L[Math.floor(Math.random()*L.length)],d=a=>Math.abs(a.x-s.x)+Math.abs(a.y-s.y),R=L.slice().sort((a,b)=>d(a)-d(b)),o=[];
@@ -164,13 +166,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(j.kind==='vend'&&!Object.keys(vstock()).length)return 'ไม่มีเครื่องดื่มเย็นในกระเป๋า ซื้อที่ร้านสะดวกซื้อก่อน';
    if(j.area==='store'){const S9=SH();if(!S9||!S9.inStore())return 'รับได้ที่'+BDS.store}
    if(j.area==='park'){const J9=JB();if(!J9||!J9.inPark())return 'รับได้ที่'+BDS.park}}catch(e){bad('ตรวจเงื่อนไขก่อนรับงาน',e)}return ''};
- const canStart=j=>{if(!MW.inMw)return 'x';if(!MW.in1)return 'ทำได้เฉพาะในย่านรื่นรมย์';/* รอบ 238 */if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'ออกจากคอนโดก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
+ const canStart=j=>{if(!MW.inMw)return 'x';if(!MW.in1&&!inBr(j))return 'ทำได้เฉพาะในย่านรื่นรมย์';/* รอบ 238 373 */if(C.k||other())return BUSY;try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB())return 'ออกจากคอนโดก่อน'}catch(e){}const J9=JB(),why=J9&&J9.canWork?J9.canWork():'';return why||pre(j)};
  const clear=()=>{unplace();C.r=null;C.s=null;C.k=''};
  const closeOrd=()=>{try{if(mode==='menu'&&mn&&(mn.mw==='crord'||mn.mw==='crquiz')){mode='play';mn=null}}catch(e){}};
  const stopAll=()=>{closeOrd();clear()};
  /* ---------- ตัวขับ 1: งานเดินสาย ---------- */
  const start=id=>{try{const j=JM[id];if(!j||j.eng!=='route')return false;const why=canStart(j);if(why){if(why!=='x')MW.tell(why);return false}
-   const L=mkStops(j);if(!L){MW.tell('ตอนนี้ยังจัดสายงานไม่ได้ รอสักครู่แล้วลองใหม่');return false}
+   const L=mkStops(j);if(!L){MW.tell(j.area==='store'?'ร้านนี้เปิดตู้กับชั้นไม่พอสำหรับงานนี้':'ตอนนี้ยังจัดสายงานไม่ได้ รอสักครู่แล้วลองใหม่');return false}
    const now=Date.now();C.k=id;C.s=null;C.r={stops:L,i:0,w:null,t0:now,last:now,got:0,cnt:0,kg:0,bag:{},sell:0,qz:null};C.n++;place();seq(j.tq);act(j.ac);want();
    MW.tell(j.take+' '+j.cnt+' '+(j.coll?'หลัง':j.u+' '+j.u+'ละ '+j.pay+' บาท')+' '+nextTxt()+MW.hint('crgo','กด G เลือก เดินอัตโนมัติ','แตะปุ่ม เดินไป'));return true}catch(e){bad('รับงานเดินสาย',e);return false}};
  const finish=txt=>{const r=C.r,j=JM[C.k];if(!r||!j)return false;const b=bonus(j.id,r.got),tot=r.got+b;clear();C.fin++;
@@ -204,7 +206,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(j.area==='store'){const S9=SH();if(S9&&!S9.inStore())return routeEnd('ออกจากร้านแล้ว')}
   if(j.area==='park'){const J9=JB();if(J9&&J9.inPark&&!J9.inPark())return routeEnd('ออกจากสวนแล้ว')}};
  /* ---------- ตัวขับ 2: งานประจำจุด ---------- */
- const atPost=j=>{const p=ptOf(j.st);return !!p&&MW.in1&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
+ const atPost=j=>{const p=ptOf(j.st);return !!p&&(MW.in1||(MW.inMw&&inBr(j)))&&Math.hypot(S.x-p.x,S.y-p.y)<=NEAR};
  const sGap=j=>{const g=j.gap[tod()]||j.gap.day;return rnd(g[0],g[1])};
  const shift=id=>{try{const j=JM[id];if(!j||j.eng!=='post')return false;const why=canStart(j);if(why){if(why!=='x')MW.tell(why);return false}
    if(!atPost(j)){MW.tell('ต้องยืนที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน')+'ก่อน');return false}
@@ -220,7 +222,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   MW.tell((why?why+' ':'')+'เลิก'+j.n+' '+(j.kind==='vend'?'ขาย '+s.served+' ชิ้น กำไร '+(s.profit+b)+' บาท':s.served+' '+j.u+' ได้ '+(s.got+b)+' บาท')+(b?' รวมโบนัส '+b+' บาท':'')+lvUp(j.id,s.served))};
  const stTick=now=>{const s=C.s,j=JM[C.k];if(!s||!j)return;if(!atPost(j))return shiftEnd('ออกจากจุดทำงานแล้ว');if(now-s.last>SIDLE)return shiftEnd('ไม่ได้ให้บริการเกิน 5 นาที');
   const u=s.cust;if(!u){if(j.kind==='vend'&&!Object.keys(vstock()).length)return shiftEnd('เครื่องดื่มเย็นในกระเป๋าหมดแล้ว');
-   if(now>=s.next){const c=mkCust(j);if(!c){s.next=now+5000;return}c.due=now+SWAIT;s.cust=c;try{if(j.kind==='cafe'||j.kind==='hot'){const A9=AUS(),W0=Wd();if(A9&&W0)A9.fxAt('mwsdoor',W0.X0+350,W0.Y0+314,40,.55)}}catch(e){}MW.tell(c.t)}return}
+   if(now>=s.next){const c=mkCust(j);if(!c){s.next=now+5000;return}c.due=now+SWAIT;s.cust=c;try{if(j.kind==='cafe'||j.kind==='hot'){const A9=AUS(),W0=Wd();if(A9&&W0){const o9=W0.bp(S.x,S.y,'s',350,314);A9.fxAt('mwsdoor',o9[0],o9[1],40,.55)}}}catch(e){}MW.tell(c.t)}return}
   if(now>u.due){s.cust=null;s.miss++;s.next=now+sGap(j);closeOrd();if(s.miss>=SMISS)return shiftEnd(GONE[j.kind]+' '+MISS3[j.kind]);MW.tell(GONE[j.kind]+' พลาดได้อีก '+(SMISS-s.miss)+' ครั้ง')}};
  const vendSell=id=>{const s=C.s,j=JM.jvend,ST=STM(),S9=SH(),P=S9&&S9.PROD[id];if(!s||!s.cust||!ST||!ST.has()||!P||vcat(id)!==s.cust.cat){MW.tell('ขายไม่สำเร็จ เลือกใหม่');return false}const sp=vprice(id),gain=sp-P.p,now=Date.now();
   const ok=ST.tx(d=>{const op=d.op&&d.op[id]>0?1:0;if(!((d.bag[id]|0)-op>=1))return false;d.bag[id]--;if(d.bag[id]===0)delete d.bag[id];ST.why('mvend,'+id);d.cash=Math.min(1e12,d.cash+sp);d.earn=Math.min(1e12,d.earn+gain);if(!d.jx||typeof d.jx!=='object'||Array.isArray(d.jx))d.jx={};d.jx.jvend=Math.min(9999,(d.jx.jvend|0)+1)},true);
@@ -255,16 +257,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(x.a==='go')return go();if(x.a==='ord')return ordOpen();if(x.a==='end'){if(C.r)routeEnd('');else if(C.s)shiftEnd('')}}});return true}catch(e){bad('เมนูงาน',e);return false}};
  const choose=id=>{const j=JM[id];if(!j)return false;if(j.st){if(C.k===id)return jobMenu();return goTo(ptOf(j.st))}return start(id)};
  const jobLine=j=>j.n+' '+whatOf(j)+' ระดับ '+(lvOf(done(j.id))+1);
- const board=which=>{try{const L=JOBS.filter(j=>j.bd===which);if(!L.length||!BDN[which])return false;if(C.k)return jobMenu();
+ const board=which=>{try{const L=JOBS.filter(j=>j.bd===which&&(MW.in1||inBr(j)));if(!L.length||!BDN[which])return false;if(C.k)return jobMenu();
    const it=L.map(j=>({t:jobLine(j)+(j.st?' ที่'+lab((ptOf(j.st)||{}).n||'จุดทำงาน'):''),j:j.id}));it.push({t:'ที่มาของค่าจ้าง',a:'src'},{t:'ปิดเมนู',a:'x'});
-   menu(BDN[which],it,{mw:'crboard',bd:which,ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',()=>board(which));mode='play';mn=null;if(x.j)return choose(x.j);MW.tell('ปิดเมนู')}});return true}catch(e){bad('ป้ายรับสมัครงาน',e);return false}};
+   menu(which==='store'?storeN():BDN[which],it,{mw:'crboard',bd:which,ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',()=>board(which));mode='play';mn=null;if(x.j)return choose(x.j);MW.tell('ปิดเมนู')}});return true}catch(e){bad('ป้ายรับสมัครงาน',e);return false}};
  const listMenu=()=>{try{const it=JOBS.map(j=>({t:jobLine(j)+' ที่'+(j.st?lab((ptOf(j.st)||{}).n||'จุดทำงาน'):BDS[j.bd]),j:j.id}));it.push({t:'ที่มาของค่าจ้าง',a:'src'},{t:'ปิดเมนู',a:'x'});
    menu('อาชีพในย่านรื่นรมย์',it,{mw:'crlist',ent:x=>{if(!x)return;if(x.a==='src')return MW.read('ที่มาของค่าจ้าง',PAYSRC,'crread',listMenu);mode='play';mn=null;if(x.j){const j=JM[x.j];return goTo(ptOf(j.st||BDP[j.bd]))}MW.tell('ปิดเมนู')}});return true}catch(e){bad('รายการอาชีพ',e);return false}};
  /* ปุ่มตามสถานการณ์ในเมนูโทรศัพท์ (ระบบร่างคนธรรมดาเรียก) */
- const ctx=add=>{try{if(!MW.in1||!C.k)return;const j=JM[C.k];if(!j)return;
+ const ctx=add=>{try{if(!here9()||!C.k)return;const j=JM[C.k];if(!j)return;
    if(C.r){const t=tgt();if(t&&!walk&&Math.hypot(t.x-S.x,t.y-S.y)>NEAR)add('เดินไป'+tgtName(),()=>go(),'mwcrgo',1)}
    if(C.s&&C.s.cust)add('เลือกให้'+WHO[j.kind]+'ที่รออยู่',()=>ordOpen(),'mwcrord',1)}catch(e){bad('ปุ่มตามสถานการณ์',e)}};
- const sndNeed=()=>{try{return MW.in1&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
+ const sndNeed=()=>{try{return here9()&&C.k&&JM[C.k]?JM[C.k].snd.slice():[]}catch(e){return []}};
  /* ---------- จุดที่กด Enter ได้ ---------- */
  function villM(){board('vill')}
  function stopM(w){try{const r=C.r;if(!r||!r.w||w!==r.w){if(w&&w.npc==='mwcrx')wRm(w);MW.tell('ตรงนี้ไม่มีงานให้ทำแล้ว');return}stopDo()}catch(e){bad('จุดงาน',e)}}
@@ -315,7 +317,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     T(JOBS.every(j=>!!A9.PLA9[j.ac]),'รหัสเสียงให้คนรอบตัวของอาชีพยังไม่ลงทะเบียน')}
    if(W0){T(['mwcrv','mwcrb','mwcrh','mwcrg','mwcrk','mwcrt','mwjob','mwpark'].every(t=>!!ptOf(t)),'จุดรับสมัครหรือจุดทำงานของอาชีพไม่อยู่ในแผนที่');
     T(JOBS.filter(j=>j.st).every(j=>!!ptOf(j.st)),'จุดทำงานของงานประจำจุดไม่อยู่ในแผนที่');
-    JOBS.filter(j=>j.eng==='route').forEach(j=>{const n=cands(j).length;T(n>=j.cnt+(j.src==='sec'?0:2),j.n+' มีจุดให้เลือกไม่พอ มี '+n+' ต้องใช้ '+j.cnt)});
+    JOBS.filter(j=>j.eng==='route').forEach(j=>{const n=cands(j,1).length;T(n>=j.cnt+(j.src==='sec'?0:2),j.n+' มีจุดให้เลือกไม่พอ มี '+n+' ต้องใช้ '+j.cnt)});
     T(JOBS.filter(j=>j.src==='sec').every(j=>j.sec.every(t=>!!ptOf(t))&&j.area==='store'),'จุดงานในร้านไม่ครบ')}
    T(LV.length===4&&LVN.length===4&&LVB.length===4&&LV[0]===0&&LV.every((v,i)=>i===0||v>LV[i-1])&&lvOf(0)===0&&lvOf(19)===0&&lvOf(20)===1&&lvOf(59)===1&&lvOf(60)===2&&lvOf(150)===3&&lvOf(9999)===3,'ตารางระดับความชำนาญผิด');
    T(MAT.length===6&&MAT.every((m,i)=>m.lo>0&&m.hi>=m.lo&&m.w[0]>=1&&m.w[1]>=m.w[0]&&m.w[1]<=SACK&&[0,1,7,20450,20451,99999].every(d=>{const p=prc(i,d);return Number.isInteger(p)&&p>=m.lo&&p<=m.hi})),'ราคารับซื้อของเก่าออกนอกช่วงราคาจริง');
@@ -333,18 +335,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ok1=()=>{const j=JM[C.k];if(!C.k)return !C.r&&!C.s;if(!j||other())return false;return j.eng==='route'?(!!C.r&&!C.s&&Array.isArray(C.r.stops)&&C.r.i>=0&&(C.r.i<C.r.stops.length||C.r.sell===1)):(!!C.s&&!C.r)};
  const ptsOk=()=>{const L=W.filter(w=>w&&w.npc==='mwcrx');const r=C.r;if(!r||!r.w)return L.length===0;const W0=Wd();return L.length===1&&L[0]===r.w&&!!W0&&!!W0.WK[W0.tileAt(r.w.x,r.w.y)]};
  MW.reg('career',{C,JOBS,JM,BDN,BDP,LV,LVN,LVB,MAT,VEH,VCAT,VOLD,GDEC,HOWR,HOWS,HOWC,PAYSRC,H18,NB18,TT18,G18,IDLE,SWAIT,SMISS,SIDLE,SACK,NEAR,
-  on:()=>!!C.k,done,lvOf,lvTxt,pay,bonus,prc,bt,kgT,priceL,adTxt,sackVal,sackTxt,vcat,vprice,vstock,whatOf,cands,pick,order,mkStops,take:start,stopDo,hit,quizOpen,quizAns,recySell,routeEnd,shift,shiftEnd,mkCust,serve,ordOpen,vendSell,
+  inBr,here9,on:()=>!!C.k,done,lvOf,lvTxt,pay,bonus,prc,bt,kgT,priceL,adTxt,sackVal,sackTxt,vcat,vprice,vstock,whatOf,cands,pick,order,mkStops,take:start,stopDo,hit,quizOpen,quizAns,recySell,routeEnd,shift,shiftEnd,mkCust,serve,ordOpen,vendSell,
   menu:jobMenu,jobMenu,board,listMenu,choose,go,goTo,tgt,nextTxt,statTxt,ctx,sndNeed,stopAll,clear,place,unplace,selfT,ALLT,ok1,ptsOk,HND,DO,put,nPut18,newsOk18,gOpen18,gPut18,
   init:()=>{put();gPut18()},
   start:()=>{gPut18();setTimeout(()=>{gPut18()},4000)},
-  tick:now=>{if(!MW.in1){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
+  tick:now=>{if(!here9()){if(C.k)stopAll()}else{try{if(C.r)routeTick(now);else if(C.s)stTick(now)}catch(e){bad('ลูปอาชีพ',e)}}
    if(now-C.tT>=2000){C.tT=now;gPut18();if(!C.nw&&MW.started){nPut18();C.nw=newsOk18()?1:0}}},
   leave:()=>{stopAll()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน อาชีพ: '+w))}catch(e){is.push('โลกปัจจุบัน อาชีพ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'career'},o||{}));
  R('cr_npc','บอร์ดงานของหมู่บ้าน จุดทำงานประจำ รถรับซื้อของเก่า และจุดงานเดินสาย กด Enter ได้',()=>MW.npcOk(HND,DO),()=>{put()});
  R('cr_one','ทำอาชีพได้ทีละงาน สถานะตรงกับงานที่ทำอยู่ ไม่ซ้อนกับงานส่งของ แคชเชียร์ และเก็บขยะ',ok1,()=>{stopAll()},{g:1500});
- R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||!C.k,()=>{stopAll()},{g:1500});
+ R('cr_out','ไม่มีอาชีพค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>here9()||!C.k,()=>{stopAll()},{g:1500});
  R('cr_pts','จุดงานเดินสายอยู่ในโลกเฉพาะตอนทำงาน มีได้จุดเดียว อยู่บนช่องที่เดินได้',ptsOk,()=>{unplace();if(C.r)place()},{g:1500});
  R('cr_self','ข้อทดสอบตัวเองของตารางอาชีพ (แถวอาชีพ เสียง จุดงาน ระดับ ราคาของเก่า ข้อความ)',()=>selfT().length===0,null,{s:1});
  R('cr_news','ข่าว F5 ของรอบ 218 อยู่และอยู่เหนือข่าวรอบ 200 ถึง 217',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r217')||newsOk18(),()=>{nPut18()},{g:2500});
