@@ -8,6 +8,7 @@
   "src/game/game-data.js",
   "src/game/maker-parts.js",
   "src/game/sect-npc-system.js",
+  "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/modern/systems/bodySystem.js",
   "src/modern/systems/districtSystem.js",
@@ -15,14 +16,27 @@
   "tools/precheck.js",
   "tools/scout.js",
   "tools/towns/audit.js",
+  "tools/towns/rimbueng-fix1.js",
   "tools/towns/steps/dump.js",
+  "tools/towns/steps/fix1.js",
   "tools/towns/steps/reach.js",
+  "tools/towns/steps/sit.js",
   "tools/towns/steps/tour.js",
   "tools/towns/steps/walk.js",
   "tools/towns/steps/zones.js",
-  "src/game/ui-manager.js"
+  "src/game/maker-road.js",
+  "tools/gate.js",
+  "tools/guards.js",
+  "tools/rules.js",
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r288/t_guards288.js",
+  "tools/tests-r209/r289/t_lock289.js",
+  "tools/tests-r209/r297/t_book297.js",
+  "tools/tests-r209/r321/t_ways321.js",
+  "tools/tests-r209/r356/t_road356.js"
  ],
- "t": 1798748953047,
+ "t": 1798749050134,
  "branch": "round371",
- "sha": "2dfefae9386b"
+ "sha": "4fb6103d11f7"
 }
