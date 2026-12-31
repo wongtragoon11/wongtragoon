@@ -1635,6 +1635,7 @@ reg B374-04 = 1
 reg B374-05 = 1
 reg B374-06 = 1
 reg B374-07 = 1
+reg B374-08 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
