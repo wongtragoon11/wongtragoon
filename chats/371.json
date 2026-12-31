@@ -20,6 +20,7 @@
   "tools/maker-send.js",
   "tools/precheck.js",
   "tools/scout.js",
+  "tools/tests-r209/r371/t_town371.js",
   "tools/towns/audit.js",
   "tools/towns/rimbueng-fix1.js",
   "tools/towns/steps/dump.js",
@@ -30,7 +31,7 @@
   "tools/towns/steps/walk.js",
   "tools/towns/steps/zones.js"
  ],
- "t": 1798750615238,
+ "t": 1798751236714,
  "branch": "round371",
- "sha": "a161b7a15c27"
+ "sha": "91f620531661"
 }
