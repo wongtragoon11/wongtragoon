@@ -38,7 +38,7 @@ const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off'
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
-    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, keep: DEFAULT_KEEP, flushMs: 25, lazyMs: 1000, authHold: 8000, holdMax: 2 * 1024 * 1024, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
+    memTops: DEFAULT_MEM, hotTops: DEFAULT_HOT, keep: DEFAULT_KEEP, flushMs: 25, lazyMs: 1000, authHold: 6000, holdMax: 2 * 1024 * 1024, allMin: 60, allMs: 700, rate: 200, burst: 1500, maxConns: 1500, maxPerIp: 80, maxPayload: 2 * 1024 * 1024, softBuf: 2 * 1024 * 1024, hardBuf: 48 * 1024 * 1024, qMax: 100000,
     trustProxy: false, testAuth: false, authKeys: null, tlsCert: null, tlsKey: null, log: () => { }, now: Date.now, deflate: false, zMax: 120,
   }, opt || {});
   const rules = new Rules(o.rules || fs.readFileSync(o.rulesFile, 'utf8'));
