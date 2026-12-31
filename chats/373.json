@@ -13,6 +13,7 @@
   "src/game/maker-build.js",
   "src/game/maker-yield.js",
   "src/game/maker.js",
+  "src/game/update-why.txt",
   "src/modern/core/stateManager.js",
   "src/modern/systems/cafeSystem.js",
   "src/modern/systems/careerSystem.js",
@@ -29,7 +30,7 @@
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r373/t_yield373.js"
  ],
- "t": 1798746647593,
+ "t": 1798746864761,
  "branch": "round373",
- "sha": "3851e0b6508a"
+ "sha": "b71704d75a70"
 }
