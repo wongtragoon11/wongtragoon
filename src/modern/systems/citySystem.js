@@ -98,7 +98,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     const t=!x&&(sgn<0?o.e.hi:o.e.lo);if(L.kerb&&(x||t&&t.k==='t'&&t.o===q)&&o.g[lf]){const b=o.g[lf][0].L,f=into(L,b,t?t.gp:0),s=sAt(L,f.p[0],f.p[1])-3;if(s>12&&s<L.len-6)L.tn.push(Object.assign(f,{s}))}}
    if(fin.k==='open')continue;let g=null;if(fin.k==='t'){const G=fin.o.g[lf]||(fin.o.one?fin.o.g[RGT[hd]]:null);if(G){const b=G[0].L,f=into(L,b,fin.gp),m=sAt(b,f.p[0],f.p[1]);L.end={kind:'junc',j:{ln:id,to:b.id,sIn:f.sIn,cross:[],merge:{ln:b.id,s:m},gw:L.pair?[L.pair]:[],yw:[],box:hull([L.bx,L.by],f.p,1.5)}};continue}}
    if(fin.k==='c'){g=cor(q,{dir:L.dx+L.dy,j:L.kerb?0:1},L.dx+L.dy>0?'hi':'lo');if(g){L.end={kind:'turn',s:L.len-.5,to:g.L.id,sIn:.5};continue}}
-   if(op)L.end={kind:'turn',s:L.len-1,to:op[op.length-1].L.id,sIn:.5}}
+   if(op)L.end={kind:'turn',s:L.len-1,to:(L.kerb?op[0]:op[op.length-1]).L.id,sIn:.5,gw:L.kerb&&L.pair?[L.pair]:[]}}/* ปลายตัน กลับรถ: ช่องขวาเข้าช่องขวา ช่องซ้ายเข้าช่องซ้ายและให้ช่องขวาไปก่อน เดิมสองช่องเข้าช่องเดียวกันพร้อมกันแล้วซ้อนกัน (รอบ 374 ช่วยจับได้) */
   /* ทางม้าลาย */
   for(const q of ST){let c0=-1;for(let a=q.a0;a<=q.a1+1;a++){let k=a<=q.a1;for(let b=q.b0;b<=q.b1&&k;b++)k=tl(q,a,b)===T.CROSS;if(k&&c0<0)c0=a;else if(!k&&c0>=0){const c1=a-1;if(c1-c0>=2&&c1-c0<=11){const id='z'+q.i+'x'+c0,rc=(a0,b0,a1,b1)=>{const p=pt(q,a0,b0),o=pt(q,a1,b1);return [p[0],p[1],o[0],o[1]]},z={};
       Object.keys(q.g).forEach(h=>{z[h]={on:rc(c0,q.b0,c1,q.b1),w:[rc(c0-1,q.b0-2,c1+1,q.b0-1),rc(c0-1,q.b1+1,c1+1,q.b1+2)]};q.g[h].forEach(l=>{const L=l.L,d=L.dx+L.dy>0,n=d?c0:c1,f=d?c1:c0,S=v=>q.hz?sAt(L,v,L.ay):sAt(L,L.ax,v);L.xw.push({id,s:S(n)-1.5,cs:S(n),ce:S(f)})})});
