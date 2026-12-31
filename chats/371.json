@@ -21,6 +21,7 @@
   "tools/precheck.js",
   "tools/scout.js",
   "tools/tests-r209/r371/t_town371.js",
+  "tools/testwords-allow.json",
   "tools/towns/audit.js",
   "tools/towns/rimbueng-fix1.js",
   "tools/towns/steps/dump.js",
@@ -31,7 +32,7 @@
   "tools/towns/steps/walk.js",
   "tools/towns/steps/zones.js"
  ],
- "t": 1798751236714,
+ "t": 1798751344403,
  "branch": "round371",
- "sha": "91f620531661"
+ "sha": "2faa0476dd93"
 }
