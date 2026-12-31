@@ -268,7 +268,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 246: ตรงที่ยืนอยู่รถยนต์ขับได้ไหม (ทุกย่านที่มีร้านเช่ารถ) และระยะทางของงานในย่านใหม่ */
  const dvZ=()=>{try{const c=CRS9();return !!c&&typeof c.wid==='function'&&c.wid(S.x,S.y)==='mw'}catch(e){return false}};
  const dvLen=(p,d)=>{try{const D9=MW.sys.dist;return D9&&D9.plen?D9.plen(p.x,p.y,d.x,d.y):null}catch(e){return null}};
- /* ---------- รอบ 368 (กฎเหล็กข้อ 54 ผู้บงการสั่ง 1 ม.ค. 2570 01:33): งานขับรถไปได้ทุกเมืองที่ถนนถึงกัน เมืองใหม่เข้ารายการเอง ----------
+ /* ---------- รอบ 368 (กฎเหล็กข้อ 55 ผู้บงการสั่ง 1 ม.ค. 2570 01:33): งานขับรถไปได้ทุกเมืองที่ถนนถึงกัน เมืองใหม่เข้ารายการเอง ----------
     dvZs เมืองที่ขับไปถึง (ถนนต่อกันจริง dist.lkZs) dvPts จุดรับส่งของเมือง = สถานที่ในเมือง กับจุดริมถนนจากกราฟถนน เมืองที่มีแต่ถนนจึงมีงานด้วย dvRun ระยะทางรวมข้ามเมือง (0 = ไปไม่ถึง)
     คนประจำจุด: คนฝากของหรือผู้โดยสารยืนรอที่จุดรับ คนรับของยืนรอที่จุดส่ง (จุด mwdvn เดินไปคุยได้ เดินผ่านได้) เสร็จแล้วเขาบอกเองทั้งข้อความและเสียงคนจริง แล้วอยู่ต่อ 12 วินาที */
  const dvD=()=>MW.sys.dist,dvZi=(x,y)=>{const z=MW.zone(x,y);return z?z.id:''},dvZn=id=>{try{const z=Z.find(q=>q.id===id);return z?String(z.n).replace(/ โลกปัจจุบัน$/,'').replace(/ (กรุงเทพมหานคร|จังหวัดพระนครศรีอยุธยา)$/,''):''}catch(e){return ''}};
@@ -510,8 +510,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('ph_dvout','ไม่มีงานขับรถค้างเมื่ออยู่ในที่ที่รถขับไม่ได้ (รอบ 245 ข้ามเมืองได้รอบ 368)',()=>dvZ()||(!DV.on&&!DV.off&&!DV.acc),()=>{dvClr()},{g:1500});
  R('ph_n245','ข่าว F5 ของรอบ 245 อยู่และอยู่เหนือข่าวรอบก่อนหน้า',()=>!MW.started||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd==='r244')||newsOk245(),()=>{nPut245()},{g:2500});
  R('ph_g245','คู่มือละเอียดของรอบ 245',()=>!!window.__GOPEN&&window.__GOPEN.r245===gOpen245&&Array.isArray(window.__GDX)&&window.__GDX.some(x=>x&&x[0]===TT245&&Array.isArray(x[1])&&x[1].length===GD245.length),()=>{gPut245()},{g:5000});
- R('ph_dvn368','คนที่จุดรับส่งของงานขับรถอยู่ครบตามขั้นของงาน ไม่ค้างเมื่อไม่มีงาน (กฎเหล็กข้อ 54)',()=>{const L=W.filter(w=>w&&w.dvn),q=dvWho();return q?L.length===1&&L[0]===DVN.w&&DVN.k===q[0]:!L.length||Date.now()<=DVN.till+3000},()=>{dvOffN();dvNpc(Date.now())},{g:2500});
- R('ph_city368','งานขับรถมีจุดรับส่งในทุกเมืองที่ถนนถึงกัน รวมเมืองที่สร้างใหม่ (กฎเหล็กข้อ 54)',()=>{const c=CRS9(),n=Date.now();if(!MW.inMw||!dvZ()||n-(DV.cT||0)<20000)return DV.cOk!==0;DV.cT=n;const L=dvZs(),id=L[DV.cI=((DV.cI|0)+1)%L.length];DV.cOk=id==='mw1'||!dvD().hasRd(id)||dvPts(id).length>1?1:0;return DV.cOk===1},()=>{DV.cT=0},{g:5000});
+ R('ph_dvn368','คนที่จุดรับส่งของงานขับรถอยู่ครบตามขั้นของงาน ไม่ค้างเมื่อไม่มีงาน (กฎเหล็กข้อ 55)',()=>{const L=W.filter(w=>w&&w.dvn),q=dvWho();return q?L.length===1&&L[0]===DVN.w&&DVN.k===q[0]:!L.length||Date.now()<=DVN.till+3000},()=>{dvOffN();dvNpc(Date.now())},{g:2500});
+ R('ph_city368','งานขับรถมีจุดรับส่งในทุกเมืองที่ถนนถึงกัน รวมเมืองที่สร้างใหม่ (กฎเหล็กข้อ 55)',()=>{const c=CRS9(),n=Date.now();if(!MW.inMw||!dvZ()||n-(DV.cT||0)<20000)return DV.cOk!==0;DV.cT=n;const L=dvZs(),id=L[DV.cI=((DV.cI|0)+1)%L.length];DV.cOk=id==='mw1'||!dvD().hasRd(id)||dvPts(id).length>1?1:0;return DV.cOk===1},()=>{DV.cT=0},{g:5000});
  R('ph_npc368','คนที่จุดรับส่งกด Enter คุยได้',()=>MW.npcOk(HNDV,DODV),()=>{MW.npcPut(HNDV,DODV)});
  R('ph_dverr','แอปงานขับรถไม่ผิดพลาด (รอบ 245)',()=>DV.err===0,null);
  R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||(!RD.ph&&!O.on&&!O.off&&!O.acc),()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
