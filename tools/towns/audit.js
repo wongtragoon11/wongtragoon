@@ -4,7 +4,7 @@ process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1'; process.env.IPO_DIR = '/ho
 const path = require('path'), { mk, wrap, sleep } = require('/home/claude/wongtragoon/tools/tests-r209/r201/lib'), C = require('./rimbueng.js');
 const until = async (f, ms) => { const t = Date.now(); for (; ;) { let v = false; try { v = await f() } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return false; await sleep(80) } };
 (async () => {
-  const H = await mk('/home/claude/wongtragoon/index.html', {}), K = H.th.maker, A = wrap(await H.client('คนลองเมือง', 't371a@test.x', { ctx: await H.mkCtx() }));
+  const H = await mk('/home/claude/wongtragoon/index.html', {}), K = H.th.maker; const RC = require('../tests-r209/r297/rec297.js'), ctx = await H.mkCtx(); await ctx.addInitScript(RC.INIT); const A = wrap(await H.client('คนลองเมือง', 't371a@test.x', { ctx }));
   const G = 'window.__MK350', E = 'window.__MR356';
   K.o.owner = await A.ev('HOOK.vc().MP.auth.currentUser.uid'); await until(() => A.ev(G + '.ok===1'), 20000); await A.ev(`(${G}.pull(),1)`); await until(() => A.ev(G + '.me===1')); await sleep(5000); await A.play();
   await A.ev('(window.__MW.sys.act.go(),1)'); await until(async () => /^mw/.test((await A.st()).z || ''), 8000); await sleep(1500);
