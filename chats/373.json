@@ -2,6 +2,14 @@
  "r": "373",
  "doing": "ปุ่มติดตั้งสี่อย่างในเครื่องมือสร้างของ งานในร้านสาขา สวนผัก จุดเก็บสมุนไพร ที่นั่งสมาธิ (maker-r4-choices กลุ่ม ก ผู้บงการอนุมัติ 1 ม.ค. 02:07) แตะ maker farmSystem jobSystem",
  "state": "on",
- "files": [],
- "t": 1798744097228
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "tools/ownercan.js",
+  "tools/precheck.js",
+  "tools/rules.js"
+ ],
+ "t": 1798744461095,
+ "branch": "round373",
+ "sha": "9e5885b036e1"
 }
