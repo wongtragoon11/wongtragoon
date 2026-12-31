@@ -56,6 +56,7 @@
   "tools/tests-r209/r245/t_dv245.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r249/t_car249.js",
+  "tools/tests-r209/r255/t_fix255.js",
   "tools/tests-r209/r335/t_tyre335.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
@@ -64,7 +65,7 @@
   "tools/tests-r209/r373/t_yield373.js",
   "tools/tests-r209/r374/t_job374.js"
  ],
- "t": 1798752511795,
+ "t": 1798753279154,
  "branch": "round368",
- "sha": "252ea7496974"
+ "sha": "1ee3115679ee"
 }
