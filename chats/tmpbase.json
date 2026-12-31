@@ -1,0 +1,23 @@
+{
+ "r": "tmpbase",
+ "branch": "tmpbase",
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "src/game/maker-road.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/guards.js",
+  "tools/precheck.js",
+  "tools/rules.js",
+  "tools/tests-r209/r279/t_board279.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r288/t_guards288.js",
+  "tools/tests-r209/r289/t_lock289.js",
+  "tools/tests-r209/r297/t_book297.js",
+  "tools/tests-r209/r321/t_ways321.js",
+  "tools/tests-r209/r356/t_road356.js"
+ ],
+ "state": "on",
+ "t": 1798742951712
+}
