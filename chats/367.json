@@ -3,6 +3,8 @@
  "doing": "367 แก้ต้นเหตุสามเรื่องที่ทำให้ผู้สุ่มของตกกับส่วนแบ่งบอสนับหลักฐานใหม่ (server/src dice bosshp server guards, src/game combat-system server-dice, ชุด t_dice342 t_bosshp329 t_srv267 t_guard278 r342/t_roll342) กำลังเขียน",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
+  "server/README.md",
   "server/src/bosshp.js",
   "server/src/dice.js",
   "server/src/guards.js",
@@ -13,10 +15,12 @@
   "server/test/t_srv267.js",
   "src/game/combat-system.js",
   "src/game/server-dice.js",
+  "src/game/update-why.txt",
   "tools/gate.js",
-  "tools/tests-r209/r342/t_roll342.js"
+  "tools/tests-r209/r342/t_roll342.js",
+  "tools/tests-r209/r367/m_ghost367.js"
  ],
- "t": 1798745929822,
+ "t": 1798746256318,
  "branch": "round367",
- "sha": "a3e41c37c4f4"
+ "sha": "9f42576b9cf8"
 }
