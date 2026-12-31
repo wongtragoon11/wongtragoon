@@ -399,6 +399,38 @@ const rest = (port, method, p, body) => new Promise((res, rej) => {
     I.stop(); L7.m.thaiClose(); await S7.close(); fs.rmSync(dir, { recursive: true, force: true });
   }
 
+  console.log('ฬ: บัตรผ่านหมดอายุกลางสาย (รอบ 367 B367-02)');
+  {
+    // นาฬิกาของเซิร์ฟเวอร์เลื่อนได้ บัตรทดสอบอายุหนึ่งชั่วโมงนับจากนาฬิกานี้ เซิร์ฟเวอร์ผ่อนให้อีก 30 วินาที
+    const ck = { d: 0 }, HOUR = 3600000 + 31000, S9 = createServer({ port: 0, testAuth: true, flushMs: 5, now: () => Date.now() + ck.d, authHold: 700, holdMax: 60000 }), p9 = await S9.listen(), st = () => S9.status(), row = u => S9.store.get(['presence', '1_1', u]);
+    const E = await client(p9, 'ue1'), put = (C, x) => C.m.set(C.r('presence/1_1/' + C.uid), { n: C.uid, x, y: 1, t: C.m.serverTimestamp() });
+    await put(E, 1); const d0 = st().denied; ck.d += HOUR; const e1 = await rejects(put(E, 2));
+    ok(e1 === null && row('ue1').x === 2 && st().denied === d0 && st().exp.join() === '1,1,0', 'ฬ1 บัตรหมดอายุกลางสาย คนเล่นปกติเขียนได้ ไม่ถูกปฏิเสธ เซิร์ฟเวอร์รอบัตรใหม่ให้', [e1 && e1.message, st().exp, st().denied - d0]);
+    ck.d += HOUR; const L = [3, 4, 5, 6, 7].map(x => put(E, x)), r2 = await Promise.all(L.map(rejects)), g2 = await E.m.get(E.r('presence/1_1/ue1'));
+    ok(r2.every(e => e === null) && row('ue1').x === 7 && g2.val().x === 7 && st().exp.join() === '2,2,0' && st().denied === d0, 'ฬ2 คำขอที่ส่งรัวระหว่างรอบัตรใหม่ ทำครบทุกใบตามลำดับเดิม', [r2.map(e => e && e.message), row('ue1'), st().exp]);
+    // เครื่องที่ขอบัตรใหม่ไม่ได้: ตัดสายให้เกมต่อใหม่ ไม่มีการเขียนใดถูกปฏิเสธว่าไม่มีสิทธิ์ ได้บัตรแล้วกลับมาเล่นต่อเอง
+    const k0 = st().kicked; ck.d += HOUR; E.tok = 'บัตรปลอม'; const e3 = await rejects(put(E, 8)), mid = row('ue1'); await sleep(300); E.tok = 't.ue1'; const back = await waitFor(async () => (await rejects(put(E, 9))) === null, 15000);
+    ok(!!e3 && e3.code !== 'PERMISSION_DENIED' && (!mid || mid.x !== 8) && back && row('ue1').x === 9 && st().denied === d0 && st().exp[2] === 1 && st().kicked === k0, 'ฬ3 ขอบัตรใหม่ไม่ได้ ถูกตัดสายให้ต่อใหม่ ไม่ถูกปฏิเสธว่าไม่มีสิทธิ์ ได้บัตรแล้วเล่นต่อเอง', [e3 && e3.code, e3 && e3.message, mid, back, st().exp, st().denied - d0]);
+    // เครื่องที่เงียบ ไม่ส่งบัตรใหม่: ครบเวลาแล้วตัดสาย คำขอที่พักไว้ไม่ถูกทำด้วยบัตรเก่า
+    const raw = async u => { const w = new WebSocket('ws://127.0.0.1:' + p9 + '/ws'), got = [], R = { w, got, code: 0, n: 1 }; await new Promise(r => { w.onopen = r; }); w.onmessage = e => got.push(...JSON.parse(e.data)); w.onclose = e => { R.code = e.code; }; R.send = o => { o.i = R.n++; w.send(JSON.stringify(o)); return o.i; }; R.re = i => got.find(x => x.i === i); const a = R.send({ o: 'auth', t: 't.' + u }); await waitFor(() => R.re(a)); return R; };
+    const set = (R, u, x) => R.send({ o: 'set', p: 'presence/1_1/' + u, v: { n: u, x, y: 1, t: Date.now() + ck.d } });
+    const Q = await raw('ue2'), q1 = set(Q, 'ue2', 1); await waitFor(() => Q.re(q1)); ck.d += HOUR; const x0 = st().exp[2], t4 = Date.now(), q2 = set(Q, 'ue2', 2); await waitFor(() => Q.got.some(x => x.x === 'authexp')); const held = row('ue2').x; await put(E, 10); const other = Date.now() - t4; await waitFor(() => Q.code, 3000);
+    ok(Q.re(q1).r === true && held === 1 && other < 600 && Q.code === 4292 && Date.now() - t4 >= 650 && !Q.re(q2) && row('ue2').x === 1 && st().exp[2] === x0 + 1 && st().denied === d0 && st().kicked === k0, 'ฬ4 เครื่องที่ไม่ส่งบัตรใหม่ ครบเวลาแล้วถูกตัดสาย คำขอที่พักไว้ไม่ถูกทำ คนอื่นไม่ต้องรอ', [Q.re(q1), held, other, Q.code, Date.now() - t4, Q.re(q2), row('ue2'), st().exp]);
+    // ส่งบัตรใหม่ทัน: คำขอที่พักไว้ถูกทำหลังได้บัตรเท่านั้น
+    const T = await raw('ue3'), a1 = set(T, 'ue3', 1); await waitFor(() => T.re(a1)); ck.d += HOUR; const a2 = set(T, 'ue3', 2), a3 = T.send({ o: 'ping' }); await waitFor(() => T.got.some(x => x.x === 'authexp')); await sleep(120); const before = [row('ue3').x, !!T.re(a2), !!T.re(a3)], a4 = T.send({ o: 'auth', t: 't.ue3' }); await waitFor(() => T.re(a2) && T.re(a3));
+    ok(before.join() === '1,false,false' && T.re(a4) && T.re(a4).r.uid === 'ue3' && T.re(a2).r === true && row('ue3').x === 2 && T.got.findIndex(x => x.i === a4) < T.got.findIndex(x => x.i === a2) && !T.code, 'ฬ5 ระหว่างรอบัตรใหม่ไม่มีคำขอใดถูกทำด้วยบัตรเก่า ได้บัตรแล้วทำต่อครบ', [before, T.re(a4), T.re(a2), row('ue3')]);
+    // ใช้ช่วงพักกองคำขอให้กินหน่วยความจำ: เกินเพดานแล้วตัดทันที ไม่รอครบเวลา
+    ck.d += HOUR; const x1 = st().exp[2], t6 = Date.now(); set(T, 'ue3', 3); await waitFor(() => T.got.filter(x => x.x === 'authexp').length === 2); for (let i = 0; i < 8; i++) T.send({ o: 'set', p: 'presence/1_1/ue3', v: { n: 'ue3', x: 4, y: 1, t: Date.now() + ck.d, pad: 'ก'.repeat(4000) } }); await waitFor(() => T.code, 3000);
+    ok(T.code === 4292 && Date.now() - t6 < 600 && st().exp[2] === x1 + 1 && st().kicked === k0, 'ฬ6 กองคำขอระหว่างรอบัตรใหม่เกินเพดาน ถูกตัดสายทันที', [T.code, Date.now() - t6, st().exp]);
+    ok(![...S9.S.conns].some(c => c.hold || c.holdT) && st().denied === d0, 'ฬ7 จบแล้วไม่มีสายค้างพัก ไม่มีตัวจับเวลาค้าง และไม่มีการเขียนของคนเล่นปกติถูกปฏิเสธเลย', [st().exp, st().denied - d0]);
+    // รอบ 367 (B367-03): เซิร์ฟเวอร์บอกผู้สุ่มทุกครั้งที่สายเขียนเซฟของบัญชีตัวเองสำเร็จ และเฉพาะกรณีนั้น
+    const sv = []; S9.S.dice = { saved: c => sv.push(c.auth.uid + (c.id > 0 && c.t0 > 0 ? '' : '?')) }; const SR = E.r('saves/ue1'), j1 = JSON.stringify({ step: 5, name: 'อี' });
+    const w1 = await rejects(E.m.set(SR, { js: j1, st: 5, sv: 1, t: E.m.serverTimestamp() })), n1 = sv.length; await rejects(E.m.update(SR, { ow: 'sess1' })); await put(E, 11); const n2 = sv.length;
+    const tx = await E.m.runTransaction(SR, cur => Object.assign({}, cur, { js: JSON.stringify({ step: 5, name: 'อี', z: 1 }), sv: 2, t: E.m.serverTimestamp() })), n3 = sv.length; const w4 = await rejects(E.m.set(E.r('saves/ue9'), { js: j1, st: 5, sv: 1, t: E.m.serverTimestamp() })), n4 = sv.length; S9.S.dice = null; const w5 = await rejects(E.m.set(SR, { js: j1, st: 5, sv: 3, t: E.m.serverTimestamp() }));
+    ok(w1 === null && n1 === 1 && n2 === 1 && tx.committed && n3 === 2 && !!w4 && n4 === 2 && w5 === null && sv.join() === 'ue1,ue1', 'ฬ8 เซฟของบัญชีตัวเองลงสำเร็จ ผู้สุ่มได้รู้ทุกครั้ง ประกาศเป็นเจ้าของ ตำแหน่ง และเซฟของคนอื่นไม่นับ ไม่มีผู้สุ่มก็ไม่พัง', [w1 && w1.message, n1, n2, tx.committed, n3, w4 && w4.code, n4, w5 && w5.message, sv]);
+    E.m.thaiClose(); try { Q.w.close(); T.w.close(); } catch (e) { } await S9.close();
+  }
+
   A.m.thaiClose(); B.m.thaiClose(); O.m.thaiClose(); await S.close();
   ok(S.rules.errs === 0, 'ฎ1 ตลอดการทดสอบ ตัวประเมินกฎไม่มีข้อผิดพลาดภายใน', S.rules.lastErr);
   console.log((fail ? 'ไม่ผ่าน: ' + fails.join(' / ') + '\n' : '') + 'ผ่าน ' + pass + ' ไม่ผ่าน ' + fail);

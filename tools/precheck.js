@@ -228,7 +228,7 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 // รอบ 366 (กฎเหล็กข้อ 52 และ 53)
 { const RU = require('./rules'), b = RU.check(), MR = rd('src/game/maker-road.js'), G = rd('tools/gate.js'), RT = rd('tools/tests-r209/r356/t_road356.js');
   ok('เครื่องจำกฎแทนแชต: CLAUDE.md สั้น สารบัญครบ กฎใหม่ทุกข้อมีตัวล็อก (กฎเหล็กข้อ 53 tools/rules.js)', !b.length, b.join(' / '));
-  ok('เมืองที่ขับรถไปถึงได้ไม่มีจุดกด Enter เข้า มีตัวตรวจ ตัวซ่อม และข้อทดสอบ (กฎเหล็กข้อ 52)', /B\.doors\(\)/.test(MR) && /B\.doors\(1\)/.test(MR) && /T\('ง10 เมืองที่ขับรถไปถึง/.test(RT) && G.includes('r356/t_road356.js'));
+  ok('เมืองที่ขับรถไปถึงได้ไม่มีจุดกด Enter เข้า มีตัวตรวจ ตัวซ่อม และข้อทดสอบ (กฎเหล็กข้อ 52)', /B\.doors\(\)/.test(MR) && /B\.doors\(1\)/.test(MR) && /T\('ง10 เมืองที่ขับรถไปถึง/.test(RT) && /T\('ง11 ทางเชื่อมจากย่านรื่นรมย์/.test(RT) && /M\.road&&M\.road\(d\)\)return/.test(rd('src/game/maker.js')) && G.includes('r356/t_road356.js'));
   try { const r = RU.find(RU.changed()); if (r.L.length) console.log('กฎที่เกี่ยวกับไฟล์ที่แก้: ข้อ ' + r.L.slice(0, 12).map(q => q.id).join(' ') + ' อ่านย่อด้วย node tools/rules.js'); } catch (e) { } }
 // รอบ 368 (กฎเหล็กข้อ 55 แบบแปลนของทุกเมือง): ห้ามผูกจราจรหรืองานกับเมืองเดียวอีก และทุกตัวซ่อมที่ย้ายคนต้องถาม MW.aboard
 { const m = n => rd('src/modern/systems/' + n + 'System.js'), C = m('city'), F = m('traffic'), P = m('phone'), A = m('audio'), DS = m('district'), WL = m('world'), TT = rd('tools/tests-r209/r368/t_town368.js'), bad = [], nc = s => s.replace(/\/\*[^]*?\*\//g, '');
