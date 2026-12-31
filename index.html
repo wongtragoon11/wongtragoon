@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="รถและงานขับรถไปได้ทุกเมือง งานร้านทุกสาขา เดินเองในเมืองใหม่ดีขึ้น กด Z นั่งได้">
-<meta name="ipo-build" content="1798753554327">
+<meta name="ipo-build" content="1798753925829">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -12949,7 +12949,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  /* ---------- ของ ร้านค้า ปุ่ม ---------- */
  RINGS.forEach(r=>{I[r[0]]={n:r[1],u:'pring',p:r[2]};IDESC[r[0]]=r[1]+' ผนึกวิญญาณอสูร เก็บได้ 3 ตัว จับอสูรได้'+(r[3]>=99?'ทุกระดับที่ต่ำกว่าเจ้า':'ถึง'+realmName(r[3]))+' ใช้จากกระเป๋าเพื่อเปิดเมนูสัตว์อสูร'});I.pet_pill={n:'โอสถเลี้ยงอสูร',u:'pfeed',p:1000};IDESC.pet_pill='โอสถเลี้ยงอสูร ใช้อัปความแข็งแกร่งของสัตว์อสูรเลี้ยงคู่กับวัตถุดิบอสูร';
  /* ร้านแหวนเก็บอสูร: ร้านจริงมีคนขาย อยู่หมู่บ้านเริ่มต้นและเมืองหลวง (รายการร้านเดิมถูกตรึงตอนลงทะเบียน ใส่ของเพิ่มทีหลังไม่ขึ้น จึงเปิดร้านใหม่) */
- const BSHOP=[['v',310,308],['c',80,81]];/* รอบ 371 (B371-03): เดิม 60,60 เป็นพิกัดก่อนเลื่อนโลก 250 ช่อง ร้านจึงไปอยู่กลางดงหญ้าริมบึง ห่างลานเกิด 320 ก้าว เดินออกนอกหมู่บ้านก่อนถึง */
+ const BSHOP=[['v',310,309],['c',80,81]];/* รอบ 371 (B371-03): เดิม 60,60 เป็นพิกัดก่อนเลื่อนโลก 250 ช่อง ร้านจึงไปอยู่กลางดงหญ้าริมบึง ห่างลานเกิด 320 ก้าว เดินออกนอกหมู่บ้านก่อนถึง */
  const shopFix=()=>{let n=0;try{const L=RINGS.map(r=>r[0]).concat(['pet_pill']);if(!SH9.beast||!Array.isArray(SH9.beast.list)||SH9.beast.list.length!==L.length){SH9.beast={tier:0,list:L};n++}
    BSHOP.forEach(([zz,x,y])=>{if(W.some(w=>w.npc==='beast'&&w.z===zz))return;if(zz==='c'){const r=W.find(w=>w.z==='c'&&(w.npc==='talman_1'||w.npc==='herb_1'||w.npc==='smith_1'));if(!r)return;x=r.x+7;y=r.y+6;const q=zoneAt(x,y);if(!q||q.id!=='c'){x=r.x;y=r.y+6}}const o={z:zz,n:zz==='c'?'ร้านแหวนเก็บอสูรเมืองหลวง ศิษย์เฒ่าคุมอสูร (กด Enter คุย)':'ร้านแหวนเก็บอสูร เฒ่าคุมอสูร (กด Enter คุย)',x,y,npc:'beast'};try{pushNpc9(o)}catch(e){W.push(o)}n++});
    try{if(typeof VD!=='undefined'&&VD.npc_beast==null&&VD.npc_smith!=null)VD.npc_beast=VD.npc_smith}catch(e){}}catch(e){PT.err++}return n};
