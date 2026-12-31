@@ -7,9 +7,21 @@
   "src/game/maker-parts.js",
   "src/modern/systems/bodySystem.js",
   "src/modern/systems/districtSystem.js",
-  "src/modern/systems/lifeSystem.js"
+  "src/modern/systems/lifeSystem.js",
+  "tools/scout.js",
+  "tools/towns/audit.js",
+  "tools/towns/steps/dump.js",
+  "tools/towns/steps/reach.js",
+  "tools/towns/steps/tour.js",
+  "tools/towns/steps/walk.js",
+  "tools/towns/steps/zones.js",
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "src/game/sect-npc-system.js",
+  "src/game/update-why.txt",
+  "tools/precheck.js"
  ],
- "t": 1798743844069,
+ "t": 1798746106156,
  "branch": "round371",
- "sha": "a3e41c37c4f4"
+ "sha": "4e4bc5b1621f"
 }
