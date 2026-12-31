@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="แก้หลุดจากรถเอง รถวิ่งทุกเมือง งานขับรถไปได้ทุกเมือง และประตูรถดังขึ้น">
-<meta name="ipo-build" content="1798747128187">
+<meta name="ipo-build" content="1798747521845">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -26585,13 +26585,14 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   return u.P.th+'จาก'+dirName(-L.dx,-L.dy)+' '+d+' ก้าว'+(u.v>11?' เร็ว':'')+side};
  const scanLanes=(ids,l,t,R)=>{const RG=Rg(),o=[];ids.forEach(id=>{const L=RG.lane[id];const sp=RG.sAt(L,L.dx?l:L.ax,L.dy?t:L.ay);for(const u of LS.by[id]||[]){const d=sp-u.s;if(d>=-u.P.len&&d<=R){const eta=u.v>.3?Math.max(0,d)/u.v:Infinity;o.push({u,L,sp,d,eta})}}});o.sort((a,b)=>a.d-b.d);return o};
  /* รอบ 368: ฟังรถในเมืองอื่น ถนนที่ใกล้ตัวที่สุด (ถนนมีเกาะกลางนับสองฝั่งด้วยกัน) */
+ const txJoin=part=>{const jn=k=>part.map(x=>typeof x==='string'?x:x[k]).join(' '),t=jn(0);return t.length>200?jn(1):t};/* รอบ 368: ข้อความฟังรถยาวเกิน 200 ตัวอักษร บอกฝั่งละคันที่ใกล้สุด (รอบ 370 วัดได้ 253 ตัวอักษรบนถนน 4 ช่อง) */
  const crossZ=(x,y)=>{const r={road:'',onRoad:false,xw:'',ok:false,list:[],txt:TX.far};try{const RG=Rg(),W0=Wd(),p=W0.loc(x,y);if(!p){r.txt=TX.outW;return r}const l=p[0],t=p[1],D9=RG.ST.map(q=>{const a=q.hz?l:t,b=q.hz?t:l,da=Math.max(0,q.a0-a,a-q.a1),db=Math.max(0,q.b0-b,b-q.b1);return {q,da,db,d:Math.max(da,db)}}).sort((a,b)=>a.d-b.d||a.db-b.db),N0=D9[0];if(!N0)return r;const q=N0.q,far=n=>n.db>0?(q.hz?dirName(0,q.b0>t?1:-1):dirName(q.b0>l?1:-1,0)):(q.hz?dirName(q.a0>l?1:-1,0):dirName(0,q.a0>t?1:-1));
    r.onRoad=RG.lanesAtL(l,t).length>0;if(N0.d>12){r.txt=TX.far+' '+q.n+far(N0)+' '+N0.d+' ก้าว';return r}
    const Q=RG.ST.filter(o=>o===q||o.hz===q.hz&&o.one&&q.one&&o.one!==q.one&&Math.min(Math.abs(o.b0-q.b1),Math.abs(q.b0-o.b1))<=4&&o.a0<=q.a1&&q.a0<=o.a1);let safe=true;const part=[q.n];r.road=q.n;
-   Q.forEach(o=>Object.keys(o.g).forEach(h=>{const ids=o.g[h].map(c=>c.id),L=scanLanes(ids,l,t,q.cls==='main'?125:70),v=RG.lane[ids[0]];part.push('ขาไป'+dirName(v.dx,v.dy)+' '+(L.length?L.slice(0,2).map(c=>descOf(c.u,c.sp,c.L)).join(' '):TX.none));L.forEach(c=>{r.list.push({t:c.u.t,th:c.u.P.th,dir:dirName(-c.L.dx,-c.L.dy),d:Math.round(Math.abs(c.d)),v:c.u.v,stop:c.u.v<.3});if(c.u.v>=.3&&c.eta<7)safe=false})}));
+   Q.forEach(o=>Object.keys(o.g).forEach(h=>{const ids=o.g[h].map(c=>c.id),L=scanLanes(ids,l,t,q.cls==='main'?125:70),v=RG.lane[ids[0]];{const hd9='ขาไป'+dirName(v.dx,v.dy)+' ',ds=L.slice(0,2).map(c=>descOf(c.u,c.sp,c.L));part.push(L.length?[hd9+ds.join(' '),hd9+ds[0]]:hd9+TX.none)}L.forEach(c=>{r.list.push({t:c.u.t,th:c.u.P.th,dir:dirName(-c.L.dx,-c.L.dy),d:Math.round(Math.abs(c.d)),v:c.u.v,stop:c.u.v<.3});if(c.u.v>=.3&&c.eta<7)safe=false})}));
    const X=Object.values(RG.xw).filter(c=>Q.includes(c.q)),z=X.find(c=>Object.values(c.z).some(k=>[k.on].concat(k.w).some(b=>RG.inB(b,l,t))));r.xw=z?z.id:'';r.ok=safe;part.unshift(z?(safe?TX.okX:TX.waitX):(safe?TX.vilOk:TX.vilCar));
    if(!z){if(r.onRoad&&W0.tileL(l,t)!==W0.T.CROSS&&q.cls==='main')part.push(TX.onRoad);const a=q.hz?l:t,g=X.map(c=>({c,d:(c.c0+c.c1)/2-a})).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d))[0];if(g)part.push(TX.goX+' '+(q.hz?dirName(g.d,0):dirName(0,g.d))+' '+Math.max(1,Math.round(Math.abs(g.d)))+' ก้าว')}
-   r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถในเมืองอื่น',e);r.txt=TX.far}return r};
+   r.txt=txJoin(part)}catch(e){TF.err++;MW.er('traffic','ฟังรถในเมืองอื่น',e);r.txt=TX.far}return r};
  const cross=(x,y)=>{if(cur)return crossZ(x,y);const r={road:'',onRoad:false,xw:'',ok:false,list:[],txt:''};try{const W0=Wd(),C=CY();if(!W0||!C)return r;const RG=Rg(),p=W0.loc(x,y);if(!p||!MW.zone(x,y)){r.txt=TX.outW;return r}const l=p[0],t=p[1];
    const k=W0.tileL(l,t);r.onRoad=RG.lanesAtL(l,t).length>0;const xz=Object.keys(RG.xw).map(i=>RG.xw[i]).find(q=>l>=q.c0-1&&l<=q.c1+1&&t>=286&&t<=309);r.xw=xz?xz.id:'';
    const part=[];
@@ -26605,11 +26606,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     else{if(r.onRoad&&k!==W0.T.CROSS)part.push(TX.onRoad);let b=null,bd=1e9;Object.keys(RG.xw).forEach(i=>{const q=RG.xw[i],cx=(q.c0+q.c1)/2,dd=Math.abs(cx-l);if(dd<bd){bd=dd;b=q}});
      if(b)part.push(TX.goX+' '+dirName((b.c0+b.c1)/2-l,0)+' '+Math.max(1,Math.round(bd))+' ก้าว')}}
    else{const ls=[];let nm='';if(l>=292&&l<=307&&t>=26&&t<=285){ls.push('vN','vS');nm='ถนนรื่นรมย์'}else{for(let i=0;i<4;i++){const s0=RG.SOIJ[i].t;if(t>=s0&&t<=s0+9){const w=l<296;ls.push(...(w?['s'+(i+1)+'wo','s'+(i+1)+'wi']:['s'+(i+1)+'eo','s'+(i+1)+'ei']));nm='ซอยรื่นรมย์ '+(i+1)}}}
-    if(ls.length){r.road=nm;const L=scanLanes(ls,l,t,70).filter(q=>q.d>=-q.u.P.len);part.push(nm+' '+(L.length?L.slice(0,2).map(q=>descOf(q.u,q.sp,q.L)).join(' '):TX.none));
+    if(ls.length){r.road=nm;const L=scanLanes(ls,l,t,70).filter(q=>q.d>=-q.u.P.len);{const ds=L.slice(0,2).map(q=>descOf(q.u,q.sp,q.L));part.push(L.length?[nm+' '+ds.join(' '),nm+' '+ds[0]]:nm+' '+TX.none)}
      L.forEach(q=>r.list.push({t:q.u.t,th:q.u.P.th,dir:dirName(-q.L.dx,-q.L.dy),d:Math.round(Math.abs(q.d)),v:q.u.v,stop:q.u.v<.3}));const mv=L.some(q=>q.u.v>=.3&&q.eta<6);r.ok=!mv;part.unshift(mv?TX.vilCar:TX.vilOk);
      if(vilEnd)part.push(TX.main+dirName(0,1)+' '+Math.max(1,286-t)+' ก้าว')}
     else{const dd=t<286?286-t:t-309;part.push(TX.far+' '+TX.main+dirName(0,t<286?1:-1)+' '+Math.max(1,dd)+' ก้าว')}}
-   r.txt=part.join(' ')}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
+   r.txt=txJoin(part)}catch(e){TF.err++;MW.er('traffic','ฟังรถและทางข้าม',e);r.txt=TX.far}return r};
  let lastL='',lastLT=0;
  /* กด T ซ้ำได้ข้อความเดิมภายใน 1.5 วินาที = ไม่พูดซ้ำ (ตัวกรองข้อความซ้ำของเกม) ข้อความเปลี่ยน = พูดทันที (ข้อตรวจ V210-2 ข้อ 9) */
  const listen=()=>{try{const r=cross(S.x,S.y),now=Date.now();if(now-lastLT<700)return r.txt;/* กดถี่กว่า 0.7 วินาที = ไม่พูดซ้อน (ข้อตรวจ V210-3 ข้อ 9) */const dup=r.txt===lastL&&now-lastLT<1500;lastL=r.txt;lastLT=now;MW.tell(r.txt,dup?0:1);return r.txt}catch(e){TF.err++;MW.er('traffic','ปุ่มฟังรถ',e);return ''}};
