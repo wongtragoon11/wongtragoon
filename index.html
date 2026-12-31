@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ทำงานแคชเชียร์ เติมสินค้า และบาริสต้าได้ทุกสาขาแล้ว และปรับปรุงระบบ">
-<meta name="ipo-build" content="1798746716837">
+<meta name="ipo-build" content="1798748347817">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -35258,7 +35258,7 @@ yield 0;
  const fixed=zid=>{const s=new Set();for(const w of W)if(w.z===zid&&(w.npc||w.go)&&!w.fo&&!w.fk&&!w.crv&&!(w.mk&&((M.D.get(w.mk)||{}).R>0)))s.add(w.x+','+w.y);return s};
  const okC=(zid,x,y,F)=>{const z=zoneAt(x,y);return !!z&&z.id===zid&&!solidAt(x,y)&&!(heightAt(x,y)>0)&&!/^(water|bridge)$/.test(PV9.__SURF?PV9.__SURF.at(x,y):'')&&!F.has(x+','+y)};
  const plan=d=>{const [n,R]=SZ[d.s],L=kindL(d.z),F=fixed(d.z),o=[],key=d.z+d.x+','+d.y;for(let k=0;k<n*14&&o.length<n;k++){const a=Math.floor(hsh(key,'x'+k)*(2*R+1))-R,b=Math.floor(hsh(key,'y'+k)*(2*R+1))-R;if(Math.max(Math.abs(a),Math.abs(b))<2)continue;const x=d.x+a,y=d.y+b;if(o.some(q=>Math.max(Math.abs(q.x-x),Math.abs(q.y-y))<2)||!okC(d.z,x,y,F))continue;o.push({z:d.z,id:L[o.length%L.length],x,y,dead:0,mk:d.id})}return o};
- let nT=0,nM=null;const nds=()=>{const t=Date.now();if(!nM||t-nT>1500||t<nT){nT=t;nM=new Map();for(const n of ND)if(n.mk)nM.set(n.mk,(nM.get(n.mk)|0)+1)}return nM};/* นับต้นของทุกจุดในการไล่ครั้งเดียว */
+ let nT=0,nL=0,nM=null;const nds=()=>{const t=Date.now();if(!nM||nL!==ND.length||t-nT>1500||t<nT){nT=t;nL=ND.length;nM=new Map();for(const n of ND)if(n.mk)nM.set(n.mk,(nM.get(n.mk)|0)+1)}return nM};/* นับต้นของทุกจุดในการไล่ครั้งเดียว */
  const need=s=>Math.ceil(SZ[s][0]*.7),cutN=f=>{nM=null;for(let i=ND.length-1;i>=0;i--)if(ND[i].mk&&f(ND[i]))ND.splice(i,1)};
  /* ต้นที่เก็บไปแล้วยังคงว่างอยู่จนถึงเวลาขึ้นใหม่ แม้ตัวซ่อมวางคืน */
  const grow=d=>{const was=B.E.get(d.id)||[],L=plan(d);L.forEach(n=>{const q=was.find(w=>w.x===n.x&&w.y===n.y);if(q)n.dead=q.dead});if(was.length)cutN(n=>n.mk===d.id);ND.push(...L);B.E.set(d.id,L);nM=null};
