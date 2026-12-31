@@ -33,22 +33,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ความดังตั้งจากระดับเดิมของไฟล์ต้นฉบับ (ลดส่วนต่างลงครึ่งหนึ่ง) รถหรูเงียบสุด รถสปอร์ตดังสุด เหมือนที่บันทึกมา cab ห้องโดยสารตอนปิดกระจก [ความดังของเสียงข้างนอก ความถี่ตัดเสียงแหลม] rx ระยะที่คนอื่นได้ยินเครื่อง (ก้าว) */
  const CT=[
   {k:'eco',n:'รถเก๋งเล็ก 4 ประตู เครื่อง 1.6 ลิตร',sz:'รถเล็ก',L:4,W:2,fr:1,kg:1050,seat:5,lux:1,V:[40,70,105,150],R:20,a0:6,P:130,cd:.7,ab:7,tv:30,tank:50,cons:7.5,idl:.8,fu:'g95',p:250,id:850,rd:6200,ex:.55,
-   dr:['r_mwcdeo_1','r_mwcdec_1','mwrcdoe','mwrcdce'],f:['r_lnc0i_1','r_lnc0e_1','r_lnc0s_1','r_lnc0t_1','r_lnc0o_1','r_lnc0p_1'],sd:[4,4],g:[.34,.45,.62,.9,.52,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:45,
+   dr:['r_mwcdeo_1','r_mwcdec_1','mwrcdoe','mwrcdce'],rr:['r_mwcreo_1','r_mwcrec_1','mwrcreo','mwrcrec'],f:['r_lnc0i_1','r_lnc0e_1','r_lnc0s_1','r_lnc0t_1','r_lnc0o_1','r_lnc0p_1'],sd:[4,4],g:[.34,.45,.62,.9,.52,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:45,
    src:'เสียงเครื่องบันทึกจากรถเก๋ง Tofaş Doğan SLX เครื่องสี่สูบ 1.6 ลิตร'},
   {k:'mid',n:'รถเก๋งขนาดกลาง เครื่อง 1.8 ลิตร',sz:'รถขนาดกลาง',L:5,W:2,fr:1,kg:1300,seat:5,lux:3,V:[45,80,120,180],R:22,a0:6.5,P:150,cd:.65,ab:7.5,tv:30,tank:50,cons:7,idl:.8,fu:'g95',p:420,id:800,rd:6500,ex:.55,
-   dr:['r_mwcdmo_1','r_mwcdmc_1','mwrcdom','mwrcdcm'],f:['r_lnc1i_1','r_lnc1e_1','r_lnc1s_1','r_lnc1s_1','r_lnc1o_1','r_lnc1p_1'],sd:[1.509,1.509],g:[.33,.43,.9,.9,.54,.41],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
+   dr:['r_mwcdmo_1','r_mwcdmc_1','mwrcdom','mwrcdcm'],rr:['r_mwcrmo_1','r_mwcrmc_1','mwrcrmo','mwrcrmc'],f:['r_lnc1i_1','r_lnc1e_1','r_lnc1s_1','r_lnc1s_1','r_lnc1o_1','r_lnc1p_1'],sd:[1.509,1.509],g:[.33,.43,.9,.9,.54,.41],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
    src:'เสียงเครื่องจากชุดรถเก๋งตำรวจรุ่นซูเปอร์ของเกมต้นทาง (ใช้เฉพาะเสียงเครื่อง ไม่มีไซเรน) เสียงสตาร์ทจากชุดรถ BMV'},
   {k:'van',n:'รถตู้ 12 ที่นั่ง เครื่องดีเซล',sz:'รถใหญ่',L:5,W:2,fr:1,kg:2300,seat:12,lux:2,V:[35,65,100,150],R:18,a0:5.5,P:185,cd:1.6,ab:6.5,tv:25,tank:70,cons:10.5,idl:1,fu:'dsl',p:500,id:750,rd:4200,ex:.55,
-   dr:['r_mwcdvo_1','r_mwcdvc_1','mwrcdov','mwrcdcv'],ps:['r_mwcsvo_1','r_mwcsvc_1','mwrcsvo','mwrcsvc'],f:['r_lnc2i_1','r_lnc2e_1','r_lnc2s_1','r_lnc2t_1','r_lnc2o_1','r_lnc2o_1'],sd:[4,4],g:[.4,.6,.76,.53,.73,.73],hn:'r_lnchn_1',hp:'mwrchb',cab:[.36,1200],rx:70,
+   dr:['r_mwcdvo_1','r_mwcdvc_1','mwrcdov','mwrcdcv'],ps:['r_mwcsvo_1','r_mwcsvc_1','mwrcsvo','mwrcsvc'],rr:['r_mwcrto_1','r_mwcrvc_1','mwrcrto','mwrcrvc'],f:['r_lnc2i_1','r_lnc2e_1','r_lnc2s_1','r_lnc2t_1','r_lnc2o_1','r_lnc2o_1'],sd:[4,4],g:[.4,.6,.76,.53,.73,.73],hn:'r_lnchn_1',hp:'mwrchb',cab:[.36,1200],rx:70,
    src:'เสียงเครื่องดีเซลจากชุดรถ BMV ของเกมต้นทาง ตัวจำแนกเสียงฟังแล้วเป็นเสียงเครื่องแบบรถบรรทุกหรือรถโดยสาร'},
   {k:'trk',n:'รถบรรทุกหกล้อ เครื่องดีเซล',sz:'รถใหญ่มาก',L:8,W:3,fr:1,kg:6000,seat:3,lux:1,V:[20,40,60,90],R:12,a0:4.5,P:380,cd:4.5,ab:5.5,tv:20,tank:100,cons:20,idl:2,fu:'dsl',p:700,id:650,rd:2800,ex:.55,
    dr:['r_mwcdto_1','r_mwcdtc_1','mwrcdot','mwrcdct'],rr:['r_mwcrto_1','r_mwcrtc_1','mwrcrto','mwrcrtc'],f:['r_lnc5i_1','r_lnc5e_1','r_lnc5s_1','r_lnc5t_1','r_lnc5o_1','r_lnc5o_1'],sd:[4,4],g:[.37,.8,.51,.8,.28,.28],hn:'r_lnchn_1',hp:'mwrchb',cab:[.45,1400],rx:90,
    src:'เสียงเครื่องจากชุดรถบรรทุกของเกมต้นทาง ตัวจำแนกเสียงฟังแล้วเป็นรถบรรทุก เสียงดับเครื่องจากชุดรถ BMV'},
   {k:'lux',n:'รถหรูขนาดใหญ่ 4 ประตู ห้องโดยสารเงียบ',sz:'รถขนาดกลางค่อนใหญ่',L:5,W:2,fr:2,kg:1750,seat:5,lux:5,V:[55,95,145,230],R:25,a0:8.5,P:300,cd:.62,ab:9,tv:30,tank:66,cons:9,idl:.9,fu:'g95',p:900,id:700,rd:6500,ex:.55,
-   dr:['r_mwcdlo_1','r_mwcdlc_1','mwrcdol','mwrcdcl'],f:['r_lnc3i_1','r_lnc3e_1','r_lnc3s_1','r_lnc3t_1','r_lnc3o_1','r_lnc3p_1'],sd:[4,4],g:[.19,.31,.89,.79,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.16,750],rx:45,
+   dr:['r_mwcdlo_1','r_mwcdlc_1','mwrcdol','mwrcdcl'],rr:['r_mwcrlo_1','r_mwcrlc_1','mwrcrlo','mwrcrlc'],f:['r_lnc3i_1','r_lnc3e_1','r_lnc3s_1','r_lnc3t_1','r_lnc3o_1','r_lnc3p_1'],sd:[4,4],g:[.19,.31,.89,.79,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.16,750],rx:45,
    src:'เสียงเครื่องจากชุดรถเก๋งตำรวจของเกมต้นทาง ห้องโดยสารเงียบที่สุดในชุด (ใช้เฉพาะเสียงเครื่อง ไม่มีไซเรน)'},
   {k:'spt',n:'รถสปอร์ต 2 ประตู เสียงเครื่องดังกระหึ่ม',sz:'รถขนาดกลาง',L:5,W:2,fr:2,kg:1700,seat:4,lux:4,V:[70,115,170,250],R:25,a0:9,P:380,cd:.6,ab:10,tv:35,tank:60,cons:14,idl:1.4,fu:'g95',p:1500,id:750,rd:7000,ex:.55,
-   dr:['r_mwcdso_1','r_mwcdsc_1','mwrcdos','mwrcdcs'],f:['r_lnc4i_1','r_lnc4e_1','r_lnc4s_1','r_lnc4t_1','r_lnc4o_1','r_lnc4p_1'],sd:[1.547,1.582],g:[.69,.9,.8,.9,.74,.9],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
+   dr:['r_mwcdso_1','r_mwcdsc_1','mwrcdos','mwrcdcs'],rr:['r_mwcrso_1','r_mwcrsc_1','mwrcrso','mwrcrsc'],f:['r_lnc4i_1','r_lnc4e_1','r_lnc4s_1','r_lnc4t_1','r_lnc4o_1','r_lnc4p_1'],sd:[1.547,1.582],g:[.69,.9,.8,.9,.74,.9],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
    src:'เสียงเครื่องจากชุดรถ ford ของเกมต้นทาง เสียงดังที่สุดในชุดทั้งในและนอกรถ'},
   /* รอบ 249 (ผู้บงการสั่ง 19 ธ.ค. 2569 19:48 "อันไหนไม่มีก็สร้างขึ้นมา ทำเลย" และ 19:51 "ต้องทำงานได้เหมือนคันอื่น มีงานให้ทำ รับออเดอร์ได้"): รถเพิ่ม 3 คันต่อท้ายตาราง (ห้ามแทรกกลาง เซฟและข้อมูลบนเซิร์ฟเวอร์เก็บเลขลำดับคัน)
      ขนาดจริง: รถบัสเล็ก 30 ที่นั่งแบบ Toyota Coaster ยาว 6.99 กว้าง 2.08 เมตร ถังน้ำมัน 95 ลิตร / รถกระบะ 4 ประตูแบบ Toyota Hilux Revo ดีเซล 2.4 ลิตร ยาว 5.3 กว้าง 1.86 เมตร ถัง 80 ลิตร / รถอเนกประสงค์ตามเสียงที่บันทึกจากรถ Ford Edge เครื่อง V6 3.5 ลิตร 209 กิโลวัตต์
@@ -58,10 +58,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    dr:['r_mwbdo_2','r_mwcbdc_1','mwrcdob','mwrcdcb'],f:['r_mwcbsi_1','r_mwcbse_1','r_mwcbss_1','r_mwcbss_1','r_lnc5o_1','r_lnc5o_1'],sd:[5.85,5.85],g:[.36,.85,.57,.62,.28,.28],hn:'r_lnchn_1',hp:'mwrchb',cab:[.4,1300],rx:90,
    src:'เสียงเครื่องบันทึกจากรถบัสจริง ในรถฟังผ่านห้องโดยสาร ประตูพับแบบรถบัส มีเบรกลมตอนจอด เสียงดับเครื่องใช้ชุดเดียวกับรถบรรทุกหกล้อ'},
   {k:'pkp',n:'รถกระบะ 4 ประตู เครื่องดีเซล 2.4 ลิตร',sz:'รถขนาดกลาง',L:5,W:2,fr:1,kg:1950,seat:5,lux:2,V:[40,70,110,170],R:18,a0:6,P:110,cd:1.3,ab:7,tv:28,tank:80,cons:8.5,idl:.9,fu:'dsl',p:280,id:800,rd:4200,ex:.55,
-   dr:['r_mwcdpo_1','r_mwcdpc_1','mwrcdop','mwrcdcp'],f:['r_mwcpki_1','r_mwcpke_1','r_mwcpks_1','r_mwcpks_1','r_lnc5o_1','r_lnc5o_1'],sd:[2.4,2.4],g:[.63,.54,.52,.5,.28,.28],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
+   dr:['r_mwcdpo_1','r_mwcdpc_1','mwrcdop','mwrcdcp'],rr:['r_mwcrpo_1','r_mwcrpc_1','mwrcrpo','mwrcrpc'],f:['r_mwcpki_1','r_mwcpke_1','r_mwcpks_1','r_mwcpks_1','r_lnc5o_1','r_lnc5o_1'],sd:[2.4,2.4],g:[.63,.54,.52,.5,.28,.28],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.32,1100],rx:70,
    src:'เสียงเครื่องดีเซลบันทึกจากรถบรรทุกจริง ในรถฟังผ่านห้องโดยสาร เสียงปิดประตูบันทึกจากรถกระบะ Ford ปี 1962 เสียงดับเครื่องใช้ชุดเดียวกับรถบรรทุกหกล้อ'},
   {k:'suv',n:'รถอเนกประสงค์ 7 ที่นั่ง เครื่องเบนซิน 3.5 ลิตร',sz:'รถขนาดกลางค่อนใหญ่',L:5,W:2,fr:1,kg:1950,seat:7,lux:4,V:[50,85,130,200],R:22,a0:7.5,P:209,cd:.95,ab:8,tv:30,tank:72,cons:11,idl:1.1,fu:'g95',p:640,id:700,rd:6500,ex:.55,
-   dr:['r_mwcduo_1','r_mwcduc_1','mwrcdou','mwrcdcu'],f:['r_mwcsue_1','r_mwcsue_1','r_mwcsus_1','r_mwcsus_1','r_lnc3o_1','r_lnc3p_1'],sd:[1.1,1.1],g:[.25,.31,.41,.41,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
+   dr:['r_mwcduo_1','r_mwcduc_1','mwrcdou','mwrcdcu'],rr:['r_mwcruo_1','r_mwcruc_1','mwrcruo','mwrcruc'],f:['r_mwcsue_1','r_mwcsue_1','r_mwcsus_1','r_mwcsus_1','r_lnc3o_1','r_lnc3p_1'],sd:[1.1,1.1],g:[.25,.31,.41,.41,.74,.35],hn:'r_mwthorn_1',hp:'mwthorn',cab:[.25,950],rx:45,
    src:'เสียงเครื่องบันทึกจากรถเอสยูวี Ford Edge เครื่อง V6 ในรถและนอกรถใช้เสียงเดียวกัน เสียงดับเครื่องใช้ชุดเดียวกับรถหรู'}];
  const SHARED=['r_lncdo_1','r_lncdc_1','r_lncbl_1','r_lnclf_1','r_lncrf_1','r_lncwd_1','r_lncwu_1','r_mwrevb_1','r_mwtbrk_1','r_mwair_1'];/* รอบ 228: เสียงเตือนถอยหลัง ยางลากตอนเบรกแรง ลมเบรกรถบรรทุก (โหลดพร้อมรถ คนรอบตัวได้ยินด้วย) */
  /* ที่มาของราคาเช่า (อ้างอิงเต็มอยู่ที่ docs/reports/round223.md round224.md round249.md) รอบ 266 ย่อเป็นบรรทัดสั้น */
@@ -83,7 +83,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const U9=()=>{try{return window.__AUDIO||null}catch(e){return null}};
  const H2=()=>{try{return typeof HOOK!=='undefined'&&HOOK.eng2?HOOK.eng2:null}catch(e){return null}};
  const want=f=>{try{const U=U9();if(f&&U&&U.knWant)U.knWant(f,1)}catch(e){}};
- const DR0=['r_lncdo_1','r_lncdc_1','mwrcdo','mwrcdc'];/* รอบ 248: เสียงประตูตามรุ่นรถ [เปิด ปิด รหัสคนรอบตัวได้ยินตอนเปิด ตอนปิด] w ว่าง=ประตูคนขับ p=ประตูผู้โดยสาร (รถตู้ใช้ประตูสไลด์) r=ประตูท้าย (มีเฉพาะรถบรรทุก ไม่มีคืน null) รุ่นที่ไม่มีข้อมูลใช้เสียงเดิม DR0 */const drOf=(t,w)=>{const T=CT[t],A=T?(w==='r'?T.rr:w==='p'?(T.ps||T.dr):T.dr):null;return Array.isArray(A)&&A.length===4&&A.every(x=>typeof x==='string'&&x)?A:(w==='r'?null:DR0)};const wantAll=t=>{const T=CT[t]||TY();T.f.concat([T.hn],SHARED,(T.dr||[]).slice(0,2),(T.ps||[]).slice(0,2),(T.rr||[]).slice(0,2),XF[T.k]?[XF[T.k][0]]:[]).forEach(want)};
+ const DR0=['r_lncdo_1','r_lncdc_1','mwrcdo','mwrcdc'];/* รอบ 248: เสียงประตูตามรุ่นรถ [เปิด ปิด รหัสคนรอบตัวได้ยินตอนเปิด ตอนปิด] w ว่าง=ประตูคนขับ p=ประตูผู้โดยสาร (รถตู้ใช้ประตูสไลด์) r=ประตูท้ายหรือฝาท้าย (รอบ 370 มีทุกรุ่น เว้นรถบัสเล็ก ไม่มีคืน null) รุ่นที่ไม่มีข้อมูลใช้เสียงเดิม DR0 */const drOf=(t,w)=>{const T=CT[t],A=T?(w==='r'?T.rr:w==='p'?(T.ps||T.dr):T.dr):null;return Array.isArray(A)&&A.length===4&&A.every(x=>typeof x==='string'&&x)?A:(w==='r'?null:DR0)};const wantAll=t=>{const T=CT[t]||TY();T.f.concat([T.hn],SHARED,(T.dr||[]).slice(0,2),(T.ps||[]).slice(0,2),(T.rr||[]).slice(0,2),XF[T.k]?[XF[T.k][0]]:[]).forEach(want)};
  const sNow=()=>{try{const v=TMs().sNow();return Number.isFinite(v)?v:Date.now()}catch(e){return Date.now()}};
  const nf=n=>{try{const E=EC();return E&&E.fmtN?E.fmtN(n):String(n)}catch(e){return String(n)}};
  const kmh=v=>Math.round(v*KMH);

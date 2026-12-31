@@ -1,0 +1,162 @@
+{
+ "meta": {
+  "r_mwcreo_1": {
+   "d": 0.65,
+   "l": null,
+   "bytes": 5686,
+   "info": {
+    "src": "174826.wav",
+    "gain_db": 5.7,
+    "peak": 0.94,
+    "phone_db": -16.3
+   }
+  },
+  "r_mwcrec_1": {
+   "d": 0.76,
+   "l": null,
+   "bytes": 6731,
+   "info": {
+    "src": "174837.wav",
+    "gain_db": -1.6,
+    "peak": 0.87,
+    "phone_db": -15.4
+   }
+  },
+  "r_mwcrmo_1": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "344602.wav",
+    "gain_db": 9.1,
+    "peak": 0.92,
+    "phone_db": -15.9
+   }
+  },
+  "r_mwcrmc_1": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "433591.wav",
+    "gain_db": 14.9,
+    "peak": 0.96,
+    "phone_db": -16.2
+   }
+  },
+  "r_mwcrlo_1": {
+   "d": 3.0,
+   "l": null,
+   "bytes": 24494,
+   "info": {
+    "src": "158458.wav",
+    "gain_db": 5.6,
+    "peak": 0.92,
+    "phone_db": -15.9
+   }
+  },
+  "r_mwcrlc_1": {
+   "d": 0.85,
+   "l": null,
+   "bytes": 7358,
+   "info": {
+    "src": "158458.wav",
+    "gain_db": 1.2,
+    "peak": 0.91,
+    "phone_db": -15.2
+   }
+  },
+  "r_mwcrso_1": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "211915.wav",
+    "gain_db": 23.8,
+    "peak": 0.91,
+    "phone_db": -17.3
+   }
+  },
+  "r_mwcrsc_1": {
+   "d": 0.5,
+   "l": null,
+   "bytes": 4641,
+   "info": {
+    "src": "211915.wav",
+    "gain_db": 5.7,
+    "peak": 0.93,
+    "phone_db": -16.8
+   }
+  },
+  "r_mwcruo_1": {
+   "d": 1.25,
+   "l": null,
+   "bytes": 10493,
+   "info": {
+    "src": "174826.wav",
+    "gain_db": 11.6,
+    "peak": 0.92,
+    "phone_db": -15.7
+   }
+  },
+  "r_mwcruc_1": {
+   "d": 0.7,
+   "l": null,
+   "bytes": 6104,
+   "info": {
+    "src": "322923.wav",
+    "gain_db": 8.0,
+    "peak": 0.91,
+    "phone_db": -15.6
+   }
+  },
+  "r_mwcrvc_1": {
+   "d": 1.6,
+   "l": null,
+   "bytes": 13418,
+   "info": {
+    "src": "425847.wav",
+    "gain_db": 2.5,
+    "peak": 0.95,
+    "phone_db": -15.6
+   }
+  },
+  "r_mwcrpo_1": {
+   "d": 0.95,
+   "l": null,
+   "bytes": 8194,
+   "info": {
+    "src": "162725.wav",
+    "gain_db": 4.7,
+    "peak": 0.89,
+    "phone_db": -15.6
+   }
+  },
+  "r_mwcrpc_1": {
+   "d": 1.2,
+   "l": null,
+   "bytes": 10075,
+   "info": {
+    "src": "379916.wav",
+    "gain_db": 3.6,
+    "peak": 0.94,
+    "phone_db": -15.7
+   }
+  }
+ },
+ "cred": {
+  "r_mwcreo_1": "Freesound เลขเสียง 174826 ชื่อ MITSUBISHI IMIEV electric car HATCHBACK lever int.wav ผู้บันทึก jakobthiesen ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/174826/) ใช้เป็นเปิดฝาท้ายรถเก๋งเล็ก ตัดวินาทีที่ 6.42 ถึง 7.07 กดยอดแหลมร้อยละ 0.77 ของไฟล์ ปรับความดัง +5.7 dB รอบ 370",
+  "r_mwcrec_1": "Freesound เลขเสียง 174837 ชื่อ MITSUBISHI IMIEV electric car HATCHBACK close.wav ผู้บันทึก jakobthiesen ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/174837/) ใช้เป็นปิดฝาท้ายรถเก๋งเล็ก ตัดวินาทีที่ 0.80 ถึง 1.56 ปรับความดัง -1.6 dB รอบ 370",
+  "r_mwcrmo_1": "Freesound เลขเสียง 344602 ชื่อ Opening_Car_Trunk.wav ผู้บันทึก vcspran ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/344602/) ใช้เป็นเปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง ตัดวินาทีที่ 0.15 ถึง 0.75 กดยอดแหลมร้อยละ 0.42 ของไฟล์ ปรับความดัง +9.1 dB รอบ 370",
+  "r_mwcrmc_1": "Freesound เลขเสียง 433591 ชื่อ Car Trunk ผู้บันทึก jacklmurr27 ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/433591/) ใช้เป็นปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง ตัดวินาทีที่ 4.29 ถึง 4.89 กดยอดแหลมร้อยละ 1.40 ของไฟล์ ปรับความดัง +14.9 dB รอบ 370",
+  "r_mwcrlo_1": "Freesound เลขเสียง 158458 ชื่อ sfx-door-1.wav ผู้บันทึก davilca ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/158458/) ใช้เป็นเปิดฝาท้ายรถหรู โช้คยกฝาขึ้นช้าๆ ตัดวินาทีที่ 0.29 ถึง 3.29 กดยอดแหลมร้อยละ 0.18 ของไฟล์ ปรับความดัง +5.6 dB รอบ 370",
+  "r_mwcrlc_1": "Freesound เลขเสียง 158458 ชื่อ sfx-door-1.wav ผู้บันทึก davilca ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/158458/) ใช้เป็นปิดฝาท้ายรถหรู ตัดวินาทีที่ 8.54 ถึง 9.39 กดยอดแหลมร้อยละ 0.09 ของไฟล์ ปรับความดัง +1.2 dB รอบ 370",
+  "r_mwcrso_1": "Freesound เลขเสียง 211915 ชื่อ car_trunk_C.mp3 ผู้บันทึก Taira Komori ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/211915/) ใช้เป็นปลดสลักฝาท้ายรถสปอร์ต ตัดวินาทีที่ 0.57 ถึง 0.97 กดยอดแหลมร้อยละ 2.51 ของไฟล์ ปรับความดัง +23.8 dB รอบ 370",
+  "r_mwcrsc_1": "Freesound เลขเสียง 211915 ชื่อ car_trunk_C.mp3 ผู้บันทึก Taira Komori ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/211915/) ใช้เป็นปิดฝาท้ายรถสปอร์ต ตัดวินาทีที่ 1.35 ถึง 1.85 ยกเสียงแหลมให้ชัด กดยอดแหลมร้อยละ 2.20 ของไฟล์ ปรับความดัง +5.7 dB รอบ 370",
+  "r_mwcruo_1": "Freesound เลขเสียง 174826 ชื่อ MITSUBISHI IMIEV electric car HATCHBACK lever int.wav ผู้บันทึก jakobthiesen ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/174826/) ใช้เป็นเปิดประตูท้ายบานยกรถอเนกประสงค์ ตัดวินาทีที่ 2.75 ถึง 4.00 กดยอดแหลมร้อยละ 0.38 ของไฟล์ ปรับความดัง +11.6 dB รอบ 370",
+  "r_mwcruc_1": "Freesound เลขเสียง 322923 ชื่อ Shutting car hatchback (2003 Forester) ผู้บันทึก jedspear ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/322923/) ใช้เป็นปิดประตูท้ายบานยกรถอเนกประสงค์ ตัดวินาทีที่ 1.74 ถึง 2.44 กดยอดแหลมร้อยละ 0.30 ของไฟล์ ปรับความดัง +8.0 dB รอบ 370",
+  "r_mwcrvc_1": "Freesound เลขเสียง 425847 ชื่อ Renault Master F3500 dCi135 Foley Trunk Door Close Mono.wav ผู้บันทึก Soundholder ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/425847/) ใช้เป็นปิดประตูท้ายรถตู้ ตัดวินาทีที่ 2.04 ถึง 3.64 กดยอดแหลมร้อยละ 0.91 ของไฟล์ ปรับความดัง +2.5 dB รอบ 370",
+  "r_mwcrpo_1": "Freesound เลขเสียง 162725 ชื่อ City Droping of Truck Tailgate.wav ผู้บันทึก synthetic-oz ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/162725/) ใช้เป็นปล่อยฝาท้ายกระบะลง ตัดวินาทีที่ 0.62 ถึง 1.57 กดยอดแหลมร้อยละ 0.09 ของไฟล์ ปรับความดัง +4.7 dB รอบ 370",
+  "r_mwcrpc_1": "Freesound เลขเสียง 379916 ชื่อ Open & Close Car Door in Large Shed.wav ผู้บันทึก theneedle.tv ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/379916/) ใช้เป็นปิดฝาท้ายกระบะ (บันทึกจากประตูรถจริงปิดในโรงรถ ใช้แทนเพราะยังไม่มีไฟล์ฝาท้ายกระบะปิดที่สะอาด) ตัดวินาทีที่ 3.72 ถึง 4.92 กดยอดแหลมร้อยละ 0.26 ของไฟล์ ปรับความดัง +3.6 dB รอบ 370"
+ }
+}
