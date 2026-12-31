@@ -1,9 +1,15 @@
 {
  "r": "371",
- "doing": "ตรวจเมืองใหม่ริมบึงด้วยบอทเดินแบบผู้เล่น แก้ข้อมูลเมือง tools/towns/rimbueng.js เป็นหลัก ยังไม่แตะ districtSystem carSystem",
+ "doing": "ตรวจทุกแผนที่ด้วยบอทหลายคนมีหู (tools/scout.js ใหม่) แก้ตัวหาเส้นทางเขตใหม่มองไม่เห็นของที่สร้างเพิ่ม B371-01 (districtSystem.js bfs path, game-data.js mkLive) เตียงพูดว่าม้านั่ง B371-02 (lifeSystem bodySystem maker-parts)",
  "state": "on",
- "files": [],
- "t": 1798742591389,
+ "files": [
+  "src/game/game-data.js",
+  "src/game/maker-parts.js",
+  "src/modern/systems/bodySystem.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/lifeSystem.js"
+ ],
+ "t": 1798743844069,
  "branch": "round371",
  "sha": "a3e41c37c4f4"
 }
