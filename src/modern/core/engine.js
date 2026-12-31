@@ -39,6 +39,9 @@ try{(()=>{
  MW.txtBad=t=>{try{if(typeof t!=='string'||!t.trim()||XBAD.test(t))return true;const A9=MW.sys.act;return !!(A9&&A9.SAYRX&&A9.SAYRX.test(t))}catch(e){return true}};
  MW.npcOk=(H,D)=>{try{return Object.keys(H).every(t=>NPC7[t]===H[t]&&NPCDO[t]===D[t])}catch(e){return false}};
  MW.here=()=>!!MW.zone(S.x,S.y);
+ /* รอบ 368 (B368-01 ผู้บงการแจ้ง 1 ม.ค. 2570 01:33 ถูกเอาลงจากรถเอง): ตอนนี้อยู่บนยานพาหนะไหม (ขับเอง นั่งไปกับคนอื่น มอเตอร์ไซค์ วิน รถไฟ รถไฟฟ้า เรือ) ถามที่นี่ที่เดียว
+    ตัวซ่อมทุกตัวที่ย้ายคนออกจากช่องที่ยืนไม่ได้ต้องถามก่อนเสมอ รถขับผ่านพุ่มไม้ รั้ว และเกาะกลางได้ ช่องใต้รถจึงไม่ใช่ช่องที่คนยืน */
+ MW.aboard=()=>{try{const s=MW.sys;return ['car','bike','train','rail','isle'].some(k=>s[k]&&typeof s[k].on==='function'&&s[k].on())||!!(s.phone&&s.phone.ride&&s.phone.ride()&&s.phone.ride().ph==='ride')}catch(e){return false}};
  MW.ok=()=>{try{return !!(MW.OPEN||devAcct())}catch(e){return false}};
  /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
  MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.wetAt=k=>k;/* รอบ 266: พื้นเปียก (ระบบอากาศเขียนทับ) */MW.where=()=>'';MW.preSave=()=>0;MW.vo=()=>false;/* รอบ 319: ถึงจังหวะที่คนในเมืองพูด MW.vo(เรื่อง,ข้อมูล) (ระบบชาวเมืองเขียนทับ) */

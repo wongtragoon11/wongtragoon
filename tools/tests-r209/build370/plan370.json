@@ -1,0 +1,67 @@
+{
+ "r_mwcreo_1": {
+  "kind": "item",
+  "as": "เปิดฝาท้ายรถเก๋งเล็ก",
+  "want": "Drawer open or close|Door|Power windows, electric windows"
+ },
+ "r_mwcrec_1": {
+  "kind": "item",
+  "as": "ปิดฝาท้ายรถเก๋งเล็ก",
+  "want": "Slam|Thump, thud|Door"
+ },
+ "r_mwcrmo_1": {
+  "kind": "item",
+  "as": "เปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง",
+  "want": "Car|Door|Clickety-clack|Vehicle"
+ },
+ "r_mwcrmc_1": {
+  "kind": "item",
+  "as": "ปิดฝากระโปรงท้ายรถเก๋งขนาดกลาง",
+  "want": "Slam|Door|Thunk"
+ },
+ "r_mwcrlo_1": {
+  "kind": "item",
+  "as": "เปิดฝาท้ายรถหรู",
+  "want": "Power windows, electric windows|Drawer open or close|Sliding door|Door"
+ },
+ "r_mwcrlc_1": {
+  "kind": "item",
+  "as": "ปิดฝาท้ายรถหรู",
+  "want": "Slam|Thump, thud"
+ },
+ "r_mwcrso_1": {
+  "kind": "item",
+  "as": "ปลดสลักฝาท้ายรถสปอร์ต",
+  "want": "Whack, thwack|Slam|Thump, thud"
+ },
+ "r_mwcrsc_1": {
+  "kind": "item",
+  "as": "ปิดฝาท้ายรถสปอร์ต",
+  "want": "Slam|Thunk|Thump, thud"
+ },
+ "r_mwcruo_1": {
+  "kind": "item",
+  "as": "เปิดประตูท้ายรถอเนกประสงค์",
+  "want": "Drawer open or close|Power windows, electric windows|Sliding door"
+ },
+ "r_mwcruc_1": {
+  "kind": "item",
+  "as": "ปิดประตูท้ายรถอเนกประสงค์",
+  "want": "Slam|Thump, thud|Door"
+ },
+ "r_mwcrvc_1": {
+  "kind": "item",
+  "as": "ปิดประตูท้ายรถตู้",
+  "want": "Slam|Door"
+ },
+ "r_mwcrpo_1": {
+  "kind": "item",
+  "as": "ปล่อยฝาท้ายกระบะลง",
+  "want": "Sliding door|Slam|Door"
+ },
+ "r_mwcrpc_1": {
+  "kind": "item",
+  "as": "ปิดฝาท้ายกระบะ",
+  "want": "Slam|Thump, thud|Door"
+ }
+}

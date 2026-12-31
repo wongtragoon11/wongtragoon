@@ -1,6 +1,6 @@
 // รอบ 246: รถยนต์ขับได้ทุกย่าน ร้านเช่ารถและปั๊มน้ำมันทุกย่าน งานขับรถทุกย่าน (ย่านแสงตะวัน ย่านสถานีรถไฟอยุธยา เกาะเมืองอยุธยา)
 // ใช้: node tools/tests-r209/r246/t_car246.js index.html   ผู้เล่น 1 คน เปิดเกมแบบเดียวกับที่ผู้เล่นเจอจริง (ช่องส่วนตัวปิด) กดปุ่มจริง Enter 3 1 ลูกศร Esc Backspace C M เลือกรายการในเมนู
-// โครงคัดลอกจาก r245/t_dv245.js และ r244/t_br244.js ข้อที่ตั้งค่าในหน่วยความจำแทนการรอจริง: น้ำมันเหลือน้อย (แทนขับจนน้ำมันหมด) และงานเด้งทันที (DV.next=0)
+// โครงคัดลอกจาก r245/t_dv245.js และ r244/t_br244.js ข้อที่ตั้งค่าในหน่วยความจำแทนการรอจริง: น้ำมันเหลือน้อย (แทนขับจนน้ำมันหมด) และงานเด้งทันที (DV.next=0) รอบ 368: งานข้ามเมืองได้แล้ว ชุดนี้ล็อกให้งานอยู่ในเมืองเดียว (DV.far=0) งานข้ามเมืองทดสอบใน r368/t_town368.js
 process.env.IPO_PRIV = '1';
 const LIB = require('../r201/lib'), done = LIB.done;
 const T = (n, c, i) => { console.log((c ? 'ผ่าน ' : 'ตก ') + String(n).split(' ')[0]); return LIB.T(n, c, i) };
@@ -45,7 +45,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   await playMode(A); await key(A, 'c', 450); await pick(A, /^แอปงานขับรถ/); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500);
   r = await A.ev(`({on:${PH}.DV.on,z:${PH}.DV.z})`);
   T('ค5 เปิดรับงานขับรถในย่านแสงตะวันได้ (เดิมรับได้เฉพาะย่านรื่นรมย์)', r.on === 1 && r.z === 'mw2' && y.some(t => /^เปิดรับงานขับรถแล้ว/.test(t)), { r, y });
-  await playMode(A); await A.ev(`(${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 40000);
+  await playMode(A); await A.ev(`(${PH}.DV.far=0,${PH}.DV.next=0,1)`); let ok = await wait(A, `!!${PH}.DV.off`, 40000);
   const off = await A.ev(`${PH}.DV.off?${PH}.DV.off.j:null`);
   T('ค6 งานเด้งในย่านแสงตะวัน จุดรับและที่หมายอยู่ในย่านแสงตะวัน มีระยะทางและค่าโดยสาร', ok && !!off && off.fare > 0 && off.m > 0 && [off.p, off.d].every(p => p.x >= 12601 && p.x <= 13201 && p.y >= 40000 && p.y <= 40600), { off });
   await playMode(A); await key(A, 'c', 450); y = await hearA(() => pick(A, /^มีงานขับรถรอกดรับ/), 500);

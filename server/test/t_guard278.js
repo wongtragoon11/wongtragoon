@@ -2,7 +2,7 @@
 // ชุดทดสอบตัวกันและตัวซ่อมของเซิร์ฟเวอร์รอบ 278 (กฎเหล็กข้อ 27 ผู้บงการสั่ง 24 ธ.ค. 2569 "ทุกอย่างเลย ต้องมีตัวกันตัวซ่อม แล้วต้องรัดกุมด้วย")
 // เปิดเซิร์ฟเวอร์ตัวจริงครบทุกระบบ แล้วแกล้งทำพังจริงทีละตัว ต้องเห็นครบสามจังหวะ: ฟ้อง ซ่อม เงียบ และของที่ระบบนั้นดูแลยังใช้ได้จริง
 // รายชื่อมาจากทะเบียนของเซิร์ฟเวอร์เอง เพิ่มตัวกันใหม่แล้วไม่มีข้อที่แกล้งทำพังในไฟล์นี้ = ตก
-// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 78 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_guard278.js   ต้องขึ้น ผ่าน 79 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createServer, pushId } = require('../src/server'), { Guards, base } = require('../src/guards'), money = require('../src/money'), items = require('../src/items'), realm = require('../src/realm'), truth = require('../src/truth'), link = require('../src/link'), watch = require('../src/watch'), crowd = require('../src/crowd'), inbox = require('../src/inbox'), WebSocket = require('../vendor/ws'), { device, fresh } = require('./led278');
 const RF = path.join(__dirname, '..', '..', 'firebase.rules'), sleep = ms => new Promise(r => setTimeout(r, ms)), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-')); let P = 0, F = 0;
@@ -35,6 +35,7 @@ const ok = (c, n, i) => { if (c) P++; else { F++; console.log('ไม่ผ่�
     conn_ip: { brk: () => X.perIp.set('9.9.9.9', 80), use: async () => { const c = await conn('gB'); const r = !X.perIp.has('9.9.9.9') && [...X.perIp.values()].reduce((a, b) => a + b, 0) === X.conns.size; c.ws.close(); await sleep(60); return r; } },
     conn_dead: { twice: 1, brk: async () => { const c = await conn('gC'), sc = [...X.conns].pop(), L = sc.ws.listeners('close'); sc.ws.removeAllListeners('close'); c.ws.terminate(); for (let i = 0; i < 100 && sc.ws.readyState !== 3; i++) await sleep(20); L.forEach(f => sc.ws.on('close', f)); }, use: () => X.conns.size === 1 && [...X.perIp.values()].reduce((a, b) => a + b, 0) === 1 },
     send_on: { brk: () => { X.unarm(); X.tickT -= 60000; X.beatT -= 90000; }, use: async () => { await A.rq({ o: 'on', p: 'pcard/gZ', v: 1 }); const n = A.got; S.engine.write(null, [{ p: 'pcard/gZ/a', v: Date.now() }], { admin: true }); await sleep(300); return X.tickT > Date.now() - 1000 && X.beatT > Date.now() - 5000 && A.got >= n; } },
+    auth_hold: { brk: async () => { await conn('gH'); const sc = [...X.conns].pop(); sc.hold = Date.now() - 60000; sc.busy = true; /* รอบ 367: สายที่พักรอบัตรใหม่แต่ตัวจับเวลาหาย */ }, use: async () => { await sleep(80); return ![...X.conns].some(c => c.hold) && X.expCut >= 1 && (await saveOk()); } },
     say_on: { brk: () => { X.inbox.unarm(); X.inbox.at -= 60000; }, use: async () => { const n = X.inbox.n; fs.writeFileSync(path.join(dir, 'inbox', 'announce.json'), JSON.stringify({ id: 'g278-' + Date.now(), at: Date.now(), msg: 'ทดสอบช่องประกาศ' })); await sleep(1500); return X.inbox.n === n + 1; } },
     bot_on: { brk: () => { X.crowd.unarm(); X.crowd.at -= 60000; }, use: () => X.crowd.at > Date.now() - 3000 },
     bot_shut: { brk: () => X.crowd.C.add({ ws: { readyState: 1, close() { this.readyState = 3; }, terminate() { this.readyState = 3; } } }), use: () => X.crowd.C.size === 0 },

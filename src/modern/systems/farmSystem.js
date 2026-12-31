@@ -9,6 +9,7 @@
    ช่องเซฟใหม่ (ค่าเริ่มต้น 0 เซฟเก่าใช้ได้): fp0 ถึง fp9 ft0 ถึง ft9 fw0 ถึง fw9 fcn fod fom fhv fkg fen
    รอบ 259 (ผู้บงการสั่ง 20 ธ.ค. 2569 19:59 "ทำไมไม่ให้มันทำได้ทุกเมือง"): สวนผักชุมชนครบ 4 ย่าน (เกาะเมือง รื่นรมย์ แสงตะวัน สถานีรถไฟอยุธยา) แห่งละ 10 แปลง แปลงของแต่ละแห่งแยกกัน
    ช่องเซฟเพิ่ม fp10 ถึง fp39 ft10 ถึง ft39 fw10 ถึง fw39 (สวนที่ g ใช้ช่อง g x 10 ถึง g x 10 + 9 เกาะเมืองคงช่องเดิม) บัว ใบสั่งซื้อ และยอดสะสมใช้ร่วมกันทุกแห่ง
+   รอบ 373 (ผู้บงการสั่ง 1 ม.ค. 2570 02:07): สวนที่สร้างเพิ่มจากเครื่องมือสร้างของ ไม่เกิน 4 แห่ง (XG) แห่งละ 10 แปลง ช่องเซฟ 40 ถึง 79 สวนที่ยืนอยู่ดูจากตำแหน่ง ไม่ใช่จากเขต ถอนสวนแล้วผักยังอยู่ในเซฟ
    ผังทุกแห่งคัดลอกจากผังเกาะเมือง (W1.FLAY ใน worldSystem.js) แผงเมล็ดพันธุ์และแผงรับซื้อของสวนใหม่อยู่ข้างทางเข้าสวน ของเกาะเมืองยังอยู่ในตลาดเจ้าพรหม ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const DS=MW.sys.dist,IS=DS&&DS.ISLE,FG=IS&&IS.FARM;if(!IS||!DS.ZM||!DS.ZM.mw4||!FG)throw new Error('ไม่มีผังสวนผักบนเกาะเมือง');
@@ -30,7 +31,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
  /* ---------- ข้อมูล (แหล่งอยู่ใน docs/rules/modern-world-add-r257.md) ----------
     ผัก: รหัสย่อ ชื่อ วันเก็บเกี่ยวนับจากวันหยอดเมล็ด ผลผลิตเต็มต่อแปลง (กิโลกรัม ค่าตั้งของเกม แปลงละราว 2 ตารางเมตร) ราคารับซื้อต่อกิโลกรัม (บาท) */
- const NP=10,MOIST=3,PKT=3,SEEDP=35,OPCT=30,NG=GDN.length,NS=NG*NP;/* รอบ 259: NS จำนวนแปลงทั้งหมดของผู้เล่นหนึ่งคน */
+ const NP=10,MOIST=3,PKT=3,SEEDP=35,OPCT=30,NG=GDN.length,NS=NG*NP,NX=4,NA=NS+NX*NP;/* รอบ 259: NS จำนวนแปลงของสวนเดิม รอบ 373: NX สวนที่สร้างเพิ่มได้มากสุด NA จำนวนช่องแปลงทั้งหมดในเซฟ */
+ /* รอบ 373 สวนที่สร้างเพิ่ม: เลขสวน 4 ถึง 7 -> สวน (รูปเดียวกับ GDN) pts จุดของสวนนั้น */
+ const XG=new Map(),gds=()=>XG.size?GDN.concat([...XG.values()].sort((a,b)=>a.g-b.g)):GDN,gBy=g=>GDN[g]||XG.get(g)||null;
  const CR=[['mg','ผักบุ้งจีน',25,3,20],['cs','กวางตุ้ง',30,3,16],['lt','ผักกาดหอม',30,2,45],['so','ต้นหอม',30,3,40],['kl','คะน้า',45,3,10],
   ['co','ผักชี',45,2,60],['cu','แตงกวา',50,4,25],['yb','ถั่วฝักยาว',50,3,20],['cb','กะหล่ำปลี',60,5,10]].map((a,i)=>({i,k:a[0],n:a[1],d:a[2],y:a[3],p:a[4],s:'zgs'+a[0],o:'zgp'+a[0]}));
  const FZ=[{b:1,id:'zgfw',n:'ปุ๋ยมูลไส้เดือน',p:59,u:4,pc:15},{b:2,id:'zgfc',n:'ปุ๋ยเคมีสูตร 16-16-16',p:109,u:10,pc:25}];
@@ -51,7 +54,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const needOf=c=>Math.ceil(c.d/MOIST);
  const yOf=(c,f,w,g)=>Math.max(1,Math.round(c.y*(.5+.5*Math.min(1,(g?needOf(c):w)/needOf(c)))*(1+(f&1?FZ[0].pc/100:0)+(f&2?FZ[1].pc/100:0))))*(g?2:1);
  /* รอบ 266: ฝนรดน้ำให้แปลง (คิดจากเวลา ไม่แก้เซฟ): ดินแห้งแล้วฝนตกเมื่อไร นับเป็นรดหนึ่งครั้ง ณ เวลานั้น ดินชุ่มต่ออีก 3 วัน คืน [ครั้งที่รดรวมฝน เวลารดล่าสุด ครั้งที่ฝนรดให้] */
- const rainW=(k,c,t0,wl,w,need,now)=>{let n=0;try{const X=MW.sys.wx;if(!X||!X.rainFrom||!(t0>0))return [w,wl,0];const D=DAYR(),r=X.rgOf(GDN[Math.floor(k/NP)].z),e=Math.min(now,t0+c.d*D);let a=wl>0?wl+MOIST*D:t0;while(w<need&&a<e){const h=X.rainFrom(r,a,e);if(!(h>0))break;w++;n++;wl=h;a=h+MOIST*D}}catch(x){bad('ฝนรดน้ำแปลง',x)}return [w,wl,n]};
+ const rainW=(k,c,t0,wl,w,need,now)=>{let n=0;try{const X=MW.sys.wx;if(!X||!X.rainFrom||!(t0>0))return [w,wl,0];const D=DAYR(),gz=gBy(Math.floor(k/NP));if(!gz)return [w,wl,0];/* สวนถูกถอนอยู่ ไม่มีฝน */const r=X.rgOf(gz.z),e=Math.min(now,t0+c.d*D);let a=wl>0?wl+MOIST*D:t0;while(w<need&&a<e){const h=X.rainFrom(r,a,e);if(!(h>0))break;w++;n++;wl=h;a=h+MOIST*D}}catch(x){bad('ฝนรดน้ำแปลง',x)}return [w,wl,n]};
  const plot=(k,now)=>{const v=num('fp'+k),c=cOf(v);if(!c)return null;const D=DAYR(),t0=num('ft'+k),need=needOf(c),g=gOf(v),rw=g?[need,num('fw'+k),0]:rainW(k,c,t0,num('fw'+k),Math.min(wOf(v),need),need,now),w=rw[0],wl=rw[1],age=Math.max(0,(now-t0)/D),f=fOf(v);
   return {k,c,v,t0,wl,rn:rw[2],age,left:Math.max(0,c.d-age),ready:age>=c.d,need,w,f,g,moist:wl>0?Math.max(0,wl+MOIST*D-now)/D:0,yld:yOf(c,f,w,g)}};
  const stage=p=>{if(p.ready)return 'พร้อมเก็บผลผลิต';const r=p.age/p.c.d;return r<.1?'เพิ่งหยอดเมล็ด รอต้นงอก':r<.4?'เป็นต้นกล้า':r<.8?'กำลังโต':'ใกล้เก็บผลผลิต'};
@@ -61,8 +64,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return 'แปลงที่ '+(k%NP+1)+' '+p.c.n+' '+(p.ready?'เก็บได้แล้ว ราว '+p.yld+' กิโลกรัม':'เก็บได้ในอีก '+dTxt(p.left)+(p.moist>0?' ดินชุ่ม':' ดินแห้ง'))};
  /* รอบ 259: สถานะแปลงของสวนที่ g ทุกแปลง แล้วสรุปสวนแห่งอื่นที่มีผักของผู้เล่น */
  /* รอบ 266: เป็นรายการ แปลงละบรรทัด แล้วตามด้วยสวนแห่งอื่น */
- const allL=g=>{const d=GDN[g]||GDN[0],now=srv(),L=[];for(let k=0;k<NP;k++)L.push(pLine(d.g*NP+k,now));
-  return L.concat(GDN.filter(x=>x!==d).map(x=>{let n=0,m=0;for(let k=0;k<NP;k++){const p=plot(x.g*NP+k,now);if(p){n++;if(p.ready)m++}}return n?x.n+' '+n+' แปลง'+(m?' เก็บได้ '+m+' แปลง':''):''}).filter(t=>!!t))};
+ const allL=g=>{const d=gBy(g)||GDN[0],now=srv(),L=[];for(let k=0;k<NP;k++)L.push(pLine(d.g*NP+k,now));
+  return L.concat(gds().filter(x=>x!==d).map(x=>{let n=0,m=0;for(let k=0;k<NP;k++){const p=plot(x.g*NP+k,now);if(p){n++;if(p.ready)m++}}return n?x.n+' '+n+' แปลง'+(m?' เก็บได้ '+m+' แปลง':''):''}).filter(t=>!!t))};
  const bagOf=()=>{const s=ST();return (s&&s.get('bag'))||{}};
  const hasCan=()=>(bagOf()[CAN.id]|0)>0;
  const canTxt=()=>hasCan()?'น้ำเหลือรดได้ '+num('fcn')+' แปลง':'ยังไม่มีบัว';
@@ -72,17 +75,22 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'เติมน้ำใส่บัวที่ก๊อกน้ำ เต็มบัวรดได้ 2 แปลง','รดแล้วดินชุ่ม '+MOIST+' วัน รดครบทุกรอบได้ผลเต็ม ไม่รดได้ครึ่งเดียว','ฝนตกรดน้ำให้เอง',
   ...FZ.map(z=>z.n+' '+z.p+' บาท ใส่ได้ '+z.u+' แปลง ได้ผลเพิ่มร้อยละ '+z.pc),'ปุ๋ยใส่ได้อย่างละครั้งต่อการปลูก',
   'โตแล้วกด Enter ที่แปลงเพื่อเก็บ','ขายที่'+BY.n+' เปิด '+BY.o+' ถึง '+BY.c+' นาฬิกา']);
+ /* รอบ 373: วิธีปลูกที่ผู้เล่นฟัง นับสวนที่สร้างเพิ่มด้วย */
+ const howL=()=>XG.size?['มีสวน '+gds().length+' แห่ง แห่งละ '+NP+' แปลง ไม่เสียค่าเช่า ผักแยกกัน'].concat(HOW.slice(1,1+NG),gds().slice(NG).map(d=>d.n+' อยู่'+d.loc),HOW.slice(1+NG)):HOW;
  const CTXT=()=>CR.map(c=>c.n+' '+c.d+' วัน ได้ราว '+c.y+' กิโลกรัม กิโลกรัมละ '+c.p+' บาท');
  /* ---------- ที่ตั้ง ---------- */
  /* รอบ 259: จุดของสวนทุกแห่ง (จุดของย่านรื่นรมย์อยู่ในรายการจุดของ worldSystem.js ย่านอื่นอยู่ในรายการของตัวสร้างเมือง) เขตที่ยืนอยู่ดูจากตำแหน่งจริงทุกครั้ง */
  const FNPC={mwfpl:1,mwftp:1,mwfsg:1,mwfag:1,mwfby:1};
  const FPT=(()=>{try{return DS.PTL.concat(W1.PT||[]).filter(w=>!!w&&!!FNPC[w.npc])}catch(e){return []}})();
  const zid=()=>{try{const z=MW.zone(S.x,S.y);return z&&z.id?z.id:''}catch(e){return ''}};
- const gHere=()=>{try{if(!MW.inMw)return null;const id=zid();return GDN.find(d=>d.z===id)||null}catch(e){return null}};
- const gOfS=k=>GDN[Math.floor(k/NP)]||null;
+ /* รอบ 373: เขตเดียวมีได้หลายสวน สวนที่ยืนอยู่คือสวนที่กรอบ แผงเมล็ดพันธุ์ หรือแผงรับซื้ออยู่ใกล้สุด (กฎเหล็กข้อ 51) */
+ const gDst=(d,x,y)=>{const g=d.F.G,l=x-d.X0,t=y-d.Y0;return Math.min(Math.max(g[0]-l,0,l-g[2],g[1]-t,t-g[3]),Math.hypot(l-d.F.AG[0],t-d.F.AG[1]),Math.hypot(l-d.F.BY[0],t-d.F.BY[1]))};
+ const gHere=()=>{try{if(!MW.inMw)return null;const id=zid(),L=gds().filter(d=>d.z===id);return L.length<2?L[0]||null:L.reduce((a,d)=>gDst(d,S.x,S.y)<gDst(a,S.x,S.y)?d:a)}catch(e){return null}};
+ const gOfS=k=>gBy(Math.floor(k/NP));
+ const pts=()=>{if(!XG.size)return FPT;let L=FPT;XG.forEach(d=>{L=L.concat(d.pts)});return L};
  const SW=()=>{const d=gHere();return d?d.sw:'ข้างทางเข้าสวนผักชุมชน หรือในตลาดเจ้าพรหมบนเกาะเมืองอยุธยา'};
- const ptOf=(npc,sk)=>FPT.find(q=>q.npc===npc&&(sk==null||q.sk===sk))||null;
- const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;FPT.forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
+ const ptOf=(npc,sk)=>pts().find(q=>q.npc===npc&&(sk==null||q.sk===sk))||null;
+ const near=npc=>{const d=gHere();if(!d)return null;let b=null,bd=1e9;pts().forEach(q=>{if(q.npc!==npc||q.z!==d.z)return;const m=Math.hypot(S.x-q.x,S.y-q.y);if(m<bd){bd=m;b=q}});return b};
  const at=(w,r)=>{try{if(!w||!MW.inMw||zid()!==w.z)return false;return Math.hypot(S.x-w.x,S.y-w.y)<=(r||2.6)}catch(e){return false}};
  const walkAny=w=>{try{if(w.z===W1.ZID){const l=w.x-W1.X0,t=w.y-W1.Y0;return l>=0&&t>=0&&l<W1.N&&t<W1.N&&!!W1.WK[W1.G[t*W1.N+l]]}return DS.walkAt(w.x,w.y)}catch(e){return false}};
  const MWS={fgpl:()=>ptOf('mwfpl',FL.ms),fgcl:()=>ptOf('mwfpl',FL.ms),fgag:()=>near('mwfag'),fgby:()=>near('mwfby')};/* รอบ 266 (ด่าน t_farm257 ค12 และ t_farm259 ข8 จับได้): รายการอ่านของสวนผัก (fgread) ต้องปิดเองเมื่อเดินห่างเหมือนเมนูเดิม */MWS.fgread=()=>{let p=null;for(const k of ['fgpl','fgag','fgby']){const q=MWS[k]();if(q){if(at(q,5))return q;p=p||q}}return p};
@@ -93,7 +101,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ธุรกรรม: ทุกอย่างผ่าน ST.tx ทำไม่สำเร็จ = เหมือนไม่เคยกด ---------- */
  const bagRoom=(st,bg,id,add,mx)=>{const M=MKS(),KM=st.kmax(),have=bg[id]|0;if(have+add>mx)return 'max';if(!(id in bg)&&Object.keys(bg).length>=KM)return 'kinds';return ''};
  const take=(d,id,n)=>{const q=(d.bag[id]|0)-n;if(q<0)return false;if(q===0)delete d.bag[id];else d.bag[id]=q;return true};
- const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NS))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
+ const plant=(k,i)=>{try{const c=CR[i],st=ST(),now=srv();if(!c||!st||!(k>=0&&k<NA)||!gOfS(k))return false;if(!at(ptOf('mwfpl',k))){FL.deny++;tell('ต้องยืนที่แปลงที่ '+(k%NP+1),1);return false}
    if(plot(k,now)){FL.deny++;tell('แปลงที่ '+(k%NP+1)+' มีผักอยู่แล้ว',1);return false}if((bagOf()[c.s]|0)<1){FL.deny++;tell('ไม่มีเมล็ด'+c.n+' ซื้อที่'+AG.n,1);return false}
    if(!st.tx(d=>{st.why('mfpl,'+c.s);if(!take(d,c.s,1))return false;if((d['fp'+k]|0)!==0)return false;d['fp'+k]=pk(i,0,0);d['ft'+k]=now;d['fw'+k]=0},true)){tell('หยอดเมล็ดไม่สำเร็จ เมล็ดยังอยู่ในกระเป๋า ลองใหม่อีกครั้ง',1);return false}
    FL.pl++;FL.lk=Date.now()+1300;fx('mwbag',0);
@@ -172,7 +180,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    FL.sell++;let t=0;try{const A9=AUS();fx('mwbag',0);t=A9&&A9.cash?+A9.cash(pay,.6)||0:0}catch(e){}FL.lk=Date.now()+Math.min(3900,Math.round(t*1000)+1200);shut();
    tell('ขายผัก '+kg+' กิโลกรัม ได้ '+pay+' บาท',1);return true}catch(e){bad('ขายผัก',e);return false}};
  /* ---------- เมนู ---------- */
- const plotM=w=>{try{const k=w?w.sk:-1;if(!(k>=0&&k<NS))return;const b=busy();if(b)return tell(b,1);if(!ST())return tell('สวนผักยังใช้ไม่ได้ตอนนี้',1);
+ const plotM=w=>{try{const k=w?w.sk:-1;if(!(k>=0&&k<NA)||!gOfS(k))return;const b=busy();if(b)return tell(b,1);if(!ST())return tell('สวนผักยังใช้ไม่ได้ตอนนี้',1);
    const now=srv(),p=plot(k,now),bg=bagOf(),it=[];FL.ms=k;
    if(!p){CR.forEach(c=>{const n=bg[c.s]|0;if(n>0)it.push({t:'หยอดเมล็ด'+c.n+' โตใน '+c.d+' วัน เหลือ '+n+' แปลง',a:'pl',i:c.i})});
     if(!it.length)it.push({t:'ไม่มีเมล็ดพันธุ์ ซื้อที่'+AG.n,a:'no'})}
@@ -181,15 +189,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     it.push({t:'ถอนทิ้ง',a:'cl'})}
    it.push({t:'ทุกแปลงของคุณ',a:'all'},{t:'วิธีปลูกผัก',a:'how'},{t:'ปิดเมนู',a:'x'});
    menu(p?pLine(k,now):'แปลงที่ '+(k%NP+1)+' ว่าง',it,{mw:'fgpl',ent:x=>{if(!x)return;
-    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='all')return MW.read('แปลงของคุณ',allL(Math.floor(k/NP)),'fgread',()=>plotM(w));if(x.a==='how')return MW.read('วิธีปลูกผัก',HOW,'fgread',()=>plotM(w));if(x.a==='no')return tell(x.t,1);
+    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='all')return MW.read('แปลงของคุณ',allL(Math.floor(k/NP)),'fgread',()=>plotM(w));if(x.a==='how')return MW.read('วิธีปลูกผัก',howL(),'fgread',()=>plotM(w));if(x.a==='no')return tell(x.t,1);
     if(locked())return;if(x.a==='cl')return clearM(k);shut();if(x.a==='pl')return plant(k,x.i);if(x.a==='gd')return gold(k);if(x.a==='wt')return water(k);if(x.a==='fz')return fert(k,x.b);if(x.a==='hv')return harvest(k)}})}catch(e){bad('เมนูแปลงผัก',e)}};
  const clearM=k=>{try{const p=plot(k,srv());if(!p)return;menu('ถอน'+p.c.n+'ทิ้ง',[{t:'ยกเลิก',a:'n'},{t:'ยืนยัน ถอนทิ้ง ไม่ได้อะไรคืน',a:'y'}],
    {mw:'fgcl',ent:x=>{if(!x)return;shut();if(x.a==='y')return clear(k);tell('ยกเลิก',1)}})}catch(e){bad('เมนูยืนยันถอนผัก',e)}};
  const tapM=()=>{const b=busy();if(b)return tell(b,1);if(locked())return;fill()};
- const signM=()=>{try{const d=gHere();menu('ป้าย'+(d?d.n:'สวนผักชุมชน'),HOW.concat(CTXT()).map(t=>({t})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fgsg',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}tell(x.t,1)}})}catch(e){bad('ป้ายสวนผัก',e)}};
+ const signM=()=>{try{const d=gHere();menu('ป้าย'+(d?d.n:'สวนผักชุมชน'),howL().concat(CTXT()).map(t=>({t})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fgsg',ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}tell(x.t,1)}})}catch(e){bad('ป้ายสวนผัก',e)}};
  const agM=()=>{try{const b=busy();if(b)return tell(b,1);if(!isOpen(AG)){FL.deny++;return tell(shutTxt(AG),1)}
    menu(AG.n,AGL().map(x=>({t:x.t,id:x.id})).concat([{t:'วิธีปลูกผัก',a:'how'},{t:'ปิดเมนู',a:'x'}]),{mw:'fgag',ent:x=>{if(!x)return;
-    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='how')return MW.read('วิธีปลูกผัก',HOW,'fgread',agM);buy(x.id)}})}catch(e){bad('เมนูแผงเมล็ดพันธุ์',e)}};
+    if(x.a==='x'){shut();return tell('ปิดเมนู',1)}if(x.a==='how')return MW.read('วิธีปลูกผัก',howL(),'fgread',agM);buy(x.id)}})}catch(e){bad('เมนูแผงเมล็ดพันธุ์',e)}};
  const byM=()=>{try{const b=busy();if(b)return tell(b,1);if(!isOpen(BY)){FL.deny++;return tell(shutTxt(BY),1)}
    const day=dayKey(),m=doneMask(day),bg=bagOf(),it=[];if(day)orders(day).forEach(o=>it.push({t:oLine(o,m&(1<<o.n),bg[o.c.o]|0),a:'or',n:o.n}));
    const L=sellL();L.forEach(x=>it.push({t:'ขาย'+x.c.n+' '+x.q+' กิโลกรัม ได้ '+x.v+' บาท',a:'s',i:x.c.i}));
@@ -222,14 +230,21 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- จุดที่กด Enter ได้ ตัวตรวจ และตัวซ่อม ---------- */
  const HND={mwfpl:plotM,mwftp:tapM,mwfsg:signM,mwfag:agM,mwfby:byM};
  const DO={mwfpl:'ดูแลแปลงผักของคุณ',mwftp:'เติมน้ำใส่บัวรดน้ำ',mwfsg:'ฟังป้ายสวนผักชุมชน',mwfag:'ซื้อเมล็ดพันธุ์ ปุ๋ย และบัวรดน้ำ',mwfby:'ขายผักและส่งของตามใบสั่งซื้อ'};
- const plotsOk=()=>{try{const s=ST();if(!s)return true;const now=srv()+120000;for(let k=0;k<NS;k++){const v=num('fp'+k),t=num('ft'+k),w=num('fw'+k);
+ const plotsOk=()=>{try{const s=ST();if(!s)return true;const now=srv()+120000;for(let k=0;k<NA;k++){const v=num('fp'+k),t=num('ft'+k),w=num('fw'+k);
    if(v===0){if(t!==0||w!==0)return false;continue}const c=cOf(v);if(!c||(v&15)>CR.length||wOf(v)>needOf(c))return false;if(!(t>1e12&&t<=now))return false;if(w!==0&&!(w>=t&&w<=now))return false}
    const cn=num('fcn');if(cn<0||cn>CAN.cap||(cn>0&&!hasCan()))return false;return true}catch(e){return false}};
  /* ซ่อม: ชนิดผักเสียล้างแปลงนั้น / เวลาหยอดเมล็ดล้ำอนาคตเริ่มนับจากตอนนี้ (ไม่ล้างผักของผู้เล่น) / เวลารดน้ำเสียนับเป็นยังไม่รด / น้ำในบัวเกินหรือไม่มีบัว ปรับให้ถูก */
- const fixPlots=()=>{try{const s=ST();if(!s)return;const now=srv();s.tx(d=>{for(let k=0;k<NS;k++){const v=d['fp'+k]|0,c=cOf(v);
+ const fixPlots=()=>{try{const s=ST();if(!s)return;const now=srv();s.tx(d=>{for(let k=0;k<NA;k++){const v=d['fp'+k]|0,c=cOf(v);
     if(v===0||!c||(v&15)>CR.length){d['fp'+k]=0;d['ft'+k]=0;d['fw'+k]=0;continue}if(wOf(v)>needOf(c))d['fp'+k]=pk(c.i,fOf(v),needOf(c));
     if(!(d['ft'+k]>1e12&&d['ft'+k]<=now+120000))d['ft'+k]=now;const w=d['fw'+k];if(w!==0&&!(w>=d['ft'+k]&&w<=now+120000))d['fw'+k]=0}
    if(!((d.bag||{})[CAN.id]>0))d.fcn=0;else d.fcn=Math.max(0,Math.min(CAN.cap,d.fcn|0))},true)}catch(e){bad('ซ่อมข้อมูลแปลงผัก',e)}};
+ /* ---------- รอบ 373 สวนที่สร้างเพิ่ม (src/game/maker-build.js เรียกตอนวางและถอน) o = {id,g9,n,z,loc} b แปลงที่วาง (brAdd ของตัวสร้างเมือง) L จุดของแปลงนั้น ---------- */
+ const xAdd=(o,b,L)=>{const g=NG+o.g9;if(!(o.g9>=0&&o.g9<NX)||XG.has(g))return false;const F1=W1.FARM1,to=(l,t)=>{const w=DS.brW(b,l,t);return [w[0]-b.z.X0,w[1]-b.z.Y0]},G=F1.G,c0=to(G[0],G[1]),c1=to(G[2],G[3]);
+  const p=L.filter(w=>!!FNPC[w.npc]);p.forEach(w=>{if(w.npc==='mwfpl')w.sk=g*NP+w.sk%NP});
+  XG.set(g,{g,id:o.id,z:o.z,n:o.n,loc:o.loc,sw:'ข้างทางเข้า'+o.n,X0:b.z.X0,Y0:b.z.Y0,pts:p,F:{G:[Math.min(c0[0],c1[0]),Math.min(c0[1],c1[1]),Math.max(c0[0],c1[0]),Math.max(c0[1],c1[1])],P:F1.P.map(q=>to(q[0],q[1])),TAP:to(...F1.TAP),SIGN:to(...F1.SIGN),AG:to(...F1.AG),BY:to(...F1.BY),ok:1,bad:''}});return true};
+ const xDel=id=>{for(const [g,d] of XG)if(d.id===id){XG.delete(g);return true}return false};
+ /* สวนที่สร้างเพิ่มครบไหม: แปลงครบ 10 เลขช่องไม่ซ้ำ จุดอยู่ในกรอบของตัวเอง เดินได้ และตัวหาสวนจากตำแหน่งได้สวนนั้นเอง */
+ const xOk=()=>{const u=new Set();for(const [g,d] of XG){const P=d.pts.filter(w=>w.npc==='mwfpl');if(P.length!==NP||d.pts.length!==NP+4)return d.n+' จุดไม่ครบ';for(const w of d.pts){const l=w.x-d.X0,t=w.y-d.Y0,q=d.F.G;if(l<q[0]||l>q[2]||t<q[1]||t>q[3])return d.n+' มีจุดนอกกรอบสวน';if(!walkAny(w))return d.n+' มีจุดที่เดินไม่ถึง'}for(const w of P){if(Math.floor(w.sk/NP)!==g||u.has(w.sk))return d.n+' เลขแปลงผิด';u.add(w.sk)}}return ''};
  const ALLT=()=>HOW.concat([...CTXT(),H257,TT257,H259],NB257,NB259,GD257,AGL().map(x=>x.t),Object.values(DO),...GDN.map(d=>allL(d.g)),orders(20261220).map(o=>oLine(o,0,0)),orders(20261221).map(o=>oLine(o,1,0)));
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{
    {const B=GDN.filter(d=>!(d.F.ok===1&&!d.F.bad));T(!B.length,'ผังสวนผักลงไม่ได้ '+B.map(d=>d.n+' '+(d.F.bad||'')).join(' '))}
@@ -239,7 +254,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T(CR.length===9&&CR.every(c=>!!c.n&&Number.isInteger(c.d)&&c.d>=20&&c.d<=90&&Number.isInteger(c.y)&&c.y>=1&&c.y<=10&&Number.isInteger(c.p)&&c.p>0&&yOf(c,0,0)>=1&&yOf(c,3,needOf(c))>=c.y),'ตารางผักผิด');
    T(new Set(CR.map(c=>c.n)).size===CR.length&&new Set(CR.map(c=>c.k)).size===CR.length,'ชื่อหรือรหัสผักซ้ำ');
    T(itemsOk(),'ของของสวนผักยังไม่ลงทะเบียนในกระเป๋า');
-   const s=STM();T(!!s&&!!s.SCH&&['fcn','fod','fom','fhv','fkg','fen'].concat([...Array(NS)].flatMap((v,k)=>['fp'+k,'ft'+k,'fw'+k])).every(k=>!!s.SCH[k]),'ช่องเซฟของสวนผักไม่อยู่ในทะเบียนสถานะ');
+   const s=STM();T(!!s&&!!s.SCH&&['fcn','fod','fom','fhv','fkg','fen'].concat([...Array(NA)].flatMap((v,k)=>['fp'+k,'ft'+k,'fw'+k])).every(k=>!!s.SCH[k]),'ช่องเซฟของสวนผักไม่อยู่ในทะเบียนสถานะ');
    T(pk(8,3,needOf(CR[8]))<=4095&&needOf(CR[8])<=63,'ช่องแปลงผักเก็บค่าไม่พอ');
    const P=FPT.filter(w=>w.npc==='mwfpl');T(P.length===NS&&P.every(w=>walkAny(w))&&new Set(P.map(w=>w.sk)).size===NS&&P.every(w=>w.sk>=0&&w.sk<NS&&w.z===gOfS(w.sk).z),'แปลงผักไม่ครบหรือไม่อยู่บนช่องที่เดินได้');
    T(FPT.length===NS+4*NG&&GDN.every(d=>['mwftp','mwfsg','mwfag','mwfby'].every(n=>FPT.filter(w=>w.npc===n&&w.z===d.z&&walkAny(w)).length===1)),'ก๊อกน้ำ ป้าย หรือแผงของสวนผักไม่ครบทุกแห่งหรือไม่อยู่บนช่องที่เดินได้');
@@ -254,7 +269,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    T([20261220,20261221,20270101].every(d=>{const L=orders(d);return L.length===3&&new Set(L.map(o=>o.c.i)).size===3&&L.every(o=>o.q>=2&&o.q<=5&&o.pp>o.c.p)})&&orders(20261220).map(o=>o.c.i).join()===orders(20261220).map(o=>o.c.i).join(),'ใบสั่งซื้อประจำวันผิด');
    T(ALLT().every(t=>!MW.txtBad(t)),'มีข้อความเสีย');T(ALLT().every(t=>!/ในเกม|ของจริง|โลกจริง|โลกความจริง/.test(t)),'ข้อความของสวนผักเอ่ยถึงของจริงหรือคำว่าในเกม');
    T(MW.npcOk(HND,DO),'จุดของสวนผักไม่ได้ลงทะเบียน')}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
- MW.reg('farm',{GDN,NG,NS,FPT,FNPC,zid,gHere,gOfS,SW,near,walkAny,H259,NB259,NWS,FL,CR,FZ,CAN,AG,BY,NP,MOIST,PKT,SEEDP,OPCT,ITEMS,MINE,regItems,itemsOk,DAYR,cOf,fOf,wOf,pk,needOf,yOf,plot,stage,pLine,allL,dTxt,canTxt,
+ MW.reg('farm',{XG,gds,gBy,xAdd,xDel,xOk,howL,NX,NA,GDN,NG,NS,FPT,FNPC,zid,gHere,gOfS,SW,near,walkAny,H259,NB259,NWS,FL,CR,FZ,CAN,AG,BY,NP,MOIST,PKT,SEEDP,OPCT,ITEMS,MINE,regItems,itemsOk,DAYR,cOf,fOf,wOf,pk,needOf,yOf,plot,stage,pLine,allL,dTxt,canTxt,
   plant,water,fert,harvest,clear,fill,buy,AGL,dayKey,orders,doneMask,deliver,sellL,sell,plotM,clearM,tapM,signM,agM,byM,mTick,menuNear,sndNeed,plotsOk,fixPlots,
   H257,NB257,TT257,GD257,nPut,newsOk,gOpen,gPut,HND,DO,selfT,ALLT,HOW,
   init:()=>{regItems();MW.npcPut(HND,DO);gPut()},
