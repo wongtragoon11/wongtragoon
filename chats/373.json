@@ -1,6 +1,6 @@
 {
  "r": "373",
- "doing": "เขียนเสร็จ precheck ผ่าน กำลังลองชุดทดสอบ (ที่นั่งสมาธิ สมุนไพร สวนผัก งานทุกสาขา)",
+ "doing": "งานเสร็จและทดสอบแล้ว อยู่ในชุดรวม round374fin ของรอบ 374 รอขึ้นเว็บ ต้องติดตั้งเซิร์ฟเวอร์ mode=install ด้วย (server/src/maker-yield.js maker-build.js และ server/rules/realm-tables.json)",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -33,7 +33,7 @@
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r373/t_yield373.js"
  ],
- "t": 1798753437107,
+ "t": 1798754958872,
  "branch": "round373",
  "sha": "91be19c00bcb"
 }
