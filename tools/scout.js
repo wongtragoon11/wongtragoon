@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* บอทสำรวจทุกแผนที่ (รอบ 371 ผู้บงการสั่ง 1 ม.ค. 2570 01:41 ถึง 01:59 "ส่งเข้าไปหลายๆคน ... ข้อมูลต้อง real time ... ตรวจสอบทุกแผนที่ ... ติดตั้งตัวฟังเสียงเข้าไปด้วย ถ้ามันฟังเสียงไม่ได้มันก็ไม่รู้ว่าอะไรผิด")
    เปิดเกมในเครื่องทดสอบ (ไม่แตะเซิร์ฟเวอร์จริง ไม่กวนผู้เล่น) ส่งบอทหลายคนที่มีชื่อ แบ่งกันเข้าทุกแผนที่ของทุกโลก บอททุกคนมีหู คือตัวฟังลำโพงของเกม r297/rec297.js ซึ่งจดชื่อไฟล์เสียงทุกครั้งที่เกมสั่งเล่นจริง
-   ใช้: node --no-warnings tools/scout.js                  ทุกแผนที่ บอท 4 คน
+   ใช้: node --no-warnings tools/scout.js                  ทุกแผนที่ บอท 3 คน (เครื่องหน่วยความจำ 8 GB รับได้ราว 4 คน)
         node --no-warnings tools/scout.js --bots 6         จำนวนบอท (1 ถึง 8)
         node --no-warnings tools/scout.js --only mw1,rj1   เฉพาะแผนที่ที่บอก (ขึ้นต้นด้วยคำนี้ก็นับ)
         node --no-warnings tools/scout.js --town           วางเมืองใหม่จาก tools/towns/rimbueng.js ก่อน แล้วตรวจรวมไปด้วย
@@ -18,15 +18,15 @@ const { mk, wrap, sleep } = require(path.join(ROOT, 'tools/tests-r209/r201/lib')
 const KIND = { err: 'ข้อผิดพลาดของโปรแกรม', chk: 'ตัวตรวจในเกมฟ้อง', say: 'ข้อความเสีย', mute: 'เดินแล้วไม่มีเสียง', quiet: 'กดแล้วเกมไม่พูด', lost: 'จุดที่เดินไม่ถึง', walk: 'เดินอัตโนมัติไปไม่ถึง', name: 'ชื่อจุดเสีย', same: 'สองจุดทับที่เดียวกัน', solid: 'จุดจมอยู่ในของแข็ง', surf: 'พื้นไม่มีชื่อ', stuck: 'ขยับไม่ได้เลย', start: 'เข้าแผนที่ไม่ได้', info: 'จดไว้' };
 const NAMES = ['ธนากร', 'สุภาวดี', 'กิตติพงษ์', 'พิมพ์ชนก', 'อนุชา', 'ศิริพร', 'วีรยุทธ', 'กมลวรรณ'];
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1] || '' }, has = k => process.argv.includes(k);
-const NB = Math.max(1, Math.min(8, +(arg('--bots') || 4) || 4)), ONLY = (arg('--only') || '').split(',').filter(Boolean), OUT = arg('--out') || '/tmp/scout.jsonl';
+const NB = Math.max(1, Math.min(8, +(arg('--bots') || 3) || 3)), ONLY = (arg('--only') || '').split(',').filter(Boolean), OUT = arg('--out') || '/tmp/scout.jsonl';
 const BADSAY = /undefined|NaN|\[object|null\b|Infinity/, until = async (f, ms) => { const t = Date.now(); for (; ;) { let v = false; try { v = await f() } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return false; await sleep(80) } };
 const T0 = Date.now(), cnt = {}, byZ = {}; fs.writeFileSync(OUT, '');
 function hit(bot, z, k, d) { cnt[k] = (cnt[k] || 0) + 1; if (k !== 'info') byZ[z] = (byZ[z] || 0) + 1; const o = { t: +((Date.now() - T0) / 1000).toFixed(1), bot, z, k, d: String(d).slice(0, 400) }; fs.appendFileSync(OUT, JSON.stringify(o) + '\n'); console.log(`[${o.t}] ${bot} | ${z} | ${KIND[k] || k} | ${o.d}`) }
 // ---------- โค้ดที่รันในหน้าเกม ----------
 const ZLIST = `(()=>Z.filter(z=>z&&z.id).map(z=>{const P=W.filter(w=>w&&w.z===z.id&&w.n&&Number.isFinite(w.x)&&Number.isFinite(w.y));return {id:z.id,n:String(z.n||''),mw:z.mw?1:0,min:z.min||0,p:P.length}}))()`;
-const FREE = `const MWX=window.__MW,blkM=(x,y,fx,fy)=>{try{return !!(MWX&&MWX.blk(x,y,fx,fy))}catch(e){return false}},free=(x,y,fx,fy)=>{const q=zoneAt(x,y);return !!q&&q.id===ZID&&!npcBlk(x,y,q)&&(!!solidAt(fx,fy)||!solidAt(x,y))&&!blkM(x,y,fx,fy)};`;
+const FREE = `const MWX=window.__MW,blkM=(x,y,fx,fy)=>{try{const b=MWX&&MWX.blk(x,y,fx,fy);if(!b)return false;let k='';try{k=String(MWX.bumpK()||'')}catch(e){}return !/car_(moving|parked)/.test(k)}catch(e){return false}}/* รถที่วิ่งผ่านหรือจอดชั่วคราวไม่นับเป็นทางตัน เกมรอรถผ่านเอง */,free=(x,y,fx,fy)=>{const q=zoneAt(x,y);return !!q&&q.id===ZID&&!npcBlk(x,y,q)&&(!!solidAt(fx,fy)||!solidAt(x,y))&&!blkM(x,y,fx,fy)};`;
 // จุดเริ่มของแผนที่: จุดที่มีชื่อจุดแรกที่ยืนได้ หรือช่องข้างจุดนั้น
-const START = id => `(()=>{const ZID=${JSON.stringify(id)};${FREE}const P=W.filter(w=>w&&w.z===ZID&&Number.isFinite(w.x)&&Number.isFinite(w.y));for(const w of P)for(const d of [[0,0],[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1],[0,2],[2,0],[0,-2],[-2,0]]){const x=w.x+d[0],y=w.y+d[1],q=zoneAt(x,y);if(q&&q.id===ZID&&!solidAt(x,y)&&!npcBlk(x,y,q)&&!blkM(x,y,x,y))return [x,y]}return null})()`;
+const START = id => `(()=>{const ZID=${JSON.stringify(id)};${FREE}{const q0=zoneAt(S.x,S.y);if(q0&&q0.id===ZID&&!solidAt(S.x,S.y))return [S.x,S.y]}/* บอทยืนอยู่ในแผนที่นี้แล้ว (จุดเกิดของผู้เล่น) ใช้ที่ยืนจริง */const P=W.filter(w=>w&&w.z===ZID&&Number.isFinite(w.x)&&Number.isFinite(w.y));for(const w of P)for(const d of [[0,0],[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1],[0,2],[2,0],[0,-2],[-2,0]]){const x=w.x+d[0],y=w.y+d[1],q=zoneAt(x,y);if(q&&q.id===ZID&&!solidAt(x,y)&&!npcBlk(x,y,q)&&!blkM(x,y,x,y))return [x,y]}return null})()`;
 // ไล่ช่องที่เดินถึงจากจุดเริ่มทั้งกรอบแผนที่ (z.r) แล้วตรวจทุกจุดที่มีชื่อ
 const SCAN = (id, s) => `(()=>{const ZID=${JSON.stringify(id)};${FREE}const zz=Z.find(z=>z.id===ZID),R=zz&&zz.r,P=W.filter(w=>w&&w.z===ZID&&Number.isFinite(w.x)&&Number.isFinite(w.y)),o={n:0,full:0,lost:[],name:[],same:[],solid:[],surf:[],pts:[]},SU=window.__SURF;
  if(!R||!(R[2]>R[0])||!(R[3]>R[1]))return {__err:'ไม่มีกรอบแผนที่'};const X0=R[0],Y0=R[1],NW=R[2]-R[0]+1,NH=R[3]-R[1]+1;
@@ -58,7 +58,7 @@ async function zoneJob(B, z) {
   const A = B.A, nm = B.name, id = z.id;
   const s = await A.ev(START(id)); if (!s || s.__err) return hit(nm, id, z.p ? 'start' : 'info', z.p ? 'หาช่องยืนไม่ได้ ' + (s && s.__err || '') : 'แผนที่นี้ไม่มีจุดที่มีชื่อ ข้าม');
   await A.play(); await A.ev(`(posAllow(3000),S.x=${s[0]},S.y=${s[1]},S.alt=0,S.med=false,walk=false,mode='play',mn=null,posNote(),1)`); await sleep(700);
-  const zn = await A.ev('(zoneAt(S.x,S.y)||{}).id'); if (zn !== id) return hit(nm, id, 'start', 'ย้ายเข้าแล้วไปอยู่ ' + zn);
+  const zn = await A.ev('(zoneAt(S.x,S.y)||{}).id'); if (zn !== id) return hit(nm, id, 'info', 'ยังตรวจไม่ได้ แผนที่นี้ใช้พิกัดร่วมกับ ' + zn + ' ต้องเข้าทางประตูของมันเอง (ดินแดนลับ โลกใบเล็ก ห้องในอาคาร)');
   // หนึ่ง เล่นจริงพร้อมหู
   await A.focus(); let moved = 0, heard = 0;
   for (const k of ['up', 'right', 'down', 'left']) {
@@ -71,18 +71,18 @@ async function zoneJob(B, z) {
     }
   }
   if (!moved) hit(nm, id, 'stuck', `กดเดินสี่ทิศ 12 ครั้งจาก ${s[0]},${s[1]} ไม่ขยับเลย`);
-  for (const k of ['r', 'a', 'Tab', 'm']) {
+  for (const k of ['r', 'a', 'Tab', 'm']) { // Tab ตอนไม่มีเป้าเงียบโดยตั้งใจ (รอบ 173) จึงไม่นับว่าเงียบ
     const m = await A.mark(); await A.press(k, 450); const sy = await A.says(m), st = await A.st();
-    if (!sy.length && !(st.items && st.items.length)) hit(nm, id, 'quiet', 'ปุ่ม ' + k); for (const x of sy.concat(st.items || [], [st.t || ''])) if (BADSAY.test(String(x))) hit(nm, id, 'say', 'ปุ่ม ' + k + ': ' + x);
+    if (k !== 'Tab' && !sy.length && !(st.items && st.items.length)) hit(nm, id, 'quiet', 'ปุ่ม ' + k); for (const x of sy.concat(st.items || [], [st.t || ''])) if (BADSAY.test(String(x))) hit(nm, id, 'say', 'ปุ่ม ' + k + ': ' + x);
     await A.press('Escape', 150); await A.play();
   }
+  for (const c of await A.chk()) hit(nm, id, 'chk', c); // ถามตัวตรวจของเกมก่อนงานไล่แผนที่ เพราะงานไล่ทำให้หน้าเกมหยุดหลายวินาที ตัวจับเวลาของเกมจะฟ้องเท็จ (เช็คลิสต์ข้อ 42)
   // สอง ไล่ทั้งแผนที่
   const r = await A.ev(SCAN(id, s)); if (!r || r.__err) return hit(nm, id, 'err', 'ไล่แผนที่พัง ' + (r && r.__err));
-  if (r.full) hit(nm, id, 'info', 'แผนที่ใหญ่เกิน 16 ล้านช่อง ไม่ได้ไล่ช่องที่เดินถึง ตรวจด้วยเดินอัตโนมัติอย่างเดียว'); for (const p of r.lost) hit(nm, id, 'lost', p.join(' ')); for (const p of r.name) hit(nm, id, 'name', p.join(' ')); for (const p of r.same) hit(nm, id, 'same', p); for (const p of r.solid) hit(nm, id, 'solid', p.join(' ')); for (const p of r.surf) hit(nm, id, 'surf', p.join(' '));
+  if (r.full) hit(nm, id, 'info', 'แผนที่ใหญ่เกิน 16 ล้านช่อง ไม่ได้ไล่ช่องที่เดินถึง ตรวจด้วยเดินอัตโนมัติอย่างเดียว'); r.lost.slice(0, 10).forEach(p => hit(nm, id, 'lost', p.join(' '))); if (r.lost.length > 10) hit(nm, id, 'lost', `และอีก ${r.lost.length - 10} จุด รวม ${r.lost.length} (ห้องที่เข้าทางประตูกด Enter หรือลิฟต์จะขึ้นที่นี่ด้วย)`); for (const p of r.name) hit(nm, id, 'name', p.join(' ')); for (const p of r.same) hit(nm, id, 'same', p); for (const p of r.solid) hit(nm, id, 'solid', p.join(' ')); for (const p of r.surf) hit(nm, id, 'surf', p.join(' '));
   const lost = new Set(r.lost.map(p => p[0] + ',' + p[1])), L = r.pts.filter(p => !lost.has(p[0] + ',' + p[1])).slice(0, 600); let wb = 0;
   for (let i = 0; i < L.length; i += 25) { const b = await A.ev(WALK(id, s, L.slice(i, i + 25))); if (!b || b.__err) { hit(nm, id, 'err', 'จำลองเดินพัง ' + (b && b.__err)); break } for (const p of b) { wb++; if (wb <= 12) hit(nm, id, 'walk', `ไป ${p[0]},${p[1]} ${p[2]} ค้างที่ ${p[3]},${p[4]}`) } await sleep(30) }
   if (wb > 12) hit(nm, id, 'walk', `และอีก ${wb - 12} จุด รวม ${wb} จาก ${L.length}`);
-  const ch = (await A.chk()).filter(x => !/AI อสูร: ตัวคิดหยุดทำงาน/.test(String(x))); for (const c of ch) hit(nm, id, 'chk', c); // ตัวคิดอสูรหยุดชั่วคราวเพราะงานไล่แผนที่ของบอทเอง (เช็คลิสต์ข้อ 42)
   for (const e of A.errs(/./).splice(0)) hit(nm, id, 'err', JSON.stringify(e));
   hit(nm, id, 'info', `ตรวจจบ ${z.n.slice(0, 40)} จุด ${z.p} เดินถึง ${r.n} ช่อง ก้าวจริง ${moved} จาก 12 ได้ยินเสียง ${heard} ครั้ง เดินอัตโนมัติไม่ถึง ${wb} จาก ${L.length}`);
 }

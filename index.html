@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="เอากำแพงระหว่างย่านรื่นรมย์กับย่านแสงตะวันออก เดินและขับผ่านได้เลย">
-<meta name="ipo-build" content="1798376937129">
+<meta name="ipo-why" content="แก้เดินอัตโนมัติในเมืองใหม่ให้อ้อมบ้านและคนได้ ย้ายร้านแหวนเก็บอสูรเข้าหมู่บ้าน">
+<meta name="ipo-build" content="1798746159422">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -179,6 +179,7 @@ const MKR=[],MKF={},mkAt=(x,y)=>{for(let i=0;i<MKR.length;i++){const r=MKR[i].r;
 const MKB=new Map(),mkCk=(x,y)=>(x>>5)*8192+(y>>5),mkIn=(p,x,y)=>x>=p.x0&&x<=p.x1&&y>=p.y0&&y<=p.y1,mkOn=(p,x,y)=>mkIn(p,x,y)&&(!p.ol||x===p.x0||x===p.x1||y===p.y0||y===p.y1);
 const mkSol=(x,y)=>{const L=MKB.get(mkCk(x,y));let r;if(L)for(let i=L.length-1;i>=0;i--){const p=L[i];if(p.dr){if(mkIn(p,x,y))return undefined}else if(!r&&p.so&&mkOn(p,x,y))r=p}return r},mkFl=(x,y)=>{const L=MKB.get(mkCk(x,y));if(L)for(let i=L.length-1;i>=0;i--){const p=L[i];if(p.sf&&mkIn(p,x,y))return p}return null},mkDr=(x,y)=>{const L=MKB.get(mkCk(x,y));return L&&L.find(p=>p.dr&&mkIn(p,x,y))||null};
 const mkSeg=(x,y,a,b)=>{for(let i=0;i<600&&(x!==a||y!==b);i++){x+=Math.sign(a-x);y+=Math.sign(b-y);if(mkSol(x,y))return true}return false};
+const mkLive=()=>MKB.size;/* รอบ 371 (B371-01): ระบบแผนที่ของโลกปัจจุบันมีตัวแปรชื่อ MKB ของตัวเอง (สาขาตลาดนัด) จึงถาม MKB.size ตรงๆ ไม่ได้ ให้ถามผ่านตัวนี้ */
 const Z=[{id:'re',n:'ทุ่งกระต่ายตะวันออก',r:[100,-100,250,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rw',n:'ทุ่งกระต่ายตะวันตก',r:[-250,-100,-100,100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
 {id:'rn',n:'ริมลำธารกระต่ายเหนือ',r:[-100,-250,100,-100],b:.05,min:0,open:1,mons:['rab'],cnt:100},
@@ -12948,7 +12949,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
  /* ---------- ของ ร้านค้า ปุ่ม ---------- */
  RINGS.forEach(r=>{I[r[0]]={n:r[1],u:'pring',p:r[2]};IDESC[r[0]]=r[1]+' ผนึกวิญญาณอสูร เก็บได้ 3 ตัว จับอสูรได้'+(r[3]>=99?'ทุกระดับที่ต่ำกว่าเจ้า':'ถึง'+realmName(r[3]))+' ใช้จากกระเป๋าเพื่อเปิดเมนูสัตว์อสูร'});I.pet_pill={n:'โอสถเลี้ยงอสูร',u:'pfeed',p:1000};IDESC.pet_pill='โอสถเลี้ยงอสูร ใช้อัปความแข็งแกร่งของสัตว์อสูรเลี้ยงคู่กับวัตถุดิบอสูร';
  /* ร้านแหวนเก็บอสูร: ร้านจริงมีคนขาย อยู่หมู่บ้านเริ่มต้นและเมืองหลวง (รายการร้านเดิมถูกตรึงตอนลงทะเบียน ใส่ของเพิ่มทีหลังไม่ขึ้น จึงเปิดร้านใหม่) */
- const BSHOP=[['v',60,60],['c',80,81]];
+ const BSHOP=[['v',310,308],['c',80,81]];/* รอบ 371 (B371-03): เดิม 60,60 เป็นพิกัดก่อนเลื่อนโลก 250 ช่อง ร้านจึงไปอยู่กลางดงหญ้าริมบึง ห่างลานเกิด 320 ก้าว เดินออกนอกหมู่บ้านก่อนถึง */
  const shopFix=()=>{let n=0;try{const L=RINGS.map(r=>r[0]).concat(['pet_pill']);if(!SH9.beast||!Array.isArray(SH9.beast.list)||SH9.beast.list.length!==L.length){SH9.beast={tier:0,list:L};n++}
    BSHOP.forEach(([zz,x,y])=>{if(W.some(w=>w.npc==='beast'&&w.z===zz))return;if(zz==='c'){const r=W.find(w=>w.z==='c'&&(w.npc==='talman_1'||w.npc==='herb_1'||w.npc==='smith_1'));if(!r)return;x=r.x+7;y=r.y+6;const q=zoneAt(x,y);if(!q||q.id!=='c'){x=r.x;y=r.y+6}}const o={z:zz,n:zz==='c'?'ร้านแหวนเก็บอสูรเมืองหลวง ศิษย์เฒ่าคุมอสูร (กด Enter คุย)':'ร้านแหวนเก็บอสูร เฒ่าคุมอสูร (กด Enter คุย)',x,y,npc:'beast'};try{pushNpc9(o)}catch(e){W.push(o)}n++});
    try{if(typeof VD!=='undefined'&&VD.npc_beast==null&&VD.npc_smith!=null)VD.npc_beast=VD.npc_smith}catch(e){}}catch(e){PT.err++}return n};
@@ -25144,7 +25145,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(j&&j.k==='del'&&j.del&&!walk){const rd=!!(MW.sys.bike&&MW.sys.bike.on());add((rd?'ขับรถไปจุดส่งของ ':'เดินไปจุดส่งของ ')+j.del.lab,()=>{goal=j.del.w;walk=true;if(!rd)MW.tell('เดินไป'+j.del.w.n)},'mwdel',1)}
   if(j&&j.k==='cash'&&j.cash&&j.cash.cust)add('สแกนสินค้า เหลือ '+j.cash.cust.left+' ชิ้น',()=>J9.cashScan(),'mwscan',1);
   if(j&&j.k==='park')add('ขยะใกล้สุด',()=>MW.tell(J9.litTxt(),1),'mwlit',1);
-    if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
+    if(L9&&L9.L.sit)add(L9.L.sit.fl?'ลุกขึ้นยืน':(L9.L.sit.home?'ลุกจาก'+L9.L.sit.w:L9.L.sit.kb?'ลุกจากเตียง':'ลุกจากม้านั่ง'),()=>L9.sitEnd(1),'mwsit');/* รอบ 260: นั่งพื้น */
   /* รอบ 210: ยืนห่างผิวถนนไม่เกิน 3 ก้าว ปุ่มฟังรถก่อนข้ามถนนขึ้นเอง (ทางเดียวกับปุ่ม T: ระบบจราจรพูด) */
   const T9=MW.sys.traffic;if(T9&&typeof T9.nearRoad==='function'&&T9.nearRoad())add('ฟังรถก่อนข้ามถนน',()=>T9.listen(),'mwtf',1)};
  /* ---------- รอบ 266 (ผู้บงการสั่ง 22 ธ.ค. 2569 13:55 การกระทำหนึ่งอย่างทำได้จากปุ่มเดียวก็จบ กฎเหล็กข้อ 16): หน้าจอโทรศัพท์ของโลกมนุษย์ ----------
@@ -25397,9 +25398,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const NAPMAX=1800000;
  const sitStart=(nap,o)=>{try{o=o||{};if(L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เลิกงานก่อน กด G ดูงาน');return false}
    if(nap&&get('ene')>=950){MW.tell('ยังไม่ง่วง ความสดชื่น '+pct('ene'));return false}
-   const was=!!L.sit;L.sit={x:S.x,y:S.y,nap:!!nap,t0:Date.now()};if(o.w){L.sit.w=o.w;L.sit.home=1;L.sit.bed=o.bed?1:0;return true}/* รอบ 211: เตียงและโซฟาในห้องคอนโด ระบบคอนโดเล่นเสียงและพูดเอง */if(!was){try{const A9=AUS();if(A9)A9.fx('mwcloth');mpA('mwsit')}catch(e){}}
+   const was=!!L.sit;L.sit={x:S.x,y:S.y,nap:!!nap,t0:Date.now()};if(o.kb)L.sit.kb=1;/* รอบ 371 (B371-02): เตียงที่สร้างเพิ่ม ลุกแล้วต้องพูดว่าเตียง ไม่ใช่ม้านั่ง */if(o.w){L.sit.w=o.w;L.sit.home=1;L.sit.bed=o.bed?1:0;return true}/* รอบ 211: เตียงและโซฟาในห้องคอนโด ระบบคอนโดเล่นเสียงและพูดเอง */if(!was){try{const A9=AUS();if(A9)A9.fx('mwcloth');mpA('mwsit')}catch(e){}}
    MW.tell((nap?'งีบแล้ว':'นั่งแล้ว')+' ความสดชื่น '+pct('ene'));return true}catch(e){L.err++;MW.er('life','นั่งม้านั่ง',e);return false}};
- const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.home){try{const HM=MW.sys.home;if(HM&&HM.rose)HM.rose(s)}catch(e){}if(sayIt)MW.tell('ลุกแล้ว');return}if(s.fl){flUp(s,sayIt);return}/* รอบ 260: ลุกจากพื้น */try{const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(e){}if(sayIt)MW.tell((s.nap?'คุณตื่นและลุกจากม้านั่ง':'คุณลุกจากม้านั่ง')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')};
+ const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.home){try{const HM=MW.sys.home;if(HM&&HM.rose)HM.rose(s)}catch(e){}if(sayIt)MW.tell('ลุกแล้ว');return}if(s.fl){flUp(s,sayIt);return}/* รอบ 260: ลุกจากพื้น */try{const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(e){}if(sayIt)MW.tell((s.kb?(s.nap?'คุณตื่นและลุกจากเตียง':'คุณลุกจากเตียง'):s.nap?'คุณตื่นและลุกจากม้านั่ง':'คุณลุกจากม้านั่ง')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')};
  const sitTick=now=>{const s=L.sit;if(!s)return;if(!MW.inMw){L.sit=null;return}if(S.x!==s.x||S.y!==s.y)return sitEnd(s.fl?0:1);/* รอบ 261: นั่งพื้นแล้วถูกพาย้ายที่ (เดินอัตโนมัติ ประตู) ลุกพร้อมเสียงลุก ไม่มีเสียงพูด */
   if(s.home){if(s.nap&&s.bed&&get('ene')>=1000){s.nap=false;MW.tell('หลับเต็มอิ่มแล้ว')}return}
   if(s.nap&&(get('ene')>=950||now-s.t0>NAPMAX)){s.nap=false;MW.tell('ตื่นแล้ว ความสดชื่น '+pct('ene'))}};
@@ -30240,13 +30241,15 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(CARZ[z.id]){const CR9=MW.sys.car,c9=CR9&&CR9.blkAt?CR9.blkAt(nx,ny,fx,fy):'';if(c9){const B=W1.BK;B.t='car_parked';B.x=nx;B.y=ny;B.at=Date.now();D.hit++;return c9}}/* รอบ 246: รถที่จอดอยู่ในย่านใหม่กินที่ เดินทะลุไม่ได้ แบบเดียวกับย่านรื่นรมย์ */
    return ''}catch(e){bad('ตรวจการชน',e);return ''}};
  /* ---------- ตัวหาเส้นทาง (ค้นกว้างในเขตเดียว กฎเดินเฉียงเดียวกับการชน เลี่ยงช่องทางรถของถนนใหญ่ก่อน แบบเดียวกับ mw1) ---------- */
- const bfs=(z,si,isT,av,ex)=>{const t0=Date.now(),NW=z.NW,NH=z.NH,G=z.G;if(!z.DIR)z.DIR=new Uint8Array(NW*NH);if(!z.QQ)z.QQ=new Int32Array(z.walk+16);const DIR=z.DIR,QQ=z.QQ,LN=av?z.AR.map(a=>a?a.lane:0):null,MB=MKB.size;DIR.fill(0);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;if(ex)for(const e of ex){if(!DIR[e]&&WK[G[e]]){DIR[e]=9;QQ[tl++]=e}}let hitC=-1;
+ /* รอบ 371: ช่องที่คนหรือแผงที่สร้างเพิ่มยืนอยู่ (จุด npc ที่มี mk ไม่ใช่ผู้ติดตาม) เดินทะลุไม่ได้ ตัวหาเส้นทางต้องอ้อม คืน null ถ้าเขตนี้ไม่มี */
+ const mkStand=z=>{let s=null;for(const w of W){if(!w||!w.npc||!w.mk||w.fo||w.fk||w.z!==z.id)continue;const l=w.x-z.X0,t=w.y-z.Y0;if(l<0||t<0||l>=z.NW||t>=z.NH)continue;(s=s||new Set()).add(t*z.NW+l)}return s};
+ const bfs=(z,si,isT,av,ex)=>{const t0=Date.now(),NW=z.NW,NH=z.NH,G=z.G;if(!z.DIR)z.DIR=new Uint8Array(NW*NH);if(!z.QQ)z.QQ=new Int32Array(z.walk+16);const DIR=z.DIR,QQ=z.QQ,LN=av?z.AR.map(a=>a?a.lane:0):null,MB=mkLive(),NB=MB?mkStand(z):null;/* รอบ 371 (B371-01): เดิมถามขนาดของทะเบียนสาขาตลาดในไฟล์นี้ (ชื่อซ้ำกับทะเบียนชิ้นส่วนกลาง) ซึ่งไม่มีค่า ตัวหาเส้นทางจึงมองไม่เห็นกำแพง ต้นไม้ ป้าย และคนที่สร้างเพิ่ม เดินอัตโนมัติไปชนแล้วหยุด */DIR.fill(0);let h=0,tl=0;QQ[tl++]=si;DIR[si]=9;if(ex)for(const e of ex){if(!DIR[e]&&WK[G[e]]){DIR[e]=9;QQ[tl++]=e}}let hitC=-1;
   while(h<tl){const c=QQ[h++];if(isT(c)){hitC=c;break}const cx=c%NW,cy=(c-cx)/NW;
-   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=NW||ny>=NH)continue;const ni=ny*NW+nx;if(DIR[ni]||!WK[G[ni]]||(LN&&LN[z.A[ni]])||(MB&&mkSol(z.X0+nx,z.Y0+ny)))continue;
+   for(let d=0;d<8;d++){const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=NW||ny>=NH)continue;const ni=ny*NW+nx;if(DIR[ni]||!WK[G[ni]]||(LN&&LN[z.A[ni]])||(MB&&(mkSol(z.X0+nx,z.Y0+ny)||(NB&&NB.has(ni)))))continue;
     if(DX[d]&&DY[d]&&(!WK[G[cy*NW+nx]]||!WK[G[ny*NW+cx]]))continue;DIR[ni]=d+1;if(tl<QQ.length)QQ[tl++]=ni}}
   D.bfs++;D.ms=Date.now()-t0;return{hit:hitC,seen:tl}};
  const back=(z,si,e)=>{const P=[],NW=z.NW;let c=e,g=0;while(c!==si&&g++<z.NW*z.NH){const d=z.DIR[c]-1;if(d<0||d>7)return null;P.push(d);c=c-(DY[d]*NW+DX[d])}P.reverse();return P};
- const path=(z,sl,st,gl,gt)=>{const NW=z.NW,si=st*NW+sl,gi=gt*NW+gl,gw=WK[z.G[gi]]&&!(MKB.size&&mkSol(z.X0+gl,z.Y0+gt)),ln=i=>{const a=z.AR[z.A[i]];return !!a&&a.lane===1},isT=c=>gw?c===gi:(Math.max(Math.abs(c%NW-gl),Math.abs(Math.floor(c/NW)-gt))<=1&&c!==si);
+ const path=(z,sl,st,gl,gt)=>{const NW=z.NW,si=st*NW+sl,gi=gt*NW+gl,NB9=mkLive()?mkStand(z):null,gw=WK[z.G[gi]]&&!(mkLive()&&mkSol(z.X0+gl,z.Y0+gt))&&!(NB9&&NB9.has(gi)),ln=i=>{const a=z.AR[z.A[i]];return !!a&&a.lane===1},isT=c=>gw?c===gi:(Math.max(Math.abs(c%NW-gl),Math.abs(Math.floor(c/NW)-gt))<=1&&c!==si);
   const av=!ln(si)&&!(gw&&ln(gi));let r=av?bfs(z,si,isT,1):null;if(!r||r.hit<0)r=bfs(z,si,isT,0);return r.hit<0?null:back(z,si,r.hit)};
  const next=g=>{try{if(!g||!Number.isFinite(g.x)||!Number.isFinite(g.y))return null;const z=here();if(!z||zAt(g.x,g.y)!==z)return null;/* ที่หมายอยู่คนละเขต: เดินอัตโนมัติข้ามเขตไม่ได้ ต้องขึ้นลงบันไดเอง */
    const gl=g.x-z.X0,gt=g.y-z.Y0,sl=S.x-z.X0,st=S.y-z.Y0,gk=z.id+':'+gl+','+gt,pk=sl+','+st;
@@ -35204,7 +35207,7 @@ yield 0;
    ed:d=>(pxOf(d)?[{t:'วางจุดที่สองของ'+PT[C.px.k].t+'ตรงนี้',f:ix=>second(d,ix)},{t:'ลืมจุดแรก',f:ix=>{C.px=null;edit(d.id,ix,'ลืมแล้ว ')}}]:[]).concat([{t:'เพิ่มชิ้น',f:ix=>add(d,ix)},{t:'ชิ้นที่วางแล้ว '+d.P.length+' ชิ้น',f:ix=>parts(d,ix)},{t:'วางชุดนี้ซ้ำตรงนี้',f:ix=>copy(d,ix)}]),
    mv:(d,ix)=>{let e;off([d.id]);try{e=here(d,d.P,d.id)}finally{put(d)}if(e)return tell(e);/* ยกของเดิมออกก่อนตรวจ ไม่อย่างนั้นย้ายใกล้ๆ แล้วติดชิ้นของตัวเอง */save1(d,{z:zoneAt(S.x,S.y).id,x:S.x,y:S.y},ix,'ย้ายแล้ว ')}}};
   /* ---------- ใช้ของตั้ง ---------- */
-  const sit=(w,bed)=>{const L9=MWS().life,z=zoneAt(S.x,S.y),m=!!z&&!!z.mw;if(m?L9&&L9.L.sit:S.med)return m?L9.sitEnd(1):A.med();if(S.x!==w.x||S.y!==w.y){if(solidAt(w.x,w.y))return tell('นั่งตรงนั้นไม่ได้');posAllow();S.x=w.x;S.y=w.y;walk=false;posNote()}if(m){if(L9)L9.sitStart(bed?1:0)}else A.med()};
+  const sit=(w,bed)=>{const L9=MWS().life,z=zoneAt(S.x,S.y),m=!!z&&!!z.mw;if(m?L9&&L9.L.sit:S.med)return m?L9.sitEnd(1):A.med();if(S.x!==w.x||S.y!==w.y){if(solidAt(w.x,w.y))return tell('นั่งตรงนั้นไม่ได้');posAllow();S.x=w.x;S.y=w.y;walk=false;posNote()}if(m){if(L9)L9.sitStart(bed?1:0,bed?{kb:1}:undefined)}else A.med()};
   const hand=(w,d)=>{const p=d.P[w.pi];if(!p)return tell('ไม่มีของตรงนี้แล้ว');const n=mat(p,w2(d))[0];if(p[0]==='b'||p[0]==='e')return sit(w,p[0]==='e');if(p[0]==='m')return w2(d)==='m'?mShop({n,L:p[6],w:1},0):shop9({n:n+' '+d.n},'mk_'+d.id+'_'+w.pi);tell(p[0]==='g'?'ป้ายเขียนว่า '+p[6]:n+' '+p[6])};
   const okP=p=>Array.isArray(p)&&!!PT[p[0]]&&[1,2,3,4].every(i=>Number.isInteger(p[i])&&Math.abs(p[i])<=FAR*2)&&(p[0]==='s'?p[5]>0&&p[5]<4:p[0]==='v'?p[3]>0&&p[3]<11:p[3]>0&&p[4]>0&&typeof p[5]==='string')&&(p[0]!=='m'||Array.isArray(p[6])&&p[6].length>0)&&(PT[p[0]].tx!==2||typeof p[6]==='string');
   /* ก้าวผ่านประตู: คนเดินได้ยินเสียงประตู และเสียงนี้ส่งให้คนรอบตัวเอง (sfx door ส่งรหัสให้อยู่แล้ว) */
