@@ -1619,6 +1619,7 @@ reg B366-02 = 1
 reg B367-01 = 1
 reg B367-02 = 1
 reg B367-03 = 1
+reg B367-04 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
