@@ -1,12 +1,15 @@
 {
  "r": "380",
- "doing": "เมืองหลวงใจกลางเมือง: เขียนกฎกับแผนและการแบ่งแชต เอกสารอย่างเดียว ยังไม่แตะโค้ดเกม รอผู้บงการตอบ",
+ "doing": "เมืองหลวง งาน ก แกน: capitalSystem.js ผืนดิน ถนน 8 ช่องทาง ทะเบียนชุดอาคาร MW.kit ปุ่ม F6 และรวมงานทุกแชตขึ้นเว็บ แตะ worldSystem districtSystem citySystem engine modern-world",
  "state": "on",
  "files": [
   "CLAUDE.md",
-  "FILE_MAP.md"
+  "FILE_MAP.md",
+  "src/modern/systems/citySystem.js",
+  "src/modern/systems/districtSystem.js",
+  "src/modern/systems/worldSystem.js"
  ],
- "t": 1798791740132,
+ "t": 1798791819198,
  "branch": "round380",
  "sha": "cddfeecf3da8"
 }
