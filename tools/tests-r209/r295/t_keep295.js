@@ -27,7 +27,8 @@ const VALS = [
   T('ก1 ตัวล็อก: ทุกส่วนเก่ามีตัวซ่อมครบ ถอดชื่อส่วนเดียวออกจากรายชื่อ ตัวล็อกไม่ให้ผ่าน', has && g0.status === 0 && g1.status !== 0 && /001790/.test(g1.stdout), { s: [g0.status, g1.status], o: (g0.status ? g0.stdout : g1.stdout).slice(0, 300) });
 
   // ---------- เซิร์ฟเวอร์: เธรดไล่สมุดต้องหลีกให้เธรดหลัก (B295-03 เครื่องจริงมีแกนเดียว) ----------
-  const NC = "const {Worker}=require('worker_threads'),fs=require('fs'),os=require('os'),path=require('path'),{DatabaseSync}=require('node:sqlite');const d=fs.mkdtempSync(path.join(os.tmpdir(),'nice295-')),f=path.join(d,'m.db');new DatabaseSync(f).close();const nice=()=>fs.readdirSync('/proc/self/task').map(t=>{const s=fs.readFileSync('/proc/self/task/'+t+'/stat','utf8');return +s.slice(s.lastIndexOf(')')+2).split(' ')[16]});const m0=os.getPriority();new Worker(process.argv[1],{workerData:{kind:'VEC',f,ckMs:60000,auMs:60000,auRest:0,auDay:9e9,qcMs:9e8}}).on('error',e=>{console.log(JSON.stringify({err:e.message}));process.exit(1)});setTimeout(()=>{const L=nice();console.log(JSON.stringify({m0,m1:os.getPriority(),low:L.filter(v=>v===19).length,n:L.length}));fs.rmSync(d,{recursive:true,force:true});process.exit(0)},700)";
+  // B389-07: เธรดเกิดก่อนลดลำดับตัวเองเสี้ยววินาที เครื่องช้าเกิน 0.7 วินาทีได้ รอไม่เกิน 10 วินาที ไม่ลดเลยยังตกเหมือนเดิม
+  const NC = "const {Worker}=require('worker_threads'),fs=require('fs'),os=require('os'),path=require('path'),{DatabaseSync}=require('node:sqlite');const d=fs.mkdtempSync(path.join(os.tmpdir(),'nice295-')),f=path.join(d,'m.db');new DatabaseSync(f).close();const nice=()=>fs.readdirSync('/proc/self/task').map(t=>{const s=fs.readFileSync('/proc/self/task/'+t+'/stat','utf8');return +s.slice(s.lastIndexOf(')')+2).split(' ')[16]});const m0=os.getPriority();new Worker(process.argv[1],{workerData:{kind:'VEC',f,ckMs:60000,auMs:60000,auRest:0,auDay:9e9,qcMs:9e8}}).on('error',e=>{console.log(JSON.stringify({err:e.message}));process.exit(1)});const t0=Date.now(),look=()=>{const L=nice();if(!L.includes(19)&&Date.now()-t0<10000)return setTimeout(look,100);console.log(JSON.stringify({m0,m1:os.getPriority(),low:L.filter(v=>v===19).length,n:L.length}));fs.rmSync(d,{recursive:true,force:true});process.exit(0)};setTimeout(look,700)";
   let nc = {}; try { nc = JSON.parse(cp.execFileSync(process.execPath, ['--no-warnings', '-e', NC, path.join(REPO, 'server/src/money-ck.js')], { encoding: 'utf8', timeout: 20000 }).trim().split('\n').pop()); } catch (e) { nc = { err: String(e && e.message || e).slice(0, 200) }; }
   T('ก6 เธรดไล่สมุดบนเซิร์ฟเวอร์ลดลำดับของตัวเองเธรดเดียว เธรดหลักที่ส่งก้าวเดินอยู่ลำดับเดิม', nc.low === 1 && nc.m0 === nc.m1 && nc.n > 1, nc);
 
@@ -61,6 +62,12 @@ const VALS = [
   await A.ev('(delete AC.resume,AC.resume(),1)'); await until(() => A.ev("AC.state==='running'"), 5000); au.push(...await A.ev(`(()=>{const Q=${K};Q.run();return [Q.FB?Q.FB[Q.fxn.indexOf('ตัวเล่นเสียงถูกพัก')]:null,AC.state]})()`));
   T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ และค่าที่ตั้งให้แล้วไม่หายลองไม่เกิน 3 ครั้ง', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st && JSON.stringify(au) === '["suspended",3,3,0,"running"]', { ct, st, au });
 
+  // B389-05: ซ่อมหลายตัวในรอบเดียวไม่ใช่การวนซ่อม  เรื่องที่ต้องซ่อมครบ 10 รอบในหนึ่งนาทีจึงฟ้อง
+  const pile = n => A.ev(`(()=>{const g=(zoneAt(S.x,S.y)||{}).id,L=MS.filter(m=>!m.dead&&m.z!==g&&m.ai&&Number.isInteger(m.x)).slice(0,${n});L.forEach(m=>{m.x=L[0].x;m.y=L[0].y});return L.length})()`), lap = "(()=>{const s=new Set();let n=0;MS.forEach(m=>{if(m.dead)return;const k=m.x+','+m.y;if(s.has(k))n++;else s.add(k)});return n})()", RQ = 'window.__RP291', KB = `!!${RQ}.bad.r5_monov`;
+  await A.ev(`(delete ${RQ}.L.r5_monov,delete ${RQ}.bad.r5_monov,1)`); const p1 = [await pile(14), await until(async () => await A.ev(lap) === 0, 9000), await A.ev(`(${RQ}.L.r5_monov||[]).length`), await A.ev(KB)];
+  await A.ev(`(${RQ}.L.r5_monov=Array.from({length:9},(_,i)=>Date.now()-50000+i*5000),1)`); const p2 = [await until(async () => { await pile(4); return A.ev(KB); }, 12000)];/* ตัวเดินเองอาจขยับหนีก่อนรอบซ่อม วางทับใหม่จนรอบซ่อมเห็น */ await A.ev(`(delete ${RQ}.L.r5_monov,delete ${RQ}.bad.r5_monov,1)`);
+  T('จ2 อสูร 14 ตัวทับกัน ตัวซ่อมแยกหมดและไม่ถูกฟ้องว่าซ่อมไม่จบ เรื่องเดิมที่ซ่อมครบ 10 รอบในหนึ่งนาทียังถูกฟ้อง', p1[0] === 14 && p1[1] === true && p1[2] >= 1 && p1[2] <= 3 && p1[3] === false && p2[0] === true, [p1, p2]);
+
   await sleep(9000); const e1 = both.map(C => C.errs().length); // หลังจากนี้ไม่ทำพังอีก ข้อความในคอนโซลระหว่างทำพังเป็นผลของของที่ถอดออก ไม่นับ
 
   // ---------- ค ความหนัก ----------
@@ -72,6 +79,9 @@ const VALS = [
   const nu = await A.ev("(()=>{const L=[];A.equip();L.push(+String(mn.t).replace(/^.*พลังรวม ([\\d,]+).*$/,'$1').replace(/,/g,''));mode='play';mn=null;L.push(Math.round(window.__MYPW()));return L})()"); T('ง2 พลังรวมในเมนูอุปกรณ์ตรงกับที่ใช้จัดอันดับและต่อสู้', nu.length === 2 && nu[0] > 0 && Math.abs(nu[0] - nu[1]) <= 1, nu);
 
   await sleep(4500);
+  // ข้อ ก3 ก4 ถอดโซน n1 ออกทั้งโซน ระหว่างนั้นอสูรที่จุดเกิดตรงกันแยกจากกันไม่ได้ (ไม่มีช่องไหนอยู่ในโซน) ตัวซ่อมจึงซ่อมซ้ำและคำเตือน "ซ่อมเรื่องเดิมซ้ำไม่จบ" ค้างอยู่ 2 นาทีตามที่ตั้งไว้ (B387-05)
+  // รอให้คำเตือนดับเอง ไม่ล้างให้: ถ้าเกมซ่อมซ้ำไม่จบจริง เวลาจะต่อไปเรื่อยๆ ไม่ดับ ข้อนี้ต้องตก
+  for (const C of both) await until(async () => !(await C.chk()).some(t => /ซ่อมเรื่องเดิมซ้ำไม่จบ/.test(t)), 135000);
   const fin = []; for (const C of both) fin.push(...await C.chk(), ...await C.dgh()); both.forEach((C, i) => fin.push(...C.errs().slice(e1[i]))); T('จ1 ก่อนทำพังและหลังซ่อมเสร็จ คอนโซลสะอาด และตัวตรวจทุกตัวเงียบ ทั้งคอมพิวเตอร์และโทรศัพท์', !e0.length && !fin.length, { e0: e0.slice(0, 4), fin: fin.slice(0, 8) });
   await H.close(); done('รอบ 295 ตัวซ่อมของระบบเก่า');
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1) });

@@ -33,7 +33,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ท่าว่าย: [ชื่อ, เวลาต่อหนึ่งก้าว มิลลิวินาที, แรงที่ใช้เทียบท่ากบ] และจังหวะเดินลุยน้ำตามความลึก คนจริงเดินในน้ำระดับอกช้ากว่าบนบกราวสองเท่าครึ่ง ---------- */
  const STK={brs:['ท่ากบ',250,1],fre:['ท่าฟรีสไตล์',200,1.4],bak:['ท่ากรรเชียง',270,.9]},WADE=[190,240,300,340],DIVE=320,TWO=[250,6000];
  /* U สถานะในน้ำของเราเอง  on อยู่ในน้ำ  sw กำลังว่าย (ไม่ยืน)  stk ท่า  dv ดำน้ำตั้งแต่เมื่อไร  fl ลอยตัวพัก  mt ก้าวล่าสุด  kt เสียงแขนล่าสุด  ds ระยะที่ว่าย  ms เวลาที่ว่ายจริง  bz กำลังลงบันได  e ขอบที่เพิ่งแตะ */
- const U={on:0,sw:0,stk:'brs',dv:0,br:0,bw:0,fl:0,mt:0,kt:0,ds:0,lap:0,ms:0,mq:0,lv:-1,lt:0,bz:0,cl:0,e:{k:'',t:0},vo:null};
+ const U={on:0,sw:0,stk:'brs',dv:0,br:0,bw:0,fl:0,mt:0,kt:0,ds:0,lap:0,ms:0,mq:0,lv:-1,lt:0,bz:0,cl:0,e:{k:'',t:0},vo:null,st:null};
  const two=k=>{const n=Date.now(),e=U.e,ok=e.k===k&&n-e.t>=TWO[0]&&n-e.t<=TWO[1];e.k=ok?'':k;e.t=n;return ok};
  const bmp=(x,y,t)=>{const B=W1.BK;if(B){B.t='pool';B.x=x;B.y=y;B.at=Date.now()}return t};
  const meW=()=>wAt(S.x,S.y),inW=()=>MW.inMw===true&&!!meW();
@@ -50,26 +50,31 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(how==='jump'){fx('mwpjmp');net('mwpji')}else if(how==='ladder'){/* เสียงลงบันไดดังไปแล้วตอนเริ่มลง */}else if(how==='load')D.load++;
   const H=MW.hint?MW.hint('pool','ลูกศรเดินในน้ำ Enter เลือกท่าว่าย Z ลอยตัวพัก','เดินในน้ำได้ ปุ่มโต้ตอบเลือกท่าว่าย'):'';tell((how==='load'?'อยู่ใน'+I.n:'ลง'+I.n+'แล้ว')+' '+LVT[l]+H,1)};
  const end=q=>{if(!U.on)return;if(U.dv)dvOff(1);U.on=0;U.sw=0;U.fl=0;U.lv=-1;U.e.k='';D.out++;wet();if(!q){fxi('mwswim',2);net('mwplo');tell('ขึ้นจากน้ำแล้ว ตัวเปียก',1)}};
+ /* ก้าวข้ามขอบน้ำ: ตัวก้าวจดไว้ว่าลงหรือขึ้นแบบไหน (st) ใครมาถึงก่อนระหว่างตัวก้าวกับลูปของโลกก็บอกและมีเสียงเหมือนกัน (B389-08) */
+ const stH=()=>{const s=U.st;U.st=null;return s&&s.x===S.x&&s.y===S.y&&Date.now()-s.t<1500?s.h:''};
+ const settle=()=>{const I=meW();if(I){if(!U.on)begin(I,stH()||'load')}else if(U.on)end(stH()==='out'?0:1)};
+ const step9=(x,y,h)=>{U.st={x,y,h,t:Date.now()};setTimeout(()=>{try{if(S.x===x&&S.y===y)settle()}catch(e){bad('ข้ามขอบน้ำ',e)}},0);return ''};
  /* กด Enter ที่บันไดสระ: ลงทีละขั้น มีเสียงน้ำ แล้วยืนในน้ำตรงเชิงบันได */
  const ladder=w=>{try{if(U.bz||inW())return false;let b=null,bd=9,I=null;for(let dx=-3;dx<=3;dx++)for(let dy=-3;dy<=3;dy++){const q=wAt(S.x+dx,S.y+dy),d=Math.hypot(dx,dy);if(q&&d<bd){bd=d;b=[S.x+dx,S.y+dy];I=q}}if(!b){tell('ยังไม่ถึงน้ำ เดินเข้าไปที่ขอบก่อน',1);return false}
    const s=no(I)||busyT();if(s){tell(s,1);return false}shut();try{walk=false}catch(e){}U.bz=Date.now();const x0=S.x,y0=S.y;fxi('mwswim',1);net('mwpli');
    setTimeout(()=>{try{U.bz=0;if(S.x!==x0||S.y!==y0||!MW.inMw)return;const J=wAt(b[0],b[1]);if(!J)return;posAllow();S.x=b[0];S.y=b[1];posNote();inNet();begin(J,'ladder')}catch(e){U.bz=0;bad('ลงบันไดสระ',e)}},900);return true}catch(e){U.bz=0;bad('บันไดสระ',e);return false}};
  /* ---------- ตัวเดินของเกมถามก่อนก้าวทุกครั้ง: null = ไม่เกี่ยวกับน้ำ ใช้กฎเดิม  ว่าง = ก้าวได้  ข้อความ = ก้าวไม่ได้ ---------- */
- const gate=(nx,ny,fx0,fy0)=>{try{if(fx0!==S.x||fy0!==S.y||Math.abs(nx-fx0)>1||Math.abs(ny-fy0)>1)return null;const fr=wAt(fx0,fy0),to=wAt(nx,ny);if(!fr&&!to)return null;if(MW.aboard())return null;
+ /* go = ก้าวจริงของผู้เล่น  ถามเฉยๆ (ชาวเมืองหาเส้นทางผ่านช่องที่ผู้เล่นยืน ตัวเดินอัตโนมัติ) ต้องไม่จำอะไรและไม่ขยับจังหวะว่าย (B389-06) */
+ const gate=(nx,ny,fx0,fy0,go)=>{try{if(fx0!==S.x||fy0!==S.y||Math.abs(nx-fx0)>1||Math.abs(ny-fy0)>1)return null;const fr=wAt(fx0,fy0),to=wAt(nx,ny);if(!fr&&!to)return null;if(MW.aboard())return null;if(go!==1)return !fr?null:to||land(nx,ny)?'':'ชนขอบสระ';
    const au=typeof walk!=='undefined'&&walk===true,now=Date.now();
    if(!fr){if(au)return null;if(U.bz)return WAITM;const s=no(to)||busyT();if(s)return bmp(nx,ny,s);
     if(to.k==='pcanl'&&MW.surf(fx0,fy0)==='m8rof')return bmp(nx,ny,'ชนราวสะพาน');
     const d=dep(to,nx,ny),pl=isP(to);if(!two('i'+to.key))return bmp(nx,ny,(pl?'ขอบสระ':'ริมน้ำของ'+to.n)+' ลึก '+mT(d)+' กดอีกครั้งเพื่อ'+(pl?'กระโดดลง':'ลงน้ำ'));
-    setTimeout(()=>{try{if(S.x===nx&&S.y===ny&&!U.on)begin(wAt(nx,ny)||to,pl?'jump':'walk')}catch(e){bad('ลงน้ำ',e)}},0);return ''}
+    return step9(nx,ny,pl?'jump':'walk')}
    if(to){const ms=paceMs(to,nx,ny);if(now-U.mt<ms){if(au)window.__MWWAIT=now;return WAITM}U.mt=now;const dg=nx!==fx0&&ny!==fy0;setTimeout(()=>{if(S.x===nx&&S.y===ny)moved(ms,dg)},0);return ''}
    /* จากน้ำขึ้นบก */
    if(!land(nx,ny))return bmp(nx,ny,isP(fr)?'ชนขอบสระ':'ชนตลิ่ง ขึ้นตรงนี้ไม่ได้');if(nx!==fx0&&ny!==fy0&&!au)return bmp(nx,ny,'ขอบอยู่ข้างๆ หันเข้าหาขอบแล้วขึ้น');
    if(!au){if(U.dv)dvOff();if(!two('o'+fr.key))return bmp(nx,ny,isP(fr)?'แตะขอบสระ กดอีกครั้งเพื่อขึ้น':'ถึงตลิ่ง กดอีกครั้งเพื่อขึ้น')}
-   setTimeout(()=>{if(S.x===nx&&S.y===ny)end()},0);return ''}catch(e){bad('ก้าวในน้ำ',e);return null}};
+   return step9(nx,ny,'out')}catch(e){bad('ก้าวในน้ำ',e);return null}};
  const tired=()=>{try{const L=LF();return !!(L&&L.canDo&&L.canDo())}catch(e){return false}};
  const paceMs=(I,x,y)=>{const l=lvD(dep(I,x,y));let m=U.dv?DIVE:U.sw||l>=4?STK[U.stk][1]:WADE[l];if(tired())m=Math.round(m*1.5);return m};
  /* หลังก้าวในน้ำหนึ่งก้าว: บอกเมื่อระดับน้ำเปลี่ยน เสียงแขนตามจังหวะท่า นับระยะ ใช้แรง และสมรรถภาพที่ได้ (เท่าเดิม: ว่ายครบ 88 วินาทีได้เท่าเมนูว่าย 4 รอบเดิม) */
- const moved=(ms,dg)=>{try{const I=meW();if(!I)return;if(!U.on)begin(I,'load');D.st++;U.fl=0;const now=Date.now(),l=lvD(dep(I,S.x,S.y));
+ const moved=(ms,dg)=>{try{const I=meW();if(!I)return;settle();D.st++;U.fl=0;const now=Date.now(),l=lvD(dep(I,S.x,S.y));
    if(l!==U.lv){const up=l>=4&&!U.sw;if(up)U.sw=1;if(!U.dv)tell(LVT[l]+(up?' ว่าย'+STK[U.stk][0]:''));U.lv=l}
    if(U.dv){if(now-U.kt>1700){U.kt=now;fxi('mwswim',4,.5)}}else if(U.sw&&now-U.kt>1500){U.kt=now;fxi('mwswim',3,.45);net('mwpst')}
    if(!U.sw&&!U.dv)return;U.ds+=dg?1.41:1;U.ms+=ms;const n=Math.floor(U.ds/(2*len(I)));if(n>U.lap&&isP(I)){U.lap=n;D.lap++;tell('ครบ '+n+' รอบสระ')}
@@ -111,7 +116,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const amb=now=>{if(now-AM.t<300)return;AM.t=now;const q=nearP(now),I=q&&q.I,ok=!!I&&PK[I.k].pump&&edgeD(I)<=25&&!document.hidden;try{if(ok){const e=nq(I),p=HOOK.spAt?HOOK.spAt(e[0],e[1],26):null,g=p?p.g*.5:0;HOOK.bedSet('mwpl','r_mwpool_1',Math.max(0,Math.min(.45,g)),p?p.pan:0,0,20000,1,.5);AM.on=1}else if(AM.on){HOOK.bedSet('mwpl',null,0);AM.on=0}}catch(e){bad('เสียงปั๊มสระ',e)}};
  const SND=['mwpjmp','mwpsrf','mwpplay','mwpstr','mwpund','mwswim'],sndNeed=()=>{try{if(!MW.inMw)return [];const q=AM.near;return U.on||q&&edgeD(q.I)<=NR?SND:[]}catch(e){return []}};
  /* ---------- ลูป ---------- */
- const tick=now=>{try{if(!(typeof EAR!=='undefined'&&EAR.on))amb(now);const I=meW();if(!I){if(U.on)end(1);return}if(!U.on)begin(I,'load');wet();
+ const tick=now=>{try{if(!(typeof EAR!=='undefined'&&EAR.on))amb(now);settle();const I=meW();if(!I)return;wet();
    if(U.dv){const el=now-U.dv;if(!U.vo)und(1);if(el>=U.br)surfUp('หมดลมหายใจ โผล่ขึ้นแล้ว');else if(!U.bw&&el>=U.br-8000){U.bw=1;tell('ใกล้หมดลมหายใจ อีก 8 วินาที')}}
    if(!U.cl&&isP(I)&&(I.k==='fac'||I.k==='ppool')&&/ปิด/.test(no(I))){U.cl=1;tell('สระปิดแล้ว ขึ้นจากสระได้เลย')}}catch(e){bad('ลูปในน้ำ',e)}};
  const leave=()=>{if(U.on)end(1);U.bz=0;und(0);if(AM.on)try{HOOK.bedSet('mwpl',null,0);AM.on=0}catch(e){}AM.near=null;AM.nt=0};
@@ -138,7 +143,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   init:()=>{put()},start:()=>{put();gPut();setTimeout(()=>{put();gPut();nPut()},3500)},tick,ear:amb,leave,zchg:()=>{AM.nt=0},dgh:is=>{selfT().slice(0,8).forEach(w=>is.push('โลกปัจจุบัน สระว่ายน้ำ: '+w))}});
  const R=(i,w,o,f,x)=>MW.rule(i,w,o,f,Object.assign({sys:'pool'},x||{}));
  R('pl_api','พื้นน้ำ บันไดสระ และชุดเสียงของสระลงทะเบียนครบ',ok,()=>{put()});
- R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>{const I=meW();if(I&&!U.on)begin(I,'load');else if(!I&&U.on)end(1)},{g:2000});
+ R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>settle());
  R('pl_dv','ไม่มีใครค้างอยู่ใต้น้ำเกินลมหายใจ และเสียงอับหยุดเมื่อโผล่ขึ้น',()=>U.dv?U.on&&Date.now()-U.dv<U.br+4000:!U.vo,()=>{if(U.dv)surfUp();und(0);cab()},{g:1500});
  R('pl_bz','การลงบันไดสระไม่ค้าง',()=>!U.bz||Date.now()-U.bz<4000,()=>{U.bz=0},{g:500});
  R('pl_guide','คู่มือสระว่ายน้ำเปิดได้',()=>gOk(),()=>{gPut()});

@@ -175,7 +175,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const key=a=>{try{const s=L.sit;if(!s||!s.fl||!MW.inMw||!MVA[a])return false;try{walk=false;goal=null;moveBlocked=true}catch(e){}bodyMove();return true}catch(e){L.err++;MW.er('life','ปุ่มตอนนั่งพื้น',e);return false}};/* moveBlocked = หยุดการเดินกดค้างของเกม กดค้างจึงได้ยินเสียงขยับตัวครั้งเดียว */
  const seatNear=()=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){const q=HM.nearIt().it.find(x=>x&&(x.a==='sofa'||x.a==='bed'));return q?()=>{HM.doIt(q);return true}:null}
    if(typeof HOOK.mkSeat==='function'&&HOOK.mkSeat())return ()=>!!HOOK.mkSit();
-   const z=zoneAt(S.x,S.y);if(!z)return null;for(const w of W)if(w&&(w.npc==='mwbench'||w.npc==='mwlnt')&&w.z===z.id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1)return ()=>sitStart(0,w.npc==='mwlnt'?{nm:w.cs?'เบาะ':'ม้านั่ง'}:null);return null}catch(e){L.err++;MW.er('life','หาที่นั่งใกล้ตัว',e);return null}};
+   const z=zoneAt(S.x,S.y);if(!z)return null;for(const w of W)if(w&&w.npc==='mwbench'&&w.z===z.id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1)return ()=>sitStart(0);const N9=MW.sys.line,q9=N9&&N9.seatAt?N9.seatAt():null;return q9?()=>{N9.seat(q9);return true}:null}catch(e){L.err++;MW.er('life','หาที่นั่งใกล้ตัว',e);return null}};
  const floorSit=()=>{try{if(!MW.inMw)return false;if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
    let rd=false;try{rd=!!(window.__MWRIDE&&window.__MWRIDE())}catch(e){}if(rd){MW.tell('คุณอยู่บนรถ ลงจากรถก่อนค่อยนั่งพื้น');return false}
    if(pubRide()){MW.tell('คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น');return false}
