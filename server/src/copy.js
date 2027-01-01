@@ -10,9 +10,9 @@ const fs = require('fs'), path = require('path'), os = require('os'), { fork } =
 const MIN = 60000, HOUR = 3600000, int = (v, d) => (Number.isFinite(v) ? Math.round(v) : d);
 class Copy {
   constructor(store, o) {
-    this.store = store; this.o = Object.assign({ dir: '', dbFile: '', box: path.join(__dirname, 'copy-box.js'), node: process.execPath, every: 30000, tick: 500, memMb: 96, qMax: 20000, wait: [2000, 10000, 60000, 300000], healthy: 5 * MIN, far: '', farH: 12, opt: {}, log: () => { }, now: Date.now }, o || {});
+    this.store = store; this.o = Object.assign({ dir: '', dbFile: '', box: path.join(__dirname, 'copy-box.js'), node: process.execPath, every: 30000, tick: 500, memMb: 96, qMax: 20000, wait: [2000, 10000, 60000, 300000], healthy: 5 * MIN, bye: 1200, far: '', farH: 12, opt: {}, log: () => { }, now: Date.now }, o || {});
     this.S = new Set(); this.fly = new Map(); this.seq = 0; this.w = null; this.up = false; this.bornT = 0; this.beatT = 0; this.nextT = 0; this.fails = 0; this.paused = false; this.stopped = false; this.t0 = this.openT = this.o.now(); this.at = Date.now();
-    this.st = { t: 0, fr: 0, kb: 0, re: 0, err: 0, mb: 0, full: 0, wide: 0 }; this.farT = 0; this.farV = 0; this.lastE = '';
+    this.st = { t: 0, fr: 0, kb: 0, re: 0, err: 0, mb: 0, full: 0, wide: 0 }; this.farT = 0; this.farV = 0; this.lastE = ''; this.gone = null;
   }
   // ---------- ทางเดินของเกม ต้องเบาที่สุด ----------
   onDisk(ops) { if (this.stopped || this.paused) return; for (const op of ops) if (op.p.length) this.S.add(op.p.join('/')); if (this.S.size > this.o.qMax) this.wide(); }
@@ -50,7 +50,11 @@ class Copy {
   // ---------- ให้คนอื่นเรียก ----------
   start() { const q = this.store.q, old = q.onDisk; q.onDisk = ops => { if (old) old(ops); try { this.onDisk(ops); } catch (e) { this.st.err++; } }; this.arm(); this.run(); }
   arm() { clearInterval(this.iv); this.at = Date.now(); this.iv = setInterval(() => { try { this.run(); } catch (e) { this.st.err++; } }, this.o.tick); this.iv.unref(); }
-  stop() { if (this.stopped) return; if (this.w && this.up && this.S.size) this.ship(); this.stopped = true; clearInterval(this.iv); const w = this.w; this.w = null; if (w) try { w.disconnect(); } catch (e) { } }
+  // เรียกหลังตัดผู้เล่นครบและก่อนปิดฐานข้อมูล รอผู้จดเขียนชุดสุดท้ายแล้วปิดตัวจริง ไม่เกิน bye มิลลิวินาที เกินแล้วฆ่า เกมต้องเป็นคนสุดท้ายที่ปิดไฟล์ ไม่อย่างนั้นไฟล์ไม่ถูกรวบเป็นไฟล์เดียว (B386-05)
+  stop() {
+    if (this.stopped) return this.gone; if (this.w && this.up && this.S.size) this.ship(); this.stopped = true; clearInterval(this.iv); const w = this.w; this.w = null; if (!w || w.exitCode !== null || w.signalCode) return this.gone = Promise.resolve();
+    return this.gone = new Promise(res => { const t = setTimeout(() => { try { w.kill('SIGKILL'); } catch (e) { } setTimeout(res, 300); }, this.o.bye); w.once('exit', () => { clearTimeout(t); res(); }); try { w.disconnect(); } catch (e) { try { w.kill('SIGKILL'); } catch (x) { } } });
+  }
   // จดทันที (ชุดทดสอบและตอนเตรียมติดตั้ง)
   now() { this.run(); if (this.w && this.up) try { this.w.send({ now: 1 }); } catch (e) { } }
   // นับจากสำเนาที่ลงดิสก์จริงครั้งล่าสุดเสมอ เปิดผู้จดใหม่แล้วยังไม่มีสำเนาใหม่ไม่ถือว่าหาย (openT ให้เวลาตัวใหม่เท่านั้น)

@@ -10,7 +10,7 @@ const open = () => { if (d) return; d = new DatabaseSync(W.db, { readOnly: true 
 const shut = () => { try { if (d) d.close(); } catch (e) { } d = q = null; };
 // ค่าบนดิสก์เป็น JSON เสมอ อ่านแล้วไม่ใช่ = ไฟล์เสีย ห้ามจดของเสียทับของดี
 const good = v => { try { JSON.parse(v); return true; } catch (e) { return false; } };
-const tops = () => { const O = []; let r = q.next.get(''); while (r) { const i = r.k.indexOf('/'), t = i < 0 ? r.k : r.k.slice(0, i); O.push(t); r = q.next.get(i < 0 ? t + '/' : t + '0'); } return [...new Set(O)]; };
+const tops = () => { const O = []; let r = q.next.get(''); while (r) { const i = r.k.indexOf('/'), t = i < 0 ? r.k : r.k.slice(0, i); O.push(t); r = q.next.get(i < 0 ? r.k + '\u0000' : t + '0'); } return [...new Set(O)]; };
 // แม่ถูกจดทั้งกิ่งแล้ว ลูกไม่ต้องจดซ้ำ
 const roots = S => { const A = [...S].sort(), O = []; for (const k of A) { let up = false; for (let i = k.indexOf('/'); i > 0; i = k.indexOf('/', i + 1)) if (S.has(k.slice(0, i))) { up = true; break; } if (!up) O.push(k); } return O; };
 function put(t, o) { const f = L.nameOf(t); if (f !== fn) { if (fd >= 0) fs.closeSync(fd); fd = -1; fd = L.openTail(path.join(W.dir, f)); fn = f; } const b = L.pack(t, o); let i = 0; while (i < b.length) i += fs.writeSync(fd, b, i); return b.length; }
@@ -22,7 +22,7 @@ function snap() {
     const K = all ? roots(new Set([...tops().filter(x => !W.big.includes(x)), ...dirty])) : roots(dirty);
     for (const k of K) { const e = [k, 0]; D.push(e); const one = q.one.get(k); const add = r => { if (!good(r.v)) throw Object.assign(new Error('แถวเสีย'), { errcode: 11 }); e[1] = 1; if (z > W.chunk) { out(1); } R.push([r.k, r.v]); z += r.k.length + r.v.length; rows++; }; if (one) add({ k, v: one.v }); for (const r of q.range.iterate(k + '/', k + '0')) add(r); }
     if (D.length || R.length || n) out(0);
-  } finally { try { d.exec('COMMIT'); } catch (e) { } }
+  } finally { try { d.exec('COMMIT'); } catch (e) { } shut(); } // เปิดไฟล์เฉพาะตอนอ่าน ไม่ค้างไว้ เกมปิดหรือเปลี่ยนไฟล์ฐานข้อมูลได้เหมือนไม่มีโปรแกรมนี้ (B386-05)
   first = false; /* put เขียนแบบถึงดิสก์จริงก่อนกลับมา (copylog.js openTail) */ return { t, n, kb: Math.round(kb / 1024), rows, all: all ? 1 : 0 };
 }
 // เก็บย้อนหลังตามชั่วโมงที่กำหนด ที่ใกล้เต็มเก็บแค่พอต่อจากไฟล์สำรองรายวัน ที่เหลือน้อยมากหยุดจด เซฟจริงของผู้เล่นสำคัญกว่า
@@ -39,6 +39,6 @@ function tick(end) {
   } catch (e) { failN++; shut(); if (fd >= 0) { try { fs.closeSync(fd); } catch (x) { } fd = -1; fn = ''; } send({ err: String(e && e.message || e).slice(0, 160), code: e && e.errcode, mb }); if (!end) setTimeout(() => { if (!over) tick(); }, Math.min(5000, W.every)); if (!end && failN >= 5) { console.error(e && e.stack || e); process.exit(5); } } finally { busy = false; }
 }
 const quit = () => { if (over) return; over = true; clearInterval(iv); tick(true); shut(); process.exit(0); };
-process.on('disconnect', quit); process.on('SIGTERM', quit); process.on('SIGINT', quit); process.on('uncaughtException', e => { console.error(e && e.stack || e); process.exit(4); });
+process.on('disconnect', quit); for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { }); /* ระบบสั่งปิดทั้งชุดพร้อมกัน รอให้เกมตัดสายก่อน จึงได้ชุดสุดท้ายจริง เกมตายเมื่อไรสายขาดเองเสมอ */ process.on('uncaughtException', e => { console.error(e && e.stack || e); process.exit(4); });
 process.on('message', m => { if (!m || typeof m !== 'object') return; if (Array.isArray(m.k)) { for (const k of m.k) if (typeof k === 'string' && k) dirty.add(k); if (Number.isFinite(m.n)) got = m.n; } if (m.now) tick(); });
 const iv = setInterval(() => tick(), W.every); setTimeout(() => { if (!over) tick(); }, Math.min(2000, W.every)); send({ up: 1 });
