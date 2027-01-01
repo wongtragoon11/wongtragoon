@@ -166,7 +166,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     นั่งพื้นใช้สถานะนั่งพักเดียวกับม้านั่ง (L.sit ช่อง fl = 1 และ st = เลขชุดเสียงเท้า) คนรอบตัวได้ยินเสียงเดียวกัน รหัส mwfd mwfu ตามด้วยเลขชุด และ mwzbm */
  const flIx=()=>{try{const A9=AUS();if(!A9||!A9.FSETS||!A9.fsetNow)return 0;const i=A9.FSETS.indexOf(A9.fsetNow());return i>=0?i:0}catch(e){return 0}};/* ชุดเสียงเท้าจริงของพื้นตรงที่ยืน ครอบคลุมพื้นของทุกย่าน (รอบ 260 ดูเฉพาะพื้นย่านรื่นรมย์) */
  const flName=()=>{try{const N=window.__SURF&&window.__SURF.SURFN,n=N?N[MW.surf(S.x,S.y)]:'';return typeof n==='string'&&n?n:'พื้น'}catch(e){return 'พื้น'}};
- const pubRide=()=>{try{const TN=MW.sys.train,RL=MW.sys.rail,IS=MW.sys.isle;return !!((TN&&TN.on&&TN.on())||(RL&&RL.on&&RL.on())||(IS&&IS.on&&IS.on()))}catch(e){return false}};/* อยู่บนรถไฟฟ้า รถไฟ เรือข้ามฟาก หรือรถตุ๊กตุ๊ก */
+ const pubRide=()=>{try{const TN=MW.sys.train,RL=MW.sys.rail,IS=MW.sys.isle,RI=MW.sys.ride;return !!((RI&&RI.off9())||(TN&&TN.on&&TN.on())||(RL&&RL.on&&RL.on())||(IS&&IS.on&&IS.on()))}catch(e){return false}};/* อยู่บนรถไฟฟ้า รถไฟ เรือข้ามฟาก หรือรถตุ๊กตุ๊ก */
  const flUp=s=>{try{const A9=AUS(),i=s&&Number.isInteger(s.st)&&s.st>=0?s.st:flIx();if(A9)A9.fx('mwzup');mpA('mwfu'+i)}catch(e){L.err++;MW.er('life','ลุกจากพื้น',e)}L.flUpN=(L.flUpN||0)+1};
  const BMG=300,BMNET=1500;/* เสียงขยับตัวของตัวเองห่างกันอย่างน้อย 0.3 วินาที ส่งให้คนรอบตัวไม่เกินทุก 1.5 วินาทีและเฉพาะตอนมีคนอยู่ในระยะ 10 ก้าว (กฎเหล็กข้อ 13) */
  const bodyMove=()=>{try{const now=Date.now();if(now-(L.bmT||0)<BMG)return false;L.bmT=now;L.bmN=(L.bmN||0)+1;const A9=AUS(),q=A9&&A9.GRP9&&A9.GRP9.mwzbm?A9.GRP9.mwzbm[0]:0;
