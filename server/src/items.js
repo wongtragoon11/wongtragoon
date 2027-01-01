@@ -109,6 +109,7 @@ class Items extends Money {
     if (o.pay) { const h = '$' + e.w; if (X.c[h] > 0) { if ((X.c[h] -= e.c) <= 0) delete X.c[h]; } else if (X.m) r = r || 'pay'; } if (o.sold) { const h = '~' + (o.sold === 1 ? e.w : o.sold(p)); if (X.c[h] > 0 && (X.c[h] -= e.c) <= 0) delete X.c[h]; }
     if (o.take) for (const [key, q] of o.take(p, e.d)) { const h = X.c[key] || 0; if (h + 1e-6 < q && X.s && !o.soft) r = r || 'src'; if (h - q > 1e-6) X.c[key] = h - q; else delete X.c[key]; } if (o.put) for (const [key, q] of o.put(p, e.d)) if (q > 0) X.c[key] = (X.c[key] || 0) + q;
     if (o.log === 1 && !r) { let v = null; try { v = this.srv.store.leaf(['premlog', uid, p[0], 'i']); } catch (x) { } if (v !== p[1]) r = 'buy'; } if (o.log === 2 && !r && k !== 'pfix') { let v = null; try { v = this.srv.store.leaf(['premlog', uid]); } catch (x) { } if (v === null) r = 'buy'; } // pfix ตัดสินที่ jade-book.js
+    if (o.bz && !r) { try { r = this.srv.S.biz ? this.srv.S.biz.gave(uid, p[0], p[1], +p[2], S.ep + ':' + e.n) : 'src'; } catch (x) { r = 'src'; } } // รอบ 384: ของจากร้านของผู้เล่น ต้องมีใบที่จ่ายเงินแล้ว (biz.js)
     if (o.xf && !r) { const id = Object.keys(e.d)[0]; r = this.xfer(uid, o.xf, p[0], p[1], id, Math.abs(e.d[id]), now); } if (!r && jb === 'gift') this.jn = e.n; return r || jb;
   }
   // ส่งของระหว่างผู้เล่น ช่อง xo: ของผู้ส่ง บวก = ส่งแล้วรอผู้รับ ลบ = ผู้รับได้แล้ว มีเศษครึ่ง = คืนผู้ส่งแล้ว (จำนวนของเป็นจำนวนเต็มเสมอ) ลบและมีเศษ = ได้ทั้งสองฝั่ง ต้องมีรายการหักคืนตามมา ข้ามวันแล้วยังไม่มีจึงฟ้อง
