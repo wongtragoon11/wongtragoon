@@ -190,9 +190,15 @@ try{(()=>{
 //#include [game 002743] src/modern/systems/peopleSystem.js
 
 // รอบ 384: ที่ทำงานของทุกเมือง (กฎเหล็กข้อ 60) ต้องโหลดหลังตัวสร้างเมือง ระบบงานเรียกตอนใช้งาน
-//#include [game 002756] src/modern/systems/jobPlaceSystem.js
+//#include [game 002758] src/modern/systems/jobPlaceSystem.js
 
 // รอบ 383: ใบเงินของเมืองหลวง และบ้าน 7 ระดับ ต้องโหลดหลังคอนโด ร่างกาย และเสียง
 //#include [game 002756] src/modern/systems/capPaySystem.js
 
 //#include [game 002757] src/modern/systems/estateSystem.js
+
+// รอบ 381: คิวกลาง ธนาคาร โรงพยาบาล และสำนักงานของเมืองหลวง ต้องโหลดหลังชาวเมือง ร่างกาย อากาศ และเศรษฐกิจ คิวต้องมาก่อนอีกสามไฟล์
+//#include [game 002751] src/modern/systems/queueSystem.js
+//#include [game 002752] src/modern/systems/bankSystem.js
+//#include [game 002753] src/modern/systems/hospitalSystem.js
+//#include [game 002754] src/modern/systems/officeSystem.js

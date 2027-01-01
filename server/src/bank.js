@@ -8,9 +8,9 @@
 // อัตราตั้งต้นอ้างอิงประกาศจริง: ออมทรัพย์ 0.125 ถึง 2 ฝากประจำ 3 เดือน 0.6 ถึง 1.2 หกเดือน 0.8 ถึง 1.45 สิบสองเดือน 0.9 ถึง 1.8 (ธปท. พ.ย. 2568)  MRR 6.575 (มี.ค. 2569)  ภาระหนี้ไม่เกิน 40% ของรายได้  กู้ได้ 90% ของราคาบ้าน
 const crypto = require('crypto'), { UID } = require('./city'); let NM = {}; try { NM = require('../rules/estate-rules').NM || {}; } catch (e) { }
 const H = 3600000, MO = 30 * H, YEAR = 365 * H, HALF = YEAR / 2, DAY = 24 * H, MAXB = 1e12, fin = Number.isFinite, int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, OBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
-const CFG = { sav: [.25, 0, 5], f3: [.7, 0, 8], f6: [.9, 0, 8], f12: [1.1, 0, 8], home: [4, 0, 20], biz: [6.58, 0, 30], ltv: [90, 10, 100], dsr: [40, 10, 80], max: [500000, 0, 1e8], lim: [1, 0, 1], open: [1, 0, 1], tr: [1, 0, 1], fd: [1, 0, 1], lh: [1, 0, 1], lz: [1, 0, 1], post: [1, 0, 1] };
+const CFG = { sav: [.25, 0, 5], f3: [.7, 0, 8], f6: [.9, 0, 8], f12: [1.1, 0, 8], home: [4, 0, 20], biz: [6.58, 0, 30], ltv: [90, 10, 100], dsr: [40, 10, 80], max: [500000, 0, 1e8], lim: [1, 0, 1], open: [1, 0, 1], tr: [1, 0, 1], fd: [1, 0, 1], lh: [1, 0, 1], lz: [1, 0, 1], post: [1, 0, 1], ill: [1, 0, 1] }; // ill เปิดให้ป่วยได้ (hospitalSystem.js)
 // ค่าธรรมเนียมที่จ่ายด้วยเงินสดหน้าช่อง (บาท)
-const FEE = { car: 205, moto: 105, car5: 505, moto5: 255, let: 20, ems: 32, mo: 10 };
+const FEE = { car: 100, moto: 50, car5: 500, moto5: 250, let: 5, ems: 35, mo: 10 }; // ใบขับขี่ชั่วคราว 2 ปีและ 5 ปี กับจดหมายและ EMS ตามอัตราจริงปี 2569  mo ค่าธรรมเนียมธนาณัติต่อ 5,000 บาท ประมาณเอง
 const LIC = { car: ['car', 2], moto: ['moto', 2], car5: ['car', 5], moto5: ['moto', 5] }; // ชนิดใบ กับอายุกี่ปี
 const DEF = { every: 5000, AWAY: 2 * H, LATE: 3, DUN: 50, MINOPEN: 500, MINFD: 1000, FDN: 10, ROWS: 60, EMS: 5 * 60000, LET: H, MAIL: 30, MOMAX: 50000, TRMAX: 200000, MOKEEP: 30 * DAY, LETKEEP: 60 * DAY };
 const JOB = new Set(['mdel', 'mcsh', 'mchk', 'mprk', 'mfk', 'mdrv', 'mcar', 'mvend', 'mwkb', 'mbar', 'mfo', 'mfs']);
