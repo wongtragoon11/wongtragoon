@@ -7,7 +7,7 @@
    คิดทีละนิด ไม่เกิน BGT มิลลิวินาทีต่อรอบลูป หน้าเกมไม่ค้าง (กฎเหล็กข้อ 46) ผู้เล่นขอก่อนคิดเสร็จจึงคิดต่อให้จบทันที ผังเปลี่ยน (สร้างหรือลบของ) คิดใหม่เอง ไม่มีช่องเซฟ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const Wd=()=>MW.sys.world,DT=()=>MW.sys.dist;
- const GAP=6,BGT=5,MIN={gate:14,chk:7,tree:8,leaf:8},MAXG=220,KEEP=12;/* ห่างจุดกด Enter อื่น / งบเวลาต่อรอบลูป / จำนวนจุดขั้นต่ำของแต่ละงาน (มากสุดที่งานใช้บวก 2) / หน้าอาคารมากสุดต่อเมือง / จำได้กี่เมือง */
+ const GAP=6,BGT=4,MIN={gate:14,chk:7,tree:8,leaf:8},MAXG=220,KEEP=12;/* ห่างจุดกด Enter อื่น / งบเวลาต่อรอบลูป / จำนวนจุดขั้นต่ำของแต่ละงาน (มากสุดที่งานใช้บวก 2) / หน้าอาคารมากสุดต่อเมือง / จำได้กี่เมือง */
  const PTN={mwcrv:'บอร์ดประกาศรับสมัครงานของชุมชน (กด Enter)',mwpark:'ป้ายรับคนเก็บขยะและงานริมทาง (กด Enter)',mwcrg:'จุดยืนประจำไม้กั้นทางเข้าชุมชน (กด Enter)',mwcrt:'รถรับซื้อของเก่า จอดริมทางเท้า (กด Enter)',mwcrk:'จุดตั้งแผงขายเครื่องดื่มเย็นริมทาง (กด Enter)'},PTK=Object.keys(PTN),TMP={mwcrx:1,mwdel:1,mwlit:1};
  const C={tm:0,err:0,T:new Map(),g:null,gid:'',n:0,sl:0,max:0,ck:0,bz:0};
  const bad=(w,e)=>{C.err++;MW.er('jz',w,e)};
@@ -30,27 +30,27 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const seen=new Uint8Array(N),Q=new Int32Array(N);let h=0,t=0,s=z.arr?z.arr[1]*NW+z.arr[0]:-1;if(s>=0)try{const q=D.brP(z.X0+z.arr[0],z.Y0+z.arr[1],'s',350,311);if(q&&MW.zone(q[0],q[1]).id===z.id){const c=(q[1]-z.Y0)*NW+q[0]-z.X0;if(WK[G[c]])s=c}}catch(e){}
   if(!(s>=0&&WK[G[s]])){s=-1;for(let i=0;i<N;i++)if(FR[G[i]]||G[i]===T.ROAD){s=i;break}}
   if(s>=0){seen[s]=1;Q[t++]=s}
-  while(h<t){const c=Q[h++],x=c%NW;let n=c-NW;if(n>=0&&!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}n=c+NW;if(n<N&&!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}if(x>0){n=c-1;if(!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}}if(x<NW-1){n=c+1;if(!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}}if((h&4095)===0)yield}
+  while(h<t){const c=Q[h++],x=c%NW;let n=c-NW;if(n>=0&&!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}n=c+NW;if(n<N&&!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}if(x>0){n=c-1;if(!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}}if(x<NW-1){n=c+1;if(!seen[n]&&WK[G[n]]){seen[n]=1;Q[t++]=n}}if((h&1023)===0)yield}
   /* ช่องทางเท้าและลาน: เมืองที่ยังไม่มีทางเท้าพอ (เพิ่งสร้าง) ใช้สนามหญ้าริมถนนแทน */
-  let L=[];const scan=function*(ok){L=[];for(let i=0;i<t;i++){const c=Q[i];if(!ln[A[c]]&&!nz[A[c]]&&ok(c))L.push(c);if((i&8191)===8191)yield}};yield* scan(c=>FR[G[c]]===1);
+  let L=[];const scan=function*(ok){L=[];for(let i=0;i<t;i++){const c=Q[i];if(!ln[A[c]]&&!nz[A[c]]&&ok(c))L.push(c);if((i&2047)===2047)yield}};yield* scan(c=>FR[G[c]]===1);
   if(L.length<1200)yield* scan(c=>FR[G[c]]===1||(G[c]===T.GRASS&&[c-1,c+1,c-NW,c+NW,c-2,c+2,c-2*NW,c+2*NW].some(q=>q>=0&&q<N&&G[q]===T.ROAD)));
   const X=c=>c%NW,Y=c=>(c-c%NW)/NW,free=c=>!near.near(X(c),Y(c),GAP),an=c=>{const a=AR[A[c]];return a&&a.n?a.n:'ทางเดิน'};
   /* หน้าบ้านและหน้าอาคาร: ประตูรั้วก่อน แล้วจึงผนังอาคารกับรั้วบ้าน อาคารใหญ่หลังเดียว (วัด ร้าน สถานี) ไม่เกิน 3 จุด */
   const gs=hash(),gate=[],nm=AR.map(bName),bn={},big=nm.map(n=>n&&!/^(บ้าน|ตึกแถว|ทาวน์|ห้อง)/.test(n)?1:0),house=AR.map(a=>!!a&&/^(fence_house|gate_house)$/.test(a.bk||''));
-  for(const ps of [0,1]){for(let i=0;i<L.length&&gate.length<MAXG;i++){const c=L[i];if((i&2047)===2047)yield;let b=-1;for(const q of [c-1,c+1,c-NW,c+NW]){if(q<0||q>=N)continue;const k=G[q];if(WK[k])continue;if(ps===0?k===T.GATE:(k===T.BLDG||house[A[q]])){if(nm[A[q]]&&!(big[A[q]]&&(bn[nm[A[q]]]||0)>=3)){b=A[q];break}}}
+  for(const ps of [0,1]){for(let i=0;i<L.length&&gate.length<MAXG;i++){const c=L[i];if((i&511)===511)yield;let b=-1;for(const q of [c-1,c+1,c-NW,c+NW]){if(q<0||q>=N)continue;const k=G[q];if(WK[k])continue;if(ps===0?k===T.GATE:(k===T.BLDG||house[A[q]])){if(nm[A[q]]&&!(big[A[q]]&&(bn[nm[A[q]]]||0)>=3)){b=A[q];break}}}
     if(b<0||gs.near(X(c),Y(c),8)||!free(c))continue;gs.add(X(c),Y(c));bn[nm[b]]=(bn[nm[b]]||0)+1;const w=fAll(D,z.X0+X(c),z.Y0+Y(c),zs),m=/^(.*?) หน้า(.+)$/.exec(w);gate.push({c,lab:m?m[2]+' '+m[1]:'',b:nm[b],a:an(c)})}yield}
   {const cn={};gate.forEach(g=>{if(g.lab)return;const k=g.b+'|'+g.a;cn[k]=(cn[k]||0)+1;g.i=cn[k]});gate.forEach(g=>{if(!g.lab)g.lab=g.b+(cn[g.b+'|'+g.a]>1?(/^(บ้าน|ตึกแถว|ทาวน์|ห้อง)/.test(g.b)?' หลังที่ ':' จุดที่ ')+g.i:'')+(g.a.includes(g.b)?'':' '+g.a)})}
-  const sp=function*(gap,mx,ok,lim){const H=hash(),o=[],per={};for(let i=0;i<L.length&&o.length<mx;i++){if((i&2047)===2047)yield;const c=L[i];if(ok&&!ok(c))continue;if(lim&&(per[A[c]]||0)>=lim)continue;if(H.near(X(c),Y(c),gap)||!free(c))continue;H.add(X(c),Y(c));per[A[c]]=(per[A[c]]||0)+1;o.push(c)}return o};
+  const sp=function*(gap,mx,ok,lim){const H=hash(),o=[],per={};for(let i=0;i<L.length&&o.length<mx;i++){if((i&511)===511)yield;const c=L[i];if(ok&&!ok(c))continue;if(lim&&(per[A[c]]||0)>=lim)continue;if(H.near(X(c),Y(c),gap)||!free(c))continue;H.add(X(c),Y(c));per[A[c]]=(per[A[c]]||0)+1;o.push(c)}return o};
   const num=(o,f)=>{const cn={},k0={};o.forEach(c=>{const k=an(c);cn[k]=(cn[k]||0)+1});return o.map(c=>{const k=an(c);k0[k]=(k0[k]||0)+1;return {c,lab:f(k,cn[k]>1?k0[k]:0)}})};
   if(gate.length<MIN.gate)num((yield* sp(10,40,c=>!gs.near(X(c),Y(c),8))),(k,i)=>'จุดนัดรับของ '+k+(i?' จุดที่ '+i:'')).forEach(g=>{g.np=1;gate.push(g)});
   let ck=yield* sp(50,40,null,4);if(ck.length<MIN.chk)ck=yield* sp(18,40,null,12);const chk=num(ck,(k,i)=>k+(i?' จุดที่ '+i:''));
   /* ต้นไม้ในผัง: กลุ่มช่องต้นไม้ที่ติดกันเป็นหนึ่งต้น ยืนข้างต้นไม้ได้ */
-  const tree=[],tv=new Uint8Array(N);for(let i=0;i<N&&tree.length<60;i++){if((i&32767)===32767)yield;if(G[i]!==T.TREE||tv[i])continue;const S1=[i];tv[i]=1;let st=-1;for(let q=0;q<S1.length&&q<40;q++){const c=S1[q];for(const n of [c-1,c+1,c-NW,c+NW]){if(n<0||n>=N)continue;if(G[n]===T.TREE){if(!tv[n]){tv[n]=1;S1.push(n)}}else if(st<0&&seen[n]&&G[n]!==T.ROAD&&!ln[A[n]]&&free(n))st=n}}if(st>=0)tree.push({c:st,np:1,lab:'ต้นไม้ต้นที่ '+(tree.length+1)+' '+an(st)})}
+  const tree=[],tv=new Uint8Array(N);for(let i=0;i<N&&tree.length<60;i++){if((i&8191)===8191)yield;if(G[i]!==T.TREE||tv[i])continue;const S1=[i];tv[i]=1;let st=-1;for(let q=0;q<S1.length&&q<40;q++){const c=S1[q];for(const n of [c-1,c+1,c-NW,c+NW]){if(n<0||n>=N)continue;if(G[n]===T.TREE){if(!tv[n]){tv[n]=1;S1.push(n)}}else if(st<0&&seen[n]&&G[n]!==T.ROAD&&!ln[A[n]]&&free(n))st=n}}if(st>=0)tree.push({c:st,np:1,lab:'ต้นไม้ต้นที่ '+(tree.length+1)+' '+an(st)})}
   if(tree.length<MIN.tree)for(const g of gate){if(tree.length>=40)break;tree.push({c:g.c,np:1,lab:'กระถางต้นไม้'+(g.np?' ':'หน้า')+g.lab})}
   let lf=yield* sp(12,80,c=>G[c]===T.PATH);if(lf.length<MIN.leaf)lf=yield* sp(14,80);const leaf=lf.map(c=>({c,lab:''}));
   /* จุดรับงาน: ใกล้ช่องมาถึงที่สุดก่อน ห่างกันเอง 9 ก้าว ไม้กั้นกับรถรับซื้อของเก่าต้องอยู่ริมถนน */
   const has=new Set();for(const w of W)if(w&&w.npc&&w.z===z.id&&!w.jz&&PTN[w.npc])has.add(w.npc);const ps=hash(),pts=[],rd=c=>{const x=X(c),y=Y(c);for(let d=1;d<=4;d++)for(const q of [[x-d,y],[x+d,y],[x,y-d],[x,y+d]])if(q[0]>=0&&q[1]>=0&&q[0]<NW&&q[1]<NH&&G[q[1]*NW+q[0]]===T.ROAD)return true;return false};
-  for(const k of PTK){if(has.has(k))continue;const rs=k==='mwcrg'||k==='mwcrt';let f=-1;for(const need of rs?[1,0]:[0]){for(let i=0;i<L.length;i++){if((i&2047)===2047)yield;const c=L[i],x=X(c),y=Y(c);if(x<3||y<3||x>NW-4||y>NH-4||ps.near(x,y,9)||near.near(x,y,GAP+1)||(need&&!rd(c)))continue;let o=0;for(const q of [c-1,c+1,c-NW,c+NW])if(WK[G[q]])o++;if(o<3)continue;f=c;break}if(f>=0)break}
+  for(const k of PTK){if(has.has(k))continue;const rs=k==='mwcrg'||k==='mwcrt';let f=-1;for(const need of rs?[1,0]:[0]){for(let i=0;i<L.length;i++){if((i&511)===511)yield;const c=L[i],x=X(c),y=Y(c);if(x<3||y<3||x>NW-4||y>NH-4||ps.near(x,y,9)||near.near(x,y,GAP+1)||(need&&!rd(c)))continue;let o=0;for(const q of [c-1,c+1,c-NW,c+NW])if(WK[G[q]])o++;if(o<3)continue;f=c;break}if(f>=0)break}
    if(f>=0){ps.add(X(f),Y(f));pts.push({npc:k,c:f})}}
   const st=Math.max(1,Math.floor(L.length/6000)),fr=new Int32Array(Math.ceil(L.length/st));for(let i=0,j=0;i<L.length;i+=st)fr[j++]=L[i];
   const P=(o,x)=>o.filter(g=>!ps.near(X(g.c),Y(g.c),GAP)).map(g=>Object.assign({x:z.X0+X(g.c),y:z.Y0+Y(g.c),lab:String(g.lab).replace(/\s+/g,' ').trim()},g.np?{np:1}:{},x||{}));
@@ -71,8 +71,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const store=id=>{try{const W0=Wd(),p=W0.bp(S.x,S.y,'s',350,313),q=p&&MW.zone(p[0],p[1]);return q&&q.id===id?p:null}catch(e){return null}};
  const lowOf=R=>Object.keys(MIN).filter(k=>R[k].length<MIN[k]).concat(PTK.filter(k=>!W.some(w=>w&&w.npc===k&&w.z===R.id)));
  const run=now=>{const id=MW.zid,z=MW.inMw?zOf(id):null;if(!z){if(C.g&&!C.bz)C.g=null;return}if(C.g&&C.gid!==id)C.g=null;if(!C.g&&now-C.ck>3000){C.ck=now;if(!fresh(id,z)){C.g=build(z);C.gid=id;C.gs=sig(z);if(!C.tm)C.tm=setTimeout(pump,20)}}};
- /* คิดทีละ BGT มิลลิวินาที เว้นช่วงให้หน้าเกมทำงานอื่น */
- const pump=()=>{C.tm=0;try{if(C.g&&!C.bz)step(BGT);if(C.g)C.tm=setTimeout(pump,25)}catch(e){bad('คิดทีละนิด',e)}};
+ /* คิดทีละ BGT มิลลิวินาที เว้นช่วงให้หน้าเกมทำงานอื่น กำลังเดินอยู่คิดเฉพาะจังหวะที่เพิ่งก้าวเสร็จ ไม่แย่งเวลากับก้าวต่อไป */
+ const quiet=()=>{const k=S.x+','+S.y,t=Date.now();if(k!==C.pk){C.pk=k;C.pt=t;return true}return t-C.pt>400};
+ const pump=()=>{C.tm=0;try{if(C.g&&!C.bz&&quiet())step(BGT);if(C.g)C.tm=setTimeout(pump,25)}catch(e){bad('คิดทีละนิด',e)}};
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};T(bName({bt:'ชนผนังตึกแถว ห้องนี้ปิดอยู่'})==='ตึกแถว'&&bName({bt:'ชนรั้วบ้าน เป็นบ้าน'})==='บ้าน'&&bName({bt:'ชนรั้วที่ดิน แปลงนี้'})===''&&bName({bt:'ชนกำแพงวัดมหาธาตุ ทาง'})==='วัดมหาธาตุ'&&bName(null)==='','ตัวอ่านชื่ออาคารผิด');
   T(PTK.length===5&&PTK.every(k=>/\(กด Enter\)$/.test(PTN[k])&&!MW.txtBad(PTN[k])),'จุดรับงานของเมืองไม่ครบ');const H=hash();H.add(10,10);T(H.near(12,12,6)&&!H.near(20,20,6)&&H.near(4,10,7),'ตัวถามระยะผิด');return F};
  MW.reg('jz',{C,MIN,PTN,city,zOf,of,txt,bName,cands,litAt,store,walkOk,clearOf,lowOf,build,selfT,run,step,sig,BGT,

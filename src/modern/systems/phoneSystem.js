@@ -204,7 +204,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const orderTick=now=>{try{const b=BKS(),k=jk();
    if(O.ret&&k!=='del'){O.ret=0;if(!O.on&&b&&b.B&&b.B.has){b.B.lastDel=0;b.ret('งานส่งของจบแล้ว และคุณปิดรับงานไว้ คืนรถมอเตอร์ไซค์ให้บริษัท')}}
    if(!O.on)return;
-   if(O.z!==MW.zid){if(!dlOk()){if(k==='del'||MW.aboard())return;offline('ที่นี่ไม่มีงานส่งอาหาร');return}if(O.off||O.acc)tell('ออกจากเมืองที่รับออเดอร์ไว้ ออเดอร์ถูกยกเลิก');O.z=MW.zid;O.off=null;O.acc=null;O.next=now+gap()}/* รอบ 384: ข้ามเมืองแล้วรับงานของเมืองใหม่ต่อได้ */
+   if(!O.z)O.z=MW.zid;if(O.z!==MW.zid){if(!dlOk()){if(k==='del'||MW.aboard())return;offline('ที่นี่ไม่มีงานส่งอาหาร');return}if(O.off||O.acc)tell('ออกจากเมืองที่รับออเดอร์ไว้ ออเดอร์ถูกยกเลิก');O.z=MW.zid;O.off=null;O.acc=null;O.next=now+gap()}/* รอบ 384: ข้ามเมืองแล้วรับงานของเมืองใหม่ต่อได้ */
    if((k&&k!=='del')||crOn()){offline('คุณไปทำงานอื่น');return}
    if(k==='del'){O.off=null;O.acc=null;return}
    if(b&&b.B&&b.B.quit){offline('คุณคืนรถให้บริษัทแล้ว');return}

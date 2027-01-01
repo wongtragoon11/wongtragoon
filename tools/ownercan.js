@@ -3,7 +3,7 @@
    ทุกไฟล์ระบบของเกมและเซิร์ฟเวอร์ต้องอยู่ในแถวใดแถวหนึ่ง แต่ละแถวบอกว่าผู้บงการทำเองได้ตรงไหน อ้างปุ่มที่มีจริงเท่านั้น
    ขั้น 3 ทำเองได้ครบ  2 ได้บางส่วน  1 ยังไม่ได้  9 เป็นเครื่องยนต์ของเกม ไม่มีของให้ติดตั้ง (ต้องบอกเหตุ)
    แถวใหม่ต้องเป็นขั้น 3 หรือ 9 เท่านั้น ของค้างมีได้เฉพาะใน OLD ด้านล่าง ซึ่งลดได้อย่างเดียว ห้ามเพิ่ม ขั้นห้ามถอย แถวห้ามหาย
-   ปุ่มที่อ้างได้: F6:ชนิด = เครื่องมือสร้างของ (KIND ของ server/src/maker.js)  F8:รหัส = เมนู F8 (a:'รหัส' ใน src/game)  แผง:รหัส = แผงจัดการเซิร์ฟเวอร์ (server/panel/ops.js)
+   ปุ่มที่อ้างได้: F6:ชนิด = เครื่องมือสร้างของ (KIND ของ server/src/maker.js) หรือหมวดใน F6 ที่ระบบลงเอง (HOOK.setCat)  F8:รหัส = เมนู F8 (a:'รหัส' ใน src/game)  แผง:รหัส = แผงจัดการเซิร์ฟเวอร์ (server/panel/ops.js)
    ใช้: node tools/ownercan.js --check (precheck.js เรียก)   --list ดูที่ยังค้าง ของสำเร็จรูปมาก่อน   ไม่ถูกโหลดโดยตัวเกม */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -17,14 +17,16 @@ const parse = t => { const L = String(t || '').split('\n').filter(x => x.trim() 
 function real() {
   const files = new Set(); for (const k in DIR) for (const f of fs.readdirSync(path.join(R, DIR[k]))) if (/\.js$/.test(f)) files.add(k + '/' + f);
   const f8 = new Set(); for (const f of files) if (f[0] === 'g') for (const m of fs.readFileSync(path.join(R, DIR.g, f.slice(2)), 'utf8').matchAll(/\ba:'(\w+)'/g)) f8.add(m[1]);
-  return { files, f6: new Set(Object.keys(require('../server/src/maker').KIND)), f8, pan: new Set(require('../server/panel/ops').CATS.flatMap(c => c.L.map(x => x.do))) };
+  // รอบ 384: หมวดของระบบที่ลงในเมนูตั้งค่า F6 เอง (HOOK.setCat) อ้างเป็น F6:รหัสหมวด ได้เหมือนชนิดของเครื่องมือสร้างของ
+  const cat = new Set(); for (const f of files) if (f[0] === 'm' || f[0] === 'g') for (const l of fs.readFileSync(path.join(R, DIR[f[0]], f.slice(2)), 'utf8').split('\n')) if (l.includes('HOOK.setCat')) for (const m of l.matchAll(/\bC\('(\w{2,12})',/g)) cat.add(m[1]);
+  return { files, cat, f6: new Set(Object.keys(require('../server/src/maker').KIND)), f8, pan: new Set(require('../server/panel/ops').CATS.flatMap(c => c.L.map(x => x.do))) };
 }
 function judge(text, W, before) {
   const { M, bad } = parse(text), seen = new Set(), used = new Set();
   for (const [id, c] of M) {
     const [, , fl, st, where, pre, lack] = c, n = +st, T = where.match(/(?:F6|F8|แผง):\w+/g) || [];
     if (fl !== '-') for (const f of fl.split(' ')) { if (W.files.has(f)) seen.add(f); else bad.push('แถว ' + id + ' อ้างไฟล์ที่ไม่มี ' + f); }
-    for (const t of T) { const [a, b] = t.split(':'), S = a === 'F6' ? W.f6 : a === 'F8' ? W.f8 : W.pan; if (!S.has(b)) bad.push('แถว ' + id + ' อ้างปุ่มที่ไม่มีจริง ' + t); if (a === 'F6') used.add(b); }
+    for (const t of T) { const [a, b] = t.split(':'), S = a === 'F6' ? W.f6 : a === 'F8' ? W.f8 : W.pan; if (!S.has(b) && !(a === 'F6' && W.cat && W.cat.has(b))) bad.push('แถว ' + id + ' อ้างปุ่มที่ไม่มีจริง ' + t); if (a === 'F6') used.add(b); }
     if ((n === 2 || n === 3) && !T.length) bad.push('แถว ' + id + ' บอกว่าทำเองได้ แต่ไม่บอกว่ากดตรงไหน');
     if (n === 9 && lack.length < 20) bad.push('แถว ' + id + ' บอกว่าไม่มีของให้ติดตั้ง ต้องบอกเหตุ');
     if (n < 3 && !/ครบเมื่อ .{8,}/.test(lack)) bad.push('แถว ' + id + ' ยังไม่ครบ ต้องบอกว่า ครบเมื่อ อะไร');
