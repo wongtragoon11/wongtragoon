@@ -1,14 +1,9 @@
 {
  "r": "391",
  "doing": "คู่มือเมืองหลวงฉบับละเอียด ขั้นตอน ราคา เวลา ทุกสถานที่ (ผู้บงการสั่ง 2 ม.ค. 2570 02:07) แก้เฉพาะข้อความคู่มือใน capitalSystem.js",
- "state": "on",
- "files": [
-  "src/game/update-why.txt",
-  "src/modern/systems/capitalSystem.js",
-  "tools/gate.js",
-  "tools/tests-r209/r380/t_cap380.js"
- ],
- "t": 1798831557685,
+ "state": "done",
+ "files": [],
+ "t": 1798834465531,
  "branch": "round391",
  "sha": "9c67e80e0a32"
 }
