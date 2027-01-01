@@ -5,6 +5,12 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/rules/maker-tables.json",
+  "server/src/maker-build.js",
+  "server/src/maker-kit.js",
+  "server/src/maker.js",
+  "server/test/t_makersrv350.js",
+  "src/game/maker-kit.js",
   "src/game/modern-world.js",
   "src/modern/core/engine.js",
   "src/modern/systems/bankSystem.js",
@@ -21,12 +27,9 @@
   "tools/gate.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r380/t_cap380.js",
-  "server/rules/maker-tables.json",
-  "server/src/maker-build.js",
-  "server/src/maker.js",
-  "server/test/t_makersrv350.js"
+  "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798796687513,
+ "t": 1798797185919,
  "branch": "round380",
- "sha": "5d974454698e"
+ "sha": "d275877e4716"
 }
