@@ -42,7 +42,7 @@ class Cap {
     if (!out) { const v = ID.test(id) && id[0] === 'v' ? J(this.leaf('v', u, id)) : null; if (q !== null || !v || v.a !== amt) { this.cnt.deny++; return 'src'; } this.used(u, id, tag); this.cnt.got++; return r === 'gap' ? '' : r; }
     const b = ID.test(id) && id[0] === 'b' && q === null ? J(this.leaf('b', u, id)) : null, m = b && this.M.get(b.k); let ok = false, why = 'คืนเงินที่จ่ายไม่สำเร็จ';
     if (b && m && b.a === amt && this.now() < b.x + this.o.late) { this.used(u, id, tag); try { const v = m.paid(u, b.d, amt, id); ok = v === true; if (typeof v === 'string' && v) why = v; } catch (e) { this.oops(e); } } else if (!/^[a-z0-9]{1,24}$/.test(id)) return r || 'par'; else this.used(u, id, tag);
-    if (ok) { this.cnt.paid++; this.push(u, '$', { paid: id, k: b.k }); } else { this.cnt.back++; this.pay(u, b ? b.k : 'rf', amt, why); } return r === 'gap' ? '' : r;
+    if (ok) { this.cnt.paid++; this.push(u, '$', { paid: id, of: b.k }); } else { this.cnt.back++; this.pay(u, b ? b.k : 'rf', amt, why); } return r === 'gap' ? '' : r;
   }
   // ใบค้างที่สมุดเงินลงแล้วแต่ที่เก็บไม่ทันจำ (เซิร์ฟเวอร์ล้มกลางทาง) กับใบแจ้งจ่ายที่หมดอายุ
   heal() {
