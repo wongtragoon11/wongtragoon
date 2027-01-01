@@ -127,7 +127,7 @@ const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[C
  /* เริ่มการมาร้าน: คนมีรถรอจนรถของตัวเองจอดสนิทหน้าร้านในจราจรจริง คนเดินโผล่จากปลายลานหน้าร้านห่างประตู 26 ก้าว */
  const begin=(v,st,car)=>{const c=CIT[v.c];if(E[v.v]||Object.keys(E).some(k=>E[k].c===v.c))return;const e={v:v.v,c:v.c,z:st.z,x:0,y:0,i:0,A:null,act:'toShop',car:car||'',w:null,go:null,t0:Date.now()};
    if(!car){const sg=sh(v.v)%2?1:-1;e.x0=e.x=st.door[0]+sg*26;e.y0=e.y=st.door[1]-3;wPut(e)}E[v.v]=e;e.A=script(e,st);PS.vis++};
- const tickV=now=>{const id=MW.zid;if(!MW.inMw||!id||!CIT.length)return;const A=stores(id);if(!A.length)return;const st=A[0],ms=srv(),k=Math.floor(ms/1000/SLOT);
+ const tickV=now=>{if(PS.pause)return;/* ชุดทดสอบหยุดตารางจริงไว้ได้ เพื่อดูทีละคน (เช็คลิสต์ข้อ 46) */const id=MW.zid;if(!MW.inMw||!id||!CIT.length)return;const A=stores(id);if(!A.length)return;const st=A[0],ms=srv(),k=Math.floor(ms/1000/SLOT);
    [k-1,k].forEach(q=>visits(id,q).forEach(v=>{if(E[v.v]||DONE[v.v])return;const c=CIT[v.c],t=vehT(c);if(!man(c[0]))return;/* เสียงของคนนี้ยังไม่มา ยังไม่ออกมา */
      if(t&&st.lane&&st.curb){const u=TFs().czOf('cz'+v.v);if(u&&u.ph===1){DONE[v.v]=now;begin(v,st,'cz'+v.v)}else if(ms-v.t>170000)DONE[v.v]=now}
      else if(ms>=v.t&&ms-v.t<20000&&near(st.door[0],st.door[1],90)){DONE[v.v]=now;begin(v,st,'')}else if(ms-v.t>=20000)DONE[v.v]=now}));

@@ -9,6 +9,7 @@ const PP = 'window.__MW.sys.people';
 (async () => {
   const idx = JSON.parse(fs.readFileSync(path.join(process.env.IPO_DIR, 'voice', 'index.json'), 'utf8')), pid = Object.keys(idx.people).filter(p => /^c\d\d$/.test(p)).sort()[0];
   const { H, X } = await boot(process.argv[2], [['คนฟังสามเจ็ดหก', 'r376a@test.x']]), A = X[0];
+  await A.ev(`(${PP}.PS.pause=1,${PP}.clr(),1)`); // หยุดตารางจริงของชาวเมือง ชุดนี้เรียกมาทีละคนเอง คนอื่นจะไม่เดินมาปนตอนนับ
   const ci = await A.ev(`${PP}.CIT.findIndex(c=>c[0]===${J(pid)})`);
   // ก ตารางและตัวกัน
   K((await A.ev(`${PP}.selfT()`)).length === 0, 'ก1 ตัวตรวจตัวเองของชาวเมืองว่าง', await A.ev(`${PP}.selfT()`));
@@ -56,6 +57,7 @@ const PP = 'window.__MW.sys.people';
   const done2 = await wait(A, `Object.keys(${PP}.E).length===0`, 240000); K(done2, 'ฉ1 ซื้อของเสร็จ เดินกลับมาขึ้นรถ จบบท');
   K(await wait(A, `(()=>{const u=window.__MW.sys.traffic.czOf('czT376');return !u||u.ph===2})()`, 20000), 'ฉ2 รถสตาร์ทออกจากหน้าร้านไปต่อในจราจร', await A.ev(`window.__MW.sys.traffic.czOf('czT376')`));
   await A.ev(`(${PP}.carsAt=window.__o376,1)`);
+  await A.ev(`(${PP}.PS.pause=0,1)`); K(await wait(A, `Object.keys(${PP}.E).length>=1||window.__MW.sys.traffic.LS().V.some(u=>u.cz)`, 300000), 'ซ1 เปิดตารางจริงคืนแล้ว ชาวเมืองออกมาเองตามเวลาภายใน 5 นาที');
   // ช ความจำ ตัวกัน และความผิดพลาด
   const mem = await A.ev(`({lru:${PP}.VX.lru.length,max:${PP}.VX.MAX,vn:HOOK.VXN.n,verr:HOOK.VXN.err,perr:${PP}.PS.err})`);
   K(mem.lru <= mem.max && mem.vn === mem.lru && mem.verr === 0 && mem.perr === 0, 'ช1 เสียงที่เก็บไว้ไม่เกินเพดาน นับตรงกับเครื่องเสียง และไม่มีความผิดพลาด', mem);
