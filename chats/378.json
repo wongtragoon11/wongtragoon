@@ -2,6 +2,23 @@
  "r": "378",
  "doing": "รถของชาวเมืองเหมือนรถผู้เล่นทุกอย่าง เปิดปิดประตู ขึ้นลง สตาร์ท เร่งออก คนไม่ซ้ำ + งาน 33 35 36 37 (trafficSystem peopleSystem audioSystem shopSystem carSystem maker-road)",
  "state": "on",
- "files": [],
- "t": 1798786737547
+ "files": [
+  "CLAUDE.md",
+  "FILE_MAP.md",
+  "src/game/maker-road.js",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/peopleSystem.js",
+  "src/modern/systems/shopSystem.js",
+  "src/modern/systems/trafficSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
+  "tools/tests-r209/r209/t_life.js",
+  "tools/tests-r209/r371/t_town371.js",
+  "tools/tests-r209/r376/t_people376.js",
+  "tools/tests-r209/r378/t_cars378.js"
+ ],
+ "t": 1798790662960,
+ "branch": "round378",
+ "sha": "1739dd5c2452"
 }
