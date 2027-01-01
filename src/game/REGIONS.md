@@ -129,7 +129,7 @@
 | 001170 | ui-manager.js | 595 | 21K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
 | 001180 | world-system.js | 275 | 5K | PATCH 11 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) เขตปลอดภัยหน้าประตูแผนที่ จุดมาถึงของวงเวทย์เค… / ARR9 ARR_IMM,ARR_HOME,EYE_IMM,EYE_HOME nearB9 EYC9,ARC9 |
 | 001190 | ui-manager.js | 758 | 1K | TIPS.push() NEWS.push() |
-| 001200 | audio-engine.js | 71 | 716K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
+| 001200 | audio-engine.js | 71 | 719K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
 | 001210 | security-guard.js | 182 | 3K | PATCH 15 (เพิ่มต่อท้าย) ปลดล็อกเมนู GM ด้วยรหัสลับ (เก็บเฉพาะค่า Hash) + ปรับบาลานซ์ / MED_HOURS medBase GM_SALT,GM_HASH,GMK gmHash gmBtn |
 | 001220 | ui-manager.js | 771 | 1K | TIPS.push() NEWS.push() renderMob() |
 | 001230 | item-economy-system.js | 494 | 5K | PATCH 17 (เพิ่มต่อท้าย) เช็กอินรายวัน วงล้อโชคชะตา ใจยุทธ์ |
@@ -141,11 +141,11 @@
 | 001290 | world-system.js | 635 | 6K | PATCH 33 ป่าชายหมู่บ้านใต้ คืนสัตว์อสูรระดับต่ำให้เชื่อมกับหมู่บ้าน (รอบที่ 7 วันที่… |
 | 001300 | world-system.js | 694 | 12K | PATCH 36 (รอบที่ 9, 6 พ.ย. 2569) ขยายและเปิดแผนที่ทั้งหมด + แผนที่แก่นทองคำ 6 แห่ง ป… |
 | 001310 | combat-system.js | 846 | 7K | PATCH 38 (รอบที่ 10e, 6 พ.ย. 2569) ตรวจ: ความเร็วอสูร Shift O / Shift M |
-| 001320 | game-core.js | 333 | 4K | PATCH 22 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ความเร็วเดินด้วยแป้นพิมพ์: กดทีละครั้งเดินทันท… |
+| 001320 | game-core.js | 334 | 4K | PATCH 22 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ความเร็วเดินด้วยแป้นพิมพ์: กดทีละครั้งเดินทันท… |
 | 001330 | ui-manager.js | 783 | 2K | PATCH 23 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ปุ่ม L ไม่อ่านหิน, กระเป๋าแยกหินกลาง สูง สุดยอ… / STN23 stnOk23 MAIN.forEach() NGM24,NBAD24 nseg24 |
-| 001340 | game-core.js | 373 | 9K | PATCH 26 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ซ่อมประตูสถานพยาบาลที่ตกในทุ่งกระต่าย + ตัวตรว… |
+| 001340 | game-core.js | 374 | 9K | PATCH 26 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ซ่อมประตูสถานพยาบาลที่ตกในทุ่งกระต่าย + ตัวตรว… |
 | 001350 | security-guard.js | 215 | 295 | PATCH 27 (เพิ่มต่อท้าย) กฎเหล็ก: ของฝั่งผู้พัฒนา (ตรวจสอบระบบ ตรวจสอบเสียง เร่งแต้มท… / ['diag','spd'].forEach() |
-| 001360 | game-core.js | 418 | 963 | say() render() $('app').focus() window.__GAME_OK= |
+| 001360 | game-core.js | 419 | 963 | say() render() $('app').focus() window.__GAME_OK= |
 | 001370 | security-guard.js | 221 | 15K | PATCH GM FULL - เขียนจากโค้ดจริง ไม่มั่ว |
 | 001380 | security-guard.js | 368 | 206K | PATCH MP1 เรดาร์ผู้เล่นอื่น (กด P) + รายชื่อคนออนไลน์ (Shift+F1) ย้ายมาใช้ Realtime … |
 | 001390 | security-guard.js | 2176 | 744 | PATCH QUOTA แจ้งผู้เล่นเมื่อโควตาเซิร์ฟเวอร์ฟรีเต็ม (ตั้งโดยโค้ดล็อกอินหรือระบบเรดาร… |
@@ -157,7 +157,7 @@
 | 001450 | item-economy-system.js | 601 | 3K | รอบที่ 5 ส่วน F: ตัวตรวจ ตัวซ่อม คู่มือ ประกาศ ของระบบเลือกจำนวน (กฎหมวด 1) |
 | 001460 | combat-system.js | 1191 | 10K | รอบที่ 6 (1 พ.ย. 2569): ตัวตรวจ ตัวซ่อม และข้อความของเพดานขั้นพลังกับทัณฑ์สายฟ้า (กฎ… |
 | 001470 | item-economy-system.js | 629 | 4K | PATCH 39 (รอบที่ 12, 6 พ.ย. 2569) ร้านและครูระดับแก่นทองคำกับวิญญาณแรกเริ่ม + วางผู้… / R12NPC R12SHOP place12 |
-| 001480 | game-core.js | 426 | 17K | ตัวตรวจเบื้องหลัง (CHK ทุก 4 วินาที, selfCheck ผ่าน __R5DGH) |
+| 001480 | game-core.js | 427 | 17K | ตัวตรวจเบื้องหลัง (CHK ทุก 4 วินาที, selfCheck ผ่าน __R5DGH) |
 | 001490 | ui-manager.js | 846 | 7K | ประกาศอัพเดทและเคล็ดลับ (ตำแหน่งดึงจากผู้คนจริงที่วางแล้ว กันพิกัดในประกาศไม่ตรง) |
 | 001500 | world-system.js | 807 | 33K | รอบที่ 14 (ชุดที่ 1) วาสนาระหว่างเดินทาง สมุดจารึก ผู้ชี้ทาง วิเคราะห์ก่อนทำ (กฎหมวด… |
 | 001510 | sect-npc-system.js | 114 | 45K | รอบที่ 15 (ชุดที่ 1) ตำแหน่งสำนัก แต้มคุณูปการ ภารกิจสำนัก ออกจากสำนัก และตัวตรวจอาค… |
@@ -176,7 +176,7 @@
 | 001640 | world-system.js | 1306 | 11K | รอบที่ 23 (10 พ.ย. 2569): เรือหลายชั้น บอกชื่อห้องเมื่อเดินถึง บันได ป้ายแผนผัง เก็บ… |
 | 001650 | audio-engine.js | 2138 | 15K | รอบที่ 25 (10 พ.ย. 2569): เสียงสตาร์ทและเร่งเครื่องเรือเหาะ ผู้ติดตามสำนักเดินไปไหนก… |
 | 001660 | item-economy-system.js | 930 | 3K | รอบที่ 26 (11 พ.ย. 2569): สูตรสร้างอาวุธและเกราะขั้นวิญญาณแรกเริ่มกับเทพแปลงกาย ใช้ว… |
-| 001670 | game-core.js | 580 | 2K | รอบที่ 27 (11 พ.ย. 2569): ล้างเป้าหมายที่ค้างอยู่คนละที่ |
+| 001670 | game-core.js | 581 | 2K | รอบที่ 27 (11 พ.ย. 2569): ล้างเป้าหมายที่ค้างอยู่คนละที่ |
 | 001680 | world-system.js | 1376 | 7K | รอบที่ 28 (11 พ.ย. 2569): เครื่องเรือเหาะ (สตาร์ท เร่งเครื่อง คันเร่ง 3 ขั้น) พื้นเร… |
 | 001690 | combat-system.js | 1306 | 2K | รอบที่ 29 (11 พ.ย. 2569): คนรอบตัวรู้ว่าใครโยนตำหนักเทพกี่หลัง วิชาใหม่ 3 วิชา ผู้ติ… |
 | 001700 | audio-engine.js | 2230 | 3K | รอบที่ 30 (11 พ.ย. 2569): เสียงเครื่องเรือเหาะแบบยาวต่อเนื่อง ได้ยินทั้งในเรือ นอกเร… |
@@ -187,11 +187,11 @@
 | 001750 | item-economy-system.js | 955 | 6K | รอบที่ 38: หินเคลื่อนย้ายความเข้ม ย้ายระดับหลอมจากอุปกรณ์ชิ้นเก่าไปชิ้นใหม่ที่เป็นช่… |
 | 001760 | sect-npc-system.js | 1121 | 22K | รอบที่ 39: ระบบทีม (หัวหน้าเรียกและลากลูกทีมไปด้วยได้) และกุญแจเรือเหาะ (ขึ้นเรือของ… |
 | 001770 | sect-npc-system.js | 1266 | 3K | รอบที่ 41: สั่งงานผู้ติดตามรายคน ส่งไปแผนที่อื่นได้ (วาร์ปไปเอง) เลือกสถานที่และงาน … |
-| 001780 | game-core.js | 602 | 7K | รอบที่ 45: รีเซ็ตอัตโนมัติเมื่อมีไฟล์เกมใหม่บนเว็บ ทุกเครื่องตรวจเองทุก 45 วินาที เจ… |
+| 001780 | game-core.js | 603 | 7K | รอบที่ 45: รีเซ็ตอัตโนมัติเมื่อมีไฟล์เกมใหม่บนเว็บ ทุกเครื่องตรวจเองทุก 45 วินาที เจ… |
 | 001790 | combat-system.js | 1335 | 12K | รอบที่ 46 |
 | 001800 | combat-system.js | 1416 | 4K | รอบที่ 47 |
 | 001810 | audio-engine.js | 2561 | 3K | รอบที่ 48 |
-| 001820 | game-core.js | 643 | 2K | รอบที่ 49 |
+| 001820 | game-core.js | 644 | 2K | รอบที่ 49 |
 | 001830 | sect-npc-system.js | 1294 | 59K | รอบที่ 50: สัตว์อสูรเลี้ยง (จับ เลี้ยง ขี่ ช่วยสู้ อัปความแข็งแกร่ง) แหวนเก็บอสูร (r… |
 | 001840 | ui-manager.js | 1076 | 1K | รอบที่ 50: ข่าวอัปเดตไม่พูดถึงสิทธิ์และเครื่องมือของผู้พัฒนา (คำสั่งผู้พัฒนา 11 พ.ย.… |
 | 001850 | audio-engine.js | 2585 | 2K | try{CHK.push(()=>{const o=[];['r_bagop_2','r_bagcl_1'].forEa |
@@ -201,8 +201,8 @@
 | 001890 | ui-manager.js | 1117 | 7K | /* ข่าวล่าสุดของแต่ละรอบให้ต่อท้ายตรงนี้เสมอ (ท้ายสุดของตัวเ |
 | 001900 | world-system.js | 1477 | 213K | รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำนักและคฤหาสน์ 5 แบบ ดินแดนลับ 5 แห่ง เส้นทางฝึกเพิ่มพ… |
 | 001910 | world-system.js | 2690 | 8K | รอบที่ 56 (12 พ.ย. 2569): ห้องในเรือเหาะเป็นห้องปิดจริง (กฎหมวด 20) / เรียกอสูรจากคอ… |
-| 001920 | game-core.js | 665 | 18K | รอบที่ 58 (12 พ.ย. 2569): ตัวตรวจบั๊กรายเครื่อง (รหัสเครื่อง) ปัญหา: บางเครื่องเป็นบ… |
-| 001930 | game-core.js | 757 | 18K | รอบที่ 59 (12 พ.ย. 2569): ตัวตรวจค่าที่ต้องถูกเสมอ (invariant) และตัวแก้อัตโนมัติ เพ… |
+| 001920 | game-core.js | 666 | 18K | รอบที่ 58 (12 พ.ย. 2569): ตัวตรวจบั๊กรายเครื่อง (รหัสเครื่อง) ปัญหา: บางเครื่องเป็นบ… |
+| 001930 | game-core.js | 758 | 18K | รอบที่ 59 (12 พ.ย. 2569): ตัวตรวจค่าที่ต้องถูกเสมอ (invariant) และตัวแก้อัตโนมัติ เพ… |
 | 001940 | sect-npc-system.js | 1628 | 28K | รอบที่ 63 (13 พ.ย. 2569): สงครามสำนัก (กฎหมวด 22) และโหมดสู้ผู้เล่น 3 แบบ (กฎหมวด 23… |
 | 001950 | security-guard.js | 2272 | 14K | รอบที่ 68 (13 พ.ย. 2569): ผู้พัฒนาตั้งเวลากิจกรรมเปิดดินแดนลับและสงครามสำนักได้ (เวล… |
 | 001960 | security-guard.js | 2352 | 40K | รอบที่ 69 (13 พ.ย. 2569): ระบบสำรองเซฟบนเซิร์ฟเวอร์ + ผู้พัฒนากู้เซฟผู้เล่นคืนได้ (F… |
@@ -220,7 +220,7 @@
 | 002080 | combat-system.js | 1561 | 4K | รอบ 125 (20 พ.ย. 2569): ผู้เล่นพลังใกล้กันตีกันไม่ตาย (ตัวคำนวณอยู่ที่ pvpFloor125 ใ… |
 | 002090 | topup-system.js | 6 | 138K | รอบ 126 (20 พ.ย. 2569): ระบบเติมเกม หยกเซียน (จุดตาย ห้ามผิดพลาด) ความปลอดภัย: ยอดหย… |
 | 002100 | security-guard.js | 2749 | 7K | รอบ 127 (20 พ.ย. 2569): ตัวจับพลังเกินจริง (เฉพาะผู้พัฒนา) คนแก้โค้ดในเครื่องตัวเองส… |
-| 002110 | game-core.js | 833 | 8K | รอบ 142 (21 พ.ย. 2569): เพศตัวละคร ชาย / หญิง (ผู้พัฒนาสั่ง) S.sex = 'm' ชาย / 'f' ห… |
+| 002110 | game-core.js | 834 | 8K | รอบ 142 (21 พ.ย. 2569): เพศตัวละคร ชาย / หญิง (ผู้พัฒนาสั่ง) S.sex = 'm' ชาย / 'f' ห… |
 | 002120 | security-guard.js | 2805 | 34K | รอบ 144 (21 พ.ย. 2569): แอดมิน (ผู้พัฒนาแต่งตั้ง และกำหนดสิทธิ์ทีละคน) ข้อมูล: admin… |
 | 002130 | ui-manager.js | 1205 | 14K | รอบ 159 (22 พ.ย. 2569 ผู้บงการสั่ง): เลือกเป้าผู้เล่นและศิษย์ด้วย Tab ดูข้อมูลผู้เล่… |
 | 002140 | item-economy-system.js | 1049 | 8K | รอบ 160 (22 พ.ย. 2569): ระดับของอุปกรณ์ 6 ระดับ (ผู้บงการสั่ง) ของในเกม: ทั่วไป ดี ห… |
@@ -269,7 +269,7 @@
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 139K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 140K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
@@ -278,7 +278,7 @@
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 55K | ดึงไฟล์ src/modern/systems/careerSystem.js |
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 103K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
-| 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
+| 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 82K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
@@ -289,19 +289,19 @@
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
-| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
+| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
 | 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 12K | ดึงไฟล์ src/modern/systems/signalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
-| 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
+| 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
 | 002747 | src/modern/systems/radioSystem.js | ทั้งไฟล์ | 110K | ดึงไฟล์ src/modern/systems/radioSystem.js |
 | 002748 | src/modern/systems/clipLibSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/clipLibSystem.js |
 | 002749 | src/modern/systems/tiktokSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/tiktokSystem.js |
 | 002750 | audio-engine.js | 4374 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
 | 002760 | combat-system.js | 1799 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
-| 002770 | game-core.js | 908 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |
-| 002780 | game-core.js | 930 | 2K | รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ตัวตรวจและตัวซ่อมของช่องส่วนตัว PV9 / r237Fix CHK.push |
+| 002770 | game-core.js | 909 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |
+| 002780 | game-core.js | 931 | 2K | รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ตัวตรวจและตัวซ่อมของช่องส่วนตัว PV9 / r237Fix CHK.push |
 | 002790 | ui-manager.js | 1561 | 6K | รอบ 262 ตอบกลับแชท: อ่านแชทด้วยปุ่มวงเล็บเหลี่ยม แล้วกด Delete เลือกตอบกลับ |
 | 002800 | thai-server.js | 8 | 3K | รอบ 267 เซิร์ฟเวอร์ไทย: ตัวตรวจ CHK ตัวซ่อม และตัวตรวจตอนเริ่ม ของตัวเลือกเซิร์ฟเวอร์ / TH267 thaiState ipo_th267_skip |
 | 002810 | thai-server.js | 28 | 6K | รอบ 272 ปุ่ม F1 เช็คปิงของเซิร์ฟเวอร์ ตัวตรวจ ตัวซ่อม ข่าว F5 และคู่มือ U / PG272 A.ping HOOK.pg272 |
@@ -313,7 +313,7 @@
 | 002870 | realm-ledger.js | 56 | 4K | รอบ 286: ตัวจับเวลาของสมุดความก้าวหน้า และตัวกันตัวซ่อม 5 ตัว |
 | 002880 | money-ledger.js | 105 | 2K | รอบ 289: สำเนาล่าสุดในเครื่อง เขียนทุก 15 วินาที และตัวกันตัวซ่อม / LCP lcK lcSave lcTimer |
 | 002890 | item-economy-system.js | 1302 | 16K | รอบ 288 (24 ธ.ค. 2569): ตรวจชื่อของทุกชิ้นว่าอ่านแล้วถูก ข่าว F5 และคู่มือ / NM288 |
-| 002900 | game-core.js | 948 | 3K | รอบ 288 กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมห้ามหายระหว่างเล่น / KP288 |
+| 002900 | game-core.js | 949 | 3K | รอบ 288 กฎเหล็กข้อ 30: ตัวกันและตัวซ่อมห้ามหายระหว่างเล่น / KP288 |
 | 002930 | ui-manager.js | 1595 | 1K | รอบ 292: ตัวกันของรายการเงียบของผู้พัฒนา (กฎเหล็กข้อ 32) |
 | 002960 | festival-system.js | 6 | 52K | รอบ 290 เทศกาลตามเวลาจริง: ปฏิทิน ของขวัญรายวัน ฝนกล่องของขวัญ หิมะ พลุ วงระฆัง นับถอยหลัง ร้านดาว ฉายา ตัวกันและตัวซ่อม 15 ตัว / HOOK.fest A.fest |
 | 002970 | money-ledger.js | 123 | 7K | รอบ 293: ทำตามคำสั่งแก้ยอดจากเซิร์ฟเวอร์ และตัวกันตัวซ่อม / SVX svBad svFix svOn |
@@ -354,6 +354,7 @@
 | 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 | 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
+| 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/poolSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 

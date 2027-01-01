@@ -1,0 +1,67 @@
+{
+ "r_mwpjmp_1": {
+  "kind": "hit",
+  "as": "คนกระโดดลงสระ",
+  "want": "Water|Splash|Gurgling|Liquid"
+ },
+ "r_mwpjmp_2": {
+  "kind": "hit",
+  "as": "คนกระโดดลงสระ",
+  "want": "Splash|Slosh|Water"
+ },
+ "r_mwpsrf_1": {
+  "kind": "other",
+  "as": "โผล่ขึ้นเหนือน้ำ",
+  "want": "Splash|Slosh|Water"
+ },
+ "r_mwpund_1": {
+  "kind": "loop",
+  "as": "เสียงรอบตัวตอนอยู่ใต้น้ำ",
+  "want": "Gurgling|Ocean|Slosh|Water"
+ },
+ "r_mwpplay_1": {
+  "kind": "hit",
+  "as": "ตีน้ำเล่น",
+  "want": "Splash|Slosh|Water|Trickle"
+ },
+ "r_mwpplay_2": {
+  "kind": "hit",
+  "as": "ตีน้ำเล่น",
+  "want": "Splash|Slosh|Water|Trickle"
+ },
+ "r_mwpplay_3": {
+  "kind": "hit",
+  "as": "ตีน้ำเล่น",
+  "want": "Splash|Slosh|Water|Trickle"
+ },
+ "r_mwpstr_1": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ },
+ "r_mwpstr_2": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ },
+ "r_mwpstr_3": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ },
+ "r_mwpstr_4": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ },
+ "r_mwpstr_5": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ },
+ "r_mwpstr_6": {
+  "kind": "step",
+  "as": "แขนพุ้ยน้ำตอนว่าย",
+  "want": "Water|Trickle|Splash|Drip"
+ }
+}

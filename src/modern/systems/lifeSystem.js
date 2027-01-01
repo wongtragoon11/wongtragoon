@@ -53,7 +53,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const needTick=now=>{if(now-L.T<1000)return;L.T=now;const ST=STM();if(!MW.inMw||!ST||!ST.has()){L.live=0;return}
   const t=sNow(),nt=ST.get('nt');let dt=Number.isFinite(nt)?t-nt:0;if(!(dt>0))dt=0;const b4=NK.map(k=>lvl(get(k)));let back=0;
   if(!L.live||dt>AWAYMIN){if(dt>60000){step(Math.min(dt,30*DAYMS),'away');L.away++;if(dt>=1800000)back=1}L.live=1;NK.forEach(k=>{L.acc[k]=0})}
-  else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):'awake');
+  else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):MW.sys.pool&&MW.sys.pool.fl()?'nap':'awake');/* รอบ 389: ลอยตัวพักในน้ำฟื้นเท่างีบ */
   ST.set('nt',t);L.n++;
   if(!back){const z0=NK.find(k=>k!=='ene'&&get(k)<=0);if(z0){die(z0);return}}/* รอบ 216: ความอิ่มหรือน้ำในร่างกายหมด = หมดสติ */
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
@@ -176,7 +176,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const seatNear=()=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){const q=HM.nearIt().it.find(x=>x&&(x.a==='sofa'||x.a==='bed'));return q?()=>{HM.doIt(q);return true}:null}
    if(typeof HOOK.mkSeat==='function'&&HOOK.mkSeat())return ()=>!!HOOK.mkSit();
    const z=zoneAt(S.x,S.y);if(!z)return null;for(const w of W)if(w&&w.npc==='mwbench'&&w.z===z.id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1)return ()=>sitStart(0);return null}catch(e){L.err++;MW.er('life','หาที่นั่งใกล้ตัว',e);return null}};
- const floorSit=()=>{try{if(!MW.inMw)return false;if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
+ const floorSit=()=>{try{if(!MW.inMw)return false;{const R9=MW.sys.ride;if(R9&&R9.zKey())return true}/* รอบ 388: นั่งและลุกบนรถเมล์ (กฎเหล็กข้อ 64) */if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
    let rd=false;try{rd=!!(window.__MWRIDE&&window.__MWRIDE())}catch(e){}if(rd){MW.tell('คุณอยู่บนรถ ลงจากรถก่อนค่อยนั่งพื้น');return false}
    if(pubRide()){MW.tell('คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น');return false}
    /* รอบ 371 (ผู้บงการสั่ง 1 ม.ค. 2570 02:17 และ 03:15): ยืนติดม้านั่ง โซฟา หรือเตียง กด Z แล้วนั่งหรือนอนบนนั้นด้วยระบบนั่งตัวกลางตัวเดียวกับ Enter ไม่มีที่นั่งใกล้ตัวจึงนั่งพื้น */

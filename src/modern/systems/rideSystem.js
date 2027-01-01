@@ -60,7 +60,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(HL.go){if(!HL.arr){HL.go=0;return}if(HL.k==='bus')hold(u,5000);if(e<=1){try{walk=false;goal=null}catch(x){}return doIn()}if(!walk){if(now-HL.go>15000||e<=3){if(e<=3)return doIn();HL.go=0;return tell('ไปที่ประตูรถไม่ได้ เข้าใกล้ขอบทางแล้วกด Enter',1)}goDoor()}}
    if(!u&&now-HL.t0>150000)dropH('ตอนนี้ยังไม่มีรถว่าง ลองเรียกใหม่อีกครั้ง')};
  /* ---------- นั่งอยู่ในรถ RI: r แถว (0 หน้าประตู) sit 0 ยืน 1 ซ้าย 2 ขวา oc เบาะที่มีคนนั่ง off ขอลง out กำลังเดินออก ---------- */
- const I0=()=>({on:0,k:'',u:null,id:'',x:0,y:0,r:0,rn:0,sit:0,oc:[],off:0,out:0,t0:0,kT:0,nT:0,bk:'',ann:'',ms:0,sT:0,dep:0,ph:'',pT:0,de:null,p:0,x0:0,y0:0,dp:null,dd:0,eT:0,e:null,cT:0,mT:0,pay:0}),RI=I0();
+ const I0=()=>({on:0,k:'',u:null,id:'',x:0,y:0,r:0,rn:0,sit:0,sd:0,oc:[],off:0,t0:0,kT:0,bk:'',ann:'',ms:0,sT:0,dep:0,ph:'',pT:0,de:null,p:0,x0:0,y0:0,dp:null,dd:0,eT:0,e:null,cT:0,mT:0,pay:0}),RI=I0();
  const on=()=>!!RI.on,off9=()=>!!(RI.on||OV.on),goTo=(x,y,f)=>{posAllow();S.x=x;S.y=y;if(f>=0)S.f=f;posNote();RI.x=x;RI.y=y},hd=u=>u.hx>.5?2:u.hx<-.5?6:u.hy>0?4:0;
  const seatW=u=>{const a=RI.k==='bus'?u.P.len/2-1.5-RI.r*RW:-.5;return [Math.round(u.x+u.hx*a),Math.round(u.y+u.hy*a)]};
  const follow=(u,now)=>{const p=seatW(u);if(!MW.zone(p[0],p[1]))return false;/* นอกแผนที่ ห้ามพาตัวผู้เล่นออกไป (B388-05 เกมส่งกลับหมู่บ้านเริ่มต้น) */if(p[0]!==S.x||p[1]!==S.y){const d=Math.hypot(p[0]-S.x,p[1]-S.y),dt=Math.max(.25,(now-(RI.mT||now))/1000);R.mx=Math.max(R.mx,d);RI.dd+=d;if(d>13+25*dt)R.jump++;goTo(p[0],p[1],hd(u))}RI.mT=now;return true};
@@ -73,25 +73,27 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* เบาะ: แถวละสองฝั่ง คนที่นั่งอยู่ก่อนคิดจากรหัสรถ คันเดิมกลับขึ้นมาอีกคนเดิมยังนั่งที่เดิม เหลือเบาะว่างอย่างน้อยสามเสมอ */
  const seats=u=>{const n=Math.max(2,Math.floor((u.P.len-2.5)/RW)),o=[];let pc=40;try{if(TF().rushNow(simT()))pc=70}catch(e){}for(let i=0;i<n*2;i++)o.push(CY().h32('seat',u.id,i)%100<pc?1:0);let f=o.filter(x=>!x).length;for(let i=3;f<3&&i<o.length;i+=3)if(o[i]){o[i]=0;f++}return {n,o}};
  const ocp=(r,sd)=>!!RI.oc[(r-1)*2+sd-1],rowTx=r=>r<1?'หน้าประตู':'แถว '+r+(ocp(r,1)&&ocp(r,2)?' มีคนทั้งสองฝั่ง':!ocp(r,1)&&!ocp(r,2)?' ว่างทั้งสองฝั่ง':ocp(r,1)?' ขวาว่าง':' ซ้ายว่าง');
- const near9=()=>{let b=null;for(let r=1;r<=RI.rn;r++)for(const s of [1,2])if(!ocp(r,s)){const d=Math.abs(r-RI.r);if(!b||d<b.d)b={r,s,d}}return b};
+ /* กฎเหล็กข้อ 64: เดินหาเบาะเอง หันข้างที่ว่าง แล้วกด Z นั่ง กด Z อีกครั้งลุก ไม่มีการนั่งหรือลุกให้เอง นั่งและลุกไม่มีเสียงพูด ใช้เสียงผ้ากับเสียงลุก */
+ const sdN=s=>'เบาะ'+(s===1?'ซ้าย':'ขวา');
  const docked=u=>!!(u&&u.bsT&&u.bdo&&u.v<.3),ahead=u=>{const b=TF().bsOf(u.ln,u);return b&&b.s>u.s-4?b:null};
  const inBus=()=>{const u=HL.u,st=HL.st,p=HL.p;if(!dockAt(u,st))return tell(stTxt(),1);if(poor(p))return;
    Object.assign(HL,H0());u.svc='';enter9('bus',u);const q=seats(u);RI.rn=q.n;RI.oc=q.o;RI.bk=st.id+'@'+u.bsT;rqSync();R.bus++;hold(u,HOLD);foot(FLOOR);setTimeout(()=>{if(RI.on)foot(FLOOR)},280);
-   tell('ขึ้น'+u.P.th+'แล้ว ไปทาง'+DN[st.L.carr]+' แถว 1 ถึง '+RI.rn+MW.hint('rdseat','ลูกศรขึ้นเดินเข้าไป ซ้ายหรือขวานั่ง','ปุ่มเดินหน้าเดินเข้าไป ซ้ายหรือขวานั่ง'),1)};
- const sit=(sd,q)=>{const r=RI.r;if(r<1)return tell('ตรงประตูไม่มีเบาะ เดินเข้าไปก่อน',1);if(ocp(r,sd))return tell('เบาะ'+(sd===1?'ซ้าย':'ขวา')+'มีคนนั่ง',1);RI.sit=sd;fx('mwcloth');mp('mwsit');tell('นั่งเบาะ'+(sd===1?'ซ้าย':'ขวา')+'แถว '+r,q?0:1)};
- const stepR=d=>{const u=RI.u,n=RI.r+d;if(n<0){if(docked(u))return offBus();return tell('ประตูปิดอยู่',1)}if(n>RI.rn)return tell('ท้ายรถแล้ว',1);RI.r=n;foot(FLOOR);follow(u,Date.now());tell(rowTx(n),1)};
+   tell('ขึ้น'+u.P.th+'แล้ว ไปทาง'+DN[st.L.carr]+' แถว 1 ถึง '+RI.rn+MW.hint('rdseat','ลูกศรขึ้นเดินหาเบาะ ซ้ายขวาฟังเบาะข้างนั้น กด Z นั่ง','ปุ่มเดินหน้าเดินหาเบาะ ซ้ายขวาฟังเบาะข้างนั้น แตะปุ่ม นั่ง'),1)};
+ const side=sd=>{if(RI.r<1)return tell('ตรงประตูไม่มีเบาะ เดินเข้าไปก่อน',1);RI.sd=sd;tell(sdN(sd)+(ocp(RI.r,sd)?'มีคนนั่ง':'ว่าง'+MW.hint('rdz','กด Z นั่ง','แตะปุ่ม นั่ง')),1)};
+ const zKey=()=>{try{if(OV.on){tell('อยู่บนสะพานลอย เดินลงก่อน',1);return true}if(!RI.on)return false;if(RI.k!=='bus'){tell('คุณนั่งแท็กซี่อยู่',1);return true}const u=RI.u;if(docked(u))hold(u,9000);if(RI.sit){RI.sd=RI.sit;RI.sit=0;fx('mwgetup');mp('mwup');return true}
+   if(RI.r<1){tell('ตรงประตูไม่มีเบาะ เดินเข้าไปก่อน',1);return true}const s=RI.sd||(!ocp(RI.r,1)?1:!ocp(RI.r,2)?2:0);if(!s||ocp(RI.r,s)){tell(s?sdN(s)+'มีคนนั่ง':'แถวนี้ไม่มีเบาะว่าง',1);return true}RI.sd=s;RI.sit=s;fx('mwcloth');mp('mwsit');return true}catch(e){bad('นั่งลุกบนรถ',e);return true}};
+ const ctx=add=>{if(RI.on&&RI.k==='bus'){if(RI.sit)add('ลุกขึ้นยืน',()=>zKey(),'rdz');else if(RI.r>0&&(!ocp(RI.r,1)||!ocp(RI.r,2)))add('นั่งเบาะแถว '+RI.r,()=>zKey(),'rdz')}};/* ปุ่มตามสถานการณ์บนโทรศัพท์ ทางเดียวกับปุ่ม Z */
+ const stepR=d=>{const u=RI.u,n=RI.r+d;if(n<0){if(docked(u))return offBus();return tell('ประตูปิดอยู่',1)}if(n>RI.rn)return tell('ท้ายรถแล้ว',1);RI.r=n;RI.sd=0;foot(FLOOR);follow(u,Date.now());tell(rowTx(n),1)};
  const offBus=()=>{const u=RI.u,b=u&&ahead(u),n=b?b.n:'';try{MW.sys.sgnl.BW.id=u.id}catch(e){}/* คันที่เพิ่งลง ไม่ต้องชวนขึ้นอีก */const t=busFee();alight('ลงแล้ว '+(n||'ที่ทางเท้า')+t)},busFee=()=>{const q=CPL(),f=q&&q.fare?q.fare('bus',RI.dd):BF,g=pay(f,1);return g>0?' จ่าย '+g+' บาท':''};/* ค่ารถเมล์ตามระยะที่นั่งจริง */
- const outGo=()=>{if(RI.out)return;RI.out=1;RI.nT=Date.now();if(RI.sit){RI.sit=0;fx('mwgetup');mp('mwup');RI.nT+=650}};
+ /* ถึงป้าย: รถรอคนที่กำลังเดินลง ทุกปุ่มที่กดต่อเวลาให้ ไม่เกินเพดานของป้าย */
  const busT=(u,now)=>{const b=ahead(u);u.bs=u.bs||{};if(b&&!b.rq&&u.bs[b.id]!==1&&u.bs[b.id]!==2)u.bs[b.id]=1;/* มีคนนั่งอยู่ จอดทุกป้าย */
    const q=MW.zone(Math.round(u.x),Math.round(u.y));if(!q)return alight('สุดสายแล้ว คุณลงที่ทางเท้าใกล้สุด'+busFee());follow(u,now);const dk=docked(u);
-   if(RI.out){if(!dk){RI.out=0;RI.off=1;return}hold(u,3000);if(now>=RI.nT){if(RI.r<1)return offBus();RI.r--;foot(FLOOR);follow(u,now);RI.nT=now+SIT}return}
-   if(!RI.sit&&now-RI.kT>4000&&now>=RI.nT){const f=near9();if(f){RI.nT=now+SIT;if(f.r===RI.r)sit(f.s,1);else{RI.r+=f.r>RI.r?1:-1;foot(FLOOR);follow(u,now)}}}/* ไม่กดอะไร เดินไปนั่งเบาะว่างเอง */
-   if(dk&&b){const k=b.id+'@'+u.bsT;if(RI.bk!==k){RI.bk=k;RI.dep=0;hold(u,12000);if(RI.off){tell('ถึง'+b.n);return outGo()}tell('ถึง'+b.n+' กด Enter ลง',1);return}if(RI.sit&&!RI.dep){RI.dep=now;const t=simT()-u.bsT;if(!RI.ann)u.bsD=Math.min(u.bsD,Math.max(9000,t+1500))}return}/* นั่งแล้วรถออก */
-   if(!dk&&!u.bsT&&RI.dep!==-1&&u.v>.5){RI.dep=-1;mp('rdl');if(!RI.ann){RI.ann='-';tell('รถออกแล้ว'+(RI.sit?MW.hint('busoff','กด Enter ขอลงป้ายหน้า','แตะปุ่ม โต้ตอบ ขอลงป้ายหน้า'):''))}}
+   if(dk&&b){const k=b.id+'@'+u.bsT;if(RI.bk!==k){RI.bk=k;RI.dep=0;hold(u,RI.off?18000:12000);tell('ถึง'+b.n+(RI.sit?MW.hint('rdout','กด Z ลุก แล้วลูกศรลงเดินไปลงที่ประตู','แตะปุ่ม ลุกขึ้นยืน แล้วถอยหลังไปลงที่ประตู'):''),1);return}if(RI.sit&&!RI.dep){RI.dep=now;const t=simT()-u.bsT;if(!RI.ann)u.bsD=Math.min(u.bsD,Math.max(9000,t+1500))}return}/* นั่งแล้วรถออก */
+   if(!dk&&!u.bsT&&RI.dep!==-1&&u.v>.5){RI.dep=-1;mp('rdl');if(RI.off&&RI.ann&&RI.ann!=='-'){RI.off=0;tell('รถออกแล้ว คุณยังอยู่บนรถ')}if(!RI.ann){RI.ann='-';tell('รถออกแล้ว'+(RI.sit?MW.hint('busoff','กด Enter ขอลงป้ายหน้า','แตะปุ่ม โต้ตอบ ขอลงป้ายหน้า'):''))}}
    if(b&&!b.rq&&!u.bsT&&b.s-u.s<130&&b.s-u.s>6&&RI.ann!==b.id+q.id){RI.ann=b.id+q.id;tell('ป้ายหน้า '+b.n+(RI.off?' จะลงป้ายนี้':''))}};
- const busK=a=>{const u=RI.u,now=Date.now();RI.kT=now;if(RI.out)return true;if(a==='enter'||a==='esc'){if(docked(u)&&(RI.sit||a==='esc')&&now-RI.t0>1500){outGo();return true}if(!RI.sit&&a==='enter'){const f=near9();if(f&&f.r===RI.r)sit(f.s);else{RI.kT=now-5000;tell('เดินไปนั่งเบาะว่าง',1)}return true}const b=u&&ahead(u);RI.off=RI.off?0:1;tell(RI.off?'ขอลงแล้ว '+(b&&!b.rq?b.n+' อีก '+Math.max(1,Math.round(b.s-u.s))+' ก้าว':'รถจะจอดป้ายหน้า'):'ไม่ลงแล้ว นั่งต่อ',1);return true}
-   if(RI.sit){if(docked(u)&&(a==='fwd'||a==='back'||a==='go')){outGo();return true}if(now-RI.sT>2500){RI.sT=now;tell('คุณนั่ง'+u.P.th+'อยู่ กด Enter ขอลง',1)}return true}
-   if(now-RI.cT<170)return true;RI.cT=now;if(a==='left')sit(1);else if(a==='right')sit(2);else stepR(a==='back'?-1:1);return true};
+ const busK=a=>{const u=RI.u,now=Date.now(),dk=docked(u);RI.kT=now;if(dk)hold(u,9000);if(a==='enter'||a==='esc'){if(dk&&RI.r<1&&!RI.sit){if(now-RI.t0>1500)offBus();return true}const b=u&&ahead(u);if(dk){tell('รถจอดอยู่'+(b?'ที่'+b.n:'')+(RI.sit?' กด Z ลุก':' ลูกศรลงเดินไปที่ประตู'),1);return true}RI.off=RI.off?0:1;tell(RI.off?'ขอลงแล้ว '+(b&&!b.rq?b.n+' อีก '+Math.max(1,Math.round(b.s-u.s))+' ก้าว':'รถจะจอดป้ายหน้า'):'ไม่ลงแล้ว',1);return true}
+   if(RI.sit){if(now-RI.sT>2500){RI.sT=now;tell('คุณนั่งอยู่ กด Z ลุก',1)}return true}
+   if(now-RI.cT<170)return true;RI.cT=now;if(a==='left')side(1);else if(a==='right')side(2);else stepR(a==='back'?-1:1);return true};
  /* ---------- แท็กซี่ ---------- */
  const LF={E:'N',N:'W',W:'S',S:'E'},RT={E:'S',S:'W',W:'N',N:'E'};let AJ=null,AJk='';
  /* ผืนไหนต่อกับผืนไหนทางทิศใด จากรอยต่อถนนจริงของตัวสร้างเมือง ไม่เขียนด้วยมือ */
@@ -159,11 +161,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{const M=adj(),Z=CAP()&&CAP().zones?Array.from(CAP().zones.keys()):[];if(Z.length){let no=0;Z.forEach(a=>Z.filter((b,i)=>i%5===0).forEach(b=>{if(a===b)return;const o=CAP().zones.get(b),d={z:b,x:o.X0+300,y:o.Y0+250},k=CAP().zones.get(a).o.k;(k==='c'?['E','W','N','S']:k==='t'?['W','S']:['E','W']).forEach(h=>{if(!Object.values(M[a]||{}).length||!nextDir(a,h,d))no++})}));T(no===0,'แท็กซี่หาทางไปบางย่านไม่ได้ '+no)}
     {const f=CPL()&&CPL().fare;T(!f||f('bus',0)===BF,'ค่ารถเมล์เริ่มต้นสองไฟล์ไม่ตรงกัน')}T(CAPD<(TF().DW0+TF().DW1+10000),'เวลารอคนขึ้นนานกว่าที่ตัวกันยอม');for(let i=0;i<40;i++){const q=seats({id:'t'+i,P:{len:12}});T(q.n===9&&q.o.length===18&&q.o.filter(x=>!x).length>=3,'เบาะในรถเมล์ผิด '+i)}
     ['ถึงอีกฝั่งของถนนแล้ว','ขึ้นบันไดสะพานลอย','รถเมล์จอดที่ป้ายแล้ว ไปทางเหนือ','ขึ้นแท็กซี่แล้ว ไปวัด','ลงแล้ว ที่ทางเท้า','นั่งเบาะซ้ายแถว 2','รถออกแล้ว','ถึงป้ายรถเมล์ กด Enter ลง'].forEach(t=>T(!MW.txtBad(t),'ข้อความเสีย '+t))}catch(e){F.push('ตัวตรวจรถรับส่งพัง '+e.message)}return F};
- /* ---------- ข่าว F5 รอบ 388 เปิดคู่มือเมืองหลวงเรื่องการเดินทาง (ข้อความอยู่ที่ GD385B ใน capitalSystem.js ที่เดียว) ---------- */
- const H388='รอบ 388: รถเมล์ แท็กซี่ และสะพานลอยเป็นของจริง',NB388=['รถเมล์มาจอดรับที่ป้าย ขึ้นไปเดินหาเบาะนั่งได้ นั่งแล้วรถค่อยๆ ออก จอดตามป้าย','แท็กซี่ขับมารับถึงจุดจอด วิ่งตามถนนจริงไปส่ง ลงกลางทางได้','ค่ารถคิดตามระยะทาง รถเมล์เริ่ม 8 บาท แท็กซี่เริ่ม 35 บาท','สะพานลอยเดินข้ามทีละก้าว ไม่ต้องรอไฟ'];
- const gOpen388=()=>{try{CAP().gSub385(1)}catch(e){bad('เปิดคู่มือการเดินทาง',e)}},newsOk388=()=>{try{return NEWS.filter(n=>n&&n.gd==='r388').length===1&&!!window.__GOPEN&&window.__GOPEN.r388===gOpen388}catch(e){return true}};
+ /* ---------- ข่าว F5 รอบ 388 เปิดคู่มือเมืองหลวงเรื่องการเดินทาง (ข้อความอยู่ที่ GD391 ใน capitalSystem.js ที่เดียว) ---------- */
+ const H388='รอบ 388: รถเมล์ แท็กซี่ และสะพานลอยเป็นของจริง',NB388=['รถเมล์มาจอดรับที่ป้าย ขึ้นไปเดินหาเบาะ กด Z นั่ง แล้วรถค่อยๆ ออก จอดตามป้าย','แท็กซี่ขับมารับถึงจุดจอด วิ่งตามถนนจริงไปส่ง ลงกลางทางได้','ค่ารถคิดตามระยะทาง รถเมล์เริ่ม 8 บาท แท็กซี่เริ่ม 35 บาท','สะพานลอยเดินข้ามทีละก้าว ไม่ต้องรอไฟ'];
+ const gOpen388=()=>{try{const C=CAP();C.gSub385(C.GL385().findIndex(q=>/การเดินทาง$/.test(q[0])))}catch(e){bad('เปิดคู่มือการเดินทาง',e)}},newsOk388=()=>{try{return NEWS.filter(n=>n&&n.gd==='r388').length===1&&!!window.__GOPEN&&window.__GOPEN.r388===gOpen388}catch(e){return true}};
  const nPut388=()=>{try{const G=window.__GOPEN=window.__GOPEN||{};G.r388=gOpen388;if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.length)return 0;if(NEWS.some(n=>n&&n.gd==='r388'&&n.h===H388))return 0;newsFix();NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2027-01-02',c:[C_SYS],gd:'r388',h:H388,b:NB388.slice()});newsFix();return 1}catch(e){bad('ข่าวรอบ 388',e);return 0}};
- MW.reg('ride',{R,HL,RI,OV,RH,OVP,VO,on,off9,up9,sfAt,cab,bus,taxi,over,waiting,stTxt,key,tick,rx,stopOf,kerbPt,kerbAt,snap,seats,ocp,adj,nextDir,dropOf,docked,ahead,getIn,alight,dropH,rqSync,ovS,reset,back,selfT,
+ MW.reg('ride',{R,HL,RI,OV,RH,OVP,VO,zKey,ctx,on,off9,up9,sfAt,cab,bus,taxi,over,waiting,stTxt,key,tick,rx,stopOf,kerbPt,kerbAt,snap,seats,ocp,adj,nextDir,dropOf,docked,ahead,getIn,alight,dropH,rqSync,ovS,reset,back,selfT,
   H388,NB388,gOpen388,nPut388,newsOk388,ALLT:()=>[H388,...NB388],
   start:()=>{setTimeout(back,2500);nPut388();setTimeout(nPut388,3400)},leave:reset,dgh:is=>{selfT().slice(0,3).forEach(w=>is.push('รถรับส่ง: '+w))}});
  const Q=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'ride'},o||{}));
