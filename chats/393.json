@@ -8,12 +8,16 @@
   "server/src/biz.js",
   "server/test/t_bizsrv384.js",
   "server/test/t_bizvis393.js",
+  "src/game/audio-engine.js",
   "src/game/update-why.txt",
+  "src/modern/core/engine.js",
   "src/modern/systems/bizSystem.js",
   "src/modern/systems/capitalPeopleSystem.js",
   "src/modern/systems/capitalSystem.js",
   "tools/gate.js",
   "tools/precheck.js",
+  "tools/tests-r209/r331/t_item331.js",
+  "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r384/t_biz384.js",
   "tools/tests-r209/r393/t_shop393.js",
   "tools/voice/lost376.tsv",
@@ -92,7 +96,7 @@
   "voice/vd7.d238f124.bin",
   "voice/vd7.d238f124.json"
  ],
- "t": 1798842397635,
+ "t": 1798846387005,
  "branch": "round393",
- "sha": "59ab49678a45"
+ "sha": "0d695bb0fbd4"
 }
