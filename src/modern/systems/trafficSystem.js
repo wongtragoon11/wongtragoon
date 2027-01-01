@@ -252,7 +252,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(!u.bsT){if(u.v<.3&&Math.abs(B.s-u.s)<2.5){u.bsT=st.simT;u.bsD=DW0+rnd('bdw',u.id,B.id)*DW1;u.bdo=0;TF.bsN=(TF.bsN|0)+1}else if(u.s>B.s+3)u.bs[B.id]=2;return}
   if(!u.bdo&&st.simT-u.bsT>=1200){u.bdo=1;ev(st,'bdo',u)}
   if(st.simT-u.bsT>=u.bsD){u.bs[B.id]=2;u.bsT=0;u.bdo=0;ev(st,'bgo',u)}};
- /* ---------- รอบ 378 (กฎเหล็กข้อ 60 ผู้บงการสั่ง 1 ม.ค. 2570 13:58 "รถมันไม่เด้งออกไปเหมือนรถผู้เล่นเลย เปิดปิดประตูก็ไม่มี ขึ้นรถก็ไม่มี รถก็จอดอยู่เฉยๆ"): รถของชาวเมืองเป็นรถจริงแบบเดียวกับรถของผู้เล่น ----------
+ /* ---------- รอบ 378 (กฎเหล็กข้อ 59 ผู้บงการสั่ง 1 ม.ค. 2570 13:58 "รถมันไม่เด้งออกไปเหมือนรถผู้เล่นเลย เปิดปิดประตูก็ไม่มี ขึ้นรถก็ไม่มี รถก็จอดอยู่เฉยๆ"): รถของชาวเมืองเป็นรถจริงแบบเดียวกับรถของผู้เล่น ----------
     เครื่องยนต์ เกียร์ รอบเครื่อง และอัตราเร่งคิดจากตารางรถของผู้เล่นตัวจริง (CT ของ carSystem.js BT ของ bikeSystem.js) ไม่มีตารางที่สอง เสียงประตู สตาร์ท ดับเครื่องเป็นไฟล์ของรุ่นนั้น (audioSystem.js เหตุการณ์ cv)
     จอดในลานหน้าร้าน ไม่จอดขวางช่องทาง: ph 0 กำลังมา (pos ว่าง = อยู่ในช่องทาง มี pos = กำลังหักเข้าช่องจอด) 1 จอดแล้ว รอคนขับ 2 กำลังออก (มี pos = ยังอยู่ในลานหรือรอช่องว่างที่ปากทาง) 3 ไม่ได้จอด ผ่านไป
     pos พิกัดในเมือง [ตามยาวของช่องทาง a, ลึกจากกลางช่องทางไปทางร้าน b] คันที่มี pos ไม่อยู่ในแถวของช่องทาง รถคันอื่นวิ่งผ่านได้ */
@@ -491,9 +491,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bsLong=()=>LS.V.filter(u=>u.bsT&&LS.simT-u.bsT>DW0+DW1+10000);
  R('tf_bstop','ไม่มีรถจอดที่ป้ายรถเมล์นานเกิน '+Math.round((DW0+DW1+10000)/1000)+' วินาที และป้ายรถเมล์ทั้ง 2 ป้ายอยู่บนช่องทางจริง',()=>bsLong().length===0&&BST.every(b=>{const q=bsOf(b.ln);return !!q&&Number.isFinite(q.s)&&q.s>0}),()=>{TF.fixN++;bsLong().forEach(u=>{Object.keys(u.bs||{}).forEach(k=>{if(u.bs[k]===1)u.bs[k]=2});u.bsT=0;u.bdo=0})},{g:3000});
  R('tf_cz','รถของชาวเมืองไม่จอดหน้าร้านค้างโดยไม่มีคนขับ',()=>czLong().length===0,()=>{TF.fixN++;czLong().forEach(u=>{if(!u.cz.eng)czDoU(LS,u,'start');u.cz.go=1;u.cz.kT=LS.simT-26000})},{g:3000});
- /* รอบ 378 กฎเหล็กข้อ 60 */
+ /* รอบ 378 กฎเหล็กข้อ 59 */
  const cvBad=()=>LS.V.filter(u=>{const c=u.cz;if(!c)return false;const T=cvT(c);return !T||!Number.isFinite(c.rpm)||c.rpm<0||c.rpm>(c.k==='b'?T.mx:T.rd)*1.1||c.pos&&!c.pos.every(Number.isFinite)||c.ph===2&&!c.eng||c.ph===1&&u.v>.3});
- R('tf_cv60','กฎเหล็กข้อ 60: รถของชาวเมืองมีเครื่องยนต์ เกียร์ และรอบเครื่องจากตารางรถของผู้เล่น จอดแล้วไม่ไหล ออกตัวต้องติดเครื่อง',()=>cvBad().length===0,()=>{TF.fixN++;cvBad().forEach(u=>{const T=cvT(u.cz);if(!T||u.cz.pos&&!u.cz.pos.every(Number.isFinite)){u.gone=1;return}if(!Number.isFinite(u.cz.rpm)||u.cz.rpm>1)u.cz.rpm=T.id;if(u.cz.ph===2)u.cz.eng=1;if(u.cz.ph===1)u.v=0});keepIf(LS.V,u=>!u.gone);index(LS)},{g:1500});
+ R('tf_cv59','กฎเหล็กข้อ 59: รถของชาวเมืองมีเครื่องยนต์ เกียร์ และรอบเครื่องจากตารางรถของผู้เล่น จอดแล้วไม่ไหล ออกตัวต้องติดเครื่อง',()=>cvBad().length===0,()=>{TF.fixN++;cvBad().forEach(u=>{const T=cvT(u.cz);if(!T||u.cz.pos&&!u.cz.pos.every(Number.isFinite)){u.gone=1;return}if(!Number.isFinite(u.cz.rpm)||u.cz.rpm>1)u.cz.rpm=T.id;if(u.cz.ph===2)u.cz.eng=1;if(u.cz.ph===1)u.v=0});keepIf(LS.V,u=>!u.gone);index(LS)},{g:1500});
   R('tf_nw','ตารางชนิดรถมีน้ำหนักเกิดเป็นตัวเลขไม่ติดลบ ตัวคูณกลางดึกอยู่ในช่วง 0 ถึง 1 และถนนเลียบเมืองมีชนิดรถให้เกิดทั้งกลางวันและกลางดึก',()=>TK.every(k=>{const P=VT[k];return Number.isFinite(P.w.main)&&P.w.main>=0&&Number.isFinite(P.w.vil)&&P.w.vil>=0&&(P.nw===undefined||(Number.isFinite(P.nw)&&P.nw>=0&&P.nw<=1))})&&TK.reduce((a,k)=>a+VT[k].w.main*(VT[k].nw>=0?VT[k].nw:1),0)>0,null,{s:1});
  R('tf_home','มีบ้านปลายทางของรถในหมู่บ้าน',()=>{if(!HOMES.length)mkHomes();return HOMES.length>0&&HOMES.every(h=>Number.isFinite(h.s)&&Number.isFinite(h.so)&&h.s>0&&h.so>0)},null,{s:1});
 })()}catch(e){console.error('R210 traffic',e);try{bugLog('รอบ 210','จราจรโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('traffic','ตั้งไฟล์',e)}catch(x){}}
