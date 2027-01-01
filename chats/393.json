@@ -13,6 +13,7 @@
   "src/modern/systems/capitalPeopleSystem.js",
   "src/modern/systems/capitalSystem.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r384/t_biz384.js",
   "tools/tests-r209/r393/t_shop393.js",
   "tools/voice/lost376.tsv",
@@ -91,7 +92,7 @@
   "voice/vd7.d238f124.bin",
   "voice/vd7.d238f124.json"
  ],
- "t": 1798838065880,
+ "t": 1798838691798,
  "branch": "round393",
- "sha": "c80df55c9bfc"
+ "sha": "62700d7cfaf2"
 }
