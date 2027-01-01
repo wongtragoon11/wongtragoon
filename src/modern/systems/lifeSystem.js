@@ -53,7 +53,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const needTick=now=>{if(now-L.T<1000)return;L.T=now;const ST=STM();if(!MW.inMw||!ST||!ST.has()){L.live=0;return}
   const t=sNow(),nt=ST.get('nt');let dt=Number.isFinite(nt)?t-nt:0;if(!(dt>0))dt=0;const b4=NK.map(k=>lvl(get(k)));let back=0;
   if(!L.live||dt>AWAYMIN){if(dt>60000){step(Math.min(dt,30*DAYMS),'away');L.away++;if(dt>=1800000)back=1}L.live=1;NK.forEach(k=>{L.acc[k]=0})}
-  else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):'awake');
+  else step(dt,L.sit?(L.sit.bed&&L.sit.nap?'bed':(L.sit.nap?'nap':'sit')):MW.sys.pool&&MW.sys.pool.fl()?'nap':'awake');/* รอบ 389: ลอยตัวพักในน้ำฟื้นเท่างีบ */
   ST.set('nt',t);L.n++;
   if(!back){const z0=NK.find(k=>k!=='ene'&&get(k)<=0);if(z0){die(z0);return}}/* รอบ 216: ความอิ่มหรือน้ำในร่างกายหมด = หมดสติ */
   const out=[];NK.forEach((k,i)=>{const a=lvl(get(k));if(a>b4[i]&&!back){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&now-(L.rem[k]||0)>REMIND&&(L.rem[k]||back)){out.push(NTX[k][a]);L.rem[k]=now}else if(a>=3&&!L.rem[k])L.rem[k]=now;if(a<3)delete L.rem[k]});
