@@ -18,7 +18,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = null; 
   const vb = b => { const B = L.builds.get(b); return B ? [B.ok.size, B.gf.size] : [0, 0]; }, clear = () => { L.reset(); L.bk = []; L.keepB = []; };
 
   console.log('ก: รุ่นปกติ');
-  const c1 = await ctxOf(), z = await open(c1); await sign(z, 'ถอยหนึ่ง', 'b395a@test.x', true); const g0 = await inGame(z); await sleep(500); T('ก1 รุ่นปกติ เข้าเกมได้ ไม่มีข้อความเพิ่ม ไม่ย้ายหน้า ไม่แตะหน้ารุ่นก่อนหน้า', g0 && where(z) === '/' && !z.say.length && !site.hits['/prev.html'] && vb(b0)[0] === 1, [g0, z.nav, z.say, vb(b0)]);
+  const c1 = await ctxOf(), z = await open(c1); await sign(z, 'ถอยหนึ่ง', 'b395a@test.x', true); const g0 = await inGame(z); await until(() => vb(b0)[0] === 1, 8000); /* หน้าเว็บส่งขั้น เข้าเกมได้ ห่างจากขั้นก่อนหน้า 1 วินาที */ T('ก1 รุ่นปกติ เข้าเกมได้ ไม่มีข้อความเพิ่ม ไม่ย้ายหน้า ไม่แตะหน้ารุ่นก่อนหน้า', g0 && where(z) === '/' && !z.say.length && !site.hits['/prev.html'] && vb(b0)[0] === 1, [g0, z.nav, z.say, vb(b0)]);
   // เล่นอยู่รุ่นเดิม เว็บขึ้นรุ่นเสียที่เซิร์ฟเวอร์ตัดสินแล้ว
   site.root = V.start; L.setBack(BAD, 'auto', 3, 0); await ev(z, "(window.__UPD.check(),1)"); await sleep(900); await ev(z, "(window.__UPD.check(),1)"); await sleep(900); await ev(z, "(window.__UPD.check(),1)"); await sleep(900); const u1 = await ev(z, '[window.__UPD.on,String(window.__UPD.skip||""),window.__UPD.diff|0]'); T('ก2 คนที่เล่นรุ่นเดิมอยู่ ไม่ถูกพาไปรุ่นที่ถูกถอย', u1[0] === false && u1[1] === BAD && u1[2] === 0, u1);
 
