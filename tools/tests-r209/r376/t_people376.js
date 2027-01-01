@@ -12,9 +12,10 @@ const PP = 'window.__MW.sys.people';
   const ci = await A.ev(`${PP}.CIT.findIndex(c=>c[0]===${J(pid)})`);
   // ก ตารางและตัวกัน
   T((await A.ev(`${PP}.selfT()`)).length === 0, 'ก1 ตัวตรวจตัวเองของชาวเมืองว่าง', await A.ev(`${PP}.selfT()`));
-  const st = await A.ev(`${PP}.cities().map(id=>{const s=${PP}.stores(id)[0];return [id,!!(s&&s.lane&&s.curb),${PP}.res(id).length]})`);
+  const st = await A.ev(`${PP}.cities().map(id=>{const s=${PP}.stores(id)[0];return [id,!!(s&&s.lane&&s.curb),${PP}.resAll(id).length,${PP}.res(id).length]})`), nv = Object.keys(idx.people).filter(p => /^c\d\d$/.test(p)).length;
   T(st.length >= 4 && st.every(s => s[1] && s[2] >= 4), 'ก2 ทุกเมืองที่มีร้านมีจุดจอดหน้าร้านจากกราฟถนนจริงและมีชาวเมือง', st);
   T(await wait(A, `!!(${PP}.VX.idx&&${PP}.man(${J(pid)}))`, 15000), 'ก3 สารบัญและรายการเสียงของชาวเมืองโหลดได้');
+  T((await A.ev(`${PP}.cities().reduce((n,id)=>n+${PP}.res(id).length,0)`)) === nv, 'ก3ข คนที่ออกมาได้มีเท่าจำนวนคนที่มีชุดเสียงในสารบัญ ไม่มีคนไร้เสียง', nv);
   const sd = await A.ev(`(()=>{const P=${PP},a=P.visits('mw1',1000),b=P.visits('mw1',1000),c=P.carsAt('mw1',Math.floor(a[0].t/1000));return {same:JSON.stringify(a)===JSON.stringify(b),n:a.length,car:c.length,veh:P.CIT[a[0].c][4]}})()`);
   T(sd.same && sd.n >= 1 && (sd.veh === 'walk' ? sd.car === 0 : sd.car === 1), 'ก4 ใครมาร้านตอนไหนคิดได้ค่าเดิมทุกครั้ง และคนมีรถมีรถเข้าถนนในวินาทีเดียวกัน', sd);
   // ข เดินเข้ามาซื้อของ ผู้เล่นยืนในร้าน
