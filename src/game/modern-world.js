@@ -198,6 +198,9 @@ try{(()=>{
 // รอบ 380: ระบบของเมืองหลวง ไฟล์ของแชตงาน ข ถึง ช (เจ้าของไฟล์แก้ไฟล์ตัวเองเท่านั้น ห้ามแก้บรรทัดพวกนี้)
 //#include [game 003230] src/modern/systems/capitalPlan.js
 
+// รอบ 382: สิ่งที่ทำได้ในอาคารของเมืองหลวง โหลดต่อจากผังเมือง
+//#include [game 003235] src/modern/systems/capitalPlaceSystem.js
+
 //#include [game 003240] src/modern/systems/queueSystem.js
 
 //#include [game 003250] src/modern/systems/bankSystem.js
@@ -205,6 +208,8 @@ try{(()=>{
 //#include [game 003260] src/modern/systems/officeSystem.js
 
 //#include [game 003270] src/modern/systems/hospitalSystem.js
+
+//#include [game 003275] src/modern/systems/capPaySystem.js
 
 //#include [game 003280] src/modern/systems/estateSystem.js
 

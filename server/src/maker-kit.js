@@ -12,4 +12,6 @@ const kinds = spot => ({
 });
 // ชุดอาคารกับชุดอาคาร ร้านสำเร็จรูป และของชิ้นอื่นที่สร้างเองในผืนเดียวกัน ต้องไม่ทับกรอบกัน
 const clash = (d, D) => { for (const v of D.values()) { if (v.id === d.id || v.z !== d.z || (d.k !== 'k' && v.k !== 'k')) continue; const s = d.k === 'k' ? d : v, p = s === d ? v : d; if (p.q ? hit(s.q, p.q) : Number.isInteger(p.x) && p.k !== 'r' && p.k !== 'l' && p.x >= s.q[0] && p.x <= s.q[2] && p.y >= s.q[1] && p.y <= s.q[3]) return 'over'; } return ''; };
-module.exports = { ZC, EID, PER, SIDE, kinds, clash };
+// หลังที่มีผู้เล่นเป็นเจ้าของหรือทำสัญญาอยู่ (บ้าน รอบ 383) ถอน ปิดเป็นฉบับร่าง ย้าย หมุน หรือย้อนกลับไม่ได้ จนกว่าผู้บงการยกเลิกสัญญาและคืนเงินเต็มที่ F6 หมวดบ้านในเมืองหลวง เปลี่ยนชื่อได้
+const sold = (M, m) => { const E = M.srv.S.estate, h = m.a === 'undo' ? M.H[M.H.length - 1] : null, id = h ? h.i : m.id, d = id === undefined ? null : M.D.get(id); if (!E || !d || d.k !== 'k' || !E.D.has(id)) return false; const n = h ? M.grow(h.p) : m.a === 'del' ? null : m.a === 'on' ? (m.on === 1 ? d : null) : m.d; return !n || typeof n !== 'object' || (!!h && !n.on) || ['e', 'z', 'x', 'y', 'r'].some(f => n[f] !== undefined && n[f] !== d[f]); };
+module.exports = { ZC, EID, PER, SIDE, kinds, clash, sold };
