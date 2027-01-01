@@ -195,6 +195,8 @@ try{(()=>{
 // รอบ 380: ระบบของเมืองหลวง ไฟล์ของแชตงาน ข ถึง ช (เจ้าของไฟล์แก้ไฟล์ตัวเองเท่านั้น ห้ามแก้บรรทัดพวกนี้)
 //#include [game 003230] src/modern/systems/capitalPlan.js
 
+//#include [game 003235] src/modern/systems/capitalPlaceSystem.js
+
 //#include [game 003240] src/modern/systems/queueSystem.js
 
 //#include [game 003250] src/modern/systems/bankSystem.js
