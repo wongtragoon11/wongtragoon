@@ -14,6 +14,7 @@ const PLACE = `(()=>{const P=${PP},C=${CP},f=(x,y)=>{const q=zoneAt(x,y);return 
   K((await A.ev(`(${CP}.places('mw1').length+Object.values(${PP}.E).filter(e=>e.ext).length)`)) === 0, 'ก2 ไม่มีชุดอาคาร ไม่มีคนเมืองหลวงโผล่ในเมืองเก่า');
   for (const P of X) await P.ev(`(${PP}.PS.pause=1,${PP}.clr(),1)`);
   const L = await A.ev(PLACE), L2 = await B.ev(PLACE); K(L.length === 3 && J(L) === J(L2), 'ก3 วางหลังจำลองได้ที่เดียวกันทั้งสองเครื่อง', [L, L2]);
+  await sleep(5000); // รายการอาคารจำไว้ 4 วินาที
   // ข แผน
   const pl = await A.ev(`(()=>{const C=${CP},b=Math.floor(window.__MW.sys.time.sNow()/C.SB),o=[];let bad=[],q=0,w=0,n=0;for(let k=b-20;k<=b+20;k++){bad=bad.concat(C.planBad('mw1',k));const s=C.sim('mw1',k);n+=Object.keys(s.P).length;Object.values(s.Q).forEach(L=>{q+=L.length;L.forEach(e=>{if(e.tCall-e.tIn>20000)w++})})}return {bad:bad.slice(0,4),q,w,n}})()`);
   K(!pl.bad.length && pl.q > 300 && pl.w > 30 && pl.n > 120, 'ข1 แผน 41 ช่วง ไม่มีช่องซ้อน ไม่มีเวลาย้อน มีคนใช้คิวและมีคนต้องรอจริง', pl);
