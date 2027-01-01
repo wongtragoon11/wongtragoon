@@ -21,6 +21,7 @@ class Bank {
   now() { return this.srv.o.now(); }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ธนาคารผิดพลาด', this.lastE); }
   get cap() { return this.srv.S.cap; }
+  set homes(v) { } // estate.js ตั้งไว้ตอนเริ่ม ตัวอ่านข้างล่างต่อกับ estate เองครบกว่า
   get homes() { if (this.H9) return this.H9; const E = this.srv.S.estate; if (!E || typeof E.wants !== 'function') return null; return { deal: u => E.wants(u).map(x => ({ ref: x.h, n: 'บ้านระดับ ' + x.t, price: x.pr, left: x.left })), funded: (u, h, n) => E.credit(u, h, 'bank', n), owe: (h, n) => E.lien(h, 'bank', n), hold: (h, v) => (E.hold ? E.hold(h, 'bank', v) : false) }; }
   put(L) { this.srv.engine.write(null, L.map(a => ({ p: ['bank', ...a[0]], v: a[1] })), { admin: true }); }
   load() {
