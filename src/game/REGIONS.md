@@ -284,7 +284,7 @@
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
 | 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 228K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
-| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 115K | ดึงไฟล์ src/modern/systems/districtSystem.js |
+| 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 116K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
@@ -297,6 +297,8 @@
 | 002748 | src/modern/systems/clipLibSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/clipLibSystem.js |
 | 002749 | src/modern/systems/tiktokSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/tiktokSystem.js |
 | 002750 | audio-engine.js | 4374 | 59K | รอบ 222 ส่วนที่ 1 (12 ธ.ค. 2569) เสียงแชทและเสียงผู้เล่นเข้าออกชุดใหม่ 9 เสียง ผู้บง… |
+| 002752 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
+| 002753 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
 | 002760 | combat-system.js | 1799 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
 | 002770 | game-core.js | 908 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |
 | 002780 | game-core.js | 930 | 2K | รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ตัวตรวจและตัวซ่อมของช่องส่วนตัว PV9 / r237Fix CHK.push |

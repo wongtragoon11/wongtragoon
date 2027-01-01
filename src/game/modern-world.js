@@ -188,3 +188,8 @@ try{(()=>{
 
 // รอบ 376: ชาวเมืองที่ใช้ชีวิตจริงและเสียงพูดทยอยโหลด ต้องโหลดหลังจราจร ร้าน ชาวเมืองเดิม ผังเมือง และอากาศ
 //#include [game 002743] src/modern/systems/peopleSystem.js
+
+// รอบ 382: ผังเมืองหลวง ชุดอาคาร และสิ่งที่ทำได้ในอาคาร ต้องโหลดหลังตัวสร้างเมือง ร้าน ตลาด และรถ
+//#include [game 002752] src/modern/systems/capitalPlan.js
+
+//#include [game 002753] src/modern/systems/capitalPlaceSystem.js
