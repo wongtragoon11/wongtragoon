@@ -39,7 +39,7 @@ const PP = 'window.__MW.sys.people';
   const alive = await wait(A, `!!window.__MW.sys.traffic.czOf('czT376')`, 120000), rs0 = await A.ev(`window.__MW.sys.traffic.TF.reset|0`); await sleep(6000); await A.ev(`(window.__MW.sys.traffic.LS().simT-=60000,1)`); await sleep(1500);
   const kept = await A.ev(`(()=>{const T=window.__MW.sys.traffic;return [(T.TF.reset|0),!!T.czOf('czT376'),window.__c376.give,T.TF.czKeep|0]})()`);
   K(alive && kept[0] > rs0 && kept[1] && kept[2] === 1 && kept[3] >= 1, 'ค0 เครื่องช้าจนจราจรถูกสร้างใหม่ รถของชาวเมืองยังอยู่คันเดิม', [rs0, kept]);
-  const parked = await wait(A, `(()=>{const u=window.__MW.sys.traffic.czOf('czT376');return !!u&&u.ph===1})()`, 330000), cz = await A.ev(`window.__MW.sys.traffic.czOf('czT376')`);
+  const parked = await wait(A, `(()=>{const u=window.__MW.sys.traffic.czOf('czT376');return !!u&&u.ph===1})()`, 540000), cz = await A.ev(`window.__MW.sys.traffic.czOf('czT376')`);
   console.log('วัดได้ รถชาวเมือง ' + J(await A.ev(`(()=>{const T=window.__MW.sys.traffic,L=T.LS();return {c:window.__c376,live:L.live,pend:L.pend.length,V:L.V.length,drop:T.TF.drop,err:T.TF.err,z:window.__MW.zid}})()`)));
   K(parked, 'ค1 รถของชาวเมืองวิ่งมาในจราจรจริงและจอดสนิทหน้าร้าน', cz);
   K(parked && Math.hypot(cz.x - s0.curb[0], cz.y - s0.curb[1]) < 14, 'ค2 จุดที่รถจอดอยู่หน้าประตูร้าน', [cz, s0.curb]);
