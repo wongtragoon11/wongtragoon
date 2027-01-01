@@ -266,7 +266,7 @@ function createServer(opt) {
       ws.on('pong', () => { c.pong = Date.now(); if (S.link) try { S.link.pong(c); } catch (e) { } });
       ws.on('error', () => { });
       ws.on('close', code => {
-        unhold(c); if (!S.conns.delete(c)) return; S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0; if (S.link) S.link.closed(c, code); if (c.bot) S.crowd.leave(c);
+        unhold(c); if (!S.conns.delete(c)) return; if (S.dice && c.sdL) S.dice.bye(c); S.wIn += socket.bytesRead || 0; S.wOut += socket.bytesWritten || 0; if (S.link) S.link.closed(c, code); if (c.bot) S.crowd.leave(c);
         const k = (S.perIp.get(ip) || 1) - 1; if (k <= 0) S.perIp.delete(ip); else S.perIp.set(ip, k);
         S.dirty.delete(c); S.idle.delete(c); c.lazy = []; c.out.clear();
         try { timed('drop', () => engine.drop(c)); } catch (e) { S.dbErr(e); o.log('drop error', String(e && e.stack || e)); }
