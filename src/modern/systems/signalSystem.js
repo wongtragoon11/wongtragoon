@@ -22,7 +22,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const atX=(q,l,t)=>{for(const g of q.G.XG){const a=g.hz?l:t,b=g.hz?t:l;if(a<g.c0-2||a>g.c1+2||b<g.b0-4||b>g.b1+4)continue;const md=g.md&&b>=g.md[0]&&b<=g.md[1];const on=b>=g.b0&&b<=g.b1&&!md;if(on&&(a<g.c0||a>g.c1))continue;return {g,on,kb:!on,a,b}}return null};
  /* เวลาที่ต้องใช้ข้ามจากฝั่งหนึ่งไปอีกฝั่ง (วินาที เดินอัตโนมัติก้าวละ 0.14 วินาที) */
  const need=g=>(g.b1-g.b0+1)*STEP+1,okGo=(g,ms)=>{const s=CY().sgW(g.sig,ms);return s.w&&s.left>=1};
- const waitS=(g,ms)=>{for(let k=0;k<=100;k++)if(okGo(g,ms+k*1000))return k;return 0};
+ const waitS=(g,ms)=>{for(let k=0;k<=110;k++)if(okGo(g,ms+k*1000))return k;return 0};
  const sec=n=>Math.max(1,Math.round(n))+' วินาที';
  const walkTxt=(g,ms)=>{const s=CY().sgW(g.sig,ms);return s.w?'ไฟเขียว ข้ามได้ เหลือ '+sec(s.left):'ไฟแดง รอ '+sec(waitS(g,ms))};
  /* ข้อความของปุ่มฟังรถ T ที่ทางข้ามมีไฟ ว่าง = ไม่ได้ยืนที่ทางข้ามมีไฟ */
@@ -84,7 +84,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const want=()=>{try{const U=window.__AUDIO;if(U&&U.knWant)U.knWant([BP.r[0],BP.w[0]])}catch(e){}};
  /* ---------- ทดสอบตัวเอง ---------- */
  const selfT=()=>{const o=[],T=(c,w)=>{if(!c)o.push(w)};try{const C=CY(),N=Date.now();
-   for(const x of [{g:0,ph:0},{g:3,ph:1},{g:41,mid:1}]){let w=0,bad9=0,g=0,y=0;const P=x.mid?C.SGM:C.SGB;for(let k=0;k<P;k++){const ms=N+k*1000,a=C.sgB(x,ms),b=C.sgW(x,ms);if(!(a.left>0)||!(b.left>0))bad9++;if(b.w&&a.c!=='r')bad9++;if(b.w)w++;if(a.c==='g')g++;if(a.c==='y')y++;
+   for(const x of [{g:0,ph:0},{g:3,ph:1},{g:41,mid:1},{g:42,mid:1,hw:1}]){let w=0,bad9=0,g=0,y=0;const P=C.sgP(x);for(let k=0;k<P;k++){const ms=N+k*1000,a=C.sgB(x,ms),b=C.sgW(x,ms);if(!(a.left>0)||!(b.left>0))bad9++;if(b.w&&a.c!=='r')bad9++;if(b.w)w++;if(a.c==='g')g++;if(a.c==='y')y++;
       /* คนเริ่มข้ามได้ถึงวินาทีสุดท้าย ต้องข้ามถนน 32 ก้าวพ้นก่อนรถได้ไฟเขียว */if(b.w)for(let j=0;j<=5;j++)if(C.sgB(x,ms+j*1000).c==='g')bad9++}
      T(!bad9,'ไฟรถกับไฟคนข้ามเขียวพร้อมกันหรือเวลาไม่พอข้าม');T(w>=12,'ไฟคนข้ามเขียวสั้นเกินไป');T(g>=30&&y===3,'ไฟรถเขียวสั้นเกินไปหรือไม่มีไฟเหลือง')}
    for(let k=0;k<C.SGB;k++)T(!(C.sgB({g:5,ph:0},N+k*1000).c!=='r'&&C.sgB({g:5,ph:1},N+k*1000).c!=='r'),'สี่แยกเขียวพร้อมกันสองทิศ');T(!MW.txtBad('ไฟแดงข้างหน้า'),'ข้อความเสีย')}catch(e){o.push('ตัวตรวจไฟแดงพัง '+e.message)}return o};
