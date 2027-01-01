@@ -55,7 +55,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const s=no(I)||busyT();if(s){tell(s,1);return false}shut();try{walk=false}catch(e){}U.bz=Date.now();const x0=S.x,y0=S.y;fxi('mwswim',1);net('mwpli');
    setTimeout(()=>{try{U.bz=0;if(S.x!==x0||S.y!==y0||!MW.inMw)return;const J=wAt(b[0],b[1]);if(!J)return;posAllow();S.x=b[0];S.y=b[1];posNote();inNet();begin(J,'ladder')}catch(e){U.bz=0;bad('ลงบันไดสระ',e)}},900);return true}catch(e){U.bz=0;bad('บันไดสระ',e);return false}};
  /* ---------- ตัวเดินของเกมถามก่อนก้าวทุกครั้ง: null = ไม่เกี่ยวกับน้ำ ใช้กฎเดิม  ว่าง = ก้าวได้  ข้อความ = ก้าวไม่ได้ ---------- */
- /* go = ก้าวจริงของผู้เล่น  ถามเฉยๆ (ชาวเมืองหาเส้นทางผ่านช่องที่ผู้เล่นยืน ตัวเดินอัตโนมัติ) ต้องไม่จำอะไรและไม่ขยับจังหวะว่าย (B389-07) */
+ /* go = ก้าวจริงของผู้เล่น  ถามเฉยๆ (ชาวเมืองหาเส้นทางผ่านช่องที่ผู้เล่นยืน ตัวเดินอัตโนมัติ) ต้องไม่จำอะไรและไม่ขยับจังหวะว่าย (B389-06) */
  const gate=(nx,ny,fx0,fy0,go)=>{try{if(fx0!==S.x||fy0!==S.y||Math.abs(nx-fx0)>1||Math.abs(ny-fy0)>1)return null;const fr=wAt(fx0,fy0),to=wAt(nx,ny);if(!fr&&!to)return null;if(MW.aboard())return null;if(go!==1)return !fr?null:to||land(nx,ny)?'':'ชนขอบสระ';
    const au=typeof walk!=='undefined'&&walk===true,now=Date.now();
    if(!fr){if(au)return null;if(U.bz)return WAITM;const s=no(to)||busyT();if(s)return bmp(nx,ny,s);
