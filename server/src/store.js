@@ -113,6 +113,7 @@ class SqlStore {
       }
       const t = performance.now(); this.db.exec('COMMIT'); const ms = performance.now() - t; if (ms > 50 && this.onSlow) this.onSlow(ms); // ลงดิสก์นาน บอกตัวตรวจ (รอบ 271)
     } catch (e) { try { this.db.exec('ROLLBACK'); } catch (x) { } throw e; }
+    if (this.onDisk) this.onDisk(ops); // ลงดิสก์แล้วเท่านั้น บอกผู้จดสำเนาเซฟว่าช่องไหนเปลี่ยน (รอบ 386 copy.js)
   }
   count() { return this.q.count.get().n; }
   backup(file) { this.db.exec("VACUUM INTO '" + String(file).replace(/'/g, "''") + "'"); }
