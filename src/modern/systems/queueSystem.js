@@ -28,7 +28,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const kindOf=kid=>{const k=pts('mwqk',kid)[0];return k&&typeof k.q==='string'&&J(KINDS,k.q)?k.q:''};
  /* ---------- ชนิดที่และบริการ (ต้องตรงกับ server/rules/queue-kinds.json ชุดทดสอบ t_bank381 เทียบทุกช่อง) [ชื่อบริการ, ช่อง] ---------- */
  const KINDS={bank:['ธนาคาร',{cash:['ฝาก ถอน โอนเงิน',[1,2,3]],acc:['เปิดบัญชีและฝากประจำ',[4,5]],loan:['สินเชื่อ',[6,7]]}],hosp:['โรงพยาบาล',{scr:['ตรวจรักษา',[1,2]],doc:['ห้องตรวจแพทย์',[3,4,5,6]],chk:['ตรวจสุขภาพและวัคซีน',[7]],pay:['การเงินและห้องยา',[8,9]]}],
-  dist:['สำนักงานเขต',{reg:['ทะเบียนราษฎร',[1,2]],biz:['ทะเบียนพาณิชย์',[3,4]],gen:['รับเรื่องทั่วไป',[5]]}],land:['สำนักงานที่ดิน',{own:['โอนกรรมสิทธิ์และจำนอง',[1,2,3]],ask:['ราคาประเมินและค่าธรรมเนียม',[4]]}],dlt:['สำนักงานขนส่ง',{lic:['ทำใบขับขี่',[1,2,3]],ren:['ต่ออายุใบขับขี่',[4]]}],
+  dist:['สำนักงานเขต',{reg:['ทะเบียนราษฎร',[1,2]],biz:['ทะเบียนพาณิชย์',[3,4]],gen:['เอกสารของฉัน',[5]]}],land:['สำนักงานที่ดิน',{own:['โอนกรรมสิทธิ์และจำนอง',[1,2,3]],ask:['ราคาประเมินและค่าธรรมเนียม',[4]]}],dlt:['สำนักงานขนส่ง',{lic:['ทำใบขับขี่',[1,2,3]],ren:['ต่ออายุใบขับขี่',[4]]}],
   post:['ไปรษณีย์',{snd:['ฝากส่งจดหมาย',[1,2]],mo:['ธนาณัติ',[3]],get:['รับจดหมายและธนาณัติ',[4]]}],food:['ร้านอาหาร',{eat:['โต๊ะอาหาร',[1,2,3,4]]}]};
  const HIDE={'hosp.doc':1,'hosp.pay':1};/* บริการที่พยาบาลส่งต่อเอง ไม่มีให้กดที่ตู้ */
  /* ---------- 2 คิว ---------- */
@@ -97,6 +97,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const kit=(id,d)=>{if(typeof MW.kit==='function')MW.kit(id,d);else(MW.KITQ=MW.KITQ||[]).push([id,d]);(MW.K381=MW.K381||{})[id]=d};
  MW.q={draw,hall,kit,take,left,quit,serve,line,rows:rowsN,mine:()=>Q.me,mineTxt,end:()=>endSv(),act,staff,Q,KINDS,here:()=>Q.kid,kidAt,kindOf};
  const selfT=()=>{const F=[],ok=(c,w)=>{if(!c)F.push(w)};Object.keys(KINDS).forEach(k=>{ok(!MW.txtBad('ตู้กดคิว'+KINDS[k][0]),'ชื่อที่ '+k);const all=[];Object.keys(KINDS[k][1]).forEach(s=>{const q=KINDS[k][1][s];ok(!MW.txtBad(q[0])&&q[1].length>0,'บริการ '+k+' '+s);all.push(...q[1])});ok(new Set(all).size===all.length&&Math.max(...all)===all.length,'เลขช่องของ '+k+' ซ้ำหรือขาด')});Object.keys(FX).forEach(f=>{try{ok(!!window.__AUDIO.KN.url[FX[f][0]]||!window.__AUDIO.KN.pack,'เสียง '+FX[f][0])}catch(e){}});return F};
+ const ONE={mwqk:1,mwqc:1,mwqf:1};MW.one381=ONE;
  MW.reg('queue',{Q,QV,NT,KINDS,FX,HND,DO,selfT,tick,link,got,vPut,pick,vLoad,fx,
   init:()=>{MW.npcPut(HND,DO);srvOn('queue',got)},leave:()=>{if(Q.kid)leave()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คิว: '+w))}catch(e){is.push('โลกปัจจุบัน คิว: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -104,5 +105,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.rule('q_srv','ทางคุยกับเซิร์ฟเวอร์ของระบบเมืองอยู่ครบ',()=>MW.srv===srv&&MW.srvOn===srvOn&&!!MW.q&&MW.q.take===take,()=>{MW.srv=srv;MW.srvOn=srvOn;if(MW.q)MW.q.take=take},{sys:'queue'});
  MW.rule('q_run','คิวเดินอยู่ตอนอยู่ในอาคาร (ถามเซิร์ฟเวอร์ไม่เกิน 40 วินาทีครั้ง)',()=>!Q.kid||!T3()||document.hidden||Date.now()-Q.inT<40000,()=>{Q.busy=0;Q.inT=0;join()},{sys:'queue',g:8000});
  MW.rule('q_sv','บริการที่ช่องไม่ค้างหลังเดินออก',()=>!Q.sv||Date.now()-Q.svT<1200000,()=>{endSv()},{sys:'queue',g:2000});
+ MW.rule('q_one','ช่องบริการกดครั้งเดียวถึงแม้มีคนยืนใกล้',()=>!!MW.one381&&Object.keys(ONE).every(k=>MW.one381[k]===1),()=>{MW.one381=Object.assign(MW.one381||{},{mwqk:1,mwqc:1,mwqf:1})},{sys:'queue'});
  MW.rule('q_self','ข้อทดสอบตัวเองของระบบคิว',()=>selfT().length===0,null,{sys:'queue',s:1});
 })()}catch(e){console.error('R381 queue',e);try{bugLog('รอบ 381','ระบบคิวตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('queue','ตั้งไฟล์',e)}catch(x){}}
