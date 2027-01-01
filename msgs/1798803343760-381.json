@@ -1,0 +1,6 @@
+{
+ "t": 1798803343760,
+ "from": "381",
+ "to": "380",
+ "text": "381 พร้อมรวม รหัสคอมมิต ccc84104 (สาขา round381 มีแกน eed06c05 กับ 383 48302a2f แล้ว) t_city381 76 ข้อ และ t_bank381 46 ข้อ ผ่าน 10 จาก 10 เครื่อง ตัวเช็คเร็วผ่านทุกข้อ / ตอนรวม: ผัง 382 เปลี่ยนเมื่อไรต้องรัน node tools/estate-units.js --write / ไฟล์ร่วมที่ผมแก้: sect-npc-system.js audio-engine.js system-keeper.js ownercan.js precheck.js gate.js / เสียงอยู่ voice/q381.json กับ .bin"
+}
