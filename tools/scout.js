@@ -57,16 +57,17 @@ const WALK = (id, s, L) => `(()=>{const ZID=${JSON.stringify(id)};${FREE}const L
 // ---------- เมืองหลวง (รอบ 379): อาคาร จุดกด ที่ให้ทำกิจกรรม คนในเมือง และคิว ----------
 const CAPZ = ['mww1', 'mww2', 'mww3', 'mww4', 'mww5', 'mwc1', 'mwc2', 'mwc3', 'mwc4', 'mwc5', 'mwc6', 'mwc7', 'mwc8', 'mwc9', 'mwc10'], CAPN = {};
 const CAPQ = id => `(()=>{const z=${JSON.stringify(id)},MW=window.__MW,C=MW.sys.cpeople,o={kid:0,act:{},dead:[],noact:0,plan:[],np:[],ppl:0,voice:0,q:{},use:0};const K=new Map();for(const w of W)if(w&&w.z===z&&w.kid&&!w.pp){if(!K.has(w.kid))K.set(w.kid,[]);K.get(w.kid).push(w);if(w.npc&&typeof NPC7[w.npc]!=='function')o.dead.push(String(w.n).slice(0,40)+' '+w.npc)}o.kid=K.size;
- const A=C.places(z);A.forEach(p=>{o.act[p.act]=(o.act[p.act]||0)+1});o.noact=K.size-A.length;const U=new Set();for(const w of W)if(w&&w.z===z&&w.npc&&!w.pp&&!w.fk)U.add(w.kid||w.npc+'@'+Math.round(w.x/12)+','+Math.round(w.y/12));o.use=U.size;
- if(!C.dOf(z)||!A.length)return o;const b=Math.floor(MW.sys.time.sNow()/C.SB);for(let k=b;k<b+3;k++)o.plan=o.plan.concat(C.planBad(z,k));const s=C.sim(z,b),P=MW.sys.people;o.ppl=Object.keys(s.P).length;
- for(const i in s.P){const c=P.CIT[C.FIRST+ +i];if(C.has(c[0]))o.voice++;const G=s.P[i];for(const g of G.filter(g=>g.k==='walk'&&g.to&&g.act!=='home').slice(0,4)){const t=(g.t0+g.t1)/2;let a=C.at(z,G,t);for(let n=0;n<40&&a&&a.wait;n++){C.rstep(4000);a=C.at(z,G,t)}if(!a||a.np)o.np.push(P.nameOf(c)+' ไป '+g.act+' '+g.pl)}}
- A.filter(p=>C.QA.has(p.act)).forEach(p=>{let mx=0;for(let k=b;k<b+3;k++)mx=Math.max(mx,(C.sim(z,k).Q[p.id]||[]).length);o.q[p.id]=mx});return o})()`;
+ const A=C.places(z);A.forEach(p=>{o.act[p.act]=(o.act[p.act]||0)+1});o.noact=K.size-A.length;const U=new Set();const NO=new Set(['mwbench']);for(const w of W)if(w&&w.z===z&&w.npc&&!w.pp&&!NO.has(w.npc)){const p=w.kid&&A.find(q=>q.id===w.kid);if(w.kid?!(p&&p.act==='home'):!w.fk)U.add(w.kid||w.npc+'@'+Math.round(w.x/12)+','+Math.round(w.y/12))}/* บ้านไม่นับเป็นที่ทำกิจกรรม */o.use=U.size;
+ if(!C.dOf(z)||!A.length)return o;const b=Math.floor(MW.sys.time.sNow()/C.SB),P=MW.sys.people,TL=new Map();A.forEach(p=>{const t=C.tOf(p.x,p.y);if(p.act!=='home')TL.set(t.join(),t)});o.tile=TL.size;o.thin=0;const seen=new Set();
+ for(const t of TL.values()){for(let k=b;k<b+3;k++)o.plan=o.plan.concat(C.planBad(z,t[0],t[1],k));const s=C.sim(z,t[0],t[1],b);if(Object.keys(s.P).length<5)o.thin++;
+  for(const i in s.P){const c=P.CIT[C.FIRST+ +i];o.ppl++;seen.add(c[0]);if(C.has(c[0]))o.voice++;const G=s.P[i];for(const g of G.filter(g=>g.k==='walk').slice(0,3)){const m=(g.t0+g.t1)/2;let a=C.at(z,G,m);for(let n=0;n<60&&a&&a.wait;n++){C.rstep(4000);a=C.at(z,G,m)}o.leg=(o.leg||0)+1;if(!a||a.np)o.np.push(P.nameOf(c)+' ไป '+g.act+' '+g.pl)}}}
+ o.uniq=seen.size;A.filter(p=>C.QA.has(p.act)).forEach(p=>{let mx=0;for(let k=b;k<b+3;k++){const s=C.simK(z,p.id,k);mx=Math.max(mx,(s&&s.Q[p.id]||[]).length)}o.q[p.id]=mx});return o})()`;
 async function capJob(B, z) {
   const A = B.A, nm = B.name, id = z.id, r = await A.ev(CAPQ(id)); if (!r || r.__err) return hit(nm, id, 'err', 'ตรวจเมืองหลวงพัง ' + (r && r.__err));
   CAPN[id] = r.use; r.dead.slice(0, 10).forEach(x => hit(nm, id, 'cap', 'จุดกดไม่มีคนตอบ ' + x)); if (r.dead.length > 10) hit(nm, id, 'cap', `และอีก ${r.dead.length - 10} จุดที่ไม่มีคนตอบ`);
   if (/^mwc/.test(id)) { if (r.use < 8) hit(nm, id, 'cap', `ที่ให้ทำกิจกรรมมี ${r.use} แห่ง เป้า 8 แห่งขึ้นไป`); if (!Object.keys(r.act).length) hit(nm, id, 'pop', 'ไม่มีอาคารที่คนในเมืองมาใช้ได้ (ช่อง act ในชุดอาคาร)'); else if (!r.ppl) hit(nm, id, 'pop', 'ไม่มีคนในแผนของย่าน'); else if (!r.voice) hit(nm, id, 'pop', 'คนของย่านยังไม่มีชุดเสียงสักคน') }
   r.plan.slice(0, 5).forEach(x => hit(nm, id, 'pop', 'แผนผิด ' + x)); r.np.slice(0, 8).forEach(x => hit(nm, id, 'pop', 'เดินไปไม่ถึง ' + x));
-  hit(nm, id, 'info', `เมืองหลวง อาคาร ${r.kid} หลัง ใช้ทำกิจกรรมได้ ${r.use} แห่ง คนในแผน ${r.ppl} มีเสียง ${r.voice} เดินไม่ถึง ${r.np.length} คิว ${JSON.stringify(r.q)} ที่ ${JSON.stringify(r.act)}`);
+  hit(nm, id, 'info', `เมืองหลวง อาคาร ${r.kid} หลัง ใช้ทำกิจกรรมได้ ${r.use} แห่ง ช่วงตึก ${r.tile} คนในแผน ${r.ppl} คนละคน ${r.uniq} มีเสียง ${r.voice} เดินไม่ถึง ${r.np.length} จาก ${r.leg || 0} คิว ${JSON.stringify(r.q)} ที่ ${JSON.stringify(r.act)}`);
 }
 // ---------- งานของบอทหนึ่งคนในหนึ่งแผนที่ ----------
 async function zoneJob(B, z) {

@@ -6,19 +6,19 @@ const { boot, key, wait, rules, chk, badSay, sleep, J } = require('../r218/lib21
 let ok = 0, ng = 0; const K = (c, w, x) => { if (c) ok++; else { ng++; console.log('FAIL', w, x === undefined ? '' : J(x).slice(0, 900)) } };
 const PP = 'window.__MW.sys.people', CP = 'window.__MW.sys.cpeople';
 // หลังจำลอง 3 หลัง: ธนาคาร (คิว) ร้านทอง (เคาน์เตอร์) ตึกสำนักงาน (อยู่เฉยๆ) จุดกดเป็นจุดจริงในรายการจุดของเกม
-const PLACE = `(()=>{const P=${PP},C=${CP},f=(x,y)=>{const q=zoneAt(x,y);return q&&q.id==='mw1'&&!solidAt(x,y)&&!window.__MW.blk(x,y,x,y+1)},ok=(x,y)=>{for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)if(!f(x+i,y+j))return false;return !W.some(w=>w.npc&&Math.hypot(w.x-x,w.y-y)<8)},L=[];for(let y=40030;y<40570&&L.length<3;y+=6)for(let x=12030;x<12570&&L.length<3;x+=6)if(ok(x,y)&&!L.some(q=>Math.hypot(q[0]-x,q[1]-y)<22)&&(!L.length||Math.hypot(L[0][0]-x,L[0][1]-y)<90))L.push([x,y]);
+const PLACE = `(()=>{const P=${PP},C=${CP},f=(x,y)=>{const q=zoneAt(x,y);return q&&q.id==='mw1'&&!solidAt(x,y)&&!window.__MW.blk(x,y,x,y+1)},ok=(x,y)=>{for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++)if(!f(x+i,y+j))return false;return !W.some(w=>w.npc&&Math.hypot(w.x-x,w.y-y)<8)},L=[];for(let y=40030;y<40570&&L.length<3;y+=6)for(let x=12030;x<12570&&L.length<3;x+=6)if(ok(x,y)&&!L.some(q=>Math.hypot(q[0]-x,q[1]-y)<22)&&(!L.length||C.tOf(L[0][0],L[0][1]).join()===C.tOf(x,y).join()))L.push([x,y]);else if(L.length===1&&y>L[0][1]+90){L.length=0}/* สามหลังอยู่ช่วงตึกเดียวกัน */
   if(L.length<3)return L;Object.entries({t_bank:{n:'ธนาคารทดสอบ',act:'bank',role:'teller',win:2},t_gold:{n:'ร้านทองทดสอบ',act:'gold',role:'gold'},t_tower:{n:'ตึกทดสอบ',act:'tower'}}).forEach(e=>window.__MW.kits.set(e[0],e[1]));['t_bank','t_gold','t_tower'].forEach((k,i)=>W.push({z:'mw1',n:'เคาน์เตอร์ทดสอบ '+(i+1),x:L[i][0],y:L[i][1],mw:1,npc:'mwpark',kid:'kt'+i,kit:k}));C.alias.mw1='mwc2';return L})()`;
 (async () => {
   const { H, X } = await boot(process.argv[2], [['เจ้าเมืองสามเจ็ดเก้า', 'r379c@test.x'], ['ผู้มาเยือนสามเจ็ดเก้า', 'r379d@test.x']]), [A, B] = X;
-  K((await A.ev(`${CP}.selfT()`)).length === 0, 'ก1 ตารางคนเมืองหลวงครบ 50 คน คนหนึ่งอยู่ย่านเดียว ไม่ปนเมืองเก่า', await A.ev(`${CP}.selfT()`));
+  K((await A.ev(`${CP}.selfT()`)).length === 0, 'ก1 ตารางคนเมืองหลวงครบ 50 คน ช่วงตึกติดกันไม่มีคนซ้ำ ไม่ปนเมืองเก่า', await A.ev(`${CP}.selfT()`));
   K((await A.ev(`(${CP}.places('mw1').length+Object.values(${PP}.E).filter(e=>e.ext).length)`)) === 0, 'ก2 ไม่มีชุดอาคาร ไม่มีคนเมืองหลวงโผล่ในเมืองเก่า');
   for (const P of X) await P.ev(`(${PP}.PS.pause=1,${PP}.clr(),1)`);
   const L = await A.ev(PLACE), L2 = await B.ev(PLACE); K(L.length === 3 && J(L) === J(L2), 'ก3 วางหลังจำลองได้ที่เดียวกันทั้งสองเครื่อง', [L, L2]);
   await sleep(5000); // รายการอาคารจำไว้ 4 วินาที
   // ข แผน
-  const pl = await A.ev(`(()=>{const C=${CP},b=Math.floor(window.__MW.sys.time.sNow()/C.SB),o=[];let bad=[],q=0,w=0,n=0;for(let k=b-20;k<=b+20;k++){bad=bad.concat(C.planBad('mw1',k));const s=C.sim('mw1',k);n+=Object.keys(s.P).length;Object.values(s.Q).forEach(L=>{q+=L.length;L.forEach(e=>{if(e.tCall-e.tIn>20000)w++})})}return {bad:bad.slice(0,4),q,w,n}})()`);
-  K(!pl.bad.length && pl.q > 300 && pl.w > 30 && pl.n > 120, 'ข1 แผน 41 ช่วง ไม่มีช่องซ้อน ไม่มีเวลาย้อน มีคนใช้คิวและมีคนต้องรอจริง', pl);
-  const same = await Promise.all(X.map(P => P.ev(`(()=>{const C=${CP},b=Math.floor(1798800000000/C.SB);return JSON.stringify(C.sim('mw1',b)).length+'|'+JSON.stringify(C.sim('mw1',b).Q).slice(0,400)})()`))); K(same[0] === same[1], 'ข2 สองเครื่องคิดแผนได้เหมือนกันทุกตัวอักษร', same);
+  const pl = await A.ev(`(()=>{const C=${CP},b=Math.floor(window.__MW.sys.time.sNow()/C.SB),o=[];let bad=[],q=0,w=0,n=0;const T=C.tOf(C.places('mw1')[0].x,C.places('mw1')[0].y);for(let k=b-40;k<=b+40;k++){bad=bad.concat(C.planBad('mw1',T[0],T[1],k));const s=C.sim('mw1',T[0],T[1],k);n+=Object.keys(s.P).length;Object.values(s.Q).forEach(L=>{q+=L.length;L.forEach(e=>{if(e.tCall-e.tIn>20000)w++})})}return {bad:bad.slice(0,4),q,w,n}})()`);
+  K(!pl.bad.length && pl.q > 150 && pl.w > 8 && pl.n > 250, 'ข1 แผน 81 ช่วง ไม่มีช่องซ้อน ไม่มีเวลาย้อน มีคนใช้คิวและมีคนต้องรอจริง', pl);
+  const same = await Promise.all(X.map(P => P.ev(`(()=>{const C=${CP},b=Math.floor(1798800000000/C.SB),T=C.tOf(C.places('mw1')[0].x,C.places('mw1')[0].y),s=JSON.stringify(C.sim('mw1',T[0],T[1],b));let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return s.length+'|'+h})()`))); K(same[0] === same[1], 'ข2 สองเครื่องคิดแผนได้เหมือนกันทุกตัวอักษร', same);
   // ค คนเดินมาจริง
   for (const [i, P] of X.entries()) await P.ev(`(walk=false,posAllow(),S.x=${L[0][0] + 3 + i},S.y=${L[0][1] + 3},posNote(),mode='play',mn=null,1)`);
   const voiced = await A.ev(`Object.keys(${PP}.VX.idx.people).filter(p=>/^c\\d\\d$/.test(p)&&+p.slice(1)>48)`); K(voiced.length >= 3, 'ค0 มีคนเมืองหลวงที่มีชุดเสียงแล้ว', voiced.length);
