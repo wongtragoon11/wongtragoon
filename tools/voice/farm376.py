@@ -25,6 +25,13 @@ def bins(n):
     for p in sorted(C['people'], key=lambda p: (-len(p['lines']), p['id'])):
         b = min(B, key=lambda b: b[0]); b[0] += len(p['lines']); b[1].append(p['id'])
     return [b[1] for b in B]
+def todo(n):
+    """รอบ 379: แบ่งเฉพาะคนที่ยังไม่มีชุดเสียงในสารบัญ voice/index.json เป็น n กอง"""
+    f = HERE + '/../../voice/index.json'; have = json.load(open(f, encoding='utf-8'))['people'] if os.path.exists(f) else {}
+    B = [[0, []] for _ in range(n)]
+    for p in sorted([p for p in C['people'] if p['id'] not in have], key=lambda p: (-len(p['lines']), p['id'])):
+        b = min(B, key=lambda b: b[0]); b[0] += len(p['lines']); b[1].append(p['id'])
+    return [b[1] for b in B]
 # ---------- ตัวสร้าง ----------
 def gen(src, dst):
     import torch, types, ctypes, numpy as np, vb, pack
@@ -170,6 +177,7 @@ if __name__ == '__main__':
     elif k == 'run':
         a = sys.argv[2]
         if a.startswith('bin:'): i, n = a[4:].split('/'); ids = bins(int(n))[int(i)]
+        elif a.startswith('todo:'): i, n = a[5:].split('/'); ids = todo(int(n))[int(i)]
         else: ids = a.split(',')
         for pid in ids: person(pid)
         print('ALLDONE', flush=True)

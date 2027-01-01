@@ -13,7 +13,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่พบแกน�
  const intent=m=>{for(const a of INT)if(a[1].test(m))return a[0];return ''};
  /* ป้ายเสียงของเจตนานั้นตามสภาพจริงของคน e คืน [] เมื่อไม่มีคำตอบจริง */
  const tagsFor=(k,e,pid,key)=>{const P=PP(),wx=P.wxS(),tr=P.trS(),rt=P.tags(pid,'rec.');let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;
-  return k==='name'?['pl.name']:k==='job'?['job.is']:k==='like'?['job.like','job.t']:k==='buy'?(e.buy&&e.bought&&e.buy.g.length?['a.buy.'+e.buy.g[h%e.buy.g.length]]:['st.'+(e.act||'walk')]):k==='do'?['st.'+(e.act||'walk')]:k==='wx'?(wx?['wx.'+wx]:[]):k==='tr'?(tr?['tr.'+tr]:[]):
+  return k==='name'?['pl.name']:k==='job'?['job.is']:k==='like'?['job.like','job.t']:k==='buy'?(e.buy&&e.bought&&e.buy.g.length?['a.buy.'+e.buy.g[h%e.buy.g.length]]:[e.tag||'st.'+(e.act||'walk')]):k==='do'?[e.tag||'st.'+(e.act||'walk')]:k==='wx'?(wx?['wx.'+wx]:[]):k==='tr'?(tr?['tr.'+tr]:[]):
    k==='fd'?[e.c%2?'fd.y':'fd.n']:k==='rec'?(rt.length?[rt[h%rt.length]]:[]):k==='ty'?['pl.hi2']:k==='by'?['by']:k==='gr'?['gr.'+P.band()]:[]};
  /* ตำแหน่งของคนพิมพ์: ตัวเราเอง หรือผู้เล่นชื่อนั้นที่ออนไลน์อยู่ใกล้ที่สุด ไม่พบคืน null */
  const live=()=>{try{const v=HOOK.vc&&HOOK.vc(),L=v&&typeof v.liveList==='function'?v.liveList():[];return (L||[]).filter(q=>q&&Number.isFinite(q.x)&&Number.isFinite(q.y))}catch(e){return []}};

@@ -191,3 +191,6 @@ try{(()=>{
 
 // รอบ 379: พิมพ์ถามชาวเมืองแล้วเขาตอบเป็นเสียง (เรียกชาวเมืองตอนใช้งานเท่านั้น โหลดก่อนได้)
 //#include [game 002742] src/modern/systems/peopleAskSystem.js
+
+// รอบ 379: คนในเมืองหลวง (เรียกชาวเมืองตอนใช้งานเท่านั้น โหลดก่อนได้)
+//#include [game 002741] src/modern/systems/capitalPeopleSystem.js

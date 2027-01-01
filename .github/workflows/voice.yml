@@ -44,7 +44,7 @@ jobs:
       - name: สร้างเสียงและฟังทุกประโยค
         run: |
           grep -q avx512_bf16 /proc/cpuinfo || export VOX_FP32=1
-          python tools/voice/farm376.py run "bin:${{ matrix.i }}/$NBIN" 2>&1 | grep -v -i warn
+          python tools/voice/farm376.py run "todo:${{ matrix.i }}/$NBIN" 2>&1 | grep -v -i warn
       - name: ส่งผลขึ้นสาขาผลงาน
         if: always()
         run: |
@@ -52,4 +52,4 @@ jobs:
           ls | head -40
           git init -q && git checkout -q -b out && git add -A
           git -c user.name=voice-farm -c user.email=voice-farm@users.noreply.github.com commit -qm "เสียงพูดกองที่ ${{ matrix.i }}" || exit 0
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "out:refs/heads/voiceout/376/b${{ matrix.i }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "out:refs/heads/voiceout/${{ github.sha }}/b${{ matrix.i }}"
