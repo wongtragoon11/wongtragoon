@@ -28,12 +28,4 @@ jobs:
           TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
           BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: bash server/deploy/door-ssh.sh key
-      - id: k
-        run: time bash server/deploy/copy-offsite.sh books
-      - uses: actions/upload-artifact@v4
-        with: { name: '${{ steps.k.outputs.name }}', path: 'out/*.v2.enc', retention-days: 14, if-no-files-found: error }
-      - id: n
-        run: rm -rf out && time bash server/deploy/copy-offsite.sh near
-      - uses: actions/upload-artifact@v4
-        with: { name: '${{ steps.n.outputs.name }}', path: 'out/*.v2.enc', retention-days: 3, if-no-files-found: error }
       - run: bash server/deploy/copy-offsite.sh drill
