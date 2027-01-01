@@ -2,7 +2,7 @@
    1 บันไดหักกลับแบบบ้านจริง 14 ขั้น ชานพักอยู่ตรงกลางหลังขั้นที่ 7 เดินชนเข้าหาผนังของจุดบันได (ทิศเดียวกันทั้งชั้นล่างและชั้นบน คิดจากผังเอง ไม่ต้องบอกในชุดอาคาร) คือก้าวขึ้นหรือลง
    2 ถึงชานพักตัวหันกลับเอง เดินหน้าต่อคือขึ้นหรือลงต่อ จะเปลี่ยนใจให้ก้าวข้างไปอีกฝั่งของชานพัก ถอยหลังได้ทุกขั้น หยุดกลางบันไดได้
    3 ตำแหน่งจริงของตัวอยู่ที่จุดบันไดชั้นล่างตอนอยู่ครึ่งล่าง และจุดบันไดชั้นบนตอนอยู่ครึ่งบน ไม่มีช่องกลางอากาศ เซิร์ฟเวอร์จึงเห็นแต่ช่องที่ยืนได้จริง ไม่จำลงเซฟ
-   4 คนรอบตัวได้ยินทุกขั้นด้วยรหัส mwst1 (ขึ้น) และ mwst2 (ลง) ===== */
+   4 คนรอบตัวได้ยินทุกขั้นด้วยรหัส hmst1 (ขึ้น) และ hmst2 (ลง) ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const DS=MW.sys.dist;if(!DS||!DS.walkAt)throw new Error('ไม่มีระบบแผนที่');
  const D={err:0,step:0,done:0},U={k:'',n:0,ln:0,o:null,t:0,bt:0,at:''},NS=14,MID=7,V4=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -15,7 +15,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const on=()=>{if(!U.k||!U.o)return null;const p=U.n>MID||U.n===MID&&U.ps?U.o.hi:U.o.lo;if(!MW.inMw||S.x!==p.x||S.y!==p.y){U.k='';U.o=null;U.n=0;return null}return U.o};
  /* ---------- เสียง: ก้าวบนไม้ชุดเดียวกับพื้นไม้ในอาคาร ขึ้นช้าและหนักกว่าลง ---------- */
  const WOOD=()=>{try{const U9=window.__AUDIO;return U9&&U9.FT&&U9.FT.m5wod||[]}catch(e){return []}};
- const foot=up=>{try{const L=WOOD(),A=AUS();if(A&&L.length)A.play(L[(D.step*3+(D.step>>2))%L.length],{g:up?.62:.55,bus:'sfx',att:.004,rel:.06,r:up?.96:1.03})}catch(e){}if(D.step%2===1)net(up?'mwst1':'mwst2')};/* รหัสหนึ่งครั้งคือสองก้าว ส่งก้าวเว้นก้าว ช่องส่งการกระทำรับได้ไม่ทันทุกก้าว */
+ const foot=up=>{try{const L=WOOD(),A=AUS();if(A&&L.length)A.play(L[(D.step*3+(D.step>>2))%L.length],{g:up?.62:.55,bus:'sfx',att:.004,rel:.06,r:up?.96:1.03})}catch(e){}if(D.step%2===1)net(up?'hmst1':'hmst2')};/* รหัสหนึ่งครั้งคือสองก้าว ส่งก้าวเว้นก้าว ช่องส่งการกระทำรับได้ไม่ทันทุกก้าว */
  const mv=p=>{try{walk=false;goal=null}catch(e){}if(S.x===p.x&&S.y===p.y)return;posAllow();S.x=p.x;S.y=p.y;posNote();try{if(typeof HOOK.stepNet==='function')HOOK.stepNet()}catch(e){}};
  const face=v=>{const i=DX.findIndex((a,j)=>a===v[0]&&DY[j]===v[1]);if(i>=0)S.f=i};
  const nm=(o,u)=>'ชั้น '+(u?o.lo.to:o.hi.to);
@@ -40,7 +40,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dirT=o=>{const i=DX.findIndex((a,j)=>a===o.v[0]&&DY[j]===o.v[1]),r=(i-S.f+8)&7;return ['ข้างหน้า','ขวาหน้า','ทางขวา','ขวาหลัง','ข้างหลัง','ซ้ายหลัง','ทางซ้าย','ซ้ายหน้า'][r]};
  const say=w=>{const o=pair(w);if(!o){bad('บันได',new Error('ไม่มีคู่ '+w.kid));return tell('บันไดนี้ใช้ไม่ได้')}if(S.x!==w.x||S.y!==w.y)return tell('เดินไปที่บันไดก่อน แล้วเดินขึ้นหรือลงทีละขั้น',1);tell('บันได'+(w===o.lo?'ขึ้น':'ลง')+nm(o,w===o.lo?1:0)+' อยู่'+dirT(o)+' เดินไปทางนั้น',1)};
  const walkS=()=>{try{if(!MW.inMw||U.k)return;const c=S.x+','+S.y;if(U.at===c)return;U.at=c;const w=wAt(S.x,S.y);if(w){const U9=window.__AUDIO;if(U9&&U9.knWant)U9.knWant(WOOD(),1);if(!(typeof walk!=='undefined'&&walk))say(w)}}catch(e){bad('บอกบันได',e)}};
- const CODES=['mwst1','mwst2'];
+ const CODES=['hmst1','hmst2'];
  const put=()=>{let f=0;const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(walkS)){A9.push(walkS);f++}return f},ok=()=>Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(walkS);
  const ALLT=()=>['ราวบันได','ชานพัก หันกลับแล้ว เดินหน้าขึ้นต่อ','ผนังชานพัก','ขึ้นบันได 14 ขั้น','เดินไปที่บันไดก่อน แล้วเดินขึ้นหรือลงทีละขั้น'];
  /* ข้อทดสอบตัวเอง: บันไดทุกคู่ในเมืองที่ตื่นอยู่มีทิศเข้าเดียวกันทั้งสองชั้น และรหัสให้คนรอบตัวครบ */

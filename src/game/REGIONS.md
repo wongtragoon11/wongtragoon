@@ -278,7 +278,7 @@
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 55K | ดึงไฟล์ src/modern/systems/careerSystem.js |
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 93K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
-| 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/homeSystem.js |
+| 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 82K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
@@ -289,7 +289,7 @@
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
-| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
+| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
 | 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/signalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
@@ -358,7 +358,7 @@
 | 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/tvSystem.js |
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
 | 003314 | src/modern/systems/bathSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/bathSystem.js |
-| 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 21K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
+| 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
