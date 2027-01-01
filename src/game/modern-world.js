@@ -188,3 +188,9 @@ try{(()=>{
 
 // รอบ 376: ชาวเมืองที่ใช้ชีวิตจริงและเสียงพูดทยอยโหลด ต้องโหลดหลังจราจร ร้าน ชาวเมืองเดิม ผังเมือง และอากาศ
 //#include [game 002743] src/modern/systems/peopleSystem.js
+
+// รอบ 381: คิวกลาง ธนาคาร โรงพยาบาล และสำนักงานของเมืองหลวง ต้องโหลดหลังชาวเมือง ร่างกาย อากาศ และเศรษฐกิจ คิวต้องมาก่อนอีกสามไฟล์
+//#include [game 002751] src/modern/systems/queueSystem.js
+//#include [game 002752] src/modern/systems/bankSystem.js
+//#include [game 002753] src/modern/systems/hospitalSystem.js
+//#include [game 002754] src/modern/systems/officeSystem.js
