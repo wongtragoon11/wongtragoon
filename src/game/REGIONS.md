@@ -60,7 +60,7 @@
 | 000480 | game-data.js | 88 | 434 | ND,NP Z.forEach() |
 | 000490 | game-core.js | 153 | 4K | รอบ 206: โลกปัจจุบันใช้ตัวหาเส้นทางบนกริดของเขต / awT,awHist setInterval() CHK.push() |
 | 000500 | security-guard.js | 141 | 4K | รอบ 143: ล็อกแล้วปลดเองเร็ว ไม่ต้องพูด (เดิมพูดทั้งตอนล็อกและตอนปลด ติดๆ ดับๆ น่ารำค… / saveLockSaid LKF window.__LKF143= window.__LOCKOFF= setI |
-| 000510 | ui-manager.js | 232 | 31K | MOBILE MENU UI / isMob MAIN mobSel,mobSig,mobGrp,mobFocus,mobCtxSig,mobCt |
+| 000510 | ui-manager.js | 232 | 30K | MOBILE MENU UI / isMob MAIN mobSel,mobSig,mobGrp,mobFocus,mobCtxSig,mobCt |
 | 000520 | game-core.js | 172 | 2K | รอบ 179 (24 พ.ย. 2569 ผู้บงการแจ้ง เปลี่ยนชื่อแล้วชื่อหาย): เลือกชื่อตัวละครตอนเข้าเ… / NAMEOK179 pickName179 CHK.push() (window.__R5FXH=window( |
 | 000530 | security-guard.js | 156 | 796 | PATCH 2 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) / GM_ALLOW S.acct= S.email= S.pname= GM_EMAILS |
 | 000540 | game-core.js | 189 | 22 | PEND,PASS |
@@ -340,14 +340,13 @@
 | 003210 | maker-yield.js | 6 | 8K | รอบ 373 ที่นั่งสมาธิและจุดเก็บสมุนไพรที่สร้างเพิ่ม / window.__MY373 |
 | 003220 | maker-road.js | 6 | 17K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
 | 003226 | maker-kit.js | 6 | 8K | รอบ 380 ชุดอาคารของเมืองหลวง วางและคัดลอกเองได้ด้วยปุ่ม F6 / window.__MKK380 |
-| 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
+| 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 44K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
 | 003235 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
-| 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/queueSystem.js |
-| 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
-| 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
-| 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
-| 003275 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
-| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
+| 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 319 | ดึงไฟล์ src/modern/systems/queueSystem.js |
+| 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 318 | ดึงไฟล์ src/modern/systems/bankSystem.js |
+| 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 334 | ดึงไฟล์ src/modern/systems/officeSystem.js |
+| 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 325 | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
+| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 332 | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 
