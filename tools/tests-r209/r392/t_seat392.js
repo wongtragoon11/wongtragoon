@@ -5,7 +5,7 @@
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib'), { STUB, gameKey } = require('../r268/ytstub268');
 const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false; try { v = await f(); } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return false; await sleep(80); } };
-const M = 'window.__MW', Q9 = M + '.sys.seat', TV = M + '.sys.tv', CP = M + '.sys.cplace', L9 = M + '.sys.life.L', ST = M + '.sys.state.ST', BAD = /undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|บัตร/, UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
+const M = 'window.__MW', Q9 = M + '.sys.seat', TV = M + '.sys.tv', CP = M + '.sys.cplace', L9 = M + '.sys.life.L', ST = M + '.sys.state.ST', BAD = /แล้วแล้ว|undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|บัตร/, UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
 const FILMS = { 'หนังไทยเต็มเรื่อง': [['MOVIETHAI01', 'MovieTest1', 5400], ['MOVIETHAI02', 'MovieTest2', 4800]], 'เพลงไทยฮิต': [['SONGTHAI001', 'SongTest หนึ่ง', 240], ['SONGTHAI002', 'SongTest สอง', 9]] }, ALLV = [].concat(...Object.values(FILMS));
 (async () => {
   const file = process.argv[2]; if (!file) { console.error('ใช้: node t_seat392.js ไฟล์เกม'); process.exit(2); }
