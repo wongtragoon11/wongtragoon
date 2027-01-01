@@ -67,7 +67,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
      if(x.s)return set({[x.s]:C[x.s]?0:1});if(x.c)return ask(x.n+' ตอนนี้ '+C[x.c]+' พิมพ์ค่าใหม่',s=>{const v=Number(String(s||'').replace(/,/g,'').trim());if(String(s||'').trim()===''||!Number.isFinite(v))return tell('ต้องเป็นตัวเลข',1);set({[x.c]:v}).catch(e=>bad('ตั้งค่า',e))});
      if(x.a==='frz')return ask('พิมพ์เลขบัญชี 10 หลัก',s=>{const no=String(s||'').replace(/\D/g,'');menu('บัญชี '+sp(no),[{t:'อายัด',v:1},{t:'ปลดอายัด',v:0}],{mw:'q381s',ent:async y=>{if(!y)return;const q=await srv('frz',{no,v:y.v});tell(q.ok===1?(q.v?'อายัดบัญชีของ ':'ปลดอายัดบัญชีของ ')+q.n+' แล้ว':why(q),1);boss()}})})}})};
  const cat=()=>{try{const C=HOOK.setCat;if(!C)return;if(B.own&&!C.has('bk381'))C('bk381','ธนาคารและบริการเมือง',()=>{boss().catch(e=>bad('หมวดตั้งค่า',e))},7);else if(!B.own&&C.has('bk381')){const i=C.list.findIndex(c=>c.id==='bk381');if(i>=0)C.list.splice(i,1)}}catch(e){bad('หมวดตั้งค่า',e)}};
- const HND={mwqf:w=>{once(()=>atm(w))},mwqib:info},DO={mwqf:'ใช้ตู้ฝากถอนสแกนนิ้ว',mwqib:'ถามประชาสัมพันธ์'};let cT=0;
+ const HND={mwqf:w=>{MW.q.end();once(()=>atm(w))},mwqib:info},DO={mwqf:'ใช้ตู้ฝากถอนสแกนนิ้ว',mwqib:'ถามประชาสัมพันธ์'};let cT=0;
  const tick=now=>{if(now-cT<2000)return;cT=now;cat();if(MW.inMw&&B.N.length&&mode==='play'){const t=B.N.shift();tell(t)}if(!B.me&&now-B.up>30000&&MW.srv){B.up=now;pull()}};
  const serve=()=>{MW.q.serve('bank','cash',(w,e)=>{teller(w,e).catch(x=>{bad('ช่องฝากถอน',x);e()})});MW.q.serve('bank','acc',(w,e)=>{acc(w,e).catch(x=>{bad('ช่องเปิดบัญชี',x);e()})});MW.q.serve('bank','loan',(w,e)=>{loan(w,e).catch(x=>{bad('ช่องสินเชื่อ',x);e()})})};
  MW.bank={B,pull,why,fm,amt,M,sure,payBill,once,pals,note,cash,shut,when,on:f=>{(B.X=B.X||[]).push(f)},MO};

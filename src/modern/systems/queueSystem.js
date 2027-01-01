@@ -21,10 +21,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const OFF={off:'ใช้ได้ตอนออนไลน์เท่านั้น',old:'ระบบยังไม่พร้อม ลองใหม่ภายหลัง',none:'ระบบนี้ปิดอยู่',slow:'กดถี่เกินไป รอสักครู่',err:'ทำรายการไม่สำเร็จ ลองใหม่',ban:'บัญชีนี้ถูกระงับ',bad:'ข้อมูลไม่ถูกต้อง',shut:'ปิดให้บริการอยู่'};
  const why=w=>J(OFF,w)?OFF[w]:'ทำรายการไม่สำเร็จ ลองใหม่';MW.srvWhy=why;
  /* ---------- อาคารที่ยืนอยู่: จากทะเบียนหลังของแกนเมือง (MW.sys.capital) กรอบคิดจากผังของชุดอาคารหลังหมุน ไม่มีแกนใช้กรอบของจุดในหลังนั้น ---------- */
- const BB={},boxOf=kid=>{const c=BB[kid];if(c&&Date.now()-c.t<15000)return c.b;let b=null;try{for(const w of W)if(w&&w.kid===kid){if(!b)b=[w.x,w.y,w.x,w.y];b[0]=Math.min(b[0],w.x);b[1]=Math.min(b[1],w.y);b[2]=Math.max(b[2],w.x);b[3]=Math.max(b[3],w.y)}if(b)b=[b[0]-3,b[1]-3,b[2]+3,b[3]+3]}catch(e){}BB[kid]={t:Date.now(),b};return b};
  const pts=(npc,kid)=>{try{return W.filter(w=>w&&w.npc===npc&&(!kid||w.kid===kid))}catch(e){return []}};
- const kidAt=(x,y)=>{try{const z=zoneAt(x,y);if(!z||!z.mw)return null;const C=MW.sys.capital;if(C&&typeof C.houses==='function'){const H=C.houses(z.id)||[];for(const h of H){const k=(MW.kits||{})[h.k];if(!k||!k.M)continue;const a=k.M[0].length,d=k.M.length,o=h.r===1||h.r===3,w=o?d:a,t=o?a:d;const hx=h.x<1000?h.x+z.x0:h.x,hy=h.y<1000?h.y+z.y0:h.y;if(x>=hx&&x<hx+w&&y>=hy&&y<hy+t)return h}}
-   let best=null,bd=60;for(const w of W)if(w&&w.npc==='mwqk'&&w.z===z.id){const d=Math.max(Math.abs(w.x-x),Math.abs(w.y-y));if(d<bd){const b=boxOf(w.kid);if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){bd=d;best={kid:w.kid}}}}return best}catch(e){bad('หาอาคารที่ยืนอยู่',e);return null}};
+ const kidAt=(x,y)=>{try{const C=MW.sys.capital;return C&&typeof C.kitAt==='function'?C.kitAt(x,y):null}catch(e){bad('หาอาคาร',e);return null}};
  const kindOf=kid=>{const k=pts('mwqk',kid)[0];return k&&typeof k.q==='string'&&J(KINDS,k.q)?k.q:''};
  /* ---------- ชนิดที่และบริการ (ต้องตรงกับ server/rules/queue-kinds.json ชุดทดสอบ t_bank381 เทียบทุกช่อง) [ชื่อบริการ, ช่อง] ---------- */
  const KINDS={bank:['ธนาคาร',{cash:['ฝาก ถอน โอนเงิน',[1,2,3]],acc:['เปิดบัญชีและฝากประจำ',[4,5]],loan:['สินเชื่อ',[6,7]]}],hosp:['โรงพยาบาล',{scr:['ตรวจรักษา',[1,2]],doc:['ห้องตรวจแพทย์',[3,4,5,6]],chk:['ตรวจสุขภาพและวัคซีน',[7]],pay:['การเงินและห้องยา',[8,9]]}],
@@ -32,13 +30,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   post:['ไปรษณีย์',{snd:['ฝากส่งจดหมาย',[1,2]],mo:['ธนาณัติ',[3]],get:['รับจดหมายและธนาณัติ',[4]]}],food:['ร้านอาหาร',{eat:['โต๊ะอาหาร',[1,2,3,4]]}]};
  const HIDE={'hosp.doc':1,'hosp.pay':1};/* บริการที่พยาบาลส่งต่อเอง ไม่มีให้กดที่ตู้ */
  /* ---------- 2 คิว ---------- */
- const Q={kid:'',kind:'',me:null,T:[],W:[],inT:0,busy:0,cb:null,sv:null,svT:0,lp:-1,said:0,join:0,ev:0,take:0,call:0,skip:0,t:Date.now()},SVC={};
+ const Q={sq:0,kid:'',kind:'',me:null,T:[],W:[],inT:0,busy:0,cb:null,sv:null,svT:0,lp:-1,said:0,join:0,ev:0,take:0,call:0,skip:0,t:Date.now()},SVC={};
  const nm=o=>{if(o&&o.n)return String(o.n);try{const C9=MW.sys.cpeople,t=C9&&typeof C9.who==='function'?C9.who(Q.kid,o.h):null;if(t&&typeof t.n==='string'&&t.n)return t.n;/* คนของเมืองหลวง (รอบ 379) */const C=PP().CIT;return PP().nameOf(C[o.h%C.length])}catch(e){return 'ลูกค้า'}};
  const upd=r=>{if(!r||r.ok!==1)return;if(Array.isArray(r.T))Q.T=r.T;if(Array.isArray(r.W))Q.W=r.W;if('me'in r)Q.me=r.me&&typeof r.me==='object'?r.me:null};
- const join=async()=>{const kid=Q.kid,kind=Q.kind;if(!kid||Q.busy)return;Q.busy=1;Q.inT=Date.now();try{const o=Q.me&&Q.me.k===kid?{sv:Q.me.sv,n:Math.max(0,+Q.me.n||0)}:null,r=await srv('queue',Object.assign({a:'in',k:kid,q:kind},o?{re:o}:null));if(Q.kid===kid){const had=!!o;upd(r);Q.join=r.ok===1?1:0;if(had&&r.ok===1&&!Q.me){Q.me=null;Q.cb=null}QV.pre()}}finally{Q.busy=0}};
+ const join=async()=>{const kid=Q.kid,kind=Q.kind;if(!kid||Q.busy)return;Q.busy=1;Q.inT=Date.now();const q0=Q.sq;try{const o=Q.me&&Q.me.k===kid?{sv:Q.me.sv,n:Math.max(0,+Q.me.n||0)}:null,r=await srv('queue',Object.assign({a:'in',k:kid,q:kind},o?{re:o}:null));if(Q.kid===kid){const had=!!o,me0=Q.me;upd(r);if(q0!==Q.sq)Q.me=me0;/* B381-06 คำตอบเก่ามาหลังจากกดคิว ทิ้งคิว หรือเสร็จที่ช่องแล้ว ห้ามเอาใบเก่ากลับมา */Q.join=r.ok===1?1:0;if(had&&r.ok===1&&q0===Q.sq&&!Q.me){Q.me=null;Q.cb=null}QV.pre()}}finally{Q.busy=0}};
  const leave=()=>{const kid=Q.kid;if(!kid)return;if(Q.sv)endSv(1);srv('queue',{a:'out',k:kid});Q.kid='';Q.kind='';Q.T=[];Q.W=[];Q.join=0;Q.inT=0};
- const take=async(kid,sv,cb)=>{kid=kid||Q.kid;const kind=kindOf(kid)||Q.kind;if(!kid||!kind||!J(KINDS[kind][1],sv))return{w:'bad'};const r=await srv('queue',{a:'take',k:kid,q:kind,sv});if(r.ok===1){Q.me=r.me;Q.cb=typeof cb==='function'?cb:null;Q.take++;Q.lp=r.me?r.me.n:-1;Q.said=Date.now();QV.num(r.me&&r.me.no)}else if(r.w==='have')Q.me=r.me;return r};
- const quit=async()=>{const r=await srv('queue',{a:'quit'});if(r.ok===1){Q.me=null;Q.cb=null;Q.lp=-1}return r};
+ const take=async(kid,sv,cb)=>{kid=kid||Q.kid;const kind=kindOf(kid)||Q.kind;if(!kid||!kind||!J(KINDS[kind][1],sv))return{w:'bad'};Q.sq++;const r=await srv('queue',{a:'take',k:kid,q:kind,sv});Q.sq++;if(r.ok===1){Q.me=r.me;Q.cb=typeof cb==='function'?cb:null;Q.take++;Q.lp=r.me?r.me.n:-1;Q.said=Date.now();QV.num(r.me&&r.me.no)}else if(r.w==='have')Q.me=r.me;return r};
+ const quit=async()=>{Q.sq++;const r=await srv('queue',{a:'quit'});if(r.ok===1){Q.me=null;Q.cb=null;Q.lp=-1}return r};
  const left=()=>Q.me&&!Q.me.w&&Number.isFinite(+Q.me.n)?+Q.me.n:null;
  const ahead=n=>n>0?'เหลือ '+n+' คิว':'คิวถัดไป';
  const mineTxt=()=>Q.me?'หมายเลข '+Q.me.no+(Q.me.w?' เรียกแล้ว ช่อง '+Q.me.w:' '+ahead(+Q.me.n||0)):'';
@@ -49,9 +47,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(m.e==='call'){Q.call++;const k=Q.T.findIndex(t=>t.no===m.no);if(k>=0)Q.T.splice(k,1);const w=Q.W.find(x=>x.i===m.w);if(w)Object.assign(w,{no:m.no,st:'call',h:m.h,n:m.n});QV.call(m.no,m.w);return}
    if(m.e==='srv'){const w=Q.W.find(x=>x.i===m.w);if(w)w.st='serve';return}
    if(m.e==='pos'){if(Q.me&&Q.me.no===m.no){Q.me.n=m.n;if(m.n!==Q.lp&&Q.lp>=0&&(m.n<=3||Date.now()-Q.said>20000)){Q.said=Date.now();tell(ahead(m.n))}Q.lp=m.n}return}
-   if(m.e==='me'){Q.me={k:Q.kid,no:m.no,sv:m.sv,w:m.w,st:'call'};tell((m.c>1?'เรียกครั้งที่ '+m.c+' ':'ถึงคิวแล้ว ')+'หมายเลข '+m.no+' ช่อง '+m.w,1);try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}return}
-   if(m.e==='skip'){Q.skip++;Q.me=null;Q.cb=null;tell('เลยคิวแล้ว กดคิวใหม่ที่ตู้',1);return}
-   if(m.e==='over'){if(Q.sv)endSv(1);Q.me=null;return}
+   if(m.e==='me'){Q.sq++;Q.me={k:Q.kid,no:m.no,sv:m.sv,w:m.w,st:'call'};tell((m.c>1?'เรียกครั้งที่ '+m.c+' ':'ถึงคิวแล้ว ')+'หมายเลข '+m.no+' ช่อง '+m.w,1);try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}return}
+   if(m.e==='skip'){Q.sq++;Q.skip++;Q.me=null;Q.cb=null;tell('เลยคิวแล้ว กดคิวใหม่ที่ตู้',1);return}
+   if(m.e==='over'){Q.sq++;if(Q.sv)endSv(1);Q.me=null;return}
    if(m.e==='act')fx(m.f,m.x,m.y,1)};
  /* เสียงการกระทำในอาคาร ผู้ทำได้ยินทันที คนอื่นในหลังเดียวกันได้ยินจากเซิร์ฟเวอร์ */
  const FX={tk:['r_mwrcpt_1',.5],fin:['r_mwbeep_1',.45],ok:['r_mwbeep_2',.45],pen:['r_mwpen_1',.5],pap:['r_mwpaper_1',.5],coin:['r_mwcoin_1',.5],bag:['r_mwbag_1',.5],box:['r_mwbox_1',.5],ding:['r_mwding_1',.55]};
@@ -59,13 +57,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const act=f=>{fx(f,S.x,S.y,0);if(Q.kid&&Q.join)srv('queue',{a:'act',k:Q.kid,f,x:S.x,y:S.y})};
  /* ---------- ช่องบริการ ---------- */
  const serve=(kind,sv,f)=>{SVC[kind+'.'+sv]=f};
- const endSv=q=>{const s=Q.sv;if(!s)return Promise.resolve();Q.sv=null;Q.me=null;Q.cb=null;if(mode==='menu'&&mn&&mn.q381){mode='play';mn=null}return srv('queue',{a:'end',k:s.kid,q:s.kind})};
+ const endSv=q=>{const s=Q.sv;if(!s)return Promise.resolve();Q.sq++;Q.sv=null;Q.me=null;Q.cb=null;if(mode==='menu'&&mn&&mn.q381){mode='play';mn=null}return srv('queue',{a:'end',k:s.kid,q:s.kind})};
  const desk=async w=>{const i=w.qw,kid=w.kid,kind=kindOf(kid);if(!kind)return tell('ช่องนี้ยังไม่เปิด',1);if(Q.sv&&Q.sv.kid===kid&&Q.sv.i===i)return Q.sv.f(w,()=>endSv());if(!Q.me||Q.me.k!==kid)return tell('กดคิวที่ตู้ก่อน',1);if(!Q.me.w)return tell('ยังไม่ถึงคิว '+mineTxt(),1);if(Q.me.w!==i)return tell('คิวของคุณอยู่ช่อง '+Q.me.w,1);
    const r=await srv('queue',{a:'at',k:kid,q:kind,w:i});if(r.ok!==1){if(r.me)Q.me=r.me;return tell(r.w==='wait'||r.w==='other'?'ยังไม่ถึงคิว '+mineTxt():r.w==='noq'?'กดคิวที่ตู้ก่อน':why(r.w),1)}
    const sv=r.me.sv,f=Q.cb||SVC[kind+'.'+sv];Q.me=r.me;if(!f){srv('queue',{a:'end',k:kid,q:kind});Q.me=null;return tell('บริการนี้ยังไม่เปิด',1)}Q.sv={kid,kind,sv,i,f,x:w.x,y:w.y};Q.svT=Date.now();try{f(w,()=>endSv())}catch(e){bad('บริการ '+kind+' '+sv,e);endSv()}};
  const kiosk=w=>{const kind=w.q,K=KINDS[kind];if(!K)return tell('ตู้นี้ยังไม่เปิด',1);const L=[];if(Q.me){L.push({t:mineTxt(),me:1});L.push({t:'ทิ้งคิวนี้',quit:1})}else Object.keys(K[1]).forEach(s=>{if(!HIDE[kind+'.'+s])L.push({t:K[1][s][0],sv:s})});L.push({t:'ดูแถวตอนนี้',ln:1});
    menu('ตู้กดคิว'+K[0],L,{mw:'q381',ent:async x=>{if(!x)return;if(x.me)return tell(mineTxt(),1);if(x.ln)return rows(w);if(x.quit){const r=await quit();mode='play';mn=null;return tell(r.ok===1?'ทิ้งคิวแล้ว':why(r.w),1)}
-     if(Q.busyT&&Date.now()-Q.busyT<8000)return;Q.busyT=Date.now();let r;try{if(Q.kid!==w.kid){Q.kid=w.kid;Q.kind=kind}if(!Q.join)await join();r=await take(w.kid,x.sv)}finally{Q.busyT=0}mode='play';mn=null;if(r.ok===1){act('tk');return tell('หมายเลข '+r.me.no+' '+ahead(r.me.n||0)+MW.hint('q381',' นั่งรอได้ เรียกแล้วไปที่ช่องกด Enter',' นั่งรอได้ เรียกแล้วไปที่ช่องแล้วแตะปุ่มทำ'),1)}tell(r.w==='have'?'มีคิวอยู่แล้ว '+mineTxt():r.w==='full'?'คิวเต็ม รอสักครู่':why(r.w),1)}})};
+     if(Q.busyT&&Date.now()-Q.busyT<8000)return;Q.busyT=Date.now();let r;try{if(Q.kid!==w.kid){Q.kid=w.kid;Q.kind=kind}if(!Q.join)await join();r=await take(w.kid,x.sv)}finally{Q.busyT=0}mode='play';mn=null;if(r.ok===1){act('tk');return tell('หมายเลข '+r.me.no+' '+ahead(r.me.n||0)+MW.hint('q381',' นั่งรอได้ เรียกแล้วไปที่ช่องกด Enter',' นั่งรอได้ เรียกแล้วไปที่ช่องแล้วแตะปุ่ม โต้ตอบ'),1)}tell(r.w==='have'?'มีคิวอยู่แล้ว '+mineTxt():r.w==='full'?'คิวเต็ม รอสักครู่':why(r.w),1)}})};
  const rows=w=>{const d=line(w.kid),L=[];d.W.forEach(x=>L.push('ช่อง '+x.w+(x.no?' หมายเลข '+x.no+' '+x.n:' ว่าง')));d.T.forEach(t=>L.push('รอ หมายเลข '+t.no+' '+t.n));MW.read('แถวตอนนี้',L.length?L:['ยังไม่มีคนรอ'],'q381r',()=>kiosk(w))};
  const HND={mwqk:kiosk,mwqc:w=>{desk(w).catch(e=>bad('ช่องบริการ',e))}},DO={mwqk:'กดคิว',mwqc:'ติดต่อช่องนี้เมื่อถึงคิว'};
  /* ---------- 3 เสียงพูด: สารบัญ voice/q381.json {f ไฟล์,b ขนาด,L:{คน|ป้าย:[[ตำแหน่ง,ยาว,วินาที,ข้อความ]]}} ---------- */
@@ -91,9 +89,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(kid&&(!Q.join?now-Q.inT>4000:now-Q.inT>15000))join();if(Q.sv&&Math.max(Math.abs(S.x-Q.sv.x),Math.abs(S.y-Q.sv.y))>4)endSv();if(Q.me&&!kid&&Q.me.t9===undefined)Q.me.t9=now;if(Q.me&&!kid&&now-Q.me.t9>95000){Q.me=null;Q.cb=null}};
  /* ---------- ผังชุดอาคาร: โถงบริการ เคาน์เตอร์แถวเหนือ ที่นั่งรอกลางห้อง ตู้กดคิวกับจุดอื่นใกล้ประตูใต้ ขนาดและจุดกำหนดที่ผู้เรียก ---------- */
  const draw=(w,h,ops)=>{const g=Array.from({length:h},()=>Array(w).fill('.'));ops.forEach(o=>{for(let y=o[1];y<=o[3];y++)for(let x=o[0];x<=o[2];x++)if(y>=0&&y<h&&x>=0&&x<w)g[y][x]=o[4]});return g.map(r=>r.join(''))};
- const hall=o=>{const T=MW.sys.world.T,w=o.w,h=o.h,n=o.wins.length,dx=o.door||[Math.floor(w/2)-2,Math.floor(w/2)+1],ops=[[0,0,w-1,h-3,'#'],[1,1,w-2,h-4,'m'],[1,1,w-2,5,'K'],[0,h-2,w-1,h-1,'y'],[dx[0],h-3,dx[1],h-3,'d']].concat(o.ops||[]),P=[];
+ const hall=o=>{const w=o.w,h=o.h,n=o.wins.length,dx=o.door||[Math.floor(w/2)-2,Math.floor(w/2)+1],ops=[[0,0,w-1,h-3,'#'],[1,1,w-2,h-4,'m'],[1,1,w-2,5,'K'],[0,h-2,w-1,h-1,'y'],[dx[0],h-3,dx[1],h-3,'d']].concat(o.ops||[]),P=[];
   o.wins.forEach((q,i)=>P.push([q[0],q[1],(q[2]||'ช่องบริการ '+(i+1))+' (กด Enter)','mwqc',{qw:i+1}]));P.push([dx[1]+4,h-7,'ตู้กดคิว (กด Enter)','mwqk',{q:o.q}]);(o.pts||[]).forEach(p=>P.push(p));(o.seats||[]).forEach(p=>P.push([p[0],p[1],'ที่นั่งรอ (กด Enter นั่ง)','mwbench',{}]));
-  return {n:o.n,cat:o.cat||'บริการ',act:o.act,role:o.role,q9:1,M:draw(w,h,ops),L:Object.assign({'#':[T.BLDG,'ชนผนัง'+o.n,'store_wall'],K:[T.COUNTER,'ชนเคาน์เตอร์'+o.n,'counter_store'],m:[T.CTILE,'ใน'+o.n,o.fl||'m8til',{ind:1}],d:[T.SDOOR,'ประตู'+o.n,'m5door_shop',{ind:1}],y:[T.PLAZA,'หน้า'+o.n,'m6is_yard']},o.L||{}),P}};
+  return {n:o.n,cat:o.cat||'บริการ',act:o.act,role:o.role,q9:1,M:draw(w,h,ops),L:Object.assign({'#':['BLDG','ชนผนัง{n}','store_wall'],K:['COUNTER','ชนเคาน์เตอร์{n}','counter_store'],m:['CTILE','ใน{n}',o.fl||'m8til',{ind:1}],d:['SDOOR','ประตู{n}','m5door_shop',{ind:1}],y:['PLAZA','หน้า{n}','m6is_yard']},o.L||{}),P}};
  const kit=(id,d)=>{if(typeof MW.kit==='function')MW.kit(id,d);else(MW.KITQ=MW.KITQ||[]).push([id,d]);(MW.K381=MW.K381||{})[id]=d};
  MW.q={draw,hall,kit,take,left,quit,serve,line,rows:rowsN,mine:()=>Q.me,mineTxt,end:()=>endSv(),act,staff,Q,KINDS,here:()=>Q.kid,kidAt,kindOf};
  const selfT=()=>{const F=[],ok=(c,w)=>{if(!c)F.push(w)};Object.keys(KINDS).forEach(k=>{ok(!MW.txtBad('ตู้กดคิว'+KINDS[k][0]),'ชื่อที่ '+k);const all=[];Object.keys(KINDS[k][1]).forEach(s=>{const q=KINDS[k][1][s];ok(!MW.txtBad(q[0])&&q[1].length>0,'บริการ '+k+' '+s);all.push(...q[1])});ok(new Set(all).size===all.length&&Math.max(...all)===all.length,'เลขช่องของ '+k+' ซ้ำหรือขาด')});Object.keys(FX).forEach(f=>{try{ok(!!window.__AUDIO.KN.url[FX[f][0]]||!window.__AUDIO.KN.pack,'เสียง '+FX[f][0])}catch(e){}});return F};
