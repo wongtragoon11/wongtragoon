@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบสำเนาเซฟระหว่างวัน (รอบ 386 copylog.js copy-box.js copy.js และทางกู้ใน heal.js) ไม่แตะเครื่องจริง
 // ก รูปแบบไฟล์: เขียนไม่จบ เสียกลางไฟล์ ชุดที่ขาด ต้องไม่ใช้ของครึ่งๆ   ข เล่นสุ่มหลายพันคำสั่งระหว่างผู้จดถูกฆ่า ผลต้องเท่าของจริงทุกแถว   ค เซิร์ฟเวอร์ตัวจริงถูกฆ่าทันทีแล้วฐานข้อมูลเป็นขยะทั้งไฟล์ เซฟล่าสุดต้องกลับมา   ง บันทึกเสีย กลับไปใช้ไฟล์สำรองล้วน   จ ตัวกันแกล้งพังแล้ว ฟ้อง ซ่อม เงียบ   ฉ เกมไม่ช้าลง
-// ใช้: node --no-warnings server/test/t_copy386.js
+// ใช้: node --no-warnings server/test/t_copy386.js   ต้องขึ้น ผ่าน 53 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), cp = require('child_process'), { DatabaseSync } = require('node:sqlite');
 const L = require('../src/copylog'), { Copy } = require('../src/copy'), { SqlStore, Store } = require('../src/store'), H = require('../src/heal'), { Guards } = require('../src/guards'), WebSocket = require('../vendor/ws');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'copy-')), sleep = ms => new Promise(r => setTimeout(r, ms)); let P = 0, F = 0;

@@ -1,0 +1,39 @@
+# รอบ 386 ชั่วคราว ลองสำเนานอกเครื่องกับเครื่องจริงแบบอ่านอย่างเดียว ไม่เขียนอะไรบนเครื่อง ไม่หยุดเกม ลบก่อนรวมเข้า main
+name: ลองสำเนานอกเครื่อง
+on:
+  push:
+    branches: [round386]
+    paths: ['.github/workflows/pilot386.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: copy-thai
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TH_SSH_HOST: 165.101.65.23
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - id: k
+        run: time bash server/deploy/copy-offsite.sh books
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ steps.k.outputs.name }}', path: 'out/*.v2.enc', retention-days: 14, if-no-files-found: error }
+      - id: n
+        run: rm -rf out && time bash server/deploy/copy-offsite.sh near
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ steps.n.outputs.name }}', path: 'out/*.v2.enc', retention-days: 3, if-no-files-found: error }
+      - run: bash server/deploy/copy-offsite.sh drill
