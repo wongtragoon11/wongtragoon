@@ -12,9 +12,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bad=(w,e)=>{K.err++;MW.er('capital',w,e)};
  /* ---------- ตารางผืน: รหัส มุมตะวันตกเฉียงเหนือ ชนิด (h ทางหลวงตรง n ทางหลวงช่วงแคบติดย่านรื่นรมย์ t ทางหลวงหัวเลี้ยว c เมือง) ชื่อ คอลัมน์กลางของถนนเหนือใต้ ---------- */
  const CX=[6591,7192,7793,8394,8995],YS=39399,YN=38798;
- const DN=['','ประตูเมือง','การเงิน','ศูนย์การค้า','ศาลากลาง','โรงพยาบาล','มหาวิทยาลัย','ตลาดใหญ่','สวนกลางเมือง','บ้านสวน','เนินทอง'];
+ const DN=['','ประตูเมือง','การเงิน','บันเทิง','ราชการ','การแพทย์','การศึกษา','ตลาดกลาง','สวนกลางเมือง','หมู่บ้าน','บ้านหรู'];/* ชื่อชุดเดียวกับผังของแชตผังเมือง (รอบ 382) */
  const ZT=[['mww1',11399,40000,'n'],['mww2',10798,40000,'h'],['mww3',10197,40000,'h'],['mww4',9596,40000,'h'],['mww5',8995,40000,'t']]
-  .map((a,i)=>({id:a[0],X0:a[1],Y0:a[2],k:a[3],n:HW+' ช่วงที่ '+(i+1)+' '+CITY,sn:HW+' ช่วงที่ '+(i+1),cx:400}))
+  .map((a,i)=>({id:a[0],X0:a[1],Y0:a[2],k:a[3],n:HW+' ช่วงที่ '+(i+1)+' โลกปัจจุบัน',sn:HW+' ช่วงที่ '+(i+1),cx:400}))
   .concat([[6,7,8,2,1],[10,9,5,4,3]].flatMap((r,j)=>r.map((d,i)=>({id:'mwc'+d,X0:CX[i],Y0:j?YN:YS,k:'c',d,col:i,row:j,n:'ย่าน'+DN[d]+' '+CITY,sn:'ย่าน'+DN[d],cx:i===4?400:300}))));
  const ZI={};ZT.forEach(o=>{ZI[o.id]=o});
  const at=(col,row)=>ZT.find(o=>o.k==='c'&&o.col===col&&o.row===row)||null;
@@ -23,8 +23,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- หน้าตัดถนน ---------- */
  const HC=298,CC=300,RW=14,MH=2,SW=5;/* แถวกลางของทางหลวง (ตรงกับถนนเลียบเมือง) แถวกลางของถนนในเมือง ผิวถนนต่อฝั่ง ครึ่งเกาะกลาง ทางเท้า */
  const RD1=W1.RD;/* หน้าตัดถนนเลียบเมืองของย่านรื่นรมย์ ใช้ที่ช่วงแคบ */
+ const uE=(z,c,x)=>{if(x<2||x+9>598)return;for(let u=x;u<x+10;u++)if(z.g[(c-MH)*N+u]!==T.MEDIAN||z.g[(c+MH-1)*N+u]!==T.MEDIAN)return;DS.R(z,x,c-MH,x+9,c+MH-1,T.ROAD,'rE')},uN=(z,c,y)=>{if(y<2||y+9>598)return;for(let v=y;v<y+10;v++)if(z.g[v*N+c-MH]!==T.MEDIAN||z.g[v*N+c+MH-1]!==T.MEDIAN)return;DS.R(z,c-MH,y,c+MH-1,y+9,T.ROAD,'rN')};/* จุดกลับรถ เปิดเฉพาะช่วงที่เป็นเกาะกลางล้วน */
+ const H=MH+RW,F=H+SW;/* ครึ่งความกว้างผิวถนนรวมเกาะกลาง 16 และรวมทางเท้า 21 */
  const zones=new Map();
- const mkZ=o=>{const z={id:o.id,n:o.n,X0:o.X0,Y0:o.Y0,NW:N,NH:N,fz:'m5side_main',bed:null,AR:[null],AK:{},PT:[],sum:0,walk:0,arr:o.k==='c'?[o.cx-19,CC-19]:o.k==='t'?[381,300]:[300,HC-19],DIR:null,QQ:null,out:1,dk:'lot',cap:1,big:1,o,g:null,a:null,kits:new Map(),up:0};
+ const mkZ=o=>{const z={id:o.id,n:o.n,X0:o.X0,Y0:o.Y0,NW:N,NH:N,fz:'m5side_main',bed:null,AR:[null],AK:{},PT:[],sum:0,walk:0,arr:o.k==='c'?[o.cx-19,CC-19]:o.k==='t'?[381,300]:[300,HC-19],DIR:null,QQ:null,out:1,dk:'lot',cap:1,big:1,o,g:null,a:null,kits:new Map(),ex:new Map(),up:0,SP:[]};
+  {const c=o.cx,l=o.k==='c'?c+F-3:o.k==='t'?500:300,t=o.k==='c'?CC-F+2:HC-F+2;z.SP.push({z:o.id,n:o.k==='c'?'ป้ายแผนที่'+o.sn+' (กด Enter ฟัง)':'ป้ายบอกระยะทางของ'+o.sn+' (กด Enter ฟัง)',x:o.X0+l,y:o.Y0+t,mw:1,npc:'mwcsg',fk:1,obj:1})}
   Object.defineProperty(z,'G',{get:()=>{if(!z.g)wake(z);return z.g},set:v=>{z.g=v},enumerable:true});Object.defineProperty(z,'A',{get:()=>{if(!z.g)wake(z);return z.a},set:v=>{z.a=v},enumerable:true});return z};
  /* ถนนตะวันออกตะวันตก: c แถวกลาง x0 x1 ช่วงคอลัมน์ rn ชื่อถนน cut ช่วงคอลัมน์ที่เว้น (สี่แยก) */
  const ar=(z,k,o)=>{if(!z.AK[k])DS.area(z,k,o)};
@@ -33,7 +36,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ew=(z,c,x0,x1)=>{if(x1<x0)return;DS.R(z,x0,c-MH-RW-SW,x1,c-MH-RW-1,T.SIDE,'sN');DS.R(z,x0,c-MH-RW,x1,c-MH-1,T.ROAD,'rE');DS.R(z,x0,c-MH,x1,c+MH-1,T.MEDIAN,'med');DS.R(z,x0,c+MH,x1,c+MH+RW-1,T.ROAD,'rW');DS.R(z,x0,c+MH+RW,x1,c+MH+RW+SW-1,T.SIDE,'sS')};
  const ns=(z,c,y0,y1)=>{if(y1<y0)return;DS.R(z,c-MH-RW-SW,y0,c-MH-RW-1,y1,T.SIDE,'tW');DS.R(z,c-MH-RW,y0,c-MH-1,y1,T.ROAD,'rN');DS.R(z,c-MH,y0,c+MH-1,y1,T.MEDIAN,'med');DS.R(z,c+MH,y0,c+MH+RW-1,y1,T.ROAD,'rS');DS.R(z,c+MH+RW,y0,c+MH+RW+SW-1,y1,T.SIDE,'tE')};
  const xwE=(z,c,x)=>DS.R(z,x,c-MH-RW,x+5,c+MH+RW-1,T.CROSS,'xw'),xwN=(z,c,y)=>DS.R(z,c-MH-RW,y,c+MH+RW-1,y+5,T.CROSS,'xw');
- const H=MH+RW,F=H+SW;/* ครึ่งความกว้างผิวถนนรวมเกาะกลาง 16 และรวมทางเท้า 21 */
  const paint=z=>{const o=z.o,J=JN(o),e0=J.W?0:2,e1=J.E?600:598,n0=J.N?0:2,n1=J.S?600:598;
   ar(z,'lot',o.k==='c'?{bk:'fence_lot',bt:'ชนรั้วที่ดิน แปลงนี้ยังไม่เปิดให้เข้า'}:{bk:'fence_lot',bt:'ชนรั้วริมทางหลวง ข้างในเป็นทุ่งนา'});
   ar(z,'edge',{bk:'wall_edge',bt:'ชนกำแพงขอบ'+o.sn+' สุดเขตทางนี้'});ar(z,'barr',{bk:'barrier',bt:'ชนแผงกั้นถนน สุดเขตเมืองทางนี้'});
@@ -42,31 +44,33 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(o.k==='n'){/* ช่วงแคบ 40 ก้าวสุดท้าย หน้าตัดเท่าถนนเลียบเมืองของย่านรื่นรมย์ทุกแถว ทางเท้าหักมุมมาต่อกัน */
     DS.R(z,561,RD1.sn0,600,RD1.sn1,T.SIDE,'sN');DS.R(z,561,RD1.w0,600,RD1.w1,T.ROAD,'rE');DS.R(z,561,RD1.m0,600,RD1.m1,T.MEDIAN,'med');DS.R(z,561,RD1.e0,600,RD1.e1,T.ROAD,'rW');DS.R(z,561,RD1.ss0,600,RD1.ss1,T.SIDE,'sS');
     DS.R(z,561,HC-F,565,RD1.sn0-1,T.SIDE,'sN');DS.R(z,561,RD1.ss1+1,565,HC+F-1,T.SIDE,'sS')}
-   [75,225,375,525].forEach(x=>xwE(z,HC,x))}
+   [75,225,375,525].forEach(x=>xwE(z,HC,x));[145,445].forEach(x=>uE(z,HC,x))}
   else if(o.k==='t'){const c=o.cx;roadN(z,HW);ar(z,'tW',{n:'ทางเท้าฝั่งตะวันตกของ'+HW,sf:'m5side_main'});ar(z,'tE',{n:'ทางเท้าฝั่งตะวันออกของ'+HW,sf:'m5side_main'});ar(z,'rN',{n:'กลาง'+HW+' ช่องไปทางเหนือ',sf:'m5road_main',lane:1});ar(z,'rS',{n:'กลาง'+HW+' ช่องไปทางใต้',sf:'m5road_main',lane:1});ar(z,'jx',{n:'หัวเลี้ยวของ'+HW,sf:'m5road_main',lane:1});
    ew(z,HC,c+H,600);ns(z,c,0,HC-H-1);DS.R(z,c-H,HC-H,c+H-1,HC+H-1,T.ROAD,'jx');
    DS.R(z,c-F,HC-H,c-H-1,HC+F-1,T.SIDE,'tW');DS.R(z,c-F,HC+H,c+H-1,HC+F-1,T.SIDE,'sS');DS.R(z,c+H,HC-F,c+F-1,HC-H-1,T.SIDE,'sN');
-   xwE(z,HC,500);xwN(z,c,120)}
+   xwE(z,HC,500);xwN(z,c,120);uE(z,HC,445)}
   else{const c=o.cx,sn=o.sn;roadN(z,AV);ar(z,'tW',{n:'ทางเท้าฝั่งตะวันตกของ'+BV,sf:'m5side_main'});ar(z,'tE',{n:'ทางเท้าฝั่งตะวันออกของ'+BV,sf:'m5side_main'});ar(z,'rN',{n:'กลาง'+BV+' ช่องไปทางเหนือ',sf:'m5road_main',lane:1});ar(z,'rS',{n:'กลาง'+BV+' ช่องไปทางใต้',sf:'m5road_main',lane:1});ar(z,'jx',{n:'กลางสี่แยก'+sn,sf:'m5road_main',lane:1});
    ew(z,CC,e0,c-F-1);ew(z,CC,c+F,e1);ns(z,c,n0,CC-F-1);ns(z,c,CC+F,n1);
    DS.R(z,c-F,CC-H,c+F-1,CC+H-1,T.ROAD,'jx');DS.R(z,c-H,CC-F,c+H-1,CC+F-1,T.ROAD,'jx');
    DS.R(z,c-F,CC-F,c-H-1,CC-H-1,T.SIDE,'sN');DS.R(z,c+H,CC-F,c+F-1,CC-H-1,T.SIDE,'sN');DS.R(z,c-F,CC+H,c-H-1,CC+F-1,T.SIDE,'sS');DS.R(z,c+H,CC+H,c+F-1,CC+F-1,T.SIDE,'sS');
    xwE(z,CC,c-F-6);xwE(z,CC,c+F);xwN(z,c,CC-F-6);xwN(z,c,CC+F);[100,500].forEach(v=>{if(Math.abs(v-c)>60)xwE(z,CC,v);xwN(z,c,v)});
    if(!J.W)DS.R(z,0,CC-F,1,CC+F-1,T.BARR,'barr');if(!J.E)DS.R(z,599,CC-F,600,CC+F-1,T.BARR,'barr');if(!J.N)DS.R(z,c-F,0,c+F-1,1,T.BARR,'barr');if(!J.S)DS.R(z,c-F,599,c+F-1,600,T.BARR,'barr');
-   DS.pt(z,'ป้ายแผนที่'+sn+' (กด Enter ฟัง)',c+F-3,CC-F+2,'mwcsg')}};
+   [c-150,c+140].forEach(x=>uE(z,CC,x));[CC-150,CC+140].forEach(y=>uN(z,c,y))}};
  /* ปลุกผืน: ลงผังฐาน แล้วให้แชตผังเมืองลงถนนรองกับอาคารของผืนนี้ (MW.sys.cplan.of) ผืนหนึ่งลงครั้งเดียว */
- const wake=z=>{const t0=Date.now();z.g=new Uint8Array(N*N);z.a=new Uint16Array(N*N);z.g.fill(T.LOT);z.AR.length=1;z.AK={};z.PT.length=0;z.kits.clear();z.cv=null;z.DIR=null;z.QQ=null;
+ const wake=z=>{const t0=Date.now();z.g=new Uint8Array(N*N);z.a=new Uint16Array(N*N);z.g.fill(T.LOT);z.AR.length=1;z.AK={};z.PT.length=0;z.SP.forEach(w=>z.PT.push(w));z.kits.clear();z.cv=null;z.DIR=null;z.QQ=null;z.bulk=1;K.no=K.no.filter(m=>m.indexOf(z.id+' ')!==0);
   try{paint(z);DS.seal(z)}catch(e){bad('ลงผัง '+z.id,e)}
-  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],z.id+'k'+i);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
-  z.sum=DS.sumNow(z);z.up=Date.now();ptPut();K.wake++;K.ms=Date.now()-t0};
+  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],q[5]||z.id+'k'+i);/* รหัสหลังมาจากผัง (ตำแหน่ง ไม่ใช่ลำดับ) บ้านที่ซื้อแล้วจึงไม่เลื่อนเมื่อผังเพิ่มอาคาร */if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
+  try{z.ex.forEach((q,kid)=>{const w=put(q[0],z.id,q[1],q[2],q[3],q[4],kid);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' ที่ผู้บงการวาง '+w)})}catch(e){bad('ลงอาคารที่ผู้บงการวาง '+z.id,e)}
+  z.bulk=0;z.sum=DS.sumNow(z);z.up=Date.now();ptPut();K.wake++;K.ms=Date.now()-t0};
  const asleep=id=>{const z=zones.get(id);return !!z&&!z.g};
  const load=id=>{const z=zones.get(id);if(!z)return false;if(!z.g)wake(z);return true};
  /* ---------- ชุดอาคาร ---------- */
- const KITS=MW.kits=MW.kits||new Map();
+ const KITS=MW.kits instanceof Map?MW.kits:new Map();MW.kits=KITS;{const st=KITS.set.bind(KITS),dl=KITS.delete.bind(KITS);KITS.set=(k,d)=>{st(k,d);try{Object.defineProperty(KITS,k,{value:d,enumerable:true,configurable:true,writable:true})}catch(e){}return KITS};KITS.delete=k=>{try{delete KITS[k]}catch(e){}return dl(k)}}/* แชตอื่นถามได้ทั้ง MW.kits.get(รหัส) และ MW.kits[รหัส] */
+ const TN={};Object.keys(T).forEach(k=>{if(typeof T[k]==='number'&&TN[T[k]]===undefined)TN[T[k]]=k});
  const kitBad=d=>{if(!d||typeof d.n!=='string'||!Array.isArray(d.M)||!d.M.length||!d.L)return 'ข้อมูลไม่ครบ';const w=d.M[0].length;if(!w||w>200||d.M.length>200||d.M.some(r=>typeof r!=='string'||r.length!==w))return 'ผังทุกแถวต้องยาวเท่ากัน ไม่เกิน 200';
   for(const r of d.M)for(const ch of r){if(ch==='.')continue;const q=d.L[ch];if(!Array.isArray(q)||T[q[0]]===undefined||typeof q[1]!=='string'||typeof q[2]!=='string')return 'ตัวอักษร '+ch+' ไม่มีความหมาย';if(!WK[T[q[0]]]&&(W1.BTOP||[]).indexOf(q[2])<0)return 'สิ่งที่ชนของ '+ch+' ไม่อยู่ในรายการเสียงชน'}
   for(const p of d.P||[]){if(!Array.isArray(p)||!Number.isInteger(p[0])||!Number.isInteger(p[1])||p[0]<0||p[1]<0||p[0]>=w||p[1]>=d.M.length||typeof p[2]!=='string')return 'จุดผิด';const q=d.L[d.M[p[1]][p[0]]];if(!q||!WK[T[q[0]]])return 'จุด '+p[2]+' ไม่อยู่บนช่องที่เดินได้'}return ''};
- MW.kit=(k,d)=>{const e=kitBad(d);if(e){bad('ชุดอาคาร '+k,new Error(e));return false}KITS.set(String(k),d);return true};
+ MW.kit=(k,d)=>{try{if(d&&d.L)Object.keys(d.L).forEach(ch=>{const q=d.L[ch];if(Array.isArray(q)&&typeof q[0]==='number'&&TN[q[0]])q[0]=TN[q[0]]})}catch(x){}/* ชนิดช่องส่งมาเป็นเลขได้ แปลงเป็นชื่อครั้งเดียวตรงนี้ */const e=kitBad(d);if(e){bad('ชุดอาคาร '+k,new Error(e));return false}KITS.set(String(k),d);return true};
  const kitQ=()=>{const Q=MW.KITQ;if(Array.isArray(Q))while(Q.length){const q=Q.shift();MW.kit(q[0],q[1])}};
  const sz=(k,r)=>{const d=KITS.get(k);return d?(r&1?[d.M.length,d.M[0].length]:[d.M[0].length,d.M.length]):null};
  /* วางตรงนี้ได้ไหม ว่าง = ได้ ไม่ได้คืนเหตุ */
@@ -79,9 +83,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    B.ix=Int32Array.from(I);z.walk+=B.wd;
    (d.P||[]).forEach(p=>{const a=DS.brRot(r,w,h,p[0],p[1]),o=Object.assign({z:zid,n:tx(p[2]),x:x0+a[0],y:y0+a[1],mw:1,kid,kit:k},p[4]||{});if(p[3]){o.npc=p[3];o.fk=1;o.obj=1;o.vo='none'}B.pt.push(o);W.push(o)});
    {const f=DS.brRot(r,w,h,w>>1,h);B.fx=x0+f[0];B.fy=y0+f[1]}
-   z.kits.set(kid,B);z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;return B}catch(e){bad('วางชุดอาคาร '+k,e);return 'วางไม่สำเร็จ'}};
+   z.kits.set(kid,B);if(!z.bulk)z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;return B}catch(e){bad('วางชุดอาคาร '+k,e);return 'วางไม่สำเร็จ'}};
  const del=(zid,kid)=>{const z=zones.get(zid),B=z&&z.kits.get(kid);if(!B)return false;for(const i of B.ix){z.g[i]=T.LOT;z.a[i]=z.AK.lot}z.walk-=B.wd;B.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop();B.pt.forEach(o=>{const i=W.indexOf(o);if(i>=0)W.splice(i,1)});z.kits.delete(kid);z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;K.del++;return true};
  const houses=zid=>{const z=zones.get(zid);if(!z)return [];if(!z.g)wake(z);return [...z.kits.values()].map(B=>({kid:B.kid,k:B.k,z:B.z,x:B.x,y:B.y,r:B.r,n:B.n,fx:B.fx,fy:B.fy}))};
+ /* อาคารที่ผู้บงการวางเองด้วย F6 (เครื่องมือสร้างของชนิด k ไฟล์ src/game/maker-kit.js): จำไว้รายผืน ผืนที่หลับยังไม่ลงผัง ลงตอนผืนตื่น */
+ const exPut=(kid,k,zid,x,y,r,n)=>{const z=zones.get(zid);if(!z)return 'ไม่รู้จักผืน';z.ex.set(kid,[String(k),x|0,y|0,r&3,String(n||'')]);if(!z.g)return true;if(z.kits.has(kid))del(zid,kid);const w=put(String(k),zid,x|0,y|0,r&3,n,kid);return typeof w==='string'?w:true};
+ const exDel=kid=>{let f=false;zones.forEach(z=>{if(z.ex.delete(kid)){f=true;if(z.g&&z.kits.has(kid))del(z.id,kid)}});return f};
+ const exBad=kid=>{for(const z of zones.values())if(z.ex.has(kid))return !z.g||z.kits.has(kid)?'':'ลงผังไม่ได้';return 'หาย'};
+ const exIds=()=>{const o=[];zones.forEach(z=>z.ex.forEach((q,kid)=>o.push(kid)));return o};
  const kitAt=(x,y)=>{const a=DS.arAt(x,y);if(!a||!a.kid)return null;const z=DS.zAt(x,y);return z&&z.kits?z.kits.get(a.kid)||null:null};
  /* ---------- ลงทะเบียนผืนกับเกม ---------- */
  ZT.forEach(o=>{const z=mkZ(o);zones.set(o.id,z);DS.CZS.push(z);DS.ZM[o.id]=z;DS.CARZ[o.id]=1;DS.LANDK[o.id]=['lot']});
@@ -89,7 +98,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const zOk=()=>ZT.every(o=>{const q=Z.find(a=>a.id===o.id);return !!q&&q.mw===1&&q.r[0]===o.X0&&q.r[1]===o.Y0&&q.r[2]===o.X0+N-1});
  const auPut=()=>{let f=0;try{const U=window.__AUDIO,F9=window.__FZ77=window.__FZ77||{};ZT.forEach(o=>{if(F9[o.id]!=='m5side_main'){F9[o.id]='m5side_main';f++}if(typeof MKZ!=='undefined'&&MKZ[o.id]!=='mw2'){MKZ[o.id]='mw2';f++}if(U&&U.ZBED&&U.ZBED.mw2&&U.ZBED[o.id]!==U.ZBED.mw2){U.ZBED[o.id]=U.ZBED.mw2;f++}if(U&&U.SCN&&!Array.isArray(U.SCN[o.id])){U.SCN[o.id]=[];f++}})}catch(e){bad('เสียงประจำผืน',e)}return f};
  const auOk=()=>{try{const U=window.__AUDIO,F9=window.__FZ77||{};return ZT.every(o=>F9[o.id]==='m5side_main'&&(!U||!U.ZBED||!U.ZBED.mw2||U.ZBED[o.id]===U.ZBED.mw2))}catch(e){return false}};
- const ptAll=()=>{const o=[];zones.forEach(z=>{if(z.g){z.PT.forEach(w=>o.push(w));z.kits.forEach(B=>B.pt.forEach(w=>o.push(w)))}});return o};
+ const ptAll=()=>{const o=[];zones.forEach(z=>{if(z.g){z.PT.forEach(w=>o.push(w));z.kits.forEach(B=>B.pt.forEach(w=>o.push(w)))}else z.SP.forEach(w=>o.push(w))});return o};
  const ptPut=()=>{let f=0;ptAll().forEach(w=>{if(!W.includes(w)){W.push(w);f++}});return f};
  const ptOk=()=>ptAll().every(w=>W.includes(w));
  /* รอยต่อผืนดิน: ทางหลวงกับย่านรื่นรมย์ ทางหลวงต่อกัน หัวเลี้ยวกับประตูเมือง และถนนใหญ่ระหว่างย่านในเมือง */
@@ -105,7 +114,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ผืนห้ามทับเขตอื่นของเกม */
  const ovl=()=>{const o=[];ZT.forEach(a=>{Z.forEach(q=>{if(!q||q.id===a.id||!Array.isArray(q.r))return;if(!(q.r[2]<a.X0||q.r[0]>a.X0+N-1||q.r[3]<a.Y0||q.r[1]>a.Y0+N-1))o.push(a.id+' ทับ '+q.id)})});return o};
  /* ป้ายแผนที่ย่าน: บอกถนนและอาคารที่วางอยู่จริงในย่าน */
- const sign=()=>{try{const z=DS.here();if(!z||!z.cap)return;const L=[z.o.sn+' กว้างยาว 601 ก้าว',AV+'ผ่านกลางย่านแนวตะวันออกตะวันตก '+BV+'แนวเหนือใต้ ข้ามที่ทางม้าลาย'];const M={};z.kits.forEach(B=>{M[B.n]=(M[B.n]||0)+1});Object.keys(M).slice(0,40).forEach(n=>L.push(M[n]>1?n+' '+M[n]+' แห่ง':n));if(L.length===2)L.push('ย่านนี้ยังไม่มีอาคาร');MW.read('ป้ายแผนที่'+z.o.sn,L,'capsign')}catch(e){bad('ป้ายแผนที่ย่าน',e)}};
+ const sign=w=>{try{const z=DS.here();if(!z||!z.cap)return;if(z.o.k!=='c'){const e=W1.X0-S.x,g=Math.max(0,S.x-(ZI.mww5.X0+400))+Math.max(0,S.y-ZI.mww5.Y0);return MW.read('ป้ายบอกระยะทางของ'+z.o.sn,[HW+'ยาวราว 2,900 ก้าว','ย่านรื่นรมย์อยู่ทางตะวันออก อีก '+Math.max(0,e)+' ก้าว','ย่านประตูเมืองอยู่ทางตะวันตก อีกราว '+g+' ก้าว','สุดทางหลวงเลี้ยวขึ้นเหนือเข้าเมือง','ถนนแปดช่องทาง ข้ามถนนที่ทางม้าลาย'],'capsign')}const P9=MW.sys.cplace;if(P9&&typeof P9.signM==='function')return P9.signM(w);const L=[z.o.sn+' กว้างยาว 601 ก้าว',AV+'ผ่านกลางย่านแนวตะวันออกตะวันตก',BV+'ผ่านกลางย่านแนวเหนือใต้','ข้ามถนนที่ทางม้าลาย'];const M={};z.kits.forEach(B=>{M[B.n]=(M[B.n]||0)+1});Object.keys(M).slice(0,40).forEach(n=>L.push(M[n]>1?n+' '+M[n]+' แห่ง':n));if(L.length===4)L.push('ย่านนี้ยังไม่มีอาคาร');MW.read('ป้ายแผนที่'+z.o.sn,L,'capsign')}catch(e){bad('ป้ายแผนที่ย่าน',e)}};
  const HND={mwcsg:sign},DO={mwcsg:'ฟังว่าย่านนี้มีอะไร'};
  const selfT=()=>{const o=[];try{ovl().forEach(m=>o.push('ผืนทับกัน '+m));if(!zOk())o.push('ผืนไม่อยู่ในตารางเขต');if(!lkOk())o.push('รอยต่อผืนดินไม่ครบ');
    if(W1.tileL(0,RD1.w0)!==T.ROAD||W1.tileL(0,RD1.sn0)!==T.SIDE)o.push('ฝั่งตะวันตกของย่านรื่นรมย์ยังมีของกั้นถนน');
@@ -114,8 +123,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ผืนที่ตื่นแล้ว ทุกรอยต่อที่เปิด สองฝั่งต้องเป็นพื้นชนิดเดียวกันทุกแถว (ถนนไม่ขาด ไม่มีกำแพงกั้น กฎเหล็กข้อ 52) */
  const seam=()=>{const o=[];LKS.forEach(k=>{const a=k.E[0],b=k.E[1],za=a.z==='mw1'?null:zones.get(a.z),zb=zones.get(b.z);if((za&&!za.g)||!zb||!zb.g)return;const m=a.w+k.sw,V=a.h===0||a.h===4,tl=(z,x,y)=>z?z.g[(y-z.Y0)*N+x-z.X0]:W1.tileL(x-W1.X0,y-W1.Y0);
    for(let v=-m;v<m;v++){const ta=V?tl(za,a.x+v,a.y):tl(za,a.x,a.y+v),tb=V?tl(zb,b.x+v,b.y):tl(zb,b.x,b.y+v);if(ta!==tb||!WK[ta]&&ta!==T.MEDIAN){o.push(k.id+' แถว '+v);break}}});return o};
- MW.reg('capital',{K,ZT,ZI,zones,KITS,LKS,HC,CC,H,F,asleep,load,put,del,fit,sz,houses,kitAt,kitBad,seam,selfT,ovl,sign,
-  init:()=>{zPut();lkPut();auPut();MW.npcPut(HND,DO);kitQ()},start:()=>{auPut();kitQ()},
+ MW.reg('capital',{K,ZT,ZI,zones,KITS,LKS,HC,CC,H,F,asleep,load,put,del,fit,sz,houses,kitAt,exPut,exDel,exBad,exIds,kitBad,seam,selfT,ovl,sign,
+  init:()=>{zPut();lkPut();auPut();MW.npcPut(HND,DO);ptPut();kitQ()},start:()=>{auPut();kitQ()},
   tick:now=>{if(now-(K.t||0)<2000)return;K.t=now;kitQ();if(!auOk())auPut()},
   dgh:is=>{selfT().concat(seam()).forEach(m=>is.push('เมืองหลวง: '+m))}});
  const R9=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'capital'},o||{}));
