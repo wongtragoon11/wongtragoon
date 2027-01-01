@@ -34,7 +34,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(m===MID){if(a!=='fwd'){U.ln=up?0:1;tell('ชานพัก ถอยกลับมาฝั่ง'+(up?'ลง'+nm(o,0):'ขึ้น'+nm(o,1)),1);return true}U.ln=up?1:0;face([-o.v[0],-o.v[1]]);tell('ชานพัก หันกลับแล้ว เดินหน้า'+(up?'ขึ้น':'ลง')+'ต่อ',1);return true}
    if(m>MID&&!U.ps){U.ps=1;mv(o.hi)}else if(m<MID&&U.ps){U.ps=0;mv(o.lo)}
    if(n===0||n===NS)tell((up?'ขึ้น':'ลง')+'บันได 14 ขั้น',1);return true}catch(e){bad('ก้าวบนบันได',e);return false}};
- const txt=()=>{const o=on();return o?(U.n===MID?'อยู่ที่ชานพักบันได ฝั่ง'+(U.ln?'ขึ้น'+nm(o,1):'ลง'+nm(o,0)):'อยู่บนบันได ขั้นที่ '+U.n+' จาก 14 ระหว่าง'+nm(o,0)+'กับ'+nm(o,1)):''};
+ const txt=()=>{const o=on();return o?(U.n===MID?'อยู่ที่ชานพักบันได ฝั่ง'+(U.ln?'ขึ้น'+nm(o,1):'ลง'+nm(o,0)):'อยู่บนบันได ขั้นที่ '+U.n+' จาก 14'):''};
  const where=(x,y)=>x===S.x&&y===S.y?txt():'';
  /* บอกทิศของบันไดเทียบกับที่หันอยู่ */
  const dirT=o=>{const i=DX.findIndex((a,j)=>a===o.v[0]&&DY[j]===o.v[1]),r=(i-S.f+8)&7;return ['ข้างหน้า','ขวาหน้า','ทางขวา','ขวาหลัง','ข้างหลัง','ซ้ายหลัง','ทางซ้าย','ซ้ายหน้า'][r]};

@@ -6,7 +6,7 @@
    5 คนรอบตัวได้ยินด้วยรหัส hmba.. (ตาราง AC ของ estateSystem.js) น้ำที่เปิดค้างดังตามระยะจากฝักบัวหรือก๊อก ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const DS=MW.sys.dist,W1=MW.sys.world;if(!DS||!W1)throw new Error('ไม่มีระบบแผนที่');
- const D={err:0,act:0,shw:0},U={R:null,cl:0,w:0,tp:0,sp:0,sh:0,fo:0,ri:0,wet:0,cw:0,lid:{},us:0,pa:0,fl:0,ha:0,tb:0,bz:0,nT:0,wt:0,on:0,sit:0,dn:0,at:'',ls:0,lf:0,lt:0},N4=[[0,-1],[1,0],[0,1],[-1,0]],N8=N4.concat([[1,-1],[1,1],[-1,1],[-1,-1]]);
+ const D={err:0,act:0,shw:0},U={R:null,cl:0,w:0,tp:0,sp:0,hr:0,fo:0,ri:0,wet:0,cw:0,lid:{},us:0,pa:0,fl:0,ha:0,tb:0,bz:0,nT:0,wt:0,on:0,sit:0,dn:0,at:'',ls:0,lf:0,lt:0},N4=[[0,-1],[1,0],[0,1],[-1,0]],N8=N4.concat([[1,-1],[1,1],[-1,1],[-1,-1]]);
  const bad=(w,e)=>{D.err++;MW.er('bath',w,e)},tell=(t,i)=>MW.tell(t,i===undefined?1:i),AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,HM=()=>MW.sys.home,ES=()=>MW.sys.estate;
  const fx=(g,at,gn)=>{try{const A=AUS();return !!(A&&A.fx&&A.fx(g,at||0,gn))}catch(e){return false}},net=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}},snd=(g,c,gn)=>{fx(g,0,gn);if(c)net(c)};
  /* ---------- ห้องน้ำและสามจุดในห้อง ---------- */
@@ -28,7 +28,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const hold=ms=>{U.bz=Date.now()+ms};
  /* ---------- ฝักบัว ---------- */
  const PT3=['แขน','ตัว','ขา'],TMP=['','น้ำเย็น','น้ำอุ่น','น้ำร้อน'];
- const shNext=()=>U.dn&&!U.w?(U.cl?'un':'x'):!U.cl&&!U.w?'un':!U.w&&!(U.ri&&!U.fo)?'on':U.w===1?'up':U.w===3?'dn':U.w&&U.sp<3?'sp':U.w&&!U.sh?'sh':U.w&&U.fo?'ri':U.w?'off':U.wet?'dry':'un';
+ const shNext=()=>U.dn&&!U.w?(U.cl?'un':'x'):!U.cl&&!U.w?'un':!U.w&&!(U.ri&&!U.fo)?'on':U.w===1?'up':U.w===3?'dn':U.w&&U.sp<3?'sp':U.w&&!U.hr?'sh':U.w&&U.fo?'ri':U.w?'off':U.wet?'dry':'un';
  const shMenu=t=>{const it=[{t:U.cl?'ใส่เสื้อผ้า':'ถอดเสื้อผ้า',a:'un'},U.w?{t:'ปิดน้ำ',a:'off'}:{t:'เปิดน้ำ',a:'on'}];if(U.w){if(U.w<3)it.push({t:'ปรับให้ร้อนขึ้น',a:'up'});if(U.w>1)it.push({t:'ปรับให้เย็นลง',a:'dn'})}it.push({t:U.sp<3?'ถูสบู่ที่'+PT3[U.sp]:'ถูสบู่ซ้ำ',a:'sp'},{t:'สระผม',a:'sh'},{t:'ล้างฟองออก',a:'ri'},{t:'เช็ดตัว',a:'dry'});open(t||'ฝักบัว '+(U.w?TMP[U.w]+'ไหลอยู่':'น้ำปิดอยู่'),it,shNext(),shDo)};
  const clWet=()=>{if(U.w&&!U.cl){U.cw=1;const X9=MW.sys.wx,B=X9&&X9.BW;if(B){B.w=100;B.on=1;B.sw=1;B.eT=Date.now()}return ' เสื้อผ้าเปียกหมดแล้ว'}return ''};
  const shDo=a=>{let t='';if(a==='un'){if(U.cl){U.cl=0;snd('mwcloth','hmbac');hold(1500);t='ใส่เสื้อผ้าแล้ว'+(U.fo?' ฟองยังติดตัวอยู่':U.wet?' ตัวยังเปียกอยู่':'')+clWet()}else{U.cl=1;snd('mwcloth','hmbac');hold(1500);t='ถอดเสื้อผ้าแล้ว'}}
@@ -36,9 +36,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   else if(a==='off'){U.w=0;fx('mwclick',0,.5);hold(500);t='ปิดน้ำแล้ว'+(U.fo?' ฟองยังติดตัวอยู่':'')}
   else if(a==='up'||a==='dn'){U.w=Math.max(1,Math.min(3,U.w+(a==='up'?1:-1)));fx('mwclick',0,.35);hold(300);t=TMP[U.w]+(U.w===3?' ร้อนลวกผิว':U.w===1?' เย็นจนสะดุ้ง':' กำลังดี')}
   else if(a==='sp'){if(!U.cl)t='ถอดเสื้อผ้าก่อน';else if(!U.wet)t='ตัวแห้งอยู่ สบู่ไม่ขึ้นฟอง เปิดน้ำก่อน';else{const p=PT3[U.sp%3];U.sp=Math.min(3,U.sp+1);U.fo=1;U.ri=0;snd('mwqsop','hmbas');hold(1700);t='ถูสบู่ที่'+p+'แล้ว'}}
-  else if(a==='sh'){if(!U.wet)t='ผมแห้งอยู่ เปิดน้ำก่อน';else{U.sh=1;U.fo=1;U.ri=0;snd('mwqsop','hmbas');fx('mwqsop',1.1);hold(2400);t='สระผมแล้ว ฟองเต็มหัว'}}
+  else if(a==='sh'){if(!U.wet)t='ผมแห้งอยู่ เปิดน้ำก่อน';else{U.hr=1;U.fo=1;U.ri=0;snd('mwqsop','hmbas');fx('mwqsop',1.1);hold(2400);t='สระผมแล้ว ฟองเต็มหัว'}}
   else if(a==='ri'){if(!U.w)t='น้ำปิดอยู่ เปิดน้ำก่อน';else if(!U.fo)t='ไม่มีฟองให้ล้าง';else{U.fo=0;U.ri=1;fx('mwpplay',0,.6);hold(2600);t='ล้างฟองออกหมดแล้ว'}}
-  else if(a==='dry'){if(U.w)t='น้ำยังไหลอยู่ ปิดน้ำก่อน';else if(!U.wet)t='ตัวแห้งอยู่แล้ว';else if(U.fo)t='ฟองยังติดตัวอยู่ เปิดน้ำล้างก่อน';else{U.wet=0;snd('mwqblk','hmbac',.5);hold(2000);const n=Date.now(),L=LF();D.shw++;if(U.sp>=3&&U.ri&&n-U.ls>1800000){U.ls=n;if(L)L.add({ene:80});t='เช็ดตัวแห้งแล้ว สะอาด สดชื่นขึ้น 8'}else t='เช็ดตัวแห้งแล้ว'+(U.sp>=3&&U.ri?'':' ยังไม่ได้ถูสบู่ให้ทั่ว');U.sp=0;U.sh=0;U.ri=0;U.dn=1}}
+  else if(a==='dry'){if(U.w)t='น้ำยังไหลอยู่ ปิดน้ำก่อน';else if(!U.wet)t='ตัวแห้งอยู่แล้ว';else if(U.fo)t='ฟองยังติดตัวอยู่ เปิดน้ำล้างก่อน';else{U.wet=0;snd('mwqblk','hmbac',.5);hold(2000);const n=Date.now(),L=LF();D.shw++;if(U.sp>=3&&U.ri&&n-U.ls>1800000){U.ls=n;if(L)L.add({ene:80});t='เช็ดตัวแห้งแล้ว สะอาด สดชื่นขึ้น 8'}else t='เช็ดตัวแห้งแล้ว'+(U.sp>=3&&U.ri?'':' ยังไม่ได้ถูสบู่ให้ทั่ว');U.sp=0;U.hr=0;U.ri=0;U.dn=1}}
   shMenu(t)};
  /* ---------- อ่างล้างหน้า ---------- */
  const skNext=()=>!U.tp?'on':U.ha?'ha':U.tb===1?'tb':Date.now()-U.lf>600000?'fa':'off';
@@ -74,7 +74,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(U.w&&nearP(U.P)&&now-(U.nS||0)>7800){U.nS=now;net('hmbaw')}if(U.tp&&nearP(U.P2)&&now-(U.nT2||0)>6000){U.nT2=now;net('hmbat')}
   if(k&&now-U.wT>600000){U.w=0;U.tp=0;tell('ปิดน้ำที่ลืมไว้แล้ว',0)}
   const s=sitT();if(s&&!U.us&&now-s.t0>5000){U.us=1;U.ha=1;U.fl=0;U.pa=0;tell('เสร็จธุระแล้ว'+MW.hint('tpa394','Enter หยิบกระดาษ','แตะ หยิบกระดาษ'))}};
- const off=()=>{U.w=0;U.tp=0;flow('mwbs',0);flow('mwbt',0);U.on=0;U.R=null;U.at='';U.cl=0;U.fo=0;U.wet=0;U.us=0;U.sp=0;U.sh=0;U.ri=0;U.tb=0;U.dn=0};
+ const off=()=>{U.w=0;U.tp=0;flow('mwbs',0);flow('mwbt',0);U.on=0;U.R=null;U.at='';U.cl=0;U.fo=0;U.wet=0;U.us=0;U.sp=0;U.hr=0;U.ri=0;U.tb=0;U.dn=0};
  const CODES=['hmbac','hmbas','hmbab','hmbal','hmbap','hmbaf','hmbaw','hmbat'];
  const put=()=>{let f=0;const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(walkS)){A9.push(walkS);f++}const Q=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q.includes(sndNeed)){Q.push(sndNeed);f++}return f},ok=()=>Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(walkS)&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed);
  const ALLT=()=>Object.values(NM).concat(PT3,TMP.slice(1),['ปรับให้ร้อนขึ้น','ล้างฟองออก','บีบยาสีฟันใส่แปรง','หยิบกระดาษเช็ด','ฝาชักโครกปิดอยู่ ยกฝาก่อน']);

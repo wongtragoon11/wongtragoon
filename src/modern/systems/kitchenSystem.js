@@ -2,7 +2,7 @@
    1 ครัวทุกครัวในบ้านและคอนโดใช้ไฟล์นี้ไฟล์เดียว Enter ที่ครัวเลือกว่าจะจับอะไร กาต้มน้ำ ไมโครเวฟ เขียง เตา ตู้เย็น ทุกอย่างทำงานของมันเองพร้อมกันได้ ต้มน้ำไปหั่นผักไปได้ เดินไปที่อื่นแล้วกลับมาได้
    2 กาต้มน้ำ: เติมน้ำ กดสวิตช์ รอเดือดจริง กาตัดไฟเอง ฉีกบะหมี่ถ้วยแล้วเทน้ำเอง  ไมโครเวฟ: เปิดประตู วาง ปิด ตั้งเวลา เริ่ม หยิบออก น้อยไปยังเย็น นานไปแห้ง
    3 เขียง: หยิบผักจากสวนของตัวเองในกระเป๋า ล้าง หั่นทีละครั้ง  เตา: ตั้งกระทะ จุดไฟ ใส่น้ำมัน ใส่ผักตอนร้อน คนเอง ปรุง ปิดไฟ ตักใส่จาน ไม่คนก็ไหม้ ตั้งหม้อต้มบะหมี่ใส่ผักก็ได้
-   4 จานที่ทำเสร็จถือไปนั่งกินทีละคำ (นั่งด้วย Z แล้ว Enter) อิ่มตามฝีมือ ไม่เข้ากระเป๋า ขายไม่ได้ จึงไม่มีเงินหรือของงอก ผักและบะหมี่หายจากกระเป๋าด้วยเหตุ mfck
+   4 จานที่ทำเสร็จถือไปนั่งกินทีละคำ (นั่งด้วย Z แล้ว Enter) อิ่มตามฝีมือ ไม่เข้ากระเป๋า ขายไม่ได้ จึงไม่มีเงินหรือของงอก ผักและบะหมี่หายจากกระเป๋าด้วยเหตุ meat (กินหรือดื่ม) ซึ่งเซิร์ฟเวอร์รู้จักอยู่แล้ว
    5 คนรอบตัวได้ยินด้วยรหัส hmka.. (ตาราง AC ของ estateSystem.js) ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const W1=MW.sys.world;if(!W1)throw new Error('ไม่มีระบบแผนที่');
@@ -10,7 +10,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const bad=(w,e)=>{D.err++;MW.er('kitchen',w,e)},tell=(t,i)=>MW.tell(t,i===undefined?1:i),AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,HM=()=>MW.sys.home,ES=()=>MW.sys.estate,ST=()=>{const q=MW.sys.state&&MW.sys.state.ST;return q&&q.has()?q:null};
  const fx=(g,at,gn)=>{try{const A=AUS();return !!(A&&A.fx&&A.fx(g,at||0,gn))}catch(e){return false}},net=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}},snd=(g,c,gn)=>{fx(g,0,gn);if(c)net(c)};
  const bag=id=>{const s=ST();return s?((s.get('bag')||{})[id]|0):0},nm=id=>{const s=ST(),d=s&&s.MWI&&s.MWI[id];return d?d.n:id},VEG=()=>{const F=MW.sys.farm;return F&&F.CR?F.CR:[]},vOf=id=>VEG().find(c=>c.o===id)||null,FRY=['mg','cs','kl','yb','cb'],RAW=['lt','cu'];
- const use=id=>{const s=ST();return !!s&&s.tx(d=>{if(!((d.bag[id]|0)>0))return false;s.why('mfck,'+id);d.bag[id]--;if(!d.bag[id])delete d.bag[id]},true)};
+ const use=id=>{const s=ST();return !!s&&s.tx(d=>{if(!((d.bag[id]|0)>0))return false;s.why('meat,'+id);d.bag[id]--;if(!d.bag[id])delete d.bag[id]},true)};
  /* ---------- ครัวที่ยืนอยู่ ---------- */
  const kit=()=>{try{if(!MW.inMw)return null;const h=HM();if(W1.loc(S.x,S.y)){if(!h||!h.H||!h.H.in)return null;const o=h.cur?h.cur():null;/* จุดที่ใกล้ที่สุดเท่านั้น ยืนตรงประตูห้องที่ติดครัว Enter เป็นของประตู */return o&&o.ck==='kitch'?{id:'cd'+h.H.z,P:[o.x,o.y],cd:1,n:'มุมครัว'}:null}
   const w=W.find(w=>w.npc==='mwek'&&w.kid&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1);return w?{id:w.kid+'|'+w.x+','+w.y,P:[w.x,w.y],kid:w.kid,n:w.n||'ครัว',w}:null}catch(e){bad('หาครัว',e);return null}};
