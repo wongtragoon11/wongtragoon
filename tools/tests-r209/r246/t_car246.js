@@ -25,7 +25,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   const M1 = { z: 'mw1', n: RC.n, ox: RC.ox, oy: RC.oy }, B2 = RB.find(b => b.z === 'mw2'), B3 = RB.find(b => b.z === 'mw3'), B4 = RB.find(b => b.z === 'mw4');
   // ---------- ก ผังและตัวกัน ----------
   let r = await A.ev(`(()=>{const D=${DS},Cs=${CR};return {rc:D.rcT(),ds:D.selfT(),cs:Cs.selfT(),pts:D.RCB.map(b=>b.p),cz:Object.keys(D.CARZ)}})()`);
-  T('ก1 ร้านเช่ารถและปั๊มน้ำมันครบ 3 สาขา (แสงตะวัน ซอยท่าเรือ ถนนโรจนะ) ผังตรงต้นฉบับ จุดครบ ข้อทดสอบตัวเองของตัวสร้างเมืองและระบบรถผ่าน', RB.length === 3 && !!B2 && !!B3 && !!B4 && r.rc.length === 0 && r.ds.length === 0 && r.cs.length === 0 && r.pts.every(n => n === 4) && r.cz.join() === 'mw2,mw3,mw4', { RB, r });
+  T('ก1 ร้านเช่ารถและปั๊มน้ำมันครบ 3 สาขา (แสงตะวัน ซอยท่าเรือ ถนนโรจนะ) ผังตรงต้นฉบับ จุดครบ ข้อทดสอบตัวเองของตัวสร้างเมืองและระบบรถผ่าน', RB.length === 3 && !!B2 && !!B3 && !!B4 && r.rc.length === 0 && r.ds.length === 0 && r.cs.length === 0 && r.pts.every(n => n === 4) && r.cz.slice(0, 3).join() === 'mw2,mw3,mw4'/* รอบ 380: ผืนของเมืองหลวงต่อท้าย */, { RB, r });
   // ---------- ข ร้านเช่ารถรื่นรมย์เดิมยังเช่าและคืนได้ ----------
   r = await counter(M1); let y = [];
   T('ข1 ร้านเช่ารถรื่นรมย์เดิม กด Enter ที่เคาน์เตอร์ เมนูชื่อเดิม', r.mode === 'menu' && /^เคาน์เตอร์ร้านเช่ารถรื่นรมย์$/.test(r.t), r);
@@ -68,7 +68,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   r = await board(); let tl = 0; while (r.h !== 6 && tl++ < 4) { await hearA(() => key(A, 'ArrowLeft', 700), 200); r = await car() } const x0 = r.x; await hearA(() => key(A, '1', 500), 200);
   y = await hearA(async () => { await hold('ArrowUp', 16000); await hold('ArrowDown', 2500) }, 300); r = await car();
   // รอบ 362 (ผู้บงการสั่ง 27 ธ.ค. 2569 15:27 ย่านอื่นต้องขับรถไปถึงกันได้): ปลายถนนที่ต่อกันขับข้ามได้และไม่เตือนว่าสุดเขต ปลายที่ไม่ต่อกับอะไรยังหยุดเหมือนเดิม
-  const ed = await A.ev(`(()=>{const X=${CR},C=X.C,K=[C.x,C.y,C.h,C.tr],o=[];try{for(const q of [[12620,40302,6],[12012,40303,6]]){C.x=q[0];C.y=q[1];C.h=q[2];C.tr=[q.slice()];o.push(X.freeAhead(60)[1])}}finally{[C.x,C.y,C.h,C.tr]=K}return o})()`);
+  const ed = await A.ev(`(()=>{const X=${CR},C=X.C,K=[C.x,C.y,C.h,C.tr],o=[];try{for(const q of [[12620,40302,6],[13189,40292,2]]/* รอบ 380: ฝั่งตะวันตกของย่านรื่นรมย์ต่อกับทางหลวงแล้ว ปลายที่ยังไม่ต่อกับอะไรคือฝั่งตะวันออกของย่านแสงตะวัน */){C.x=q[0];C.y=q[1];C.h=q[2];C.tr=[q.slice()];o.push(X.freeAhead(60)[1])}}finally{[C.x,C.y,C.h,C.tr]=K}return o})()`);
   T('ง2 เลี้ยวซ้ายหันไปทางตะวันตก เข้าเกียร์ 1 เหยียบคันเร่ง รถวิ่งข้ามไปย่านรื่นรมย์ ได้ยินว่าเข้าย่านใหม่ ไม่ถูกเตือนว่าข้างหน้าสุดเขต ปลายถนนที่ไม่ต่อกับอะไรรถยังไปต่อไม่ได้ เดินเท้าข้ามได้เลยไม่มีกำแพง', wk[0] < 12601 && wk[1] === 'mw1' && wk[2] === 0 && !wy.some(t => /กด Enter|ชน/.test(t)) && r.h === 6 && r.x < 12600 && r.z === 'mw1' && r.one && y.some(t => /เข้าสู่/.test(t) && /ย่านรื่นรมย์/.test(t)) && !y.some(t => /สุดเขตย่าน|ชน/.test(t)) && ed[0] === '' && !!ed[1], { wk, wy, x0, r, ed, y: y.filter(t => /สุด|ชน|ขอบ|เข้าสู่/.test(t)).slice(-4) });
   // ---------- จ เติมน้ำมันที่ปั๊มของสาขาแสงตะวัน คืนรถที่สาขาแสงตะวัน ----------
   await A.ev(`(${CR}.C.f=5,1)`); const pg = { x: B2.ox + RC.pump[0][0], y: B2.oy + RC.pump[0][1], n: 'ตู้จ่ายน้ำมันหมายเลข 1' };

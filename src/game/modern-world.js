@@ -163,6 +163,9 @@ try{(()=>{
 
 //#include [game 002739] src/modern/systems/isleSystem.js
 
+// รอบ 380: แกนเมืองหลวงและทางหลวงเข้าเมือง ต้องโหลดหลังตัวสร้างเมือง
+//#include [game 002741] src/modern/systems/capitalSystem.js
+
 //#region [game 002740] ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์
 /* ===== จบบล็อกโลกปัจจุบันและโลกมนุษย์ (รอบ 230) ===== */
 
@@ -192,5 +195,20 @@ try{(()=>{
 // รอบ 379: พิมพ์ถามชาวเมืองแล้วเขาตอบเป็นเสียง (เรียกชาวเมืองตอนใช้งานเท่านั้น โหลดก่อนได้)
 //#include [game 002742] src/modern/systems/peopleAskSystem.js
 
-// รอบ 379: คนในเมืองหลวง (เรียกชาวเมืองตอนใช้งานเท่านั้น โหลดก่อนได้)
-//#include [game 002741] src/modern/systems/capitalPeopleSystem.js
+// รอบ 380: ระบบของเมืองหลวง ไฟล์ของแชตงาน ข ถึง ช (เจ้าของไฟล์แก้ไฟล์ตัวเองเท่านั้น ห้ามแก้บรรทัดพวกนี้)
+//#include [game 003230] src/modern/systems/capitalPlan.js
+
+//#include [game 003240] src/modern/systems/queueSystem.js
+
+//#include [game 003250] src/modern/systems/bankSystem.js
+
+//#include [game 003260] src/modern/systems/officeSystem.js
+
+//#include [game 003270] src/modern/systems/hospitalSystem.js
+
+//#include [game 003280] src/modern/systems/estateSystem.js
+
+//#include [game 003290] src/modern/systems/bizSystem.js
+
+//#include [game 003300] src/modern/systems/capitalPeopleSystem.js
+

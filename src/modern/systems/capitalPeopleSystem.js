@@ -22,8 +22,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่พบแกน�
  /* ---------- สถานที่ของย่าน: หลังที่มีช่อง act เรียงตามรหัส จำไว้จนจำนวนจุดในแผนที่เปลี่ยน ---------- */
  const PC={};
  const places=z=>{const n=typeof W!=='undefined'&&Array.isArray(W)?W.length:0,c=PC[z],now=Date.now();if(c&&now-c.t<(c.n===n?60000:4000))return c.a;const M=new Map();try{for(const w of W)if(w&&w.kid&&!w.pp&&w.z===z){const o=M.get(w.kid);if(o)o.push(w);else M.set(w.kid,[w])}}catch(e){bad('หาอาคาร',e)}
-   const K=MW.kits||{},HL=(()=>{try{const f=MW.sys.capital&&MW.sys.capital.houses;return f?f(z)||[]:[]}catch(e){return []}})(),KO={};HL.forEach(h=>{if(h&&h.kid)KO[h.kid]=h});const a=[];
-   [...M.keys()].sort().forEach(id=>{const L=M.get(id),h=KO[id],k=K[h&&h.k||L[0].kk||'']||null,act=k&&k.act||L[0].act||'';if(!act||AK.indexOf(act)<0)return;a.push({id,act,role:k&&k.role||L[0].role||ROLE[act]||'',hr:k&&k.hr||null,win:Math.max(1,Math.min(12,k&&k.win||(QA.has(act)?2:1))),x:L[0].x,y:L[0].y,n:h&&h.n||L[0].hn||'',pts:L.length,cells:null})});
+   const K=MW.kits||{},kg=q=>K instanceof Map?K.get(q):K[q],HL=(()=>{try{const f=MW.sys.capital&&MW.sys.capital.houses;return f?f(z)||[]:[]}catch(e){return []}})(),KO={};HL.forEach(h=>{if(h&&h.kid)KO[h.kid]=h});const a=[];
+   [...M.keys()].sort().forEach(id=>{const L=M.get(id),h=KO[id],k=kg(h&&h.k||L[0].kit||L[0].kk||'')||null,act=k&&k.act||L[0].act||'';if(!act||AK.indexOf(act)<0)return;a.push({id,act,role:k&&k.role||L[0].role||ROLE[act]||'',hr:k&&k.hr||null,win:Math.max(1,Math.min(12,k&&k.win||(QA.has(act)?2:1))),x:L[0].x,y:L[0].y,n:h&&h.n||L[0].hn||'',pts:L.length,cells:null})});
    const same=c&&c.a.length===a.length&&a.every((p,i)=>p.id===c.a[i].id&&p.x===c.a[i].x&&p.y===c.a[i].y);PC[z]={t:now,n,a:same?c.a:a};if(!same)delete PLC[z];return PC[z].a};
  const openAt=(p,t)=>{if(!p.hr)return true;const h=hrAt(t);return p.hr[0]<=p.hr[1]?h>=p.hr[0]&&h<p.hr[1]:h>=p.hr[0]||h<p.hr[1]};
  /* ---------- แบ่งคนลงย่านของช่วงที่ b ---------- */
