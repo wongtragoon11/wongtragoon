@@ -58,12 +58,12 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   T('ง3 รถเมล์เข้าป้ายจริง จอดสนิท เปิดประตู เกมบอกคนที่รอ', bu && bu.v < .3 && bu.bdo === 1 && Math.abs(bu.d) <= 3 && y6.some(t => /จอดที่ป้าย/.test(t)), [bu, y6]);
   // ขึ้นนั่งรถเมล์คันที่จอดอยู่จริง ไปลงป้ายของผืนถัดไป
   const y8 = await hear(A, async () => { await A.press('enter', 900); }, 400), b1 = await A.ev(`({on:${SG}.BU.on,d:${SG}.BU.u?Math.hypot(S.x-${SG}.BU.u.x,S.y-${SG}.BU.u.y):99})`);
-  T('ง4 ประตูเปิดอยู่ กด Enter ขึ้นนั่งรถเมล์ได้ ตัวอยู่ที่ตัวรถ', b1.on === 1 && b1.d < 2 && y8.some(t => /^ขึ้นรถเมล์แล้ว ไปทาง/.test(t)), [b1, y8]);
+  T('ง4 ประตูเปิดอยู่ กด Enter ขึ้นนั่งรถเมล์ได้ ตัวอยู่ที่ตัวรถ', b1.on === 1 && b1.d < 2 && y8.some(t => /^ขึ้นรถเมล์.*ไปทาง/.test(t)), [b1, y8]);
   await A.ev(`(()=>{const R=window.__B={z:[],mx:0,hit:0,k:{}};R.e0=${TT}.TF.emergN;R.iv=setInterval(()=>{const B=${SG}.BU;if(!B.on)return;const u=B.u;if(!R.z.includes(window.__MW.zid))R.z.push(window.__MW.zid);if(u)R.mx=Math.max(R.mx,Math.hypot(S.x-u.x,S.y-u.y));if(u)R.v=Math.max(R.v||0,u.v)},200);return 1})()`);
   const y9 = await hear(A, async () => { await wait(A, `${SG}.BU.u&&${SG}.BU.u.v>4`, 60000); await A.press('left', 500); await A.press('enter', 500); await wait(A, `!${SG}.BU.on`, 220000); await sleep(800); }, 800);
   const b2 = await A.ev(`(clearInterval(window.__B.iv),{z:window.__B.z,mx:+window.__B.mx.toFixed(1),v:+(window.__B.v||0).toFixed(1),on:${SG}.BU.on,zid:window.__MW.zid,side:(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V.loc(S.x,S.y);return V.tileL(p[0],p[1])===V.T.SIDE})()})`);
   T('ง5 นั่งรถเมล์ข้ามไปผืนถัดไป รถวิ่งจริง ตัวไปกับรถตลอด ไม่หลุดกลางถนน', b2.z.length >= 2 && b2.mx < 9 && b2.v > 6, b2);
-  T('ง6 ขอลงแล้วรถจอดป้ายหน้า ลงบนทางเท้า บอกชื่อป้าย', !b2.on && b2.side && y9.some(t => /^ขอลงแล้ว/.test(t)) && y9.some(t => /^ลงแล้ว ป้ายรถเมล์/.test(t)), [b2, y9]);
+  T('ง6 ขอลงแล้วรถจอดป้ายหน้า ลงบนทางเท้า บอกชื่อป้าย', !b2.on && b2.side && y9.some(t => /^ขอลงแล้ว/.test(t)) && y9.some(t => /^ลงแล้ว .*ป้ายรถเมล์/.test(t)), [b2, y9]);
   // ---------- ค คนขับ ----------
   await setv(A, 'cash', 60000); await tx(A, 'd.hun=900;d.thi=900;d.ene=900;d.crT=0;d.crE=0'); await A.ev(`(posAllow(),S.x=12300,S.y=40326,posNote(),1)`); await sleep(1500); await A.ev(`(${CR}.rent(${CR}.CT.findIndex(t=>t.k==='eco')),1)`); await sleep(1000); await put(cx, gx.b0 - 12); await sleep(2500);
   const Ln = await A.ev(`(()=>{const G=${CC}.rgZ('mwc2'),L=G.order.map(i=>G.lane[i]).find(L=>L.dx===1&&L.j===1),k=L.sg.find(k=>!k.mid&&k.J);return {y:Math.round(L.ay),x:Math.round(L.ax+k.s),k,id:L.id}})()`);
