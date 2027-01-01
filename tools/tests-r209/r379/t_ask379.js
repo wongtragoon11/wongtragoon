@@ -19,7 +19,8 @@ const near = (A, dx, dy) => A.ev(`(()=>{const e=Object.values(${PP}.E)[0];e.hold
   const ask = async (t, re, w) => { for (const P of X) await P.ev(`(${PP}.PS.ev.length=0,1)`); const n0 = await A.ev('window.__SAYS.length'); await typeMap(A, t); const hit = await wait(A, `${PP}.PS.ev.some(e=>e[1]===${J(c0[0])}||e[1]===${J(ck)})`, 9000); await wait(B, `${PP}.PS.ev.some(e=>e[1]===${J(c0[0])}||e[1]===${J(ck)})`, 6000); const a = await evs(A), b = await evs(B), y = await A.ev(`window.__SAYS.slice(${n0}).map(x=>x[1])`);
     K(hit && a.length === 1 && re.test(a[0][1]), w + ' ตอบตรงเรื่อง 1 ประโยค', { a, y }); K(a.length && b.length === 1 && b[0][2] === a[0][2], w + ' อีกเครื่องได้ยินประโยคเดียวกัน', { a, b }); K(!badSay(y).length && !y.some(s => /พูดว่า/.test(s)), w + ' ไม่อ่านข้อความซ้ำกับเสียง', y); await sleep(4200) };
   await ask('คุณชื่ออะไรครับ', /^pl\.name$/, 'ข1 ถามชื่อ'); await ask('ทำงานอะไรเหรอ', /^job\.is$/, 'ข2 ถามงาน'); await ask('จะไปไหนครับ', /^st\.toShop$/, 'ข3 ถามว่าไปไหน');
-  const wx = await A.ev(`${PP}.wxS()`); await ask('วันนี้อากาศเป็นไงบ้าง', new RegExp('^wx\\.' + wx + '$'), 'ข4 ถามอากาศ');
+  await A.ev(`(()=>{window.__wx=[];const f=()=>{const w=${PP}.wxS();if(window.__wx.indexOf(w)<0)window.__wx.push(w)};f();window.__wxi=setInterval(f,250);return 1})()`); await ask('วันนี้อากาศเป็นไงบ้าง', /^wx\.(hot|fine|cool|drz|rain|thun|wet)$/, 'ข4 ถามอากาศ');
+  { const w = await A.ev('(clearInterval(window.__wxi),window.__wx)'), g = await A.ev(`${AK}.AS.last.tag`); K(w.includes(g.slice(3)), 'ข5 คำตอบเรื่องอากาศตรงกับอากาศจริงในช่วงที่ถาม', [w, g]) }
   // ค ไม่ตอบมั่ว ไม่แทรก
   const quiet = async (t, w) => { for (const P of X) await P.ev(`(${PP}.PS.ev.length=0,1)`); await typeMap(A, t); await sleep(4500); const a = await evs(A); K(!a.length, w, a) };
   await quiet('เมื่อวานผมตกปลาได้สามตัว', 'ค1 เล่าเรื่องที่ไม่ใช่คำถาม ไม่แทรก');
