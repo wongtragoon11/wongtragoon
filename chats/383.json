@@ -24,8 +24,10 @@
   "server/test/t_bank381.js",
   "server/test/t_estate383.js",
   "server/test/t_limit298.js",
+  "src/game/audio-engine.js",
   "src/game/modern-world.js",
   "src/game/sect-npc-system.js",
+  "src/game/system-keeper.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/modern/core/engine.js",
@@ -52,6 +54,7 @@
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/money-tables.js",
+  "tools/ownercan.js",
   "tools/precheck.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r267/thmode.js",
@@ -60,9 +63,11 @@
   "tools/tests-r209/r381/t_city381.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/core383.js",
-  "tools/tests-r209/r383/t_home383.js"
+  "tools/tests-r209/r383/t_home383.js",
+  "voice/q381.ec59a61aef.bin",
+  "voice/q381.json"
  ],
- "t": 1798796938780,
+ "t": 1798797034701,
  "branch": "round383",
- "sha": "4c5a83ad4549"
+ "sha": "74e35a941684"
 }
