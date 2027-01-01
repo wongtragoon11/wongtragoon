@@ -95,7 +95,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   if(!b)return null;let p=[b.x,b.y],q=b.f;while(q&&!(q[0]===S.x&&q[1]===S.y)){p=q;q=pv.get(K(q[0],q[1]))}b.s=[p[0]-S.x,p[1]-S.y];return b};
  const nav=g=>{try{const I=meW();if(!I||!g)return null;D.nav++;if(U.dv)dvOff();const e=exits(I,g.plx?null:g);return e?e.s:null}catch(e){bad('ทางขึ้นจากน้ำ',e);return null}};
  /* ---------- พื้นและที่อยู่ (ทุกเครื่องคิดเหมือนกันจากพิกัด) ---------- */
- const surf=(x,y)=>{const I=wAt(x,y);return I?lvD(dep(I,x,y))<=1?'water':'m9swm':''};
+ const surf=(x,y)=>{const I=wAt(x,y);return I?lvD(dep(I,x,y))<=1?'water':'mwswm':''};
  const where=(x,y)=>{const I=wAt(x,y);return I?'อยู่ใน'+I.n+(I.B&&I.B.n&&I.B.n!==I.n?' '+I.B.n:''):''};
  const meTxt=()=>{const I=meW();if(!I)return '';const d=dep(I,S.x,S.y),e=exits(I,null);return 'อยู่ใน'+I.n+' '+(U.dv?'ใต้น้ำ':LVT[lvD(d)])+' ลึก '+mT(d)+(e?' ขอบ'+dirP(e):'')};
  /* ---------- ปุ่มระหว่างอยู่ในน้ำ คืน true = จัดการแล้ว ---------- */
@@ -116,11 +116,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(!U.cl&&isP(I)&&(I.k==='fac'||I.k==='ppool')&&/ปิด/.test(no(I))){U.cl=1;tell('สระปิดแล้ว ขึ้นจากสระได้เลย')}}catch(e){bad('ลูปในน้ำ',e)}};
  const leave=()=>{if(U.on)end(1);U.bz=0;und(0);if(AM.on)try{HOOK.bedSet('mwpl',null,0);AM.on=0}catch(e){}AM.near=null;AM.nt=0};
  /* ---------- ลงทะเบียน: พื้นน้ำลึก จุดบันไดสระ ชุดเสียง ---------- */
- const STR=[1,2,3,4,5,6].map(i=>'r_mwpstr_'+i),SF9={set:'m9str',r:1,g:.28},SN9='น้ำลึก';
+ const STR=[1,2,3,4,5,6].map(i=>'r_mwpstr_'+i),SF9={set:'mwpst9',r:1,g:.28},SN9='น้ำลึก';
  const HND={mwpld:w=>ladder(w)},DO={mwpld:'ลงบันไดสระ'};
- const put=()=>{let f=MW.npcPut(HND,DO);try{const A=window.__AUDIO;if(A&&A.FT&&A.FSURF){const s=A.FT[SF9.set];if(!Array.isArray(s)||s.length!==STR.length||s.some((n,i)=>n!==STR[i])){A.FT[SF9.set]=STR.slice();f++}const P=A.FSURF.m9swm;if(!P||P.set!==SF9.set||P.g!==SF9.g){A.FSURF.m9swm=Object.assign({},SF9);f++}}const N=window.__SURF&&window.__SURF.SURFN;if(N&&N.m9swm!==SN9){N.m9swm=SN9;f++}}catch(e){bad('ลงทะเบียนพื้นน้ำ',e)}
+ const put=()=>{let f=MW.npcPut(HND,DO);try{const A=window.__AUDIO;if(A&&A.FT&&A.FSURF){const s=A.FT[SF9.set];if(!Array.isArray(s)||s.length!==STR.length||s.some((n,i)=>n!==STR[i])){A.FT[SF9.set]=STR.slice();f++}const P=A.FSURF.mwswm;if(!P||P.set!==SF9.set||P.g!==SF9.g){A.FSURF.mwswm=Object.assign({},SF9);f++}}const N=window.__SURF&&window.__SURF.SURFN;if(N&&N.mwswm!==SN9){N.mwswm=SN9;f++}}catch(e){bad('ลงทะเบียนพื้นน้ำ',e)}
   const Q=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q.includes(sndNeed)){Q.push(sndNeed);f++}if(MW.inWater!==inW){MW.inWater=inW;f++}return f};
- const ok=()=>{try{const A=window.__AUDIO,N=window.__SURF&&window.__SURF.SURFN;return MW.npcOk(HND,DO)&&MW.inWater===inW&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed)&&(!A||!A.FT||!A.FSURF||(!!A.FSURF.m9swm&&A.FSURF.m9swm.set===SF9.set&&Array.isArray(A.FT.m9str)&&A.FT.m9str.length===STR.length))&&(!N||N.m9swm===SN9)}catch(e){return false}};
+ const ok=()=>{try{const A=window.__AUDIO,N=window.__SURF&&window.__SURF.SURFN;return MW.npcOk(HND,DO)&&MW.inWater===inW&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed)&&(!A||!A.FT||!A.FSURF||(!!A.FSURF.mwswm&&A.FSURF.mwswm.set===SF9.set&&Array.isArray(A.FT.mwpst9)&&A.FT.mwpst9.length===STR.length))&&(!N||N.mwswm===SN9)}catch(e){return false}};
  const CODES=['mwpji','mwpli','mwplo','mwpst','mwpsp','mwpdi','mwpsf'];
  /* ---------- คู่มือและข่าว ---------- */
  const H389='รอบ 389: สระว่ายน้ำลงไปเล่นได้จริง เดินในน้ำ ว่าย ดำน้ำ และตีน้ำเล่น',TT389='สระว่ายน้ำและการลงน้ำ';
