@@ -28,6 +28,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   const dc = await A.ev(`${CR}.doorCell()`); await A.ev(`(walk=false,posAllow(),S.x=${dc[0]},S.y=${dc[1]},posNote(),mode='play',mn=null,1)`); await sleep(400);
   await hearA(() => key(A, 'Enter', 1500), 300); await hearA(() => key(A, '3', 1200), 300); r = await dv();
   T('ค1 เดินไปที่ประตูรถเช่า กด Enter ขึ้นนั่งที่คนขับ กด 3 สตาร์ทเครื่อง', r.drv && r.eng, r);
+  await A.ev(`(${PH}.DV.far=0,1)`); /* รอบ 380 (B380-07): ชุดนี้วัดงานในเมืองเดียวแบบชุด t_car246 ตั้งแต่มีเมืองหลวง งานสุ่มไปไกลได้ 5 แผนที่ รถถึงหลัง 200 วินาทีที่ชุดรอ งานข้ามเมืองวัดในชุด t_job374 กับ t_town368 */
   await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); r = await dv();
   T('ค2 เปิดรับงานในแอปขับรถรับส่งผู้โดยสาร เกมบอกวิธีรับงาน', r.on === 1 && y.some(t => /เปิดรับงานขับรถแล้ว .*ได้งานรับส่งผู้โดยสาร/.test(t)), { r, y });
   await playMode(A); await key(A, 'c', 450); await pick(A, /^แอปไรเดอร์ส่งอาหาร/); y = await hearA(() => pick(A, /^เปิดรับงาน/), 400);
@@ -58,7 +59,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   // ---------- ซ ทิ้งผู้โดยสารไว้ในรถ (เร่งเวลา) ----------
   await app(); await pick(A, /^เปิดรับงาน/); await A.ev(`(${PH}.DV.next=0,1)`); await wait(A, `!!${PH}.DV.off`, 15000);
   await playMode(A); await key(A, 'c', 450); await pick(A, /^มีงานขับรถรอกดรับ/);
-  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */
+  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;const far=w=>Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y));if(far(a.j.d)<80){const w=${PH}.dvPts(window.__MW.zid).filter(w=>far(w)>=80).sort((p,q)=>far(p)-far(q))[0];if(w){a.j.d.x=w.x;a.j.d.y=w.y}}}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด รอบ 380 (B380-07): ย้ายจุดรับมาที่รถแล้ว ที่หมายต้องยังห่างจุดรับไม่น้อยกว่า 80 ก้าวเหมือนที่เกมสุ่มเอง (DVMIN) ไม่อย่างนั้นรถที่จอดอยู่ใกล้ที่หมายส่งถึงทันที ข้อนี้จึงไม่มีผู้โดยสารให้ทิ้ง (ตก 2 จาก 10 เครื่อง) */
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000); const c1 = (await dv()).cash;
   await playMode(A); y = await hearA(() => key(A, 'Escape', 1500), 400); r = await dv();
   const warn = y.some(t => /^ยังส่งไม่ถึง กลับมานั่งที่คนขับใน 2 นาที$/.test(t));
