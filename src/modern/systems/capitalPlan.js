@@ -148,11 +148,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const ar=(k,o)=>{P.ar[k]=Object.assign({n:'',sf:'',bk:'',bt:''},o)},R=(a,b,x,y,t,k)=>{if(a<=x&&b<=y)G.push([a,b,x,y,t,k])};
   ar('xw',{n:'บนทางม้าลาย',sf:'m5cross'});
   const cnt={},nm=(k,n)=>{const b=n||(K[k]?K[k].n:NAM[k]||BRN[k]||k),t=b+(hw?'ทางหลวง ช่วงที่ '+id.slice(3):SH(P.n));cnt[t]=(cnt[t]||0)+1;return cnt[t]>1?t+' '+cnt[t]:t};
-  let ix=0;const put=(k,n,x,y,r)=>{if(isBr(k)){const q=BRP[k];P.c.push([k,nm(k,n),x-q[0],y-q[1]]);return}P.h.push({kid:id+'h'+(ix++),k,x,y,r,n:nm(k,n)})};
+  let ix=0;const put=(k,n,x,y,r)=>{if(isBr(k)){const q=BRP[k];P.c.push([k,nm(k,n),x-q[0],y-q[1]]);return}P.h.push({kid:id+'h'+x+'_'+y,k,x,y,r,n:nm(k,n)})};
   if(hw){/* ทางหลวง: อาคารสองฝั่งตามระยะ */
    const row=(L,side)=>(L||[]).forEach(a=>{const q=size(a[1]),v=side==='w'||side==='e',w=v?q[1]:q[0],h=v?q[0]:q[1];if(v)put(a[1],'',side==='w'?cx+BIG.n0-w:cx+BIG.s1+1,Math.max(2,a[0]-(h>>1)),side==='w'?1:3);else put(a[1],'',Math.round(a[0]-w/2),side==='n'?cy+BIG.n0-h:cy+BIG.s1+1,side==='n'?2:0)});
    row(W9.s,'s');row(W9.n,'n');row(W9.w,'w');row(W9.e,'e');(W9.xw||[]).forEach(x=>{R(x-3,cy+BIG.r0,x+2,cy+BIG.r3,T.CROSS,'xw');P.p.push(['ทางม้าลาย ฝั่งเหนือของทางหลวง',x,cy+BIG.n1],['ทางม้าลาย ฝั่งใต้ของทางหลวง',x,cy+BIG.s0])});(W9.xv||[]).forEach(y=>{R(cx+BIG.r0,y-3,cx+BIG.r3,y+2,T.CROSS,'xw');P.p.push(['ทางม้าลาย ฝั่งตะวันตกของทางหลวง',cx+BIG.n1,y],['ทางม้าลาย ฝั่งตะวันออกของทางหลวง',cx+BIG.s0,y])});
-   P.arr=id==='mww5'?[520,cy+BIG.n1]:[300,cy+BIG.n1];P.big=W9.turn?[['h',cy,cx,600],['v',cx,0,cy]]:[['h',cy,0,600]];return P}
+   P.arr=id==='mww5'?[520,cy+BIG.n1]:[300,cy+BIG.n1];P.big=W9.turn?[['h',cy,cx,600],['v',cx,0,cy]]:[['h',cy,0,600]];P.kits=P.h.map(b=>[b.k,b.x,b.y,b.r,b.n,b.kid]);return P}
   const zn=SH(Q.N),SV=(v,i)=>{ar('v'+i,{n:'กลางถนน'+zn+' '+(i+1),sf:'m8rod',lane:1});ar('w'+i,{n:'ถนน'+zn+' '+(i+1)+' ทางเท้าฝั่งตะวันตก',sf:'m8sid'});ar('e'+i,{n:'ถนน'+zn+' '+(i+1)+' ทางเท้าฝั่งตะวันออก',sf:'m8sid'})};
   Q.V.forEach(SV);Q.H.forEach((h,i)=>{const n='ถนน'+zn+' '+(i+3);ar('h'+i,{n:'กลาง'+n,sf:'m8rod',lane:1});ar('n'+i,{n:n+' ทางเท้าฝั่งเหนือ',sf:'m8sid'});ar('s'+i,{n:n+' ทางเท้าฝั่งใต้',sf:'m8sid'})});
   /* ถนนรองจบชิดทางเท้าถนนใหญ่ ปลายนอกอยู่ในเขตให้รถกลับรถ ทางเท้าก่อน ผิวถนนทีหลัง สี่แยกจึงเป็นผิวถนนต่อกัน */
@@ -169,7 +169,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const ROW={a:[Q.H[0]-w-s-1,2],b:[Q.H[0]+w+s,0],c:[cy+BIG.n0-1,2],d:[cy+BIG.s1+1,0],e:[Q.H[1]-w-s-1,2],f:[Q.H[1]+w+s,0]};
   Object.keys(ROW).forEach(k=>{const r=ROW[k],L=String(Q.R[k]||'').split('|');if(L.length!==4)P.err.push(id+' แถว '+k+' ต้องมี 4 ช่วง');L.forEach((t,i)=>{const it=parse(t),a=seg[i],len=a[1]-a[0]+1,sum=it.reduce((n,q)=>n+size(q[0])[0],0);if(!it.length)return;const gp=Math.floor((len-sum)/(it.length+1));if(gp<1){P.err.push([id,k,i+1,'ยาวไม่พอ',len,sum].join(' '));return}
     let x=a[0]+gp;it.forEach(q=>{const z=size(q[0]);if(isBr(q[0])&&r[1]!==0)P.err.push(id+' ร้านเดิม '+q[0]+' ต้องอยู่ฝั่งใต้ของถนน');put(q[0],q[1],x,r[1]===2?r[0]-z[1]+1:r[0],r[1]);x+=z[0]+gp})})});
-  P.arr=[cx+BIG.n0-3,cy+BIG.n0+2];P.big=[['h',cy,0,600],['v',cx,0,600]];P.p.push(['สี่แยกใหญ่กลาง'+P.n,P.arr[0],P.arr[1]+1],['ป้ายผัง'+P.n+' (กด Enter เลือกที่หมายแล้วเดินไป)',P.arr[0]-4,P.arr[1],'mwpsg']);return P};
+  P.arr=[cx+BIG.n0-3,cy+BIG.n0+2];P.big=[['h',cy,0,600],['v',cx,0,600]];P.p.push(['สี่แยกใหญ่กลาง'+P.n,P.arr[0],P.arr[1]+1],['ป้ายผัง'+P.n+' (กด Enter เลือกที่หมายแล้วเดินไป)',P.arr[0]-4,P.arr[1],'mwpsg']);P.kits=P.h.map(b=>[b.k,b.x,b.y,b.r,b.n,b.kid]);return P};
  const IDS=Object.keys(Z).concat(Object.keys(HW)),of=id=>{if(!Z[id]&&!HW[id])return null;if(!CACHE[id]){try{CACHE[id]=mk(id)}catch(e){bad('คิดผัง '+id,e);return null}}return CACHE[id]};
  /* กรอบของทุกหลังและทุกร้านที่คัดลอก [x0,y0,x1,y1,ชื่อ] */
  const boxes=P=>P.h.map(b=>{const q=size(b.k),t=b.r&1;return [b.x,b.y,b.x+(t?q[1]:q[0])-1,b.y+(t?q[0]:q[1])-1,b.n,b.k]}).concat(P.c.map(c=>{const q=BRP[c[0]];return [q[0]+c[2],q[1]+c[3],q[2]+c[2],q[3]+c[3],c[1],c[0]]}));

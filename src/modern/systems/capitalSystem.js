@@ -57,7 +57,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ปลุกผืน: ลงผังฐาน แล้วให้แชตผังเมืองลงถนนรองกับอาคารของผืนนี้ (MW.sys.cplan.of) ผืนหนึ่งลงครั้งเดียว */
  const wake=z=>{const t0=Date.now();z.g=new Uint8Array(N*N);z.a=new Uint16Array(N*N);z.g.fill(T.LOT);z.AR.length=1;z.AK={};z.PT.length=0;z.kits.clear();z.cv=null;z.DIR=null;z.QQ=null;
   try{paint(z);DS.seal(z)}catch(e){bad('ลงผัง '+z.id,e)}
-  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],z.id+'k'+i);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
+  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],q[5]||z.id+'k'+i);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
   z.sum=DS.sumNow(z);z.up=Date.now();ptPut();K.wake++;K.ms=Date.now()-t0};
  const asleep=id=>{const z=zones.get(id);return !!z&&!z.g};
  const load=id=>{const z=zones.get(id);if(!z)return false;if(!z.g)wake(z);return true};
