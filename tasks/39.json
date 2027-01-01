@@ -2,7 +2,9 @@
  "id": 39,
  "r": "380",
  "text": "เมืองหลวง งาน ค คิวและบริการ queueSystem bankSystem officeSystem hospitalSystem กับ server/src/bank.js. อ่าน docs/rules/capital-r380.md สาขา round380 หัวข้อ ข้อตกลงกลาง กับ งานเจ็ดงาน แตกสาขาจาก origin/round380 ส่งให้รอบ 380 รวม ห้ามขึ้นเว็บเอง",
- "t": 1798791367445,
+ "t": 1798803346407,
  "by": "381",
- "at": 1798791367445
+ "at": 1798791367445,
+ "done": 1798803346407,
+ "note": "งาน ค เสร็จที่ round381 ccc84104 ส่งรอบ 380 รวม"
 }
