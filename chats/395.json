@@ -3,6 +3,8 @@
  "doing": "งานกันพังเรื่องที่ 2 หน้าเว็บถอยรุ่นเองเมื่อผู้เล่นเข้าเกมไม่ได้หลังขึ้น แตะ server/src/link.js src/game/entry-watch.js หัว index.html ผ่าน build.js golive.js และงาน GitHub ใหม่",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
+  "server/README.md",
   "server/deploy/panel-do.sh",
   "server/panel/ops.js",
   "server/src/link.js",
@@ -12,13 +14,15 @@
   "server/test/t_back395.js",
   "src/game/festival-system.js",
   "src/game/game-core.js",
+  "src/game/update-why.txt",
   "tools/gate.js",
   "tools/golive.js",
+  "tools/precheck.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798842509217,
+ "t": 1798842883161,
  "branch": "round395",
- "sha": "5e1bb01e7f8b"
+ "sha": "9e2f647b5cb1"
 }
