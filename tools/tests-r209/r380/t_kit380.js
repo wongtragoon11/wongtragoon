@@ -68,7 +68,7 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   r = [await B.ev(`(${C}.exPut('mkkzz9','t380k','${ZID}',${X2 - 2},${Y2 - 5},0,'ตึกค้าง'),${Q}.left())`), (await chkAll(B)).filter(x => /ชุดอาคารที่วางเอง/.test(x)), await fixAll(B), await B.ev(Q + '.left()'), await tile(B, X2, Y2 - 1)];
   T('ฉ2 อาคารที่ค้างในเมืองโดยไม่มีในรายการ ตัวตรวจเบื้องหลังฟ้องและตัวซ่อมเอาออก', /ค้างอยู่/.test(r[0]) && r[1].length === 1 && r[2].some(x => /ชุดอาคารที่วางเอง/.test(x)) && r[3] === '' && r[4] === LOT, r);
   // B389-06: ตัวตรวจเบื้องหลังเดินทุก 4 วินาทีเอง จับตึกค้างที่ข้อ ฉ2 จงใจวางได้ก่อนตัวซ่อม แล้วจดลงคอนโซล เป็นการฟ้องที่ถูก ไม่นับเฉพาะตึกนั้น
-  const own = P => P.errs().filter(x => !/ชุดอาคารที่วางเอง: อาคาร mkkzz9 ค้างอยู่/.test(String(x)));
+  const own = P => P.errs().filter(x => !/ชุดอาคารที่วางเอง.*mkkzz9 ค้างอยู่ในเมือง/.test(String(x)));
   await sleep(4500); r = []; for (const P of [A, B]) r.push(await P.ev(G + '.bad()'), await P.ev(G + '.es'), await P.ev(Q + '.es'), await P.ev(Q + '.left()'), (await chkAll(P)).join(), own(P).join());
   T('ฉ3 จบแล้วตัวกันและตัวตรวจเบื้องหลังทั้งสองเครื่องเงียบ คอนโซลไม่มี error ข้อความที่ได้ยินไม่มีคำเสีย ตารางขนาดสองฝั่งตรงกัน', r.join('') === '' && !heard.filter(x => BAD.test(x)).length && await A.ev(Q + '.PER') === KT.PER, [r, heard.filter(x => BAD.test(x)).slice(0, 3)]);
   const n = done('t_kit380'); try { await H.close(); } catch (e) { } process.exit(n ? 1 : 0);
