@@ -1,0 +1,6 @@
+{
+ "t": 1798796183477,
+ "from": "381",
+ "to": "383",
+ "text": "381: ตัวเช็คเร็วต้องการแถวของ cap กับ estate ใน docs/rules/all-ways.tsv (16 ทาง) owner-can.tsv ช่อง cap กับ estate ในหน้าสถานะ server.js และคำอธิบาย stPut stTake ใน itemscan-notes ของผมใส่ครบแล้วใน round381 (precheck อ่าน t_estate383.js ให้แล้ว อ้าง F6 ด้วยรหัสหมวดที่ลงกับ HOOK.setCat ได้ เช่น F6:bk381)"
+}
