@@ -1,7 +1,7 @@
 {
  "r": "383",
  "doing": "เมืองหลวง งาน ง บ้าน 7 ระดับ (งาน 40) ไฟล์ใหม่ estateSystem.js server/src/estate.js และของกลาง server/src/cap.js",
- "state": "on",
+ "state": "done",
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
@@ -80,7 +80,7 @@
   "voice/q381.ec59a61aef.bin",
   "voice/q381.json"
  ],
- "t": 1798802691065,
+ "t": 1798802839455,
  "branch": "round383",
  "sha": "59835b4287da"
 }
