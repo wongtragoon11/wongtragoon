@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="พิมพ์ถามชาวเมืองในโลกปัจจุบันได้แล้ว เขาตอบเป็นเสียง และมีชาวเมืองเพิ่มขึ้น">
-<meta name="ipo-build" content="1798794801979">
+<meta name="ipo-build" content="1798795508607">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -35952,7 +35952,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
    Object.keys(ASC).forEach(k=>{if(Math.abs(k-b)>2)delete ASC[k]});return ASC[b]=o};
  /* ---------- แผนของย่าน: จำลองตามลำดับเวลาจริง (เหตุการณ์ ออกเดิน กับ ถึงแล้ว) คนถึงก่อนได้คิวก่อน คืน {P:{ลำดับคน:[ช่วง]},Q:{หลัง:[คิว]}} ช่วง = {k walk wait serve stay, t0,t1,act,pl หลัง,no หมายเลข,slot ช่อง} ---------- */
  const PLC={};
- const sim=(z,b)=>{const c=PLC[z]=PLC[z]||{};if(c[b])return c[b];const d=dOf(z),A=places(z),o={P:{},Q:{},b};if(!d||!A.length)return o;const T0=b*SB,END=T0+SB,H=[],h0=hrAt(T0),late=h0>=22||h0<5,who=assign(b)[d].filter((i,n)=>!late||n%5<2),fr={},cn={};
+ const sim=(z,b)=>{const c=PLC[z]=PLC[z]||{};if(c[b])return c[b];const d=dOf(z),A=places(z),o={P:{},Q:{},b};if(!d||!A.length)return o;const T0=b*SB,END=T0+SB,H=[],h0=hrAt(T0),late=h0>=22||h0<5,who=assign(b)[d].filter((i,n)=>!late||n%5<2),slotT={},noC={};
    const put=e=>{let k=H.length;while(k>0&&(H[k-1].t>e.t||H[k-1].t===e.t&&H[k-1].i>e.i))k--;H.splice(k,0,e)};
    who.forEach(i=>{const s=sh(z+'|'+b+'|'+i),p=A[hs(s,1)%A.length],sg=hs(s,2)%2?1:-1;o.P[i]=[];put({go:1,t:T0+(hs(s,3)%150)*1000,i,s,n:0,x:p.x+sg*(22+hs(s,4)%14),y:p.y+9+hs(s,5)%5,last:''})});let guard=0;
    while(H.length&&guard++<2000){const e=H.shift(),i=e.i,s=e.s,G=o.P[i];
@@ -35961,9 +35961,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
        if(!p){const nx=e.x+(hs(s,60+e.n)%41)-20,ny=e.y+(hs(s,80+e.n)%13)-6,w=Math.max(8000,Math.hypot(nx-e.x,ny-e.y)*1.25/SPD*1000);G.push({k:'walk',t0:e.t,t1:e.t+w,a:[e.x,e.y],b:[nx,ny],act:'walk'},{k:'stay',t0:e.t+w,t1:e.t+w+40000,a:[nx,ny],act:'walk'});put({go:1,t:e.t+w+40000,i,s,n:e.n+1,x:nx,y:ny,last:''});continue}
        const w=Math.max(4000,(Math.abs(p.x-e.x)+Math.abs(p.y-e.y))*1.08/SPD*1000);G.push({k:'walk',t0:e.t,t1:e.t+w,a:[e.x,e.y],b:[p.x,p.y],w:1,act:p.act,to:1,pl:p.id});put({t:e.t+w,i,s,n:e.n,p,last:p.id});continue}
      const p=e.p,g=hs(s,100+e.n);
-     if(CT.has(p.act)){const F=fr[p.id]=fr[p.id]||Array(p.win).fill(0),q=o.Q[p.id]=o.Q[p.id]||[],sl=F.indexOf(Math.min(...F)),tC=Math.max(e.t+(QA.has(p.act)?9000:2500),F[sl]+6000),dur=(QA.has(p.act)?55:28)*1000+(g%(QA.has(p.act)?50:30))*1000,tE=tC+dur;F[sl]=tE;cn[p.id]=(cn[p.id]|0)+1;const no=(cn[p.id]*2-1-1)%200+1;
+     if(CT.has(p.act)){const F=slotT[p.id]=slotT[p.id]||Array(p.win).fill(0),q=o.Q[p.id]=o.Q[p.id]||[],sl=F.indexOf(Math.min(...F)),tC=Math.max(e.t+(QA.has(p.act)?9000:2500),F[sl]+6000),dur=(QA.has(p.act)?55:28)*1000+(g%(QA.has(p.act)?50:30))*1000,tE=tC+dur;F[sl]=tE;noC[p.id]=(noC[p.id]|0)+1;const no=(noC[p.id]*2-1-1)%200+1;
        q.push({i,no,tIn:e.t,tCall:tC,slot:sl+1,tEnd:tE});G.push({k:'wait',t0:e.t,t1:tC,pl:p.id,act:p.act,no,wi:q.length},{k:'serve',t0:tC,t1:tE,pl:p.id,act:p.act,no,slot:sl+1});const st=35000+(g>>>8)%40000;if(p.act==='food'||p.act==='rest'||p.act==='cafe'||p.act==='lib'||p.act==='train'){G.push({k:'stay',t0:tE,t1:tE+st*2,pl:p.id,act:p.act,wi:q.length});put({go:1,t:tE+st*2,i,s,n:e.n+1,x:p.x,y:p.y,last:p.id,from:1})}else put({go:1,t:tE,i,s,n:e.n+1,x:p.x,y:p.y,last:p.id})}
-     else{const st=70000+g%110000;cn[p.id]=(cn[p.id]|0)+1;G.push({k:'stay',t0:e.t,t1:e.t+st,pl:p.id,act:p.act,wi:cn[p.id]});put({go:1,t:e.t+st,i,s,n:e.n+1,x:p.x,y:p.y,last:p.id})}}
+     else{const st=70000+g%110000;noC[p.id]=(noC[p.id]|0)+1;G.push({k:'stay',t0:e.t,t1:e.t+st,pl:p.id,act:p.act,wi:noC[p.id]});put({go:1,t:e.t+st,i,s,n:e.n+1,x:p.x,y:p.y,last:p.id})}}
    Object.keys(c).forEach(k=>{if(Math.abs(k-b)>1)delete c[k]});return c[b]=o};
  /* ---------- ช่องที่ยืนได้และเส้นทาง ---------- */
  const free1=(x,y,fx,fy,z)=>{try{const q=zoneAt(x,y);if(!q||q.id!==z)return false;if(typeof solidAt==='function'&&solidAt(x,y))return false;const b=MW.blk(x,y,fx,fy);if(!b)return true;let k='';try{k=String(MWbk()||'')}catch(e){}return /car_(moving|parked)/.test(k)}catch(e){return false}},MWbk=()=>MW.bumpK?MW.bumpK():'';
