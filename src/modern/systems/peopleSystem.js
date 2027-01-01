@@ -49,7 +49,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const trS=()=>{try{const d=TFs().dens(srv());return d>=.82?'jam':d<=.5?'clr':''}catch(e){return ''}};
  /* ---------- ร้านสะดวกซื้อของเมืองที่ผู้เล่นอยู่ และช่องทางชิดขอบหน้าร้าน (คิดจากกราฟถนนจริง จำไว้ต่อเมือง) ---------- */
  const SC={};
- /* รอบ 378 (กฎเหล็กข้อ 59): ช่องจอดรถหน้าร้าน หาเองจากพื้นลานจริงหน้าร้านทุกสาขา (m5plaza) ไม่ผูกกับเมืองไหน เว้นหน้าประตูและจุดกดของเดิม ลานไม่มีใช้ไหล่ทางชิดขอบทางเท้า ไม่มีที่เลยคืนรายการว่าง (จอดชิดขอบแบบเดิม)
+ /* รอบ 378 (กฎเหล็กข้อ 60): ช่องจอดรถหน้าร้าน หาเองจากพื้นลานจริงหน้าร้านทุกสาขา (m5plaza) ไม่ผูกกับเมืองไหน เว้นหน้าประตูและจุดกดของเดิม ลานไม่มีใช้ไหล่ทางชิดขอบทางเท้า ไม่มีที่เลยคืนรายการว่าง (จอดชิดขอบแบบเดิม)
     a ตามยาวช่องทาง b ลึกจากกลางช่องทางไปทางร้าน (กลางคัน) lip จุดรอก่อนเข้าถนน wb แนวเดินของคนระหว่างรถกับถนน */
  const XY=(st,a,b)=>{const q=st.lane;return q.hz?[st.o[0]+(a*q.dx),st.o[1]+q.sg*b]:[st.o[0]+q.sg*b,st.o[1]+a*q.dy]};
  const mkBays=st=>{const q=st.lane,o=[];try{const S9=window.__SURF;if(!q||!S9)return o;const at=(a,b)=>{const p=XY(st,a,b);return String(S9.at(Math.round(p[0]),Math.round(p[1]))||'')},rows=[];for(let b=2;b<q.d;b++)if(/^m5plaza/.test(at(q.s+6,b)))rows.push(b);
@@ -115,7 +115,7 @@ const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[C
    if(ct.length&&hs(h,4)%5<2){o.ask=ct[hs(h,5)%ct.length];o.g.push(o.ask)}o.g.forEach(k=>{o.tot+=PR[k].p;if(PR[k].heat)o.heat=1});return o};
  const script=(e,st)=>{const c=CIT[e.c],p=c[0],v=e.v,ck=clerkOf(st),cp=P(st,336,317),B=goodsOf(e.c,v),A=[],cd=(w,ms)=>{A.push(['f',()=>{try{return TFs().czDo(e.car,w)}catch(x){return 0}}]);if(ms)A.push(['w',ms])},me=(tag,k)=>A.push(['s',p,tag,k||v]),cl=tag=>A.push(['s',ck,tag,v,cp]),go=(l,t)=>A.push(['g'].concat(P(st,l,t))),h=sh(v),d=st.door;
    const wx=wxS(),hy=tags(p,'sh.heat.y').length>0;e.buy=B;
-   /* รอบ 378 (กฎเหล็กข้อ 59): คนจริงใช้รถ จอด ดับเครื่อง เปิดประตู ลง ปิดประตู ล็อก เดินอ้อมรถเข้าร้าน มอเตอร์ไซค์ดับเครื่อง ถอดหมวก */
+   /* รอบ 378 (กฎเหล็กข้อ 60): คนจริงใช้รถ จอด ดับเครื่อง เปิดประตู ลง ปิดประตู ล็อก เดินอ้อมรถเข้าร้าน มอเตอร์ไซค์ดับเครื่อง ถอดหมวก */
    const U=e.car?TFs().czOf(e.car):null,bike=!!U&&U.k==='b',dv=U?U.drv:(st.curb||[e.x,e.y]),row=e.car?XY(st,st.lane.hz?(d[0]-st.o[0])/st.lane.dx:(d[1]-st.o[1])/st.lane.dy,st.wb||4):null,wy=row&&st.lane.hz?row[1]:dv[1];
    if(e.car){e.nc=1;/* กำลังขึ้นหรือลงรถ ไม่มีใครมาชวนคุยแทรกกลางคัน (B378-05) */const put=()=>{e.x=dv[0];e.y=dv[1];wPut(e)};if(bike){A.push(['f',put]);A.push(['w',500]);cd('off',900);cd('strap',900)}else{A.push(['w',600]);cd('off',1000);cd('open',800);A.push(['f',put]);A.push(['w',700]);cd('close',600);cd('lock',300)}
      me(wx==='rain'||wx==='drz'||wx==='thun'?'car.rain':wx==='hot'?'car.hot':'car.park');A.push(['f',()=>{e.nc=0}]);A.push(['g',dv[0],wy]);A.push(['g',d[0],wy])}
