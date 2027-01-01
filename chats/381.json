@@ -67,6 +67,8 @@
   "tools/precheck.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r354/t_build354.js",
+  "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js",
   "tools/tests-r209/r381/lib381.js",
@@ -77,7 +79,7 @@
   "voice/q381.ec59a61aef.bin",
   "voice/q381.json"
  ],
- "t": 1798801850759,
+ "t": 1798802146506,
  "branch": "round381",
- "sha": "5d6fa859209b"
+ "sha": "ccc84104eb24"
 }
