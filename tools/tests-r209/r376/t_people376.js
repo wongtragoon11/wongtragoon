@@ -32,8 +32,9 @@ const PP = 'window.__MW.sys.people';
   // ค ขับรถมาจอดหน้าร้านในจราจรจริง ผู้เล่นยืนหน้าร้าน
   const s0 = await A.ev(`(()=>{const s=${PP}.stores('mw1')[0];return {ln:s.lane.ln,s:s.lane.s,curb:s.curb,door:s.door}})()`);
   await A.ev(`(walk=false,posAllow(),S.x=${s0.door[0] + 3},S.y=${s0.door[1] - 4},posNote(),1)`); await sleep(500);
-  await A.ev(`(()=>{const P=${PP};window.__o376=P.carsAt;let n=0;P.carsAt=(id,k)=>id==='mw1'&&!n++?[{id:'czT376',t:'car',ln:${J(s0.ln)},s:${s0.s},v:'T376'}]:[]})()`);
+  await A.ev(`(()=>{const P=${PP};window.__o376=P.carsAt;window.__c376={n:0,give:0,seen:0};P.carsAt=(id,k)=>{const c=window.__c376,T=window.__MW.sys.traffic;if(id!=='mw1')return [];c.n++;if(T.czOf('czT376')){c.seen=1;return []}if(c.seen||c.give>=60)return [];c.give++;return [{id:'czT376',t:'car',ln:${J(s0.ln)},s:${s0.s},v:'T376'}]}})()`);
   const parked = await wait(A, `(()=>{const u=window.__MW.sys.traffic.czOf('czT376');return !!u&&u.ph===1})()`, 330000), cz = await A.ev(`window.__MW.sys.traffic.czOf('czT376')`);
+  console.log('วัดได้ รถชาวเมือง ' + J(await A.ev(`(()=>{const T=window.__MW.sys.traffic,L=T.LS();return {c:window.__c376,live:L.live,pend:L.pend.length,V:L.V.length,drop:T.TF.drop,err:T.TF.err,z:window.__MW.zid}})()`)));
   K(parked, 'ค1 รถของชาวเมืองวิ่งมาในจราจรจริงและจอดสนิทหน้าร้าน', cz);
   K(parked && Math.hypot(cz.x - s0.curb[0], cz.y - s0.curb[1]) < 14, 'ค2 จุดที่รถจอดอยู่หน้าประตูร้าน', [cz, s0.curb]);
   await A.ev(`(${PP}.PS.ev.length=0,${PP}.begin({v:'T376',c:${ci}},${PP}.stores('mw1')[0],'czT376'),1)`);
