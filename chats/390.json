@@ -23,10 +23,11 @@
   "tools/msglen-allow.json",
   "tools/precheck.js",
   "tools/tests-r209/r263/t_r263.js",
+  "tools/tests-r209/r266/t_rain266.js",
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r390/t_line390.js"
  ],
- "t": 1798840057139,
+ "t": 1798842562151,
  "branch": "round390",
- "sha": "a97b8ab89f2a"
+ "sha": "20470c6e3308"
 }
