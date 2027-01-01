@@ -73,12 +73,14 @@ const side = A => A.ev(`(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V&&V.loc(S.x
   const it = m2.items.find(t => t.indexOf(tg.n + ' ') === 0) || '', fr = +(/ (\d+) บาท$/.exec(it) || [])[1];
   const y8 = await say(A, async () => { await pick(A, new RegExp('^' + tg.n.replace(/[()]/g, '.') + ' ' + fr + ' บาท$')); await sleep(900); });
   T('ง1 เลือกย่านและที่หมาย บอกราคาตามระยะก่อนเรียก เรียกแล้วยังไม่เสียเงินและยังยืนที่เดิม', m1.items.length === 16 && fr >= 35 && y8.some(t => /^เรียกแท็กซี่ไป.* แล้ว \d+ บาท/.test(t)) && await g(A, 'cash') === c0 && (await A.ev('S.x')) === w3.x, [it, y8]);
+  // เครื่อง B: แกล้งให้คันของเขาติดอยู่ไกล พอรถของ A จอดแล้ว เครื่อง B ต้องมีคันมาถึงเองไม่เกินครึ่งนาที (B388-09)
+  await wait(B, `${TT}.LS().V.some(v=>/^t/.test(v.svc||''))`, 15000); const bk = await B.ev(`(()=>{const T=${TT},h=Array.from(${RD}.RH.values())[0];if(!h)return null;const u=T.LS().V.find(v=>/^t/.test(v.svc||''));if(u){u.v=0;window.__stk=setInterval(()=>{if(u.gone||!u.svc){clearInterval(window.__stk);return}u.v=0},60)}return {u:!!u,s:u&&Math.round(h.st.s-u.s)}})()`);
   const y9 = await say(A, async () => { await wait(A, `${RD}.HL.arr`, 260000); }, 500), tx = await A.ev(`(()=>{const u=${RD}.HL.u;return u?{t:u.t,v:u.v,d:Math.abs(u.s-${RD}.HL.st.s),m:u.cz&&u.cz.m,eng:u.cz&&u.cz.eng}:null})()`);
   T('ง2 แท็กซี่คันจริงขับมาจอดที่จุดจอด เครื่องติดอยู่', tx && tx.t === 'taxi' && tx.v < .3 && tx.d < 4 && tx.eng === 1 && y9.some(t => /^แท็กซี่.*มาถึงแล้ว/.test(t)), [tx, y9]);
   const b2 = await wait(B, `${TT}.LS().V.some(u=>/^t/.test(u.svc||'')&&Math.hypot(u.x-S.x,u.y-S.y)<30)`, 30000), rx0 = await B.ev('window.__MW.sys.car.RX?window.__MW.sys.car.RX.rx:0');
   const y10 = await say(A, async () => { await A.press('enter', 300); await wait(A, `${RD}.RI.on`, 20000); await wait(A, `${RD}.RI.u&&${RD}.RI.u.v>3`, 60000); await A.press('enter', 500); }, 500);
   const b3 = await wait(B, `!${TT}.LS().V.some(u=>/^t/.test(u.svc||''))&&(!window.__MW.sys.car.RX||window.__MW.sys.car.RX.rx>${rx0})`, 15000);
-  T('ง3 คนที่ยืนข้างจุดจอดอีกเครื่อง ได้ยินแท็กซี่มาจอด แล้วได้ยินเครื่องของคันนั้นออกไปพร้อมผู้โดยสาร ไม่มีคันซ้ำค้างอยู่', !!b2 && !!b3, [b2, b3, rx0]);
+  T('ง3 คนที่ยืนข้างจุดจอดอีกเครื่อง ได้ยินแท็กซี่มาจอด แล้วได้ยินเครื่องของคันนั้นออกไปพร้อมผู้โดยสาร ไม่มีคันซ้ำค้างอยู่', !!b2 && !!b3, [bk, b2, b3, rx0]);
   T('ง4 ขึ้นนั่งแล้วรถออก กด Enter บอกระยะที่เหลือ', y10.some(t => /^ขึ้นแท็กซี่แล้ว ไป/.test(t)) && y10.some(t => /อีกราว \d+ ก้าว/.test(t)), y10);
   const y11 = await say(A, async () => { await wait(A, `!${RD}.RI.on`, 600000); }, 900), t3 = await trk(A), e1 = await A.ev(`({z:window.__MW.zid,d:Math.round(Math.hypot(S.x-${tg.f[0]},S.y-${tg.f[1]}))})`), c3 = await g(A, 'cash');
   T('ง5 ถึงที่หมายข้ามย่าน ลงที่ทางเท้าใกล้ที่หมาย จ่ายตอนถึงตรงตามราคาที่บอก บอกทางไปที่หมาย', e1.z === 'mwc1' && e1.d <= 190 && await side(A) && c0 - c3 === fr && y11.some(t => new RegExp('^ถึง.* จ่าย ' + fr + ' บาท').test(t)), [e1, c0 - c3, fr, y11]);
