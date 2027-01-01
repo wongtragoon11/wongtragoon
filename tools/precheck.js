@@ -365,7 +365,7 @@ if (!ONLY) { const L = require('./board').auto(); if (L.length) console.log('\n�
   ok('ตัวหาเส้นทางของเขตใหม่มองเห็นของที่สร้างเพิ่ม ไม่ถามทะเบียนผิดตัว (B371-01)', !/MKB\.size/.test(d) && /MB=mkLive\(\)/.test(d) && /NB\.has\(ni\)/.test(d) && /const mkLive=\(\)=>MKB\.size/.test(g), 'districtSystem.js ต้องใช้ mkLive() และ mkStand ใน bfs กับ path'); }
 // รอบ 371 (B371-02 B371-03): เตียงที่สร้างเพิ่มลุกแล้วต้องพูดว่าเตียง และร้านแหวนเก็บอสูรของหมู่บ้านต้องอยู่ในพิกัดหลังเลื่อนโลก (หมู่บ้านอยู่ราว 240 ถึง 350)
 { const l = rd('src/modern/systems/lifeSystem.js'), m = rd('src/game/maker-parts.js'), n = rd('src/game/sect-npc-system.js'), b = /const BSHOP=\[\['v',(\d+),(\d+)\]/.exec(n);
-  ok('เตียงที่สร้างเพิ่มลุกแล้วพูดว่าเตียง (B371-02)', /ลุกจากเตียง/.test(l) && /sitStart\(bed\?1:0,bed\?\{kb:1\}/.test(m), 'lifeSystem.js sitEnd กับ maker-parts.js sit');
+  ok('เตียงที่สร้างเพิ่มลุกแล้วพูดว่าเตียง (B371-02)', /HOOK\.mkSeatXY\(x,y\);if\(k\)return \{c:k\.bed\?'bed':'bench',n:k\.bed\?'เตียง':'ม้านั่ง'/.test(rd('src/modern/systems/seatSystem.js')) && /SEATS\.set\(w\.z\+'\|'\+w\.x\+','\+w\.y,\{w,bed:p\[0\]==='e'\}\)/.test(m) && !/sitStart/.test(l + m), 'seatSystem.js at กับ maker-parts.js lay (ย้ายมาใช้ทางเดียวกันทุกที่นั่งในรอบ 392)');
   ok('ร้านแหวนเก็บอสูรอยู่ในหมู่บ้านจริง (B371-03)', !!b && +b[1] >= 240 && +b[1] <= 350 && +b[2] >= 240 && +b[2] <= 350, b ? b[1] + ',' + b[2] : 'ไม่เจอ BSHOP'); }
 // กฎเหล็กข้อ 56 บอทสำรวจต้องตรวจได้ทุกแผนที่และมีหู (รอบ 371): เครื่องมือกับข้อตรวจหลักต้องอยู่ครบ ลดไม่ได้
 { let c = ''; try { c = rd('tools/scout.js'); } catch (e) { } const need = ['err', 'chk', 'say', 'mute', 'quiet', 'lost', 'walk', 'name', 'same', 'solid', 'surf', 'stuck'], miss = need.filter(k => !new RegExp("hit\\([^)]*'" + k + "'").test(c));
