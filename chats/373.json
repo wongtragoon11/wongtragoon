@@ -1,9 +1,9 @@
 {
  "r": "373",
  "doing": "งานเสร็จและทดสอบแล้ว อยู่ในชุดรวม round374fin ของรอบ 374 รอขึ้นเว็บ ต้องติดตั้งเซิร์ฟเวอร์ mode=install ด้วย (server/src/maker-yield.js maker-build.js และ server/rules/realm-tables.json)",
- "state": "on",
+ "state": "done",
  "files": [],
- "t": 1798764581725,
+ "t": 1798764644052,
  "branch": "round373",
  "sha": "91be19c00bcb"
 }
