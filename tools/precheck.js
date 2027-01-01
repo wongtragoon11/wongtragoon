@@ -459,6 +459,7 @@ ok('เธรดไล่สมุดบนเซิร์ฟเวอร์ล�
   // ผู้บงการสั่ง 1 ม.ค. 2570 11:33 "ลงไปเลยแล้วก็ค่อยๆส่งเข้าเซิร์ฟเรื่อยๆก็ได้": ขึ้นเว็บก่อนครบ 10,000 ได้ แต่จำนวนประโยคห้ามลดจากที่อยู่บนเว็บ และห้ามต่ำกว่า 7,766 ที่มีตอนสั่ง
   { let web = 0; try { const o = cp.spawnSync('git', ['show', 'origin/main:voice/index.json'], { cwd: REPO, encoding: 'utf8', maxBuffer: 8 << 20 }); if (o.status === 0) web = JSON.parse(o.stdout).n | 0 } catch (e) { }
     ok('ประโยคที่มีเสียงรวมทุกคนไม่ต่ำกว่า 7,766 ไม่ลดจากบนเว็บ และเดินไปหา 10,000 ประโยค (กฎเหล็กข้อ 58)', n >= 7766 && n >= web, 'ตอนนี้มี ' + n + ' ประโยค จาก ' + (I && I.people ? Object.keys(I.people).length : 0) + ' คน บนเว็บ ' + web + (n < 10000 ? ' ยังขาด ' + (10000 - n) : '')); }
+  { const no = (C.CLERK || []).map(x => x[0]).filter(p => !(I && I.people && I.people[p])); ok('พนักงานร้านทุกกะมีชุดเสียง (B379-02 กฎเหล็กข้อ 58)', !no.length, no.join(' ')); }
   ok('ชุดทดสอบชาวเมือง r376/t_people376.js อยู่ในด่าน (กฎเหล็กข้อ 58)', /r376\/t_people376\.js/.test(rd('tools/gate.js'))); }
 // รอบ 321 กฎสูงสุดข้อหก เซิร์ฟเวอร์คิดและลงมือเองทุกอย่าง กันทุกทาง ซ่อมทุกทาง (ผู้บงการสั่ง 25 ธ.ค. 2569 17:23 ให้เขียนลงแกนกลาง ทุกแชตปฏิบัติตาม)
 { const CM = rd('docs/rules/core-full.md'), i = CM.indexOf('## กฎสูงสุดข้อหก เซิร์ฟเวอร์คิดและลงมือเองทุกอย่าง กันทุกทาง ซ่อมทุกทาง'), S = i < 0 ? '' : CM.slice(i + 3).split(/\n## /)[0], N = (S.match(/^\d\. /gm) || []).length, AW = require('./allways'), j = cp.spawnSync(process.execPath, [path.join(REPO, 'tools/allways.js'), '--check'], { cwd: REPO, encoding: 'utf8', timeout: 60000 });
