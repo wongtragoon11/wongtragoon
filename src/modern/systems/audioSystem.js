@@ -508,7 +508,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    Object.keys(U.KNB||{}).forEach(r=>{(U.KNB[r]||[]).forEach(x=>{if(mine.has(x)&&r!=='n_mwgv')o.push('หน้าที่เสียง '+r+' ใช้ไฟล์ '+x)})});
    Object.keys(U.FT||{}).forEach(k=>{if(/^m(w|5)/.test(k))return;(U.FT[k]||[]).forEach(x=>{if(mine.has(x))o.push('ชุดเสียงเท้า '+k+' ใช้ไฟล์ '+x)})});
    Object.keys(U.SEQ||{}).forEach(k=>(U.SEQ[k]||[]).forEach(a=>{if(a&&mine.has(a[0]))o.push('เสียงต่อกัน '+k)}));
-   Object.keys(U.PLA||{}).forEach(c=>{if(PLAX[c]||PLA9[c]||pla260()[c]||/^wb/.test(c))return;/* รอบ 260: รหัสนั่งพื้น ลุก ท่าทาง และเสียงพิมพ์เป็นของโลกปัจจุบัน */(U.PLA[c]||[]).forEach(a=>{(Array.isArray(a[0])?a[0]:[a[0]]).forEach(x=>{if(mine.has(x))o.push('รหัสคนรอบตัว '+c)})})});
+   Object.keys(U.PLA||{}).forEach(c=>{if(PLAX[c]||PLA9[c]||pla260()[c]||/^(wb|hm)/.test(c)/* hm เสียงในบ้านเมืองหลวง รอบ 383 */)return;/* รอบ 260: รหัสนั่งพื้น ลุก ท่าทาง และเสียงพิมพ์เป็นของโลกปัจจุบัน */(U.PLA[c]||[]).forEach(a=>{(Array.isArray(a[0])?a[0]:[a[0]]).forEach(x=>{if(mine.has(x))o.push('รหัสคนรอบตัว '+c)})})});
    if(M&&M.al)Object.keys(M.al).forEach(a=>{if(mine.has(M.al[a]))o.push('ชื่อแฝง '+a)});
    const rs=U.rs;FSETS.forEach(k=>{if(!same((U.FT[k]||[]).slice().sort(),ftWant(k).sort()))o.push('ชุดเสียงเท้า '+k+' มีไฟล์อื่นปน')});
    Object.keys(SCX).forEach(k=>{const L=rs?rs(SCX[k][0]):[];if(!L.length||L.some(x=>!mine.has(x)))o.push('เสียงชีวิต '+k+' ไม่ได้ใช้ไฟล์ใหม่')});
