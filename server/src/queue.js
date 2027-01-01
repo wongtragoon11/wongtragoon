@@ -44,6 +44,7 @@ class Queue {
     if (a === 'see') return Object.assign({ ok: 1, me: this.mine(u) }, this.view(b));
     if (a === 'take') { if (!own(b.K.sv, m.sv)) return { w: 'sv' }; const q = this.mine(u); if (q) return { w: 'have', me: q }; this.U.delete(u); if (b.T.length >= this.o.MAXT) return { w: 'full' }; this.take(b, u, m.sv); return { ok: 1, me: this.mine(u) }; }
     if (a === 'at') { const w = b.W[m.w - 1], me = this.mine(u); if (!w) return { w: 'bad' }; if (!me || me.k !== b.kid) return { w: 'noq' }; if (!w.cur || w.cur.u !== u) return { w: me.w ? 'other' : 'wait', me }; if (w.st === 'call') { w.st = 'serve'; this.cnt.serve++; this.tell(b, { e: 'srv', w: w.i, no: w.cur.no }); } w.end = now + this.o.BUSY; return { ok: 1, me: this.mine(u) }; }
+    if (a === 'act') { if (!/^[a-z]{2,4}$/.test(m.f || '') || !Number.isFinite(m.x) || !Number.isFinite(m.y)) return { w: 'bad' }; const o = { s: 'queue', k: b.kid, e: 'act', f: m.f, x: m.x, y: m.y }; for (const v of b.M.keys()) if (v !== u) this.city.push(v, o); return { ok: 1 }; } // เสียงของสิ่งที่ผู้เล่นทำ ถึงทุกคนในหลังเดียวกัน
     if (a === 'end') { for (const w of b.W) if (w.cur && w.cur.u === u) this.free(w); return { ok: 1 }; } return { w: 'bad' };
   }
   call(b, w, t) { w.cur = t; w.st = 'call'; w.n = 1; w.ct = this.now(); w.end = t.u ? Infinity : this.now() + this.o.WALK; this.cnt.call++; this.say(b, w); }
