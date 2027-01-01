@@ -61,6 +61,12 @@ const VALS = [
   await A.ev('(delete AC.resume,AC.resume(),1)'); await until(() => A.ev("AC.state==='running'"), 5000); au.push(...await A.ev(`(()=>{const Q=${K};Q.run();return [Q.FB?Q.FB[Q.fxn.indexOf('ตัวเล่นเสียงถูกพัก')]:null,AC.state]})()`));
   T('ข4 ตัวนับผิดพลาดเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่ 3 ครั้ง ครั้งที่ 4 ใน 10 นาทีปล่อยให้ตัวตรวจฟ้องต่อ และค่าที่ตั้งให้แล้วไม่หายลองไม่เกิน 3 ครั้ง', JSON.stringify(ct) === '[[true,true],[true,true],[true,true],[true,false]]' && st && JSON.stringify(au) === '["suspended",3,3,0,"running"]', { ct, st, au });
 
+  // B389-05: ซ่อมหลายตัวในรอบเดียวไม่ใช่การวนซ่อม  เรื่องที่ต้องซ่อมครบ 10 รอบในหนึ่งนาทีจึงฟ้อง
+  const pile = n => A.ev(`(()=>{const g=(zoneAt(S.x,S.y)||{}).id,L=MS.filter(m=>!m.dead&&m.z!==g&&m.ai&&Number.isInteger(m.x)).slice(0,${n});L.forEach(m=>{m.x=L[0].x;m.y=L[0].y});return L.length})()`), lap = "(()=>{const s=new Set();let n=0;MS.forEach(m=>{if(m.dead)return;const k=m.x+','+m.y;if(s.has(k))n++;else s.add(k)});return n})()", RQ = 'window.__RP291', KB = `!!${RQ}.bad.r5_monov`;
+  await A.ev(`(delete ${RQ}.L.r5_monov,delete ${RQ}.bad.r5_monov,1)`); const p1 = [await pile(14), await until(async () => await A.ev(lap) === 0, 9000), await A.ev(`(${RQ}.L.r5_monov||[]).length`), await A.ev(KB)];
+  await A.ev(`(${RQ}.L.r5_monov=Array.from({length:9},(_,i)=>Date.now()-50000+i*5000),1)`); const p2 = [await until(async () => { await pile(4); return A.ev(KB); }, 12000)];/* ตัวเดินเองอาจขยับหนีก่อนรอบซ่อม วางทับใหม่จนรอบซ่อมเห็น */ await A.ev(`(delete ${RQ}.L.r5_monov,delete ${RQ}.bad.r5_monov,1)`);
+  T('จ2 อสูร 14 ตัวทับกัน ตัวซ่อมแยกหมดและไม่ถูกฟ้องว่าซ่อมไม่จบ เรื่องเดิมที่ซ่อมครบ 10 รอบในหนึ่งนาทียังถูกฟ้อง', p1[0] === 14 && p1[1] === true && p1[2] >= 1 && p1[2] <= 3 && p1[3] === false && p2[0] === true, [p1, p2]);
+
   await sleep(9000); const e1 = both.map(C => C.errs().length); // หลังจากนี้ไม่ทำพังอีก ข้อความในคอนโซลระหว่างทำพังเป็นผลของของที่ถอดออก ไม่นับ
 
   // ---------- ค ความหนัก ----------

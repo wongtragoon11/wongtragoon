@@ -223,8 +223,9 @@ setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183
 {const ER=window.__ERRS=window.__ERRS||[];let lastE=0,nE=0,nF=0;const lastFix={};let SELF=[];
  const rec=m=>{ER.push(new Date().toTimeString().slice(0,8)+' '+m);if(ER.length>50)ER.shift();nE++;bugLog('ข้อผิดพลาด',m);if(Date.now()-lastE>20000){lastE=Date.now();(isGM()&&devNote('ข้อผิดพลาดในเครื่องนี้: '+String(m).slice(0,160)))}};
  if(window.addEventListener){window.addEventListener('error',e=>rec('error: '+(e&&e.message)));window.addEventListener('unhandledrejection',e=>rec('promise: '+((e&&e.reason&&e.reason.message)||(e&&e.reason))))}
- /* รอบ 291 (B291-02): ซ่อมเรื่องเดิมตั้งแต่ 10 ครั้งในหนึ่งนาที แปลว่าซ่อมไม่หายแต่วนทำอยู่ ตัวตรวจฟ้องให้เห็นว่าเรื่องไหน */
- const RP291={L:{},bad:{}};window.__RP291=RP291;const rep291=(k,m)=>{const n=Date.now(),a=RP291.L[k]=(RP291.L[k]||[]).filter(t=>n-t<60000);a.push(n);if(a.length>=10)RP291.bad[k]={t:n,m:String(m).slice(0,80)}};
+ /* รอบ 291 (B291-02): ซ่อมเรื่องเดิมตั้งแต่ 10 รอบในหนึ่งนาที แปลว่าซ่อมไม่หายแต่วนทำอยู่ ตัวตรวจฟ้องให้เห็นว่าเรื่องไหน
+    รอบ 389 (B389-05): นับเป็นรอบ (ซ่อมห่างกันไม่ถึง 1 วินาทีคือรอบเดียวกัน) เดิมนับทีละชิ้น ซ่อมของ 10 ชิ้นหายในรอบเดียวก็ถูกฟ้องว่าซ่อมไม่จบ */
+ const RP291={L:{},bad:{}};window.__RP291=RP291;const rep291=(k,m)=>{const n=Date.now(),a=RP291.L[k]=(RP291.L[k]||[]).filter(t=>n-t<60000);if(a.length&&Math.abs(n-a[a.length-1])<1000)return;a.push(n);if(a.length>=10)RP291.bad[k]={t:n,m:String(m).slice(0,80)}};
  CHK.push(()=>{const n=Date.now(),o=[];Object.keys(RP291.bad).forEach(k=>{if(n-RP291.bad[k].t<120000)o.push('ตัวซ่อม: ซ่อมเรื่องเดิมซ้ำไม่จบ '+RP291.bad[k].m)});return o});
  const fx=(k,m)=>{nF++;rep291(k,m);if(!lastFix[k]||Date.now()-lastFix[k]>600000){lastFix[k]=Date.now();(isGM()&&devNote('ซ่อมเองแล้วในเครื่องนี้: '+m))}};
  const fin=v=>typeof v==='number'&&isFinite(v);
