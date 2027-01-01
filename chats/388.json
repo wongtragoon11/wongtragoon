@@ -2,6 +2,28 @@
  "r": "388",
  "doing": "งาน 43 รถรับส่งต้องมารับจริง รถเมล์มีเบาะ แท็กซี่จริง สะพานลอยเดินจริง ผู้บงการสั่ง 1 ม.ค. 2570 23:56",
  "state": "on",
- "files": [],
- "t": 1798822750824
+ "files": [
+  "FILE_MAP.md",
+  "src/game/update-why.txt",
+  "src/modern/systems/capitalSystem.js",
+  "src/modern/systems/trafficSystem.js",
+  "tools/gate.js",
+  "tools/tests-r209/r378/t_road378.js",
+  "tools/tests-r209/r380/t_cap380.js",
+  "src/game/audio-engine.js",
+  "src/game/modern-world.js",
+  "src/modern/core/engine.js",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/bikeSystem.js",
+  "src/modern/systems/bodySystem.js",
+  "src/modern/systems/capitalPlaceSystem.js",
+  "src/modern/systems/carSystem.js",
+  "src/modern/systems/lifeSystem.js",
+  "src/modern/systems/signalSystem.js",
+  "src/modern/systems/worldSystem.js",
+  "tools/tests-r209/r382/t_plan382.js"
+ ],
+ "t": 1798825777410,
+ "branch": "round388",
+ "sha": "2e9a55442f09"
 }
