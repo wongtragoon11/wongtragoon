@@ -1,6 +1,6 @@
 {
  "r": "378",
- "doing": "รถของชาวเมืองเหมือนรถผู้เล่นทุกอย่าง เปิดปิดประตู ขึ้นลง สตาร์ท เร่งออก คนไม่ซ้ำ + งาน 33 35 36 37 (trafficSystem peopleSystem audioSystem shopSystem carSystem maker-road)",
+ "doing": "งาน ฉ เมืองหลวง: ถนน 8 ช่องทาง ไฟแดงมีเสียง รถหนาแน่น รถเมล์ แตะ trafficSystem citySystem carSystem bikeSystem audioSystem / งานรถชาวเมืองเขียนเสร็จ กำลังตรวจ",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -19,7 +19,7 @@
   "tools/tests-r209/r376/t_people376.js",
   "tools/tests-r209/r378/t_cars378.js"
  ],
- "t": 1798791665862,
+ "t": 1798791729582,
  "branch": "round378",
  "sha": "67f6c09f62b7"
 }
