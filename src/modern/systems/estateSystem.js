@@ -7,7 +7,7 @@
    คนรอบตัวได้ยินทุกอย่างที่ทำในบ้านด้วยรหัส hm.. (ตาราง AC) ชนิดจุดขึ้นต้นด้วย mwe ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const STM=()=>MW.sys.state&&MW.sys.state.ST,AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,AU=()=>window.__AUDIO,CAP=()=>MW.sys.capital,DAY=86400000;
- const X={v:-1,ok:0,own:0,rdy:0,pr:{},cfg:{it:0,mx:3,on:1},L:new Map(),me:new Map(),in:new Set(),busy:0,err:0,wait:null,ins:null,ch:'',kid:'',seq:0,fx:0,ask:0,act:0,T:0,bell:0,fr:null,mt:0};
+ const X={v:-1,ok:0,own:0,rdy:0,pr:{},cfg:{it:0,mx:3,on:1},L:new Map(),me:new Map(),in:new Set(),err:0,wait:null,ins:null,ch:'',kid:'',seq:0,fx:0,ask:0,act:0,T:0,bell:0,fr:null,mt:0};
  const bad=(w,e)=>{X.err++;MW.er('estate',w,e)},tell=(t,s)=>MW.tell(t,s===undefined?1:s),B=n=>MW.sys.econ.fmt(n),now=()=>{try{return MW.sys.state.sNow()}catch(e){return Date.now()}},dTxt=t=>{try{const T9=MW.sys.time;return T9.dateTxt(T9.parts(t))}catch(e){return ''}},left=t=>{const d=Math.ceil((t-now())/DAY);return d>1?d+' วัน':Math.max(1,Math.ceil((t-now())/3600000))+' ชั่วโมง'};
  const NMT=['','ทาวน์เฮาส์ 2 ชั้น','บ้านแฝด 2 ชั้น','บ้านเดี่ยว 2 ชั้น','บ้านเดี่ยวหลังใหญ่ 2 ชั้น','บ้านหรู 2 ชั้น','พูลวิลล่า 2 ชั้น','คฤหาสน์ 3 ชั้น'],RMS=['','2 ห้องนอน 2 ห้องน้ำ จอดรถ 1 คัน','3 ห้องนอน 2 ห้องน้ำ จอดรถ 2 คัน','3 ห้องนอน 3 ห้องน้ำ จอดรถ 2 คัน','4 ห้องนอน 4 ห้องน้ำ จอดรถ 3 คัน','4 ห้องนอน 5 ห้องน้ำ ห้องแม่บ้าน จอดรถ 4 คัน','5 ห้องนอน 6 ห้องน้ำ สระ ครัวไทย ห้องแม่บ้าน จอดรถ 4 คัน','7 ห้องนอน 9 ห้องน้ำ สระ ห้องหนัง ฟิตเนส ห้องแม่บ้าน จอดรถ 8 คัน'];
  /*KITS*/const KITS={
@@ -51,7 +51,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const why=r=>r.w==='max'?'มีบ้านได้ไม่เกิน '+(r.n||X.cfg.mx)+' หลัง':r.w==='low'?'ราคาต้องมากกว่าหนี้ที่เหลือ '+B(r.n||0):WHY[r.w]||'ทำไม่สำเร็จ ลองใหม่';
  const call=async m=>{if(!MW.srv)return {w:'old'};try{const r=await MW.srv('estate',m);return r&&typeof r==='object'?r:{w:'err'}}catch(e){return {w:'off'}}};
  const take=r=>{X.ok=1;X.own=r.own===1?1:0;X.rdy=r.rdy;if(r.cfg)X.cfg=r.cfg;X.me=new Map((r.me||[]).map(a=>[a.h,a]));X.in=new Set(r.in||[]);if(!r.same){X.v=r.v;if(r.pr)X.pr=r.pr;X.L=new Map((r.L||[]).filter(a=>a[1]).map(a=>[a[0],a]));floorPut()}cat()};
- const pull=async()=>{if(X.busy){X.again=1;return}X.busy=1;X.ask=Date.now();try{const r=await call({a:'list',v:X.v});if(r.ok===1)take(r);else if(r.w!=='slow')X.ok=r.w==='off'&&X.ok?1:0}catch(e){bad('รับรายการบ้าน',e)}finally{X.busy=0;if(X.again){X.again=0;setTimeout(pull,300)}}};
+ /* ขอรายการ เรียกซ้อนได้ คนเรียกทีหลังรอรอบที่ใหม่กว่าเสมอ เมนูจึงไม่เปิดด้วยข้อมูลเก่า */
+ const pull=()=>{if(X.pp){X.again=1;return X.pp}X.pp=(async()=>{try{for(let i=0;i<4;i++){X.again=0;X.ask=Date.now();const r=await call({a:'list',v:X.v});if(r.ok===1)take(r);else{if(r.w!=='slow')X.ok=r.w==='off'&&X.ok?1:0;break}if(!X.again)break}}catch(e){bad('รับรายการบ้าน',e)}finally{X.pp=null}})();return X.pp};
  const EV={bell:m=>{snd('hmb'+Math.min(2,dc(m.h,'bl')),1);X.bell++;tell(m.n+' กดกริ่งที่'+(m.nm||nm(m.h)),0)},sold:m=>tell('ขาย'+(m.nm||'บ้าน')+'แล้ว ผู้ซื้อ '+m.n,0),rent:m=>tell(m.n+' เช่า'+(m.nm||'บ้าน')+' '+m.d+' วัน',0),let:m=>tell(m.n+' อนุญาตให้คุณเข้า'+(m.nm||'บ้าน'),0),late:()=>tell('เลยกำหนดซื้อบ้าน สัญญาถูกยกเลิก เงินคืนแล้วยกเว้นเงินจอง',0),out:m=>tell('หมดสัญญาเช่า'+(m.nm||'บ้าน'),0),back:m=>tell('ผู้เช่าคืน'+(m.nm||'บ้าน')+'แล้ว',0)};
  const rx=m=>{try{if(!m)return;if(m.e&&EV[m.e]){EV[m.e](m)}if(m.all){X.v=-1;pull();return}if(Array.isArray(m.h)&&m.v){if(m.v!==X.v+1)X.v=-1;else X.v=m.v;if(m.h[1])X.L.set(m.h[0],m.h);else X.L.delete(m.h[0]);floorPut(0,m.h[0]);if(X.v===-1)setTimeout(pull,200+Math.random()*1500)}if(m.me)pull()}catch(e){bad('รับเรื่องบ้าน',e)}};
  /* ---------- เมนู ---------- */

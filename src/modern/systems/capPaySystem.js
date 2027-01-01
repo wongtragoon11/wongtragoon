@@ -20,6 +20,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.capUp=(up,p)=>{P.U.push({up,p})};
  const link=()=>{const n=T3();if(!n||!MW.srv||!MW.srvOn)return;const s=n.thaiState();if(P.on!==n){P.on=n;MW.srvOn('cap',rx)}if(!s.up)return;const now=Date.now();if(P.up!==s.upAt){P.up=s.upAt;P.ok=0;pull();P.U.forEach(f=>{try{if(f.up)f.up()}catch(e){bad('ต่อเซิร์ฟเวอร์ติดใหม่',e)}})}else if(!P.ok&&now-P.try>20000||now-(P.at||0)>300000&&now-P.try>60000)pull();else if(P.open.length&&now-(P.cT||0)>5000){P.cT=now;claim(P.open)}};
  MW.reg('cpay',{P,claim,pull,rx,link,tick:now=>{if(now-(P.lk||0)<1000)return;P.lk=now;try{link()}catch(e){bad('ต่อเซิร์ฟเวอร์',e)}}});
- MW.rule('cp_fn','ตัวจ่ายตามใบเงินของเมืองหลวงพร้อมใช้',()=>typeof MW.capPay==='function'&&P.err<20,()=>{P.err=0},{sys:'cpay'});
- MW.rule('cp_vc','เลขใบเงินที่จำไว้ไม่โตเกิน',()=>{const ST=STM();return !ST||!ST.has()||Object.keys(ST.get('vc')||{}).length<250},()=>{pull()},{sys:'cpay',g:30000});
+ MW.rule('cy_fn','ตัวจ่ายตามใบเงินของเมืองหลวงพร้อมใช้',()=>typeof MW.capPay==='function'&&P.err<20,()=>{P.err=0},{sys:'cpay'});
+ MW.rule('cy_vc','เลขใบเงินที่จำไว้ไม่โตเกิน',()=>{const ST=STM();return !ST||!ST.has()||Object.keys(ST.get('vc')||{}).length<250},()=>{pull()},{sys:'cpay',g:30000});
 })()}catch(e){console.error('R383 cpay',e);try{bugLog('รอบ 383','ใบเงินของเมืองหลวงตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('cpay','ตั้งไฟล์',e)}catch(x){}}
