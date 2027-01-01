@@ -5,6 +5,7 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/rules/maker-tables.json",
   "server/rules/money-rules.js",
   "server/test/t_limit298.js",
   "src/game/audio-engine.js",
@@ -60,12 +61,12 @@
   "tools/tests-r209/r272/q272.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r380/t_cap380.js",
+  "tools/tests-r209/r339/t_pfix339.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js",
   "tools/tests-r209/r390/t_line390.js"
  ],
- "t": 1798833493733,
+ "t": 1798835774081,
  "branch": "round390",
- "sha": "322f92bba78f"
+ "sha": "61cb8c673c67"
 }
