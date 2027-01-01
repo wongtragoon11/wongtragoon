@@ -72,6 +72,9 @@ const VALS = [
   const nu = await A.ev("(()=>{const L=[];A.equip();L.push(+String(mn.t).replace(/^.*พลังรวม ([\\d,]+).*$/,'$1').replace(/,/g,''));mode='play';mn=null;L.push(Math.round(window.__MYPW()));return L})()"); T('ง2 พลังรวมในเมนูอุปกรณ์ตรงกับที่ใช้จัดอันดับและต่อสู้', nu.length === 2 && nu[0] > 0 && Math.abs(nu[0] - nu[1]) <= 1, nu);
 
   await sleep(4500);
+  // ข้อ ก3 ก4 ถอดโซน n1 ออกทั้งโซน ระหว่างนั้นอสูรที่จุดเกิดตรงกันแยกจากกันไม่ได้ (ไม่มีช่องไหนอยู่ในโซน) ตัวซ่อมจึงซ่อมซ้ำและคำเตือน "ซ่อมเรื่องเดิมซ้ำไม่จบ" ค้างอยู่ 2 นาทีตามที่ตั้งไว้ (B387-05)
+  // รอให้คำเตือนดับเอง ไม่ล้างให้: ถ้าเกมซ่อมซ้ำไม่จบจริง เวลาจะต่อไปเรื่อยๆ ไม่ดับ ข้อนี้ต้องตก
+  for (const C of both) await until(async () => !(await C.chk()).some(t => /ซ่อมเรื่องเดิมซ้ำไม่จบ/.test(t)), 135000);
   const fin = []; for (const C of both) fin.push(...await C.chk(), ...await C.dgh()); both.forEach((C, i) => fin.push(...C.errs().slice(e1[i]))); T('จ1 ก่อนทำพังและหลังซ่อมเสร็จ คอนโซลสะอาด และตัวตรวจทุกตัวเงียบ ทั้งคอมพิวเตอร์และโทรศัพท์', !e0.length && !fin.length, { e0: e0.slice(0, 4), fin: fin.slice(0, 8) });
   await H.close(); done('รอบ 295 ตัวซ่อมของระบบเก่า');
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(1) });
