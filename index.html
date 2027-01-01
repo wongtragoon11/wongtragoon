@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เตียง โซฟา เก้าอี้ และโรงหนังใช้เหมือนของจริง โทรทัศน์เปิดเพลงและหนังได้">
-<meta name="ipo-build" content="1798836426447">
+<meta name="ipo-build" content="1798842571824">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -37518,7 +37518,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
  const hear=(who,msg,zid)=>{try{const P=PP();if(!MW.inMw||!P||!P.VX||zid!==MW.zid)return false;const m=String(msg||'').slice(0,120).trim(),w=String(who||'').slice(0,20);if(m.length<2||/ผู้ตรวจ/.test(m))return false;AS.n++;
    const at=whoAt(w);if(!at||Math.hypot(at.x-S.x,at.y-S.y)>44)return false;const k=intent(m),now=Date.now(),L=Object.keys(P.E).map(q=>P.E[q]).filter(e=>e.w&&e.z===zid).map(e=>({e,c:P.CIT[e.c],d:Math.hypot(e.x-at.x,e.y-at.y)})).sort((a,b)=>a.d-b.d);
    const nmd=L.find(q=>q.d<=20&&m.includes(q.c[1])),pl=live().filter(v=>String(v.n||v.name||'').slice(0,20)!==w).map(v=>Math.hypot(v.x-at.x,v.y-at.y));if(!at.me)pl.push(Math.hypot(S.x-at.x,S.y-at.y));const dp=pl.length?Math.min(...pl):1e9;
-   if(k==='price'){const g=goodIn(m),A=P.stores(zid);if(g&&A.length){const st=A.map(s=>({s,d:Math.hypot(s.ox+336-at.x,s.oy+317-at.y)})).sort((a,b)=>a.d-b.d)[0];if(st.d<=26){const ck=P.clerkOf(st.s),o=P.line(ck,'ck.tot.'+MW.sys.shop.PROD[g].p,w+'|'+m);if(o)return say1(o,at.me,null,st.s.ox+336,st.s.oy+317,'พนักงาน')}}if(!nmd)return false}
+   if(k==='price'){const g=goodIn(m),A=P.stores(zid);if(g&&A.length){const st=A.map(s=>({s,d:Math.hypot(s.ox+336-at.x,s.oy+317-at.y)})).sort((a,b)=>a.d-b.d)[0];if(st.d<=26){const ck=P.clerkOf(st.s),pr=MW.sys.shop.PROD[g].p,ln=()=>P.line(ck,'ck.tot.'+pr,w+'|'+m),gv=o=>say1(o,at.me,null,st.s.ox+336,st.s.oy+317,'พนักงาน'),o=ln();if(o)return gv(o);if(!P.man(ck)){/* B392-06: เพิ่งเปลี่ยนกะ 22 หรือ 6 นาฬิกา บทพูดของพนักงานคนใหม่ยังโหลดไม่เสร็จ รอแล้วค่อยตอบ เดิมเงียบไปเลย */let n=0;const go=()=>{try{const q=ln();if(q)gv(q);else if(++n<16)setTimeout(go,400);else if(at.me)tell('พนักงานพูดว่า '+pr+' บาท')}catch(e){bad('รอบทพูดของพนักงาน',e)}};setTimeout(go,300);return true}}}if(!nmd)return false}
    const t=nmd||(L[0]&&L[0].d<=6&&L[0].d<=dp?L[0]:null);if(!t||(!k&&!nmd))return false;const pid=t.c[0],key=w+'|'+m+'|'+t.e.v;let T=k?tagsFor(k,t.e,pid,key):[];if(!T.length){if(!nmd)return false;T=['pl.hi2']}
    let o=null;for(const tg of T){o=P.line(pid,tg,key);if(o)break}if(!o){if(at.me)tell(P.nameOf(t.c)+'ยังไม่พร้อมคุย',1);return !!at.me}
    t.e.talkT=Math.max(t.e.talkT||0,now+Math.round(o.d*1000)+4200);return say1(o,at.me,t.e,0,0,P.nameOf(t.c))}catch(e){bad('ตอบคำถามที่พิมพ์',e);return false}};
