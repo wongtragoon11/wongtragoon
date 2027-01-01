@@ -1,8 +1,8 @@
 'use strict';
-// บ้าน 7 ระดับของเมืองหลวง (รอบ 383 งาน ง ผู้บงการสั่ง 1 ม.ค. 2570 14:57) เซิร์ฟเวอร์ตัดสินทุกอย่าง เครื่องผู้เล่นส่งแค่สิ่งที่อยากทำ ผ่านคำสั่ง cap ช่อง k เป็น est (cap.js)
+// บ้าน 7 ระดับของเมืองหลวง (รอบ 383 งาน ง ผู้บงการสั่ง 1 ม.ค. 2570 14:57) เซิร์ฟเวอร์ตัดสินทุกอย่าง เครื่องผู้เล่นส่งแค่สิ่งที่อยากทำ ผ่านโต๊ะกลาง city.js ชื่อระบบ estate
 // ขั้นตอนซื้อ: จอง (bk) ทำสัญญา (ct) จ่ายส่วนที่เหลือ สด ผ่อนกับโครงการ หรือธนาคารให้กู้  ตรวจรับ  โอน (ow) รับกุญแจ   เงินทุกบาทผ่านใบของ cap.js กับสมุดบัญชีเงิน
 // ที่เก็บ est/u/{รหัสหลัง} = ข้อความ JSON  ไม่มีแถว = ยังว่าง ขายโดยโครงการ   est/c ค่าที่ผู้บงการตั้ง   est/r ทะเบียนหลังที่ผู้บงการขึ้นเอง {รหัสหลัง: ระดับ}   est/v รุ่นของรายการ
-//   หนึ่งหลัง {s ขั้น, o เจ้าของ, t ระดับ, pr ราคาตกลง, pd จ่ายแล้ว, x เส้นตายของขั้น, ins ตรวจรับแล้ว, pl {n งวดที่เหลือ, e งวดละ, nx ครบกำหนดถัดไป}, ln {k ผู้ให้กู้, a หนี้}, nm ชื่อบ้าน, op เปิดให้ทุกคนเข้า, g คนที่อนุญาต, dc ของแต่ง, sl ราคาขายต่อ, rt ค่าเช่าต่อวัน, tn {u ผู้เช่า, x หมดสัญญา, g}, bf เงินจอง, ot วันที่โอน}
+//   หนึ่งหลัง {s ขั้น, o เจ้าของ, t ระดับ, pr ราคาตกลง, pd จ่ายแล้ว, x เส้นตายของขั้น, ins ตรวจรับแล้ว, pl {n งวดที่เหลือ, e งวดละ, nx ครบกำหนดถัดไป}, ln {k ผู้ให้กู้ (bank), a เงินกู้}, nm ชื่อบ้าน, op เปิดให้ทุกคนเข้า, g คนที่อนุญาต, dc ของแต่ง, sl ราคาขายต่อ, rt ค่าเช่าต่อวัน, tn {u ผู้เช่า, x หมดสัญญา, g}, bf เงินจอง, ot วันที่โอน}
 // หลังไหนมีจริงบ้าง: ตาราง server/rules/estate-units.json ที่สร้างจากเกมจริง (tools/estate-units.js) กับทะเบียน est/r กับชุดอาคารที่ผู้บงการวางใน F6 (maker.js)
 // หน้าสถานะมีแต่จำนวน
 const fs = require('fs'), path = require('path'), E = require('../rules/estate-rules'), { UID } = require('./cap');
@@ -10,18 +10,19 @@ const KID = /^[A-Za-z][A-Za-z0-9_-]{1,39}$/, OBJ = v => !!v && typeof v === 'obj
 const J = s => { try { const v = JSON.parse(s); return OBJ(v) ? v : null; } catch (e) { return null; } };
 const text = (v, a, b) => { if (typeof v !== 'string') return null; const s = v.replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u2028-\u202e\u2063\ufeff]/g, ' ').replace(/\s+/g, ' ').trim(); return s.length >= a && s.length <= b && !/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแล/.test(s) ? s : null; };
 class Estate {
-  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ owner: '', log: () => { }, units: path.join(__dirname, '..', 'rules', 'estate-units.json') }, o || {}); this.C = this.o.cap; this.now = () => srv.o.now(); this.H = new Map(); this.cnt = { book: 0, sign: 0, own: 0, sale: 0, rent: 0, free: 0, late: 0, no: 0 }; this.load(); }
+  constructor(srv, o) { this.srv = srv; this.o = Object.assign({ owner: '', every: 5000, log: () => { }, units: path.join(__dirname, '..', 'rules', 'estate-units.json') }, o || {}); this.C = srv.S.cap; this.err = 0; this.lastE = ''; this.at = Date.now(); this.now = () => srv.o.now(); this.H = new Map(); this.cnt = { book: 0, sign: 0, own: 0, sale: 0, rent: 0, free: 0, late: 0, seize: 0, no: 0 }; this.load(); }
   load() {
     const g = p => this.srv.store.get(['est', p]); this.D = new Map(); this.bad = 0; const u = g('u'); if (OBJ(u)) for (const k of Object.keys(u)) { const d = J(u[k]); if (d && UID.test(d.o || '') && ['bk', 'ct', 'ow'].includes(d.s)) this.D.set(k, d); else this.bad++; }
     this.v = +this.srv.store.leaf(['est', 'v']) || 0; this.c = J(this.srv.store.leaf(['est', 'c'])) || {}; this.R = J(this.srv.store.leaf(['est', 'r'])) || {}; this.T = {}; try { this.T = JSON.parse(fs.readFileSync(this.o.units, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') this.o.log('อ่านทะเบียนบ้านไม่ได้', String(e.message)); }
   }
   tier(h) { if (typeof h !== 'string' || !KID.test(h)) return 0; if (Object.prototype.hasOwnProperty.call(this.T, h)) return this.T[h]; if (Object.prototype.hasOwnProperty.call(this.R, h)) return this.R[h]; const M = this.srv.S.maker, d = M && M.D && M.D.get(h); return d && d.on ? E.kit(d.kit || d.e || d.kt) : 0; }
+  own(u) { return !!this.o.owner && u === this.o.owner; }
   get cfg() { const c = this.c; return { on: c.on === 0 ? 0 : 1, it: int(c.it, 0, 100) ? c.it : E.IT, mx: int(c.mx, 1, 50) ? c.mx : E.MX }; }
   price(t) { const p = this.c.pr && this.c.pr[t]; return int(p, 1000, 1e9) ? p : E.PR[t] || 0; }
   book(pr) { return Math.max(100, rd(pr * E.BOOK / 100) * 100); }
   // ค้างค่างวดเกินเวลาผ่อนผัน
   od(d) { return !!(d && d.pl && this.now() > d.pl.nx + E.GRACE); } tn(d) { return d && d.tn && d.tn.x > this.now() ? d.tn : null; }
-  debt(d) { return (d.pl ? d.pl.n * d.pl.e : 0) + (d.ln ? d.ln.a : 0); }
+  debt(d) { return d.pl ? d.pl.n * d.pl.e : 0; }
   mine(u) { return [...this.D].filter(a => a[1].o === u); }
   // คนนี้เข้าบ้านหลังนี้ได้ไหม  มีผู้เช่าอยู่ = เฉพาะผู้เช่ากับคนที่ผู้เช่าอนุญาต
   can(u, h) { const d = this.D.get(h); if (!d) return !!this.tier(h); const t = this.tn(d); if (t) return t.u === u || !!(t.g && t.g[u]); if (d.s !== 'ow') return d.o === u; if (this.od(d)) return false; return d.o === u || d.op === 1 || !!(d.g && d.g[u]); }
@@ -30,13 +31,13 @@ class Estate {
   me(u) { const L = []; for (const [h, d] of this.D) { const t = this.tn(d); if (d.o === u) L.push(Object.assign({ h, r: 'o', s: d.s, t: d.t, pr: d.pr, pd: d.pd, x: d.x || 0, ins: d.ins || 0, bf: d.bf || 0, pl: d.pl || null, ln: d.ln || null, od: this.od(d) ? 1 : 0, op: d.op || 0, g: this.names(d.g) }, t ? { tn: [this.C.name(t.u), t.x] } : {})); else if (t && t.u === u) L.push({ h, r: 't', s: d.s, t: d.t, x: t.x, g: this.names(t.g) }); } return L; }
   names(g) { return OBJ(g) ? Object.keys(g).map(u => [u, this.C.name(u)]) : []; }
   ok2(u) { const L = []; for (const [h, d] of this.D) { const t = this.tn(d); if (t ? t.u !== u && t.g && t.g[u] : d.s === 'ow' && d.o !== u && d.g && d.g[u] && !this.od(d)) L.push(h); } return L; }
-  list(u, v) { const o = { ok: 1, v: this.v, own: u === this.o.owner ? 1 : 0, rdy: this.C.ready() ? 1 : 0, cfg: this.cfg, me: this.me(u), in: this.ok2(u) }; if (v === this.v) { o.same = 1; return o; } o.pr = {}; for (let t = 1; t <= 7; t++) o.pr[t] = this.price(t); o.R = Object.keys(this.R).length ? this.R : undefined; o.L = [...this.D.keys()].map(h => this.pub(h)); return o; }
+  list(u, v) { const o = { ok: 1, v: this.v, own: this.own(u) ? 1 : 0, rdy: this.C.ready() ? 1 : 0, cfg: this.cfg, me: this.me(u), in: this.ok2(u) }; if (v === this.v) { o.same = 1; return o; } o.pr = {}; for (let t = 1; t <= 7; t++) o.pr[t] = this.price(t); o.R = Object.keys(this.R).length ? this.R : undefined; o.L = [...this.D.keys()].map(h => this.pub(h)); return o; }
   // เขียนหนึ่งหลังแล้วบอกทุกเครื่อง คนที่เกี่ยวข้องขอของตัวเองใหม่
   save(h, d, who) {
     const was = this.D.get(h); if (d) { d.nw = this.C.name(d.o); this.D.set(h, d); } else this.D.delete(h); this.v++; this.srv.engine.write(null, [{ p: ['est', 'u', h], v: d ? JSON.stringify(d) : null }, { p: ['est', 'v'], v: this.v }], { admin: true });
-    this.C.all('est', { v: this.v, h: this.pub(h) }); const S = new Set(who || []); for (const q of [was, d]) if (q) { S.add(q.o); if (q.tn) { S.add(q.tn.u); Object.keys(q.tn.g || {}).forEach(x => S.add(x)); } Object.keys(q.g || {}).forEach(x => S.add(x)); } for (const u of S) this.C.push(u, 'est', { me: 1 });
+    this.C.all('estate', { v: this.v, h: this.pub(h) }); const S = new Set(who || []); for (const q of [was, d]) if (q) { S.add(q.o); if (q.tn) { S.add(q.tn.u); Object.keys(q.tn.g || {}).forEach(x => S.add(x)); } Object.keys(q.g || {}).forEach(x => S.add(x)); } for (const u of S) this.C.push(u, 'estate', { me: 1 });
   }
-  tell(u, e, h, m) { const d = this.D.get(h); this.C.push(u, 'est', Object.assign({ e, h, nm: (d && d.nm) || '' }, m || {})); }
+  tell(u, e, h, m) { const d = this.D.get(h); this.C.push(u, 'estate', Object.assign({ e, h, nm: (d && d.nm) || '' }, m || {})); }
   no(w, m) { this.cnt.no++; return Object.assign({ w }, m || {}); }
   bill(u, amt, d) { const r = this.C.bill(u, 'est', amt, d); return r.ok ? { ok: 1, bill: [r.id, r.a] } : this.no(r.w); }
   held(h, u) { const q = this.H.get(h); return !!q && q.x > this.now() && q.u !== u; }
@@ -50,19 +51,25 @@ class Estate {
     if (q.a === 'ls') { if (!d || d.s !== 'ow' || d.o === u || d.o !== q.o || d.rt !== q.p || this.od(d)) return 'บ้านหลังนี้ไม่ได้เปิดให้เช่าแล้ว'; const c = this.tn(d); if (c && c.u !== u) return 'มีคนเช่าก่อนแล้ว'; const n = Object.assign({}, d); n.tn = { u, x: Math.max(t, c ? c.x : 0) + q.n * E.DAY, g: (c && c.g) || {} }; this.cnt.rent++; this.save(h, n); this.C.pay(d.o, 'est', amt, 'ค่าเช่าบ้าน' + (d.nm ? ' ' + d.nm : '')); this.tell(d.o, 'rent', h, { a: amt, n: this.C.name(u), d: q.n }); return true; }
     if (!mine) return 'คุณไม่ได้ซื้อบ้านหลังนี้แล้ว';
     if (q.a === 'ct' && mine.s === 'bk') { mine.s = 'ct'; mine.pd += amt; mine.x = t + E.SIGND; this.cnt.sign++; this.save(h, mine); return true; }
-    if (q.a === 'all' && mine.s === 'ct' && !mine.pl && !mine.ln && amt === mine.pr - mine.pd) { mine.pd += amt; this.save(h, mine); return true; }
+    if (q.a === 'all' && mine.s === 'ct' && !mine.pl && amt === mine.pr - mine.pd) { mine.pd += amt; this.save(h, mine); return true; }
     if (q.a === 'dn' && mine.s === 'ct' && !mine.pl && !mine.ln && mine.pd < mine.pr) { mine.pd += amt; mine.pl = this.plan(mine, q.n); this.save(h, mine); return true; }
     if (q.a === 'pl' && mine.pl && q.n <= mine.pl.n && amt === q.n * mine.pl.e) { const p = mine.pl = Object.assign({}, mine.pl), late = t > p.nx + E.GRACE; p.n -= q.n; p.nx = Math.max(p.nx, late ? t - E.DAY : 0) + q.n * E.DAY; mine.pd += amt; if (!p.n) { mine.pl = null; if (mine.s === 'ow') mine.pd = Math.max(mine.pd, mine.pr); } this.save(h, mine); return true; }
     return 'รายการของบ้านเปลี่ยนไปแล้ว';
   }
   plan(d, n) { const left = d.pr - d.pd, all = rd(left * (1 + this.cfg.it / 100 * n / 30)); return { n, e: Math.max(1, Math.ceil(all / n)), nx: this.now() + E.DAY }; }
-  // ---------- ให้ธนาคาร (bank.js) เรียก: คนนี้มีสัญญาไหนรอเงิน  ธนาคารจ่ายแทน  ปรับยอดหนี้หรือปลดจำนอง ----------
+  // ---------- ธนาคาร (bank.js homes) เรียก: คนนี้มีสัญญาไหนรอเงินกู้  ธนาคารจ่ายส่วนกู้ให้แล้ว  ปิดหนี้หมด  ยึดเมื่อค้างสามงวด ----------
   wants(u) { return this.mine(u).filter(a => a[1].s === 'ct' && !a[1].pl && !a[1].ln && a[1].pd < a[1].pr).map(a => ({ h: a[0], t: a[1].t, pr: a[1].pr, left: a[1].pr - a[1].pd })); }
-  credit(u, h, k, owe) { const d = this.D.get(h); if (!d || d.o !== u || d.s !== 'ct' || d.pl || d.ln || !(d.pd < d.pr) || !int(owe, 1, 1e10)) return false; const n = Object.assign({}, d, { pd: d.pr, ln: { k: String(k), a: owe } }); this.save(h, n); return true; }
-  lien(h, k, owe) { const d = this.D.get(h); if (!d || !d.ln || d.ln.k !== k || !int(owe, 0, 1e10)) return false; this.save(h, Object.assign({}, d, { ln: owe ? { k, a: owe } : null })); return true; }
+  get homes() {
+    return {
+      deal: u => { const w = this.wants(u)[0]; return w ? { ref: w.h, n: E.NM[w.t], price: w.pr, left: w.left } : null; },
+      funded: (u, h, amt) => { const d = this.D.get(h); if (!d || d.o !== u || d.s !== 'ct' || d.pl || d.ln || !(d.pd < d.pr)) return 'สัญญาซื้อบ้านเปลี่ยนไปแล้ว'; if (!int(amt, 1, 1e10) || amt > d.pr - d.pd) return 'เงินกู้เกินส่วนที่เหลือของบ้าน'; const n = Object.assign({}, d, { pd: d.pd + amt, ln: { k: 'bank', a: amt }, x: Math.max(d.x || 0, this.now() + E.SIGND) }); this.save(h, n); return true; },
+      clear: (u, h) => { const d = this.D.get(h); if (!d || d.o !== u || !d.ln) return false; this.save(h, Object.assign({}, d, { ln: null })); return true; },
+      seize: (u, h) => { const d = this.D.get(h); if (!d || d.o !== u || !d.ln || this.tn(d)) return false; /* มีผู้เช่าอยู่ รอหมดสัญญาเช่าก่อน */ this.cnt.seize++; this.save(h, null, [u]); return true; },
+    };
+  }
   // ---------- คำสั่งจากเกม ----------
   op(c, m, u) {
-    const a = m.a; if (a === 'list') return this.list(u, m.v); if (a === 'adm') return u === this.o.owner && this.o.owner ? this.adm(m) : this.no('no'); const h = m.h, tr = this.tier(h), d = this.D.get(h), t = this.now(), F = this.cfg; if (!tr && !d) return this.no('gone');
+    const a = m.a; if (a === 'list') return this.list(u, m.v); if (a === 'adm') return this.own(u) ? this.adm(m) : this.no('no'); const h = m.h, tr = this.tier(h), d = this.D.get(h), t = this.now(), F = this.cfg; if (!tr && !d) return this.no('gone');
     if (a === 'bell') { const q = this.tn(d) ? d.tn.u : d && d.o; if (!q || q === u) return { ok: 1, n: 0 }; const k = u + h; this.bt = this.bt || new Map(); if (t - (this.bt.get(k) || 0) < 8000) return this.no('slow'); if (this.bt.size > 2000) this.bt.clear(); this.bt.set(k, t); this.tell(q, 'bell', h, { n: this.C.name(u) }); return { ok: 1, n: this.C.conns(q).length ? 1 : 0 }; }
     if (!F.on && ['bk', 'b2', 'ls'].includes(a)) return this.no('shut');
     if (a === 'bk') { if (d) return this.no('taken'); if (this.held(h, u)) return this.no('hold'); if (this.mine(u).length >= F.mx) return this.no('max', { n: F.mx }); const pr = this.price(tr), r = this.bill(u, this.book(pr), { a, h, pr }); if (r.ok) { if (this.H.size > 2000) this.H.clear(); this.H.set(h, { u, x: t + this.C.o.bill }); } return r; }
@@ -71,11 +78,11 @@ class Estate {
     const q = this.tn(d); if (a === 'gu' && q && q.u === u) return this.guest(h, d, m, 1); if (!d || d.o !== u) return this.no('own'); const n = Object.assign({}, d), put = x => { this.save(h, n); return Object.assign({ ok: 1 }, x || {}); };
     switch (a) {
       case 'ct': { if (d.s !== 'bk') return this.no('step'); return this.bill(u, rd(d.pr * E.SIGN) - d.pd, { a, h }); }
-      case 'all': { if (d.s !== 'ct' || d.pl || d.ln || d.pd >= d.pr) return this.no('step'); return this.bill(u, d.pr - d.pd, { a, h }); }
+      case 'all': { if (d.s !== 'ct' || d.pl || d.pd >= d.pr) return this.no('step'); return this.bill(u, d.pr - d.pd, { a, h }); }
       case 'dn': { if (d.s !== 'ct' || d.pl || d.ln || d.pd >= d.pr) return this.no('step'); if (!E.PLAN.includes(m.n)) return this.no('bad'); return this.bill(u, rd(d.pr * E.DOWN) - d.pd, { a, h, n: m.n }); }
       case 'pl': { if (!d.pl) return this.no('step'); if (!int(m.n, 1, d.pl.n)) return this.no('bad'); return this.bill(u, m.n * d.pl.e, { a, h, n: m.n }); }
       case 'in': { if (d.s !== 'ct') return this.no('step'); n.ins = 1; return put(); }
-      case 'ow': { if (d.s !== 'ct') return this.no('step'); if (!d.ins) return this.no('insp'); if (d.pd < d.pr && !d.pl && !d.ln) return this.no('pay'); n.s = 'ow'; n.ot = t; delete n.x; this.cnt.own++; return put(); }
+      case 'ow': { if (d.s !== 'ct') return this.no('step'); if (!d.ins) return this.no('insp'); if (d.pd < d.pr && !d.pl) return this.no('pay'); n.s = 'ow'; n.ot = t; delete n.x; this.cnt.own++; return put(); }
       case 'cx': { if (d.s === 'ow') return this.no('step'); if (d.ln) return this.no('lien'); const back = d.pd - (d.bf || 0); this.cnt.free++; this.save(h, null, [u]); if (back > 0) this.C.pay(u, 'est', back, 'ยกเลิกซื้อบ้าน'); return { ok: 1, back }; }
       case 'nm': { const s = text(m.n, 2, 30); if (!s) return this.no('name'); if (d.s !== 'ow') return this.no('step'); n.nm = s; return put(); }
       case 'dc': { if (d.s !== 'ow') return this.no('step'); const o = Object.assign({}, d.dc); if (!OBJ(m.d)) return this.no('bad'); for (const k of Object.keys(m.d)) { if (!Object.prototype.hasOwnProperty.call(E.DECO, k) || !int(m.d[k], 0, E.DECO[k])) return this.no('bad'); o[k] = m.d[k]; } n.dc = o; return put(); }
@@ -92,16 +99,22 @@ class Estate {
     const c = Object.assign({}, this.c), L = []; if (m.b === 'pr') { if (!int(m.t, 1, 7) || !int(m.p, 1000, 1e9)) return this.no('cost'); c.pr = Object.assign({}, c.pr, { [m.t]: m.p }); } else if (m.b === 'it') { if (!int(m.n, 0, 100)) return this.no('bad'); c.it = m.n; } else if (m.b === 'mx') { if (!int(m.n, 1, 50)) return this.no('bad'); c.mx = m.n; } else if (m.b === 'on') c.on = m.v === 1 ? 1 : 0;
     else if (m.b === 'reg') { if (!OBJ(m.R) || Object.keys(m.R).length > 5000) return this.no('bad'); const R = {}; for (const k of Object.keys(m.R)) { if (!KID.test(k) || !int(m.R[k], 1, 7)) return this.no('bad'); if (this.T[k] !== m.R[k]) R[k] = m.R[k]; } for (const k of this.D.keys()) if (this.R[k] && !R[k] && !this.T[k]) R[k] = this.R[k]; /* หลังที่มีเจ้าของไม่หลุดจากทะเบียน */ this.R = R; L.push({ p: ['est', 'r'], v: JSON.stringify(R) }); }
     else if (m.b === 'cx') { const d = this.D.get(m.h); if (!d) return this.no('gone'); if (d.ln) return this.no('lien'); if (this.tn(d)) return this.no('rented'); this.cnt.free++; this.save(m.h, null, [d.o]); if (d.pd > 0) this.C.pay(d.o, 'est', d.pd, 'โครงการคืนเงินค่าบ้าน'); return { ok: 1, back: d.pd }; } else return this.no('bad');
-    if (m.b !== 'reg') { this.c = c; L.push({ p: ['est', 'c'], v: JSON.stringify(c) }); } this.v++; L.push({ p: ['est', 'v'], v: this.v }); this.srv.engine.write(null, L, { admin: true }); this.C.all('est', { v: this.v, all: 1 }); return { ok: 1, cfg: this.cfg, n: Object.keys(this.R).length + Object.keys(this.T).length };
+    if (m.b !== 'reg') { this.c = c; L.push({ p: ['est', 'c'], v: JSON.stringify(c) }); } this.v++; L.push({ p: ['est', 'v'], v: this.v }); this.srv.engine.write(null, L, { admin: true }); this.C.all('estate', { v: this.v, all: 1 }); return { ok: 1, cfg: this.cfg, n: Object.keys(this.R).length + Object.keys(this.T).length };
   }
   // จองหรือทำสัญญาแล้วเลยกำหนด: หลังกลับมาว่าง ได้เงินคืนยกเว้นเงินจอง   ผู้เช่าหมดสัญญา: ล้างแถวผู้เช่า บอกทั้งสองฝ่าย
-  tick(t) {
+  tick() {
+    this.at = Date.now(); const t = this.now();
     for (const [h, q] of this.H) if (q.x <= t) this.H.delete(h);
-    for (const [h, d] of [...this.D]) { if (d.s !== 'ow' && d.x && t > d.x + this.C.o.late && !d.ln && !d.pl && d.pd < d.pr) { const back = d.pd - (d.bf || 0); this.cnt.late++; this.save(h, null, [d.o]); if (back > 0) this.C.pay(d.o, 'est', back, 'เลยกำหนดซื้อบ้าน'); this.C.push(d.o, 'est', { e: 'late', h, nm: '' }); } else if (d.tn && d.tn.x <= t) { const n = Object.assign({}, d); delete n.tn; this.save(h, n, [d.tn.u]); this.tell(d.tn.u, 'out', h); this.tell(d.o, 'back', h); } }
+    for (const [h, d] of [...this.D]) { if (d.s !== 'ow' && d.x && t > d.x + this.C.o.late && !d.ln && !d.pl && d.pd < d.pr) { const back = d.pd - (d.bf || 0); this.cnt.late++; this.save(h, null, [d.o]); if (back > 0) this.C.pay(d.o, 'est', back, 'เลยกำหนดซื้อบ้าน'); this.C.push(d.o, 'estate', { e: 'late', h, nm: '' }); } else if (d.tn && d.tn.x <= t) { const n = Object.assign({}, d); delete n.tn; this.save(h, n, [d.tn.u]); this.tell(d.tn.u, 'out', h); this.tell(d.o, 'back', h); } }
   }
-  status() { let o = 0, s = 0, r = 0; for (const d of this.D.values()) { if (d.s === 'ow') o++; else s++; if (this.tn(d)) r++; } return Object.assign({ unit: Object.keys(this.T).length + Object.keys(this.R).length, own: o, deal: s, tn: r, bad: this.bad }, this.cnt, { own: o }); }
+  oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ระบบบ้านผิดพลาด', this.lastE); }
+  arm() { clearInterval(this.iv); this.at = Date.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); } stop() { clearInterval(this.iv); this.iv = null; }
+  status() { let o = 0, s = 0, r = 0; for (const d of this.D.values()) { if (d.s === 'ow') o++; else s++; if (this.tn(d)) r++; } return Object.assign({ unit: Object.keys(this.T).length + Object.keys(this.R).length, own: o, deal: s, tn: r, bad: this.bad, err: this.err }, this.cnt, { own: o }); }
   torn() { for (const [h, d] of this.D) { if (!UID.test(d.o) || !(d.pr > 0) || !(d.pd >= 0) || (d.pl && !(d.pl.n > 0 && d.pl.e > 0 && d.pl.nx > 0))) return h; if (this.srv.store.leaf(['est', 'u', h]) === null) return h; } return ''; }
-  guards(G) { G.reg({ id: 'est_mem', sys: 'บ้านเมืองหลวง', n: 'ทะเบียนเจ้าของบ้านในหน่วยความจำตรงกับที่เก็บ', chk: () => (this.torn() ? 'ทะเบียนบ้านไม่ตรงกับที่เก็บ' : ''), fix: () => this.load() }); }
+  guards(G) {
+    G.reg({ id: 'est_tick', sys: 'บ้านเมืองหลวง', n: 'ตัวเดินของสัญญาบ้านยังทำงาน', chk: () => (Date.now() - this.at > this.o.every * 5 + 5000 ? 'ตัวเดินของสัญญาบ้านหยุด' : ''), fix: () => this.arm() });
+    G.reg({ id: 'est_mem', sys: 'บ้านเมืองหลวง', n: 'ทะเบียนเจ้าของบ้านในหน่วยความจำตรงกับที่เก็บ', chk: () => (this.torn() ? 'ทะเบียนบ้านไม่ตรงกับที่เก็บ' : ''), fix: () => this.load() });
+  }
 }
-function start(srv, o) { const X = new Estate(srv, o); o.cap.reg('est', X); srv.S.estate = X; return X; }
+function start(srv, o) { if (!srv.S.cap) throw new Error('ไม่มีใบเงินกลาง (cap.js)'); const X = new Estate(srv, o); srv.S.cap.reg('est', X); if (o && o.city) o.city.join('estate', X); srv.S.estate = X; if (srv.S.bank) srv.S.bank.homes = X.homes; X.arm(); return X; }
 module.exports = { Estate, start };
