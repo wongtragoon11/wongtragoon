@@ -84,21 +84,31 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่พบแกน�
      if(dt>6500&&dt<10000&&once(key+'b',now)){me('ct.'+g.act);say(pl.id,pl.role,QA.has(g.act)?(hs(sh(key),5)%2?'doc':'wait'):'wait',{x:pl.x,y:pl.y,ms:2600});PS.ev++}
      if(g.t1-t<7000&&g.t1-t>3500&&once(key+'e',now)){say(pl.id,pl.role,'ok',{x:pl.x,y:pl.y});me('ty',{ms:2400})}}
    else if(g.k==='stay'&&dt>12000&&dt<16000&&once(key+'g',now)){const o=Object.keys(P.E).map(k=>P.E[k]).find(q=>q!==e&&q.ext&&q.sg&&q.sg.k==='stay'&&q.sg.pl===g.pl&&Math.hypot(q.x-e.x,q.y-e.y)<12);if(o){me('cb.a');sayAt(line(o.p,'cb.r',key),o,0,0,{ms:2600});PS.ev++}}};
+ /* ---------- คิวที่เซิร์ฟเวอร์เดิน (queueSystem.js งาน ค): MW.q.rows(หลัง) มีเมื่อไร คนในคิวคือคนชุดนั้น แผนในเครื่องของหลังนั้นหลบให้ ไม่มีสองคิวซ้อนกัน ---------- */
+ const rows=kid=>{try{const f=MW.q&&MW.q.rows,L=f?f(kid):null;return Array.isArray(L)?L:null}catch(e){return null}};
+ const whoI=(kid,h)=>{const z=MW.zid,d=dOf(z),A=assign(Math.floor(srv()/SB)),L=[];DK.forEach(k=>{if(k!==d)A[k].forEach(i=>{if(has(PP().CIT[FIRST+i][0]))L.push(i)})});return L.length?L[(hs(sh(String(kid)),Math.floor((+h||0)/L.length))+(+h||0))%L.length]:-1};
+ const who=(kid,h)=>{try{const i=whoI(kid,h),c=i<0?null:PP().CIT[FIRST+i];return c?{p:c[0],n:PP().nameOf(c)}:null}catch(e){return null}};
+ const SQ={};/* คนในคิวของเซิร์ฟเวอร์ที่เห็นอยู่: กุญแจ -> {c ช่องที่ยืน, r เส้นทาง, f เดินถึงไหน} */
+ const srvTick=(z,now,dt,seen)=>{const P=PP(),hide={};for(const p of places(z)){if(!QA.has(p.act)||!near(p.x,p.y,SEE))continue;const R=rows(p.id);if(!R)continue;hide[p.id]=1;const C=cells(p,z);if(!C.length)continue;const used=new Set();R.slice(0,16).forEach((q,n)=>{const i=whoI(p.id,q.h);if(i<0||used.has(i))return;used.add(i);const c=P.CIT[FIRST+i],k='cap|'+c[0]+'|'+p.id+'|'+q.no,w=q.w|0,to=w?C[w>1&&C.length>w?w-1:0]:C[1+(q.no|0)%Math.max(1,C.length-1)]||C[0];seen[k]=1;let e=P.E[k],m=SQ[k];
+    if(!e){if(!P.man(c[0]))return;const a=w?to:C[C.length-1];e=P.E[k]={v:k,c:FIRST+i,p:c[0],z,x:a[0],y:a[1],i:0,A:[],act:p.act,tag:'st.'+p.act,car:'',w:null,go:null,ext:1,sq:1,t0:now,lag:0};P.wPut(e);m=SQ[k]={to:null,w:0}}if(!m)m=SQ[k]={to:null,w:0};e.t0=now;if(e.talkT>now||e.hold>now)return;
+    if(!m.to||m.to[0]!==to[0]||m.to[1]!==to[1]){const r=route([e.x,e.y],to,z);if(r){m.to=to;m.r=r;m.f=0}else if(r===null){m.to=to;m.r=[to];m.f=0}}if(m.r&&m.f<m.r.length-1){m.f=Math.min(m.r.length-1,m.f+dt*SPD);const a=Math.floor(m.f),b=Math.min(m.r.length-1,a+1),u=m.f-a;e.x=m.r[a][0]+(m.r[b][0]-m.r[a][0])*u;e.y=m.r[a][1]+(m.r[b][1]-m.r[a][1])*u}P.fol(e);
+    const key=k+'|',me=(t,o)=>sayAt(line(c[0],t,key),e,0,0,o);if(!near(e.x,e.y,38))return;if(w&&!m.w){m.w=now;me('qu.me',{ms:3400})}if(m.w&&now-m.w>7500&&!m.b){m.b=1;me('ct.'+p.act);say(p.id,p.role,hs(sh(key),5)%2?'doc':'wait',{x:p.x,y:p.y,ms:2600});PS.ev++}if(!w&&!m.l&&n>2&&now-(m.t=m.t||now)>9000){m.l=1;me('qu.long')}})}
+   for(const k in SQ)if(!seen[k])delete SQ[k];return hide};
  const drop=k=>{const P=PP(),e=P.E[k];if(!e)return;P.wDel(e);delete P.E[k]};
  const tick=now=>{const P=PP();if(!P||!P.wPut||PS.pause)return;const z=MW.zid,on=MW.inMw&&!!dOf(z);if(!on){Object.keys(P.E).forEach(k=>{if(P.E[k].ext)drop(k)});return}
-   const t=srv(),b=Math.floor(t/SB),pl=sim(z,b),seen={};rstep(260);let vis=0;
+   const t=srv(),b=Math.floor(t/SB),pl=sim(z,b),seen={},dt=Math.min(.5,(now-(PS.dT||now))/1000);PS.dT=now;rstep(260);let vis=0;const hide=srvTick(z,now,dt,seen);
    for(const i in pl.P){const c=P.CIT[FIRST+ +i];if(!c)continue;const p=c[0],k='cap|'+p;if(!has(p))continue;let e=P.E[k];const held=e&&(e.talkT>now||e.hold>now),tt=t-(e&&e.lag||0);if(held){e.lag=(e.lag||0)+(now-(e.hT||now));e.hT=now;seen[k]=1;e.t0=now;continue}if(e){e.hT=0;if(e.lag)e.lag=Math.max(0,e.lag-(now-(e.lT||now))*.6);e.lT=now}
-     const a=at(z,pl.P[i],tt);if(!a||a.np||a.wait||!near(a.x,a.y,SEE)){if(e)drop(k);continue}vis++;seen[k]=1;if(!e){if(!P.man(p))continue;e=P.E[k]={v:k,c:FIRST+ +i,p,z,x:a.x,y:a.y,i:0,A:[],act:a.g.act,tag:'',car:'',w:null,go:null,ext:1,t0:now,lag:0};P.wPut(e)}
+     const a=at(z,pl.P[i],tt);if(!a||a.np||a.wait||!near(a.x,a.y,SEE)||a.g.pl&&a.g.k!=='walk'&&hide[a.g.pl]){if(e)drop(k);continue}vis++;seen[k]=1;if(!e){if(!P.man(p))continue;e=P.E[k]={v:k,c:FIRST+ +i,p,z,x:a.x,y:a.y,i:0,A:[],act:a.g.act,tag:'',car:'',w:null,go:null,ext:1,t0:now,lag:0};P.wPut(e)}
      e.t0=now;e.x=a.x;e.y=a.y;e.sg=a.g;e.act=a.g.act;e.tag=(a.g.k==='walk'&&a.g.to?'to.':'st.')+a.g.act;P.fol(e)}
    Object.keys(P.E).forEach(k=>{if(P.E[k].ext&&!seen[k])drop(k)});PS.vis=vis;
-   if(now-PS.nT>=900){PS.nT=now;for(const k in P.E){const e=P.E[k];if(e.ext&&e.sg)speak(z,e.c-FIRST,e,{g:e.sg},t-(e.lag||0),now)}for(const q in DN)if(now-DN[q]>400000)delete DN[q]}};
+   if(now-PS.nT>=900){PS.nT=now;for(const k in P.E){const e=P.E[k];if(e.ext&&!e.sq&&e.sg)speak(z,e.c-FIRST,e,{g:e.sg},t-(e.lag||0),now)}for(const q in DN)if(now-DN[q]>400000)delete DN[q]}};
  /* ---------- ตัวตรวจ ---------- */
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{const P=PP(),N=capN();T(N>=50,'คนของเมืองหลวงไม่ครบ 50 คน มี '+N);T(DK.reduce((s,d)=>s+DT[d][0],0)===50,'จำนวนคนต่อย่านรวมไม่เท่า 50');const A=assign(1000),u=[];DK.forEach(d=>u.push(...A[d]));T(new Set(u).size===u.length,'คนเดียวอยู่สองย่าน');T(u.length===Math.min(N,50),'แบ่งคนลงย่านไม่ครบ '+u.length);
    T(AK.length===35&&Object.keys(ROLE).every(a=>AK.indexOf(a)>=0&&STF[ROLE[a]]),'ตารางที่กับพนักงานไม่ตรงกัน');T(!P.resAll||P.cities().every(c=>P.resAll(c).every(i=>i<FIRST)),'คนของเมืองหลวงไปอยู่เมืองเก่า')}catch(e){F.push('ตัวตรวจคนเมืองหลวงพัง '+e.message)}return F};
  /* แผนถูกรูป: เวลาต่อเนื่องไม่ย้อน คิวไม่ทับช่องกัน */
  const planBad=(z,b)=>{const o=sim(z,b),F=[];for(const i in o.P){let t=0;o.P[i].forEach(g=>{if(!(g.t1>g.t0)||g.t0<t-1)F.push('เวลาย้อน '+i);t=g.t1})}for(const k in o.Q){const S9={};o.Q[k].forEach(q=>{if(q.tCall<q.tIn)F.push('เรียกก่อนมา '+k);if((S9[q.slot]||0)>q.tCall)F.push('ช่องเดียวสองคน '+k);S9[q.slot]=q.tEnd})}return F};
  const eOk=()=>{const P=PP();return !P||!P.E||Object.keys(P.E).every(k=>{const e=P.E[k];return !e.ext||Number.isFinite(e.x)&&Number.isFinite(e.y)&&Date.now()-e.t0<20000||document.hidden||PS.pause})};
- MW.reg('cpeople',{PS,AK,QA,DT,STF,ROLE,alias,FIRST,SB,dOf,places,cells,assign,sim,at,queue,lastNo,staff,say,qCall,route,rstep,RT,RQ,actsOf,selfT,planBad,has,tick:now=>{try{if(now-PS.tT<100)return;PS.tT=now;tick(now)}catch(e){bad('ลูปคนเมืองหลวง',e)}},
+ MW.reg('cpeople',{PS,AK,QA,DT,STF,ROLE,alias,FIRST,SB,dOf,places,cells,assign,sim,at,queue,lastNo,who,rows,staff,say,qCall,route,rstep,RT,RQ,actsOf,selfT,planBad,has,tick:now=>{try{if(now-PS.tT<100)return;PS.tT=now;tick(now)}catch(e){bad('ลูปคนเมืองหลวง',e)}},
    zchg:()=>{RQ.length=0;RJ=null},leave:()=>{RQ.length=0;RJ=null},dgh:is=>{selfT().forEach(t=>is.push('คนเมืองหลวง: '+t));if(PS.err>3)is.push('คนเมืองหลวง: ผิดพลาด '+PS.err+' ครั้ง')}});
  MW.rule('cp_t','ตารางคนเมืองหลวงครบ คนหนึ่งอยู่ย่านเดียว และไม่ไปปนเมืองเก่า',()=>!selfT().length,null,{sys:'cpeople',s:1});
  MW.rule('cp_e','คนเมืองหลวงที่เห็นอยู่เดินตามแผน ไม่ค้าง',eOk,()=>{const P=PP();Object.keys(P.E).forEach(k=>{if(P.E[k].ext)drop(k)})},{sys:'cpeople',g:3000});
