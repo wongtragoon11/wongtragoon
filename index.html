@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เมืองหลวงเปิดแล้ว ทางหลวงจากย่านรื่นรมย์ สิบย่าน ธนาคาร บ้าน งานและธุรกิจใหม่">
-<meta name="ipo-build" content="1798803800602">
+<meta name="ipo-build" content="1798803818656">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -36337,8 +36337,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const WOKE=new WeakSet(),PREV=new Map(),raw=z=>{try{const C=MW.sys.capital,q=C&&C.zones?C.zones.get(z):null;return q&&q.g?q:null}catch(e){return null}};
  const shops=(z,P)=>{const DS=MW.sys.dist;if(!DS||!DS.brPut)return;[DS.BR,DS.RCB,DS.MKB].forEach(L=>{for(let i=L.length-1;i>=0;i--)if(L[i].z===z)L.splice(i,1)});const old=PREV.get(z.id);if(old){const O=new Set(old);for(let i=W.length-1;i>=0;i--){const w=W[i];if(w&&(O.has(w)||w.z===z.id&&w.kid&&w.kit))W.splice(i,1)}}/* ตื่นซ้ำหลังตัวซ่อมผัง จุดชุดเก่าต้องไม่ค้างซ้อน */
   const KW=W1.WK,cnt=c=>{const q=BRP[c[0]],g=z.g;let n=0;for(let y=Math.max(0,c[3]+q[1]-2);y<=Math.min(z.NH-1,c[3]+q[3]+2);y++)for(let x=Math.max(0,c[2]+q[0]-2);x<=Math.min(z.NW-1,c[2]+q[2]+2);x++)n+=KW[g[y*z.NW+x]];return n};/* นับเฉพาะกรอบร้าน ไม่นับทั้งผืน ปลุกผืนต้องเร็ว */
-  P.c.forEach(c=>{try{const n0=cnt(c),b=DS.brPut(z,c[0],c[1],c[2],c[3],[z.dk]);b.mk='cp_'+z.id+c[0];z.walk+=cnt(c)-n0}catch(e){bad('วางร้านคัดลอก '+z.id+' '+c[1],e)}});P.p.forEach(p=>DS.pt(z,p[0],p[1],p[2],p[3]||null));/* ป้ายแผนที่ย่านของแกนเหลือป้ายเดียว กด Enter แล้วเลือกที่หมายเดินไปได้ (signM ของ capitalPlaceSystem.js) */const sg=z.PT.find(p=>p.npc==='mwcsg');if(sg){sg.npc='mwpsg';sg.n=sg.n.replace('กด Enter ฟัง','กด Enter เลือกที่หมายแล้วเดินไป')}
-  PREV.set(z.id,z.PT.slice())};
+  P.c.forEach(c=>{try{const n0=cnt(c),b=DS.brPut(z,c[0],c[1],c[2],c[3],[z.dk]);b.mk='cp_'+z.id+c[0];z.walk+=cnt(c)-n0}catch(e){bad('วางร้านคัดลอก '+z.id+' '+c[1],e)}});P.p.forEach(p=>DS.pt(z,p[0],p[1],p[2],p[3]||null));PREV.set(z.id,z.PT.slice())};
  /* ถนนรองเป็นพิกัดโลก รหัสเดียวกับที่แกนตั้ง (id+'r'+ลำดับ) maker-road.js ใช้ตอนลงถนนของเขตใหม่ ตัวซ่อม cl_road ใช้ตอนถนนหาย */
  const rdl=id=>{const P=get(id),z=raw(id);return P&&z?P.roads.map((q,i)=>({id:id+'r'+i,n:q.n,L:q.L,P:q.P.map(a=>[z.X0+a[0],z.Y0+a[1]])})):[]};
  const rdBad=()=>{const DS=MW.sys.dist;if(!DS||!DS.RDZ)return '';for(const id of Object.keys(Z))if(raw(id)){const q=DS.RDZ.get(id),n=get(id).roads.length;if(!q||q.L.filter(r=>r.id.indexOf(id+'r')===0).length!==n)return id}return ''};
