@@ -27,14 +27,16 @@
   "src/modern/systems/bizSystem.js",
   "src/modern/systems/capitalPeopleSystem.js",
   "src/modern/systems/capitalSystem.js",
+  "src/modern/systems/citySystem.js",
   "src/modern/systems/estateSystem.js",
   "src/modern/systems/hospitalSystem.js",
   "src/modern/systems/officeSystem.js",
+  "src/modern/systems/peopleSystem.js",
   "src/modern/systems/queueSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/tests-r209/r380/t_cap380.js"
  ],
- "t": 1798794581406,
+ "t": 1798795420316,
  "branch": "round382",
  "sha": "5ee00f23a164"
 }
