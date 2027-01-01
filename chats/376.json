@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   ".github/workflows/voice.yml",
+  "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/modern-world.js",
@@ -12,8 +13,11 @@
   "src/modern/systems/peopleSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trafficSystem.js",
+  "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/ffb/harness.js",
   "tools/tests-r209/r376/peek376.js",
+  "tools/tests-r209/r376/t_people376.js",
   "tools/voice/cast376.js",
   "tools/voice/cast376.tsv",
   "tools/voice/collect376.py",
@@ -23,9 +27,14 @@
   "tools/voice/farm376.py",
   "tools/voice/game376.json",
   "tools/voice/lines376.json",
-  "tools/voice/refs376.npz"
+  "tools/voice/lost376.tsv",
+  "tools/voice/refs376.npz",
+  "tools/voice/reg376.tsv",
+  "voice/c01.6a5d9b89.bin",
+  "voice/c01.6a5d9b89.json",
+  "voice/index.json"
  ],
- "t": 1798764845745,
+ "t": 1798767401862,
  "branch": "round376",
- "sha": "be56ffda3a82"
+ "sha": "3de049288ce2"
 }
