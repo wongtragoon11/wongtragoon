@@ -43,11 +43,12 @@
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r356/t_road356.js",
+  "tools/tests-r209/r368/t_town368.js",
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js",
   "tools/tests-r209/r382/t_plan382.js"
  ],
- "t": 1798804738590,
+ "t": 1798805899072,
  "branch": "round382",
- "sha": "9d0e1d10419f"
+ "sha": "39a60655a743"
 }
