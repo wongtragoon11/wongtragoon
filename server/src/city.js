@@ -16,7 +16,7 @@ class City {
   take(u) { const t = Date.now(); let q = this.tk.get(u); if (!q) { if (this.tk.size > 20000) this.tk.clear(); this.tk.set(u, q = { n: RATE[1], t }); } q.n = Math.min(RATE[1], q.n + Math.max(0, t - q.t) * RATE[0] / 1000); q.t = t; if (q.n < 1) { this.slow++; return false; } q.n--; return true; }
   name(u) { for (const p of [['online', u, 'n'], ['pcard', u, 'n']]) { const v = this.srv.store.leaf(p); if (typeof v === 'string' && v.trim()) return v.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20) || 'ผู้เล่น'; } return 'ผู้เล่น'; }
   conns(u) { const L = []; for (const c of this.srv.S.conns) if (c.mw && c.auth && c.auth.uid === u && !c.cut && !c.bot) L.push(c); return L; }
-  push(u, m) { const s = JSON.stringify(Object.assign({ x: 'mw' }, m)); let n = 0; for (const c of this.conns(u)) try { c.push(s, true); n++; } catch (e) { this.oops('push', e); } return n; }
+  push(u, m) { if (m.i !== undefined) throw new Error('ข้อความที่ส่งเองห้ามมีช่อง i'); const s = JSON.stringify(Object.assign({ x: 'mw' }, m)); let n = 0; for (const c of this.conns(u)) try { c.push(s, true); n++; } catch (e) { this.oops('push', e); } return n; }
   op(c, m) {
     const u = c.auth && c.auth.uid; if (!u || !UID.test(u)) return { w: 'auth' }; c.mw = 1; if (!this.take(u)) return { w: 'slow' }; const s = m.s, x = typeof s === 'string' && Object.prototype.hasOwnProperty.call(this.X, s) ? this.X[s] : null; if (!x || this.off[s]) return { w: 'none' };
     this.n++; try { const r = x.op(c, m, u); return r && typeof r === 'object' ? r : { w: 'bad' }; } catch (e) { this.oops(s, e); return { w: 'err' }; }

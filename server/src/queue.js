@@ -3,6 +3,7 @@
 // เซิร์ฟเวอร์เดินคิวเอง ทุกคนในอาคารหลังเดียวกันจึงเห็นแถวเดียวกันและได้ยินเรียกหมายเลขเดียวกันพร้อมกัน เครื่องผู้เล่นบอกแค่ว่า เข้ามา กดคิว ถึงช่องแล้ว เสร็จแล้ว ออกไป
 // คนในแถวที่ไม่ใช่ผู้เล่นคือคนในเมือง ส่งเป็นเลข h ทุกเครื่องแปลงเป็นชื่อคนเดียวกัน (queueSystem.js)   ช่องบริการของแต่ละที่อยู่ที่ server/rules/queue-kinds.json
 // เดินเฉพาะหลังที่มีผู้เล่นอยู่ ไม่มีคนเกิน IDLE ลืมทั้งหลัง จึงไม่โตตามจำนวนหลังในเมือง   คนหนึ่งถือคิวได้ทีละหนึ่งที่
+// เรื่องที่ส่งเองห้ามมีช่องชื่อ i (ตัวเชื่อมใช้ i เป็นเลขคำถาม ข้อความจะถูกกลืน B381-01)
 // คิวอยู่ในหน่วยความจำอย่างเดียว เซิร์ฟเวอร์เริ่มใหม่ เกมถือหมายเลขเดิมมาบอก (re) ได้หมายเลขใหม่ตรงตำแหน่งเดิม เฉพาะสามนาทีแรกหลังเริ่ม
 const KINDS = require('../rules/queue-kinds.json');
 const KID = /^[A-Za-z0-9_:.-]{1,40}$/, own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
@@ -20,7 +21,7 @@ class Queue {
     const K = KINDS[kind], now = this.now(), b = { kid, kind, K, no: Math.floor(this.city.now() / 24000) % this.o.NO, T: [], W: [], M: new Map(), t: now, arr: {} }; let n = 0; for (const s of Object.keys(K.sv)) n = Math.max(n, ...K.sv[s].w);
     for (let i = 1; i <= n; i++) b.W.push({ i, sv: Object.keys(K.sv).filter(s => K.sv[s].w.includes(i)), cur: null, st: '', end: now }); const L = this.load();
     for (const s of Object.keys(K.sv)) { const q = K.sv[s]; for (const i of q.w) if (this.F() < .25 + L * .75) { const w = b.W[i - 1]; w.cur = { no: this.next(b), sv: s, u: null, h: this.npc(), t: now - 60000 }; w.st = 'serve'; w.end = now + this.rnd(3, q.s) * 1000; } }
-    for (const s of Object.keys(K.sv)) { const n = Math.round(this.rnd(1, 3) * L * K.sv[s].w.length / 2 + .2); for (let k = 0; k < n; k++) b.T.push({ no: this.next(b), sv: s, u: null, h: this.npc(), t: now - 50000 + b.T.length }); b.arr[s] = now + this.rnd(8, 25) * 1000; }
+    for (const s of Object.keys(K.sv)) { const n = Math.round(this.rnd(1.6, 3.6) * L * K.sv[s].w.length / 2 + .2); for (let k = 0; k < n; k++) b.T.push({ no: this.next(b), sv: s, u: null, h: this.npc(), t: now - 50000 + b.T.length }); b.arr[s] = now + this.rnd(8, 25) * 1000; }
     return b;
   }
   get(kid, kind) { let b = this.B.get(kid); if (!b) { if (this.B.size >= this.o.MAXB) { let old = null; for (const x of this.B.values()) if (!x.M.size && (!old || x.t < old.t)) old = x; if (!old) return null; this.drop(old); } this.B.set(kid, b = this.make(kid, kind)); } return b.kind === kind ? b : null; }
@@ -30,7 +31,8 @@ class Queue {
   // ของคนนี้: {no, sv, n คนข้างหน้า} หรือ {no, sv, w ช่องที่เรียก, st}
   mine(u) { const k = this.U.get(u), b = k && this.B.get(k); if (!b) return null; const t = b.T.find(x => x.u === u); if (t) return { k, no: t.no, sv: t.sv, n: this.ahead(b, t) }; const w = b.W.find(x => x.cur && x.cur.u === u); return w ? { k, no: w.cur.no, sv: w.cur.sv, w: w.i, st: w.st } : null; }
   view(b) { const who = t => (t.u ? { n: this.city.name(t.u) } : { h: t.h }); return { T: b.T.slice().sort((x, y) => x.t - y.t).slice(0, 30).map(t => Object.assign({ no: t.no, sv: t.sv }, who(t))), W: b.W.map(w => (w.cur ? Object.assign({ i: w.i, no: w.cur.no, st: w.st }, who(w.cur)) : { i: w.i })) }; }
-  take(b, u, sv, t) { const k = { no: this.next(b), sv, u, h: 0, t: t || this.now(), p: -1 }; b.T.push(k); this.U.set(u, b.kid); this.cnt.take++; return k; }
+  stamp(b) { return (b.lt = Math.max(this.now(), (b.lt || 0) + .01)); } // กดพร้อมกันในมิลลิวินาทีเดียวก็มีลำดับ
+  take(b, u, sv, t) { const k = { no: this.next(b), sv, u, h: 0, t: t || this.stamp(b), p: -1 }; b.T.push(k); this.U.set(u, b.kid); this.cnt.take++; return k; }
   quit(u) { const k = this.U.get(u), b = k && this.B.get(k); this.U.delete(u); if (!b) return false; const n = b.T.length; b.T = b.T.filter(t => t.u !== u); let hit = b.T.length !== n; for (const w of b.W) if (w.cur && w.cur.u === u) { this.free(w); hit = true; } return hit; }
   free(w) { if (w.cur && w.cur.u) this.U.delete(w.cur.u); w.cur = null; w.st = ''; w.end = this.now() + this.o.GAP; }
   op(c, m, u) {
@@ -41,11 +43,11 @@ class Queue {
     if (a === 'in') { const r = m.re; if (!this.U.has(u) && r && typeof r === 'object' && own(b.K.sv, r.sv) && Number.isInteger(r.n) && r.n >= 0 && now - this.t0 < this.o.RE && b.T.length < this.o.MAXT) { const W = b.K.sv[r.sv].w, L = b.T.filter(x => b.K.sv[x.sv].w.some(i => W.includes(i))).sort((x, y) => x.t - y.t); this.take(b, u, r.sv, L.length > r.n ? L[r.n].t - .5 : now); } return Object.assign({ ok: 1, me: this.mine(u) }, this.view(b)); }
     if (a === 'see') return Object.assign({ ok: 1, me: this.mine(u) }, this.view(b));
     if (a === 'take') { if (!own(b.K.sv, m.sv)) return { w: 'sv' }; const q = this.mine(u); if (q) return { w: 'have', me: q }; this.U.delete(u); if (b.T.length >= this.o.MAXT) return { w: 'full' }; this.take(b, u, m.sv); return { ok: 1, me: this.mine(u) }; }
-    if (a === 'at') { const w = b.W[m.w - 1], me = this.mine(u); if (!w) return { w: 'bad' }; if (!me || me.k !== b.kid) return { w: 'noq' }; if (!w.cur || w.cur.u !== u) return { w: me.w ? 'other' : 'wait', me }; if (w.st === 'call') { w.st = 'serve'; this.cnt.serve++; this.tell(b, { e: 'srv', i: w.i, no: w.cur.no }); } w.end = now + this.o.BUSY; return { ok: 1, me: this.mine(u) }; }
+    if (a === 'at') { const w = b.W[m.w - 1], me = this.mine(u); if (!w) return { w: 'bad' }; if (!me || me.k !== b.kid) return { w: 'noq' }; if (!w.cur || w.cur.u !== u) return { w: me.w ? 'other' : 'wait', me }; if (w.st === 'call') { w.st = 'serve'; this.cnt.serve++; this.tell(b, { e: 'srv', w: w.i, no: w.cur.no }); } w.end = now + this.o.BUSY; return { ok: 1, me: this.mine(u) }; }
     if (a === 'end') { for (const w of b.W) if (w.cur && w.cur.u === u) this.free(w); return { ok: 1 }; } return { w: 'bad' };
   }
   call(b, w, t) { w.cur = t; w.st = 'call'; w.n = 1; w.ct = this.now(); w.end = t.u ? Infinity : this.now() + this.o.WALK; this.cnt.call++; this.say(b, w); }
-  say(b, w) { const t = w.cur; this.tell(b, t.u ? { e: 'call', no: t.no, i: w.i, sv: t.sv, n: this.city.name(t.u), c: w.n } : { e: 'call', no: t.no, i: w.i, sv: t.sv, h: t.h, c: w.n }); if (t.u) { this.tell(b, { e: 'me', no: t.no, i: w.i, sv: t.sv, c: w.n }, t.u); } }
+  say(b, w) { const t = w.cur; this.tell(b, t.u ? { e: 'call', no: t.no, w: w.i, sv: t.sv, n: this.city.name(t.u), c: w.n } : { e: 'call', no: t.no, w: w.i, sv: t.sv, h: t.h, c: w.n }); if (t.u) { this.tell(b, { e: 'me', no: t.no, w: w.i, sv: t.sv, c: w.n }, t.u); } }
   step(b, now) {
     for (const [u, t] of b.M) if (now - t > this.o.GONE) { b.M.delete(u); const k = b.T.find(x => x.u === u); if (k) k.out = now; }
     for (const t of b.T.slice()) if (t.u && ((t.out && now - t.out > this.o.KEEP) || (!b.M.has(t.u) && !t.out && !(t.out = now)))) this.quit(t.u);
@@ -54,7 +56,7 @@ class Queue {
       else if (w.cur && now >= w.end) { const u = w.cur.u; this.free(w); if (u) this.tell(b, { e: 'over' }, u); }
       if (!w.cur && now >= w.end) { let t = null; for (const x of b.T) if (w.sv.includes(x.sv) && !x.out && (!t || x.t < t.t)) t = x; if (t) { b.T.splice(b.T.indexOf(t), 1); this.call(b, w, t); } }
     }
-    const L = this.load(); for (const s of Object.keys(b.K.sv)) if (now >= b.arr[s]) { const q = b.K.sv[s]; b.arr[s] = now + this.rnd(.5, 1.5) * q.s * 1000 / q.w.length / L; if (b.T.filter(t => !t.u && t.sv === s).length < 1 + Math.round(q.w.length * L)) b.T.push({ no: this.next(b), sv: s, u: null, h: this.npc(), t: now }); }
+    const L = this.load(); for (const s of Object.keys(b.K.sv)) if (now >= b.arr[s]) { const q = b.K.sv[s]; b.arr[s] = now + this.rnd(.5, 1.5) * q.s * 1000 / q.w.length / L; if (b.T.filter(t => !t.u && t.sv === s).length < 1 + Math.round(q.w.length * L)) b.T.push({ no: this.next(b), sv: s, u: null, h: this.npc(), t: this.stamp(b) }); }
     for (const t of b.T) if (t.u) { const n = this.ahead(b, t); if (n !== t.p) { t.p = n; this.tell(b, { e: 'pos', no: t.no, n }, t.u); } }
   }
   tick() { const now = this.at = this.now(); for (const b of [...this.B.values()]) { if (b.M.size) b.t = now; if (now - b.t > this.o.IDLE + this.o.KEEP) { this.drop(b); continue; } try { this.step(b, now); } catch (e) { this.oops(e); this.drop(b); } } }
