@@ -7,7 +7,6 @@
   "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/game-core.js",
-  "src/game/inspector.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
   "src/modern/core/engine.js",
@@ -18,14 +17,12 @@
   "src/modern/systems/capitalPlan.js",
   "src/modern/systems/capitalSystem.js",
   "src/modern/systems/carSystem.js",
-  "src/modern/systems/citySystem.js",
   "src/modern/systems/districtSystem.js",
   "src/modern/systems/estateSystem.js",
   "src/modern/systems/homeSystem.js",
   "src/modern/systems/hospitalSystem.js",
   "src/modern/systems/lifeSystem.js",
   "src/modern/systems/poolSystem.js",
-  "src/modern/systems/trafficSystem.js",
   "src/modern/systems/weatherSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/estate-kits.js",
@@ -54,13 +51,10 @@
   "tools/tests-r209/r217/t_condo.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r378/t_road378.js",
-  "tools/tests-r209/r380/t_cap380.js",
-  "tools/tests-r209/r380/t_kit380.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js"
  ],
- "t": 1798828841783,
+ "t": 1798830871997,
  "branch": "round389",
- "sha": "cf85c6efeec0"
+ "sha": "734372edccb5"
 }
