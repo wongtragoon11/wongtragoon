@@ -29,9 +29,11 @@
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r382/t_plan382.js",
-  "tools/tests-r209/r388/t_ride388.js"
+  "tools/tests-r209/r388/t_ride388.js",
+  "tools/tests-r209/r295/t_keep295.js",
+  "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798829964915,
+ "t": 1798830015833,
  "branch": "round388",
- "sha": "952ffd0fc3c0"
+ "sha": "8547c58356d9"
 }
