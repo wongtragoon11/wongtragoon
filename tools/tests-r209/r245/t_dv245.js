@@ -59,7 +59,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   // ---------- ซ ทิ้งผู้โดยสารไว้ในรถ (เร่งเวลา) ----------
   await app(); await pick(A, /^เปิดรับงาน/); await A.ev(`(${PH}.DV.next=0,1)`); await wait(A, `!!${PH}.DV.off`, 15000);
   await playMode(A); await key(A, 'c', 450); await pick(A, /^มีงานขับรถรอกดรับ/);
-  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด */
+  await A.ev(`(()=>{const a=${PH}.DV.acc;if(a){a.j.p.x=S.x;a.j.p.y=S.y;if(Math.max(Math.abs(a.j.d.x-S.x),Math.abs(a.j.d.y-S.y))<100){a.j.d.x=S.x-200}}return 1})()`);/* ผู้โดยสารรอตรงที่รถจอด ที่หมายสุ่มได้ใกล้รถพอดีแปลว่าถึงแล้วจ่ายเงินเลย ชุดนี้ต้องการคนค้างในรถ จึงตั้งให้ไกล (B379-12) */
   ok = await hw(`${PH}.DV.acc&&${PH}.DV.acc.ph==='ride'`, 30000); const c1 = (await dv()).cash;
   await playMode(A); y = await hearA(() => key(A, 'Escape', 1500), 400); r = await dv();
   const warn = y.some(t => /^ยังส่งไม่ถึง กลับมานั่งที่คนขับใน 2 นาที$/.test(t));
