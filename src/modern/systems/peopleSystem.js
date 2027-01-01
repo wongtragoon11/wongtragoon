@@ -89,7 +89,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const wSweep=()=>{if(typeof W==='undefined'||!Array.isArray(W))return 0;let n=0;const live=new Set(Object.keys(E).map(k=>E[k].w).filter(Boolean));for(let i=W.length-1;i>=0;i--)if(W[i]&&W[i].pp&&!live.has(W[i])){W.splice(i,1);n++}return n};
  const near=(x,y,R)=>Math.hypot(S.x-x,S.y-y)<=R;
  const mv=(e,dt)=>{const g=e.go;if(!g)return true;const dx=g[0]-e.x,dy=g[1]-e.y,d=Math.hypot(dx,dy),st=SPD*dt;if(d<=st){e.x=g[0];e.y=g[1];e.go=null}else{e.x+=dx/d*st;e.y+=dy/d*st}
-   const rx=Math.round(e.x),ry=Math.round(e.y);if(e.w&&(e.w.x!==rx||e.w.y!==ry)){e.w.x=rx;e.w.y=ry;const z=zoneAt(rx,ry);if(z)e.w.z=z.id;if(near(rx,ry,34)&&!document.hidden)try{HOOK.npcStep&&HOOK.npcStep(rx,ry)}catch(x){}}return !e.go};
+   const rx=Math.round(e.x),ry=Math.round(e.y);if(e.w&&(e.w.x!==rx||e.w.y!==ry)){/* จุดคุยไม่ตามเข้าไปชิดจุดกดของเดิม (ประตูมิติ ร้าน คนอื่น) ในระยะ 3.5 ช่อง เดินพ้นแล้วค่อยตามต่อ */if(!W.some(w=>!w.pp&&w.npc&&Math.abs(w.x-rx)<3.5&&Math.abs(w.y-ry)<3.5&&Math.hypot(w.x-rx,w.y-ry)<3.5)){e.w.x=rx;e.w.y=ry;const z=zoneAt(rx,ry);if(z)e.w.z=z.id}if(near(rx,ry,34)&&!document.hidden)try{HOOK.npcStep&&HOOK.npcStep(rx,ry)}catch(x){}}return !e.go};
  const snd=(k,x,y,g)=>{try{if(near(x,y,60)&&!document.hidden&&HOOK.sndAt)HOOK.sndAt(k,x,y,60,g==null?.45:g)}catch(e){}};
  /* ---------- บทของการมาร้านหนึ่งครั้ง: รายการขั้น ทำทีละขั้น ['w' มิลลิวินาที] ['g' x y] ['s' คนพูด ป้าย] ['f' ฟังก์ชัน] ['n' เสียง x y ความดัง] ---------- */
  const goodsOf=(c,v)=>{const p=CIT[c][0],PR=SH().PROD,ok=k=>PR[k]&&PR[k].p>0,sf=tags(p,'a.buy.').map(t=>t.slice(6)).filter(ok),ct=tags(p,'sh.ask.').map(t=>t.slice(7)).filter(ok),h=sh(v),o={g:[],ask:'',tot:0,heat:0};
