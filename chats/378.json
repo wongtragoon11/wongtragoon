@@ -33,6 +33,7 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/tests-r209/r209/t_life.js",
+  "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r371/t_town371.js",
   "tools/tests-r209/r376/t_people376.js",
@@ -40,7 +41,7 @@
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r380/t_cap380.js"
  ],
- "t": 1798796699750,
+ "t": 1798796842523,
  "branch": "round378cap",
- "sha": "21a649d3ed0e"
+ "sha": "10267078658f"
 }
