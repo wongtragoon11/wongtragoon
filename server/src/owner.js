@@ -1,8 +1,8 @@
 'use strict';
 // ช่องคำสั่งของผู้บงการในโปรแกรมเกม (รอบ 349 กฎเหล็กข้อ 48 ผู้บงการสั่ง 26 ธ.ค. 2569 23:02 ให้มีปุ่มกดจัดการเซิร์ฟเวอร์เอง)
 // ใช้แบบเดียวกับช่องประกาศ inbox.js: ตัวทำงานบนเครื่อง (server/deploy/panel-do.sh) วางไฟล์ inbox/owner.json {id,at,do,...} โปรแกรมทำแล้วเขียนผลที่ inbox/owner.out {id,ok,L}
-// ไม่มีทางเรียกจากอินเทอร์เน็ต ทำได้เฉพาะ 8 อย่างในตาราง DO ไม่แตะเซฟ เงิน ของ หรือขั้นพลังของใคร
-//   chat แชทโลกล่าสุด  anns ประกาศที่ยังค้าง  anndel ลบประกาศตามลำดับ  cut ตัดสายที่เงียบ  cap เพดานจำนวนเครื่อง (0 = ค่าเดิม)  clip คลังเพลง  clipmore หาเพลงดังเดี๋ยวนี้  see ค่าที่ตั้งไว้
+// ไม่มีทางเรียกจากอินเทอร์เน็ต ทำได้เฉพาะ 10 อย่างในตาราง DO ไม่แตะเซฟ เงิน ของ หรือขั้นพลังของใคร
+//   chat แชทโลกล่าสุด  anns ประกาศที่ยังค้าง  anndel ลบประกาศตามลำดับ  cut ตัดสายที่เงียบ  cap เพดานจำนวนเครื่อง (0 = ค่าเดิม)  clip คลังเพลง  clipmore หาเพลงดังเดี๋ยวนี้  webback ถอยหน้าเว็บไปรุ่นก่อนหน้า  webnew เลิกถอย (รอบ 395 link.js)  see ค่าที่ตั้งไว้
 // เพดานที่ตั้งอยู่ข้ามการเริ่มบริการใหม่ที่ owner.cap ในโฟลเดอร์ข้อมูล ไฟล์เสียหรือไม่มี = ค่าเดิมของเครื่อง
 const fs = require('fs'), path = require('path');
 const { ownerUid, clean } = require('../deploy/fb-announce.js');
@@ -22,6 +22,7 @@ class Owner {
       case 'anndel': { if (!int(j.n, 1, 20)) return null; const L = this.anns(), x = L[j.n - 1]; if (!x) return ['ไม่มีประกาศที่ ' + j.n]; if (typeof j.has === 'string' && j.has && !x[2].includes(j.has)) return null; this.srv.engine.write(null, [{ p: ['giftall', x[0]], v: null }], { admin: true }); return ['ลบแล้ว ' + txt(x[2], 120)]; }
       case 'cut': { let n = 0; for (const c of [...S.conns]) if (!c.bot && ((c.pong && now - c.pong > IDLE) || (!c.auth && c.t0 && now - c.t0 > IDLE))) { n++; c.endWhy = 'owner'; try { c.ws.terminate(); } catch (e) { } } return [n ? 'ตัดสายที่เงียบ ' + n + ' เครื่อง ถ้ายังเล่นอยู่เกมต่อกลับให้เอง' : 'ไม่มีสายที่ค้าง ทุกเครื่องตอบอยู่']; }
       case 'cap': { if (!(j.n === 0 || int(j.n, MINCAP, this.def))) return null; this.cap = j.n; fs.writeFileSync(this.o.file + '.tmp', JSON.stringify({ cap: j.n }), { mode: 0o600 }); fs.renameSync(this.o.file + '.tmp', this.o.file); this.srv.o.maxConns = j.n || this.def; return ['รับได้ ' + this.srv.o.maxConns + ' เครื่อง ตอนนี้ต่ออยู่ ' + S.conns.size + ' คนที่เล่นอยู่ไม่ถูกตัด']; }
+      case 'webback': case 'webnew': return S.link ? S.link.web(j.do === 'webback' ? 'back' : 'new') : ['ตัวเฝ้าทางเข้าปิดอยู่ ทำไม่ได้'];
       case 'clip': { const c = S.clips; if (!c) return ['คลังเพลงปิดอยู่']; const s = c.status(); return ['มีเพลง ' + s.n + ' เพลง', 'พักไว้เพราะไม่ได้ตรวจนาน ' + s.hid + ' เพลง', 'เอาออกแล้วเพราะเปิดไม่ได้ ' + (s.dead || 0) + ' เพลง ตั้งแต่เปิดเซิร์ฟเวอร์', s.key ? 'หาเพลงเพิ่มเองได้' : 'หาเพลงเพิ่มไม่ได้ ไม่มีกุญแจของ YouTube']; }
       case 'clipmore': { const c = S.clips; if (!c || !c.o.net || !c.o.key) return ['ตอนนี้หาเพลงเพิ่มไม่ได้ คลังเพลงปิดอยู่หรือไม่มีกุญแจ']; if (now - (this.more || 0) < 3600000) return ['เพิ่งสั่งหาไป รอให้ครบ 1 ชั่วโมงก่อน']; this.more = now; c.hitT = 0; return ['สั่งแล้ว เซิร์ฟเวอร์กำลังหาเพลงดัง ใช้ราว 1 นาที ดูจำนวนได้ที่ ดูคลังเพลง']; }
     }

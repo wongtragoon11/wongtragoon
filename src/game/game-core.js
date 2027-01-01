@@ -604,7 +604,7 @@ try{(()=>{
 try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัติเมื่อมีไฟล์เกมใหม่บนเว็บ ทุกเครื่องตรวจเองทุก 45 วินาที เจอไฟล์ใหม่แล้วประกาศนับถอยหลัง 60 วินาที บันทึกเกม แล้วโหลดหน้าใหม่เอง ไม่ใช้ฐานข้อมูล ไม่ต้องเพิ่มกฎ */
  const UP={base:null,on:false,T:0,fail:0};window.__UPD=UP;
  if(!/^https?:$/.test(location.protocol))return;
- const url=()=>location.origin+location.pathname;
+ const url=()=>location.origin+location.pathname.replace(/prev\.html$/,'');/* รอบ 395: อยู่รุ่นก่อนหน้า (prev.html) ก็ตามรุ่นล่าสุดที่หน้าแรกเสมอ */
  const sigOf=h=>{const lm=h.get('last-modified')||'',et=(h.get('etag')||'').replace(/^W\//,'').replace(/-gzip|"/g,''),cl=h.get('content-length')||'';return lm||et?(lm+'|'+et):(cl?'len'+cl:'')};
  const myB=()=>{try{return +((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||0}catch(e){return 0}};UP.my=myB();UP.myW=(()=>{try{return String((document.querySelector('meta[name="ipo-why"]')||{}).content||'').slice(0,90)}catch(e){return ''}})();
  /* รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 12:10: ตอนประกาศว่าจะรีเซ็ตในอีก 60 วินาที ต้องบอกด้วยว่ารีเซ็ตเพราะอะไร เหตุผลอยู่ที่หัวไฟล์เกมรุ่นใหม่ (ipo-why วางก่อน ipo-build) build.js ใส่ให้จาก src/game/update-why.txt */
@@ -627,11 +627,12 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
   UP.tk=()=>{clearInterval(UP.iv);UP.iv=setInterval(tick,250)};UP.tk();tick()}
  async function check(){if(UP.on||!UP.my||window.__HALTED)return;const g=await probe();if(!g){UP.fail++;return}UP.fail=0;UP.srv=g;
   if(g<=UP.my){UP.diff=0;return}/* บนเว็บเป็นรุ่นเดียวกันหรือเก่ากว่า (เซิร์ฟเวอร์บางจุดยังส่งไฟล์เก่า) ไม่รีเซ็ต */
+  try{const B9=window.ipoBoot;if(B9&&typeof B9.skip==='function'&&await B9.skip(g)){UP.diff=0;UP.cand=0;UP.skip=g;return}}catch(e){}/* รอบ 395: รุ่นที่เซิร์ฟเวอร์ตัดสินว่าเข้าเกมไม่ได้ หรือเครื่องนี้เปิดไม่ขึ้นมาแล้ว ไม่ย้ายไป รอรุ่นถัดไป */
   if(UP.cand===g)UP.diff=(UP.diff||0)+1;else{UP.cand=g;UP.diff=1}
   let last=0;try{last=+sessionStorage.getItem('ipo_upd')||0}catch(e){}
   if(UP.diff>=2&&Date.now()-last>120000)go()}
  setTimeout(check,20000);setInterval(check,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(UP.lc||0)>15000){UP.lc=Date.now();check()}});UP.check=check;UP.go=go;
- CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why)))o.push('รีเซ็ตอัตโนมัติ: เหตุผลที่จะบอกผู้เล่นผิดรูป');if(UP.my&&!UP.myW)o.push('รีเซ็ตอัตโนมัติ: ไฟล์เกมไม่มีเหตุผลของการอัปเดต (ipo-why)');if(UP.on&&UP.end&&Date.now()-UP.end>110000)o.push('รีเซ็ตอัตโนมัติ: ครบเวลาแล้วเกมยังไม่รีเซ็ต');return o});
+ CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');if(window.ipoBoot&&window.ipoBoot.b&&typeof window.ipoBoot.skip!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวถอยรุ่นต้นหน้าไม่พร้อม');if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why)))o.push('รีเซ็ตอัตโนมัติ: เหตุผลที่จะบอกผู้เล่นผิดรูป');if(UP.my&&!UP.myW)o.push('รีเซ็ตอัตโนมัติ: ไฟล์เกมไม่มีเหตุผลของการอัปเดต (ipo-why)');if(UP.on&&UP.end&&Date.now()-UP.end>110000)o.push('รีเซ็ตอัตโนมัติ: ครบเวลาแล้วเกมยังไม่รีเซ็ต');return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(UP.on&&UP.end&&Date.now()-UP.end>110000&&typeof UP.tk==='function'&&(UP.fxN|0)<3){UP.fxN=(UP.fxN|0)+1;UP.tk();fx.push(['uprst281','ครบเวลาแล้วเกมยังไม่รีเซ็ต เริ่มตัวนับใหม่แล้ว'])}});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why))){UP.why='';fx.push(['upwhy279','เหตุผลของการรีเซ็ตผิดรูป ใช้ข้อความเดิมที่ไม่มีเหตุผลแทน'])}});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-11',c:[C_SYS],h:'เกมรีเซ็ตเองเมื่อมีอัปเดต',t:'ประกาศนับถอยหลัง 60 วินาที แล้วพากลับเข้าเกมเอง',x:[
