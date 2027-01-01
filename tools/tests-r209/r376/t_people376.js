@@ -14,9 +14,10 @@ const PP = 'window.__MW.sys.people';
   // ก ตารางและตัวกัน
   K((await A.ev(`${PP}.selfT()`)).length === 0, 'ก1 ตัวตรวจตัวเองของชาวเมืองว่าง', await A.ev(`${PP}.selfT()`));
   const st = await A.ev(`${PP}.cities().map(id=>{const s=${PP}.stores(id)[0];return [id,!!(s&&s.lane&&s.curb),${PP}.resAll(id).length,${PP}.res(id).length]})`), nv = Object.keys(idx.people).filter(p => /^c\d\d$/.test(p)).length;
-  K(st.length >= 4 && st.every(s => s[1] && s[2] >= 4), 'ก2 ทุกเมืองที่มีร้านมีจุดจอดหน้าร้านจากกราฟถนนจริงและมีชาวเมือง', st);
+  K(st.length >= 4 && st.every(s => s[1] && s[2] >= 4 && s[3] >= 1), 'ก2 ทุกเมืองที่มีร้านมีจุดจอดหน้าร้านจากกราฟถนนจริงและมีชาวเมือง', st);
   K(await wait(A, `!!(${PP}.VX.idx&&${PP}.man(${J(pid)}))`, 15000), 'ก3 สารบัญและรายการเสียงของชาวเมืองโหลดได้');
-  K((await A.ev(`${PP}.cities().reduce((n,id)=>n+${PP}.res(id).length,0)`)) === nv, 'ก3ข คนที่ออกมาได้มีเท่าจำนวนคนที่มีชุดเสียงในสารบัญ ไม่มีคนไร้เสียง', nv);
+  K(await A.ev(`${PP}.cities().every(id=>${PP}.res(id).length===${nv})`), 'ก3ข คนที่ออกมาได้มีเท่าจำนวนคนที่มีชุดเสียงในสารบัญ ไม่มีคนไร้เสียง', nv);
+  await wait(A, `(()=>{const P=${PP};return !!P.man(P.CIT[P.visits('mw1',1000)[0].c][0])})()`, 15000); // รถออกมาเมื่อเสียงของคนนั้นมาแล้วเท่านั้น (รอบ 378)
   const sd = await A.ev(`(()=>{const P=${PP},a=P.visits('mw1',1000),b=P.visits('mw1',1000),c=P.carsAt('mw1',Math.floor(a[0].t/1000));return {same:JSON.stringify(a)===JSON.stringify(b),n:a.length,car:c.length,veh:P.CIT[a[0].c][4]}})()`);
   K(sd.same && sd.n >= 1 && (sd.veh === 'walk' ? sd.car === 0 : sd.car === 1), 'ก4 ใครมาร้านตอนไหนคิดได้ค่าเดิมทุกครั้ง และคนมีรถมีรถเข้าถนนในวินาทีเดียวกัน', sd);
   // ข เดินเข้ามาซื้อของ ผู้เล่นยืนในร้าน

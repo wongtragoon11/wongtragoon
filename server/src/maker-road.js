@@ -1,10 +1,10 @@
 'use strict';
 // แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน (รอบ 356 กฎเหล็กข้อ 50 รอบห้าของ docs/rules/maker-next.md)
 //   m แผนที่โลกปัจจุบัน: ที่โล่งกว้างยาว 500 ถึง 800 ก้าว  x y ทางเข้าในแผนที่ต้นทาง  r กรอบที่เซิร์ฟเวอร์จองให้  sf พื้น  a เสียงบรรยากาศ
-//   r ถนน: เก็บเป็นเส้น ไม่เก็บทีละช่อง  P จุดเริ่ม จุดเลี้ยว จุดจบ (กลางถนน) แต่ละช่วงเป็นแนวตรง  L จำนวนช่องทาง 2 หรือ 4  n ชื่อถนน
+//   r ถนน: เก็บเป็นเส้น ไม่เก็บทีละช่อง  P จุดเริ่ม จุดเลี้ยว จุดจบ (กลางถนน) แต่ละช่วงเป็นแนวตรง  L จำนวนช่องทาง 2 4 หรือ 8 (8 มีเกาะกลาง รอบ 378)  n ชื่อถนน
 //   l จุดต่อถนน: a b = [รหัสถนน, ปลาย 0 ต้น 1 ท้าย] รถและคนไปโผล่ที่ปลายอีกฝั่ง
 // ทับอาคารเดิม บ้าน หรือสิ่งของเดิมของเกม เกมของผู้บงการตรวจก่อนส่ง ขนาดถนนตรงกับ src/game/maker-road.js (ชุดทดสอบเทียบให้)
-const MX = 12000, MY = 72000, MSTEP = 1000, MAPS = 8, MSIZE = [500, 600, 800], HALF = { 2: 3, 4: 6 }, WALK = 2, SEG = 30, PTS = 20, RMAX = 12, RZ = ['mw2', 'mw3', 'mw4'];
+const MX = 12000, MY = 72000, MSTEP = 1000, MAPS = 8, MSIZE = [500, 600, 800], HALF = { 2: 3, 4: 6, 8: 16 }, WALK = 2, SEG = 30, PTS = 20, RMAX = 12, RZ = ['mw2', 'mw3', 'mw4'];
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), hit = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
 // กรอบของแต่ละช่วงถนน  h ครึ่งความกว้าง (ผิวถนนกว้าง 2h ก้าว กลางถนนคือช่องแรกฝั่งขวาหรือล่างของเส้น) ปลายและหัวเลี้ยวเลยจุดไป h ก้าว
 const segs = (P, h) => { const o = []; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; o.push([Math.min(a[0], b[0]) - h, Math.min(a[1], b[1]) - h, Math.max(a[0], b[0]) + h - 1, Math.max(a[1], b[1]) + h - 1]); } return o; };
@@ -22,7 +22,7 @@ const kinds = (spot, look, amb) => ({
     const s = look(d, 'm', amb); if (typeof s === 'string') return s; let k = o ? o.k9 : -1; if (!o) { const u = new Set(); for (const q of M.D.values()) if (q.k === 'm') u.add(q.k9); for (const h of M.H) if (h.p && h.p.k === 'm') u.add(h.p.k9); for (let i = 0; i < MAPS && k < 0; i++) if (!u.has(i)) k = i; }
     const x = MX + k * MSTEP; return k < 0 ? 'full' : Object.assign(a, { w, k9: k, r: [x, MY, x + w - 1, MY + w - 1] }, s); } },
   r: { th: 'ถนน', mk: (d, o, M) => {
-    const id = o ? o.z : d.z, z = typeof id === 'string' ? M.zone(id) : null, q = M.D.get(id); if (!z || !(RZ.includes(id) || (q && q.k === 'm'))) return 'rzone'; const L = d.L === 4 ? 4 : d.L === 2 ? 2 : 0, P = line(d.P, z, L); if (typeof P === 'string') return P;
+    const id = o ? o.z : d.z, z = typeof id === 'string' ? M.zone(id) : null, q = M.D.get(id); if (!z || !(RZ.includes(id) || (q && q.k === 'm'))) return 'rzone'; const L = d.L === 8 ? 8 : d.L === 4 ? 4 : d.L === 2 ? 2 : 0, P = line(d.P, z, L); if (typeof P === 'string') return P;
     if (!o && [...M.D.values()].filter(v => v.k === 'r' && v.z === id).length >= RMAX) return 'rmany'; const e = { z: id, x: P[0][0], y: P[0][1], L, P };
     if (o) for (const v of M.D.values()) if (v.k === 'l') for (const s of [v.a, v.b]) if (s[0] === o.id && out(e, s[1]) !== out(o, s[1])) return 'joined'; return e; } },
   l: { th: 'จุดต่อถนน', mk: (d, o, M) => {

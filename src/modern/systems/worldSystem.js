@@ -220,6 +220,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ambF=()=>{if(indoorNow())return .15;try{const T9=MW.sys.train,f=T9&&T9.cabF?+T9.cabF():1;return f>0&&f<1?f:1}catch(e){return 1}};/* รอบ 240 (ผู้บงการสั่ง 18 ธ.ค. 2569 18:46 อยู่ในห้องต้องเงียบ): นั่งอยู่ในตู้รถไฟฟ้า ลูปบรรยากาศข้างนอกเบาและทึบ ระบบรถไฟฟ้าบอกตัวคูณ (ประตูเปิด .5 ประตูปิด .05) */
  const tfBlk=(nx,ny)=>{
    /* รอบ 210: ช่องที่มีตัวรถอยู่ (รถจอดหรือรถกำลังวิ่งผ่าน) ก้าวเข้าไปไม่ได้ ถามระบบจราจร */
+   /* รอบ 378: เดินอัตโนมัติถึงทางม้าลายที่มีไฟ รอไฟคนข้ามเขียวก่อนแล้วข้ามเอง รอได้ไม่เกิน 110 วินาที (ไฟรอบหนึ่งไม่เกิน 90) */
+   try{const SG9=MW.sys.sgnl;if(SG9&&typeof walk!=='undefined'&&walk===true&&goal){const s9=SG9.walkHold(nx,ny,S.x,S.y);if(s9>0){const now=Date.now();if(!(TW.on&&TW.x===S.x&&TW.y===S.y&&now-TW.last<1500))Object.assign(TW,{on:1,x:S.x,y:S.y,t0:now,said:0});TW.last=now;window.__MWWAIT=now;if(now-TW.t0<110000){if(!TW.said){TW.said=1;TW.n++;MW.tell('รอไฟคนข้าม '+s9+' วินาที แล้วเดินต่อเอง')}return WAITM}TW.on=0}}}catch(e){}
    const TF9=MW.sys.traffic;if(TF9&&typeof TF9.occ==='function'){const u=TF9.occ(nx,ny);if(u){
     /* รอบ 212 (ผู้บงการสั่ง 7 ธ.ค. 2569 11:34 ทำเรื่องค้างของจราจรให้เสร็จ ข้อค้าง 31.45 ข้อ 2): เดินอัตโนมัติ (กด M) แล้วรถวิ่งผ่านช่องข้างหน้า รอรถผ่านแล้วเดินต่อเอง ไม่หยุดเดิน ไม่ชน รอได้ไม่เกิน 20 วินาที เกินแล้วหยุดตามเดิม */
     try{if(typeof walk!=='undefined'&&walk===true&&goal){const now=Date.now();if(!(TW.on&&TW.x===S.x&&TW.y===S.y&&now-TW.last<1500))Object.assign(TW,{on:1,x:S.x,y:S.y,t0:now,said:0});TW.last=now;window.__MWWAIT=now;if(now-TW.t0<20000){if(!TW.said){TW.said=1;TW.n++;MW.tell('รอ'+u.P.th+'ผ่านก่อน แล้วเดินต่อเอง')}return WAITM}TW.on=0}}catch(e){}

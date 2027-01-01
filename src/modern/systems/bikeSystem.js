@@ -132,6 +132,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   if(d0>0){try{d=MW.next?MW.next(g):null}catch(e){d=null}}
   if(!d){const nm=g.n?' '+g.n:'ที่หมาย';B.auto=0;B.mv=0;B.goal=null;B.w0=0;B.g=0;say(d0<=1?'ถึง'+nm+'แล้ว จอดรถแล้ว':'ขับไป'+nm+'ไม่ได้ จอดรถแล้ว');return}
   const f=fOf(d[0],d[1]);if(f<0){brake(1);return}
+  {const S9=MW.sys.sgnl,a9=S9&&S9.redAt?S9.redAt(S.x,S.y,f,1,12):null;if(a9&&a9.c!=='g'&&a9.d<=(a9.c==='y'?4:1.5)){if(f%2===0)B.dir=f;B.n=0;if(B.g!==1)B.g=1;return}}/* รอบ 378: ขี่อัตโนมัติถึงไฟแดง หยุดหลังเส้นรอเขียว */
   const r=step(f);
   if(!r){if(f%2===0)B.dir=f;B.w0=0;B.n++;const want=B.n>12?3:B.n>4?2:1;if(want!==B.g){B.g=want;say(GN(want))}return}
   if(r==='in'){B.auto=0;B.goal=null;B.w0=0;B.g=0;say('ถึงหน้าอาคารแล้ว จอดรถแล้ว');return}
@@ -236,7 +237,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT16)){G.push([TT16,G16.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT15)){G.push([TT15,G15.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT13);if(!e){G.push([TT13,G13.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G13.length||e[1].some((t,i)=>t!==G13[i])){e[1]=G13.slice();f++}}}catch(e){}return f};
- const ride=()=>{if(B.on)return 1;try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 1}catch(e){}/* รอบ 223: นั่งในรถยนต์เช่าก็ไม่มีเสียงเท้า */try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
+ const ride=()=>{if(B.on)return 1;try{if(MW.sys.sgnl&&MW.sys.sgnl.onBus())return 1}catch(e){}/* รอบ 378: นั่งรถเมล์ */try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 1}catch(e){}/* รอบ 223: นั่งในรถยนต์เช่าก็ไม่มีเสียงเท้า */try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
  const selfT=()=>{const E=[],T=(c,m)=>{if(!c)E.push(m)};
   T(DIRN.length===8&&BT.length===3&&BT.every(b=>[-1,1,2,3,4].every(g=>b.sp[g]>0)&&b.sp[4]<b.sp[1]&&!!b.E&&!!b.hn&&!!b.n),'ตารางรถ ความเร็ว หรือทิศผิด');
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');
