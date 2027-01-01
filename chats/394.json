@@ -29,6 +29,7 @@
   "src/modern/systems/tvSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/gate.js",
+  "tools/itemscan-notes.json",
   "tools/precheck.js",
   "tools/realtouch.js",
   "tools/soundlib/heard.tsv",
@@ -96,7 +97,7 @@
   "tools/tests-r209/r392/t_seat392.js",
   "tools/tests-r209/r394/t_home394.js"
  ],
- "t": 1798846670559,
+ "t": 1798846931326,
  "branch": "round394",
- "sha": "034b8c01e90c"
+ "sha": "e9dc0d26e33c"
 }
