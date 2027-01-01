@@ -7,9 +7,15 @@
   "FILE_MAP.md",
   "server/rules/item-rules.js",
   "server/rules/item-tables.json",
+  "server/rules/maker-tables.json",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
+  "server/src/maker-build.js",
+  "server/src/maker-kit.js",
+  "server/src/maker.js",
   "server/test/t_limit298.js",
+  "server/test/t_makersrv350.js",
+  "src/game/maker-kit.js",
   "src/game/maker-road.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
@@ -34,10 +40,13 @@
   "tools/itemscan-notes.json",
   "tools/money-tables.js",
   "tools/tests-r209/r246/t_car246.js",
+  "tools/tests-r209/r354/t_build354.js",
+  "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r380/t_cap380.js",
+  "tools/tests-r209/r380/t_kit380.js",
   "tools/tests-r209/r382/t_plan382.js"
  ],
- "t": 1798799893028,
+ "t": 1798800701179,
  "branch": "round382",
- "sha": "50016da1f812"
+ "sha": "3a9d99144ffd"
 }
