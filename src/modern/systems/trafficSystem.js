@@ -101,7 +101,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const v0Of=(u,L,simT)=>{let b=L.cls==='main'?vMain(simT):L.cls==='sec'?VSEC:VSOI;if(u.P.snd==='moto')b=Math.min(b*1.08,60/3.6);return Math.min(b*u.v0f,u.P.vmax>0?u.P.vmax:99)};/* รอบ 220: เพดานความเร็วของชนิดรถ */
  /* ---------- รอบ 220 ส่วนที่ 3: ป้ายรถเมล์ (ตำแหน่งตามช่องทาง คิดครั้งเดียว) ---------- */
  const BST=[{id:'bE',ln:'mE0',x:380,y:291,n:'ป้ายรถเมล์ขาไปตะวันออก ทางเท้าฝั่งเหนือ'},{id:'bW',ln:'mW0',x:240,y:304,n:'ป้ายรถเมล์ขาไปตะวันตก ทางเท้าฝั่งใต้'}],DW0=12000,DW1=18000;
- let BSS=null;const bsOf=ln=>{try{if(!BSS){const RG=CY().RG,o={};BST.forEach(b=>{const L=RG.lane[b.ln];if(L)o[b.ln]={id:b.id,s:RG.sAt(L,b.x,b.y),n:b.n}});BSS=o}return BSS[ln]||null}catch(e){return null}};
+ let BSS=null;const bsOf=ln=>{try{if(cur)return cur.bs&&cur.bs[ln]||null;/* รอบ 378: เมืองที่มีถนน 8 ช่องทาง ป้ายมาจากกราฟของเมืองนั้น */if(!BSS){const RG=CY().RG,o={};BST.forEach(b=>{const L=RG.lane[b.ln];if(L)o[b.ln]={id:b.id,s:RG.sAt(L,b.x,b.y),n:b.n}});BSS=o}return BSS[ln]||null}catch(e){return null}};
  const etaTo=(st,ln,sCp,win)=>{let best=Infinity;const A=st.by[ln]||[];for(const w of A){if(w.s>sCp+.5){if(w.s-w.P.len-1<sCp)return 0;continue}/* ตัวรถยังคร่อมจุดตัดอยู่ = ทางยังไม่ว่าง */if(w.s>sCp-(win||120)){const d=sCp-w.s;const t=w.v>.3?d/w.v:(d<6?1.5:Infinity);if(t<best)best=t}}return best};
  /* ตัวรถทับจุด sp ของช่องทาง: ช่วงเดียวกันทุกที่ (ตัวชน occ ตัวจำลอง ตัวตรวจ tf_ped ตัวถอยรถ) ท้ายรถ - 0.4 ถึงหน้ารถ + 0.4 เมตร คนที่อยู่หลังท้ายรถไม่นับว่าทับ (ข้อตรวจ V210-3) */
  const onBody=(u,sp)=>sp>u.s-u.P.len-.4&&sp<u.s+.4;
@@ -113,13 +113,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- รอบ 368: แผนเดินทางและรถเกิดของเมืองอื่น ทุกอย่างมาจากเวลาเซิร์ฟเวอร์และแฮช ทุกเครื่องเห็นรถคันเดียวกัน ----------
     planZ ไล่ช่องทางไปเรื่อยๆ เลี้ยวซ้ายเข้าถนนอื่นได้ จอดหน้าบ้านได้ หรือวิ่งออกปลายถนน รถยาวเกิน 8 เมตรวิ่งตรงอย่างเดียว */
  const planZ=(ln,s,id,big)=>{const G=Rg(),P=[];for(let g=0;g<9;g++){const L=G.lane[ln];if(!L)break;const h=rnd('pz'+g,id,0),n=rnd('pn'+g,id,0);
+   const V9=big?[]:(L.ut||[]).filter(x=>x.s>s+40);if(V9.length&&h<.3){const x=V9[Math.floor(n*V9.length)%V9.length];P.push({ln,at:'turn',u:1,s:x.s,to:x.to,sIn:x.sIn,box:x.box,cross:[{ln:x.to,s:x.sIn}],gw:[]});ln=x.to;s=x.sIn;continue}/* รอบ 378: กลับรถที่เกาะกลางเปิด */
    const T=big?[]:L.tn.filter(x=>x.s>s+14);if(T.length&&h<.4){const x=T[Math.floor(n*T.length)%T.length];P.push({ln,at:'turn',s:x.s,to:x.to,sIn:x.sIn,box:x.box,cross:[{ln:x.to,s:x.sIn}],gw:[]});ln=x.to;s=x.sIn;continue}/* เลี้ยวเข้าถนนอื่นต้องรอรถที่กำลังมาในช่องนั้น (เดิมดูแค่ที่ว่าง รถทางตรงมาเร็วจึงซ้อน) */
    const K=big?[]:L.pk.filter(x=>x>s+30);if(K.length&&(h>.8||g>4)){P.push({ln,at:'park',s:K[Math.floor(n*K.length)%K.length]});return P}
    const E=L.end;if(E.kind==='exit'||g===8){P.push({ln,at:'exit'});return P}if(E.kind==='junc'){P.push({ln,at:'junc',j:E.j});ln=E.j.to;s=E.j.sIn}else{P.push({ln,at:'turn',s:E.s,to:E.to,sIn:E.sIn,cross:[],gw:E.gw||[]});ln=E.to;s=E.sIn}}
   return P.length?P:[{ln,at:'exit'}]};
  const typZ=(L,k,ms,ex)=>{const t=pickT(L.cls==='main'?'main':'vil',rnd('tz',L.id,k),ms);return VT[t].len>8&&!ex?'car':t};
- const spawnZ=(st,k,add)=>{const G=cur,ms=k*1000,d=dens(ms);
-  G.sp.forEach(q=>{const mult=Math.floor(k/20+rnd('pl',G.zid+q.ln,0)*4)%2?1.5:.5;if(!(rnd('sp',G.zid+q.ln,k)<Math.min(.95,d/3.2*q.w*mult)))return;const L0=laneOf(q.ln),ex=L0.end.kind==='exit',t=typZ(L0,k,ms,ex),kerb=!L0.pair||!!VT[t].stop||rnd('lz',q.ln,k)<.6,ln=kerb?q.ln:L0.pair,id=G.zid+q.ln+'_'+k;add({id,t,ln,mode:'thru',plan:planZ(ln,0,id,VT[t].len>8),at:st.simT,s:0})});
+ /* รอบ 378 เมืองหลวง: เมืองที่มีถนน 8 ช่องทางรถหนาแน่นทุกย่านทั้งวัน กลางดึกยังมีเกือบครึ่งของกลางวัน */
+ const densZ=(G,ms)=>{const d=dens(ms);return G&&G.cap?.38+.62*d:d};
+ const spawnZ=(st,k,add)=>{const G=cur,ms=k*1000,d=densZ(G,ms);
+  G.sp.forEach(q=>{const mult=Math.floor(k/20+rnd('pl',G.zid+q.ln,0)*4)%2?1.5:.5;if(!(rnd('sp',G.zid+q.ln,k)<Math.min(.95,d/3.2*q.w*mult)))return;const L0=laneOf(q.ln),ex=L0.end.kind==='exit',t=typZ(L0,k,ms,ex),id=G.zid+q.ln+'_'+k,kerb=!L0.pair||!!VT[t].stop||rnd('lz',q.ln,k)<(L0.nl>2?.3:.6);let ln=kerb?q.ln:L0.pair;if(!kerb&&L0.nl>2){const g9=L0.q.g[L0.carr];ln=g9[1+Math.floor(rnd('lj',id,0)*(g9.length-1))%(g9.length-1)].id}add({id,t,ln,mode:'thru',plan:planZ(ln,0,id,VT[t].len>8),at:st.simT,s:0})});
   if(G.hm.length&&rnd('oz',G.zid,k)<Math.max(.6,Math.min(4,G.hm.length/40))*(G.sp.length?1:2)/hVil(ms)){const h=G.hm[CY().h32(G.zid,'hz',k)%G.hm.length],id=G.zid+'o'+k,t=pickT('vil',rnd('to',G.zid,k),ms);add({id,t,ln:h.ln,mode:'out',plan:planZ(h.ln,h.s,id),at:st.simT,s:h.s})}};
  const outZ=(st,q)=>{const P=VT[q.t],L=laneOf(q.ln);if(!spaceOk(st,q.ln,q.s,P)||etaTo(st,q.ln,q.s-P.len,60)<5||st.peds.some(p=>Rg().inB(L.band,p.l,p.t)&&Math.abs(Rg().sAt(L,p.l,p.t)-(q.s-P.len/2))<P.len/2+1.5)){TF.drop++;return}const u=vNew(st,q.t,q.ln,q.s,0,'out',q.plan,q.id);u.st='stopped';u.why='start';u.stopT=st.simT-3000;st.V.push(u);(st.by[q.ln]=st.by[q.ln]||[]).push(u);TF.born++;TF.outN++;if(P.snd==='car')ev(st,'start',u)};
  /* เข้าเมือง: วางรถที่เกิดใน 90 วินาทีที่แล้วตามทางที่ควรวิ่งมาถึงทันที ไม่จำลองย้อนหลังทีละก้าว หน้าเกมจึงไม่สะดุด (กฎเหล็กข้อ 46) */
@@ -141,6 +144,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    for(const w of A){if(w.s-w.P.len<P.s0+4+P.len){ok=false;break}if(!lv||w.s<lv.s)lv=w}
    if(!ok||keep.some(x=>x.ln===q.ln)){keep.push(q);return}const u=vNew(st,q.t,q.ln,0,0,q.mode,q.plan,q.id);if(q.home!==undefined)u.home=q.home;if(q.cz)u.cz=q.cz;u.v=Math.min(v0Of(u,L,st.simT),lv?Math.max(0,lv.v):99);st.V.push(u);TF.born++;if(q.mode==='home')TF.inN++;(st.by[q.ln]=st.by[q.ln]||[]).push(u)});st.pend=keep.slice(-12)};
  const index=st=>{const by={};for(const u of st.V){if(u.cz&&u.cz.pos)continue;/* รอบ 378: อยู่ในลานจอด ไม่อยู่ในแถวของช่องทาง */(by[u.ln]=by[u.ln]||[]).push(u)}Object.keys(by).forEach(k=>by[k].sort((a,b)=>b.s-a.s));st.by=by};
+ const jamX=(st,u,L,x)=>{let w=null;for(const q of st.by[L.id]||[])if(q!==u&&q.s>x.s&&(!w||q.s<w.s))w=q;return !!w&&w.v<1.5&&w.s-w.P.len<x.e+u.P.len+2.5};
  /* ---------- ค่าเร่งของหนึ่งคัน (ค่าต่ำสุดของทุกข้อจำกัด) ---------- */
  const accel=(st,u,L,lead,peds)=>{const P=u.cz?cvP(u):u.P,v=u.v;let v0=v0Of(u,L,st.simT),why='',a,hold=0,em=null,hp=null;const step=u.plan[u.pi]||{};
   /* ใกล้จุดเลี้ยว ชะลอเป็นความเร็วเลี้ยว */
@@ -158,7 +162,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   /* ทางม้าลาย (ถนนเลียบเมือง): คนอยู่บนผิวถนนฝั่งนี้ = หยุดถ้าหยุดทัน / คนยืนรอ = บางคันจอดให้ (ตัดสินครั้งเดียวต่อคันต่อการรอ) */
   if(L.cls==='main'||L.xw.length){for(const x of L.xw){const d=x.s-u.s;if(d<-.5||d>70)continue;const z=st.z[x.id+L.carr];if(!z)continue;let stop=0;
     if(z.on){if(u.yd[x.id]===2||canStop(u,d)){u.yd[x.id]=2;stop=1}}
-    else if(z.wait&&z.ev){const key=x.id+z.ev;if(u.yd[key]===undefined){u.yd[key]=canStop(u,d)&&rnd('yield',u.id,key)<P.yieldP?1:0;if(u.yd[key]===1){TF.yieldN++;if(z.me&&st.live)yieldSay(u)}}if(u.yd[key]===1&&u.stopT&&st.simT-u.stopT>12000){u.yd[key]=0}if(u.yd[key]===1)stop=1}
+    else if(z.wait&&z.ev&&!(cur&&cur.xw[x.id]&&cur.xw[x.id].sig)){/* รอบ 378: ทางม้าลายที่มีไฟ รถไปตามไฟ ไม่หยุดให้เองตอนไฟเขียว */const key=x.id+z.ev;if(u.yd[key]===undefined){u.yd[key]=canStop(u,d)&&rnd('yield',u.id,key)<P.yieldP?1:0;if(u.yd[key]===1){TF.yieldN++;if(z.me&&st.live)yieldSay(u)}}if(u.yd[key]===1&&u.stopT&&st.simT-u.stopT>12000){u.yd[key]=0}if(u.yd[key]===1)stop=1}
     else if(u.yd[x.id]===2)u.yd[x.id]=0;
     if(stop)lim(Math.max(.1,d)+P.s0-.1,z.on?'ped':'yield')}
    /* รอบ 220: ป้ายรถเมล์ รถที่จอดรับผู้โดยสาร ตัดสินครั้งเดียวต่อคันต่อป้าย (แฮชของรหัสรถ ทุกเครื่องเหมือนกัน) จอดให้หน้ารถตรงป้าย */
@@ -166,7 +170,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    /* ไฟแดงเสมือนนอกเขต */
    const d=cur?-1:SIGS-u.s;if(d>-.5&&d<160){const sg=sigOf(L.carr,st.simT);if(sg==='r'||(sg==='y'&&canStop(u,d)))lim(Math.max(.1,d)+P.s0-.1,'red')}}
   /* รอบ 368: สี่แยกของเมืองอื่น สองทิศสลับกันไปตามรอบเวลาของเซิร์ฟเวอร์ */
-  if(L.sg)for(const x of L.sg){const d=x.s-u.s;if(d>-.5&&d<70){const g=CY().sgx(x.g,x.ph,st.simT);if(g==='r'||(g==='y'&&canStop(u,d)))lim(Math.max(.1,d)+P.s0-.1,'red')}}
+  if(L.sg)for(const x of L.sg){const d=x.s-u.s;if(d>-.5&&d<70){const g=x.J?CY().sgB(x,st.simT).c:CY().sgx(x.g,x.ph,st.simT),no=g==='r'||(g==='y'&&canStop(u,d));if(no)lim(Math.max(.1,d)+P.s0-.1,'red');else if(x.J&&d<30&&!(step.at==='turn'&&step.s<x.e)&&canStop(u,d)&&jamX(st,u,L,x))lim(Math.max(.1,d)+P.s0-.1,'queue')}}/* รอบ 378: เขียวแล้วแต่ข้างหน้าเลยแยกไปยังติด รอหลังเส้น ไม่จอดขวางกลางแยก */
   /* ปากซอย ประตูหมู่บ้าน จุดเลี้ยว ที่จอดหน้าบ้าน */
   const jwhy=u.jw==='ped'?'ped':'junc';/* รอเพราะมีคน = จอดรอให้คนข้าม (ข้อตรวจ V210-2 ข้อ 3) */
   if(step.at==='junc'){const sL=L.len-.3,d=sL-u.s;if(u.j!=='go'&&d<60)lim(Math.max(.1,d)+P.s0-.1,jwhy)}
@@ -194,7 +198,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(u.j==='w2'){if(pd)blk('ped',pd===2);else if(now-(u.jT2||now)>=500){const t=thr(),fol=followerAt(st,G.to,G.sIn);const ok=etaTo(st,G.to,G.sIn)>=t&&spaceOk(st,G.to,G.sIn,P)&&(!fol||idm(fol.P,fol.v,v0Of(fol,laneOf(G.to),now),G.sIn-P.len-fol.s,fol.v-2)>=-4);if(ok){u.j='go';u.jw='';u.jwMe=0}else blk('veh',0)}}}
   else if(step.at==='turn'){/* จุดเลี้ยวเข้า: คนในพื้นที่ขัดแย้งหน้าประตู ในทางที่ตัวรถกวาด หรือที่ต้นช่องทางที่จะเข้า / เลี้ยวขวาตัดหน้ารถสวน / ช่องทางที่จะเข้าไม่ว่าง ต้องรอ */
    const pd=pedBlk(peds,p=>(!!step.conf&&step.conf.some(b=>RG.inB(b,p.l,p.t)))||(!!step.box&&RG.inB(step.box,p.l,p.t))||nearIn(step.to,step.sIn,P.len+2)(p));
-   const blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<thr())||(step.gw||[]).some(l=>goIn(st,l,u)),blockIn=!spaceOk(st,step.to,step.sIn,P);
+   /* รอบ 378: กลับรถ รอนานเข้าใจกล้าขึ้นทีละน้อย เกิน 75 วินาทีเลิกกลับ วิ่งตรงไปต่อ ไม่จอดขวางช่องขวาจนรถติดทั้งสาย */
+   const uw=step.u&&u.j==='w1'?now-u.jT:0;if(uw>75000){u.plan=planZ(u.ln,u.s,u.id,true);u.pi=0;u.j='';u.jT=0;u.jw='';u.jwMe=0;u.pm=0;TF.uGive=(TF.uGive|0)+1;return}
+   const blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<(uw>40000?2:uw>15000?2.8:thr()))||(step.gw||[]).some(l=>goIn(st,l,u)),blockIn=!spaceOk(st,step.to,step.sIn,P);
    if(u.j==='w1'){if(!pd&&!blockX&&!blockIn&&now-u.jT>=500){u.j='';u.jw='';u.jwMe=0}}else if(step.s-u.s<12&&(pd||blockX||blockIn)){u.j='w1';u.jT=now}
    if(u.j==='w1'&&(pd||blockX||blockIn))blk(pd===3?'car':pd?'ped':'veh',pd===2)}};
  const followerAt=(st,ln,s)=>{let f=null;for(const w of st.by[ln]||[]){if(w.s<=s&&(!f||w.s>f.s))f=w}return f};
@@ -205,23 +211,27 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(sp>u.s&&sp-u.s<90){const vl=Math.max(0,p.vx*L.dx+p.vy*L.dy),b=idm(P,u.v,v0,Math.max(.1,sp-.5-u.s),u.v-vl);if(b<a)a=b;if(sp-u.s<P.s0+10&&vl<.5)blk=1}}return {a,hit,blk}};
  /* รอบ 227: รถของผู้เล่นตามหลังมาในช่องทางเดียวกัน วิ่งเร็วกว่าคันนี้ หรือรอไปต่ออยู่ข้างหลังใกล้ๆ (กดคันเร่งหรือขับอัตโนมัติ) = คันนี้หลบไปช่องข้างๆ ให้ */
  const yldWant=(u,L,peds)=>{for(const p of peds){if(!p.mine||!p.ln||p.ln.indexOf(L.id)<0)continue;const sp=pedS(L,p),d=u.s-u.P.len-sp;if(d<-.5||d>40)continue;const vl=Math.max(0,p.vx*L.dx+p.vy*L.dy);if(vl>u.v+1.5||(p.w&&d<12&&u.v<3))return 1}return 0};
- const lcDo=(st,u,L,T)=>{const A=st.by[L.id]||[],B=st.by[T.id]=st.by[T.id]||[];u.ln=T.id;u.plan[u.pi].ln=T.id;u.lcT=st.simT;u.tl='';u.ox=0;u.oy=L.ay-T.ay;u.oT=2;u.oD=2;u.cwT=0;TF.lcN++;const i=A.indexOf(u);if(i>=0)A.splice(i,1);B.push(u);B.sort((a,b)=>b.s-a.s)};
+ const lcDo=(st,u,L,T)=>{const A=st.by[L.id]||[],B=st.by[T.id]=st.by[T.id]||[];const o9=ofL(L,T),sp9=u.plan[u.pi];if(sp9.at==='turn'&&T.end.kind==='turn')u.plan=u.plan.slice(0,u.pi).concat([{ln:T.id,at:'turn',s:T.end.s,to:T.end.to,sIn:T.end.sIn,cross:[],gw:T.end.gw||[]}],planZ(T.end.to,T.end.sIn,u.id,u.P.len>8));else sp9.ln=T.id;u.ln=T.id;u.s+=o9;u.lcT=st.simT;u.tl='';u.ox=L.dx?0:L.ax-T.ax;u.oy=L.dx?L.ay-T.ay:0;/* รอบ 378: ถนนแนวเหนือใต้เลื่อนตามแกนที่ถูก และช่องที่เริ่มคนละจุด (หลังมุมเลี้ยว) ตำแหน่งจริงไม่กระโดด */u.oT=2;u.oD=2;u.cwT=0;TF.lcN++;const i=A.indexOf(u);if(i>=0)A.splice(i,1);B.push(u);B.sort((a,b)=>b.s-a.s)};
  /* ---------- เปลี่ยนช่อง (MOBIL ถนนเลียบเมือง) ----------
     รอบ 227: นับรถของผู้เล่นที่อยู่ข้างหน้าในช่องทางด้วย (เดิมไม่นับ รถจึงไม่แซงรถของผู้เล่น) จอดติดอยู่หลังรถของผู้เล่น หลังรถที่จอดรอรถของผู้เล่น หรือหลังรถเมล์ที่จอดป้าย เปลี่ยนช่องได้ตอนจอดนิ่ง
     (เดิมต้องวิ่งเร็วกว่า 1 เมตรต่อวินาที จอดแล้วติดตลอด) ตอนจอดนิ่งต้องมีช่องว่างพอให้คันที่ตามมาในช่องใหม่หยุดทันแบบเบรกปกติ รถที่ออกจากหมู่บ้านมาถึงถนนเลียบเมืองแล้วเปลี่ยนช่องได้ รถที่จะเลี้ยวเข้าหมู่บ้านอยู่ช่องซ้าย
     รถเมล์และสองแถวอยู่ช่องซ้าย ออกช่องขวาเฉพาะตอนติด แล้วกลับช่องซ้าย / รถของผู้เล่นตามหลังมาเร็วกว่าหรือรอไปต่อ คันนี้หลบไปช่องข้างๆ ถ้าปลอดภัย */
- const tryLC=(st,u,L,peds)=>{if(L.cls!=='main'||!L.pair||st.simT-u.lcT<3000||u.bsT)return;if(u.cz&&u.cz.ph<2)return;/* รอบ 376 (B376-06): รถของชาวเมืองที่กำลังไปจอดหน้าร้านอยู่ช่องชิดขอบทางตลอด ไม่เปลี่ยนช่องไปแซง */const step=u.plan[u.pi]||{};if(step.at!=='exit'||(u.mode!=='thru'&&u.mode!=='out'))return;
+ const ofL=(L,T)=>Rg().sAt(T,L.ax,L.ay);/* ระยะต่างของจุดเริ่มสองช่องทางคู่กัน */
+ /* รอบ 378 เมืองหลวง: ช่องที่อยากอยู่ของแต่ละคันบนถนนหลายช่อง (แฮชจากรหัสรถ) รถเมล์ สองแถว ชิดซ้าย มอเตอร์ไซค์และรถช้าอยู่ซ้าย รถเร็วอยู่ขวา รถจึงกระจายครบทุกช่อง */
+ const wishJ=(u,L)=>{if(!(L.nl>2))return 0;if(u.P.stop)return 0;const r=rnd('wj',u.id,0);return u.P.snd==='moto'?(r<.7?0:1):u.P.len>7?(r<.6?1:0):Math.min(L.nl-1,Math.floor((.25+.5*r+(u.v0f-.9)*1.25)*L.nl))};
+ const tryLC=(st,u,L,peds)=>{const C9=L.nb&&L.nb.length?L.nb:L.pair?[L.pair]:[];if(C9.length<2)return tryLC1(st,u,L,peds,C9[0]);const w=wishJ(u,L),A=C9.slice().sort((a,b)=>Math.abs(laneOf(a).j-w)-Math.abs(laneOf(b).j-w));for(const c of A){tryLC1(st,u,L,peds,c);if(u.ln!==L.id)return}};
+ const tryLC1=(st,u,L,peds,pr9)=>{if(L.cls!=='main'||!pr9||st.simT-u.lcT<3000||u.bsT)return;if(u.cz&&u.cz.ph<2)return;/* รอบ 376 (B376-06): รถของชาวเมืองที่กำลังไปจอดหน้าร้านอยู่ช่องชิดขอบทางตลอด ไม่เปลี่ยนช่องไปแซง */const step=u.plan[u.pi]||{};const cn9=step.at==='turn'&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to&&Math.abs(step.s-L.end.s)<1&&L.end.s-u.s>60;/* มุมเลี้ยวที่ถนนพาไปเอง เปลี่ยนช่องก่อนถึงได้ */if((step.at!=='exit'&&!cn9)||(u.mode!=='thru'&&u.mode!=='out'))return;if(L.sg&&L.sg.some(x=>x.J&&u.s>x.s-14&&u.s-u.P.len<x.e))return;/* ใกล้เส้นหยุดและในทางแยก เส้นทึบ ห้ามเปลี่ยนช่อง */
   if(L.xw.some(x=>x.s-u.s>-6&&x.s-u.s<25&&(st.z[x.id+L.carr]||{}).on))return;if(Object.keys(u.yd).some(k=>u.yd[k]))return;
-  const T=laneOf(L.pair);if(!T)return;const A=st.by[L.id]||[],B=st.by[T.id]||[];const P=u.P,v0=v0Of(u,L,st.simT),pd=peds||[];
-  let ld=null,fo=null;for(const w of B){if(w.s>u.s){if(!ld||w.s<ld.s)ld=w}else{if(!fo||w.s>fo.s)fo=w}}
+  const T=laneOf(pr9);if(!T||(cn9&&T.end.kind!=='turn'))return;const A=st.by[L.id]||[],B=st.by[T.id]||[];const P=u.P,v0=v0Of(u,L,st.simT),pd=peds||[],o9=ofL(L,T),us=u.s+o9,uT=o9?Object.assign({},u,{s:us}):u;if(us-P.len<0||us>T.len-5)return;
+  let ld=null,fo=null;for(const w of B){if(w.s>us){if(!ld||w.s<ld.s)ld=w}else{if(!fo||w.s>fo.s)fo=w}}
   let cur=null;for(const w of A){if(w!==u&&w.s>u.s&&(!cur||w.s<cur.s))cur=w}
-  const oO=obsA(u,L,v0,pd),oN=obsA(u,T,v0,pd);if(oN.hit)return;
-  const slow=u.v<1,blocked=!!(oO.blk||oO.hit||(cur&&cur.v<.3&&cur.s-cur.P.len-u.s<P.s0+8&&(cur.bsT||cur.why==='car'||(cur.cz&&cur.cz.ph===1)))),yld=yldWant(u,L,pd);
+  const oO=obsA(u,L,v0,pd),oN=obsA(uT,T,v0,pd);if(oN.hit)return;
+  const slow=u.v<1,blocked=!!(oO.blk||oO.hit||(cur&&cur.v<.3&&cur.s-cur.P.len-u.s<P.s0+8&&(cur.bsT||cur.why==='car'||(cur.cz&&cur.cz.ph===1)||(cur.plan[cur.pi]||{}).u))),yld=yldWant(u,L,pd);
   if(slow&&!blocked&&!yld)return;if(P.stop&&!blocked&&!T.kerb)return;
-  if(ld&&ld.s-ld.P.len-u.s<P.s0+1)return;
-  if(fo){const gf=u.s-P.len-fo.s;if(gf<fo.P.s0+1)return;if(slow&&gf<fo.P.s0+1+fo.v*fo.P.T+fo.v*fo.v/(2*fo.P.b))return;const af=idm(fo.P,fo.v,v0Of(fo,T,st.simT),gf,fo.v-u.v);if(af<(slow?-2:-4))return}
-  const aOld=Math.min(cur?idm(P,u.v,v0,cur.s-cur.P.len-u.s,u.v-cur.v):freeA(P,u.v,v0),oO.a),aNew=Math.min(ld?idm(P,u.v,v0,ld.s-ld.P.len-u.s,u.v-ld.v):freeA(P,u.v,v0),oN.a);
-  const bias=T.kerb?.3:-.3;if(!((blocked||yld)&&aNew>-3)&&!(aNew-aOld+bias>.2))return;
+  if(ld&&ld.s-ld.P.len-us<P.s0+1)return;
+  if(fo){const gf=us-P.len-fo.s;if(gf<fo.P.s0+1)return;if(slow&&gf<fo.P.s0+1+fo.v*fo.P.T+fo.v*fo.v/(2*fo.P.b))return;const af=idm(fo.P,fo.v,v0Of(fo,T,st.simT),gf,fo.v-u.v);if(af<(slow?-2:-4))return}
+  const aOld=Math.min(cur?idm(P,u.v,v0,cur.s-cur.P.len-u.s,u.v-cur.v):freeA(P,u.v,v0),oO.a),aNew=Math.min(ld?idm(P,u.v,v0,ld.s-ld.P.len-us,u.v-ld.v):freeA(P,u.v,v0),oN.a);
+  const w9=L.nl>2?wishJ(u,L):0,bias=L.nl>2?(Math.abs(T.j-w9)<Math.abs(L.j-w9)?.3:-.3):T.kerb?.3:-.3;if(!((blocked||yld)&&aNew>-3)&&!(aNew-aOld+bias>.2))return;
   lcDo(st,u,L,T);if(yld)TF.yldN=(TF.yldN|0)+1;if(blocked)TF.lcBlk=(TF.lcBlk|0)+1};
  /* ---------- ก้าวเวลาหนึ่งก้าว ---------- */
  const step=(st,dt,peds)=>{const RG=Rg();index(st);tryPend(st);/* tryPend ต่อท้ายรถใหม่ที่ s 0 เข้าแถวของช่องทางเอง (ลำดับยังเรียงถูก) */
@@ -350,7 +360,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const warmNote=ms=>{TF.warmMs=ms;TF.warm++;WL.push(ms);if(WL.length>5)WL.shift();TF.warmMax=Math.max(...WL);TF.warmMid=WL.length<3?0:[...WL].sort((a,b)=>a-b)[WL.length>>1]};/* รอบ 277 (B277-06): ตัดสินว่าช้าด้วยค่ากลางของ 3 ถึง 5 ครั้งล่าสุด ครั้งเดียวที่สะดุดไม่นับ */
  /* หน้าเกมซ่อน: เกมรอบ 49 ถือว่าหน้าเกมเปิดอยู่เสมอ (document.hidden เป็นเท็จตลอด เกมเล่นต่อตอนจอดับ) จราจรจึงเดินต่อและมีเสียงต่อเหมือนเสียงอื่น ถ้าเบราว์เซอร์หยุดตัวจับเวลาจริง ทางเวลาห่างเกิน 5 วินาทีสร้างถนนใหม่ */
  /* รอบ 368: เข้าเมืองใหม่หรือถนนเปลี่ยน = สลับกราฟแล้ววางรถใหม่ ย่านที่ผืนดินติดกัน รถที่วิ่งอยู่รอบตัววิ่งต่อคันเดิมที่เดิม ไม่หายตอนข้ามเส้น */
- const zSync=T=>{const id=MW.zid,G=id==='mw1'?null:CY().rgZ(id);if(id===cid&&G===cur)return 0;const o=LS.V.filter(u=>!u.gone),R0=Rg(),W0=Wd(),a=cid,k=MW.sys.dist&&MW.sys.dist.LK0,adj=!!k&&k.some(e=>e.op&&e.E.some(q=>q.z===a)&&e.E.some(q=>q.z===id))&&a!==id;cur=G;cid=id;clear(LS);TF.swN=(TF.swN|0)+1;
+ const zSync=T=>{const id=MW.zid,G=id==='mw1'?null:CY().rgZ(id);if(id===cid&&G===cur)return 0;const o=LS.V.filter(u=>!u.gone),R0=Rg(),W0=Wd(),a=cid,k=MW.sys.dist&&(MW.sys.dist.lkAll?MW.sys.dist.lkAll():MW.sys.dist.LK0),adj=!!k&&k.some(e=>e.op&&e.E.some(q=>q.z===a)&&e.E.some(q=>q.z===id))&&a!==id;cur=G;cid=id;clear(LS);TF.swN=(TF.swN|0)+1;
    if(cur)warmNote(seedZ(LS,T));else warmNote(warm(LS,T));if(!adj||!o.length)return 1;const R=Rg(),W=Wd(),old=(x,y)=>R0.lanesAtL(x-W0.X0,y-W0.Y0).length>0;place(LS);keepIf(LS.V,u=>!old(u.x+u.hx*u.P.len/2,u.y+u.hy*u.P.len/2));index(LS);
    o.forEach(u=>{const x=u.x+u.hx*u.P.len/2-W.X0,y=u.y+u.hy*u.P.len/2-W.Y0;let L=null,b=9;R.lanesAtL(x,y).forEach(n=>{const q=R.lane[n],e=Math.abs(q.dx?y-q.ay:x-q.ax);if(q.dx===u.hx&&q.dy===u.hy&&e<b){b=e;L=q}});if(!L||b>2.5||L.end.kind!=='exit')return;const s=R.sAt(L,x,y);if(s<1||s>L.len-1||!spaceOk(LS,L.id,s,u.P))return;const n=vNew(LS,u.t,L.id,s,u.v,'thru',planThru(L.id),u.id);LS.V.push(n);(LS.by[L.id]=LS.by[L.id]||[]).push(n);TF.carry=(TF.carry|0)+1});index(LS);return 1};
  const tick=now=>{if(!inT()||document.hidden){if(LS.V.length||LS.pend.length)clear(LS);LS.simT=0;LS.live=0;dqClear();return}
@@ -372,7 +382,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const out=k=>{try{if(!HOMES.length)mkHomes();const h=HOMES[k];if(!h)return null;const u=vNew(LS,'car',h.lo,h.so,0,'out',planOut(h));u.home=h.k;u.st='stopped';u.why='start';u.stopT=LS.simT-3000;LS.V.push(u);TF.born++;TF.outN++;index(LS);place(LS);ev(LS,'start',u);return u}catch(e){TF.err++;MW.er('traffic','รถออกจากบ้าน',e);return null}};
  /* ---------- ปุ่ม T: ฟังรถและทางข้าม ---------- */
  const thOf=u=>u.cz&&u.cz.th||u.P.th;/* รอบ 378: ชื่อรถของชาวเมืองตามรุ่นจริง */
- const descOf=(u,sp,L,lane2)=>{const d=Math.max(1,Math.round(Math.abs(sp-u.s)));const side=L.cls==='main'&&L.pair?(L.kerb?' ช่องซ้าย':' ช่องขวา'):'';
+ const descOf=(u,sp,L,lane2)=>{const d=Math.max(1,Math.round(Math.abs(sp-u.s)));const side=L.cls==='main'&&L.pair?(L.nl>2?[' ช่องซ้ายสุด',' ช่องที่ 2',' ช่องที่ 3',' ช่องขวาสุด'][L.j]:L.kerb?' ช่องซ้าย':' ช่องขวา'):'';
   if(u.v<.3)return thOf(u)+(u.why==='ped'||u.why==='yield'?'จอดรอคนข้าม':'จอดอยู่')+' '+d+' ก้าว'+side;
   return thOf(u)+'จาก'+dirName(-L.dx,-L.dy)+' '+d+' ก้าว'+(u.v>11?' เร็ว':'')+side};
  const scanLanes=(ids,l,t,R)=>{const RG=Rg(),o=[];ids.forEach(id=>{const L=RG.lane[id];const sp=RG.sAt(L,L.dx?l:L.ax,L.dy?t:L.ay);for(const u of LS.by[id]||[]){const d=sp-u.s;if(d>=-u.P.len&&d<=R){const eta=u.v>.3?Math.max(0,d)/u.v:Infinity;o.push({u,L,sp,d,eta})}}});o.sort((a,b)=>a.d-b.d);return o};
@@ -413,7 +423,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 227 (ผู้บงการสั่ง 13 ธ.ค. 2569 ให้รถบนถนนหลบเรา ห้ามติดค้าง): รถในจราจรคันที่ขวางรถของผู้เล่น (ขวางการเลี้ยว เปลี่ยนเลน เดินหน้า หรือถอย) หลบให้ทันที cs = ช่องที่รถของผู้เล่นต้องใช้
     1 เปลี่ยนไปช่องข้างๆ ถ้าว่าง 2 ถอยไปหลังช่องที่รถของผู้เล่นต้องใช้ ถ้าข้างหลังว่าง 3 ขับเลี่ยงออกไป (ลบจากตัวจำลองของเครื่องนี้) คืนวิธีที่หลบ lane back gone ('' = ไม่ได้หลบ) */
  const yieldTo=(u,cs)=>{try{if(!u||u.gone||LS.V.indexOf(u)<0)return '';const RG=Rg(),L=laneOf(u.ln),pd=LS.peds||[];index(LS);
-   if(L&&L.cls==='main'&&L.pair&&!u.bsT){const T=laneOf(L.pair),B=LS.by[T.id]||[];let ok=!!T&&!obsA(u,T,v0Of(u,T,LS.simT),pd).hit&&!B.some(w=>w.s>u.s-u.P.len-1.5&&w.s-w.P.len<u.s+u.P.s0+1);
+   if(L&&L.cls==='main'&&L.pair&&!u.bsT&&!(u.plan[u.pi]||{}).u){const T=laneOf(L.pair),B=LS.by[T.id]||[];let ok=!!T&&!ofL(L,T)&&!obsA(u,T,v0Of(u,T,LS.simT),pd).hit&&!B.some(w=>w.s>u.s-u.P.len-1.5&&w.s-w.P.len<u.s+u.P.s0+1);
     if(ok&&Array.isArray(cs))ok=!cs.some(c=>{if(!inCore(T,c[0],c[1]))return false;const q=RG.sAt(T,c[0],c[1]);return q>u.s-u.P.len-1.5&&q<u.s+1.5});
     if(ok){lcDo(LS,u,L,T);u.v=Math.min(u.v,3);placeOne(u);TF.yN=(TF.yN|0)+1;return 'lane'}}
    if(L&&!u.tl){const sp=(Array.isArray(cs)?cs:[]).filter(c=>RG.inB(L.band,c[0],c[1])).map(c=>RG.sAt(L,c[0],c[1]));if(sp.length){const ns=Math.min(...sp)-1.5;if(ns<u.s&&ns-u.P.len>=0){let fo=null;for(const w of LS.by[u.ln]||[]){if(w!==u&&!w.gone&&w.s<=u.s&&(!fo||w.s>fo.s))fo=w}
@@ -434,7 +444,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dry=(tMs,sec)=>{const c0=cur;cur=null;/* ถนนย่านรื่นรมย์เสมอ */try{return dry1(tMs,sec)}finally{cur=c0}};
  /* รอบ 368: ลองวิ่งในเมือง id โดยไม่แตะรถจริง (ตัวตรวจ และชุดทดสอบ) */
  const dryZ=(id,tMs,sec)=>{const c0=cur,G=CY().rgZ(id);if(!G)return null;cur=G;const bak=Object.assign({},TF);try{const st=mkS(),r={n:0,max:0,bad:0,overlap:0,stuck:0,turn:0,why:{},ol:[]};seedZ(st,+tMs);const n=Math.round((+sec||60)/WDT);for(let i=0;i<n;i++){const L0=st.V.map(u=>u.ln);step(st,WDT,[]);if(i%8===0){index(st);Object.keys(st.by).forEach(k=>{const A=st.by[k];for(let j=1;j<A.length;j++)if(A[j-1].s-A[j-1].P.len-A[j].s<-.5){r.overlap++;if(r.ol.length<4)r.ol.push([k,Math.round(A[j-1].s),Math.round(A[j].s),A[j-1].mode+A[j-1].pi,A[j].mode+A[j].pi,Math.round(laneOf(k).len),i])}})}r.max=Math.max(r.max,st.V.length)}
-   place(st);index(st);st.V.forEach(u=>{if(vBad(u)||laneBad(u))r.bad++;if(u.pi>0)r.turn++;if(u.stopT&&st.simT-u.stopT>120000){r.stuck++;r.why[u.why]=(r.why[u.why]|0)+1}});r.n=st.V.length;return r}finally{Object.assign(TF,bak);cur=c0}};
+   place(st);index(st);st.V.forEach(u=>{if(vBad(u)||laneBad(u))r.bad++;if(u.pi>0)r.turn++;if(u.stopT&&st.simT-u.stopT>120000){r.stuck++;r.why[u.why]=(r.why[u.why]|0)+1;const x=u.plan[u.pi]||{},A=st.by[u.ln]||[];if(A.every(w=>w===u||w.s<u.s||w.s-u.s>30))(r.sl=r.sl||[]).push([u.ln,Math.round(u.s),u.why,x.at,x.u|0,Math.round(x.s||0),u.j,u.jw,Math.round((st.simT-u.stopT)/1000)].join())}});r.n=st.V.length;r.avg=+(st.V.reduce((a,u)=>a+u.v,0)/(st.V.length||1)).toFixed(1);r.out=TF.gone-bak.gone;return r}finally{Object.assign(TF,bak);cur=c0}};
  const dry1=(tMs,sec)=>{const t0=performance.now();const st=mkS(),bak=Object.assign({},TF);let bad=0,overlap=0,maxWait=0;try{if(!HOMES.length)mkHomes();st.simT=+tMs-(+sec||60)*1000;st.lastK=Math.floor(st.simT/1000);const n=Math.round((+sec||60)/WDT);
    for(let i=0;i<n;i++){step(st,WDT,[]);if(i%8===0){index(st);Object.keys(st.by).forEach(k=>{const A=st.by[k];for(let j=1;j<A.length;j++){if(A[j-1].s-A[j-1].P.len-A[j].s<-.5)overlap++}})}}
    place(st);st.V.forEach(u=>{if(![u.s,u.v,u.x,u.y].every(Number.isFinite))bad++;if(u.stopT&&u.why==='junc')maxWait=Math.max(maxWait,(st.simT-u.stopT)/1000)})}catch(e){bad++;bak.err++;MW.er('traffic','อุ่นถนนทดลอง',e)}finally{Object.assign(TF,bak)}/* ตัวนับของถนนจริงไม่นับรถของการอุ่นทดลอง */
