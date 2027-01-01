@@ -86,4 +86,5 @@ const VENDOR = [
   ['vd11', 'm', 'A Thai man in his thirties, steady clear voice, pad thai seller'],
   ['vd12', 'f', 'A middle-aged Thai woman, low tired gentle voice, late-night rice soup seller'],
 ];
-module.exports = { CIT, CLERK, BARISTA, VENDOR };
+// รอบ 379: คนของเมืองหลวงกับพนักงานในเมืองหลวง อยู่ใน cast379.js ต่อท้ายรายชื่อนี้
+module.exports = Object.assign({ CIT, CLERK, BARISTA, VENDOR }, require('./cast379'));

@@ -291,7 +291,7 @@
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
 | 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/signalSystem.js |
-| 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
+| 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
@@ -351,7 +351,8 @@
 | 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
-| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
+| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
+| 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 

@@ -7,7 +7,7 @@
 //   car.park car.go car.rain car.hot พูดกับตัวเองตอนลงขึ้นรถ / pl.way pl.ty pl.hi2 pl.busy pl.name กับผู้เล่น / ph.กิจกรรม คุยโทรศัพท์ / job.is job.t job.like เรื่องงาน
 //   พนักงานร้าน ck.hi.ช่วงเวลา ck.ad.ของ ck.hq ck.hd ck.tot.บาท ck.ok.ของ ck.ty ck.wait / บาริสต้า ba.hi ba.ok.เมนูความหวาน ba.rd ba.ty / แผงตลาด vd.call.ของ.ราคา vd.pr.ของ.ราคา vd.hi vd.ty vd.more
 const fs = require('fs'), path = require('path');
-const { CIT, CLERK, BARISTA, VENDOR } = require('./cast376');
+const { CIT, CLERK, BARISTA, VENDOR, CAP, STAFF } = require('./cast376');
 const G = JSON.parse(fs.readFileSync(path.join(__dirname, 'game376.json'), 'utf8'));
 const fnv = s => { let h = 0x811c9dc5; for (const c of Buffer.from(s, 'utf8')) h = Math.imul(h ^ c, 16777619) >>> 0; return h; };
 const rng = seed => { let a = fnv(seed) || 1; return () => { a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; }; };
@@ -137,7 +137,7 @@ const push = (P, tag, text) => { const k = norm(text); if (text.length < 2 || te
 // เลือก n ประโยคจากคลังของป้ายนั้น โดยไม่ให้ซ้ำกับใครทั้งคลัง ถ้าคลังหมดจริงจึงยอมซ้ำกับคนอื่น (แต่ไม่ซ้ำในคนเดียวกัน) และจดไว้ในรายการซ้ำ
 const take = (P, tag, list, n, o, tagOut) => { const c = shuf(list, P.id + '|' + tag), mine = new Set(); let got = 0; for (let pass = 0; pass < 2 && got < n; pass++) for (const t of c) { if (got >= n) break; const s = real(t, P, o); if (s === null) continue; const k = norm(s); if (mine.has(k) || (pass === 0 && USED.has(k))) continue; mine.add(k); push(P, tagOut || tag, s); got++; } if (got < n) throw new Error('คลังไม่พอ ' + P.id + ' ' + tag); };
 const u1of = (u, seed) => u ? (fnv(seed) % 2 ? u + 'นึง' : 'หนึ่ง' + u) : '';
-const PEOPLE = [], CAL = { cit: 'สวัสดี{p} {i}กำลังจะไปซื้อของที่ร้านสะดวกซื้อ{p}', clerk: 'สวัสดี{p} ยินดีต้อนรับ{p} วันนี้รับอะไรดี{q}', barista: 'สวัสดี{p} วันนี้รับเครื่องดื่มอะไรดี{q}', vendor: 'เชิญ{p} วันนี้รับอะไรดี{q} ของอร่อยทุกอย่างเลย' };
+const PEOPLE = [], CAL = { cit: 'สวัสดี{p} {i}กำลังจะไปซื้อของที่ร้านสะดวกซื้อ{p}', clerk: 'สวัสดี{p} ยินดีต้อนรับ{p} วันนี้รับอะไรดี{q}', barista: 'สวัสดี{p} วันนี้รับเครื่องดื่มอะไรดี{q}', cap: 'สวัสดี{p} {i}มาทำธุระในเมืองหลวง{p} คนเยอะดีนะ{q}', staff: 'สวัสดี{p} เชิญ{p} วันนี้ติดต่อเรื่องอะไร{q}', vendor: 'เชิญ{p} วันนี้รับอะไรดี{q} ของอร่อยทุกอย่างเลย' };
 // ชาวเมือง
 const BANDS = ['mo', 'dy', 'ev', 'nt'], WXS = ['hot', 'fine', 'cool', 'drz', 'rain', 'thun', 'wet'], ACT2 = ['toShop', 'shop', 'fromShop', 'toMkt', 'mkt', 'toCaf', 'caf', 'toWork', 'toHome', 'park', 'walk'], PHS = ['toShop', 'fromShop', 'toWork', 'toHome', 'mkt', 'park'];
 CIT.forEach(([id, nick, g, sty, pro, job, veh, desc, jl], ix) => {
@@ -187,6 +187,8 @@ VENDOR.forEach(([id, g, desc], ix) => {
   take(P, 'vd.hi', VD.hi, 2); take(P, 'vd.ty', VD.ty, 3); take(P, 'vd.more', VD.more, 2);
   st.it.forEach(k => { const d = G.market.it.find(r => r[0] === k); if (!d) throw new Error('ไม่มีของ ' + k); const o = { x: d[1].replace(/\s+/g, ''), u: d[2], N: num(d[3]) }; take(P, 'vd.call', VD.call[g], 1, o, 'vd.call.' + k + '.' + d[3]); take(P, 'vd.pr', VD.pr, 1, o, 'vd.pr.' + k + '.' + d[3]); });
 });
+// รอบ 379: คนของเมืองหลวง เขียนหลังคนเดิมทุกคน คนเดิมจึงได้บทเดิมทุกประโยค
+require('./corpus379').write({ CAP, STAFF, B, T, take, push, real, part, num, PEOPLE, shuf });
 // ---------- ตรวจและเขียน ----------
 const ids = new Set(); let n = 0; for (const P of PEOPLE) for (const l of P.lines) { if (ids.has(l[0])) throw new Error('รหัสประโยคซ้ำ ' + l[0]); ids.add(l[0]); n++; }
 const byKind = {}; PEOPLE.forEach(P => { byKind[P.kind] = (byKind[P.kind] || 0) + P.lines.length; });
@@ -195,4 +197,4 @@ console.log('คน', PEOPLE.length, 'ประโยคใหม่', n, JSON.s
 if (process.argv.includes('--dups')) { const c = {}; DUP.forEach(d => { c[d[1].split('.').slice(0, 2).join('.')] = (c[d[1].split('.').slice(0, 2).join('.')] || 0) + 1; }); console.log(JSON.stringify(c)); }
 if (process.argv.includes('--sample')) for (const P of PEOPLE) if (['c01', 'c10', 'ck1', 'ba2', 'vd3'].includes(P.id)) console.log(P.id, P.lines.filter((l, i) => i % 9 === 0).map(l => l[1] + '=' + l[2]).join(' | '));
 if (!process.argv.includes('--check')) fs.writeFileSync(path.join(__dirname, 'lines376.json'), JSON.stringify({ v: 1, people: PEOPLE.map(P => ({ id: P.id, kind: P.kind, g: P.g, name: P.name, job: P.job || '', veh: P.veh || '', stall: P.stall || '', desc: P.desc || '', ref: P.ref || '', cal: P.desc && !P.ref ? real(CAL[P.kind], P) : '', i: P.i || '', p: P.p, q: P.q, meta: P.meta || null, lines: P.lines })) }));
-if (process.argv.includes('--js')) { const f = path.join(__dirname, '..', '..', 'src', 'modern', 'systems', 'peopleSystem.js'), t = fs.readFileSync(f, 'utf8'), a = t.indexOf('/*P376[*/'), b = t.indexOf('/*]P376*/'); if (a < 0 || b < a) throw new Error('ไม่พบช่องตารางชาวเมือง'); fs.writeFileSync(f, t.slice(0, a + 9) + JSON.stringify(CIT.map(c => [c[0], c[1], c[2], c[5], c[6]])).replace(/"/g, "'") + t.slice(b)); console.log('เขียนตารางชาวเมืองลงเกม', CIT.length, 'คน'); }
+if (process.argv.includes('--js')) { const f = path.join(__dirname, '..', '..', 'src', 'modern', 'systems', 'peopleSystem.js'), t = fs.readFileSync(f, 'utf8'), a = t.indexOf('/*P376[*/'), b = t.indexOf('/*]P376*/'); if (a < 0 || b < a) throw new Error('ไม่พบช่องตารางชาวเมือง'); fs.writeFileSync(f, t.slice(0, a + 9) + JSON.stringify(CIT.concat(CAP).map(c => [c[0], c[1], c[2], c[5], c[6]])).replace(/"/g, "'") + t.slice(b)); console.log('เขียนตารางชาวเมืองลงเกม', CIT.length, 'คน'); }
