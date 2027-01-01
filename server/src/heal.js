@@ -72,13 +72,21 @@ function salvage(file, d) {
 }
 const baks = dir => { try { return fs.readdirSync(dir).filter(f => /^game-\d{8}(-\d{4})?\.db\.gz$/.test(f)).map(f => [f, fs.statSync(path.join(dir, f)).mtimeMs]).sort((a, b) => b[1] - a[1]).map(x => x[0]); } catch (e) { return []; } };
 // ไฟล์สำรองล่าสุดที่คลายได้และสมบูรณ์ ไฟล์เสียข้ามไปใช้ไฟล์ก่อนหน้า
-// รอบ 386: แล้วเล่นบันทึกสำเนาระหว่างวันต่อ (โฟลเดอร์ log) ไฟล์ตั้งต้นจึงเก่าไม่เกินราวครึ่งนาที เล่นย้อนก่อนไฟล์สำรองครึ่งชั่วโมงได้ผลเท่าเดิม (copylog.js) บันทึกเสียหรือเล่นไม่ได้ กลับไปใช้ไฟล์สำรองล้วน   ไม่มีไฟล์สำรองดีเลยแต่มีบันทึก ใช้บันทึกอย่างเดียว
-const gone = f => { for (const x of ['', '-wal', '-shm', '-journal']) fs.rmSync(f + x, { force: true }); };
+// รอบ 386: มีบันทึกสำเนาระหว่างวันที่มีชุดเต็มครบ (โฟลเดอร์ log) ใช้บันทึกเป็นหลัก ใหม่กว่าไฟล์สำรองเสมอ ไม่เก่าเกินราวครึ่งนาที สร้างลงไฟล์ว่าง (เขียนทับลงไฟล์ใหญ่ช้ากว่าสามสิบเท่า B386-06) แล้วเติมกองใหญ่ที่ชุดเต็มไม่ได้จด (กองสำรองเซฟเก่า คลังเพลง) จากไฟล์สำรองกับบันทึกของกองใหญ่
+// ไม่มีชุดเต็ม หรือบันทึกหยุดไปก่อนไฟล์สำรอง ใช้ไฟล์สำรองต่อด้วยบันทึกที่ใหม่กว่า   บันทึกเสียหรือเล่นไม่ได้ ใช้ไฟล์สำรองล้วน   ไม่มีไฟล์สำรองดีเลยใช้บันทึกอย่างเดียว
+const gone = f => { for (const x of ['', '-wal', '-shm', '-journal']) fs.rmSync(f + x, { force: true }); }, FAST = 'PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-65536';
 async function base(dir, tmp, log, o) {
-  const open = async f => { gone(tmp); await pipeline(fs.createReadStream(path.join(dir, f)), zlib.createGunzip(), fs.createWriteStream(tmp, { mode: 0o600 })); const d = new DatabaseSync(tmp); try { return good(d) && rowsOf(d) > 0; } finally { d.close(); } };
-  const play = from => { const d = new DatabaseSync(tmp); try { d.exec('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF'); const r = CL.replay(d, log, from); if (!(good(d) && rowsOf(d) > 0)) throw new Error('บันทึกใช้ไม่ได้'); if (o) { o.log = r.n; o.logT = r.last; } } finally { d.close(); } }, has = CL && log && CL.list(log).length > 0;
-  for (const f of baks(dir)) try { if (!await open(f)) continue; if (has) try { play(fs.statSync(path.join(dir, f)).mtimeMs - 1800000); } catch (e) { if (!await open(f)) continue; } return f; } catch (e) { }
-  if (has) try { gone(tmp); newDb(tmp).close(); play(0); return 'log'; } catch (e) { } return '';
+  const open = async (f, to) => { gone(to); await pipeline(fs.createReadStream(path.join(dir, f)), zlib.createGunzip(), fs.createWriteStream(to, { mode: 0o600 })); const d = new DatabaseSync(to); try { return good(d) && rowsOf(d) > 0; } finally { d.close(); } }, mt = f => fs.statSync(path.join(dir, f)).mtimeMs, note = (r, big) => { if (o) { o.log = r.n; o.logT = r.last; o.logB = r.bad + r.cut; if (big) o.logG = big.n; } };
+  const has = CL && log && CL.list(log).length > 0, L = baks(dir), P = has ? (() => { try { return CL.plan(log); } catch (e) { return null; } })() : null;
+  // บันทึกหยุดไปก่อนทำไฟล์สำรอง (ดิสก์เต็ม ถูกปิดไว้) ของในบันทึกเก่ากว่า เล่นทับจะพาเซฟถอยหลัง ต้องไม่ใช้ 10 นาที = เวลาที่ไฟล์สำรองใช้บีบ
+  const newer = f => { try { return (P ? P.last : CL.last(log)) > mt(f) - 600000; } catch (e) { return false; } };
+  if (P && (!L.length || newer(L[0]))) { const t2 = tmp + '2'; let d = null; try {
+    gone(tmp); d = newDb(tmp); d.exec(FAST); const r = CL.play(d, log, P); let from = ''; for (const f of L) try { if (!await open(f, t2)) continue; from = f; break; } catch (e) { }
+    if (from) { d.exec("ATTACH '" + t2.replace(/'/g, "''") + "' AS b"); d.exec('BEGIN'); const cp = d.prepare('INSERT OR IGNORE INTO main.kv SELECT k,v FROM b.kv WHERE k>? AND k<? ORDER BY k'); for (const t of r.skip) cp.run(t + '/', t + '0'); d.exec('COMMIT'); d.exec('DETACH b'); } gone(t2);
+    const g = CL.play(d, log, CL.range(log, from ? mt(from) - 1800000 : 0, undefined, 1)); if (!(good(d) && rowsOf(d) > 0)) throw new Error('บันทึกใช้ไม่ได้'); note(r, g); d.close(); return from || 'log';
+  } catch (e) { try { d.close(); } catch (x) { } gone(t2); } }
+  for (const f of L) try { if (!await open(f, tmp)) continue; if (has && newer(f)) try { const d = new DatabaseSync(tmp); try { d.exec(FAST); const r = CL.replay(d, log, mt(f) - 1800000); if (!(good(d) && rowsOf(d) > 0)) throw new Error('บันทึกใช้ไม่ได้'); note(r); } finally { d.close(); } } catch (e) { if (!await open(f, tmp)) continue; } return f; } catch (e) { }
+  return '';
 }
 
 function check(data, bk) {
@@ -89,8 +97,8 @@ function check(data, bk) {
 }
 async function fix(data, bk) {
   const t0 = Date.now(), f = path.join(data, 'game.db'), out = f + '.new', tmp = path.join(data, 'heal-base.db'), o = { ok: 0, rows: 0, own: 0, lost: 0, orph: 0, back: 0, people: 0, base: '' };
-  const d = newDb(out); try {
-    let s = { n: 0, lost: 1, orph: 0, clash: new Set() }; if (fs.existsSync(f) && fs.statSync(f).size >= 512) try { s = salvage(f, d); } catch (e) { try { d.exec('ROLLBACK'); } catch (x) { } d.exec('DELETE FROM kv'); } if (!s.n) s.lost = Math.max(1, s.lost); /* ไฟล์เปิดได้แต่ไม่มีแถวเลย เท่ากับหายทั้งหมด (B309-06) */ o.own = s.n; o.lost = s.lost; o.orph = s.orph;
+  let d = null; try {
+    d = newDb(out); let s = { n: 0, lost: 1, orph: 0, clash: new Set() }; if (fs.existsSync(f) && fs.statSync(f).size >= 512) try { s = salvage(f, d); } catch (e) { try { d.exec('ROLLBACK'); } catch (x) { } d.exec('DELETE FROM kv'); } if (!s.n) s.lost = Math.max(1, s.lost); /* ไฟล์เปิดได้แต่ไม่มีแถวเลย เท่ากับหายทั้งหมด (B309-06) */ o.own = s.n; o.lost = s.lost; o.orph = s.orph;
     if (s.lost || s.clash.size) o.base = await base(bk, tmp, path.join(data, 'copy'), o); // อ่านไฟล์เดิมได้ครบทุกแถว ไม่ต้องใช้ไฟล์สำรอง เร็วขึ้นและไม่มีทางถอยหลัง
     if (o.base) {
       d.exec("ATTACH '" + tmp.replace(/'/g, "''") + "' AS b"); const bn = d.prepare('SELECT count(*) AS n FROM b.kv').get().n, whole = s.n < bn / 2, bad = new Set([...s.clash].filter(k => k.startsWith('saves/')).map(grpOf)); d.exec('BEGIN');
@@ -104,4 +112,4 @@ async function fix(data, bk) {
   if (o.ok) { const h = fs.openSync(out, 'r+'); fs.fsyncSync(h); fs.closeSync(h); } else fs.rmSync(out, { force: true }); o.ms = Date.now() - t0; return o;
 }
 module.exports = { Raw, salvage, newDb, check, fix, baks, KEEP };
-if (require.main === module) { const [, , a, data, bk] = process.argv; if (a === 'check') { console.log(check(data, bk || '')); } else if (a === 'fix') fix(data, bk || '').then(o => { console.log(JSON.stringify(o)); process.exit(o.ok ? 0 : 1); }); else { console.error('ใช้ check หรือ fix'); process.exit(2); } }
+if (require.main === module) { const [, , a, data, bk] = process.argv; if (a === 'check') { console.log(check(data, bk || '')); } else if (a === 'fix') fix(data, bk || '').catch(e => ({ ok: 0, err: String(e && e.message || e).slice(0, 120) })).then(o => { console.log(JSON.stringify(o)); process.exit(o.ok ? 0 : 1); }); else { console.error('ใช้ check หรือ fix'); process.exit(2); } }
