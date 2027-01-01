@@ -89,13 +89,12 @@
   "tools/tests-r209/r295/t_keep295.js",
   "tools/tests-r209/r355/t_parts355.js",
   "tools/tests-r209/r371/t_town371.js",
-  "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js",
   "tools/tests-r209/r392/t_seat392.js"
  ],
- "t": 1798835102130,
+ "t": 1798835918329,
  "branch": "round392",
  "sha": "4e71ee069472"
 }
