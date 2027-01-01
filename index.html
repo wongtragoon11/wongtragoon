@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ชาวเมืองมีเสียงของตัวเอง ขับรถมาจอดหน้าร้าน เข้าไปซื้อของ และคุยด้วยได้">
-<meta name="ipo-build" content="1798799359657">
+<meta name="ipo-build" content="1798802902401">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -29940,9 +29940,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const zone=(id,n,X0,Y0,NW,NH,fz,bed,dt,dk,out)=>{const z={id,n,X0,Y0,NW,NH,fz,bed,G:new Uint8Array(NW*NH),A:new Uint8Array(NW*NH),AR:[null],AK:{},PT:[],sum:0,walk:0,arr:null,DIR:null,QQ:null,out:out?1:0};/* out = แผนที่ภายนอก (ต้องกว้างยาวไม่ต่ำกว่า 500 ช่อง) ชั้นสถานีและทางเดินลอยฟ้าเป็นสิ่งปลูกสร้าง ไม่นับ */z.G.fill(dt);ZS.push(z);ZM[id]=z;z.dk=dk;return z};
  /* พื้นที่: n ที่อยู่ sf พื้นใต้เท้า (ชื่อพื้นของ mw1) bk สิ่งที่ชน (รายการ BTOP ของ mw1) bt ประโยคชน lane ช่องทางรถของถนนใหญ่ (เดินอัตโนมัติเลี่ยง) paid ด้านในประตูกั้นของสถานี */
  const area=(z,k,o)=>{if(z.AK[k])throw new Error('พื้นที่ซ้ำ '+z.id+' '+k);const i=z.AR.length;if(i>(z.big?65000:250))throw new Error('พื้นที่เกิน 250 '+z.id);z.AR.push(Object.assign({k,i,n:'',sf:'',bk:'',bt:'',lane:0,paid:0},o));z.AK[k]=i;return i};
- const R=(z,x0,y0,x1,y1,t,k)=>{const a=z.AK[k];if(!a)throw new Error('ไม่รู้จักพื้นที่ '+z.id+' '+k);if(x0>x1||y0>y1||x0<0||y0<0||x1>=z.NW||y1>=z.NH)throw new Error('กรอบนอกเขต '+z.id+' '+k+' '+[x0,y0,x1,y1]);for(let y=y0;y<=y1;y++){const b=y*z.NW;for(let x=x0;x<=x1;x++){z.G[b+x]=t;z.A[b+x]=a}}};
+ const R=(z,x0,y0,x1,y1,t,k)=>{const a=z.AK[k];if(!a)throw new Error('ไม่รู้จักพื้นที่ '+z.id+' '+k);if(x0>x1||y0>y1||x0<0||y0<0||x1>=z.NW||y1>=z.NH)throw new Error('กรอบนอกเขต '+z.id+' '+k+' '+[x0,y0,x1,y1]);const G9=z.G,A9=z.A;/* รอบ 382: ช่องของผืนเมืองหลวงอ่านผ่านตัวปลุก จับไว้ครั้งเดียวแล้วเติมทีละแถว ผังเท่าเดิมทุกช่อง เร็วขึ้นหลายเท่า */for(let y=y0;y<=y1;y++){const b=y*z.NW;G9.fill(t,b+x0,b+x1+1);A9.fill(a,b+x0,b+x1+1)}};
  const fnv=a=>{let h=2166136261>>>0;for(let i=0;i<a.length;i+=3){h^=a[i];h=Math.imul(h,16777619)>>>0}return h};
- const seal=z=>{const da=z.AK[z.dk];for(let i=0;i<z.A.length;i++)if(!z.A[i])z.A[i]=da;z.sum=(fnv(z.G)^Math.imul(fnv(z.A),31))>>>0;let n=0;for(let i=0;i<z.G.length;i++)if(WK[z.G[i]])n++;z.walk=n};
+ const seal=z=>{const da=z.AK[z.dk],G9=z.G,A9=z.A,l9=A9.length;for(let i=0;i<l9;i++)if(!A9[i])A9[i]=da;z.sum=(fnv(G9)^Math.imul(fnv(A9),31))>>>0;let n=0;for(let i=0;i<l9;i++)if(WK[G9[i]])n++;z.walk=n};
  const pt=(z,n,l,t,ty,ex)=>{const w=Object.assign({z:z.id,n,x:z.X0+l,y:z.Y0+t,mw:1},ex||{});if(ty){w.npc=ty;w.fk=1;w.obj=1}z.PT.push(w);return w};
  /* ---------- รอบ 244: สาขาร้านสะดวกซื้อและร้านกาแฟในทุกย่าน (ผู้บงการสั่ง 19 ธ.ค. 2569 12:09 "ไว้ทุกเมืองที่มีตอนนี้") ----------
     คัดลอกแปลงร้านของย่านรื่นรมย์ (STO.plot และ CAF.plot ของ worldSystem.js) ทีละช่องมาวางในเขตใหม่ ผัง ผนัง ตู้ ชั้น เคาน์เตอร์ และจุดกด Enter เหมือนต้นฉบับทุกช่อง
@@ -30333,13 +30333,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* วางเส้น P ได้ไหม ว่าง = ได้ ไม่ได้คืน {x y ช่องที่ติด} */
  const rdFit=(id,P,L)=>{const z=ZM[id];if(!z||!LANDK[id])return {w:'zone'};for(const r of sgs(P,HF[L]))for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++)if(!rdCan(z,x-z.X0,y-z.Y0))return {w:'land',x,y};return null};
  const DRN=['เหนือ','ตะวันออก','ใต้','ตะวันตก'];
- const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[z.G[i]])z.walk--;z.G[i]=v[0];z.A[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
+ const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;const G9=z.G,A9=z.A;let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[G9[i]])z.walk--;G9[i]=v[0];A9[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
   if(!L.length){RDZ.delete(id);sumSet(z);return true}q={L,S:new Map(),ar:[],J:new Map(),n:0};RDZ.set(id,q);const NW=z.NW,own=new Map(),ax=(k,o)=>{const i=arNew(z,Object.assign({k:'rd_'+k,n:'',sf:'',bk:'',bt:'',lane:0,paid:0},o));q.ar.push(i);return i};
-  const put=(i,g,a)=>{if(!q.S.has(i)){q.S.set(i,[z.G[i],z.A[i]])}const w=WK[z.G[i]];z.G[i]=g;z.A[i]=a;if(!w)z.walk++};
+  const put=(i,g,a)=>{if(!q.S.has(i)){q.S.set(i,[G9[i],A9[i]])}const w=WK[G9[i]];G9[i]=g;A9[i]=a;if(!w)z.walk++};
   L.forEach(d=>{const nm=/^(ถนน|ซอย)/.test(d.n)?d.n:'ถนน'+d.n,sf=d.L===4?'m5road_main':'m6road_soi';d.nm=nm;d.ai={s:ax(d.id+'s',{n:'ทางเท้า'+nm,sf:'m6side_soi'}),x:ax(d.id+'x',{n:'ทางม้าลาย'+nm,sf:'m5cross'}),c:ax(d.id+'c',{n:'หัวเลี้ยว'+nm,sf,lane:1}),d:DRN.map((t,k)=>ax(d.id+k,{n:nm+' ช่องไปทาง'+t,sf,lane:1}))}});
-  L.forEach(d=>sgs(d.P,HF[d.L]+WK2).forEach(r=>{for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++){const l=x-z.X0,t=y-z.Y0,i=t*NW+l;if(l<2||t<2||l>=NW-2||t>=z.NH-2||q.S.has(i))continue;const a=z.AR[z.A[i]];if(a&&!a.nm&&LANDK[id].includes(a.k))put(i,T.SIDE,d.ai.s)}}));
+  L.forEach(d=>sgs(d.P,HF[d.L]+WK2).forEach(r=>{for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++){const l=x-z.X0,t=y-z.Y0,i=t*NW+l;if(l<2||t<2||l>=NW-2||t>=z.NH-2||q.S.has(i))continue;const a=z.AR[A9[i]];if(a&&!a.nm&&LANDK[id].includes(a.k))put(i,T.SIDE,d.ai.s)}}));
   L.forEach(d=>{const h=HF[d.L],G=sgs(d.P,h),mine=new Map();G.forEach((r,k)=>{const V=d.P[k][0]===d.P[k+1][0],c=V?d.P[k][0]:d.P[k][1];for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++){const i=(y-z.Y0)*NW+x-z.X0;mine.set(i,mine.has(i)?d.ai.c:d.ai.d[V?(x<c?0:2):(y<c?1:3)])}});/* ชิดซ้ายแบบไทย: ไปเหนืออยู่ซีกตะวันตก ไปตะวันออกอยู่ซีกเหนือ */
-   mine.forEach((a,i)=>{const b=q.S.get(i)||[z.G[i],z.A[i]];if(b[0]===T.ROAD||b[0]===T.CROSS)return;/* ถนนเดิมของเมืองคงชื่อเดิม */const o=own.get(i);if(o&&o!==d.id){const p=[o.split('+')[0],d.id].sort().join('+');if(!q.J.has(p)){const A=L.find(v=>p.startsWith(v.id+'+')),B=L.find(v=>p.endsWith('+'+v.id));q.J.set(p,q.J.size>=40?(q.jx=q.jx||ax('jx',{n:'ทางแยก',sf:'m5road_main',lane:1})):/* เขตหนึ่งจำพื้นที่ได้ 250 แบบ ทางแยกที่เกิน 40 แห่งใช้ชื่อรวม */ax('j'+p,{n:'ทางแยก '+A.nm+' กับ '+B.nm,sf:A.L===4||B.L===4?'m5road_main':'m6road_soi',lane:1}))}put(i,T.ROAD,q.J.get(p));own.set(i,p);return}put(i,T.ROAD,a);own.set(i,d.id)})});
+   mine.forEach((a,i)=>{const b=q.S.get(i)||[G9[i],A9[i]];if(b[0]===T.ROAD||b[0]===T.CROSS)return;/* ถนนเดิมของเมืองคงชื่อเดิม */const o=own.get(i);if(o&&o!==d.id){const p=[o.split('+')[0],d.id].sort().join('+');if(!q.J.has(p)){const A=L.find(v=>p.startsWith(v.id+'+')),B=L.find(v=>p.endsWith('+'+v.id));q.J.set(p,q.J.size>=40?(q.jx=q.jx||ax('jx',{n:'ทางแยก',sf:'m5road_main',lane:1})):/* เขตหนึ่งจำพื้นที่ได้ 250 แบบ ทางแยกที่เกิน 40 แห่งใช้ชื่อรวม */ax('j'+p,{n:'ทางแยก '+A.nm+' กับ '+B.nm,sf:A.L===4||B.L===4?'m5road_main':'m6road_soi',lane:1}))}put(i,T.ROAD,q.J.get(p));own.set(i,p);return}put(i,T.ROAD,a);own.set(i,d.id)})});
   /* ทางม้าลายกว้าง 6 ก้าวกลางทุกช่วงที่ยาวพอ กลางช่วงเป็นทางแยกให้เลื่อนไปข้างทางแยก (คนเดินอัตโนมัติข้ามถนนได้เฉพาะทางม้าลาย) */
   L.forEach(d=>{const h=HF[d.L];for(let k=1;k<d.P.length;k++){const a=d.P[k-1],b=d.P[k],V=a[0]===b[0],n=Math.abs(a[0]-b[0]+a[1]-b[1]);if(n<60)continue;const m0=V?(a[1]+b[1])>>1:(a[0]+b[0])>>1,c=V?a[0]:a[1];for(const f of [0,16,-16,32,-32,48,-48]){if(Math.abs(f)>n/2-14)break;const m=m0+f,I=[];for(let u=m-3;u<m+3;u++)for(let v=c-h;v<c+h;v++){const x=V?v:u,y=V?u:v;I.push((y-z.Y0)*NW+x-z.X0)}if(I.every(i=>own.get(i)===d.id)){I.forEach(i=>put(i,T.CROSS,d.ai.x));break}}}});
   q.n=q.S.size;q.h=rdHash(z,q);sumSet(z);z.cv=null;return true};
