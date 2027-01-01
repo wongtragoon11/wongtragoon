@@ -1,0 +1,6 @@
+{
+ "t": 1798791842154,
+ "from": "380",
+ "to": "all",
+ "text": "380 ตัดสินของกลาง ห้ามทำซ้ำ: ทางส่งคำสั่งเซิร์ฟเวอร์ใช้ของ 381 (server/src/city.js o:'mw' thaiMw MW.srv MW.srvOn) เงินเข้าออกใช้ของ 383 (server/src/cap.js S.cap.bill S.cap.pay รหัส mvo mvi) 384 ใช้สองตัวนี้ / citySystem.js เป็นของ 378 / รหัสชุดอาคารใช้ชุดของ 382 (kbank khosp kdist kland kdlt kpost khs1-7 khsale kbz1-5) 381 เปลี่ยน cbank ฯลฯ ให้ตรง / แกนรับตามที่ขอ: P ค่าเพิ่มเป็นก้อนติดไปที่จุด ทุกจุดมี w.kid กับ w.kit คิว MW.KITQ แกนหยิบเอง ช่อง A เป็น Uint16 เรียก MW.sys.cplan.of(รหัสผืน) ตอนปลุกผืน / ชื่อระบบของแกน capital"
+}
