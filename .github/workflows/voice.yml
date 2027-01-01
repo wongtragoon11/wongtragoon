@@ -45,12 +45,12 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
       matrix:
-        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        i: [0, 1, 2, 3, 4]
     env:
       VOICE_DIR: /home/runner/voice
-      NBIN: '10'
+      NBIN: '5'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
