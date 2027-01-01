@@ -148,13 +148,15 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ค่าเร่งของหนึ่งคัน (ค่าต่ำสุดของทุกข้อจำกัด) ---------- */
  const accel=(st,u,L,lead,peds)=>{const P=u.cz?cvP(u):u.P,v=u.v;let v0=v0Of(u,L,st.simT),why='',a,hold=0,em=null,hp=null;const step=u.plan[u.pi]||{};
   /* ใกล้จุดเลี้ยว ชะลอเป็นความเร็วเลี้ยว */
-  if((step.at==='turn')&&step.s-u.s<25&&step.s-u.s>-1){const vt=L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to?8:VTURN;/* รอบ 378: โค้งของถนน 8 ช่องทางกว้าง เข้าโค้งราว 30 กิโลเมตรต่อชั่วโมง */if(v0>vt)v0=Math.min(v0,vt+Math.max(0,step.s-u.s)/25*(v0-vt))}
+  if((step.at==='turn')&&step.s-u.s<25&&step.s-u.s>-1){const vt=L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to?(L.end.w?14:8):VTURN;/* รอบ 378: โค้งของถนน 8 ช่องทางกว้าง เข้าโค้งราว 30 กิโลเมตรต่อชั่วโมง */if(v0>vt)v0=Math.min(v0,vt+Math.max(0,step.s-u.s)/25*(v0-vt))}
   if(step.at==='junc'||step.at==='gate'){if(u.j==='creep')v0=Math.min(v0,VCREEP)}
   if(u.mode==='home'&&step.at==='park'&&step.s-u.s<20)v0=Math.min(v0,3);
   a=lead?idm(P,v,v0,lead.s-lead.P.len-u.s,v-lead.v):freeA(P,v,v0);if(lead&&a<0&&lead.v<.3)why='queue';
   const lim=(gap,w)=>{const b=idm(P,v,v0,gap,v);if(b<a){a=b;why=w}};
   /* รอบ 378: โค้งของถนน 8 ช่องทาง เห็นท้ายคันหน้าที่เข้าโค้งไปแล้ว ตามกันต่อเนื่อง ไม่พุ่งเข้าโค้งไปซ้อน */
-  if(step.at==='turn'&&L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to&&step.s-u.s<50){let w=null;for(const q of st.by[step.to]||[])if(!w||q.s<w.s)w=q;if(w&&!lead){const b=idm(P,v,v0,step.s-u.s+w.s-w.P.len-step.sIn,v-w.v);if(b<a){a=b;if(w.v<.3)why='queue'}}}
+  if(step.at==='turn'&&L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to&&step.s-u.s<50){let w=null;for(const q of st.by[step.to]||[])if(!w||q.s<w.s)w=q;if(w&&!lead){const b=idm(P,v,v0,step.s-u.s+w.s-w.P.len-step.sIn,v-w.v);if(b<a){a=b;if(w.v<.3)why='queue'}}
+   /* ถนนแคบลง สองช่องรวมเป็นช่องเดียว: สลับกันเข้าทีละคัน คันที่ใกล้ปากทางกว่าไปก่อน อีกคันตามหลังเหมือนอยู่ช่องเดียวกัน */
+   if(L.end.sib)for(const S9 of L.end.sib){const Ls=laneOf(S9),dm=L.len-u.s;let n=null,nd=-1;for(const q of st.by[S9]||[]){const dw=Ls.len-q.s;if((dw<dm||dw===dm&&S9<L.id)&&dw>nd){nd=dw;n=q}}if(n){const b=idm(P,v,v0,Math.max(.1,dm-nd-n.P.len),v-n.v);if(b<a){a=b;if(n.v<.3)why='queue'}}}}
   /* คนบนถนนในแถบของช่องทางนี้ (กันชนต้องห่างตัวคนอย่างน้อย 0.5 เมตร) */
   for(const p of peds){if(p.car){if(!p.ln||p.ln.indexOf(L.id)<0)continue;const sp=pedS(L,p);if(onBody(u,sp)){hold=1;why='car';hp=hp||p;continue}if(sp>u.s&&sp-u.s<90){const vl=Math.max(0,p.vx*L.dx+p.vy*L.dy),b=idm(P,v,v0,Math.max(.1,sp-.5-u.s),v-vl);if(b<a){a=b;why='car';em=p}}continue}
    /* รอบ 227: รถของผู้เล่นเป็นรถคันหน้า ตามด้วยความเร็วของรถผู้เล่นตามทิศของช่องทาง (เดิมนับเป็นคนยืนนิ่ง รถที่ตามหลังเบรกหยุดทั้งที่รถผู้เล่นวิ่งอยู่) */
