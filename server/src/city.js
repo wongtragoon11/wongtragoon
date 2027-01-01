@@ -28,7 +28,7 @@ class City {
 }
 function start(srv, o) {
   const C = new City(srv, o), E = (o && o.env) || process.env; srv.S.city = C;
-  for (const s of (o && o.only) || LIST) { if (E['TH_' + s.toUpperCase()] === '0' || !fs.existsSync(path.join(__dirname, s + '.js'))) continue; try { require('./' + s).start(srv, Object.assign({}, o, { city: C })); } catch (e) { C.oops('เปิดระบบ ' + s, e); } }
+  for (const s of (o && o.only) || LIST) { if (E['TH_' + s.toUpperCase()] === '0' || !fs.existsSync(path.join(__dirname, s + '.js'))) continue; try { require('./' + s).start(srv, Object.assign({}, o, { city: C })); if (!C.X[s] && srv.S[s] && typeof srv.S[s].op === 'function') C.join(s, srv.S[s]); } catch (e) { C.oops('เปิดระบบ ' + s, e); } }
   return C;
 }
 module.exports = { City, start, LIST, UID };
