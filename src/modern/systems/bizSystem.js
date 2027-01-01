@@ -40,7 +40,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     อยู่ใกล้ร้านที่มีคนเช่าไม่เกิน 30 ก้าว บอกเซิร์ฟเวอร์ แล้วเซิร์ฟเวอร์ส่งลูกค้าทีละคน (vs มาแล้ว vd เสร็จแล้ว) ทุกเครื่องเห็นคนเดียวกันเวลาเดียวกัน
     ตัวคน เส้นทางเดิน และเสียงพูดอยู่ที่ capitalPeopleSystem.js (shopTick) ซึ่งอ่านจาก scene() ของไฟล์นี้   พนักงานยืนหลังเคาน์เตอร์เป็นจุด npc mwbw กด Enter คุยได้ */
  const VW={h:'',t:0,ask:0,st:[],V:new Map(),F:[],n:0,pT:0},ACT={food:'food',cafe:'cafe',mart:'mall'};
- const vIn=a=>{if(!Array.isArray(a)||!Number.isFinite(a[0])||!Number.isFinite(a[2]))return null;const o=VW.V.get(a[0])||{f:{}};Object.assign(o,{k:a[0],p:a[1]|0,a:a[2],s:a[3],e:a[4]||0,g:String(a[5]||''),w:a[6]?1:0,x:a[7]||0,r:a[8]?1:0,n:a[9]|0,m:a[10]|0,y:String(a[11]||'')});VW.V.set(o.k,o);VW.n++;return o};
+ const vIn=a=>{if(!Array.isArray(a)||!Number.isFinite(a[0])||!Number.isFinite(a[2]))return null;const o=VW.V.get(a[0])||{f:{}};Object.assign(o,{k:a[0],p:a[1]|0,a:a[2],s:a[3],e:a[4]||0,g:String(a[5]||''),w:a[6]?1:0,x:a[7]||0,r:a[8]?1:0,n:a[9]|0,m:a[10]|0,y:String(a[11]||''),b:a[12]===0?0:1});VW.V.set(o.k,o);VW.n++;return o};
  const who9=v=>{try{const C=MW.sys.cpeople,q=C&&C.bzWho?C.bzWho(VW.h,v.p,ACT[typ9()]||''):null;return q?q.n:'ลูกค้า'}catch(e){return 'ลูกค้า'}},typ9=()=>(X.L.get(VW.h)||[])[1]||'';
  /* เจ้าของได้ยินผลของลูกค้าทุกคนตอนอยู่ในร้าน คนที่ยืนขายเองได้ยินจากการขายแล้ว */
  const vTxt=v=>{const t=typ9(),n=who9(v);return v.r?n+' ซื้อ'+gN(t,v.g)+' '+v.n+' '+gU(t,v.g)+' ได้ '+B(v.m):v.y==='dry'?n+' อยากได้'+gN(t,v.g)+' แต่ของหมด':v.y==='dear'?n+' บอกว่า'+gN(t,v.g)+'แพงไป':''};
