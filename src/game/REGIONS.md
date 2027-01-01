@@ -274,13 +274,13 @@
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
-| 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
+| 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 26K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/careerSystem.js |
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
-| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 81K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
+| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 82K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
 | 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 228K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
@@ -301,6 +301,9 @@
 | 002752 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
 | 002753 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
 | 002754 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
+| 002756 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
+| 002757 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/estateSystem.js |
+| 002758 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 14K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
 | 002760 | combat-system.js | 1799 | 3K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวกันอสูรในห้องเล็กเลือกทางเดินไม่ได้ / r236Pick CHK.push |
 | 002770 | game-core.js | 908 | 2K | รอบ 236 (18 ธ.ค. 2569 ผู้บงการสั่งตรวจบั๊กทั้งระบบ): ตัวซ่อมค่าพื้นฐานของตัวละครที่ตัวซ่อมเดิมยังไม่ครอบคลุม (ทิศที่หัน สมุดภารกิจ) / r236Core CHK.push |
 | 002780 | game-core.js | 930 | 2K | รอบ 237 (18 ธ.ค. 2569 ผู้บงการสั่งปิดฟังก์ชันที่เปิดไว้บนหน้าต่างเบราว์เซอร์): ตัวตรวจและตัวซ่อมของช่องส่วนตัว PV9 / r237Fix CHK.push |
