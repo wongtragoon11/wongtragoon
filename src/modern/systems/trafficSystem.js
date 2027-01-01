@@ -185,6 +185,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ปากซอยและประตูหมู่บ้าน: ตัดสินใจไปเมื่อปลอดภัย (ล็อกการตัดสินใจ) ---------- */
  /* คนที่ขวางทางของรถคันนี้: 0 = ไม่มี / 1 = มี / 2 = มีผู้เล่นคนนี้อยู่ด้วย (รถจอดรอผู้เล่นเอง ข้อตรวจ V210-3) */
  const pedBlk=(peds,f)=>{let r=0;for(const p of peds){if(f(p)){if(p.me)return 2;if(!p.car)r=1;else if(!r)r=3}}return r};/* รอบ 227: 3 = มีแต่รถของผู้เล่นขวาง (ไม่มีคน) */
+ /* รอบ 378: เลี้ยวเข้าช่องที่มีเส้นหยุดไฟแดงติดปากทาง ไฟยังไม่เขียวต้องรอที่ปากซอย เข้าไปแล้วหยุดไม่ทัน */
+ const redIn=(st,to,sIn,P)=>{const T=laneOf(to);return !!T&&!!T.sg&&T.sg.some(k=>k.J&&k.s>=sIn-1.5&&k.s<sIn+P.len+6&&CY().sgB(k,st.simT).c!=='g')};
  const juncCheck=(st,u,L,peds)=>{const step=u.plan[u.pi];if(!step)return;const RG=Rg(),P=u.P,now=st.simT;
   const thr=()=>now-u.jT>25000?2.5:4;
   const nearIn=(ln,s0,back)=>{const Lt=laneOf(ln);return p=>{if(!Lt||!RG.inB(Lt.band,p.l,p.t))return false;const q=RG.sAt(Lt,p.l,p.t);return q<s0+8&&q>s0-back}};
@@ -193,7 +195,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(b==='ped'&&me&&st.live){const p=peds.find(q=>q.me);if(p){if(!u.jpT||now-(u.jbT||0)>1500||Math.hypot(p.l-u.jpL,p.t-u.jpY)>1.1){u.jpT=now;u.jpL=p.l;u.jpY=p.t;u.jpH=0}else{if(now-u.jpT>9000&&!u.jpH){u.jpH=1;ev(st,'horn',u)}if(now-u.jpT>22000){u.jpT=0;TF.giveN=(TF.giveN|0)+1;if(step.at==='turn'&&L.len-u.s>40&&!u.cz){u.plan=planThru(u.ln);u.pi=0;u.mode='thru';u.j='';u.jT=0;u.jw='';u.jwMe=0;u.pm=0;return}u.gone=1;TF.uturnN=(TF.uturnN|0)+1}}}}else u.jpT=0;u.jbT=now;u.jw=b;u.jwMe=me?1:0};/* รอบ 227: รอรถของผู้เล่นที่จอดขวางปากซอย ประตู หรือจุดเลี้ยวนานเกิน 30 วินาที กลับรถออกไป ไม่รอตลอด */
   if(step.at==='junc'){const J=step.j,sL=L.len-.3;if(u.j==='go')return;if(u.s>=sL-1.2&&u.v<.4){if(!u.j){u.j='w2';u.jT=now}}
    if(u.j==='w2'&&now-u.jT>=500){const t=thr(),fi=nearIn(J.to,J.sIn,8);const pb=pedBlk(peds,p=>fi(p)||(!!J.box&&RG.inB(J.box,p.l,p.t)));
-    const ok=!pb&&!(J.gw||[]).some(l=>goIn(st,l,u))&&!(J.yw||[]).some(l=>waitIn(st,l,u))&&J.cross.every(c=>etaTo(st,c.ln,c.s)>=t)&&etaTo(st,J.merge.ln,J.merge.s)>=t&&spaceOk(st,J.to,J.sIn,P);
+    const ok=!pb&&!(J.gw||[]).some(l=>goIn(st,l,u))&&!(J.yw||[]).some(l=>waitIn(st,l,u))&&J.cross.every(c=>etaTo(st,c.ln,c.s)>=t)&&etaTo(st,J.merge.ln,J.merge.s)>=t&&spaceOk(st,J.to,J.sIn,P)&&!redIn(st,J.to,J.sIn,P);
     if(ok){u.j='go';u.jw='';u.jwMe=0}else blk(pb===3?'car':pb?'ped':'veh',pb===2)}}
   else if(step.at==='gate'){const G=RG.GATE.out;if(u.j==='go')return;const fi=nearIn(G.to,G.sIn,8);const pd=pedBlk(peds,p=>RG.GATE.conf.some(b=>RG.inB(b,p.l,p.t))||RG.inB(G.box,p.l,p.t)||fi(p));/* ทางเท้าหน้าประตู ทางม้าลายกลาง ทางที่ตัวรถกวาดเข้า mE0 และคนบน mE0 ที่จุดเข้า */
    if(!u.j&&u.s>=G.s1-1.2&&u.v<.4){u.j='w1';u.jT=now}
@@ -204,7 +206,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    const pd=pedBlk(peds,p=>(!!step.conf&&step.conf.some(b=>RG.inB(b,p.l,p.t)))||(!!step.box&&RG.inB(step.box,p.l,p.t))||nearIn(step.to,step.sIn,P.len+2)(p));
    /* รอบ 378: กลับรถ รอนานเข้าใจกล้าขึ้นทีละน้อย เกิน 75 วินาทีเลิกกลับ วิ่งตรงไปต่อ ไม่จอดขวางช่องขวาจนรถติดทั้งสาย */
    const uw=step.u&&u.j==='w1'?now-u.jT:0;if(uw>75000){u.plan=planZ(u.ln,u.s,u.id,true);u.pi=0;u.j='';u.jT=0;u.jw='';u.jwMe=0;u.pm=0;TF.uGive=(TF.uGive|0)+1;return}
-   const blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<(uw>40000?2:uw>15000?2.8:thr()))||(step.gw||[]).some(l=>goIn(st,l,u)),blockIn=!(L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to)&&!spaceOk(st,step.to,step.sIn,P);/* รอบ 378: โค้งและช่วงแคบของถนน 8 ช่องทาง ตามคันหน้าด้วย accel แล้ว ไม่ต้องจอดรอที่ปากโค้ง */
+   const blockX=(step.cross||[]).some(c=>etaTo(st,c.ln,c.s)<(uw>40000?2:uw>15000?2.8:thr()))||(step.gw||[]).some(l=>goIn(st,l,u)),blockIn=!(L.nl>2&&!step.u&&L.end.kind==='turn'&&step.to===L.end.to)&&(!spaceOk(st,step.to,step.sIn,P)||redIn(st,step.to,step.sIn,P));/* รอบ 378: โค้งและช่วงแคบของถนน 8 ช่องทาง ตามคันหน้าด้วย accel แล้ว ไม่ต้องจอดรอที่ปากโค้ง */
    if(u.j==='w1'){if(!pd&&!blockX&&!blockIn&&now-u.jT>=500){u.j='';u.jw='';u.jwMe=0}}else if(step.s-u.s<12&&(pd||blockX||blockIn)){u.j='w1';u.jT=now}
    if(u.j==='w1'&&(pd||blockX||blockIn))blk(pd===3?'car':pd?'ped':'veh',pd===2)}};
  const followerAt=(st,ln,s)=>{let f=null;for(const w of st.by[ln]||[]){if(w.s<=s&&(!f||w.s>f.s))f=w}return f};
