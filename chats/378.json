@@ -6,6 +6,7 @@
   "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/maker-road.js",
+  "src/game/update-why.txt",
   "src/modern/systems/audioSystem.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/peopleSystem.js",
@@ -18,7 +19,7 @@
   "tools/tests-r209/r376/t_people376.js",
   "tools/tests-r209/r378/t_cars378.js"
  ],
- "t": 1798790662960,
+ "t": 1798791665862,
  "branch": "round378",
- "sha": "1739dd5c2452"
+ "sha": "67f6c09f62b7"
 }
