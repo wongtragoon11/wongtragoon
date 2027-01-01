@@ -290,7 +290,7 @@
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
-| 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 11K | ดึงไฟล์ src/modern/systems/signalSystem.js |
+| 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 12K | ดึงไฟล์ src/modern/systems/signalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |

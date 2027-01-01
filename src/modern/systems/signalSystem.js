@@ -58,8 +58,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const HND={[BN]:open},DO={[BN]:'รอรถเมล์ หรือขึ้นรถที่จอดอยู่'};
  const BW={id:'',t:0};const busTick=(q,now)=>{const w=W.find(w=>w&&w.npc===BN&&w.z===q.id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=8);if(!w||RI()&&RI().waiting(w))return;const b=(q.G.bs||{})[w.bln];if(!b)return;const u=busNext(w.bln,b.s);if(u&&u.bsT&&u.bdo&&u.id!==BW.id){BW.id=u.id;MW.tell(u.P.th+'จอดที่ป้าย'+MW.hint('busup','กด Enter ที่ป้ายเพื่อขึ้น','แตะปุ่ม โต้ตอบ ที่ป้ายเพื่อขึ้น'));SG.say++}};
  /* ---------- นั่งรถเมล์ เบาะ และรอรถ อยู่ที่ rideSystem.js ตั้งแต่รอบ 388 ---------- */
- let zT=0,bT=0;
- const tick=now=>{try{if(RI()&&RI().off9()){PW.id='';DR.k='';return}const q=gOf();SG.z=q?q.id:'';if(!EAR.on)ear();if(!q){PW.id='';DR.k='';return}if(now-zT>2000){zT=now;stopPut(q)}const m=riding(),p=loc(q,S.x,S.y);if(m){PW.id='';drv(now,m);return}DR.k='';if(indoor())return;ped(q,p[0],p[1],now);if(now-bT>1000){bT=now;busTick(q,now)}}catch(e){bad('ลูปไฟแดง',e)}};
+ let zT=0,zI='',bT=0;
+ const tick=now=>{try{const q=gOf();if(q&&(now-zT>2000||zI!==q.id)){zT=now;zI=q.id;stopPut(q)}/* รอบ 388 (B388-08): วางป้ายก่อนเช็คว่านั่งรถอยู่ นั่งแท็กซี่เข้าผืนใหม่แล้วผืนนั้นไม่มีป้ายจนกว่าจะลง */if(RI()&&RI().off9()){PW.id='';DR.k='';return}SG.z=q?q.id:'';if(!EAR.on)ear();if(!q){PW.id='';DR.k='';return}const m=riding(),p=loc(q,S.x,S.y);if(m){PW.id='';drv(now,m);return}DR.k='';if(indoor())return;ped(q,p[0],p[1],now);if(now-bT>1000){bT=now;busTick(q,now)}}catch(e){bad('ลูปไฟแดง',e)}};
  const ear=()=>{try{if(riding()||indoor())return;const q=gOf();if(!q)return;const p=loc(q,S.x,S.y);beep(q,p[0],p[1])}catch(e){bad('เสียงทางข้าม',e)}};
  const want=()=>{try{const U=window.__AUDIO;if(U&&U.knWant)U.knWant([BP.r[0],BP.w[0]])}catch(e){}};
  /* ---------- ทดสอบตัวเอง ---------- */
