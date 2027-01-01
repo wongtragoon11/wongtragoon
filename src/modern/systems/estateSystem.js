@@ -36,6 +36,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const at=(x,y)=>{try{const D9=MW.sys.dist,a=D9&&D9.arAt?D9.arAt(x,y):null;return a&&a.kid?{kid:a.kid,k:a.kit,ch:String(a.k).slice(-1)}:null}catch(e){return null}};
  /* ---------- สิทธิ์เข้าและพื้นบ้าน ---------- */
  const canIn=k=>{if(!k)return false;const r=row(k);if(!r)return X.ok===1;const m=mine(k);if(r[6]>now())return !!m&&m.r==='t'||X.in.has(k);if(m&&m.r==='o')return !m.od;return X.in.has(k)||r[8]===1};
+ /* แกนเมืองถามว่าเข้าช่องที่ล็อกได้ไหม ตอบแทนเฉพาะบ้าน ห้องพนักงานของอาคารอื่นยังล็อกเหมือนเดิม (B383-05) */
+ const keyF=(kid,kit)=>tOf(kit)>0&&canIn(kid);
  const FL=[['แบบเดิมของบ้าน',''],['กระเบื้อง','m8til'],['พื้นไม้','m8wod'],['หินอ่อน','m8mar'],['พรม','m8crp']],BL=[['กระดิ่งโลหะ','r_mwcfbell_1'],['กริ่งไฟฟ้า','r_mwding_1'],['กริ่งต้อนรับ','r_mwchime_1']],MU=[['ไม่มี',0],['กรงนก','r_mwbird_1',.35,0],['กระดิ่งลม','r_mwcfbell_1',.3,35000],['น้ำพุในบ้าน','r_mwpool_1',.3,0]];
  const dc=(k,f)=>{const r=row(k),d=r&&r[7];return d&&Number.isInteger(d[f])?d[f]:0};
  /* พื้นที่เจ้าของเลือก ลงที่ช่องพื้นของห้องนั่งเล่น ห้องทำงาน และห้องนอนของหลังนั้น เสียงเท้าและชื่อพื้นเปลี่ยนเองทุกเครื่อง เรียกซ้ำได้ คืนจำนวนที่เปลี่ยน */
@@ -137,8 +139,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const autoReg=async()=>{if(!X.own||!X.ok||Date.now()-(X.ar||0)<600000)return;const U9=units(),n=Object.keys(U9).length;if(!n||X.an===n)return;X.ar=Date.now();const r=await call({a:'adm',b:'reg',R:U9});if(r.ok===1)X.an=n};
  /* ---------- ลงทะเบียน ---------- */
  const KL=kits();KL.forEach(a=>KN.set(a[0],a[1]));
- const put=()=>{let f=MW.npcPut(HG,D)+acPut();if(MW.kitKey!==canIn){MW.kitKey=canIn;f++}const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(stepF)){A9.push(stepF);f++}return f},stepF=()=>{try{walkS()}catch(e){bad('ก้าวในบ้าน',e)}};stepF.ear=0;
- const ok=()=>MW.npcOk(HG,D)&&MW.kitKey===canIn&&Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(stepF);
+ const put=()=>{let f=MW.npcPut(HG,D)+acPut();if(MW.kitKey!==keyF){MW.kitKey=keyF;f++}const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(stepF)){A9.push(stepF);f++}return f},stepF=()=>{try{walkS()}catch(e){bad('ก้าวในบ้าน',e)}};stepF.ear=0;
+ const ok=()=>MW.npcOk(HG,D)&&MW.kitKey===keyF&&Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(stepF);
  const kitOk=()=>KL.every(([id,k])=>{const w=k.M[0].length,T=MW.sys.world;return k.M.every(r=>r.length===w&&[...r].every(c=>k.L[c]))&&k.P.every(p=>{const l=k.L[k.M[p[1]][p[0]]];return !!l&&!!T.WK[T.T[l[0]]]&&(p[3]==='mwbench'||!!H[p[3]])})&&Object.values(k.L).every(l=>!MW.txtBad(l[1].replace('{n}','')))});
  (MW.KITQ=MW.KITQ||[]).push(...KL);
  MW.reg('estate',{X,KL,KITS,NMT,RMS,H,canIn,parkOk,at,houses,row,mine,nm,door,sale,landMenu,ownM,dealM,store,stL,stN,hc,AC,floorPut,info,HOW,pull,rx,call,pay,walkS,evict,deco,units,admM,plan,bookAmt,put,kitOk,FL,BL,MU,lost,
