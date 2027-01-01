@@ -15,7 +15,7 @@
  const urls=()=>{const K=window.__AUDIO&&window.__AUDIO.KN;return K&&K.url};
  /* ---------- แบบที่หนึ่ง ทะเบียนของเกม: [ชื่อ ทะเบียน รูปที่ถูก แบบ] แบบ 2 คำสั่ง ดูทุกรอบและจำตัวที่เปลี่ยนใหม่  1 ข้อมูลชุดเล็ก ดูทุกรอบ  0 ข้อมูลชุดใหญ่ ผลัดกันดูรอบละทะเบียน ---------- */
  const TB=[['ตัวเชื่อมระบบ',()=>HOOK,fn,2],['คำสั่ง',()=>A,fn,2],['คนในเกม',()=>NPC7,fn,2],['ปุ่มลัด',()=>KEYS,tx,2],['วิชา',()=>SK,ob,1],['ชื่อวิชา',()=>SKT,an,1],['คำอธิบายวิชา',()=>SKD,an,1],['อสูร',()=>MD,ob,1],['สูตร',()=>RECIPES,ob,1],['ครู',()=>TC9,ob,1],['วิชาที่ครูสอน',()=>TEACH9,ob,1],['ของ',()=>I,ob,0],['คำอธิบายของ',()=>IDESC,an,0],['ไฟล์เสียง',urls,an,0]],BIG=TB.map((t,i)=>i).filter(i=>!TB[i][3]);
- const MEM=TB.map(()=>new Map()),skip=(i,k,v)=>(TB[i][0]==='ปุ่มลัด'&&(v==='fest'||k==='S+Backquote'))||(TB[i][0]==='อสูร'&&k==='dl106'/* DLK ใน world-system.js อสูรมารที่เกมสร้างแล้วลบเองทุกครั้งที่มีศึก */);
+ const MEM=TB.map(()=>new Map()),skip=(i,k,v)=>/^v_/.test(k)&&TB[i][1]===urls/* B381-08 เสียงพูดชั่วคราว (HOOK.voxPut) โหลดและทิ้งเองตลอดเวลา ห้ามใส่คืน */||(TB[i][0]==='ปุ่มลัด'&&(v==='fest'||k==='S+Backquote'))||(TB[i][0]==='อสูร'&&k==='dl106'/* DLK ใน world-system.js อสูรมารที่เกมสร้างแล้วลบเองทุกครั้งที่มีศึก */);
  /* สองรอบติดกัน: PD รอบก่อน NX รอบนี้ */ let PD=new Set(),NX=new Set();const twice=id=>{NX.add(id);return PD.has(id)};
  /* ใส่คืนก่อน แล้วค่อยจำ คืนรายชื่อที่ใส่คืน */
  const back=(T,M,ok,id)=>{const L=[];if(T)M.forEach((v,k)=>{if(ok(T[k])||id!==undefined&&!twice(id+'|'+k))return;T[k]=v;L.push(k)});return L};

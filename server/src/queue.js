@@ -36,7 +36,7 @@ class Queue {
   quit(u) { const k = this.U.get(u), b = k && this.B.get(k); this.U.delete(u); if (!b) return false; const n = b.T.length; b.T = b.T.filter(t => t.u !== u); let hit = b.T.length !== n; for (const w of b.W) if (w.cur && w.cur.u === u) { this.free(w); hit = true; } return hit; }
   free(w) { if (w.cur && w.cur.u) this.U.delete(w.cur.u); w.cur = null; w.st = ''; w.end = this.now() + this.o.GAP; }
   op(c, m, u) {
-    const a = m.a, now = this.now(); if (a === 'quit') return { ok: 1, was: this.quit(u) ? 1 : 0 }; if (a === 'me') return { ok: 1, me: this.mine(u) };
+    const a = m.a, now = this.now(); if (a === 'quit') return { ok: 1, was: this.quit(u) ? 1 : 0 }; if (a === 'me') return { ok: 1, me: this.mine(u) }; { const K = this.srv.S.bank; if (K && K.C && K.C.q === 0) return { w: 'none' }; } // เจ้าของเกมปิดคิวทั้งเมืองจาก F6
     if (!KID.test(m.k || '')) return { w: 'bad' }; if (a === 'out') { const b = this.B.get(m.k); if (b) { b.M.delete(u); const t = b.T.find(x => x.u === u); if (t) t.out = now; for (const w of b.W) if (w.cur && w.cur.u === u && w.st === 'serve') this.free(w); } return { ok: 1 }; }
     if (!own(KINDS, m.q)) return { w: 'kind' }; const b = this.get(m.k, m.q); if (!b) return { w: 'full' };
     b.M.set(u, now); b.t = now; for (const t of b.T) if (t.u === u) t.out = 0;
