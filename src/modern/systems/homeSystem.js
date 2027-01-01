@@ -60,7 +60,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    U.knWant(L,1);return L.length}catch(e){bad('เตรียมเสียงคอนโด',e);return 0}};
  /* ---------- ลำดับเหตุการณ์ (ทุกตัวจับเวลาผูกกับเลขลำดับ ออกจากอาคารหรือหยุดแล้วลำดับเก่าหยุดทันที) ---------- */
  const run=(label,steps,done)=>{try{walk=false}catch(e){}const tok=++H.tok;clearTimeout(H.tm);H.busy=label||'';H.bt=Date.now();H.seq++;let i=0;
-  const nx=()=>{if(tok!==H.tok)return;if(!H.in||!MW.inMw){H.busy='';return}if(i>=steps.length){H.busy='';try{if(done)done()}catch(e){bad('จบลำดับเหตุการณ์',e)}return}
+  const nx=()=>{if(tok!==H.tok)return;if(!(H.in||H.ho)||!MW.inMw){H.busy='';return}if(i>=steps.length){H.busy='';try{if(done)done()}catch(e){bad('จบลำดับเหตุการณ์',e)}return}
    const s=steps[i++];try{if(s[1])s[1]()}catch(e){bad('ลำดับเหตุการณ์',e)}H.tm=setTimeout(nx,Math.max(0,s[0]|0))};nx()};
  const stop=say=>{const was=H.busy;H.tok++;clearTimeout(H.tm);H.busy='';loopOff();if(say&&was)MW.tell('หยุด'+was+'แล้ว')};
  /* ---------- รอบ 217: โซน ของ และเขตย่อย อ่านจากช่องที่ร่างยืนอยู่จริง ---------- */
@@ -188,7 +188,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 266: ข่าวสั้นทีละข่าว เปิดใหม่ได้ข่าวถัดไป (เดิมอ่านรวด 228 ตัวอักษร) */
  const TVN=['คอนโดรื่นรมย์เปิดให้เช่าห้องแล้ว','สระว่ายน้ำชั้น 8 เปิด 6 ถึง 21 นาฬิกา','ร้านสะดวกซื้อรับสมัครแคชเชียร์','สวนสาธารณะรับคนเก็บขยะ','ร้านกาแฟรับสมัครบาริสต้า'];
  const tv=()=>{if(H.tv){fx('mwtvof');H.tv=0;MW.tell('ปิดโทรทัศน์');return}H.tv=1;fx('mwtvon');
-  setTimeout(()=>{if(H.tv&&H.in)MW.tell('ข่าว '+TVN[(H.tvi=((H.tvi|0)+1)%TVN.length)],1)},1800)};
+  setTimeout(()=>{if(H.tv&&(H.in||H.ho))MW.tell('ข่าว '+TVN[(H.tvi=((H.tvi|0)+1)%TVN.length)],1)},1800)};
  const view=()=>{MW.tell('ชั้น '+myFl()+' ลมพัด เสียงเมืองอยู่ทางใต้',1)};
  const mail=()=>{if(!active()&&!g('hmT')){MW.tell('คุณยังไม่ได้เช่าห้อง');return}run('เปิดตู้จดหมาย',[[1200,()=>fx('mwmbox')],[600,()=>fx('mwrcpt')]],()=>{MW.tell('ใบแจ้งจากนิติบุคคล '+leaseTxt(),1);setTimeout(()=>{if(H.in)fx('mwmbox',0,.6)},1500)})};
  /* ---------- นิติบุคคล: เช่า ต่อสัญญา ย้ายออก สิทธิ์ใช้สระ ---------- */
@@ -213,7 +213,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     mode='play';mn=null;if(x.a==='pass')buyPass();else MW.tell('ปิดเมนู')}});MW.vo('hdsk')}catch(e){bad('เมนูนิติบุคคล',e)}}
  /* ---------- สระว่ายน้ำและห้องฟิตเนส ---------- */
  const canEx=()=>{const L9=LF();const w=L9&&L9.canDo?L9.canDo():'';if(w){MW.tell(w);return false}if(L9&&L9.L&&L9.L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}return true};
- const swim=x=>{if(!poolOpen()){MW.tell('สระปิดแล้ว เปิด 6 ถึง 21 นาฬิกา');return}if(!passOk()){MW.tell('ต้องซื้อสิทธิ์ใช้สระก่อน');return}if(!canEx())return;
+ const swim=x=>{if(!H.ho&&!poolOpen()){MW.tell('สระปิดแล้ว เปิด 6 ถึง 21 นาฬิกา');return}if(!H.ho&&!passOk()){MW.tell('ต้องซื้อสิทธิ์ใช้สระก่อน');return}if(!canEx())return;
   const q=[[1500,()=>one('r_mwswim_1')],[1200,()=>MW.tell('เริ่ม'+x.n)]];
   for(let l=1;l<=x.lap;l++){for(let k=0;k<11;k++)q.push([2000,()=>fx('mwswim',0,.45)]);if(l<x.lap)q.push([300,()=>MW.tell('รอบที่ '+l)])}
   q.push([1400,()=>one('r_mwswim_2')],[1000,()=>fx('mwgetup')]);
@@ -322,7 +322,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ptOk=()=>{try{const W0=MW.sys.world;return !!W0&&W0.PT.some(p=>p.npc==='mwcondo'&&p.x===W0.X0+DOORL[0]&&p.y===W0.Y0+DOORL[1])}catch(e){return false}};
  const surfOk=()=>{try{const A=AUS();return !!A&&typeof A.fsurfOk==='function'&&A.fsurfOk()&&['m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].every(k=>!!A.FS[k])}catch(e){return false}};/* รอบ 226: พื้นในคอนโดแยก 10 พื้นที่ ชุดเสียงเท้าตามที่ผู้บงการเลือก ตรวจผ่านระบบเสียง */
  let tT=0;
- MW.reg('home',{PETS,PT,petHas,petDo,petAmb,H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
+ /* รอบ 383: ของใช้ในบ้านของเมืองหลวง (estateSystem.js) ใช้ลำดับเสียงและผลชุดเดียวกับในคอนโด H.ho = 1 กำลังใช้ของในบ้าน ไม่เกี่ยวกับสัญญาเช่าคอนโด */
+ const house={go:(k,x)=>{H.ho=1;if(k==='swim')swim(x);else if(DOA[k])DOA[k]()},busy:()=>H.ho&&!H.in?H.busy:'',stop:s=>{if(H.ho&&!H.in){stop(s?1:0);H.ho=0;H.tv=0}},tv:()=>!!H.tv,SWIM};
+ MW.reg('home',{house,PETS,PT,petHas,petDo,petAmb,H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
   inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},

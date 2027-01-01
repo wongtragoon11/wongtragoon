@@ -146,6 +146,7 @@ function open() {
 const tick = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now();
 const heavyOf = L => { let n = ''; for (const m of L) { const g = m && m.g !== undefined ? ST.byTag.get(m.g) : null; if (g) n = g.path.split('/')[0]; } return n || 'reply'; };
 function onMsg(m, gen) {
+  if (m.x === 'mw') { if (ST.mwCb) safe(ST.mwCb, m); return; } // รอบ 381 ระบบของเมืองหลวง (server/src/city.js) เกมรับที่ src/modern/systems/queueSystem.js // รอบ 383 (B383-01): ต้องอยู่บรรทัดแรก ข้อความของเมืองหลวงมีช่องชื่อ h g i ได้ เดิมอยู่ท้าย ช่อง h ถูกอ่านเป็นคำทักของสายแล้วหายเงียบ
   if (m.i !== undefined) { const r = ST.pend.get(m.i); if (!r) return; ST.pend.delete(m.i); ST.sent.delete(m.i); clearTimeout(r.t); if (m.e !== undefined) { const e = new Error((m.e === 'permission_denied' ? 'PERMISSION_DENIED: Permission denied' : m.e) + (m.m ? ' ' + m.m : '')); e.code = m.e === 'permission_denied' ? 'PERMISSION_DENIED' : m.e; r.rej(e); } else r.res(m.r); return; }
   if (m.g !== undefined) { const g = ST.byTag.get(m.g); if (g) { delta(g, Array.isArray(m.m) ? m.m : [[m.p || '', m.v === undefined ? null : m.v]]); if (m.n === 1) g.fresh = true; /* ภาพเต็มหลังเริ่มฟัง: สำเนาตรงกับเซิร์ฟเวอร์แล้ว */ } return; }
   if (m.h !== undefined) {
@@ -163,7 +164,6 @@ function onMsg(m, gen) {
     return;
   }
   if (m.x === 'authexp') { doAuth().catch(() => { }); return; }
-  if (m.x === 'mw') { if (ST.mwCb) safe(ST.mwCb, m); return; } // รอบ 381 ระบบของเมืองหลวง (server/src/city.js) เกมรับที่ src/modern/systems/queueSystem.js
   if (m.x === 'mk') { if (ST.mkCb) safe(ST.mkCb, m); return; } // รอบ 350 ของที่สร้างเพิ่มในเกม (server/src/maker.js) เกมรับที่ src/game/maker.js
   if ((m.x === 'fr' || m.x === 'cam') && ST.frCb) { safe(ST.frCb, m); return; } // รอบ 318 เพื่อนและส่องกล้อง (server/src/friends.js) เกมรับที่ src/game/friend-system.js
   if (m.x === 'fix' && ST.fixCb) safe(ST.fixCb, m); // รอบ 293 เซิร์ฟเวอร์สั่งแก้ยอด (server/src/settle.js) เกมทำที่ money-ledger.js svFix

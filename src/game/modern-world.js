@@ -191,3 +191,8 @@ try{(()=>{
 
 // รอบ 384: ที่ทำงานของทุกเมือง (กฎเหล็กข้อ 60) ต้องโหลดหลังตัวสร้างเมือง ระบบงานเรียกตอนใช้งาน
 //#include [game 002756] src/modern/systems/jobPlaceSystem.js
+
+// รอบ 383: ใบเงินของเมืองหลวง และบ้าน 7 ระดับ ต้องโหลดหลังคอนโด ร่างกาย และเสียง
+//#include [game 002756] src/modern/systems/capPaySystem.js
+
+//#include [game 002757] src/modern/systems/estateSystem.js
