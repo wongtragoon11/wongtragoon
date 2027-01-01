@@ -21915,7 +21915,7 @@ try{(()=>{
  const swInit=()=>{try{const Z0=Z.slice(),ZI={};Z0.forEach(z=>{ZI[z.id]=z});const IK=Object.keys(I),SKK=Object.keys(SK),MDK=Object.keys(MD),KK=Object.keys(KEYS),N0=NEWS.slice(),M0=MAIN.slice(),R0=R.slice();
    const DYN=/^(sh|shplan|shr|shdoor|shst|rmd|ai|hm|pw)/;const W0=W.filter(w=>w&&!Object.keys(w).some(k=>DYN.test(k)));
    SW.cats=[
-    {n:'เขต',c:3,len:Z0.length,id:i=>Z0[i].id,ok:i=>{const z=Z0[i];return typeof z.id==='string'&&z.id.length>0&&z.id.length<=40&&nameOk2(z.n)&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)&&z.r[2]>z.r[0]&&z.r[3]>z.r[1]&&Z.includes(z)}},
+    {n:'เขต',c:3,len:Z0.length,id:i=>Z0[i].id,ok:i=>{const z=Z0[i];return typeof z.id==='string'&&z.id.length>0&&z.id.length<=40&&nameOk2(z.n)&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)&&z.r[2]>z.r[0]&&z.r[3]>z.r[1]&&(Z.includes(z)||z.mk===1||z.gone===1)/* รอบ 390 (B390-08): เขตที่ผู้บงการสร้างเองและสถานีของมัน ถอนได้ระหว่างเล่น ไม่ใช่ข้อมูลเสีย */}},
     {n:'ไอเทม',c:2,len:IK.length,id:i=>IK[i],ok:i=>{const x=I[IK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
     {n:'วิชา',c:2,len:SKK.length,id:i=>SKK[i],ok:i=>{const x=SK[SKK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
     {n:'อสูร',c:2,len:MDK.length,id:i=>MDK[i],ok:i=>{const x=MD[MDK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
@@ -34362,7 +34362,7 @@ yield 0;
   ['(ไป|เข้า|ถึง|กลับ).{0,12}(โลกปัจจุบัน|กรุงเทพ)|โลกปัจจุบัน.{0,12}(ไป|เข้า|ทาง|คือ|อยู่)|ประตูมิติ','เข้าทางประตูมิติในหมู่บ้านลำธารใส ถึงลานประตูมิติ กรุงเทพมหานคร ที่นั่นคุณเป็นคนธรรมดา ไม่มีวิชา ไม่มีอสูร'],
   ['เรียกรถ|รถหาย|รถ(ของ)?(ผม|ฉัน|เรา|หนู)?อยู่(ที่|ตรง)?ไหน','กด Backspace เรียกรถของคุณมาข้างตัว'],
   ['เช่ารถ|รถเช่า|ซื้อรถ|หารถ|ขับรถ(ยังไง|ไง|อย่างไร|ได้)','ร้านเช่ารถมีทุกย่านในโลกปัจจุบัน กด M เลือก เคาน์เตอร์ร้านเช่ารถ แล้วกด Shift N เดินไป กด Enter เพื่อเช่า'],
-  ['รถไฟฟ้า|รถไฟ|ชานชาลา|สถานีรถไฟ','กด M เลือก บันไดลงสถานี มีทุกแผนที่ในโลกปัจจุบัน ลงไปกด Enter ที่ป้ายสายรถ เลือกที่หมายแล้วเกมพาไป รถจอดแล้วกด Enter ขึ้น จ่ายตอนออก'],
+  ['รถไฟฟ้า|รถไฟราง|รถไฟความเร็ว|ชานชาลา|(ขึ้น|นั่ง|รอ|ลง|หา)รถไฟ|รถไฟ(ขึ้น|นั่ง|ไปไหน|ยังไง|มีที่ไหน|กี่บาท)','กด M เลือก บันไดลงสถานี มีทุกแผนที่ในโลกปัจจุบัน ลงไปกด Enter ที่ป้ายสายรถ เลือกที่หมายแล้วเกมพาไป รถจอดแล้วกด Enter ขึ้น จ่ายตอนออก'],
   ['เพลง(ใน|จาก)?รถ','นั่งในรถแล้วกด 9 เปิดเมนูเพลงในรถ ค้นหาเพลง ฟังเพลงฮิต หรือวางลิงก์ YouTube คนในรถคันเดียวกันได้ยินเพลงเดียวกัน'],
   ['(ปิด|เบา|ลด)(เสียง)?(ดนตรี|เพลง|บรรยากาศ)|เปิด(เสียง)?(ดนตรี|บรรยากาศ)','กด F3 เปิดหรือปิดดนตรีและเสียงบรรยากาศ กด Shift Page Up เพิ่มเสียงดนตรี Shift Page Down ลด'],
   ['เปิดเพลง|ฟังเพลง(ยังไง|ตรงไหน|ที่ไหน|ได้)|ขอเพลง|วิทยุ','นั่งในรถแล้วกด 9 เปิดเมนูเพลงในรถ ค้นหาเพลง ฟังเพลงฮิต หรือวางลิงก์ YouTube คนในรถคันเดียวกันได้ยินเพลงเดียวกัน'],
@@ -37740,12 +37740,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  {let s=0;LK9.forEach(k=>{CZ[k]=[];for(let i=0;i<LN[k].K;i++){const z=mkC(k,i,s++);CZ[k].push(z)}})}
  /* ---------- ลงทะเบียนเขตกับเกม ---------- */
  const all=()=>[...SZ.values()].concat(CZ.E,CZ.R,CZ.H);
- const zPut=()=>{let f=0;all().forEach(z=>{if(DS.LNZ.get(z.id)!==z){DS.LNZ.set(z.id,z);DS.ZM[z.id]=z;f++}const r=[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],q=zRow(z.id);if(!q){Z.push(Object.assign({id:z.id,n:z.n,r,b:0,safe:1,min:0,mw:1},z.cabin?{cabin:1}:null));f++}else if(q.n!==z.n||q.mw!==1||q.safe!==1||!Array.isArray(q.r)||q.r.some((v,i)=>v!==r[i])){q.n=z.n;q.mw=1;q.safe=1;q.b=0;q.min=0;q.r=r;f++}});if(f)try{ZIX.ok=0}catch(e){}return f};
+ const zPut=()=>{let f=0;all().forEach(z=>{if(DS.LNZ.get(z.id)!==z){DS.LNZ.set(z.id,z);DS.ZM[z.id]=z;f++}const r=[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],q=zRow(z.id);if(!q){const o=z.zr||(z.zr={id:z.id});delete o.gone;Object.assign(o,{n:z.n,r,b:0,safe:1,min:0,mw:1},z.cabin?{cabin:1}:null);Z.push(o);f++}/* B390-08: ใส่ก้อนเดิมกลับ ตัวกวาดข้อมูลของรอบ 201 จำก้อนไว้ สร้างก้อนใหม่แล้วมันฟ้องว่าเขตหายตลอดไป */else if(q.n!==z.n||q.mw!==1||q.safe!==1||!Array.isArray(q.r)||q.r.some((v,i)=>v!==r[i])){q.n=z.n;q.mw=1;q.safe=1;q.b=0;q.min=0;q.r=r;f++}});if(f)try{ZIX.ok=0}catch(e){}return f};
  const zOk=()=>all().every(z=>{const q=zRow(z.id);return DS.LNZ.get(z.id)===z&&DS.ZM[z.id]===z&&!!q&&q.mw===1&&q.safe===1&&q.r[0]===z.X0&&q.r[1]===z.Y0});
  const auPut=()=>{let f=0;try{const U=AUD(),F9=PV9.__FZ77=PV9.__FZ77||{};all().forEach(z=>{const b=z.ln===2?'mwt1':'mwr1';if(F9[z.id]!==z.fz){F9[z.id]=z.fz;f++}if(typeof MKZ!=='undefined'&&MKZ[z.id]!==b){MKZ[z.id]=b;f++}if(U&&U.ZBED&&U.ZBED[b]&&U.ZBED[z.id]!==U.ZBED[b]){U.ZBED[z.id]=U.ZBED[b];f++}if(U&&U.SCN&&!Array.isArray(U.SCN[z.id])){U.SCN[z.id]=[];f++}})}catch(e){bad('เสียงประจำสถานี',e)}return f};
  const auOk=()=>{try{const U=AUD(),F9=PV9.__FZ77||{};return all().every(z=>F9[z.id]===z.fz&&(!U||!U.ZBED||!U.ZBED.mwr1||U.ZBED[z.id]===U.ZBED[z.ln===2?'mwt1':'mwr1']))}catch(e){return false}};
  const ptPut=()=>{let f=0;all().forEach(z=>z.PT.forEach(w=>{if(!W.includes(w)){W.push(w);f++}}));UPT.forEach(w=>{if(!W.includes(w)){W.push(w);f++}});return f},ptOk=()=>all().every(z=>z.PT.every(w=>W.includes(w)))&&[...UPT.values()].every(w=>W.includes(w));
- const wipe=z=>{drop(z.PT);SZ.delete(z.zid);DS.LNZ.delete(z.id);delete DS.ZM[z.id];const i=Z.findIndex(q=>q.id===z.id);if(i>=0)Z.splice(i,1);try{ZIX.ok=0}catch(e){}try{const U=AUD();delete (PV9.__FZ77||{})[z.id];if(typeof MKZ!=='undefined')delete MKZ[z.id];if(U&&U.ZBED)delete U.ZBED[z.id];if(U&&U.SCN)delete U.SCN[z.id]}catch(e){}};
+ const wipe=z=>{drop(z.PT);SZ.delete(z.zid);DS.LNZ.delete(z.id);delete DS.ZM[z.id];const i=Z.findIndex(q=>q.id===z.id);if(i>=0){Z[i].gone=1;Z.splice(i,1)}try{ZIX.ok=0}catch(e){}try{const U=AUD();delete (PV9.__FZ77||{})[z.id];if(typeof MKZ!=='undefined')delete MKZ[z.id];if(U&&U.ZBED)delete U.ZBED[z.id];if(U&&U.SCN)delete U.SCN[z.id]}catch(e){}};
  const drop=L=>L.forEach(w=>{const i=W.indexOf(w);if(i>=0)W.splice(i,1)});
  /* ---------- บันไดลงสถานีบนทางเท้า: ผืนเดิมใช้ตาราง แผนที่ใหม่หาทางเท้าใกล้กลางแผนที่เอง ไม่ชิดจุดกดอื่น ---------- */
  const UPT=new Map(),USE={};
