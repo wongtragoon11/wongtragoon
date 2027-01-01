@@ -32,7 +32,10 @@ const PP = 'window.__MW.sys.people';
   // ค ขับรถมาจอดหน้าร้านในจราจรจริง ผู้เล่นยืนหน้าร้าน
   const s0 = await A.ev(`(()=>{const s=${PP}.stores('mw1')[0];return {ln:s.lane.ln,s:s.lane.s,curb:s.curb,door:s.door}})()`);
   await A.ev(`(walk=false,posAllow(),S.x=${s0.door[0] + 3},S.y=${s0.door[1] - 4},posNote(),1)`); await sleep(500);
-  await A.ev(`(()=>{const P=${PP};window.__o376=P.carsAt;window.__c376={n:0,give:0,seen:0};P.carsAt=(id,k)=>{const c=window.__c376,T=window.__MW.sys.traffic;if(id!=='mw1')return [];c.n++;if(T.czOf('czT376')){c.seen=1;return []}if(c.seen||c.give>=60)return [];c.give++;return [{id:'czT376',t:'car',ln:${J(s0.ln)},s:${s0.s},v:'T376'}]}})()`);
+  await A.ev(`(()=>{const P=${PP};window.__o376=P.carsAt;window.__c376={n:0,give:0,seen:0};P.carsAt=(id,k)=>{const c=window.__c376,T=window.__MW.sys.traffic;if(id!=='mw1')return [];c.n++;if(T.czOf('czT376')){c.seen=1;return []}if(c.seen||c.give>=1)return [];c.give++;return [{id:'czT376',t:'car',ln:${J(s0.ln)},s:${s0.s},v:'T376'}]}})()`);
+  const alive = await wait(A, `!!window.__MW.sys.traffic.czOf('czT376')`, 120000), rs0 = await A.ev(`window.__MW.sys.traffic.TF.reset|0`); await sleep(6000); await A.ev(`(window.__MW.sys.traffic.LS().simT-=60000,1)`); await sleep(1500);
+  const kept = await A.ev(`(()=>{const T=window.__MW.sys.traffic;return [(T.TF.reset|0),!!T.czOf('czT376'),window.__c376.give,T.TF.czKeep|0]})()`);
+  K(alive && kept[0] > rs0 && kept[1] && kept[2] === 1 && kept[3] >= 1, 'ค0 เครื่องช้าจนจราจรถูกสร้างใหม่ รถของชาวเมืองยังอยู่คันเดิม', [rs0, kept]);
   const parked = await wait(A, `(()=>{const u=window.__MW.sys.traffic.czOf('czT376');return !!u&&u.ph===1})()`, 330000), cz = await A.ev(`window.__MW.sys.traffic.czOf('czT376')`);
   console.log('วัดได้ รถชาวเมือง ' + J(await A.ev(`(()=>{const T=window.__MW.sys.traffic,L=T.LS();return {c:window.__c376,live:L.live,pend:L.pend.length,V:L.V.length,drop:T.TF.drop,err:T.TF.err,z:window.__MW.zid}})()`)));
   K(parked, 'ค1 รถของชาวเมืองวิ่งมาในจราจรจริงและจอดสนิทหน้าร้าน', cz);

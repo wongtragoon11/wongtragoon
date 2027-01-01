@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ชาวเมืองมีเสียงของตัวเอง ขับรถมาจอดหน้าร้าน เข้าไปซื้อของ และคุยด้วยได้">
-<meta name="ipo-build" content="1798766727737">
+<meta name="ipo-build" content="1798770950936">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -26401,6 +26401,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const seedZ=(st,t)=>{const t0=performance.now();clear(st);const K=Math.floor(t/1000)-2;st.simT=t-2000;st.lastK=K;const lv=st.live;st.live=0;
   for(let k=K-90;k<=K;k++)spawnZ(st,k,q=>{let pi=0,s=q.s,d=(K-k)*Math.min(v0Of({v0f:1,P:VT[q.t]},laneOf(q.ln),t),12)*.8;while(pi<q.plan.length){const x=q.plan[pi],L=laneOf(x.ln),e=x.at==='turn'||x.at==='park'?x.s:L.len;if(s+d<e-6)break;if(x.at==='exit'||x.at==='park')return;d-=Math.max(0,e-s)+20;s=x.at==='junc'?x.j.sIn:x.sIn;pi++;if(d<0)d=0}if(pi>=q.plan.length)return;const ln=q.plan[pi].ln;s+=d;if(!spaceOk(st,ln,s,VT[q.t]))return;const u=vNew(st,q.t,ln,s,0,q.mode==='out'?'thru':q.mode,q.plan,q.id);u.pi=pi;u.v=Math.min(v0Of(u,laneOf(ln),t),12)*.8;st.V.push(u);(st.by[ln]=st.by[ln]||[]).push(u)});
   for(let i=0;i<8;i++)step(st,WDT,[]);st.live=lv;st.simT=Math.max(st.simT,t-50);return performance.now()-t0};
+ /* รอบ 376 (B376-05): เครื่องช้าจนจราจรต้องสร้างใหม่ รถของชาวเมืองที่กำลังมาหรือจอดอยู่หน้าร้านต้องไม่หาย เก็บไว้ก่อนสร้างใหม่แล้ววางคืนที่เดิม รถที่เพิ่งสร้างซึ่งทับที่กันถูกถอนออก */
+ const czSave=st=>{try{return {t:st.simT,V:st.V.filter(u=>u.cz&&!u.gone&&u.cz.ph<3),P:st.pend.filter(q=>q.cz)}}catch(e){return null}};
+ const czBack=(st,k)=>{try{if(!k||!(k.V.length+k.P.length))return;const d=st.simT-k.t;k.V.forEach(u=>{if(!laneOf(u.ln)||st.V.some(x=>x.id===u.id))return;for(let i=st.V.length-1;i>=0;i--){const x=st.V[i];if(x.ln===u.ln&&Math.abs(x.s-u.s)<(x.P.len+u.P.len)/2+4)st.V.splice(i,1)}if(u.cz.ph===1)u.cz.t0+=d;if(u.stopT)u.stopT+=d;st.V.push(u)});k.P.forEach(q=>{if(!st.pend.some(x=>x.id===q.id)&&!st.V.some(x=>x.id===q.id)){q.at=st.simT;st.pend.push(q)}});index(st);TF.czKeep=(TF.czKeep|0)+k.V.length}catch(e){TF.err++;MW.er('traffic','คืนรถของชาวเมือง',e)}};
  const czSpawn=(st,k)=>{try{const PP=MW.sys.people;if(!PP||!PP.carsAt||!st.live)return;PP.carsAt(cid,k).forEach(c=>{const L=laneOf(c.ln);if(!L||!VT[c.t]||st.V.some(u=>u.id===c.id)||st.pend.some(q=>q.id===c.id))return;const s=c.s+VT[c.t].len/2;st.pend.push({id:c.id,t:c.t,ln:c.ln,mode:'thru',plan:cur?planZ(c.ln,s+5,c.id,false):planThru(c.ln),at:st.simT,cz:{ln:c.ln,s,ph:0,go:0,t0:0,D:150000}})})}catch(e){TF.err++;MW.er('traffic','รถของชาวเมือง',e)}};  const spawnSec=(st,k)=>{czSpawn(st,k);if(cur)return spawnZ(st,k,q=>q.mode==='out'?outZ(st,q):st.pend.push(q));const ms=k*1000,C=CY(),RG=Rg(),d=dens(ms),lam=d/3.2;
   ['E','W'].forEach(dir=>{const mult=sigOf('u'+dir,ms)==='g'?1.6:.4;const p=Math.min(.95,lam*mult);if(rnd('sp',dir,k)<p){const t=pickT('main',rnd('ty',dir,k),ms),moto=VT[t].snd==='moto';
     const kerb=!!VT[t].stop||rnd('ln',dir,k)<(moto?.7:.55);/* รอบ 220: รถที่จอดรับผู้โดยสารเกิดในช่องซ้ายเสมอ */const ln=dir==='E'?(kerb?'mE0':'mE1'):(kerb?'mW0':'mW1');st.pend.push({id:dir+k,t,ln,mode:'thru',plan:planThru(ln),at:st.simT})}});
@@ -26478,7 +26481,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     รอบ 227: นับรถของผู้เล่นที่อยู่ข้างหน้าในช่องทางด้วย (เดิมไม่นับ รถจึงไม่แซงรถของผู้เล่น) จอดติดอยู่หลังรถของผู้เล่น หลังรถที่จอดรอรถของผู้เล่น หรือหลังรถเมล์ที่จอดป้าย เปลี่ยนช่องได้ตอนจอดนิ่ง
     (เดิมต้องวิ่งเร็วกว่า 1 เมตรต่อวินาที จอดแล้วติดตลอด) ตอนจอดนิ่งต้องมีช่องว่างพอให้คันที่ตามมาในช่องใหม่หยุดทันแบบเบรกปกติ รถที่ออกจากหมู่บ้านมาถึงถนนเลียบเมืองแล้วเปลี่ยนช่องได้ รถที่จะเลี้ยวเข้าหมู่บ้านอยู่ช่องซ้าย
     รถเมล์และสองแถวอยู่ช่องซ้าย ออกช่องขวาเฉพาะตอนติด แล้วกลับช่องซ้าย / รถของผู้เล่นตามหลังมาเร็วกว่าหรือรอไปต่อ คันนี้หลบไปช่องข้างๆ ถ้าปลอดภัย */
- const tryLC=(st,u,L,peds)=>{if(L.cls!=='main'||!L.pair||st.simT-u.lcT<3000||u.bsT)return;const step=u.plan[u.pi]||{};if(step.at!=='exit'||(u.mode!=='thru'&&u.mode!=='out'))return;
+ const tryLC=(st,u,L,peds)=>{if(L.cls!=='main'||!L.pair||st.simT-u.lcT<3000||u.bsT)return;if(u.cz&&u.cz.ph<2)return;/* รอบ 376 (B376-06): รถของชาวเมืองที่กำลังไปจอดหน้าร้านอยู่ช่องชิดขอบทางตลอด ไม่เปลี่ยนช่องไปแซง */const step=u.plan[u.pi]||{};if(step.at!=='exit'||(u.mode!=='thru'&&u.mode!=='out'))return;
   if(L.xw.some(x=>x.s-u.s>-6&&x.s-u.s<25&&(st.z[x.id+L.carr]||{}).on))return;if(Object.keys(u.yd).some(k=>u.yd[k]))return;
   const T=laneOf(L.pair);if(!T)return;const A=st.by[L.id]||[],B=st.by[T.id]||[];const P=u.P,v0=v0Of(u,L,st.simT),pd=peds||[];
   let ld=null,fo=null;for(const w of B){if(w.s>u.s){if(!ld||w.s<ld.s)ld=w}else{if(!fo||w.s>fo.s)fo=w}}
@@ -26589,7 +26592,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    o.forEach(u=>{const x=u.x+u.hx*u.P.len/2-W.X0,y=u.y+u.hy*u.P.len/2-W.Y0;let L=null,b=9;R.lanesAtL(x,y).forEach(n=>{const q=R.lane[n],e=Math.abs(q.dx?y-q.ay:x-q.ax);if(q.dx===u.hx&&q.dy===u.hy&&e<b){b=e;L=q}});if(!L||b>2.5||L.end.kind!=='exit')return;const s=R.sAt(L,x,y);if(s<1||s>L.len-1||!spaceOk(LS,L.id,s,u.P))return;const n=vNew(LS,u.t,L.id,s,u.v,'thru',planThru(L.id),u.id);LS.V.push(n);(LS.by[L.id]=LS.by[L.id]||[]).push(n);TF.carry=(TF.carry|0)+1});index(LS);return 1};
  const tick=now=>{if(!inT()||document.hidden){if(LS.V.length||LS.pend.length)clear(LS);LS.simT=0;LS.live=0;dqClear();return}
   const t0=performance.now();let wd=0;try{if(!HOMES.length)mkHomes();const T=srv();LS.live=1;if(zSync(T))wd=1;
-   if(!LS.simT||T-LS.simT>LAG||LS.simT-T>1000){if(LS.simT)TF.reset++;warmNote(cur?seedZ(LS,T):warm(LS,T));wd=1}/* เวลาเซิร์ฟเวอร์ถอยเกิน 1 วินาที = สร้างใหม่ ไม่ค้างรอ (ข้อตรวจ V210-2 ข้อ 21) */
+   if(!LS.simT||T-LS.simT>LAG||LS.simT-T>1000){if(LS.simT)TF.reset++;const kz=czSave(LS);warmNote(cur?seedZ(LS,T):warm(LS,T));czBack(LS,kz);wd=1}/* เวลาเซิร์ฟเวอร์ถอยเกิน 1 วินาที = สร้างใหม่ ไม่ค้างรอ (ข้อตรวจ V210-2 ข้อ 21) */
    LS.peds=pedsNow();if(wd)pedClear(LS,LS.peds);zebra(LS,LS.peds);let n=0;while(LS.simT+DT*1000<=T&&n<16){step(LS,DT,LS.peds);n++;TF.steps++}
    place(LS);index(LS);warn(LS);dqFlush();if(LS.V.length>CAP)trim(LS)}catch(e){TF.err++;MW.er('traffic','ตัวจำลอง',e)}
   const ms=performance.now()-t0;TF.ms=ms;TF.tickN++;if(!wd){TF.msSum+=ms;TF.msN++;TF.avg=TF.msN<=5?0:TF.avg*.95+Math.min(ms,20)*.05;/* รอบ 277 (B277-06): หนึ่งรอบที่สะดุดดันค่าเฉลี่ยได้ไม่เกิน 1 มิลลิวินาที เครื่องที่ช้าต่อเนื่องยังฟ้อง *//* รอบ 265 (B265-02): 5 รอบแรกตอนเพิ่งเปิดโลกช้าเป็นปกติ ไม่เอามาตั้งต้นค่าเฉลี่ย (เดิมรอบเดียวที่ช้าทำให้ฟ้องว่าช้าอยู่หลายวินาที) เครื่องที่ช้าจริงยังฟ้องภายในราว 6 วินาที */if(ms>TF.msMax&&TF.msN>4)TF.msMax=ms}TF.lastT=now};
@@ -26699,7 +26702,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(r.ms>150)is.push('โลกปัจจุบัน จราจร: อุ่นถนนทดลองใช้เวลาเกิน 150 มิลลิวินาที');if(!(r.n>0))is.push('โลกปัจจุบัน จราจร: ช่วงเร่งด่วนไม่มีรถ');
    if(!HOMES.length)is.push('โลกปัจจุบัน จราจร: ไม่มีบ้านปลายทาง')}catch(e){is.push('โลกปัจจุบัน จราจร: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'traffic'},o||{}));
- R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!inT()||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;const T=srv();if(!zSync(T))TF.warmMs=cur?seedZ(LS,T):warm(LS,T);TF.warm++;LS.live=1},{g:4000,e:eTr});
+ R('tf_run','ตัวจำลองจราจรเดินต่อเนื่องขณะอยู่ในโลกปัจจุบัน',()=>!inT()||document.hidden||(LS.simT>0&&Math.abs(srv()-LS.simT)<3000),()=>{TF.fixN++;const T=srv();if(!zSync(T)){const kz=czSave(LS);TF.warmMs=cur?seedZ(LS,T):warm(LS,T);czBack(LS,kz)}TF.warm++;LS.live=1},{g:4000,e:eTr});
  R('tf_out','นอกโลกปัจจุบันไม่มีรถค้างในตัวจำลอง',()=>inT()||LS.V.length===0,()=>{TF.fixN++;clear(LS)},{g:2000,e:eTr});
  R('tf_nan','รถทุกคันมีตำแหน่ง ความเร็ว และชนิดถูกต้อง (ไม่มีค่าเสีย)',()=>!LS.V.some(vBad),()=>{TF.fixN++;keepIf(LS.V,u=>!vBad(u));index(LS)});
  R('tf_lane','รถทุกคันอยู่บนช่องทางที่มีจริงและอยู่ในช่วงของช่องทาง',()=>!LS.V.some(laneBad),()=>{TF.fixN++;keepIf(LS.V,u=>!laneBad(u));index(LS)});
