@@ -3,15 +3,22 @@
  "doing": "แก้หัวเมนูแผนที่ M ในอาคารเมืองหลวงขึ้นชื่อคอนโดทุกอาคาร ผู้บงการแจ้ง 1 ม.ค. 2570 23:44 แก้ worldSystem.js ฟังก์ชัน mapName จุดเดียว พร้อมตัวกันทุกอาคาร ต่อจากรอบ 385",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
+  "src/game/inspector.js",
   "src/game/update-why.txt",
+  "src/modern/systems/capitalPlan.js",
   "src/modern/systems/capitalSystem.js",
+  "src/modern/systems/citySystem.js",
+  "src/modern/systems/estateSystem.js",
   "src/modern/systems/trafficSystem.js",
+  "src/modern/systems/worldSystem.js",
   "tools/gate.js",
+  "tools/precheck.js",
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r380/t_cap380.js"
  ],
- "t": 1798822181128,
- "branch": "round385",
- "sha": "dbcc8599e2f8"
+ "t": 1798823959744,
+ "branch": "round387",
+ "sha": "0edd43cdcf60"
 }
