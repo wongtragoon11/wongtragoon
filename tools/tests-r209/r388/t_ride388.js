@@ -3,9 +3,9 @@
 // แบบผู้เล่นจริง 2 เครื่อง A ขึ้นรถ B ยืนดูและฟังอยู่ข้างป้าย บนผืนจริงของเมืองหลวง กดปุ่มจริงทุกขั้น
 // ก ทางของแท็กซี่และจุดจอดครบทุกผืน   ข รถเมล์ที่ศาลา   ค รถเมล์คันที่สองเดินหาเบาะเอง   ง แท็กซี่ข้ามย่าน   จ ลงกลางทาง   ฉ สะพานลอย   ช ตัวกันและตัวซ่อม
 // ข้อที่จับการวาร์ป: จดตำแหน่งทุก 40 มิลลิวินาทีตลอดทุกการเดินทาง ขยับเกินหนึ่งคันรถต่อจังหวะ = ตก
-// ใช้: node --no-warnings tools/tests-r209/r388/t_ride388.js index.html   ต้องขึ้น ผ่าน 29 ไม่ผ่าน 0
+// ใช้: node --no-warnings tools/tests-r209/r388/t_ride388.js index.html   ต้องขึ้น ผ่าน 30 ไม่ผ่าน 0
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
-const { T, done, mustSee } = require('../r201/lib'), { boot, hear, rules, chk, setv, g, sleep, badSay, pick, menuAt } = require('../r218/lib218');
+const { T, done, mustSee, wrap } = require('../r201/lib'), { L, boot, hear, rules, chk, setv, g, sleep, badSay, pick, menuAt } = require('../r218/lib218');
 const RD = 'window.__MW.sys.ride', TT = 'window.__MW.sys.traffic', DD = 'window.__MW.sys.dist', CP = 'window.__MW.sys.capital', J = JSON.stringify;
 const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = await A.ev(e); if (v && !v.__err) return v; if (Date.now() - t > ms) return false; await sleep(120); } };
 const badSit = y => y.some(t => /^(นั่ง|ลุก)/.test(t)); // นั่งและลุกไม่มีเสียงพูด
@@ -103,6 +103,12 @@ const side = A => A.ev(`(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V&&V.loc(S.x
   const y15 = await say(A, async () => { await A.press('enter', 300); await wait(A, `!${RD}.OV.on`, 30000); }, 500), t5 = await trk(A), e5 = await A.ev(`({y:S.y-${CP}.zones.get('mww3').Y0,em:${TT}.TF.emergN+${TT}.TF.pedOut})`);
   T('ฉ1 กด Enter ขึ้นบันไดแล้วข้ามทีละก้าว ลูกศรเดินหน้าถอยหลังเองได้ ถึงอีกฝั่งบนทางเท้า ไม่วาร์ป', y14.some(t => /^ขึ้นบันไดสะพานลอย/.test(t)) && o1.p > 8 && p2 === Math.max(...[p2, p3]) - 1 && p3 === p2 + 1 && y15.some(t => /^ถึงอีกฝั่งของถนน/.test(t)) && e5.y < 280 && t5.mx <= 2 && t5.n >= 40, [y14, o1, p2, p3, y15, e5, t5]);
   T('ฉ2 รถข้างล่างไม่เบรกใส่คนบนสะพาน ทั้งเครื่องเราและเครื่องคนอื่น คนอื่นรู้ว่าเราอยู่บนสะพาน', !o1.me && e5.em === em && b5.n === 1 && b5.ped === 0 && b5.f, [o1, em, e5.em, b5]);
+  // ---------- ซ โทรศัพท์จำลอง แตะปุ่มจริง ----------
+  const P = wrap(await H.client('คนแตะสามแปดแปด', 't388p@test.x', { ctx: await H.mkCtx({ userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36', viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }) })); await L.setup(P); await L.goMw(P); await sleep(1200); await setv(P, 'cash', 500);
+  const tap = async (re, n) => { for (let i = 0; i < (n || 30); i++) { const b = P.page.locator('#mob button:visible').filter({ hasText: re }).first(); if (await b.count()) { await b.tap({ timeout: 5000 }); return true; } await sleep(200); } return false; };
+  await go(P, 'mwc2', 120, 279); await sleep(2500); await at(P, 'mwc2', 'mwpbs', 0); await sleep(900); await P.ev("(NPC7.mwpbs(W.find(w=>w&&w.z==='mwc2'&&w.npc==='mwpbs')),1)"); await wait(P, `${RD}.HL.arr||${RD}.RI.on`, 240000); await P.ev(`(${RD}.RI.on||${RD}.getIn(),1)`); await wait(P, `${RD}.RI.on`, 20000); await P.ev(`(${RD}.RI.oc[0]=0,${RD}.RI.oc[1]=1,1)`);
+  const fw = await tap(/^เดินหน้า$/), tz = [await P.ev(`${RD}.RI.r`)]; await sleep(300); const s1 = await tap(/^นั่งเบาะแถว 1/); await sleep(400); tz.push(await P.ev(`${RD}.RI.sit`)); const s2 = await tap(/^ลุกขึ้นยืน/); await sleep(400); tz.push(await P.ev(`${RD}.RI.sit`));
+  T('ซ1 โทรศัพท์แตะเดินหน้าหาเบาะ มีปุ่ม นั่งเบาะ ขึ้นมา แตะแล้วนั่ง ปุ่มเปลี่ยนเป็น ลุกขึ้นยืน แตะแล้วลุก', fw && s1 && s2 && J(tz) === '[1,1,0]' && !P.errs().length, [fw, s1, s2, tz, P.errs()]); await P.ev(`(${RD}.alight(''),1)`);
   // ---------- ช ตัวกันและตัวซ่อม ----------
   const fx = await A.ev(`(()=>{const R=${RD},T=${TT},M=window.__MW,G=id=>M.G.find(r=>r.id===id),o={};T.RQS.push({id:'rqปลอม',z:M.zid,ln:'z0E0',s:200,rq:1},{id:'rqปลอม2',z:M.zid,ln:'z0E0',s:260,rq:1});o.rq=[G('rsv_rq').ok()];G('rsv_rq').fix();o.rq.push(T.RQS.length);const u=T.LS().V[0];if(u){u.rider=1;o.rd=[G('rsv_rider').ok()];G('rsv_rider').fix();o.rd.push(G('rsv_rider').ok())}
     const f=window.__MWRDRX;window.__MWRDRX=null;o.rx=[G('rsv_rx').ok()];G('rsv_rx').fix();o.rx.push(window.__MWRDRX===f);const v=T.LS().V.find(q=>q.P.stop)||T.LS().V[0];if(v){Object.assign(R.RI,{on:1,k:'taxi',u:{gone:1},id:'หาย',ms:0,x:S.x,y:S.y,rn:2,oc:[0,0,0,0]});o.on=[G('rsv_on').ok()];R.RI.k='bus';o.on[0]=o.on[0]||G('sg_bus').ok();G('sg_bus').fix();o.on.push(R.RI.on)}R.R.jump=1;o.w=[G('rsv_warp').ok()];G('rsv_warp').fix();o.w.push(G('rsv_warp').ok());return o})()`);
