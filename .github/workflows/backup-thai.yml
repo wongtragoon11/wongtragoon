@@ -52,6 +52,38 @@ jobs:
           NAME: ${{ steps.b.outputs.name }}
           ROWS: ${{ steps.b.outputs.rows }}
         run: bash server/deploy/restore-drill.sh
+      # สมุดเงิน ของ และขั้นพลัง ทั้งเล่ม แล้วสำเนาใกล้สุดที่ต่อจากเล่มนี้ แล้วซ้อมประกอบเป็นเครื่องใหม่ทั้งเครื่อง (รอบ 386) ทำหลังไฟล์สำรองเซฟเก็บเสร็จแล้ว ล้มก็ไม่กระทบไฟล์นั้น
+      - id: k
+        name: สำรองสมุดทั้งเล่ม
+        if: ${{ !cancelled() }}
+        run: rm -rf out && bash server/deploy/copy-offsite.sh books
+      - name: เก็บสมุด 14 วัน
+        if: ${{ !cancelled() && steps.k.outputs.name != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.k.outputs.name }}
+          path: out/*.v2.enc
+          retention-days: 14
+          if-no-files-found: error
+      - id: n
+        name: สำเนาใกล้สุดที่ต่อจากสมุดเล่มนี้
+        if: ${{ !cancelled() && steps.k.outputs.name != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -rf out && bash server/deploy/copy-offsite.sh near
+      - name: เก็บสำเนาใกล้สุด 3 วัน
+        if: ${{ !cancelled() && steps.n.outputs.name != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.n.outputs.name }}
+          path: out/*.v2.enc
+          retention-days: 3
+          if-no-files-found: error
+      - name: ซ้อมประกอบเครื่องใหม่ทั้งเครื่อง
+        if: ${{ !cancelled() && steps.n.outputs.name != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash server/deploy/copy-offsite.sh drill && bash server/deploy/copy-offsite.sh mark
       # ดูทางเข้าของผู้ดูแลจากข้างนอกทุกวัน: กุญแจเข้าได้ รหัสผ่านเข้าไม่ได้ พบว่าเปิดคืนไปแล้ว (door.sh ชั้นที่สาม) ล็อกใหม่ให้เอง (รอบ 316)
       - name: ตรวจทางเข้าของผู้ดูแล
         if: ${{ !cancelled() }}

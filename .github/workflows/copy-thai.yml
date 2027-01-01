@@ -1,0 +1,49 @@
+# สำเนาเซฟและสมุดออกนอกเครื่องระหว่างวัน (รอบ 386) เล็กและถี่ ไฟล์สำรองเต็มยังทำวันละครั้งที่ backup-thai.yml
+# ตั้งไว้ทุก 20 นาที แต่ GitHub เริ่มงานตามตารางช้าหรือข้ามได้ (วัดจริงงานรายวันช้า 3 ถึง 6 ชั่วโมง) เวลาจริงดูที่ช่อง copy.far ในหน้าสถานะ ห้ามอ้างว่าได้ทุก 20 นาที
+# ใช้กลุ่มคิวของตัวเอง ห้ามใช้ deploy-thai เพราะงานที่รอคิวอยู่ถูกงานใหม่แทนที่ได้ งานติดตั้งกับงานประกาศจะหาย
+name: สำเนาเซฟนอกเครื่อง
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/copy-thai-run']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: copy-thai
+  cancel-in-progress: false
+jobs:
+  near:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TH_SSH_HOST: 165.101.65.23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - id: n
+        name: ตัดสำเนา ซ้อมเปิด และปิดผนึก
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash server/deploy/copy-offsite.sh near
+      - name: เก็บ 3 วัน
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.n.outputs.name }}
+          path: out/*.v2.enc
+          retention-days: 3
+          if-no-files-found: error
+      - name: บอกเครื่องเซิร์ฟเวอร์ว่าเก็บแล้ว
+        run: bash server/deploy/copy-offsite.sh mark
