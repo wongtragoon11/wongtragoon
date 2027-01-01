@@ -163,6 +163,7 @@ function onMsg(m, gen) {
     return;
   }
   if (m.x === 'authexp') { doAuth().catch(() => { }); return; }
+  if (m.x === 'cap') { const f = ST.capCb && ST.capCb[m.k]; if (f) safe(f, m); return; } // รอบ 383 เมืองหลวง (server/src/cap.js) เกมรับที่ src/modern/systems/capPaySystem.js
   if (m.x === 'mk') { if (ST.mkCb) safe(ST.mkCb, m); return; } // รอบ 350 ของที่สร้างเพิ่มในเกม (server/src/maker.js) เกมรับที่ src/game/maker.js
   if ((m.x === 'fr' || m.x === 'cam') && ST.frCb) { safe(ST.frCb, m); return; } // รอบ 318 เพื่อนและส่องกล้อง (server/src/friends.js) เกมรับที่ src/game/friend-system.js
   if (m.x === 'fix' && ST.fixCb) safe(ST.fixCb, m); // รอบ 293 เซิร์ฟเวอร์สั่งแก้ยอด (server/src/settle.js) เกมทำที่ money-ledger.js svFix
@@ -214,6 +215,9 @@ export function thaiFix(cb, v) { ST.fixCb = typeof cb === 'function' ? cb : null
 // รอบ 318: เพื่อนและส่องกล้อง เกมส่งได้แค่สิ่งที่อยากทำ เซิร์ฟเวอร์ตัดสินและตอบผล {ok:1,...} หรือ {w:เหตุ} เรื่องที่เกิดเองส่งมาทางตัวรับ cb
 export function thaiFr(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: m && m.o === 'cam' ? 'cam' : 'fr' }), ms || 8000); }
 export function thaiMk(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'mk' }), ms || 8000); }
+// รอบ 383: เมืองหลวง บ้าน ธนาคาร ธุรกิจ และใบเงิน (server/src/cap.js) k ชื่อระบบ  a เรื่อง
+export function thaiCap(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'cap' }), ms || 8000); }
+export function thaiCapOn(k, cb) { (ST.capCb = ST.capCb || {})[k] = typeof cb === 'function' ? cb : null; }
 export function thaiMkOn(cb) { ST.mkCb = typeof cb === 'function' ? cb : null; }
 export function thaiFrOn(cb) { ST.frCb = typeof cb === 'function' ? cb : null; }
 // รอบ 323: คลังเพลงและคลิปในรถ (server/src/clips.js) เกมส่งได้แค่ ขอดู ขอค้น บอกรหัสคลิป เซิร์ฟเวอร์ตอบ {ok:1,...} หรือ {w:เหตุ} เรื่องที่เซิร์ฟเวอร์ต้องไปถามข้างนอกตอบช้าได้ถึง 25 วินาที
