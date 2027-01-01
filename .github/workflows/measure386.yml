@@ -1,0 +1,38 @@
+# รอบ 386 ชั่วคราว วัดขนาดข้อมูลจากไฟล์สำรองล่าสุดที่เก็บไว้แล้ว ไม่แตะเครื่องเซิร์ฟเวอร์จริง พิมพ์แต่ตัวเลข ลบก่อนรวมเข้า main
+name: วัดขนาดข้อมูลสำรอง
+on:
+  push:
+    branches: [round386]
+    paths: ['.github/workflows/measure386.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: เตรียมกุญแจของไฟล์สำรอง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - name: วัด
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail; W="$(mktemp -d)"; bash server/deploy/backup-seal.sh get '^thai-db-[0-9]{4}-' "$W/a"; F="$(find "$W/a" -name '*.v2.enc' | sed -n 1p)"
+          bash server/deploy/backup-seal.sh dec "$F" - | gunzip -c > "$W/game.db"
+          node --no-warnings -e '
+          const { DatabaseSync } = require("node:sqlite"), z = require("zlib"), d = new DatabaseSync(process.argv[1], { readOnly: true }), T = {}, J = [], now = Date.now(); let act = [0, 0, 0], sample = [];
+          for (const r of d.prepare("SELECT k,v FROM kv").iterate()) { const a = r.k.split("/"), t = T[a[0]] || (T[a[0]] = { n: 0, b: 0, kids: new Set() }); t.n++; t.b += r.v.length; t.kids.add(a[1]); if (a[0] === "saves" && a[2] === "js") { J.push(r.v.length); if (sample.length < 12 && r.v.length > 50000) sample.push(r.v); } if (a[0] === "saves" && a[2] === "t") { const x = now - +r.v; if (x < 2 * 864e5) act[0]++; if (x < 7 * 864e5) act[1]++; act[2]++; } }
+          J.sort((a, b) => a - b); const q = p => J[Math.floor((J.length - 1) * p)];
+          console.log("เซฟ", J.length, "ขนาดกลาง", q(.5), "90", q(.9), "สูงสุด", q(1), "เล่นใน 2 วัน", act[0], "7 วัน", act[1]);
+          const s = sample.join("\n"); if (sample.length) { const t0 = performance.now(), g = z.gzipSync(s, { level: 1 }).length, t1 = performance.now(); console.log("บีบ", s.length, "เหลือ", g, "ms", Math.round(t1 - t0)); }
+          for (const [k, t] of Object.entries(T).sort((a, b) => b[1].b - a[1].b)) console.log(k, "แถว", t.n, "ลูก", t.kids.size, "เมกะไบต์", (t.b / 1048576).toFixed(2));' "$W/game.db"; rm -rf "$W"
