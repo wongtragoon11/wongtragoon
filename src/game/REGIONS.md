@@ -276,7 +276,7 @@
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
 | 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/careerSystem.js |
-| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 88K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
+| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 89K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
