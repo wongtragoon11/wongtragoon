@@ -86,6 +86,7 @@
   "tools/scout.js",
   "tools/tests-r209/r209/t_life.js",
   "tools/tests-r209/r244/t_br244.js",
+  "tools/tests-r209/r245/t_dv245.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r267/thmode.js",
   "tools/tests-r209/r319/t_vox319.js",
@@ -121,10 +122,9 @@
   "tools/voice/refs376.npz",
   "tools/voice/reg376.tsv",
   "tools/voice/setup.sh",
-  "voice/ba2.06d433f7.bin",
-  "voice/ba2.06d433f7.json"
+  "voice/ba2.06d433f7.bin"
  ],
- "t": 1798811999781,
- "branch": "fix378b",
- "sha": "56cfe80acc0a"
+ "t": 1798814461988,
+ "branch": "fix378c",
+ "sha": "9876d60a9729"
 }
