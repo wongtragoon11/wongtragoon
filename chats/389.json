@@ -6,6 +6,7 @@
   "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/audio-engine.js",
+  "src/game/game-core.js",
   "src/game/inspector.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
@@ -31,6 +32,7 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/realtouch.js",
+  "tools/rules.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build389/build_audio389.py",
   "tools/tests-r209/build389/inject389.py",
@@ -50,12 +52,15 @@
   "tools/tests-r209/build389/snd/r_mwpstr_6.mp3",
   "tools/tests-r209/build389/snd/r_mwpund_1.mp3",
   "tools/tests-r209/r217/t_condo.js",
+  "tools/tests-r209/r289/t_lock289.js",
+  "tools/tests-r209/r295/t_keep295.js",
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r380/t_cap380.js",
+  "tools/tests-r209/r380/t_kit380.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js"
  ],
- "t": 1798826541227,
+ "t": 1798828767556,
  "branch": "round389",
- "sha": "12aba3d9745d"
+ "sha": "317e714875bd"
 }
