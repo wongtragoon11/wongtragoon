@@ -15,6 +15,10 @@ const PLACE = `(()=>{const P=${PP},C=${CP},f=(x,y)=>{const q=zoneAt(x,y);return 
   for (const P of X) await P.ev(`(${PP}.PS.pause=1,${PP}.clr(),1)`);
   const L = await A.ev(PLACE), L2 = await B.ev(PLACE); K(L.length === 3 && J(L) === J(L2), 'ก3 วางหลังจำลองได้ที่เดียวกันทั้งสองเครื่อง', [L, L2]);
   await sleep(5000); // รายการอาคารจำไว้ 4 วินาที
+  // คนในเมืองออกมาตามเวลาจริง ชุดนี้จึงเลื่อนนาฬิกาที่ระบบอื่นถามให้เท่ากันทั้งสองเครื่อง ไปช่วงกลางวันที่มีคนมีเสียงและมีคิวธนาคารแน่ๆ (เช็คลิสต์ข้อ 46) ไม่ขึ้นกับว่ารันกี่โมง
+  const pick = await A.ev(`(()=>{const C=${CP},T0=window.__MW.sys.time,P=${PP},n0=T0.sNow(),p=C.places('mw1')[0],T=C.tOf(p.x,p.y),b0=Math.floor(n0/C.SB);let best=null;for(let b=b0+2;b<b0+400;b++){const h=T0.parts(b*C.SB).h;if(h<9||h>14)continue;const s=C.sim('mw1',T[0],T[1],b),v=Object.keys(s.P).filter(i=>C.has(P.CIT[C.FIRST+ +i][0])).length,q=(s.Q.kt0||[]).filter(e=>C.has(P.CIT[C.FIRST+e.i][0])&&e.tCall-b*C.SB>240000&&e.tCall-b*C.SB<1200000).length,sc=v*2+Math.min(3,q)*3;if(q&&(!best||sc>best.sc))best={b,v,q,sc,off:b*C.SB+5000-n0}}return best})()`);
+  K(pick && pick.v >= 2 && pick.q >= 1, 'ข0 มีช่วงกลางวันที่คนมีเสียงมาธนาคาร', pick);
+  for (const P of X) await P.ev(`(()=>{const T=window.__MW.sys.time,f=T.sNow;T.sNow=()=>f()+${(pick || {}).off || 0};return 1})()`);
   // ข แผน
   const pl = await A.ev(`(()=>{const C=${CP},b=Math.floor(window.__MW.sys.time.sNow()/C.SB),o=[];let bad=[],q=0,w=0,n=0;const T=C.tOf(C.places('mw1')[0].x,C.places('mw1')[0].y);for(let k=b-40;k<=b+40;k++){bad=bad.concat(C.planBad('mw1',T[0],T[1],k));const s=C.sim('mw1',T[0],T[1],k);n+=Object.keys(s.P).length;Object.values(s.Q).forEach(L=>{q+=L.length;L.forEach(e=>{if(e.tCall-e.tIn>20000)w++})})}return {bad:bad.slice(0,4),q,w,n}})()`);
   K(!pl.bad.length && pl.q > 150 && pl.w > 8 && pl.n > 250, 'ข1 แผน 81 ช่วง ไม่มีช่องซ้อน ไม่มีเวลาย้อน มีคนใช้คิวและมีคนต้องรอจริง', pl);
