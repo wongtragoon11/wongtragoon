@@ -3,8 +3,8 @@
 // เงินในบัญชีและหนี้อยู่ที่นี่ที่เดียว เครื่องผู้เล่นส่งแค่สิ่งที่อยากทำ   เงินสดเข้าออกผ่านใบของ cap.js เท่านั้น: ฝาก = ใบแจ้งจ่าย เงินเข้าบัญชีเมื่อสมุดเงินเห็นการหักจริง  ถอน = ตัดบัญชีก่อนแล้วออกใบรับเงิน
 // ที่เก็บ (ไม่มีในกฎฐานข้อมูล เครื่องผู้เล่นอ่านเขียนตรงๆ ไม่ได้) bank/a/{บัญชี} ก้อนเดียวเป็นข้อความ  bank/n/{เลขบัญชี} = เจ้าของ  bank/m/{ผู้รับ}/{รหัส} จดหมายและธนาณัติ  bank/cfg ค่าที่เจ้าของเกมตั้ง
 // เวลาใช้นาฬิกาของเมือง 1 ชั่วโมงจริง = 1 วัน  1 เดือน (งวด) = 30 วัน = 30 ชั่วโมงจริง  1 ปี = 365 ชั่วโมงจริง
-// หนี้หยุดเดินช่วงที่เจ้าของไม่ได้เข้าเกมเกิน AWAY (งวดเลื่อนออกไปเท่าช่วงที่หาย) ไม่มีใครเสียบ้านเพราะไม่ได้เล่น  ค้างครบ LATE งวดทั้งที่เล่นอยู่ บ้านถูกยึด
-// บ้านเป็นของ estate.js ต่อกันที่ this.homes = {deal(u) -> {ref,n,price}|null, funded(u,ref,amt) -> true, seize(u,ref), clear(u,ref)}   ไม่มี = กู้บ้านยังไม่ได้
+// หนี้หยุดเดินช่วงที่เจ้าของไม่ได้เข้าเกมเกิน AWAY (งวดเลื่อนออกไปเท่าช่วงที่หาย) ค้างครบ LATE งวดทั้งที่เล่นอยู่ บ้านถูกพักการใช้จนกว่าจะจ่ายส่วนที่ค้าง ไม่ยึด (กติกาเดียวกับผ่อนกับโครงการใน estate.js)
+// บ้านเป็นของ estate.js (รอบ 383): wants สัญญาที่รอเงิน credit ธนาคารจ่ายแทนส่วนที่เหลือทั้งหมด lien ปรับยอดหนี้หรือปลดจำนอง hold พักหรือคืนการใช้บ้าน   ไม่มี = กู้บ้านยังไม่ได้   ชุดทดสอบใส่ตัวแทนที่ this.H9
 // อัตราตั้งต้นอ้างอิงประกาศจริง: ออมทรัพย์ 0.125 ถึง 2 ฝากประจำ 3 เดือน 0.6 ถึง 1.2 หกเดือน 0.8 ถึง 1.45 สิบสองเดือน 0.9 ถึง 1.8 (ธปท. พ.ย. 2568)  MRR 6.575 (มี.ค. 2569)  ภาระหนี้ไม่เกิน 40% ของรายได้  กู้ได้ 90% ของราคาบ้าน
 const crypto = require('crypto'), { UID } = require('./city');
 const H = 3600000, MO = 30 * H, YEAR = 365 * H, HALF = YEAR / 2, DAY = 24 * H, MAXB = 1e12, fin = Number.isFinite, int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, OBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -17,10 +17,11 @@ const JOB = new Set(['mdel', 'mcsh', 'mchk', 'mprk', 'mfk', 'mdrv', 'mcar', 'mve
 const TERM = { home: [12, 60, 120, 180, 240, 360], biz: [6, 12, 24, 36, 60] };
 const clean = (t, n) => String(t == null ? '' : t).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 class Bank {
-  constructor(srv, o) { this.srv = srv; this.city = o.city; this.o = Object.assign({ log: () => { } }, DEF, o); this.homes = null; this.cnt = { open: 0, dep: 0, wd: 0, tr: 0, fd: 0, loan: 0, pay: 0, late: 0, seize: 0, let: 0, mo: 0 }; this.err = 0; this.lastE = ''; this.at = Date.now(); this.IC = new Map(); this.LN = new Set(); this.W = new Map(); this.load(); }
+  constructor(srv, o) { this.srv = srv; this.city = o.city; this.o = Object.assign({ log: () => { } }, DEF, o); this.H9 = null; this.cnt = { open: 0, dep: 0, wd: 0, tr: 0, fd: 0, loan: 0, pay: 0, late: 0, hold: 0, let: 0, mo: 0 }; this.err = 0; this.lastE = ''; this.at = Date.now(); this.IC = new Map(); this.LN = new Set(); this.W = new Map(); this.load(); }
   now() { return this.srv.o.now(); }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ธนาคารผิดพลาด', this.lastE); }
   get cap() { return this.srv.S.cap; }
+  get homes() { if (this.H9) return this.H9; const E = this.srv.S.estate; if (!E || typeof E.wants !== 'function') return null; return { deal: u => E.wants(u).map(x => ({ ref: x.h, n: 'บ้านระดับ ' + x.t, price: x.pr, left: x.left })), funded: (u, h, n) => E.credit(u, h, 'bank', n), owe: (h, n) => E.lien(h, 'bank', n), hold: (h, v) => (E.hold ? E.hold(h, 'bank', v) : false) }; }
   put(L) { this.srv.engine.write(null, L.map(a => ({ p: ['bank', ...a[0]], v: a[1] })), { admin: true }); }
   load() {
     this.C = {}; let c = this.srv.store.get(['bank', 'cfg']); if (!OBJ(c)) c = {}; for (const k of Object.keys(CFG)) { const [d, a, b] = CFG[k]; this.C[k] = fin(c[k]) && c[k] >= a && c[k] <= b ? c[k] : d; }
@@ -48,26 +49,29 @@ class Bank {
   due(u, A, on) { // on = เจ้าของอยู่ในเกมตอนนี้
     const t = this.now(), K = Object.keys(A.ln); let ch = false; if (on) { const gap = t - (A.seen || t); if (gap > this.o.AWAY) for (const k of K) A.ln[k].d += gap; if (gap > 60000 || !A.seen) { A.seen = t; ch = true; } } else if (t - (A.seen || t) > this.o.AWAY) return ch;
     for (const k of K) {
+      const was = A.ln[k] ? A.ln[k].b + A.ln[k].o : 0;
       const L = A.ln[k]; let g = 0; while (L && A.ln[k] && t >= L.d && g++ < 24) { const i = Math.round(L.b * L.r / 1200), p = Math.min(L.p, L.b + i); L.o += p; L.b -= p - i; L.ip += i; L.d += MO; ch = true; if (A.b < L.o) { L.late++; L.o += this.o.DUN; this.cnt.late++; this.city.push(u, { s: 'bank', e: 'late', k, n: L.late, o: L.o }); } this.coll(u, A, k); }
-      if (A.ln[k] && L.o > 0 && A.b > 0) ch = this.coll(u, A, k) || ch; if (A.ln[k] && L.late >= this.o.LATE && k === 'home') { ch = true; this.seize(u, A); }
+      if (A.ln[k] && L.o > 0 && A.b > 0) ch = this.coll(u, A, k) || ch; if (A.ln[k] && L.late >= this.o.LATE && k === 'home' && !L.hd) { ch = true; this.hold(u, L, 1); } if (k === 'home' && A.ln[k] && L.b + L.o !== was) this.owe(L);
     } return ch;
   }
-  coll(u, A, k) { const L = A.ln[k], n = Math.min(A.b, L.o); if (!(n > 0)) return false; A.b -= n; L.o -= n; this.cnt.pay++; this.line(A, k === 'home' ? 'ph' : 'pz', -n); if (!L.o) L.late = 0; this.shut(u, A, k); return true; }
-  shut(u, A, k) { const L = A.ln[k]; if (L.b > 0 || L.o > 0) return false; delete A.ln[k]; this.city.push(u, { s: 'bank', e: 'free', k }); if (k === 'home' && this.homes) try { this.homes.clear(u, L.ref); } catch (e) { this.oops(e); } return true; }
-  seize(u, A) { const L = A.ln.home; let ok = false; try { ok = !!this.homes && this.homes.seize(u, L.ref) !== false; } catch (e) { this.oops(e); } if (!ok) return; delete A.ln.home; this.cnt.seize++; this.line(A, 'sz', 0, L.n); this.city.push(u, { s: 'bank', e: 'seize', n: L.n }); }
+  coll(u, A, k) { const L = A.ln[k], n = Math.min(A.b, L.o); if (!(n > 0)) return false; A.b -= n; L.o -= n; this.cnt.pay++; this.line(A, k === 'home' ? 'ph' : 'pz', -n); if (!L.o) this.fine(u, L); this.shut(u, A, k); return true; }
+  fine(u, L) { L.late = 0; if (L.hd) this.hold(u, L, 0); }
+  shut(u, A, k) { const L = A.ln[k]; if (L.b > 0 || L.o > 0) return false; delete A.ln[k]; this.city.push(u, { s: 'bank', e: 'free', k }); if (k === 'home') this.owe(L, 0); return true; }
+  owe(L, n) { if (this.homes) try { this.homes.owe(L.ref, n === undefined ? L.b + L.o : n); } catch (e) { this.oops(e); } }
+  hold(u, L, v) { L.hd = v; if (v) this.cnt.hold++; if (this.homes) try { this.homes.hold(L.ref, v); } catch (e) { this.oops(e); } this.city.push(u, { s: 'bank', e: 'hold', v, n: L.n }); }
   inst(n, r, m) { const i = r / 1200; return Math.ceil(i > 0 ? n * i / (1 - Math.pow(1 + i, -m)) : n / m); }
   // รายได้จากการทำงานต่อเดือนของเมือง เฉลี่ยจากสมุดเงิน 7 วันจริง  และยอด 30 วันจริงไว้คิดเพดานโอน
   income(u) {
     const t = this.now(), c = this.IC.get(u); if (c && t - c.t < 30000) return c; const o = { t, m: 0, d30: 0 }, M = this.srv.S.money; try { if (M && M.on) for (const r of M.db.prepare("SELECT t,w,d FROM led WHERE uid=? AND t>? AND r='' AND w LIKE 'm%' ORDER BY id DESC LIMIT 40000").all(u, t - 30 * DAY)) { const k = r.w.split(',')[0], R = M.R[k]; if (!JOB.has(k) && !(R && R[2] && R[2].job)) continue; const d = M.K.zero(); M.K.read(d, r.d); const v = +d[6] || 0; if (!(v > 0)) continue; o.d30 += v; if (t - r.t < 7 * DAY) o.m += v; } } catch (e) { this.oops(e); } o.m = Math.floor(o.m / (7 * DAY / MO)); if (this.IC.size > 2000) this.IC.clear(); this.IC.set(u, o); return o;
   }
   debt(A) { let n = 0; for (const k of Object.keys(A.ln)) n += A.ln[k].p; return n; }
-  quote(u, A, k, n, m) {
+  quote(u, A, k, n, m, h) {
     const C = this.C; if (!C[k === 'home' ? 'lh' : 'lz']) return { w: 'shut' }; if (m === undefined && n === undefined && TERM[k]) m = TERM[k][TERM[k].length - 1]; if (!TERM[k] || !TERM[k].includes(m)) return { w: 'term' }; if (!this.has(A)) return { w: 'acc' }; if (A.ln[k]) return { w: 'had' }; if (Object.values(A.ln).some(x => x.o > 0)) return { w: 'late' };
-    const inc = this.income(u).m, room = Math.max(0, Math.floor(inc * C.dsr / 100) - this.debt(A)), r = C[k], f = this.inst(1e6, r, m) / 1e6; let max = Math.floor(room / f / 1000) * 1000, D = null; if (k === 'home') { if (!A.rg) return { w: 'reg' }; D = this.homes ? this.homes.deal(u) : null; if (!D) return { w: 'deal' }; max = Math.min(max, Math.floor(D.price * C.ltv / 100)); } else { if (this.srv.S.biz && this.srv.S.biz.has && !this.srv.S.biz.has(u)) return { w: 'biz' }; max = Math.min(max, C.max, inc * 5); }
+    const inc = this.income(u).m, room = Math.max(0, Math.floor(inc * C.dsr / 100) - this.debt(A)), r = C[k], f = this.inst(1e6, r, m) / 1e6; let max = Math.floor(room / f / 1000) * 1000, D = null; if (k === 'home') { if (!A.rg) return { w: 'reg' }; const Ds = this.homes ? this.homes.deal(u) : []; D = Ds.find(x => x.ref === h) || (h === undefined ? Ds[0] : null); if (!D) return { w: 'deal' }; max = Math.min(max, Math.floor(D.price * C.ltv / 100)); if (n === undefined) return { ok: 1, max, r, inc, D, Ds, n: D.left, p: this.inst(D.left, r, m), can: D.left <= max ? 1 : 0 }; if (n !== D.left) return { w: 'left', n: D.left }; } else { if (this.srv.S.biz && this.srv.S.biz.has && !this.srv.S.biz.has(u)) return { w: 'biz' }; max = Math.min(max, C.max, inc * 5); }
     max = Math.max(0, Math.floor(max)); if (n === undefined) return { ok: 1, max, r, inc, D }; if (!int(n, 5000, MAXB)) return { w: 'min' }; if (n > max) return { w: 'over', max, inc }; return { ok: 1, max, r, inc, D, n, m, p: this.inst(n, r, m) };
   }
-  lend(u, A, k, n, m) {
-    const q = this.quote(u, A, k, n, m); if (!q.ok) return q; const t = this.now(), L = { n: q.D ? clean(q.D.n, 40) : 'ธุรกิจ', ref: q.D ? q.D.ref : '', a: n, b: n, r: q.r, m, p: q.p, d: t + MO, o: 0, late: 0, ip: 0, t };
+  lend(u, A, k, n, m, h) {
+    const q = this.quote(u, A, k, n, m, h); if (!q.ok) return q; const t = this.now(), L = { n: q.D ? clean(q.D.n, 40) : 'ธุรกิจ', ref: q.D ? q.D.ref : '', a: n, b: n, r: q.r, m, p: q.p, d: t + MO, o: 0, late: 0, ip: 0, t };
     if (k === 'home') { const v = this.homes.funded(u, L.ref, n); if (v !== true) return { w: typeof v === 'string' ? v : 'deal' }; const B = this.acc(u) || A; B.ln.home = L; this.line(B, 'lh', 0, L.n); this.save(u, B); } else { A.ln.biz = L; this.add(A, n, 'lz'); this.save(u, A); } this.cnt.loan++; return { ok: 1, p: L.p, m };
   }
   // ---------- ระบบอื่นเรียก (บ้าน ธุรกิจ) คืนจริงเมื่อสำเร็จ  ตัดหรือเติมบัญชีในเซิร์ฟเวอร์เอง ไม่ผ่านเงินสด ----------
@@ -108,8 +112,8 @@ class Bank {
     if (a === 'send') { if (!C.tr) return { w: 'shut' }; if (!int(m.n, 1, 1e9)) return { w: 'bad' }; if (m.to === u) return { w: 'self' }; const B = typeof m.to === 'string' && UID.test(m.to) ? this.acc(m.to) : null; if (!this.has(B) || B.frz) return { w: 'noacc' }; if (m.n > A.b) return { w: 'low', b: A.b }; const q = this.room(u, A); if (C.lim && m.n > q) return { w: 'lim', n: q }; const nm = this.city.name(u); if (!this.add(B, m.n, 'tin', nm)) return { w: 'bad' }; this.add(A, -m.n, 'tout', this.city.name(m.to)); this.sent(A, m.n); this.due(m.to, B, false); this.put([this.row(u, A), this.row(m.to, B)]); this.cnt.tr++; this.city.push(m.to, { s: 'bank', e: 'tin', n: m.n, f: nm, b: B.b }); return { ok: 1, b: A.b }; }
     if (a === 'fd') { if (!C.fd) return { w: 'shut' }; if (![3, 6, 12].includes(m.m)) return { w: 'term' }; if (!int(m.n, this.o.MINFD, 1e9)) return { w: 'min', n: this.o.MINFD }; if (m.n > A.b) return { w: 'low', b: A.b }; if (A.fx.length >= this.o.FDN) return { w: 'full' }; const r = C['f' + m.m]; this.add(A, -m.n, 'fd', m.m + ' เดือน'); A.fx.push({ id: this.nid(), n: m.n, m: m.m, r, t }); this.save(u, A); this.cnt.fd++; return { ok: 1, b: A.b, r, i: Math.floor(m.n * r / 100 * m.m / 12) }; }
     if (a === 'fdx') { const f = A.fx.find(x => x.id === m.id); if (!f) return { w: 'who' }; A.fx.splice(A.fx.indexOf(f), 1); this.add(A, f.n, 'fdx'); this.save(u, A); return { ok: 1, b: A.b }; }
-    if (a === 'quote') return this.quote(u, A, m.k, m.n, m.m); if (a === 'loan') return this.lend(u, A, m.k, m.n, m.m);
-    if (a === 'pay') { const L = A.ln[m.k]; if (!L) return { w: 'who' }; const all = L.b + L.o; if (!int(m.n, 1, 1e10)) return { w: 'bad' }; const n = Math.min(m.n, all); if (n > A.b) return { w: 'low', b: A.b }; A.b -= n; const o = Math.min(n, L.o); L.o -= o; L.b -= n - o; if (!L.o) L.late = 0; this.line(A, m.k === 'home' ? 'ph' : 'pz', -n); this.cnt.pay++; const z = this.shut(u, A, m.k); this.save(u, A); return { ok: 1, b: A.b, n, left: z ? 0 : L.b + L.o }; } return { w: 'bad' };
+    if (a === 'quote') return this.quote(u, A, m.k, m.n, m.m, m.h); if (a === 'loan') return this.lend(u, A, m.k, m.n, m.m, m.h);
+    if (a === 'pay') { const L = A.ln[m.k]; if (!L) return { w: 'who' }; const all = L.b + L.o; if (!int(m.n, 1, 1e10)) return { w: 'bad' }; const n = Math.min(m.n, all); if (n > A.b) return { w: 'low', b: A.b }; A.b -= n; const o = Math.min(n, L.o); L.o -= o; L.b -= n - o; if (!L.o) this.fine(u, L); this.line(A, m.k === 'home' ? 'ph' : 'pz', -n); this.cnt.pay++; const z = this.shut(u, A, m.k); if (!z && m.k === 'home') this.owe(L); this.save(u, A); return { ok: 1, b: A.b, n, left: z ? 0 : L.b + L.o }; } return { w: 'bad' };
   }
   // โอนได้อีกเท่าไร: ไม่เกินรายได้จากการทำงานและเงินโอนที่ได้รับใน 30 วันจริง และไม่เกินเพดานต่อวัน กันบัญชีใหม่ส่งเงินตั้งต้นมารวมกัน
   room(u, A) { const t = this.now(); A.sn = A.sn.filter(x => Array.isArray(x) && t - x[0] < 30 * DAY).slice(-300); let s = 0, d = 0, g = 0; for (const x of A.sn) { s += x[1]; if (t - x[0] < DAY) d += x[1]; } for (const x of A.L) if (x[1] === 'tin' && t - x[0] < 30 * DAY) g += x[2]; return Math.max(0, Math.floor(Math.min(this.o.TRMAX - d, this.income(u).d30 + g - s))); }
