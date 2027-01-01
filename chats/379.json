@@ -1,8 +1,9 @@
 {
  "r": "379",
- "doing": "พิมพ์ถามคนในเมืองแล้วเขาตอบเป็นเสียง และเติมเสียงพูดให้ครบ 10,000 ประโยค (ไฟล์ใหม่ askSystem.js กับโฟลเดอร์ voice เท่านั้น)",
+ "doing": "เมืองหลวง งาน ช คนในเมือง: capitalPeopleSystem.js เสียงคนใหม่ เข้าคิว ซื้อของ ทำงาน และบอท tools/scout.js --capital ส่งให้รอบ 380 รวม ไม่ขึ้นเว็บเอง",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
   "src/game/audio-engine.js",
   "src/game/modern-world.js",
@@ -45,7 +46,7 @@
   "voice/vd9.c10008b6.bin",
   "voice/vd9.c10008b6.json"
  ],
- "t": 1798791358867,
+ "t": 1798791495542,
  "branch": "round379",
- "sha": "344d67213b8d"
+ "sha": "beebbb246e4c"
 }
