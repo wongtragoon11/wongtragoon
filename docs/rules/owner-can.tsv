@@ -52,3 +52,4 @@ cplace	สิ่งที่ทำได้ในอาคารของเม�
 bank	ธนาคาร อัตราดอกเบี้ย วงเงินกู้ เพดานโอน ไปรษณีย์ การเจ็บป่วย และคิวของเมือง	m/bankSystem.js s/bank.js s/queue.js	3	F6:bk381	-	-
 queue	คิวและช่องบริการของทุกอาคาร	m/queueSystem.js s/city.js	9	-	-	เครื่องยนต์เดินคิว ไม่มีของให้ติดตั้ง ตู้กดคิวติดมากับชุดอาคาร เปิดปิดคิวทั้งเมืองที่แถว bank
 office	โรงพยาบาล สำนักงานเขต ที่ดิน ขนส่ง ไปรษณีย์	m/hospitalSystem.js m/officeSystem.js	9	-	-	บริการติดมากับชุดอาคาร khosp kdist kland kdlt kpost ปุ่มวาง คัดลอก หมุน ลบอยู่ที่แกนเมืองหลวงของรอบ 380 ซึ่งอ่านจากทะเบียน MW.kits เอง
+capkit	ชุดอาคารของเมืองหลวงทุกแบบในทะเบียน (ธนาคาร โรงพยาบาล สำนักงาน บ้านเจ็ดระดับ ร้าน และธุรกิจ) วาง คัดลอก หมุน ย้าย และถอนหลังที่วางเอง	g/maker-kit.js s/maker-kit.js m/capitalSystem.js m/capitalPlan.js m/queueSystem.js m/bankSystem.js m/officeSystem.js m/hospitalSystem.js m/estateSystem.js m/bizSystem.js m/capitalPeopleSystem.js	3	F6:k	-	-
