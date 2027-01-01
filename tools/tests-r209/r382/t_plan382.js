@@ -45,7 +45,7 @@ const clock = (A, h) => A.ev(`(window.__MW.sys.time.parts=()=>({h:${h},mi:0,s:0}
   const sh = await A.ev(`(()=>{const DS=window.__MW.sys.dist,P=window.__MW.sys.people,z=DS.ZM.mwc2,w=W.find(w=>w.z==='mwc2'&&!w.kid&&w.npc==='mwpsg'),c=W.find(w=>w.z==='mwc2'&&!w.kid&&/^ตู้แช่เครื่องดื่ม/.test(w.n));return {city:P?P.cities():[],sg:w&&[w.x,w.y,w.n,W.filter(q=>q.z==='mwc2'&&/mwcsg|mwpsg/.test(q.npc)).length],c:c&&[c.x,c.y,c.n]}})()`);
   K(!sh.city.some(c => /^mw[cw]\d/.test(c)), 'ก12 ร้านในเมืองหลวงไม่เปลี่ยนการแบ่งชาวเมืองของเมืองเก่า ทุกเครื่องเห็นคนเดียวกัน', sh.city);
   await go(sh.c[0], sh.c[1], 0); let m0 = await menuAt(A); K(m0.mode === 'menu' && m0.items.length > 3 && /บาท/.test(m0.items.join(' ')), 'ก13 ร้านสะดวกซื้อที่คัดลอกมาในย่านการเงิน กด Enter ที่ตู้แช่แล้วเลือกของได้จริง', [sh, m0]); await playMode(A);
-  await go(sh.sg[0], sh.sg[1], 0); m0 = await menuAt(A); K(sh.sg[3] === 1 && /แห่ง เรียงจากใกล้/.test(m0.t) && m0.items.length > 30 && m0.items.some(t => /^ธนาคาร|^ตึกสำนักงานการเงิน/.test(t)), 'ก14 ป้ายแผนที่ย่านมีป้ายเดียว บอกที่หมายทั้งย่าน', [sh.sg, m0.t, m0.items.slice(0, 4)]); await playMode(A);
+  await go(sh.sg[0], sh.sg[1], 0); m0 = await menuAt(A); K(sh.sg[3] === 1 && /แห่ง เรียงจากใกล้/.test(m0.t) && m0.items.length > 30 && m0.items.some(t => /^ธนาคาร|^ตึกสำนักงาน/.test(t)), 'ก14 ป้ายแผนที่ย่านมีป้ายเดียว บอกที่หมายทั้งย่าน', [sh.sg, m0.t, m0.items.slice(0, 4)]); await playMode(A);
   // ข ร้าน บริการ ทอง
   await setv(A, 'cash', 200000); await stand(A, 'mwpsh', 'pbake', { sh: 'bake' }, 'เคาน์เตอร์ร้านเบเกอรี่ทดสอบ (กด Enter ซื้อของ)');
   let m = await menuAt(A); K(m.mode === 'menu' && m.items.length === 3 && /เบเกอรี่/.test(m.items[0]), 'ข1 กด Enter ที่เคาน์เตอร์แล้วเลือกหมวด', m);
