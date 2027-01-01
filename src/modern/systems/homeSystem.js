@@ -342,8 +342,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('hm_ob','ของในคอนโดอยู่ครบ ชื่อและตำแหน่งถูก กด Enter ได้',()=>obOk(),()=>{put()},{g:2500});
  R('hm_grid','ผังข้างในคอนโดถูกต้อง ของครบทุกชิ้น',()=>{const W0=WD();return !!W0&&W0.czCheck().length===0&&OB.filter(w=>!w.pet).length===W0.CZ.reduce((a,z)=>a+z.ob.length,0)},null,{s:1});
  R('hm_surf','พื้นทุกพื้นที่ในคอนโดมีชุดเสียงเท้าตามที่ผู้บงการเลือก (รอบ 226)',()=>surfOk(),()=>{try{AUS().fsFix()}catch(e){}},{g:5000});
- R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||(H.in&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
- R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&isRoom())},()=>{try{LF().L.sit=null}catch(e){}});
+ R('hm_loop','เสียงฝักบัว ตู้เย็น และไมโครเวฟดังเฉพาะตอนใช้อยู่ในคอนโด',()=>!H.lx||((H.in||H.ho)&&(!!H.busy||(H.lx==='mwfrdg'&&mode==='menu'))),()=>{loopOff()},{g:3000});
+ /* รอบ 383 (B383-06): เตียงและโซฟาในบ้านของเมืองหลวงใช้การนั่งนอนชุดเดียวกัน ตัวกันเดิมถอดทิ้งทุก 4 วินาทีเพราะคิดว่าอยู่นอกห้องคอนโด */
+ const inHs=()=>{try{const E=MW.sys.estate;return !!(E&&E.inH&&E.inH())}catch(e){return false}};
+ R('hm_sit','นั่งหรือนอนในห้องคอนโดได้เฉพาะตอนอยู่ในห้อง',()=>{const s=sitting();return !s||(H.in&&isRoom())||inHs()},()=>{try{LF().L.sit=null}catch(e){}});
  R('hm_busy','ลำดับเหตุการณ์ในคอนโดไม่ค้าง',()=>!H.busy||Date.now()-H.bt<420000,()=>{stop(0)});
  R('hm_lease','ข้อมูลห้องเช่าในเซฟถูกต้อง (ชนิดห้อง เลขห้อง วันหมดสัญญา)',()=>{const ST=STM();if(!ST||!ST.has())return true;const t=g('hmT');return t===0?g('hmN')===0&&g('hmD')===0:(t===1||t===2)&&unOk(g('hmN'),t)&&g('hmD')>0},
   ()=>{const ST=ST0();if(!ST)return;const t=g('hmT');if(t===0){ST.set('hmN',0);ST.set('hmD',0)}else if(t===1||t===2){if(!unOk(g('hmN'),t))ST.set('hmN',unitNo(t));if(!(g('hmD')>0))ST.set('hmD',today())}});
