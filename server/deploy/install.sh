@@ -116,7 +116,7 @@ if [ "$ok" = 1 ]; then echo "ผ่าน: https://$HOST/status ตอบแล�
 step "7.5 ผู้เฝ้าเครื่อง (รอบ 309)"
 cp /etc/caddy/Caddyfile "$KD/Caddyfile" # เว็บตอบแล้ว ค่าตั้งชุดนี้ใช้ได้
 printf 'kernel.panic=10\nkernel.panic_on_oops=1\n' > /etc/sysctl.d/60-ipo.conf; sysctl -q -p /etc/sysctl.d/60-ipo.conf || true # เครื่องล้มแล้วเปิดใหม่เองใน 10 วินาที
-mkdir -p "$KL"; for i in deploy/keeper.sh deploy/door.sh deploy/patch.sh deploy/hangwhy.js src/heal.js; do install -m 755 "$R/server/$i" "$KL/$(basename "$i").new"; mv -f "$KL/$(basename "$i").new" "$KL/$(basename "$i")"; done # เปลี่ยนชื่อทับ ตัวที่กำลังทำงานอ่านไฟล์เดิมต่อได้
+mkdir -p "$KL"; for i in deploy/keeper.sh deploy/door.sh deploy/patch.sh deploy/hangwhy.js src/copylog.js src/heal.js; do install -m 755 "$R/server/$i" "$KL/$(basename "$i").new"; mv -f "$KL/$(basename "$i").new" "$KL/$(basename "$i")"; done # เปลี่ยนชื่อทับ ตัวที่กำลังทำงานอ่านไฟล์เดิมต่อได้
 { grep -vE '^(KEEP_HOST|PATCH_AT)=' /etc/ipo-keeper.conf 2>/dev/null || true; echo "KEEP_HOST=$HOST"; if [ "${DRILL:-0}" = 1 ]; then echo "PATCH_AT=$(date -d '+12 hours' +%H:%M)"; fi; } > /tmp/ipo-keeper.conf; install -m 644 /tmp/ipo-keeper.conf /etc/ipo-keeper.conf
 bash "$KL/patch.sh" set # อัปเดตความปลอดภัยของเครื่องทุกคืน (รอบ 316) เครื่องซ้อมตั้งเวลาไว้อีก 12 ชั่วโมง จะได้ไม่ชนกับข้อที่วัดเวลา
 for i in ipo-keeper.service ipo-keeper-wake.path ipo-keeper-wake.service; do install -m 644 "$R/server/deploy/$i" "/etc/systemd/system/$i"; done

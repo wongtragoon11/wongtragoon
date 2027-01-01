@@ -43,7 +43,7 @@ crowd	บอททดสอบภาระ	s/crowd.js	1	ยังไม่มี
 e_core	แกนเกม การเข้าเกม และตัวซ่อม	g/game-core.js g/game-data.js g/boot-slice.js g/system-keeper.js g/thai-server.js g/entry-watch.js g/sound-late.js g/modern-world.js c/engine.js c/stateManager.js m/databaseSystem.js	9	-	-	เป็นเครื่องยนต์ที่ทุกระบบใช้ ตัวข้อมูลในตารางของเกมนับอยู่ในแถวของมันแล้ว
 e_fight	สูตรพลังและการต่อสู้	g/combat-system.js g/fight-sound.js g/server-dice.js s/power.js	9	-	-	เป็นสูตรกลางตามกฎเหล็กข้อ 36 เปิดหรือพักผู้ตัดสินได้ที่แถว judge
 e_book	สมุดเงิน ของ และขั้นพลัง	g/money-ledger.js g/item-ledger.js g/realm-ledger.js s/money.js s/money-ck.js s/money-sum.js s/items.js s/realm.js s/jade-book.js s/power-book.js s/proof.js s/truth.js s/side.js s/side-box.js s/guards.js	9	-	-	เป็นสมุดหลักฐานกันโกง แก้ด้วยมือไม่ได้โดยตั้งใจ ถอนคืนทำที่แถว judge
-e_srv	ฐานข้อมูลและการเชื่อมต่อ	s/server.js s/core.js s/store.js s/store-ck.js s/rules.js s/auth.js s/carry.js s/heal.js s/migrate.js s/merge-trial.js s/drop-notices.js	9	-	-	เป็นเครื่องยนต์ของเซิร์ฟเวอร์ ปุ่มดูและซ่อมอยู่ที่แถว panel
+e_srv	ฐานข้อมูลและการเชื่อมต่อ	s/server.js s/core.js s/store.js s/store-ck.js s/copy.js s/copy-box.js s/copylog.js s/copy-out.js s/rebuild.js s/rules.js s/auth.js s/carry.js s/heal.js s/migrate.js s/merge-trial.js s/drop-notices.js	9	-	-	เป็นเครื่องยนต์ของเซิร์ฟเวอร์ ปุ่มดูและซ่อมอยู่ที่แถว panel
 e_life	ร่างกาย ท่าทาง และการใช้ชีวิต	m/characterSystem.js m/lifeSystem.js m/bodySystem.js m/interactionSystem.js	9	-	-	เป็นการกระทำของตัวละคร ของกินของใช้นับอยู่ที่แถว item
 e_friend	ระบบเพื่อน	g/friend-system.js s/friends.js	9	-	-	เป็นเรื่องระหว่างผู้เล่นด้วยกัน ไม่มีของให้วางหรือติดตั้ง
 people	ชาวเมืองที่มีเสียงของตัวเอง ขับรถมาร้าน ซื้อของ และคุยกัน	m/peopleSystem.js m/peopleAskSystem.js m/capitalPeopleSystem.js	9	-	-	เครื่องยนต์เดินคนและทยอยโหลดเสียง ไม่มีของให้ติดตั้ง คนที่ผู้บงการสร้างเองทำที่เครื่องมือสร้างของชนิดคน ส่วนเสียงประจำตัวต้องผ่านโรงงานเสียงที่ฟังทุกประโยคก่อน
@@ -58,3 +58,4 @@ bank	ธนาคาร อัตราดอกเบี้ย วงเงิ�
 queue	คิวและช่องบริการของทุกอาคาร	m/queueSystem.js s/city.js	9	-	-	เครื่องยนต์เดินคิว ไม่มีของให้ติดตั้ง ตู้กดคิวติดมากับชุดอาคาร เปิดปิดคิวทั้งเมืองที่แถว bank
 office	โรงพยาบาล สำนักงานเขต ที่ดิน ขนส่ง ไปรษณีย์	m/hospitalSystem.js m/officeSystem.js	9	-	-	บริการติดมากับชุดอาคาร khosp kdist kland kdlt kpost ปุ่มวาง คัดลอก หมุน ลบอยู่ที่แกนเมืองหลวงของรอบ 380 ซึ่งอ่านจากทะเบียน MW.kits เอง
 pool	สระว่ายน้ำและน้ำที่ลงเล่นได้	m/poolSystem.js	9	-	-	ใช้กับชุดอาคารที่มีช่องน้ำ วาง คัดลอก หมุน และลบสระ คลอง บึง ได้ที่ F6 ชนิด k แถว capital วางแล้วลงน้ำได้ทันทีไม่ต้องตั้งอะไร
+lines	รถไฟฟ้า รถไฟราง และรถไฟความเร็วสูงที่ต่อทุกแผนที่	m/lineSystem.js	3	F6:k	-	-
