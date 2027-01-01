@@ -87,6 +87,7 @@
   "tools/tests-r209/r209/t_life.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r319/t_vox319.js",
   "tools/tests-r209/r350/t_maker350.js",
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r356/t_road356.js",
@@ -121,10 +122,9 @@
   "tools/voice/setup.sh",
   "voice/ba2.06d433f7.bin",
   "voice/ba2.06d433f7.json",
-  "voice/bar_m.d2eb3aa4.bin",
-  "voice/bar_m.d2eb3aa4.json"
+  "voice/bar_m.d2eb3aa4.bin"
  ],
- "t": 1798808102178,
- "branch": "fix378",
- "sha": "334fca55478c"
+ "t": 1798811912483,
+ "branch": "HEAD",
+ "sha": "aec6389f819a"
 }
