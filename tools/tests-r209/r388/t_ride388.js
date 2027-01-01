@@ -36,7 +36,7 @@ const side = A => A.ev(`(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V&&V.loc(S.x
   // ---------- ข รถเมล์ที่ศาลาของย่านการเงิน ----------
   await go(A, 'mwc2', 120, 279); await go(B, 'mwc2', 132, 281); await sleep(2500); const w1 = await at(A, 'mwc2', 'mwpbs', 0); await B.ev(`(posAllow(),S.x=${w1.x}+5,S.y=${w1.y}+3,posNote(),1)`); await mustSee(A, B, 20000); await sleep(600); await track(A); let c0 = await g(A, 'cash');
   const y1 = await say(A, async () => { await A.press('enter', 900); }); const p0 = await A.ev('[S.x,S.y]');
-  T('ข1 กด Enter ที่ศาลา บอกว่ารถอยู่ไหน ไปทางไหน ราคาเริ่ม 8 บาท ยังไม่เสียเงินและยังยืนที่เดิม', y1.some(t => /(กำลังมา|ยังไม่มีรถเมล์มา).*ไปทาง.*เริ่ม 8 บาท/.test(t)) && await g(A, 'cash') === c0 && Math.hypot(p0[0] - w1.x, p0[1] - w1.y) < 3, [y1, p0, w1]);
+  T('ข1 กด Enter ที่ศาลา บอกว่ารถอยู่ไหน ไปทางไหน ราคาเริ่ม 8 บาท ยังไม่เสียเงินและยังยืนที่เดิม', y1.some(t => /(กำลังมา|ยังไม่มีรถเมล์มา).* ไป(เหนือ|ใต้|ตะวันออก|ตะวันตก) เริ่ม 8 บาท/.test(t)) && await g(A, 'cash') === c0 && Math.hypot(p0[0] - w1.x, p0[1] - w1.y) < 3, [y1, p0, w1]);
   const first = await wait(A, `(()=>{const h=${RD}.HL,u=h.u;return u?{d:Math.round(h.st.ln===u.ln?h.st.s-u.s:999),t:u.t,v:u.v,ln:u.ln}:null})()`, 60000);
   const y2 = await say(A, async () => { await wait(A, `${RD}.HL.arr`, 200000); }, 900), ar = await A.ev(`(()=>{const h=${RD}.HL,u=h.u;return {arr:h.arr,d:u?Math.abs(u.s-h.st.s):99,v:u?u.v:9,dr:u?u.bdo:0,inV:u?${TT}.LS().V.includes(u):false,x:S.x,y:S.y}})()`);
   T('ข2 รถเมล์คันจริงวิ่งมาจากไกล จอดสนิทที่ศาลา เปิดประตู แล้วเกมบอก', first && first.d >= 40 && ar.arr === 1 && ar.d < 4 && ar.v < .3 && ar.dr === 1 && ar.inV && y2.some(t => /จอดที่ป้ายแล้ว ไปทาง/.test(t)), [first, ar, y2]);

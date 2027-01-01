@@ -46,7 +46,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const wait=(k,w,p,de)=>{const b=busy();if(b){tell(b,1);return false}const st=stopOf(w);if(!st||!st.d){tell(k==='bus'?'ป้ายนี้ยังไม่มีรถเมล์':'ที่นี่ยังไม่มีแท็กซี่',1);return false}if(p>0&&poor(p))return false;dropH('');
    Object.assign(HL,H0(),{on:1,k,w,st,p,de,t0:Date.now()});rqSync();HL.u=fetch9(k,st,hid(),k==='bus'?HL.t0:0);if(k==='bus'&&dockAt(HL.u,st))HL.arr=1;if(st.e>14){HL.lf=1;goDoor()}mp(k==='bus'?'rdb':'rdt');return true};
  const bus=w=>{try{if(!w||RI.on)return true;if(HL.on&&HL.k==='bus'&&HL.w===w){if(HL.arr)getIn();else tell(stTxt(),1);return true}if(!wait('bus',w,BF))return true;if(HL.arr){getIn();return true}
-   tell((HL.lf?'เดินไปริมถนน รถ':stTxt()+' ')+'ไปทาง'+DN[HL.st.L.carr]+' เริ่ม '+BF+' บาท',1);return true}catch(e){bad('รอรถเมล์',e);return true}};
+   tell((HL.lf?'เดินไปริมถนน รถ':stTxt()+' ')+'ไป'+DN[HL.st.L.carr]+' เริ่ม '+BF+' บาท',1);return true}catch(e){bad('รอรถเมล์',e);return true}};
  const taxi=(w,de,p)=>{try{if(!w||RI.on)return true;{const s=stopOf(w);if(s&&s.z!==de.z&&!nextDir(s.z,s.L.carr,de)){tell('แท็กซี่จากที่นี่ไปไม่ถึง'+de.n,1);return true}}if(!wait('taxi',w,p,de))return true;tell('เรียกแท็กซี่ไป'+de.n+' แล้ว '+p+' บาท '+(HL.lf?'เดินไปริมถนน':'รอที่จุดจอด'),1);return true}catch(e){bad('เรียกแท็กซี่',e);return true}};
  const waiting=w=>HL.on&&HL.w===w;
  const getIn=()=>{const d=HL.st.d;HL.go=Date.now();if(dst(d[0],d[1])>1)goDoor();else doIn()};
@@ -105,7 +105,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    C.sort((a,b)=>a.w-b.w);const T=TF(),L=T.rg().lane[u.ln];if(!L)return null;const K=T.kerbL(L),s=u.s+(K===L?0:T.ofL(L,K)),m=Math.max(14,u.v*u.v/3.2+8);let b=null;for(const c of C.slice(0,10)){if(b&&c.w>b.w+60)break;const r=T.planTo(K.id,s,T.atStop(c.ln,c.s),m,u.ln);if(r&&r.c<3600&&kerbPt(q,q.G.lane[c.ln],c.s-2.5)&&(!b||c.w*4+r.c<b.v))b=Object.assign(c,{v:c.w*4+r.c})}return b};
  const inTaxi=()=>{const u=HL.u,de=HL.de,p=HL.p;if(!HL.arr||!u)return tell(stTxt(),1);if(poor(p))return;const now=Date.now(),T=TF();Object.assign(HL,H0());T.czDo(u.id,'open');const C=CS(),D=C&&C.CT&&C.CT[u.cz.m]&&C.CT[u.cz.m].dr;if(D)mp(D[2]);
    enter9('taxi',u);Object.assign(RI,{de,p,ph:'in',pT:now+900,dr:D});R.taxi++;fx('mwcloth',.5)};
- const nvT=(z,h)=>{const d=RI.de,u=RI.u;if(!RI.on||!d||!u)return null;if(z===d.z){if(!RI.dp||RI.dp.z!==z||RI.dp.h!==h+u.ln){const g=dropOf(u,d);RI.dp=g?Object.assign(g,{z,h:h+u.ln}):null}if(RI.dp)return RI.dp}const e=nextDir(z,h,d);return e?{d:e}:null};
+ const nvT=(z,h,u)=>{const d=RI.de;if(!RI.on||!d||!u)return null;/* u คันที่ถาม ตอนข้ามผืนเป็นคันเดิมบนกราฟใหม่ RI.u ยังไม่ทันเปลี่ยน */if(z===d.z){if(!RI.dp||RI.dp.z!==z||RI.dp.h!==h+u.ln){const g=dropOf(u,d);RI.dp=g?Object.assign(g,{z,h:h+u.ln}):null}if(RI.dp)return RI.dp}const e=nextDir(z,h,d);return e?{d:e}:null};
  const left9=()=>{const d=RI.de;return Math.round(Math.hypot(d.x-S.x,d.y-S.y))},fareT=()=>{const q=CPL(),f=q&&q.fare?q.fare('taxi',Math.hypot(S.x-RI.x0,S.y-RI.y0)):RI.p;return Math.min(RI.p,f)};
  const taxiT=(u,now)=>{const c=u.cz,T=TF();if(!c)return alight('ลงจากแท็กซี่แล้ว');follow(u,now);c.kT=simT();
    if(RI.ph==='in'){if(now<RI.pT)return;T.czDo(u.id,'close');if(RI.dr)mp(RI.dr[3]);RI.ph='set';RI.pT=now+900;tell('ขึ้นแท็กซี่แล้ว ไป'+RI.de.n,1);return}
