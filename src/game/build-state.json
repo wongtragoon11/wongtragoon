@@ -1,10 +1,10 @@
 {
  "_note": "สถานะการประกอบร่างครั้งล่าสุด สร้างโดย build.js ห้ามแก้ด้วยมือ ใช้กันการแก้ index.html ตรงๆ แล้วถูกเขียนทับ",
- "ipoBuild": "1798797260080",
+ "ipoBuild": "1798797274564",
  "game": {
-  "sha256": "05ff8bac7dd40f8d098ac5cef67adbd4b6e2a5b20fcab4a0ff8f68242fe4977b",
-  "bytes": 10945586,
-  "chars": 6588066,
+  "sha256": "175a13a8337c2d0047720d8864cb5dff7bb71ff3f7d56e71dbcdebe7860c45db",
+  "bytes": 10946114,
+  "chars": 6587998,
   "parts": 345
  },
  "loader": {

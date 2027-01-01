@@ -8,7 +8,7 @@
 // อัตราตั้งต้นอ้างอิงประกาศจริง: ออมทรัพย์ 0.125 ถึง 2 ฝากประจำ 3 เดือน 0.6 ถึง 1.2 หกเดือน 0.8 ถึง 1.45 สิบสองเดือน 0.9 ถึง 1.8 (ธปท. พ.ย. 2568)  MRR 6.575 (มี.ค. 2569)  ภาระหนี้ไม่เกิน 40% ของรายได้  กู้ได้ 90% ของราคาบ้าน
 const crypto = require('crypto'), { UID } = require('./city'); let NM = {}; try { NM = require('../rules/estate-rules').NM || {}; } catch (e) { }
 const H = 3600000, MO = 30 * H, YEAR = 365 * H, HALF = YEAR / 2, DAY = 24 * H, MAXB = 1e12, fin = Number.isFinite, int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, OBJ = v => !!v && typeof v === 'object' && !Array.isArray(v);
-const CFG = { sav: [.25, 0, 5], f3: [.7, 0, 8], f6: [.9, 0, 8], f12: [1.1, 0, 8], home: [4, 0, 20], biz: [6.58, 0, 30], ltv: [90, 10, 100], dsr: [40, 10, 80], max: [500000, 0, 1e8], lim: [1, 0, 1], open: [1, 0, 1], tr: [1, 0, 1], fd: [1, 0, 1], lh: [1, 0, 1], lz: [1, 0, 1], post: [1, 0, 1], ill: [1, 0, 1] }; // ill เปิดให้ป่วยได้ (hospitalSystem.js)
+const CFG = { sav: [.25, 0, 5], f3: [.7, 0, 8], f6: [.9, 0, 8], f12: [1.1, 0, 8], home: [4, 0, 20], biz: [6.58, 0, 30], ltv: [90, 10, 100], dsr: [40, 10, 80], max: [500000, 0, 1e8], lim: [1, 0, 1], open: [1, 0, 1], tr: [1, 0, 1], fd: [1, 0, 1], lh: [1, 0, 1], lz: [1, 0, 1], post: [1, 0, 1], ill: [1, 0, 1], q: [1, 0, 1], bk: [1, 0, 1] }; // q ปิดคิวทั้งเมือง bk ปิดรับเงินเข้าและกู้ใหม่ทั้งธนาคาร ถอนและจ่ายหนี้ได้เสมอ // ill เปิดให้ป่วยได้ (hospitalSystem.js)
 // ค่าธรรมเนียมที่จ่ายด้วยเงินสดหน้าช่อง (บาท)
 const FEE = { car: 100, moto: 50, car5: 500, moto5: 250, let: 5, ems: 35, mo: 10 }; // ใบขับขี่ชั่วคราว 2 ปีและ 5 ปี กับจดหมายและ EMS ตามอัตราจริงปี 2569  mo ค่าธรรมเนียมธนาณัติต่อ 5,000 บาท ประมาณเอง
 const LIC = { car: ['car', 2], moto: ['moto', 2], car5: ['car', 5], moto5: ['moto', 5] }; // ชนิดใบ กับอายุกี่ปี
@@ -97,6 +97,7 @@ class Bank {
   me(u, A) { const t = this.now(), has = this.has(A), C = this.C; return { ok: 1, no: has ? A.no : '', b: has ? A.b : 0, ia: has ? Math.floor(A.ia) : 0, fx: A.fx.map(f => [f.id, f.n, f.m, f.r, f.t + f.m * MO]), ln: Object.keys(A.ln).map(k => { const L = A.ln[k]; return [k, L.n, L.b, L.p, L.d, L.o, L.late, L.m, L.r]; }), frz: A.frz ? 1 : 0, rg: A.rg, lc: A.lc, C, own: this.city.isOwner(u) ? 1 : 0, t, ml: this.mails(u).filter(x => x[1].v <= t).length, h: this.HX ? 1 : 0 }; }
   op(c, m, u) {
     const a = m.a, C = this.C, t = this.now(); if (this.srv.store.leaf(['ban', u]) !== null) return { w: 'ban' }; const A = this.acc(u) || this.blank(), has = this.has(A); let ch = this.ripe(A); ch = this.due(u, A, true) || ch; if (ch && (has || A.rg)) this.save(u, A);
+    if (!C.bk && (a === 'dep' || a === 'fd' || a === 'send' || a === 'quote' || a === 'loan')) return { w: 'shut' };
     if (a === 'me') return this.me(u, A); if (a === 'book') return has ? { ok: 1, b: A.b, L: A.L.slice(-30).reverse() } : { w: 'acc' };
     if (a === 'dep') { if (!int(m.n, 1, 1e9)) return { w: 'bad' }; if (!has && !C.open) return { w: 'shut' }; if (!has && m.n < this.o.MINOPEN) return { w: 'min', n: this.o.MINOPEN }; if (!this.cap) return { w: 'off' }; if (A.b + m.n > MAXB) return { w: 'bad' }; const r = this.cap.bill(u, 'bank', m.n, { t: 'dep' }); return r.ok ? { ok: 1, id: r.id, n: m.n } : r; }
     if (a === 'reg') { if (A.rg) return { ok: 1, rg: A.rg, was: 1 }; A.rg = t; this.save(u, A); return { ok: 1, rg: t }; }
