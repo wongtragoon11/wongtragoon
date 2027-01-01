@@ -1,6 +1,6 @@
 {
  "r": "379",
- "doing": "เมืองหลวง งาน ช คนในเมือง: capitalPeopleSystem.js เสียงคนใหม่ เข้าคิว ซื้อของ ทำงาน และบอท tools/scout.js --capital ส่งให้รอบ 380 รวม ไม่ขึ้นเว็บเอง",
+ "doing": "ส่งงาน ช ให้ 380 แล้ว รอผลตรวจเต็ม เสียง 131 คนรอขึ้นรอบถัดไป",
  "state": "on",
  "files": [
   ".github/workflows/voice.yml",
@@ -120,11 +120,11 @@
   "tools/voice/setup.sh",
   "voice/ba2.06d433f7.bin",
   "voice/ba2.06d433f7.json",
-  "voice/bar_m.d2eb3aa4.bin",
-  "voice/bar_m.d2eb3aa4.json",
-  "voice/c02.302844ac.bin"
+  "voice/ba4.f6e4a141.bin",
+  "voice/ba4.f6e4a141.json",
+  "voice/bar_m.d2eb3aa4.bin"
  ],
- "t": 1798806150939,
+ "t": 1798808007966,
  "branch": "round379",
- "sha": "43251eb45446"
+ "sha": "d22bd9ec9c90"
 }
