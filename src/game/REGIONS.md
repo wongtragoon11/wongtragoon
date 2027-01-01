@@ -340,11 +340,12 @@
 | 003210 | maker-yield.js | 6 | 8K | รอบ 373 ที่นั่งสมาธิและจุดเก็บสมุนไพรที่สร้างเพิ่ม / window.__MY373 |
 | 003220 | maker-road.js | 6 | 17K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
 | 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 328 | ดึงไฟล์ src/modern/systems/capitalPlan.js |
+| 003235 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
 | 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 19K | ดึงไฟล์ src/modern/systems/queueSystem.js |
 | 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
 | 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
 | 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
-| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 332 | ดึงไฟล์ src/modern/systems/estateSystem.js |
+| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 

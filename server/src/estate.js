@@ -16,7 +16,7 @@ class Estate {
     this.v = +this.srv.store.leaf(['est', 'v']) || 0; this.c = J(this.srv.store.leaf(['est', 'c'])) || {}; this.R = J(this.srv.store.leaf(['est', 'r'])) || {}; this.T = {}; try { this.T = JSON.parse(fs.readFileSync(this.o.units, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') this.o.log('อ่านทะเบียนบ้านไม่ได้', String(e.message)); }
   }
   tier(h) { if (typeof h !== 'string' || !KID.test(h)) return 0; if (Object.prototype.hasOwnProperty.call(this.T, h)) return this.T[h]; if (Object.prototype.hasOwnProperty.call(this.R, h)) return this.R[h]; const M = this.srv.S.maker, d = M && M.D && M.D.get(h); return d && d.on ? E.kit(d.kit || d.e || d.kt) : 0; }
-  own(u) { return !!this.o.owner && u === this.o.owner; }
+  own(u) { const C = this.srv.S.city; return C && C.isOwner ? C.isOwner(u) : !!this.o.owner && u === this.o.owner; }
   get cfg() { const c = this.c; return { on: c.on === 0 ? 0 : 1, it: int(c.it, 0, 100) ? c.it : E.IT, mx: int(c.mx, 1, 50) ? c.mx : E.MX }; }
   price(t) { const p = this.c.pr && this.c.pr[t]; return int(p, 1000, 1e9) ? p : E.PR[t] || 0; }
   book(pr) { return Math.max(100, rd(pr * E.BOOK / 100) * 100); }

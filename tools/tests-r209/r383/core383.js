@@ -1,0 +1,10 @@
+'use strict';
+// แกนจำลองของชุดทดสอบรอบ 383 (ทดสอบเท่านั้น): ใช้เมื่อคลังยังไม่มีแกนเมืองจริง (capitalSystem.js) หรือทางส่งคำสั่ง (queueSystem.js) วางชุดอาคารจาก MW.KITQ ลงแผนที่ที่สร้างเองตามข้อตกลงใน docs/rules/capital-r380.md
+// มีแกนจริงเมื่อไร ไฟล์นี้ไม่ทำอะไร ชุดทดสอบใช้ของจริงทันที
+module.exports = A => A.ev(`(()=>{const MW=window.__MW,o=[];
+ if(!MW.srv){const m=()=>{const T=window.__TH267;return T&&T.on&&T.m},H={};MW.srv=async(s,q)=>{const n=m();if(!n||!n.thaiMw)return {w:'off'};try{const r=await n.thaiMw(Object.assign({},q,{s}));return r&&typeof r==='object'?r:{w:'err'}}catch(e){return {w:/invalid_op/.test(String(e&&e.code))?'old':'off'}}};MW.srvOn=(s,f)=>{H[s]=f;const n=m();if(n)n.thaiMwOn(x=>{if(H[x.s])H[x.s](x)})};setInterval(()=>{const n=m();if(n&&n!==MW.__n9){MW.__n9=n;n.thaiMwOn(x=>{if(H[x.s])H[x.s](x)})}},300);o.push('srv')}
+ if(!MW.sys.capital){const K=new Map(MW.KITQ||[]),HL=[],CE=new Map(),D=MW.sys.dist,W1=MW.sys.world,ky=(x,y)=>y*100000+x;MW.kits=K;
+  const at=(x,y)=>CE.get(ky(x,y))||null,lay=(z,kid,k,x0,y0,n)=>{const g=K.get(k),Z9=D.zmOf(z),AX={};g.M.forEach((r,j)=>[...r].forEach((c,i)=>{const l=g.L[c],x=x0+i,y=y0+j,q=(y-Z9.Y0)*Z9.NW+x-Z9.X0,w=W1.WK[l[0]];if(!AX[c]){AX[c]=Z9.AR.length;Z9.AR.push({k:kid+'_'+c,i:AX[c],n:w?l[1].replace('{n}',n):'',sf:w?l[2]:'',bk:w?'':l[2],bt:w?'':l[1].replace('{n}',n),lane:0,paid:0,ind:l[3]&&l[3].ind?1:0})}Z9.G[q]=l[0];Z9.A[q]=AX[c];CE.set(ky(x,y),{kid,k,ch:c,o:l[3]||{}})}));g.P.forEach(p=>W.push(Object.assign({z,n:p[2].replace('{n}',n)+' (กด Enter)',x:x0+p[0],y:y0+p[1],mw:1,npc:p[3],fk:1,obj:1,kid,kit:k},p[4])));HL.push({kid,k,z,x:x0,y:y0,r:2,n});Z9.sum=D.sumNow(Z9);return true};
+  const b0=MW.blk,s0=MW.surf;MW.blk=(x,y)=>{const q=at(x,y);if(q&&q.o.lock&&!(MW.kitKey&&MW.kitKey(q.kid)))return 'ประตูล็อก';return b0(x,y)};MW.surf=(x,y)=>{const s=s0(x,y),q=at(x,y);return q&&q.o.dc&&MW.kitSf?MW.kitSf(q.kid,s):s};
+  MW.sys.capital={at,lay,ids:[],houses:z=>HL.filter(h=>h.z===z),HL,fake:1};o.push('capital')}
+ return o})()`);
