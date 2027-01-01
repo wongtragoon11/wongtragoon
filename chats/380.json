@@ -12,6 +12,7 @@
   "server/test/t_makersrv350.js",
   "src/game/maker-kit.js",
   "src/game/modern-world.js",
+  "src/game/update-why.txt",
   "src/modern/core/engine.js",
   "src/modern/systems/bankSystem.js",
   "src/modern/systems/bizSystem.js",
@@ -30,10 +31,9 @@
   "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r380/t_cap380.js",
-  "tools/tests-r209/r380/t_kit380.js",
-  "src/game/update-why.txt"
+  "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798803097413,
+ "t": 1798803786562,
  "branch": "round380",
- "sha": "93bb04e97d14"
+ "sha": "4922cfb352cb"
 }
