@@ -20,7 +20,9 @@
    for(const id of M.on.keys()){if(id[2]!=='g')continue;const d=M.D.get(id);if(!d||!M.putG)continue;const road=M.road(d),n=W.filter(w=>w.mk===id).length;if(n===(road?0:2))continue;w9=road?'เมืองที่ขับรถไปถึงยังมีจุดกดเข้า '+id:'ทางเชื่อม '+id+' ไม่มีทางเข้า';if(!fix)continue;cut(W,w=>w.mk===id);if(!road)M.putG(d)}
    return w9};B.doors=doors;
   M.road=d=>{if(!D9()||!d.b||d.z===d.b.z)return false;const r=reach(draft(d));return r.has(d.z)&&r.has(d.b.z)};
-  const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);MKZ[d.id]=a;D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED&&AU.ZBED[a])AU.ZBED[d.id]=AU.ZBED[a];if(AU&&AU.SCN)AU.SCN[d.id]=[]};
+  const look=d=>{const AU=window.__AUDIO,a=d.a&&zOf(d.a)?d.a:'mw3',z=zOf(d.id);MKZ[d.id]=a;D9().mzLook(d.id,d.n,d.sf||SFM);if(z)z.n=d.n+' โลกปัจจุบัน';if(AU&&AU.ZBED)delete AU.ZBED[d.id];beds(1);if(AU&&AU.SCN)AU.SCN[d.id]=[]};
+  /* รอบ 378 (งาน 33 B378-09): ลูปบรรยากาศของแผนที่ที่สร้าง ใช้ของย่านต้นแบบ วางแผนที่ก่อนย่านต้นแบบลงลูปได้ (เครื่องผู้เล่น 13 เครื่องแจ้ง) จึงลองใหม่ทุกครึ่งวินาทีจนได้ ตัวซ่อมเรียกตัวเดียวกัน คืนแผนที่ที่ยังไม่มีลูป */
+  let bT=0;const beds=fix=>{const AU=window.__AUDIO,D=D9(),ids=D?[...D.ZD.keys()]:[];let miss='';for(const id of ids){if(AU&&AU.ZBED&&AU.ZBED[id])continue;const a=MKZ[id]||'mw3',s=AU&&AU.ZBED&&(AU.ZBED[a]||AU.ZBED.mw3||AU.ZBED.mw1);if(fix&&s){AU.ZBED[id]=s.slice();B.bedN=(B.bedN|0)+1;continue}miss=miss||id}if(fix&&miss&&!bT)bT=setTimeout(()=>{bT=0;try{beds(1)}catch(e){er('ลูปบรรยากาศ',e)}},500);return miss};B.beds=beds;
   const putM=d=>{D9().mzAdd({id:d.id,n:d.n,x0:d.r[0],y0:d.r[1],w:d.w,sf:d.sf||SFM});if(!zOf(d.id)){Z.push({id:d.id,n:d.n+' โลกปัจจุบัน',r:d.r.slice(),b:0,safe:1,min:0,mw:1,mk:1});ZIX.ok=0}look(d);pts(d)};
   /* ---------- ถนน: ลงใหม่ทั้งเขตทุกครั้งที่ถนนเส้นใดเปลี่ยน ---------- */
   const paint=z=>D9().rdSet(z,[...L9.values()].filter(d=>d.z===z).map(d=>({id:d.id,n:d.n+draft(d),L:d.L,P:d.P})));
@@ -76,7 +78,7 @@
  HOOK.mkRd=(x,y)=>{const D=D9();return !!D&&D.RDZ.size>0&&D.rdAt(x,y)};
  /* ---------- ตัวกันและตัวซ่อม (ของที่หาย ตัวกลางตรวจและวางคืนให้ผ่าน bad กับ cnt ข้างบน) ---------- */
  const left=()=>{const D=D9();if(!D)return '';for(const id of D.ZD.keys())if(!M.on.has(id))return 'แผนที่ '+id+' ค้างอยู่';for(const id of B.L9.keys())if(!M.on.has(id))return 'ถนน '+id+' ค้างอยู่ในผัง';for(const id of D.LK.keys())if(!M.on.has(id))return 'จุดต่อ '+id+' ค้างอยู่';for(const [z,q] of D.RDZ)for(const r of q.L)if(!B.L9.has(r.id))return 'ผิวถนน '+r.id+' ค้างอยู่ใน '+z;return ''};B.left=left;
- CHK.push(()=>{const o=[],b=left(),d6=B.doors?B.doors():'';if(b)o.push(N+': '+b);if(d6)o.push(N+': '+d6);if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
+ CHK.push(()=>{const o=[],b=left(),d6=B.doors?B.doors():'';if(b)o.push(N+': '+b);if(d6)o.push(N+': '+d6);if(B.beds&&B.beds(1)&&window.__AUDIO&&window.__AUDIO.ZBED)o.push(N+': แผนที่ไม่มีลูปบรรยากาศ '+B.beds());if(B.err>3)o.push(N+': ผิดพลาด '+B.err+' ครั้ง ล่าสุด '+B.es);return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const d6=B.doors?B.doors(1):'';if(d6)fx.push(['mr366',N+' '+d6]);const b=left();if(!b)return;const D=D9(),g=new Set([...D.ZD.keys(),...B.L9.keys(),...D.LK.keys()].filter(id=>!M.on.has(id)));B.off(g);D.RDZ.forEach((q,z)=>{if(q.L.some(r=>!B.L9.has(r.id)))B.paint(z)});B.fx++;fx.push(['mr356',N+' ถอนของค้าง '+b])});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const D=D9();if(!D)return;[0,2,4,6].forEach(a=>[0,2,4,6].forEach(b=>{const s=D.LK.size;D.LK.set('_t',{id:'_t',E:[{x:1000,y:1000,h:a,w:3,n:'ก'},{x:3000,y:3000,h:b,w:3,n:'ข'}]});const V=a===0||a===4,left=a===0||a===2?-2:1,q=D.lkAt(1000+(V?left:0),1000+(V?0:left),a,5,0,1),hi=(b+4)%8,v=q&&(hi===0||hi===4?q.x-3000:q.y-3000);D.LK.delete('_t');if(!q||q.h!==hi||(hi===0||hi===2?v>=0:v<0)||D.LK.size!==s)is.push(N+': ข้ามจุดต่อแล้วไม่ชิดซ้าย '+a+' ไป '+b)}))}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+e.message)}});
 }

@@ -153,6 +153,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('s_basket','ของในตะกร้ามีได้เฉพาะตอนอยู่ในร้าน จำนวนไม่เกินที่ตะกร้าใส่ได้ ทุกชิ้นเป็นสินค้าของร้าน',()=>(!Object.keys(B.it).length||inStore())&&good(B.it)&&STEPS.includes(Q9.n),()=>{if(!STEPS.includes(Q9.n))Q9.n=1;stash();if(inStore())unstash()},{g:1500});
  R('s_hold','ตะกร้าที่ร้านเก็บไว้ให้ถูกต้องและไม่เกินเวลา',()=>HB.it===null||(good(HB.it)&&!!HB.at&&Date.now()-HB.t<HOLDMS+8000&&HB.t<=Date.now()+1000),()=>{HB.it=null;HB.t=0},{g:4000});
  R('s_news340','ข่าวและคู่มือรอบ 340 ครบ',()=>!MW.started||Date.now()-MW.started<8000||(newsOk340()&&!!window.__GOPEN&&window.__GOPEN.r340===gOpen340),()=>{nPut340();gPut340()},{g:4000});
- R('s_door','สถานะอยู่ในร้านตรงกับตำแหน่งจริง',()=>!!SS.in===inStore(),()=>{SS.in=inStore()?1:0},{g:2000});
+ /* รอบ 378 (งาน 35 B378-08): ก้าวเข้าออกประตูพอดีจังหวะตรวจไม่ใช่ความผิด ให้ลูปเกมเดินครบสองรอบก่อนฟ้อง และตัวซ่อมเปิดประตูจริง (มีเสียงประตูและข้อความเข้าร้าน) เดิมตั้งค่าเฉยๆ เสียงประตูกับข้อความจึงหาย */
+ R('s_door','สถานะอยู่ในร้านตรงกับตำแหน่งจริง',()=>{if(!!SS.in===inStore()){SS.dk=0;return true}if(!SS.dk)SS.dk=MW.ticks+1;return MW.ticks+1-SS.dk<2},()=>{SS.dk=0;doorTick(Date.now())},{g:2000});
  R('s_err','ระบบร้านสะดวกซื้อไม่ผิดพลาด',()=>SS.err===0,null);
 })()}catch(e){console.error('R209 shop',e);try{bugLog('รอบ 209','ร้านสะดวกซื้อโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('shop','ตั้งไฟล์',e)}catch(x){}}
