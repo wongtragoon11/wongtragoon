@@ -1,32 +1,5 @@
-diff --git a/src/modern/systems/capitalSystem.js b/src/modern/systems/capitalSystem.js
-index baca061..4d799c5 100644
---- a/src/modern/systems/capitalSystem.js
-+++ b/src/modern/systems/capitalSystem.js
-@@ -55,10 +55,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน
-    if(!J.W)DS.R(z,0,CC-F,1,CC+F-1,T.BARR,'barr');if(!J.E)DS.R(z,599,CC-F,600,CC+F-1,T.BARR,'barr');if(!J.N)DS.R(z,c-F,0,c+F-1,1,T.BARR,'barr');if(!J.S)DS.R(z,c-F,599,c+F-1,600,T.BARR,'barr');
-    DS.pt(z,'ป้ายแผนที่'+sn+' (กด Enter ฟัง)',c+F-3,CC-F+2,'mwcsg')}};
-  /* ปลุกผืน: ลงผังฐาน แล้วให้แชตผังเมืองลงถนนรองกับอาคารของผืนนี้ (MW.sys.cplan.of) ผืนหนึ่งลงครั้งเดียว */
-- const wake=z=>{const t0=Date.now();z.g=new Uint8Array(N*N);z.a=new Uint16Array(N*N);z.g.fill(T.LOT);z.AR.length=1;z.AK={};z.PT.length=0;z.kits.clear();z.cv=null;z.DIR=null;z.QQ=null;
-+ const wake=z=>{const t0=Date.now();z.wk=1;z.g=new Uint8Array(N*N);z.a=new Uint16Array(N*N);z.g.fill(T.LOT);z.AR.length=1;z.AK={};z.PT.length=0;z.kits.clear();z.cv=null;z.DIR=null;z.QQ=null;
-   try{paint(z);DS.seal(z)}catch(e){bad('ลงผัง '+z.id,e)}
--  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],z.id+'k'+i);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
--  z.sum=DS.sumNow(z);z.up=Date.now();ptPut();K.wake++;K.ms=Date.now()-t0};
-+  try{const P=MW.sys.cplan;if(P&&typeof P.of==='function'){const d=P.of(z.id)||{};if(Array.isArray(d.roads)&&d.roads.length)DS.rdSet(z.id,d.roads.map((r,i)=>({id:z.id+'r'+i,n:r.n,L:r.L===4?4:2,P:r.P.map(p=>[z.X0+p[0],z.Y0+p[1]])})));(d.kits||[]).forEach((q,i)=>{const w=put(q[0],z.id,z.X0+q[1],z.Y0+q[2],q[3]|0,q[4],q[5]||z.id+'k'+i);if(typeof w==='string')K.no.push(z.id+' '+q[0]+' '+w)})}}catch(e){bad('ลงผังของแชตผังเมือง '+z.id,e)}
-+  z.wk=0;z.sum=DS.sumNow(z);z.up=Date.now();ptPut();K.wake++;K.ms=Date.now()-t0};
-  const asleep=id=>{const z=zones.get(id);return !!z&&!z.g};
-  const load=id=>{const z=zones.get(id);if(!z)return false;if(!z.g)wake(z);return true};
-  /* ---------- ชุดอาคาร ---------- */
-@@ -79,7 +79,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน
-    B.ix=Int32Array.from(I);z.walk+=B.wd;
-    (d.P||[]).forEach(p=>{const a=DS.brRot(r,w,h,p[0],p[1]),o=Object.assign({z:zid,n:tx(p[2]),x:x0+a[0],y:y0+a[1],mw:1,kid,kit:k},p[4]||{});if(p[3]){o.npc=p[3];o.fk=1;o.obj=1;o.vo='none'}B.pt.push(o);W.push(o)});
-    {const f=DS.brRot(r,w,h,w>>1,h);B.fx=x0+f[0];B.fy=y0+f[1]}
--   z.kits.set(kid,B);z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;return B}catch(e){bad('วางชุดอาคาร '+k,e);return 'วางไม่สำเร็จ'}};
-+   z.kits.set(kid,B);if(!z.wk)z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;return B}catch(e){bad('วางชุดอาคาร '+k,e);return 'วางไม่สำเร็จ'}};
-  const del=(zid,kid)=>{const z=zones.get(zid),B=z&&z.kits.get(kid);if(!B)return false;for(const i of B.ix){z.g[i]=T.LOT;z.a[i]=z.AK.lot}z.walk-=B.wd;B.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop();B.pt.forEach(o=>{const i=W.indexOf(o);if(i>=0)W.splice(i,1)});z.kits.delete(kid);z.sum=DS.sumNow(z);z.QQ=null;z.cv=null;K.del++;return true};
-  const houses=zid=>{const z=zones.get(zid);if(!z)return [];if(!z.g)wake(z);return [...z.kits.values()].map(B=>({kid:B.kid,k:B.k,z:B.z,x:B.x,y:B.y,r:B.r,n:B.n,fx:B.fx,fy:B.fy}))};
-  const kitAt=(x,y)=>{const a=DS.arAt(x,y);if(!a||!a.kid)return null;const z=DS.zAt(x,y);return z&&z.kits?z.kits.get(a.kid)||null:null};
 diff --git a/src/modern/systems/districtSystem.js b/src/modern/systems/districtSystem.js
-index 088f8dc..05768b7 100644
+index ee0da87..05dd242 100644
 --- a/src/modern/systems/districtSystem.js
 +++ b/src/modern/systems/districtSystem.js
 @@ -29,9 +29,9 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน
@@ -34,7 +7,7 @@ index 088f8dc..05768b7 100644
   /* พื้นที่: n ที่อยู่ sf พื้นใต้เท้า (ชื่อพื้นของ mw1) bk สิ่งที่ชน (รายการ BTOP ของ mw1) bt ประโยคชน lane ช่องทางรถของถนนใหญ่ (เดินอัตโนมัติเลี่ยง) paid ด้านในประตูกั้นของสถานี */
   const area=(z,k,o)=>{if(z.AK[k])throw new Error('พื้นที่ซ้ำ '+z.id+' '+k);const i=z.AR.length;if(i>(z.big?65000:250))throw new Error('พื้นที่เกิน 250 '+z.id);z.AR.push(Object.assign({k,i,n:'',sf:'',bk:'',bt:'',lane:0,paid:0},o));z.AK[k]=i;return i};
 - const R=(z,x0,y0,x1,y1,t,k)=>{const a=z.AK[k];if(!a)throw new Error('ไม่รู้จักพื้นที่ '+z.id+' '+k);if(x0>x1||y0>y1||x0<0||y0<0||x1>=z.NW||y1>=z.NH)throw new Error('กรอบนอกเขต '+z.id+' '+k+' '+[x0,y0,x1,y1]);for(let y=y0;y<=y1;y++){const b=y*z.NW;for(let x=x0;x<=x1;x++){z.G[b+x]=t;z.A[b+x]=a}}};
-+ const R=(z,x0,y0,x1,y1,t,k)=>{const a=z.AK[k];if(!a)throw new Error('ไม่รู้จักพื้นที่ '+z.id+' '+k);if(x0>x1||y0>y1||x0<0||y0<0||x1>=z.NW||y1>=z.NH)throw new Error('กรอบนอกเขต '+z.id+' '+k+' '+[x0,y0,x1,y1]);const G9=z.G,A9=z.A;for(let y=y0;y<=y1;y++){const b=y*z.NW;G9.fill(t,b+x0,b+x1+1);A9.fill(a,b+x0,b+x1+1)}};
++ const R=(z,x0,y0,x1,y1,t,k)=>{const a=z.AK[k];if(!a)throw new Error('ไม่รู้จักพื้นที่ '+z.id+' '+k);if(x0>x1||y0>y1||x0<0||y0<0||x1>=z.NW||y1>=z.NH)throw new Error('กรอบนอกเขต '+z.id+' '+k+' '+[x0,y0,x1,y1]);const G9=z.G,A9=z.A;/* รอบ 382: ช่องของผืนเมืองหลวงอ่านผ่านตัวปลุก จับไว้ครั้งเดียวแล้วเติมทีละแถว ผังเท่าเดิมทุกช่อง เร็วขึ้นหลายเท่า */for(let y=y0;y<=y1;y++){const b=y*z.NW;G9.fill(t,b+x0,b+x1+1);A9.fill(a,b+x0,b+x1+1)}};
   const fnv=a=>{let h=2166136261>>>0;for(let i=0;i<a.length;i+=3){h^=a[i];h=Math.imul(h,16777619)>>>0}return h};
 - const seal=z=>{const da=z.AK[z.dk];for(let i=0;i<z.A.length;i++)if(!z.A[i])z.A[i]=da;z.sum=(fnv(z.G)^Math.imul(fnv(z.A),31))>>>0;let n=0;for(let i=0;i<z.G.length;i++)if(WK[z.G[i]])n++;z.walk=n};
 + const seal=z=>{const da=z.AK[z.dk],G9=z.G,A9=z.A,l9=A9.length;for(let i=0;i<l9;i++)if(!A9[i])A9[i]=da;z.sum=(fnv(G9)^Math.imul(fnv(A9),31))>>>0;let n=0;for(let i=0;i<l9;i++)if(WK[G9[i]])n++;z.walk=n};
@@ -46,7 +19,7 @@ index 088f8dc..05768b7 100644
   const rdFit=(id,P,L)=>{const z=ZM[id];if(!z||!LANDK[id])return {w:'zone'};for(const r of sgs(P,HF[L]))for(let y=r[1];y<=r[3];y++)for(let x=r[0];x<=r[2];x++)if(!rdCan(z,x-z.X0,y-z.Y0))return {w:'land',x,y};return null};
   const DRN=['เหนือ','ตะวันออก','ใต้','ตะวันตก'];
 - const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[z.G[i]])z.walk--;z.G[i]=v[0];z.A[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
-+ const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;const G9=z.G,A9=z.A;/* รอบ 382: ช่องของผืนเมืองหลวงอ่านผ่านตัวปลุก จับไว้ครั้งเดียว เร็วขึ้นสี่เท่า */let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[G9[i]])z.walk--;G9[i]=v[0];A9[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
++ const rdSet=(id,L)=>{const z=ZM[id];if(!z||!LANDK[id])return false;const G9=z.G,A9=z.A;let q=RDZ.get(id);if(q){q.S.forEach((v,i)=>{if(WK[G9[i]])z.walk--;G9[i]=v[0];A9[i]=v[1];if(WK[v[0]])z.walk++});q.ar.forEach(i=>{z.AR[i]=null});while(z.AR.length>1&&!z.AR[z.AR.length-1])z.AR.pop()}
    if(!L.length){RDZ.delete(id);sumSet(z);return true}q={L,S:new Map(),ar:[],J:new Map(),n:0};RDZ.set(id,q);const NW=z.NW,own=new Map(),ax=(k,o)=>{const i=arNew(z,Object.assign({k:'rd_'+k,n:'',sf:'',bk:'',bt:'',lane:0,paid:0},o));q.ar.push(i);return i};
 -  const put=(i,g,a)=>{if(!q.S.has(i)){q.S.set(i,[z.G[i],z.A[i]])}const w=WK[z.G[i]];z.G[i]=g;z.A[i]=a;if(!w)z.walk++};
 +  const put=(i,g,a)=>{if(!q.S.has(i)){q.S.set(i,[G9[i],A9[i]])}const w=WK[G9[i]];G9[i]=g;A9[i]=a;if(!w)z.walk++};
