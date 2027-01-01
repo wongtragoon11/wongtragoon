@@ -61,7 +61,7 @@ const side = A => A.ev(`(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V&&V.loc(S.x
   T('ข9 ตลอดทางไม่มีการวาร์ป ขยับไม่เกินหนึ่งคันรถต่อจังหวะ ตัวอยู่ที่ตัวรถตลอด ออกตัวไม่กระชาก', t1.n > 60 && t1.mx <= 12 && t1.off === 0 && t1.dv <= 2.6, t1);
   // ---------- ค คันที่สอง เดินหาเบาะเอง แล้วเปลี่ยนใจลงก่อนรถออก ----------
   const w2 = await at(A, 'mwc2', 'mwbus', 0); await sleep(900); c0 = await g(A, 'cash'); await track(A); await say(A, async () => { await A.press('enter', 600); await wait(A, `${RD}.HL.arr||${RD}.RI.on`, 240000); if (!(await A.ev(`${RD}.RI.on`))) { await A.press('enter', 300); await wait(A, `${RD}.RI.on`, 20000); } }, 300);
-  await A.ev(`(()=>{const r=${RD}.RI;if(r.rn<2)return;r.oc[0]=1;r.oc[1]=0;return 1})()`); // แถว 1 ซ้ายมีคน ขวาว่าง เพื่อให้ผลเหมือนกันทุกครั้ง
+  await A.ev(`(()=>{const r=${RD}.RI;if(r.rn<2)return;r.oc[0]=1;r.oc[1]=0;if(r.u&&r.u.bsT)r.u.bsT=${TT}.LS().simT;return 1})()`); // แถว 1 ซ้ายมีคน ขวาว่าง เพื่อให้ผลเหมือนกันทุกครั้ง และรถเพิ่งจอด ไม่ออกก่อนที่จะเปลี่ยนใจ
   const y7 = await say(A, async () => { await A.press('up', 450); await A.press('left', 450); await A.press('right', 450); await sleep(1300); await A.press('enter', 500); await wait(A, `!${RD}.RI.on`, 20000); }, 600), t2 = await trk(A);
   T('ค1 ลูกศรขึ้นเดินเข้าไปบอกเบาะว่าง เบาะที่มีคนนั่งนั่งไม่ได้ ฝั่งที่ว่างนั่งได้', y7.some(t => /^แถว 1 ขวาว่าง/.test(t)) && y7.some(t => /^เบาะ(ซ้าย)มีคนนั่ง/.test(t)) && y7.some(t => /^นั่งเบาะ(ขวา)แถว 1/.test(t)), y7);
   T('ค2 เปลี่ยนใจกด Enter ตอนรถยังจอด เดินกลับมาลงได้ จ่ายขั้นต่ำ 8 บาท ไม่วาร์ป', y7.some(t => /^ลงแล้ว .*จ่าย 8 บาท$/.test(t)) && c0 - await g(A, 'cash') === 8 && t2.mx <= 12 && await side(A), [y7, t2, w2]);
