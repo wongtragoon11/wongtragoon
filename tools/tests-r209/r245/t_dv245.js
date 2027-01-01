@@ -28,6 +28,7 @@ const PH = 'window.__MW.sys.phone', CR = 'window.__MW.sys.car', LF = 'window.__M
   const dc = await A.ev(`${CR}.doorCell()`); await A.ev(`(walk=false,posAllow(),S.x=${dc[0]},S.y=${dc[1]},posNote(),mode='play',mn=null,1)`); await sleep(400);
   await hearA(() => key(A, 'Enter', 1500), 300); await hearA(() => key(A, '3', 1200), 300); r = await dv();
   T('ค1 เดินไปที่ประตูรถเช่า กด Enter ขึ้นนั่งที่คนขับ กด 3 สตาร์ทเครื่อง', r.drv && r.eng, r);
+  await A.ev(`(${PH}.DV.far=0,1)`); /* รอบ 379 (B379-12): ชุดนี้วัดงานในเมืองเดียว งานข้ามเมืองถึงทางหลวงของเมืองหลวงขับนานกว่า 200 วินาที มีชุด t_job374 วัดแล้ว */
   await app(); y = await hearA(() => pick(A, /^เปิดรับงาน/), 500); r = await dv();
   T('ค2 เปิดรับงานในแอปขับรถรับส่งผู้โดยสาร เกมบอกวิธีรับงาน', r.on === 1 && y.some(t => /เปิดรับงานขับรถแล้ว .*ได้งานรับส่งผู้โดยสาร/.test(t)), { r, y });
   await playMode(A); await key(A, 'c', 450); await pick(A, /^แอปไรเดอร์ส่งอาหาร/); y = await hearA(() => pick(A, /^เปิดรับงาน/), 400);
