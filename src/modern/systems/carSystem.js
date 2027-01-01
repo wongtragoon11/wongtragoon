@@ -546,6 +546,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   const left=P.length-C.pi;
   let vT=T.V[3]/KMH;/* รอบ 230: ขับอัตโนมัติไม่จำกัดความเร็ว ชะลอก่อนเลี้ยวและก่อนถึงตามแรงเบรกจริง */const vt=Math.min(T.tv,15)/KMH;
   if(st<left)vT=Math.min(vT,Math.sqrt(vt*vt+2*2.5*Math.max(0,st-1)));vT=Math.min(vT,Math.sqrt(2*2.5*Math.max(0,left-1))+.6);
+  /* รอบ 378: ไฟแดงข้างหน้าในเมืองที่มีไฟ ขับอัตโนมัติหยุดหลังเส้น เขียวแล้วไปต่อเอง (ไฟดวงเดียวกับรถคันอื่น) */{const S9=MW.sys.sgnl,a9=S9&&S9.redAt?S9.redAt(C.x,C.y,C.h,T.fr,90):null;if(a9&&(a9.c==='r'||a9.c==='y'&&a9.d>C.v*C.v/(2*3.5)+1)){vT=Math.min(vT,a9.d<2?0:Math.sqrt(2*2.5*(a9.d-1.5)));C.w0=0;if(a9.d<2&&C.v<.6){C.th=0;C.br=1;return}}}
   if(d!==C.h){if(C.v*KMH<=T.tv+.5&&C.v<=vt+.3){const nb9=bodyOf(C.x,C.y,d,C.tr,T),r=fitWhy(nb9);if(!r){C.h=d;if(C.tr.length)C.tr[0]=[C.x,C.y,d];S.f=d;blk(.6);C.w0=0}else{C.th=0;C.br=1;if(!C.w0)C.w0=now;if(FU)yAsk(FU,nb9,now);else aBlk(now,nb9)}}/* รอบ 227: เลี้ยวสำเร็จล้างนาฬิการอ (เดิมค้างไว้ ขับอัตโนมัติหยุดเองใน 20 วินาทีทั้งที่วิ่งได้) ติดรถในจราจรขอให้หลบ ติดอย่างอื่นหาทางอ้อม */else{C.th=0;C.acc=-3}return}
   let g=4;for(let i=1;i<=4;i++){if(T.V[i-1]/KMH*.92>=vT){g=i;break}}if(C.g!==g&&!(g<C.g&&C.v*KMH>T.V[g-1]))C.g=g;
   if(C.v<vT-.3){C.th=1;C.br=0}else if(C.v>vT+.4){C.th=0;C.acc=-Math.min(6,(C.v-vT)*2+1)}else C.th=0;

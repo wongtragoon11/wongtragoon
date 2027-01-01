@@ -132,6 +132,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   if(d0>0){try{d=MW.next?MW.next(g):null}catch(e){d=null}}
   if(!d){const nm=g.n?' '+g.n:'ที่หมาย';B.auto=0;B.mv=0;B.goal=null;B.w0=0;B.g=0;say(d0<=1?'ถึง'+nm+'แล้ว จอดรถแล้ว':'ขับไป'+nm+'ไม่ได้ จอดรถแล้ว');return}
   const f=fOf(d[0],d[1]);if(f<0){brake(1);return}
+  {const S9=MW.sys.sgnl,a9=S9&&S9.redAt?S9.redAt(S.x,S.y,f,1,12):null;if(a9&&a9.c!=='g'&&a9.d<=(a9.c==='y'?4:1.5)){if(f%2===0)B.dir=f;B.n=0;if(B.g!==1)B.g=1;return}}/* รอบ 378: ขี่อัตโนมัติถึงไฟแดง หยุดหลังเส้นรอเขียว */
   const r=step(f);
   if(!r){if(f%2===0)B.dir=f;B.w0=0;B.n++;const want=B.n>12?3:B.n>4?2:1;if(want!==B.g){B.g=want;say(GN(want))}return}
   if(r==='in'){B.auto=0;B.goal=null;B.w0=0;B.g=0;say('ถึงหน้าอาคารแล้ว จอดรถแล้ว');return}

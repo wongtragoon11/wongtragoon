@@ -67,8 +67,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     ปลายถนน: ชนถนนขวาง = เลี้ยวซ้ายเข้า  หักมุม = เลี้ยวตาม  ใกล้ขอบแผนที่หรือมีจุดต่อเมือง = วิ่งออกไป  ถนนตัน = กลับรถ  สี่แยก = สลับกันไปตามรอบเวลาของเซิร์ฟเวอร์ เลี้ยวซ้ายอย่างเดียวจึงไม่มีรถตัดหน้ากัน */
  const LFT={E:'N',N:'W',W:'S',S:'E'},RGT={E:'S',S:'W',W:'N',N:'E'},HV={E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]};
  /* รอบ 378: ไฟของทางแยกใหญ่ (big) และทางม้าลายกลางช่วง (mid)  sgB คืน {c สีของรถ g y r, left วินาทีที่เหลือของสีนี้}  sgW คืนไฟคนข้าม {w 1 ข้ามได้, left} */
- const SGB=90,SGM=65,sgB=(x,ms)=>{const t0=Math.floor(ms/1000);if(x.mid){const t=(t0+x.g*13)%SGM;return t<42?{c:'g',left:42-t}:t<45?{c:'y',left:45-t}:{c:'r',left:SGM-t}}const H=SGB/2,t=((t0+x.g*29-(x.ph?H:0))%SGB+SGB)%SGB;return t<H-7?{c:'g',left:H-7-t}:t<H-4?{c:'y',left:H-4-t}:{c:'r',left:SGB-t}};
- const sgW=(x,ms)=>{const q=sgB(x,ms),all=x.mid?SGM-45:SGB-(SGB/2-4);if(q.c!=='r')return {w:0,left:q.left+(q.c==='g'?3:0)+2};const on=all-q.left,end=x.mid?4:10;/* เริ่มหลังรถแดง 2 วินาที จบก่อนรถเขียวพอให้คนเดินพ้น */return on<2?{w:0,left:2-on}:q.left>end?{w:1,left:q.left-end}:{w:0,left:q.left+(x.mid?45:SGB/2-4)+2}};
+ const SGB=90,SGM=72,sgB=(x,ms)=>{const t0=Math.floor(ms/1000);if(x.mid){const t=(t0+x.g*13)%SGM;return t<42?{c:'g',left:42-t}:t<45?{c:'y',left:45-t}:{c:'r',left:SGM-t}}const H=SGB/2,t=((t0+x.g*29-(x.ph?H:0))%SGB+SGB)%SGB;return t<H-7?{c:'g',left:H-7-t}:t<H-4?{c:'y',left:H-4-t}:{c:'r',left:SGB-t}};
+ const sgW=(x,ms)=>{const q=sgB(x,ms),all=x.mid?SGM-45:SGB-(SGB/2-4);if(q.c!=='r')return {w:0,left:q.left+(q.c==='g'?3:0)+2};const on=all-q.left,end=x.mid?7:10;/* เริ่มหลังรถแดง 2 วินาที จบก่อนรถเขียวพอให้คนเดินพ้น */return on<2?{w:0,left:2-on}:q.left>end?{w:1,left:q.left-end}:{w:0,left:q.left+(x.mid?45:SGB/2-4)+2}};
  const SGC=44,sgx=(g,ph,ms)=>{const t=(Math.floor(ms/1000)+g*17)%SGC-(ph?SGC/2:0);return t>=0&&t<19?'g':t>=19&&t<21?'y':'r'};
  const mkRG=(V,ends,nm)=>{const T=Wd().T,NW=V.N,NH=V.NH||V.N,at=V.tileL,R=k=>k===T.ROAD||k===T.CROSS,GR=V.G,ST=[];
   for(const hz of [1,0]){const A=hz?NW:NH,B=hz?NH:NW,ma=hz?1:NW,mb=hz?NW:1,M=new Map();
@@ -132,7 +132,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   for(const id of order){const L=lane[id];L.xw.sort((a,b)=>a.s-b.s);L.sg.sort((a,b)=>a.s-b.s);L.tn.sort((a,b)=>a.s-b.s);if(L.kerb){const pk9=L.cls!=='main'||free,no=L.tn.map(x=>x.s).concat(L.sg.map(x=>x.s),L.xw.map(x=>x.s)),o0=L.q.e[L.dx+L.dy>0?'lo':'hi'].k==='open'?EXT:0,o1=L.end.kind==='exit'?EXT:0;for(let s=o0+25;s<L.len-o1-25;s+=45)if(!no.some(n=>Math.abs(n-s)<18)){ps.push({ln:id,s});if(pk9){L.pk.push(s);hm.push({ln:id,s})}}}
    if(L.kerb&&L.q.e[L.dx+L.dy>0?'lo':'hi'].k==='open')sp.push({ln:id,n:L.q.g[L.carr].length,w:L.q.g[L.carr].length>2?2.2:L.pair?1:L.cls==='main'?.4:L.cls==='sec'?.15:.06})}
   /* งบรถของเขต: เวลาเร่งด่วนเต็มที่มีรถราว 195 คันต่อเขต ถนนมากหรือน้อยก็หนาแน่นเท่ากัน ไม่ชนเพดาน 220 */
-  if(cap9){const N=k=>sp.reduce((a,q)=>a+Math.min(.95,1.15/3.2*q.w*k)*(lane[q.ln].len/8.5+34),0);let k=1;while(k>.05&&N(k)>195)k*=.94;sp.forEach(q=>{q.w*=k})}
+  if(cap9){const pl=id=>{let L=lane[id],s=0,g=0;while(L&&g++<6){s+=L.len;L=L.end.kind==='turn'?lane[L.end.to]:null}return s},N=k=>sp.reduce((a,q)=>a+Math.min(.95,1.15/3.2*q.w*k)*(pl(q.ln)/(JN.length?10.5:8)+(JN.length?26:lane[q.ln].end.kind==='turn'?24:6)),0);let k=3;while(k>.05&&N(k)>165)k*=.95;sp.forEach(q=>{q.w*=k})}
   const inAt=(l,t)=>{const o=[];for(const id of order)if(inB(lane[id].band,l,t))o.push(id);return o};
   return {zid:V.ZID,V,ST,JN,XG,bs,cap:cap9?1:0,lane,order,n:order.length,xw,sp,hm,ps,EXT,sAt,inB,sgx,lanesAtL:inAt,lanesAt:(x,y)=>inAt(x-V.X0,y-V.Y0),laneAt:(x,y)=>inAt(x-V.X0,y-V.Y0)[0]||'',ptOf:(id,s)=>{const o=lane[id];return o?[V.X0+o.ax+o.dx*s,V.Y0+o.ay+o.dy*s]:null}}};
  /* กราฟของเขต (จำไว้กับแผนที่ของเขต ผังถนนหรือจุดต่อเปลี่ยนแล้วสร้างใหม่เอง) ไม่มีถนนคืนว่าง */

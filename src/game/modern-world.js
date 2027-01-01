@@ -168,6 +168,9 @@ try{(()=>{
 
 //#endregion [game 002740]
 
+// รอบ 378: ไฟแดง เสียงทางข้าม และป้ายรถเมล์ของเมืองที่มีถนน 8 ช่องทาง
+//#include [game 002742] src/modern/systems/signalSystem.js
+
 // รอบ 335: เสียงล้อรถตามพื้นจริง โช้ค แอ่งน้ำ แผ่นเหล็ก ต้องโหลดหลังระบบรถ (อ่านระบบอากาศตอนใช้งาน)
 //#include [game 002744] src/modern/systems/tyreSystem.js
 
