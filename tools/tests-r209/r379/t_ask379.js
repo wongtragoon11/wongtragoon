@@ -26,6 +26,9 @@ const near = (A, dx, dy) => A.ev(`(()=>{const e=Object.values(${PP}.E)[0];e.hold
   await ask('คุณ' + c0[1] + ' เมื่อวานผมตกปลาได้สามตัว', /^pl\.hi2$/, 'ค2 เอ่ยชื่อแต่เป็นเรื่องที่ไม่รู้ ถามกลับ ไม่ตอบมั่ว');
   await near(A, 5, 0); await near(B, 6, 1); await sleep(2500); await quiet('กินข้าวหรือยัง', 'ค3 มีผู้เล่นอยู่ใกล้กว่า คุยกันเองเขาไม่แทรก');
   await ask('คุณ' + c0[1] + ' กินข้าวหรือยัง', /^fd\.[yn]$/, 'ค4 เอ่ยชื่อเขาแล้วตอบแม้มีผู้เล่นอยู่ใกล้กว่า');
+  // เน็ตล่ม: ลืมเสียงที่โหลดไว้ ถามแล้วต้องได้ข้อความแทน ไม่เงียบ ไม่พัง
+  { H.voiceDown = true; await A.ev(`(()=>{const P=${PP};P.VX.lru.slice().forEach(n=>HOOK.voxDrop(n));P.VX.lru.length=0;P.VX.whole={};return 1})()`); const n0 = await A.ev('window.__SAYS.length'); await typeMap(A, 'คุณ' + c0[1] + ' ชื่ออะไรครับ'); await sleep(6000); const y = await A.ev(`window.__SAYS.slice(${n0}).map(x=>x[1])`); H.voiceDown = false; await A.ev(`(${PP}.VX.down=0,1)`);
+    K(y.filter(s => /พูดว่า /.test(s)).length === 1 && !badSay(y).length && (await A.ev(`${AK}.AS.err`)) === 0, 'ค5 เสียงโหลดไม่ได้ อ่านคำตอบเป็นข้อความแทน 1 ครั้ง', y); await sleep(4000) }
   // ง พนักงานบอกราคาจริง และยอดตอนจ่ายเงิน
   for (const P of X) await P.ev(`(${PP}.clr(),1)`);
   await tp(A, 336, 321); await tp(B, 345, 320); await sleep(4500); const pr = await A.ev('window.__MW.sys.shop.PROD.water.p'), nm = await A.ev("window.__MW.sys.shop.nm('water')");
