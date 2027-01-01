@@ -32,6 +32,7 @@ const BD = require('./maker-build'); Object.assign(KIND, BD.kinds(spot, MAX)); /
 const PT = require('./maker-parts'); Object.assign(KIND, PT.kinds(spot, text)); // ชุดประกอบ c (รอบ 355)
 const RO = require('./maker-road'); Object.assign(KIND, RO.kinds(spot, look, TB.am)); // แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน m r l (รอบ 356)
 const YI = require('./maker-yield'); Object.assign(KIND, YI.kinds(spot)); // ที่นั่งสมาธิ q และจุดเก็บสมุนไพร e (รอบ 373)
+const KT = require('./maker-kit'); Object.assign(KIND, KT.kinds(spot)); // ชุดอาคารของเมืองหลวง k (รอบ 380)
 const GL = d => (d.k === 'c' ? PT.goods(d) : SL(d) ? d.L : []); // ของขายของชิ้นนั้น
 const SL = d => d.k === 's' || d.k === 'h', ROOM = d => d.k === 'z' || d.k === 'h' || d.k === 'm', RZ = /^mk[zhm]/;
 
@@ -62,7 +63,7 @@ class Maker {
   inside(id) { let n = 0; for (const d of this.D.values()) if (d.id !== id && (d.z === id || (d.b && d.b.z === id))) n++; return n; }
   used(id) { let n = 0; for (const d of this.D.values()) if (GL(d).includes(id)) n++; return n; }
   clash(d) { // ที่ซ้อนกันระหว่างของที่สร้างเอง ของเดิมของเกมเครื่องผู้บงการตรวจก่อนส่ง
-    const P = x => (x.k === 'i' || x.k === 'p' || x.k === 'c' || x.k === 'r' || x.k === 'l' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return PT.clash(d, this.D) || BD.clash(d, this.D) || RO.clash(d, this.D, PT.solids) || YI.clash(d, this.D);
+    const P = x => (x.k === 'i' || x.k === 'p' || x.k === 'c' || x.k === 'r' || x.k === 'l' || x.k === 'k' ? [] : x.k === 'g' ? [x, x.b] : [x]), A = P(d); for (const q of this.D.values()) { if (q.id === d.id) continue; if (d.n === q.n && d.k === q.k) return 'name'; if (d.k === 'p' && q.k === 'p' && d.z === q.z && lap(box(d), box(q))) return 'lap'; for (const a of A) for (const b of P(q)) if (a.z === b.z && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 2) return 'over'; } return PT.clash(d, this.D) || BD.clash(d, this.D) || RO.clash(d, this.D, PT.solids) || YI.clash(d, this.D) || KT.clash(d, this.D);
   }
   save(id, d, why) { // เขียนของหนึ่งชิ้น (null = ลบ) พร้อมประวัติ ในครั้งเดียว แล้วบอกทุกเครื่อง
     const was = this.D.get(id) || null, pub = !!((was && was.on) || (d && d.on)); if (d) this.D.set(id, d); else this.D.delete(id); if (pub) this.v++;
@@ -106,7 +107,7 @@ class Maker {
       const r = this.put({ id: o.id, d: Object.assign({}, o, { z, x, y }) }, o.by ? 1 : 0); return r.w ? r : { mv: 1, d: r.d }; }
     const d = Object.assign({}, q), old = d.id === undefined ? null : this.D.get(d.id); if (d.id !== undefined && !old) return { w: 'gone' }; if (old && (old.on || old.pb)) return { w: 'pub' };
     if (d.near !== undefined) { const n = this.D.get(d.near) || [...this.D.values()].find(x => x.n === d.near && x.k !== 'i'); if (!n || n.k === 'i' || !int(d.dx || 0, -500, 500) || !int(d.dy || 0, -500, 500)) return { w: 'near9' }; d.z = n.z; d.x = n.x + (d.dx || 0); d.y = n.y + (d.dy || 0); }
-    const e = old ? Object.assign({}, old, d) : d, k = old ? old.k : d.k; if (k !== 'i') { const A = [e].concat(k === 'g' ? [e.b || {}] : []), Q = A.map(a => this.zone(a.z)); if (Q.some((z, i) => !z || this.zat(A[i].x, A[i].y) !== A[i].z)) return { w: 'out' }; if ((k === 'g' && Q[0][4] !== Q[1][4]) || ('zhqe'.includes(k) && Q[0][4] !== 'x') || (k === 'b' && Q[0][4] !== 'm') || (k === 's' && (Q[0][4] === 'r' || (Q[0][4] === 'm') !== (e.w === 1)))) return { w: 'world' }; }
+    const e = old ? Object.assign({}, old, d) : d, k = old ? old.k : d.k; if (k !== 'i') { const A = [e].concat(k === 'g' ? [e.b || {}] : []), Q = A.map(a => this.zone(a.z)); if (Q.some((z, i) => !z || this.zat(A[i].x, A[i].y) !== A[i].z)) return { w: 'out' }; if ((k === 'g' && Q[0][4] !== Q[1][4]) || ('zhqe'.includes(k) && Q[0][4] !== 'x') || ((k === 'b' || k === 'k') && Q[0][4] !== 'm') || (k === 's' && (Q[0][4] === 'r' || (Q[0][4] === 'm') !== (e.w === 1)))) return { w: 'world' }; }
     return this.put({ id: d.id, d: e }, 1);
   }
   // ช่องรับไฟล์ของผู้ช่วย แบบเดียวกับช่องประกาศ (inbox.js): อ่านแล้วลบก่อนทำ ไฟล์เก่าเกิน 2 นาทีทิ้ง ผลอยู่ที่ maker.out ไม่มีเนื้อหาของชิ้นใด
