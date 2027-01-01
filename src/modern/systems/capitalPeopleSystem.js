@@ -113,7 +113,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่พบแกน�
  /* แผนถูกรูป: เวลาต่อเนื่องไม่ย้อน คิวไม่ทับช่องกัน */
  const planBad=(z,tx,ty,b)=>{const o=sim(z,tx,ty,b),F=[];for(const i in o.P){let t=0;o.P[i].forEach(g=>{if(!(g.t1>g.t0)||g.t0<t-1)F.push('เวลาย้อน '+i);t=g.t1})}for(const k in o.Q){const S9={};o.Q[k].forEach(q=>{if(q.tCall<q.tIn)F.push('เรียกก่อนมา '+k);if((S9[q.slot]||0)>q.tCall)F.push('ช่องเดียวสองคน '+k);S9[q.slot]=q.tEnd})}return F};
  const eOk=()=>{const P=PP();return !P||!P.E||Object.keys(P.E).every(k=>{const e=P.E[k];return !e.ext||Number.isFinite(e.x)&&Number.isFinite(e.y)&&Date.now()-e.t0<20000||document.hidden||PS.pause})};
- MW.reg('cpeople',{PS,AK,QA,STF,ROLE,TS,sch,roadK,tOf,gOf,who9,inT,simK,free1,alias,FIRST,SB,dOf,places,cells,sim,at,queue,lastNo,who,rows,staff,say,qCall,route,rstep,RT,RQ,actsOf,selfT,planBad,has,tick:now=>{try{if(now-PS.tT<100)return;PS.tT=now;tick(now)}catch(e){bad('ลูปคนเมืองหลวง',e)}},
+ MW.reg('cpeople',{PS,AK,QA,STF,ROLE,TS,sch,cst,roadK,tOf,gOf,who9,inT,simK,free1,alias,FIRST,SB,dOf,places,cells,sim,at,queue,lastNo,who,rows,staff,say,qCall,route,rstep,RT,RQ,actsOf,selfT,planBad,has,tick:now=>{try{if(now-PS.tT<100)return;PS.tT=now;tick(now)}catch(e){bad('ลูปคนเมืองหลวง',e)}},
    zchg:()=>{RQ.length=0;RJ=null},leave:()=>{RQ.length=0;RJ=null},dgh:is=>{selfT().forEach(t=>is.push('คนเมืองหลวง: '+t));if(PS.err>3)is.push('คนเมืองหลวง: ผิดพลาด '+PS.err+' ครั้ง')}});
  MW.rule('cp_t','ตารางคนเมืองหลวงครบ คนหนึ่งอยู่ย่านเดียว และไม่ไปปนเมืองเก่า',()=>!selfT().length,null,{sys:'cpeople',s:1});
  MW.rule('cp_e','คนเมืองหลวงที่เห็นอยู่เดินตามแผน ไม่ค้าง',eOk,()=>{const P=PP();Object.keys(P.E).forEach(k=>{if(P.E[k].ext)drop(k)})},{sys:'cpeople',g:3000});
