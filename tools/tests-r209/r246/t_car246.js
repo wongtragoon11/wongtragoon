@@ -20,7 +20,7 @@ const DS = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car', PH = 'window.__MW
   const board = async () => { const dc = await A.ev(`${CR}.doorCell()`); await at(dc[0], dc[1]); await sleep(400); await hearA(() => key(A, 'Enter', 1500), 300); if (!(await car()).eng) await hearA(() => key(A, '3', 1200), 300); return car() };
   const back = async b => { let r = await counter(b); const y = await hearA(() => pick(A, /^คืนรถ/), 900); await playMode(A); r = await car(); return { r, y } };
   await spy(A); await setv(A, 'cash', 60000); await tx(A, 'd.hun=900;d.thi=900;d.ene=900');
-  const RB = await A.ev(`${DS}.RCB.map(b=>({z:b.zid,n:b.n,ox:b.ox,oy:b.oy}))`);
+  const RB = await A.ev(`${DS}.RCB.filter(b=>!/^mw[cw]\\d/.test(b.zid)).map(b=>({z:b.zid,n:b.n,ox:b.ox,oy:b.oy}))`);/* รอบ 380: ร้านเช่ารถที่ผังเมืองหลวงคัดลอกไปริมทางหลวงเข้าทะเบียนเมื่อผืนนั้นตื่น (ผืนติดย่านรื่นรมย์ถูกเตรียมล่วงหน้า) ชุดนี้ตรวจสามสาขาเดิม สาขาของเมืองหลวงตรวจที่ชุดผังเมือง */
   const RC = await A.ev(`(()=>{const R=window.__MW.sys.world.RC,W=window.__MW.sys.world;return {desk:R.desk,pump:R.pump,bay:R.bay,ox:W.X0,oy:W.Y0,n:R.n}})()`);
   const M1 = { z: 'mw1', n: RC.n, ox: RC.ox, oy: RC.oy }, B2 = RB.find(b => b.z === 'mw2'), B3 = RB.find(b => b.z === 'mw3'), B4 = RB.find(b => b.z === 'mw4');
   // ---------- ก ผังและตัวกัน ----------
