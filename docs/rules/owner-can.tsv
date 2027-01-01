@@ -9,7 +9,7 @@ gate	ทางเชื่อมสองที่	-	3	F6:g	-	-
 map	แผนที่ใหม่ทั้งสองโลก	g/world-system.js m/worldSystem.js m/districtSystem.js	3	F6:z F6:m	-	-
 parts	ชุดประกอบ พื้น กำแพง ประตู น้ำ ต้นไม้ ที่นั่ง โต๊ะ เตียง ป้าย ตู้ขายของ	g/maker-parts.js s/maker-parts.js	3	F6:c	-	-
 say	ประกาศถึงผู้เล่น	s/inbox.js	3	F8:an71 แผง:say แผง:anns แผง:anndel	-	-
-panel	เปิดปิด ซ่อม อัปเดต สำรอง และดูสภาพเซิร์ฟเวอร์	g/server-panel.js s/owner.js s/watch.js s/link.js s/kept.js	3	แผง:see แผง:bad แผง:fix แผง:restart แผง:install แผง:undo แผง:backup แผง:plan	-	-
+panel	เปิดปิด ซ่อม อัปเดต สำรอง และดูสภาพเซิร์ฟเวอร์	g/server-panel.js s/owner.js s/watch.js s/link.js s/kept.js	3	แผง:see แผง:bad แผง:fix แผง:restart แผง:install แผง:undo แผง:webback แผง:webnew แผง:backup แผง:plan	-	-
 gift	แจกหรือเสกของ เงิน และสัตว์อสูรที่เกมมีอยู่แล้ว	g/item-economy-system.js	3	F8:gift F8:self22	-	-
 admin	ดูแลผู้เล่น ตรวจ กู้เซฟ แบน และแต่งตั้งผู้ดูแล	g/security-guard.js	3	F8:players F8:sb69 F8:ban93 F8:adm144	-	-
 judge	เปิดหรือพักการตัดสินของเซิร์ฟเวอร์ทีละเรื่อง	s/judge.js s/stage.js s/tally.js s/fight.js s/hitin.js s/card.js s/mend.js s/settle.js s/dice.js s/mobpow.js s/bosshp.js s/bossjade.js s/walk.js s/obey.js s/names.js s/gear.js	3	แผง:jsee แผง:jset แผง:joff แผง:jon แผง:jback	-	-
