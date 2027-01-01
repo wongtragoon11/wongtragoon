@@ -107,7 +107,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    L.eat++;capWant();const A9=AUS();try{if(A9){let B=A9;try{const GD=MW.sys.goods,d0=GD&&GD.isnd?GD.isnd(id,'d',0):0;if(d0>0){const sh=d0+.15;B={play:(n,o)=>A9.play(n,Object.assign({},o,{at:(o&&o.at>0?o.at:0)+sh})),fx:(g,dl,gn)=>A9.fx(g,(dl>0?dl:0)+sh,gn)}}}catch(e){}/* รอบ 252: หยิบของออกจากกระเป๋าก่อน (เสียงตามวัสดุ) แล้วเสียงเปิด กิน ดื่ม เดิมเลื่อนไปต่อท้าย ไม่ดังทับกัน */eatSnd(B,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    const none=edible().length===0;
    const how=SIPS[id]?' '+(left>0?'ในขวดเหลือ '+left+' ครั้ง':'หมดขวดแล้ว'):'';
-   MW.tell((f.d?'ดื่ม':'กิน')+itemN(id)+'แล้ว'+how+' '+statusLine());return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
+   MW.tell((f.d?'ดื่ม':'กิน')+itemN(id).replace(/ ?(อุ่น)?แล้ว$/,'')+'แล้ว'+how+' '+statusLine());return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
  const STATT='ทักษะและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน';/* หัวเมนู */
  /* รอบ 266: บรรทัดของกินหนึ่งอย่างในกระเป๋า บอกจำนวน ขวดที่เปิดแล้ว และผลของการกินครบในบรรทัดเดียว ไม่ใช่ของกินคืนค่าว่าง */
  const foodLine=(k,q)=>{if(!FOOD[k]&&k!=='noodle')return '';return itemN(k)+(q>0?' '+q+' '+itemU(k):'')+(opN(k)>0?' ขวดเปิดแล้วเหลือ '+opN(k)+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน')};

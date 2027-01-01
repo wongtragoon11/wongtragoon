@@ -133,13 +133,13 @@
    }
   },
   "r_mwqblk_2": {
-   "d": 1.0,
+   "d": 0.9,
    "l": null,
-   "bytes": 8612,
+   "bytes": 7776,
    "info": {
     "src": "S/sheets rustling.wav",
     "gain_db": 10.7,
-    "peak": 0.92,
+    "peak": 0.9,
     "phone_db": -19.4
    }
   },
@@ -265,14 +265,14 @@
    }
   },
   "r_mwqfou_1": {
-   "d": 0.86,
+   "d": 0.27,
    "l": null,
-   "bytes": 7358,
+   "bytes": 2760,
    "info": {
-    "src": "S/step stool opened 2.wav",
-    "gain_db": 9.1,
-    "peak": 0.92,
-    "phone_db": -18.8
+    "src": "146982",
+    "gain_db": 2.9,
+    "peak": 0.89,
+    "phone_db": -16.7
    }
   }
  },
@@ -289,7 +289,7 @@
   "r_mwqcha_5": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep5 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 กดยอดแหลมร้อยละ 0.22 ของไฟล์ ปรับความดัง +10.0 dB รอบ 392",
   "r_mwqbon_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothland ใช้เป็นขึ้นไปบนเตียง ที่นอนยุบ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.60 กดยอดแหลมร้อยละ 3.24 ของไฟล์ ปรับความดัง +18.4 dB รอบ 392",
   "r_mwqblk_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sheets rustling.wav ใช้เป็นดึงผ้าห่มขึ้นห่ม ตัดวินาทีที่ 20.30 ถึง 21.60 กดยอดแหลมร้อยละ 0.14 ของไฟล์ ปรับความดัง +26.0 dB รอบ 392",
-  "r_mwqblk_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sheets rustling.wav ใช้เป็นเลิกผ้าห่มออก ตัดวินาทีที่ 24.40 ถึง 25.40 กดยอดแหลมร้อยละ 0.39 ของไฟล์ ปรับความดัง +10.7 dB รอบ 392",
+  "r_mwqblk_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sheets rustling.wav ใช้เป็นเลิกผ้าห่มออก ตัดวินาทีที่ 24.50 ถึง 25.40 กดยอดแหลมร้อยละ 0.43 ของไฟล์ ปรับความดัง +10.7 dB รอบ 392",
   "r_mwqsof_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 2.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.15 ถึง 1.00 กดยอดแหลมร้อยละ 0.23 ของไฟล์ ปรับความดัง +21.8 dB รอบ 392",
   "r_mwqsof_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 3.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.17 ถึง 0.85 กดยอดแหลมร้อยละ 0.17 ของไฟล์ ปรับความดัง +19.7 dB รอบ 392",
   "r_mwqsof_3": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 4.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.07 ถึง 0.87 กดยอดแหลมร้อยละ 1.86 ของไฟล์ ปรับความดัง +16.2 dB รอบ 392",
@@ -301,6 +301,6 @@
   "r_mwqchu_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairscuff ใช้เป็นลุกจากเก้าอี้ เก้าอี้ครูดพื้น ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.20 ถึง 1.55 ปรับความดัง +10.4 dB รอบ 392",
   "r_mwqfol_1": "Freesound เลขเสียง 146982 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-01.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146982/) ใช้เป็นนั่งลงบนเก้าอี้พับได้ของโรงหนัง ตัดวินาทีที่ 0.70 ถึง 1.48 กดยอดแหลมร้อยละ 0.76 ของไฟล์ ปรับความดัง +3.9 dB รอบ 392",
   "r_mwqfol_2": "Freesound เลขเสียง 146983 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-02.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146983/) ใช้เป็นนั่งลงบนเก้าอี้พับได้ของโรงหนัง ตัดวินาทีที่ 0.27 ถึง 1.32 กดยอดแหลมร้อยละ 0.73 ของไฟล์ ปรับความดัง +5.6 dB รอบ 392",
-  "r_mwqfou_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/step stool opened 2.wav ใช้เป็นลุกแล้วเบาะเก้าอี้โรงหนังดีดพับขึ้น ตัดวินาทีที่ 0.05 ถึง 0.91 กดยอดแหลมร้อยละ 0.61 ของไฟล์ ปรับความดัง +9.1 dB รอบ 392"
+  "r_mwqfou_1": "Freesound เลขเสียง 146982 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-01.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146982/) ใช้เป็นลุกแล้วเบาะเก้าอี้โรงหนังดีดพับขึ้นชนพนัก ตัดวินาทีที่ 0.74 ถึง 1.01 กดยอดแหลมร้อยละ 1.67 ของไฟล์ ปรับความดัง +2.9 dB รอบ 392"
  }
 }

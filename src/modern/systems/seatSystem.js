@@ -3,7 +3,7 @@
    1 ปุ่ม Z ปุ่มเดียวของทุกท่านั่ง นอน ลุก (lifeSystem.js floorSit ถามไฟล์นี้ก่อนนั่งพื้น) Enter ใช้กับสิ่งที่มือทำเท่านั้น (ห่มผ้า หยิบรีโมต)
    2 เตียง: ก้าวขึ้นไปบนที่นอนได้เลย มีเสียงที่นอนยุบและเสียงก้าวของที่นอน กด Z นอน นอนนิ่งแล้วหลับเอง กด Z ลุก นั่งขอบเตียงแล้วเท้าลงพื้น ยืนข้างเตียงแล้วกด Z คือนั่งพื้น
      โซฟา เก้าอี้ ม้านั่ง เก้าอี้โรงหนัง: เดินไปถึงแล้วกด Z ตัวไปอยู่บนที่นั่งนั้นจริง ลุกแล้วกลับมายืนหน้าที่นั่ง กดเดินชนซ้ำคือเหยียบขึ้นไป มีเสียงเหยียบของผิวนั้น
-   3 ของใหม่ไม่ต้องเขียนเพิ่ม: ช่องที่ชุดอาคารบอกว่าชนแล้วเป็น bed หรือ sofa (ช่องที่สามของ L) เป็นที่นอนหรือที่นั่งเองทุกชุด จุด mwbench ที่ไม่มีของตั้งคือเก้าอี้ตรงนั้น ม้านั่งและเตียงที่ผู้บงการสร้างเองใช้ทางเดียวกัน (HOOK.mkSeat)
+   3 ของใหม่ไม่ต้องเขียนเพิ่ม: ช่องที่ชุดอาคารบอกว่าชนแล้วเป็น bed หรือ sofa (ช่องที่สามของ L) เป็นที่นอนหรือที่นั่งเองทุกชุด จุด mwbench ที่ไม่มีของตั้งคือเก้าอี้ตรงนั้น ม้านั่งและเตียงที่ผู้บงการสร้างเองใช้ทางเดียวกัน (HOOK.mkSeatXY)
    4 คนรอบตัวได้ยินเสียงเดียวกัน รหัส mwqs0 ถึง 4 นั่ง mwqu0 ถึง 4 ลุก mwqb1 mwqb2 ห่มผ้าและเลิกผ้าห่ม mwqo0 mwqo1 เหยียบขึ้น เสียงก้าวบนที่นั่งทุกเครื่องคิดจากพิกัดเอง
    5 เลขที่นั่งของโรงหนังคิดจากผังจริง (cineAt) แถว A อยู่หน้าสุด เลข 1 ถึง 14 จากซ้ายของจอ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
@@ -14,11 +14,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fx=(g,at,gn)=>{try{const A=AUS();return !!(A&&A.fx&&A.fx(g,at||0,gn))}catch(e){return false}},fxi=(g,i,at,gn)=>{try{const A=AUS();return !!(A&&A.fxi&&A.fxi(g,i,at||0,gn))}catch(e){return false}},net=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}};
  /* ---------- ชนิดของที่นั่ง: n ชื่อ  i เลขรหัสเสียงให้คนรอบตัว  sf รหัสพื้นตอนเหยียบ  pn ชื่อพื้น  set ชุดเสียงก้าว  r อัตรา  g ความดัง  s เสียงนั่ง  u เสียงลุก ([ชุดเสียง, เริ่มวินาที, ความดัง]) ---------- */
  const CL={
-  bed:{n:'เตียง',i:0,sf:'mwqbd',pn:'ที่นอน',set:'mwqstb',r:1,g:.34,s:[['mwbed',0],['mwbed',.7]],u:[['mwrise',0],['mwzup',.75]]},
-  sofa:{n:'โซฟา',i:1,sf:'mwqsf',pn:'เบาะโซฟา',set:'mwqstb',r:.92,g:.32,s:[['mwqsof',0]],u:[['mwqsou',0]]},
-  chair:{n:'เก้าอี้',i:2,sf:'mwqch',pn:'เก้าอี้',set:'mwqstc',r:1,g:.34,s:[['mwqchl',0],['mwqchc',.16]],u:[['mwqchu',0]]},
-  bench:{n:'ม้านั่ง',i:3,sf:'mwqbn',pn:'ม้านั่ง',set:'m5wod',r:1,g:.3,s:[['mwzsit',0,0,12]],u:[['mwzup',0]]},
-  cine:{n:'เก้าอี้โรงหนัง',i:4,sf:'mwqcn',pn:'เบาะเก้าอี้โรงหนัง',set:'mwqstb',r:1.06,g:.3,s:[['mwqfol',0]],u:[['mwqfou',0]]}};
+  bed:{n:'เตียง',i:0,sf:'mwqbd',pn:'ที่นอน',set:'mwqstb',r:1,g:.2,s:[['mwbed',0],['mwbed',.7]],u:[['mwrise',0],['mwzup',.75]]},
+  sofa:{n:'โซฟา',i:1,sf:'mwqsf',pn:'เบาะโซฟา',set:'mwqstb',r:.92,g:.2,s:[['mwqsof',0]],u:[['mwqsou',0]]},
+  chair:{n:'เก้าอี้',i:2,sf:'mwqch',pn:'เก้าอี้',set:'mwqstc',r:1,g:.23,s:[['mwqchl',0],['mwqchc',.16]],u:[['mwqchu',0]]},
+  bench:{n:'ม้านั่ง',i:3,sf:'mwqbn',pn:'ม้านั่ง',set:'m5wod',r:1,g:.5,s:[['mwzsit',0,0,12]],u:[['mwzup',0]]},
+  cine:{n:'เก้าอี้โรงหนัง',i:4,sf:'mwqcn',pn:'เบาะเก้าอี้โรงหนัง',set:'mwqstb',r:1.06,g:.2,s:[['mwqfol',0]],u:[['mwqfou',0]]}};
  const ups=q=>q.c==='bed'?'mwqbon':'mwqchl';
  /* U สถานะของเรา  e ขอบที่เพิ่งแตะ  ed กำลังนั่งขอบเตียงก่อนลงพื้น  kt กดปุ่มล่าสุด  lst ที่นั่งที่เหยียบอยู่ล่าสุด  rn เลขที่นั่งที่เพิ่งบอก */
  const U={e:{k:'',t:0},ed:null,kt:0,lst:'',rn:'',hT:0};
@@ -27,7 +27,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const N8=[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]];
  /* ---------- ช่องนี้เป็นที่นั่งหรือที่นอนไหม ---------- */
  const inAt=(x,y)=>{for(const d of N8){const a=DS.arAt(x+d[0],y+d[1]);if(a&&DS.walkAt(x+d[0],y+d[1]))return a.ind===1}return false};
- const at=(x,y)=>{try{if(!Number.isInteger(x)||!Number.isInteger(y))return null;const p=W1.loc(x,y);
+ const at=(x,y)=>{try{if(!Number.isInteger(x)||!Number.isInteger(y))return null;if(HOOK.mkSeatXY){const k=HOOK.mkSeatXY(x,y);if(k)return {c:k.bed?'bed':'bench',n:k.bed?'เตียง':'ม้านั่ง',k:'mk'+k.w.mk+'_'+k.w.pi,mk:1}}const p=W1.loc(x,y);
    if(p){if(W1.tileAt(x,y)!==T.FIXT)return null;for(const z of W1.CZ){const f=(z.fx||[]).find(a=>p[0]>=a[0]&&p[0]<=a[2]&&p[1]>=a[1]&&p[1]<=a[3]);if(f)return f[4]==='เตียง'?{c:'bed',n:f[4],k:'c'+z.id+'b',co:1}:f[4]==='โซฟา'?{c:'sofa',n:f[4],k:'c'+z.id+'s',co:1}:null}return null}
    const z=DS.zAt(x,y);if(!z||!z.G||z.G[(y-z.Y0)*z.NW+x-z.X0]!==T.FIXT)return null;const a=DS.arAt(x,y);if(!a||a.bk!=='bed'&&a.bk!=='sofa')return null;
    const hs=/^khs[1-7]$/.test(a.kit||''),c=a.bk==='bed'?'bed':hs?(W.some(w=>w&&w.kid===a.kid&&w.npc==='mwes'&&w.v&&Math.abs(w.x-x)<=4&&Math.abs(w.y-y)<=4)?'cine':'sofa'):a.kit==='pcine'&&W.some(w=>w&&w.kid===a.kid&&w.npc==='mwpst'&&Math.abs(w.x-x)<=5&&Math.abs(w.y-y)<=5)?'cine':inAt(x,y)?'chair':'bench';
@@ -40,7 +40,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ที่นั่งที่กด Z แล้วนั่งได้ตอนนี้ [x,y,ข้อมูล] หรือ null  อยู่บนของนั้นก่อน แล้วที่นั่งที่ติดตัว (เตียงต้องขึ้นไปก่อน) ตั๋วหนังเลขตรงได้ก่อน */
  const find=()=>{try{const c=at(S.x,S.y);if(c)return [S.x,S.y,c];let b=null,bs=9;const tk=CPL()&&CPL().TKT?CPL().TKT():null;N8.forEach((d,i)=>{const x=S.x+d[0],y=S.y+d[1],q=at(x,y);if(!q||q.c==='bed')return;let s=i<4?1:2;if(q.c==='cine'&&tk){const m=cineAt(x,y,q);if(m&&m.hl===tk.hl&&m.row===tk.row&&m.no===tk.no)s=0}if(s<bs){bs=s;b=[x,y,q]}});if(b)return b;const p=ptAt();return p?[p.x,p.y,p.q]:null}catch(e){bad('หาที่นั่ง',e);return null}};
  const bedBy=()=>N8.map(d=>{const q=at(S.x+d[0],S.y+d[1]);return q&&q.c==='bed'?{x:S.x+d[0],y:S.y+d[1]}:null}).find(Boolean)||null;
- const can=()=>{try{const L=LF();if(!MW.inMw||L&&L.L&&L.L.sit||MW.aboard())return '';const f=find(),mk=f?null:HOOK.mkSeat&&HOOK.mkSeat();return f?(f[2].c==='bed'?'นอนลง':'นั่งลง'):mk?(mk.bed?'นอนลง':'นั่งลง'):''}catch(e){return ''}};
+ const can=()=>{try{const L=LF();if(!MW.inMw||L&&L.L&&L.L.sit||MW.aboard())return '';const f=find();return f?(f[2].c==='bed'?'นอนลง':'นั่งลง'):''}catch(e){return ''}};
  /* ---------- โรงหนัง: แถวและเลขที่นั่งจากผังจริง หมุนอาคารแล้วยังถูก ---------- */
  const RW=['A','B','C','D','E','F'];
  const cineAt=(x,y,q)=>{try{q=q||at(x,y);if(!q||q.kit!=='pcine')return null;const P=W.filter(w=>w&&w.kid===q.kid&&w.npc==='mwpst'&&Number.isInteger(w.rw));let b=null,bd=99;for(const w of P){const d=Math.hypot(w.x-x,w.y-y);if(d<bd){bd=d;b=w}}if(!b)return null;
@@ -50,12 +50,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const whyNo=q=>{try{const L=LF();if(L.L.ex)return 'กำลังออกกำลังกายอยู่';const J=MW.sys.job;if(J&&J.active&&J.active())return 'เลิกงานก่อน กด G ดูงาน';if(q.hs){const E=ES();return E&&E.liveT?E.liveT(q.kid):''}if(q.kit==='pcine'&&q.c==='cine'){const m=myT(q.x,q.y,q);if(!m.t||m.t.kid!==q.kid)return 'ซื้อตั๋วที่เคาน์เตอร์ก่อน';if(!m.ok)return m.m&&m.m.hl!==m.t.hl?'ตั๋วของคุณอยู่โรง '+(m.t.hl+1):'ที่นั่งของคุณคือ'+m.t.st}return ''}catch(e){bad('ตรวจก่อนนั่ง',e);return ''}};
  const ring=(L,mk)=>{for(const a of L){if(a[3])fxi(a[0],a[3],a[1],a[2]||undefined);else fx(a[0],a[1],a[2]||undefined)}net(mk)};
  const mv=(x,y)=>{try{walk=false;goal=null}catch(e){}if(S.x===x&&S.y===y)return;posAllow();S.x=x;S.y=y;posNote();try{if(typeof HOOK.stepNet==='function')HOOK.stepNet()}catch(e){}};
- const sitOn=(x,y,q,o)=>{const L=LF();q=Object.assign({x,y},q);const no=whyNo(q);if(no){tell(no,1);return true}if((x!==S.x||y!==S.y)&&busyC(x,y)){tell('มีคนนั่งอยู่แล้ว',1);return true}const C=CL[q.c],f=x===S.x&&y===S.y?null:[S.x,S.y];mv(x,y);
-   L.L.sit=Object.assign({x,y,nap:false,t0:Date.now(),seat:q.c,w:q.n,k:q.k,kid:q.kid||'',bed:q.c==='bed'&&!(o&&o.kb)?1:0,fr:f},q.co?{home:1}:{},o||{});U.kt=Date.now();U.ed=null;D.sit++;if(q.c==='bed')D.bed++;ring(C.s,'mwqs'+C.i);if(q.co&&q.c==='bed')fx('mwltof',1.6);
+ const sitOn=(x,y,q)=>{const L=LF();q=Object.assign({x,y},q);const no=whyNo(q);if(no){tell(no,1);return true}if((x!==S.x||y!==S.y)&&busyC(x,y)){tell('มีคนนั่งอยู่แล้ว',1);return true}const C=CL[q.c],f=x===S.x&&y===S.y?null:[S.x,S.y];mv(x,y);
+   L.L.sit=Object.assign({x,y,nap:false,t0:Date.now(),seat:q.c,w:q.n,k:q.k,kid:q.kid||'',bed:q.c==='bed'&&!q.mk?1:0,fr:f},q.co?{home:1}:{});U.kt=Date.now();U.ed=null;D.sit++;if(q.c==='bed')D.bed++;ring(C.s,'mwqs'+C.i);if(q.co&&q.c==='bed')fx('mwltof',1.6);
    const h=q.c==='bed'?MW.hint('bed392','Enter ห่มผ้า Z ลุก','แตะ ห่มผ้า หรือ ลุกจากเตียง'):q.c==='sofa'||q.hs?MW.hint('sofa392','Enter หยิบรีโมต Z ลุก','แตะ รีโมตโทรทัศน์ หรือ ลุกจากโซฟา'):MW.hint('seat392','Z ลุก','แตะ ลุก');if(q.kit==='pcine'&&q.c==='cine'){const C9=CPL();if(C9&&C9.onSeat)C9.onSeat()}else if(h)tell(h.trim());return true};
  /* lifeSystem.js เรียกตอนกด Z ขณะยืน: true = จัดการแล้ว  false = ไม่มีที่นั่ง ให้นั่งพื้น */
- const down=()=>{try{const f=find();if(f)return sitOn(f[0],f[1],f[2]);const k=HOOK.mkSeat&&HOOK.mkSeat();if(k){const w=k.w;if((S.x!==w.x||S.y!==w.y)&&solidAt(w.x,w.y)){tell('นั่งตรงนั้นไม่ได้',1);return true}return sitOn(w.x,w.y,{c:k.bed?'bed':'bench',n:k.bed?'เตียง':'ม้านั่ง',k:'mk'+w.mk+'_'+w.pi},{kb:1})}
-   const b=bedBy();if(b){const h=MW.hint('bedby392','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วกด Z','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วแตะ นอนลง');if(h)tell(h.trim())}return false}catch(e){bad('นั่งลง',e);return false}};
+ const down=()=>{try{const f=find();if(f)return sitOn(f[0],f[1],f[2]);const b=bedBy();if(b){const h=MW.hint('bedby392','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วกด Z','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วแตะ นอนลง');if(h)tell(h.trim())}return false}catch(e){bad('นั่งลง',e);return false}};
  /* ลุก: เตียงนั่งขอบเตียงก่อนแล้วเท้าลงพื้น ที่นั่งอื่นยืนหน้าที่นั่ง  s ท่านั่งที่เพิ่งเลิก  q 1 = ถูกพาย้ายที่ไปแล้ว ไม่ต้องย้ายซ้ำ */
  const spot=s=>{if(s.fr&&free(s.fr[0],s.fr[1])&&Math.max(Math.abs(s.fr[0]-s.x),Math.abs(s.fr[1]-s.y))<=1)return s.fr;if(!at(s.x,s.y))return null;for(const d of N8)if(free(s.x+d[0],s.y+d[1]))return [s.x+d[0],s.y+d[1]];const V=new Set([s.x+','+s.y]),Q=[[s.x,s.y]];for(let h=0;h<Q.length&&h<80;h++)for(const d of N8){const x=Q[h][0]+d[0],y=Q[h][1]+d[1];if(V.has(x+','+y))continue;V.add(x+','+y);if(free(x,y))return [x,y];if(at(x,y))Q.push([x,y])}return null};
  const rise=(s,q)=>{try{const C=CL[s.seat]||CL.chair;D.up++;U.kt=Date.now();ring(C.u,'mwqu'+C.i);if(s.bl)fxi('mwqblk',2,0,.5);if(s.home&&s.seat==='bed'&&HM()&&HM().H&&HM().H.in)fx('mwlton',.9);if(q||S.x!==s.x||S.y!==s.y)return;const go=()=>{U.ed=null;if(S.x!==s.x||S.y!==s.y||!MW.inMw)return;const p=spot(s);if(p)mv(p[0],p[1])};if(s.seat==='bed'){const k=U.ed={t:Date.now(),x:s.x,y:s.y};setTimeout(()=>{if(U.ed===k)go()},750)}else go()}catch(e){bad('ลุก',e)}};
@@ -115,7 +114,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const selfT=()=>{const F=[],Q=(c,w)=>{if(!c)F.push(w)};try{const A=AUS();for(const c in CL){const q=CL[c];Q(q.s.length&&q.u.length&&q.sf&&q.pn,'ชนิดที่นั่งไม่ครบ '+c);if(A&&A.GRP9)q.s.concat(q.u).forEach(a=>Q(!!A.GRP9[a[0]],'ไม่มีชุดเสียง '+a[0]))}if(A&&A.PLA9)CODES.forEach(c=>Q(!!A.PLA9[c],'รหัสเสียงให้คนรอบตัวไม่ครบ '+c));
    const P=MW.sys.cplan;if(P&&P.K)Object.keys(P.K).forEach(k=>{const d=P.K[k],wall=d.M.some(r=>r.includes('%'));if(!wall)return;Object.keys(d.L).forEach(ch=>{const l=d.L[ch];if((l[2]==='bed'||l[2]==='sofa')&&d.M.some(r=>r.includes(ch)))Q(l[3]&&l[3].ind===1,'ชุด '+k+' ที่นั่งในอาคารไม่บอกว่าอยู่ในอาคาร')})});
    ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))})}catch(e){F.push('ข้อทดสอบพัง '+e.message)}return F};
- MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,rise,key,ctx,gate,surf,where,posT,eatNo,tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
+ MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,rise,key,ctx,gate,surf,where,posT,eatNo,nap9:tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
   init:()=>{put();gPut()},start:()=>{put()},leave:()=>{U.ed=null;U.rn='';U.e.k=''},
   tick:now=>{if(now-(U.nT||0)>=2000){U.nT=now;gPut();nPut()}if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ที่นั่ง: '+w))}catch(e){is.push('โลกปัจจุบัน ที่นั่ง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -123,7 +122,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const R=(id,w,f,fix,o)=>MW.rule(id,w,f,fix,Object.assign({sys:'seat'},o||{}));
  R('st_api','ที่นั่ง เตียง พื้นเหยียบ และปุ่ม Z ลงทะเบียนครบ',()=>ok()&&gOk(),()=>{put();gPut()},{g:1500});
  R('st_pos','นั่งหรือนอนอยู่ ตัวต้องอยู่บนที่นั่งนั้น และนั่งอยู่ในโลกปัจจุบัน',()=>{const L=LF(),s=L&&L.L?L.L.sit:null;return !s||!s.seat||MW.inMw&&!!CL[s.seat]&&s.x===S.x&&s.y===S.y},()=>{const L=LF();if(L&&L.L)L.L.sit=null},{g:2500});
- R('st_nap','หลับอยู่บนที่นั่งไม่เกินเวลา เตียงหลับได้จนเต็มอิ่ม',()=>{const L=LF(),s=L&&L.L?L.L.sit:null;return !s||!s.seat||!s.nap||s.bed||Date.now()-s.t0<NAPMAX+60000},()=>{const L=LF();if(L&&L.L&&L.L.sit)L.L.sit.nap=false});
+ R('st_nap','หลับอยู่บนที่นั่งไม่เกินเวลา เตียงหลับได้จนเต็มอิ่ม',()=>{const L=LF(),s=L&&L.L?L.L.sit:null;return !s||!s.seat||!s.nap||!!s.bed||Date.now()-s.t0<NAPMAX+60000},()=>{const L=LF();if(L&&L.L&&L.L.sit)L.L.sit.nap=false});
  R('st_ed','ลุกจากเตียงแล้วเท้าลงพื้นภายในสองวินาที',()=>!U.ed||Date.now()-U.ed.t<3000,()=>{U.ed=null});
  R('st_self','ทุกชนิดที่นั่งมีเสียงครบ และที่นั่งในอาคารทุกชุดรู้ว่าอยู่ในอาคาร',()=>!selfT().length,null,{s:1});
  R('st_err','ระบบที่นั่งไม่ผิดพลาดซ้ำ',()=>D.err<20,()=>{D.err=0;put()});
