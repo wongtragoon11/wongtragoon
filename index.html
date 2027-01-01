@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ชาวเมืองมีเสียงของตัวเอง ขับรถมาจอดหน้าร้าน เข้าไปซื้อของ และคุยด้วยได้">
-<meta name="ipo-build" content="1798793097818">
+<meta name="ipo-build" content="1798793438169">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -33727,7 +33727,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- ตู้เก็บของของหลังนั้น ---------- */
  const hc=k=>{let h=2166136261;for(const c of String(k)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return 'h'+h.toString(36).padStart(7,'0').slice(-4)},hs=()=>{const ST=STM();return ST&&ST.has()?ST.get('hs')||{}:{}},stL=k=>{const p=hc(k)+'_',o=hs();return Object.keys(o).filter(q=>q.startsWith(p)&&o[q]>0).map(q=>[q.slice(p.length),o[q]])},stN=k=>stL(k).reduce((a,b)=>a+b[1],0),stMax=k=>40+tier(k)*40,inm=id=>{const d=STM().MWI[id];return d?d.n:id},iun=id=>{const d=STM().MWI[id];return d?d.u:'ชิ้น'};
  const lost=()=>{const o=hs(),K=new Map();for(const q in o)if(o[q]>0){const p=q.slice(0,q.indexOf('_'));K.set(p,(K.get(p)||0)+o[q])}for(const k of X.me.keys())K.delete(hc(k));return [...K]};
- const canSt=id=>{const d=STM().MWI[id];return !!d&&d.mx>1&&id!=='noodleh'&&(hc('a')+'_'+id).length<=24};
+ const canSt=id=>{const d=STM().MWI[id];return !!d&&!['phone','wallet','noodleh'].includes(id)&&(hc('a')+'_'+id).length<=24};
  const stPut=(k,id)=>{const ST=STM();if(!canSt(id))return tell('ของชิ้นนี้เก็บในตู้ไม่ได้');if(stN(k)>=stMax(k))return tell('ตู้เต็มแล้ว ใส่ได้ '+stMax(k)+' ชิ้น');const q=hc(k)+'_'+id,ok=ST.tx(d=>{if(!(d.bag[id]>0)||(d.hs[q]|0)>=9999||!d.hs[q]&&Object.keys(d.hs).length>=300)return false;ST.why('mhst,in,'+id);d.bag[id]--;if(!d.bag[id])delete d.bag[id];d.hs[q]=(d.hs[q]|0)+1},true);if(ok){snd('hmput');tell('เก็บ'+inm(id)+'แล้ว')}else tell('เก็บไม่สำเร็จ ของยังอยู่ในกระเป๋า')};
  const stTake=(p,id)=>{const ST=STM(),q=p+'_'+id,mx=ST.mxOf(id),ok=ST.tx(d=>{if(!(d.hs[q]>0)||(d.bag[id]|0)>=mx||!d.bag[id]&&Object.keys(d.bag).length>=ST.kmax())return false;ST.why('mhst,out,'+id);d.hs[q]--;if(!d.hs[q])delete d.hs[q];d.bag[id]=(d.bag[id]|0)+1},true);if(ok){snd('hmput');tell('หยิบ'+inm(id)+'แล้ว')}else tell('หยิบไม่ได้ กระเป๋าเต็มหรือของหมด')};
  const store=(k,raw,i)=>{const p=raw?k:hc(k),ST=STM(),o=hs(),I9=Object.keys(o).filter(q=>q.startsWith(p+'_')&&o[q]>0).map(q=>[q.slice(p.length+1),o[q]]),B9=raw?[]:ST.bagList().filter(a=>canSt(a[0])),self=()=>{const x=mn?mn.i:0;store(k,raw,x)},it=I9.map(a=>({t:'หยิบ'+inm(a[0])+' ในตู้มี '+a[1]+' '+iun(a[0]),f:()=>{stTake(p,a[0]);self()}})).concat(B9.map(a=>({t:'เก็บ'+inm(a[0])+' ในกระเป๋ามี '+a[1]+' '+iun(a[0]),f:()=>{stPut(k,a[0]);self()}})));if(!it.length)it.push({t:'ไม่มีของ',f:()=>tell('ไม่มีของ')});it.push({t:'ปิดตู้',f:()=>{shutM();tell('ปิดตู้')}});menu('ตู้เก็บของ '+I9.reduce((a,b)=>a+b[1],0)+(raw?' ชิ้น':' จาก '+stMax(k)+' ชิ้น'),it,{i:Math.min(i|0,it.length-1),mw:'estate',ent:x=>{if(x&&x.f)x.f()}})};
