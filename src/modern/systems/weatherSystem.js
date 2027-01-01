@@ -80,7 +80,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const shel=()=>{try{if(!EAR.in){/* รอบ 318: ฟังแทนเพื่อน ดูแต่พื้นที่เขายืน พาหนะของตัวเองไม่เกี่ยว */const C9=MW.sys.car;if(C9){if(C9.C&&C9.C.on)return C9.C.wp>.5?'cabo':'cab';if(C9.RD&&C9.RD.on)return C9.RD.wp>.5?'cabo':'cab'}
    const B9=MW.sys.bike;if(B9&&B9.B&&B9.B.on)return 'ride';const P9=MW.sys.phone;if(P9&&P9.RD&&P9.RD.ph==='ride')return 'ride';
    const T9=MW.sys.train;if(T9&&T9.TR&&T9.TR.on)return 'trn';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'trn'}
-   const k=MW.surf(S.x,S.y);if(OPEN[k])return '';if(ROOF[k])return 'roof';if(k==='m6rs_coach')return 'trn';return 'in'}catch(e){return 'in'}};
+   {const P9=MW.sys.pool,q9=P9?P9.out():null;if(q9!==null)return q9?'':'in'}/* รอบ 389: อยู่ในน้ำ ดูว่าสระกลางแจ้งหรือในอาคาร */const k=MW.surf(S.x,S.y);if(OPEN[k])return '';if(ROOF[k])return 'roof';if(k==='m6rs_coach')return 'trn';return 'in'}catch(e){return 'in'}};
  /* ---------- เสียงฝน: 3 ลูปไล่ตามความแรง และลูปฝนบนหลังคาหรือบนร่ม ผ่านตัวจัดชั้นลูปเดียวกับเสียงจราจร (HOOK.bedSet)
     ความดังของทุกไฟล์ (ค่ากลางช่วง 50 มิลลิวินาที) วัดตอนสร้างเสียง build266 / lvDb ความดังที่ผู้เล่นได้ยินกลางแจ้ง ฝนหนักดังใกล้เคียงเสียงรถชั่วโมงเร่งด่วน (ค่ากลาง -26 เดซิเบล วัดรอบ 265) แต่เบากว่าเสียงเท้า (-22) และรถที่ผ่านหน้า ---------- */
  const BEDS=[['mwwxa','r_wxrna_1',-19.9],['mwwxb','r_wxrnb_1',-20.4],['mwwxc','r_wxrnc_1',-20.2]],BR=['mwwxr','r_wxrof_1',-21.7];
@@ -120,8 +120,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const wetRate=(I,sh,um)=>sh!==''&&sh!=='ride'?0:I<.03?0:(I>=.6?2.5:I>=.33?1.1:.55)*(um&&sh===''?.12:1);/* ต่อวินาที เต็ม 100 */
  const dryRate=(sh,m)=>sh===''||sh==='ride'?DRY(m)*100*.8*rate()/60:100/240;
  const bwTick=(now,c,sh)=>{const dt=cl((now-(BW.t||now))/1000,0,5);BW.t=now;const r=wetRate(c.I,sh,UM.up);BW.w=cl(BW.w+(r>0?r:-dryRate(sh,c.m))*dt,0,100);
-  if(!BW.on&&BW.w>=50){BW.on=1;BW.eT=now;MW.tell(TX.bwet)}else if(BW.on&&BW.w<=5){BW.on=0;MW.tell(TX.bdry)}
-  if(BW.on&&now-BW.eT>=30000){BW.eT=now;try{const L9=MW.sys.life;if(L9&&L9.add)L9.add({ene:-5})}catch(e){}}};
+  if(!BW.on&&BW.w>=50){BW.on=1;BW.eT=now;MW.tell(TX.bwet)}else if(BW.on&&BW.w<=5){BW.on=0;BW.sw=0;/* รอบ 389: เปียกจากสระ */MW.tell(TX.bdry)}
+  if(r>0&&!MW.inWater())BW.sw=0;if(BW.on&&!MW.inWater()/* รอบ 389: อยู่ในสระไม่หนาวแบบตากฝน */&&now-BW.eT>=30000){BW.eT=now;try{const L9=MW.sys.life;if(L9&&L9.add)L9.add({ene:-5})}catch(e){}}};
  const bodyTxt=()=>BW.on?TX.bwet:'';
  /* ---------- ประกาศเมื่ออากาศเปลี่ยน (พูดเฉพาะตอนเปลี่ยน ครั้งละคำสั้นๆ) ---------- */
  const msgOf=(c,r)=>{const l=lvOf(c.I);if(WX.lv===null||WX.rg!==r){WX.rg=r;WX.lv=l;WX.hv=l>=3?1:0;WX.sn=1;return ''}const was=WX.lv;WX.lv=l;let t='';

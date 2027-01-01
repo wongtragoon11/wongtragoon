@@ -17,7 +17,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const heal=()=>{const k=ill();if(!k)return false;const ok=ST().tx(d=>{d.ilK=0;d.ilT=0;d.ilM=0},true);if(ok){H.cure++;tell('หาย'+(k===1?'ไข้':'ดี')+'แล้ว')}return ok};
  /* นับเวลาที่ทำร้ายร่างกายต่อเนื่อง ครบแล้วจึงมีโอกาสป่วย ป่วยได้ไม่เกินหนึ่งครั้งต่อ 6 ชั่วโมงของเมืองหลังหาย */
  const WAIT={wet:180000,hun:240000,thi:240000,ene:240000};
- const live=dt=>{const wet=(()=>{try{return !!MW.sys.wx.BW.on}catch(e){return false}})(),low={wet,hun:get('hun')<=150,thi:get('thi')<=150,ene:get('ene')<=100};
+ const live=dt=>{const wet=(()=>{try{return !!MW.sys.wx.BW.on&&!MW.sys.wx.BW.sw/* รอบ 389: เปียกเพราะว่ายน้ำไม่ใช่ตากฝน ไม่ทำให้ป่วย */}catch(e){return false}})(),low={wet,hun:get('hun')<=150,thi:get('thi')<=150,ene:get('ene')<=100};
    for(const k of Object.keys(WAIT)){H.c[k]=low[k]?H.c[k]+dt:Math.max(0,H.c[k]-dt*2);if(H.c[k]<WAIT[k])continue;H.c[k]=0;if(Date.now()-H.last<900000)continue;const p=k==='wet'?(get('vcT')>now9()?.1:.5):.6;if(H.rnd()<p){fall({wet:1,hun:2,thi:3,ene:4}[k]);return}}};
  const tick=now=>{if(now-H.t<1000)return;const dt=Math.min(5000,now-(H.t||now));H.t=now;if(!MW.inMw||!ST().has())return;const k=ill(),t=now9();
    if(k){if(get('ilM')?t-get('ilM')>=MED:t-get('ilT')>=HEAL){heal();return}if(!get('ilM')){H.acc+=dt;if(H.acc>=60000){H.acc-=60000;const v=get('ene');if(v>300)ST().set('ene',v-1)}}return}live(dt)};/* เพลียเพิ่มนาทีละ 0.1 คะแนน ไม่ต่ำกว่า 30 */
