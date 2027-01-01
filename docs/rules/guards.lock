@@ -1849,6 +1849,7 @@ reg B388-04 = 1
 reg B388-05 = 1
 reg B388-06 = 1
 reg B388-07 = 1
+reg B388-08 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
