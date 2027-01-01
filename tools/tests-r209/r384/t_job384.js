@@ -60,5 +60,5 @@ const M = 'window.__MW', CR = M + '.sys.career', JB = M + '.sys.job', JZ = M + '
   await at('mw3'); await A.ev(`(()=>{const i=W.findIndex(w=>w&&w.jz===1&&w.z==='mw3');W.splice(i,1);return 1})()`); const b0 = await A.ev(`${M}.G.filter(g=>/^jz_/.test(g.id)).map(g=>[g.id,!!g.ok()])`); await wait(A, `${M}.G.filter(g=>/^jz_/.test(g.id)).every(g=>g.ok())`, 15000); const b1 = await A.ev(`${M}.G.filter(g=>/^jz_/.test(g.id)).map(g=>[g.id,!!g.ok()])`);
   T('ง1 จุดรับงานของเมืองหายไป ตัวกันฟ้อง แล้วตัวซ่อมวางคืนเอง', b0.some(a => !a[1]) && b1.length === 3 && b1.every(a => a[1]), [b0, b1]);
   for (const q of [rd2, rd1, md]) K.on({ id: q.id, on: 0 }); await wait(A, `(window.__MK350.pull(),!${D}.ZD.has(${J(NT)}))`, 15000); await sleep(6000); const ru = await rules(A), ck = await chk(A); T('ง2 ลบเมืองที่สร้างแล้วตัวกันทุกตัวเงียบ ไม่มีข้อความเสีย คอนโซลสะอาด', !ru.bad.length && ru.err === 0 && !ck.length && !badSay(ALL).length && !A.errs().length, { ru, ck, bad: badSay(ALL).slice(0, 4), er: A.errs().slice(0, 3) });
-  done();
+  await H.close(); process.exit(done('รอบ 384 งานเดิมทำได้ทุกเมือง') ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
