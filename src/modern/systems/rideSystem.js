@@ -159,8 +159,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const selfT=()=>{const F=[],T=(c,w)=>{if(!c)F.push(w)};try{const M=adj(),Z=CAP()&&CAP().zones?Array.from(CAP().zones.keys()):[];if(Z.length){let no=0;Z.forEach(a=>Z.filter((b,i)=>i%5===0).forEach(b=>{if(a===b)return;const o=CAP().zones.get(b),d={z:b,x:o.X0+300,y:o.Y0+250},k=CAP().zones.get(a).o.k;(k==='c'?['E','W','N','S']:k==='t'?['W','S']:['E','W']).forEach(h=>{if(!Object.values(M[a]||{}).length||!nextDir(a,h,d))no++})}));T(no===0,'แท็กซี่หาทางไปบางย่านไม่ได้ '+no)}
     {const f=CPL()&&CPL().fare;T(!f||f('bus',0)===BF,'ค่ารถเมล์เริ่มต้นสองไฟล์ไม่ตรงกัน')}T(CAPD<(TF().DW0+TF().DW1+10000),'เวลารอคนขึ้นนานกว่าที่ตัวกันยอม');for(let i=0;i<40;i++){const q=seats({id:'t'+i,P:{len:12}});T(q.n===9&&q.o.length===18&&q.o.filter(x=>!x).length>=3,'เบาะในรถเมล์ผิด '+i)}
     ['ถึงอีกฝั่งของถนนแล้ว','ขึ้นบันไดสะพานลอย','รถเมล์จอดที่ป้ายแล้ว ไปทางเหนือ','ขึ้นแท็กซี่แล้ว ไปวัด','ลงแล้ว ที่ทางเท้า','นั่งเบาะซ้ายแถว 2','รถออกแล้ว','ถึงป้ายรถเมล์ กด Enter ลง'].forEach(t=>T(!MW.txtBad(t),'ข้อความเสีย '+t))}catch(e){F.push('ตัวตรวจรถรับส่งพัง '+e.message)}return F};
+ /* ---------- ข่าว F5 รอบ 388 เปิดคู่มือเมืองหลวงเรื่องการเดินทาง (ข้อความอยู่ที่ GD385B ใน capitalSystem.js ที่เดียว) ---------- */
+ const H388='รอบ 388: รถเมล์ แท็กซี่ และสะพานลอยเป็นของจริง',NB388=['รถเมล์มาจอดรับที่ป้าย ขึ้นไปเดินหาเบาะนั่งได้ นั่งแล้วรถค่อยๆ ออก จอดตามป้าย','แท็กซี่ขับมารับถึงจุดจอด วิ่งตามถนนจริงไปส่ง ลงกลางทางได้','ค่ารถคิดตามระยะทาง รถเมล์เริ่ม 8 บาท แท็กซี่เริ่ม 35 บาท','สะพานลอยเดินข้ามทีละก้าว ไม่ต้องรอไฟ'];
+ const gOpen388=()=>{try{CAP().gSub385(1)}catch(e){bad('เปิดคู่มือการเดินทาง',e)}},newsOk388=()=>{try{return NEWS.filter(n=>n&&n.gd==='r388').length===1&&!!window.__GOPEN&&window.__GOPEN.r388===gOpen388}catch(e){return true}};
+ const nPut388=()=>{try{const G=window.__GOPEN=window.__GOPEN||{};G.r388=gOpen388;if(!MW.started||typeof NEWS==='undefined'||!Array.isArray(NEWS)||!NEWS.length)return 0;if(NEWS.some(n=>n&&n.gd==='r388'&&n.h===H388))return 0;newsFix();NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2027-01-02',c:[C_SYS],gd:'r388',h:H388,b:NB388.slice()});newsFix();return 1}catch(e){bad('ข่าวรอบ 388',e);return 0}};
  MW.reg('ride',{R,HL,RI,OV,RH,OVP,VO,on,off9,up9,sfAt,cab,bus,taxi,over,waiting,stTxt,key,tick,rx,stopOf,kerbPt,kerbAt,snap,seats,ocp,adj,nextDir,dropOf,docked,ahead,getIn,alight,dropH,rqSync,ovS,reset,back,selfT,
-  start:()=>{setTimeout(back,2500)},leave:reset,dgh:is=>{selfT().slice(0,3).forEach(w=>is.push('รถรับส่ง: '+w))}});
+  H388,NB388,gOpen388,nPut388,newsOk388,ALLT:()=>[H388,...NB388],
+  start:()=>{setTimeout(back,2500);nPut388();setTimeout(nPut388,3400)},leave:reset,dgh:is=>{selfT().slice(0,3).forEach(w=>is.push('รถรับส่ง: '+w))}});
  const Q=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'ride'},o||{}));
  Q('rsv_self','แท็กซี่หาทางไปได้ทุกย่านจากทุกย่าน เบาะรถเมล์และข้อความถูกต้อง',()=>selfT().length===0,null,{s:1});
  const onOk=()=>!RI.on||!!RI.u&&TF().LS().V.includes(RI.u)||RI.ms>0&&Date.now()-RI.ms<5000,lost=()=>{alight('รถคันนี้หมดระยะแล้ว คุณลงที่ทางเท้าใกล้สุด')};
@@ -173,4 +178,5 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  Q('rsv_over','เดินบนสะพานลอยไม่ค้างกลางทาง',()=>!OV.on||Date.now()-OV.t<4000,()=>{OV.t=Date.now();ovGo()},{g:1000});
  Q('rsv_rx','เครื่องนี้ได้ยินรถรับส่งที่ผู้เล่นคนอื่นเรียก',()=>window.__MWRDRX===rx,()=>{window.__MWRDRX=rx});
  Q('rsv_vo','เสียงเครื่องในรถรับส่งหยุดเมื่อลงจากรถ',()=>RI.on||!VO.v,()=>{vOff(1)},{g:1500});
+ Q('rsv_news','ข่าวรอบ 388 อยู่ครบและเปิดคู่มือได้',()=>!MW.started||Date.now()-MW.started<9000||newsOk388(),()=>{nPut388()},{g:4000});
 })()}catch(e){console.error('R388 ride',e);try{bugLog('รอบ 388','รถรับส่งตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('ride','ตั้งไฟล์',e)}catch(x){}}

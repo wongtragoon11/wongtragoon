@@ -2,7 +2,7 @@
 // ชุดทดสอบรอบ 378 งาน ฉ ของเมืองหลวง (ผู้บงการสั่ง 1 ม.ค. 2570 15:15 ถนน 8 ช่องทาง ไฟแดงมีเสียง รถหนาแน่นทุกย่าน รถเมล์ในเมือง) แบบผู้เล่นจริงบนผืนจริงของเมืองหลวง
 // ก กราฟถนนและรถทุกผืน ไม่ซ้อน ไม่ค้าง ไม่หลุดถนน ไม่ฝ่าไฟ ใช้ครบสี่ช่อง   ข คนเดิน: เสียงเสา ข้อความไฟ ปุ่ม T เดินอัตโนมัติรอไฟแล้วข้าม
 // ค คนขับ: ขับอัตโนมัติหยุดหลังเส้นและไปต่อเอง ขับเองได้ยินไฟแดงและไฟเขียว   ง ป้ายรถเมล์ รถเมล์จอดจริง   จ รถวิ่งข้ามผืนต่อเนื่อง   ฉ ตัวกันเงียบ
-// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 26 ไม่ผ่าน 0
+// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 27 ไม่ผ่าน 0
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { T, done } = require('../r201/lib'), { boot, hear, rules, chk, setv, tx, sleep, badSay } = require('../r218/lib218');
 const RI = 'window.__MW.sys.ride.RI', SG = 'window.__MW.sys.sgnl', TT = 'window.__MW.sys.traffic', CC = 'window.__MW.sys.city', CR = 'window.__MW.sys.car', DD = 'window.__MW.sys.dist', NOW = 'window.__MW.sys.time.sNow()', J = JSON.stringify;
@@ -57,6 +57,9 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   await A.ev(`(()=>{const R=window.__W={run:[],box:0,j:new Set(),red:0,n:0,L:new Map()};R.iv=setInterval(()=>{try{const G=${TT}.rg(),L=${TT}.LS(),C=${CC};R.n++;for(const u of L.V){const l=G.lane[u.ln];if(!l)continue;if(l.nl===4&&u.v>2)R.j.add(l.j);if(u.why==='red')R.red++;const o=R.L.get(u.id);R.L.set(u.id,[u.ln,u.s,Date.now()]);if(!o||o[0]!==u.ln||Date.now()-o[2]>900)continue;for(const k of l.sg)if(k.J&&o[1]<=k.s&&u.s>k.s+1){const a=C.sgB(k,L.simT),b=C.sgB(k,L.simT-2500);if(a.c==='r'&&b.c==='r')R.run.push([u.id,u.ln,Math.round(u.s),a.left])}for(const k of l.sg)if(k.J&&!k.mid&&u.v<.2&&u.s>k.s+8&&u.s-u.P.len<k.e-3&&C.sgB(k,L.simT).c==='r'&&C.sgB(k,L.simT-15000).c==='r')R.box++}}catch(e){R.err=e.message}},250);return 1})()`);
   await sleep(92000); const w = await A.ev(`(clearInterval(window.__W.iv),{run:window.__W.run.slice(0,5),nr:window.__W.run.length,box:window.__W.box,j:Array.from(window.__W.j).sort(),red:window.__W.red,n:window.__W.n,err:window.__W.err||'',V:${TT}.LS().V.length})`);
   T('ก4 เฝ้ารถจริงครบหนึ่งรอบไฟ ไม่มีคันไหนฝ่าไฟแดง มีรถจอดรอไฟจริง', !w.err && w.nr === 0 && w.red > 50, w); T('ก5 รถวิ่งครบทั้งสี่ช่อง และไม่จอดขวางกลางสี่แยก', w.j.join() === '0,1,2,3' && w.box === 0, [w.j, w.box]);
+  // ข9 รอบ 387 (B387-03): คนข้ามทันทีที่ไฟคนเขียว 150 ครั้ง เวลาเริ่มคงที่ ไม่ขึ้นกับเวลาที่รัน รถที่ออกจากซอยติดทางข้ามและรถที่ค้างในแยกต้องไม่ถึงตัวคน
+  const x9 = await A.ev(`(()=>{const F=${TT},C=${CC},g=${J(gx)},cx=${cx},o=[0,0,0];for(let k=0;k<150;k++){const b=1798822800000+k*97000;let tw=0;for(let j=40;j<200&&!tw;j++)if(C.sgW(g.sig,b+j*1000).w&&!C.sgW(g.sig,b+j*1000-1000).w)tw=b+j*1000;if(!tw)continue;const go=tw+(k%7)*400,r=F.xwTry('mwc2',tw-35000,48,t=>{const i=Math.floor((t-go)/140);return {l:cx,t:i<0?g.b0-2:Math.min(g.b1+3,g.b0-1+i),me:1}});o[0]++;o[1]+=r[0];o[2]+=r[1]}return o})()`);
+  T('ข9 ข้ามตอนไฟคนเขียว 150 ครั้ง ไม่มีรถเบรกฉุกเฉินใส่คนและไม่มีรถทับ', x9[0] > 140 && x9[1] === 0 && x9[2] === 0, x9);
   // ---------- ง ป้ายรถเมล์ ----------
   const bs = await A.ev(`(()=>{const q=${SG}.gOf(),L=W.filter(w=>w&&w.npc==='mwbus'&&w.z==='mwc2');const w=L.find(w=>/E/.test(w.bln))||L[0];return {n:L.length,w:{x:w.x,y:w.y,n:w.n,ln:w.bln},s:q.G.bs[w.bln].s,sd:q.V.tileL(w.x-q.V.X0,w.y-q.V.Y0)===q.V.T.SIDE}})()`);
   T('ง1 ป้ายรถเมล์ครบสี่ทิศ อยู่บนทางเท้า มีชื่อถนนและทิศ', bs.n === 4 && bs.sd && /^ป้ายรถเมล์.+ขาไปทาง(เหนือ|ใต้|ตะวันออก|ตะวันตก)$/.test(bs.w.n), bs);
