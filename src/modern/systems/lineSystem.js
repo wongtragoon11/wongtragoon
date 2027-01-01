@@ -46,7 +46,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ptsOf=z=>{z.PT=[];const P=(n,l,t,ty,ex)=>DS.pt(z,n,l,t,ty,ex);
   P('บันไดขึ้นถนน (กด Enter ออกจากสถานี)',2,5,'mwlnx');P('ป้ายสายรถ เลือกที่หมายแล้วพาไป (กด Enter)',24,3,'mwlns');P('ม้านั่งในโถง (กด Enter นั่งพัก)',34,3,'mwlnt');P('ม้านั่งริมโถง (กด Enter นั่งพัก)',46,8,'mwlnt');P('ประตูกั้น เดินผ่านได้เลย จ่ายตอนออก',58,5);P('ป้ายสายรถในประตูกั้น (กด Enter)',72,3,'mwlns');
   z.ls.forEach(k=>{const L=LN[k],i=L.S.indexOf(z.zid);if(i<0||L.S.length<2)return;const b=rowB(z.ls.indexOf(k));P('ม้านั่งชานชาลา'+L.s+' (กด Enter นั่งพัก)',104,b+4,'mwlnt');
-   dirs(L,i).forEach(d=>[1,2].forEach(dn=>P('ประตูขึ้น'+L.s+'ไป'+term(L,d)+' ชานชาลา '+pfN(L,d)+' ประตู '+dn+' (กด Enter ขึ้นรถ)',dorX(d,dn),platR(z,k,d),'mwlnb',{lk:k,dr:d,dn})))});return z.PT};
+   dirs(L,i).forEach(d=>[1,2].forEach(dn=>P('ชานชาลา '+pfN(L,d)+' '+L.s+'ไป'+term(L,d)+' (กด Enter)',dorX(d,dn),platR(z,k,d),'mwlnb',{lk:k,dr:d,dn})))});return z.PT};
  /* ตู้โดยสาร: หนึ่งเขตต่อหนึ่งขบวน ทางเดินสามแถว เบาะเจ็ดที่ริมผนัง ประตูสองบาน */
  const SEAT=[3,6,11,14,18,25,28],DOR=[8,22];
  const mkC=(k,i,slot)=>{const L=LN[k],z=newZ('mwlc'+k.toLowerCase()+i,'ตู้โดยสาร'+L.s+' โลกปัจจุบัน',30000+slot*40,BX+500,32,7,'m6rs_coach',{ln:2,lk:k,tr:i,cabin:1});z.G.fill(T.WALL);DS.area(z,'w',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});DS.area(z,'c',{n:'ในตู้'+L.s,sf:'m6rs_coach'});DS.R(z,2,2,29,4,T.FLOOR,'c');DS.seal(z);z.arr=[DOR[0],3];
@@ -103,7 +103,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const getOff=w=>{try{const m=myT();if(!m)return;const {L,q}=m;if(!q.open)return tell((q.dock?(q.u<O0?'ประตูกำลังเปิด':'ประตูปิดแล้ว สถานีต่อไป '+nm(L.S[q.nx])):'รถวิ่งอยู่ ถึง'+nm(L.S[q.nx])+'อีก '+secT(q.left)),1);
    const id=L.S[q.i],z=sOf(id);if(!z)return;if(!go(z.X0+dorX(q.dir,w&&w.dn),z.Y0+platR(z,L.k,q.dir)))return tell('ลงรถไม่ได้ ลองใหม่',1);
    const a=PAY.leg&&PAY.leg.k===L.k?L.S.indexOf(PAY.leg.z):-1,n=a<0?1:legs(L,a,q.i);if(n>0){PAY.due=Math.min(5000,(PAY.on?PAY.due:0)+L.fare(n));if(L.k==='E')PAY.rn++;else PAY.ln++}PAY.on=1;PAY.leg=null;keep();AS.on=0;Q.off++;SD.z=z.id;SD.p=1;const hit=TRIP.z===id;if(hit)TRIP.z='';
-   tell('ลงที่สถานี'+nm(id)+(hit?' ที่หมายของคุณ':'')+' ค่าโดยสาร '+PAY.due+' บาท',1)}catch(e){bad('ลงรถ',e)}};
+   tell('ลงที่'+nm(id)+(hit?' ที่หมายของคุณ':'')+' ค่าโดยสาร '+PAY.due+' บาท',1)}catch(e){bad('ลงรถ',e)}};
  const seat=w=>{try{const L9=LF();if(!L9)return;if(L9.L.sit)return L9.sitEnd(1);if(w&&w.cs&&taken(w))return tell('เบาะนี้มีคนนั่งแล้ว',1);if(!near(w))return tell('เดินไปที่เบาะก่อน',1);AS.on=0;try{walk=false;goal=null}catch(e){}if(S.x!==w.x||S.y!==w.y){posAllow();S.x=w.x;S.y=w.y;posNote();try{if(HOOK.mpAct)HOOK.mpAct('mwtp')}catch(e){}}/* ก้าวสุดท้ายเข้าเบาะ ไม่เกินสองช่อง คนอื่นจึงรู้ว่าเบาะนี้มีคนนั่ง */L9.sitStart(0,{nm:w.cs?'เบาะ':'ม้านั่ง'})}catch(e){bad('นั่งเบาะ',e)}};
  /* ขึ้นรถแล้วไม่กดอะไร ตัวละครเดินไปนั่งเบาะว่างที่ใกล้สุดเอง (กฎเหล็กข้อ 62) กดเดินเองเมื่อไรเลิกทันที */
  const auto=now=>{if(!AS.on)return;const z=DS.here();if(!z||z.ln!==2){AS.on=0;return}if(!AS.w){if(S.x!==AS.x||S.y!==AS.y){AS.on=0;return}if(now<AS.t)return;const L=z.PT.filter(w=>w.cs&&!taken(w)).sort((a,b)=>Math.abs(a.x-S.x)-Math.abs(b.x-S.x));if(!L.length){AS.on=0;return}AS.w=L[0];AS.t=now+9000;try{goal=AS.w;walk=true}catch(e){AS.on=0}return}
@@ -120,7 +120,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const FARES=()=>['รถไฟฟ้า '+LN.E.fare(1)+' ถึง 47 บาท ตามจำนวนสถานี','รถไฟราง '+LN.R.fare(1)+' ถึง 20 บาท','รถไฟความเร็วสูง เริ่ม '+LN.H.fare(1)+' บาท สถานีละ 40 บาท','รถไฟฟ้าและรถไฟรางจอดทุกแผนที่ '+LN.E.S.length+' สถานี','ความเร็วสูงจอด '+LN.H.S.map(nm).join(' ')];
  const sign=()=>{try{const z=DS.here();if(!z||z.ln!==1)return;const bk=()=>sign();menu('ป้ายสายรถ',[{t:'ไปสถานีไหน เลือกแล้วพาไป',a:'to'},{t:'รถที่กำลังมา',a:'nx'},{t:'ค่าโดยสารและสถานีที่จอด',a:'fr'},{t:'วิธีนั่งรถไฟ',a:'how'},{t:'ปิดเมนู',a:'x'}],{mw:'lnsign',ent:x=>{if(!x)return;if(x.a==='to')return pickM();if(x.a==='nx')return MW.read('รถที่กำลังมา',nextL(z),'lnread',bk);if(x.a==='fr')return MW.read('ค่าโดยสาร',FARES(),'lnread',bk);if(x.a==='how')return MW.read('วิธีนั่งรถไฟ',HOW,'lnread',bk);mode='play';mn=null;tell('ปิดเมนู')}})}catch(e){bad('ป้ายสายรถ',e)}};
  /* ---------- คำบอกระหว่างทาง ---------- */
- const wh=z=>{try{if(z.ln!==2)return '';const L=LN[z.lk],q=at(L,z.tr,srv());if(!q)return '';return 'อยู่บน'+L.s+'ไป'+term(L,q.dir)+(q.dock?' จอดที่'+nm(L.S[q.i]):' ถึง'+nm(L.S[q.nx])+'อีก '+secT(q.left))}catch(e){return ''}};
+ const wh=z=>{try{if(z.ln!==2)return '';const L=LN[z.lk],q=at(L,z.tr,srv());if(!q)return '';return L.s+'ไป'+term(L,q.dir)+(q.dock?' จอดที่'+nm(L.S[q.i]):' ถึง'+nm(L.S[q.nx])+'อีก '+secT(q.left))}catch(e){return ''}};
  const AN={k:'',p:''};
  const say9=()=>{const z=DS.here();if(!z||!z.ln){AN.k='';AN.p='';return}const ms=srv();
   if(z.ln===2){const L=LN[z.lk],q=at(L,z.tr,ms);if(!q)return;if(q.dock&&q.u<O0)return;const k=L.k+z.tr+':'+q.j+(q.dock?'d':'r');if(k===AN.k)return;const first=!AN.k;AN.k=k;if(first&&q.dock&&!q.open)return;const id=L.S[q.dock?q.i:q.nx],me=TRIP.z===id?' ที่หมายของคุณ':'';if(q.dock)tell('ถึง'+nm(id)+'แล้ว'+me+(q.open?' ประตูเปิด':''));else tell('สถานีต่อไป '+nm(id)+me);return}
@@ -174,7 +174,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ALLT=()=>[H390,TT390,...NB390,...GD390,...HOW,...FARES(),...LN.E.S.map(nm),...Object.values(DO)];
  const missing=()=>cities().filter(id=>!LN.E.S.includes(id)||!LN.R.S.includes(id)||!SZ.get(id)||!UPT.get(id));
  const upBad=()=>{const o=[];UPT.forEach((w,id)=>{const c=CP.zones&&CP.zones.get&&CP.zones.get(id);if(c&&!c.g)return;const t=id==='mw1'?W1.tileL(w.x-W1.X0,w.y-W1.Y0):(z=>z?z.G[(w.y-z.Y0)*z.NW+w.x-z.X0]:-1)(DS.ZM[id]);if(!WK[t]||t===T.ROAD||t===T.CROSS)o.push(id)});return o};
- const selfT=()=>{const F=[],C=(c,w)=>{if(!c)F.push(w)};try{const m=missing();C(!m.length,'แผนที่ไม่มีสถานี '+m.join(' '));C(!upBad().length,'บันไดลงสถานีไม่อยู่บนที่เดินได้ '+upBad().join(' '));
+ const selfT=()=>{const F=[],C=(c,w)=>{if(!c)F.push(w)};try{const m=missing();C(!m.length,'แผนที่ไม่มีสถานี '+m.join(' '));C(!upBad().length,'บันไดลงสถานีไม่อยู่บนที่เดินได้ '+upBad().join(' '));C(['mwlnu','mwlnx','mwlns','mwlnb','mwlnd','mwlnt'].every(k=>MW.one381&&MW.one381[k]===1),'คนแน่นแล้วกดประตูรถไม่ถึงในครั้งเดียว');
    LK9.forEach(k=>{const L=LN[k];C(L.S.length>=2,L.n+'มีสถานีไม่ถึง 2');if(L.S.length<2)return;const C9=cyc(L);let pv=null;for(let t=0;t<C9*1000;t+=1000){const q=at(L,0,t);if(!q||!Number.isFinite(q.s)||q.i<0||q.i>=L.S.length||q.nx<0||q.nx>=L.S.length||(pv&&q.i!==pv.i&&q.i!==pv.nx)){F.push(L.n+' ตำแหน่งขบวนกระโดดที่วินาที '+t/1000);break}pv=q}
     L.S.forEach((id,i)=>dirs(L,i).forEach(d=>{const w=wait(L,i,d,0);if(!(w>0&&w<=C9/L.K+1))F.push(L.n+' รอรถที่'+nm(id)+'นานผิด '+w)}));C(L.fare(1)>0&&L.fare(40)<=535&&L.fare(3)>=L.fare(2),'ค่าโดยสาร'+L.n+'ผิด')});
    const R0=q=>q[0]+'-'+q[2]+'x'+q[1]+'-'+q[3];all().forEach(z=>{const q=zRow(z.id);Z.forEach(b=>{if(b.id===z.id||!Array.isArray(b.r)||!q)return;if(!(b.r[2]<q.r[0]||b.r[0]>q.r[2]||b.r[3]<q.r[1]||b.r[1]>q.r[3]))F.push('เขต '+z.id+' ทับ '+b.id+' '+R0(b.r))});z.PT.forEach(w=>{if(!WK[z.G[(w.y-z.Y0)*z.NW+w.x-z.X0]])F.push('จุดไม่อยู่บนที่เดินได้ '+w.n)})});
@@ -184,7 +184,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.reg('line',{LN,LK9,ORD,HST,CZ,SZ,UPT,USE,PAY,TRIP,AS,AN,Q,O0,O1,SEAT,DOR,MID,HLF,nm,cities,listOf,sync,at,docked,wait,dirs,term,pfN,platR,dorX,evs,snd,wh,goDown:enter,goUp:leave/* ชื่อ enter กับ leave เป็นช่องของแกนกลาง ห้ามใช้ */,board,getOff,seat,sign,pickM,lineM,plansOf,planT,lead,nextL,side,missing,upBad,find,selfT,zPut,zOk,auPut,auOk,ptPut,ptOk,gateIn,gateOut,HOW,FARES,GD390,ALLT,HND,DO,cyc,
   init:()=>{MW.npcPut(HND,DO);stepPut();load()},start:()=>{sync();gPut();setTimeout(()=>{gPut();nPut();auPut()},3500)},tick,ear:now=>snd(now),leave:()=>{off();AS.on=0},dgh:is=>{selfT().slice(0,8).forEach(w=>is.push('โลกปัจจุบัน รถไฟทุกแผนที่: '+w))}});
  const G9=(i,w,o,f,x)=>MW.rule(i,w,o,f,Object.assign({sys:'line'},x||{}));
- G9('ln_all','ทุกแผนที่ที่รถขับได้มีสถานี รถไฟฟ้าและรถไฟรางต่อถึง (กฎเหล็กข้อ 64)',()=>!MW.started||!missing().length,()=>{Q.sig='';sync()},{g:5000});
+ G9('ln_all','ทุกแผนที่ที่รถขับได้มีสถานีรถไฟ (กฎเหล็กข้อ 64)',()=>!MW.started||!missing().length,()=>{Q.sig='';sync()},{g:5000});
  G9('ln_zone','สถานีและตู้โดยสารอยู่ในตารางเขตครบ',()=>!MW.started||zOk(),()=>{zPut()},{g:1500});
  G9('ln_pt','บันไดลงสถานี ป้าย ประตูรถ และเบาะอยู่ครบ',()=>!MW.started||ptOk(),()=>{ptPut()},{g:1500});
  G9('ln_up','บันไดลงสถานีอยู่บนทางเท้าหรือที่เดินได้',()=>!MW.started||!upBad().length,()=>{upBad().forEach(id=>{const p=find(id,[300,300],280),w=UPT.get(id);if(p&&w){w.x=p[0];w.y=p[1]}})},{g:3000});
