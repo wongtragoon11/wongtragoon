@@ -5,11 +5,13 @@
  "files": [
   "FILE_MAP.md",
   "src/game/update-why.txt",
+  "src/modern/systems/capitalSystem.js",
   "src/modern/systems/trafficSystem.js",
   "tools/gate.js",
-  "tools/tests-r209/r378/t_road378.js"
+  "tools/tests-r209/r378/t_road378.js",
+  "tools/tests-r209/r380/t_cap380.js"
  ],
- "t": 1798819731510,
+ "t": 1798820962840,
  "branch": "round385",
- "sha": "e15e9674e64b"
+ "sha": "9216054f0282"
 }
