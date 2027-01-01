@@ -1880,6 +1880,7 @@ reg B390-07 = 1
 reg B390-08 = 1
 reg B390-09 = 1
 reg B390-10 = 1
+reg B390-11 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
