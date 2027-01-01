@@ -175,6 +175,7 @@
 - src/modern/systems/hospitalSystem.js (รอบ 381): โรงพยาบาลตามขั้นตอนผู้ป่วยนอกจริง การเจ็บป่วย วัคซีน ชุดอาคาร khosp
 - src/modern/systems/officeSystem.js (รอบ 381): สำนักงานเขต ที่ดิน ขนส่ง (สอบใบขับขี่) ไปรษณีย์ ชุดอาคาร kdist kland kdlt kpost ถามใบขับขี่ด้วย MW.lic
 - systems/capitalPlan.js: รอบ 382 ผังสิบย่านและข้างทางหลวง (ที่จองไว้)
+- systems/capitalPlaceSystem.js: สิ่งที่ทำได้ในอาคารของเมืองหลวง (รอบ 382 งาน ข) จุดชนิด mwp ทั้งหมด ร้านขายของ SH บริการ SV (รหัสเงิน mcap ราคา PRICE) ร้านทอง GOLD (mgb mgs) โรงหนัง FILM เกมฟังเสียง GM ที่อ่าน RD คำถาม QZ ป้ายย่าน ผังในอาคาร รถเมล์ แท็กซี่ สะพานลอย เช็กรถ โชว์รูม
 - systems/estateSystem.js: รอบ 383 บ้าน 7 ระดับ (ที่จองไว้)
 - systems/bizSystem.js: รอบ 384 ธุรกิจของผู้เล่น (ที่จองไว้)
 - systems/capitalPeopleSystem.js: รอบ 379 คนในเมืองหลวง (ที่จองไว้)
