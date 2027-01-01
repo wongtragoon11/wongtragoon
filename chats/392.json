@@ -87,15 +87,15 @@
   "tools/tests-r209/r266/t_one266.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r295/t_keep295.js",
+  "tools/tests-r209/r339/t_pfix339.js",
   "tools/tests-r209/r355/t_parts355.js",
   "tools/tests-r209/r371/t_town371.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js",
-  "tools/tests-r209/r392/t_seat392.js",
-  "tools/tests-r209/r339/t_pfix339.js"
+  "tools/tests-r209/r392/t_seat392.js"
  ],
- "t": 1798836465966,
+ "t": 1798836568102,
  "branch": "round392",
- "sha": "3ad5a57579aa"
+ "sha": "7e7f9bace521"
 }
