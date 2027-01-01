@@ -20,6 +20,7 @@
   "src/modern/systems/estateSystem.js",
   "src/modern/systems/homeSystem.js",
   "src/modern/systems/lifeSystem.js",
+  "src/modern/systems/peopleAskSystem.js",
   "src/modern/systems/queueSystem.js",
   "src/modern/systems/radioSystem.js",
   "src/modern/systems/seatSystem.js",
@@ -61,11 +62,12 @@
   "tools/tests-r209/r266/t_one266.js",
   "tools/tests-r209/r355/t_parts355.js",
   "tools/tests-r209/r371/t_town371.js",
+  "tools/tests-r209/r379/t_ask379.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r392/t_seat392.js"
  ],
- "t": 1798839724856,
+ "t": 1798843123179,
  "branch": "round392",
- "sha": "6b66c1ebda80"
+ "sha": "be913b1d126c"
 }
