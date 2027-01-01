@@ -13,7 +13,7 @@ const PP = 'window.__MW.sys.people';
   const ci = await A.ev(`${PP}.CIT.findIndex(c=>c[0]===${J(pid)})`);
   // ก ตารางและตัวกัน
   K((await A.ev(`${PP}.selfT()`)).length === 0, 'ก1 ตัวตรวจตัวเองของชาวเมืองว่าง', await A.ev(`${PP}.selfT()`));
-  const st = await A.ev(`${PP}.cities().map(id=>{const s=${PP}.stores(id)[0];return [id,!!(s&&s.lane&&s.curb),${PP}.resAll(id).length,${PP}.res(id).length]})`), nv = Object.keys(idx.people).filter(p => /^c\d\d$/.test(p)).length;
+  const st = await A.ev(`${PP}.cities().map(id=>{const s=${PP}.stores(id)[0];return [id,!!(s&&s.lane&&s.curb),${PP}.resAll(id).length,${PP}.res(id).length]})`), nv = Object.keys(idx.people).filter(p => /^c\d\d$/.test(p) && +p.slice(1) <= 48).length /* คนที่ 49 ขึ้นไปเป็นคนเมืองหลวง */;
   K(st.length >= 4 && st.every(s => s[1] && s[2] >= 4 && s[3] >= 1), 'ก2 ทุกเมืองที่มีร้านมีจุดจอดหน้าร้านจากกราฟถนนจริงและมีชาวเมือง', st);
   K(await wait(A, `!!(${PP}.VX.idx&&${PP}.man(${J(pid)}))`, 15000), 'ก3 สารบัญและรายการเสียงของชาวเมืองโหลดได้');
   K(await A.ev(`${PP}.cities().every(id=>${PP}.res(id).length===${nv})`), 'ก3ข คนที่ออกมาได้มีเท่าจำนวนคนที่มีชุดเสียงในสารบัญ ไม่มีคนไร้เสียง', nv);
