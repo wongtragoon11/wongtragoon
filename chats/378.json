@@ -1,6 +1,6 @@
 {
  "r": "378",
- "doing": "งาน ฉ เมืองหลวง: ถนน 8 ช่องทาง ไฟแดงมีเสียง รถหนาแน่น รถเมล์ แตะ trafficSystem citySystem carSystem bikeSystem audioSystem / งานรถชาวเมืองเขียนเสร็จ กำลังตรวจ",
+ "doing": "378: ส่งตัวแก้รถซ้อนกับรถเมล์เลยป้าย 8d3f72c5 ให้ 380 แล้ว รอ 380 ขึ้นเว็บ",
  "state": "on",
  "files": [
   "FILE_MAP.md",
@@ -9,7 +9,7 @@
   "tools/gate.js",
   "tools/tests-r209/r378/t_road378.js"
  ],
- "t": 1798818592694,
+ "t": 1798819704781,
  "branch": "fix378e",
  "sha": "8d3f72c595fc"
 }
