@@ -17,6 +17,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ขอรายการใบที่ค้าง แล้วลืมเลขใบที่เซิร์ฟเวอร์ปิดไปแล้ว */
  const pull=async()=>{if(P.busy||!MW.srv)return;P.busy=1;P.try=Date.now();try{const r=await MW.srv('cap',{a:'list'});if(!r||r.ok!==1)return;P.ok=1;P.at=Date.now();claim(Array.isArray(r.v)?r.v:[]);const ST=STM(),K=new Set((r.v||[]).concat(r.b||[]).map(v=>v[0])),vc=ST&&ST.has()?ST.get('vc')||{}:{},old=Object.keys(vc).filter(k=>!K.has(k)&&!P.L.includes(k));if(old.length)ST.tx(d=>{old.forEach(k=>delete d.vc[k])},false)}catch(e){bad('ขอรายการใบเงิน',e)}finally{P.busy=0}};
  const rx=m=>{try{if(!m)return;if(Array.isArray(m.v)){m.v.forEach(v=>{P.L.push(v[0])});P.L=P.L.slice(-40);claim(m.v)}if(m.paid){P.T=Date.now();P.U.forEach(f=>{try{if(f.p)f.p(m.paid,m.of)}catch(e){bad('แจ้งใบที่จ่ายแล้ว',e)}})}}catch(e){bad('รับใบเงิน',e)}};
+ MW.capPull=()=>{pull()};/* ขอใบรับเงินที่ค้างทันที */
  MW.capUp=(up,p)=>{P.U.push({up,p})};
  const link=()=>{const n=T3();if(!n||!MW.srv||!MW.srvOn)return;const s=n.thaiState();if(P.on!==n){P.on=n;MW.srvOn('cap',rx)}if(!s.up)return;const now=Date.now();if(P.up!==s.upAt){P.up=s.upAt;P.ok=0;pull();P.U.forEach(f=>{try{if(f.up)f.up()}catch(e){bad('ต่อเซิร์ฟเวอร์ติดใหม่',e)}})}else if(!P.ok&&now-P.try>20000||now-(P.at||0)>300000&&now-P.try>60000)pull();else if(P.open.length&&now-(P.cT||0)>5000){P.cT=now;claim(P.open)}};
  MW.reg('cpay',{P,claim,pull,rx,link,tick:now=>{if(now-(P.lk||0)<1000)return;P.lk=now;try{link()}catch(e){bad('ต่อเซิร์ฟเวอร์',e)}}});
