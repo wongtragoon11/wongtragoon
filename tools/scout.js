@@ -6,6 +6,7 @@
         node --no-warnings tools/scout.js --only mw1,rj1   เฉพาะแผนที่ที่บอก (ขึ้นต้นด้วยคำนี้ก็นับ)
         node --no-warnings tools/scout.js --town           วางเมืองใหม่จาก tools/towns/rimbueng.js ก่อน แล้วตรวจรวมไปด้วย
         node --no-warnings tools/scout.js --out ไฟล์.jsonl  ที่เก็บผลทีละบรรทัด (ตั้งต้น /tmp/scout.jsonl)
+        node --no-warnings tools/scout.js --capital        เมืองหลวงสิบย่านกับทางหลวงห้าผืน (รอบ 379) เพิ่มข้อตรวจอาคาร จุดกด คนในเมือง คิว และจำนวนที่ให้ทำกิจกรรม
    ผลออกทันทีทีละเรื่อง หนึ่งบรรทัดต่อหนึ่งเรื่อง: เวลา ชื่อบอท แผนที่ ชนิด รายละเอียด  ชนิดดูที่ KIND ข้างล่าง  จบแล้วสรุปจำนวนต่อชนิดและต่อแผนที่
    ในแต่ละแผนที่บอททำสองอย่าง
    หนึ่ง เล่นจริงด้วยการกดปุ่ม: เดินสี่ทิศ กด R L A Tab M แล้วฟังว่าเกมพูดอะไรและลำโพงเล่นเสียงอะไร
@@ -15,7 +16,7 @@
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1'; process.env.IPO_DIR = require('path').join(__dirname, '..');
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const { mk, wrap, sleep } = require(path.join(ROOT, 'tools/tests-r209/r201/lib')), RC = require(path.join(ROOT, 'tools/tests-r209/r297/rec297'));
-const KIND = { err: 'ข้อผิดพลาดของโปรแกรม', chk: 'ตัวตรวจในเกมฟ้อง', say: 'ข้อความเสีย', mute: 'เดินแล้วไม่มีเสียง', quiet: 'กดแล้วเกมไม่พูด', lost: 'จุดที่เดินไม่ถึง', walk: 'เดินอัตโนมัติไปไม่ถึง', name: 'ชื่อจุดเสีย', same: 'สองจุดทับที่เดียวกัน', solid: 'จุดจมอยู่ในของแข็ง', surf: 'พื้นไม่มีชื่อ', stuck: 'ขยับไม่ได้เลย', start: 'เข้าแผนที่ไม่ได้', info: 'จดไว้' };
+const KIND = { cap: 'เมืองหลวงไม่ครบ', pop: 'คนในเมืองผิด', err: 'ข้อผิดพลาดของโปรแกรม', chk: 'ตัวตรวจในเกมฟ้อง', say: 'ข้อความเสีย', mute: 'เดินแล้วไม่มีเสียง', quiet: 'กดแล้วเกมไม่พูด', lost: 'จุดที่เดินไม่ถึง', walk: 'เดินอัตโนมัติไปไม่ถึง', name: 'ชื่อจุดเสีย', same: 'สองจุดทับที่เดียวกัน', solid: 'จุดจมอยู่ในของแข็ง', surf: 'พื้นไม่มีชื่อ', stuck: 'ขยับไม่ได้เลย', start: 'เข้าแผนที่ไม่ได้', info: 'จดไว้' };
 const NAMES = ['ธนากร', 'สุภาวดี', 'กิตติพงษ์', 'พิมพ์ชนก', 'อนุชา', 'ศิริพร', 'วีรยุทธ', 'กมลวรรณ'];
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1] || '' }, has = k => process.argv.includes(k);
 const NB = Math.max(1, Math.min(8, +(arg('--bots') || 3) || 3)), ONLY = (arg('--only') || '').split(',').filter(Boolean), OUT = arg('--out') || '/tmp/scout.jsonl';
@@ -53,6 +54,20 @@ const WALK = (id, s, L) => `(()=>{const ZID=${JSON.stringify(id)};${FREE}const L
    if(!ch){res='ไม่มีทางไปต่อ';break}if(!f(ch[0],ch[1])){res='ก้าวต่อไปไม่ได้';break}S.x+=ch[0];S.y+=ch[1]}
   if(res!=='ok')bad.push([p[0],p[1],res||'เกิน 5000 ก้าว',S.x,S.y])}
  S.x=x0;S.y=y0;posNote();return bad})()`;
+// ---------- เมืองหลวง (รอบ 379): อาคาร จุดกด ที่ให้ทำกิจกรรม คนในเมือง และคิว ----------
+const CAPZ = ['mww1', 'mww2', 'mww3', 'mww4', 'mww5', 'mwc1', 'mwc2', 'mwc3', 'mwc4', 'mwc5', 'mwc6', 'mwc7', 'mwc8', 'mwc9', 'mwc10'], CAPN = {};
+const CAPQ = id => `(()=>{const z=${JSON.stringify(id)},MW=window.__MW,C=MW.sys.cpeople,o={kid:0,act:{},dead:[],noact:0,plan:[],np:[],ppl:0,voice:0,q:{},use:0};const K=new Map();for(const w of W)if(w&&w.z===z&&w.kid&&!w.pp){if(!K.has(w.kid))K.set(w.kid,[]);K.get(w.kid).push(w);if(w.npc&&typeof NPC7[w.npc]!=='function')o.dead.push(String(w.n).slice(0,40)+' '+w.npc)}o.kid=K.size;
+ const A=C.places(z);A.forEach(p=>{o.act[p.act]=(o.act[p.act]||0)+1});o.noact=K.size-A.length;const U=new Set();for(const w of W)if(w&&w.z===z&&w.npc&&!w.pp&&!w.fk)U.add(w.kid||w.npc+'@'+Math.round(w.x/12)+','+Math.round(w.y/12));o.use=U.size;
+ if(!C.dOf(z)||!A.length)return o;const b=Math.floor(MW.sys.time.sNow()/C.SB);for(let k=b;k<b+3;k++)o.plan=o.plan.concat(C.planBad(z,k));const s=C.sim(z,b),P=MW.sys.people;o.ppl=Object.keys(s.P).length;
+ for(const i in s.P){const c=P.CIT[C.FIRST+ +i];if(C.has(c[0]))o.voice++;const G=s.P[i];for(const g of G.filter(g=>g.k==='walk'&&g.to&&g.act!=='home').slice(0,4)){const t=(g.t0+g.t1)/2;let a=C.at(z,G,t);for(let n=0;n<40&&a&&a.wait;n++){C.rstep(4000);a=C.at(z,G,t)}if(!a||a.np)o.np.push(P.nameOf(c)+' ไป '+g.act+' '+g.pl)}}
+ A.filter(p=>C.QA.has(p.act)).forEach(p=>{let mx=0;for(let k=b;k<b+3;k++)mx=Math.max(mx,(C.sim(z,k).Q[p.id]||[]).length);o.q[p.id]=mx});return o})()`;
+async function capJob(B, z) {
+  const A = B.A, nm = B.name, id = z.id, r = await A.ev(CAPQ(id)); if (!r || r.__err) return hit(nm, id, 'err', 'ตรวจเมืองหลวงพัง ' + (r && r.__err));
+  CAPN[id] = r.use; r.dead.slice(0, 10).forEach(x => hit(nm, id, 'cap', 'จุดกดไม่มีคนตอบ ' + x)); if (r.dead.length > 10) hit(nm, id, 'cap', `และอีก ${r.dead.length - 10} จุดที่ไม่มีคนตอบ`);
+  if (/^mwc/.test(id)) { if (r.use < 8) hit(nm, id, 'cap', `ที่ให้ทำกิจกรรมมี ${r.use} แห่ง เป้า 8 แห่งขึ้นไป`); if (!Object.keys(r.act).length) hit(nm, id, 'pop', 'ไม่มีอาคารที่คนในเมืองมาใช้ได้ (ช่อง act ในชุดอาคาร)'); else if (!r.ppl) hit(nm, id, 'pop', 'ไม่มีคนในแผนของย่าน'); else if (!r.voice) hit(nm, id, 'pop', 'คนของย่านยังไม่มีชุดเสียงสักคน') }
+  r.plan.slice(0, 5).forEach(x => hit(nm, id, 'pop', 'แผนผิด ' + x)); r.np.slice(0, 8).forEach(x => hit(nm, id, 'pop', 'เดินไปไม่ถึง ' + x));
+  hit(nm, id, 'info', `เมืองหลวง อาคาร ${r.kid} หลัง ใช้ทำกิจกรรมได้ ${r.use} แห่ง คนในแผน ${r.ppl} มีเสียง ${r.voice} เดินไม่ถึง ${r.np.length} คิว ${JSON.stringify(r.q)} ที่ ${JSON.stringify(r.act)}`);
+}
 // ---------- งานของบอทหนึ่งคนในหนึ่งแผนที่ ----------
 async function zoneJob(B, z) {
   const A = B.A, nm = B.name, id = z.id;
@@ -95,14 +110,17 @@ async function zoneJob(B, z) {
     const PO = 'imzhrlcbpsgn'; for (const d of [...K.D.values()].sort((a, b) => PO.indexOf(a.k) - PO.indexOf(b.k))) { const r = K.on({ id: d.id, on: 1 }); if (r.w) hit('ระบบ', d.z || '', 'info', 'เผยแพร่ไม่ได้ ' + d.n + ' ' + r.w) }
     for (const b of bots) { await b.A.ev(`(${G}.pull(),1)`); await until(() => b.A.ev(`${G}.D.size>=${K.D.size}`), 60000) } await sleep(2500); console.log('วางเมืองใหม่แล้ว', K.D.size, 'ชิ้น');
   }
+  if (has('--capital')) for (const b of bots) { const e = await b.A.ev(`(()=>{const C=window.__MW.sys.capital,o=[];for(const z of ${JSON.stringify(CAPZ)})try{if(C&&C.load)C.load(z)}catch(e){o.push(z+' '+e.message)}return o})()`); (Array.isArray(e) ? e : []).forEach(x => hit(b.name, '', 'err', 'โหลดผืนพัง ' + x)); await sleep(2500) }
   let ZL = await bots[0].A.ev(ZLIST); if (!Array.isArray(ZL)) throw new Error('อ่านรายชื่อแผนที่ไม่ได้ ' + JSON.stringify(ZL)); if (ONLY.length) ZL = ZL.filter(z => ONLY.some(o => z.id === o || z.id.startsWith(o)));
+  if (has('--capital')) { ZL = ZL.filter(z => CAPZ.includes(z.id)); CAPZ.filter(z => !ZL.some(q => q.id === z)).forEach(z => hit('ระบบ', z, 'cap', 'ไม่มีผืนนี้ในเกม')) }
   console.log('แผนที่ทั้งหมด', ZL.length, 'จุดที่มีชื่อรวม', ZL.reduce((a, z) => a + z.p, 0), 'บอท', NB);
   // โลกเดิมก่อน แล้วพาบอททุกคนเข้าโลกปัจจุบัน งานใหญ่ก่อน บอทว่างหยิบแผนที่ถัดไปเอง
   for (const mw of [0, 1]) {
     const Q = ZL.filter(z => z.mw === mw).sort((a, b) => b.p - a.p); if (!Q.length) continue;
     if (mw) for (const b of bots) { await b.A.play(); await b.A.ev('(window.__MW.sys.act.go(),1)'); await until(async () => /^m[wk]/.test((await b.A.st()).z || ''), 9000); await sleep(800) }
-    await Promise.all(bots.map(async b => { for (; ;) { const z = Q.shift(); if (!z) return; try { await zoneJob(b, z) } catch (e) { hit(b.name, z.id, 'err', 'บอทพัง ' + String(e && e.message || e).slice(0, 200)); try { await b.A.play() } catch (x) { } } } }));
+    await Promise.all(bots.map(async b => { for (; ;) { const z = Q.shift(); if (!z) return; try { await zoneJob(b, z); if (CAPZ.includes(z.id)) await capJob(b, z) } catch (e) { hit(b.name, z.id, 'err', 'บอทพัง ' + String(e && e.message || e).slice(0, 200)); try { await b.A.play() } catch (x) { } } } }));
   }
+  if (has('--capital')) { const n = Object.keys(CAPN).filter(z => /^mwc/.test(z)).reduce((a, z) => a + CAPN[z], 0); if (n <= 80) hit('ระบบ', 'เมืองหลวง', 'cap', `ที่ให้ทำกิจกรรมรวม ${n} แห่ง เป้าเกิน 80 แห่ง`); else hit('ระบบ', 'เมืองหลวง', 'info', `ที่ให้ทำกิจกรรมรวม ${n} แห่ง`) }
   const bad = Object.keys(cnt).filter(k => k !== 'info'); console.log('\n=== สรุป ใช้เวลา', ((Date.now() - T0) / 60000).toFixed(1), 'นาที แผนที่', ZL.length, '===');
   for (const k of bad.sort((a, b) => cnt[b] - cnt[a])) console.log(' ', KIND[k] || k, cnt[k]); if (!bad.length) console.log('  ไม่พบเรื่องผิด');
   console.log('แผนที่ที่มีเรื่องมากสุด', Object.entries(byZ).sort((a, b) => b[1] - a[1]).slice(0, 15).map(e => e[0] + ' ' + e[1]).join(' / ')); console.log('ผลทีละบรรทัดอยู่ที่', OUT); process.exit(0);
