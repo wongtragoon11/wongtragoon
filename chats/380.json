@@ -1,13 +1,15 @@
 {
  "r": "380",
  "doing": "เมืองหลวง งาน ก แกน: แกนชุดที่สองและปุ่ม F6 ชนิด k เสร็จ กำลังลองซ้ำ รอรวมงาน 378 379 381 382 383 384 แล้วขึ้นเว็บครั้งเดียว",
- "state": "on",
+ "state": "done",
  "files": [
   "src/game/update-why.txt",
   "src/modern/systems/trafficSystem.js",
-  "tools/tests-r209/r378/t_road378.js"
+  "tools/tests-r209/r378/t_road378.js",
+  "FILE_MAP.md",
+  "tools/gate.js"
  ],
- "t": 1798819313568,
+ "t": 1798819669852,
  "branch": "round385",
  "sha": "4ab21b07f453"
 }
