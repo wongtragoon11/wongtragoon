@@ -37,6 +37,7 @@
   "src/game/maker-road.js",
   "src/game/modern-world.js",
   "src/game/sect-npc-system.js",
+  "src/game/sound-late.js",
   "src/game/system-keeper.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
@@ -75,6 +76,9 @@
   "tools/precheck.js",
   "tools/tests-r209/r246/t_car246.js",
   "tools/tests-r209/r267/thmode.js",
+  "tools/tests-r209/r350/t_maker350.js",
+  "tools/tests-r209/r354/t_build354.js",
+  "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r373/t_yield373.js",
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js",
@@ -89,7 +93,7 @@
   "voice/q381.ec59a61aef.bin",
   "voice/q381.json"
  ],
- "t": 1798801400228,
+ "t": 1798803313216,
  "branch": "round384",
- "sha": "f975beda19d6"
+ "sha": "afc4ef38b4f0"
 }
