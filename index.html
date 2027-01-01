@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="รถเมล์และแท็กซี่มารับจริง เดินหาเบาะนั่งได้ ค่ารถตามระยะ สะพานลอยเดินข้ามจริง">
-<meta name="ipo-build" content="1798825963501">
+<meta name="ipo-build" content="1798826074856">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -36540,7 +36540,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   law:['แจ้งเหตุด่วนเหตุร้าย 191','เจ็บป่วยฉุกเฉิน 1669','ไฟไหม้ 199','ตำรวจทางหลวง 1193','คนในรถทุกที่นั่งต้องคาดเข็มขัดนิรภัย','ผ่าไฟแดง ปรับไม่เกิน 4,000 บาท','ไม่หยุดให้คนข้ามทางม้าลาย ปรับไม่เกิน 4,000 บาท'],
   scam:['ไม่มีหน่วยงานไหนโทรมาขอรหัสผ่านหรือให้โอนเงินไปตรวจสอบ','ถูกหลอกโอนเงิน โทร 1441 ทันที ตลอด 24 ชั่วโมง','ลิงก์ในข้อความที่ไม่รู้จัก อย่ากด','ของถูกเกินจริงมักเป็นของหลอก'],
   hway:['ทางหลวงทั่วไป รถยนต์ไม่เกิน 90 กิโลเมตรต่อชั่วโมง','เว้นระยะจากคันหน้าอย่างน้อย 3 วินาที ฝนตกเพิ่มเป็นสองเท่า','ง่วงให้แวะพัก อย่าฝืน','ขับทุก 2 ชั่วโมงควรพัก 15 นาที','เหตุบนทางหลวงโทร 1193'],
-  term:['รถเมล์จอดริมถนนหน้าสถานี กด Enter ที่ชานชาลาฝั่งตะวันตก เริ่ม 8 บาทตามระยะทาง','แท็กซี่กด Enter ที่ชานชาลาฝั่งตะวันออก เริ่มต้น 35 บาท','ร้านข้าวแกงอยู่ตะวันตก ร้านกาแฟอยู่ตะวันออก'],
+  term:['รถเมล์จอดริมถนนหน้าสถานี กด Enter ที่ชานชาลาฝั่งตะวันตก','ค่ารถเมล์ตามระยะ เริ่ม 8 บาท','แท็กซี่กด Enter ที่ชานชาลาฝั่งตะวันออก เริ่มต้น 35 บาท','ร้านข้าวแกงอยู่ตะวันตก ร้านกาแฟอยู่ตะวันออก'],
   ware:['คลังนี้รับและส่งของทั่วเมือง','งานขับรถส่งของรับได้จากโทรศัพท์ของคุณ','ทางเดินระหว่างชั้นวางกว้าง เดินชมได้'],
   tower:['โถงนี้คือชั้น 1 มุมกาแฟอยู่ฝั่งตะวันตก','ลิฟต์ขึ้นดาดฟ้าอยู่ด้านเหนือฝั่งตะวันตก','ห้องทำงานร่วมอยู่ด้านเหนือฝั่งตะวันออก','ชั้นอื่นเป็นสำนักงานของบริษัท เข้าได้เฉพาะพนักงาน'],
   park:['จอดรถได้ฟรี ทางเข้าออกอยู่กลางด้านหน้า','จอดแล้วดับเครื่องและปิดประตูให้เรียบร้อย'],
@@ -36660,13 +36660,13 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(k==='bus'){const A=(T.LS().by[st.ln]||[]).filter(u=>u.P.stop&&!u.gone&&!u.rider&&T.goesTo(u,st.s)&&u.s<=st.s+3&&st.s-u.s<320&&(u.bs||{})[st.id]!==2&&((u.bs||{})[st.id]===1||canS(u,st.s))).sort((a,b)=>b.s-a.s);let u=A[0]||null;if(u){u.bs=u.bs||{};if(u.bs[st.id]!==1&&!u.bsT)u.bs[st.id]=1;const q=T.svcOf('b'+id);if(q&&q!==u)q.svc='';return u}
     u=T.svcOf('b'+id);if(u){if((u.bs||{})[st.id]===2)u.svc='';else return u}return Date.now()-t0>1500?T.svcPut({id:'b'+id,t:'bus',ln:st.ln,s:st.s}):null}
    const u=T.svcOf('t'+id);if(u){const c=u.cz;if(!c||c.ph>1&&!u.rider){u.svc='';return null}return u}return T.svcPut({id:'t'+id,t:'taxi',ln:st.ln,s:st.s})};
- const stTxt=()=>{const st=HL.st,u=HL.u,nm=u?u.P.th:HL.k==='bus'?'รถเมล์':'แท็กซี่';if(HL.arr)return nm+'จอดรออยู่';if(!u)return HL.k==='bus'?'ยังไม่มีรถเมล์มา รออีกสักครู่':'กำลังเรียกแท็กซี่';return nm+'กำลังมา'+(u.ln===st.ln?' อีก '+Math.max(1,Math.round(st.s-u.s))+' ก้าว':' กำลังเลี้ยวเข้าถนนนี้')};
+ const stTxt=()=>{const st=HL.st,u=HL.u,nm=u?u.P.th:HL.k==='bus'?'รถเมล์':'แท็กซี่';if(HL.arr)return nm+'จอดรออยู่';if(!u)return HL.k==='bus'?'ยังไม่มีรถเมล์มา รออีกสักครู่':'กำลังเรียกแท็กซี่';return nm+'กำลังมา'+(u.ln===st.ln?' อีก '+Math.max(1,Math.round(st.s-u.s))+' ก้าว':'')};
  const goDoor=()=>{const d=HL.st.d;try{goal={n:HL.k==='bus'?'ป้ายรถเมล์':'จุดจอดแท็กซี่',x:d[0],y:d[1],z:HL.st.z};walk=true}catch(e){}};
  const wait=(k,w,p,de)=>{const b=busy();if(b){tell(b,1);return false}const st=stopOf(w);if(!st||!st.d){tell(k==='bus'?'ป้ายนี้ยังไม่มีรถเมล์':'ที่นี่ยังไม่มีแท็กซี่',1);return false}if(p>0&&poor(p))return false;dropH('');
    Object.assign(HL,H0(),{on:1,k,w,st,p,de,t0:Date.now()});rqSync();HL.u=fetch9(k,st,hid(),k==='bus'?HL.t0:0);if(k==='bus'&&dockAt(HL.u,st))HL.arr=1;if(st.e>14){HL.lf=1;goDoor()}mp(k==='bus'?'rdb':'rdt');return true};
  const bus=w=>{try{if(!w||RI.on)return true;if(HL.on&&HL.k==='bus'&&HL.w===w){if(HL.arr)getIn();else tell(stTxt(),1);return true}if(!wait('bus',w,BF))return true;if(HL.arr){getIn();return true}
-   tell((HL.lf?'รถเมล์จอดริมถนน กำลังเดินไป ':'')+stTxt()+' ไปทาง'+DN[HL.st.L.carr]+' เริ่ม '+BF+' บาท',1);return true}catch(e){bad('รอรถเมล์',e);return true}};
- const taxi=(w,de,p)=>{try{if(!w||RI.on)return true;{const s=stopOf(w);if(s&&s.z!==de.z&&!nextDir(s.z,s.L.carr,de)){tell('แท็กซี่จากที่นี่ไปไม่ถึง'+de.n,1);return true}}if(!wait('taxi',w,p,de))return true;tell('เรียกแท็กซี่ไป'+de.n+' แล้ว '+p+' บาท '+(HL.lf?'กำลังเดินไปจุดจอดริมถนน':'รอที่จุดจอด'),1);return true}catch(e){bad('เรียกแท็กซี่',e);return true}};
+   tell((HL.lf?'เดินไปริมถนน รถ':stTxt()+' ')+'ไปทาง'+DN[HL.st.L.carr]+' เริ่ม '+BF+' บาท',1);return true}catch(e){bad('รอรถเมล์',e);return true}};
+ const taxi=(w,de,p)=>{try{if(!w||RI.on)return true;{const s=stopOf(w);if(s&&s.z!==de.z&&!nextDir(s.z,s.L.carr,de)){tell('แท็กซี่จากที่นี่ไปไม่ถึง'+de.n,1);return true}}if(!wait('taxi',w,p,de))return true;tell('เรียกแท็กซี่ไป'+de.n+' แล้ว '+p+' บาท '+(HL.lf?'เดินไปริมถนน':'รอที่จุดจอด'),1);return true}catch(e){bad('เรียกแท็กซี่',e);return true}};
  const waiting=w=>HL.on&&HL.w===w;
  const getIn=()=>{const d=HL.st.d;HL.go=Date.now();if(dst(d[0],d[1])>1)goDoor();else doIn()};
  const doIn=()=>{HL.go=0;const b=busy();if(b)return tell(b,1);return HL.k==='bus'?inBus():inTaxi()};
@@ -36676,7 +36676,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    if(HL.arr&&!was){HL.at=now;if(HL.k==='bus')hold(u,16000);tell(u.P.th+(HL.k==='bus'?'จอดที่ป้ายแล้ว ไปทาง'+DN[st.L.carr]:'มาถึงแล้ว')+MW.hint('rdup','กด Enter ขึ้นรถ','แตะปุ่ม โต้ตอบ ขึ้นรถ'),1)}
    if(!HL.arr&&was&&HL.k==='bus'){HL.go=0;tell((u0?u0.P.th:'รถเมล์')+'ออกไปแล้ว รอคันต่อไป',1)}
    if(HL.arr&&HL.k==='taxi'){if(now-HL.at>60000)return dropH('แท็กซี่รอนานเกินไป ออกไปแล้ว ไม่เสียเงิน');u.cz.kT=simT()}
-   if(HL.go){if(!HL.arr){HL.go=0;return}if(HL.k==='bus')hold(u,5000);if(e<=1){try{walk=false;goal=null}catch(x){}return doIn()}if(!walk){if(now-HL.go>15000||e<=3){if(e<=3)return doIn();HL.go=0;return tell('เดินไปที่ประตูรถไม่ได้ ขยับเข้าใกล้ขอบทางแล้วกด Enter อีกครั้ง',1)}goDoor()}}
+   if(HL.go){if(!HL.arr){HL.go=0;return}if(HL.k==='bus')hold(u,5000);if(e<=1){try{walk=false;goal=null}catch(x){}return doIn()}if(!walk){if(now-HL.go>15000||e<=3){if(e<=3)return doIn();HL.go=0;return tell('ไปที่ประตูรถไม่ได้ เข้าใกล้ขอบทางแล้วกด Enter',1)}goDoor()}}
    if(!u&&now-HL.t0>150000)dropH('ตอนนี้ยังไม่มีรถว่าง ลองเรียกใหม่อีกครั้ง')};
  /* ---------- นั่งอยู่ในรถ RI: r แถว (0 หน้าประตู) sit 0 ยืน 1 ซ้าย 2 ขวา oc เบาะที่มีคนนั่ง off ขอลง out กำลังเดินออก ---------- */
  const I0=()=>({on:0,k:'',u:null,id:'',x:0,y:0,r:0,rn:0,sit:0,oc:[],off:0,out:0,t0:0,kT:0,nT:0,bk:'',ann:'',ms:0,sT:0,dep:0,ph:'',pT:0,de:null,p:0,x0:0,y0:0,dp:null,dd:0,eT:0,e:null,cT:0,mT:0,pay:0}),RI=I0();
@@ -36786,11 +36786,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   H388,NB388,gOpen388,nPut388,newsOk388,ALLT:()=>[H388,...NB388],
   start:()=>{setTimeout(back,2500);nPut388();setTimeout(nPut388,3400)},leave:reset,dgh:is=>{selfT().slice(0,3).forEach(w=>is.push('รถรับส่ง: '+w))}});
  const Q=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'ride'},o||{}));
- Q('rsv_self','แท็กซี่หาทางไปได้ทุกย่านจากทุกย่าน เบาะรถเมล์และข้อความถูกต้อง',()=>selfT().length===0,null,{s:1});
+ Q('rsv_self','แท็กซี่ไปได้ทุกย่าน เบาะรถเมล์และข้อความถูกต้อง',()=>selfT().length===0,null,{s:1});
  const onOk=()=>!RI.on||!!RI.u&&TF().LS().V.includes(RI.u)||RI.ms>0&&Date.now()-RI.ms<5000,lost=()=>{alight('รถคันนี้หมดระยะแล้ว คุณลงที่ทางเท้าใกล้สุด')};
- Q('rsv_on','นั่งแท็กซี่อยู่ รถคันนั้นยังวิ่งอยู่จริงและตัวเราอยู่ที่ตัวรถ',()=>RI.k!=='taxi'||onOk(),lost,{g:4000});/* ของรถเมล์คือ sg_bus ใน signalSystem.js */
+ Q('rsv_on','นั่งแท็กซี่อยู่ คันนั้นต้องยังวิ่งอยู่จริง',()=>RI.k!=='taxi'||onOk(),lost,{g:4000});/* ของรถเมล์คือ sg_bus ใน signalSystem.js */
  MW.sys.ride.onOk=onOk;MW.sys.ride.lost=lost;
- Q('rsv_warp','กฎห้ามวาร์ป: นั่งรถรับส่งแล้วตำแหน่งขยับต่อเนื่องตามรถ ไม่กระโดดไปปลายทาง',()=>R.jump===0,()=>{R.jump=0},{g:500});
+ Q('rsv_warp','กฎเหล็กข้อ 62: นั่งรถรับส่งตำแหน่งต้องไม่กระโดด',()=>R.jump===0,()=>{R.jump=0},{g:500});
  Q('rsv_rider','ไม่มีรถในจราจรที่ค้างว่ามีเรานั่งอยู่ทั้งที่ลงแล้ว',()=>RI.on||!TF().LS().V.some(u=>u.rider),()=>{TF().LS().V.forEach(u=>{u.rider=0;u.nv=null})},{g:1500});
  Q('rsv_rq','จุดจอดที่มีคนเรียกต้องมีคนรออยู่จริง',()=>TF().RQS.every(q=>HL.on&&HL.st&&HL.st.id===q.id&&HL.st.z===q.z||Array.from(RH.values()).some(h=>h.st&&h.st.id===q.id)||TF().LS().V.some(u=>u.bsT&&(u.bs||{})[q.id]===1)),()=>{rqSync()},{g:3000});
  Q('rsv_wait','รอรถรับส่งไม่ค้างเกินสี่นาที',()=>!HL.on||Date.now()-HL.t0<240000||HL.arr===1,()=>{dropH('ตอนนี้ยังไม่มีรถว่าง ลองเรียกใหม่อีกครั้ง')},{g:1000});

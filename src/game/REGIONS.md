@@ -343,7 +343,7 @@
 | 003226 | maker-kit.js | 6 | 8K | รอบ 380 ชุดอาคารของเมืองหลวง วางและคัดลอกเองได้ด้วยปุ่ม F6 / window.__MKK380 |
 | 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
 | 003235 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 41K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
-| 003236 | src/modern/systems/rideSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/rideSystem.js |
+| 003236 | src/modern/systems/rideSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/rideSystem.js |
 | 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/queueSystem.js |
 | 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
 | 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
