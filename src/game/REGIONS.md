@@ -351,7 +351,7 @@
 | 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
-| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
+| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 | 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
