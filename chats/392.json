@@ -56,6 +56,7 @@
   "tools/tests-r209/build389/snd/r_mwpund_1.mp3",
   "tools/tests-r209/build392/build_audio392.py",
   "tools/tests-r209/build392/inject392.py",
+  "tools/tests-r209/build392/plan392.json",
   "tools/tests-r209/build392/snd/meta.json",
   "tools/tests-r209/build392/snd/r_mwqbed_1.mp3",
   "tools/tests-r209/build392/snd/r_mwqbed_2.mp3",
@@ -83,13 +84,18 @@
   "tools/tests-r209/build392/snd/r_mwqsou_1.mp3",
   "tools/tests-r209/build392/snd/r_mwqsou_2.mp3",
   "tools/tests-r209/r217/t_condo.js",
+  "tools/tests-r209/r266/t_one266.js",
   "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r295/t_keep295.js",
+  "tools/tests-r209/r355/t_parts355.js",
+  "tools/tests-r209/r371/t_town371.js",
   "tools/tests-r209/r380/t_cap380.js",
+  "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
-  "tools/tests-r209/r389/t_pool389.js"
+  "tools/tests-r209/r389/t_pool389.js",
+  "tools/tests-r209/r392/t_seat392.js"
  ],
- "t": 1798832575697,
+ "t": 1798835102130,
  "branch": "round392",
- "sha": "ad84cbe06fc5"
+ "sha": "4e71ee069472"
 }
