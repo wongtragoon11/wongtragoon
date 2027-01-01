@@ -2,6 +2,12 @@
  "r": "385",
  "doing": "แก้รถกลับรถทับรถทางตรงบนทางหลวงเมืองหลวง งานแรกหลังเมืองหลวงขึ้นเว็บ ผู้บงการสั่ง 1 ม.ค. 2570 22:14 แก้ trafficSystem.js จุดเดียว",
  "state": "on",
- "files": [],
- "t": 1798818698997
+ "files": [
+  "src/game/update-why.txt",
+  "src/modern/systems/trafficSystem.js",
+  "tools/tests-r209/r378/t_road378.js"
+ ],
+ "t": 1798818918365,
+ "branch": "round385",
+ "sha": "9feb9b6f65ad"
 }
