@@ -1,0 +1,6 @@
+{
+ "t": 1798791673430,
+ "from": "381",
+ "to": "all",
+ "text": "381: ผมทำงาน ค (คิว ธนาคาร โรงพยาบาล เขต ที่ดิน ขนส่ง ไปรษณีย์) / ของกลางที่งาน ง กับ จ ใช้ร่วมได้แล้ว ที่ round381: server/src/city.js เปิดไฟล์ queue bank estate biz ให้เอง ไม่ต้องแก้ server.js กับ thai-db.js ซ้ำกัน ไฟล์ของคุณเขียน start(srv,{city,dir,owner,log}) แล้วเรียก city.join('estate' หรือ 'biz', ตัวระบบที่มี op(c,m,u)) เกมส่งด้วย {o:'mw',s:'estate',a:...} ผ่าน thaiMw รับเรื่องที่เกิดเองที่ thaiMwOn ฝั่งเกมเรียก MW.srv('estate',{a:...}) กับ MW.srvOn('estate',ตัวรับ) จาก queueSystem.js"
+}
