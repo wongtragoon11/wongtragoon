@@ -19,7 +19,7 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   const open = async n => { await home(); await pick(A, /^ของที่สร้างไว้/); await pick(A, new RegExp(' ' + n + '( |$)')); return inEdit(n); }, one = n => [...K.D.values()].find(d => d.n === n);
   const go = (P, x, y, f) => P.ev(`(walk=false,goal=null,S.hp=mhp(),posAllow(),S.x=${x},S.y=${y},${f === undefined ? '' : 'S.f=' + f + ','}posNote(),mode='play',mn=null,window.__MW.tick(),1)`), mw = async P => { if (!/^mw/.test((await P.st()).z || '')) { await P.ev('(window.__MW.sys.act.go(),1)'); await until(async () => /^mw/.test((await P.st()).z || ''), 8000); await sleep(1200); await P.play(); } };
   const has = (P, id) => until(() => P.ev(`${G}.on.has('${id}')&&!${G}.bad()&&${C}.exBad('${id}')===''`), 8000), tile = (P, x, y) => P.ev(`(()=>{const z=${C}.zones.get('${ZID}');${C}.load('${ZID}');return z.G[(${y}-z.Y0)*601+${x}-z.X0]})()`), TT = n => A.ev(`${W1}.T.${n}`);
-  const fixAll = P => P.ev("(()=>{const fx=[];window.__R5FXH.forEach(f=>{try{f(fx)}catch(e){}});return fx.map(x=>String(x[1]||x))})()"), chkAll = P => P.ev("CHK.map(f=>{try{return f()}catch(e){return ['ERR '+e.message]}}).flat().map(String)");
+  const chkAll = P => P.ev("CHK.map(f=>{try{return f()}catch(e){return ['ERR '+e.message]}}).flat().map(String)");
   const KIT = `window.__MW.kit('t380k',{n:'ศาลาทดสอบ',cat:'ทดสอบ',M:['WWWWW','WfffW','WfffW','WWdWW','ppppp'],L:{W:['BLDG','ชนผนัง{n}','store_wall'],f:['FLOOR','{n} ด้านใน','m5floor_store',{ind:1}],d:['SDOOR','{n} ตรงประตู','m5door_shop'],p:['PLAZA','ลานหน้า{n}','m5plaza_store']},P:[[2,1,'โต๊ะกลาง{n} (กด Enter ฟัง)','mwcsg']]})`;
   const KITN = 'ศาลาทดสอบ', MKRE = new RegExp('^สร้าง' + 'ชุดอาคารของเมืองหลวง' + 'ตรงนี้$'), KRE = new RegExp('^' + KITN + ' '), CATRE = new RegExp('^หมวด' + 'ทดสอบ' + ' '), dirRe = (a, b) => new RegExp('^ทาง' + a + ' ประตูหัน' + b);/* ข้อความที่เกมประกอบจากชื่อชุดและทิศ */
   let t, s, r; const N1 = 'ศาลาหนึ่งสามแปดศูนย์', N2 = 'ศาลาสองสามแปดศูนย์';
@@ -63,11 +63,15 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   T('จ1 ลบอาคารแล้วหายจากทุกเครื่อง ที่ดินกลับเป็นที่ว่าง ผู้เล่นที่อยู่ข้างในออกมาอยู่หน้าที่ดิน', r[0] === true && r[1] === true && r[2][0] === X && r[2][1] === YN && r[3] === false, r);
 
   // ฉ ตัวกันและตัวซ่อม
+  // ตัวตรวจเบื้องหลังตัวจริงเดินทุก 4 วินาที ถ้าตรงจังหวะก็ฟ้องอาคารสองหลังที่ข้อ ฉ1 ฉ2 แกล้งทำพังในเครื่อง B ลงคอนโซล ซึ่งถูกต้องแล้ว (B387-06)
+  // ไม่นับเฉพาะสองเรื่องนี้ เฉพาะเครื่อง B และเฉพาะตั้งแต่ตรงนี้ไป เรื่องอื่นและก่อนหน้านี้นับหมด
+  const eB = B.errs().length, fake = new RegExp('(ชุดอาคารที่วางเอง: อาคาร mkkzz9 ค้างอยู่ในเมือง|ของที่สร้างเพิ่ม: ' + d2.id + ' )');
   r = [await B.ev(`(${C}.exDel('${d2.id}'),${G}.bad())`)]; await B.ev(`(${G}.fix(),1)`); r.push(await until(async () => await B.ev(`${C}.exBad('${d2.id}')`) === '' && !(await B.ev(G + '.bad()')), 8000), await tile(B, X3, YS + 1));
   T('ฉ1 อาคารที่วางเองหายจากแกนเมือง ตัวกันของเครื่องมือสร้างจับได้และตัวซ่อมวางคืน', /ชุดอาคาร|หาย/.test(String(r[0])) && r[1] === true && r[2] === PLAZA, r);
-  r = [await B.ev(`(${C}.exPut('mkkzz9','t380k','${ZID}',${X2 - 2},${Y2 - 5},0,'ตึกค้าง'),${Q}.left())`), (await chkAll(B)).filter(x => /ชุดอาคารที่วางเอง/.test(x)), await fixAll(B), await B.ev(Q + '.left()'), await tile(B, X2, Y2 - 1)];
+  // ทำในจังหวะเดียว ตัวตรวจตัวซ่อมเบื้องหลังตัวจริงแทรกกลางไม่ได้
+  r = [...await B.ev(`(()=>{${C}.exPut('mkkzz9','t380k','${ZID}',${X2 - 2},${Y2 - 5},0,'ตึกค้าง');const l=${Q}.left(),c=CHK.map(f=>{try{return f()}catch(e){return ['ERR '+e.message]}}).flat().map(String).filter(x=>/ชุดอาคารที่วางเอง/.test(x)),fx=[];window.__R5FXH.forEach(f=>{try{f(fx)}catch(e){}});return [l,c,fx.map(x=>String(x[1]||x)),${Q}.left()]})()`), await tile(B, X2, Y2 - 1)];
   T('ฉ2 อาคารที่ค้างในเมืองโดยไม่มีในรายการ ตัวตรวจเบื้องหลังฟ้องและตัวซ่อมเอาออก', /ค้างอยู่/.test(r[0]) && r[1].length === 1 && r[2].some(x => /ชุดอาคารที่วางเอง/.test(x)) && r[3] === '' && r[4] === LOT, r);
-  await sleep(4500); r = []; for (const P of [A, B]) r.push(await P.ev(G + '.bad()'), await P.ev(G + '.es'), await P.ev(Q + '.es'), await P.ev(Q + '.left()'), (await chkAll(P)).join(), P.errs().join());
+  await sleep(4500); r = []; for (const P of [A, B]) r.push(await P.ev(G + '.bad()'), await P.ev(G + '.es'), await P.ev(Q + '.es'), await P.ev(Q + '.left()'), (await chkAll(P)).join(), P.errs().filter((t, i) => !(P === B && i >= eB && fake.test(t))).join());
   T('ฉ3 จบแล้วตัวกันและตัวตรวจเบื้องหลังทั้งสองเครื่องเงียบ คอนโซลไม่มี error ข้อความที่ได้ยินไม่มีคำเสีย ตารางขนาดสองฝั่งตรงกัน', r.join('') === '' && !heard.filter(x => BAD.test(x)).length && await A.ev(Q + '.PER') === KT.PER, [r, heard.filter(x => BAD.test(x)).slice(0, 3)]);
   const n = done('t_kit380'); try { await H.close(); } catch (e) { } process.exit(n ? 1 : 0);
 })().catch(e => { console.error('ตก ' + (e && e.stack || e)); process.exit(1); });
