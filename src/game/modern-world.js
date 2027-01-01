@@ -196,7 +196,7 @@ try{(()=>{
 //#include [game 002743] src/modern/systems/peopleSystem.js
 
 // รอบ 379: พิมพ์ถามชาวเมืองแล้วเขาตอบเป็นเสียง (เรียกชาวเมืองตอนใช้งานเท่านั้น โหลดก่อนได้)
-//#include [game 002742] src/modern/systems/peopleAskSystem.js
+//#include [game 003305] src/modern/systems/peopleAskSystem.js
 
 // รอบ 380: ระบบของเมืองหลวง ไฟล์ของแชตงาน ข ถึง ช (เจ้าของไฟล์แก้ไฟล์ตัวเองเท่านั้น ห้ามแก้บรรทัดพวกนี้)
 //#include [game 003230] src/modern/systems/capitalPlan.js
