@@ -5,7 +5,13 @@
  "files": [
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/rules/maker-tables.json",
+  "server/src/maker-build.js",
+  "server/src/maker-kit.js",
   "server/src/maker-road.js",
+  "server/src/maker.js",
+  "server/test/t_makersrv350.js",
+  "src/game/maker-kit.js",
   "src/game/maker-road.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
@@ -39,9 +45,10 @@
   "tools/tests-r209/r376/t_people376.js",
   "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r378/t_road378.js",
-  "tools/tests-r209/r380/t_cap380.js"
+  "tools/tests-r209/r380/t_cap380.js",
+  "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798796842523,
+ "t": 1798799663178,
  "branch": "round378cap",
- "sha": "10267078658f"
+ "sha": "c70f9a087456"
 }
