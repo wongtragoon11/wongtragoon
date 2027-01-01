@@ -289,7 +289,7 @@
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
-| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
+| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 21K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
@@ -339,6 +339,7 @@
 | 003200 | maker-parts.js | 5 | 21K | รอบ 355 ชุดประกอบ พื้น กำแพง ประตู น้ำ และของตั้ง ประกอบเองทีละชิ้น / window.__MC355 |
 | 003210 | maker-yield.js | 6 | 8K | รอบ 373 ที่นั่งสมาธิและจุดเก็บสมุนไพรที่สร้างเพิ่ม / window.__MY373 |
 | 003220 | maker-road.js | 6 | 17K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
+| 003226 | maker-kit.js | 6 | 8K | รอบ 380 ชุดอาคารของเมืองหลวง วางและคัดลอกเองได้ด้วยปุ่ม F6 / window.__MKK380 |
 | 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 328 | ดึงไฟล์ src/modern/systems/capitalPlan.js |
 | 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 319 | ดึงไฟล์ src/modern/systems/queueSystem.js |
 | 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 318 | ดึงไฟล์ src/modern/systems/bankSystem.js |
