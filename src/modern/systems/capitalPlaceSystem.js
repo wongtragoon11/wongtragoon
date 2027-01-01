@@ -10,7 +10,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const D={err:0,buy:0,sv:0,gm:0,film:0,quiz:0,read:0,ride:0,cut:0},bad=(w,e)=>{D.err++;MW.er('cplace',w,e)},tell=(t,i)=>MW.tell(t,i),nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',');
  const shut=()=>{try{mode='play';mn=null}catch(e){}},ttl=w=>String(w&&w.n||'').replace(/ \(กด .*$/,''),near=(w,m)=>!!w&&Math.hypot(S.x-w.x,S.y-w.y)<=(m||3),open9=(t,it,mw,f)=>menu(t,it.concat([{t:'ปิดเมนู',a:'x'}]),{mw,ent:x=>{if(!x)return;if(x.a==='x'){shut();return tell('ปิดเมนู',1)}f(x)}});
  const fx=(g,dl)=>{try{const A=AUS();return !!(A&&A.fx&&A.GRP9[g]&&A.fx(g,dl||0))}catch(e){return false}},mp=a=>{try{if(HOOK.mpAct)HOOK.mpAct(a)}catch(e){}};
- const kitOf=w=>{try{const R=MW.kits||(PLN()&&PLN().K)||{};return R[w.kit]||null}catch(e){return null}},voice=(w,l)=>{try{const C=CPP(),K=kitOf(w);if(C&&C.say&&K&&K.role&&w.kid)return !!C.say(w.kid,K.role,l,{x:w.x,y:w.y,own:1})}catch(e){}return false};
+ const kitOf=w=>{try{return PLN().kitG(w.kit)}catch(e){return null}},voice=(w,l)=>{try{const C=CPP(),K=kitOf(w);if(C&&C.say&&K&&K.role&&w.kid)return !!C.say(w.kid,K.role,l,{x:w.x,y:w.y,own:1})}catch(e){}return false};
  /* ---------- เวลาเปิดปิดตามนาฬิกาของโลกปัจจุบัน (1 ชั่วโมงจริง = 1 วันในเกม) อ่านนาฬิกาไม่ได้ถือว่าเปิด ---------- */
  const tNow=()=>{try{const T9=MW.sys.time,p=T9&&T9.parts?T9.parts():null;return p&&Number.isInteger(p.h)?p:null}catch(e){return null}},opAt=(h,t)=>h[0]<h[1]?t>=h[0]&&t<h[1]:t>=h[0]||t<h[1];
  const shutTxt=w=>{const K=kitOf(w),h=K&&K.hr,p=h&&tNow();if(!p||opAt(h,p.h))return '';const d=((h[0]*60-(p.h*60+(p.mi|0)))%1440+1440)%1440,T9=MW.sys.time,r=T9&&+T9.RATE>0?+T9.RATE:24,m=Math.max(1,Math.ceil(d/r));return 'ปิดอยู่ อีก '+m+' นาที เปิด '+h[0]+' ถึง '+h[1]+' นาฬิกา'};
