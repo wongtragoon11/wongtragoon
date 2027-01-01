@@ -13,7 +13,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CPAY=10,PWAGE=50,PDAY=400,CMISS=3,CWAIT=45000,LMAX=4,LIDLE=300000;
  /* รอบ 218 (ผู้บงการสั่ง 11 ธ.ค. 2569 01:01 "แคชเชียร์เซเว่นได้เงินตามจำนวนลูกค้า" พูดทั้ง 20 และ 10 บาทต่อคน ใช้ 10 บาทตามที่จดไว้ในกฎรอบ 217): งานแคชเชียร์เลิกจ่ายรายชั่วโมง (เดิมชั่วโมงละ 54 บาท จ่ายงวดละ 10 นาที)
     ได้ค่าบริการทันทีที่คิดเงินให้ลูกค้าครบหนึ่งคน คนละ CPAY บาท บันทึกทันที / ทำงานได้ทีละงานรวมกับอาชีพใหม่ของระบบอาชีพ (careerSystem.js): มีงานของระบบไหนค้างอยู่ อีกระบบรับงานใหม่ไม่ได้ */
- const crS=()=>MW.sys.career,cfOn=()=>{try{const F=MW.sys.cafe;return !!(F&&F.on&&F.on())}catch(e){return false}},crOn=()=>{try{const C=crS();return !!(C&&C.on&&C.on())||cfOn()}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟรื่นรมย์ (cafeSystem.js) นับเป็นงานค้างเหมือนอาชีพ */
+ const crS=()=>MW.sys.career,cfOn=()=>{try{const F=MW.sys.cafe;return !!(F&&F.on&&F.on())}catch(e){return false}},bzS=()=>MW.sys.biz,bzOn=()=>{const Z=bzS();return !!(Z&&Z.on&&Z.on())},jOff=id=>{const Z=bzS();return !!(Z&&Z.jobOff&&Z.jobOff(id))}/* รอบ 384: ยืนขายในร้านของผู้เล่นนับเป็นงานค้าง และผู้บงการปิดงานทีละอย่างได้ */,crOn=()=>{try{const C=crS();return !!(C&&C.on&&C.on())||cfOn()||bzOn()}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟรื่นรมย์ (cafeSystem.js) นับเป็นงานค้างเหมือนอาชีพ */
  /* ค่าจ้างรายชั่วโมงจ่ายเป็นงวดระหว่างทำงาน (กันค่าจ้างหายถ้าเกมปิดหรือเน็ตหลุดกลางกะ): เก็บขยะทุก 6 นาที 5 บาท (ตรงกับชั่วโมงละ 50 บาทพอดี) เศษนาทีที่เหลือจ่ายตอนเลิกงาน (รอบ 218: แคชเชียร์เปลี่ยนเป็นได้เงินต่อลูกค้า) */
  const PCH=[6,5];
  const WAGE=['ค่าแรงขั้นต่ำกรุงเทพจริง วันละ 400 บาท ชั่วโมงละ 50 บาท','เก็บขยะในสวนจ่ายตามอัตรานี้','แคชเชียร์ ลูกค้าคนละ 10 บาท','ส่งอาหาร งานละ 15 บาท บวกกิโลเมตรละ 5 บาท และทิป','ค่าส่งอ้างอิงแอปส่งอาหารและราคากลางของรัฐ ปี 2569'];
@@ -26,7 +26,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* รอบ 384 (กฎเหล็กข้อ 60): ส่งอาหารและเก็บขยะทำได้ทุกเมือง จุดของเมืองอื่นมาจาก jobPlaceSystem.js (JZ) งานอยู่กับเมืองที่รับงาน (J.z) TL mnu rdL = พูด เปิดเมนู และรายการอ่าน ด้วยคำของเมืองที่อยู่
     cityZ = เขตที่ยืนอยู่เป็นเมืองที่มีงานครบ  delOk = เมืองนี้มีร้านสะดวกซื้อให้ไปรับของ  wkAt = ช่องนี้เดินได้ (ทุกเขต) */
  const JZ=()=>MW.sys.jz,zt=t=>{const Z=JZ();return Z?Z.txt(t):t},TL=(t,a)=>MW.tell(zt(t),a),mnu=(n,it,o)=>menu(zt(n),it.map(x=>x&&typeof x.t==='string'?Object.assign(x,{t:zt(x.t)}):x),o),rdL=(n,L,k,bk)=>MW.read(zt(n),L.map(zt),k,bk);
- const cityZ=()=>{const Z=JZ();return MW.in1||(MW.inMw&&!!Z&&Z.city(MW.zid))},delOk=()=>MW.in1||(cityZ()&&!!JZ().store(MW.zid)),wkAt=(x,y)=>{const Z=JZ(),W0=Wd();return Z?Z.walkOk(x,y):!!W0&&!!W0.WK[W0.tileAt(x,y)]},soiT=o=>o.soi?' ซอย '+o.soi:'';
+ const cityZ=()=>{const Z=JZ();return MW.in1||(MW.inMw&&!!Z&&Z.city(MW.zid))},delOk=()=>!jOff('del')&&(MW.in1||(cityZ()&&!!JZ().store(MW.zid))),wkAt=(x,y)=>{const Z=JZ(),W0=Wd();return Z?Z.walkOk(x,y):!!W0&&!!W0.WK[W0.tileAt(x,y)]},soiT=o=>o.soi?' ซอย '+o.soi:'';
  const canWork=()=>{const L9=LF();if(!L9)return '';const b=L9.busy();if(b)return b;return L9.canDo()};
  const payOut=(amt,key,n,wy)=>{try{const ST=STM();amt=Math.max(0,Math.floor(+amt||0));if(!ST||!ST.has())return false;const ok=ST.tx(d=>{ST.why(wy);d.cash=Math.min(1e12,d.cash+amt);d.earn=Math.min(1e12,d.earn+amt);if(key)d[key]=Math.min(1e9,d[key]+(n||0))},true);if(ok){J.paid+=amt;ST.wage2(wy,amt)/* รอบ 294 เครื่องดื่มขยัน */}else MW.er('job','จ่ายค่าจ้างไม่สำเร็จ '+amt);return ok}catch(e){J.err++;MW.er('job','จ่ายค่าจ้าง',e);return false}};
  const cashNow=()=>{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''};
@@ -66,7 +66,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- 2) งานแคชเชียร์ ---------- */
  const atStaff=()=>{try{const W0=Wd(),q=W0&&MW.inMw?W0.lq(S.x,S.y):null;return !!q&&W0.inR(q[0],q[1],W0.STO.staff)}catch(e){return false}};/* รอบ 373: หลังเคาน์เตอร์ของทุกสาขา (ระบบแผนที่ lq) */
  const cGap=()=>{const t=tod();return t==='peak'?rnd(6000,14000):t==='day'?rnd(10000,24000):rnd(25000,50000)};
- const cashStart=()=>{try{if(J.k==='cash')return cashScan();if(J.k||crOn()){TL('มีงานค้างอยู่ กด G ดูงาน');return false}if(!atStaff()){TL('ต้องยืนหลังเคาน์เตอร์ก่อน');return false}
+ const cashStart=()=>{try{if(J.k==='cash')return cashScan();if(J.k||crOn()){TL('มีงานค้างอยู่ กด G ดูงาน');return false}if(!atStaff()){TL('ต้องยืนหลังเคาน์เตอร์ก่อน');return false}if(jOff('cash')){TL('งานนี้ปิดรับอยู่');return false}
    const why=canWork();if(why){TL(why);return false}const now=Date.now();J.k='cash';J.z=MW.zid;J.cash={t0:now,served:0,miss:0,cust:null,next:now+rnd(3000,7000),pm:0,got:0,pt:0};J.n++;
    TL('เริ่มกะแคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท'+MW.hint('jcash','ลูกค้ามา กด Enter สแกนทีละชิ้น','ลูกค้ามา แตะปุ่ม โต้ตอบ สแกนทีละชิ้น'));return true}catch(e){J.err++;MW.er('job','เริ่มกะแคชเชียร์',e);return false}};
  const cashScan=()=>{const c=J.cash;if(!c)return false;const u=c.cust;if(!u){TL('ยังไม่มีลูกค้า');return false}
@@ -92,7 +92,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const litClear=()=>{J.lit.forEach(wRm);J.lit=[];W.filter(w=>w&&w.npc==='mwlit').forEach(wRm)};
  const litNear=()=>{let b=null,bd=1e9;J.lit.forEach(w=>{const d=Math.hypot(w.x-S.x,w.y-S.y);if(d<bd){bd=d;b=w}});return b};
  const litTxt=()=>{const w=litNear();return w?'ขยะใกล้สุด '+dirTxt(w.x,w.y):'ยังไม่มีขยะ'};
- const parkStart=()=>{try{if(J.k==='park'){TL('กำลังเก็บขยะอยู่ '+litTxt());return false}if(J.k||crOn()){TL('มีงานค้างอยู่ กด G ดูงาน');return false}
+ const parkStart=()=>{try{if(J.k==='park'){TL('กำลังเก็บขยะอยู่ '+litTxt());return false}if(jOff('park')){TL('งานนี้ปิดรับอยู่');return false}if(J.k||crOn()){TL('มีงานค้างอยู่ กด G ดูงาน');return false}
    const why=canWork();if(why){TL(why);return false}const now=Date.now();J.k='park';J.z=MW.zid;J.park={t0:now,picked:0,last:now,pm:0,got:0,pt:0};J.n++;J.litT=0;for(let i=0;i<LMAX;i++)litSpawn();
    TL('รับงานเก็บขยะแล้ว ชั่วโมงละ '+PWAGE+' บาท '+litTxt()+MW.hint('jlit','ชิดขยะแล้วกด Enter เก็บ','ชิดขยะแล้วแตะปุ่ม โต้ตอบ เก็บ'));return true}catch(e){J.err++;MW.er('job','รับงานเก็บขยะ',e);return false}};
  const parkPick=w=>{try{const p=J.park;if(J.k!=='park'||!p||!w||J.lit.indexOf(w)<0){if(w)wRm(w);TL('ไม่มีขยะตรงนี้');return false}
@@ -112,7 +112,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'แคชเชียร์ ลูกค้าคนละ '+CPAY+' บาท ที่ร้านสะดวกซื้อ',
   'เก็บขยะในสวน ชั่วโมงละ '+PWAGE+' บาท ที่ป้ายหน้าสวน'];
  const to9=t=>{const C=crS(),W0=Wd(),p=W0&&W0.jpt(t);return !!(C&&C.goTo&&p&&C.goTo(p))};/* รอบ 266: พาเดินไปจุดรับงาน */
- const jobMenu=()=>{try{{const D9=MW.sys.dist;if(D9&&D9.fkOn&&D9.fkOn())return D9.fkM()}/* รอบ 249: ทำกะขับรถยกในโกดังสินค้าอยู่ เมนูงานเป็นของโกดัง */if(cfOn())return MW.sys.cafe.jobMenu();/* รอบ 221: ทำกะบาริสต้าอยู่ เมนูงานเป็นของร้านกาแฟ */if(crOn())return crS().menu();/* รอบ 218: กำลังทำอาชีพของระบบอาชีพ เมนูงานเป็นของระบบนั้น */const now=Date.now();let it;
+ const jobMenu=()=>{try{{const D9=MW.sys.dist;if(D9&&D9.fkOn&&D9.fkOn())return D9.fkM()}/* รอบ 249: ทำกะขับรถยกในโกดังสินค้าอยู่ เมนูงานเป็นของโกดัง */if(cfOn())return MW.sys.cafe.jobMenu();if(bzOn())return bzS().workM();/* รอบ 221: ทำกะบาริสต้าอยู่ เมนูงานเป็นของร้านกาแฟ */if(crOn())return crS().menu();/* รอบ 218: กำลังทำอาชีพของระบบอาชีพ เมนูงานเป็นของระบบนั้น */const now=Date.now();let it;
    if(J.k==='del'&&J.del){const d=J.del;it=[{t:'ส่ง'+d.lab+soiT(d)+' '+dirTxt(d.w.x,d.w.y)+(now>d.due?' เลยเวลาแล้ว':' เหลือ '+mmss(d.due-now)),a:'st'},{t:'เดินอัตโนมัติไปจุดส่งของ',a:'go',cx:'mwdel'},{t:'ยกเลิกงาน ไม่ได้ค่าส่ง',a:'cancel'}]}
    else if(J.k==='cash'&&J.cash){const c=J.cash;it=[{t:'กะแคชเชียร์ '+c.served+' คน ได้ '+c.got+' บาท '+(c.cust?'มีลูกค้ารอ เหลือ '+c.cust.left+' ชิ้น':'ยังไม่มีลูกค้า'),a:'st'},{t:'เลิกกะ',a:'end'}]}
    else if(J.k==='park'&&J.park){const p=J.park;it=[{t:'เก็บขยะ '+p.picked+' ชิ้น '+Math.floor((now-p.t0)/60000)+' นาที '+litTxt(),a:'st'},{t:'เลิกงาน',a:'end'}]}
