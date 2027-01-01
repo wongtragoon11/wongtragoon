@@ -46,7 +46,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ptsOf=z=>{z.PT=[];const P=(n,l,t,ty,ex)=>DS.pt(z,n,l,t,ty,ex);
   P('บันไดขึ้นถนน (กด Enter ออกจากสถานี)',2,5,'mwlnx');P('ป้ายสายรถ เลือกที่หมายแล้วพาไป (กด Enter)',24,3,'mwlns');P('ม้านั่งในโถง',34,3,'mwlnt');P('ม้านั่งริมโถง',46,8,'mwlnt');P('ประตูกั้น เดินผ่านได้เลย จ่ายตอนออก',58,5);P('ป้ายสายรถในประตูกั้น (กด Enter)',72,3,'mwlns');
   z.ls.forEach(k=>{const L=LN[k],i=L.S.indexOf(z.zid);if(i<0||L.S.length<2)return;const b=rowB(z.ls.indexOf(k));P('ม้านั่งชานชาลา'+L.s,104,b+4,'mwlnt');
-   dirs(L,i).forEach(d=>[1,2].forEach(dn=>P('ชานชาลา '+pfN(L,d)+' '+L.s+'ไป'+term(L,d)+' (กด Enter)',dorX(d,dn),platR(z,k,d),'mwlnb',{lk:k,dr:d,dn})))});return z.PT};
+   dirs(L,i).forEach(d=>[1,2].forEach(dn=>P('ชานชาลา '+pfN(L,d)+' ประตู '+dn+' '+L.s+'ไป'+term(L,d),dorX(d,dn),platR(z,k,d),'mwlnb',{lk:k,dr:d,dn})))});return z.PT};
  /* ตู้โดยสาร: หนึ่งเขตต่อหนึ่งขบวน ทางเดินสามแถว เบาะเจ็ดที่ริมผนัง ประตูสองบาน */
  const SEAT=[3,6,11,14,18,25,28],DOR=[8,22];
  const mkC=(k,i,slot)=>{const L=LN[k],z=newZ('mwlc'+k.toLowerCase()+i,'ตู้โดยสาร'+L.s+' โลกปัจจุบัน',30000+slot*40,BX+500,32,7,'m6rs_coach',{ln:2,lk:k,tr:i,cabin:1});z.G.fill(T.WALL);DS.area(z,'w',{bk:'cab_wall',bt:'ชนผนังตู้โดยสาร'});DS.area(z,'c',{n:'ในตู้'+L.s,sf:'m6rs_coach'});DS.R(z,2,2,29,4,T.FLOOR,'c');DS.seal(z);z.arr=[DOR[0],3];
