@@ -2,7 +2,7 @@
 // ชุดทดสอบรอบ 378 งาน ฉ ของเมืองหลวง (ผู้บงการสั่ง 1 ม.ค. 2570 15:15 ถนน 8 ช่องทาง ไฟแดงมีเสียง รถหนาแน่นทุกย่าน รถเมล์ในเมือง) แบบผู้เล่นจริงบนผืนจริงของเมืองหลวง
 // ก กราฟถนนและรถทุกผืน ไม่ซ้อน ไม่ค้าง ไม่หลุดถนน ไม่ฝ่าไฟ ใช้ครบสี่ช่อง   ข คนเดิน: เสียงเสา ข้อความไฟ ปุ่ม T เดินอัตโนมัติรอไฟแล้วข้าม
 // ค คนขับ: ขับอัตโนมัติหยุดหลังเส้นและไปต่อเอง ขับเองได้ยินไฟแดงและไฟเขียว   ง ป้ายรถเมล์ รถเมล์จอดจริง   จ รถวิ่งข้ามผืนต่อเนื่อง   ฉ ตัวกันเงียบ
-// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 20 ไม่ผ่าน 0
+// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 23 ไม่ผ่าน 0
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { T, done } = require('../r201/lib'), { boot, hear, rules, chk, setv, tx, sleep, badSay } = require('../r218/lib218');
 const SG = 'window.__MW.sys.sgnl', TT = 'window.__MW.sys.traffic', CC = 'window.__MW.sys.city', CR = 'window.__MW.sys.car', DD = 'window.__MW.sys.dist', NOW = 'window.__MW.sys.time.sNow()', J = JSON.stringify;
@@ -50,11 +50,20 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   const bs = await A.ev(`(()=>{const q=${SG}.gOf(),L=W.filter(w=>w&&w.npc==='mwbus'&&w.z==='mwc2');const w=L.find(w=>/E/.test(w.bln))||L[0];return {n:L.length,w:{x:w.x,y:w.y,n:w.n,ln:w.bln},s:q.G.bs[w.bln].s,sd:q.V.tileL(w.x-q.V.X0,w.y-q.V.Y0)===q.V.T.SIDE}})()`);
   T('ง1 ป้ายรถเมล์ครบสี่ทิศ อยู่บนทางเท้า มีชื่อถนนและทิศ', bs.n === 4 && bs.sd && /^ป้ายรถเมล์.+ขาไปทาง(เหนือ|ใต้|ตะวันออก|ตะวันตก)$/.test(bs.w.n), bs);
   await put(bs.w.x - Z0.X, bs.w.y - Z0.Y + (1), 0); await A.ev(`(S.x=${bs.w.x}+1,S.y=${bs.w.y},posNote(),1)`);
+  await A.ev(CUT(`u.ln==='${bs.w.ln}'&&u.P.stop`)); // ไม่ให้มีรถจอดป้ายอยู่ก่อน
   const y5 = await hear(A, async () => { await A.press('enter', 1200); }, 600); T('ง2 กด Enter ที่ป้าย บอกว่ารถเมล์คันต่อไปอยู่ไหน', y5.some(t => /กำลังมา อีก \d+ ก้าว|ยังไม่มีรถเมล์มา|จอดที่ป้ายแล้ว/.test(t)), y5);
-  await A.ev(`(()=>{const L=${TT}.LS(),G=${TT}.rg(),q=G.bs['${bs.w.ln}'];${CUT(`u.ln==='${bs.w.ln}'&&u.s>q.s-90&&u.s<q.s+15`)};L.pend.push({id:'busT378',t:'bus',ln:'${bs.w.ln}',mode:'thru',plan:[{ln:'${bs.w.ln}',at:'exit'}],at:L.simT});return 1})()`);
+  await A.ev(`(()=>{const L=${TT}.LS(),G=${TT}.rg(),q=G.bs['${bs.w.ln}'];${CUT(`u.ln==='${bs.w.ln}'&&(u.P.stop||u.s>q.s-90&&u.s<q.s+15)`)};L.pend.push({id:'busT378',t:'bus',ln:'${bs.w.ln}',mode:'thru',plan:[{ln:'${bs.w.ln}',at:'exit'}],at:L.simT});return 1})()`);
   const y6 = await hear(A, async () => { await wait(A, `(()=>{const L=${TT}.LS(),u=L.V.find(u=>u.id==='busT378'),q=${TT}.rg().bs['${bs.w.ln}'];if(!u)return 0;u.bs=u.bs||{};u.bs[q.id]=u.bs[q.id]===2?2:1;if(u.s<q.s-70&&!L.V.some(w=>w!==u&&w.ln===u.ln&&w.s>q.s-95&&w.s<q.s+10)){u.s=q.s-70;u.v=8}return 1})()`, 60000); await wait(A, `(${TT}.LS().V.find(u=>u.id==='busT378')||{}).bdo===1`, 60000); await sleep(1500); }, 500);
   const bu = await A.ev(`(()=>{const u=${TT}.LS().V.find(u=>u.id==='busT378');return u?{v:u.v,bdo:u.bdo,d:Math.round(${TT}.rg().bs['${bs.w.ln}'].s-u.s)}:null})()`);
   T('ง3 รถเมล์เข้าป้ายจริง จอดสนิท เปิดประตู เกมบอกคนที่รอ', bu && bu.v < .3 && bu.bdo === 1 && Math.abs(bu.d) <= 3 && y6.some(t => /จอดที่ป้าย/.test(t)), [bu, y6]);
+  // ขึ้นนั่งรถเมล์คันที่จอดอยู่จริง ไปลงป้ายของผืนถัดไป
+  const y8 = await hear(A, async () => { await A.press('enter', 900); }, 400), b1 = await A.ev(`({on:${SG}.BU.on,d:${SG}.BU.u?Math.hypot(S.x-${SG}.BU.u.x,S.y-${SG}.BU.u.y):99})`);
+  T('ง4 ประตูเปิดอยู่ กด Enter ขึ้นนั่งรถเมล์ได้ ตัวอยู่ที่ตัวรถ', b1.on === 1 && b1.d < 2 && y8.some(t => /^ขึ้นรถเมล์แล้ว ไปทาง/.test(t)), [b1, y8]);
+  await A.ev(`(()=>{const R=window.__B={z:[],mx:0,hit:0,k:{}};R.e0=${TT}.TF.emergN;R.iv=setInterval(()=>{const B=${SG}.BU;if(!B.on)return;const u=B.u;if(!R.z.includes(window.__MW.zid))R.z.push(window.__MW.zid);if(u)R.mx=Math.max(R.mx,Math.hypot(S.x-u.x,S.y-u.y));if(u)R.v=Math.max(R.v||0,u.v)},200);return 1})()`);
+  const y9 = await hear(A, async () => { await wait(A, `${SG}.BU.u&&${SG}.BU.u.v>4`, 60000); await A.press('left', 500); await A.press('enter', 500); await wait(A, `!${SG}.BU.on`, 220000); await sleep(800); }, 800);
+  const b2 = await A.ev(`(clearInterval(window.__B.iv),{z:window.__B.z,mx:+window.__B.mx.toFixed(1),v:+(window.__B.v||0).toFixed(1),on:${SG}.BU.on,zid:window.__MW.zid,side:(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V.loc(S.x,S.y);return V.tileL(p[0],p[1])===V.T.SIDE})()})`);
+  T('ง5 นั่งรถเมล์ข้ามไปผืนถัดไป รถวิ่งจริง ตัวไปกับรถตลอด ไม่หลุดกลางถนน', b2.z.length >= 2 && b2.mx < 9 && b2.v > 6, b2);
+  T('ง6 ขอลงแล้วรถจอดป้ายหน้า ลงบนทางเท้า บอกชื่อป้าย', !b2.on && b2.side && y9.some(t => /^ขอลงแล้ว/.test(t)) && y9.some(t => /^ลงแล้ว ป้ายรถเมล์/.test(t)), [b2, y9]);
   // ---------- ค คนขับ ----------
   await setv(A, 'cash', 60000); await tx(A, 'd.hun=900;d.thi=900;d.ene=900;d.crT=0;d.crE=0'); await A.ev(`(posAllow(),S.x=12300,S.y=40326,posNote(),1)`); await sleep(1500); await A.ev(`(${CR}.rent(${CR}.CT.findIndex(t=>t.k==='eco')),1)`); await sleep(1000); await put(cx, gx.b0 - 12); await sleep(2500);
   const Ln = await A.ev(`(()=>{const G=${CC}.rgZ('mwc2'),L=G.order.map(i=>G.lane[i]).find(L=>L.dx===1&&L.j===1),k=L.sg.find(k=>!k.mid&&k.J);return {y:Math.round(L.ay),x:Math.round(L.ax+k.s),k,id:L.id}})()`);
@@ -66,13 +75,17 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   const ct = await A.ev(`(clearInterval(window.__ci),window.__ct)`), line = Ln.x, redC = ct.filter(p => p[2] === 'r'), stopd = redC.filter(p => p[1] < .2 && p[0] > line - 9 && p[0] <= line);
   T('ค1 ขับอัตโนมัติเจอไฟแดง หยุดหลังเส้น ไม่ล้ำ เขียวแล้วไปต่อเองจนพ้นแยก', stopd.length >= 3 && !redC.some(p => p[0] > line) && ct[ct.length - 1][0] > line + 40, [line, redC[redC.length - 1], ct[ct.length - 1], stopd.length]);
   T('ค2 คนขับได้ยินว่าไฟแดงข้างหน้ากี่ก้าว และได้ยินตอนไฟเขียว', y7.some(t => /^ไฟแดงข้างหน้า \d+ ก้าว รอ \d+ วินาที$/.test(t)) && y7.includes('ไฟเขียว ไปได้'), y7);
-  await A.ev(`(()=>{const C=${CR}.C;C.auto=0;C.path=null;C.v=0;C.on=0;C.has=0;return 1})()`); await put(cx, gx.b0 - 12);
+  // ขับเองฝ่าไฟแดง
+  await A.ev(`(${CR}.C.auto=0,${CR}.C.path=null,1)`); await cRed(20); await car(Ln.x - 60, Ln.y, 2);
+  const ya = await hear(A, async () => { await sleep(600); await A.ev(`(()=>{const C=${CR}.C;C.v=11;C.th=1;return 1})()`); await wait(A, `${CR}.C.x>${Z0.X + Ln.x + 12}`, 15000); await sleep(600); }, 600);
+  T('ค3 ขับเองเลยเส้นตอนไฟแดง เกมเตือนว่าฝ่าไฟแดง', ya.some(t => /^ไฟแดงข้างหน้า/.test(t)) && ya.some(t => /ฝ่าไฟแดง/.test(t)), ya);
+  await A.ev(`(()=>{const c=${CR},C=c.C;C.auto=0;C.path=null;C.th=0;C.v=0;c.getOff(1);return 1})()`); await sleep(900); await A.ev(`(${CR}.drop(),1)`); await put(cx, gx.b0 - 12); await sleep(1500);
   // ---------- จ ข้ามผืน ----------
   await put(592, gx.b0 - 3, 2); await sleep(1500); const c0 = await A.ev(`({z:window.__MW.zid,c:${TT}.TF.carry|0,i:${TT}.LS().V.filter(u=>u.x>${Z0.X + 560}&&u.x<${Z0.X + 640}).map(u=>u.id)})`);
   await put(606, gx.b0 - 3, 2); await wait(A, `window.__MW.zid!=='mwc2'&&window.__MW.zid!==''`, 5000); await sleep(600); const c1 = await A.ev(`({z:window.__MW.zid,c:${TT}.TF.carry|0,i:${TT}.LS().V.map(u=>u.id)})`), kept = c0.i.filter(i => c1.i.includes(i)).length;
   T('จ1 เดินข้ามไปผืนข้างๆ รถที่วิ่งอยู่ตรงเส้นแบ่งเป็นคันเดิมวิ่งต่อ ไม่หายไป', c1.z !== c0.z && c1.c > c0.c && (c0.i.length < 2 || kept >= c0.i.length * .5), [c0.z, c1.z, c0.i.length, kept, c1.c - c0.c]);
   // ---------- ฉ ----------
-  await sleep(1500); const ru = await rules(A), ck = await chk(A), all = [].concat(y1, y2, y3, y4, y5, y6, y7);
+  await sleep(1500); const ru = await rules(A), ck = await chk(A), all = [].concat(y1, y2, y3, y4, y5, y6, y7, y8, y9, ya);
   T('ฉ1 ตัวกันเงียบ ไม่มีข้อผิดพลาด ไม่มีคำเสีย', !ru.bad.length && !ck.length && !badSay(all).length, [ru, ck, badSay(all)]);
   console.log('วัดได้ จราจร ' + J(await A.ev(`(()=>{const F=${TT}.TF;return {avg:+F.avg.toFixed(2),max:+F.msMax.toFixed(1),V:${TT}.LS().V.length,err:F.err,u:F.uGive|0}})()`)));
   await H.close(); done('รอบ 378 ถนน 8 ช่องทาง ไฟแดง และรถเมล์ของเมืองหลวง');

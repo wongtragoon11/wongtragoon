@@ -390,7 +390,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ขึ้นลงรถ ---------- */
  const lock=ms=>{C.busyU=Date.now()+ms};
  const busy=()=>Date.now()<C.busyU;
- const otherOn=()=>{try{if(RD.on)return 'ลงจากรถก่อน';/* รอบ 224 */const b=BKS();if(b&&b.on&&b.on())return 'คุณกำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'คุณนั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
+ const otherOn=()=>{try{if(RD.on||MW.sys.sgnl&&MW.sys.sgnl.onBus())return 'ลงจากรถก่อน';/* รอบ 224 */const b=BKS();if(b&&b.on&&b.on())return 'คุณกำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'คุณนั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
  const mount=()=>{try{if(!C.has){tell('ยังไม่ได้เช่ารถ',1);return false}if(C.on||busy())return false;if(!MW.inMw){const b9=owBusy();if(b9){tell(b9,1);return false}}/* รอบ 230 */
    if(indoor()){tell('อยู่ในอาคาร ออกไปข้างนอกก่อน',1);return false}const ob=otherOn();if(ob){tell(ob,1);return false}
    const d=dist();if(d>2){const dc=doorCell()||[C.x,C.y];tell(wid(C.x,C.y)!==wid(S.x,S.y)?'รถอยู่อีกโลก กด Backspace เรียก':'รถอยู่'+dirTxt(dc[0],dc[1]),1);return false}
@@ -890,7 +890,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    C.seatBk=0;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();try{walk=false}catch(e){}C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;C.sk='';C.rsN++;ptSync();cabSet(1);svPut(1);
    tell('กลับขึ้นรถแล้ว '+(C.eng?'เครื่องติดอยู่':'เครื่องดับ'),1)}catch(e){bad('กลับที่นั่งคนขับ',e)}};
  /* รอบรวมทุก 50 มิลลิวินาที: ผู้โดยสาร รหัส crp ตอนรถวิ่ง (ผู้โดยสารรถเช่าและคนซ้อนวิน) รายชื่อผู้โดยสารของคนขับ ล้างตารางเก่า */
- const rTick=now=>{try{remLive(now);rideTick(now);if(now-C.crpT>=1500&&inDrv()){let rd=RD.on&&(RD.moving||now-RD.mvT<3000);if(!rd){try{const P9=MW.sys.phone;rd=!!(P9&&P9.riding&&P9.riding())}catch(e){}}if(rd){C.crpT=now;mp('crp')}}
+ const rTick=now=>{try{remLive(now);rideTick(now);if(now-C.crpT>=1500&&inDrv()){let rd=RD.on&&(RD.moving||now-RD.mvT<3000);if(!rd){try{const P9=MW.sys.phone;rd=!!(P9&&P9.riding&&P9.riding())||!!(MW.sys.sgnl&&MW.sys.sgnl.onBus())}catch(e){}}/* รอบ 378: นั่งรถเมล์ คนอื่นไม่ได้ยินเสียงเท้า */if(rd){C.crpT=now;mp('crp')}}
    paxTick(now);if(!RD.on&&PV.v)pvClose(1);if(now-C.vpT>5000){C.vpT=now;VEHP.forEach((t,u)=>{if(now-t>8000)VEHP.delete(u)})}}catch(e){bad('รอบผู้โดยสาร',e)}};
 
  /* ---------- รอบ 224: เตือนสิ่งขวางทางล่วงหน้าแบบเกมต้นแบบ (กฎ 224.40 และรายงาน รายงานเกมต้นแบบเรื่องรถ ของ และเสียง (เอกสารใน Project Knowledge) ข้อ 2.7) ----------
