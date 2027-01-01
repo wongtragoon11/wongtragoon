@@ -347,7 +347,7 @@
 | 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 325 | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
 | 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 332 | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
-| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
+| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 

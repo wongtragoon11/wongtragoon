@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="พิมพ์ถามชาวเมืองในโลกปัจจุบันได้แล้ว เขาตอบเป็นเสียง และมีชาวเมืองเพิ่มขึ้น">
-<meta name="ipo-build" content="1798795508607">
+<meta name="ipo-build" content="1798795611949">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -35942,7 +35942,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
  const PC={};
  const places=z=>{const n=typeof W!=='undefined'&&Array.isArray(W)?W.length:0,c=PC[z],now=Date.now();if(c&&now-c.t<(c.n===n?60000:4000))return c.a;const M=new Map();try{for(const w of W)if(w&&w.kid&&!w.pp&&w.z===z){const o=M.get(w.kid);if(o)o.push(w);else M.set(w.kid,[w])}}catch(e){bad('หาอาคาร',e)}
    const K=MW.kits||{},kg=q=>K instanceof Map?K.get(q):K[q],HL=(()=>{try{const f=MW.sys.capital&&MW.sys.capital.houses;return f?f(z)||[]:[]}catch(e){return []}})(),KO={};HL.forEach(h=>{if(h&&h.kid)KO[h.kid]=h});const a=[];
-   [...M.keys()].sort().forEach(id=>{const L=M.get(id),h=KO[id],k=kg(h&&h.k||L[0].kit||L[0].kk||'')||null,act=k&&k.act||L[0].act||'';if(!act||AK.indexOf(act)<0)return;a.push({id,act,role:k&&k.role||L[0].role||ROLE[act]||'',hr:k&&k.hr||null,win:Math.max(1,Math.min(12,k&&k.win||(QA.has(act)?2:1))),x:L[0].x,y:L[0].y,n:h&&h.n||L[0].hn||'',pts:L.length,cells:null})});
+   [...M.keys()].sort().forEach(id=>{const L=M.get(id),h=KO[id],k=kg(h&&h.k||L[0].kit||L[0].kk||'')||null,act=k&&k.act||L[0].act||'';if(!act||AK.indexOf(act)<0)return;a.push({id,act,role:k&&k.role||L[0].role||ROLE[act]||'',hr:k&&k.hr||null,win:Math.max(1,Math.min(12,k&&k.win||(QA.has(act)?Math.min(4,L.filter(w=>w.qw>0).length)||2:1))),x:L[0].x,y:L[0].y,n:h&&h.n||L[0].hn||'',pts:L.length,cells:null,wc:{},win9:L.reduce((o,w)=>{if(w.qw>0)o[w.qw]=[w.x,w.y];return o},{}),st:(b=>b.length>1?[b.reduce((t,w)=>t+w.x,0)/b.length,b.reduce((t,w)=>t+w.y,0)/b.length]:null)(L.filter(w=>w.npc==='mwbench'))})});
    const same=c&&c.a.length===a.length&&a.every((p,i)=>p.id===c.a[i].id&&p.x===c.a[i].x&&p.y===c.a[i].y);PC[z]={t:now,n,a:same?c.a:a};if(!same)delete PLC[z];return PC[z].a};
  const openAt=(p,t)=>{if(!p.hr)return true;const h=hrAt(t);return p.hr[0]<=p.hr[1]?h>=p.hr[0]&&h<p.hr[1]:h>=p.hr[0]||h<p.hr[1]};
  /* ---------- แบ่งคนลงย่านของช่วงที่ b ---------- */
@@ -35970,8 +35970,10 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
  const N8=[[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1]];
  /* ที่ยืนรอของหลัง: ช่องที่เดินถึงจากหน้าเคาน์เตอร์ ห่าง 2 ถึง 8 ช่อง ไม่ชิดจุดกดอื่น ช่องแรกคือหน้าเคาน์เตอร์ */
  const cells=(p,z)=>{if(p.cells&&Date.now()-p.ct<300000)return p.cells;let s=null;for(const d of [[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,2],[2,0],[-2,0],[0,-2]])if(free1(p.x+d[0],p.y+d[1],p.x+d[0],p.y+d[1],z)){s=[p.x+d[0],p.y+d[1]];break}if(!s){p.cells=[];p.ct=Date.now();return p.cells}
-   const Q=[s],V=new Set([s.join()]),o=[];for(let h=0;h<Q.length&&Q.length<260;h++){const [x,y]=Q[h];for(let k=0;k<4;k++){const nx=x+N8[k][0],ny=y+N8[k][1],q=nx+','+ny;if(V.has(q)||Math.abs(nx-p.x)>9||Math.abs(ny-p.y)>9)continue;V.add(q);if(free1(nx,ny,x,y,z))Q.push([nx,ny])}const r=Math.hypot(x-p.x,y-p.y);if(r>=2.2&&r<=8.5)o.push([x,y])}
+   const B=p.st,RB=B?24:9,cx=B?B[0]:p.x,cy=B?B[1]:p.y;/* มีที่นั่งรอ ยืนรอแถวที่นั่ง ไม่มีก็ยืนใกล้เคาน์เตอร์ */const Q=[s],V=new Set([s.join()]),o=[];for(let h=0;h<Q.length&&Q.length<(B?1400:260);h++){const [x,y]=Q[h];for(let k=0;k<4;k++){const nx=x+N8[k][0],ny=y+N8[k][1],q=nx+','+ny;if(V.has(q)||Math.abs(nx-p.x)>RB||Math.abs(ny-p.y)>RB)continue;V.add(q);if(free1(nx,ny,x,y,z))Q.push([nx,ny])}const r=Math.hypot(x-cx,y-cy);if((B||r>=2.2)&&r<=8.5&&Math.hypot(x-p.x,y-p.y)>=2.2)o.push([x,y])}
    o.sort((a,b)=>hs(a[0]*7+a[1],p.x)-hs(b[0]*7+b[1],p.x));const near=(a,L)=>L.some(q=>Math.hypot(q[0]-a[0],q[1]-a[1])<1.9),G=[];for(const a of o){if(G.length>=14)break;if(!near(a,G)&&!W.some(w=>w&&w.npc&&!w.pp&&w.z===z&&Math.hypot(w.x-a[0],w.y-a[1])<1.6))G.push(a)}p.cells=[s].concat(G);p.ct=Date.now();return p.cells};
+ /* หน้าช่องบริการที่ i: ช่องที่ยืนได้ชิดจุดของช่องนั้น ไม่มีเลขช่องบนแผนที่ใช้หน้าเคาน์เตอร์ */
+ const winC=(p,i,z)=>{const C=cells(p,z),a=p.win9[i];if(!a)return C[i>1&&C.length>i?i-1:0]||null;if(p.wc[i])return p.wc[i];for(const d of [[0,1],[0,2],[1,1],[-1,1],[1,0],[-1,0],[0,-1],[0,3]])if(free1(a[0]+d[0],a[1]+d[1],a[0]+d[0],a[1]+d[1],z))return p.wc[i]=[a[0]+d[0],a[1]+d[1]];return C[0]||null};
  const RT=new Map(),RQ=[];let RJ=null;/* เส้นทางที่หาแล้ว คิวที่รอหา งานที่กำลังหา */
  const rkey=(a,b)=>a[0]+','+a[1]+'>'+b[0]+','+b[1];
  const route=(a,b,z)=>{a=[Math.round(a[0]),Math.round(a[1])];b=[Math.round(b[0]),Math.round(b[1])];const k=rkey(a,b),r=RT.get(k);if(r!==undefined)return r;if(!(RJ&&RJ.k===k)&&!RQ.some(q=>q.k===k)&&RQ.length<24)RQ.push({k,a,b,z});return undefined};
@@ -35981,7 +35983,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
    while(n-->0){if(!J.O.length||J.n++>26000){RT.set(J.k,null);PS.np[J.k]=1;RJ=null;return}const [,x,y]=pop(),k0=x+','+y,g=J.G.get(k0);if(x===bx&&y===by){const P=[[x,y]];let k=k0;while(J.F.has(k)){k=J.F.get(k);P.push(k.split(',').map(Number))}P.reverse();if(RT.size>160)RT.delete(RT.keys().next().value);RT.set(J.k,P);RJ=null;return}
      for(let d=0;d<8;d++){const nx=x+N8[d][0],ny=y+N8[d][1],q=nx+','+ny,ng=g+(d<4?1:1.414);if(J.G.has(q)&&J.G.get(q)<=ng)continue;if(!free1(nx,ny,x,y,J.z))continue;if(d>3&&(!free1(nx,y,x,y,J.z)||!free1(x,ny,x,y,J.z)))continue;J.G.set(q,ng);J.F.set(q,k0);push([ng+hq(nx,ny)*1.02,nx,ny])}}};
  /* จุดปลายของช่วง: ที่ยืนรอ หน้าเคาน์เตอร์ หรือพิกัดตรง */
- const spot=(z,g,w)=>{const p=places(z).find(q=>q.id===g.pl);if(!p)return null;const C=cells(p,z);if(!C.length)return null;return w==='serve'?C[g.slot>1&&C.length>g.slot?g.slot-1:0]:C[1+((g.wi|0)%Math.max(1,C.length-1))]||C[0]};
+ const spot=(z,g,w)=>{const p=places(z).find(q=>q.id===g.pl);if(!p)return null;const C=cells(p,z);if(!C.length)return null;return w==='serve'?winC(p,g.slot,z):C[1+((g.wi|0)%Math.max(1,C.length-1))]||C[0]};
  const at=(z,G,t)=>{let k=-1;for(let i=0;i<G.length;i++)if(t>=G[i].t0&&t<G[i].t1){k=i;break}if(k<0)return null;const g=G[k],nx=G[k+1],pv=G[k-1];
    if(g.k!=='walk'){let c=g.pl?spot(z,g,g.k):g.a;if(!c)return null;if(g.k==='serve'&&t<g.t0+4000){const w=pv&&pv.k==='wait'&&spot(z,pv,'wait');if(w){const f=Math.min(1,(t-g.t0)/Math.max(800,Math.hypot(c[0]-w[0],c[1]-w[1])/SPD*1000));c=[w[0]+(c[0]-w[0])*f,w[1]+(c[1]-w[1])*f]}}return {g,x:c[0],y:c[1]}}
    const A=pv&&pv.pl?spot(z,pv,pv.k):g.a,B=g.w&&nx&&nx.pl?spot(z,nx,nx.k):g.b;if(!A||!B)return null;const r=route(A,B,z);if(r===undefined)return {g,wait:1,x:A[0],y:A[1]};if(!r)return {g,np:1,x:A[0],y:A[1]};const f=(t-g.t0)/(g.t1-g.t0)*(r.length-1),i=Math.min(r.length-1,Math.floor(f)),j=Math.min(r.length-1,i+1),u=f-i;return {g,x:r[i][0]+(r[j][0]-r[i][0])*u,y:r[i][1]+(r[j][1]-r[i][1])*u}};
@@ -36004,11 +36006,11 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
      if(g.t1-t<7000&&g.t1-t>3500&&once(key+'e',now)){say(pl.id,pl.role,'ok',{x:pl.x,y:pl.y});me('ty',{ms:2400})}}
    else if(g.k==='stay'&&dt>12000&&dt<16000&&once(key+'g',now)){const o=Object.keys(P.E).map(k=>P.E[k]).find(q=>q!==e&&q.ext&&q.sg&&q.sg.k==='stay'&&q.sg.pl===g.pl&&Math.hypot(q.x-e.x,q.y-e.y)<12);if(o){me('cb.a');sayAt(line(o.p,'cb.r',key),o,0,0,{ms:2600});PS.ev++}}};
  /* ---------- คิวที่เซิร์ฟเวอร์เดิน (queueSystem.js งาน ค): MW.q.rows(หลัง) มีเมื่อไร คนในคิวคือคนชุดนั้น แผนในเครื่องของหลังนั้นหลบให้ ไม่มีสองคิวซ้อนกัน ---------- */
- const rows=kid=>{try{const f=MW.q&&MW.q.rows,L=f?f(kid):null;return Array.isArray(L)?L:null}catch(e){return null}};
+ const rows=kid=>{try{if(MW.q&&MW.q.here&&MW.q.here()!==kid)return null;/* ผู้เล่นยังไม่เข้าหลังนั้น เซิร์ฟเวอร์ยังไม่ส่งแถว ใช้แผนในเครื่อง */const f=MW.q&&MW.q.rows,L=f?f(kid):null;return Array.isArray(L)?L:null}catch(e){return null}};
  const whoI=(kid,h)=>{const z=MW.zid,d=dOf(z),A=assign(Math.floor(srv()/SB)),L=[];DK.forEach(k=>{if(k!==d)A[k].forEach(i=>{if(has(PP().CIT[FIRST+i][0]))L.push(i)})});return L.length?L[(hs(sh(String(kid)),Math.floor((+h||0)/L.length))+(+h||0))%L.length]:-1};
  const who=(kid,h)=>{try{const i=whoI(kid,h),c=i<0?null:PP().CIT[FIRST+i];return c?{p:c[0],n:PP().nameOf(c)}:null}catch(e){return null}};
  const SQ={};/* คนในคิวของเซิร์ฟเวอร์ที่เห็นอยู่: กุญแจ -> {c ช่องที่ยืน, r เส้นทาง, f เดินถึงไหน} */
- const srvTick=(z,now,dt,seen)=>{const P=PP(),hide={};for(const p of places(z)){if(!QA.has(p.act)||!near(p.x,p.y,SEE))continue;const R=rows(p.id);if(!R)continue;hide[p.id]=1;const C=cells(p,z);if(!C.length)continue;const used=new Set();R.slice(0,16).forEach((q,n)=>{const i=whoI(p.id,q.h);if(i<0||used.has(i))return;used.add(i);const c=P.CIT[FIRST+i],k='cap|'+c[0]+'|'+p.id+'|'+q.no,w=q.w|0,to=w?C[w>1&&C.length>w?w-1:0]:C[1+(q.no|0)%Math.max(1,C.length-1)]||C[0];seen[k]=1;let e=P.E[k],m=SQ[k];
+ const srvTick=(z,now,dt,seen)=>{const P=PP(),hide={};for(const p of places(z)){if(!QA.has(p.act)||!near(p.x,p.y,SEE))continue;const R=rows(p.id);if(!R)continue;hide[p.id]=1;const C=cells(p,z);if(!C.length)continue;const used=new Set();R.slice(0,16).forEach((q,n)=>{const i=whoI(p.id,q.h);if(i<0||used.has(i))return;used.add(i);const c=P.CIT[FIRST+i],k='cap|'+c[0]+'|'+p.id+'|'+q.no,w=q.w|0,to=w?winC(p,w,z)||C[0]:C[1+(q.no|0)%Math.max(1,C.length-1)]||C[0];seen[k]=1;let e=P.E[k],m=SQ[k];
     if(!e){if(!P.man(c[0]))return;const a=w?to:C[C.length-1];e=P.E[k]={v:k,c:FIRST+i,p:c[0],z,x:a[0],y:a[1],i:0,A:[],act:p.act,tag:'st.'+p.act,car:'',w:null,go:null,ext:1,sq:1,t0:now,lag:0};P.wPut(e);m=SQ[k]={to:null,w:0}}if(!m)m=SQ[k]={to:null,w:0};e.t0=now;if(e.talkT>now||e.hold>now)return;
     if(!m.to||m.to[0]!==to[0]||m.to[1]!==to[1]){const r=route([e.x,e.y],to,z);if(r){m.to=to;m.r=r;m.f=0}else if(r===null){m.to=to;m.r=[to];m.f=0}}if(m.r&&m.f<m.r.length-1){m.f=Math.min(m.r.length-1,m.f+dt*SPD);const a=Math.floor(m.f),b=Math.min(m.r.length-1,a+1),u=m.f-a;e.x=m.r[a][0]+(m.r[b][0]-m.r[a][0])*u;e.y=m.r[a][1]+(m.r[b][1]-m.r[a][1])*u}P.fol(e);
     const key=k+'|',me=(t,o)=>sayAt(line(c[0],t,key),e,0,0,o);if(!near(e.x,e.y,38))return;if(w&&!m.w){m.w=now;me('qu.me',{ms:3400})}if(m.w&&now-m.w>7500&&!m.b){m.b=1;me('ct.'+p.act);say(p.id,p.role,hs(sh(key),5)%2?'doc':'wait',{x:p.x,y:p.y,ms:2600});PS.ev++}if(!w&&!m.l&&n>2&&now-(m.t=m.t||now)>9000){m.l=1;me('qu.long')}})}
