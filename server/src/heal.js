@@ -7,6 +7,7 @@
 // เซฟของผู้เล่นหนึ่งคนใช้จากที่เดียวทั้งก้อนเสมอ ห้ามเอาสองเซฟมาปนกันทีละช่อง (B289-01)
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { isUtf8 } = require('buffer'), { pipeline } = require('stream/promises');
 const { DatabaseSync } = require('node:sqlite');
+let CL = null; try { CL = require('./copylog'); } catch (e) { } // บันทึกสำเนาระหว่างวัน (รอบ 386) ไม่มีไฟล์นี้ก็กู้แบบเดิมได้
 // ช่องที่ของหายไปแล้วต้องเอากลับจากไฟล์สำรอง ช่องอื่น (ของขวัญรายคน จดหมาย เรื่องชั่วคราว) การหายไปเป็นเรื่องปกติของเกม เช่น รับแล้วลบ เติมกลับจะได้ของซ้ำ
 const KEEP = new Set(['saves', 'svbak', 'svidx', 'svmeta', 'svfix', 'sects', 'ban', 'admins', 'adminlog', 'admchat', 'giftall', 'pcard', 'premcode', 'premgift', 'premwal', 'premlog', 'premprice', 'premgm', 'premmax', 'premcnt', 'premmo', 'premday', 'premown', 'premevt', 'premboss', 'pwpass', 'pwpet', 'bossdmg', 'mapchat', 'fr', 'clip']);
 const topOf = k => { const i = k.indexOf('/'); return i < 0 ? k : k.slice(0, i); }, grpOf = k => { const i = k.indexOf('/'), j = i < 0 ? -1 : k.indexOf('/', i + 1); return j < 0 ? k : k.slice(0, j); };
@@ -71,7 +72,22 @@ function salvage(file, d) {
 }
 const baks = dir => { try { return fs.readdirSync(dir).filter(f => /^game-\d{8}(-\d{4})?\.db\.gz$/.test(f)).map(f => [f, fs.statSync(path.join(dir, f)).mtimeMs]).sort((a, b) => b[1] - a[1]).map(x => x[0]); } catch (e) { return []; } };
 // ไฟล์สำรองล่าสุดที่คลายได้และสมบูรณ์ ไฟล์เสียข้ามไปใช้ไฟล์ก่อนหน้า
-async function base(dir, tmp) { for (const f of baks(dir)) { for (const x of ['', '-wal', '-shm', '-journal']) fs.rmSync(tmp + x, { force: true }); try { await pipeline(fs.createReadStream(path.join(dir, f)), zlib.createGunzip(), fs.createWriteStream(tmp, { mode: 0o600 })); const d = new DatabaseSync(tmp), ok = good(d) && rowsOf(d) > 0; d.close(); if (ok) return f; } catch (e) { } } return ''; }
+// รอบ 386: มีบันทึกสำเนาระหว่างวันที่มีชุดเต็มครบ (โฟลเดอร์ log) ใช้บันทึกเป็นหลัก ใหม่กว่าไฟล์สำรองเสมอ ไม่เก่าเกินราวครึ่งนาที สร้างลงไฟล์ว่าง (เขียนทับลงไฟล์ใหญ่ช้ากว่าสามสิบเท่า B386-06) แล้วเติมกองใหญ่ที่ชุดเต็มไม่ได้จด (กองสำรองเซฟเก่า คลังเพลง) จากไฟล์สำรองกับบันทึกของกองใหญ่
+// ไม่มีชุดเต็ม หรือบันทึกหยุดไปก่อนไฟล์สำรอง ใช้ไฟล์สำรองต่อด้วยบันทึกที่ใหม่กว่า   บันทึกเสียหรือเล่นไม่ได้ ใช้ไฟล์สำรองล้วน   ไม่มีไฟล์สำรองดีเลยใช้บันทึกอย่างเดียว
+const gone = f => { for (const x of ['', '-wal', '-shm', '-journal']) fs.rmSync(f + x, { force: true }); }, FAST = 'PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-65536';
+async function base(dir, tmp, log, o) {
+  const open = async (f, to) => { gone(to); await pipeline(fs.createReadStream(path.join(dir, f)), zlib.createGunzip(), fs.createWriteStream(to, { mode: 0o600 })); const d = new DatabaseSync(to); try { return good(d) && rowsOf(d) > 0; } finally { d.close(); } }, mt = f => fs.statSync(path.join(dir, f)).mtimeMs, note = (r, big) => { if (o) { o.log = r.n; o.logT = r.last; o.logB = r.bad + r.cut; if (big) o.logG = big.n; } };
+  const has = CL && log && CL.list(log).length > 0, L = baks(dir), P = has ? (() => { try { return CL.plan(log); } catch (e) { return null; } })() : null;
+  // บันทึกหยุดไปก่อนทำไฟล์สำรอง (ดิสก์เต็ม ถูกปิดไว้) ของในบันทึกเก่ากว่า เล่นทับจะพาเซฟถอยหลัง ต้องไม่ใช้ 10 นาที = เวลาที่ไฟล์สำรองใช้บีบ
+  const newer = f => { try { return (P ? P.last : CL.last(log)) > mt(f) - 600000; } catch (e) { return false; } };
+  if (P && (!L.length || newer(L[0]))) { const t2 = tmp + '2'; let d = null; try {
+    gone(tmp); d = newDb(tmp); d.exec(FAST); const r = CL.play(d, log, P); let from = ''; for (const f of L) try { if (!await open(f, t2)) continue; from = f; break; } catch (e) { }
+    if (from) { d.exec("ATTACH '" + t2.replace(/'/g, "''") + "' AS b"); d.exec('BEGIN'); const cp = d.prepare('INSERT OR IGNORE INTO main.kv SELECT k,v FROM b.kv WHERE k>? AND k<? ORDER BY k'); for (const t of r.skip) cp.run(t + '/', t + '0'); d.exec('COMMIT'); d.exec('DETACH b'); } gone(t2);
+    const g = CL.play(d, log, CL.range(log, from ? mt(from) - 1800000 : 0, undefined, 1)); if (!(good(d) && rowsOf(d) > 0)) throw new Error('บันทึกใช้ไม่ได้'); note(r, g); d.close(); return from || 'log';
+  } catch (e) { try { d.close(); } catch (x) { } gone(t2); } }
+  for (const f of L) try { if (!await open(f, tmp)) continue; if (has && newer(f)) try { const d = new DatabaseSync(tmp); try { d.exec(FAST); const r = CL.replay(d, log, mt(f) - 1800000); if (!(good(d) && rowsOf(d) > 0)) throw new Error('บันทึกใช้ไม่ได้'); note(r); } finally { d.close(); } } catch (e) { if (!await open(f, tmp)) continue; } return f; } catch (e) { }
+  return '';
+}
 
 function check(data, bk) {
   const f = path.join(data, 'game.db'), had = baks(bk).length > 0 || fs.existsSync(path.join(data, 'game.mark')); let z = -1; try { z = fs.statSync(f).size; } catch (e) { if (e.code !== 'ENOENT') return 'perm'; }
@@ -81,9 +97,9 @@ function check(data, bk) {
 }
 async function fix(data, bk) {
   const t0 = Date.now(), f = path.join(data, 'game.db'), out = f + '.new', tmp = path.join(data, 'heal-base.db'), o = { ok: 0, rows: 0, own: 0, lost: 0, orph: 0, back: 0, people: 0, base: '' };
-  const d = newDb(out); try {
-    let s = { n: 0, lost: 1, orph: 0, clash: new Set() }; if (fs.existsSync(f) && fs.statSync(f).size >= 512) try { s = salvage(f, d); } catch (e) { try { d.exec('ROLLBACK'); } catch (x) { } d.exec('DELETE FROM kv'); } if (!s.n) s.lost = Math.max(1, s.lost); /* ไฟล์เปิดได้แต่ไม่มีแถวเลย เท่ากับหายทั้งหมด (B309-06) */ o.own = s.n; o.lost = s.lost; o.orph = s.orph;
-    if (s.lost || s.clash.size) o.base = await base(bk, tmp); // อ่านไฟล์เดิมได้ครบทุกแถว ไม่ต้องใช้ไฟล์สำรอง เร็วขึ้นและไม่มีทางถอยหลัง
+  let d = null; try {
+    d = newDb(out); let s = { n: 0, lost: 1, orph: 0, clash: new Set() }; if (fs.existsSync(f) && fs.statSync(f).size >= 512) try { s = salvage(f, d); } catch (e) { try { d.exec('ROLLBACK'); } catch (x) { } d.exec('DELETE FROM kv'); } if (!s.n) s.lost = Math.max(1, s.lost); /* ไฟล์เปิดได้แต่ไม่มีแถวเลย เท่ากับหายทั้งหมด (B309-06) */ o.own = s.n; o.lost = s.lost; o.orph = s.orph;
+    if (s.lost || s.clash.size) o.base = await base(bk, tmp, path.join(data, 'copy'), o); // อ่านไฟล์เดิมได้ครบทุกแถว ไม่ต้องใช้ไฟล์สำรอง เร็วขึ้นและไม่มีทางถอยหลัง
     if (o.base) {
       d.exec("ATTACH '" + tmp.replace(/'/g, "''") + "' AS b"); const bn = d.prepare('SELECT count(*) AS n FROM b.kv').get().n, whole = s.n < bn / 2, bad = new Set([...s.clash].filter(k => k.startsWith('saves/')).map(grpOf)); d.exec('BEGIN');
       const has = d.prepare('SELECT 1 AS x FROM main.kv WHERE k=?'), hasB = d.prepare('SELECT 1 AS x FROM b.kv WHERE k=?'), delG = d.prepare('DELETE FROM main.kv WHERE k>? AND k<?'), cpG = d.prepare('INSERT OR IGNORE INTO main.kv SELECT k,v FROM b.kv WHERE k>? AND k<?'), uids = new Set(), tops = new Set(); for (const r of d.prepare('SELECT k FROM b.kv').iterate()) { const t = topOf(r.k); tops.add(t); if (t === 'saves') uids.add(grpOf(r.k)); }
@@ -96,4 +112,4 @@ async function fix(data, bk) {
   if (o.ok) { const h = fs.openSync(out, 'r+'); fs.fsyncSync(h); fs.closeSync(h); } else fs.rmSync(out, { force: true }); o.ms = Date.now() - t0; return o;
 }
 module.exports = { Raw, salvage, newDb, check, fix, baks, KEEP };
-if (require.main === module) { const [, , a, data, bk] = process.argv; if (a === 'check') { console.log(check(data, bk || '')); } else if (a === 'fix') fix(data, bk || '').then(o => { console.log(JSON.stringify(o)); process.exit(o.ok ? 0 : 1); }); else { console.error('ใช้ check หรือ fix'); process.exit(2); } }
+if (require.main === module) { const [, , a, data, bk] = process.argv; if (a === 'check') { console.log(check(data, bk || '')); } else if (a === 'fix') fix(data, bk || '').catch(e => ({ ok: 0, err: String(e && e.message || e).slice(0, 120) })).then(o => { console.log(JSON.stringify(o)); process.exit(o.ok ? 0 : 1); }); else { console.error('ใช้ check หรือ fix'); process.exit(2); } }
