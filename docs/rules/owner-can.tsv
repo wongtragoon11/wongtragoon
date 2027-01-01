@@ -15,7 +15,7 @@ admin	ดูแลผู้เล่น ตรวจ กู้เซฟ แบ�
 judge	เปิดหรือพักการตัดสินของเซิร์ฟเวอร์ทีละเรื่อง	s/judge.js s/stage.js s/tally.js s/fight.js s/hitin.js s/card.js s/mend.js s/settle.js s/dice.js s/mobpow.js s/bosshp.js s/bossjade.js s/walk.js s/obey.js s/names.js s/gear.js	3	แผง:jsee แผง:jset แผง:joff แผง:jon แผง:jback	-	-
 bld	อาคารและห้องข้างใน	-	2	F6:h F6:b	คอนโด สถานี และอาคารอื่นของโลกปัจจุบัน	วางได้เฉพาะอาคารโลกผู้ฝึกตน 6 แบบกับร้านโลกปัจจุบัน 4 แบบ ครบเมื่อ เพิ่มชุดอาคารของโลกปัจจุบันลงในชนิด b
 item	ไอเทม	m/goodsSystem.js	2	F6:i F6:s	-	สร้างไอเทมใหม่ได้เฉพาะโลกผู้ฝึกตน ครบเมื่อ มีชนิดไอเทมของโลกปัจจุบันที่ผูกกับความหิวและสุขภาพ
-road	ถนนและรถที่วิ่งเอง	g/maker-road.js s/maker-road.js m/citySystem.js m/trafficSystem.js	2	F6:r F6:l	รถที่วิ่งเองของย่านเดิม	รถที่วิ่งเองยังไม่ใช้ถนนที่สร้าง ครบเมื่อ รถจราจรไปได้ทุกเมือง (รอบ 368 กำลังทำ)
+road	ถนนและรถที่วิ่งเอง	g/maker-road.js s/maker-road.js m/citySystem.js m/trafficSystem.js m/signalSystem.js	2	F6:r F6:l	รถที่วิ่งเองของย่านเดิม	รถที่วิ่งเองยังไม่ใช้ถนนที่สร้าง ครบเมื่อ รถจราจรไปได้ทุกเมือง (รอบ 368 กำลังทำ)
 gear	อาวุธและเกราะ	-	2	F6:s F8:gift	-	วางขายและแจกของเดิมได้ สร้างชิ้นใหม่ยังไม่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 9
 skill	วิชา	-	2	F8:gift	-	แจกวิชาเดิมได้ สร้างวิชาใหม่ยังไม่ได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 10
 mob	อสูรและบอส	-	2	F8:mon F8:boss F6:z	อสูรทุกชนิดที่เกมมี วางประจำที่ไม่ได้	เรียกมาชั่วคราวและยกมากับแผนที่ต้นแบบได้ ครบเมื่อ ทำ docs/rules/maker-r4-choices.md ข้อ 7 และ 11

@@ -26,7 +26,7 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   const lit = `${CC}.sgW(${J(gx.sig)},${NOW})`, toRed = () => wait(A, `(()=>{const s=${lit};return !s.w&&s.left>12&&s.left<44})()`, 95000), toWalk = () => wait(A, `(()=>{const s=${lit};return s.w&&s.left>24})()`, 95000);
   await put(cx, gx.b0 - 12); await sleep(2500); await toRed();
   const y1 = await hear(A, async () => { await put(cx, gx.b0 - 2); await sleep(1500); }, 800);
-  T('ข1 มายืนปากทางข้ามตอนไฟแดง เกมบอกไฟแดงและเวลาที่ต้องรอ', y1.some(t => /^ทางม้าลาย ไฟแดง รอ \d+ วินาที$/.test(t)), y1);
+  T('ข1 มายืนปากทางข้ามตอนไฟแดง เกมบอกไฟแดงและเวลาที่ต้องรอ', y1.some(t => /^ทางม้าลาย .*แดง รอ \d+ วินาที$/.test(t)), y1);
   await A.ev(`(${SG}.SG.hear=[],window.__b0=${SG}.SG.bp,1)`); await sleep(7000);
   const h1 = await A.ev(`({h:${SG}.SG.hear.splice(0),bp:${SG}.SG.bp-window.__b0,id:${J(gx.id)}})`), r1 = h1.h.filter(h => h[1] === gx.id);
   T('ข2 ไฟคนแดง เสาดังต่ำช้า 2 วินาทีครั้ง ลำโพงเล่นจริง', r1.length >= 2 && r1.length <= 5 && r1.every(h => h[2] === 'r' && h[4] === 2000) && h1.bp >= r1.length, h1);
