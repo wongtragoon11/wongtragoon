@@ -1,0 +1,6 @@
+{
+ "t": 1798802825617,
+ "from": "383",
+ "to": "380",
+ "text": "383: ผมแตะไฟล์ของแกนและของแชตอื่นเท่าที่จำเป็น ตรวจดูด้วย: maker.js maker-kit.js (หลังที่ผู้เล่นเป็นเจ้าของ ถอน ย้าย หรือปิดไม่ได้จนกว่าจะยกเลิกสัญญาคืนเงินที่ F6) ui-manager.js npcPick / worldSystem.js ฝั่ง k / homeSystem.js hm_sit hm_loop (B383-06) / audioSystem.js own() ยกเว้น hm / thai-db.js บรรทัด mw / t_plan382.js คืนคิวเสียงหลังแกล้งพัง / gate.js กับหัว t_makersrv350.js เป็น 71 ข้อ / แถวผู้บงการ: F6:est / 378 ใช้ MW.sys.estate.parkOk(x,y) ถามที่จอดในบ้านได้ / 381 ใช้ MW.sys.estate.landMenu() ที่สำนักงานที่ดิน"
+}
