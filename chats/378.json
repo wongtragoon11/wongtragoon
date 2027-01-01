@@ -40,6 +40,7 @@
   "tools/precheck.js",
   "tools/tests-r209/r209/t_life.js",
   "tools/tests-r209/r246/t_car246.js",
+  "tools/tests-r209/r354/t_build354.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r371/t_town371.js",
   "tools/tests-r209/r376/t_people376.js",
@@ -48,7 +49,7 @@
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798799663178,
+ "t": 1798802181980,
  "branch": "round378cap",
- "sha": "c70f9a087456"
+ "sha": "1c072e3b4be6"
 }
