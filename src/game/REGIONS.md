@@ -274,13 +274,13 @@
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
-| 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
-| 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/careerSystem.js |
+| 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 26K | ดึงไฟล์ src/modern/systems/jobSystem.js |
+| 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 55K | ดึงไฟล์ src/modern/systems/careerSystem.js |
 | 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 90K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
-| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 81K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
+| 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 82K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
 | 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 233K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
@@ -349,7 +349,8 @@
 | 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
 | 003275 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
 | 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
-| 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
+| 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/bizSystem.js |
+| 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)

@@ -25,7 +25,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const GH={x:NaN,y:NaN};/* กุญแจของเสียงเครื่องรถวินในตัวเล่นเสียงเครื่องของระบบรถ (ตำแหน่งตัวรถ) */
  const R0=()=>({ph:'',t0:0,w:null,dn:'',path:null,ri:0,m:0,rest:0,fare:0,px:0,py:0,drv:'',no:0,bt:0,tF:0,cp:null,ci:0,cT:0,gx:NaN,gy:NaN,wT:0,rem:0,near:0,T:0,w0:0,bw:0,band:0,sb:-1,sT:0,sent:0,eT:0,lT:0,lp:null,li:0});
  let RD=R0();
- const O={on:0,next:0,off:null,acc:null,miss:0,n:0,t0:0,ret:0};
+ const O={on:0,z:'',next:0,off:null,acc:null,miss:0,n:0,t0:0,ret:0};
  const bad=(w,e)=>{P.err++;MW.er('phone',w,e)};
  const fx=(g,dl,gn)=>{try{const A9=AUS();return A9?A9.fx(g,dl,gn):false}catch(e){return false}};
  const fxi=(g,i,dl,gn)=>{try{const A9=AUS();return A9&&A9.fxi?A9.fxi(g,i,dl,gn):false}catch(e){return false}};
@@ -168,7 +168,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const jk=()=>{try{const J9=JB();return J9&&J9.J?J9.J.k:''}catch(e){return ''}};
  const crOn=()=>{try{const C=CRS(),F=MW.sys.cafe;return !!(C&&C.on&&C.on())||!!(F&&F.on&&F.on())}catch(e){return false}};/* รอบ 221: กะบาริสต้าร้านกาแฟนับเป็นงานอื่นด้วย */
  const gap=()=>{try{const J9=JB();if(J9&&J9.delGap){const g=+J9.delGap();if(g>0)return g}}catch(e){}return 60000};
- const ordTxt=o=>!o?'ออเดอร์ส่งของ':'ส่ง'+o.lab+' ซอย '+o.soi+' '+o.m+' เมตร ได้ '+o.pay+' บาท';
+ const ordTxt=o=>!o?'ออเดอร์ส่งของ':'ส่ง'+o.lab+(o.soi?' ซอย '+o.soi:'')+' '+o.m+' เมตร ได้ '+o.pay+' บาท';
  const ringI=()=>{try{const ST=STM(),v=ST&&ST.has()?ST.get('phR'):0;return Number.isInteger(v)&&v>=0&&v<RINGS?v:0}catch(e){return 0}};
  /* รอบ 220: โหมดสั่น (ช่อง phR เท่ากับ RINGS) โทรศัพท์สั่นแทนเสียงเรียกเข้าและเสียงแจ้งเตือน ไฟล์ที่ 1 ตอนถืออยู่ (หน้าจอเปิด) ไฟล์ที่ 2 ตอนอยู่ในกระเป๋า */
  const ringM=()=>{try{const ST=STM(),v=ST&&ST.has()?ST.get('phR'):0;return Number.isInteger(v)&&v>=0&&v<=RINGS?v:0}catch(e){return 0}};
@@ -179,12 +179,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ringSet=n=>{try{const ST=STM(),j=n>10?n-10:0;if(!ST||!ST.has()||!rgL().includes(n)||!ST.set('phR',j?0:n))return false;if(HOOK.jg)HOOK.jg.ringPut(j);return true}catch(e){bad('เปลี่ยนเสียงเรียกเข้า',e);return false}};
  const ring=()=>{if(vibOn())vib();else if(!(jR()&&HOOK.jg.ringPlay())){fxi('mwphring',ringI()+1);act('mwphring')}};
  const note=()=>{if(vibOn())vib();else{fx('mwphnote');act('mwphnote')}};
+ const dlOk=()=>{try{const J9=JB();return !!(J9&&J9.delOk&&J9.delOk())}catch(e){return false}};/* รอบ 384 (กฎเหล็กข้อ 60): เมืองที่ยืนอยู่มีงานส่งอาหาร ออเดอร์อยู่กับเมืองที่เด้ง (O.z) */
  const rdTxt=()=>jk()==='del'?'กำลังส่งของอยู่':O.acc?'รับออเดอร์ไว้แล้ว รอไปรับถุงที่ร้าน':O.off?'มีออเดอร์รอกดรับ':O.on?'เปิดรับงานอยู่ รอออเดอร์':'ปิดรับงานอยู่';
- const online=()=>{try{if(!MW.inMw)return false;if(!MW.in1){tell('ย่านนี้ไม่มีงานส่งอาหาร มีเฉพาะย่านรื่นรมย์');return false}/* รอบ 238 */if(DV.on){tell('ปิดรับงานขับรถก่อน');return false}/* รอบ 245 */if(O.on){tell('เปิดรับงานอยู่แล้ว');return false}
+ const online=()=>{try{if(!MW.inMw)return false;if(!dlOk()){tell('ที่นี่ไม่มีงานส่งอาหาร ไปเมืองที่มีร้านสะดวกซื้อก่อน');return false}if(DV.on){tell('ปิดรับงานขับรถก่อน');return false}/* รอบ 245 */if(O.on){tell('เปิดรับงานอยู่แล้ว');return false}
    if(busyR()){tell('เรียกวินไว้อยู่ ให้จบเที่ยวก่อน');return false}
    const k=jk();if((k&&k!=='del')||crOn()){tell('มีงานอื่นค้างอยู่ กด G ดูงาน');return false}
    const L9=LF(),why=L9&&L9.canDo?L9.canDo():'';if(why){tell(why);return false}
-   const now=Date.now();O.on=1;O.t0=now;O.off=null;O.acc=null;O.miss=0;O.ret=0;O.next=now+rnd(FIRST[0],FIRST[1]);want();fx('mwphtap',0,.3);
+   const now=Date.now();O.on=1;O.z=MW.zid;O.t0=now;O.off=null;O.acc=null;O.miss=0;O.ret=0;O.next=now+rnd(FIRST[0],FIRST[1]);want();fx('mwphtap',0,.3);
    tell('เปิดรับงานส่งอาหารแล้ว'+(indoor()?' มอเตอร์ไซค์รออยู่ข้างนอก':''));return true}catch(e){bad('เปิดรับงาน',e);return false}};
  const offline=why=>{try{if(!O.on&&!O.off&&!O.acc)return false;O.on=0;O.off=null;O.acc=null;O.miss=0;let had=false;
    const b=BKS();if(jk()==='del')O.ret=1;else if(b&&b.B&&b.B.has){had=true;b.B.lastDel=0;b.ret((why?why+' ':'')+'ปิดรับงานไรเดอร์แล้ว คืนรถมอเตอร์ไซค์ให้บริษัท')}
@@ -198,11 +199,12 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dropAcc=()=>{if(!O.acc)return false;O.acc=null;O.next=Date.now()+gap();tell('ยกเลิกออเดอร์ที่รับไว้แล้ว ร้านส่งให้ไรเดอร์คนอื่น');return true};
  const accOrd=()=>O.acc?O.acc.o:null;
  const picked=()=>{O.acc=null;O.n++;O.next=0};/* รับถุงที่ป้ายในร้านแล้ว งานส่งของเริ่ม (jobSystem.js) */
- const goStore=()=>{try{const W0=Wd(),p=W0&&W0.PT.find(q=>q.npc==='mwjob');if(!p){tell('หาป้ายรับสมัครงานในร้านไม่พบ');return false}close();goal=p;walk=true;
+ const goStore=()=>{try{const W0=Wd(),p=W0&&W0.jpt('mwjob');if(!p){tell('หาป้ายรับสมัครงานในร้านไม่พบ');return false}close();goal=p;walk=true;
    const b=BKS();if(!(b&&b.on&&b.on()))tell('เดินไปร้านสะดวกซื้อ');return true}catch(e){bad('ไปรับของที่ร้าน',e);return false}};
  const orderTick=now=>{try{const b=BKS(),k=jk();
    if(O.ret&&k!=='del'){O.ret=0;if(!O.on&&b&&b.B&&b.B.has){b.B.lastDel=0;b.ret('งานส่งของจบแล้ว และคุณปิดรับงานไว้ คืนรถมอเตอร์ไซค์ให้บริษัท')}}
    if(!O.on)return;
+   if(!O.z)O.z=MW.zid;if(O.z!==MW.zid){if(!dlOk()){if(k==='del'||MW.aboard())return;offline('ที่นี่ไม่มีงานส่งอาหาร');return}if(O.off||O.acc)tell('ออกจากเมืองที่รับออเดอร์ไว้ ออเดอร์ถูกยกเลิก');O.z=MW.zid;O.off=null;O.acc=null;O.next=now+gap()}/* รอบ 384: ข้ามเมืองแล้วรับงานของเมืองใหม่ต่อได้ */
    if((k&&k!=='del')||crOn()){offline('คุณไปทำงานอื่น');return}
    if(k==='del'){O.off=null;O.acc=null;return}
    if(b&&b.B&&b.B.quit){offline('คุณคืนรถให้บริษัทแล้ว');return}
@@ -496,7 +498,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   selfT,ALLT,rideSt,ordSt,voiceOk,nPut19,newsOk19,gOpen19,gPut19,H20,NB20,TT20,GD20,nPut20,newsOk20,gOpen20,gPut20,
   init:()=>{MW.npcPut(HNDV,DODV);gPut19();gPut20();gPut245();if(!P.iv)P.iv=setInterval(drive,60)},
   start:()=>{gPut19();gPut20();gPut245();setTimeout(()=>{gPut19();gPut20();gPut245()},4000)},
-  tick:now=>{if(MW.in1)orderTick(now);dvTick(now);if(now-P.tT>=2000){P.tT=now;gPut19();gPut20();gPut245();if(!P.nw245&&MW.started){nPut245();P.nw245=newsOk245()?1:0}if(!P.nw&&MW.started){nPut19();P.nw=newsOk19()?1:0}if(P.nw&&!P.nw20&&MW.started){nPut20();P.nw20=newsOk20()?1:0}}},
+  tick:now=>{if(MW.inMw)orderTick(now);dvTick(now);if(now-P.tT>=2000){P.tT=now;gPut19();gPut20();gPut245();if(!P.nw245&&MW.started){nPut245();P.nw245=newsOk245()?1:0}if(!P.nw&&MW.started){nPut19();P.nw=newsOk19()?1:0}if(P.nw&&!P.nw20&&MW.started){nPut20();P.nw20=newsOk20()?1:0}}},
   leave:()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0;O.miss=0;dvClr();P.scr=0},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรศัพท์มือถือ: '+w))}catch(e){is.push('โลกปัจจุบัน โทรศัพท์มือถือ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'phone'},o||{}));
@@ -516,7 +518,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  R('ph_city368','งานขับรถมีจุดรับส่งในทุกเมืองที่ถนนถึงกัน รวมเมืองที่สร้างใหม่ (กฎเหล็กข้อ 55)',()=>{const c=CRS9(),n=Date.now();if(!MW.inMw||!dvZ()||n-(DV.cT||0)<20000)return DV.cOk!==0;DV.cT=n;const L=dvZs(),id=L[DV.cI=((DV.cI|0)+1)%L.length];DV.cOk=id==='mw1'||!dvD().hasRd(id)||dvPts(id).length>1?1:0;return DV.cOk===1},()=>{DV.cT=0},{g:5000});
  R('ph_npc368','คนที่จุดรับส่งกด Enter คุยได้',()=>MW.npcOk(HNDV,DODV),()=>{MW.npcPut(HNDV,DODV)});
  R('ph_dverr','แอปงานขับรถไม่ผิดพลาด (รอบ 245)',()=>DV.err===0,null);
- R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>MW.in1||(!RD.ph&&!O.on&&!O.off&&!O.acc),()=>{clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
+ R('ph_out','ไม่มีการเรียกวินหรือการเปิดรับงานค้างเมื่อไม่ได้อยู่ในโลกปัจจุบัน',()=>(MW.in1||!RD.ph)&&(MW.inMw||(!O.on&&!O.off&&!O.acc)),()=>{if(MW.inMw)return clear();clear();O.on=0;O.off=null;O.acc=null;O.ret=0},{g:1500});
  R('ph_have','ร่างในโลกปัจจุบันมีโทรศัพท์มือถือติดตัว (ของติดตัวตั้งต้น ไม่มีระบบไหนเอาออก)',()=>{const ST=STM();return !ST||!ST.has()||hasPhone()},()=>{const ST=STM();if(ST&&ST.has())ST.tx(d=>{if(!d.bag||typeof d.bag!=='object'||Array.isArray(d.bag))d.bag={};if(!(d.bag.phone>0)){d.bag.phone=1;ST.why('mwfx')}},true)},{g:3000});
  R('ph_key','ปุ่ม C ในโลกปัจจุบันเปิดโทรศัพท์มือถือ และตัวกั้นคำสั่งถามระบบโทรศัพท์ก่อน',()=>{const B9=MW.sys.body;return !!B9&&B9.KC.equip==='mwx'&&typeof B9.MWR.equip==='function'&&!!B9.MWL.KeyC&&B9.hwKey.toString().includes('MW.sys.phone')},null,{s:1});
  R('ph_ride0','ตัวบอกว่ากำลังนั่งรถ (ปิดเสียงเท้า) รวมตอนนั่งซ้อนท้ายวิน',()=>RD.ph!=='ride'||(typeof window.__MWRIDE==='function'&&window.__MWRIDE()===1),null,{g:2000});

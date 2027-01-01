@@ -217,3 +217,5 @@ try{(()=>{
 
 //#include [game 003300] src/modern/systems/capitalPeopleSystem.js
 
+// รอบ 384: ที่ทำงานของทุกเมือง (กฎเหล็กข้อ 60) ต้องโหลดหลังตัวสร้างเมือง ระบบงานเรียกตอนใช้งาน
+//#include [game 003292] src/modern/systems/jobPlaceSystem.js
