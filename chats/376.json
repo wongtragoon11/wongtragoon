@@ -12,6 +12,7 @@
   "src/modern/core/engine.js",
   "src/modern/systems/citizenSystem.js",
   "src/modern/systems/peopleSystem.js",
+  "src/modern/systems/phoneSystem.js",
   "src/modern/systems/shopSystem.js",
   "src/modern/systems/trafficSystem.js",
   "tools/gate.js",
@@ -121,10 +122,9 @@
   "voice/sev_f.fe0f14d0.bin",
   "voice/sev_f.fe0f14d0.json",
   "voice/vd1.66b2aa74.bin",
-  "voice/vd1.66b2aa74.json",
-  "voice/vd12.d4b8e28c.bin"
+  "voice/vd1.66b2aa74.json"
  ],
- "t": 1798780397437,
+ "t": 1798782475531,
  "branch": "round376",
- "sha": "5f1ef4d27cc7"
+ "sha": "d2d16e5f29bc"
 }
