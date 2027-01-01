@@ -63,7 +63,8 @@ const WX = 'window.__MW.sys.wx', CR = 'window.__MW.sys.car', FM = 'window.__MW.s
   const pg = await spot(A, 250, 470, grass); await sleep(500); await face(A, 0, -1); f = pg ? await foot(A, 12) : [];
   T('ง3 เดินบนสนามหญ้าตอนฝนตก ได้เสียงหญ้าแฉะหรือแอ่งน้ำ', !!pg && f.length === 12 && f.every(q => /^r_m5(sog|pud)_\d$/.test(q.n)) && f.some(q => /^r_m5sog/.test(q.n)), { pg, f: f.slice(0, 4) });
   // ---------- จ ที่กำบัง: ในร้าน ในรถ ----------
-  await tp(A, 360, 318); await sleep(2600); c = await cur(A); lv.shop = await rms(A, 8); f = await foot(A, 4);
+  await tp(A, 360, 318); await sleep(2600); c = await cur(A); { /* B390-11: ฝนในร้านดังคงที่ราว -45 เดซิเบล แต่ฟ้าร้อง เสียงประตูร้าน และลูกค้าเข้าออก ดันขึ้นเป็น -30 ครั้งละ 1.5 ถึง 6 วินาที (วัดจริง 7 ช่วง ช่วงละ 30 ตัวอย่าง) เก็บราว 12 วินาทีแล้วใช้ค่าที่หนึ่งในห้าล่าง คือเสียงพื้นของฝนล้วนๆ */
+    const v = []; for (let i = 0; i < 45; i++) { v.push(await A.ev('(()=>{const z=window.__TRZ;window.__TRN.getFloatTimeDomainData(z);let s=0;for(let i=0;i<z.length;i++)s+=z[i]*z[i];return 10*Math.log10(s/z.length+1e-12)})()')); await sleep(260); } v.sort((x, z) => x - z); lv.shop = +v[9].toFixed(1); } f = await foot(A, 4);
   T('จ1 เดินเข้าร้านสะดวกซื้อ เสียงฝนเบาลงอย่างน้อย 6 เดซิเบล พื้นในร้านแห้ง', c.sh === 'in' && lv.open - lv.shop >= 6 && f.every(q => /^r_m5(con5|til3)_\d$/.test(q.n)), { c, lv, f });
   // ---------- ฉ ร่ม: ซื้อที่ร้าน กางจากกระเป๋า เข้าอาคารหุบเอง ----------
   await tp(A, 362, 321); await sleep(400); await menuAt(A); let r = await pick(A, /^ร่มพับ 129 บาท/); await playMode(A); await tp(A, 336, 321); await sleep(300); await menuAt(A); const c0 = await A.ev("window.__MW.sys.state.ST.get('cash')"); y = await hearA(() => pick(A, /^จ่าย 129 บาท/), 700); await playMode(A);
