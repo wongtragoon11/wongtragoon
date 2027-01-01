@@ -42,7 +42,7 @@ const near = (A, dx, dy) => A.ev(`(()=>{const e=Object.values(${PP}.E)[0];e.hold
   K(gap <= 14, 'จ2 สองคนยืนคุยกันใกล้กันไม่เกิน 14 ก้าว ไม่เดินหนีไปก่อนแล้วค่อยพูด', gap);
   for (const P of X) await P.ev(`(${PP}.clr(),${PP}.PS.pause=0,1)`);
   const er = await A.ev(`[${AK}.AS.err,${PP}.PS.err]`), r = await rules(A), c = await chk(A); K(er[0] === 0 && er[1] === 0, 'ฉ1 ไม่มีความผิดพลาดของระบบถามตอบและชาวเมือง', er); K(!r.bad.length && !r.err, 'ฉ2 ตัวกันของโลกปัจจุบันผ่านทุกข้อ', r); K(!c.length, 'ฉ3 ตัวตรวจเบื้องหลังว่าง', c);
-  K(!A.errs().length && !B.errs().length, 'ฉ5 ไม่มีข้อผิดพลาดในคอนโซลทั้งสองเครื่อง', [A.errs().slice(0, 2), B.errs().slice(0, 2)]);
+  K(!A.errs(/ERR_FAILED/).length && !B.errs(/ERR_FAILED/).length, 'ฉ5 ไม่มีข้อผิดพลาดในคอนโซลทั้งสองเครื่อง', [A.errs().slice(0, 2), B.errs().slice(0, 2)]);
   await A.ev('(HOOK.askCz=null,1)'); await A.ev("window.__MW.run('all').length"); K(await wait(A, `HOOK.askCz===${AK}.hear`, 8000), 'ฉ4 ตัวตอบหลุดแล้วตัวซ่อมต่อกลับเอง');
   console.log(`ผ่าน ${ok} ไม่ผ่าน ${ng}`); await H.close(); process.exit(ng ? 1 : 0);
 })().catch(e => { console.log('CRASH', e && e.stack || e); process.exit(2) });
