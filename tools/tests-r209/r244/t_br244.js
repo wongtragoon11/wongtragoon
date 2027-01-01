@@ -9,7 +9,7 @@ const DS = 'window.__MW.sys.dist', WS = 'window.__MW.sys.world';
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r244/t_br244.js ไฟล์เกม'); process.exit(2) }
   const { H, X } = await boot(file, [['ลูกค้าสาขารอบสองสี่สี่', 'r244a@test.x']]); const A = X[0];
   const ALL = []; const hearA = async (f, ms) => { const y = await hear(A, f, ms); y.forEach(t => ALL.push(t)); return y };
-  const BR = await A.ev(`${DS}.BR.map(b=>({z:b.z.id,k:b.k,n:b.n,ox:b.ox,oy:b.oy}))`);
+  const BR = await A.ev(`${DS}.BR.filter(b=>!/^mw[cw]\\d/.test(b.z.id)).map(b=>({z:b.z.id,k:b.k,n:b.n,ox:b.ox,oy:b.oy}))`);/* รอบ 378: เฉพาะเมืองเดิม สาขาในเมืองหลวงตรวจใน t_cap380 ผืนตื่นไม่พร้อมกัน จำนวนข้อจึงไม่คงที่ */
   const at = (b, l, t) => A.ev(`(walk=false,goal=null,posAllow(),S.x=${b.ox + l},S.y=${b.oy + t},posNote(),mode='play',mn=null,window.__MW.tick(),1)`);
   const face = (dx, dy) => A.ev(`(S.f=DX.findIndex((v,i)=>v===${dx}&&DY[i]===${dy}),1)`);
   const walkN = async (dx, dy, n) => { let y = []; for (let i = 0; i < n; i++) { await face(dx, dy); y = y.concat(await hearA(() => key(A, 'ArrowUp', 320), 150)) } return y };
@@ -18,7 +18,7 @@ const DS = 'window.__MW.sys.dist', WS = 'window.__MW.sys.world';
   await spy(A);
   await tp(A, 300, 326); await sleep(500); await setv(A, 'cash', 2000); await tx(A, 'd.bag=window.__MW.sys.state.ST.BAG0();d.hun=800;d.thi=800;d.ene=900');
   // ---------- ก ตัวกันและผัง ----------
-  let r = await A.ev(`(()=>{const D=${DS};return {br:D.brT(),ds:D.selfT(),n:D.BR.length,pts:D.BR.map(b=>b.p),walk:D.ZS.every(z=>z.PT.every(w=>D.walkAt(w.x,w.y)))}})()`);
+  let r = await A.ev(`(()=>{const D=${DS};return {br:D.brT(),ds:D.selfT(),n:D.BR.filter(b=>!/^mw[cw]\\d/.test(b.z.id)).length,pts:D.BR.map(b=>b.p),walk:D.ZS.every(z=>z.PT.every(w=>D.walkAt(w.x,w.y)))}})()`);
   T('ก1 สาขาครบ 6 ร้าน ผังตรงต้นฉบับทุกช่อง จุดครบ ข้อทดสอบตัวเองของตัวสร้างเมืองผ่าน', r.n === 6 && r.br.length === 0 && r.ds.length === 0 && r.walk && r.pts.every(p => p > 0), r);
   // ---------- ข ร้านสะดวกซื้อทั้ง 3 สาขา: เดินเข้า Tab ซื้อน้ำ จ่ายเงิน เดินออก ----------
   const SS = BR.filter(b => b.k === 's'); let cash0 = await A.ev(`window.__MW.sys.state.ST.get('cash')`), w0 = 0;

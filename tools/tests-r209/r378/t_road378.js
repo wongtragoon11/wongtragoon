@@ -13,8 +13,10 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   const { H, X } = await boot(file, [['คนเดินเมืองหลวง', 't378r@test.x']]), A = X[0];
   const ids = await A.ev('Array.from(window.__MW.sys.capital.zones.keys())');
   // ---------- ก ทุกผืน ----------
-  // เวลาในเกมที่ใช้วัด: เที่ยงวัน เร่งด่วนเย็นวันทำงาน และตีสี่
-  const TM = await A.ev(`(()=>{const T=window.__MW.sys.time,n=${NOW},o={};for(let k=0;k<60000&&!(o.noon&&o.rush&&o.night);k++){const t=n+k*20000,p=T.parts(T.gOf(t));if(!o.noon&&p.h===12)o.noon=t;if(!o.rush&&T.rushOf(p)==='เย็น'&&p.h===17&&p.mi>=30)o.rush=t;if(!o.night&&p.h===4)o.night=t}return o})()`);
+  // เวลาในเกมที่ใช้วัด: เที่ยงวัน เร่งด่วนเย็นวันทำงาน และตีสี่ ของวันอังคารที่ 8 ธันวาคม 2569 ในเกม (วันที่สองของนาฬิกาเกม) วันเดียวกันทุกครั้งที่รัน
+  // รอบ 380 (B380-08): เดิมวัดวันที่มาถึงหลังเวลาที่รัน หนึ่งชั่วโมงจริงคือหนึ่งวันในเกม ผลจึงเปลี่ยนตามชั่วโมงที่รัน (วัดได้ 20 วัน 15 ผืน ตกเอง 2 วัน และตก 5 จาก 10 เครื่องตอน 21:40 น.) ห้ามกลับไปใช้เวลาปัจจุบัน
+  const DAY2 = 1796626800000; // เที่ยงคืนวันอังคารที่ 8 ธันวาคม 2569 ในเกม = ต้นนาฬิกาเกม (E0 ของ timeWeatherSystem.js) บวกหนึ่งชั่วโมงจริง
+  const TM = await A.ev(`(()=>{const T=window.__MW.sys.time,n=${DAY2},o={};for(let k=0;k<60000&&!(o.noon&&o.rush&&o.night);k++){const t=n+k*20000,p=T.parts(T.gOf(t));if(!o.noon&&p.h===12)o.noon=t;if(!o.rush&&T.rushOf(p)==='เย็น'&&p.h===17&&p.mi>=30)o.rush=t;if(!o.night&&p.h===4)o.night=t}return o})()`);
   const g = []; for (const id of ids) g.push(await A.ev(`(()=>{const C=${CC},F=${TT},V=${DD}.cvOf('${id}'),G=(V.tileL(0,0),C.rgZ('${id}'));if(!G)return {id:'${id}',bad:['ไม่มีกราฟ']};const o={id:'${id}',bad:C.zBad('${id}').slice(0,3),big:G.ST.filter(q=>q.b1-q.b0+1===14).every(q=>Object.values(q.g).every(c=>c.length===4)),n9:G.ST.filter(q=>q.b1-q.b0+1===14).length,x:G.XG.length,jn:G.JN.length,bs:Object.keys(G.bs).length,c:[],av:99,mx:0,ov:0,st:0,off:0};
     for(const t of [${TM.noon},${TM.rush},${TM.night}]){const q=F.dryZ('${id}',t,150);o.c.push(q.n);o.av=Math.min(o.av,q.avg);o.mx=Math.max(o.mx,q.max);o.ov+=q.overlap;o.st+=q.stuck;o.off+=q.bad}return o})()`));
   T('ก1 ทุกผืนของเมืองหลวงมีถนน 8 ช่องทาง ฝั่งละ 4 ช่อง กราฟถนนถูกต้อง', ids.length === 15 && g.every(o => !o.bad.length && o.big && o.n9 >= 2), g.filter(o => o.bad.length || !o.big));
@@ -51,6 +53,7 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   T('ง1 ป้ายรถเมล์ครบสี่ทิศ อยู่บนทางเท้า มีชื่อถนนและทิศ', bs.n === 4 && bs.sd && /^ป้ายรถเมล์.+ขาไปทาง(เหนือ|ใต้|ตะวันออก|ตะวันตก)$/.test(bs.w.n), bs);
   await put(bs.w.x - Z0.X, bs.w.y - Z0.Y + (1), 0); await A.ev(`(S.x=${bs.w.x}+1,S.y=${bs.w.y},posNote(),1)`);
   await A.ev(CUT(`u.ln==='${bs.w.ln}'&&u.P.stop`)); // ไม่ให้มีรถจอดป้ายอยู่ก่อน
+  await wait(A, `(()=>{const u=${SG}.busNext('${bs.w.ln}',${TT}.rg().bs['${bs.w.ln}'].s);return !(u&&(u.bsT||u.bdo))})()`, 60000); // รอบ 380 (B380-07 ตัวแก้ของรอบ 379): CUT ถอนรถจากรายการ V แต่ดัชนีช่องทาง by ที่ busNext ของเกมอ่านยังมีรถคันนั้นจนรอบถัดไป กดทันทีจึงได้ขึ้นรถที่ถอนแล้ว รอจนเกมเองไม่เห็นรถจอดก่อนกด
   const y5 = await hear(A, async () => { await A.press('enter', 1200); }, 600); T('ง2 กด Enter ที่ป้าย บอกว่ารถเมล์คันต่อไปอยู่ไหน', y5.some(t => /กำลังมา อีก \d+ ก้าว|ยังไม่มีรถเมล์มา|จอดที่ป้ายแล้ว/.test(t)), y5);
   await A.ev(`(()=>{const L=${TT}.LS(),G=${TT}.rg(),q=G.bs['${bs.w.ln}'];${CUT(`u.ln==='${bs.w.ln}'&&(u.P.stop||u.s>q.s-90&&u.s<q.s+15)`)};return 1})()`);
   const y6 = await hear(A, async () => { await wait(A, `(()=>{const L=${TT}.LS(),u=L.V.find(u=>u.id==='busT378'),q=${TT}.rg().bs['${bs.w.ln}'];if(!u){if(!L.pend.some(q=>q.id==='busT378'))L.pend.push({id:'busT378',t:'bus',ln:'${bs.w.ln}',mode:'thru',plan:[{ln:'${bs.w.ln}',at:'exit'}],at:L.simT});return 0}u.bs=u.bs||{};u.bs[q.id]=u.bs[q.id]===2?2:1;if(u.s<q.s-70&&!L.V.some(w=>w!==u&&w.ln===u.ln&&w.s>q.s-95&&w.s<q.s+10)){u.s=q.s-70;u.v=8}return 1})()`, 60000); await wait(A, `(${TT}.LS().V.find(u=>u.id==='busT378')||{}).bdo===1`, 60000); await sleep(1500); }, 500);
