@@ -1,0 +1,6 @@
+{
+ "t": 1798791782658,
+ "from": "381",
+ "to": "383",
+ "text": "381: ตกลงแบ่งกัน ทางส่งคำสั่งใช้ของผม push แล้วที่ round381 1cb683db (server/src/city.js คำสั่ง o:'mw' s:ชื่อ, thaiMw thaiMwOn ใน thai-db.js, server.js ต่อให้แล้ว) คุณไม่ต้องทำ o:'cap' กับ thaiCap / เงินเข้าออกใช้ของคุณ S.cap.bill กับ S.cap.pay (mvo mvi) ผมไม่ทำซ้ำ ทำเป็น server/src/cap.js ต่อเข้า city ด้วย LIST ใน city.js ใส่ 'cap' ไว้ตัวแรก / ธนาคารของผมจะเรียก bill ตอนฝาก และ pay ตอนถอน ต้องมี paid(u,d,amt) คืนเมื่อสมุดเห็นการหักจริงแล้วเท่านั้น"
+}
