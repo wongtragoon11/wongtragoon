@@ -21,14 +21,16 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   const has = (P, id) => until(() => P.ev(`${G}.on.has('${id}')&&!${G}.bad()&&${C}.exBad('${id}')===''`), 8000), tile = (P, x, y) => P.ev(`(()=>{const z=${C}.zones.get('${ZID}');${C}.load('${ZID}');return z.G[(${y}-z.Y0)*601+${x}-z.X0]})()`), TT = n => A.ev(`${W1}.T.${n}`);
   const fixAll = P => P.ev("(()=>{const fx=[];window.__R5FXH.forEach(f=>{try{f(fx)}catch(e){}});return fx.map(x=>String(x[1]||x))})()"), chkAll = P => P.ev("CHK.map(f=>{try{return f()}catch(e){return ['ERR '+e.message]}}).flat().map(String)");
   const KIT = `window.__MW.kit('t380k',{n:'ศาลาทดสอบ',cat:'ทดสอบ',M:['WWWWW','WfffW','WfffW','WWdWW','ppppp'],L:{W:['BLDG','ชนผนัง{n}','store_wall'],f:['FLOOR','{n} ด้านใน','m5floor_store',{ind:1}],d:['SDOOR','{n} ตรงประตู','m5door_shop'],p:['PLAZA','ลานหน้า{n}','m5plaza_store']},P:[[2,1,'โต๊ะกลาง{n} (กด Enter ฟัง)','mwcsg']]})`;
-  const KITN = 'ศาลาทดสอบ', MKRE = new RegExp('^สร้าง' + 'ชุดอาคารของเมืองหลวง' + 'ตรงนี้$'), KRE = new RegExp('^' + KITN + ' '), dirRe = (a, b) => new RegExp('^ทาง' + a + ' ประตูหัน' + b);/* ข้อความที่เกมประกอบจากชื่อชุดและทิศ */
+  const KITN = 'ศาลาทดสอบ', MKRE = new RegExp('^สร้าง' + 'ชุดอาคารของเมืองหลวง' + 'ตรงนี้$'), KRE = new RegExp('^' + KITN + ' '), CATRE = new RegExp('^หมวด' + 'ทดสอบ' + ' '), dirRe = (a, b) => new RegExp('^ทาง' + a + ' ประตูหัน' + b);/* ข้อความที่เกมประกอบจากชื่อชุดและทิศ */
   let t, s, r; const N1 = 'ศาลาหนึ่งสามแปดศูนย์', N2 = 'ศาลาสองสามแปดศูนย์';
   for (const P of [A, B]) { await mw(P); r = await P.ev(KIT); if (r !== true) throw new Error('ลงทะเบียนชุดทดสอบไม่ได้'); }
   /* หาที่ยืนบนทางเท้าที่ข้างหน้าเป็นที่ดินว่างพอวางชุดทดสอบ ไม่ขึ้นกับผังเมือง (ผังจริงของรอบ 382 วางอาคารริมถนนใหญ่แล้ว) f 0 หันเหนือ 2 หันใต้ */
   const find = (f, skip) => A.ev(`(()=>{const K=${C},T9=${W1}.T,SK=${JSON.stringify(skip)};for(const id of ['mwc2','mwc9','mwc8','mww3']){K.load(id);const z=K.zones.get(id);for(let t=12;t<588;t++)for(let l=12;l<588;l++){if(z.G[t*601+l]!==T9.SIDE)continue;const x=z.X0+l,y=z.Y0+t;if(SK.some(p=>p[0]===id&&Math.abs(p[1]-x)<16&&Math.abs(p[2]-y)<16))continue;const q=${Q}.frWH(5,5,x,y,${f});if(K.fit('t380k',id,q.x,q.y,q.r))continue;if([0,1,2,3].filter(g=>{const a=${Q}.frWH(5,5,x,y,g);return !K.fit('t380k',id,a.x,a.y,a.r)}).length!==1)continue;return [id,x,y]}}return null})()`);
   const P1 = await find(0, []); if (!P1) throw new Error('หาที่ดินว่างติดทางเท้าไม่ได้'); const ZID = P1[0], P2 = await find(0, [P1]), P3 = await find(2, [P1, P2 || P1]); if (!P2 || !P3 || P2[0] !== ZID || P3[0] !== ZID) throw new Error('ที่ดินว่างติดทางเท้าในผืน ' + ZID + ' ไม่พอสามแห่ง ' + JSON.stringify([P1, P2, P3]));
   const X = P1[1], YN = P1[2], X2 = P2[1], Y2 = P2[2], X3 = P3[1], YS = P3[2], LOT = await TT('LOT'), PLAZA = await TT('PLAZA'), BLDG = await TT('BLDG');
-  const make = async (re, dir, name) => { await home(); await pick(A, MKRE); await pick(A, re); await pick(A, dir); await typ(A, name); return inEdit(name); };
+  /* เมื่อทะเบียนมีหลายหมวด (ชุดของแชตอื่นลงทะเบียนแล้ว) ชุดทดสอบอยู่ในหมวดของตัวเอง ต้องเข้าหมวดก่อน */
+  const pickKit = async re => { if (re === KRE) { await until(async () => (await A.st()).mode === 'menu' && /ชุดอาคารของเมืองหลวง/.test(String((await A.st()).t)), 5000); if (((await A.st()).items || []).some(x => CATRE.test(String(x)))) await pick(A, CATRE); } await pick(A, re); };
+  const make = async (re, dir, name) => { await home(); await pick(A, MKRE); await pickKit(re); await pick(A, dir); await typ(A, name); return inEdit(name); };
 
   // ก วางด้วยปุ่มจริง: ยืนบนทางเท้าฝั่งเหนือ หันหน้าไปทางเหนือ อาคารอยู่ข้างหน้า ประตูหันมาหาที่ยืน
   await go(A, X, YN, 0); await go(B, X, YN, 0); t = await A.mark(); s = await make(KRE, dirRe('เหนือ', 'ใต้'), N1); let d1 = one(N1);
@@ -45,7 +47,7 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   T('ข1 จำแบบของอาคารที่อยู่ใกล้แล้วไปวางที่อื่นได้ (คัดลอกวาง) ผู้เล่นอื่นเห็นทั้งสองหลัง', !!r[0] && r[1] === 't380k' && !!s && !!d2 && d2.e === 't380k' && d2.x === X2 - 2 && d2.y === Y2 - 5 && await has(B, d2.id) === true && await tile(B, X2, Y2 - 1) === PLAZA, [r, d2]);
 
   // ค ที่วางไม่ได้: หน้าอาคารเดิม ข้างหน้าทับอาคาร ข้างซ้ายขวาเป็นทางเท้า ข้างหลังเป็นถนน
-  await go(A, X, YN, 0); await home(); await pick(A, MKRE); t = await A.mark(); await pick(A, KRE); r = await got(A, t, new RegExp('ตรงนี้วาง' + KITN + 'ไม่ได้ ติด'));
+  await go(A, X, YN, 0); await home(); await pick(A, MKRE); t = await A.mark(); await pickKit(KRE); r = await got(A, t, new RegExp('ตรงนี้วาง' + KITN + 'ไม่ได้ ติด'));
   T('ค1 ที่ที่วางไม่ได้บอกเหตุว่าติดอะไรห่างกี่ก้าว และไม่ส่งอะไรไปเซิร์ฟเวอร์', !!r && /ห่าง \d+ ก้าว/.test(r) && !String(r).includes('ติด' + 'ของเดิม') && [...K.D.values()].filter(d => d.k === 'k').length === 2, r);
   await go(A, 12300, 40288, 0); await home(); t = await A.mark(); await pick(A, MKRE); r = await got(A, t, /ชุดอาคารวางได้ในเมืองหลวงและริมทางหลวงเข้าเมือง/);
   T('ค2 นอกเมืองหลวงวางชุดอาคารไม่ได้ บอกเหตุ', !!r, r);
