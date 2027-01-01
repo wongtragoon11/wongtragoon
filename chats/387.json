@@ -3,8 +3,27 @@
  "doing": "แก้หัวเมนูแผนที่ M ในอาคารเมืองหลวงขึ้นชื่อคอนโดทุกอาคาร ผู้บงการแจ้ง 1 ม.ค. 2570 23:44 แก้ worldSystem.js ฟังก์ชัน mapName จุดเดียว พร้อมตัวกันทุกอาคาร ต่อจากรอบ 385",
  "state": "on",
  "files": [
+  ".github/workflows/backup-thai.yml",
+  ".github/workflows/copy-thai.yml",
   "CLAUDE.md",
   "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/copy-offsite.sh",
+  "server/deploy/install.sh",
+  "server/panel/panel.js",
+  "server/src/copy-box.js",
+  "server/src/copy-out.js",
+  "server/src/copy.js",
+  "server/src/copylog.js",
+  "server/src/heal.js",
+  "server/src/rebuild.js",
+  "server/src/server.js",
+  "server/src/store.js",
+  "server/src/watch.js",
+  "server/test/drill309.js",
+  "server/test/t_copy386.js",
+  "server/test/t_far386.js",
+  "server/test/t_guard278.js",
   "src/game/inspector.js",
   "src/game/update-why.txt",
   "src/modern/systems/capitalPlan.js",
@@ -20,7 +39,7 @@
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798828572956,
- "branch": "round387",
- "sha": "dc4c36ce1596"
+ "t": 1798828740854,
+ "branch": "round387m",
+ "sha": "b5646c1274c4"
 }
