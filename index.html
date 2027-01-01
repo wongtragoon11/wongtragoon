@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="พิมพ์ถามชาวเมืองในโลกปัจจุบันได้แล้ว เขาตอบเป็นเสียง และมีชาวเมืองเพิ่มขึ้น">
-<meta name="ipo-build" content="1798795611949">
+<meta name="ipo-build" content="1798797803201">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -31650,16 +31650,16 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const zOrg=id=>{if(id==='mw1'){const W0=Wd();return [W0.X0,W0.Y0]}const z=DS().ZM[id];return z?[z.X0,z.Y0]:null};
  const rgOf=id=>id==='mw1'?CY().RG:CY().rgZ(id);
  const stores=id=>{if(SC[id]&&Date.now()-SC[id].t<60000)return SC[id].a;const a=[];try{const W0=Wd(),O=W0.STO,og=zOrg(id),G=rgOf(id);if(O&&og){const B=id==='mw1'?[{ox:W0.X0,oy:W0.Y0,n:O.n}]:DS().BR.filter(b=>b.k==='s'&&b.z&&b.z.id===id);
-     let si=0;const ALL=['mw1'].concat(DS().BR.filter(b=>b.k==='s').map(b=>b.z.id+':'+b.ox+':'+b.oy));
+     let si=0;const ALL=['mw1'].concat(DS().BR.filter(b=>b.k==='s'&&!(b.z&&b.z.cap)).map(b=>b.z.id+':'+b.ox+':'+b.oy));
      B.forEach(b=>{const dx=b.ox+(O.door[0]+O.door[2])/2,dy=b.oy+O.door[1],l=dx-og[0],t=dy-og[1];let best=null;
        if(G&&G.lane)Object.keys(G.lane).forEach(k=>{const L=G.lane[k],hz=!!L.dx,d=hz?Math.abs(t-L.ay):Math.abs(l-L.ax),s=hz?(l-L.ax)*L.dx:(t-L.ay)*L.dy;if(!(L.len>60)||s<25||s>L.len-25||d>18||d<2)return;if(!best||d<best.d)best={ln:k,s,d,hz,sg:hz?Math.sign(t-L.ay):Math.sign(l-L.ax)}});
-       si=id==='mw1'?0:Math.max(1,ALL.indexOf(id+':'+b.ox+':'+b.oy));
+       si=id==='mw1'?0:b.z&&b.z.cap?1+sh(id)%3:Math.max(1,ALL.indexOf(id+':'+b.ox+':'+b.oy));
        const curb=best?(best.hz?[dx,og[1]+G.lane[best.ln].ay+best.sg*3]:[og[0]+G.lane[best.ln].ax+best.sg*3,dy]):null;
        a.push({id:id+':'+si,si,z:id,ox:b.ox,oy:b.oy,n:b.n||O.n,door:[Math.round(dx),dy],lane:best,curb})})}}catch(e){bad('หาร้านของเมือง',e)}SC[id]={t:Date.now(),a};return a};
  const P=(st,l,t)=>[st.ox+l,st.oy+t];/* จุดในร้าน (พิกัดผังร้านต้นแบบ) เป็นพิกัดโลกของสาขานั้น */
  const clerkOf=st=>{const h=hr();return CLK[h>=22||h<6?'m':'f'][st.si%4]};
  /* ---------- ใครมาร้านตอนไหน: ช่องเวลาละ 120 วินาทีของเวลาเซิร์ฟเวอร์ เมืองหนึ่งมีคนมา 1 คน บางช่องมีคนที่สองตามมา 40 วินาที ---------- */
- const SLOT=120,cities=()=>{const o=['mw1'];try{DS().BR.forEach(b=>{if(b.k==='s'&&b.z&&o.indexOf(b.z.id)<0&&rgOf(b.z.id))o.push(b.z.id)})}catch(e){}return o};
+ const SLOT=120,cities=()=>{const o=['mw1'];try{DS().BR.forEach(b=>{if(b.k==='s'&&b.z&&!b.z.cap/* รอบ 379: ผืนเมืองหลวงตื่นไม่พร้อมกันทุกเครื่อง ไม่นับเป็นเมืองเก่า คนของเมืองหลวงเป็นคนละชุด */&&o.indexOf(b.z.id)<0&&rgOf(b.z.id))o.push(b.z.id)})}catch(e){}return o};
  const NOLD=48;/* รอบ 379: แถวที่ 49 เป็นต้นไปคือคนของเมืองหลวง (capitalPeopleSystem.js) ไม่ปนเมืองเก่า */const resAll=id=>{const C=cities(),ci=C.indexOf(id);return ci<0?[]:CIT.map((c,i)=>i).filter(i=>i<NOLD&&i%C.length===ci)};
 /* คนที่ออกมาใช้ชีวิตได้คือคนที่ชุดเสียงของตัวเองขึ้นสารบัญแล้วเท่านั้น (ทุกคนต้องมีเสียงพูด) ชุดเสียงมาเพิ่มเมื่อไรคนนั้นออกมาเองในรอบอ่านสารบัญถัดไป */
 const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[CIT[i][0]]):[]};
@@ -31673,7 +31673,7 @@ const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[C
  const Q=[],UN={},R0=30;
  const rdEnd=()=>{const t=+MW.tT||0,n=+MW.tL||0;return t+Math.min(2600,700+30*n)};
  const czBusy=now=>{try{const Z=CZs().CZ;return now<(Z.dirU||0)}catch(e){return false}};
- const sayQ=(o,x,y,opt)=>{opt=opt||{};if(!o){if(opt.done)opt.done(0);return false}want(o);if(Q.length>=16)Q.shift();Q.push({o,x,y,ob:opt.ob||null,own:opt.own?1:0,at:Date.now()+(opt.ms||0),end:Date.now()+(opt.ms||0)+(opt.own?2500:3500),done:opt.done||null,no:opt.no||null,R:opt.R||R0});return true};
+ const sayQ=(o,x,y,opt)=>{opt=opt||{};if(!o){if(opt.done)opt.done(0);return false}want(o);if(Q.length>=16)Q.shift();Q.push({o,x,y,ob:opt.ob||null,own:opt.own?1:0,at:Date.now()+(opt.ms||0),end:Date.now()+(opt.ms||0)+(opt.life||(opt.own?2500:3500))/* life: ประกาศเรียกคิวรอคนอื่นพูดจบได้นานกว่า */,done:opt.done||null,no:opt.no||null,R:opt.R||R0});return true};
  const fin=(q,ok)=>{if(!ok){PS.miss++;if(q.no)try{q.no()}catch(e){bad('อ่านเป็นข้อความแทน',e)}}if(q.done)try{q.done(ok?q.o.d:0)}catch(e){bad('ต่อบทหลังพูด',e)}};
  const cap=q=>{try{const c=CIT[CIX[q.o.p]];if(c&&typeof PV9.__CHATIN108==='function')PV9.__CHATIN108('npc','[ผู้คน] '+nameOf(c)+': '+q.o.t,true)}catch(e){}};
  const runQ=now=>{for(let k=0;k<Q.length;k++){const q=Q[k];if(now<q.at)continue;if(!vOn()||document.hidden&&!q.own){Q.splice(k--,1);fin(q,0);continue}if(now>q.end){Q.splice(k--,1);fin(q,0);continue}
@@ -35984,15 +35984,17 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
      for(let d=0;d<8;d++){const nx=x+N8[d][0],ny=y+N8[d][1],q=nx+','+ny,ng=g+(d<4?1:1.414);if(J.G.has(q)&&J.G.get(q)<=ng)continue;if(!free1(nx,ny,x,y,J.z))continue;if(d>3&&(!free1(nx,y,x,y,J.z)||!free1(x,ny,x,y,J.z)))continue;J.G.set(q,ng);J.F.set(q,k0);push([ng+hq(nx,ny)*1.02,nx,ny])}}};
  /* จุดปลายของช่วง: ที่ยืนรอ หน้าเคาน์เตอร์ หรือพิกัดตรง */
  const spot=(z,g,w)=>{const p=places(z).find(q=>q.id===g.pl);if(!p)return null;const C=cells(p,z);if(!C.length)return null;return w==='serve'?winC(p,g.slot,z):C[1+((g.wi|0)%Math.max(1,C.length-1))]||C[0]};
+ /* ต้นทางของช่วงเดิน k: ที่ที่ช่วงก่อนหน้ายืนอยู่ */
+ const pvA=(z,G,k)=>{const q=G[k-1];return q&&q.pl?spot(z,q,q.k):null};
  const at=(z,G,t)=>{let k=-1;for(let i=0;i<G.length;i++)if(t>=G[i].t0&&t<G[i].t1){k=i;break}if(k<0)return null;const g=G[k],nx=G[k+1],pv=G[k-1];
-   if(g.k!=='walk'){let c=g.pl?spot(z,g,g.k):g.a;if(!c)return null;if(g.k==='serve'&&t<g.t0+4000){const w=pv&&pv.k==='wait'&&spot(z,pv,'wait');if(w){const f=Math.min(1,(t-g.t0)/Math.max(800,Math.hypot(c[0]-w[0],c[1]-w[1])/SPD*1000));c=[w[0]+(c[0]-w[0])*f,w[1]+(c[1]-w[1])*f]}}return {g,x:c[0],y:c[1]}}
+   if(g.k!=='walk'){let c=g.pl?spot(z,g,g.k):g.a;if(!c)return null;if(!g.pl){const q=pv&&pv.k==='walk'&&pv.b?route(pvA(z,G,k-1)||pv.a,pv.b,z):null;if(!q||!q.length)return {g,np:1,x:c[0],y:c[1]};c=q[q.length-1]}/* หยุดยืนที่ปลายทางที่เดินถึงจริง */if(g.k==='serve'&&t<g.t0+4000){const w=pv&&pv.k==='wait'&&spot(z,pv,'wait');if(w){const f=Math.min(1,(t-g.t0)/Math.max(800,Math.hypot(c[0]-w[0],c[1]-w[1])/SPD*1000));c=[w[0]+(c[0]-w[0])*f,w[1]+(c[1]-w[1])*f]}}return {g,x:c[0],y:c[1]}}
    const A=pv&&pv.pl?spot(z,pv,pv.k):g.a,B=g.w&&nx&&nx.pl?spot(z,nx,nx.k):g.b;if(!A||!B)return null;const r=route(A,B,z);if(r===undefined)return {g,wait:1,x:A[0],y:A[1]};if(!r)return {g,np:1,x:A[0],y:A[1]};const f=(t-g.t0)/(g.t1-g.t0)*(r.length-1),i=Math.min(r.length-1,Math.floor(f)),j=Math.min(r.length-1,i+1),u=f-i;return {g,x:r[i][0]+(r[j][0]-r[i][0])*u,y:r[i][1]+(r[j][1]-r[i][1])*u}};
  /* ---------- พูด ---------- */
  const staff=(kid,role)=>{const L=(STF[role]||[]).filter(has);return L.length?L[sh(String(kid))%L.length]:''};
  const line=(p,t,k)=>{try{return p?PP().line(p,t,k):null}catch(e){return null}};
  const sayAt=(o,ob,x,y,opt)=>{if(!o){PS.miss++;return false}PS.say++;return PP().sayQ(o,x||0,y||0,Object.assign({ob:ob||null},opt||{}))};
  const say=(kid,role,tag,o)=>{try{o=o||{};const p=staff(kid,role),P=PP(),tg=tag==='hi'?'sf.hi.'+P.band():'sf.'+tag,l=line(p,tg,kid+'|'+Math.floor(srv()/20000));if(!l){if(o.own&&o.t)MW.tell(o.t);PS.miss++;return false}return sayAt(l,null,o.x,o.y,{own:o.own?1:0,ms:o.ms||(o.own?250:0),no:o.own?()=>MW.tell(o.t||l.t):null})}catch(e){bad('เสียงพนักงาน',e);return false}};
- const qCall=(kid,no,slot,x,y,o)=>{try{o=o||{};no=Math.round(no);slot=Math.round(slot);const a=line('qann1','qn.'+no,kid),b=line('qann1','qs.'+slot,kid);if(!a||!b){PS.miss++;return false}PS.call++;const own=o.own?1:0,t='ขอเชิญหมายเลข '+no+' ที่ช่อง '+slot;PP().want(b);return sayAt(a,null,x,y,{own,no:own?()=>MW.tell(t):null,done:d=>{if(d)sayAt(b,null,x,y,{own,ms:Math.round(d*1000)+150})}})/* ช่องต่อหลังหมายเลขเริ่มดังจริง ไม่หมดเวลาก่อน */}catch(e){bad('เรียกคิว',e);return false}};
+ const qCall=(kid,no,slot,x,y,o)=>{try{o=o||{};no=Math.round(no);slot=Math.round(slot);const a=line('qann1','qn.'+no,kid),b=line('qann1','qs.'+slot,kid);if(!a||!b){PS.miss++;return false}PS.call++;const own=o.own?1:0,t='ขอเชิญหมายเลข '+no+' ที่ช่อง '+slot;PP().want(b);return sayAt(a,null,x,y,{own,life:9000,no:own?()=>MW.tell(t):null,done:d=>{if(d)sayAt(b,null,x,y,{own,life:9000,ms:Math.round(d*1000)+150})}})/* ช่องต่อหลังหมายเลขเริ่มดังจริง ไม่หมดเวลาก่อน */}catch(e){bad('เรียกคิว',e);return false}};
  const queue=(kid,t)=>{try{t=Number.isFinite(t)?t:srv();const z=MW.zid,b=Math.floor(t/SB),q=sim(z,b).Q[kid]||[],P=PP();return q.filter(e=>t>=e.tIn&&t<e.tEnd&&has(P.CIT[FIRST+e.i][0])).map(e=>({p:P.CIT[FIRST+e.i][0],n:P.nameOf(P.CIT[FIRST+e.i]),no:e.no,tIn:e.tIn,tCall:e.tCall,slot:e.slot,tEnd:e.tEnd}))}catch(e){bad('อ่านคิว',e);return []}};
  const lastNo=(kid,t)=>{t=Number.isFinite(t)?t:srv();const q=sim(MW.zid,Math.floor(t/SB)).Q[kid]||[];let n=0;q.forEach(e=>{if(e.tIn<=t)n=e.no});return n};
  /* ---------- คนที่อยู่ใกล้ผู้เล่น: ใช้กล่องคนของ peopleSystem (E) จึงคุยด้วย Enter และพิมพ์ถามได้เหมือนชาวเมืองเดิม ---------- */
@@ -36017,7 +36019,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่พบแกนโ�
    for(const k in SQ)if(!seen[k])delete SQ[k];return hide};
  const drop=k=>{const P=PP(),e=P.E[k];if(!e)return;P.wDel(e);delete P.E[k]};
  const tick=now=>{const P=PP();if(!P||!P.wPut||PS.pause)return;const z=MW.zid,on=MW.inMw&&!!dOf(z);if(!on){Object.keys(P.E).forEach(k=>{if(P.E[k].ext)drop(k)});return}
-   const t=srv(),b=Math.floor(t/SB),pl=sim(z,b),seen={},dt=Math.min(.5,(now-(PS.dT||now))/1000);PS.dT=now;rstep(260);let vis=0;const hide=srvTick(z,now,dt,seen);
+   const t=srv(),b=Math.floor(t/SB),pl=sim(z,b),seen={},dt=Math.min(.5,(now-(PS.dT||now))/1000);PS.dT=now;rstep(260);if(now-(PS.pT||0)>2000){PS.pT=now;places(z).forEach(p=>{if(near(p.x,p.y,70)){const s9=staff(p.id,p.role);if(s9)P.man(s9);if(QA.has(p.act)&&has('qann1'))P.man('qann1')}})}/* โหลดรายการเสียงของพนักงานและผู้ประกาศก่อนถึงคิวแรก */let vis=0;const hide=srvTick(z,now,dt,seen);
    for(const i in pl.P){const c=P.CIT[FIRST+ +i];if(!c)continue;const p=c[0],k='cap|'+p;if(!has(p))continue;let e=P.E[k];const held=e&&(e.talkT>now||e.hold>now),tt=t-(e&&e.lag||0);if(held){e.lag=(e.lag||0)+(now-(e.hT||now));e.hT=now;seen[k]=1;e.t0=now;continue}if(e){e.hT=0;if(e.lag)e.lag=Math.max(0,e.lag-(now-(e.lT||now))*.6);e.lT=now}
      const a=at(z,pl.P[i],tt);if(!a||a.np||a.wait||!near(a.x,a.y,SEE)||a.g.pl&&a.g.k!=='walk'&&hide[a.g.pl]){if(e)drop(k);continue}vis++;seen[k]=1;if(!e){if(!P.man(p))continue;e=P.E[k]={v:k,c:FIRST+ +i,p,z,x:a.x,y:a.y,i:0,A:[],act:a.g.act,tag:'',car:'',w:null,go:null,ext:1,t0:now,lag:0};P.wPut(e)}
      e.t0=now;e.x=a.x;e.y=a.y;e.sg=a.g;e.act=a.g.act;e.tag=(a.g.k==='walk'&&a.g.to?'to.':'st.')+a.g.act;P.fol(e)}

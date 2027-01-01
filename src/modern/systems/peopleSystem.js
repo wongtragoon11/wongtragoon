@@ -52,16 +52,16 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const zOrg=id=>{if(id==='mw1'){const W0=Wd();return [W0.X0,W0.Y0]}const z=DS().ZM[id];return z?[z.X0,z.Y0]:null};
  const rgOf=id=>id==='mw1'?CY().RG:CY().rgZ(id);
  const stores=id=>{if(SC[id]&&Date.now()-SC[id].t<60000)return SC[id].a;const a=[];try{const W0=Wd(),O=W0.STO,og=zOrg(id),G=rgOf(id);if(O&&og){const B=id==='mw1'?[{ox:W0.X0,oy:W0.Y0,n:O.n}]:DS().BR.filter(b=>b.k==='s'&&b.z&&b.z.id===id);
-     let si=0;const ALL=['mw1'].concat(DS().BR.filter(b=>b.k==='s').map(b=>b.z.id+':'+b.ox+':'+b.oy));
+     let si=0;const ALL=['mw1'].concat(DS().BR.filter(b=>b.k==='s'&&!(b.z&&b.z.cap)).map(b=>b.z.id+':'+b.ox+':'+b.oy));
      B.forEach(b=>{const dx=b.ox+(O.door[0]+O.door[2])/2,dy=b.oy+O.door[1],l=dx-og[0],t=dy-og[1];let best=null;
        if(G&&G.lane)Object.keys(G.lane).forEach(k=>{const L=G.lane[k],hz=!!L.dx,d=hz?Math.abs(t-L.ay):Math.abs(l-L.ax),s=hz?(l-L.ax)*L.dx:(t-L.ay)*L.dy;if(!(L.len>60)||s<25||s>L.len-25||d>18||d<2)return;if(!best||d<best.d)best={ln:k,s,d,hz,sg:hz?Math.sign(t-L.ay):Math.sign(l-L.ax)}});
-       si=id==='mw1'?0:Math.max(1,ALL.indexOf(id+':'+b.ox+':'+b.oy));
+       si=id==='mw1'?0:b.z&&b.z.cap?1+sh(id)%3:Math.max(1,ALL.indexOf(id+':'+b.ox+':'+b.oy));
        const curb=best?(best.hz?[dx,og[1]+G.lane[best.ln].ay+best.sg*3]:[og[0]+G.lane[best.ln].ax+best.sg*3,dy]):null;
        a.push({id:id+':'+si,si,z:id,ox:b.ox,oy:b.oy,n:b.n||O.n,door:[Math.round(dx),dy],lane:best,curb})})}}catch(e){bad('หาร้านของเมือง',e)}SC[id]={t:Date.now(),a};return a};
  const P=(st,l,t)=>[st.ox+l,st.oy+t];/* จุดในร้าน (พิกัดผังร้านต้นแบบ) เป็นพิกัดโลกของสาขานั้น */
  const clerkOf=st=>{const h=hr();return CLK[h>=22||h<6?'m':'f'][st.si%4]};
  /* ---------- ใครมาร้านตอนไหน: ช่องเวลาละ 120 วินาทีของเวลาเซิร์ฟเวอร์ เมืองหนึ่งมีคนมา 1 คน บางช่องมีคนที่สองตามมา 40 วินาที ---------- */
- const SLOT=120,cities=()=>{const o=['mw1'];try{DS().BR.forEach(b=>{if(b.k==='s'&&b.z&&o.indexOf(b.z.id)<0&&rgOf(b.z.id))o.push(b.z.id)})}catch(e){}return o};
+ const SLOT=120,cities=()=>{const o=['mw1'];try{DS().BR.forEach(b=>{if(b.k==='s'&&b.z&&!b.z.cap/* รอบ 379: ผืนเมืองหลวงตื่นไม่พร้อมกันทุกเครื่อง ไม่นับเป็นเมืองเก่า คนของเมืองหลวงเป็นคนละชุด */&&o.indexOf(b.z.id)<0&&rgOf(b.z.id))o.push(b.z.id)})}catch(e){}return o};
  const NOLD=48;/* รอบ 379: แถวที่ 49 เป็นต้นไปคือคนของเมืองหลวง (capitalPeopleSystem.js) ไม่ปนเมืองเก่า */const resAll=id=>{const C=cities(),ci=C.indexOf(id);return ci<0?[]:CIT.map((c,i)=>i).filter(i=>i<NOLD&&i%C.length===ci)};
 /* คนที่ออกมาใช้ชีวิตได้คือคนที่ชุดเสียงของตัวเองขึ้นสารบัญแล้วเท่านั้น (ทุกคนต้องมีเสียงพูด) ชุดเสียงมาเพิ่มเมื่อไรคนนั้นออกมาเองในรอบอ่านสารบัญถัดไป */
 const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[CIT[i][0]]):[]};
@@ -75,7 +75,7 @@ const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[C
  const Q=[],UN={},R0=30;
  const rdEnd=()=>{const t=+MW.tT||0,n=+MW.tL||0;return t+Math.min(2600,700+30*n)};
  const czBusy=now=>{try{const Z=CZs().CZ;return now<(Z.dirU||0)}catch(e){return false}};
- const sayQ=(o,x,y,opt)=>{opt=opt||{};if(!o){if(opt.done)opt.done(0);return false}want(o);if(Q.length>=16)Q.shift();Q.push({o,x,y,ob:opt.ob||null,own:opt.own?1:0,at:Date.now()+(opt.ms||0),end:Date.now()+(opt.ms||0)+(opt.own?2500:3500),done:opt.done||null,no:opt.no||null,R:opt.R||R0});return true};
+ const sayQ=(o,x,y,opt)=>{opt=opt||{};if(!o){if(opt.done)opt.done(0);return false}want(o);if(Q.length>=16)Q.shift();Q.push({o,x,y,ob:opt.ob||null,own:opt.own?1:0,at:Date.now()+(opt.ms||0),end:Date.now()+(opt.ms||0)+(opt.life||(opt.own?2500:3500))/* life: ประกาศเรียกคิวรอคนอื่นพูดจบได้นานกว่า */,done:opt.done||null,no:opt.no||null,R:opt.R||R0});return true};
  const fin=(q,ok)=>{if(!ok){PS.miss++;if(q.no)try{q.no()}catch(e){bad('อ่านเป็นข้อความแทน',e)}}if(q.done)try{q.done(ok?q.o.d:0)}catch(e){bad('ต่อบทหลังพูด',e)}};
  const cap=q=>{try{const c=CIT[CIX[q.o.p]];if(c&&typeof window.__CHATIN108==='function')window.__CHATIN108('npc','[ผู้คน] '+nameOf(c)+': '+q.o.t,true)}catch(e){}};
  const runQ=now=>{for(let k=0;k<Q.length;k++){const q=Q[k];if(now<q.at)continue;if(!vOn()||document.hidden&&!q.own){Q.splice(k--,1);fin(q,0);continue}if(now>q.end){Q.splice(k--,1);fin(q,0);continue}
