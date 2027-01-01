@@ -289,7 +289,7 @@
 | 002738 | src/modern/systems/railSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/railSystem.js |
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
-| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 21K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
+| 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
@@ -347,7 +347,7 @@
 | 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
 | 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
 | 003275 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
-| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/estateSystem.js |
+| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 
