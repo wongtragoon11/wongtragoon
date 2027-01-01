@@ -23,6 +23,7 @@ const PP = 'window.__MW.sys.people';
   await tp(A, 341, 322); await sleep(600);
   await A.ev(`(${PP}.PS.ev.length=0,${PP}.begin({v:'t|1|0',c:${ci}},${PP}.stores('mw1')[0],''),1)`);
   K(await A.ev(`Object.keys(${PP}.E).length===1&&W.some(w=>w.pp===${J(pid)})`), 'ข1 ชาวเมืองออกมาอยู่บนแผนที่ มีจุดให้กดคุย');
+  K(await A.ev(`!window.__MW.sys.phone.dvPts('mw1').some(w=>w.pp||/กด Enter คุย/.test(w.n))`), 'ข1ข ชาวเมืองที่เดินอยู่ไม่ถูกนับเป็นจุดรับส่งของงานขับรถ');
   const done = await wait(A, `Object.keys(${PP}.E).length===0`, 240000); K(done, 'ข2 มาร้านจบครบบทภายใน 4 นาที', await A.ev(`Object.keys(${PP}.E).map(k=>[${PP}.E[k].i,${PP}.E[k].A.length,${PP}.E[k].busy])`));
   const ev = await A.ev(`${PP}.PS.ev.map(e=>[e[1],e[2],e[6]])`), tg = ev.filter(e => e[0] === pid).map(e => e[1]), at = t => tg.findIndex(x => x.startsWith(t));
   K(at('sh.in') >= 0 && at('sh.put') > at('sh.in') && at('sh.pay') > at('sh.put') && at('sh.bye') > at('sh.pay'), 'ข3 ได้ยินเขาทักตอนเข้า วางของ จ่ายเงิน และลา ตามลำดับจริง', tg);
