@@ -21,7 +21,7 @@ class Estate {
   price(t) { const p = this.c.pr && this.c.pr[t]; return int(p, 1000, 1e9) ? p : E.PR[t] || 0; }
   book(pr) { return Math.max(100, rd(pr * E.BOOK / 100) * 100); }
   // ค้างค่างวดเกินเวลาผ่อนผัน
-  od(d) { return !!(d && d.pl && this.now() > d.pl.nx + E.GRACE); } tn(d) { return d && d.tn && d.tn.x > this.now() ? d.tn : null; }
+  od(d) { return !!(d && (d.hd || d.pl && this.now() > d.pl.nx + E.GRACE)); } tn(d) { return d && d.tn && d.tn.x > this.now() ? d.tn : null; }
   debt(d) { return d.pl ? d.pl.n * d.pl.e : 0; }
   mine(u) { return [...this.D].filter(a => a[1].o === u); }
   // คนนี้เข้าบ้านหลังนี้ได้ไหม  มีผู้เช่าอยู่ = เฉพาะผู้เช่ากับคนที่ผู้เช่าอนุญาต
@@ -63,10 +63,12 @@ class Estate {
     return {
       deal: u => { const w = this.wants(u)[0]; return w ? { ref: w.h, n: E.NM[w.t], price: w.pr, left: w.left } : null; },
       funded: (u, h, amt) => { const d = this.D.get(h); if (!d || d.o !== u || d.s !== 'ct' || d.pl || d.ln || !(d.pd < d.pr)) return 'สัญญาซื้อบ้านเปลี่ยนไปแล้ว'; if (!int(amt, 1, 1e10) || amt > d.pr - d.pd) return 'เงินกู้เกินส่วนที่เหลือของบ้าน'; const n = Object.assign({}, d, { pd: d.pd + amt, ln: { k: 'bank', a: amt }, x: Math.max(d.x || 0, this.now() + E.SIGND) }); this.save(h, n); return true; },
-      clear: (u, h) => { const d = this.D.get(h); if (!d || d.o !== u || !d.ln) return false; this.save(h, Object.assign({}, d, { ln: null })); return true; },
+      clear: (u, h) => { const d = this.D.get(h); if (!d || d.o !== u || !d.ln) return false; const n = Object.assign({}, d, { ln: null }); delete n.hd; this.save(h, n); return true; },
       seize: (u, h) => { const d = this.D.get(h); if (!d || d.o !== u || !d.ln || this.tn(d)) return false; /* มีผู้เช่าอยู่ รอหมดสัญญาเช่าก่อน */ this.cnt.seize++; this.save(h, null, [u]); return true; },
     };
   }
+  // ธนาคารสั่งพักการใช้บ้านเมื่อค้างหนี้ และคืนเมื่อจ่ายแล้ว (bank.js) พักแล้วเข้าไม่ได้ ขายไม่ได้ ให้เช่าไม่ได้ ไม่ยึด
+  hold(h, by, v) { const d = this.D.get(h); if (!d || !d.ln || d.ln.k !== by) return false; if (!!d.hd === !!v) return true; const n = Object.assign({}, d); if (v) n.hd = by; else delete n.hd; this.save(h, n); return true; }
   // ---------- คำสั่งจากเกม ----------
   op(c, m, u) {
     const a = m.a; if (a === 'list') return this.list(u, m.v); if (a === 'adm') return this.own(u) ? this.adm(m) : this.no('no'); const h = m.h, tr = this.tier(h), d = this.D.get(h), t = this.now(), F = this.cfg; if (!tr && !d) return this.no('gone');
