@@ -141,7 +141,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const autoReg=async()=>{if(!X.own||!X.ok||Date.now()-(X.ar||0)<600000)return;const U9=units(),n=Object.keys(U9).length;if(!n||X.an===n)return;X.ar=Date.now();const r=await call({a:'adm',b:'reg',R:U9});if(r.ok===1)X.an=n};
  /* ---------- ลงทะเบียน ---------- */
  const KL=kits();KL.forEach(a=>KN.set(a[0],a[1]));
- const put=()=>{let f=MW.npcPut(HG,D)+acPut();if(MW.kitKey!==keyF){MW.kitKey=keyF;f++}const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(stepF)){A9.push(stepF);f++}const Q9=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q9.includes(sndNeed)){Q9.push(sndNeed);f++}return f},stepF=()=>{try{walkS()}catch(e){bad('ก้าวในบ้าน',e)}};stepF.ear=0;
+ /* ชั้นบนของบ้านไปถึงด้วยบันได ไม่ใช่ทางเดินต่อกัน บอกตัวตรวจผังว่าหัวบันไดชั้นบนเป็นอีกจุดเริ่ม (z.seeds แบบเดียวกับชั้นของสถานีรถไฟฟ้า) บันไดขั้นล่างไม่นับ บ้านที่เดินเข้าไม่ถึงจึงยังถูกจับ */
+ const seedOf=z=>{const o=[];try{z.kits.forEach(b=>{if(!tOf(b.k))return;const L=b.pt.filter(w=>w.npc==='mweu');L.forEach(w=>{if(L.some(q=>q!==w&&q.st===w.st&&q.to>w.to))o.push([w.x-z.X0,w.y-z.Y0])})})}catch(e){bad('หัวบันได',e)}return o};
+ const seedPut=()=>{let f=0;const C=CAP();if(C&&C.zones)C.zones.forEach(z=>{const d=Object.getOwnPropertyDescriptor(z,'seeds');if(d&&d.get)return;Object.defineProperty(z,'seeds',{configurable:true,enumerable:false,get:()=>seedOf(z)});f++});return f};
+ const put=()=>{let f=MW.npcPut(HG,D)+acPut()+seedPut();if(MW.kitKey!==keyF){MW.kitKey=keyF;f++}const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(stepF)){A9.push(stepF);f++}const Q9=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q9.includes(sndNeed)){Q9.push(sndNeed);f++}return f},stepF=()=>{try{walkS()}catch(e){bad('ก้าวในบ้าน',e)}};stepF.ear=0;
  const ok=()=>MW.npcOk(HG,D)&&MW.kitKey===keyF&&Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(stepF)&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed);
  const kitOk=()=>KL.every(([id,k])=>{const w=k.M[0].length,T=MW.sys.world;return k.M.every(r=>r.length===w&&[...r].every(c=>k.L[c]))&&k.P.every(p=>{const l=k.L[k.M[p[1]][p[0]]];return !!l&&!!T.WK[T.T[l[0]]]&&(p[3]==='mwbench'||!!H[p[3]])})&&Object.values(k.L).every(l=>!MW.txtBad(l[1].replace('{n}','')))});
  (MW.KITQ=MW.KITQ||[]).push(...KL);
