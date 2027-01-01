@@ -2,7 +2,7 @@
 // ชุดทดสอบรอบ 378 งาน ฉ ของเมืองหลวง (ผู้บงการสั่ง 1 ม.ค. 2570 15:15 ถนน 8 ช่องทาง ไฟแดงมีเสียง รถหนาแน่นทุกย่าน รถเมล์ในเมือง) แบบผู้เล่นจริงบนผืนจริงของเมืองหลวง
 // ก กราฟถนนและรถทุกผืน ไม่ซ้อน ไม่ค้าง ไม่หลุดถนน ไม่ฝ่าไฟ ใช้ครบสี่ช่อง   ข คนเดิน: เสียงเสา ข้อความไฟ ปุ่ม T เดินอัตโนมัติรอไฟแล้วข้าม
 // ค คนขับ: ขับอัตโนมัติหยุดหลังเส้นและไปต่อเอง ขับเองได้ยินไฟแดงและไฟเขียว   ง ป้ายรถเมล์ รถเมล์จอดจริง   จ รถวิ่งข้ามผืนต่อเนื่อง   ฉ ตัวกันเงียบ
-// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 23 ไม่ผ่าน 0
+// ใช้: node --no-warnings tools/tests-r209/r378/t_road378.js index.html   ต้องขึ้น ผ่าน 24 ไม่ผ่าน 0
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { T, done } = require('../r201/lib'), { boot, hear, rules, chk, setv, tx, sleep, badSay } = require('../r218/lib218');
 const SG = 'window.__MW.sys.sgnl', TT = 'window.__MW.sys.traffic', CC = 'window.__MW.sys.city', CR = 'window.__MW.sys.car', DD = 'window.__MW.sys.dist', NOW = 'window.__MW.sys.time.sNow()', J = JSON.stringify;
@@ -79,6 +79,9 @@ const wait = async (A, e, ms) => { const t = Date.now(); for (;;) { const v = aw
   await A.ev(`(${CR}.C.auto=0,${CR}.C.path=null,1)`); await cRed(20); await car(Ln.x - 60, Ln.y, 2);
   const ya = await hear(A, async () => { await sleep(600); await A.ev(`(()=>{const C=${CR}.C;C.v=11;C.th=1;return 1})()`); await wait(A, `${CR}.C.x>${Z0.X + Ln.x + 12}`, 15000); await sleep(600); }, 600);
   T('ค3 ขับเองเลยเส้นตอนไฟแดง เกมเตือนว่าฝ่าไฟแดง', ya.some(t => /^ไฟแดงข้างหน้า/.test(t)) && ya.some(t => /ฝ่าไฟแดง/.test(t)), ya);
+  // เส้นทางขับอัตโนมัติไปอีกฝั่งของถนนใหญ่ ต้องไปกลับรถ ไม่ย้อนศร
+  await car(60, Ln.y, 2); await A.ev(`(window.__rw=null,${CR}.findW({n:'ฝั่งขาเข้า',x:${Z0.X}+560,y:${Z0.Y}+311,z:'mwc2'},null,r=>{const G=${CC}.rgZ('mwc2'),C=${CR}.C,o={n:r&&r.p?r.p.length:0,wrong:0,ok:0};let v=[C.x,C.y];(r&&r.p||[]).forEach(p=>{const dx=p[0]-v[0],dy=p[1]-v[1],L=G.lanesAt(p[0],p[1]).map(i=>G.lane[i]);v=p;if(L.some(q=>q.dx===dx&&q.dy===dy))o.ok++;else if(L.length&&L.every(q=>q.dx===-dx&&q.dy===-dy))o.wrong++});window.__rw=o}),1)`);
+  const rw = await wait(A, 'window.__rw', 20000); T('ค4 ขับอัตโนมัติไปอีกฝั่งของถนนใหญ่ ไม่ย้อนศร', rw && rw.n > 300 && rw.ok > 300 && rw.wrong <= 5, rw);
   await A.ev(`(()=>{const c=${CR},C=c.C;C.auto=0;C.path=null;C.th=0;C.v=0;c.getOff(1);return 1})()`); await sleep(900); await A.ev(`(${CR}.drop(),1)`); await put(cx, gx.b0 - 12); await sleep(1500);
   // ---------- จ ข้ามผืน ----------
   await put(592, gx.b0 - 3, 2); await sleep(1500); const c0 = await A.ev(`({z:window.__MW.zid,c:${TT}.TF.carry|0,i:${TT}.LS().V.filter(u=>u.x>${Z0.X + 560}&&u.x<${Z0.X + 640}).map(u=>u.id)})`);
