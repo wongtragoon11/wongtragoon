@@ -43,11 +43,12 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false;
   t = await A.mark(); await at(A, 'mwqc', 'tb1', '&&w.qw===1'); await sleep(1800); await enter(A); K(await got(A, t, /กดคิวที่ตู้ก่อน/), 'ข1 ไม่ได้กดคิวเข้าช่องไม่ได้', await says(A, t));
   await at(A, 'mwqk', 'tb1'); await until(() => A.ev('!!window.__MW.q.Q.ins'), 8000); const line = await A.ev('window.__MW.q.line()'), rows = await A.ev("window.__MW.q.rows('tb1')");
   K(line.T.length + line.W.filter(w => w.no).length === rows.length && rows.every(x => Number.isInteger(x.h) && x.no >= 1), 'ข2 เดินเข้าธนาคารเห็นคนในคิวจากเซิร์ฟเวอร์ และให้ระบบคนในเมืองครบ', [line, rows]);
+  /* B ต้องอยู่ในธนาคารก่อน A กดคิว ไม่อย่างนั้นเครื่องช้า A ถูกเรียกไปแล้วก่อน B เข้ามา (ตก 1 จาก 10 เครื่อง) */ await at(B, 'mwqk', 'tb1'); K(await until(() => B.ev("!!window.__MW.q.Q.ins&&window.__MW.q.here()==='tb1'"), 9000), 'ข2ข อีกเครื่องเข้าธนาคารแล้ว'); const c0 = await B.ev('window.__MW.q.Q.call');
   await enter(A); s = await menuIs(A, /^ตู้กดคิว.*ธนาคาร/); K(s && s.items.length >= 4, 'ข3 กด Enter ที่ตู้ เปิดเมนูบริการ', s); t = await A.mark(); const tq = t; await pick(A, /^(เปิดบัญชี)/); r = await got(A, t, /^หมายเลข \d+ (เหลือ|คิวถัดไป)/); K(r && /นั่งรอได้/.test(r), 'ข4 กดคิวแล้วบอกหมายเลขและจำนวนคิวที่เหลือ', await says(A, t));
   const m1 = await A.ev('window.__MW.q.mine()'); if (!m1.w) { t = await A.mark(); await at(A, 'mwqc', 'tb1', '&&w.qw===4'); await enter(A); K(await got(A, t, /ยังไม่ถึงคิว/), 'ข5 ยังไม่ถูกเรียกเข้าช่องไม่ได้', await says(A, t)); } else ok++;
-  await at(B, 'mwqk', 'tb1'); await until(() => B.ev('!!window.__MW.q.Q.ins'), 8000); const c0 = await B.ev('window.__MW.q.Q.ev');
+  /* B เข้ามาก่อน A กดคิวแล้ว */
   const cl = await until(async () => { clear('tb1'); const m = await A.ev('window.__MW.q.mine()'); return m && m.w ? m : false; }, 45000); K(cl && await got(A, tq, new RegExp('^(ถึงคิวแล้ว|เรียกครั้งที่ \\d) หมายเลข ' + m1.no + ' ช่อง [45]$')), 'ข6 ถึงคิวแล้วบอกหมายเลขและช่อง', [cl, await says(A, tq)]);
-  K(await until(() => B.ev(`window.__MW.q.Q.call>0&&window.__MW.q.Q.ev>=${c0}`), 9000), 'ข7 คนอื่นในธนาคารได้ยินประกาศเรียกเดียวกัน');
+  K(await until(() => B.ev(`window.__MW.q.Q.call>${c0}`), 9000), 'ข7 คนอื่นในธนาคารได้ยินประกาศเรียกเดียวกัน');
   t = await A.mark(); const wr = cl.w === 4 ? 5 : 4; await at(A, 'mwqc', 'tb1', '&&w.qw===' + wr); await enter(A); K(await got(A, t, new RegExp('คิวของคุณอยู่ช่อง ' + cl.w)), 'ข8 ไปผิดช่องบอกช่องที่ถูก', await says(A, t));
 
   K(await until(() => A.ev('!!window.__MW.sys.queue.QV.I'), 9000) && await until(() => A.ev('window.__MW.sys.queue.QV.n>=2'), 12000), 'ข9 ประกาศเรียกหมายเลขเป็นเสียงคน โหลดทีละประโยคจากไฟล์แยก', await A.ev("(()=>{const q=window.__MW.sys.queue.QV;return {n:q.n,miss:q.miss,hit:q.hit,Q:q.Q.length,down:q.down,on:window.__MW.sys.citizen.on()}})()"));
