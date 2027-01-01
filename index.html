@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ชาวเมืองมีเสียงของตัวเอง ขับรถมาจอดหน้าร้าน เข้าไปซื้อของ และคุยด้วยได้">
-<meta name="ipo-build" content="1798793193658">
+<meta name="ipo-build" content="1798793583564">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -12948,7 +12948,7 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
    if(here.length>1){C.push({t:'เก็บของทั้งหมดที่พื้น '+here.length+' อย่าง',f:orig,o:1});here.slice(0,8).forEach(g=>C.push({t:'เก็บ '+gname(g),f:()=>pickOne(g),o:1}))}else if(here.length===1)C.push({t:'เก็บ '+gname(here[0]),f:orig,o:1});
    const nd=ND.find(a=>!a.dead&&a.x===S.x&&a.y===S.y);if(nd)C.push({t:'เก็บ '+((I[nd.id]&&I[nd.id].n)||'ของ'),f:orig,o:1});
    W.filter(q=>(q.go||q.shf||q.shr||q.shipOut||q.shipIn)&&q.z===z.id&&dist(S,q)<=(q.go?1.5:2)).slice(0,3).forEach(q=>{if(!C.some(c=>c.o&&c.w))C.push({t:'ใช้ '+String(q.n).replace(/ \(กด.*$/,''),f:orig,o:1,w:1})});
-   const w=npcPick(z);/* รอบ 224 ตรวจแก้: เดิมป้ายบอกคนที่ใกล้ที่สุด แต่ talk ไปคุยกับคนแรกในตาราง */if(w)C.push({t:(w.mk&&w.obj?'ใช้ ':'คุยกับ ')+String(w.n).replace(/ \(กด.*$/,''),f:()=>A.talk()});
+   const w=npcPick(z);/* รอบ 224 ตรวจแก้: เดิมป้ายบอกคนที่ใกล้ที่สุด แต่ talk ไปคุยกับคนแรกในตาราง */if(w&&z.mw&&!C.length&&PV9.__MW&&PV9.__MW.one381&&PV9.__MW.one381[w.npc]===1)return A.talk();/* รอบ 381: ช่องบริการ ตู้กดคิว และตู้ฝากถอน มีคนยืนใกล้เสมอ กดครั้งเดียวต้องถึงช่องเลย ไม่ถามว่าจะดูข้อมูลใคร */if(w)C.push({t:(w.mk&&w.obj?'ใช้ ':'คุยกับ ')+String(w.n).replace(/ \(กด.*$/,''),f:()=>A.talk()});
    try{if(HOOK.tg9)HOOK.tg9.enterOpts().forEach(c=>C.push(c))}catch(e){PT.err++}/* รอบ 159: ดูข้อมูลผู้เล่นและศิษย์ใกล้ตัว */
   others().filter(q=>Math.hypot(q.pt[2]-S.x,q.pt[3]-S.y)<=2.5).slice(0,3).forEach(v=>{const t=v.pt;C.push({t:'ดูข้อมูล'+String(t[1])+' สัตว์อสูรของ '+v.n,f:()=>menu('สัตว์อสูร '+String(t[1])+' ของ '+v.n,PETLN173(v),{ent:x=>say(x.t,1)})})});
    const p=outP(),o=PT.o;if(p&&o&&!o.hid&&!PT.ride&&Math.hypot(o.x-S.x,o.y-S.y)<=2.5)C.push({t:'ดู'+p.n+' สัตว์อสูรของเจ้า',f:()=>menu('ข้อมูลสัตว์อสูร '+p.n+' ของเจ้า',infoL(p),{ent:x=>say(x.t,1)})});
@@ -33625,7 +33625,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const kindOf=kid=>{const k=pts('mwqk',kid)[0];return k&&typeof k.q==='string'&&J(KINDS,k.q)?k.q:''};
  /* ---------- ชนิดที่และบริการ (ต้องตรงกับ server/rules/queue-kinds.json ชุดทดสอบ t_bank381 เทียบทุกช่อง) [ชื่อบริการ, ช่อง] ---------- */
  const KINDS={bank:['ธนาคาร',{cash:['ฝาก ถอน โอนเงิน',[1,2,3]],acc:['เปิดบัญชีและฝากประจำ',[4,5]],loan:['สินเชื่อ',[6,7]]}],hosp:['โรงพยาบาล',{scr:['ตรวจรักษา',[1,2]],doc:['ห้องตรวจแพทย์',[3,4,5,6]],chk:['ตรวจสุขภาพและวัคซีน',[7]],pay:['การเงินและห้องยา',[8,9]]}],
-  dist:['สำนักงานเขต',{reg:['ทะเบียนราษฎร',[1,2]],biz:['ทะเบียนพาณิชย์',[3,4]],gen:['รับเรื่องทั่วไป',[5]]}],land:['สำนักงานที่ดิน',{own:['โอนกรรมสิทธิ์และจำนอง',[1,2,3]],ask:['ราคาประเมินและค่าธรรมเนียม',[4]]}],dlt:['สำนักงานขนส่ง',{lic:['ทำใบขับขี่',[1,2,3]],ren:['ต่ออายุใบขับขี่',[4]]}],
+  dist:['สำนักงานเขต',{reg:['ทะเบียนราษฎร',[1,2]],biz:['ทะเบียนพาณิชย์',[3,4]],gen:['เอกสารของฉัน',[5]]}],land:['สำนักงานที่ดิน',{own:['โอนกรรมสิทธิ์และจำนอง',[1,2,3]],ask:['ราคาประเมินและค่าธรรมเนียม',[4]]}],dlt:['สำนักงานขนส่ง',{lic:['ทำใบขับขี่',[1,2,3]],ren:['ต่ออายุใบขับขี่',[4]]}],
   post:['ไปรษณีย์',{snd:['ฝากส่งจดหมาย',[1,2]],mo:['ธนาณัติ',[3]],get:['รับจดหมายและธนาณัติ',[4]]}],food:['ร้านอาหาร',{eat:['โต๊ะอาหาร',[1,2,3,4]]}]};
  const HIDE={'hosp.doc':1,'hosp.pay':1};/* บริการที่พยาบาลส่งต่อเอง ไม่มีให้กดที่ตู้ */
  /* ---------- 2 คิว ---------- */
@@ -33694,6 +33694,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const kit=(id,d)=>{if(typeof MW.kit==='function')MW.kit(id,d);else(MW.KITQ=MW.KITQ||[]).push([id,d]);(MW.K381=MW.K381||{})[id]=d};
  MW.q={draw,hall,kit,take,left,quit,serve,line,rows:rowsN,mine:()=>Q.me,mineTxt,end:()=>endSv(),act,staff,Q,KINDS,here:()=>Q.kid,kidAt,kindOf};
  const selfT=()=>{const F=[],ok=(c,w)=>{if(!c)F.push(w)};Object.keys(KINDS).forEach(k=>{ok(!MW.txtBad('ตู้กดคิว'+KINDS[k][0]),'ชื่อที่ '+k);const all=[];Object.keys(KINDS[k][1]).forEach(s=>{const q=KINDS[k][1][s];ok(!MW.txtBad(q[0])&&q[1].length>0,'บริการ '+k+' '+s);all.push(...q[1])});ok(new Set(all).size===all.length&&Math.max(...all)===all.length,'เลขช่องของ '+k+' ซ้ำหรือขาด')});Object.keys(FX).forEach(f=>{try{ok(!!PV9.__AUDIO.KN.url[FX[f][0]]||!PV9.__AUDIO.KN.pack,'เสียง '+FX[f][0])}catch(e){}});return F};
+ const ONE={mwqk:1,mwqc:1,mwqf:1};MW.one381=ONE;
  MW.reg('queue',{Q,QV,NT,KINDS,FX,HND,DO,selfT,tick,link,got,vPut,pick,vLoad,fx,
   init:()=>{MW.npcPut(HND,DO);srvOn('queue',got)},leave:()=>{if(Q.kid)leave()},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คิว: '+w))}catch(e){is.push('โลกปัจจุบัน คิว: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -33701,6 +33702,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  MW.rule('q_srv','ทางคุยกับเซิร์ฟเวอร์ของระบบเมืองอยู่ครบ',()=>MW.srv===srv&&MW.srvOn===srvOn&&!!MW.q&&MW.q.take===take,()=>{MW.srv=srv;MW.srvOn=srvOn;if(MW.q)MW.q.take=take},{sys:'queue'});
  MW.rule('q_run','คิวเดินอยู่ตอนอยู่ในอาคาร (ถามเซิร์ฟเวอร์ไม่เกิน 40 วินาทีครั้ง)',()=>!Q.kid||!T3()||document.hidden||Date.now()-Q.inT<40000,()=>{Q.busy=0;Q.inT=0;join()},{sys:'queue',g:8000});
  MW.rule('q_sv','บริการที่ช่องไม่ค้างหลังเดินออก',()=>!Q.sv||Date.now()-Q.svT<1200000,()=>{endSv()},{sys:'queue',g:2000});
+ MW.rule('q_one','ช่องบริการกดครั้งเดียวถึงแม้มีคนยืนใกล้',()=>!!MW.one381&&Object.keys(ONE).every(k=>MW.one381[k]===1),()=>{MW.one381=Object.assign(MW.one381||{},{mwqk:1,mwqc:1,mwqf:1})},{sys:'queue'});
  MW.rule('q_self','ข้อทดสอบตัวเองของระบบคิว',()=>selfT().length===0,null,{sys:'queue',s:1});
 })()}catch(e){console.error('R381 queue',e);try{bugLog('รอบ 381','ระบบคิวตั้งไม่สำเร็จ '+e);if(PV9.__MW)PV9.__MW.er('queue','ตั้งไฟล์',e)}catch(x){}}
 
@@ -33820,7 +33822,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ---------- ค่าที่วัดได้ คิดจากร่างกายจริง ---------- */
  const vit=()=>{const k=ill(),f=Math.max(0,Math.min(1000,get('fit')||350)),j=Math.floor(now9()/60000)%7,T=k&&!get('ilM')?ILL[k].t:[364,369],t=(T[0]+j*(T[1]-T[0])/6)/10,dry=get('thi')<=300;return {t:Math.round(t*10)/10,s:Math.round(128-f/60-(dry?12:0)+j),d:Math.round(82-f/110-(dry?6:0)+j/2),p:Math.round(86-f/35+(k===1?16:0)+(dry?12:0)+j)}};
  const vTxt=v=>'อุณหภูมิ '+v.t+' ความดัน '+v.s+' '+v.d+' ชีพจร '+v.p;
- const next=async(end,sv,t)=>{const kid=MW.q.here();await end();const r=await MW.q.take(kid,sv);tell(r.ok===1?t+' หมายเลข '+r.me.no+(r.me.n>0?' เหลือ '+r.me.n+' คิว':' คิวถัดไป'):r.w==='have'?'มีคิวอยู่แล้ว':MW.srvWhy(r.w),1);return r};
+ const next=async(end,sv,t)=>{const kid=MW.q.here();await end();if(!kid)return{w:'bad'};const r=await MW.q.take(kid,sv);tell(r.ok===1?t+' หมายเลข '+r.me.no+(r.me.n>0?' เหลือ '+r.me.n+' คิว':' คิวถัดไป'):r.w==='have'?'มีคิวอยู่แล้ว':MW.srvWhy(r.w),1);return r};
  const scr=(w,end)=>{say9(w,'ns','hi');M('พยาบาลคัดกรอง',[{t:'วัดไข้และความดัน',a:1},{t:'ไม่ตรวจแล้ว',a:0}],async x=>{shut();if(!x.a)return end();say9(w,'ns','bp');MW.q.act('ok');const v=vit();H.v=v;tell(vTxt(v),1);await new Promise(r=>setTimeout(r,1800));say9(w,'ns','next');await next(end,'doc','รอเรียกเข้าห้องตรวจ')})};
  const doc=(w,end)=>{say9(w,'dr','hi');M('หมอถามอาการ',ILL.slice(1).map((o,i)=>({t:o.s,k:i+1})).concat([{t:'ไม่มีอาการ อยากตรวจทั่วไป',k:0}]),async()=>{shut();say9(w,'dr','br');await new Promise(r=>setTimeout(r,2200));const k=ill();H.rx=k&&!get('ilM')?k:-1;tell(k?(get('ilM')?ILL[k].n+'กำลังดีขึ้น พักผ่อนต่อ':'หมอบอกว่าเป็น'+ILL[k].n+' ให้ยามากิน'):'ตรวจแล้วปกติดี',1);say9(w,'dr',k?ILL[k].v:'ok');await new Promise(r=>setTimeout(r,1500));await next(end,'pay','ไปจ่ายเงินและรับยา')})};
  const bill=()=>FEE.opd+(H.rx>0?ILL[H.rx].m:0);
