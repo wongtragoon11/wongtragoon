@@ -23,23 +23,9 @@
   "server/test/t_copy386.js",
   "server/test/t_far386.js",
   "server/test/t_guard278.js",
-  "tools/gate.js",
-  "CLAUDE.md",
-  "src/game/inspector.js",
-  "src/game/update-why.txt",
-  "src/modern/systems/capitalPlan.js",
-  "src/modern/systems/capitalSystem.js",
-  "src/modern/systems/citySystem.js",
-  "src/modern/systems/estateSystem.js",
-  "src/modern/systems/trafficSystem.js",
-  "src/modern/systems/worldSystem.js",
-  "tools/precheck.js",
-  "tools/tests-r209/r295/t_keep295.js",
-  "tools/tests-r209/r378/t_road378.js",
-  "tools/tests-r209/r380/t_cap380.js",
-  "tools/tests-r209/r380/t_kit380.js"
+  "tools/gate.js"
  ],
- "t": 1798832508121,
+ "t": 1798832588873,
  "branch": "round386",
- "sha": "5534d168a267"
+ "sha": "7695e0d8a601"
 }
