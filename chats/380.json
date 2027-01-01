@@ -1,6 +1,6 @@
 {
  "r": "380",
- "doing": "เมืองหลวง งาน ก แกน: capitalSystem.js ผืนดิน ถนน 8 ช่องทาง ทะเบียนชุดอาคาร MW.kit ปุ่ม F6 และรวมงานทุกแชตขึ้นเว็บ แตะ worldSystem districtSystem citySystem engine modern-world",
+ "doing": "เมืองหลวง งาน ก แกน: แกนชุดที่สองและปุ่ม F6 ชนิด k เสร็จ กำลังลองซ้ำ รอรวมงาน 378 379 381 382 383 384 แล้วขึ้นเว็บครั้งเดียว",
  "state": "on",
  "files": [
   "CLAUDE.md",
@@ -29,7 +29,7 @@
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798797185919,
+ "t": 1798797212471,
  "branch": "round380",
- "sha": "d275877e4716"
+ "sha": "1c388b21797b"
 }
