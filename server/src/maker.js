@@ -91,7 +91,7 @@ class Maker {
   op(c, m) {
     const u = c.auth && c.auth.uid; if (!u) return { w: 'auth' }; const me = !!this.o.owner && u === this.o.owner; if (m.a === 'list') { if (!this.take('rd', u)) return { w: 'slow' }; c.mk = 1; return this.list(me, m.v); }
     if (!me) { this.cnt.deny++; return { w: 'no' }; } if (!this.take('wr', u)) return { w: 'slow' };
-    const r = m.a === 'put' ? this.put(m) : m.a === 'on' ? this.on(m) : m.a === 'del' ? this.del(m) : m.a === 'undo' ? this.undo() : { w: 'bad' }; if (r.w) this.cnt.no++; else r.h = this.H.length; return r;
+    const r = KT.sold(this, m) ? { w: 'sold' } : m.a === 'put' ? this.put(m) : m.a === 'on' ? this.on(m) : m.a === 'del' ? this.del(m) : m.a === 'undo' ? this.undo() : { w: 'bad' }; if (r.w) this.cnt.no++; else r.h = this.H.length; return r;
   }
   // ผู้ช่วยส่งของแทนเจ้าของ: ได้ฉบับร่างเท่านั้น  near = วางเทียบกับของที่สร้างไว้ชิ้นนั้น (ชื่อหรือรหัส) ห่างไป dx dy ก้าว  id = แก้ฉบับร่างที่ยังไม่เคยเผยแพร่  คืนผลทีละชิ้นตามลำดับ
   help(L) {

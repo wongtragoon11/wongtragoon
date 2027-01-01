@@ -60,7 +60,7 @@
 | 000480 | game-data.js | 88 | 434 | ND,NP Z.forEach() |
 | 000490 | game-core.js | 153 | 4K | รอบ 206: โลกปัจจุบันใช้ตัวหาเส้นทางบนกริดของเขต / awT,awHist setInterval() CHK.push() |
 | 000500 | security-guard.js | 141 | 4K | รอบ 143: ล็อกแล้วปลดเองเร็ว ไม่ต้องพูด (เดิมพูดทั้งตอนล็อกและตอนปลด ติดๆ ดับๆ น่ารำค… / saveLockSaid LKF window.__LKF143= window.__LOCKOFF= setI |
-| 000510 | ui-manager.js | 232 | 30K | MOBILE MENU UI / isMob MAIN mobSel,mobSig,mobGrp,mobFocus,mobCtxSig,mobCt |
+| 000510 | ui-manager.js | 232 | 31K | MOBILE MENU UI / isMob MAIN mobSel,mobSig,mobGrp,mobFocus,mobCtxSig,mobCt |
 | 000520 | game-core.js | 172 | 2K | รอบ 179 (24 พ.ย. 2569 ผู้บงการแจ้ง เปลี่ยนชื่อแล้วชื่อหาย): เลือกชื่อตัวละครตอนเข้าเ… / NAMEOK179 pickName179 CHK.push() (window.__R5FXH=window( |
 | 000530 | security-guard.js | 156 | 796 | PATCH 2 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) / GM_ALLOW S.acct= S.email= S.pname= GM_EMAILS |
 | 000540 | game-core.js | 189 | 22 | PEND,PASS |
@@ -259,30 +259,30 @@
 | 002470 | ui-manager.js | 1446 | 15K | รอบ 203 (5 ธ.ค. 2569 ผู้บงการสั่ง "จัดเมนูโทรศัพท์ให้เล่นง่ายๆ คุณไปทดสอบเล่นดู มันย… |
 | 002480 | audio-engine.js | 4282 | 12K | รอบ 204 (5 ธ.ค. 2569 ผู้บงการสั่ง "ไปค้นเสียงในเว็บฟรี แล้วก็เสียงพื้นใหม่ด้วย เสียง… |
 | 002490 | modern-world.js | 76 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
-| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/core/engine.js |
+| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/core/stateManager.js |
 | 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 71K | ดึงไฟล์ src/modern/systems/worldSystem.js |
-| 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 30K | ดึงไฟล์ src/modern/systems/citySystem.js |
+| 002540 | src/modern/systems/citySystem.js | ทั้งไฟล์ | 22K | ดึงไฟล์ src/modern/systems/citySystem.js |
 | 002550 | src/modern/systems/timeWeatherSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/timeWeatherSystem.js |
 | 002560 | src/modern/systems/characterSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/characterSystem.js |
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 138K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 136K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 51K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
 | 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/careerSystem.js |
-| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 90K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
+| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 54K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
 | 002710 | src/modern/systems/phoneSystem.js | ทั้งไฟล์ | 81K | ดึงไฟล์ src/modern/systems/phoneSystem.js |
 | 002720 | src/modern/systems/cafeSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/cafeSystem.js |
-| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 231K | ดึงไฟล์ src/modern/systems/carSystem.js |
+| 002730 | src/modern/systems/carSystem.js | ทั้งไฟล์ | 228K | ดึงไฟล์ src/modern/systems/carSystem.js |
 | 002735 | src/modern/systems/marketSystem.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/marketSystem.js |
 | 002736 | src/modern/systems/districtSystem.js | ทั้งไฟล์ | 117K | ดึงไฟล์ src/modern/systems/districtSystem.js |
 | 002737 | src/modern/systems/trainSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/trainSystem.js |
@@ -290,8 +290,7 @@
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
-| 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/signalSystem.js |
-| 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
+| 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
 | 002746 | src/modern/systems/weatherSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/weatherSystem.js |
@@ -339,17 +338,18 @@
 | 003190 | maker-build.js | 7 | 19K | รอบ 354 ร้านและอาคารสำเร็จรูป วางครั้งเดียวได้ครบทั้งหลัง / window.__MB354 |
 | 003200 | maker-parts.js | 5 | 21K | รอบ 355 ชุดประกอบ พื้น กำแพง ประตู น้ำ และของตั้ง ประกอบเองทีละชิ้น / window.__MC355 |
 | 003210 | maker-yield.js | 6 | 8K | รอบ 373 ที่นั่งสมาธิและจุดเก็บสมุนไพรที่สร้างเพิ่ม / window.__MY373 |
-| 003220 | maker-road.js | 6 | 18K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
+| 003220 | maker-road.js | 6 | 17K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
 | 003226 | maker-kit.js | 6 | 8K | รอบ 380 ชุดอาคารของเมืองหลวง วางและคัดลอกเองได้ด้วยปุ่ม F6 / window.__MKK380 |
-| 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 328 | ดึงไฟล์ src/modern/systems/capitalPlan.js |
-| 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 319 | ดึงไฟล์ src/modern/systems/queueSystem.js |
-| 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 318 | ดึงไฟล์ src/modern/systems/bankSystem.js |
-| 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 334 | ดึงไฟล์ src/modern/systems/officeSystem.js |
-| 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 325 | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
-| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 332 | ดึงไฟล์ src/modern/systems/estateSystem.js |
+| 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
+| 003235 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 42K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
+| 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/queueSystem.js |
+| 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
+| 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
+| 003270 | src/modern/systems/hospitalSystem.js | ทั้งไฟล์ | 10K | ดึงไฟล์ src/modern/systems/hospitalSystem.js |
+| 003275 | src/modern/systems/capPaySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/capPaySystem.js |
+| 003280 | src/modern/systems/estateSystem.js | ทั้งไฟล์ | 52K | ดึงไฟล์ src/modern/systems/estateSystem.js |
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 314 | ดึงไฟล์ src/modern/systems/bizSystem.js |
-| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
-| 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
+| 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 343 | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 

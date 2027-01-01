@@ -32,7 +32,7 @@
    ed:d=>[{t:'แบบ'+kn(d.e)+' กว้าง '+d.w+' ลึก '+d.h+' ก้าว ประตูหัน'+DW[d.r],f:()=>tell('เปลี่ยนแบบไม่ได้ ลบแล้ววางแบบใหม่ หรือย้ายเพื่อหมุนประตู')},{t:'จำแบบนี้ไว้วางที่อื่น',f:()=>{B.clip=d.e;tell('จำแบบ'+kn(d.e)+'แล้ว')}},{t:'ไปหน้าประตู',f:()=>{const c=CP(),z=zoneAt(S.x,S.y);if(!c||!z||!c.zones.has(z.id))return tell('ไปจากตรงนี้ไม่ได้ เข้าเมืองหลวงก่อน');const f=front(d);go(f[0],f[1]);mode='play';mn=null;tell('อยู่หน้าประตู'+d.n+'แล้ว')}}],
    mv:(d,ix)=>where(d.e,d,q=>save1(d,{r:q.r,z:zoneAt(S.x,S.y).id,x:q.x,y:q.y,w:q.w,h:q.h},ix,'ย้ายแล้ว '))}};
   Object.assign(B,{frame,frWH,front,spots,kits,nearK,PER});
-  return {PUT:{k:d=>{keep(d);put(d)}},KD,ORD:{k:2.2},off,stay:(a,b)=>['k','z','x','y','e','r','w','h'].every(k=>a[k]===b[k]),upd:d=>{keep(d);put(d)},WHY:{kmany:'ผืนนี้มีอาคารที่วางเองครบ '+PER+' หลังแล้ว'},
+  return {PUT:{k:d=>{keep(d);put(d)}},KD,ORD:{k:2.2},off,stay:(a,b)=>['k','z','x','y','e','r','w','h'].every(k=>a[k]===b[k]),upd:d=>{keep(d);put(d)},WHY:{kmany:'ผืนนี้มีอาคารที่วางเองครบ '+PER+' หลังแล้ว',sold:'มีผู้เล่นเป็นเจ้าของ ยกเลิกสัญญาก่อน ที่ F6 บ้านในเมืองหลวง'},
    ok:d=>typeof d.e==='string'&&/^[a-z][a-z0-9_]{1,15}$/.test(d.e)&&[0,1,2,3].includes(d.r)&&[d.w,d.h].every(v=>Number.isInteger(v)&&v>=1&&v<=200),cnt:()=>0,nameBad:()=>'',hand:()=>{},bad:d=>{const c=CP();return c?c.exBad(d.id):'ไม่มีแกนเมืองหลวง'}}});
  /* ---------- ตัวกันและตัวซ่อม: อาคารที่แกนจำไว้ต้องตรงกับรายการของเครื่องมือสร้างของ ---------- */
  const left=()=>{const c=CP();if(!c||!c.exIds)return 'ไม่มีแกนเมืองหลวง';for(const id of c.exIds())if(!M.on.has(id))return 'อาคาร '+id+' ค้างอยู่ในเมือง';return ''};B.left=left;

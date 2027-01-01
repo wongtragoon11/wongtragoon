@@ -146,6 +146,7 @@ function open() {
 const tick = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now();
 const heavyOf = L => { let n = ''; for (const m of L) { const g = m && m.g !== undefined ? ST.byTag.get(m.g) : null; if (g) n = g.path.split('/')[0]; } return n || 'reply'; };
 function onMsg(m, gen) {
+  if (m.x === 'mw') { if (ST.mwCb) safe(ST.mwCb, m); return; } // รอบ 381 ระบบของเมืองหลวง (server/src/city.js) เกมรับที่ src/modern/systems/queueSystem.js // รอบ 383 (B383-01): ต้องอยู่บรรทัดแรก ข้อความของเมืองหลวงมีช่องชื่อ h g i ได้ เดิมอยู่ท้าย ช่อง h ถูกอ่านเป็นคำทักของสายแล้วหายเงียบ
   if (m.i !== undefined) { const r = ST.pend.get(m.i); if (!r) return; ST.pend.delete(m.i); ST.sent.delete(m.i); clearTimeout(r.t); if (m.e !== undefined) { const e = new Error((m.e === 'permission_denied' ? 'PERMISSION_DENIED: Permission denied' : m.e) + (m.m ? ' ' + m.m : '')); e.code = m.e === 'permission_denied' ? 'PERMISSION_DENIED' : m.e; r.rej(e); } else r.res(m.r); return; }
   if (m.g !== undefined) { const g = ST.byTag.get(m.g); if (g) { delta(g, Array.isArray(m.m) ? m.m : [[m.p || '', m.v === undefined ? null : m.v]]); if (m.n === 1) g.fresh = true; /* ภาพเต็มหลังเริ่มฟัง: สำเนาตรงกับเซิร์ฟเวอร์แล้ว */ } return; }
   if (m.h !== undefined) {
@@ -214,6 +215,9 @@ export function thaiFix(cb, v) { ST.fixCb = typeof cb === 'function' ? cb : null
 // รอบ 318: เพื่อนและส่องกล้อง เกมส่งได้แค่สิ่งที่อยากทำ เซิร์ฟเวอร์ตัดสินและตอบผล {ok:1,...} หรือ {w:เหตุ} เรื่องที่เกิดเองส่งมาทางตัวรับ cb
 export function thaiFr(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: m && m.o === 'cam' ? 'cam' : 'fr' }), ms || 8000); }
 export function thaiMk(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'mk' }), ms || 8000); }
+// รอบ 381: ระบบของเมืองหลวง m = {s:ชื่อระบบ, a:เรื่อง, ...}
+export function thaiMw(m, ms) { if (!ST.up) return Promise.reject(new Error('offline: client is offline')); return rpc(Object.assign({}, m, { o: 'mw' }), ms || 8000); }
+export function thaiMwOn(cb) { ST.mwCb = typeof cb === 'function' ? cb : null; }
 export function thaiMkOn(cb) { ST.mkCb = typeof cb === 'function' ? cb : null; }
 export function thaiFrOn(cb) { ST.frCb = typeof cb === 'function' ? cb : null; }
 // รอบ 323: คลังเพลงและคลิปในรถ (server/src/clips.js) เกมส่งได้แค่ ขอดู ขอค้น บอกรหัสคลิป เซิร์ฟเวอร์ตอบ {ok:1,...} หรือ {w:เหตุ} เรื่องที่เซิร์ฟเวอร์ต้องไปถามข้างนอกตอบช้าได้ถึง 25 วินาที
@@ -226,7 +230,7 @@ export function thaiPing(ms) {
   const clk = () => globalThis.performance && typeof performance.now === 'function' ? performance.now() : Date.now(), t0 = clk();
   return rpc({ o: 'ping' }, ms || 3000).then(() => clk() - t0);
 }
-export function thaiState() { return { hv: ST.hv || null, sd: ST.sd === undefined ? -1 : ST.sd, rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0, fr: ST.frCb ? 1 : 0 }; }
+export function thaiState() { return { hv: ST.hv || null, sd: ST.sd === undefined ? -1 : ST.sd, rmSkip: ST.rmN, same: ST.sameN, resync: ST.resyncN, up: ST.up, started: ST.started, closed: ST.closed, base: ST.base, groups: ST.groups.size, pending: ST.pend.size, reconnects: ST.reconnects, rx: ST.rx, tx: ST.tx, off: ST.off, lastErr: ST.lastErr, downMs: ST.up || !ST.downAt ? 0 : Date.now() - ST.downAt, upAt: ST.upAt, fix: ST.fixCb ? 1 : 0, fr: ST.frCb ? 1 : 0, mw: ST.mwCb ? 1 : 0 }; }
 
 // ---------- ตัวฟัง ----------
 const qEnc = L => { if (!L || !L.length) return null; const q = {}; for (const c of L) { if (c.t === 'orderByChild') { q.ob = 'c'; q.ck = c.k; } else if (c.t === 'orderByKey') q.ob = 'k'; else if (c.t === 'orderByValue') q.ob = 'v'; else if (c.t === 'startAt') q.sa = c.v; else if (c.t === 'endAt') q.ea = c.v; else if (c.t === 'equalTo') q.eq = c.v; else if (c.t === 'limitToFirst') q.lf = c.n; else if (c.t === 'limitToLast') q.ll = c.n; } return q; };
