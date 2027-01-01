@@ -12,6 +12,7 @@
   "server/src/server.js",
   "server/src/watch.js",
   "server/test/t_back395.js",
+  "src/game/entry-watch.js",
   "src/game/festival-system.js",
   "src/game/game-core.js",
   "src/game/update-why.txt",
@@ -22,7 +23,7 @@
   "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798842883161,
+ "t": 1798844081834,
  "branch": "round395",
- "sha": "9e2f647b5cb1"
+ "sha": "08db3e65be25"
 }
