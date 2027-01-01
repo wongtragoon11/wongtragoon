@@ -92,9 +92,10 @@
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
   "tools/tests-r209/r389/t_pool389.js",
-  "tools/tests-r209/r392/t_seat392.js"
+  "tools/tests-r209/r392/t_seat392.js",
+  "tools/tests-r209/r339/t_pfix339.js"
  ],
- "t": 1798835918329,
+ "t": 1798836465966,
  "branch": "round392",
- "sha": "4e71ee069472"
+ "sha": "3ad5a57579aa"
 }
