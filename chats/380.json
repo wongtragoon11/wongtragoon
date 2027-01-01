@@ -26,10 +26,12 @@
   "src/modern/systems/worldSystem.js",
   "tools/gate.js",
   "tools/tests-r209/r246/t_car246.js",
+  "tools/tests-r209/r354/t_build354.js",
+  "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r380/t_cap380.js",
   "tools/tests-r209/r380/t_kit380.js"
  ],
- "t": 1798797212471,
+ "t": 1798800956475,
  "branch": "round380",
- "sha": "1c388b21797b"
+ "sha": "eed06c05c68b"
 }
