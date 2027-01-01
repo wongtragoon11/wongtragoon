@@ -79,8 +79,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  MW.reg('jz',{C,MIN,PTN,city,zOf,of,txt,bName,cands,litAt,store,walkOk,clearOf,lowOf,build,selfT,run,step,sig,BGT,
   tick:now=>{try{run(now)}catch(e){bad('ลูป',e)}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ที่ทำงานของเมือง: '+w))}catch(e){is.push('โลกปัจจุบัน ที่ทำงานของเมือง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
- const Rl=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'jz'},o||{}));
- Rl('jz_all384','กฎเหล็กข้อ 60: เมืองที่ยืนอยู่มีที่ทำงานครบทุกอย่างเหมือนเมืองเดิม (หน้าอาคาร จุดตรวจ ต้นไม้ ใบไม้ จุดรับงาน 5 จุด)',()=>{const z=MW.inMw?zOf(MW.zid):null;if(!z||C.g||!fresh(z.id,z))return true;return lowOf(C.T.get(z.id)).length===0},()=>{C.T.delete(MW.zid);C.ck=0},{g:6000});
- Rl('jz_pts384','จุดรับงานที่หาให้อยู่ในโลก อยู่บนช่องที่เดินได้ ไม่มีของเมืองที่เลิกจำ',()=>W.every(w=>!w||w.jz!==1||(C.T.has(w.z)&&C.T.get(w.z).pts.includes(w)&&walkOk(w.x,w.y)))&&[...C.T.values()].every(R=>!zOf(R.id)||R.pts.every(w=>W.includes(w))),()=>{clearPts();[...C.T.keys()].forEach(k=>{if(!zOf(k))C.T.delete(k)});C.T.forEach(putPts);C.T.forEach((R,k)=>{if(!R.pts.every(w=>walkOk(w.x,w.y))){clearPts(k);C.T.delete(k)}});C.ck=0},{g:2000});
- Rl('jz_err384','ตัวหาที่ทำงานของเมืองไม่ผิดพลาด และไม่ทำหน้าเกมค้าง',()=>C.err===0,null);
+ const R=(id,w,ok,fix,o)=>MW.rule(id,w,ok,fix,Object.assign({sys:'jz'},o||{}));
+ R('jz_all384','กฎเหล็กข้อ 60: เมืองที่ยืนอยู่มีที่ทำงานครบทุกอย่างเหมือนเมืองเดิม (หน้าอาคาร จุดตรวจ ต้นไม้ ใบไม้ จุดรับงาน 5 จุด)',()=>{const z=MW.inMw?zOf(MW.zid):null;if(!z||C.g||!fresh(z.id,z))return true;return lowOf(C.T.get(z.id)).length===0},()=>{C.T.delete(MW.zid);C.ck=0},{g:6000});
+ R('jz_pts384','จุดรับงานที่หาให้อยู่ในโลก อยู่บนช่องที่เดินได้ ไม่มีของเมืองที่เลิกจำ',()=>W.every(w=>!w||w.jz!==1||(C.T.has(w.z)&&C.T.get(w.z).pts.includes(w)&&walkOk(w.x,w.y)))&&[...C.T.values()].every(R=>!zOf(R.id)||R.pts.every(w=>W.includes(w))),()=>{clearPts();[...C.T.keys()].forEach(k=>{if(!zOf(k))C.T.delete(k)});C.T.forEach(putPts);C.T.forEach((R,k)=>{if(!R.pts.every(w=>walkOk(w.x,w.y))){clearPts(k);C.T.delete(k)}});C.ck=0},{g:2000});
+ R('jz_err384','ตัวหาที่ทำงานของเมืองไม่ผิดพลาด และไม่ทำหน้าเกมค้าง',()=>C.err===0,null);
 })()}catch(e){console.error('R384 jz',e);try{bugLog('รอบ 384','ที่ทำงานของทุกเมืองตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('jz','ตั้งไฟล์',e)}catch(x){}}

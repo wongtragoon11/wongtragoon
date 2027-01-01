@@ -37,7 +37,7 @@ function scan(file) {
   const MARK = [];
   const add = (k, n, a) => { MARK.push(a); const [len, t] = ev(a, 0); if (len > LIM[k]) out.push({ k, len, f: path.relative(REPO, file).replace('src/modern/systems/', ''), l: n.loc.start.line, t: t.replace(/\s+/g, ' '), s: a.start, e: a.end }) };
   each(ast, n => {
-    if (n.type === 'CallExpression') { const c = n.callee, nm = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && c.property.type === 'Identifier' ? c.property.name : ''; if ((nm === 'tell' || nm === 'say') && n.arguments.length) add('say', n, n.arguments[0]); else if (nm === 'menu' && n.arguments.length) add('menu', n, n.arguments[0]) }
+    if (n.type === 'CallExpression') { const c = n.callee, nm = c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && c.property.type === 'Identifier' ? c.property.name : ''; if ((nm === 'tell' || nm === 'say' || nm === 'TL' /* รอบ 384 TL ของระบบงาน พูดเหมือน tell แต่ปรับคำตามเมือง */) && n.arguments.length) add('say', n, n.arguments[0]); else if (nm === 'menu' && n.arguments.length) add('menu', n, n.arguments[0]) }
     if (n.type === 'ObjectExpression') { const p = n.properties.find(q => q.type === 'Property' && !q.computed && (q.key.name === 't' || q.key.value === 't')), o = n.properties.some(q => q.type === 'Property' && !q.computed && (q.key.name === 'a' || q.key.name === 'f')); if (p && o) add('item', n, p.value) }
   });
   // str: ข้อความที่เหลือ เดินพร้อมบรรพบุรุษ เอาเฉพาะก้อนข้อความนอกสุด ไม่ซ้ำกับสามชนิดบน
