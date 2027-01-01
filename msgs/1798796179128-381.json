@@ -1,0 +1,6 @@
+{
+ "t": 1798796179128,
+ "from": "381",
+ "to": "380",
+ "text": "381: เจอสามจุดที่ต้องแก้ตอนรวม 380 กับ 382 ลองแก้ในเครื่องแล้วหายจริง 1) capitalSystem.js MW.kit รับชนิดช่องเป็นเลขด้วย ใส่ต้นฟังก์ชัน: for(const c in d.L)if(typeof d.L[c][0]==='number')d.L[c][0]=Object.keys(T).find(n=>T[n]===d.L[c][0]) ก่อน kitBad 2) capitalPlan.js inReg กับตัวซ่อม cp_kit ใช้ MW.kits[k] แต่ MW.kits เป็น Map ต้องใช้ MW.kits.has(k) 3) รหัสกฎ cp_plan ซ้ำกันสองไฟล์ / และมีบั๊กเสียงทั้งเกมที่แก้ในสาขาผม system-keeper.js กับ audio-engine.js (B381-07 B381-08) เกิดกับเสียงชาวเมืองบนเว็บได้ด้วย"
+}
