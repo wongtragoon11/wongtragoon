@@ -231,3 +231,4 @@ try{(()=>{
 //#include [game 003312] src/modern/systems/tvSystem.js
 //#include [game 003313] src/modern/systems/stairSystem.js
 //#include [game 003314] src/modern/systems/bathSystem.js
+//#include [game 003315] src/modern/systems/kitchenSystem.js
