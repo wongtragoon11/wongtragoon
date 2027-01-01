@@ -25,7 +25,7 @@ const kitOf=t=>{const g=G[t],M=Array.from({length:g.h},()=>Array(g.w).fill('y'))
  R.forEach(r=>{const c=r[0];if(/[1-9]/.test(c))fit(r,'B',2,'เตียง'+rN(c),'mweb');else if(c==='w')fit(r,'W',1,'ห้องน้ำ','mwew');else if(c==='k'||c==='t')fit(r,'K',3,rN(c),'mwek');else if(c==='l'||c==='u'||c==='v')fit(r,'S',3,c==='v'?'เก้าอี้ห้องหนัง':'โซฟาและโทรทัศน์','mwes',c==='v'?{v:1}:{});else if(c==='x')fit(r,'X',3,'เครื่องออกกำลังกาย','mwex')});
  {const r=R.find(q=>q[0]==='o')||R.find(q=>q[0]==='1');const X=c=>M[c[1]][c[0]]===r[0]&&!F.some(f=>f[0]===c[0]&&f[1]===c[1])&&!nd(...c)&&!st(...c);for(let y=r[4],k=0;y>=r[2]&&!k;y--)for(let x=r[3];x>=r[1]&&!k;x--)if(X([x,y])){k=1;F.push([x,y]);P.push([x,y,'ตู้เก็บของ','mwec',{in:1}])}}
  g.s.forEach(q=>P.push([q[1],q[2],(q[3]>fl(q[2])?'บันไดขึ้นชั้น ':'บันไดลงชั้น ')+q[3],'mweu',{in:1,st:q[0],to:q[3]}]));
- if(g.q){const [a,b]=g.q;put('F',a[0]-1,a[1]-1,a[2]+1,a[3]+1);put('q',...a);put('p',...b);const gx=a[0]+1;M[a[3]+1][gx]='q';P.push([b[0]-1,b[3],'สระว่ายน้ำ','mwep',{in:1,o:1}])}
+ if(g.q){const [a,b]=g.q;put('F',a[0]-1,a[1]-1,a[2]+1,a[3]+1);put('q',...a);put('p',...b);const gx=a[0]+1;M[a[3]+1][gx]='q';P.push([b[0]-1,b[3],'บันไดสระว่ายน้ำ','mwep',{in:1,o:1}])}
  return {M:M.map(r=>r.join('')),P}};
 const WKC=c=>/[a-z0-9+D]/.test(c)&&c!=='f'&&c!=='p';
 const reach=(M,g,i)=>{const s=new Set(),Q=[[g.e[0],g.h-1]],k=(x,y)=>y*1000+x;s.add(k(...Q[0]));while(Q.length){const [x,y]=Q.pop(),N=[[x+1,y],[x-1,y],[x,y+1],[x,y-1]];g.s.forEach(a=>{if(a[1]===x&&a[2]===y)g.s.forEach(b=>{if(b!==a&&b[0]===a[0])N.push([b[1],b[2]])})});for(const [a,b] of N)if((M[b]||[])[a]!==undefined&&WKC(M[b][a])&&!s.has(k(a,b))){s.add(k(a,b));Q.push([a,b])}}return s};

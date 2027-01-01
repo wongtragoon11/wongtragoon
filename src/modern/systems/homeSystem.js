@@ -18,12 +18,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const CN='คอนโดรื่นรมย์ เรสซิเดนซ์',DOORL=[489,89],DOORT=[489,88],/* รอบ 212: อยู่ในคอนโด ร่างยืนบนช่องประตูล็อบบี้ (ในตัวอาคาร) คนข้างนอกจึงไม่เห็นไม่ได้ยิน ออกแล้วกลับมายืนหน้าประตู */STEPMS=470,DAYMS=86400000,TZ=25200000,FRMAX=30,PASS=100,NOOD=180000;
  const RT={1:'ห้องสตูดิโอ 24 ตารางเมตร',2:'ห้องหนึ่งห้องนอน 35 ตารางเมตร'};
  const PLAN=[{id:'w1',t:1,d:7,p:1500,n:'ห้องสตูดิโอ 24 ตารางเมตร สัญญารายสัปดาห์ 7 วัน'},{id:'m1',t:1,d:30,p:4500,n:'ห้องสตูดิโอ 24 ตารางเมตร สัญญารายเดือน 30 วัน'},{id:'m2',t:2,d:30,p:7500,n:'ห้องหนึ่งห้องนอน 35 ตารางเมตร สัญญารายเดือน 30 วัน'}];
- const SWIM=[{id:'s4',n:'ว่ายน้ำ 4 รอบสระ',lap:4,g:2,c:{hun:-10,thi:-25,ene:-30}},{id:'s10',n:'ว่ายน้ำ 10 รอบสระ',lap:10,g:4,c:{hun:-25,thi:-60,ene:-70}}],LAPMS=22000;
  /* รอบ 217: ชื่อของในอาคาร ชื่อโซน และชื่อเขตย่อย (ตำแหน่งอยู่ในตาราง CZ ของระบบแผนที่) */
  const ON={door:'ประตูกระจกล็อบบี้',desk:'เคาน์เตอร์นิติบุคคล',mail:'ตู้จดหมาย',lift:'ลิฟต์',panel:'แผงปุ่มในลิฟต์',rdoor:'ประตูห้อง ทางออกไปทางเดิน',bath:'ห้องน้ำ',kitch:'มุมครัว',sofa:'โซฟาและโทรทัศน์',bed:'เตียง',balc:'ระเบียง',pool:'บันไดลงสระว่ายน้ำ',pshw:'ฝักบัวข้างสระ',gym:'เครื่องออกกำลังกายในห้องฟิตเนส'};
  const ZN9={lobby:'ล็อบบี้ชั้น 1',fac:'ชั้น 8 สระว่ายน้ำกลางแจ้งและห้องฟิตเนส'},SPK={lobby:'lobby',cab:'cab',hall:'hall',r1:'room',r2:'room',fac:'fac'};
  const AN={bath:'ในห้องน้ำ',balc:'ที่ระเบียง',bedr:'ในห้องนอน',land:'ตรงโถงหน้าลิฟต์',gym:'ในห้องฟิตเนส',deck:'ที่ลานริมสระกลางแจ้ง'};
- const H={in:0,sp:'',z:'',ak:'',nw:0,at:0,fl:1,x:0,y:0,busy:'',tok:0,tm:0,bt:0,lx:'',tv:0,lift:1,n:0,err:0,ent:0,ext:0,rent:0,swim:0,shw:0,fx:0,lastShw:0,lastFace:0,seq:0,area:0,kick:0};
+ const H={in:0,sp:'',z:'',ak:'',nw:0,at:0,fl:1,x:0,y:0,busy:'',tok:0,tm:0,bt:0,lx:'',tv:0,lift:1,n:0,err:0,ent:0,ext:0,rent:0,shw:0,fx:0,lastShw:0,lastFace:0,seq:0,area:0,kick:0};
  const bad=(w,e)=>{H.err++;MW.er('home',w,e)};
  const WD=()=>MW.sys.world;
  const mvTo=p=>{try{const W0=WD();posAllow();S.x=W0.X0+p[0];S.y=W0.Y0+p[1];posNote();try{walk=false;if(goal&&goal.mwP)goal.mwP=null}catch(e){}H.x=S.x;H.y=S.y}catch(e){bad('ย้ายตำแหน่งในคอนโด',e)}};
@@ -98,7 +97,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const indoor=()=>HI()&&!isOut();
  const amb=()=>{if(!HI())return null;const k=areaK();if(k==='balc')return null;if(k==='deck')return ['r_mwpool_1',.45];if(isRoom())return ['r_mwac_1',.22];if(HZ()==='fac')return ['r_mwvent_1',.3];return ['r_mwvent_1',HZ()==='lobby'?.32:.22]};
  const whereTxt=()=>{sync();const c=cur(),k=areaK();return 'อยู่'+spName()+(AN[k]?' '+AN[k]:'')+(c?' ตรง'+nmOf(c):'')+(H.busy?' กำลัง'+H.busy:'')};
- const hint=k=>({desk:'เช่าห้อง ต่อสัญญา และซื้อสิทธิ์ใช้สระได้ที่นี่',mail:'เปิดตู้จดหมายได้',lift:'กดเรียกลิฟต์ได้',panel:'เลือกชั้นได้',rdoor:'ออกจากห้องได้ที่นี่',bath:'อาบน้ำ ล้างหน้า และเข้าห้องน้ำได้',kitch:'มีตู้เย็น กาต้มน้ำ และไมโครเวฟ',sofa:'นั่งพักและเปิดโทรทัศน์ได้',bed:'นอนหลับได้',balc:'ได้ยินเสียงเมืองข้างนอก',pool:'ลงว่ายน้ำได้',pshw:'อาบน้ำล้างตัวหลังว่ายน้ำได้',gym:'ออกกำลังกายได้',door:'ออกจากคอนโดได้'})[k]||(/^u\d+$/.test(String(k))?'ห้องของคุณกดรหัสกลอนประตูเข้าได้':'');
+ const hint=k=>({desk:'เช่าห้อง ต่อสัญญา และซื้อสิทธิ์ใช้สระได้ที่นี่',mail:'เปิดตู้จดหมายได้',lift:'กดเรียกลิฟต์ได้',panel:'เลือกชั้นได้',rdoor:'ออกจากห้องได้ที่นี่',bath:'อาบน้ำ ล้างหน้า และเข้าห้องน้ำได้',kitch:'มีตู้เย็น กาต้มน้ำ และไมโครเวฟ',sofa:'นั่งพักและเปิดโทรทัศน์ได้',bed:'นอนหลับได้',balc:'ได้ยินเสียงเมืองข้างนอก',pool:'ลงสระได้',pshw:'อาบน้ำล้างตัวหลังว่ายน้ำได้',gym:'ออกกำลังกายได้',door:'ออกจากคอนโดได้'})[k]||(/^u\d+$/.test(String(k))?'ห้องของคุณกดรหัสกลอนประตูเข้าได้':'');
  /* ---------- เข้าและออกจากอาคาร ---------- */
  const nearDoor=()=>{try{const W0=MW.sys.world;return !!W0&&MW.inMw&&Math.abs(S.x-(W0.X0+DOORL[0]))<=2&&Math.abs(S.y-(W0.Y0+DOORL[1]))<=2}catch(e){return false}};
  const busyOut=()=>{const J=MW.sys.job,L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่ ทำให้ครบชุดก่อน';if(J&&J.J&&J.J.k&&J.J.k!=='del')return 'คุณกำลังทำงานอยู่ เลิกงานก่อนค่อยเข้าคอนโด กด G ดูงาน';try{const CR=MW.sys.career;if(CR&&CR.on&&CR.on())return 'คุณกำลังทำงานอยู่ เลิกงานก่อนค่อยเข้าคอนโด กด G ดูงาน'}catch(e){}/* รอบ 218: อาชีพของระบบอาชีพ */return ''};
@@ -121,7 +120,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(k==='deck')MW.tell('ออกมาริมสระแล้ว'+(poolOpen()?'':' สระปิด'));if(k==='land')MW.tell('เข้ามาที่โถงหน้าลิฟต์');if(k==='gym')MW.tell('เข้าห้องฟิตเนส')}catch(e){bad('ข้ามเขตย่อย',e)}};
  /* ทุกรอบของลูปเกม: ร่างต้องอยู่บนช่องเดินได้ของโซนในคอนโด ไม่อย่างนั้นถือว่าออกจากอาคารแล้ว (ถูกย้ายตำแหน่งจากเหตุอื่น) */
  const watch=()=>{if(!H.in){if(MW.inMw&&inBd()){H.kick++;goalOff();mvTo(DOORL);MW.tell('กลับมายืนหน้าประตูล็อบบี้แล้ว')}return}if(!MW.inMw){reset();return}const z=sync(),W0=WD();
-  if(!z||!W0.WK[W0.tileAt(S.x,S.y)]){const ins=inBd();reset();goalOff();H.ext++;H.kick++;if(ins)mvTo(DOORL);MW.tell('คุณออกจาก'+CN+'แล้ว');return}
+  if(!z||!W0.WK[W0.tileAt(S.x,S.y)]&&!MW.inWater()){/* รอบ 389 (B389-01): อยู่ในสระชั้น 8 ยังอยู่ในคอนโด */const ins=inBd();reset();goalOff();H.ext++;H.kick++;if(ins)mvTo(DOORL);MW.tell('คุณออกจาก'+CN+'แล้ว');return}
   H.x=S.x;H.y=S.y;const k=areaK();if(k!==H.ak){const a=H.ak;H.ak=k;area(a,k)}
   if(H.tv&&!isRoom())H.tv=0;};
  /* ---------- ลุกจากเตียงหรือโซฟา ---------- */
@@ -212,13 +211,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     if(x.a==='out')return menu('แจ้งย้ายออก',[{t:'ยืนยัน ย้ายออก ไม่คืนเงิน',a:'y'},{t:'ยกเลิก',a:'x'}],{mw:'condo',ent:y=>{if(!y)return;mode='play';mn=null;if(y.a==='y')moveOut();else MW.tell('ยกเลิก')}});
     mode='play';mn=null;if(x.a==='pass')buyPass();else MW.tell('ปิดเมนู')}});MW.vo('hdsk')}catch(e){bad('เมนูนิติบุคคล',e)}}
  /* ---------- สระว่ายน้ำและห้องฟิตเนส ---------- */
- const canEx=()=>{const L9=LF();const w=L9&&L9.canDo?L9.canDo():'';if(w){MW.tell(w);return false}if(L9&&L9.L&&L9.L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}return true};
- const swim=x=>{if(!H.ho&&!poolOpen()){MW.tell('สระปิดแล้ว เปิด 6 ถึง 21 นาฬิกา');return}if(!H.ho&&!passOk()){MW.tell('ต้องซื้อสิทธิ์ใช้สระก่อน');return}if(!canEx())return;
-  const q=[[1500,()=>one('r_mwswim_1')],[1200,()=>MW.tell('เริ่ม'+x.n)]];
-  for(let l=1;l<=x.lap;l++){for(let k=0;k<11;k++)q.push([2000,()=>fx('mwswim',0,.45)]);if(l<x.lap)q.push([300,()=>MW.tell('รอบที่ '+l)])}
-  q.push([1400,()=>one('r_mwswim_2')],[1000,()=>fx('mwgetup')]);
-  run(x.n,q,()=>{const L9=LF();let gn=0;try{const ST=ST0();if(ST)ST.set('exn',Math.min(1e6,g('exn')+1));gn=L9.gain(x.g);L9.add(x.c)}catch(e){bad('จบว่ายน้ำ',e)}H.swim++;
-   MW.tell('ว่ายครบ '+x.lap+' รอบแล้ว '+(L9?L9.gainTxt(gn):''))})};
+ const swim=()=>MW.sys.pool.ladder();/* รอบ 389: ลงสระจริง เดินและว่ายเองในน้ำ (poolSystem.js) เดิมเป็นเมนูว่าย 4 หรือ 10 รอบแล้วยืนรอฟังเสียง */
  const rinse=()=>run('อาบน้ำล้างตัว',[[10000,()=>loopOn('mwshwr')],[800,()=>loopOff()],[600,()=>fx('mwcloth')]],/* รอบ 217 บั๊ก B217-02 แบบเดียวกับไมโครเวฟ: เดิมเสียงฝักบัวดัง 0.3 วินาที ตอนนี้ดังตลอด 10 วินาที */()=>MW.tell('อาบน้ำล้างตัวแล้ว'));
  const gymEx=id=>{if(!passOk()){MW.tell('ต้องซื้อสิทธิ์ใช้ฟิตเนสก่อน');return}const L9=LF();if(L9)L9.exStart(id)};
  /* ---------- เมนูในอาคาร ---------- */
@@ -229,7 +222,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   sofa:()=>[{t:sitting()?'ลุกจากโซฟา':'นั่งพักบนโซฟา',a:'sofa'},{t:H.tv?'ปิดโทรทัศน์':'เปิดโทรทัศน์ดูข่าว',a:'tv'}],
   pcat:()=>[{t:'ลูบแมว',a:'pcpet'},{t:'ให้อาหารแมว',a:'pcfeed'},{t:'เรียกแมว',a:'pccall'}],pdog:()=>[{t:'ลูบสุนัข',a:'pdpet'},{t:'ให้อาหารสุนัข',a:'pdfeed'},{t:'เรียกสุนัข',a:'pdcall'}],
   bed:()=>[{t:sitting()?'ลุกจากเตียง':'นอนหลับบนเตียง',a:'bed'}],balc:()=>[{t:'ยืนรับลมฟังเสียงเมือง',a:'view'}],
-  pool:()=>SWIM.map(x=>({t:x.n+' ประมาณ '+Math.round(x.lap*LAPMS/60000*10)/10+' นาที',a:'swim',x})),pshw:()=>[{t:'อาบน้ำล้างตัวที่ฝักบัว',a:'rinse'}],
+  pool:()=>[{t:'ลงบันไดสระ',a:'swim'}],pshw:()=>[{t:'อาบน้ำล้างตัวที่ฝักบัว',a:'rinse'}],
   gym:()=>{const L9=LF();return (L9&&L9.EX?L9.EX:[]).map(x=>({t:x.n+' ประมาณ '+x.sec+' วินาที',a:'ex',id:x.id}))}};
  const acts=w=>{try{const f=isU(w)?ACT.unit:ACT[w.ck];return f?f(w):[]}catch(e){bad('เมนูของสิ่งของ',e);return []}};
  const DOA={exit,desk:deskMenu,mail,call,liftm:()=>liftMenu(),inroom:inRoom,outroom:outRoom,shower,face,toilet,fridge,kettle,micro:microMenu,sofa,tv,bed,view,rinse,pcpet:()=>petDo('pcat','pet'),pcfeed:()=>petDo('pcat','feed'),pccall:()=>petDo('pcat','call'),pdpet:()=>petDo('pdog','pet'),pdfeed:()=>petDo('pdog','feed'),pdcall:()=>petDo('pdog','call')};
@@ -238,7 +231,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const nearIt=()=>{const U=nearOb(),it=[];U.forEach(w=>acts(w).forEach(x=>it.push(U.length>1?Object.assign({},x,{t:nmOf(w)+': '+x.t}):x)));return {U,it}};
  const doIt=x=>{if(!x)return;if(x.a==='i')return MW.tell(x.t,1);
    if(x.a==='desk'||x.a==='micro'||x.a==='fridge'||x.a==='liftm')return DOA[x.a]();mode='play';mn=null;
-   if(x.a==='swim')return swim(x.x);if(x.a==='ex')return gymEx(x.id);if(DOA[x.a])return DOA[x.a]();MW.tell('ปิดเมนู')};
+   if(x.a==='swim')return swim();if(x.a==='ex')return gymEx(x.id);if(DOA[x.a])return DOA[x.a]();MW.tell('ปิดเมนู')};
  const entTxt=()=>{try{if(!H.in)return '';if(H.busy)return 'หยุด'+H.busy;if(H.z==='cab')return 'เลือกชั้น';const n=nearIt();return n.it.length===1?String(n.it[0].t):n.it.length&&n.U[0]?nmOf(n.U[0]):''}catch(e){bad('ป้ายปุ่มโต้ตอบในคอนโด',e);return ''}};/* โทรศัพท์: บอกว่าปุ่มโต้ตอบจะทำอะไร */
  function bMenu(){try{if(!H.in)return outMenu();sync();if(H.busy)return stop(1);if(H.z==='cab')return liftMenu();const n=nearIt(),it=n.it;
    if(!it.length)return MW.tell('ตรงนี้ไม่มีอะไรให้กด',1);if(it.length===1)return doIt(it[0]);
@@ -274,7 +267,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'หน้าห้องกดรหัสกลอนประตูดิจิทัลเข้าห้อง ออกจากห้องแล้วประตูล็อกเอง',
   'ห้องน้ำ: อาบน้ำ 25 วินาที สดชื่นขึ้น 8 คะแนน (ทุกครึ่งชั่วโมง) ล้างหน้า สดชื่นขึ้น 2 คะแนน เข้าห้องน้ำ / มุมครัว: ตู้เย็นเก็บของกินได้ 30 ชิ้น กาต้มน้ำเติมบะหมี่ถ้วย ไมโครเวฟอุ่นข้าวกล่องแล้วกิน',
   'โซฟาและโทรทัศน์: นั่งพัก เปิดโทรทัศน์ฟังเวลาและข่าวเมือง / เตียง: นอนหลับ ความสดชื่นเพิ่มชั่วโมงละ 20 คะแนนตามเวลาจริง หลับเต็มอิ่มแล้วตื่นเอง / ระเบียง: ฟังเสียงเมือง',
-  'สระว่ายน้ำ ว่าย 4 รอบหรือ 10 รอบ สมรรถภาพเพิ่มเหมือนออกกำลังกาย หิวและกระหายขึ้น ห้องฟิตเนสมีท่าออกกำลังกายชุดเดียวกับลานในสวน',
+  'สระว่ายน้ำ ลงบันไดสระหรือเดินชนขอบแล้วกดซ้ำเพื่อกระโดดลง เดิน ว่าย และเล่นน้ำได้ สมรรถภาพเพิ่ม หิวและกระหายขึ้น ห้องฟิตเนสมีท่าออกกำลังกายชุดเดียวกับลานในสวน',
   'ค่าเช่าจ่ายเป็นเงินสดบาทของร่างในโลกปัจจุบัน ต่อสัญญาก่อนหมดได้ วันที่ต่อนับต่อจากวันหมดเดิม สัญญาหมดแล้วเข้าห้องไม่ได้ แต่ของในตู้เย็นยังอยู่ แจ้งย้ายออกได้เมื่อตู้เย็นว่าง',
   'ปุ่มแผนที่ M ในคอนโดเลือกได้เฉพาะของในชั้นที่ยืนอยู่ จะไปที่อื่นให้เดินไปที่ประตูกระจกล็อบบี้ชั้น 1 แล้วกด Enter เลือก ออกจากคอนโด'];
  let NO11=null;
@@ -305,14 +298,13 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ข้อความทั้งหมด ข้อทดสอบตัวเอง และการลงทะเบียน ---------- */
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม|บัตร/;
  const HK=['desk','mail','lift','panel','rdoor','bath','kitch','sofa','bed','balc','pool','pshw','gym','door'];
- const ALLT=()=>[HEAD11,TT11,CN,H17,TT17].concat(NB11,G11,NB17,Object.values(RT),PLAN.map(p=>p.n),SWIM.map(x=>x.n),Object.values(ON),Object.values(ZN9),Object.values(AN),
+ const ALLT=()=>[HEAD11,TT11,CN,H17,TT17].concat(NB11,G11,NB17,Object.values(RT),PLAN.map(p=>p.n),Object.values(ON),Object.values(ZN9),Object.values(AN),
   HK.filter(k=>k!=='gym').map(k=>ACT[k]().map(x=>x.t)).reduce((a,b)=>a.concat(b),[]),HK.map(hint),[hint('u1')]);
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(PLAN.every(p=>RT[p.t]&&p.d>0&&p.p>0&&Number.isInteger(p.p))&&new Set(PLAN.map(p=>p.id)).size===PLAN.length,'ตารางราคาเช่าผิด');
   T(['สมชาย','ดาวเหนือ','a','จักรพรรดิอสูร',''].every(n=>unOk(unitNo(1,n),1)&&unOk(unitNo(2,n),2)&&unitNo(1,n)===unitNo(1,n)),'เลขห้องคอนโดออกนอกช่วง');
   T(!unOk(805,1)&&!unOk(2917,1)&&!unOk(1217,1)&&unOk(1217,2)&&!unOk(1216,2)&&unOk(901,1),'ตัวตรวจเลขห้องผิด');
   T((()=>{try{const W0=WD();return W0.CZ.length===6&&W0.CZ.every(z=>!!SPK[z.id]&&z.ob.every(o=>/^u\d+$/.test(o[0])||(!!ON[o[0]]&&typeof ACT[o[0]]==='function'&&!!hint(o[0]))))&&W0.HD.length===24&&new Set(W0.HD.map(d=>d[0])).size===24&&W0.HD.every(d=>d[0]>=1&&d[0]<=24)&&W0.czCheck().length===0}catch(e){return false}})(),'ผังข้างในคอนโดผิด');
-  T(SWIM.every(x=>x.lap>0&&x.g>0&&x.g<=15&&Object.keys(x.c).every(k=>x.c[k]<0)),'ตารางว่ายน้ำผิด');
   T(G11.length===11&&NB11.length===5&&NB17.length===7,'คู่มือหรือข่าวของคอนโดไม่ครบ');
   ALLT().forEach(t=>{if(typeof t!=='string'||!t.trim()||BAD.test(t))F.push('ข้อความเสีย '+String(t).slice(0,30))});
   return F};
@@ -323,8 +315,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const surfOk=()=>{try{const A=AUS();return !!A&&typeof A.fsurfOk==='function'&&A.fsurfOk()&&['m5lobby','m5cab','m5hall','m5room_wood','m5room_tile','m5room_bath','m5room_balc','m5fac_land','m5fac_deck','m5fac_gym'].every(k=>!!A.FS[k])}catch(e){return false}};/* รอบ 226: พื้นในคอนโดแยก 10 พื้นที่ ชุดเสียงเท้าตามที่ผู้บงการเลือก ตรวจผ่านระบบเสียง */
  let tT=0;
  /* รอบ 383: ของใช้ในบ้านของเมืองหลวง (estateSystem.js) ใช้ลำดับเสียงและผลชุดเดียวกับในคอนโด H.ho = 1 กำลังใช้ของในบ้าน ไม่เกี่ยวกับสัญญาเช่าคอนโด */
- const house={go:(k,x)=>{H.ho=1;if(k==='swim')swim(x);else if(DOA[k])DOA[k]()},busy:()=>H.ho&&!H.in?H.busy:'',stop:s=>{if(H.ho&&!H.in){stop(s?1:0);H.ho=0;H.tv=0}},tv:()=>!!H.tv,SWIM};
- MW.reg('home',{house,PETS,PT,petHas,petDo,petAmb,H,CN,RT,PLAN,SWIM,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
+ const house={go:(k,x)=>{H.ho=1;if(DOA[k])DOA[k]()},busy:()=>H.ho&&!H.in?H.busy:'',stop:s=>{if(H.ho&&!H.in){stop(s?1:0);H.ho=0;H.tv=0}},tv:()=>!!H.tv};
+ MW.reg('home',{house,PETS,PT,petHas,petDo,petAmb,H,CN,RT,PLAN,ON,ZN9,AN,OB,MINE,MOVE,KOUT,HEAD11,NB11,TT11,G11,H17,NB17,active,left,passOk,poolOpen,unitNo,unOk,leaseTxt,dayTxt,cur,nearOb,zOb,zNow,areaK,radarIn,watch,spotK,spName,inB,quiet,indoor,isOut,amb,whereTxt,goIn:enter,exit,reset,tp,call,ride,liftMenu,
   inRoom,outRoom,shower,face,toilet,frPut,frTake,frTot,frList,fridge,kettle,micro,microMenu,sofa,bed,tv,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},

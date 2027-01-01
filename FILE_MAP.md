@@ -184,6 +184,7 @@
 - systems/peopleAskSystem.js: พิมพ์แชทแผนที่ถามชาวเมืองหรือพนักงานร้าน แล้วเขาตอบเป็นเสียงตามเรื่องจริง (รอบ 379 เรียกผ่าน HOOK.askCz จาก audio-engine.js)
 - systems/citizenSystem.js: ชาวเมือง ผู้คนในโลกปัจจุบันพูดด้วยเสียง 26 คน 254 ประโยค (รอบ 319) ตารางประโยค คิวพูด เรื่องที่ระบบอื่นเรียก (MW.vo) เสียงตามเวลาเซิร์ฟเวอร์ ประกาศสถานี คนที่เดินไปคุยได้ และตัวรับรหัส cv จากคนรอบตัว
 - systems/homeSystem.js: คอนโด ห้องของผู้เล่น สระว่ายน้ำ ฟิตเนส
+- systems/poolSystem.js (ส่วน [game 003310] รอบ 389 กฎเหล็กข้อ 63): น้ำที่ลงไปได้จริง MW.sys.pool สระคอนโด สระในบ้าน สระเมืองหลวง คลอง บึง สระน้ำวัด (ตาราง PK) กระโดดลง บันไดสระ เดินและว่ายในน้ำตามความลึก ดำน้ำ ตีน้ำเล่น ลอยตัว ค่าเข้าสระเมืองหลวง เสียงใหม่ 13 ไฟล์สร้างที่ tools/tests-r209/build389
 - systems/bikeSystem.js: รถมอเตอร์ไซค์
 - systems/phoneSystem.js: โทรศัพท์มือถือ (รอบ 246 แอปงานขับรถรับงานได้ทุกย่านที่รถขับได้ dvZ dvLen DV.z) (รอบ 245 เพิ่มแอปงานขับรถ งานตามชนิดรถเช่า: รถเก๋งและรถหรูรับส่งผู้โดยสาร รถตู้ผู้โดยสารเป็นกลุ่ม รถบรรทุกขนของ รถสปอร์ตส่งพัสดุ ส่วนที่ขึ้นต้นด้วย dv) รอบ 249: งานของรถเช่าใหม่ (DVK bus grp pkp cargo suv pax ค่าโดยสาร DVF bus suv ตารางของรถกระบะ CARGOP กลุ่มผู้โดยสารรถบัส 8 ถึง 29 คน)
 - systems/cafeSystem.js: ร้านกาแฟ
@@ -266,7 +267,7 @@
 - voice/: ชุดเสียงพูดที่เกมทยอยโหลด (รอบ 376) index.json สารบัญ รหัสคน.ลายนิ้วมือ.bin เสียง mp3 ต่อกัน รหัสคน.ลายนิ้วมือ.json ตำแหน่งและข้อความของแต่ละประโยค สร้างด้วย tools/voice/collect376.py ห้ามแก้ด้วยมือ
 - .github/workflows/voice.yml: โรงงานเสียงพูดบนเครื่องของ GitHub เริ่มเมื่อส่งสาขา voicejob/ชื่องาน ผลอยู่ที่สาขา voiceout/376/bเลขกอง (รอบ 376)
 - tools/tests-r209/r378/t_cars378.js: ชุดทดสอบรอบ 378 กฎเหล็กข้อ 59 รถของชาวเมืองเหมือนรถผู้เล่น (จอดในลาน ประตู สตาร์ท เร่งออก ต่อแถวจ่ายเงิน) และงาน 35 36 37 แบบผู้เล่นจริง อยู่ในด่าน
-- tools/tests-r209/r378/t_road378.js: ชุดทดสอบงาน ฉ เมืองหลวง ถนน 8 ช่องทาง ไฟแดง เสียงทางข้าม รถหนาแน่น รถเมล์ขึ้นนั่งได้ บนผืนจริงทั้ง 15 ผืน (24 ข้อ ในด่าน)
+- tools/tests-r209/r378/t_road378.js: ชุดทดสอบงาน ฉ เมืองหลวง ถนน 8 ช่องทาง ไฟแดง เสียงทางข้าม รถหนาแน่น รถเมล์ขึ้นนั่งได้ บนผืนจริงทั้ง 15 ผืน (26 ข้อ ในด่าน)
 - tools/tests-r209/r376/peek376.js: เครื่องมือเปิดเกมจริงแล้วพิมพ์ค่าของนิพจน์ (รอบ 376 ไม่อยู่ในด่าน)
 - tools/tests-r209/r382/t_plan382.js: ชุดทดสอบผังเมืองหลวงและสิ่งที่ทำได้ในอาคาร รอบ 382 (52 ข้อ อยู่ในด่าน) ลงผังเต็มผืนแล้วเดินถึงทุกจุด กดใช้ทุกชนิดจุดด้วยปุ่มจริงและการแตะจริง
 - docs/rules/capital-plan-r382.md: ข้อตกลงของผังเมืองหลวงกับแกนและชุดอาคารของแชตอื่น (รอบ 382)
@@ -342,6 +343,8 @@
   - ผู้เฝ้าเครื่อง (รอบ 309): server/deploy/keeper.sh ตัวเฝ้าและกู้ รันเป็นบริการแยก server/deploy/ipo-keeper.service ipo-keeper-wake.path ipo-keeper-wake.service ไฟล์บริการ server/deploy/hangwhy.js บอกว่าค้างที่ฟังก์ชันไหน server/src/heal.js ตัวกู้ฐานข้อมูล server/src/store-ck.js เธรดแยกที่รอดิสก์แทนเกมตอนเซฟลงไฟล์จริง server/src/kept.js เซิร์ฟเวอร์เกมดูผู้เฝ้าเครื่องกลับ server/deploy/rescue.sh กู้จากข้างนอก (deploy-thai.yml mode=rescue)
   - server/test/t_keeper309.js กับ init309.js (46 ข้อ ในด่าน) server/test/t_heal309.js (19 ข้อ ในด่าน) server/test/drill309.js กับ tools/drill.js และ .github/workflows/drill.yml: ซ้อมทำพังกับระบบจริงบนเครื่องจำลอง รวมเครื่องดับทั้งเครื่อง
   - ทางเข้าของผู้ดูแลเครื่อง (รอบ 316): server/deploy/door-ssh.sh ทางเดียวที่งานของ GitHub เข้าเครื่อง (ใช้แทน ssh ทุกที่) server/deploy/door-key.js คิดกุญแจ server/deploy/door-do.sh งาน mode=door (host add lock undo check daily) server/deploy/door.sh ตัวที่รันบนเครื่อง และผู้เฝ้าเครื่องเรียกทุกชั่วโมง server/deploy/known_hosts ลายนิ้วมือของเครื่อง   server/deploy/patch.sh เครื่องลงอัปเดตความปลอดภัยเองทุกคืน   ชุดทดสอบ server/test/t_door316.js (37 ข้อ ในด่าน) ซ้อมกับระบบจริง server/test/drill316.sh (node tools/drill.js หรือ --door เฉพาะส่วนนี้)
+  - สำเนาระหว่างวัน (รอบ 386): server/src/copy.js ส่วนในเกม จำชื่อช่องที่ลงดิสก์ ดูแลโปรแกรมแยก server/src/copy-box.js ผู้จด ทุก 30 วินาที ลงโฟลเดอร์ copy ในโฟลเดอร์ข้อมูล server/src/copylog.js รูปแบบบันทึกและการเล่นซ้ำ ใช้โดย server/src/heal.js ตอนกู้ ปิดด้วย TH_COPY=0 ชุดทดสอบ server/test/t_copy386.js
+  - สำเนานอกเครื่อง (รอบ 386): server/deploy/copy-offsite.sh near books drill mark งาน .github/workflows/copy-thai.yml กับท้าย backup-thai.yml ตัวตัดสำเนา server/src/copy-out.js ตัวประกอบเครื่องใหม่ server/src/rebuild.js ชุดทดสอบ server/test/t_far386.js วิธีกู้จริงอยู่ใน server/README.md หัวข้อ สำเนาระหว่างวันและสำเนานอกเครื่อง
   - ไฟล์สำรอง (รอบ 316): server/deploy/backup-seal.sh ปิดผนึก เปิด และหยิบไฟล์สำรอง ทางเดียวที่ทุกงานใช้ (tools/backup.sh backup-offsite.sh migrate-live.sh rehearse-migrate.sh firebase-writes-open.yml) กุญแจคิดจากความลับสองตัวของคลังรวมกัน (door-key.js)   server/deploy/restore-drill.sh ซ้อมกู้จากไฟล์ที่เก็บจริงทุกวัน ท้ายงาน backup-thai.yml   ชุดทดสอบ server/test/t_mig267.js หมวด ฏ
   - ผู้ตัดสินใหม่ (รอบ 316): server/src/names.js ชื่อที่ติดไปกับแชท ตำแหน่ง ป้าย และการตี ต้องเป็นชื่อของบัญชีที่ส่ง ทะเบียนอยู่ที่ nmreg/ ปิดด้วย TH_NAMES=0 หรือ names ใน judge.json   server/src/bossjade.js รางวัลราชันของโลกใบเล็ก ปิดด้วย TH_BOSSJ=0 หรือ bossj ใน judge.json   server/src/stage.js ตัวขึ้นขั้นจากคิดคู่เป็นตัดสินจริงเองเมื่อหลักฐานครบ ผู้ตัดสินใหม่ทุกตัวใช้ตัวนี้   ชุดทดสอบ server/test/t_names316.js (46 ข้อ ในด่าน) และ tools/tests-r209/r316/t_name316.js (12 ข้อ เกมจริงสองเครื่อง ในด่าน)
   - แจกหยก (รอบ 310): server/src/jade-gift.js ตัวแจกครั้งเดียวต่อบัญชี หมดเวลาแล้วไม่ทำอะไร server/test/t_jadegift310.js (18 ข้อ ในด่าน) แชทโลกตอนนี้อ่านได้จากหัวข้อ #chat ของ bash server/deploy/read-report.sh (server/src/inbox.js)
@@ -536,11 +539,11 @@
 - docs/rules/core-full.md: กฎแกนกลางฉบับเต็มทุกข้อ (ย้ายจาก CLAUDE.md รอบ 366)
 - tools/rules.js: เครื่องจำกฎ บอกกฎและบั๊กเก่าของไฟล์ที่กำลังแก้ และล็อกให้กฎใหม่มีตัวล็อก
 - tools/ownercan.js กับ docs/rules/owner-can.tsv: ตัวล็อกและตารางของกฎเหล็กข้อ 54 ผู้บงการติดตั้งเองได้ทุกอย่าง (รอบ 372) --check ตรวจ --list ดูที่ยังค้าง ไฟล์ระบบใหม่ต้องเพิ่มแถว
+- docs/reports/round387-handoff-rides.md: งานรถรับส่งต้องมารับจริง ห้ามวาร์ป ส่งต่อให้แชตอื่นทำ (คำสั่ง 1 ม.ค. 2570 23:49)
 - docs/reports/round364-handoff.md: งานค้างหลังรอบ 364 เจ็ดเรื่อง ส่งต่อให้แชตอื่น
 - tools/towns/rimbueng.js: ข้อมูลเมืองใหม่ริมบึงกับทางหลวงริมบึง (chk.js ตรวจกติกา try.js ลองในเกมทดสอบ)
 - docs/reports/round360.md: รายงานรอบ 360 สมุดเงิน ของ และขั้นพลังไม่ขาดช่วงตอนเซิร์ฟเวอร์เริ่มบริการใหม่ ชุดทดสอบ tools/tests-r209/r360/t_gap360.js
 - docs/reports/round359.md: รายงานรอบ 359 เมนูวางร้านบอกที่ไกลจากร้านเดิมทั้งย่าน
-- docs/rules/sound-rule61-draft.md: ร่างกฎเหล็กข้อ 61 เสียงข้างหลังและกดปุ่มเสียงห้ามตัด รอรอบของงาน 42
 - tools/tests-r209/r380/t_cap380.js: ชุดทดสอบแกนเมืองหลวง 17 ข้อ
 - docs/rules/capital-r380.md: แผนเมืองหลวงใจกลางเมือง สิบย่าน ถนน 2,900 ก้าว ธนาคาร คิว บ้าน 7 ระดับ และการแบ่งแชต (รอบ 380 รอผู้บงการตอบ)
 - docs/rules/capital-people-r379.md: ข้อตกลงของคนในเมืองหลวง เสียงพนักงาน เรียกคิว และช่อง act role hr ของชุดอาคาร (งาน ช รอบ 379)
