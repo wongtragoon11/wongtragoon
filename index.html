@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="ชาวเมืองมีเสียงของตัวเอง ขับรถมาจอดหน้าร้าน เข้าไปซื้อของ และคุยด้วยได้">
-<meta name="ipo-build" content="1798788318351">
+<meta name="ipo-why" content="รถของชาวเมืองเหมือนรถจริง เปิดปิดประตู สตาร์ท แล้วเร่งออกไป">
+<meta name="ipo-build" content="1798791737037">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -24728,8 +24728,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     CENG [ไฟล์, ความดัง] วัดความดังแบบถ่วงตามหูคนให้ทุกไฟล์เท่ากัน ราว -25 dB ตอนอยู่ใกล้ เบากว่าจังหวะดังสุดของเสียงขับผ่าน (ราว -20 dB) ราว 5 dB ห้ามดังกว่า ENGM รถแต่ละคันระดับเครื่องต่างกันเล็กน้อย EMAX เสียงเครื่องพร้อมกันสูงสุด คันใกล้ได้ก่อน
     16 มาจากการเก็บตำแหน่งรถจริงตลอดชั่วโมงเร่งด่วนของเกม 4 จุดยืน 312 คัน: รถเก๋งในระยะ 40 ก้าวมีได้ถึง 15 คัน ช่อง 8 คันมีเสียงโผล่ตอนรถใกล้แล้ว 49 ครั้ง ช่อง 16 ไม่มีเลย ความดังรวมเพิ่มไม่ถึง 1 เดซิเบล เสียงหนึ่งคันกินเครื่องราวร้อยละ 0.15 ของหนึ่งแกน */
  const EO=new Map(),EMAX=16,eMax=()=>EMAX,RENG=70,REO=85,CENG=[['r_lnc0e_1',.44],['r_lnc1e_1',.38],['r_mwtidle_1',.36]],EGD=.26;
- /* รอบ 378 (กฎเหล็กข้อ 59): รถของชาวเมือง (q.cv) ใช้เสียงเครื่อง รอบเครื่อง และเกียร์ของรถผู้เล่นรุ่นนั้น ดับเครื่องแล้วเงียบ */
- const sedan=q=>!!q&&(q.cv?q.cv.on:q.snd==='car'&&!bigOn(q)),engFq=q=>q.cv?(fileOk(q.cv.f)?[q.cv.f,Math.min(.75,q.cv.g)]:null):engF(q.id),engRq=q=>q.cv?Math.max(.8,Math.min(2.6,+q.cv.r||1)):engR(q.id,q.v),idN=id=>Number(String(id).replace(/\D/g,'').slice(-6))||0;
+ /* รอบ 378 (กฎเหล็กข้อ 60): รถของชาวเมือง (q.cv) ใช้เสียงเครื่อง รอบเครื่อง และเกียร์ของรถผู้เล่นรุ่นนั้น ดับเครื่องแล้วเงียบ */
+ const sedan=q=>!!q&&(q.cv?q.cv.on:q.snd==='car'&&!bigOn(q)),engFq=q=>q.cv?(fileOk(q.cv.f)?[q.cv.f,Math.min(.6,q.cv.g)]:null):engF(q.id),engRq=q=>q.cv?Math.max(.8,Math.min(2.6,+q.cv.r||1)):engR(q.id,q.v),idN=id=>Number(String(id).replace(/\D/g,'').slice(-6))||0;
  const engF=id=>{const n=idN(id),L=CENG.filter(f=>fileOk(f[0]));return L.length?L[n%L.length]:null};
  const engR=(id,v)=>Math.max(.9,Math.min(1.8,Math.pow(1+Math.max(0,+v||0)/12,.55)*(1+((idN(id)*7)%11-5)/100)));/* เดินเบา 1 วิ่ง 40 กิโลเมตรต่อชั่วโมงราว 1.4 วิ่ง 60 ราว 1.6 */
  const engV=v=>.72+.28*Math.max(0,Math.min(1,(+v||0)/8));/* จอดเดินเบาเบากว่าตอนวิ่งเล็กน้อย (เท่าเสียงเดินเบาเดิม) */
@@ -24810,7 +24810,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* เหตุการณ์ของรถ → ชุดเสียง ชื่อความดังใน VG ระยะได้ยิน (ตารางเดียวที่ตัวเล่นใช้ และตัวตรวจ au_used10 อ่าน ข้อตรวจ V210-2 ข้อ 12) pull (รถออกจากหมู่บ้านเข้าถนนใหญ่) ไม่มีเสียงของตัวเอง เสียงเครื่องยนต์มาจากเสียงรถตามสถานะ */
  const EVF={horn:['mwthorn','horn',120],skid:['mwtbrk','brk',90],door:['mwcdoor','door',35],start:['mwcdoor','door',35],bdo:['mwbdo','bdoor',50],bgo:['mwbgo','bgo',90]};/* รอบ 220: ประตูรถเมล์เปิดที่ป้าย และรถเมล์ออกตัวจากป้าย */
  const bigOf=t=>{try{const T=MW.sys.traffic;return !!(T&&T.VT&&T.VT[t]&&T.VT[t].big)}catch(e){return false}};
- /* รอบ 378 (กฎเหล็กข้อ 59): เสียงประตู กุญแจ ดับเครื่อง สตาร์ท ของรถชาวเมือง ไฟล์และความดังเดียวกับรถของผู้เล่นรุ่นนั้นฟังจากข้างนอก คืน [ไฟล์หรือชุดเสียง ความดัง ระยะ] */
+ /* รอบ 378 (กฎเหล็กข้อ 60): เสียงประตู กุญแจ ดับเครื่อง สตาร์ท ของรถชาวเมือง ไฟล์และความดังเดียวกับรถของผู้เล่นรุ่นนั้นฟังจากข้างนอก คืน [ไฟล์หรือชุดเสียง ความดัง ระยะ] */
  const cvF=(k,m,w)=>{try{if(w==='lock'||w==='unlock')return['r_mwlock_1',1.9,40];if(w==='strap')return['r_mwstrap_1',.9,30];if(k==='b'){const T=MW.sys.bike.BT[m];return w==='start'?(T.st?[T.st,.55,60]:null):null}
    const X=MW.sys.car,T=X.CT[m],D=X.drOf(m);if(w==='open')return[D[0],drG(D[0]),55];if(w==='close')return[D[1],drG(D[1]),55];if(w==='start')return[T.f[3],Math.min(.9,T.g[3]),T.rx+10];if(w==='off')return[T.f[5],Math.min(.9,T.g[5]+.1),T.rx];return null}catch(e){return null}};
  const cvFs=q=>{const c=q.cv,o=[c.f];['open','close','lock','strap','start','off'].forEach(w=>{const f=cvF(c.k,c.m,w);if(f&&fileOk(f[0])&&!o.includes(f[0]))o.push(f[0])});return o};
@@ -25020,7 +25020,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R('au_engn265','รถเก๋งในระยะ 40 ก้าวมีเสียงเครื่องต่อเนื่องทุกคัน (เว้นแต่ช่องเสียงเครื่องเต็ม อยู่ในอาคาร หรือไฟล์ยังถอดรหัสไม่เสร็จ) (B265-01)',()=>{const old=EN0;EN0={};if(!MW.inMw||!ambOn||document.hidden||inSto()||!HOOK.eng2||!HOOK.eng2.c()||EO.size>=eMax()||Date.now()-(AS.inT||0)<10000)return true;const T=MW.sys.traffic;if(!T||typeof T.near!=='function')return true;let ok=true;T.near(S.x,S.y,40).forEach(q=>{if(!sedan(q)||EO.has(q.id))return;const f=engFq(q);if(!f||!bufOk(f[0])||!posOf(q.x,q.y,ROFF+5))return;const o=EN0[q.id]=old[q.id]||{};if(late(o,true))ok=false});return ok},()=>{VV.T=0},{g:2500});
  R('au_ty336','เสียงล้อของรถในจราจรไม่เกิน '+TYN+' คัน ผูกกับรถที่ยังอยู่ ดังเฉพาะในโลกปัจจุบันตอนเปิดเสียงบรรยากาศและหน้าเกมเปิดอยู่ ความดังเป็นตัวเลข',()=>{if(TO.size>TYN)return false;if(!TO.size)return true;if(!MW.inMw||!ambOn||document.hidden)return false;const T=MW.sys.traffic;if(!T||!T.V)return false;const ids=new Set(T.V.map(u=>u.id));let ok=true;TO.forEach((z,id)=>{if(late(z,!ids.has(id))||z.vo&&!Number.isFinite(z.vo.gv))ok=false});return ok},()=>{TO.forEach(z=>z.stop(.3));TO.clear();VV.T=0},{g:1500});
  R('au_tyt336','ทุกพื้นที่มีเสียงเท้าจัดชนิดผิวให้เสียงล้อแล้ว ไฟล์เสียงล้อที่มีเป็นลูป ยิ่งเร็วยิ่งดัง จอดเงียบ',()=>{const U=AU();return !!U&&!tyLost().length&&Object.keys(TYF).every(c=>!!TYP[c]&&(!fileOk(TYF[c])||Array.isArray(U.KN.lp[TYF[c]]))&&tyGain(0,c)===0&&tyGain(NaN,c)===0&&[2,6,12,16].every((v,i,A)=>!i||tyGain(v,c)>tyGain(A[i-1],c)))},null,{s:1});
- R('au_cv59','กฎเหล็กข้อ 59: รถทุกรุ่นของชาวเมืองมีเสียงเปิดประตู ปิดประตู ล็อก สตาร์ท ดับเครื่อง และเสียงเครื่องเป็นไฟล์จริงของรุ่นนั้น',()=>{const P=MW.sys.people;if(!P||!P.vehM||!P.CIT||!AU()||!AU().KN)return true;return P.CIT.every(c=>{if(c[4]==='walk')return true;const q=P.vehM(c),k=q.t==='moto'?'b':'c';return (k==='b'?['lock','strap']:['open','close','lock','start','off']).every(w=>{const f=cvF(k,q.m,w);return !!f&&fileOk(f[0])&&f[1]>0&&f[2]>=30})})},null,{s:1});
+ R('au_cv60','กฎเหล็กข้อ 60: รถทุกรุ่นของชาวเมืองมีเสียงเปิดประตู ปิดประตู ล็อก สตาร์ท ดับเครื่อง และเสียงเครื่องเป็นไฟล์จริงของรุ่นนั้น',()=>{const P=MW.sys.people;if(!P||!P.vehM||!P.CIT||!AU()||!AU().KN)return true;return P.CIT.every(c=>{if(c[4]==='walk')return true;const q=P.vehM(c),k=q.t==='moto'?'b':'c';return (k==='b'?['lock','strap']:['open','close','lock','start','off']).every(w=>{const f=cvF(k,q.m,w);return !!f&&fileOk(f[0])&&f[1]>0&&f[2]>=30})})},null,{s:1});
  R('au_engt265','ตารางเสียงเครื่องรถเก๋ง: ทุกไฟล์มีจริงและเป็นลูป ความดังไม่เกิน 0.6 (ห้ามดังกว่าเสียงขับผ่าน) ระดับเสียงไต่ขึ้นตามความเร็ว (B265-01)',()=>{const U=AU();return !!U&&CENG.length>=2&&CENG.every(f=>!!U.KN.url[f[0]]&&Array.isArray(U.KN.lp[f[0]])&&f[1]>0&&f[1]<=.6)&&[0,3,6,9,12,16].every((v,i,A)=>!i||engR('x5',v)>engR('x5',A[i-1]))&&engR('x5',0)<1.1&&engR('x5',NaN)===engR('x5',0)&&engV(0)<engV(8)&&REO>RENG},null,{s:1});
  R('au_files10','ไฟล์เสียงรถชุดใหม่ของรอบ 210 ฝังครบ มีที่มาและป้ายรอบ 210',()=>{const U=AU();return !!U&&FILES10.every(n=>U.KN.url[n]&&U.KN.bytes[n]&&/รอบ 210$/.test(String(U.KNBY[n]||'')))},null,{s:1});
  R('au_slife','เสียงชีวิตในร้านสะดวกซื้อดังเฉพาะตอนอยู่ในร้าน คิวเสียงไม่ค้างนอกร้าน',()=>slIn()||SL.q.length===0,()=>{SL.q.length=0;SL.next=0},{g:1500});
@@ -26536,7 +26536,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   if(!u.bsT){if(u.v<.3&&Math.abs(B.s-u.s)<2.5){u.bsT=st.simT;u.bsD=DW0+rnd('bdw',u.id,B.id)*DW1;u.bdo=0;TF.bsN=(TF.bsN|0)+1}else if(u.s>B.s+3)u.bs[B.id]=2;return}
   if(!u.bdo&&st.simT-u.bsT>=1200){u.bdo=1;ev(st,'bdo',u)}
   if(st.simT-u.bsT>=u.bsD){u.bs[B.id]=2;u.bsT=0;u.bdo=0;ev(st,'bgo',u)}};
- /* ---------- รอบ 378 (กฎเหล็กข้อ 59 ผู้บงการสั่ง 1 ม.ค. 2570 13:58 "รถมันไม่เด้งออกไปเหมือนรถผู้เล่นเลย เปิดปิดประตูก็ไม่มี ขึ้นรถก็ไม่มี รถก็จอดอยู่เฉยๆ"): รถของชาวเมืองเป็นรถจริงแบบเดียวกับรถของผู้เล่น ----------
+ /* ---------- รอบ 378 (กฎเหล็กข้อ 60 ผู้บงการสั่ง 1 ม.ค. 2570 13:58 "รถมันไม่เด้งออกไปเหมือนรถผู้เล่นเลย เปิดปิดประตูก็ไม่มี ขึ้นรถก็ไม่มี รถก็จอดอยู่เฉยๆ"): รถของชาวเมืองเป็นรถจริงแบบเดียวกับรถของผู้เล่น ----------
     เครื่องยนต์ เกียร์ รอบเครื่อง และอัตราเร่งคิดจากตารางรถของผู้เล่นตัวจริง (CT ของ carSystem.js BT ของ bikeSystem.js) ไม่มีตารางที่สอง เสียงประตู สตาร์ท ดับเครื่องเป็นไฟล์ของรุ่นนั้น (audioSystem.js เหตุการณ์ cv)
     จอดในลานหน้าร้าน ไม่จอดขวางช่องทาง: ph 0 กำลังมา (pos ว่าง = อยู่ในช่องทาง มี pos = กำลังหักเข้าช่องจอด) 1 จอดแล้ว รอคนขับ 2 กำลังออก (มี pos = ยังอยู่ในลานหรือรอช่องว่างที่ปากทาง) 3 ไม่ได้จอด ผ่านไป
     pos พิกัดในเมือง [ตามยาวของช่องทาง a, ลึกจากกลางช่องทางไปทางร้าน b] คันที่มี pos ไม่อยู่ในแถวของช่องทาง รถคันอื่นวิ่งผ่านได้ */
@@ -26775,9 +26775,9 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const bsLong=()=>LS.V.filter(u=>u.bsT&&LS.simT-u.bsT>DW0+DW1+10000);
  R('tf_bstop','ไม่มีรถจอดที่ป้ายรถเมล์นานเกิน '+Math.round((DW0+DW1+10000)/1000)+' วินาที และป้ายรถเมล์ทั้ง 2 ป้ายอยู่บนช่องทางจริง',()=>bsLong().length===0&&BST.every(b=>{const q=bsOf(b.ln);return !!q&&Number.isFinite(q.s)&&q.s>0}),()=>{TF.fixN++;bsLong().forEach(u=>{Object.keys(u.bs||{}).forEach(k=>{if(u.bs[k]===1)u.bs[k]=2});u.bsT=0;u.bdo=0})},{g:3000});
  R('tf_cz','รถของชาวเมืองไม่จอดหน้าร้านค้างโดยไม่มีคนขับ',()=>czLong().length===0,()=>{TF.fixN++;czLong().forEach(u=>{if(!u.cz.eng)czDoU(LS,u,'start');u.cz.go=1;u.cz.kT=LS.simT-26000})},{g:3000});
- /* รอบ 378 กฎเหล็กข้อ 59 */
+ /* รอบ 378 กฎเหล็กข้อ 60 */
  const cvBad=()=>LS.V.filter(u=>{const c=u.cz;if(!c)return false;const T=cvT(c);return !T||!Number.isFinite(c.rpm)||c.rpm<0||c.rpm>(c.k==='b'?T.mx:T.rd)*1.1||c.pos&&!c.pos.every(Number.isFinite)||c.ph===2&&!c.eng||c.ph===1&&u.v>.3});
- R('tf_cv59','กฎเหล็กข้อ 59: รถของชาวเมืองมีเครื่องยนต์ เกียร์ และรอบเครื่องจากตารางรถของผู้เล่น จอดแล้วไม่ไหล ออกตัวต้องติดเครื่อง',()=>cvBad().length===0,()=>{TF.fixN++;cvBad().forEach(u=>{const T=cvT(u.cz);if(!T||u.cz.pos&&!u.cz.pos.every(Number.isFinite)){u.gone=1;return}if(!Number.isFinite(u.cz.rpm)||u.cz.rpm>1)u.cz.rpm=T.id;if(u.cz.ph===2)u.cz.eng=1;if(u.cz.ph===1)u.v=0});keepIf(LS.V,u=>!u.gone);index(LS)},{g:1500});
+ R('tf_cv60','กฎเหล็กข้อ 60: รถของชาวเมืองมีเครื่องยนต์ เกียร์ และรอบเครื่องจากตารางรถของผู้เล่น จอดแล้วไม่ไหล ออกตัวต้องติดเครื่อง',()=>cvBad().length===0,()=>{TF.fixN++;cvBad().forEach(u=>{const T=cvT(u.cz);if(!T||u.cz.pos&&!u.cz.pos.every(Number.isFinite)){u.gone=1;return}if(!Number.isFinite(u.cz.rpm)||u.cz.rpm>1)u.cz.rpm=T.id;if(u.cz.ph===2)u.cz.eng=1;if(u.cz.ph===1)u.v=0});keepIf(LS.V,u=>!u.gone);index(LS)},{g:1500});
   R('tf_nw','ตารางชนิดรถมีน้ำหนักเกิดเป็นตัวเลขไม่ติดลบ ตัวคูณกลางดึกอยู่ในช่วง 0 ถึง 1 และถนนเลียบเมืองมีชนิดรถให้เกิดทั้งกลางวันและกลางดึก',()=>TK.every(k=>{const P=VT[k];return Number.isFinite(P.w.main)&&P.w.main>=0&&Number.isFinite(P.w.vil)&&P.w.vil>=0&&(P.nw===undefined||(Number.isFinite(P.nw)&&P.nw>=0&&P.nw<=1))})&&TK.reduce((a,k)=>a+VT[k].w.main*(VT[k].nw>=0?VT[k].nw:1),0)>0,null,{s:1});
  R('tf_home','มีบ้านปลายทางของรถในหมู่บ้าน',()=>{if(!HOMES.length)mkHomes();return HOMES.length>0&&HOMES.every(h=>Number.isFinite(h.s)&&Number.isFinite(h.so)&&h.s>0&&h.so>0)},null,{s:1});
 })()}catch(e){console.error('R210 traffic',e);try{bugLog('รอบ 210','จราจรโลกปัจจุบันตั้งไม่สำเร็จ '+e);if(PV9.__MW)PV9.__MW.er('traffic','ตั้งไฟล์',e)}catch(x){}}
@@ -31537,7 +31537,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const trS=()=>{try{const d=TFs().dens(srv());return d>=.82?'jam':d<=.5?'clr':''}catch(e){return ''}};
  /* ---------- ร้านสะดวกซื้อของเมืองที่ผู้เล่นอยู่ และช่องทางชิดขอบหน้าร้าน (คิดจากกราฟถนนจริง จำไว้ต่อเมือง) ---------- */
  const SC={};
- /* รอบ 378 (กฎเหล็กข้อ 59): ช่องจอดรถหน้าร้าน หาเองจากพื้นลานจริงหน้าร้านทุกสาขา (m5plaza) ไม่ผูกกับเมืองไหน เว้นหน้าประตูและจุดกดของเดิม ลานไม่มีใช้ไหล่ทางชิดขอบทางเท้า ไม่มีที่เลยคืนรายการว่าง (จอดชิดขอบแบบเดิม)
+ /* รอบ 378 (กฎเหล็กข้อ 60): ช่องจอดรถหน้าร้าน หาเองจากพื้นลานจริงหน้าร้านทุกสาขา (m5plaza) ไม่ผูกกับเมืองไหน เว้นหน้าประตูและจุดกดของเดิม ลานไม่มีใช้ไหล่ทางชิดขอบทางเท้า ไม่มีที่เลยคืนรายการว่าง (จอดชิดขอบแบบเดิม)
     a ตามยาวช่องทาง b ลึกจากกลางช่องทางไปทางร้าน (กลางคัน) lip จุดรอก่อนเข้าถนน wb แนวเดินของคนระหว่างรถกับถนน */
  const XY=(st,a,b)=>{const q=st.lane;return q.hz?[st.o[0]+(a*q.dx),st.o[1]+q.sg*b]:[st.o[0]+q.sg*b,st.o[1]+a*q.dy]};
  const mkBays=st=>{const q=st.lane,o=[];try{const S9=PV9.__SURF;if(!q||!S9)return o;const at=(a,b)=>{const p=XY(st,a,b);return String(S9.at(Math.round(p[0]),Math.round(p[1]))||'')},rows=[];for(let b=2;b<q.d;b++)if(/^m5plaza/.test(at(q.s+6,b)))rows.push(b);
@@ -31603,7 +31603,7 @@ const res=id=>{const I=VX.idx&&VX.idx.people;return I?resAll(id).filter(i=>!!I[C
    if(ct.length&&hs(h,4)%5<2){o.ask=ct[hs(h,5)%ct.length];o.g.push(o.ask)}o.g.forEach(k=>{o.tot+=PR[k].p;if(PR[k].heat)o.heat=1});return o};
  const script=(e,st)=>{const c=CIT[e.c],p=c[0],v=e.v,ck=clerkOf(st),cp=P(st,336,317),B=goodsOf(e.c,v),A=[],cd=(w,ms)=>{A.push(['f',()=>{try{return TFs().czDo(e.car,w)}catch(x){return 0}}]);if(ms)A.push(['w',ms])},me=(tag,k)=>A.push(['s',p,tag,k||v]),cl=tag=>A.push(['s',ck,tag,v,cp]),go=(l,t)=>A.push(['g'].concat(P(st,l,t))),h=sh(v),d=st.door;
    const wx=wxS(),hy=tags(p,'sh.heat.y').length>0;e.buy=B;
-   /* รอบ 378 (กฎเหล็กข้อ 59): คนจริงใช้รถ จอด ดับเครื่อง เปิดประตู ลง ปิดประตู ล็อก เดินอ้อมรถเข้าร้าน มอเตอร์ไซค์ดับเครื่อง ถอดหมวก */
+   /* รอบ 378 (กฎเหล็กข้อ 60): คนจริงใช้รถ จอด ดับเครื่อง เปิดประตู ลง ปิดประตู ล็อก เดินอ้อมรถเข้าร้าน มอเตอร์ไซค์ดับเครื่อง ถอดหมวก */
    const U=e.car?TFs().czOf(e.car):null,bike=!!U&&U.k==='b',dv=U?U.drv:(st.curb||[e.x,e.y]),row=e.car?XY(st,st.lane.hz?(d[0]-st.o[0])/st.lane.dx:(d[1]-st.o[1])/st.lane.dy,st.wb||4):null,wy=row&&st.lane.hz?row[1]:dv[1];
    if(e.car){e.nc=1;/* กำลังขึ้นหรือลงรถ ไม่มีใครมาชวนคุยแทรกกลางคัน (B378-05) */const put=()=>{e.x=dv[0];e.y=dv[1];wPut(e)};if(bike){A.push(['f',put]);A.push(['w',500]);cd('off',900);cd('strap',900)}else{A.push(['w',600]);cd('off',1000);cd('open',800);A.push(['f',put]);A.push(['w',700]);cd('close',600);cd('lock',300)}
      me(wx==='rain'||wx==='drz'||wx==='thun'?'car.rain':wx==='hot'?'car.hot':'car.park');A.push(['f',()=>{e.nc=0}]);A.push(['g',dv[0],wy]);A.push(['g',d[0],wy])}
