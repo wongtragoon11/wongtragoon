@@ -65,16 +65,17 @@ class Link {
     this.st.n++; this.dirty = true; const iph = this.iph(ip);
     let D = this.dev.get(d); if (D) this.dev.delete(d); else { if (this.dev.size >= this.o.devMax) this.dev.delete(this.dev.keys().next().value); D = { at: null, why: '', whyT: 0, okT: 0, n: 0, ip: iph, fam: fam(ua) }; } this.dev.set(d, D); D.ip = iph;
     if (D.at && D.at.p !== p) this.fin(d, D, now); // เปิดหน้าใหม่ ครั้งก่อนจบแล้ว
+    if (!D.at && D.fp === p) return true; // หน้านี้บอกผลไปแล้ว (เข้าได้ พัง หรือปิดหน้า) ขั้นก่อนหน้าที่มาถึงทีหลังไม่เปิดเรื่องใหม่ เดิมกลายเป็นล็อกอินแล้วค้างทั้งที่เข้าเกมได้ (B395-03)
     if (!D.at) D.at = { p, t0: now - ms, z: now, top: 0, g: 0, x: 0, sdk: 0, slow: 0, a: 0, q: 0, w: 0, ic: '', m: '', b, ld: 0 };
     const A = D.at; A.z = now; if (b) A.b = b; A.top = Math.max(A.top, RANK[s]);
     if (s === 't') { if (c) A.w = Math.max(A.w, +c.slice(1)); }
     else if (s === 'l') { if (!A.ld && ms > 0) { A.ld = ms; push(this.ld, ms, 300); } }
-    else if (s === 'q') { A.q = ms >= 8000 ? 1 : 0; if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); return true; }
+    else if (s === 'q') { A.q = ms >= 8000 ? 1 : 0; if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); D.fp = p; return true; }
     else if (s === 'f') { if (c === 'sdk') A.sdk = 1; else A.slow = c === 'slow' ? 1 : 0; } // slow = เกิน 20 วินาทียังโหลดตัวเข้าสู่ระบบไม่เสร็จ ถ้ามาทีหลังเครื่องส่ง ok มาล้าง
     else if (s === 'i') A.ic = c;
     else if (s === 'a') { A.a = 1; A.ic = ''; }
-    else if (s === 'x') { A.x = 1; if (m) { A.m = m; push(this.xs, { t: now, m, ip: iph }, 300); } if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); return true; } // เกมเริ่มไม่สำเร็จ = ครั้งนั้นจบแล้ว ไม่ต้องรอให้เงียบ
-    else if (s === 'g') { A.g = 1; if (ms > 0) push(this.en, ms, 300); if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); return true; }
+    else if (s === 'x') { A.x = 1; if (m) { A.m = m; push(this.xs, { t: now, m, ip: iph }, 300); } if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); D.fp = p; return true; } // เกมเริ่มไม่สำเร็จ = ครั้งนั้นจบแล้ว ไม่ต้องรอให้เงียบ
+    else if (s === 'g') { A.g = 1; if (ms > 0) push(this.en, ms, 300); if (A.b) this.sawBuild(A.b, d, iph, now); this.fin(d, D, now); D.fp = p; return true; }
     if (A.b) this.sawBuild(A.b, d, iph, now);
     return true;
   }

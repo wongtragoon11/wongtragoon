@@ -1,7 +1,7 @@
 'use strict';
 // ชุดทดสอบการตัดสินถอยหน้าเว็บ (รอบ 395 server/src/link.js judge ver web) เซิร์ฟเวอร์จริง คำขอ HTTP จริง สายจริง กฎจริง นาฬิกาเป็นของชุดทดสอบ
 // เรื่องสำคัญที่สุด: ต้องไม่ถอยเพราะเน็ต รหัสผิด เซิร์ฟเวอร์ดับ เครื่องเดียวพัง หรือคนแกล้งส่ง และต้องถอยเมื่อรุ่นใหม่พังจริง
-// ใช้: node --no-warnings server/test/t_back395.js   ต้องขึ้น ผ่าน 25 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_back395.js   ต้องขึ้น ผ่าน 26 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const { createServer } = require('../src/server'), link = require('../src/link'), owner = require('../src/owner'), WebSocket = require('../vendor/ws');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'back-')), RF = path.join(__dirname, '..', '..', 'firebase.rules'), MIN = 60000; let P = 0, F = 0, T = Date.now(); const now = () => T;
@@ -35,6 +35,8 @@ const all = [...Array(40).keys()], WIN = 't l a g', DIE = 't l a x:start', DEAD 
   L = mk(all, { [B]: 5 }); for (let i = 0; i < 5; i++) L.go(i, B, DIE); ok(!L.bk.length, 'ข11 แกล้งส่ง 5 เครื่อง แต่มีคนเข้ารุ่นนี้ได้จริง 5 เครื่อง (รายงานหลังยืนยันตัว) ไม่ถอย', L.bk);
   L = mk(all); L.srv.S.t0 = Date.now(); for (let i = 0; i < 9; i++) L.go(i, B, 't l a'); T += 12 * MIN; L.tick(); ok(!L.bk.length, 'ข12 คนค้างหลังล็อกอินตอนเซิร์ฟเวอร์เพิ่งเปิดใหม่ ไม่ถอย', L.bk);
   L = mk(all); for (let i = 0; i < 3; i++) L.go(i, '9999999999999', DIE); for (let i = 3; i < 6; i++) L.go(i, B, DIE); ok(L.ver(B) === 1, 'ข13 ส่งเลขรุ่นปลอมที่ใหม่กว่าเพื่อบังรุ่นจริง บังไม่ได้', L.bk);
+
+  L = mk(all); for (let i = 0; i < 9; i++) L.go(i, B, 't l g a'); T += 12 * MIN; L.tick(); ok(!L.bk.length && !Object.keys(L.status().boot.fail).length && L.builds.get(B).ok.size === 9, 'ข14 สัญญาณถึงสลับกัน เข้าเกมได้ก่อนแล้วค่อยถึงขั้นล็อกอินผ่าน นับว่าเข้าได้ ไม่นับว่าค้าง', L.status().boot);
 
   console.log('ค: ของจริงทั้งเส้นทาง');
   const S = createServer({ port: 0, testAuth: true, trustProxy: true, rulesFile: RF, flushMs: 5 }), port = await S.listen(), FILE = path.join(dir, 'link.json'); S.S.t0 = Date.now() - 3600000; let K = link.start(S, { now, every: 1e9, file: FILE });
