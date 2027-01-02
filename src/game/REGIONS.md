@@ -361,7 +361,7 @@
 | 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
 | 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
 | 003317 | src/modern/systems/sportSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/sportSystem.js |
-| 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 19K | ดึงไฟล์ src/modern/systems/filmSystem.js |
+| 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/filmSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/lineSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
