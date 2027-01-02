@@ -1,6 +1,6 @@
 'use strict';
 // ชุดทดสอบสำเนานอกเครื่อง (รอบ 386 copy-out.js rebuild.js copy-offsite.sh) ไม่แตะเครื่องจริง ใช้ตารางจริงที่โปรแกรมเซิร์ฟเวอร์สร้างเอง
-// ใช้: node --no-warnings server/test/t_far386.js   ต้องขึ้น ผ่าน 33 ไม่ผ่าน 0
+// ใช้: node --no-warnings server/test/t_far386.js   ต้องขึ้น ผ่าน 35 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), cp = require('child_process'), crypto = require('crypto'), { DatabaseSync } = require('node:sqlite'), { rebuild } = require('../src/rebuild');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'far-')), SRC = path.join(__dirname, '..', 'src'), DEP = path.join(__dirname, '..', 'deploy'), sleep = ms => new Promise(r => setTimeout(r, ms)); let P = 0, F = 0;
 const ok = (c, n, x) => { if (c) { P++; console.log('  ผ่าน ' + n); } else { F++; console.log('  FAIL ' + n + ' ' + (x === undefined ? '' : JSON.stringify(x)).slice(0, 700)); } };
