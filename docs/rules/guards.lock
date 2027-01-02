@@ -2079,6 +2079,7 @@ reg B404-12 = 1
 reg B404-13 = 1
 reg B406-01 = 1
 reg B406-02 = 1
+reg B406-03 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
