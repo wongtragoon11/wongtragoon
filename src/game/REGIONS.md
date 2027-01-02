@@ -318,7 +318,7 @@
 | 002960 | festival-system.js | 6 | 52K | รอบ 290 เทศกาลตามเวลาจริง: ปฏิทิน ของขวัญรายวัน ฝนกล่องของขวัญ หิมะ พลุ วงระฆัง นับถอยหลัง ร้านดาว ฉายา ตัวกันและตัวซ่อม 15 ตัว / HOOK.fest A.fest |
 | 002970 | money-ledger.js | 123 | 7K | รอบ 293: ทำตามคำสั่งแก้ยอดจากเซิร์ฟเวอร์ และตัวกันตัวซ่อม / SVX svBad svFix svOn |
 | 002980 | jade-shop.js | 6 | 26K | รอบ 294 ร้านหยกชุดใหม่: เคียวหยก พลั่วมังกร เกราะเพชร น้ำทิพย์ เครื่องดื่มขยัน ปุ๋ยทอง ยันต์จดตำแหน่ง ยันต์เรียกเพื่อน โทรโข่ง พลุ สิทธิ์ใช้ฟรี กระเป๋าเป้ ลูกแก้วเสียง / HOOK.jd |
-| 002990 | system-keeper.js | 5 | 13K | รอบ 295 กฎเหล็กข้อ 30: ตัวซ่อมของระบบเก่าที่เดิมมีแต่ตัวตรวจ / KP295 |
+| 002990 | system-keeper.js | 5 | 14K | รอบ 295 กฎเหล็กข้อ 30: ตัวซ่อมของระบบเก่าที่เดิมมีแต่ตัวตรวจ / KP295 |
 | 003000 | fight-sound.js | 5 | 10K | รอบ 297: เสียงการต่อสู้ ตัวกัน ตัวซ่อม ข่าว และคู่มือ / window.__FS297 |
 | 003010 | entry-watch.js | 33 | 5K | รอบ 301: จดว่าเกมปิดไปโดยไม่ได้ออก (เด้ง ถูกระบบปิด ถูกเบราว์เซอร์เก็บ) แล้วรายงานจำนวนให้เซิร์ฟเวอร์ / RUN301 |
 | 003020 | combat-system.js | 1829 | 10K | รอบ 304 (25 ธ.ค. 2569 ผู้บงการสั่ง พลังห้ามมั่ว): สูตรความเสียหายผู้เล่นตีผู้เล่น สูตรเดียวทั้งเกม / PW304 |
@@ -353,7 +353,7 @@
 | 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
 | 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
-| 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/poolSystem.js |
+| 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 26K | ดึงไฟล์ src/modern/systems/poolSystem.js |
 | 003311 | src/modern/systems/seatSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/seatSystem.js |
 | 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 19K | ดึงไฟล์ src/modern/systems/tvSystem.js |
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
