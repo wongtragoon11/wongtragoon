@@ -16,7 +16,8 @@ const BAN = {
   X1: 'เรียกของข้ามระบบที่ไม่มีจริง โค้ดเงียบและไม่ทำงาน', X2: 'เซิร์ฟเวอร์เรียกของข้ามระบบที่ไม่มีจริง', X3: 'ส่งค่าเกินช่องที่ฟังก์ชันรับ มักแปลว่าค่าเลื่อนช่อง', X4: 'ไม่ส่งค่าที่ฟังก์ชันเอาไปคิดเลข ได้เลขเสีย', X5: 'ใช้ผลของงานที่ต้องรอโดยไม่รอ',
   X6: 'คิดวันจากนาฬิกาของเครื่องผู้เล่น เลื่อนวันที่แล้วได้สิทธิ์ใหม่', X7: 'เซิร์ฟเวอร์ตอบเหตุที่เกมไม่มีข้อความบอกผู้เล่น', X8: 'เซิร์ฟเวอร์เอาค่าจากผู้เล่นไปใช้โดยไม่ดูชนิดก่อน', X9: 'เทียบหรือสุ่มผิดแบบที่ได้ผลเดียวตลอด', X0: 'ไฟล์ในคลังที่ไม่ถูกประกอบเข้าเกม หรืออ่านโครงสร้างไม่ได้',
 };
-const OWE = { D1: 'catch ที่กลืนข้อผิดพลาดเงียบ', D2: 'ฟังก์ชันที่มีทางแยกเกิน 60 ทาง', D3: 'ฟังก์ชันที่ถูกเขียนทับหลังประกาศ (แปะทับ)', D4: 'งานวนที่ไม่มีตัวกันพัง', D5: 'ฟังก์ชันที่ไม่มีใครเรียก', D6: 'หาค่ามากสุดน้อยสุดของรายการที่อาจว่าง', D7: 'บรรทัดยาวเกิน 2,000 ตัวอักษร', D8: 'แปลงข้อความเป็นเลขโดยไม่บอกฐาน' };
+const OWE = { D1: 'catch ที่กลืนข้อผิดพลาดเงียบ', D2: 'ฟังก์ชันที่มีทางแยกเกิน 60 ทาง', D3: 'ฟังก์ชันที่ถูกเขียนทับหลังประกาศ (แปะทับ)', D4: 'งานวนที่ไม่มีตัวกันพัง', D5: 'ฟังก์ชันที่ไม่มีใครเรียก', D6: 'หาค่ามากสุดน้อยสุดของรายการที่อาจว่าง', D7: 'บรรทัดยาวเกิน 2,000 ตัวอักษร', D8: 'แปลงข้อความเป็นเลขโดยไม่บอกฐาน', D9: 'ฟังก์ชันที่เนื้อของมันเองยาวเกินหนึ่งหน้ากระดาษ', D10: 'ถามว่าหน้าเกมถูกพักไหมจาก document.hidden ซึ่งเกมตั้งให้เป็นเท็จเสมอ' };
+const PAGE = 3600; // 60 บรรทัด บรรทัดละ 60 ตัวอักษร ไม่นับฟังก์ชันย่อย ตารางข้อมูล คอมเมนต์ และตัวห่อของไฟล์
 const HIT = {}, hit = (k, f, l, x) => (HIT[k] = HIT[k] || []).push([f, l, String(x).replace(/\s+/g, ' ').trim()]);
 // ---------- ประกอบเกมพร้อมแผนที่กลับไปหาไฟล์ย่อย ----------
 function asm(block) {
@@ -31,7 +32,7 @@ let LINES = 0, FILES = 0;
 function scan() {
 // ---------- อ่านทุกไฟล์ ----------
 const U = [], games = asm('game'), loads = asm('loader');
-const add = (name, text, map, side, mod) => { const u = { name, text, map, side }; try { u.ast = acorn.parse(text, { ecmaVersion: 2024, locations: true, ranges: true, allowReturnOutsideFunction: true, sourceType: mod ? 'module' : 'script' }); } catch (e) { hit('X0', name, e.loc ? e.loc.line : 0, 'อ่านโครงสร้างไม่ได้ ' + e.message); return; } LINES += text.split('\n').length; u.at = n => { const m = map ? map[n.loc.start.line - 1] : [name, n.loc.start.line]; return m; }; u.cx = (n, b, a) => text.slice(Math.max(0, n.start - b), Math.min(text.length, n.start + a)); u.hit = (k, n, b, a) => hit(k, ...u.at(n), u.cx(n, b, a)); U.push(u); };
+const add = (name, text, map, side, mod) => { const u = { name, text, map, side, cm: [] }; try { u.ast = acorn.parse(text, { onComment: (b, t, s, e) => u.cm.push([s, e]), ecmaVersion: 2024, locations: true, ranges: true, allowReturnOutsideFunction: true, sourceType: mod ? 'module' : 'script' }); } catch (e) { hit('X0', name, e.loc ? e.loc.line : 0, 'อ่านโครงสร้างไม่ได้ ' + e.message); return; } LINES += text.split('\n').length; u.at = n => { const m = map ? map[n.loc.start.line - 1] : [name, n.loc.start.line]; return m; }; u.cx = (n, b, a) => text.slice(Math.max(0, n.start - b), Math.min(text.length, n.start + a)); u.hit = (k, n, b, a) => hit(k, ...u.at(n), u.cx(n, b, a)); U.push(u); };
 add('game', games.text, games.map, 'c'); add('loader', loads.text, loads.map, 'c'); if (fs.existsSync(path.join(R, 'thai-db.js'))) add('thai-db.js', rd('thai-db.js'), null, 't', true); for (const d of ['server/src', 'server/rules', 'server/panel', 'server/deploy']) for (const f of ls(d)) add(f, rd(f).replace(/^#!.*/, ''), null, 's');
 for (const d of ['src/game', 'src/modern/core', 'src/modern/systems', 'src/modern/data', 'src/modern']) for (const f of ls(d)) if (!games.files.has(f) && !loads.files.has(f) && !/#region|#include/.test(rd(f))) hit('X0', f, 1, 'ไม่ถูกประกอบเข้าเกม');
 const arity = (u, f) => (f.params.some(p => p.type === 'RestElement') || (f.type !== 'ArrowFunctionExpression' && /\barguments\b/.test(u.text.slice(f.start, f.end))) ? Infinity : f.params.length);
@@ -48,6 +49,8 @@ for (const u of U) {
   walk(u.ast, (n, P) => {
     if (/^(IfStatement|ConditionalExpression|LogicalExpression|ForStatement|ForInStatement|ForOfStatement|WhileStatement|DoWhileStatement|CatchClause)$/.test(n.type) || (n.type === 'SwitchCase' && n.test)) inc(P);
     if (n.type === 'CatchClause' && !n.body.body.length) u.hit('D1', n, 40, 30);
+    // รอบ 49 ตั้ง document.hidden เป็นเท็จและ visibilityState เป็น visible เสมอ (เกมไม่หลับตอนจอดับ) กิ่งที่ถามสองค่านี้จึงไม่เคยทำงาน งานวัดที่ต้องรู้ความจริงให้ถาม __REALHIDDEN (B408-15)
+    if (u.side === 'c' && n.type === 'MemberExpression' && !n.computed && n.object.type === 'Identifier' && n.object.name === 'document' && /^(hidden|visibilityState)$/.test(n.property.name)) u.hit('D10', n, 60, 60);
     if (n.type === 'CallExpression') {
       const c = name(n.callee), spread = n.arguments.some(x => x.type === 'SpreadElement'); let f = null; if (n.callee.type === 'Identifier') f = F.get(n.callee); else { const L = c && M.get(norm(c)); if (L && L.length === 1 && L[0]) f = L[0]; }
       if (f && !spread && n.arguments.length > arity(u, f)) u.hit('X3', n, 0, 170);
@@ -66,6 +69,8 @@ for (const u of U) {
     if (u.side === 'c' && n.type === 'TemplateLiteral') { const t = T.slice(n.start, n.end); if (/\.getDate\(\)/.test(t) && /\.get(Month|FullYear)\(\)/.test(t)) u.hit('X6', n, 60, 110); }
   });
   for (const [f, c] of cplx) if (c > 60 && u.at(f)[0] !== 'หัว') hit('D2', ...u.at(f), c + ' ทาง ' + u.cx(f, 40, 50)); T.split('\n').forEach((l, i) => { if (l.length > 2000) hit('D7', ...(u.map ? u.map[i] || ['?', 0] : [u.name, i + 1]), l.slice(0, 80)); });
+  // ---------- ความยาวของเนื้อฟังก์ชันเอง ----------
+  { const C = new Uint32Array(T.length + 1); for (const [a, b] of u.cm) for (let i = a; i < b; i++) C[i + 1] = 1; for (let i = 0; i < T.length; i++) C[i + 1] += C[i]; const len = n => n.end - n.start - (C[n.end] - C[n.start]), own = (n, q) => { let sub = 0; for (const k of KEYS[n.type] || []) { const c = n[k]; for (const x of Array.isArray(c) ? c : [c]) if (x && x.type) sub += own(x, n); } if (isF(n)) { if (len(n) - sub > PAGE && !(q && (q.type === 'CallExpression' && q.callee === n)) && u.at(n)[0] !== 'หัว') hit('D9', ...u.at(n), len(n) - sub + ' ตัวอักษร ' + u.cx(n, 40, 50)); return len(n); } return /^(ArrayExpression|ObjectExpression|TemplateLiteral)$/.test(n.type) && len(n) > 300 ? len(n) : sub; }; own(u.ast, null); }
   // ---------- เซิร์ฟเวอร์: ค่าจากผู้เล่น (m.x) ห้ามเข้าตัวเทียบรูป ตัวแปลงข้อความ หรือช่องค้นตาราง ก่อนดูชนิด ----------
   if (/^server\/src\/(?!rebuild|migrate|copy|heal|proof|crowd|watch|owner|inbox)/.test(u.name)) walk(u.ast, (n, P) => {
     const mv = x => x && x.type === 'MemberExpression' && !x.computed && x.object.type === 'Identifier' && x.object.name === 'm' && /^[a-z]\w{0,7}$/.test(x.property.name) ? x.property.name : null; let k = null, bad = 0, key = 0;

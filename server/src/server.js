@@ -144,7 +144,7 @@ function createServer(opt) {
     }
     if (c.auth && c.authExp + 30000 < o.now()) return expired(c, m);
     try {
-      if (ASKS.has(m.o) && !askOk(m)) { S.odd++; return ok(c, m.i, '{"w":"bad"}'); } // รอบ 408 คำขอของทุกระบบผ่านด่านเดียวกันก่อน (core.js askOk)
+      if (ASKS.has(m.o) && !askOk(m, 0, m.o !== 'mk')) { S.odd++; return ok(c, m.i, '{"w":"bad"}'); } // รอบ 408 คำขอของทุกระบบผ่านด่านเดียวกันก่อน (core.js askOk)
       if (c.bot) { const q = S.crowd.allow(c, m); if (!q) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' }); if (q !== true) return ok(c, m.i, JSON.stringify(q.r)); } // รอบ 403 โหมดชิมตอบเองได้โดยไม่ทำจริง
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));

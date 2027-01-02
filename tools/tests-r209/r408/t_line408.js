@@ -9,7 +9,7 @@ for (const d of ['src/game', 'src/modern', 'server/src', 'server/rules', 'server
 const ed = (f, a, b) => { const p = path.join(D, f), s = fs.readFileSync(p, 'utf8'), k = s.split(a).length - 1; if (k < 1) return 0; fs.writeFileSync(p, s.split(a).join(b)); return k; }, M = 'src/modern/systems/';
 // บั๊กจริงของรอบ 408 ใส่คืน: [ข้อ, ไฟล์, ของใหม่, ของเดิมที่ผิด]
 const OLD = [
-  ['X1', M + 'estateSystem.js', "MW.reg('estate',{price:t=>+X.pr[t]||0,", "MW.reg('estate',{"], ['X2', 'server/src/biz.js', 'has(u) { return !!this.reg(u); }', ''], ['X3', M + 'poolSystem.js', 'p?p.pan:0,20000,1,.5)', '0,p?p.pan:0,20000,1,.5)'],
+  ['X1', M + 'estateSystem.js', "MW.reg('estate',{price:t=>+X.pr[t]||0,", "MW.reg('estate',{"], ['X2', 'server/src/biz.js', 'has(u) { return !!this.reg(u); }', ''], ['X3', M + 'poolSystem.js', 'p?p.pan:0,20000,1,.5)', 'p?p.pan:0,0,20000,1,.5)'],
   ['X4', M + 'bathSystem.js', 'const flow=(id,on,P,f,g=0)=>', 'const flow=(id,on,P,f,g)=>'], ['X6', 'src/game/sect-npc-system.js', 'const todayKey=()=>dayKey();', "const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};"],
   ['X6', 'src/game/world-system.js', 'act:(c)=>{const a=ast(),td=dayKey();', 'act:(c)=>{const a=ast(),td=new Date().toISOString().slice(0,10);'], ['X7', M + 'bizSystem.js', 'nostaff:', 'nostafz:'], ['X8', 'server/src/queue.js', "if (typeof m.k !== 'string' || !KID.test(m.k))", "if (!KID.test(m.k || ''))"],
 ];

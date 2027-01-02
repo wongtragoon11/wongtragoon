@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // รอบ 408 (กฎเหล็กข้อ 66): ตัวจดข้อผิดพลาดที่ถูกกลืน โค้ดของเกมมี catch หลายพันจุด จุดที่พังข้างในจึงเงียบสนิท ไม่มีใครรู้ เครื่องมือนี้ทำสำเนาของเกมที่ทุก catch จดก่อนกลืน
-//   แล้วเล่นชุดทดสอบแบบผู้เล่นจริงบนสำเนานั้น ชื่อที่ไม่มีจริง ของที่ว่าง และเลขเกินช่วง (TypeError ReferenceError RangeError SyntaxError ยกเว้นข้อความ JSON ที่อ่านไม่ได้ ซึ่งเป็นการตรวจข้อมูล) ต้องเป็นศูนย์ ยกเว้นที่จดเหตุไว้ใน docs/rules/swallow.tsv
+//   แล้วเล่นชุดทดสอบแบบผู้เล่นจริงบนสำเนานั้น ชื่อที่ไม่มีจริง ของที่ว่าง และเลขเกินช่วง (TypeError ReferenceError RangeError SyntaxError ยกเว้นข้อความ JSON ที่อ่านไม่ได้ ซึ่งเป็นการตรวจข้อมูล และคำขอที่ไปไม่ถึงเพราะเน็ตหลุด ซึ่งเบราว์เซอร์รายงานเป็น TypeError) ต้องเป็นศูนย์ ยกเว้นที่จดเหตุไว้ใน docs/rules/swallow.tsv
 // ใช้: node tools/swallow.js ชื่อชุด,ชื่อชุด       เล่นชุดที่เลือกบนสำเนา พิมพ์จุดที่พังพร้อมไฟล์และบรรทัดจริง
 //      node tools/swallow.js --all 3/10           แบ่งชุดที่เปิดเกมจริงทั้งหมดของด่านเป็น 10 กอง รันกองที่ 3 (เครื่องของ GitHub ใช้ทาง t_swallow408.js)
 //   สำเนาอยู่ในโฟลเดอร์ชั่วคราว ไม่แตะ index.html ไม่ถูกโหลดโดยตัวเกม
@@ -8,7 +8,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), R = path.join(__dirname, '..'), NM = path.join(__dirname, 'tests-r209/r236/node_modules/'), ALLOW = 'docs/rules/swallow.tsv';
 const BAD = /^(TypeError|ReferenceError|RangeError|SyntaxError)$/;
 // ---------- ตัวจดในหน้าเกม (ใส่ในสำเนาเท่านั้น) ----------
-const PRE = '<script>globalThis.__SW9=(function(){const M=new Map();return function(i,e){try{if(!e||!(e instanceof Error)||!' + BAD + '.test(e.name)||e.name==="SyntaxError"&&/JSON/.test(e.message))return;const k=i+"|"+e.message,n=(M.get(k)||0)+1;M.set(k,n);if(n===1||n===10||n===100||n===1000)console.debug("SW9|"+i+"|"+n+"|"+e.name+"|"+String(e.message).slice(0,160)+"|"+String(e.stack||"").split("\\n").slice(1,4).map(s=>s.trim().slice(0,70)).join(" < "))}catch(x){}}})();</script>\n';
+const PRE = '<script>globalThis.__SW9=(function(){const M=new Map();return function(i,e){try{if(!e||!(e instanceof Error)||!' + BAD + '.test(e.name)||e.name==="SyntaxError"&&/JSON/.test(e.message)||e.name==="TypeError"&&/^(Failed to fetch|network ?error|Load failed)/i.test(e.message))return;const k=i+"|"+e.message,n=(M.get(k)||0)+1;M.set(k,n);if(n===1||n===10||n===100||n===1000)console.debug("SW9|"+i+"|"+n+"|"+e.name+"|"+String(e.message).slice(0,160)+"|"+String(e.stack||"").split("\\n").slice(1,4).map(s=>s.trim().slice(0,70)).join(" < "))}catch(x){}}})();</script>\n';
 function make(src, out) {
   const acorn = require(NM + 'acorn'), KEYS = require(NM + 'eslint-visitor-keys').KEYS, L = require('./linecheck'), H = fs.readFileSync(src, 'utf8'), ids = []; let s = H;
   const block = (a, b, text, head, tail) => { // text = โค้ดประกอบแล้วพร้อมแผนที่บรรทัด ใช้บอกไฟล์จริงของแต่ละจุด
@@ -32,7 +32,7 @@ function play(list, file, log) {
 }
 // ---------- รายการที่ยอมได้ ต้องมีเหตุ ----------
 const allow = () => (fs.existsSync(path.join(R, ALLOW)) ? fs.readFileSync(path.join(R, ALLOW), 'utf8') : '').split('\n').filter(l => l.trim() && !l.startsWith('#')).slice(1).map(l => l.split('\t'));
-function judge(H, ids) { const A = allow(), bad = []; for (const a of A) if (a.length < 4 || a[3].length < 12) bad.push('แถวใน ' + ALLOW + ' ผิดรูป ต้องมี ไฟล์ ข้อความผิดพลาด โค้ดก่อน catch และเหตุ: ' + a.join(' | ').slice(0, 120)); for (const h of H) { const d = ids[h.id] || ['?', 0, '']; if (!A.some(a => d[0] === a[0] && h.m.includes(a[1]) && d[2].includes(a[2]))) bad.push(d[0] + ':' + d[1] + ' ' + h.e + ' ' + h.m + ' (เจอใน ' + [...h.by].slice(0, 4).join(' ') + ' ' + h.n + ' ครั้งขึ้นไป) โค้ด …' + d[2].slice(-130)); } return bad; }
+function judge(H, ids) { const A = allow(), bad = []; for (const a of A) if (a.length < 4 || a[3].length < 12) bad.push('แถวใน ' + ALLOW + ' ผิดรูป ต้องมี ไฟล์ ข้อความผิดพลาด โค้ดก่อน catch และเหตุ: ' + a.join(' | ').slice(0, 120)); for (const h of H) { const d = ids[h.id] || ['?', 0, '']; if (!A.some(a => d[0] === a[0] && h.m.includes(a[1]) && d[2].includes(a[2]))) bad.push(d[0] + ':' + d[1] + ' ' + h.e + ' ' + h.m + ' (เจอใน ' + [...h.by].slice(0, 4).join(' ') + ' ' + h.n + ' ครั้งขึ้นไป) โค้ด …' + d[2].slice(-130) + (h.st ? ' | เรียกจาก ' + h.st.replace(/\(?(?:https?|file|blob|about):[^\s)]*?(:\d+:\d+)?\)?(?= <|$)/g, '$1').slice(0, 150) : '')); } return bad; }
 module.exports = { make, suites, play, judge, SKIP };
 if (require.main === module) {
   const av = process.argv.slice(2), S = suites().filter(s => !SKIP.test(s.n)), all = av[0] === '--all' ? /^(\d+)\/(\d+)$/.exec(av[1] || '') : null, want = all ? split(S, +all[2])[+all[1] - 1] : S.filter(s => (av[0] || '').split(',').includes(s.n)); if (!want || !want.length) { console.log('ไม่พบชุดที่เลือก มี ' + S.map(s => s.n).join(' ')); process.exit(2); }

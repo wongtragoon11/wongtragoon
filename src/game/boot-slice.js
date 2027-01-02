@@ -66,13 +66,14 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=window.__
  const hvy=(n,d)=>{try{const T=window.__TH267,h=T&&T.on&&T.m?T.m.thaiState().hv:null;return h&&n-h.at<d+600&&h.d>d*.5?' รับข้อมูล '+h.p:''}catch(e){return ''}};
  const ph=()=>{const w=HOOK.WEL,n=Date.now();return !w||!w.st||n<w.till?'ก่อนเสียงต้อนรับจบ':n-w.till<20000?'ตอนอ่านข้อความ':'หลังอ่านข้อความ'},
   lng=d=>d<2000?'หนึ่งวินาที':d<4000?'สองวินาที':d<8000?'สี่วินาที':'แปดวินาทีขึ้นไป',
-  fzT=()=>{const n=performance.now(),l=FZ.l;FZ.at=Date.now();FZ.l=document.hidden?0:n;
-   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:hvy(n,d)}}}
+  hid=()=>{try{return !!window.__REALHIDDEN()}catch(e){return false}},/* ตัวจริง document.hidden เป็นเท็จเสมอในเกมนี้ (B408-15) */
+  fzT=()=>{const n=performance.now(),l=FZ.l,h=hid();FZ.at=Date.now();FZ.l=h?0:n;
+   if(l&&!h){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:hvy(n,d)}}}
    if(FZ.at-FZ.t0>=FZ.dur)fzEnd()},
   fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const a=FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
   fzGo=()=>{clearInterval(FZ.iv);FZ.l=0;FZ.at=Date.now();FZ.iv=setInterval(fzT,250)};
  FZ.go=fzGo;FZ.end=fzEnd;fzGo();document.addEventListener('visibilitychange',()=>{FZ.l=0});
  try{if((PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame')){FZ.po=new PerformanceObserver(L=>{try{L.getEntries().forEach(e=>{if(e.duration<1000||FZ.la&&FZ.la.d>=e.duration)return;const s=(e.scripts||[]).slice().sort((a,b)=>b.duration-a.duration)[0];FZ.la={d:e.duration,n:s?String(s.sourceFunctionName||s.invoker||'').replace(/[^A-Za-z_.]/g,'').slice(0,24):''}})}catch(x){}});FZ.po.observe({type:'long-animation-frame'})}}catch(e){}
- grd({id:'fz_run',n:N,chk:()=>FZ.done||document.hidden||Date.now()-FZ.at<20000?'':'ตัวจับหน้าเกมค้างไม่เดิน',fix:fzGo});
+ grd({id:'fz_run',n:N,chk:()=>FZ.done||hid()||Date.now()-FZ.at<20000?'':'ตัวจับหน้าเกมค้างไม่เดิน',fix:fzGo});
 })()}catch(e){console.error('BS341',e);try{bugLog('รอบ 341','ตัวกันของการเริ่มเกมไม่สำเร็จ '+(e&&e.message))}catch(x){}}
 //#endregion [game 003160]

@@ -22,7 +22,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const seated=h=>{try{const s=MW.sys.life.L.sit;return !!s&&s.seat==='cine'&&s.kid===h.kid}catch(e){return false}};
  const showOf=(h,n)=>{const P=CP().CINP,s=Math.floor(n/P);return {s,i:h.hl+2*(((s%2)+2)%2),t:n-s*P}};
  const gain=()=>U.h?seated(U.h)?1:.55:0;
- const hold=r=>{if(r&&r.g)U.L.push(r);return r},cut=(r,s)=>{try{const c=HOOK.eng2.c(),T=c.currentTime;r.g.gain.cancelScheduledValues(T);r.g.gain.setValueAtTime(r.g.gain.value,T);r.g.gain.linearRampToValueAtTime(0,T+s);r.s.stop(T+s+.05)}catch(e){}};
+ const hold=r=>{if(r&&r.g)U.L.push(r);return r},cut=(r,s)=>{try{if(!r||!r.g)return;/* แถวผีที่ไม่มีตัวเสียง */const c=HOOK.eng2.c(),T=c.currentTime;r.g.gain.cancelScheduledValues(T);r.g.gain.setValueAtTime(r.g.gain.value,T);r.g.gain.linearRampToValueAtTime(0,T+s);r.s.stop(T+s+.05)}catch(e){}};
  const off=()=>{U.L.forEach(r=>cut(r,.5));U.L=[];U.Q=[];U.amb=null;U.mus='';U.sl=-1;U.i=-1;U.p=0},pl=(f,o)=>{const r=HOOK.envK?HOOK.envK(f,Object.assign({bus:'sfx'},o)):null;if(!r)D.miss++;return hold(r)};
  const vo=id=>{const P=PS(),p=id.split('.')[0];if(!P||!P.VX)return null;const m=P.VX.man[p];if(!m){P.man(p);return null}const i=m.I[id];if(i===undefined)return null;return {p,i,n:'v_'+id,d:m.L[i][5]}};
  /* คำขอใหม่แทรกหน้าคิวถอดรหัสเสมอ จึงขอจากไกลมาใกล้ ประโยคที่ใกล้ที่สุดได้ก่อน */

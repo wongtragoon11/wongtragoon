@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเกมเร็วขึ้นหลังออกรุ่นใหม่ ไม่ต้องโหลดเสียงเดิมซ้ำ">
-<meta name="ipo-build" content="1798903082269">
+<meta name="ipo-build" content="1798905773762">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -2126,7 +2126,7 @@ A.guide=function(){menu('คู่มือเกม',[{t:'วิธีเล่
 function showNews(all){const L=NEWS.filter(n=>all||n.id>(S.newsSeen||0));if(!L.length)return say('ไม่มีประกาศใหม่');L.forEach(n=>say('ประกาศ '+n.d+' : '+n.t));S.newsSeen=Math.max(...NEWS.map(n=>n.id))}
 A.news=function(){showNews(true)};
 A.logout=function(){conf('ออกจากระบบ ใช่ไหม เกมบันทึกให้ก่อนออก',()=>{try{localStorage.removeItem('ipo_rem');localStorage.removeItem('ipo_tok')}catch(e){}save();try{sessionStorage.removeItem('ipo_sess')}catch(e){}say('กำลังออกจากระบบ',1);sfx('logout');setTimeout(()=>{const b=document.getElementById('l_out');if(b&&typeof b.onclick==='function')b.onclick();else location.reload()},650)})};/* F10: ถามยืนยัน Enter ยืนยัน ปุ่มอื่นยกเลิก ยืนยันแล้ว ลบความจำการเข้าสู่ระบบ บันทึกเกม มีเสียงปิดประตู แล้วโหลดหน้าใหม่ (เดิมกดพลาดก็ออกทันที และมีตัวดักซ้อน 2 ชั้น) */
-function autoNew(){const cur={i:Object.keys(I).filter(k=>!I[k].mk),m:Object.keys(MD),n:W.filter(w=>w.npc&&!w.mk).map(w=>w.npc),z:Z.filter(z=>!z.mk).map(z=>z.id)},old=S.snap;S.snap=cur;if(!old)return;const nw=(a,b,f)=>b.filter(x=>!a.includes(x)).map(f);const ni=nw(old.i,cur.i,k=>'ไอเทม '+I[k].n),nm=nw(old.m,cur.m,k=>'อสูร '+MD[k].n),nn=nw(old.n,cur.n,k=>W.find(w=>w.npc===k).n),nz=nw(old.z,cur.z,k=>'แผนที่ '+zn(k)),o=[...ni,...nm,...nn,...nz];
+function autoNew(){const cur={i:Object.keys(I).filter(k=>!I[k].mk),m:Object.keys(MD),n:[...new Set(W.filter(w=>w.npc&&!w.mk&&!w.kid&&!/^mw/.test(w.npc)).map(w=>w.npc))]/* B408-14 นับเฉพาะผู้คนของโลกผู้ฝึกตน เดิมนับม้านั่ง ชั้นวาง และจุดของเมืองที่โหลดทีหลังเป็น ผู้คนใหม่ ประกาศเท็จทุกครั้งที่กลับเข้าเกม */,z:Z.filter(z=>!z.mk).map(z=>z.id)},old=S.snap;S.snap=cur;if(!old)return;const nw=(a,b,f)=>b.filter(x=>!a.includes(x)).map(f);const ni=nw(old.i,cur.i,k=>'ไอเทม '+I[k].n),nm=nw(old.m,cur.m,k=>'อสูร '+MD[k].n),nn=nw(old.n,cur.n,k=>W.find(w=>w.npc===k).n),nz=nw(old.z,cur.z,k=>'แผนที่ '+zn(k)),o=[...ni,...nm,...nn,...nz];
  if(o.length>8){const p=[];if(ni.length)p.push('ไอเทมใหม่ '+ni.length+' อย่าง');if(nm.length)p.push('อสูรใหม่ '+nm.length+' ชนิด');if(nn.length)p.push('ผู้คนใหม่ '+nn.length+' คน');if(nz.length)p.push('แผนที่ใหม่ '+nz.length+' แห่ง');say('ของใหม่ในเกม: '+p.join(' ')+' กด F5 อ่าน');return}
  if(o.length)say('ของใหม่ในเกม: '+o.join(', '))}
 function daily(){const d=new Date(),key=dayKey();if(S.dly===key)return;S.dly=key;const bs=MS.filter(m=>BOSSES.includes(m.k)).map(m=>MD[m.k].n+(m.dead?' เกิดอีก '+Math.max(1,Math.ceil((respMs(m)-(Date.now()-m.dead))/60000))+' นาที':' พร้อมท้า')).join(' / ');say('ข้อความประจำวัน '+d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' : '+TIPS[dayN()%TIPS.length]+' บอส: '+bs)}
@@ -24807,7 +24807,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    s.onended=()=>{vo.dead=1;try{s.disconnect();f.disconnect();g.disconnect();if(p)p.disconnect()}catch(e){}};
    try{const U=AU();if(U&&U.KN&&U.KN.use)U.KN.use[name]=Date.now()}catch(e){}VV[o.k]=(VV[o.k]||0)+1;VV.last=name;return vo}catch(e){VV.err++;MW.er('audio','เริ่มเสียงรถ',e);return null}};
  const vSet=(vo,g,pan,lp)=>{try{const T=vo.g.context.currentTime;vo.g.gain.setTargetAtTime(Math.max(0,Math.min(1.2,g)),T,.07);if(vo.p)vo.p.pan.setTargetAtTime(Math.max(-.95,Math.min(.95,pan)),T,.07);vo.f.frequency.setTargetAtTime(lp,T,.1);vo.gv=g}catch(e){VV.err++}};
- const vStop=(vo,sec)=>{try{if(vo.dead)return;const T=vo.g.context.currentTime,q=sec||.4;vo.g.gain.cancelScheduledValues(T);vo.g.gain.setValueAtTime(vo.g.gain.value,T);vo.g.gain.linearRampToValueAtTime(0,T+q);vo.s.stop(T+q+.05);vo.dead=1;VV.stop++}catch(e){vo.dead=1}};
+ const vStop=(vo,sec)=>{try{if(vo.dead)return;if(!vo.g){vo.dead=1;return}/* แถวผีที่ไม่มีตัวเสียงจริง ตัวซ่อมเก็บออก */const T=vo.g.context.currentTime,q=sec||.4;vo.g.gain.cancelScheduledValues(T);vo.g.gain.setValueAtTime(vo.g.gain.value,T);vo.g.gain.linearRampToValueAtTime(0,T+q);vo.s.stop(T+q+.05);vo.dead=1;VV.stop++}catch(e){vo.dead=1}};
  const vehStopAll=sec=>{VO.forEach(vo=>vStop(vo,sec||.3));VO.clear();EO.forEach(vo=>engStop(vo,sec||.3));EO.clear();TO.forEach(z=>z.stop(sec||.3));TO.clear();VV.on=0};
  /* ความดัง ซ้ายขวา ความทึบของจุด x y (สูตรเดียวกับเสียงตามตำแหน่งของเกม: ใกล้ 10 ก้าวดังเต็ม อยู่หลังเบาลงและทึบ ไกลเกิน 60 ก้าวทึบลง) */
  const posOf=(x,y,R)=>{const p=HOOK.spAt?HOOK.spAt(x,y,R):null;if(!p)return null;const dx=x-S.x,dy=y-S.y,d=Math.hypot(dx,dy),fx=DX[S.f]||0,fy=DY[S.f]||0,fl=Math.hypot(fx,fy)||1,fw=d>.5?(dx*fx+dy*fy)/(d*fl):1;
@@ -24826,7 +24826,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const engV=v=>.72+.28*Math.max(0,Math.min(1,(+v||0)/8));/* จอดเดินเบาเบากว่าตอนวิ่งเล็กน้อย (เท่าเสียงเดินเบาเดิม) */
  /* เลื่อนค่าจากค่าปัจจุบันไปค่าใหม่เป็นเส้นตรงใน d วินาที จำค่าเองไม่ถามเบราว์เซอร์ (บางเบราว์เซอร์คืนค่าที่กำลังเลื่อนไม่ถูก) */
  const glide=(vo,k,pr,to,T,d)=>{const m=vo[k],cur=m?m.a+(m.b-m.a)*Math.max(0,Math.min(1,(T-m.t)/m.d)):pr.value;pr.cancelScheduledValues(T);pr.setValueAtTime(cur,T);pr.linearRampToValueAtTime(to,T+d);vo[k]={a:cur,b:to,t:T,d}};
- const engStop=(vo,sec)=>{try{if(vo.dead)return;const T=vo.g.context.currentTime,d=sec||.8;glide(vo,'mg',vo.g.gain,0,T,d);vo.s.stop(T+d+.05);vo.dead=1;VV.stop++}catch(e){vo.dead=1}};
+ const engStop=(vo,sec)=>{try{if(vo.dead)return;if(!vo.g){vo.dead=1;return}const T=vo.g.context.currentTime,d=sec||.8;glide(vo,'mg',vo.g.gain,0,T,d);vo.s.stop(T+d+.05);vo.dead=1;VV.stop++}catch(e){vo.dead=1}};
  const engSet=(vo,q)=>{try{/* ตำแหน่งที่รถจะไปถึงในรอบถัดไป เสียงเลื่อนไปหาจุดนั้นต่อเนื่อง ไม่ขยับเป็นขั้นทุก 0.25 วินาที */const p=posOf(q.x+(+q.hx||0)*(+q.v||0)*EGD,q.y+(+q.hy||0)*(+q.v||0)*EGD,ROFF+5)||posOf(q.x,q.y,ROFF+5),T=vo.g.context.currentTime,fi=Math.max(.15,Math.min(1,(Date.now()-vo.t+240)/(vo.fd||900)));
    const g=p?Math.max(0,Math.min(1,vo.eg*(q.cv?1:engV(q.v))*p.g*fi)):0;glide(vo,'mg',vo.g.gain,g,T,EGD);if(vo.p&&p)glide(vo,'mp',vo.p.pan,Math.max(-.95,Math.min(.95,p.pan)),T,EGD);if(p)vo.f.frequency.setTargetAtTime(p.lp,T,.1);vo.s.playbackRate.setTargetAtTime(engRq(q),T,q.cv?.1:.3);vo.gv=g}catch(e){VV.err++}};
  /* คันที่ได้เสียง = คันที่ใกล้ที่สุด eMax คัน คันที่ดังอยู่แล้วได้แต้มต่อ 6 ก้าว (ไม่สลับไปมา) คันที่วิ่งผ่านไปแล้วถอยลำดับ 8 ก้าว คันที่กำลังเข้ามาจึงได้เสียงตั้งแต่ยังไกล จุดสลับอยู่ที่คันไกลสุดซึ่งเบา คันใกล้ไม่ถูกตัด */
@@ -34776,7 +34776,7 @@ yield 0;
  const seaT=id=>{const c=FSEA.find(q=>q.k===String(id||'').slice(0,2)),y=2000+ +String(id||'').slice(2);return c&&y>2000?ms(y+'-'+c.a):0};/* วันเริ่มของฤดูที่จดไว้ในเซฟ */
  /* ขึ้นฤดูใหม่ วันใหม่ รอบใหม่: ล้างเฉพาะตอนเวลาเดินหน้า วันถอยหลัง (นาฬิกาเซิร์ฟเวอร์ปรับ) ไม่ล้าง จึงรับซ้ำไม่ได้ ฉายาที่ได้แล้วอยู่ตลอด */
  const roll=()=>{const f=F(),t=now(),s=seaAt(t);if(!s)return f;if(f.g!==s.id&&seaT(f.g)<s.a){const k={tt:f.tt,ts:f.ts,o:f.o};Object.assign(f,F0(),k,{g:s.id})}const d=ymd(t);if(d>f.d){f.d=d;f.nb=0;f.qd=0;f.c={};f.b1={}}const r=rnd(t);if(r>f.r){f.r=r;f.bx=[]}return f};
- const opt=k=>(F().o[k]===0?0:1),cnt=k=>F().c[k]|0,add1=(o,k,n)=>{o[k]=Math.min(99999,(o[k]|0)+(n||1))};
+ const opt=k=>{const o=F().o;return o&&o[k]===0?0:1},cnt=k=>F().c[k]|0,add1=(o,k,n)=>{o[k]=Math.min(99999,(o[k]|0)+(n||1))};
  /* ---------- โลกและการยืน ---------- */
  const mwIn=()=>{try{return !!(PV9.__MW&&PV9.__MW.inMw)}catch(e){return false}},mwST=()=>{try{const T=PV9.__MW.sys.state.ST;return T&&T.has()?T:null}catch(e){return null}},ti=()=>Math.max(0,Math.min(4,Math.floor((S.step|0)/10)));
  const foot=()=>{try{return S.hp>0&&!S.fl&&!(S.alt>0)&&!S.med&&!(typeof TB!=='undefined'&&TB.on)&&!(typeof auto!=='undefined'&&auto)&&!(PV9.__MWRIDE&&PV9.__MWRIDE())}catch(e){return false}};
@@ -35212,7 +35212,8 @@ yield 0;
 const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),lastG:Date.now(),iv:0,err:0,n:0,gone:0,disc:false,dUsed:0,P:'ipo_run_',TK:'ipo_runs',DK:'ipo_rundie',gap:0};
 (()=>{const R=RUN301,now=()=>Date.now();
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){R.err++;return false}},del=k=>{try{localStorage.removeItem(k);return true}catch(e){return false}};
- const vis=()=>{try{return document.visibilityState==='hidden'?0:1}catch(e){return 1}};
+ /* รอบ 408 (B408-15): เกมตั้งให้ document.hidden เป็นเท็จและ visibilityState เป็น visible เสมอ (รอบ 49 เกมไม่หลับตอนจอดับ) ถามตรงๆ จึงได้ว่าเปิดอยู่ทุกครั้ง สลับไปแอปอื่นแล้วโดนระบบปิดถูกนับเป็นเกมปิดเองตอนกำลังเล่นทั้งหมด งานวัดทุกงานต้องถามตัวจริงที่ __REALHIDDEN */
+ const hid=()=>{try{const f=PV9.__REALHIDDEN;return typeof f==='function'?f():document.hidden}catch(e){return false}},vis=()=>hid()?0:1;let hz=1;/* พักจอมาตั้งแต่ตัวนับครั้งก่อนไหม */
  R.tot=()=>{const t=rd(R.TK);return Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0)?t:[0,0,0,0,0]};
  /* รอบ 403 กล่องดำ: สภาพของหน้านี้ตอนชีพจรล่าสุด [หน่วยความจำของโปรแกรม MB (-1 เครื่องไม่บอก) เสียงที่ถอดค้างไว้ วินาที จำนวนชิ้นบนหน้าเว็บ เปิดมากี่นาที ช่วงที่หน้าเกมหยุดนิ่งนานสุดใน 30 วินาทีหลัง มิลลิวินาที] กับที่อยู่ในเกม ปิดไปเองเมื่อไร ครั้งถัดไปส่งค่านี้ให้เซิร์ฟเวอร์ จะได้รู้ว่าเครื่องเต็ม ค้าง หรือเรื่องอื่น ไม่มีชื่อผู้เล่น */
  R.box=()=>{const I=(f,d)=>{try{const v=f();return Number.isFinite(v)?Math.max(-1,Math.min(9999999,Math.round(v))):d}catch(e){return d}};let z='';try{z=String((zoneAt(S.x,S.y)||{}).id||'').slice(0,16)}catch(e){}
@@ -35228,12 +35229,12 @@ const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),last
  /* ส่งไปกับรายงานรายเครื่อง (state ใน game-core.js): [ตอนกำลังแสดงอยู่ ตอนพักจอ ถูกเบราว์เซอร์เก็บ นาทีที่ผ่านมาของครั้งล่าสุด (-1 ไม่เคย) ชนิดของครั้งล่าสุด] */
  R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);const q=rd(R.DK);return Object.assign({cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]},R.boxOk(q)?{cd:q.x,cz:(q.z||'-')+' '+q.b}:{})};
  R.arm=()=>{clearInterval(R.iv);R.iv=setInterval(()=>{try{R.beatNow()}catch(e){}},5000);R.beatNow()};
- /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{const n=performance.now(),d=n-l-1000;l=n;G.push(document.hidden?0:Math.max(0,d));if(G.length>30)G.shift();R.gap=Math.max(...G)},1000)}
+ /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{const n=performance.now(),d=n-l-1000;l=n;const h=hid();G.push(h||hz?0:Math.max(0,d));hz=h?1:0;/* เบราว์เซอร์หน่วงตัวนับเองตอนพักจอ ไม่ใช่เกมค้าง */if(G.length>30)G.shift();R.gap=Math.max(0,...G)},1000)}
  R.dead=n=>R.ok&&!R.gone&&n-Math.max(R.beat,R.wake,R.t0)>20000;
  try{R.key=R.P+(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,16);R.disc=!!document.wasDiscarded;R.ok=wr(R.key,{t:now(),v:vis()})}catch(e){R.ok=false}
  if(R.ok){try{R.scan()}catch(e){}R.arm();setTimeout(()=>{try{R.scan()}catch(e){}},25000);setTimeout(()=>{try{R.scan()}catch(e){}},160000);
   addEventListener('pagehide',()=>{R.gone=1;del(R.key)});addEventListener('pageshow',ev=>{if(ev&&ev.persisted&&R.gone){R.gone=0;R.beatNow()}});
-  document.addEventListener('visibilitychange',()=>{try{R.beatNow()}catch(e){}})}
+  document.addEventListener('visibilitychange',()=>{try{hz=1;R.beatNow()}catch(e){}})}R.hid=hid;
  CHK.push(()=>{const o=[],n=now();if(n-R.lastG>8000)R.wake=n;R.lastG=n;/* หน้าเกมเพิ่งตื่น ไม่ฟ้อง (เช็คลิสต์ข้อ 42 และ 69) */if(R.dead(n))o.push('ตัวจดการปิดเกม: หยุดเดิน');try{const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5||c.some(v=>!Number.isInteger(v)||v<-1||v>1e6)||!R.boxOk(R.box()))o.push('ตัวจดการปิดเกม: ค่าที่รายงานผิดรูป')}catch(e){o.push('ตัวจดการปิดเกม: อ่านยอดไม่ได้')}return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const n=now();if(R.dead(n)){R.arm();fx.push(['run301','ตัวจดการปิดเกมหยุดเดิน เริ่มใหม่แล้ว'])}const t=rd(R.TK);if(t!==null&&!(Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0))){del(R.TK);fx.push(['run301t','ยอดของตัวจดการปิดเกมเสีย ล้างแล้วเริ่มนับใหม่'])}const q=rd(R.DK);if(q!==null&&!R.boxOk(q)){del(R.DK);fx.push(['run301d','สภาพก่อนปิดเกมที่จดไว้เสีย ล้างแล้ว'])}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const n=1e12,J=R.judge;if(J({t:n-30000,v:1},n,false)!==1||J({t:n-30000,v:0},n,false)!==0||J({t:n-200000,v:0},n,false)!==2||J({t:n-5000,v:1},n,false)!==0||J({t:n-30000,v:1},n,true)!==3||J(null,n,false)!==-1||J({t:n-8*864e5,v:1},n,false)!==-1||J({t:n+120000,v:1},n,false)!==-1)is.push('รอบ 301: ตัวจดการปิดเกมตัดสินผิด');const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5)is.push('รอบ 301: ตัวจดการปิดเกมรายงานผิดรูป')}catch(e){is.push('รอบ 301: ตัวตรวจตอนเริ่มของตัวจดการปิดเกมทำงานพลาด')}});
@@ -35851,14 +35852,15 @@ try{(()=>{const N='เริ่มเกมทีละช่วง',B=PV9.__BT3
  const hvy=(n,d)=>{try{const T=PV9.__TH267,h=T&&T.on&&T.m?T.m.thaiState().hv:null;return h&&n-h.at<d+600&&h.d>d*.5?' รับข้อมูล '+h.p:''}catch(e){return ''}};
  const ph=()=>{const w=HOOK.WEL,n=Date.now();return !w||!w.st||n<w.till?'ก่อนเสียงต้อนรับจบ':n-w.till<20000?'ตอนอ่านข้อความ':'หลังอ่านข้อความ'},
   lng=d=>d<2000?'หนึ่งวินาที':d<4000?'สองวินาที':d<8000?'สี่วินาที':'แปดวินาทีขึ้นไป',
-  fzT=()=>{const n=performance.now(),l=FZ.l;FZ.at=Date.now();FZ.l=document.hidden?0:n;
-   if(l&&!document.hidden){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:hvy(n,d)}}}
+  hid=()=>{try{return !!PV9.__REALHIDDEN()}catch(e){return false}},/* ตัวจริง document.hidden เป็นเท็จเสมอในเกมนี้ (B408-15) */
+  fzT=()=>{const n=performance.now(),l=FZ.l,h=hid();FZ.at=Date.now();FZ.l=h?0:n;
+   if(l&&!h){const d=n-l-250;if(d>=1000&&d<60000){FZ.n++;if(d>FZ.mx){FZ.mx=d;FZ.w=ph();FZ.job=n-J.t<d+600&&J.d>d*.5?J.n:hvy(n,d)}}}
    if(FZ.at-FZ.t0>=FZ.dur)fzEnd()},
   fzEnd=()=>{clearInterval(FZ.iv);FZ.iv=0;FZ.done=1;try{if(FZ.po)FZ.po.disconnect()}catch(e){}if(FZ.mx>=1000){const a=FZ.la&&FZ.la.d>FZ.mx*.5?FZ.la.n:'';FZ.say='หลังเข้าเกม '+FZ.w+' '+lng(FZ.mx)+(FZ.job?' งาน'+FZ.job:'')+(a?' ฟังก์ชัน '+a:'');bugLog('หน้าเกมค้าง',FZ.say)}},
   fzGo=()=>{clearInterval(FZ.iv);FZ.l=0;FZ.at=Date.now();FZ.iv=setInterval(fzT,250)};
  FZ.go=fzGo;FZ.end=fzEnd;fzGo();document.addEventListener('visibilitychange',()=>{FZ.l=0});
  try{if((PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame')){FZ.po=new PerformanceObserver(L=>{try{L.getEntries().forEach(e=>{if(e.duration<1000||FZ.la&&FZ.la.d>=e.duration)return;const s=(e.scripts||[]).slice().sort((a,b)=>b.duration-a.duration)[0];FZ.la={d:e.duration,n:s?String(s.sourceFunctionName||s.invoker||'').replace(/[^A-Za-z_.]/g,'').slice(0,24):''}})}catch(x){}});FZ.po.observe({type:'long-animation-frame'})}}catch(e){}
- grd({id:'fz_run',n:N,chk:()=>FZ.done||document.hidden||Date.now()-FZ.at<20000?'':'ตัวจับหน้าเกมค้างไม่เดิน',fix:fzGo});
+ grd({id:'fz_run',n:N,chk:()=>FZ.done||hid()||Date.now()-FZ.at<20000?'':'ตัวจับหน้าเกมค้างไม่เดิน',fix:fzGo});
 })()}catch(e){console.error('BS341',e);try{bugLog('รอบ 341','ตัวกันของการเริ่มเกมไม่สำเร็จ '+(e&&e.message))}catch(x){}}
 yield 0;
 {const SP={s:'',M:null,job:'',nm:'',busy:0,t:0,n:0,bad:0,last:''};HOOK.sp349=SP;const TT='จัดการเซิร์ฟเวอร์',WAIT=25000;
@@ -38847,7 +38849,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const seated=h=>{try{const s=MW.sys.life.L.sit;return !!s&&s.seat==='cine'&&s.kid===h.kid}catch(e){return false}};
  const showOf=(h,n)=>{const P=CP().CINP,s=Math.floor(n/P);return {s,i:h.hl+2*(((s%2)+2)%2),t:n-s*P}};
  const gain=()=>U.h?seated(U.h)?1:.55:0;
- const hold=r=>{if(r&&r.g)U.L.push(r);return r},cut=(r,s)=>{try{const c=HOOK.eng2.c(),T=c.currentTime;r.g.gain.cancelScheduledValues(T);r.g.gain.setValueAtTime(r.g.gain.value,T);r.g.gain.linearRampToValueAtTime(0,T+s);r.s.stop(T+s+.05)}catch(e){}};
+ const hold=r=>{if(r&&r.g)U.L.push(r);return r},cut=(r,s)=>{try{if(!r||!r.g)return;/* แถวผีที่ไม่มีตัวเสียง */const c=HOOK.eng2.c(),T=c.currentTime;r.g.gain.cancelScheduledValues(T);r.g.gain.setValueAtTime(r.g.gain.value,T);r.g.gain.linearRampToValueAtTime(0,T+s);r.s.stop(T+s+.05)}catch(e){}};
  const off=()=>{U.L.forEach(r=>cut(r,.5));U.L=[];U.Q=[];U.amb=null;U.mus='';U.sl=-1;U.i=-1;U.p=0},pl=(f,o)=>{const r=HOOK.envK?HOOK.envK(f,Object.assign({bus:'sfx'},o)):null;if(!r)D.miss++;return hold(r)};
  const vo=id=>{const P=PS(),p=id.split('.')[0];if(!P||!P.VX)return null;const m=P.VX.man[p];if(!m){P.man(p);return null}const i=m.I[id];if(i===undefined)return null;return {p,i,n:'v_'+id,d:m.L[i][5]}};
  /* คำขอใหม่แทรกหน้าคิวถอดรหัสเสมอ จึงขอจากไกลมาใกล้ ประโยคที่ใกล้ที่สุดได้ก่อน */

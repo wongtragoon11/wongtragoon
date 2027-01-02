@@ -46,7 +46,7 @@
  const seaT=id=>{const c=FSEA.find(q=>q.k===String(id||'').slice(0,2)),y=2000+ +String(id||'').slice(2);return c&&y>2000?ms(y+'-'+c.a):0};/* วันเริ่มของฤดูที่จดไว้ในเซฟ */
  /* ขึ้นฤดูใหม่ วันใหม่ รอบใหม่: ล้างเฉพาะตอนเวลาเดินหน้า วันถอยหลัง (นาฬิกาเซิร์ฟเวอร์ปรับ) ไม่ล้าง จึงรับซ้ำไม่ได้ ฉายาที่ได้แล้วอยู่ตลอด */
  const roll=()=>{const f=F(),t=now(),s=seaAt(t);if(!s)return f;if(f.g!==s.id&&seaT(f.g)<s.a){const k={tt:f.tt,ts:f.ts,o:f.o};Object.assign(f,F0(),k,{g:s.id})}const d=ymd(t);if(d>f.d){f.d=d;f.nb=0;f.qd=0;f.c={};f.b1={}}const r=rnd(t);if(r>f.r){f.r=r;f.bx=[]}return f};
- const opt=k=>(F().o[k]===0?0:1),cnt=k=>F().c[k]|0,add1=(o,k,n)=>{o[k]=Math.min(99999,(o[k]|0)+(n||1))};
+ const opt=k=>{const o=F().o;return o&&o[k]===0?0:1},cnt=k=>F().c[k]|0,add1=(o,k,n)=>{o[k]=Math.min(99999,(o[k]|0)+(n||1))};
  /* ---------- โลกและการยืน ---------- */
  const mwIn=()=>{try{return !!(window.__MW&&window.__MW.inMw)}catch(e){return false}},mwST=()=>{try{const T=window.__MW.sys.state.ST;return T&&T.has()?T:null}catch(e){return null}},ti=()=>Math.max(0,Math.min(4,Math.floor((S.step|0)/10)));
  const foot=()=>{try{return S.hp>0&&!S.fl&&!(S.alt>0)&&!S.med&&!(typeof TB!=='undefined'&&TB.on)&&!(typeof auto!=='undefined'&&auto)&&!(window.__MWRIDE&&window.__MWRIDE())}catch(e){return false}};
