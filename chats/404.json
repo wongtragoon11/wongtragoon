@@ -22,10 +22,11 @@
   "tools/itemscan-notes.json",
   "tools/precheck.js",
   "tools/tests-r209/r318/t_friend318.js",
+  "tools/tests-r209/r392/t_seat392.js",
   "tools/tests-r209/r404/t_climb404.js",
   "tools/tests-r209/r404/t_solo404.js"
  ],
- "t": 1798888834716,
+ "t": 1798891004535,
  "branch": "round404",
- "sha": "1fdd3faebf8e"
+ "sha": "99654f01f0c3"
 }
