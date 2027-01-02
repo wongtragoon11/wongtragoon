@@ -37,9 +37,10 @@
   "tools/tests-r209/r403/t_golive403.js",
   "tools/tests-r209/r406/t_pack406.js",
   "tools/tests-r209/r406/t_snd406.js",
-  "tools/testwords.js"
+  "tools/testwords.js",
+  "server/test/t_seal283.js"
  ],
- "t": 1798896588349,
+ "t": 1798898442891,
  "branch": "round406",
  "sha": "6027a45161c5"
 }
