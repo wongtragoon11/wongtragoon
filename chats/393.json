@@ -4,11 +4,22 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/panel-do.sh",
+  "server/panel/ops.js",
   "server/rules/biz-rules.js",
   "server/src/biz.js",
+  "server/src/link.js",
+  "server/src/owner.js",
+  "server/src/server.js",
+  "server/src/watch.js",
+  "server/test/t_back395.js",
   "server/test/t_bizsrv384.js",
   "server/test/t_bizvis393.js",
   "src/game/audio-engine.js",
+  "src/game/entry-watch.js",
+  "src/game/festival-system.js",
+  "src/game/game-core.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
   "src/modern/core/engine.js",
@@ -27,8 +38,11 @@
   "src/modern/systems/trafficSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/gate.js",
+  "tools/golive.js",
   "tools/precheck.js",
   "tools/realtouch.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r331/t_item331.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r378/t_cars378.js",
@@ -37,9 +51,10 @@
   "tools/tests-r209/r384/t_biz384.js",
   "tools/tests-r209/r388/t_ride388.js",
   "tools/tests-r209/r390/t_line390.js",
-  "tools/tests-r209/r393/t_shop393.js"
+  "tools/tests-r209/r393/t_shop393.js",
+  "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798857853403,
+ "t": 1798857973821,
  "branch": "round393",
- "sha": "ab85f0f115c9"
+ "sha": "23a65b9ab567"
 }
