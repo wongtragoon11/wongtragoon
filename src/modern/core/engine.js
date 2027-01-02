@@ -50,7 +50,7 @@ try{(()=>{
    if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};
  const each=(f,a,b)=>{for(const n of NEED){const s=MW.sys[n];if(!s||typeof s[f]!=='function'||(s.inEar&&(f==='enter'||f==='leave')))continue;try{s[f](a,b)}catch(e){MW.er(n,f,e)}}};
  /* รอบ 318 ส่องกล้อง: ระบบที่ลงทะเบียน inEar (ระบบเสียง) เข้าและออกโลกปัจจุบันตามหู ไม่ใช่ตามตัว ปกติหูอยู่ที่ตัวจึงเหมือนเดิมทุกอย่าง aIn = ตอนนี้ระบบเสียงอยู่ในโลกปัจจุบันหรือไม่ */
- const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;if(!EAR.on)try{const U=window.__AUDIO;if(U&&U.knWorld)U.knWorld()}catch(e){MW.er('engine','คืนเสียงของโลกเดิม',e)}/* B393-03 */for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
+ const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;if(!EAR.on)try{const U=window.__AUDIO;if(U&&U.knWorld)U.knWorld(h&&MW.sys.audio&&MW.sys.audio.keep9?MW.sys.audio.keep9():[])}catch(e){MW.er('engine','คืนเสียงของโลกเดิม',e)}/* B393-03 */for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
    if(EAR.on)for(const n of NEED){const s=MW.sys[n];if(s&&typeof s.ear==='function')try{EAR.at(s.ear,now)}catch(e){MW.er(n,'ear',e)}}};
  /* ทะเบียนตัวกัน */
  MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0,nw:/news/.test(id)?1:0,nq:0,sf:o.sf||0,ft:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
