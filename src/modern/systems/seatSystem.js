@@ -38,7 +38,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* มีคนนั่งตรงนั้นอยู่แล้วไหม (ผู้เล่นคนอื่นที่เครื่องนี้เห็น) */
  const busyC=(x,y)=>{try{const U9=window.__AUDIO,O=U9&&U9.SPA&&U9.SPA.others,n=Date.now();return !!O&&Object.keys(O).some(k=>{const o=O[k];return !!o&&!o.ab&&n-(o.seenT||0)<15000&&o.x===x&&o.y===y})}catch(e){return false}};
  /* ที่นั่งที่กด Z แล้วนั่งได้ตอนนี้ [x,y,ข้อมูล] หรือ null  อยู่บนของนั้นก่อน แล้วที่นั่งที่ติดตัว (เตียงต้องขึ้นไปก่อน) ตั๋วหนังเลขตรงได้ก่อน */
- const find=()=>{try{const c=at(S.x,S.y);if(c)return [S.x,S.y,c];let b=null,bs=9;const tk=CPL()&&CPL().TKT?CPL().TKT():null;N8.forEach((d,i)=>{const x=S.x+d[0],y=S.y+d[1],q=at(x,y);if(!q||q.c==='bed')return;let s=i<4?1:2;if(q.c==='cine'&&tk){const m=cineAt(x,y,q);if(m&&m.hl===tk.hl&&m.row===tk.row&&m.no===tk.no)s=0}if(s<bs){bs=s;b=[x,y,q]}});if(b)return b;const p=ptAt();return p?[p.x,p.y,p.q]:null}catch(e){bad('หาที่นั่ง',e);return null}};
+ const find=()=>{try{const c=at(S.x,S.y);if(c)return [S.x,S.y,c];let b=null,bs=9;const tk=CPL()&&CPL().TKT?CPL().TKT():null;N8.forEach((d,i)=>{const x=S.x+d[0],y=S.y+d[1],q=at(x,y);if(!q||q.c==='bed')return;let s=i<4?1:2;if(q.c==='cine'&&tk){const m=cineAt(x,y,q);if(m&&m.hl===tk.hl&&m.row===tk.row&&m.no===tk.no)s=0}if(s<bs){bs=s;b=[x,y,q]}});if(b)return b;const p=ptAt();if(p)return [p.x,p.y,p.q];const N9=MW.sys.line,w9=N9&&N9.seatAt?N9.seatAt():null;return w9?[w9.x,w9.y,N9.seatQ(w9)]:null/* รอบ 393: เบาะรถไฟฟ้าและม้านั่งชานชาลา */}catch(e){bad('หาที่นั่ง',e);return null}};
  const bedBy=()=>N8.map(d=>{const q=at(S.x+d[0],S.y+d[1]);return q&&q.c==='bed'?{x:S.x+d[0],y:S.y+d[1]}:null}).find(Boolean)||null;
  const can=()=>{try{const L=LF();if(!MW.inMw||L&&L.L&&L.L.sit||MW.aboard())return '';const f=find();return f?(f[2].c==='bed'?'นอนลง':'นั่งลง'):''}catch(e){return ''}};
  /* ---------- โรงหนัง: แถวและเลขที่นั่งจากผังจริง หมุนอาคารแล้วยังถูก ---------- */
@@ -114,7 +114,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const selfT=()=>{const F=[],Q=(c,w)=>{if(!c)F.push(w)};try{const A=AUS();for(const c in CL){const q=CL[c];Q(q.s.length&&q.u.length&&q.sf&&q.pn,'ชนิดที่นั่งไม่ครบ '+c);if(A&&A.GRP9)q.s.concat(q.u).forEach(a=>Q(!!A.GRP9[a[0]],'ไม่มีชุดเสียง '+a[0]))}if(A&&A.PLA9)CODES.forEach(c=>Q(!!A.PLA9[c],'รหัสเสียงให้คนรอบตัวไม่ครบ '+c));
    const P=MW.sys.cplan;if(P&&P.K)Object.keys(P.K).forEach(k=>{const d=P.K[k],wall=d.M.some(r=>r.includes('%'));if(!wall)return;Object.keys(d.L).forEach(ch=>{const l=d.L[ch];if((l[2]==='bed'||l[2]==='sofa')&&d.M.some(r=>r.includes(ch)))Q(l[3]&&l[3].ind===1,'ชุด '+k+' ที่นั่งในอาคารไม่บอกว่าอยู่ในอาคาร')})});
    ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))})}catch(e){F.push('ข้อทดสอบพัง '+e.message)}return F};
- MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,rise,key,ctx,gate,surf,where,posT,eatNo,nap9:tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
+ MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,sitOn,rise,key,ctx,gate,surf,where,posT,eatNo,nap9:tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
   init:()=>{put();gPut()},start:()=>{put()},leave:()=>{U.ed=null;U.rn='';U.e.k=''},
   tick:now=>{if(now-(U.nT||0)>=2000){U.nT=now;gPut();nPut()}if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ที่นั่ง: '+w))}catch(e){is.push('โลกปัจจุบัน ที่นั่ง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});

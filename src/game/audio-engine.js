@@ -4106,7 +4106,7 @@ try{(()=>{
  const swInit=()=>{try{const Z0=Z.slice(),ZI={};Z0.forEach(z=>{ZI[z.id]=z});const IK=Object.keys(I),SKK=Object.keys(SK),MDK=Object.keys(MD),KK=Object.keys(KEYS),N0=NEWS.slice(),M0=MAIN.slice(),R0=R.slice();
    const DYN=/^(sh|shplan|shr|shdoor|shst|rmd|ai|hm|pw)/;const W0=W.filter(w=>w&&!Object.keys(w).some(k=>DYN.test(k)));
    SW.cats=[
-    {n:'เขต',c:3,len:Z0.length,id:i=>Z0[i].id,ok:i=>{const z=Z0[i];return typeof z.id==='string'&&z.id.length>0&&z.id.length<=40&&nameOk2(z.n)&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)&&z.r[2]>z.r[0]&&z.r[3]>z.r[1]&&Z.includes(z)}},
+    {n:'เขต',c:3,len:Z0.length,id:i=>Z0[i].id,ok:i=>{const z=Z0[i];return typeof z.id==='string'&&z.id.length>0&&z.id.length<=40&&nameOk2(z.n)&&Array.isArray(z.r)&&z.r.length===4&&z.r.every(v=>Number.isFinite(v)&&v>=0)&&z.r[2]>z.r[0]&&z.r[3]>z.r[1]&&(Z.includes(z)||z.mk===1||z.gone===1)/* รอบ 390 (B390-08): เขตที่ผู้บงการสร้างเองและสถานีของมัน ถอนได้ระหว่างเล่น ไม่ใช่ข้อมูลเสีย */}},
     {n:'ไอเทม',c:2,len:IK.length,id:i=>IK[i],ok:i=>{const x=I[IK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
     {n:'วิชา',c:2,len:SKK.length,id:i=>SKK[i],ok:i=>{const x=SK[SKK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
     {n:'อสูร',c:2,len:MDK.length,id:i=>MDK[i],ok:i=>{const x=MD[MDK[i]];return !!x&&nameOk2(x.n)&&numsOk(x)}},
