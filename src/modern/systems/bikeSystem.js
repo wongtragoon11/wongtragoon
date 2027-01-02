@@ -237,7 +237,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT16)){G.push([TT16,G16.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)&&!G.some(x=>x&&x[0]===TT15)){G.push([TT15,G15.slice()]);f++}}catch(e){}
   try{const G=window.__GDX;if(Array.isArray(G)){const e=G.find(x=>x&&x[0]===TT13);if(!e){G.push([TT13,G13.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==G13.length||e[1].some((t,i)=>t!==G13[i])){e[1]=G13.slice();f++}}}catch(e){}return f};
- const ride=()=>{if(B.on)return 1;try{if(MW.sys.sgnl&&MW.sys.sgnl.onBus())return 1}catch(e){}/* รอบ 378: นั่งรถเมล์ */try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 1}catch(e){}/* รอบ 223: นั่งในรถยนต์เช่าก็ไม่มีเสียงเท้า */try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
+ const ride=()=>{if(B.on)return 1;try{if(MW.sys.ride&&MW.sys.ride.on())return 1}catch(e){}/* รอบ 378 388: นั่งรถรับส่ง */try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 1}catch(e){}/* รอบ 223: นั่งในรถยนต์เช่าก็ไม่มีเสียงเท้า */try{const P9=MW.sys.phone;return P9&&P9.riding&&P9.riding()?1:0}catch(e){return 0}};/* รอบ 219: นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่ก็ไม่มีเสียงเท้า */
  const selfT=()=>{const E=[],T=(c,m)=>{if(!c)E.push(m)};
   T(DIRN.length===8&&BT.length===3&&BT.every(b=>[-1,1,2,3,4].every(g=>b.sp[g]>0)&&b.sp[4]<b.sp[1]&&!!b.E&&!!b.hn&&!!b.n),'ตารางรถ ความเร็ว หรือทิศผิด');
   T(fOf(0,-1)===0&&fOf(1,0)===2&&fOf(0,1)===4&&fOf(-1,0)===6&&fOf(2,2)===-1,'แปลงทิศผิด');

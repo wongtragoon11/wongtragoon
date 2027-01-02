@@ -259,7 +259,7 @@
 | 002470 | ui-manager.js | 1446 | 15K | รอบ 203 (5 ธ.ค. 2569 ผู้บงการสั่ง "จัดเมนูโทรศัพท์ให้เล่นง่ายๆ คุณไปทดสอบเล่นดู มันย… |
 | 002480 | audio-engine.js | 4284 | 12K | รอบ 204 (5 ธ.ค. 2569 ผู้บงการสั่ง "ไปค้นเสียงในเว็บฟรี แล้วก็เสียงพื้นใหม่ด้วย เสียง… |
 | 002490 | modern-world.js | 76 | 5K | หัวบล็อกโลกปัจจุบันและโลกมนุษย์ (คอมเมนต์สรุปทุกรอบ) ไฟล์ต้นฉบับอยู่ใน src/modern/ |
-| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 17K | ดึงไฟล์ src/modern/core/engine.js |
+| 002500 | src/modern/core/engine.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/core/engine.js |
 | 002510 | src/modern/systems/goodsSystem.js | ทั้งไฟล์ | 69K | ดึงไฟล์ src/modern/systems/goodsSystem.js |
 | 002520 | src/modern/core/stateManager.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/core/stateManager.js |
 | 002530 | src/modern/systems/worldSystem.js | ทั้งไฟล์ | 74K | ดึงไฟล์ src/modern/systems/worldSystem.js |
@@ -276,7 +276,7 @@
 | 002640 | src/modern/systems/shopSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/shopSystem.js |
 | 002650 | src/modern/systems/jobSystem.js | ทั้งไฟล์ | 26K | ดึงไฟล์ src/modern/systems/jobSystem.js |
 | 002660 | src/modern/systems/careerSystem.js | ทั้งไฟล์ | 55K | ดึงไฟล์ src/modern/systems/careerSystem.js |
-| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 93K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
+| 002670 | src/modern/systems/trafficSystem.js | ทั้งไฟล์ | 103K | ดึงไฟล์ src/modern/systems/trafficSystem.js |
 | 002680 | src/modern/systems/citizenSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/citizenSystem.js |
 | 002690 | src/modern/systems/homeSystem.js | ทั้งไฟล์ | 53K | ดึงไฟล์ src/modern/systems/homeSystem.js |
 | 002700 | src/modern/systems/bikeSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/bikeSystem.js |
@@ -290,7 +290,7 @@
 | 002739 | src/modern/systems/isleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/isleSystem.js |
 | 002740 | modern-world.js | 169 | 59 | ท้ายบล็อกโลกปัจจุบันและโลกมนุษย์ |
 | 002741 | src/modern/systems/capitalSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/capitalSystem.js |
-| 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/signalSystem.js |
+| 002742 | src/modern/systems/signalSystem.js | ทั้งไฟล์ | 12K | ดึงไฟล์ src/modern/systems/signalSystem.js |
 | 002743 | src/modern/systems/peopleSystem.js | ทั้งไฟล์ | 35K | ดึงไฟล์ src/modern/systems/peopleSystem.js |
 | 002744 | src/modern/systems/tyreSystem.js | ทั้งไฟล์ | 31K | ดึงไฟล์ src/modern/systems/tyreSystem.js |
 | 002745 | src/modern/systems/farmSystem.js | ทั้งไฟล์ | 40K | ดึงไฟล์ src/modern/systems/farmSystem.js |
@@ -342,7 +342,8 @@
 | 003220 | maker-road.js | 6 | 18K | รอบ 356 แผนที่ใหม่ ถนน และจุดต่อถนนของโลกปัจจุบัน / window.__MR356 |
 | 003226 | maker-kit.js | 6 | 8K | รอบ 380 ชุดอาคารของเมืองหลวง วางและคัดลอกเองได้ด้วยปุ่ม F6 / window.__MKK380 |
 | 003230 | src/modern/systems/capitalPlan.js | ทั้งไฟล์ | 45K | ดึงไฟล์ src/modern/systems/capitalPlan.js |
-| 003235 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 44K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
+| 003235 | src/modern/systems/capitalPlaceSystem.js | ทั้งไฟล์ | 43K | ดึงไฟล์ src/modern/systems/capitalPlaceSystem.js |
+| 003236 | src/modern/systems/rideSystem.js | ทั้งไฟล์ | 37K | ดึงไฟล์ src/modern/systems/rideSystem.js |
 | 003240 | src/modern/systems/queueSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/queueSystem.js |
 | 003250 | src/modern/systems/bankSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/bankSystem.js |
 | 003260 | src/modern/systems/officeSystem.js | ทั้งไฟล์ | 18K | ดึงไฟล์ src/modern/systems/officeSystem.js |
