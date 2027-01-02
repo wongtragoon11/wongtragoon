@@ -1934,6 +1934,7 @@ reg B392-08 = 1
 reg B392-09 = 1
 reg B393-03 = 1
 reg B393-05 = 1
+reg B393-09 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1

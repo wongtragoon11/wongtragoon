@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="รถเมล์และแท็กซี่มารับจริง เดินหาเบาะนั่งเอง ค่ารถตามระยะ สะพานลอยเดินข้ามจริง">
-<meta name="ipo-build" content="1798858721120">
+<meta name="ipo-build" content="1798864576687">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -4355,7 +4355,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const knEvict=(w,ag,tg)=>{try{if(!KQ.eagerSet.size)return;const now=Date.now();let s=0;const L=Object.keys(KN.buf).filter(n=>!KQ.eagerSet.has(n));L.forEach(n=>{s+=KN.buf[n].duration});
    L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>(tg||KQ.max)&&age>(ag||8000))||(w&&s>60&&age>1500)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=KQ.evS=s}catch(e){}};
  /* ข้ามโลก: เสียงของโลกเดิมที่ไม่ได้ใช้แล้วคืนทันทีก่อนเสียงของโลกใหม่เข้ามา สองโลกไม่ค้างพร้อมกัน (B393-03) */
- const knWorld=()=>{KQ.evT=Date.now();KQ.wN++;knEvict(1)};
+ const knWorld=keep=>{const now=Date.now();(keep||[]).forEach(n=>{if(KN.buf[n])KN.use[n]=now});/* เสียงที่โลกใหม่เตรียมไว้แล้ว (เสียงเท้าหน้าประตูมิติ) ห้ามคืน ไม่อย่างนั้นก้าวแรกเงียบ (B393-09) */KQ.evT=now;KQ.wN++;knEvict(1)};
  setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2){const w=[...KQ.w];KQ.w.clear();knWant(w,0)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
  /* ===== เสียงเดิน (FOOT): เดิน 1 ก้าว = เสียงเท้า 1 ครั้ง ดังทันที เป็นเสียงบันทึกจริงของพื้นที่เหยียบจริง =====
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: เดินบนหญ้าต้องเป็นเสียงหญ้าจริง เหยียบน้ำต้องเป็นเสียงน้ำจริง ห้ามเสียงสังเคราะห์ เอาชั้นเสียงสังเคราะห์เดิมออกหมดแล้ว)
@@ -22377,7 +22377,7 @@ try{(()=>{
    if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};
  const each=(f,a,b)=>{for(const n of NEED){const s=MW.sys[n];if(!s||typeof s[f]!=='function'||(s.inEar&&(f==='enter'||f==='leave')))continue;try{s[f](a,b)}catch(e){MW.er(n,f,e)}}};
  /* รอบ 318 ส่องกล้อง: ระบบที่ลงทะเบียน inEar (ระบบเสียง) เข้าและออกโลกปัจจุบันตามหู ไม่ใช่ตามตัว ปกติหูอยู่ที่ตัวจึงเหมือนเดิมทุกอย่าง aIn = ตอนนี้ระบบเสียงอยู่ในโลกปัจจุบันหรือไม่ */
- const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;if(!EAR.on)try{const U=PV9.__AUDIO;if(U&&U.knWorld)U.knWorld()}catch(e){MW.er('engine','คืนเสียงของโลกเดิม',e)}/* B393-03 */for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
+ const earRun=now=>{const h=EAR.on?EAR.h:MW.inMw;if(h!==MW.aIn){MW.aIn=h;if(!EAR.on)try{const U=PV9.__AUDIO;if(U&&U.knWorld)U.knWorld(h&&MW.sys.audio&&MW.sys.audio.keep9?MW.sys.audio.keep9():[])}catch(e){MW.er('engine','คืนเสียงของโลกเดิม',e)}/* B393-03 */for(const n of NEED){const s=MW.sys[n],f=h?'enter':'leave';if(s&&s.inEar&&typeof s[f]==='function')try{EAR.at(s[f],MW.zid)}catch(e){MW.er(n,f,e)}}}
    if(EAR.on)for(const n of NEED){const s=MW.sys[n];if(s&&typeof s.ear==='function')try{EAR.at(s.ear,now)}catch(e){MW.er(n,'ear',e)}}};
  /* ทะเบียนตัวกัน */
  MW.rule=(id,w,ok,fix,o)=>{try{o=o||{};if(MW.G.some(r=>r.id===id))throw new Error('รหัสกฎซ้ำ '+id);MW.G.push({id,w,ok,fix:fix||null,s:o.s?1:0,g:+o.g||0,sys:o.sys||'engine',e:o.e||0,bad:0,nf:0,nw:/news/.test(id)?1:0,nq:0,sf:o.sf||0,ft:0})}catch(e){MW.er(o&&o.sys||'engine','กฎ '+id,e)}};
@@ -24626,6 +24626,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const curSet=()=>{try{const z=zoneAt(S.x,S.y);if(!z||!z.mw)return '';return FS[MW.surf(S.x,S.y)]||''}catch(e){return ''}};
  const wantL=()=>{const c=curSet(),ord=(c?[c]:[]).concat(FORD.filter(x=>x!==c)),P1=['r_mwgate_1','r_mwgate_2'];ord.forEach(st=>FOOT.forEach(n=>{if(setOf(n)===st)P1.push(n)}));
   return [P1,['r_mwamb_1','r_mwroad_1','r_mwmoto_1'].concat(FILES.filter(n=>/^r_mwcar_/.test(n)),FILES10.filter(fileOk),FILES26.filter(n=>!setOf(n)))]};/* รอบ 226: เสียงชน 31 ไฟล์ต่อท้ายคิวไม่ด่วน (เสียงเท้าทุกชุดอยู่คิวด่วน เสียงรถและบรรยากาศได้ก่อนเหมือนเดิม เสียงชนที่ยังไม่พร้อมตัวเล่นเสียงชนขอถอดเองตอนชน) *//* รอบ 210: เสียงรถชุดใหม่ต่อท้ายคิว *//* รอบ 209: เสียงชีวิตในเมือง 40 ไฟล์ไม่อยู่ในรายการนี้ ถอดรหัสตามที่อยู่และสิ่งที่ทำ (want9 ด้านล่าง บั๊ก B209-07) */
+ const keep9=()=>{try{return wantL()[0].concat(ctxFiles(),vNeed())}catch(e){return wantL()[0]}};/* เสียงที่ต้องอยู่ต่อตอนข้ามมาโลกปัจจุบัน */
  const want=urg=>{try{const U=AU();if(!U||!U.knWant||!U.KN)return 0;const nd=n=>U.KN.url[n]&&!U.KN.buf[n],W2=wantL(),P1=W2[0].filter(nd),P2=W2[1].filter(nd);
    /* ตัวคิวของเกมแทรกเสียงด่วนทีละไฟล์ที่หน้าคิว (ไฟล์ท้ายรายการไปอยู่หน้าสุด) จึงส่งแบบกลับลำดับ ไฟล์ที่จำเป็นที่สุดถูกถอดรหัสก่อน */
    if(P1.length)U.knWant(urg?P1.slice().reverse():P1,urg?1:0);if(P2.length)U.knWant(P2,0);if(P1.length||P2.length)AS.want++;return P1.length+P2.length}catch(e){MW.er('audio','เตรียมเสียง',e);return 0}};
@@ -24714,7 +24715,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
     ออกจากโลกปัจจุบัน: คืนเสียงของโลกปัจจุบันทั้งหมด ใช้ตัวคืนหน่วยความจำของเกมเอง (knEvict) เสียงที่กำลังดังอยู่ดังต่อจนจบ เสียงที่ต้องใช้อีกเกมถอดใหม่ตอนใช้ */
  const SW={n:0,c:0,err:0};
  const swap=toMw=>{try{const U=AU();if(!U||!U.KN||!U.KN.buf||!U.KN.use||!U.KQ||!U.KQ.eagerSet||typeof U.knEvict!=='function')return 0;const KN=U.KN,E=U.KQ.eagerSet;let c=0;
-   if(toMw){const keep=new Set(wantL()[0].concat(ctxFiles(),vNeed()));Object.keys(U.PLA||{}).forEach(k=>{if(/^mw|^bk/.test(k))return;(U.PLA[k]||[]).forEach(a=>{let L=[];try{L=typeof a[0]==='string'&&U.rs?U.rs(a[0])||[]:[]}catch(e){}L.forEach(n=>{if(KN.buf[n]&&KN.use[n]!==0&&!E.has(n)&&!keep.has(n)){KN.use[n]=0;c++}})})})}
+   if(toMw){const keep=new Set(keep9());Object.keys(U.PLA||{}).forEach(k=>{if(/^mw|^bk/.test(k))return;(U.PLA[k]||[]).forEach(a=>{let L=[];try{L=typeof a[0]==='string'&&U.rs?U.rs(a[0])||[]:[]}catch(e){}L.forEach(n=>{if(KN.buf[n]&&KN.use[n]!==0&&!E.has(n)&&!keep.has(n)){KN.use[n]=0;c++}})})})}
    else Object.keys(KN.buf).forEach(n=>{if(/^r_mw/.test(n)&&!E.has(n)){KN.use[n]=0;c++}});
    if(c)U.knEvict();SW.n++;SW.c+=c;return c}catch(e){SW.err++;MW.er('audio','คืนหน่วยความจำเสียงตอนข้ามโลก',e);return 0}};
  const xing=ph=>{if(ph===0){want(1);play('r_mwgate_1',{g:.8,bus:'sfx',att:.005,rel:.08})}else play('r_mwgate_2',{g:.75,bus:'sfx',att:.005,rel:.06,at:.9})};
@@ -25016,7 +25017,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const bumpOk=()=>{try{const U=AU(),M=man(),P=M&&M.wb192&&M.wb192.p,W0=MW.sys.world;if(!U||!P||!W0||!Array.isArray(W0.BTOP)||!Array.isArray(P[ZID])||!P[ZID].length)return false;
    return W0.BTOP.length===Object.keys(BKF).length&&W0.BTOP.every(t=>{const L=P[ZID+'_'+t];return Array.isArray(L)&&L.length===1&&L[0][0]==='r_'+BKF[t]+'_1'&&!!U.KN.url[L[0][0]]&&L[0][1]>0&&L[0][1]<=1})&&P[ZID].every(e=>FILES26.includes(e[0])&&!!U.KN.url[e[0]])}catch(e){return false}};
  const AT=now=>{beacon(now);vehTick(now);hum(now);stAmb(now);stLife(now);night(now);coolTick(now);cfTick(now);pkTick(now);if(now-(AS.wT||0)>2000){AS.wT=now;gPut226();if(MW.started&&!newsOk226())nPut226();/* รอบ 226: ข่าวและคู่มือ ตรวจทุก 2 วินาที */if(near())want(0);if(MW.inMw){scnSet();want9()}}};/* รอบ 318: ลูปของระบบเสียงทั้งลูป ตอนส่องกล้องแกนกลางเรียกให้ทำงานที่หู */
- MW.reg('audio',{fxc,C9,CUT9,pg260,LOUD9,CAP9,/* รอบ 262 */pla260,plr260,F260,EG,EMR,TY,tyNear,tyIn,ty260,/* รอบ 260 */ZSIT,zsitOf,fsetNow,zsitNow,KBK,KTY,KB261,/* รอบ 261 */FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,G26,FILES26,BKF,FSG,fsFix,used26,bumpOk,stepNow,stepF,H226,TT226,NB226,nPut226,newsOk226,gOpen226,gPut226,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
+ MW.reg('audio',{keep9,fxc,C9,CUT9,pg260,LOUD9,CAP9,/* รอบ 262 */pla260,plr260,F260,EG,EMR,TY,tyNear,tyIn,ty260,/* รอบ 260 */ZSIT,zsitOf,fsetNow,zsitNow,KBK,KTY,KB261,/* รอบ 261 */FILES,LAB,FOOT,FSETS,GRP,FS,SURFT,G26,FILES26,BKF,FSG,fsFix,used26,bumpOk,stepNow,stepF,H226,TT226,NB226,nPut226,newsOk226,gOpen226,gPut226,SCX,SCB,ZB,BEDG,PLAX,AS,BEDN,PACK,FORD,wantL,curSet,ftRdy,want,play,xing,beacon,scnW,scnSet,reg,labels,snap,own,used,fsurfOk,packI,
   GRP9,FILES9,PLA9,PLR9,DR9,drG,F9,FXU,fx,fxi,fxAt,G212,F9R,F11,F12,F18,F19,CTXR,F20,G20,FILES20,G220,BIG,bigF,bigOf,bigOn,bigG,COOL,PKB,coolTick,pkTick,CFA,cfTick,cfIn,F21,F34,F38,F89,F92,pkDep,pkAt,pkA,pkFile,PLT,AIRS,NT,CSH,cash,cashParts,bigTick,plNear,ntOn,night,used20,stAmb,used9,CTX9,ctx9,ctxFiles,want9,setsRdy,
   NCAR,SL,SLG,stLife,slIn,HUM,HS,HR,HG,todOf,houseAt,scnPlay,humOf,hum,densF,
   SW,swap,VMAX,EMAX,eMax,RENG,REO,CENG,EO,engR,engF,sedan,engFq,engRq,cvF,cvFs,/* รอบ 378 *//* รอบ 265 */tyre,tyTick,tyLost,/* รอบ 336 */RON,ROFF,RIDLE,VG,VF,VV,G10,FILES10,VEHF,EVF,vNeed,vPri,used10,kindOf,posOf,vehTick,vehStopAll,veh:vehList,evPlay,setMPK:v=>{if(v>0&&v<12)MPK=v;return MPK},
@@ -37886,7 +37887,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   init:()=>{put()},start:()=>{put();gPut();setTimeout(()=>{put();gPut();nPut()},3500)},tick,ear:amb,leave,zchg:()=>{AM.nt=0},dgh:is=>{selfT().slice(0,8).forEach(w=>is.push('โลกปัจจุบัน สระว่ายน้ำ: '+w))}});
  const R=(i,w,o,f,x)=>MW.rule(i,w,o,f,Object.assign({sys:'pool'},x||{}));
  R('pl_api','พื้นน้ำ บันไดสระ และชุดเสียงของสระลงทะเบียนครบ',ok,()=>{put()});
- R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>settle());
+ R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>settle(),{g:600}/* รอบ 397 (B397-06): ก้าวข้ามขอบน้ำเปลี่ยนตำแหน่งก่อน แล้ว step9 ตั้งสถานะในจังหวะถัดไป ตัวตรวจที่มาตรงกลางพอดีฟ้องเท็จ ให้เวลาสองรอบของแกนกลาง */);
  R('pl_dv','ไม่มีใครค้างอยู่ใต้น้ำเกินลมหายใจ และเสียงอับหยุดเมื่อโผล่ขึ้น',()=>U.dv?U.on&&Date.now()-U.dv<U.br+4000:!U.vo,()=>{if(U.dv)surfUp();und(0);cab()},{g:1500});
  R('pl_bz','การลงบันไดสระไม่ค้าง',()=>!U.bz||Date.now()-U.bz<4000,()=>{U.bz=0},{g:500});
  R('pl_guide','คู่มือสระว่ายน้ำเปิดได้',()=>gOk(),()=>{gPut()});
