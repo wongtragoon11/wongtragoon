@@ -315,7 +315,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const openFar=i=>{const L=farZs();if(!C.on)return tell('ขึ้นรถก่อน',1);if(!L.length)return tell('ไม่มีถนนไปย่านอื่น',1);menu('ขับรถไปย่านไหน',L.map(z=>({t:znS(z),z})),{i,back:()=>A.map(),backT:'กลับ',ent:x=>openPl(x.z)})};
  const openPl=z=>{const L=MW.sys.world.outs(z.id);menu(znS(z)+' ไปที่ไหน',L.map(w=>({t:nmS(w.n),w})),{back:()=>openFar(Math.max(0,farZs().indexOf(z))),backT:'กลับ',ent:x=>{if(!x||!x.w)return;mode='play';mn=null;if(!C.on)return tell('ขึ้นรถก่อน',1);goal=x.w;autoGo(x.w)}})};
  /* ---------- ห้องโดยสาร: ตัวกรองเสียงข้างนอกของตัวผสมเสียง ---------- */
- const cabWant=()=>{{const u9=MW.sys.pool&&MW.sys.pool.muf();if(u9)return u9}/* รอบ 389: ดำอยู่ใต้น้ำ เสียงข้างบนอับ */if(!inDrv())return null;/* รอบ 324: ทุกโลก */let T=null,o=0;if(C.on){T=TY();o=C.wp}else if(RD.on&&CT[RD.t]){T=CT[RD.t];o=RD.wp}else return null;o=Math.max(0,Math.min(1,+o||0));/* รอบ 224: ผู้โดยสารใช้ห้องโดยสารของรถที่นั่ง กระจกฝั่งตัวเอง */return{g:T.cab[0]+(1-T.cab[0])*o*.9,lp:o>=.98?0:Math.round(T.cab[1]+(14000-T.cab[1])*o*o)}};
+ const cabWant=()=>{{const u9=MW.sys.pool&&MW.sys.pool.muf();if(u9)return u9}/* รอบ 389: ดำอยู่ใต้น้ำ เสียงข้างบนอับ */if(!inDrv())return null;{const R9=MW.sys.ride,q9=R9&&R9.cab?R9.cab():null;if(q9)return q9}/* รอบ 388: นั่งรถเมล์หรือแท็กซี่ *//* รอบ 324: ทุกโลก */let T=null,o=0;if(C.on){T=TY();o=C.wp}else if(RD.on&&CT[RD.t]){T=CT[RD.t];o=RD.wp}else return null;o=Math.max(0,Math.min(1,+o||0));/* รอบ 224: ผู้โดยสารใช้ห้องโดยสารของรถที่นั่ง กระจกฝั่งตัวเอง */return{g:T.cab[0]+(1-T.cab[0])*o*.9,lp:o>=.98?0:Math.round(T.cab[1]+(14000-T.cab[1])*o*o)}};
  const cabSet=q=>{try{if(typeof HOOK==='undefined'||typeof HOOK.cabin!=='function')return;const w=cabWant(),s=w?w.g.toFixed(2)+'/'+w.lp:'off';if(s===C.cabS&&!q)return;C.cabS=s;HOOK.cabin(!!w,w?w.lp:0,w?w.g:1,.25)}catch(e){bad('ห้องโดยสาร',e)}};
  const cabOk=()=>{try{if(typeof HOOK==='undefined'||typeof HOOK.cabinState!=='function')return true;const st=HOOK.cabinState(),w=cabWant();return w?!!st.on:!st.on}catch(e){return true}};
  /* ---------- เสียงเครื่อง: เสียงเดียว ระดับเสียงตามรอบเครื่อง (กฎ 31.68) ---------- */
@@ -390,7 +390,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ---------- ขึ้นลงรถ ---------- */
  const lock=ms=>{C.busyU=Date.now()+ms};
  const busy=()=>Date.now()<C.busyU;
- const otherOn=()=>{try{if(RD.on||MW.sys.sgnl&&MW.sys.sgnl.onBus())return 'ลงจากรถก่อน';/* รอบ 224 */const b=BKS();if(b&&b.on&&b.on())return 'คุณกำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'คุณนั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
+ const otherOn=()=>{try{if(RD.on||MW.sys.ride&&MW.sys.ride.off9())return 'ลงจากรถก่อน';/* รอบ 224 */const b=BKS();if(b&&b.on&&b.on())return 'คุณกำลังขี่รถมอเตอร์ไซค์อยู่ ลงจากรถมอเตอร์ไซค์ก่อน กด Esc';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'คุณนั่งวินมอเตอร์ไซค์อยู่';const L9=LFS(),bz=L9&&L9.busy?L9.busy():'';if(bz)return bz+' ลุกก่อน';return ''}catch(e){return ''}};
  const mount=()=>{try{if(!C.has){tell('ยังไม่ได้เช่ารถ',1);return false}if(C.on||busy())return false;if(!MW.inMw){const b9=owBusy();if(b9){tell(b9,1);return false}}/* รอบ 230 */
    if(indoor()){tell('อยู่ในอาคาร ออกไปข้างนอกก่อน',1);return false}const ob=otherOn();if(ob){tell(ob,1);return false}
    const d=dist();if(d>2){const dc=doorCell()||[C.x,C.y];tell(wid(C.x,C.y)!==wid(S.x,S.y)?'รถอยู่อีกโลก กด Backspace เรียก':'รถอยู่'+dirTxt(dc[0],dc[1]),1);return false}
@@ -892,7 +892,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    C.seatBk=0;posAllow();S.x=C.x;S.y=C.y;S.f=C.h;posNote();try{walk=false}catch(e){}C.on=1;C.th=0;C.br=0;C.auto=0;C.v=0;C.pkT=0;C.stopT=Date.now();C.sit0=1;C.sk='';C.rsN++;ptSync();cabSet(1);svPut(1);
    tell('กลับขึ้นรถแล้ว '+(C.eng?'เครื่องติดอยู่':'เครื่องดับ'),1)}catch(e){bad('กลับที่นั่งคนขับ',e)}};
  /* รอบรวมทุก 50 มิลลิวินาที: ผู้โดยสาร รหัส crp ตอนรถวิ่ง (ผู้โดยสารรถเช่าและคนซ้อนวิน) รายชื่อผู้โดยสารของคนขับ ล้างตารางเก่า */
- const rTick=now=>{try{remLive(now);rideTick(now);if(now-C.crpT>=1500&&inDrv()){let rd=RD.on&&(RD.moving||now-RD.mvT<3000);if(!rd){try{const P9=MW.sys.phone;rd=!!(P9&&P9.riding&&P9.riding())||!!(MW.sys.sgnl&&MW.sys.sgnl.onBus())}catch(e){}}/* รอบ 378: นั่งรถเมล์ คนอื่นไม่ได้ยินเสียงเท้า */if(rd){C.crpT=now;mp('crp')}}
+ const rTick=now=>{try{remLive(now);rideTick(now);if(now-C.crpT>=1500&&inDrv()){let rd=RD.on&&(RD.moving||now-RD.mvT<3000);if(!rd){try{const P9=MW.sys.phone;rd=!!(P9&&P9.riding&&P9.riding())||!!(MW.sys.ride&&MW.sys.ride.on())}catch(e){}}/* รอบ 378 388: นั่งรถเมล์หรือแท็กซี่ คนอื่นไม่ได้ยินเสียงเท้า */if(rd){C.crpT=now;mp('crp')}}
    paxTick(now);if(!RD.on&&PV.v)pvClose(1);if(now-C.vpT>5000){C.vpT=now;VEHP.forEach((t,u)=>{if(now-t>8000)VEHP.delete(u)})}}catch(e){bad('รอบผู้โดยสาร',e)}};
 
  /* ---------- รอบ 224: เตือนสิ่งขวางทางล่วงหน้าแบบเกมต้นแบบ (กฎ 224.40 และรายงาน รายงานเกมต้นแบบเรื่องรถ ของ และเสียง (เอกสารใน Project Knowledge) ข้อ 2.7) ----------

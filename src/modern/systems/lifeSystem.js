@@ -165,14 +165,14 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
     นั่งพื้นใช้สถานะนั่งพักเดียวกับม้านั่ง (L.sit ช่อง fl = 1 และ st = เลขชุดเสียงเท้า) คนรอบตัวได้ยินเสียงเดียวกัน รหัส mwfd mwfu ตามด้วยเลขชุด และ mwzbm */
  const flIx=()=>{try{const A9=AUS();if(!A9||!A9.FSETS||!A9.fsetNow)return 0;const i=A9.FSETS.indexOf(A9.fsetNow());return i>=0?i:0}catch(e){return 0}};/* ชุดเสียงเท้าจริงของพื้นตรงที่ยืน ครอบคลุมพื้นของทุกย่าน (รอบ 260 ดูเฉพาะพื้นย่านรื่นรมย์) */
  const flName=()=>{try{const N=window.__SURF&&window.__SURF.SURFN,n=N?N[MW.surf(S.x,S.y)]:'';return typeof n==='string'&&n?n:'พื้น'}catch(e){return 'พื้น'}};
- const pubRide=()=>{try{const TN=MW.sys.train,RL=MW.sys.rail,IS=MW.sys.isle;return !!((TN&&TN.on&&TN.on())||(RL&&RL.on&&RL.on())||(IS&&IS.on&&IS.on()))}catch(e){return false}};/* อยู่บนรถไฟฟ้า รถไฟ เรือข้ามฟาก หรือรถตุ๊กตุ๊ก */
+ const pubRide=()=>{try{const TN=MW.sys.train,RL=MW.sys.rail,IS=MW.sys.isle,RI=MW.sys.ride;return !!((RI&&RI.off9())||(TN&&TN.on&&TN.on())||(RL&&RL.on&&RL.on())||(IS&&IS.on&&IS.on()))}catch(e){return false}};/* อยู่บนรถไฟฟ้า รถไฟ เรือข้ามฟาก หรือรถตุ๊กตุ๊ก */
  const flUp=s=>{try{const A9=AUS(),i=s&&Number.isInteger(s.st)&&s.st>=0?s.st:flIx();if(A9)A9.fx('mwzup');mpA('mwfu'+i)}catch(e){L.err++;MW.er('life','ลุกจากพื้น',e)}L.flUpN=(L.flUpN||0)+1};
  const BMG=300,BMNET=1500;/* เสียงขยับตัวของตัวเองห่างกันอย่างน้อย 0.3 วินาที ส่งให้คนรอบตัวไม่เกินทุก 1.5 วินาทีและเฉพาะตอนมีคนอยู่ในระยะ 10 ก้าว (กฎเหล็กข้อ 13) */
  const bodyMove=()=>{try{const now=Date.now();if(now-(L.bmT||0)<BMG)return false;L.bmT=now;L.bmN=(L.bmN||0)+1;const A9=AUS(),q=A9&&A9.GRP9&&A9.GRP9.mwzbm?A9.GRP9.mwzbm[0]:0;
    if(q>0){let i=1+Math.floor(Math.random()*q);if(q>1&&i===L.bmI)i=i%q+1;L.bmI=i;A9.fxi('mwzbm',i)}if(now-(L.bmNT||0)>=BMNET&&A9&&A9.tyNear&&A9.tyNear()){L.bmNT=now;mpA('mwzbm')}return true}catch(e){L.err++;MW.er('life','ขยับตัวตอนนั่ง',e);return false}};
  const MVA={fwd:1,back:1,left:1,right:1};
  const key=a=>{try{const s=L.sit;if(!s||!s.fl||!MW.inMw||!MVA[a])return false;try{walk=false;goal=null;moveBlocked=true}catch(e){}bodyMove();return true}catch(e){L.err++;MW.er('life','ปุ่มตอนนั่งพื้น',e);return false}};/* moveBlocked = หยุดการเดินกดค้างของเกม กดค้างจึงได้ยินเสียงขยับตัวครั้งเดียว */
- const floorSit=()=>{try{if(!MW.inMw)return false;if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
+ const floorSit=()=>{try{if(!MW.inMw)return false;{const R9=MW.sys.ride;if(R9&&R9.zKey())return true}/* รอบ 388: นั่งและลุกบนรถเมล์ (กฎเหล็กข้อ 64) */if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
    let rd=false;try{rd=!!(window.__MWRIDE&&window.__MWRIDE())}catch(e){}if(rd){MW.tell('คุณอยู่บนรถ ลงจากรถก่อนค่อยนั่งพื้น');return false}
    if(pubRide()){MW.tell('คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น');return false}
    /* รอบ 392: อยู่บนเตียงกด Z แล้วนอน อยู่ที่เก้าอี้ โซฟา ม้านั่ง กด Z แล้วนั่งบนนั้น ไม่มีที่นั่งจึงนั่งพื้น */
