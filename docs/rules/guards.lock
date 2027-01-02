@@ -2029,6 +2029,7 @@ reg B402-02 = 1
 reg B402-03 = 1
 reg B402-04 = 1
 reg B402-05 = 1
+reg B402-06 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
