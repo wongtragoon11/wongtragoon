@@ -3,15 +3,26 @@
  "doing": "แก้ด่วน หอทดสอบไม่ขึ้นในเมนู M ผู้บงการแจ้ง 2 ม.ค. 2570 20:16",
  "state": "on",
  "files": [
+  "CLAUDE.md",
   "FILE_MAP.md",
+  "server/rules/tower-lib.js",
+  "server/src/tower.js",
+  "server/test/t_tower404.js",
+  "src/game/audio-engine.js",
+  "src/game/combat-system.js",
+  "src/game/game-data.js",
+  "src/game/inspector.js",
+  "src/game/sect-npc-system.js",
   "src/game/tower.js",
   "src/game/ui-manager.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/gate.js",
-  "tools/tests-r209/r404/t_climb404.js"
+  "tools/precheck.js",
+  "tools/tests-r209/r404/t_climb404.js",
+  "tools/tests-r209/r404/t_solo404.js"
  ],
- "t": 1798899914521,
- "branch": "HEAD",
- "sha": "e992bf1294e3"
+ "t": 1798901246294,
+ "branch": "round404b",
+ "sha": "29e39347b4b7"
 }
