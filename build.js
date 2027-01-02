@@ -177,6 +177,17 @@ const thIn = () => { const m = /<meta name="ipo-build" content="\d+">\n<meta nam
 
 /* ---------- 6) เทียบกับ index.html ---------- */
 let html = fs.readFileSync(abs(INDEX));
+/* รอบ 406: ชุดเสียงหลักเป็นไฟล์แยก (sfxm*.bin กับรายการใน src/soundpack) ก้อน sfxm sfxpack muspack ใน index.html มีแต่รายการ
+   เจอเนื้อเสียงฝังอยู่ (ตัวฝังเสียงเพิ่งใส่ หรือรวมงานแล้วได้ index.html แบบเก่า) ย้ายออกเป็นชุดใหม่ให้เอง รายละเอียดอยู่หัวไฟล์ tools/soundpack.js ไม่มีก้อน sfxpack (ไฟล์ทดสอบของตัวประกอบร่าง) = ไม่ทำอะไร */
+let sndNew = false, SP = null;
+if (html.indexOf('<script type="application/json" id="sfxpack">') >= 0) {
+  const f = path.join(__dirname, 'tools/soundpack.js'); if (!fs.existsSync(f)) die(1, 'ไม่พบ tools/soundpack.js ตัวจัดการชุดเสียงหลัก'); SP = require(f);
+  if (!CHECK) try {
+    const r = SP.absorb(abs('.'), html), h = SP.apply(abs('.'), html); sndNew = !h.equals(html); html = h;
+    if (r.files.length) console.log('ย้ายเสียงออกจาก index.html แล้ว: ใหม่ ' + r.add.length + ' เปลี่ยน ' + r.rep.length + ' แก้ความยาวหรือจุดวน ' + r.meta.length + ' เหมือนเดิม ' + r.same + ' ไฟล์ใหม่ ' + r.files.join(' ') + ' (ต้องคอมมิตไฟล์ .bin กับ src/soundpack ด้วย)');
+    const bad = SP.check(abs('.'), html); if (bad.length) die(1, 'ชุดเสียงหลักไม่ผ่าน ' + bad.length + ' ข้อ ' + bad.slice(0, 4).join(' / '));
+  } catch (e) { die(1, 'จัดชุดเสียงหลักไม่ได้ ' + e.message); }
+}
 function locate(buf) {
   const gt = Buffer.from(GAME_TAG), et = Buffer.from(END_TAG);
   const gi = buf.indexOf(gt); if (gi < 0 || buf.indexOf(gt, gi + 1) >= 0) die(1, 'หาแท็กโค้ดเกมใน index.html ไม่เจอ หรือเจอมากกว่าหนึ่งที่');
@@ -219,6 +230,7 @@ if (CHECK) {
   }
   if (whyIn() !== why) { bad++; console.error('ไม่ตรง: เหตุผลของการอัปเดตที่หัว index.html ไม่ตรงกับ ' + WHYF + ' รัน node build.js'); } else ok('เหตุผลของการอัปเดต: ' + why);
   if (thSrc() !== null) { if (thIn() !== thSrc()) { bad++; console.error('ไม่ตรง: ที่อยู่เซิร์ฟเวอร์ที่หัว index.html ไม่ตรงกับจุดตั้งในตัวเริ่มเกม รัน node build.js'); } else ok('ที่อยู่เซิร์ฟเวอร์ที่หัว index.html ตรงกับจุดตั้งในตัวเริ่มเกม'); }
+  if (SP) { const L = SP.check(abs('.'), html); if (L.length) { bad++; L.slice(0, 10).forEach(x => console.error('ไม่ตรง: ชุดเสียงหลัก ' + x)); } else ok('ชุดเสียงหลักตรงกับรายการทุกไบต์ ไม่มีเนื้อเสียงฝังใน index.html'); }
   if (!state) { bad++; console.error('ไม่พบ ' + STATE); }
   if (fs.existsSync(abs(TOC)) && fs.readFileSync(abs(TOC), 'utf8') !== tocText()) console.log('หมายเหตุ: ' + TOC + ' ยังไม่ตรงกับไฟล์ย่อย รัน node build.js เพื่อสร้างใหม่');
   ok('ไฟล์หวงห้าม ' + LOCKED.length + ' ไฟล์ ลายนิ้วมือตรง / FILE_MAP.md มีชื่อไฟล์ครบ ' + new Set(mustList).size + ' ไฟล์ / ไวยากรณ์ทุกส่วนถูกต้อง');
@@ -229,7 +241,7 @@ if (CHECK) {
 
 /* ---------- 8) เขียน index.html เมื่อไฟล์ย่อยเปลี่ยน ---------- */
 const meta = () => { const m = /<meta name="ipo-build" content="(\d+)">/.exec(html.slice(0, 4000).toString('latin1')); return m ? m[1] : ''; };
-if (changed.length) {
+if (changed.length || sndNew) {
   if (!state) die(3, 'index.html ไม่ตรงกับไฟล์ย่อย และยังไม่มี ' + STATE + ' จึงไม่รู้ว่าฝั่งไหนคือของจริง ห้ามเขียนทับ');
   for (const b of BLOCKS) if (state[b].sha256 !== sha(cur[b])) die(3, 'บล็อก ' + b + ' ใน index.html ถูกแก้ตรงๆ หลังการประกอบร่างครั้งล่าสุด ถ้าประกอบตอนนี้งานที่แก้ใน index.html จะหาย' +
     '\n      ให้ย้ายการแก้นั้นไปไว้ในไฟล์ย่อยก่อน (ดูจุดต่างด้วย node build.js --check) หรือคืน index.html ด้วย git checkout -- index.html แล้วรันใหม่');
@@ -246,7 +258,7 @@ if (changed.length) {
   const p2 = locate(html);
   for (const b of BLOCKS) if (!html.slice(p2[b][0], p2[b][1]).equals(neu[b])) die(1, 'ตรวจซ้ำหลังประกอบไม่ผ่าน (บล็อก ' + b + ') ไม่ได้เขียนไฟล์');
   const tmp = abs(INDEX + '.tmp-build'); fs.writeFileSync(tmp, html); fs.renameSync(tmp, abs(INDEX));
-  console.log('ประกอบร่างแล้ว: เขียน index.html ใหม่ ' + html.length + ' ไบต์ บล็อกที่เปลี่ยน: ' + changed.join(', ') + (bump ? ' / ipo-build ใหม่ ' + bump : ' / ไม่เปลี่ยน ipo-build'));
+  console.log('ประกอบร่างแล้ว: เขียน index.html ใหม่ ' + html.length + ' ไบต์ บล็อกที่เปลี่ยน: ' + changed.concat(sndNew ? ['รายการเสียง'] : []).join(', ') + (bump ? ' / ipo-build ใหม่ ' + bump : ' / ไม่เปลี่ยน ipo-build'));
 } else console.log('index.html ตรงกับไฟล์ย่อยอยู่แล้ว ไม่ต้องเขียนใหม่');
 if (whyIn() !== why) { // เหตุผลใหม่: เอาบรรทัดเดิมออกแล้วใส่บรรทัดใหม่ก่อนเลขรุ่น
   let h = html.slice(0, 4000).toString('latin1'); const old = /<meta name="ipo-why" [^>]*>\n?/.exec(h); if (old) html = Buffer.concat([html.slice(0, old.index), html.slice(old.index + old[0].length)]);

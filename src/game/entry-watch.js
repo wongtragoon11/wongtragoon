@@ -19,14 +19,15 @@ try{(()=>{const B=window.ipoBoot;if(!B)return;B.ok=1;/* ตัวเริ่ม
  const put=(s,c,m)=>{try{const k=s+'|'+(c||''),t=Date.now();if(EW301.last[k]&&t-EW301.last[k]<60000)return;if((s==='i'||s==='f')&&B.n>=9)return;EW301.last[k]=t;EW301.n++;B.send(s,c,m)}catch(e){}};
  const stop=()=>{clearInterval(EW301.iv);EW301.iv=0};
  const tick=()=>{try{EW301.ticks++;const now=Date.now();
-  if(window.__STARTID&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a');return}/* ต้องมาก่อนสองข้อล่าง และห้ามส่งในรอบเดียวกัน สัญญาณที่ส่งพร้อมกันถึงเซิร์ฟเวอร์สลับกันได้ (B395-03) ข้อล่างทำในอีก 1 วินาที */
+  if(window.__STARTID&&B.rd&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a');return}/* ต้องมาก่อนสองข้อล่าง และห้ามส่งในรอบเดียวกัน สัญญาณที่ส่งพร้อมกันถึงเซิร์ฟเวอร์สลับกันได้ (B395-03) ข้อล่างทำในอีก 1 วินาที */
   if(window.__GAME_OK&&!E('app').hidden){if(!EW301.g){EW301.g=1;put('g')}stop();return}
   const ft=document.getElementById('fatal');if(ft){if(!EW301.x){EW301.x=1;let le='';try{le=String(lastErr||'')}catch(e){}put('x',/^เกมโหลดไม่สำเร็จ/.test(String(ft.textContent||''))?'load':'start',le)}stop();return}
   if(!EW301.fd){let fb=null,seen=false;try{fb=FB;seen=true}catch(e){}if(window.__TH267&&seen){EW301.fd=1;if(!fb)put('f','sdk');else if(EW301.fs)put('f','ok')}else if(!EW301.fs&&now-EW301.t0>20000){EW301.fs=1;put('f','slow')}}
   const lm=String((E('lmsg')||{}).textContent||'').trim();if(lm!==EW301.lm){EW301.lm=lm;const c=EW301.cls(lm);if(c)put('i',c)}
   if(EW301.ticks===900){stop();EW301.iv=setInterval(tick,5000)}
  }catch(e){}};
- put('l');EW301.iv=setInterval(tick,1000);
+ /* รอบ 406: เสียงหลักแยกออกจากหน้าเว็บ โหลดจบ = หน้าเว็บกับเสียงหลักครบทั้งคู่ เหมือนตอนที่เสียงฝังอยู่ในหน้า ตัวเลขเวลาโหลดและคนที่โหลดไม่จบจึงเทียบกับรุ่นเก่าได้ และคนที่กดเข้าเกมแล้วปิดไประหว่างรอเสียงนับเป็นโหลดไม่จบ ไม่ใช่เกมเสีย */
+ setTimeout(()=>{const X=window.__PKM,f=()=>{B.rd=1;put('l')};if(X&&X.done&&!X.ok)X.done.then(f);else f()},0);EW301.iv=setInterval(tick,1000);
 })()}catch(e){}
 //#endregion [loader 000025]
 
