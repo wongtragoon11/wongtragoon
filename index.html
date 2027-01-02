@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เตียง โซฟา เก้าอี้ และโรงหนังใช้เหมือนของจริง โทรทัศน์เปิดเพลงและหนังได้">
-<meta name="ipo-build" content="1798852604392">
+<meta name="ipo-build" content="1798853617949">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -33347,7 +33347,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R9('rd_bgm','ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว ตัวบอกสถานะอยู่ครบ และตัวเฝ้าทำงาน (รอบ 268)',()=>{try{return HOOK.carSong===carSong&&!!R.giv}catch(e){return false}},()=>{try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},{g:2000});
  R9('rd_news268','ข่าวรอบ 268 อยู่ใน F5 เหนือข่าวรอบก่อน และคู่มือของรหัส r268 อยู่ในคู่มือ U (รอบ 268)',()=>!MW.started||Date.now()-MW.started<15000||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd===PREV)||(newsOk268()&&!!PV9.__GOPEN&&PV9.__GOPEN.r268===gOpen268),()=>{nPut268();gPut268()},{g:2500});
  /* รอบ 269: เพลงจากรถรอบตัว ข้อห้ามของแต่ละข้ออยู่ใน docs/rules/modern-world-add-r269.md */
- R9('rd_out269','เพลงจากรถรอบตัวดังไม่เกินครึ่งหนึ่งของในรถ และไม่ดังในเครื่องที่ปิดไว้ เครื่อง iPhone หรือนอกโลกปัจจุบัน (รอบ 269)',()=>{const w=RX.w;if(!w||!w.out)return true;if(!outOk()||!(w.g>0)||w.g>OUTK+1e-9)return false;return RX.vol<0||RX.vol<=Math.max(1,Math.round(CFG.v*OUTK))},()=>{RX.w=null;NR.cur='';stopNow();boxSet(0)},{g:1500});
+ R9('rd_out269','เพลงจากรถรอบตัวดังไม่เกินครึ่งหนึ่งของในรถ และไม่ดังในเครื่องที่ปิดไว้ เครื่อง iPhone หรือนอกโลกปัจจุบัน (รอบ 269)',()=>{const w=RX.w;if(!w||!w.out)return true;if(w.tv)return w.g>0&&w.g<=1+1e-9;/* B392-09: โทรทัศน์ดังได้เต็มระดับของรีโมต ไม่ใช่เพลงจากรถ */if(!outOk()||!(w.g>0)||w.g>OUTK+1e-9)return false;return RX.vol<0||RX.vol<=Math.max(1,Math.round(CFG.v*OUTK))},()=>{RX.w=null;NR.cur='';stopNow();boxSet(0)},{g:1500});
  R9('rd_near269','ตัวฟังข้อมูลเพลงของรถรอบตัวมีไม่เกินเพดาน ฟังเฉพาะรถที่อยู่ในระยะหรือเพิ่งออกนอกระยะ ปิดไว้หรืออยู่นอกโลกปัจจุบันไม่ฟังของใคร (รอบ 269)',()=>{try{if(NR.sub.size>NPOOL)return false;if(!NR.sub.size)return true;if(!outOk()||halted())return false;const now=Date.now();let ok=true;NR.sub.forEach((Sb,u)=>{if(!u9(u)||now-(Sb.seenT||0)>NLING+5000)ok=false});return ok}catch(e){return false}},()=>{scan(Date.now());nearTick(Date.now());if(NR.sub.size>NPOOL)nearOff()},{g:3000});
  R9('rd_step269','ก้าวแล้วความดังของเพลงจากรถรอบตัวเปลี่ยนทันที ตัวปรับตอนก้าวลงทะเบียนอยู่ (รอบ 269)',stepOk,()=>{stepOn()},{g:2000});
  R9('rd_hold324','เพลงที่พักไว้ต้องเงียบ และไม่ถือไว้นานเกินกำหนด (รอบ 324)',()=>{if(!RX.hold)return true;const s=pst();return Date.now()-RX.hold<HOLDMAX+10000&&(Date.now()-RX.hold<16000||s!==1)},()=>{stopNow();boxSet(0)},{g:3000});
