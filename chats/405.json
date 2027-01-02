@@ -1,17 +1,29 @@
 {
  "r": "405",
  "doing": "ไปช่วยรอบ 404 หอทดสอบ: งาน a b c บนสาขา round404-a",
- "state": "on",
+ "state": "done",
  "files": [
+  "FILE_MAP.md",
   "server/rules/item-rules.js",
   "server/rules/money-rules.js",
   "server/rules/realm-rules.js",
   "server/rules/tower-lib.js",
   "server/src/city.js",
   "server/src/money.js",
-  "server/src/tower.js"
+  "server/src/server.js",
+  "server/src/tower.js",
+  "server/test/t_tower404.js",
+  "src/game/audio-engine.js",
+  "src/game/combat-system.js",
+  "src/game/sect-npc-system.js",
+  "src/game/tower.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/itemscan-notes.json",
+  "tools/precheck.js",
+  "tools/tests-r209/r404/t_solo404.js"
  ],
- "t": 1798881442757,
+ "t": 1798884133020,
  "branch": "round404-a",
- "sha": "e0c030d4fbe9"
+ "sha": "0f7bf43e5066"
 }
