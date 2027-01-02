@@ -3,6 +3,7 @@
  "doing": "รถใหม่ท่อดังหลายรุ่น รถพ่วง 18 ล้อ และเสียงเครื่องจริงเร่งตามรอบ ผู้บงการสั่ง 2 ม.ค. 2570 14:29",
  "state": "on",
  "files": [
+  "FILE_MAP.md",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
   "src/game/audio-engine.js",
@@ -11,6 +12,7 @@
   "src/modern/systems/carSystem.js",
   "src/modern/systems/phoneSystem.js",
   "src/modern/systems/tyreSystem.js",
+  "tools/gate.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build402/build_audio402.py",
   "tools/tests-r209/build402/inject402.py",
@@ -51,12 +53,11 @@
   "tools/tests-r209/build402/snd/r_mwcqhc_1.mp3",
   "tools/tests-r209/build402/snd/r_mwcqhd_1.mp3",
   "tools/tests-r209/build402/snd/r_mwcqhs_1.mp3",
-  "FILE_MAP.md",
-  "tools/gate.js",
   "tools/tests-r209/r223/t_car223.js",
-  "tools/tests-r209/r249/t_car249.js"
+  "tools/tests-r209/r249/t_car249.js",
+  "tools/tests-r209/r402/t_car402.js"
  ],
- "t": 1798877757329,
+ "t": 1798877824053,
  "branch": "round402",
- "sha": "2ca7d5fae665"
+ "sha": "8e081f593e06"
 }
