@@ -1128,7 +1128,7 @@ try{
    else if(m.ai&&m.ai.st!=='ret'&&m.ai.st!=='chase'&&!nearTerr(m))o.push('AI อสูร: '+m.k+' อยู่นอกอาณาเขตของชนิดตัวเอง');/* รอบ 284: อสูรที่ไล่ออกมาแล้วผู้เล่นย้ายไปไกล ยืนพักเลยเขต 1 ถึง 2 ช่องได้จนเดินกลับรอบถัดไป เดิมตัวตรวจไม่ยอมแม้ช่องเดียวจึงฟ้องเท็จ (B284-09) */
    if(m.ai&&m.ai.st==='walk')walkers++;else stand++});
   ['re','rw','rn','rs'].forEach(id=>{const n=MS.filter(m=>m.z===id&&m.k==='rab'&&!m.prx).length;if(n!==100)o.push('ทุ่ง '+id+' มีกระต่าย '+n+' ตัว ต้องมี 100')});
-  if(MAI.err)o.push('AI อสูร: เคยผิดพลาด '+MAI.err+' ครั้ง');if(Date.now()-MAI.last>3000)o.push('AI อสูร: ตัวคิดหยุดทำงาน');
+  if(MAI.err)o.push('AI อสูร: เคยผิดพลาด '+MAI.err+' ครั้ง');{/* รอบ 404 (B404-12 เช็คลิสต์ข้อ 42): ทั้งหน้าเกมค้าง ตัวตรวจนี้เองก็ไม่ได้ทำงาน รอบนั้นไม่ฟ้อง ให้เวลาตัวคิดเริ่มใหม่ หยุดจริงรอบถัดไปฟ้องทันที */const nw=Date.now(),gp=nw-(MAI.cq||nw);MAI.cq=nw;if(gp>4600)MAI.cg=nw;if(nw-Math.max(MAI.last,MAI.cg||0)>3000)o.push('AI อสูร: ตัวคิดหยุดทำงาน')}
   MS.forEach(m=>{const r=MD[m.k]&&MD[m.k].rng;if(r!=null&&!(r>=1.5&&r<=((BOSSREQ[m.k]||BOSSES.includes(m.k)||MD[m.k].pwboss)?30:12)))o.push('AI อสูร: ระยะโจมตีผิดปกติ '+m.k)});
   if(S.fear&&S.fear-Date.now()>5000)o.push('หวาดกลัว: ค้างนานผิดปกติ');return o.slice(0,8)});
  /* ===== รอบที่ 13: ตัวตรวจ roamSpread (อสูรเดินเตร่จริง ไม่ค้าง จุดหมายถูกต้อง) กับ roamBudget (ตัวคิดไม่กินเครื่อง ไม่ตกค้างงาน)
