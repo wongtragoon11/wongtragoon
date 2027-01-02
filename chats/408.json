@@ -100,6 +100,8 @@
   "tools/tests-r209/build407/snd/r_auccr_1.mp3",
   "tools/tests-r209/build407/snd/r_aucgv_1.mp3",
   "tools/tests-r209/build407/snd/r_aucgv_2.mp3",
+  "tools/tests-r209/r284/t_itm284.js",
+  "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r381/t_city381.js",
   "tools/tests-r209/r404/t_climb404.js",
   "tools/tests-r209/r404/t_solo404.js",
@@ -120,10 +122,9 @@
   "voice/auf.661239a5.bin",
   "voice/auf.661239a5.json",
   "voice/aum.261c936a.bin",
-  "voice/aum.261c936a.json",
-  "voice/index.json"
+  "voice/aum.261c936a.json"
  ],
- "t": 1798910446356,
+ "t": 1798910907364,
  "branch": "round408",
- "sha": "6de0a2ea7943"
+ "sha": "727e376a7fe0"
 }
