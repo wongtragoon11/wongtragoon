@@ -6,6 +6,7 @@
   "FILE_MAP.md",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
+  "server/test/t_money278.js",
   "src/game/audio-engine.js",
   "src/game/update-why.txt",
   "src/modern/core/stateManager.js",
@@ -58,7 +59,7 @@
   "tools/tests-r209/r249/t_car249.js",
   "tools/tests-r209/r402/t_car402.js"
  ],
- "t": 1798877930288,
+ "t": 1798878126349,
  "branch": "round402",
- "sha": "bff67f1078b7"
+ "sha": "219e06351cff"
 }
