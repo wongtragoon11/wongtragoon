@@ -1042,11 +1042,17 @@ try{
   else{a.st='turn';a.f=(a.f+(Math.random()<.5?-1:1)*ri(1,2)+8)%8;a.t=now+ri(2000,5000)}}
  /* รอบ 313: บอสตีผู้เล่นด้วยสูตรกลาง PW304 ตัวเดียวกับผู้เล่นตีผู้เล่น ป้องกันสูงแค่ไหนก็กันได้ไม่หมด (เดิมคนเต็มเพดานโดน 0.003% ของเลือด) อสูรทั่วไปยังตีเท่าเดิม x = ความแรงของท่า bf = เกราะปราณ */
  const bossHit=(m,x,bf)=>PW304.hit(MD[m.k].atk*x,MRM[m.k]!=null?MRM[m.k]:Math.max(0,(MD[m.k].lv||1)-1),S.step,defn(),bf,0),isBz=k=>!!(BOSSREQ[k]||BOSSES.includes(k)||(MD[k]&&(MD[k].pwboss||MD[k].tw)));
- function monAttack(m,now){const d0=MD[m.k],bz=!!(BOSSREQ[m.k]||BOSSES.includes(m.k)),asp=bz?(m.asj||3500):(d0.aspd||2000);if(now-(m.at||0)<asp)return;m.at=now;if(bz)m.asj=3000+Math.round(Math.random()*1000);/* รอบ 125: บอสตีเป็นจังหวะ 3 ถึง 4 วินาทีต่อครั้ง ตีแรงกว่าเดิม */if(gateSafe()){MAI.safeHit=(MAI.safeHit|0)+1;return}/* รอบ 187: ด่านสุดท้าย คนยืนในเขตปลอดภัย (จุดเกิด บ่อแช่น้ำวิญญาณ) อสูรทำความเสียหายไม่ได้ ปกติ think กันไว้ก่อนแล้ว ตัวนับ safeHit ต้องเป็นศูนย์ */MAI.atk++;try{if(window.__SM199)window.__SM199.eng(m)}catch(e){}/* รอบ 199: อสูรตีเรา = กำลังสู้กับเรา คนรอบตัวเห็นตัวนี้ */
+ /* รอบ 404 กฎเหล็กข้อ 66 (ผู้บงการสั่ง 2 ม.ค. 2570 21:04): ศิษย์ ผู้อาวุโส และสัตว์อสูรของผู้เล่น ตีอสูรได้ทุกชนิด และโดนอสูรตีตายได้ทุกชนิด
+    HOOK.monU = รายชื่อผู้ให้หน่วยรบของเจ้า f(m) คืน [{x,y,hit(m)}] เฉพาะหน่วยที่ยังไม่ตาย อยู่เขตเดียวกับ m และตี m ไปไม่เกิน 8 วินาที (ทหารสวรรค์ของหอทดสอบตีได้ทุกหน่วยทันที)
+    unitDm = ความเสียหายที่เข้าหน่วยรบ หน่วยเดียวกับเลือดที่อ่าน  ทหารสวรรค์ใช้สูตรกลาง PW304 อสูรโลกใช้สูตรเดียวกับที่ตีสัตว์อสูรมาแต่เดิม */
+ const unitNear=(m,rc)=>{let b=null,bd=1e9;(HOOK.monU||[]).forEach(f=>{try{f(m).forEach(u=>{const d=Math.hypot(u.x-m.x,u.y-m.y);if(d<=rc&&d<bd){bd=d;b=u}})}catch(e){MAI.err++;bugLog('อสูรตีหน่วยรบ',e.message)}});return b};
+ HOOK.monStep=(m,x,y)=>!passiveMon(m.k)&&m.ai&&m.ai.st!=='chase'&&m.ai.st!=='ret'?stepToward(m,x,y,false,false):false;/* อสูรที่ยังไม่ได้ไล่เจ้า เดินเข้าหาคนที่ตีมัน */
+ HOOK.unitDm=(m,st,df)=>{const q=MD[m.k],r=.8+Math.random()*.4,v=q.tw?PW304.hit(q.atk*r*((m.tw&&m.tw.e)||1),MRM[m.k]||0,st,df,1,0):((BOSSES.includes(m.k)||BOSSREQ[m.k])?(q.atkp||q.atk):(q.atk0||q.atk))*r*100/(100+df)*hpU(st);return Number.isFinite(v)?Math.max(1,Math.round(v)):1};
+ function monAttack(m,now){const d0=MD[m.k],bz=!!(BOSSREQ[m.k]||BOSSES.includes(m.k)),asp=bz?(m.asj||3500):(d0.aspd||2000);if(now-(m.at||0)<asp)return;m.at=now;if(bz)m.asj=3000+Math.round(Math.random()*1000);/* รอบ 125: บอสตีเป็นจังหวะ 3 ถึง 4 วินาทีต่อครั้ง ตีแรงกว่าเดิม */if(gateSafe()){MAI.safeHit=(MAI.safeHit|0)+1;return}/* รอบ 187: ด่านสุดท้าย คนยืนในเขตปลอดภัย (จุดเกิด บ่อแช่น้ำวิญญาณ) อสูรทำความเสียหายไม่ได้ ปกติ think กันไว้ก่อนแล้ว ตัวนับ safeHit ต้องเป็นศูนย์ */MAI.atk++;if(Math.random()<.35){const u9=unitNear(m,monRng(m)+1.5);if(u9){u9.hit(m);return}}try{if(window.__SM199)window.__SM199.eng(m)}catch(e){}/* รอบ 199: อสูรตีเรา = กำลังสู้กับเรา คนรอบตัวเห็นตัวนี้ */
   const dm=hard36(m,isBz(m.k)?bossHit(m,.8+Math.random()*.4,buff>Date.now()?.5:1):Math.max(1,Math.round(d0.atk*(.8+Math.random()*.4)*(buff>Date.now()?.5:1)*100/(100+defn())*hpU())),0);if(!godOn())S.hp-=dm;medCut183();/* ถูกตีแล้วไม่ตัดเดินอัตโนมัติและไม่ตัดการรวมพลัง */try{const c='pa'+m.k,AU0=window.__AUDIO;if(HOOK.mpAct&&AU0&&Array.isArray(AU0.ACTREG)&&AU0.ACTREG.includes(c))HOOK.mpAct(c)}catch(e){}/* รอบ 173 (ผู้บงการ: คนยืนเฉยๆ เหมือนโดนอะไรกัด): อสูรอยู่เฉพาะในเครื่องของแต่ละคน คนรอบตัวได้ยินแค่เสียงเจ็บ ตอนนี้ส่งเสียงโจมตีของอสูรชนิดนั้นก่อน คนรอบตัวรู้ว่าโดนอสูรอะไรตี รอบ 297: รหัสโดนตีหรือเกราะปราณกันไว้ได้ ส่งจาก posCue mhit ซึ่งรู้ว่าเกราะเปิดอยู่ไหม */
   const rg=monRng(m)>1.5,el=d0.el2&&Math.floor(Date.now()/4000)%2?d0.el2:d0.el;/* รอบที่ 18: อสูรธาตุ เสียงพลังธาตุกระทบตัวเจ้า แบบเดียวกับตอนผู้เล่นใช้วิชาใส่กัน รอบ 297: อสูรสองธาตุใช้ธาตุเดียวกับที่คิดความเสียหาย (elOf ใน world-system.js) เดิมส่งธาตุหลักเสมอ ธาตุรองจึงไม่เคยมีเสียง */
-  if(el&&HOOK.monFx){try{HOOK.monFx(rg?'shot':'melee',m,{el,buff:buff>Date.now(),boss:isBoss(m.k)})}catch(e){}}posCue('mhit',m.x,m.y,{k:m.k,buff:buff>Date.now(),mon:m,el:el||'',rg,me:1});/* รอบ 297: อสูรธาตุก็มีเสียงกระทบตัวทุกครั้ง เดิมมีแต่เสียงธาตุ */
-  if(S.hp<=0)die('เจ้าถูก'+d0.n+'สังหาร');else say(d0.n+(rg?' '+(MELTH[el]||'โจมตีระยะไกล')+' ':el?' '+(MELTM[el]||'โจมตี')+' ':' โจมตี ')+nShort(dm)+' เหลือ '+hpN())}
+  if(el&&HOOK.monFx){try{HOOK.monFx(rg?'shot':'melee',m,{el,buff:buff>Date.now(),boss:isBoss(m.k)})}catch(e){}}posCue('mhit',m.x,m.y,{k:m.k,buff:buff>Date.now(),mon:m,el:el||'',rg:rg&&!d0.tw/* รอบ 404 คมดาบของทหารสวรรค์ถึงตัว ได้ยินเสียงฟัน */,me:1});/* รอบ 297: อสูรธาตุก็มีเสียงกระทบตัวทุกครั้ง เดิมมีแต่เสียงธาตุ */
+  if(S.hp<=0)die('เจ้าถูก'+d0.n+'สังหาร');else say(d0.n+(d0.av?' '+d0.av+' ':rg?' '+(MELTH[el]||'โจมตีระยะไกล')+' ':el?' '+(MELTM[el]||'โจมตี')+' ':' โจมตี ')+nShort(dm)+' เหลือ '+hpN())}
  const MELTH={thunder:'ปล่อยสายฟ้าใส่เจ้า',fire:'พ่นเพลิงใส่เจ้า',ice:'ยิงหอกน้ำแข็งใส่เจ้า',earth:'ซัดศิลาใส่เจ้า',poison:'พ่นพิษใส่เจ้า',wind:'ปล่อยคมลมใส่เจ้า',dark:'ปล่อยปราณมืดใส่เจ้า'};
  const MELTM={thunder:'ตะปบสายฟ้า',fire:'ฟาดเพลิง',ice:'ตบน้ำแข็ง',earth:'ทุบศิลา',poison:'ฉกพิษ',wind:'ฟันคมลม',dark:'ฟาดปราณมืด'};
  /* ทักษะบอส: คำราม (หวาดกลัว) และท่าไม้ตายที่ตั้งท่าเตือนก่อน */
@@ -1055,7 +1061,7 @@ try{
   pboar:{n:'พุ่งชนเขี้ยวทอง',warn:'หมูป่าเขี้ยวทองตะกุยดิน เตรียมพุ่งชน หลบออกไป 3 ก้าว',hit:'เขี้ยวทองพุ่งชนเจ้า',m:1.8},
   lion:{n:'เพลิงสวรรค์',warn:'ราชสีห์เพลิงสวรรค์สูดลมหายใจ ไฟลุกในปาก ถอยออกไป 3 ก้าว',hit:'เพลิงสวรรค์เผาเจ้า',m:1.9}};Object.keys(GV).forEach(k=>{if(GV[k].sk)BSK[k]=GV[k].sk});
  const bossFx=(k,m,o)=>{try{if(HOOK.bossFx)HOOK.bossFx(k,m,o||{})}catch(e){bugLog('เสียงบอส',e.message)}};
- function bossAbilities(m,now,d){const a=m.ai;if(a.st!=='chase')return;const B=BSK[m.tw?m.tw.b:m.k]||BSK.king;
+ function bossAbilities(m,now,d){const a=m.ai;if(a.st!=='chase')return;const B=BSK[m.k]||BSK.king;
   if(!a.roarT)a.roarT=now+ri(4000,8000);if(!a.skT)a.skT=now+ri(6000,10000);
   if(now>=a.roarT&&d<=Math.max(10,monRng(m)+1)){a.roarT=now+ri(14000,20000);MAI.roar++;bossFx('roar',m);const dur=buff>now?1500:3000;S.fear=Math.max(S.fear||0,now+dur);if(CAST.on)castCancel('หวาดกลัว');
    say(MD[m.k].n+' คำราม เจ้าหวาดกลัว '+(dur/1000)+' วินาที ใช้วิชาโจมตีไม่ได้');return}
@@ -1086,9 +1092,9 @@ try{
    if(a.st==='chase'){if(!can||(!m.tw&&(d>(boss?Math.max(14,monRng(m)+6):16)||(!boss&&Math.hypot(m.x-m.home[0],m.y-m.home[1])>24)))){a.st='ret';a.rs=now;a.tele=null;a.t=now+300;m.ag=boss?0:m.ag}}
    else if(can&&d<=aggR&&a.st!=='ret'){a.st='chase';a.chaseT=now;m.ag=1;a.t=now+100;if(d0.fly&&HOOK.monFx)try{HOOK.monFx('takeoff',m)}catch(e){}}}
   if(a.st==='chase'){
-   if(d<=monRng(m)){if(playerHittable(m))monAttack(m,now);a.t=now+250;/* รอบ 125: บอสยิงไกลแล้วยังไล่เข้าหาผู้เล่นต่อ (ยิ่งใกล้ยิ่งแรง) ก้าวตามความเร็วปกติของมัน */if(boss&&d>2&&now-(a.bst||0)>=spd){a.bst=now;if(stepToward(m,S.x,S.y,false,true))posCue('mstep',m.x,m.y,{k:m.k,m})}}
+   if(d<=monRng(m)){if(playerHittable(m))monAttack(m,now);a.t=now+250;/* รอบ 125: บอสยิงไกลแล้วยังไล่เข้าหาผู้เล่นต่อ (ยิ่งใกล้ยิ่งแรง) ก้าวตามความเร็วปกติของมัน */if((boss||m.tw/* รอบ 404 ทหารสวรรค์วิ่งเข้าใส่จนถึงตัว */)&&d>2&&now-(a.bst||0)>=spd){a.bst=now;if(stepToward(m,S.x,S.y,false,true))posCue('mstep',m.x,m.y,{k:m.k,m})}}
    else{if(!stepToward(m,S.x,S.y,false,true)){a.t=now+Math.round(spd*.8)}else{a.t=now+spd;posCue('mstep',m.x,m.y,{k:m.k,m})}}
-   if(boss||(m.tw&&m.tw.kd==='b'))bossAbilities(m,now,d);return}
+   if(boss)bossAbilities(m,now,d);return}
   if(a.st==='ret'){if(inTerr(m,m.x,m.y)&&Math.hypot(m.x-m.home[0],m.y-m.home[1])<=6){a.st='idle';a.t=now+ri(2000,5000);m.ag=0;return}
    if(!stepToward(m,m.home[0],m.home[1])){if(now-Math.max(a.moved||0,a.rs||0)>6000)return resetMon(m,'กลับถิ่นไม่ได้');a.t=now+spd}else a.t=now+Math.round(spd*1.2);return}
   if(a.st==='walk'){const lg=!!a.wp&&a.tgt===a.wp,dd=a.tgt?Math.max(Math.abs(m.x-a.tgt[0]),Math.abs(m.y-a.tgt[1])):0;

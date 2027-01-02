@@ -717,7 +717,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    L.sort((a,b)=>a[2]-b[2]);for(const c of L){if(free(cx+c[0],cy+c[1],z,self))return[cx+c[0],cy+c[1]]}}return null}
  /* รอบ 295 (B295-05): ที่ยืนแรกของผู้ติดตาม หาพื้นราบก่อน ไม่มีเลยในระยะ 8 ช่อง (เจ้าอยู่กลางเนินหรือบนเขา) จึงยืนบนเนิน เดิมหาแต่พื้นราบ เข้าเกมตอนยืนบนเขาแล้วผู้ติดตามไม่ขึ้นจนกว่าจะเดินลง
     foCan = วางได้หรือไม่ (เหาะอยู่ หรืออยู่โลกปัจจุบันและดาวเหรินเจียน ผู้ติดตามไม่ตามไป) */
- const foSpot=z=>near(z,S.x,S.y,2,8,null)||near(z,S.x,S.y,2,8,{}),foCan=()=>!airM()&&!(window.__MW&&window.__MW.hw&&window.__MW.hw())&&!(HOOK.tw404&&HOOK.tw404.here());/* B404-05 หอทดสอบวัดกำลังของผู้เล่นคนเดียว ผู้ติดตามรออยู่หน้าหอ */
+ const foSpot=z=>near(z,S.x,S.y,2,8,null)||near(z,S.x,S.y,2,8,{}),foCan=()=>!airM()&&!(window.__MW&&window.__MW.hw&&window.__MW.hw());
  const foLabel=(n,p)=>roleT(n)+' '+n.n+' แห่งสำนัก'+p.name+' (ผู้ติดตามของเจ้า กด Enter คุยได้)';
  function foAdd(n,p){const c=n.cmd&&n.cmd.m?n.cmd:null,sv=c&&typeof c.pz==='string'&&free(c.px,c.py,c.pz,null)?[c.px,c.py,c.pz]:null;const z=sv?sv[2]:zid(),t=sv?[sv[0],sv[1]]:foSpot(z);if(!t)return null;const w={z,n:foLabel(n,p),x:t[0],y:t[1],npc:'psfol',fo:1};
   const o={fn:n.n,r:n.r,x:t[0],y:t[1],z,w,mt:0,wt:Date.now()+2000+Math.random()*4000,mode:'slot',wx:0,wy:0,wexp:0,stuck:0,mm:0,far:0,px:-1,py:-1,cmd:c};W.push(w);FO.push(o);return o}/* รอบ 134: เดิมไม่พาคำสั่งไปด้วย */
@@ -790,8 +790,8 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    if(d>rg+.5)return;
    o.cd[pick]=now+Math.max(2,k.cd*1.5)*1000;o.gc=now+1200+Math.random()*400;
    const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6*dim/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1);
-   const dmg=hitMon(tg,k,mul);if(!(dmg>0))return;const dead=[];
-   if(k.aoe){const ar=Number(k.aoe)||0;MS.forEach(q=>{if(q!==tg&&!q.dead&&q.z===tg.z&&Math.hypot(q.x-o.x,q.y-o.y)<=ar){if(hitMon(q,k,mul)>0&&q.hp<=0)dead.push(q)}})}
+   const dmg=hitMon(tg,k,mul);if(!(dmg>0))return;tg.foT=now;const dead=[];
+   if(k.aoe){const ar=Number(k.aoe)||0;MS.forEach(q=>{if(q!==tg&&!q.dead&&q.z===tg.z&&Math.hypot(q.x-o.x,q.y-o.y)<=ar){if(hitMon(q,k,mul)>0){q.foT=now;if(q.hp<=0)dead.push(q)}}})}
    try{window.__AUDFOL.act(foEl(pick,k),o.x,o.y)}catch(e){}
    if(tg.hp<=0)ukill(tg);dead.forEach(q=>ukill(q));
    FSF.msgs.push(o.fn+' ใช้ '+skNm(pick)+' ใส่ '+MD[tg.k].n+' '+dmg)});
@@ -843,11 +843,13 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
  HOOK.folFZ=(j,nm)=>{try{let o=FO.find(a=>a.fn===nm);if(!o&&Number.isInteger(j))o=FO[j];if(!o)return null;const n=npcByName(o.fn);if(!n||(n.dt&&n.dt>Date.now()))return null;const z=String(o.z||zid());return /^(mj[1-5]|bd_mr[1-5]_\d+|sw[1-4]|sr[1-6][abc])$/.test(z)&&Number.isFinite(o.x)&&Number.isFinite(o.y)?{z,x:o.x,y:o.y,n:o.fn}:null}catch(e){return null}};
  window.__FOLHIT=(j,nm,d,src,from,kt)=>{try{const p=S.ps;if(!p||!(d>0))return null;let o=FO.find(a=>a.fn===nm);if(!o&&Number.isInteger(j))o=FO[j];if(!o)return null;const n=npcByName(o.fn);if(!n)return null;
    /* รอบ 320: สูตรกลางเดียวกับผู้เล่น n.hp ยังเก็บหน่วยก่อนคูณ เลขที่อ่านคูณตัวคูณขั้นของเขา เหลือไม่ถึง 1 = ตาย */
-   const mx=fMx(n),st=npcStep(n),u=hpU(st),dm=pw304Unit(d,from,'f'+(Number.isInteger(j)?j:0),{step:st,def:fDef(n)});if(!(dm>=1))return null;n.hp=hpCut(fHp(n),dm,u);n.ht=Date.now();FPV.hit++;pw304RepV(100*n.hp/mx);
-   if(n.hp>0){fAct(o,n.sx==='f'?'fhurt':'hurt');FSF.msgs.push(src+' โจมตี'+roleT(n)+' '+o.fn+' '+nShort(dm,1)+' เหลือ '+nShort(n.hp*u,1)+' จาก '+nShort(mx*u,1));return{dead:false,n:o.fn}}
+   const mx=fMx(n),st=npcStep(n),u=hpU(st),dm=pw304Unit(d,from,'f'+(Number.isInteger(j)?j:0),{step:st,def:fDef(n)});if(!(dm>=1))return null;FPV.hit++;const v9=foTake(o,n,dm,src,kt);pw304RepV(100*n.hp/mx);if(!v9.dead)FSF.msgs.push(src+' โจมตี'+roleT(n)+' '+o.fn+' '+nShort(dm,1)+' เหลือ '+nShort(n.hp*u,1)+' จาก '+nShort(mx*u,1));return v9}catch(e){FPV.err++;return null}};
+ /* หักเลือดศิษย์หรือผู้อาวุโสหนึ่งครั้ง ใช้ร่วมกันทั้งถูกผู้เล่นตีและถูกอสูรตี (รอบ 404) dm หน่วยเดียวกับเลือดที่อ่าน kt ข้อความเหตุการตายแบบเฉพาะ */
+ const foTake=(o,n,dm,src,kt)=>{n.hp=hpCut(fHp(n),dm,hpU(npcStep(n)));n.ht=Date.now();
+   if(n.hp>0){fAct(o,n.sx==='f'?'fhurt':'hurt');return{dead:false,n:o.fn}}
    FPV.die++;try{HOOK.sndAt&&HOOK.sndAt('die',o.x,o.y,30,.75)}catch(e){}fAct(o,n.sx==='f'?'fdie':'die');/* รอบ 222 ส่วนที่ 10: ศิษย์ตายไม่ส่งเสียงตายของเจ้าให้คนรอบตัว รอบ 230: ร้องตามเพศของผู้อาวุโสหรือศิษย์คนนั้น */
    n.hp=0;n.dt=Date.now()+FREV;n.f=0;delete n.cmd;foSync();try{mkPS()}catch(e){}try{save()}catch(e){}
-   /* รอบ 230 (ผู้บงการแจ้ง 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ไม่เล่นเสียงตายของเจ้าตอนศิษย์ตายแล้ว เดิมเป็นเสียงตายตามเพศของเจ้า ศิษย์หญิงจึงได้เสียงผู้ชาย และดังทับเสียงร้องของศิษย์ เหลือเสียงร้องตอนตายที่ตัวศิษย์ตามเพศของเขา */say(roleT(n)+' '+o.fn+' ของเจ้าตายแล้ว '+(kt||('ถูก'+src+' ฆ่า'))+' ฟื้นในอีก 5 นาที',1);return{dead:true,n:o.fn}}catch(e){FPV.err++;return null}};
+   /* รอบ 230 (ผู้บงการแจ้ง 15:13 ตอนต่อสู้ ตัวละครหญิงยังเป็นเสียงผู้ชาย): ไม่เล่นเสียงตายของเจ้าตอนศิษย์ตายแล้ว เดิมเป็นเสียงตายตามเพศของเจ้า ศิษย์หญิงจึงได้เสียงผู้ชาย และดังทับเสียงร้องของศิษย์ เหลือเสียงร้องตอนตายที่ตัวศิษย์ตามเพศของเขา */say(roleT(n)+' '+o.fn+' ของเจ้าตายแล้ว '+(kt||('ถูก'+src+' ฆ่า'))+' ฟื้นในอีก 5 นาที',1);return{dead:true,n:o.fn}};
  setInterval(()=>{try{const p=S.ps;if(!p||!Array.isArray(p.npcs))return;const now=Date.now();let rv=[];
    p.npcs.forEach(n=>{if(!n||typeof n!=='object')return;if(n.dt!==undefined&&!(Number.isFinite(n.dt)&&n.dt>0))delete n.dt;if(n.dt>now+FREV+60000)n.dt=now+FREV;
     if(n.dt&&now>=n.dt){delete n.dt;n.hp=fMx(n);rv.push(n)}else if(!n.dt&&Number.isFinite(n.hp)&&n.hp<fMx(n)&&now-(n.ht||0)>8000)n.hp=Math.min(fMx(n),n.hp+Math.ceil(fMx(n)*.05))});
@@ -868,6 +870,9 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
   if(now-(c.st||0)>5000){c.st=now;c.px=o.x;c.py=o.y;c.pz=o.z}
   if(c.m==='go'&&!c.arr&&o.z!==c.z){const t=near(c.z,c.x,c.y,1,6,o);fAct(o,'tpo');if(t){fMove(o,c.z,t[0],t[1]);fAct(o,'tpin')}else{c.m='guard';c.x=o.x;c.y=o.y;c.z=o.z}o.mt=now+600;return}
   let tx,ty;
+  /* รอบ 404: อสูรตีคนที่ออกล่าได้แล้ว (กฎเหล็กข้อ 66) คนที่ล่าเองเลือดต่ำกว่า 35% จึงถอยไปพักจนถึง 80% แล้วล่าต่อ ไม่อย่างนั้นตายภายในนาทีครึ่งทุกครั้ง (วัดแล้วสามขั้นพลัง) */
+  if(c.m==='hunt'){const nn=npcByName(o.fn),hr=nn?fHp(nn)/fMx(nn):1;if(hr<.35&&!o.rest){o.rest=now;FPV.rest=(FPV.rest|0)+1;o.skip=o.ht;o.skipT=now+20000;o.ht=null;const t=near(o.z,o.x,o.y,14,26,o);if(t){fAct(o,'tpo');fMove(o,o.z,t[0],t[1]);fAct(o,'tpin')}}
+   if(o.rest){if(hr>=.8||now-o.rest>60000)o.rest=0;else{o.mt=now+400;return}}}
   if(c.m==='hunt'){let tg=o.ht&&!o.ht.dead&&o.ht.z===o.z?o.ht:null;if(!tg){let bd=1e9;MS.forEach(m=>{if(m.dead||!(m.hp>0)||m.z!==o.z||!MD[m.k]||(o.skip===m&&now<(o.skipT||0)))return;const d=Math.hypot(m.x-o.x,m.y-o.y);if(d<bd){bd=d;tg=m}});o.ht=tg}
    if(tg){const d=Math.hypot(tg.x-o.x,tg.y-o.y);if(d<=(o.fr||1.5)){o.mt=now+200;return}tx=tg.x;ty=tg.y}}
   if(c.m==='go'&&!c.arr){tx=c.x;ty=c.y;if(Math.hypot(tx-o.x,ty-o.y)<=2.2){c.arr=1;c.ax=o.x;c.ay=o.y;o.fwt=now+2500;fAct(o,'door')}}
@@ -882,7 +887,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    for(const id of ids){const k=SK[id];if(!k||k.heal||k.sp||(o.cd[id]||0)>now)continue;if(!pick||(Number(k.m)||1)>(Number(SK[pick].m)||1))pick=id}if(!pick){if(ids.some(id=>SK[id]&&!SK[id].heal&&!SK[id].sp)||(o.cd.__b||0)>now){o.fr=1.5;return}pick='__b'}
    const BAS=pick==='__b',k=BAS?{n:'หมัดปราณ',m:1,rng:1.5,cd:2}:SK[pick],rg=Math.max(1.5,Number(k.rng)||1.5),d=Math.hypot(tg.x-o.x,tg.y-o.y);o.fr=Math.max(1.5,Math.min(rg,8)-1);if(d>rg+.5)return;
    o.cd[pick]=now+Math.max(2,k.cd*1.5)*1000;o.gc=now+1300+Math.random()*400;const mul=Math.min(.6,Math.max(.02,R[Math.min(ns,R.length-1)][0]*.6/(1+.12*(FO.length-1))/A0))*(window.__SWF?window.__SWF(n,'a'):1)*(window.__PFEQ?window.__PFEQ.mul(n,'a'):1);
-   const dmg=hitMon(tg,k,mul);if(!(dmg>0))return;fAct(o,BAS?'kfist':foEl(pick,k));if(tg.hp<=0){const mn0=MD[tg.k].n;ukill(tg);o.ht=null;o.kc=(o.kc||0)+1;if(o.z===mz||o.kc%5===0)say(roleT(n)+' '+o.fn+' ปราบ'+mn0+'ได้ด้วย'+(BAS?'หมัดปราณ':skNm(pick))+(o.z===mz?'':' (ล่ามาแล้ว '+o.kc+' ตัว)'))}})}catch(e){FSF.err++}}
+   const dmg=hitMon(tg,k,mul);if(!(dmg>0))return;tg.foT=now;fAct(o,BAS?'kfist':foEl(pick,k));if(tg.hp<=0){const mn0=MD[tg.k].n;ukill(tg);o.ht=null;o.kc=(o.kc||0)+1;if(o.z===mz||o.kc%5===0)say(roleT(n)+' '+o.fn+' ปราบ'+mn0+'ได้ด้วย'+(BAS?'หมัดปราณ':skNm(pick))+(o.z===mz?'':' (ล่ามาแล้ว '+o.kc+' ตัว)'))}})}catch(e){FSF.err++}}
  setInterval(huntFight,500);
  function cmdTxt(o){const c=o&&o.cmd;if(!c||!c.m)return 'ติดตามเจ้าสำนัก';const zn0=(Z.find(q=>q.id===(c.z||o.z))||{n:''}).n;return c.m==='go'?(c.arr?'เฝ้าอยู่ที่ ':'กำลังเดินไป ')+c.pl:c.m==='guard'?'เฝ้าจุดใน'+zn0:c.m==='hunt'?'ล่าอสูรใน'+zn0:'เดินเล่นทั่ว'+zn0}
  function setCmd(L,cm,msg){const p=S.ps;if(!p||!L||!L.length)return;if(cm&&p.hold)p.hold=0;L.forEach(o=>{const nn=npcByName(o.fn);if(!nn)return;if(cm){const c=Object.assign({},cm);if(c.m==='guard'){c.x=o.x;c.y=o.y;c.z=o.z}if(c.m==='roam')c.z=o.z;nn.cmd=c;o.cmd=c}else{delete nn.cmd;o.cmd=null;o.mode='slot'}o.mt=0;o.fwt=0;o.fm='';o.ht=null});
@@ -894,6 +899,11 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    if(x.a==='here')return setCmd(L,{m:'go',x:S.x,y:S.y,z,pl:'จุดที่เจ้าสำนักสั่ง'},'จะไปเฝ้าจุดที่ท่านยืนอยู่');if(x.a==='hunt'){if(zo&&zo.safe)return say('แผนที่นี้เป็นเขตปลอดภัย ไม่มีอสูรให้ล่า');return setCmd(L,{m:'hunt',z},'จะล่าอสูรในแผนที่นี้ต่อไปเรื่อยๆ แม้ท่านไปแผนที่อื่น จนกว่าท่านจะสั่งใหม่')}}})}
  window.__FOCMD={menu:cmdMenu,txt:cmdTxt,set:setCmd,tick:freeTick,FO:()=>FO};
  setInterval(foFight,450);
+ /* รอบ 404 กฎเหล็กข้อ 66: อสูรทุกชนิดตีศิษย์และผู้อาวุโสได้จนตาย เดิมมีแต่ผู้เล่นอื่นที่ตีได้ ตายแล้วฟื้นใน 5 นาทีเหมือนถูกผู้เล่นฆ่า ความเสียหายคิดที่ HOOK.unitDm */
+ const foMonHit=(m,o)=>{const n=npcByName(o.fn);if(!n||(n.dt&&n.dt>Date.now())||!MD[m.k])return;const st=npcStep(n),dm=HOOK.unitDm(m,st,fDef(n));try{const mv=window.__AUDIO&&window.__AUDIO.mvPlay,q=mv&&HOOK.spAt?HOOK.spAt(m.x,m.y,40):null;if(q)mv(m,'atk',q)}catch(e){}FPV.mh=(FPV.mh|0)+1;const nm=String(MD[m.k].n).replace(/ \(.*$/,''),v=foTake(o,n,dm,nm);if(!v.dead&&o.z===zid())FSF.hm=roleT(n)+' '+o.fn+' โดน'+nm+'ตี '+nShort(dm,1)+' เหลือ '+nShort(n.hp*hpU(st),1)};
+ (HOOK.monU=HOOK.monU||[]).push(m=>{const now=Date.now();if(!FO.length||!(m.tw||now-(m.foT||0)<8000))return[];return FO.filter(o=>o.z===m.z).filter(o=>{const n=npcByName(o.fn);return n&&!(n.dt&&n.dt>now)}).map(o=>({x:o.x,y:o.y,hit:q=>foMonHit(q,o)}))});
+ /* อสูรที่ศิษย์ตีอยู่แต่ยังไม่ถึงตัวเจ้า หันไปตีศิษย์ที่อยู่ติดมัน จังหวะเดียวกับที่มันตีเจ้า ศิษย์ที่ยืนตีไกลหรือออกล่าเองก็โดน อสูรที่ไม่ได้ไล่เจ้าเดินเข้าหาเขา */
+ setInterval(()=>{try{const now=Date.now();if(FSF.hm&&now-(FSF.ht||0)>=3000){FSF.ht=now;const t=FSF.hm;FSF.hm='';say(t)}if(!FO.length||window.__HALTED)return;MS.forEach(m=>{if(m.dead||!(m.hp>0)||!m.foT||now-m.foT>8000||!MD[m.k]||m.stun>now)return;if(m.z===zid()&&S.hp>0&&Math.hypot(m.x-S.x,m.y-S.y)<=1.6)return;const o=FO.find(a=>a.z===m.z&&Math.hypot(a.x-m.x,a.y-m.y)<=2.5);if(!o){const q=FO.find(a=>a.z===m.z&&(a.ht===m||a.ft===m)&&Math.hypot(a.x-m.x,a.y-m.y)<=12);if(q)HOOK.monStep(m,q.x,q.y);return}if(now-(m.fat||0)<(MD[m.k].aspd||2000))return;m.fat=now;foMonHit(m,o)})}catch(e){FPV.err++}},450);
  setInterval(foTick,120);setInterval(()=>{try{foSync();foSkills()}catch(e){}},500);
  /* ----- เมนูเจ้าสำนัก (Shift U) และเมนูผู้ติดตาม ----- */
  const stanceT=['ยืนใกล้ตัวเจ้า','เดินตามหลังเป็นแถว','เดินเล่นรอบๆ ห่างได้'];
@@ -1443,8 +1453,10 @@ try{(()=>{/* ===== รอบที่ 50: สัตว์อสูรเลี�
   if(now<o.at){o.mt=now+80;return true}o.at=now+Math.round(1400*(1-.01*p.st));o.mt=now+150;
   const A0=Math.max(1,atk()),dm=hitMon(tg,{m:1,n:p.n},pAtk(p)/A0);tg.ptT=now;if(!(dm>0))return true;pfx(p,'atk',ox,oy,.8);PT.msgs.push('สัตว์อสูร'+p.n+' โจมตี'+nm0(tg.k)+' '+nShort(dm,1));
   if(tg.hp<=0){PT.n.kill++;ukill(tg);o.ft=null}return true}
+ (HOOK.monU=HOOK.monU||[]).push(m=>{const p=outP(),o=PT.o;return p&&o&&!o.hid&&!PT.ride&&p.hp>0&&o.z===m.z&&(m.tw||Date.now()-(m.ptT||0)<8000)?[{x:o.x,y:o.y,hit:q=>petMonHit(q,p,o)}]:[]});/* รอบ 404 กฎเหล็กข้อ 66 */
  function monOnPet(p,o,now){if(o.hid||PT.ride)return;MS.forEach(m=>{if(m.dead||!(m.hp>0)||!m.ptT||now-m.ptT>8000||!MD[m.k])return;const d=Math.hypot(m.x-o.x,m.y-o.y);if(d>2.5||Math.hypot(m.x-S.x,m.y-S.y)<=1.6)return;const asp=MD[m.k].aspd||2000;if(now-(m.pat||0)<asp)return;m.pat=now;
-   const dm=Math.max(1,Math.round(((BOSSES.includes(m.k)||BOSSREQ[m.k])?(MD[m.k].atkp||MD[m.k].atk):(MD[m.k].atk0||MD[m.k].atk))*(.8+Math.random()*.4)*100/(100+pDef(p))*hpU(p.rm)));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน รอบ 320: คูณเป็นหน่วยเดียวกับเลือดที่อ่าน เสียเลือดเป็นส่วนเท่าเดิม */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+nShort(dm,1));petHurt(p,o,dm,nm0(m.k))})}
+petMonHit(m,p,o)})}
+ const petMonHit=(m,p,o)=>{const dm=HOOK.unitDm(m,p.rm,pDef(p));/* รอบ 171: อสูรธรรมดาตีสัตว์อสูรด้วยค่าเดิม อสูรโหดขึ้นตีผู้ฝึกตน รอบ 320: คูณเป็นหน่วยเดียวกับเลือดที่อ่าน เสียเลือดเป็นส่วนเท่าเดิม */try{const mv=AU.mvPlay;if(mv){const q=HOOK.spAt(m.x,m.y,40);if(q)mv(m,'atk',q)}}catch(e){}PT.msgs.push(nm0(m.k)+' โจมตีสัตว์อสูร'+p.n+' '+nShort(dm,1));petHurt(p,o,dm,nm0(m.k))};
  setInterval(()=>{try{const p=outP(),now=Date.now();
   S.pets.forEach(q=>{if(q.dt&&now>=q.dt){q.dt=0;q.hp=pMhp(q);if(q===p||!S.petOut)say(q.n+' ฟื้นจากอาการบาดเจ็บแล้ว เรียกออกมาได้')}else if(!q.dt&&q.hp<pMhp(q)&&q!==p&&now%1000<60)q.hp=Math.min(pMhp(q),q.hp+pMhp(q)*.03)});
   if(PT.msgs.length&&now-PT.lastFx>=3000){PT.lastFx=now;const m=PT.msgs.splice(0);say(m.slice(0,2).join(' และ ')+(m.length>2?' และอีก '+(m.length-2)+' ครั้ง':''))}
