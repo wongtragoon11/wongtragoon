@@ -19,6 +19,7 @@
   "tools/board.js",
   "tools/copy-kick.js",
   "tools/gate-cloud.js",
+  "tools/gate-need.js",
   "tools/gate.js",
   "tools/golive.js",
   "tools/main-base.js",
@@ -26,13 +27,14 @@
   "tools/taste.js",
   "tools/tests-r209/r258/t_base258.js",
   "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r289/t_lock289.js",
   "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r403/site403.js",
   "tools/tests-r209/r403/t_golive403.js",
   "tools/tests-r209/r403/t_taste403.js",
   "tools/testwords.js"
  ],
- "t": 1798880304592,
+ "t": 1798883404961,
  "branch": "round403",
- "sha": "84c6faddde27"
+ "sha": "33ecd34f6d61"
 }
