@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ตัดผม นวด ทำฟัน โรงแรม คาราโอเกะ และวัด ทำเองเหมือนของจริง">
-<meta name="ipo-build" content="1798868509785">
+<meta name="ipo-build" content="1798871779888">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -23,6 +23,25 @@ try{(function(){var w=window,d=document,q=function(n){var e=d.querySelector('met
 try{B.id=localStorage.getItem('ipo_bid')||'';if(!/^[a-z0-9]{12}$/.test(B.id)){B.id=r();localStorage.setItem('ipo_bid',B.id)}}catch(e){B.id=r()}
 B.send=function(s,c,m){try{if(!B.u||B.n>=12)return 0;B.n++;var o={d:B.id,p:B.p,b:B.b,s:s,c:c||'',ms:Date.now()-B.t0};if(m)o.m=String(m).slice(0,200);var j=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon(B.u+'/boot',j))return 1;if(w.fetch){fetch(B.u+'/boot',{method:'POST',body:j,mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});return 1}}catch(e){}return 0};
 B.send('t');[30,90,240].forEach(function(x){setTimeout(function(){if(!B.ok)B.send('t','w'+x)},x*1000)});w.addEventListener('pagehide',function(){if(!B.ok)B.send('q')})})()}catch(e){}</script>
+<script>/* ipo-prev รอบ 395: เกมเปิดไม่ขึ้นเพราะตัวเกมเอง ถอยไปรุ่นก่อนหน้า (prev.html ที่ tools/golive.js วางคู่ไว้) เอง  ครั้งแรกลองโหลดใหม่ก่อน ครั้งที่สองจึงถอย  เซิร์ฟเวอร์ตัดสินว่ารุ่นนี้เสีย (/ver) ถอยทันทีไม่ต้องรอพังเอง  โหลดไม่จบ เน็ตช้า หรือต่อเซิร์ฟเวอร์ไม่ได้ ไม่ถอย
+   อยู่รุ่นก่อนหน้าแล้วมีรุ่นใหม่ที่ไม่เสีย กลับไปรุ่นล่าสุดเอง  รุ่นก่อนหน้าก็เปิดไม่ขึ้น หยุด ไม่วนโหลด  พังเองไม่กระทบการเข้าเกม */
+try{(function(){var w=window,d=document,L=location,B=w.ipoBoot;if(!B||!w.fetch||!w.Promise||!/^https?:$/.test(L.protocol))return;var P=L.pathname,pv=/\/prev\.html$/.test(P),rt=P.replace(/(index|prev)\.html$/,''),K='ipo_back',H=6*3600000,snd=B.send;
+var ub=(/[?&]bb=(\d{13})(&|$)/.exec(L.search)||[])[1],get=function(){if(pv&&ub)return {b:ub,n:2};/* เครื่องที่จดอะไรไม่ได้ จำรุ่นที่เปิดไม่ขึ้นไว้ในที่อยู่แทน ไม่อย่างนั้นวนโหลดไม่จบ */try{var o=JSON.parse(localStorage.getItem(K)||'{}');return o&&typeof o==='object'&&Date.now()-o.t<H?o:{}}catch(e){return {}}},put=function(o){try{if(o)localStorage.setItem(K,JSON.stringify(o));else localStorage.removeItem(K)}catch(e){}},tried=/[?&]bk=1(&|$)/.test(L.search);
+var say=function(t){try{var e=d.getElementById('ipo-say');if(!e){e=d.createElement('p');e.id='ipo-say';e.setAttribute('role','alert');d.body.insertBefore(e,d.body.firstChild)}e.textContent=t}catch(e){}};
+var go=function(f,bk){if(B.gone)return;B.gone=1;var q=L.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^(v|bk|bb)=/.test(x)});q.unshift('v='+Date.now());if(bk)q.push(bk);L.replace(L.origin+rt+f+'?'+q.join('&')+L.hash)};
+var late=function(p,ms,v){return Promise.race([p.then(null,function(){return v}),new Promise(function(r){setTimeout(function(){r(v)},ms)})])};
+B.pv=pv;B.build=function(f){return late(fetch(L.origin+rt+f+'?upchk='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4095'}}).then(function(r){if(!(r.ok||r.status===206)||!r.body)return '';var rd=r.body.getReader(),s='',dc=new TextDecoder();return (function nx(){return rd.read().then(function(x){if(x.value)s+=dc.decode(x.value,{stream:true});var m=/name="ipo-build" content="(\d{13})"/.exec(s);if(m||x.done||s.length>6000){try{rd.cancel()}catch(e){}return m?m[1]:''}return nx()})})()}),12000,'')};
+B.skip=function(b){b=String(b||'');var o=get();if(o.b===b&&o.n>=2)return Promise.resolve(true);if(!B.u||!/^\d{13}$/.test(b))return Promise.resolve(false);return late(fetch(B.u+'/ver?b='+b,{cache:'no-store',credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(j){return !!j&&j.bad===1}),6000,false)};
+var old=function(msg,bb){return B.build('prev.html').then(function(g){if(!g||g===B.b)return false;say(msg);setTimeout(function(){go('prev.html',bb)},1800);return true})};
+B.fail=function(){if(B.fl)return;B.fl=1;if(pv){say('เกมเปิดไม่ขึ้นในเครื่องนี้ ลองปิดหน้านี้แล้วเปิดใหม่ หรือใช้เบราว์เซอร์อื่น');return}var o=get(),n=Math.max(o.b===B.b?o.n|0:0,tried?1:0)+1;put({b:B.b,n:n,t:Date.now()});
+if(n<2){say('เกมเปิดไม่ขึ้น กำลังลองใหม่ให้เอง');setTimeout(function(){go('','bk=1')},1800);return}old('กำลังเปิดเกมรุ่นก่อนหน้าให้ เล่นต่อได้ตามปกติ','bb='+B.b).then(function(k){if(!k)say('เกมเปิดไม่ขึ้น ลองปิดหน้านี้แล้วเปิดใหม่ หรือใช้เบราว์เซอร์อื่น')})};
+B.send=function(s,c,m){var r=snd(s,c,m);try{if(s==='a'||s==='g')B.in=1;if(s==='g'&&!pv)put(null);if(s==='x')B.fail()}catch(e){}return r};
+B.dead=function(){var a=d.getElementById('app');return !B.ok&&!!d.getElementById('ipo-end')&&!(a&&!a.hidden)};/* หน้าเกมแสดงอยู่ = เล่นอยู่ ห้ามโหลดใหม่ (B395-04) */
+w.addEventListener('load',function(){setTimeout(function(){if(B.dead())B.send('x','dead')},15000)});
+if(pv){try{var s=d.createElement('script'),im={};im[L.origin+rt+'thai-db.js?v='+B.b]=rt+'prev-db.js?v='+B.b;s.type='importmap';s.textContent=JSON.stringify({imports:im});d.head.appendChild(s)}catch(e){}
+B.build('').then(function(g){if(!g)return;if(g===B.b)return go('');return B.skip(g).then(function(k){if(!k&&!B.in)go('')})})}
+else B.skip(B.b).then(function(k){if(k&&!B.in)old('กำลังเปิดเกมรุ่นก่อนหน้าให้ เล่นต่อได้ตามปกติ')});
+})()}catch(e){}</script>
 </head><body>
 <section id="login" aria-label="เข้าสู่ระบบ"><h1>เข้าสู่ระบบ มรรคาเซียนออนไลน์</h1><p id="lmsg" role="alert"></p>
 <p id="l_fest" hidden data-cal="12-24,12-27,คริสต์มาส;12-28,01-03,ปีใหม่"></p>
@@ -4911,12 +4930,13 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   const surfNote=sf=>{try{if(PV9.__MW&&PV9.__MW.inMw&&PV9.__MW.inWater())return;/* รอบ 389: ในสระ ระบบสระบอกความลึกเอง */const nm=surfName(sf,S.x,S.y),now=Date.now();if(nm===SN.last||now-SN.t<450)return;SN.last=nm;SN.t=now;say('เหยียบ'+nm)}catch(e){}};
   PV9.__SURF={at:surfAt,now:()=>{const sf=surfOf();return(S.fl?'ลอยอยู่เหนือ':'')+surfName(sf,S.x,S.y)},SURFN};/* รอบ 206: ส่งตารางชื่อพื้นให้ตัวตรวจของโลกปัจจุบัน */
   /* เสียงน้ำ: ทุก 0.25 วินาที หาแหล่งน้ำที่ได้ยิน เลือก 2 แหล่งที่ดังที่สุด ความดัง = g x (1 - ระยะ/ระยะได้ยิน) ยกกำลัง 1.5 ต้นเสียงอยู่ที่ขอบน้ำจุดที่ใกล้ที่สุด ยืนในน้ำเสียงรอบตัว */
- const WB={upd:0,err:0,near:[],g:0};
+ const WB={upd:0,err:0,near:[],g:0,ok:Date.now(),no:0};/* ok เวลาล่าสุดที่เสียงน้ำดังอยู่หรือไม่ต้องดัง no จำนวนรอบติดกันที่ควรดังแต่ยังไม่ดัง (B395-05) */
  const wbTick=()=>{if(EAR.on&&!EAR.in)return EAR.at(wbTick);try{const c=waCtx();if(!c||!ambOn||document.hidden){['w1','w2','wf'].forEach(i=>bedSet(i,null));WB.near=[];WB.g=0;return}
   const C=[],gp=MAPC.g;for(const f of WATERS){const B=f.bb,R=f.R;if(S.x<B[0]-R||S.x>B[2]+R||S.y<B[1]-R||S.y>B[3]+R)continue;if(f.grp==null){const p0=f.c||f.pts[0];f.grp=grpKey(zoneAt(p0[0],p0[1]))}if(f.grp!==gp)continue;/* รอบที่ 5: ได้ยินเฉพาะน้ำในแผนที่เดียวกัน */const n=wNear(f,S.x,S.y);if(n.d>R)continue;
    const inside=n.d<1.5,p=inside?null:spOf(n.qx,n.qy,R+(f.c?f.r:f.w)+2),g=f.g*Math.pow(1-n.d/R,1.5)*medCur*(S.fl?.35:1)*(f.t==='stream'?WMOD.v:1);C.push({f,g,pan:p?p.pan:0,lp:p&&p.lp?p.lp:20000,d:n.d})}
   C.sort((a,b)=>b.g-a.g);WB.near=C.map(x=>x.f.id+':'+Math.round(x.d));const a=C[0],b=C.find(x=>a&&x.f.loop!==a.f.loop);WB.g=a?a.g:0;
   bedSet('w1',a?a.f.loop:null,a?a.g:0,a?a.pan:0,a?a.lp:20000,1);bedSet('w2',b?b.f.loop:null,b?b.g*.8:0,b?b.pan:0,b?b.lp:20000,1);
+  /* B395-05: ลูปน้ำเคยถูกคืนหน่วยความจำแล้วต้องถอดใหม่ รอหลังคิวยาวได้หลายวินาที ขาดเกิน 1 วินาทีให้แซงคิว */if(!(WB.g>.05)||BED.L.w1){WB.ok=Date.now();WB.no=0}else if(++WB.no>4)knWant(a.f.loop,1);
   const fr=C.find(x=>x.f.frogs);bedSet('wf',fr?'r_lp_frogs_1':null,fr?fr.g*.45:0,fr?fr.pan:0,20000,1);WB.upd++}catch(e){WB.err++}};setInterval(wbTick,250);(HOOK.stepAu=HOOK.stepAu||[]).push(wbTick);/* รอบ 263: ก้าวแล้วเสียงน้ำปรับทันที */
  /* บรรยากาศของแต่ละเขต [ลูป, ความดัง, ตัดเสียงแหลม] (เมืองหลวง: เสียงผู้คนตลาดที่อยู่ไกล ตัดเสียงแหลมจนฟังไม่ออกว่าพูดอะไร ในอาคาร: เสียงข้างนอกแผ่วๆ) */
  const ZBED={mw1:['r_mwamb_1',.3,0],/* รอบ 206: ลูปสำรองของหมู่บ้านรื่นรมย์ เล่นระหว่างรอลูปประจำเขตในชุด sfx206a.bin (รอบ 207 ดังขึ้น 10 เดซิเบล ผู้บงการ: บรรยากาศเบาเกินไป) */v:['r_lp_breeze_1',.1,0],re:['r_lp_morningbirds_1',.11,0],rw:['r_lp_forestbirds2_1',.1,0],rn:['r_lp_brookbirds_1',.11,0],rs:['r_lp_forestbirds_1',.12,0],b:['r_lp_windwood_1',.15,0],
@@ -4936,7 +4956,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* ตัวตรวจเบื้องหลัง CHK ของน้ำและลูปเสียง */
  CHK.push(()=>{const o=[];if(WB.err)o.push('เสียงน้ำ: เคยผิดพลาด '+WB.err+' ครั้ง');if(BED.err)o.push('ลูปเสียง: เคยผิดพลาด '+BED.err+' ครั้ง');
   const n=Object.keys(BED.L).length;if(n>8)o.push('ลูปเสียง: เปิดค้างพร้อมกัน '+n+' ชั้น');
-  if(waCtx()&&ambOn&&!document.hidden&&WB.near.length&&WB.g>.05&&!BED.L.w1&&KN.done&&Object.keys(KQ.fail).length===0&&Date.now()-KQ.t>3000)o.push('เสียงน้ำ: อยู่ใกล้น้ำแต่ไม่มีเสียงน้ำ');
+  if(waCtx()&&ambOn&&!document.hidden&&WB.near.length&&WB.g>.05&&!BED.L.w1&&KN.done&&Object.keys(KQ.fail).length===0&&WB.no>12&&Date.now()-WB.ok>10000)o.push('เสียงน้ำ: อยู่ใกล้น้ำแต่ไม่มีเสียงน้ำ');
   const s=waterSurf(S.x,S.y);if(s&&!FSURF[s])o.push('เสียงเท้า: พื้นริมน้ำ '+s+' ไม่มีชุดเสียงเท้า');return o});
  /* รอบ 15 ชุดที่ 9: ทุกเขตต้องมีบรรยากาศ พื้นของแต่ละเมืองต้องเป็นของเมืองนั้น ห้ามใช้ซ้ำกับเมืองหลวง */
  CHK.push(()=>{const o=[];const sp=z=>z.inn||/^bd_/.test(z.id)||z.id==='ps_in';
@@ -12497,7 +12517,7 @@ yield 0;
 try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัติเมื่อมีไฟล์เกมใหม่บนเว็บ ทุกเครื่องตรวจเองทุก 45 วินาที เจอไฟล์ใหม่แล้วประกาศนับถอยหลัง 60 วินาที บันทึกเกม แล้วโหลดหน้าใหม่เอง ไม่ใช้ฐานข้อมูล ไม่ต้องเพิ่มกฎ */
  const UP={base:null,on:false,T:0,fail:0};PV9.__UPD=UP;
  if(!/^https?:$/.test(location.protocol))return;
- const url=()=>location.origin+location.pathname;
+ const url=()=>location.origin+location.pathname.replace(/prev\.html$/,'');/* รอบ 395: อยู่รุ่นก่อนหน้า (prev.html) ก็ตามรุ่นล่าสุดที่หน้าแรกเสมอ */
  const sigOf=h=>{const lm=h.get('last-modified')||'',et=(h.get('etag')||'').replace(/^W\//,'').replace(/-gzip|"/g,''),cl=h.get('content-length')||'';return lm||et?(lm+'|'+et):(cl?'len'+cl:'')};
  const myB=()=>{try{return +((document.querySelector('meta[name="ipo-build"]')||{}).content||0)||0}catch(e){return 0}};UP.my=myB();UP.myW=(()=>{try{return String((document.querySelector('meta[name="ipo-why"]')||{}).content||'').slice(0,90)}catch(e){return ''}})();
  /* รอบ 279 ผู้บงการสั่ง 24 ธ.ค. 2569 12:10: ตอนประกาศว่าจะรีเซ็ตในอีก 60 วินาที ต้องบอกด้วยว่ารีเซ็ตเพราะอะไร เหตุผลอยู่ที่หัวไฟล์เกมรุ่นใหม่ (ipo-why วางก่อน ipo-build) build.js ใส่ให้จาก src/game/update-why.txt */
@@ -12520,11 +12540,12 @@ try{(()=>{/* รอบที่ 45: รีเซ็ตอัตโนมัต�
   UP.tk=()=>{clearInterval(UP.iv);UP.iv=setInterval(tick,250)};UP.tk();tick()}
  async function check(){if(UP.on||!UP.my||PV9.__HALTED)return;const g=await probe();if(!g){UP.fail++;return}UP.fail=0;UP.srv=g;
   if(g<=UP.my){UP.diff=0;return}/* บนเว็บเป็นรุ่นเดียวกันหรือเก่ากว่า (เซิร์ฟเวอร์บางจุดยังส่งไฟล์เก่า) ไม่รีเซ็ต */
+  try{const B9=window.ipoBoot;if(B9&&typeof B9.skip==='function'&&await B9.skip(g)){UP.diff=0;UP.cand=0;UP.skip=g;return}}catch(e){}/* รอบ 395: รุ่นที่เซิร์ฟเวอร์ตัดสินว่าเข้าเกมไม่ได้ หรือเครื่องนี้เปิดไม่ขึ้นมาแล้ว ไม่ย้ายไป รอรุ่นถัดไป */
   if(UP.cand===g)UP.diff=(UP.diff||0)+1;else{UP.cand=g;UP.diff=1}
   let last=0;try{last=+sessionStorage.getItem('ipo_upd')||0}catch(e){}
   if(UP.diff>=2&&Date.now()-last>120000)go()}
  setTimeout(check,20000);setInterval(check,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(UP.lc||0)>15000){UP.lc=Date.now();check()}});UP.check=check;UP.go=go;
- CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why)))o.push('รีเซ็ตอัตโนมัติ: เหตุผลที่จะบอกผู้เล่นผิดรูป');if(UP.my&&!UP.myW)o.push('รีเซ็ตอัตโนมัติ: ไฟล์เกมไม่มีเหตุผลของการอัปเดต (ipo-why)');if(UP.on&&UP.end&&Date.now()-UP.end>110000)o.push('รีเซ็ตอัตโนมัติ: ครบเวลาแล้วเกมยังไม่รีเซ็ต');return o});
+ CHK.push(()=>{const o=[];if(typeof UP.check!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวตรวจไฟล์ใหม่ไม่พร้อม');if(window.ipoBoot&&window.ipoBoot.b&&typeof window.ipoBoot.skip!=='function')o.push('รีเซ็ตอัตโนมัติ: ตัวถอยรุ่นต้นหน้าไม่พร้อม');if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why)))o.push('รีเซ็ตอัตโนมัติ: เหตุผลที่จะบอกผู้เล่นผิดรูป');if(UP.my&&!UP.myW)o.push('รีเซ็ตอัตโนมัติ: ไฟล์เกมไม่มีเหตุผลของการอัปเดต (ipo-why)');if(UP.on&&UP.end&&Date.now()-UP.end>110000)o.push('รีเซ็ตอัตโนมัติ: ครบเวลาแล้วเกมยังไม่รีเซ็ต');return o});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(UP.on&&UP.end&&Date.now()-UP.end>110000&&typeof UP.tk==='function'&&(UP.fxN|0)<3){UP.fxN=(UP.fxN|0)+1;UP.tk();fx.push(['uprst281','ครบเวลาแล้วเกมยังไม่รีเซ็ต เริ่มตัวนับใหม่แล้ว'])}});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(UP.why!==undefined&&(typeof UP.why!=='string'||UP.why.length>90||/[<>]/.test(UP.why))){UP.why='';fx.push(['upwhy279','เหตุผลของการรีเซ็ตผิดรูป ใช้ข้อความเดิมที่ไม่มีเหตุผลแทน'])}});
  try{NEWS.push({id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-11-11',c:[C_SYS],h:'เกมรีเซ็ตเองเมื่อมีอัปเดต',t:'ประกาศนับถอยหลัง 60 วินาที แล้วพากลับเข้าเกมเอง',x:[
@@ -34782,7 +34803,7 @@ yield 0;
  const OPT=[['bx','เสียงกล่องของขวัญรอบตัว'],['sn','ให้คนอื่นปาหิมะใส่ได้'],['fw','เสียงพลุและประทัด'],['mu','เพลงเทศกาล']],oT=a=>a[1]+' '+(opt(a[0])?'เปิด':'ปิด'),optMenu=()=>menu('ตั้งค่าเทศกาล',OPT.map(a=>({t:oT(a),a})),{fs:'op',back:()=>main('op'),ent:x=>{if(!x)return;F().o[x.a[0]]=opt(x.a[0])?0:1;fKeep();x.t=oT(x.a);say(x.t,1)}});
  const HOWT=['รับของขวัญได้วันละครั้งทุกวัน วันที่ 25 31 และ 1 ได้มากกว่าวันอื่น','ทุก 30 นาที เลื่อนของขวัญเหาะผ่าน กล่องตกทั่วแผนที่กลางแจ้ง','ได้ยินเสียงกระพรวน ให้เดินตามเสียง ยิ่งใกล้เสียงยิ่งถี่ เดินถึงแล้วเก็บเอง','เสียงกระพรวนยาวคือกล่องทอง ได้ของมากกว่า','กล่องของใครของมัน ไม่แย่งกัน วันละ '+DAYBOX+' กล่อง','กล่องอาจมีของร้านหยกติดมาด้วย แล้วแต่ดวง ของเล็ก 1 ใน '+FJO[0]+' กล่อง ของใหญ่ 1 ใน '+FJO[1]+' ของหายากที่สุด 1 ใน '+FJO[2],'เล่นวงระฆัง ฟังทำนองแล้วกดเลข 1 ถึง 5 ตามลำดับ','พลุประจำคืนเวลา 2 ทุ่มตรง และนับถอยหลังเที่ยงคืนวันที่ 24 กับ 31 ธันวาคม','ออนไลน์ตอนเที่ยงคืนได้ของขวัญใหญ่ และฉายาผู้ข้ามปี','ดาวใช้แลกของที่ร้านดาว ร้านเปิดถึงวันที่ 5 มกราคม','ฉายาเทศกาลเพิ่มโจมตี เลือด และป้องกัน ใส่พร้อมฉายาของร้านหยกได้ พลังบวกกัน','ต้นสนดาวอยู่ที่ลานเกิดหมู่บ้านลำธารใส เมืองหลวง และลานประตูมิติ'];
  const howMenu=()=>menu('วิธีเล่นเทศกาล',HOWT.map(t=>({t})),{fs:'ho',back:()=>main('ho'),ent:x=>say(x?x.t:'',1)});
- const invite=()=>{const f=roll(),c=chapAt(now()),t='เกมมรรคาเซียนออนไลน์ เล่นได้ด้วยเสียงทั้งเกม ตอนนี้มีเทศกาล'+(c?c.c.n:'')+' มาเก็บกล่องของขวัญด้วยกัน',u=location.origin+location.pathname,ok=m=>{const b=f.sd<day();if(b){f.sd=day();star(5)}say(m+(b?' ดาว 5':''),1);fKeep()},no=()=>say('ส่งคำชวนไม่สำเร็จ บอกเพื่อนให้เปิดหน้าเว็บเดียวกับที่เล่นอยู่',1);try{if(typeof isMob!=='undefined'&&isMob&&navigator.share)navigator.share({title:'มรรคาเซียนออนไลน์',text:t,url:u}).then(()=>ok('ส่งคำชวนแล้ว'),e=>e&&e.name==='AbortError'?say('ยังไม่ได้ส่ง',1):no());else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t+' '+u).then(()=>ok('คัดลอกคำชวนแล้ว วางส่งให้เพื่อนได้เลย'),no);else no()}catch(e){no()}};
+ const invite=()=>{const f=roll(),c=chapAt(now()),t='เกมมรรคาเซียนออนไลน์ เล่นได้ด้วยเสียงทั้งเกม ตอนนี้มีเทศกาล'+(c?c.c.n:'')+' มาเก็บกล่องของขวัญด้วยกัน',u=location.origin+location.pathname.replace(/prev\.html$/,''),ok=m=>{const b=f.sd<day();if(b){f.sd=day();star(5)}say(m+(b?' ดาว 5':''),1);fKeep()},no=()=>say('ส่งคำชวนไม่สำเร็จ บอกเพื่อนให้เปิดหน้าเว็บเดียวกับที่เล่นอยู่',1);try{if(typeof isMob!=='undefined'&&isMob&&navigator.share)navigator.share({title:'มรรคาเซียนออนไลน์',text:t,url:u}).then(()=>ok('ส่งคำชวนแล้ว'),e=>e&&e.name==='AbortError'?say('ยังไม่ได้ส่ง',1):no());else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t+' '+u).then(()=>ok('คัดลอกคำชวนแล้ว วางส่งให้เพื่อนได้เลย'),no);else no()}catch(e){no()}};
  /* ---------- เมนูหลัก ---------- */
  const left=(s,t)=>{const d=Math.ceil((s.b-t)/DM);return d<=1?'วันสุดท้าย':'เหลือ '+d+' วัน'};
  const mL=()=>{const f=roll(),t=now(),c=chapAt(t),s=seaAt(t);if(!s)return null;const it=[];
@@ -38811,11 +38832,11 @@ const LMK301=[[/^$/,''],[/^(กำลัง|สร้างบัญชีสำ
    เรื่องเดิมไม่ส่งซ้ำใน 60 วินาที สคริปต์ต้นหน้าจำกัดไว้ 12 ครั้งต่อการเปิดหน้า ขั้น i กับ f ใช้ได้ไม่เกิน 9 เพื่อเหลือให้ a x g เสมอ ไม่มีสคริปต์ต้นหน้าหรือไม่ได้ตั้งที่อยู่เซิร์ฟเวอร์ (ชุดทดสอบโหมดเดิม) = ไม่ทำอะไรเลย */
 const EW301={on:false,n:0,g:0,x:0,a:0,fd:0,fs:0,lm:'',last:{},iv:0,t0:Date.now(),ticks:0};
 EW301.cls=t=>{t=String(t==null?'':t).trim();for(const r of LMK301)if(r[0].test(t))return r[1];return 'unk'};
-try{(()=>{const B=window.ipoBoot;if(!B||typeof B.send!=='function'||!B.u)return;EW301.on=true;B.ok=1;
+try{(()=>{const B=window.ipoBoot;if(!B)return;B.ok=1;/* ตัวเริ่มเกมทำงานแล้ว ต้องบอกก่อนดูว่ามีที่อยู่เซิร์ฟเวอร์ไหม ไม่อย่างนั้นตัวถอยรุ่นเข้าใจว่าเกมเปิดไม่ขึ้นแล้วโหลดหน้าใหม่กลางเกม (B395-04) */if(typeof B.send!=='function'||!B.u)return;EW301.on=true;
  const put=(s,c,m)=>{try{const k=s+'|'+(c||''),t=Date.now();if(EW301.last[k]&&t-EW301.last[k]<60000)return;if((s==='i'||s==='f')&&B.n>=9)return;EW301.last[k]=t;EW301.n++;B.send(s,c,m)}catch(e){}};
  const stop=()=>{clearInterval(EW301.iv);EW301.iv=0};
  const tick=()=>{try{EW301.ticks++;const now=Date.now();
-  if(PV9.__STARTID&&EW301.a!==PV9.__STARTID){EW301.a=PV9.__STARTID;put('a')}/* ต้องมาก่อนสองข้อล่าง เข้าสู่ระบบแล้วเกมเริ่มหรือพังได้ภายในวินาทีเดียวกัน */
+  if(PV9.__STARTID&&EW301.a!==PV9.__STARTID){EW301.a=PV9.__STARTID;put('a');return}/* ต้องมาก่อนสองข้อล่าง และห้ามส่งในรอบเดียวกัน สัญญาณที่ส่งพร้อมกันถึงเซิร์ฟเวอร์สลับกันได้ (B395-03) ข้อล่างทำในอีก 1 วินาที */
   if(PV9.__GAME_OK&&!E('app').hidden){if(!EW301.g){EW301.g=1;put('g')}stop();return}
   const ft=document.getElementById('fatal');if(ft){if(!EW301.x){EW301.x=1;let le='';try{le=String(lastErr||'')}catch(e){}put('x',/^เกมโหลดไม่สำเร็จ/.test(String(ft.textContent||''))?'load':'start',le)}stop();return}
   if(!EW301.fd){let fb=null,seen=false;try{fb=FB;seen=true}catch(e){}if(PV9.__TH267&&seen){EW301.fd=1;if(!fb)put('f','sdk');else if(EW301.fs)put('f','ok')}else if(!EW301.fs&&now-EW301.t0>20000){EW301.fs=1;put('f','slow')}}
@@ -39372,4 +39393,4 @@ E('l_out').onclick=async()=>{try{localStorage.removeItem('ipo_rem');localStorage
 try{if(!(PV9.__PRS194&&PV9.__PRS194.active())){/* รอบ 194: เปิดจากลิงก์ในอีเมล หน้าตั้งรหัสผ่านใหม่ทำงานอยู่ ไม่เข้าเกมอัตโนมัติ ไม่แย่งโฟกัส */const s=sessionStorage.getItem('ipo_sess')||remM();
  if(CLOUD){if(FB){await TO(FB.auth.authStateReady(),8000).catch(()=>{});const u=FB.auth.currentUser;if(PV9.__PRS194&&PV9.__PRS194.active())return;if(s&&u&&u.email&&u.email.toLowerCase()===s){let nm=null;try{const sn=await TO(FB.fs.getDoc(FB.fs.doc(FB.db,'users',u.uid)),6000);nm=sn.exists()?sn.data().name:null}catch(e){}PV9.__NAMESRC0=nm?'srv':'none';start(s,nm||'ผู้ฝึกตน')}else E('l_name').focus()}else{msg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้า')}}
  else{const a=accs();if(s&&a[s]){PV9.__NAMESRC0='local';start(s,a[s].name)}else E('l_name').focus()}}}catch(e){}})();
-</script></body></html>
+</script><i id="ipo-end" hidden></i></body></html>
