@@ -160,7 +160,7 @@ map(){const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเขตที�
 nav(){if(goal&&goal.mon&&(goal.mon.dead||!MS.includes(goal.mon)))goal=null;/* เป้าที่เป็นอสูรซึ่งตายแล้ว ล้างทิ้ง */if(!goal)return say('ยังไม่ได้เลือกเป้าหมาย กด M');say(nmS(goal.n)+' '+rel(goal.x-S.x,goal.y-S.y))},
 radar(){const r=S.step>=10?30:15,z=zoneAt(S.x,S.y);const l=MS.filter(m=>!m.dead&&m.z===z.id&&dist(S,m)<=r).sort((a,b)=>dist(S,a)-dist(S,b));
  const OC9=(x,y)=>!(window.__MW&&window.__MW.occ&&!(window.__MW.occ(x,y)>0));/* รอบ 212: ปุ่ม A รอบตัว ในอาคารของโลกปัจจุบันหาเฉพาะสิ่งที่อยู่ข้างใน อยู่ข้างนอกไม่หาสิ่งที่อยู่ข้างใน */const n=W.filter(w=>w.npc&&w.z===z.id&&dist(S,w)<=r&&OC9(w.x,w.y));const nd=ND.filter(a=>!a.dead&&a.z===z.id&&dist(S,a)<=r&&OC9(a.x,a.y));nd.slice(0,4).forEach(a=>say('สมุนไพร '+I[a.id].n+' '+rel(a.x-S.x,a.y-S.y)));if(!l.length&&!n.length&&!nd.length)return say('ไม่พบเป้าหมายรอบตัว');
- n.forEach(w=>say(w.n+' '+rel(w.x-S.x,w.y-S.y)));l.slice(0,5).forEach(m=>say(MD[m.k].n+' ระดับพลัง '+mpw(m.k)+' '+rel(m.x-S.x,m.y-S.y)));
+ n.forEach(w=>say(w.n+' '+rel(w.x-S.x,w.y-S.y)));l.slice(0,5).forEach(m=>say(MD[m.k].n+mpwT(m.k)+' '+rel(m.x-S.x,m.y-S.y)));
  rl=l;rlT=Date.now()+8000;if(l.length){target=l[0];say('ล็อกเป้า '+MD[l[0].k].n+' ลูกศรซ้ายขวาสลับเป้า')}},
 pradar(){say('ไม่พบผู้เล่นอื่น')},
 inv(){invMenu()},
@@ -463,7 +463,7 @@ A.mradar=function(){const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเ
 /* Shift O: เช็คอสูร บอสอยู่ลำดับแรก (บอสไกลแค่ไหนในเขตเดียวกันก็บอกตำแหน่ง) ตามด้วยอสูรทั่วไปในระยะ 29 ก้าว เรียงใกล้ไปไกล ล็อกเป้าตัวแรกที่อยู่ในระยะ */
 A.mradarB=function(){const z=zoneAt(S.x,S.y);if(!z)return say('ไม่พบเขตที่ยืนอยู่');const isB=k=>isBossK(k)||!!(MD[k]&&MD[k].pwboss);/* รอบ 149: ราชันอสูรโลกใบเล็กนับเป็นบอส บอกทางแม้อยู่ไกล */const all=MS.filter(m=>m&&!m.dead&&!m.pwoff&&m.z===z.id&&MD[m.k]&&Number.isFinite(m.x)&&Number.isFinite(m.y)),bo=all.filter(m=>isB(m.k)).sort((a,b)=>dist(S,a)-dist(S,b)),no=all.filter(m=>!isB(m.k)&&dist(S,m)<=29).sort((a,b)=>dist(S,a)-dist(S,b)),l=bo.concat(no);
  {let pl='';try{const P=window.__PW134,B=P&&P.boss;if(B&&z.id==='bd_hmwf'&&!bo.some(m=>m.pwb)&&B.lairW&&typeof B.lairTxt==='function'){const w=B.lairW;pl=B.lairTxt()+' ถ้ำอยู่ '+rel(w.x-S.x,w.y-S.y)+' ห่าง '+Math.round(dist(S,w))+' ก้าว กด M เลือก ถ้ำราชันอสูรประจำโลก'}}catch(e){}if(pl&&!l.length)return say(pl);if(pl)say(pl)}
- if(!l.length)return say('ไม่พบอสูรในเขตนี้ใน 29 ก้าว และไม่มีบอส');l.slice(0,6).forEach((m,i)=>say((i+1)+' '+(isB(m.k)&&!/บอส|ราชัน/.test(MD[m.k].n)?'บอส ':'')+MD[m.k].n+' ระดับพลัง '+mpw(m.k)+' '+rel(m.x-S.x,m.y-S.y)));if(!bo.length)say('ในเขตนี้ไม่มีบอสที่ยังมีชีวิต');const near=l.filter(m=>dist(S,m)<=29);rl=near;rlT=Date.now()+8000;if(near.length){target=near[0];say('ล็อกเป้า '+MD[near[0].k].n+' ลูกศรซ้ายขวาสลับเป้า กด Shift A ติดตาม')}else say('บอสอยู่ไกลเกิน 29 ก้าว ยังไม่ล็อกเป้า')};
+ if(!l.length)return say('ไม่พบอสูรในเขตนี้ใน 29 ก้าว และไม่มีบอส');l.slice(0,6).forEach((m,i)=>say((i+1)+' '+(isB(m.k)&&!/บอส|ราชัน/.test(MD[m.k].n)?'บอส ':'')+MD[m.k].n+mpwT(m.k)+' '+rel(m.x-S.x,m.y-S.y)));if(!bo.length)say('ในเขตนี้ไม่มีบอสที่ยังมีชีวิต');const near=l.filter(m=>dist(S,m)<=29);rl=near;rlT=Date.now()+8000;if(near.length){target=near[0];say('ล็อกเป้า '+MD[near[0].k].n+' ลูกศรซ้ายขวาสลับเป้า กด Shift A ติดตาม')}else say('บอสอยู่ไกลเกิน 29 ก้าว ยังไม่ล็อกเป้า')};
 
 //#endregion [game 000740]
 

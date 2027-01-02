@@ -27,7 +27,7 @@ class Tower {
   save(u) { const r = this.D.get(u), n = this.city.name(u); if (n && n !== 'ผู้เล่น') r.n = n; this.put([[['p', u], JSON.stringify(r)]]); }
   own(u) { return this.city.isOwner(u); }
   gm(u) { if (this.own(u)) return true; try { return this.srv.store.leaf(['admins', u]) !== null; } catch (e) { return false; } }
-  hid(u) { return this.gm(u) || this.srv.store.leaf(['ban', u]) !== null; }
+  hid(u) { return this.srv.store.leaf(['ban', u]) !== null; } // B404-15 เจ้าของเกมและผู้ดูแลติดอันดับและมีประกาศเหมือนผู้เล่นทุกคน (ผู้บงการแจ้ง 2 ม.ค. 2570 20:59) ตัดออกเฉพาะบัญชีที่ถูกระงับ
   // ขั้นพลังที่เซิร์ฟเวอร์รู้เอง จากสมุดขั้นพลัง กับช่องออนไลน์ที่กฎเทียบกับเซฟแล้ว ใช้ค่าที่สูงกว่า (สมุดลงช้ากว่าเซฟหนึ่งถึงสองครั้ง คนเพิ่งเลื่อนขั้นต้องเข้าได้เลย)  ไม่รู้ทั้งสองทาง = NaN
   step(u) { const M = this.srv.S.mobpow; let s = NaN; try { if (M) s = M.raw(u); } catch (e) { } const l = this.srv.store.leaf(['online', u, 'lv']); return fin(l) && l >= 0 ? (fin(s) ? Math.max(s, l) : l) : s; }
   // วินาทีที่เร็วที่สุดที่บัญชีขั้นนี้ผ่านชั้น f ได้ เพดานความเสียหายต่อครั้งกับจำนวนครั้งต่อวินาทีของขั้น เผื่อ SLACK เท่า ไม่รู้ขั้น = คิดเป็นขั้นสูงสุด
@@ -45,13 +45,13 @@ class Tower {
   up(u, m) {
     const r = this.row(u), t = this.now(); if (r.st !== 1) return { w: 'no', f: r.f }; if (m.f === r.f && r.f >= r.s) return { ok: 1, f: r.f, b: r.b, nb: 0, again: 1 }; if (m.f !== r.f + 1) { this.cnt.seq++; return { w: 'seq', f: r.f }; }
     const w = this.least(u, m.f) - (t - r.tf) / 1000; if (w > 0) { this.cnt.fast++; return { w: 'fast', s: Math.ceil(w) }; }
-    const nb = m.f > r.b ? 1 : 0; r.f = m.f; r.tf = t; if (nb) { r.b = m.f; r.bt = t; } this.R.set(u, t); this.cnt.up++; this.save(u); return { ok: 1, f: r.f, b: r.b, nb };
+    const nb = m.f > r.b ? 1 : 0; r.f = m.f; r.tf = t; if (nb) { r.b = m.f; r.bt = t; } this.R.set(u, t); this.cnt.up++; this.save(u); if (m.f % 10 === 0 && !this.hid(u)) this.all({ e: 'ann', n: r.n || 'ผู้ฝึกตน', f: m.f, dr: r.d === this.day() ? this.rank(u, 'd') : 0, rk: this.rank(u, 'a'), rec: nb, me: u }); /* ประกาศทุกคนเฉพาะตอนผ่านชั้นลงท้าย 0 ไม่ประกาศตอนจบรอบ (ผู้บงการสั่ง 2 ม.ค. 2570 21:14) */ return { ok: 1, f: r.f, b: r.b, nb };
   }
   back(u) { const r = this.row(u); if (r.st !== 1) return { w: 'no', f: r.f }; if (r.r >= BACK) return Object.assign(this.end(u, 'gone'), { w: 'many' }); r.r++; this.R.set(u, this.now()); this.cnt.back++; this.save(u); return { ok: 1, s: r.s, f: r.f, d: r.d, g: this.c.g, left: BACK - r.r }; }
-  // จบรอบของวัน ทุกทางผ่านที่นี่ที่เดียว ประกาศให้ทุกคนรู้ครั้งเดียว
+  // จบรอบของวัน ทุกทางผ่านที่นี่ที่เดียว บอกชั้นและอันดับเฉพาะเจ้าตัว
   end(u, why) {
     const r = this.row(u); if (r.st !== 1) return { ok: 1, f: r.f, b: r.b, rk: 0, dr: 0, was: 1 }; r.st = 2; this.R.delete(u); this.cnt.fin++; if (why === 'gone') this.cnt.gone++; this.save(u); const any = r.f >= r.s, h = this.hid(u), dr = any && !h && r.d === this.day() ? this.rank(u, 'd') : 0, rk = r.b > 0 && !h ? this.rank(u, 'a') : 0, rec = any && r.b === r.f && r.bt === r.tf ? 1 : 0;
-    if (any && !h) this.all({ e: 'ann', n: r.n || 'ผู้ฝึกตน', f: r.f, dr, rk, rec, me: u }); if (why === 'gone') this.city.push(u, { s: 'tower', e: 'end', f: r.f, b: r.b, dr, rk }); return { ok: 1, f: r.f, b: r.b, rk, dr, rec, any: any ? 1 : 0 };
+    if (why === 'gone') this.city.push(u, { s: 'tower', e: 'end', f: r.f, b: r.b, dr, rk }); return { ok: 1, f: r.f, b: r.b, rk, dr, rec, any: any ? 1 : 0 };
   }
   all(m) { const s = JSON.stringify(Object.assign({ x: 'mw', s: 'tower' }, m, { me: undefined })), o = m.me ? JSON.stringify(Object.assign({ x: 'mw', s: 'tower' }, m, { me: 1 })) : s; this.cnt.ann++; for (const c of this.srv.S.conns) if (c.mw && !c.cut && !c.bot && c.auth) try { c.push(m.me && c.auth.uid === m.me ? o : s, true); } catch (e) { this.oops(e); } }
   // ---------- รางวัลเบิกได้จริงไหม (สมุดเงิน ของ และแต้มถาม) a ชั้น  คืนข้อความว่าง = ถูก ----------
