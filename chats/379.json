@@ -4,6 +4,7 @@
  "state": "on",
  "files": [
   ".github/workflows/voice.yml",
+  "src/game/update-why.txt",
   "tools/voice/lost376.tsv",
   "tools/voice/reg376.tsv",
   "voice/ba4.f6e4a141.bin",
@@ -121,10 +122,9 @@
   "voice/posto1.33db18dc.json",
   "voice/sales2.9e379f81.bin",
   "voice/sales2.9e379f81.json",
-  "voice/teller1.fe72e982.bin",
-  "voice/teller1.fe72e982.json"
+  "voice/teller1.fe72e982.bin"
  ],
- "t": 1798847912707,
+ "t": 1798848117521,
  "branch": "round379",
- "sha": "fa62070187c8"
+ "sha": "4da897909cc8"
 }
