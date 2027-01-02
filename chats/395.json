@@ -12,6 +12,7 @@
   "server/src/server.js",
   "server/src/watch.js",
   "server/test/t_back395.js",
+  "src/game/audio-engine.js",
   "src/game/entry-watch.js",
   "src/game/festival-system.js",
   "src/game/game-core.js",
@@ -20,10 +21,11 @@
   "tools/golive.js",
   "tools/precheck.js",
   "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r290/t_fest290.js",
   "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798865566049,
+ "t": 1798867339141,
  "branch": "round395",
- "sha": "422dff8bcd00"
+ "sha": "1cbd58c9614d"
 }
