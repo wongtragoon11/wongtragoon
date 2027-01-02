@@ -6,7 +6,8 @@ const { mk, wrap, sleep, T, done } = require('../r201/lib'), FILE = process.argv
 const until = async (f, ms) => { const end = Date.now() + (ms || 15000); for (;;) { const v = await f(); if (v) return v; if (Date.now() > end) return v; await sleep(120); } };
 (async () => {
   const H = await mk(FILE, {}), A = wrap(await H.client('หอเอ', 'twa404@test.x', { ctx: await H.mkCtx() })); await until(() => A.ev("mode==='play'&&!!HOOK.tw404"), 40000); const X = H.th.city.X.tower; X.step = () => 59;
-  const u = () => [...X.D.keys()].find(k => X.D.get(k).n || X.D.get(k).d), again = () => { const k = u(); if (!k) return; const q = X.D.get(k); q.d -= 1; q.st = 2; X.R.delete(k); X.save(k); }, run = () => A.ev('HOOK.tw404.TW.run?HOOK.tw404.TW.run.ph:""');
+  /* วันใหม่ = เลื่อนปฏิทินของหอไปข้างหน้าแบบวันจริง ห้ามถอยวันในแถวของผู้เล่น เซฟที่เบิกรางวัลของรอบก่อนมาถึงช้ากว่า จะถูกนับเป็นเบิกผิดวันทั้งที่เบิกถูก (B404-08) */ let off = 0; const day0 = X.day.bind(X); X.day = t => day0(t) + off;
+  const u = () => [...X.D.keys()].find(k => X.D.get(k).n || X.D.get(k).d), again = () => { const k = u(); if (!k) return; X.D.get(k).st = 2; X.R.delete(k); off++; }, run = () => A.ev('HOOK.tw404.TW.run?HOOK.tw404.TW.run.ph:""');
   // จบรอบเดิมให้เรียบร้อยทั้งสองฝั่งก่อนเริ่มรอบใหม่ ไม่อย่างนั้นคำสั่งจบของรอบเก่าไปถึงหลังเริ่มรอบใหม่
   const over = async () => { if (await run()) await A.ev("mode='play';mn=null;HOOK.tw404.finish('out');1"); return until(async () => !(await run()) && (!u() || X.D.get(u()).st !== 1), 15000); };
   const enter = async () => { await over(); again(); await A.ev("S.fl=false;S.alt=0;S.hp=mhp();tele(285,299,'ชุดทดสอบ');mode='play';mn=null;HOOK.tw404.TW.v=null;1"); await A.focus(); await A.ev("HOOK.tw404.climb('go');1"); return until(async () => (await run()) === 'fight', 15000); };
