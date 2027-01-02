@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านของผู้เล่นมีคนในเมืองเดินเข้ามาซื้อจริง พนักงานยืนขายให้">
-<meta name="ipo-build" content="1798862129096">
+<meta name="ipo-build" content="1798864205220">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -4329,8 +4329,10 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    if(w&&w.s==='ok')b=w.b;else{const src=KN.bytes[n];let ab=null;if(src)ab=src.slice().buffer;else if((EXT188.has[n]||(PV9.__Q9X&&PV9.__Q9X.has[n]))&&KN.url[n])ab=await knData(KN.url[n]);/* รอบ 188: เสียงเสริมอ่านจากก้อนข้อมูลของชุด (รอบ 328 อ่านตรง ไม่ผ่านที่อยู่) */if(!ab)throw new Error('no data');b=await new Promise((ok,no)=>{const p=c.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});if(!KN.url[n])return;/* B381-07 เสียงพูดชั่วคราวถูกคืนหน่วยความจำระหว่างถอด ห้ามเก็บเสียงไร้ที่มา ตัวซ่อมจะวนหาไม่เจอ */WAMEM+=b.length*b.numberOfChannels*4}
    const off=KN.lp[n]?0:onsetOf(b),rec={s:'ok',b,off};rec.p=Promise.resolve(rec);WAB.set(KN.url[n],rec);KN.buf[n]=b;KN.off[n]=off;KN.ok++;if(!KQ.eagerSet.has(n))KQ.sec+=b.duration;delete KQ.u[n];KQ.w.delete(n);
    const fi=KN.fail.indexOf(n);if(fi>=0)KN.fail.splice(fi,1);delete KQ.fail[n]};
+ /* เสียงยาวราว 3 วินาทีขึ้นไป (ดูจากขนาดไฟล์ก่อนถอด) ไม่รู้ขนาดนับเป็นยาว */
+ const knLong=n=>!KN.bytes[n]||KN.bytes[n].length>20000;
  const knPump=async()=>{if(KQ.busy||!KN.pack||!AC)return;KQ.busy=true;KN.busy=true;
-  try{const c=getAC();let guard=0;while(KQ.q.length&&guard++<3000){const n=KQ.q.shift();if(!n||KN.buf[n]||!KN.url[n])continue;KQ.t=Date.now();/* B393-03 หน่วยความจำเสียงไม่เกินเพดานโดยโครงสร้าง: เกิน 600 วินาที คืนของเก่าก่อนถอดเพิ่ม ไม่รอรอบเวลา เสียงที่ยังไม่ต้องใช้ตอนนี้รอที่ว่าง เสียงที่ต้องใช้ทันทีไม่รอ */if(KQ.sec>KQ.max*2.5){if(KQ.sec>KQ.evS+10){KQ.evT=Date.now();knEvict(0,KQ.sec>KQ.max*2.7?(KQ.u[n]?600:2500):0,KQ.max*2)}if(KQ.sec>KQ.max*2.5&&!KQ.u[n]&&!KQ.eagerSet.has(n)){KQ.w.add(n);KQ.wH++;continue}}
+  try{const c=getAC();let guard=0;while(KQ.q.length&&guard++<3000){const n=KQ.q.shift();if(!n||KN.buf[n]||!KN.url[n])continue;KQ.t=Date.now();/* B393-03 หน่วยความจำเสียงไม่เกินเพดานโดยโครงสร้าง: เกิน 600 วินาที คืนของเก่าก่อนถอดเพิ่ม ไม่รอรอบเวลา เสียงยาวที่ยังไม่ต้องใช้รอที่ว่างตั้งแต่ 540 เสียงสั้น (เสียงเท้า น้ำ ของใช้) ถอดได้ถึง 660 เสียงที่ต้องใช้ทันทีไม่รอ (B393-11) */if(KQ.sec>KQ.max*2.25){if(KQ.sec>KQ.max*2.5&&KQ.sec>KQ.evS+10){KQ.evT=Date.now();knEvict(0,KQ.sec>KQ.max*2.7?(KQ.u[n]?600:2500):0,KQ.max*2)}if(!KQ.u[n]&&!KQ.eagerSet.has(n)&&KQ.sec>KQ.max*(knLong(n)?2.25:2.75)){KQ.w.add(n);KQ.wH++;continue}}
     try{await knDec1(c,n);KQ.n++}catch(e){KQ.fail[n]=(KQ.fail[n]||0)+1;if(!KN.fail.includes(n))KN.fail.push(n)}}}catch(e){}
   KQ.busy=false;KN.busy=false;KQ.t=Date.now();if(KQ.eager.length&&KQ.eager.every(n=>KN.buf[n]||KQ.fail[n]))KN.done=true};
  /* ขอให้ถอดรหัสเสียงที่ใกล้จะได้ใช้ (ชื่อไฟล์ ชื่อชุด หรือรายการ) urg = ต้องใช้ตอนนี้ แทรกหน้าคิว */
@@ -4355,10 +4357,10 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)setTimeout(knKick,0)}catch(e){}
  /* คืนหน่วยความจำ: เสียงนอกชุดหลักที่ไม่ได้ใช้นานเกิน 6 นาที หรือถอดไว้รวมกันเกิน KQ.max วินาที (เสียงที่ไม่ได้ใช้นานที่สุดออกก่อน) เสียงที่กำลังเล่นอยู่ยังเล่นต่อจนจบ */
  const knEvict=(w,ag,tg)=>{try{if(!KQ.eagerSet.size)return;const now=Date.now();let s=0;const L=Object.keys(KN.buf).filter(n=>!KQ.eagerSet.has(n));L.forEach(n=>{s+=KN.buf[n].duration});
-   L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>(tg||KQ.max)&&age>(ag||8000))||(w&&s>60&&age>1500)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=KQ.evS=s}catch(e){}};
+   L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>(tg||KQ.max)&&(ag?KN.buf[n].duration>=3&&age>ag||age>8000:age>8000))||(w&&s>60&&age>1500)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=KQ.evS=s}catch(e){}};
  /* ข้ามโลก: เสียงของโลกเดิมที่ไม่ได้ใช้แล้วคืนทันทีก่อนเสียงของโลกใหม่เข้ามา สองโลกไม่ค้างพร้อมกัน (B393-03) */
  const knWorld=keep=>{const now=Date.now();(keep||[]).forEach(n=>{if(KN.buf[n])KN.use[n]=now});/* เสียงที่โลกใหม่เตรียมไว้แล้ว (เสียงเท้าหน้าประตูมิติ) ห้ามคืน ไม่อย่างนั้นก้าวแรกเงียบ (B393-09) */KQ.evT=now;KQ.wN++;knEvict(1)};
- setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2){const w=[...KQ.w];KQ.w.clear();knWant(w,0)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
+ setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2.5){const a=KQ.sec<KQ.max*2,w=[...KQ.w].filter(n=>a||!knLong(n));w.forEach(n=>KQ.w.delete(n));if(w.length)knWant(w,0)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
  /* ===== เสียงเดิน (FOOT): เดิน 1 ก้าว = เสียงเท้า 1 ครั้ง ดังทันที เป็นเสียงบันทึกจริงของพื้นที่เหยียบจริง =====
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: เดินบนหญ้าต้องเป็นเสียงหญ้าจริง เหยียบน้ำต้องเป็นเสียงน้ำจริง ห้ามเสียงสังเคราะห์ เอาชั้นเสียงสังเคราะห์เดิมออกหมดแล้ว)
     FT = ชุดเสียงเท้าบันทึกจริง (รองเท้าบู๊ตเดินบนพื้นจริง โดย Nox_Sound จาก freesound ใบอนุญาต CC0) พื้นละ 4 ถึง 9 แบบ สุ่มไม่ซ้ำก้าวก่อน
