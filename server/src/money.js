@@ -187,7 +187,7 @@ class Money {
   // จำนวนครั้งต่อวันตามวันที่ที่อ้าง (day คู่กับ max) ครั้งเดียวต่อบัญชี (once) มากสุดตลอดชีพ (max ไม่มี day) เงินคืนที่ต้องมีรายการจ่ายมาก่อน (back) รายการที่ต้องตามหลังอีกรายการ (pre)
   // เพดานที่คนเล่นไม่หยุดทั้งวันทำได้ (รอบ 298): cap ต่อวันตามนาฬิกาเซิร์ฟเวอร์ นับเป็นครั้งหรือน้ำหนัก (wt) แยกเรื่องด้วย ck  acc สะสมได้ไม่เกินเวลาที่ผ่านไป [ตั้งต้น, ต่อวัน]  mob อสูรที่ล้มต่อครึ่งชั่วโมง
   limit(uid, k, e, now, S) {
-    const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1), td = Math.floor((now + TZ) / DAY), val = (x, ...a) => (typeof x === 'function' ? x(...a) : x); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = 0;
+    const r = this.R[k], o = r && r[2]; if (!o) return ''; const p = e.w.split(',').slice(1), td = Math.floor((now + TZ) / DAY), val = (x, ...a) => (typeof x === 'function' ? x(...a) : x); if (o.gift) return this.giftOk(uid, p[0], e.d); let no = '', d = 0; if (o.tw) { const T = this.srv && this.srv.S && this.srv.S.tower; if (T) no = T.gave(uid, o.tw, p); } /* รอบ 404 รางวัลหอทดสอบต้องตรงกับชั้นที่เซิร์ฟเวอร์เห็นว่าผ่านจริง */
     const cnt = (key, day, q) => { const c = (this.q.lim.get(uid, key, day) || { c: 0 }).c + q; if (q) this.q.setLim.run(uid, key, day, c); return c; }, q = o.wt ? Math.max(0, +o.wt(p, e.c, e.d) || 0) : e.c;
     if (o.cap !== undefined) { const m = val(o.cap, p, c => cnt('cap.' + c, td, 0) + cnt('cap.' + c, td - 1, 0)); if (m !== Infinity) no = this.full(e, cnt('cap.' + k + (o.ck ? '.' + o.ck(p) : ''), td, q), m, q, 'lim'); }
     if (o.acc && !no) no = this.full(e, cnt('acc.' + k, 0, q), o.acc[0] + o.acc[1] * Math.max(0, now - ((S && S.first) || now)) / DAY, q, 'lim'); if (o.mob && !no) no = this.mobs(uid, k, e, o.mob(p), now, p[0], S);

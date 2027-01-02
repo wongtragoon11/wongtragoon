@@ -10,8 +10,9 @@ const rd = Math.round, fl = Math.floor, ce = Math.ceil, { perDay, mobOf, hid, WO
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const num = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isFinite(n) && n >= a && n <= b ? n : NaN; };
 const one = v => [v, v], own = v => (Number.isFinite(v) ? v : NaN);
+const { TWT404, tw404Core } = require('./tower-lib'); // รอบ 404 หอทดสอบ
 module.exports = T => {
-  const top = T.N.length - 1, s0 = x => int(x, 0, top), N = s => own(T.N[s]), m = s => N(s) / (T.MEDH * 3600), clamp = s => Math.max(0, Math.min(top, s)), E = v => ({ E: one(v) }), E1 = (v, c) => ({ E: [v - (c || 1), v + (c || 1)] }) /* สูตรที่คูณหลายทศนิยมก่อนปัดเศษ ลำดับการคูณต่างกันปัดต่างกันได้หนึ่งแต้มพอดีครึ่ง (B286-07) */, trib = s => own(T.TR[s]) > 0;
+  const TW = tw404Core(T.N, TWT404), top = T.N.length - 1, s0 = x => int(x, 0, top), N = s => own(T.N[s]), m = s => N(s) / (T.MEDH * 3600), clamp = s => Math.max(0, Math.min(top, s)), E = v => ({ E: one(v) }), E1 = (v, c) => ({ E: [v - (c || 1), v + (c || 1)] }) /* สูตรที่คูณหลายทศนิยมก่อนปัดเศษ ลำดับการคูณต่างกันปัดต่างกันได้หนึ่งแต้มพอดีครึ่ง (B286-07) */, trib = s => own(T.TR[s]) > 0;
   // แต้มของอสูร ราชันโลกใบเล็ก (pwboss_ ตามด้วยบอสต้นแบบ) คิดจากต้นแบบตามสูตรเดียวกับ bossKind ใน world-system.js
   const xp = k => { const b = /^pwboss_(.+)$/.exec(k || ''); return b ? rd(own(T.XP[b[1]]) * (T.WB.includes(b[1]) ? 10 : 25)) : own(T.XP[k]); };
   const L = T.LIM, mob = mobOf(k => T.WB.includes(k)), kills = p => mob(p[0]);
@@ -56,6 +57,9 @@ module.exports = T => {
     encx: ['เหตุการณ์ระหว่างทาง', p => { const s = s0(p[1]); return T.ENC.includes(int(p[0], 1, 1000)) ? E(Math.max(40 + 30 * s, rd(N(s) * p[0] / 1000))) : null; }, { fr: 1, cap: perDay(L.ENC / 2) }], achx: ['ความสำเร็จ', p => { const s = s0(p[1]); return (p[2] ? T.ACHR[p[2]] === int(p[0], 1, 1000) : T.ACH.includes(int(p[0], 1, 1000))) ? E(Math.max(40 + 30 * s, rd(N(s) * p[0] / 1000))) : null; }, { fr: 1, key: p => p[2] || '-', max: p => (p[2] ? 1 : Object.keys(T.ACHR).length) }], // ช่องที่สามคือรหัสความสำเร็จ (รอบ 298) เรื่องละครั้งตลอดชีพ
     mja: ['ค้นพบย่านในดินแดนลับ', p => (/^[1-5]_[0-4]$/.test(p[0]) ? E(Math.max(10, rd(N(s0(p[1])) * .01))) : null), { fr: 1, once: 1, key: 0 }], mjh: ['ยึดลานในดินแดนลับ', p => E1(Math.max(20, rd(N(s0(p[2])) * .004 * int(p[0], 1, 5) * int(p[1], 1, 5)))), { fr: 2, cap: perDay(30) }],
     nlq: ['ภารกิจและสำรวจครบแผนที่ดินแดนใจกลาง', p => { const q = /^([0-4])_(.+)$/.exec(p[0]), g = int(p[1], 0, 99); return q && T.PMIN[q[2]] === g ? E1(Math.max(0, rd(N(clamp(g)) * T.QR[+q[1]]))) : null; }, { once: 1, key: 0 }],
+    // ---------- หอทดสอบ (รอบ 404): ค่า ชั้น วันที่  แต้มคิดจากเลขชั้นอย่างเดียว ----------
+    twg: ['ผ่านชั้นของหอทดสอบ', p => { const f = int(p[0], 1, 99999); return f >= 1 ? E(TW.exp(f)) : null; }, { day: 1, max: 1, key: 0, tw: 1 }],
+    tws: ['รางวัลชั้นที่ข้ามของหอทดสอบ', p => { const n = int(p[0], 10, 99990); if (!(n % 10 === 0)) return null; let t = 0; for (let i = 1; i <= n; i++) t += TW.exp(i); return E(t); }, { day: 1, max: 1, tw: 3 }],
     // ---------- ใช้แต้ม ----------
     palx: ['ควบแน่นตำหนักเทพ', p => E(-rd(N(s0(p[1])) * .05 * int(p[0], 1, 9))), { fr: 1 }], vtx: ['ฉีกมิติเดินทาง', p => { const c = ce(N(s0(p[1])) * own(T.VT[p[0]])); return { E: [-c - 1, -c] }; }, { fr: 1 }],
     pay: ['ใช้แต้มฝึกฝน', (p, c, t) => { const k = p[0], q = int(p[k === 'gv' ? 2 : 3], 1, 1e15), s = s0(p[2]); if (k === 'sk' ? s !== t[0] || q !== Math.max(10, ce(N(s) * .02 * (int(p[1], 0, 9) + 1))) : k === 'tp' ? s !== t[0] || q !== Math.max(5, ce(N(s) * .004 * (1 + int(p[1], 0, 99) / 25))) : k !== 'gv' || !(q <= N(s0(p[1])) * 3 + 1)) return null; return { E: [-q - 1, -q] }; }],
