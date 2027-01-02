@@ -1903,6 +1903,7 @@ reg B392-04 = 1
 reg B392-05 = 1
 reg B392-06 = 1
 reg B390-12 = 1
+reg B392-07 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
