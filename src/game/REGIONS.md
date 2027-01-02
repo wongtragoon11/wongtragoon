@@ -360,7 +360,7 @@
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
 | 003314 | src/modern/systems/bathSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/bathSystem.js |
 | 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
-| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
+| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
 | 003317 | src/modern/systems/sportSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/sportSystem.js |
 | 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/filmSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/lineSystem.js |
