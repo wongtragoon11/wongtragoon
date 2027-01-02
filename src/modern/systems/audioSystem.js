@@ -215,7 +215,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   sv:['mwqclp','mwqsci','mwqdry','mwqdri','mwqdtk','mwqnai','mwqhng','mwqzip','mwqmot','mwqknk']/* รอบ 396: serviceSystem.js บอกเองตอนอยู่ใกล้ร้านบริการ (sndNeed) */,
   sp:['mwsrol','mwspin','mwsbnc','mwsrim','mwspop','mwskic','mwsswg','mwstrm','mwsirn','mwsapl','mwsgol','mwsooh','mwslad']/* รอบ 398: sportSystem.js บอกเองตอนอยู่ใกล้สนามกีฬา (sndNeed) */,
   fm:['mwftik','mwfbel','mwfslp','mwfcam','mwfcrd','mwfwhl','mwfwav']/* รอบ 399: filmSystem.js บอกเองตอนอยู่ในโรงหนัง (sndNeed) */,
-  cf:['mwgbri','mwgbro','mwgcuf','mwgrel','mwgvac','mwgwdr','mwgwrn']/* รอบ 400: serviceSystem.js บอกเองตอนตรวจ วัดความดัน ซักผ้า ล้างรถ (sndNeed) */};/* รอบ 219: ระบบโทรศัพท์บอกชุดที่ต้องใช้ตอนนั้น (sndNeed) เหมือนกลุ่ม gd และ cr */
+  cr4:['mwgbri','mwgbro','mwgcuf','mwgrel','mwgvac','mwgwdr','mwgwrn']/* รอบ 400: serviceSystem.js บอกเองตอนตรวจ วัดความดัน ซักผ้า ล้างรถ (sndNeed) */};/* รอบ 219: ระบบโทรศัพท์บอกชุดที่ต้องใช้ตอนนั้น (sndNeed) เหมือนกลุ่ม gd และ cr */
  /* รอบ 261: เสียงทรุดลงนั่งของแต่ละชุดเสียงเท้า (ไฟล์ r_mwzsit ลำดับที่) พื้นที่ชุดเสียงไม่มีไฟล์ทรุดตัวของตัวเองใช้ของวัสดุเดียวกัน (ดู tools/tests-r209/build261/build_audio261.py) */
  const ZSIT={m5con1:1,m5con2:1,m5con10:1,m5con4:2,m5con5:3,m5con6:4,m5cem:5,m5sgr:6,m5grv:7,m5til1:8,m5til2:8,m5til3:8,m5hwd:9,m5met:10,m5crp:11,m5wod:12,m5dek:13,m5mat:14};
  const zsitOf=st=>'r_mwzsit_'+(ZSIT[st]||1);
