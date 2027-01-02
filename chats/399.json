@@ -28,6 +28,7 @@
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/msglen-allow.json",
+  "tools/precheck.js",
   "tools/realtouch.js",
   "tools/soundlib/heard.tsv",
   "tools/tests-r209/build394/build_audio394.py",
@@ -121,10 +122,9 @@
   "tools/voice/cast376.tsv",
   "tools/voice/collect376.py",
   "tools/voice/film399.js",
-  "tools/voice/lines376.json",
-  "tools/voice/refs376.npz"
+  "tools/voice/lines376.json"
  ],
- "t": 1798865130414,
+ "t": 1798865206484,
  "branch": "round399",
- "sha": "8aa84d18c1be"
+ "sha": "5ebe66f43ebf"
 }
