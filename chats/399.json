@@ -14,9 +14,7 @@
   "src/modern/systems/filmSystem.js",
   "src/modern/systems/lifeSystem.js",
   "src/modern/systems/seatSystem.js",
-  "src/modern/systems/serviceSystem.js",
   "src/modern/systems/sportSystem.js",
-  "src/modern/systems/tvSystem.js",
   "tools/gate.js",
   "tools/msglen-allow.json",
   "tools/precheck.js",
@@ -59,7 +57,6 @@
   "tools/tests-r209/build399/snd/r_mwfwhl_1.mp3",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r392/t_seat392.js",
-  "tools/tests-r209/r396/t_serv396.js",
   "tools/tests-r209/r398/t_sport398.js",
   "tools/tests-r209/r399/t_film399.js",
   "tools/voice/cast376.tsv",
@@ -90,7 +87,7 @@
   "voice/fmx.1b7709f5.json",
   "voice/index.json"
  ],
- "t": 1798876760984,
- "branch": "round399pre",
- "sha": "989db8adb8b6"
+ "t": 1798877245911,
+ "branch": "round399",
+ "sha": "98a3d8bcf7fb"
 }
