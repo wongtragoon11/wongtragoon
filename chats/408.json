@@ -33,9 +33,10 @@
   "tools/linecheck.js",
   "tools/swallow.js",
   "tools/tests-r209/r408/t_line408.js",
-  "tools/tests-r209/r408/t_swallow408.js"
+  "tools/tests-r209/r408/t_swallow408.js",
+  "server/test/t_bank381.js"
  ],
- "t": 1798903442251,
+ "t": 1798904470967,
  "branch": "round408",
  "sha": "8e11bb4a5cd6"
 }
