@@ -1,5 +1,5 @@
 'use strict';
-// ชุดทดสอบบอทชิม (รอบ 403 tools/taste.js): เบราว์เซอร์จริง เกมจริง เซิร์ฟเวอร์ไทยตัวจริงพร้อมกฎจริง เว็บจำลองที่มี next/ แบบที่ golive.js วาง   รุ่นดีต้องผ่าน รุ่นที่แกล้งทำให้พังต้องไม่ผ่านและบอกถูกว่าอะไรพัง ผู้เล่นที่อยู่ในเกมต้องไม่รู้ตัว
+// ชุดทดสอบบอทชิม (รอบ 403 tools/taste.js): เบราว์เซอร์จริง เกมจริง เซิร์ฟเวอร์ไทยตัวจริงพร้อมกฎจริง เว็บจำลองที่มี next/ แบบที่ golive.js วาง (เปิดเกมผ่าน harness.js ที่ tools/taste.js เรียก ตัวเช็คเร็วจึงไม่รันชุดนี้)   รุ่นดีต้องผ่าน รุ่นที่แกล้งทำให้พังต้องไม่ผ่านและบอกถูกว่าอะไรพัง ผู้เล่นที่อยู่ในเกมต้องไม่รู้ตัว
 // ใช้: node --no-warnings tools/tests-r209/r403/t_taste403.js index.html    ต้องขึ้นว่า ผ่าน 11 ไม่ผ่าน 0
 const fs = require('fs'), { start, SITE, SRV } = require('./site403.js'), { taste } = require('../../taste.js'), WebSocket = require('../../../server/vendor/ws'), sleep = ms => new Promise(r => setTimeout(r, ms));
 let okN = 0; const no = []; const T = (n, c, i) => { if (c) okN++; else no.push(n); console.log((c ? 'ผ่าน ' : '  FAIL ') + n + (c ? '' : ' ' + JSON.stringify(i === undefined ? null : i).slice(0, 900))); };
