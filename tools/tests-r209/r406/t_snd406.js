@@ -3,7 +3,7 @@
 // ทำไมต้องมี: เดิมเสียงอยู่ในหน้าเว็บ หน้าโหลดจบเสียงก็ครบ ตอนนี้โหลดแยก ถ้าเกมเริ่มก่อนเสียงครบ เสียงจะหายเงียบๆ ทั้งเกม
 // ดูผลที่ปลายทาง: เนื้อเสียงในหน่วยความจำของเกมเทียบกับไฟล์ทีละไบต์ จำนวนครั้งที่ขอไฟล์จริงจากเว็บ และสิ่งที่เซิร์ฟเวอร์นับได้
 // คน: N โทรศัพท์เน็ตปกติ   C คอม ขาดกลางทาง ค้างเงียบ ข้อมูลเสีย   D คอม เน็ตหลุดตั้งแต่เปิดหน้า   E ไฟล์เสียงหายจากเว็บ   F เปิดหน้าค้างไว้แล้วเกมออกรุ่นใหม่   G คำขอค้างตลอดกาล
-// ใช้: node --no-warnings tools/tests-r209/r406/t_snd406.js index.html    ต้องขึ้นว่า ผ่าน 18 ไม่ผ่าน 0    ราว 3 นาที
+// ใช้: node --no-warnings tools/tests-r209/r406/t_snd406.js index.html    ต้องขึ้นว่า ผ่าน 19 ไม่ผ่าน 0    ราว 3 นาที
 delete process.env.IPO_PRIV; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib'), { formFill } = require('../ffb/harness'), SP = require('../../soundpack.js'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const REPO = path.join(__dirname, '..', '..', '..'), link = require(path.join(REPO, 'server/src/link.js'));
@@ -41,7 +41,8 @@ const CK = `(()=>{const o=[];CHK.forEach(f=>{try{o.push(...f())}catch(e){o.push(
   T('ก7 เกมออกรุ่นใหม่ที่เพิ่มเสียงเดียว โหลดเฉพาะไฟล์ใหม่ไฟล์เดียว เสียงเดิมครบ เสียงใหม่ใช้ได้', ask.filter(f => /^sfxm/.test(f)).join() === nf && hv === nb.length && m3.h.startsWith(want), [ask, hv, m3.from]); H.html = good;
 
   console.log('ข: ตัวซ่อม'); { const t0 = Date.now(), v = await N.ev(`(()=>{const X=window.__PKM,K=window.__AUDIO.KN,b=X.buf[2];const c=structuredClone(b.buffer,{transfer:[b.buffer]});return [X.buf[2].length,[...K.src.rf].filter(a=>a[1][0]===2&&!K.bytes[a[0]].length).length,window.__SM406.sick().join(),c.byteLength>1e6]})()`), back = await until(async () => { const m = await N.ev(MEM); return m.full && m.h.startsWith(want) ? m : null; }, 60000), d = await N.ev(`(()=>[window.__SM406.fix,window.__SM406.err])()`); console.log('วัดได้ เนื้อเสียงหายทั้งไฟล์ ' + JSON.stringify(v) + ' กลับมาใน ' + (Date.now() - t0) + ' มิลลิวินาที');
-    T('ข1 เนื้อเสียงหายจากหน่วยความจำทั้งไฟล์ ตัวกันเห็น ตัวซ่อมผูกกลับเองครบทุกไบต์ ไม่ต้องเข้าเกมใหม่', v && v[0] === 0 && v[1] > 50 && v[2] === '2' && !!back && d[0] >= 1 && d[1] === 0, [v, !!back, d]); } await N.page.close();
+    T('ข1 เนื้อเสียงหายจากหน่วยความจำทั้งไฟล์ ตัวกันเห็น ตัวซ่อมผูกกลับเองครบทุกไบต์ ไม่ต้องเข้าเกมใหม่', v && v[0] === 0 && v[1] > 50 && v[2] === '2' && !!back && d[0] >= 1 && d[1] === 0, [v, !!back, d]);
+    const g = await N.ev(`(()=>{const K=window.__AUDIO.KN,n=[...K.src.rf.keys()][5];delete K.url[n];window.g406=n;const a=CHK.map(f=>{try{return f()}catch(e){return []}}).flat().map(String).filter(x=>/^เสียงหลัก: ชื่อเสียงหลุด/.test(x));return [n,a.length]})()`), b2 = await until(() => N.ev(`window.__AUDIO.KN.url[window.g406]?1:0`), 60000), c2 = (await N.ev(CK)).filter(x => /^เสียงหลัก/.test(x)); T('ข2 ชื่อเสียงหลุดจากทะเบียน ตัวตรวจฟ้อง ตัวซ่อมผูกคืนเอง แล้วเงียบ', g && g[1] === 1 && b2 === 1 && !c2.length, [g, b2, c2]); } await N.page.close();
 
   console.log('ค: ขาดกลางทาง ค้างเงียบ ข้อมูลเสีย'); const cC = await H.mkCtx(); await cC.addInitScript(MSG); await cC.addInitScript(STUB([[['cut', .4], ['hang', .7], ['all', 0]], [['bad', 0], ['all', 0]]])); const t1 = Date.now(), C = wrap(await H.client('คนเน็ตขาด', 'c406@test.x', { ctx: cC })), dt = Date.now() - t1, mC = await C.ev(MEM), nw = await C.page.evaluate(() => window.net406.log), sz = PK[0] ? PK[0][1] : 0, l0 = nw.filter(x => x[0] === 0), l1 = nw.filter(x => x[0] === 1);
   T('ค1 ขาดกลางทางแล้วค้างเงียบ โหลดต่อจากจุดเดิมทุกครั้ง ไม่เริ่มใหม่', l0.length === 3 && l0[0][1] === '' && l0[1][1] === 'bytes=' + Math.floor(sz * .4) + '-' && l0[2][1] === 'bytes=' + Math.floor(sz * .7) + '-', l0);
