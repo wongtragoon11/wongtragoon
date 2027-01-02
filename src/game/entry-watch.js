@@ -15,11 +15,11 @@ const LMK301=[[/^$/,''],[/^(กำลัง|สร้างบัญชีสำ
    เรื่องเดิมไม่ส่งซ้ำใน 60 วินาที สคริปต์ต้นหน้าจำกัดไว้ 12 ครั้งต่อการเปิดหน้า ขั้น i กับ f ใช้ได้ไม่เกิน 9 เพื่อเหลือให้ a x g เสมอ ไม่มีสคริปต์ต้นหน้าหรือไม่ได้ตั้งที่อยู่เซิร์ฟเวอร์ (ชุดทดสอบโหมดเดิม) = ไม่ทำอะไรเลย */
 const EW301={on:false,n:0,g:0,x:0,a:0,fd:0,fs:0,lm:'',last:{},iv:0,t0:Date.now(),ticks:0};
 EW301.cls=t=>{t=String(t==null?'':t).trim();for(const r of LMK301)if(r[0].test(t))return r[1];return 'unk'};
-try{(()=>{const B=window.ipoBoot;if(!B||typeof B.send!=='function'||!B.u)return;EW301.on=true;B.ok=1;
+try{(()=>{const B=window.ipoBoot;if(!B)return;B.ok=1;/* ตัวเริ่มเกมทำงานแล้ว ต้องบอกก่อนดูว่ามีที่อยู่เซิร์ฟเวอร์ไหม ไม่อย่างนั้นตัวถอยรุ่นเข้าใจว่าเกมเปิดไม่ขึ้นแล้วโหลดหน้าใหม่กลางเกม (B395-04) */if(typeof B.send!=='function'||!B.u)return;EW301.on=true;
  const put=(s,c,m)=>{try{const k=s+'|'+(c||''),t=Date.now();if(EW301.last[k]&&t-EW301.last[k]<60000)return;if((s==='i'||s==='f')&&B.n>=9)return;EW301.last[k]=t;EW301.n++;B.send(s,c,m)}catch(e){}};
  const stop=()=>{clearInterval(EW301.iv);EW301.iv=0};
  const tick=()=>{try{EW301.ticks++;const now=Date.now();
-  if(window.__STARTID&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a')}/* ต้องมาก่อนสองข้อล่าง เข้าสู่ระบบแล้วเกมเริ่มหรือพังได้ภายในวินาทีเดียวกัน */
+  if(window.__STARTID&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a');return}/* ต้องมาก่อนสองข้อล่าง และห้ามส่งในรอบเดียวกัน สัญญาณที่ส่งพร้อมกันถึงเซิร์ฟเวอร์สลับกันได้ (B395-03) ข้อล่างทำในอีก 1 วินาที */
   if(window.__GAME_OK&&!E('app').hidden){if(!EW301.g){EW301.g=1;put('g')}stop();return}
   const ft=document.getElementById('fatal');if(ft){if(!EW301.x){EW301.x=1;let le='';try{le=String(lastErr||'')}catch(e){}put('x',/^เกมโหลดไม่สำเร็จ/.test(String(ft.textContent||''))?'load':'start',le)}stop();return}
   if(!EW301.fd){let fb=null,seen=false;try{fb=FB;seen=true}catch(e){}if(window.__TH267&&seen){EW301.fd=1;if(!fb)put('f','sdk');else if(EW301.fs)put('f','ok')}else if(!EW301.fs&&now-EW301.t0>20000){EW301.fs=1;put('f','slow')}}
