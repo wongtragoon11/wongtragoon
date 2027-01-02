@@ -1,7 +1,7 @@
 {
  "r": "396",
  "branch": "round396w",
- "sha": "9bfb142d6d4c",
+ "sha": "760c820349ad",
  "files": [
   "FILE_MAP.md",
   "src/game/audio-engine.js",
@@ -43,7 +43,7 @@
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r396/t_serv396.js"
  ],
- "t": 1798867810780,
+ "t": 1798868365537,
  "doing": "งาน 44 กลุ่ม 3 ร้านบริการจริง ต่อจาก main 24290333",
  "state": "on"
 }
