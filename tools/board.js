@@ -28,7 +28,7 @@ const readJ = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catc
 const seenF = () => path.resolve(REPO, tryGit(['rev-parse', '--git-common-dir']) || '.git', 'ipo-board-seen.json'), keep = o => { try { fs.writeFileSync(seenF(), JSON.stringify(Object.assign(readJ(seenF()) || {}, o))); } catch (e) { } };
 // เราคือรอบไหน = เลขในชื่อสาขา   สาขาที่ไปช่วยคนอื่น (ลงท้าย -help เลขงาน) ยังนับเป็นรอบเดิมของเรา ไม่ใช่รอบของเจ้าของงาน
 let me9 = ''; const who = () => { if (me9) return me9; const b = tryGit(['rev-parse', '--abbrev-ref', 'HEAD']) || '', m = /(\d{3})/.exec(b), o = readJ(seenF()) || {}; const own = process.env.IPO_ROUND || (/-help\d+$/.test(b) ? '' : m ? m[1] : /^(HEAD|main|master|)$/.test(b) ? '' : b.replace(/[^\w-]/g, '').slice(0, 20)); me9 = own || o.me || 'ผู้มาใหม่'; if (own) keep({ me: own }); return me9; };
-const pull = o => tryGit(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/' + BR + ':refs/remotes/origin/' + BR], o) !== null;
+const pull = o => { try { require('./copy-kick').soon(REPO); } catch (e) { } /* รอบ 403 สำเนานอกเครื่องเก่าเกิน 40 นาที สั่งทำใหม่ ไม่รอ */ return tryGit(['fetch', '-q', '--depth', '1', 'origin', '+refs/heads/' + BR + ':refs/remotes/origin/' + BR], o) !== null; };
 // อ่านทั้งกระดานจากสำเนาที่ดึงมา ไฟล์เสียหรือรูปผิดข้ามไป
 function read() {
   const B = { chats: {}, msgs: [], fails: [], tasks: [], tries: [], locks: {}, main: null }, L = tryGit(['ls-tree', '-r', '--name-only', 'refs/remotes/origin/' + BR]); if (!L) return B;

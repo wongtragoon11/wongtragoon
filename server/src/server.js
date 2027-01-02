@@ -134,7 +134,7 @@ function createServer(opt) {
     c.holdT = setTimeout(() => { c.holdT = null; if (c.hold) holdEnd(c); }, o.authHold); if (c.holdT.unref) c.holdT.unref();
   }
   // รอบ 367 (B367-03): สายนี้เขียนเซฟของบัญชีตัวเองสำเร็จ ผู้สุ่มใช้แยกหน้าที่ยังเล่นอยู่จริงออกจากหน้าที่หยุดไปแล้ว (dice.js saved)
-  const SVP = /^\/?saves\/([^/]+)\/?$/, wroteSave = (c, m) => { if (!S.dice || !c.auth || typeof m.p !== 'string' || m.v === null || typeof m.v !== 'object' || typeof m.v.js !== 'string' || m.p.length > 200) return; const x = SVP.exec(m.p); if (x && x[1] === c.auth.uid) S.dice.saved(c); };
+  const SVP = /^\/?saves\/([^/]+)\/?$/, wroteSave = (c, m) => { if (!S.dice || !c.auth || c.taste || typeof m.p !== 'string' || m.v === null || typeof m.v !== 'object' || typeof m.v.js !== 'string' || m.p.length > 200) return; const x = SVP.exec(m.p); if (x && x[1] === c.auth.uid) S.dice.saved(c); };
   function handle(c, m) {
     if (m === null || typeof m !== 'object' || !Number.isInteger(m.i)) { try { c.ws.close(1008, 'bad message'); } catch (e) { } return; }
     if (m.o === 'auth') {
@@ -143,8 +143,8 @@ function createServer(opt) {
       return;
     }
     if (c.auth && c.authExp + 30000 < o.now()) return expired(c, m);
-    if (c.bot && !S.crowd.allow(c, m)) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' });
     try {
+      if (c.bot) { const q = S.crowd.allow(c, m); if (!q) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' }); if (q !== true) return ok(c, m.i, JSON.stringify(q.r)); } // รอบ 403 โหมดชิมตอบเองได้โดยไม่ทำจริง
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
         case 'fx': c.fx = m.v === 2 ? 2 : 1; return ok(c, m.i, '1'); // รอบ 293 เกมรุ่นนี้รู้จักคำสั่งแก้ยอด (settle.js) เครื่องที่ไม่บอกไม่ถูกส่ง  2 = รู้จักจำนวนที่ควรมีของของใช้ร้านหยก (รอบ 314)
