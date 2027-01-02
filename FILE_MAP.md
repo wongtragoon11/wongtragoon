@@ -530,6 +530,7 @@
 - server/src/city.js (รอบ 381): โต๊ะกลางของระบบเมืองหลวง คำสั่ง mw ส่งต่อให้ queue bank estate biz เพิ่มระบบใหม่ด้วย city.join ไม่ต้องแก้ server.js
 - server/src/queue.js กับ server/rules/queue-kinds.json (รอบ 381): เดินคิวของทุกอาคาร ช่องบริการของแต่ละที่ ชุดทดสอบ server/test/t_bank381.js
 - server/src/bank.js (รอบ 381): บัญชีเงินฝาก ฝากประจำ เงินกู้ ทะเบียนราษฎร ใบขับขี่ จดหมาย ธนาณัติ ที่เก็บ bank/a bank/n bank/m bank/cfg ชุดทดสอบ server/test/t_bank381.js กับ tools/tests-r209/r381/t_city381.js
+- server/test/t_tower404.js (58 ข้อ ในด่าน รอบ 404): หอทดสอบบนเซิร์ฟเวอร์จริงกับสมุดเงิน ของ และแต้มจริง วันละครั้ง ลำดับชั้น หลุดแล้วกลับมาต่อ อันดับ ประกาศ รางวัลปลอม เจ้าของเกม พังแล้วซ่อม เทียบสูตรกับ src/game/tower.js ทุกตัวอักษร และเสียงของหอมีไฟล์จริง
 - server/src/maker.js: เครื่องมือสร้างของในเกมฝั่งเซิร์ฟเวอร์ (รอบ 350 353) ตรวจทุกช่อง เก็บที่ช่อง mk ชุดทดสอบ server/test/t_makersrv350.js และ tools/tests-r209/r350/t_maker350.js
 - server/src/maker-build.js: ชนิด b และ h ของเครื่องมือสร้างของ (รอบ 354) คิดกรอบร้านและห้องข้างใน ตรวจไม่ให้ทับกัน ชุดทดสอบ server/test/t_makersrv350.js และ tools/tests-r209/r354/t_build354.js
   - server/src/maker-road.js (รอบ 356): ตัวตรวจแผนที่ใหม่ ถนน และจุดต่อถนนของเครื่องมือสร้างของ ชนิด m r l

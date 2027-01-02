@@ -13,7 +13,7 @@
 const fl = Math.floor, ce = Math.ceil, rd = Math.round, { perDay, mobOf, hid, tiers, WORLDS } = require('./limit-lib');
 const int = (x, a, b) => { const n = Number(x); return x !== '' && x !== undefined && Number.isInteger(n) && n >= a && n <= b ? n : NaN; };
 const Q = x => int(x, 1, 1e15), S = x => int(x, 0, 99);
-const { TWT404, tw404Core } = require('./tower-lib'), TW = tw404Core([], TWT404); // รอบ 404 หอทดสอบ
+const { TWT404, tw404Core, upto404 } = require('./tower-lib'), TW = tw404Core([], TWT404), twsum = upto404({}, (o, k) => { o = Object.assign({}, o); for (let i = k * 10 - 9; i <= k * 10; i++) for (const [id, q] of TW.items(i)) o[id] = (o[id] || 0) + q; return o; }); // รอบ 404 หอทดสอบ ผลรวมทีละสิบชั้น
 module.exports = (T, X) => {
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), PASS = /^pwp_[0-9a-f]{10}_[0-9a-z]{1,9}$/, has = id => own(T.I, id) || PASS.test(id || ''), mi = id => X.MI.includes(id);
   const king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && own(X.MR, m[1]) ? m[1] : ''; }, mon = k => own(X.MR, k) || !!king(k), boss = k => X.BO.includes(k) || !!king(k), mt = k => X.MR[king(k) || k], L0 = T.LIM, mob = mobOf(k => X.BO.includes(k)), kills = n => p => mob(p[0], n ? n(king(p[0]) || p[0]) : 1), crops = Object.keys(X.YL) /* ลำดับเดียวกับในเกม */;
@@ -102,7 +102,7 @@ module.exports = (T, X) => {
     // ---------- รหัสพิเศษ ----------
     gift: ['ของขวัญจากผู้พัฒนา', () => ({ '*': [0, 1e15] }), { gift: 1 }], gm: ['คำสั่งผู้พัฒนา', () => null, { gm: 1 }], mgm: ['ผู้พัฒนาเสกของโลกปัจจุบัน', () => null, { gm: 1 }], dupe: ['ตัวกันเสกของหักของที่เกินออก', () => ({ '*': [-1e15, 0] }), { un: 1 }], fix: ['ซ่อมช่องในกระเป๋าที่เสีย', () => ({ '*': [-1e15, 0] }) /* คืนได้ไม่เกินที่สมุดของเกมมี ยอดจึงไม่มีวันเพิ่ม */], sfx: ['ผู้ดูแลกู้เซฟให้', p => (/^[a-z0-9]{4,40}$/.test(p[0] || '') ? { '*': [0, 1e6] } : null), { fx: 1 }],
 twg: ['ผ่านชั้นของหอทดสอบ', p => { const L = TW.ok(+p[0]) ? TW.items(+p[0]) : []; return L.length ? sum(...L.map(a => get(a[0], a[1]))) : null; }, { day: 1, max: 1, key: 0, tw: 1 }],
-    tws: ['รางวัลชั้นที่ข้ามของหอทดสอบ', p => { const n = int(p[0], 10, 99990); if (!(n % 10 === 0)) return null; const L = []; for (let i = 1; i <= n; i++) L.push(...TW.items(i)); return sum(...L.map(a => get(a[0], a[1]))); }, { day: 1, max: 1, tw: 3 }], // รอบ 404 ของของแต่ละชั้นตายตัว (tower-lib.js) ต้องตรงกับชั้นที่เซิร์ฟเวอร์เห็นว่าผ่าน
+    tws: ['รางวัลชั้นที่ข้ามของหอทดสอบ', p => { const n = int(p[0], 10, 99990); return n % 10 === 0 ? sum(...Object.entries(twsum(n / 10)).map(a => get(a[0], a[1]))) : null; }, { day: 1, max: 1, tw: 3 }], // รอบ 404 ของของแต่ละชั้นตายตัว (tower-lib.js) ต้องตรงกับชั้นที่เซิร์ฟเวอร์เห็นว่าผ่าน
     srv: ['เซิร์ฟเวอร์แก้ของให้ตรง', p => (/^[a-z0-9]{6,20}$/.test(p[0] || '') ? { '*': [-1e300, 1e300] } : null), { sv: 1 }], // รอบ 293 จำนวนเทียบกับคำสั่งที่ส่งจริงใน settle.js
   };
   return R;
