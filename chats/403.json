@@ -28,9 +28,10 @@
   "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r403/site403.js",
   "tools/tests-r209/r403/t_golive403.js",
-  "tools/tests-r209/r403/t_taste403.js"
+  "tools/tests-r209/r403/t_taste403.js",
+  "tools/precheck.js"
  ],
- "t": 1798877370094,
+ "t": 1798877815660,
  "branch": "round403",
  "sha": "afc65f2f687c"
 }
