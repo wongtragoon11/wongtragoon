@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ในบ้านทำเองได้ทุกขั้น บันได อาบน้ำ ห้องน้ำ และทำอาหารเอง">
-<meta name="ipo-build" content="1798851739067">
+<meta name="ipo-build" content="1798853276981">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -22371,7 +22371,7 @@ try{(()=>{
  /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
  MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.wetAt=k=>k;/* รอบ 266: พื้นเปียก (ระบบอากาศเขียนทับ) */MW.inWater=()=>false;/* รอบ 389: ตัวผู้เล่นอยู่ในน้ำที่ลงได้ (poolSystem.js เขียนทับ) ตัวซ่อมที่ย้ายคนออกจากช่องที่ยืนไม่ได้ต้องถามก่อน */MW.onSeat=()=>false;/* รอบ 392: ตัวผู้เล่นอยู่บนเตียงหรือที่นั่ง (seatSystem.js เขียนทับ) ตัวซ่อมตำแหน่งต้องถามก่อนเหมือน inWater */MW.where=()=>'';MW.preSave=()=>0;MW.vo=()=>false;/* รอบ 319: ถึงจังหวะที่คนในเมืองพูด MW.vo(เรื่อง,ข้อมูล) (ระบบชาวเมืองเขียนทับ) */
  MW.mapOk=w=>!(w&&w.ci);MW.mapName=()=>'';/* รอบ 218: ช่องที่เมนูแผนที่ M ของเกมถาม (ระบบแผนที่ตั้งตัวจริงตอนลงทะเบียน ค่าตั้งต้นเท่าพฤติกรรมรอบ 217) */
- MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
+ MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);if(o&&o.fail!==undefined)throw new Error('ชื่อช่อง fail เป็นของแกนกลาง '+n);/* B392-08 */const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
    if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};
  const each=(f,a,b)=>{for(const n of NEED){const s=MW.sys[n];if(!s||typeof s[f]!=='function'||(s.inEar&&(f==='enter'||f==='leave')))continue;try{s[f](a,b)}catch(e){MW.er(n,f,e)}}};
  /* รอบ 318 ส่องกล้อง: ระบบที่ลงทะเบียน inEar (ระบบเสียง) เข้าและออกโลกปัจจุบันตามหู ไม่ใช่ตามตัว ปกติหูอยู่ที่ตัวจึงเหมือนเดิมทุกอย่าง aIn = ตอนนี้ระบบเสียงอยู่ในโลกปัจจุบันหรือไม่ */
@@ -33013,7 +33013,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    else if(s===0){const o=OW.on;if(o&&!o.lp&&RX.cur&&RX.cur.k===kOf(o)&&!OW.endT){OW.endT=now+(plOn()||nxOn()?ADVGAP:4000);OW.endK=kOf(o)}/* รอ 4 วินาทีค่อยดับวิทยุ ผู้โดยสารที่ช้ากว่าเล็กน้อยได้ฟังจนจบ */if(RX.cur&&RX.w&&RX.w.k===RX.cur.k&&!RX.w.lp){RX.endK=RX.cur.k;RX.endD=RX.w.d}}}catch(x){bad('สถานะตัวเล่น',x)}};
  const onErr=e=>{try{const c=e&&Number.isInteger(e.data)?e.data:0,k=RX.cur?RX.cur.k:'',kd=RX.kd;RX.errC=c;if(!k)return;if(kd==='t'&&c===3002&&!gestOk()){RX.kick=1;return}/* ยังไม่เคยกดปุ่ม เบราว์เซอร์จึงห้ามเล่น กดปุ่มแรกแล้วเล่นเอง */RX.errK=k;const P=OW.pend;
    if((kd==='t'?c===1001||c===1002:c===100||c===101||c===150)&&RX.cur){const L9=LIB();if(L9)L9.bad({s:kd,v:RX.cur.v})}/* รอบ 323: บอกคลังว่าเปิดไม่ได้ เซิร์ฟเวอร์ตรวจเองแล้วเอาออก */
-   if(RX.w&&RX.w.tv&&RX.w.k===k){TV9().fail(k,errTx(c));return}/* รอบ 392 */
+   if(RX.w&&RX.w.tv&&RX.w.k===k){TV9().lost(k,errTx(c));return}/* รอบ 392 */
    if(P&&k===pk(P)&&P.auto===2){OW.pend=null;PL.bad[P.v]=1;PL.skip++;PL.t=0;if(++PL.row>=5){PL.row=0;OW.on=null;tell('เปิดเพลงถัดไปไม่ได้ เลือกเพลงใหม่',1)}else nxPrep()}/* รอบ 323: เพลงต่อเองเปิดไม่ได้ ข้ามเงียบๆ ไปเพลงถัดไป 5 เพลงติดกันจึงหยุดแล้วบอก */
    else if(P&&k===pk(P)&&P.fd&&c!==9001&&TK()&&TK().onFail(P.v)){/* รอบ 322: คลิปที่เลื่อนมาในหน้า TikTok เปิดไม่ได้ หน้านั้นเลื่อนไปคลิปถัดไปให้แล้ว */}
    else if(P&&k===pk(P)){OW.pend=null;if(P.auto){PL.bad[P.v]=1;PL.skip++;/* รอบ 270: เพลงถัดไปในรายการวนเปิดไม่ได้ ข้ามเงียบๆ รอบลูปหน้าเปิดเพลงถัดไป ถ้าเหลือเพลงเดียวที่เปิดได้ วนเพลงนั้น */if(!plOn()){const o=OW.on;if(o&&CFG.lp&&!PL.bad[o.v]){o.t0=Math.round(sNow());o.lp=1;RX.endK=''}else{OW.on=null;tell(errTx(c),1)}}}else tell(errTx(c),1)}/* เพลงเดิม (ถ้ามี) เล่นต่อเอง เพราะสิ่งที่ควรเล่นกลับเป็นเพลงที่ประกาศไว้ */
@@ -37728,7 +37728,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const m=P.find(w=>w!==b&&w.hl===b.hl&&w.rw===b.rw);if(!m)return null;const s=b.bl?-1:1,ux=Math.sign(m.x-b.x)*s,uy=Math.sign(m.y-b.y)*s,no=(b.bl?11:4)+(x-b.x)*ux+(y-b.y)*uy;return no>=1&&no<=14?{hl:b.hl|0,row:b.rw,no,t:'แถว '+RW[b.rw]+' ที่ '+no}:null}catch(e){bad('เลขที่นั่ง',e);return null}};
  const myT=(x,y,q)=>{const t=CPL()&&CPL().TKT?CPL().TKT():null,m=cineAt(x,y,q);return {t,m,ok:!!(t&&m&&t.kid===(q||at(x,y)).kid&&m.hl===t.hl&&m.row===t.row&&m.no===t.no)}};
  /* ---------- นั่งหรือนอน ---------- */
- const whyNo=q=>{try{const L=LF();if(L.L.ex)return 'กำลังออกกำลังกายอยู่';const J=MW.sys.job;if(J&&J.active&&J.active())return 'เลิกงานก่อน กด G ดูงาน';if(q.c==='toil'){const B9=MW.sys.bath,n=B9?B9.noSit(q.x,q.y):'';if(n)return n}if(q.hs){const E=ES();return E&&E.liveT?E.liveT(q.kid):''}if(q.kit==='pcine'&&q.c==='cine'){const m=myT(q.x,q.y,q);if(!m.t||m.t.kid!==q.kid)return 'ซื้อตั๋วที่เคาน์เตอร์ก่อน';if(!m.ok)return m.m&&m.m.hl!==m.t.hl?'ตั๋วของคุณอยู่โรง '+(m.t.hl+1):'ที่นั่งของคุณคือ'+m.t.st}return ''}catch(e){bad('ตรวจก่อนนั่ง',e);return ''}};
+ const whyNo=q=>{try{const L=LF();if(L.L.ex)return 'กำลังออกกำลังกายอยู่';const J=MW.sys.job;if(J&&J.active&&J.active())return 'เลิกงานก่อน กด G ดูงาน';if(q.c==='toil'&&q.sv){const n=MW.sys.serv.noSit();if(n)return n}else if(q.c==='toil'){const B9=MW.sys.bath,n=B9?B9.noSit(q.x,q.y):'';if(n)return n}if(q.hs){const E=ES();return E&&E.liveT?E.liveT(q.kid):''}if(q.kit==='pcine'&&q.c==='cine'){const m=myT(q.x,q.y,q);if(!m.t||m.t.kid!==q.kid)return 'ซื้อตั๋วที่เคาน์เตอร์ก่อน';if(!m.ok)return m.m&&m.m.hl!==m.t.hl?'ตั๋วของคุณอยู่โรง '+(m.t.hl+1):'ที่นั่งของคุณคือ'+m.t.st}return ''}catch(e){bad('ตรวจก่อนนั่ง',e);return ''}};
  const ring=(L,mk)=>{for(const a of L){if(a[3])fxi(a[0],a[3],a[1],a[2]||undefined);else fx(a[0],a[1],a[2]||undefined)}net(mk)};
  const mv=(x,y)=>{try{walk=false;goal=null}catch(e){}if(S.x===x&&S.y===y)return;posAllow();S.x=x;S.y=y;posNote();try{if(typeof HOOK.stepNet==='function')HOOK.stepNet()}catch(e){}};
  const sitOn=(x,y,q)=>{const L=LF();q=Object.assign({x,y},q);const no=whyNo(q);if(no){tell(no,1);return true}if((x!==S.x||y!==S.y)&&busyC(x,y)){tell('มีคนนั่งอยู่แล้ว',1);return true}const C=CL[q.c],f=x===S.x&&y===S.y?null:[S.x,S.y];mv(x,y);
@@ -37857,7 +37857,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ตัวเล่นได้ภาพและเสียงจริงแล้ว ตั้งนาฬิกาจากท่อนที่ได้ยิน คืนรหัสใหม่ให้ตัวเล่น */
  const commit=(cur,d,tt)=>{const P=T.P;if(!P)return '';const r=base();Object.assign(r,{on:1,v:P.v,t0:Math.round(now9()-cur*1000),d:d>0?d:0,pid:(r.pid+1)%1000000,ch:P.ch,ix:P.ix,tt:P.tt||tt||''});T.rec=r;T.P=null;T.nx=0;T.err='';if(P.ch>0)T.ls=P.ch;D.play++;send();return kOf(r)};
  const base=()=>Object.assign({on:0,v:'',t0:0,d:0,vol:60,pid:Math.floor(now9()/1000)%1000000,ch:0,ix:0,tt:''},T.rec||{});
- const fail=(k,tx)=>{D.fail++;const P=T.P;if(P&&k==='TP'+P.n+'|'+P.v){T.P=null;if(P.kr){KR.cr=1;KR.o=null;return tell('เพลงนี้เปิดไม่ได้ เลือกเพลงอื่นได้เลย ไม่คิดเงินซ้ำ',1)}if(P.L&&T.nx<4){T.nx++;const i=(P.ix+1)%P.L.length;if(P.L[i]&&P.L[i].v!==P.v){play(P.L[i],P.ch,i,P.L,1);return}}T.nx=0;tell(tx||'เปิดเรื่องนี้ไม่ได้ เลือกเรื่องอื่น',1);return}T.err=k};
+ /* ห้ามใช้ชื่อ fail ในช่องของระบบ แกนกลางใช้นับครั้งที่พลาด (B392-08) */
+ const lost=(k,tx)=>{D.fail++;const P=T.P;if(P&&k==='TP'+P.n+'|'+P.v){T.P=null;if(P.kr){KR.cr=1;KR.o=null;return tell('เพลงนี้เปิดไม่ได้ เลือกเพลงอื่นได้เลย ไม่คิดเงินซ้ำ',1)}if(P.L&&T.nx<4){T.nx++;const i=(P.ix+1)%P.L.length;if(P.L[i]&&P.L[i].v!==P.v){play(P.L[i],P.ch,i,P.L,1);return}}T.nx=0;tell(tx||'เปิดเรื่องนี้ไม่ได้ เลือกเรื่องอื่น',1);return}T.err=k};
  const play=(x,ch,ix,L,q)=>{if(!x||!VRE.test(x.v||''))return false;if(!T.tv)return false;T.P={v:x.v,tt:cut(x.t||x.tt||'',80),ch:ch|0,ix:Math.max(0,Math.min(999,ix|0)),L:L||null,n:++T.seq,t:Date.now()};if(!(T.rec&&T.rec.on)){fx('mwtvon');net('hmtv')}if(!q)tell('กำลังเปิด '+(cut(T.P.tt,60)||'รายการ'),1);return true};
  /* ---------- รายการของช่อง ---------- */
  const load=(i,f)=>{const c=CH[i],R=RD(),id=++T.ni;if(!c||!R)return;if(T.L[i]&&T.L[i].length)return f(T.L[i]);if(!M9()){tell('ใช้ได้เฉพาะตอนออนไลน์',1);return}tell('กำลังหาช่อง'+c.n,1);const p=c.m?R.find(c.q):R.find0(c.q,c.l?'long':'');Promise.resolve(p).then(o=>{try{if(id!==T.ni||!T.tv)return;const L=(o&&o.items||[]).filter(x=>x&&VRE.test(x.v||''));if(!L.length){tell((o&&o.msg&&/ครบ|เน็ต/.test(o.msg)?o.msg:'ช่องนี้ยังไม่มีรายการ'),1);return}T.L[i]=L;f(L)}catch(e){bad('รายการของช่อง',e)}},()=>tell('หาช่องไม่ได้ ตรวจอินเทอร์เน็ต',1))};
@@ -37890,7 +37891,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const r=T.rec;if(r&&r.on&&r.v&&!P&&r.d>0&&posOf(r)===null&&r.u===me()&&hear()>.3&&n-T.wT>5000){T.wT=n;const L=T.tv.kr?null:T.L[r.ch];if(L&&L.length>1){D.next++;const k=(r.ix+1)%L.length;play(L[k],r.ch,k,L,1)}}}catch(e){bad('ลูปโทรทัศน์',e)}};
  const ALLT=()=>CH.map(c=>c.n);
  const selfT=()=>{const F=[],Q=(c,w)=>{if(!c)F.push(w)};try{const r={on:1,v:'abcdefghijk',t0:1798830000000,d:5400000,vol:60,pid:12,ch:5,ix:3};const d=dec({m:enc(r),t:5,tt:'ก'},'u');Q(!!d&&d.v===r.v&&d.t0===r.t0&&d.d===r.d&&d.vol===60&&d.ch===5&&d.ix===3,'แถวข้อมูลอ่านกลับไม่ตรง');Q(!dec({m:'v1|bad|0|0|60|1|5|0',t:5}),'แถวผิดรูปต้องไม่ผ่าน');Q(!dec({m:'v1|abcdefghijk|1|1|999|1|5|0',t:5}),'ความดังเกินต้องไม่ผ่าน');Q(CH.every((c,i)=>!i||c.q),'ช่องไม่มีคำค้น');const R=RD();Q(!R||typeof R.find0==='function'&&typeof R.net==='function','ตัวเล่นไม่เปิดช่องที่ต้องใช้');ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)})}catch(e){F.push('ข้อทดสอบพัง '+e.message)}return F};
- MW.reg('tv',{D,T,KR,KQ,sing,krM,krTick,CH,scan,near,hear,want,commit,fail,onNow,remote,tune,play,off,vol,enc,dec,posOf,kOf,load,selfT,ALLT,tick,leave:()=>{unsub();T.tv=null;T.rec=null;T.P=null},
+ MW.reg('tv',{D,T,KR,KQ,sing,krM,krTick,CH,scan,near,hear,want,commit,lost,onNow,remote,tune,play,off,vol,enc,dec,posOf,kOf,load,selfT,ALLT,tick,leave:()=>{unsub();T.tv=null;T.rec=null;T.P=null},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรทัศน์: '+w))}catch(e){is.push('โลกปัจจุบัน โทรทัศน์: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R9=(id,w,f,fix,o)=>MW.rule(id,w,f,fix,Object.assign({sys:'tv'},o||{}));
  R9('tv_far','โทรทัศน์ไม่ดังตามออกไปนอกบ้าน',()=>{const w=RD()&&RD().RX?RD().RX.w:null;return !(w&&w.tv)||!!T.tv&&hear()>0},()=>{unsub();T.tv=null;T.rec=null;T.P=null},{g:3000});
@@ -38219,7 +38220,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const SN={hair:'เก้าอี้ช่าง',dent:'เก้าอี้ทำฟัน',mass:'เตียงนวด',cowk:'โต๊ะทำงาน',toil:'ชักโครก'};
  const nearW=(w,r)=>!!w&&w.z===(zoneAt(S.x,S.y)||{}).id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=r;
  const kitHas=(kid,c)=>{const E=MW.sys.seat;if(!T)return false;if(T.kh!==undefined)return T.kh;let n=0;for(let a=-14;a<=14&&!n;a++)for(let b=-14;b<=14&&!n;b++){const q=E.at(T.w.x+a,T.w.y+b);if(q&&q.kid===kid&&q.c===c&&(c==='bed'||q.sv))n++}return T.kh=n>0};
- const seatQ=()=>{try{if(!T||T.hotl)return null;const c=T.seat;if(c==='toil'&&T.i>=2&&nearW(T.w,1))return [S.x,S.y,{c:'toil',n:SN.toil,k:'sv'+T.w.kid,sv:1}];if((c==='chair'||c==='bed')&&nearW(T.w,1)&&!kitHas(T.w.kid,c))return [S.x,S.y,{c:c==='bed'?'sofa':'chair',n:SN[T.sv]||'เก้าอี้',k:'sv'+T.w.kid,sv:1}];return null}catch(e){return null}};
+ const seatQ=()=>{try{if(!T||T.hotl)return null;const c=T.seat;if(c==='toil'&&T.i<3&&nearW(T.w,1))return [S.x,S.y,{c:'toil',n:SN.toil,k:'sv'+T.w.kid,sv:1}];if((c==='chair'||c==='bed')&&nearW(T.w,1)&&!kitHas(T.w.kid,c))return [S.x,S.y,{c:c==='bed'?'sofa':'chair',n:SN[T.sv]||'เก้าอี้',k:'sv'+T.w.kid,sv:1}];return null}catch(e){return null}};
+ const noSit=()=>T&&(T.i<1||T.q&&T.i<2)?(T.i<1?'ล็อกประตูก่อน':'ยกฝาก่อน'):'';
  const seated=()=>{const s=sitOf(),c=T.seat;if(!c)return true;if(!s)return false;if(c==='fl')return !!s.fl;if(c==='toil')return s.seat==='toil';return c==='bed'?s.seat==='bed'||s.seat==='sofa':!!s.seat&&s.seat!=='bed'&&s.seat!=='toil'};
  const dirW=()=>{const E=MW.sys.seat,c=T.seat;let b=null,bd=99;for(let a=-14;a<=14;a++)for(let d=-14;d<=14;d++){const q=E.at(S.x+a,S.y+d);if(q&&q.kid===T.w.kid&&q.c===c&&(c==='bed'||q.sv)){const r=Math.max(Math.abs(a),Math.abs(d));if(r<bd){bd=r;b=[S.x+a,S.y+d]}}}const B=MW.sys.bath;return b&&B?B.relT(b):''};
  const sitT=()=>{const c=T.seat;return c==='fl'?'กด Z นั่งลง':c==='toil'?'กด Z นั่ง':(SN[T.sv]||'ที่นั่ง')+(kitHas(T.w.kid,c)?' อยู่'+dirW()+' ไปถึงแล้ว':' อยู่ตรงนี้')+(c==='bed'&&kitHas(T.w.kid,c)?'เดินขึ้นไป ':'')+'กด Z '+(c==='bed'?'นอน':'นั่ง')};
@@ -38237,7 +38239,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const feed=()=>0;
  /* ปุ่ม: ระหว่างรอผู้เล่นขยับตัวหรือลงมือ */
  const key=a=>{try{if(!T||!MW.inMw)return false;const s=T.q,w=sitOf();if(T.hotl)return false;if(s&&s.do&&w&&seated()){if(a===s.do){side('mwcloth',0,.35);T.q=null;T.u=Date.now()+900;tell('ดีแล้ว');return true}if(a==='fwd'||a==='back'||a==='left'||a==='right'){tell(s.t);return true}}
-   if((a==='enter'||a==='talk')&&s&&s.ent&&(s.pre||seated())&&nearW(T.w,T.seat&&T.seat!=='fl'&&T.seat!=='toil'?14:3)){act();return true}if((a==='enter'||a==='talk')&&w&&T.seat&&seated()){if(!s)tell('ช่างกำลังทำอยู่');else{T.pt=0;prompt(Date.now())}return true}}catch(e){bad('ปุ่มระหว่างบริการ',e)}return false};
+   if((a==='enter'||a==='talk')&&s&&s.ent&&(s.pre||seated())&&nearW(T.w,T.seat&&T.seat!=='fl'&&T.seat!=='toil'?14:3)){act();return true}if((a==='enter'||a==='talk')&&w&&T.seat&&seated()){if(!s)tell('ช่างกำลังทำอยู่');else{T.pt=0;prompt(Date.now())}return true}if((a==='enter'||a==='talk')&&!w&&nearW(T.w,2)){if(T.q){T.pt=0;prompt(Date.now())}else if(!need(T.S[T.i+1]))tell(sitT());return true}}catch(e){bad('ปุ่มระหว่างบริการ',e)}return false};
  const ctx=add=>{try{if(!T||T.hotl||!T.q)return;const s=T.q;if(s.ent&&(s.pre||seated()))add(s.ent,()=>key('enter'),'mwsv396');else if(s.do&&seated())add(({left:'เอียงซ้าย',right:'เอียงขวา',fwd:'ก้มหรือลุกตรง',back:'เงยหรือเอนหลัง'})[s.do],()=>key(s.do),'mwsv396')}catch(e){bad('ปุ่มบริการบนโทรศัพท์',e)}};
  const tick=now=>{if(now-U.nT<200)return;U.nT=now;hTick(now);if(!T||T.hotl)return;const t=T;if(!nearW(t.w,26))return stop();const s=t.q,adv=t.i<0||!s&&now>=t.u,g=s||(adv?t.S[t.i+1]:t.S[t.i]);if(s&&s.rise){if(!sitOf())next(now);else if(now-t.pt>12000){t.pt=now;tell('กด Z ลุก')}return}
   if(!need(g)){if(now-(t.wt||0)>9000){t.wt=now;tell((t.was?(t.seat==='fl'?'':'ช่างรออยู่ '):'')+sitT(),0)}if(now-t.t0>420000)stop();return}t.was=1;t.t0=now;if(adv)return next(now);if(t.q)prompt(now)};
@@ -38265,7 +38267,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const put=()=>{let f=MW.npcPut(HND,DO);const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(walkS)){A9.push(walkS);f++}const Q=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q.includes(sndNeed)){Q.push(sndNeed);f++}return f},ok=()=>MW.npcOk(HND,DO)&&Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(walkS)&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed);
  const ALLT=()=>Object.values(FL).flatMap(f=>f[1].flatMap(s=>[s.t,s.ask,s.ent,s.ok,...(s.o||[]),...(s.r||[])].filter(Boolean)));
  const selfT=()=>{const F=[],A=AUS(),C=CPL();if(A&&A.GRP9){SND.forEach(g=>{if(!A.GRP9[g])F.push('ไม่มีชุดเสียง '+g)});Object.values(FL).forEach(f=>f[1].forEach(s=>{if(s.g&&!SND.includes(s.g))F.push('เสียงในบทไม่ได้เตรียม '+s.g)}))}if(A&&A.PLA9)CODES.forEach(c=>{if(!A.PLA9[c])F.push('ไม่มีรหัสเสียง '+c)});if(C&&C.SV)SVS.forEach(k=>C.SV[k].o.forEach(o=>{if(!has(k,o[0]))F.push('บริการไม่มีบท '+k+'.'+o[0])}));ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)});return F};
- MW.reg('serv',{D,U,FL,has,begin,key,ctx,seatQ,gate,tick9:tick,stop,act,sndNeed,SND,CODES,put,ok,selfT,ALLT,door,doors,rmAt,sitT,busy,T9:()=>T,mySz,SZ,
+ MW.reg('serv',{D,U,FL,has,begin,key,ctx,seatQ,gate,tick9:tick,stop,act,sndNeed,SND,CODES,put,ok,selfT,ALLT,door,doors,rmAt,sitT,busy,noSit,T9:()=>T,mySz,SZ,
   init:()=>{put();loadK()},start:()=>{put()},leave:()=>{if(T)stop(1)},tick:now=>{if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน บริการ: '+w))}catch(e){is.push('โลกปัจจุบัน บริการ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  put();
