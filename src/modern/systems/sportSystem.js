@@ -25,7 +25,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const roll=(b,p,P,R)=>{R=R||rnd;const F=new Set(),Q=[];let x=b;for(let r=0;r<4;r++)for(let i=0;i<10;i++)if(PR[i]===r&&P[i]&&!F.has(i)&&Math.abs(PX[i]-x)<.68){F.add(i);Q.push([i,PX[i]-x]);x+=(x-PX[i])*(.35-.2*p)}
    while(Q.length){const [i,d]=Q.shift();for(let j=0;j<10;j++){if(!P[j]||F.has(j))continue;const dx=PX[j]-PX[i],dr=PR[j]-PR[i];let q=0;if(dr===1&&Math.abs(dx)===1)q=.5+.22*p+(Math.abs(d)<.2?-.05:Math.sign(dx)===Math.sign(d)?.12:-.18);else if(dr===0&&Math.abs(dx)===2)q=Math.sign(dx)===Math.sign(d)?.16+.2*p:.03;else if(dr===2&&dx===0)q=.14;if(R()<q){F.add(j);Q.push([j,dx*.5])}}}return [...F]};
  const score=L=>{let s=0,i=0;for(let f=0;f<10&&i<L.length;f++){if(L[i]===10){s+=10+(L[i+1]|0)+(L[i+2]|0);i++}else{const a=L[i]+(L[i+1]|0);s+=a+(a===10?L[i+2]|0:0);i+=2}}return s};
- const left9=P=>{const n=P.filter(Boolean).length,l=P.filter((v,i)=>v&&PX[i]<0).length,r=P.filter((v,i)=>v&&PX[i]>0).length,c=n-l-r;return n?'เหลือ '+n+' พิน'+(l?' ซ้าย '+l:'')+(c?' กลาง '+c:'')+(r?' ขวา '+r:''):''};
+ const left9=P=>{const n=P.filter(Boolean).length,l=P.filter((v,i)=>v&&PX[i]<0).length,r=P.filter((v,i)=>v&&PX[i]>0).length,c=n-l-r;return n?'เหลือ'+(l?' ซ้าย '+l:'')+(c?' กลาง '+c:'')+(r?' ขวา '+r:''):''};
  const pinsUp=()=>PX.map((x,i)=>i).filter(i=>G.P[i]).sort((a,b)=>PX[a]-PX[b]).forEach((i,k)=>sd('mwspin',PX[i]/3.5,.22-.02*PR[i],.1*k,{pr:1.5}));
  const bowl={n:'โบว์ลิง',go:()=>{Object.assign(G,{st:'pick',L:[],f:1,t:0,P:Array(10).fill(1),x:0});tell('เฟรม 1'+H1('bw1','กด Enter หยิบลูก','แตะ หยิบลูก'))},
   key:a=>{const g=G;if(g.st==='pick'){if(a!=='enter')return false;g.st='aim';sd('mwput',0,.6);setTimeout(()=>{if(G===g)pinsUp()},350);tell('ถือลูกแล้ว'+H1('bw2','ลูกศรซ้ายขวาเลือกที่ยืน Enter เหวี่ยง','ซ้ายขวาเลือกที่ยืน แตะ เหวี่ยงลูก'));return true}
@@ -93,7 +93,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(g.st==='top'){const s=sitOf();if(!s){if(a==='back'){g.st='lad';g.s=5;sd('mwslad',0,.5);return true}tell('กด Z นั่งก่อนไถล');return true}if(a==='fwd'||a==='enter'){g.st='run';sd('mwqblk',0,.7,0,{pr:.8});sd('mwqblk',0,.6,.5,{pr:1.1});net('mwsxw');wait(1500,()=>{sd('mwput',0,.6);g.st='gnd';tell('ถึงพื้นแล้ว กด Z ลุก')});return true}tell('กดลูกศรขึ้นไถลลง');return true}return g.st==='run'},
   beat:()=>{if(G.st==='gnd'&&!sitOf())done(G.o)}};
  /* ---------- เวที: คนดูฟังจริง ปรบมือเมื่อเล่นจบท่อน ---------- */
- const stag={n:'เวที',go:()=>{Object.assign(G,{st:'on',r:12,n0:insN(),c:0,lt:0,ok:0});tell('ยืนกลางเวทีแล้ว คนดูเงียบรอฟัง หยิบเครื่องดนตรีขึ้นเล่นได้เลย')},key:()=>false,
+ const stag={n:'เวที',go:()=>{Object.assign(G,{st:'on',r:12,n0:insN(),c:0,lt:0,ok:0});tell('คนดูเงียบรอฟัง หยิบเครื่องดนตรีขึ้นเล่นได้เลย')},key:()=>false,
   beat:now=>{const g=G,n=insN();if(n!==g.n0){g.c+=Math.max(0,n-g.n0);g.n0=n;g.lt=now}if(g.c>=12&&now-g.lt>2200){const big=g.c>=60;g.c=0;sd(big?'mwsgol':'mwsapl',0,big?.6:.5);net('mwsxg');if(!g.ok){g.ok=1;const L=LF();if(L)L.add(Object.assign({},g.o[4]));tell('คนดูปรบมือให้')}}if(now-g.t0>1800000)stop('คนดูทยอยกลับบ้านแล้ว')}};
  const insN=()=>{try{return HOOK.insA&&Number.isFinite(HOOK.insA.n)?HOOK.insA.n:0}catch(e){return 0}};
  const K={bowl,hoop,dart,goal,trd,wgt,yog,r1:runn,r2:runn,swg,sld,go:stag},GMK=['bowl','hoop','dart','goal'],SVK={gym:['trd','wgt','yog'],run:['r1','r2'],play:['swg','sld'],stag:['go']};
