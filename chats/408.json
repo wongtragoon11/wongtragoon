@@ -2,6 +2,23 @@
  "r": "408",
  "doing": "ตรวจโค้ดเกมทุกบรรทัด เทียบเกณฑ์ระดับโลก จดข้อผิดพลาดลงแกนกลางพร้อมตัวล็อก",
  "state": "on",
- "files": [],
- "t": 1798900185561
+ "files": [
+  "server/src/bank.js",
+  "server/src/biz.js",
+  "src/game/audio-engine.js",
+  "src/game/game-core.js",
+  "src/game/item-economy-system.js",
+  "src/game/jade-shop.js",
+  "src/game/maker.js",
+  "src/game/sect-npc-system.js",
+  "src/game/tower.js",
+  "src/modern/systems/bathSystem.js",
+  "src/modern/systems/estateSystem.js",
+  "src/modern/systems/kitchenSystem.js",
+  "src/modern/systems/phoneSystem.js",
+  "src/modern/systems/poolSystem.js"
+ ],
+ "t": 1798901582072,
+ "branch": "round408",
+ "sha": "04e642232c91"
 }
