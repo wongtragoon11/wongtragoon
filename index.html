@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ในบ้านทำเองได้ทุกขั้น บันได อาบน้ำ ห้องน้ำ และทำอาหารเอง">
-<meta name="ipo-build" content="1798853813478">
+<meta name="ipo-build" content="1798859359350">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -38029,7 +38029,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const CODES=['hmbac','hmbas','hmbab','hmbal','hmbap','hmbaf','hmbaw','hmbat'];
  const put=()=>{let f=0;const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(walkS)){A9.push(walkS);f++}const Q=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q.includes(sndNeed)){Q.push(sndNeed);f++}return f},ok=()=>Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(walkS)&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed);
  const ALLT=()=>Object.values(NM).concat(PT3,TMP.slice(1),['ปรับให้ร้อนขึ้น','ล้างฟองออก','บีบยาสีฟันใส่แปรง','หยิบกระดาษเช็ด','ฝาชักโครกปิดอยู่ ยกฝาก่อน']);
- const selfT=()=>{const F=[],A=AUS(),E=ES();if(A&&A.GRP9)SND.forEach(g=>{if(!A.GRP9[g])F.push('ไม่มีชุดเสียง '+g)});if(E&&E.AC)CODES.forEach(c=>{if(!E.AC[c])F.push('ไม่มีรหัสเสียง '+c)});let n=0;for(const w of W)if(w.npc==='mwew'&&w.kid){const R=room(w.x,w.y);if(!R||[R.show,R.sink,R.toil].some(c=>!c||!DS.walkAt(c[0],c[1]))||new Set([R.show,R.toil,R.sink].map(c=>c.join())).size<3){F.push('ห้องน้ำจัดจุดไม่ครบ '+w.kid);break}if(++n>40)break}ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)});return F};
+ const selfT=()=>{const F=[],A=AUS(),E=ES();if(A&&A.GRP9)SND.forEach(g=>{if(!A.GRP9[g])F.push('ไม่มีชุดเสียง '+g)});if(E&&E.AC)CODES.forEach(c=>{if(!E.AC[c])F.push('ไม่มีรหัสเสียง '+c)});let n=0;if(MW.inMw)/* ห้องน้ำหาได้เฉพาะตอนอยู่โลกปัจจุบัน (B394-05) */for(const w of W)if(w.npc==='mwew'&&w.kid){const R=room(w.x,w.y);if(!R||[R.show,R.sink,R.toil].some(c=>!c||!DS.walkAt(c[0],c[1]))||new Set([R.show,R.toil,R.sink].map(c=>c.join())).size<3){F.push('ห้องน้ำจัดจุดไม่ครบ '+w.kid);break}if(++n>40)break}ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)});return F};
  MW.reg('bath',{D,U,room,spot,here,enter,key,ctx,where,seatQ,noSit,toMenu,shMenu,skMenu,walkS,sndNeed,SND,CODES,put,ok,off,selfT,ALLT,NM,relT,
   init:()=>{put()},start:()=>{put()},leave:()=>{off();RC.clear()},tick:now=>{if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ห้องน้ำ: '+w))}catch(e){is.push('โลกปัจจุบัน ห้องน้ำ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
