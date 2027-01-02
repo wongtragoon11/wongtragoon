@@ -12,7 +12,7 @@ const BAD = /undefined|NaN|\[object|\bnull\b|\u0001|ผู้พัฒนา/, U
   const file = process.argv[2]; if (!file) { console.error('ใช้: node t_road356.js ไฟล์เกม'); process.exit(2); }
   const H = await mk(file, {}), K = H.th.maker, A = wrap(await H.client('คนสร้างสามห้าหก', 'm356a@test.x', { ctx: await H.mkCtx() })), B = wrap(await H.client('คนเล่นสามห้าหก', 'm356b@test.x', { ctx: await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }) })), heard = [];
   const G = 'window.__MK350', E = 'window.__MR356', D = 'window.__MW.sys.dist', CR = 'window.__MW.sys.car';
-  /* รอบ 397 (B397-04): นับเฉพาะเขตที่มีถนนที่สร้างเพิ่ม (mkr) ย่านเมืองหลวงที่ตื่นเองระหว่างเล่นลงถนนรองใน RDZ ด้วย จำนวนรวมจึงขึ้นกับความเร็วเครื่อง (ห้ามเขียน ...window.__ชื่อ ตัวแปลงชื่อของชุดทดสอบข้ามชื่อที่มีจุดนำหน้า) */
+  /* รอบ 397 (B397-04): นับเฉพาะเขตที่มีถนนที่สร้างเพิ่ม (mkr) ย่านเมืองหลวงที่ตื่นเองระหว่างเล่นลงถนนรองใน RDZ ด้วย จำนวนรวมจึงขึ้นกับความเร็วเครื่อง */
   const RDN = `Array.from(${D}.RDZ.values()).filter(q=>q.L.some(r=>/^mkr/.test(r.id))).length`;
   K.o.owner = await A.ev('HOOK.vc().MP.auth.currentUser.uid'); await until(async () => await A.ev(G + '.ok') === 1 && await B.ev(G + '.ok') === 1, 20000); await A.ev(`(${G}.pull(),1)`); await until(() => A.ev(G + '.me===1'));
   await sleep(6000); for (const P of [A, B]) { await P.play(); await P.focus(); }
