@@ -109,6 +109,10 @@ r_anvil_6	26c127f19dfe8f933b4e3eab5e8fa9a3	เดิม	other		0.34	-21.4	-21.4	
 r_anvil_7	70c9c28c71a37967c4a5d22032be2140	เดิม	other		0.32	-21.2	-21.3	7065			297	03eb87ae1c
 r_anvil_8	a9805f3ca7399e4ec2dc47fb31402565	เดิม	other		0.29	-21.2	-21.2	7498			297	083c525291
 r_anvil_9	469fcd561ffb9d78acb7e4da01aaedac	เดิม	other		0.28	-22.3	-22.3	8471			297	3ac6eb15d5
+r_aucclp_1	e45ff4feed7d2cf77a7f51bbbc0f4699	ผ่าน	voice	คนในห้องประมูลปรบมือและโห่ร้องยินดี	3.25	-16.0	-16.0	3535	Cheering / Applause / Crowd / Whoop / Clapping	Applause|Clapping|Cheering|Crowd	407	8c4ec5ad98
+r_auccr_1	a05531a5edc9cfc3265055558bdc6cc4	ผ่าน	hit	เครื่องเก็บเงินโบราณ ลิ้นชักเด้งพร้อมกระดิ่ง	1.50	-14.0	-14.6	14681	Typewriter / Printer / Cash register / Sewing machine / Drawer open or close	Cash register|Coin (dropping)|Ding|Bell|Drawer open or close|Clatter|Mechanisms	407	6473f123b2
+r_aucgv_1	4be457620be2e758266ab46eb4cf31ab	ผ่าน	hit	ค้อนไม้ของผู้ดำเนินการประมูลเคาะหนึ่งครั้ง	0.50	-11.5	-11.5	10023	Cap gun / Hammer / Arrow / Clang / Chop	Wood|Tap|Knock|Thump, thud|Thunk|Hammer|Bang|Slap, smack|Chop|Door|Whack, thwack|Clatter|Wood block|Percussion	407	ac539e802c
+r_aucgv_2	773d4f4b0bcf8ac90d28dee1a1291f64	ผ่าน	hit	ค้อนไม้ของผู้ดำเนินการประมูลเคาะสามครั้ง ปิดการประมูล	1.66	-11.4	-11.5	8706	Hammer / Tools / Chop / Clang / Cap gun	Wood|Tap|Knock|Thump, thud|Thunk|Hammer|Bang|Slap, smack|Chop|Door|Whack, thwack|Clatter|Wood block|Percussion	407	7863e10adf
 r_bagcl_1	79e892b6fd678705f1acd54aee252ce9	เดิม	other		0.33	-13.1	-14.6	6673			297	383e69c1a2
 r_bagop_2	14786c82c3183fa631b084ee26eab78c	เดิม	other		1.10	-13.7	-13.8	9046			297	fc604048c6
 r_bat_1	31e2e79afbd592296dc692f79da4e291	เดิม	other		0.97	-24.4	-24.4	10290			297	1cd98129b9

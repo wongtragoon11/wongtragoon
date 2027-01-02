@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "r_aucgv_1": {
+   "d": 1.3,
+   "l": null,
+   "bytes": 10910,
+   "info": {
+    "src": "187705.wav",
+    "gain_db": 5.1,
+    "peak": 0.97,
+    "phone_db": -16.6
+   }
+  },
+  "r_aucgv_2": {
+   "d": 2.45,
+   "l": null,
+   "bytes": 20106,
+   "info": {
+    "src": "187705.wav",
+    "gain_db": 5.1,
+    "peak": 0.95,
+    "phone_db": -16.5
+   }
+  },
+  "r_aucclp_1": {
+   "d": 3.5,
+   "l": null,
+   "bytes": 28465,
+   "info": {
+    "src": "99634.wav",
+    "gain_db": -3.0,
+    "peak": 0.55,
+    "phone_db": -17.5
+   }
+  },
+  "r_auccr_1": {
+   "d": 1.75,
+   "l": null,
+   "bytes": 14463,
+   "info": {
+    "src": "140222.wav",
+    "gain_db": 4.6,
+    "peak": 0.95,
+    "phone_db": -17.6
+   }
+  }
+ },
+ "cred": {
+  "r_aucgv_1": "Freesound เลขเสียง 187705 ชื่อ Gavel - 3 Strikes with room reverb ผู้บันทึก odditonic ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/187705/) ใช้เป็นค้อนประมูลเคาะหนึ่งครั้ง ตัดวินาทีที่ 1.25 ถึง 2.54 กดยอดแหลมร้อยละ 0.32 ของไฟล์ ปรับความดัง +5.1 dB รอบ 407",
+  "r_aucgv_2": "Freesound เลขเสียง 187705 ชื่อ Gavel - 3 Strikes with room reverb ผู้บันทึก odditonic ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/187705/) ใช้เป็นค้อนประมูลเคาะสามครั้ง ตัดวินาทีที่ 0.10 ถึง 2.55 กดยอดแหลมร้อยละ 0.48 ของไฟล์ ปรับความดัง +5.1 dB รอบ 407",
+  "r_aucclp_1": "Freesound เลขเสียง 99634 ชื่อ small crowd cheering and clapping.wav ผู้บันทึก Tomlija ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/99634/) ใช้เป็นคนในงานปรบมือและโห่ร้องให้ผู้ชนะ ตัดวินาทีที่ 0.00 ถึง 3.50 ปรับความดัง -3.0 dB รอบ 407",
+  "r_auccr_1": "Freesound เลขเสียง 140222 ชื่อ sh_Antique_Cash_Register_Sale_Ringup.wav ผู้บันทึก shall555 ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/140222/) ใช้เป็นเครื่องเก็บเงินรุ่นเก่า ผู้ขายได้เงิน ตัดวินาทีที่ 1.66 ถึง 3.41 กดยอดแหลมร้อยละ 0.06 ของไฟล์ ปรับความดัง +4.6 dB รอบ 407"
+ }
+}

@@ -422,11 +422,13 @@ const priceFull=p=>{const t=priceTxt(p);return t.indexOf('หินต่ำ')>=
 const wallet9=()=>'หินต่ำ '+fmt9(CUR.l[1]())+' กลาง '+fmt9(S.sm)+' สูง '+fmt9(S.sh)+' สุดยอด '+fmt9(S.sx);
 const chgTxt9=(c,i)=>{const o=[];for(let j=i-1;j>=0;j--){const n=Math.floor(c/ST9[j].u);c-=n*ST9[j].u;if(n)o.push(fmt9(n)+' '+ST9[j].s)}return o.join(' ')};
 function giveChange9(c,i){for(let j=i-1;j>=0;j--){const n=Math.floor(c/ST9[j].u);c-=n*ST9[j].u;if(n){const k=ST9[j].k;CUR[k][2](CUR[k][1]()+n)}}}
+/* จ่ายรวมหลายระดับ ใช้หินระดับต่ำก่อนแล้วไล่ขึ้น ทอนเป็นหินระดับล่าง คืน null เมื่อรวมกันไม่พอ (รอบ 407 แยกออกมาให้ตลาดประมูลใช้ตัวเดียวกัน) */
+const mix9=total=>{let rem=total;const use=ST9.map(()=>0);let last=-1;for(let i=0;i<ST9.length&&rem>0;i++){const h=CUR[ST9[i].k][1]();const u=Math.min(h,Math.ceil(rem/ST9[i].u));if(u>0){use[i]=u;rem-=u*ST9[i].u;last=i}}return rem>0?null:{use,chg:-rem,last}};
 // เมนูชำระเงิน: เลือกจ่ายด้วยหินระดับไหนก็ได้ ถ้าจ่ายด้วยหินระดับสูงกว่าราคาจะทอนคืนเป็นหินระดับต่ำลงมา
 function payMenu(total,label,onPay,back,why){/* รอบ 278: why = รหัสรายการของสมุดบัญชีเงิน ทุกจุดที่เรียกต้องบอก */
  const ops=ST9.map((s,i)=>{const need=Math.ceil(total/s.u),have=CUR[s.k][1](),chg=need*s.u-total;return{t:'จ่ายด้วย'+s.n+' '+fmt9(need)+' ก้อน (มี '+fmt9(have)+')'+(chg?' ทอนคืน '+chgTxt9(chg,i):'')+(have<need?' ไม่พอ':''),i,need}});
  /* รอบที่ 62: จ่ายรวมหลายระดับ ถ้าหินระดับเดียวไม่พอ แต่รวมกันพอ ใช้หินระดับต่ำก่อน แล้วไล่ขึ้น ทอนคืนเป็นหินระดับล่าง (เดิมมีหินหลายระดับรวมกันพอ แต่จ่ายไม่ได้ ซื้อบ้านไม่ได้) */
- const mixPlan=()=>{let rem=total;const use=ST9.map(()=>0);let last=-1;for(let i=0;i<ST9.length&&rem>0;i++){const h=CUR[ST9[i].k][1]();const u=Math.min(h,Math.ceil(rem/ST9[i].u));if(u>0){use[i]=u;rem-=u*ST9[i].u;last=i}}return rem>0?null:{use,chg:-rem,last}};
+ const mixPlan=()=>mix9(total);
  if(!ops.some(o=>!o.t.endsWith(' ไม่พอ'))){const P=mixPlan();if(P)ops.push({t:'จ่ายรวมหินหลายระดับ '+ST9.map((s,i)=>P.use[i]?s.s+' '+fmt9(P.use[i]):'').filter(Boolean).join(' ')+(P.chg?' ทอนคืน '+chgTxt9(P.chg,P.last):''),mix:1})}
  ops.push({t:'ยกเลิก ไม่ซื้อ',cancel:1});
  menu('ชำระค่า '+label+' ราคา '+priceFull(total),ops,{ent:x=>{

@@ -76,7 +76,7 @@ class Market {
   lead(u, id, d, a) {
     const t = this.now(), was = d.top, n = Object.assign({}, d, { top: { u, a, n: this.C.name(u) }, nb: (d.nb || 0) + 1, n: 0, bs: Object.assign({}, d.bs, { [u]: 1 }), bh: [[this.C.name(u), a, t]].concat(d.bh || []).slice(0, 10) }); if (n.e - t < R.SNIPE) n.e = t + R.SNIPE; this.cnt.bid++;
     if (d.bo && a >= d.bo) { this.save(id, n); if (was && was.u !== u) this.give$(was.u, d.c, was.a, 'คืนราคาประมูล'); this.close(id, n); return n; }
-    this.save(id, n); if (was && was.u !== u) { this.give$(was.u, d.c, was.a, 'คืนราคาประมูล'); this.push(was.u, { e: 'out', id, it: d.it, a, c: d.c, n: this.C.name(u) }); } this.tell(id, n, { e: 'bid', a, c: d.c, n: this.C.name(u), end: n.e }, was && was.u !== u ? was.u : ''); return n;
+    this.save(id, n); if (was && was.u !== u) { this.give$(was.u, d.c, was.a, 'คืนราคาประมูล'); this.push(was.u, { e: 'out', id, it: d.it, a, c: d.c, n: this.C.name(u) }); } const nm = this.C.name(u); for (const o of this.who(id, n)) if (o === u || !was || o !== was.u) this.push(o, Object.assign({ e: 'bid', id, it: d.it, a, c: d.c, n: nm, end: n.e }, o === u ? { me: 1 } : {})); return n;
   }
   fee(c, a) { return Math.floor(a * this.cfg['f' + c] / 100); }
   // ขายหนึ่งครั้ง: ของให้ผู้ซื้อ เงินให้ผู้ขาย จดทั้งสองฝั่ง
