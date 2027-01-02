@@ -141,7 +141,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const nxS=i=>i===1||i===3?SB:i===5||i===7?SA:null,prS=i=>i===1||i===7?SA:i===3||i===5?SB:null;
  const stNear=L=>L?STN.find(s=>Math.abs(L.c-cen(s))<=NST)||null:null;
  const gE=(q,L)=>{const a=Math.max(q.c-HALF,Math.min(q.c+HALF,L.c)),dx=a-L.c,dy=L.t===null?-L.dy:q.row-L.t,d=Math.hypot(dx,dy,L.h);return{d,dx,dy,g:d<ER?Math.pow(1-d/ER,GP)*(L.h?SGO:1):0}};
- const evAt=(ms,L)=>{const o=[],id=(k,t)=>k+Math.round(t/1000);
+ const evAt=(ms,L)=>{const X9=!TR.on&&!L&&MW.sys.line&&MW.sys.line.evs?MW.sys.line.evs(ms):null;if(X9)return X9;/* รอบ 390: อยู่ในสถานีหรือตู้ของรถไฟทุกแผนที่ ใช้ตัวเล่นเสียงตัวเดียวกัน */if(!TR.on&&!L)return [];const o=[],id=(k,t)=>k+Math.round(t/1000);
    if(TR.on){const t=(ms-TR.dep)/1000,c=t+DOCK-SHUT+DCLS;if(t>=0&&t<LVID)o.push({id:id('i',TR.dep),r:'lvi',t,g:EG.lvi,dx:0,dy:0,lp:0});if(c>=0&&c<DCLE)o.push({id:id('c',TR.dep),r:'dcl',t:c,g:EG.dcl,dx:0,dy:0,lp:0});return o}
    const s=stNear(L);if(!s)return o;
    for(let k=0;k<2;k++){const q=stAt(k,ms),i=q.seg,u=q.u,p=gE(q,L),put=(a,r,t)=>o.push({id:id(a,ms-u*1000+(r==='arr'&&!q.dock?SEG[i][0]*1000:0))+k,r,t,g:EG[r]*p.g,dx:p.dx,dy:p.dy,lp:L.h?5000:0});
