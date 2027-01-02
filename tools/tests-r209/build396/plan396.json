@@ -1,0 +1,72 @@
+{
+"r_mwqclp_1": {
+"kind": "item",
+"as": "ปัตตาเลี่ยนตัดผม",
+"want": "Electric shaver|Electric toothbrush|Buzz|Clipper"
+},
+"r_mwqsci_1": {
+"kind": "item",
+"as": "กรรไกรตัดผม",
+"want": "Scissors|Snap|Clip"
+},
+"r_mwqsci_2": {
+"kind": "item",
+"as": "กรรไกรตัดผม",
+"want": "Scissors|Snap|Clip"
+},
+"r_mwqsci_3": {
+"kind": "item",
+"as": "กรรไกรตัดผม",
+"want": "Scissors|Snap|Clip"
+},
+"r_mwqdry_1": {
+"kind": "item",
+"as": "ไดร์เป่าผม",
+"want": "Hair dryer|Blow"
+},
+"r_mwqdri_1": {
+"kind": "item",
+"as": "เครื่องขูดหินปูน",
+"want": "Drill|Dental"
+},
+"r_mwqdtk_1": {
+"kind": "item",
+"as": "เครื่องมือหมอฟันเคาะฟัน",
+"want": "Chink|Clink|Tick|Ding|Percussion"
+},
+"r_mwqnai_1": {
+"kind": "item",
+"as": "ตะไบเล็บ",
+"want": "Filing|Scrape|Scratch|Rub|Sanding"
+},
+"r_mwqnai_2": {
+"kind": "item",
+"as": "ตะไบเล็บ",
+"want": "Filing|Scrape|Scratch|Rub|Sanding"
+},
+"r_mwqhng_1": {
+"kind": "item",
+"as": "ไม้แขวนเหล็กกระทบราว",
+"want": "Clink|Chink|Coin|Ding|Cutlery"
+},
+"r_mwqhng_2": {
+"kind": "item",
+"as": "ไม้แขวนเหล็กกระทบราว",
+"want": "Clink|Chink|Coin|Ding|Cutlery"
+},
+"r_mwqzip_1": {
+"kind": "item",
+"as": "รูดซิป",
+"want": "Zipper"
+},
+"r_mwqmot_1": {
+"kind": "item",
+"as": "มอเตอร์ปรับเก้าอี้ทำฟัน",
+"want": "Drill|Power tool|Motor|Blender|Printer"
+},
+"r_mwqknk_1": {
+"kind": "item",
+"as": "ข้อต่อลั่น",
+"want": "Crack|Crackle|Crush|Snap"
+}
+}
