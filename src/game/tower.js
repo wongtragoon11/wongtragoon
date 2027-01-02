@@ -45,7 +45,9 @@ try{(()=>{
  const gIt=L=>L.filter(a=>I[a[0]]).map(a=>I[a[0]].n+(a[1]>1?' '+a[1]+' ชิ้น':''));
  const give=(c,v,x,it)=>{mny(c,()=>{S.gold=(Number(S.gold)||0)+v*100});xpg(c,()=>{S.exp=(Number(S.exp)||0)+x});if(it.length)itx(c,()=>{it.forEach(a=>{if(I[a[0]])add(a[0],a[1])})})};
  const rwT=(v,x,it)=>['หินวิญญาณ '+priceTxt(v),'แต้มฝึกฝน '+nShort(x)].concat(gIt(it)).join(' ');
- const payTo=(f,nb)=>{const q=F(),r=TW.run,o=[];if(q.d!==r.d){q.d=r.d;q.p=0}if(r.s>1&&q.p<r.s-1){let v=0,x=0;const m={};for(let i=1;i<r.s;i++){v+=K.stone(i);x+=K.exp(i);K.items(i).forEach(a=>{m[a[0]]=(m[a[0]]||0)+a[1]})}const it=Object.keys(m).map(k=>[k,m[k]]);give('tws,'+(r.s-1)+','+r.d,v,x,it);q.p=r.s-1;o.push('รางวัลชั้น 1 ถึง '+(r.s-1)+' '+rwT(v,x,it))}
+ /* ข้ามชั้นได้ของหลายขั้นพร้อมกัน บอกเป็นยอดรวมของแต่ละชนิด ไม่ไล่อ่านทีละขั้น (กฎเหล็กข้อ 19) */
+ const gSum=it=>{const o={};it.forEach(a=>{if(I[a[0]]){const n=String(I[a[0]].n).replace(/ขั้น.*$/,'').trim();o[n]=(o[n]||0)+a[1]}});return Object.keys(o).map(n=>n+' '+o[n]+' ชิ้น')},rwS=(v,x,it)=>['หินวิญญาณ '+priceTxt(v),'แต้มฝึกฝน '+nShort(x)].concat(gSum(it)).join(' ');
+ const payTo=(f,nb)=>{const q=F(),r=TW.run,o=[];if(q.d!==r.d){q.d=r.d;q.p=0}if(r.s>1&&q.p<r.s-1){let v=0,x=0;const m={};for(let i=1;i<r.s;i++){v+=K.stone(i);x+=K.exp(i);K.items(i).forEach(a=>{m[a[0]]=(m[a[0]]||0)+a[1]})}const it=Object.keys(m).map(k=>[k,m[k]]);give('tws,'+(r.s-1)+','+r.d,v,x,it);q.p=r.s-1;o.push('รางวัลชั้น 1 ถึง '+(r.s-1)+' '+rwS(v,x,it))}
   for(let i=q.p+1;i<=f;i++){const v=K.stone(i),x=K.exp(i),it=K.items(i);give('twg,'+i+','+r.d,v,x,it);q.p=i;if(i===f)o.push('ได้'+rwT(v,x,it));const b=i>q.b?K.rec(i):0;if(b){mny('twb,'+i,()=>{S.gold=(Number(S.gold)||0)+b*100});o.push('สถิติใหม่ ได้หินวิญญาณเพิ่ม '+priceTxt(b))}if(i>q.b)q.b=i}
   try{save()}catch(e){er('บันทึก',e)}return o};
  /* ---------- ผ่านชั้น ---------- */
