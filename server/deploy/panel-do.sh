@@ -93,7 +93,7 @@ run_op() {
     dbck) say "กำลังตรวจ เกมไม่หยุด"; tmp_in_bk || return 1; n="$(ACT=snap LIVE_DB="$D/game.db" SNAP_DB="$TD/offsite-tmp.db" NODE_BIN="$NODE" RUN_USER="$U" bash "$DEP/snap-live.sh" 2>/dev/null)"; c=$?; rm -rf "${TD:?}"; if [ "$c" = 0 ]; then say "ฐานข้อมูลสมบูรณ์ ${n##* } แถว"; else say "ตรวจไม่ผ่าน ผู้เฝ้าเครื่องจะกู้เองเมื่อเสียจริง ให้ผู้ช่วยดูด้วย"; fi; return "$c";;
     clean) sweep;;
     jset) judge set "$A1" "$A2";; joff) judge off;; jon) judge on;; jback) num "$A1" 1 72 || return 1; judge back "$A1";;
-    cut|clip|clipmore|chat|anns) game_do "{\"do\":\"$OP\"}";;
+    cut|clip|clipmore|chat|anns|webback|webnew) game_do "{\"do\":\"$OP\"}";;
     cap|anndel) num "$A1" 0 1500 || return 1; game_do "{\"do\":\"$OP\",\"n\":$((10#$A1))}";;
     say) if [ "${#A1}" -lt 4 ] || [ "${#A1}" -gt 200 ] || printf %s "$A1" | grep -q '[<>]' || printf %s "$A1" | grep -qEf "$DEP/devwords.txt"; then say "ข้อความนี้ใช้ประกาศไม่ได้"; return 1; fi; if announce "$A1" a; then say "ประกาศแล้ว"; else say "ประกาศไม่ได้ เกมอาจไม่ตอบ"; return 1; fi;;
     *) say "เครื่องนี้ยังไม่รู้จักปุ่มนี้"; return 1;;
