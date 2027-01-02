@@ -70,7 +70,7 @@ const CR = 'window.__MW.sys.car', TF = 'window.__MW.sys.traffic', PH = 'window._
 
   console.log('ง: เสียงประตูและฝาท้าย');
   r = await ev(A, `(()=>{const A9=window.__MW.sys.audio,C=${CR},o=[];C.CT.forEach((T,i)=>['w','p','r'].forEach(k=>{const d=C.drOf(i,k);d.slice(0,2).forEach((f,j)=>{const P=A9.PLA9[d[2+j]];o.push([T.k,k,f,A9.drG(f),P&&P[0][1],A9.PLR9[d[2+j]]])})}));return o})()`);
-  T('ง2 รถทั้ง 9 รุ่น ประตูคนขับ ประตูผู้โดยสาร และฝาท้าย ดังเต็มที่ (อย่างน้อย 1.5 เท่าของเดิม) คนรอบตัวดังเท่าคนทำ ได้ยินไกล 55 ก้าวขึ้นไป', r.length === 54 && r.every(q => q[3] >= .9 && q[3] <= 2 && q[4] === q[3] && q[5] >= 55), r.filter(q => !(q[3] >= .9 && q[4] === q[3] && q[5] >= 55)));
+  T('ง2 รถทั้ง 17 รุ่น (รอบ 402 เพิ่ม 8) ประตูคนขับ ประตูผู้โดยสาร และฝาท้าย ดังเต็มที่ (อย่างน้อย 1.5 เท่าของเดิม) คนรอบตัวดังเท่าคนทำ ได้ยินไกล 55 ก้าวขึ้นไป', r.length === 102 && r.every(q => q[3] >= .9 && q[3] <= 2 && q[4] === q[3] && q[5] >= 55), r.filter(q => !(q[3] >= .9 && q[4] === q[3] && q[5] >= 55)));
   { const tsv = require('fs').readFileSync(require('path').join(__dirname, '../../soundlib/heard.tsv'), 'utf8').split('\n').map(l => l.split('\t')), tb9 = await ev(A, 'window.__MW.sys.audio.DR9'), bad = Object.keys(tb9).filter(n => { const q = tsv.find(l => l[0] === n); return !q || Math.abs(+q[6] - tb9[n][0]) > .15 || Math.abs(+q[7] - tb9[n][1]) > .15; }); T('ง3 ค่าความดังของไฟล์ที่ใช้คิด ตรงกับที่วัดไว้ในทะเบียนเสียงทุกไฟล์', Object.keys(tb9).length >= 24 && !bad.length, bad); }
 
   console.log('จ: ตัวกันและตัวซ่อม');
