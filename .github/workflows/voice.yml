@@ -26,8 +26,9 @@ jobs:
         run: bash tools/voice/setup.sh
       - name: ออกแบบเสียง
         run: |
+          set -o pipefail
           grep -q avx512_bf16 /proc/cpuinfo || export VOX_FP32=1
-          python tools/voice/farm376.py cast 2>&1 | grep -v -i warn
+          python tools/voice/farm376.py cast 2>&1 | { grep -v -i warn || true; } # ไม่มีข้อความให้พิมพ์ไม่ใช่ความผิดพลาด (รอบ 379 ไม่มีคนใหม่แล้วทั้งงานหยุด)
           mkdir refs && cp tools/voice/refs376.npz tools/voice/cast376.tsv refs/
       - uses: actions/upload-artifact@v4
         with:
@@ -64,8 +65,9 @@ jobs:
           path: tools/voice
       - name: สร้างเสียงและฟังทุกประโยค
         run: |
+          set -o pipefail
           grep -q avx512_bf16 /proc/cpuinfo || export VOX_FP32=1
-          python tools/voice/farm376.py run "todo:${{ matrix.i }}/$NBIN" 2>&1 | grep -v -i warn
+          python tools/voice/farm376.py run "todo:${{ matrix.i }}/$NBIN" 2>&1 | { grep -v -i warn || true; } # ไม่มีข้อความให้พิมพ์ไม่ใช่ความผิดพลาด (รอบ 379 ไม่มีคนใหม่แล้วทั้งงานหยุด)
       - name: ส่งผลขึ้นสาขาผลงาน
         if: always()
         run: |
