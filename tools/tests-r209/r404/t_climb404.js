@@ -1,12 +1,12 @@
 // รอบ 404 หอทดสอบของโลกผู้ฝึกตน เล่นจริง 2 เครื่องกับเซิร์ฟเวอร์เกมตัวจริง (ผู้บงการสั่ง 2 ม.ค. 2570)
-// ใช้: node --no-warnings tools/tests-r209/r404/t_tower404.js index.html   คอมพิวเตอร์ใช้ปุ่มจริง โทรศัพท์ใช้การแตะจริง
+// ใช้: node --no-warnings tools/tests-r209/r404/t_climb404.js index.html   คอมพิวเตอร์ใช้ปุ่มจริง โทรศัพท์ใช้การแตะจริง
 // ก ประตูและเมนู  ข ล้มอสูรผ่านชั้นได้รางวัลตรงตาราง  ค บอสและอสูรคลั่ง  ง ตายแล้วฟื้นที่หมู่บ้านไม่เสียอะไร วันละครั้ง  จ ประกาศพร้อมเสียงถึงเครื่องอื่น อันดับ  ฉ โหลดหน้าใหม่กลางชั้น ออกเอง  ช ข้ามชั้น  ซ เจ้าของเกม ตัวกันตัวซ่อม
 process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
 const { mk, wrap, sleep, T, done } = require('../r201/lib'), { TWT404, tw404Core } = require('../../../server/rules/tower-lib.js');
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = null; try { v = await f() } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return null; await sleep(100) } };
 (async () => {
-  const file = process.argv[2]; if (!file) { console.error('ใช้: node r404/t_tower404.js ไฟล์เกม'); process.exit(2) }
+  const file = process.argv[2]; if (!file) { console.error('ใช้: node r404/t_climb404.js ไฟล์เกม'); process.exit(2) }
   const H = await mk(file, {}), nA = 'หอคอมสี่ศูนย์สี่', nB = 'หอมือถือสี่ศูนย์สี่';
   const A = wrap(await H.client(nA, 'r404a@test.x', { ctx: await H.mkCtx() })), B = wrap(await H.client(nB, 'r404b@test.x', { ctx: await H.mkCtx({ userAgent: UA, viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }) }));
   await sleep(6000); for (const P of [A, B]) await P.play();
@@ -28,7 +28,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = null; 
   const beat = async P => { for (let i = 0; i < 90; i++) { const r = await run(P); if (!r || r.ph !== 'fight') break; if (P === B) { if (await mob(/ทักษะ 1\)/).count()) await tap(/ทักษะ 1\)/, 1500); else if (await mob(/^ติดตาม/).count()) { await tap(/^ติดตาม/, 1500); await sleep(700) } else await sleep(200) } else await key(P, '1', 110) } return title(P, /^ผ่านชั้น/, 20000) };
   const snd = P => P.ev("(()=>{if(!HOOK.snd18.__t4){const o=HOOK.snd18,L=[];HOOK.snd18=(k,g,a,t)=>{const r=o(k,g,a,t);if(g>0)L.push([k,g,a,r]);return r};HOOK.snd18.__t4=L}return HOOK.snd18.__t4.length})()"), heard = (P, n) => P.ev(`HOOK.snd18.__t4.slice(${n})`);
   const purse = P => P.ev("({g:S.gold,e:S.exp,s:S.step,k:S.inv.map(a=>a.id+':'+a.q).sort().join(' '),rev:(S.inv.find(a=>a.id==='crev')||{}).q||0,x:S.x,y:S.y,hp:S.hp/mhp(),qi:S.qi/mqi(),z:(zoneAt(S.x,S.y)||{}).id})"), q = (k, id) => +((k.split(' ').find(a => a.startsWith(id + ':')) || ':0').split(':')[1]);
-  for (const P of [A, B]) { await P.ev('(S.step=59,S.hp=mhp(),S.qi=mqi(),save(),1)'); await snd(P) }
+  for (const P of [A, B]) { await P.ev('(S.known.includes("qiblast")||S.known.push("qiblast"),S.step=59,S.hp=mhp(),S.qi=mqi(),save(),1)'); await snd(P) }
   // ---------- ก ประตูและเมนู ----------
   const g1 = await A.ev("({g:['v','c'].map(z=>W.filter(w=>w&&w.npc==='twgate'&&w.z===z).length),z:Z.filter(z=>z.id==='bd_hrtw').length,core:String(tw404Core),t:JSON.stringify(TWT404),s:GDL.filter(g=>/^tw404_/.test(g.id)).length,c:CHK.length})");
   T('ก1 หอมีประตูที่หมู่บ้านลำธารใสและเมืองหลวงแห่งละหนึ่ง ตัวกันครบ 9 ตัว สูตรชั้นและรางวัลในเกมกับเซิร์ฟเวอร์เป็นข้อความเดียวกัน', g1.g.join() === '1,1' && g1.z === 1 && g1.s === 9 && g1.core === String(tw404Core) && g1.t === JSON.stringify(TWT404), { g: g1.g, z: g1.z, s: g1.s });
