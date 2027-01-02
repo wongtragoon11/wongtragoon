@@ -43,6 +43,7 @@
   "tools/tests-r209/build397/snd/r_mwharr_1.mp3",
   "tools/tests-r209/build397/snd/r_mwhin_1.mp3",
   "tools/tests-r209/build397/snd/r_mwhlvo_1.mp3",
+  "tools/tests-r209/r264/t_foot264.js",
   "tools/tests-r209/r331/t_item331.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r378/t_cars378.js",
@@ -54,7 +55,7 @@
   "tools/tests-r209/r390/t_line390.js",
   "tools/tests-r209/r393/t_shop393.js"
  ],
- "t": 1798862191596,
+ "t": 1798865399414,
  "branch": "round393fin",
- "sha": "948837d38257"
+ "sha": "7e77d75019e9"
 }
