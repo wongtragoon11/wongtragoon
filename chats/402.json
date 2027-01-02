@@ -58,9 +58,11 @@
   "tools/tests-r209/r223/t_car223.js",
   "tools/tests-r209/r249/t_car249.js",
   "tools/tests-r209/r335/t_tyre335.js",
+  "tools/tests-r209/r368/t_town368.js",
+  "tools/tests-r209/r388/t_ride388.js",
   "tools/tests-r209/r402/t_car402.js"
  ],
- "t": 1798879920761,
+ "t": 1798882168887,
  "branch": "round402",
- "sha": "dcd97e1ba698"
+ "sha": "8cd8adc56426"
 }
