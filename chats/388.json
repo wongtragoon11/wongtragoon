@@ -4,7 +4,18 @@
  "state": "on",
  "files": [
   "FILE_MAP.md",
+  "server/README.md",
+  "server/deploy/panel-do.sh",
+  "server/panel/ops.js",
+  "server/src/link.js",
+  "server/src/owner.js",
+  "server/src/server.js",
+  "server/src/watch.js",
+  "server/test/t_back395.js",
   "src/game/audio-engine.js",
+  "src/game/entry-watch.js",
+  "src/game/festival-system.js",
+  "src/game/game-core.js",
   "src/game/maker-road.js",
   "src/game/modern-world.js",
   "src/game/update-why.txt",
@@ -21,15 +32,19 @@
   "src/modern/systems/trafficSystem.js",
   "src/modern/systems/worldSystem.js",
   "tools/gate.js",
+  "tools/golive.js",
   "tools/precheck.js",
   "tools/realtouch.js",
+  "tools/tests-r209/r283/t_golive283.js",
+  "tools/tests-r209/r301/t_enter301.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r382/t_plan382.js",
-  "tools/tests-r209/r388/t_ride388.js"
+  "tools/tests-r209/r388/t_ride388.js",
+  "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798857354394,
+ "t": 1798857698624,
  "branch": "round388",
- "sha": "579c5099cb41"
+ "sha": "45ce4ec9915f"
 }
