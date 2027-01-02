@@ -39,6 +39,7 @@ const HIT = /^r_hit_(leather|punch|crush|slash|pierce|clash|block|wood|nip|bite|
   for (const k of all) {
     await prepK(k);
     await until(() => A.ev('!window.__AUDIO.VM||window.__AUDIO.VM.live.size<16'), 6000, 60); // เสียงฟ้าร้องยาวของตัวก่อนหน้าค้างช่องเสียงอยู่ รอให้ว่างก่อน เหมือนเจอทีละตัว
+    await until(() => A.ev('(t=>t>60&&t<3500)(Date.now()%4000)'), 5000, 30); // B392-07 อสูรสองธาตุสลับธาตุทุก 4 วินาที ตีตรงจังหวะสลับแล้วชุดทดสอบกับเกมอ่านคนละธาตุ
     const t = await RC.now(A), i = await A.ev(`(()=>{const k='${k}',d=MD[k],z=(zoneAt(S.x,S.y)||{}).id,m={k,x:S.x+1,y:S.y,hp:1e9,z,at:0,ag:1,ai:{st:'chase'}},el=d.el2&&Math.floor(Date.now()/4000)%2?d.el2:d.el;S.hp=1e15;monAttack(m,Date.now());S.hp=mhp();const f=window.__AUDIO.FS,rg=(d.rng||1)>1.5;return {el:el||'',rg,set:f?(rg?f.w(k):f.S[f.of(k)]):''}})()`); await sleep(330);
     const L = (await RC.names(A, t)).map(String), h = L.filter(n => HIT.test(n)); if (!h.length) quiet.push(k); else if (!h.some(n => n.startsWith('r_' + i.set + '_'))) miss.push([k, i.set, h]);
     if (i.el) { nEl++; if (!EL[i.el] || !L.some(n => new RegExp('^r_(' + EL[i.el] + ')_').test(n))) noEl.push([k, i.el, L.slice(0, 8)]) }

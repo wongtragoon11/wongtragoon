@@ -9,7 +9,7 @@ gate	ทางเชื่อมสองที่	-	3	F6:g	-	-
 map	แผนที่ใหม่ทั้งสองโลก	g/world-system.js m/worldSystem.js m/districtSystem.js	3	F6:z F6:m	-	-
 parts	ชุดประกอบ พื้น กำแพง ประตู น้ำ ต้นไม้ ที่นั่ง โต๊ะ เตียง ป้าย ตู้ขายของ	g/maker-parts.js s/maker-parts.js	3	F6:c	-	-
 say	ประกาศถึงผู้เล่น	s/inbox.js	3	F8:an71 แผง:say แผง:anns แผง:anndel	-	-
-panel	เปิดปิด ซ่อม อัปเดต สำรอง และดูสภาพเซิร์ฟเวอร์	g/server-panel.js s/owner.js s/watch.js s/link.js s/kept.js	3	แผง:see แผง:bad แผง:fix แผง:restart แผง:install แผง:undo แผง:backup แผง:plan	-	-
+panel	เปิดปิด ซ่อม อัปเดต สำรอง และดูสภาพเซิร์ฟเวอร์	g/server-panel.js s/owner.js s/watch.js s/link.js s/kept.js	3	แผง:see แผง:bad แผง:fix แผง:restart แผง:install แผง:undo แผง:webback แผง:webnew แผง:backup แผง:plan	-	-
 gift	แจกหรือเสกของ เงิน และสัตว์อสูรที่เกมมีอยู่แล้ว	g/item-economy-system.js	3	F8:gift F8:self22	-	-
 admin	ดูแลผู้เล่น ตรวจ กู้เซฟ แบน และแต่งตั้งผู้ดูแล	g/security-guard.js	3	F8:players F8:sb69 F8:ban93 F8:adm144	-	-
 judge	เปิดหรือพักการตัดสินของเซิร์ฟเวอร์ทีละเรื่อง	s/judge.js s/stage.js s/tally.js s/fight.js s/hitin.js s/card.js s/mend.js s/settle.js s/dice.js s/mobpow.js s/bosshp.js s/bossjade.js s/walk.js s/obey.js s/names.js s/gear.js	3	แผง:jsee แผง:jset แผง:joff แผง:jon แผง:jback	-	-
@@ -58,4 +58,6 @@ bank	ธนาคาร อัตราดอกเบี้ย วงเงิ�
 queue	คิวและช่องบริการของทุกอาคาร	m/queueSystem.js s/city.js	9	-	-	เครื่องยนต์เดินคิว ไม่มีของให้ติดตั้ง ตู้กดคิวติดมากับชุดอาคาร เปิดปิดคิวทั้งเมืองที่แถว bank
 office	โรงพยาบาล สำนักงานเขต ที่ดิน ขนส่ง ไปรษณีย์	m/hospitalSystem.js m/officeSystem.js	9	-	-	บริการติดมากับชุดอาคาร khosp kdist kland kdlt kpost ปุ่มวาง คัดลอก หมุน ลบอยู่ที่แกนเมืองหลวงของรอบ 380 ซึ่งอ่านจากทะเบียน MW.kits เอง
 pool	สระว่ายน้ำและน้ำที่ลงเล่นได้	m/poolSystem.js	9	-	-	ใช้กับชุดอาคารที่มีช่องน้ำ วาง คัดลอก หมุน และลบสระ คลอง บึง ได้ที่ F6 ชนิด k แถว capital วางแล้วลงน้ำได้ทันทีไม่ต้องตั้งอะไร
+seat	ที่นั่ง เตียง โซฟา และเก้าอี้	m/seatSystem.js	9	-	-	ชุดอาคารที่มีเตียงหรือที่นั่ง และม้านั่งกับเตียงที่สร้างจาก F6 ใช้ปุ่ม Z ได้ทันทีที่วาง ไม่ต้องตั้งอะไร
+tv	โทรทัศน์ในบ้านและคอนโด	m/tvSystem.js	9	-	-	บ้านทุกหลังที่วางจาก F6 มีโทรทัศน์ที่โซฟาเองทุกจุด
 lines	รถไฟฟ้า รถไฟราง และรถไฟความเร็วสูงที่ต่อทุกแผนที่	m/lineSystem.js	3	F6:k	-	-

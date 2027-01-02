@@ -19,7 +19,7 @@ try{(()=>{const B=window.ipoBoot;if(!B||typeof B.send!=='function'||!B.u)return;
  const put=(s,c,m)=>{try{const k=s+'|'+(c||''),t=Date.now();if(EW301.last[k]&&t-EW301.last[k]<60000)return;if((s==='i'||s==='f')&&B.n>=9)return;EW301.last[k]=t;EW301.n++;B.send(s,c,m)}catch(e){}};
  const stop=()=>{clearInterval(EW301.iv);EW301.iv=0};
  const tick=()=>{try{EW301.ticks++;const now=Date.now();
-  if(window.__STARTID&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a')}/* ต้องมาก่อนสองข้อล่าง เข้าสู่ระบบแล้วเกมเริ่มหรือพังได้ภายในวินาทีเดียวกัน */
+  if(window.__STARTID&&EW301.a!==window.__STARTID){EW301.a=window.__STARTID;put('a');return}/* ต้องมาก่อนสองข้อล่าง และห้ามส่งในรอบเดียวกัน สัญญาณที่ส่งพร้อมกันถึงเซิร์ฟเวอร์สลับกันได้ (B395-03) ข้อล่างทำในอีก 1 วินาที */
   if(window.__GAME_OK&&!E('app').hidden){if(!EW301.g){EW301.g=1;put('g')}stop();return}
   const ft=document.getElementById('fatal');if(ft){if(!EW301.x){EW301.x=1;let le='';try{le=String(lastErr||'')}catch(e){}put('x',/^เกมโหลดไม่สำเร็จ/.test(String(ft.textContent||''))?'load':'start',le)}stop();return}
   if(!EW301.fd){let fb=null,seen=false;try{fb=FB;seen=true}catch(e){}if(window.__TH267&&seen){EW301.fd=1;if(!fb)put('f','sdk');else if(EW301.fs)put('f','ok')}else if(!EW301.fs&&now-EW301.t0>20000){EW301.fs=1;put('f','slow')}}
