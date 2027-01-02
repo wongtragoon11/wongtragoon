@@ -42,9 +42,13 @@
   "tools/tests-r209/r408/t_fix408.js",
   "tools/tests-r209/r408/t_heavy408.js",
   "tools/tests-r209/r408/t_line408.js",
-  "tools/tests-r209/r408/t_swallow408.js"
+  "tools/tests-r209/r408/t_swallow408.js",
+  "server/src/watch.js",
+  "server/test/t_watch271.js",
+  "tools/testwords.js",
+  "tools/worldclass.js"
  ],
- "t": 1798906232431,
+ "t": 1798906875991,
  "branch": "round408",
  "sha": "1215a9f39ce2"
 }
