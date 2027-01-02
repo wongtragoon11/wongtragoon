@@ -5,6 +5,7 @@
  "files": [
   "FILE_MAP.md",
   "build.js",
+  "server/test/t_seal283.js",
   "sfxm0c52948f6c7d.bin",
   "sfxm0ccff17535b9.bin",
   "sfxm15f938335446.bin",
@@ -37,10 +38,9 @@
   "tools/tests-r209/r403/t_golive403.js",
   "tools/tests-r209/r406/t_pack406.js",
   "tools/tests-r209/r406/t_snd406.js",
-  "tools/testwords.js",
-  "server/test/t_seal283.js"
+  "tools/testwords.js"
  ],
- "t": 1798898442891,
+ "t": 1798898495855,
  "branch": "round406",
- "sha": "6027a45161c5"
+ "sha": "02a429dc97e2"
 }
