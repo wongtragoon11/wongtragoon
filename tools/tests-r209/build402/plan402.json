@@ -1,0 +1,177 @@
+{
+ "r_mwcqaa_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถพ่วง 18 ล้อ ที่ 613 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqab_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถพ่วง 18 ล้อ ที่ 1260 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqac_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถพ่วง 18 ล้อ ที่ 1802 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqba_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสิบล้อดัมพ์ ที่ 690 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqbb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสิบล้อดัมพ์ ที่ 1091 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqbc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสิบล้อดัมพ์ ที่ 2091 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqca_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถกระบะ V8 ท่อคู่ ที่ 794 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqcb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถกระบะ V8 ท่อคู่ ที่ 1769 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqcc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถกระบะ V8 ท่อคู่ ที่ 5605 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqda_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถซิ่ง V8 ที่ 992 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqdb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถซิ่ง V8 ที่ 2766 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqdc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถซิ่ง V8 ที่ 4863 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqea_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องซูเปอร์คาร์ V8 ที่ 1186 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqeb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องซูเปอร์คาร์ V8 ที่ 2110 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqec_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องซูเปอร์คาร์ V8 ที่ 4228 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqed_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องซูเปอร์คาร์ V8 ที่ 6658 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqfa_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหกสูบนอน ที่ 1168 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqfb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหกสูบนอน ที่ 2528 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqfc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหกสูบนอน ที่ 6886 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqga_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหรู V12 ที่ 967 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqgb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหรู V12 ที่ 2533 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqgc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถสปอร์ตหรู V12 ที่ 4526 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqha_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถเก๋งแต่งท่อ ที่ 1036 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqhb_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถเก๋งแต่งท่อ ที่ 2429 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqhc_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถเก๋งแต่งท่อ ที่ 5347 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqhd_1": {
+  "kind": "motor",
+  "as": "เสียงเครื่องรถเก๋งแต่งท่อ ที่ 6301 รอบต่อนาที",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqas_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถพ่วง 18 ล้อ",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqah_1": {
+  "kind": "other",
+  "as": "แตรลมรถพ่วง 18 ล้อ",
+  "want": "Vehicle horn, car horn, honking|Air horn, truck horn|Train horn|Honk"
+ },
+ "r_mwcqcs_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถกระบะ V8 ท่อคู่",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqds_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถซิ่ง V8",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqes_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทซูเปอร์คาร์ V8",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqfs_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถสปอร์ตหกสูบนอน",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqgs_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถสปอร์ตหรู V12",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqhs_1": {
+  "kind": "motor",
+  "as": "เสียงสตาร์ทรถเก๋งแต่งท่อ",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ },
+ "r_mwcqfp_1": {
+  "kind": "motor",
+  "as": "เสียงดับเครื่องรถสปอร์ตหกสูบนอน",
+  "want": "Engine|Medium engine (mid frequency)|Heavy engine (low frequency)|Light engine (high frequency)|Engine starting|Idling|Accelerating, revving, vroom|Vehicle|Car|Truck|Bus|Aircraft|Roar"
+ }
+}

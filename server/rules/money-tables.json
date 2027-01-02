@@ -14,7 +14,7 @@
 "CSV":{"cine.tk":249,"clot.jean":790,"clot.shirt":590,"clot.suit":2990,"clot.tee":199,"cowk.hr":120,"dent.chk":200,"dent.pol":500,"dent.scal":900,"dona.d100":100,"dona.d20":20,"dona.d500":500,"fish.bag":10,"gm.bowl":150,"gm.dart":50,"gm.hoop":20,"gym.trd":100,"gym.wgt":100,"gym.yog":150,"hair.cut":200,"hair.nail":250,"hair.wash":150,"hotl.del":2500,"hotl.std":1200,"mass.foot":300,"mass.herb":500,"mass.thai":300,"sing.fast":30,"sing.luk":30,"sing.slow":30,"swim.brs":100,"swim.flo":100,"swim.fre":100,"view.top":100},
 "GOLD":{"gldb":[59300,57130],"gldh":[7410,7140],"gldq":[14820,14280]},
 "PLAN":{"w1":1500,"m1":4500,"m2":7500},
-"CAR":[250,420,500,700,900,1500,1000,280,640],
+"CAR":[250,420,500,700,900,1500,1000,280,640,2000,1200,560,1350,2600,1800,2200,600],
 "FUEL":{"g95":38.19,"dsl":39.34},
 "FARM":{"zgcan":95,"zgfc":109,"zgfw":59,"zgscb":35,"zgsco":35,"zgscs":35,"zgscu":35,"zgskl":35,"zgslt":35,"zgsmg":35,"zgsso":35,"zgsyb":35},
 "CROP":{"zgpcb":10,"zgpco":60,"zgpcs":16,"zgpcu":25,"zgpkl":10,"zgplt":45,"zgpmg":20,"zgpso":40,"zgpyb":20},
