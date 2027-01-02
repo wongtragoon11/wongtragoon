@@ -188,13 +188,14 @@ def save_book(R):
 
 
 def game():
-    """เสียงทุกไฟล์ในเกมจริง (ฝังใน index.html และไฟล์ sfx*.bin) คืน {ชื่อ: ไบต์}"""
+    """เสียงทุกไฟล์ในเกมจริง (ชุดหลัก sfxm*.bin และไฟล์ sfx*.bin อื่น) คืน {ชื่อ: ไบต์}"""
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read(); G = {}
 
     def js(i):
         t = '<script type="application/json" id="%s">' % i; a = s.find(t)
         return json.loads(s[a + len(t):s.index('</script>', a)]) if a >= 0 else None
-    for n, v in js('sfxpack').items(): G[n] = base64.b64decode(v['b'])
+    K = [open(os.path.join(ROOT, p[0]), 'rb').read() for p in (js('sfxm') or {}).get('packs', [])]  # รอบ 406: เนื้อเสียงอยู่ใน sfxm*.bin รายการมีแต่ตำแหน่ง ยังฝังอยู่ (เพิ่งใส่ ยังไม่รัน build.js) อ่านจาก b
+    for n, v in js('sfxpack').items(): G[n] = base64.b64decode(v['b']) if 'b' in v else K[v['p']][v['o']:v['o'] + v['n']]
     for i in ('sfxext', 'sfx189'):
         M = js(i)
         if not M: continue

@@ -5,11 +5,11 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const REPO = path.join(__dirname, '..', '..', '..'), html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
 const blk = id => { const t = '<script type="application/json" id="' + id + '">', i = html.indexOf(t); if (i < 0 || html.indexOf(t, i + 1) >= 0) throw new Error('ไม่พบ ' + id); const a = i + t.length; return JSON.parse(html.slice(a, html.indexOf('</script>', a))) };
-const M = blk('sfx189'), P = blk('sfxpack'), src = fs.readFileSync(path.join(REPO, 'src/modern/systems/districtSystem.js'), 'utf8');
+const M = blk('sfx189'), P = require('../../soundpack.js').sounds(html, REPO), src = fs.readFileSync(path.join(REPO, 'src/modern/systems/districtSystem.js'), 'utf8');
 const ZN = {}; for (const m of src.matchAll(/zone\('(\w+)',[^\n]*?\[\s*'(r_\w+)'\s*,\s*([\d.]+)\s*,\s*0\s*\][^\n]*?,(\d)\);/g)) ZN[m[1]] = { f: m[2], g: +m[3], out: +m[4] };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'amb242-'));
 const lufs = b => { const f = path.join(tmp, 'x.mp3'); fs.writeFileSync(f, b); const o = cp.spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }); const m = /Integrated loudness:\s*\n\s*I:\s*(-?[\d.]+) LUFS/.exec(o.stderr || ''); return m ? +m[1] : NaN };
-const bytes = b => { if (b[1] === -1) { const e = P[b[0]]; if (!e || !e.b) throw new Error('ไม่พบไฟล์ฝัง ' + b[0]); return Buffer.from(e.b, 'base64') } const pk = M.packs[b[1]]; if (!pk) throw new Error('ไม่พบก้อนเสียง ' + b[1]); return fs.readFileSync(path.join(REPO, pk.f)).subarray(b[2], b[2] + b[3]) };
+const bytes = b => { if (b[1] === -1) { const e = P[b[0]]; if (!e || !e.b) throw new Error('ไม่พบไฟล์ฝัง ' + b[0]); return e.b } const pk = M.packs[b[1]]; if (!pk) throw new Error('ไม่พบก้อนเสียง ' + b[1]); return fs.readFileSync(path.join(REPO, pk.f)).subarray(b[2], b[2] + b[3]) };
 let pass = 0, fail = 0; const T = (n, c, i) => { if (c) pass++; else fail++; console.log((c ? 'ผ่าน ' : 'ตก ') + n + (c ? '' : ' ' + JSON.stringify(i))) };
 const eff = z => { const b = M.beds[z]; if (!Array.isArray(b)) return null; const L = lufs(bytes(b)); return { L, g: b[6], e: L + 20 * Math.log10(b[6]) } };
 const e1 = eff('mw1'); T('ก1 วัดความดังลูปของย่านรื่นรมย์ได้', !!e1 && Number.isFinite(e1.e), e1);

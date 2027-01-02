@@ -1,6 +1,6 @@
 {
  "files": {
-  "src/game/security-guard.js": "72dbc2389b681a88c59847db3e5cc8b1f671b560005710af53f43fe940b90607",
+  "src/game/security-guard.js": "0a9b71a0a771272e9e9c080f67dac0bd179552c462085042844d05d441628569",
   "firebase.rules": "e21681fbda646a00f494a8ea2547d9e603a4a58486126b729bf3cd99334acda6",
   "firestore.rules": "32556954ff811d4192137fa86ecf47b4228989167420f81aefe936daaed40ce5"
  },
@@ -369,6 +369,17 @@
      "file": "src/game/security-guard.js",
      "from": "50a618098c6355aca458e3eb4e39d87f70d1f867504b8d0de790db963bc3992c",
      "to": "72dbc2389b681a88c59847db3e5cc8b1f671b560005710af53f43fe940b90607"
+    }
+   ]
+  },
+  {
+   "at": "2027-01-02T11:41:45.223Z",
+   "reason": "ผู้บงการพิมพ์ในแชต 1 ม.ค. 2570: ไฟหุงห้ามนะอนุญาตแต่ว่าเสียตังค์เอาไว้ก่อน (อนุญาตไฟล์หวงห้ามสำหรับงานกันพังรอบแรก 4 เรื่อง) รอบ 406 เพิ่มบรรทัดเดียวในตัวเริ่มเกม รอชุดเสียงหลักที่แยกไฟล์ให้ครบก่อนเริ่ม",
+   "changed": [
+    {
+     "file": "src/game/security-guard.js",
+     "from": "72dbc2389b681a88c59847db3e5cc8b1f671b560005710af53f43fe940b90607",
+     "to": "0a9b71a0a771272e9e9c080f67dac0bd179552c462085042844d05d441628569"
     }
    ]
   }

@@ -29,7 +29,7 @@ const until = async (C, code, ms) => { const end = Date.now() + ms; for (;;) { c
   const file = process.argv[2]; if (!file) { console.error('ใช้: node r325/t_slow325.js ไฟล์เกม'); process.exit(2); }
   const H = await mk(file, {}), bin = f => path.join(H.o.dir, f);
   /* ก คนเน็ตดี: ลำดับโหลด ไม่มีคำบอก ตัวตรวจเงียบ */
-  const cN = await H.mkCtx(), ask = []; await cN.route(/\/sfx[0-9a-z]+\.bin/, r => { ask.push(r.request().url().split('/').pop().split('?')[0]); return r.fallback(); });
+  const cN = await H.mkCtx(), ask = []; await cN.route(/\/sfx(?!m)[0-9a-z]+\.bin/, r => { ask.push(r.request().url().split('/').pop().split('?')[0]); return r.fallback(); });
   const N = wrap(await H.client('คนเน็ตดี', 'n325@test.x', { ctx: cN })); await N.ev(EAR); await sleep(8000);
   const base = await N.ev(SNAP), n0 = Number(base && base.n) || 0; console.log('วัดได้ คนเน็ตดี เสียง ' + n0 + ' ลำดับโหลด ' + ask.join(' '));
   T('ก1 ชุดที่จำเป็นที่สุดโหลดก่อน ตามด้วยชุดเสริม แล้วจึงชุดอื่น ชุดละครั้งเดียว', ask[0] === 'sfx222a.bin' && ask.slice(1, 3).sort().join() === 'sfx188a.bin,sfx188b.bin' && ask.length === new Set(ask).size && ask.length >= 9, ask);
@@ -55,7 +55,7 @@ const until = async (C, code, ms) => { const end = Date.now() + ms; for (;;) { c
   T('ง2 ข้อมูลค้างเงียบ 20 วินาที ตัดแล้วต่อใหม่เอง หน้าเข้าเกมยังรอจนได้เสียงครบก่อนเข้า', Array.isArray(pk) && pk[0] === 2 && pk[1] === 1 && pk[2] === 0 && pk[3] === 1 && R.in > 15000 && R.in < 75000 && !(await R.ev(SAID)).length, { pk, in: R.in });
   { await sleep(500); const d = diff(base, await R.ev(SNAP)); T('ง3 ต่อกันแล้วได้ไฟล์ถูกต้อง ทุกตารางเสียงเท่ากับคนเน็ตดี', !d.length, d.slice(0, 5)); }
   /* ค เน็ตหลุดตั้งแต่เปิดเกม ทุกชุดโหลดไม่ได้ แล้วเน็ตกลับมา */
-  const cF = await H.mkCtx(); let net = 0; await cF.route(/\/sfx[0-9a-z]+\.bin/, r => net ? r.fallback() : r.abort()); const F = wrap(await H.client('คนเน็ตหลุด', 'f325@test.x', { ctx: cF })); await until(F, `${SAID}.length`, 15000); await sleep(5000);
+  const cF = await H.mkCtx(); let net = 0; await cF.route(/\/sfx(?!m)[0-9a-z]+\.bin/, r => net ? r.fallback() : r.abort()); const F = wrap(await H.client('คนเน็ตหลุด', 'f325@test.x', { ctx: cF })); await until(F, `${SAID}.length`, 15000); await sleep(5000);
   { const ck = only(await F.ev(CK)); T('ค1 ทุกชุดโหลดไม่ได้ ยังเข้าเกมเล่นได้ ตัวตรวจไม่ฟ้องของที่กำลังลองอยู่', !ck.length, ck.slice(0, 6)); }
   await until(F, `window.__PK325&&window.__PK325.nx-Date.now()>6000`, 30000); const tn = Date.now(); net = 1; await F.page.evaluate(() => window.dispatchEvent(new Event('online'))); const okF = await until(F, `Object.keys(window.__AUDIO.KN.url).length>=${n0}`, 30000), dt = Date.now() - tn; console.log('วัดได้ คนเน็ตหลุด ได้เสียงครบหลังเน็ตกลับมา ' + dt + ' มิลลิวินาที'); await sleep(9000);
   { const d = diff(base, await F.ev(SNAP)), ck = only(await F.ev(CK)); T('ค2 เน็ตกลับมา ลองใหม่ทันที ได้ครบทั้ง 9 ชุด ทุกตารางเสียงเท่ากับคนเน็ตดี', !!okF && !okF.__err && !d.length && !ck.length, { d: d.slice(0, 5), ck: ck.slice(0, 5) }); }

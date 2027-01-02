@@ -18,7 +18,7 @@ const md5 = b => crypto.createHash('md5').update(b).digest('hex'), sign = r => c
 function game() {
   const s = fs.readFileSync(path.join(R, 'index.html'), 'utf8'), G = new Map();
   const js = id => { const t = '<script type="application/json" id="' + id + '">', a = s.indexOf(t); return a < 0 ? null : JSON.parse(s.slice(a + t.length, s.indexOf('</script>', a))); };
-  const P = js('sfxpack'); for (const n in P) G.set(n, md5(Buffer.from(P[n].b, 'base64')));
+  const P = require('./soundpack.js').sounds(s, R); for (const n in P) G.set(n, md5(P[n].b)); // รอบ 406: เนื้อเสียงอยู่ใน sfxm*.bin อ่านได้ทั้งแบบใหม่และแบบฝังเดิม
   let cur = null, knb = {};
   for (const id of ['sfxext', 'sfx189']) {
     const M = js(id); if (!M) continue; if (M.cur) cur = M.cur; if (M.knb) knb = M.knb;

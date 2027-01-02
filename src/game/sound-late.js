@@ -30,7 +30,7 @@ try{(()=>{const N='ชุดเสียง',F={up:Date.now(),told:0,err:0};wind
  /* ---------- ข่าว F5 และคู่มือ ---------- */
  const H='รอบ 325: เน็ตช้าก็ได้ยินเสียงครบ ไม่ต้องเข้าเกมใหม่',
   NL=['เน็ตช้าหรือหลุดตอนเข้าเกม เสียงอสูร ไอเทม และการกระทำเคยหายไปทั้งรอบที่เล่น ตอนนี้ตามมาเองระหว่างเล่น','เสียงที่จำเป็นที่สุดโหลดก่อน เน็ตช้าจึงเข้าเกมครั้งแรกพร้อมเสียงได้เร็วขึ้น','โหลดค้างกลางทางแล้วต่อจากจุดเดิม ไม่เริ่มใหม่ ประหยัดเน็ต','เสียงมาไม่ทัน เกมบอกให้รู้ และบอกอีกครั้งเมื่อมาครบ'],
-  GL=['เข้าเกมครั้งแรก เกมโหลดชุดเสียงเก็บไว้ในเครื่อง ครั้งต่อไปไม่ต้องโหลดอีก','เน็ตช้า เกมรอชุดเสียงหลักไม่เกิน 45 วินาทีแล้วให้เข้าเล่นก่อน เสียงที่เหลือตามมาเอง','ระหว่างรอ เสียงอสูร ไอเทม หรือการกระทำบางอย่างอาจเงียบหรือเป็นเสียงกลางๆ','ได้ยินว่า เสียงอสูรและไอเทมมาครบแล้ว คือครบแล้ว ไม่ต้องทำอะไร','เน็ตหลุดก็โหลดต่อเองเมื่อเน็ตกลับมา'],
+  GL=['เข้าเกมครั้งแรก เกมโหลดชุดเสียงเก็บไว้ในเครื่อง ครั้งต่อไปไม่ต้องโหลดอีก เกมออกรุ่นใหม่ก็โหลดเฉพาะของที่เปลี่ยน','เสียงพื้นฐานต้องครบก่อนเข้าเกม ระหว่างรอเกมบอกเป็นเปอร์เซ็นต์ กรอกอีเมลและรหัสผ่านรอไว้ได้','เน็ตช้า เกมรอชุดเสียงหลักไม่เกิน 45 วินาทีแล้วให้เข้าเล่นก่อน เสียงที่เหลือตามมาเอง','ระหว่างรอ เสียงอสูร ไอเทม หรือการกระทำบางอย่างอาจเงียบหรือเป็นเสียงกลางๆ','ได้ยินว่า เสียงอสูรและไอเทมมาครบแล้ว คือครบแล้ว ไม่ต้องทำอะไร','เน็ตหลุดก็โหลดต่อเองเมื่อเน็ตกลับมา'],
   gOpen=()=>menu('คู่มือเสียงเมื่อเน็ตช้า',GL.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{ent:x=>x&&x.back?A.guide():say(x?x.t:'',1)}),
   has=()=>NEWS.some(n=>n&&n.gd==='r325'),put=()=>{newsFix();if(!has()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2026-12-25',c:[C_SYS],gd:'r325',h:H,b:NL.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r325=gOpen};put();
  grd({id:'snl_news',n:N,chk:()=>has()&&window.__GOPEN&&window.__GOPEN.r325===gOpen?'':'ข่าวหรือคู่มือหาย',fix:put});
@@ -55,3 +55,23 @@ try{(()=>{const N='เข้าเกม',E=window.__EN328={err:0,at:Date.now()}
  grd({id:'en_news',n:N,chk:()=>has()&&window.__GOPEN&&window.__GOPEN.r328===gOpen?'':'ข่าวหรือคู่มือหาย',fix:put});E.lost=lost;
 })()}catch(e){console.error('EN328',e);try{bugLog('รอบ 328','ตัวกันตอนเข้าเกมไม่สำเร็จ '+(e&&e.message))}catch(x){}}
 //#endregion [game 003150]
+
+//#region [game 003350] รอบ 406: ชุดเสียงหลักเป็นไฟล์แยก ตัวกัน ตัวซ่อม ข่าว และคู่มือ | window.__SM406
+/* เนื้อเสียงหลักอยู่ในไฟล์ sfxm*.bin (window.__PKM ใน loader 000030) ทุกเสียงเป็นช่องมองเข้าไปในไฟล์เดียวกัน โค้ดที่ส่งช่องนั้นให้ตัวถอดรหัสโดยไม่คัดลอกก่อน (.slice()) ทำให้เสียงทั้งไฟล์หายพร้อมกัน ราว 300 เสียง
+   ตัวกัน: เนื้อเสียงในหน่วยความจำหายหรือสั้นลง / ข่าวและคู่มือหาย  ตัวซ่อม: อ่านไฟล์นั้นจากที่เก็บในเครื่องใหม่แล้วผูกทุกชื่อกลับ ไม่ต้องเข้าเกมใหม่ */
+try{(()=>{const N='เสียงหลัก',W=window.__SM406={err:0,fix:0},X=()=>window.__PKM||null,K=()=>(window.__AUDIO||{}).KN||null;
+ const sick=()=>{const x=X();return x&&x.man?x.G.filter(q=>q.ok&&!q.fx&&(!x.buf[q.i]||x.buf[q.i].length!==q.p.n)).map(q=>q.i):[]};
+ const tie=i=>{const k=K();if(!k||!k.src||!k.src.rf)return 0;const al={};Object.keys(k.bytes).forEach(n=>{const t=k.url[n];if(t&&t!=='kn:'+n)(al[t]=al[t]||[]).push(n)});let c=0;k.src.rf.forEach((a,n)=>{if(a[0]!==i)return;const v=k.src.ref(a),t='kn:'+n;if(!v)return;k.bytes[n]=v;if(k.src.at.has(t))k.src.at.set(t,[v]);(al[t]||[]).forEach(m=>{k.bytes[m]=v});c++});return c};
+ const heal=()=>sick().forEach(i=>{X().mend(i).then(ok=>{if(ok&&tie(i))W.fix++}).catch(()=>{W.err++})});W.sick=sick;
+ grd({id:'snm_hold',n:N,chk:()=>{const L=sick();return L.length?'เนื้อเสียงหายจากหน่วยความจำ '+X().G[L[0]].p.f:''},fix:heal});
+ /* ชื่อเสียงหลักหลุดจากทะเบียนทั้งที่เนื้อเสียงยังอยู่ = เสียงนั้นเงียบทั้งเกม ผูกชื่อคืนทันที */
+ const gone=()=>{const k=K();return k&&k.src&&k.src.rf?[...k.src.rf.keys()].filter(n=>!k.url[n]&&k.bytes[n]&&k.bytes[n].length):[]};
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{const L=gone();if(!L.length)return;const k=K();L.forEach(n=>{k.url[n]=k.src.put(n,[k.bytes[n]])});fx.push(['snm_name',N+': ชื่อเสียงหลุด '+L.length+' ชื่อ ผูกคืนแล้ว'])}catch(e){W.err++}});
+ CHK.push(()=>{const o=[];try{const x=X(),g=gone();if(g.length)o.push(N+': ชื่อเสียงหลุด '+g.length+' เช่น '+g[0]);if(x&&x.dead)o.push(N+': โหลดไม่ได้ '+x.dead);if(W.err)o.push(N+': ตัวซ่อมผิดพลาด '+W.err)}catch(e){o.push(N+': ตัวตรวจพัง '+(e&&e.message))}return o});
+ (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const x=X(),k=K();if(!x||typeof x.gate!=='function')is.push(N+': ไม่มีตัวโหลด');else if(x.man){if(!x.ok)is.push(N+': เกมเริ่มทั้งที่เสียงหลักยังไม่ครบ '+(x.dead||x.pc()));else if(!k||!k.src.rf||k.src.rf.size<2000)is.push(N+': ผูกเสียงได้ '+(k&&k.src.rf?k.src.rf.size:0)+' ชื่อ');const bad=k&&k.src.rf?[...k.src.rf.keys()].filter(n=>!k.bytes[n]||!k.bytes[n].length):[];if(bad.length)is.push(N+': ไม่มีเนื้อเสียง '+bad.length+' เช่น '+bad[0])}}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+(e&&e.message))}});
+ const H='รอบ 406: เกมออกรุ่นใหม่ เปิดได้เร็วขึ้น ไม่ต้องโหลดเสียงเดิมซ้ำ',
+  NL=['เกมออกรุ่นใหม่ โหลดเฉพาะของที่เปลี่ยน ใช้เน็ตราว 3 เมกะไบต์ เดิมราว 34','เปิดเกมครั้งแรก พิมพ์อีเมลและรหัสผ่านได้เลยระหว่างเสียงกำลังโหลด','เสียงโหลดอยู่ เกมบอกเป็นเปอร์เซ็นต์ เน็ตหลุดแล้วโหลดต่อจากจุดเดิมเอง','ครั้งแรกหลังอัปเดตนี้ยังโหลดเสียงครบหนึ่งครั้ง หลังจากนั้นจึงเร็ว'],
+  has=()=>NEWS.some(n=>n&&n.gd==='r406'),put=()=>{newsFix();if(!has()){NEWS.push({id:Math.max(0,...NEWS.filter(n=>n&&Number.isFinite(n.id)).map(n=>n.id))+10,d:'2027-01-02',c:[C_SYS],gd:'r406',h:H,b:NL.slice()});newsFix()}(window.__GOPEN=window.__GOPEN||{}).r406=()=>{const f=window.__GOPEN.r325;return f?f():A.guide()}};put();
+ grd({id:'snm_news',n:N,chk:()=>has()&&window.__GOPEN&&typeof window.__GOPEN.r406==='function'?'':'ข่าวหรือคู่มือหาย',fix:put});
+})()}catch(e){console.error('SM406',e);try{bugLog('รอบ 406','ตัวกันเสียงหลักไม่สำเร็จ '+(e&&e.message))}catch(x){}}
+//#endregion [game 003350]
