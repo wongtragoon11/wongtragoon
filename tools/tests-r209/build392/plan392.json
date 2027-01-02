@@ -1,0 +1,127 @@
+{
+"r_mwqbed_1": {
+"kind": "step",
+"as": "ก้าวบนที่นอนนุ่ม",
+"want": "Walk, footsteps|Rustle|Shuffle|Run|Cloth|Rub|Thump|Inside"
+},
+"r_mwqbed_2": {
+"kind": "step",
+"as": "ก้าวบนที่นอนนุ่ม",
+"want": "Walk, footsteps|Rustle|Shuffle|Run|Cloth|Rub|Thump|Inside"
+},
+"r_mwqbed_3": {
+"kind": "step",
+"as": "ก้าวบนที่นอนนุ่ม",
+"want": "Walk, footsteps|Rustle|Shuffle|Run|Cloth|Rub|Thump|Inside"
+},
+"r_mwqbed_4": {
+"kind": "step",
+"as": "ก้าวบนที่นอนนุ่ม",
+"want": "Walk, footsteps|Rustle|Shuffle|Run|Cloth|Rub|Thump|Inside"
+},
+"r_mwqbed_5": {
+"kind": "step",
+"as": "ก้าวบนที่นอนนุ่ม",
+"want": "Walk, footsteps|Rustle|Shuffle|Run|Cloth|Rub|Thump|Inside"
+},
+"r_mwqcha_1": {
+"kind": "step",
+"as": "เหยียบบนเก้าอี้ไม้",
+"want": "Walk, footsteps|Wood|Creak|Thump|Knock|Squeak|Tap|Inside|Door|Thunk|Whack"
+},
+"r_mwqcha_2": {
+"kind": "step",
+"as": "เหยียบบนเก้าอี้ไม้",
+"want": "Walk, footsteps|Wood|Creak|Thump|Knock|Squeak|Tap|Inside|Door|Thunk|Whack"
+},
+"r_mwqcha_3": {
+"kind": "step",
+"as": "เหยียบบนเก้าอี้ไม้",
+"want": "Walk, footsteps|Wood|Creak|Thump|Knock|Squeak|Tap|Inside|Door|Thunk|Whack"
+},
+"r_mwqcha_4": {
+"kind": "step",
+"as": "เหยียบบนเก้าอี้ไม้",
+"want": "Walk, footsteps|Wood|Creak|Thump|Knock|Squeak|Tap|Inside|Door|Thunk|Whack"
+},
+"r_mwqcha_5": {
+"kind": "step",
+"as": "เหยียบบนเก้าอี้ไม้",
+"want": "Walk, footsteps|Wood|Creak|Thump|Knock|Squeak|Tap|Inside|Door|Thunk|Whack"
+},
+"r_mwqbon_1": {
+"kind": "item",
+"as": "ที่นอนยุบตอนก้าวขึ้นเตียง",
+"want": "Thump|Rustle|Cloth|Creak|Walk|Inside|Rub|Shuffle"
+},
+"r_mwqblk_1": {
+"kind": "item",
+"as": "ดึงและเปิดผ้าห่ม",
+"want": "Rustle|Rub|Cloth|Zipper|Shuffle|Inside|Crumpl"
+},
+"r_mwqblk_2": {
+"kind": "item",
+"as": "ดึงและเปิดผ้าห่ม",
+"want": "Rustle|Rub|Cloth|Zipper|Shuffle|Inside|Crumpl"
+},
+"r_mwqsof_1": {
+"kind": "item",
+"as": "นั่งลงบนโซฟา",
+"want": "Thump|Rustle|Cloth|Creak|Inside|Rub|Shuffle|Walk|Squeak"
+},
+"r_mwqsof_2": {
+"kind": "item",
+"as": "นั่งลงบนโซฟา",
+"want": "Thump|Rustle|Cloth|Creak|Inside|Rub|Shuffle|Walk|Squeak"
+},
+"r_mwqsof_3": {
+"kind": "item",
+"as": "นั่งลงบนโซฟา",
+"want": "Thump|Rustle|Cloth|Creak|Inside|Rub|Shuffle|Walk|Squeak"
+},
+"r_mwqsou_1": {
+"kind": "item",
+"as": "ลุกจากโซฟา",
+"want": "Thump|Rustle|Cloth|Creak|Inside|Rub|Shuffle|Walk|Squeak"
+},
+"r_mwqsou_2": {
+"kind": "item",
+"as": "ลุกจากโซฟา",
+"want": "Thump|Rustle|Cloth|Creak|Inside|Rub|Shuffle|Walk|Squeak"
+},
+"r_mwqchl_1": {
+"kind": "item",
+"as": "ลงน้ำหนักบนเก้าอี้",
+"want": "Thump|Wood|Knock|Creak|Walk|Inside|Tap|Door"
+},
+"r_mwqchc_1": {
+"kind": "item",
+"as": "เก้าอี้ลั่นเบาๆ",
+"want": "Creak|Squeak|Wood|Inside|Door|Walk|Tap|Cupboard|Drawer"
+},
+"r_mwqchc_2": {
+"kind": "item",
+"as": "เก้าอี้ลั่นเบาๆ",
+"want": "Creak|Squeak|Wood|Inside|Door|Walk|Tap|Cupboard|Drawer"
+},
+"r_mwqchu_1": {
+"kind": "item",
+"as": "เลื่อนเก้าอี้ตอนลุก",
+"want": "Scrape|Creak|Squeak|Wood|Inside|Rub|Walk|Drawer|Sliding"
+},
+"r_mwqfol_1": {
+"kind": "item",
+"as": "กางที่นั่งพับของโรงหนัง",
+"want": "Thump|Wood|Door|Creak|Click|Inside|Mechanisms|Knock|Cupboard|Tap"
+},
+"r_mwqfol_2": {
+"kind": "item",
+"as": "กางที่นั่งพับของโรงหนัง",
+"want": "Thump|Wood|Door|Creak|Click|Inside|Mechanisms|Knock|Cupboard|Tap"
+},
+"r_mwqfou_1": {
+"kind": "item",
+"as": "ที่นั่งพับเด้งกลับตอนลุก",
+"want": "Slam|Thump|Thunk|Whack|Flap|Door|Wood|Cupboard"
+}
+}

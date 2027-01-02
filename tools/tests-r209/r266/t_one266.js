@@ -71,8 +71,8 @@ const BADTP = [], tp = async (C, l, t) => { const r = await tp0(C, l, t); try { 
   const ob = k => A.ev(`(()=>{const w=${HM}.OB.find(o=>o.ci===${HM}.H.z&&o.ck==='${k}');return w?[w.x-12000,w.y-40000]:null})()`), at = async k => { const p = await ob(k); if (!p) return null; await playMode(A); await tp(A, p[0], p[1]); await sleep(300); await key(A, 'Enter', 500); return A.st() };
   m = await at('bath'); const bI = m && m.items || []; await playMode(A); const kI = ((await at('kitch')) || {}).items || []; await playMode(A);
   T('ง5 ห้องน้ำและมุมครัวทำได้หลายอย่าง กด Enter ขึ้นเมนูของสิ่งนั้นอย่างเดียว ไม่มีรายการเดินไป ไม่มีรายการฟังร่างกาย', bI.length === 4 && /^อาบน้ำ/.test(bI[0]) && kI.length === 4 && /^เปิดตู้เย็น/.test(kI[0]) && !bI.concat(kI).some(t => /^เดินไป|ฟังว่าอยู่ตรงไหน|ฟังร่างกาย|สมรรถภาพ/.test(t || '')), { bI, kI });
-  m = await at('bed'); await sleep(900); const s1 = await A.ev(`!!${LF}.L.sit`); await key(A, 'Enter', 900); const s2 = await A.ev(`!!${LF}.L.sit`); await idle(A, 9000);
-  T('ง6 ยืนข้างเตียงกด Enter นอนเลย กด Enter อีกครั้งลุกเลย', (!m || m.mode === 'play') && s1 && !s2, { m: m && m.t, s1, s2 });
+  m = await at('bed'); await sleep(900); const s0 = await A.ev(`!!${LF}.L.sit`), bd = await A.ev(`(()=>{const q=window.__MW.sys.seat;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const c=q.at(S.x+a,S.y+b);if(c&&c.c==='bed')return [S.x+a-12000,S.y+b-40000]}return null})()`); await tp(A, bd[0], bd[1]); await key(A, 'KeyZ', 900); const s1 = await A.ev(`!!${LF}.L.sit`); await key(A, 'KeyZ', 1500); const s2 = await A.ev(`!!${LF}.L.sit`); await idle(A, 9000);
+  T('ง6 ยืนข้างเตียงกด Enter ไม่นอน ขึ้นไปบนเตียงกด Z นอน กด Z อีกครั้งลุก (กฎเหล็กข้อ 64)', (!m || m.mode === 'play') && !s0 && s1 && !s2, { m: m && m.t, s0, bd, s1, s2 });
   await playMode(A); m = await at('rdoor'); await idle(A, 15000); h = await hx(A);
   T('ง7 ยืนที่ประตูห้องกด Enter ออกจากห้องเลย', h.z === 'hall', h); await A.ev(`(${HM}.reset(),1)`); await playMode(A);
 
