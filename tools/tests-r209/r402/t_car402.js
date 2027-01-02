@@ -29,7 +29,8 @@ const NEW = [[9, 'รถพ่วง 18 ล้อ', 2000, 'r_mwcqas_1', 'cargo',
   T('ข1 ร้านเช่ารถทุกสาขามีช่องที่รถพ่วง 18 ล้อและรถสิบล้อจอดได้พอ', bay.length >= 4 && bay.every(b => b[2] >= 5), bay);
   // ---------- ค ทุกคัน เช่า ขึ้น สตาร์ท เร่ง รับงาน ----------
   const PAY = {};
-  for (const [ix, nm, pr, st, kd, mn] of NEW) {
+  const ONLY = +(process.env.IPO_ONLY402 || 0);/* ลองคันเดียว ใช้ตอนหาเหตุเท่านั้น ด่านรันครบทุกคัน */
+  for (const [ix, nm, pr, st, kd, mn] of NEW) { if (ONLY && ix !== ONLY) continue;
     const L = 'ค' + ix; await playMode(A); await tp(A, 519, 321); await sleep(500); await A.ev(`(${CR}.C.has&&${CR}.expire(),1)`); await sleep(900); await tx(A, 'd.cash=90000;d.hun=900;d.thi=900;d.ene=900');
     await menuAt(A); const c0 = (await cs()).cash; const pk = await pick(A, new RegExp('^' + nm)); const yR = await hearA(() => pick(A, /^เช่า 1 วัน/), 600); let c = await cs();
     T(L + 'ก ' + nm + ' เช่า 1 วัน จ่ายเงินตรงราคา รถมาจอดในช่องรับรถ', c.has && c.t === ix && c.cash === c0 - pr, { c, c0, yR, pk: pk && pk.t });
