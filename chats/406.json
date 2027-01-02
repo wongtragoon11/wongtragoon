@@ -2,8 +2,24 @@
  "r": "406",
  "doing": "แยกเสียงที่ฝังใน index.html ออกเป็นไฟล์ที่เบราว์เซอร์จำได้ (งานกันพังเรื่องที่ 4) ลดเวลาโหลดและหน่วยความจำ",
  "state": "on",
- "files": [],
- "t": 1798889691707,
+ "files": [
+  "FILE_MAP.md",
+  "build.js",
+  "src/game/audio-engine.js",
+  "src/game/entry-watch.js",
+  "src/game/lock.json",
+  "src/game/security-guard.js",
+  "src/game/sound-late.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/golive.js",
+  "tools/soundbook.js",
+  "tools/soundear.py",
+  "tools/tests-r209/r242/t_amb242.js",
+  "tools/tests-r209/r325/t_slow325.js",
+  "tools/tests-r209/r403/t_golive403.js"
+ ],
+ "t": 1798891029053,
  "branch": "round406",
  "sha": "17ca57106b0a"
 }
