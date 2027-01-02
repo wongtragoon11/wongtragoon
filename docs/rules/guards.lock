@@ -1942,6 +1942,7 @@ reg B397-03 = 1
 reg B397-04 = 1
 reg B397-05 = 1
 reg B397-06 = 1
+reg B397-07 = 1
 rule 1 = 1
 rule 10 = 1
 rule 11 = 1
