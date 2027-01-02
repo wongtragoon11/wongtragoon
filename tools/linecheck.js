@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// รอบ 408 (กฎเหล็กข้อ 66 ผู้บงการสั่ง 2 ม.ค. 2570 21:28 "ตรวจสอบโค้ดให้หมดทุกบรรทัด ... บันทึกข้อผิดพลาดทั้งหมดไว้ในแกนกลาง ห้ามผิดพลาดอีก" และ 21:32 "ล็อคต้องปฏิบัติตามทุกครั้ง")
+// รอบ 408 (กฎเหล็กข้อ 67 ผู้บงการสั่ง 2 ม.ค. 2570 21:28 "ตรวจสอบโค้ดให้หมดทุกบรรทัด ... บันทึกข้อผิดพลาดทั้งหมดไว้ในแกนกลาง ห้ามผิดพลาดอีก" และ 21:32 "ล็อคต้องปฏิบัติตามทุกครั้ง")
 // ตัวอ่านโค้ดทุกบรรทัด: อ่านโค้ดเกมทั้งก้อนที่ประกอบแล้วกับโค้ดเซิร์ฟเวอร์ทุกไฟล์เป็นโครงสร้างจริง (ไม่ใช่ค้นคำ) ทุกครั้งที่ใครจะส่งงาน แล้วห้ามสองเรื่อง
 //   ก) ของต้องห้าม: แบบที่เคยผิดจริงแล้ว ต้องเป็นศูนย์ ยกเว้นที่จดเหตุไว้ใน docs/rules/linecheck.tsv
 //   ข) หนี้ของโค้ด: แบบที่ยังมีค้างอยู่มาก ลดได้อย่างเดียว ห้ามเพิ่มแม้จุดเดียว ตัวเลขอยู่ใน docs/rules/debt.tsv
@@ -106,6 +106,7 @@ function report() {
   const bad = [], A = tsv(ALLOW, 4).map(c => ({ c, n: 0 })), left = {}; for (const a of A) if (a.c.bad || !BAN[a.c[0]] || a.c[2].length < 6 || a.c[3].length < 12) bad.push('แถวยกเว้นผิดรูป ต้องมี ข้อ ไฟล์ ข้อความในโค้ด และเหตุ: ' + a.c.join(' | ').slice(0, 120));
   for (const k of Object.keys(BAN)) left[k] = (HIT[k] || []).filter(h => { const a = A.find(a => a.c[0] === k && h[0] === a.c[1] && h[2].includes(a.c[2])); if (a) a.n++; return !a; }); for (const a of A) if (!a.n && !a.c.bad) bad.push('รายการยกเว้นที่ไม่มีจริงแล้ว ให้ลบออก: ' + a.c.slice(0, 3).join(' | ').slice(0, 140));
   for (const k of Object.keys(BAN)) for (const h of left[k]) bad.push(k + ' ' + BAN[k] + ' :: ' + h[0] + ':' + h[1] + ' ' + h[2].slice(0, 230)); const D = new Map(tsv(DEBT, 7).map(c => [c[0], c])), now = {}; for (const k of Object.keys(OWE)) { now[k] = (HIT[k] || []).length; const c = D.get(k); if (!c) bad.push('ไม่มีแถวหนี้ ' + k + ' ใน ' + DEBT); else if (now[k] > +c[2]) bad.push(k + ' ' + OWE[k] + ' เพิ่มจาก ' + c[2] + ' เป็น ' + now[k] + ' ห้ามเพิ่ม ดูที่ใหม่ด้วย node tools/linecheck.js --list ' + k + where(k)); }
+  if (!arg('dir')) { const g = cp.spawnSync('git', ['show', 'origin/main:' + DEBT], { cwd: R, encoding: 'utf8' }); if (g.status === 0) for (const l of g.stdout.split('\n')) { const c = l.split('\t'), d = OWE[c[0]] && D.get(c[0]); if (OWE[c[0]] && c.length >= 7 && (!d || +d[2] > +c[2])) bad.push('ตัวเลขหนี้ ' + c[0] + ' ใน ' + DEBT + ' สูงกว่าของ main (' + c[2] + ') ห้ามแก้ด้วยมือ ต้องลดของจริง'); } } // เครื่องของ GitHub ไม่มี origin/main ข้ามข้อนี้
   return { bad, now, D };
 }
 // จุดที่เพิ่มอยู่ไฟล์ไหน: เทียบจำนวนต่อไฟล์กับตารางท้าย debt.tsv

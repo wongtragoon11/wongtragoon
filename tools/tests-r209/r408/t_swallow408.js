@@ -1,6 +1,7 @@
 'use strict';
-// รอบ 408 (กฎเหล็กข้อ 66): ข้อผิดพลาดที่ถูกกลืนต้องเป็นศูนย์ เล่นเกมจริงบนสำเนาที่ทุก catch จดก่อนกลืน (tools/swallow.js)
+// รอบ 408 (กฎเหล็กข้อ 67): ข้อผิดพลาดที่ถูกกลืนต้องเป็นศูนย์ เล่นเกมจริงบนสำเนาที่ทุก catch จดก่อนกลืน (tools/swallow.js)
 //   ในด่านตรวจเต็ม: เล่น 4 ชุดที่แตะทุกระบบกว้างที่สุด    บนเครื่องลองซ้ำ 10 เครื่อง (IPO_N = เลขเครื่อง): แบ่งชุดที่เปิดเกมจริงทั้งหมดของด่านกันเล่น คำสั่งเดียวจึงกวาดครบทุกชุด
+//   ชุดนี้เปิด chromium เล่นเกมจริงหลายนาที ตัวเช็คเร็ว (precheck ข้อ B306-03) จึงข้ามให้ด่านเต็มกับเครื่องลองซ้ำเป็นคนรัน
 // รัน: node --no-warnings tools/tests-r209/r408/t_swallow408.js index.html   ต้องขึ้น ผ่าน 4 ไม่ผ่าน 0
 const fs = require('fs'), os = require('os'), path = require('path'), W = require('../../swallow'), R = path.join(__dirname, '../../..'), SRC = path.resolve(process.argv[2] || 'index.html');
 let pass = 0, fail = 0; const T = (name, c, info) => { if (c) pass++; else { fail++; console.log('  FAIL ' + name + (info !== undefined ? ' :: ' + String(info).slice(0, 6000) : '')); } };

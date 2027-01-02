@@ -1,5 +1,5 @@
 'use strict';
-// รอบ 408 (กฎเหล็กข้อ 66): ของที่แก้ในรอบตรวจโค้ดทุกบรรทัด ลองแบบผู้เล่นจริงกับเซิร์ฟเวอร์จริง เครื่องผู้เล่นอยู่คนละเขตเวลากับไทย
+// รอบ 408 (กฎเหล็กข้อ 67): ของที่แก้ในรอบตรวจโค้ดทุกบรรทัด ลองแบบผู้เล่นจริงกับเซิร์ฟเวอร์จริง เครื่องผู้เล่นอยู่คนละเขตเวลากับไทย
 // ก วันของเกมเป็นวันไทยวันเดียวกับสมุดของเซิร์ฟเวอร์  ข เสียงของสิ่งที่มีที่มา ดัง มีทิศ และเปลี่ยนเร็วตามที่ตั้งไว้  ค ป้ายราคาที่ดิน ฝนตอนนั่งวิน คู่มือรถ  จ ตัววัดว่าเกมปิดเองแยกพักจอกับกำลังเล่นได้จริง
 // รัน: node --no-warnings tools/tests-r209/r408/t_fix408.js index.html   ต้องขึ้น ผ่าน 17 ไม่ผ่าน 0
 process.env.TZ = 'America/Los_Angeles'; process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
@@ -27,7 +27,7 @@ const { mk, wrap, sleep, T, done } = require('../r201/lib'), M = 'window.__MW', 
   r = await until(() => ev(`${M}.sys.estate.price(1)`), 9000); const base = r; T('ค1 ป้ายราคาของสำนักงานที่ดินถามราคาจริงจากระบบบ้านได้ ครบเจ็ดระดับ', base > 1000 && (await ev(`[1,2,3,4,5,6,7].every(i=>${M}.sys.estate.price(i)>0)`)), base);
   r = await ev(`(()=>{const R=${M}.sys.phone.RD||{},o=R.ph,a=${M}.sys.wx.shel();R.ph='ride';const b=${M}.sys.wx.shel();R.ph=o;return [a,b,${M}.sys.wx.shel()]})()`); T('ค2 นั่งวินมอเตอร์ไซค์ตอนฝนตก เกมรู้ว่าอยู่กลางแจ้งบนรถ', r[1] === 'ride' && r[0] === r[2], r);
   r = await ev(`(()=>{const B=${M}.sys.bike,o=say,L=[];say=function(t,s){L.push([String(t).slice(0,30),s]);return o.apply(this,arguments)};try{const G=window.__GOPEN,k=Object.keys(G||{}).find(k=>/^r21[3-6]$/.test(k));if(k){G[k]();const i=mn?mn.items.findIndex(x=>x&&!x.back):-1;if(i>=0)mn.ent(mn.items[i])}}finally{say=o}mode='play';mn=null;return L})()`); T('ค3 กด Enter ฟังซ้ำในคู่มือรถเป็นเสียงของระบบเหมือนคู่มืออื่น', r.length > 0 && r[r.length - 1][1] === 1, r);
-  T('ง1 ไม่มีข้อผิดพลาดในคอนโซล', A.errs().length === 0, A.errs().slice(0, 4)); r = (await A.chk()).filter(x => !/ความเร็วเครื่อง/.test(x)); T('ง2 ตัวตรวจทุกตัวของเกมเงียบ', r.length === 0, r.slice(0, 5));
+  T('ง1 ไม่มีข้อผิดพลาดในคอนโซล', A.errs().length === 0, A.errs().slice(0, 4)); r = await A.chk(); T('ง2 ตัวตรวจทุกตัวของเกมเงียบ', r.length === 0, r.slice(0, 5));
   console.log('จ: ตัววัดว่าเกมปิดเองถามความจริงว่าพักจออยู่ไหม');
   // เครื่องจริงสลับไปแอปอื่น: เบราว์เซอร์บอกว่าหน้าถูกซ่อน แต่เกมตั้ง document.hidden เป็นเท็จไว้เสมอ (รอบ 49) ชุดเดิมใส่แถวปลอมที่จดว่าพักจอแล้ว จึงไม่เคยเห็นว่าของจริงไม่มีวันจดแบบนั้น
   { const cx = await H.mkCtx(); await cx.addInitScript("(()=>{const d=Object.getOwnPropertyDescriptor(Document.prototype,'hidden');Object.defineProperty(Document.prototype,'hidden',{configurable:true,get(){return window.hd408===true||d.get.call(this)}});try{for(const k of Object.keys(localStorage))if(k.indexOf('ipo_run_')===0){const r=JSON.parse(localStorage.getItem(k));r.t-=200000;localStorage.setItem(k,JSON.stringify(r))}}catch(e){}})()");

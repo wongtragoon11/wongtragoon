@@ -1,6 +1,6 @@
 'use strict';
-// รอบ 408 (กฎเหล็กข้อ 66): พิสูจน์ว่าตัวอ่านโค้ดทุกบรรทัด (tools/linecheck.js) จับของผิดได้จริง ไม่ใช่แค่เงียบ: เอาบั๊กจริงที่เคยอยู่บนเว็บใส่คืนในสำเนาทีละจุด ต้องถูกจับครบทุกจุด และโค้ดปัจจุบันต้องผ่าน
-// รัน: node --no-warnings tools/tests-r209/r408/t_line408.js   ต้องขึ้น ผ่าน 14 ไม่ผ่าน 0   ไม่เปิดเกม
+// รอบ 408 (กฎเหล็กข้อ 67): พิสูจน์ว่าตัวอ่านโค้ดทุกบรรทัด (tools/linecheck.js) จับของผิดได้จริง ไม่ใช่แค่เงียบ: เอาบั๊กจริงที่เคยอยู่บนเว็บใส่คืนในสำเนาทีละจุด ต้องถูกจับครบทุกจุด และโค้ดปัจจุบันต้องผ่าน
+// รัน: node --no-warnings tools/tests-r209/r408/t_line408.js   ต้องขึ้น ผ่าน 15 ไม่ผ่าน 0   ไม่เปิดเกม
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), R = path.join(__dirname, '../../..'), D = fs.mkdtempSync(path.join(os.tmpdir(), 'ln408-'));
 let pass = 0, fail = 0; const T = (name, c, info) => { if (c) pass++; else { fail++; console.log('  FAIL ' + name + (info !== undefined ? ' :: ' + String(info).slice(0, 1500) : '')); } };
 const run = (...a) => { const r = cp.spawnSync(process.execPath, [path.join(R, 'tools/linecheck.js'), ...a], { encoding: 'utf8', timeout: 240000, maxBuffer: 1 << 27 }); return { s: r.status, o: (r.stdout || '') + (r.stderr || '') }; };
@@ -14,8 +14,9 @@ const OLD = [
   ['X6', 'src/game/world-system.js', 'act:(c)=>{const a=ast(),td=dayKey();', 'act:(c)=>{const a=ast(),td=new Date().toISOString().slice(0,10);'], ['X7', M + 'bizSystem.js', 'nostaff:', 'nostafz:'], ['X8', 'server/src/queue.js', "if (typeof m.k !== 'string' || !KID.test(m.k))", "if (!KID.test(m.k || ''))"],
 ];
 const miss = OLD.filter(x => !ed(x[1], x[2], x[3])).map(x => x[0] + ' ' + x[1]); T('ก2 ใส่บั๊กเดิมคืนในสำเนาได้ครบทุกจุด', !miss.length, 'โค้ดเปลี่ยนรูป แก้ข้อทดสอบให้ตรง: ' + miss.join(' / '));
-fs.appendFileSync(path.join(D, 'server/src/biz.js'), "\nasync function q408() { return 1; } if (q408()) { }\nconst z408 = [3, 1].sort((a, b) => a < b);\n"); fs.writeFileSync(path.join(D, 'src/modern/systems/lostSystem.js'), 'const a408 = 1;\n'); ed(M + 'estateSystem.js', "MW.reg('estate',{", "try{z408=1}catch(e){}MW.reg('estate',{");
+fs.appendFileSync(path.join(D, 'server/src/biz.js'), "\nasync function q408() { return 1; } if (q408()) { }\nconst z408 = [3, 1].sort((a, b) => a < b);\n"); fs.writeFileSync(path.join(D, 'src/modern/systems/lostSystem.js'), 'const a408 = 1;\n'); ed(M + 'estateSystem.js', "MW.reg('estate',{", "try{z408=1}catch(e){}const l408=a=>{if(document.hidden)return 0;" + 'a=a+1-a*2+a/3;'.repeat(300) + "return a};l408(1);MW.reg('estate',{");
 const b = run('--check', '--dir', D), has = (k, w) => b.o.split('\n').some(l => l.startsWith('  ' + k + ' ') && l.includes(w)); T('ก3 สำเนาที่มีบั๊กไม่ผ่าน', b.s === 1, b.o.slice(0, 300));
 for (const [nm, k, w] of [['ข1 เรียกของข้ามระบบที่ไม่มีจริง', 'X1', 'estate.price'], ['ข2 เซิร์ฟเวอร์เรียกของที่ไม่มีจริง', 'X2', 'S.biz.has'], ['ข3 ส่งค่าเกินช่อง', 'X3', 'poolSystem.js'], ['ข4 ไม่ส่งค่าที่เอาไปคิดเลข', 'X4', 'bathSystem.js'], ['ข5 ไม่รองานที่ต้องรอ', 'X5', 'q408'], ['ข6 คิดวันจากนาฬิกาเครื่อง', 'X6', 'sect-npc-system.js'], ['ข7 วันใหม่เริ่มผิดเวลา', 'X6', 'world-system.js'], ['ข8 เหตุที่ไม่มีข้อความบอก', 'X7', 'nostaff'], ['ข9 ค่าจากผู้เล่นที่ไม่ดูชนิด', 'X8', 'queue.js'], ['ฃ1 เรียงผิดแบบที่ได้ผลเดียว', 'X9', 'z408']]) T(nm, has(k, w), b.o.slice(0, 900));
 T('ค1 ไฟล์ที่ไม่ถูกประกอบเข้าเกม และหนี้ที่เพิ่มหนึ่งจุด ถูกจับพร้อมบอกชื่อไฟล์', has('X0', 'lostSystem.js') && /D1 .*เพิ่มจาก \d+ เป็น \d+.*ไฟล์ที่เพิ่ม: .*estateSystem\.js \+1/.test(b.o), b.o.slice(-700));
+T('ค2 ฟังก์ชันยาวเกินหนึ่งหน้า และการถามว่าพักจออยู่ไหมจากค่าที่เป็นเท็จเสมอ เพิ่มแม้จุดเดียวก็ถูกจับ', ['D9', 'D10'].every(k => new RegExp('^  ' + k + ' .*เพิ่มจาก \\d+ เป็น \\d+.*estateSystem\\.js \\+1', 'm').test(b.o)), b.o.slice(-900));
 try { fs.rmSync(D, { recursive: true, force: true }); } catch (e) { } console.log('== t_line408 ผ่าน ' + pass + ' ไม่ผ่าน ' + fail); process.exit(fail ? 1 : 0);

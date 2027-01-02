@@ -1,0 +1,25 @@
+'use strict';
+// รอบ 408 (กฎเหล็กข้อ 67 แถว P13) ความดังรวมของเกมที่ออกลำโพงจริง วัดตามวิธีสากล (ITU-R BS.1770: ถ่วงตามหูคน ช่วงละ 0.4 วินาที ตัดช่วงเงียบ) หลายฉากแบบผู้เล่นจริง
+//   เป้า: ความดังรวมอยู่ระหว่างเป้าของเครื่องบ้าน (-24) กับเครื่องพกพา (-18) บวกลบ 2 ฉากไม่ดังเบาต่างกันมากขึ้น และยอดคลื่นไม่ชนเพดานจนแตก   อัดจากปลายทางสุดท้ายของเกมด้วย r297/rec297.js
+//   วัดครั้งแรก 2 ม.ค. 2570: รวม -22.3  ยืนนิ่งในหมู่บ้าน -42.7  เดินในหมู่บ้าน -26.0  ริมถนนโลกปัจจุบัน -21.6  เดินในเมือง -20.9   ความดังเป็นเรื่องที่ผู้บงการฟังแล้วตัดสินเอง ชุดนี้ห้ามใช้เป็นเหตุให้ปรับเสียงโดยไม่ถาม
+//   รัน: node --no-warnings tools/tests-r209/r408/t_loud408.js index.html   ต้องขึ้น ผ่าน 4 ไม่ผ่าน 0
+process.env.IPO_PRIV = '1'; process.env.IPO_TH = '1';
+const { mk, wrap, sleep, T, done } = require('../r201/lib'), REC = require('../r297/rec297'), M = 'window.__MW', until = async (f, ms) => { const t = Date.now(); for (;;) { let v = false; try { v = await f(); } catch (e) { } if (v) return v; if (Date.now() - t > (ms || 10000)) return false; await sleep(80); } };
+// ตัวกรองถ่วงตามหูคนสองชั้น คิดสัมประสิทธิ์จากอัตราสุ่มจริงของเครื่อง
+const bi = (x, b, a) => { const y = new Float64Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; } return y; };
+const kw = (x, fs) => { let K = Math.tan(Math.PI * 1681.974450955533 / fs), Q = .7071752369554196, V = 10 ** (3.999843853973347 / 20), B = V ** .4996667741545416, d = 1 + K / Q + K * K; const s = bi(x, [(V + B * K / Q + K * K) / d, 2 * (K * K - V) / d, (V - B * K / Q + K * K) / d], [1, 2 * (K * K - 1) / d, (1 - K / Q + K * K) / d]); K = Math.tan(Math.PI * 38.13547087602444 / fs); Q = .5003270373238773; d = 1 + K / Q + K * K; return bi(s, [1, -2, 1], [1, 2 * (K * K - 1) / d, (1 - K / Q + K * K) / d]); };
+const blocks = w => { const l = kw(w.L, w.sr), r = kw(w.R, w.sr), n = Math.round(.4 * w.sr), h = Math.round(.1 * w.sr), o = []; for (let i = 0; i + n <= l.length; i += h) { let s = 0; for (let j = i; j < i + n; j++) s += l[j] * l[j] + r[j] * r[j]; o.push(s / n); } return o; };
+const lu = z => -.691 + 10 * Math.log10(z + 1e-12), integ = B => { const a = B.filter(z => lu(z) > -70); if (!a.length) return -99; const m = a.reduce((s, z) => s + z, 0) / a.length, g = lu(m) - 10, b = a.filter(z => lu(z) > g); return +lu(b.reduce((s, z) => s + z, 0) / b.length).toFixed(1); }, peak = w => { let m = 0; for (const c of [w.L, w.R]) for (let i = 0; i < c.length; i++) { const v = Math.abs(c[i]); if (v > m) m = v; } return +(20 * Math.log10(m + 1e-9)).toFixed(1); };
+module.exports = { kw, blocks, integ, lu, peak };
+if (require.main === module) (async () => {
+  // ตัววัดต้องถูกก่อน: คลื่นไซน์ 997 เฮิรตซ์ เต็มสเกล -20 เดซิเบล สองข้าง ต้องได้ -20 (ค่ามาตรฐาน)
+  { const sr = 48000, L = new Float32Array(sr * 5); for (let i = 0; i < L.length; i++) L[i] = 10 ** (-20 / 20) * Math.sin(2 * Math.PI * 997 * i / sr); const v = integ(blocks({ L, R: L, sr })); T('ก1 ตัววัดตรงค่ามาตรฐาน', Math.abs(v + 20) < .2, v); }
+  const H = await mk(process.argv[2], {}), cx = await H.mkCtx(); await cx.addInitScript(REC.INIT); const A = wrap(await H.client('คนวัดเสียงสี่ร้อยแปด', 'l408a@test.x', { ctx: cx })), ev = c => A.ev(c).then(r => { if (r && r.__err) throw new Error(r.__err + ' :: ' + c.slice(0, 160)); return r; }), R = [], all = [];
+  const scene = async (name, sec, run) => { await REC.start(A); if (run) await run(sec); else await sleep(sec * 1000); const w = await REC.take(A), B = blocks(w); all.push(...B); R.push([name, integ(B), +lu(Math.max(...B)).toFixed(1), peak(w), +(w.L.length / w.sr).toFixed(0)]); console.log('วัดได้ ' + name + ' ความดังรวม ' + R[R.length - 1][1] + ' ช่วงดังสุด ' + R[R.length - 1][2] + ' ยอดคลื่น ' + R[R.length - 1][3] + ' เดซิเบล จาก ' + R[R.length - 1][4] + ' วินาที'); };
+  const walk = async s => { const t = Date.now(); let k = 0; while (Date.now() - t < s * 1000) { await A.press(['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'][(k++ >> 3) % 4], 90); await sleep(60); } };
+  await A.play(); await A.focus(); await REC.now(A); await sleep(6000); await scene('ยืนในหมู่บ้าน', 20); await scene('เดินในหมู่บ้าน', 20, walk);
+  await ev(`(${M}.sys.act.go(),1)`); await until(async () => /^mw/.test((await A.st()).z || ''), 15000); await sleep(9000); await A.play(); await scene('ยืนริมถนนโลกปัจจุบัน', 25); await scene('เดินในโลกปัจจุบัน', 20, walk);
+  const V = R.map(r => r[1]), tot = integ(all), hi = Math.max(...V), lo = Math.min(...V); console.log('วัดได้ รวมทุกฉาก ' + tot + ' ต่างกันระหว่างฉาก ' + (hi - lo).toFixed(1));
+  T('ก2 ทุกฉากมีเสียงออกลำโพงจริง', V.every(v => v > -60), R); T('ก3 ยอดคลื่นไม่ชนเพดานจนแตก ไม่เกิน -0.3 เดซิเบล', R.every(r => r[3] <= -.3), R.map(r => r[3])); T('ก4 ความดังรวมทุกฉากอยู่ในช่วงเป้า -26 ถึง -16 และฉากไม่ต่างกันเกินวันที่วัดครั้งแรก (22 บวกเผื่อ 4)', tot >= -26 && tot <= -16 && hi - lo <= 26, [tot, V]);
+  await H.close(); process.exit(done('t_loud408') ? 1 : 0);
+})().catch(e => { console.log('ไม่ผ่าน ชุดพัง ' + (e && e.stack || e)); process.exit(1); });

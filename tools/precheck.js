@@ -19,6 +19,7 @@ if (!ONLY) {
     ['ไวยากรณ์ของไฟล์เกม (chk.js)', ['tools/tests-r209/chk.js', 'index.html'], () => true],
     ['ตัวตรวจโค้ดทั้งเกม (lint236.js)', ['tools/tests-r209/r236/lint236.js'], o => /ผ่าน: ไม่พบชื่อ/.test(o)],
     ['ไม่มีชื่อเกมอื่นในคลัง (t_name257.js)', ['tools/tests-r209/r257/t_name257.js'], o => /ผ่าน 4 ไม่ผ่าน 0/.test(o)],
+    ['ตัวอ่านโค้ดทุกบรรทัด แบบที่เคยผิดเป็นศูนย์ หนี้ไม่เพิ่ม (linecheck.js กฎเหล็กข้อ 67)', ['tools/linecheck.js', '--check'], o => /^ผ่าน ตัวอ่านโค้ดทุกบรรทัด/m.test(o)],
     ['ทะเบียนบั๊ก (t_reg251.js)', ['tools/tests-r209/r251/t_reg251.js'], o => /^ผ่านทะเบียนบั๊ก/m.test(o)],
   ];
   for (const [n, a, f] of FAST) {
@@ -244,6 +245,9 @@ const SRC = walk('src').filter(f => !/security-guard\.js$/.test(f)).map(rd).join
 { const MX = { 'src/game/maker-road.js': 1, 'src/modern/systems/isleSystem.js': 3, 'src/modern/systems/lineSystem.js': 1 /* รอบ 390 จุดเดียวใน go() บันไดสถานีกับประตูรถ ที่เดินผ่านจริงทีละก้าว (กฎเหล็กข้อ 52 ข้อย่อยสาม) ไม่ใช่ทางไปปลายทาง รถวิ่งจริงและต้องนั่งจนถึง */, 'src/modern/systems/railSystem.js': 6, 'src/modern/systems/trainSystem.js': 7 }, bad = [];
   for (const d of ['src/game', 'src/modern/systems', 'src/modern/core']) for (const f of fs.readdirSync(path.join(REPO, d)).filter(x => /\.js$/.test(x))) { const p = d + '/' + f, n = (rd(p).match(/\.mvTo\(/g) || []).length; if (n > (MX[p] || 0)) bad.push(p + ' มี ' + n + ' จุด ได้ไม่เกิน ' + (MX[p] || 0)); }
   ok('รถรับส่งต้องมารับจริง ห้ามเพิ่มจุดที่ย้ายตัวผู้เล่นไปปลายทาง (กฎเหล็กข้อ 62)', !bad.length, bad.join(' / ')); }
+// รอบ 408 กฎเหล็กข้อ 67: ตัวล็อกของวิธีเขียนโค้ดต้องอยู่ครบทุกตัว ใครถอดชุดไหน ลบเอกสาร หรือทำให้เครื่องมือเงียบ ส่งงานไม่ได้
+{ const GT = rd('tools/gate.js'), CF = rd('docs/rules/core-full.md'), miss = ['t_line408', 't_swallow408', 't_heavy408', 't_fix408', 't_loud408', 't_fuzz408'].filter(n => !new RegExp('\\/' + n + "\\.js'.{0,40}\\], o => \\/").test(GT)), CS = fs.existsSync(path.join(REPO, 'docs/rules/code-standard.md')) ? rd('docs/rules/code-standard.md') : '', n14 = (CS.split('\n## ข.')[0].match(/^\d+\. .{20,}/gm) || []).length, LC = rd('tools/linecheck.js'), kinds = ['X0', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7', 'X8', 'X9', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10'].filter(k => !new RegExp('[{,\\s]' + k + ": '").test(LC));
+  ok('ตัวล็อกของวิธีเขียนโค้ดอยู่ครบ: กฎเหล็กข้อ 67 เอกสาร 14 ข้อ แบบที่ตรวจ 20 แบบ และชุดในด่าน 6 ชุด', !miss.length && !kinds.length && n14 >= 14 && /^67\. โค้ดทุกบรรทัดต้องถูกเครื่องอ่านก่อนส่ง[^\n]*21:28[^\n]*21:32[^\n]*21:52/m.test(CF), 'ชุดที่หาย ' + miss.join(' ') + ' แบบที่หาย ' + kinds.join(' ') + ' ข้อในเอกสาร ' + n14); }
 // รอบ 390 กฎเหล็กข้อ 65 รถไฟต่อถึงทุกแผนที่: สถานีต้องมาจากรายชื่อแผนที่ของเกม (DS.CARZ) ไม่ใช่รายชื่อตายตัว ตัวกันและชุดทดสอบต้องอยู่ครบ และค่าส่งข้ามแผนที่ต้องคูณตามจำนวนแผนที่
 { const L = rd('src/modern/systems/lineSystem.js'), P = rd('src/modern/systems/phoneSystem.js'), Q = rd('src/modern/systems/queueSystem.js'), T = rd('tools/tests-r209/r390/t_line390.js'), G = rd('tools/gate.js'), D = rd('src/modern/systems/districtSystem.js'), bad = [];
   if (!/CARZ/.test(L)) bad.push('สายรถไฟไม่อ่านรายชื่อแผนที่จาก DS.CARZ'); for (const k of ['ln_all', 'ln_zone', 'ln_pt', 'ln_up', 'ln_step', 'ln_pay', 'ln_snd']) if (!L.includes("'" + k + "'")) bad.push('ไม่มีตัวกัน ' + k);
