@@ -352,13 +352,14 @@
 | 003290 | src/modern/systems/bizSystem.js | ทั้งไฟล์ | 32K | ดึงไฟล์ src/modern/systems/bizSystem.js |
 | 003292 | src/modern/systems/jobPlaceSystem.js | ทั้งไฟล์ | 15K | ดึงไฟล์ src/modern/systems/jobPlaceSystem.js |
 | 003300 | src/modern/systems/capitalPeopleSystem.js | ทั้งไฟล์ | 27K | ดึงไฟล์ src/modern/systems/capitalPeopleSystem.js |
-| 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 6K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
+| 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
 | 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/poolSystem.js |
 | 003311 | src/modern/systems/seatSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/seatSystem.js |
 | 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/tvSystem.js |
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
 | 003314 | src/modern/systems/bathSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/bathSystem.js |
 | 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
+| 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/lineSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
