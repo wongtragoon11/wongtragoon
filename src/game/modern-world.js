@@ -204,6 +204,9 @@ try{(()=>{
 // รอบ 382: สิ่งที่ทำได้ในอาคารของเมืองหลวง โหลดต่อจากผังเมือง
 //#include [game 003235] src/modern/systems/capitalPlaceSystem.js
 
+// รอบ 388: รถเมล์ แท็กซี่ และสะพานลอยแบบคันจริง โหลดหลังจราจร ไฟแดง รถยนต์ และสถานที่ในเมืองหลวง
+//#include [game 003236] src/modern/systems/rideSystem.js
+
 //#include [game 003240] src/modern/systems/queueSystem.js
 
 //#include [game 003250] src/modern/systems/bankSystem.js
@@ -229,5 +232,8 @@ try{(()=>{
 // รอบ 392: เตียง โซฟา เก้าอี้ ม้านั่ง เก้าอี้โรงหนัง ใช้ปุ่ม Z (กฎเหล็กข้อ 64) และโทรทัศน์จริง ต้องโหลดหลังตัวสร้างเมือง คอนโด บ้าน เมืองหลวง และเพลงในรถ
 //#include [game 003311] src/modern/systems/seatSystem.js
 //#include [game 003312] src/modern/systems/tvSystem.js
+//#include [game 003313] src/modern/systems/stairSystem.js
+//#include [game 003314] src/modern/systems/bathSystem.js
+//#include [game 003315] src/modern/systems/kitchenSystem.js
 // รอบ 390: รถไฟฟ้า รถไฟความเร็วสูง และรถไฟราง ต่อถึงทุกแผนที่ (กฎเหล็กข้อ 65) ต้องโหลดหลังตัวสร้างเมือง รถไฟเดิม และเมืองหลวง
 //#include [game 003320] src/modern/systems/lineSystem.js

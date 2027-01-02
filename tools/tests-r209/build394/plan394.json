@@ -1,0 +1,117 @@
+{
+"r_mwqsop_1": {
+"kind": "item",
+"as": "มือถูสบู่",
+"want": "Hands|Rub|Squish|Slosh|Liquid|Water|Shuffle|Squelch|Rustle|Finger"
+},
+"r_mwqsop_2": {
+"kind": "item",
+"as": "มือถูสบู่",
+"want": "Hands|Rub|Squish|Slosh|Liquid|Water|Shuffle|Squelch|Rustle|Finger"
+},
+"r_mwqsop_3": {
+"kind": "item",
+"as": "มือถูสบู่",
+"want": "Hands|Rub|Squish|Slosh|Liquid|Water|Shuffle|Squelch|Rustle|Finger"
+},
+"r_mwqbru_1": {
+"kind": "item",
+"as": "แปรงฟัน",
+"want": "Toothbrush|Scrape|Scratch|Rub|Brush|Saw|Filing|Sanding"
+},
+"r_mwqbru_2": {
+"kind": "item",
+"as": "แปรงฟัน",
+"want": "Toothbrush|Scrape|Scratch|Rub|Brush|Saw|Filing|Sanding"
+},
+"r_mwqlid_1": {
+"kind": "item",
+"as": "ยกหรือปิดฝาชักโครก",
+"want": "Thump|Thunk|Door|Cupboard|Whack|Tap|Knock|Slam|Wood|Clatter"
+},
+"r_mwqlid_2": {
+"kind": "item",
+"as": "ยกหรือปิดฝาชักโครก",
+"want": "Thump|Thunk|Door|Cupboard|Whack|Tap|Knock|Slam|Wood|Clatter"
+},
+"r_mwqtpr_1": {
+"kind": "item",
+"as": "ดึงและฉีกกระดาษ",
+"want": "Tear|Rip|Paper|Crumpl|Zipper"
+},
+"r_mwqtpr_2": {
+"kind": "item",
+"as": "ดึงและฉีกกระดาษ",
+"want": "Tear|Rip|Paper|Crumpl|Zipper"
+},
+"r_mwqgas_1": {
+"kind": "loop",
+"as": "เปลวไฟเตาแก๊ส",
+"want": "Hiss|Steam|Fire|Gas|White noise|Static|Boiling|Frying|Air"
+},
+"r_mwqign_1": {
+"kind": "item",
+"as": "จุดเตาแก๊ส",
+"want": "Fire|Hiss|Lighter|Tick|Click|Whoosh|Burst|Gas"
+},
+"r_mwqfry_1": {
+"kind": "loop",
+"as": "ผัดในกระทะ",
+"want": "Frying|Sizzle|Hiss|Rain"
+},
+"r_mwqdrp_1": {
+"kind": "item",
+"as": "ใส่ผักลงกระทะร้อน",
+"want": "Frying|Sizzle|Hiss"
+},
+"r_mwqcho_1": {
+"kind": "item",
+"as": "หั่นผักบนเขียง",
+"want": "Chop|Knock|Tap|Wood|Thump|Thunk|Tick|Whack|Cutting"
+},
+"r_mwqcho_2": {
+"kind": "item",
+"as": "หั่นผักบนเขียง",
+"want": "Chop|Knock|Tap|Wood|Thump|Thunk|Tick|Whack|Cutting"
+},
+"r_mwqcho_3": {
+"kind": "item",
+"as": "หั่นผักบนเขียง",
+"want": "Chop|Knock|Tap|Wood|Thump|Thunk|Tick|Whack|Cutting"
+},
+"r_mwqcho_4": {
+"kind": "item",
+"as": "หั่นผักบนเขียง",
+"want": "Chop|Knock|Tap|Wood|Thump|Thunk|Tick|Whack|Cutting"
+},
+"r_mwqsti_1": {
+"kind": "item",
+"as": "ตะหลิวคนในกระทะ",
+"want": "Frying|Scrape|Dishes|Clatter|Sizzle|Cutlery|Scratch"
+},
+"r_mwqsti_2": {
+"kind": "item",
+"as": "ตะหลิวคนในกระทะ",
+"want": "Frying|Scrape|Dishes|Clatter|Sizzle|Cutlery|Scratch"
+},
+"r_mwqsti_3": {
+"kind": "item",
+"as": "ตะหลิวคนในกระทะ",
+"want": "Frying|Scrape|Dishes|Clatter|Sizzle|Cutlery|Scratch"
+},
+"r_mwqpan_1": {
+"kind": "item",
+"as": "วางกระทะบนเตา",
+"want": "Dishes|Clang|Thump|Clatter|Thunk|Cutlery|Slam"
+},
+"r_mwqboi_1": {
+"kind": "loop",
+"as": "น้ำเดือด",
+"want": "Boiling|Liquid|Water|Gurgling|Bubble"
+},
+"r_mwqplt_1": {
+"kind": "item",
+"as": "วางจาน",
+"want": "Dishes|Clatter|Chink|Cutlery|Glass|Thunk"
+}
+}

@@ -51,7 +51,7 @@ cplan	ผังเมืองหลวงและชุดอาคาร 60 �
 cplace	สิ่งที่ทำได้ในอาคารของเมืองหลวง	m/capitalPlaceSystem.js	9	-	-	เครื่องยนต์ของจุดกดในอาคาร ติดมากับชุดอาคารทุกหลังที่วาง ไม่มีของให้ติดตั้งแยก วางชุดอาคารจากปุ่มของแกนแล้วใช้ได้ทันที
 biz	ธุรกิจของผู้เล่น ค่าเช่า ค่าแรง เปิดปิดธุรกิจและงานทีละอย่าง	m/bizSystem.js s/biz.js	3	F6:biz	-	หมวด ธุรกิจและงาน ใน F6 ทำได้ครบ ชุดอาคาร kbz1 ถึง kbz5 วางจากปุ่มวางชุดอาคารของแกนเมืองหลวง
 jobplace	ที่ทำงานของทุกเมือง	m/jobPlaceSystem.js	9	-	-	เครื่องยนต์ที่หาจุดทำงานจากผังของทุกเมืองเอง รวมเมืองที่ผู้บงการสร้างด้วยปุ่ม ไม่มีของให้ติดตั้ง
-capkit	ชุดอาคารของเมืองหลวงทุกแบบในทะเบียน (ธนาคาร โรงพยาบาล สำนักงาน บ้านเจ็ดระดับ ร้าน และธุรกิจ) วาง คัดลอก หมุน ย้าย และถอนหลังที่วางเอง	g/maker-kit.js s/maker-kit.js m/capitalSystem.js m/capitalPlan.js m/queueSystem.js m/bankSystem.js m/officeSystem.js m/hospitalSystem.js m/estateSystem.js m/bizSystem.js m/capitalPeopleSystem.js m/capitalPlaceSystem.js	3	F6:k	-	-
+capkit	ชุดอาคารของเมืองหลวงทุกแบบในทะเบียน (ธนาคาร โรงพยาบาล สำนักงาน บ้านเจ็ดระดับ ร้าน และธุรกิจ) วาง คัดลอก หมุน ย้าย และถอนหลังที่วางเอง	g/maker-kit.js s/maker-kit.js m/capitalSystem.js m/capitalPlan.js m/queueSystem.js m/bankSystem.js m/officeSystem.js m/hospitalSystem.js m/estateSystem.js m/bizSystem.js m/capitalPeopleSystem.js m/capitalPlaceSystem.js m/rideSystem.js	3	F6:k	-	-
 estate	การขายบ้าน 7 ระดับของเมืองหลวง ราคา ดอกเบี้ย จำนวนหลังต่อคน เปิดปิดการขาย ขึ้นทะเบียน และยกเลิกสัญญา	m/estateSystem.js s/estate.js	3	F6:est	-	-
 capmoney	ใบเงินกลางของเมืองหลวง	m/capPaySystem.js s/cap.js	9	-	-	ทางเดินของเงินระหว่างเกมกับเซิร์ฟเวอร์ ไม่มีของให้วางหรือติดตั้ง
 bank	ธนาคาร อัตราดอกเบี้ย วงเงินกู้ เพดานโอน ไปรษณีย์ การเจ็บป่วย และคิวของเมือง	m/bankSystem.js s/bank.js s/queue.js	3	F6:bk381	-	-
@@ -60,4 +60,7 @@ office	โรงพยาบาล สำนักงานเขต ที่�
 pool	สระว่ายน้ำและน้ำที่ลงเล่นได้	m/poolSystem.js	9	-	-	ใช้กับชุดอาคารที่มีช่องน้ำ วาง คัดลอก หมุน และลบสระ คลอง บึง ได้ที่ F6 ชนิด k แถว capital วางแล้วลงน้ำได้ทันทีไม่ต้องตั้งอะไร
 seat	ที่นั่ง เตียง โซฟา และเก้าอี้	m/seatSystem.js	9	-	-	ชุดอาคารที่มีเตียงหรือที่นั่ง และม้านั่งกับเตียงที่สร้างจาก F6 ใช้ปุ่ม Z ได้ทันทีที่วาง ไม่ต้องตั้งอะไร
 tv	โทรทัศน์ในบ้านและคอนโด	m/tvSystem.js	9	-	-	บ้านทุกหลังที่วางจาก F6 มีโทรทัศน์ที่โซฟาเองทุกจุด
+stair	บันไดในบ้านเดินทีละขั้น	m/stairSystem.js	9	-	-	บ้านทุกหลังที่วางจาก F6 บันไดเดินได้เองทุกจุด ทิศคิดจากผัง
+bath	ห้องน้ำจริง	m/bathSystem.js	9	-	-	บ้านทุกหลังที่วางจาก F6 มีฝักบัว ชักโครก และอ่างครบเองทุกห้องน้ำ
+kitchen	ครัวทำอาหารเอง	m/kitchenSystem.js	9	-	-	บ้านทุกหลังที่วางจาก F6 ใช้ครัวได้เองทุกครัว
 lines	รถไฟฟ้า รถไฟราง และรถไฟความเร็วสูงที่ต่อทุกแผนที่	m/lineSystem.js	3	F6:k	-	-
