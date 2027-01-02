@@ -4,7 +4,7 @@
 # และทะเบียนการฟัง tools/voice/reg376.tsv (ทุกประโยคที่เข้าเกมต้องมีแถวผลฟังของเครื่อง กฎเหล็กข้อ 35) กับรายการประโยคที่ยังไม่ผ่าน tools/voice/lost376.tsv   รันซ้ำได้ คนที่ไม่เปลี่ยนได้ไฟล์เดิม
 import os, sys, json, hashlib, glob, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); V = os.path.join(ROOT, 'voice'); os.makedirs(V, exist_ok=True)
-C = json.load(open(os.path.join(HERE, 'lines376.json'), encoding='utf-8')); SRC = sys.argv[1:]
+C = json.load(open(os.path.join(HERE, 'lines376.json'), encoding='utf-8')); ADD = '--add' in sys.argv; SRC = [a for a in sys.argv[1:] if a != '--add']  # รอบ 399: --add เพิ่มหรือแทนเฉพาะคนที่มีในโฟลเดอร์ผล คนอื่นคงเดิมทุกไบต์
 def norm(s): return re.sub(r'\s+', '', s)
 people = {}; reg = []; lost = []; tot = 0; sec = 0; texts = set(); nbytes = 0
 for p in C['people']:
@@ -31,6 +31,12 @@ for p in C['people']:
     json.dump(dict(v=1, id=pid, k=p['kind'], g=p['g'], name=p['name'], b=len(b), L=L), open(os.path.join(V, f + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     people[pid] = dict(f=f, n=len(L), b=len(b), k=p['kind'], g=p['g']); tot += len(L); sec += sum(x[5] for x in L); nbytes += len(b)
 old = json.load(open(os.path.join(V, 'index.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'index.json')) else {}
+if ADD:
+    for q, x in old.get('people', {}).items():
+        if q not in people: people[q] = x; tot += x['n']; nbytes += x['b']
+    people = {p['id']: people[p['id']] for p in C['people'] if p['id'] in people}; new = {r[1] for r in reg}
+    keep = lambda f: [l.split('\t') for l in open(os.path.join(HERE, f), encoding='utf-8').read().split('\n')[1:] if l and l.split('\t')[1] not in new] if os.path.exists(os.path.join(HERE, f)) else []
+    reg = keep('reg376.tsv') + reg; lost = keep('lost376.tsv') + lost
 idx = dict(v=1, n=tot, people=people)
 if old.get('people') != people or old.get('n') != tot:
     idx['t'] = int(__import__('time').time()); json.dump(idx, open(os.path.join(V, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

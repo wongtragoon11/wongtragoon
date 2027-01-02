@@ -129,7 +129,7 @@
 | 001170 | ui-manager.js | 597 | 21K | PATCH 10 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) ข้อความประจำวันแบบเรียลไทม์ + บันทึกการอัพเดท … / UCATS C_SYS,C_MAP,C_ITEM,C_SKILL,C_FIX _nm _nm() _nm() |
 | 001180 | world-system.js | 275 | 5K | PATCH 11 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) เขตปลอดภัยหน้าประตูแผนที่ จุดมาถึงของวงเวทย์เค… / ARR9 ARR_IMM,ARR_HOME,EYE_IMM,EYE_HOME nearB9 EYC9,ARC9 |
 | 001190 | ui-manager.js | 760 | 1K | TIPS.push() NEWS.push() |
-| 001200 | audio-engine.js | 71 | 753K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
+| 001200 | audio-engine.js | 71 | 755K | PATCH 13 AUDIO (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) คลังเสียงกลาง + ระบบเสียงจากไฟล์จริงผ่าน… |
 | 001210 | security-guard.js | 182 | 3K | PATCH 15 (เพิ่มต่อท้าย) ปลดล็อกเมนู GM ด้วยรหัสลับ (เก็บเฉพาะค่า Hash) + ปรับบาลานซ์ / MED_HOURS medBase GM_SALT,GM_HASH,GMK gmHash gmBtn |
 | 001220 | ui-manager.js | 773 | 1K | TIPS.push() NEWS.push() renderMob() |
 | 001230 | item-economy-system.js | 494 | 5K | PATCH 17 (เพิ่มต่อท้าย) เช็กอินรายวัน วงล้อโชคชะตา ใจยุทธ์ |
@@ -269,7 +269,7 @@
 | 002570 | src/modern/systems/housingSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/housingSystem.js |
 | 002580 | src/modern/systems/economySystem.js | ทั้งไฟล์ | 5K | ดึงไฟล์ src/modern/systems/economySystem.js |
 | 002590 | src/modern/systems/interactionSystem.js | ทั้งไฟล์ | 36K | ดึงไฟล์ src/modern/systems/interactionSystem.js |
-| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 148K | ดึงไฟล์ src/modern/systems/audioSystem.js |
+| 002600 | src/modern/systems/audioSystem.js | ทั้งไฟล์ | 149K | ดึงไฟล์ src/modern/systems/audioSystem.js |
 | 002610 | src/modern/systems/databaseSystem.js | ทั้งไฟล์ | 3K | ดึงไฟล์ src/modern/systems/databaseSystem.js |
 | 002620 | src/modern/systems/bodySystem.js | ทั้งไฟล์ | 44K | ดึงไฟล์ src/modern/systems/bodySystem.js |
 | 002630 | src/modern/systems/lifeSystem.js | ทั้งไฟล์ | 50K | ดึงไฟล์ src/modern/systems/lifeSystem.js |
@@ -356,12 +356,13 @@
 | 003305 | src/modern/systems/peopleAskSystem.js | ทั้งไฟล์ | 7K | ดึงไฟล์ src/modern/systems/peopleAskSystem.js |
 | 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 26K | ดึงไฟล์ src/modern/systems/poolSystem.js |
 | 003311 | src/modern/systems/seatSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/seatSystem.js |
-| 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 19K | ดึงไฟล์ src/modern/systems/tvSystem.js |
+| 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/tvSystem.js |
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
 | 003314 | src/modern/systems/bathSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/bathSystem.js |
 | 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
-| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
+| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
 | 003317 | src/modern/systems/sportSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/sportSystem.js |
+| 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/filmSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/lineSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)

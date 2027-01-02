@@ -7,7 +7,7 @@
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const DS=MW.sys.dist;if(!DS||!DS.arAt)throw new Error('ไม่มีระบบแผนที่');
  const D={err:0,go:0,fin:0,cut:0},U={iv:0,nT:0,nN:0};let G=null;
- const bad=(w,e)=>{D.err++;MW.er('sport',w,e)},tell=(t,i)=>MW.tell(t,i===undefined?1:i),AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,rnd=()=>Math.random();
+ const bad=(w,e)=>{D.err++;MW.er('sport',w,e)},tell=(t,i)=>{const V=MW.sys.serv;return MW.tell(V&&V.kT?V.kT(t):t,i===undefined?1:i)},AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,rnd=()=>Math.random();
  const net=c=>{try{if(HOOK.mpAct)HOOK.mpAct(c)}catch(e){}},sitOf=()=>{const L=LF();return L&&L.L?L.L.sit:null};
  /* เสียงข้างตัว pan -1 ซ้าย 1 ขวา  และเสียงตามตำแหน่งจริงในสนาม */
  const sd=(g,pan,gn,at,o)=>{try{const A=AUS(),q=A&&A.GRP9&&A.GRP9[g];if(!q)return;A.play('r_'+g+'_'+(1+Math.floor(rnd()*q[0])),Object.assign({g:gn===undefined?q[2]:gn,pan:Math.max(-1,Math.min(1,pan||0)),bus:'sfx',att:.004,rel:.05,at:at||0},o||{}))}catch(e){bad('เสียงกีฬา',e)}};
@@ -33,7 +33,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(g.st==='pow'){if(a==='enter')bowl.hit(pwNow());return true}return true},
   hit:p=>{const g=G,b=g.x+(rnd()-.5)*(p<.35?1:p>.92?1.9:.55),T=2700-1300*p;g.st='run';net('mwsxr');sd('mwsrol',b/4,.62,0,{dur:T/1000,loop:1,rel:.1});wait(T,()=>{const gut=Math.abs(b)>3.6,F=gut?[]:roll(b,p,g.P);if(gut)sd('mwput',Math.sign(b),.5);F.sort((i,j)=>PR[i]-PR[j]).forEach((i,k)=>sd('mwspin',PX[i]/3.5,.62,k*.045+rnd()*.05,{pr:.9+rnd()*.25}));if(F.length)net('mwsxp');F.forEach(i=>{g.P[i]=0});g.L.push(F.length);wait(900,()=>bowl.next(F.length,gut))})},
   next:(n,gut)=>{const g=G,up=g.P.filter(Boolean).length;let t=gut?'ลงราง':!up?(g.t===0?'สไตรก์':'สแปร์'):n?'ล้ม '+n:'ไม่โดน';g.t++;const last=g.f===10;if(!up&&(g.t===1||g.t===2||last))sd('mwsgol',0,.35);
-   let fin=false;if(last){const L10=g.L.slice(g.i10===undefined?(g.i10=g.L.length-1):g.i10),bonus=L10[0]===10||L10[0]+(L10[1]|0)===10;if(L10.length>=3||L10.length===2&&!bonus)fin=true;else if(!up)g.P.fill(1)}
+   let fin=false;if(last){const L10=g.L.slice(g.i10===undefined?(g.i10=g.L.length-1):g.i10),bonus=L10[0]===10||L10[0]+(L10[1]|0)===10;if(L10.length>=3||L10.length===2&&!bonus)fin=true;else if(!up){g.P.fill(1);g.t=0/* รอบ 401: พินตั้งใหม่ครบ ล้มหมดในลูกเดียวคือสไตรก์ ไม่ใช่สแปร์ */}}
    else if(!up||g.t>=2){g.f++;g.t=0;g.P.fill(1);if(g.f===10)g.i10=undefined}
    const nw=g.P.every(Boolean);if(fin)return end(t+' จบเกม ได้ '+score(g.L)+' แต้ม');g.st='pick';tell(t+(nw?' รวม '+score(g.L)+' เฟรม '+g.f+(g.f===10&&g.L.length>(g.i10===undefined?1e9:g.i10)?' โบนัส':''):' '+left9(g.P)))}};
  /* ---------- ชู้ตบาส ---------- */
