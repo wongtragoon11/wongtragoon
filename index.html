@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="ipo-why" content="หอทดสอบของโลกผู้ฝึกตน ไม่มีชั้นสุดท้าย มีรางวัลทุกชั้นและอันดับ">
-<meta name="ipo-build" content="1798902476886">
+<meta name="ipo-why" content="ตลาดประมูลของผู้เล่น ขายของได้ทุกชนิด เลือกรับหิน หยก หรือบาท">
+<meta name="ipo-build" content="1798903070481">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -39378,10 +39378,11 @@ try{(()=>{
  /* ---------- ต่อเข้ากับเกม ---------- */
  const setPut=()=>HOOK.setCat?HOOK.setCat('mkt',()=>N+(X.me.L.length?' ลงไว้ '+X.me.L.length:''),()=>{main().catch(e=>er('เปิดตลาด',e))},12):0;
  const API=Object.freeze({X,F,SN,SV,GL,NL,main,list,lot,sellM,goods,depo,worth,payS,claimS,claimG,pull,rx,EV,show,play,speak,line,nm,un,$,lf,num,hasQ,take,prune,vis,tick,nPut,gPut,ownM,arm,plugS,setPut,why,jade,perm,con});
- const plug=()=>{HOOK.mkt407=API};plug();F();arm();setPut();gPut();plugS();setTimeout(()=>{try{nPut();gPut()}catch(e){er('ข่าว',e)}},9000);
+ const gmPut=()=>{if(GMREG.some(x=>x&&x.a==='mkt407'))return 0;GMREG.push({t:'ตลาดประมูล เปิดปิด ค่าธรรมเนียม จำนวนที่ลงได้ ยกเลิกรายการ',a:'mkt407',f:()=>{mode='play';mn=null;ready().then(k=>{if(k)X.own?ownM():main()}).catch(e=>er('เมนูเจ้าของ',e))}});return 1};
+ const plug=()=>{HOOK.mkt407=API};plug();F();arm();setPut();gPut();gmPut();plugS();setTimeout(()=>{try{nPut();gPut()}catch(e){er('ข่าว',e)}},9000);
  /* ---------- ตัวกันและตัวซ่อม ---------- */
  const shape=()=>{const o=S.mkt407;return o===undefined||(o&&typeof o==='object'&&!Array.isArray(o)&&['v','g'].every(k=>o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&Object.keys(o[k]).every(i=>o[k][i]>0))&&(o.q===0||o.q===1))};
- grd({id:'mkt_plug',n:N+' ตัวเชื่อมกับเกมอยู่ครบ',chk:()=>HOOK.mkt407===API&&HOOK.setCat&&HOOK.setCat.has('mkt')?'':'ตัวเชื่อมหรือหมวดใน F6 หาย',fix:()=>{plug();setPut();plugS()}});
+ grd({id:'mkt_plug',n:N+' ตัวเชื่อมกับเกมอยู่ครบ',chk:()=>HOOK.mkt407===API&&HOOK.setCat&&HOOK.setCat.has('mkt')&&GMREG.some(x=>x&&x.a==='mkt407')?'':'ตัวเชื่อม หมวดใน F6 หรือเมนู F8 หาย',fix:()=>{plug();setPut();gmPut();plugS()}});
  grd({id:'mkt_save',n:N+' เลขใบในเซฟถูกรูปและไม่โตเกิน',chk:()=>!shape()?'เลขใบในเซฟเสีย':Object.keys(F().v).length+Object.keys(F().g).length>400?'เลขใบในเซฟโตเกิน':'',fix:()=>{F();pull()}});
  grd({id:'mkt_loop',n:N+' ลูปยังเดิน',chk:()=>{const t=Date.now(),g=t-(X.cg||t);X.cg=t;if(g>12000)X.ck=t;return t-Math.max(X.tk,X.ck||0)>12000?'ลูปหยุดเดิน':''},fix:arm});
  grd({id:'mkt_busy',n:N+' คำสั่งไม่ค้าง',chk:()=>{const t=Date.now();return(X.busy&&t-X.busy>40000)||(X.pp&&t-X.ask>60000)||X.qn>20?'คำสั่งค้าง':''},fix:()=>{X.busy=0;X.pp=null;X.qn=0;X.chain=null;X.bidN={}}});
