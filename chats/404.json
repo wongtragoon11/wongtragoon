@@ -6,11 +6,12 @@
   "FILE_MAP.md",
   "src/game/tower.js",
   "src/game/ui-manager.js",
+  "src/game/update-why.txt",
   "src/game/world-system.js",
   "tools/gate.js",
   "tools/tests-r209/r404/t_climb404.js"
  ],
- "t": 1798896146660,
+ "t": 1798896193372,
  "branch": "round404",
- "sha": "15ce3120f710"
+ "sha": "e992bf1294e3"
 }
