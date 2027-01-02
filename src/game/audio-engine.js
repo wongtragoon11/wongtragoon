@@ -462,7 +462,8 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: ตรวจทุกเสียง เสียงปลอมหรือเสียงสังเคราะห์ให้เอาออก ใช้เสียงจริงแทน)
     ทุกเสียงเป็นการบันทึกเสียงจริง ใบอนุญาต CC0 หรือสาธารณสมบัติ รายชื่อผู้บันทึกเสียงครบในไฟล์ sound-credits.md ที่ส่งมาพร้อมกับเกม และคลังเสียงจริงในเมนูผู้พัฒนา
      ชื่อแบบ DoorOpen1 หรือ footstep_wood_000 = ชุด Kenney (kenney.nl) / ชื่อขึ้นต้น r_ = เสียงบันทึกจริงชุดใหม่ เช่น r_st_grass_1 คือ เดินบนหญ้า แบบที่ 1
-    ข้อมูลเสียงอยู่ในแท็ก script ชนิด application/json ที่มี id ชื่อ sfxpack เป็น MP3 แบบ base64 ตอนเริ่มเกมแปลงเป็นไฟล์ในหน่วยความจำ (blob) เล่นได้ทันที
+    รอบ 406: เนื้อเสียงอยู่ในไฟล์ sfxm*.bin ก้อน sfxpack มีแต่ตำแหน่ง เพิ่มเสียงด้วยตัวฝังแบบเดิมแล้วรัน node build.js (tools/soundpack.js ย้ายออกให้เอง)
+    ข้อมูลเสียงอยู่ในแท็ก script ชนิด application/json ที่มี id ชื่อ sfxpack (เดิม) เป็น MP3 แบบ base64 ตอนเริ่มเกมแปลงเป็นไฟล์ในหน่วยความจำ (blob) เล่นได้ทันที
     ถอดรหัสเสียงเพื่อเล่นผ่าน Web Audio (ดังทันที ซ้ายขวาตามทิศได้):
      ชุดหลัก (KQ.eager) เสียงเท้าทุกพื้น เสียงเมนู เสียงของ เสียงต่อสู้ ถอดตอนผู้เล่นกดปุ่มครั้งแรก เสียงเท้าก่อน
      ที่เหลือ (เสียงอสูร ลูปน้ำและลม เสียงวิชา เสียงชีวิตในเขต) ถอดเมื่อใกล้จะได้ใช้ (knWant) เช่น เดินเข้าใกล้ลำธาร มีอสูรในเขต วิชาที่ติดตั้งไว้
@@ -516,9 +517,11 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   knSrc=t=>{if(!KNS.at.has(t))return t;let u=KNS.real.get(t);if(u)return u;try{u=URL.createObjectURL(knBlob(t));KNS.mk++;KNS.real.set(t,u);if(KNS.real.size>200){const k=KNS.real.keys().next().value;URL.revokeObjectURL(KNS.real.get(k));KNS.real.delete(k)}return u}catch(e){KNS.err++;return t}},
   /* ข้อมูลเสียงของป้าย ใช้ถอดรหัส ชุดทดสอบและเครื่องมือเรียก KN.src.data(KN.url[n]) ป้ายเปิดด้วย fetch ไม่ได้ (B328-04) */
   knData=KNS.data=async t=>{const a=KNS.at.get(t);return !a?null:a.length===1?a[0].slice().buffer:knBlob(t).arrayBuffer()};
+ /* รอบ 406: เนื้อเสียงอยู่ในไฟล์ sfxm*.bin ที่ตัวโหลด (loader 000030 XM) โหลดครบก่อนเริ่มเกม ก้อน sfxpack กับ muspack มีแต่ตำแหน่ง [ชุด เริ่ม ยาว] คืนข้อมูลเสียง หรือว่างเมื่อไม่มีหรือเกินขอบเขต */
+ const knRef=a=>{const X=window.__PKM,B=X&&X.buf[a[0]];return B&&a[1]>=0&&a[2]>0&&a[1]+a[2]<=B.length?B.subarray(a[1],a[1]+a[2]):null};KNS.ref=knRef;KNS.rf=new Map();/* rf ชื่อเสียง -> [ชุด เริ่ม ยาว] ตัวซ่อมใช้ผูกกลับ (sound-late.js) */
  try{const el=document.getElementById('sfxpack'),P=el?JSON.parse(el.textContent||'null'):null;
-  if(P&&typeof P==='object'){Object.keys(P).forEach(n=>{const it=P[n];if(!it||typeof it.b!=='string'){KN.bad.push('ข้อมูลเสียง '+n+' เสีย');return}
-    try{let u8=null;if(typeof Uint8Array.fromBase64==='function')u8=Uint8Array.fromBase64(it.b);/* รอบ 328: เบราว์เซอร์รุ่นใหม่ถอดให้เองเร็วกว่าราว 10 เท่า รุ่นเก่าใช้ทางเดิม */else{const bin=atob(it.b);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)}KN.bytes[n]=u8;KN.dur[n]=+it.d||.5;KN.lp[n]=(Array.isArray(it.l)&&it.l.length===2&&it.l.every(Number.isFinite)&&it.l[1]>it.l[0])?it.l:null;
+  if(P&&typeof P==='object'){Object.keys(P).forEach(n=>{const it=P[n];if(!it||(typeof it.b!=='string'&&!(it.n>0))){KN.bad.push('ข้อมูลเสียง '+n+' เสีย');return}
+    try{let u8=null;if(typeof it.b!=='string'){u8=knRef([it.p,it.o,it.n]);if(!u8){KN.bad.push('เสียง '+n+' ไม่มีในชุดเสียงหลัก');return}KNS.rf.set(n,[it.p,it.o,it.n])/* รอบ 406: ช่องมองเข้าไปในชุดที่โหลดมา ไม่คัดลอก */}else if(typeof Uint8Array.fromBase64==='function')u8=Uint8Array.fromBase64(it.b);/* รอบ 328: เบราว์เซอร์รุ่นใหม่ถอดให้เองเร็วกว่าราว 10 เท่า รุ่นเก่าใช้ทางเดิม */else{const bin=atob(it.b);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)}KN.bytes[n]=u8;KN.dur[n]=+it.d||.5;KN.lp[n]=(Array.isArray(it.l)&&it.l.length===2&&it.l.every(Number.isFinite)&&it.l[1]>it.l[0])?it.l:null;
      KN.url[n]=knPut(n,[u8]);KN.n++}catch(e){KN.bad.push('ข้อมูลเสียง '+n+' อ่านไม่ได้')}});Object.keys(P).forEach(rkPut);
    /* รอบ 188: รวมชุดเสียงเสริม (เสียงบันทึกจริง FilmCow ชุด Recorded) ที่ตัวโหลดอ่านจากไฟล์ sfx188*.bin ไว้ก่อนเริ่มเกม ชื่อต่อจากชุดเดิม จึงเข้าชุดเดิมเองทุกที่ ข้อมูลดิบไม่เก็บไว้ (คืนหน่วยความจำ) */try{const X=window.__SFXX,M=X&&X.man;EXT188.t=Date.now();if(M&&Array.isArray(M.packs)&&Array.isArray(M.e)){EXT188.packs=M.packs.length;EXT188.by=String(M.by||'');const SR=Array.isArray(M.src)?M.src:[];
      /* รอบ 325 (B325-02): ผูกได้ทุกเวลา on = เลขชุดที่ผูกในรอบนี้ เดิมชุดที่มาหลังเกมเริ่มถูกทิ้ง รอเข้าเกมครั้งหน้า */
@@ -807,7 +810,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   try{const c=getAC();
    for(const ins of Object.keys(MPK)){const L=MUS.buf[ins]=MUS.buf[ins]||[];
     for(const nt of Object.keys(MPK[ins])){if(L.some(x=>x.nt===nt))continue;
-     try{const bin=atob(MPK[ins][nt]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+     try{const m9=MPK[ins][nt];let u8=null;if(Array.isArray(m9)){u8=knRef(m9);if(!u8)throw new Error('ไม่มีในชุดเสียงหลัก');u8=u8.slice()/* ต้องคัดลอก ตัวถอดรหัสยึดข้อมูลทั้งก้อน ส่งช่องมองเข้าไปตรงๆ เสียงอื่นในชุดหายหมด */}else{const bin=atob(m9);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i)}
       const b=await new Promise((ok,no)=>{const p=c.decodeAudioData(u8.buffer,ok,no);if(p&&p.catch)p.catch(no)});
       L.push({nt,m:n2m(nt),b,off:onsetOf(b)});MUS.ok++;const fi=MUS.fail.indexOf(ins+':'+nt);if(fi>=0)MUS.fail.splice(fi,1)}
      catch(e){if(!MUS.fail.includes(ins+':'+nt))MUS.fail.push(ins+':'+nt)}}
@@ -4858,21 +4861,21 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),gone=q=>q.ok||q.bad>=3||q.nf>=5,dead=q=>q.lz||gone(q);
  const tag=id=>{const el=document.getElementById(id);let m=null;try{m=el?JSON.parse(el.textContent||'null'):null}catch(e){PK.last='รายการ '+id+' เสีย'}try{if(el)el.textContent=''}catch(e){}return m};
  const fnv=u8=>{let h=0x811c9dc5;for(let i=0;i<u8.length;i+=7){h^=u8[i];h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')},good=(u8,p)=>u8.length===p.n&&fnv(u8)===p.h;
- /* หนึ่งครั้งของหนึ่งชุด คืนข้อมูลทั้งไฟล์ หรือโยนเหตุที่ไม่ได้ q.L กับ q.n คือส่วนที่โหลดได้แล้ว */
+ /* หนึ่งครั้งของหนึ่งชุด คืนข้อมูลทั้งไฟล์ หรือโยนเหตุที่ไม่ได้ q.b กับ q.n คือที่เก็บเต็มขนาดกับจำนวนที่ได้แล้ว รอบ 406: เขียนลงที่เดียวเลย เดิมเก็บเป็นชิ้นแล้วต่อใหม่ตอนจบ ใช้หน่วยความจำสองเท่าชั่วขณะ */
  const get=async q=>{const p=q.p,u=p.f+'?v='+p.h;
   if(q.C&&!q.c){q.c=1;try{const r=await q.C.match(u);if(r){const b=new Uint8Array(await r.arrayBuffer());if(good(b,p)){q.X.from+='c';return b}await q.C.delete(u)}}catch(e){}}
-  const ac=typeof AbortController==='function'?new AbortController():null;let tm=0,cut=0;const n0=q.n,lim=PK.stall*Math.pow(2,Math.min(4,q.st)),arm=()=>{PK.at=Date.now();clearTimeout(tm);if(ac)tm=setTimeout(()=>{cut=1;PK.tw++;ac.abort()},lim)},zero=()=>{q.L=[];q.n=0};
+  const ac=typeof AbortController==='function'?new AbortController():null;let tm=0,cut=0;const n0=q.n,lim=PK.stall*Math.pow(2,Math.min(4,q.st)),arm=()=>{PK.at=Date.now();clearTimeout(tm);if(ac)tm=setTimeout(()=>{cut=1;PK.tw++;ac.abort()},lim)},zero=()=>{q.b=null;q.n=0},put=v=>{if(q.n+v.length>p.n){zero();q.bad++;try{if(ac)ac.abort()}catch(e){}throw new Error('ขนาดไม่ตรง เกิน '+p.n)}if(!q.b)q.b=new Uint8Array(p.n);q.b.set(v,q.n);q.n+=v.length};
   try{arm();const o=ac?{signal:ac.signal}:{};if(q.n)o.headers={Range:'bytes='+q.n+'-'};PK.try++;const r=await fetch(u,o);
    if(!r.ok){if(r.status===416){zero();q.bad++}throw new Error('HTTP '+r.status)}
    /* ขนาดที่เว็บบอกไม่ตรงกับเกมรุ่นนี้ เลิกก่อนโหลด ไม่เปลืองเน็ตผู้เล่น */
    const tot=r.status===206?+String(r.headers.get('content-range')||'').split('/')[1]:r.headers.get('content-encoding')?0:+(r.headers.get('content-length')||0);if(tot>0&&tot!==p.n){zero();q.bad++;try{if(ac)ac.abort()}catch(e){}throw new Error('ขนาดไม่ตรง '+tot)}
    if(q.n){if(r.status===206)PK.rs++;else zero()}
-   if(r.body&&r.body.getReader){const d=r.body.getReader();for(;;){const z=await d.read();if(z.done)break;arm();q.L.push(z.value);q.n+=z.value.length;if(q===PK.G[0]){X9.pc=Math.min(99,Math.floor(q.n*100/p.n));if(X9.t1&&!X9.onPack)X9.t1=0/* ลองใหม่แล้วได้ข้อมูล ผู้เล่นยังไม่เข้าเกม ให้หน้าเข้าเกมรอชุดนี้ต่อ (ไม่เกิน 45 วินาทีเท่าเดิม) */}}}
-   else{const b=new Uint8Array(await r.arrayBuffer());q.L.push(b);q.n+=b.length}
+   if(r.body&&r.body.getReader){const d=r.body.getReader();for(;;){const z=await d.read();if(z.done)break;arm();put(z.value);if(q===PK.G[0]){X9.pc=Math.min(99,Math.floor(q.n*100/p.n));if(X9.t1&&!X9.onPack)X9.t1=0/* ลองใหม่แล้วได้ข้อมูล ผู้เล่นยังไม่เข้าเกม ให้หน้าเข้าเกมรอชุดนี้ต่อ (ไม่เกิน 45 วินาทีเท่าเดิม) */}}}
+   else put(new Uint8Array(await r.arrayBuffer()))
   }catch(e){if(cut){q.st=q.n>n0?0:q.st+1;throw new Error('เงียบเกิน '+Math.round(lim/1000)+' วินาที')}throw e}finally{clearTimeout(tm)}
   if(q.n<p.n)throw new Error('ขาดกลางทาง '+q.n);
-  const b=new Uint8Array(q.n);let k=0;q.L.forEach(z=>{b.set(z,k);k+=z.length});zero();if(!good(b,p)){q.bad++;throw new Error(b.length!==p.n?'ขนาดไม่ตรง '+b.length:'ข้อมูลไม่ตรง')}
-  if(q.C)try{q.C.put(u,new Response(b.slice(0),{headers:{'Content-Type':'application/octet-stream'}})).catch(()=>{})}catch(e){}
+  const b=q.b;zero();if(!good(b,p)){q.bad++;throw new Error('ข้อมูลไม่ตรง')}
+  if(q.C)try{q.C.put(u,new Response(b/* เบราว์เซอร์คัดลอกให้เองตามมาตรฐาน */,{headers:{'Content-Type':'application/octet-stream'}})).catch(()=>{})}catch(e){}
   q.X.from+='n';return b};
  const one=async q=>{PK.on=q.p.f;let ok=0;try{const b=await get(q);if(window.__BT341)await window.__BT341.idle();/* รอบ 341: เกมกำลังเริ่มทีละช่วง รอให้ครบก่อนค่อยผูก */ok=q.ok=1;q.m='';if(q.X===X9){X9.blob[q.i]=new Blob([b]);if(q.i)X9.bedok++;else{X9.ok=1;X9.pc=100}}else{X8.buf[q.i]=b.buffer;X8.ok=PK.G.every(z=>z.X!==X8||z.ok)?1:0}
    try{if(q.X.onPack)q.X.onPack(q.i)}catch(e){PK.err++;PK.last='ผูก '+q.p.f+' '+e.message}}
@@ -4880,18 +4883,41 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
   PK.on='';PK.at=Date.now();q.X.miss=PK.G.filter(z=>z.X===q.X&&z.m).map(z=>z.m)[0]||'';return ok};
  /* t1 = หน้าเข้าเกมไม่ต้องรอชุดนี้แล้ว: ได้ครบแล้ว หรือลองเร็วครบ 3 ครั้งแล้วยังไม่ได้ */
  const past=q=>dead(q)||q.k>=3,t1=()=>{const n=Date.now(),of=X=>PK.G.filter(q=>q.X===X);if(of(X9).slice(0,1).every(past))X9.t1=X9.t1||n;if(of(X8).every(past))X8.t1=X8.t1||n};
+ /* ===== รอบ 406: ชุดเสียงหลัก (sfxm*.bin) เดิมฝังเป็นตัวอักษรใน index.html =====
+    รายการชุดอยู่ในก้อน sfxm ของหน้าเว็บ ชื่อไฟล์มาจากเนื้อไฟล์ เปลี่ยนรุ่นเกมแล้วเสียงเดิมไม่ต้องโหลดใหม่ เก็บในเครื่องแยกจากชุดอื่น
+    โหลดก่อนทุกชุด พร้อมกัน 3 ไฟล์ ใช้ get ตัวเดียวกับชุดอื่น (ต่อจากจุดที่ขาด ตัดเมื่อเงียบ ตรวจขนาดกับค่า h) ไม่เลิกลองเพราะเน็ต เลิกเมื่อไฟล์บนเว็บไม่ใช่ของรุ่นนี้เท่านั้น
+    เกมเริ่มได้เมื่อครบทุกไฟล์เหมือนเดิม (ตัวเริ่มเกมเรียก XM.gate) โค้ดเกมจึงเห็นเสียงครบตั้งแต่บรรทัดแรก ไม่มีเสียงไหนมาทีหลัง
+    ep เลขรอบของตัวโหลด ตัวเฝ้าพบว่าไม่ขยับนานเกินที่ตัวตัดควรทำงานแล้ว เพิ่มเลขรอบแล้วเริ่มใหม่ rk จำนวนครั้งที่เริ่มใหม่ */
+ const XM=window.__PKM={man:null,G:[],buf:[],ok:0,dead:'',miss:'',t0:Date.now(),t1:0,from:'',ep:0,rk:0,hang:90000,par:3,zz:[],say:null};XM.done=new Promise(r=>{XM.yes=r});
+ XM.pc=()=>{let a=0,b=0;XM.G.forEach(q=>{a+=q.ok?q.p.n:Math.min(q.n,q.p.n);b+=q.p.n});return b?Math.min(XM.ok?100:99,Math.floor(a*100/b)):0};
+ XM.go=()=>{const ep=++XM.ep;XM.G=XM.G.map(q=>q.ok?q:Object.assign({},q,{b:q.b&&q.b.slice(),run:0}));/* ตัวเก่าที่ยังค้างเขียนลงของตัวเองเท่านั้น ไม่ปนกับรอบใหม่ */const left=()=>XM.G.filter(q=>!q.ok);
+  const nap=ms=>new Promise(r=>{const f=()=>{clearTimeout(t);XM.zz=XM.zz.filter(z=>z!==f);r()},t=setTimeout(f,ms);XM.zz.push(f)});
+  const run=async()=>{while(ep===XM.ep&&!XM.dead){const q=XM.G.find(z=>!z.ok&&!z.run);if(!q)return;q.run=1;
+    try{const b=await get(q);if(ep!==XM.ep)return;XM.buf[q.i]=b;q.ok=1;q.m='';q.k=0;if(!left().length){XM.ok=1;XM.miss='';XM.t1=Date.now();XM.yes(1)}}
+    catch(e){if(ep!==XM.ep)return;q.run=0;q.m=q.p.f+' '+String(e&&e.message||e);XM.miss=q.m;if(/^HTTP 404/.test(q.m.slice(q.p.f.length+1)))q.nf++;if(gone(q)){XM.dead=q.m;XM.zz.slice().forEach(f=>f());return}q.k++;await nap(q.k<3?700*q.k:Math.min(30,5*(q.k-2))*1000)}}};
+  for(let i=0;i<XM.par;i++)run()};
+ /* อ่านชุดที่ i ใหม่ทั้งไฟล์ จากที่เก็บในเครื่องก่อน ไม่มีจึงโหลด ตัวซ่อมในเกมเรียกเมื่อเนื้อเสียงในหน่วยความจำหาย */
+ XM.mend=async i=>{const q=XM.G[i];if(!q||q.fx)return 0;q.fx=1;try{q.c=0;q.n=0;q.b=null;XM.buf[i]=await get(q);XM.rm=(XM.rm|0)+1;return 1}catch(e){XM.miss=q.p.f+' '+(e&&e.message||e);return 0}finally{q.fx=0}};
+ /* ตัวเฝ้าของตัวเอง เกมยังไม่เริ่มจึงใช้ตัวเฝ้าในเกมไม่ได้ ขยับล่าสุดดูจาก PK.at ที่ get จดทุกครั้งที่ได้ข้อมูล หน้าที่ซ่อนอยู่เบราว์เซอร์พักเอง ไม่นับ */
+ XM.iv=setInterval(()=>{if(XM.ok||XM.dead){clearInterval(XM.iv);return}if(!XM.G.length||document.hidden){XM.seen=Date.now();return}if(Date.now()-Math.max(PK.at,XM.seen||0)>XM.hang){XM.rk++;PK.at=Date.now();XM.go()}},5000);
+ /* ตัวเริ่มเกมรอที่นี่ก่อนเปิดเกม say บอกผู้เล่น ok คืนค่าเท็จเมื่อผู้เล่นกดเข้าใหม่  ไฟล์เสียงของรุ่นนี้ไม่อยู่บนเว็บแล้ว: มีรุ่นใหม่ให้เปิดรุ่นใหม่ ไม่มีให้ตัวถอยรุ่นจัดการ (รอบ 395) */
+ XM.gate=async(say,ok)=>{if(!XM.man||XM.ok)return;let lt=0,lp=-1,mv=Date.now();const t0=Date.now();
+  while(!XM.ok&&!XM.dead&&ok()){const n=Date.now(),p=XM.pc();if(p!==lp&&(lp<0||p>=lp+10||n-lt>8000)&&n-lt>3000&&n-t0>400){lt=n;lp=p;mv=n;say('กำลังโหลดเสียงของเกม '+p+' เปอร์เซ็นต์ รอสักครู่')}else if(n-mv>20000&&n-lt>20000){lt=n;say('กำลังโหลดเสียงของเกมต่อให้เอง เน็ตช้าหรือหลุด ได้แล้ว '+p+' เปอร์เซ็นต์')}await wait(120)}
+  if(XM.ok||!XM.dead||!ok())return;const B=window.ipoBoot;if(!B||!B.build||B.pv)return;let nb='';try{nb=await B.build('')}catch(e){}
+  if(/^\d{13}$/.test(nb)&&nb!==B.b){say('กำลังเปิดเกมรุ่นล่าสุดให้');await wait(1500);location.replace(location.pathname+'?v='+Date.now());await wait(20000);return}
+  B.send('x','load','ชุดเสียงหลัก '+XM.dead);await wait(20000)};
  /* ตัวเดินคิว ทีละชุด หยิบชุดที่จำเป็นที่สุดที่ถึงเวลาลอง เรียกซ้ำได้ ไม่วนซ้อน จบเมื่อครบหรือเลิกลองทุกชุด */
  PK.go=async()=>{if(PK.bz)return;PK.bz=1;try{for(;;){const L=PK.G.filter(q=>!dead(q));if(!L.length)break;const now=Date.now(),q=L.find(z=>z.at<=now);
     if(!q){const at=Math.min(...L.map(z=>z.at));await new Promise(r=>{const f=()=>{clearTimeout(t);PK.wake=null;PK.nx=0;r()},t=setTimeout(f,Math.max(50,at-now));PK.nx=at;PK.wake=f});continue}
     if(await one(q)){PK.G.forEach(z=>{z.at=0;z.k=Math.min(z.k,3)});t1();continue}
     q.k=q.nf?Math.max(3,q.k+1):q.k+1;t1();if(q.k<3)await wait(700*q.k);else q.at=Date.now()+PK.nap[Math.min(q.k-3,PK.nap.length-1)]*1000}}catch(e){PK.err++;PK.last=String(e&&e.message||e)}PK.bz=0;PK.at=Date.now()};
  /* รอบ 326: ชุดที่มีธง lz ไม่อยู่ในคิวตอนเปิดหน้า คนที่ไม่ได้ใช้ไม่ต้องโหลด ใครต้องใช้เรียก PK.want(ชื่อไฟล์) โหลดเป็นสายของตัวเอง ไม่รอชุดใหญ่ที่กำลังมา ขาดแล้วต่อจากเดิม ลองใหม่ห่างขึ้นเรื่อยๆ เรียกซ้ำได้ คืน ok มาแล้ว wait กำลังมา bad เลิกลองแล้ว */
- PK.want=f=>{const q=PK.G.find(z=>z.lz&&z.p.f===f);if(!q)return PK.G.length?'bad':'wait';if(q.ok)return 'ok';if(gone(q)){const n=Date.now();if(!q.gt)q.gt=n;if(n-q.gt<15000)return 'bad';q.gt=q.bad=q.nf=q.k=q.n=0;q.L=[]}/* เลิกลองไปแล้วเกิน 15 วินาที คนกดใช้อีกครั้ง เริ่มลองใหม่ตั้งแต่ต้น */if(!q.run){q.run=1;(async()=>{try{while(!gone(q)){if(await one(q))break;q.k++;await wait(Math.min(30000,600*q.k*q.k))}}catch(e){PK.err++;PK.last=String(e&&e.message||e)}q.run=0})()}return 'wait'};
- const wk=()=>{PK.G.forEach(q=>{q.at=0});if(PK.wake)PK.wake()};addEventListener('online',wk);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wk()});
- (async()=>{try{const m9=tag('sfx189'),m8=tag('sfxext'),k9=!!m9&&Array.isArray(m9.packs),k8=!!m8&&Array.isArray(m8.packs)&&Array.isArray(m8.e);if(k9)X9.man=m9;else X9.miss='ไม่มีรายการชุดเสียงประจำ';if(k8)X8.man=m8;else X8.miss='ไม่มีรายการเสียงเสริม';
+ PK.want=f=>{const q=PK.G.find(z=>z.lz&&z.p.f===f);if(!q)return PK.G.length?'bad':'wait';if(q.ok)return 'ok';if(gone(q)){const n=Date.now();if(!q.gt)q.gt=n;if(n-q.gt<15000)return 'bad';q.gt=q.bad=q.nf=q.k=q.n=0;q.b=null}/* เลิกลองไปแล้วเกิน 15 วินาที คนกดใช้อีกครั้ง เริ่มลองใหม่ตั้งแต่ต้น */if(!q.run){q.run=1;(async()=>{try{while(!gone(q)){if(await one(q))break;q.k++;await wait(Math.min(30000,600*q.k*q.k))}}catch(e){PK.err++;PK.last=String(e&&e.message||e)}q.run=0})()}return 'wait'};
+ const wk=()=>{PK.G.forEach(q=>{q.at=0});if(PK.wake)PK.wake();XM.zz.slice().forEach(f=>f())};addEventListener('online',wk);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wk()});
+ (async()=>{try{const m0=tag('sfxm'),km=!!m0&&Array.isArray(m0.packs)&&m0.packs.length>0,mM=km?{packs:m0.packs.map(a=>({f:a[0],n:a[1],h:a[2]}))}:null;if(km)XM.man=mM;else{XM.miss='ไม่มีรายการชุดเสียงหลัก';XM.ok=1;XM.yes(1)}/* ไม่มีรายการ = เสียงฝังอยู่ในหน้าแบบเดิม (ไฟล์ทดสอบ) */const m9=tag('sfx189'),m8=tag('sfxext'),k9=!!m9&&Array.isArray(m9.packs),k8=!!m8&&Array.isArray(m8.packs)&&Array.isArray(m8.e);if(k9)X9.man=m9;else X9.miss='ไม่มีรายการชุดเสียงประจำ';if(k8)X8.man=m8;else X8.miss='ไม่มีรายการเสียงเสริม';
    /* ที่เก็บในเครื่อง: เปิดแล้วลบไฟล์ของเกมรุ่นเก่าออกก่อนโหลดของใหม่ */
    const box=async(n,m)=>{try{if(!m||!window.caches)return null;const C=await caches.open(n),want=new Set(m.packs.map(p=>new URL(p.f+'?v='+p.h,location.href).href));C.keys().then(L=>L.forEach(r=>{if(!want.has(r.url))C.delete(r)})).catch(()=>{});return C}catch(e){return null}};
-   const mk=(X,m,C)=>m?m.packs.map((p,i)=>({X,p,i,C,lz:p.lz?1:0,run:0,c:0,L:[],n:0,bad:0,nf:0,st:0,ok:0,k:0,at:0,m:''})):[],A=mk(X9,k9&&m9,await box('sfx189',k9&&m9)),B=mk(X8,k8&&m8,await box('sfx188',k8&&m8));PK.G=A.slice(0,1).concat(B,A.slice(1));t1();await PK.go()
-  }catch(e){PK.err++;PK.last=String(e&&e.message||e);X9.miss=X9.miss||PK.last;X8.miss=X8.miss||PK.last;X9.t1=X9.t1||Date.now();X8.t1=X8.t1||Date.now()}})()}
+   const mk=(X,m,C)=>m?m.packs.map((p,i)=>({X,p,i,C,lz:p.lz?1:0,run:0,c:0,b:null,n:0,bad:0,nf:0,st:0,ok:0,k:0,at:0,m:''})):[],A=mk(X9,k9&&m9,await box('sfx189',k9&&m9)),B=mk(X8,k8&&m8,await box('sfx188',k8&&m8));PK.G=A.slice(0,1).concat(B,A.slice(1));t1();if(km){XM.G=mk(XM,mM,await box('sfxm',mM));PK.at=Date.now();XM.go();while(!XM.ok&&!XM.dead)await Promise.race([XM.done,wait(500)])}await PK.go()
+  }catch(e){PK.err++;PK.last=String(e&&e.message||e);if(!XM.G.length&&XM.man&&!XM.ok)XM.dead=PK.last;X9.miss=X9.miss||PK.last;X8.miss=X8.miss||PK.last;X9.t1=X9.t1||Date.now();X8.t1=X8.t1||Date.now()}})()}
 
 //#endregion [loader 000030]

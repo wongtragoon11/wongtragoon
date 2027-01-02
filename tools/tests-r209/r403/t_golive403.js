@@ -1,6 +1,6 @@
 'use strict';
 // รอบ 403: เครื่องมือขึ้นเว็บให้บอทชิมรุ่นใหม่บนเว็บจริงก่อนเปิดให้ผู้เล่น ทดสอบกับคลังจำลองในเครื่อง ไม่แตะ GitHub จริง ไม่ประกาศจริง ไม่เปิดเกม ราว 20 วินาที (ตัวแทนแบบเดียวกับ r283/t_golive283.js)
-// ใช้: node tools/tests-r209/r403/t_golive403.js    ต้องขึ้นว่า ผ่าน 13 ไม่ผ่าน 0
+// ใช้: node tools/tests-r209/r403/t_golive403.js    ต้องขึ้นว่า ผ่าน 14 ไม่ผ่าน 0
 const cp = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const REPO = path.join(__dirname, '..', '..', '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'golive403-')), W = path.join(TMP, 'c'), LOG = path.join(TMP, 'log'), CFG = path.join(TMP, 'cfg.json'), STUB = path.join(TMP, 'stub.js');
 const env = Object.assign({}, process.env, { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', IPO_GOLIVE_STUB: STUB });
@@ -37,7 +37,9 @@ try {
   // ---------- หมดเวลาของคำสั่งเดียว ----------
   w('index.html', pg(V(6))); git('commit', '-qam', 'g'); r = run({ st: st(V(5), 9), taste: ['run'] }); const c6 = main(), held = r.code === 3 && at('index.html') === pg(V(5)) && at('next/index.html') === pg(V(6)) && !r.log.some(x => x[1] === 'tools/board.js main back') && r.out.includes('สั่งซ้ำคำสั่งเดิม'); r = run({ st: st(V(5), 9), off: 0, taste: ['pass'] }, [], { T_ADD: '600000' }); T('ง1 บอทยังเล่นไม่เสร็จ ออกก่อนโดยไม่คืนคิว สั่งซ้ำแล้วรอต่องานเดิม ไม่ชิมใหม่ ไม่วางใหม่ ผ่านแล้วขึ้น', held && r.code === 0 && cnt(r, 'taste') === 0 && git('rev-list', '--parents', '-n', '1', main()).includes(c6) && at('index.html') === pg(V(6)) && at('next/index.html') === null, [held, r.code, r.out]); sync();
   w('index.html', pg(V(7))); git('commit', '-qam', 'h'); const t6 = tree(main()); r = run({ st: st(V(6), 9), web: 'failure' }); T('ง2 เว็บสร้างรุ่นที่จะชิมไม่ได้ เอาออก ไม่ประกาศ', r.code === 1 && !cnt(r, 'announce') && !cnt(r, 'taste') && at('next/index.html') === null && at('index.html') === pg(V(6)), [r.code, r.out]); git('reset', '-q', '--hard', 'HEAD~1'); git('fetch', '-q', 'origin', 'main'); git('merge', '-q', '-m', 'm', 'origin/main');
+  // ---------- รุ่นก่อนหน้าที่เก็บไว้ต้องเป็นรุ่นที่ผู้เล่นใช้อยู่ก่อนขึ้น แม้หน้าสถานะเห็นรุ่นที่บอทชิมไปแล้ว (B406-02) ----------
+  sync(); w('index.html', pg(V(8))); git('commit', '-qam', 'k'); r = run({ st: st(V(6), 9), taste: ['run'] }); const h8 = r.code === 3; r = run({ st: st(V(8), 2), off: 0, taste: ['pass'] }, [], { T_ADD: '600000' }); T('ง4 ชิมแล้วสั่งซ้ำ รุ่นก่อนหน้าที่เก็บคือรุ่นที่ผู้เล่นใช้ก่อนขึ้น ไม่ใช่รุ่นเก่ากว่านั้น', h8 && r.code === 0 && at('index.html') === pg(V(8)) && at('prev.html') === pg(V(6)), [h8, r.code, String(at('prev.html')).slice(0, 80), r.out]); sync();
   // ---------- ไม่ต้องชิม ----------
-  w('server/x.js', '2'); w('docs/a.md', '3'); git('commit', '-qam', 'i'); r = run({ st: st(V(6), 9) }); T('ง3 แก้แค่เซิร์ฟเวอร์กับเอกสาร ไม่ต้องชิม', r.code === 0 && cnt(r, 'taste') === 0 && r.out.includes('ไม่ต้องชิม'), [r.code, r.out]);
+  w('server/x.js', '2'); w('docs/a.md', '3'); git('commit', '-qam', 'i'); r = run({ st: st(V(8), 9) }); T('ง3 แก้แค่เซิร์ฟเวอร์กับเอกสาร ไม่ต้องชิม', r.code === 0 && cnt(r, 'taste') === 0 && r.out.includes('ไม่ต้องชิม'), [r.code, r.out]);
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 console.log('== รอบ 403 บอทชิมก่อนขึ้นเว็บ ผ่าน ' + ok + ' ไม่ผ่าน ' + bad); process.exit(bad ? 1 : 0);
