@@ -2900,6 +2900,9 @@ r_mwgetup_1	d4108fede24ae216693e751cdcd3843e	เดิม	other		0.96	-24.1	-43.
 r_mwgrind_1	5a959259414b57499d08fcad425adc04	เดิม	other		3.12	-19.0	-19.0	16406			297	71ec514f5c
 r_mwgrind_2	53a02b73c6f287faa7e23991776677e3	เดิม	other		4.62	-13.8	-13.8	16481			297	465e562146
 r_mwgulp_1	de5c9531439b38d9005594df068b9d99	เดิม	other		0.44	-23.4	-24.7	1620			297	afca0c0490
+r_mwharr_1	0bf2f1ef97649f84705bff74a0f82ae1	ผ่าน	amb	รถไฟความเร็วสูงเข้าจอดที่ชานชาลา	12.15	-15.0	-15.4	7863	Subway, metro, underground / Train wheels squealing / Train / Railroad car, train wagon / Rail transport	Train|Rail transport|Train wheels squealing|Railroad car	397	f3e17e6af4
+r_mwhin_1	f1211f5b2dc5525dcc3678886cae3363	ผ่าน	loop	ในตู้รถไฟความเร็วสูงตอนวิ่ง	6.10	-9.0	-14.7	848	Boiling / Air conditioning / Fixed-wing aircraft, airplane / Aircraft / White noise	Vehicle|Train|Rail transport|Aircraft	397	41bd58b61e
+r_mwhlvo_1	00c8a4426bfd0b310adab2a60055cec9	ผ่าน	amb	รถไฟความเร็วสูงแล่นออกจากชานชาลา	5.19	-14.6	-16.1	5209	Subway, metro, underground / Train / Railroad car, train wagon / Rail transport / Sliding door	Train|Rail transport|Subway|Railroad car	397	3c60f78ec6
 r_mwhotw_1	6607dff4523a9fdf2cf0a5da39def90b	เดิม	other		4.41	-20.5	-20.7	8426			297	f29686e104
 r_mwice_1	6cb3e5a9a70e9b28e8200f739796a4df	เดิม	other		1.25	-21.7	-21.8	5775			297	0df51916c9
 r_mwice_2	76b7d9d22da2bcd18d82f72f44bd3b49	เดิม	other		0.87	-21.7	-23.1	6089			297	83af3da461
