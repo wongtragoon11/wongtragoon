@@ -233,5 +233,6 @@ try{(()=>{
 //#include [game 003314] src/modern/systems/bathSystem.js
 //#include [game 003315] src/modern/systems/kitchenSystem.js
 //#include [game 003316] src/modern/systems/serviceSystem.js
+//#include [game 003317] src/modern/systems/sportSystem.js
 // รอบ 390: รถไฟฟ้า รถไฟความเร็วสูง และรถไฟราง ต่อถึงทุกแผนที่ (กฎเหล็กข้อ 65) ต้องโหลดหลังตัวสร้างเมือง รถไฟเดิม และเมืองหลวง
 //#include [game 003320] src/modern/systems/lineSystem.js
