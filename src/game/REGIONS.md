@@ -364,7 +364,7 @@
 | 003317 | src/modern/systems/sportSystem.js | ทั้งไฟล์ | 28K | ดึงไฟล์ src/modern/systems/sportSystem.js |
 | 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/filmSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/lineSystem.js |
-| 003330 | tower.js | 7 | 27K | รอบ 404: หอทดสอบไม่มีชั้นสุดท้าย วันละครั้ง รางวัลทุกชั้น อันดับและประกาศ / TWT404 tw404Core HOOK.tw404 |
+| 003330 | tower.js | 7 | 28K | รอบ 404: หอทดสอบไม่มีชั้นสุดท้าย วันละครั้ง รางวัลทุกชั้น อันดับและประกาศ / TWT404 tw404Core HOOK.tw404 |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
