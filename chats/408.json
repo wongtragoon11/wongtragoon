@@ -43,12 +43,16 @@
   "tools/tests-r209/r408/t_heavy408.js",
   "tools/tests-r209/r408/t_line408.js",
   "tools/tests-r209/r408/t_swallow408.js",
+  "CLAUDE.md",
+  "FILE_MAP.md",
   "server/src/watch.js",
   "server/test/t_watch271.js",
+  "src/game/update-why.txt",
+  "tools/precheck.js",
   "tools/testwords.js",
   "tools/worldclass.js"
  ],
- "t": 1798906875991,
+ "t": 1798907416846,
  "branch": "round408",
  "sha": "1215a9f39ce2"
 }
