@@ -6,7 +6,6 @@
   "FILE_MAP.md",
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
-  "server/src/walk.js",
   "server/test/t_money278.js",
   "src/game/audio-engine.js",
   "src/game/update-why.txt",
@@ -14,6 +13,7 @@
   "src/modern/systems/audioSystem.js",
   "src/modern/systems/carSystem.js",
   "src/modern/systems/phoneSystem.js",
+  "src/modern/systems/rideSystem.js",
   "src/modern/systems/tyreSystem.js",
   "tools/gate.js",
   "tools/soundlib/heard.tsv",
@@ -63,7 +63,7 @@
   "tools/tests-r209/r388/t_ride388.js",
   "tools/tests-r209/r402/t_car402.js"
  ],
- "t": 1798882217336,
- "branch": "round401d",
- "sha": "20885f1e8504"
+ "t": 1798883304869,
+ "branch": "round402",
+ "sha": "5a82dbcdf0f1"
 }
