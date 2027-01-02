@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="เปิดเกมได้แน่นอนขึ้น เครื่องไหนเปิดไม่ขึ้น เกมลองให้ใหม่เองจนเข้าได้">
-<meta name="ipo-build" content="1798857340322">
+<meta name="ipo-build" content="1798859433206">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -36,7 +36,8 @@ var old=function(msg,bb){return B.build('prev.html').then(function(g){if(!g||g==
 B.fail=function(){if(B.fl)return;B.fl=1;if(pv){say('เกมเปิดไม่ขึ้นในเครื่องนี้ ลองปิดหน้านี้แล้วเปิดใหม่ หรือใช้เบราว์เซอร์อื่น');return}var o=get(),n=Math.max(o.b===B.b?o.n|0:0,tried?1:0)+1;put({b:B.b,n:n,t:Date.now()});
 if(n<2){say('เกมเปิดไม่ขึ้น กำลังลองใหม่ให้เอง');setTimeout(function(){go('','bk=1')},1800);return}old('กำลังเปิดเกมรุ่นก่อนหน้าให้ เล่นต่อได้ตามปกติ','bb='+B.b).then(function(k){if(!k)say('เกมเปิดไม่ขึ้น ลองปิดหน้านี้แล้วเปิดใหม่ หรือใช้เบราว์เซอร์อื่น')})};
 B.send=function(s,c,m){var r=snd(s,c,m);try{if(s==='a'||s==='g')B.in=1;if(s==='g'&&!pv)put(null);if(s==='x')B.fail()}catch(e){}return r};
-w.addEventListener('load',function(){setTimeout(function(){if(!B.ok&&d.getElementById('ipo-end')){B.send('x','dead')}},15000)});
+B.dead=function(){var a=d.getElementById('app');return !B.ok&&!!d.getElementById('ipo-end')&&!(a&&!a.hidden)};/* หน้าเกมแสดงอยู่ = เล่นอยู่ ห้ามโหลดใหม่ (B395-04) */
+w.addEventListener('load',function(){setTimeout(function(){if(B.dead())B.send('x','dead')},15000)});
 if(pv){try{var s=d.createElement('script'),im={};im[L.origin+rt+'thai-db.js?v='+B.b]=rt+'prev-db.js?v='+B.b;s.type='importmap';s.textContent=JSON.stringify({imports:im});d.head.appendChild(s)}catch(e){}
 B.build('').then(function(g){if(!g)return;if(g===B.b)return go('');return B.skip(g).then(function(k){if(!k&&!B.in)go('')})})}
 else B.skip(B.b).then(function(k){if(k&&!B.in)old('กำลังเปิดเกมรุ่นก่อนหน้าให้ เล่นต่อได้ตามปกติ')});
@@ -38174,7 +38175,7 @@ const LMK301=[[/^$/,''],[/^(กำลัง|สร้างบัญชีสำ
    เรื่องเดิมไม่ส่งซ้ำใน 60 วินาที สคริปต์ต้นหน้าจำกัดไว้ 12 ครั้งต่อการเปิดหน้า ขั้น i กับ f ใช้ได้ไม่เกิน 9 เพื่อเหลือให้ a x g เสมอ ไม่มีสคริปต์ต้นหน้าหรือไม่ได้ตั้งที่อยู่เซิร์ฟเวอร์ (ชุดทดสอบโหมดเดิม) = ไม่ทำอะไรเลย */
 const EW301={on:false,n:0,g:0,x:0,a:0,fd:0,fs:0,lm:'',last:{},iv:0,t0:Date.now(),ticks:0};
 EW301.cls=t=>{t=String(t==null?'':t).trim();for(const r of LMK301)if(r[0].test(t))return r[1];return 'unk'};
-try{(()=>{const B=window.ipoBoot;if(!B||typeof B.send!=='function'||!B.u)return;EW301.on=true;B.ok=1;
+try{(()=>{const B=window.ipoBoot;if(!B)return;B.ok=1;/* ตัวเริ่มเกมทำงานแล้ว ต้องบอกก่อนดูว่ามีที่อยู่เซิร์ฟเวอร์ไหม ไม่อย่างนั้นตัวถอยรุ่นเข้าใจว่าเกมเปิดไม่ขึ้นแล้วโหลดหน้าใหม่กลางเกม (B395-04) */if(typeof B.send!=='function'||!B.u)return;EW301.on=true;
  const put=(s,c,m)=>{try{const k=s+'|'+(c||''),t=Date.now();if(EW301.last[k]&&t-EW301.last[k]<60000)return;if((s==='i'||s==='f')&&B.n>=9)return;EW301.last[k]=t;EW301.n++;B.send(s,c,m)}catch(e){}};
  const stop=()=>{clearInterval(EW301.iv);EW301.iv=0};
  const tick=()=>{try{EW301.ticks++;const now=Date.now();
