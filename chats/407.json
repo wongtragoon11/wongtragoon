@@ -20,9 +20,14 @@
   "server/test/t_market407.js",
   "tools/money-tables.js",
   "tools/voice/auc407.js",
-  "tools/voice/lines376.json"
+  "tools/voice/lines376.json",
+  "FILE_MAP.md",
+  "src/game/audio-engine.js",
+  "src/game/item-economy-system.js",
+  "src/game/topup-system.js",
+  "src/game/world-system.js"
  ],
- "t": 1798900528121,
+ "t": 1798901351883,
  "branch": "round407",
  "sha": "5959a18f8fa0"
 }
