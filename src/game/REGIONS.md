@@ -47,7 +47,7 @@
 | 000360 | combat-system.js | 347 | 14K | nearest REACH REACH_BIG reachTier reach |
 | 000370 | combat-system.js | 446 | 14K | รอบ 199 (4 ธ.ค. 2569 ผู้บงการ: "ตอนที่ตัวละครอื่นยืนอยู่ แล้วเราได้ยินเสียงเหมือนเขา… / SM199 |
 | 000380 | combat-system.js | 567 | 19K | รอบ 125: ผู้พัฒนาสั่ง บอสไม่กดพลังผู้เล่น (เดิมไม่ครบตี้เหลือ 0.2% ครบตี้คูณตามจำนวน… / majorOf gapMulAt partyMulAt partyCount partyNear |
-| 000390 | world-system.js | 100 | 962 | window.__MPLM= mapPlaces |
+| 000390 | world-system.js | 100 | 1K | window.__MPLM= mapPlaces |
 | 000400 | ui-manager.js | 130 | 18K | รอบ 223 ส่วนที่ 2: โลกปัจจุบันมีหมวดรถยนต์ในย่านอยู่บนสุด รถทุกคัน (crv) อยู่ในหมวด … / A |
 | 000410 | ui-manager.js | 200 | 8K | รอบ 95: เสียงส่งข้อความ แยกตามช่อง 1 โลก 2 แผนที่ 4 ส่วนตัว ไม่ซ้ำกัน / chSend msg cat rd cyc |
 | 000420 | game-core.js | 134 | 2K | setInterval() setInterval() setInterval(save) |
@@ -365,7 +365,7 @@
 | 003318 | src/modern/systems/filmSystem.js | ทั้งไฟล์ | 20K | ดึงไฟล์ src/modern/systems/filmSystem.js |
 | 003319 | src/modern/systems/craftSystem.js | ทั้งไฟล์ | 13K | ดึงไฟล์ src/modern/systems/craftSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 39K | ดึงไฟล์ src/modern/systems/lineSystem.js |
-| 003330 | tower.js | 7 | 29K | รอบ 404: หอทดสอบไม่มีชั้นสุดท้าย วันละครั้ง รางวัลทุกชั้น อันดับและประกาศ / TWT404 tw404Core HOOK.tw404 |
+| 003330 | tower.js | 7 | 30K | รอบ 404: หอทดสอบไม่มีชั้นสุดท้าย วันละครั้ง รางวัลทุกชั้น อันดับและประกาศ / TWT404 tw404Core HOOK.tw404 |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
