@@ -4,7 +4,7 @@
    3 ซื้อบริการซักผ้า: เปิดฝา ใส่ผ้า เทน้ำยา ปิดฝา หยอดเหรียญ กดเริ่ม เครื่องหมุน หยิบผ้า   ซื้อบริการล้างรถ: คนของร้านทำรอบตัว
    บทเล่นผ่าน MW.sys.serv.run ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
- const D={err:0,go:0,fin:0,cut:0},U={nN:0},bad=(w,e)=>{D.err++;MW.er('craft',w,e)},tell=(t,i)=>MW.tell(t,i===undefined?1:i),SV=()=>MW.sys.serv,AUS=()=>MW.sys.audio,CF=()=>MW.sys.cafe;
+ const D={err:0,go:0,fin:0,cut:0},U={nN:0},bad=(w,e)=>{D.err++;MW.er('craft',w,e)},SV=()=>MW.sys.serv,tell=(t,i)=>{const V=SV();return MW.tell(V&&V.kT?V.kT(t):t,i===undefined?1:i)},AUS=()=>MW.sys.audio,CF=()=>MW.sys.cafe;
  const E=(ent,t,g,ok,ms,sd)=>({ent,t,g,ok,ms:ms||1000,sd}),P=(d,t,g,ok,ms)=>({do:d,t,g,ok,ms:ms||1300});
  /* ---------- ร้านอาหาร [วิธีทำ วัตถุดิบที่ต้องหยิบ] ---------- */
  const FD={friedrice:['fry','ข้าวสวยกับไข่'],omelet:['egg','ไข่ไก่สองฟอง'],rkpm:['fry','หมูสับกับใบกะเพรา'],rgar:['fry','หมูกับกระเทียมสับ'],rgcu:['fry','หมูกับพริกแกง'],kmk:['chk','ไก่ต้มทั้งตัว'],pthai:['fry','เส้นจันท์กับกุ้งแห้ง'],pseu:['fry','เส้นใหญ่กับคะน้า'],rcry:['soup','หม้อแกงกะหรี่'],ktom:['soup','หม้อข้าวต้ม'],water:['btl','ขวดน้ำดื่ม'],tea:['tea','ใบชากับนมข้น']};
