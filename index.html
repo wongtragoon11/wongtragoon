@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="หอทดสอบของโลกผู้ฝึกตน ไม่มีชั้นสุดท้าย มีรางวัลทุกชั้นและอันดับ">
-<meta name="ipo-build" content="1798882268840">
+<meta name="ipo-build" content="1798883291338">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -10561,7 +10561,7 @@ function nameNext(){if(!S.ps)return;const i=S.ps.npcs.findIndex(n=>!n.n);if(i<0)
    L.sort((a,b)=>a[2]-b[2]);for(const c of L){if(free(cx+c[0],cy+c[1],z,self))return[cx+c[0],cy+c[1]]}}return null}
  /* รอบ 295 (B295-05): ที่ยืนแรกของผู้ติดตาม หาพื้นราบก่อน ไม่มีเลยในระยะ 8 ช่อง (เจ้าอยู่กลางเนินหรือบนเขา) จึงยืนบนเนิน เดิมหาแต่พื้นราบ เข้าเกมตอนยืนบนเขาแล้วผู้ติดตามไม่ขึ้นจนกว่าจะเดินลง
     foCan = วางได้หรือไม่ (เหาะอยู่ หรืออยู่โลกปัจจุบันและดาวเหรินเจียน ผู้ติดตามไม่ตามไป) */
- const foSpot=z=>near(z,S.x,S.y,2,8,null)||near(z,S.x,S.y,2,8,{}),foCan=()=>!airM()&&!(PV9.__MW&&PV9.__MW.hw&&PV9.__MW.hw());
+ const foSpot=z=>near(z,S.x,S.y,2,8,null)||near(z,S.x,S.y,2,8,{}),foCan=()=>!airM()&&!(PV9.__MW&&PV9.__MW.hw&&PV9.__MW.hw())&&!(HOOK.tw404&&HOOK.tw404.here());/* B404-05 หอทดสอบวัดกำลังของผู้เล่นคนเดียว ผู้ติดตามรออยู่หน้าหอ */
  const foLabel=(n,p)=>roleT(n)+' '+n.n+' แห่งสำนัก'+p.name+' (ผู้ติดตามของเจ้า กด Enter คุยได้)';
  function foAdd(n,p){const c=n.cmd&&n.cmd.m?n.cmd:null,sv=c&&typeof c.pz==='string'&&free(c.px,c.py,c.pz,null)?[c.px,c.py,c.pz]:null;const z=sv?sv[2]:zid(),t=sv?[sv[0],sv[1]]:foSpot(z);if(!t)return null;const w={z,n:foLabel(n,p),x:t[0],y:t[1],npc:'psfol',fo:1};
   const o={fn:n.n,r:n.r,x:t[0],y:t[1],z,w,mt:0,wt:Date.now()+2000+Math.random()*4000,mode:'slot',wx:0,wy:0,wexp:0,stuck:0,mm:0,far:0,px:-1,py:-1,cmd:c};W.push(w);FO.push(o);return o}/* รอบ 134: เดิมไม่พาคำสั่งไปด้วย */
