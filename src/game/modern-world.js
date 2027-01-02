@@ -204,6 +204,9 @@ try{(()=>{
 // รอบ 382: สิ่งที่ทำได้ในอาคารของเมืองหลวง โหลดต่อจากผังเมือง
 //#include [game 003235] src/modern/systems/capitalPlaceSystem.js
 
+// รอบ 388: รถเมล์ แท็กซี่ และสะพานลอยแบบคันจริง โหลดหลังจราจร ไฟแดง รถยนต์ และสถานที่ในเมืองหลวง
+//#include [game 003236] src/modern/systems/rideSystem.js
+
 //#include [game 003240] src/modern/systems/queueSystem.js
 
 //#include [game 003250] src/modern/systems/bankSystem.js
