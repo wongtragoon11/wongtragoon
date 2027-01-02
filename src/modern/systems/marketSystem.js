@@ -115,7 +115,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const dirOf=k=>{const a=stRow(k);return a?dirTxt(a[1],a[2]):''};
  const atSt=k=>{try{const a=stRow(k),W0=Wd();if(!a||!W0||!MW.inMw)return false;const O=MP(a[1],a[2]);return Math.hypot(S.x-O[0],S.y-O[1])<=NEAR}catch(e){return false}};
  const inMk=m=>{try{const M=MT(),W0=Wd();if(!M||!W0||!MW.inMw)return false;const O=ML(),l=O[0],t=O[1],r=M.r;m=m||0;return l>=r[0]-m&&l<=r[2]+m&&t>=r[1]-m&&t<=r[3]+m}catch(e){return false}};
- const cashNow=()=>{try{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''}catch(e){return ''}};
+ 
  const effOf=c=>{try{const L9=LF();return L9&&L9.effTxt?L9.effTxt(c.f):''}catch(e){return ''}};
  const lineOf=c=>c.n+' '+c.u+'ละ '+c.p+' บาท';
  const mkMenu=()=>{try{return mode==='menu'&&!!mn&&/^mk/.test(String(mn.mw||''))}catch(e){return false}};

@@ -15,7 +15,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const TMIN=[23.3,24.8,26.3,27.2,26.9,26.4,26.1,25.9,25.4,25.1,24.7,23.1],TMAX=[32.7,33.7,34.7,35.8,35.1,34.1,33.5,33.3,33.2,33,33.1,32.3];
  const WX={err:0,T:0,lv:null,hv:0,sn:0,rg:-1,tst:null,on:0,sh:'',nMsg:0,nTh:0,nStep:0,q:-1,ev:null,wT:0,nwT:0,okT:0};
  const bad=(w,e)=>{WX.err++;MW.er('wx',w,e)};
- const TM=()=>MW.sys.time,AUS=()=>MW.sys.audio,AU=()=>window.__AUDIO,STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world;
+ const TM=()=>MW.sys.time,AUS=()=>MW.sys.audio,AU=()=>window.__AUDIO,STM=()=>MW.sys.state&&MW.sys.state.ST;
  const db=v=>Math.pow(10,v/20),cl=(v,a,b)=>v<a?a:v>b?b:v;
  /* ตัวสุ่มจากเลขจำนวนเต็ม (ไม่ใช้ Math.random): เครื่องไหนก็ได้ผลเดียวกัน */
  const hs=(a,b,c)=>{let h=(Math.imul(a|0,374761393)^Math.imul(b|0,668265263)^Math.imul(c|0,2246822519))|0;h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^(h>>>16))>>>0)/4294967296};

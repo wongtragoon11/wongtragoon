@@ -3,7 +3,7 @@
 // ใช้ของเดิมทั้งหมด: ชนด้วย solidAt พื้นด้วย surfAt น้ำด้วย WATERS เสียงชนด้วย wbHit ประตูด้วยเสียง door ซึ่งคนรอบตัวได้ยินเอง นั่งด้วย Z หรือม้านั่งของโลกปัจจุบัน ขายด้วยร้านเดิม  ตารางค้นเร็ว MKB อยู่ใน game-data.js
 
 //#region [game 003200] รอบ 355 ชุดประกอบ พื้น กำแพง ประตู น้ำ และของตั้ง ประกอบเองทีละชิ้น | window.__MC355
-{const N='ชุดประกอบ',C=window.__MC355={rec:new Map(),err:0,es:'',fx:0,px:null,cur:'',at:'',dn:0},M=window.__MK350,er=(w,e)=>{C.err++;C.es=w+' '+((e&&e.message)||e);try{bugLog(N,C.es)}catch(x){}};
+{const N='ชุดประกอบ',C=window.__MC355={rec:new Map(),err:0,es:'',fx:0,px:null,cur:'',at:'',dn:0},M=window.__MK350;
  const MWS=()=>window.__MW&&window.__MW.sys||{},DX8=[0,1,1,1,0,-1,-1,-1],DY8=[-1,-1,0,1,1,1,0,-1],PMAX=60,FAR=100,WL=t=>t==='w'||t==='o';
  /* วัสดุ: รหัส = [ชื่อ, เสียงชน] เสียงชนเป็นรหัสที่ผู้บงการเลือกไว้แล้วในรอบ 226 */
  const WX={br:['กำแพงอิฐ','mw1_wall_edge'],co:['กำแพงหิน','mw1_wall_vil'],wd:['กำแพงไม้','mw1_bed'],hg:['แนวพุ่มไม้','mw1_hedge'],ir:['รั้วเหล็ก','mw1_fence_park']},WM={br:WX.br,co:['กำแพงปูน','mw1_wall_vil'],wd:WX.wd,hg:WX.hg,ir:WX.ir,wr:['รั้วลวดหนาม','mw1_fence_lot'],gl:['กำแพงกระจก','mw1_store_glass']},two=(a,b)=>({x:a,m:b||a});

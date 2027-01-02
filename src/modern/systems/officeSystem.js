@@ -7,7 +7,7 @@
    ไปรษณีย์: ส่งจดหมายถึงเพื่อน ธรรมดาถึงใน 1 วันของเมือง ด่วนถึงใน 2 ชั่วโมงของเมือง  ธนาณัติส่งเงินให้เพื่อนที่ไม่มีบัญชีได้ รับที่ช่อง 4  เงินทุกบาทผ่านใบของ cap.js ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
  const bad=(w,e)=>MW.er('office',w,e),tell=(t,i)=>MW.tell(t,i),srv=(a,m)=>MW.srv('bank',Object.assign({a},m)),J=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),BK=()=>MW.bank,M=(...a)=>MW.bank.M(...a),shut=()=>MW.bank.shut(),fm=v=>MW.bank.fm(v);
- const say9=(w,p,t)=>{try{MW.q.staff(w,p,t)}catch(e){}},wait=ms=>new Promise(r=>setTimeout(r,ms)),now9=()=>MW.sys.time.sNow(),O={ex:null,n:0,pass:0,fail:0,rnd:Math.random,brT:0};
+ const say9=(w,p,t)=>{try{MW.q.staff(w,p,t)}catch(e){}},now9=()=>MW.sys.time.sNow(),O={ex:null,n:0,pass:0,fail:0,rnd:Math.random,brT:0};
  const date=t=>{try{const T=MW.sys.time,p=T.parts(T.gOf(t));return p.d+' '+T.MON[p.mo-1]+' '+p.by}catch(e){return ''}};
  const WHY={nol:'ต้องมีใบขับขี่ชั่วคราวก่อน',hasl:'ใบขับขี่ยังไม่หมดอายุ',fail:'คะแนนไม่ถึงเกณฑ์',pal:'ส่งได้เฉพาะเพื่อน',box:'ตู้จดหมายของเขาเต็ม'},why=r=>J(WHY,r&&r.w)?WHY[r.w]:BK().why(r);
  const go=(w,end,f)=>{f().catch(e=>{bad('บริการสำนักงาน',e);end()})};

@@ -56,7 +56,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const tokReg=()=>{try{const ST=STM();if(!ST||!ST.MWI)return 0;const m=ST.MWI[TOK];if(!m||m.n!==TOKN||m.u!==TOKU||m.mx!==1){ST.MWI[TOK]={n:TOKN,u:TOKU,mx:1};return 1}}catch(e){bad('ลงทะเบียนเหรียญโดยสาร',e)}return 0};
  const tokOk=()=>{try{const ST=STM();if(!ST||!ST.MWI)return true;const m=ST.MWI[TOK];return !!m&&m.n===TOKN&&m.u===TOKU&&m.mx===1}catch(e){return false}};
  const tokN=()=>{try{const ST=STM();if(!ST||!ST.has())return 0;return ((ST.get('bag')||{})[TOK])|0}catch(e){return 0}};
- const cashNow=()=>{try{const t=EC().cashTxt();return t?'เหลือ'+t:''}catch(e){return ''}};
+ 
  const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงขึ้นบันไดได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงขึ้นบันไดได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'ยกเลิกวินก่อน'}catch(e){}return ''};
  const near=w=>!!w&&Math.max(Math.abs(S.x-w.x),Math.abs(S.y-w.y))<=2;
  const locked=()=>{if(Date.now()<TR.lock){tell('รอสักครู่ ขั้นตอนก่อนหน้ายังไม่เสร็จ',1);return true}return false};

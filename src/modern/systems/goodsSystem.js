@@ -662,7 +662,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return ok?{left,fresh}:null};
  const eneUp=g=>d=>{d.ene=Math.max(0,Math.min(1000,d.ene+g))};
  const eneNow=()=>{const L9=LF(),v=L9&&L9.get?L9.get('ene'):null;return v===null?0:v};
- const stat=()=>{try{const L9=LF();return L9&&L9.statusLine?L9.statusLine():''}catch(e){return ''}};
+ 
  /* บทความในนิตยสาร: ข้อเท็จจริงทั่วไปที่ตรวจสอบได้ (สุขภาพตามคำแนะนำขององค์การอนามัยโลกและหน่วยงานสาธารณสุข ภูมิศาสตร์ไทยตามข้อมูลทางการ) */
  const MAG={
   magh:['ผู้ใหญ่ควรออกกำลังกายสัปดาห์ละ 150 นาที เดินเร็ววันละ 30 นาที 5 วันก็ครบ',

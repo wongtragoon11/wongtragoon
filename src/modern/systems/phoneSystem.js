@@ -48,7 +48,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  let RTC=null;const rt=()=>{if(RTC)return RTC;const T=Wd().T,o={};[T.ROAD,T.SIDE,T.CROSS,T.PLAZA].forEach(k=>{o[k]=1});RTC=o;return o};
  const rideOk=(x,y)=>{try{const W0=Wd();return !!W0&&!!rt()[W0.tileAt(x,y)]}catch(e){return false}};
  const btOf=()=>{try{const b=BKS();return b&&b.BT?b.BT[RD.bt]||b.BT[0]:null}catch(e){return null}};
- const btName=()=>{const T=btOf();return T?T.n:'รถมอเตอร์ไซค์'};
+ 
  const fare=m=>{m=Math.max(1,Math.ceil(+m||0));for(const a of FARE)if(m<=a[0])return a[1];return FARE[FARE.length-1][1]+FKM*Math.ceil((Math.min(m,FMAXM)-2000)/1000)};
  const RATE=['ไม่เกิน 300 เมตร 10 บาท','ไม่เกิน 600 เมตร 15 บาท','ไม่เกิน 1 กิโลเมตร 20 บาท','ไม่เกิน 2 กิโลเมตร 25 บาท','จ่ายเงินสดเมื่อถึง','25 บาทเป็นเพดานตามกฎกระทรวง พ.ศ. 2559 ต่ำกว่านั้นเกมตั้งเอง'];
  const HOW=['กด C เปิดโทรศัพท์ กด Esc เก็บ','เรียกวิน ยืนริมถนน เลือกที่หมาย แล้วรออยู่ที่เดิม','วินมาถึง กด Enter ขึ้น อยากลงกลางทาง กด Esc 2 ครั้ง','งานส่งอาหาร เปิดแอปไรเดอร์ เลือก เปิดรับงาน','งานขับรถ นั่งที่คนขับ เปิดแอปงานขับรถ เลือก เปิดรับงาน','งานเข้าโทรศัพท์ดัง กด C แล้ว Enter รับงาน','เสียงเรียกเข้ามี 3 แบบ และโหมดสั่น'];

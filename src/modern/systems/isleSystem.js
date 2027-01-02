@@ -20,7 +20,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อน';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อน';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'คุณนั่งรถไฟอยู่'}catch(e){}return ''};
  const ST=()=>{const s=STM();return s&&s.has()?s:null};
  const num=k=>{try{const s=ST();const v=s?s.get(k):0;return Number.isInteger(v)?v:0}catch(e){return 0}};
- const cashTxt=()=>{try{const t=EC().cashTxt();return t?' เหลือ'+t:''}catch(e){return ''}};
+ 
  const fx=(g,dl)=>{try{const A9=AUS();return A9&&A9.fx?A9.fx(g,dl||0):false}catch(e){return false}};
  const cashFx=n=>{try{const A9=AUS();return A9&&A9.cash?+A9.cash(n,0)||0:0}catch(e){return 0}};
  /* จ่ายเงินสด n บาท และบวกช่องสถิติ k (ทำในธุรกรรมเดียว เงินไม่พอไม่หัก) */
@@ -169,7 +169,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const cpHours=()=>CPS.map(s=>s.n+' '+s.o+' ถึง '+s.c+' นาฬิกา');/* รอบ 266: เป็นรายการ แผงละบรรทัด */
  const cpPrice=s=>{try{const M=MKS();return s.n+' '+s.it.map(id=>M.lineOf(M.ITM[id])).join(' ')}catch(e){return s.n}};
  const cpEff=c=>{try{const L9=MW.sys.life;return L9&&L9.effTxt?L9.effTxt(c.f)||'':''}catch(e){return ''}};
- const cpOpenTxt=p=>{try{const M=MKS(),L=CPS.filter(s=>M.isOpen(s,p));return L.length?'เปิดอยู่ '+L.length+' แผง '+L.map(s=>s.n).join(' '):'ปิดทุกแผง'}catch(e){return ''}};
+ 
  const cpBuy=(k,id)=>{try{const s=CPS[k],M=MKS(),c=M&&M.ITM?M.ITM[id]:null,st=ST(),E=EC();if(!s||!c||s.it.indexOf(id)<0||!st||!E)return false;
    if(!cpAt(k)){IL.cpd++;tell('ต้องยืนที่'+s.n,1);return false}
    const p=M.tNow();if(!M.isOpen(s,p)){IL.cpd++;shutCs();tell(s.n+'ปิดแล้ว '+M.hrTxt(s),1);return false}

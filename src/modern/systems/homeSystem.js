@@ -151,7 +151,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    MW.tell('เข้าห้องแล้ว')})};
  const outRoom=()=>{run('ออกจากห้อง',[[400,()=>fx('mwltof')],[600,()=>one('r_mwdopn_1')],[STEPMS,()=>foot('tile')],[600,()=>foot('tile')],[700,()=>one('r_mwdcls_1')],[500,()=>one('r_mwlatch_2',.6)]],()=>{if(!(H.fl>=9&&H.fl<=28))H.fl=myFl()||9;tp('hall','u'+(g('hmN')%100));obPut();MW.tell('ออกจากห้องแล้ว')})};
  /* รอบ 394: อาบน้ำ อ่างล้างหน้า และชักโครก ทำเองทีละขั้นใน bathSystem.js  กาต้มน้ำและไมโครเวฟอยู่ใน kitchenSystem.js */
- const st=()=>{try{return LF().statusLine()}catch(e){return ''}};
+ 
  /* ตู้เย็น: ของกินในกระเป๋าย้ายเข้าออกทีละชิ้น ผ่านธุรกรรมของศูนย์กลางสถานะ (ของไม่หาย ไม่งอก) บะหมี่ที่เติมน้ำร้อนแล้วเก็บไม่ได้ */
  const nm=id=>{const ST=STM(),d=ST&&ST.MWI&&ST.MWI[id];return d?d.n:id},un=id=>{const ST=STM(),d=ST&&ST.MWI&&ST.MWI[id];return d?d.u:'ชิ้น'};
  const frTot=()=>{const f=STM()&&STM().has()?STM().get('fr'):null;return f&&typeof f==='object'?Object.keys(f).reduce((a,k)=>a+(f[k]|0),0):0};
@@ -254,7 +254,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   'ปุ่มแผนที่ M ในคอนโดเลือกได้เฉพาะของในชั้นที่ยืนอยู่ จะไปที่อื่นให้เดินไปที่ประตูกระจกล็อบบี้ชั้น 1 แล้วกด Enter เลือก ออกจากคอนโด'];
  let NO11=null;
  const nPut11=()=>{try{if(NEWS.some(n=>n&&n.gd==='r211'))return 0;const A9=MW.sys.act;if(!NEWS.some(n=>n&&n.gd==='r210')&&A9&&A9.nPut10)A9.nPut10();if(NO11){NEWS.push(NO11);return 1}
-   NO11={id:Math.max(...NEWS.map(n=>n.id))+1,d:'2026-12-07',c:[C_MAP,C_SYS],gd:'r211',h:HEAD11,b:NB11.slice()};NEWS.push(NO11);return 1}catch(e){bad('ข่าวรอบ 211',e)}return 0};
+   NO11={id:Math.max(0,...NEWS.map(n=>n.id))+1,d:'2026-12-07',c:[C_MAP,C_SYS],gd:'r211',h:HEAD11,b:NB11.slice()};NEWS.push(NO11);return 1}catch(e){bad('ข่าวรอบ 211',e)}return 0};
  const newsOk11=()=>{const n=NEWS.find(x=>x&&x.gd==='r211');return !!n&&!NEWS.some(x=>x&&x!==n&&/^r2(0\d|10)$/.test(String(x.gd||''))&&x.id>=n.id)};
  const gOpen11=()=>{try{menu('คู่มือ '+TT11,G11.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'guide11',ent:x=>{if(x&&x.back){try{const A9=MW.sys.act;if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){bad('คู่มือรอบ 211',e)}};
  const gPut11=()=>{let f=0;try{const O=window.__GOPEN=window.__GOPEN||{};if(O.r211!==gOpen11){O.r211=gOpen11;f++}}catch(e){}

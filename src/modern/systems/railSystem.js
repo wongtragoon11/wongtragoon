@@ -48,11 +48,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const tkReg=()=>{let f=0;try{const ST=STM();if(!ST||!ST.MWI)return 0;[1,2].forEach(t=>{const y=TY[t],m=ST.MWI[y.tk];if(!m||m.n!==y.tn||m.u!==TKU||m.mx!==TKMX){ST.MWI[y.tk]={n:y.tn,u:TKU,mx:TKMX};f++}})}catch(e){bad('ลงทะเบียนตั๋วรถไฟ',e)}return f};
  const tkOk=()=>{try{const ST=STM();if(!ST||!ST.MWI)return true;return [1,2].every(t=>{const y=TY[t],m=ST.MWI[y.tk];return !!m&&m.n===y.tn&&m.u===TKU&&m.mx===TKMX})}catch(e){return false}};
  const tkN=k=>{try{const ST=STM();if(!ST||!ST.has())return 0;return ((ST.get('bag')||{})[k])|0}catch(e){return 0}};
- const cashNow=()=>{try{const t=EC().cashTxt();return t?'เหลือ'+t:''}catch(e){return ''}};
+ 
  const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อนจึงเข้าสถานีได้';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อนจึงเข้าสถานีได้';const P9=MW.sys.phone;if(P9&&P9.rideBusy&&P9.rideBusy())return 'ยกเลิกวินก่อน'}catch(e){}return ''};
  const near=w=>!!w&&Math.max(Math.abs(S.x-w.x),Math.abs(S.y-w.y))<=2;
  const locked=()=>{if(Date.now()<RL.lock){tell('รอสักครู่',1);return true}return false};
- const stn=k=>k==='C'||k==='Y'?G[k]:null,oth=k=>k==='C'?'Y':'C',dstN=k=>k==='C'?AYU:BKK;
+ const stn=k=>k==='C'||k==='Y'?G[k]:null,dstN=k=>k==='C'?AYU:BKK;
  /* ---------- ข้อความ ---------- */
  const HOW=['ซื้อตั๋วที่ช่องขายตั๋ว รถธรรมดา '+TY[1].fare+' บาท รถเร็ว '+TY[2].fare+' บาท','ถือตั๋วไปชานชาลาได้เลย ไม่มีประตูกั้น','กด Tab หาประตูขึ้นรถไฟ รถจอดแล้วกด Enter ขึ้น','รถออกตรงเวลา ไม่รอคน','ไม่มีตั๋ว นายตรวจออกให้บนรถ ราคาเท่ากัน','ถึงปลายทางเกมพาลงเอง'];
  const PSRC=['ค่าโดยสารตามของจริง ของจริงใช้เวลาราว 2 ชั่วโมง','ในเกมรถธรรมดา '+secTxt(SV[0].run)+' รถเร็ว '+secTxt(SV[2].run),'หัวรถจักรดีเซล 1 คัน ตู้โดยสารชั้น 3 '+NCAR+' ตู้','จำนวนตู้และสถานีที่รถเร็วหยุดเป็นค่าประมาณ'];

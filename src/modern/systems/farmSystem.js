@@ -25,7 +25,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const srv=()=>{try{const v=+MW.sys.time.sNow();if(Number.isFinite(v)&&v>1e12)return v}catch(e){}return Date.now()};
  const ST=()=>{const s=STM();return s&&s.has()?s:null};
  const fx=(g,dl)=>{try{const A9=AUS();return A9&&A9.fx?A9.fx(g,dl||0):false}catch(e){return false}};
- const cashTxt=()=>{try{const t=EC().cashTxt();return t?' เหลือ'+t:''}catch(e){return ''}};
+ 
  const busy=()=>{try{const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'คุณนั่งอยู่ในรถยนต์ ลงจากรถก่อน';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'คุณขี่รถมอเตอร์ไซค์อยู่ จอดและลงจากรถก่อน';const R9=MW.sys.rail;if(R9&&R9.on&&R9.on())return 'คุณนั่งรถไฟอยู่'}catch(e){}return ''};
  const locked=()=>{if(Date.now()<FL.lk){tell('รอสักครู่ ขั้นตอนก่อนหน้ายังไม่เสร็จ',1);return true}return false};
  const shut=()=>{try{mode='play';mn=null}catch(e){}};
@@ -59,7 +59,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return {k,c,v,t0,wl,rn:rw[2],age,left:Math.max(0,c.d-age),ready:age>=c.d,need,w,f,g,moist:wl>0?Math.max(0,wl+MOIST*D-now)/D:0,yld:yOf(c,f,w,g)}};
  const stage=p=>{if(p.ready)return 'พร้อมเก็บผลผลิต';const r=p.age/p.c.d;return r<.1?'เพิ่งหยอดเมล็ด รอต้นงอก':r<.4?'เป็นต้นกล้า':r<.8?'กำลังโต':'ใกล้เก็บผลผลิต'};
  const dTxt=d=>{if(!(d>0))return '0 ชั่วโมง';if(d>=1){const n=Math.floor(d),h=Math.floor((d-n)*24);return n+' วัน'+(h?' '+h+' ชั่วโมง':'')}return Math.max(1,Math.ceil(d*24))+' ชั่วโมง'};
- const fzTxt=f=>FZ.filter(z=>f&z.b).map(z=>z.n).join(' และ ');
+ 
  const pLine=(k,now)=>{const p=plot(k,now);if(!p)return 'แปลงที่ '+(k%NP+1)+' ว่าง';if(p.g&&!p.ready)return 'แปลง '+(k%NP+1)+' '+p.c.n+' อีก '+dTxt(p.left);
   return 'แปลงที่ '+(k%NP+1)+' '+p.c.n+' '+(p.ready?'เก็บได้แล้ว ราว '+p.yld+' กิโลกรัม':'เก็บได้ในอีก '+dTxt(p.left)+(p.moist>0?' ดินชุ่ม':' ดินแห้ง'))};
  /* รอบ 259: สถานะแปลงของสวนที่ g ทุกแปลง แล้วสรุปสวนแห่งอื่นที่มีผักของผู้เล่น */

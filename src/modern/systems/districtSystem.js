@@ -542,7 +542,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ระบบแผนที่ส่งต่อมาจริง: ตอนผู้เล่นยืนบนชั้นสถานี คำตอบของ MW.mapOk ต้องเท่ากับของไฟล์นี้ทุกจุด */
  const fwdOk=()=>{try{if(!MW.inMw||zAt(S.x,S.y)!==ZR)return true;return ZR.PT.every(w=>MW.mapOk(w,'tab')===mapOk(w,1)&&MW.mapOk(w)===mapOk(w,0))}catch(e){return false}};
  const surf=(x,y)=>{try{const z=zAt(x,y);if(!z)return '';const i=(y-z.Y0)*z.NW+(x-z.X0);if(!WK[z.G[i]])return z.fz;const a=z.AR[z.A[i]];return a&&a.sf?a.sf:z.fz}catch(e){return ''}};
- const DIRT=d=>d>0?'ทางตะวันออก':'ทางตะวันตก';
+ 
  const more=(z,a,l,t)=>{const k=a.k;
   if(z===Z2){
    if(k==='xw'){const c=XW.find(q=>l>=q[0]&&l<=q[1]);return (c?c[2]:'')+' ข้ามถนนเลียบเมือง'}

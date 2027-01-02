@@ -13,7 +13,7 @@
    จุดชั่วคราวของงานเดินสาย (ชนิด mwcrx) มีได้ทีละจุด อยู่ในเมนู M และปุ่ม Tab ของฝั่งที่ผู้เล่นยืน กด G เลือกเดินอัตโนมัติได้จากทุกที่
    เสียงทุกการกระทำเป็นเสียงบันทึกจริง (ชุดเสียงรอบ 218 เจ้าของ career และชุดเดิมของร้าน) คนรอบตัวได้ยินด้วยรหัสการกระทำ ===== */
 try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกนกลางโลกปัจจุบัน');
- const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio,EC=()=>MW.sys.econ,LF=()=>MW.sys.life,SH=()=>MW.sys.shop,HS=()=>MW.sys.house,JB=()=>MW.sys.job,TM=()=>MW.sys.time,GDS=()=>MW.sys.goods;
+ const STM=()=>MW.sys.state&&MW.sys.state.ST,Wd=()=>MW.sys.world,AUS=()=>MW.sys.audio,LF=()=>MW.sys.life,SH=()=>MW.sys.shop,HS=()=>MW.sys.house,JB=()=>MW.sys.job,TM=()=>MW.sys.time,GDS=()=>MW.sys.goods;
  const IDLE=480000,SWAIT=45000,SMISS=3,SIDLE=300000,NEAR=2.6,GAP=6,SACK=150;/* เลิกงานเดินสายเมื่อไม่ทำต่อ 8 นาที / ลูกค้ารอได้ 45 วินาที / พลาดรวม 3 ครั้งพักกะ / ไม่ให้บริการใคร 5 นาทีเลิกกะ / ระยะกด Enter / ระยะห่างจากจุดกด Enter อื่น / กระสอบจุ 15 กิโลกรัม (หน่วยขีด) */
  const LV=[0,20,60,150],LVN=['มือใหม่','คล่องงาน','ชำนาญ','เชี่ยวชาญ'],LVB=[0,5,10,15];/* ระดับความชำนาญ: ทำสำเร็จครบกี่ครั้ง ชื่อระดับ โบนัสร้อยละของเงินทั้งรอบหรือทั้งกะ */
  const C={k:'',z:'',r:null,s:null,n:0,err:0,paid:0,fin:0,nw:0,tT:0};
@@ -26,7 +26,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rnd=(a,b)=>a+Math.random()*(b-a);
  const shuf=L=>{const o=L.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}return o};
  const cost=a=>{try{const L9=LF();if(L9&&a)L9.add({hun:a[0],thi:a[1],ene:a[2]})}catch(e){}};
- const cashNow=()=>{try{const E=EC();return E&&E.cashTxt()?E.cashTxt().replace(/^เงินสด/,'เงินสดตอนนี้'):''}catch(e){return ''}};
+ 
  const dirTxt=(x,y)=>{try{const W0=Wd(),dx=x-S.x,dy=y-S.y,d=Math.round(Math.hypot(dx,dy));return d<=1?'อยู่ตรงนี้':W0.dirTo(dx,dy)+' '+d+' ก้าว'}catch(e){return ''}};
  const lab=n=>String(n||'').replace(/ \(กด.*$/,'');
  const gp=()=>{try{const T9=TM();return T9&&T9.parts?T9.parts():null}catch(e){return null}};
@@ -162,7 +162,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const other=()=>{try{const J9=JB(),F=MW.sys.cafe,Z=MW.sys.biz;return !!(J9&&J9.J&&J9.J.k)||!!(F&&F.on&&F.on())||!!(Z&&Z.on&&Z.on())}catch(e){return false}};/* รอบ 221: ทำกะบาริสต้าร้านกาแฟอยู่ก็นับเป็นงานค้าง */
  const rate=()=>{try{const T9=TM();return T9&&T9.RATE>0?T9.RATE:1}catch(e){return 1}};
  const winWait=j=>{const p=gp();if(!p)return '';const gm=((j.win[0]*60-(p.h*60+p.mi))%1440+1440)%1440;return 'อีก '+Math.max(1,Math.ceil(gm/rate()))+' นาที'};
- const hourTxt=()=>{try{const p=gp(),T9=TM();return p&&T9&&T9.hm?T9.hm(p):''}catch(e){return ''}};
+ 
  const pre=j=>{try{
    if(j.win){const p=gp();if(p&&!(p.h>=j.win[0]&&p.h<j.win[1]))return j.n+' รับได้ '+j.win[0]+' ถึง '+j.win[1]+' นาฬิกา '+winWait(j)}
    if(j.fit){const L9=LF(),f=L9&&L9.get?L9.get('fit'):null;if(f!==null&&f<j.fit)return 'สมรรถภาพต้องถึง '+(j.fit/10)+' ตอนนี้ '+(f/10)}

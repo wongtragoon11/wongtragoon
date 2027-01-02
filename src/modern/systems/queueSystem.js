@@ -42,7 +42,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const mineTxt=()=>Q.me?'หมายเลข '+Q.me.no+(Q.me.w?' เรียกแล้ว ช่อง '+Q.me.w:' '+ahead(+Q.me.n||0)):'';
  const line=kid=>!kid||kid===Q.kid?{T:Q.T.map(t=>({no:t.no,sv:t.sv,n:nm(t),h:t.h})),W:Q.W.map(w=>w.no?{w:w.i,no:w.no,st:w.st,n:nm(w),h:w.h}:{w:w.i})}:{T:[],W:[]};/* ให้ระบบคนในเมือง (รอบ 379) วางคนนั่งรอและคนที่ช่อง */
  const rowsN=kid=>{if(kid&&kid!==Q.kid)return [];const o=[];Q.W.forEach(w=>{if(w.no&&Number.isInteger(w.h)&&!w.n)o.push({h:w.h,no:w.no,w:w.i})});Q.T.forEach(t=>{if(Number.isInteger(t.h)&&!t.n)o.push({h:t.h,no:t.no,w:0})});return o};/* คนในเมืองที่อยู่ในคิว ระบบคนของเมืองหลวงวาดตัวคนตามนี้ */
- const ctr=(i,kid)=>pts('mwqc',kid||Q.kid).find(w=>w.qw===i)||null,spk=()=>pts('mwqk',Q.kid)[0]||null;
+ const spk=()=>pts('mwqk',Q.kid)[0]||null;
  const got=m=>{if(m.e==='$up'){if(Q.kid){Q.ins=0;join()}return}if(m.k!==Q.kid)return;Q.ev++;
    if(m.e==='call'){Q.call++;const k=Q.T.findIndex(t=>t.no===m.no);if(k>=0)Q.T.splice(k,1);const w=Q.W.find(x=>x.i===m.w);if(w)Object.assign(w,{no:m.no,st:'call',h:m.h,n:m.n});QV.call(m.no,m.w);return}
    if(m.e==='srv'){const w=Q.W.find(x=>x.i===m.w);if(w)w.st='serve';return}
