@@ -2,6 +2,27 @@
  "r": "397",
  "doing": "สถานีรถไฟหาเจอในเมนู M หมวดการเดินทางเป็นรายการแรก และเสียงจริงของรถไฟความเร็วสูง ผู้บงการถามและแจ้ง 2 ม.ค. 2570 07:57 และ 08:06",
  "state": "on",
- "files": [],
- "t": 1798852153796
+ "files": [
+  "FILE_MAP.md",
+  "src/game/audio-engine.js",
+  "src/game/inspector.js",
+  "src/game/ui-manager.js",
+  "src/game/update-why.txt",
+  "src/modern/systems/audioSystem.js",
+  "src/modern/systems/lineSystem.js",
+  "src/modern/systems/trainSystem.js",
+  "tools/gate.js",
+  "tools/soundlib/heard.tsv",
+  "tools/tests-r209/build397/build_audio397.py",
+  "tools/tests-r209/build397/inject397.py",
+  "tools/tests-r209/build397/plan397.json",
+  "tools/tests-r209/build397/snd/meta.json",
+  "tools/tests-r209/build397/snd/r_mwharr_1.mp3",
+  "tools/tests-r209/build397/snd/r_mwhin_1.mp3",
+  "tools/tests-r209/build397/snd/r_mwhlvo_1.mp3",
+  "tools/tests-r209/r390/t_line390.js"
+ ],
+ "t": 1798854031430,
+ "branch": "round397",
+ "sha": "9b880a6a40dd"
 }
