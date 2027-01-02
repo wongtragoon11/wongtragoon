@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ตัดผม นวด ทำฟัน โรงแรม คาราโอเกะ และวัด ทำเองเหมือนของจริง">
-<meta name="ipo-build" content="1798866097898">
+<meta name="ipo-build" content="1798866272415">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -35005,8 +35005,8 @@ yield 0;
    const now=Date.now();FX.forEach((f,i)=>{try{if(!f[2]()){FB[i]=0;return}if(FB[i]>=3||!twice('f'+i))return;FB[i]++;f[3]();KP295.set++;O.push([f[0],f[1]+' ผิดรูป ตั้งให้ถูกแล้ว'])}catch(e){KP295.err++;KP295.last=f[1]+' '+String(e&&e.message||e).slice(0,80)}});
    CT.forEach((c,i)=>{if(cut(c[2](),c[3],c[4],CS[i],now)){KP295.cut++;O.push([c[0],c[1]+' ผิดพลาดสะสมเกินเกณฑ์ ล้างแล้วเริ่มดูใหม่'])}});
   }catch(e){KP295.err++;KP295.last=String(e&&e.message||e).slice(0,100)}PD=NX;KP295.ms=Math.max(KP295.ms*.9,performance.now()-t0);return O};
- const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z.filter(z=>!z.mk));/* รอบ 354: แผนที่และห้องที่สร้างเพิ่มในเกมถอนได้ระหว่างเล่น ไม่ใส่คืน */GL.push(...GMREG.filter(g=>g&&g.a==='an71'));KP295.on=Date.now();run()};
- KP295.run=run;KP295.must=must;KP295.FB=FB;KP295.fxn=FX.map(f=>f[1]);KP295.n=()=>({tb:MEM.map(m=>m.size),pv:PM.filter(v=>v!==undefined).length+'/'+PV.length,fn:IM.filter(fn).length+'/'+IN.length,w:PL.length,z:ZL.length,ct:CT.filter(c=>ob(c[2]())).length+'/'+CT.length});
+ const start=()=>{TB.forEach((t,i)=>take(t[1](),MEM[i],t[2],(k,v)=>skip(i,k,v)));PL.push(...W.filter(must));ZL.push(...Z.filter(z=>!z.mk&&!z.own));/* รอบ 354: แผนที่และห้องที่สร้างเพิ่มในเกมถอนได้ระหว่างเล่น ไม่ใส่คืน  รอบ 397: เขตที่มีเจ้าของดูแลเอง (own เช่น สถานีรถไฟ) เจ้าของเพิ่มและถอนเอง ไม่จำ */GL.push(...GMREG.filter(g=>g&&g.a==='an71'));KP295.on=Date.now();run()};
+ KP295.run=run;KP295.must=must;KP295.FB=FB;KP295.fxn=FX.map(f=>f[1]);KP295.n=()=>({tb:MEM.map(m=>m.size),pv:PM.filter(v=>v!==undefined).length+'/'+PV.length,fn:IM.filter(fn).length+'/'+IN.length,w:PL.length,z:ZL.length,own:ZL.filter(z=>z.own).length,ct:CT.filter(c=>ob(c[2]())).length+'/'+CT.length});
  setTimeout(()=>{try{start()}catch(e){KP295.err++;KP295.last='เริ่มไม่สำเร็จ '+String(e&&e.message||e).slice(0,80);try{bugLog('รอบ 295',KP295.last)}catch(x){}}},8500);/* หลังทุกระบบตั้งค่าเสร็จ */
  /* ตัวซ่อมทุกระบบของเกมเรียกทุก 3 วินาที */ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{if(!KP295.on)return;run().forEach(r=>fx.push(['kp295_'+r[0],r[1]]))});
  CHK.push(()=>{const o=[];if(KP295.err>5)o.push('ตัวซ่อมของระบบเก่า: ผิดพลาด '+KP295.err+' ครั้ง '+KP295.last);FB.forEach((n,i)=>{if(n>=3&&FX[i][0]!=='001810'/* เครื่องยึดเสียงไว้ ไม่ใช่บั๊กของเกม */)o.push('ตัวซ่อมของระบบเก่า: ซ่อมไม่หาย '+FX[i][1])});if(!KP295.on&&performance.now()>60000)o.push('ตัวซ่อมของระบบเก่า: ไม่ได้เริ่มทำงาน');return o});
@@ -36122,7 +36122,7 @@ yield 0;
    const E=[[a,d.a[1]],[b,d.b[1]]].map(q=>{const p=endP(q[0],q[1]);return {x:p[0],y:p[1],k:outD(q[0],q[1]),h:outD(q[0],q[1])*2,w:HALF[q[0].L],z:q[0].z,n:nmR(q[0])+' '+cl(nmZ(q[0].z)).replace(/ โลกปัจจุบัน$/,'')}});D.LK.set(d.id,{id:d.id,E});
    E.forEach((e,i)=>{const o=E[1-i];pt(d,e.z,e.x+DX[e.k]*2,e.y+DY[e.k]*2,'ทางต่อไป'+o.n+draft(d),{go:{x:o.x-DX[o.k]*3,y:o.y-DY[o.k]*3}})});doors(1)};
   const relink=()=>{for(const d of M.D.values())if(d.k==='l'&&(M.on.has(d.id)||B.no.has(d.id)))putL(d);doors(1)};
-  const off=(ids,keep)=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();if(!keep)evict()}});ids.forEach(id=>{if(id[2]==='m'){D.mzDel(id);const AU=PV9.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id]}});doors(1)};
+  const off=(ids,keep)=>{const D=D9();if(!D)return;const zs=new Set();ids.forEach(id=>{B.no.delete(id);D.LK.delete(id);const d=L9.get(id);if(d){L9.delete(id);zs.add(d.z)}});zs.forEach(z=>{if(!ids.has(z)){paint(z);turn();if(!keep)evict()}});ids.forEach(id=>{if(id[2]==='m'){D.mzDel(id);const AU=PV9.__AUDIO;if(AU&&AU.SCN)delete AU.SCN[id];const LN9=PV9.__MW&&PV9.__MW.sys.line;if(LN9&&LN9.sync)LN9.sync()/* รอบ 388 (B388-11): เอาบันไดสถานีของแผนที่ที่ลบออกพร้อมกัน เดิมค้างถึง 2 วินาทีตัวตรวจฟ้องจุดนอกแผนที่ */}});doors(1)};
   const stay=(a,b)=>b.k==='m'?!!zOf(b.id)&&a.k9===b.k9:b.k==='r'&&a.z===b.z&&L9.has(b.id)&&!D9().rdFit(b.z,b.P,b.L);
   const upd=d=>{cut(W,w=>w.mk===d.id);if(d.k==='m'){look(d);pts(d);relink()}else{L9.set(d.id,d);paint(d.z);rpts(d);turn();relink();evict()}};
   /* ---------- ลากถนน ---------- */
@@ -37670,7 +37670,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   init:()=>{put()},start:()=>{put();gPut();setTimeout(()=>{put();gPut();nPut()},3500)},tick,ear:amb,leave,zchg:()=>{AM.nt=0},dgh:is=>{selfT().slice(0,8).forEach(w=>is.push('โลกปัจจุบัน สระว่ายน้ำ: '+w))}});
  const R=(i,w,o,f,x)=>MW.rule(i,w,o,f,Object.assign({sys:'pool'},x||{}));
  R('pl_api','พื้นน้ำ บันไดสระ และชุดเสียงของสระลงทะเบียนครบ',ok,()=>{put()});
- R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>settle());
+ R('pl_on','สถานะในน้ำตรงกับช่องที่ยืน',()=>!MW.inMw||!!U.on===!!meW(),()=>settle(),{g:1200});/* รอบ 394 (B394-06): ก้าวลงน้ำกับรอบตรวจชนกันพอดีไม่ใช่ความเสีย ต้องผิดค้างเกินหนึ่งวินาทีจึงฟ้อง */
  R('pl_dv','ไม่มีใครค้างอยู่ใต้น้ำเกินลมหายใจ และเสียงอับหยุดเมื่อโผล่ขึ้น',()=>U.dv?U.on&&Date.now()-U.dv<U.br+4000:!U.vo,()=>{if(U.dv)surfUp();und(0);cab()},{g:1500});
  R('pl_bz','การลงบันไดสระไม่ค้าง',()=>!U.bz||Date.now()-U.bz<4000,()=>{U.bz=0},{g:500});
  R('pl_guide','คู่มือสระว่ายน้ำเปิดได้',()=>gOk(),()=>{gPut()});
@@ -38044,7 +38044,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const CODES=['hmbac','hmbas','hmbab','hmbal','hmbap','hmbaf','hmbaw','hmbat'];
  const put=()=>{let f=0;const A9=HOOK.stepAu=Array.isArray(HOOK.stepAu)?HOOK.stepAu:[];if(!A9.includes(walkS)){A9.push(walkS);f++}const Q=MW.SNDQ=Array.isArray(MW.SNDQ)?MW.SNDQ:[];if(!Q.includes(sndNeed)){Q.push(sndNeed);f++}return f},ok=()=>Array.isArray(HOOK.stepAu)&&HOOK.stepAu.includes(walkS)&&Array.isArray(MW.SNDQ)&&MW.SNDQ.includes(sndNeed);
  const ALLT=()=>Object.values(NM).concat(PT3,TMP.slice(1),['ปรับให้ร้อนขึ้น','ล้างฟองออก','บีบยาสีฟันใส่แปรง','หยิบกระดาษเช็ด','ฝาชักโครกปิดอยู่ ยกฝาก่อน']);
- const selfT=()=>{const F=[],A=AUS(),E=ES();if(A&&A.GRP9)SND.forEach(g=>{if(!A.GRP9[g])F.push('ไม่มีชุดเสียง '+g)});if(E&&E.AC)CODES.forEach(c=>{if(!E.AC[c])F.push('ไม่มีรหัสเสียง '+c)});let n=0;for(const w of W)if(w.npc==='mwew'&&w.kid){const R=room(w.x,w.y);if(!R||[R.show,R.sink,R.toil].some(c=>!c||!DS.walkAt(c[0],c[1]))||new Set([R.show,R.toil,R.sink].map(c=>c.join())).size<3){F.push('ห้องน้ำจัดจุดไม่ครบ '+w.kid);break}if(++n>40)break}ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)});return F};
+ const selfT=()=>{const F=[],A=AUS(),E=ES();if(A&&A.GRP9)SND.forEach(g=>{if(!A.GRP9[g])F.push('ไม่มีชุดเสียง '+g)});if(E&&E.AC)CODES.forEach(c=>{if(!E.AC[c])F.push('ไม่มีรหัสเสียง '+c)});let n=0;if(MW.inMw)/* ห้องน้ำหาได้เฉพาะตอนอยู่โลกปัจจุบัน (B394-05) */for(const w of W)if(w.npc==='mwew'&&w.kid){const R=room(w.x,w.y);if(!R||[R.show,R.sink,R.toil].some(c=>!c||!DS.walkAt(c[0],c[1]))||new Set([R.show,R.toil,R.sink].map(c=>c.join())).size<3){F.push('ห้องน้ำจัดจุดไม่ครบ '+w.kid);break}if(++n>40)break}ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)});return F};
  MW.reg('bath',{D,U,room,spot,here,enter,key,ctx,where,seatQ,noSit,toMenu,shMenu,skMenu,walkS,sndNeed,SND,CODES,put,ok,off,selfT,ALLT,NM,relT,
   init:()=>{put()},start:()=>{put()},leave:()=>{off();RC.clear()},tick:now=>{if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ห้องน้ำ: '+w))}catch(e){is.push('โลกปัจจุบัน ห้องน้ำ: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -38345,8 +38345,10 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  {let s=0;LK9.forEach(k=>{CZ[k]=[];for(let i=0;i<LN[k].K;i++){const z=mkC(k,i,s++);CZ[k].push(z)}})}
  /* ---------- ลงทะเบียนเขตกับเกม ---------- */
  const all=()=>[...SZ.values()].concat(CZ.E,CZ.R,CZ.H);
- const zPut=()=>{let f=0;all().forEach(z=>{if(DS.LNZ.get(z.id)!==z){DS.LNZ.set(z.id,z);DS.ZM[z.id]=z;f++}const r=[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],q=zRow(z.id);if(!q){const o=z.zr||(z.zr={id:z.id});delete o.gone;Object.assign(o,{n:z.n,r,b:0,safe:1,min:0,mw:1},z.cabin?{cabin:1}:null);Z.push(o);f++}/* B390-08: ใส่ก้อนเดิมกลับ ตัวกวาดข้อมูลของรอบ 201 จำก้อนไว้ สร้างก้อนใหม่แล้วมันฟ้องว่าเขตหายตลอดไป */else if(q.n!==z.n||q.mw!==1||q.safe!==1||!Array.isArray(q.r)||q.r.some((v,i)=>v!==r[i])){q.n=z.n;q.mw=1;q.safe=1;q.b=0;q.min=0;q.r=r;f++}});if(f)try{ZIX.ok=0}catch(e){}return f};
- const zOk=()=>all().every(z=>{const q=zRow(z.id);return DS.LNZ.get(z.id)===z&&DS.ZM[z.id]===z&&!!q&&q.mw===1&&q.safe===1&&q.r[0]===z.X0&&q.r[1]===z.Y0});
+ /* รอบ 397 (B397-03): แถวเขตของไฟล์นี้ติดป้าย own 'line' ตัวซ่อมกลาง KP295 จึงไม่จำ (เดิมจำไว้ตอนเปิดเกมแล้วใส่สถานีของแผนที่ที่ถูกลบคืนทุก 6 วินาที) แถวที่ไม่มีสถานีจริงแล้วถือว่าค้าง ถอดออก */
+ const ghost=()=>{const L=new Set(all().map(z=>z.id));return Z.filter(q=>q&&(q.own==='line'||/^mwls/.test(q.id))&&!L.has(q.id))};
+ const zPut=()=>{let f=0;ghost().forEach(q=>{const i=Z.indexOf(q);if(i>=0){q.gone=1;Z.splice(i,1);f++}});all().forEach(z=>{if(DS.LNZ.get(z.id)!==z){DS.LNZ.set(z.id,z);DS.ZM[z.id]=z;f++}const r=[z.X0,z.Y0,z.X0+z.NW-1,z.Y0+z.NH-1],q=zRow(z.id);if(!q){const o=z.zr||(z.zr={id:z.id});delete o.gone;Object.assign(o,{n:z.n,r,b:0,safe:1,min:0,mw:1,own:'line'},z.cabin?{cabin:1}:null);Z.push(o);f++}/* B390-08: ใส่ก้อนเดิมกลับ ตัวกวาดข้อมูลของรอบ 201 จำก้อนไว้ สร้างก้อนใหม่แล้วมันฟ้องว่าเขตหายตลอดไป */else if(q.n!==z.n||q.mw!==1||q.safe!==1||q.own!=='line'||!Array.isArray(q.r)||q.r.some((v,i)=>v!==r[i])){q.n=z.n;q.mw=1;q.safe=1;q.b=0;q.min=0;q.r=r;q.own='line';f++}});if(f)try{ZIX.ok=0}catch(e){}return f};
+ const zOk=()=>all().every(z=>{const q=zRow(z.id);return DS.LNZ.get(z.id)===z&&DS.ZM[z.id]===z&&!!q&&q.mw===1&&q.safe===1&&q.own==='line'&&q.r[0]===z.X0&&q.r[1]===z.Y0})&&!ghost().length;
  const auPut=()=>{let f=0;try{const U=AUD(),F9=PV9.__FZ77=PV9.__FZ77||{};all().forEach(z=>{const b=z.ln===2?'mwt1':'mwr1';if(F9[z.id]!==z.fz){F9[z.id]=z.fz;f++}if(typeof MKZ!=='undefined'&&MKZ[z.id]!==b){MKZ[z.id]=b;f++}if(U&&U.ZBED&&U.ZBED[b]&&U.ZBED[z.id]!==U.ZBED[b]){U.ZBED[z.id]=U.ZBED[b];f++}if(U&&U.SCN&&!Array.isArray(U.SCN[z.id])){U.SCN[z.id]=[];f++}})}catch(e){bad('เสียงประจำสถานี',e)}return f};
  const auOk=()=>{try{const U=AUD(),F9=PV9.__FZ77||{};return all().every(z=>F9[z.id]===z.fz&&(!U||!U.ZBED||!U.ZBED.mwr1||U.ZBED[z.id]===U.ZBED[z.ln===2?'mwt1':'mwr1']))}catch(e){return false}};
  const ptPut=()=>{let f=0;all().forEach(z=>z.PT.forEach(w=>{if(!W.includes(w)){W.push(w);f++}}));UPT.forEach(w=>{if(!W.includes(w)){W.push(w);f++}});return f},ptOk=()=>all().every(z=>z.PT.every(w=>W.includes(w)))&&[...UPT.values()].every(w=>W.includes(w));
