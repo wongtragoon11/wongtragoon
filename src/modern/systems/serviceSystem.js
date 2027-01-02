@@ -99,6 +99,6 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const R=(id,w,f,fix,o)=>MW.rule(id,w,f,fix,Object.assign({sys:'serv'},o||{}));
  R('sv_api','จุดไขกุญแจห้องพัก ตัวบอกเลขห้อง และเสียงบริการและคู่มือลงทะเบียนครบ',()=>ok()&&gOk(),()=>{put();gPut()},{g:1500});
  R('sv_st','บริการที่กำลังทำมีบทและอยู่ในโลกปัจจุบัน',()=>!T||MW.inMw&&!!T.w&&Array.isArray(T.S)&&T.i<T.S.length,()=>{stop(1)},{g:2000});
- R('sv_self','บริการทุกอย่างมีบท เสียง และรหัสให้คนรอบตัวครบ',()=>!selfT().length,null,{s:1});
+ R('svc_self','บริการทุกอย่างมีบท เสียง และรหัสให้คนรอบตัวครบ',()=>!selfT().length,null,{s:1});
  R('sv_err','ระบบบริการไม่ผิดพลาดซ้ำ',()=>D.err<20,()=>{D.err=0;stop(1);put()});
 })()}catch(e){console.error('R396 serv',e);try{bugLog('รอบ 396','ร้านบริการตั้งไม่สำเร็จ '+e);if(window.__MW)window.__MW.er('serv','ตั้งไฟล์',e)}catch(x){}}
