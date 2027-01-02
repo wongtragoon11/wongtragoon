@@ -20,12 +20,14 @@
   "server/src/server.js",
   "server/test/t_limit298.js",
   "server/test/t_market407.js",
+  "sfxma4a5f3c609e8.bin",
   "src/game/audio-engine.js",
   "src/game/item-economy-system.js",
   "src/game/market.js",
   "src/game/topup-system.js",
   "src/game/update-why.txt",
   "src/game/world-system.js",
+  "src/soundpack/sfxma4a5f3c609e8.json",
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/money-tables.js",
@@ -52,7 +54,7 @@
   "voice/aum.261c936a.json",
   "voice/index.json"
  ],
- "t": 1798903770586,
+ "t": 1798903883033,
  "branch": "round407",
- "sha": "0ed5e38f3378"
+ "sha": "bcb07ba0eca7"
 }
