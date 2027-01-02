@@ -357,6 +357,7 @@
 | 003310 | src/modern/systems/poolSystem.js | ทั้งไฟล์ | 25K | ดึงไฟล์ src/modern/systems/poolSystem.js |
 | 003311 | src/modern/systems/seatSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/seatSystem.js |
 | 003312 | src/modern/systems/tvSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/tvSystem.js |
+| 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/lineSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
 
