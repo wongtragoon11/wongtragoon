@@ -41,6 +41,7 @@
   "tools/tests-r209/build407/snd/r_auccr_1.mp3",
   "tools/tests-r209/build407/snd/r_aucgv_1.mp3",
   "tools/tests-r209/build407/snd/r_aucgv_2.mp3",
+  "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r407/t_auc407.js",
   "tools/voice/auc407.js",
   "tools/voice/cast376.tsv",
@@ -54,7 +55,7 @@
   "voice/aum.261c936a.json",
   "voice/index.json"
  ],
- "t": 1798907111031,
+ "t": 1798910952382,
  "branch": "round407b",
- "sha": "db5881cd725d"
+ "sha": "9e7784e81674"
 }
