@@ -35,28 +35,33 @@ try{(()=>{const B=window.ipoBoot;if(!B)return;B.ok=1;/* ตัวเริ่ม
    เปิดเกมครั้งถัดไปแล้วยังเจอแถวของหน้าอื่นที่เงียบไปนาน = ครั้งนั้นไม่ได้ออกตามปกติ นับเป็น 1 ตอนกำลังแสดงอยู่ 2 ตอนพักจอ 3 ถูกเบราว์เซอร์เก็บ (document.wasDiscarded) ยอดรวมอยู่ที่ ipo_runs
    แถวที่ยังสด (แสดงอยู่ไม่เกิน 20 วินาที พักจอไม่เกิน 150 วินาที) อาจเป็นอีกแท็บที่ยังเปิดอยู่ ไม่นับและไม่ลบ ดูซ้ำอีกสองครั้งหลัง 25 และ 160 วินาที ที่เก็บในเครื่องใช้ไม่ได้ = ปิดทั้งระบบเงียบๆ
    ผู้เล่นตาบอดเล่นทั้งที่จอดับ จึงนับตอนพักจอแยกไว้ ไม่ทิ้ง (กฎเหล็กข้อ 13) เซิร์ฟเวอร์เตือนจากข้อ 1 เท่านั้น */
-const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),lastG:Date.now(),iv:0,err:0,n:0,gone:0,disc:false,dUsed:0,P:'ipo_run_',TK:'ipo_runs'};
+const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),lastG:Date.now(),iv:0,err:0,n:0,gone:0,disc:false,dUsed:0,P:'ipo_run_',TK:'ipo_runs',DK:'ipo_rundie',gap:0};
 (()=>{const R=RUN301,now=()=>Date.now();
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){R.err++;return false}},del=k=>{try{localStorage.removeItem(k);return true}catch(e){return false}};
  const vis=()=>{try{return document.visibilityState==='hidden'?0:1}catch(e){return 1}};
  R.tot=()=>{const t=rd(R.TK);return Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0)?t:[0,0,0,0,0]};
+ /* รอบ 403 กล่องดำ: สภาพของหน้านี้ตอนชีพจรล่าสุด [หน่วยความจำของโปรแกรม MB (-1 เครื่องไม่บอก) เสียงที่ถอดค้างไว้ วินาที จำนวนชิ้นบนหน้าเว็บ เปิดมากี่นาที ช่วงที่หน้าเกมหยุดนิ่งนานสุดใน 30 วินาทีหลัง มิลลิวินาที] กับที่อยู่ในเกม ปิดไปเองเมื่อไร ครั้งถัดไปส่งค่านี้ให้เซิร์ฟเวอร์ จะได้รู้ว่าเครื่องเต็ม ค้าง หรือเรื่องอื่น ไม่มีชื่อผู้เล่น */
+ R.box=()=>{const I=(f,d)=>{try{const v=f();return Number.isFinite(v)?Math.max(-1,Math.min(9999999,Math.round(v))):d}catch(e){return d}};let z='';try{z=String((zoneAt(S.x,S.y)||{}).id||'').slice(0,16)}catch(e){}
+  return{x:[I(()=>performance.memory.usedJSHeapSize/1048576,-1),I(()=>window.__AUDIO.KQ.sec,-1),I(()=>document.getElementsByTagName('*').length,-1),I(()=>(now()-R.t0)/60000,0),I(()=>R.gap,0)],z,b:String((window.ipoBoot||{}).b||'').slice(-9)}};
+ R.boxOk=q=>!!q&&typeof q==='object'&&Array.isArray(q.x)&&q.x.length===5&&q.x.every(v=>Number.isInteger(v)&&v>=-1&&v<=9999999)&&typeof q.z==='string'&&q.z.length<=16&&typeof q.b==='string'&&q.b.length<=9;
  /* ตัดสินแถวของหน้าอื่น: -1 ทิ้ง (เสีย เวลาอยู่ในอนาคต หรือเก่าเกิน 7 วัน)  0 ยังสด ไม่แตะ  1 2 3 ชนิดของการปิดโดยไม่ได้ออก */
  R.judge=(r,n,disc)=>{if(!r||typeof r!=='object'||!Number.isFinite(r.t)||r.t>n+60000||n-r.t>7*864e5)return -1;if(n-r.t<(r.v?20000:150000))return 0;return disc?3:r.v?1:2};
  R.scan=()=>{if(!R.ok)return 0;const ks=[];try{for(let i=0;i<localStorage.length&&ks.length<40;i++){const k=localStorage.key(i);if(k&&k.indexOf(R.P)===0&&k!==R.key)ks.push(k)}}catch(e){return 0}
   if(!ks.length)return 0;const T=R.tot(),n=now();let ch=0;
-  for(const k of ks){const j=R.judge(rd(k),n,R.disc&&!R.dUsed);if(j===0||!del(k)||j<0)continue;if(j===3)R.dUsed=1;T[j-1]=Math.min(1e6,T[j-1]+1);T[3]=n;T[4]=j;ch++}
+  for(const k of ks){const w=rd(k),j=R.judge(w,n,R.disc&&!R.dUsed);if(j===0||!del(k)||j<0)continue;if(R.boxOk(w.q))wr(R.DK,Object.assign({k:j},w.q));if(j===3)R.dUsed=1;T[j-1]=Math.min(1e6,T[j-1]+1);T[3]=n;T[4]=j;ch++}
   if(ch){wr(R.TK,T);R.n+=ch}return ch};
- R.beatNow=()=>{R.beat=now();if(R.ok&&!R.gone&&!wr(R.key,{t:R.beat,v:vis()}))R.ok=false};
+ R.beatNow=()=>{R.beat=now();if(R.ok&&!R.gone&&!wr(R.key,{t:R.beat,v:vis(),q:R.box()}))R.ok=false};
  /* ส่งไปกับรายงานรายเครื่อง (state ใน game-core.js): [ตอนกำลังแสดงอยู่ ตอนพักจอ ถูกเบราว์เซอร์เก็บ นาทีที่ผ่านมาของครั้งล่าสุด (-1 ไม่เคย) ชนิดของครั้งล่าสุด] */
- R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);return{cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]}};
+ R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);const q=rd(R.DK);return Object.assign({cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]},R.boxOk(q)?{cd:q.x,cz:(q.z||'-')+' '+q.b}:{})};
  R.arm=()=>{clearInterval(R.iv);R.iv=setInterval(()=>{try{R.beatNow()}catch(e){}},5000);R.beatNow()};
+ /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{const n=performance.now(),d=n-l-1000;l=n;G.push(document.hidden?0:Math.max(0,d));if(G.length>30)G.shift();R.gap=Math.max(...G)},1000)}
  R.dead=n=>R.ok&&!R.gone&&n-Math.max(R.beat,R.wake,R.t0)>20000;
  try{R.key=R.P+(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,16);R.disc=!!document.wasDiscarded;R.ok=wr(R.key,{t:now(),v:vis()})}catch(e){R.ok=false}
  if(R.ok){try{R.scan()}catch(e){}R.arm();setTimeout(()=>{try{R.scan()}catch(e){}},25000);setTimeout(()=>{try{R.scan()}catch(e){}},160000);
   addEventListener('pagehide',()=>{R.gone=1;del(R.key)});addEventListener('pageshow',ev=>{if(ev&&ev.persisted&&R.gone){R.gone=0;R.beatNow()}});
   document.addEventListener('visibilitychange',()=>{try{R.beatNow()}catch(e){}})}
- CHK.push(()=>{const o=[],n=now();if(n-R.lastG>8000)R.wake=n;R.lastG=n;/* หน้าเกมเพิ่งตื่น ไม่ฟ้อง (เช็คลิสต์ข้อ 42 และ 69) */if(R.dead(n))o.push('ตัวจดการปิดเกม: หยุดเดิน');try{const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5||c.some(v=>!Number.isInteger(v)||v<-1||v>1e6))o.push('ตัวจดการปิดเกม: ค่าที่รายงานผิดรูป')}catch(e){o.push('ตัวจดการปิดเกม: อ่านยอดไม่ได้')}return o});
- (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const n=now();if(R.dead(n)){R.arm();fx.push(['run301','ตัวจดการปิดเกมหยุดเดิน เริ่มใหม่แล้ว'])}const t=rd(R.TK);if(t!==null&&!(Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0))){del(R.TK);fx.push(['run301t','ยอดของตัวจดการปิดเกมเสีย ล้างแล้วเริ่มนับใหม่'])}});
+ CHK.push(()=>{const o=[],n=now();if(n-R.lastG>8000)R.wake=n;R.lastG=n;/* หน้าเกมเพิ่งตื่น ไม่ฟ้อง (เช็คลิสต์ข้อ 42 และ 69) */if(R.dead(n))o.push('ตัวจดการปิดเกม: หยุดเดิน');try{const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5||c.some(v=>!Number.isInteger(v)||v<-1||v>1e6)||!R.boxOk(R.box()))o.push('ตัวจดการปิดเกม: ค่าที่รายงานผิดรูป')}catch(e){o.push('ตัวจดการปิดเกม: อ่านยอดไม่ได้')}return o});
+ (window.__R5FXH=window.__R5FXH||[]).push(fx=>{const n=now();if(R.dead(n)){R.arm();fx.push(['run301','ตัวจดการปิดเกมหยุดเดิน เริ่มใหม่แล้ว'])}const t=rd(R.TK);if(t!==null&&!(Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0))){del(R.TK);fx.push(['run301t','ยอดของตัวจดการปิดเกมเสีย ล้างแล้วเริ่มนับใหม่'])}const q=rd(R.DK);if(q!==null&&!R.boxOk(q)){del(R.DK);fx.push(['run301d','สภาพก่อนปิดเกมที่จดไว้เสีย ล้างแล้ว'])}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const n=1e12,J=R.judge;if(J({t:n-30000,v:1},n,false)!==1||J({t:n-30000,v:0},n,false)!==0||J({t:n-200000,v:0},n,false)!==2||J({t:n-5000,v:1},n,false)!==0||J({t:n-30000,v:1},n,true)!==3||J(null,n,false)!==-1||J({t:n-8*864e5,v:1},n,false)!==-1||J({t:n+120000,v:1},n,false)!==-1)is.push('รอบ 301: ตัวจดการปิดเกมตัดสินผิด');const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5)is.push('รอบ 301: ตัวจดการปิดเกมรายงานผิดรูป')}catch(e){is.push('รอบ 301: ตัวตรวจตอนเริ่มของตัวจดการปิดเกมทำงานพลาด')}});
 })();
 //#endregion [game 003010]
