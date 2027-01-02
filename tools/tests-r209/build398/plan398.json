@@ -1,0 +1,102 @@
+{
+"r_mwsrol_1": {
+"kind": "item",
+"as": "ลูกโบว์ลิงกลิ้ง",
+"want": "Skateboard|Roll|Vehicle|Rumble"
+},
+"r_mwspin_1": {
+"kind": "item",
+"as": "พินโบว์ลิงล้ม",
+"want": "Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling"
+},
+"r_mwspin_2": {
+"kind": "item",
+"as": "พินโบว์ลิงล้ม",
+"want": "Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling"
+},
+"r_mwspin_3": {
+"kind": "item",
+"as": "พินโบว์ลิงล้ม",
+"want": "Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling"
+},
+"r_mwsbnc_1": {
+"kind": "item",
+"as": "ลูกบาสกระทบพื้น",
+"want": "Basketball|Thump|Bounc|Thud"
+},
+"r_mwsbnc_2": {
+"kind": "item",
+"as": "ลูกบาสกระทบพื้น",
+"want": "Basketball|Thump|Bounc|Thud"
+},
+"r_mwsrim_1": {
+"kind": "item",
+"as": "ลูกบาสโดนขอบห่วง",
+"want": "Basketball|Thump|Clang|Bang"
+},
+"r_mwspop_1": {
+"kind": "item",
+"as": "ลูกโป่งแตก",
+"want": "Pop|Burst|Slap|Cap gun|Whack|Gunshot|Knock"
+},
+"r_mwspop_2": {
+"kind": "item",
+"as": "ลูกโป่งแตก",
+"want": "Pop|Burst|Slap|Cap gun|Whack|Gunshot|Knock"
+},
+"r_mwskic_1": {
+"kind": "item",
+"as": "เตะลูกฟุตบอล",
+"want": "Whack|Thump|Thunk|Chop|Slap|Hammer"
+},
+"r_mwsswg_1": {
+"kind": "item",
+"as": "ชิงช้าลั่น",
+"want": "Squeak|Squeal|Creak"
+},
+"r_mwsswg_2": {
+"kind": "item",
+"as": "ชิงช้าลั่น",
+"want": "Squeak|Squeal|Creak"
+},
+"r_mwstrm_1": {
+"kind": "item",
+"as": "ลู่วิ่งทำงาน",
+"want": "Tap|Pump|Printer|Run|Treadmill|Walk|Hammer|Mechan"
+},
+"r_mwsirn_1": {
+"kind": "item",
+"as": "แผ่นเหล็กกระทบกัน",
+"want": "Clang|Clink|Hammer|Metal|Chink"
+},
+"r_mwsirn_2": {
+"kind": "item",
+"as": "แผ่นเหล็กกระทบกัน",
+"want": "Clang|Clink|Hammer|Metal|Chink"
+},
+"r_mwsapl_1": {
+"kind": "item",
+"as": "คนดูปรบมือ",
+"want": "Clapping|Applause"
+},
+"r_mwsgol_1": {
+"kind": "item",
+"as": "คนดูดีใจ",
+"want": "Cheering|Applause|Crowd"
+},
+"r_mwsooh_1": {
+"kind": "item",
+"as": "คนดูเสียดาย",
+"want": "Crowd|Cheering"
+},
+"r_mwslad_1": {
+"kind": "item",
+"as": "ปีนบันไดเหล็ก",
+"want": "Whack|Hammer|Tap|Clang|Crack|Slap"
+},
+"r_mwslad_2": {
+"kind": "item",
+"as": "ปีนบันไดเหล็ก",
+"want": "Whack|Hammer|Tap|Clang|Crack|Slap"
+}
+}
