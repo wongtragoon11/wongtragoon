@@ -26,8 +26,8 @@ class Tower {
   own(u) { return this.city.isOwner(u); }
   gm(u) { if (this.own(u)) return true; try { return this.srv.store.leaf(['admins', u]) !== null; } catch (e) { return false; } }
   hid(u) { return this.gm(u) || this.srv.store.leaf(['ban', u]) !== null; }
-  // ขั้นพลังที่เซิร์ฟเวอร์รู้เอง ไม่รู้ = ใช้ที่เกมแสดงในรายชื่อออนไลน์  ไม่รู้ทั้งสองทาง = NaN
-  step(u) { const M = this.srv.S.mobpow; let s = NaN; try { if (M) s = M.raw(u); } catch (e) { } if (fin(s)) return s; s = this.srv.store.leaf(['online', u, 'lv']); return fin(s) && s >= 0 ? s : NaN; }
+  // ขั้นพลังที่เซิร์ฟเวอร์รู้เอง จากสมุดขั้นพลัง กับช่องออนไลน์ที่กฎเทียบกับเซฟแล้ว ใช้ค่าที่สูงกว่า (สมุดลงช้ากว่าเซฟหนึ่งถึงสองครั้ง คนเพิ่งเลื่อนขั้นต้องเข้าได้เลย)  ไม่รู้ทั้งสองทาง = NaN
+  step(u) { const M = this.srv.S.mobpow; let s = NaN; try { if (M) s = M.raw(u); } catch (e) { } const l = this.srv.store.leaf(['online', u, 'lv']); return fin(l) && l >= 0 ? (fin(s) ? Math.max(s, l) : l) : s; }
   // วินาทีที่เร็วที่สุดที่บัญชีขั้นนี้ผ่านชั้น f ได้ เพดานความเสียหายต่อครั้งกับจำนวนครั้งต่อวินาทีของขั้น เผื่อ SLACK เท่า ไม่รู้ขั้น = คิดเป็นขั้นสูงสุด
   least(u, f) { const C = this.F.cap, s = this.step(u), i = fin(s) ? Math.max(0, Math.min(C.length - 1, Math.floor(s))) : C.length - 1, gap = Math.floor(this.K.st(f) / 10) - Math.floor(i / 10), d = C[i][0] * this.F.lim.p[0] * this.P.thr(this.K.def(f), i) * SLACK * (gap > 0 ? Math.pow(.01, gap) : 1); return Math.max(LEAST, this.K.hpAll(f, this.c.g) / d); }
   // ---------- อันดับ ----------
