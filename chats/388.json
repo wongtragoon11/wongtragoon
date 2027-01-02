@@ -24,11 +24,12 @@
   "tools/precheck.js",
   "tools/realtouch.js",
   "tools/tests-r209/r356/t_road356.js",
+  "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r388/t_ride388.js"
  ],
- "t": 1798855851605,
+ "t": 1798857354394,
  "branch": "round388",
- "sha": "07a17e6978ff"
+ "sha": "579c5099cb41"
 }
