@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านมีลูกค้าจริง รถเมล์ แท็กซี่ เตียง โรงหนังใช้เหมือนจริง ชาวเมืองมีเสียงครบ">
-<meta name="ipo-build" content="1798851659829">
+<meta name="ipo-build" content="1798852468407">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -37981,7 +37981,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* มีคนนั่งตรงนั้นอยู่แล้วไหม (ผู้เล่นคนอื่นที่เครื่องนี้เห็น) */
  const busyC=(x,y)=>{try{const U9=PV9.__AUDIO,O=U9&&U9.SPA&&U9.SPA.others,n=Date.now();return !!O&&Object.keys(O).some(k=>{const o=O[k];return !!o&&!o.ab&&n-(o.seenT||0)<15000&&o.x===x&&o.y===y})}catch(e){return false}};
  /* ที่นั่งที่กด Z แล้วนั่งได้ตอนนี้ [x,y,ข้อมูล] หรือ null  อยู่บนของนั้นก่อน แล้วที่นั่งที่ติดตัว (เตียงต้องขึ้นไปก่อน) ตั๋วหนังเลขตรงได้ก่อน */
- const find=()=>{try{const c=at(S.x,S.y);if(c)return [S.x,S.y,c];let b=null,bs=9;const tk=CPL()&&CPL().TKT?CPL().TKT():null;N8.forEach((d,i)=>{const x=S.x+d[0],y=S.y+d[1],q=at(x,y);if(!q||q.c==='bed')return;let s=i<4?1:2;if(q.c==='cine'&&tk){const m=cineAt(x,y,q);if(m&&m.hl===tk.hl&&m.row===tk.row&&m.no===tk.no)s=0}if(s<bs){bs=s;b=[x,y,q]}});if(b)return b;const p=ptAt();if(p)return [p.x,p.y,p.q];const N9=MW.sys.line,w9=N9&&N9.seatAt?N9.seatAt():null;return w9?[w9.x,w9.y,N9.seatQ(w9)]:null/* รอบ 393: เบาะรถไฟฟ้าและม้านั่งชานชาลา */}catch(e){bad('หาที่นั่ง',e);return null}};
+ const find=()=>{try{const c=at(S.x,S.y);if(c)return [S.x,S.y,c];let b=null,bs=9;const tk=CPL()&&CPL().TKT?CPL().TKT():null;N8.forEach((d,i)=>{const x=S.x+d[0],y=S.y+d[1],q=at(x,y);if(!q||q.c==='bed')return;let s=i<4?1:2;if(q.c==='cine'&&tk){const m=cineAt(x,y,q);if(m&&m.hl===tk.hl&&m.row===tk.row&&m.no===tk.no)s=0}if(s<bs){bs=s;b=[x,y,q]}});if(b)return b;{const N9=MW.sys.line,w9=N9&&N9.seatAt?N9.seatAt():null;if(w9)return [w9.x,w9.y,{c:'chair',n:w9.cs?'เบาะ':'ม้านั่ง',k:'ln'+w9.x+','+w9.y,pt:1}]}/* เบาะและม้านั่งของรถไฟ lineSystem.js */const p=ptAt();return p?[p.x,p.y,p.q]:null}catch(e){bad('หาที่นั่ง',e);return null}};
  const bedBy=()=>N8.map(d=>{const q=at(S.x+d[0],S.y+d[1]);return q&&q.c==='bed'?{x:S.x+d[0],y:S.y+d[1]}:null}).find(Boolean)||null;
  const can=()=>{try{const L=LF();if(!MW.inMw||L&&L.L&&L.L.sit||MW.aboard())return '';const f=find();return f?(f[2].c==='bed'?'นอนลง':'นั่งลง'):''}catch(e){return ''}};
  /* ---------- โรงหนัง: แถวและเลขที่นั่งจากผังจริง หมุนอาคารแล้วยังถูก ---------- */
@@ -37998,6 +37998,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const h=q.c==='bed'?MW.hint('bed392','Enter ห่มผ้า Z ลุก','แตะ ห่มผ้า หรือ ลุกจากเตียง'):q.c==='sofa'||q.hs?MW.hint('sofa392','Enter หยิบรีโมต Z ลุก','แตะ รีโมตโทรทัศน์ หรือ ลุกจากโซฟา'):MW.hint('seat392','Z ลุก','แตะ ลุก');if(q.kit==='pcine'&&q.c==='cine'){const C9=CPL();if(C9&&C9.onSeat)C9.onSeat()}else if(h)tell(h.trim());return true};
  /* lifeSystem.js เรียกตอนกด Z ขณะยืน: true = จัดการแล้ว  false = ไม่มีที่นั่ง ให้นั่งพื้น */
  const down=()=>{try{const f=find();if(f)return sitOn(f[0],f[1],f[2]);const b=bedBy();if(b){const h=MW.hint('bedby392','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วกด Z','เดินขึ้นเตียง'+rel(b.x-S.x,b.y-S.y)+'ก่อน แล้วแตะ นอนลง');if(h)tell(h.trim())}return false}catch(e){bad('นั่งลง',e);return false}};
+ /* ระบบอื่นพาไปถึงที่นั่งแล้วให้นั่งตรงที่ยืน (รถไฟพาไปนั่งเบาะเอง) */
+ const sitHere=n=>{try{sitOn(S.x,S.y,{c:'chair',n,k:'h'+S.x+','+S.y,pt:1});const L=LF(),s=L&&L.L?L.L.sit:null;if(s&&s.seat)tell('นั่งแล้ว',1);return !!s}catch(e){bad('นั่งตรงที่ยืน',e);return false}};
  /* ลุก: เตียงนั่งขอบเตียงก่อนแล้วเท้าลงพื้น ที่นั่งอื่นยืนหน้าที่นั่ง  s ท่านั่งที่เพิ่งเลิก  q 1 = ถูกพาย้ายที่ไปแล้ว ไม่ต้องย้ายซ้ำ */
  const spot=s=>{if(s.fr&&free(s.fr[0],s.fr[1])&&Math.max(Math.abs(s.fr[0]-s.x),Math.abs(s.fr[1]-s.y))<=1)return s.fr;if(!at(s.x,s.y))return null;for(const d of N8)if(free(s.x+d[0],s.y+d[1]))return [s.x+d[0],s.y+d[1]];const V=new Set([s.x+','+s.y]),Q=[[s.x,s.y]];for(let h=0;h<Q.length&&h<80;h++)for(const d of N8){const x=Q[h][0]+d[0],y=Q[h][1]+d[1];if(V.has(x+','+y))continue;V.add(x+','+y);if(free(x,y))return [x,y];if(at(x,y))Q.push([x,y])}return null};
  const rise=(s,q)=>{try{const C=CL[s.seat]||CL.chair;D.up++;U.kt=Date.now();ring(C.u,'mwqu'+C.i);if(s.bl)fxi('mwqblk',2,0,.5);if(s.home&&s.seat==='bed'&&HM()&&HM().H&&HM().H.in)fx('mwlton',.9);if(q||S.x!==s.x||S.y!==s.y)return;const go=()=>{U.ed=null;if(S.x!==s.x||S.y!==s.y||!MW.inMw)return;const p=spot(s);if(p)mv(p[0],p[1])};if(s.seat==='bed'){const k=U.ed={t:Date.now(),x:s.x,y:s.y};setTimeout(()=>{if(U.ed===k)go()},750)}else go()}catch(e){bad('ลุก',e)}};
@@ -38057,7 +38059,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  const selfT=()=>{const F=[],Q=(c,w)=>{if(!c)F.push(w)};try{const A=AUS();for(const c in CL){const q=CL[c];Q(q.s.length&&q.u.length&&q.sf&&q.pn,'ชนิดที่นั่งไม่ครบ '+c);if(A&&A.GRP9)q.s.concat(q.u).forEach(a=>Q(!!A.GRP9[a[0]],'ไม่มีชุดเสียง '+a[0]))}if(A&&A.PLA9)CODES.forEach(c=>Q(!!A.PLA9[c],'รหัสเสียงให้คนรอบตัวไม่ครบ '+c));
    const P=MW.sys.cplan;if(P&&P.K)Object.keys(P.K).forEach(k=>{const d=P.K[k],wall=d.M.some(r=>r.includes('%'));if(!wall)return;Object.keys(d.L).forEach(ch=>{const l=d.L[ch];if((l[2]==='bed'||l[2]==='sofa')&&d.M.some(r=>r.includes(ch)))Q(l[3]&&l[3].ind===1,'ชุด '+k+' ที่นั่งในอาคารไม่บอกว่าอยู่ในอาคาร')})});
    ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))})}catch(e){F.push('ข้อทดสอบพัง '+e.message)}return F};
- MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,sitOn,rise,key,ctx,gate,surf,where,posT,eatNo,nap9:tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
+ MW.reg('seat',{D,U,CL,at,on,find,can,cineAt,myT,down,sitHere,rise,key,ctx,gate,surf,where,posT,eatNo,nap9:tick,walkS,sndNeed,SND,SETS,CODES,put,ok,spot,bedBy,whyNo,hintB,selfT,ALLT,GD392,NB392,TT392,H392,nPut,gPut,gOk,
   init:()=>{put();gPut()},start:()=>{put()},leave:()=>{U.ed=null;U.rn='';U.e.k=''},
   tick:now=>{if(now-(U.nT||0)>=2000){U.nT=now;gPut();nPut()}if(MW.inMw)tick(now)},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน ที่นั่ง: '+w))}catch(e){is.push('โลกปัจจุบัน ที่นั่ง: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -38258,14 +38260,12 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const id=L.S[q.i],z=sOf(id);if(!z)return;if(!go(z.X0+dorX(q.dir,w&&w.dn),z.Y0+platR(z,L.k,q.dir)))return tell('ลงรถไม่ได้ ลองใหม่',1);
    const a=PAY.leg&&PAY.leg.k===L.k?L.S.indexOf(PAY.leg.z):-1,n=a<0?1:legs(L,a,q.i);if(n>0){PAY.due=Math.min(5000,(PAY.on?PAY.due:0)+L.fare(n));if(L.k==='E')PAY.rn++;else PAY.ln++}PAY.on=1;PAY.leg=null;keep();AS.on=0;Q.off++;SD.z=z.id;SD.p=1;const hit=TRIP.z===id;if(hit)TRIP.z='';
    tell('ลงที่'+nm(id)+(hit?' ที่หมายของคุณ':'')+' ค่าโดยสาร '+PAY.due+' บาท',1)}catch(e){bad('ลงรถ',e)}};
- const seat=(w,au)=>{try{const L9=LF(),S9=MW.sys.seat;if(!L9||!S9)return;if(L9.L.sit)return L9.sitEnd(1);if(w&&w.cs&&taken(w))return tell('เบาะนี้มีคนนั่งแล้ว',1);if(!near(w))return tell('เดินไปที่เบาะก่อน',1);AS.on=0;try{walk=false;goal=null}catch(e){}if(S.x!==w.x||S.y!==w.y){posAllow();S.x=w.x;S.y=w.y;posNote();try{if(HOOK.mpAct)HOOK.mpAct('mwtp')}catch(e){}}/* ก้าวสุดท้ายเข้าเบาะ ไม่เกินสองช่อง คนอื่นจึงรู้ว่าเบาะนี้มีคนนั่ง */S9.sitOn(w.x,w.y,seatQ(w));if(au&&L9.L.sit)tell('นั่งแล้ว',1)}catch(e){bad('นั่งเบาะ',e)}};
- /* รอบ 393: เบาะรถและม้านั่งชานชาลาเป็นที่นั่งของ seatSystem.js ทางเดียว (กฎเหล็กข้อ 64) */
- const seatQ=w=>({c:w.cs?'chair':'bench',n:w.cs?'เบาะ':'ม้านั่ง',k:'ln'+w.x+','+w.y,pt:1});
- /* ที่นั่งใกล้ตัวที่สุดในหนึ่งก้าว ว่างก่อน ปุ่ม Z ของ seatSystem.js ถามที่นี่ */
+ const seat=w=>{try{const L9=LF();if(!L9)return;if(L9.L.sit)return L9.sitEnd(1);if(w&&w.cs&&taken(w))return tell('เบาะนี้มีคนนั่งแล้ว',1);if(!near(w))return tell('เดินไปที่เบาะก่อน',1);AS.on=0;try{walk=false;goal=null}catch(e){}if(S.x!==w.x||S.y!==w.y){posAllow();S.x=w.x;S.y=w.y;posNote();try{if(HOOK.mpAct)HOOK.mpAct('mwtp')}catch(e){}}/* ก้าวสุดท้ายเข้าเบาะ ไม่เกินสองช่อง คนอื่นจึงรู้ว่าเบาะนี้มีคนนั่ง */MW.sys.seat.sitHere(w.cs?'เบาะ':'ม้านั่ง')/* รอบ 392 (กฎเหล็กข้อ 64): ทุกที่นั่งผ่าน seatSystem.js */}catch(e){bad('นั่งเบาะ',e)}};
+ /* ที่นั่งใกล้ตัวที่สุดในหนึ่งก้าว ว่างก่อน ปุ่ม Z ของ lifeSystem.js ถามที่นี่ */
  const zT=(k,m)=>{try{return isMob?m:k}catch(e){return k}},seatAt=()=>{const z=DS.here();if(!z||!z.ln)return null;const D=w=>Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y));return z.PT.filter(w=>w.npc==='mwlnt'&&D(w)<=1).sort((a,b)=>(a.cs&&taken(a)?9:0)-(b.cs&&taken(b)?9:0)||Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y))[0]||null};
  /* ขึ้นรถแล้วไม่กดอะไร ตัวละครเดินไปนั่งเบาะว่างที่ใกล้สุดเอง (กฎเหล็กข้อ 62) กดเดินเองเมื่อไรเลิกทันที */
  const auto=now=>{if(!AS.on)return;const z=DS.here();if(!z||z.ln!==2){AS.on=0;return}if(!AS.w){if(S.x!==AS.x||S.y!==AS.y){AS.on=0;return}if(now<AS.t)return;const L=z.PT.filter(w=>w.cs&&!taken(w)).sort((a,b)=>Math.abs(a.x-S.x)-Math.abs(b.x-S.x));if(!L.length){AS.on=0;return}AS.w=L[0];AS.t=now+9000;try{goal=AS.w;walk=true}catch(e){AS.on=0}return}
-  if(near(AS.w)&&!walk){const w=AS.w;AS.on=0;const L9=LF();if(L9&&!L9.L.sit)seat(w,1);return}if(now>AS.t||(!walk&&goal!==AS.w))AS.on=0};
+  if(near(AS.w)&&!walk){const w=AS.w;AS.on=0;const L9=LF();if(L9&&!L9.L.sit)seat(w);return}if(now>AS.t||(!walk&&goal!==AS.w))AS.on=0};
  /* ---------- ป้ายสายรถ ---------- */
  const nextL=z=>{const ms=srv(),o=[];z.ls.forEach(k=>{const L=LN[k],i=L.S.indexOf(z.zid);if(i<0||L.S.length<2)return;dirs(L,i).forEach(d=>{const q=docked(L,i,d,ms);o.push(L.s+'ไป'+term(L,d)+' ชานชาลา '+pfN(L,d)+(q&&q.open?' จอดอยู่ ขึ้นได้':' อีก '+secT(wait(L,i,d,ms))))})});return o};
  const WT=20;/* วินาทีที่ใช้เดินจากป้ายไปถึงชานชาลา รถที่จะออกก่อนนั้นไม่นับ */
@@ -38339,7 +38339,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    SZ.forEach(z=>{const r=DS.bfs(z,z.arr[1]*z.NW+z.arr[0],()=>false,0);if(r.seen!==z.walk)F.push(z.sn+' มีที่เดินไม่ถึง')});
    C(MW.npcOk(HND,DO),'จุดของสถานีไม่ได้ลงทะเบียน');ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+String(t).slice(0,30))})}catch(e){F.push('ตัวตรวจพัง '+e.message)}return F};
  const tick=now=>{try{if(now-Q.tT>=2000){Q.tT=now;sync()}if(!MW.inMw)return;side();auto(now);say9();doors(srv());if(!EAR.on)snd(now)}catch(e){bad('ลูปรถไฟ',e)}};
- MW.reg('line',{LN,LK9,ORD,HST,CZ,SZ,UPT,USE,PAY,TRIP,AS,AN,Q,O0,O1,SEAT,DOR,MID,HLF,nm,cities,listOf,sync,at,docked,wait,dirs,term,pfN,platR,dorX,evs,snd,wh,goDown:enter,goUp:leave/* ชื่อ enter กับ leave เป็นช่องของแกนกลาง ห้ามใช้ */,board,getOff,seat,seatAt,seatQ,sign,pickM,lineM,plansOf,planT,lead,nextL,side,missing,upBad,find,selfT,zPut,zOk,auPut,auOk,ptPut,ptOk,gateIn,gateOut,HOW,FARES,GD390,ALLT,HND,DO,cyc,
+ MW.reg('line',{LN,LK9,ORD,HST,CZ,SZ,UPT,USE,PAY,TRIP,AS,AN,Q,O0,O1,SEAT,DOR,MID,HLF,nm,cities,listOf,sync,at,docked,wait,dirs,term,pfN,platR,dorX,evs,snd,wh,goDown:enter,goUp:leave/* ชื่อ enter กับ leave เป็นช่องของแกนกลาง ห้ามใช้ */,board,getOff,seat,seatAt,sign,pickM,lineM,plansOf,planT,lead,nextL,side,missing,upBad,find,selfT,zPut,zOk,auPut,auOk,ptPut,ptOk,gateIn,gateOut,HOW,FARES,GD390,ALLT,HND,DO,cyc,
   init:()=>{MW.npcPut(HND,DO);stepPut();load()},start:()=>{sync();gPut();setTimeout(()=>{gPut();nPut();auPut()},3500)},tick,ear:now=>snd(now),leave:()=>{off();AS.on=0},dgh:is=>{selfT().slice(0,8).forEach(w=>is.push('โลกปัจจุบัน รถไฟทุกแผนที่: '+w))}});
  const G9=(i,w,o,f,x)=>MW.rule(i,w,o,f,Object.assign({sys:'line'},x||{}));
  G9('ln_all','ทุกแผนที่ที่รถขับได้มีสถานีรถไฟ (กฎเหล็กข้อ 65)',()=>!MW.started||!missing().length,()=>{Q.sig='';sync()},{g:5000});
