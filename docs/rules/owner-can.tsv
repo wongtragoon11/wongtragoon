@@ -51,7 +51,7 @@ cplan	ผังเมืองหลวงและชุดอาคาร 60 �
 cplace	สิ่งที่ทำได้ในอาคารของเมืองหลวง	m/capitalPlaceSystem.js	9	-	-	เครื่องยนต์ของจุดกดในอาคาร ติดมากับชุดอาคารทุกหลังที่วาง ไม่มีของให้ติดตั้งแยก วางชุดอาคารจากปุ่มของแกนแล้วใช้ได้ทันที
 biz	ธุรกิจของผู้เล่น ค่าเช่า ค่าแรง เปิดปิดธุรกิจและงานทีละอย่าง	m/bizSystem.js s/biz.js	3	F6:biz	-	หมวด ธุรกิจและงาน ใน F6 ทำได้ครบ ชุดอาคาร kbz1 ถึง kbz5 วางจากปุ่มวางชุดอาคารของแกนเมืองหลวง
 jobplace	ที่ทำงานของทุกเมือง	m/jobPlaceSystem.js	9	-	-	เครื่องยนต์ที่หาจุดทำงานจากผังของทุกเมืองเอง รวมเมืองที่ผู้บงการสร้างด้วยปุ่ม ไม่มีของให้ติดตั้ง
-capkit	ชุดอาคารของเมืองหลวงทุกแบบในทะเบียน (ธนาคาร โรงพยาบาล สำนักงาน บ้านเจ็ดระดับ ร้าน และธุรกิจ) วาง คัดลอก หมุน ย้าย และถอนหลังที่วางเอง	g/maker-kit.js s/maker-kit.js m/capitalSystem.js m/capitalPlan.js m/queueSystem.js m/bankSystem.js m/officeSystem.js m/hospitalSystem.js m/estateSystem.js m/bizSystem.js m/capitalPeopleSystem.js m/capitalPlaceSystem.js	3	F6:k	-	-
+capkit	ชุดอาคารของเมืองหลวงทุกแบบในทะเบียน (ธนาคาร โรงพยาบาล สำนักงาน บ้านเจ็ดระดับ ร้าน และธุรกิจ) วาง คัดลอก หมุน ย้าย และถอนหลังที่วางเอง	g/maker-kit.js s/maker-kit.js m/capitalSystem.js m/capitalPlan.js m/queueSystem.js m/bankSystem.js m/officeSystem.js m/hospitalSystem.js m/estateSystem.js m/bizSystem.js m/capitalPeopleSystem.js m/capitalPlaceSystem.js m/rideSystem.js	3	F6:k	-	-
 estate	การขายบ้าน 7 ระดับของเมืองหลวง ราคา ดอกเบี้ย จำนวนหลังต่อคน เปิดปิดการขาย ขึ้นทะเบียน และยกเลิกสัญญา	m/estateSystem.js s/estate.js	3	F6:est	-	-
 capmoney	ใบเงินกลางของเมืองหลวง	m/capPaySystem.js s/cap.js	9	-	-	ทางเดินของเงินระหว่างเกมกับเซิร์ฟเวอร์ ไม่มีของให้วางหรือติดตั้ง
 bank	ธนาคาร อัตราดอกเบี้ย วงเงินกู้ เพดานโอน ไปรษณีย์ การเจ็บป่วย และคิวของเมือง	m/bankSystem.js s/bank.js s/queue.js	3	F6:bk381	-	-
