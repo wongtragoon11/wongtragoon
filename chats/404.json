@@ -10,12 +10,20 @@
   "server/rules/tower-lib.js",
   "server/src/city.js",
   "server/src/money.js",
+  "server/src/server.js",
   "server/src/tower.js",
+  "server/test/t_tower404.js",
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
-  "src/game/tower.js"
+  "src/game/sect-npc-system.js",
+  "src/game/tower.js",
+  "src/game/update-why.txt",
+  "tools/gate.js",
+  "tools/itemscan-notes.json",
+  "tools/precheck.js",
+  "tools/tests-r209/r404/t_solo404.js"
  ],
- "t": 1798882461528,
- "branch": "round404",
- "sha": "d60b2eaf159e"
+ "t": 1798883348878,
+ "branch": "round404-a",
+ "sha": "bfe33375ee76"
 }
