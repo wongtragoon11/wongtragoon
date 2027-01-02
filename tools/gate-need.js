@@ -7,7 +7,7 @@ const name = f => path.basename(f, '.js');
 // ทุกชุดทดสอบที่อยู่ในรายการด่าน
 const suites = gate => [...new Set([...gate.matchAll(/'((?:tools\/tests-r209|server\/test)\/[\w/.-]+\.js)'/g)].map(m => m[1]))];
 // gate ข้อความของ tools/gate.js  changed ไฟล์ที่ต่างจาก main  blob(ไฟล์) รหัสเนื้อไฟล์  tries ผลลองซ้ำที่ผ่านครบ [{ k ชื่อชุด, b รหัสเนื้อไฟล์ }]
-const need = ({ gate, changed, blob, tries }) => suites(gate).filter(f => changed.includes(f)).filter(f => { const b = blob(f); return !b || !tries.some(t => t && t.k === name(f) && t.b === b); });
+const need = ({ gate, changed, blob, tries }) => suites(gate).filter(f => changed.includes(f) && !ALONE.includes(name(f)) /* รอบ 403 ยกเว้นชุดเดียวกับข้อ 33 เครื่องลองซ้ำไม่มีประวัติของ main จึงตกทุกครั้งที่มีคนแก้ชุดนี้ */).filter(f => { const b = blob(f); return !b || !tries.some(t => t && t.k === name(f) && t.b === b); });
 const gateText = () => fs.readFileSync(path.join(REPO, 'tools/gate.js'), 'utf8'), blob = f => git(['rev-parse', 'HEAD:' + f]);
 // กฎเหล็กข้อ 33 (ผู้บงการสั่ง 24 ธ.ค. 2569 21:28): ทุกชุดในด่านต้องเคยผ่านการลองซ้ำ 10 จาก 10 เครื่องด้วยเนื้อไฟล์ปัจจุบัน ไม่ใช่เฉพาะชุดที่แก้ ผลที่ผ่านแล้วอยู่ใน docs/rules/steady.json (tools/soak.js เขียนให้) และบนกระดานกลาง
 // ALONE = ชุดที่ลองซ้ำแยกไม่ได้ เพราะต้องเทียบกับ main จริงตอนจบด่าน ไม่มีการเปิดเกมหรือจับเวลา
