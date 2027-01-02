@@ -7,6 +7,7 @@
   "server/rules/money-rules.js",
   "server/rules/money-tables.json",
   "src/game/audio-engine.js",
+  "src/game/update-why.txt",
   "src/modern/core/stateManager.js",
   "src/modern/systems/audioSystem.js",
   "src/modern/systems/carSystem.js",
@@ -57,7 +58,7 @@
   "tools/tests-r209/r249/t_car249.js",
   "tools/tests-r209/r402/t_car402.js"
  ],
- "t": 1798877824053,
+ "t": 1798877930288,
  "branch": "round402",
- "sha": "8e081f593e06"
+ "sha": "bff67f1078b7"
 }
