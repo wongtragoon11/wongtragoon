@@ -10,14 +10,14 @@ const until = async (f, ms) => { const end = Date.now() + (ms || 15000); for (;;
   const u = () => [...X.D.keys()].find(k => X.D.get(k).n || X.D.get(k).d), again = () => { const k = u(); if (!k) return; X.D.get(k).st = 2; X.R.delete(k); off++; }, run = () => A.ev('HOOK.tw404.TW.run?HOOK.tw404.TW.run.ph:""');
   // จบรอบเดิมให้เรียบร้อยทั้งสองฝั่งก่อนเริ่มรอบใหม่ ไม่อย่างนั้นคำสั่งจบของรอบเก่าไปถึงหลังเริ่มรอบใหม่
   const over = async () => { if (await run()) await A.ev("mode='play';mn=null;HOOK.tw404.finish('out');1"); return until(async () => !(await run()) && (!u() || X.D.get(u()).st !== 1), 15000); };
-  const enter = async () => { await over(); again(); await A.ev("S.fl=false;S.alt=0;S.hp=mhp();tele(285,299,'ชุดทดสอบ');mode='play';mn=null;HOOK.tw404.TW.v=null;1"); await A.focus(); await A.ev("HOOK.tw404.climb('go');1"); return until(async () => (await run()) === 'fight', 15000); };
+  const enter = async () => { await over(); again(); await A.ev("S.fl=false;S.alt=0;S.hp=mhp();tele(HOOK.tw404.GATES[0].x,HOOK.tw404.GATES[0].y+2,'ชุดทดสอบ');mode='play';mn=null;HOOK.tw404.TW.v=null;1"); await A.focus(); await A.ev("HOOK.tw404.climb('go');1"); return until(async () => (await run()) === 'fight', 15000); };
   // ไปชั้น f ทันทีโดยให้เซิร์ฟเวอร์กับเกมรู้ตรงกัน
   const floor = async f => { const k = u(), q = X.D.get(k); q.f = f - 1; q.tf -= 600000; q.b = Math.max(q.b, f - 1); X.save(k); await A.ev(`HOOK.tw404.sweep();S.tw404.p=${f - 1};S.hp=mhp();mode='play';mn=null;HOOK.tw404.begin(${f});1`); return until(async () => (await run()) === 'fight', 8000); };
   const foe = e => A.ev(`(()=>{const m=MS.find(m=>m.tw&&!m.dead);return m?(${e}):null})()`), bag = () => A.ev('JSON.stringify([S.gold,S.exp,S.step,S.coin,S.sm,S.inv.map(a=>a.id+a.q)])');
   await A.ev("S.step=59;S.hp=mhp();S.qi=mqi();1");
 
   console.log('ก: สู้คนเดียวจริง');
-  await A.ev(`(()=>{const x=420,y=420;S.ps={v:1,x,y,z:(zoneAt(x,y)||{}).id,lv:3,name:'เค',npcs:[{r:'e',n:'อาวุโสเค',f:1,lv:50},{r:'d',n:'ศิษย์เค',f:1,lv:40}],gm:0,t:Date.now()};tele(285,300,'ชุดทดสอบ');return 1})()`);
+  await A.ev(`(()=>{const x=420,y=420;S.ps={v:1,x,y,z:(zoneAt(x,y)||{}).id,lv:3,name:'เค',npcs:[{r:'e',n:'อาวุโสเค',f:1,lv:50},{r:'d',n:'ศิษย์เค',f:1,lv:40}],gm:0,t:Date.now()};tele(HOOK.tw404.GATES[0].x,HOOK.tw404.GATES[0].y+3,'ชุดทดสอบ');return 1})()`);
   const fo = () => A.ev("W.filter(w=>w&&w.npc==='psfol').map(w=>w.z)"), f0 = await until(async () => { const L = await fo(); return L.length === 2 ? L : null; }, 15000); let r = await enter(); await sleep(6000); const f1 = await fo(), p1 = await A.ev("[HOOK.tw404.TW.run&&HOOK.tw404.TW.run.ph,MS.filter(m=>m.tw&&m.hp===MD[m.k].hp).length]");
   T('ก1 ผู้ติดตามอยู่ข้างตัวก่อนขึ้นหอ ขึ้นแล้วรออยู่หน้าหอ อสูรชั้น 1 ยังเลือดเต็มครบสามตัวถ้าผู้เล่นไม่ได้ตี (B404-05)', !!f0 && !!r && f1.length === 2 && f1.every(z => z === 'v') && p1[0] === 'fight' && p1[1] === 3, [f0, r, f1, p1]);
   await A.ev("HOOK.tw404.finish('out');1"); const f2 = await until(async () => A.ev("W.filter(w=>w&&w.npc==='psfol'&&w.z==='v'&&dist(S,w)<=12).length===2&&(zoneAt(S.x,S.y)||{}).id==='v'"), 15000); T('ก2 ออกจากหอแล้วผู้ติดตามกลับมาตามต่อ', !!f2); await A.ev('S.ps=null;1');

@@ -13,7 +13,7 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = null; 
   const W = H.th.city.X.tower, uid = C => C.page.evaluate(() => window.__FFB_AUTH.currentUser.uid), uA = await uid(A), uB = await uid(B), K = tw404Core(await A.ev('R.map(r=>r[3])'), TWT404);
   W.step = () => 59; // ชุดนี้ตั้งขั้นพลังในเครื่องทดสอบตรงๆ สมุดขั้นพลังของเซิร์ฟเวอร์จึงยังไม่รู้ เงื่อนไขขั้นต่ำตรวจแล้วใน server/test/t_tower404.js
   let taps = 0, miss = 0;
-  const gate = P => P.ev("(()=>{posAllow();S.x=285;S.y=298;S.fl=false;S.alt=0;S.med=false;walk=false;auto=false;posNote();mode='play';mn=null;return 1})()");
+  const gate = P => P.ev("(()=>{const g=HOOK.tw404.GATES[0];posAllow();S.x=g.x;S.y=g.y+1;S.fl=false;S.alt=0;S.med=false;walk=false;auto=false;posNote();mode='play';mn=null;return 1})()");
   const key = (P, k, ms) => P.press(k, ms || 60), mob = re => B.page.locator('#mobctx button:visible, #mobmain button:visible').filter({ hasText: re }).first();
   /* โทรศัพท์แตะปุ่มจริงบนจอทุกครั้ง ปุ่มสร้างใหม่ระหว่างแตะได้ จึงหาใหม่แล้วแตะซ้ำ */
   const tap = async (re, ms) => { const end = Date.now() + (ms || 6000); while (Date.now() < end) { const b = mob(re); if (await b.count()) try { await b.tap({ timeout: 1500 }); taps++; await sleep(250); return true } catch (e) { } await sleep(120) } miss++; return false };
@@ -30,8 +30,8 @@ const until = async (f, ms) => { const t = Date.now(); for (;;) { let v = null; 
   const purse = P => P.ev("({g:S.gold,e:S.exp,s:S.step,k:S.inv.map(a=>a.id+':'+a.q).sort().join(' '),rev:(S.inv.find(a=>a.id==='crev')||{}).q||0,x:S.x,y:S.y,hp:S.hp/mhp(),qi:S.qi/mqi(),z:(zoneAt(S.x,S.y)||{}).id})"), q = (k, id) => +((k.split(' ').find(a => a.startsWith(id + ':')) || ':0').split(':')[1]);
   for (const P of [A, B]) { await P.ev('(S.known.includes("qiblast")||S.known.push("qiblast"),S.step=59,S.hp=mhp(),S.qi=mqi(),save(),1)'); await snd(P) }
   // ---------- ก ประตูและเมนู ----------
-  const g1 = await A.ev("({g:['v','c'].map(z=>W.filter(w=>w&&w.npc==='twgate'&&w.z===z).length),z:Z.filter(z=>z.id==='bd_hrtw').length,core:String(tw404Core),t:JSON.stringify(TWT404),s:GDL.filter(g=>/^tw404_/.test(g.id)).length,c:CHK.length})");
-  T('ก1 หอมีประตูที่หมู่บ้านลำธารใสและเมืองหลวงแห่งละหนึ่ง ตัวกันครบ 9 ตัว สูตรชั้นและรางวัลในเกมกับเซิร์ฟเวอร์เป็นข้อความเดียวกัน', g1.g.join() === '1,1' && g1.z === 1 && g1.s === 9 && g1.core === String(tw404Core) && g1.t === JSON.stringify(TWT404), { g: g1.g, z: g1.z, s: g1.s });
+  const g1 = await A.ev("({g:['v','c'].map(z=>W.filter(w=>w&&w.npc==='twgate'&&w.z===z).length),z:Z.filter(z=>z.id==='bd_hrtw').length,core:String(tw404Core),t:JSON.stringify(TWT404),s:GDL.filter(g=>/^tw404_/.test(g.id)).length,c:CHK.length,far:HOOK.tw404.GATES.every(g=>window.__T11.DEST.filter(e=>e.id===g.z).every(e=>Math.max(Math.abs(e.x-g.x),Math.abs(e.y-g.y))>=20))})");
+  T('ก1 หอมีประตูที่หมู่บ้านลำธารใสและเมืองหลวงแห่งละหนึ่ง ไม่ขวางที่ลงจอดเรือเหาะ ตัวกันครบ 9 ตัว สูตรชั้นและรางวัลในเกมกับเซิร์ฟเวอร์เป็นข้อความเดียวกัน', g1.g.join() === '1,1' && g1.z === 1 && g1.far === true && g1.s === 9 && g1.core === String(tw404Core) && g1.t === JSON.stringify(TWT404), { g: g1.g, z: g1.z, s: g1.s, far: g1.far });
   await sleep(4500); let m = await open(A); const ma = m && m.items; await A.press('Escape', 200); const mb0 = await open(B), mb = mb0 && mb0.items;
   T('ก2 กด Enter และแตะหน้าหอ ทั้งสองเครื่องเปิดเมนูหอได้ มีขึ้นหอ อันดับ รางวัลแต่ละชั้น และวิธีเล่น', [ma, mb].every(L => L && /^ขึ้นหอ เริ่มชั้น 1$/.test(L[0]) && ['อันดับวันนี้', 'อันดับตลอดกาล', 'อสูรและรางวัลแต่ละชั้น', 'วิธีเล่น'].every(t => L.includes(t))), { ma, mb });
   await sel(B, /^อสูรและรางวัล/); const fl = await title(B, /^อสูรและรางวัล/); T('ก3 รางวัลของทุกชั้นเปิดดูก่อนขึ้นได้ ชั้น 5 จ่าฝูง ชั้น 10 บอส', fl && /^ชั้น 1 อสูร 3 ตัว .*หินวิญญาณ .*แต้มฝึกฝน/.test(fl.items[0]) && /^ชั้น 5 จ่าฝูง/.test(fl.items[4]) && /^ชั้น 10 บอส .*ผ่านครั้งแรกได้/.test(fl.items[9]), fl && fl.items.slice(0, 2)); await B.play();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="หอทดสอบของโลกผู้ฝึกตน ไม่มีชั้นสุดท้าย มีรางวัลทุกชั้นและอันดับ">
-<meta name="ipo-build" content="1798886639120">
+<meta name="ipo-build" content="1798888557810">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -39155,7 +39155,7 @@ const tw404Core=(N,T)=>{const fl=Math.floor,rd=Math.round,RW=[60,1000,20000,5000
  items:f=>{const t=Math.min(4,tier(f)),o=[];if(f%10===5)o.push(['rf'+t,1]);if(f%10===0){o.push(['rf'+t,2],[(f%20===0?'lk':'ch')+t,1]);if(f>=70&&f%50===0)o.push(['rc4',1])}return o},
  skip:b=>b<20?1:fl(b/10)*10-9}};/*TW404-CORE-END*/
 try{(()=>{
- const N='หอทดสอบ',TT='หอทดสอบ รอบ 404',ZT='bd_hrtw',X0=15000,Y0=12100,SZ=60,CX=X0+30,IN=[CX,Y0+44],UP=[CX,Y0+22],OUT=[CX,Y0+56],RAGE=180,STEP=30,GATES=[{z:'v',x:285,y:297},{z:'c',x:1298,y:254}];
+ const N='หอทดสอบ',TT='หอทดสอบ รอบ 404',ZT='bd_hrtw',X0=15000,Y0=12100,SZ=60,CX=X0+30,IN=[CX,Y0+44],UP=[CX,Y0+22],OUT=[CX,Y0+56],RAGE=180,STEP=30,GATES=[{z:'v',x:259,y:314},{z:'c',x:1290,y:287}]/* ห่างจุดลงจอดของเรือเหาะ (T11.DEST) เกิน 20 ช่องทั้งสองที่ วางใกล้กว่านี้เรือลำใหญ่ลงไม่ได้ (B404-09) */;
  const K=tw404Core(R.map(r=>r[3]),TWT404),TW={v:null,run:null,ask:0,rec:0,err:0,last:'',t0:Date.now(),tk:Date.now(),iv:0,n:{kill:0,pass:0,die:0,out:0,ann:0,lost:0},wait:0,wT:0,own:null};
  const er=(w,e)=>{TW.err++;TW.last=w+': '+String(e&&(e.message||e)).slice(0,90);try{bugLog(N,TW.last)}catch(x){}};
  const here=()=>{const z=zoneAt(S.x,S.y);return !!z&&z.id===ZT},F=()=>{const o=S.tw404;if(!o||typeof o!=='object'||Array.isArray(o))S.tw404={b:0,x:0,y:0,d:0,p:0,q:0};const q=S.tw404;['b','x','y','d','p','q'].forEach(k=>{if(!(Number.isInteger(q[k])&&q[k]>=0))q[k]=0});return q};
@@ -39247,7 +39247,7 @@ try{(()=>{
    if(x.a==='who')return ask('ชื่อผู้เล่น เว้นว่างดูทุกคนที่ขึ้นวันนี้',async t=>{const a=await srv({a:'own',k:'who',v:String(t||'').trim()});if(a.ok!==1)return say(whyT(a.w),1);if(!a.L.length)return say('ไม่มีใครที่จบรอบของวันนี้ตรงกับชื่อนี้',1);menu('คืนสิทธิ์ให้ใคร',a.L.map(q=>({t:(q[1]||'ไม่มีชื่อ')+' ถึงชั้น '+q[2],u:q[0]})),{back:own,ent:y=>set({k:'again',v:y.u},'คืนสิทธิ์แล้ว เขาขึ้นต่อได้ทันที')})});mode='play';mn=null;say('ปิดเมนู')}})};
  const gmPut=()=>{if(GMREG.some(x=>x&&x.a==='tw404'))return 0;GMREG.push({t:'หอทดสอบ เปิดปิด ตั้งความยาก คืนสิทธิ์ของวันนี้',a:'tw404',f:()=>{mode='play';mn=null;own()}});return 1};
  /* ---------- คู่มือและข่าว (แบบเดียวกับส่วน 003030) ---------- */
- const GL=['ประตูหออยู่ที่หมู่บ้านลำธารใสใกล้ลานเกิด และที่เมืองหลวงใกล้วงเวทย์ กด M เลือก'+N+'แล้วเดินไปได้','ขึ้นได้วันละครั้ง ต้องถึง'+realmName(4)+' ไปถึงชั้นไหนนับชั้นนั้นของวัน','ชั้น 1 ถึง 60 อสูรขั้นเท่าเลขชั้น หลังจากนั้นแรงขึ้นทุกชั้น ไม่มีชั้นสุดท้าย','ชั้นทั่วไปมีอสูร 3 ตัว เลขลงท้าย 5 เป็นจ่าฝูง ลงท้าย 0 เป็นบอส','ล้มหมดชั้นได้รางวัลทันที เลือดและลมปราณเต็ม แล้วเลือกขึ้นต่อหรือออก','อยู่ชั้นเดิมเกิน 3 นาที อสูรคลั่ง ตีแรงขึ้นทุก 30 วินาที','ตายแล้วฟื้นที่หมู่บ้าน ไม่เสียอะไร รางวัลที่ได้แล้วเป็นของเจ้า','ผ่านชั้นที่ลงท้าย 0 ครั้งแรกได้หินวิญญาณเพิ่ม','เคยผ่านชั้น 20 ขึ้นไป เริ่มใกล้ชั้นสูงสุดเดิมได้ และได้รางวัลชั้นที่ข้ามครบ','สู้คนเดียว สัตว์อสูรกับศิษย์เข้าไม่ได้ ยันต์คืนชีพและยันต์เกราะเพชรไม่มีผลในหอ','เน็ตหลุดหรือเกมโหลดใหม่ กลับไปต่อได้ภายใน 10 นาที วันละ 3 ครั้ง','จบแล้วประกาศชั้นและอันดับให้ทุกคนได้ยิน ปิดเสียงประกาศได้ในเมนูของหอหรือ F6'];
+ const GL=['ประตูหออยู่ที่หมู่บ้านลำธารใสไม่ไกลจากลานเกิด และที่เมืองหลวง กด M เลือก'+N+'แล้วเดินไปได้','ขึ้นได้วันละครั้ง ต้องถึง'+realmName(4)+' ไปถึงชั้นไหนนับชั้นนั้นของวัน','ชั้น 1 ถึง 60 อสูรขั้นเท่าเลขชั้น หลังจากนั้นแรงขึ้นทุกชั้น ไม่มีชั้นสุดท้าย','ชั้นทั่วไปมีอสูร 3 ตัว เลขลงท้าย 5 เป็นจ่าฝูง ลงท้าย 0 เป็นบอส','ล้มหมดชั้นได้รางวัลทันที เลือดและลมปราณเต็ม แล้วเลือกขึ้นต่อหรือออก','อยู่ชั้นเดิมเกิน 3 นาที อสูรคลั่ง ตีแรงขึ้นทุก 30 วินาที','ตายแล้วฟื้นที่หมู่บ้าน ไม่เสียอะไร รางวัลที่ได้แล้วเป็นของเจ้า','ผ่านชั้นที่ลงท้าย 0 ครั้งแรกได้หินวิญญาณเพิ่ม','เคยผ่านชั้น 20 ขึ้นไป เริ่มใกล้ชั้นสูงสุดเดิมได้ และได้รางวัลชั้นที่ข้ามครบ','สู้คนเดียว สัตว์อสูรกับศิษย์เข้าไม่ได้ ยันต์คืนชีพและยันต์เกราะเพชรไม่มีผลในหอ','เน็ตหลุดหรือเกมโหลดใหม่ กลับไปต่อได้ภายใน 10 นาที วันละ 3 ครั้ง','จบแล้วประกาศชั้นและอันดับให้ทุกคนได้ยิน ปิดเสียงประกาศได้ในเมนูของหอหรือ F6'];
  const NL=['หอทดสอบเปิดแล้ว อยู่ที่หมู่บ้านลำธารใสและเมืองหลวง','ไม่มีชั้นสุดท้าย อสูรเก่งขึ้นทุกชั้น รู้ชัดว่าเจ้าแข็งแกร่งแค่ไหน','มีรางวัลทุกชั้น ขึ้นได้วันละครั้ง','ตายแล้วฟื้นที่หมู่บ้าน ไม่เสียอะไร','มีอันดับวันนี้และอันดับตลอดกาล จบแล้วประกาศทั้งเกม','วิธีเล่นและรางวัลอยู่ในเมนูของหอ หรือ F6 หมวดหอทดสอบ'];
  const old=n=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !m||+m[1]<404},rdy=()=>typeof NEWS!=='undefined'&&Array.isArray(NEWS)&&NEWS.some(n=>n&&n.gd==='r273'),get=()=>NEWS.find(n=>n&&n.gd==='r404'),topN=o=>Math.max(0,...NEWS.map(n=>n&&n!==o&&Number.isFinite(n.id)&&old(n)?n.id:0));
  const nPut=()=>{if(!rdy())return 0;newsFix();const o=get(),mx=topN(o);if(o){if(o.id>mx)return 0;o.id=mx+10;return 1}NEWS.push({id:mx+10,d:'2027-01-02',c:[C_SYS],gd:'r404',h:'รอบ 404: หอทดสอบ ขึ้นได้ไม่มีสุด มีรางวัลทุกชั้น',b:NL.slice()});return 1};
@@ -39261,16 +39261,15 @@ try{(()=>{
  {const om=PV9.__PWMUS,ob=PV9.__PWBED,os=PV9.__HMSURF,on=PV9.__HMSN;PV9.__PWMUS=(z,x,y)=>z===ZT?'arena':om?om(z,x,y):'';PV9.__PWBED=(z,x,y)=>z===ZT?['r_lp_deephum_1',.07,0]:ob?ob(z,x,y):undefined;PV9.__HMSURF=(z,x,y)=>z===ZT?'k4':os?os(z,x,y):null;PV9.__HMSN=(z,x,y)=>z===ZT?'พื้นหินโบราณ':on?on(z,x,y):''}
  /* ---------- ตัวกันและตัวซ่อม ---------- */
  const SMP=[1,5,10,55,60,61,100,250,1000],coreBad=()=>SMP.find(f=>![K.hp(f,6),K.atk(f,6),K.def(f),K.stone(f),K.exp(f)].every(v=>Number.isFinite(v)&&v>0)||(f>1&&!(K.hp(f*10,6)>=K.hp(Math.floor(f/10)*10||10,6))))||0;
- const gr=(id,n,chk,fix)=>grd({id:'tw404_'+id,n:N+' '+n,chk,fix});
- gr('plug','ตัวเชื่อมกับการต่อสู้อยู่ครบ',()=>HOOK.tw404===API?'':'ตัวเชื่อมหาย',plug);
- gr('place','ห้อง ประตู และบันไดอยู่ครบ',()=>{const z=Z.find(a=>a.id===ZT);return !z?'เขตหาย':MKZ[ZT]!=='k4'?'ชุดเสียงของห้องหาย':W.filter(w=>w&&w.tw404).length!==GATES.length+2?'ประตูหรือบันไดหายหรือซ้ำ':NPC7.twgate!==doGate||NPC7.twup!==doUp||NPC7.twout!==doOut?'บทของประตูหาย':''},place);
- gr('loop','ลูปยังเดิน',()=>{const now=Date.now(),g=now-(TW.cg||now);TW.cg=now;if(g>12000)TW.ck=now;return now-Math.max(TW.tk,TW.ck||0)>12000?'ลูปหยุดเดิน':''},arm);
- gr('die','ตายในหอไม่เสียของและไม่กินยันต์คืนชีพ',()=>dOrd()?'ลำดับตอนตายผิด':'',dFix);
- gr('mon','อสูรของหออยู่เฉพาะตอนขึ้นหอ',()=>!TW.run&&MS.some(m=>m&&m.tw)&&!TW.ask?'อสูรของหอค้าง':MS.some(m=>m&&m.tw&&!(m.hp>=0))?'เลือดอสูรของหอเสีย':'',()=>{if(TW.run&&TW.run.ph==='fight')begin(TW.run.f);else sweep()});
- gr('save','สถิติในเซฟถูกรูป',()=>{const o=S.tw404;return o===undefined||(o&&typeof o==='object'&&!Array.isArray(o)&&['b','x','y','d','p','q'].every(k=>Number.isInteger(o[k])&&o[k]>=0))?'':'สถิติในเซฟเสีย'},F);
- gr('busy','การขอขึ้นหอไม่ค้าง',()=>{const t=Date.now();return(TW.ask&&t-TW.ask>40000)||(TW.wait&&t-TW.wait>40000)?'ขอขึ้นหอค้าง':''},()=>{TW.ask=0;TW.wait=0});
- gr('menu','หมวดใน F6 และเมนูของเจ้าของเกมอยู่ครบ',()=>!HOOK.setCat||!HOOK.setCat.has('tower')?'หมวดใน F6 หาย':!GMREG.some(x=>x&&x.a==='tw404')?'เมนู F8 หาย':'',()=>{setPut();gmPut()});
- gr('news','ข่าวและคู่มืออยู่ครบ',nBad,()=>{nPut();gPut()});
+ grd({id:'tw404_plug',n:N+' ตัวเชื่อมกับการต่อสู้อยู่ครบ',chk:()=>HOOK.tw404===API?'':'ตัวเชื่อมหาย',fix:plug});
+ grd({id:'tw404_place',n:N+' ห้อง ประตู และบันไดอยู่ครบ',chk:()=>{const z=Z.find(a=>a.id===ZT);return !z?'เขตหาย':MKZ[ZT]!=='k4'?'ชุดเสียงของห้องหาย':W.filter(w=>w&&w.tw404).length!==GATES.length+2?'ประตูหรือบันไดหายหรือซ้ำ':NPC7.twgate!==doGate||NPC7.twup!==doUp||NPC7.twout!==doOut?'บทของประตูหาย':''},fix:place});
+ grd({id:'tw404_loop',n:N+' ลูปยังเดิน',chk:()=>{const now=Date.now(),g=now-(TW.cg||now);TW.cg=now;if(g>12000)TW.ck=now;return now-Math.max(TW.tk,TW.ck||0)>12000?'ลูปหยุดเดิน':''},fix:arm});
+ grd({id:'tw404_die',n:N+' ตายในหอไม่เสียของและไม่กินยันต์คืนชีพ',chk:()=>dOrd()?'ลำดับตอนตายผิด':'',fix:dFix});
+ grd({id:'tw404_mon',n:N+' อสูรของหออยู่เฉพาะตอนขึ้นหอ',chk:()=>!TW.run&&MS.some(m=>m&&m.tw)&&!TW.ask?'อสูรของหอค้าง':MS.some(m=>m&&m.tw&&!(m.hp>=0))?'เลือดอสูรของหอเสีย':'',fix:()=>{if(TW.run&&TW.run.ph==='fight')begin(TW.run.f);else sweep()}});
+ grd({id:'tw404_save',n:N+' สถิติในเซฟถูกรูป',chk:()=>{const o=S.tw404;return o===undefined||(o&&typeof o==='object'&&!Array.isArray(o)&&['b','x','y','d','p','q'].every(k=>Number.isInteger(o[k])&&o[k]>=0))?'':'สถิติในเซฟเสีย'},fix:F});
+ grd({id:'tw404_busy',n:N+' การขอขึ้นหอไม่ค้าง',chk:()=>{const t=Date.now();return(TW.ask&&t-TW.ask>40000)||(TW.wait&&t-TW.wait>40000)?'ขอขึ้นหอค้าง':''},fix:()=>{TW.ask=0;TW.wait=0}});
+ grd({id:'tw404_menu',n:N+' หมวดใน F6 และเมนูของเจ้าของเกมอยู่ครบ',chk:()=>!HOOK.setCat||!HOOK.setCat.has('tower')?'หมวดใน F6 หาย':!GMREG.some(x=>x&&x.a==='tw404')?'เมนู F8 หาย':'',fix:()=>{setPut();gmPut()}});
+ grd({id:'tw404_news',n:N+' ข่าวและคู่มืออยู่ครบ',chk:nBad,fix:()=>{nPut();gPut()}});
  CHK.push(()=>{const o=[];try{const b=coreBad();if(b)o.push(N+': ตัวเลขของชั้น '+b+' ผิด');if(TW.err>8)o.push(N+': ผิดพลาด '+TW.err+' ครั้ง '+TW.last)}catch(e){o.push(N+': ตัวตรวจพัง '+(e&&e.message))}return o});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{if(TWT404.length!==60)is.push(N+': ตารางไม่ครบ 60 ขั้น');const b=coreBad();if(b)is.push(N+': ตัวเลขของชั้น '+b+' ผิด');for(const f of [1,11,31,51,61])if(!pick(f,0)||!pick(f*10,0))is.push(N+': ไม่มีอสูรของชั้น '+f);SMP.forEach(f=>K.items(f).forEach(a=>{if(!I[a[0]])is.push(N+': ไม่มีของรางวัล '+a[0])}))}catch(e){is.push(N+': ตัวตรวจตอนเริ่มพัง '+(e&&e.message))}});
  (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{try{if(TW.err>8&&!TW.run){TW.err=0;fx.push(['tw404_err',N+': ล้างตัวนับความผิดพลาด'])}}catch(e){er('ตัวซ่อม',e)}});
