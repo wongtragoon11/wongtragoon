@@ -48,7 +48,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const fin=()=>{const o=T.o,L=LF();T=null;D.fin++;if(L)L.add(Object.assign({},o[4]));tell(o[7]+(L&&L.L.sit?MW.hint('svz396',' กด Z ลุก',' แตะ ลุก'):''))};
  const stop=q=>{if(!T)return;const n=T.o?T.o[1]:'';T=null;D.cut++;shut();if(!q)tell('เลิก'+n+'ก่อนจบ ไม่คืนเงิน')};
  const put9=s=>{if(s.g){const n=s.n||1;for(let k=0;k<n;k++)side(s.g,s.sd,0,k*(s.gp||700)/1000,s.l?{dur:s.ms/1000-.3,loop:1}:null);if(GC[s.g])net(GC[s.g])}};
- const next=now=>{const t=T;if(!t)return;t.i++;t.q=null;const s=t.S[t.i];if(!s)return fin();if(s.t&&!s.do&&!s.ent&&!s.ask){tell(s.t);put9(s);t.u=now+(s.ms||1500);return}t.q=s;t.pt=0;if(s.rise){t.u=now;return}t.u=now+300};
+ const next=now=>{const t=T;if(!t)return;t.i++;t.q=null;const s=t.S[t.i];if(!s)return fin();if(s.t&&!s.do&&!s.ent&&!s.ask){tell(s.t);put9(s);t.u=now+(s.ms||1500);return}t.q=s;t.pt=0;if(s.rise){t.u=now;return}t.u=now+150};
  const askM=s=>{menu(s.ask,s.o.map((x,i)=>({t:x,i})),{mw:'serv',ent:x=>{if(!x||!T||T.q!==s)return;shut();tell(s.r[x.i]||'ได้เลย');const b=s.bk&&s.bk[x.i];if(b)T.i=Math.max(0,T.i-b-1);T.q=null;T.u=Date.now()+1600}})};
  const DT={left:'ซ้าย',right:'ขวา',fwd:'หน้า',back:'หลัง'};
  const prompt=now=>{const s=T.q;if(!s||now-T.pt<(T.pt?12000:0)||now<T.u)return;if(mode==='menu'&&mn&&mn.mw!=='serv')return;T.pt=now;if(s.ask){if(!(mode==='menu'&&mn&&mn.mw==='serv'))askM(s)}else if(s.do)tell(s.t+(MW.hint?MW.hint('svd'+s.do,' กดลูกศร'+DT[s.do],' แตะปุ่ม '+(s.do==='fwd'?'เดินหน้า':s.do==='back'?'ถอยหลัง':s.do==='left'?'ซ้าย':'ขวา')):''));else if(s.ent)tell(s.t+' กด Enter '+s.ent)};
