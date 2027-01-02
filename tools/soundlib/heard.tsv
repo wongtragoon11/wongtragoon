@@ -2883,6 +2883,9 @@ r_mwexb_1	494c1fb8cfe55289b297b1d361dcfe38	เดิม	other		3.20	-14.9	-32.4	
 r_mwexp_1	96809188b1fe583d38ccb0c4b8577a3e	เดิม	other		2.50	-13.3	-20.1	1251			297	ed9b3725c9
 r_mwexs_1	70927742613f92635f9a003c917b683f	เดิม	other		4.20	-13.0	-28.6	954			297	846ebbc9e3
 r_mwfall_1	19ff886e0890bd8b322dac553e24bf6c	เดิม	other		0.78	-8.1	-18.3	1475			297	74381f4410
+r_mwfbel_1	499faec8e46b1e57ff725fe076987ad8	ผ่าน	item	กระดิ่งโทรศัพท์เก่า	1.25	-16.2	-16.2	11906	Telephone bell ringing / Telephone / Ringtone / Bicycle bell / Doorbell	Telephone|Bell|Ring|Alarm	399	0cd462dc1d
+r_mwfcam_1	01b3a5cadcb265fd9a115ae41e815db9	ผ่าน	item	ชัตเตอร์กล้อง	0.43	-15.2	-15.2	10648	Single-lens reflex camera / Camera / Typewriter / Clatter / Cap gun	Camera|Click|Shutter|Ratchet|Clicking	399	3ef31ea131
+r_mwfcrd_1	7929e835febfd48e76e9d482f2b0ec37	ผ่าน	amb	คนเยอะในร้าน	6.79	-20.0	-20.3	8025	Drawer open or close / Cupboard open or close / Dishes, pots, and pans / Door / Sliding door	Crowd|Chatter|Speech|Hubbub|Conversation|Babble|Restaurant|Inside	399	0022666cf9
 r_mwfeng_1	60eac54ef8389dcc97be02b115f71b8d	เดิม	other		9.30	-8.9	-18.7	2673			297	0b66f16e97
 r_mwfill_1	fd7b1a9585e40263a82de49c0893835b	เดิม	other		4.13	-16.9	-17.9	15753			297	4ecee3b5a7
 r_mwfizz_1	becf7e2a259ee7d1d22eaed5d97aa15f	เดิม	other		0.16	-12.3	-12.3	15703			297	6915306721
@@ -2892,6 +2895,10 @@ r_mwflash_2	cd8a142f24def0480be7b7af7afce454	เดิม	other		1.16	-24.4	-24.
 r_mwflush_1	04af29779e166e41159c6c6deb2b0bc4	เดิม	other		12.15	-12.7	-12.8	12853			297	f12d4d53f9
 r_mwfrdg_1	8df94d4d73db86fff0862ddcd0784832	เดิม	other		7.51	-11.0	-17.4	1392			297	4968254d17
 r_mwfscan_1	54cec7a5c612a3269f6c4ebab6e28ebd	เดิม	other		0.13	-6.9	-6.9	2032			297	13bc3d91de
+r_mwfslp_1	335c410e7787107d1af43419a40540d9	ผ่าน	item	ซดน้ำก๋วยเตี๋ยว	0.75	-16.3	-16.4	2437	Plop / Gurgling / Liquid / Water / Fill (with liquid)	Slurp|Drink|Gulp|Sip|Liquid|Biting|Chew|Eat|Mouth|Burp|Suck|Kiss	399	c9588fa77d
+r_mwftik_1	a9e16aa2f9841afc13dfce4dab55a4a3	ผ่าน	item	นาฬิกาเดินในสถานี	5.40	-15.3	-16.8	11892	Tick-tock / Clock / Tick / Alarm clock / Water tap, faucet	Tick|Clock|Mechanisms	399	1afbbf53a8
+r_mwfwav_1	3757d872429b9c3c3a77bff6c3aad4b8	ผ่าน	amb	คลื่นใต้ทะเล	6.56	-21.0	-22.0	4062	Explosion / Sound effect / Waves, surf / Ocean / Eruption	Wave|Ocean|Water|Wind|Surf|Rain|Stream|Waterfall	399	09b2ff13ec
+r_mwfwhl_1	42aa81231af8c21a5b60bc8865d72daf	ผ่าน	voice	วาฬร้อง	4.57	-17.8	-18.9	939	Didgeridoo / Foghorn / Power tool / Inside, small room / Wind instrument, woodwind instrument	Whale|Foghorn|Animal|Moo	399	0f98acd745
 r_mwgarb_1	ddc718a259251adb5e8758dd17d54dd8	เดิม	other		0.79	-12.1	-12.8	11627			297	73ec2cf5f7
 r_mwgarb_2	252076c874624b21cb09b9ae8c252175	เดิม	other		1.24	-13.0	-14.3	11060			297	05848a70ea
 r_mwgate_1	2ad536023c5dfa2a57973faf225bc6b2	เดิม	other		1.06	-20.4	-26.8	1444			297	97b091cb87

@@ -1,0 +1,37 @@
+{
+"r_mwftik_1": {
+"kind": "item",
+"as": "นาฬิกาเดินในสถานี",
+"want": "Tick|Clock|Mechanisms"
+},
+"r_mwfbel_1": {
+"kind": "item",
+"as": "กระดิ่งโทรศัพท์เก่า",
+"want": "Telephone|Bell|Ring|Alarm"
+},
+"r_mwfslp_1": {
+"kind": "item",
+"as": "ซดน้ำก๋วยเตี๋ยว",
+"want": "Slurp|Drink|Gulp|Sip|Liquid|Biting|Chew|Eat|Mouth|Burp|Suck|Kiss"
+},
+"r_mwfcam_1": {
+"kind": "item",
+"as": "ชัตเตอร์กล้อง",
+"want": "Camera|Click|Shutter|Ratchet|Clicking"
+},
+"r_mwfcrd_1": {
+"kind": "amb",
+"as": "คนเยอะในร้าน",
+"want": "Crowd|Chatter|Speech|Hubbub|Conversation|Babble|Restaurant|Inside"
+},
+"r_mwfwhl_1": {
+"kind": "voice",
+"as": "วาฬร้อง",
+"want": "Whale|Foghorn|Animal|Moo"
+},
+"r_mwfwav_1": {
+"kind": "amb",
+"as": "คลื่นใต้ทะเล",
+"want": "Wave|Ocean|Water|Wind|Surf|Rain|Stream|Waterfall"
+}
+}
