@@ -22,6 +22,7 @@
   "tools/gate.js",
   "tools/golive.js",
   "tools/main-base.js",
+  "tools/precheck.js",
   "tools/taste.js",
   "tools/tests-r209/r258/t_base258.js",
   "tools/tests-r209/r283/t_golive283.js",
@@ -29,9 +30,9 @@
   "tools/tests-r209/r403/site403.js",
   "tools/tests-r209/r403/t_golive403.js",
   "tools/tests-r209/r403/t_taste403.js",
-  "tools/precheck.js"
+  "tools/testwords.js"
  ],
- "t": 1798877815660,
+ "t": 1798878262738,
  "branch": "round403",
- "sha": "afc65f2f687c"
+ "sha": "368f8a83e9c2"
 }
