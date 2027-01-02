@@ -10,9 +10,10 @@ const evs = (A, f) => A.ev(`${PP}.PS.ev.filter(e=>${f || '1'}).map(e=>[e[1],e[2]
 const near = (A, dx, dy) => A.ev(`(()=>{const e=Object.values(${PP}.E)[0];e.hold=Date.now()+600000;e.go=null;e.x=12350;e.y=40306;e.w.x=12350;e.w.y=40306;/* ทั้งสองเครื่องวางคนเดียวกันที่จุดเดียวกัน */posAllow();S.x=e.w.x+${dx};S.y=e.w.y+${dy};posNote();return 1})()`);
 (async () => {
   const { H, X } = await boot(process.argv[2], [['ถามทางสามเจ็ดเก้า', 'r379a@test.x'], ['ยืนฟังสามเจ็ดเก้า', 'r379b@test.x']]), [A, B] = X;
+  /* B392-06 นาฬิกาของเกมเดินเร็ว ชุดนี้ยาว 4 นาที เดิมข้ามเวลาเปลี่ยนกะ 22 หรือ 6 นาฬิกาเองเป็นบางครั้ง ตอนนี้ตรึงเวลา แล้วจงใจเปลี่ยนกะก่อนข้อ ง1 */ const HOURS = async h => { for (const P of X) await P.ev(`(window.__MW.sys.time.parts=()=>({h:${h},mi:0,s:0}),1)`); }; await HOURS(21);
   K((await A.ev(`${AK}.selfT()`)).length === 0, 'ก1 ตัวเข้าใจคำถามแยกเรื่องถูกทุกคำ', await A.ev(`${AK}.selfT()`));
   for (const P of X) { await wait(P, `!!${PP}.VX.idx`, 20000); await P.ev(`(${PP}.PS.pause=1,${PP}.clr(),1)`) }
-  const ids = await A.ev(`${PP}.res('mw1').filter(i=>${PP}.CIT[i][4]==='walk').concat(${PP}.res('mw1')).slice(0,2)`), c0 = await A.ev(`${PP}.CIT[${ids[0]}]`), c1 = await A.ev(`${PP}.CIT[${ids[1]}]`), ck = await A.ev(`${PP}.clerkOf(${PP}.stores('mw1')[0])`);
+  const ids = await A.ev(`${PP}.res('mw1').filter(i=>${PP}.CIT[i][4]==='walk').concat(${PP}.res('mw1')).slice(0,2)`), c0 = await A.ev(`${PP}.CIT[${ids[0]}]`), c1 = await A.ev(`${PP}.CIT[${ids[1]}]`); let ck = await A.ev(`${PP}.clerkOf(${PP}.stores('mw1')[0])`);
   for (const P of X) { await tp(P, 350, 312); await wait(P, `!!(${PP}.man(${J(c0[0])})&&${PP}.man(${J(c1[0])})&&${PP}.man(${J(ck)}))`, 20000); await P.ev(`(${PP}.begin({v:'q|1|0',c:${ids[0]}},${PP}.stores('mw1')[0],''),1)`) }
   await sleep(500); await near(A, 1, 0); await near(B, 4, 3); await sleep(2500);
   // ข ถามด้วยการพิมพ์จริง
@@ -33,6 +34,7 @@ const near = (A, dx, dy) => A.ev(`(()=>{const e=Object.values(${PP}.E)[0];e.hold
   // ง พนักงานบอกราคาจริง และยอดตอนจ่ายเงิน
   for (const P of X) await P.ev(`(${PP}.clr(),1)`);
   await tp(A, 336, 321); await tp(B, 345, 320); await sleep(4500); const pr = await A.ev('window.__MW.sys.shop.PROD.water.p'), nm = await A.ev("window.__MW.sys.shop.nm('water')");
+  const ck0 = ck; await HOURS(23); ck = await A.ev(`${PP}.clerkOf(${PP}.stores('mw1')[0])`); if (ck === ck0) console.log('วัดได้ ง1 พนักงานคนเดิม');
   await ask(nm + 'เท่าไหร่ครับ', new RegExp('^ck\\.tot\\.' + pr + '$'), 'ง1 ถามราคา พนักงานบอกราคาจริง');
   { const k = await A.ev("(()=>{const H=window.__MW.sys.shop,P=H.PROD,L=Object.keys(P).filter(k=>!P[k].heat&&P[k].p>=5).slice(0,2);H.B.it={[L[0]]:1,[L[1]]:1};return [L,P[L[0]].p+P[L[1]].p]})()"); await tp(A, 336, 321); await sleep(300); await face(A, 0, -1); await A.ev(`(${PP}.PS.ev.length=0,1)`); await key(A, 'Enter', 400); const r = await pick(A, /^จ่าย /), h = await wait(A, `${PP}.PS.ev.some(e=>/^ck\\.tot\\./.test(e[2]))`, 14000), a = await evs(A);
     K(!r.err && h && a.filter(e => /^ck\.tot\./.test(e[1])).length === 1 && a.some(e => e[1] === 'ck.tot.' + k[1]), 'ง2 จ่ายเงินแล้วพนักงานพูดยอดเท่าผลรวมราคาจริง', { k, r: r.err, a }) }
