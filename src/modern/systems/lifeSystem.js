@@ -157,7 +157,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const NAPMAX=1800000;
  /* รอบ 392 (กฎเหล็กข้อ 64): เริ่มนั่งหรือนอนได้ทางเดียวคือปุ่ม Z (floorSit) เตียง โซฟา เก้าอี้ ม้านั่ง อยู่ที่ seatSystem.js ท่านั่งใช้ช่อง L.sit เดียวกัน (seat = ชนิดที่นั่ง) */
  const SE=()=>MW.sys.seat;
- const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.fl){flUp(s,sayIt);return}/* รอบ 260: ลุกจากพื้น */const q=SE();if(q)q.rise(s)};
+ const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.fl){flUp(s);return}/* รอบ 260: ลุกจากพื้น */const q=SE();if(q)q.rise(s)};
  const sitTick=now=>{const s=L.sit;if(!s||s.seat)return;/* ที่นั่งและเตียง seatSystem.js ดูเอง */if(!MW.inMw){L.sit=null;return}if(S.x!==s.x||S.y!==s.y)return sitEnd(0)};/* รอบ 261: นั่งพื้นแล้วถูกพาย้ายที่ (เดินอัตโนมัติ ประตู) ลุกพร้อมเสียงลุก ไม่มีเสียงพูด */
  /* ---------- รอบ 260 ปรับรอบ 261 (ผู้บงการสั่ง 21 ธ.ค. 2569 15:29 ถึง 15:50 ให้ทำแบบเกมต้นแบบรอบ 222 ห้ามมั่ว): นั่งพื้นด้วยปุ่ม Z และเมนูท่าทางด้วยปุ่ม X ในโลกปัจจุบัน ----------
     กด Z นั่งลง ได้ยินเสียงตัวทรุดลงบนพื้นตรงนั้น (ไฟล์ fall ของแต่ละพื้นในชุดเสียงที่ผู้บงการส่งมา ตาราง ZSIT ใน audioSystem.js) กด Z อีกครั้งลุก ได้ยินเสียงลุก (levantar) ไม่มีเสียงพูดทั้งนั่งและลุก

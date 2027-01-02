@@ -331,7 +331,7 @@ function mobCtxList(){const now=Date.now(),L=[],z=zoneAt(S.x,S.y),zid=z&&z.id,H=
 /* อัปเดตกล่องปุ่มตามสถานการณ์ทีละปุ่ม ไม่ล้างทั้งกล่อง */
 /* รอบ 266: ป้ายปุ่มตามสถานการณ์ไม่มีชื่อปุ่มคีย์บอร์ดในวงเล็บ เช่น (ปุ่ม 3) (Enter) ปุ่มพวกนี้มีเฉพาะบนโทรศัพท์ (กฎป้ายปุ่มรอบ 203) */
 const mobHint=t=>String(t==null?'':t).replace(/\s*\((?:กด )?(?:Enter|Esc|Esc หรือ Enter|Backspace|ปุ่ม \d|เลข \d ถึง \d)\)/g,'');
-function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog)L=mobCtxList().map(l=>Array.isArray(l)?[mobHint(l[0]),l[1],l[2],l[3]]:l)}catch(e){L=[]}cx._L=L;
+function mobCtxUpd(force){if(!isMob)return;const cx=$('mobctx');if(!cx)return;let L=[];try{if(mode==='play'&&!mobLog&&!(window.__BT341&&window.__BT341.on)/* B408-11 เกมยังเริ่มไม่ครบ ตารางของอุปกรณ์ยังไม่มี คิดเลือดเต็มไม่ได้ รอรอบถัดไปของตัวจับเวลา */)L=mobCtxList().map(l=>Array.isArray(l)?[mobHint(l[0]),l[1],l[2],l[3]]:l)}catch(e){L=[]}cx._L=L;
  const sig=L.map(l=>l[2]+'\u0001'+l[0]).join('\u0002');if(sig===mobCtxSig&&!force)return;
  const oldK=new Set(mobCtxSig.split('\u0002').map(s=>s.split('\u0001')[0]));const grew=L.some(l=>l[3]&&!oldK.has(l[2]));mobCtxSig=sig;
  let h=cx.querySelector('[data-h]');if(!h){h=document.createElement('div');h.dataset.h='1';h.tabIndex=-1;h.style.fontWeight='bold';cx.prepend(h)}h.textContent='ปุ่มตามสถานการณ์ '+L.length+' ปุ่ม';
@@ -451,7 +451,7 @@ A.logout=function(){conf('ออกจากระบบ ใช่ไหม เ�
 function autoNew(){const cur={i:Object.keys(I).filter(k=>!I[k].mk),m:Object.keys(MD),n:W.filter(w=>w.npc&&!w.mk).map(w=>w.npc),z:Z.filter(z=>!z.mk).map(z=>z.id)},old=S.snap;S.snap=cur;if(!old)return;const nw=(a,b,f)=>b.filter(x=>!a.includes(x)).map(f);const ni=nw(old.i,cur.i,k=>'ไอเทม '+I[k].n),nm=nw(old.m,cur.m,k=>'อสูร '+MD[k].n),nn=nw(old.n,cur.n,k=>W.find(w=>w.npc===k).n),nz=nw(old.z,cur.z,k=>'แผนที่ '+zn(k)),o=[...ni,...nm,...nn,...nz];
  if(o.length>8){const p=[];if(ni.length)p.push('ไอเทมใหม่ '+ni.length+' อย่าง');if(nm.length)p.push('อสูรใหม่ '+nm.length+' ชนิด');if(nn.length)p.push('ผู้คนใหม่ '+nn.length+' คน');if(nz.length)p.push('แผนที่ใหม่ '+nz.length+' แห่ง');say('ของใหม่ในเกม: '+p.join(' ')+' กด F5 อ่าน');return}
  if(o.length)say('ของใหม่ในเกม: '+o.join(', '))}
-function daily(){const d=new Date(),key=d.toISOString().slice(0,10);if(S.dly===key)return;S.dly=key;const bs=MS.filter(m=>BOSSES.includes(m.k)).map(m=>MD[m.k].n+(m.dead?' เกิดอีก '+Math.max(1,Math.ceil((respMs(m)-(Date.now()-m.dead))/60000))+' นาที':' พร้อมท้า')).join(' / ');say('ข้อความประจำวัน '+d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' : '+TIPS[Math.floor(Date.now()/86400000)%TIPS.length]+' บอส: '+bs)}
+function daily(){const d=new Date(),key=dayKey();if(S.dly===key)return;S.dly=key;const bs=MS.filter(m=>BOSSES.includes(m.k)).map(m=>MD[m.k].n+(m.dead?' เกิดอีก '+Math.max(1,Math.ceil((respMs(m)-(Date.now()-m.dead))/60000))+' นาที':' พร้อมท้า')).join(' / ');say('ข้อความประจำวัน '+d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' : '+TIPS[dayN()%TIPS.length]+' บอส: '+bs)}
 
 //#endregion [game 000700]
 

@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// รอบ 408 (กฎเหล็กข้อ 66): ตัวจดข้อผิดพลาดที่ถูกกลืน โค้ดของเกมมี catch หลายพันจุด จุดที่พังข้างในจึงเงียบสนิท ไม่มีใครรู้ เครื่องมือนี้ทำสำเนาของเกมที่ทุก catch จดก่อนกลืน
+//   แล้วเล่นชุดทดสอบแบบผู้เล่นจริงบนสำเนานั้น ชื่อที่ไม่มีจริง ของที่ว่าง และเลขเกินช่วง (TypeError ReferenceError RangeError SyntaxError ยกเว้นข้อความ JSON ที่อ่านไม่ได้ ซึ่งเป็นการตรวจข้อมูล) ต้องเป็นศูนย์ ยกเว้นที่จดเหตุไว้ใน docs/rules/swallow.tsv
+// ใช้: node tools/swallow.js ชื่อชุด,ชื่อชุด       เล่นชุดที่เลือกบนสำเนา พิมพ์จุดที่พังพร้อมไฟล์และบรรทัดจริง
+//      node tools/swallow.js --all 3/10           แบ่งชุดที่เปิดเกมจริงทั้งหมดของด่านเป็น 10 กอง รันกองที่ 3 (เครื่องของ GitHub ใช้ทาง t_swallow408.js)
+//   สำเนาอยู่ในโฟลเดอร์ชั่วคราว ไม่แตะ index.html ไม่ถูกโหลดโดยตัวเกม
+'use strict';
+const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), R = path.join(__dirname, '..'), NM = path.join(__dirname, 'tests-r209/r236/node_modules/'), ALLOW = 'docs/rules/swallow.tsv';
+const BAD = /^(TypeError|ReferenceError|RangeError|SyntaxError)$/;
+// ---------- ตัวจดในหน้าเกม (ใส่ในสำเนาเท่านั้น) ----------
+const PRE = '<script>globalThis.__SW9=(function(){const M=new Map();return function(i,e){try{if(!e||!(e instanceof Error)||!' + BAD + '.test(e.name)||e.name==="SyntaxError"&&/JSON/.test(e.message))return;const k=i+"|"+e.message,n=(M.get(k)||0)+1;M.set(k,n);if(n===1||n===10||n===100||n===1000)console.debug("SW9|"+i+"|"+n+"|"+e.name+"|"+String(e.message).slice(0,160)+"|"+String(e.stack||"").split("\\n").slice(1,4).map(s=>s.trim().slice(0,70)).join(" < "))}catch(x){}}})();</script>\n';
+function make(src, out) {
+  const acorn = require(NM + 'acorn'), KEYS = require(NM + 'eslint-visitor-keys').KEYS, L = require('./linecheck'), H = fs.readFileSync(src, 'utf8'), ids = []; let s = H;
+  const block = (a, b, text, head, tail) => { // text = โค้ดประกอบแล้วพร้อมแผนที่บรรทัด ใช้บอกไฟล์จริงของแต่ละจุด
+    const g = s.slice(a, b), G = g.split('\n'), S = text.text.split('\n'), map = [], nz = x => x.replace(/window\s*\.\s*__/g, 'PV9.__'); let j = 1; for (let i = 0; i < G.length; i++) { let k = j; while (k < Math.min(S.length, j + 4) && nz(S[k]) !== G[i]) k++; if (k < S.length && nz(S[k]) === G[i]) { map[i] = text.map[k]; j = k + 1; } }
+    const code = head + g + tail, C = [], go = n => { if (n.type === 'CatchClause') C.push(n); for (const k of KEYS[n.type] || []) { const c = n[k]; if (Array.isArray(c)) c.forEach(x => x && x.type && go(x)); else if (c && c.type) go(c); } }; go(acorn.parse(code, { ecmaVersion: 2024, locations: true })); C.sort((x, y) => y.start - x.start); let o = code;
+    for (const n of C) { const p = n.param; if (p && p.type !== 'Identifier') continue; const id = ids.length, m = map[n.loc.start.line - 1] || ['?', n.loc.start.line], at = n.body.start + 1; ids.push([m[0], m[1], code.slice(Math.max(0, n.start - 150), n.start + 20).replace(/\s+/g, ' ')]); o = o.slice(0, at) + '__SW9(' + id + ',' + (p ? p.name : 'e$9') + ');' + o.slice(at); if (!p) { const c = o.lastIndexOf('catch', at - 1); o = o.slice(0, c) + 'catch(e$9)' + o.slice(c + 5); } } return o.slice(head.length, o.length - tail.length); };
+  const lt = '<script>', k = s.lastIndexOf(lt) + lt.length, l = s.indexOf('</script>', k), ld = block(k, l, L.asm('loader'), '', ''), gt = '<script type="text/plain" id="game">', a = s.indexOf(gt) + gt.length, b = s.indexOf('</script>', a), gm = block(a, b, L.asm('game'), '(function(){', '\n})'); if (a < gt.length || k < lt.length || b > k) throw new Error('ไม่พบบล็อกโค้ดใน ' + src);
+  s = s.slice(0, a) + gm + s.slice(b, k) + ld + s.slice(l); const h = s.indexOf('<script'); s = s.slice(0, h) + PRE + s.slice(h); fs.writeFileSync(out, s); return ids;
+}
+// ---------- ชุดที่เปิดเกมจริงของด่าน พร้อมค่าที่ด่านใช้ ----------
+function suites() {
+  const T = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'gate-times.json'), 'utf8')); } catch (e) { return {}; } })(), o = []; for (const l of fs.readFileSync(path.join(__dirname, 'gate.js'), 'utf8').split('\n')) { const m = /^\s*\['.*?\[((?:'[^']*'(?:, )?)+)\], .*, (\d+)(?:, (\{[^}]*\}))?\],?(?:\s*\/\/.*)?$/.exec(l); if (!m) continue; const a = m[1].match(/'[^']*'/g).map(x => x.slice(1, -1)); if (!a.includes('index.html')) continue; const f = a.find(x => /\.js$/.test(x)), n = path.basename(f, '.js'), env = {}; for (const e of (m[3] || '').matchAll(/(\w+): '([^']*)'/g)) env[e[1]] = e[2]; o.push({ n, f, a: a.slice(a.indexOf(f) + 1), env, to: +m[2], sec: +T[f] || 120 }); } return o;
+}
+// ชุดที่แกล้งทำเกมพังเอง หรืออ่านไฟล์เกมเป็นข้อความ ไม่ใช้กับสำเนา
+const SKIP = /^(chk|lint236|t_golive403|t_taste403|t_prev395|t_lock289|t_book297|t_name257|t_ways321|t_guards288|t_keep295|t_fix291|t_swallow408|t_hook408)$/;
+function play(list, file, log) {
+  const out = path.join(os.tmpdir(), 'sw9-' + process.pid + '.txt'), pre = path.join(os.tmpdir(), 'sw9-' + process.pid + '.js'), res = [];
+  fs.writeFileSync(pre, "const fs=require('fs');try{const pw=require('/opt/npm-tools/node_modules/playwright'),w=b=>{const nc=b.newContext.bind(b);b.newContext=async x=>{const c=await nc(x);c.on('page',p=>p.on('console',m=>{const t=m.text();if(t.startsWith('SW9|'))fs.appendFileSync(process.env.SW9_OUT,process.env.SW9_TAG+'|'+t.slice(4).replace(/\\n/g,' ')+'\\n')}));return c};return b},o=pw.chromium.launch.bind(pw.chromium);pw.chromium.launch=async a=>w(await o(a))}catch(e){}\n"); fs.writeFileSync(out, '');
+  for (const s of list) { const t = Date.now(), r = cp.spawnSync(process.execPath, ['--no-warnings', s.f].concat(s.a.map(x => (x === 'index.html' ? file : x))), { cwd: R, encoding: 'utf8', timeout: Math.min(s.to, 900) * 1000, maxBuffer: 1 << 28, env: Object.assign({}, process.env, { IPO_DIR: R, SW9_OUT: out, SW9_TAG: s.n, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + pre).trim() }, s.env) }), txt = (r.stdout || '') + (r.stderr || ''); res.push([s.n, r.status, Math.round((Date.now() - t) / 1000), (txt.match(/ผ่าน \d+ ไม่ผ่าน \d+|ผ่าน \d+ ข้อ|keys \d+ menus \d+/) || [''])[0]]); if (log) console.log('  เล่น ' + res[res.length - 1].join(' ')); }
+  const H = new Map(); for (const l of fs.readFileSync(out, 'utf8').split('\n').filter(Boolean)) { const c = l.split('|'), k = c[1] + '|' + c[4], o = H.get(k) || { id: +c[1], e: c[3], m: c[4], n: 0, by: new Set(), st: c.slice(5).join('|') }; o.n = Math.max(o.n, +c[2]); o.by.add(c[0]); H.set(k, o); } try { fs.unlinkSync(out); fs.unlinkSync(pre); } catch (e) { } return { H: [...H.values()], res };
+}
+// ---------- รายการที่ยอมได้ ต้องมีเหตุ ----------
+const allow = () => (fs.existsSync(path.join(R, ALLOW)) ? fs.readFileSync(path.join(R, ALLOW), 'utf8') : '').split('\n').filter(l => l.trim() && !l.startsWith('#')).slice(1).map(l => l.split('\t'));
+function judge(H, ids) { const A = allow(), bad = []; for (const a of A) if (a.length < 4 || a[3].length < 12) bad.push('แถวใน ' + ALLOW + ' ผิดรูป ต้องมี ไฟล์ ข้อความผิดพลาด โค้ดก่อน catch และเหตุ: ' + a.join(' | ').slice(0, 120)); for (const h of H) { const d = ids[h.id] || ['?', 0, '']; if (!A.some(a => d[0] === a[0] && h.m.includes(a[1]) && d[2].includes(a[2]))) bad.push(d[0] + ':' + d[1] + ' ' + h.e + ' ' + h.m + ' (เจอใน ' + [...h.by].slice(0, 4).join(' ') + ' ' + h.n + ' ครั้งขึ้นไป) โค้ด …' + d[2].slice(-130)); } return bad; }
+module.exports = { make, suites, play, judge, SKIP };
+if (require.main === module) {
+  const av = process.argv.slice(2), S = suites().filter(s => !SKIP.test(s.n)), all = av[0] === '--all' ? /^(\d+)\/(\d+)$/.exec(av[1] || '') : null, want = all ? split(S, +all[2])[+all[1] - 1] : S.filter(s => (av[0] || '').split(',').includes(s.n)); if (!want || !want.length) { console.log('ไม่พบชุดที่เลือก มี ' + S.map(s => s.n).join(' ')); process.exit(2); }
+  const f = path.join(os.tmpdir(), 'sw9-' + process.pid + '.html'), ids = make(path.join(R, 'index.html'), f), r = play(want, f, 1), bad = judge(r.H, ids); try { fs.unlinkSync(f); } catch (e) { } bad.forEach(b => console.log('  ' + b)); console.log((bad.length ? 'ไม่ผ่าน' : 'ผ่าน') + ' ข้อผิดพลาดที่ถูกกลืน ' + bad.length + ' จุด จาก ' + want.length + ' ชุด จุด catch ทั้งหมด ' + ids.length); process.exit(bad.length ? 1 : 0);
+}
+function split(S, n) { const B = Array.from({ length: n }, () => ({ t: 0, L: [] })); for (const s of [...S].sort((a, b) => b.sec - a.sec || (a.n < b.n ? -1 : 1))) { const b = B.reduce((x, y) => (y.t < x.t ? y : x)); b.L.push(s); b.t += s.sec; } return B.map(b => b.L); }
+module.exports.split = split;

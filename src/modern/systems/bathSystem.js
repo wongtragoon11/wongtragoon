@@ -69,7 +69,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const walkS=()=>{try{if(!MW.inMw)return;const c=S.x+','+S.y;if(c===U.at)return;U.at=c;const R=room(S.x,S.y),o=U.R;U.R=R;if(R!==o){if(o){const f=[];if(U.w)f.push('ฝักบัวยังเปิดอยู่');if(U.tp)f.push('ก๊อกน้ำยังเปิดอยู่');if(U.us&&!U.fl)f.push('ยังไม่ได้กดน้ำ');if(U.fo)f.push('ฟองยังติดตัวอยู่');if(U.cl&&!R){U.cl=0;f.push('นุ่งผ้าแล้วออกมา');snd('mwcloth','hmbac')}if(f.length&&!R)tell(f.join(' '))}if(R&&!o){want();tell('ห้องน้ำ '+['show','toil','sink'].map(k=>NM[k]+relT(R[k])).join(' '),0);return}}const k=spot(S.x,S.y);if(k&&k!=='room')tell(NM[k],0)}catch(e){bad('เดินในห้องน้ำ',e)}};
  /* ---------- ลูปน้ำและเวลานั่ง ---------- */
  const SND=['mwqsop','mwqbru','mwqlid','mwqtpr','mwpplay','mwshwr','mwtap','mwflush','mwcloth','mwclick','mwqblk'],want=()=>{try{const A=window.__AUDIO,G=AUS().GRP9,L=[];SND.forEach(g=>{if(G[g])for(let i=1;i<=G[g][0];i++)L.push('r_'+g+'_'+i)});if(A&&A.knWant)A.knWant(L,1)}catch(e){}},sndNeed=()=>MW.inMw&&(U.R||U.w||U.tp)?SND:[];
- const flow=(id,on,P,f,g)=>{try{const p=on&&P&&MW.inMw&&HOOK.spAt?HOOK.spAt(P[0],P[1],16):null;HOOK.bedSet(id,p&&p.g>0?f:null,p?p.g*g:0,p?p.pan:0,0,20000,1,.25)}catch(e){}};
+ const flow=(id,on,P,f,g=0)=>{try{const p=on&&P&&MW.inMw&&HOOK.spAt?HOOK.spAt(P[0],P[1],16):null;HOOK.bedSet(id,p&&p.g>0?f:null,p?p.g*g:0,p?p.pan:0,20000,1,.25)}catch(e){}};
  const nearP=P=>P&&Math.max(Math.abs(P[0]-S.x),Math.abs(P[1]-S.y))<=2;
  const tick=now=>{if(now-U.nT<200)return;U.nT=now;walkS();const k=(U.w?1:0)+(U.tp?2:0);if(k||U.on){flow('mwbs',U.w,U.P,'r_mwshwr_1',.55);flow('mwbt',U.tp,U.P2,'r_mwtap_1',.4);U.on=k}
   if(U.w&&nearP(U.P)&&now-(U.nS||0)>7800){U.nS=now;net('hmbaw')}if(U.tp&&nearP(U.P2)&&now-(U.nT2||0)>6000){U.nT2=now;net('hmbat')}

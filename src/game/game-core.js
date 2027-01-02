@@ -9,7 +9,8 @@ var PETAPI9=null,ARENA79=null;
 //#endregion [game 000020]
 
 //#region [game 000070] รอบ 209: วันที่ของเช็กอินรายวัน วงล้อ และของประจำวัน ใช้เวลาของเซิร์ฟเวอร์ (เดิมใช้น… | dayKey
-const dayKey=()=>{const d=new Date((()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}})());/* รอบ 209: วันที่ของเช็กอินรายวัน วงล้อ และของประจำวัน ใช้เวลาของเซิร์ฟเวอร์ (เดิมใช้นาฬิกาของเครื่อง เลื่อนวันที่ของเครื่องแล้วรับของซ้ำได้) ยังไม่ต่อเซิร์ฟเวอร์ใช้นาฬิกาของเครื่องตามเดิม */return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};/* ย้ายมาไว้ต้นไฟล์ (รอบที่ 6) เพราะปุ่มทะลวงตามสถานการณ์เรียกใช้ตอนโหลดเกม */
+const dayKey=()=>{const d=new Date((()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}})());/* รอบ 209: วันที่ของเช็กอินรายวัน วงล้อ และของประจำวัน ใช้เวลาของเซิร์ฟเวอร์ (เดิมใช้นาฬิกาของเครื่อง เลื่อนวันที่ของเครื่องแล้วรับของซ้ำได้) ยังไม่ต่อเซิร์ฟเวอร์ใช้นาฬิกาของเครื่องตามเดิม */return new Date(d.getTime()+25200000).toISOString().slice(0,10)};/* B408-08 วันของเกมคือวันไทยเสมอ ไม่ขึ้นกับเขตเวลาของเครื่อง เซิร์ฟเวอร์ใช้วันเดียวกัน */
+const dayN=()=>Math.floor(Date.parse(dayKey())/864e5);/* B408-13 เลขวันของวันเดียวกับ dayKey ห้ามคิดวันจาก Date.now หรือ getDate เองอีก (tools/linecheck.js X6) */ /* ย้ายมาไว้ต้นไฟล์ (รอบที่ 6) เพราะปุ่มทะลวงตามสถานการณ์เรียกใช้ตอนโหลดเกม */
 
 //#endregion [game 000070]
 

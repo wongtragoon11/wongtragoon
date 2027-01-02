@@ -677,7 +677,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    'เยาวราช ย่านจีนเก่าแก่ของกรุงเทพ ขึ้นชื่ออาหารริมทาง']};
  const TIPS=['เกร็ดวันนี้ ค่าจ้างขั้นต่ำของกรุงเทพมหานครคือวันละ 400 บาท','ขวดพลาสติกใส แกะฉลากและบีบแบนก่อนขาย ได้ราคาดีกว่า','ข้ามถนนที่ทางม้าลาย ฟังรถทั้งสองฝั่งก่อนก้าว',
   'ช่วง 7 ถึง 9 นาฬิกา และช่วงเย็นวันทำงาน รถหนาแน่น','กระป๋องอะลูมิเนียมขายได้ราคาต่อกิโลกรัมสูงที่สุด','เกร็ดวันนี้ ร้านสะดวกซื้อรื่นรมย์เปิดตลอด 24 ชั่วโมง'];
- const dayNo=()=>{try{const T9=TM();return Math.floor(((T9&&T9.gNow?T9.gNow():Date.now())+25200000)/86400000)}catch(e){return Math.floor(Date.now()/86400000)}};
+ const dayNo=()=>{try{const T9=TM();return Math.floor(((T9&&T9.gNow?T9.gNow():Date.now())+25200000)/86400000)}catch(e){return Math.floor((Date.now()+25200000)/86400000)}};
  /* รอบ 266: หนังสือพิมพ์เป็นรายการข่าวสั้นๆ (ประกาศงาน ราคาของเก่า เกร็ด) */
  const newsL=()=>{const CR=MW.sys.career,o=[];try{if(CR&&CR.adTxt)o.push(CR.adTxt());if(CR&&CR.priceL)CR.priceL().forEach(t=>o.push('รับซื้อ'+t))}catch(e){}o.push(TIPS[dayNo()%TIPS.length]);return o};
  const blocked=()=>{try{const L9=LF();if(L9&&L9.L&&L9.L.ex)return 'กำลังออกกำลังกายอยู่';const HM=MW.sys.home;if(HM&&HM.H&&HM.H.busy)return 'กำลัง'+HM.H.busy}catch(e){}return ''};

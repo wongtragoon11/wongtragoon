@@ -80,7 +80,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const key=a=>{try{if(a!=='enter'&&a!=='talk'||!MW.inMw)return false;const L=LF(),s=L&&L.L?L.L.sit:null;if(s)return !!(U.dish&&s.seat!=='bed'&&s.seat!=='toil'&&bite());{const R9=MW.sys.stair;if(R9&&R9.wAt(S.x,S.y))return false}/* ยืนตรงบันไดที่ติดครัว Enter เป็นของบันได */const k=kit();if(!k)return false;const m=live(k);if(m){tell(m);return true}return main()}catch(e){bad('Enter ที่ครัว',e);return false}};
  const ctx=add=>{try{const L=LF(),s=L&&L.L?L.L.sit:null;if(s){if(U.dish&&s.seat!=='bed'&&s.seat!=='toil')add('กิน'+U.dish.n,()=>bite(),'mwka394');return}if(kit()&&!(MW.sys.stair&&MW.sys.stair.wAt(S.x,S.y)))add('ใช้ครัว',()=>key('enter'),'mwka394')}catch(e){bad('ปุ่มครัวบนโทรศัพท์',e)}};
  /* ---------- ลูป: ความร้อน ความสุก การไหม้ และเสียงของเครื่องที่ทำงานอยู่ ---------- */
- const loop=(id,on,f,g)=>{try{const p=on&&U.P&&HOOK.spAt?HOOK.spAt(U.P[0],U.P[1],14):null;HOOK.bedSet(id,p&&p.g>0?f:null,p?p.g*g:0,p?p.pan:0,0,20000,1,.3)}catch(e){}};
+ const loop=(id,on,f,g=0)=>{try{const p=on&&U.P&&HOOK.spAt?HOOK.spAt(U.P[0],U.P[1],14):null;HOOK.bedSet(id,p&&p.g>0?f:null,p?p.g*g:0,p?p.pan:0,20000,1,.3)}catch(e){}};
  const nearK=()=>U.P&&MW.inMw&&Math.max(Math.abs(U.P[0]-S.x),Math.abs(U.P[1]-S.y))<=3;
  const say=(k,t)=>{const F=U.F;if(F['s'+k])return;F['s'+k]=1;if(U.P&&Math.max(Math.abs(U.P[0]-S.x),Math.abs(U.P[1]-S.y))<=14)tell(t,0)};
  const tick=now=>{const dt=Math.min(1,(now-(U.nT||now))/1000);if(now-U.nT<200)return;U.nT=now;if(U.nd&&now>=U.nd){U.nd=0;if(bag('noodleh')>0)tell('บะหมี่พร้อมกินแล้ว',0)}if(!U.id)return;const K=U.K,M=U.M,F=U.F;

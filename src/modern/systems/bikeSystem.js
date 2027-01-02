@@ -25,7 +25,7 @@ try{(()=>{const MW=window.__MW;if(!MW)return;
  const GN=g=>g<0?'เกียร์ถอยหลัง':g===0?'เกียร์ว่าง':'เกียร์ '+g;
  const fOf=(dx,dy)=>{for(let i=0;i<8;i++)if(DXF[i]===dx&&DYF[i]===dy)return i;return -1};
  const bad=(w,e)=>{B.err++;MW.er('bike',w,e)};
- const say=t=>{try{MW.tell(t)}catch(e){}};
+ const say=(t,s)=>{try{MW.tell(t,s)}catch(e){}};/* B408-12 เดิมทิ้งค่าที่สอง คู่มือรถที่กด Enter ฟังซ้ำจึงไม่ใช่เสียงของระบบเหมือนคู่มืออื่น */
  const fx=(g,d,v)=>{try{const A=MW.sys.audio;if(A&&A.fx)A.fx(g,d||0,v)}catch(e){}};
  const mp=a=>{try{if(typeof HOOK!=='undefined'&&HOOK.mpAct)HOOK.mpAct(a)}catch(e){}};/* คนรอบตัวได้ยินเสียงรถของเจ้าตามระยะ */
  const knw=()=>{try{const U=window.__AUDIO,T=TY();if(U&&U.knWant)[T.E,T.st,T.hn].forEach(f=>{if(f)U.knWant(f,1)})}catch(e){}};

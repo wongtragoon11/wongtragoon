@@ -37,14 +37,14 @@ class Queue {
   free(w) { if (w.cur && w.cur.u) this.U.delete(w.cur.u); w.cur = null; w.st = ''; w.end = this.now() + this.o.GAP; }
   op(c, m, u) {
     const a = m.a, now = this.now(); if (a === 'quit') return { ok: 1, was: this.quit(u) ? 1 : 0 }; if (a === 'me') return { ok: 1, me: this.mine(u) }; { const K = this.srv.S.bank; if (K && K.C && K.C.q === 0) return { w: 'none' }; } // เจ้าของเกมปิดคิวทั้งเมืองจาก F6
-    if (!KID.test(m.k || '')) return { w: 'bad' }; if (a === 'out') { const b = this.B.get(m.k); if (b) { b.M.delete(u); const t = b.T.find(x => x.u === u); if (t) t.out = now; for (const w of b.W) if (w.cur && w.cur.u === u && w.st === 'serve') this.free(w); } return { ok: 1 }; }
+    if (typeof m.k !== 'string' || !KID.test(m.k)) return { w: 'bad' }; if (a === 'out') { const b = this.B.get(m.k); if (b) { b.M.delete(u); const t = b.T.find(x => x.u === u); if (t) t.out = now; for (const w of b.W) if (w.cur && w.cur.u === u && w.st === 'serve') this.free(w); } return { ok: 1 }; }
     if (!own(KINDS, m.q)) return { w: 'kind' }; const b = this.get(m.k, m.q); if (!b) return { w: 'full' };
     b.M.set(u, now); b.t = now; for (const t of b.T) if (t.u === u) t.out = 0;
     if (a === 'in') { const r = m.re; if (!this.U.has(u) && r && typeof r === 'object' && own(b.K.sv, r.sv) && Number.isInteger(r.n) && r.n >= 0 && now - this.t0 < this.o.RE && b.T.length < this.o.MAXT) { const W = b.K.sv[r.sv].w, L = b.T.filter(x => b.K.sv[x.sv].w.some(i => W.includes(i))).sort((x, y) => x.t - y.t); this.take(b, u, r.sv, L.length > r.n ? L[r.n].t - .5 : now); } return Object.assign({ ok: 1, me: this.mine(u) }, this.view(b)); }
     if (a === 'see') return Object.assign({ ok: 1, me: this.mine(u) }, this.view(b));
     if (a === 'take') { if (!own(b.K.sv, m.sv)) return { w: 'sv' }; const q = this.mine(u); if (q) return { w: 'have', me: q }; this.U.delete(u); if (b.T.length >= this.o.MAXT) return { w: 'full' }; this.take(b, u, m.sv); return { ok: 1, me: this.mine(u) }; }
     if (a === 'at') { const w = b.W[m.w - 1], me = this.mine(u); if (!w) return { w: 'bad' }; if (!me || me.k !== b.kid) return { w: 'noq' }; if (!w.cur || w.cur.u !== u) return { w: me.w ? 'other' : 'wait', me }; if (w.st === 'call') { w.st = 'serve'; this.cnt.serve++; this.tell(b, { e: 'srv', w: w.i, no: w.cur.no }); } w.end = now + this.o.BUSY; return { ok: 1, me: this.mine(u) }; }
-    if (a === 'act') { if (!/^[a-z]{2,4}$/.test(m.f || '') || !Number.isFinite(m.x) || !Number.isFinite(m.y)) return { w: 'bad' }; const o = { s: 'queue', k: b.kid, e: 'act', f: m.f, x: m.x, y: m.y }; for (const v of b.M.keys()) if (v !== u) this.city.push(v, o); return { ok: 1 }; } // เสียงของสิ่งที่ผู้เล่นทำ ถึงทุกคนในหลังเดียวกัน
+    if (a === 'act') { if (typeof m.f !== 'string' || !/^[a-z]{2,4}$/.test(m.f) || !Number.isFinite(m.x) || !Number.isFinite(m.y)) return { w: 'bad' }; const o = { s: 'queue', k: b.kid, e: 'act', f: m.f, x: m.x, y: m.y }; for (const v of b.M.keys()) if (v !== u) this.city.push(v, o); return { ok: 1 }; } // เสียงของสิ่งที่ผู้เล่นทำ ถึงทุกคนในหลังเดียวกัน
     if (a === 'end') { for (const w of b.W) if (w.cur && w.cur.u === u) this.free(w); return { ok: 1 }; } return { w: 'bad' };
   }
   call(b, w, t) { w.cur = t; w.st = 'call'; w.n = 1; w.ct = this.now(); w.end = t.u ? Infinity : this.now() + this.o.WALK; this.cnt.call++; this.say(b, w); }

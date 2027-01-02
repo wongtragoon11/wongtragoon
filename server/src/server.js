@@ -7,7 +7,7 @@ const http = require('http'), https = require('https'), fs = require('fs'), path
 const { WebSocketServer } = require('../vendor/ws');
 const { Rules } = require('./rules');
 const { Store } = require('./store');
-const { Engine, BadReq, OutQ, parsePath, INT_KEY } = require('./core');
+const { Engine, BadReq, OutQ, parsePath, INT_KEY, askOk } = require('./core');
 const { TokenVerifier, AuthError, AuthWait } = require('./auth');
 const inbox = require('./inbox'), watch = require('./watch'), crowd = require('./crowd'), money = require('./money'), items = require('./items'), realm = require('./realm'), guards = require('./guards'), side = require('./side'), fight = require('./fight'), hitin = require('./hitin'), link = require('./link'), settle = require('./settle'), friends = require('./friends'), gear = require('./gear'), clips = require('./clips');
 
@@ -34,7 +34,7 @@ function toWire(v) {
 // ช่องย่อยของ DEFAULT_MEM ที่เกมใช้เป็นที่เก็บข้ามวัน จึงต้องอยู่ต่อเมื่อเริ่มบริการใหม่ (รอบ 276 B276-06): bossdmg/wb ราชันอสูรโลกใบเล็กของวันนี้ถูกปราบแล้ว  bossdmg/rj ยอดขายของร้านผู้เล่น  mapchat/rjbiz ป้ายร้าน  mapchat/ys1_ ผลค้นเพลงที่ใช้ร่วมกันทั้งเกม 30 วัน (หายแล้วเปลืองโควตาค้นเพลง)
 // เพิ่มช่องใหม่ในเกมที่ใช้ bossdmg หรือ mapchat เก็บของ ต้องตัดสินก่อนว่าหายได้ไหม tools/precheck.js มีรายชื่อที่รู้จักและฟ้องชื่อใหม่
 const DEFAULT_KEEP = { bossdmg: /^(wb|rj)/, mapchat: /^(rjbiz$|ys1_)/ };
-const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth', 'fr', 'cam', 'clip', 'mw']), INNER = new Set(['flush', 'drop']); // ชื่อคำสั่งที่รู้จัก กับงานในตัวเซิร์ฟเวอร์เอง ใช้ตั้งชื่อในรายการแรงที่ใช้
+const OPS = new Set(['ping', 'get', 'set', 'rm', 'upd', 'tx', 'txc', 'on', 'off', 'od', 'auth', 'fr', 'cam', 'clip', 'mw']), INNER = new Set(['flush', 'drop']), ASKS = new Set(['fr', 'cam', 'mk', 'mw', 'sd', 'clip']); // ชื่อคำสั่งที่รู้จัก กับงานในตัวเซิร์ฟเวอร์เอง ใช้ตั้งชื่อในรายการแรงที่ใช้
 function createServer(opt) {
   const o = Object.assign({
     port: 8080, host: '127.0.0.1', dataFile: null, rulesFile: path.join(__dirname, '..', '..', 'firebase.rules'), rules: null, projectId: 'wongtragoon-6123',
@@ -45,14 +45,14 @@ function createServer(opt) {
   const store = new Store({ file: o.dataFile, memTops: o.memTops, hotTops: o.hotTops, keep: o.keep, now: o.now });
   const engine = new Engine({ rules, store, now: o.now });
   const verifier = o.verifier || new TokenVerifier({ projectId: o.projectId, testMode: o.testAuth, keys: o.authKeys, now: o.now });
-  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, expN: 0, expOk: 0, expCut: 0, kicked: 0, cutL: [], slowN: 0, closed: false, wIn: 0, wOut: 0 };
+  const S = { t0: Date.now(), conns: new Set(), perIp: new Map(), dirty: new Set(), idle: new Set(), nid: 0, msgs: 0, rest: 0, bytesOut: 0, bytesIn: 0, authFail: 0, odd: 0, oddE: 0, expN: 0, expOk: 0, expCut: 0, kicked: 0, cutL: [], slowN: 0, closed: false, wIn: 0, wOut: 0 };
 
   // งานที่บังทางของทุกคนนานเกิน 50 มิลลิวินาที บอกตัวตรวจว่าเพราะอะไร (รอบ 271)
   const timed = (o, f, p) => { const t = performance.now(); try { return f(); } finally { const d = performance.now() - t; spent(o, p, d); if (d > 50 && S.watch) S.watch.onSlow(o, p, d); } };
   // แรงที่ใช้แยกตามชนิดคำขอ ช่วงละราว 1 นาที (รอบ 276): ไว้ดูจากเครื่องจริงว่าแรงไปอยู่ที่ไหน ไม่ต้องเดาจากเครื่องทดสอบ มีแต่ชื่อคำสั่งกับชื่อช่องชั้นบนสุดที่กฎรู้จัก ไม่มีข้อมูลผู้เล่น
   const topNames = new Set(Object.keys((typeof rules.src === 'object' && rules.src) || {}).filter(k => /^[a-z]+$/i.test(k))), cost = new Map(); let costT = Date.now(), costL = null;
   // ชื่อของคำขอหนึ่งครั้ง ออกหน้าสถานะที่ทุกคนเปิดดูได้ จึงมีได้เฉพาะคำสั่งและช่องที่รู้จัก ทุกที่ที่ต้องใช้ชื่อเรียกฟังก์ชันนี้ (รอบ 283 B283-02)
-  const tag = (o, p) => { const k = OPS.has(o) || INNER.has(o) ? o : '-'; if (p === undefined) return k; const q = String(Array.isArray(p) ? p[0] : p || ''), a = q.charCodeAt(0) === 47 ? 1 : 0, i = q.indexOf('/', a), n = i < 0 ? q.slice(a) : q.slice(a, i); return k + ' ' + (topNames.has(n) ? n : 'other'); };
+  const tag = (o, p) => { const k = OPS.has(o) || INNER.has(o) ? o : '-'; if (p === undefined) return k; const q0 = Array.isArray(p) ? p[0] : p, q = typeof q0 === 'string' ? q0 : '', a = q.charCodeAt(0) === 47 ? 1 : 0, i = q.indexOf('/', a), n = i < 0 ? q.slice(a) : q.slice(a, i); return k + ' ' + (topNames.has(n) ? n : 'other'); };
   const spent = (o, p, d) => { const k = tag(o, p); let c = cost.get(k); if (!c) cost.set(k, c = [0, 0]); c[0]++; c[1] += d; };
   const costRoll = now => { const s = (now - costT) / 1000; if (s < 55) return; costL = { s: Math.round(s), top: [...cost].sort((a, b) => b[1][1] - a[1][1]).slice(0, 14).map(([k, v]) => [k, v[0], Math.round(v[1])]) }; cost.clear(); costT = now; }; S.costRoll = costRoll;
 
@@ -144,6 +144,7 @@ function createServer(opt) {
     }
     if (c.auth && c.authExp + 30000 < o.now()) return expired(c, m);
     try {
+      if (ASKS.has(m.o) && !askOk(m)) { S.odd++; return ok(c, m.i, '{"w":"bad"}'); } // รอบ 408 คำขอของทุกระบบผ่านด่านเดียวกันก่อน (core.js askOk)
       if (c.bot) { const q = S.crowd.allow(c, m); if (!q) return fail(c, m.i, { code: 'permission_denied', message: 'บอททำไม่ได้' }); if (q !== true) return ok(c, m.i, JSON.stringify(q.r)); } // รอบ 403 โหมดชิมตอบเองได้โดยไม่ทำจริง
       switch (m.o) {
         case 'ping': return ok(c, m.i, String(o.now()));
@@ -232,7 +233,7 @@ function createServer(opt) {
   }
   function status() {
     const mu = process.memoryUsage(); let authed = 0, zN = 0, wi = S.wIn, wo = S.wOut; for (const c of S.conns) { if (c.auth) authed++; if (c.ws && c.ws.extensions) zN++; if (c.sock) { wi += c.sock.bytesRead || 0; wo += c.sock.bytesWritten || 0; } }
-    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, exp: [S.expN, S.expOk, S.expCut], kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, zN, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, maker: S.maker ? S.maker.status() : null, city: S.city ? S.city.status() : null, cap: S.cap ? S.cap.status() : null, estate: S.estate ? S.estate.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, copy: S.copy ? S.copy.status() : null, fight: S.fight ? S.fight.status() : null, names: S.names ? S.names.status() : null, bossj: S.bossj ? S.bossj.status() : null, mobpow: S.mobpow ? S.mobpow.status() : null, bosshp: S.bosshp ? S.bosshp.status() : null, obey: S.obey ? S.obey.status() : null, mend: S.mend ? S.mend.status() : null, dice: S.dice ? S.dice.status() : null, walk: S.walk ? S.walk.status() : null, card: S.card ? S.card.status() : null, tally: S.tally ? S.tally.status() : null, hitin: S.hitin ? S.hitin.status() : null, gear: S.gear ? S.gear.status() : null, truth: S.truth ? S.truth.status() : null, pbook: S.pbook ? S.pbook.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null, keeper: S.kept ? S.kept.status() : null, jade: S.jade ? S.jade.status() : null, judge: S.judge ? S.judge.status() : null, owner: S.owner ? S.owner.status() : null, fr: S.friends ? S.friends.status() : null, clip: S.clips ? S.clips.status() : null, biz: S.biz ? S.biz.status() : null, tower: S.tower ? S.tower.status() : null };
+    return { ok: true, v: VERSION, up: Math.round((Date.now() - S.t0) / 1000), now: o.now(), conns: S.conns.size, authed, views: engine.nviews, subs: engine.stats.subs, reads: engine.stats.reads, writes: engine.stats.writes, denied: engine.stats.denied, deltas: engine.stats.deltas, msgs: S.msgs, rest: S.rest, authFail: S.authFail, odd: [S.odd, S.oddE], exp: [S.expN, S.expOk, S.expCut], kicked: S.kicked, cut: S.cutL.slice(-3), slow: S.slowN, ruleErrs: rules.errs, mbOut: +(S.bytesOut / 1048576).toFixed(1), mbIn: +(S.bytesIn / 1048576).toFixed(1), bOut: S.bytesOut, bIn: S.bytesIn, same: engine.stats.same, tx: engine.stats.tx, casFull: engine.stats.casFull, rssMb: Math.round(mu.rss / 1048576), heapMb: Math.round(mu.heapUsed / 1048576), disk: !!o.dataFile, z: !!o.deflate, zN, wIn: wi, wOut: wo, inbox: S.inbox ? S.inbox.n : -1, cost: costL, keep: o.keep && o.dataFile ? store.keptCount() : null, bots: S.crowd ? S.crowd.status() : null, money: S.money ? S.money.status() : null, items: S.items ? S.items.status() : null, maker: S.maker ? S.maker.status() : null, city: S.city ? S.city.status() : null, cap: S.cap ? S.cap.status() : null, estate: S.estate ? S.estate.status() : null, realm: S.realm ? S.realm.status() : null, side: S.side ? S.side.status() : null, copy: S.copy ? S.copy.status() : null, fight: S.fight ? S.fight.status() : null, names: S.names ? S.names.status() : null, bossj: S.bossj ? S.bossj.status() : null, mobpow: S.mobpow ? S.mobpow.status() : null, bosshp: S.bosshp ? S.bosshp.status() : null, obey: S.obey ? S.obey.status() : null, mend: S.mend ? S.mend.status() : null, dice: S.dice ? S.dice.status() : null, walk: S.walk ? S.walk.status() : null, card: S.card ? S.card.status() : null, tally: S.tally ? S.tally.status() : null, hitin: S.hitin ? S.hitin.status() : null, gear: S.gear ? S.gear.status() : null, truth: S.truth ? S.truth.status() : null, pbook: S.pbook ? S.pbook.status() : null, guards: S.guards ? S.guards.status() : null, watch: S.watch ? S.watch.status() : null, link: S.link ? S.link.status() : null, keeper: S.kept ? S.kept.status() : null, jade: S.jade ? S.jade.status() : null, judge: S.judge ? S.judge.status() : null, owner: S.owner ? S.owner.status() : null, fr: S.friends ? S.friends.status() : null, clip: S.clips ? S.clips.status() : null, biz: S.biz ? S.biz.status() : null, tower: S.tower ? S.tower.status() : null };
   }
   const onReq = (req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { return send(res, 400, '{"error":"bad url"}'); }
@@ -264,7 +265,7 @@ function createServer(opt) {
     if (o.deflate && (S.conns.size >= o.zMax || noZ(req.headers['user-agent']))) delete req.headers['sec-websocket-extensions'];
     wss.handleUpgrade(req, socket, head, ws => {
       const c = mkConn(ws, ip); c.sock = socket; c.plain = webkit(req.headers['user-agent']); S.conns.add(c); S.perIp.set(ip, (S.perIp.get(ip) || 0) + 1); if (S.link) S.link.open(c);
-      ws.on('message', (d, bin) => onMsg(c, d, bin));
+      ws.on('message', (d, bin) => { try { onMsg(c, d, bin); } catch (e) { S.oddE++; o.log('op error', 'message', String(e && e.stack || e)); try { c.ws.close(1011, 'bad'); } catch (x) { } } }); // รอบ 408 ข้อความเดียวของเครื่องเดียวต้องไม่ทำให้โปรแกรมของทุกคนสะดุด ปิดแค่สายนั้น
       ws.on('pong', () => { c.pong = Date.now(); if (S.link) try { S.link.pong(c); } catch (e) { } });
       ws.on('error', () => { });
       ws.on('close', code => {

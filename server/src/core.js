@@ -5,6 +5,9 @@ const { OBJ, isPrefix, dig } = require('./rules');
 const { mk } = require('./store');
 
 class BadReq extends Error { constructor(code, msg) { super(msg || code); this.code = code; } }
+// ด่านเดียวหน้าทุกระบบของเกม (รอบ 408 B408-01 B408-10 กฎเหล็กข้อ 66): คำขอของผู้เล่นมีได้แค่ข้อความ ตัวเลขจริง จริงเท็จ และรายการซ้อนไม่เกิน 10 ชั้น ชื่อที่เป็นของในตัวภาษา (constructor toString ฯลฯ) ไม่ผ่าน ทั้งที่เป็นค่าและเป็นชื่อช่อง
+// ระบบที่เขียนใหม่จึงค้นตารางด้วยคำของผู้เล่นแล้วไปเจอของในตัวภาษาไม่ได้ แม้คนเขียนลืมกันเอง
+const TRAP = new Set(Object.getOwnPropertyNames(Object.prototype).concat('prototype')), askOk = (v, d = 0) => { const t = typeof v; return v === null || t === 'boolean' || (t === 'number' ? Number.isFinite(v) && Math.abs(v) <= Number.MAX_SAFE_INTEGER : t === 'string' ? !TRAP.has(v) : t === 'object' && d < 10 && (Array.isArray(v) ? v.every(x => askOk(x, d + 1)) : Object.keys(v).every(k => !TRAP.has(k) && askOk(v[k], d + 1)))); };
 const KEY_BAD = /[.#$\[\]\/\u0000-\u001f\u007f]/;
 const MAX_DEPTH = 32, MAX_KEY = 768;
 function checkKey(k) { if (typeof k !== 'string' || k === '' || k.length > MAX_KEY || KEY_BAD.test(k) || k === '__proto__') throw new BadReq('invalid_key', 'ชื่อช่องใช้ไม่ได้'); return k; }
@@ -310,4 +313,4 @@ class Engine {
   }
 }
 
-module.exports = { Engine, BadReq, OutQ, diffPairs, parsePath, parseQuery, normVal, nameCmp, valCmp, deepEq, qKeys, qPass, checkKey, INT_KEY, canon, hashVal, BIG };
+module.exports = { Engine, askOk, BadReq, OutQ, diffPairs, parsePath, parseQuery, normVal, nameCmp, valCmp, deepEq, qKeys, qPass, checkKey, INT_KEY, canon, hashVal, BIG };

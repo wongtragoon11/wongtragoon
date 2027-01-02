@@ -510,7 +510,7 @@ Object.assign(NPCDO,{forge:'สร้างอาวุธทุกระดั�
   const n=insCnt();if(n>(S.insN||0)){S.insN=n;const x=INS[n-1];say('ฝึกฝนจากการต่อสู้ ได้ใจยุทธ์ '+x.n+' '+x.d);sfx('levelup')}});/* ใจยุทธ์: ตะขอหลังสังหาร (เดิมห่อ kill) */
  A.insight=function(){const kl=S.kills||0;
   menu('ใจยุทธ์ สังหารสะสม '+kl+' ตัว',INS.map(x=>({t:x.n+' '+x.d+' '+(kl>=x.k?'ปลดล็อกแล้ว':'สังหาร '+Math.min(kl,x.k)+' จาก '+x.k+' ตัว')})))};
- const ydKey=()=>{const d=new Date((()=>{try{const v=HOOK.vc&&HOOK.vc(),n=v&&typeof v.srvNow==='function'?+v.srvNow():Date.now();return Number.isFinite(n)&&n>0?n:Date.now()}catch(e){return Date.now()}})());/* รอบ 209: เวลาของเซิร์ฟเวอร์ ตรงกับ dayKey */d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};HOOK.ydKey=ydKey;
+ const ydKey=()=>new Date((dayN()-1)*864e5).toISOString().slice(0,10);HOOK.ydKey=ydKey;/* B408-08 เมื่อวานของวันเดียวกับ dayKey */
  A.checkin=function(){const t=dayKey();/* รอบ 208 แก้บั๊ก B208-03: เดิมเก็บที่ช่อง ck ของเซฟ ซึ่งชนกับช่องรหัสตรวจเซฟ ถูกลบทุกครั้งที่บันทึก เช็กอินซ้ำได้ไม่จำกัดหลังเปิดเกมใหม่ ย้ายมาเก็บที่ S.ckin */if(!S.ckin||typeof S.ckin!=='object'||Array.isArray(S.ckin)||typeof S.ckin.d!=='string'||!Number.isInteger(S.ckin.s)||S.ckin.s<0)S.ckin={d:'',s:0};const c=S.ckin;
   if(c.d===t)return say('วันนี้เช็กอินแล้ว ต่อเนื่อง '+c.s+' วัน พรุ่งนี้มาใหม่');
   c.s=(c.d===ydKey())?c.s+1:1;c.d=t;

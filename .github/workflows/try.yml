@@ -21,6 +21,7 @@ jobs:
     env:
       TZ: Asia/Bangkok
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      IPO_N: ${{ matrix.n }} # รอบ 408 เลขเครื่อง ชุดที่แบ่งงานกันได้ใช้แบ่งกอง (r408/t_swallow408.js)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
