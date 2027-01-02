@@ -16,10 +16,12 @@ class Tower {
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('หอทดสอบผิดพลาด', this.lastE); }
   put(L) { this.srv.engine.write(null, L.map(a => ({ p: ['tower', ...a[0]], v: a[1] })), { admin: true }); }
   okRow(r) { return OBJ(r) && int(r.b, 0, 99999) && int(r.d, 0, 1e6) && int(r.s, 0, 99999) && int(r.f, 0, 99999) && [0, 1, 2].includes(r.st) && [r.bt, r.t0, r.tf, r.r, r.yd, r.ys, r.yf].every(fin) && (r.st === 0 || r.f >= r.s - 1); }
+  // แถวเสียบางช่อง (B404-03): สถิติสูงสุดกับวันที่ขึ้นแล้วยังอ่านได้ต้องไม่หาย รอบที่ค้างอยู่ปิด ช่องที่เสียกลับเป็นค่าตั้งต้น ไม่เปิดให้ขึ้นซ้ำในวันเดียวกัน
+  mendRow(r) { const o = this.blank(); if (!OBJ(r)) return o; if (typeof r.n === 'string') o.n = r.n.slice(0, 20); if (int(r.b, 0, 99999)) o.b = r.b; if (fin(r.bt)) o.bt = r.bt; if (int(r.d, 0, 1e6) && int(r.s, 1, 99999) && int(r.f, r.s - 1, 99999)) Object.assign(o, { d: r.d, s: r.s, f: r.f, st: 2 }); else if (int(r.d, 0, 1e6)) Object.assign(o, { d: r.d, s: 1, f: 0, st: 2 }); if (fin(r.t0) && fin(r.tf)) { o.t0 = r.t0; o.tf = r.tf; } return o; }
   blank() { return { n: '', b: 0, bt: 0, d: 0, s: 0, f: 0, st: 0, t0: 0, tf: 0, r: 0, yd: 0, ys: 0, yf: 0 }; }
   load() {
     this.D = new Map(); this.R = new Map(); this.bad = 0; const g = this.srv.store.get(['tower', 'p']), c = this.srv.store.get(['tower', 'c']); this.c = { on: OBJ(c) && c.on === 0 ? 0 : 1, g: OBJ(c) && int(c.g, 2, 20) ? c.g : 6 };
-    if (OBJ(g)) for (const u of Object.keys(g)) { let r = null; try { r = JSON.parse(g[u]); } catch (e) { } if (!UID.test(u) || !this.okRow(r)) { this.bad++; continue; } this.D.set(u, Object.assign(this.blank(), r)); if (r.st === 1) this.R.set(u, this.now()); } // เริ่มบริการใหม่ คนที่กำลังขึ้นได้เวลากลับมาเต็ม WAIT
+    if (OBJ(g)) for (const u of Object.keys(g)) { let r = null; try { r = JSON.parse(g[u]); } catch (e) { } if (!UID.test(u)) { this.bad++; continue; } if (!this.okRow(r)) { this.bad++; r = this.mendRow(r); } this.D.set(u, r = Object.assign(this.blank(), r)); if (r.st === 1) this.R.set(u, this.now()); } // เริ่มบริการใหม่ คนที่กำลังขึ้นได้เวลากลับมาเต็ม WAIT
   }
   row(u) { let r = this.D.get(u); if (!r) this.D.set(u, r = this.blank()); return r; }
   save(u) { const r = this.D.get(u), n = this.city.name(u); if (n && n !== 'ผู้เล่น') r.n = n; this.put([[['p', u], JSON.stringify(r)]]); }
@@ -61,7 +63,7 @@ class Tower {
   boss(u, m) {
     if (!this.own(u)) return { w: 'bad' }; if (m.k === 'on' && (m.v === 0 || m.v === 1)) { this.c.on = m.v; this.put([[['c'], this.c]]); return { ok: 1, on: m.v }; } if (m.k === 'g' && int(m.v, 2, 20)) { this.c.g = m.v; this.put([[['c'], this.c]]); return { ok: 1, g: m.v }; }
     if (m.k === 'who') { const q = String(m.v || '').trim(); return { ok: 1, L: [...this.D].filter(a => a[1].d === this.day() && a[1].st === 2 && (!q || a[1].n.includes(q))).slice(0, 30).map(a => [a[0], a[1].n, a[1].f]) }; }
-    if (m.k === 'again' && UID.test(m.v || '')) { const r = this.D.get(m.v); if (!r || r.st !== 2 || r.d !== this.day()) return { w: 'no' }; r.st = 1; r.r = 0; this.R.set(m.v, this.now()); this.save(m.v); this.city.push(m.v, { s: 'tower', e: 'again', f: r.f }); return { ok: 1, n: r.n, f: r.f }; } // ให้ขึ้นต่อจากชั้นที่ไปถึง ไม่ใช่เริ่มรอบใหม่ รางวัลจึงไม่ซ้ำ
+    if (m.k === 'again' && UID.test(m.v || '')) { const r = this.D.get(m.v); if (!r || r.st !== 2 || r.d !== this.day()) return { w: 'no' }; const t = this.now(); r.t0 = t - Math.max(0, r.tf - r.t0); r.tf = t; r.st = 1; r.r = 0; this.R.set(m.v, t); /* B404-01 เวลาผ่านชั้นล่าสุดต้องเริ่มนับใหม่ ไม่อย่างนั้นคนที่จบไปเกิน LONG ถูกปิดรอบทันทีที่ได้สิทธิ์คืน เวลาที่ใช้ไปแล้วคงเดิมเพื่อใช้ตัดสินอันดับ */ this.save(m.v); this.city.push(m.v, { s: 'tower', e: 'again', f: r.f }); return { ok: 1, n: r.n, f: r.f }; } // ให้ขึ้นต่อจากชั้นที่ไปถึง ไม่ใช่เริ่มรอบใหม่ รางวัลจึงไม่ซ้ำ
     return { w: 'bad' };
   }
   op(c, m, u) { const a = m.a; if (a === 'hi') return this.view(u); if (a === 'top') return this.top(u, m.k === 'd' ? 'd' : 'a'); if (this.srv.store.leaf(['ban', u]) !== null) return { w: 'ban' }; return a === 'go' ? this.go(u, m) : a === 'up' ? (int(m.f, 1, 99999) ? this.up(u, m) : { w: 'bad' }) : a === 'back' ? this.back(u) : a === 'fin' ? this.end(u, 'fin') : a === 'own' ? this.boss(u, m) : { w: 'bad' }; }

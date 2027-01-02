@@ -10,4 +10,6 @@ const tw404Core=(N,T)=>{const fl=Math.floor,rd=Math.round,RW=[60,1000,20000,5000
  stone:f=>rd(RW[tier(f)]*(.5+.05*(st(f)%10))*lin(f)),exp:f=>Math.max(1,rd(N[st(f)]*.01*lin(f))),rec:f=>f%10===0?rd(RW[tier(f)]*(.5+.05*(st(f)%10))*lin(f))*10:0,
  items:f=>{const t=Math.min(4,tier(f)),o=[];if(f%10===5)o.push(['rf'+t,1]);if(f%10===0){o.push(['rf'+t,2],[(f%20===0?'lk':'ch')+t,1]);if(f>=70&&f%50===0)o.push(['rc4',1])}return o},
  skip:b=>b<20?1:fl(b/10)*10-9}};/*TW404-CORE-END*/
-module.exports = { TWT404, tw404Core };
+// ผลรวมตั้งแต่ชั้นแรกถึงชั้น n จำค่าที่คิดแล้ว (B404-02) เดิมคิดใหม่ทุกรายการ ใบเบิกปลอมเลขชั้นสูงสุดหนึ่งรายการใช้เวลาเครื่องรวมสามเล่มราว 32 มิลลิวินาที ส่งมาเป็นร้อยรายการทำให้ทั้งเซิร์ฟเวอร์ค้างได้   add(ผลรวมก่อนหน้า, ลำดับ)
+const upto404 = (zero, add) => { const A = [zero]; return n => { while (A.length <= n) A.push(add(A[A.length - 1], A.length)); return A[n]; }; };
+module.exports = { TWT404, tw404Core, upto404 };
