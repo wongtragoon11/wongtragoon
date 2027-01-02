@@ -15,9 +15,12 @@
   "src/game/audio-engine.js",
   "src/game/combat-system.js",
   "src/game/tower.js",
-  "tools/gate.js"
+  "tools/gate.js",
+  "server/src/server.js",
+  "tools/itemscan-notes.json",
+  "tools/precheck.js"
  ],
- "t": 1798881938729,
+ "t": 1798882324679,
  "branch": "round404-a",
  "sha": "ab9b1a73f80c"
 }
