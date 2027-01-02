@@ -37,6 +37,7 @@
   "tools/realtouch.js",
   "tools/tests-r209/r283/t_golive283.js",
   "tools/tests-r209/r301/t_enter301.js",
+  "tools/tests-r209/r331/t_item331.js",
   "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r378/t_cars378.js",
   "tools/tests-r209/r378/t_road378.js",
@@ -44,7 +45,7 @@
   "tools/tests-r209/r388/t_ride388.js",
   "tools/tests-r209/r395/t_prev395.js"
  ],
- "t": 1798857698624,
+ "t": 1798857828979,
  "branch": "round388",
- "sha": "45ce4ec9915f"
+ "sha": "c10edfc2e9c2"
 }
