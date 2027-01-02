@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // รอบ 408 (กฎเหล็กข้อ 67): ตัวจดข้อผิดพลาดที่ถูกกลืน โค้ดของเกมมี catch หลายพันจุด จุดที่พังข้างในจึงเงียบสนิท ไม่มีใครรู้ เครื่องมือนี้ทำสำเนาของเกมที่ทุก catch จดก่อนกลืน
-//   แล้วเล่นชุดทดสอบแบบผู้เล่นจริงบนสำเนานั้น ชื่อที่ไม่มีจริง ของที่ว่าง และเลขเกินช่วง (TypeError ReferenceError RangeError SyntaxError ยกเว้นข้อความ JSON ที่อ่านไม่ได้ ซึ่งเป็นการตรวจข้อมูล และคำขอที่ไปไม่ถึงเพราะเน็ตหลุด ซึ่งเบราว์เซอร์รายงานเป็น TypeError) ต้องเป็นศูนย์ ยกเว้นที่จดเหตุไว้ใน docs/rules/swallow.tsv
+//   แล้วเล่นชุดทดสอบแบบผู้เล่นจริงบนสำเนานั้น ชื่อที่ไม่มีจริง ของที่ว่าง และเลขเกินช่วง (TypeError ReferenceError RangeError SyntaxError ยกเว้นข้อความ JSON ที่อ่านไม่ได้ ซึ่งเป็นการตรวจข้อมูล และคำขอที่ไปไม่ถึงเพราะเน็ตหลุด ซึ่งเบราว์เซอร์รายงานเป็น TypeError) ต้องเป็นศูนย์ ยกเว้นช่วงที่ชุดทดสอบบอกว่ากำลังทำพังเอง (window.BRK408) และที่จดเหตุไว้ใน docs/rules/swallow.tsv
 // ใช้: node tools/swallow.js ชื่อชุด,ชื่อชุด       เล่นชุดที่เลือกบนสำเนา พิมพ์จุดที่พังพร้อมไฟล์และบรรทัดจริง
 //      node tools/swallow.js --all 3/10           แบ่งชุดที่เปิดเกมจริงทั้งหมดของด่านเป็น 10 กอง รันกองที่ 3 (เครื่องของ GitHub ใช้ทาง t_swallow408.js)
 //   สำเนาอยู่ในโฟลเดอร์ชั่วคราว ไม่แตะ index.html ไม่ถูกโหลดโดยตัวเกม
@@ -8,7 +8,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), R = path.join(__dirname, '..'), NM = path.join(__dirname, 'tests-r209/r236/node_modules/'), ALLOW = 'docs/rules/swallow.tsv';
 const BAD = /^(TypeError|ReferenceError|RangeError|SyntaxError)$/;
 // ---------- ตัวจดในหน้าเกม (ใส่ในสำเนาเท่านั้น) ----------
-const PRE = '<script>globalThis.__SW9=(function(){const M=new Map();return function(i,e){try{if(!e||!(e instanceof Error)||!' + BAD + '.test(e.name)||e.name==="SyntaxError"&&/JSON/.test(e.message)||e.name==="TypeError"&&/^(Failed to fetch|network ?error|Load failed)/i.test(e.message))return;const k=i+"|"+e.message,n=(M.get(k)||0)+1;M.set(k,n);if(n===1||n===10||n===100||n===1000)console.debug("SW9|"+i+"|"+n+"|"+e.name+"|"+String(e.message).slice(0,160)+"|"+String(e.stack||"").split("\\n").slice(1,4).map(s=>s.trim().slice(0,70)).join(" < "))}catch(x){}}})();</script>\n';
+const PRE = '<script>globalThis.__SW9=(function(){const M=new Map();return function(i,e){try{if(+globalThis.BRK408>Date.now())return;if(!e||!(e instanceof Error)||!' + BAD + '.test(e.name)||e.name==="SyntaxError"&&/JSON/.test(e.message)||e.name==="TypeError"&&/^(Failed to fetch|network ?error|Load failed)/i.test(e.message))return;const k=i+"|"+e.message,n=(M.get(k)||0)+1;M.set(k,n);if(n===1||n===10||n===100||n===1000)console.debug("SW9|"+i+"|"+n+"|"+e.name+"|"+String(e.message).slice(0,160)+"|"+String(e.stack||"").split("\\n").slice(1,4).map(s=>s.trim().slice(0,70)).join(" < "))}catch(x){}}})();</script>\n';
 function make(src, out) {
   const acorn = require(NM + 'acorn'), KEYS = require(NM + 'eslint-visitor-keys').KEYS, L = require('./linecheck'), H = fs.readFileSync(src, 'utf8'), ids = []; let s = H;
   const block = (a, b, text, head, tail) => { // text = โค้ดประกอบแล้วพร้อมแผนที่บรรทัด ใช้บอกไฟล์จริงของแต่ละจุด
