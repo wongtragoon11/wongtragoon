@@ -1,0 +1,37 @@
+{
+"r_mwgbri_1": {
+"kind": "item",
+"as": "หายใจเข้าลึก",
+"want": "Sigh|Breath|Gasp|Wheeze|Inhal"
+},
+"r_mwgbro_1": {
+"kind": "item",
+"as": "หายใจออก",
+"want": "Breath|Sigh|Gasp|Snort"
+},
+"r_mwgcuf_1": {
+"kind": "motor",
+"as": "ปั๊มลมผ้าพันแขน",
+"want": "Hair dryer|Power tool|Vacuum|Blender|Drill|Pump|Motor"
+},
+"r_mwgrel_1": {
+"kind": "item",
+"as": "ปล่อยลม",
+"want": "Hiss|Steam|Spray|Air"
+},
+"r_mwgvac_1": {
+"kind": "motor",
+"as": "เครื่องดูดฝุ่น",
+"want": "Vacuum|Power tool|Drill|Blender|Hair dryer|Engine"
+},
+"r_mwgwdr_1": {
+"kind": "item",
+"as": "ปิดฝาเครื่องซักผ้า",
+"want": "Slam|Thump|Whack|Thunk|Door|Microwave"
+},
+"r_mwgwrn_1": {
+"kind": "motor",
+"as": "เครื่องซักผ้าหมุน",
+"want": "engine|Blender|Pump|Motor|Mechanisms|Washing"
+}
+}
