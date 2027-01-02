@@ -3112,8 +3112,11 @@ r_mwrustle_2	f4fe1a5b8db69980a6d99246d1ee653c	เดิม	other		2.39	-23.1	-23
 r_mwrustle_3	09d141347d30d96bbcc32d35d68bcfbe	เดิม	other		2.15	-22.7	-22.7	12833			297	e4393b85bc
 r_mwsack_1	7f0092b2432eb2448438da5d9976da78	เดิม	other		1.52	-23.9	-23.9	14348			297	6f320124b3
 r_mwsack_2	c586aa8b23b21fc60f2c3316df6db5ce	เดิม	other		0.72	-14.6	-16.7	10582			297	da1e7c2b0c
+r_mwsapl_1	890be3d18af718843573f7c8292da059	ผ่าน	item	คนดูปรบมือ	4.28	-14.9	-15.0	9146	Clapping / Applause / Hands / Percussion / Musical instrument	Clapping|Applause	398	dfafd235bc
 r_mwsauce_1	7655c55bfa74229d43251806f530ff8d	เดิม	other		1.64	-23.5	-23.5	14241			297	8e12b5caf9
 r_mwsauce_2	c09aad37130804566036f3d685565356	เดิม	other		1.54	-19.9	-19.9	14328			297	89d92d4a6d
+r_mwsbnc_1	f085d3e7fd0497c33f2ed0fd94397fe6	ผ่าน	item	ลูกบาสกระทบพื้น	0.32	-6.0	-16.6	2114	Thump, thud / Basketball bounce / Slam / Slap, smack / Chop	Basketball|Thump|Bounc|Thud	398	deec454c15
+r_mwsbnc_2	23c0ab2ff00019cb806307fa2ddb8c28	ผ่าน	item	ลูกบาสกระทบพื้น	0.26	-8.0	-11.5	8525	Basketball bounce / Hammer / Slam / Bouncing / Thump, thud	Basketball|Thump|Bounc|Thud	398	c6d750dd4c
 r_mwscrc_1	da2c8286433a945a73a490612805c158	เดิม	other		0.64	-23.4	-23.4	13006			297	2d30b7583a
 r_mwscrc_2	be8a59797c73b939263734d4a8583700	เดิม	other		0.68	-23.4	-23.5	12351			297	c554af8c00
 r_mwscro_1	77c70ee76406f9453e388dc27d167451	เดิม	other		0.37	-23.1	-23.2	13513			297	b22e6c715c
@@ -3122,6 +3125,7 @@ r_mwsdoor_1	052a02fe7efcf807b9394aae9add5bce	ผ่าน	item	ประตู�
 r_mwsdoor_2	f928884482b11b8ecf8c1de1e39bd2a3	เดิม	other		1.89	-21.0	-23.6	6149			297	bfbfedc71f
 r_mwsemi_1	b82c85154d0ad2039d629260bb6731e7	เดิม	other		5.83	-10.8	-14.6	3917			297	a356a9167c
 r_mwsemiid_1	9cb3d23b516db24f77d61511c8b2f041	เดิม	other		1.19	-12.8	-13.0	5228			297	14f009ca80
+r_mwsgol_1	0fcf2f9c6025d5af11abfd5bf9b50e52	ผ่าน	item	คนดูดีใจ	3.05	-16.8	-16.8	3547	Cheering / Applause / Crowd / Whoop / Clapping	Cheering|Applause|Crowd	398	a88cddeaa4
 r_mwshake_1	e888ecb1a193877f6117cc380f07c66f	เดิม	other		1.44	-22.1	-22.2	12310			297	0ec3931e2c
 r_mwshake_2	03e51ba5a4f081489fcd0b352459ce58	เดิม	other		1.54	-15.6	-15.9	11683			297	49d445dad0
 r_mwshot_1	d2c0870d65cabafcc95b661bfe1bc81c	เดิม	other		5.96	-12.7	-14.0	4746			297	338c795043
@@ -3129,6 +3133,11 @@ r_mwshwr_1	4d1643610a9d0ab54100d196d1c976e6	เดิม	other		8.38	-13.6	-14.4
 r_mwsink_1	4b49ff1e46f2aab7ceca9e6505325912	เดิม	other		5.47	-7.2	-32.8	51			297	5241f130f5
 r_mwsip_1	b4eb506af56ac07b531b40ebc222f4aa	เดิม	other		0.74	-22.9	-23.7	10608			297	7351646ca5
 r_mwsip_2	17ee476d79cf876f676ec7c0fc18b90d	เดิม	other		1.09	-23.0	-24.3	10705			297	c12001e9d6
+r_mwsirn_1	396cd22501f4a7655eedcedfd3b200dd	ผ่าน	item	แผ่นเหล็กกระทบกัน	0.26	-12.2	-12.2	14781	Chink, clink / Hammer / Glass / Breaking / Clang	Clang|Clink|Hammer|Metal|Chink	398	2d165e6644
+r_mwsirn_2	93934f0d435402452475912e71b76d3b	ผ่าน	item	แผ่นเหล็กกระทบกัน	0.20	-10.6	-10.6	13615	Cap gun / Hammer / Clang / Slap, smack / Clapping	Clang|Clink|Hammer|Metal|Chink	398	678460de46
+r_mwskic_1	dcb02e8164f91fe3a12893e070ee502d	ผ่าน	item	เตะลูกฟุตบอล	0.13	-7.5	-9.5	5056	Hammer / Whack, thwack / Chop / Thunk / Thump, thud	Whack|Thump|Thunk|Chop|Slap|Hammer	398	e355994b20
+r_mwslad_1	6926aeb32aebb992c6f9aae7d2b1424d	ผ่าน	item	ปีนบันไดเหล็ก	0.25	-11.1	-12.2	6714	Crack / Cap gun / Whack, thwack / Hammer / Crushing	Whack|Hammer|Tap|Clang|Crack|Slap	398	4c160b33c1
+r_mwslad_2	7408783d0d4ef4018d7a8f56fd1b0e56	ผ่าน	item	ปีนบันไดเหล็ก	0.16	-10.8	-11.6	8076	Slap, smack / Whack, thwack / Cap gun / Chop / Tap	Whack|Hammer|Tap|Clang|Crack|Slap	398	fb3e6425a3
 r_mwslurp_1	f096149c295c2661e45e33bd9eb2d43e	เดิม	other		0.90	-11.7	-11.8	3849			297	d86b8dba1b
 r_mwso01n_1	ca8da16d9a9c22097c59c30fb349fe24	เดิม	other		6.63	-14.4	-15.2	11600			297	274b9d973f
 r_mwso02f_1	422ff7a2641bd08897f5771a32c3b331	เดิม	other		0.31	-14.4	-14.6	9025			297	a8d47a55d0
@@ -3192,11 +3201,21 @@ r_mwso32n_7	6d4f0157d6209922caa0ae0bad58b7f8	เดิม	other		4.19	-14.5	-28.
 r_mwsofa_1	d57f3438cf353e1d5ce3490b1a4c0847	เดิม	other		0.81	-12.2	-16.3	9033			297	722af96b39
 r_mwsong_1	d9bbfbd7b9c52ad2ba24ff0f2775786d	เดิม	other		5.52	-18.0	-18.7	3304			297	2c894849c3
 r_mwsongid_1	2f6654e9522908f72e8dc4a0981f18f7	เดิม	other		2.21	-6.6	-24.5	297			297	53a330242c
+r_mwsooh_1	f7596a8f6984648b2e16c2daedd76dc1	ผ่าน	item	คนดูเสียดาย	2.38	-17.1	-17.2	3302	Crowd / Cheering / Applause / Sound effect / Clapping	Crowd|Cheering	398	fc6dece4fb
+r_mwspin_1	ee12b99baa902412db95686fe3eebd6d	ผ่าน	item	พินโบว์ลิงล้ม	0.13	-8.5	-9.6	5527	Hammer / Chop / Whack, thwack / Knock / Tap	Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling	398	cbb39c1dd5
+r_mwspin_2	6e8c5eb6ef15d98867307b3ef593221d	ผ่าน	item	พินโบว์ลิงล้ม	0.13	-7.9	-8.9	5189	Hammer / Chop / Whack, thwack / Tools / Crack	Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling	398	f605e560fb
+r_mwspin_3	0b6bc1cf12bf9d28a11470875831340b	ผ่าน	item	พินโบว์ลิงล้ม	0.09	-14.1	-14.1	11525	Wood block / Percussion / Drum / Musical instrument / Cowbell	Whack|Chop|Hammer|Wood|Knock|Thunk|Tap|Bowling	398	bdb3f4976a
 r_mwspoon_1	9cfe8d24e11d31399280158234b8a966	เดิม	other		0.73	-16.4	-16.4	15645			297	7c2a12a218
 r_mwspoon_2	3afb9fcd6a2b7f818ca826a90e6bb051	เดิม	other		0.55	-13.9	-13.9	15909			297	65e28c0a58
 r_mwspoon_3	69505d42894c1cc3b0da8ffe79c42c9e	เดิม	other		0.77	-12.7	-12.8	15727			297	633ea504cd
+r_mwspop_1	3d8c8ed787311b6e934f64be43806695	ผ่าน	item	ลูกโป่งแตก	0.12	-11.8	-13.0	10909	Hammer / Knock / Tap / Drum / Chop	Pop|Burst|Slap|Cap gun|Whack|Gunshot|Knock	398	419be49e90
+r_mwspop_2	7fb5522bdd971d2a8f5e891518f7812e	ผ่าน	item	ลูกโป่งแตก	0.15	-7.8	-9.1	12693	Slap, smack / Whack, thwack / Cap gun / Gunshot, gunfire / Whip	Pop|Burst|Slap|Cap gun|Whack|Gunshot|Knock	398	9e9239c6b0
 r_mwspray_1	428185115495793b9dc35af0d28e3b56	เดิม	other		0.31	-21.5	-21.6	15168			297	b09b3991af
 r_mwspray_2	5f71221895c800e139d0a5345f934534	เดิม	other		0.35	-24.6	-24.6	15618			297	3ac6bbc136
+r_mwsrim_1	22331982ff9e5cd008843fd468452276	ผ่าน	item	ลูกบาสโดนขอบห่วง	0.57	-8.1	-14.0	3015	Basketball bounce / Thump, thud / Walk, footsteps / Thunk / Run	Basketball|Thump|Clang|Bang	398	46ba6f1a8f
+r_mwsrol_1	6275e87ff163131d8186ea1444d9d75e	ผ่าน	item	ลูกโบว์ลิงกลิ้ง	3.10	-18.2	-18.5	1899	Skateboard / Helicopter / Wind noise (microphone) / Eruption / Aircraft	Skateboard|Roll|Vehicle|Rumble	398	5e36ab8a2c
+r_mwsswg_1	2293b066b65aba3975c6e048d774f86d	ผ่าน	item	ชิงช้าลั่น	0.64	-13.7	-13.7	14545	Squeak / Rodents, rats, mice / Squeal / Glass / Squawk	Squeak|Squeal|Creak	398	4ae89da030
+r_mwsswg_2	ad0ebf8f158841de4652f3f54e8d9202	ผ่าน	item	ชิงช้าลั่น	0.34	-14.6	-14.6	14857	Squeak / Squeal / Squawk / Rodents, rats, mice / Scrape	Squeak|Squeal|Creak	398	4235f3385a
 r_mwsteam_1	26bed379a2ca8b4eda78cd65e0bd755a	เดิม	other		2.87	-16.6	-16.6	16518			297	acf0b233a4
 r_mwsteam_2	2ae7ae03126f4a635cd4470479f7e1a6	เดิม	other		4.91	-13.1	-13.2	16098			297	97721b031e
 r_mwstir_1	7ebd7d89cc566a9a1ba5fdde61172003	เดิม	other		3.65	-16.3	-16.3	9751			297	b9d8cceabd
@@ -3206,6 +3225,7 @@ r_mwstock_3	e04a5b8bd65d72b88b78fccce3699f32	เดิม	other		0.20	-16.2	-16.
 r_mwstrap_1	904aa236ec347c446e051b8b8e2cb57a	เดิม	other		0.63	-17.5	-17.5	15645			297	faaf683122
 r_mwstrap_2	bf4636ec03c23196787a2b5eb60bb8d2	เดิม	other		0.52	-19.7	-19.8	15168			297	48662e1dfd
 r_mwstraw_1	f022549190630ebf040077cf7f0abeff	เดิม	other		0.38	-7.0	-10.3	585			297	f3417df631
+r_mwstrm_1	39d392a92bafcfaf3aa9a6a17280b287	ผ่าน	item	ลู่วิ่งทำงาน	4.80	-14.8	-16.6	10929	Hammer / Chop / Tap / Pump (liquid) / Printer	Tap|Pump|Printer|Run|Treadmill|Walk|Hammer|Mechan	398	3e7ab42e9f
 r_mwswim_1	64b584ee25f96f9e9d91a564d487f365	เดิม	other		2.30	-14.5	-19.3	10641			297	8ec9a8f6f7
 r_mwswim_2	bb149dcdc44395a56b3af022acd00224	เดิม	other		2.35	-17.2	-17.2	11801			297	bda65252e3
 r_mwswim_3	c1e1e30c24826c053da7f8d59a93eb95	เดิม	other		2.28	-14.1	-15.4	11682			297	50079d0ba6

@@ -1,0 +1,252 @@
+{
+ "meta": {
+  "r_mwsrol_1": {
+   "d": 3.1,
+   "l": [
+    0.7,
+    3.0
+   ],
+   "bytes": 25330,
+   "info": {
+    "src": "119947.wav",
+    "gain_db": -2.8,
+    "peak": 0.42,
+    "phone_db": -20.4
+   }
+  },
+  "r_mwspin_1": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "54850.wav",
+    "gain_db": 3.7,
+    "peak": 0.94,
+    "phone_db": -15.3
+   }
+  },
+  "r_mwspin_2": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "54850.wav",
+    "gain_db": 0.5,
+    "peak": 0.94,
+    "phone_db": -14.8
+   }
+  },
+  "r_mwspin_3": {
+   "d": 0.35,
+   "l": null,
+   "bytes": 3387,
+   "info": {
+    "src": "270116.wav",
+    "gain_db": 11.4,
+    "peak": 0.96,
+    "phone_db": -20.1
+   }
+  },
+  "r_mwsbnc_1": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "88499.wav",
+    "gain_db": 17.9,
+    "peak": 0.9,
+    "phone_db": -22.0
+   }
+  },
+  "r_mwsbnc_2": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "88499.wav",
+    "gain_db": 6.8,
+    "peak": 0.93,
+    "phone_db": -16.4
+   }
+  },
+  "r_mwsrim_1": {
+   "d": 0.75,
+   "l": null,
+   "bytes": 6522,
+   "info": {
+    "src": "381410.wav",
+    "gain_db": 27.6,
+    "peak": 0.96,
+    "phone_db": -19.5
+   }
+  },
+  "r_mwspop_1": {
+   "d": 0.3,
+   "l": null,
+   "bytes": 2969,
+   "info": {
+    "src": "234171.wav",
+    "gain_db": 15.4,
+    "peak": 0.94,
+    "phone_db": -18.9
+   }
+  },
+  "r_mwspop_2": {
+   "d": 0.28,
+   "l": null,
+   "bytes": 2760,
+   "info": {
+    "src": "348357.wav",
+    "gain_db": 0.4,
+    "peak": 0.94,
+    "phone_db": -14.6
+   }
+  },
+  "r_mwskic_1": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "54850.wav",
+    "gain_db": 4.0,
+    "peak": 0.95,
+    "phone_db": -15.3
+   }
+  },
+  "r_mwsswg_1": {
+   "d": 0.8,
+   "l": null,
+   "bytes": 6940,
+   "info": {
+    "src": "218711.wav",
+    "gain_db": 7.9,
+    "peak": 0.58,
+    "phone_db": -19.5
+   }
+  },
+  "r_mwsswg_2": {
+   "d": 0.8,
+   "l": null,
+   "bytes": 6940,
+   "info": {
+    "src": "218711.wav",
+    "gain_db": 11.6,
+    "peak": 0.86,
+    "phone_db": -19.6
+   }
+  },
+  "r_mwstrm_1": {
+   "d": 4.8,
+   "l": [
+    0.8,
+    4.7
+   ],
+   "bytes": 38914,
+   "info": {
+    "src": "243654.wav",
+    "gain_db": 5.3,
+    "peak": 0.92,
+    "phone_db": -21.5
+   }
+  },
+  "r_mwsirn_1": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "59317.wav",
+    "gain_db": -5.9,
+    "peak": 0.56,
+    "phone_db": -16.4
+   }
+  },
+  "r_mwsirn_2": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "59317.wav",
+    "gain_db": -0.1,
+    "peak": 0.92,
+    "phone_db": -16.3
+   }
+  },
+  "r_mwsapl_1": {
+   "d": 4.6,
+   "l": null,
+   "bytes": 37451,
+   "info": {
+    "src": "30035.wav",
+    "gain_db": 7.1,
+    "peak": 0.94,
+    "phone_db": -19.8
+   }
+  },
+  "r_mwsgol_1": {
+   "d": 3.2,
+   "l": null,
+   "bytes": 26166,
+   "info": {
+    "src": "99634.wav",
+    "gain_db": -4.0,
+    "peak": 0.5,
+    "phone_db": -18.3
+   }
+  },
+  "r_mwsooh_1": {
+   "d": 2.6,
+   "l": null,
+   "bytes": 21359,
+   "info": {
+    "src": "237682.wav",
+    "gain_db": -0.5,
+    "peak": 0.41,
+    "phone_db": -18.5
+   }
+  },
+  "r_mwslad_1": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "152796.wav",
+    "gain_db": 7.9,
+    "peak": 0.89,
+    "phone_db": -16.4
+   }
+  },
+  "r_mwslad_2": {
+   "d": 0.4,
+   "l": null,
+   "bytes": 3805,
+   "info": {
+    "src": "152796.wav",
+    "gain_db": 6.4,
+    "peak": 0.95,
+    "phone_db": -17.4
+   }
+  }
+ },
+ "cred": {
+  "r_mwsrol_1": "Freesound เลขเสียง 119947 ชื่อ Skate pass on road 2.wav ผู้บันทึก ramagochi ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/119947/) ใช้เป็นลูปลูกโบว์ลิงกลิ้งบนเลนไม้ ตัดวินาทีที่ 4.30 ถึง 7.50 ลดเสียงซ่าพื้นหลัง ทำลูปเฟดไขว้ในไฟล์เดียวกัน 0.5 วินาที ปรับความดัง -2.8 dB รอบ 398",
+  "r_mwspin_1": "Freesound เลขเสียง 54850 ชื่อ Rubber Metal Wood Impact Collision Bang ผู้บันทึก qubodup ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/54850/) ใช้เป็นพินโบว์ลิงถูกชนล้ม ตัดวินาทีที่ 1.48 ถึง 1.93 กดยอดแหลมร้อยละ 1.30 ของไฟล์ ปรับความดัง +3.7 dB รอบ 398",
+  "r_mwspin_2": "Freesound เลขเสียง 54850 ชื่อ Rubber Metal Wood Impact Collision Bang ผู้บันทึก qubodup ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/54850/) ใช้เป็นพินโบว์ลิงถูกชนล้ม ตัดวินาทีที่ 4.32 ถึง 4.77 กดยอดแหลมร้อยละ 1.84 ของไฟล์ ปรับความดัง +0.5 dB รอบ 398",
+  "r_mwspin_3": "Freesound เลขเสียง 270116 ชื่อ Drumsticks [Stagg Maple SO5AN] click ผู้บันทึก Theriavirr ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/270116/) ใช้เป็นพินโบว์ลิงกระทบกัน ตัดวินาทีที่ 0.00 ถึง 0.35 กดยอดแหลมร้อยละ 1.00 ของไฟล์ ปรับความดัง +11.4 dB รอบ 398",
+  "r_mwsbnc_1": "Freesound เลขเสียง 88499 ชื่อ ball tap catch basketball.wav ผู้บันทึก shakaharu ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/88499/) ใช้เป็นลูกบาสกระทบพื้น ตัดวินาทีที่ 3.84 ถึง 4.24 กดยอดแหลมร้อยละ 4.02 ของไฟล์ ปรับความดัง +17.9 dB รอบ 398",
+  "r_mwsbnc_2": "Freesound เลขเสียง 88499 ชื่อ ball tap catch basketball.wav ผู้บันทึก shakaharu ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/88499/) ใช้เป็นลูกบาสกระทบพื้น ตัดวินาทีที่ 14.00 ถึง 14.40 กดยอดแหลมร้อยละ 2.43 ของไฟล์ ปรับความดัง +6.8 dB รอบ 398",
+  "r_mwsrim_1": "Freesound เลขเสียง 381410 ชื่อ Outdoor Basketball Shot.wav ผู้บันทึก fattirewhite ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/381410/) ใช้เป็นลูกบาสโดนขอบห่วง ตัดวินาทีที่ 4.20 ถึง 4.95 กดยอดแหลมร้อยละ 1.91 ของไฟล์ ปรับความดัง +27.6 dB รอบ 398",
+  "r_mwspop_1": "Freesound เลขเสียง 234171 ชื่อ Balloon_Burst_Pop_3.wav ผู้บันทึก Terhen ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/234171/) ใช้เป็นลูกโป่งแตก ตัดวินาทีที่ 0.36 ถึง 0.66 กดยอดแหลมร้อยละ 1.82 ของไฟล์ ปรับความดัง +15.4 dB รอบ 398",
+  "r_mwspop_2": "Freesound เลขเสียง 348357 ชื่อ Balloon Pop (from a Pencil) ผู้บันทึก Natty23 ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/348357/) ใช้เป็นลูกโป่งแตก ตัดวินาทีที่ 0.03 ถึง 0.31 กดยอดแหลมร้อยละ 6.43 ของไฟล์ ปรับความดัง +0.4 dB รอบ 398",
+  "r_mwskic_1": "Freesound เลขเสียง 54850 ชื่อ Rubber Metal Wood Impact Collision Bang ผู้บันทึก qubodup ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/54850/) ใช้เป็นเตะลูกฟุตบอล ตัดวินาทีที่ 0.16 ถึง 0.56 กดยอดแหลมร้อยละ 1.77 ของไฟล์ ปรับความดัง +4.0 dB รอบ 398",
+  "r_mwsswg_1": "Freesound เลขเสียง 218711 ชื่อ Rusty Hinge.aif ผู้บันทึก DANMITCH3L ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/218711/) ใช้เป็นข้อเหล็กของชิงช้าลั่นตอนแกว่ง ตัดวินาทีที่ 2.35 ถึง 3.15 ปรับความดัง +7.9 dB รอบ 398",
+  "r_mwsswg_2": "Freesound เลขเสียง 218711 ชื่อ Rusty Hinge.aif ผู้บันทึก DANMITCH3L ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/218711/) ใช้เป็นข้อเหล็กของชิงช้าลั่นตอนแกว่ง ตัดวินาทีที่ 5.05 ถึง 5.85 ปรับความดัง +11.6 dB รอบ 398",
+  "r_mwstrm_1": "Freesound เลขเสียง 243654 ชื่อ Treadmill ผู้บันทึก flunkspagnar ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/243654/) ใช้เป็นลูปลู่วิ่งทำงาน ตัดวินาทีที่ 6.00 ถึง 11.00 ทำลูปเฟดไขว้ในไฟล์เดียวกัน 0.6 วินาที กดยอดแหลมร้อยละ 0.03 ของไฟล์ ปรับความดัง +5.3 dB รอบ 398",
+  "r_mwsirn_1": "Freesound เลขเสียง 59317 ชื่อ metal_clank.wav ผู้บันทึก vibe_crc ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/59317/) ใช้เป็นแผ่นเหล็กยกน้ำหนักกระทบกัน ตัดวินาทีที่ 1.84 ถึง 2.44 ปรับความดัง -5.9 dB รอบ 398",
+  "r_mwsirn_2": "Freesound เลขเสียง 59317 ชื่อ metal_clank.wav ผู้บันทึก vibe_crc ใบอนุญาต CC0 สาธารณสมบัติ เสียงบันทึกจริง (https://freesound.org/s/59317/) ใช้เป็นแผ่นเหล็กยกน้ำหนักกระทบกัน ตัดวินาทีที่ 11.30 ถึง 11.90 ปรับความดัง -0.1 dB รอบ 398",
+  "r_mwsapl_1": "Freesound เลขเสียง 30035 ชื่อ small group applause 2.flac ผู้บันทึก Corsica_S ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/30035/) ใช้เป็นคนดูกลุ่มเล็กปรบมือ ตัดวินาทีที่ 0.50 ถึง 5.10 กดยอดแหลมร้อยละ 0.23 ของไฟล์ ปรับความดัง +7.1 dB รอบ 398",
+  "r_mwsgol_1": "Freesound เลขเสียง 99634 ชื่อ small crowd cheering and clapping.wav ผู้บันทึก Tomlija ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/99634/) ใช้เป็นคนดูกลุ่มเล็กดีใจ ตัดวินาทีที่ 0.10 ถึง 3.30 ปรับความดัง -4.0 dB รอบ 398",
+  "r_mwsooh_1": "Freesound เลขเสียง 237682 ชื่อ Football Crowd - Near miss Ooh 3 ผู้บันทึก Quistard ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/237682/) ใช้เป็นคนดูร้องเสียดาย ตัดวินาทีที่ 6.40 ถึง 9.00 ปรับความดัง -0.5 dB รอบ 398",
+  "r_mwslad_1": "Freesound เลขเสียง 152796 ชื่อ Footsteps-Step_Ladder-Metal-06-Up.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/152796/) ใช้เป็นปีนบันไดเหล็กของกระดานลื่น ตัดวินาทีที่ 0.05 ถึง 0.45 กดยอดแหลมร้อยละ 0.36 ของไฟล์ ปรับความดัง +7.9 dB รอบ 398",
+  "r_mwslad_2": "Freesound เลขเสียง 152796 ชื่อ Footsteps-Step_Ladder-Metal-06-Up.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/152796/) ใช้เป็นปีนบันไดเหล็กของกระดานลื่น ตัดวินาทีที่ 1.06 ถึง 1.46 กดยอดแหลมร้อยละ 0.66 ของไฟล์ ปรับความดัง +6.4 dB รอบ 398"
+ }
+}
