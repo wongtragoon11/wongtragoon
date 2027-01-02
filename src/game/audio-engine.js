@@ -598,7 +598,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  const knEvict=(w,ag,tg)=>{try{if(!KQ.eagerSet.size)return;const now=Date.now();let s=0;const L=Object.keys(KN.buf).filter(n=>!KQ.eagerSet.has(n));L.forEach(n=>{s+=KN.buf[n].duration});
    L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>(tg||KQ.max)&&age>(ag||8000))||(w&&s>60&&age>1500)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=KQ.evS=s}catch(e){}};
  /* ข้ามโลก: เสียงของโลกเดิมที่ไม่ได้ใช้แล้วคืนทันทีก่อนเสียงของโลกใหม่เข้ามา สองโลกไม่ค้างพร้อมกัน (B393-03) */
- const knWorld=()=>{KQ.evT=Date.now();KQ.wN++;knEvict(1)};
+ const knWorld=keep=>{const now=Date.now();(keep||[]).forEach(n=>{if(KN.buf[n])KN.use[n]=now});/* เสียงที่โลกใหม่เตรียมไว้แล้ว (เสียงเท้าหน้าประตูมิติ) ห้ามคืน ไม่อย่างนั้นก้าวแรกเงียบ (B393-09) */KQ.evT=now;KQ.wN++;knEvict(1)};
  setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2){const w=[...KQ.w];KQ.w.clear();knWant(w,0)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
  /* ===== เสียงเดิน (FOOT): เดิน 1 ก้าว = เสียงเท้า 1 ครั้ง ดังทันที เป็นเสียงบันทึกจริงของพื้นที่เหยียบจริง =====
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: เดินบนหญ้าต้องเป็นเสียงหญ้าจริง เหยียบน้ำต้องเป็นเสียงน้ำจริง ห้ามเสียงสังเคราะห์ เอาชั้นเสียงสังเคราะห์เดิมออกหมดแล้ว)
