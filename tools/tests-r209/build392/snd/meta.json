@@ -1,0 +1,306 @@
+{
+ "meta": {
+  "r_mwqbed_1": {
+   "d": 0.62,
+   "l": null,
+   "bytes": 5477,
+   "info": {
+    "src": "clothstep1.ogg",
+    "gain_db": 20.2,
+    "peak": 0.78,
+    "phone_db": -19.1
+   }
+  },
+  "r_mwqbed_2": {
+   "d": 0.62,
+   "l": null,
+   "bytes": 5477,
+   "info": {
+    "src": "clothstep2.ogg",
+    "gain_db": 18.7,
+    "peak": 0.91,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqbed_3": {
+   "d": 0.62,
+   "l": null,
+   "bytes": 5477,
+   "info": {
+    "src": "clothstep3.ogg",
+    "gain_db": 20.1,
+    "peak": 0.91,
+    "phone_db": -19.4
+   }
+  },
+  "r_mwqbed_4": {
+   "d": 0.62,
+   "l": null,
+   "bytes": 5477,
+   "info": {
+    "src": "clothstep4.ogg",
+    "gain_db": 17.6,
+    "peak": 0.88,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqbed_5": {
+   "d": 0.62,
+   "l": null,
+   "bytes": 5477,
+   "info": {
+    "src": "clothstep5.ogg",
+    "gain_db": 18.2,
+    "peak": 0.91,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqcha_1": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "chairstep1.ogg",
+    "gain_db": 8.4,
+    "peak": 0.75,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqcha_2": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "chairstep2.ogg",
+    "gain_db": 2.7,
+    "peak": 0.64,
+    "phone_db": -19.4
+   }
+  },
+  "r_mwqcha_3": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "chairstep3.ogg",
+    "gain_db": 10.0,
+    "peak": 0.66,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqcha_4": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "chairstep4.ogg",
+    "gain_db": 8.4,
+    "peak": 0.83,
+    "phone_db": -19.5
+   }
+  },
+  "r_mwqcha_5": {
+   "d": 0.45,
+   "l": null,
+   "bytes": 4223,
+   "info": {
+    "src": "chairstep5.ogg",
+    "gain_db": 10.0,
+    "peak": 0.86,
+    "phone_db": -19.5
+   }
+  },
+  "r_mwqbon_1": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "clothland.ogg",
+    "gain_db": 18.4,
+    "peak": 0.96,
+    "phone_db": -19.2
+   }
+  },
+  "r_mwqblk_1": {
+   "d": 1.3,
+   "l": null,
+   "bytes": 10910,
+   "info": {
+    "src": "S/sheets rustling.wav",
+    "gain_db": 26.0,
+    "peak": 0.89,
+    "phone_db": -18.9
+   }
+  },
+  "r_mwqblk_2": {
+   "d": 0.9,
+   "l": null,
+   "bytes": 7776,
+   "info": {
+    "src": "S/sheets rustling.wav",
+    "gain_db": 10.7,
+    "peak": 0.9,
+    "phone_db": -19.4
+   }
+  },
+  "r_mwqsof_1": {
+   "d": 0.85,
+   "l": null,
+   "bytes": 7358,
+   "info": {
+    "src": "S/sitting on couch 2.wav",
+    "gain_db": 21.8,
+    "peak": 0.93,
+    "phone_db": -16.2
+   }
+  },
+  "r_mwqsof_2": {
+   "d": 0.68,
+   "l": null,
+   "bytes": 6104,
+   "info": {
+    "src": "S/sitting on couch 3.wav",
+    "gain_db": 19.7,
+    "peak": 0.9,
+    "phone_db": -16.2
+   }
+  },
+  "r_mwqsof_3": {
+   "d": 0.8,
+   "l": null,
+   "bytes": 6940,
+   "info": {
+    "src": "S/sitting on couch 4.wav",
+    "gain_db": 16.2,
+    "peak": 0.95,
+    "phone_db": -17.4
+   }
+  },
+  "r_mwqsou_1": {
+   "d": 0.66,
+   "l": null,
+   "bytes": 5895,
+   "info": {
+    "src": "S/sit down on squeaky couch 6.wav",
+    "gain_db": 15.4,
+    "peak": 0.85,
+    "phone_db": -18.4
+   }
+  },
+  "r_mwqsou_2": {
+   "d": 0.42,
+   "l": null,
+   "bytes": 4014,
+   "info": {
+    "src": "S/sit down on squeaky couch 3.wav",
+    "gain_db": 15.1,
+    "peak": 0.92,
+    "phone_db": -18.4
+   }
+  },
+  "r_mwqchl_1": {
+   "d": 0.48,
+   "l": null,
+   "bytes": 4432,
+   "info": {
+    "src": "chairland.ogg",
+    "gain_db": 5.8,
+    "peak": 0.95,
+    "phone_db": -15.5
+   }
+  },
+  "r_mwqchc_1": {
+   "d": 0.56,
+   "l": null,
+   "bytes": 5059,
+   "info": {
+    "src": "cadeira_ringindo1.ogg",
+    "gain_db": -4.0,
+    "peak": 0.75,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqchc_2": {
+   "d": 0.6,
+   "l": null,
+   "bytes": 5268,
+   "info": {
+    "src": "cadeira_ringindo2.ogg",
+    "gain_db": -1.1,
+    "peak": 0.89,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqchu_1": {
+   "d": 1.351,
+   "l": null,
+   "bytes": 11328,
+   "info": {
+    "src": "chairscuff.ogg",
+    "gain_db": 10.4,
+    "peak": 0.8,
+    "phone_db": -19.3
+   }
+  },
+  "r_mwqfol_1": {
+   "d": 0.78,
+   "l": null,
+   "bytes": 6731,
+   "info": {
+    "src": "146982",
+    "gain_db": 3.9,
+    "peak": 0.89,
+    "phone_db": -15.8
+   }
+  },
+  "r_mwqfol_2": {
+   "d": 1.05,
+   "l": null,
+   "bytes": 9030,
+   "info": {
+    "src": "146983",
+    "gain_db": 5.6,
+    "peak": 0.92,
+    "phone_db": -16.0
+   }
+  },
+  "r_mwqfou_1": {
+   "d": 0.27,
+   "l": null,
+   "bytes": 2760,
+   "info": {
+    "src": "146982",
+    "gain_db": 2.9,
+    "peak": 0.89,
+    "phone_db": -16.7
+   }
+  }
+ },
+ "cred": {
+  "r_mwqbed_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothstep1 ใช้เป็นก้าวบนที่นอน ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.62 ปรับความดัง +20.2 dB รอบ 392",
+  "r_mwqbed_2": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothstep2 ใช้เป็นก้าวบนที่นอน ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.62 กดยอดแหลมร้อยละ 0.24 ของไฟล์ ปรับความดัง +18.7 dB รอบ 392",
+  "r_mwqbed_3": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothstep3 ใช้เป็นก้าวบนที่นอน ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.62 กดยอดแหลมร้อยละ 0.59 ของไฟล์ ปรับความดัง +20.1 dB รอบ 392",
+  "r_mwqbed_4": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothstep4 ใช้เป็นก้าวบนที่นอน ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.62 กดยอดแหลมร้อยละ 0.11 ของไฟล์ ปรับความดัง +17.6 dB รอบ 392",
+  "r_mwqbed_5": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothstep5 ใช้เป็นก้าวบนที่นอน ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.62 กดยอดแหลมร้อยละ 0.38 ของไฟล์ ปรับความดัง +18.2 dB รอบ 392",
+  "r_mwqcha_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep1 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 ปรับความดัง +8.4 dB รอบ 392",
+  "r_mwqcha_2": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep2 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 ปรับความดัง +2.7 dB รอบ 392",
+  "r_mwqcha_3": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep3 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 ปรับความดัง +10.0 dB รอบ 392",
+  "r_mwqcha_4": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep4 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 ปรับความดัง +8.4 dB รอบ 392",
+  "r_mwqcha_5": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairstep5 ใช้เป็นก้าวเหยียบเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.45 กดยอดแหลมร้อยละ 0.22 ของไฟล์ ปรับความดัง +10.0 dB รอบ 392",
+  "r_mwqbon_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ clothland ใช้เป็นขึ้นไปบนเตียง ที่นอนยุบ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.60 กดยอดแหลมร้อยละ 3.24 ของไฟล์ ปรับความดัง +18.4 dB รอบ 392",
+  "r_mwqblk_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sheets rustling.wav ใช้เป็นดึงผ้าห่มขึ้นห่ม ตัดวินาทีที่ 20.30 ถึง 21.60 กดยอดแหลมร้อยละ 0.14 ของไฟล์ ปรับความดัง +26.0 dB รอบ 392",
+  "r_mwqblk_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sheets rustling.wav ใช้เป็นเลิกผ้าห่มออก ตัดวินาทีที่ 24.50 ถึง 25.40 กดยอดแหลมร้อยละ 0.43 ของไฟล์ ปรับความดัง +10.7 dB รอบ 392",
+  "r_mwqsof_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 2.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.15 ถึง 1.00 กดยอดแหลมร้อยละ 0.23 ของไฟล์ ปรับความดัง +21.8 dB รอบ 392",
+  "r_mwqsof_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 3.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.17 ถึง 0.85 กดยอดแหลมร้อยละ 0.17 ของไฟล์ ปรับความดัง +19.7 dB รอบ 392",
+  "r_mwqsof_3": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sitting on couch 4.wav ใช้เป็นนั่งลงบนโซฟา เบาะยุบ ตัดวินาทีที่ 0.07 ถึง 0.87 กดยอดแหลมร้อยละ 1.86 ของไฟล์ ปรับความดัง +16.2 dB รอบ 392",
+  "r_mwqsou_1": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sit down on squeaky couch 6.wav ใช้เป็นลุกจากโซฟา เบาะคืนตัว ตัดวินาทีที่ 0.04 ถึง 0.70 กดยอดแหลมร้อยละ 0.11 ของไฟล์ ปรับความดัง +15.4 dB รอบ 392",
+  "r_mwqsou_2": "FilmCow Royalty Free SFX ชุด Recorded (Jason Steele, filmcow.itch.io/filmcow-sfx) เสียงบันทึกจริง ใช้ได้ทั้งงานส่วนตัวและการค้า ไม่บังคับเครดิต ผ่านคลัง github.com/mcdoolz/filmcow-recorded-sounds คอมมิต 0c234faec13f ไฟล์ S/sit down on squeaky couch 3.wav ใช้เป็นลุกจากโซฟา เบาะคืนตัว ตัดวินาทีที่ 0.02 ถึง 0.44 กดยอดแหลมร้อยละ 0.19 ของไฟล์ ปรับความดัง +15.1 dB รอบ 392",
+  "r_mwqchl_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairland ใช้เป็นทิ้งตัวนั่งลงบนเก้าอี้ ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.48 กดยอดแหลมร้อยละ 0.28 ของไฟล์ ปรับความดัง +5.8 dB รอบ 392",
+  "r_mwqchc_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ cadeira_ringindo1 ใช้เป็นเก้าอี้ลั่นรับน้ำหนัก ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.20 ถึง 0.76 ปรับความดัง -4.0 dB รอบ 392",
+  "r_mwqchc_2": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ cadeira_ringindo2 ใช้เป็นเก้าอี้ลั่นรับน้ำหนัก ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.00 ถึง 0.60 กดยอดแหลมร้อยละ 0.19 ของไฟล์ ปรับความดัง -1.1 dB รอบ 392",
+  "r_mwqchu_1": "ชุดเสียงที่ผู้บงการส่งมา ไฟล์ chairscuff ใช้เป็นลุกจากเก้าอี้ เก้าอี้ครูดพื้น ผู้บงการแจ้งว่าเจ้าของอนุญาตแล้ว ไม่ต้องแสดงเครดิต ตัดวินาทีที่ 0.20 ถึง 1.55 ปรับความดัง +10.4 dB รอบ 392",
+  "r_mwqfol_1": "Freesound เลขเสียง 146982 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-01.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146982/) ใช้เป็นนั่งลงบนเก้าอี้พับได้ของโรงหนัง ตัดวินาทีที่ 0.70 ถึง 1.48 กดยอดแหลมร้อยละ 0.76 ของไฟล์ ปรับความดัง +3.9 dB รอบ 392",
+  "r_mwqfol_2": "Freesound เลขเสียง 146983 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-02.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146983/) ใช้เป็นนั่งลงบนเก้าอี้พับได้ของโรงหนัง ตัดวินาทีที่ 0.27 ถึง 1.32 กดยอดแหลมร้อยละ 0.73 ของไฟล์ ปรับความดัง +5.6 dB รอบ 392",
+  "r_mwqfou_1": "Freesound เลขเสียง 146982 ชื่อ Chair-Folding_Chair-Metal-Person-Sit-01.wav ผู้บันทึก D W ใบอนุญาต CC BY 3.0 เสียงบันทึกจริง (https://freesound.org/s/146982/) ใช้เป็นลุกแล้วเบาะเก้าอี้โรงหนังดีดพับขึ้นชนพนัก ตัดวินาทีที่ 0.74 ถึง 1.01 กดยอดแหลมร้อยละ 1.67 ของไฟล์ ปรับความดัง +2.9 dB รอบ 392"
+ }
+}

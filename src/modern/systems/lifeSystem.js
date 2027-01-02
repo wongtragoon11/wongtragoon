@@ -96,6 +96,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(id==='noodle'){MW.tell('ต้องเติมน้ำร้อนก่อน');return false}
    if(!f){MW.tell('ของชิ้นนี้กินไม่ได้');return false}
    if(L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}
+   if(!f.d){const w9=SE()?SE().eatNo():'';if(w9){MW.tell(w9);return false}}/* รอบ 392: ร้านอาหารต้องนั่งก่อนจึงกิน */
    if(!f.d&&get('hun')>=950){MW.tell('อิ่มมากแล้ว ตอนนี้กินไม่ลง เก็บไว้กินทีหลัง');return false}
    if(f.d&&get('thi')>=980&&!(f.ene>0&&get('ene')<700)){MW.tell('ไม่กระหายน้ำ');return false}
    if(id==='noodleh'&&Date.now()<L.noodT){MW.tell('เส้นยังไม่นุ่ม อีก '+Math.ceil((L.noodT-Date.now())/1000)+' วินาที');return false}
@@ -106,8 +107,8 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    L.eat++;capWant();const A9=AUS();try{if(A9){let B=A9;try{const GD=MW.sys.goods,d0=GD&&GD.isnd?GD.isnd(id,'d',0):0;if(d0>0){const sh=d0+.15;B={play:(n,o)=>A9.play(n,Object.assign({},o,{at:(o&&o.at>0?o.at:0)+sh})),fx:(g,dl,gn)=>A9.fx(g,(dl>0?dl:0)+sh,gn)}}}catch(e){}/* รอบ 252: หยิบของออกจากกระเป๋าก่อน (เสียงตามวัสดุ) แล้วเสียงเปิด กิน ดื่ม เดิมเลื่อนไปต่อท้าย ไม่ดังทับกัน */eatSnd(B,id,SIPS[id]?Object.assign({},f,{fresh,left}):f)}}catch(e){}try{mpA(f.d?'mwdrink':'mweat')}catch(e){}
    const none=edible().length===0;
    const how=SIPS[id]?' '+(left>0?'ในขวดเหลือ '+left+' ครั้ง':'หมดขวดแล้ว'):'';
-   MW.tell((f.d?'ดื่ม':'กิน')+itemN(id)+'แล้ว'+how+' '+statusLine());return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
- const STATT='ทักษะและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน',BENCHT='ม้านั่งในสวน';/* หัวเมนู */
+   MW.tell((f.d?'ดื่ม':'กิน')+itemN(id).replace(/ ?(อุ่น)?แล้ว$/,'')+'แล้ว'+how+' '+statusLine());return true}catch(e){L.err++;MW.er('life','กินและดื่ม',e);return false}};
+ const STATT='ทักษะและสมรรถภาพ',FITT='ลานออกกำลังกายในสวน';/* หัวเมนู */
  /* รอบ 266: บรรทัดของกินหนึ่งอย่างในกระเป๋า บอกจำนวน ขวดที่เปิดแล้ว และผลของการกินครบในบรรทัดเดียว ไม่ใช่ของกินคืนค่าว่าง */
  const foodLine=(k,q)=>{if(!FOOD[k]&&k!=='noodle')return '';return itemN(k)+(q>0?' '+q+' '+itemU(k):'')+(opN(k)>0?' ขวดเปิดแล้วเหลือ '+opN(k)+' ครั้ง':'')+(FOOD[k]?' '+effTxt(part(k,FOOD[k])):' ต้องเติมน้ำร้อนก่อนกิน')};
  /* ---------- ทักษะชีวิตและสมรรถภาพ (ปุ่ม S) ---------- */
@@ -139,7 +140,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   {id:'situp',n:'ซิทอัพ 15 ครั้ง',sec:30,rep:15,g:2,c:{hun:-5,thi:-20,ene:-20},snd:'mwcloth',done:'ซิทอัพครบ 15 ครั้ง'},
   {id:'squat',n:'สควอต 20 ครั้ง',sec:40,rep:20,g:2,c:{hun:-5,thi:-25,ene:-25},snd:'mwcloth',done:'สควอตครบ 20 ครั้ง'},
   {id:'jack',n:'กระโดดตบ 30 ครั้ง',sec:30,rep:30,g:2,c:{hun:-5,thi:-30,ene:-25},snd:'step',done:'กระโดดตบครบ 30 ครั้ง'}];
- const busy=()=>L.ex?'กำลังออกกำลังกายอยู่':(L.sit?(L.sit.fl?'กำลังนั่งพักอยู่บนพื้น':L.sit.home?(L.sit.nap?'กำลังนอนหลับอยู่บน':'กำลังนั่งพักอยู่บน')+L.sit.w:(L.sit.nap?'กำลังงีบอยู่บนม้านั่ง':'กำลังนั่งพักอยู่บนม้านั่ง')):'');
+ const busy=()=>L.ex?'กำลังออกกำลังกายอยู่':L.sit?'กำลัง'+(L.sit.fl?'นั่งพักอยู่บนพื้น':SE()?SE().posT(L.sit):'นั่งอยู่'):'';
  const exStart=id=>{try{const x=EX.find(q=>q.id===id);if(!x)return false;if(L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เลิกงานก่อน กด G ดูงาน');return false}
    const why=canDo();if(why){MW.tell(why);return false}if(L.sit)sitEnd(0);const now=Date.now();L.ex={id,x:S.x,y:S.y,t0:now,end:now+x.sec*1000,gap:x.sec*1000/x.rep,next:now+400,i:0};
    try{mpA('mwfit')}catch(e){}MW.tell('เริ่ม'+x.n+' '+x.sec+' วินาที');return true}catch(e){L.err++;MW.er('life','เริ่มออกกำลังกาย',e);return false}};
@@ -152,14 +153,10 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  function fitMenu(){try{menu(FITT,EX.map(x=>({t:x.n+' '+x.sec+' วินาที',k:x.id})).concat([{t:'ปิดเมนู',a:'x'}]),{mw:'fit',ent:x=>{if(!x)return;mode='play';mn=null;if(x.k)exStart(x.k);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูลานออกกำลังกาย',e)}}
  /* ---------- ม้านั่ง ---------- */
  const NAPMAX=1800000;
- const sitStart=(nap,o)=>{try{o=o||{};if(L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('เลิกงานก่อน กด G ดูงาน');return false}
-   if(nap&&get('ene')>=950){MW.tell('ยังไม่ง่วง ความสดชื่น '+pct('ene'));return false}
-   const was=!!L.sit;L.sit={x:S.x,y:S.y,nap:!!nap,t0:Date.now()};if(o.kb)L.sit.kb=1;/* รอบ 371 (B371-02): เตียงที่สร้างเพิ่ม ลุกแล้วต้องพูดว่าเตียง ไม่ใช่ม้านั่ง */if(o.w){L.sit.w=o.w;L.sit.home=1;L.sit.bed=o.bed?1:0;return true}/* รอบ 211: เตียงและโซฟาในห้องคอนโด ระบบคอนโดเล่นเสียงและพูดเอง */if(!was){try{const A9=AUS();if(A9)A9.fx('mwcloth');mpA('mwsit')}catch(e){}}
-   MW.tell((nap?'งีบแล้ว':'นั่งแล้ว')+' ความสดชื่น '+pct('ene'));return true}catch(e){L.err++;MW.er('life','นั่งม้านั่ง',e);return false}};
- const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.home){try{const HM=MW.sys.home;if(HM&&HM.rose)HM.rose(s)}catch(e){}if(sayIt)MW.tell('ลุกแล้ว');return}if(s.fl){flUp(s,sayIt);return}/* รอบ 260: ลุกจากพื้น */try{const A9=AUS();if(A9)A9.fx('mwgetup');mpA('mwup')}catch(e){}if(sayIt)MW.tell((s.kb?(s.nap?'คุณตื่นและลุกจากเตียง':'คุณลุกจากเตียง'):s.nap?'คุณตื่นและลุกจากม้านั่ง':'คุณลุกจากม้านั่ง')+' ความสดชื่น '+pct('ene')+' เปอร์เซ็นต์')};
- const sitTick=now=>{const s=L.sit;if(!s)return;if(!MW.inMw){L.sit=null;return}if(S.x!==s.x||S.y!==s.y)return sitEnd(s.fl?0:1);/* รอบ 261: นั่งพื้นแล้วถูกพาย้ายที่ (เดินอัตโนมัติ ประตู) ลุกพร้อมเสียงลุก ไม่มีเสียงพูด */
-  if(s.home){if(s.nap&&s.bed&&get('ene')>=1000){s.nap=false;MW.tell('หลับเต็มอิ่มแล้ว')}return}
-  if(s.nap&&(get('ene')>=950||now-s.t0>NAPMAX)){s.nap=false;MW.tell('ตื่นแล้ว ความสดชื่น '+pct('ene'))}};
+ /* รอบ 392 (กฎเหล็กข้อ 64): เริ่มนั่งหรือนอนได้ทางเดียวคือปุ่ม Z (floorSit) เตียง โซฟา เก้าอี้ ม้านั่ง อยู่ที่ seatSystem.js ท่านั่งใช้ช่อง L.sit เดียวกัน (seat = ชนิดที่นั่ง) */
+ const SE=()=>MW.sys.seat;
+ const sitEnd=sayIt=>{const s=L.sit;if(!s)return;L.sit=null;if(s.fl){flUp(s,sayIt);return}/* รอบ 260: ลุกจากพื้น */const q=SE();if(q)q.rise(s)};
+ const sitTick=now=>{const s=L.sit;if(!s||s.seat)return;/* ที่นั่งและเตียง seatSystem.js ดูเอง */if(!MW.inMw){L.sit=null;return}if(S.x!==s.x||S.y!==s.y)return sitEnd(0)};/* รอบ 261: นั่งพื้นแล้วถูกพาย้ายที่ (เดินอัตโนมัติ ประตู) ลุกพร้อมเสียงลุก ไม่มีเสียงพูด */
  /* ---------- รอบ 260 ปรับรอบ 261 (ผู้บงการสั่ง 21 ธ.ค. 2569 15:29 ถึง 15:50 ให้ทำแบบเกมต้นแบบรอบ 222 ห้ามมั่ว): นั่งพื้นด้วยปุ่ม Z และเมนูท่าทางด้วยปุ่ม X ในโลกปัจจุบัน ----------
     กด Z นั่งลง ได้ยินเสียงตัวทรุดลงบนพื้นตรงนั้น (ไฟล์ fall ของแต่ละพื้นในชุดเสียงที่ผู้บงการส่งมา ตาราง ZSIT ใน audioSystem.js) กด Z อีกครั้งลุก ได้ยินเสียงลุก (levantar) ไม่มีเสียงพูดทั้งนั่งและลุก
     นั่งอยู่แล้วกดลูกศร ไม่ลุก ไม่ขยับ ได้ยินเสียงขยับตัว (bodymove) จะลุกต้องกด Z เท่านั้น (ตัวกั้นคำสั่งถาม key ของไฟล์นี้ก่อนระบบอื่น)
@@ -173,21 +170,18 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
    if(q>0){let i=1+Math.floor(Math.random()*q);if(q>1&&i===L.bmI)i=i%q+1;L.bmI=i;A9.fxi('mwzbm',i)}if(now-(L.bmNT||0)>=BMNET&&A9&&A9.tyNear&&A9.tyNear()){L.bmNT=now;mpA('mwzbm')}return true}catch(e){L.err++;MW.er('life','ขยับตัวตอนนั่ง',e);return false}};
  const MVA={fwd:1,back:1,left:1,right:1};
  const key=a=>{try{const s=L.sit;if(!s||!s.fl||!MW.inMw||!MVA[a])return false;try{walk=false;goal=null;moveBlocked=true}catch(e){}bodyMove();return true}catch(e){L.err++;MW.er('life','ปุ่มตอนนั่งพื้น',e);return false}};/* moveBlocked = หยุดการเดินกดค้างของเกม กดค้างจึงได้ยินเสียงขยับตัวครั้งเดียว */
- const seatNear=()=>{try{const HM=MW.sys.home;if(HM&&HM.inB&&HM.inB()){const q=HM.nearIt().it.find(x=>x&&(x.a==='sofa'||x.a==='bed'));return q?()=>{HM.doIt(q);return true}:null}
-   if(typeof HOOK.mkSeat==='function'&&HOOK.mkSeat())return ()=>!!HOOK.mkSit();
-   const z=zoneAt(S.x,S.y);if(!z)return null;for(const w of W)if(w&&w.npc==='mwbench'&&w.z===z.id&&Math.max(Math.abs(w.x-S.x),Math.abs(w.y-S.y))<=1)return ()=>sitStart(0);return null}catch(e){L.err++;MW.er('life','หาที่นั่งใกล้ตัว',e);return null}};
  const floorSit=()=>{try{if(!MW.inMw)return false;if(L.sit){sitEnd(0);return true}/* นั่งอยู่แล้ว (พื้น ม้านั่ง โซฟา เตียง) กด Z แล้วลุก มีเสียงลุก ไม่มีเสียงพูด */
    let rd=false;try{rd=!!(window.__MWRIDE&&window.__MWRIDE())}catch(e){}if(rd){MW.tell('คุณอยู่บนรถ ลงจากรถก่อนค่อยนั่งพื้น');return false}
    if(pubRide()){MW.tell('คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น');return false}
-   /* รอบ 371 (ผู้บงการสั่ง 1 ม.ค. 2570 02:17 และ 03:15): ยืนติดม้านั่ง โซฟา หรือเตียง กด Z แล้วนั่งหรือนอนบนนั้นด้วยระบบนั่งตัวกลางตัวเดียวกับ Enter ไม่มีที่นั่งใกล้ตัวจึงนั่งพื้น */
-   const sw=seatNear();if(sw)return sw();
+   /* รอบ 392: อยู่บนเตียงกด Z แล้วนอน อยู่ที่เก้าอี้ โซฟา ม้านั่ง กด Z แล้วนั่งบนนั้น ไม่มีที่นั่งจึงนั่งพื้น */
+   if(SE()&&SE().down())return true;
    if(L.ex){MW.tell('กำลังออกกำลังกายอยู่');return false}
    const J=MW.sys.job;if(J&&J.active&&J.active()){MW.tell('คุณกำลังทำงานอยู่ เลิกงานก่อนค่อยนั่งพัก กด G ดูงาน');return false}
    const i=flIx();L.sit={x:S.x,y:S.y,nap:false,t0:Date.now(),fl:1,w:'พื้น',st:i};try{walk=false;goal=null}catch(e){}L.flN=(L.flN||0)+1;
    try{const A9=AUS();if(A9){A9.fxi('mwzsit',(A9.ZSIT&&A9.ZSIT[A9.FSETS[i]])||1);if(A9.want9)A9.want9()}}catch(e){}mpA('mwfd'+i);return true}catch(e){L.err++;MW.er('life','นั่งพื้น',e);return false}};
  /* รอบ 261: ท่าของตัวละครที่ปุ่ม R บอก (ผู้บงการสั่ง 15:46 นั่งรถอยู่ห้ามบอกว่ายืนบนพื้น) คืน null = ยืนอยู่ ให้เกมบอกว่ายืนบนพื้นตามเดิม คืนข้อความว่าง = ที่อยู่บอกท่าแล้ว (รถไฟฟ้า รถไฟ เรือ รถตุ๊กตุ๊ก) */
  const postTxt=()=>{try{if(!MW.inMw){const C8=MW.sys.car;return C8&&C8.on&&C8.on()?'นั่งอยู่ในรถ':null}/* รอบ 324: ทุกโลก */const s=L.sit;
-   if(s){if(s.fl)return 'นั่งอยู่บน'+flName();if(s.home)return (s.bed?'นอนอยู่บน':'นั่งอยู่บน')+(s.w||'ที่นั่ง');return s.nap?'งีบอยู่บนม้านั่ง':'นั่งอยู่บนม้านั่ง'}
+   if(s){if(s.fl)return 'นั่งอยู่บน'+flName();return SE()?SE().posT(s):'นั่งอยู่'}
    const C9=MW.sys.car;if(C9&&C9.on&&C9.on())return 'นั่งอยู่ในรถ';const B9=MW.sys.bike;if(B9&&B9.on&&B9.on())return 'ขี่รถมอเตอร์ไซค์อยู่';const P9=MW.sys.phone;if(P9&&P9.riding&&P9.riding())return 'นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่';
    if(pubRide())return '';return null}catch(e){L.err++;MW.er('life','ท่าของตัวละคร',e);return null}};
  /* เมนูท่าทางและเสียง: เสียงในชุดเสียงที่ผู้บงการส่งมา (รอบ 261 แทนชุดรอบ 260) ชุดเสียง mwso ท่า เพศ รหัสคนรอบตัว mws ท่า เพศ ทุกท่าดังเท่ากัน คนรอบตัวได้ยิน 30 ก้าวเท่ากัน
@@ -212,7 +206,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  /* ข่าว F5 และคู่มือ U ของรอบ 260 (คัดลอกตัววางข่าวของรอบ 257 ใน farmSystem.js) */
  const H260='รอบ 260: นั่งพื้น ท่าทางและเสียง และเสียงพิมพ์ในโลกปัจจุบัน',TT260='นั่งพื้นและท่าทางในโลกปัจจุบัน รอบ 260';
  const NB260=['กด Z ในโลกปัจจุบัน นั่งลงกับพื้นตรงที่ยืนอยู่ ได้ยินเสียงของพื้นตรงนั้น นั่งพักแล้วไม่เหนื่อยเพิ่ม กด Z อีกครั้งหรือเดินแล้วลุกขึ้น','กด X เปิดเมนูท่าทางและเสียง เลือกหัวเราะ ปรบมือ ดีดนิ้ว หาว ถอนหายใจ ไอ จาม เรอ หรือตด แล้วกด Enter เสียงคนตรงตามเพศของตัวละคร','คนรอบตัวได้ยินเสียงนั่ง เสียงลุก และเสียงท่าทางของคุณตามระยะจริง','พิมพ์แชทอยู่ คนที่ยืนข้างคุณได้ยินเสียงแป้นพิมพ์ ตอนพิมพ์รหัสผ่านไม่มีเสียงให้คนอื่นได้ยิน','บนโทรศัพท์ ใช้ปุ่ม นั่งลงหรือลุกขึ้น และปุ่ม ท่าทางและเสียง ในเมนูโทรศัพท์','ประกาศโดย รักษ์ขนม'];
- const GD260=['ยืนติดม้านั่ง โซฟา หรือเตียง กด Z นั่งหรือนอนบนนั้นเลย ไม่มีที่นั่งใกล้ตัวจึงนั่งพื้น','นั่งพื้น: กด Z ในโลกปัจจุบัน ตัวละครทรุดลงนั่งกับพื้นตรงที่ยืนอยู่ ได้ยินเสียงตัวทรุดลงบนพื้นนั้น เช่น หญ้า กรวด คอนกรีต ปูน กระเบื้อง ไม้ โลหะ หรือพรม ไม่มีเสียงพูด','นั่งอยู่แล้วกดลูกศร ตัวละครไม่ลุกและไม่ขยับไปไหน ได้ยินเสียงขยับตัว จะลุกต้องกด Z อีกครั้งเท่านั้น ได้ยินเสียงลุกขึ้นยืน ระหว่างนั่งพักความสดชื่นไม่ลด','กด R ตอนนั่งอยู่ เกมบอกว่านั่งอยู่บนพื้นไหน ตอนอยู่ในรถหรือบนมอเตอร์ไซค์บอกว่านั่งอยู่ในรถหรือขี่รถอยู่ ไม่บอกว่ายืน','นั่งพื้นไม่ได้ตอนอยู่บนรถ เรือ รถไฟ ตอนออกกำลังกาย และตอนกำลังทำงาน','ท่าทางและเสียง: กด X เลือกท่าด้วยลูกศรขึ้นลง แล้วกด Enter ตัวละครผู้ชายมี 29 ท่า ผู้หญิงมี 31 ท่า เช่น หัวเราะหลายแบบ หาว ถอนหายใจ ไอ ผิวปาก ตกใจ เกาหัว กรน จูบ ดีดนิ้ว และตด เสียงคนเป็นเสียงผู้ชายหรือผู้หญิงตามเพศของตัวละคร ทุกท่าดังเท่ากัน','ท่าที่มีหลายเสียง เช่น ตด จูบ และกรน ได้ยินเสียงไม่ซ้ำกันทุกครั้ง ทำท่าถัดไปได้เมื่อเสียงท่าก่อนจบแล้ว','คนรอบตัวได้ยินเสียงนั่ง ลุก ขยับตัว และท่าทางเป็นเสียงเดียวกับที่คุณได้ยิน ได้ยินไกล 30 ก้าวเท่ากันทุกท่า ในห้องพักคอนโดคนข้างนอกไม่ได้ยิน','เสียงพิมพ์: พิมพ์ในช่องพิมพ์ได้ยินเสียงกดแป้นพิมพ์จริงทีละแป้น แป้นเว้นวรรคและแป้นลบมีเสียงของตัวเอง ในโลกปัจจุบันคนที่ยืนห่างไม่เกิน 10 ก้าวได้ยินเสียงพิมพ์ของคุณ ช่องรหัสผ่านไม่มีเสียงให้คนอื่นได้ยิน','โทรศัพท์: เมนูโทรศัพท์มีปุ่ม นั่งลงหรือลุกขึ้น (Z) และปุ่ม ท่าทางและเสียง (X) แผงปุ่มสัมผัสมีปุ่ม นั่งหรือลุก และปุ่ม ท่าทาง'];/* รอบ 261: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 ของรอบ 260 เก็บไว้ตามจริง */
+ const GD260=['เดินถึงเก้าอี้หรือโซฟา กด Z นั่ง เตียงเดินขึ้นไปก่อนแล้วกด Z นอน ไม่มีที่นั่งใกล้ตัวจึงนั่งพื้น','นั่งพื้น: กด Z ในโลกปัจจุบัน ตัวละครทรุดลงนั่งกับพื้นตรงที่ยืนอยู่ ได้ยินเสียงตัวทรุดลงบนพื้นนั้น เช่น หญ้า กรวด คอนกรีต ปูน กระเบื้อง ไม้ โลหะ หรือพรม ไม่มีเสียงพูด','นั่งอยู่แล้วกดลูกศร ตัวละครไม่ลุกและไม่ขยับไปไหน ได้ยินเสียงขยับตัว จะลุกต้องกด Z อีกครั้งเท่านั้น ได้ยินเสียงลุกขึ้นยืน ระหว่างนั่งพักความสดชื่นไม่ลด','กด R ตอนนั่งอยู่ เกมบอกว่านั่งอยู่บนพื้นไหน ตอนอยู่ในรถหรือบนมอเตอร์ไซค์บอกว่านั่งอยู่ในรถหรือขี่รถอยู่ ไม่บอกว่ายืน','นั่งพื้นไม่ได้ตอนอยู่บนรถ เรือ รถไฟ ตอนออกกำลังกาย และตอนกำลังทำงาน','ท่าทางและเสียง: กด X เลือกท่าด้วยลูกศรขึ้นลง แล้วกด Enter ตัวละครผู้ชายมี 29 ท่า ผู้หญิงมี 31 ท่า เช่น หัวเราะหลายแบบ หาว ถอนหายใจ ไอ ผิวปาก ตกใจ เกาหัว กรน จูบ ดีดนิ้ว และตด เสียงคนเป็นเสียงผู้ชายหรือผู้หญิงตามเพศของตัวละคร ทุกท่าดังเท่ากัน','ท่าที่มีหลายเสียง เช่น ตด จูบ และกรน ได้ยินเสียงไม่ซ้ำกันทุกครั้ง ทำท่าถัดไปได้เมื่อเสียงท่าก่อนจบแล้ว','คนรอบตัวได้ยินเสียงนั่ง ลุก ขยับตัว และท่าทางเป็นเสียงเดียวกับที่คุณได้ยิน ได้ยินไกล 30 ก้าวเท่ากันทุกท่า ในห้องพักคอนโดคนข้างนอกไม่ได้ยิน','เสียงพิมพ์: พิมพ์ในช่องพิมพ์ได้ยินเสียงกดแป้นพิมพ์จริงทีละแป้น แป้นเว้นวรรคและแป้นลบมีเสียงของตัวเอง ในโลกปัจจุบันคนที่ยืนห่างไม่เกิน 10 ก้าวได้ยินเสียงพิมพ์ของคุณ ช่องรหัสผ่านไม่มีเสียงให้คนอื่นได้ยิน','โทรศัพท์: เมนูโทรศัพท์มีปุ่ม นั่งลงหรือลุกขึ้น (Z) และปุ่ม ท่าทางและเสียง (X) แผงปุ่มสัมผัสมีปุ่ม นั่งหรือลุก และปุ่ม ท่าทาง'];/* รอบ 261: คู่มือบอกวิธีใช้ปัจจุบัน ข่าว F5 ของรอบ 260 เก็บไว้ตามจริง */
  const H261='รอบ 261: นั่งพื้น ลุก ขยับตัว ท่าทาง และเสียงพิมพ์ ใช้เสียงจริงชุดใหม่ทั้งหมด';
  const NB261=['กด Z นั่งลงกับพื้น ได้ยินเสียงตัวทรุดลงบนพื้นตรงนั้น กด Z อีกครั้งลุกขึ้น ไม่มีเสียงพูด','นั่งอยู่แล้วกดลูกศร ได้ยินเสียงขยับตัว ไม่ลุก จะลุกต้องกด Z','กด X ท่าทางและเสียง มีท่าใหม่หลายสิบท่า ทุกท่าดังเท่ากันและคนรอบตัวได้ยินไกลเท่ากัน รวมตด','เสียงผู้เล่นคนอื่นไม่อับแล้ว คนรอบตัวได้ยินเสียงเดียวกับที่คุณได้ยิน','เสียงพิมพ์เป็นเสียงกดแป้นพิมพ์จริงทีละแป้น','กด R ตอนนั่งอยู่หรืออยู่ในรถ เกมบอกว่านั่งอยู่ ไม่บอกว่ายืน','ประกาศโดย รักษ์ขนม'];
  const oldR260=(n,r)=>{const m=/^r(\d{3})/.exec(String(n&&n.gd||''));return !!m&&+m[1]<r};
@@ -234,12 +228,11 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const gPut262=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r262!==gOpen262){G0.r262=gOpen262;f++}}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT262);if(!e){GX.push([TT262,GD262.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD262.length||e[1].some((t,i)=>t!==GD262[i])){e[1]=GD262.slice();f++}}}catch(e){}return f};
  const gOpen260=()=>{try{menu('คู่มือ '+TT260,GD260.map(t=>({t})).concat([{t:'กลับคู่มือเกม',back:1}]),{mw:'emoguide',ent:x=>{if(x&&x.back){try{if(typeof A!=='undefined'&&A.guide)return A.guide()}catch(e){}return}say(x?x.t:'',1)}})}catch(e){L.err++;MW.er('life','คู่มือรอบ 260',e)}};
  const gPut260=()=>{let f=0;try{const G0=window.__GOPEN=window.__GOPEN||{};if(G0.r260!==gOpen260){G0.r260=gOpen260;f++}if(G0.r261!==gOpen260){G0.r261=gOpen260;f++}/* รอบ 261: ข่าวรหัส gd r261 เปิดคู่มือเดียวกัน (คู่มือ GD260 เขียนใหม่ตามพฤติกรรมรอบ 261 แล้ว) บั๊ก B261-10 */}catch(e){}try{const GX=window.__GDX;if(Array.isArray(GX)){const e=GX.find(x=>x&&x[0]===TT260);if(!e){GX.push([TT260,GD260.slice()]);f++}else if(!Array.isArray(e[1])||e[1].length!==GD260.length||e[1].some((t,i)=>t!==GD260[i])){e[1]=GD260.slice();f++}}}catch(e){}return f};
- function benchMenu(){try{menu(BENCHT,[{t:'นั่งพักบนม้านั่ง',a:'sit'},{t:'งีบหลับบนม้านั่ง',a:'nap'},{t:'ปิดเมนู',a:'x'}],{mw:'bench',ent:x=>{if(!x)return;mode='play';mn=null;if(x.a==='sit')sitStart(0);else if(x.a==='nap')sitStart(1);else MW.tell('ปิดเมนู')}})}catch(e){L.err++;MW.er('life','เมนูม้านั่ง',e)}}
  function lapPt(){lapInfo()}
- const HND={mwlap:lapPt,mwbench:benchMenu,mwfit:fitMenu};
- const DO={mwlap:'ฟังวิธีเดินออกกำลังกายรอบสวน',mwbench:'นั่งพักหรืองีบบนม้านั่ง',mwfit:'เลือกท่าออกกำลังกาย'};
+ const HND={mwlap:lapPt,mwfit:fitMenu};
+ const DO={mwlap:'ฟังวิธีเดินออกกำลังกายรอบสวน',mwfit:'เลือกท่าออกกำลังกาย'};
  const BAD=/undefined|NaN|\[object|\bnull\b|นิยาย|ผู้พัฒนา|ผู้ดูแลเกม/;
- const ALLT=()=>[STATT,FITT,BENCHT,'นั่งพักบนม้านั่ง','งีบหลับบนม้านั่ง',EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
+ const ALLT=()=>[STATT,FITT,EMOT,'กำลังนั่งพักอยู่บนพื้น',H260,TT260,H261,'คุณอยู่บนรถหรือเรือ ลงก่อนค่อยนั่งพื้น','นั่งอยู่บนม้านั่ง','งีบอยู่บนม้านั่ง','นั่งอยู่ในรถ','ขี่รถมอเตอร์ไซค์อยู่','นั่งซ้อนท้ายวินมอเตอร์ไซค์อยู่'].concat(EMO.map(e=>e.n),NB260,GD260,NB261,[H262,TT262],NB262,GD262).concat(...NK.map(k=>NTX[k].slice(1)),Object.values(NOGO),Object.values(NN),EX.map(x=>x.n),EX.map(x=>x.done),Object.values(DO),[fitLv(0),fitLv(300),fitLv(500),fitLv(700),fitLv(900)]);
  const selfT=()=>{const F=[];const T=(c,w)=>{if(!c)F.push(w)};
   T(lvl(1000)===0&&lvl(501)===0&&lvl(500)===1&&lvl(300)===2&&lvl(150)===3&&lvl(1)===3&&lvl(0)===4,'เกณฑ์ของค่าร่างกายผิด');
   T(NK.every(k=>NTX[k].length===5&&NOGO[k]&&RATE.awake[k]<0&&Number.isFinite(RATE.away[k])),'ตารางค่าของร่างกายไม่ครบ');
@@ -250,7 +243,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   return F};
  function GRPOK(g){try{const A9=AUS();return !A9||!A9.GRP9||!!A9.GRP9[g]}catch(e){return false}}
  const put=()=>MW.npcPut(HND,DO);
- MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,foodLine,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitStart,sitEnd,sitTick,benchMenu,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
+ MW.reg('life',{die,edge,FITKEEP,REVIVE,eatSnd,EATQ,L,NK,NN,RATE,FOOD,EX,CAFMAX,FCAP,LAPM,LAPSTEP,get,pct,lvl,dayNo,fitNow,fitF,fitLv,fitTxt,gain,gainTxt,statusLine,bodyLine,canDo,add,step,needTick,eat,foodLine,edible,effTxt,statMenu,lapTick,lapInfo,exStart,exTick,fitMenu,sitEnd,sitTick,busy,floorSit,flUp,flIx,flName,EMO,EMOT,EMOCD,emote,emoMenu,emoOn,emoWant,emoG,emoC,H260,NB260,TT260,GD260,nPut260,newsOk260,gOpen260,gPut260,/* รอบ 260 */key,bodyMove,postTxt,pubRide,MVA,BMG,BMNET,emoX,emoL,emoFiles,emoDur,H261,NB261,nPut261,newsOk261,/* รอบ 261 */H262,TT262,NB262,GD262,nPut262,newsOk262,gOpen262,gPut262,/* รอบ 262 */selfT,ALLT,HND,DO,put,
   init:()=>{put();gPut260();gPut262();window.__MWPOST=postTxt},
   tick:now=>{try{if(now-(L.nwT||0)>=2000){L.nwT=now;gPut260();gPut262();if(MW.started){nPut260();nPut261();nPut262()}}}catch(e){}/* รอบ 260: ข่าวและคู่มือ */if(!MW.inMw){if(L.ex)L.ex=null;if(L.sit)L.sit=null;L.live=0;return}try{needTick(now)}catch(e){L.err++;MW.er('life','ค่าของร่างกาย',e)}try{lapTick(now);exTick(now);sitTick(now)}catch(e){L.err++;MW.er('life','ออกกำลังกาย',e)}},
   enter:()=>{L.live=0;L.T=0;L.lap.seq=[];L.lap.last=-1},
