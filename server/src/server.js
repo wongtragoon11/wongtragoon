@@ -240,6 +240,7 @@ function createServer(opt) {
     if (u.pathname === '/status') return send(res, 200, JSON.stringify(status()));
     if (u.pathname === '/name') { const N = S.names; return send(res, 200, JSON.stringify({ free: N && !N.off && u.searchParams.get('n') ? (N.free(u.searchParams.get('n').slice(0, 60), u.searchParams.get('u') || '') ? 1 : 0) : -1 })); } // รอบ 316: ถามก่อนใช้ยันต์เปลี่ยนชื่อว่าชื่อนี้มีคนใช้แล้วหรือยัง -1 = ตอบไม่ได้
     if (u.pathname === '/boot') { if (req.method === 'POST' && S.link) return void S.link.http(req, res, ipOf(req), CORS); req.resume(); res.writeHead(204, CORS); return res.end(); } // รอบ 301: สัญญาณจากหน้าเว็บก่อนเข้าเกม ตอบ 204 เสมอ
+    if (u.pathname === '/ver') return send(res, 200, '{"bad":' + (S.link ? S.link.ver(u.searchParams.get('b')) : 0) + '}'); // รอบ 395: หน้าเว็บถามว่ารุ่นนี้ถูกถอยแล้วหรือยัง ตอบ 0 เสมอเมื่อไม่แน่ใจ
     if (u.pathname === '/' || u.pathname === '/healthz') { const g = S.guards && S.guards.L.find(x => x.id === 'db_open'), ok = !g || g.bad < 4; return send(res, ok ? 200 : 503, '{"ok":' + ok + '}'); } // รอบ 309: ที่เก็บเซฟใช้ไม่ได้ติดกัน 1 นาทีเท่ากับล่ม ผู้เฝ้าเครื่องเห็นแล้วกู้
     if (u.pathname.endsWith('.json') && u.pathname.length > 6) return void rest(req, res, u);
     return send(res, 404, '{"error":"not found"}');
