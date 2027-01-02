@@ -1148,12 +1148,13 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
   const surfNote=sf=>{try{if(window.__MW&&window.__MW.inMw&&window.__MW.inWater())return;/* รอบ 389: ในสระ ระบบสระบอกความลึกเอง */const nm=surfName(sf,S.x,S.y),now=Date.now();if(nm===SN.last||now-SN.t<450)return;SN.last=nm;SN.t=now;say('เหยียบ'+nm)}catch(e){}};
   window.__SURF={at:surfAt,now:()=>{const sf=surfOf();return(S.fl?'ลอยอยู่เหนือ':'')+surfName(sf,S.x,S.y)},SURFN};/* รอบ 206: ส่งตารางชื่อพื้นให้ตัวตรวจของโลกปัจจุบัน */
   /* เสียงน้ำ: ทุก 0.25 วินาที หาแหล่งน้ำที่ได้ยิน เลือก 2 แหล่งที่ดังที่สุด ความดัง = g x (1 - ระยะ/ระยะได้ยิน) ยกกำลัง 1.5 ต้นเสียงอยู่ที่ขอบน้ำจุดที่ใกล้ที่สุด ยืนในน้ำเสียงรอบตัว */
- const WB={upd:0,err:0,near:[],g:0};
+ const WB={upd:0,err:0,near:[],g:0,ok:Date.now(),no:0};/* ok เวลาล่าสุดที่เสียงน้ำดังอยู่หรือไม่ต้องดัง no จำนวนรอบติดกันที่ควรดังแต่ยังไม่ดัง (B395-05) */
  const wbTick=()=>{if(EAR.on&&!EAR.in)return EAR.at(wbTick);try{const c=waCtx();if(!c||!ambOn||document.hidden){['w1','w2','wf'].forEach(i=>bedSet(i,null));WB.near=[];WB.g=0;return}
   const C=[],gp=MAPC.g;for(const f of WATERS){const B=f.bb,R=f.R;if(S.x<B[0]-R||S.x>B[2]+R||S.y<B[1]-R||S.y>B[3]+R)continue;if(f.grp==null){const p0=f.c||f.pts[0];f.grp=grpKey(zoneAt(p0[0],p0[1]))}if(f.grp!==gp)continue;/* รอบที่ 5: ได้ยินเฉพาะน้ำในแผนที่เดียวกัน */const n=wNear(f,S.x,S.y);if(n.d>R)continue;
    const inside=n.d<1.5,p=inside?null:spOf(n.qx,n.qy,R+(f.c?f.r:f.w)+2),g=f.g*Math.pow(1-n.d/R,1.5)*medCur*(S.fl?.35:1)*(f.t==='stream'?WMOD.v:1);C.push({f,g,pan:p?p.pan:0,lp:p&&p.lp?p.lp:20000,d:n.d})}
   C.sort((a,b)=>b.g-a.g);WB.near=C.map(x=>x.f.id+':'+Math.round(x.d));const a=C[0],b=C.find(x=>a&&x.f.loop!==a.f.loop);WB.g=a?a.g:0;
   bedSet('w1',a?a.f.loop:null,a?a.g:0,a?a.pan:0,a?a.lp:20000,1);bedSet('w2',b?b.f.loop:null,b?b.g*.8:0,b?b.pan:0,b?b.lp:20000,1);
+  /* B395-05: ลูปน้ำเคยถูกคืนหน่วยความจำแล้วต้องถอดใหม่ รอหลังคิวยาวได้หลายวินาที ขาดเกิน 1 วินาทีให้แซงคิว */if(!(WB.g>.05)||BED.L.w1){WB.ok=Date.now();WB.no=0}else if(++WB.no>4)knWant(a.f.loop,1);
   const fr=C.find(x=>x.f.frogs);bedSet('wf',fr?'r_lp_frogs_1':null,fr?fr.g*.45:0,fr?fr.pan:0,20000,1);WB.upd++}catch(e){WB.err++}};setInterval(wbTick,250);(HOOK.stepAu=HOOK.stepAu||[]).push(wbTick);/* รอบ 263: ก้าวแล้วเสียงน้ำปรับทันที */
  /* บรรยากาศของแต่ละเขต [ลูป, ความดัง, ตัดเสียงแหลม] (เมืองหลวง: เสียงผู้คนตลาดที่อยู่ไกล ตัดเสียงแหลมจนฟังไม่ออกว่าพูดอะไร ในอาคาร: เสียงข้างนอกแผ่วๆ) */
  const ZBED={mw1:['r_mwamb_1',.3,0],/* รอบ 206: ลูปสำรองของหมู่บ้านรื่นรมย์ เล่นระหว่างรอลูปประจำเขตในชุด sfx206a.bin (รอบ 207 ดังขึ้น 10 เดซิเบล ผู้บงการ: บรรยากาศเบาเกินไป) */v:['r_lp_breeze_1',.1,0],re:['r_lp_morningbirds_1',.11,0],rw:['r_lp_forestbirds2_1',.1,0],rn:['r_lp_brookbirds_1',.11,0],rs:['r_lp_forestbirds_1',.12,0],b:['r_lp_windwood_1',.15,0],
@@ -1173,7 +1174,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
  /* ตัวตรวจเบื้องหลัง CHK ของน้ำและลูปเสียง */
  CHK.push(()=>{const o=[];if(WB.err)o.push('เสียงน้ำ: เคยผิดพลาด '+WB.err+' ครั้ง');if(BED.err)o.push('ลูปเสียง: เคยผิดพลาด '+BED.err+' ครั้ง');
   const n=Object.keys(BED.L).length;if(n>8)o.push('ลูปเสียง: เปิดค้างพร้อมกัน '+n+' ชั้น');
-  if(waCtx()&&ambOn&&!document.hidden&&WB.near.length&&WB.g>.05&&!BED.L.w1&&KN.done&&Object.keys(KQ.fail).length===0&&Date.now()-KQ.t>3000)o.push('เสียงน้ำ: อยู่ใกล้น้ำแต่ไม่มีเสียงน้ำ');
+  if(waCtx()&&ambOn&&!document.hidden&&WB.near.length&&WB.g>.05&&!BED.L.w1&&KN.done&&Object.keys(KQ.fail).length===0&&WB.no>12&&Date.now()-WB.ok>10000)o.push('เสียงน้ำ: อยู่ใกล้น้ำแต่ไม่มีเสียงน้ำ');
   const s=waterSurf(S.x,S.y);if(s&&!FSURF[s])o.push('เสียงเท้า: พื้นริมน้ำ '+s+' ไม่มีชุดเสียงเท้า');return o});
  /* รอบ 15 ชุดที่ 9: ทุกเขตต้องมีบรรยากาศ พื้นของแต่ละเมืองต้องเป็นของเมืองนั้น ห้ามใช้ซ้ำกับเมืองหลวง */
  CHK.push(()=>{const o=[];const sp=z=>z.inn||/^bd_/.test(z.id)||z.id==='ps_in';
