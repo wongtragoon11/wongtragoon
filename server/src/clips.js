@@ -173,7 +173,7 @@ class Clips {
       if (this.wk.length && this.wDue(t)) await this.walk(t);
     } catch (e) { this.oops(e); } finally { this.busy = 0; }
   }
-  arm() { clearInterval(this.iv); this.at = Date.now(); this.iv = setInterval(() => { this.tick(); }, this.o.every); this.iv.unref(); }
+  arm() { clearInterval(this.iv); this.at = Date.now(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.oops(e); } }, this.o.every); this.iv.unref(); }
   stop() { clearInterval(this.iv); }
 
   // คำสั่งเดียวจากเครื่องผู้เล่น คืนผลหรือสัญญาของผล {ok:1,...} หรือ {w:เหตุ}

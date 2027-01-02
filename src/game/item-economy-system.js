@@ -169,8 +169,8 @@ const CUR={c:['เหรียญทอง',()=>S.coin,v=>S.coin=v],l:['หิ�
 const EX=[{f:'c',t:'l',cost:100,gain:1},{f:'l',t:'c',cost:1,gain:80},{f:'l',t:'m',cost:100,gain:1},{f:'m',t:'l',cost:1,gain:95},{f:'m',t:'h',cost:100,gain:1},{f:'h',t:'m',cost:1,gain:95},{f:'h',t:'x',cost:100,gain:1},{f:'x',t:'h',cost:1,gain:95}];
 function exchMenu(){const ops=EX.map(o=>({t:'แลก'+CUR[o.f][0]+' '+o.cost+' เป็น'+CUR[o.t][0]+' '+o.gain+' ต่อครั้ง (มี '+CUR[o.f][1]()+')',o}));ops.push({t:'ขายวัตถุดิบเป็นเหรียญทอง',sell:1});
  menu('ผู้แลกเงิน เหรียญ '+S.coin+' หินต่ำ '+CUR.l[1]()+' กลาง '+S.sm+' สูง '+S.sh+' สุดยอด '+S.sx,ops,{ent:x=>{
-  if(x.sell){const L=S.inv.filter(a=>SELLP[a.id]).map(a=>({t:I[a.id].n+' มี '+a.q+' ชิ้นละ '+SELLP[a.id]+' เหรียญ',id:a.id}));return menu('ขายวัตถุดิบ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const n=parseInt(v),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(n>0)||n>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}mny('smat,'+y.id+','+n,()=>{remN(y.id,n);S.coin+=n*SELLP[y.id]});sfx('buy');say('ขายแล้ว ได้ '+n*SELLP[y.id]+' เหรียญ')})})}
-  ask('แลกกี่ครั้ง',v=>{const n=parseInt(v),o=x.o;if(!(n>0)){mode='menu';return say('ยกเลิก')}if(CUR[o.f][1]()<o.cost*n){mode='menu';return say('ไม่พอ ต้องใช้'+CUR[o.f][0]+' '+o.cost*n)}mny('ex,'+EX.indexOf(o)+','+n,()=>{CUR[o.f][2](CUR[o.f][1]()-o.cost*n);CUR[o.t][2](CUR[o.t][1]()+o.gain*n)});sfx('buy');say('แลกแล้ว ได้'+CUR[o.t][0]+' '+o.gain*n)})}})}
+  if(x.sell){const L=S.inv.filter(a=>SELLP[a.id]).map(a=>({t:I[a.id].n+' มี '+a.q+' ชิ้นละ '+SELLP[a.id]+' เหรียญ',id:a.id}));return menu('ขายวัตถุดิบ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const n=parseInt(v,10),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(n>0)||n>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}mny('smat,'+y.id+','+n,()=>{remN(y.id,n);S.coin+=n*SELLP[y.id]});sfx('buy');say('ขายแล้ว ได้ '+n*SELLP[y.id]+' เหรียญ')})})}
+  ask('แลกกี่ครั้ง',v=>{const n=parseInt(v,10),o=x.o;if(!(n>0)){mode='menu';return say('ยกเลิก')}if(CUR[o.f][1]()<o.cost*n){mode='menu';return say('ไม่พอ ต้องใช้'+CUR[o.f][0]+' '+o.cost*n)}mny('ex,'+EX.indexOf(o)+','+n,()=>{CUR[o.f][2](CUR[o.f][1]()-o.cost*n);CUR[o.t][2](CUR[o.t][1]()+o.gain*n)});sfx('buy');say('แลกแล้ว ได้'+CUR[o.t][0]+' '+o.gain*n)})}})}
 const RECIPES={tailor:[{o:'arm_hide',m:{hide:5,fur:5}},{o:'arm_bear',m:{rock:6,hide:6}},{o:'arm_king',m:{king_fang:3,hide:10}}],smith:[{o:'sw_tusk',m:{tusk:8,ore:2}},{o:'sw_scale',m:{scale:8,venom:5}}],herb:[{o:'pill_hp2',m:{herb_sp:6,shoot:2}},{o:'pill_qi2',m:{mush_sp:6,dew:2}}]};
 function craftMenu(np,n){const has=id=>(S.inv.find(a=>a.id===id)||{q:0}).q;menu(n.n+' (สร้างของ)',RECIPES[np].map(r=>({t:I[r.o].n+' ต้องการ '+Object.entries(r.m).map(([k,v])=>I[k].n+' '+has(k)+'/'+v).join(' ')+reqTxt(r.o),r})),{ent:x=>{const r=x.r;if(!lvOk(r.o,2))return;if(!Object.entries(r.m).every(([k,v])=>has(k)>=v))return say('วัตถุดิบไม่พอ');itx('crft,'+r.o,()=>{Object.entries(r.m).forEach(([k,v])=>remN(k,v));add(r.o,1)});sfx('buy');say('สร้าง '+I[r.o].n+' สำเร็จ')}})}
 
@@ -444,7 +444,7 @@ function shop9(n,key){const T=SH9[key];
  menu('ร้าน '+n.n+' สินค้า'+(T.lab||('ระดับ'+MAJOR[T.tier]))+' มี '+wallet9(),(RECIPES[key]&&RECIPES[key].length?[{t:'สร้างของที่ร้านนี้ ใช้วัตถุดิบที่เก็บได้',craft:1}]:[]).concat(T.list.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+' — '+descOf(id,1)+(LV[id]?' (ต้องถึง'+realmName(LV[id])+')':''),id}))),{ent:x=>{
   if(x.craft)return craftMenu(key,n);
   if(!lvOk(x.id,1))return;const ix=mn.i;
-  ask('ซื้อ '+I[x.id].n+' กี่ชิ้น',v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}
+  ask('ซื้อ '+I[x.id].n+' กี่ชิ้น',v=>{const q=parseInt(v,10);if(!(q>0)){mode='menu';return say('ยกเลิก')}
    payMenu(q*I[x.id].p,I[x.id].n+' '+q+' ชิ้น',()=>{add(x.id,q);say('ซื้อแล้ว '+q+' ชิ้น')},()=>{shop9(n,key);mn.i=ix;say(mn.items[ix].t,1)},'shop,'+x.id+','+q)})}})}
 // ครูสอนวิชาและหมอ: ราคาวิชากับค่ารักษาจ่ายด้วยหินหลายระดับเช่นเดียวกัน
 function teach9(n,key){const T=TC9[key];

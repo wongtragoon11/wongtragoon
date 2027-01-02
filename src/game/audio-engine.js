@@ -58,7 +58,7 @@ HOOK.ear=EAR;
 
 //#region [game 000730] รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) | Object.assign(VD) setInterval()
 Object.assign(VD,{npc_chief:1.2,npc_smith:1,npc_herb:.9,npc_tailor:.6,npc_exch:.6});
-setInterval(()=>EAR.at(()=>{const z=zoneAt(S.x,S.y);if(!z||!ambOn)return;/* รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) รอบ 353: เว้นคนที่สร้างเพิ่ม (mk) ซึ่งดังเหมือนกันทุกโลก vo = เสียงที่เลือก */W.forEach(w=>{if(!w.npc||w.z!==z.id||z.mw&&!w.mk||w.vo==='none')return;const d=dist(S,w);if(d<=39&&Math.random()<(d<10?.25:.1))sfx('npc_'+(w.vo||w.npc),panOf(w),Math.max(.15,1-d/39))})}),1500);
+setInterval(()=>EAR.at(()=>{try{const z=zoneAt(S.x,S.y);if(!z||!ambOn)return;/* รอบ 206: โลกปัจจุบันเล่นเสียงประจำจุดเอง (เสียงใหม่ทั้งหมด) รอบ 353: เว้นคนที่สร้างเพิ่ม (mk) ซึ่งดังเหมือนกันทุกโลก vo = เสียงที่เลือก */W.forEach(w=>{if(!w.npc||w.z!==z.id||z.mw&&!w.mk||w.vo==='none')return;const d=dist(S,w);if(d<=39&&Math.random()<(d<10?.25:.1))sfx('npc_'+(w.vo||w.npc),panOf(w),Math.max(.15,1-d/39))})}catch(e){loopErr('เสียงประจำเขต',e)}}),1500);
 
 //#endregion [game 000730]
 
@@ -604,7 +604,7 @@ const play=(role,gain,opt)=>{try{opt=opt||{};const R=ROLE[role];if(!R)return nul
    L.sort((a,b)=>(KN.use[a]||0)-(KN.use[b]||0));for(const n of L){const age=now-(KN.use[n]||0);if(age>360000||(s>(tg||KQ.max)&&(ag?KN.buf[n].duration>=3&&age>ag||age>8000:age>8000))||(w&&s>60&&age>1500)){const b=KN.buf[n];s-=b.duration;WAMEM=Math.max(0,WAMEM-b.length*b.numberOfChannels*4);delete KN.buf[n];delete KN.off[n];WAB.delete(KN.url[n]);KN.ok--;KQ.ev++}}KQ.sec=KQ.evS=s}catch(e){}};
  /* ข้ามโลก: เสียงของโลกเดิมที่ไม่ได้ใช้แล้วคืนทันทีก่อนเสียงของโลกใหม่เข้ามา สองโลกไม่ค้างพร้อมกัน (B393-03) */
  const knWorld=keep=>{const now=Date.now();(keep||[]).forEach(n=>{if(KN.buf[n])KN.use[n]=now});/* เสียงที่โลกใหม่เตรียมไว้แล้ว (เสียงเท้าหน้าประตูมิติ) ห้ามคืน ไม่อย่างนั้นก้าวแรกเงียบ (B393-09) */KQ.evT=now;KQ.wN++;knEvict(1)};
- setInterval(()=>{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2.5){const a=KQ.sec<KQ.max*2,w=[...KQ.w].filter(n=>a||!knLong(n));w.forEach(n=>KQ.w.delete(n));if(w.length)knWant(w,0)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
+ setInterval(()=>{try{const n=Date.now();if(KQ.sec>KQ.max*2.5||n-KQ.evT>9000){KQ.evT=n;knEvict()}if(KQ.w.size&&KQ.sec<KQ.max*2.5){const a=KQ.sec<KQ.max*2,w=[...KQ.w].filter(n=>a||!knLong(n));w.forEach(n=>KQ.w.delete(n));if(w.length)knWant(w,0)}}catch(e){loopErr('ห้องเก็บเสียง',e)}},2500);/* ปกติทุก 10 วินาที ถอดรหัสไว้เกิน 600 วินาทีดูทุก 2.5 วินาที (เข้าโลกปัจจุบันแล้วขึ้นรถทันที เสียงสองโลกค้างพร้อมกันจนชนเพดาน B335-07) */
  /* ===== เสียงเดิน (FOOT): เดิน 1 ก้าว = เสียงเท้า 1 ครั้ง ดังทันที เป็นเสียงบันทึกจริงของพื้นที่เหยียบจริง =====
     (คำสั่งผู้บงการ 30 ตุลาคม 2569 รอบที่ 4: เดินบนหญ้าต้องเป็นเสียงหญ้าจริง เหยียบน้ำต้องเป็นเสียงน้ำจริง ห้ามเสียงสังเคราะห์ เอาชั้นเสียงสังเคราะห์เดิมออกหมดแล้ว)
     FT = ชุดเสียงเท้าบันทึกจริง (รองเท้าบู๊ตเดินบนพื้นจริง โดย Nox_Sound จาก freesound ใบอนุญาต CC0) พื้นละ 4 ถึง 9 แบบ สุ่มไม่ซ้ำก้าวก่อน
@@ -1927,7 +1927,7 @@ const relPlay=(el,id,k,tp,air)=>{const pan=tp?tp.pan*.7:0,d=tp?tp.d:0,trv=Math.m
  mapCheck=function(){if(EAR.on&&!EAR.in)return EAR.at(mapCheck);const z=zoneAt(S.x,S.y);if(!z)return;const g=grpKey(z);if(g===MAPC.g)return;const from=MAPC.g;MAPC.g=g;if(!from){playNewAmbience(g,z);return}onMapChange(from,g,z)};
  setInterval(()=>{try{mapCheck()}catch(e){R5.err++}},100);/* ทุกทางที่ย้ายตำแหน่ง (เดิน วงเวทย์ ประตู ตาย ยันต์ ผู้พัฒนาวาร์ป) ตรวจภายใน 0.1 วินาที */
  const WMOD={v:1,tg:1,t:0};/* ลำธารซ่าเบาสลับแรง */
- setInterval(()=>{const n=Date.now();if(n>WMOD.t){WMOD.t=n+2000+Math.random()*3000;WMOD.tg=.7+Math.random()*.45}WMOD.v+=(WMOD.tg-WMOD.v)*.12},250);
+ setInterval(()=>{try{const n=Date.now();if(n>WMOD.t){WMOD.t=n+2000+Math.random()*3000;WMOD.tg=.7+Math.random()*.45}WMOD.v+=(WMOD.tg-WMOD.v)*.12}catch(e){loopErr('ลมแรงเบา',e)}},250);
  /* ---------- ตัวตรวจเบื้องหลัง CHK ของเสียงรอบที่ 5 ---------- */
  CHK.push(()=>EAR.at(()=>{const o=[],c=waCtx();if(!c)return o;const M=mixInit(c),now=c.currentTime;
   Object.keys(BUSG).forEach(k=>{const b=M.bus[k];if(!b)o.push('ช่องเสียง: ไม่มีช่อง '+k);else if(Math.abs(b.g.gain.value-BUSG[k])>.001)o.push('ช่องเสียง: ความดังช่อง '+k+' ผิดจาก '+BUSG[k])});
@@ -4899,7 +4899,7 @@ try{(()=>{const AU=()=>window.__AUDIO||{};
  /* อ่านชุดที่ i ใหม่ทั้งไฟล์ จากที่เก็บในเครื่องก่อน ไม่มีจึงโหลด ตัวซ่อมในเกมเรียกเมื่อเนื้อเสียงในหน่วยความจำหาย */
  XM.mend=async i=>{const q=XM.G[i];if(!q||q.fx)return 0;q.fx=1;try{q.c=0;q.n=0;q.b=null;XM.buf[i]=await get(q);XM.rm=(XM.rm|0)+1;return 1}catch(e){XM.miss=q.p.f+' '+(e&&e.message||e);return 0}finally{q.fx=0}};
  /* ตัวเฝ้าของตัวเอง เกมยังไม่เริ่มจึงใช้ตัวเฝ้าในเกมไม่ได้ ขยับล่าสุดดูจาก PK.at ที่ get จดทุกครั้งที่ได้ข้อมูล หน้าที่ซ่อนอยู่เบราว์เซอร์พักเอง ไม่นับ */
- XM.iv=setInterval(()=>{if(XM.ok||XM.dead){clearInterval(XM.iv);return}if(!XM.G.length||document.hidden){XM.seen=Date.now();return}if(Date.now()-Math.max(PK.at,XM.seen||0)>XM.hang){XM.rk++;PK.at=Date.now();XM.go()}},5000);
+ XM.iv=setInterval(()=>{try{if(XM.ok||XM.dead){clearInterval(XM.iv);return}if(!XM.G.length||document.hidden){XM.seen=Date.now();return}if(Date.now()-Math.max(PK.at,XM.seen||0)>XM.hang){XM.rk++;PK.at=Date.now();XM.go()}}catch(e){setTimeout(()=>{throw e},0)}},5000);
  /* ตัวเริ่มเกมรอที่นี่ก่อนเปิดเกม say บอกผู้เล่น ok คืนค่าเท็จเมื่อผู้เล่นกดเข้าใหม่  ไฟล์เสียงของรุ่นนี้ไม่อยู่บนเว็บแล้ว: มีรุ่นใหม่ให้เปิดรุ่นใหม่ ไม่มีให้ตัวถอยรุ่นจัดการ (รอบ 395) */
  XM.gate=async(say,ok)=>{if(!XM.man||XM.ok)return;let lt=0,lp=-1,mv=Date.now();const t0=Date.now();
   while(!XM.ok&&!XM.dead&&ok()){const n=Date.now(),p=XM.pc();if(p!==lp&&(lp<0||p>=lp+10||n-lt>8000)&&n-lt>3000&&n-t0>400){lt=n;lp=p;mv=n;say('กำลังโหลดเสียงของเกม '+p+' เปอร์เซ็นต์ รอสักครู่')}else if(n-mv>20000&&n-lt>20000){lt=n;say('กำลังโหลดเสียงของเกมต่อให้เอง เน็ตช้าหรือหลุด ได้แล้ว '+p+' เปอร์เซ็นต์')}await wait(120)}

@@ -34,9 +34,9 @@ med:false,t:Date.now(),q:{k:0,got:0},chat:[[],[],[],[],[],[],[],[]],ground:[],al
 /* เซฟสำรองอัตโนมัติ (รอบที่ 8): คีย์ ipo_bak2|บัญชี|เวลา|a (อัตโนมัติ) หรือ m (สำรองด้วยมือจากเมนูผู้พัฒนา) เก็บ 5 ชุดล่าสุดต่อบัญชี สำรองทุก 20 นาที ประกาศไว้ก่อนโหลดเซฟเพราะใช้กู้เซฟหลักที่อ่านไม่ได้ */
 const SAVEH=window.__SAVEH={fail:0,okT:0,warnT:0,bakT:0,err:'',recov:0},BAK_MAX=5,BAK_GAP=1200000;
 const bakPre=()=>'ipo_bak2|'+(window.__KEY||'ipo1')+'|';
-function bakKeys(kind){try{const p=bakPre();return Object.keys(localStorage).filter(k=>k.startsWith(p)&&(!kind||k.endsWith('|'+kind))).sort((a,b)=>(parseInt(a.slice(p.length))||0)-(parseInt(b.slice(p.length))||0))}catch(e){return[]}}
+function bakKeys(kind){try{const p=bakPre();return Object.keys(localStorage).filter(k=>k.startsWith(p)&&(!kind||k.endsWith('|'+kind))).sort((a,b)=>(parseInt(a.slice(p.length),10)||0)-(parseInt(b.slice(p.length),10)||0))}catch(e){return[]}}
 function bakPrune(keep){try{const a=bakKeys('a');a.slice(0,Math.max(0,a.length-keep)).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}catch(e){}}
-SAVEH.bakT=(()=>{const a=bakKeys('a');return a.length?(parseInt(a[a.length-1].slice(bakPre().length))||0):0})();/* เริ่มนับรอบสำรองจากชุดล่าสุดที่มีอยู่ ไม่สำรองซ้ำทุกครั้งที่เข้าเกม */
+SAVEH.bakT=(()=>{const a=bakKeys('a');return a.length?(parseInt(a[a.length-1].slice(bakPre().length),10)||0):0})();/* เริ่มนับรอบสำรองจากชุดล่าสุดที่มีอยู่ ไม่สำรองซ้ำทุกครั้งที่เข้าเกม */
 const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Number.isFinite(Number(o.step))&&Number.isFinite(Number(o.x))&&Number.isFinite(Number(o.y));
 {let l=null,bad=false,raw='';try{raw=localStorage.getItem(window.__KEY||'ipo1')||'';l=JSON.parse(raw||'null')}catch(e){bad=true}
  /* รอบ 168: เซฟหลักหายหรือว่างแต่มีเซฟสำรองของบัญชีนี้ = กู้สำรอง (เดิมเริ่มตัวละครใหม่ ของหายหมด) / เซฟหลักลายเซ็นไม่ตรง: จดบันทึกบั๊กอย่างเดียว ไม่สลับไปเซฟสำรองที่เก่ากว่า (กันเสียความคืบหน้า) โหมดออนไลน์ตัวเลือกเซฟเลือกชุดที่ลายเซ็นตรงบนเซิร์ฟเวอร์ให้แล้ว */
@@ -81,6 +81,8 @@ medReg183('z','พื้นที่',()=>medZB183(zoneAt(S.x,S.y)));
 const KILLH=[],DIEH=[];/* KILLH = ตะขอหลังสังหารอสูร DIEH = ตะขอก่อนตาย (คืน true = รอดตาย) ระบบในบล็อกย่อยฝากฟังก์ชันไว้ แทนการห่อฟังก์ชันซ้อนกันหลายชั้น (กฎหมวด 6) */
 /* บันทึกบั๊กย้อนหลัง (กฎหมวด 9.12): ทุกระบบเรียก bugLog(ระบบ, ข้อความ) เก็บ 200 รายการล่าสุดในเครื่องนี้ ดูได้ที่เมนูผู้พัฒนา F8 หัวข้อ บันทึกบั๊กย้อนหลัง ข้อความซ้ำติดกันนับเป็นครั้ง */
 const BUGK='ipo_buglog_'+(window.__KEY||'ipo1');let BUGL=[];try{BUGL=JSON.parse(localStorage.getItem(BUGK)||'[]');if(!Array.isArray(BUGL))BUGL=[]}catch(e){BUGL=[]}
+/* งานวนพังต้องรู้ว่างานไหน และต้องดังเท่าเดิม: จดชื่อ แล้วโยนต่อให้ตัวรับข้อผิดพลาดกลาง เซิร์ฟเวอร์กับชุดทดสอบจึงเห็นเป็นข้อผิดพลาดของโปรแกรมเหมือนตอนไม่มีตัวกัน (รอบ 408 กฎเหล็กข้อ 67) */
+function loopErr(n,e){bugLog('งานวน',n+' '+(e&&e.message));setTimeout(()=>{throw e},0)}
 let bugSaveT=0;function bugLog(sys,msg,data){try{const e={t:Date.now(),s:String(sys).slice(0,30),m:String(msg).slice(0,240)};if(data!=null){try{e.d=JSON.stringify(data).slice(0,300)}catch(x){}}const last=BUGL[BUGL.length-1];if(last&&last.s===e.s&&last.m===e.m){last.n=(last.n||1)+1;last.t=e.t}else BUGL.push(e);if(BUGL.length>200)BUGL.splice(0,BUGL.length-200);if(!bugSaveT)bugSaveT=setTimeout(()=>{bugSaveT=0;try{localStorage.setItem(BUGK,JSON.stringify(BUGL))}catch(x){}},2000)}catch(e){}}
 
 //#endregion [game 000180]
@@ -134,14 +136,14 @@ function move(f){if(TB.on){moveBlocked=true;walk=false;blockSay(TB.ph==='prep'?'
 
 //#region [game 000420] setInterval() setInterval() setInterval(save)
 /* ===== ticks ===== */
-setInterval(()=>{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU()||HPN317.s!==S.step)hpNames();/* รอบ 317 กับ 320: ขั้นเปลี่ยน เลขในชื่อยาและชื่อเกราะเปลี่ยนตาม */
+setInterval(()=>{try{const now=Date.now(),z=zoneAt(S.x,S.y);if(!z)return;altFix();if(HPN317.u!==hpU()||HPN317.s!==S.step)hpNames();/* รอบ 317 กับ 320: ขั้นเปลี่ยน เลขในชื่อยาและชื่อเกราะเปลี่ยนตาม */
  S.hp=Math.min(mhp(),S.hp+mhp()*(S.med||(HOOK.jdRg&&HOOK.jdRg())?.015:.004));/* รอบ 294 น้ำทิพย์ฟื้นฟู: ฟื้นเท่าตอนนั่งสมาธิ */qiRegen();if(S.med)medAdd183(medBase()*(1+medZB183(z))*spd,'z');
  monVoices(z);/* เสียงอสูรตามระยะได้ยินของแต่ละชนิดและทิศรอบตัว (กฎเหล็กหมวด 2) */ND.forEach(n=>{if(n.dead&&now-n.dead>60000)n.dead=0});if(S.step>lastStep)sfx('levelup');lastStep=S.step;if(buff&&now>buff){buff=0;say('เกราะปราณสลายไป')}
  /* การเดิน การไล่ การโจมตี และการเกิดใหม่ของอสูร ย้ายไปที่ระบบ AI อสูร (MAI) ส่วนรอบที่ 5 ท้ายไฟล์ */
- render();/* รอบ 143 ผู้พัฒนาสั่ง: บันทึกทุกวินาที (เครื่องช้าที่บันทึกครั้งละเกิน 25 มิลลิวินาที บันทึกทุก 3 วินาที กันเกมกระตุก) */if(!(SAVEH.cost>25&&now-(SAVEH.l143||0)<3000)){SAVEH.l143=now;const t9=performance.now();save();const d9=performance.now()-t9;SAVEH.cost=SAVEH.cost==null?d9:SAVEH.cost*.8+d9*.2}},1000);
-setInterval(()=>{if(!auto||mode!=='play')return;try{if(window.__AUTO2&&window.__AUTO2())return}catch(e){}const id=S.slots[lastSlot],k=id&&SK[id];if(!k){auto=false;return}if(CAST.on)return;
+ render();/* รอบ 143 ผู้พัฒนาสั่ง: บันทึกทุกวินาที (เครื่องช้าที่บันทึกครั้งละเกิน 25 มิลลิวินาที บันทึกทุก 3 วินาที กันเกมกระตุก) */if(!(SAVEH.cost>25&&now-(SAVEH.l143||0)<3000)){SAVEH.l143=now;const t9=performance.now();save();const d9=performance.now()-t9;SAVEH.cost=SAVEH.cost==null?d9:SAVEH.cost*.8+d9*.2}}catch(e){loopErr('เขตและเลือด',e)}},1000);
+setInterval(()=>{try{if(!auto||mode!=='play')return;try{if(window.__AUTO2&&window.__AUTO2())return}catch(e){}const id=S.slots[lastSlot],k=id&&SK[id];if(!k){auto=false;return}if(CAST.on)return;
  if(!k.buff&&!k.heal){const R=effRng(k),z=zoneAt(S.x,S.y);if(!target||target.dead||!z||target.z!==z.id||dist(S,target)>R){target=nearest(R);if(!target){if(!warned){say('ออโต้รอเป้าหมายในระยะ '+R+' ก้าว');warned=1}return}}}
- if(S.qi<qiCost(k)){if(!warned){say('ออโต้หยุดชั่วคราว ลมปราณไม่พอ กด Z นั่งสมาธิ');warned=1}return}useSlot(lastSlot,1)},250);
+ if(S.qi<qiCost(k)){if(!warned){say('ออโต้หยุดชั่วคราว ลมปราณไม่พอ กด Z นั่งสมาธิ');warned=1}return}useSlot(lastSlot,1)}catch(e){loopErr('เดินและตีเอง',e)}},250);
 setInterval(save,5000);
 
 //#endregion [game 000420]
@@ -153,7 +155,7 @@ if(!S.v2){S.v2=1;S.gold=Math.max(S.gold,10000)}if(typeof S.coin!=='number'){S.co
 
 //#region [game 000490] รอบ 206: โลกปัจจุบันใช้ตัวหาเส้นทางบนกริดของเขต | awT,awHist setInterval() CHK.push()
 let awT=0,awHist=[];/* awHist = ตำแหน่ง 12 ก้าวหลังสุดของการเดินอัตโนมัติ ใช้จับการเดินวนซ้ำ */ /* เดินอัตโนมัติก้าวละ 0.14 วินาที ขั้น 2 ขึ้นไปเร็วขึ้น 10% (0.127 วินาที) */
-setInterval(()=>{if(!walk){if(awHist.length)awHist.length=0;return}if(mode!=='play')return;const nw=Date.now();if(nw-awT<140/spdMul()-8)return;awT=nw;if(!goal){walk=false;return}
+setInterval(()=>{try{if(!walk){if(awHist.length)awHist.length=0;return}if(mode!=='play')return;const nw=Date.now();if(nw-awT<140/spdMul()-8)return;awT=nw;if(!goal){walk=false;return}
  const gm=goal.mon;if(gm){const z0=zoneAt(S.x,S.y);if(gm.dead||!MS.includes(gm)||!z0||gm.z!==z0.id){walk=false;goal=null;return say(gm.dead?'อสูรที่ติดตามตายแล้ว หยุดติดตาม':'อสูรที่ติดตามออกนอกเขตนี้แล้ว หยุดติดตาม')}
   if(dist(S,gm)<1.6){walk=false;goal=null;target=gm;return say('ถึงตัว '+MD[gm.k].n+' แล้ว ล็อกเป้าไว้ กดทักษะโจมตีได้เลย')}}/* ติดตามอสูร (Shift+A หรือปุ่มติดตามบนโทรศัพท์): เดินตามตำแหน่งปัจจุบันของอสูร ถึงตัวแล้วหยุดและล็อกเป้า */
  if(goal.nd){if(goal.nd.dead||!ND.includes(goal.nd)){const nr=dist(S,goal.nd)<1.5;walk=false;goal=null;return nr?undefined:say('สมุนไพรนี้ถูกเก็บไปแล้ว หยุดเดิน')}goal.x=goal.nd.x;goal.y=goal.nd.y}if(goal.gr&&!S.ground.includes(goal.gr)){const nr=dist(S,goal.gr)<1.5;walk=false;goal=null;return nr?undefined:say('ของชิ้นนี้ไม่อยู่แล้ว หยุดเดิน')}/* เป้าเป็นสมุนไพรหรือของตกพื้น (Shift M) */
@@ -165,7 +167,7 @@ setInterval(()=>{if(!walk){if(awHist.length)awHist.length=0;return}if(mode!=='pl
  if(!ch){const sd=sx&&!sy?[[0,1],[0,-1]]:sy&&!sx?[[1,0],[-1,0]]:[];for(const a of sd){if(free(a[0],a[1])){ch=a;break}}}/* ทางตรงมีคนขวาง: ก้าวอ้อมข้างหนึ่งก้าว ไม่หยุดเดินทันที */
  {const key=S.x+','+S.y,wt=!!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600);window.__MWWG=1;if(!wt){if(awHist.filter(k=>k===key).length>=3){walk=false;awHist.length=0;return say('หยุด: เดินวนที่เดิม ไปต่อไม่ได้')}awHist.push(key);if(awHist.length>12)awHist.shift()}}/* รอบ 216: กำลังรอรถผ่านไม่ใช่เดินวนที่เดิม *//* กันเดินวน: ยืนจุดเดิมครบ 3 ครั้งใน 12 ก้าวล่าสุด หยุดเอง */
  if(!ch){walk=false;return say('หยุด: ไม่มีทางไปต่อ')}const zn=zoneAt(S.x+ch[0],S.y+ch[1]);if(zn.min>S.step&&!godOn()){walk=false;return say('หยุด: ข้างหน้าคือ '+zn.n+' อันตรายเกินระดับของเจ้า')}
- const f=DX.findIndex((v,i)=>v===ch[0]&&DY[i]===ch[1]);S.f=f;const px=S.x,py=S.y;move(f);if(walk&&S.x===px&&S.y===py&&!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600)){walk=false;say('หยุด: ก้าวต่อไปไม่ได้')}/* รอบ 212: กำลังรอรถผ่านไม่ใช่ก้าวไม่ได้ *//* move() สั่งหยุดเองเกือบทุกกรณี บรรทัดนี้กันกรณีที่เหลือไม่ให้ค้างวนเดินอยู่กับที่ */render()},20);
+ const f=DX.findIndex((v,i)=>v===ch[0]&&DY[i]===ch[1]);S.f=f;const px=S.x,py=S.y;move(f);if(walk&&S.x===px&&S.y===py&&!(window.__MWWAIT&&Date.now()-window.__MWWAIT<600)){walk=false;say('หยุด: ก้าวต่อไปไม่ได้')}/* รอบ 212: กำลังรอรถผ่านไม่ใช่ก้าวไม่ได้ *//* move() สั่งหยุดเองเกือบทุกกรณี บรรทัดนี้กันกรณีที่เหลือไม่ให้ค้างวนเดินอยู่กับที่ */render()}catch(e){loopErr('เฝ้าการเดิน',e)}},20);
 CHK.push(()=>{const o=[];if(!Array.isArray(awHist)||awHist.length>12)o.push('เดินอัตโนมัติ: ประวัติตำแหน่งผิดปกติ');if(walk&&!goal)o.push('เดินอัตโนมัติ: เปิดเดินอยู่แต่ไม่มีเป้าหมาย');if(walk&&goal&&!(Number.isFinite(goal.x)&&Number.isFinite(goal.y)))o.push('เดินอัตโนมัติ: พิกัดเป้าหมายผิดปกติ');return o});
 
 //#endregion [game 000490]
@@ -207,14 +209,14 @@ A.fly=function(){if(S.fl){const wb=S.boat;S.boat=0;S.fl=false;if(wb){flyFx(false
   if(!canFly())return say('ต้องเรียนวิชาขี่กระบี่และถึงขั้นสร้างรากฐานก่อน');
  if(CAST.on)castCancel('ขึ้นกระบี่');const need=Math.ceil(mqi()*.1);if(S.qi<need)return say('ลมปราณไม่พอขี่กระบี่ ต้องมี '+need+' ตอนนี้ '+Math.floor(S.qi));
  S.fl=true;S.med=false;S.alt=0;flyW=0;say((flyOwn()?'ลอยขึ้นฟ้า บินได้อีกราว ':'ขี่กระบี่ขึ้นฟ้า เหาะได้อีกราว ')+Math.max(1,Math.round(S.qi/flyDrain()/60))+' นาที');flyFx(true)};
-setInterval(()=>{if(!S.fl||S.boat)return;S.qi=Math.max(0,S.qi-flyDrain());if(!(S.qi>0)){S.fl=false;say('ลมปราณหมด ลงมายืนบนพื้น');try{if(HOOK.landFx)HOOK.landFx()}catch(e){}return}
- const p=Math.floor(100*S.qi/mqi());if([50,25,10].includes(p)&&p!==flyW){flyW=p;say('ลมปราณเหลือ '+p+'% ระหว่างเหาะ')}},1000);
+setInterval(()=>{try{if(!S.fl||S.boat)return;S.qi=Math.max(0,S.qi-flyDrain());if(!(S.qi>0)){S.fl=false;say('ลมปราณหมด ลงมายืนบนพื้น');try{if(HOOK.landFx)HOOK.landFx()}catch(e){}return}
+ const p=Math.floor(100*S.qi/mqi());if([50,25,10].includes(p)&&p!==flyW){flyW=p;say('ลมปราณเหลือ '+p+'% ระหว่างเหาะ')}}catch(e){loopErr('ลมปราณตอนบิน',e)}},1000);
 
 //#endregion [game 000650]
 
 //#region [game 001030] medHall183 medReg183() setInterval()
 const medHall183=()=>{if(!S.sect)return 0;const h=W.find(w=>w.hall&&w.hall===S.sect&&dist(S,w)<=2),z=zoneAt(S.x,S.y);return h&&z?Math.max(0,1-medZB183(z)):0};medReg183('hall','ห้องโถงชีพจรปราณของสำนัก',medHall183);
-setInterval(()=>{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183(medBase()*b*spd,'hall')},1000);
+setInterval(()=>{try{if(!S.med||!S.sect)return;const b=medHall183();if(b>0)medAdd183(medBase()*b*spd,'hall')}catch(e){loopErr('นั่งสมาธิในสำนัก',e)}},1000);
 
 //#endregion [game 001030]
 
@@ -730,7 +732,7 @@ try{(()=>{/* ===== รอบที่ 58 (12 พ.ย. 2569): ตัวตรว�
  GMA.go=async()=>{try{if(typeof isGM!=='function'||!isGM())return 0;const V=mp();if(!V)return 0;GMA.t=Date.now();const r=(await V.MP.rt.get(V.MP.rt.ref(V.MP.rdb,'devdiag/'+V.MP.auth.currentUser.uid+'/thaiserver'))).val(),now=Date.now();let n=0;
   if(r&&typeof r==='object'&&now-(+r.t||0)<3600000)Object.values(r.p||{}).slice(0,20).forEach(p=>{const m=String(p).slice(0,140),k=m.replace(/[\d.,]+/g,'#');if(now-(GMA.seen[k]||0)<1800000)return;GMA.seen[k]=now;GMA.n++;n++;devNote('เซิร์ฟเวอร์: '+m)});
   Object.keys(GMA.seen).forEach(k=>{if(now-GMA.seen[k]>7200000)delete GMA.seen[k]});return n}catch(e){GMA.err++;return 0}};
- setInterval(()=>{GMA.go()},180000);
+ setInterval(()=>{try{GMA.go()}catch(e){loopErr('เรื่องจากเซิร์ฟเวอร์',e)}},180000);
  CHK.push(()=>{const o=[];try{if(GMA.err>20)o.push('เรื่องจากเซิร์ฟเวอร์: อ่านไม่ได้ '+GMA.err+' ครั้ง');if(Object.keys(GMA.seen).length>500)o.push('เรื่องจากเซิร์ฟเวอร์: รายการจำยาวเกิน')}catch(e){}return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{try{if(GMA.err>20){GMA.err=0;fx.push(['gma177','ล้างตัวนับเรื่องจากเซิร์ฟเวอร์'])}if(Object.keys(GMA.seen).length>500){GMA.seen={};fx.push(['gma177b','ล้างรายการเรื่องจากเซิร์ฟเวอร์'])}}catch(e){}});
  async function gmDevices(){if(!isGM())return say('เฉพาะผู้พัฒนา');say('กำลังโหลดรายงานทุกเครื่อง');let L;try{L=await loadAll()}catch(e){return say('โหลดรายงานไม่ได้ '+((e&&(e.code||e.message))||e)+' ถ้าเป็น permission denied ต้องเพิ่มกฎ devdiag ใน Realtime Database ก่อน')}
@@ -962,7 +964,7 @@ try{(()=>{/* ===== รอบ 237: ช่องส่วนตัว PV9 =====
  const go288=()=>{clearInterval(KP288.iv);KP288.iv=setInterval(run288,5000);run288()};
  KP288.run=run288;KP288.go=go288;KP288.n=()=>C288.map(c=>c.size).concat(G288.size,L288.size);
  /* หน้าเกมหลับหรือค้าง ตัวตรวจนี้เองก็ไม่ได้เดิน จึงดูช่วงห่างจากการเรียกครั้งก่อนของตัวเอง เกิน 20 วินาทีไม่ฟ้อง (เช็คลิสต์ข้อ 42) */
- let seen288=0;const dead288=()=>{const n=Date.now(),a=n-seen288;seen288=n;return a<2000&&n-KP288.at>30000};let bt288=0;setInterval(()=>{bt288=dead288()?bt288+1:0},1000);
+ let seen288=0;const dead288=()=>{const n=Date.now(),a=n-seen288;seen288=n;return a<2000&&n-KP288.at>30000};let bt288=0;setInterval(()=>{try{bt288=dead288()?bt288+1:0}catch(e){loopErr('เฝ้าหัวใจเกม',e)}},1000);
  /* ตัวตรวจกับตัวซ่อมใช้เกณฑ์เดียวกัน (เช็คลิสต์ข้อ 69) */ CHK.push(()=>{const o=[];if(bt288>2)o.push('ตัวกัน: ตัวเฝ้าตัวกันหยุดทำงาน');if(KP288.err>5)o.push('ตัวกัน: ตัวเฝ้าผิดพลาด '+KP288.err+' ครั้ง '+KP288.last);if(CHK.length<C288[0].size)o.push('ตัวกัน: ตัวตรวจหายไป '+(C288[0].size-CHK.length)+' ตัว');return o});
  (window.__R5FXH=window.__R5FXH||[]).push(fx=>{if(bt288>2){go288();bt288=0;fx.push(['kp288','ปลุกตัวเฝ้าตัวกันและตัวซ่อม'])}});
  (window.__R5DGH=window.__R5DGH||[]).push(is=>{try{const f=()=>1,g=()=>2,L=[f,g],C=new Set();hold288(L,C);L.length=0;if(hold288(L,C)!==2||L.length!==2)is.push('ตัวกัน: ตัวเฝ้าใส่ตัวที่หายคืนไม่ครบ');const r={id:'a',ok:f,fix:g},Q=[r],M=new Map();rules288(Q,M,'ok');r.ok=()=>true;if(rules288(Q,M,'ok')!==1||r.ok!==f)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่ถูกเปลี่ยนไส้ไม่ได้');Q.length=0;if(rules288(Q,M,'ok')!==1||Q[0]!==r)is.push('ตัวกัน: ตัวเฝ้าคืนกฎที่หายไม่ได้')}catch(e){is.push('ตัวกัน: ตัวตรวจตอนเริ่มพัง '+e.message)}});

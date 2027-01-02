@@ -19,7 +19,7 @@ class JadeGift {
   }
   on() { return this.o.now() < this.o.gift.end; }
   tick() { this.at = this.o.now(); if (!this.on()) return; for (const c of this.srv.S.conns) if (c.auth && !c.bot) try { this.give(c.auth.uid); } catch (e) { this.err++; if (this.err < 4) this.o.log('แจกหยก error', String(e && e.message || e)); } }
-  arm() { clearInterval(this.iv); this.tick(); this.iv = setInterval(() => this.tick(), this.o.every); this.iv.unref(); }
+  arm() { clearInterval(this.iv); this.tick(); this.iv = setInterval(() => { try { this.tick(); } catch (e) { this.err++; this.o.log('ตัวแจกหยกผิดพลาด', String(e && e.message || e)); } }, this.o.every); this.iv.unref(); }
   stop() { clearInterval(this.iv); }
   status() { return { on: this.on() ? 1 : 0, n: this.n, err: this.err, who: this.who.size }; }
   guards(G) { G.reg({ id: 'jade_on', sys: 'แจกหยก', n: 'ตัวแจกหยกยังเดินอยู่จนหมดเวลา', chk: () => (this.on() && this.o.now() - this.at > this.o.every * 3 + 5000 ? 'ตัวแจกหยกหยุดเดิน' : ''), fix: () => this.arm() }); }

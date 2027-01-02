@@ -339,7 +339,7 @@ const G9=(()=>{const R5=(cx,ri)=>[cx,1001+ri*500,cx+499,1500+ri*500];
 //#region [game 000850] รอบ 183: ตาน้ำทำให้ตัวคูณรวมอย่างน้อย +120% เดิมแผนที่ที่ตัวคูณเกิน 120% (d2 d3) นั่… | medEye183 medReg183() setInterval() MD.phx.fly= Object.a
 /* ตรึงศัตรู (stun) และโล่ปราณวารี 20 วินาที ยุบรวมไว้ที่ useSlot ต้นฉบับแล้ว */
 const medEye183=()=>{const e=W.find(w=>w.eye&&dist(S,w)<=1.5),z=zoneAt(S.x,S.y);return e&&z?Math.max(0,1.2-medZB183(z)):0};medReg183('eye','ตาน้ำวิญญาณ',medEye183);/* รอบ 183: ตาน้ำทำให้ตัวคูณรวมอย่างน้อย +120% เดิมแผนที่ที่ตัวคูณเกิน 120% (d2 d3) นั่งข้างตาน้ำแล้วแต้มลด */
-setInterval(()=>{if(!S.med)return;const b=medEye183();if(b>0)medAdd183(medBase()*b*spd,'eye')},1000);
+setInterval(()=>{try{if(!S.med)return;const b=medEye183();if(b>0)medAdd183(medBase()*b*spd,'eye')}catch(e){loopErr('นั่งสมาธิ',e)}},1000);
 
 /* ===== PATCH 7 (เพิ่มต่อท้าย ไม่ลบโค้ดเดิม) สัตว์อสูรบิน, ผู้คน/ร้านค้า/ครูสอนวิชาเพิ่ม, ทักษะหลายขั้นพร้อมโจมตีกลุ่มและรักษา ===== */
 MD.phx.fly=1;

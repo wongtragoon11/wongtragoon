@@ -95,15 +95,15 @@ function createServer(opt) {
   S.unarm = () => { clearInterval(tick); clearInterval(lazyT); clearInterval(beat); };
   S.rearm = () => {
     S.unarm(); S.tickT = S.beatT = Date.now();
-    tick = setInterval(() => { S.tickT = Date.now(); if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); }, o.flushMs);
-    lazyT = setInterval(() => { if (!S.idle.size) return; const d = S.idle; S.idle = new Set(); timed('flush', () => { for (const c of d) if (c.lazy.length) flush(c); }); }, o.lazyMs);
-    beat = setInterval(() => {
+    tick = setInterval(() => { try { S.tickT = Date.now(); if (!S.dirty.size) return; const d = S.dirty; S.dirty = new Set(); timed('flush', () => { for (const c of d) flush(c); }); } catch (e) { log('งานวนส่งออกผิดพลาด', String(e && e.stack || e)); } }, o.flushMs);
+    lazyT = setInterval(() => { try { if (!S.idle.size) return; const d = S.idle; S.idle = new Set(); timed('flush', () => { for (const c of d) if (c.lazy.length) flush(c); }); } catch (e) { log('งานวนส่งช้าผิดพลาด', String(e && e.stack || e)); } }, o.lazyMs);
+    beat = setInterval(() => { try {
       const now = Date.now(); S.beatT = now; costRoll(now);
       for (const c of S.conns) {
         if (now - c.pong > 65000 || (!c.auth && now - c.t0 > 20000)) { c.endWhy = c.auth ? 'pong' : 'unauth'; try { c.ws.terminate(); } catch (e) { } continue; } // รอบ 301: จดว่าเซิร์ฟเวอร์เป็นคนตัดและเพราะอะไร
         try { c.ws.ping(); if (S.link) S.link.ping(c); } catch (e) { }
       }
-    }, 20000);
+    } catch (e) { log('งานวนชีพจรผิดพลาด', String(e && e.stack || e)); } }, 20000);
   }; S.rearm();
 
   const ok = (c, i, json) => c.push('{"i":' + i + ',"r":' + json + '}', true);
@@ -353,7 +353,7 @@ if (require.main === module) {
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
   process.on('uncaughtException', e => { log('ข้อผิดพลาดที่ไม่ได้จับ', String(e && e.stack || e)); });
   process.on('unhandledRejection', e => { log('คำสัญญาที่ไม่ได้จับ', String(e && e.stack || e)); });
-  setInterval(() => { const s = srv.status(); log('สถานะ', JSON.stringify({ conns: s.conns, authed: s.authed, views: s.views, writes: s.writes, denied: s.denied, rssMb: s.rssMb, ruleErrs: s.ruleErrs })); }, 300000).unref();
+  setInterval(() => { try { const s = srv.status(); log('สถานะ', JSON.stringify({ conns: s.conns, authed: s.authed, views: s.views, writes: s.writes, denied: s.denied, rssMb: s.rssMb, ruleErrs: s.ruleErrs })); } catch (e) { log('งานวนสถานะผิดพลาด', String(e && e.message || e)); } }, 300000).unref();
 }
 
 module.exports = { createServer, pushId, toWire, VERSION, DEFAULT_MEM, DEFAULT_KEEP };

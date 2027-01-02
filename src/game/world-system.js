@@ -176,9 +176,9 @@ function npcSafe(){const t=Date.now();if(t-nsT>300){nsT=t;const z=zoneAt(S.x,S.y
  W.push({z:'f',n:'ทางไปเมืองหลวงเมฆาคราม (ต้องถึงหลอมรวมขั้น 5)',x:54,y:63},{z:'c',n:'ทางไปสำนักกระบี่ชิงหยุน',x:17,y:89},{z:'c',n:'ทางไปอารามวัชระกายา',x:90,y:89},
   {z:'k1',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:17,y:91},{z:'k2',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:54,y:91},{z:'k3',n:'ทางไปเมืองหลวงเมฆาคราม (ทางออกสำนัก)',x:90,y:91});
  /* 4) หอการค้า = ซื้อของทั่วไป + รับซื้อของจากกระเป๋า */
- const buyCb=id=>v=>{const q=parseInt(v);if(!(q>0)){mode='menu';return say('ยกเลิก')}const ix=mn.i,nn=npcNear()||W.find(w=>w.npc==='trade');payMenu(q*I[id].p,I[id].n+' '+q+' ชิ้น',()=>{add(id,q);say('ซื้อแล้ว '+q+' ชิ้น')},()=>{NPC7.trade(nn);mn.i=ix;say(mn.items[ix].t,1)},'shop,'+id+','+q)};
+ const buyCb=id=>v=>{const q=parseInt(v,10);if(!(q>0)){mode='menu';return say('ยกเลิก')}const ix=mn.i,nn=npcNear()||W.find(w=>w.npc==='trade');payMenu(q*I[id].p,I[id].n+' '+q+' ชิ้น',()=>{add(id,q);say('ซื้อแล้ว '+q+' ชิ้น')},()=>{NPC7.trade(nn);mn.i=ix;say(mn.items[ix].t,1)},'shop,'+id+','+q)};
  const tradeSell=()=>{const L=S.inv.filter(a=>I[a.id]&&typeof I[a.id].p==='number'&&I[a.id].p>0&&I[a.id].u!=='m').map(a=>({t:I[a.id].n+' มี '+a.q+' ชิ้น รับชิ้นละ '+I[a.id].p*.5+' หินต่ำ',id:a.id}));if(!L.length)return say('ไม่มีของที่ขายได้ในกระเป๋า วัตถุดิบขายที่ผู้แลกเงิน');
-  menu('ขายของ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const q=parseInt(v),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(q>0)||q>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}mny('sell,'+y.id+','+q,()=>{remN(y.id,q);S.gold+=Math.floor(q*I[y.id].p*50)});sfx('buy');say('ขายแล้ว '+q+' ชิ้น ได้ '+q*I[y.id].p*.5+' หินต่ำ');mode='play'})})};
+  menu('ขายของ',L,{ent:y=>ask('ขาย '+I[y.id].n+' กี่ชิ้น',v=>{const q=parseInt(v,10),h=(S.inv.find(a=>a.id===y.id)||{q:0}).q;if(!(q>0)||q>h){mode='menu';return say('ยกเลิก หรือมีไม่พอ')}mny('sell,'+y.id+','+q,()=>{remN(y.id,q);S.gold+=Math.floor(q*I[y.id].p*50)});sfx('buy');say('ขายแล้ว '+q+' ชิ้น ได้ '+q*I[y.id].p*.5+' หินต่ำ');mode='play'})})};
  NPC7.trade=n=>menu(n.n+' (มี '+wallet9()+')',[{t:'แลกเงินตรา เหรียญทองกับหินวิญญาณทุกระดับ',ex:1},{t:'ขายของจากกระเป๋า รับ 50 เปอร์เซ็นต์ของราคาซื้อ',sell:1}].concat(SHOP.trade.map(id=>({t:I[id].n+' ราคา '+priceFull(I[id].p)+reqNP9(id),id}))),{ent:x=>{if(x.ex)return exchMenu();if(x.sell)return tradeSell();if(lvOk(x.id,1))ask('ซื้อ '+I[x.id].n+' กี่ชิ้น',buyCb(x.id))}});
  /* 5) โรงประมูลจริง: ของหายาก 5 ล็อต เปลี่ยนทุก 30 นาที ต้องเสนอราคาชนะผู้ประมูลคนอื่น เสนอได้ล็อตละ 3 ครั้ง */
  const AUCP=1800000,AUCI=['pill_xp3','pill_xp4','pill_xp5','pill_hp4','pill_hp5','pill_qi3','pill_qi5','sw_wind','sw_flame','sw_dragon','sw_thunder','arm_jade','arm_scale','sc_flysword','sc_firetal','sc_trap','sc_wshield','sc_fly'];
@@ -188,7 +188,7 @@ function npcSafe(){const t=Date.now();if(t-nsT>300){nsT=t;const z=zoneAt(S.x,S.y
   const mins=Math.max(1,Math.ceil((AUCP-Date.now()%AUCP)/60000));
   menu(n.n+' หมดเวลาใน '+mins+' นาที มี '+wallet9(),[{t:'ตลาดประมูลของผู้เล่น',mk:1}].concat(L.map(l=>({t:I[l.id].n+' ราคาเริ่มต้น '+priceTxt(l.res)+' ราคาตลาด '+priceTxt(I[l.id].p)+(S.aucS[l.k]?' (ประมูลได้แล้ว)':(S.aucT[l.k]||0)>=3?' (ปิดรับเจ้าแล้ว)':' เสนอราคาได้อีก '+(3-(S.aucT[l.k]||0))+' ครั้ง')+(LV[l.id]?' ต้องถึง'+realmName(LV[l.id]):''),l}))),{ent:x=>{if(x.mk)return HOOK.mkt407?HOOK.mkt407.main():say('ตลาดประมูลยังไม่พร้อม');/* รอบ 407 */const l=x.l,ix=mn.i;
    if(S.aucS[l.k])return say('ล็อตนี้ประมูลได้แล้ว');if((S.aucT[l.k]||0)>=3)return say('ล็อตนี้ปิดรับเจ้าแล้ว');if(!lvOk(l.id,1))return;
-   ask('ให้ราคา '+I[l.id].n+' กี่หินต่ำ ขั้นต่ำ '+l.res,v=>{const b=parseInt(v);if(!(b>0)){mode='menu';return say('ยกเลิก')}if(b<l.res){mode='menu';return say('ต่ำกว่าราคาเริ่มต้น '+l.res+' หินต่ำ')}if(totalLow9()<b){mode='menu';return say('หินวิญญาณไม่พอ มีรวม '+fmt9(totalLow9())+' หินต่ำ')}
+   ask('ให้ราคา '+I[l.id].n+' กี่หินต่ำ ขั้นต่ำ '+l.res,v=>{const b=parseInt(v,10);if(!(b>0)){mode='menu';return say('ยกเลิก')}if(b<l.res){mode='menu';return say('ต่ำกว่าราคาเริ่มต้น '+l.res+' หินต่ำ')}if(totalLow9()<b){mode='menu';return say('หินวิญญาณไม่พอ มีรวม '+fmt9(totalLow9())+' หินต่ำ')}
     S.aucT[l.k]=(S.aucT[l.k]||0)+1;if(b>=l.riv){payMenu(b,'ประมูล '+I[l.id].n,()=>{add(l.id,1);S.aucS[l.k]=1;say('ประมูลสำเร็จ ได้ '+I[l.id].n+' จ่าย '+priceTxt(b))},()=>aucMenu(n,ix),'auc,'+l.id+','+b);return}
     say('มีผู้ให้ราคาสูงกว่า เจ้ายังไม่เสียเงิน');aucMenu(n,ix)})}});
   if(keep!=null&&mn&&mn.items[keep]){mn.i=keep;say(mn.items[keep].t,1)}};
@@ -340,11 +340,11 @@ try{
  const GR=[{z:'re',n:'ป่าละเมาะริมทุ่งตะวันออก',r:[440,150,500,205]},{z:'rw',n:'ป่าไผ่ริมบึงตะวันตก',r:[0,290,55,350]},
   {z:'rn',n:'ป่าริมลำธารเหนือ',r:[150,0,205,55]},{z:'rs',n:'ป่ามะขามทึบใต้',r:[205,405,295,500]}];
  const seenZ={},near={};let lastZ='',lastG=null;
- setInterval(()=>{if(mode!=='play')return;const z=zoneAt(S.x,S.y);if(!z)return;
+ setInterval(()=>{try{if(mode!=='play')return;const z=zoneAt(S.x,S.y);if(!z)return;
   if(z.id!==lastZ){lastZ=z.id;if(ZD[z.id]&&!seenZ[z.id]){seenZ[z.id]=1;setTimeout(()=>{if(zoneAt(S.x,S.y)===z)say(ZD[z.id])},1200)}}
   const g=GR.find(a=>a.z===z.id&&S.x>=a.r[0]&&S.x<=a.r[2]&&S.y>=a.r[1]&&S.y<=a.r[3])||null;
   if(g!==lastG){if(g)say('เข้าสู่'+g.n+' ต้นไม้หนาแน่นขึ้น ร่มเงาเย็น');else if(lastG)say('ออกจาก'+lastG.n+' กลับสู่'+z.n);lastG=g}
-  W.forEach(w=>{if(!w.lm||w.z!==z.id)return;const d=dist(S,w);if(d<=4&&!near[w.n]){near[w.n]=1;say(w.lm)}else if(d>9)near[w.n]=0})},700);
+  W.forEach(w=>{if(!w.lm||w.z!==z.id)return;const d=dist(S,w);if(d<=4&&!near[w.n]){near[w.n]=1;say(w.lm)}else if(d>9)near[w.n]=0})}catch(e){loopErr('ชื่อเขตที่เข้า',e)}},700);
 }catch(e){console.error('PATCH15',e)}
 
 /* ===== PATCH 16 กฎเหล็ก: พิกัดทั้งโลกห้ามติดลบ ย้ายโลกทั้งใบ +250,+250 หมู่บ้านอยู่กลางแผนที่ 0 ถึง 500 ===== */
@@ -405,7 +405,7 @@ try{
    /* เสียงฝีเท้ากับเสียงบรรยากาศ ใช้ชุดเดียวกับหุบเขาหมาป่า (ถ้าไม่มีชุดเสียง เกมจะใช้เสียงปกติเอง) */
    (window.__FZ=window.__FZ||{}).rd='w';(window.__FA=window.__FA||{}).rd='w';
    /* อธิบายทางครั้งแรกที่เดินเข้า */
-   let seenRd=0;setInterval(()=>{if(mode!=='play'||seenRd)return;const z=zoneAt(S.x,S.y);if(z&&z.id==='rd'){seenRd=1;setTimeout(()=>{if(zoneAt(S.x,S.y)===z)say('ทุ่งดินแห้งไปทางตะวันออกจนถึงเมืองหลวง มีหมาป่าวายุครามขั้น 5 ระวังตัว')},1200)}},700);
+   let seenRd=0;setInterval(()=>{try{if(mode!=='play'||seenRd)return;const z=zoneAt(S.x,S.y);if(z&&z.id==='rd'){seenRd=1;setTimeout(()=>{if(zoneAt(S.x,S.y)===z)say('ทุ่งดินแห้งไปทางตะวันออกจนถึงเมืองหลวง มีหมาป่าวายุครามขั้น 5 ระวังตัว')},1200)}}catch(e){loopErr('เตือนทุ่งดินแห้ง',e)}},700);
    try{TIPS.push('ทางจากหมู่บ้านไปเมืองหลวงมีหมาป่าวายุครามชุกชุม ควรถึงหลอมรวมขั้น 5 และพกโอสถสมานแผล')}catch(e){}
    /* บันทึกการอัพเดท (F5) */
    try{const nx=()=>Math.max(...NEWS.map(n=>n.id))+1;

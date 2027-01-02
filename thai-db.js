@@ -170,11 +170,11 @@ function onMsg(m, gen) {
 }
 function startTimers() {
   stopTimers();
-  ST.hb = setInterval(() => {
+  ST.hb = setInterval(() => { try {
     if (!ST.ws) return;
     if (Date.now() - ST.lastRx > 45000) { try { ST.ws.close(); } catch (e) { } const w = ST.ws; if (w && w.onclose) safe(w.onclose, { code: 'timeout' }); return; }
     if (ST.up) { const t0 = Date.now(); rpc({ o: 'ping' }, 15000).then(now => { if (typeof now === 'number' && Date.now() - t0 < 2000) setOff(now + (Date.now() - t0) / 2 - Date.now()); }).catch(() => { }); }
-  }, 20000);
+  } catch (e) { ST.hbErr = String(e && e.message).slice(0, 80); setTimeout(() => { throw e; }, 0); } }, 20000);
   ST.tokTimer = setInterval(() => { if (!ST.up) return; Promise.resolve().then(() => ST.tokenFn()).then(tok => { if (tok && tok !== ST.lastTok && ST.up) return doAuth(); }).catch(() => { }); }, 240000);
 }
 function stopTimers() { clearInterval(ST.hb); clearInterval(ST.tokTimer); ST.hb = ST.tokTimer = null; }

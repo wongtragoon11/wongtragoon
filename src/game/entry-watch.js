@@ -56,7 +56,7 @@ const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),last
  /* ส่งไปกับรายงานรายเครื่อง (state ใน game-core.js): [ตอนกำลังแสดงอยู่ ตอนพักจอ ถูกเบราว์เซอร์เก็บ นาทีที่ผ่านมาของครั้งล่าสุด (-1 ไม่เคย) ชนิดของครั้งล่าสุด] */
  R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);const q=rd(R.DK);return Object.assign({cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]},R.boxOk(q)?{cd:q.x,cz:(q.z||'-')+' '+q.b}:{})};
  R.arm=()=>{clearInterval(R.iv);R.iv=setInterval(()=>{try{R.beatNow()}catch(e){}},5000);R.beatNow()};
- /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{const n=performance.now(),d=n-l-1000;l=n;const h=hid();G.push(h||hz?0:Math.max(0,d));hz=h?1:0;/* เบราว์เซอร์หน่วงตัวนับเองตอนพักจอ ไม่ใช่เกมค้าง */if(G.length>30)G.shift();R.gap=Math.max(0,...G)},1000)}
+ /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{try{const n=performance.now(),d=n-l-1000;l=n;const h=hid();G.push(h||hz?0:Math.max(0,d));hz=h?1:0;/* เบราว์เซอร์หน่วงตัวนับเองตอนพักจอ ไม่ใช่เกมค้าง */if(G.length>30)G.shift();R.gap=Math.max(0,...G)}catch(e){loopErr('เฝ้าหน้าเกมหยุดนิ่ง',e)}},1000)}
  R.dead=n=>R.ok&&!R.gone&&n-Math.max(R.beat,R.wake,R.t0)>20000;
  try{R.key=R.P+(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,16);R.disc=!!document.wasDiscarded;R.ok=wr(R.key,{t:now(),v:vis()})}catch(e){R.ok=false}
  if(R.ok){try{R.scan()}catch(e){}R.arm();setTimeout(()=>{try{R.scan()}catch(e){}},25000);setTimeout(()=>{try{R.scan()}catch(e){}},160000);
