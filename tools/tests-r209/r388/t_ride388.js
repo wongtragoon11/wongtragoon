@@ -41,6 +41,8 @@ const side = A => A.ev(`(()=>{const V=${DD}.cvOf(window.__MW.zid),p=V&&V.loc(S.x
   T('ก4 ป้าย ศาลา สถานีขนส่ง และจุดจอดแท็กซี่ทุกจุด ประตูรถอยู่ที่ทางเท้า รถไม่จอดทับทางม้าลายหรือทางแยก', z9.reduce((a, o) => a + o.p, 0) >= 60 && z9.every(o => !o.pt.length) && gt.turn < gt.s && gt.a === false && gt.same && gt.b, [gt, z9.map(o => [o.z, o.p, o.pt])]);
   // ---------- ข รถเมล์ที่ศาลาของย่านการเงิน ----------
   await go(A, 'mwc2', 120, 279); await go(B, 'mwc2', 132, 281); await sleep(2500); const w1 = await at(A, 'mwc2', 'mwpbs', 0); await B.ev(`(posAllow(),S.x=${w1.x}+5,S.y=${w1.y}+3,posNote(),1)`); await mustSee(A, B, 20000); await sleep(600); await track(A); let c0 = await g(A, 'cash');
+  /* B402-05: เกมให้รถเมล์จริงคันที่ใกล้ป้ายที่สุดมารับ ตรวจเต็มรอบ 402 เจอคันที่ติดรถอยู่ห่างป้ายแค่ 30 ก้าวพอดี ข้อ ข2 ต้องการวัดคันที่มาจากไกล จึงรอให้ถนน 90 ก้าวก่อนถึงป้ายไม่มีรถเมล์ก่อนกด */
+  await wait(A, `(()=>{const w=W.filter(w=>w&&w.z==='mwc2'&&w.npc==='mwpbs')[0],s=w&&${RD}.stopOf(w);return !!s&&!(${TT}.LS().by[s.ln]||[]).some(u=>u.P.stop&&!u.gone&&u.s<=s.s+3&&s.s-u.s<90)})()`, 45000);
   const y1 = await say(A, async () => { await A.press('enter', 900); }); const p0 = await A.ev('[S.x,S.y]');
   T('ข1 กด Enter ที่ศาลา บอกว่ารถอยู่ไหน ไปทางไหน ราคาเริ่ม 8 บาท ยังไม่เสียเงินและยังยืนที่เดิม', y1.some(t => /(กำลังมา|ยังไม่มีรถเมล์มา).* ไป(เหนือ|ใต้|ตะวันออก|ตะวันตก) เริ่ม 8 บาท/.test(t)) && await g(A, 'cash') === c0 && Math.hypot(p0[0] - w1.x, p0[1] - w1.y) < 3, [y1, p0, w1]);
   const first = await wait(A, `(()=>{const h=${RD}.HL,u=h.u;return u?{d:Math.round(h.st.ln===u.ln?h.st.s-u.s:999),t:u.t,v:u.v,ln:u.ln}:null})()`, 60000);
