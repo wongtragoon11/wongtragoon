@@ -19,6 +19,7 @@ const EX = [['C', -100, 'G', 100], ['G', -100, 'C', 80], ['G', -10000, 'M', 1], 
 const RKPAY = [null, null, null, null, [60, 2], [120, 4], [240, 8], [600, 20]], SPAY = [0, 0, 0, 0, 2, 5], FISHP = [5, 15, 60, 250, 900, 4000];
 const sum = (list, f) => { let t = 0; for (const s of String(list || '').split('.')) { if (!s) return NaN; t += f(s); if (!Number.isFinite(t)) return NaN; } return t; };
 const pair = (s, f) => { const i = s.lastIndexOf('-'), q = int(s.slice(i + 1), 0, 1e7); return i < 1 ? NaN : f(s.slice(0, i)) * q; }; // ชื่อ-จำนวน
+const { TWT404, tw404Core, upto404 } = require('./tower-lib'), TW = tw404Core([], TWT404), twf = x => { const f = int(x, 1, 99999); return TW.ok(f) ? f : NaN; }, twsum = upto404(0, (t, i) => t + TW.stone(i)); // รอบ 404 หอทดสอบ
 module.exports = T => {
   const price = id => { const a = T.I[id]; return a && a.p > 0 ? a.p : NaN; }, king = k => { const m = /^pwboss_(.+)$/.exec(k || ''); return m && T.MD[m[1]] ? m[1] : ''; }, coin = k => { const b = king(k), c = T.COIN[b || k]; return b && c ? [c[0] * 10, c[1] * 10] : c; }, mw = id => (T.MWP[id] > 0 ? T.MWP[id] : NaN);
   const L = T.LIM, mob = mobOf(k => !!(T.MD[k] && T.MD[k].wb)), kills = n => p => mob(p[0], n), per1 = L.HK / L.FO /* วินาทีต่ออสูรหนึ่งตัวของผู้ติดตามทุกคนรวมกันตอนไม่อยู่ */, amtOf = i => (p, c, d) => d[i], EARN = hid(150000), DRV = hid(1100000) /* รอบ 390 ค่าส่งของเพิ่มตามจำนวนแผนที่ วัดจากระยะจริง 272 คู่แผนที่ รถบรรทุก 90 กม./ชม. รับแต่งานข้ามแผนที่ไม่หยุด ได้เฉลี่ยราว 2,380 บาทต่อ 190 วินาที เพดานเดิมจะฟ้องคนขับสุจริตภายในไม่กี่ชั่วโมง (t_limit298 ข้อ ก2) */; // EARN เงินมากสุดต่อวันของงานหนึ่งอย่างในดาวเหรินเจียนและโลกปัจจุบัน งานที่เร็วสุดได้ 10 ต่อ 6 วินาที
@@ -131,6 +132,9 @@ module.exports = T => {
     msv: ['ค่ารักษาพยาบาล', p => { const v = { opd: 50, m1: 110, m2: 100, m3: 70, m4: 70, chk: 300, vac: 590 }[p[0]]; return v ? { B: one(-v) } : null; }], // รอบ 381 ต้องตรงกับ FEE และ ILL ของ hospitalSystem.js
     // ---------- เมืองหลวง (รอบ 383): ใบเงินของเซิร์ฟเวอร์ ทั้งบ้าน ธนาคาร และธุรกิจใช้สองรหัสนี้ ใบออกและตรวจที่ server/src/cap.js ค่า: เลขใบ ยอด ----------
     mvo: ['จ่ายตามใบของเมืองหลวง', p => (/^b[a-z0-9]{11}$/.test(p[0] || '') ? { B: one(-int(p[1], 1, 1e10)) } : null)], mvi: ['รับเงินตามใบของเมืองหลวง', p => (/^v[a-z0-9]{11}$/.test(p[0] || '') ? { B: one(int(p[1], 1, 1e10)) } : null), { max: 1, key: 0 }], // ต้องมีใบที่เซิร์ฟเวอร์ออกให้บัญชีนี้ ยอดตรงกัน และยังไม่ใช้
+    // ---------- หอทดสอบ (รอบ 404): ค่า ชั้น วันที่  ยอดคิดจากเลขชั้นอย่างเดียว (tower-lib.js)  ชั้นที่เบิกต้องตรงกับที่เซิร์ฟเวอร์เห็นว่าผ่าน (tw ดูใน server/src/tower.js) ----------
+    twg: ['ผ่านชั้นของหอทดสอบ', p => ({ G: one(100 * TW.stone(twf(p[0]))) }), { day: 1, max: 1, key: 0, tw: 1 }], twb: ['สถิติใหม่ของหอทดสอบ ครั้งเดียวต่อชั้น', p => { const v = TW.rec(twf(p[0])); return v > 0 ? { G: one(100 * v) } : null; }, { once: 1, key: 0, tw: 2 }],
+    tws: ['รางวัลชั้นที่ข้ามของหอทดสอบ', p => { const n = twf(p[0]); return n % 10 === 0 ? { G: one(100 * twsum(n)) } : null; }, { day: 1, max: 1, tw: 3 }],
     // ---------- รหัสพิเศษ ----------
     gift: ['ของขวัญจากผู้พัฒนา', () => ({ C: [0, 1e15], G: [0, 1e17], M: [0, 1e15], H: [0, 1e15], X: [0, 1e15] }), { gift: 1 }], gm: ['คำสั่งผู้พัฒนา', () => null, { gm: 1 }], mgm: ['ผู้พัฒนาเสกเงินสด', () => ({ B: [1, 1e9] }), { gm: 1 }],
     zf: ['ซ่อมยอดที่เสีย', (p, c, t) => Object.fromEntries(module.exports.WAL.map((k, i) => [k, upTo(t, i)]))],
