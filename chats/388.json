@@ -29,6 +29,7 @@
   "tools/gate.js",
   "tools/precheck.js",
   "tools/realtouch.js",
+  "tools/tests-r209/r356/t_road356.js",
   "tools/tests-r209/r378/t_road378.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r384/t_biz384.js",
@@ -110,7 +111,7 @@
   "voice/vd7.d238f124.bin",
   "voice/vd7.d238f124.json"
  ],
- "t": 1798848772405,
+ "t": 1798850071994,
  "branch": "round388",
- "sha": "320968af8771"
+ "sha": "83bdedcfe15a"
 }
