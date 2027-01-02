@@ -6,7 +6,7 @@
 //   เจ้าของเกมสั่งได้คนเดียว: city.isOwner(บัญชี)  กันกดรัวที่เดียว city.take
 // ไฟล์นี้ไม่จำอะไรของผู้เล่นนอกจากตัวนับกันกดรัว หน้าสถานะมีแต่จำนวน
 const fs = require('fs'), path = require('path');
-const LIST = ['cap', 'queue', 'bank', 'estate', 'biz', 'tower'], NAME = /^[a-z]{1,12}$/, UID = /^[A-Za-z0-9_-]{6,40}$/, RATE = [6, 24]; // [คำสั่งต่อวินาที, สะสมได้]
+const LIST = ['cap', 'queue', 'bank', 'estate', 'biz', 'tower', 'market'], NAME = /^[a-z]{1,12}$/, UID = /^[A-Za-z0-9_-]{6,40}$/, RATE = [6, 24]; // [คำสั่งต่อวินาที, สะสมได้]
 class City {
   constructor(srv, o) { this.srv = srv; this.o = Object.assign({ owner: '', log: () => { } }, o); this.X = {}; this.tk = new Map(); this.err = 0; this.lastE = ''; this.n = 0; this.slow = 0; this.off = {}; }
   now() { return this.srv.o.now(); }

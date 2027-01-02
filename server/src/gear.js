@@ -1,5 +1,5 @@
 'use strict';
-const fs = require('fs');
+const fs = require('fs'), { premOwn } = require('../rules/prem-own'), { SHG, TTL: TTL9 } = require('../rules/item-tables.json');
 // ผู้ตัดสินของแต่งจากร้านหยก (รอบ 312 กฎสูงสุดข้อสอง ระบบออนไลน์ใหม่เซิร์ฟเวอร์ต้องตัดสินตั้งแต่วันแรก)
 // เสียงเรียกเข้า แตร ท่าพิเศษ เสียงก้าว เสียงเหาะ เครื่องดนตรี และป้ายทะเบียน: เครื่องผู้เล่นบอกได้แค่ว่าอยากให้คนรอบตัวได้ยินอะไร
 // เซิร์ฟเวอร์ดูบันทึกการซื้อ (premlog) เอง รหัสของชิ้นที่บัญชีนั้นไม่ได้ซื้อถูกแทนด้วย zz (ไม่มีเสียง) ก่อนเก็บและก่อนส่งให้คนอื่น ตำแหน่งและการกระทำอื่นของเขาผ่านตามปกติ
@@ -24,7 +24,7 @@ class Gear {
   constructor(o) { this.o = Object.assign({ now: Date.now, log: () => { } }, o); this.want = o.mode === undefined ? 2 : o.mode; this.mode = this.want; this.want0 = this.want; this.own = new Map(); this.bk = new Map(); this.who = new Map(); this.err = 0; this.lastE = ''; this.sweepT = this.o.now(); this.cnt = { chk: 0, cut: 0, plate: 0, fast: 0 }; }
   oops(e) { this.err++; this.lastE = String(e && e.message || e).slice(0, 120); this.o.log('ผู้ตัดสินของแต่งผิดพลาด', this.lastE); }
   // ของที่บัญชีนี้ซื้อแล้ว จำไว้ 1 นาที ซื้อใหม่เมื่อไรลืมทันที (seen)
-  has(u, i, now) { let a = this.own.get(u); if (!a || now - a.t > TTL || (!a.s.has(i) && now - a.t > 1000)) { const v = this.o.store.get(['premlog', u]), s = new Set(); if (v !== null && typeof v === 'object') for (const k of Object.keys(v)) if (k[0] === 's' && v[k] !== null && typeof v[k] === 'object' && typeof v[k].i === 'string') s.add(v[k].i); this.own.set(u, a = { t: now, s }); } return a.s.has(i); }
+  has(u, i, now) { let a = this.own.get(u); if (!a || now - a.t > TTL || (!a.s.has(i) && now - a.t > 1000)) { const v = this.o.store.get(['premlog', u]), s = new Set(); if (v !== null && typeof v === 'object') { for (const k of Object.keys(v)) if (k[0] === 's' && v[k] !== null && typeof v[k] === 'object' && typeof v[k].i === 'string' && !SHG[v[k].i]) s.add(v[k].i); const P = premOwn({ SHG, TTL: TTL9 }, v); for (const i of Object.keys(SHG)) if (SHG[i].every(g => P.has(g))) s.add(i); } /* รอบ 407 ของที่ขายหรือซื้อในตลาดประมูล เจ้าของเปลี่ยนตามบันทึก */ this.own.set(u, a = { t: now, s }); } return a.s.has(i); }
   seen(ops) { for (const op of ops) if (op.p[0] === 'premlog' && op.p.length >= 2) this.own.delete(op.p[1]); }
   take(u, now) { let q = this.bk.get(u); if (!q) this.bk.set(u, q = { n: BURST, t: now, c: '' }); else { q.n = Math.min(BURST, q.n + Math.max(0, now - q.t) * RATE / 1000); q.t = now; } if (q.n < 1) return false; q.n--; return true; }
   // ช่องการกระทำ (a) เช่น Gpick.jgh1:1a คืนข้อความใหม่ รหัสเก่าที่ยังค้างในข้อความถูกส่งซ้ำทุกครั้ง จึงนับความถี่ของโน้ตเฉพาะรหัสที่ยังไม่เห็นในข้อความก่อน

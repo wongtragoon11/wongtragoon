@@ -1,0 +1,22 @@
+{
+ "r_aucgv_1": {
+  "kind": "hit",
+  "as": "ค้อนไม้ของผู้ดำเนินการประมูลเคาะหนึ่งครั้ง",
+  "want": "Wood|Tap|Knock|Thump, thud|Thunk|Hammer|Bang|Slap, smack|Chop|Door|Whack, thwack|Clatter|Wood block|Percussion"
+ },
+ "r_aucgv_2": {
+  "kind": "hit",
+  "as": "ค้อนไม้ของผู้ดำเนินการประมูลเคาะสามครั้ง ปิดการประมูล",
+  "want": "Wood|Tap|Knock|Thump, thud|Thunk|Hammer|Bang|Slap, smack|Chop|Door|Whack, thwack|Clatter|Wood block|Percussion"
+ },
+ "r_aucclp_1": {
+  "kind": "voice",
+  "as": "คนในห้องประมูลปรบมือและโห่ร้องยินดี",
+  "want": "Applause|Clapping|Cheering|Crowd"
+ },
+ "r_auccr_1": {
+  "kind": "hit",
+  "as": "เครื่องเก็บเงินโบราณ ลิ้นชักเด้งพร้อมกระดิ่ง",
+  "want": "Cash register|Coin (dropping)|Ding|Bell|Drawer open or close|Clatter|Mechanisms"
+ }
+}
