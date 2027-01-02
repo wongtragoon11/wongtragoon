@@ -15,7 +15,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
  const on=()=>{if(!U.k||!U.o)return null;const p=U.n>MID||U.n===MID&&U.ps?U.o.hi:U.o.lo;if(!MW.inMw||S.x!==p.x||S.y!==p.y){U.k='';U.o=null;U.n=0;return null}return U.o};
  /* ---------- เสียง: ก้าวบนไม้ชุดเดียวกับพื้นไม้ในอาคาร ขึ้นช้าและหนักกว่าลง ---------- */
  const WOOD=()=>{try{const U9=window.__AUDIO;return U9&&U9.FT&&U9.FT.m5wod||[]}catch(e){return []}};
- const foot=up=>{try{const L=WOOD(),A=AUS();if(A&&L.length)A.play(L[(D.step*3+(D.step>>2))%L.length],{g:up?.62:.55,bus:'sfx',att:.004,rel:.06,r:up?.96:1.03})}catch(e){}if(D.step%2===1)net(up?'hmst1':'hmst2')};/* รหัสหนึ่งครั้งคือสองก้าว ส่งก้าวเว้นก้าว ช่องส่งการกระทำรับได้ไม่ทันทุกก้าว */
+ const foot=up=>{try{const L=WOOD(),A=AUS();if(A&&L.length)A.play(L[(D.step*3+(D.step>>2))%L.length],{g:up?.62:.55,bus:'sfx',att:.004,rel:.06,pr:up?.96:1.03})}catch(e){}if(D.step%2===1)net(up?'hmst1':'hmst2')};/* รหัสหนึ่งครั้งคือสองก้าว ส่งก้าวเว้นก้าว ช่องส่งการกระทำรับได้ไม่ทันทุกก้าว */
  const mv=p=>{try{walk=false;goal=null}catch(e){}if(S.x===p.x&&S.y===p.y)return;posAllow();S.x=p.x;S.y=p.y;posNote();try{if(typeof HOOK.stepNet==='function')HOOK.stepNet()}catch(e){}};
  const face=v=>{const i=DX.findIndex((a,j)=>a===v[0]&&DY[j]===v[1]);if(i>=0)S.f=i};
  const nm=(o,u)=>'ชั้น '+(u?o.lo.to:o.hi.to);
