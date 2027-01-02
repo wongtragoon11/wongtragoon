@@ -21,9 +21,10 @@
   "tools/gate.js",
   "tools/itemscan-notes.json",
   "tools/precheck.js",
-  "tools/tests-r209/r404/t_solo404.js"
+  "tools/tests-r209/r404/t_solo404.js",
+  "tools/tests-r209/r404/t_tower404.js"
  ],
- "t": 1798883609462,
- "branch": "round404-a",
- "sha": "0f7bf43e5066"
+ "t": 1798883773486,
+ "branch": "round404",
+ "sha": "0058cd4f5267"
 }
