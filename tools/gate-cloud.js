@@ -38,7 +38,7 @@ function show(r) {
   console.log(r.ok ? 'ผ่านทุกด่าน (' + r.n + ' ด่าน จาก ' + r.parts + ' เครื่อง) ลงเว็บได้เมื่อผู้บงการสั่ง ด้วย node tools/golive.js (บอกผู้เล่นก่อน กฎเหล็กข้อ 28)' : 'ไม่ผ่าน ' + L.length + ' เรื่อง ห้ามลงเว็บ');
   return r.ok ? 0 : 1;
 }
-const mainOk = () => { if (tryGit(['fetch', '-q', 'origin', 'main']) === null) stop('ดึงรุ่นล่าสุดของ main จาก GitHub ไม่ได้'); return tryGit(['merge-base', '--is-ancestor', 'origin/main', 'HEAD']) !== null; };
+const mainOk = () => { if (tryGit(['fetch', '-q', 'origin', 'main']) === null) stop('ดึงรุ่นล่าสุดของ main จาก GitHub ไม่ได้'); return require('./main-base').based(REPO); };
 const dirty = () => git(['status', '--porcelain', '--untracked-files=no']);
 if (ARG.includes('--times')) {
   const r = result(); if (!r || !Array.isArray(r.steps) || !r.steps.length) stop('ยังไม่มีผลของงานนี้');

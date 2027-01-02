@@ -8,8 +8,7 @@ const path = require('path');
 const REPO = path.resolve(__dirname, '../../..');
 const run = c => execSync(c, { cwd: REPO, stdio: 'pipe', timeout: 120000 }).toString().trim();
 try { run('git fetch -q origin main') } catch (e) { console.log('ตก ดึงรุ่นล่าสุดของ main จาก GitHub ไม่ได้ ' + String(e.message || e).split('\n')[0].slice(0, 160)); process.exit(1) }
-let ok = false;
-try { run('git merge-base --is-ancestor origin/main HEAD'); ok = true } catch (e) {}
+const ok = require('../../main-base').based(REPO); // รอบ 403: main ที่มีแต่ next/ ของบอทชิม ถือว่ายังไม่เดินหน้า
 const head = run('git rev-parse --short HEAD'), main = run('git rev-parse --short origin/main');
 if (ok) console.log('ผ่าน ฐานของงาน ' + head + ' มีรุ่นล่าสุดของ main ' + main + ' อยู่แล้ว');
 else console.log('ตก main เดินหน้าไปที่ ' + main + ' แล้ว ฐานของงาน ' + head + ' ยังไม่มี ต้องย้ายงานไปต่อบนของล่าสุดแล้วรันด่านใหม่ทั้งหมด');

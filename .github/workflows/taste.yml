@@ -1,0 +1,68 @@
+# บอทชิมรุ่นใหม่บนเว็บจริงก่อนผู้เล่น (รอบ 403) ปกติ tools/golive.js เป็นคนสั่ง สั่งเองได้ด้วย next ว่าง = ชิมรุ่นที่ผู้เล่นใช้อยู่ตอนนี้
+# สิทธิ์อ่านอย่างเดียว ไม่เขียนคลังและไม่สั่งเว็บ เข้าเครื่องเซิร์ฟเวอร์เพื่อเปิดและปิดบัตรบอทโหมดชิมเท่านั้น (server/src/crowd.js ไม่เกิน 4 ตัว 20 นาที ผู้เล่นไม่เห็นและไม่ได้ยิน) กุญแจสุ่มใหม่ทุกครั้งและถูกปิดบังในบันทึกงาน
+# ผลอ่านจากชื่อขั้นที่ตก: "เกมมีปัญหา" ห้ามเปิดให้ผู้เล่น   "ชิมไม่ได้" ยังไม่รู้ว่าดีหรือเสีย
+name: บอทชิมรุ่นใหม่
+on:
+  workflow_dispatch:
+    inputs:
+      next:
+        description: '1 = ชิมรุ่นที่วางไว้ใน next/   ว่าง = ชิมรุ่นที่ผู้เล่นใช้อยู่'
+        default: ''
+      build:
+        description: 'เลขรุ่น 13 หลักที่ต้องได้ชิม ใช้คู่กับ next'
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: taste
+  cancel-in-progress: false
+jobs:
+  taste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      TH_SSH_HOST: 165.101.65.23
+      TZ: Asia/Bangkok
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            server
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: เตรียมเครื่อง
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /opt/npm-tools && sudo chown "$USER" /opt/npm-tools
+          npm i --prefix /opt/npm-tools --no-audit --no-fund --loglevel=error playwright@1.63.0
+      # ขั้นเดียวของงานนี้ที่เห็นความลับสองตัวของทางเข้าเครื่อง ขั้นถัดไปใช้กุญแจที่คิดไว้แล้ว (รอบ 316 server/deploy/door-key.js)
+      - name: เตรียมกุญแจเข้าเครื่อง
+        env:
+          TH_SSH_PASSWORD: ${{ secrets.TH_SSH_PASSWORD }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: bash server/deploy/door-ssh.sh key
+      - id: t
+        name: ชิม
+        env:
+          RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+          NEXT: ${{ inputs.next }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -uo pipefail
+          ask() { bash server/deploy/door-ssh.sh "OP='$1' CID='t$RUN' RID='$1-$RUN' ARG_B64='${2:-}' bash -s" < server/deploy/crowd-live.sh; }
+          [[ "$BUILD" =~ ^([0-9]{13})?$ && "$NEXT" =~ ^1?$ ]] || { echo "ค่าที่สั่งมาผิดรูป"; echo "code=2" >> "$GITHUB_OUTPUT"; exit 0; }
+          ARG="$(printf '{"n":2,"min":16,"taste":1}' | base64 -w0)"; code=2
+          if OUT="$(ask open "$ARG")"; then
+            read -r BOT_KEY _ <<< "$OUT"; echo "::add-mask::$BOT_KEY"; trap 'ask close || true' EXIT
+            BOT_KEY="$BOT_KEY" node --no-warnings tools/taste.js ${NEXT:+--next --build "$BUILD"} --out "$RUNNER_TEMP/taste.json"; code=$?
+          else echo "เปิดโหมดชิมบนเซิร์ฟเวอร์ไม่ได้"; fi
+          [ "$code" = 0 ] || [ "$code" = 1 ] || code=2; echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: เกมมีปัญหา
+        if: ${{ steps.t.outputs.code == '1' }}
+        run: exit 1
+      - name: ชิมไม่ได้
+        if: ${{ !cancelled() && steps.t.outputs.code != '0' && steps.t.outputs.code != '1' }}
+        run: exit 1
