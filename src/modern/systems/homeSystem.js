@@ -302,7 +302,7 @@ try{(()=>{const MW=window.__MW;if(!MW)throw new Error('ไม่มีแกน�
   inRoom,outRoom,frPut,frTake,frTot,frList,fridge,TVN,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},
-  enter:()=>{put();if(!H.in&&inBd())mvTo(DOORL)},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
+  enter:()=>{put();if(!H.in&&inBd()){mvTo(DOORL);setTimeout(()=>{try{if(nearDoor())MW.tell('คุณอยู่หน้าประตูล็อบบี้'+CN,1)}catch(e){bad('บอกที่อยู่หลังเปิดเกม',e)}},1700)}},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
   tick:now=>{watch();petAmb(now);if(H.lx==='mwfrdg'&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ตู้เย็น/.test(String(mn.t||''))))loopOff();if(H.busy&&now-H.bt>420000){stop(0);MW.note('ลำดับเหตุการณ์ในคอนโดค้างเกิน 7 นาที หยุดให้')}
    if(now-tT>=2000){tT=now;gPut11();gPut17();obPut();if(!H.nw&&MW.started){nPut17();H.nw=newsOk17()?1:0}}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน คอนโด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});

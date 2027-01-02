@@ -2616,7 +2616,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  const BT={n:0,ok:0,fail:0};window.__BOOTT=BT;
  const bootTry=()=>{const B=window.__BOOTP;if(!B)return true;BT.n++;const z=zoneAt(B.x,B.y);
   if(z){const mt=mjOf(z.id),ht=hmOf(z.id);let ok=true;if(mt&&(!mjOpen()||!S.mj||S.step<MJ[mt].lo||S.step>MJ[mt].hi))ok=false;if(ht&&ht!==hmT()&&!(ht===6&&S.hgst)&&!(S.hwg&&S.hwg.ht===ht))ok=false;if(window.__PWZ&&window.__PWZ(z.id)&&!(S.pwg||(Array.isArray(S.inv)&&S.inv.some(a=>a&&a.id==='pw_1'&&a.q>0))))ok=false;
-   window.__BOOTP=null;if(ok){posAllow(3000);S.x=B.x;S.y=B.y;S.alt=B.alt||0;if(Number.isInteger(B.f))S.f=B.f;try{posNote()}catch(e){}BT.ok++;setTimeout(()=>{try{say('กลับมาที่เดิม '+(zoneAt(S.x,S.y)||{}).n)}catch(e){}},1200)}
+   window.__BOOTP=null;if(ok){posAllow(3000);S.x=B.x;S.y=B.y;S.alt=B.alt||0;if(Number.isInteger(B.f))S.f=B.f;try{posNote()}catch(e){}BT.ok++;setTimeout(()=>{try{say((Math.hypot(S.x-B.x,S.y-B.y)>3?'กลับเข้าเกมที่ ':'กลับมาที่เดิม ')+(zoneAt(S.x,S.y)||{}).n)}catch(e){}},1200)}/* รอบ 408 (B408-18): ระบบอื่นพาร่างไปที่อื่นแล้ว เช่น ปิดเกมในคอนโด ห้ามบอกว่ากลับมาที่เดิม */
    else{if(mt&&S.mj&&S.mj.back){const b=S.mj.back;delete S.mj;if(zoneAt(b.x,b.y)){posAllow(3000);S.x=b.x;S.y=b.y;try{posNote()}catch(e){}}}BT.fail++}try{save()}catch(e){}return true}
   if(Date.now()-B.t>30000){window.__BOOTP=null;BT.fail++;try{save()}catch(e){}return true}return false};
  if(!bootTry()){const iv=setInterval(()=>{try{if(bootTry())clearInterval(iv)}catch(e){clearInterval(iv)}},500)}

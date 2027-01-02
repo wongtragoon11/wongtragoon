@@ -141,8 +141,10 @@ function tribSay(t){
  try{const Rg=window.__SR&&window.__SR.RA;if(Rg){while(Rg.firstChild)Rg.removeChild(Rg.firstChild);const d=document.createElement('div');d.textContent=t;Rg.appendChild(d)}else say(t,1)}catch(e){}
  try{if(histKeep(t))histPush(t)}catch(e){}
  try{if(tts&&window.speechSynthesis&&!window.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.speak(u)}}catch(e){}}
-/* แสงวาบตอนสายฟ้าฟาด (ผู้เล่นที่มองเห็น) วาบครั้งเดียวต่อสาย ห่างกันอย่างน้อย 12 วินาที ปิดเองถ้าเครื่องตั้งลดการเคลื่อนไหว */
+/* แสงวาบตอนสายฟ้าฟาด (ผู้เล่นที่มองเห็น) ปิดเองถ้าเครื่องตั้งลดการเคลื่อนไหว
+   รอบ 408 (B408-17): ไม่เกินวินาทีละครั้ง แม้หลายคนรับทัณฑ์ใกล้กันพร้อมกัน เกณฑ์สากลกันอาการชักคือไม่เกิน 3 ครั้งในหนึ่งวินาที */
 function trFlash(){try{
+ const n=Date.now();if(n-(trFlash.t||0)<1000)return;trFlash.t=n;
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  let d=document.getElementById('trflash');if(!d){d=document.createElement('div');d.id='trflash';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#fff;opacity:0;pointer-events:none;z-index:70';document.body.appendChild(d)}
  d.style.transition='none';d.style.opacity='.6';void d.offsetWidth;d.style.transition='opacity .5s';d.style.opacity='0';

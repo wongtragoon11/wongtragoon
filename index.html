@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ของรายวันทุกอย่างเริ่มวันใหม่ตอนเที่ยงคืนเวลาไทย และแก้เสียงที่ผิดหลายจุด">
-<meta name="ipo-build" content="1798908653893">
+<meta name="ipo-build" content="1798910033015">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -894,8 +894,10 @@ function tribSay(t){
  try{const Rg=PV9.__SR&&PV9.__SR.RA;if(Rg){while(Rg.firstChild)Rg.removeChild(Rg.firstChild);const d=document.createElement('div');d.textContent=t;Rg.appendChild(d)}else say(t,1)}catch(e){}
  try{if(histKeep(t))histPush(t)}catch(e){}
  try{if(tts&&window.speechSynthesis&&!PV9.__NOTTS){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.speak(u)}}catch(e){}}
-/* แสงวาบตอนสายฟ้าฟาด (ผู้เล่นที่มองเห็น) วาบครั้งเดียวต่อสาย ห่างกันอย่างน้อย 12 วินาที ปิดเองถ้าเครื่องตั้งลดการเคลื่อนไหว */
+/* แสงวาบตอนสายฟ้าฟาด (ผู้เล่นที่มองเห็น) ปิดเองถ้าเครื่องตั้งลดการเคลื่อนไหว
+   รอบ 408 (B408-17): ไม่เกินวินาทีละครั้ง แม้หลายคนรับทัณฑ์ใกล้กันพร้อมกัน เกณฑ์สากลกันอาการชักคือไม่เกิน 3 ครั้งในหนึ่งวินาที */
 function trFlash(){try{
+ const n=Date.now();if(n-(trFlash.t||0)<1000)return;trFlash.t=n;
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  let d=document.getElementById('trflash');if(!d){d=document.createElement('div');d.id='trflash';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#fff;opacity:0;pointer-events:none;z-index:70';document.body.appendChild(d)}
  d.style.transition='none';d.style.opacity='.6';void d.offsetWidth;d.style.transition='opacity .5s';d.style.opacity='0';
@@ -14385,7 +14387,7 @@ try{(()=>{/* ===== รอบที่ 54 (12 พ.ย. 2569): ถ้ำพำน�
  const BT={n:0,ok:0,fail:0};PV9.__BOOTT=BT;
  const bootTry=()=>{const B=PV9.__BOOTP;if(!B)return true;BT.n++;const z=zoneAt(B.x,B.y);
   if(z){const mt=mjOf(z.id),ht=hmOf(z.id);let ok=true;if(mt&&(!mjOpen()||!S.mj||S.step<MJ[mt].lo||S.step>MJ[mt].hi))ok=false;if(ht&&ht!==hmT()&&!(ht===6&&S.hgst)&&!(S.hwg&&S.hwg.ht===ht))ok=false;if(PV9.__PWZ&&PV9.__PWZ(z.id)&&!(S.pwg||(Array.isArray(S.inv)&&S.inv.some(a=>a&&a.id==='pw_1'&&a.q>0))))ok=false;
-   PV9.__BOOTP=null;if(ok){posAllow(3000);S.x=B.x;S.y=B.y;S.alt=B.alt||0;if(Number.isInteger(B.f))S.f=B.f;try{posNote()}catch(e){}BT.ok++;setTimeout(()=>{try{say('กลับมาที่เดิม '+(zoneAt(S.x,S.y)||{}).n)}catch(e){}},1200)}
+   PV9.__BOOTP=null;if(ok){posAllow(3000);S.x=B.x;S.y=B.y;S.alt=B.alt||0;if(Number.isInteger(B.f))S.f=B.f;try{posNote()}catch(e){}BT.ok++;setTimeout(()=>{try{say((Math.hypot(S.x-B.x,S.y-B.y)>3?'กลับเข้าเกมที่ ':'กลับมาที่เดิม ')+(zoneAt(S.x,S.y)||{}).n)}catch(e){}},1200)}/* รอบ 408 (B408-18): ระบบอื่นพาร่างไปที่อื่นแล้ว เช่น ปิดเกมในคอนโด ห้ามบอกว่ากลับมาที่เดิม */
    else{if(mt&&S.mj&&S.mj.back){const b=S.mj.back;delete S.mj;if(zoneAt(b.x,b.y)){posAllow(3000);S.x=b.x;S.y=b.y;try{posNote()}catch(e){}}}BT.fail++}try{save()}catch(e){}return true}
   if(Date.now()-B.t>30000){PV9.__BOOTP=null;BT.fail++;try{save()}catch(e){}return true}return false};
  if(!bootTry()){const iv=setInterval(()=>{try{if(bootTry())clearInterval(iv)}catch(e){clearInterval(iv)}},500)}
@@ -27462,7 +27464,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   inRoom,outRoom,frPut,frTake,frTot,frList,fridge,TVN,view,mail,rent,rentMenu,moveOut,buyPass,deskMenu,swim,rinse,gymEx,bMenu,entTxt,nearIt,doIt,outMenu,key,rose,standUp,stop,run,
   nPut11,newsOk11,gOpen11,gPut11,nPut17,newsOk17,TT17,G17,gOpen17,gPut17,selfT,ALLT,HND,DO,put,obPut,obOk,sndOk,ptOk,surfOk,
   init:()=>{put();gPut11();gPut17()},start:()=>{nPut11();gPut11();gPut17();setTimeout(()=>{gPut11();gPut17()},4000)},
-  enter:()=>{put();if(!H.in&&inBd())mvTo(DOORL)},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
+  enter:()=>{put();if(!H.in&&inBd()){mvTo(DOORL);setTimeout(()=>{try{if(nearDoor())MW.tell('คุณอยู่หน้าประตูล็อบบี้'+CN,1)}catch(e){bad('บอกที่อยู่หลังเปิดเกม',e)}},1700)}},leave:()=>{if(H.in)reset()},/* โหลดเกมมาแล้วร่างยังอยู่ในตัวอาคาร (ปิดเกมตอนอยู่ในคอนโด หรือเซฟของรุ่นก่อนรอบ 217 ที่ยืนบนช่องประตู) กลับมายืนหน้าประตูล็อบบี้ */
   tick:now=>{watch();petAmb(now);if(H.lx==='mwfrdg'&&!(typeof mode!=='undefined'&&mode==='menu'&&mn&&/^ตู้เย็น/.test(String(mn.t||''))))loopOff();if(H.busy&&now-H.bt>420000){stop(0);MW.note('ลำดับเหตุการณ์ในคอนโดค้างเกิน 7 นาที หยุดให้')}
    if(now-tT>=2000){tT=now;gPut11();gPut17();obPut();if(!H.nw&&MW.started){nPut17();H.nw=newsOk17()?1:0}}},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน คอนโด: '+w))}catch(e){is.push('โลกปัจจุบัน คอนโด: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
@@ -35246,8 +35248,20 @@ const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),last
   for(const k of ks){const w=rd(k),j=R.judge(w,n,R.disc&&!R.dUsed);if(j===0||!del(k)||j<0)continue;if(R.boxOk(w.q))wr(R.DK,Object.assign({k:j},w.q));if(j===3)R.dUsed=1;T[j-1]=Math.min(1e6,T[j-1]+1);T[3]=n;T[4]=j;ch++}
   if(ch){wr(R.TK,T);R.n+=ch}return ch};
  R.beatNow=()=>{R.beat=now();if(R.ok&&!R.gone&&!wr(R.key,{t:R.beat,v:vis(),q:R.box()}))R.ok=false};
+ /* รอบ 408: เวลาตั้งแต่กดจนหน้าเว็บวาดผล จากทุกการกดจริงตลอดการเล่น (docs/rules/code-standard.md P19) เบราว์เซอร์จับเวลาให้เอง เราแค่ฟัง ไม่ดักปุ่ม ไม่ทำให้ช้า
+    การกดครั้งเดียวมีหลายเหตุการณ์ (กดลง ปล่อย คลิก เลขครั้งเดียวกัน) นับครั้งเดียวที่ตัวช้าสุด การกดผ่านตัวอ่านหน้าจออาจไม่มีเลขครั้ง นับเฉพาะปุ่มกับคลิก ช่องละ 8 มิลลิวินาที
+    การกดที่ตอบเร็วกว่า 16 มิลลิวินาที เบราว์เซอร์ไม่รายงาน จึงนับจำนวนการกดทั้งหมดเอง (all) ส่วนที่ไม่ถูกรายงานถือว่าเร็ว ไม่อย่างนั้นเครื่องเร็วที่สะดุดไม่กี่ครั้งจะได้ตัวเลขแย่เกินจริง
+    การกดก่อนเกมเริ่มกับการกดที่คร่อมตอนพักจอไม่นับ เครื่องที่เบราว์เซอร์จับเวลาไม่ได้หรือกดไม่ถึง 20 ครั้ง ไม่ส่งช่องนี้ */
+ const TP=R.tp={ok:false,n:0,all:0,kt:-1e9,B:new Uint32Array(257),ids:new Map(),t0:performance.now(),vt:-1e9};
+ TP.zero=()=>{TP.n=TP.all=0;TP.B.fill(0);TP.ids.clear()};TP.sum=()=>TP.B.reduce((a,v)=>a+v,0);
+ TP.add=(d,id)=>{if(!(d>=0))return;const b=Math.min(256,Math.round(d/8)),o=id?TP.ids.get(id):undefined;if(o!==undefined){if(b>o){TP.B[o]--;TP.B[b]++;TP.ids.set(id,b)}return}if(id){TP.ids.set(id,b);if(TP.ids.size>40)TP.ids.delete(TP.ids.keys().next().value)}TP.B[b]++;TP.n++};
+ TP.take=L=>{for(const e of L)if((e.interactionId>0||e.name==='keydown'||e.name==='click')&&e.startTime>=TP.t0&&!(TP.vt>=e.startTime-50&&TP.vt<=e.startTime+e.duration+50))TP.add(e.duration,e.interactionId||0)};
+ TP.at=q=>{const N=Math.max(TP.all,TP.n);let c=Math.ceil(N*q)-(N-TP.n),i=0;if(c<=0)return 8;for(;i<256;i++){c-=TP.B[i];if(c<=0)break}return i*8};/* q ส่วนของการกดทั้งหมดเร็วไม่เกินกี่มิลลิวินาที */
+ TP.rep=()=>TP.ok&&TP.all>=20?{ip:[Math.min(1e6,TP.all),TP.at(.75),TP.at(.98)]}:{};
+ TP.hit=e=>{if(!e.isTrusted)return;if(e.type==='keydown')TP.kt=e.timeStamp;else if(!e.detail&&e.timeStamp-TP.kt<500)return;/* คลิกที่เบราว์เซอร์ทำให้จากการกด Enter คือการกดเดียวกัน */TP.all++};
+ try{const PO=window.PerformanceObserver;if(PO&&(PO.supportedEntryTypes||[]).includes('event')){new PO(l=>{try{TP.take(l.getEntries())}catch(e){loopErr('วัดเวลาตอบสนองของปุ่ม',e)}}).observe({type:'event',durationThreshold:16});for(const k of ['keydown','click'])addEventListener(k,TP.hit,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{TP.vt=performance.now()});TP.ok=true}}catch(e){R.err++}
  /* ส่งไปกับรายงานรายเครื่อง (state ใน game-core.js): [ตอนกำลังแสดงอยู่ ตอนพักจอ ถูกเบราว์เซอร์เก็บ นาทีที่ผ่านมาของครั้งล่าสุด (-1 ไม่เคย) ชนิดของครั้งล่าสุด] */
- R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);const q=rd(R.DK);return Object.assign({cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]},R.boxOk(q)?{cd:q.x,cz:(q.z||'-')+' '+q.b}:{})};
+ R.rep=()=>{const T=R.tot(),c=v=>Math.min(1e6,v|0);const q=rd(R.DK);return Object.assign({cr:[c(T[0]),c(T[1]),c(T[2]),T[3]?Math.max(0,Math.min(99999,Math.round((now()-T[3])/60000))):-1,T[4]>=1&&T[4]<=3?T[4]:0]},R.boxOk(q)?{cd:q.x,cz:(q.z||'-')+' '+q.b}:{},TP.rep())};
  R.arm=()=>{clearInterval(R.iv);R.iv=setInterval(()=>{try{R.beatNow()}catch(e){}},5000);R.beatNow()};
  /* หน้าเกมหยุดนิ่ง: ตัวนับทุก 1 วินาทีมาช้ากว่ากำหนดเท่าไร จำตัวมากสุดของ 30 วินาทีหลัง */{let l=performance.now(),G=[];setInterval(()=>{try{const n=performance.now(),d=n-l-1000;l=n;const h=hid();G.push(h||hz?0:Math.max(0,d));hz=h?1:0;/* เบราว์เซอร์หน่วงตัวนับเองตอนพักจอ ไม่ใช่เกมค้าง */if(G.length>30)G.shift();R.gap=Math.max(0,...G)}catch(e){loopErr('เฝ้าหน้าเกมหยุดนิ่ง',e)}},1000)}
  R.dead=n=>R.ok&&!R.gone&&n-Math.max(R.beat,R.wake,R.t0)>20000;
@@ -35255,8 +35269,8 @@ const RUN301={ok:false,key:'',t0:Date.now(),beat:Date.now(),wake:Date.now(),last
  if(R.ok){try{R.scan()}catch(e){}R.arm();setTimeout(()=>{try{R.scan()}catch(e){}},25000);setTimeout(()=>{try{R.scan()}catch(e){}},160000);
   addEventListener('pagehide',()=>{R.gone=1;del(R.key)});addEventListener('pageshow',ev=>{if(ev&&ev.persisted&&R.gone){R.gone=0;R.beatNow()}});
   document.addEventListener('visibilitychange',()=>{try{hz=1;R.beatNow()}catch(e){}})}R.hid=hid;
- CHK.push(()=>{const o=[],n=now();if(n-R.lastG>8000)R.wake=n;R.lastG=n;/* หน้าเกมเพิ่งตื่น ไม่ฟ้อง (เช็คลิสต์ข้อ 42 และ 69) */if(R.dead(n))o.push('ตัวจดการปิดเกม: หยุดเดิน');try{const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5||c.some(v=>!Number.isInteger(v)||v<-1||v>1e6)||!R.boxOk(R.box()))o.push('ตัวจดการปิดเกม: ค่าที่รายงานผิดรูป')}catch(e){o.push('ตัวจดการปิดเกม: อ่านยอดไม่ได้')}return o});
- (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const n=now();if(R.dead(n)){R.arm();fx.push(['run301','ตัวจดการปิดเกมหยุดเดิน เริ่มใหม่แล้ว'])}const t=rd(R.TK);if(t!==null&&!(Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0))){del(R.TK);fx.push(['run301t','ยอดของตัวจดการปิดเกมเสีย ล้างแล้วเริ่มนับใหม่'])}const q=rd(R.DK);if(q!==null&&!R.boxOk(q)){del(R.DK);fx.push(['run301d','สภาพก่อนปิดเกมที่จดไว้เสีย ล้างแล้ว'])}});
+ CHK.push(()=>{const o=[],n=now();if(n-R.lastG>8000)R.wake=n;R.lastG=n;/* หน้าเกมเพิ่งตื่น ไม่ฟ้อง (เช็คลิสต์ข้อ 42 และ 69) */if(R.dead(n))o.push('ตัวจดการปิดเกม: หยุดเดิน');try{const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5||c.some(v=>!Number.isInteger(v)||v<-1||v>1e6)||!R.boxOk(R.box()))o.push('ตัวจดการปิดเกม: ค่าที่รายงานผิดรูป')}catch(e){o.push('ตัวจดการปิดเกม: อ่านยอดไม่ได้')}if(TP.sum()!==TP.n)o.push('ตัววัดเวลาตอบสนอง: ยอดในช่องไม่ตรงกับจำนวนครั้งที่กด');return o});
+ (PV9.__R5FXH=PV9.__R5FXH||[]).push(fx=>{const n=now();if(R.dead(n)){R.arm();fx.push(['run301','ตัวจดการปิดเกมหยุดเดิน เริ่มใหม่แล้ว'])}if(TP.sum()!==TP.n){TP.zero();fx.push(['tap408','ตัววัดเวลาตอบสนองนับไม่ตรง เริ่มนับใหม่แล้ว'])}const t=rd(R.TK);if(t!==null&&!(Array.isArray(t)&&t.length===5&&t.every(v=>Number.isInteger(v)&&v>=0))){del(R.TK);fx.push(['run301t','ยอดของตัวจดการปิดเกมเสีย ล้างแล้วเริ่มนับใหม่'])}const q=rd(R.DK);if(q!==null&&!R.boxOk(q)){del(R.DK);fx.push(['run301d','สภาพก่อนปิดเกมที่จดไว้เสีย ล้างแล้ว'])}});
  (PV9.__R5DGH=PV9.__R5DGH||[]).push(is=>{try{const n=1e12,J=R.judge;if(J({t:n-30000,v:1},n,false)!==1||J({t:n-30000,v:0},n,false)!==0||J({t:n-200000,v:0},n,false)!==2||J({t:n-5000,v:1},n,false)!==0||J({t:n-30000,v:1},n,true)!==3||J(null,n,false)!==-1||J({t:n-8*864e5,v:1},n,false)!==-1||J({t:n+120000,v:1},n,false)!==-1)is.push('รอบ 301: ตัวจดการปิดเกมตัดสินผิด');const c=R.rep().cr;if(!Array.isArray(c)||c.length!==5)is.push('รอบ 301: ตัวจดการปิดเกมรายงานผิดรูป')}catch(e){is.push('รอบ 301: ตัวตรวจตอนเริ่มของตัวจดการปิดเกมทำงานพลาด')}});
 })();
 yield 0;
