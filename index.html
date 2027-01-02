@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="ipo-why" content="ร้านมีลูกค้าจริง รถเมล์ แท็กซี่ เตียง โรงหนังใช้เหมือนจริง ชาวเมืองมีเสียงครบ">
-<meta name="ipo-build" content="1798852468407">
+<meta name="ipo-build" content="1798855667395">
 <meta name="ipo-th" content="https://165-101-65-23.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>มรรคาเซียนออนไลน์</title>
@@ -22373,7 +22373,7 @@ try{(()=>{
  /* ช่องที่ฟังก์ชันต้นฉบับของเกมเรียก (move เดินอัตโนมัติ surfAt whereTxt save) ค่าตั้งต้นปลอดภัย ระบบแผนที่และระบบตรวจข้อมูลเขียนทับตอนตั้งระบบสำเร็จ */
  MW.blk=()=>'';MW.next=()=>null;MW.surf=()=>'';MW.wetAt=k=>k;/* รอบ 266: พื้นเปียก (ระบบอากาศเขียนทับ) */MW.inWater=()=>false;/* รอบ 389: ตัวผู้เล่นอยู่ในน้ำที่ลงได้ (poolSystem.js เขียนทับ) ตัวซ่อมที่ย้ายคนออกจากช่องที่ยืนไม่ได้ต้องถามก่อน */MW.onSeat=()=>false;/* รอบ 392: ตัวผู้เล่นอยู่บนเตียงหรือที่นั่ง (seatSystem.js เขียนทับ) ตัวซ่อมตำแหน่งต้องถามก่อนเหมือน inWater */MW.where=()=>'';MW.preSave=()=>0;MW.vo=()=>false;/* รอบ 319: ถึงจังหวะที่คนในเมืองพูด MW.vo(เรื่อง,ข้อมูล) (ระบบชาวเมืองเขียนทับ) */
  MW.mapOk=w=>!(w&&w.ci);MW.mapName=()=>'';/* รอบ 218: ช่องที่เมนูแผนที่ M ของเกมถาม (ระบบแผนที่ตั้งตัวจริงตอนลงทะเบียน ค่าตั้งต้นเท่าพฤติกรรมรอบ 217) */
- MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
+ MW.reg=(n,o)=>{try{if(NEED.indexOf(n)<0)throw new Error('ไม่รู้จักระบบ '+n);if(MW.sys[n])throw new Error('ลงทะเบียนซ้ำ '+n);if(o&&o.fail!==undefined)throw new Error('ชื่อช่อง fail เป็นของแกนกลาง '+n);/* B392-08 */const s=Object.assign({},o||{},{name:n,th:TH[n],fail:0});MW.sys[n]=s;
    if(typeof s.init==='function'){try{s.init()}catch(e){s.fail=1;MW.er(n,'ตั้งระบบ',e)}}return s}catch(e){MW.er(n,'ลงทะเบียน',e);return null}};
  const each=(f,a,b)=>{for(const n of NEED){const s=MW.sys[n];if(!s||typeof s[f]!=='function'||(s.inEar&&(f==='enter'||f==='leave')))continue;try{s[f](a,b)}catch(e){MW.er(n,f,e)}}};
  /* รอบ 318 ส่องกล้อง: ระบบที่ลงทะเบียน inEar (ระบบเสียง) เข้าและออกโลกปัจจุบันตามหู ไม่ใช่ตามตัว ปกติหูอยู่ที่ตัวจึงเหมือนเดิมทุกอย่าง aIn = ตอนนี้ระบบเสียงอยู่ในโลกปัจจุบันหรือไม่ */
@@ -30516,7 +30516,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
   area(z,'lot',{n:'ที่โล่งใน'+o.n,sf:o.sf});area(z,'edge',{bk:'wall_edge',bt:'ชนกำแพงขอบ'+o.n+' สุดแผนที่ทางนี้'});z.A.fill(z.AK.lot);R(z,0,0,N-1,1,T.WALL,'edge');R(z,0,N-2,N-1,N-1,T.WALL,'edge');R(z,0,0,1,N-1,T.WALL,'edge');R(z,N-2,0,N-1,N-1,T.WALL,'edge');
   z.walk=(N-4)*(N-4);z.sum=sumNow(z);ZD.set(o.id,z);ZM[o.id]=z;CARZ[o.id]=1;LANDK[o.id]=['lot'];const F=PV9.__FZ77=PV9.__FZ77||{};F[o.id]=z.fz;return z};
  const mzLook=(id,n,sf)=>{const z=ZD.get(id);if(!z)return;z.n=n+' โลกปัจจุบัน';z.fz=sf;z.AR[z.AK.lot].n='ที่โล่งใน'+n;z.AR[z.AK.lot].sf=sf;z.AR[z.AK.edge].bt='ชนกำแพงขอบ'+n+' สุดแผนที่ทางนี้';(PV9.__FZ77=PV9.__FZ77||{})[id]=sf};
- const mzDel=id=>{if(!ZD.has(id)&&!(ZM[id]&&ZM[id].mk))return false;RDZ.delete(id);DYN.forEach((b,k)=>{if(b.z.id===id)brDel(k)});ZD.delete(id);delete ZM[id];delete CARZ[id];delete LANDK[id];if(PV9.__FZ77)delete PV9.__FZ77[id];return true};
+ const mzDel=id=>{if(!ZD.has(id)&&!(ZM[id]&&ZM[id].mk))return false;RDZ.delete(id);DYN.forEach((b,k)=>{if(b.z.id===id)brDel(k)});ZD.delete(id);delete ZM[id];delete CARZ[id];delete LANDK[id];if(PV9.__FZ77)delete PV9.__FZ77[id];try{const N9=MW.sys.line;if(N9&&N9.sync)N9.sync()}catch(e){MW.er('dist','ถอนสถานีของแผนที่ที่ถูกถอน',e)}/* B393-06 ทางลงสถานีต้องหายพร้อมแผนที่ ไม่รอรอบสองวินาที */return true};
  /* ช่องที่ลงผิวถนนได้: ที่ดินว่าง ทางเท้า และผิวถนนเดิม  ทางเท้าของถนนลงได้เฉพาะที่ดินว่าง ช่องอื่นเว้นไว้ */
  const rdBase=(z,i)=>{const D0=RDZ.get(z.id),q=D0&&D0.S.get(i);return q||[z.G[i],z.A[i]]},rdCan=(z,l,t)=>{if(l<2||t<2||l>=z.NW-2||t>=z.NH-2)return false;const i=t*z.NW+l,q=rdBase(z,i),a=z.AR[q[1]];if(a&&a.nm)return false;if(q[0]===T.ROAD||q[0]===T.CROSS||q[0]===T.SIDE)return !(a&&/^[sfmr]_/.test(a.k));return !!a&&(LANDK[z.id]||[]).includes(a.k)};
  /* วางเส้น P ได้ไหม ว่าง = ได้ ไม่ได้คืน {x y ช่องที่ติด} */
@@ -33045,7 +33045,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    else if(s===0){const o=OW.on;if(o&&!o.lp&&RX.cur&&RX.cur.k===kOf(o)&&!OW.endT){OW.endT=now+(plOn()||nxOn()?ADVGAP:4000);OW.endK=kOf(o)}/* รอ 4 วินาทีค่อยดับวิทยุ ผู้โดยสารที่ช้ากว่าเล็กน้อยได้ฟังจนจบ */if(RX.cur&&RX.w&&RX.w.k===RX.cur.k&&!RX.w.lp){RX.endK=RX.cur.k;RX.endD=RX.w.d}}}catch(x){bad('สถานะตัวเล่น',x)}};
  const onErr=e=>{try{const c=e&&Number.isInteger(e.data)?e.data:0,k=RX.cur?RX.cur.k:'',kd=RX.kd;RX.errC=c;if(!k)return;if(kd==='t'&&c===3002&&!gestOk()){RX.kick=1;return}/* ยังไม่เคยกดปุ่ม เบราว์เซอร์จึงห้ามเล่น กดปุ่มแรกแล้วเล่นเอง */RX.errK=k;const P=OW.pend;
    if((kd==='t'?c===1001||c===1002:c===100||c===101||c===150)&&RX.cur){const L9=LIB();if(L9)L9.bad({s:kd,v:RX.cur.v})}/* รอบ 323: บอกคลังว่าเปิดไม่ได้ เซิร์ฟเวอร์ตรวจเองแล้วเอาออก */
-   if(RX.w&&RX.w.tv&&RX.w.k===k){TV9().fail(k,errTx(c));return}/* รอบ 392 */
+   if(RX.w&&RX.w.tv&&RX.w.k===k){TV9().lost(k,errTx(c));return}/* รอบ 392 */
    if(P&&k===pk(P)&&P.auto===2){OW.pend=null;PL.bad[P.v]=1;PL.skip++;PL.t=0;if(++PL.row>=5){PL.row=0;OW.on=null;tell('เปิดเพลงถัดไปไม่ได้ เลือกเพลงใหม่',1)}else nxPrep()}/* รอบ 323: เพลงต่อเองเปิดไม่ได้ ข้ามเงียบๆ ไปเพลงถัดไป 5 เพลงติดกันจึงหยุดแล้วบอก */
    else if(P&&k===pk(P)&&P.fd&&c!==9001&&TK()&&TK().onFail(P.v)){/* รอบ 322: คลิปที่เลื่อนมาในหน้า TikTok เปิดไม่ได้ หน้านั้นเลื่อนไปคลิปถัดไปให้แล้ว */}
    else if(P&&k===pk(P)){OW.pend=null;if(P.auto){PL.bad[P.v]=1;PL.skip++;/* รอบ 270: เพลงถัดไปในรายการวนเปิดไม่ได้ ข้ามเงียบๆ รอบลูปหน้าเปิดเพลงถัดไป ถ้าเหลือเพลงเดียวที่เปิดได้ วนเพลงนั้น */if(!plOn()){const o=OW.on;if(o&&CFG.lp&&!PL.bad[o.v]){o.t0=Math.round(sNow());o.lp=1;RX.endK=''}else{OW.on=null;tell(errTx(c),1)}}}else tell(errTx(c),1)}/* เพลงเดิม (ถ้ามี) เล่นต่อเอง เพราะสิ่งที่ควรเล่นกลับเป็นเพลงที่ประกาศไว้ */
@@ -33370,7 +33370,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  R9('rd_bgm','ตอนเพลงในรถดัง ดนตรีประกอบของเกมหยุดชั่วคราว ตัวบอกสถานะอยู่ครบ และตัวเฝ้าทำงาน (รอบ 268)',()=>{try{return HOOK.carSong===carSong&&!!R.giv}catch(e){return false}},()=>{try{HOOK.carSong=carSong}catch(e){}if(!R.giv)R.giv=setInterval(guard,1000)},{g:2000});
  R9('rd_news268','ข่าวรอบ 268 อยู่ใน F5 เหนือข่าวรอบก่อน และคู่มือของรหัส r268 อยู่ในคู่มือ U (รอบ 268)',()=>!MW.started||Date.now()-MW.started<15000||typeof NEWS==='undefined'||!NEWS.some(n=>n&&n.gd===PREV)||(newsOk268()&&!!PV9.__GOPEN&&PV9.__GOPEN.r268===gOpen268),()=>{nPut268();gPut268()},{g:2500});
  /* รอบ 269: เพลงจากรถรอบตัว ข้อห้ามของแต่ละข้ออยู่ใน docs/rules/modern-world-add-r269.md */
- R9('rd_out269','เพลงจากรถรอบตัวดังไม่เกินครึ่งหนึ่งของในรถ และไม่ดังในเครื่องที่ปิดไว้ เครื่อง iPhone หรือนอกโลกปัจจุบัน (รอบ 269)',()=>{const w=RX.w;if(!w||!w.out)return true;if(!outOk()||!(w.g>0)||w.g>OUTK+1e-9)return false;return RX.vol<0||RX.vol<=Math.max(1,Math.round(CFG.v*OUTK))},()=>{RX.w=null;NR.cur='';stopNow();boxSet(0)},{g:1500});
+ R9('rd_out269','เพลงจากรถรอบตัวดังไม่เกินครึ่งหนึ่งของในรถ และไม่ดังในเครื่องที่ปิดไว้ เครื่อง iPhone หรือนอกโลกปัจจุบัน (รอบ 269)',()=>{const w=RX.w;if(!w||!w.out)return true;if(w.tv)return w.g>0&&w.g<=1+1e-9;/* B392-09: โทรทัศน์ดังได้เต็มระดับของรีโมต ไม่ใช่เพลงจากรถ */if(!outOk()||!(w.g>0)||w.g>OUTK+1e-9)return false;return RX.vol<0||RX.vol<=Math.max(1,Math.round(CFG.v*OUTK))},()=>{RX.w=null;NR.cur='';stopNow();boxSet(0)},{g:1500});
  R9('rd_near269','ตัวฟังข้อมูลเพลงของรถรอบตัวมีไม่เกินเพดาน ฟังเฉพาะรถที่อยู่ในระยะหรือเพิ่งออกนอกระยะ ปิดไว้หรืออยู่นอกโลกปัจจุบันไม่ฟังของใคร (รอบ 269)',()=>{try{if(NR.sub.size>NPOOL)return false;if(!NR.sub.size)return true;if(!outOk()||halted())return false;const now=Date.now();let ok=true;NR.sub.forEach((Sb,u)=>{if(!u9(u)||now-(Sb.seenT||0)>NLING+5000)ok=false});return ok}catch(e){return false}},()=>{scan(Date.now());nearTick(Date.now());if(NR.sub.size>NPOOL)nearOff()},{g:3000});
  R9('rd_step269','ก้าวแล้วความดังของเพลงจากรถรอบตัวเปลี่ยนทันที ตัวปรับตอนก้าวลงทะเบียนอยู่ (รอบ 269)',stepOk,()=>{stepOn()},{g:2000});
  R9('rd_hold324','เพลงที่พักไว้ต้องเงียบ และไม่ถือไว้นานเกินกำหนด (รอบ 324)',()=>{if(!RX.hold)return true;const s=pst();return Date.now()-RX.hold<HOLDMAX+10000&&(Date.now()-RX.hold<16000||s!==1)},()=>{stopNow();boxSet(0)},{g:3000});
@@ -38117,7 +38117,8 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
  /* ตัวเล่นได้ภาพและเสียงจริงแล้ว ตั้งนาฬิกาจากท่อนที่ได้ยิน คืนรหัสใหม่ให้ตัวเล่น */
  const commit=(cur,d,tt)=>{const P=T.P;if(!P)return '';const r=base();Object.assign(r,{on:1,v:P.v,t0:Math.round(now9()-cur*1000),d:d>0?d:0,pid:(r.pid+1)%1000000,ch:P.ch,ix:P.ix,tt:P.tt||tt||''});T.rec=r;T.P=null;T.nx=0;T.err='';if(P.ch>0)T.ls=P.ch;D.play++;send();return kOf(r)};
  const base=()=>Object.assign({on:0,v:'',t0:0,d:0,vol:60,pid:Math.floor(now9()/1000)%1000000,ch:0,ix:0,tt:''},T.rec||{});
- const fail=(k,tx)=>{D.fail++;const P=T.P;if(P&&k==='TP'+P.n+'|'+P.v){T.P=null;if(P.L&&T.nx<4){T.nx++;const i=(P.ix+1)%P.L.length;if(P.L[i]&&P.L[i].v!==P.v){play(P.L[i],P.ch,i,P.L,1);return}}T.nx=0;tell(tx||'เปิดเรื่องนี้ไม่ได้ เลือกเรื่องอื่น',1);return}T.err=k};
+ /* ห้ามใช้ชื่อ fail ในช่องของระบบ แกนกลางใช้นับครั้งที่พลาด (B392-08) */
+ const lost=(k,tx)=>{D.fail++;const P=T.P;if(P&&k==='TP'+P.n+'|'+P.v){T.P=null;if(P.L&&T.nx<4){T.nx++;const i=(P.ix+1)%P.L.length;if(P.L[i]&&P.L[i].v!==P.v){play(P.L[i],P.ch,i,P.L,1);return}}T.nx=0;tell(tx||'เปิดเรื่องนี้ไม่ได้ เลือกเรื่องอื่น',1);return}T.err=k};
  const play=(x,ch,ix,L,q)=>{if(!x||!VRE.test(x.v||''))return false;if(!T.tv)return false;T.P={v:x.v,tt:cut(x.t||x.tt||'',80),ch:ch|0,ix:Math.max(0,Math.min(999,ix|0)),L:L||null,n:++T.seq,t:Date.now()};if(!(T.rec&&T.rec.on)){fx('mwtvon');net('hmtv')}if(!q)tell('กำลังเปิด '+(cut(T.P.tt,60)||'รายการ'),1);return true};
  /* ---------- รายการของช่อง ---------- */
  const load=(i,f)=>{const c=CH[i],R=RD(),id=++T.ni;if(!c||!R)return;if(T.L[i]&&T.L[i].length)return f(T.L[i]);if(!M9()){tell('ใช้ได้เฉพาะตอนออนไลน์',1);return}tell('กำลังหาช่อง'+c.n,1);const p=c.m?R.find(c.q):R.find0(c.q,c.l?'long':'');Promise.resolve(p).then(o=>{try{if(id!==T.ni||!T.tv)return;const L=(o&&o.items||[]).filter(x=>x&&VRE.test(x.v||''));if(!L.length){tell((o&&o.msg&&/ครบ|เน็ต/.test(o.msg)?o.msg:'ช่องนี้ยังไม่มีรายการ'),1);return}T.L[i]=L;f(L)}catch(e){bad('รายการของช่อง',e)}},()=>tell('หาช่องไม่ได้ ตรวจอินเทอร์เน็ต',1))};
@@ -38142,7 +38143,7 @@ try{(()=>{const MW=PV9.__MW;if(!MW)throw new Error('ไม่มีแกนก�
    const r=T.rec;if(r&&r.on&&r.v&&!P&&r.d>0&&posOf(r)===null&&r.u===me()&&hear()>.3&&n-T.wT>5000){T.wT=n;const L=T.L[r.ch];if(L&&L.length>1){D.next++;const k=(r.ix+1)%L.length;play(L[k],r.ch,k,L,1)}}}catch(e){bad('ลูปโทรทัศน์',e)}};
  const ALLT=()=>CH.map(c=>c.n);
  const selfT=()=>{const F=[],Q=(c,w)=>{if(!c)F.push(w)};try{const r={on:1,v:'abcdefghijk',t0:1798830000000,d:5400000,vol:60,pid:12,ch:5,ix:3};const d=dec({m:enc(r),t:5,tt:'ก'},'u');Q(!!d&&d.v===r.v&&d.t0===r.t0&&d.d===r.d&&d.vol===60&&d.ch===5&&d.ix===3,'แถวข้อมูลอ่านกลับไม่ตรง');Q(!dec({m:'v1|bad|0|0|60|1|5|0',t:5}),'แถวผิดรูปต้องไม่ผ่าน');Q(!dec({m:'v1|abcdefghijk|1|1|999|1|5|0',t:5}),'ความดังเกินต้องไม่ผ่าน');Q(CH.every((c,i)=>!i||c.q),'ช่องไม่มีคำค้น');const R=RD();Q(!R||typeof R.find0==='function'&&typeof R.net==='function','ตัวเล่นไม่เปิดช่องที่ต้องใช้');ALLT().forEach(t=>{if(MW.txtBad(t))F.push('ข้อความเสีย '+t)})}catch(e){F.push('ข้อทดสอบพัง '+e.message)}return F};
- MW.reg('tv',{D,T,CH,scan,near,hear,want,commit,fail,onNow,remote,tune,play,off,vol,enc,dec,posOf,kOf,load,selfT,ALLT,tick,leave:()=>{unsub();T.tv=null;T.rec=null;T.P=null},
+ MW.reg('tv',{D,T,CH,scan,near,hear,want,commit,lost,onNow,remote,tune,play,off,vol,enc,dec,posOf,kOf,load,selfT,ALLT,tick,leave:()=>{unsub();T.tv=null;T.rec=null;T.P=null},
   dgh:is=>{try{selfT().forEach(w=>is.push('โลกปัจจุบัน โทรทัศน์: '+w))}catch(e){is.push('โลกปัจจุบัน โทรทัศน์: ตัวตรวจตอนเริ่มพัง '+e.message)}}});
  const R9=(id,w,f,fix,o)=>MW.rule(id,w,f,fix,Object.assign({sys:'tv'},o||{}));
  R9('tv_far','โทรทัศน์ไม่ดังตามออกไปนอกบ้าน',()=>{const w=RD()&&RD().RX?RD().RX.w:null;return !(w&&w.tv)||!!T.tv&&hear()>0},()=>{unsub();T.tv=null;T.rec=null;T.P=null},{g:3000});
