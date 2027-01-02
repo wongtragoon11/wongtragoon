@@ -359,7 +359,7 @@
 | 003313 | src/modern/systems/stairSystem.js | ทั้งไฟล์ | 8K | ดึงไฟล์ src/modern/systems/stairSystem.js |
 | 003314 | src/modern/systems/bathSystem.js | ทั้งไฟล์ | 16K | ดึงไฟล์ src/modern/systems/bathSystem.js |
 | 003315 | src/modern/systems/kitchenSystem.js | ทั้งไฟล์ | 23K | ดึงไฟล์ src/modern/systems/kitchenSystem.js |
-| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 22K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
+| 003316 | src/modern/systems/serviceSystem.js | ทั้งไฟล์ | 24K | ดึงไฟล์ src/modern/systems/serviceSystem.js |
 | 003320 | src/modern/systems/lineSystem.js | ทั้งไฟล์ | 38K | ดึงไฟล์ src/modern/systems/lineSystem.js |
 
 ## บล็อก loader (ตัวเริ่มเกมท้าย index.html)
