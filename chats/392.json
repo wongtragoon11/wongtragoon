@@ -67,17 +67,9 @@
   "tools/tests-r209/r379/t_ask379.js",
   "tools/tests-r209/r382/t_plan382.js",
   "tools/tests-r209/r383/t_home383.js",
-  "tools/tests-r209/r392/t_seat392.js",
-  "src/modern/systems/bikeSystem.js",
-  "src/modern/systems/carSystem.js",
-  "src/modern/systems/rideSystem.js",
-  "src/modern/systems/signalSystem.js",
-  "src/modern/systems/trafficSystem.js",
-  "tools/tests-r209/r356/t_road356.js",
-  "tools/tests-r209/r378/t_road378.js",
-  "tools/tests-r209/r388/t_ride388.js"
+  "tools/tests-r209/r392/t_seat392.js"
  ],
- "t": 1798855021248,
- "branch": "prep392",
+ "t": 1798855401155,
+ "branch": "round392",
  "sha": "2348caf3c9e0"
 }
