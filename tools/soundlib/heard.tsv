@@ -2903,10 +2903,17 @@ r_mwgarb_1	ddc718a259251adb5e8758dd17d54dd8	เดิม	other		0.79	-12.1	-12.8
 r_mwgarb_2	252076c874624b21cb09b9ae8c252175	เดิม	other		1.24	-13.0	-14.3	11060			297	05848a70ea
 r_mwgate_1	2ad536023c5dfa2a57973faf225bc6b2	เดิม	other		1.06	-20.4	-26.8	1444			297	97b091cb87
 r_mwgate_2	21cb126316149264928272451be8c68e	เดิม	other		0.18	-21.1	-21.9	3135			297	b0b64e8eb3
+r_mwgbri_1	76c942ab3dbe2d19c75318379dbf2f3f	ผ่าน	item	หายใจเข้าลึก	1.51	-19.2	-19.6	2096	Sigh / Groan / Sound effect / Wheeze / Moo	Sigh|Breath|Gasp|Wheeze|Inhal	400	76a346150a
+r_mwgbro_1	3cab8881f16dac93b0d85204a204032c	ผ่าน	item	หายใจออก	1.77	-19.4	-19.5	5328	Breathing / Snort / Sigh / Gasp / Sound effect	Breath|Sigh|Gasp|Snort	400	f45465ca8f
+r_mwgcuf_1	091273e93192f4a950999f089eacae66	ผ่าน	motor	ปั๊มลมผ้าพันแขน	4.15	-21.9	-22.0	5591	Hair dryer / Power tool / Vacuum cleaner / Blender / Drill	Hair dryer|Power tool|Vacuum|Blender|Drill|Pump|Motor	400	c086be0b51
 r_mwgetup_1	d4108fede24ae216693e751cdcd3843e	เดิม	other		0.96	-24.1	-43.5	5451			297	d611d9d1e0
+r_mwgrel_1	592d0d205b329a039a9569b855bacf5b	ผ่าน	item	ปล่อยลม	2.34	-22.2	-22.2	12969	Hiss / Steam / Spray / Snake / Scrape	Hiss|Steam|Spray|Air	400	b516b24975
 r_mwgrind_1	5a959259414b57499d08fcad425adc04	เดิม	other		3.12	-19.0	-19.0	16406			297	71ec514f5c
 r_mwgrind_2	53a02b73c6f287faa7e23991776677e3	เดิม	other		4.62	-13.8	-13.8	16481			297	465e562146
 r_mwgulp_1	de5c9531439b38d9005594df068b9d99	เดิม	other		0.44	-23.4	-24.7	1620			297	afca0c0490
+r_mwgvac_1	b680fb5529fb7cf83d26829037e8df51	ผ่าน	motor	เครื่องดูดฝุ่น	5.30	-20.6	-20.6	6503	Power tool / Drill / Blender / Hair dryer / Vacuum cleaner	Vacuum|Power tool|Drill|Blender|Hair dryer|Engine	400	7281b9e8c4
+r_mwgwdr_1	03ce9d63497355ecc8085d7e68db094d	ผ่าน	item	ปิดฝาเครื่องซักผ้า	0.31	-8.7	-13.8	5633	Slam / Thump, thud / Whack, thwack / Thunk / Microwave oven	Slam|Thump|Whack|Thunk|Door|Microwave	400	caf7b5c7f5
+r_mwgwrn_1	be828fc41dc7ffdadc469437438cd833	ผ่าน	motor	เครื่องซักผ้าหมุน	6.70	-17.4	-20.7	3505	Light engine (high frequency) / Blender / Accelerating, revving, vroom / Medium engine (mid frequency) / Pump (liquid)	engine|Blender|Pump|Motor|Mechanisms|Washing	400	b160e54427
 r_mwharr_1	0bf2f1ef97649f84705bff74a0f82ae1	ผ่าน	amb	รถไฟความเร็วสูงเข้าจอดที่ชานชาลา	12.15	-15.0	-15.4	7863	Subway, metro, underground / Train wheels squealing / Train / Railroad car, train wagon / Rail transport	Train|Rail transport|Train wheels squealing|Railroad car	397	f3e17e6af4
 r_mwhin_1	f1211f5b2dc5525dcc3678886cae3363	ผ่าน	loop	ในตู้รถไฟความเร็วสูงตอนวิ่ง	6.10	-9.0	-14.7	848	Boiling / Air conditioning / Fixed-wing aircraft, airplane / Aircraft / White noise	Vehicle|Train|Rail transport|Aircraft	397	41bd58b61e
 r_mwhlvo_1	00c8a4426bfd0b310adab2a60055cec9	ผ่าน	amb	รถไฟความเร็วสูงแล่นออกจากชานชาลา	5.19	-14.6	-16.1	5209	Subway, metro, underground / Train / Railroad car, train wagon / Rail transport / Sliding door	Train|Rail transport|Subway|Railroad car	397	3c60f78ec6
